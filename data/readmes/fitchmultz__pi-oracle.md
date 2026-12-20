@@ -1,86 +1,57 @@
 # pi-oracle
 
-ChatGPT and Grok web-oracle extension for [Pi](https://github.com/badlogic/pi-mono). Archive project context, dispatch long-running web oracle queries asynchronously, continue conversations in the same provider thread, capture generated downloadable artifacts, and automatically wake your Pi session when results arrive.
+Ask ChatGPT or Grok about your project from [Pi](https://pi.dev) and keep working while it answers. Pi saves the reply and any files it can download, then notifies your session. You can ask follow-up questions in the same conversation.
 
-## Highlights
+**Pi uploads the selected project files to the website you choose.** If you only want a few files reviewed, name them in your request.
 
-- **Zero external CLI setup**: `pi install npm:pi-oracle` bundles `agent-browser` (native platform binaries via npm `optionalDependencies`) and `modern-tar` + Node 24 native `node:zlib` (`zstd` and `gzip`). No manual `zstd`, `tar`, or global `agent-browser` installation required. If no local Chrome/Chromium is found during `/oracle-auth`, Chrome for Testing is installed automatically via `agent-browser install`.
-- **Clean interactive browser auth**: `/oracle-auth chatgpt` and `/oracle-auth grok` open an isolated headed browser window for you to sign in once, save storage state (`0600`) to `~/.pi/agent/oracle/state/<provider>.json`, and run all subsequent oracle jobs cleanly headless with zero macOS Keychain prompts or Chrome profile cloning.
-- **Live ChatGPT & Grok support**:
-  - **ChatGPT (`chatgpt.com`)**: power tiers `instant`, `medium`, `high`, `extra_high`, and `pro` (`6 Pro`), `.tar.zst` archives up to **512 MB**, follow-up turns, and native `agent-browser download` artifact capture.
-  - **Grok (`grok.com`)**: modes `auto`, `fast`, `expert`, `build`, and `heavy`, `.tar.gz` archives up to **150 MB**, and canonical `/c/<id>` follow-up turns.
-- **Zero idle overhead**: Event-driven `fs.promises.watch` job monitoring runs zero polling timers and zero subprocesses when idle, while still waking your session automatically after restarts.
+## Get started
 
-## Requirements
+- Node.js `>=24.22.3 <25 || >=26.13.1`
+- Pi 1.9 or later (official Pi or [Fitch Pi](https://github.com/fitchmultz/pi))
+- A ChatGPT or Grok account and a desktop browser window for sign-in
 
-- Node.js `>=24.22.3` (Apple Silicon macOS or Linux)
-- Official Pi (`@earendil-works/pi-coding-agent`) or Fitch Pi (`fitchmultz/pi`)
-
-## Install
-
-```bash
+```sh
 pi install npm:pi-oracle
+pi
 ```
 
-## Quick Start
+In Pi, run `/oracle-auth chatgpt` or `/oracle-auth grok`. A separate browser window opens for you to sign in. Pi saves that sign-in for future requests. If it can't find Chrome or Chromium, it installs Chrome for Testing.
 
-1. Authenticate one or both providers once:
+Try a review in your project:
 
 ```text
-/oracle-auth chatgpt
-/oracle-auth grok
+/oracle Ask ChatGPT to review the CSV export code and its tests. Which edge cases are missing?
 ```
 
-2. Dispatch an oracle job from Pi:
+Pi gives you a job ID. Use it to ask a follow-up after the reply arrives:
 
 ```text
-/oracle Review the auth flow and highlight race conditions.
-/oracle Use Grok to audit our caching strategy.
+/oracle-followup <job-id> Write a regression test for the first case.
 ```
 
-3. Follow up in the same provider conversation thread:
+`/oracle` and `/oracle-followup` are prompts that guide the Pi agent. To continue a ChatGPT conversation started outside Pi, include its conversation ID or `https://chatgpt.com/c/…` URL in an `/oracle` request.
 
-```text
-/oracle-followup <job-id> Now propose the minimal patch for finding #2.
-```
+## Manage jobs
 
-## Commands & Tools
+These commands work directly in Pi:
 
-| Command | Purpose |
+| Command | What it does |
 | --- | --- |
-| `/oracle <request>` | Preflight, gather project context, and dispatch a ChatGPT or Grok job |
-| `/oracle-followup <job-id> <request>` | Continue an earlier job in the same provider thread |
-| `/oracle-auth [chatgpt\|grok]` | Sign in to ChatGPT or Grok in an isolated headed browser |
-| `/oracle-status [job-id\|--all]` | Show provider auth status and recent jobs |
-| `/oracle-read <job-id>` | Read a completed job's response and downloaded artifacts |
-| `/oracle-cancel <job-id>` | Stop an active job and verify worker termination |
-| `/oracle-clean <job-id\|all>` | Remove finished job directories |
+| `/oracle-auth chatgpt` or `/oracle-auth grok` | Sign in or refresh a saved login. |
+| `/oracle-status` | Check sign-in and recent jobs. Add a job ID for details or `--all` for other projects. |
+| `/oracle-read <job-id>` | Read the answer and find downloaded files. |
+| `/oracle-cancel <job-id>` | Stop an active job. |
+| `/oracle-clean <job-id>` | Remove a finished job's local files. Use `all` instead of an ID to clean up finished jobs. |
 
-Agent tools: `oracle_preflight`, `oracle_submit`, `oracle_status`, `oracle_read`, and `oracle_cancel`.
+## Compatibility and limits
 
-## Configuration
+The default is ChatGPT's Pro tier. Ask for another tier or for Grok if your account doesn't offer it. Available options depend on the website and your subscription. Both providers support file downloads. The compressed upload limit is 512 MiB for ChatGPT and 150 MiB for Grok.
 
-Optional global config at `~/.pi/agent/oracle.json` (or legacy `~/.pi/agent/extensions/oracle.json`). Trusted projects may override safe defaults in `.pi/oracle.json` (privileged browser paths and auth settings are global-only):
+Apple Silicon macOS and Linux are actively tested. Windows (`win32`) is supported on a best-effort basis and is not tested in CI. Please file an issue or open a PR if you hit a Windows bug.
 
-```json
-{
-  "defaults": {
-    "provider": "chatgpt",
-    "chatgptTier": "pro",
-    "grokMode": "expert"
-  },
-  "browser": {
-    "runMode": "headless",
-    "maxConcurrentJobs": 2
-  },
-  "artifacts": {
-    "capture": true
-  }
-}
-```
+## More docs
 
-Legacy ChatGPT preset names (such as `pro_extended`, `thinking_light`, `thinking_extended`, `thinking_heavy`, and `instant_auto_switch`) are accepted and normalized automatically to `pro`, `medium`, `high`, `extra_high`, and `instant`.
-
-## License
-
-MIT
+- [Provider options, configuration and agent tools](https://github.com/fitchmultz/pi-oracle/blob/main/docs/reference.md)
+- [How jobs and sign-in work](https://github.com/fitchmultz/pi-oracle/blob/main/docs/ORACLE_DESIGN.md) · [Platform checks](https://github.com/fitchmultz/pi-oracle/blob/main/docs/platform-smoke.md)
+- [Changelog](https://github.com/fitchmultz/pi-oracle/blob/main/CHANGELOG.md) · [MIT license](https://github.com/fitchmultz/pi-oracle/blob/main/LICENSE)
+- **For AI agents:** see [AGENTS.md](https://github.com/fitchmultz/pi-oracle/blob/main/AGENTS.md) for the architecture map, invariants, and verification commands.

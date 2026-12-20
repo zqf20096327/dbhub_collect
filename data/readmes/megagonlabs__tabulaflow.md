@@ -92,17 +92,20 @@ handles data resolution, rendering, and provenance tracking. Its core harness is
 
 ## Get started
 
-Install TabulaFlow with [`uv`](https://docs.astral.sh/uv/), set a model provider
-key, and launch it:
+Install TabulaFlow with [`uv`](https://docs.astral.sh/uv/) and launch it:
 
 ```bash
 uv tool install tabulaflow
-export OPENAI_API_KEY="your-api-key"
 tabulaflow
 ```
 
-See [Models and providers](https://megagonlabs.github.io/tabulaflow/models/) for
-Anthropic, vLLM, and other providers.
+On first launch, TabulaFlow asks you to connect a model: sign in with ChatGPT,
+paste an API key from any provider, or explore data without a model. See
+[Models and providers](https://megagonlabs.github.io/tabulaflow/models/) for all options.
+
+> [!TIP]
+> **Use your ChatGPT or Kimi plan** at no extra cost: sign in with ChatGPT (free plans work too),
+> or paste a Kimi Code membership key.
 
 We also recommend installing Chromium to enable agent-driven web browsing:
 
@@ -445,7 +448,6 @@ application are included alongside those files under
 | asyncmy | No | [long2ice/asyncmy](https://github.com/long2ice/asyncmy) | Apache-2.0 |
 | asyncpg | No | [MagicStack/asyncpg](https://github.com/MagicStack/asyncpg) | Apache-2.0 |
 | datasets | No | [huggingface/datasets](https://github.com/huggingface/datasets) | Apache-2.0 |
-| dbt-duckdb | No | [duckdb/dbt-duckdb](https://github.com/duckdb/dbt-duckdb) | Apache-2.0 |
 | duckdb | No | [duckdb/duckdb-python](https://github.com/duckdb/duckdb-python) | MIT |
 | duckdb-sqlalchemy | No | [leonardovida/duckdb-sqlalchemy](https://github.com/leonardovida/duckdb-sqlalchemy) | MIT |
 | filelock | No | [tox-dev/filelock](https://github.com/tox-dev/filelock) | Unlicense |
@@ -458,6 +460,7 @@ application are included alongside those files under
 | langfuse | No | [langfuse/langfuse-python](https://github.com/langfuse/langfuse-python) | MIT |
 | markdown-it-py | No | [executablebooks/markdown-it-py](https://github.com/executablebooks/markdown-it-py) | MIT |
 | neo4j | No | [neo4j/neo4j-python-driver](https://github.com/neo4j/neo4j-python-driver) | Apache-2.0 and Python-2.0 |
+| opentelemetry-sdk | No | [open-telemetry/opentelemetry-python](https://github.com/open-telemetry/opentelemetry-python) | Apache-2.0 |
 | pandas | No | [pandas-dev/pandas](https://github.com/pandas-dev/pandas) | BSD-3-Clause |
 | Pillow | No | [python-pillow/Pillow](https://github.com/python-pillow/Pillow) | MIT-CMU |
 | playwright | No | [microsoft/playwright-python](https://github.com/microsoft/playwright-python) | Apache-2.0 |

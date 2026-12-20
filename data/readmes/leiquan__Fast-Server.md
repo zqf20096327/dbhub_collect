@@ -6,19 +6,22 @@
 
 #### 一、运行启动
 
-前提1：确保已安装Node JS
+前提1：安装 Node.js 20.12 或更新版本
 
 前提2：修改env中的服务器地址，使用你自己的
 
-前提3：复制password.sample.js并重命名为password.js，且填写正确的密码
+前提3：开发时运行 `cp .env.example .env.development`，部署时运行 `cp .env.example .env.production`，分别填写对应环境的连接参数和凭据。为每个环境单独生成并配置 `SESSION_SECRET`，可用 `openssl rand -hex 32` 生成。只有启用部署 Webhook 时才需要填写 `WEBHOOK_TOKEN`。部署平台注入的同名环境变量优先于文件；如果全部由平台注入，可以省略 `.env.production`。
 
     npm install     （安装依赖包）
 
-    npm start       （启动开发，env为dev）
+    npm start       （读取 .env.development）
 
-    npm run pm2     （线上部署，env为online）
+    npm run pm2     （默认读取 .env.production）
 
-    npm run test    （单元测试）
+直接运行 `node app.js` 时也默认读取 `.env.production`。要用其他文件，可以运行 `ENV_FILE=.env.staging node app.js`。相对文件名以项目根目录为准。
+
+    npm test                  （无需启动服务）
+    npm run test:integration   （服务启动后检查 API，可用 API_BASE_URL 指定地址）
 
 
 #### 二、主要功能及规范：
@@ -114,21 +117,26 @@
 
 #### 六、开发步骤：
 
-    -- 1.定义 model，修改数据库字段定义，直接从以前的 model 文件复制修改即可
+以新增 `POST /category/list` 为例：
 
-    -- 2.定义 dao，直接复制一个基本的 dao 就好，比如 book，甚至代码都不用动
+1. 复制 `models/author.js` 到 `models/category.js`，换成分类需要的字段。
+2. 复制 `dao/author.js` 到 `dao/category.js`，把引用的模型改成 `../models/category`。
+3. 复制 `router/author/list.js` 到 `router/category/list.js`，把 DAO 引用改成 `../../dao/category`。
+4. 在 `router/routes.js` 中加一行 `'/category/list': './category/list',`。需要登录的接口在自己的处理器中写 `router.post('/', requireLogin, handler)`，参考 `router/book/update.js`。
 
-    -- 3.定义 router 也就是 api 文件 URL，这里可能操作一个 dao，也可能操作好几个 dao
+DAO 的主模型统一叫 `model`，路由的主 DAO 统一叫 `dao`。复制时只需要换导入路径；同一个文件里用到第二个模型时，再用 `authorModel` 这样的名字区分。
 
-    -- 4.我们以 model-->dao-->router 的顺序来开发，有时候，一个 router 并不只是调用了一个 dao，或者一个 dao 也不止调用了一个 model，这时候，我们以入口，或者主要的 model 来决定放置 router 文件的位置
+路由可以从 `ctx.state.input` 直接取 `query`、`body`、`page` 和 `pageSize`。列表接口通常只需写一行 `const { body, page, pageSize } = ctx.state.input;`，默认页码和每页条数由通用 DAO 处理。
 
-    -- 5.有的 router 可能不涉及到 dao 操作，比如 sms，file，webhook，此时，我们可以按照功能的分类来组织模块
+启动服务后，发送 `POST /category/list?page=1&pageSize=10`。请求体传 `{}` 可分页浏览，返回的 `data.count` 是总数，`data.rows` 是当前页记录。
+
+新增、更新和删除分别参考 `router/book/add.js`、`router/book/update.js` 和 `router/book/delete.js`。更新接口从请求体挑选可写字段，更新和删除接口都从查询参数取 `id`。复制写入接口时，按业务在处理器中明确可写字段、目标记录和访问权限。
 
 #### 七、DAO 详解：
 
     -- 1. 5个基本方法，增、删、改、查：add、delete、update、list（查页）、all（查全）
 
-    -- 2. 4个高阶方法，求和、计数、自增、模糊搜索：sum、count、increment、search
+    -- 2. 求和、计数和自增分别用 sum、count、increment；模糊搜索参考 router/book/search.js
 
     -- 3. 一对多关联查表方法，一对多：list_include（复数），此处请参考dao 代码： author/list_include_books
 
@@ -136,13 +144,15 @@
 
     -- 5. 其他自定义方法，按照实际需求在每一个 model 对应的 dao中自由定制
 
-#### 八、PostMan 接口示例详解：
+#### 八、试调接口
 
-    -- 1.所有的请求均使用 post 方法，且一般情况使用x-www-form-urlencoded
+服务启动后，可以用这条命令查看第一页书籍：
 
-    -- 2.请注意，delete 等接口的参数在 query 里面，也就是 get 参数里面，为什么如此呢？因为要区分实体数据和附属数据，一个走POST，一个走GET
-
-    -- 3.导入postman 后请记得启动服务器，然后可以直接测试接口
+```bash
+curl -X POST 'http://localhost:3000/book/list?page=1&pageSize=10' \
+  -H 'Content-Type: application/json' \
+  -d '{}'
+```
 
 #### 九、设计思路：
 

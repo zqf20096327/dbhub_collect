@@ -1,10 +1,10 @@
 {
  "aio-libs/aiomysql": {
-  "commit_90d": 11,
-  "commit_7d": 0,
+  "commit_90d": 39,
+  "commit_7d": 3,
   "rel_ver": "v0.3.2",
   "rel_pub": "2025-10-22",
-  "rel_days": 420,
+  "rel_days": 424,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -19,11 +19,11 @@
    "Python": 99,
    "Makefile": 1
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261107",
-   "release": "20261107",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
    {
@@ -43,8 +43,8 @@
    }
   ],
   "etag": {
-   "release": "W/\"bda249f43a4f028f5b872b2a4754a4671088e1e5d203fc4417f5c3058ec360df\"",
-   "security": "W/\"44eefeeb08737d13fae93b3209064296e0bd759532444890a6dadebd71e8dda7\""
+   "release": "W/\"f157fac4a90051a0ef232103ebc986aed9dabc5de20bddd3068d4c407da9cf6e\"",
+   "security": "W/\"43b7a1fe8c40ecb312347c8e0fbf279b9188c64b776789ffdd4be517b76e9116\""
   },
   "rel_dates": []
  },
@@ -90,8 +90,8 @@
   "commit_7d": 1,
   "rel_ver": "v1.8.0.4025",
   "rel_pub": "2026-12-04",
-  "rel_days": 12,
-  "rel_n90": 6,
+  "rel_days": 16,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -166,11 +166,11 @@
   ]
  },
  "strelov1/freehire": {
-  "commit_90d": 2955,
-  "commit_7d": 128,
-  "rel_ver": "deploy-20261202-1214",
-  "rel_pub": "2026-12-02",
-  "rel_days": 14,
+  "commit_90d": 2423,
+  "commit_7d": 106,
+  "rel_ver": "deploy-20261219-2138",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -186,99 +186,99 @@
    "HTML": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
    {
-    "t": "deploy-20261202-1214",
-    "d": "2026-12-02",
-    "n": "## Changes\n- #5295 feat(ingest): sync aggregator keyword searches from one shared file\n- #5296 ci(osv): ignore tar advisories held back by typespec\n- #5287 feat(billing): record where a checkout was started on the Stripe session\n- #5288 fix(web): noindex closed job pages\n- #5285 fix(deps): lift ws, minimatch and terser past new advisories\n\n## How it was verified\n- Pre-flight: CI green on 1110225b7. Flags: migrations none, Meilisearch settings none, nginx config none, new env none, new cmd/ sync-searches (bu"
+    "t": "deploy-20261219-2138",
+    "d": "2026-12-19",
+    "n": "## Changes\n- #5741 feat(web): add a Direct-from-Employer feed and an article on finding jobs companies post themselves\n\n## How it was verified\n- Pre-flight: CI green on the target (9/9 push workflows, all check-runs success or skipped as not applicable). Flags: migrations none, search settings none, new binaries none, new env vars none, new non-API routes none. Web-only change, 12 files.\n- After the flip: the live color and the current build both serve the target commit, nginx workers restarted after the fl"
    },
    {
-    "t": "deploy-20261201-0524",
-    "d": "2026-12-01",
-    "n": "## Changes\n- #5270 refactor(platform): route regexp and JSON through one facade each\n\n## How it was verified\n- Pre-flight: CI green on b78676538 (25 checks success, 5 skipped, 0 failed). No migrations, no new commands, no new routes, no search settings change.\n- After the flip: the live build is b78676538, nginx reloaded, daemons on the new build, no errors in the web server log.\n- #5270 swaps the JSON codec and regexp engine in every package, so the old and the new build were asked the same 20 GET routes a"
+    "t": "deploy-20261219-2107",
+    "d": "2026-12-19",
+    "n": "- #5747: the daily statistics worker on the host carries the new standby-retry code. It runs once a day, so it has not run since the flip.\n- #5747 fix(stats): rerun the snapshot reads the analytics standby cancels\n- Not verified: the rerun path itself (needs a standby recovery conflict during a daily statistics run; next run is the following day)."
    },
    {
-    "t": "deploy-20261201-0436",
-    "d": "2026-12-01",
-    "n": "## Changes\n- #5271 feat(enrich): claim jobs with no dictionary category first\n- #5269 feat(skilltag): add missing frameworks, ML libraries and quality acronyms\n\n## How it was verified\n- Pre-flight: CI green on 3e59454 (all check runs success or skipped). Flags: one migration (a concurrent index on jobs, additive, no DROP/RENAME), no Meilisearch settings change (vector registry 1228 of 1280 slots), no new cmd, env var or route. No release, backup, long transaction or invalid index in the way, load 10.\n- Base"
+    "t": "deploy-20261219-2020",
+    "d": "2026-12-19",
+    "n": "## Changes\n- #5744 docs(web): describe plans, the extension, ghost warnings and the Datacircle rank as they are\n- #5737 docs(blog): draft guides on remote backend roles from India and Go roles from Argentina\n\n## How it was verified\n- Pre-flight: CI green on 88d3ce4a8 (9/9 push workflows, 22 check-runs success). No migrations, no search settings, no new cmd, no new env vars, no new routes; no Go or SQL file in the batch (web copy, one component, docs).\n- After the flip: the live color and the current checkou"
    },
    {
-    "t": "deploy-20261201-0344",
-    "d": "2026-12-01",
-    "n": "## Changes\n- #5267 fix(skilltag): resolve vendor- and version-qualified list tokens\n\n## How it was verified\n- Pre-flight: CI green on the target commit (32 check runs success, 7 skipped, 0 failed; all 8 workflows success). Batch is 1 PR, 2 files in the skill dictionary (+78 lines); flags: no migrations, no search settings change, no new cmd, no new routes, no new env vars. Nothing to patch. No release running, no dump, no pause flag, no invalid index, core load 10.\n- Baseline (30 min): API p95 0.229 s at 57"
+    "t": "deploy-20261219-1440",
+    "d": "2026-12-19",
+    "n": "## Changes\n- #5766 perf(ingest): look up a board's health row through its identity index\n\n## How it was verified\n- Pre-flight: CI green on f72f2dcce (9 push workflows success, 24 check-runs success). No migrations, no search settings change, no new cmd/, no new env vars, no new routes. The index the new queries rely on already exists and is valid in production.\n- Baseline before the release: 263 rps, p95 0.188 s, API 5xx 0.0017/s, smoke 21/21.\n- After the flip: the live color serves f72f2dcce, the other col"
    },
    {
-    "t": "deploy-20261201-0311",
-    "d": "2026-12-01",
-    "n": "## Changes\n- #5268 feat(jobview): let the model refine the generic software_engineering category\n\n## How it was verified\n- Pre-flight: CI green on 11bde5c86 (42 success, 0 failed); flags: no migrations, no search settings change, no new binaries, no routes outside /api, no new environment variables; no release or backup running, no invalid index, load 13.\n- After the flip: the live color serves 11bde5c86 and the other keeps the previous build; the web server reloaded with no errors; background daemons run t"
+    "t": "deploy-20261219-1337",
+    "d": "2026-12-19",
+    "n": "- Pre-flight: push CI on the target green (7 of 7 workflows, 36 check-runs); the only red run is a scheduled dependency-advisory scan that this batch does not touch (no lockfile changes). No migrations, no search-settings change, no new binaries, no new environment variables; the new /sources/<ats> pages are served by the existing web app, no proxy change needed. No release running, no database dump, no long transaction, no invalid index, queue not paused, no open incident tied to the batch, load 10."
    },
    {
-    "t": "deploy-20261201-0201",
-    "d": "2026-12-01",
-    "n": "## Changes\n- #5240 feat(web): place map cities from GeoNames instead of Natural Earth\n\n## How it was verified\nPre-flight\n- CI on the target commit: 22 checks success, 8 skipped, 0 failed.\n- Flags: no migrations, no Meilisearch settings change, no new cmd/, no new routes, no new env vars. Web only (map city table, GeoNames credit in the map dialog, /sources copy).\n- Nothing blocking: no release running, no pg_dump, no invalid index, pause flag 0, host load 10 (limit ~20).\n- Baseline (30 min): API p95 0.216 s"
+    "t": "deploy-20261218-1332",
+    "d": "2026-12-18",
+    "n": "## Changes\n- #5732 fix(ingest): let Jobgether's source-wide close run while new postings wait their turn\n- #5733 feat(ingest): read TokyoDev's sitemap board through the Scrapling fetcher\n\n## How it was verified\n- Pre-flight: CI green on the target (33 success, 7 skipped, 0 failed). No migrations, no Meilisearch settings change, no new commands, routes or environment variables; both pull requests are crawler-side.\n- After the flip: the live color, the current build and the crawl-host binaries all serve the t"
    },
    {
-    "t": "deploy-20261201-0135",
-    "d": "2026-12-01",
-    "n": "## Changes\n- #5266 Land the stuck dependency bumps together (Svelte 5.59.1, @lucide/svelte 1.78.0, fasthttp 1.80.0, jsdom 31, pgx 5.13.0, MCP go-sdk 1.9.0, AWS SDK patch releases, web bundle size budgets)\n- #5247 Bump vitest from 5.1.0 to 5.1.1 in /design-system\n- #5260 Bump aws-sdk-go-v2 service/sesv2\n- #5255 Bump @storybook/svelte in /design-system\n- #5253 Bump the scalar group in /web with 3 updates\n- #5256 Bump @sveltejs/adapter-node from 6.0.1 to 6.0.5 in /web\n- #5264 Bump isomorphic-dompurify from 4.6"
+    "t": "deploy-20261218-1242",
+    "d": "2026-12-18",
+    "n": "## Changes\n- #5734 perf(reindex): read the role-duplicate recompute from a covering index, not the jobs heap\n\n## How it was verified\n- Pre-flight: CI green on the target (24 success, 6 skipped, 0 failed). Two migrations: 0351 builds a covering partial index on jobs concurrently (header says apply by hand), 0352 drops the superseded index concurrently. Checked before the release that the 0351 index already existed, was valid and had the stated definition, so the release ran 0351 as a no-op and 0352 for real."
    },
    {
-    "t": "deploy-20261201-1113",
-    "d": "2026-12-01",
-    "n": "## Changes\n- #5273 fix(web): apply the foreign-code filter to errors SvelteKit hands handleError\n\n## How it was verified\n- Pre-flight: CI green on the target (22 checks success, 8 skipped, 0 failed). No migrations, no Meilisearch settings change, no new cmd, no new routes, no new env vars. Load 19.5 at start, no release or dump running.\n- After the flip: the new color serves the target commit, the previous build stays on the other color, nginx reloaded with no errors, daemons run from the new build. /, /job"
+    "t": "deploy-20261218-0728",
+    "d": "2026-12-18",
+    "n": "## Changes\n- #5731 fix(ingest): ask Jobgether for a sitemap again when the browser cannot hand it back\n\n## How it was verified\n- Pre-flight: CI green on the target (33 checks success, 7 skipped, 0 failed). Flags: no migrations, no search settings change, no new cmd, no new routes, no new env vars. Production was healthy beforehand (p95 0.341 s, API 5xx 0.0006/s, smoke 15/15).\n- After the flip: the live color serves the target commit, the previous color keeps the old build for rollback, nginx reloaded with n"
    },
    {
-    "t": "web-v0.1.6",
-    "d": "2026-11-30",
-    "n": "* feat(sources): add remotejobsfinder sitemap adapter (#5178) (5cfe027db)\n* feat(search): filter jobs to those located inside one country (#5221) (320db2fa4)\n* fix(auto-apply): tell the candidate when an attempt stops and lead them to the chat (#5222) (db3bb64e3)\n* feat(engage): link alert and reminder mail and Telegram through the click redirect (#5161) (1db2f003a)\n* build(deps): bump eslint-plugin-svelte from 3.23.1 to 3.24.1 in /web (#5103) (5dbfe186a)"
+    "t": "deploy-20261218-0449",
+    "d": "2026-12-18",
+    "n": "- Pre-flight: CI green on the target (24 success, 6 skipped, 0 failed). No migrations, no search settings changes, no new commands, routes or environment variables. No release or database dump running, 0 invalid indexes, writes not paused.\n- #5729: after the flip 7 samples of active database sessions showed 0 waiting on row locks, and no lock timeout or deadlock was logged. Its effect on write latency under a real crawl is not measured yet."
    },
    {
-    "t": "backend-v0.1.6",
-    "d": "2026-11-30",
-    "n": "* refactor(db): drop three sqlc queries only tests called (#5190) (a4f296815)\n* refactor(db): drop four dead columns and their last references (#5153) (04b00c66c)\n* fix(db): renumber the dead-table drop to 0314 (#5147) (a8911e897)\n* refactor(db): drop four dead tables and their stale generated queries (#5124) (c48e99e60)\n* feat(sources): add remotejobsfinder sitemap adapter (#5178) (5cfe027db)\n* fix(mcp): point a credential-less request to the connect page (#5206) (e4ff6dbcc)\n* feat(search): filter jobs to "
+    "t": "deploy-20261218-0400",
+    "d": "2026-12-18",
+    "n": "## Changes\n- #5728 feat(billing): remove a job posting for $100, automatically once paid\n\n## How it was verified\n- Pre-flight: CI green on 97345a5be (40 checks success, 1 skipped). One migration (a new table, no change to existing tables, rollback to the old code stays possible), no search settings change, no new binary, no new routes outside /api. The migration waited for a long-running duplicate-marker job to finish so its lock on jobs could not time out. The edge-cache purge needs a zone id setting that "
    }
   ],
   "etag": {
-   "release": "W/\"a7819f69a212f114ccd8f070aecabe8e135f766452ae583da989ee583c728bd1\"",
+   "release": "W/\"07d597249c6cbd432884eb906c946072c5d2bed4157599cb598eb6c6dce849d6\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
-   "2026-12-02",
-   "2026-12-01",
-   "2026-12-01",
-   "2026-12-01",
-   "2026-12-01",
-   "2026-12-01",
-   "2026-12-01",
-   "2026-12-01",
-   "2026-11-30",
-   "2026-11-30",
-   "2026-11-29",
-   "2026-11-29",
-   "2026-11-29",
-   "2026-11-29",
-   "2026-11-29",
-   "2026-11-29",
-   "2026-11-29",
-   "2026-11-29",
-   "2026-11-28",
-   "2026-11-28",
-   "2026-11-27",
-   "2026-11-26",
-   "2026-11-26",
-   "2026-11-26",
-   "2026-11-26",
-   "2026-11-26",
-   "2026-11-26",
-   "2026-11-26",
-   "2026-11-25",
-   "2026-11-25"
+   "2026-12-19",
+   "2026-12-19",
+   "2026-12-19",
+   "2026-12-19",
+   "2026-12-19",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-15"
   ]
  },
  "proofrock/ws4sqlite": {
@@ -286,7 +286,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.16.6",
   "rel_pub": "2025-10-31",
-  "rel_days": 411,
+  "rel_days": 415,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -318,12 +318,12 @@
   "enriched_at": "20260927"
  },
  "caiopizzol/cnpj-data-pipeline": {
-  "commit_90d": 43,
-  "commit_7d": 0,
-  "rel_ver": "v1.38.10",
-  "rel_pub": "2026-10-18",
-  "rel_days": 59,
-  "rel_n90": 1,
+  "commit_90d": 51,
+  "commit_7d": 38,
+  "rel_ver": "v1.41.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -336,24 +336,42 @@
    "Just": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261111",
-   "release": "20261111"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"66e10bcadd0999173cc2191ee3c1caf181c0e9c560db697209c19c636744d5cb\""
+   "release": "W/\"17bd501a10744a17e35be6f9e498318228d923b19b80a6a44886d04a59814096\""
   },
   "rel_dates": [
-   "2026-10-18",
-   "2026-09-08",
-   "2026-09-08",
-   "2026-09-08",
-   "2026-09-08",
-   "2026-09-08",
-   "2026-09-07"
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-10-18"
   ],
   "rel_notes": [
+   {
+    "t": "v1.41.0",
+    "d": "2026-12-17",
+    "n": "- refactor(tests): record CSV transformations and PostgreSQL recipe results (#196) (bd33371)"
+   },
+   {
+    "t": "v1.40.1",
+    "d": "2026-12-16",
+    "n": "- chore(main): release 1.40.1 (#187) (0aac241)\n- ci(python): test Python 3.11 through 3.14 (#185) (d1aed77)\n- fix(csv): validate every record before loading a source file (#184) (70ef29c)\n- fix(parquet): refresh tables when monthly source archives change (#183) (017dfee)\n- fix(postgres): retire stale progress when replacing monthly tables (#182) (79e0ac3)\n- fix(postgres): defer replacement until the first valid batch (#181) (df6c8f8)\n- docs(release): keep the changelog in GitHub Releases (#180) (8ff791f)"
+   },
+   {
+    "t": "v1.40.0",
+    "d": "2026-12-16",
+    "n": "- test(schema): compare PostgreSQL with both Parquet layouts (#176) (530cd64)\n- feat(verify): require PostgreSQL and isolate full pipeline checks (#173) (046bacf)"
+   },
+   {
+    "t": "v1.39.0",
+    "d": "2026-12-16",
+    "n": "- chore(types): reject unsafe Python values with Basedpyright and Ruff (#161) (85f9dbc)\n- fix(ci): update README contributors through pull requests (#166) (dbd63c0)"
+   },
    {
     "t": "v1.38.10",
     "d": "2026-10-18",
@@ -383,21 +401,16 @@
     "t": "v1.38.5",
     "d": "2026-09-08",
     "n": "- **PostgreSQL replace mode preserves completed shards on restart** — When a pipeline is interrupted during replace mode loading and restarted, previously processed shards are no longer re-truncated, preventing data loss."
-   },
-   {
-    "t": "v1.38.4",
-    "d": "2026-09-07",
-    "n": "- chore(main): release 1.38.4 (#119) (c51f4ef)\n- chore(release): migrate to Release Please (#118) (fd381fd)\n- refactor(pipeline): simplify code and isolate integration tests (#117) (4b4d70c)\n- test(processor): preserve company-name accents (#116) (73861f4)\n- chore(ci): remove unused Pickled fixtures (#115) (8e9c7bd)\n- chore(ci): remove Cubic and Pickled configuration (#114) (373bc19)\n- chore(python): enforce passing strict type checks (#113) (f2d81fb)\n- docs(product): map pipeline scope and capabilities (#1"
    }
   ]
  },
  "timgordontg/engrim": {
-  "commit_90d": 69,
-  "commit_7d": 0,
-  "rel_ver": "v1.4.11",
-  "rel_pub": "2026-09-22",
-  "rel_days": 85,
-  "rel_n90": 12,
+  "commit_90d": 21,
+  "commit_7d": 7,
+  "rel_ver": "v1.5.1",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -411,14 +424,55 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261220",
+  "etag": {
+   "release": "W/\"ae3d2c4fc38259dc4592bf9ac61a1a732052fad1971d0e223e61d647d92be175\""
+  },
+  "rel_dates": [
+   "2026-12-19",
+   "2026-12-14",
+   "2026-09-22",
+   "2026-09-22",
+   "2026-09-22"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.5.1",
+    "d": "2026-12-19",
+    "n": "- **Removed: the one-time \"safe to /clear\" prompt** added in 1.5.0. `engrim setup --claude` writes the pre-1.5.0 Stop hook again. Existing 1.5.0 hooks keep working; no database change."
+   },
+   {
+    "t": "v1.5.0",
+    "d": "2026-12-14",
+    "n": "- **Resource hygiene**: `engrim doctor` and the Antigravity boot hook now close the files and database connections they open, and the background checkpoint process is waited on. No change in behaviour."
+   },
+   {
+    "t": "v1.4.11",
+    "d": "2026-09-22",
+    "n": "### Changes in v1.4.11\n\n- **Codex CLI Managed Guidance & Optional MCP**: Enhanced native Codex setup via `engrim setup --codex` and optional `--codex-mcp` (#22). Contributed by @T31M.\n  - Injects managed Engrim guidance block into `$CODEX_HOME/AGENTS.md`, preserving existing instructions and symlinks.\n  - Adds opt-in MCP server registration via `engrim setup --codex-mcp` using native `codex mcp` commands.\n  - Extends `engrim doctor` and `engrim uninstall` to inspect, self-heal, and clean Codex hooks, guidan"
+   },
+   {
+    "t": "v1.4.10",
+    "d": "2026-09-22",
+    "n": "### Changes in v1.4.10\n\n- **Cross-Platform CI Hardening**: Fixed Windows CRLF line-ending discrepancies in Copilot hook test fixtures (`tests/test_copilot_hooks.py`).\n- **Complete Test Matrix Verification**: 100% green builds across all 7 platform matrix combinations (Ubuntu 3.10-3.13, macOS 3.13, Windows 3.10 & 3.13).\n- **Harness & Manifest Alignment**: Synchronized v1.4.10 versioning across all plugin manifests and bootstrap installers."
+   },
+   {
+    "t": "v1.4.9",
+    "d": "2026-09-22",
+    "n": "### Changes in v1.4.9\n\n- **GitHub Copilot CLI Support**: Added native client adapter for GitHub Copilot CLI via command hooks and MCP (`engrim setup --copilot`). Contributed by Joshua Moody (@jmoody).\n  - Wires `sessionStart` to inject the memory pack before the initial prompt.\n  - Wires `userPromptSubmitted` to log user prompts to the local flight-recorder.\n  - Wires `agentStop` with a defensive reader over Copilot local `events.jsonl` transcript to record assistant turns.\n  - Registers `engrim serve --mcp"
+   }
+  ],
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220"
+  }
  },
  "crossdb-org/crossdb": {
   "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "0.14.0",
   "rel_pub": "2025-05-21",
-  "rel_days": 574,
+  "rel_days": 578,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -437,8 +491,8 @@
   "enriched_at": "20260927"
  },
  "tailscale/sqlite": {
-  "commit_90d": 4,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -451,14 +505,22 @@
    "Go": 2,
    "Shell": 0
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261220",
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_dates": [],
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220"
+  }
  },
  "m8sec/enumdb": {
   "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "2.1.0",
   "rel_pub": "2020-01-10",
-  "rel_days": 2532,
+  "rel_days": 2536,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -477,7 +539,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.3.0",
   "rel_pub": "2021-04-21",
-  "rel_days": 2065,
+  "rel_days": 2069,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -500,7 +562,7 @@
   "commit_7d": 0,
   "rel_ver": "2.3.0",
   "rel_pub": "2018-10-22",
-  "rel_days": 2977,
+  "rel_days": 2981,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -520,7 +582,7 @@
   "commit_7d": 134,
   "rel_ver": "v3.1",
   "rel_pub": "2026-11-09",
-  "rel_days": 37,
+  "rel_days": 41,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -577,7 +639,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.3.1",
   "rel_pub": "2025-09-05",
-  "rel_days": 467,
+  "rel_days": 471,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -626,7 +688,7 @@
   "commit_7d": 0,
   "rel_ver": "0.40.1",
   "rel_pub": "2026-05-04",
-  "rel_days": 226,
+  "rel_days": 230,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -648,7 +710,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.9.0",
   "rel_pub": "2018-12-15",
-  "rel_days": 2923,
+  "rel_days": 2927,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -690,22 +752,22 @@
    "PHP": 99,
    "Shell": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261220",
   "commit_90d": 69,
   "commit_7d": 0,
   "etag": {
-   "release": "W/\"71eadf3ce08ddd1ef85db18e9e83a7ba3a52760d3cdedbb5dafa4c93fb3d18cf\""
+   "release": "W/\"bbe5a521b9b5785dbe8529bf907aee7553e2dad3b66223ffd78846e4219cbf43\""
   },
   "rel_dates": [
    "2026-11-24"
   ],
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "rel_n90": 1,
   "rel_pub": "2026-11-24",
-  "rel_days": 22,
+  "rel_days": 26,
   "rel_pre": false,
   "rel_notes": [
    {
@@ -718,7 +780,7 @@
  "pomm-project/pomm-bundle": {
   "rel_ver": "3.0.0",
   "rel_pub": "2020-10-18",
-  "rel_days": 2250,
+  "rel_days": 2254,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -737,7 +799,7 @@
  "VMDashboard/vmdashboard": {
   "rel_ver": "v19.01.03",
   "rel_pub": "2020-11-25",
-  "rel_days": 2212,
+  "rel_days": 2216,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -758,7 +820,7 @@
  "andrei-polukhin/pgdbtemplate": {
   "rel_ver": "v1.0.4",
   "rel_pub": "2026-05-07",
-  "rel_days": 223,
+  "rel_days": 227,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -792,7 +854,7 @@
  "simonw/paginate-json": {
   "rel_ver": "1.0",
   "rel_pub": "2023-08-30",
-  "rel_days": 1204,
+  "rel_days": 1208,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -883,7 +945,7 @@
  "jpazvd/wbopendata": {
   "rel_ver": "v18.8.0",
   "rel_pub": "2026-08-08",
-  "rel_days": 130,
+  "rel_days": 134,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -931,7 +993,7 @@
  "TeamDerUntergang/Telegram-UserBot": {
   "rel_ver": "v3.4",
   "rel_pub": "2020-06-18",
-  "rel_days": 2372,
+  "rel_days": 2376,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1016,7 +1078,7 @@
  "ansible-collections/community.elastic": {
   "rel_ver": "latest",
   "rel_pub": "2024-04-18",
-  "rel_days": 972,
+  "rel_days": 976,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1198,7 +1260,7 @@
  "oceanbase/dify-on-mysql": {
   "rel_ver": "1.8.0",
   "rel_pub": "2025-09-16",
-  "rel_days": 459,
+  "rel_days": 460,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1254,7 +1316,7 @@
  "Lombiq/UI-Testing-Toolbox": {
   "rel_ver": "v15.0.0",
   "rel_pub": "2026-07-18",
-  "rel_days": 151,
+  "rel_days": 155,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1290,7 +1352,7 @@
  "LuckyIndraEfendi/Mangazuna": {
   "rel_ver": "3.1",
   "rel_pub": "2024-02-09",
-  "rel_days": 1041,
+  "rel_days": 1045,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1338,7 +1400,7 @@
  "pierreforstmann/pg_readonly": {
   "rel_ver": "1.0.6",
   "rel_pub": "2026-07-15",
-  "rel_days": 154,
+  "rel_days": 158,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1370,7 +1432,7 @@
  "circuitsacul/apgorm": {
   "rel_ver": "v1.0.0-b.14",
   "rel_pub": "2022-11-22",
-  "rel_days": 1485,
+  "rel_days": 1489,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1413,7 +1475,7 @@
  "JumpCodeFrog/telegram-shop-bot": {
   "rel_ver": "v3.1.0",
   "rel_pub": "2026-09-25",
-  "rel_days": 82,
+  "rel_days": 86,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1461,7 +1523,7 @@
  "kbennett2000/lan-games": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-05-28",
-  "rel_days": 202,
+  "rel_days": 206,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1498,7 +1560,7 @@
  "raw-lab/NFixDB": {
   "rel_ver": "v2.1",
   "rel_pub": "2024-04-23",
-  "rel_days": 967,
+  "rel_days": 971,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1558,7 +1620,7 @@
  "SiavashGolchoobian/SqlDeep": {
   "rel_ver": "v3.0.0.7",
   "rel_pub": "2025-01-03",
-  "rel_days": 712,
+  "rel_days": 716,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1680,7 +1742,7 @@
  "Marco-Sulla/ewa": {
   "rel_ver": "v1.5.7",
   "rel_pub": "2019-05-29",
-  "rel_days": 2758,
+  "rel_days": 2762,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1744,7 +1806,7 @@
   "commit_7d": 7,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-06-12",
-  "rel_days": 187,
+  "rel_days": 191,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2436,7 +2498,7 @@
  "DerKezorm/nexlore": {
   "rel_ver": "v1.5.1",
   "rel_pub": "2026-10-06",
-  "rel_days": 71,
+  "rel_days": 75,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -2486,7 +2548,7 @@
  "Vincentkeio/clover-mail": {
   "rel_ver": "v2.0.2",
   "rel_pub": "2026-10-15",
-  "rel_days": 62,
+  "rel_days": 66,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -2565,7 +2627,7 @@
  "directus/monospace-starter": {
   "rel_ver": "monoerp@0.1.1",
   "rel_pub": "2026-11-03",
-  "rel_days": 43,
+  "rel_days": 47,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -2648,7 +2710,7 @@
  "catzoidhub/DevCatz": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-11-04",
-  "rel_days": 42,
+  "rel_days": 46,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -2745,7 +2807,7 @@
   },
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-11-06",
-  "rel_days": 40,
+  "rel_days": 44,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2830,5 +2892,140 @@
    "lang": "20261124"
   },
   "rel_n90": 0
+ },
+ "ruthbhatia/navicat-for-postgresql-17": {
+  "commit_90d": 7,
+  "commit_7d": 3,
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 51,
+   "Go": 22,
+   "TypeScript": 17,
+   "Lua": 10
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "majianbing/masonxPay": {
+  "etag": {
+   "release": "W/\"e0d6824f2a242f0a6016a32a2f3c124a7358f9e68d875103f3dcc6aaa27b97c6\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "1.1.2",
+  "rel_pub": "2026-07-28",
+  "rel_days": 145,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 75,
+   "TypeScript": 19,
+   "JavaScript": 3,
+   "PLpgSQL": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "mike-brewer/gateway-forge": {
+  "etag": {
+   "release": "W/\"28ddaed109f6b93dd0d8972c0eb176d9175398dbe1b668f796d668754dba8fd3\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.5.3",
+  "rel_pub": "2026-12-05",
+  "rel_days": 15,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-05",
+   "2026-12-04"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.5.3",
+    "d": "2026-12-05",
+    "n": "**Full Changelog**: https://github.com/mike-brewer/gateway-forge/compare/v0.5.2...v0.5.3\r\n\r\nImplementation of Discord Webhooks"
+   },
+   {
+    "t": "v0.5.2",
+    "d": "2026-12-04",
+    "n": "## What's Changed\r\n* Remove imported branch ruleset file by @mike-brewer in https://github.com/mike-brewer/gateway-forge/pull/10\r\n* Clean up package dependencies by @mike-brewer in https://github.com/mike-brewer/gateway-forge/pull/11\r\n* Chore/dependency cleanup by @mike-brewer in https://github.com/mike-brewer/gateway-forge/pull/19\r\n* Bump version from 0.5.01 to 0.5.2 by @mike-brewer in https://github.com/mike-brewer/gateway-forge/pull/20\r\n\r\n## New Contributors\r\n* @mike-brewer made their first contribution "
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 99,
+   "CSS": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "ranajahanzaib/treasury-holder-intel": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 35,
+   "Go": 31,
+   "CSS": 24,
+   "JavaScript": 9,
+   "Makefile": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

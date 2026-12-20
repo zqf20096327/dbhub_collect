@@ -2,185 +2,145 @@
 
 _Stack your expenses. Keep your data._
 
-A personal and business expense tracker that works offline-first with optional cloud sync. Built as a PWA with an in-browser SQLite database, so your data stays on your device until you choose to sync. Open-source and privacy-respecting — no account required to start tracking.
+Pancakemaker is an open-source expense tracker for personal and business spending. It works offline and stores your ledger in your browser. Install it on mobile or desktop as a PWA, and turn on cloud sync with email sign-in if you want to use the same ledger on multiple devices. Or run your own copy on your free Cloudflare account.
 
-**[Try the demo](https://demo.pancakemaker.com)** — explore with 7 pre-built spending personas, no sign-up needed.
+[Open Pancakemaker](https://pancakemaker.com/) · [Try the demo](https://demo.pancakemaker.com/) · [Read the changelog](CHANGELOG.md)
+
+The demo has seven sample personas. Choose **Chaos Goblin** or **Gym Bro** and select **Explore purchase reviews** to try the category breakdown and cost per use with sample expenses.
 
 ## Features
 
-- **Offline-first** — All data stored locally in wa-sqlite (IndexedDB-backed). Works without a network connection. No account required
-- **Privacy by default** — Your data lives on your device. Cloud sync is opt-in, never forced
-- **Open-source** — MIT licensed. Audit the code, self-host, or contribute
-- **Recurring expenses** — Auto-generated monthly or annual expenses that keep your subscriptions and bills tracked
-- **Dual tracking** — Separate personal and business expense routes with independent categories and panels
-- **Panels** — Flexible containers for grouping expenses (monthly budgets, trips, projects)
-- **Categories** — Color-coded spending categories with per-route customization
-- **Multi-currency** — Track expenses in 33 currencies with daily exchange rates from Frankfurter API
-- **Inline editing** — Click any expense amount or description to edit in place
-- **Cloud sync** — Optional bidirectional sync via Cloudflare Workers + D1
-- **Magic link auth** — Passwordless email authentication for sync
-- **Export** — Download all expenses as CSV or JSON
-- **PWA** — Installable on mobile and desktop, works like a native app
+### Track and organize expenses
+
+- **Personal and business ledgers.** Keep categories and panels separate, track expenses in multiple currencies, and choose a base currency for reports. Panels can group daily spending, trips, projects, or recurring bills.
+- **Quick capture and search.** Use the **+** button on mobile or press `:` on desktop. Quick capture remembers categories for things you buy often. Search expenses from the header, or use the command palette with `⌘K` or `Ctrl+K`. Press `?` on desktop for the shortcut guide.
+- **Expense details and Undo.** Open an expense from a ledger, the dashboard, a Lens, or Monthly Review. Edit or move it, duplicate it for today, or remove it with Undo.
+- **Recurring expenses and renewals.** Set up monthly or annual charges. **Upcoming** shows renewal dates and price changes. Remove a single charge or stop the series from that charge forward.
+
+### Understand what you spent
+
+- **Pancake Stack and spending pace.** Tap a layer to see its share of spending, compare it with the previous month, or open the expenses behind it. Spending pace compares the current month with your usual month.
+- **Monthly and yearly reviews.** See which categories changed, open the transactions behind those changes, and compare recurring and one-off spending. Yearly Review includes a daily activity calendar and links back to each month.
+- **Purchase satisfaction and cost per use.** Open an expense and answer **Would you buy it again?** with **Yes**, **Maybe**, or **No**. Category views show how much spending you reviewed and let you filter by answer. You can also enter planned and actual use counts or tap **+1** to update the cost per use.
+- **Lenses and trip recaps.** Add a tag like `+japan-trip` to track related expenses across categories and months. Share a Lens recap as text or download it as a PNG.
+
+### Import, export, and back up your ledger
+
+- **Import with your own AI.** Preview transactions, check possible duplicates, and choose which expenses to import. Save CSV mappings for later and undo an import as a batch.
+- **Export records.** Download CSV or JSON for a date range, or export a Tax Envelope containing business expenses and personal expenses tagged `+deductible`.
+- **Back up and restore.** Download a full `.pancake` backup, including recurring history and purchase reviews. Restore it on another device or merge it into an existing ledger.
+
+## Run your own Pancakemaker
+
+You can run a private copy on your own free Cloudflare account, with your own app address, sync server and database. Nothing goes through pancakemaker.com, and you don't need a domain or an email service.
+
+**Ask your AI agent.** Paste this into Claude Code, Codex, Cursor or a similar tool:
+
+```
+Set up my own Pancakemaker on my Cloudflare account.
+Clone https://github.com/momentmaker/pancakemaker if it isn't already here,
+read SELF_HOSTING.md, and follow its "For AI agents" section.
+Ask me before installing anything or creating anything that costs money.
+```
+
+**Or run three commands.** You need git, Node 22 and a free Cloudflare account.
+
+```bash
+git clone https://github.com/momentmaker/pancakemaker.git
+cd pancakemaker && npm install
+npm run setup
+```
+
+Setup logs you in to Cloudflare in your browser, creates everything and prints a sign-in link. Run `npm run doctor` to check on it, and `git pull && npm install && npm run setup` to update. [SELF_HOSTING.md](SELF_HOSTING.md) covers adding devices and family members, email sign-in, custom domains, costs and troubleshooting.
 
 ## Tech Stack
 
-| Layer              | Technology                                           |
-| ------------------ | ---------------------------------------------------- |
-| Frontend           | React 19, React Router v7, Tailwind CSS v4, Recharts |
-| Database (browser) | wa-sqlite with IndexedDB persistence                 |
-| Backend            | Cloudflare Workers, Hono.js, Cloudflare D1           |
-| Shared             | TypeScript, Zod validation schemas                   |
-| Build              | Turborepo (npm workspaces), Vite, Vitest             |
-| Auth               | Magic link emails via Resend                         |
+| Layer              | Technology                                                            |
+| ------------------ | --------------------------------------------------------------------- |
+| Frontend           | React 19, React Router v7, Tailwind CSS v4, Recharts                  |
+| Database (browser) | wa-sqlite with IndexedDB persistence                                  |
+| Backend            | Cloudflare Workers, Hono.js, Cloudflare D1                            |
+| Shared             | TypeScript, Zod validation schemas                                    |
+| Build              | Turborepo (npm workspaces), Vite, Vitest                              |
+| Auth               | Device codes and sign-in links; optional magic link emails via Resend |
 
-## Project Structure
+## Development
 
-```
-pancakemaker/
-├── apps/
-│   └── web/              # React PWA frontend
-│       └── src/
-│           ├── components/   # Reusable UI (Button, Card, Modal, Badge, etc.)
-│           ├── db/           # SQLite queries, migrations, database interface
-│           ├── hooks/        # React hooks (useExpenses, useCategories, usePanels)
-│           ├── sync/         # Sync engine, API client, SyncContext
-│           ├── views/        # Page components (Dashboard, RouteView, Settings)
-│           └── lib/          # Utilities (export, formatting)
-├── workers/
-│   └── api/              # Cloudflare Worker backend
-│       └── src/
-│           ├── index.ts      # Hono routes (auth, sync, currency)
-│           └── middleware/    # JWT auth middleware
-├── packages/
-│   └── shared/           # Shared types, Zod schemas, constants
-├── turbo.json
-└── package.json
-```
+### Prerequisites
 
-## Prerequisites
+- Node.js 22, the version used in CI
+- npm 10 or later
 
-- Node.js >= 20
-- npm >= 10
-
-For cloud sync and self-hosting the backend:
-
-- A [Cloudflare](https://dash.cloudflare.com/) account (free tier works)
-- A [Resend](https://resend.com/) account for magic link emails
-
-## Getting Started
-
-### 1. Clone and install
+### Get started
 
 ```bash
 git clone https://github.com/momentmaker/pancakemaker.git
 cd pancakemaker
 npm install
-```
-
-### 2. Build shared packages
-
-```bash
 npm run build
-```
-
-### 3. Start development servers
-
-```bash
 npm run dev
 ```
 
-This starts both the Vite dev server (frontend at `http://localhost:5173`) and the Wrangler dev server (API at `http://localhost:8787`).
+`npm run dev` starts the Vite dev server at `http://localhost:5173` and the Wrangler dev server at `http://localhost:8787`. The frontend works fully offline without the API; sync needs the backend.
 
-The frontend works fully offline without the API — sync features require the backend.
-
-### 4. Run tests
+Run the tests with `npm run test`, or one workspace at a time:
 
 ```bash
-npm run test
+npm run test -w @pancakemaker/web
+npm run test -w @pancakemaker/api
+npm run test -w @pancakemaker/shared
+npm run test -w @pancakemaker/selfhost
 ```
 
-## Self-Hosting
+### Project structure
 
-### Frontend only (no sync)
-
-The frontend is a static PWA. Build and deploy to any static host:
-
-```bash
-npm run build
+```
+pancakemaker/
+├── apps/
+│   └── web/                  # React PWA frontend
+│       └── src/
+│           ├── components/   # Reusable UI
+│           ├── db/           # SQLite queries, migrations, database interface
+│           ├── demo/         # Demo personas and sample data
+│           ├── hooks/        # React hooks
+│           ├── lib/          # Utilities (export, import, formatting)
+│           ├── sync/         # Sync engine, API client, SyncContext
+│           └── views/        # Page components
+├── workers/
+│   └── api/                  # Cloudflare Worker backend
+│       ├── migrations/       # D1 migrations
+│       └── src/
+│           ├── index.ts      # Hono app
+│           ├── routes/       # auth, sync, currency
+│           ├── lib/          # JWT, email, sign-in codes
+│           └── middleware/   # JWT auth middleware
+├── packages/
+│   ├── shared/               # Shared types, Zod schemas, constants, sign-in codes
+│   └── selfhost/             # npm run setup, doctor and sign-in-link
+├── SELF_HOSTING.md
+├── turbo.json
+└── package.json
 ```
 
-The output is in `apps/web/dist/`. Deploy to Cloudflare Pages, Netlify, Vercel, or serve with any static file server.
-
-Without the API, the app works entirely locally — all data stays in the browser's IndexedDB.
-
-### Full stack (with sync)
-
-#### 1. Create a Cloudflare D1 database
-
-```bash
-cd workers/api
-npx wrangler d1 create pancakemaker
-```
-
-Update `wrangler.toml` with the returned `database_id`.
-
-#### 2. Run D1 migrations
-
-```bash
-npx wrangler d1 migrations apply pancakemaker
-```
-
-#### 3. Set secrets
-
-```bash
-npx wrangler secret put JWT_SECRET
-npx wrangler secret put RESEND_API_KEY
-```
-
-#### 4. Configure production vars
-
-In `wrangler.toml`, update for production:
-
-```toml
-[vars]
-ENVIRONMENT = "production"
-APP_URL = "https://your-frontend-domain.com"
-```
-
-#### 5. Deploy the worker
-
-```bash
-npx wrangler deploy
-```
-
-#### 6. Point the frontend at your API
-
-Set the API URL in your frontend deployment environment so the sync client connects to your worker.
-
-## Contributing
-
-### Development workflow
+### Workflow
 
 1. Fork the repo and create a feature branch
-2. Install dependencies: `npm install`
-3. Build once to compile shared types: `npm run build`
-4. Start dev servers: `npm run dev`
-5. Make changes, write tests
-6. Run the full test suite: `npm run test`
-7. Format code: `npm run format`
-8. Commit with a clear message explaining "why"
-9. Open a pull request
+2. Make changes and write tests
+3. Run the full test suite: `npm run test`
+4. Format code: `npm run format`
+5. Commit with a clear message explaining "why"
+6. Open a pull request
 
 ### Code style
 
-- **Formatting** — Prettier with single quotes, no semicolons, trailing commas. Run `npm run format` before committing
-- **TypeScript** — Strict mode. No `any` without justification. Prefer `unknown` over `any`
-- **Testing** — Vitest with BDD-style comments (`#given`, `#when`, `#then`). Test behavior, not implementation
-- **Naming** — PascalCase for types/components, camelCase for functions/variables, kebab-case for files
+- **Formatting:** Prettier with single quotes, no semicolons and trailing commas. Run `npm run format` before committing.
+- **TypeScript:** strict mode. No `any` without justification. Prefer `unknown` over `any`.
+- **Testing:** Vitest with BDD-style comments (`#given`, `#when`, `#then`). Test behavior, not implementation.
+- **Naming:** PascalCase for types and components, camelCase for functions and variables, kebab-case for files.
 
 ### Database migrations
 
-Migrations are versioned and **immutable once applied**. The browser records applied version numbers in `schema_migrations` and skips them on subsequent loads.
+The browser database and the D1 database each have versioned migrations that are **immutable once applied**.
 
 - **Never** modify an existing migration
 - **Always** add a new migration with the next version number
@@ -191,17 +151,9 @@ Migrations are versioned and **immutable once applied**. The browser records app
 
 - Composition over inheritance
 - Single responsibility per function
-- Explicit data flow — no singletons or global state
-- Test-driven when possible — write the test first
-- Match existing patterns — find 3 similar examples in the codebase before implementing
-
-### Running specific workspace tests
-
-```bash
-npm run test -w @pancakemaker/web
-npm run test -w @pancakemaker/api
-npm run test -w @pancakemaker/shared
-```
+- Explicit data flow, with no singletons or global state
+- Test-driven when possible: write the test first
+- Match existing patterns: find 3 similar examples in the codebase before implementing
 
 ## License
 

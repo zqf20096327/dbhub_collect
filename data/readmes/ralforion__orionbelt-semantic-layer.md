@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/ralforion/orionbelt-semantic-layer/main/docs/assets/ORIONBELT_Logo.png" alt="OrionBelt Semantic Layer logo" width="320">
 </p>
 
-<h1 align="center">OrionBelt&reg; Semantic and Context Layer, Rule Engine, and Semantic Sidecar</h1>
+<h1 align="center">OrionBelt Semantic and Context Layer, Rule Engine, and Semantic Sidecar</h1>
 
 <p align="center"><strong>Define shared metrics or model a set of questions in YAML. Let agents and BI tools query through one semantic compiler.</strong></p>
 
@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/ralforion/orionbelt-semantic-layer/releases"><img src="https://img.shields.io/badge/version-3.2.0-purple.svg" alt="Version 3.2.0"></a>
+<a href="https://github.com/ralforion/orionbelt-semantic-layer/releases"><img src="https://img.shields.io/badge/version-3.3.1-purple.svg" alt="Version 3.3.1"></a>
 <a href="https://pypi.org/project/orionbelt-semantic-layer/"><img src="https://img.shields.io/pypi/v/orionbelt-semantic-layer?logo=pypi&logoColor=white" alt="PyPI"></a>
 <a href="https://hub.docker.com/r/ralforion/orionbelt-semantic-layer-api"><img src="https://img.shields.io/docker/pulls/ralforion/orionbelt-semantic-layer-api?logo=docker&logoColor=white&color=2496ED" alt="Docker pulls"></a>
 <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.12+-blue.svg" alt="Python 3.12+"></a>
@@ -44,14 +44,14 @@ The same model serves every surface you already use. Four of them, and one model
 |---|---|---|---|
 | **PostgreSQL wire** | `5432` | Postgres protocol | [DuckDB](https://ralforion.com/orionbelt-semantic-layer/guide/duckdb/) via `ATTACH`, Tableau, [Dremio](https://ralforion.com/orionbelt-semantic-layer/guide/postgres-wire-bi-tools/#6-dremio-sql-runner-catalog-flip-calcite-quirks) as a federated source, Power BI, Superset, DBeaver, Metabase, `psql` |
 | **Arrow Flight SQL** | `8815` | gRPC + Arrow | [DuckDB](https://ralforion.com/orionbelt-semantic-layer/guide/duckdb/) via `adbc_scanner`, Tableau and Power BI through the Flight SQL JDBC/ODBC drivers, [ADBC](https://ralforion.com/orionbelt-semantic-layer/guide/adbc/) clients (Python, Go, Java) |
-| **REST** | `8000` | HTTP + JSON | your code, notebooks, `curl`, and the [8 PEP 249 drivers](https://ralforion.com/orionbelt-semantic-layer/drivers/) (which compile here, then execute on the warehouse directly) |
+| **REST** | `8000` | HTTP + JSON | your code, notebooks, `curl`, and the [9 PEP 249 drivers](https://ralforion.com/orionbelt-semantic-layer/drivers/) (which compile here, then execute on the warehouse directly) |
 | **MCP** | stdio / HTTP | Model Context Protocol | [AI agents](https://ralforion.com/agentic-ai-data-access.html): Claude, Cursor, Copilot, Windsurf |
 
 Both SQL surfaces speak [OBSQL](https://ralforion.com/orionbelt-semantic-layer/guide/semantic-ql/), so `SELECT "Region", "Total Sales" FROM sales_model` is the same query whichever one you came in through. ADBC is how you *use* the Flight SQL surface rather than a fifth surface of its own, and DuckDB is a client that can take either SQL surface.
 
-## Eight ways out
+## Nine ways out
 
-Compiles to **BigQuery, ClickHouse, Databricks, Dremio, DuckDB/MotherDuck, MySQL, PostgreSQL, and Snowflake.** The warehouse behind the model is independent of the surface in front of it: any of the four surfaces, against any of the eight dialects.
+Compiles to **BigQuery, ClickHouse, Databricks, Dremio, DuckDB/MotherDuck, MySQL, Oracle, PostgreSQL, and Snowflake.** The warehouse behind the model is independent of the surface in front of it: any of the four surfaces, against any of the nine dialects.
 
 **One query across databases (v3.0.0+).** A model's data objects can live in different databases, the orders in MySQL and the customers in PostgreSQL. A query that reads both is split into one query per database, run at once, and combined in an in-memory DuckDB. It returns the answer one database holding all the tables would return, or a named `FEDERATION_*` error, with a few exceptions that are not refused: text and NULL sorting, time zones, and text join keys between two engines that differ only in case, which MySQL matches and the combine step does not. See [Federated queries](https://ralforion.com/orionbelt-semantic-layer/guide/federation/) and the [results that can differ](https://ralforion.com/orionbelt-semantic-layer/guide/federation/#results-that-can-differ-from-one-database).
 
@@ -130,13 +130,13 @@ ORDER BY
   "Revenue Ratio" ASC
 ```
 
-You did not write the join path, the window function over an aggregate, the `NULLIF` guard, or one table name. Change `-d duckdb` to `-d snowflake` and the same two files compile for Snowflake, or for any of eight dialects.
+You did not write the join path, the window function over an aggregate, the `NULLIF` guard, or one table name. Change `-d duckdb` to `-d snowflake` and the same two files compile for Snowflake, or for any of nine dialects.
 
 **This is checked, not asserted.** 40 TPC-DS queries are built against a single OBML model and compared row by row against each engine's own reference SQL: 39 of 40 match on DuckDB at sf=1, 37 of 40 on ClickHouse at sf=10. Every one of the remaining differences traces to a reference variant rather than a compilation error, and each is documented. See [the sweep](https://ralforion.com/orionbelt-semantic-layer/examples/tpcds-sweep/), or the queries in [`examples/tpcds_queries/`](examples/tpcds_queries/).
 
 ### The same answer on every engine
 
-Compiling for eight engines is the easy part. The engines disagree about results, and a layer that only fixes the spelling of a function passes the disagreement through to your dashboard or your agent. OrionBelt pins the answer:
+Compiling for nine engines is the easy part. The engines disagree about results, and a layer that only fixes the spelling of a function passes the disagreement through to your dashboard or your agent. OrionBelt pins the answer:
 
 | Expression | What the engines do | What OrionBelt returns |
 |---|---|---|
@@ -231,7 +231,7 @@ Guides: [Business Rules](https://ralforion.com/orionbelt-semantic-layer/guide/bu
 
 ## Contents
 
-[Model the questions](#model-the-questions) · [Four ways in](#four-ways-in) · [Eight ways out](#eight-ways-out) · [Open and traceable](#open-and-traceable) · [What is a Context Layer?](#what-is-a-context-layer) · [Meaning, not just metrics](#meaning-not-just-metrics) · [Try it in 30 seconds](#try-it-in-30-seconds) · [Claude Desktop / MCP](#claude-desktop--mcp) · [Why OrionBelt?](#why-orionbelt) · [Features](#features) · [Example](#example) · [Documentation](#documentation) · [Roadmap](#status--roadmap) · [Commercial](#commercial-offerings) · [Development](#development)
+[Model the questions](#model-the-questions) · [Four ways in](#four-ways-in) · [Nine ways out](#nine-ways-out) · [Open and traceable](#open-and-traceable) · [What is a Context Layer?](#what-is-a-context-layer) · [Meaning, not just metrics](#meaning-not-just-metrics) · [Try it in 30 seconds](#try-it-in-30-seconds) · [Claude Desktop / MCP](#claude-desktop--mcp) · [Why OrionBelt?](#why-orionbelt) · [Features](#features) · [Example](#example) · [Documentation](#documentation) · [Roadmap](#status--roadmap) · [Commercial](#commercial-offerings) · [Development](#development)
 
 ---
 
@@ -407,7 +407,7 @@ Open [http://localhost:8080/docs](http://localhost:8080/docs) to explore the API
 # docker-compose.yml
 services:
   api:
-    image: ralforion/orionbelt-semantic-layer-api:3.2.0
+    image: ralforion/orionbelt-semantic-layer-api:3.3.1
     ports: ["8080:8080"]
     env_file: .env
     volumes:
@@ -416,7 +416,7 @@ services:
       MODEL_FILES: /app/models/my-model.obml.yml
 
   ui:
-    image: ralforion/orionbelt-semantic-layer-ui:3.2.0
+    image: ralforion/orionbelt-semantic-layer-ui:3.3.1
     ports: ["7860:7860"]
     environment:
       API_BASE_URL: http://api:8080
@@ -432,7 +432,7 @@ See [`.env.template`](.env.template) for the full environment variable reference
 > - `API_SERVER_HOST` is already `0.0.0.0` inside the container — no override needed.
 > - MCP via stdio does not work in Docker. Use the [MCP HTTP client](https://github.com/ralforion/orionbelt-semantic-layer-mcp) for containerized deployments.
 > - Mount models to `/app/models` (or any path) and set `MODEL_FILES` (comma-separated paths) to pre-load on startup.
-> - For production, pin a version tag (`:3.2.0`) rather than `:latest`.
+> - For production, pin a version tag (`:3.3.1`) rather than `:latest`.
 
 ### Claude Desktop / MCP
 
@@ -489,7 +489,7 @@ Full, two-sided comparisons, including where each of these tools is ahead: [dbt]
 
 ### SQL Compilation
 
-- **8 SQL Dialects** — BigQuery, ClickHouse, Databricks, Dremio, DuckDB/MotherDuck, MySQL, Postgres, Snowflake
+- **9 SQL Dialects** — BigQuery, ClickHouse, Databricks, Dremio, DuckDB/MotherDuck, MySQL, Oracle, Postgres, Snowflake
 - **Files and lakehouse tables** (v3.1.0+): Parquet, CSV and JSON files on disk or in object storage, and Apache Iceberg tables behind a REST catalog, read in place by a DuckDB data source
 - **AST-Based Generation** — custom SQL AST ensures correct, injection-safe SQL (not string templates)
 - **Star Schema & CFL** — automatic join resolution with Composite Fact Layer for multi-fact queries
@@ -613,7 +613,7 @@ GROUP BY "Customers"."COUNTRY"
 
 </details>
 
-Change `dialect` to `bigquery`, `clickhouse`, `databricks`, `dremio`, `duckdb`, `mysql`, or `snowflake` for dialect-specific SQL.
+Change `dialect` to `bigquery`, `clickhouse`, `databricks`, `dremio`, `duckdb`, `mysql`, `oracle`, or `snowflake` for dialect-specific SQL.
 
 ---
 
@@ -623,7 +623,7 @@ Change `dialect` to `bigquery`, `clickhouse`, `databricks`, `dremio`, `duckdb`, 
   <img src="https://raw.githubusercontent.com/ralforion/orionbelt-semantic-layer/main/docs/assets/ui-sqlcompiler-dark.png" alt="OrionBelt Gradio UI showing side-by-side OBML model editor and compiled SQL output" width="900">
 </p>
 
-- **SQL Compiler** — side-by-side OBML model and query editors with syntax highlighting, 8 dialect selector, one-click compilation with formatted SQL output and query explain
+- **SQL Compiler** — side-by-side OBML model and query editors with syntax highlighting, 9 dialect selector, one-click compilation with formatted SQL output and query explain
 - **Query Execution** — execute compiled queries against a connected database, view results with locale-aware number formatting, response metadata panel, TSV download and clipboard copy (requires `QUERY_EXECUTE=true`)
 - **ER Diagram** — interactive Mermaid ER diagram with zoom, column toggle, and download (MD/PNG/Turtle)
 - **Ontology Graph** — interactive vis-network visualization of the OBML graph (data objects, dimensions, measures, metrics, joins) with toggleable layers and adjustable node spacing
@@ -701,21 +701,20 @@ API_BASE_URL=http://remote-api:8080 orionbelt-ui           # point UI to a remot
 
 | Status | Area |
 |--------|------|
-| Shipped | 8 SQL dialects, REST API, MCP server, Gradio UI, DB-API drivers, Flight SQL, **PostgreSQL wire protocol (v2.5.0+)**: Tableau / DBeaver / Superset / Power BI / `psql` / **Dremio as a federated Postgres source**, OBSL/SPARQL, **Apache Ossie (OSI) 0.3 interop** with bidirectional schema validation, AI integrations (LangChain, CrewAI, ADK, etc.), model inheritance & extends, data types & numerical precision, timezone settings, grain & filter context overrides, **Trend Analysis**: partitioned rolling windows, `MetricType.WINDOW` for rank/lag/lead/ntile, 9 statistical aggregates (CORR, COVAR_*, REGR_*, STDDEV_*, VAR_*), **Unified authentication (v2.12.0)** across REST / Flight / pgwire / UI: `AUTH_MODE=api_key` with shared key store, pgwire SCRAM-SHA-256 + cleartext, **Artefacts Composability Resolution (ACR, v2.14.0)**: a `composables` endpoint that, given the query so far, returns which dimensions / measures / metrics can still be added (including CFL candidates), powering guided query building, **[`obsl` CLI](https://ralforion.com/orionbelt-semantic-layer/guide/cli/) (v2.17.0+)** for automation & CI/CD: `validate`, `compile`, `execute`, `describe`, `lineage`, `convert`, `rules` and more, in-process or against a server with `--server`, **[Federated queries](https://ralforion.com/orionbelt-semantic-layer/guide/federation/) (v3.0.0+)**: a model's data objects can live in different databases. A query reading more than one is split into one query per data source, run at once, and combined in an in-memory DuckDB, **[Files and lakehouse tables](https://ralforion.com/orionbelt-semantic-layer/guide/files-and-lakehouse/) (v3.1.0+)**: Parquet, CSV, JSON and Apache Iceberg read in place by a DuckDB data source, **[Sign-in through your identity provider](https://ralforion.com/orionbelt-semantic-layer/guide/authentication/) (v3.2.0+)**: `AUTH_MODE=oidc` with per-endpoint scopes on REST / Flight SQL / pgwire, queries that run as the signed-in user on Databricks / Snowflake / BigQuery, BI tokens for BI tools, and an audit log |
+| Shipped | 9 SQL dialects, REST API, MCP server, Gradio UI, DB-API drivers, Flight SQL, **PostgreSQL wire protocol (v2.5.0+)**: Tableau / DBeaver / Superset / Power BI / `psql` / **Dremio as a federated Postgres source**, OBSL/SPARQL, **Apache Ossie (OSI) 0.3 interop** with bidirectional schema validation, AI integrations (LangChain, CrewAI, ADK, etc.), model inheritance & extends, data types & numerical precision, timezone settings, grain & filter context overrides, **Trend Analysis**: partitioned rolling windows, `MetricType.WINDOW` for rank/lag/lead/ntile, 9 statistical aggregates (CORR, COVAR_*, REGR_*, STDDEV_*, VAR_*), **Unified authentication (v2.12.0)** across REST / Flight / pgwire / UI: `AUTH_MODE=api_key` with shared key store, pgwire SCRAM-SHA-256 + cleartext, **Artefacts Composability Resolution (ACR, v2.14.0)**: a `composables` endpoint that, given the query so far, returns which dimensions / measures / metrics can still be added (including CFL candidates), powering guided query building, **[`obsl` CLI](https://ralforion.com/orionbelt-semantic-layer/guide/cli/) (v2.17.0+)** for automation & CI/CD: `validate`, `compile`, `execute`, `describe`, `lineage`, `convert`, `rules` and more, in-process or against a server with `--server`, **[Federated queries](https://ralforion.com/orionbelt-semantic-layer/guide/federation/) (v3.0.0+)**: a model's data objects can live in different databases. A query reading more than one is split into one query per data source, run at once, and combined in an in-memory DuckDB, **[Files and lakehouse tables](https://ralforion.com/orionbelt-semantic-layer/guide/files-and-lakehouse/) (v3.1.0+)**: Parquet, CSV, JSON and Apache Iceberg read in place by a DuckDB data source, **[Sign-in through your identity provider](https://ralforion.com/orionbelt-semantic-layer/guide/authentication/) (v3.2.0+)**: `AUTH_MODE=oidc` with per-endpoint scopes on REST / Flight SQL / pgwire, queries that run as the signed-in user on Databricks / Snowflake / BigQuery, BI tokens for BI tools, and an audit log |
 | Planned | DDL view generation (CREATE VIEW from queries), additional dialects, additional BI tool integrations, pre-aggregation / materialization layer |
 
 ---
 
 ## Commercial Offerings
 
-OrionBelt Semantic Layer is source-available under BUSL-1.1 until its Apache-2.0 conversion — the free distribution has full parity on the shipped v2.6 surface and is production-grade for self-hosted use. For teams that want production support, a managed runtime, or embedded analytics terms, RALFORION offers:
+OrionBelt Semantic Layer is source-available under BUSL-1.1, and each version converts to Apache-2.0 four years after its release. Every feature ships under it; there is no paid feature tier. You may use it for free, including in production and inside your company. RALFORION offers:
 
-- **Embedded analytics license** — relicensing terms for shipping OBSL inside a commercial product
-- **Commercial cloud offering** — managed OrionBelt runtime with SLAs
-- **Enterprise features** — capabilities tailored for enterprise deployments
-- **Consulting + support** — implementation, modeling, and production support
+- **Commercial license**: for production use as part of a commercial product or service for others, for example embedded analytics in a SaaS product, or a service that runs OBSL behind the scenes (see [License](#license))
+- **Commercial cloud offering**: a managed OrionBelt runtime with SLAs
+- **Consulting and support**: implementation, modeling and production support
 
-Contact [RALFORION d.o.o.](https://ralforion.com) for details.
+Contact [RALFORION d.o.o.](https://ralforion.com) for details, or licensing@ralforion.com for a commercial license.
 
 ---
 
@@ -786,13 +785,17 @@ nothing about whether that action belongs in this repo at all.
 
 Copyright © 2025-2026 [RALFORION d.o.o.](https://ralforion.com)
 
-OrionBelt® is a registered trademark of RALFORION d.o.o.
+OrionBelt® is a trademark registered in the European Union (EUTM 019338987), owned by Ralf Becher and RALFORION d.o.o.
 
-Licensed under the [Business Source License 1.1](LICENSE) (SPDX: `BUSL-1.1`). Each version converts to the Apache License 2.0 four years after its first public release; versions up to 3.2.0, released with a fixed Change Date, convert on 2030-03-16 at the latest.
+Licensed under the [Business Source License 1.1](LICENSE) (SPDX: `BUSL-1.1`). You may use it for free, including in production and inside your company. Using it in production as part of a commercial product or service for others, including running it behind the scenes, requires a commercial license from RALFORION. Deliverables you make with it, such as semantic models, queries or reports, stay free when OrionBelt is not part of the delivery, the recipients do not use it themselves, for example by submitting requests or input for it to process, and the delivery is not made as part of an ongoing service, such as a subscription, data feed or API, that runs OrionBelt to produce it. Services that help a client run it themselves stay free too. Each version converts to the Apache License 2.0 four years after its first public release; versions up to 3.2.0, released with a fixed Change Date, convert on 2030-03-16 at the latest.
 
 Third-party works redistributed by OrionBelt, and their terms, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
+Some parts are licensed for reuse in other work: the agent-framework integrations in [`integrations/`](integrations/), the [`examples/`](examples/) and the JSON Schemas in [`schema/`](schema/) under the [Apache License 2.0](LICENSES/Apache-2.0.txt), and the OBSL vocabulary in [`ontology/`](ontology/) under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The Apache Ossie converter in [`packages/osi-orionbelt`](packages/osi-orionbelt/) is Apache-2.0 as well. Each of these folders has its own LICENSE file.
+
 By contributing to this project, you agree to the [Contributor License Agreement](CLA.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
+
+The [licensing FAQ](https://ralforion.com/licensing.html) explains with examples what needs a commercial license, and the [trademark policy](https://ralforion.com/trademarks.html) how the OrionBelt and RALFORION names and logos may be used.
 
 For commercial licensing inquiries, contact: licensing@ralforion.com
 

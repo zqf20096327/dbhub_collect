@@ -25,7 +25,7 @@ analytics into one self-hosted stack.
 - **Job execution lifecycle**: queued, running, completed, failed, and canceled jobs with automatic retry handling for system failures and safe explanations for terminal failures and cancellations.
 - **Retained job logs**: ClickHouse-backed logs, Meilisearch-backed search, raw log download, stream filtering, shareable line selections, and Server-Sent Events for live output.
 - **Retention controls**: per-workflow log retention with explicit behavior for non-log-producing or retention-disabled workflows.
-- **Notifications and analytics**: user notifications, workflow/job analytics, generated log counts, and execution duration summaries.
+- **Notifications and analytics**: user notifications, workflow/job analytics, captured log counts, and execution duration summaries.
 - **Security by default in compose**: generated certificates, TLS/mTLS across infrastructure and gRPC services, CSRF-protected session cookies, and Ed25519 JWTs for service authorization.
 - **Observability**: OpenTelemetry traces, metrics, and logs exported to the bundled Grafana OTEL LGTM stack, with a pre-provisioned Chronoverse dashboard.
 
@@ -67,8 +67,8 @@ For the full event flow and replay-safety model, see the
 - `scheduling-worker`: scans due workflows and creates replay-safe job dispatch events.
 - `workflow-worker`: processes workflow build events, resolves container image digests, and performs owner-aware cleanup.
 - `execution-worker`: claims leased jobs, routes container execution to the assigned runtime endpoint, renews leases, publishes logs, and recovers expired leases.
-- `joblogs-processor`: batches log events into ClickHouse and Meilisearch when retention is enabled.
-- `analytics-processor`: consumes workflow, job, and log events into analytics tables with dedupe.
+- `joblogs-processor`: stores retained logs in ClickHouse and indexes them in Meilisearch.
+- `analytics-processor`: deduplicates workflow and job events and updates their aggregates.
 - `outbox-relay`: publishes transactional outbox events to Kafka with processing leases, retries, dead handling, and cleanup.
 - `database-migration`: applies PostgreSQL, ClickHouse, and Meilisearch schema/index migrations.
 
@@ -107,7 +107,7 @@ scripts/compose/up.sh
 ```
 
 Compose automatically reloads the gitignored `.env` file for later commands
-and restarts. Preserve it while existing encrypted sessions must remain valid.
+and restarts. Preserve it while existing encrypted sessions or stored workflows must remain valid. Changing `WORKFLOW_PAYLOAD_ENCRYPTION_SECRET` makes stored payloads undecryptable, even after every session has expired. If the key is written as an interpolation such as `${PAYLOAD_KEY}`, keep the referenced variable exported with the same value whenever Compose runs, or inline the literal key.
 
 Development defaults expose internal ports for debugging:
 
@@ -135,15 +135,19 @@ export CLICKHOUSE_PASSWORD="$(openssl rand -hex 24)"
 export MEILI_MASTER_KEY="$(openssl rand -hex 32)"
 export CRYPTO_SECRET="$(openssl rand -hex 16)"
 export SERVER_CSRF_HMAC_SECRET="$(openssl rand -hex 32)"
+export WORKFLOW_PAYLOAD_ENCRYPTION_SECRET="$(openssl rand -hex 16)"
 export GF_SECURITY_ADMIN_PASSWORD="$(openssl rand -hex 24)"
 export KAFKA_SSL_KEYSTORE_PASSWORD="$(openssl rand -hex 32)"
 export KAFKA_SSL_TRUSTSTORE_PASSWORD="$(openssl rand -hex 32)"
 COMPOSE_FILE=compose.prod.yaml scripts/compose/up.sh
 ```
 
-Set all eight values in the shell or copy `.env.example` to `.env` and fill it.
+Set all nine values in the shell or copy `.env.example` to `.env` and fill it.
 Persist them in your secret manager and reuse them across server restarts.
-`CRYPTO_SECRET` and `SERVER_CSRF_HMAC_SECRET` must be distinct;
+`CRYPTO_SECRET` and `SERVER_CSRF_HMAC_SECRET` must be distinct, and
+`WORKFLOW_PAYLOAD_ENCRYPTION_SECRET` must be a separate persistent 32-byte
+value known only to workflows-service (losing it makes stored workflow
+payloads undecryptable);
 startup rejects empty values and reuse of one value for both purposes in any
 environment.
 

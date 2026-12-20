@@ -1,300 +1,145 @@
-<!-- <p align="center">
-  <img src="docs/screenshots/wechat-group.png" alt="GopherForge 微信交流群二维码" width="400" /><br/>
-  <strong>📱 欢迎加群 · 加我拉群，一起交流使用与开发</strong>
-</p> -->
-
-# 🚀 GopherForge · Go 微服务管理与业务平台
-
-**GopherForge**（曾用名 `go-admin-kit`）是一套**开源的企业级 Go 微服务管理与业务平台**：后端 Go + Gin 按域拆分 **16 个 Go 服务**（认证 / RBAC / 系统 / 审计 / 文件 / 监控 / 通知 / AI / BPM / 支付等底座，以及 IM 客服、呼叫中心、CRM、公众号、工单、可见度业务线），前端 React 19 + Ant Design 6，Traefik 网关统一鉴权，自带 RBAC 权限、多租户、审计日志、系统监控与代码生成器，`make compose-up` 一条命令拉起全栈（数据栈与应用栈分离，重建应用不触碰数据）。
-
-> 0.x 阶段项目：API、数据库表结构和生成代码格式仍可能调整。最新正式版见下方 **Release 徽章** 与 [CHANGELOG](CHANGELOG.md)，升级注意事项见[文档站 · 版本升级](https://superiorchuo.github.io/gopherforge/docs/reference/upgrade)；上线前请按部署文档完成密钥替换、迁移备份和回滚演练。
->
-> 本版新增网关策略发布、告警和事件回放。从 v0.8.0 升级前，请备份数据库并在隔离副本演练。查看 [v0.9.0 发行说明](https://github.com/SuperiorChuo/gopherforge/releases/tag/v0.9.0)。
-
-- **适合谁**：需要快速搭建企业内部管理平台 / SaaS 管理后台的 Go 团队；前端更熟 React 而不想用 Vue 的团队；想要真微服务架构（而非单体）作为起点、又不想背业务包袱的项目。
-- **和同类有何不同**：底座与业务域分层、业务线可按需裁剪——对比 gin-vue-admin、go-admin、RuoYi 系见 [同类项目对比](docs/comparison.md)。
-- **多快能跑起来**：克隆后 `make compose-up`，拉起网关 + 16 服务 + 前端 + PostgreSQL/Redis/NATS（所需时间取决于机器资源与镜像下载）；或先玩 [在线 Demo](https://superiorchuo.github.io/gopherforge/)（纯前端假数据，任意账号可登录）。
-
 <p align="center">
-  <strong>✨ 企业级微服务中台 · 底座 + 业务域一体 · 开箱即用 ✨</strong><br/>
-  🐹 Go + Gin &nbsp;·&nbsp; ⚛️ React + Ant Design &nbsp;·&nbsp; 🧩 Traefik 网关 + 16 服务
+  <a href="https://superiorchuo.github.io/gopherforge/docs/"><picture><source media="(max-width: 655px) and (prefers-color-scheme: dark)" srcset="docs/readme/cover-mobile-dark.webp" /><source media="(max-width: 655px)" srcset="docs/readme/cover-mobile.webp" /><source media="(prefers-color-scheme: dark)" srcset="docs/readme/cover-dark.webp" /><img src="docs/readme/cover.webp" alt="GopherForge · 开源 Go 微服务脚手架与 React 管理台 · v2.4.0" width="100%" /></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://superiorchuo.github.io/gopherforge/"><strong>🖥️ 在线体验 Demo →</strong></a> · <a href="https://superiorchuo.github.io/gopherforge/docs/"><strong>📖 文档站</strong></a> · <a href="README.en.md">English</a><br/>
-  <sub>纯前端演示模式（假数据，任意账号可登录）；完整功能克隆后 <code>make compose-up</code> 一键启动，或直接拉 ghcr 官方多架构镜像；版本说明见 <a href="CHANGELOG.md">CHANGELOG</a></sub>
+  <a href="https://superiorchuo.github.io/gopherforge/"><img src="docs/readme/demo.png" alt="在线体验" width="128" /></a>
+  <a href="#快速开始"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/start-dark.png" /><img src="docs/readme/start.png" alt="快速开始" width="126" /></picture></a>
+  <a href="https://superiorchuo.github.io/gopherforge/docs/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/docs-dark.png" /><img src="docs/readme/docs.png" alt="开发文档" width="116" /></picture></a>
+  <a href="https://github.com/SuperiorChuo/gopherforge/wiki"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/wiki-dark.png" /><img src="docs/readme/wiki.png" alt="Wiki" width="86" /></picture></a>
+  <a href="README.en.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/english-dark.png" /><img src="docs/readme/english.png" alt="English" width="102" /></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/SuperiorChuo/gopherforge/releases/latest"><img src="https://img.shields.io/github/v/release/SuperiorChuo/gopherforge?logo=github&label=Release&color=2ea44f" alt="Latest Release" /></a>
-  <a href="https://github.com/SuperiorChuo/gopherforge/actions/workflows/ci.yml"><img src="https://github.com/SuperiorChuo/gopherforge/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?logo=open-source-initiative&logoColor=white" alt="License" /></a>
-  <a href="https://github.com/SuperiorChuo/gopherforge"><img src="https://img.shields.io/github/stars/SuperiorChuo/gopherforge?style=flat&logo=github" alt="Stars" /></a>
-  <a href="https://github.com/SuperiorChuo/gopherforge/network/members"><img src="https://img.shields.io/github/forks/SuperiorChuo/gopherforge?style=flat&logo=github" alt="Forks" /></a>
-  <a href="https://github.com/SuperiorChuo/gopherforge/issues"><img src="https://img.shields.io/github/issues/SuperiorChuo/gopherforge?logo=github" alt="Issues" /></a>
-  <img src="https://img.shields.io/badge/PRs-Welcome-brightgreen.svg?logo=git&logoColor=white" alt="PRs Welcome" />
+  <strong>GopherForge</strong> 内置认证、权限与审计。审批、工单、客服和 AI 助手可按需接入。
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/🐹_Go-1.27.4-00ADD8?logo=go&logoColor=white" alt="Go" />
-  <img src="https://img.shields.io/badge/Gin-1.12-08A4E0?logo=go&logoColor=white" alt="Gin" />
-  <img src="https://img.shields.io/badge/GORM-1.31-00ADD8?logo=go&logoColor=white" alt="GORM" />
-  <img src="https://img.shields.io/badge/🔐_JWT-v5-000000?logo=jsonwebtokens&logoColor=white" alt="JWT" />
-  <img src="https://img.shields.io/badge/🐘_PostgreSQL-18-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/🔴_Redis-8-DC382D?logo=redis&logoColor=white" alt="Redis" />
-  <img src="https://img.shields.io/badge/goose-migrations-2E8B57?logo=databricks&logoColor=white" alt="goose" />
+  <a name="控制台预览"></a><a href="https://superiorchuo.github.io/gopherforge/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/showcase-dark.webp" /><img src="docs/readme/showcase.webp" alt="管理台概览与 Traefik 网关拓扑，点击进入在线演示" width="100%" /></picture></a>
+  <br />
+  <sub>在线演示使用模拟数据，体验时请填写虚构的账号和密码。</sub>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/⚛️_React-19-61DAFB?logo=react&logoColor=black" alt="React" />
-  <img src="https://img.shields.io/badge/📘_TypeScript-5%2B-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/⚡_Vite-8-646CFF?logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/🎨_Ant%20Design-6-0170FE?logo=antdesign&logoColor=white" alt="Ant Design" />
-  <img src="https://img.shields.io/badge/Redux%20Toolkit-2-764ABC?logo=redux&logoColor=white" alt="Redux Toolkit" />
-  <img src="https://img.shields.io/badge/React%20Router-7-CA4245?logo=reactrouter&logoColor=white" alt="React Router" />
-  <img src="https://img.shields.io/badge/Axios-HTTP-5A29E4?logo=axios&logoColor=white" alt="Axios" />
-</p>
+<a name="界面预览"></a>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/🚪_Traefik-Gateway-24A1C1?logo=traefikproxy&logoColor=white" alt="Traefik" />
-  <img src="https://img.shields.io/badge/📡_NATS-JetStream-27AAE1?logo=natsdotio&logoColor=white" alt="NATS" />
-  <img src="https://img.shields.io/badge/🐳_Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/📜_OpenAPI-3.1-6BA539?logo=openapiinitiative&logoColor=white" alt="OpenAPI" />
-  <img src="https://img.shields.io/badge/📈_Prometheus-E6522C?logo=prometheus&logoColor=white" alt="Prometheus" />
-  <img src="https://img.shields.io/badge/📊_Grafana-F46800?logo=grafana&logoColor=white" alt="Grafana" />
-  <img src="https://img.shields.io/badge/⚙️_GitHub%20Actions-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions" />
-</p>
+<details>
+<summary>浏览 10 张界面截图 · 组织架构、网关拓扑、AI 助手、权限追踪等</summary>
 
----
+<table>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/org-chart.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/org-chart-light.png" />
+        <img alt="HR 组织架构图" src="docs/screenshots/org-chart.png" />
+      </picture>
+      <p align="center"><sub>组织架构与汇报关系</sub></p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/gateway-topology.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/gateway-topology-light.png" />
+        <img alt="Traefik 网关拓扑" src="docs/screenshots/gateway-topology.png" />
+      </picture>
+      <p align="center"><sub>网关拓扑与健康监控</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/ai-agents.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/ai-agents-light.png" />
+        <img alt="AI Agent 工作台" src="docs/screenshots/ai-agents.png" />
+      </picture>
+      <p align="center"><sub>AI 助手与审批收件箱</sub></p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/perm-trace.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/perm-trace-light.png" />
+        <img alt="权限裁决溯源图" src="docs/screenshots/perm-trace.png" />
+      </picture>
+      <p align="center"><sub>权限来源追踪</sub></p>
+    </td>
+  </tr>
 
-## ✨ 为什么选 GopherForge
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/login.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/login-light.png" />
+        <img alt="登录页" src="docs/screenshots/login.png" />
+      </picture>
+      <p align="center"><sub>租户登录与两步验证</sub></p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/users.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/users-light.png" />
+        <img alt="用户管理" src="docs/screenshots/users.png" />
+      </picture>
+      <p align="center"><sub>用户与组织权限管理</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/roles.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/roles-light.png" />
+        <img alt="角色与数据范围" src="docs/screenshots/roles.png" />
+      </picture>
+      <p align="center"><sub>角色与数据范围控制</sub></p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/mysql.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/mysql-light.png" />
+        <img alt="数据库监控" src="docs/screenshots/mysql.png" />
+      </picture>
+      <p align="center"><sub>PostgreSQL 与资源监控</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard.png" />
+        <img alt="管理台概览" src="docs/screenshots/dashboard-light.png" />
+      </picture>
+      <p align="center"><sub>管理台概览</sub></p>
+    </td>
+    <td width="50%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/redis.png" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/redis-light.png" />
+    <img alt="Redis 监控" src="docs/screenshots/redis.png" />
+  </picture>
+<p align="center"><sub>Redis 监控</sub></p>
+    </td>
+  </tr>
+</table>
 
-| 亮点 | 说明 |
-|:-----|:-----|
-| 🧩 **底座 + 业务域** | 基础设施服务（认证/RBAC/系统/日志/文件/监控/通知）之外，内置 IM 客服、呼叫中心、CRM、公众号、AI 增强等业务域，可按需裁剪。 |
-| ⚠️ **边界清晰** | IM / 呼叫 / CRM / 公众号 / 工单 / 可见度为实验业务线（API 与表结构可能调整）；支付当前仅 mock 渠道，微信/支付宝适配器尚未实现。 |
-| ⚛️ **前端统一** | React + Ant Design 深空/亮色双主题，一套视觉语言（渐变卡片墙 + 抽屉）。 |
-| 🐳 **开箱即用** | Docker Compose 一键拉起依赖、网关/服务与前端；内置 RBAC、日志、监控、迁移。 |
-| 🏗️ **工程完备** | CI、OpenAPI、健康检查、Prometheus、可选链路追踪与对象存储。 |
-| 🛠️ **易扩展** | 加业务能力 = 加一个微服务 + 网关标签，不污染底座。 |
+</details>
 
----
+## 快速开始
 
-## 🖼️ 项目截图
-
-| 页面 | 🌌 深空暗色 | ☁️ 白蓝亮色 |
-| --- | --- | --- |
-| 🔐 登录页 | ![深空暗色登录页](docs/screenshots/login.png) | ![白蓝亮色登录页](docs/screenshots/login-light.png) |
-| 📊 系统概览 | ![深空暗色系统概览](docs/screenshots/dashboard.png) | ![白蓝亮色系统概览](docs/screenshots/dashboard-light.png) |
-| 👥 用户管理 | ![深空暗色用户管理](docs/screenshots/users.png) | ![白蓝亮色用户管理](docs/screenshots/users-light.png) |
-| 🛡️ 角色管理 | ![深空暗色角色管理](docs/screenshots/roles.png) | ![白蓝亮色角色管理](docs/screenshots/roles-light.png) |
-| 🐘 数据库监控 | ![深空暗色数据库监控](docs/screenshots/mysql.png) | ![白蓝亮色数据库监控](docs/screenshots/mysql-light.png) |
-| 🔴 Redis 监控 | ![深空暗色 Redis 监控](docs/screenshots/redis.png) | ![白蓝亮色 Redis 监控](docs/screenshots/redis-light.png) |
-
-> 截图来自真实运行界面，统一使用桌面视口。
-
----
-
-## 🧰 技术栈全景
-
-### 🐹 后端
-
-| 层级 | 技术 | 说明 |
-|------|------|------|
-| 语言 | **Go 1.27** | 高性能、强类型；采用 generic methods 与新版标准库 |
-| HTTP | **Gin** | 路由与中间件 |
-| ORM | **GORM** + **pgx** | PostgreSQL 访问 |
-| 迁移 | **goose** | 版本化 SQL 迁移 |
-| 认证 | **JWT v5** | Access / Refresh、吊销与轮转 |
-| 缓存 | **Redis 8** | 限流、在线用户、黑名单等 |
-| 数据库 | **PostgreSQL 18** | 主存储（pgvector 镜像便于扩展） |
-
-### ⚛️ 前端
-
-| 层级 | 技术 | 说明 |
-|------|------|------|
-| 框架 | **React 19** | 现代并发渲染 |
-| 语言 | **TypeScript** | 类型安全 |
-| 构建 | **Vite 8** | 极速开发与构建 |
-| UI | **Ant Design 6** | 企业级组件库 |
-| 状态 | **Redux Toolkit** | 可预测状态 |
-| 路由 | **React Router 7** | 客户端路由 |
-| 请求 | **Axios** | 拦截器 / Token 刷新 |
-
-### 🧩 微服务架构（`microservices/`）
-
-| 组件 | 技术 | 说明 |
-|------|------|------|
-| 网关 | **Traefik** | 路由、ForwardAuth 统一验签 |
-| 消息 | **NATS JetStream** | 登录事件解耦 |
-| 服务 | 底座 auth / identity / system / audit / file / monitor / ai / notify / bpm / pay · 业务线 im / cc / crm / mp / visibility / ticket | 共 **16 个 Go 服务进程**（AI 服务内嵌 worker，无独立 worker 容器；migrate 复用 monitor 镜像），另有 `services/shared` 公共库 |
-| 契约 | **OpenAPI 3.1** | 从路由生成 + 前端类型 |
-
-### 🔭 可观测与存储（可选）
-
-| 组件 | 技术 |
-|------|------|
-| 指标 | **Prometheus** 📈（+ node_exporter 主机指标） |
-| 看板 | **Grafana** 📊 |
-| 告警 | **Alertmanager** 🚨（分组去抖 → 站内信闭环） |
-| 链路 | **OpenTelemetry** + Jaeger 🔭 |
-| 对象存储 | **MinIO**（S3 兼容） 📦 |
-
-### ⚙️ 工程化
-
-| 项 | 技术 |
-|----|------|
-| 容器 | **Docker Compose** 🐳 |
-| CI | **GitHub Actions** ⚙️ |
-| 提交规范 | **全中文** Conventional 风格（见 `CONTRIBUTING.md`） |
-
----
-
-## ✅ 功能矩阵
-
-| 能力 | 状态 |
-|------|:----:|
-| 🔐 登录 / 邀请制注册 / JWT 刷新与撤销 / 验证码 / TOTP / OAuth | ✅ |
-| 🪪 OAuth2 授权服务端 + OIDC（authorization_code+PKCE / client_credentials / id_token / JWKS / 发现文档，控制台管理应用与令牌） | ✅ |
-| 🛡️ RBAC（用户、角色、权限、部门、菜单） | ✅ |
-| 🏢 多租户（共享库 + tenant_id，登录带租户码；租户开通自动建初始管理员、级联删除、租户级设置覆盖） | ✅ |
-| 📚 字典、公告、系统设置（DB 热配置）、在线用户 | ✅ |
-| 📝 登录日志 / 操作日志 / 审计日志（可选按保留天数自动清理） | ✅ |
-| 📁 文件上传（MinIO / 本地） | ✅ |
-| 📨 短信管理（渠道 provider 可插拔 + 模板 + 发送日志；服务间内部发送契约 `SYSTEM_INTERNAL_TOKEN` 门控） | ✅ |
-| 🖥️ 服务器 / PostgreSQL / Redis / 定时任务监控（60s 采样历史趋势 1h/24h/7d） | ✅ |
-| ❤️ 健康检查、Prometheus metrics、微服务健康总览（并发探测各服务 ready） | ✅ |
-| 🚨 告警（Prometheus 规则 + Alertmanager → 站内信；monitor 内置告警规则引擎：阈值规则 / 状态机 / 多通道通知（邮件 · 站内信 · 企业微信）+ 静默期 / 规则与事件管理页） | ✅ |
-| 💓 任务中心（分布式任务心跳上报 `shared/pkg/jobbeat`，超期即亮红） | ✅ |
-| 📋 审批流引擎（仿钉钉设计器 / 流程表单零代码发起 / 会签或签依次 / 条件分支 / 超时自动动作 / 加签委派 / 审批统计 / 终态回调） | ✅ |
-| 🚪 Traefik 网关 + ForwardAuth | ✅ |
-| 📡 NATS 登录事件 | ✅ |
-| 🤖 AI（模型配置 AES-GCM 加密 / 内嵌 agent worker / 用量与配额） | ✅ |
-| 🔔 通知中心（站内信 / 模板 / 多渠道） | ✅ |
-| 💬 IM 智能客服（访客组件 / 坐席工作台 / 知识库 / 敏感词） | 🧪 |
-| ☎️ 呼叫中心（FreeSWITCH 媒体 + control-api；完整验收需部署侧 `CC_FS_API_BASE` 与媒体环境） | 🧪 |
-| 🤝 CRM（线索 / 客户 / 商机 / 合同回款） | 🧪 |
-| 📱 公众号运营 | 🧪 |
-| 🎫 工单 | 🧪 |
-| 👁️ AI 可见度 | 🧪 |
-| 💳 支付中心（**仅 mock 渠道**：隔离测试/演示；微信/支付宝适配器尚未实现，配商户凭据不能真实收款） | ⚠️ |
-| 🐳 官方多架构镜像（amd64/arm64）/ Compose 一键启动 | ✅ |
-
-> 🧪 = 实验业务线：API 与表结构可能调整，生产采用前请单独评估；⚠️ = 能力边界，随版本一并知悉。
-
----
-
-## 🗺️ 架构总览
-
-```mermaid
-flowchart LR
-    B["🌐 浏览器"] --> GW["🚪 Traefik 网关 :8000"]
-
-    subgraph MS["🧩 microservices/"]
-        AUTH["🔐 auth"]
-        IDT["👥 identity"]
-        SYS["📚 system"]
-        AUD["📝 audit"]
-        FILE["📁 file"]
-        MON["📈 monitor · 迁移/兜底"]
-        AI["🤖 ai · 模型/worker"]
-        NTF["🔔 notify"]
-        BPM["✅ bpm · 审批流"]
-        PAY["💳 pay · mock 渠道"]
-    end
-
-    subgraph BIZ["🧪 业务线（实验）"]
-        IMS["💬 im 客服"]
-        CCS["☎️ cc 呼叫"]
-        CRMS["🤝 crm"]
-        MPS["📱 mp 公众号"]
-        VIS["👁️ visibility"]
-        TKT["🎫 ticket"]
-    end
-
-    GW -. "ForwardAuth 统一验签" .-> AUTH
-    GW --> AUTH & IDT & SYS & AUD & FILE & MON & AI & NTF & BPM & PAY
-    GW --> BIZ
-
-    subgraph INFRA["🗄️ 共享基础设施"]
-        PG[("🐘 PostgreSQL 18 + pgvector")]
-        RD[("🔴 Redis 8")]
-        NATS["📡 NATS JetStream"]
-        MC["📦 MinIO"]
-    end
-
-    MS --- PG & RD
-    AUTH -- "登录事件" --> NATS -- "持久消费" --> AUD
-    FILE --- MC
-```
-
-- 业务服务只信任网关注入的 `X-Auth-*` 头，宿主机端口默认只绑 loopback，外部流量一律经网关。
-- `monitor` 持有 `PathPrefix(/api)` 兜底路由（priority 1），并负责共享 goose 迁移。
-- 呼叫媒体面 `freeswitch-cc/` 独立 compose（FreeSWITCH + control-api），由中台 `cc` 服务控制、事件 HMAC 回传；AI worker 内嵌于 `ai` 服务。
-
----
-
-## 📂 仓库结构
-
-```text
-gopherforge/
-├── microservices/                 # 🧩 微服务中台
-│   ├── services/
-│   │   ├── auth/                  # 🔐 认证、令牌、网关验签
-│   │   ├── identity/              # 👥 用户 / 角色 / 权限 / 部门
-│   │   ├── system/                # 📚 菜单 / 字典 / 公告 / 设置
-│   │   ├── audit/                 # 📝 日志与事件消费
-│   │   ├── file/                  # 📁 文件与 uploads
-│   │   ├── monitor/               # 📈 监控、健康、共享迁移、兜底
-│   │   ├── ai/                    # 🤖 模型管理 / 内嵌 agent worker
-│   │   ├── notify/                # 🔔 站内信 / 模板 / 渠道
-│   │   ├── bpm/                   # ✅ 轻量审批流引擎
-│   │   ├── pay/                   # 💳 支付中心（仅 mock 渠道）
-│   │   ├── im/  cc/  crm/         # 🧪 实验业务线：客服 / 呼叫 / CRM
-│   │   ├── mp/  visibility/  ticket/  # 🧪 公众号 / AI 可见度 / 工单
-│   │   └── shared/                # 🧰 跨服务共享包（日志/响应/脱敏）
-│   ├── web/                       # ⚛️ React + Ant Design
-│   ├── docker-compose.yml
-│   └── README.md
-├── freeswitch-cc/                 # ☎️ FreeSWITCH 媒体 + control-api（独立 compose）
-├── platform/deploy/               # 🔭 Prometheus / Grafana / OTel
-├── docs/                          # 📖 工程文档
-│   ├── PRODUCT_LINES.md
-│   └── design/                    # 数据边界 / 多租户等专项设计
-├── CONTRIBUTING.md                # 🤝 贡献与提交规范
-└── LOCAL_SETUP.md                 # 💻 本地联调摘要
-```
-
----
-
-## 🚀 快速开始
-
-### 📋 环境要求
-
-- 🐳 [Docker Desktop](https://www.docker.com/products/docker-desktop/)
-- 可选本地开发：🐹 Go **1.27.4+**、📦 Node.js **20.19+ / 22.12+**（推荐 24）、npm
-
-### 🧩 微服务版
+在独立的 Linux 测试环境中准备 Git、Make、Docker Engine 24+ 和 Docker Compose v2。首次启动请使用空数据卷，系统会自动建库并执行迁移。
 
 ```bash
-git clone --branch v0.9.0 https://github.com/SuperiorChuo/gopherforge.git
-cd gopherforge/microservices
-cp .env.example .env
-cd .. && make compose-up      # 自动：共享网络 → infra 数据栈 → 应用栈
+git clone --depth 1 --branch v2.4.0 https://github.com/SuperiorChuo/gopherforge.git
+cd gopherforge
+cp -n microservices/.env.example microservices/.env
+# 核对 microservices/.env 中的端口与密钥后启动
+make compose-up
 ```
 
-也可以从 GHCR 拉取 `v0.9.0` 官方镜像，支持 `linux/amd64` 和 `linux/arm64`。
+在测试机上打开 `http://localhost:8000`，使用开发账号 `admin` / `admin123` 登录并立即修改密码。[查看完整步骤 →](https://github.com/SuperiorChuo/gopherforge/wiki/快速开始)
 
-```bash
-cd microservices
-export IMAGE_PREFIX=ghcr.io/superiorchuo/gopherforge/go-admin-kit
-export IMAGE_TAG=v0.9.0
-docker compose pull && docker compose up -d --no-build
-```
+## 启动方式与访问地址
 
-> 生产部署（Nginx/HTTPS、密钥、备份、升级回滚）见 [文档站 · 生产部署](https://superiorchuo.github.io/gopherforge/docs/reference/deployment)。
+`make compose-up` 会创建共享网络，先启动 PostgreSQL、Redis 和 NATS，再构建应用。`make compose-down` 只停止并移除应用栈容器，数据栈继续运行。以下替代方案从仓库根目录执行，先按[快速开始](#快速开始)准备好 `microservices/.env`。
 
-不用 make 的话，等价的三条命令（数据栈与应用栈分离，重建应用不碰数据）：
+<details>
+<summary>不用 Make，直接运行 Docker Compose</summary>
 
 ```bash
 cd microservices
@@ -304,139 +149,196 @@ docker compose -p go-admin-kit-infra -f docker-compose.infra.yml up -d
 docker compose --profile compose-fallback up -d --build
 ```
 
-| 入口 | 地址 |
-|------|------|
-| 🚪 统一网关（推荐） | http://localhost:8000 |
-| ⚛️ 前端直连 | http://localhost:3000 |
-| ❤️ 健康检查 | http://localhost:8000/api/v1/health/ready |
-| 🔐 认证服务调试 | http://localhost:8082 |
+</details>
 
-更多 👉 [microservices/README.md](microservices/README.md)
+<details>
+<summary>从 GHCR 拉取预构建镜像</summary>
 
-### 🔑 默认账号（仅本地开发）
-
-| 用户名 | 密码 |
-|--------|------|
-| `admin` | `admin123` |
-
-> ⚠️ 生产环境请立即修改密码，并替换 `.env` 中的 `JWT_SECRET`、数据库与中间件密钥。
-
----
-
-## 🔌 端口一览
-
-| 用途 | 端口 |
-|------|------|
-| 前端 | `3000`（推荐走网关 `8000`） |
-| API | 经网关 `8000` / 各服务调试 `8081+` |
-| PostgreSQL | `5432` |
-| Redis | `6379` |
-
-冲突时在 `microservices/.env` 中修改 `*_PORT` 即可。
-
----
-
-## 💻 本地开发（可选）
-
-下面的长时间运行命令请分别放在三个终端执行：
+[发布工作流](.github/workflows/release.yml)包含 15 个镜像，覆盖 `linux/amd64` 和 `linux/arm64`。单机 Compose 使用其中 14 个，另一个是 Swarm 的 `allinone`。使用前请在[发行说明](https://github.com/SuperiorChuo/gopherforge/releases/tag/v2.4.0)核对镜像与平台。
 
 ```bash
-# 终端 1：只起数据栈（PG/Redis/NATS）
+make -C microservices compose-infra
 cd microservices
-make -C .. infra-up
-
-# 终端 2：启动要调试的 Go 服务（以 auth 为例）
-cd microservices/services/auth
-go run ./cmd
-
-# 终端 3：启动前端 HMR
-cd microservices/web
-npm ci
-npm run dev
+export IMAGE_PREFIX=ghcr.io/superiorchuo/gopherforge/go-admin-kit
+export IMAGE_TAG=v2.4.0
+docker compose --profile compose-fallback pull
+docker compose --profile compose-fallback up -d --no-build
 ```
 
-完整联调说明 👉 [LOCAL_SETUP.md](LOCAL_SETUP.md)
+</details>
 
----
+<details>
+<summary>用 Swarm 合并部署 6 个核心服务</summary>
 
-## 🧪 验证
+以下命令只部署 `allinone-core` 的两个副本。先准备好 Swarm、共享的 overlay 网络、数据栈和迁移任务。网关、前端、`notify` 及 5 个业务引擎需另行部署。避免让独立核心服务与合并服务同时接管同一路由。
 
 ```bash
 cd microservices
-(cd services/monitor && go test ./... && go vet ./...)
-(cd web && npm run lint && npm run build)
-npm run test:smoke:unit && npm run test:contract
-API_BASE_URL=http://127.0.0.1:8000/api/v1 npm run smoke:api
+export IMAGE_PREFIX=ghcr.io/superiorchuo/gopherforge/go-admin-kit
+export IMAGE_TAG=v2.4.0
+docker compose -f docker-stack.allinone.yml config \
+  | sed -e '/^name:/d' -e 's/\(cpus: \)\([0-9][0-9.]*\)$/\1"\2"/' \
+  | docker stack deploy --resolve-image never -c - gak-core
 ```
 
-OpenAPI：
+详见 [docs/deployment.md](docs/deployment.md) 与 [文档站 · 生产部署指南](https://superiorchuo.github.io/gopherforge/docs/reference/deployment.html)。
+
+</details>
+
+<details>
+<summary>本地源码联调（数据栈容器化 + 本机 Go / Vite HMR）</summary>
 
 ```bash
-cd microservices
-npm run api:contract
-git diff --exit-code -- services/monitor/docs/openapi.json
+# 终端 1 启动 PG / Redis / NATS
+make -C microservices compose-infra
+
+# 终端 2 按需启动调试中的 Go 服务（如 auth）
+cd microservices/services/auth && go run ./cmd
+
+# 终端 3 启动前端 HMR（默认端口 5174）
+cd microservices/web && npm ci && npm run dev
 ```
 
----
+完整联调步骤见 [LOCAL_SETUP.md](LOCAL_SETUP.md)。
 
-## 📁 配置与文档
+</details>
 
-| 说明 | 路径 |
-|------|------|
-| 环境变量 | [`microservices/.env.example`](microservices/.env.example) |
-| 迁移 / OpenAPI | `microservices/services/monitor/migrations/`、`docs/openapi.json` |
-| 📖 **文档站（教程/模块文档/二开指南）** | https://superiorchuo.github.io/gopherforge/docs/ |
-| 📜 更新日志（与 Release notes 同源） | [文档站 · 更新日志](https://superiorchuo.github.io/gopherforge/docs/changelog) |
-| ❓ 常见问题 FAQ | [文档站 · FAQ](https://superiorchuo.github.io/gopherforge/docs/reference/faq) |
-| ⬆️ 版本升级指南 | [文档站 · 版本升级](https://superiorchuo.github.io/gopherforge/docs/reference/upgrade) |
-| 同类项目对比 | [`docs/comparison.md`](docs/comparison.md) |
-| 产品线对照 | [`docs/PRODUCT_LINES.md`](docs/PRODUCT_LINES.md) |
-| 安全说明 | [`docs/SECURITY.md`](docs/SECURITY.md) · [`SECURITY.md`](SECURITY.md) |
-| 工程说明 | [`docs/ENGINEERING.md`](docs/ENGINEERING.md) |
+| 入口 | 默认地址 | 说明 |
+|---|---|---|
+| **统一网关（推荐）** | `http://localhost:8000` | 通过 Traefik 访问管理台与 API |
+| **前端直连** | `http://localhost:3000` | 静态构建入口（生产建议统一经网关） |
+| **健康探针** | `http://localhost:8000/api/v1/health/ready` | 检查接收请求的服务及其依赖 |
 
----
+> **上线前** 请替换默认管理员密码、`JWT_SECRET` 及数据库、Redis 和 MinIO 的密钥，并将 `CORS_ALLOW_ORIGINS` 限定为所需来源。HTTPS、密钥轮换、备份与回滚演练见[生产部署指南](https://superiorchuo.github.io/gopherforge/docs/reference/deployment.html)。
 
-## 🔒 安全提示
+## 系统架构
 
-上线前请至少替换：
+管理台与移动端通过 Traefik 访问 12 个 API 服务。独立的 `migrator` 任务负责数据库迁移。
 
-- 🔑 `JWT_SECRET`
-- 🐘 PostgreSQL / 🔴 Redis / 📦 MinIO / 📊 Grafana 等密码与密钥
-- 👤 默认管理员密码策略
-- 🌐 `CORS_ALLOW_ORIGINS`
-
----
-
-## 🛠️ 如何扩展业务
-
-底座与业务域分层。要新增业务能力或裁剪实验业务线，推荐：
-
-1. 在 `microservices/services/` 下新建一个业务微服务，加入 `go.work`。
-2. 在 `docker-compose.yml` 补一个服务块 + Traefik 路由标签（`PathPrefix` + 可选 ForwardAuth）。
-3. 迁移落到 `monitor/migrations/`（共享 goose 真源）。
-4. 前端在 `web/src/pages/` 加页面、`api/` 加接口、菜单种子补条目。
-
-> 原则：底座保持通用，业务域以「新微服务 + 网关标签」接入，避免把脚手架做成巨石。
-
----
-
-## 🤝 开源协作
-
-<p>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributing-欢迎贡献-brightgreen?logo=git&logoColor=white" alt="Contributing" /></a>
-  <a href="CODE_OF_CONDUCT.md"><img src="https://img.shields.io/badge/Code%20of%20Conduct-Contributor%20Covenant%202.1-5e5e5e?logo=contributorcovenant&logoColor=white" alt="Code of Conduct" /></a>
-  <a href="https://github.com/SuperiorChuo/gopherforge/issues"><img src="https://img.shields.io/badge/Issues-反馈问题-red?logo=github" alt="Issues" /></a>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/architecture-dark.png" /><img src="docs/readme/architecture.png" alt="Traefik 将请求分发给 7 个平台服务和 5 个业务引擎，独立迁移任务写入 PostgreSQL" width="100%" /></picture>
 </p>
 
-- 贡献指南 👉 [CONTRIBUTING.md](CONTRIBUTING.md)（**提交标题与正文须全中文**）
-- 行为准则 👉 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)（Contributor Covenant v2.1）
-- 收录范围 👉 [docs/sync-policy.md](docs/sync-policy.md)（公开产品范围与内部资料边界）
-- CI 👉 https://github.com/SuperiorChuo/gopherforge/actions
+<details>
+<summary>查看鉴权、服务发现、数据迁移与呼叫中心的实现</summary>
 
----
+- **鉴权** 采用独立服务部署时，Traefik 通过 `ForwardAuth` 校验令牌，下游服务读取网关注入的 `X-Auth-*` 请求头。合并部署时，`allinone-core` 中的 6 个服务在进程内验签，并通过 `:8082/internal/verify` 为其他服务提供鉴权。
+- **服务发现** 内部 gRPC 使用 `dns:///` 发现 `monitor`（9081）、`audit`（9082）和 `identity`（9083）。
+- **独立迁移任务** 由 `migrator` 执行升级和演练。[SQL 目录](microservices/services/monitor/migrations)保留 v2.0.0 的四份基线（`000001`–`000004`，含 `public` 在内共 9 个 schema、73 张表）。`000005`–`000018` 前向增量迁移覆盖 PAT 令牌、AI Wave 2 与 Agent Studio、HR 组织架构与编制、**Auth v2 企业 SSO / OTP / OIDC / Passkey / Step-Up** 及 v2.2.0 的 12 个模块升级；`000093`–`000097` 覆盖呼叫中心原子结算、审计消费回执、AI 调度去重、运行时表结构收口与历史库字段对齐；`000098`–`000104` 覆盖 `v2.4.0` 呼叫中心五阶段升级、AI Agent 基座 Wave 1–4 与 IM 百万级富消息及离线推送。
+- **呼叫中心** 通过无状态 `mod_xml_curl` 与多节点 JSON ESL 池控制独立部署的 `freeswitch-cc`（含 Kamailio SBC、`rtpengine`、`coturn` 与 `voicegw` 实时 AI 语音网关），媒体服务通过带 HMAC 签名的 Webhook 回传话单与质量指标。
 
-## 📄 License
+</details>
 
-本项目基于 [MIT License](LICENSE) 开源。
+## 服务一览
 
-如果这个项目对你有帮助，欢迎 ⭐ **Star** · 🍴 **Fork** · 🔧 **PR**，一起把它打造成更好用的企业级微服务平台！
+| 分组 | 服务 |
+| --- | --- |
+| [平台服务](#核心平台底座7-微服务--独立迁移器) | 认证、组织与权限、系统管理、日志审计、文件、监控、通知 |
+| [业务引擎](#横向基础设施引擎5-微服务) | AI 助手、流程审批、呼叫中心、即时通讯、工单 |
+| [数据库迁移](microservices/services/migrator) | 独立的 `migrator` 任务，在 Compose 中名为 `migrate` |
+
+<details>
+<summary>展开目录结构</summary>
+
+```text
+gopherforge/
+├── microservices/
+│   ├── services/
+│   │   ├── auth/ identity/ system/ audit/ file/   # 基础认证、RBAC、系统、审计与存储
+│   │   ├── monitor/ notify/ migrator/             # 监控告警、通知中心与独立迁移器
+│   │   ├── cmd/allinone/                          # 可选双模高密度核心入口（6 核合一）
+│   │   ├── ai/ bpm/ cc/ im/ ticket/               # 5 大横向基础引擎（AI Agent / BPM / CC / IM / Ticket）
+│   │   ├── api/                                   # Protobuf / gRPC 契约与生成代码
+│   │   └── shared/                                # 跨服务公共库（启动/鉴权/L1缓存/指标/审计）
+│   ├── web/                                       # React 19 + Ant Design 6 液态玻璃 + PWA/Capacitor + 静态 Demo
+│   ├── docker-compose.yml                         # 单机 Compose 应用栈（12 API + migrate + gateway + frontend）
+│   ├── docker-compose.infra.yml                   # 独立有状态数据栈（PG / Redis / NATS / 可选 MinIO）
+│   ├── docker-stack.yml                           # Docker Swarm 经典 12 微服务滚动栈
+│   └── docker-stack.allinone.yml                  # Docker Swarm 可选高密度核心栈（allinone-core 2×HA）
+├── website/                                       # VitePress 中英文文档站（自动部署至 /docs/）
+├── freeswitch-cc/                                 # FreeSWITCH 媒体服务与 control-api（独立部署）
+├── platform/deploy/                               # Prometheus / Grafana / Alertmanager / Loki / OTel
+└── docs/                                          # 架构设计、部署与安全文档
+```
+
+</details>
+
+## 能力全景
+
+### 核心平台底座（7 微服务 + 独立迁移器）
+
+<details>
+<summary>查看认证、组织权限、系统管理、审计、文件、监控与通知的功能</summary>
+
+| 模块 | 核心能力 |
+|---|---|
+| **Auth v2 认证与 OAuth2/OIDC（`auth`）** | 邀请制注册、JWT 多密钥轮转与令牌族吊销、Argon2id 密码升级、图形验证码、登录防爆破、JWT 黑名单、TOTP 双因素防重放、**多租户企业 SSO（OIDC/OAuth2 + 8 预设）**、**邮箱/短信 OTP 无密码登录**、**Passkey / WebAuthn 无密码与硬件 2FA**、**全平台通用 Step-Up 二次确认**、个人访问令牌 PAT（`gf_pat_*`）；完整 OAuth2/OIDC（PKCE / `client_credentials` / RS256 `id_token` / 设备授权流 / `end_session` / 多 `kid` JWKS 零停机轮转）。 |
+| **RBAC、组织架构图与多租户（`identity`）** | 用户、角色、权限（可视化裁决溯源图）、部门与 **HR 混合布局组织架构图（虚线汇报/编制 HC 坑位）**、岗位、菜单站点图与数据范围隔离；共享库 `tenant_id` 多租户、租户套餐越界拦截与热配置覆盖。 |
+| **系统治理、代码生成与边缘 TLS（`system`）** | 字典、公告、DB 热配置与 **版本快照一键回滚**、在线用户管理、短信通道/模板/日志、Webhook HMAC 验签调试与重试、错误码、**AntD v6 + i18n + Playwright E2E 可视化 CRUD/关联代码生成器**；ACME HTTP-01 边缘 TLS 证书自动签发、续期与 Traefik 热加载。 |
+| **审计与事件总线（`audit`）** | NATS JetStream 批量消费、事务 Outbox 并发投递、出站 Webhook 签名派发、**防篡改 SHA-256 哈希链存证与合规导出**、字段级 Diff 对比、操作/登录/业务审计日志与留存治理。 |
+| **文件存储与导入导出（`file`）** | MinIO S3 / 兼容云对象存储 / 本地存储抽象、**5MB 分片断点续传（SHA-256 秒传）与孤儿分片治理**、HMAC 签名短链、安全内嵌预览与通用 Excel 导入导出。 |
+| **网关治理与可观测（`monitor`）** | Traefik 路由/服务探活、QPS/5xx/P99 监控、按路由发布 IP 黑白名单/限流/维护策略与告警回放；内置告警规则引擎（**值班认领/一键静默/计划维护静默窗**）、分布式任务心跳中心、Prometheus / Grafana / Loki / OTel 集成。 |
+| **通知中心（`notify`）** | 站内信、邮件/短信/语音/群机器人模板引擎、**个人通知偏好与跨夜 DND 免打扰**、多渠道投递分析、8×16 并发 Outbox 投递重试与多通道告警触达。 |
+
+</details>
+
+### 横向基础设施引擎（5 微服务）
+
+<details>
+<summary>查看 AI 助手、审批、呼叫中心、即时通讯与工单的功能</summary>
+
+| 引擎 | 能力概要 |
+|---|---|
+| **AI Agent Infra（`ai`）** | **Model Fabric 多厂商路由（OpenAI Responses / Gemini / Anthropic Cache & Thinking + 熔断重试）**、多协议外部网关（`/v1/{chat/completions,responses,messages,embeddings,rerank,a2a}` + `sk-gf-*`）、**RAG v2（零 CGO 中文分词 + 多维 HNSW + Chunk Diff 异步入库/OCR + Agentic RAG）**、**Agent Kernel v4（并行只读工具 / HITL 写屏障 / JSON Schema 自愈 / 75% 上下文压缩 / 长期记忆 / 子 Agent / 官方 MCP Go SDK / OTel）**、**独立 AI DAG 工作流画布**、直连 Agent 对话与场景模板化 Studio（灰度通道 / Playground / LLM-as-Judge）。 |
+| **审批流与表单引擎（`bpm`）** | 可视化流程设计器（会签/或签/依次/条件分支/**并行网关 Fork-Join**/**SSRF 安全 Webhook 与 AI 预审节点**）、零代码动态表单（明细子表/`visibleWhen` 联动/三态字段权限）、**外出时间窗代理、超时自动升级、批量审批、A4 打印归档与瓶颈分析**、审批编辑回写、任意节点退回、一键催办与挂起恢复。 |
+| **FreeSWITCH 呼叫中心（`cc` + `freeswitch-cc`）** | **FreeSWITCH 五阶段架构升级**：全事件 JSON ESL / 无状态 `mod_xml_curl` / 逐通话 MOS 与 `coturn` / 双声道隐私暂停录音与 MinIO 归档；**实时 AI 语音流副驾驶（`voicegw` 分轨流式 ASR、知识库话术、合规情绪告警与亚秒级流式 AMD）**；**Go+Redis 分布式 ACD、电话+IM 全渠道坐席并发、预测式外呼与外显号码池**；**AI 语音机器人（`<50ms` 打断抢占 + 自动摘要建单转人工）**；**Kamailio 5.8 SBC / `rtpengine` 无状态多节点集群与多租户 SIP 域配额**。 |
+| **IM 实时消息引擎（`im`）** | **百万级实时底座（Protocol v2 `sync(after_seq)` 补偿 + Redis 防重放票据 + S/M 内置 WS 与 L 档 Centrifugo / JetStream+Sink 三档扩展 + SLO 告警看板）**、**企业富消息（引用/编辑/表情/`@`提及/送达游标）**、**WebRTC 音视频通话升级**、全渠道 Webhook 与离线推送设备管理、**六端 IM SDK Monorepo（Core / React / Widget / 小程序 / iOS / Android）**、坐席工作台与统一 AI RAG/质检闭环。 |
+| **工单与 SLA 引擎（`ticket`）** | 工单状态机、**拖拽式看板、工单模板、快捷宏与批量操作**、**AI 副驾驶定级/摘要起草、CSAT 满意度与效能大盘**、**多租户工作日历 SLA（FRT 首次响应 + 解决时限 + 超时自动升级）**、条件自动分单规则、内部协同备注、多文件附件、IM 一键转工单；同时作为最小可读的独立业务微服务参考模板。 |
+
+</details>
+
+<details>
+<summary>从旧版本升级</summary>
+
+从 `v2.0.0` 起，主线保留 12 个 API 服务与独立迁移任务，移除了 `crm`、`mp`、`pay`、`visibility` 和旧版 Hermes。需要早期业务模块时，请查看 [v1.1.0](https://github.com/SuperiorChuo/gopherforge/releases/tag/v1.1.0)。跨版本迁移前请先阅读[升级与迁移说明](https://superiorchuo.github.io/gopherforge/docs/reference/upgrade.html)。
+
+</details>
+
+## 为什么选择 GopherForge
+
+GopherForge（原名 `go-admin-kit`）将 Go 服务和 React 管理台放在同一个仓库，桌面端和移动端共用一套前端。
+
+| 维度 | 设计取舍 |
+| --- | --- |
+| 部署 | 12 个 API 服务可以分别部署，也可以用两个 `allinone-core` 副本合并运行其中 6 个服务。Swarm 使用 `start-first` 滚动更新，配置了 5 秒排空时间和 1 秒一次的 Traefik 主动探活。 |
+| 界面 | React 19、TypeScript、Vite 8 与 Ant Design 6 提供 Dinggao 液态玻璃设计、深浅双主题、中英文界面、静态资源 9 级 gzip 预压缩及 PWA / Capacitor 移动工作台。 |
+| 认证 | **Auth v2** 支持多租户企业 SSO、邮箱和短信 OTP 无密码登录、Passkey / WebAuthn、通用 Step-Up 二次确认、OAuth2/OIDC 设备授权流和 RP 发起的登出。 |
+| 访问控制与运维 | 16 分片进程内 L1 鉴权缓存通过 Redis Pub/Sub 同步失效。内置 gRPC DNS 发现、RBAC 数据范围、多租户套餐、Traefik 网关策略、告警静默与回放、审计哈希链校验、配置快照、ACME 证书管理和可视化代码生成器。 |
+| 扩展 | 审批、工单、即时通讯、呼叫中心和 AI 服务可按需接入。选型时可以参考[同类对比](docs/comparison.md)。 |
+
+[部署文档](website/reference/deployment.md)记录了合并部署后核心容器从 10 个减至 2 个（减少 80%），核心服务内存占用下降约 65%。[更新日志](CHANGELOG.md)记录的高频鉴权场景中，Redis 命令量下降超过 99%。实际容量取决于部署环境和业务负载。
+
+## 技术栈一览
+
+| 层级 | 核心技术 |
+|---|---|
+| **后端与数据** | Go 1.27 · Gin 1.12 · GORM 1.31 / pgx · PostgreSQL 18（pgvector）· Redis 8 · goose |
+| **前端与多端** | React 19 · TypeScript · Vite 8 · Ant Design 6 · Redux Toolkit · React Router 7 · i18next · Capacitor 8 |
+| **网关与通信** | Traefik（ForwardAuth & 动态策略）· NATS JetStream · Centrifugo · Kamailio SBC / rtpengine · gRPC / Protobuf · OpenAPI 3.1（697 路径 / 864 端点 / 1,452 Schema）· SIP.js |
+| **可观测与存储** | Prometheus · Grafana · Alertmanager · Loki / Promtail · OpenTelemetry / Jaeger · MinIO S3 |
+| **交付与工程** | Docker Compose · Docker Swarm（`start-first`）· GitHub Actions · Playwright E2E · 全中文 Conventional Commits |
+
+## 文档与协作
+
+| 目标 | 入口 |
+| --- | --- |
+| 了解项目 | [快速上手](https://superiorchuo.github.io/gopherforge/docs/guide/getting-started.html) · [架构总览](https://superiorchuo.github.io/gopherforge/docs/guide/architecture.html) · [常见问题](https://superiorchuo.github.io/gopherforge/docs/reference/faq.html) |
+| 部署与维护 | [生产部署](https://superiorchuo.github.io/gopherforge/docs/reference/deployment.html) · [版本升级](https://superiorchuo.github.io/gopherforge/docs/reference/upgrade.html) · [安全说明](SECURITY.md) |
+| 跟进版本 | [最新版本](https://github.com/SuperiorChuo/gopherforge/releases/latest) · [更新日志](CHANGELOG.md) · [持续集成](https://github.com/SuperiorChuo/gopherforge/actions/workflows/ci.yml) |
+| 参与开发 | [贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [公开范围说明](docs/sync-policy.md) |
+
+提交时请使用中文编写标题和正文。
+
+## License
+
+基于 [MIT License](LICENSE) 开源。

@@ -1,407 +1,243 @@
-<h1 align="center">TiDB Python AI SDK</h1>
+# yomo MCP server
 
-<div align="center">
+A remote [MCP](https://modelcontextprotocol.io) server that lets an AI agent (Trae, Claude Code, Cursor, VS Code, …) query and manage your TiDB databases.
 
-[![Python Package Index](https://img.shields.io/pypi/v/pytidb.svg)](https://pypi.org/project/pytidb)
-[![Monthly PyPI Downloads](https://static.pepy.tech/badge/pytidb/month)](https://pepy.tech/projects/pytidb)
-[![Total PyPI Downloads](https://static.pepy.tech/badge/pytidb)](https://pepy.tech/projects/pytidb)
+- **Endpoint:** `https://mcp.tidbkit.com/mcp`
+- **Login:** your own account on `https://auth.tidbkit.com` (realm `mcp`), with 2FA
+- **Credentials:** registered at `https://mcp-admin.tidbkit.com` and encrypted — see [§5](#5-how-your-credentials-are-stored-safely)
+- **Private network (optional):** reach your TiDB Cloud cluster over AWS PrivateLink instead of the internet — see [§4](#4-use-a-private-endpoint-aws-privatelink)
+- **Security:** how the service, the network and the containers are protected — see [§6](#6-how-the-service-is-protected)
 
-</div>
+Pick a path:
 
-<h4 align="center">
-  <a href="https://github.com/pingcap/pytidb/blob/main/docs/quickstart.ipynb">Quick Start</a>
-  •
-  <a href="https://pingcap.github.io/ai/">Documentation</a>
-  •
-  <a href="https://pingcap.github.io/ai/examples/">Examples</a>
-  •
-  <a href="https://github.com/orgs/pingcap/projects/69/views/4">Roadmap</a>
-  •
-  <a href="https://discord.com/invite/vYU9h56kAX">Discord</a>
-  •
-  <a href="https://github.com/pingcap/pytidb/issues">Report Bug</a>
-</h4>
+| Client | Method | Section |
+| --- | --- | --- |
+| Trae (local desktop), Claude Code, Cursor, VS Code | OAuth **PKCE** in the browser | [§1](#1-connect-with-pkce-browser-login) |
+| Trae on a remote / headless host | **device-code script** + stdio bridge | [§2](#2-connect-from-a-remote-host-script) |
 
-## Introduction
+---
 
-**Python SDK for TiDB AI**: A unified data platform empowering developers to build next-generation AI applications.
+## 1. Connect with PKCE (browser login)
 
-- 🔍 **Unified Search Modes**: Vector · Full‑Text · Hybrid
-- 🎭 **Auto‑Embedding & Multi‑Modal Storage**: Support for text, images, and more 
-- 🖼️ **Image Search Support**: Text‑to‑image and image‑to‑image retrieval capabilities 
-- 🎯 **Advanced Filtering & Reranking**: Flexible filters with optional reranker models to fine-tune result relevance 
-- 💱 **Transaction Support**: Full transaction management including commit/rollback to ensure consistency 
+### 1.1 Save your TiDB credential (web)
 
-## Installation
+1. Open **https://mcp-admin.tidbkit.com** and sign in — **MFA (OTP) is required**.
+2. **Add connection**: host, port, database, username, password and **Network** (*Public*, or a private endpoint — [§4](#4-use-a-private-endpoint-aws-privatelink)) — it is tested before saving.
+3. Set your **master passphrase**. It protects the stored credential and **cannot be recovered** if you forget it.
 
-> [!NOTE]
-> This Python package is under rapid development and its API may change. It is recommended to use a **fixed version** when installing, e.g., `pytidb==0.0.12`.
+### 1.2 Configure the MCP server
+
+Add a **remote (Streamable HTTP)** MCP server to your client:
+
+```
+https://mcp.tidbkit.com/mcp
+```
+
+| Client | How |
+| --- | --- |
+| Trae | Settings → MCP → Add → transport **Streamable HTTP** |
+| Claude Code (VS Code) | [§3](#3-claude-code-in-vs-code) |
+| Cursor / VS Code | add a Streamable HTTP MCP server |
+
+### 1.3 Use the MCP server
+
+The client opens the Keycloak login in a browser; after you approve, the tools appear:
+
+`list_db_info` · `list_db_users` · `show_databases` · `switch_database` · `show_tables` · `db_query` · `db_execute` · `db_create_user` · `db_remove_user`
+
+Then just ask, e.g. *“list my databases”* or *“run `SELECT count(*) FROM orders`”*.
+
+---
+
+## 2. Connect from a remote host (script)
+
+Use this when Trae runs over SSH / in a container and cannot reach a browser callback.
+
+### 2.1 Save your TiDB credential (web)
+
+Same as [§1.1](#11-save-your-tidb-credential-web).
+
+### 2.2 Download the scripts
 
 ```bash
-pip install pytidb
-
-# To use built-in embedding functions and rerankers:
-pip install "pytidb[models]"
-
-# To convert query results to pandas DataFrame:
-pip install pandas
+mkdir -p ~/.yomo-mcp/bin && cd ~/.yomo-mcp/bin
+curl -fsSLO https://raw.githubusercontent.com/luyomo/mcp-tidb/main/scripts/http_bridge.py
+curl -fsSLO https://raw.githubusercontent.com/luyomo/mcp-tidb/main/scripts/device_code_login.py
 ```
 
+Keep both files in the same directory. `uv` provisions their dependencies automatically ([install uv](https://docs.astral.sh/uv/)).
 
-## Connect to TiDB Cloud
+### 2.3 Configure the MCP server
 
-Create a free TiDB cluster at [tidbcloud.com](https://tidbcloud.com/?utm_source=github&utm_medium=referral&utm_campaign=pytidb_readme).
+Add a **stdio** MCP server to Trae:
 
-```python
-import os
-from pytidb import TiDBClient
-
-tidb_client = TiDBClient.connect(
-    host=os.getenv("TIDB_HOST"),
-    port=int(os.getenv("TIDB_PORT")),
-    username=os.getenv("TIDB_USERNAME"),
-    password=os.getenv("TIDB_PASSWORD"),
-    database=os.getenv("TIDB_DATABASE"),
-    ensure_db=True,
-)
+```json
+{
+  "mcpServers": {
+    "tidb": {
+      "command": "uv",
+      "args": ["run", "/home/<you>/.yomo-mcp/bin/http_bridge.py"]
+    }
+  }
+}
 ```
 
-## Highlights
-
-### 🤖 Automatic Embedding
-
-PyTiDB automatically embeds text fields (e.g., `text`) and stores the vector embedding in a vector field (e.g., `text_vec`).
-
-**Create a table with an embedding function:**
-
-```python
-from pytidb.schema import TableModel, Field, FullTextField
-from pytidb.embeddings import EmbeddingFunction
-
-# Set API key for embedding provider.
-tidb_client.configure_embedding_provider("openai", api_key=os.getenv("OPENAI_API_KEY"))
-
-class Chunk(TableModel):
-    __tablename__ = "chunks"
-
-    id: int = Field(primary_key=True)
-    text: str = FullTextField()
-    text_vec: list[float] = EmbeddingFunction(
-        "openai/text-embedding-3-small"
-    ).VectorField(source_field="text")  # 👈 Defines the vector field.
-    user_id: int = Field()
-
-table = tidb_client.create_table(schema=Chunk, if_exists="skip")
-```
-
-**Bulk insert data:**
-
-```python
-table.bulk_insert([
-    Chunk(id=2, text="bar", user_id=2),   # 👈 The text field is embedded and saved to text_vec automatically.
-    Chunk(id=3, text="baz", user_id=3),
-    Chunk(id=4, text="qux", user_id=4),
-])
-```
-
-### 🔍 Search
-
-**Vector Search**
-
-Vector search finds the most relevant records based on **semantic similarity**, so you don't need to include all keywords explicitly in your query.
-
-```python
-df = (
-  table.search("<query>")  # 👈 The query is embedded automatically.
-    .filter({"user_id": 2})
-    .limit(2)
-    .to_list()
-)
-# Output: A list of dicts.
-```
-
-See the [Vector Search example](https://github.com/pingcap/pytidb/blob/main/examples/vector_search) for more details.
-
-**Full-text Search**
-
-Full-text search tokenizes the query and finds the most relevant records by matching exact keywords.
-
-```python
-df = (
-  table.search("<query>", search_type="fulltext")
-    .limit(2)
-    .to_pydantic()
-)
-# Output: A list of pydantic model instances.
-```
-
-See the [Full-text Search example](https://github.com/pingcap/pytidb/blob/main/examples/fulltext_search) for more details.
-
-**Hybrid Search**
-
-Hybrid search combines **exact matching** from full-text search with **semantic understanding** from vector search, delivering more relevant and reliable results.
-
-```python
-df = (
-  table.search("<query>", search_type="hybrid")
-    .limit(2)
-    .to_pandas()
-)
-# Output: A pandas DataFrame.
-```
-
-See the [Hybrid Search example](https://github.com/pingcap/pytidb/blob/main/examples/hybrid_search) for more details.
-
-**Image Search**
-
-Image search lets you find visually similar images using natural language descriptions or another image as a reference.
-
-```python
-from PIL import Image
-from pytidb.schema import TableModel, Field
-from pytidb.embeddings import EmbeddingFunction
-
-# Define a multi-modal embedding model.
-jina_embed_fn = EmbeddingFunction("jina_ai/jina-embeddings-v4")  # Using multi-modal embedding model.
-
-class Pet(TableModel):
-    __tablename__ = "pets"
-    id: int = Field(primary_key=True)
-    image_uri: str = Field()
-    image_vec: list[float] = jina_embed_fn.VectorField(
-        source_field="image_uri",
-        source_type="image"
-    )
-
-table = tidb_client.create_table(schema=Pet, if_exists="skip")
-
-# Insert sample images ...
-table.insert(Pet(image_uri="path/to/shiba_inu_14.jpg"))
-
-# Search for images using natural language
-results = table.search("shiba inu dog").limit(1).to_list()
-
-# Search for images using an image ...
-query_image = Image.open("shiba_inu_15.jpg")
-results = table.search(query_image).limit(1).to_pydantic()
-```
-
-See the [Image Search example](https://github.com/pingcap/pytidb/blob/main/examples/image_search) for more details.
-
-#### Advanced Filtering
-
-PyTiDB supports a variety of operators for flexible filtering:
-
-| Operator | Description           | Example                                    |
-| -------- | --------------------- | ------------------------------------------ |
-| `$eq`    | Equal to              | `{"field": {"$eq": "hello"}}`              |
-| `$gt`    | Greater than          | `{"field": {"$gt": 1}}`                    |
-| `$gte`   | Greater than or equal | `{"field": {"$gte": 1}}`                   |
-| `$lt`    | Less than             | `{"field": {"$lt": 1}}`                    |
-| `$lte`   | Less than or equal    | `{"field": {"$lte": 1}}`                   |
-| `$in`    | In array              | `{"field": {"$in": [1, 2, 3]}}`            |
-| `$nin`   | Not in array          | `{"field": {"$nin": [1, 2, 3]}}`           |
-| `$and`   | Logical AND           | `{"$and": [{"field1": 1}, {"field2": 2}]}` |
-| `$or`    | Logical OR            | `{"$or": [{"field1": 1}, {"field2": 2}]}`  |
-
-### ⛓ Join Structured and Unstructured Data
-
-```python
-from pytidb import Session
-from pytidb.sql import select
-
-# Create a table to store user data:
-class User(TableModel):
-    __tablename__ = "users"
-    id: int = Field(primary_key=True)
-    name: str = Field(max_length=20)
-
-# Use the db_engine from TiDBClient when creating a Session
-with Session(tidb_client.db_engine) as session:
-    query = (
-        select(Chunk).join(User, Chunk.user_id == User.id).where(User.name == "Alice")
-    )
-    chunks = session.exec(query).all()
-
-[(c.id, c.text, c.user_id) for c in chunks]
-```
-
-### 💱 Transaction Support
-
-PyTiDB supports transaction management, helping you avoid race conditions and ensure data consistency.
-
-```python
-with tidb_client.session() as session:
-    initial_total_balance = tidb_client.query("SELECT SUM(balance) FROM players").scalar()
-
-    # Transfer 10 coins from player 1 to player 2
-    tidb_client.execute("UPDATE players SET balance = balance - 10 WHERE id = 1")
-    tidb_client.execute("UPDATE players SET balance = balance + 10 WHERE id = 2")
-
-    session.commit()
-    # or session.rollback()
-
-    final_total_balance = tidb_client.query("SELECT SUM(balance) FROM players").scalar()
-    assert final_total_balance == initial_total_balance
-```
-
-
-## Extensions
-
-
-- 🔌 [Built-in MCP support](https://pingcap.github.io/ai/integrations/mcp)
-
-> [!TIP]
-> Click the button below to install **yomo MCP Server** in Cursor. Then, confirm by clicking **Install** when prompted.
->
-> [![Install yomo MCP Server](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=yomo_mcp&config=eyJjb21tYW5kIjoidXZ4IC0tZnJvbSBweXRpZGJbbWNwXSB5b21vLW1jcC1zZXJ2ZXIiLCJlbnYiOnsiVElEQl9IT1NUIjoibG9jYWxob3N0IiwiVElEQl9QT1JUIjoiNDAwMCIsIlRJREJfVVNFUk5BTUUiOiJyb290IiwiVElEQl9QQVNTV09SRCI6IiIsIlRJREJfREFUQUJBU0UiOiJ0ZXN0In19)
-
-### yomo MCP Server
-
-`yomo-mcp-server` exposes the database tools over MCP. Each tool call resolves a
-connection from a meta database, so clients pass a `user_id` instead of raw
-credentials.
-
-**1. Create the meta schema and tables**
+### 2.4 Get the device-code login
 
 ```bash
-mysql -h <host> -P <port> -u <user> -p < docs/ddl/yomo_mcp_meta.sql
+uv run ~/.yomo-mcp/bin/device_code_login.py --output ~/.yomo-mcp/tokens.json
 ```
 
-**2. Configure the meta database and credential key**
+Open the printed URL on any device (a phone works) and approve.
 
-Put these in `.env` (loaded automatically) or the environment:
+### 2.5 Start the MCP service
+
+Enable the server in Trae. The bridge refreshes the token on its own; if the refresh token expires, the approval URL is written to `~/.yomo-mcp/login-url.txt`:
 
 ```bash
-TIDB_HOST=127.0.0.1
-TIDB_PORT=4000
-TIDB_USERNAME=root
-TIDB_PASSWORD=
-YOMO_MCP_META_DATABASE=yomo_mcp_meta              # default
-YOMO_MCP_CREDENTIAL_KEY=$(openssl rand -base64 32)  # generate once, then keep it fixed
+cat ~/.yomo-mcp/login-url.txt
 ```
 
-`YOMO_MCP_CREDENTIAL_KEY` seals the stored credentials. It must stay the same
-across the server and the admin CLI, or decryption of existing rows fails.
+---
 
-**3. Register a connection**
+## 3. Claude Code in VS Code
 
-`yomo-mcp-admin` writes connection profiles and credentials into the meta
-database. Every credential is verified with a live connection test before it is
-saved, and the password is sealed with AES-256-GCM using
-`YOMO_MCP_CREDENTIAL_KEY`. Install it with:
+1. Install the **Claude Code** extension in VS Code (and the `claude` CLI).
+2. Add the server and log in from the VS Code terminal:
 
 ```bash
-pip install "pytidb[mcp]"
+claude mcp add --transport http tidb https://mcp.tidbkit.com/mcp
+claude mcp login tidb
+claude mcp list
 ```
 
-or run it through the running container (which already has `.env` loaded):
+Claude Code runs the OAuth (PKCE) flow itself — no bridge needed. Cursor and the VS Code Copilot agent work the same way: add `https://mcp.tidbkit.com/mcp` as a Streamable HTTP server.
 
-```bash
-docker exec -it yomo-mcp-server yomo-mcp-admin --help
+---
+
+## 4. Use a private endpoint (AWS PrivateLink)
+
+A private endpoint lets the MCP server reach your TiDB Cloud cluster over AWS PrivateLink, inside AWS, instead of over the internet. Open **https://mcp-admin.tidbkit.com → Connections → Private endpoints**. Each region (`mcp-admin-us-east-1…`, `mcp-admin-ap-northeast-1…`) has its own endpoints.
+
+### 4.1 Starter / Essential clusters (shared endpoint)
+
+All Starter and Essential clusters of one region share TiDB Cloud's regional gateway, so a shared endpoint (marked *shared starter*) already exists and is **ready**. Nothing to request:
+
+1. **Add connection** → **Network**: pick the shared endpoint. The host becomes the private gateway name, e.g. `gateway01-privatelink.us-east-1.prod.aws.tidbcloud.com`.
+2. Enter your cluster's user name **with its prefix** (`<prefix>.<user>`): the gateway routes each login by that prefix.
+
+### 4.2 Dedicated / Premium clusters (your own endpoint)
+
+1. In the TiDB Cloud console, open the cluster's private endpoint settings and copy the **endpoint service name** (`com.amazonaws.vpce.<region>.vpce-svc-…`). It must be in the same region as this site.
+2. **Private endpoints → Request a private endpoint**: display name, cluster type, service name. MFA is required.
+3. The request moves through **requested → creating → pending acceptance**. Copy the **VPC endpoint ID** (`vpce-…`) the page shows and accept it in the TiDB Cloud console (as TiDB Cloud's private endpoint setup asks).
+4. Once accepted, it moves to **enabling DNS → ready** and the page lists its private DNS names. A request not accepted within 7 days **expires** and its endpoint is removed.
+5. **Add connection** → **Network**: pick the endpoint; the host must be one of its private DNS names.
+
+Limits: your plan sets how many Dedicated endpoints you may have; only TiDB Cloud's own endpoint services (an allowlist of AWS accounts) are accepted; deleting an endpoint needs MFA and is refused while a request is in flight. Requests for the same endpoint service reuse one VPC endpoint, which is removed only when no request references it any more.
+
+---
+
+## 5. How your credentials are stored safely
+
+Your database password is **never stored in plaintext at rest**. It is sealed with **two layers of AES-256-GCM**: an inner layer under a key derived from **your master passphrase** (`Argon2id` → `HKDF-SHA256`), and an outer layer under the regional **server key** `K_server`. Neither key alone opens it. Using it requires a **Keycloak** login with **MFA** and an **unlock** that you approve in the browser.
+
+```mermaid
+flowchart TB
+    subgraph B["Your browser (admin page) — the passphrase never leaves it"]
+        P["Master passphrase"] --> ARG["Argon2id<br/>64 MiB · t=3 · p=1"]
+        ARG --> KU["K_user (32 B)"]
+    end
+    SALT["argon2_salt (16 B, not secret)<br/>from the meta DB"] --> ARG
+
+    subgraph A["Admin backend (ECS Fargate, private subnet)"]
+        SEAL["Inner: HKDF-SHA256(K_user) → AES-256-GCM<br/>Outer: AES-256-GCM under K_server<br/>AAD binds sub, cred_id, key version and the target"]
+    end
+    KU -->|"TLS, on save / unlock<br/>RAM only, never stored"| SEAL
+    SM["AWS Secrets Manager<br/>K_SERVER_V1, V2, …"] -->|"injected by ECS at task start"| SEAL
+    SEAL --> DB[("Meta DB (TiDB Cloud, PrivateLink only)<br/>argon2_salt · sealed blob · key version<br/>connection metadata")]
+
+    subgraph M["MCP server (ECS Fargate, private subnet)"]
+        MEM["RAM only: inner keys re-wrapped under a random<br/>per-unlock key; scoped to your sub and the<br/>credentials you chose; gone on LOCK, TTL or restart"]
+    end
+    A -->|"UNLOCK: private Service Connect listener<br/>+ bearer token (aud tidb-mcp-unlock, MFA, sign-in ≤ 10 min)"| M
+    DB --> M
+    M -->|"TLS"| T[("Your TiDB cluster<br/>public or PrivateLink")]
 ```
 
-Commands:
+* **Two layers, two rotation paths.** `K_user` is derived **in your browser** from your passphrase and a per-user salt with **Argon2id** (`64 MiB`, `t=3`, `p=1`). The admin backend uses it with **HKDF-SHA256** and **AES-256-GCM** for the inner layer, then wraps that in an outer **AES-256-GCM** layer under `K_server` (`K_SERVER_V1`, `V2`, …). Rotating `K_server` re-wraps only the outer layer, so it needs no passphrase.
+* **Bound to its context (`AAD`).** Both layers authenticate your identity (`sub`), the credential id, the key version and the target (`db_type`, `endpoint`, `port`, `db_name`, `user_name`). A row moved to another user or pointed at another host fails to decrypt instead of silently connecting elsewhere.
+* **Checked, never stored.** Your passphrase is verified against a marker sealed under the same derivation, so a wrong passphrase is rejected without the passphrase ever being saved.
+* **Unlock = keys in RAM, for a time you choose.** On unlock the admin page sends `K_user` once to the MCP server's **internal** listener (reachable only from the admin service inside the VPC, with a token that has audience `tidb-mcp-unlock`, MFA and a sign-in at most 10 minutes old). The server derives the inner keys of the credentials you selected, re-wraps them under a fresh random key generated for this unlock (never `K_server`) and discards `K_user`. They live **only in process memory**: never on disk, in logs or in the meta DB. They are dropped on **Lock**, when the **TTL you picked** runs out (choose one; *forever* lasts until the server restarts), or when the task restarts.
+* **MFA + audience.** Keycloak enforces MFA. The MCP server checks the token signature, expiry, **audience** (`https://mcp.tidbkit.com`) and scope on every call, and serves only the connections owned by your `sub`.
 
-| Command | Purpose |
-|---------|---------|
-| `register`  | Create a connection profile **and** its first database user |
-| `add-user`  | Add another database user (credential) to an existing profile |
-| `list`      | Show stored profiles and their users (credentials masked) |
+A forgotten master passphrase cannot be recovered—re-register the credential to reset it.
 
-Register a connection (non-interactive; omit `--password` to be prompted):
+---
 
-```bash
-yomo-mcp-admin register \
-  --sub <oidc-sub> \
-  --db-name <target-db> \
-  --db-type tidb \
-  --endpoint <host> \
-  --port 4000 \
-  --description "my cluster" \
-  --user-name <db-user> \
-  --password '<db-password>' \
-  --user-description "read-write user"
-```
+## 6. How the service is protected
 
-`--sub` is the owner identifier. With Keycloak auth enabled, it must match the
-token's `sub` claim (the Keycloak user UUID); while auth is disabled, any string
-works. Add another user to an existing profile:
+| Layer | Protection |
+| --- | --- |
+| **Identity** | Keycloak (`auth.tidbkit.com`, realm `mcp`) with **MFA**; tokens checked for signature, expiry and audience. Saving and testing connections, unlock, and deleting an endpoint also need MFA; unlock also needs a sign-in at most 10 minutes old. Every row belongs to one user (`sub`): nobody sees another user's connections or endpoints. |
+| **Credentials** | Two-layer encryption ([§5](#5-how-your-credentials-are-stored-safely)): a stolen meta DB copy is useless without both `K_server` and your passphrase. |
+| **Network** | Nothing listens on the internet: the public names are served through a **Cloudflare Tunnel** (outbound only). All tasks run in private subnets with no public IP. The meta DB is reached only over **PrivateLink**, and its security group admits only the MCP server, the admin backend and the endpoint worker. The MCP unlock listener is reachable only from the admin backend. |
+| **Connection tests** | Before a connection is saved, the probe refuses loopback, link-local and the EC2 metadata address, ports other than 4000/3306, and the meta DB itself — on every route to it: private name, public name, raw IP, or another hostname with the meta DB's user prefix. |
+| **Private endpoints** | Only the isolated **endpoint worker** may create or delete VPC endpoints. It has no network port; the admin backend only writes a request row. Its IAM role may create endpoints only for TiDB Cloud's service owners, only in this VPC, and only with its own tag; it can modify or delete only endpoints carrying that tag. Customer endpoints admit only the MCP server. The MCP server and admin backend have **no** AWS permissions. |
+| **Containers** | Every task runs with a **read-only root filesystem**, as an **unprivileged user** (uid 10001), with **all Linux capabilities dropped** and **core dumps disabled**; only a per-task `/tmp` is writable. |
+| **No shell into tasks** | ECS Exec is **off** on every service; the task roles **explicitly deny** its channel (`ssmmessages:*`); and it cannot run on a read-only root filesystem anyway. Tasks run on **AWS Fargate**: each in its own micro-VM, with no SSH, no host access and no `docker exec`. |
+| **Monitoring** | EventBridge rules send an alert (SNS → e-mail) on: ECS Exec, service changes or a new task definition revision; IAM changes on the deployment's roles; any read or change of the deployment's secrets by anyone except ECS itself. All of it is also in the organization's CloudTrail. |
 
-```bash
-yomo-mcp-admin add-user \
-  --db-id <profile-id> \
-  --user-name <db-user> \
-  --password '<db-password>'
-```
+### Can anyone read the unlocked keys in memory?
 
-List what is stored:
+Not through any normal path. There is no shell (above), and Fargate gives nobody access to the host. The only way in is for an **AWS account administrator** to change the deployment: enable Exec and remove the deny, or ship a different image. Either way:
 
-```bash
-yomo-mcp-admin list            # all profiles
-yomo-mcp-admin list --sub <sub>
-```
+* **the task must restart**, which wipes every unlocked key — users must unlock again, and only *later* unlocks could be exposed;
+* **an alert fires** (task definition, service or IAM change), naming who did it.
 
-`register`/`add-user` print the new profile `id` and database-user `id`; pass
-the **user id** to the MCP database-operation tools.
+To also *prevent* it, the organization can add a Service Control Policy denying `ecs:ExecuteCommand` and limiting service / task definition / role changes to a deploy role (example in `deploy/terraform/README.md`).
 
-**4. Start the server**
+### What you can do
 
-```bash
-yomo-mcp-server                                        # stdio (default)
-yomo-mcp-server --transport sse --host 0.0.0.0 --port 8080
-```
+* Pick a **short unlock TTL** (hours, not *forever*) and **Lock** when you are done.
+* Use a **long, unique master passphrase**: it is the second key of every credential.
+* Give the MCP database user only the privileges the agent needs (e.g. read-only, one schema).
+* Prefer a **private endpoint** for production clusters.
 
-Or via Docker Compose:
+Remaining risks we accept today: a credential in use is necessarily in plaintext inside the MCP process while it connects; images come from a registry account, so whoever can push to it can ship code at the next deploy (pin images by digest / move them to ECR with immutable tags); and an account administrator can still change the deployment (detected, not prevented, without an SCP).
 
-```bash
-docker compose up -d
-```
+<!--
+TODO (not yet implemented) — Deployment hardening with EKS + IRSA + KMS.
 
-Clients then call `list_db_info` → `list_db_users` to obtain a `user_id`, and
-pass it to the database-operation tools.
+Plan for holding the wrapping key outside the app. Supersedes today's
+env-based `K_server` (the outer-layer key, `K_SERVER_V*`) and the per-unlock
+wrapping key held only in the MCP process' memory.
 
-**5. Verify the service**
+- Host the MCP server on EKS with no workstation access: no SSH/SSM to nodes and
+  no `kubectl exec/attach` for normal users (break-glass only, audited); block
+  privileged / hostPID / hostNetwork via admission policy.
+- Grant the pod AWS permissions with IRSA (or EKS Pod Identity) — no static
+  credentials. Pin the trust to the exact namespace:serviceaccount (`sub`) and
+  `aud=sts.amazonaws.com`; scope the role to one KMS key and only
+  Encrypt/Decrypt (never CreateGrant / ReEncrypt* / ScheduleKeyDeletion).
+- Use a non-exportable KMS key as the outer `K_server`: store `kms:Encrypt(C_inner)`
+  with `EncryptionContext {sub, cred_id, version}` (the same fields as the outer
+  AAD), and on reconnect call `kms:Decrypt -> C_inner -> decrypt the password`,
+  then release the key. `K_user` still gates the unlock (user passphrase).
+- Enforce the EncryptionContext in the key/IAM policy; enable key rotation,
+  CloudTrail data events for Decrypt, and MFA-gated key deletion.
+- Bind decryption to the end user's session (Pod Identity session tags or a
+  short-lived grant) so a bare pod compromise cannot decrypt other users' rows.
+- Shrink the in-use window: decrypt at use and release, keep the idle TTL short,
+  evict idle connectors, and prefer short-lived DB credentials.
+- Runtime hardening: distroless + read-only rootfs + non-root + dropped caps +
+  seccomp; disable core dumps and swap; encrypted node volumes; network policy
+  with VPC endpoints for KMS/STS and default-deny egress; GuardDuty EKS + EKS
+  audit logs + Falco to detect memory dumps and token theft.
 
-Check the container, the SSE handshake, and the tool list:
-
-```bash
-docker ps --filter name=yomo-mcp-server
-docker logs --tail 20 yomo-mcp-server
-curl -sN http://localhost:18083/sse     # Ctrl-C after "event: endpoint"
-```
-
-Run an end-to-end tool-chain check from inside the container:
-
-```bash
-docker exec -i yomo-mcp-server python - <<'PY'
-import anyio
-from mcp.client.sse import sse_client
-from mcp import ClientSession
-
-async def call(s, name, args):
-    r = await s.call_tool(name, args)
-    print(f"{name}{args} -> is_error={r.is_error} {r.content}")
-
-async def main():
-    async with sse_client("http://127.0.0.1:8080/sse") as (r, w):
-        async with ClientSession(r, w) as s:
-            await s.initialize()
-            print("tools:", [t.name for t in (await s.list_tools()).tools])
-            await call(s, "list_db_info",  {"sub": "<oidc-sub>"})
-            await call(s, "list_db_users", {"db_id": 1})
-            await call(s, "show_databases", {"user_id": 1})   # real data
-            await call(s, "show_tables",    {"user_id": 1})
-            await call(s, "db_query",       {"user_id": 1,
-                                             "sql_stmt": "SELECT CURRENT_USER()"})
-            await call(s, "show_databases", {"user_id": 999999})  # expect error
-
-anyio.run(main)
-PY
-```
-
-Expected: `list_db_info`/`list_db_users` return the registered rows,
-`show_databases`/`show_tables`/`db_query` return real data from the target
-database, and the bogus `user_id` returns `is_error=True`. When authentication
-is enabled (set `YOMO_MCP_RESOURCE_URL`), every request must carry a valid
-bearer token; without one the calls above return `401`.
+Residual risk (accepted until/unless the below is done): an in-use connection
+still needs the plaintext password in memory, so a dump during an active
+connection yields it. The only way to avoid that is to keep the DB credential
+out of the MCP process entirely (a broker/proxy, ideally in a Nitro Enclave) or
+to use short-lived DB credentials.
+-->

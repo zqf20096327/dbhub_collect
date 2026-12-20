@@ -28,16 +28,16 @@ Open the [official releases page](https://github.com/csd113/RustChan/releases/la
 and expand **Assets**. Download the ZIP for your computer, then extract it to a
 folder you can write to. Choose an app ZIP, not GitHub's **Source code** archive.
 
-The v1.8.0 ZIP filenames are listed below. If you download a different release,
+The v1.8.1 ZIP filenames are listed below. If you download a different release,
 use the filenames under that release’s Assets.
 
 | Your computer | ZIP filename |
 | --- | --- |
-| Windows, Intel or AMD 64-bit | `rustchan-cli-v1.8.0-windows-x86_64.zip` |
-| Mac with an Apple chip, such as M1 or later | `rustchan-cli-v1.8.0-macos-apple-silicon.zip` |
-| Mac with an Intel processor | `rustchan-cli-v1.8.0-macos-intel.zip` |
-| Linux, Intel or AMD 64-bit | `rustchan-cli-v1.8.0-linux-x86_64.zip` |
-| Linux, ARM64 | `rustchan-cli-v1.8.0-linux-arm64.zip` |
+| Windows, Intel or AMD 64-bit | `rustchan-cli-v1.8.1-windows-x86_64.zip` |
+| Mac with an Apple chip, such as M1 or later | `rustchan-cli-v1.8.1-macos-apple-silicon.zip` |
+| Mac with an Intel processor | `rustchan-cli-v1.8.1-macos-intel.zip` |
+| Linux, Intel or AMD 64-bit | `rustchan-cli-v1.8.1-linux-x86_64.zip` |
+| Linux, ARM64 | `rustchan-cli-v1.8.1-linux-arm64.zip` |
 
 The official Linux binaries require **glibc 2.39 or newer**, as provided by Ubuntu
 24.04. For another environment, see [requirements and alternatives](SETUP.md#requirements).
@@ -78,10 +78,8 @@ administrator account you just created to change the site name, add boards, or
 manage posts.
 
 If the app starts without asking for an account, open
-**<http://localhost:8080/setup>**. On a fresh site, choose **Local/testing → load
-defaults**, enter the site name, administrator details, and first board, then
-select **review setup** and **finish setup**. This page closes once an
-administrator exists. See [first-run help](SETUP.md#finish-setup) if you get stuck.
+**<http://localhost:8080/setup>** and follow the [browser setup steps](SETUP.md#finish-setup).
+Choose **Local/testing** before filling in the form.
 
 ### 4. Keep your data
 
@@ -174,4 +172,4 @@ If you are reading the README included in a ZIP, open the
 
 These guides describe this checkout. The [changelog](CHANGELOG.md) separates
 unreleased work from published releases; a download may not include every feature
-shown here. This checkout builds RustChan 1.8.0.
+shown here. This checkout builds RustChan 1.8.2.

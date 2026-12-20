@@ -44,7 +44,10 @@ requires Redis or equivalent distributed coordination.
 isolated team and try disposable memory before self-hosting.
 
 <p align="center">
-  <img src="assets/readme-hero.jpg" alt="AI clients submit Evidence; Dense-Mem preserves provenance and lifecycle and returns authorized memory." />
+  <a href="https://youtu.be/pmoCIWFI8tg">
+    <img src="assets/beta-invite.jpg" width="480" alt="Who gets the beta invite? All 240 studios or just 12?" /><br />
+    Watch the walkthrough on YouTube (1:01)
+  </a>
 </p>
 
 ## Why Dense-Mem
@@ -65,58 +68,55 @@ system design.
 
 ## Quickstart
 
-Install Docker with Compose. This fresh-install example pins the image and
-configuration files to the same published release:
+For a fresh installation, run these commands from a clean checkout of this
+revision with Docker Compose and OpenSSL. Build the matching image before
+creating private files. Use a new deployment directory for each installation.
 
 ```bash
-mkdir dense-mem-local
-cd dense-mem-local
-export DENSE_MEM_VERSION=v2.8.0
-export DENSE_MEM_IMAGE="ghcr.io/markhuangai/dense-mem:${DENSE_MEM_VERSION}"
-
-curl -fsSLo docker-compose.yml \
-  "https://raw.githubusercontent.com/markhuangai/dense-mem/${DENSE_MEM_VERSION}/examples/docker-compose.base.yml"
-curl -fsSLo .env.example \
-  "https://raw.githubusercontent.com/markhuangai/dense-mem/${DENSE_MEM_VERSION}/examples/.env.example"
-cp .env.example .env
-${EDITOR:-vi} .env
+export DENSE_MEM_IMAGE="dense-mem:$(git rev-parse --short HEAD)"
+docker build --target production -t "$DENSE_MEM_IMAGE" .
+umask 077
+mkdir -m 700 ../dense-mem-local || exit 1
+cp examples/docker-compose.config-v2.yml ../dense-mem-local/compose.yaml
+cp examples/config.example.yaml ../dense-mem-local/config.yaml
+cd ../dense-mem-local
+openssl rand -hex 32 > postgres.password
+${EDITOR:-vi} config.yaml
 ```
 
-Set these values in `.env`:
+In `config.yaml`, add a strong random `control.portal_token` and your provider's
+`ai.embedding.api_key`. Use nested keys as shown in the file. Check
+`ai.verifier.model` and the embedding model, endpoint and dimensions together.
+Keep the database password file for Compose and reuse the image tag on restart.
 
-| Setting | Purpose |
-| --- | --- |
-| `POSTGRES_PASSWORD` | Password for the local PostgreSQL instance |
-| `CONTROL_PORTAL_TOKEN` | Private control-portal access token |
-| `AI_API_KEY` | Model-provider credential |
-| `AI_VERIFIER_MODEL` | Chat model used to assess Evidence |
-
-The example supplies OpenAI embedding defaults. For other providers, change the
-endpoint, model, and dimensions together; see
-[Configuration](https://markhuang.ai/docs/dense-mem/guides/configuration).
+The container's non-root user needs read access to the private file.
+Follow the [permissions guide](examples/README.md#yaml-startup-configuration)
+before starting. Stop if the read check fails.
 
 ```bash
-docker compose up -d
-docker compose ps
+export POSTGRES_PASSWORD="$(cat postgres.password)"
+docker compose config --quiet
+docker compose run --rm --no-deps --entrypoint sh server -ec 'test -r /etc/dense-mem/config.yaml'
+docker compose up -d --wait
 curl -fsS http://127.0.0.1:8080/ready
 ```
 
-Startup applies migrations before readiness. Keep the image pin for later
-starts; consult the
-[Operations Runbook](https://markhuang.ai/docs/dense-mem/guides/operations-runbook)
+Startup applies migrations. Consult the [Operations Runbook](https://markhuang.ai/docs/dense-mem/guides/operations-runbook)
 before changing an existing database.
 
 ## Connect your AI client
 
 1. Open the private control portal at `http://127.0.0.1:8090/` with
-   `CONTROL_PORTAL_TOKEN`. Create a team, then create its first credential.
-2. Open the user portal at `http://127.0.0.1:8080/ui`. Its **Connect** page shows
-   the MCP connection details. The local MCP endpoint is `http://127.0.0.1:8080/mcp`.
-3. Configure your host using the
-   [MCP client guide](https://markhuang.ai/docs/dense-mem/guides/mcp-clients),
-   then try a Remember, Recall, and Trace workflow. When `MCP_PUBLIC_BASE_URL`
-   is set, OAuth-capable hosts such as Claude Desktop can sign in through the
-   browser instead of storing a key; use `/mcp/c/<name>` for one connection per team.
+   `control.portal_token`. Create a team, then create its first credential.
+2. Connect a local client to
+   `http://127.0.0.1:8080/mcp` with the team API key as its bearer credential.
+
+On builds with the shared **Public base URL** setting, save the externally
+reachable address under **Settings → SSO runtime**. Open the user portal at
+`/ui` and paste the `<base>/mcp` URL from **Connect** into your client.
+With built-in OAuth, enter the team key in the browser or sign in with company
+SSO and choose a team. Approve to return to the client.
+[MCP client guide](https://markhuang.ai/docs/dense-mem/guides/mcp-clients)
 
 The control listener stays private. Configured hosted model providers can
 receive Evidence and queries; use self-hosted providers when that traffic must
@@ -134,7 +134,7 @@ stay within your infrastructure. External memory automation uses `/mcp`.
 
 The documentation site holds interactive walkthroughs and detailed reference.
 Directory READMEs cover the files they accompany. For documented behavior
-changes, link a companion `gh-pages` PR or explain why the site needs no update.
+changes, link a companion `docs-source` PR or explain why the site needs no update.
 
 Dense-Mem is part of the research preprint
 [Governed Enterprise AI Memory Beyond RAG: From Vector Retrieval to Permissioned

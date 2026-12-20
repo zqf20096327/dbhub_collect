@@ -24,6 +24,7 @@ A lightweight framework for building Python applications that is not tied to a s
 
 - [Highlights](#highlights)
 - [Installation](#installation)
+- [Development skill for AI agents](#development-skill-for-ai-agents)
 - [Quickstart (HTTP API)](#quickstart-http-api)
   - [How it works under the hood](#how-it-works-under-the-hood)
 - [Quickstart (non-HTTP app)](#quickstart-non-http-app)
@@ -95,6 +96,20 @@ pip install 'operetta[sentry]'
 ```bash
 pip install 'operetta[prometheus]'
 ```
+
+## Development skill for AI agents
+
+The Operetta development skill covers domain modeling, use cases, repository ports, transactions, Dishka wiring, and HTTP, CLI, and worker entry points. It uses the open Agent Skills format. [Skill instructions](.agents/skills/operetta-development/SKILL.md) · [Workshop example](.agents/skills/operetta-development/references/workshop-example.md) · [Testing guide](.agents/skills/operetta-development/references/testing.md) · [Agent Skills specification](https://agentskills.io/specification)
+
+The repository copy is in `.agents/skills/operetta-development/`, where Codex and GitHub Copilot CLI can discover it. For another project, copy the [complete skill directory](.agents/skills/operetta-development) into the location your agent scans.
+
+| Agent | Project skills directory | Example invocation |
+| --- | --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) | `.agents/skills/` | `$operetta-development` |
+| [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) | `.agents/skills/` | `/operetta-development` |
+| [Claude Code](https://code.claude.com/docs/en/skills#choose-where-skills-load) | `.claude/skills/` | `/operetta-development` |
+
+For a personal installation across projects, Codex and GitHub Copilot CLI support `~/.agents/skills/`. Claude Code uses `~/.claude/skills/`. The `agents/openai.yaml` file supplies optional Codex UI metadata. The instructions and examples are shared.
 
 ## Quickstart (HTTP API)
 

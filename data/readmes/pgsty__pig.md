@@ -2,24 +2,33 @@
 
 [![Website: pig.pgsty.com](https://img.shields.io/badge/Website-pig.pgsty.com-slategray?style=flat&logo=cilium&logoColor=white)](https://pig.pgsty.com/)
 [![Doc: pig](https://img.shields.io/badge/Docs-pig-slategray?style=flat)](https://pig.pgsty.com/docs/)
-[![Version: v1.11.0](https://img.shields.io/badge/version-v1.11.0-slategray?style=flat)](https://github.com/pgsty/pig/releases/tag/v1.11.0)
+[![Version: v1.14.1](https://img.shields.io/badge/version-v1.14.1-slategray?style=flat)](#pig-1141)
 [![Pigsty: v4.7.0](https://img.shields.io/badge/Pigsty-v4.7.0-slategray?style=flat)](https://pigsty.io/docs/about/release)
 [![License: Apache-2.0](https://img.shields.io/github/license/pgsty/pig?logo=opensourceinitiative&logoColor=green&color=slategray)](https://github.com/pgsty/pig/blob/main/LICENSE)
-[![Extensions: 632](https://img.shields.io/badge/extensions-632-%233E668F?style=flat&logo=postgresql&logoColor=white&labelColor=3E668F)](https://pigsty.io/ext/list)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/pgsty/pig)
+[![Extensions: 637](https://img.shields.io/badge/extensions-637-%233E668F?style=flat&logo=postgresql&logoColor=white&labelColor=3E668F)](https://pig.pgsty.com/ext/#catalog-count)
 
 [**pig**](https://pig.pgsty.com/intro/) is an open-source PostgreSQL and extension package manager for [mainstream](https://pigsty.io/ext/os/) (EL/Debian/Ubuntu) Linux.
 
-Install PostgreSQL 15–19 through the native package manager on `amd64` or `arm64` Linux. PIG's catalog lists [632 extensions](https://pigsty.io/ext/list).
+Install PostgreSQL 15–19 through the native package manager on `amd64` or `arm64` Linux. PIG's [bundled catalog](https://github.com/pgsty/pig/blob/v1.14.1/cli/ext/assets/extension.csv) contains 637 entries.
 
 PIG-owned commands can emit self-describing structured results with `-o json` or `-o yaml`, making it an **Agent-Friendly** PostgreSQL CLI tool. Native passthrough commands retain their own interaction and output contract.
-Also explore the full [**PGEXT.CLOUD directory**](https://pgext.cloud/) of 2,818 catalogued PostgreSQL extensions.
+Also explore the full [**PGEXT.CLOUD directory**](https://pgext.cloud/) of PostgreSQL extensions.
+
+## PIG 1.14.1
+
+[Release notes](https://pig.pgsty.com/release/pig-1.14.1/) · [Downloads](https://pig.pgsty.com/download/) · [SHA-256 checksums](https://github.com/pgsty/pig/releases/download/v1.14.1/checksums.txt)
+
+Before upgrading, check restore scripts for zero-padded transaction IDs. `pig pb restore` and `pig pitr` now reject leading zeros in `--xid`. This release also detects changes in YAML key types, checks for concurrent inventory edits, and adds `pg_pinecone` for PostgreSQL 17–19.
+
+Use [Pigsty module commands](https://pig.pgsty.com/ops/) to inspect and change PostgreSQL clusters, nodes, infrastructure, etcd and Redis from one inventory. Each of the 49 changes supports a static `--plan`. During execution, the task board shows progress and PIG checks the result on the affected hosts. Start a new [Pigsty project](https://pig.pgsty.com/sty/) with `pig sty setup` and check its readiness with `pig sty check`.
+
+If you use a cached extension catalog, back up any local edits before running `pig ext reload` under the account that uses it. Hosts upgrading from v1.11.0 should follow the [repository and catalog migration instructions](https://pig.pgsty.com/release/pig-1.12.0/#upgrade).
 
 ## Current catalog snapshot
 
-The bundled extension catalog contains **632 entries**, including packaged SQL utilities. The entries map to **525** distinct package names when PostgreSQL contrib modules are included, and the package view used for availability reports covers **462** non-contrib package families. The full PGEXT.CLOUD directory contains **2,818** ecosystem entries, including packaged, source-only, and provider-specific extensions.
+PIG 1.14.1 bundles **637 entries**, including packaged SQL utilities. Of these, **563** list PostgreSQL 19 support. The entries map to **529** distinct package names including PostgreSQL contrib modules. `pig ext avail` covers **466** non-contrib package families.
 
-Use `pig ext avail` to check package availability for your platform and PostgreSQL major. Run `pig ext reload` to use a newer catalog in place of the bundled **632-entry** snapshot.
+Use `pig ext avail` to check package availability for your platform and PostgreSQL major. Run `pig ext reload` to use a newer catalog in place of the bundled snapshot.
 
 [![PostgreSQL Extension Ecosystem](https://pigsty.io/img/pigsty/ecosystem.jpg)](https://medium.com/@fengruohang/postgres-is-eating-the-database-world-157c204dcfc4)
 
@@ -48,7 +57,7 @@ $ pig install pg18              # install PostgreSQL 18 kernel packages
 $ pig ext add pg_duckdb -v 18   # install the pg_duckdb extension (for current pg18)
 ```
 
-These commands install host packages. Creating or configuring an extension inside a database is a separate PostgreSQL operation. Check the [advanced usage](#advanced-usage) for details and the [full list of 632 catalog entries](https://pigsty.io/ext/list/).
+These commands install host packages. Creating or configuring an extension inside a database is a separate PostgreSQL operation. Check the [advanced usage](#advanced-usage) for details and the [full extension catalog](https://pigsty.io/ext/list/).
 
 [![asciicast](https://asciinema.org/a/695902.svg)](https://asciinema.org/a/695902)
 
@@ -65,38 +74,16 @@ curl -fsSL https://repo.pigsty.io/pig | bash   # cloudflare default
 curl -fsSL https://repo.pigsty.cc/pig | bash   # mainland china mirror
 ```
 
-Or just download and extract the binary, or use the `apt/dnf` package manager:
+You can also download the release binary or install PIG with its signing key on Debian 12/13,
+Ubuntu 22.04/24.04/26.04, and Enterprise Linux 8/9/10. Follow the
+[APT and DNF installation instructions](https://pig.pgsty.com/install/#repository-installation).
 
-For Ubuntu 22.04 / 24.04 / 26.04 & Debian 12 / 13 or any compatible platforms:
-
-```bash
-sudo tee /etc/apt/sources.list.d/pigsty.list > /dev/null <<EOF
-deb [trusted=yes] https://repo.pigsty.io/apt/infra generic main
-EOF
-sudo apt update; sudo apt install -y pig
-```
-
-For EL 8 / 9 / 10 and compatible platforms:
+On Linux, `pig update` installs a release package from the mirror. The version available through APT or YUM may differ.
 
 ```bash
-sudo tee /etc/yum.repos.d/pigsty.repo > /dev/null <<-'EOF'
-[pigsty-infra]
-name=Pigsty Infra for $basearch
-baseurl=https://repo.pigsty.io/yum/infra/$basearch
-enabled = 1
-gpgcheck = 0
-module_hotfixes=1
-EOF
-sudo dnf makecache; sudo dnf install -y pig
-```
-
-> For mainland China users: consider replacing `repo.pigsty.io` with `repo.pigsty.cc`.
-
-`pig` has self-update feature, you can update pig itself to the latest version with:
-
-```bash
-pig update                  # self-update to the latest version
-pig update -v <version>     # self-update to a specific released version
+sudo pig update             # latest release
+sudo pig update -v 1.14.1   # a specific release
+pig version                 # verify the installed version
 pig ext reload              # update extension catalog metadata only
 ```
 
@@ -142,7 +129,7 @@ pig repo info   [repo|module...] # show repo info
 pig repo status                  # show current repo status
 pig repo add    [repo|module...] # add repo and modules
 pig repo set    [repo|module...] # overwrite & update after add
-pig repo rm     [repo|module...] # remove repo & modules
+pig repo rm     [module...]      # back up all, or confirm deletion of named modules
 pig repo update                  # update repo pkg cache
 pig repo create                  # create repo on current system
 pig repo boot                    # boot repo from offline package
@@ -176,11 +163,17 @@ pig pg start                                 # start the local instance
 pig pt list pg-meta                          # native Patroni cluster command
 pig pb backup full                           # create a full pgBackRest backup
 pig pitr -d --plan                           # preview an orchestrated PITR workflow
-pig inventory status                         # inspect the active Pigsty Inventory
+pig inventory info                           # identify the active Inventory source
+pig inv d PGSQL                              # describe the declared PostgreSQL clusters
+pig inv de pg-meta                           # inspect one named cluster
 pig inventory validate                       # validate a static Inventory file
+pig inv df candidate.yml                     # compare with a candidate file
 pig do pgsql-ext <cls> [ext...]              # run a bounded Pigsty extension task
 pig pe get                                    # query pg_exporter metrics
-pig sty conf -g -v 18                        # generate a Pigsty configuration
+pig sty template --pg 18                     # find templates for PostgreSQL 18
+pig sty check -H . -i lab.yml                # check the selected project
+pig pgsql list pg-test -H . -i lab.yml       # resolve the declared cluster
+pig redis del-ins redis-ms-1-6380 -H . -i lab.yml --plan
 ```
 
 See the [command reference](https://pig.pgsty.com/cmd/) for the complete command surface and the individual guides for [PostgreSQL](https://pig.pgsty.com/pg/), [Patroni](https://pig.pgsty.com/pt/), [pgBackRest](https://pig.pgsty.com/pb/), [PITR](https://pig.pgsty.com/pitr/), and [Inventory](https://pig.pgsty.com/inventory/).
@@ -198,7 +191,9 @@ pig repo set                 # set the node, pgsql, and infra repository set
 
 `repo set` is the stronger form of `repo add`: it replaces the selected repository set and refreshes the cache. Use `pig repo add all -r -u` when you want the equivalent explicit flags.
 
-You can recover your old repos from `/etc/apt/sources.list.d/backup` or `/etc/yum.repos.d/backup`.
+With no module names, `pig repo rm` moves current repository files into the backup directory. Named removal deletes the selected files without a backup. Preview with `pig repo rm pgdg --plan` and pass `-y` in scripts.
+
+You can recover backed-up repos from `/etc/apt/sources.list.d/backup` or `/etc/yum.repos.d/backup`.
 
 
 **Install PostgreSQL**
@@ -250,47 +245,24 @@ util, func, admin, stat, sec, fdw, sim, etl
 Common static alias keys (some utility aliases are OS-specific):
 
 ```text
-agensgraph, ansible, babelfish, clickhouse, cloudberry, docker, ferretdb,
+agensgraph, ansible, babelfish, cloudberry, docker, ferretdb,
 hunspell, infra, infra-extra, ivorysql, java-runtime, kafka-stack,
 kube-runtime, kubernetes, node, node-bootstrap, openhalodb, orioledb,
 patroni, percona-core, percona-main, pgedge, pgsql-common, polardb,
 postgresql, supabase, timescaledb-utils, victoria, vlogs, vmetrics, vtraces
 ```
 
-Check the actual installed package with `--plan`:
+Preview the GIS group and the optional pgRouting package separately with `--plan`.
 
 ```bash
-vagrant@meta:~$ pig install pg18-gis --plan
-Execution Plan
-Command: pig install pg18-gis
-
-Actions:
-  [1] Resolve package names: postgresql-18-postgis-3 <- pg18-gis, postgresql-18-pgrouting <- pg18-gis, postgresql-18-pointcloud <- pg18-gis, postgresql-18-h3 <- pg18-gis, postgresql-18-q3c <- pg18-gis, postgresql-18-ogr-fdw <- pg18-gis, postgresql-18-geoip <- pg18-gis, postgresql-18-pg-polyline <- pg18-gis, postgresql-18-pg-geohash <- pg18-gis, postgresql-18-mobilitydb <- pg18-gis, postgresql-18-tzf <- pg18-gis
-  [2] Execute: sudo apt-get install postgresql-18-postgis-3 postgresql-18-pgrouting postgresql-18-pointcloud postgresql-18-h3 postgresql-18-q3c postgresql-18-ogr-fdw postgresql-18-geoip postgresql-18-pg-polyline postgresql-18-pg-geohash postgresql-18-mobilitydb postgresql-18-tzf
-
-Affects:
-Type     Name                       Impact   Detail
-──────────────────────────────────────────────────────────────────
-package  postgresql-18-postgis-3    install  requested by pg18-gis
-package  postgresql-18-pgrouting    install  requested by pg18-gis
-package  postgresql-18-pointcloud   install  requested by pg18-gis
-package  postgresql-18-h3           install  requested by pg18-gis
-package  postgresql-18-q3c          install  requested by pg18-gis
-package  postgresql-18-ogr-fdw      install  requested by pg18-gis
-package  postgresql-18-geoip        install  requested by pg18-gis
-package  postgresql-18-pg-polyline  install  requested by pg18-gis
-package  postgresql-18-pg-geohash   install  requested by pg18-gis
-package  postgresql-18-mobilitydb   install  requested by pg18-gis
-package  postgresql-18-tzf          install  requested by pg18-gis
-
-Expected:
-  Packages installed: postgresql-18-postgis-3, postgresql-18-pgrouting, postgresql-18-pointcloud, postgresql-18-h3, postgresql-18-q3c, postgresql-18-ogr-fdw, postgresql-18-geoip, postgresql-18-pg-polyline, postgresql-18-pg-geohash, postgresql-18-mobilitydb, postgresql-18-tzf
+pig install pg18-gis --plan
+pig install pgrouting -v 18 --plan    # resolves to postgresql-18-pgrouting on Debian
 ```
 
 
 <details><summary>More Alias</summary>
 
-Take el for examples:
+These examples use EL package names. OpenHalo and Mimus expand `$v` to `19` even when another PostgreSQL major is active. Both require `19` if you specify `-v`.
 
 ```yaml
 "postgresql":          "postgresql$v postgresql$v-server postgresql$v-libs postgresql$v-contrib postgresql$v-plperl postgresql$v-plpython3 postgresql$v-pltcl"
@@ -299,18 +271,20 @@ Take el for examples:
 "pg-activity":         "pg_activity"
 "pg-filedump":         "pg_filedump"
 "timescaledb-utils":   "timescaledb-tools timescaledb-event-streamer"
-"ivorysql":            "ivorysql-$v ivorysql-$v-contrib"
+"ivorysql18":          "ivorysql-18 ivorysql-18-contrib"
+"ivorysql19":          "ivorysql-19"
 "agensgraph":          "agensgraph-$v"
 "pgedge":              "pgedge-$v"
 "polardb":             "polardb-$v"
-"orioledb":            "orioledb_$v"
+"orioledb":            "orioledb-$v"
 "orioledb-server":     "orioledb-$v"
-"openhalodb":          "openhalodb-19"
+"openhalo":            "openhalodb-$v"
+"openhalodb":          "openhalodb-$v"
 "openhalo-19":         "openhalodb-19"
+"mimus":               "mimus-$v mimus-$v-contrib"
 "percona-core":        "percona-postgresql18,percona-postgresql18-server,percona-postgresql18-contrib,percona-postgresql18-plperl,percona-postgresql18-plpython3,percona-postgresql18-pltcl,percona-pg_tde18"
 "percona-main":        "percona-postgresql18,percona-postgresql18-server,percona-postgresql18-contrib,percona-postgresql18-plperl,percona-postgresql18-plpython3,percona-postgresql18-pltcl,percona-pg_tde18,percona-postgis35_18,percona-postgis35_18-client,percona-postgis35_18-utils,percona-pgvector_18,percona-wal2json18,percona-pg_repack18,percona-pgaudit18,percona-pgaudit18_set_user,percona-pg_stat_monitor18,percona-pg_gather"
 "ferretdb":            "ferretdb2"
-"clickhouse":          "clickhouse-server clickhouse-client clickhouse-common-static"
 "victoria":            "victoria-metrics victoria-metrics-cluster vmutils grafana-victoriametrics-ds victoria-logs vlogscli vlagent victoria-traces grafana-victorialogs-ds"
 "vmetrics":            "victoria-metrics victoria-metrics-cluster vmutils"
 "vlogs":               "victoria-logs vlogscli vlagent"
@@ -344,319 +318,81 @@ pig install pgvector=VERSION     # request an exact repository package version
 > The **APT** repository may only retain the latest minor version for a package; exact-version requests must match the version string published by the configured repository.
 
 
-**Search Extension**
-
-You can perform fuzzy search on extension name, description, and category.
+**Search extensions and check package availability**
 
 ```bash
-vagrant@meta:~$ pig ext ls olap
-✓ Found 27 extensions matching 'olap'
-Name                  Status     Version  Cate  Flags   License            Repo     PGVer  Package                       Description
-─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-citus                 available  14.3.0   OLAP  -dsl--  AGPL-3.0-only      PIGSTY   16-18  postgresql-18-citus           Distributed PostgreSQL as an extension
-citus_columnar        available  14.3.0   OLAP  -ds---  AGPL-3.0-only      PIGSTY   16-18  postgresql-18-citus           Citus columnar storage engine
-columnar              not_avail  1.1.2    OLAP  -ds---  AGPL-3.0           PIGSTY   15-16  postgresql-18-hydra           Hydra Columnar extension
-pg_duckdb             available  1.2.2    OLAP  -dsl--  MIT                PIGSTY   15-19  postgresql-18-pg-duckdb       DuckDB Embedded in Postgres
-pg_mooncake           available  0.3.4    OLAP  -dsl--  MIT                PIGSTY   15-19  postgresql-18-pg-mooncake     Columnstore Table in Postgres
-storage_engine        available  2.4.0    OLAP  -dsl--  AGPL-3.0           PIGSTY   15-19  postgresql-18-storage-engine  colcompress and rowcompress Table Access Methods with vectorized
-pg_clickhouse         available  0.11     OLAP  -ds--r  Apache-2.0         PIGSTY   15-19  postgresql-18-clickhouse      Interfaces to query ClickHouse databases from PostgreSQL
-duckdb_fdw            available  2.0.2    OLAP  -ds--r  MIT                PIGSTY   15-19  postgresql-18-duckdb-fdw      DuckDB Foreign Data Wrapper
-pg_parquet            available  0.6.1    OLAP  -dsl--  PostgreSQL         PIGSTY   15-19  postgresql-18-pg-parquet      copy data between Postgres and Parquet
-pg_ducklake           available  1.0.3    OLAP  -dsl--  MIT                PIGSTY   15-18  postgresql-18-pg-ducklake     DuckLake lakehouse extension for PostgreSQL, backed by DuckDB and Parquet
-pg_fkpart             available  1.7.0    OLAP  -d----  GPL-2.0            MIXED    15-19  postgresql-18-pg-fkpart       Table partitioning by foreign key utility
-pg_partman            available  5.5.1    OLAP  bds---  PostgreSQL         PGDG     15-19  postgresql-18-partman         Extension to manage partitioned tables by time or ID
-plproxy               available  2.12.0   OLAP  -ds---  ISC                PGDG     15-19  postgresql-18-plproxy         Database partitioning implemented as procedural language
-pg_strom              not_avail  6.1      OLAP  bdsl--  PostgreSQL                  15-18                                PG-Strom - big-data processing acceleration using GPU and NVME
-pg_orca               available  1.1.0    OLAP  -dsl--  Apache-2.0         PIGSTY   18-19  postgresql-18-pg-orca         ORCA query optimizer as a PostgreSQL extension
-pg_sorted_heap        available  0.14.0   OLAP  -dsl--  PostgreSQL         PIGSTY   16-18  postgresql-18-pg-sorted-heap  Sorted heap table AM with zone map scan pruning and built-in vectorization
-pg_lake               available  3.7      OLAP  bdsl--  Apache-2.0         PIGSTY   16-19  postgresql-18-pg-lake         Data lake extension by Snowflake
-pg_extension_base     available  3.7      OLAP  -dsl--  Apache-2.0         PIGSTY   16-19  postgresql-18-pg-lake         Extension development kit by Snowflake
-pg_extension_updater  available  3.7      OLAP  -dsl--  Apache-2.0         PIGSTY   16-19  postgresql-18-pg-lake         Automatic extension updater
-pg_map                available  3.7      OLAP  -ds---  Apache-2.0         PIGSTY   16-19  postgresql-18-pg-lake         Map type for PostgreSQL, bundled as a required pg_lake component
-pg_lake_engine        available  3.7      OLAP  -dsl--  Apache-2.0         PIGSTY   16-19  postgresql-18-pg-lake         Query engine for data lake queries
-pg_lake_iceberg       available  3.7      OLAP  -ds---  Apache-2.0         PIGSTY   16-19  postgresql-18-pg-lake         Iceberg implementation in Postgres
-pg_lake_table         available  3.7      OLAP  -dsl--  Apache-2.0         PIGSTY   16-19  postgresql-18-pg-lake         Data lake tables and Iceberg tables
-pg_lake_copy          available  3.7      OLAP  -dsl--  Apache-2.0         PIGSTY   16-19  postgresql-18-pg-lake         Copy to/from data lake files
-pg_table_range        available  0.1.2    OLAP  -ds---  MIT                PIGSTY   16-19  postgresql-18-pg-table-range  Planning-time partition pruning by per-partition data ranges
-pg_improv             available  0.15.0   OLAP  -ds---  Apache-2.0 OR MIT  PIGSTY   15-19  postgresql-18-pg-improv       Incremental multidimensional models and formula functions over PostgreSQL
-tablefunc             available  1.0      OLAP  -ds-tr  PostgreSQL         CONTRIB  15-19  postgresql-18                 functions that manipulate whole tables, including crosstab
-
-(27 Rows)
+pig ext list olap -v 18         # search the catalog for PostgreSQL 18
+pig ext info pg_duckdb          # show metadata and installation requirements
+pig ext info pg_duckdb -o json  # get the same metadata as JSON
+pig ext avail postgis pgvector  # compare packages across platforms and PostgreSQL majors
+pig ext avail                   # show the package matrix for the current host
 ```
 
-You can use the `-v 16` or `-p /path/to/pg_config` to find extension availability for other PostgreSQL installation.
+For example, on Debian 13 arm64 the current catalog lists packages for 459 of the 466 non-contrib package families. Use the named form, such as `pig ext avail pgvector`, to see which version each platform provides.
 
-**Extension Availability Matrix**
-
-You can check the availability matrix for extensions across different OS/Arch/PG combinations:
+**List repositories**
 
 ```bash
-$ pig ext avail pg_duckdb            # show availability matrix for pg_duckdb
-$ pig ext avail postgis pgvector     # show matrix for multiple extensions
-$ pig ext avail                      # show all packages availability on current OS
+pig repo list                 # repositories and modules for this host
+pig repo list all -o json     # complete catalog, with availability for this host
+pig repo info pgsql           # regional URLs and signing policy for PostgreSQL sources
+pig repo status               # source files on this host
 ```
 
-```bash
-vagrant@meta:~$ pig ext avail
-✓ Found 455 packages available on u24.arm64
-
-Extension Availability on u24.aarch64 : https://pigsty.io/ext/os/u24.aarch64
-Showing 462 packages with 632 extensions  (green = PIGSTY, blue = PGDG)
-
-Pkg                     19          18          17          16          15
-timescaledb             -           2.32.1      2.32.1      2.32.1      2.28.3
-timescaledb_toolkit     1.28.0      1.28.0      1.28.0      1.28.0      1.27.0
-pg_timeseries           0.2.1       0.2.1       0.2.1       0.2.1       0.2.1
-periods                             1.2.3       1.2.3       1.2.3       1.2.3
-temporal_tables         1.2.2       1.2.2       1.2.2       1.2.2       1.2.2
-emaj                    5.0.1       5.0.1       5.0.1       5.0.1       5.0.1
-table_version           1.11.1      1.11.1      1.11.1      1.11.1      1.11.1
-pg_cron                 1.6.8       1.6.8       1.6.8       1.6.8       1.6.8
-pg_task                 3.0.0       3.0.0       3.0.0       3.0.0       3.0.0
-pg_later                0.4.0       0.4.0       0.4.0       0.4.0       0.4.0
-pg_dispatch             0.1.5       0.1.5       0.1.5       0.1.5       0.1.5
-pg_background           2.0.5       2.0.5       2.0.5       2.0.5       2.0.5
-pg_when                 0.1.11      0.1.11      0.1.11      0.1.11      0.1.11
-edtf_postgres           1.3.5       1.3.5       1.3.5       1.3.5       1.3.5
-pg_stl                  1.0.0       1.0.0       1.0.0       1.0.0       -
-cron_utils              0.1.0       0.1.0       0.1.0       0.1.0       0.1.0
-postgis                 3.7.0       3.7.0       3.7.0       3.7.0       3.7.0
-pgrouting               4.0.2       4.0.2       4.0.2       4.0.2       4.0.2
-pointcloud                          1.2.5       1.2.5       1.2.5       1.2.5
-...
-
-```
-
-
-**Print Extension Summary**
-
-You can get extension metadata with `pig ext info` subcommand:
-
-```bash
-$ pig ext info pg_duckdb
-✓ Extension: pg_duckdb
-╭──────────────────────────────────────────────────────────────────────────────────────────────╮
-│ pg_duckdb                                                                                    │
-├──────────────────────────────────────────────────────────────────────────────────────────────┤
-│ DuckDB Embedded in Postgres                                                                  │
-├──────────────┬───────────────────────────────────────────────────────────────────────────────┤
-│ Extension    │ pg_duckdb                                                                     │
-│ Package      │ pg_duckdb                                                                     │
-│ Leading Ext  │ pg_duckdb                                                                     │
-│ Category     │ OLAP                                                                          │
-│ License      │ MIT                                                                           │
-│ Language     │ C++                                                                           │
-│ Website      │ https://github.com/duckdb/pg_duckdb                                           │
-│ Details      │ https://pigsty.io/ext/e/pg_duckdb                                             │
-│ Source       │ pg_duckdb-1.2.2.tar.gz curl-8.23.0.tar.gz                                     │
-├──────────────┴───────────────────────────────────────────────────────────────────────────────┤
-│ Properties                                                                                   │
-├──────────────┬────────────┬─────────────┬───────────┬────────────┬─────────────┬─────────────┤
-│  Attributes  │ Has Binary │ Has Library │ Need Load │ Create DDL │ Relocatable │   Trusted   │
-├──────────────┼────────────┼─────────────┼───────────┼────────────┼─────────────┼─────────────┤
-│    -dsl--    │     No     │     Yes     │    Yes    │    Yes     │     No      │     No      │
-├──────────────┴────────────┴─────────────┴───────────┴────────────┴─────────────┴─────────────┤
-│ Relationship                                                                                 │
-├──────────────┬───────────────────────────────────────────────────────────────────────────────┤
-│ Requires:    │                                                                               │
-│ Required By: │ pg_mooncake                                                                   │
-│ See Also:    │ pg_mooncake, pg_ducklake, duckdb_fdw, pg_parquet, pg_lake, pg_clickhouse, ... │
-├──────────────┴───────────────────────────────────────────────────────────────────────────────┤
-│ EXT Summary                                                                                  │
-├──────────────┬───────────────────────────────────────────────────────────────────────────────┤
-│ Repository   │ PIGSTY                                                                        │
-│ Version      │ 1.2.2                                                                         │
-│ PG Version   │ 19, 18, 17, 16, 15                                                            │
-│ Schemas      │ duckdb                                                                        │
-├──────────────┴───────────────────────────────────────────────────────────────────────────────┤
-│ RPM Package                                                                                  │
-├──────────────┬───────────────────────────────────────────────────────────────────────────────┤
-│ Package      │ pg_duckdb_$v                                                                  │
-│ Repository   │ PIGSTY                                                                        │
-│ Version      │ 1.2.2                                                                         │
-│ PG Version   │ 19, 18, 17, 16, 15                                                            │
-├──────────────┴───────────────────────────────────────────────────────────────────────────────┤
-│ DEB Package                                                                                  │
-├──────────────┬───────────────────────────────────────────────────────────────────────────────┤
-│ Package      │ postgresql-$v-pg-duckdb                                                       │
-│ Repository   │ PIGSTY                                                                        │
-│ Version      │ 1.2.2                                                                         │
-│ PG Version   │ 19, 18, 17, 16, 15                                                            │
-├──────────────┴───────────────────────────────────────────────────────────────────────────────┤
-│ Operation                                                                                    │
-├──────────────┬───────────────────────────────────────────────────────────────────────────────┤
-│ INSTALL      │ pig ext add pg_duckdb                                                         │
-│ CONFIG       │ shared_preload_libraries = 'pg_duckdb'                                        │
-│ CREATE       │ CREATE EXTENSION pg_duckdb;                                                   │
-│ BUILD        │ pig build pkg pg_duckdb;  # build rpm / deb                                   │
-├──────────────┴───────────────────────────────────────────────────────────────────────────────┤
-│ Comment: Embeds DuckDB 2.0.1. Preload required. Conflicts with duckdb_fdw.                   │
-╰──────────────────────────────────────────────────────────────────────────────────────────────╯
-# Print in JSON format
-$ pig ext info pg_duckdb -o json
-{"api":1,"success":true,"code":0,"message":"Extension: pg_duckdb","data":{"name":"pg_duckdb","pkg":"pg_duckdb","lead_ext":"pg_duckdb","category":"OLAP","license":"MIT","language":"C++","version":"1.2.2","url":"https://github.com/duckdb/pg_duckdb","source":"pg_duckdb-1.2.2.tar.gz curl-8.23.0.tar.gz","description":"DuckDB Embedded in Postgres","zh_desc":"在PostgreSQL中的嵌入式DuckDB扩展","properties":{"has_bin":false,"has_lib":true,"need_load":true,"need_ddl":true,"relocatable":"f","trusted":"f"},"required_by":["pg_mooncake"],"see_also":["pg_mooncake","pg_ducklake","duckdb_fdw","pg_parquet","pg_lake","pg_clickhouse","aws_s3","file_fdw","pg_bulkload","columnar"],"pg_ver":["19","18","17","16","15"],"schemas":["duckdb"],"rpm_package":{"package":"pg_duckdb_$v","repository":"PIGSTY","version":"1.2.2","pg_ver":["19","18","17","16","15"]},"deb_package":{"package":"postgresql-$v-pg-duckdb","repository":"PIGSTY","version":"1.2.2","pg_ver":["19","18","17","16","15"]},"operations":{"install":"pig ext add pg_duckdb","config":"shared_preload_libraries = 'pg_duckdb'","create":"CREATE EXTENSION pg_duckdb;","build":"pig build pkg pg_duckdb;  # build rpm / deb"},"comment":"Embeds DuckDB 2.0.1. Preload required. Conflicts with duckdb_fdw."}}
-```
-
-**Print Extension Availability**
-
-You can get extension package availability with `pig ext avail` subcommand:
-
-```bash
-$ pig ext avail postgis
-
-✓ Availability for postgis: 78/80 avail
-
-postgis (postgis) - PostGIS geometry and geography spatial types and functions
-Latest: 3.7.0 | 78/80 avail, PG15, PG16, PG17, PG18, PG19
-Details: https://pigsty.io/ext/e/postgis  (green = PIGSTY, blue = PGDG)
-
-╭──────────────┬──────────────┬──────────────┬──────────────┬──────────────┬──────────────╮
-│ OS \ PG      │      19      │      18      │      17      │      16      │      15      │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ el8.x86_64   │     n/a      │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ el8.aarch64  │     n/a      │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ el9.x86_64   │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ el9.aarch64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ el10.x86_64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ el10.aarch64 │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ d12.x86_64   │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ d12.aarch64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ d13.x86_64   │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ d13.aarch64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ u22.x86_64   │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ u22.aarch64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ u24.x86_64   │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ u24.aarch64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ u26.x86_64   │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ u26.aarch64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
-╰──────────────┴──────────────┴──────────────┴──────────────┴──────────────┴──────────────╯
-```
-
-**List Repo**
-
-You can list all available repo / module (repo collection) with `pig repo list`:
-
-```bash
-vagrant@meta:~$ pig repo list
-✓ Found 23 repositories
-os_environment: {code: u24, arch: arm64, type: deb, major: 24}
-repo_upstream:  # Available Repo: 23
-  - { name: pigsty-local   ,description: 'Pigsty Local'       ,module: local    ,releases: [11,12,13,22,24,26] ,arch: [x86_64, aarch64] ,baseurl: 'http://${admin_ip}/pigsty ./' }
-  - { name: pigsty-pgsql   ,description: 'Pigsty PgSQL'       ,module: pgsql    ,releases: [11,12,13,22,24,26] ,arch: [x86_64, aarch64] ,baseurl: 'https://repo.pigsty.io/apt/pgsql/${distro_codename} ${distro_codename} main' }
-  - { name: pigsty-infra   ,description: 'Pigsty Infra'       ,module: infra    ,releases: [11,12,13,22,24,26] ,arch: [x86_64, aarch64] ,baseurl: 'https://repo.pigsty.io/apt/infra/ generic main' }
-  - { name: nginx          ,description: 'Nginx'              ,module: nginx    ,releases: [11,12,13,22,24,26] ,arch: [x86_64, aarch64] ,baseurl: 'http://nginx.org/packages/${distro_name} ${distro_codename} nginx' }
-  - { name: docker-ce      ,description: 'Docker'             ,module: docker   ,releases: [11,12,13,22,24,26] ,arch: [x86_64, aarch64] ,baseurl: 'https://download.docker.com/linux/${distro_name} ${distro_codename} stable' }
-  - { name: base           ,description: 'Ubuntu Basic'       ,module: node     ,releases: [22,24,26]          ,arch: [aarch64]         ,baseurl: 'http://ports.ubuntu.com/ubuntu-ports/ ${distro_codename}             main universe multiverse restricted' }
-  - { name: updates        ,description: 'Ubuntu Updates'     ,module: node     ,releases: [22,24,26]          ,arch: [aarch64]         ,baseurl: 'http://ports.ubuntu.com/ubuntu-ports/ ${distro_codename}-updates     main restricted universe multiverse' }
-  - { name: backports      ,description: 'Ubuntu Backports'   ,module: node     ,releases: [22,24,26]          ,arch: [aarch64]         ,baseurl: 'http://ports.ubuntu.com/ubuntu-ports/ ${distro_codename}-backports   main restricted universe multiverse' }
-  - { name: security       ,description: 'Ubuntu Security'    ,module: node     ,releases: [22,24,26]          ,arch: [aarch64]         ,baseurl: 'http://ports.ubuntu.com/ubuntu-ports/ ${distro_codename}-security    main restricted universe multiverse' }
-  - { name: pgdg           ,description: 'PGDG'               ,module: pgsql    ,releases: [11,12,13,22,24,26] ,arch: [x86_64, aarch64] ,baseurl: 'http://apt.postgresql.org/pub/repos/apt/ ${distro_codename}-pgdg main' }
-  - { name: pgdg-beta      ,description: 'PGDG Beta'          ,module: beta     ,releases: [12,13,22,24,26]    ,arch: [x86_64, aarch64] ,baseurl: 'http://apt.postgresql.org/pub/repos/apt/ ${distro_codename}-pgdg-testing main 20' }
-  - { name: timescaledb    ,description: 'TimescaleDB'        ,module: extra    ,releases: [11,12,13,22,24,26] ,arch: [x86_64, aarch64] ,baseurl: 'https://packagecloud.io/timescale/timescaledb/${distro_name}/ ${distro_codename} main' }
-  - { name: percona        ,description: 'Percona TDE'        ,module: percona  ,releases: [12,13,22,24,26]    ,arch: [x86_64, aarch64] ,baseurl: 'https://repo.percona.com/ppg-18.4/apt ${distro_codename} main' }
-  - { name: groonga        ,description: 'Groonga Ubuntu'     ,module: groonga  ,releases: [22,24]             ,arch: [x86_64, aarch64] ,baseurl: 'https://ppa.launchpadcontent.net/groonga/ppa/ubuntu/ ${distro_codename} main' }
-  - { name: mongo          ,description: 'MongoDB'            ,module: mongo    ,releases: [12,22,24]          ,arch: [x86_64, aarch64] ,baseurl: 'https://repo.mongodb.org/apt/${distro_name} ${distro_codename}/mongodb-org/8.0 multiverse' }
-  - { name: redis          ,description: 'Redis'              ,module: redis    ,releases: [11,12,22,24,26]    ,arch: [x86_64, aarch64] ,baseurl: 'https://packages.redis.io/deb ${distro_codename} main' }
-  - { name: llvm           ,description: 'LLVM'               ,module: llvm     ,releases: [11,12,13,22,24,26] ,arch: [x86_64, aarch64] ,baseurl: 'http://apt.llvm.org/${distro_codename}/ llvm-toolchain-${distro_codename} main' }
-  - { name: haproxyu       ,description: 'Haproxy Ubuntu'     ,module: haproxy  ,releases: [24,26]             ,arch: [x86_64, aarch64] ,baseurl: 'https://ppa.launchpadcontent.net/vbernat/haproxy-3.2/ubuntu/ ${distro_codename} main' }
-  - { name: grafana        ,description: 'Grafana'            ,module: grafana  ,releases: [11,12,13,22,24,26] ,arch: [x86_64, aarch64] ,baseurl: 'https://apt.grafana.com stable main' }
-  - { name: kubernetes     ,description: 'Kubernetes'         ,module: kube     ,releases: [11,12,13,22,24,26] ,arch: [x86_64, aarch64] ,baseurl: 'https://pkgs.k8s.io/core:/stable:/v1.36/deb/ /' }
-  - { name: gitlab-ee      ,description: 'Gitlab EE'          ,module: gitlab   ,releases: [11,12,13,22,24]    ,arch: [x86_64, aarch64] ,baseurl: 'https://packages.gitlab.com/gitlab/gitlab-ee/${distro_name}/ ${distro_codename} main' }
-  - { name: gitlab-ce      ,description: 'Gitlab CE'          ,module: gitlab   ,releases: [11,12,13,22,24]    ,arch: [x86_64, aarch64] ,baseurl: 'https://packages.gitlab.com/gitlab/gitlab-ce/${distro_name}/ ${distro_codename} main' }
-  - { name: clickhouse     ,description: 'ClickHouse'         ,module: click    ,releases: [11,12,13,22,24,26] ,arch: [x86_64, aarch64] ,baseurl: 'https://packages.clickhouse.com/deb/ stable main' }
-repo_modules:   # Available Modules: 21
-  - all       : pigsty-infra, pigsty-pgsql, pgdg, base, updates, backports, security
-  - beta      : pgdg-beta
-  - click     : clickhouse
-  - docker    : docker-ce
-  - extra     : timescaledb
-  - gitlab    : gitlab-ee, gitlab-ce
-  - grafana   : grafana
-  - groonga   : groonga
-  - haproxy   : haproxyu
-  - infra     : pigsty-infra
-  - kube      : kubernetes
-  - llvm      : llvm
-  - local     : pigsty-local
-  - mongo     : mongo
-  - nginx     : nginx
-  - node      : base, updates, backports, security
-  - percona   : percona
-  - pgdg      : pgdg
-  - pgsql     : pigsty-pgsql, pgdg
-  - pigsty    : pigsty-infra, pigsty-pgsql
-  - redis     : redis
-```
+On macOS, use `pig repo list all` to browse the Linux repository catalog. See the [repository reference](https://pig.pgsty.com/repo/#inspect-repositories).
 
 **Pigsty Management**
 
-The **pig** can also be used as a [**CLI**](https://pig.pgsty.com/sty/) tool for PostgreSQL & [Pigsty](https://pigsty.io/), a free battery-included PostgreSQL RDS.
-It brings HA, PITR, Monitoring, IaC, and all extensions to your PostgreSQL cluster.
+Use [pig sty](https://pig.pgsty.com/sty/) on the controller to prepare and deploy [Pigsty](https://pigsty.io/).
+Check `pig sty --help` for commands available in your build.
 
 ```bash
-pig sty init     # install pigsty to ~/pigsty
-pig sty boot     # install ansible and other pre-deps
-pig sty conf     # auto-generate pigsty.yml config file
-pig sty deploy   # run the deploy.yml playbook
+pig sty template       # compare templates and address slots
+pig sty setup          # prepare a standard project and the controller
+pig inv desc           # review hosts and roles, edit drafts with pig inv edit
+pig sty check          # check deployment readiness on the controller
+pig sty deploy --plan  # preview the selected installation playbook
+pig sty deploy         # start deployment immediately
+pig sty status         # check declared service endpoints
 ```
 
-You can use the `pig sty` subcommand to bootstrap pigsty on current node.
+For custom projects, use `pig sty init`, `pig sty boot`, and `pig sty conf -g` in place of setup.
+For the slim and infra templates, use the `--playbook` suggested by setup for both preview and deployment.
 
 
 **Usage in Docker**
 
-The pig cli is intended to be used on standard linux environment, but you can also use it inside container:
+Build the Debian 13 image from the repository root. The Dockerfile runs the installer with PIG 1.14.1 by default. To select a different release, pass `--build-arg PIG_VERSION=<version>` to `docker build`.
 
-```dockerfile
-FROM debian:13
-USER root
-WORKDIR /root/
-CMD ["/bin/bash"]
+```bash
+docker build -t pig-debian:13 - < Dockerfile
+docker run --rm pig-debian:13 pig version
+docker run --rm -it pig-debian:13
+```
 
-RUN apt update && apt install -y ca-certificates curl && curl https://repo.pigsty.io/pig | bash
-RUN pig repo set && pig install -y -v 18 pgsql pg_duckdb timescaledb postgis pgvector
+Inside the container, install PostgreSQL 18 and its extensions with:
+
+```bash
+pig repo set
+pig install -y -v 18 pgsql pg_duckdb timescaledb postgis pgvector
 ```
 
 **Build Extension**
 
-You can even build RPM / DEB packages directly with the `pig build` subcommand. Source builds use Go 1.27.4 or later for the PIG CLI, and the default cargo-pgrx version is 0.20.1.
+You can even build RPM / DEB packages directly with the `pig build` subcommand. Source builds use Go 1.27.5 or later for the PIG CLI, and the default cargo-pgrx version is 0.20.1.
 
 Build targets are explicit extension or package names. Debug packages are produced by default; pass `--nodbg` when they are not wanted. `pig build proxy` installs or verifies Xray, while `pig build proxy client --from ./client.uri` configures an HTTP/SOCKS client and `pig build proxy server --host ... --target ... --export ./client.uri` configures a VLESS/REALITY server. The legacy `id@host:port` client form remains available.
 
-You can prepare an extension building environment with Docker and PIG easily:
+<details><summary>Prepare a Debian extension build environment</summary>
 
-<details><summary>Building RPM/DEB with pig</summary>
-
-```dockerfile
-FROM debian:13
-USER root
-WORKDIR /root/
-CMD ["/bin/bash"]
-
-RUN apt update && apt install -y ca-certificates vim ncdu wget curl rsync unzip && \
-    curl https://repo.pigsty.io/pig | bash -s && pig repo set && apt clean
-RUN pig build tool && pig build spec && pig build rust && pig build pgrx -v 0.20.1
-```
+For a Debian build environment, start the `pig-debian:13` container above and run:
 
 ```bash
-docker build -t d13:latest .
-docker run --name=d13 -d -it d13:latest /bin/bash
-docker exec -it d13 /bin/bash
+pig build repo
+pig build tool
+pig build spec
+pig build rust
+pig build pgrx
 ```
 
 </details>
@@ -678,16 +414,18 @@ $ pig build pkg timescaledb  # now you can build extension with pig!
 The macOS binary can query the catalog and operate on supported local files such as Pigsty inventories. PostgreSQL and extension package installation uses Linux APT/DNF repositories; use a supported Linux host for those operations.
 
 |   Code   | Distribution                      |  `x86_64`  | `aarch64`  |
-|:--------:|-----------------------------------|:----------:|:----------:|
+| :------: | --------------------------------- | :--------: | :--------: |
 | **el10** | RHEL 10 / Rocky10 / Alma10  / ... | PG 19 - 15 | PG 19 - 15 |
 | **el9**  | RHEL 9 / Rocky9 / Alma9  / ...    | PG 19 - 15 | PG 19 - 15 |
-| **el8**  | RHEL 8 / Rocky8 / Alma8 / ...     | PG 18 - 15 | PG 18 - 15 |
 | **u26**  | Ubuntu 26.04 (`resolute`)         | PG 19 - 15 | PG 19 - 15 |
 | **u24**  | Ubuntu 24.04 (`noble`)            | PG 19 - 15 | PG 19 - 15 |
 | **u22**  | Ubuntu 22.04 (`jammy`)            | PG 19 - 15 | PG 19 - 15 |
 | **d13**  | Debian 13 (`trixie`)              | PG 19 - 15 | PG 19 - 15 |
 | **d12**  | Debian 12 (`bookworm`)            | PG 19 - 15 | PG 19 - 15 |
+| **el8**  | RHEL 8 / Rocky8 / Alma8 / ...     | PG 18 - 15 | PG 18 - 15 |
 
+
+EL8 also has IvorySQL 19 packages on both architectures. The EL8 row lists standard PostgreSQL packages.
 
 --------
 

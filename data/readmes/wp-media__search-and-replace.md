@@ -1,8 +1,5 @@
 # Search & Replace
 
-## UNMAINTAINED
-Note: This version of the plugin is not maintained anymore.
-
 ## Description:
 With Search & Replace you can search for everything and replace this with everything **but before** you do this you can easily **create** a simple **database backup** and restore it.
 
@@ -13,7 +10,7 @@ The second feature is full support for serialized data. There are a lot more fea
 
 Our goal with this plugin is to give you a good solution for manipulating your data for both Developers and Users of WordPress.
 
-> **Note:** This plugin requires PHP 5.6 or higher to be activated.
+> **Note:** This plugin requires PHP 7.4 or higher to be activated.
 
 #### Features
 - Search & replace data in your WordPress database
@@ -29,7 +26,7 @@ Our goal with this plugin is to give you a good solution for manipulating your d
 Get a translation, your language from the WordPress repository and/or [contribute your own language](https://translate.wordpress.org/projects/wp-plugins/search-and-replace)
 
 ## Requirements:
-PHP 5.6 +
+PHP 7.4 +
 WordPress 4.x (might work with 3.x, but not tested yet)
 
 ## Installation
@@ -40,7 +37,7 @@ WordPress 4.x (might work with 3.x, but not tested yet)
 ## Usage
 Go to `Tools -> Search & Replace` to view the plugin's user interface.
 
-![screenshot-6](https://raw.githubusercontent.com/wp-media/search-and-replace/master/assets/wporg/screenshot-6.png)
+![screenshot-6](https://raw.githubusercontent.com/wp-media/search-and-replace/master/.wordpress-org/screenshot-6.png)
 
 #### *Backup Database* tab
 **Urgent: Backup your database!**
@@ -77,7 +74,7 @@ http://neuweb.com/wordpress/content/...
 
 If you are running a WordPress multisite and want to export the tables of all sites, run the plugin on the main site. Using the plugin on a subsite will only backup the tables of that subsite.
 
-![screenshot-4](https://raw.githubusercontent.com/wp-media/search-and-replace/master/assets/wporg/screenshot-4.png)
+![screenshot-4](https://raw.githubusercontent.com/wp-media/search-and-replace/master/.wordpress-org/screenshot-4.png)
 
 #### *Replace Domain/URL* Tab
 If you want to migrate your site to another domain, please enter here your new domain URL, then download a sql file with the replaced URLs. Import this file into the database of your WordPress installation on your new domain.
@@ -91,7 +88,7 @@ Press *Replace Domain URL* button to download your SQL file for migration.
 **Multisite usage:**
 If you are running multisite and want to migrate the tables of all sites, run the plugin on the main site. Using the plugin on a subsite will only migrate the tables of that subsite. The plugin will also replace the domain names (without http(s)://) in the *wp_blogs* table.
 
-![screenshot-2](https://raw.githubusercontent.com/wp-media/search-and-replace/master/assets/wporg/screenshot-2.png)
+![screenshot-2](https://raw.githubusercontent.com/wp-media/search-and-replace/master/.wordpress-org/screenshot-2.png)
 
 #### *Search and Replace* Tab
 **Please backup your database before any search/replace!**
@@ -104,12 +101,15 @@ If you want to apply the changes, uncheck the "dry run"-button, choose if you wa
 
 If you are running multisite and want to search the tables of all sites, run the plugin on the main site. Using the plugin on a subsite will only show the tables for that subsite.
 
-![screenshot-1](https://raw.githubusercontent.com/wp-media/search-and-replace/master/assets/wporg/screenshot-1.png)
+![screenshot-1](https://raw.githubusercontent.com/wp-media/search-and-replace/master/.wordpress-org/screenshot-1.png)
 
 #### *Import SQL* tab
 Import a SQL file or a gzipped SQL file into your database here. This may delete or change existing tables in your database. Please backup your database before doing this!
 
-![screenshot-3](https://raw.githubusercontent.com/wp-media/search-and-replace/master/assets/wporg/screenshot-3.png)
+![screenshot-3](https://raw.githubusercontent.com/wp-media/search-and-replace/master/.wordpress-org/screenshot-3.png)
+
+## Development
+How the plugin is built, the security rules every change keeps, and how to run the tests: see [`docs/`](docs/index.md). The short version is in [`AGENTS.md`](AGENTS.md).
 
 ### License
 Good news, this plugin is free for everyone! Since it's released under the [GNU General Public License v2+ (or later)](http://www.gnu.org/licenses/gpl-2.0.html), you can use it free of charge on your personal or commercial blog.

@@ -1,3 +1,5 @@
+English | [简体中文](README.zh-CN.md)
+
 <img src=".github/logo.png" align="right" width="80" height="80" alt="tablex" />
 
 # tablex
@@ -12,7 +14,31 @@ A fast, native, cross-platform database client written in Rust with [GPUI](https
 
 ## Databases
 
-PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, DuckDB, MongoDB, Redis and ClickHouse. Each is a separate driver, installed from **Driver Manager** inside the app.
+<p>
+<img src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL" />
+<img src="https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white" alt="MySQL" />
+<img src="https://img.shields.io/badge/MariaDB-003545?logo=mariadb&logoColor=white" alt="MariaDB" />
+<img src="https://img.shields.io/badge/SQL%20Server-CC2927?logo=microsoftsqlserver&logoColor=white" alt="SQL Server" />
+<img src="https://img.shields.io/badge/Oracle-F80000?logo=oracle&logoColor=white" alt="Oracle" />
+<img src="https://img.shields.io/badge/IBM%20Db2-054ADA?logo=ibm&logoColor=white" alt="IBM Db2" />
+<img src="https://img.shields.io/badge/Firebird-F40F02?logo=firebird&logoColor=white" alt="Firebird" />
+<img src="https://img.shields.io/badge/Trino-DD00A1?logo=trino&logoColor=white" alt="Trino" />
+<img src="https://img.shields.io/badge/Cassandra-1287B1?logo=apachecassandra&logoColor=white" alt="Cassandra" />
+<img src="https://img.shields.io/badge/ScyllaDB-6CD5E7?logo=scylladb&logoColor=black" alt="ScyllaDB" />
+<img src="https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white" alt="SQLite" />
+<img src="https://img.shields.io/badge/DuckDB-FFF000?logo=duckdb&logoColor=black" alt="DuckDB" />
+<img src="https://img.shields.io/badge/ClickHouse-FFCC01?logo=clickhouse&logoColor=black" alt="ClickHouse" />
+<img src="https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white" alt="MongoDB" />
+<img src="https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white" alt="Redis" />
+<img src="https://img.shields.io/badge/Valkey-6983FF" alt="Valkey" />
+<img src="https://img.shields.io/badge/CockroachDB-6933FF?logo=cockroachlabs&logoColor=white" alt="CockroachDB" />
+<img src="https://img.shields.io/badge/TiDB-DC150B?logo=tidb&logoColor=white" alt="TiDB" />
+<img src="https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=white" alt="Supabase" />
+<img src="https://img.shields.io/badge/Amazon%20Redshift-8C4FFF?logo=amazonredshift&logoColor=white" alt="Amazon Redshift" />
+<a href="https://tablex-org.github.io/docs/introduction.html#databases"><img src="https://img.shields.io/badge/and%20more-555555" alt="and more" /></a>
+</p>
+
+Each database has its own driver, installed from **Driver Manager** inside the app. [The full list](https://tablex-org.github.io/docs/introduction.html#databases) includes the servers and cloud services that speak one of these protocols.
 
 ## Features
 
@@ -20,6 +46,7 @@ PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, DuckDB, MongoDB, Redis and Click
 - Data grid with in-place editing, staged changes, filters, cell and row detail panes, copy and export.
 - SQL and MongoDB editors with completion, query history and saved scripts.
 - Tabs, split panes with drag and drop, a command palette, table and database diagrams.
+- Languages: English, Vietnamese and Simplified Chinese (简体中文, beta). Improvements to any translation are welcome: see [`CONTRIBUTING-translations.md`](CONTRIBUTING-translations.md).
 - An AI assistant (Anthropic, OpenAI, OpenAI-compatible servers, Ollama) that reads the schema and runs queries with the access you give each connection; every statement that changes data asks first.
 - `tablex-mcp`, a standalone MCP server over your saved connections, installed from Driver Manager → Tools. On macOS, run `tablex-mcp --authorize-keychain` once (or use Allow Keychain access there) so it can read saved passwords without prompting; run it once after installing, and again only if macOS asks after an update (releases are signed with a stable certificate, so an Always Allow normally survives updates). It speaks stdio, or Streamable HTTP with `--http`; see [`apps/tablex-mcp/README.md`](apps/tablex-mcp/README.md).
 
@@ -54,6 +81,12 @@ PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, DuckDB, MongoDB, Redis and Click
   <tr>
     <td align="center">MongoDB documents in the same grid</td>
     <td align="center">Database diagram</td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src=".github/screenshots/firebird.png" alt="The Server Dashboard of a Firebird database" width="50%" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">The Server Dashboard of a Firebird database</td>
   </tr>
 </table>
 
@@ -110,8 +143,12 @@ Tests that need a live database are ignored by default; they read `TABLEX_TEST_*
 
 ## Licence
 
-AGPL-3.0, see `LICENSE`. The libraries tablex is built with keep their own licences; see `licenses/`.
+Apache-2.0 since 0.1.19; releases up to 0.1.18 were AGPL-3.0. See `LICENSE` and `NOTICE`. The name and logo are not covered by the licence: see [TRADEMARKS.md](TRADEMARKS.md). The libraries tablex is built with keep their own licences; see `licenses/`.
 
 ## Feedback
 
 Use GitHub issues for bug reports, feature requests and development discussion.
+
+## Support
+
+tablex is free and open source. If it saves you time, you can support its development through [GitHub Sponsors](https://github.com/sponsors/huydangg). Companies that sponsor $100 a month get their logo here.

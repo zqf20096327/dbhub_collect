@@ -17,7 +17,6 @@ Its original purpose was to serve as a demo and test for the KD2 WebDAV library,
 If you are looking for an even lighter WebDAV server, try also our other server, [PicoDAV](https://fossil.kd2.org/picodav/). It isn't compatible with NextCloud/ownCloud/OpenCloud clients, but it is a single file that you can drop anywhere in your document root, nothing to install!
 
 * Fossil development repository: <https://fossil.kd2.org/karadav/>
-* Git mirror: <https://github.com/kd2org/karadav/> (PR and issues accepted)
 
 ## Features
 
@@ -28,7 +27,7 @@ If you are looking for an even lighter WebDAV server, try also our other server,
 * Integrated web file manager (using [WebDAV Manager.js](https://fossil.kd2.org/webdav-manager/)):
 	* Upload multiple files directly from browser, using paste or drag and drop
 	* Rename, delete, copy, move
-	* Create and edit text files
+	* Create and edit text files (code editor)
 	* Create directories
 	* MarkDown live preview
 	* Preview of images, text, MarkDown and PDF
@@ -36,6 +35,7 @@ If you are looking for an even lighter WebDAV server, try also our other server,
 	* Download/delete selected files from a directory
   * Download selected files as a ZIP file
   * Thumbnails
+  * File sharing
 * Support for listing and downloading files for legacy/limited/text browsers (without Javascript, or a JS stack that is too old: old Androids, Lynx, Dillo, NetSurf, etc. even curl): always have access to your files!
 * WebDAV class 1, 2, 3 support, support for Etags
 * No database server is required (SQLite is used)
@@ -60,6 +60,7 @@ KaraDAV is compatible with ownCloud, OpenCloud and NextCloud clients, because on
 
 The following specific (not part of WebDAV) features are supported:
 
+* [File sharing](https://docs.nextcloud.com/server/latest/developer_manual/client_apis/OCS/ocs-share-api.html)
 * [NextCloud Notes](https://github.com/nextcloud/notes) [API](https://github.com/nextcloud/notes/blob/main/docs/api/v1.md) (v1.3 only)
 * [Direct download](https://docs.nextcloud.com/server/latest/developer_manual/client_apis/OCS/ocs-api-overview.html#direct-download)
 * [Chunk upload](https://docs.nextcloud.com/server/latest/developer_manual/client_apis/WebDAV/chunking.html)
@@ -93,13 +94,13 @@ KaraDAV is not a drop-in replacement for NextCloud. It is not intended to be. It
 | Chunked upload of large files | ✅ | ✅ | ✅ |
 | Notes | ✅ | ✅ | ✅ |
 | File versioning | Planned | ✅ | ✅ |
-| File sharing | Planned | ✅ | ✅ |
+| File sharing | ✅ | ✅ | ✅ |
 | File searching | Planned | ✅ | ✅ |
 | Calendar | ❌ | ✅ | ✅ |
 | Contacts | ❌ |  ✅ | ✅ |
 | Install other apps | ✅¹ | ✅ | ✅ |
-| 2FA | ❌ |  ✅ | ✅ |
-| LDAP | ✅ |  ✅ | ✅ |
+| 2FA | Planned |  ✅ | ✅ |
+| LDAP | ✅ | ✅ | ✅ |
 | Database | SQLite | SQLite, PostgreSQL, MySQL | Filesystem |
 | Web UI | Minimal | Advanced, but clunky | Basic |
 | Commercial support | ❌ |  ✅ | ✅ |
@@ -162,8 +163,11 @@ I don't own an Apple device. If someone with an Apple device wants to do some te
   * [Cyberduck](https://cyberduck.io/) or [Mountain Duck](https://mountainduck.io/) (proprietary)
   * [WinSCP](https://winscp.net/)
 * Android:
+* [Mirror](https://github.com/He11PC/android-mirror): two-way sync between WebDAV and local folders, works well, and has a NO AI policy <3
   * [DAVx⁵](https://www.davx5.com/) (libre), see [the manual](https://manual.davx5.com/webdav_mounts.html) for how to set up a WebDAV mount
   * [RCX](https://f-droid.org/en/packages/io.github.x0b.rcx/) or its fork [Round-Sync](https://github.com/newhinton/Round-Sync)
+  * [Voyager](https://github.com/AlanHuang99/Voyager) (made with AI?) file manager
+  * [Twig](https://github.com/dev2ex/twig) (made with AI?) dual pane file manager, seems like it is a copy of X-Plore
 
 ### Others
 
@@ -178,14 +182,13 @@ I don't own an Apple device. If someone with an Apple device wants to do some te
   * the native webclient (also called 'MiniRedir') **is notoriously bad**. We tested it successfully on Windows 10, but it seems to now [be deprecated and scheduled to be removed](https://help.nextcloud.com/t/end-of-microsoft-support-for-its-webclient-service-on-windows-10-and-11/174121) in Windows 11.
   * [CarotDAV](http://rei.to/carotdav_en.html) (proprietary, untested)
 * Android:
-  * [EasySync](https://github.com/phpbg/easysync) (does not allow to sync user-chosen folders sadly)
+  * [EasySync](https://github.com/phpbg/easysync) (tested, but does not allow to sync user-chosen folders)
+  * [Voyager](https://github.com/AlanHuang99/Voyager) (made with AI?) file manager, tested to work
   * [WebDAV provider](https://github.com/alexbakker/webdav-provider) (gives access to WebDAV from other file managers, like DAVx5 does, untested)
   * [WebDAV Sync](https://github.com/SakiiCode/WebDavSync) (untested)
   * [X-Plore](https://www.lonelycatgames.com/apps/xplore) (proprietary) has been tested and works, but the app is now full of intrusive video ads, don't use it!
   * [DrivinCloudOpen](https://github.com/bohwaz/drivinCloudOpen) is a defunct open-source Android WebDAV client that was easy to use
-* iOS:
-  * [WebDAV Nav+](https://apps.apple.com/app/webdav-nav/id412341302) (proprietary, untested)
-  * [WebDAV Navigator](https://apps.apple.com/app/webdav-navigator/id382551345) (proprietary, untested)
+* iOS: untested, you will find WebDAV clients in the app store
 
 ## WOPI (office document editing) server compatibility
 
@@ -399,7 +402,7 @@ But they mostly pass with litmus 0.13-3 supplied by Debian:
 
 * Contributions (bug reports, patches) are welcome as long as they are well-intended.
 * Keep in mind that this project is maintained on my own free time, I have no obligation to maintain it, and I have no obligation to reply quickly. I may be off hiking in the woods, are doing other interesting things that don't involve a screen.
-* New features and large patches must be discussed with the developer beforehand, or they might not get integrated (as they require a lot of work to read, understand, and merge).
+* New features and large patches must be discussed with the developers beforehand, or they might not get integrated (as they require a lot of work to read, understand, and merge).
 * Use of AI is highly discouraged (as it destroys the planet!), but:
   * Use of AI to identify bugs and sources of bugs is fine.
   * AI-generated code may be provided as a suggestion, but will never be integrated in the codebase.
@@ -420,6 +423,6 @@ Thank you:
 
 ## License
 
-This software and its dependencies are available in open source with the AGPL v3 license. This requires you to share all your source code if you include this in your software. This is voluntary.
+This software and its dependencies are available as anti-capitalist software under the GNU AGPL v3 license.
 
-For entities wishing to use this software or libraries in a project where you don't want to have to publish all your source code, we can also sell this software with a commercial license, contact me at bohwaz /at/ kd2 /dot/ org. We can do that as we have wrote and own 100% of the source code, dependencies included, there is no third-party code here.
+Text and data mining and AI training using contents of this software and dependencies are strictly forbidden, pursuant to Article 4(3) of Directive (EU) 2019/790. `<TDM-Reservation: 1>`

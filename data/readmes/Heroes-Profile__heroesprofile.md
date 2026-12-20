@@ -8,7 +8,7 @@
 
 ## Installation
 
-Heroes Profile is a Laravel, Vue3, Tailwind app compiled with Vite. Making use of a MySql database. Every system has different methods for getting the required dependencies installed so please reference the main tools sites for installation instructions.
+Heroes Profile is a Laravel, Vue3, Tailwind app compiled with Vite. It uses two databases: MySQL for accounts, players, esports and everything else, and the analyticaldb (ClickHouse) for game data, one row per player per game in `hp.games`. Every system has different methods for getting the required dependencies installed so please reference the main tools sites for installation instructions.
 
 ## Local Docker Installation Instructions
 
@@ -21,6 +21,8 @@ Laravel - https://laravel.com/
 PHP - PHP can be installed in different ways. If you do not currently have PHP installed, use google to find the best method for you.
 
 MySQL 8.4 - MySQL can be installed in different ways. If you do not currently have MySQL installed, use google to find the best method for you. The Docker setup uses MySQL 8.4.
+
+ClickHouse 26.8 (the analyticaldb) - the game data. Install it from https://clickhouse.com/docs/install, or run only that service from the Docker setup: `docker compose -f docker-compose/docker-compose.yaml up -d analyticaldb` (port 8123, user `heroesprofile`, password `heroesprofile_password`).
 
 Optional - A visual tool for looking at the database and data is suggested. We use [DBeaver](https://dbeaver.io/) (MySQL Workbench does not work well with MySQL 8.4).
 
@@ -40,7 +42,11 @@ For windows users, Wampserver64 is a useful tool as it installs the MySql server
 
 -   Create the following schemas in your MySql database: `heroesprofile`, `heroesprofile_globals`, `heroesprofile_cache`, `heroesprofile_logs`, `heroesprofile_ngs`, `heroesprofile_ccl`, `heroesprofile_mcl`, `heroesprofile_hi`, `heroesprofile_hi_nc`
 
+-   Set `ANALYTICALDB_*` in `.env` to your ClickHouse, then run `php artisan analyticaldb:schema` to create the `hp` database and the `hp.games` table. Laravel migrations can't target ClickHouse, so the table's definition is in `app/Support/AnalyticalDbSchema.php`; keep it the same as production. `php artisan analyticaldb:schema --fresh` drops and recreates the table (local and testing only).
+
 -   Base site table migrations and seeders have been provided.  Run `php artisan migrate` to run migrations and `php artisan db:seed`.  It seems the seeders stop early sometimes, or error out on memory issues.  If that occurs, just comment out the seeders that have already ran in `database\seeders\DatabaseSeeder.php` and then run `php artisan db:seed` again.  You can also attempt to increase memory usage/and or execution timeout.  E.g  `php -d memory_limit=2G -d max_execution_time=0 artisan db:seed `
+
+The last seeder, `AnalyticalDbGamesSeeder`, builds `hp.games` from the sample games the earlier seeders load (`replay`, `player`, `scores`, `talents`, bans and draft order), with production's rules. To rebuild only that table: `php artisan db:seed --class=AnalyticalDbGamesSeeder`.
 
 NOTE:  The data provided in the seeders is not complete.  A lot of player data maps to battletag ZEMILL#1940 and global data based on patch `2.55.4.91418`
 
@@ -55,9 +61,9 @@ NOTE:  The data provided in the seeders is not complete.  A lot of player data m
 
 ## Testing
 
-The tests run against their own MySQL 8.4 container on `127.0.0.1:33061`, never the database in `.env`.
-`.env.testing` points every connection there, and the tests refuse to start if any connection points
-anywhere else. Docker has to be running.
+The tests run against their own containers, never the databases in `.env`: MySQL 8.4 on `127.0.0.1:33061` and
+the analyticaldb (ClickHouse 26.8) on `127.0.0.1:18123`. `.env.testing` points every connection there, and the
+tests refuse to start if any connection points anywhere else. Docker has to be running.
 
 ```
 php artisan hp:test               # everything
@@ -72,7 +78,7 @@ php artisan hp:test old           # what the old design reads is still there
 |---|---|
 | `full` | All of the suites below. Run this before and after a framework or dependency upgrade. |
 | `user` | Every page, the site's data endpoints (`api/v1/*`), every public API endpoint, the esports pages, the public Analytics sample and the signed-in pages. Each response is compared to a recorded snapshot in `tests/Feature/Characterization/snapshots`. |
-| `backend` | The machinery behind those pages, with outside services faked at their edges and our own code running for real: the global stats pipeline through Cloud Tasks; Player Analytics with BigQuery faked; the API portal, billing (Cashier on a faked Stripe API, signed webhooks) and the admin console; the site's own writes, including help chat with Claude faked; replay uploads and NGS ingest, the parser answering with its own output for real replays; the Twitch extension on a faked Helix API; the middleware rules (privacy, bans, origins, rate limits, portal gates, API keys, quotas, poison markers); and the artisan commands, each writing to a temp directory. |
+| `backend` | The machinery behind those pages, with outside services faked at their edges and our own code running for real: the global stats pipeline through Cloud Tasks; Player Analytics with its queries faked; the API portal, billing (Cashier on a faked Stripe API, signed webhooks) and the admin console; the site's own writes, including help chat with Claude faked; replay uploads and NGS ingest, the parser answering with its own output for real replays; the Twitch extension on a faked Helix API; the middleware rules (privacy, bans, origins, rate limits, portal gates, API keys, quotas, poison markers); and the artisan commands, each writing to a temp directory. |
 | `unit` | Support classes and input validation rules. |
 | `schema` | Every Eloquent model's table exists, on its own connection. |
 | `old` | The `user` suite's requests, checked against what the old design (`resources/old`, "Classic" to users) reads: the same status and view, and every view variable and JSON key in `tests/Feature/Characterization/old-design-baseline` still there. New keys are fine. Not part of `full`. |
@@ -83,7 +89,8 @@ Options:
 -   `--update-snapshots` re-records every snapshot instead of comparing. Only use it when a response is *meant*
     to change, and check the diff of `tests/Feature/Characterization/snapshots` before committing.
 
-The first run builds the test database from the migrations and seeders, which takes about 10 minutes.
+The first run builds the test databases from the migrations, `analyticaldb:schema` and the seeders, which takes
+about 10 minutes. A test database seeded before `hp.games` existed gets just that table built on its next run.
 Later runs reuse it and roll back every test's writes. To start again from nothing (after changing a
 migration or seeder):
 
@@ -99,11 +106,98 @@ GitHub Actions runs the full suite on pull requests labelled `browser-tests`, al
 (`.github/workflows/tests.yaml`), in the same container, built and seeded from scratch each time. There a
 missing snapshot fails the test instead of being recorded, so new snapshots have to be committed.
 
-The `old` suite runs on every push to `develop` and `SiteRedesign` and on pull requests
+The `old` suite runs on every push to `develop` and on pull requests
 (`.github/workflows/old-design-contract.yaml`), and fails the run when something the old design reads has
-gone. Its baseline is recorded on `develop`, the old frontend's own branch, with
-`php artisan hp:test old --update-snapshots`; re-record it only when the old frontend itself changes. From
-go-live, when `resources/old` exists, its requests go to the `old.` host.
+gone. Its requests go to the `old.` host. Its baseline is recorded with
+`php artisan hp:test old --update-snapshots`; re-record it only when the old frontend in `resources/old` changes.
+
+Two of the `backend` tests guard the filter bars:
+
+-   `FilterOptionsValidateTest` sends every option the filter dropdowns offer (patches of each timeframe type,
+    regions, game types, maps, ranks, heroes, roles, stats, each league's seasons) to every endpoint that takes
+    filters, and fails on any `failure to validate inputs`. It also adds a season past each league's newest and
+    checks the season rules accept it, so no season list can be hard-coded.
+-   `FilterBehaviourTest` checks that a filter narrows the rows: region on the Match Prediction leaderboard,
+    role on hero stats, season on CCL organizations, series on Other esports.
+
+### Component tests
+
+The filter bar (`Filters.vue`) and its dropdowns have Vitest tests in `tests/js`. They need no database or
+server and run in seconds:
+
+```
+npm run test:js
+```
+
+GitHub Actions runs them on every push and pull request (the `js-tests` job in `.github/workflows/ci.yaml`).
+
+### Browser tests
+
+`tests/browser` holds Playwright tests that drive the built site in a real browser:
+
+-   **The crawl** (`crawl.spec.js`) opens every page in `tests/browser/pages.json` and each of its section tabs.
+    On each it changes every filter dropdown in turn, presses Filter, and fails on:
+    -   a console error from the site
+    -   a 4xx/5xx or `failure to validate inputs` from `/api/`
+    -   a loader still showing after 90 seconds
+    -   a dropdown showing something different from what the request sent, such as "All" while the
+        request filters on a hero
+    -   a page that writes its filters to the URL not reloading into the same filters and request
+
+    Dropdowns are found by their `data-filter` / `data-value` attributes (`SingleSelectFilter.vue`,
+    `MultiSelectFilter.vue`). Ads and other third-party scripts are blocked, and the Leaderboard's terms
+    popup counts as accepted.
+-   **The page list** is written by `BrowserPagesTest` (in the `user` suite) from the routes and the seeded
+    values. That test fails when a page route is neither crawled nor skipped with a reason, so a new page
+    joins the crawl the day it's added: give its parameters seeded values in `BrowserPagesTest::pages()`.
+-   **Named cases** (`cases.spec.js`) cover flows the crawl can't express:
+    -   the Drafter locking its filters
+    -   the Leaderboard's Type swapping dropdowns
+    -   lists narrowing to the chosen series or season
+    -   the Analytics sample keeping all maps through a reload
+    -   esports Talents never calling the main site's builds
+
+#### Running them on a pull request
+
+The browser tests take a while (a fresh seed, an asset build and the crawl), so they only run on pull
+requests labelled `browser-tests` (`.github/workflows/browser.yaml`):
+
+1.  Open the pull request on GitHub.
+2.  In the right-hand sidebar, click **Labels** and pick `browser-tests`.
+3.  The **Browser tests** run starts under the pull request's **Checks** tab. Every later push to that pull
+    request runs it again.
+4.  To stop the runs, remove the label.
+
+The label has to exist once in the repository. Create it under **Issues → Labels → New label**, named
+`browser-tests`, or with the GitHub CLI:
+
+```
+gh label create browser-tests --description "Run the Playwright browser tests on this PR"
+```
+
+A failed run lists every problem it found: page, tab, filter and option, plus the request and response.
+
+#### Running them locally
+
+They need the site served against the seeded test database, never the database in `.env`. With the test
+container up and seeded:
+
+1.  Write the page list:
+
+    ```
+    php artisan hp:test user --filter=BrowserPagesTest
+    ```
+
+2.  Build the assets, then serve the site with `.env.testing`'s connections (and `SESSION_DRIVER=file`, so
+    the CSRF token survives between requests), the way `browser.yaml` does.
+3.  Run the tests, pointing `BASE_URL` at that server:
+
+    ```
+    npx playwright install chromium
+    npm run test:browser
+    ```
+
+`CRAWL_ONLY=<regex>` limits the crawl to matching paths, for example `CRAWL_ONLY=Esports/NGS npm run test:browser`.
 
 ## Public API fixtures
 

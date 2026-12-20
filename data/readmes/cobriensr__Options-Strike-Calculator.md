@@ -52,12 +52,13 @@ An owner-only AI analyze endpoint reads up to 2 Periscope screenshots (gamma and
 ## Tests
 
 ```bash
-npm run review        # type-check + eslint + prettier --write + build + build-output check + vitest --coverage + coverage floors
-npm run test:run      # vitest unit tests (no env vars required)
+npm run review        # type-check + eslint + prettier --write + build + build-output check + vitest --coverage + coverage floors + scripts tests
+npm run test:run      # vitest unit tests for src/ and api/ (no env vars required)
+npm run test:scripts  # vitest unit tests for scripts/_lib (vitest.scripts.config.ts)
 npm run test:e2e      # Playwright e2e + a11y across chromium/firefox/webkit
 ```
 
-As of 2026-10-29: about 15,800 Vitest tests in 711 files; 43 Playwright specs (chromium on every CI run, all three browsers nightly); 97 CI-gated pytest files across `ml/`, `sidecar/`, `uw-stream/` and `nightly/`. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the full breakdown.
+As of 2026-12-05: about 25,600 Vitest tests in 848 files for the app (`src/` and `api/`) and about 7,100 more in 123 files under `scripts/_lib/`, which run on their own; 43 Playwright specs (chromium on every CI run, all three browsers nightly); 170 CI-run pytest files (counted on disk from each tree's pytest config): `ml/` 61, the root `scripts/` tests 31, `sidecar/` 12, `uw-stream/` 41 and `nightly/` 25. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for the full breakdown.
 
 ## License
 

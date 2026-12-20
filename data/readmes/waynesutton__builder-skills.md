@@ -6,7 +6,7 @@
 
 Workflow, building, and writing skills for builders shipping Convex apps. By [Wayne Sutton](https://waynesutton.ai).
 
-Eleven skills that teach a coding agent how to run a project: triage before code, write a PRD, keep `task.md`, `changelog.md`, and `files.md` true from git, never run a git command that destroys work, check security before you ship, and write like you. They work with Threadbear, Claude Code, Codex, Cursor, OpenCode, and any agent that reads a `SKILL.md`.
+Thirteen skills that teach a coding agent how to run a project: triage before code, write a PRD, keep `task.md`, `changelog.md`, and `files.md` true from git, never run a git command that destroys work, check security before you ship, write like you, post a recap of your week, and show a fix with a before and after picture. They work with Threadbear, Claude Code, Codex, Cursor, OpenCode, and any agent that reads a `SKILL.md`.
 
 ```bash
 npx builder-skills
@@ -133,6 +133,92 @@ claude plugin install builder-skills@waynesutton
 | --- | --- |
 | [write](skills/write/SKILL.md) | Drafting or proofing posts, docs, READMEs, emails, and commit messages |
 
+### Sharing
+
+| Skill | Use when |
+| --- | --- |
+| [pr-evidence](skills/pr-evidence/SKILL.md) | An issue or PR needs a picture: before and after, mockup beside the build, or steps in order. Drafts the comment, never posts on its own |
+| [wrap](skills/wrap/SKILL.md) | You want a "wrapped" card of your AI coding sessions for a day, weekend, week, month, or year: models ranked by turns, an hourly grid, and themes instead of repo names |
+
+`wrap` reads local logs from Claude Code, Codex, opencode, Gemini CLI, T3 Code and others, or git, and renders a 2400x1350 PNG, Markdown, or a static HTML page in four themes. Node only, no dependencies. Repo and folder names never go on the card.
+
+It only reads. No network calls, no uploads, no copies of your chat databases, and the card itself has no JavaScript, web fonts, or remote files. The one program it starts is a local headless Chrome for the PNG; ask for Markdown or HTML only to skip that. `wrap.json` holds counts and folder names, so delete it when you are done.
+
+![wrap in four themes: obsidian, obsidian-light, editorial-light, editorial-dark](skills/wrap/assets/previews/preview-grid.png)
+
+Weekend is only the default. Ask your agent for any period, source, format, or look:
+
+| Ask for | What you get |
+| --- | --- |
+| "weekend wrapped" or `/wrap` | The most recent Saturday and Sunday |
+| "wrap today", "wrap yesterday" | One day |
+| "my week wrapped", "last week wrapped" | Monday to today, or last Monday to Sunday |
+| "last 7 days wrapped", "last 30 days" | That many days ending today |
+| "month wrapped", "wrap November" | This month, last month, or the month you name |
+| "year wrapped", "wrap my 2026" | January 1 to today, or the whole year you name, with one grid row per month |
+| "wrap Dec 1 to Dec 4" | Any date range |
+| "only Claude Code", "just Codex" | One tool instead of every tool found |
+| "just the PNG", "markdown only" | Any mix of PNG, Markdown, and HTML |
+| "the light one", "all four themes" | `obsidian`, `obsidian-light`, `editorial-light`, `editorial-dark` |
+| "add my handle @you" | Your X handle on the card |
+
+A year card can only count the logs still on your machine. Claude Code deletes session logs after 30 days unless you raise `cleanupPeriodDays` in its settings, and other tools prune too. When months are missing, the card says so itself, for example "Data found for Nov and Dec only".
+
+![a year wrapped card with one grid row per month](skills/wrap/assets/previews/year.png)
+
+### pr-evidence
+
+A reviewer believes a picture faster than a paragraph. `pr-evidence` takes stills of a page running on your machine, joins them into one labelled image, writes a short report, and drafts the issue or PR comment. It posts nothing until you say so.
+
+![A before and after board made by pr-evidence: the old page dimmed on the left, an arrow, the fixed page outlined on the right](skills/pr-evidence/assets/example-before-after.png)
+
+The same board with `--theme dark`:
+
+![The same before and after board on a dark ground](skills/pr-evidence/assets/example-before-after-dark.png)
+
+Install it, start your dev server, then ask your agent in plain words:
+
+```bash
+npx builder-skills add pr-evidence
+```
+
+```
+pr evidence: the unread badge no longer clips the title. Before is main, after is this branch. PR 42.
+```
+
+```
+screenshot for the issue: show the new empty state on /inbox at phone size, dark theme
+```
+
+```
+mockup beside the build for the settings page, mockup is design/settings.html
+```
+
+The agent then:
+
+1. States the claim in one sentence.
+2. Captures each still from `http://localhost` or a local file.
+3. Joins two to four stills into one picture, with arrows or as plain labelled tiles.
+4. Looks at a small copy to confirm the picture shows the claim and no secret or private text.
+5. Writes `report.md` beside the picture and drafts the comment and the exact `gh` command.
+6. Stops with "Not posted. Waiting for you." You say post, or you drag the picture into GitHub yourself.
+
+You can also run the two scripts by hand:
+
+```bash
+cd skills/pr-evidence   # or .claude/skills/pr-evidence after install
+bash scripts/capture.sh "http://localhost:5173/inbox" before.png
+bash scripts/capture.sh "http://localhost:5173/inbox" after.png --size 390x844 --theme dark --wait 2000
+bash scripts/compose.sh --style arrows --out fix.png "Before=before.png" "After=after.png"
+bash scripts/compose.sh --style arrows --theme dark --out fix-dark.png "Before=before.png" "After=after.png"
+bash scripts/compose.sh --out flow.png "1 Start=a.png" "2 Open=b.png" "3 Done=c.png"
+bash scripts/test.sh    # 83 checks, no outside request
+```
+
+What it needs: Chrome, Chromium, Edge, or Brave already installed. The arrows board needs nothing else, and is light unless you add `--theme dark`. The plain tile style also needs ImageMagick or ffmpeg. Posting with a picture needs a `gh` that has `--attach` and push access to the repo. Without those the agent posts text and you add the picture by hand. It installs nothing.
+
+What it will not do: record the screen, drive your real browser, capture a page on another machine, upload to an image host, or run a writing `gh` command before you say post. Chrome runs with an empty temporary profile, every outside host name mapped to nothing, and non loopback traffic sent to a dead proxy, so a captured page cannot load or send anything off your machine. No web fonts and no outside scripts. Labels use fonts already on the machine.
+
 ## Project starters
 
 `npx builder-skills init` (or `y` at the last picker prompt) adds these to your project root. Nothing that exists is overwritten.
@@ -214,7 +300,7 @@ listRetired();                    // [{ name, stub, replacement }]
 ## Repo layout
 
 ```
-skills/              the 11 skills, 12 retired stubs, manifest.json
+skills/              the 13 skills, 12 retired stubs, manifest.json
 templates/           starters copied by init
 bin/cli.js           the CLI
 index.js             programmatic API

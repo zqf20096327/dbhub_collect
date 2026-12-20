@@ -64,6 +64,8 @@ flowchart LR
 
 第一次使用 ERP，可以从「决策中心」打开「智能补货」，按物料名称或编码找到目标物料，再点「查看库存预测」。逐日表会显示预计到货、预计耗用和日末库存。需要采购时，可从物料行选择「生成采购申请」并核对建议数量。
 
+仓储或管理员账号可打开 **采购订单 → 采购中的订单 → 登记分批收货**，逐项填写本次到货量、收货人和库位。比如订购 500 片，先登记 200 片，本批入库后库存增加 200 片，剩余 300 片继续按预计交货日计入在途。最后一批确认后，订单转为「已入库」，可在「三单匹配与采购对账」核对累计收货量和发票。
+
 登录、库存出入库、订单流转、三单对账和异常处理的详细步骤见 [ERP 采购协同平台操作手册](https://github.com/LZD88/ChipChain-Procurement-Agent/blob/main/docs/user-guide/README.md#erp-%E9%87%87%E8%B4%AD%E5%8D%8F%E5%90%8C%E5%B9%B3%E5%8F%B0)。
 
 ![ERP 逐日库存预测示例，标注物料和预计缺货日期](https://raw.githubusercontent.com/LZD88/ChipChain-Procurement-Agent/main/docs/user-guide/images/erp-forecast.png)
@@ -86,14 +88,26 @@ flowchart LR
 | `CHIP_DB_URL` | `jdbc:mysql://localhost:3306/chip_supply_db?...` | JDBC 连接地址 |
 | `CHIP_DB_USER` | `root` | 数据库用户 |
 | `CHIP_DB_PASSWORD` | `123456` | 本地开发默认值，部署时必须覆盖 |
+| `CHIP_FLYWAY_ENABLED` | `true` | 启动时校验并执行 `db/migration`；生产环境不要关闭 |
 | `CHIP_SEED_DATA` | `true` | 是否写入预置业务数据 |
 | `CHIP_SQL_LOG_LEVEL` | `debug` | SQL 日志级别 |
+| `CHIP_CORS_ALLOWED_ORIGINS` | 空 | 逗号分隔的可信浏览器来源；留空只允许同源，非空时必须包含平台自身 Origin，禁止通配符 |
+| `CHIP_LOGIN_ACCOUNT_ATTEMPT_LIMIT` | `5` | 单个账号在窗口内允许的登录尝试次数 |
+| `CHIP_LOGIN_IP_ATTEMPT_LIMIT` | `20` | 单个来源 IP 在窗口内允许的登录尝试次数；同一 NAT 出口共享额度 |
+| `CHIP_LOGIN_ATTEMPT_WINDOW_SECONDS` | `900` | 登录尝试计数窗口 |
+| `SERVER_TOMCAT_REMOTEIP_INTERNAL_PROXIES` | Spring 默认私网/回环 | 受信反向代理正则；公网代理部署必须显式配置，且不要直接暴露应用端口 |
+
+数据库结构由 Flyway 管理：空库直接执行 `V1`、`V2`；非空且无迁移历史的旧库默认拒绝启动，
+避免把缺表或缺列的库误当成完整基线。旧库首次接入必须走变更单，由 DBA 核对结构后显式执行
+Flyway `baseline`，应用启动配置不允许自动放行。
+应用不会在业务启动代码里临时补列或补索引；
+迁移失败会阻止应用继续启动。
 
 ### 3. 构建并运行
 
 ```bash
 mvn clean test package
-java -jar target/ChipSupplyProcurementPlatform-1.0.0.jar
+java -jar target/ChipSupplyProcurementPlatform-0.1.0.jar
 ```
 
 启动后访问：

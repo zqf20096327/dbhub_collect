@@ -5,11 +5,14 @@
 scram-sha-256
 ===============================================================================
 
-This is a password-encryption tool for PostgreSQL with [scram-sha-256](https://www.postgresql.org/docs/current/auth-password.html).
-You can encrypt your raw password by the command-line tool or the [GitHub Pages](https://supercaracal.github.io/scram-sha-256/).
+A tool for encrypting PostgreSQL passwords with [SCRAM-SHA-256](https://www.postgresql.org/docs/current/auth-password.html).
+You can encrypt your password with the command-line tool or on the [web page](https://supercaracal.github.io/scram-sha-256/).
+
+Like PostgreSQL, the password is normalized with [SASLprep](https://datatracker.ietf.org/doc/html/rfc4013) before hashing.
+If it contains prohibited characters or is not valid UTF-8, the raw bytes are used as is.
 
 ## Installation
-Please download an executable file from [release pages](https://github.com/supercaracal/scram-sha-256/releases).
+Download a binary from the [releases page](https://github.com/supercaracal/scram-sha-256/releases).
 
 ## Usage
 ```
@@ -21,6 +24,12 @@ SCRAM-SHA-256$4096:Wj5Wd30IrYzvZxJJ5NSuNg==$27HbcXbdKQd55FvzhEFq8DpPKQBRCvcnOOYF
 ```
 $ scram-sha-256 mysecret
 SCRAM-SHA-256$4096:1Iuyc2XTVSv/GFgCWSv9Xw==$nU96dFyIuV+uWwiOly7HU5yinIJh55GsItyFAYrU2sc=:fEC668A2ufIsGS+9WC8xqD0hHvHQBbLiDxZ8hWlwkCw=
+```
+
+Quote the password if it contains spaces. Extra arguments are rejected.
+
+```
+$ scram-sha-256 'my secret'
 ```
 
 ```

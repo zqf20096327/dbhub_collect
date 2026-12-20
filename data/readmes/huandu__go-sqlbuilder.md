@@ -52,7 +52,7 @@ sql := sqlbuilder.Select("id", "name").From("demo.user").
 fmt.Println(sql)
 
 // Output:
-// SELECT id, name FROM demo.user WHERE status = 1 LIMIT 10
+// SELECT id, name FROM demo.user WHERE status = 1 LIMIT ?
 ```
 
 In common scenarios, it is necessary to escape all user inputs. To achieve this, initialize a builder at the outset.
@@ -203,6 +203,30 @@ fmt.Println(ub)
 // UPDATE users SET level = level + ? WHERE id = ?
 ```
 
+### Bind values in an upsert
+
+Call `InsertBuilder.SQL` after `Values` to append the conflict clause.
+Use the same builder's `Var` for each extra value so the placeholders and
+arguments stay in order. For example, insert a quantity of 3 for a new SKU
+or add 2 to the existing quantity:
+
+```go
+ib := InsertInto("inventory").Cols("sku", "quantity").Values("A12", 3)
+ib.SQL("ON CONFLICT (sku) DO UPDATE SET quantity = inventory.quantity + " + ib.Var(2))
+ib.Returning("quantity")
+
+sql, args := ib.BuildWithFlavor(PostgreSQL)
+fmt.Println(sql)
+fmt.Println(args)
+
+// Output:
+// INSERT INTO inventory (sku, quantity) VALUES ($1, $2) ON CONFLICT (sku) DO UPDATE SET quantity = inventory.quantity + $3 RETURNING quantity
+// [A12 3 2]
+```
+
+For MySQL, use `ib.SQL("ON DUPLICATE KEY UPDATE quantity = quantity + " + ib.Var(2))`
+after `Values` and build with `MySQL` without calling `Returning`.
+
 ### Build `UPDATE ... FROM`
 
 `UpdateBuilder.From` emits a `FROM` clause for PostgreSQL, SQLite, and SQLServer flavors (it is ignored by other flavors). When a CTE includes tables created with `CTETable`, those table names are emitted before any explicit `From(...)` tables.
@@ -236,7 +260,7 @@ sb := sqlbuilder.NewSelectBuilder()
 sb.Select("id", "name", "score").From("users")
 sb.OrderByDesc("score").OrderByAsc("name")
 
-sql, args := sb.Build()
+sql, _ := sb.Build()
 fmt.Println(sql)
 
 // Output:
@@ -254,6 +278,58 @@ Currently, flavors such as `MySQL`, `PostgreSQL`, `SQLite`, `SQLServer`, `CQL`, 
 By default, all builders utilize `DefaultFlavor` for SQL construction, with `MySQL` as the default setting.
 
 For greater readibility, `PostgreSQL.NewSelectBuilder()` can be used to instantiate a `SelectBuilder` with the `PostgreSQL` flavor. All builders can be created in this way.
+
+#### Defining a custom flavor
+
+Every flavor is backed by an immutable `FlavorTrait`. `Flavor.Trait()` returns it by value: like `string`, the trait holds two pointers and is cheap and safe to copy. The lookup is a static table index with no allocation and is safe for concurrent use. A `FlavorConfig` only lists the deviations from standard SQL: zero values mean ANSI/ISO behavior (double-quoted identifiers, `?` parameters, `OFFSET ... FETCH`, native `IS DISTINCT FROM`, `X'...'` binary literals, and so on). To add a flavor, fill a `FlavorConfig` and register it:
+
+```go
+bracket := sqlbuilder.DefineFlavor(&sqlbuilder.FlavorConfig{
+    Name:                     "BracketSQL",
+    QuoteOpen:                "[",
+    QuoteClose:               "]",
+    PaginationDefaultOrderBy: true,
+    Returning:                sqlbuilder.OutputClause,
+    Interpolate: sqlbuilder.InterpolateConfig{
+        Placeholder:             sqlbuilder.InterpolateAtNumber,
+        BracketIdent:            true,
+        BracketIdentDoubleClose: true,
+    },
+})
+
+name := bracket.Quote("a]b") // [a]]b]
+```
+
+`DefineFlavor` appends the new trait and returns its `Flavor`. It is **not** thread-safe: define custom flavors during initialization, before other goroutines use them. The config is copied, so the caller may reuse or modify it afterwards.
+
+To adjust an existing flavor without repeating its whole config, use `Flavor.Derive`. The callback only changes the fields it assigns; every other field keeps the base flavor's effective behavior:
+
+```go
+bracketSQLServer := sqlbuilder.SQLServer.Derive(func(c *sqlbuilder.FlavorConfig) {
+    c.Name = "SQLServerBracket"
+    c.QuoteOpen, c.QuoteClose = "[", "]"
+})
+
+name := bracketSQLServer.Quote("a]b") // [a]]b]
+```
+
+Assigning a zero value inside the callback explicitly resets that field to standard SQL behavior, while leaving it untouched keeps the base value. `Derive` is **not** thread-safe either.
+
+The default behavior is unchanged for backwards compatibility. Applications that may connect with one of MySQL's legacy multibyte character sets can opt into stricter handling with `Flavor.Derive`:
+
+```go
+hardenedMySQL := sqlbuilder.MySQL.Derive(func(c *sqlbuilder.FlavorConfig) {
+    c.Name = "HardenedMySQL"
+    c.QuoteRejectUnsafeMultibyte = true
+    c.String = sqlbuilder.SafeBackslashString
+})
+```
+
+`QuoteRejectUnsafeMultibyte` rejects an identifier only when it contains both non-ASCII bytes and a potentially unsafe quoting byte such as a backslash or delimiter. Ordinary CJK identifiers without those bytes remain unchanged. Rejected names make `Quote` return an empty string; use `QuoteChecked` to receive `ErrUnsafeIdentifier`.
+
+`SafeBackslashString` hardens interpolation for the same environments, where a multibyte character can consume a backslash that follows it. It preserves ordinary ASCII output and may close and reopen adjacent string literals around affected escapes.
+
+This is mitigation for applications that may use legacy MySQL client character sets, not a change to the default behavior. See [SECURITY.md](SECURITY.md) for the threat model, recommended baseline, and limitations.
 
 ### Using `Struct` as a light weight ORM
 
@@ -426,7 +502,7 @@ fromSb := sqlbuilder.NewSelectBuilder()
 statusSb := sqlbuilder.NewSelectBuilder()
 
 sb.Select("id")
-sb.From(sb.BuilderAs(fromSb, "user")))
+sb.From(sb.BuilderAs(fromSb, "user"))
 sb.Where(sb.In("status", statusSb))
 
 fromSb.Select("id").From("user").Where(fromSb.GreaterThan("level", 4))
@@ -610,6 +686,10 @@ The interpolation feature in this package is designed to provide a "basically su
 
 _Security warning_: While efforts are made to escape special characters in interpolation methods, this approach remains less secure than using `Stmt` as implemented by SQL drivers.
 
+For applications that may connect with MySQL's legacy multibyte character sets, `SafeBackslashString` can be enabled on a derived flavor to avoid multibyte character-set boundary attacks. It preserves ordinary ASCII output, but may close and reopen adjacent string literals around escapes that follow non-ASCII bytes. It does not replace native parameter binding.
+
+See [SECURITY.md](SECURITY.md) for details.
+
 This feature draws inspiration from the interpolation capabilities found in the `github.com/go-sql-driver/mysql` package.
 
 Here is an example specifically for MySQL:
@@ -658,6 +738,23 @@ fmt.Println(err)
 // SELECT * FROM dup(42);
 // <nil>
 ```
+
+`Flavor.Interpolate` uses a private, pre-initialized dialect for its flavor. If a server is configured with non-default quoting rules, build a custom `InterpolateConfig` and create a reusable `Interpolator`:
+
+```go
+in := NewInterpolator(&InterpolateConfig{
+    Placeholder:             InterpolateQuestionMark,
+    BracketIdent:            true, // treat [name] as a quoted identifier
+    BracketIdentDoubleClose: true, // treat "]]" inside [name] as an escaped "]"
+    DollarQuote:             true, // treat $$...$$ as a quoted string
+    DollarQuoteTag:          true, // also treat $tag$...$tag$ as a quoted string
+})
+
+query, err := in.Interpolate("SELECT [a?], ?", []interface{}{1}, MySQL)
+// query: SELECT [a?], 1
+```
+
+`InterpolateConfig` exposes every lexical rule (placeholder style, comments, quoted strings and identifiers). `NewInterpolator` is independent of any flavor; the returned `Interpolator` holds immutable configuration and is safe for concurrent use. The `Flavor` passed to `Interpolate` controls value encoding only, such as string escaping and time formatting.
 
 ## License
 

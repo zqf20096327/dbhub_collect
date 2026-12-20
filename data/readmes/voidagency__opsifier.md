@@ -19,6 +19,7 @@ Opsifier is an open-source, self-hosted control panel that deploys apps and data
 ## What works today
 
 - Projects and services with live status, deployment history and an activity log.
+- A copy of a whole project with its variables, databases and volumes, and projects that the panel removes on the date you choose.
 - Deployments from a Docker image, a Git repository, GitHub, an inline Dockerfile or an uploaded archive, with signed webhooks and deployment tokens.
 - Going back to an earlier release in one action, with the exact image of every deployment recorded.
 - Domains with HTTPS through Traefik, redirects, basic authentication and maintenance mode.
@@ -28,11 +29,16 @@ Opsifier is an open-source, self-hosted control panel that deploys apps and data
 - Live logs with search, an in-browser console, per-service metrics and scheduled scripts with a run history.
 - Postgres, MySQL, MariaDB, MongoDB and Redis, with managed credentials, optional public ports, backups you can download and restore, and networks kept apart between projects.
 - Scheduled backups of databases and volumes to local disk, SFTP, FTP, S3-compatible storage, Dropbox or Google Drive, with retention, and restores that take a safety copy first.
-- Compose stacks, ready-made templates, and a modular runtime with a browser IDE.
-- A command line that takes a folder to a running app with `opsifier push`, and an MCP server, both held to the same rights as the API.
+- SQL files and archives made elsewhere, brought into a database or a volume after the same safety copy.
+- Known vulnerabilities in the image a service runs, with the version that fixes each one, read on the server by Trivy.
+- Tests of your sites, in a real browser on the server: their pages on a computer's screen and on a phone's, after each deployment if you like, and your project's own Playwright tests.
+- Compose stacks and ready-made templates.
+- Boxes to develop in: a web server, PHP, Node.js, Python or Ruby, with a browser IDE, package updates, a Git repository, and a database in the same step.
+- A command line that takes a folder to a running app with `opsifier push` and works with projects, boxes and imports, and an MCP server, both held to the same rights as the API.
+- A skill that teaches the command line to AI agents.
 - Sign-in with two-factor authentication and recovery codes, project roles and API keys.
 - Invitations, one or a hundred at a time. Each person gets a link that works once and expires after seven days, sent by e-mail or shown for you to pass on.
-- Notifications by e-mail, Slack, Discord, Telegram or webhook, for deployments, backups, cleanups, disk usage and new releases.
+- Notifications by e-mail, Slack, Discord, Telegram or webhook, for deployments, tests, backups, cleanups, disk usage and new releases.
 - Updates from the panel itself, from the published releases, with a way back to the previous version.
 - English and French, with light and dark themes.
 
@@ -106,13 +112,14 @@ A server only calls home if you ask for an address. That is the request, then a 
 
 The guides below are also published, with search, at [opsifier.com/docs](https://opsifier.com/docs/).
 
+- [Configure maintenance for your organization](docs/COMMUNITY.md) with your own repository, policies, scenarios and advisories.
 - [Install on a server](docs/INSTALL.md): requirements, the installer and its options, and the first steps after it.
 - [Deploy your first app](docs/FIRST-APP.md): a project, an app from an image or a repository, its domain, and going back to an earlier version.
 - [Run a database](docs/DATABASES.md): Postgres, MySQL, MariaDB, MongoDB and Redis, their credentials, a public port and new versions.
 - [Domains and HTTPS](docs/DOMAINS.md): default addresses, your own domains, certificates, paths and wildcards.
 - [Back up databases and whole servers](docs/BACKUPS.md): destinations, schedules, retention, downloads, restores, and rebuilding a server from its backup.
 - [Builders](docs/BUILDERS.md): how source code becomes an image.
-- [Command line](docs/CLI.md) and [MCP server](docs/MCP.md): the panel from a terminal, a script or an AI agent.
+- [Command line](docs/CLI.md) and [MCP server](docs/MCP.md): the panel from a terminal, a script or an AI agent, which has [a skill](skills/opsifier-cli/SKILL.md) of its own.
 - [API](docs/API.md): keys, roles, errors and the OpenAPI document.
 - [Architecture](docs/ARCHITECTURE.md): how the panel is built, decision by decision.
 
@@ -136,7 +143,7 @@ Not yet. Opsifier is in early development: releases are published, but expect br
 
 ### Does it send data anywhere?
 
-There is no telemetry. A server only calls home if you ask for an `opsifier.dev` address: the request, then a daily heartbeat. The release feed and the Docker version check only read public documents, and say nothing about the server.
+There is no telemetry. A server only calls home if you ask for an `opsifier.dev` address: the request, then a daily heartbeat. The release feed, the Docker version check and the database of known vulnerabilities, which is fetched when you scan an image, are public documents that the server only reads, without saying anything about itself. The first time you run tests, the server also downloads a browser and what it needs, from Docker Hub, Debian, npm and Playwright.
 
 ## Security
 

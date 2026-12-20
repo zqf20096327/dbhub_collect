@@ -1,4 +1,4 @@
-# cymbal
+# <img src="site/public/favicon.svg" width="32" height="32" align="absmiddle" alt=""> cymbal
 
 [![GitHub Stars](https://img.shields.io/github/stars/1broseidon/cymbal?style=social)](https://github.com/1broseidon/cymbal/stargazers)
 [![Go Reference](https://pkg.go.dev/badge/github.com/1broseidon/cymbal.svg)](https://pkg.go.dev/github.com/1broseidon/cymbal)
@@ -68,7 +68,13 @@ yay -S cymbal
 Without an AUR helper, build the package from
 [aur.archlinux.org/packages/cymbal](https://aur.archlinux.org/packages/cymbal).
 
-**Windows** (PowerShell):
+**Windows** (winget):
+
+```powershell
+winget install 1broseidon.cymbal
+```
+
+Or via **PowerShell** script:
 
 ```powershell
 irm https://raw.githubusercontent.com/1broseidon/cymbal/main/install.ps1 | iex
@@ -128,6 +134,7 @@ never self-updates by default.
 
 - Homebrew: `brew upgrade cymbal`
 - Arch Linux (AUR): update with your AUR helper, for example `yay -Syu cymbal`
+- Windows (winget): `winget upgrade 1broseidon.cymbal`
 - Windows PowerShell: `irm https://raw.githubusercontent.com/1broseidon/cymbal/main/install.ps1 | iex`
 - Docker: `docker pull ghcr.io/1broseidon/cymbal:latest` (or the tagged image cymbal suggests)
 - Go: `CGO_CFLAGS="-DSQLITE_ENABLE_FTS5" go install github.com/1broseidon/cymbal@latest`
@@ -136,7 +143,7 @@ never self-updates by default.
 Environment overrides:
 
 - `CYMBAL_NO_UPDATE_NOTIFIER=1` disables passive update notices
-- `CYMBAL_INSTALL_METHOD=homebrew|powershell|docker|go|manual` overrides install detection
+- `CYMBAL_INSTALL_METHOD=homebrew|winget|powershell|docker|go|manual` overrides install detection
 - `CYMBAL_UPDATE_COMMAND="..."` overrides the suggested update command
 
 ## Quick Start
@@ -189,6 +196,7 @@ For both humans and agents, three commands cover most investigations:
 | `trace X` | "What does X depend on?" | Downward: callees |
 | `impact X` | "What depends on X?" | Upward: callers (split production/test) |
 | `changed` | "What does my current diff affect?" | Diff -> changed symbols + impact |
+| `affected-tests` | "Which test files are relevant?" | Ranked advisory selection with evidence and fallback advice |
 
 This matters because a normal code-reading loop often turns into
 search -> show -> refs -> show-next-function -> repeat. Cymbal collapses that
@@ -203,6 +211,7 @@ into fewer, more relevant tool calls with structured output.
 | `trace` | Downward call graph. Add `--graph` for a visual dependency map |
 | `impact` | Upward caller graph (callers split production/test; `--no-tests` to focus). Add `--graph` for a visual blast-radius map |
 | `changed` | Diff-scoped impact: maps your git diff (working tree / `--staged` / `--base`) to changed symbols + their impact in one call |
+| `affected-tests` | Ranked test paths from a diff or files, with evidence and uncertainty. Advisory, not a safe-to-skip guarantee. [Contract](docs/reference/commands.md#cymbal-affected-tests) |
 | `importers` | Reverse import lookup. Add `--graph` for a visual fan-in map |
 | `impls` | Find implementers / conformers / extensions. Add `--graph` for a conformance map |
 | `search` | Symbol search, or `--text` for grep-style lookup |

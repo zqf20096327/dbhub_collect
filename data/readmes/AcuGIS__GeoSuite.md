@@ -3,7 +3,7 @@
 [![Documentation Status](https://readthedocs.org/projects/geosuite/badge/?version=latest)](https://geosuite.docs.acugis.com/en/latest/?badge=latest)
 
 
-![GeoHelm Logo](docs/_static/acugis-geosuite-github.png)
+![GeoHelm Logo](docs/_static/GeoSuite-Webapp.png)
 
 
 
@@ -29,6 +29,8 @@ The control panel and modules can be uninstalled and all components will continu
 
 ## Supported Operating Systems <br/>
 		
+<code>Ubuntu 26 LTS</code>
+
 <code>Ubuntu 24 LTS</code>
 
 ## System Requirements: <br />
@@ -37,17 +39,12 @@ Memory: <code>2 GB (Minimum) </code><br />
 
 ## Installation
 
-1. On a clean Ubuntu 22 or 24 system, run below as root to launch the Installer::
+1. On a clean Ubuntu 26 or 24 system, run below as root to launch the Installer::
 
       	wget https://raw.githubusercontent.com/AcuGIS/GeoSuite/master/scripts/geosuite-installer.sh && chmod +x geosuite-installer.sh && ./geosuite-installer.sh
 
 
-2.  Select "GeoSuite Only" or "GeoSuite and QuartzMap" and tab to OK
-
-![GeoSuite Installer](docs/_static/geosuite-install-screen-1.png)
-
-
-3.  The Installer will prompt to check hostname and if you wish to enable SSL
+2.  The Installer will prompt to check hostname and if you wish to enable SSL
 
 ![GeoSuite Installer](docs/_static/geosuite-install-screen-3.png)
 
@@ -55,7 +52,7 @@ Memory: <code>2 GB (Minimum) </code><br />
 
 ![GeoSuite Installer](docs/_static/geosuite-install-screen-4.png)
 
-Installation time on Ubuntu 24 is about 4 minutes without QuartzMap and up to 10 minutes with QuartzMap.  
+Installation time on Ubuntu 26 is about 5 minutes.  
 
 On completetion, below is displayed::
 
@@ -64,11 +61,6 @@ On completetion, below is displayed::
 		SSL Provisioning Success.
 
 4. Click the Login link on the homepage to access the control panel.
-
-5. If you elected to enable QuartzMap, go to https://yourdomain.com/quartzmap/admin/setup.php and enter your information
-
-![GeoSuite Installer](docs/_static/quartzmap-geosuite.png)
-
 
 
 ## Documentation

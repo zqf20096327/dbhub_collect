@@ -7,7 +7,7 @@
 <a><img src="images/emailbot.png" alt="EmailBot" width="128" height="128" title="EmailBot"></a>
   <h3 align="center">Discord Email Verify</h3>
   <p align="center">
-    A powerful Email Verification Bot for Discord servers<br />
+    Give Discord members a role when they verify their school or work email<br />
     <p align="center">
   <a href="https://github.com/lkaesberg/EmailVerify/actions"><img src="https://github.com/lkaesberg/EmailVerify/actions/workflows/ci.yml/badge.svg" alt="Build Status"></a>
   <a href="https://github.com/lkaesberg/EmailVerify/blob/main/LICENSE"><img src="https://img.shields.io/github/license/lkaesberg/EmailVerify" alt="License"></a>
@@ -50,7 +50,7 @@
 
 ## 📖 About
 
-This bot verifies that a Discord user owns an email address with a specific domain (e.g., verify `name@university.edu` emails). This is useful for servers that need to restrict access to verified members only, such as:
+Choose which email addresses qualify for each role. A member enters a six-digit code sent to their inbox, and EmailVerify gives them the matching role. Here are a few ways to use it.
 
 - **University/College servers** - Verify students with `.edu` emails
 - **Company servers** - Verify employees with corporate emails
@@ -312,6 +312,7 @@ npm start
 | `topggToken` | *(Optional)* Your Top.gg API token |
 | `discordbotlistToken` | *(Optional)* Your discordbotlist.com API token; posts the server count and command list |
 | `discordbotsggToken` | *(Optional)* Your discord.bots.gg API token; posts the server count |
+| `webhooks.allowLocalEndpoints` | *(Optional, self-hosting)* `true` lets `/webhook` reach `http://` URLs and private network addresses; leave it off on a shared instance |
 | `topggWebhookSecret` / `discordbotlistWebhookSecret` | *(Optional)* Webhook secrets for vote rewards; the endpoints are `/webhooks/topgg` and `/webhooks/discordbotlist` on the stats server (port 8181) |
 
 > 💡 **Gmail Users:** You need to create an [App Password](https://support.google.com/accounts/answer/185833) and use that instead of your regular password.

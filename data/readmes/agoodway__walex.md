@@ -29,7 +29,7 @@ dependencies in `mix.exs`, then run `mix deps.get`:
 ```elixir
 def deps do
   [
-    {:walex, "~> 4.9.1"}
+    {:walex, "~> 4.10.0"}
   ]
 end
 ```
@@ -106,6 +106,7 @@ Specific tables, row filters, AWS RDS and hosted Postgres are covered in
 | `publication` | required | Publication name, or a list of names. |
 | `subscriptions` | required | Tables to handle, or `[:all_tables]`. |
 | `durable_slot` | `false` | Keep the replication slot across disconnects. Otherwise it is temporary. |
+| `slot_policy` | `:create_if_missing` | Use `:existing_only` with `durable_slot: true`, `ack_after_processing: true` and a preprovisioned slot to refuse creation even on cold start (PostgreSQL 13+). |
 | `ack_after_processing` | `false` | Acknowledge WAL only after handlers finish (at-least-once). Needs `durable_slot: true` and PostgreSQL 13+. |
 
 All options, including TLS, slot names and back-pressure, are in

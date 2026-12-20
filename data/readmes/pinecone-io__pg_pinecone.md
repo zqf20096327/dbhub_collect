@@ -37,25 +37,35 @@ to switch between them.
 
 ## Quickstart
 
-**Requirements:** PostgreSQL 17 or 18, superuser access, and [pgvector][pgvector] installed on the
+**Requirements:** PostgreSQL 17, 18 or 19, superuser access, and [pgvector][pgvector] installed on the
 server.
 
-Install it one of four ways:
+Install it one of six ways:
 
-- **Prebuilt release**: download the archive for your platform and Postgres version from the
+- **Prebuilt release**: download the archive for your platform (`linux-x86_64`, `linux-arm64` or
+  `darwin-arm64`) and Postgres version from the
   [releases page](https://github.com/pinecone-io/pg_pinecone/releases) and copy its files into your
   Postgres installation, as step 1 of the [quickstart][quickstart] shows.
 - **Postgres.app** (PostgreSQL 18, Apple silicon): download `pg_pinecone-pg18-<version>.pkg` from the
   [releases page](https://github.com/pinecone-io/pg_pinecone/releases), open it, and restart the
   server.
 - **Docker**: [`pineconeteam/pg_pinecone`](https://hub.docker.com/r/pineconeteam/pg_pinecone) is the
-  [`pgvector/pgvector`](https://hub.docker.com/r/pgvector/pgvector) image with `pg_pinecone` added.
-  `pg17`, `pg18`, and `latest` track the current release (`latest` is Postgres 18):
+  [`pgvector/pgvector`](https://hub.docker.com/r/pgvector/pgvector) image with `pg_pinecone` added
+  (`amd64` and `arm64`).
+  `pg17`, `pg18`, `pg19`, and `latest` track the current release (`latest` is Postgres 18):
   `docker run -d -e POSTGRES_PASSWORD=secret pineconeteam/pg_pinecone:pg17`
   (add `-c shared_preload_libraries=pg_pinecone` for the `remote` engine).
-- **PGXN**: with Rust, cargo-pgrx 0.19.2, and the [PGXN client](https://pgxn.github.io/pgxnclient/),
+  The same images, with their signatures, are on Hugging Face as
+  [`cr.hf.co/pinecone/pg_pinecone`](https://huggingface.co/containers/pinecone/pg_pinecone).
+- **PGXN**: with Rust, cargo-pgrx 0.19.5, ICU's headers, and the [PGXN client](https://pgxn.github.io/pgxnclient/),
   `pgxn install pg_pinecone` builds the [PGXN release](https://pgxn.org/dist/pg_pinecone/) for the
   `pg_config` on your `PATH`.
+- **Homebrew** (Homebrew's `postgresql@18`): `brew install pinecone-io/tap/pgpinecone` builds it from
+  source and installs `pgvector` too (add `shared_preload_libraries = 'pg_pinecone'` to
+  `postgresql.conf` for the `remote` engine).
+- **Pigsty** (PostgreSQL 17–19; EL 9/10, Debian 12/13, Ubuntu 22.04/24.04/26.04): with the
+  [Pigsty](https://pigsty.io) repo, `pig install pg_pinecone` installs its RPM or DEB package and
+  `pgvector`. Pigsty maintains the package.
 
 Then create the extensions and index a vector column:
 
@@ -93,23 +103,25 @@ One-click Postgres 18 with pg_pinecone already installed:
 
 More sample apps: [pg-pinecone-examples](https://github.com/pinecone-io/pg-pinecone-examples).
 
+Short, runnable SQL and app examples in this repository: [examples/](examples/) (CI runs the SQL ones against every build).
+
 ## Build from source
 
 pg_pinecone is built with [pgrx](https://github.com/pgcentralfoundation/pgrx). You need a Rust
-toolchain and the headers of the Postgres you're building for (`pg_config` on your `PATH`, or
-pass its path to `--pg-config`).
+toolchain, the headers of the Postgres you're building for (`pg_config` on your `PATH`, or
+pass its path to `--pg-config`), and ICU's headers (`libicu-dev` on Debian/Ubuntu, `libicu-devel` on RHEL).
 
 ```bash
 git clone https://github.com/pinecone-io/pg_pinecone.git
 cd pg_pinecone/pg_pinecone
-cargo install cargo-pgrx --version 0.19.2 --locked
-cargo pgrx init --pg17 "$(which pg_config)"   # use --pg18 for PostgreSQL 18
+cargo install cargo-pgrx --version 0.19.5 --locked
+cargo pgrx init --pg17 "$(which pg_config)"   # --pg18 / --pg19 for PostgreSQL 18 / 19
 cargo pgrx install --release                  # builds and installs into that Postgres
 ```
 
 `cargo pgrx install` writes the extension into the Postgres `pg_config` points at; then
-`CREATE EXTENSION vector; CREATE EXTENSION pg_pinecone;` as above. On x86_64 the build targets your
-own CPU, so it runs anywhere you build it. For running the tests, see [CONTRIBUTING.md](CONTRIBUTING.md).
+`CREATE EXTENSION vector; CREATE EXTENSION pg_pinecone;` as above. The vector kernels pick AVX-512,
+AVX2 or NEON at runtime, so no `target-cpu` flag is needed. For running the tests, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Verifying releases
 
@@ -131,6 +143,21 @@ cosign verify pineconeteam/pg_pinecone:<version>-pg18 \
   --certificate-identity-regexp "$ID"
 ```
 
+## Using with AI agents
+
+A Claude Code plugin in this repository ships a skill that teaches an agent which engine to pick,
+the first calls to make, and the common mistakes. In a Claude Code session:
+
+```text
+/plugin marketplace add pinecone-io/pg_pinecone
+/plugin install pg-pinecone@pg-pinecone
+```
+
+The skill itself is [skills/pg-pinecone/SKILL.md](skills/pg-pinecone/SKILL.md); any agent can read it directly.
+
+To let an agent query a pg_pinecone database, the [Postgres MCP recipe](docs/mcp.md) connects Claude Code or any
+MCP client through a read-only Postgres MCP server.
+
 ## Documentation
 
 The [pg_pinecone docs][docs] on docs.pinecone.io cover installation, the storage engines,
@@ -142,6 +169,7 @@ In this repository:
 - [Operator runbook](docs/runbook.md): monitoring, upgrades, and maintenance; start with `SELECT * FROM pinecone.doctor()`
 - [Disaster recovery](docs/disaster-recovery.md): restoring a `remote` table
 - [Changelog](CHANGELOG.md)
+- [llms.txt](llms.txt): index of these docs for AI agents; [llms-full.txt](llms-full.txt) is all of them in one file
 
 ## Support
 

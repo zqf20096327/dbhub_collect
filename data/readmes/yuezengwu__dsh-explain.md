@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img alt="DSH 0.2.2-rc.5" src="https://img.shields.io/badge/DSH-0.2.2--rc.5-4c8bf5">
+  <img alt="DSH 0.3.0-rc.3" src="https://img.shields.io/badge/DSH-0.3.0--rc.3-4c8bf5">
   <a href="https://github.com/yuezengwu/dsh-explain/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/yuezengwu/dsh-explain/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/yuezengwu/dsh-explain/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/yuezengwu/dsh-explain"></a>
   <img alt="Local first" src="https://img.shields.io/badge/data-local--first-2ea44f">
@@ -37,16 +37,37 @@ The 28-second preview runs against real assembled DSH Web `0.1.2-rc.1` with dete
 
 ## Quick start
 
-The DSH 0.2.3-alpha.3 source host is verified on `main`, preserving all thirty-four earlier hosts. The alpha.3 published SDK is verified with coordinated vendor dependencies; the original alpha.1 npm SDK and CLI fail upstream vendor exports and are excluded from support. This is not a new Explain release: `v0.3.1` still supports DSH through `0.1.6-alpha.2`. See the [compatibility contract](https://github.com/yuezengwu/dsh-explain/blob/main/docs/COMPATIBILITY.md) for exact revisions and evidence.
+The DSH 0.3.0-rc.4 source host and coordinated published SDK are verified on `main`, preserving all 40 earlier hosts. The original 0.2.3-alpha.1 npm SDK and CLI fail upstream vendor exports and are excluded from support. This is not a new Explain release: `v0.3.1` still supports DSH through `0.1.6-alpha.2`. See the [compatibility contract](https://github.com/yuezengwu/dsh-explain/blob/main/docs/COMPATIBILITY.md) for exact revisions and evidence.
 
-As checked on 2026-11-29, CLI npm `latest=0.2.2-rc.5`, `next=0.2.2-rc.5` and `alpha=0.2.3-alpha.3`. Pin the verified default explicitly (Node.js >=24.9):
+As checked on 2026-12-19, CLI npm `latest` and `next` point to `0.3.0-rc.4`, and `alpha` points to `0.3.0-alpha.1`. Pin the verified default and use Node.js ^24.22.3 or >=26.13.1:
+
+```sh
+npx @deepseek-ai/dsh@0.3.0-rc.4 plugin --profile web add github:yuezengwu/dsh-explain#main
+npx @deepseek-ai/dsh@0.3.0-rc.4 --profile web
+```
+
+DSH 0.3.0-rc.3 remains available as a fallback on the same Node.js versions.
+
+```sh
+npx @deepseek-ai/dsh@0.3.0-rc.3 plugin --profile web add github:yuezengwu/dsh-explain#main
+npx @deepseek-ai/dsh@0.3.0-rc.3 --profile web
+```
+
+DSH 0.3.0-rc.2 remains available as a fallback on Node.js ^24.22.3 or >=26.13.1.
+
+```sh
+npx @deepseek-ai/dsh@0.3.0-rc.2 plugin --profile web add github:yuezengwu/dsh-explain#main
+npx @deepseek-ai/dsh@0.3.0-rc.2 --profile web
+```
+
+Keep 0.2.2-rc.5 as a pinned fallback on Node.js >=24.9:
 
 ```sh
 npx @deepseek-ai/dsh@0.2.2-rc.5 plugin --profile web add github:yuezengwu/dsh-explain#main
 npx @deepseek-ai/dsh@0.2.2-rc.5 --profile web
 ```
 
-The verified default requires Node.js >=24.9. Keep 0.2.1-rc.5 as a pinned fallback:
+0.2.1-rc.5 remains available as a fallback:
 
 ```sh
 npx @deepseek-ai/dsh@0.2.1-rc.5 plugin --profile web add github:yuezengwu/dsh-explain#main
@@ -55,18 +76,25 @@ npx @deepseek-ai/dsh@0.2.1-rc.5 --profile web
 
 The previously verified 0.2.2-rc.2, 0.2.2-rc.3 and 0.2.1-rc.4 remain supported; replace both CLI pins with the chosen exact version. For the existing tagged release, keep DSH `0.1.6-alpha.2` and install `github:yuezengwu/dsh-explain#v0.3.1`.
 
-npm `next` also points to 0.2.2-rc.5. The previous default 0.2.2-rc.1 remains supported; pin both CLI commands when falling back:
+The previous default 0.2.2-rc.1 remains supported; pin both CLI commands when falling back:
 
 ```sh
 npx @deepseek-ai/dsh@0.2.2-rc.1 plugin --profile web add github:yuezengwu/dsh-explain#main
 npx @deepseek-ai/dsh@0.2.2-rc.1 --profile web
 ```
 
-The verified alpha.3 host requires Node.js ^24.22.3 or >=26.13.1. Earlier alpha hosts remain supported; pin the selected version explicitly:
+DSH 0.3.0-rc.1 remains available as a fallback (Node.js ^24.22.3 or >=26.13.1):
 
 ```sh
-npx @deepseek-ai/dsh@0.2.3-alpha.3 plugin --profile web add github:yuezengwu/dsh-explain#main
-npx @deepseek-ai/dsh@0.2.3-alpha.3 --profile web
+npx @deepseek-ai/dsh@0.3.0-rc.1 plugin --profile web add github:yuezengwu/dsh-explain#main
+npx @deepseek-ai/dsh@0.3.0-rc.1 --profile web
+```
+
+The verified 0.3.0-alpha.1 host requires Node.js ^24.22.3 or >=26.13.1. Earlier alpha hosts remain supported; pin the selected version explicitly:
+
+```sh
+npx @deepseek-ai/dsh@0.3.0-alpha.1 plugin --profile web add github:yuezengwu/dsh-explain#main
+npx @deepseek-ai/dsh@0.3.0-alpha.1 --profile web
 ```
 
 Open **Settings → Learning**, choose an auxiliary provider and model, enable learning mode, and save. Explain observes only future completed top-level turns; it does not scan existing history.
@@ -118,7 +146,7 @@ Explain uses first-party DSH conversation, composer, assistant-action, and setti
 
 | Check | Current result |
 |---|---|
-| DSH compatibility | `0.2.1-rc.5` / `0.2.2-rc.1` / `0.2.2-rc.2` / `0.2.2-rc.3` / `0.2.2-rc.4` / `0.2.2-rc.5` / `0.2.3-alpha.3` published packages; `0.1.2-rc.1`, `0.1.3-alpha.1`, `0.1.3-alpha.2`, `0.1.5-alpha.1`, `0.1.5-alpha.2`, `0.1.5-rc.1`, `0.1.5-rc.2`, `0.1.5-rc.3`, `0.1.6-alpha.1`, `0.1.6-alpha.2`, `0.1.7-alpha.1`, `0.1.7-alpha.2`, `0.1.7-rc.1`, `0.1.7-rc.2`, `0.2.0-rc.1`, `0.2.0-rc.2`, `0.2.1-alpha.1`, `0.2.1-alpha.2`, `0.2.1-alpha.3`, `0.2.1-alpha.4`, `0.2.1-alpha.5`, `0.2.1-rc.1`, `0.2.1-rc.2`, `0.2.1-rc.3`, `0.2.1-rc.4`, `0.2.1-rc.5`, `0.2.2-alpha.2`, `0.2.2-alpha.3`, `0.2.2-rc.1`, `0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.4`, `0.2.2-rc.5`, `0.2.3-alpha.3` assembled source |
+| DSH compatibility | `0.2.1-rc.5` / `0.2.2-rc.1` / `0.2.2-rc.2` / `0.2.2-rc.3` / `0.2.2-rc.4` / `0.2.2-rc.5` / `0.2.3-alpha.3` / `0.2.3-alpha.4` / `0.3.0-alpha.1` / `0.3.0-rc.1` / `0.3.0-rc.2` / `0.3.0-rc.3` / `0.3.0-rc.4` published packages; `0.1.2-rc.1`, `0.1.3-alpha.1`, `0.1.3-alpha.2`, `0.1.5-alpha.1`, `0.1.5-alpha.2`, `0.1.5-rc.1`, `0.1.5-rc.2`, `0.1.5-rc.3`, `0.1.6-alpha.1`, `0.1.6-alpha.2`, `0.1.7-alpha.1`, `0.1.7-alpha.2`, `0.1.7-rc.1`, `0.1.7-rc.2`, `0.2.0-rc.1`, `0.2.0-rc.2`, `0.2.1-alpha.1`, `0.2.1-alpha.2`, `0.2.1-alpha.3`, `0.2.1-alpha.4`, `0.2.1-alpha.5`, `0.2.1-rc.1`, `0.2.1-rc.2`, `0.2.1-rc.3`, `0.2.1-rc.4`, `0.2.1-rc.5`, `0.2.2-alpha.2`, `0.2.2-alpha.3`, `0.2.2-rc.1`, `0.2.2-rc.2`, `0.2.2-rc.3`, `0.2.2-rc.4`, `0.2.2-rc.5`, `0.2.3-alpha.3` assembled source |
 | Unit and integration | 108 tests on each of the thirty-four source versions |
 | Assembled DSH Web | 7 shared scenarios; 0.1.7, 0.2.0, and 0.2.1 add legacy-settings migration and restart coverage |
 | Explain-owned shortcuts | 3 M6 scenarios for unload/remove/reinstall; live disable/re-enable additionally runs on 0.1.6-alpha.2 |

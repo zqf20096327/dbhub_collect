@@ -17,6 +17,19 @@
 
 ---
 
+## What's new in 0.3.0
+
+How much agent work happens in parallel? Two independent agents running together for ten minutes add **20 minutes of work** in **10 minutes of elapsed time**. Use the two dashboard views together to see when that happens.
+
+- **[Time Intelligence](#reading-time-intelligence)** compares periods, shows how much time the longest turns consume and breaks down token costs by project, main session and subagent. Pick a day in the trend to investigate it.
+- **[Day View](#reading-day-view)** puts human inputs, replies, explicit waits and overlapping work on one timeline. Zoom in, expand subagents or switch back to the classic end-to-end bars.
+- **[Interactions](#filtering-and-sorting-interactions) and [Tags](#tags--classification)** share date presets. Filter conversations by cost, exclude search terms, browse every matching label and mask names for screen sharing.
+- **[Imports](#parser-options) and [multi-machine sync](#multi-machine-setup)** cover Codex tool calls, split ChatGPT exports, improved Cowork discovery and recovery of missing rows with `lav reconcile`.
+
+**Upgrading from 0.2.0?** [Check the Python requirement and upgrade steps](#upgrading-from-020) or read the [full changelog](docs/CHANGELOG.md).
+
+---
+
 ## Want to build your own AI agent?
 
 If LocalAgentViewer sparked your curiosity about AI agents, you might want to go deeper.
@@ -56,7 +69,7 @@ No cloud. No accounts. No external dependencies. Just `pip install` and go.
 | **Claude Code** | JSONL | `~/.claude/projects/` |
 | **Codex** (CLI, Desktop, VS Code, ChatGPT Work Desktop) | JSONL | `~/.codex/sessions/` |
 | **Claude Desktop (Cowork)** | JSONL | `~/Library/Application Support/Claude/local-agent-mode-sessions/` |
-| **ChatGPT** | JSON export | Manual (`conversations.json` from data export) |
+| **ChatGPT** | JSON export | Manual (export folder with `conversations-NNN.json` files or a single `conversations.json`) |
 | **Cowork remote / Claude Code cloud** | JSONL via `claude --teleport` | Session ids from Claude Desktop (`remote-session-spaces.json`, logs) |
 
 > Codex rollouts are attributed to their real surface from
@@ -80,7 +93,7 @@ No cloud. No accounts. No external dependencies. Just `pip install` and go.
   <img src="docs/screenshots/lav2_redacted.png" width="80%" alt="Dashboard — subagent usage, MCP tool distribution" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/lav3_redacted.png" width="80%" alt="Interactions — list with classification badges, cost, and duration" />
+  <img src="docs/screenshots/interactions.png" width="100%" alt="Interactions with sample data, project dots, sensitivity initials and the Restricted tooltip" />
 </p>
 
 </details>
@@ -103,6 +116,7 @@ This installs the core package (zero external dependencies — stdlib only). All
 pip install -e ".[classifiers]"   # AI classification (openai)
 pip install -e ".[qdrant]"        # Semantic search (qdrant-client, openai, anthropic)
 pip install -e ".[mcp]"           # MCP server (fastmcp)
+pip install -e ".[codex]"         # Read compressed Codex history (zstandard)
 pip install -e ".[all]"           # Everything
 ```
 
@@ -119,7 +133,7 @@ cp .env.example .env
 OPENAI_API_KEY=sk-...            # AI classification (lav-classify) + embeddings (lav-index)
 ANTHROPIC_API_KEY=sk-ant-...     # Qdrant KB auto-tagging via Haiku
 QDRANT_URL=http://localhost:6333 # Remote Qdrant server (omit for local file storage)
-CHATGPT_EXPORT_PATH=             # Path to ChatGPT conversations.json
+CHATGPT_EXPORT_PATH=             # Path to a ChatGPT export folder or conversations.json
 CLAUDE_AI_EXPORT_PATH=           # Folder of Anthropic claude.ai export (data-*-batch-0000)
 
 # Auth for CLI (lav) and MCP server (lav-mcp)
@@ -131,6 +145,14 @@ CLAUDE_AI_EXPORT_PATH=           # Folder of Anthropic claude.ai export (data-*-
 # LAV_CLASSIFY_BASE_URL=http://localhost:11434/v1  # Ollama, vLLM, Azure, etc.
 # LAV_CLASSIFY_SYSTEM_PROMPT=/path/to/prompt.txt   # or inline text
 ```
+
+### Upgrading from 0.2.0
+
+1. Use **Python 3.12 or newer** on each machine. If your virtual environment uses an older Python, create a new one and update any service paths.
+2. From the updated checkout, run `python -m pip install -e .` in the environment that runs LAV. Include the same extras you use, for example `python -m pip install -e ".[all]"`. In a multi-machine setup, upgrade agents before the collector.
+3. Restart the LAV services you run. Check **Settings → About** or `GET /api/health` for version `0.3.0`.
+
+Existing databases work without a full reparse. For more precise historical timing, see [Reading Day View](#reading-day-view). Earlier Codex token totals can still be inflated. The per-request fix applies to newly parsed usage. See [LAV-99 in the changelog](docs/CHANGELOG.md) for details.
 
 ## Quick Start
 
@@ -169,6 +191,8 @@ The `lav` command provides direct access to queries, KB management, sync, and pr
 # Search interactions (SQLite FTS5)
 lav search "newsletter pipeline"
 lav search "newsletter" --project miniMe --limit 5 --start 2026-03-01
+lav search --since 7d --origin interactive,relayed --format brief   # sessions active last week, people only
+lav origins --since 30d --format brief    # interactive / relayed / automated / harness / unknown
 
 # Show full transcript
 lav show <session_id>
@@ -176,6 +200,7 @@ lav show <session_id>
 # Semantic search (Qdrant KB)
 lav kb search "how does the blog publisher work"
 lav kb search "debugging MCP" --classification development
+lav kb search "pricing call" --since 2026-11-20 --until 2026-11-30   # only sessions active in the period
 
 # KB management
 lav kb status <session_id>
@@ -186,6 +211,7 @@ lav kb tags <session_id> --set "new,tags"
 # Day View — daily Gantt + honest worktime metrics
 lav day 2026-05-12
 lav day 2026-05-12 --project miniMe --format brief
+lav day 2026-12-18 --analysis activity --tz Europe/Rome
 
 # Sync & pricing
 lav sync
@@ -203,6 +229,9 @@ lav backfill tool-outcomes
 # Rebuild Codex titles (see "Codex titles" below)
 lav backfill codex-titles
 lav backfill codex-titles --state-db /tmp/agent_state_5.sqlite   # another node's titles
+lav backfill titles                                  # titles still made of injected wrappers (each node)
+lav backfill origin --dump-map /tmp/origin.json      # where sessions were started from; --map on the collector
+lav backfill codex-roles --dump-map /tmp/roles.json  # Codex developer messages stored as user; --map on the collector
 ```
 
 **Output formats**: JSON (default, for piping/scripting), `--format table` (human-readable), `--format brief` (one line per result).
@@ -219,6 +248,7 @@ lav-parse --exclude-codex        # skip Codex CLI sessions
 lav-parse --since 2026-06-01     # bounded re-read: widen the window, insert only
 
 lav-parse-chatgpt               # parse ChatGPT export
+lav-parse-chatgpt --file /path/to/export  # read numbered JSON files in order
 lav-parse-chatgpt --full        # full reparse
 ```
 
@@ -240,6 +270,22 @@ it re-derives `display` from the stored messages and takes `summary` from the st
   `state_<N>.sqlite` across and point `--state-db` at the copy.
 - **Check `injected_titles_after` in the output.** It is the residual — how many rows are still
   titled with an injected block. Anything above a handful means a wrapper is being missed.
+
+**Codex code mode (LAV-109).** Since about 0.167 Codex runs its tools from a small JavaScript
+program (`custom_tool_call` named `exec`: `await tools.exec_command({cmd: "…"})`). The parser reads
+the calls from two places: the `item_completed` events Codex writes for every call that actually
+ran (command, directory, exit code, MCP status and duration, changed files; Codex Desktop, `codex
+exec` and the work desktop write them), and, where a turn has none (the VS Code extension), the
+program itself. A command held in a variable (`cmds.map(cmd => tools.exec_command({cmd}))`) cannot
+be read from the program: the parse output counts those. Codex's own tools (`web.run`,
+`view_image`, `collaboration.*`...) land in `mcp_tool_calls` as `kind = 'builtin_host'`,
+`spawn_agent`/`followup_task` in `subagent_invocations`. Messages with role `developer` (Codex's
+instructions) are stored as type `developer`: they stay in the transcript, collapsed, and out of
+titles, counts by role, classification, the entity graph and vector search.
+
+Codex compresses rollouts older than about a week (`.jsonl.zst`). `--since`, `--full` and
+`lav backfill codex-roles` read them with the `zstandard` module (`pip install -e ".[codex]"`)
+or the `zstd` command; without either they are skipped and counted.
 
 **`--since <ISO>` — bounded re-read.** An incremental parse only reads what arrived after the
 stored watermark. `--since` temporarily lowers that watermark so the parser re-reads a window
@@ -306,7 +352,59 @@ Each layer is independent — the core works with just layer 1. Classification a
 - **Users** — per-user drill-down with 7 views
 - **Knowledge Base** — semantic search across interactions
 - **Cost Intelligence** — work patterns, task-type costs, efficiency metrics
-- **Day View** — daily Gantt of all sessions grouped by project, concurrency curve, and two honest worktime metrics (`active_wallclock`, `assistant_wallclock`) that avoid the ~13× inflation of span-sum. Hover any metric card for its definition. Toggle "Show subagents" to include sessions with `parent_session_id`.
+- **Time Intelligence** — compare periods, explore daily trends, and see how a few long turns affect time totals. Inspect switching at different concurrency levels and separate the cost of parent and child work.
+- **Day View** — explore one local day of human inputs, agent turns, background work and session switches. Select a marker or interval to see the evidence and open its transcript. Drag across either chart to zoom both.
+
+### Reading Time Intelligence
+
+Choose a period and filters at the top of the dashboard. Bounded date ranges compare against the immediately preceding range of the same length in local calendar days. All-time and open-ended ranges omit the comparison. A day still in progress can change. Select a day in the trend to open the corresponding Day View, then return to the same period.
+
+![Time Intelligence with sample data, showing a period comparison, daily trend and duration statistics](docs/screenshots/time-intelligence.png)
+
+In this synthetic example, half the turns took at most **6 minutes** of agent work (the median, **P50**). At least nine in ten took **48 minutes** or less (**P90**). The longest 10% accounted for **47.4% of all work**. A few long turns can dominate the total even when the typical turn is short.
+
+Switch the distribution between the share of observations and the share of total duration. Try **Recorded only** and **Exclude durations over 24 hours** to see how sensitive the distribution is to estimates and outliers. These controls leave the period totals intact.
+
+For **autonomy per input**, divide eligible work by eligible inputs across the period. For **parallelism**, divide agent work by elapsed agent wall-clock time. Both ratios use totals. Time spent at each concurrency level provides the denominator for switches per hour. The results describe logged behavior. They cannot establish productivity, attention or human idle time.
+
+**Reading the cost table.** LAV estimates API costs from token usage in the selected period using the existing model price list (`lav pricing list`), the rate in effect at the time of each call and applicable cache and long-context rates. Your actual bill can differ.
+
+| Column | What it includes |
+|---|---|
+| Parent (USD) | The main sessions' own model calls, including sessions that ran without subagents. |
+| Children (USD) | Calls made by their subagents at any depth, attributed to the main session's project. Ambiguous ownership appears under **Shared descendants**. |
+| Total (USD) | The sum of both columns. Each usage record counts once. |
+| Priced calls | Calls with a matching price out of all recorded calls. For example, 8 of 10 means the total covers eight calls. An unavailable price differs from a known zero cost. |
+
+Known limitations include repeated history in forks (LAV-117), incomplete lifecycle records and possible automation in old user-role messages. Check sample sizes and timing coverage when comparing periods. [Measurement rules and acceptance cases](docs/TIME_INTELLIGENCE.md)
+
+### Reading Day View
+
+![Day View with sample data, showing the local day's work, overlapping sessions and explicit waits](docs/screenshots/day-view.png)
+
+Opening **18 December** from the example above explains the tallest bar. Independent groups did **15 h 10 min** of work in **9 h 11 min** of agent wall-clock time, averaging **1.65 active groups** while any group was executing.
+
+The strip below **Concurrency** covers the full local day and follows the selected filters. **Agent Waiting for User** counts the time when at least one parent agent was explicitly waiting for input. Two simultaneous waits of ten minutes count as ten minutes and two **Wait episodes**. **Work during waits** shows how much of that time included execution, even by a child. **Parallel execution** measures how long two or more independent groups worked at once.
+
+**Privacy** next to **Show subagents** replaces activity and subagent titles with numbered labels throughout Day View. It starts on and remembers your preference in this browser. Project names remain visible. Opening a conversation in Interactions shows the original transcript.
+
+Hover, focus or tap the **ⓘ** beside a metric or a timeline legend label for its definition. Press Escape or tap elsewhere to close the explanation.
+
+Select a segment to see its duration separately from the whole turn. **Time to reply** includes waits before the agent answered. **Group elapsed time** runs through the last associated child. **Agent work** counts execution with known waits removed and overlapping children counted once. **Wait for input** shows the parent's logged waits. A child can run during a wait. The ⓘ beside each detail explains its scope. Estimated work can still include unrecorded delays.
+
+Hover over a project or activity name, then select **↗** to open the filtered Interactions list or the conversation in a new tab. Only the arrow opens a tab. It also appears on keyboard focus and stays visible on touch devices. The separate **▸** expands subagents without leaving Day View.
+
+Two independent groups running together for ten minutes contribute **10 minutes of Agent wall-clock** and **20 minutes of Agent work**. **Autonomy per input** divides the full work of measurable human-initiated turns started that day by their eligible inputs. Its tooltip shows both figures. Scheduled jobs count toward daily work only, and turns continuing after midnight contribute their full duration to the starting day's autonomy average.
+
+**Activity** keeps a faint, continuous project bar behind the execution intervals. Yellow **User Response Time** runs from a terminal response to your next request in that conversation. A child can keep working during this time. Orange **Agent Waiting for User** marks explicit waits for a decision or answer. Expand a row or choose **Show subagents** to see individual workers. **End-to-end (classic)** shows continuous spans and the original statistics.
+
+**Long pauses** sets a visual threshold of 5, 15, 30 or 60 minutes. The browser remembers the setting. The default of 15 minutes is a display choice. A dashed gray line marks a return at or beyond the threshold, even if a different session received input in the meantime. Below the threshold, pale yellow indicates another input from the same person elsewhere during the displayed day. Select a line for its full duration and the number of intervening inputs. **Off** restores uniform yellow for eligible returns. Changing the threshold leaves your metrics unchanged.
+
+**Waiting** distinguishes execution intervals that contain an input from the same user in another session. Hollow markers show activity outside the selected project, host or source. Select one to widen those filters. A gap in LAV can include work elsewhere, reading, or time away. **Parallelism** shows how many independent agent groups were executing together. A parent and its overlapping children count as one group.
+
+**Coverage and definitions** explains recorded, estimated and unresolved turns. Stripes identify estimates. Unresolved durations stay out of the averages. A local day can last 23 or 25 hours. The dashboard uses the browser time zone. The CLI and API default to UTC.
+
+Existing transcripts work immediately. The next parser run creates the lifecycle table. To recover stronger evidence from retained logs, use `lav-parse --since YYYY-MM-DD` on each source node and reconcile the same period on the collector. See the [timing model](docs/DATA_MODEL.md#8-day-view-timing-lav-116) for limitations.
 
 ### 4D Filtering
 Every query supports four independent dimensions:
@@ -317,6 +415,33 @@ Every query supports four independent dimensions:
 | **User** | Which person |
 | **Host** | Which machine |
 | **Source** | Which agent (claude_code, codex_cli, cowork_desktop, cowork_remote, chatgpt, claude_ai) |
+
+### Date ranges
+
+Dashboard, Interactions and Tags share one date menu. Choose **Today**, **Last 7 days**, **Last 30 days**, **Last 90 days**, **This month**, **All time** or **Custom range**. Presets include today and use local calendar dates. For custom dates choose **Apply**. The initial ranges are seven days on Dashboard, thirty days on Interactions and all time on Tags. Day View has its own single-day control.
+
+### Filtering and sorting Interactions
+
+- Select a project name beside its colored dot to filter the list. **Columns** lets you hide individual fields. Your browser remembers the selection and any column widths you resize.
+- **Sens** shows **P** (Public), **I** (Internal), **C** (Confidential) or **R** (Restricted). A dash means no rating is available. Hover, focus or tap an initial to see the full label. Press Escape or tap elsewhere to dismiss it. The transcript's classification panel keeps the full label.
+- **Cost** opens a two-handle USD slider. Drag either handle or type exact amounts and choose **Apply**. Both limits include the displayed cents. Leave the maximum empty for no upper limit. **Any cost** removes only this filter.
+- Select any column heading to sort the full result set. Select it again to reverse the order. On narrow screens use **Sort by**. **Clear** restores newest first and clears the cost and search filters.
+- In **Search**, `workshop -codex` finds conversations with “workshop” and excludes those containing the word “codex” in any indexed message. Use `-codex` alone, combine exclusions like `-codex -chatgpt`, or exclude a phrase with `-"weekly report"`. To filter by the application that produced the session, use **Source**.
+- **Grouped** includes nested subagents in the displayed cost and token totals. A matching message anywhere in the group can include or exclude the whole row. **Flat** filters each session separately. Limits, ordering and total counts apply before pagination.
+
+### Interaction details
+
+Select the bold summary in the blue panel above **Transcript** and **Cost** to expand the classification, tags and search-index snapshot. Press Enter or Space when the summary has focus. The panel starts collapsed to one line. The browser remembers its state across interactions, reloads and switches between the dock and the popup. **Compact** controls the transcript separately.
+
+### Tags & Classification
+
+Open `/tags.html` to explore existing SQL classifications. Start with **All time** or choose a preset or custom date range. Project, user, host, source, origin, session scope and message search filter the whole page. Use **Apply** after entering a full-text query. **Clear** restores the all-time view.
+
+- **Started in range** uses the Dashboard session-start filter (UTC). **Active in range** includes sessions with messages during the selected local calendar days. Sessions without messages use their start date.
+- **Include subagents** counts each session and project pair separately. **Top-level only** excludes sessions with a parent. Coverage is the share of selected sessions with SQL metadata. The charts and labels describe those classified sessions.
+- **Find labels** looks across every page of topics, clients, people and processes. It leaves coverage and charts unchanged. Each distinct trimmed label counts once per session and project pair. Process names are the classifier's exact strings. Similar spellings remain separate.
+- **Top N** sets the page size from 10 to 250, initially 25. Each category shows its full distinct count and has independent paging and a page number box. Select any label to see matching sessions, then open a session in Interactions.
+- **Privacy** starts on and replaces Clients and People names with numbered aliases in the tag lists and session dialog headings. Aliases stay consistent across filters and pages until reload. The browser remembers the switch setting for this site. This is a display preference. API data, search text, other categories and the original transcripts remain unchanged.
 
 ### Search
 - **Full-text search** via SQLite FTS5 — fast, no external dependencies
@@ -385,40 +510,37 @@ lav-mcp
 }
 ```
 
-Write tools require `LAV_API_KEY`. Read tools require `LAV_READ_API_KEY` if set on the server — if not set, read access is open. Both keys are defined in `.env` and passed to MCP clients via config.
+Write tools require `LAV_API_KEY`; with it unset they are disabled. Read tools require `LAV_READ_API_KEY` if set on the server (the write key works too); with it unset, read access is open. Over stdio the key travels in the `api_key` tool argument, a legacy path that hands the key to the model: for anything beyond a local, open setup prefer the HTTP transport below, where the key travels in a header.
 
 #### Remote MCP server (HTTP transport)
 
-By default `lav-mcp` runs in **stdio** mode (in-process, local clients only). To consume the same tools from a different machine — without ssh-stdio tunnels — switch to the **streamable-http** transport:
+By default `lav-mcp` runs in **stdio** mode (in-process, local clients only). To consume the same tools from a different machine, typically the collector's full database from an agent machine, switch to the **streamable-http** transport:
 
 ```bash
-LAV_MCP_TRANSPORT=streamable-http LAV_MCP_PORT=8765 lav-mcp
-# Listens on http://127.0.0.1:8765/mcp by default (loopback).
-# Set LAV_MCP_HOST=0.0.0.0 to expose on LAN/VPN.
+LAV_MCP_TRANSPORT=streamable-http LAV_MCP_HOST=0.0.0.0 LAV_MCP_PORT=8768 lav-mcp
+# Default: http://127.0.0.1:8765/mcp (loopback only).
 ```
 
 | Env var | Default | Purpose |
 |---------|---------|---------|
 | `LAV_MCP_TRANSPORT` | `stdio` | Set to `streamable-http` to enable the HTTP server |
-| `LAV_MCP_HOST` | `127.0.0.1` | Bind address (use `0.0.0.0` for LAN/VPN) |
+| `LAV_MCP_HOST` | `127.0.0.1` | Bind address (use `0.0.0.0` for LAN/VPN, with `allowed_clients`) |
 | `LAV_MCP_PORT` | `8765` | HTTP port |
 
-**Client config** (Claude Desktop / Claude Code) via `mcp-remote`:
+**Access** is controlled in two layers, both optional:
+- **Network**: the `allowed_clients` list in `config.json`, the same one `lav-server` uses (empty = open, loopback always allowed). Others get `403`.
+- **Key**: the client sends `Authorization: Bearer <key>`. With `LAV_READ_API_KEY` set, a request without a valid key (read or write) gets `401`; write tools additionally need `LAV_API_KEY`. The `api_key` tool argument still works, for backward compatibility only.
 
-```json
-{
-  "mcpServers": {
-    "local-agent-viewer": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "http://<host>:8765/mcp"]
-    }
-  }
-}
+**Client config** (Claude Code):
+
+```bash
+claude mcp add --scope user --transport http local-agent-viewer \
+  http://<host>:8768/mcp --header 'Authorization: Bearer ${LAV_READ_API_KEY}'
 ```
 
-API keys are passed as tool arguments (field `api_key`), not as HTTP headers — the client reads them from local env and includes them in the MCP request payload.
+The single quotes keep `${LAV_READ_API_KEY}` literal: Claude Code expands it from its environment at connect time, so the key never lands in the config file.
 
-**Security**: when `LAV_MCP_HOST=0.0.0.0`, always set `LAV_READ_API_KEY` in your `.env` so read access is not open to the network. The transport itself is unencrypted (no TLS) — keep the port behind a VPN or trusted LAN.
+**Security**: the transport is plain HTTP (no TLS). Keep the port behind Tailscale or a trusted LAN, and when binding beyond loopback set `allowed_clients`, `LAV_READ_API_KEY`, or both.
 
 For LaunchAgent / systemd templates and installation, see [utils/services/README.md](utils/services/README.md). Full reference: [docs/remote-mcp-server.md](docs/remote-mcp-server.md).
 
@@ -584,6 +706,9 @@ launchctl load ~/Library/LaunchAgents/com.aimax.lav-server.plist
 | Endpoint | Method | Description |
 |----------|--------|-------------|
 | `/api/data` | GET | Full analytics with 4D filters |
+| `/api/day?date=2026-12-18` | GET | Daily UTC session spans and legacy worktime statistics |
+| `/api/day?date=2026-12-18&analysis=activity&tz=Europe/Rome` | GET | Local day with turn segments, intervention markers, coverage, metrics and concurrency |
+| `/api/time-intelligence?start=2026-12-01&end=2026-12-18&tz=Europe/Rome` | GET | Time Intelligence period totals, comparison, distributions, daily trend, switches and priced cost coverage |
 | `/api/projects` | GET | Project list with stats |
 | `/api/users` | GET | User list with stats |
 | `/api/user/{username}` | GET | User detail |
@@ -594,17 +719,28 @@ launchctl load ~/Library/LaunchAgents/com.aimax.lav-server.plist
 | `/api/sync` | POST | Trigger sync |
 | `/api/sync/status` | GET | Sync progress |
 | `/api/classifications/stats` | GET | Classification aggregations |
-| `/api/classifications/tagcloud` | GET | Topic/people/client frequencies |
+| `/api/classifications/tagcloud` | GET | Legacy top 100 topics, people, clients and processes |
+| `/api/classifications/explore` | POST | Read-only Tags snapshot or sessions for an exact label |
 | `/api/interaction/{id}/metadata` | GET | Classification metadata |
 | `/api/kb/*` | GET/POST | Qdrant knowledge base |
 
 ### Query filters
 
-All dashboard endpoints accept:
+Dashboard GET filters use query parameters.
 
 ```
 ?project=myProject&user=john&host=laptop&client=claude_code&start=2026-01-01&end=2026-03-01
 ```
+
+The Interactions list accepts `cost_min` and `cost_max` in USD, `direction=asc|desc` and a `sort` key of `timestamp`, `summary`, `project`, `user`, `host`, `source`, `class`, `sens`, `tokens`, `cost`, `messages` or `session`. Use `cost_bounds=1` for the maximum matching cost before cost filtering. The `search` parameter supports the exclusions described above.
+
+The Tags explorer takes JSON to keep label names and search terms out of request URLs. All fields are optional. Use numeric `project_id`, `user_id`, `host_id`, and string `client`, `origin`, `start`, `end`, `period` (started or active), `scope` (all or roots), `search` (FTS5 messages) and `label_search` (case-insensitive substring). For example:
+
+```json
+{"scope":"roots","period":"active","start":"2026-03-01","size":50,"pages":{"topics":2}}
+```
+
+Set `field` to `topics`, `clients`, `people` or `processes` and supply the exact `label` for a session list using the same scope filters. Use `pages.sessions` to advance. Page numbers start at 1.
 
 </details>
 
@@ -619,6 +755,7 @@ Single SQLite database with composite primary keys and 4 independent filter dime
 |-------|-----|----------|
 | `interactions` | `(session_id, project_id)` | Sessions with timestamps, cost, model |
 | `messages` | `(session_id, project_id, uuid)` | Individual messages |
+| `session_events` | `(session_id, project_id, event_key)` | Turn boundaries, replies, inputs and wait signals used by both timing views |
 | `token_usage` | `(timestamp, session_id, project_id)` | Per-request token counts |
 | `file_operations` | `(timestamp, session_id, project_id, tool, file_path)` | File reads/writes |
 | `bash_commands` | | Shell commands — all of them, plus the derived `cmd_name` (see note below) |
@@ -655,6 +792,9 @@ local-agent-viewer/
 │   ├── cli.py                     # Unified CLI (lav command)
 │   ├── config.py                  # Paths, ports, runtime config
 │   ├── queries.py                 # SQL queries with 4D filters
+│   ├── session_events.py          # Transcript lifecycle events
+│   ├── time_intelligence.py       # Shared timing model and Day View
+│   ├── period_analysis.py         # Time Intelligence comparisons and distributions
 │   ├── pricing.py                 # Model pricing management + lav-pricing CLI
 │   ├── server.py                  # HTTP server with role-based gating
 │   ├── mcp_server.py              # FastMCP server for AI tool integration
@@ -672,6 +812,8 @@ local-agent-viewer/
 │   │   └── kb_indexer.py           # CLI indexer (reuses SQL metadata)
 │   └── static/                    # Frontend
 │       ├── dashboard.html         # Analytics dashboard (Chart.js)
+│       ├── day-view.js            # Daily timeline and concurrency
+│       ├── time-intelligence.js   # Period analysis and navigation to Day View
 │       ├── interactions.html      # Interaction browser
 │       └── tags.html              # Tag cloud + stats
 ├── scripts/
@@ -685,7 +827,9 @@ local-agent-viewer/
 ├── pyproject.toml                 # Package config + CLI entry points
 ├── utils/services/                # LaunchAgent plists + install script
 └── docs/
-    └── CHANGELOG.md
+    ├── CHANGELOG.md
+    ├── DATA_MODEL.md
+    └── TIME_INTELLIGENCE.md
 ```
 
 ## Requirements

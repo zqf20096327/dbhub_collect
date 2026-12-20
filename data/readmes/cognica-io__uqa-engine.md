@@ -23,13 +23,13 @@ It is designed for applications that need more than a relational table but do no
 - Use the same SQL result and parameter shapes against a local or Cloud UQA node through authenticated Rust, Python, Node.js, and browser HTTP engines.
 - Embed the engine in Rust or C/C++, or use the Python, Node.js, and browser WASM bindings included in the workspace.
 
-## New in 0.7.0
+## New in 0.8.0
 
-Capture a full or incremental backup while an embedded database stays open. Rust, C, Python, Node.js and the `usql` CLI can verify and restore backups from memory, native SQLite, SQLite Key/Value and redb. Each incremental backup can be restored after its parent is retired. [Backup commands and examples](docs/manual/reference/03-cli.md#back-up-and-restore-a-database)
+Applications can register [extension packages](docs/manual/internals/08-extension-points.md#sql-package-registration) in Rust, C, Python, Node.js and browser WASM. Use SQL to install a package, define types and create data model instances. A model can maintain its own indexes, offer access paths to the query planner and migrate its stored records.
 
-SQL gains user-defined range and multirange types, `ALTER DEFAULT PRIVILEGES` and role-list support for `DROP OWNED BY`. Null-safe comparisons in parameterized updates and deletes infer their operand types. This release also reduces repeated work in query planning, cursor fetching and ranked retrieval. [Release history](HISTORY.md#070---2026-11-29)
+The PostgreSQL TCP listener now supports prepared queries, portals and binary COPY. SQL also supports two-phase commit, extended statistics and concurrent index builds. [Release history](HISTORY.md#080---2026-12-18)
 
-Before opening an existing persistent database with 0.7.0, close all database owners and retain a consistent pre-upgrade copy. SQLite uses record format 70, native SQLite uses mapping 18, and redb uses record format 67. [Upgrade guide](docs/manual/reference/10-upgrading.md#070)
+Before upgrading an existing database, close all processes that use it and retain a consistent copy of its files. After opening it with 0.8.0, take a new full backup to start the next incremental chain. [Upgrade guide](docs/manual/reference/10-upgrading.md#080)
 
 ## Mathematical foundation
 
@@ -42,7 +42,7 @@ The manuscript consolidates and revises the published work on [unified query alg
 Install the prebuilt Python package to get both the Python binding and the `usql` command:
 
 ```sh
-python -m pip install uqa==0.7.0
+python -m pip install uqa==0.8.0
 usql
 ```
 
@@ -94,10 +94,10 @@ cargo run -p uqa-cli --bin usql -- -c "SELECT 1 AS ready"
 Add the released package to your application:
 
 ```sh
-cargo add uqa@0.7.0
+cargo add uqa@0.8.0
 ```
 
-Korean and Japanese text analysis are separate optional features that this command does not enable: `nori` adds the Korean analyzer with its embedded dictionary, and `kuromoji` the Japanese one. Enable the ones an application uses, for example `cargo add uqa@0.7.0 --features nori,kuromoji` or `features = ["nori", "kuromoji"]` on the dependency in `Cargo.toml`; `uqa-engine` takes the same features. A build without them rejects requests for those analyzers. The `usql` CLI and the Python, Node.js, and browser WASM packages enable both by default.
+Korean and Japanese text analysis are separate optional features that this command does not enable: `nori` adds the Korean analyzer with its embedded dictionary, and `kuromoji` the Japanese one. Enable the ones an application uses, for example `cargo add uqa@0.8.0 --features nori,kuromoji` or `features = ["nori", "kuromoji"]` on the dependency in `Cargo.toml`; `uqa-engine` takes the same features. A build without them rejects requests for those analyzers. The `usql` CLI and the Python, Node.js, and browser WASM packages enable both by default.
 
 `uqa` is the primary Rust package on crates.io. It is a thin facade over `uqa-engine` that also re-exports the core `Value` type; applications that need the implementation package directly can depend on `uqa-engine`. Public component crates including `uqa-engine`, `uqa-client`, `uqa-api`, and `uqa-cli` are also published independently. The following example creates an in-memory engine, inserts data, and runs SQL through the same interface used by a persistent engine.
 
@@ -184,9 +184,11 @@ Python and Node.js provide matching `local` and `cloud` project constructors; br
 | Streaming larger results | `Engine::sql_cursor` or `Engine::sql_columnar` |
 | Full-text retrieval | `text_match`, `fts_match`, or `bayesian_match` |
 | Vector retrieval | `VECTOR(N)`, `TENSOR(N)`, `knn_match`, and explicit IVF or HNSW indexes |
-| Hybrid ranking | Automatic mixed-modality `AND`, exact `fuse_bayesian_evidence` or `fuse_log_odds`, `Engine::hybrid_search`, or explicit robust `pool_positive_evidence` and `Engine::robust_hybrid_search` |
+| Hybrid ranking | Automatic mixed-modality `AND`, `fuse_bayesian_evidence` / `fuse_log_odds`, and `Engine::hybrid_search` assume calibrated, conditionally independent signals. Use one query for related phrases on the same field, or `pool_positive_evidence` for heuristic pooling. |
 | Graph queries | `Engine::run_cypher`, SQL `cypher`, `rpq`, or `graph_*` functions |
 | Fluent query construction | `uqa_api::QueryBuilder` |
+
+Bayesian BM25 uses an expected relevant count of one per query by default. Supply a count with `bayesian_match(body, $1, expected_relevant => 6)`. To reuse a field model, estimate or learn its parameters under `table.field` and evaluate them with `calibration_report` on held-out labels. [Search and ranking reference](docs/manual/reference/05-search-and-ranking.md)
 
 ## Persistence and encryption
 
@@ -301,7 +303,7 @@ export BINDGEN_EXTRA_CLANG_ARGS_aarch64_apple_ios_sim="--target=arm64-apple-ios$
 
 ```toml
 [dependencies]
-uqa = { version = "0.7.0", features = ["nori", "kuromoji"] }
+uqa = { version = "0.8.0", features = ["nori", "kuromoji"] }
 ```
 
 Build from your application's directory with `cargo build --release --target aarch64-apple-ios`, or select `aarch64-apple-ios-sim` for the simulator. To build the Rust facade from this repository instead:

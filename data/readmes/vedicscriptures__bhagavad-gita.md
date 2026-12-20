@@ -1,46 +1,64 @@
-# Bhagavad Gita Translations and Commentary Dataset
+<a href="https://vedicscriptures.github.io/docs/bhagavad-gita/"><img align="right" width="250" src="https://vedicscriptures.github.io/assets/images/covers/bhagavad-gita.webp" alt="A chariot at Kurukshetra"></a>
 
-<p align="center"><img alt="Bhagavad Gita API" src="https://repository-images.githubusercontent.com/314205765/0bb18d80-2b22-11eb-8f6f-ccf20c0c2679" width="400vw"/></p>
+# Bhagavad Gita API
 
-**Dataset Contents:**
+Bhagavad Gita in 18 chapters, with Sanskrit, IAST and author-attributed Hindi and English translations and commentaries.
 
-This dataset compiles translations and commentaries of the Bhagavad Gita, an ancient Indian scripture, provided by various authors. The Bhagavad Gita is a 700-verse Hindu scripture that is part of the Indian epic Mahabharata. It is revered for its philosophical and spiritual teachings.
+[Reader & API reference](https://vedicscriptures.github.io/docs/bhagavad-gita/) · [JSON index](https://vedicscriptures.github.io/bhagavad-gita/) · [Playground](https://vedicscriptures.github.io/?resource=bhagavad-gita/1/1#playground) · [Kaggle download](https://www.kaggle.com/datasets/ptprashanttripathi/bhagavad-gita-api-database)
 
-The dataset includes translations and commentaries in different languages, such as Sanskrit, Hindi, English, and more. It features the insights and interpretations of renowned authors and scholars who have contributed to the understanding of the Bhagavad Gita's teachings. The dataset encompasses multiple dimensions of the scripture, including translations, transliterations, commentaries, and explanations.
+**Read chapter 1, verse 1**
 
-**Featured Authors:**
+```sh
+curl -fsSL https://vedicscriptures.github.io/bhagavad-gita/1/1/
+```
+
+## Validating the OpenAPI contract
+
+Install the checker dependencies to validate the OpenAPI document and the
+declared 200 JSON response schema for each route. The checker uses every chapter
+and slok record, including the complete chapter list as a single payload.
+
+```sh
+python -m pip install -r TOOLS/requirements-openapi.txt
+python -m TOOLS.validate_openapi
+```
+
+The same check runs in GitHub Actions on pull requests and pushes to `main`.
+It reports schema/data drift but does not modify the OpenAPI file; update
+`openapi.yaml` manually and rerun the check.
+
+## Translation and commentary authors
 
 - Swami Tejomayananda
-- Swami Sivananda
+- Swami Sivananda — _The Bhagavad Gita_
 - Shri Purohit Swami
 - Swami Chinmayananda
 - Dr. S. Sankaranarayan
-- Swami Adidevananda
-- Swami Gambirananda
-- Shri Madhavacharya
+- Swami Adidevananda — _Śrī Rāmānuja Gītā Bhāṣya_, English translation of Rāmānuja’s commentary
+- Swami Gambirananda — _Bhagavad Gita with the Commentary of Sankaracarya_, English translation
+- Shri Madhavacharya — _Gītā Tātparya Nirṇaya_
 - Shri Anandgiri
-- Swami Ramsukhdas
-- Shri Ramanuja
-- Shri Abhinav Gupta
-- Shri Shankaracharya
+- Swami Ramsukhdas — _Śrīmad Bhagavadgītā — Sādhaka Sañjīvanī_
+- Shri Ramanuja — _Gītābhāṣya_
+- Shri Abhinav Gupta — _Gītārthasaṅgraha_
+- Shri Shankaracharya — _Bhagavadgītābhāṣya_
 - Shri Jayatritha
 - Shri Vallabhacharya
-- Shri M. Saraswati
+- Shri M. Saraswati — _Gūḍhārthadīpikā_
 - Shri Shridhara Swami
 - Shri Dhanpati
 - Vedantadeshika
 - Shri Purushottamji
 - Shri Neelkanth
-- A.C. Bhaktivedanta Swami Prabhupada
+- A.C. Bhaktivedanta Swami Prabhupada — _Bhagavad-gītā As It Is_
 
-**Bhagavad Gita API:**
+## Files and reuse
 
-In addition to the dataset, an API named the Bhagavad Gita API has been developed to provide easy access to the Bhagavad Gita's verses, translations, and commentaries. This API allows developers and enthusiasts to access the teachings of the Bhagavad Gita programmatically. The API can be accessed at [https://vedicscriptures.github.io/](https://vedicscriptures.github.io/).
+Each chapter has a summary in `data/<chapter>/index.json`. Its numbered verses and closing colophon each have a file at `data/<chapter>/<verse>/index.json`. The website builds the chapter list from the individual summaries. Author entries distinguish Hindi translation (`ht`), English translation (`et`) and commentary where supplied. The [repository license](LICENSE) is GNU GPL v3. Consult the original edition for the terms of each attributed translation or commentary.
 
-**API Source Code:**
+Every index includes a `reference` with the work, chapter and verse address. The closing colophon is labelled there.
 
-The source code for the Bhagavad Gita API is available on GitHub at [https://github.com/vedicscriptures/bhagavad-gita-api](https://github.com/vedicscriptures/bhagavad-gita-api). It provides an open-source resource for those interested in contributing or understanding how the API works.
-
+The [companion API implementation](https://github.com/vedicscriptures/bhagavad-gita-api) also uses this collection.
 
 ## Looking to sponsor [Bhagavad Gita Api](https://vedicscriptures.github.io/)?
 
@@ -66,3 +84,7 @@ Support this project by becoming a sponsor. Your logo will show up here with a l
 <!-- prettier-ignore-end -->
 
 <!-- ALL-CONTRIBUTORS-LIST:END -->
+
+## Regenerating IAST
+
+Each verse and colophon has an `iast` field derived from `slok`. The chapter records have `name_iast`. After importing Sanskrit, run `python scripts/update_iast.py ../bhagavad-gita` from a sibling website checkout with `indic-transliteration==2.3.110` installed. Add `--check` to verify every field against its source. [Generator and conventions](https://github.com/vedicscriptures/vedicscriptures.github.io#languages-and-translation-editions)

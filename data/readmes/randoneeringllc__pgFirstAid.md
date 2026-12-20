@@ -20,6 +20,8 @@ This project is supported by:
   </picture>
 </a>
 
+**Sponsored by [Neon](https://get.neon.com/5HwTAdh)** through its [Open Source Program](https://neon.com/programs/open-source).
+
 Neon gives you serverless PostgreSQL that scales to zero when you're not using it. You get Git-like branching for your database; fork it for testing, preview environments, whatever. Plus, it's just Postgres. All your tools and extensions just work. This project uses Neon for testing pgFirstAid for compatibility, which means you can use it too! Click the Neon image to get started building your next project.
 
 <a href="https://osuosl.org/">
@@ -66,6 +68,20 @@ The installer preserves existing ownership, grants, and comments.
 Unsupported custom definitions or blocking dependencies stop safely instead of being discarded.
 See the [short upgrade guide](docs/health-checks/agent-prompts.md#upgrade-an-existing-installation) for view commands and troubleshooting.
 
+### Try pgFirstAid on Neon
+
+Need a database to try it out? [Create a Neon project](https://get.neon.com/5HwTAdh) and run pgFirstAid without setting up a PostgreSQL server yourself.
+
+1. Sign up and create a project with your preferred PostgreSQL version and region.
+   Neon's Free plan works for trying pgFirstAid.
+2. In the Neon Console, click **Connect** and select your branch, database, and role.
+   The dialog provides a connection string and individual connection details for your PostgreSQL client.
+   For a direct connection, turn off **Connection pooling** and keep the SSL options Neon includes.
+3. Connect with your preferred client and follow [Install or upgrade](#install-or-upgrade) above to install pgFirstAid and run your first health check.
+
+See [Neon's connection guide](https://neon.com/docs/connect/connect-from-any-app) for details.
+Keep your connection string private; it includes your database password.
+
 ### Example Output
 
 | severity | category | check_name | object_name | issue_description | current_value | recommended_action | documentation_link |
@@ -98,54 +114,14 @@ See [agent prompts and upgrades](docs/health-checks/agent-prompts.md) for detail
 
 ## Usage Tips
 
-### Filter by Severity
+Filter results by severity or category:
 
 ```sql
--- Show only critical issues
-SELECT * FROM pg_firstAid() WHERE severity = 'CRITICAL';
-
-SELECT * FROM v_pgfirstAid WHERE severity = 'MEDIUM';
-
--- Show critical and high priority issues
-SELECT * FROM pg_firstAid() WHERE severity IN ('CRITICAL', 'HIGH');
-
-SELECT * FROM v_pgfirstAid WHERE severity IN ('CRITICAL', 'HIGH');
+SELECT * FROM pg_firstaid() WHERE severity IN ('CRITICAL', 'HIGH');
+SELECT * FROM pg_firstaid() WHERE category = 'Table Health';
 ```
 
-### Filter by Category
-
-1. Table Health
-2. Query Health
-3. Replication Health
-4. System Health
-5. Database Health
-
-```sql
--- Check table health   
-SELECT * FROM v_pgfirstAid WHERE category = 'Table Health';
-```
-
-### Count Issues by Severity
-
-```sql
-SELECT severity, COUNT(*) as issue_count
-FROM pg_firstAid()
-GROUP BY severity
-ORDER BY MIN(CASE severity
-    WHEN 'CRITICAL' THEN 1
-    WHEN 'HIGH' THEN 2
-    WHEN 'MEDIUM' THEN 3
-    WHEN 'LOW' THEN 4
-    ELSE 5 END);
-```
-
-## When to Run
-
-- **Daily** - Quick health check as part of morning routine
-- **Before Deployment** - Catch potential issues before they impact production
-- **After Major Changes** - Verify database health after schema modifications or data migrations
-- **Performance Troubleshooting** - First step when investigating slow queries or system issues
-- **Capacity Planning** - Regular monitoring to track database growth trends
+If you installed a view, use `FROM v_pgfirstaid` instead.
 
 ## Important Notes
 
@@ -177,17 +153,7 @@ pgFirstAid is designed to be lightweight and safe to run on production systems:
 
 ## CI/CD Integration
 
-Drop-in GitHub Actions workflows in [`workflows/`](workflows/) for integrating pgFirstAid into your pipeline:
-
-| Workflow | Purpose |
-|----------|---------|
-| [`pgfirstaid-pr-audit.yml`](workflows/pgfirstaid-pr-audit.yml) | Posts a health audit on every PR |
-| [`pre-post-migration-validate.yml`](workflows/pre-post-migration-validate.yml) | Gates deployments on migration safety |
-| [`neon-before-after-validate.yml`](workflows/neon-before-after-validate.yml) | Isolated before/after checks via Neon branching |
-| [`db-health-checks.yml`](workflows/db-health-checks.yml) | Scheduled daily health monitoring |
-| [`managed-db-validate.yml`](workflows/managed-db-validate.yml) | Cloud-specific compatibility validation |
-
-Copy any workflow file to `.github/workflows/` in your repo. See [`workflows/README.md`](workflows/README.md) for setup and configuration.
+See the [GitHub Actions workflow examples](workflows/README.md) for setup and configuration.
 
 ## Testing
 
@@ -202,7 +168,7 @@ Copy any workflow file to `.github/workflows/` in your repo. See [`workflows/REA
 
 ## Compatibility
 
-- **PostgreSQL 10+** - Supported, with active automated validation focused on PostgreSQL 15-18
+- **PostgreSQL 10+** - Supported, with automated validation on PostgreSQL 15 through 19. See [workflow testing notes](.github/workflows/README.md#pull-request-validation).
 - **PostgreSQL 9.x** - Most features work (minor syntax adjustments may be needed)
 - Works with PostgreSQL-compatible databases, including Amazon RDS, Aurora, Azure Database for PostgreSQL, GCP Cloud SQL, and self-hosted PostgreSQL
 - Automated managed-database validation is active for AWS today. Azure and GCP support is best-effort until we can fund those test environments.

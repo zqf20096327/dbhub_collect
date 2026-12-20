@@ -92,10 +92,9 @@ flags:
 - `-c|--config-options <string>`: extra arguments for the process the service container runs, not docker flags; use mount for mounts
 - `-C|--custom-env <string>`: semi-colon delimited environment variables to start the service with
 - `--definition <string>`: the definition to run the service on, instead of the one its image and version resolve to
+- `--enabled-plugins <string>`: a comma-separated list of the plugins the datastore runs, or all for every plugin its image ships, for datastores that choose their plugins (default: the datastore's default list)
 - `-i|--image <string>`: the image name to start the service with
 - `-I|--image-version <string>`: the image version to start the service with
 - `-N|--initial-network <string>`: the initial network to attach the service to
 - `--label <stringArray>`: a docker label to put on the service container, as <key>=<value>, repeatable
-- `--log-driver <string>`: the docker logging driver to run the service container with (default: the daemon's own)
-- `--log-opt <strings>`: a comma-separated list of key=value docker log options for the service container
-- `-m|--memory <int>`: contain
+- `--log-driver <string>`: the docker l

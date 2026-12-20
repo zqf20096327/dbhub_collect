@@ -35,10 +35,22 @@
   <img src="docs/images/dashboard.png" alt="The Latte Books dashboard for a made-up coffee roaster: a year of cash in and out, paid and unpaid invoices, monthly profit and loss, with a loss over a January campaign, and a donut of the top expenses" width="100%">
 </p>
 
+<p align="center">
+  <img src="docs/images/keyboard-entry.png" alt="A sales invoice in the Retro theme, made from the keyboard: F8, the customer typed and picked with Enter, and two item rows filled with Enter between fields" width="100%">
+</p>
+
+<p align="center">
+  ⭐ <strong>Like Latte Books?</strong> Give it a star with the <strong>Star</strong> button at the
+  top of this page. It helps more people find Latte Books, and keeps new features coming.
+</p>
+
 ## Why Latte Books
 
 - **Built for speed.** Made to be one of the fastest accounting apps you can install.
   Written from scratch in Rust, Latte Books opens in under a second.
+- **Built for the keyboard.** Make a whole invoice without the mouse: F8 starts one,
+  Enter moves from field to field and row to row, and Ctrl+S saves. Every page, list and
+  report has its keys, and Ctrl+/ shows them all.
 - **Built for AI.** Ask about your accounts, draft invoices or record a month of bills
   in plain words, from the AI assistant you already use. It asks you before anything is
   posted to your accounts. Connect one in a click:
@@ -49,6 +61,7 @@
   the reports your accountant asks for, in one app.
 - **Your data, on your computer.** Each company is a single file you own. There's no
   account and no cloud, unless you connect an AI assistant.
+- **Make it yours.** Four themes, from clean and simple to neon on black, plus Dark Mode.
 - **Free and open source.** Nothing to pay for, now or later, under the AGPL.
 - **Actively developed.** New features and fixes land every week, and the app updates
   itself in a click: see the [changelog](CHANGELOG.md).
@@ -68,8 +81,38 @@ What makes it this fast:
 - **Drawn on the GPU** by [GPUI](https://www.gpui.rs/), the framework behind the Zed
   editor. Long lists and reports draw only the rows on screen, so they scroll smoothly.
 - **Lightweight.** The whole app is one small program that uses very little memory.
+- **Stays fast as your books grow.** Latte indexes the company file, so opening or saving
+  an invoice takes about as long with thousands of invoices as with a few.
 - **Offline and private.** Everything runs on your computer, with no server and no
   internet needed, and your data never leaves it.
+
+## Built for the keyboard
+
+Latte Books is made for people who enter a lot of entries. Your hands stay on the
+keyboard, from the first field of an invoice to the last row of a report:
+
+| Key | What it does |
+| --- | --- |
+| **Ctrl+K** | Quick Search: go to any entry, list, report or page by typing its name |
+| **F4 to F9** | Start a new entry: F8 a sales invoice, F9 a purchase invoice, F5 and F6 payments, F7 a journal entry, F4 a contra entry |
+| **Shift+H** | Hide or show the sidebar; Alt+S moves through it with the arrows |
+| **Ctrl+R** | Repeat the narration of your last entry |
+| **Alt+F2** | Set the dates every report opens with |
+| **Enter** | Go to the next field, and in a table, fill a row and start the next. Past the last field, Enter saves |
+| **Ctrl+S** | Save, or submit a saved entry |
+| **PageUp / PageDown** | Step to the newer or older entry, without going back to the list |
+| **Esc** | Back, asking first about unsaved changes |
+
+Lists and reports move with the arrows, dialogs answer to Y and N, and every button's
+tooltip names its key. You don't have to learn it all at once: press **Ctrl+/** anywhere
+to see every shortcut over the page you're on, or open **Keyboard Shortcuts** at the foot
+of the sidebar and search it, by what a key does or by the key.
+
+<p align="center">
+  <img src="docs/images/keyboard-shortcuts.png" alt="The Keyboard Shortcuts page: a search box, the eight keys to learn first in tiles, the everyday entry keys in one line, and every shortcut grouped by where it works" width="100%">
+</p>
+
+Every key, and how they fit together, is in the [keyboard guide](docs/KEYBOARD.md).
 
 ## Your accounts, with your AI assistant
 
@@ -99,6 +142,43 @@ documents start as drafts, and it asks you before posting anything to your accou
 Latte Books doesn't come with an AI or charge for one. You use the assistant you already
 have, and nothing is connected until you press Connect.
 
+## Make it yours
+
+Latte Books comes with four themes. Each one restyles the whole app, its colours, fonts
+and corners, not just an accent. Pick one in **Settings → Appearance**: it changes at
+once and stays for every company.
+
+<p align="center">
+  <img src="docs/images/themes.png" alt="The same dashboard in four themes, side by side in slanted bands: Default in white and gray, Retro in teal and cream, Geek in neon on black and Ledger on cream paper with green and red ink" width="100%">
+</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/theme-retro.png" alt="Sales Invoices in the Retro theme: a deep teal sidebar and title bar, cream pages and a yellow bar on the current row" width="100%"><br>
+      <strong>Retro.</strong> Classic desktop accounting: a deep teal sidebar and title bar,
+      cream pages, square corners and a yellow bar on the current row.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/theme-geek.png" alt="The dashboard in the Geek theme: neon cyan and magenta charts on near-black, in a coding font" width="100%"><br>
+      <strong>Geek.</strong> Neon green, cyan and magenta on near-black, all in JetBrains
+      Mono, a coding font.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/images/theme-ledger.png" alt="The Profit and Loss report in the Ledger theme: cream paper, a serif face, ink-green headings and a red margin rule" width="100%"><br>
+      <strong>Ledger.</strong> A paper account book: cream pages ruled in pale green, a red
+      margin rule, a serif face, and green and red ink.
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/theme-dark.png" alt="The dashboard in the Default theme with Dark Mode on" width="100%"><br>
+      <strong>Default, light or dark.</strong> Clean and simple, in Inter. Turn on Dark
+      Mode beside the themes to draw it dark.
+    </td>
+  </tr>
+</table>
+
 ## Features
 
 - **Sales and purchases:** quotes, invoices, payments, returns and journal entries,
@@ -117,8 +197,13 @@ have, and nothing is connected until you press Connect.
   in Tally
 - **Charts of accounts** for 12 countries, and a standard one for the rest
 - **Print to PDF** with templates you can edit, rendered by [Typst](https://typst.app/)
-- **Import** parties, items and documents from CSV files
+- **Import from Tally:** ledgers, parties, items, opening balances, open bills, stock
+  and the vouchers since, checked against Tally's balances ([how](docs/MIGRATING.md)); or parties, items and
+  documents from CSV files
 - **17 languages,** with community translations
+- **Four themes:** Default (light or dark), Retro, Geek and Ledger
+- **Keyboard-first:** function keys for new entries, Enter from field to field, keys for
+  every list, report and dialog, and a [keyboard guide](docs/KEYBOARD.md)
 
 ## Status
 
@@ -143,16 +228,20 @@ can switch without losing anything:
   carry on, with no export or import, and Frappe Books can still open it afterwards. A
   file last opened by an older version needs opening once in v0.36.0 first.
 - **The same accounting, with fixes.** The ledger is checked against Frappe Books, and
-  [80 of its bugs are fixed](docs/BOOKS-BUGS.md). Every difference is in
+  [89 of its bugs are fixed](docs/BOOKS-BUGS.md). Every difference is in
   [docs/DEVIATIONS.md](docs/DEVIATIONS.md).
 - **Not carried over:** ERPNext sync.
 
-It is also much faster and lighter. On the same Windows PC, opening the same company
-file, against Frappe Books v0.36.0:
+**And it opens nine times faster, in an eighth of the memory.** Both apps on the same
+Windows PC, opening the same company file, with Frappe Books at v0.36.0:
 
 <p align="center">
-  <img src="docs/images/benchmarks.svg" alt="Opening a company until the window is ready: Latte Books 0.8 seconds, Frappe Books 7.1 seconds. Memory with a company open: Latte Books 18 MB, Frappe Books 150 MB. Windows installer: Latte Books 25 MB, Frappe Books 76 MB." width="760">
+  <img src="docs/images/benchmarks.svg" alt="Opening a company until the window is ready, played back in real time: Latte Books is ready in 0.8 seconds, Frappe Books in 7.1 seconds, 9 times faster. Memory with a company open: Latte Books 18 MB, Frappe Books 150 MB, 8 times less. Windows installer: Latte Books 25 MB, Frappe Books 76 MB, 3 times smaller." width="100%">
 </p>
+
+<details>
+<summary><strong>Every measurement</strong></summary>
+<br>
 
 | | Latte Books | Frappe Books | |
 |---|---|---|---|
@@ -163,6 +252,8 @@ file, against Frappe Books v0.36.0:
 | Processes | **1** | 5 | |
 | Windows installer | **25 MB** | 76 MB | 3× smaller |
 | Installed on disk | **87 MB** | 249 MB | 2.9× smaller |
+
+</details>
 
 How each number was measured, and how to run the tests yourself, is in
 [docs/BENCHMARKS.md](docs/BENCHMARKS.md).

@@ -12,27 +12,37 @@ The same 48 seconds as a video you can pause: [docs/showcase.mp4](docs/showcase.
 
 ## What it does
 
-- **Text.** Channels, 1-on-1 DMs, and private group chats. Markdown, code
-  blocks, link previews, reactions, pins, editing and deleting. History loads
-  as you scroll, and unread counts follow you across devices.
+- **Text.** Channels with topics, 1-on-1 DMs, and private group chats.
+  Markdown, code blocks, link previews, inline replies, threads (with a threads
+  view, resizable panel, and full-view mode), Unicode and custom emoji
+  reactions, pins, user status messages, editing and deleting. History loads as
+  you scroll, and unread counts follow you across devices.
+- **Search.** Full-text message search across channels, DMs, groups, and
+  threads, filterable by channel and author, with jump to message.
 - **Mentions.** `@name`, `@everyone` and `@here`, with a view that lists yours.
   You can mute `@everyone` and `@here` per channel.
-- **Media.** Paste or drop an image or a video into a message. With a Giphy
-  key, `/gif` searches for one.
+- **Files and media.** Attach, paste, or drop any file into a message. Images
+  and videos render inline; other files serve as safe downloads. With a Giphy
+  key, `/gif` and the GIF picker search for one.
 - **Voice.** Voice channels you join with one click. Mute, deafen, per-person
   volume, a noise gate, and noise suppression. You see who is in a channel
   before you join it.
 - **Video and screen share.** 1-on-1 voice and video calls inside a DM, with a
   ring. Share a screen, with its audio, into any call.
-- **Themes.** Dark and light, a set of palettes, your own colors for every
-  role, and three text sizes.
+- **Themes.** Dark and light modes, built-in and terminal color palettes, your
+  own colors for every role, UI and code font choices, and a 13px to 22px text
+  size slider.
 - **Accounts.** Invite only. Each invite link works once and expires in 14
-  days. An optional list of trusted users limits who creates and deletes
-  channels.
+  days. Bot accounts can be created via the CLI with bearer tokens. Every user
+  can generate a single-use recovery code in server settings, and optionally
+  add a recovery email when Resend is configured. Accounts that have not logged
+  in for 4 weeks are marked inactive and hidden from the people list until they
+  log in again. An optional list of trusted users limits who creates and
+  deletes channels and manages uploaded custom emojis.
 
-It is built for a handful of friends on one small server. There is no message
-search, no email and no federation, and video calls are 1-on-1 only. A
-forgotten password is reset by hand in the database.
+It is built for a handful of friends on one small server. There is no
+federation, and video calls are 1-on-1 only. Email is optional and used
+strictly for account recovery.
 
 ## Quick start
 
@@ -190,16 +200,25 @@ irvc reads its configuration from the environment.
 | `IRVC_LIVEKIT_API_KEY` | none | Must match a key in `livekit.yaml`. |
 | `IRVC_LIVEKIT_SECRET` | none | Must match that key's secret. |
 | `IRVC_GIPHY_API_KEY` | none | Turns on `/gif` and the gif picker. |
-| `IRVC_TRUSTED_USERS` | none | Comma-separated usernames. Only they create and delete channels. Unset means everyone can. |
+| `IRVC_RESEND_API_KEY` | none | Resend API key. Together with `IRVC_EMAIL_FROM`, enables optional email account recovery. |
+| `IRVC_EMAIL_FROM` | none | Sender address for account recovery emails (for example `irvc <noreply@mail.example.com>`). |
+| `IRVC_TRUSTED_USERS` | none | Comma-separated usernames. Only they create and delete channels and upload or delete custom emojis. Unset means everyone can. |
 
-Voice and video are off until the three LiveKit variables are set.
+Voice and video are off until the three LiveKit variables are set. Email
+account recovery stays off and hidden in the UI until both
+`IRVC_RESEND_API_KEY` and `IRVC_EMAIL_FROM` are set; recovery codes remain
+available regardless.
 
-The address, database, media directory, upload size and LiveKit URL also have
-flags. Run `./irvc --help`.
+The address (`--listen`), database (`--db`), media directory (`--media-dir`),
+emoji directory (`--emoji-dir`), custom emoji toggle (`--custom-emojis`),
+upload size (`--max-upload`), LiveKit URL (`--livekit-url`), and recovery
+sender address (`--email-from`) also have flags. Run `./irvc --help` for flags
+and CLI commands (`invite`, `bot`, `email`).
 
 ## Development
 
     make          # build the server and the web app
+    make check    # gofmt, go vet, go test -race, tsc, oxlint, hygiene check
     make test     # go test, and the npm tests if there are any
     make fmt      # goimports, oxfmt and oxlint
 

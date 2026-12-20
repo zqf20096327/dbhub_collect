@@ -6,7 +6,7 @@
 
 **cc-memory gives Claude Code a memory that survives compaction and closed terminals, and the next session is forced to read it first.**
 
-[![version](https://img.shields.io/badge/version-2.18.0-blue.svg)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-2.19.0-blue.svg)](CHANGELOG.md)
 [![license](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](pyproject.toml)
 [![dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen.svg)](#requirements)
@@ -40,6 +40,7 @@
 - [Development](#development)
 - [Troubleshooting](#troubleshooting)
 - [Roadmap and known limits](#roadmap-and-known-limits)
+- [What's new in v2.19.0](#whats-new-in-v2190)
 - [What's new in v2.18.0](#whats-new-in-v2180)
 - [What's new in v2.17.0](#whats-new-in-v2170)
 - [Documentation map](#documentation-map)
@@ -328,7 +329,14 @@ summaries, a keyword vocabulary, and a layered SessionStart injection (the
 directive ledger first, then topics + critical memories + recent timeline + a
 PROGRESS digest, §1–§4 of the row rather than the whole file since v2.16.0)
 under per-layer budgets, shaped by why the session started (a resumed or
-forked session gets the ledger alone). `.last_inject.json` records exactly what was injected, so the
+forked session gets the ledger alone). Inside a layer every item gets a fair
+share and keeps a body: topics are ranked by usefulness, a topic that cannot
+keep a useful body is left out whole and one line says how many were shown,
+and a directive used as a running ledger keeps its statement and newest
+entries. Text the harness puts into a user turn — a background task's
+notification, an injected `<system-reminder>` or `<browser_instruction>`
+block — is never taken as your request and triggers no recall.
+`.last_inject.json` records exactly what was injected, so the
 injection is observable, not assumed.
 
 **Capability 6 — consolidation with backpressure (v2.12.0).** Background
@@ -966,6 +974,27 @@ has to rediscover:
   diagnostics for multi-database machines.
 
 ---
+
+## What's new in v2.19.0
+
+**Every line the session start injects says something, and a harness turn is
+never taken for your request.**
+
+- **No heading without a body.** On a project with thousands of topics each
+  topic used to get a few characters, so the model received topic names
+  followed by `(no-L...`. Topics are now ranked (real summaries first, then
+  how many critical rows they hold, then recency), each keeps up to 250
+  characters, and one line says how many of how many were shown and that
+  `/cc-mem topics` lists them all.
+- **No item takes its section.** A directive used as a running log keeps its
+  statement and its newest entries; one long critical row or PROGRESS §1 no
+  longer pushes the others out. A directive that does not fit is counted in
+  the layer's last line (`/cc-mem directive-list` lists them all), and the
+  inject manifest records how many there were and which were cut.
+- **Harness text is not your request.** A `<system-reminder>`,
+  `<browser_instruction>` or `<task-notification>` block, and a turn that
+  opens with `[SYSTEM NOTIFICATION - NOT USER INPUT]` (even behind a BOM),
+  no longer become PROGRESS.md §1 or trigger a memory recall.
 
 ## What's new in v2.18.0
 

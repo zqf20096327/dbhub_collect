@@ -8,18 +8,16 @@
 <p align="center">The modern bridge between Java and Microsoft Access</p>
 
 <div align="center">
-  <a href="https://central.sonatype.com/artifact/io.github.spannm/ucanaccess"><img src="https://img.shields.io/maven-central/v/io.github.spannm/ucanaccess?label=Maven%20Central&style=flat-square" alt="Maven Central Version"></a>
+  <a href="https://central.sonatype.com/artifact/io.github.spannm/ucanaccess"><img src="https://img.shields.io/maven-metadata/v.svg?metadataUrl=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2Fio%2Fgithub%2Fspannm%2Fucanaccess%2Fmaven-metadata.xml&label=Maven%20Central&style=flat-square" alt="Maven Central Version"></a>
   <a href="https://github.com/spannm/ucanaccess/stargazers"><img src="https://img.shields.io/github/stars/spannm/ucanaccess?logo=github&label=&logoColor=white&labelColor=555555&color=007ec6&style=flat-square" alt="GitHub Stars"></a>
   <a href="https://github.com/spannm/ucanaccess/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/spannm/ucanaccess/ci.yml?label=Build&style=flat-square" alt="GitHub Actions Workflow Status"></a>
   <a href="https://github.com/spannm/ucanaccess/actions/workflows/codeql.yml"><img src="https://img.shields.io/github/actions/workflow/status/spannm/ucanaccess/codeql.yml?label=CodeQL&style=flat-square" alt="CodeQL Workflow Status"></a>
-  <br>
   <a href="https://javadoc.io/doc/io.github.spannm/ucanaccess"><img src="https://javadoc.io/badge2/io.github.spannm/ucanaccess/javadoc.svg?style=flat-square" alt="Javadoc"></a>
-  <a href="https://apidia.net/mvn/io.github.spannm/ucanaccess"><img src="https://apidia.net/mvn/io.github.spannm/ucanaccess/badge_flat_square.svg" alt="APIdia"></a>
 </div>
 
 <p style="height: 20px;">&nbsp;</p>
 
-**UCanAccess** is a open-source pure-Java JDBC driver that gives you seamless access to Microsoft Access databases (`.mdb`, `.accdb`) without needing any native Windows libraries - R.I.P. `OdbcJdbcBridge`.
+**UCanAccess** is an open-source pure-Java JDBC driver that gives you seamless access to Microsoft Access databases (`.mdb`, `.accdb`) without needing any native Windows libraries - R.I.P. `OdbcJdbcBridge`.
 
 <p>
   <strong>New to UCanAccess?</strong> Check out the introduction guide on 
@@ -37,6 +35,8 @@
 * **Comprehensive SQL Support**: Supports SELECT, INSERT, UPDATE, DELETE, and even complex DDL operations like `ALTER TABLE`.
 
 * **Access-like Logic**: Includes built-in Access functions (like `IIf`, `Nz`, and financial functions like `PMT` or `PV`).
+
+* **JDBC Tools**: Works with [DBeaver](https://dbeaver.io/), [DbVisualizer](https://www.dbvis.com/), [SQuirreL SQL](http://www.squirrelsql.org/) and other JDBC clients, see [JDBC client tools](https://spannm.github.io/ucanaccess/30-jdbc-client-tools.html).
 
 * **Security Conscious**: Regularly updated to be free of known CVEs.
 
@@ -74,20 +74,20 @@ To use UCanAccess in your project, add the following dependency.
 <dependency>
     <groupId>io.github.spannm</groupId>
     <artifactId>ucanaccess</artifactId>
-    <version>5.3.0</version>
+    <version>5.4.0</version>
 </dependency>
 ```
 
 ### Gradle (Groovy / `build.gradle`)
 
 ```groovy
-implementation 'io.github.spannm:ucanaccess:5.3.0'
+implementation 'io.github.spannm:ucanaccess:5.4.0'
 ```
 
 ### Gradle (Kotlin DSL / `build.gradle.kts`)
 
 ```kotlin
-implementation("io.github.spannm:ucanaccess:5.3.0")
+implementation("io.github.spannm:ucanaccess:5.4.0")
 ```
 
 <p style="height: 20px;">&nbsp;</p>
@@ -101,7 +101,7 @@ Still on the original `net.sf.ucanaccess:ucanaccess` artifact? That project has 
 + <groupId>io.github.spannm</groupId>
   <artifactId>ucanaccess</artifactId>
 - <version>5.0.1</version>
-+ <version>5.3.0</version>
++ <version>5.4.0</version>
 ```
 
 If you pass your own class with the `jackcessOpener` connection property, adapt it as well:
@@ -121,7 +121,7 @@ If another dependency still pulls in `net.sf.ucanaccess:ucanaccess`, exclude it 
 </exclusions>
 ```
 
-You get current Jackcess/HSQLDB versions (with their CVE fixes), tested Java 11/17/21 support on Linux and Windows, and active maintenance — with the same JDBC driver class and connection URL you already use.
+You get current Jackcess/HSQLDB versions (with their CVE fixes), tested Java 11/17/21 support on Linux and Windows, and active maintenance, with the same JDBC driver class and connection URL you already use.
 
 <p style="height: 20px;">&nbsp;</p>
 
@@ -145,21 +145,22 @@ try (Connection conn = DriverManager.getConnection(url)) {
 
 UCanAccess comes with a small interactive SQL console. It is the quickest way to look into an Access database
 without writing any code. Download the
-[uber jar](https://repo1.maven.org/maven2/io/github/spannm/ucanaccess/5.3.0/ucanaccess-5.3.0-uber.jar), which
+[uber jar](https://repo1.maven.org/maven2/io/github/spannm/ucanaccess/5.4.0/ucanaccess-5.4.0-uber.jar), which
 contains all dependencies, and pass it the database file:
 
 ```shell
-java -jar ucanaccess-5.3.0-uber.jar /path/to/your/database.accdb
+java -jar ucanaccess-5.4.0-uber.jar /path/to/your/database.accdb
 ```
 
 Enter SQL statements at the `UCanAccess>` prompt and end each one with a semicolon. Results are printed as a table,
 `quit` leaves the console. A statement given after the file name is executed once, without an interactive session:
 
 ```shell
-java -jar ucanaccess-5.3.0-uber.jar /path/to/your/database.accdb "SELECT * FROM Customers"
+java -jar ucanaccess-5.4.0-uber.jar /path/to/your/database.accdb "SELECT * FROM Customers"
 ```
 
-The `export` command writes the last result or a whole table to a CSV file, e.g. `export -t Customers customers.csv;`.
+The `tables` command lists the tables and queries of the database. The `export` command writes the last result or
+a whole table to a CSV file, e.g. `export -t Customers customers.csv;`.
 See [JDBC client tools](https://spannm.github.io/ucanaccess/30-jdbc-client-tools.html) for all options.
 
 <p style="height: 20px;">&nbsp;</p>
@@ -168,7 +169,7 @@ See [JDBC client tools](https://spannm.github.io/ucanaccess/30-jdbc-client-tools
 
 If the `.accdb`/`.mdb` file you open contains linked tables, UCanAccess automatically opens the linked database files
 so those tables can be read. Local linked paths are resolved as before, but a linked table pointing to a
-**network/UNC path** (e.g. `\\server\share\linked.accdb`) is rejected by default with an `AccessDeniedException` —
+**network/UNC path** (e.g. `\\server\share\linked.accdb`) is rejected by default with an `AccessDeniedException`:
 such a path is taken verbatim from the database file, so a database from an untrusted source could otherwise make
 your JVM reach out to an arbitrary host as soon as the linked table is touched.
 

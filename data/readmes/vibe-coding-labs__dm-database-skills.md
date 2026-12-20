@@ -29,17 +29,31 @@
 # 1. 安装依赖
 pip install -r requirements.txt
 
-# 2. 放置 JDBC 驱动到 assets/（见 assets/README.md）
+# 2. 获取 JDBC 驱动（无需登录官网，自动从达梦官方驱动包下载到 assets/）
+python3 scripts/dm8_get_driver.py
 
-# 3. 测试连接
+# 3. 测试连接（密码需 8–48 位且含大小写字母与数字）
 python3 scripts/dm8_connect.py --host 127.0.0.1 --port 5236 --user SYSDBA --password YOUR_PASSWORD
 
 # 4. 列出表
 python3 scripts/dm8_tables.py --host 127.0.0.1 --user SYSDBA --password YOUR_PASSWORD --schema SCH_NAME
 
-# 5. 执行查询
+# 5. 执行查询（--query 单条；--file 支持多条语句、同一会话顺序执行）
 python3 scripts/dm8_query.py --host 127.0.0.1 --user SYSDBA --password YOUR_PASSWORD --query "SELECT * FROM T WHERE ROWNUM <= 10"
 ```
+
+## 验证状态
+
+本仓库的容器安装与工具链已在 Ubuntu 24.04 实机验证（2026-12-19）：
+
+| 项 | 结论 |
+|----|------|
+| 官方安装包 / Docker 镜像 / JDBC 驱动直链 | ✅ 公开 API 可直接下载，无需登录 |
+| 物理机命令行安装 + `dminit` + systemd 服务 | ✅ 全流程跑通（CentOS7 版；Ubuntu22 版需 AVX-512） |
+| 官方 Docker 镜像 `docker load` + 启动 | ✅ 跑通并用 disql 查询 |
+| 五个操作脚本对真实实例 | ✅ connect/info/tables/query/schema 全部 success |
+
+> 旧版本文档中的 `chillzhuang/dm` 镜像、`SYSDBA001` 默认密码、`docker cp` 取驱动等写法均已证实不可用，已全部更正。
 
 ## 目录结构
 

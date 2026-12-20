@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/heliosdb-v5-header.jpg" alt="HeliosDB v5" width="100%"></p>
+
 # HeliosDB Nano
 
 [![Crates.io](https://img.shields.io/crates/v/heliosdb-nano.svg)](https://crates.io/crates/heliosdb-nano)
@@ -8,1083 +10,198 @@
 [![GitHub stars](https://img.shields.io/github/stars/HeliosDatabase/HeliosDB-Nano?style=social)](https://github.com/HeliosDatabase/HeliosDB-Nano/stargazers)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-**One self-contained binary (about 53 MB on Linux x86_64, a 20 MB download): SQL + vector search + full-text search, speaking the PostgreSQL and MySQL wire protocols. Embed it as a Rust library or run it as a server.**
+**A single self-contained Rust binary or embeddable Rust crate unifying transactional SQL (SQL:2023 + PostgreSQL 18 with ~99% practical app & PL/pgSQL compatibility), native HNSW/PQ vector search, BM25 full-text search, copy-on-write branching, BaaS, and physical replication — speaking PostgreSQL, MySQL, and HTTP/PostgREST simultaneously — with a built-in SQLite compatibility subset.**
 
-## 60-second quickstart
+[Why Nano](#why-heliosdb-nano) · [Key Features](#key-differentiators--features) · [How It Compares](#how-it-compares) · [Benchmarks (v5.3.1)](#benchmarks--proven-oltp--embedded-superiority-v531) · [Quickstart](#quickstart) · [Deployment Profiles](#3-choose-a-deployment-profile) · [Agent Skills Bundle](#4-deploy-the-agent-skills-bundle--mcp) · [Documentation Index](#documentation--feature-reference) · [Release Notes](docs/release-notes/v5.3.1.md)
 
-No Rust toolchain needed. Pick one:
+---
 
-```bash
-# Docker (public image on GHCR; the server requires a password when it listens on 0.0.0.0)
-docker run -d --name nano -p 5432:5432 -e HELIOSDB_PASSWORD=change-me \
-  ghcr.io/heliosdatabase/heliosdb-nano
-PGPASSWORD=change-me psql "host=localhost user=helios sslmode=require"
+## Why HeliosDB-Nano
 
-# ...or a prebuilt binary (Linux x86_64/arm64 with glibc >= 2.39, macOS Apple Silicon; checksum-verified)
-curl -fsSL https://raw.githubusercontent.com/HeliosDatabase/HeliosDB-Nano/main/scripts/install.sh | sh
-heliosdb-nano start --data-dir ./helios-data      # loopback only, no password needed
-psql -h localhost -U helios
-```
+### 1. Enterprise Features, Free Forever (Apache 2.0)
 
-```sql
-CREATE TABLE docs(id int, body text, emb vector(3));
-INSERT INTO docs VALUES (1, 'hello', '[0.1,0.2,0.3]'), (2, 'world', '[0.9,0.8,0.7]');
-SELECT id FROM docs ORDER BY emb <-> '[0.1,0.2,0.3]' LIMIT 5;
-```
+Enterprise capabilities vendors normally lock behind paid tiers — opt-in AES-256-GCM [encryption at rest](docs/guides/encryption-at-rest.md) (+ FIPS 140-3), [full-surface SQL RLS & TLS](docs/guides/security-and-rls.md), [physical standby HA (`SWITCHOVER TO`)](docs/guides/physical-standby.md) & [online HA ops](docs/guides/ha-operations.md), [16,384-slot sharding](docs/guides/shard-node.md), `~0.45 ms` [zero-tax CoW branching](docs/guides/branching.md), and [`AS OF` time travel](docs/guides/time-travel.md) — ship permanently free under [Apache-2.0](LICENSE) with zero Enterprise Edition paywall. Every line is open for the community to inspect, fork, and improve anytime.
 
-The Linux binary needs glibc ≥ 2.39 (Ubuntu 24.04, Debian 13 or newer); on older distros such as RHEL/Rocky 9, Ubuntu 22.04 or Debian 12 the installer stops without installing anything, so use Docker there. Windows and macOS Intel: see [Install](#install).
-If Nano saves you a Postgres container, a ⭐ helps others find it.
+### 2. Embedded-First & Multi-Protocol Consolidation
 
-## What you get
+Embed serverless in-process via Rust (`heliosdb-nano`) with zero database container overhead, or run Server Mode (`heliosdb-nano start`) for multi-user / multi-client concurrent connections and independent explicit transactions. Unify `~99%` practical [PostgreSQL 18](docs/compatibility/plpgsql.md), [MySQL 8](docs/guides/triple-compatibility.md), HTTP/PostgREST, and a built-in [SQLite compatibility subset](docs/compatibility/sqlite.md) in one ACID store — consolidating separate apps to cut cross-database ETL and sync glue.
 
-- **Wire compatibility:** PostgreSQL (`psql`, `psycopg2`, `node-postgres`, JDBC, Prisma, Drizzle, SQLAlchemy…) and MySQL (`--mysql`) clients work unchanged; one-shot SQLite file import. The MySQL listener does not check passwords yet, so the server only starts it when the PostgreSQL side is in trust mode too (see [authentication](docs/guides/authentication.md)).
-- **Vector search:** HNSW indexes with `<->`, `<#>`, `<=>`; hybrid with full-text.
-- **Full-text search:** `tsvector` / `tsquery` / `@@` / `ts_rank_cd`, BM25-backed (see [limits](docs/compatibility/fts.md)).
-- **Branching and time travel:** git-like database branches, `AS OF TIMESTAMP` queries.
-- **Security:** AES-256-GCM encryption at rest (opt-in), SCRAM auth, TLS.
-- **Built-in BaaS layer:** Auth, REST API, Realtime.
-- **Replication:** read-only physical standbys over one replication connection, with promotion and planned switchover (see [High Availability](#high-availability) for what is and is not automatic).
-- **Opt-in at build time:** code-graph indexing, graph-RAG, MCP server (`--features code-graph,graph-rag,mcp-endpoint`). Graph traversal is a Rust/MCP API, not SQL.
+### 3. Storage Savings & Zero Container Overhead
 
-## Who it's for
+Shrink disk and memory footprint via content-addressed deduplication (`STORAGE CONTENT_ADDRESSED` / `CAS`), multi-layer compression (`LZ4` via [`fast_ingest`](docs/guides/deployment-profiles.md), `Zstd`, and per-column `STORAGE DICTIONARY` / `STORAGE COLUMNAR` with live `EXPLAIN (STORAGE)`), and persistent [PQ-HNSW vector quantization](docs/guides/vector_persistent_indexes.md) (`0 B` pinned index RAM) — all inside a single binary with no separate database container to run.
 
-- **Local-first apps** that want real Postgres/MySQL clients against a single file-backed process.
-- **AI agent memory:** vectors, full-text and branches in one store, with an MCP server available as an opt-in feature.
-- **Edge and IoT:** one self-contained binary, no external services.
-- **Hosting providers** offering per-tenant databases (multi-tenant support is built in).
+---
 
-## How it compares
+## Key Differentiators & Features
 
-Rows where others win are deliberate. Competitor columns reflect their documented defaults as of 2026-10; check each project for the current state.
+- **Triple-Protocol Engine in One Process:** PostgreSQL wire (`psql`, `psycopg2`, `pgx`, Prisma, Drizzle, JDBC — pure-Rust PG 18 frontend + enterprise PL/pgSQL, `INSTEAD OF`/`REFERENCING`/`CONSTRAINT`/`EVENT` triggers, `WITH HOLD`/`WHERE CURRENT OF` cursors, composite arrays, `SET plpgsql.trace`), MySQL wire (`--mysql`, `mysql2`, WordPress/PDO with shared roles & `caching_sha2_password`), and HTTP (`8080`: PostgREST, `/auth/v1`, `/realtime/v1`, Hrana/libSQL `/v2/pipeline`) all query and mutate the same ACID store — or embed cleanly via Rust (`heliosdb-nano = "5.3"`).
+- **Adaptive OLTP Concurrency & `nano-lgwr` Group Commit:** Dynamic `DirectRedoLgwr` (`"nano-lgwr"`), `Direct SstFileWriter` bulk `COPY`, vectorized SMFI `GROUP BY`, write-combiner stripes, and L3-CCX PG-wire I/O shards scale from `c=1..128+` and hibernate at zero CPU when idle, with safe persistent server defaults (`durable_commit = on`, `result_cache = off`) out of the box and `--profile` / `--durable` / `--no-durable` / `SET result_cache` controls. Verified on `v5.3.1` & `v5.2.1` official `pgbench`: **`2.95 s`** durable `-i -s 10` bulk init (now **14/14 (`100%`)** durable `-s 10` categories winning vs. PG 18.4, up to **`8.25×` PG 18.4** / **`14.93×` PG 19.0** TPC-B at `c=128`, **`180,031 qps`** `-S c=32`, **4/4** `sync_off`), **15/15 (`100%`)** durable `de_bench_1m` wins vs. PG 18.4 (cold `M3` **`0.599 ms`**, `M4` **`16,271 q/s`**, `M5` **`10,556–11,057 q/s`**, `M8 nextval c=32` **`2,559 tps`**), **57/57** PG-Wire release gate checks, and **wire-to-wire `ora35` superiority over both Oracle 26ai (`1.97×`) and PG 18.4 (`1.17×`)** ([`RELEASE_5_3_1.md`](docs/benchmarks/RELEASE_5_3_1.md) · [`RELEASE_5_2_1.md`](docs/benchmarks/RELEASE_5_2_1.md) · [`ORA35_BENCHMARK.md`](docs/benchmarks/ORA35_BENCHMARK.md)).
+- **SMFI 3.0 Zero-DDL Indexing & Per-Column Storage:** Self-maintaining Bloom, ZoneMap, and hash accelerators speed up unindexed lookups automatically (`pg_stat_smfi`), alongside Zstd, `STORAGE DICTIONARY` / `COLUMNAR` / `CAS`, and live `EXPLAIN (STORAGE)`.
+- **Zero-Tax `O(1)` Git-Like Branching & Time Travel:** Fork `1` or `100+` isolated sandboxes in `~0.45 ms` each (`CREATE [SOFT|HARD|EAGER|ADAPTIVE|EPHEMERAL] BRANCH … AS OF`, `ALTER BRANCH … DETACH`, `SET branch_mode`) while `main` sustains **`~1.00×` full OLTP speed (`~62.7k TPS` at `c=8` with `100` live branches)** — zero Dolt-style Merkle write tax on `main`, zero Neon/Xata per-branch compute VMs — with live/HWM telemetry in `SHOW BRANCHES`, SQL 3-way `MERGE BRANCH`, `hdb_branch_diff`, and `AS OF` history ([branching guide](docs/guides/branching.md) · [modes guide](docs/guides/branching-modes.md) · [competitor comparison](docs/guides/branching-comparison.md)).
+- **Native Persistent Vectors (`0 B` RAM, `32×` PQ Savings) & BM25 FTS:** Run in-RAM `float32` HNSW or persistent RocksDB PQ-HNSW (`ProductPersistent` with **0 B pinned index RAM**), combined in one query with relational filters and `tsvector`/`ts_rank_cd` full-text scoring — zero extensions.
+- **Constant-Time Deep Pagination:** Indexed keyset seeks (`WHERE id > $1`) scale `O(log N)` across any table size (`10M+` rows); ART dense-PK `LIMIT … OFFSET` stays `O(1)` up to `2M` rows (**0.51 ms** at `OFFSET 999,990` on 1M rows; general `OFFSET` beyond `2M` rows or non-dense keys degrades toward `O(offset)` unless using `WHERE id > $1` keyset seeks; **17.5–26.3 µs** embedded across all 5 shapes in [pagination guide](docs/guides/pagination.md)).
+- **Enterprise-Grade Security, Built-in BaaS & 3-Level Multi-Tenancy (Free under Apache-2.0):** JWT `/auth/v1`, `/rest/v1` CRUD, `/rest/v1/rpc/:fn`, Realtime WebSockets; `SharedSchema+RLS`, `SchemaPerTenant`, `DatabasePerTenant`; full server-side `GRANT`/`REVOKE` & Row-Level Security (`CREATE POLICY`) enforced across **PG wire, MySQL wire, HTTP REST/Realtime, MCP, and physical standbys**; opt-in operator-key AES-256-GCM encryption at rest (+ FIPS 140-3 build) and hash-chained audit logs — no Enterprise Edition paywall.
+- **Enterprise-Grade Scale-Up HA & 16,384-Slot Sharding (Free under Apache-2.0):** Default-enabled physical standbys (`SWITCHOVER TO`, online `pg_promote`), horizontal 16,384-slot `SHARD KEY` clusters, and `HeliosProxy` read/write & shard routing (`50,000 qps` `-S` / `9,465 tps` OLTP on 3 shards) — included free under Apache-2.0.
+- **Agent-Native Operations:** Built-in role-governed MCP server (`heliosdb-nano mcp serve`), branch-scoped AST code-graph (`ast_diff`, `lsp_*` across branches) + Hybrid-RRF Graph-RAG, single-file [`docs/llms.txt`](docs/llms.txt), and **19 bundled `SKILL.md` skills** for Claude Code, Codex CLI, and OpenCode.
 
-| | HeliosDB Nano | SQLite | DuckDB | PGlite | Postgres + pgvector |
+### How It Compares
+
+Competitor columns reflect documented defaults as of 2026-10:
+
+| Capability | HeliosDB Nano | SQLite | DuckDB | PGlite | Postgres + pgvector |
 |---|---|---|---|---|---|
-| Wire protocol | PostgreSQL + MySQL | none (library) | none (library/CLI) | PostgreSQL via an add-on socket server | PostgreSQL |
-| Vector search | built-in HNSW | extension (sqlite-vec) | extension (vss) | pgvector bundled | extension |
-| Graph | Rust / MCP API only | no | extension | no | extensions (e.g. Apache AGE) |
-| Full-text search | built-in | FTS5 | extension | Postgres FTS | Postgres FTS |
-| WASM / browser | **not shipped** | yes | yes | yes (it is WASM) | no |
-| Embedded | yes | yes | yes | yes | no (server) |
-| Branching / time travel | yes | no | no | no | no (managed vendors only) |
-| Maturity and ecosystem | young | decades, ubiquitous | mature | young | decades, huge |
-| License | Apache-2.0 | public domain | MIT | Apache-2.0 / PostgreSQL | PostgreSQL |
+| Wire protocols | PG + MySQL + HTTP | None (library) | None (library/CLI) | PG (add-on proxy) | PostgreSQL |
+| Vector search | Built-in HNSW & PQ | Extension (`sqlite-vec`) | Extension (`vss`) | Bundled `pgvector` | Extension |
+| Full-text search | Built-in BM25 (`tsvector`) | FTS5 | Extension | Postgres FTS | Postgres FTS |
+| Branching / time travel | Yes (`O(1)` zero-tax @ 100+ branches, 3-way `MERGE`, `AS OF`) | No | No | No | Managed vendors only |
+| Embedded + Server | Both (1 binary / crate; WASM not shipped) | Embedded only | Embedded only | Embedded / WASM | Server only |
+| HA & 16K-slot sharding | Built-in physical + shard | Add-ons | No | No | Replication + Citus |
+| Built-in BaaS & MCP | Yes (`/auth`, `/rest`, MCP) | No | No | No | Separate stack |
+| License | Apache-2.0 | Public domain | MIT | Apache-2.0 / PG | PostgreSQL |
 
-## Install
+## Benchmarks — Proven OLTP & Embedded Superiority (`v5.3.1`)
 
-### Prebuilt binaries (fastest)
+**HeliosDB-Nano `v5.3.1` decisively outperforms tuned PostgreSQL 18.4, 19.0, and Oracle 26ai Free over TCP (`Commit-Sync ON`, `result_cache = off` by default) and embedded in-process** — winning **14 / 14 (`100%`)** durable live `pgbench -s 10` OLTP, read & `2.95 s` bulk-init categories, **15 / 15 (`100%`)** 1M-row `de_bench_1m` workloads, **4 / 4 (`100%`)** `sync_off` OLTP categories, **36 / 36 (`100%`)** Wire `pg35` categories, **35 / 35 (`100%`)** Embedded `pg35` categories, and **wire-to-wire `ora35`** against Oracle 26ai (`1.97×`) and PG 18.4 (`1.17×`).
 
-The one-line installer downloads the right archive from [GitHub Releases](https://github.com/HeliosDatabase/HeliosDB-Nano/releases/latest), verifies it against the release `SHA256SUMS`, and installs to `/usr/local/bin` (root) or `~/.local/bin`:
+### Server-to-Server PG-Wire (`pgbench -s 10`, `1M`-Row `de_bench_1m`, & Wire `ora35`)
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/HeliosDatabase/HeliosDB-Nano/main/scripts/install.sh | sh
-heliosdb-nano --version
-```
+| Workload (TCP PG-Wire, Identical Durability) | Nano (`v5.3.1` / `v5.2.1`) | PG 18.4 Tuned *(or Oracle 26ai)* | PG 19.0 Tuned | Nano Lead |
+|---|---:|---:|---:|---:|
+| **`pgbench -i -s 10` Durable Bulk Init (`v5.3.1`)** | **`2.95 s`** *(1M rows + PK)* | `3.69–4.50 s` | `5.82–6.51 s` | **`1.25×–1.53×` PG 18.4** *(`1.97×–2.21×` PG 19)* |
+| **`pgbench` TPC-B (`c=32`, `sync_on`, simple / prepared)** | **`2,937` / `2,525–2,923 tps`** | `461` / `682 tps` | `337` / `377 tps` | **`6.37×` / `3.70–4.29×`** *(PG 19: `8.71×` / `7.75×`)* |
+| **`pgbench` TPC-B (`c=64`, `sync_on`, prepared)** | **`3,207–3,798 tps`** | `601 tps` | `374 tps` | **`5.33×–6.32×`** *(PG 19: **`8.57×`**)* |
+| **`pgbench` TPC-B (`c=128`, `sync_on`, prepared)** | **`5,795 tps`** | `702 tps` | `388 tps` | **`8.25×`** *(PG 19: **`14.93×`**)* |
+| **`pgbench -S` Point Reads (`c=1` / `c=32` / `c=128`)** | **`27,142` / `180,031` / `333,211 qps`** | `16,383` / `—` / `191,370 qps` | `16,368` / `203k` / `190,506 qps` | **`1.66×` / `1.74×`** *(PG 19: **`1.75×`**)* |
+| **`pgbench` `sync_off` (`c=64`, `--profile fast`)** | **`28,284–29,028 tps`** | `17,390 tps` | `17,230 tps` | **`1.67×`** *(`4/4` wins)* |
+| **`1M`-Row Mixed 80/20 (`M12`) & `UPDATE` (`M10`, `c=32`)** | **`15,620 ops/s` / `3,216 tps`** | `5,500 ops/s` / `1,253 tps` | — | **`2.84×` / `2.57×`** |
+| **`1M`-Row `INSERT nextval()` (`M8`, `c=32`, `sync_on`)** | **`2,559 tps`** | `1,526 tps` | — | **`1.68×`** |
+| **`1M`-Row Cold Scan (`M3`) & Range Top-K (`M5`, `sync_on`)** | **`0.599 ms` / `11,057 q/s`** | `38.67 ms` / `517 q/s` | — | **`64.6×` / `21.4×`** *(warm `M3`: **`110.6×`**)* |
+| **Wire `ora35` (`34` / `35` SQL categories vs. Oracle 26ai & PG 18.4)** | **`1,952.57 µs`** (`376.3 µs` `fast`) | Oracle 26ai `3,847.61 µs` / PG `2,285.80 µs` | — | **`1.97×` Oracle (`24/1/9`), `1.17×` PG (`25/35`)** |
+| **Wire `pg35` (`36` SQL categories over TCP)** | **`36 / 36` wins (`291.3 µs`)** | `100%` trailed | — | **All `36` won** |
 
-Release assets: Linux `x86_64` and `aarch64` (glibc ≥ 2.39, built on Ubuntu 24.04), macOS `aarch64` (Apple Silicon), Windows `x86_64` (`.zip`, manual download). **Not provided:** macOS Intel, Linux musl/Alpine — use Docker or build from source there. Manual download:
+### In-Process Embedded (`pg35` `v5.3.1` — `35 / 35` Wins, `2.2×` to `1,095×` Faster)
 
-```bash
-VER=<release-tag>
-curl -sSfL -O "https://github.com/HeliosDatabase/HeliosDB-Nano/releases/download/$VER/heliosdb-nano-$VER-x86_64-unknown-linux-gnu.tar.gz"
-tar xzf "heliosdb-nano-$VER-x86_64-unknown-linux-gnu.tar.gz"
-./heliosdb-nano --version
-```
+Embedding `heliosdb-nano` directly inside your Rust/FFI process or AI agent eliminates TCP, wire serialization, and IPC round-trips altogether (**`35 / 35` faster** than local TCP PostgreSQL 18.4 in `v5.3.1`): **`DELETE point` `11.34 µs` (`1,095.2×`)**, **`INSERT single` `11.91 µs` (`1,077.0×`)**, **`UPDATE point` `32.14 µs` (`425.5×`)**, **`Aggregation` `3.91 µs` (`73.8×`)**, **`Point lookup` `10.25 µs` (`20.9×`)**, **`LEFT JOIN` `24.64 µs` (`10.1×`)**.
 
-### Docker
+*Sustained stress reliability (`v5.2.1`–`v5.3.1`): **`0` failed transactions (`0.000%`)** across `pgbench -s 10` TPC-B and `1M`-row gates; **`89,733` txns (`1,495.59 tps`, `0` stalls)** in the 60s sustained `Commit-Sync ON` write gate; **`3,947`** `--lib` + **`106`** CodeKB/trigger/`v5.3.1` + **`72`** Wave 1–5 tests + **`20`** RLS & **`9`** privilege suites; unmodified **`108`-routine / `9`-trigger** enterprise PL/pgSQL verification (`0` DDL errors, `103` live `[TRACE]` frames). Full reproducible reports & methodology: **[`RELEASE_5_3_1.md`](docs/benchmarks/RELEASE_5_3_1.md)** · **[`RELEASE_5_2_1.md`](docs/benchmarks/RELEASE_5_2_1.md)** · **[`ORA35_BENCHMARK.md`](docs/benchmarks/ORA35_BENCHMARK.md)** · **[`PERFORMANCE.md`](docs/PERFORMANCE.md)**.*
 
-Published to GHCR on each release (`linux/amd64`, `linux/arm64`) as `ghcr.io/heliosdatabase/heliosdb-nano` (tags `latest`, `X.Y.Z`, `X.Y`, `vX.Y.Z`). The container listens on `0.0.0.0`, so it requires `HELIOSDB_PASSWORD` (or `HELIOSDB_PASSWORD_FILE`) and serves TLS with a generated self-signed certificate; mount a volume at `/data` to persist. There is no Docker Hub image. See [`deployment/docker/`](deployment/docker/) for compose files.
+---
 
-### Build from source (Cargo)
+## Quickstart
 
-Compiling takes minutes. Install Rust first (`rustup`, <https://rustup.rs>): the default features need **Rust 1.88 or newer**, and the optional `code-embed` feature needs **Rust 1.92 or newer** for its ONNX Runtime bindings. Then:
-
-```bash
-cargo install heliosdb-nano --locked
-heliosdb-nano --version
-
-# Optional features
-cargo install heliosdb-nano --locked --features code-graph,mcp-endpoint
-
-# Embedded Rust library
-cargo add heliosdb-nano
-
-# From a checkout
-git clone https://github.com/HeliosDatabase/HeliosDB-Nano.git
-cd HeliosDB-Nano
-cargo build --release --locked
-./target/release/heliosdb-nano --version
-```
-
-Package-manager channels such as npm and Homebrew are not published; treat a channel as available only if it is listed on the releases page.
-
-## Ecosystem
-
-Nano is one of four products in the HeliosDB family. SDKs and integrations are cross-edition — the same client code works against Nano, Lite, and Full.
-
-- **[HeliosDatabase/HeliosDB-SDKs](https://github.com/HeliosDatabase/HeliosDB-SDKs)** — Official client SDKs (Python, TypeScript, Rust, Go) + integrations (VS Code, n8n, Zapier, Make, Retool, AutoGen) + cross-platform CLI. Apache 2.0.
-- **[HeliosDatabase/Any2HeliosDB](https://github.com/HeliosDatabase/Any2HeliosDB)** — Apache-2.0 `a2h` migration toolkit for moving Oracle, MySQL, PostgreSQL, and SQL Server into HeliosDB Nano/Lite/Full or stock PostgreSQL, with wizard setup, resumable loads, validation, CDC, and MCP support.
-- **[HeliosDB Lite](https://www.heliosdb.com/lite.html)** — Production self-hosted database with HeliosProxy + HeliosCore baked in. SSPL-1.0; source is not publicly released.
-- **[HeliosDB Full](https://www.heliosdb.com/full.html)** — Distributed enterprise database with 14 native wire protocols. SSPL-1.0; source is not publicly released.
-- **[HeliosDatabase/HeliosDB-Proxy](https://github.com/HeliosDatabase/HeliosDB-Proxy)** — Programmable Postgres data-plane (PgBouncer drop-in + WASM plugins + zero-downtime PG-12→17 upgrade). Apache 2.0.
-- **[HeliosDatabase/HeliosDB-Proxy-Plugins](https://github.com/HeliosDatabase/HeliosDB-Proxy-Plugins)** — Plugin interfaces and examples for extending HeliosProxy. Apache 2.0. The Kubernetes Operator, Terraform provider, and Pulumi provider are not publicly released.
-
-**[HeliosDatabase/HeliosDB-CodeKB-MCP](https://github.com/HeliosDatabase/HeliosDB-CodeKB-MCP)** provides an MCP server that turns HeliosDB codebases and docs into queryable technical knowledge for Claude Code, Codex, and other MCP clients.
-
-**Catalogue:** [heliosdb.com/sdks.html](https://www.heliosdb.com/sdks.html) · **Build with AI agents:** [heliosdb.com/build-with-agents.html](https://www.heliosdb.com/build-with-agents.html) · **LLM-discoverable index:** [heliosdb.com/llms.txt](https://www.heliosdb.com/llms.txt)
-
-**Performance:** [what's fast, and where we're still improving](docs/PERFORMANCE.md) — honest strengths + transparent limits.
-
-### Benchmarks against PostgreSQL 18.4 (release 4.42.0, reproducible)
-
-Two benchmarks, answering different questions. Both are measured against PostgreSQL 18.4
-(`fsync=on`, `synchronous_commit=on`) on the same Linux x86_64 host (32 logical CPUs), with the
-binaries identified by SHA-256 and every number taken from the run's own output.
-
-- **Server against server (`pgbench`, both engines over TCP).** PostgreSQL 18.4 is faster than
-  Nano 4.42.0 in most cells. Nano leads with one client (`SELECT 1` 1.35×, indexed point read as
-  text 1.26×) and on a 10,000-row `COPY` (1.38×). PostgreSQL leads at 8 to 64 clients
-  (`SELECT 1` 1.07–1.26×, indexed point read 1.06–1.35× as text), in the extended and prepared
-  protocols at every client count (1.16–1.93×), on `COPY` of 50,000 and 100,000 rows
-  (1.38×, 1.65×) and on `DROP TABLE` of 100,000 rows (2.47×). Nano ran with its default
-  `durable_commit = false`, so its write cells are not like for like on durability.
-- **`pg35`, 35 kinds of SQL statement.** Nano 4.42.0 is faster in all 35 categories (3.0× for
-  `ORDER BY … LIMIT` to about 1,000× for a one-row `DELETE`). Nano runs *embedded in the test
-  process and in memory*, PostgreSQL as a *server over TCP that syncs every commit*: the margins
-  measure deployment as much as engine speed. Use them to compare Nano releases, not as a
-  server-to-server result.
-- **Against 4.41.1:** 4.42.0 sets a new best time in 9 pg35 categories and is more than 15%
-  slower than 4.41.1's best in 14, most of all in one-row writes (3–3.8×), which now record
-  history so `AS OF` is correct. The release benchmark lists every category and the reason.
-
-| File | What it is |
-|---|---|
-| [`docs/benchmarks/RELEASE_4_42_0.md`](docs/benchmarks/RELEASE_4_42_0.md) | The 4.42.0 release benchmark: pg35, one-row `UPDATE` over the wire, pgbench, against 4.41.1 and PostgreSQL 18.4 |
-| [`docs/benchmarks/results/release-4.42.0/summary.json`](docs/benchmarks/results/release-4.42.0/summary.json) | Every number of that run as JSON, with commits, binary checksums and the PostgreSQL settings |
-| [`docs/benchmarks/REPRODUCING.md`](docs/benchmarks/REPRODUCING.md) | How to rerun it, and how to check you measured the same binaries and reference |
-| [`docs/benchmarks/PG35_BENCHMARK.md`](docs/benchmarks/PG35_BENCHMARK.md) | The pg35 suite: methodology and history |
-| [`tests/pg35_benchmark.rs`](tests/pg35_benchmark.rs), [`tests/pg35_support/`](tests/pg35_support/) | The pg35 harness: the 35 categories and the result checks |
-| [`benches/public/pg35_run.py`](benches/public/pg35_run.py), [`benches/public/release_bench.sh`](benches/public/release_bench.sh) | The runners that build, run and report |
-| [`benches/public/pg35_baseline.json`](benches/public/pg35_baseline.json), [`pg35_baseline.py`](benches/public/pg35_baseline.py) | The best time each category has reached, and the tool that checks a run against it |
-| [`docs/benchmarks/bench-engines.sh`](docs/benchmarks/bench-engines.sh) | The pgbench comparison |
-
-**Release 4.42.0:** [release notes](docs/release-notes/v4.42.0.md) (what changed, what breaks, how to upgrade, FAQ). Older wire measurement: [vs PostgreSQL, 2026-08-28](docs/benchmarks/heliosdb-nano-vs-postgresql-2026-08-28.md) (4.19.0; superseded by the 4.42.0 run above).
-
-## Start the Server
+### 1. Install
 
 ```bash
-# Persistent, all three protocols
-heliosdb-nano start --data-dir ./mydata --mysql
+# Prebuilt binary (Linux x86_64/arm64 glibc >= 2.28 via manylinux_2_28, macOS Apple Silicon; SHA-256 verified)
+curl -fsSL https://install.heliosdb.com/nano.sh | sh
+# Verify release asset manually: curl -fsSLO .../SHA256SUMS && sha256sum -c SHA256SUMS --ignore-missing
 
-# In-memory (great for dev/test)
-heliosdb-nano start --memory --mysql
+# Docker (GHCR, required on older Linux distros or Alpine/musl; sets SCRAM auth + TLS)
+docker run -d --name nano -p 5432:5432 -e HELIOSDB_PASSWORD=change-me \
+  -v heliosdb_data:/data ghcr.io/heliosdatabase/heliosdb-nano:latest
 
-# With auth and TLS
-heliosdb-nano start --data-dir ./mydata \
-  --auth scram-sha-256 --password s3cret \
-  --tls-cert cert.pem --tls-key key.pem
-
-# Same-host / embedded mode — Unix sockets (no TCP)
-# (PostgreSQL UDS authenticates with the same credential; MySQL is trust-only,
-#  so --mysql / --mysql-socket are refused while a PostgreSQL credential is set)
-heliosdb-nano start --memory \
-  --pg-socket-dir /tmp \
-  --mysql --mysql-socket /tmp/heliosdb-mysql.sock
-# then: psql -h /tmp  or  mysql --socket=/tmp/heliosdb-mysql.sock
+# Cargo (CLI or embedded Rust dependency)
+cargo install heliosdb-nano --locked   # or: cargo add heliosdb-nano
 ```
 
-Three servers start on one process:
+*All channels (`cargo-binstall`, manual tarballs, Windows `.zip`, feature flags, Fly.io/Railway/Render):* **[Install & Build Channels](docs/guides/install-channels.md)**.
 
-| Protocol | Port | Connect |
-|----------|-----:|---------|
-| PostgreSQL wire | 5432 | `psql`, psycopg2, pgx, JDBC, Npgsql, node-postgres |
-| PostgreSQL Unix socket | `/tmp/.s.PGSQL.5432` | `psql -h /tmp`, libpq-default apps |
-| MySQL wire | 3306 | `mysql`, PyMySQL, SQLAlchemy, JDBC, mysql2 |
-| MySQL Unix socket | `/tmp/heliosdb-mysql.sock` (configurable) | `mysql --socket=…`, PHP `mysqli`, WordPress |
-| REST / HTTP | 8080 | `curl`, fetch, any HTTP client |
-
-### Connection limits and timeouts
-
-Each listener (PostgreSQL TCP, MySQL TCP, MySQL Unix socket) enforces its own
-`--max-connections` / `[server] max_connections` ceiling (default **100**; the
-flag wins over the config file). When a listener is full the server **accepts
-the TCP connection and closes it immediately** — no PostgreSQL error packet is
-sent — and logs `Connection limit reached (N), rejecting <addr>` at WARN. A
-WARN is also logged once each time utilisation crosses
-`--max-connections-warn-percent` / `[server] max_connections_warn_percent`
-(default 80; 0 disables). `SHOW max_connections` reports the effective limit.
-
-Connection lifetimes follow PostgreSQL's names, units and defaults. Values use
-PostgreSQL duration syntax — a bare integer in the parameter's PostgreSQL base
-unit, or an integer with `us`, `ms`, `s`, `min`, `h` or `d`; `0` disables — and
-the same token works on the CLI, in `config.toml`, and in `SET` / `SHOW`:
-
-| Parameter | Default | Scope | Effect |
-|-----------|---------|-------|--------|
-| `authentication_timeout` (bare = seconds) | `60s` | server (`SET` refused, 55P02) | A socket that has not finished the handshake — startup packet, TLS, password / SCRAM — is closed and its slot released. This is what stops an internet scanner from holding a connection slot forever. |
-| `idle_session_timeout` (bare = ms) | `0` (off) | session (`SET` / `RESET`) | An authenticated session idle outside a transaction is closed with `FATAL 57P05 terminating connection due to idle-session timeout`. |
-| `idle_in_transaction_session_timeout` (bare = ms) | `0` (off) | session (`SET` / `RESET`) | A session idle inside a transaction block is closed with `FATAL 25P03`; the transaction is rolled back. Inside a block the shorter of the two idle limits applies. |
-| `tcp_keepalives_idle` / `tcp_keepalives_interval` (bare = seconds), `tcp_keepalives_count` | `0` (OS default) | server | `SO_KEEPALIVE` is always on for accepted PostgreSQL, MySQL and replication sockets, so half-open peers are reaped by the kernel; these tune the timers. (A replication connection gets keepalive only, never an idle timeout; it also detects a dead peer by its heartbeats and `[replication.physical] frame_timeout_secs`.) |
-
-The two idle timeouts ship **disabled**, exactly as in PostgreSQL — the
-availability fix for dead sockets is `authentication_timeout` (on by default)
-plus TCP keepalive. A timeout never fires on a busy connection: it bounds only
-the wait for the *next* client message, and the first byte of a message
-disarms it. Replication connections are never subject to these timeouts. CLI flags:
-`--authentication-timeout`, `--idle-session-timeout`,
-`--idle-in-transaction-session-timeout`, `--tcp-keepalives-idle`,
-`--tcp-keepalives-interval`, `--tcp-keepalives-count`,
-`--max-connections-warn-percent`.
-
-## Triple Compatibility — Same Data, Any Client
-
-Start the server once, then connect from any of the three interfaces. They all read and write the same tables.
-
-### Interactive REPL (zero setup)
+### 2. Operate (Server, REPL, Wire Clients & SQL)
 
 ```bash
-$ heliosdb-nano repl --data-dir ./mydata
-heliosdb> CREATE TABLE products (id SERIAL PRIMARY KEY, name TEXT, price DECIMAL(10,2));
-OK
-heliosdb> INSERT INTO products (name, price) VALUES ('Widget', 9.99), ('Gadget', 19.99);
-INSERT 2
-heliosdb> SELECT * FROM products WHERE price < 15;
- id |  name  | price
-----+--------+-------
-  1 | Widget |  9.99
-(1 row)
+# Start multi-protocol server (PG :5432, MySQL :3306, HTTP/BaaS :8080; loopback trust default)
+heliosdb-nano start --data-dir ./helios-data --mysql
+
+# Connect with psql, mysql, curl, or attached REPL:
+psql -h localhost -U helios
+mysql -h 127.0.0.1 -P 3306 -u postgres
+heliosdb-nano repl --data-dir ./helios-data --attach
+# Or one-off scripted SQL (json / csv / markdown / table):
+heliosdb-nano sql --data-dir ./helios-data -c "SELECT now();" --format json
 ```
-
-For scripts and CI the same command runs SQL without a prompt (`sql` is an alias of `repl`):
-
-```bash
-$ heliosdb-nano sql --data-dir ./mydata -c "SELECT id, name FROM products" --format json
-[{"id":1,"name":"Widget"},{"id":2,"name":"Gadget"}]
-$ heliosdb-nano sql --data-dir ./mydata -f schema.sql      # `-f -` reads standard input
-```
-
-`--format` is `table` (the default), `csv`, `tsv`, `json`, `jsonl`, `vertical` or `markdown`. Results go to
-stdout and errors to stderr; the exit code is 0 when every statement ran, 1 for a usage error, 2 when the
-database cannot be opened and 3 when a statement failed. `-1` runs everything in one transaction (data
-changes only: DDL is not transactional), `-t` drops headers, `--null TEXT` sets how NULL is written.
-
-### PostgreSQL Client (`psql`)
-
-```bash
-$ psql -h 127.0.0.1 -p 5432 -U postgres
-psql (server HeliosDB Nano)
-postgres=# INSERT INTO products (name, price) VALUES ('Gizmo', 29.99);
-INSERT 0 1
-postgres=# SELECT COUNT(*) FROM products;
- count
--------
-     3
-```
-
-### MySQL Client (`mysql`)
-
-```bash
-$ mysql -h 127.0.0.1 -P 3306 -u root
-Server version: HeliosDB-Nano
-mysql> SELECT * FROM products WHERE name LIKE 'G%';
-+----+--------+-------+
-| id | name   | price |
-+----+--------+-------+
-|  2 | Gadget | 19.99 |
-|  3 | Gizmo  | 29.99 |
-+----+--------+-------+
-mysql> INSERT INTO products (name, price) VALUES ('Gear', 39.99);
-Query OK, 1 row affected
-```
-
-### REST API (`curl`)
-
-```bash
-# Query
-$ curl "http://localhost:8080/rest/v1/products?price=lt.50&select=id,name,price"
-[{"id":1,"name":"Widget","price":"9.99"},{"id":2,"name":"Gadget","price":"19.99"}, ...]
-
-# Insert
-$ curl -X POST http://localhost:8080/rest/v1/products \
-    -H 'Content-Type: application/json' \
-    -d '{"name":"Gear 2","price":49.99}'
-
-# Interactive API explorer (Swagger UI)
-$ open http://localhost:8080/docs
-```
-
-## Vector Search
-
-Native HNSW indexes — no extensions, no separate vector database. The default
-path is in-process HNSW; `--features vector-persist` enables RocksDB-backed
-persistent HNSW/PQ with `persistent = true`, `quantization = 'product'`, and
-`rerank_precision = 'f32' | 'f16' | 'i8'`.
 
 ```sql
--- From any client (psql / mysql / REPL):
-CREATE TABLE docs (
-    id SERIAL PRIMARY KEY,
-    title TEXT,
-    embedding VECTOR(1536)
-);
+CREATE TABLE docs (id UUID DEFAULT uuidv7() PRIMARY KEY, body TEXT, emb VECTOR(3));
+CREATE INDEX ON docs USING hnsw (emb vector_cosine_ops);
+INSERT INTO docs (body, emb) VALUES ('adaptive group commit', '[0.1,0.2,0.9]');
 
-CREATE INDEX ON docs USING hnsw (embedding vector_cosine_ops);
-CREATE INDEX docs_embedding_persistent ON docs USING hnsw (embedding)
-WITH (persistent = true, quantization = 'product', rerank_precision = 'i8');
-
-INSERT INTO docs (title, embedding)
-VALUES ('Intro', '[0.1, 0.2, 0.3, ...]');
-
--- k-NN search
-SELECT title, embedding <-> '[0.15, 0.25, ...]' AS distance
-FROM docs
-ORDER BY distance
-LIMIT 10;
+-- Hybrid vector + BM25 query, then fork an isolated agent sandbox:
+SELECT id, body, emb <-> '[0.1,0.2,0.9]' AS dist FROM docs ORDER BY dist LIMIT 5;
+CREATE BRANCH exp_1 FROM main AS OF NOW; USE BRANCH exp_1;
 ```
 
-Distance operators: `<->` (L2), `<=>` (cosine), `<#>` (inner product).
-Vector store IDs are namespace-scoped, and metadata/namespace filters are
-applied before top-k selection in the REST/embedded vector-store API.
+### 3. Choose a Deployment Profile
 
-Via REST:
+Persistent servers start in the `safe` durable posture out of the box (`durable_commit = on`, `result_cache = off`). Pick a workload profile via `--profile`, `HELIOSDB_PROFILE`, or `profile = "..."` in `heliosdb.toml`:
 
 ```bash
-curl -X POST http://localhost:8080/api/vectors/search \
-    -H 'Content-Type: application/json' \
-    -d '{"collection":"docs","query":[0.15,0.25],"k":5,"metric":"cosine"}'
+heliosdb-nano start --data-dir ./helios-data --profile oltp
+heliosdb-nano config profiles                     # list effective settings; --toml <name> emits starter TOML
 ```
 
-## Full-Text Search
+| Profile *(aliases)* | Workload Class | Key Settings *(Persistent Server)* |
+|---|---|---|
+| `safe` *(default)* | Strict durable OLTP / compliance | `sync` WAL, `durable_commit=on`, `result_cache=off`, `512 MiB` cache |
+| `oltp` | High-concurrency OLTP (`pgbench`, SaaS, APIs) | `group_commit`, `durable_commit=on`, `1 GiB` cache, `256` conns, `result_cache=off` |
+| `balanced` | General multi-writer apps with `AS OF` | `group_commit`, `time_travel=on`, keeps durable defaults |
+| `read_heavy` (`read-heavy`, `web`) | Web, CMS, catalogs & dashboards | `group_commit`, `durable_commit=on`, `2 GiB` cache, `64 MiB` `result_cache`, `256` conns |
+| `analytics` (`olap`, `htap`) | Reporting, wide joins & HTAP aggregates | `group_commit`, `durable_commit=on`, `2 GiB` cache, `4 GiB` join mem, `8` bg jobs |
+| `vector` (`rag`) | High-recall HNSW/PQ vector & RAG | `group_commit`, `durable_commit=on`, `2 GiB` cache, `hnsw_m=32`, `ef=400`, PQ on |
+| `agent` | AI coding agents & MCP sandboxes | `group_commit`, `time_travel=on` (`AS OF` branch anchors + tool loops) |
+| `edge` (`low_memory`, `low-memory`) | Low-RAM containers, IoT & sidecars | `group_commit`, `durable_commit=on`, `64 MiB` cache, `16 MiB` memtable, `24h` retention |
+| `fast` | CI / staging / crash-safe speed | `group_commit`, `time_travel=off`, `durable_commit=off` |
+| `fast_ingest` (`fast-ingest`) | Rebuildable bulk imports & code-KB | `async` WAL, `lz4`, `durable_commit=off`, `2 GiB` cache, `256 MiB` memtable |
 
-PostgreSQL-compatible FTS surface — no extensions, backed by built-in BM25:
+*Precedence: CLI flags (`--durable`, `--max-connections`, `--join-memory-limit-mb`, …) > explicit TOML keys > `--profile` / `HELIOSDB_PROFILE` > server defaults.* Full matrix & `pgbench` recipes: **[Deployment Profiles Guide](docs/guides/deployment-profiles.md)**.
 
-```sql
--- Native tsvector / tsquery / @@ / ts_rank_cd:
-SELECT title, ts_rank_cd(to_tsvector(body), to_tsquery('heliosdb')) AS rank
-FROM articles
-WHERE to_tsvector(body) @@ to_tsquery('heliosdb')
-ORDER BY rank DESC
-LIMIT 10;
+### 4. Deploy the Agent Skills Bundle & MCP
 
--- Persistent tsvector column + GIN-style DDL:
-CREATE TABLE articles (id SERIAL PRIMARY KEY, body TEXT, body_tsv TSVECTOR);
-CREATE INDEX articles_body_fts ON articles USING gin (body_tsv);
-
--- Hybrid search (FTS + vector) in one query:
-SELECT id, text,
-       0.7 * (1.0 - (embedding <=> $1::vector))
-     + 0.3 * ts_rank_cd(to_tsvector(text), plainto_tsquery($2)) AS score
-FROM chunks
-ORDER BY score DESC LIMIT 10;
-```
-
-Scope and honest limitations: see [docs/compatibility/fts.md](docs/compatibility/fts.md).
-
-## Pagination — Flat at Depth with Keyset
-
-**Keyset pagination on an indexed column is flat**: ~35 µs whether you are on
-page 1 or page 900. `LIMIT … OFFSET` is **not** — it is linear in the offset,
-because the skipped rows are still stepped over. Use keyset for deep lists.
-
-Measured on this repo (N = 10 000, page = 10, embedded path, p50; full curve and
-reproduction in [`perf/pagination_depth_curve.json`](perf/pagination_depth_curve.json),
-harness in `tests/pagination_depth_curve.rs`):
-
-| shape | depth 0 | depth 9 000 | growth |
-|---|---|---|---|
-| keyset, `WHERE id > $1` (indexed) | 39 µs | **35 µs** | **0.9× — flat** |
-| `OFFSET`, no `ORDER BY` | 11 µs | 1 255 µs | 115× |
-| `OFFSET` + `ORDER BY id` | 36 µs | 4 812 µs | 133× |
-| `OFFSET` + `ORDER BY created_at DESC, id DESC` | 5 361 µs | 8 880 µs | 1.7× (flat, but ~5 ms — dominated by sorting every row) |
-| keyset, row-constructor `(created_at, id)` | 5 282 µs | 5 867 µs | 1.1× (flat, but ~5 ms — see below) |
-
-Two caveats worth reading before you design around this:
-
-- **`OFFSET` is O(offset).** Skipping without `ORDER BY` is cheap *per row* (it
-  avoids decode and decrypt), but it is still a step per skipped row. Earlier
-  versions of this README described it as constant-time; that was wrong, and the
-  ~30 µs figure it quoted matches the *keyset* path, not `OFFSET`.
-- **Row-constructor keyset does not yet use an index seek.** `(a, b) < ($1, $2)`
-  is evaluated as a post-scan filter, so it is flat in depth but pays a full scan
-  (~5 ms at 10 000 rows versus ~35 µs for the single-column form). Planner-driven
-  keyset pushdown onto `scan_table_pk_range` is the fix and is not implemented.
-  Prefer a single indexed sort key until it is.
-
-```sql
--- Keyset on an indexed column — flat at any depth, the recommended shape
-SELECT id, created_at, subject
-  FROM leads
- WHERE id < $1
- ORDER BY id DESC
- LIMIT 20;
-
--- LIMIT / OFFSET — correct, but cost grows with the offset
-SELECT id, created_at, subject
-  FROM leads
- ORDER BY created_at DESC, id DESC
- LIMIT 20 OFFSET 100000;
-
--- Keyset (row-constructor tuple) — preferred for high-volume lists
-SELECT id, created_at, subject
-  FROM leads
- WHERE (created_at, id) < ($1, $2)
- ORDER BY created_at DESC, id DESC
- LIMIT 20;
-
--- JOIN + pagination composes cleanly
-SELECT l.id, l.subject, c.name AS company
-  FROM leads l
-  LEFT OUTER JOIN companies c ON l.company_id = c.id
- WHERE (l.created_at, l.id) < ($1, $2)
- ORDER BY l.created_at DESC, l.id DESC
- LIMIT 20;
-```
-
-Pitfalls: the sort key must be unique (always tail with `id` or another unique
-column); avoid floating-point sort keys; do not mix `ASC`/`DESC` directions
-inside the tuple. A `NULL` in a row-constructor comparison makes the whole
-comparison unknown (PostgreSQL semantics), so rows with a `NULL` sort key are
-excluded from every page — use `NOT NULL` sort keys.
-
-Numbers above are reproduced by
-`cargo test --release --test pagination_depth_curve -- --ignored --nocapture`,
-which rewrites `perf/pagination_depth_curve.json`.
-
-## Git-Like Branching — Fork-Test-Discard Sandboxes
-
-Isolated copy-on-write branches: fork the database in an instant, test a
-destructive change (a migration, an experiment, an AI agent's writes) against
-real data, then discard the branch. `main` is never touched. This is the
-recommended pattern for giving every agent run its own sandbox.
-
-`AS OF` is optional: with none, or `AS OF NOW`, the branch forks from its parent's
-current state; `AS OF TIMESTAMP '…'` forks `main` as it was then.
-
-```sql
-CREATE DATABASE BRANCH agent_run_42 FROM main AS OF NOW;
-USE BRANCH agent_run_42;
-
--- Changes here are invisible to main
-INSERT INTO products (name, price) VALUES ('Test', 0.01);
-UPDATE products SET price = price * 1.1;   -- rehearse the scary change
-SELECT COUNT(*), SUM(price) FROM products; -- validate it
-
-USE BRANCH main;
-DROP BRANCH agent_run_42;                  -- discard; main never changed
-```
-
-Branches can also fork from a past point in time:
-`CREATE DATABASE BRANCH rewind FROM main AS OF TIMESTAMP '2026-08-24 09:00:00'`
-(requires time-travel, which the `agent` profile keeps enabled).
-
-**A branch is a fork.** It sees its parent as it was at its fork point: the `AS OF` anchor, or the
-creation when there is none. What the parent does after that does not show on it: rows, `ADD COLUMN`,
-`DROP TABLE`, a table it creates. The parent's write copies what a live child sees into the child's own
-overlay, in the same write, so reads stay as cheap as they were and no history is pinned. A table of a
-million rows dropped under a live child is a million copies, written in chunks.
-
-What that write costs, per row written and per live child of the level written: one or two point reads
-to see whether the child holds the row, and the first time, one more read and two keys for the copy. The
-reads are paid on every write of the row, also when the child holds it already, so the cost follows the
-number of live children and stays after the first touch: 100 branches of main made an `UPDATE` by primary
-key about 16 times slower, on first touch and afterwards alike (about 1.4 times with one, 2.6 with ten;
-debug build, as ratios). Drop the branches you are done with. With no branch at all, the hook is one atomic
-load per write, and dropping every branch goes back to that.
-
-One cost is not the hook's: with time travel on, `DELETE` of a row now writes its delete event in the
-version index, branch or no branch, so that `AS OF` can return the row (below). An autocommit `DELETE` by
-primary key also writes a snapshot record. Measured about 15% fewer such `DELETE`s per second, and about 30%
-longer for a 10,000-row `DELETE` (debug build).
-
-- **Per session.** `USE BRANCH x` moves that session only; so do `SET heliosdb.branch = 'x'` and the
-  PostgreSQL startup forms `dbname=<db>@<branch>` and `options=-c heliosdb.branch=<branch>`. A physical
-  standby takes all of them: binding a session writes nothing. HeliosProxy's `hba` and tenant rules do not
-  match `db@branch` yet, so do not rely on it through the proxy.
-- **Writes and constraints.** PRIMARY KEY, UNIQUE and FOREIGN KEY hold over the rows the branch sees.
-  `TRUNCATE` on a branch empties the table on that branch only. Sequences are shared: `nextval` on a
-  branch moves main's.
-- **Schema.** `CREATE TABLE`, `DROP TABLE` and `ALTER TABLE … ADD COLUMN` apply to the branch only. Every
-  other schema statement is refused (`0A000`). They run on the branch alone, and a live child keeps what
-  it saw: it first takes its own copy of the table, in chunks (`55006` while it has staged writes of it).
-  A schema statement on main, and a `CREATE` or `REFRESH MATERIALIZED VIEW`, is wholly before a fork of main
-  or wholly after it: `CREATE BRANCH` waits for the running ones, and new ones wait for it to register.
-- **Views, materialized views, functions and procedures are not forked: all branches share them**, as they
-  share sequences. So what main does to one shows on every branch, at once, whatever its fork point:
-
-  ```sql
-  CREATE FUNCTION dbl(x INT) RETURNS INT AS $$ SELECT $1 * 2 $$ LANGUAGE sql;
-  CREATE BRANCH dev;
-  CREATE OR REPLACE FUNCTION dbl(x INT) RETURNS INT AS $$ SELECT $1 * 3 $$ LANGUAGE sql;
-  USE BRANCH dev;
-  SELECT dbl(21);    -- 63, not 42
-  ```
-
-  After `DROP VIEW v` on main, `SELECT * FROM v` on a branch fails (`42P01`) though the tables it read are
-  all there; `CREATE OR REPLACE VIEW` changes what it returns there; a view main creates appears there. A
-  view's body reads the session's branch. Rows are forked, though: a `REFRESH MATERIALIZED VIEW` on main does
-  not change the rows a branch reads from it. A branch session cannot change any of these, so it cannot
-  change them for main: `CREATE`, `REPLACE`, `DROP` and `REFRESH` of them on a branch are refused (`0A000`).
-- **`AS OF` a past time** is materialized once, at creation, from main's version history: the rows that
-  differ, as they were then. It needs `time_travel_enabled` and an anchor inside the retention window
-  (`storage.version_retention`), and main as the parent: a branch keeps no history. The definitions are
-  the current ones, so a column
-  added since the anchor shows, NULL or padded. A table dropped since is gone, and one created since is
-  there, empty. An anchor before a `DROP COLUMN`, `RENAME COLUMN`, `ALTER COLUMN … SET STORAGE` or `RENAME
-  TO` of a table on main, or a `REFRESH` of a materialized view, is refused (`0A000`, naming it): the rows as
-  they were then cannot be read now. That refuses the branch as a whole, for any table of the store, not just
-  that one: a branch holds every table at its anchor or none. It goes on for later anchors too: one is refused
-  if some row's last version at it is from before that statement and the row has changed since, and one more
-  versioned write of such a row, before the anchor, is what ends that. A row not changed since is what it is
-  now. `AS OF NOW` always works. Such a statement run before 4.42.0 left no record, so nothing refuses an
-  anchor before it, and its rows read by position, wrongly.
-  `SELECT … AS OF` on a session bound to a branch is refused because only main has history. Every
-  `UPDATE` and `DELETE` is versioned since 4.42.0, the autocommit primary-key fast path included, so `AS OF`,
-  query or branch, and a later transaction's scan read it as of the time it committed.
-- **A fork lands between DML statements.** A transaction is one write, and so is a statement on the simple
-  protocol. Since 4.42.0 the extended protocol's autocommit `UPDATE`, `DELETE`, `INSERT … SELECT`,
-  `INSERT … ON CONFLICT` and `TRUNCATE` of many rows on main are one write group too, so a fork, main's
-  readers and a standby see each before or after, never half done.
-- **Dropping reclaims.** `DROP BRANCH` deletes the branch's keys, in batches, and a finished merge deletes
-  its source's, once no live branch reads through it. A crash on the way is finished by the next open.
-  The name is free at once. A branch with a child cannot be dropped (`2BP01`, naming the child): a merged
-  child counts until it is dropped itself, which loses nothing, its rows being in its target.
-- **REST and MCP** are scoped: `/v1/branches/:name/…` and an MCP call that names a branch run on it alone.
-  `heliosdb_branch_drop` exists.
-
-> **⚠️ `MERGE BRANCH` moves rows, but does not detect conflicts.**
-> Merging is **last-writer-wins**: if `main` and the branch both changed the same
-> row, one value silently wins and you get no warning. Merge strategies are not
-> implemented — `WITH (conflict_resolution = …)` errors with *not implemented*.
-> `WITH (delete_branch_after = true)` is honoured and works; on a branch with a child it is refused
-> (`2BP01`) before anything is merged.
->
-> A merge carries what the branch itself changed, and never what it only copied: a row
-> the target changed after the fork stays the target's, unless the branch changed that
-> same row. It carries the branch's schema changes too. When you need more than that, and
-> an agent always does, use fork-test-discard as designed: drop the branch and re-run the
-> validated SQL against `main`.
->
-> A merge is **refused before anything changes** when it could not apply cleanly: the
-> target changed the definition of a table the branch changed, even only its rows, or
-> dropped and recreated one since the fork, even identically (`55000`); the branch was
-> created by an earlier release, so it has no recorded fork point, and it changed rows
-> (`55000`: recreate the branch, or copy its rows);
-> a merged row's PRIMARY KEY / UNIQUE key is held by another target row (`23505`); or an open
-> transaction with staged writes on one of the merge's tables, on `main` too, stands in the
-> way (`55006`). The branch stays active and mergeable.
->
-> On `main`, each table's changes land as one ordinary transaction, with versions and logical WAL:
-> a reader or a crash sees a table's merge wholly or not at all, `AS OF` and replication see it like any
-> commit, and a table whose changed rows would not fit in one atomic write is refused up front (`54000`).
-> The merge holds a table's changed rows in memory. Tables land one after another.
->
-> If a merge stops part way (a failed write, a crash), run the same statement again; the next
-> writable open also tries (`55006` for what it holds until then). A table that already landed is left
-> alone. If it cannot finish, `MERGE BRANCH x ABORT` abandons it: the branch is active again, and the
-> statement lists the tables that may be partially changed. Nothing undoes what the merge already did to
-> them.
->
-> A merge does not duplicate a key, and writers do not race it. It holds each table it changes
-> exclusively, as `ALTER TABLE` does: a statement writing such a table waits for it and then runs against
-> what landed (an `INSERT` of a merged key gets its ordinary `23505`), and the merge waits for the writers
-> already there, including an open transaction. Readers never wait. `[session] lock_timeout_ms` (default
-> 30000) or a session's `SET lock_timeout` bounds every wait: after it, `55P03` naming what holds the table,
-> with nothing changed. A
-> `REPEATABLE READ` transaction keeps its snapshot, and if the merge changed a row it writes, its `COMMIT`
-> gets a serialization failure (`40001`).
->
-> **An earlier version of this warning said `MERGE BRANCH` "merges nothing and
-> reports success". That was wrong** and is retracted — see `CHANGELOG.md`
-> [4.16.0]. The evidence came from tests driving `BranchTransaction`, an API with
-> no production callers whose on-disk key encoding the real merge never reads.
-> Measured, the SQL path merges correctly and always did; it is pinned by
-> `tests/branch_merge_surface_tests.rs`.
-
-## Time-Travel Queries
-
-```sql
--- As of a timestamp
-SELECT * FROM products AS OF TIMESTAMP '2026-04-01 12:00:00';
-
--- As of a transaction
-SELECT * FROM products AS OF TRANSACTION 12345;
-```
-
-## Built-in Backend-as-a-Service
-
-Self-hosted Supabase/Firebase alternative — Auth, REST, Realtime, RLS in the same binary:
-
-> **Set `[api] jwt_secret` before you rely on sessions.** When it is unset the server
-> generates a fresh 256-bit key at every start and logs a warning: tokens issued by the
-> previous process stop verifying after a restart. There is deliberately no built-in default
-> key — a shipped signing secret would let anyone mint a valid session.
->
-> ```toml
-> [api]
-> jwt_secret = "…64 hex chars from a password manager…"
-> ```
->
-> These endpoints are served on the HTTP listener (`--http-port`, default 8080). They were
-> **not mounted at all before v4.27.0** — the router existed only as a library API, so every
-> path below returned 404 on the released binary.
+HeliosDB-Nano bundles **19 [Agent Skills (`SKILL.md`)](https://agentskills.io)** inside the repo (`.claude/skills/`) and inside the crates.io package (`cargo install` cache):
 
 ```bash
-# Sign up
-curl -X POST http://localhost:8080/auth/v1/signup \
-    -H 'Content-Type: application/json' \
-    -d '{"email":"alice@example.com","password":"s3cret"}'
+# From a git clone (installs to ~/.claude/skills/; add --symlink for live updates):
+bash scripts/install-agent-skills.sh
 
-# Google OAuth redirect
-open http://localhost:8080/auth/v1/authorize?provider=google
-
-# Realtime subscriptions (WebSocket)
-wscat -c ws://localhost:8080/realtime/v1/websocket
-```
-
-RLS is automatic on REST endpoints via JWT claims. See [vs-supabase](https://heliosdb.com/vs-supabase.html).
-
-### HTTP API authentication and exposure
-
-The HTTP listener is the whole BaaS surface **and** `POST /v1/branches/main/query`,
-which executes SQL. It shares the PostgreSQL wire `AuthManager`, so it can never
-disagree with the wire about which users/credentials are valid.
-
-* **Default bind is loopback.** `--http-listen` defaults to `127.0.0.1` and does
-  **not** inherit `--listen`; binding the database on `0.0.0.0` never silently
-  publishes the HTTP surface. Pass `--http-listen 0.0.0.0` to opt out.
-* **A configured wire credential protects every HTTP route.** With `--auth
-  password|md5|scram-sha-256` (or `--auth trust --password …`, which protects HTTP
-  but leaves the wire open), every route except `/health` and CORS preflight
-  requires `Authorization: Basic <base64(user:password)>`. The username is
-  significant and unknown users fail closed. `/health` is always the fixed
-  status-only `{"status":"ok"}` and never leaks a version or branch.
-  BaaS requests that also carry an application JWT use
-  `X-HeliosDB-Authorization: Basic <base64(user:password)>` for this outer
-  check while retaining `Authorization: Bearer <app-jwt>` for the BaaS handler.
-  When the dedicated header is present it is authoritative; malformed or wrong
-  values never fall back to `Authorization`. MCP bearer tokens remain scoped to
-  `/mcp`.
-* **Non-loopback plaintext is refused at startup.** Authenticated HTTP over a
-  non-loopback plaintext bind is *always* refused because Basic credentials would
-  cross the network in the clear; `--allow-insecure-http` only ever applies to a
-  trust-mode bind. Front the listener with a TLS terminator if you must expose it.
-  Note the HTTP listener itself does **not** terminate TLS — a wire `--tls-cert`
-  does not make it HTTPS. (This is tracked as the deferred TLS-require gap #53;
-  the `--tls-require` enforcement in the Full product has no Nano HTTP equivalent.)
-* **The credential limiter counts only failed attempts.** Per peer, `--auth` failures
-  are bounded by `[api] http_auth_max_failures` (default 10) inside
-  `http_auth_failure_window_secs` (default 60); once spent the peer gets HTTP 429
-  with `Retry-After` set to the configured window. A bounded number of simultaneous
-  verifications (`http_auth_max_in_flight`, default 64) caps the CPU an
-  unauthenticated peer can occupy, and distinct peers are capped by
-  `http_auth_max_tracked_peers` (default 4096). All four keys reject `0` at startup.
-
-### MySQL and Unix-socket authentication
-
-Authentication is implemented on the PostgreSQL wire (and the HTTP API above), not
-on MySQL. Therefore:
-
-* `--mysql` (TCP) and `--mysql-socket <path>` (Unix domain socket) are **trust-only**.
-  Starting either while the PostgreSQL wire has a configured credential (or a
-  password) **fails closed at startup** rather than quietly offering an
-  unauthenticated SQL path; use `--auth trust` for an explicit local/dev deployment.
-* The PostgreSQL Unix socket (`--pg-socket-dir`) is **not** an auth bypass: it uses
-  the same `Arc<AuthManager>` as the TCP listener, so missing / wrong / unknown-user
-  credentials fail there exactly as they do on `127.0.0.1:5432`. With `--auth trust`
-  it remains credential-free, as before.
-
-## ORM & Driver Compatibility
-
-| Language | PostgreSQL driver | MySQL driver | Tested ORMs |
-|----------|------------------|--------------|-------------|
-| Python | `psycopg2`, `asyncpg` | `PyMySQL`, `mysql-connector-python` | SQLAlchemy, Django ORM |
-| Node.js | `pg`, `node-postgres` | `mysql2` | Prisma, Drizzle, TypeORM, Sequelize |
-| Java | JDBC (postgresql) | JDBC (mysql-connector-j) | Hibernate, JPA |
-| Go | `lib/pq`, `pgx` | `go-sql-driver/mysql` | GORM, ent |
-| Rust | `tokio-postgres`, `sqlx` | `mysql_async`, `sqlx` | SeaORM, Diesel |
-| PHP | PDO pgsql | `mysqli`, PDO mysql | Laravel Eloquent, WordPress |
-
-**WordPress runs natively** with standard `wpdb` — no drop-in required.
-
-## Data Types
-
-All PostgreSQL types plus MySQL type aliases (automatically translated):
-
-| Canonical | Aliases |
-|-----------|---------|
-| `BOOLEAN` | `BOOL`, `TINYINT(1)` |
-| `SMALLINT` / `INTEGER` / `BIGINT` | `INT2`/`INT4`/`INT8`, `TINYINT`, `MEDIUMINT` |
-| `REAL` / `DOUBLE PRECISION` | `FLOAT4`/`FLOAT8`, `FLOAT(N)` |
-| `NUMERIC(p,s)` | `DECIMAL(p,s)` |
-| `TEXT` | `VARCHAR(n)`, `LONGTEXT`, `MEDIUMTEXT`, `TINYTEXT` |
-| `CHAR(n)` / `CHARACTER(n)` | fixed length, blank-padded (`bpchar`, OID 1042) |
-| `BYTEA` | `BLOB`, `LONGBLOB`, `MEDIUMBLOB` |
-| `TIMESTAMP` | `DATETIME` |
-| `SERIAL` / `BIGSERIAL` | `INT AUTO_INCREMENT`, `BIGINT AUTO_INCREMENT` |
-| `UUID`, `JSON`, `JSONB`, `VECTOR(n)`, `ARRAY` | — |
-| `TSVECTOR`, `TSQUERY` | stored as JSON arrays of normalised tokens |
-
-Text comparison and ordering use C (byte-order) collation — all upper-case ASCII sorts before
-all lower-case, non-ASCII after ASCII — and `COLLATE` is not implemented (the MySQL DDL
-translator, `src/protocol/mysql/translator.rs`, strips a `COLLATE` clause; `pg_database.datcollate`
-reports `C.UTF-8`). See the SQL dialect notes in `docs/llms.txt`.
-
-## Features at a Glance
-
-- **Full SQL**: JOINs, CTEs, window functions, subqueries, set operations, aggregates, CASE
-- **User-defined functions**: **scalar calls work** — `CREATE FUNCTION dbl(x INT) RETURNS INT AS $$ SELECT $1 * 2 $$ LANGUAGE sql` then `SELECT dbl(21)`, `SELECT id, dbl(id) FROM t`, `SELECT id FROM t WHERE dbl(id) = 2`, `SELECT public.dbl(21)` and bound-parameter `SELECT dbl($1)` all return `42`/rows, on the embedded API and both wires, and the definition survives a restart. `LANGUAGE plpgsql` bodies work for `DECLARE` + SQL statements + `SELECT … INTO` + `RETURN`. One rule, identical to stored procedures: parameters and variables must carry the **`$` sigil** (`$1` / `$name`) — a bare name is a column reference. Scalar body reads and writes join the calling transaction on wire sessions and embedded RAII transaction handles, so they see its staged rows and follow its rollback/savepoints. Recursion is bounded by `[session] udf_max_call_depth` (default 32). ⚠️ Still absent: set-returning functions (`SELECT * FROM f()` errors as a missing table, and `RETURNS TABLE(...)`'s column list is discarded), overloading (the registry keys on the name alone, so two same-name functions collide), `CALL f()` for a *function*, non-`public.` schema qualification, PL/pgSQL control flow inside a **function** body (`IF` / `CASE` / loops / `:=` are REFUSED with an explicit error rather than silently taking the wrong branch — the procedural expression parser stores expression text instead of parsing it), catalog visibility (`pg_proc`, `information_schema.routines` / `.parameters` are still empty), and the REST `/rest/v1/rpc/<fn>` endpoint (still HTTP 501). A function call inside an **embedded/REPL** explicit `BEGIN` is refused with an error (the body re-enters the executor and would deadlock on the global transaction lock)
-- **Stored procedures**: `CREATE PROCEDURE p(a INT, b TEXT) LANGUAGE sql AS $$INSERT INTO t VALUES ($a, $b)$$` + `CALL p(1, 'x')` works, arguments included — in **both** `LANGUAGE sql` and `LANGUAGE plpgsql` bodies (plpgsql binding is new; it substituted nothing through 4.10.2), and now on **every client path**. One rule: the body must reference parameters and `DECLARE`d variables with a **`$` sigil**, by name (`$a`) or positionally (`$1`). A bare parameter name is always a column reference and fails with `Column 'a' not found in schema` — PostgreSQL resolves bare PL/pgSQL variable names, Nano deliberately does not, so a variable can never silently shadow a column. Substitution is literal-aware: a `$1` inside `'a string'`, a `-- comment` or a `$tag$…$tag$` block is data, not a placeholder. **Through 4.11.0, `CALL` ran the body only on the simple-query / MySQL / REPL / embedded `execute()` path**: over the PostgreSQL *extended* protocol (psycopg with server-side bind, JDBC, sqlx, Drizzle, node-postgres) and through the REST/BaaS layer it was a silent no-op that reported one affected row, and `CALL nonexistent_proc()` reported success. Both paths now share one implementation; `CALL` reports 0 rows affected and errors if the procedure does not exist. One limitation remains: on the **embedded API and the REPL**, a `CALL` inside an explicit `BEGIN` is refused with an error (the body would re-enter the executor and deadlock on the global transaction lock) — issue it outside the transaction. A `BEGIN` over the PG or MySQL wire is a per-session transaction and is unaffected
-- **Failed transactions**: an error inside an explicit `BEGIN` **aborts the whole transaction** — PostgreSQL's aborted-transaction-block semantics, enforced by the engine rather than only by the PG wire handler, so the **embedded API, the REPL, the session API and the PostgreSQL wire** all behave the same way. Every following statement that reaches the transaction is refused with SQLSTATE `25P02` (`current transaction is aborted, commands ignored until end of transaction block`) until the block ends. **Statements that never reach the transaction are not refused**, and that set is not exhaustive: the pre-parse utility family (`SET` / `RESET`, `SET CONSTRAINTS`, `search_path`, `PRAGMA`, and the `VACUUM` / `REINDEX` / `CREATE DOMAIN` no-ops) is answered before the statement ever reaches the transaction — PostgreSQL refuses them — as are `SHOW` and `DISCARD` on the PostgreSQL wire, and the column-aware text read `query_with_columns` / `query_with_schema` (the REST layer's reader), which does not attach the embedded transaction at all and so returns committed-only rows with `Ok` inside an aborted block. Separately, the **MySQL listener keeps MySQL's own statement-level semantics** — a failed statement does NOT abort the block, so `BEGIN; bad; good; COMMIT;` commits `good`, exactly as InnoDB does (with one gap: rows the failed statement had already staged before failing are not discarded). On the **embedded API** `COMMIT` / `db.commit()` / `Transaction::commit()` rolls the transaction back and returns an error — nothing is committed, and a caller with no command tag to read cannot mistake a discarded transaction for a successful one; the **PostgreSQL wire** keeps answering such a `COMMIT` with the `ROLLBACK` command tag and no error, exactly as PostgreSQL does. `ROLLBACK` always succeeds, and `ROLLBACK TO SAVEPOINT s` is the one statement allowed through: it recovers the block and keeps the work that preceded the savepoint (this now works over the PG wire too, tagged `ROLLBACK`). Savepoints are **per transaction** (v4.41.0): they are destroyed at `COMMIT` and at `ROLLBACK`, exactly as PostgreSQL destroys them, and one connection can never see, `RELEASE` or `ROLLBACK TO` another connection's savepoint — two sessions may hold savepoints with the same name at the same time. A name that is not established in the **current** transaction is `3B001 invalid_savepoint_specification`. The whole family (`SAVEPOINT` / `RELEASE` / `ROLLBACK TO SAVEPOINT`) also works over the **extended query protocol**, so drivers that prepare server-side (Prisma nested transactions, JDBC `setSavepoint`) reach it. Before v4.41.0 the stack was process-wide and survived the transaction, so a stale savepoint could inject a dead transaction's write set into a live one
-- **SQL session identity**: `current_user`, `session_user`, `current_role` and `current_setting('session_authorization')` report the login the connection actually authenticated with — the PostgreSQL-wire startup `user` (published only *after* authentication; a startup packet with no `user` is now refused with `08P01`), the MySQL handshake user (that listener is trust-only, so the name is asserted by the client, never proved), the name passed to `create_session()` on the embedded API, or `heliosdb` for a session-less embedded call. Through 4.33 every one of them was a hard-coded literal — and two different literals, so `current_user` and `session_authorization` contradicted each other — which made `DEFAULT current_user` audit columns and `WHERE owner = current_user` predicates silently wrong. `SHOW session_authorization` answers the same name on the PG wire. ⚠️ This is identity **reporting**, not access control: `SET ROLE` / `SET SESSION AUTHORIZATION` stay refused, no privilege or row-access decision is made from these functions, and ownership surfaces (`pg_tables.tableowner`, `pg_roles`, ACL grantors) still report the service role, so `WHERE tableowner = current_user` no longer matches
-- **Materialized views**: `CREATE` / `REFRESH MATERIALIZED VIEW`, staleness tracking (`\dmv`, `pg_mv_staleness()`)
-- **MVCC transactions**: **snapshot isolation**, with first-committer-wins write-write conflict detection (SQLSTATE `40001`). `READ COMMITTED` re-snapshots per statement; `REPEATABLE READ` takes one snapshot per transaction. ⚠️ **`SERIALIZABLE` is accepted as a name but served as snapshot isolation** — conflict validation sees only the transaction's *write* set, no read set is tracked anywhere in the engine (no SSI), so `SERIALIZABLE` is byte-identical to `REPEATABLE READ` and **does not prevent write skew**: two transactions can each read the rows the other is about to change and both commit. Requesting it raises a wire `WARNING` naming the anomaly; set `[storage] serializable_policy = "error"` to refuse the level outright rather than downgrade it. Real SSI is not implemented. ⚠️ **DDL is not transactional** — `BEGIN; DROP TABLE orders; ROLLBACK;` destroys the table permanently, and a `CREATE TABLE` inside a rolled-back transaction survives; only the DML in the block is undone. Run schema changes outside an explicit transaction, and take a dump or a branch before a destructive migration. `ALTER TABLE … ADD COLUMN` with a stable default (a literal, or an expression of stable functions) rewrites no row and takes one atomic catalog write at any table size; a volatile default rewrites every row in one atomic write, up to `[storage] max_atomic_rewrite_bytes` (default 256 MiB, `54000` above it)
-- **COPY (PostgreSQL wire)**: `COPY … FROM STDIN` / `TO STDOUT` in text and CSV — works with `psql \copy` and high-throughput PG→Nano bulk migration
-- **JSONB**: `->`, `->>`, `@>`, `?` operators
-- **Full-text search**: `tsvector`, `tsquery`, `@@`, `ts_rank_cd`, `CREATE INDEX ... USING gin` (see [FTS scope](docs/compatibility/fts.md))
-- **Keyset pagination**: row-constructor comparison `WHERE (col, id) < ($1, $2)`; top-K sort. Keyset on a single indexed column is flat at any depth (~35 µs); `LIMIT … OFFSET` is linear in the offset, and row-constructor keyset is a post-scan filter, not an index seek (see [Pagination](#pagination--flat-at-depth-with-keyset))
-- **Foreign keys**: CASCADE, SET NULL, RESTRICT, deferred/audit/off validation modes, `NOT ENFORCED` constraints
-- **Triggers**: ⚠️ **trigger bodies still do not execute** — `CREATE TRIGGER … EXECUTE FUNCTION f()` parses, registers and now persists, but no trigger body ever runs: no audit rows, no derived-column maintenance, no cascades, on any interface, with no error or warning. `AFTER` triggers, `FOR EACH STATEMENT`, `INSTEAD OF`, `OLD`, and deferred/CONSTRAINT triggers do nothing at all, and there is no trigger introspection (`pg_trigger` does not exist, `information_schema.triggers` is empty, and psql's `\d` reports `relhastriggers = false` — the column does not exist on `pg_class` on any other route). SQLite/MySQL-style `BEGIN … END` bodies do not parse at all. The single exception that has an effect: `BEFORE INSERT … FOR EACH ROW EXECUTE FUNCTION f()` where `f`'s body is top-level `NEW.<col> = <expr>` and/or `RETURN NULL` rewrites or skips the row being inserted. As of 4.20.0 that exception behaves IDENTICALLY on every interface — embedded `execute()`, the PostgreSQL simple *and* extended query protocols, the MySQL wire, REST/BaaS and `INSERT … RETURNING` (through 4.19.0 it applied only on the text executor family, so a REST insert and a `psql` insert into the same table produced different rows); it honours the trigger's `WHEN` clause and its enabled flag; and it survives a restart (a trigger created after the last checkpoint and lost to a crash is restored definition-only, i.e. inert). `CREATE TRIGGER`/`DROP TRIGGER` also stopped hard-erroring `Operator not yet implemented: CreateTrigger` over the extended protocol, and `DROP TABLE` now deregisters the table's triggers. Do not use triggers for audit logs or derived-data maintenance — do that work in the application, in an explicit second statement in the same transaction, or in a `CREATE PROCEDURE` invoked with `CALL`. Procedures execute and bind their arguments in either language, provided you use `$`-sigil parameters, and now do so on every client path (through 4.11.0 this advice was inert over the PostgreSQL extended protocol and the REST layer — see the **Stored procedures** bullet above, which also covers the one remaining `BEGIN` limitation).
-- **Row-Level Security**: Per-tenant data isolation via policies
-- **EXPLAIN**: Cost-based optimizer, ANALYZE, JSON/XML/YAML output
-- **Code-graph** *(opt-in, `--features code-graph`)*: tree-sitter-backed AST index + `lsp_definition` / `lsp_references` / `lsp_call_hierarchy` / `lsp_hover` as Rust API & SQL table functions — see [code-graph overview](docs/code_graph/overview.md)
-- **Agentic SQL hooks**: `predict`, `infer`, `generate`, and preview-only self-driving optimizer plans
-- **Backup/Restore**: Compressed dumps (zstd/gzip/brotli)
-- **Import/Export**: CSV, JSON, JSONL, Parquet, Arrow, SQL
-- **Audit logging**: Tamper-proof trail (SHA-256 checksums)
-- **Encryption**: AES-256-GCM at rest, FIPS 140-3 mode — see [what is and isn't encrypted](#encryption-at-rest) before relying on it
-- **Unix domain socket listeners** for both PostgreSQL (`--pg-socket-dir /tmp`) and MySQL (`--mysql-socket /tmp/heliosdb.sock`) — PHP `mysqli` / WordPress embedded-mode and libpq defaults work out of the box. The PostgreSQL UDS enforces the same `AuthManager` as the TCP listener; the MySQL UDS is trust-only and, like `--mysql`, refuses to start when a PostgreSQL credential is configured (see [MySQL and Unix-socket authentication](#mysql-and-unix-socket-authentication))
-
-## Architecture
-
-| Layer | Technology |
-|-------|-----------|
-| Storage engine | RocksDB (LSM-tree) |
-| Columnar format | Apache Arrow |
-| SQL parser | sqlparser-rs |
-| Vector index | HNSW + Product Quantization |
-| Wire protocols | PostgreSQL v3, MySQL v10 |
-| HTTP server | Axum |
-| Encryption | AES-256-GCM, AWS-LC FIPS |
-
-## Encryption at rest
-
-Set `[encryption] enabled = true` (off by default) and supply a key via
-`[encryption.key_source]`. Values are sealed with AES-256-GCM.
-
-**Encrypted.** Every row image written through any SQL, wire-protocol or library route — the
-live row, its MVCC version history, row-id counters, the logical WAL entries that carry those
-rows, branch row overlays, materialized-view delta records, the catalog (table schemas, index
-definitions, sequences, roles and ACLs) and durable index snapshots. This holds on every write
-route: autocommit, batch/`COPY`, explicit and session transactions, WAL replay, `RENAME TABLE`
-and `MERGE BRANCH`.
-
-**HNSW graph snapshots are not written at all** on an encrypted store: the graph library can only
-write plaintext files, and a graph dump holds every vector. Each HNSW index is instead rebuilt
-from its sealed rows at **every** open for the default in-process backend, so open time grows with the size of those vector indexes
-(each rebuild is logged at INFO with its row count and duration). Graph dumps an unencrypted run
-left in `<data_dir>/hnsw_snapshots/` are deleted at the first encrypted open — deleted, not
-erased: their bytes can remain in free disk blocks until overwritten, so a store that held
-vectors before encryption was enabled still needs the underlying disk wiped to be rid of them.
-
-**Not encrypted — read this before relying on it:**
-
-| Not sealed | Why it matters |
-|---|---|
-| **RocksDB keys** | Table names, column names, row ids, timestamps and branch ids are visible on disk. Only *values* are sealed |
-| **Column sidecars for non-default `STORAGE` modes** (`col:`, `colz:`, `colp:`, `dict:`, `cas:`) | For a column declared `STORAGE COLUMNAR`, `DICTIONARY` or `CONTENT_ADDRESSED`, the row holds only a reference and the payload lives in a sidecar in the clear. With `time_travel` on (the default) the sealed version copy still holds the value; with time travel **off** there is no sealed copy anywhere |
-| **Opt-in persistent HNSW/PQ graph records** (`--features vector-persist`, `__vidx:` metadata, adjacency, vector and PQ-code records) | These graph values remain unsealed, including vector payloads. The new authoritative `row_image:` overlays are sealed with the engine key, but that does not seal the older graph representation. Use disk encryption for this backend until the tracked graph-encryption gap is resolved |
-| **Backup dumps** (`[dump]`, `--dump-on-shutdown`, `--dump-schedule`) | Written unencrypted; protect the dump directory separately |
-| **Data written before enabling encryption** | Existing values are read as-is and never rewritten. Enabling encryption seals *new* writes; it does not retroactively seal an existing database |
-| **The replication link** | A physical standby receives the primary's write groups verbatim: sealed values stay sealed (the standby needs the same key), and RocksDB keys and the replication token travel inside the link. Over TLS (`--replication-tls` / `--primary-tls`, required for a remote standby) the link is encrypted; plaintext stays on loopback unless `--allow-insecure-replication-remote` |
-
-**Wrong-key protection.** A sentinel is sealed at first open and verified strictly on every
-subsequent open, so a wrong or rotated key is refused up front rather than silently yielding
-unreadable rows. Opening an encrypted directory with encryption *disabled* is refused for the
-same reason. A pre-existing database without a sentinel gains one only after the configured key
-is shown to open data that is already there — an ambiguous database is refused rather than
-stamped with a key that might be wrong.
-
-**Key rotation is not implemented.** AES-256-GCM here uses a random 96-bit nonce under a single
-static key; NIST SP 800-38D caps random-nonce GCM at 2^32 invocations per key. High-volume
-deployments should track write volume against that bound.
-
-## High Availability
-
-**Physical standby is enabled by default** — no feature flag needed. A standby is a read-only
-**physical replica** of its primary: it applies the primary's RocksDB write groups verbatim, so its
-data is identical to the primary's at the same sequence, and it serves read-only SQL while it applies.
-Everything travels over **one replication connection** to the primary's `--replication-port`: the
-bootstrap copy, the physical WAL, heartbeats and acknowledgements. Both nodes share one owner-only
-32-byte token file:
-
-```bash
-install -d -m 700 /srv/nano   # owner-only parent of the data directories
-head -c 32 /dev/urandom > replication.token && chmod 600 replication.token
-
-# Primary: SQL on 5432, standbys on its replication port 5433
-heliosdb-nano start --data-dir /srv/nano/primary --replication-role primary \
-  --replication-port 5433 --replication-token-file replication.token
-
-# Standby: --primary-host is the primary's REPLICATION port; an empty or absent
-# data directory is bootstrapped from the primary, then followed
-heliosdb-nano start --data-dir /srv/nano/standby --port 5442 --http-port 8081 \
-  --replication-role standby --primary-host 127.0.0.1:5433 \
-  --replication-token-file replication.token
-```
-
-- **Readiness**: `GET /ready` is 200 only while the standby is current (or briefly disconnected,
-  `[replication] max_standby_lag`); on the PostgreSQL wire, `SELECT heliosdb_require_ready()`,
-  `pg_is_in_recovery()`, `pg_last_wal_replay_lsn()` and `in_hot_standby` give HeliosDB Proxy the same
-  answer. A primary's `/health` lists its standbys with their applied and durable positions.
-- **Sync modes**: `[replication] sync_mode = "semi-sync"` makes a commit wait until `min_acks`
-  standbys hold it durably, `"sync"` until they have applied it; `sync_timeout_ms` and
-  `sync_timeout_action = "warn" | "fail"` decide what a commit does when they do not answer.
-- **Remote standbys over TLS**: `--replication-tls` (with `--replication-tls-cert` /
-  `--replication-tls-key`, or the PostgreSQL `--tls-cert` pair) lets the primary's replication port
-  bind its `--listen` address; a standby reaches a non-loopback `--primary-host` over TLS by default,
-  verified against `--primary-ca`. `--replication-tls-ca` adds mutual TLS. The token is still
-  required. Plaintext over a network needs `--allow-insecure-replication-remote` (dev only).
-- **Stays up**: a standby the primary refuses (another dataset, pruned WAL, wrong token) stays up in
-  `needs_recovery`, refusing data reads with SQLSTATE 55000 that names the reason. It is rebuilt by
-  starting it on a new, empty data directory. An interrupted bootstrap copy resumes where it
-  stopped (the primary leases the snapshot for `[replication] snapshot_export_lease_secs`).
-- **Limits of this release**: no promotion or failover yet (`SWITCHOVER` is refused); writes are
-  never forwarded from a standby; key rotation is not supported with standbys attached; a 4.41.x
-  logical standby directory is not converted — rebuild it once.
-
-Full guide: [docs/guides/physical-standby.md](docs/guides/physical-standby.md).
-
-Optional HA features (opt-in at compile time):
-
-| Flag | Description |
-|------|-------------|
-| `ha-tier1` | Physical standby — **enabled by default** |
-| `ha-ab-testing` | Branch-based experiment routing |
-| `ha-full` | `ha-tier1` + `ha-ab-testing` (plus the deprecated names below) |
-| `ha-tier2`, `ha-tier3`, `ha-dedup`, `ha-branch-replication` | Deprecated: select nothing beyond `ha-tier1`; kept so existing builds work |
-
-Multi-primary replication and sharding are on the roadmap; no release contains
-them. `SELECT * FROM heliosdb_features` (or `\version` in the shell) lists what a
-binary really contains.
-
-```bash
-cargo build --release --features ha-full    # everything
-```
-
-> **Tip — verify HA changes locally, not in CI**: the HA integration tests
-> start real primary and standby daemons on loopback ports and wait on
-> them, which is quick on a developer workstation but slow and flaky on
-> the 2-CPU GitHub Actions runner. The release workflow gates on
-> `cargo test --lib` only; if you're modifying anything under
-> `src/replication/`, `src/storage/`, or the commit path, run the HA suites
-> locally first (see [docs/guides/ha_testing.md](docs/guides/ha_testing.md)):
->
-> ```bash
-> cargo test --test physical_standby_serving --test physical_standby_sync \
->   --test physical_standby_refusals --test ha_integration --test replication_restart_gap
-> ```
-
-### Connection Routing & Load Balancing
-
-For production deployments with multiple HeliosDB Nano instances, put **[HeliosProxy](https://github.com/HeliosDatabase/HeliosDB-Proxy)** in front — a standalone binary providing:
-
-- Read/write splitting across primary + standbys
-- Automatic failover with transaction replay (Oracle TAF-style) — on the Nano side this needs
-  standby promotion, which is not available yet (plan phase P5)
-- Connection pooling
-- Health checks + circuit breakers
-- TLS termination
-
-### Recommended Production Setup
-
-```
-           ┌────────────────┐
-    psql ─▶│                │──▶ HeliosDB Nano (primary, read+write; PostgreSQL, MySQL, HTTP)
-           │  HeliosProxy   │──▶ HeliosDB Nano (standby, read-only; PostgreSQL)
-           │                │──▶ HeliosDB Nano (standby, read-only; PostgreSQL)
-           └────────────────┘
-```
-
-1. Deploy 1 primary + standbys. Standbys on other hosts replicate over TLS (`--replication-tls` on
-   the primary, `--primary-ca` on each standby)
-2. HeliosProxy in front for routing: it sends writes to the primary and reads to standbys whose
-   `SELECT heliosdb_require_ready()` succeeds, with `pg_last_wal_replay_lsn()` for lag
-3. Read-only queries load-balanced across ready standbys (standbys serve the PostgreSQL wire only;
-   MySQL and REST go to the primary)
-
-## Deploy
-
-| Platform | Template |
-|----------|----------|
-| **Fly.io** | [deployment/flyio/](deployment/flyio/) |
-| **Railway** | [deployment/railway/](deployment/railway/) |
-| **Render** | [deployment/render/](deployment/render/) |
-| **Docker** | [deployment/docker/](deployment/docker/) |
-
-## Embedded Library (Rust)
-
-For in-process use (no network, no daemon), add the crate as a dependency:
-
-```toml
-[dependencies]
-heliosdb-nano = "3.39"
-```
-
-See **[the Rust API guide](https://docs.rs/heliosdb-nano)** for embedded usage and the [examples/](examples/) directory for working code.
-
-## Building from Source
-
-The `heliosdb-nano` binary builds with `cargo build --release`. Default features are `encryption + vector-search + ring-crypto + ha-tier1` — covers most embedded and single-node-server cases. Run `cargo info heliosdb-nano` (or `cargo metadata --no-deps --format-version 1 | jq '.packages[0].features'`) for the live list. Recipes for the non-obvious combinations:
-
-```bash
-# Default build — embedded + Postgres/MySQL wire + physical-standby HA.
-cargo build --release
-
-# Code-graph + MCP server (matches what heliosdb-codekb-mcp links).
-# Adds tree-sitter parsers, _hdb_code_* tables, lsp_* APIs, and the
-# JSON-RPC dispatcher for stdio / HTTP / WebSocket / SSE clients.
-cargo build --release --features "code-graph,graph-rag,mcp-endpoint"
-
-# In-process embedder (no external HTTP service for embeddings).
-# Pulls fastembed-rs + ORT — adds ~30 MB to the binary. Needs Rust >= 1.92
-# (the pinned ort 2.0.0-rc.15); the model downloads on first use.
-cargo build --release --features "code-graph,code-embed"
-# The ONNX Runtime ort downloads needs glibc >= 2.38 (Ubuntu 24.04, Debian 13,
-# Fedora 39+, RHEL 10). On RHEL/AlmaLinux/Rocky 9, link Microsoft's release
-# build (onnxruntime-linux-x64-1.24.x from github.com/microsoft/onnxruntime)
-# instead, and keep its lib directory on LD_LIBRARY_PATH at run time:
-ORT_LIB_PATH=/opt/onnxruntime-linux-x64-1.24.4/lib ORT_PREFER_DYNAMIC_LINK=1 \
-  cargo build --release --features "code-graph,code-embed"
-
-# FIPS 140-3 compliant crypto (AWS-LC FIPS Cert #4816, SHA-256, PBKDF2).
-# `--no-default-features` is required to swap out ring-crypto.
-cargo build --release --no-default-features \
-  --features "fips,encryption,vector-search,ha-tier1"
-
-# HA bundle — physical standby + A/B experiment routing.
-cargo build --release --features "ha-full"
-```
-
-## SDKs & Integrations
-
-Official client SDKs (Go, Python, TypeScript, Rust) and platform integrations (VS Code, Zapier, n8n, Retool, Make, AutoGen) live in a shared repository:
-
-**[heliosdb-sdks](https://github.com/HeliosDatabase/HeliosDB-SDKs)** — works with all HeliosDB editions.
-
-```bash
-# JavaScript / TypeScript (Supabase-compatible fluent API)
-npm install @heliosdb/client
-```
-
-```javascript
-import { createClient } from '@heliosdb/client'
-const db = createClient('http://localhost:8080', 'anon-key')
-const { data } = await db.from('products').select('*').lt('price', 50)
-```
-
-## Agentic Operations (Claude Code, Codex CLI, MCP-aware tools)
-
-**The canonical way for an AI agent to operate Nano is MCP**: build with
-`--features mcp-endpoint`, then `claude mcp add heliosdb -- heliosdb-nano mcp
-serve --data-dir ./mydata` (stdio; HTTP and WebSocket transports also
-available). The agent gets 16 structured tools — query, schema, insert, branch
-create/list/merge, time-travel, hybrid search — instead of building SQL
-strings. See the `heliosdb-nano-mcp` skill for the full catalog and recipes.
-
-For any LLM that ingests a single reference file, [`docs/llms.txt`](docs/llms.txt)
-condenses install, connect, the SQL dialect, vector operators, branch
-sandboxes, time-travel, and the skill catalogue into one agent-readable page.
-
-For agent deployments, set `profile = "agent"` in the config (see
-[config.example.toml](config.example.toml)): group-commit writes plus
-time-travel kept ON, so branchable sandboxes, `AS OF` queries, and vector
-search all work out of the box.
-
-HeliosDB-Nano also ships an **agentic-operations skill catalogue** — 19 SKILL.md files that give an LLM-driven coding agent a full A→Z catalogue of "verbs" for operating the database (install, connect, schema, DML, transactions, branches, time-travel, backup, vector, code-graph, graph-rag, MCP, server, tenant, deploy, observability, migrate).
-
-```bash
-# After git clone, Claude Code automatically picks up .claude/skills/ in this project.
-
-# To install globally (~/.claude/skills/) so they apply in any project:
-bash scripts/install-agent-skills.sh                # copy (default, frozen snapshot)
-bash scripts/install-agent-skills.sh --symlink      # symlink (live updates)
-```
-
-Existing `~/.claude/skills/heliosdb-nano-*` directories are backed up to `*.bak.<unix-ts>` before being overwritten in either mode.
-
-**Installed via `cargo install` (no git checkout)?** The skill files ship *inside* the published crate, so they are already on disk in cargo's registry cache — but `scripts/install-agent-skills.sh` is **not** packaged. Deploy them straight from the cache. The catalogue is plain [Anthropic `SKILL.md`](https://agentskills.io), so the same files also work in **OpenCode** and **OpenAI Codex**, which scan their own global skill dirs:
-
-```bash
-# Skills bundled inside the crate you installed (newest cached version):
+# Installed via Cargo (no git clone) -> Claude Code, Codex CLI & OpenCode:
 SRC=$(ls -d ~/.cargo/registry/src/*/heliosdb-nano-*/.claude/skills 2>/dev/null | sort -V | tail -1)
-echo "Deploying skills from: $SRC"
-
-# Claude Code + OpenCode read ~/.claude/skills/ ; Codex + OpenCode read ~/.agents/skills/
 for DEST in ~/.claude/skills ~/.agents/skills; do
-  mkdir -p "$DEST"
-  cp -r "$SRC"/heliosdb-nano-* "$DEST"/
-  cp -r "$SRC"/_index "$DEST"/heliosdb-nano-_index   # verb-map + feature-matrix (reference docs, not a skill)
+  mkdir -p "$DEST" && cp -r "$SRC"/heliosdb-nano-* "$DEST"/ && cp -r "$SRC"/_index "$DEST"/heliosdb-nano-_index
 done
+
+# Register role-governed MCP server for Claude Code:
+claude mcp add heliosdb -- heliosdb-nano mcp serve --data-dir ./helios-data --role agent
 ```
 
-| Agent | Global skill dir(s) it scans | Notes |
-|-------|------------------------------|-------|
-| **Claude Code** | `~/.claude/skills/` | Auto-discovered at next session start. |
-| **OpenCode** | `~/.claude/skills/`, `~/.agents/skills/`, `~/.config/opencode/skills/` | Loaded on demand via the native `skill` tool; if your permission policy is `ask`/`deny`, allow that tool. |
-| **OpenAI Codex** | `~/.agents/skills/` (personal), `.agents/skills/` (per-repo, team), `/etc/codex/skills/` (admin). The Codex CLI also scans `~/.codex/skills/`. | Auto-selected by `description`, or invoke `/skills` / `$heliosdb-nano-…`. Restart Codex if new skills don't appear. |
+Full agent setup, MCP privileges, `profile = "agent"`, and all 19 skill descriptions: **[Agentic Operations Guide](docs/guides/agentic-operations.md)** · **[Single-file `docs/llms.txt`](docs/llms.txt)**.
 
-The cache path exists once cargo has extracted the crate (`cargo install` does this). If cargo GC'd it, run `cargo fetch heliosdb-nano` or reinstall. To pin a specific version instead of newest-cached, replace the `SRC=` glob with `…/heliosdb-nano-<version>/.claude/skills`. The `_index` folder has no `SKILL.md`, so OpenCode/Codex ignore it as a skill (it stays available as reference docs).
+---
 
-| Skill | What it covers |
-|-------|---------------|
-| `heliosdb-nano-overview` | Top-level navigation; routes to the domain skills |
-| `heliosdb-nano-install` | crates.io, source, feature flags (code-graph, mcp-endpoint, fips, ha-full…) |
-| `heliosdb-nano-connect` | Embedded library, REPL, PG wire, MySQL wire, Python sqlite3 drop-in, TLS |
-| `heliosdb-nano-schema` | DDL: tables, indexes (B-tree + HNSW), views; why `CREATE TRIGGER` registers but trigger bodies never run, and what user-defined functions can and cannot do |
-| `heliosdb-nano-query` | DML, parameter styles (`?` `$1` `:name` `@name`), `ON CONFLICT`, `RETURNING` |
-| `heliosdb-nano-transactions` | BEGIN/COMMIT/ROLLBACK, savepoints, bulk-load patterns |
-| `heliosdb-nano-branches` | Fork-test-discard sandboxes: `CREATE/USE/DROP DATABASE BRANCH`, `AS OF` forks |
-| `heliosdb-nano-time-travel` | `SELECT … AS OF TIMESTAMP '…'`, `\snapshots` |
-| `heliosdb-nano-backup` | `dump`/`restore`, compression, append, partial restore, `--dump-schedule` |
-| `heliosdb-nano-vector` | HNSW indexes, `<-> <#> <=>` operators, hybrid search |
-| `heliosdb-nano-code-graph` | AST symbol index, LSP queries, git hook (`code-graph` feature) |
-| `heliosdb-nano-graph-rag` | Knowledge graph + RAG ingest pipeline (`graph-rag` feature) |
-| `heliosdb-nano-mcp` | MCP server, 17-tool catalog, stdio/HTTP/WS (`mcp-endpoint` feature) |
-| `heliosdb-nano-server` | Daemon, TLS, auth, HA tier 1/2/3, user management |
-| `heliosdb-nano-tenant` | Multi-tenant isolation modes, tiered plans, RLS policies |
-| `heliosdb-nano-deploy` | Docker, Fly.io, Railway, Render, systemd template |
-| `heliosdb-nano-observability` | Tracing, slow-query log, `/health`, `\stats`, `\optimize`, `\indexes` |
-| `heliosdb-nano-migrate` | sqlite3 / Postgres / MySQL drop-in checklists |
-| `heliosdb-nano-merge-validation` | This repo's 8-phase pre-merge validation methodology (contributors) |
+## Documentation & Feature Reference
 
-Lookups: [`.claude/skills/_index/verb-map.md`](.claude/skills/_index/verb-map.md) (every CLI flag / REPL meta-command / public Rust API method / MCP tool) · [`.claude/skills/_index/feature-matrix.md`](.claude/skills/_index/feature-matrix.md) (cargo feature ↔ skill).
+| Topic | Document | Summary |
+|---|---|---|
+| **Deployment Profiles** | [Workload Deployment Profiles](docs/guides/deployment-profiles.md) | 10 workload bundles (`oltp`, `read_heavy`, `analytics`, `vector`, `agent`, `edge`, `fast`, …), CLI/Docker/TOML precedence & `pgbench` guide |
+| **Ecosystem & SDKs** | [Ecosystem Short Table Reference](docs/guides/ecosystem.md) | `HeliosDB-SDKs`, `Any2HeliosDB` (`a2h`), `HeliosProxy`, `Proxy-Plugins`, `CodeKB-MCP`, `@heliosdb/client` |
+| **Branching** | [Git-Like Branching](docs/guides/branching.md) · [Modes Guide](docs/guides/branching-modes.md) · [vs. Dolt/Neon/Turso](docs/guides/branching-comparison.md) | `O(1)` zero-hook scaling (`100+` live branches, `0%` main slowdown), 5 online modes (`SOFT`/`HARD`/`EAGER`/`ADAPTIVE`/`EPHEMERAL`), live/HWM stats, 3-way `MERGE` |
+| **Multi-Protocol Wire & CLI** | [Triple Compatibility — Same Data, Any Client](docs/guides/triple-compatibility.md) | `psql`, `mysql`, REPL/`sql` CLI, REST, Unix sockets, `max_connections` & PG timeouts |
+| **Vector Search & PQ** | [Native Vector Search & Persistent HNSW/PQ](docs/guides/vector_persistent_indexes.md) | In-RAM `f32` vs `ProductPersistent` (`0 B` RAM, up to `32×`–`192×` code savings), `<->`/`<=>`/`<#>`, hybrid SQL |
+| **Full-Text Search** | [Full-Text Search (BM25 + `tsvector`)](docs/compatibility/fts.md) | `tsvector`, `tsquery`, `@@`, `ts_rank_cd`, persistent GIN-style DDL, hybrid ranking & caveats |
+| **Pagination** | [Constant-Time Pagination (`9K` Harness & `1M+` Scale)](docs/guides/pagination.md) | Unbounded `O(log N)` keysets, `O(1)` ART dense-PK `OFFSET <= 2M`, SMFI `<= 250K`, 5-shape benchmarks & pitfalls |
+| **Time Travel** | [Time-Travel Queries (`AS OF`)](docs/guides/time-travel.md) | `AS OF TIMESTAMP / TRANSACTION`, `\snapshots`, historical branch forks, `version_retention` GC |
+| **Built-in BaaS** | [Backend-as-a-Service (Auth, PostgREST, RPC, Realtime)](docs/guides/baas.md) | `/auth/v1`, `/rest/v1`, `/rest/v1/rpc/:fn`, `/realtime/v1`, `[api] jwt_secret`, HTTP Basic & rate limits |
+| **ORMs & Drivers** | [ORM & Driver Compatibility](docs/compatibility/orm-and-drivers.md) | Python, Node.js, Java, Go, Rust, PHP drivers & ORMs + WordPress 6.9 conformance (`362/369`) |
+| **Data Types, SQL & PL/pgSQL** | [Data Types & SQL](docs/compatibility/data-types.md) · [PL/pgSQL & Enterprise Proof](docs/compatibility/plpgsql.md) | Pure-Rust PG 18 frontend, ~99% practical PL/pgSQL/trigger/cursor parity, `SET plpgsql.trace`, MySQL/SQL/PSM |
+| **Security, TLS & RLS** | [Security, TLS & RLS Scope](docs/guides/security-and-rls.md) · [Authentication](docs/guides/authentication.md) | `--require-tls` / `--tls-require` HTTP fail-closed guard, SCRAM non-bootstrap roles, MySQL `caching_sha2_password`, RLS scope |
+| **Encryption at Rest** | [Encryption at Rest (AES-256-GCM TDE & FIPS)](docs/guides/encryption-at-rest.md) | What is sealed vs unencrypted keys/sidecars/dumps, sentinel wrong-key refusal, FIPS `aws-lc-rs` build |
+| **High Availability** | [Physical Standby](docs/guides/physical-standby.md) · [Online HA Ops](docs/guides/ha-operations.md) | Verbatim WAL streaming replicas, `sync`/`semi-sync`, TLS, online `pg_promote`, `SWITCHOVER TO`, fencing |
+| **Sharding** | [Operating a Sharded Cluster](docs/guides/shard-node.md) | 16,384-slot `SHARD KEY` / `SHARD REFERENCE` / `SHARD LOCAL`, `heliosdb-nano shard`, online `NSHRD001` moves |
+| **Routing & Load Balancing** | [Connection Routing & `HeliosProxy`](docs/guides/connection-routing.md) | Read/write splitting (`heliosdb_require_ready()`), pooling, TLS termination, HA & shard topologies |
+| **Agentic Operations** | [Agentic Operations & 19-Skill Bundle](docs/guides/agentic-operations.md) · [MCP Manifest (`server.json`)](server.json) | Role-bound MCP (`mcp serve` / `/mcp`), `profile = "agent"`, [`llms.txt`](llms.txt), code-graph & skill install |
+| **Comparisons & FAQ** | [FAQ](docs/FAQ.md) · [vs. `pgrust`](docs/comparisons/nano-vs-pgrust.md) · [vs. Supabase](docs/comparisons/nano-vs-supabase.md) · [vs. SQLite/Turso/PGlite](docs/comparisons/nano-vs-sqlite-turso-pglite.md) · [vs. Postgres + pgvector](docs/comparisons/nano-vs-postgresql-pgvector.md) | Direct AEO answers, trade-offs, architectural comparisons, and workload selection guides (`+` [vs. Dolt/Neon/Turso](docs/guides/branching-comparison.md)) |
+| **Builder Starters** | [Zero-Friction Starters (`examples/starters/`)](examples/starters/README.md) | Copy-paste templates for Next.js + Drizzle, Single-Binary BaaS REST/Auth, AI Branch Sandbox, and FastAPI Hybrid RAG |
 
-## Documentation
-
-In-repo guides (`docs/`):
-
-- [Upgrade between Nano versions](docs/guides/upgrade.md)
-- [Database management — `CREATE` / `DROP DATABASE`](docs/guides/database_management.md)
-- [Authentication — SCRAM-SHA-256, trust, password, TLS](docs/guides/authentication.md)
-- [`information_schema` compatibility](docs/compatibility/information_schema.md)
-- [SQLite drop-in tutorial](docs/guides/sqlite_drop_in_tutorial.md)
-- [REPL demo](docs/guides/repl_demo.md)
-- [Physical standby (HA)](docs/guides/physical-standby.md) · [HA testing](docs/guides/ha_testing.md) · [Replication history guard](docs/guides/replication-history-guard.md)
-- [Audit logging](docs/guides/audit.md)
-- [Tracing guide](docs/TRACING_GUIDE.md)
-- [Full-text search](docs/compatibility/fts.md) · [PL/pgSQL compatibility](docs/compatibility/plpgsql.md) · [SQLite compatibility](docs/compatibility/sqlite.md)
-- [Code-graph overview](docs/code_graph/overview.md)
-
-Hosted docs:
-
-- [Getting Started](https://heliosdb.com/nano.html)
-- [API Explorer (Swagger UI)](http://localhost:8080/docs) — when running locally
-- [vs Supabase](https://heliosdb.com/vs-supabase.html)
-- [vs Firebase](https://heliosdb.com/vs-firebase.html)
-- [vs PostgreSQL](https://heliosdb.com/vs-postgresql.html)
-- [vs SQLite](https://heliosdb.com/vs-sqlite.html)
-- [Migrate from MySQL](https://heliosdb.com/migrate-mysql.html)
+**More resources:** [Install & Feature Flags](docs/guides/install-channels.md) · [`llms.txt`](docs/llms.txt) · [v5.3.1 Benchmarks](docs/benchmarks/RELEASE_5_3_1.md) · [`v5.3.1` JSON-LD](docs/release-notes/v5.3.1.jsonld) · [`v5.3.1` Release Notes](docs/release-notes/v5.3.1.md) · [v5.2.1 Benchmarks](docs/benchmarks/RELEASE_5_2_1.md) · [Oracle 26ai (`ora35`)](docs/benchmarks/ORA35_BENCHMARK.md) · [Honest Limits (`PERFORMANCE.md`)](docs/PERFORMANCE.md) · [Authentication](docs/guides/authentication.md) · [Audit Logging](docs/guides/audit.md) · [Hosted Docs](https://heliosdb.com/nano.html)
 
 ## License
 
-[Apache-2.0](LICENSE) — Apache License, Version 2.0
-
-If Nano saves you a Postgres container, a ⭐ on [GitHub](https://github.com/HeliosDatabase/HeliosDB-Nano) helps others find it.
+[Apache-2.0](LICENSE) — If Nano saves you a Postgres container, a ⭐ on [GitHub](https://github.com/HeliosDatabase/HeliosDB-Nano) helps others find it. Community contributions are welcome anytime — open an [issue](https://github.com/HeliosDatabase/HeliosDB-Nano/issues) or submit a [pull request](https://github.com/HeliosDatabase/HeliosDB-Nano/pulls) to help improve Nano together.

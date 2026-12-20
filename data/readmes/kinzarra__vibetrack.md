@@ -22,10 +22,31 @@ and a short summary you can read later.
 ## Requirements
 
 - macOS
-- [Claude Code](https://code.claude.com) installed and signed in
-- [uv](https://docs.astral.sh/uv/)
+- [Claude Code](https://code.claude.com) installed and signed in (check:
+  `claude auth status`)
+- [uv](https://docs.astral.sh/uv/), a small program that runs VibeTrack with
+  the right Python. Install it with
+  `curl -LsSf https://astral.sh/uv/install.sh | sh`, then open a new Terminal
+  window
+- `git` (on a Mac: `xcode-select --install`)
+
+Never used a terminal, or `uv` says "command not found"? The
+[step-by-step guide](docs/GETTING_STARTED.md) explains every command and what
+to do when one fails.
 
 ## Quick start
+
+One command installs everything (git, uv and Claude Code if they are missing,
+then VibeTrack itself), signs you in to Claude and opens the dashboard. Paste
+it into Terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/kinzarra/vibetrack/main/install.sh | bash
+```
+
+It never asks for your password, does not use `sudo`, and is safe to run
+again. [Read the script](install.sh) first if you like, or do the same by
+hand:
 
 ```sh
 git clone https://github.com/kinzarra/vibetrack && cd vibetrack
@@ -98,11 +119,11 @@ progress, Review, Done and Canceled:
     once use your subscription limit faster;
   - no run works in a folder of its project **without isolation**. A run in a
     git repository gets its own worktree, so runs of one repository go side by
-    side (their overlaps are settled when you accept them). Folders that are
-    not isolated stay locked, one run at a time: a project that allows runs
-    without git, and every repository after the first one of a project (the
-    agent edits those in place; "Waits: repository without isolation is busy
-    (SITE-8)");
+    side (their overlaps are settled when you accept them), and so does every
+    other git repository of the project (each run gets a worktree of it too).
+    Folders that are not isolated stay locked, one run at a time: a project
+    that allows runs without git, and a folder of a project that is not in git
+    ("Waits: repository without isolation is busy (SITE-8)");
   - the tasks it depends on are closed, Done or Canceled ("Waits: SITE-3").
     **Run** and moving the card to In progress are refused for such a task too.
 
@@ -318,7 +339,30 @@ local merge.
   you write on the pull request.
 - One pull request per task. An epic gets one for all of its subtasks: they
   land in the epic's branch, and the pull request opens when all are in.
+- An epic whose work is left on branches that are not merged, in any
+  repository of the project (agents keep their backend and frontend work on
+  branches of their own), gets a merge request task per branch once its
+  subtasks are closed: VibeTrack opens the merge request, the task's status
+  follows it, and the epic's final report links them all.
 - Recurring tasks and runs that change nothing open no pull request.
+
+After the merge VibeTrack keeps watching what the host runs for the merged
+commit on the base branch: GitHub Actions workflow runs of the push, or GitLab
+pipelines of the push. The task stays Done. When the runs finish its feed says
+"Deployed" with a link; when one fails, the task comes back to Review with the
+failed workflow and job and the end of its log, and Home lists it, so you
+decide whether to reply to the agent for a fix (a new pull request) or close
+it. VibeTrack cannot tell a deploy job from a test or lint job, so any failed
+one counts. A run the host cancelled (usually because a newer merge replaced
+it) is no alarm, and a GitLab pipeline that waits for a manual job is not
+taken for a deploy. A repository that runs nothing on its base branch stays
+quiet, and watching ends after an hour at most. In Delivery, **Check the
+result after it is deployed** (off by default) asks the task's agent to look
+at the live system once after the deploy, with your own **How to check**
+notes (the address, what to look at): it reads and looks (the code, web pages,
+the browser if the agent has it) and cannot run commands or change files, and
+answers yes, no or unsure; anything but yes brings the task back to Review
+with what it saw.
 
 VibeTrack talks to the host itself; nothing else has to be installed. It needs
 an access token: the **Connections** tab says for each host whether it is
@@ -335,6 +379,62 @@ On a project's page, write what the system is and what each folder is for.
 read) and draft one document for every agent: a map of the folders, how the
 parts connect, where a change usually goes. Nothing is used until you approve
 the draft; you can edit it or write it yourself.
+
+### Your servers, clusters and databases
+
+A task often needs the real system: a log on the production server, a number
+from the production database. On the **Connections** tab you describe what
+agents may reach, once, and give it to projects; every agent of a chosen
+project then knows how to reach it and what it may do there, and Claude Code's
+safety check lets those actions through (in the Auto mode).
+
+- **A server** is a host of your `~/.ssh/config`, or an address with a port
+  and one of the keys in `~/.ssh`. You can paste the `ssh` command you use.
+- **A Kubernetes cluster** is one of the kubeconfig files in `~/.kube`, and,
+  if you like, the project's namespaces.
+- **A database** is its kind, where it runs and where its settings are: a
+  variable of the project's `.env`, or a host, a name and a user.
+
+You tick what is allowed: read files and logs, read a database with SELECT
+only, run the project's own commands. Writing to a database, restarting,
+deploying and deleting cannot be allowed from here. **Check connection** tries
+it before you save.
+
+No key is kept: a key and a kubeconfig are named by their file. A database
+password you type or paste goes to the Keychain of this Mac, never to a file
+of VibeTrack; runs of the chosen projects get it in their environment
+(`VIBETRACK_DB_<NAME>_PASSWORD` and the whole connection string in
+`VIBETRACK_DB_<NAME>_URL`), and the check then connects to the host you saved,
+not to whatever the project's `.env` names. Without one, the password is
+named by the place it is in, and the agent is told to read it there. Either
+way it is told never to print it, and runs may not ask the Keychain itself
+(`security find-generic-password` would hand out every password VibeTrack
+kept, those of other projects too). These are instructions and permission rules, not a
+sandbox: "SELECT only" is certain only with a database user that can only
+read.
+
+### Reports
+
+What an agent writes for you and not for the product (an audit, a plan, a
+research note, a draft of texts) is saved in the project's own folder,
+`~/.vibetrack/reports/<PROJECT>/`, not in a repository, so it never travels
+with the code into a branch or a pull request. Every run of the project can
+read the earlier reports there, and a file named in a report opens in the
+dashboard like any other.
+
+### One task after another
+
+- **Continue in a new task**, on a task in Review or Done: choose the agent
+  and write the next step. The new task is made in the same project,
+  repository and epic, waits for this one, and its agent is given what this
+  task asked for and the report it ended with.
+- Any task that waits for others gets their texts and final reports the same
+  way.
+- An agent that finds a problem it may not fix itself (a reviewer, a tester)
+  creates a task for the agent whose work it is, with the findings in it. A
+  task a run creates like this for its own task starts by itself once that
+  task is closed; a run may queue three of them, and anything else a session
+  creates waits in Backlog for you.
 
 ## Home
 
@@ -453,6 +553,27 @@ agent already changed stay as they are; look at them with `git status`. A
 run that already ended cannot be stopped, and the dashboard and the terminal
 say so.
 
+### Processes
+
+Asked to start a server and leave it up, an agent does, and the program then
+outlives the run. The **Processes** page lists what is running on this Mac:
+
+- **Programs of agents**, one block per task with its project: a short name,
+  how long each has been up and how much memory it takes. **Open app** opens a
+  local server it serves; **Details** holds the command (passwords, tokens and
+  keys in it are hidden), the folder, the process id and the processor share.
+- **Other programs**: the Python, Node and other development programs you
+  started yourself from a terminal or an editor, by folder. Applications,
+  Claude Code and VibeTrack itself are not listed.
+
+**Stop** ends one program, **Stop group** ends what one task left or what runs
+in one folder, and **Stop all** ends everything on the page that no running
+task needs. A program is asked to quit first and killed three seconds later if
+it is still there; files are not touched. What belongs to a task that is still
+running is marked and kept by Stop all, and the agent's own process is stopped
+by stopping its run. The task's page shows the same programs under **Still
+running from this task**.
+
 ## What "reliable" means here
 
 - If the Mac was asleep or off at the scheduled time, the task runs once
@@ -463,7 +584,7 @@ say so.
   Runs in git worktrees of one repository go side by side (each on its own
   branch; overlaps are settled when you accept). A folder the agent changes
   in place takes one run at a time: a folder without git (a project that
-  allows it) and every repository after the first (`--add-dir`); it also
+  allows it, or a folder of the project outside git); it also
   waits for runs whose worktree is made from it, and they for it. A folder
   inside another counts as the same one, and so does a symlink to it. A run
   whose folders are busy stays queued (it is not failed or lost) and starts
@@ -603,13 +724,18 @@ The dashboard header shows the latest usage the runs saw, such as
   made, the run fails with the reason. A folder that is not a git repository
   is refused ("repository is not a git repository") unless the project allows
   it under **Edit project - Runs without git**; then the agent edits it
-  directly, with no history to undo that. A project's other repositories
-  (`--add-dir`) are not isolated: the agent can still change them. A run that
-  continues a session goes back to the same worktree. A worktree does not
-  lift the one-run-per-repository rule (see above), on purpose: the other
-  repositories are shared, two branches made in parallel from one commit end
-  in merge conflicts for you to sort out, and agents also use what a
-  checkout does not isolate (ports, local databases, caches). **Accept** is
+  directly, with no history to undo that. A project's other git repositories
+  are isolated the same way: a run that changes files gets a worktree of each,
+  `<run dir>-<label>` on `vibetrack/<TASK-KEY>-run-<run id>-<label>`, and may
+  not edit your own folders. When the run ends, what it left there is
+  committed; an untouched one goes with its branch. In a project that
+  delivers by pull request each changed repository gets a merge request task
+  under the task (pushed, opened and followed like an epic's), and the task
+  waits in Review instead of closing; in a local project the branches stay,
+  and an epic's final report opens their merge requests. A run that only
+  reads, a run of the merge queue and a merge request task's run read your
+  folders and change nothing in them. A run that continues a session goes
+  back to the same worktrees. **Accept** is
   refused while another run works in your folder directly (as its
   `--add-dir` repository, or a folder without git), since the merge would
   change files under that agent; a run in a worktree does not stop it. Worktrees nobody uses
@@ -646,6 +772,26 @@ stricter (Edit task, right column):
 "Always allow" stickers add tools on top: file edits, shell, web, and one
 sticker per MCP connector set up in your Claude Code. Tools set on a task add
 to its agent's tools; a task's access mode can only make the agent's stricter.
+
+**Trusted actions.** In Auto a background run has nobody to ask, so the
+safety check stops what it cannot tell is your own wish: a command on a
+server, a read of a production database. Tell it once, in the project's
+settings under **Trusted actions**, in your own words: which hosts and
+services are yours and what agents may do there ("the host shop-prod is my
+server; reading files, logs and SELECT queries is fine; never write or
+deploy without me"). Every run of the project gets the text as a rule of the
+safety check (`autoMode.allow` in the run's settings, Claude Code's own rules
+kept) and as a note to the agent. When a run was refused something anyway,
+the Blocked task lists the refused actions (values that look like passwords
+or tokens hidden). For a run in Auto it shows the exact text that **Allow in
+this project and continue** adds: each command quoted as written, allowed
+exactly and nothing similar; one click adds it to the text and sends the task
+back to its agent. Anything broader you write yourself. A run in Edits only
+or Locked, an epic's planning run and the check after a deploy were refused
+by their access settings, which trusted actions do not change: the panel
+says so instead of offering the button. The check is a model reading your
+text, so it widens what gets through without guaranteeing it, and a rule
+that denies a tool still wins.
 
 A run ends with the agent's own verdict. If it reports that it could not do
 the work (no access, missing information), the run is shown as **blocked**

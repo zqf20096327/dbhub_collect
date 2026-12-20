@@ -27,6 +27,18 @@ Three screens matter.
 The event name, menu, prices and limits are all data. Set them on the admin side
 and the same install serves a different party.
 
+## The look
+
+Everything is drawn as a docket, the paper slip a kitchen prints for each order.
+One ink, white paper, a grey counter and a single signal orange. Numbers are set in
+DM Mono, the rest in Schibsted Grotesk. Edges are squared, the bottom of every
+slip has a torn zigzag, and prices run to the name on a dotted leader. The ticket
+a guest holds is the same slip the host sees on the board.
+
+The colours and radii live in `src/styles/tokens.css`. Change the orange there
+and the whole app, the PWA icons' source colours and the printed QR card follow
+once you rerun `scripts/make-icons.mjs`.
+
 ![The host board](docs/host-board.png)
 
 ![Insights for one day](docs/insights.png)
@@ -83,8 +95,10 @@ one database. One project serves one event at a time.
 1. In the Supabase SQL editor, run `supabase/migrations/0001_init.sql`, then
    `supabase/seed.sql`.
 2. Run `supabase/migrations/0002_admin_clear_today.sql` for the Clear today
-   button, and `0003_ingredient_packs.sql` for counting stock in bags and boxes.
-   Everything else works without them.
+   button, `0003_ingredient_packs.sql` for counting stock in bags and boxes, and
+   `0004_per_person_limit_daily.sql` so each guest's drink allowance restarts every
+   day. Without 0004 the allowance counts the whole event, so a guest who used it
+   on day one cannot order on day two. Everything else works without them.
 3. Turn on **Anonymous sign-ins** under Authentication, Sign In / Providers.
    Guests cannot order without it.
 4. Create your own account under Authentication, Users, then add it as a host:
@@ -189,6 +203,9 @@ Need a dev server running, apart from the two that do not.
 | `node scripts/a11y-check.mjs` | Contrast for every colour pair the UI renders |
 | `node scripts/readme-shots.mjs` | Regenerates the four images above |
 
+The scripts look for Chrome. On a machine without it, point `PW_EXECUTABLE` at any
+Chromium binary and they will use that instead.
+
 Images from those runs land in `screenshots/`, which git ignores because they are
 rewritten on every run. The four in this README live in `docs/` and are only
 replaced when someone runs the last script on purpose.
@@ -211,6 +228,6 @@ Beyond that, if you build on this, a link back to this repo is appreciated but
 not required.
 
 It is built on React, Vite, Tailwind CSS, Supabase and lucide icons, all under
-their own licences. The typefaces are Fraunces, Instrument Sans and IBM Plex
-Mono, served through Fontsource under the SIL Open Font License.
+their own licences. The typefaces are Schibsted Grotesk and DM Mono, served
+through Fontsource under the SIL Open Font License.
 

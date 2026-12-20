@@ -17,7 +17,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![SQLite](https://img.shields.io/badge/SQLite-WAL-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](#docker-部署)
-[![License: MIT](https://img.shields.io/badge/License-MIT-7253d6)](LICENSE)
+[![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-7253d6)](LICENSE)
 
 **中文** · [English](README.en.md)
 
@@ -326,13 +326,18 @@ sqlite3 data/lumimuse.db "VACUUM INTO 'backup.db'"
 
 ## 开发
 
+首次运行浏览器测试或升级 Playwright 后，执行 `npx playwright install --no-shell chromium` 安装匹配的 Chromium。Linux 如需补齐系统依赖可加 `--with-deps`。
+
 ```bash
 npm run dev          # 开发服务器（Turbopack）
 npm run lint         # ESLint
-npm test             # 单元测试（Node 内置 test runner，数据库用内存实例）
+npm test             # 全量测试，包含 Playwright 浏览器回归
+npm run test:e2e     # 仅运行 Chromium 聊天回归
 npm run regression   # 回归脚本
 npm run build        # 生产构建
 ```
+
+浏览器测试在 `.tmp-tests/` 下启动独立的 Next.js 实例，使用临时数据库、虚构对话和本机模拟的模型接口。Windows 本地使用独立的浏览器数据目录 `E:\AI-Browser\Shared`，运行前请确保该目录已创建且空闲。其他平台和 GitHub Actions 使用测试目录中的临时配置。测试不会连接日常浏览器。
 
 提交前请跑完整的验证序列，与 CI 一致：
 
@@ -377,7 +382,9 @@ LumiMuse/
 
 ## 许可
 
-[MIT](LICENSE) © 2026 [in30mn1a](https://github.com/in30mn1a)
+本项目采用 [PolyForm Noncommercial License 1.0.0](LICENSE) 许可：允许个人及非商业用途免费使用、修改和分发，**禁止任何商业用途**。如需商业授权，请联系 [in30mn1a](https://github.com/in30mn1a)。
+
+Required Notice: Copyright 2026 in30mn1a (https://github.com/in30mn1a/LumiMuse)
 
 <div align="center">
 <br/>

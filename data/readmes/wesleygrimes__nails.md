@@ -10,8 +10,10 @@
 
 [Quick start](#quick-start) ·
 [Tour](#a-short-tour) ·
+[Scope](docs/scope.md) ·
 [Rails → Nails](docs/rails-to-nails.md) ·
 [Databases](docs/databases.md) ·
+[Versioning](docs/versioning.md) ·
 [Contributing](CONTRIBUTING.md)
 
 </div>
@@ -21,7 +23,9 @@
 If you know Rails, you already know most of Nails. `nails new`,
 `nails g scaffold`, `db:migrate`, fixtures and system tests work the way you
 expect, with the same names and the same app layout. Your models and
-controllers are plain synchronous Rust, with no `.await`.
+controllers are plain synchronous Rust, with no `.await`. See
+[what "drop-in for Rails 8.1" means](docs/scope.md) for what matches Rails
+and what differs on purpose.
 
 ```rust
 #[nails::model]
@@ -84,6 +88,7 @@ is after `nails g scaffold Post title:string`:
 blog/
 ├── Cargo.toml
 ├── app/
+│   ├── channels/mod.rs
 │   ├── controllers/
 │   │   ├── mod.rs
 │   │   └── posts_controller.rs
@@ -108,10 +113,13 @@ blog/
 │           ├── show.html.jinja
 │           └── show.json.jinja
 ├── config/
+│   ├── cable.yml
+│   ├── cache.yml
 │   ├── credentials.yml.enc
 │   ├── database.yml
 │   ├── master.key           # git-ignored
-│   └── routes.rs
+│   ├── routes.rs
+│   └── storage.yml
 ├── db/
 │   ├── migrate/
 │   │   ├── 20261201195110_create_posts.rs
@@ -123,6 +131,7 @@ blog/
 │   ├── lib.rs               # the Application: routes, migrations, jobs
 │   └── main.rs              # the binary behind `nails server`, `db:*`, ...
 ├── test/
+│   ├── channels/mod.rs
 │   ├── controllers/posts_controller_test.rs
 │   ├── fixtures/posts.yml
 │   ├── jobs/mod.rs
@@ -145,11 +154,24 @@ blog/
 - **Views:** Jinja templates with Rails helper names: `link_to`,
   `form_with`, `content_for`, partials and JSON views.
 - **Generators:** `scaffold`, `model`, `migration`, `controller`, `job`,
-  `mailer`, `script`, `system_test` and `authentication`.
+  `channel`, `mailer`, `script`, `system_test` and `authentication`.
 - **Jobs and mail:** `perform_later`, retries, continuations, concurrency
   limits, tracked batches, recurring schedules (`config/recurring.yml`),
   multi-pool workers (`config/queue.yml`), `RecordRef`, mailers with
   `deliver_later`, and a mail preview at `/nails/mails` in development.
+- **Action Cable & Solid Cable:** WebSocket connections, channels, streams
+  (`stream_from`, `stream_for`), periodic timers, origin forgery protection,
+  remote disconnects, `ConnectionTest`/`ChannelTest`, and the `nails-cable`
+  crate supporting Solid Cable (SQLite/PostgreSQL batched writes, polling
+  listener, autotrimming, optional payload encryption), native PostgreSQL
+  `LISTEN`/`NOTIFY` (`adapter: postgresql`), and Redis pub/sub (`adapter: redis`).
+- **Active Storage:** `#[has_one_attached]` and `#[has_many_attached]` with
+  named variants, `with_attached_*` preloading, Disk, Mirror, S3, and GCS
+  services (`config/storage.yml`), pure-Rust `image` variants and EXIF-aware
+  analysis with pluggable `Transformer`/`Analyzer`/`Previewer` traits,
+  byte-range streaming proxy/redirect controllers, direct uploads
+  (`public/assets/activestorage.js`), and `fixture_file_upload` / multipart
+  posts (`nails-storage`).
 - **Testing:** fixtures, integration tests, `assert_select`, and system tests
   in headless Chrome.
 - **Databases:** SQLite by default, Postgres with `-d postgresql`.
@@ -354,7 +376,7 @@ guide and starter template, not a framework. The two projects aren't related.
 
 ## Contributing
 
-Rails features Nails doesn't have yet (Active Storage, Action Cable, MySQL,
+Rails features Nails doesn't have yet (Active Storage, MySQL,
 Kamal deploys and more) are tracked as [Rails parity issues][parity]. Pick one
 up, or open an issue for anything else you miss.
 

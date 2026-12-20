@@ -5,14 +5,15 @@ https://github.com/sambecker/exif-photo-blog/assets/169298/4253ea54-558a-4358-88
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/sambecker-pro/clone?demo-description=Store%20photos%20with%20original%20camera%20data&demo-image=%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F39rys245Px3FVBGRJNYEON%2Fbf68d5c052bda9e9e5bec21878764bc3%2Fimage.png&demo-title=Photo%20Blog&demo-url=https%3A%2F%2Fphotos.sambecker.com&from=templates&project-name=Photo%20Blog&repository-name=exif-photo-blog&repository-url=https%3A%2F%2Fgithub.com%2Fsambecker%2Fexif-photo-blog&skippable-integrations=1&stores=%5B%7B%22type%22%3A%22postgres%22%7D%2C%7B%22type%22%3A%22blob%22%7D%5D&teamCreateStatus=hidden)
 
 > [!NOTE]
-> **New redesign**
-> This template received a significant visual update 23 OCT 2026 featuring a more open grid that harmonizes portrait and landscape photos. This, and the use of a serif font, can be disabled by `NEXT_PUBLIC_DISABLE_EXPRESSIVE_LAYOUT` and `NEXT_PUBLIC_DISABLE_SERIF_FONT` respectively.
+> **PR Submissions**
+> Please include a brief, human-written justification for any AI-generated PRs. Explain the purpose of the submission, and who it's for, in 2 sentences or less.
 
 🎬&nbsp;&nbsp;Example sites
 -
 - [photos.sambecker.com](https://photos.sambecker.com)
 - [birdnerd.photo](https://birdnerd.photo)
 - [booshie.photo](https://booshie.photo)
+- [photos.chuckblog.com](https://photos.chuckblog.com)
 - [photos.sconetto.me](https://photos.sconetto.me)
 - [photos.dteles.dev](https://photos.dteles.dev)
 - [jahidshots.com](https://jahidshots.com)
@@ -107,9 +108,10 @@ See FAQ for [limitations of local development](#can-i-work-locally-without-acces
 - `NEXT_PUBLIC_STATICALLY_OPTIMIZE_PHOTO_OG_IMAGES = 1` enables static optimization for OG images, i.e., renders images at build time
 - `NEXT_PUBLIC_STATICALLY_OPTIMIZE_PHOTO_CATEGORIES = 1` enables static optimization for photo categories (`tag/[tag]`, `shot-on/[make]/[model]`, etc.), i.e., renders pages at build time
 - `NEXT_PUBLIC_STATICALLY_OPTIMIZE_PHOTO_CATEGORY_OG_IMAGES = 1` enables static optimization for photo category (`tag/[tag]`, `shot-on/[make]/[model]`, etc.) OG images, i.e., renders images at build time
-- `NEXT_PUBLIC_PRESERVE_ORIGINAL_UPLOADS = 1` prevents photo uploads being compressed before storing
+- `NEXT_PUBLIC_PRESERVE_ORIGINAL_UPLOADS = 1` prevents photo uploads being compressed before storing (originals up to 100 MB are supported)
 - `NEXT_PUBLIC_IMAGE_QUALITY = 1-100` controls the quality of large photos
 - `NEXT_PUBLIC_DISABLE_BLUR = 1` prevents image blur data being stored and displayed (potentially useful for limiting Postgres usage)
+- `NEXT_PUBLIC_LIBRARY_FOLDER_PLACEHOLDER_BLUR = 1` enables blur placeholders on `/library` folder preview photos (increases ISR page size—large catalogs may exceed Vercel's ~19MB limit, especially with out-of-date blur data)
 
 ### AI content generation
 
@@ -225,6 +227,7 @@ See [script notes](scripts/README.md) for details.
 - `NEXT_PUBLIC_HIDE_ZOOM_CONTROLS = 1` hides fullscreen photo zoom controls
 - `NEXT_PUBLIC_HIDE_TAKEN_AT_TIME = 1` hides taken at time from photo meta
 - `NEXT_PUBLIC_HIDE_TEMPLATE_ATTRIBUTION = 1` hides "made with exif-photo-blog" references
+- `NEXT_PUBLIC_HIDE_ADMIN_NAV_UPDATE_INDICATOR = 1` hides the blue indicator on the admin nav arrow when photos need updates
 
 ### Grid
 - `NEXT_PUBLIC_GRID_HOMEPAGE = 1` shows grid layout on homepage

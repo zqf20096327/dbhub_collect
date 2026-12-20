@@ -87,6 +87,7 @@ Feel free to take a look. You might learn new things. They have been designed to
 
 #### Frameworks
 - [React.js](frontend/react.js)
+- [Next.js](frontend/nextjs.js)
 - [Vue.js](frontend/vue.js)
 - [Tailwind.css](frontend/tailwind.css)
 - [Ember.js](frontend/ember.js)
@@ -123,8 +124,10 @@ Feel free to take a look. You might learn new things. They have been designed to
 - [Drush](tools/drush.sh)
 - [Elasticsearch](tools/elasticsearch.js)
 - [Emmet](tools/emmet.md)
+- [Excel](tools/excel.md)
 - [FFmpeg](tools/ffmpeg.sh)
 - [Git](tools/git.sh)
+- [grep](tools/grep.sh)
 - [jq](tools/jq.sh)
 - [Puppeteer](tools/puppeteer.js)
 - [Sublime Text](tools/sublime_text.md)
@@ -143,6 +146,7 @@ Feel free to take a look. You might learn new things. They have been designed to
 - [Nanobox CLI](tools/nanobox_cli.sh)
 - [Nginx](tools/nginx.sh)
 - [PM2](tools/pm2.sh)
+- [Linux Server Administration](tools/linux-server-administration.sh)
 - [Ubuntu](tools/ubuntu.sh)
 - [Firebase CLI](tools/firebase_cli.md)
 

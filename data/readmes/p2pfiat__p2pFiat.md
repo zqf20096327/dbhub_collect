@@ -1,4 +1,4 @@
-# p2pFiat — Trustless, Self-Custody Synthetic USD & EUR on Bitcoin (Arkade + DLCs + Nostr)
+# p2pFiat — Self-Custody, Trust-Minimized Synthetic USD & EUR on Bitcoin (Arkade + DLCs + Nostr)
 
 > **Humanity deserves a trustless, permissionless digital fiat currency.**
 
@@ -6,10 +6,12 @@
 
 **p2pFiat** is a self-custody, Bitcoin-collateralized synthetic fiat (USD / EUR) and 2× leveraged BTC protocol built on **[Arkade](https://arkadeos.com/)** (Bitcoin L2 VTXOs), **Discreet Log Contracts (DLCs)**, and **Nostr**.
 
-- **Zero custody:** Neither the Liquidity Provider (LP), the Arkade server, the price oracles (**Nostracles**), nor the **Watchtower** ever holds user keys or can steal funds.
+- **Zero custody:** Neither the Liquidity Provider (LP), the Arkade server, the price oracles (**Nostracles**), nor the **Watchtower** ever holds user keys, and none of them can take funds on its own. What each can still do is listed under [Security & Trust Model](#security--trust-model).
 - **100% browser-native PWA:** Live Mutinynet demo at **[https://p2pfiat.github.io/](https://p2pfiat.github.io/)** — runs completely client-side with **NIP-07 Nostr Extension login** (Alby / nos2x + portable NIP-44 encrypted seed) or a single `nsec1…` backup key.
 - **Serverless P2P discovery & RPC:** LPs and peer-to-peer makers publish quotes via Nostr (`kind: 30078`) and negotiate contracts over encrypted **NIP-17** Gift Wraps (`kind: 1059`).
 - **Offline safety net:** A **keyless Rust `ark-watchtower`** monitors contracts and executes pre-signed TRUC (v3) CPFP unilateral exits for a tiered onchain bounty if a counterparty disappears.
+
+**Positioning.** As far as we know, p2pFiat is the first self-custodial, peer-to-peer USD/EUR position on Ark: no issuer, no token, no governance, and oracles that can never pay out on their own. It is not the first trustless digital dollar: Liquity, 10101 and Stable Channels came earlier. It runs on Mutinynet (testnet) only. See the full **[competitive landscape](docs/competitive-landscape.md)**.
 
 ---
 
@@ -68,7 +70,7 @@ flowchart TD
     Root --> L2["Leaf 2: On-Demand Dispute<br/>CSV + k-of-n Nostracle Quorum<br/>2-Party Signed Manifest · Mid-Term Exit"]
 ```
 
-> **Two of three parties:** unlocking a contract onchain always takes user + LP, user + a majority of the oracles, or LP + a majority of the oracles (from the end of the term). Each k-of-n group of oracles has one dispute leaf with the user's key and one with the LP's, and the manifest is v4. The oracles alone cannot spend a contract. Contracts from before this keep their oracle-only leaves until they are rolled.
+> **Two of three parties:** unlocking a contract onchain always takes user + LP, user + a majority of the oracles, or LP + a majority of the oracles (from the end of the term). Each k-of-n group of oracles has one dispute leaf with the user's key and one with the LP's, and the manifest is v4, or v5 when the LP also adds Ark offchain dispute leaves (party + k oracles + server). The oracles alone cannot spend a contract. Contracts from before this keep their oracle-only leaves until they are rolled.
 
 > **Mainnet-hardened Leaf 2 security:** Every Leaf 2 dispute is bound to a **2-party BIP-340 signed Contract Manifest** (`p2pfiat/dispute-manifest/v2`, committing to the BIP-341 leaf hashes of every k-of-n subset dispute leaf so any k online Nostracles can sign; `v1` manifests are still accepted for contracts opened before the upgrade) committing both payout scripts, outpoint, notional, and funding rate. Each Nostracle independently deserializes `raw_tx_hex`, verifies both signatures and payouts within a ±1% volatility band (plus bounded L1 miner fee + optional tiered NUMS P2TR Watchtower bounty), and recomputes the BIP-342 Tapscript sighash before signing. Both LP trades and browser-to-browser P2P matches support Leaf 2 `⚡ Force Exit` and autonomous `ark-watchtower` execution.
 
@@ -248,10 +250,10 @@ cd watchtower && cargo test
 
 | Component | Holds User Funds? | What if it goes offline or turns malicious? |
 |---|---|---|
-| **Liquidity Provider (LP)** | No | User (or Watchtower) unrolls VTXO onchain via Leaf 1 (adaptor CET) or Leaf 2 (k-of-n Nostracle dispute). |
-| **Arkade Server (ASP)** | No | Every VTXO has a pre-signed onchain exit path; L1 Bitcoin Vault has 0 timelock and zero ASP involvement. |
-| **Watchtower** | No (zero user/LP keys) | Cannot steal funds; can only broadcast pre-signed exits to earn its tiered bounty. Backup watchtowers step in after `backup_csv` blocks. |
-| **Nostracles (k-of-n)** | No | Threshold quorum (`k-of-n`, e.g. 3-of-5) prevents any single oracle from manipulating price; if quorum fails, timelocked refund returns collateral. |
+| **Liquidity Provider (LP)** | No | User (or Watchtower) exits via Leaf 1 (adaptor CET) or Leaf 2 (dispute with a majority of the Nostracles). An LP can refuse to roll or renew; the hedge then ends at a fair price instead of continuing. |
+| **Arkade Server (ASP)** | No | Can refuse service or go offline: every VTXO has a pre-signed onchain exit path, and the L1 Bitcoin Vault has 0 timelock and no ASP involvement. **Coin expiry is a hard deadline:** after a coin's expiry the server can sweep it, so the coin must be renewed or exited in time (see [Ark architecture](docs/ark-architecture.md)). |
+| **Watchtower** | No (zero user/LP keys) | Cannot take funds; can only broadcast pre-signed exits to earn its tiered bounty. Backup watchtowers step in after `backup_csv` blocks. |
+| **Nostracles (k-of-n)** | No | A payout always takes two of three parties: user + LP, user + an oracle majority, or LP + an oracle majority (from the end of the term). The oracles alone can never pay out. An oracle majority together with one party can still sign a false price within the 1% band. If all oracles disappear, a pre-signed timelocked refund returns the opening split (minus the watchtower bounty). The oracle set is fixed in the app today. |
 | **Nostr Relays** | No | Multi-relay broadcast (5 default relays) + end-to-end NIP-44 / NIP-17 encryption; users can configure custom relays at any time. |
 
 ---
@@ -267,10 +269,12 @@ Because the expected long-term return of BTC priced in fiat is positive in most 
 - [Galoy Stablesats](https://stablesats.com/) — Original inspiration for BTC-backed synthetic USD in Bitcoin wallets
 - [10101](https://10101.finance/), [Ben Carman](https://github.com/benthecarman), [Juraj Bednár & René Pickardt (LN-DLC)](https://hackmd.io/@lpQxZaCeTG6OJZI3awxQPQ/LN-DLC), [kormir](https://crates.io/crates/kormir), and [VweTS (ePrint 2022/499)](https://eprint.iacr.org/2022/499)
 
+For a comparison with other trustless and custodial digital dollars, see **[Competitive Landscape](docs/competitive-landscape.md)**.
+
 ## License
 
 Licensed under the **Business Source License 1.1 (BSL 1.1)** — see [`LICENSE`](LICENSE). Non-commercial use, auditing, and testnet/Mutinynet operation are permitted; commercial production use requires a separate license from `p2pFiat`. Converts automatically to **AGPL-3.0** on `2030-11-26`.
 
 ---
 
-*Follow updates on [X (@p2pfiat)](https://x.com/p2pfiat) and [Nostr](https://primal.net/p/npub1p2ppegcr9j875e2d76vzn9za9s3rd6npgvde8d5cwjza8c80en3sj72l43).*
+*Follow updates on [X (@p2pfiat)](https://x.com/p2pfiat) and [Nostr](https://njump.me/npub1p2ppegcr9j875e2d76vzn9za9s3rd6npgvde8d5cwjza8c80en3sj72l43).*

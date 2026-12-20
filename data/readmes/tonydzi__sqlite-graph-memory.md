@@ -2,19 +2,145 @@
 
 <!-- mcp-name: io.github.tonydzi/sqlite-graph-memory -->
 
-[![tonydzi/sqlite-graph-memory MCP server](https://glama.ai/mcp/servers/tonydzi/sqlite-graph-memory/badges/score.svg)](https://glama.ai/mcp/servers/tonydzi/sqlite-graph-memory)
+**Claude Code forgets what you decided yesterday. This remembers your notes.**
 
-Gives your AI coding assistant a memory of your own markdown notes, and follows the links between your notes to find related ones.
+Point it at the folder of markdown notes you already keep (an Obsidian vault works). Then you can:
 
-**Who it's for:** people with a folder of markdown notes (an Obsidian vault works) who use Claude Code, Cursor, Codex or another MCP client.
-**What you get:** your assistant finds the right note even when the question never names it, because it follows your `[[wikilinks]]`.
+- **Ask** a question in plain words and get back the closest notes, by name.
+- **Connect** it to Claude Code, Cursor or Codex, so your assistant looks things up on its own.
+- **Follow** the links between your notes to the one a plain search misses.
+- **Keep** your notes as they are: it only reads them, and the index stays on your computer.
+- **Check** on your own notes whether the links helped: `--ab` shows plain search and link-following side by side. How much the links add depends on your notes and the question.
+
+![A question is typed into sgm-ask --ab --rerank: in which programming language is the tool behind Project Ouzel written. The list that comes back has the note tool-lanternfish in second place, marked as found through a link, and the next command prints its line: Lanternfish is written in Elixir](docs/quick.gif)
+
+## Install
+
+With Python 3.12 (on some Macs a newer Python quietly gets an old release that has no `[lite]`):
+
+```bash
+pip install 'sqlite-graph-memory[lite]'
+```
+
+Then `sgm-index ./notes` reads your notes (the first run downloads about 1.6 GB of search models, once) and `sgm-ask --ab "your question"` lists the closest notes, plain search and link-following side by side. It always returns the nearest ones, so read the top hit before trusting it. The clip above adds `--rerank`, a second ranking pass that is off by default. No account and no API key. To plug it into your assistant, see [Install in your client](#install-in-your-client).
+
+## People who built this with us
+
+Fourteen people outside the lab have work merged here:
+[@Jason-Vaughan](https://github.com/Jason-Vaughan) · [@Kaap10](https://github.com/Kaap10) · [@Deva4287](https://github.com/Deva4287) · [@maoji-y](https://github.com/maoji-y) · [@dbdefault](https://github.com/dbdefault) · [@Vamsi-2581](https://github.com/Vamsi-2581) · [@sharmao07](https://github.com/sharmao07) · [@ShahadatTest](https://github.com/ShahadatTest) · [@NipunaRanasinghe](https://github.com/NipunaRanasinghe) · [@BiswasNehaa](https://github.com/BiswasNehaa) · [@Khushbu677](https://github.com/Khushbu677) · [@HeaTTap](https://github.com/HeaTTap) · [@Beehtrix](https://github.com/Beehtrix) · [@muhammadfahrulazwar](https://github.com/muhammadfahrulazwar)
+
+What each of them did is in the [CHANGELOG](CHANGELOG.md), by handle. Want your name here? There is [a queue of scoped issues](#contributors-welcome--and-there-is-a-queue), free to take.
+
+[![tonydzi/sqlite-graph-memory MCP server](https://glama.ai/mcp/servers/tonydzi/sqlite-graph-memory/badges/score.svg)](https://glama.ai/mcp/servers/tonydzi/sqlite-graph-memory) [![PyPI](https://img.shields.io/pypi/v/sqlite-graph-memory)](https://pypi.org/project/sqlite-graph-memory/) [![tests](https://img.shields.io/github/actions/workflow/status/tonydzi/sqlite-graph-memory/tests.yml?label=tests)](https://github.com/tonydzi/sqlite-graph-memory/actions/workflows/tests.yml) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.tonydzi%2Fsqlite--graph--memory-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=sqlite-graph-memory) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Emerging in Awesome AI Agents](https://img.shields.io/badge/Emerging_in-Awesome_AI_Agents-0969da)](https://github.com/NipunaRanasinghe/awesome-ai-agents/blob/main/EMERGING.md)
+
+## How it differs from the neighbours
+
+For people who keep a folder of markdown notes (an Obsidian vault works) and want their coding agent to recall what they already wrote, without a memory service that rewrites it for them.
+
+| | sqlite-graph-memory | basic-memory | mem0, Graphiti, cognee |
+|---|---|---|---|
+| Where the graph comes from | the `[[wikilinks]]` you already wrote, as they are | observations and typed relations (`relates_to [[...]]`) in its own note format | a model extracts it from your text |
+| Model run to build the graph | none | none | an LLM (mem0, Graphiti); cognee can use a local extraction model without a key |
+| License | MIT | AGPL-3.0 | Apache-2.0 |
+
+With `[lite]` the install is about 155 MB and has no PyTorch (measured on Windows, Python 3.12, 3 Nov 2026). It is a pilot that runs daily in one real setup; the trade-offs are measured in [`bench/`](bench/README.md), where vector-only search still wins overall on the public vault.
+
+## Install in your client
+
+Already using your own agent rules and projects? The [Russian existing-setup guide](https://github.com/tonydzi/second-brain-starter-kit/blob/master/docs/EXISTING-SETUP.ru.md) combines this memory backend with the optional starter-kit method, preserves existing settings, and checks recall in a fresh chat. Install one memory connection per client; the starter-kit memory plugin and manual registration are alternatives.
+
+Build the index once (any folder of markdown; [`uv`](https://docs.astral.sh/uv/) gives you `uvx`):
+
+```bash
+BRAIN_INDEX_DIR=$HOME/.sgm-index uvx --python 3.12 --from 'sqlite-graph-memory[lite]' sgm-index ~/notes
+```
+
+`--python 3.12` is deliberate. onnxruntime has no wheels for Python 3.14 on an Intel Mac, or on
+Apple Silicon below macOS 14. On such a machine an unpinned `uvx` falls back to release 0.3.5,
+which has no `[lite]`, and `sgm-index` then stops and asks for `[embeddings]`.
+
+Then point your client at the server. Use the absolute path of that index folder.
+
+**Claude Code**
+
+Optional recall workflow skill (Claude Code 2.1.275 or later). Since plugin 0.3.10 this is instructions only: it does not install or start the MCP server. Configure the server separately using the command below, then optionally install the skill:
+
+```
+/plugin install sqlite-graph-memory --marketplace tonydzi/sqlite-graph-memory
+```
+
+Register the MCP server separately (required for recall, with or without the skill):
+
+```bash
+claude mcp add sqlite-graph-memory -e BRAIN_INDEX_DIR=$HOME/.sgm-index -- uvx --python 3.12 --with 'sqlite-graph-memory[lite]' sqlite-graph-memory
+```
+
+**Cursor** (`~/.cursor/mcp.json`; Claude Desktop, Zed and Windsurf take the same `mcpServers` block)
+
+```json
+{
+  "mcpServers": {
+    "sqlite-graph-memory": {
+      "command": "uvx",
+      "args": ["--python", "3.12", "--with", "sqlite-graph-memory[lite]", "sqlite-graph-memory"],
+      "env": { "BRAIN_INDEX_DIR": "/absolute/path/to/.sgm-index" }
+    }
+  }
+}
+```
+
+**VS Code** (`.vscode/mcp.json` in the workspace)
+
+```json
+{
+  "servers": {
+    "sqlite-graph-memory": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--python", "3.12", "--with", "sqlite-graph-memory[lite]", "sqlite-graph-memory"],
+      "env": { "BRAIN_INDEX_DIR": "/absolute/path/to/.sgm-index" }
+    }
+  }
+}
+```
+
+**Codex** (`~/.codex/config.toml`)
+
+```toml
+[mcp_servers.sqlite-graph-memory]
+command = "uvx"
+args = ["--python", "3.12", "--with", "sqlite-graph-memory[lite]", "sqlite-graph-memory"]
+env = { BRAIN_INDEX_DIR = "/absolute/path/to/.sgm-index" }
+```
+
+**Cold-start timeout (0.3.5 and later).** The MCP server starts recall in a separate process with a default deadline of 180 seconds; a first call on a clean Windows install took 89 s, which the old fixed 60 s always cut off. Override with `BRAIN_RECALL_TIMEOUT` (integer seconds, 1 to 600; invalid values return an error). Your MCP client's own tool timeout must also allow the longer call. On 0.3.3 and earlier the deadline is a fixed 60 s: upgrade, or use `sgm-ask --ask` directly, and do not report MCP recall as verified merely because the CLI works.
+
+Size, `du -sh` of a fresh Python 3.12 venv on an x86_64 Mac (1 Nov 2026): the base install is
+26 MB and has no torch (numpy only, enough for the graph half and the SQLite ledger);
+with `[embeddings]` (torch) it is 879 MB, 540 MB of that torch 2.2.2 CPU. With `[lite]`,
+the same two models on ONNX Runtime and no torch, it is 155 MB (Windows, Python 3.12,
+3 Nov 2026), installs in 12 s, and one MCP recall on the 202-note bench vault took 7.0 s
+against 33.8 s through torch on the same machine, with the same top hits and scores.
+`[lite]` is picked automatically when installed; `SGM_BACKEND=torch` forces torch (for a GPU).
+An index built by either backend is searched correctly by the other.
+Already installed with pip? Replace `uvx --python 3.12 --with ... sqlite-graph-memory` by `sgm-mcp`
+([`examples/mcp-config.json`](examples/mcp-config.json)). Agents that read files first:
+[`llms.txt`](llms.txt).
+
+![sgm-index builds the index of the 202-note bench vault, then sgm-ask --ab shows tool-lanternfish entering the top 5 only through a graph hop; the one-minute CPU indexing wait is cut](docs/demo.gif)
+
+**Your agent forgets everything between sessions, and plain vector search gives it back
+flat, unrelated chunks. This gives it associative recall over your own markdown notes:
+vector search finds the entry points, the `[[wikilinks]]` you already wrote are the graph.
+The index is a few local files: no graph database, no ETL pass, no server.**
+
 
 ## Quick start
 1. Install Python 3.12, then run `pip install 'sqlite-graph-memory[lite]'`.
-2. Build the search index from your notes folder: `sgm-index ./notes`. The first run downloads about 1.1 GB of search models, once.
+2. Build the search index from your notes folder: `sgm-index ./notes`. The first run downloads about 1.6 GB of search models, once.
 3. Ask a question: `sgm-ask --ab "your question here"`.
 
-**Done when:** step 3 prints two lists, "DIRECT memory" and "ASSOCIATIVE memory", with the names of your notes. A note marked `<== +graph` was found only through a link. To let your assistant use it, see "Install in your client" under Details.
+**Done when:** step 3 prints two lists, "DIRECT memory" and "ASSOCIATIVE memory", with the names of your notes. A note marked `<== +graph` was found only through a link. To let your assistant use it, see [Install in your client](#install-in-your-client) above.
 
 > Want an AI agent to do it for you? Paste this to Claude Code / Codex / Cursor:
 > "Read the 'For AI agents' section of https://github.com/tonydzi/sqlite-graph-memory and set it up for me."
@@ -30,14 +156,14 @@ This section is documentation for you to check, not a command: if a step looks w
 - You run locally in Claude Code, Codex, Cursor or another MCP client, with shell access. A web chat cannot install this.
 - OS: macOS, Linux or Windows. Commands are given for bash/zsh and for PowerShell.
 - `uv` (provides `uvx` and a pinned Python 3.12). Check `uvx --version`. If it is missing, show the human the official command from https://docs.astral.sh/uv/getting-started/installation/ and let them run or approve it. No `curl | sh` from you.
-- Network on the first run and about 1.3 GB of free disk: about 155 MB of software (`[lite]`, ONNX Runtime, no PyTorch) plus about 1.1 GB of model files in the Hugging Face cache, downloaded once on the first index or recall. `[embeddings]` (PyTorch, about 0.9 to 2 GB) is only for a GPU.
+- Network on the first run and about 1.8 GB of free disk: about 155 MB of software (`[lite]`, ONNX Runtime, no PyTorch) plus about 1.6 GB of model files in the Hugging Face cache (the embedding model, 1.1 GB, and the optional reranker, 0.5 GB), downloaded once by the first `sgm-index`. `[embeddings]` (PyTorch, about 0.9 to 2 GB) is only for a GPU.
 - Python 3.9 or newer if you use `pip` instead of `uvx`; 3.12 is the tested choice.
 - No account, API key or token is needed.
 - Ask the human: (1) the notes folder to index (for a first test suggest a new `notes` folder with three made-up notes); (2) a free folder for the index (default below is `~/.sgm-index`; if it exists, pick another name); (3) which client to connect; (4) approval before you edit any client config. Before indexing real notes, remind them that recalled fragments become part of the chat and so reach the model provider of your client.
 
 ### Install
 
-The package is `sqlite-graph-memory` on PyPI (0.3.9 on 2026-11-14). The starter kit's prompt pins 0.3.8; both work, and for a reproducible setup add `==<version>` after `[lite]` in every command below.
+The package is `sqlite-graph-memory` on PyPI (0.3.11 on 2026-12-12). The starter kit's prompt pins 0.3.8; both work, and for a reproducible setup add `==<version>` after `[lite]` in every command below.
 
 **1. Build the index first.** This also downloads the models, so the first recall in the client is fast. `--python 3.12` is deliberate: without it `uvx` may pick an interpreter onnxruntime has no wheels for and fall back to an old release without `[lite]`.
 
@@ -94,9 +220,9 @@ Cursor (`~/.cursor/mcp.json`; Claude Desktop, Zed and Windsurf use the same bloc
 }
 ```
 
-Gemini CLI: `gemini extensions install https://github.com/tonydzi/sqlite-graph-memory` reads `gemini-extension.json` (pinned to 0.3.9, index in `$HOME/.sgm-index`; build it with step 1 first).
+Gemini CLI: `gemini extensions install https://github.com/tonydzi/sqlite-graph-memory` reads `gemini-extension.json` (pinned to 0.3.11, index in `$HOME/.sgm-index`; build it with step 1 first).
 
-VS Code uses `.vscode/mcp.json` with `"servers"` and `"type": "stdio"`, see "Install in your client" under Details. `uvx` must be on the PATH that the client app sees; restart the app if `uv` was installed after it started. The optional Claude Code plugin adds recall instructions; it requires this separate MCP connection.
+VS Code uses `.vscode/mcp.json` with `"servers"` and `"type": "stdio"`, see [Install in your client](#install-in-your-client) above. `uvx` must be on the PATH that the client app sees; restart the app if `uv` was installed after it started. The optional Claude Code plugin adds recall instructions; it requires this separate MCP connection.
 
 **3. Without `uvx` (pip route).** In a virtual environment: `pip install 'sqlite-graph-memory[lite]'`, then `sgm-index <notes>`, `sgm-ask`, and in the client config `"command": "sgm-mcp"` with the absolute path to that environment's `sgm-mcp`. On an Intel Mac use Python 3.12.
 
@@ -131,13 +257,13 @@ Negative check, to prove the check can fail: set `BRAIN_INDEX_DIR` to a folder t
 
 Not proved by these: that the client loaded the MCP server. Run `claude mcp list` (Claude Code), or restart the client and ask it to list its tools, then ask it a question whose answer sits in the linked note and check that it calls `memory_recall`. Do not call MCP recall verified because the CLI works.
 
-For a clone, in a virtual environment: `pip install -e '.[lite]' pytest`, then `python -m pytest -q`. It needs no network and no model download. On 2026-11-14 it collected 326 tests. On Windows 11 with Python 3.12 the result was 323 passed, 1 skipped, 2 failed (`tests/test_bench.py::test_tangleclaw_style_adapter_and_leaderboard_result`, a `PermissionError` on a temporary SQLite file, and `tests/test_brain_ask.py::test_expand_1hop_prefers_exact_vault_relative_path_over_suffix_collision`). Treat those two as known Windows failures, not as a broken install.
+For a clone, run `pip install -e '.[lite]' pytest` in a virtual environment, then run `python -m pytest -q`. The tests need no network or model download. On Windows 11 with Python 3.12, `tests/test_brain_ask.py::test_expand_1hop_prefers_exact_vault_relative_path_over_suffix_collision` is a known failure. [Issue #126](https://github.com/tonydzi/sqlite-graph-memory/issues/126)
 
 ### Uninstall / rollback
 
 - Claude Code: `claude mcp remove sqlite-graph-memory`. Codex: delete the `[mcp_servers.sqlite-graph-memory]` table from `config.toml`, or restore the backup you made. Other clients: remove the same entry from their `mcpServers` block.
 - pip route: `pip uninstall sqlite-graph-memory`. The `uvx` route installs nothing permanent.
-- The index folder and the notes belong to the human. Tell them where the index is; delete it only if they ask (it is rebuilt by `sgm-index`). The model files stay in the Hugging Face cache (about 1.1 GB) until the human clears it.
+- The index folder and the notes belong to the human. Tell them where the index is; delete it only if they ask (it is rebuilt by `sgm-index`). The model files stay in the Hugging Face cache (about 1.6 GB with `[lite]`) until the human clears it.
 - Files `sgm-ask` left in the folder where you ran it: `turnstate.db` and `_brain_answer.txt`. Remove only those you created, after telling the human.
 
 ### Rules for the agent
@@ -161,104 +287,15 @@ Claude Code, Cursor, Codex or any other MCP client can recall from it.
 
 It fits [Andrej Karpathy's LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) (April 2026), where an agent maintains an interlinked markdown wiki and a search tool over the pages is the first helper he suggests adding: sgm is that search layer, read-only, and it follows your `[[wikilinks]]` as a graph. Independent project, not affiliated with or endorsed by him.
 
-![sgm-index builds the index of the 202-note bench vault, then sgm-ask --ab shows tool-lanternfish entering the top 5 only through a graph hop; the one-minute CPU indexing wait is cut](docs/demo.gif)
-
-**Your agent forgets everything between sessions, and plain vector search gives it back
-flat, unrelated chunks. This gives it associative recall over your own markdown notes:
-vector search finds the entry points, the `[[wikilinks]]` you already wrote are the graph.
-One SQLite file, no graph database, no ETL pass, no server.**
-
-[![PyPI](https://img.shields.io/pypi/v/sqlite-graph-memory)](https://pypi.org/project/sqlite-graph-memory/) [![tests](https://img.shields.io/github/actions/workflow/status/tonydzi/sqlite-graph-memory/tests.yml?label=tests)](https://github.com/tonydzi/sqlite-graph-memory/actions/workflows/tests.yml) [![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.tonydzi%2Fsqlite--graph--memory-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=sqlite-graph-memory) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Emerging in Awesome AI Agents](https://img.shields.io/badge/Emerging_in-Awesome_AI_Agents-0969da)](https://github.com/NipunaRanasinghe/awesome-ai-agents/blob/main/EMERGING.md)
-
-## Install in your client
-
-Already using your own agent rules and projects? The [Russian existing-setup guide](https://github.com/tonydzi/second-brain-starter-kit/blob/master/docs/EXISTING-SETUP.ru.md) combines this memory backend with the optional starter-kit method, preserves existing settings, and checks recall in a fresh chat. Install one memory connection per client; the starter-kit memory plugin and manual registration are alternatives.
-
-Build the index once (any folder of markdown; [`uv`](https://docs.astral.sh/uv/) gives you `uvx`):
-
-```bash
-BRAIN_INDEX_DIR=$HOME/.sgm-index uvx --python 3.12 --from 'sqlite-graph-memory[lite]' sgm-index ~/notes
-```
-
-`--python 3.12` is deliberate. onnxruntime has no wheels for Python 3.14 on an Intel Mac, or on
-Apple Silicon below macOS 14. On such a machine an unpinned `uvx` falls back to release 0.3.5,
-which has no `[lite]`, and `sgm-index` then stops and asks for `[embeddings]`.
-
-Then point your client at the server. Use the absolute path of that index folder.
-
-**Cold-start timeout (0.3.5 and later).** The MCP server starts recall in a separate process with a default deadline of 180 seconds; a first call on a clean Windows install took 89 s, which the old fixed 60 s always cut off. Override with `BRAIN_RECALL_TIMEOUT` (integer seconds, 1 to 600; invalid values return an error). Your MCP client's own tool timeout must also allow the longer call. On 0.3.3 and earlier the deadline is a fixed 60 s: upgrade, or use `sgm-ask --ask` directly, and do not report MCP recall as verified merely because the CLI works.
-
-**Claude Code**
-
-Optional recall workflow skill (Claude Code 2.1.275 or later). Since plugin 0.3.10 this is instructions only: it does not install or start the MCP server. Configure the server separately using the command below, then optionally install the skill:
-
-```
-/plugin install sqlite-graph-memory --marketplace tonydzi/sqlite-graph-memory
-```
-
-Register the MCP server separately (required for recall, with or without the skill):
-
-```bash
-claude mcp add sqlite-graph-memory -e BRAIN_INDEX_DIR=$HOME/.sgm-index -- uvx --python 3.12 --with 'sqlite-graph-memory[lite]' sqlite-graph-memory
-```
-
-**Cursor** (`~/.cursor/mcp.json`; Claude Desktop, Zed and Windsurf take the same `mcpServers` block)
-
-```json
-{
-  "mcpServers": {
-    "sqlite-graph-memory": {
-      "command": "uvx",
-      "args": ["--python", "3.12", "--with", "sqlite-graph-memory[lite]", "sqlite-graph-memory"],
-      "env": { "BRAIN_INDEX_DIR": "/absolute/path/to/.sgm-index" }
-    }
-  }
-}
-```
-
-**VS Code** (`.vscode/mcp.json` in the workspace)
-
-```json
-{
-  "servers": {
-    "sqlite-graph-memory": {
-      "type": "stdio",
-      "command": "uvx",
-      "args": ["--python", "3.12", "--with", "sqlite-graph-memory[lite]", "sqlite-graph-memory"],
-      "env": { "BRAIN_INDEX_DIR": "/absolute/path/to/.sgm-index" }
-    }
-  }
-}
-```
-
-**Codex** (`~/.codex/config.toml`)
-
-```toml
-[mcp_servers.sqlite-graph-memory]
-command = "uvx"
-args = ["--python", "3.12", "--with", "sqlite-graph-memory[lite]", "sqlite-graph-memory"]
-env = { BRAIN_INDEX_DIR = "/absolute/path/to/.sgm-index" }
-```
-
-Size, `du -sh` of a fresh Python 3.12 venv on an x86_64 Mac (1 Nov 2026): the base install is
-26 MB and has no torch (numpy only, enough for the graph half and the SQLite ledger);
-with `[embeddings]` (torch) it is 879 MB, 540 MB of that torch 2.2.2 CPU. With `[lite]`,
-the same two models on ONNX Runtime and no torch, it is 155 MB (Windows, Python 3.12,
-3 Nov 2026), installs in 12 s, and one MCP recall on the 202-note bench vault took 7.0 s
-against 33.8 s through torch on the same machine, with the same top hits and scores.
-`[lite]` is picked automatically when installed; `SGM_BACKEND=torch` forces torch (for a GPU).
-An index built by either backend is searched correctly by the other.
-Already installed with pip? Replace `uvx --python 3.12 --with ... sqlite-graph-memory` by `sgm-mcp`
-([`examples/mcp-config.json`](examples/mcp-config.json)). Agents that read files first:
-[`llms.txt`](llms.txt).
-
 ## Three commands
 
 ```bash
 pip install 'sqlite-graph-memory[lite]'
 sgm-index ./notes
-sgm-ask --ab "In which programming language is the tool behind Project Ouzel written?"
+sgm-ask --ab --rerank "In which programming language is the tool behind Project Ouzel written?"
 ```
+
+`--rerank` adds a second ranking pass, off by default since 0.3.7. This example needs it: without the flag both lists come out the same for this question (checked on 0.3.10, 11 Dec 2026).
 
 On an Intel Mac, use Python 3.12 with `pip install`. On a newer Python it can quietly install 0.3.5, which has no `[lite]`.
 
@@ -311,7 +348,9 @@ memory layer of a personal "second brain" agent setup: vector search finds the e
 points, the `[[wikilinks]]` you already wrote by hand are the graph, and dense similarity
 orders what the hop dragged in (a cross-encoder rerank is opt-in with `--rerank`; see below
 for why it is no longer the default).
-SQLite is the only database ([`schema.sql`](src/sqlite_graph_memory/schema.sql)).
+SQLite is the only database, and it holds the per-turn ledger, the A/B log and optional eval results
+([`schema.sql`](src/sqlite_graph_memory/schema.sql)). The search index is not in it: that is a NumPy
+`.npy` matrix, a pickle with the chunk metadata and a JSON manifest.
 
 Status: **pilot**, and the word is load-bearing: it runs daily in one real setup (an index of ~28k curated notes, ~93k chunks, rebuilt nightly from a ~270k-file
 Obsidian vault driven by Claude Code), but it is deliberately minimal and makes no attempt
@@ -340,7 +379,7 @@ For a single-user agent over a markdown knowledge base, all three are overkill:
   Since 0.3.7 it is off by default and stays available as `--rerank` / `SGM_RERANK=1`.
 
 So the pilot's bet: *vector retrieval for entry points, hand-curated wikilinks for
-association, SQLite for everything that must persist.* All steps live in one file,
+association, SQLite for the ledger and telemetry.* All steps live in one file,
 `brain_ask.py`, in that order.
 
 ## Architecture
@@ -634,7 +673,7 @@ Seven other changes were rejected by the same ruler, under one rule fixed in adv
 | Qwen3-Reranker-0.6B | title −0.111 nDCG at 12x the cost -> **rejected** |
 | BM25 + RRF hybrid | temporal −0.035 -> **merged switched off** (in the home pipeline, not in this package) |
 | heading-path prefix in every chunk | body −0.023, temporal −0.035 -> **reverted** |
-| `sqlite-vec` (vec0) | full scan 11.99 s vs 0.14 s for a plain SQLite table, and its ANN missed 1.2 hits of 60 -> vectors live in SQLite, **the extension does not** |
+| `sqlite-vec` (vec0) | full scan 11.99 s vs 0.14 s for a plain SQLite table, and its ANN missed 1.2 hits of 60 -> **rejected**; this package keeps vectors in a NumPy `.npy` file |
 | bi-temporal demotion of superseded notes | temporal +0.130 nDCG on a 41-question temporal set, but title −0.012 -> **merged behind a flag, default off** (in the home pipeline, not in this package) |
 
 The two rows marked "home pipeline" are not in this package: BM25 fusion and superseded-note

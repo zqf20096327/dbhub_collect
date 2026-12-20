@@ -38,17 +38,18 @@ A modern full-stack Next.js 16 platform with CMS, auth, and Stripe integration -
 ## Features
 
 - **Full Authentication** - powered by **BetterAuth**, featuring Google OAuth, Google One Tap, Passkeys, email verification & password reset via **Resend**. Includes **Cloudflare Turnstile** bot protection, block for disposable emails, last used method badge, session limits and rate limiting with **Redis** to prevent account sharing and abuse.
-- **Admin CMS Dashboard** - manage courses, lessons, and media directly through an integrated headless **Payload CMS** interface with drafts, version history, and scheduled publishing via **QStash** job queues.
+- **Admin CMS Dashboard** - manage courses, lessons, and media directly through an integrated headless **Payload CMS** interface with drafts, version history, scheduled publishing via **QStash** job queues, and **TOTP two-factor authentication**.
 - **Scheduled Course Publishing** — automatically publish courses on schedule with failure detection and admin email alerts.
 - **AI Feedback Classification** — automatically classify lesson feedback by category, importance, sentiment, and spam using **Jev** by [TypeSafe AI](https://typesafe.ai/), with automatic retries.
 - **MCP integration** - a Model Context Protocol server lets AI clients like Claude draft, edit, and review lesson content directly against the CMS.
 - **Stripe Payments** - sell courses with one-time payments using Stripe Checkout.
 - **Hybrid Lesson Delivery (SSR + SSG)** - free lessons are pre-rendered for speed and SEO, while paid lessons use server-side rendering for secure, on-demand access.
 - **Caching & Revalidation** - lesson and enrollment data are cached for performance and automatically refreshed via Payload CMS hooks or Stripe webhook when content or access changes.
-- **Media storage** - dual-bucket setup on AWS S3 / Cloudflare R2: public assets (course posters, free lesson images) served directly from the CDN for speed, and protected assets (paid lesson images) served through presigned URLs restricted to enrolled users, both with auto-generated blur placeholders.
+- **Media storage** - dual-bucket setup on Cloudflare R2: public assets (course posters, free lesson images) served directly from the CDN for speed, and protected assets (paid lesson images) served through presigned URLs restricted to enrolled users, both with auto-generated blur placeholders.
 - **Mux Video Integration** - video uploads through CMS and streaming; paid lessons use signed URLs restricted to enrolled users, free lessons stream publicly.
 - **Rich Lesson Content** - lessons are authored in Markdown with LaTeX math, interactive Desmos graphs, and custom elements like callout blocks, with settings like larger math font or colored symbols.
 - **SEO Optimization** - OG image generation, XML sitemap with per-lesson metadata (images, video thumbnails, duration, descriptions) for published free lessons.
+- **Responsive & Accessible UI** - Responsive layouts, animated hero and icons, theme support, subtle micro-interactions, and `prefers-reduced-motion` support.
 
 ## Development
 
@@ -72,14 +73,19 @@ Environment variables are fully typed and validated for both dev and build. For 
 
 ### Start Databases
 
-Both PostgreSQL (for main app data) and MongoDB (for Payload CMS) run via Docker Compose
+PostgreSQL (for main app data), MongoDB (for Payload CMS) and Redis (for sessions, rate limiting, and cache) all run via Docker Compose.
+
+Redis is accessed through [serverless-redis-http](https://github.com/hiett/serverless-redis-http), so `@upstash/*` packages work as-is.
 
 ```bash
 pnpm docker:dev
 ```
 
 > [!TIP]
-> View Database with Drizzle Studio
+> Browse Redis with [RedisInsight](https://redis.io/insight/) at http://localhost:5540. Add a database using host `redis`, port `6379`.
+
+> [!TIP]
+> View PostgreSQL Database with Drizzle Studio
 >
 > ```bash
 > pnpm db:studio
@@ -159,29 +165,67 @@ pnpm qstash:schedules:dev
 
 ### Using MCP Server
 
-The CMS exposes an MCP server for managing `lessons`, `chapters`, and `courses`
+The CMS exposes an MCP server for managing `lessons`, `chapters`, `courses`, `feedback` (with sensitive data redacted), and custom tools for uploading media.
 
 **1. Generate an API key**
 
-Go to `/admin` → **MCP → API Keys** → **Create New**, enable the required collections/operations, save, and copy the generated key.
+Go to `/admin` → **MCP → API Keys** → **Create New**, enable the required collections, operations, and tools, save, and copy the generated key.
 
 **2. Connect your MCP client**
 
-Claude Code example:
+The recommended way is via [`mcp-remote`](https://www.npmjs.com/package/mcp-remote). Add this to your client's JSON configuration:
 
-```bash
-claude mcp add --transport http Math-Course-CMS http://127.0.0.1:3000/api/mcp \
-  --header "Authorization: Bearer MCP-USER-API-KEY"
+```json
+{
+  "mcpServers": {
+    "Math-Course-CMS": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "http://localhost:3000/api/mcp",
+        "--header",
+        "Authorization: Bearer MCP-USER-API-KEY"
+      ]
+    }
+  }
+}
 ```
 
-Changes will be automatically saved as draft with version control.
+For connections without using `mcp-remote` you can use this configuration format:
+
+```json
+{
+  "mcpServers": {
+    "Math-Course-CMS": {
+      "type": "http",
+      "url": "http://localhost:3000/api/mcp",
+      "headers": {
+        "Authorization": "Bearer MCP-USER-API-KEY"
+      }
+    }
+  }
+}
+```
+
+For more details, see the [Payload MCP plugin docs](https://payloadcms.com/docs/plugins/mcp#connecting-to-mcp-clients).
+
+Changes made through MCP are saved as drafts, so nothing goes live until you publish it in the admin panel. Each save is also stored as a version, which lets you restore an earlier one.
 
 ### Using Desmos Graphs
 
 You can add interactive [Desmos](https://www.desmos.com/calculator) graphs directly in markdown lessons:
 
 ```markdown
-::desmos{url="https://www.desmos.com/calculator/your-graph-id"}
+:::desmos{url="https://www.desmos.com/calculator/ucfegfnhlo" title="Exponential Growth and Decay"}
+The function
+
+$$
+f(t)=a\cdot b^t
+$$
+
+Experiment with different values of $a$ and $b$ to see how they affect the graph.
+:::
 ```
 
 <picture>

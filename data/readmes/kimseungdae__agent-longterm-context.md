@@ -1,0 +1,381 @@
+# agent-longterm-context (ALC)
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/kimseungdae-agent-longterm-context-qyyzav?v=3a8955784970ffeba63295a3dd45cb81)](https://m8ven.ai/mcp/kimseungdae-agent-longterm-context-qyyzav?s=readme) [![Glama MCP server](https://glama.ai/mcp/servers/kimseungdae/agent-longterm-context/badge)](https://glama.ai/mcp/servers/kimseungdae/agent-longterm-context)
+
+**Long-term memory for AI agents in one SQLite file. No LLM calls to store, no embeddings, no server, zero dependencies.**
+
+On [LongMemEval-S](https://github.com/xiaowu0162/LongMemEval) (all 500 questions) Claude Haiku 5.5 answers **92.6%** correctly with this memory, at **$0.0065 per question**. The same model reading the whole history in its prompt scored 92.0% on a 50-question sample at $0.25 per question.
+
+It runs as an MCP server (stdio) or a CLI on Node 22's built-in `node:sqlite`. Raw history is stored append-only and searched lexically. On top of it sits a *current understanding state* that explicit, atomic operations update (`ADD / UPDATE / CONFIRM / REJECT / LINK / BRANCH / MERGE`), with user-confirmed instructions kept apart from what the agent only inferred.
+
+[한국어 README](README.ko.md) · [Changelog](CHANGELOG.md)
+
+Listed on [Glama](https://glama.ai/mcp/servers/kimseungdae/agent-longterm-context): see the tool list and quality score there, and try the server online with the MCP Inspector.
+
+## What it feels like
+
+Your agent forgets everything between sessions. With ALC, what you told it
+weeks ago is still there — in one SQLite file on your machine, with no LLM
+call and no embedding when it was stored.
+
+> **Three weeks ago:** "For this project, always run the tests before committing.
+> And I prefer short commit messages."
+>
+> **Today, new session:** "Commit this fix."
+>
+> The agent recalls both instructions before acting — and keeps what you
+> *confirmed* apart from what it only *inferred*, so a guess never silently
+> becomes a rule.
+
+*(Illustrative example of the recall flow, not a captured session.)*
+
+## Quick install
+
+Requires **Node.js 22.13+**. No npm packages (`npm install` is not needed).
+
+Tell your coding agent:
+
+```
+Clone https://github.com/kimseungdae/agent-longterm-context and install it by following AGENTS.md. Use the bank name my-project.
+```
+
+Or install it yourself:
+
+```sh
+git clone https://github.com/kimseungdae/agent-longterm-context.git
+cd agent-longterm-context
+node bin/alc.mjs doctor          # last line: 모두 통과 (all checks passed)
+claude mcp add agent-longterm-context -- node "$(pwd)/src/mcp.mjs" --bank my-project
+```
+
+Recommended coding setup, the auto-recall hook, and other clients: [Quick install details](#quick-install-details).
+
+## Why use it
+
+- **Within reach of Hindsight, with a quarter of the context and no LLM to store.** Same reader (Haiku 5.5), same prompt, same judge on all 500 LongMemEval-S questions: 89.2% against Hindsight's 90.6% (not a significant difference, p = 0.35) and 74.6% for an embedding baseline, from 12.7k tokens of context against 46.4k. Storing the 500 haystacks took about a minute here; Hindsight's published run took 8.4 hours. [Details](#compared-with-hindsight-and-plain-rag)
+- **Full-history accuracy at a fraction of the cost.** On the same 50 LongMemEval-S questions, Sonnet 5.5 scored 94.0% with this memory and 94.0% with the whole history in its prompt, at $0.086 versus $0.744 per question. Haiku 5.5 scored 94.0% versus 92.0%, at $0.0065 versus $0.254.
+- **Strong with the smallest model.** 92.6% on all 500 questions with Haiku 5.5 (95% CI 90.0–94.6), and 92.0% in a rerun with the current code. Reading only the answer sessions, the same model tops out at 94.8%. The answer rules behind these numbers were written after reading this benchmark's errors. Without them, and before two small ledger changes, the ledger scored 90.0% ([caveats](#limits-and-caveats)).
+- **Storing is free and instant.** No LLM call and no embedding when a message is saved: about 490 messages go in within 0.36 seconds. Nothing leaves your machine until the model reads the result.
+- **Works past the context window.** On LongMemEval-M, about 1.5 million tokens of history per question, Haiku 5.5 answered 87.0% of a 100-question sample with a 32k ledger.
+- **Nothing to run.** One SQLite file per bank, Node 22's built-in `node:sqlite`, zero npm dependencies, no server and no vector database. An MCP server and a CLI.
+- **It says what it did not show.** The ledger ends with the sessions that did not fit the budget, and cut messages carry their full length, so the model knows when to look further instead of guessing.
+- **Keeps what the user said apart from what the agent guessed.** Every state item is `confirmed` or `inferred`, changes are versioned, raw history is append-only, and any past state can be rebuilt.
+- **Every number can be checked.** Every answer of every run is published, and the retrieval metrics run for free without an LLM.
+
+## Benchmark: LongMemEval
+
+![LongMemEval-S: accuracy and answer cost per question, this memory vs. the whole history in the prompt](bench/longmemeval/chart.svg)
+
+[LongMemEval](https://github.com/xiaowu0162/LongMemEval) (ICLR 2025) asks 500 questions about a user's past chat sessions. In the S set each question comes with about 48 sessions (~490 messages, ~115k tokens). Every message was stored as a raw event with **no LLM call**. To answer, the question itself is searched and the result, a 16k-token *memory ledger*, is attached to the prompt. That is what the shipped `UserPromptSubmit` hook does. The model can search or expand further with two tools.
+
+### Results
+
+| LongMemEval-S, final configuration | Haiku 5.5, **all 500 questions** | Sonnet 5.5, 50-question sample |
+|---|---|---|
+| **Accuracy** | **92.6%** (463/500) | **94.0%** (47/50) |
+| 95% confidence interval | 90.0–94.6 | 83.8–97.9 |
+| single-session-user | 96.9% (62/64) | 100% (6/6) |
+| single-session-assistant | 100% (56/56) | 100% (5/5) |
+| single-session-preference | 86.7% (26/30) | 66.7% (2/3) |
+| multi-session | 85.1% (103/121) | 91.7% (11/12) |
+| knowledge-update | 100% (72/72) | 100% (7/7) |
+| temporal-reasoning | 92.1% (117/127) | 92.3% (12/13) |
+| abstention (unanswerable) | 90.0% (27/30) | 100% (4/4) |
+| Mean answer cost per question (list price) | **$0.0065** | $0.086 |
+| Median input tokens per question | 31.5k | 31.4k |
+| Median latency | 7.6 s | 4.7 s |
+| LLM calls to store ~490 messages | **0** (median 0.36 s) | **0** |
+
+**Against the whole history in the prompt** (same 50 questions, same answer model, same judge):
+
+| | agent-longterm-context | Full history in prompt |
+|---|---|---|
+| Sonnet 5.5 | 94.0% (47/50) at $0.086 | 94.0% (47/50) at $0.744 |
+| Haiku 5.5 | 94.0% (47/50) at $0.0065 | 92.0% (46/50) at $0.254 |
+| Median input tokens | 31k | 168k |
+
+The accuracy is the same within the noise of 50 questions, and the answer costs 8.6 times less with Sonnet and 39 times less with Haiku. The full-history baselines were run without the answer rules described below. They also stop working once the history no longer fits in the context window.
+
+### How the score was built
+
+Each row is a measured run on all 500 questions with Haiku 5.5, except the first.
+
+| Step | Accuracy | What changed |
+|---|---|---|
+| v0.1 | 68.0% (50 questions) | The agent searches by itself. Hits are 140-character snippets, scored by the number of matching words |
+| Ranked search + auto-recall | 84.2% | BM25 fused with rarity-weighted word coverage. The question itself is the query, so the model no longer has to pick search words |
+| **User ledger** | 90.0% | Matched sessions are shown whole on the user's side, in date order, with "N days ago" on each session |
+| **Answer rules** | **92.6%** | Six rules for answering from memory, shipped as a skill. This run also has two small ledger changes made after the 90.0% run |
+| Ceiling: answer sessions only | 91.4% without rules, 94.8% with | Perfect retrieval. The gap that is left belongs to the reader, not to the memory |
+
+With the final configuration, the ledger showed **every** evidence message for 460 of the 470 answerable questions, and the model got 94.1% of those right. For the 10 questions where some evidence was missing, it got 30%.
+
+**With a 4k ledger** (the hook default before 0.7.0) the same configuration scored **88.0% and 89.2%** in two runs. The ledger showed every evidence message for 403 of the 470 answerable questions; the model got 94 to 96% of those right and 48 to 49% of the other 67. At 4k most errors come from evidence that did not fit, at 16k from reading. These two runs stored sessions under neutral aliases, not the dataset's session names ([details](bench/longmemeval/README.md#the-4k-ledger-2026-12-07)).
+
+### What the memory contributes, measured without an LLM
+
+*Evidence completeness* is the share of questions for which every evidence message appears in the recall output at a given token budget. It needs no model and no money, and it runs on the whole set in minutes: `node bench/longmemeval/retrieval.mjs`.
+
+| Token budget of the ledger | 4k | 8k | 16k | 24k | 32k | 48k |
+|---|---|---|---|---|---|---|
+| **S**: ~48 sessions, ~490 messages per question | 86.6% | 94.3% | 97.9% | | | |
+| **M**: ~475 sessions, ~4,900 messages per question | 71.7% | 83.6% | 88.5% | 91.7% | 93.4% | 95.1% |
+
+The M set is about 1.5M tokens per question, more than the context window of the models used here, so there is no full-history baseline for it. Storing one M history takes about 3 seconds with no LLM call, and a search takes about 0.2 seconds.
+
+**LongMemEval-M with an LLM** (stratified 100-question sample, Haiku 5.5, same answer rules):
+
+| Ledger budget | Accuracy | 95% confidence interval | multi-session | Median input tokens | Answer cost per question |
+|---|---|---|---|---|---|
+| 16k | 82.0% (82/100) | 73.3–88.3 | 50.0% (12/24) | 32.2k | $0.0075 |
+| 32k | 87.0% (87/100) | 79.0–92.2 | 62.5% (15/24) | 53.9k | $0.0139 |
+
+The same 100 questions scored 91/100 on S at 16k. With ten times more history, 7 of the 9 questions lost at 16k are multi-session questions, where one missing session breaks a count. Session-level ranking was built to close this gap; measured on the real ledger it helped less than expected (see below).
+
+### The three ideas
+
+1. **Ranked lexical search, no embeddings.** Two rankings are fused with RRF: SQLite FTS5 BM25 over a Porter-stemmed word index, and the sum of rarity weights of the query words a message contains. Korean words go through a trigram index, because particles attach to nouns. On S, answer sessions ranked in the top 10 for 90.9% of the questions. v0.1 reached 31.9%.
+2. **The user ledger.** Showing each hit as an excerpt cuts the evidence: with excerpts, 45 of 74 wrong answers had an evidence message that was never displayed. The ledger shows every matched session instead, with all of the user's messages in full (they are 94% of the evidence and 13% of the text), the assistant's replies only where they matched, sessions in date order with the weekday and "N days ago", and a closing line that lists what did not fit.
+3. **Answer rules.** With perfect evidence Haiku still missed 43 of 500, mostly by hedging a count, answering a recommendation generically, or treating "never mentioned" as zero. Six rules recovered 17 of those 43. They ship in [skills/agent-longterm-context/SKILL.md](skills/agent-longterm-context/SKILL.md).
+
+### Limits and caveats
+
+- **The Sonnet number is a 50-question sample.** One question moves it by 2 points. A partial Sonnet run with an earlier wording of the rules scored 92.3% on 222 questions, where Haiku scored 89.6% on the same questions.
+- **The answer rules were written after reading errors on this benchmark**, not on a held-out split. Two later rewordings were tried and dropped because they scored lower. Answers also vary from run to run: when 17 wrong Sonnet answers were simply rerun, 12 came out right. Treat differences under 2 points as noise. Three full 500-question runs of the final configuration scored 92.6%, 90.8% and 92.0%, with small ledger changes between them; between two of those runs, 339 questions got the same ledger and 16 of them still changed verdict.
+- **The judge is Claude Sonnet 5.5** with the official LongMemEval judge prompts. The paper used GPT-4o. Each question was run once.
+- **Lexical search misses different wording.** For 6 of the 470 answerable S questions the answer session shares no search word with the question ("siblings" versus "my brother"). The same happens when the question names a category and the history names only its members. The model can search again with other words, but there is no semantic search. The 6 come from the same questions the search was developed on, and LongMemEval questions mostly reuse the user's words. On a held-out set of 430 paraphrased questions, the 8k ledger showed all the evidence for 49.5% of them. With the original wording it was 90.9%. One retry with agent-written keyword sets (`queries`) brought it back to 91.6%, at twice the tokens. In a pre-registered follow-up, 2–3 keyword sets written before any search and sent with the first call gave 87.7% on the paraphrases. On the original wording they raised 90.9% to 93.7%, in one 8k ledger and without losing evidence. So every `context_recall` should carry `queries`. Widening the hook's own search with words from its top results (pseudo-relevance feedback, no model) was rejected: it reached +3.7 points on paraphrases and −1.9 on the original wording. The paraphrases were written to avoid the evidence's words, so this is a stress test, and the retry model often guessed the original words back. How often a real agent retries is not measured yet ([method and results](bench/longmemeval/paraphrase-preregistration.md)).
+- **Longer histories need a larger budget**, as the M row shows. An offline experiment (118 M questions, a simplified model of the ledger) suggested that adding session-level BM25 to the session ranking would raise evidence completeness from 87.3% to 93.2% at 8k. Implemented on the current ledger (no schema change) and measured on all 470 answerable M questions, it did not reach its pre-registered target: 83.4% → 84.9% at 8k (p = 0.12) and 88.3% → 89.1% at 16k. At 4k it rose from 70.2% to 73.2% (p = 0.024), but 4k was not the pre-registered metric. It is not shipped ([#7](https://github.com/kimseungdae/agent-longterm-context/issues/7)).
+- **Token budgets are character-based estimates.** For this data the real token count was about 1.4 times the estimate, and the Claude Code CLI adds about 10k tokens of its own to every call, the baselines included.
+- **Other systems publish their own numbers.** Hindsight, for example, reports 83.6–91.4% depending on the answer model in its technical report (arXiv 2512.12818) and 94.6% on its public page. Those runs used different answer and judge models, so they are not directly comparable with the tables above.
+- This benchmark exercises raw-history recall only. The state operations are not used in it.
+
+How to reproduce, the judge prompts, and every answer of every run: [bench/longmemeval/](bench/longmemeval/).
+
+---
+
+## Quick install details
+
+Requires **Node.js 22.13+**. No npm packages (`npm install` is not needed).
+
+### Let your agent do it
+
+Tell your coding agent:
+
+```
+Clone https://github.com/kimseungdae/agent-longterm-context and install it by following AGENTS.md. Use the bank name my-project.
+```
+
+The agent-facing steps are in [AGENTS.md](AGENTS.md): numbered commands, how to verify each one, and the rules for using the tools.
+
+### Recommended coding setup (v0.8.0)
+
+Copy [examples/config.json](examples/config.json) to `~/.agent-longterm-context/config.json` and replace the path with your home or project folder (`auto-recall` also uses these defaults out of the box):
+
+```json
+{
+  "banks": { "/ABSOLUTE/PATH/TO/YOUR/HOME": "agents" },
+  "recall": {
+    "ledger": "focus",
+    "budget": 8000,
+    "laterBudget": 8000,
+    "maxChars": 9500,
+    "projectScope": "prefer",
+    "injectConfirmed": true,
+    "laterMode": "pointers"
+  }
+}
+```
+
+ALC itself makes **zero LLM calls** and attaches this ledger to whichever model your client already uses (higher-tier models such as Opus, Sonnet, or `gpt-6.2-sol` read the same ledger directly; on LongMemEval-S 50-question `focus @6k` evaluations, lightweight readers also scored 88.0% with `gpt-6-luna` (`low`) and 86.0% with `claude-haiku-5-5`).
+
+### Install it yourself
+
+```sh
+git clone https://github.com/kimseungdae/agent-longterm-context.git
+cd agent-longterm-context
+node bin/alc.mjs doctor          # last line: 모두 통과 (all checks passed)
+npm test                         # optional
+
+# register with Claude Code (this project only)
+claude mcp add agent-longterm-context -- node "$(pwd)/src/mcp.mjs" --bank my-project
+```
+
+Then add the auto-recall hook, which is the configuration the benchmark measures. In the project's `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "node \"<REPO>/bin/alc.mjs\" auto-recall --bank my-project --log --budget 8000" } ] }
+    ]
+  }
+}
+```
+
+Every message the user sends is searched first and the ledger is attached, and `--log` stores the message for later sessions. The default first-prompt budget is 8,000 (4,000 before 0.7.0). Across 4k–32k, 8k is where the gain per extra token drops: the share of answerable LongMemEval questions whose evidence is fully shown goes 85.7% → 94.0% (S) and 70.2% → 83.4% (M) from 4k to 8k, then rises about 4 times more slowly per token (S 98.1%, M 88.3% at 16k). At 4k, answer accuracy was 88.0–89.2% against 92.0–92.6% at 16k. The benchmark used 16,000. [docs/clients.md](docs/clients.md) covers other clients (Codex, Cursor), scopes, and a SessionStart hook that injects the state. Since 0.6.0 the hook recalls in full once per session (`recall.firstPromptOnly`, default on). Later prompts search again and attach only new past context that matches strongly (weight ≥ `laterMinWeight`, which by default grows with bank size from 4.5 to 20; at `laterBudget` 8000); otherwise a one-line reminder to use `context_recall`. On a later prompt, a stored item is attached in full only if it shares at least two distinct words with the prompt, and at most 3 such items are attached per prompt. Every other match is listed as a one-line pointer (`#id subject`), up to 5, and then `+N more`. A pointer is shown once per session. On a time-blocked replay of 150 real prompts, this attached 114 items in full instead of 252 (15.3k instead of 33.0k tokens), and no matching item was dropped without a pointer or count, against 167 before ([CHANGELOG](CHANGELOG.md#091--2026-12-11)). On real sessions this attaches about 72% less than recalling on every message; when it attaches, accuracy matches every-prompt recall on LongMemEval (92.0% vs 93.8%) and multi-turn LoCoMo (92.0% vs 92.0%). Set `"firstPromptOnly": false` in `<ALC_HOME>/config.json` or pass `--every-prompt` to recall in full on every message. The first prompt also starts with the end of the most recent human session of the same git project (last requests and final answers, at most `continuationBudget` 1,400 tokens), whatever the prompt says; replaying real transcripts, first-prompt search never brought back the work being continued, and this block did in 8 of 9 sessions. Turn it off with `"continuation": false`. All evaluations: [bench/session-recall/README.md](bench/session-recall/README.md).
+
+You can also use it from the CLI only:
+
+```sh
+node bin/alc.mjs log    --bank my-project --role user --text "Let's use SQLite for the DB" --session s1
+node bin/alc.mjs recall --bank my-project "which DB are we using?"
+node bin/alc.mjs apply  --bank my-project --event-role user --event-text "Let's use SQLite for the DB" \
+  --ops '[{"op":"ADD","kind":"decision","subject":"storage","body":"Use SQLite","certainty":"confirmed"}]'
+node bin/alc.mjs state  --bank my-project --budget 1500
+```
+
+### Bring in existing memory
+
+`alc migrate` copies memory you already have. It only shows the plan until you add `--apply`, and running it again adds nothing new.
+
+```sh
+node bin/alc.mjs migrate all                       # plan: Claude Code memory files, Hindsight, past transcripts
+node bin/alc.mjs migrate claude-memory --apply     # ~/.claude/projects/*/memory/*.md → state items
+node bin/alc.mjs migrate hindsight --apply --map project:WEB=web   # Hindsight core pages → inferred state items
+node bin/alc.mjs migrate transcripts --apply       # Claude Code and Codex transcripts you ran yourself → raw history
+```
+
+- **claude-memory**: `feedback` and `user` memories become confirmed items, `project` and `reference` memories become inferred items. The bank comes from the project's work folder.
+- **hindsight**: only core pages (component, concept, convention, decision) move, as inferred `fact` items. Feature-work pages stay behind: on 69 real coding questions they raised accuracy only from 11.6% (no memory) to 15.9%. The full pages are saved to `<ALC_HOME>/migrate/`. `--map` routes a Hindsight bank or tag to a bank.
+- **transcripts**: only sessions a person opened (Claude Code CLI, desktop, or IDE; Codex TUI/CLI). Runs started through the SDK (`claude -p`, entrypoint `sdk-*`) or `codex exec`, and Codex subagents, carry no user words and repeat what the parent session already holds, so `--include-automated` is opt-in.
+- Banks follow the hook rule: `--bank` > `ALC_BANK` > folder mappings in `config.json` (with mappings, only mapped folders are imported) > `default`. An edited source updates its item instead of adding a new one, and items a user rejected, replaced, or confirmed are left alone. A state item already migrated into another bank stays there and is updated there (`다른 뱅크에 있음`); if another bank cannot be read, nothing is written.
+- **Before `--apply`**: map each project folder to its bank in `config.json` first. Hooks with a per-project `--bank` alone do not tell migrate where a folder belongs, so everything lands in `default`. Transcript import is tracked per bank, so changing a mapping after importing transcripts imports them again into the new bank. If a hook already logs prompts (`auto-recall --log`), migrated transcripts repeat those prompts.
+
+Tool output is currently written in Korean (section titles and labels such as `10일 전`, "10 days ago"). The benchmark ran with these labels.
+
+---
+
+## Concepts
+
+### 1. Raw history, ranked search, and the ledger
+
+Raw events are append-only: triggers forbid updating or deleting them. `context_recall` searches state items, probes, and raw events, and returns the raw events as a ledger (see *The three ideas* above). `context_read` expands a message to its full text with the neighbouring turns. Search is lexical, in English and Korean. It is not semantic.
+
+**Ticket continuation and handoff notes (0.9.6).** When a board starts a prompt with `[티켓 세션 DEMO-42]`, the previous-session block looks for work on the same ticket in the same project. A new ticket with no previous session starts without that block. Ordinary sessions continue from ordinary sessions. Recall shows a matching excerpt from a long handoff note. Use its event ID with `context_read` to expand it.
+
+**Historical recall (0.9.5).** When a passage recurs in multiple projects or on different dates, `focus` can return the occurrence within the requested scope. An older commit hash remains searchable even if a later deployment message changes only the hash. Back up your bank before upgrading and restart your MCP client. On first open, existing banks rebuild the passage index from their original events (schema 4). The rebuild took 9.4 to 19.9 s on a 489 MB bank copy, which can exceed hook timeouts: 15 s for `UserPromptSubmit` in `examples/claude-settings.json`, and 10 s for recall in the Pi and Hermes integrations. A killed rebuild rolls back, so the bank stays at schema 3 and the next hook tries again. Open a large bank once outside a hook (`node bin/alc.mjs state --bank <BANK>`) before you restart your clients. The upgrade is one-way: older versions cannot open a schema 4 bank, so restore the backup to go back.
+
+**Template lines (0.9.4).** Relay headers and session instructions that a bot repeats on every user message are not content. The auto-recall hook drops a line from the query when three or more earlier user messages start with the same words. A line right next to such a line (blank lines skipped) is also dropped when it repeats only twice, or when it is a short label such as "User comment:". When raw messages go into the recall ledger, lines of five or more words that occur in three or more of the latest 400 user messages or notes are folded into one `[N template lines folded]` marker (shown in Korean), and a message that matched only on such lines is left out. A message is not folded when nothing would remain. Stored events are unchanged; `context_read` shows the full text. Digits count as one word, so lines that differ only in a time, an id or a ticket number are the same template.
+
+### 2. Current understanding state and state operations
+
+The state is updated incrementally when something is written, and at read time it comes first. An item is one of `constraint / goal / decision / preference / fact / intent / question`. It holds conditions, criteria, and open issues, not just conclusions.
+
+| Operation | Behaviour |
+|---|---|
+| `ADD` | New item |
+| `UPDATE` | Creates a new version and marks the old one `superseded`; the lineage is kept |
+| `CONFIRM` | Turns an `inferred` item into a `confirmed` one |
+| `REJECT` | Rejects an item or abandons a branch. A reason is required. Nothing is deleted |
+| `LINK` | Relation between items (`causes` `depends_on` `supports` `contradicts` `related`) |
+| `BRANCH` / `MERGE` | Explore an alternative on a branch, then merge it into main. The merge is refused as a conflict if main changed after the branch was made |
+
+All operations in one call are applied **atomically**: if one fails, all are rolled back. Every operation is logged. From that log you can rebuild the state at any past time (`STATE at`) and the difference between two times (`DIFF`). See [docs/context-state-engine.md](docs/context-state-engine.md) and [docs/implementation.md](docs/implementation.md).
+
+### 3. Confirmed vs inferred
+
+Every item carries a `certainty` (`confirmed` | `inferred`), and there is no default. The state output shows the two in separate sections. Inferred items are marked "not confirmed by the user; do not treat as fact".
+
+**Provenance check (0.9.3).** Confirmed items are injected at the start of every session. Text an agent read in a tool result or a web page must therefore not be stored as a confirmed user rule. The auto-recall hook (`--log`) and the transcript import mark the user messages they store as trusted (`event_trust`). The check is on once the bank holds a trusted user message from the hook (`--log`). The transcript import marks messages only after the turn ends, so with the import alone a same-turn confirmed write that quotes the user verbatim would also be downgraded. Once the bank holds one hook-logged message, the check stays on for every client of that bank: use `--log` on every client that shares a bank, or on none. If clients differ, or `--log` was dropped later, set `"provenance": "off"` in `<ALC_HOME>/config.json` and restart the MCP client (the MCP server reads the config once at startup). When the check is on, a confirmed `ADD` or `UPDATE` through `context_apply` needs a source the user actually typed. The source is either a trusted message id in `events`, or an `event` whose every line occurs in a trusted user message. Quotes, spacing, case and a leading `[tag]` are ignored in that comparison. Otherwise the item is stored as `inferred`, which is not auto-injected, and the result says so. `CONFIRM` without such a source is refused. Messages written through `context_log` or `context_apply` are never trusted. The check proves that the cited words came from the user. It does not prove that the item's body restates them faithfully: the history shows both side by side. Banks without a hook-logged message are not checked. Messages stored before 0.9.3, and messages that the Pi and Hermes integrations store with `alc log`, are not marked as trusted, so with the check on their confirmed writes are stored as inferred. Measured on the author's bank: of the 44 confirmed operations agents wrote before this check, 21 pass and 23 would have been stored as inferred. Of those 23, 8 quoted the user and then added the agent's own note in the same quote (the note now goes in `reason`). 10 were answers to a question tool, which the transcript import already captures as confirmed. 4 predate message logging. 1 cited the agent's own note.
+
+### 4. Failure-first index (probes)
+
+A question the state could not answer, or answered wrongly, is stored as a probe and linked to the item or event that held the answer. When a similar question comes later, search points there. See [docs/failure-first-index.md](docs/failure-first-index.md).
+
+### 5. Level of detail and token budget
+
+Only the resolution that is needed gets loaded: item summary → change history → raw text. Output is filled in priority order within a token budget, and whatever did not fit is reported, never dropped silently. See [docs/associative-memory.md](docs/associative-memory.md).
+
+## Tools (MCP and CLI)
+
+| Tool | What it does |
+|---|---|
+| `context_recall` | Ranked search over items, probes, and raw events. Raw events come back as a ledger, with time range and budget. `queries` adds keyword sets the agent chooses (synonyms, broader or narrower terms, concrete names). Since 0.9.2 the tool description, server instructions and hook reminder ask for 2–3 sets on every call, from the first one ([measured](bench/longmemeval/paraphrase-preregistration.md#follow-up-results-2026-12-11)); `skip_sessions` leaves out sessions already seen |
+| `context_read` | Full text of raw events plus the neighbouring turns of the same session |
+| `context_log` | Records a raw event only |
+| `context_state` | Current (or `at` a past time) understanding state, within a token budget |
+| `context_apply` | Applies several state operations atomically and links the triggering `event` as their source |
+| `context_history` | All versions of an item, with its operations, reasons, relations, and sources |
+| `context_probe` | Registers an unanswered question and links where the answer was |
+| `context_diff` | State difference between two times |
+
+The CLI adds `alc auto-recall` for the hook. Input formats are in [AGENTS.md](AGENTS.md) §3, and behaviour details are in [docs/implementation.md](docs/implementation.md).
+
+---
+
+## Compared with Hindsight and plain RAG
+
+### Measured: same reader, different memory
+
+Published accuracies cannot be compared when the answer models differ. Hindsight's 94.6% on LongMemEval-S in the [Agent Memory Benchmark](https://github.com/vectorize-io/agent-memory-benchmark) (AMB) was answered by Gemini 3.1 Pro. So here only the memory changes. AMB publishes, for every question, the exact context each system retrieved. That context, and this repository's 16k ledger, went into AMB's own LongMemEval answer prompt (copied verbatim), were answered by Claude Haiku 5.5, and were scored by the official LongMemEval judge prompts with Sonnet 5.5. All 500 LongMemEval-S questions, 2026-12-07.
+
+| | agent-longterm-context | Hindsight | hybrid-search (AMB baseline) |
+|---|---|---|---|
+| **Accuracy** | **89.2%** (446/500) | **90.6%** (453/500) | **74.6%** (373/500) |
+| 95% confidence interval | 86.2–91.6 | 87.7–92.9 | 70.6–78.2 |
+| Context per question (mean, chars / 4) | **12.7k tokens** | 46.4k tokens | 26.0k tokens |
+| Work done to store | SQLite inserts, no LLM, no embedding | LLM extraction | Dense + sparse embeddings |
+| Time to store all 500 haystacks | **1.1 min** (measured here, one laptop) | 8.4 h (published AMB run) | 16.1 h (published AMB run) |
+| Retrieval per question (median) | 22 ms (in process) | 675 ms (published, over HTTP) | 1,218 ms (published) |
+
+- **Against Hindsight the gap is not statistically significant.** On the same 500 questions Hindsight alone was right on 24 and this memory alone on 17 (exact McNemar p = 0.35). The reader got 3.6 times less text from this memory.
+- **Against the embedding baseline the gap is large and significant:** 99 questions only this memory got right, 26 only hybrid-search did (p = 3.2 × 10⁻¹¹), mostly temporal reasoning (92.9% vs 44.9%) and knowledge updates (100% vs 70.8%).
+- **Where Hindsight is ahead:** single-session preference (56.7% vs 36.7%, 30 questions) and multi-session (86.0% vs 82.6%). Hindsight's extracted facts summarize what the user likes; the ledger shows raw messages, found by their words.
+- **What changed since the first run.** The first run of this comparison, with the 0.2.0 ledger, scored 88.2% (31 vs 19 against Hindsight, p = 0.12). The ledger now shows the top-ranked assistant reply, and assistant replies only a little longer than an excerpt, in full. Single-session assistant went from 92.9% to 98.2%; overall the two runs are within noise (15 vs 10, p = 0.42).
+
+Caveats. In Hindsight's own run Gemini read the JSON of Hindsight's recall response; here the reader gets the `context` string AMB stored, which carries the same facts in a different layout. All three used the question date AMB used (midnight UTC). Store and retrieval times are not from the same machine. The 22 ms is for LongMemEval haystacks (about 50 sessions of chat per question). On the author's real coding bank (2,663 messages, many of them long pasted outputs, 3,791 passages), the same `recall` call over the last 293 user prompts took 470 ms at the median, 1.6 s at the 95th percentile and 2.0 s at the 99th (in process, one laptop, two runs). The slow cases are long pasted prompts: the 95th-percentile prompt was 5,200 characters. With this repository's own answer rules instead of AMB's generic prompt, the same ledger scores 92.0–92.6% (see above). Every answer is in [bench/longmemeval/results/](bench/longmemeval/results/), and the method in [bench/longmemeval/README.md](bench/longmemeval/README.md#same-reader-different-memory).
+
+### Design
+
+[Hindsight](https://github.com/vectorize-io/hindsight) is an open-source (MIT) agent memory system. The Hindsight column below summarizes its public docs; this repository has not verified it.
+
+| Aspect | Plain RAG | Hindsight (public docs) | agent-longterm-context |
+|---|---|---|---|
+| LLM calls to store | Embedding calls | LLM extraction for every retained message batch | **None.** Plain SQLite inserts |
+| What is stored | Document chunks | Facts, time, entities, relations, observations, mental models | Raw events, plus state items (kind, subject, body, certainty) |
+| Search | Semantic | Semantic + BM25 + graph + temporal, rank fusion, cross-encoder rerank | Lexical only: BM25 + rarity-weighted coverage, fused |
+| What the model reads | Top chunks | Retrieved facts | A ledger: matched sessions with the user's side in full, in date order |
+| Inferred vs confirmed | No distinction | Not found in the public summary | `certainty` is required; switched with `CONFIRM` / `REJECT` |
+| History | Overwrite or append | Observations keep evidence and change history | Version lineage, operation log, and raw events; past states can be rebuilt |
+| Runtime | Vector DB | PostgreSQL + pgvector, MCP endpoint | One SQLite file per bank, MCP stdio, zero dependencies |
+
+## Status
+
+| | |
+|---|---|
+| Implemented | SQLite store (events, items, operations, relations, branches, probes). Ranked search and the user ledger. Auto-recall hook. Atomic application of all 7 state operations. Confirmed/inferred split. Past state and diff. Korean and English lexical search. Approximate token budget. MCP stdio server (no SDK). CLI. Install doctor |
+| Verified | 181 tests. LongMemEval-S on all 500 questions with Haiku 5.5, a 50-question sample with Sonnet 5.5, retrieval metrics on S and M |
+| Not yet verified | Whether the state operations improve judgment over raw-history search on real long-term conversations. The benchmark stores raw history only |
+| Left out | Semantic search, automatic extraction, multi-hop CAUSE/EFFECT, an operator DSL, nested branches, a raw-event retention policy ([details](docs/implementation.md)) |
+
+## Roadmap
+
+1. **Answer accuracy at the 8k default budget.** At 8k the ledger shows every evidence turn for 94.0% of answerable LongMemEval-S questions, but answer accuracy has not been measured there. Session-level ranking ([#7](https://github.com/kimseungdae/agent-longterm-context/issues/7)) gained only at 4k, which was not the pre-registered metric; it is on hold now that the default is 8k.
+2. **Full 500 questions with Sonnet**, and the full-history baseline with the same answer rules.
+3. **State operations on the benchmark**: measure state + raw search against raw search alone, especially on knowledge-update and temporal questions.
+4. **Retrieval misses in real sessions.** The paraphrase stress test is done (see *Limits and caveats*). Still open: label 50–60 later prompts from real sessions with the stored items they needed, and report pointers and missed items as a pair; and measure how often an agent actually sends `queries` now that the tool asks for them on every call. With telemetry on, each tool call is logged to `<ALC_HOME>/logs/tool-calls.jsonl` with the number of keyword sets but not the query text.
+5. **Scale.** Recall latency and the later-prompt gate at 100k–300k messages. The gate reaches its cap of 20 at about 44k passages.
+6. English tool output, and more baselines at the same answer model and memory budget.
+7. Feature candidates, added only if evaluation shows they are needed: a semantic search path, multi-hop relations, point-in-time indexes.
+
+All results are published as measured, including failures and unfavourable numbers.
+
+## Docs
+
+The design docs are in Korean.
+
+- [docs/overview/alc-overview.pdf](docs/overview/alc-overview.pdf) — architecture and principles with diagrams, every experiment so far, comparison tables (Korean; updated on every major release)
+- [CHANGELOG.md](CHANGELOG.md) — release notes
+- [AGENTS.md](AGENTS.md) — install steps and tool rules for agents
+- [bench/longmemeval/](bench/longmemeval/) — benchmark runner, judge prompts, raw results
+- [docs/clients.md](docs/clients.md) — Claude Code, Codex, and Cursor setup; hooks
+- [docs/implementation.md](docs/implementation.md) — spec (data model, operation semantics, search, ledger, budget, MCP)
+- [docs/context-state-engine.md](docs/context-state-engine.md) — context state engine design
+- [docs/failure-first-index.md](docs/failure-first-index.md) — failure-first index
+- [docs/associative-memory.md](docs/associative-memory.md) — associative memory, LOD, query operators
+- [docs/experiments.md](docs/experiments.md) — earlier synthetic experiments and their limits
+- [skills/agent-longterm-context/SKILL.md](skills/agent-longterm-context/SKILL.md) — Claude Code skill: tool rules and the answer rules
+
+## License
+
+MIT — [LICENSE](LICENSE). Copyright (c) 2026 kimseungdae

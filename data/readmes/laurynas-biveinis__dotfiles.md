@@ -100,7 +100,7 @@ Unfortunately, that is not always possible.
 
 #### Packages bundled with Emacs
 
-tramp ts which-key
+tramp treesit which-key
 
 ### Improvements, fixed annoyances, and bug workarounds
 
@@ -121,8 +121,17 @@ tramp ts which-key
   project's worktree with `gitrmworktree`, which also deletes the branch
   locally and, when configured, on its external remote. Default removal requires
   a linked worktree root on a branch merged into local `master`. Uncommitted
-  changes, locks, and populated submodules with private commits or stashes block
+  changes and locks block removal, as do private commits or stashes in populated
+  submodules and in repositories retained after deinitialization or removal.
+  The check covers the worktree's modules directory and those of populated
+  submodules, including embedded ones with their own `.git` directories.
+  Unreadable, symlinked, or stray non-directory entries there also block
   removal. Ignored files are still removed.
+  Submodule commits must be reachable from a remote-tracking branch or
+  an advertised branch or tag. Remote-tracking branches don't count if
+  any remote has a local path.
+  Per-worktree refs (`refs/worktree/`, `refs/bisect/`, `refs/rewritten/`) also
+  block removal.
   A prefix argument passes `--force`, bypassing every script safety check and
   skipping pull/fetch. This can discard local and remote work. Forced detached
   removal skips branch deletion. Git operation failures are still reported;
@@ -138,7 +147,7 @@ tramp ts which-key
   Without `--force`, the pull remote is used only for a matching upstream or a
   same-name remote-tracking branch already contained in the local branch.
   With no external push remote, removal uses the current local `master` without
-  contacting remotes.
+  contacting the parent repository's remotes.
   Otherwise, default removal checks the actual push destination for work absent
   from `master` and uses a deletion lease to protect concurrent remote updates.
   Multiple push URLs, or a push URL rewritten again during verification, are

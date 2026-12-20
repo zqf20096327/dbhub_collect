@@ -2,7 +2,7 @@
 oneM2M IoT Server Platform
 
 ## Version
-3.1.3
+4.0.1
 
 Mobius is actively maintained and keeps being updated. [Mobius4](https://github.com/iotketi/mobius4) is a **separate edition** of Mobius built for AI integration; it is not the successor of this project. Use Mobius for a standard oneM2M IN-CSE, and Mobius4 when you need the AI integration layer on top of oneM2M.
 
@@ -17,6 +17,153 @@ A single page per language covering the whole path from first install to daily u
 - **Installation** — the two routes, MySQL and SQLite, and what each one needs
 - **Running** — the first-start wizard, the settings commands, sealed secrets, the admin console, and what each exit code means
 - **Usage** — worked `curl` examples from registering an AE through storing data, discovery, subscriptions and access control
+
+## What's New in 4.0.1
+
+### Periodic jobs
+- The retention sweep and the counter reconcile run in a process of their own, which the master starts and keeps running. In 4.0.0 they ran inside the master, where a job that stopped responding stayed stopped until Mobius was restarted as a whole.
+- When a job makes no progress for `latchStaleMs` (15 minutes by default), that process exits and the master starts a new one. The workers are not affected. `latchStaleMs` takes `0` (off) or 180000 and above; a smaller value left in `conf.json` is treated as 180000.
+- With MySQL this process has a connection pool of its own, so Mobius uses one pool more than before. The value Mobius computes for `max_connections` at start includes it.
+
+### Counter reconcile
+- The reconcile after a start and once a day reads the contentInstance index once per container and looks closer only when the stored counters differ. On a database with containers of several hundred thousand entries, the check of those containers no longer runs into its time limit, and a full pass takes less time.
+
+### Upgrading from 4.0.0
+1. There is no schema change and no new dependency. Get the code and restart Mobius.
+2. From 3.2, follow [Upgrading from 3.2](#upgrading-from-32); the steps are the same.
+
+## What's New in 4.0.0
+
+Mobius 4.0.0 follows oneM2M Release 3 (TS-0001 V3, TS-0004 V3, TS-0009 V3). Responses, result codes and notifications change, so read [Upgrading from 3.2](#upgrading-from-32) before replacing a running server.
+
+### Release 3
+- Every response carries `X-M2M-RVI` with the release this CSE follows: the `releaseVersion` key of `conf.json`, default `3`. Requests of any release are accepted, and a request without `X-M2M-RVI` is treated as release 1. The `srv` of the CSEBase lists `1`, `2`, `2a` and `3`.
+- The optional attributes Release 3 adds (`daci`; AE `esi`, `mei`, `regs`, `trps`, `scp`, `tren`, `ape`; and those of remoteCSE, accessControlPolicy, contentInstance, locationPolicy, group, node, semanticDescriptor and flexContainer) are stored and returned. Mobius does not act on them.
+- multimediaSession is resource type 46 with `soi`, `osd`, `asd` and `sst` (`1` offline, `2` online), and its parent AE needs `scp`.
+- A container no longer takes `li` in a create or an update (`400`), as Release 3 defines.
+- `rcn=9` (modified attributes) works for create and update. `drt=2` makes a discovery return resource identifiers instead of paths. `-` can stand for the CSEBase name in an address.
+- Non-blocking requests: `rt=2` with `X-M2M-RTU` is answered at once with `202` (`1002`), and the result is sent to those addresses as `m2m:rsp`. `rt=1`, and `rt=2` without `X-M2M-RTU`, get `501`.
+
+### Result codes
+
+| Case | 4.0.0 | 3.2 |
+|---|---|---|
+| Registering an AE-ID that is already registered | `403` / `4117` | `409` / `4106` |
+| XML or CBOR request body | `415` / `4015` | `400` / `4000` |
+| Creating a resource named `la`, `ol`, `latest` or `oldest` | `405` / `4005` | `400` / `4000` |
+| `rt=1` | `501` / `5206` | `405` / `4005` |
+| Content-based discovery (`cfs`, `cfq`) | `501` / `5001` | ignored |
+| `et` in the past or not a oneM2M timestamp | `400` / `4000` | stored |
+| A filter condition that is not a valid number, such as `lim=abc` | `400` / `4000` | ignored |
+
+- A delete is answered without a body. `rcn=1` returns the deleted resource.
+
+### Access control
+- The creator of a resource is checked like any other originator: once an accessControlPolicy applies to a resource, its own or inherited, the creator needs an entry in it too. A resource without a policy works as before.
+- `acpiAttachPolicy` defaults to `creator`: only the creator or the super-user may attach the first policy to a resource. `open` lets anyone do it.
+- `acpi` and `macp` come back as CSE-relative paths (`Mobius/myPolicy`).
+- `actw` takes the seven-field schedule entry of TS-0004 with ranges, steps and lists. Six-field entries stored by earlier versions are still read.
+- In the admin console, a new policy starts with the AE's own identifier in its first rule, and attaching a policy warns first when it would block an originator that has created resources under that AE.
+
+### Subscriptions and notifications
+- `enc` is applied in full: the event types in `net`, the conditions with `fo`, `atr` and `chty`. Deleting the subscribed resource (`net` 2) sends a notification.
+- `nct` defaults to `1` (the whole resource). An update notification with `nct` `2` carries only the changed attributes, and `3` carries the address of the resource.
+- The release version of a notification is in the `X-M2M-RVI` header (HTTP), in option 271 (CoAP) or in `m2m:rqp` (MQTT), and no longer inside `m2m:sgn`.
+- `om` and `md` in `enc` get `501`. `exc`, `bn` and `ln` are stored and returned, but notifications are neither counted nor batched.
+
+### Containers
+- Data outside `mni` or `mbs` disappears from retrieves and discovery at once, and the master deletes it afterwards. `cni` and `cbs` count the data that can be read.
+- The counters are kept by database triggers, in the same statement that adds or removes a contentInstance.
+
+### Groups
+- The member types are checked when `mt` is not mixed, and `csy` decides what happens on a mismatch: the member is dropped, the request is rejected (`400` / `4110`) or the group becomes mixed.
+- `/fopt/<relative path>` reaches a child of every member, `la` for example. A fan-out is authorised by `macp`, or by the group's `acpi` when `macp` is empty. Groups that contain each other end with `409` / `4104` instead of looping.
+
+### Performance
+- A discovery for new data (`ty=4` with `cra`) reads only the containers that received some.
+- The policies of the ancestors are read in one query. A write to a resource without subscriptions no longer queries for them, and request counts are written once a minute instead of on every request.
+- The retention sweep finds the containers over their limits through an index.
+- Only the worker processes connect to the MQTT broker, and a group request gives its database connection back while it waits for the members.
+
+### Not implemented
+- `pollingChannel`, `schedule`, announced resources, flexContainer kinds other than the home device moduleClasses, and forwarding by the CSE-ID of a remote CSE.
+
+### Upgrading from 3.2
+1. **Before the upgrade, add the creators to your policies.** For every accessControlPolicy in use, check that `pv` names the AE that created the resources it protects, with every operation it needs. Without it, that AE gets `403` from 4.0.0 on. The ACP test screen of the admin console shows the outcome for one originator and resource.
+2. Check the clients for the changes above: the result codes, the empty body of a delete, `rvi` in notifications, the `acpi` format, and receivers of subscriptions with `nct` 2. If a client depends on the old `X-M2M-RVI` value, run `npm run conf -- set releaseVersion 2a`.
+3. MySQL 8.0.20 or later is needed. Back up the database.
+4. Stop Mobius, get the new code, run `npm install`, and apply the migrations while it is stopped. The `migrations/` folder is kept on the `lite` branch; on `master`, fetch it from there first. A fresh install needs none of this, because both schema files already include them.
+   ```bash
+   git fetch origin lite
+   git restore --source=origin/lite -- migrations   # only on master
+   node tools/migrate.js --check                    # lists what is pending, changes nothing
+   node tools/migrate.js --apply
+   ```
+   - `023-mms-release3` converts multimediaSession to its Release 3 form. The table is rebuilt, which takes time in proportion to the number of multimediaSession resources.
+   - `024-release3-attrs` adds the columns of the Release 3 attributes (instant).
+   - `025-sub-nct-all-attributes` changes stored subscriptions with `nct` 2 to 1, so that they keep receiving the whole resource. A subscriber that wants only the changed attributes sets `nct` to 2 again.
+   - `026-cnt-counter-triggers` creates the two counter triggers (MySQL; SQLite gets them at the next start). Never apply it while an earlier version is running, because both would count. When the server has binary logging on, an account other than root may also need `log_bin_trust_function_creators = 1`.
+   - `027-cnt-over-limit-index` adds the index of the retention sweep (MySQL; SQLite gets it at the next start). Writes to the container table wait while it is built.
+5. Start Mobius. An installation older than 3.2 follows the same steps, since `--apply` runs everything that is pending, together with the notes of the versions in between.
+
+If 4.0.0 is started without the migrations, it runs, but the Release 3 attributes are rejected with `400` and creating a multimediaSession fails.
+
+To go back to 3.2, stop Mobius and remove the triggers before starting the old code. Otherwise `cni` and `cbs` are counted twice.
+```sql
+DROP TRIGGER lookup_cin_counter_ins;
+DROP TRIGGER lookup_cin_counter_del;
+DELETE FROM schema_migrations WHERE id = '026-cnt-counter-triggers';
+```
+
+## What's New in 3.2.1
+
+### Dependencies
+- The MQTT client `mqtt` is updated from 5.15.2 to 5.18.0. Mobius uses it to send notifications to `mqtt://` subscribers. MQTT.js 5.16.0, 5.17.0 and 5.18.0 fix eleven security advisories; most of them concern MQTT 5 or browser builds, which Mobius does not use (it connects with MQTT 3.1.1 from Node.js). One applies directly.
+- The topic of an MQTT notification is built from the subscription's `nu`. In 5.15.2 a topic longer than 65,535 bytes was not refused: part of the packet was left on the connection, the notifications sent after it on that connection never reached the broker, and the connection was dropped (GHSA-pvrg-p9m2-7qv5). With 5.18.0 that one notification fails and is logged as `[noti] fail`, and the notifications to other subscribers are delivered.
+
+### Upgrading from 3.2.0
+1. There is no schema change.
+2. Run `npm install` so that `node_modules` gets `mqtt` 5.18.0, then restart Mobius. `npm install` leaves a package alone while it satisfies `package.json`, and 3.2.1 raises the minimum to 5.18.0 for that reason.
+
+## What's New in 3.2.0
+
+### Request validation
+- A request body that carries `null` no longer stops a worker. A mandatory attribute sent as `null` is rejected like a missing one, and a list attribute with a `null` entry is rejected.
+- Numeric attributes accept only non-negative integers (or strings that spell one), boolean attributes only `true` and `false` (or `"true"` and `"false"`), and the `curT0` of a temperature moduleclass only a finite number. Other values get `400 Bad Request` instead of being stored as sent. An empty string counts as no value.
+- The `nl` of an AE or remoteCSE must be a string, and the `csz` of an AE a list of strings.
+- The originator that creates a resource (`X-M2M-Origin`) and an AE-ID chosen by the client are limited to 45 characters, the width of the creator column. AE `nl`, `csz` and `srv` and remoteCSE `nl` and `srv` are limited to their 45-character columns. Longer values get `400` instead of a `500` from MySQL.
+- `daci`, `esi`, `cmlk` and `conr` have no storage and are rejected as undefined attributes.
+- A contentInstance larger than the `mbs` of its container is rejected whatever the type of `con`.
+
+### Responses
+- Only "no value" markers are removed from a response. `0`, `false` and lists with entries are always returned (an empty container's `cni: 0` in an `rcn=4` response, for example), and the `""` or `[]` of a mandatory attribute (`con: ""`, `mid: []`) is returned as a value.
+- The `con` of a contentInstance comes back with the JSON type it was sent with: `0` and `"0"`, `true` and `"true"` are told apart. This needs migration 020 (see Upgrading); without it `con` behaves as in 3.1.
+- Subscription `psn`, `pn`, `nsp` and `nec` are returned as numbers and `ln` as a boolean; the `nec` in a notification is a number as well.
+- AE `nl`, `csz` and `srv` and remoteCSE `srv` are stored on create and update. An AE `csz` stored by 3.1.3 or earlier is read back as a list.
+- A second AE with an AE-ID that is already registered gets `409 Conflict` with `X-M2M-RSC: 4106`.
+
+### Updates
+- `null` in an update body deletes the attribute, as oneM2M defines: the attribute returns to the value a create gives it (container `mni` and `mbs` follow the retention policy, multimediaSession `sst` returns to `OFFLINE`) or is left out. A mandatory attribute cannot be deleted and gets `400`.
+
+### Containers
+- `disableRetrieval` (`disr`) is enforced. When a container's `disr` is true, retrieving or deleting its contentInstances, `la` and `ol` included, gets `405 Operation Not Allowed` (TS-0004 7.4.7). Creating contentInstances, discovery and retrieving the container with `rcn=4` are not affected.
+
+### SQLite
+- SQLite handles every resource type MySQL handles and gives the same responses: a duplicate AE-ID gets `409`, and identifiers, names and labels are matched case-sensitively, `?lbl=` included.
+- The connection settings are applied one at a time, so case-sensitive matching takes effect on every worker.
+
+### Other
+- multimediaSession and node record their creator, so the AE that created one can update and delete it. The `sid` of a multimediaSession is its short resource id.
+- The deviceLabel of a device-info mgmtObj is stored in the column `dlb`, its oneM2M short name.
+- The ACP audit history keeps changes made by originators longer than 45 characters on MySQL.
+
+### Upgrading from 3.1.3
+1. The schema has three new migrations. A fresh install needs none of them, because `mobius/db/mobiusdb.sql` and the SQLite schema already include them. An existing database gets them with `node tools/migrate.js` and the `migrations/` folder on the `lite` branch. The new code also runs without them.
+   - `020-cin-con-type` adds `cin.con_type` (MySQL and SQLite; instant on MySQL 8.0, no backfill). Restart Mobius after applying it: `con` keeps its type from then on.
+   - `021-acp-audit-origin-text` changes `acp_audit.origin` to `text` (MySQL).
+   - `022-mgo-rename-dbl-dlb` renames `mgo.dbl` to `dlb` (MySQL 8.0.28 or later, SQLite 3.25 or later; instant).
+2. An existing SQLite file gains the tables of the other resource types at its next start. If it holds two AEs with the same AE-ID, or two resources with the same short id, the uniqueness indexes are not created until the duplicates are removed; the startup log names the table and what to run.
+3. Clients that send values the new checks reject (fractions or negatives in numeric attributes, `1` or `"yes"` for a boolean, objects in `nl`, originators longer than 45 characters) get `400` and must send valid values. Clients that read `con` as a string should accept numbers, booleans and objects once migration 020 is applied.
 
 ## What's New in 3.1.3
 
@@ -84,7 +231,7 @@ Mobius 3.0 is a rewrite of the server core on the same oneM2M resource model and
 ### SQLite support
 Mobius runs on SQLite as well as MySQL. SQLite requires no separate database server and creates its schema automatically at startup, which makes it suitable for embedded gateways, development and small deployments. The backend is chosen by the `db` option in `conf.json` and by nothing else. See [Configuration](#configuration).
 
-The SQLite backend currently covers six resource types: CSEBase, AE, accessControlPolicy, container, contentInstance and subscription. Creating any other type while running on SQLite is rejected with `501 Not Implemented` (`X-M2M-RSC: 5001`) instead of being attempted, so the resource tree is never left in a partial state. Deployments that need group, flexContainer, node, remoteCSE, mgmtObj or semanticDescriptor should run on MySQL.
+The SQLite backend accepts the same resource types as MySQL and answers the same requests with the same responses: a second AE with an AE-ID that is already registered is rejected, and identifiers, names and labels are matched case-sensitively. An existing SQLite file gains the tables it lacks at its next start. If that file already holds two AEs with the same AE-ID, or two resources with the same short id, the uniqueness indexes are not created until the duplicates are removed; the startup log names the table and what to run.
 
 ### Configuration
 - `conf.json` is the only configuration; nothing is hard-coded in the source. `mobius/conf_schema.js` declares every key with its type, default, when it takes effect and help text.
@@ -167,8 +314,9 @@ To enable Internet of Things, things are connected to &Cube via TAS (Thing Adapt
 ## Software Architecture
 
 Mobius runs as a Node.js cluster: a master process and one worker per CPU core. Workers handle the
-requests. The master handles none of them and instead runs the two periodic jobs, the retention
-sweep and the counter reconcile, and restarts any worker that dies.
+requests. The master handles none of them; it starts the workers and restarts any that dies. A
+separate child process runs the two periodic jobs, the retention sweep and the counter reconcile. If
+a job stops making progress, that process exits and the master starts a new one.
 
 Inside a worker a request always takes the same path. `app.js` collects the body, validates the
 headers, resolves the resource type and routes the request; `security.js` checks it against the
@@ -195,7 +343,7 @@ depending on the address the subscriber registered.
 |---|---|---|
 | Requests | HTTP | The only request binding. The MQTT, CoAP and WebSocket bindings of 2.x (the `pxy_mqtt`, `pxy_coap` and `pxy_ws` proxies) have been removed, so a client that used one of them has to move to HTTP |
 | Notifications | HTTP, CoAP, MQTT | The scheme of the subscription's `nu` decides which one is used (`http://`, `coap://`, `mqtt://`). A `ws://` address is still accepted but nothing is ever delivered to it |
-| Serialization | JSON | A request body sent as XML or CBOR is refused with 400, and responses and notifications are always JSON |
+| Serialization | JSON | A request body sent as XML or CBOR is refused with 415, and responses and notifications are always JSON |
 
 An MQTT broker is therefore needed only when subscriptions deliver to `mqtt://` addresses.
 
@@ -214,8 +362,8 @@ starting the server once to answer the setup questions.
 | What | Needed | Why |
 |---|---|---|
 | [Node.js](https://nodejs.org/) | Always | The runtime Mobius executes on. An LTS release is recommended |
-| [MySQL](https://www.mysql.com/downloads/) | For a real deployment | Holds every resource type and carries the installations in the field |
-| SQLite | Comes with the modules | Nothing to install and no schema to import, which makes it the quickest way to try Mobius. See [SQLite support](#sqlite-support) for the resource types it covers |
+| [MySQL](https://www.mysql.com/downloads/) | For a large deployment | Version 8.0.20 or later. Carries the installations in the field, up to tens of millions of resources |
+| SQLite | Comes with the modules | Nothing to install and no schema to import, which makes it the quickest way to try Mobius. See [SQLite support](#sqlite-support) |
 | [Mosquitto](https://mosquitto.org/) | Only for MQTT notifications | Any MQTT broker will do. Skip it when notifications go over HTTP |
 
 Get the source and install the modules:

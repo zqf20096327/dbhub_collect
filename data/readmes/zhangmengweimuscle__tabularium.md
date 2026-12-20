@@ -51,6 +51,7 @@ Tabularium 是一个面向 Windows 的离线数据提取脚本编辑器：用 Ma
 - 收藏夹：搜索、标签、方向键选择；用系统默认 Chrome 配置打开，复用现有登录态
 - DBLINK 速查：`data/dblink.md` 手工维护，F1 按 Markdown 渲染；`Alt+D` 快速插入 `@dblink`
 - SQL 模板本地编辑：`data/sql-snippets.json`
+- 可选资料阅读（Repertorium）：按文件名归集、同时搜索正文和文件名的缩进搜索，固定资料库/目录、规范 Markdown 阅读、资料内跳转与本地阅读现场；默认关闭，不主动启动外部程序
 - Markdown / Mermaid 语法速查 `F1`
 
 ## 截图
@@ -97,6 +98,35 @@ Tabularium 是一个面向 Windows 的离线数据提取脚本编辑器：用 Ma
 
 > 目标环境：Windows 10/11 x64，Chrome 90+。应用会以 Chrome 独立窗口运行，只监听 `127.0.0.1`。
 
+### 可选接入 Repertorium 资料阅读
+
+Repertorium 是与 Tabularium 配套的可选本机分析台，不是启动依赖。没有启用时，Tabularium 的原编辑、搜索、任务和周报完全照常，也不会向它发请求。
+
+1. 先启动 Repertorium（它会写出 `repertorium-data/runtime.json`）。
+2. 在 Tabularium 按 `Ctrl+Shift+P` → **资料阅读：接入设置（Repertorium）**。
+3. 选择或填入 `runtime.json` 的路径；如果要自动联动，再手工选择 `Repertorium.exe` 程序路径。点「测试连接」，看到 Repertorium 版本、API 版本和资料数。
+4. 点「保存并启用」。之后按 `Alt+R` 进入资料阅读；`Alt+Q` 搜索正文和文件名，`Alt+O` 展开/收起阅读目录。
+
+启用后默认勾选「自动联动启动 Repertorium」：在接入设置中手工选择 `Repertorium.exe` 程序路径；进入资料库时若服务未运行，Tabularium 只会启动这个路径，并用 `--data-dir "<runtime.json 所在目录>" --no-browser` 保持同一资料库，等健康检查通过后自动重连。可在接入设置取消勾选，取消后需手动启动 Repertorium，再点资料库工具条的「重连」。Tabularium 不会自动搜索未知 exe、不会安装 Repertorium，也不会修改它的数据。
+
+只保存发现文件路径，不保存 Repertorium 令牌；令牌每次连接从 `runtime.json` 重读。所有接口和图片都由 Tabularium 的 Python 后端通过 `/api/repertorium/...` 代理。阅读状态和接入配置保存在 `data/repertorium.json`，升级时保留 `data/` 即可。阅读时 `Ctrl+F` 只查找当前资料，`↑↓` 前后跳转，`Esc` 关闭并清除高亮。
+
+长资料（超过 5 万字）会自动启用块级屏外跳过布局、锚点索引和可取消的搜索请求；600 页级 DOC 若仍感到卡顿，请把对应资料交给开发会话做进一步分页/虚拟滚动验收。
+
+多字段表格（8 列及以上，例如 20 个字段的 ET）会自动启用「宽表」模式：阅读区取消 880px 上限并缩小左右留白，首列固定，列间距和最小列宽收紧，长单元格强制换行；表格可按住拖动横向查看，工具栏「宽表」按钮也可手动开启或关闭展宽。`Alt+O` 收起目录、专注或全屏可进一步增加可用宽度。
+
+`Alt+Q` 由 Repertorium 返回正文命中，再由 Tabularium 补充文件名/标题命中：即使正文没有出现关键词，也能按文件名找到资料；命中组排在前面，组内标「文件名/标题」并高亮关键词，点击直接打开。
+
+资料搜索格式筛选包含 `MHTML`（`format=mhtml`，适配 Repertorium 0.2.3 的 `.mht/.mhtml` 归档网页）。
+
+欢迎页、编辑器、资料阅读同一时刻只显示一个：资料阅读中打开欢迎页会暂存阅读现场，关闭欢迎页（返回按钮或 Esc）回到阅读；欢迎页中打开资料阅读，关闭阅读后回到欢迎页。关闭任意一个不会连带关闭另一个。右上角资料阅读使用独立的带书签图标，与欢迎页书本图标区分。
+
+资料阅读正文左侧带块级行号；每张表格首列显示源行号（读取表格元数据 `origin_row` 校正）；右侧缩略图和编辑器使用同一套画法：按真实 Markdown 文字行绘制、2 设备像素行高、120 设备像素宽、相同深/浅底色和视口框，可点击、按住拖动或在缩略图上滚轮跳转。缩略图在搜索/空态隐藏，窄屏（≤900px）与编辑器一样隐藏；宽表模式下行号列和原第一列都固定。
+
+缩略图视口用 `requestAnimationFrame` 逐帧跟随正文滚动/滚轮，不再等待 160ms 的阅读状态防抖；拖动缩略图滑块、正文滚轮和缩略图上的滚轮都会立即同步视口框。
+
+资料缩略图和编辑器缩略图现在真正共用同一套实现：`minimapPrepareSurface`（120 设备像素宽/2 设备像素行高/深色浅色底色）、`minimapDrawTokenLine`（真实文字按宽度缩放着色）、`minimapPlaceViewport`（可见行视口框）。资料侧内容来自渲染后正文的真实文字行（标题、自动换行的段落、列表项、表格行、代码行），不再是稀疏的原始 Markdown 行；主题切换后两处缩略图同步重绘。
+
 ### 从源码运行
 
 ```powershell
@@ -129,6 +159,10 @@ powershell -ExecutionPolicy Bypass -File tools\build_exe.ps1
 | 双文件分屏 | `Ctrl+\` |
 | 收藏夹 | `Alt+B` |
 | 插入 DBLINK | `Alt+D` |
+| 资料阅读 / 返回脚本（需启用） | `Alt+R` |
+| 资料搜索：正文 + 文件名（仅阅读模式） | `Alt+Q` |
+| 展开 / 收起阅读目录（仅阅读模式） | `Alt+O` |
+| 查找当前资料（仅阅读模式） | `Ctrl+F` |
 | 语法速查 | `F1` |
 
 ## 数据与隐私
@@ -137,6 +171,7 @@ powershell -ExecutionPolicy Bypass -File tools\build_exe.ps1
 - 不上传文件，不请求在线模型，不依赖云服务
 - 收藏夹和 DBLINK 也不写浏览器 profile；DBLINK 只存在 `data/dblink.md`
 - 任务、历史、索引、配置都在 `data/`，可直接备份或迁移
+- Repertorium 接入是可选的：默认关闭；只保存发现文件路径，不把 Repertorium 令牌写入配置、页面、URL 或日志
 
 ## 设计文档
 

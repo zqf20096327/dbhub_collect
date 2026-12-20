@@ -1,11 +1,11 @@
 {
  "clockworklabs/SpacetimeDB": {
-  "commit_7d": 19,
-  "commit_90d": 233,
-  "rel_ver": "v2.16.3",
-  "rel_pub": "2026-11-24",
-  "rel_days": 22,
-  "rel_n90": 9,
+  "commit_7d": 21,
+  "commit_90d": 257,
+  "rel_ver": "v2.19.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 123,
-  "enriched_at": "20261208",
+  "enriched_at": "20261220",
   "lang": {
    "Rust": 60,
    "TypeScript": 16,
@@ -23,15 +23,18 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261208"
   },
   "etag": {
-   "release": "W/\"db610dba7eefa370c710a23d3c3da67861568646665a624afbdd52e284fb0e5c\"",
+   "release": "W/\"d5e1958991e5691411d99ae716e890423837748e7442e4b88c76e93f6c81e54c\"",
    "security": "\"6c676c1c9567643c362ff6e337077f8ce92347c6e658c6497517c844c5d805b0\""
   },
   "rel_dates": [
+   "2026-12-17",
+   "2026-12-10",
+   "2026-12-02",
    "2026-11-24",
    "2026-11-20",
    "2026-11-10",
@@ -40,11 +43,24 @@
    "2026-10-21",
    "2026-10-13",
    "2026-10-07",
-   "2026-09-29",
-   "2026-09-15",
-   "2026-09-04"
+   "2026-09-29"
   ],
   "rel_notes": [
+   {
+    "t": "v2.19.0",
+    "d": "2026-12-17",
+    "n": "- Removed full DWARF debug info from release C# modules in [#6812](https://github.com/clockworklabs/SpacetimeDB/pull/6812)\n- Fixed `wasm-opt` compact imports breaking module loading in [#6502](https://github.com/clockworklabs/SpacetimeDB/pull/6502)\n- Fixed `spacetime subscribe` dropping its final update on exit in [#6755](https://github.com/clockworklabs/SpacetimeDB/pull/6755)\nSpacetimeDB 2.19 introduces two of our most awaited features: **custom database migrations** and **built-in file storage**!\nSpacetim"
+   },
+   {
+    "t": "v2.18.0",
+    "d": "2026-12-10",
+    "n": "The Rust SDK now reconnects automatically when the connection to the database drops. Reconnects use exponential backoff, resume the existing session (same identity, no duplicate `client_connected`), and replay subscriptions. Disconnect and reconnect callbacks are invoked so applications can react to connection state changes.\n- **Reclamation queue**: dropped objects are enqueued for reclamation instead of the catalog being traversed on every pass ([#6597](<https://github.com/clockworklabs/SpacetimeDB/pull/65"
+   },
+   {
+    "t": "v2.17.0",
+    "d": "2026-12-02",
+    "n": "The `@spacetimedb/auth` and `@spacetimedb/posthog` packages no longer emit type arguments that SDK 2.12 doesn't accept, fixing `.d.ts` errors for apps on 2.12 with `skipLibCheck: false`. The unpublished Stripe package got the same fix.\nThe new `SpacetimeDB.Testing` NuGet package (.NET 10) is published alongside `SpacetimeDB.Runtime`, and `spacetime init` sets up the test package for .NET 10 modules. The `chat-console-cs` template includes an example.\n- Added async inter-database communication for C++ module"
+   },
    {
     "t": "v2.16.3",
     "d": "2026-11-24",
@@ -79,41 +95,27 @@
     "t": "v2.12.0",
     "d": "2026-10-13",
     "n": "SpacetimeDB now rejects JWTs signed with `HS256`. Symmetric signing cannot be validated through an issuer's public key in the same way as supported asymmetric algorithms, so these tokens are no longer accepted for authentication.\nSpacetimeDB modules can now declare typed environment variables for configuration and secrets. Rust, TypeScript, C#, and C++ modules can read declared values through their execution context, with support for required and optional strings as well as constrained sets of allowed value"
-   },
-   {
-    "t": "v2.11.0",
-    "d": "2026-10-07",
-    "n": "- CLI documentation no longer lists the nonexistent `--force` option. ([#5988](<https://github.com/clockworklabs/SpacetimeDB/pull/5988>))\n- Removed the nonexistent CLI `--force` option from documentation in [#5988](<https://github.com/clockworklabs/SpacetimeDB/pull/5988>)\nOn September 1, we became aware of a security vulnerability in SpacetimeDB that allowed an attacker who knew a token’s subject and issuer to impersonate the corresponding Identity. We released a [patch](<https://github.com/clockworklabs/"
-   },
-   {
-    "t": "v2.10.2",
-    "d": "2026-09-29",
-    "n": "- Scheduled functions that overrun their interval no longer produce repetitive warning-level log messages. ([#5963](<https://github.com/clockworklabs/SpacetimeDB/pull/5963>))\n- Added official SpacetimeDB agent setup guide in [#5928](<https://github.com/clockworklabs/SpacetimeDB/pull/5928>)\n- Introduced the Zen of Spacetime in the agent setup guide in [#5968](<https://github.com/clockworklabs/SpacetimeDB/pull/5968>)\n- Server groundwork for automatic client reconnection in [#5877](<https://github.com/clockwor"
-   },
-   {
-    "t": "v2.10.1",
-    "d": "2026-09-15",
-    "n": "- docs: update automatic migration compatibility notes in [#5723](<https://github.com/clockworklabs/SpacetimeDB/pull/5723>)\n`spacetime list`, `spacetime rename`, and `spacetime mcp` now read the `server` value from `spacetime.json` instead of falling back to the CLI's global default. This makes authentication and target server selection consistent with `spacetime call`, `spacetime logs`, `spacetime sql`, and other database-addressing commands.\n([#5883](<https://github.com/clockworklabs/SpacetimeDB/pull/5883"
    }
   ]
  },
  "remult/remult": {
-  "commit_7d": 11,
-  "commit_90d": 88,
-  "rel_ver": "v3.4.1",
-  "rel_pub": "2026-10-30",
-  "rel_days": 47,
-  "rel_n90": 2,
+  "commit_7d": 1,
+  "commit_90d": 101,
+  "rel_ver": "v3.5.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 8,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 1,
-  "sec_worst": null,
-  "sec_last": "2023-06-20",
+  "sec_n": 2,
+  "sec_worst": "high",
+  "sec_last": "2026-12-15",
   "sec_ids": [
+   "GHSA-mfqg-5rhm-97c2(-,high)",
    "GHSA-7hh3-3x64-v2g9(CVE-2023-35167,medium)"
   ],
   "contrib_n": 53,
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "lang": {
    "TypeScript": 92,
    "Svelte": 3,
@@ -123,11 +125,16 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "v3.5.0",
+    "d": "2026-12-12",
+    "n": "- On a nullable column, `null` is a value in `$in`, `$nin` and `$ne` ([#1085](https://github.com/remult/remult/issues/1085), [#1089](https://github.com/remult/remult/pull/1089)). `{ n: { $in: [null] } }` returns the null rows on every database. `{ n: { $nin: [1] } }` and `{ n: { $ne: 1 } }` return them too. SQL used to drop those rows (`in (null)`, `<>`).\n- Native SQL Server provider: `createMssqlDataProvider` / `MssqlDataProvider` from `remult/mssql`, built on the `mssql` package (tedious) with real transa"
+   },
    {
     "t": "v3.4.1",
     "d": "2026-10-30",
@@ -145,10 +152,11 @@
    }
   ],
   "etag": {
-   "release": "W/\"85cf6db29fa169478d7ee49fbffd874ce1b547c90c3ff6a9d75cea32869e7850\"",
-   "security": "W/\"3639740167130c41c384c9c219f47762d23c6dd74cc83ff863bbd13302053950\""
+   "release": "W/\"e5509c09010ea32d3cfb59f1b1f935019753aa4f2c2d44f566911e34aa134808\"",
+   "security": "W/\"7259d826a9125829047e2496fc2d3c0bbcc3401fdedb9818e72f08467e76e8ae\""
   },
   "rel_dates": [
+   "2026-12-12",
    "2026-10-30",
    "2026-10-30"
   ]
@@ -180,8 +188,8 @@
   }
  },
  "postgis/postgis": {
-  "commit_7d": 703,
-  "commit_90d": 853,
+  "commit_7d": 459,
+  "commit_90d": 1612,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -189,7 +197,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 105,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "PLpgSQL": 49,
    "C": 41,
@@ -199,12 +207,12 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "etag": {
-   "release": "\"08e19fa32bd07e0e5adffe718fa34cbdd090b7dbe6c6c0ef6fbd7f87436b9bad\"",
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [],
@@ -215,7 +223,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.2",
   "rel_pub": "2026-08-02",
-  "rel_days": 136,
+  "rel_days": 140,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -248,7 +256,7 @@
   "commit_7d": 0,
   "rel_ver": "0.9.2",
   "rel_pub": "2022-06-30",
-  "rel_days": 1630,
+  "rel_days": 1634,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -274,12 +282,12 @@
   }
  },
  "rogerbinns/apsw": {
-  "commit_90d": 154,
-  "commit_7d": 0,
-  "rel_ver": "3.54.1.0",
-  "rel_pub": "2026-10-19",
-  "rel_days": 58,
-  "rel_n90": 2,
+  "commit_90d": 138,
+  "commit_7d": 11,
+  "rel_ver": "3.55.0.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -293,19 +301,25 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"a646480fb0ce63bbe2d7b06c5b1e8bbee02e4d367385cb9f5e51c9d3b04771dc\""
+   "release": "W/\"b5b5d4847eb8a0d20d622668d880f28ee948084c57dd8a9697a1dff25dd5620c\""
   },
   "rel_dates": [
+   "2026-12-14",
    "2026-10-19",
    "2026-10-12"
   ],
   "rel_notes": [
+   {
+    "t": "3.55.0.0",
+    "d": "2026-12-14",
+    "n": "Async: backwards incompatible changes due to SQLite mutex handling for [AsyncConnection](https://rogerbinns.github.io/apsw/apsw.html#apsw.AsyncConnection). [Connection.limit()](https://rogerbinns.github.io/apsw/connection.html#apsw.Connection.limit) becomes awaitable, as are methods on [ChangesetBuilder](https://rogerbinns.github.io/apsw/session.html#apsw.ChangesetBuilder) but only after [ChangesetBuilder.schema()](https://rogerbinns.github.io/apsw/session.html#apsw.ChangesetBuilder.schema) is called with a"
+   },
    {
     "t": "3.54.1.0",
     "d": "2026-10-19",
@@ -347,7 +361,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.2.0",
   "rel_pub": "2026-07-11",
-  "rel_days": 158,
+  "rel_days": 162,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -392,7 +406,7 @@
   "commit_7d": 17,
   "rel_ver": "client-web-1.25.0",
   "rel_pub": "2026-11-04",
-  "rel_days": 45,
+  "rel_days": 46,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -474,8 +488,8 @@
   "commit_7d": 18,
   "rel_ver": "2.0.0-M1",
   "rel_pub": "2026-11-01",
-  "rel_days": 45,
-  "rel_n90": 5,
+  "rel_days": 49,
+  "rel_n90": 4,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -545,7 +559,7 @@
   "commit_7d": 6,
   "rel_ver": "v-2026-11-21.0",
   "rel_pub": "2026-11-21",
-  "rel_days": 25,
+  "rel_days": 29,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -602,7 +616,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.6.3",
   "rel_pub": "2026-06-03",
-  "rel_days": 196,
+  "rel_days": 200,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -641,7 +655,7 @@
   "commit_7d": 0,
   "rel_ver": "2.1.0-beta0",
   "rel_pub": "2020-12-18",
-  "rel_days": 2189,
+  "rel_days": 2193,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -657,13 +671,13 @@
    "C#": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261110",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261110",
-   "release": "20261110"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"27cee0ae29461fc94ca676cea21fe93a494cd5e6d8aa1735201b6860f52f8bfd\""
+   "release": "W/\"4d8ba487e1ba8b4e7b8b32ac0e59052c554f46a5f456d7c903c0c08d2fcf2731\""
   },
   "rel_dates": []
  },
@@ -700,7 +714,7 @@
   "commit_7d": 0,
   "rel_ver": "oceanseek-1.0.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 26,
+  "rel_days": 27,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -764,7 +778,7 @@
   "commit_7d": 29,
   "rel_ver": "v1.42.0",
   "rel_pub": "2026-12-07",
-  "rel_days": 9,
+  "rel_days": 13,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -920,7 +934,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.0.3",
   "rel_pub": "2024-02-06",
-  "rel_days": 1044,
+  "rel_days": 1048,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -943,7 +957,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.0-preview-1",
   "rel_pub": "2025-12-04",
-  "rel_days": 377,
+  "rel_days": 381,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -975,11 +989,11 @@
   "enriched_at": "20260927"
  },
  "ballerina-platform/module-ballerinax-oracledb": {
-  "commit_90d": 24,
+  "commit_90d": 19,
   "commit_7d": 0,
   "rel_ver": "v1.17.2",
   "rel_pub": "2026-09-08",
-  "rel_days": 99,
+  "rel_days": 103,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -995,23 +1009,20 @@
    "PLSQL": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261110",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261110",
-   "release": "20261110"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"a47f67ea95a2a2b544ed277d670aec66113a7e49c81d493f9dc3302169471e11\""
+   "release": "W/\"748488f64c0722db9bbf40ebd9d924f519337bff98e8b8d0f861c4c01616f167\""
   },
-  "rel_dates": [
-   "2026-09-08",
-   "2026-08-14"
-  ]
+  "rel_dates": []
  },
  "lucavallin/gnaro": {
   "rel_ver": "v0.0.1",
   "rel_pub": "2023-08-28",
-  "rel_days": 1206,
+  "rel_days": 1210,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1044,7 +1055,7 @@
  "authcompanion/authcompanion2": {
   "rel_ver": "5.0.0-beta.1",
   "rel_pub": "2025-05-08",
-  "rel_days": 587,
+  "rel_days": 591,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1081,7 +1092,7 @@
  "YinBuLiao/AnimeX": {
   "rel_ver": "v1.0.3",
   "rel_pub": "2026-05-20",
-  "rel_days": 210,
+  "rel_days": 214,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1134,7 +1145,7 @@
  "pomm-project/Foundation": {
   "rel_ver": "2.0.4",
   "rel_pub": "2020-03-27",
-  "rel_days": 2455,
+  "rel_days": 2459,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1151,7 +1162,7 @@
  "sidetracklabs/sidetrack": {
   "rel_ver": "sidetrack@0.1.9",
   "rel_pub": "2025-03-02",
-  "rel_days": 654,
+  "rel_days": 658,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1186,7 +1197,7 @@
  "dataegret/pg_index_watch": {
   "rel_ver": "#current",
   "rel_pub": "2023-02-10",
-  "rel_days": 1405,
+  "rel_days": 1409,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1216,7 +1227,7 @@
  "anvilpowered/anvil": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2020-11-27",
-  "rel_days": 2210,
+  "rel_days": 2214,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1233,7 +1244,7 @@
  "filiptrivan/spiderly": {
   "rel_ver": "v19.12.3",
   "rel_pub": "2026-09-20",
-  "rel_days": 87,
+  "rel_days": 91,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1254,7 +1265,7 @@
  "chenjiandongx/grogudb": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2023-04-11",
-  "rel_days": 1345,
+  "rel_days": 1349,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1288,7 +1299,7 @@
  "nhtera/OxiMux": {
   "rel_ver": "v0.1.29",
   "rel_pub": "2026-09-24",
-  "rel_days": 83,
+  "rel_days": 87,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1323,7 +1334,7 @@
  "DeploCloud/deplo": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-09-24",
-  "rel_days": 83,
+  "rel_days": 87,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1370,7 +1381,7 @@
  "circa10a/dead-mans-switch": {
   "rel_ver": "v0.1.1",
   "rel_pub": "2026-09-02",
-  "rel_days": 105,
+  "rel_days": 109,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1408,7 +1419,7 @@
  "GeniXCMS/GeniXCMS": {
   "rel_ver": "v2.3.0",
   "rel_pub": "2026-04-21",
-  "rel_days": 239,
+  "rel_days": 243,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1445,7 +1456,7 @@
  "chillerlan/php-database": {
   "rel_ver": "3.1.0",
   "rel_pub": "2019-08-01",
-  "rel_days": 2694,
+  "rel_days": 2698,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1462,7 +1473,7 @@
  "andy-byers/CalicoDB": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2023-10-02",
-  "rel_days": 1171,
+  "rel_days": 1175,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1483,7 +1494,7 @@
  "gagoyal01/mongodb-rdbms-sync": {
   "rel_ver": "AUG_2017",
   "rel_pub": "2017-08-24",
-  "rel_days": 3401,
+  "rel_days": 3405,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1503,7 +1514,7 @@
  "zpoint/idataapi-transform": {
   "rel_ver": "release",
   "rel_pub": "2021-07-19",
-  "rel_days": 1976,
+  "rel_days": 1980,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1645,7 +1656,7 @@
  "technology16/pgsqlblocks": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-08-11",
-  "rel_days": 127,
+  "rel_days": 131,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1676,7 +1687,7 @@
  "rzander/jaindb": {
   "rel_ver": "1.0.1.85",
   "rel_pub": "2018-11-13",
-  "rel_days": 2955,
+  "rel_days": 2959,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1697,7 +1708,7 @@
  "hoangsonww/SymptomSync-Health-App": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2025-05-19",
-  "rel_days": 576,
+  "rel_days": 580,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1812,7 +1823,7 @@
  "cachapa/tudo_server": {
   "rel_ver": "v58",
   "rel_pub": "2025-08-13",
-  "rel_days": 490,
+  "rel_days": 494,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1831,7 +1842,7 @@
  "yesdeepakverma/pysql-beam": {
   "rel_ver": "0.2",
   "rel_pub": "2023-12-16",
-  "rel_days": 1096,
+  "rel_days": 1100,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1848,7 +1859,7 @@
  "alvarorichard/GoCrypto": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2023-10-02",
-  "rel_days": 1171,
+  "rel_days": 1175,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1916,7 +1927,7 @@
  "vbakhteev/telegram_bot_template": {
   "rel_ver": "v0.0.0",
   "rel_pub": "2022-04-17",
-  "rel_days": 1704,
+  "rel_days": 1708,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1937,7 +1948,7 @@
  "oceanbase/canal": {
   "rel_ver": "canal-for-ob-1.1.7-alpha",
   "rel_pub": "2023-10-09",
-  "rel_days": 1167,
+  "rel_days": 1168,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1995,7 +2006,7 @@
  "samuel-oldra/SistemaDeHotel": {
   "rel_ver": "2011.08",
   "rel_pub": "2024-06-11",
-  "rel_days": 918,
+  "rel_days": 922,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2013,7 +2024,7 @@
  "huaweicloud/huaweicloud-cs-sdk": {
   "rel_ver": "1.0.1",
   "rel_pub": "2018-11-01",
-  "rel_days": 2970,
+  "rel_days": 2971,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2111,7 +2122,7 @@
  "joaquinbejar/OptionChain-Simulator": {
   "rel_ver": "v0.2.29",
   "rel_pub": "2026-09-18",
-  "rel_days": 89,
+  "rel_days": 93,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2159,7 +2170,7 @@
  "jasonmassie01/pg_sage": {
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-09-28",
-  "rel_days": 79,
+  "rel_days": 83,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -2180,7 +2191,7 @@
  "Mohammedaljer/n8nTrace": {
   "rel_ver": "v2.1.1",
   "rel_pub": "2026-07-17",
-  "rel_days": 152,
+  "rel_days": 156,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2201,7 +2212,7 @@
  "simonneutert/labradorite-notebook": {
   "rel_ver": "v0.9.1",
   "rel_pub": "2026-07-22",
-  "rel_days": 147,
+  "rel_days": 151,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -2382,7 +2393,7 @@
  "urasandesu/JVLinkToSQLite": {
   "rel_ver": "v0.1.2",
   "rel_pub": "2025-08-10",
-  "rel_days": 493,
+  "rel_days": 497,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2734,7 +2745,7 @@
   "commit_7d": 0,
   "rel_ver": "baked-tidbyt-app-v.0.2.1",
   "rel_pub": "2025-03-12",
-  "rel_days": 647,
+  "rel_days": 648,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2913,7 +2924,7 @@
   "commit_7d": 0,
   "rel_ver": "v4.4.2.2-cl2",
   "rel_pub": "2026-08-29",
-  "rel_days": 112,
+  "rel_days": 113,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3099,7 +3110,7 @@
  "poesterlin/sole": {
   "rel_ver": "v0.1.5",
   "rel_pub": "2026-10-02",
-  "rel_days": 75,
+  "rel_days": 79,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -3126,7 +3137,7 @@
  "SysAdminDoc/OpenNetLimit": {
   "rel_ver": "v1.0.2",
   "rel_pub": "2026-09-13",
-  "rel_days": 94,
+  "rel_days": 98,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3150,7 +3161,7 @@
  "slyyr/yappr": {
   "rel_ver": "v3.0.0",
   "rel_pub": "2026-09-19",
-  "rel_days": 88,
+  "rel_days": 92,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3221,7 +3232,7 @@
  "cryptoangelito/DocKit": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-10-14",
-  "rel_days": 63,
+  "rel_days": 67,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3247,7 +3258,7 @@
  "wwwescape/VideoGameTrackarr": {
   "rel_ver": "v1.34.0",
   "rel_pub": "2026-10-19",
-  "rel_days": 58,
+  "rel_days": 62,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3396,7 +3407,7 @@
   },
   "rel_ver": "v0.4",
   "rel_pub": "2026-12-01",
-  "rel_days": 15,
+  "rel_days": 19,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3476,7 +3487,7 @@
   },
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-11-19",
-  "rel_days": 27,
+  "rel_days": 31,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3523,7 +3534,7 @@
   },
   "rel_ver": "20261101",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "rel_days": 23,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3675,6 +3686,440 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "yugoru/qa_kit": {
+  "etag": {
+   "release": "W/\"205febaedeba0c22c677ba37181eb08211ef443a5eb524413546b0398b8fe3ad\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2025-11-28",
+  "rel_days": 387,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 51,
+   "HTML": 47,
+   "Dockerfile": 2
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "ephpm/litewire": {
+  "etag": {
+   "release": "W/\"ca2b491e90e3b167c84d072ebbc6802e031cda5dd4d6e5c96ff42b5a401305d3\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-14"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.2.0",
+    "d": "2026-12-14",
+    "n": "- **#79 (Postgres):** connect-time GUCs, `pg_catalog` introspection, and a\ndialect-aware `version()` so a stock Postgres client/ORM can connect.\nThe headline of this release is **type fidelity**: a loosely-typed SQLite/Turso\n- **MySQL serving (#76):** faithful column types across `SHOW CREATE TABLE`,\n- Faithful *reflection* on the Postgres and TDS wires (RowDescription OIDs,\n- `SHOW CREATE TABLE` does not yet emit `FOREIGN KEY` clauses; a `mysqldump`\n- CI `cargo-deny` reports pre-existing transitive advisor"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "ccc-lean/leanai": {
+  "etag": {
+   "release": "W/\"688179b92a1e12467da37bde0d503f5382e8ec254d18a3057a56ef3c0bcb62d7\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.9.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 11,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-09",
+   "2026-12-07",
+   "2026-12-07",
+   "2026-12-07"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.9.0",
+    "d": "2026-12-09",
+    "n": "**Full Changelog**: https://github.com/ccc-lean/leanai/compare/v1.2...v1.9.0"
+   },
+   {
+    "t": "v1.2",
+    "d": "2026-12-07",
+    "n": "**Full Changelog**: https://github.com/ccc-lean/leanai/compare/v1.1...v1.2"
+   },
+   {
+    "t": "v1.1",
+    "d": "2026-12-07",
+    "n": "**Full Changelog**: https://github.com/ccc-lean/leanai/compare/v1.0...v1.1"
+   },
+   {
+    "t": "v1.0",
+    "d": "2026-12-07",
+    "n": "**Full Changelog**: https://github.com/ccc-lean/leanai/commits/v1.0"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Lean": 90,
+   "HTML": 4,
+   "C": 2,
+   "JavaScript": 2,
+   "Rust": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "lilienblum/limebase": {
+  "etag": {
+   "release": "W/\"ac3e1518fa1832535ba5631e06fb948fa9a94f0119e66f79069682dd28d2bde8\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.4.1",
+  "rel_pub": "2026-12-15",
+  "rel_days": 5,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-15",
+   "2026-12-14",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-10",
+   "2026-12-05",
+   "2026-12-05",
+   "2026-12-03"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.4.1",
+    "d": "2026-12-15",
+    "n": "## What's Changed\n* chore(deps): update dependency testcontainers to v12.2.3 by @renovate[bot] in https://github.com/lilienblum/limebase/pull/59\n* chore(deps): update dependency @aws-sdk/client-s3 to v3.1190.0 by @renovate[bot] in https://github.com/lilienblum/limebase/pull/60\n* test: generate keys in cold and cluster tests by @lilienblum in https://github.com/lilienblum/limebase/pull/61\n* chore(deps): update jdx/packslip action to v1.12.1 by @renovate[bot] in https://github.com/lilienblum/limebase/pull/63\n"
+   },
+   {
+    "t": "v0.4.0",
+    "d": "2026-12-14",
+    "n": "## What's Changed\n* fix: publish server releases without tag lookups by @lilienblum in https://github.com/lilienblum/limebase/pull/51\n* test: generate native primary encryption keys at runtime by @lilienblum in https://github.com/lilienblum/limebase/pull/50\n* chore(deps): update rust crate rustls to v0.23.49 by @renovate[bot] in https://github.com/lilienblum/limebase/pull/52\n* chore(deps): update rust crate tokio to v1.54.2 by @renovate[bot] in https://github.com/lilienblum/limebase/pull/53\n* chore(deps): u"
+   },
+   {
+    "t": "v0.3.2",
+    "d": "2026-12-11",
+    "n": "* fix: preserve database state across imports and retries by @lilienblum in https://github.com/lilienblum/limebase/pull/46"
+   },
+   {
+    "t": "v0.3.1",
+    "d": "2026-12-11",
+    "n": "## What's Changed\n* refactor: simplify dump and import APIs by @lilienblum in https://github.com/lilienblum/limebase/pull/44\n\n\n**Full Changelog**: https://github.com/lilienblum/limebase/compare/v0.3.0...v0.3.1"
+   },
+   {
+    "t": "v0.3.0",
+    "d": "2026-12-10",
+    "n": "* chore(deps): update dependency sqlite to v3.55.0 by @renovate[bot] in https://github.com/lilienblum/limebase/pull/33"
+   },
+   {
+    "t": "v0.2.1",
+    "d": "2026-12-05",
+    "n": "## What's Changed\n* fix: address code scanning findings by @lilienblum in https://github.com/lilienblum/limebase/pull/27\n* feat(kv): expose embedded snapshots and atomic writes by @lilienblum in https://github.com/lilienblum/limebase/pull/28\n\n\n**Full Changelog**: https://github.com/lilienblum/limebase/compare/v0.2.0...v0.2.1"
+   },
+   {
+    "t": "v0.2.0",
+    "d": "2026-12-05",
+    "n": "* revert: remove the RocksDB KV implementation by @lilienblum in https://github.com/lilienblum/limebase/pull/25\n* chore(deps): update dependency sqlite to v3.54.1 by @renovate[bot] in https://github.com/lilienblum/limebase/pull/4\n* fix(deps): update rust crate rusqlite to 0.43 by @renovate[bot] in https://github.com/lilienblum/limebase/pull/16\n* feat: serve named RocksDB KV stores and SQL endpoints by @lilienblum in https://github.com/lilienblum/limebase/pull/21"
+   },
+   {
+    "t": "v0.1.0",
+    "d": "2026-12-03",
+    "n": "**Full Changelog**: https://github.com/lilienblum/limebase/commits/v0.1.0"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 83,
+   "TypeScript": 16,
+   "Shell": 0,
+   "Pkl": 0,
+   "C": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "claix-dev/claix-core": {
+  "etag": {
+   "release": "W/\"e6537ff3bb395b9d5b7d95a3773eaa46770babcb87393b4d9020877360834b69\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-03",
+  "rel_days": 17,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-03"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.1.0",
+    "d": "2026-12-03",
+    "n": "Image: `docker pull ghcr.io/claix-dev/claix-core:0.1.0` (linux/amd64, linux/arm64). npm: not published yet (needs the @claix-dev scope on npmjs.com).\n\n## What's Changed\n* Phase 2: Retrieve by @Gaelproodoos in https://github.com/claix-dev/claix-core/pull/1\n* Phase 3: guard authoring, data map, MCP, releases by @Gaelproodoos in https://github.com/claix-dev/claix-core/pull/2\n* Publish as @claix/core on npm by @Gaelproodoos in https://github.com/claix-dev/claix-core/pull/3\n\n## New Contributors\n* @Gaelproodoos m"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 99,
+   "JavaScript": 0,
+   "Dockerfile": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "florichdev/wb-fbs-stocks-sync": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "assettrackhq/fleetsight": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 85,
+   "Go": 11,
+   "HTML": 3,
+   "PLpgSQL": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "laskaales-cmd/dispatch-relay": {
+  "etag": {
+   "release": "W/\"283b5a7451b9f9cfecda8845da1ce21150434818c6497228c259df046d744119\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.4.1",
+  "rel_pub": "2026-12-03",
+  "rel_days": 17,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-03"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.4.1",
+    "d": "2026-12-03",
+    "n": "Patch release.\n\n- fix empty config handling\n- log fields normalised"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "PHP": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "StarryCognet/quotaroom": {
+  "etag": {
+   "release": "W/\"1b904acf5a3ea872a8a5792937029dc22a41b6b44fff4468902d124bc6856a6a\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v2.5.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 11,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-09",
+   "2026-11-19",
+   "2026-11-18",
+   "2026-11-18",
+   "2026-11-18",
+   "2026-11-18",
+   "2026-11-18",
+   "2026-11-17",
+   "2026-11-17",
+   "2026-11-17",
+   "2026-11-17"
+  ],
+  "rel_notes": [
+   {
+    "t": "v2.5.0",
+    "d": "2026-12-09",
+    "n": "# QuotaRoom v2.5.0 — 一个面板，四家额度\n\n这次把 QuotaRoom 从「OpenCode Go 专用面板」扩展成多厂商额度面板：OpenKodo 和 Command Code 可以用 API Key 直接读取实时额度窗口，OpenDesign 的套餐档位也能在添加账户时直接看到。OpenCode 的 Cookie 登录方式保持不变。\n\n## 多厂商额度\n\n- **OpenKodo**：用 `ok_live_...` API Key 读取 `5 小时 / 7 天 / 本月` 三个窗口，百分比和重置时间来自官方插件同款接口。新增账户"
+   },
+   {
+    "t": "v2.4.0",
+    "d": "2026-11-19",
+    "n": "- **跨 isolate 同步租约**：前台定时器和 Android WorkManager 通过 SQLite 租约互斥，避免同时请求 API；应用进入后台时前台定时器会暂停。"
+   },
+   {
+    "t": "v2.3.0",
+    "d": "2026-11-18",
+    "n": "- v2.2.0 的 Windows 桌面能力保持不变：FFI SQLite、Windows 凭据管理器 / AES-GCM、浏览器 + Cookie 登录、Toast、桌面另存为、安装版 / 便携版 / 单文件版。"
+   },
+   {
+    "t": "v2.2.0",
+    "d": "2026-11-18",
+    "n": "- 桌面端使用 FFI SQLite，数据库位于 `%APPDATA%\\StarryCognet\\QuotaRoom\\quotaroom.db`。"
+   },
+   {
+    "t": "v2.1.1",
+    "d": "2026-11-18",
+    "n": "# QuotaRoom v2.1.1 — 更新彩带效果修正\n\n修正 v2.1.0 更新公告中彩带动效被弹窗转场遮住、出现时间过短的问题。\n\n## 本次调整\n\n- 彩带改为弹窗完全出现后开始播放，避免动画在转场期间提前结束。\n- 持续时间从 1.9 秒延长到 3 秒，粒子从标题下方朝下喷洒，覆盖弹窗主体。\n- 粒子数量、尺寸和停留时间增加，暗色 / AMOLED 下同样可见。\n- 更新下载、安装权限引导、系统安装器与覆盖升级流"
+   },
+   {
+    "t": "v2.1.0",
+    "d": "2026-11-18",
+    "n": "# QuotaRoom v2.1.0 — 应用内更新与彩带公告\n\n新增应用内更新流程：发现新版本时弹出带彩带效果的更新公告，直接下载 APK 并拉起 Android 系统安装器。\n\n## 应用内更新\n\n- 启动 App 后自动检查 GitHub 最新 Release（最多每 24 小时一次，不阻塞进入首页）。\n- 设置页「检查更新」保留手动检查，发现新版本时打开更新公告。\n- 更新弹窗展示版本号、安装包大小和本次 Release 的更新内容。\n- 点击「"
+   },
+   {
+    "t": "v2.0.0",
+    "d": "2026-11-18",
+    "n": "- 新增使用记录 / Key 汇总 CSV 导出、SQLite 数据库备份、从备份合并恢复、文本用量摘要分享。"
+   },
+   {
+    "t": "v1.2.0",
+    "d": "2026-11-17",
+    "n": "# QuotaRoom v1.2.0 — Key 用量与无限滚动\n\n记录页新增按 API Key 的汇总模块，并移除分页器，改为滑到底自动加载。包名不变（`com.starrycognet.quotaroom`），可直接覆盖安装 v1.1.0。\n\n## 新增：Key 用量\n\n- 记录页新增第三个 Tab「Key 用量」，按 `key_id` 合并展示每个 Key 的具体用量。\n- 每个 Key 卡片包含：\n  - Key 名称（来自 service-accounts）与 Key ID 截断显示；\n  - 请求数、会话数、Token 合计、输入、输"
+   },
+   {
+    "t": "v1.1.0",
+    "d": "2026-11-17",
+    "n": "# QuotaRoom v1.1.0 — UI/UX 重构\n\n一次完整的界面与交互优化，包名不变（`com.starrycognet.quotaroom`），可直接覆盖安装 v1.0.1。\n\n## 首屏与配额\n\n- 首页三张配额卡合并为一张卡内三行，首屏能直接看到趋势图。\n- KPI 从 6 个精简为 4 个：缓存命中率、总 Token、请求数、费用；命中量/会话数放入副文本。\n- 移除与 AppBar / 底部 Tab 重复的页面大标题。\n- 配额语义改为：大字「已用 %」+ 与进度条一致"
+   },
+   {
+    "t": "v1.0.1",
+    "d": "2026-11-17",
+    "n": "- 或使用 `adb install -r QuotaRoom-v1.0.1.apk`"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Dart": 89,
+   "C++": 3,
+   "Inno Setup": 3,
+   "CMake": 2,
+   "Kotlin": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

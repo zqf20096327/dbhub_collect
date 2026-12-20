@@ -16,6 +16,8 @@ Ten hours of steady load on one SQLite file, 897,300 jobs, a `SIGKILL` every twe
 nothing lost. [Measured](https://tinyjobs.readthedocs.io/en/latest/measured/) has the numbers,
 and `tinyjobs verify` reruns the experiment on your own store.
 
+Featured on [Python Bytes #505](https://pythonbytes.fm/episodes/show/505/introducing-diskcache-oxide).
+
 ![The dashboard: queues, health findings and the jobs](docs/assets/dashboard.png)
 
 ```bash
@@ -58,6 +60,9 @@ job.refresh().status                # queued -> running -> success
 ```bash
 tinyjobs worker --app tasks:app --concurrency 8
 ```
+
+That is most of what an application uses: an app, `@app.task`, `enqueue`, the job it returns and
+`tinyjobs worker`. The rest of this page is for the day you need it.
 
 Every worker also fires the cron schedules, once per due time however many workers run.
 [Jobs](https://tinyjobs.readthedocs.io/en/latest/jobs/) covers results, `job.wait()`, jobs after another and the `jobs`
@@ -137,7 +142,7 @@ finish before it exits. Leave out `worker=True` to run the workers elsewhere.
 | Attempt history | every attempt is a row, with its traceback and timings |
 | Retention | old jobs are pruned, so the database plateaus instead of growing |
 | Watching | hooks, job fields on every log line, `--log-format json`, Prometheus metrics, `tinyjobs check` for probes |
-| Dashboard | `tinyjobs dashboard`, dependency-free, mountable in WSGI and ASGI apps |
+| Dashboard | `tinyjobs dashboard`, dependency-free, mountable in WSGI and ASGI apps, read-only on request |
 | Guarantees | at-least-once with its window named, the store audited by `check`, proven by `verify` |
 | Testing | `memory://`, `eager=True`, `app.drain()` and a frozen clock |
 | Free-threaded Python | the GIL stays off on 3.14t, and `--loops N` runs several event loops in one process |
@@ -174,8 +179,9 @@ is checked and how the harness runs.
 Celery, Dramatiq, RQ and arq need a broker before the first job runs; tinyjobs runs on a SQLite
 file and moves to Postgres or Redis by changing a URL. Huey is the closest relative, also on SQLite:
 tinyjobs adds native `async def` tasks, the worker inside FastAPI's lifespan and leader-free cron on
-every backend. On the same Redis, three tinyjobs workers drained 7,260 no-op jobs a second where
-Celery's prefork pool did 800; Celery keeps the canvas and RabbitMQ.
+every backend. On the same Redis, three tinyjobs workers drained 6,600 no-op jobs a second where
+Celery's prefork pool did 1,000, with [the script](https://github.com/Piergiuseppe/tinyjobs/tree/main/benchmarks/celery) in the repository; Celery
+keeps the canvas and RabbitMQ.
 [How it compares](https://tinyjobs.readthedocs.io/en/latest/how-it-compares/) goes project by
 project.
 

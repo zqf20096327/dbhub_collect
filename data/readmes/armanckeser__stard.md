@@ -1,4 +1,4 @@
-<h1 align="center">Stard</h1>
+<h1 align="center"><img src="public/favicon.svg" alt="" width="64" /><br>Stard</h1>
 
 <p align="center"><b>Make your GitHub stars useful</b></p>
 
@@ -36,6 +36,8 @@
   <a href="AGENT-API.md">Agent API</a> ·
   <a href="#option-b-self-host-with-docker">Self-host</a>
 </p>
+
+<p align="center">If Stard is useful to you, a star on this repo helps other people find it.</p>
 
 ## Organize your stars
 
@@ -141,7 +143,7 @@ Three ways to make one:
 ## GitHub Wrapped 2026, for your stars
 
 <p align="center">
-  <a href="https://stard.armanckeser.com/wrapped/armanckeser"><img src="https://stard.armanckeser.com/api/card/wrapped.svg?user=armanckeser" alt="armanckeser's 2026 in GitHub stars: repos starred, stars by month, top languages, earliest find and how many are still alive" width="880" /></a>
+  <a href="https://stard.armanckeser.com/wrapped/armanckeser"><img src="https://stard.armanckeser.com/api/card/wrapped/poster.png?user=armanckeser" alt="armanckeser's 2026 in GitHub stars: repos starred, stars by month, top languages, earliest find and how many are still alive" width="880" /></a>
 </p>
 
 Every year-in-review sums up commits. This one sums up what you starred, and names the game class you star like: Scout, Collector, Veteran and the rest. Open `https://stard.armanckeser.com/wrapped/<username>`: no sign-in, public stars only.
@@ -184,7 +186,7 @@ The page has a card for your README, buttons to post it on X or Bluesky, and a l
 | **Private** | Your token never leaves your machine. No telemetry. Matches, team links and README cards use stard.armanckeser.com. |
 
 <p align="center">
-  <img src="img/lists.png" alt="A List called Run Your Server: 27 repos with language, stars, a health score per repo and topics" width="760" />
+  <img src="img/lists.png" alt="A List called Run Your Server: 28 repos grouped by health, with stars, language and last push for each" width="760" />
   <br><sub><b>Lists.</b> The same table inside a List, with a health score on every repo.</sub>
 </p>
 

@@ -1,114 +1,380 @@
-TOra - Toolkit for Oracle
-=========================
+# TOra
 
-TOra - An Oracle Toolkit for DBA's and developers
+TOra is a fast, native IDE for Oracle developers and DBAs: a SQL editor,
+a schema browser, a PL/SQL editor, and tools for sessions, storage,
+security and tuning. It runs on Linux, Windows and macOS, and it is open
+source.
 
-Shared/mixed copyright is held throughout files in this product
+**Testers wanted:** see [Help test TOra 4.0](https://github.com/tora-tool/tora/issues/172).
 
-Portions Copyright (C) 2000-2001 Underscore AB
-Portions Copyright (C) 2003-2005 Quest Software, Inc.
-Portions Copyright (C) 2004-2013 Numerous Other Contributors
+## What's new in 4.0
 
-This program is free software; you can redistribute it and/or
-modify it under the terms of the GNU General Public License
-as published by the Free Software Foundation;  only version 2 of
-the License is valid for this program.
+- **Qt 6.** Rebuilt on Qt 6 and C++20, with sharp icons at any size and
+  light and dark editor schemes.
+- **New PL/SQL parser and formatter.** SQL and PL/SQL are parsed by an
+  ANTLR 4 grammar. The formatter (Ctrl+Alt+\\) lays out queries, DML,
+  PL/SQL and DDL in a Toad-like or a modern style, and changes nothing but
+  white space and case.
+- **Code completion from a local metadata index.** TOra can keep the
+  structure of your schemas (objects, columns, keys, parameters; no data)
+  in a file on your computer. Completion then offers columns, aliases,
+  package members, parameters and join conditions without querying the
+  database while you type.
+- **AI assistant.** The assistant dock hosts an agent you already use,
+  such as Claude Code, Codex, GitHub Copilot CLI or Gemini CLI, under your
+  own login. TOra gives the agent tools to look up the schema, run
+  queries, write and compile code, read the errors and fix them. TOra
+  takes no API key. The agent never commits, and on a connection you mark
+  as production TOra asks you before every change.
+- **PL/SQL debugger.** Breakpoints, stepping in, over and out, running to
+  a line, the call stack, variables with their record and collection
+  parts, watches, changing a value, and halting on exceptions, for stored
+  procedures, functions and packages. It works through DBMS_DEBUG, which
+  needs one privilege and nothing of the network, or through JDWP when
+  you choose it in Preferences; Test Debugging names any grant a DBA has
+  to give. Both engines are tested against Oracle 19c and 26ai on Linux,
+  Windows and macOS.
+- **Import from CSV and Excel.** Import Table Data loads a CSV file, an
+  Excel workbook or the clipboard into a table: insert, update, merge or
+  delete, columns matched by name, every row checked against the table
+  before loading, failed rows written to a reject file, rows sent many to
+  a statement. With the assistant, an untidy file can be worked into shape
+  first; this is a first stage (see [Assisted import](#assisted-import)).
+- **Excel workbooks.** Result grids export to real `.xlsx` files on Linux,
+  Windows and macOS.
+- **Oracle 19c.** Tested against Oracle 19c as well as 26ai, servers and
+  clients; statements are sent in the form 19c accepts.
+- **Long-standing issues fixed.** Among them: running exactly the
+  selected text, invalid public synonyms recompiled, table and column
+  comments in the DDL, a query with an XMLTYPE or object column no longer
+  failing, Open Cursors showing the chosen cursor, a new tablespace
+  created, connection colors kept.
+- **Display fixes** by Ivan Březina: result grids follow the program's
+  font (they were held at a small size, blurred on Retina displays), and
+  tab and dock titles read clearly on macOS.
+- **Refreshed icons.** TOra's classic icons redrawn as SVG, with a choice
+  of toolbar sizes.
+- **Join graph.** The QueryModel panel draws the tables of a query and
+  the joins between them.
 
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
+## The AI assistant
 
-You should have received a copy of the GNU General Public License
-along with this program as the file COPYING.txt; if not, please see
-http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt.
+**Not a chatbot. A closed-loop agentic workbench for Oracle.**
 
-     As a special exception, you have permission to link this program
-     with the Oracle Client libraries and distribute executables, as long
-     as you follow the requirements of the GNU GPL in regard to all of the
-     software in the executable aside from Oracle client libraries.
+Your own AI agent writes, compiles, reads the database's errors, fixes
+and retests, inside TOra. You approve what changes, and only you commit.
+Built for Oracle; works with MySQL, MariaDB and PostgreSQL.
 
-All trademarks belong to their respective owners.
+### The AI assistant is optional
 
-For information about license see the COPYING file. TOra is 
-distributed under the GPL which basically means that any derivatory 
-work must be released under the GPL license as well.
+TOra 4 includes an optional AI assistant that can help with tasks like
+mapping an import, explaining a query, or working through a debugging
+session. We know that bringing an AI agent into your database tools is a
+big step, and plenty of experienced people would rather not take it.
+That's a reasonable choice.
 
-TOra is supported for running with an Oracle 8.1.7 or newer
-client installation. It has been verified to work with Oracle 10g and 11g.
+TOra works fully without the assistant. Every feature, from the SQL
+editor and schema browser to the PL/SQL debugger and the import tool, is
+built to be used on its own, the way TOra always has been. The assistant
+is a helper you can add, not something you need.
 
-WINDOWS / ORACLE NOTICE: The windows build of tora includes a stub Oracle DLL to
-enable the product to work with other database engines even if oracle is not 
-installed. If you have Oracle client installed, and want oracle support in TOra to
-function, remove the oci.dll file from the TOra installation directory after 
-installing it.
+If you do turn it on, you stay in control. The assistant works through
+the same screens and checks you do, it shows every step it takes, and it
+never commits a change to your database. Committing is always yours to
+do.
 
-In addition, TOra also supports postgres and mysql if your Qt library
-is compiled with that support.
+Use it, ignore it, or try it later. TOra is yours either way.
 
-Toolkit for Oracle is a program for database developers and administrators. The
-features that are available so far is (As of version 1.2):
+### Assisted import (first stage)
 
-* Handles multiple connections
-* Support Oracle & MySQL
-* Advanced SQL Worksheet
-	* Explain plan
-	* PL/SQL auto indentation
-	* Statement statistics
-	* Error location indication
-	* SQL syntax highlighting
-	* Code completion
-	* Visualization of result
-	* PL/SQL block parsing
-	* Statement statistics comparison
-* Schema browser
-	* Table & view editing
-	* References & dependencies
-	* Reverse engeneering of objects
-	* Tab & tree based browsing
-	* Object & data filtering
-* PL/SQL Editor/Debugger
-	* Breakpoints
-	* Watches
-	* Line stepping
-	* SQL Output viewing
-	* Structure tree parsing
-* Server tuning
-	* Server overview
-	* Tuning charts
-	* Wait state analyzer
-	* I/O by tablespace & file
-	* Performance indicators
-	* Server statistics
-	* Parameter editor (P-file editor)
-* Security manager
-* Storage manager with object & extent viewer
+Real spreadsheets are rarely ready to load: a title row above the
+headings, dates written three ways in one column, "N/A" in a number
+column, invisible spaces, account numbers Excel has cut to fifteen digits,
+customers and orders on separate sheets. Import tools have expected the
+file to fit the table. With the assistant, TOra works the file into shape
+with you.
 
-* Session manager
-* Rollback manager with snapshot too old detection
-* SGA and long operations trace
-* Current session information
+- **Your file is never changed.** TOra reads it, checks that it stays the
+  same, and works on its own copy.
+- **A profile of the file.** TOra reads every column for the agent: the
+  kinds of values, the date formats, numbers written as text, near-duplicate
+  names, values Excel may have cut short, invisible characters shown as
+  [NBSP].
+- **The agent proposes, you approve.** The agent reads the file through
+  TOra's tools and proposes each correction with its evidence: how many
+  rows, which ones, examples, and what TOra measured when it tried the
+  correction on its copy. Each proposal waits in the **Pending Changes**
+  tab of the import window. Nothing is applied until you approve it there,
+  one by one, or as a group for mechanical fixes; TOra never takes the
+  agent's word that you said yes.
+- **No guessing.** The agent is instructed to flag a value it cannot
+  read, never to fill it with a plausible guess, and to report only the
+  numbers TOra measured. After each change TOra counts again itself.
+- **Sheets combined.** Sheets and files can be joined on a key in a
+  scratch database on your computer.
+- **A rehearsal before the real thing.** The corrected rows load into the
+  table without a commit, and TOra tells you how long the rows have been
+  waiting. Commit and Rollback stay yours.
+- **A recipe to keep.** The corrections are saved as a readable recipe
+  beside the files, to read and keep.
 
-* PL/SQL profiler
-* Explain plan browser
-* Statistics manager
-* DBMS alert tool
-* Invalid object browser
-* SQL Output viewer
-* Database/schema comparison and search
-* Extract schema objects to SQL script
+Planned for the later stages: a corrected copy of the workbook, a file
+of only the rows that need fixing by hand, and replaying a recipe on next
+month's file with a report of what changed.
 
-* Easily extendable
-* Possible to add support for new or older Oracle versions without programming.
-* SQL template help
-* Full UNICODE support
-* Printing of any list, text or chart
+## Status
 
-For installation instructions see the file INSTALL.
+TOra 4.0 is an **alpha**. Use it against test and development databases,
+not production.
 
-TOra is developed by a community of Open Source developers. The original 
-(pre 1.3.15) development was done by Henrik Johnson of Quest Software, Inc.
+Oracle is the primary, complete target. MySQL, MariaDB and PostgreSQL
+support is new in 4.0: querying, editing, plans, completion and the DBA
+screens work, the Schema Browser shows less about an object for them than
+for Oracle, and they have had automated tests and test rounds, not long use.
 
-The homepage for the TOra project is at http://torasql.com/
+| | Oracle | MySQL | MariaDB | PostgreSQL |
+|---|---|---|---|---|
+| Versions | client 19c or later | 8.0.22 or later | 10.11 or later | 15 or later |
+| Tested with | 19c, 26ai | 8.4 | 10.11, 12.3 | 15, 16, 17, 18, 19 |
+| SQL Editor: run, Run Script, Stop, commit and rollback | yes | yes | yes | yes |
+| Explain plan | yes | yes | yes | yes |
+| Code completion, formatter | yes | yes | yes | yes |
+| Schema Browser | yes | tables (views are listed among them), indexes, code; fewer tabs for each than for Oracle | as MySQL | tables, views, indexes, sequences, code; fewer tabs for each than for Oracle |
+| Editing rows on the Data tab | yes | tables with a primary key | tables with a primary key | tables with a primary key |
+| Editing and compiling stored code | yes (PL/SQL Editor) | no | no | no |
+| PL/SQL debugger | yes | does not apply | does not apply | does not apply |
+| Export of result grids: text, CSV, HTML, SQL, Excel workbook (.xlsx) | yes | yes | yes | yes |
+| Import of table data from CSV and Excel | yes | yes | yes | yes |
+| Assisted import with the AI assistant | first stage | first stage | first stage | first stage |
+| Sessions, Statistics Manager, Security Manager | yes | yes | yes | yes |
+| Server Tuning | yes | yes | yes, less with performance_schema off (its default) | yes |
+| Storage Manager, AWR, other Oracle tools | yes | does not apply | does not apply | does not apply |
+| Assistant tools | yes | yes | yes | yes |
+| Packages | Linux, Windows, macOS | Linux; Windows and macOS from 4.0.0-alpha.6 | as MySQL | as MySQL |
 
-If you encounter problems you can send an e-mail to tora-develop@lists.sourceforge.net or create a ticket on github.
+The PL/SQL debugger works through DBMS_DEBUG, which needs only the
+privilege DEBUG CONNECT SESSION. JDWP, where the database connects back to
+TOra, is a choice in Preferences, PL/SQL Debugger; Test Debugging in the
+debugger's window says which works for a connection and what a DBA has to
+grant.
+
+Known limits: MySQL and MariaDB show a DATETIME(6) to the millisecond;
+after a CALL on MySQL TOra cannot tell whether the procedure committed.
+Import Table Data is under Database > Import, and on a table's page in
+the Schema Browser.
+
+## Saved passwords
+
+With "Remember passwords" ticked in the connection dialog, TOra keeps the
+passwords of your saved connections in the keychain of the system:
+Credential Manager on Windows, the login keychain on macOS, and on Linux
+GNOME Keyring, KWallet or any other Secret Service provider (KeePassXC
+among them). They are never written to TOra's settings.
+
+- Passwords that an earlier version kept in the settings are moved into
+  the keychain at the first start and removed from the settings. An older
+  TOra started afterwards finds none: type them once there.
+- Where no keychain is running (a session over ssh, a container), TOra
+  does not save passwords and the connection dialog says why. It never
+  falls back to a file.
+- "Export Connections..." in the File menu and in the connection dialog
+  writes the saved connections to a file for another computer; "Import
+  Connections...", "TOra connections file" reads it. The file holds
+  passwords only if you give a primary password, which encrypts them
+  (AES-256-GCM, key by PBKDF2-HMAC-SHA-256). TOra does not keep the primary
+  password.
+- macOS: the keychain asks once for each saved password whether TOra may
+  read it ("Always Allow"). The released application is signed with a
+  Developer ID from 4.0.0-alpha.7 and is the same program
+  to the keychain from one version to the next; a TOra you build yourself,
+  or an earlier release, is a new program with each version and is asked
+  about again.
+
+**For administrators.** Saving passwords can be switched off for everyone
+on a computer. Users cannot override it; passwords still in the settings
+from an earlier version are removed at the next start.
+
+| System | Where | Value |
+|---|---|---|
+| Windows | `HKEY_LOCAL_MACHINE\Software\Policies\TOra` | `DisablePasswordSaving` = 1 (DWORD) |
+| Linux | `/etc/tora/policy.conf` | `DisablePasswordSaving=true` |
+| macOS | `/Library/Managed Preferences/io.github.tora-tool.tora.plist`, else `/Library/Preferences/io.github.tora-tool.tora.plist` | `DisablePasswordSaving` = true |
+
+## Report bugs
+
+Use the [bug report form](https://github.com/tora-tool/tora/issues/new?template=bug_report.yml).
+Help > Report a Bug in TOra opens it in your browser with the versions of
+TOra, the operating system, Qt and the Oracle client filled in; TOra itself
+sends nothing. Ideas go in a
+[feature request](https://github.com/tora-tool/tora/issues/new?template=feature_request.yml).
+
+A security problem is reported privately, not as an issue: see
+[SECURITY.md](SECURITY.md).
+
+## Getting it
+
+TOra needs an Oracle client of release 19c or later: Instant Client
+(Basic or Basic Light) or a full client. It is not part of TOra.
+
+On Windows there are two installers. `TOra-<version>-windows-x64.msi`
+installs for all users into Program Files and needs an administrator;
+`TOra-<version>-windows-x64-user.msi` installs for you alone into
+`%LOCALAPPDATA%\Programs\TOra` and needs no administrator. A newer
+installer replaces an older TOra installed the same way. The installers
+are not signed yet, so Windows SmartScreen may warn before the first start.
+
+On macOS (Apple silicon) unpack `TOra-<version>-macos-arm64.zip` and move
+TOra to Applications. From 4.0.0-alpha.7 the application
+is signed with an Apple Developer ID and notarized by Apple, so it opens
+like any other downloaded application. Oracle connections need
+[Oracle Instant
+Client](https://www.oracle.com/database/technologies/instant-client/macos-arm64-downloads.html)
+(Basic or Basic Light); TOra finds it in `~/oracle/instantclient*` and
+other usual places, or in the folder set under Preferences.
+
+On Linux there is a package for each of these systems. Each takes Qt and
+the other libraries from its system, so it installs only there, and the
+package manager installs what is missing:
+
+| System | File |
+|---|---|
+| Ubuntu 24.04 LTS | `tora_<version>_ubuntu24.04_amd64.deb` |
+| Ubuntu 26.04 LTS | `tora_<version>_ubuntu26.04_amd64.deb` |
+| Debian 13 | `tora_<version>_debian13_amd64.deb` |
+| Debian sid | `tora_<version>_debian-sid_amd64.deb` (best effort: sid changes from day to day) |
+| Fedora 44 | `tora-<version>.fc44.x86_64.rpm` |
+| Fedora 45 | `tora-<version>.fc45.x86_64.rpm` |
+
+```sh
+sudo apt install ./tora_*_debian13_amd64.deb    # Ubuntu and Debian: the file for your system
+sudo dnf install ./tora-*.fc45.x86_64.rpm       # Fedora
+```
+
+TOra then appears in the applications menu. It starts without an Oracle
+client, and MySQL, MariaDB and PostgreSQL connections work without one; Oracle
+connections need [Oracle Instant
+Client](https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html)
+(Basic or Basic Light), or a full client found through `ORACLE_HOME`.
+
+- Fedora: install Oracle's Instant Client rpm with `sudo dnf install`; TOra
+  finds it under `/usr/lib/oracle`.
+- Ubuntu and Debian: Oracle ships no `.deb`. Unpack the zip into `oracle`
+  in your home folder (or into `/opt/oracle`); TOra finds it there:
+
+  ```sh
+  mkdir -p ~/oracle && unzip instantclient-basic*-linux.x64-*.zip -d ~/oracle
+  ```
+
+  The client needs libaio, which TOra's package brings along (`libaio1t64`).
+  The client asks for it as `libaio.so.1`, a name these systems no longer
+  have; TOra links that name for it in its own folder.
+
+### Code signing policy
+
+The Windows installers are not signed yet. Signing is being set up with
+SignPath Foundation, which signs open-source projects free of charge. Once
+it is in place, signed releases carry: free code signing provided by
+[SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
+
+Only installers built by this repository's GitHub Actions workflow from a
+tagged commit are signed, and each signing request is approved by hand.
+
+The macOS application is signed with an Apple Developer ID and notarized
+from 4.0.0-alpha.7. It is built by the same workflow
+from the tagged commit and signed on a maintainer's Mac; the signing key is
+not stored on GitHub. [RELEASING.md](RELEASING.md) describes the steps for
+both platforms.
+
+Team roles:
+
+- Authors, who commit without a review: [Mark Williams](https://github.com/mark97753)
+- Reviewers, who review every change proposed by others: [Mark Williams](https://github.com/mark97753)
+- Approvers, who approve each signing request: [Mark Williams](https://github.com/mark97753)
+
+Privacy: this program will not transfer any information to other networked
+systems unless specifically requested by the user or the person installing
+or operating it.
+
+### Licensing
+
+TOra is free software, licensed under the GNU General Public License
+version 3 (see [COPYING](COPYING)).
+
+### Building from source
+
+To build, every platform needs an Oracle client with its headers: a full
+client or database home (set `ORACLE_HOME`), or an Instant Client with its
+SDK (set `OCI_ROOT`). Nothing from Oracle is part of this repository.
+
+**Linux (Fedora)**
+
+```sh
+sudo dnf install git gcc-c++ cmake ninja-build \
+    qt6-qtbase-devel qt6-qtsvg qt6-qttools-devel qscintilla-qt6-devel qtkeychain-qt6-devel openssl-devel zlib-devel sqlite-devel \
+    antlr4 antlr4-cpp-runtime-devel graphviz libpq-devel \
+    qtermwidget-devel libxlsxwriter-devel     # the last two are optional
+git clone -b tora4 https://github.com/tora-tool/tora.git
+cd tora
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+ninja -C build
+(cd build && ctest -j 8)
+build/bin/tora
+```
+
+To install under your home directory: `cmake --install build --prefix
+~/.local/tora`.
+
+**macOS (Apple silicon)**
+
+```sh
+brew install cmake ninja qt qt-mariadb qt-postgresql qscintilla2 qtkeychain openssl antlr antlr4-cpp-runtime graphviz
+git clone -b tora4 https://github.com/tora-tool/tora.git
+cd tora
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo
+ninja -C build
+ninja -C build macdeploy        # makes build/bin/TOra.app
+```
+
+TOra finds an Instant Client in `~/oracle/instantclient*` and other usual
+places, or in the folder set under Preferences.
+
+**Windows**
+
+Visual Studio 2022, Qt 6 and an Oracle client are needed.
+[`utils/windows/build.ps1`](utils/windows/build.ps1) builds and packages
+TOra, and with the WiX Toolset 6 also the installers
+([`utils/windows/msi.ps1`](utils/windows/msi.ps1)); the comment at its
+top lists what to install first. The Windows job
+in [`.github/workflows/build.yml`](.github/workflows/build.yml) shows the
+same steps. [TESTING.md](TESTING.md) explains how to run a build and
+connect it to Oracle.
+
+## Screenshots
+
+The SQL editor:
+
+![The SQL editor with a query and its results](src/help/images/sql-editor.png)
+
+The schema browser with the assistant dock:
+
+![The schema browser with the assistant dock open](src/help/images/assistant-dock.png)
+
+## Credits and history
+
+Henrik Johnson started TOra in December 2000. Version 1.0 came out in
+September 2001, and Quest Software later supported its development. TOra
+then became a community project, first on SourceForge and later on GitHub
+as tora-tool/tora. Its maintainers over the years included Nathan
+Neulinger, Petr Vaněk and Ivan Březina. TOra 4.x is maintained by Mark
+Williams and Ivan Březina. The
+full list of authors is in [AUTHORS](AUTHORS).
+
+More detail:
+
+- [docs/PARITY.md](docs/PARITY.md): what TOra covers and what comes next.
+- [LICENSING-NOTES.md](LICENSING-NOTES.md): licenses of TOra and its parts.
+- [TESTING.md](TESTING.md): how to run a test build.
+- The manual, under Help in TOra.
+
+Developed with AI assistance (Claude Code).

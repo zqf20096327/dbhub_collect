@@ -146,9 +146,8 @@ Windows держит за собой целые блоки портов; сво�
 
 ## Учиться с ИИ-тьютором
 
-Навык `pg-skilltree-tutor` — ИИ-тьютор по этой книге: подбирает узлы под роль и время, объясняет главу по её тексту, даёт подсказки к задачам и проверяет вас вопросами «Проверьте себя». Если навык не виден, перезапустите Claude Code или Codex из корня репозитория: навыки читаются при запуске.
+Навык `pg-skilltree-tutor` — ИИ-тьютор по этой книге: подбирает узлы под роль и время, объясняет главу по её тексту, даёт подсказки к задачам и проверяет вас вопросами «Проверьте себя». Если навык не виден, запустите Codex заново из корня репозитория.
 
-* **Claude Code.** Откройте папку репозитория и вызовите навык командой `/pg-skilltree-tutor` или просто задайте вопрос по книге. Навык — [.claude/skills/pg-skilltree-tutor/SKILL.md](.claude/skills/pg-skilltree-tutor/SKILL.md).
 * **Codex.** Вызов — `$pg-skilltree-tutor`; навык — [.agents/skills/pg-skilltree-tutor/SKILL.md](.agents/skills/pg-skilltree-tutor/SKILL.md).
 
 <details>
@@ -182,7 +181,7 @@ Windows держит за собой целые блоки портов; сво�
 | [ГЛОССАРИЙ.md](ГЛОССАРИЙ.md), [КОДЫ-ОШИБОК.md](КОДЫ-ОШИБОК.md), [БАЗА-МЕРИДИАН.md](БАЗА-МЕРИДИАН.md) | термины, функции и команды psql; 68 кодов `SQLSTATE`; таблицы, ключи и связи базы |
 | `schema/`, `docker-compose.yml`, `initdb/`, `dump/`, `docs/` | база «Меридиан»: схема и данные, сервер PostgreSQL 18, загрузка при первом запуске, те же данные одним файлом `pg_dump`, ER-схемы |
 | [lab/](lab/README.md), [courses/](courses/README.md) | учебные стенды: `up.sh`, `down.sh`, `steps/`; курсы по рабочим программам дисциплин |
-| `.claude/skills/pg-skilltree-tutor/`, `.agents/skills/pg-skilltree-tutor/`, [CLAUDE.md](CLAUDE.md), [AGENTS.md](AGENTS.md) | ИИ-тьютор для Claude Code и для Codex; правила для ИИ-агентов |
+| `.agents/skills/pg-skilltree-tutor/`, [AGENTS.md](AGENTS.md) | ИИ-тьютор для Codex; правила для ИИ-агентов |
 | [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), [LICENSE](LICENSE), [LICENSE-CC-BY-NC-SA-4.0.md](LICENSE-CC-BY-NC-SA-4.0.md) | как сообщить об ошибке и предложить правку; журнал изменений; лицензии: код, база и стенды — MIT, текст — CC BY-NC-SA 4.0 |
 | `.github/`, `scripts/` | шаблоны issue и pull request; проверки: `validate.py` — ссылки и якоря, навыки, YAML и JSON, `bash -n`, диаграммы mermaid, личные пути; `db_smoke.sh` — база после первого запуска; на GitHub их запускает `.github/workflows/validate.yml` |
 
@@ -192,7 +191,7 @@ Windows держит за собой целые блоки портов; сво�
 
 ## Лицензия
 
-* **Текст** — [CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0.md), © 2026 Kotilevets: главы — `book/<часть>/<узел>-<ключ>.md`; рисунки глав — `book/img/`; разборы вопросов и задач — `solutions/<узел>.md`; итоги «Коротко» — `short/`, `КОРОТКО.md`; предисловие, оглавление, приложение и справочники — `ПРЕДИСЛОВИЕ.md`, `СОДЕРЖАНИЕ.md`, `РАБОЧЕЕ-МЕСТО.md`, `БАЗА-МЕРИДИАН.md`, `ГЛОССАРИЙ.md`, `КОДЫ-ОШИБОК.md`; остальные тексты репозитория — `README.md`, `book/README.md`, `book/<часть>/README.md`, `solutions/README.md`, `courses/`, `CONTRIBUTING.md`, `CHANGELOG.md`, `CLAUDE.md`, `AGENTS.md`, `.claude/skills/pg-skilltree-tutor/`, `.agents/skills/pg-skilltree-tutor/`; ER-схемы базы — `docs/`.
+* **Текст** — [CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0.md), © 2026 Kotilevets: главы — `book/<часть>/<узел>-<ключ>.md`; рисунки глав — `book/img/`; разборы вопросов и задач — `solutions/<узел>.md`; итоги «Коротко» — `short/`, `КОРОТКО.md`; предисловие, оглавление, приложение и справочники — `ПРЕДИСЛОВИЕ.md`, `СОДЕРЖАНИЕ.md`, `РАБОЧЕЕ-МЕСТО.md`, `БАЗА-МЕРИДИАН.md`, `ГЛОССАРИЙ.md`, `КОДЫ-ОШИБОК.md`; остальные тексты репозитория — `README.md`, `book/README.md`, `book/<часть>/README.md`, `solutions/README.md`, `courses/`, `CONTRIBUTING.md`, `CHANGELOG.md`, `AGENTS.md`, `.agents/skills/pg-skilltree-tutor/`; ER-схемы базы — `docs/`.
 * **Код, база и стенды** — [MIT](LICENSE), Copyright (c) 2026 Kotilevets: база «Меридиан» — `schema/`, `dump/`, `initdb/`, `docker-compose.yml`; учебные стенды — `lab/`; скрипты и проверки — `scripts/`, `.github/`.
 
 При использовании текста укажите источник: «PostgreSQL. Дерево навыков», © 2026 Kotilevets, https://github.com/Kotilevets/postgresql-skill-tree, лицензия CC BY-NC-SA 4.0. Описания стендов в `lab/` и шаблоны в `.github/` идут вместе со своими папками — под MIT. Названия дисциплин, занятий и компетенций и экзаменационные вопросы в `courses/` цитируются по рабочим программам дисциплин университета; права на них принадлежат университету, и лицензии этого репозитория на них не распространяются.

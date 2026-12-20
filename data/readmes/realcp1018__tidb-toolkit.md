@@ -104,7 +104,7 @@ StoreAddr                StoreID        State          LCt/RCt        LWt/RWt   
 # FAQ
 **1. When you want to delete/update/insert on a table, how to choose from tk_chunk_update And tk_dml_by_id/tk_dml_by_time?**
 
-tk_chunk_update is a better approach, you don't need to check if the table is sharded or auto_random.
+tk_chunk_update supports sharded rowids and auto_random. Both rowid-based tools require a single int/bigint primary key or an available `_tidb_rowid`. For clustered tables with other primary keys, use tk_dml_by_time with an indexed split column.
 But you may get a performance degradation when use tk_chunk_update on a table which has many empty regions.
 You'll see logs like:
 
@@ -121,7 +121,7 @@ And when you encounter a performance degradation, use tk_dml_by_id/tk_dml_by_tim
 **2. About tk_dml_byid.py and tk_dml_bytime.py:**
 
 By id:
->* Built-in _tidb_rowid will be used as the default split column.
+>* A single int/bigint primary key is used as the split column, or `_tidb_rowid` when available.
 >* If table was sharded(`SHARD_ROW_ID_BITS or auto_random used`), use tk_dml_bytime instead.
 >* SQL will be split into multiple batches by _tidb_rowid&batch_size(`new sqls with between statement on _tidb_rowid`), there will be <max_workers> batches run simultaneously.
 
@@ -142,7 +142,7 @@ python3 scripts/tk_chunk_update.py -f conf/tk.toml -l <log-path>.log
 Chunk update:
 >* SQL will be split into multiple chunks by rowid, just like by_id
 >* by_id will process a lot of unused rowids because these rowid may not exist, while chunk_update use `order by rowid limit <chunk_size>` to produce chunks
->* by_id can not process tables which shard_rowid_bits/auto_random was set, while chunk_update can be used with all tidb tables
+>* by_id cannot process tables with shard_rowid_bits/auto_random, while chunk_update supports sharded rowids
 >* by_time still can be used when you just want to process the target time range, by_id and chunk_update will scan all the rowids
 
 **4. About savepoint**

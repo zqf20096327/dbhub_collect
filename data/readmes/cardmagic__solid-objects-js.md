@@ -9,7 +9,7 @@ Solid Objects is a SQL-backed virtual actor library for TypeScript and Node.js,
 with durable state, ordered operations, and automatic activation. Each actor
 has a stable identity, and its state lives in the SQL database that your app
 already uses. [Virtual actors in TypeScript and Node.js](docs/virtual-actors.md)
-explains the model and when to use it.
+explains the model.
 
 **Status.** Version 1.0: the public API follows semantic versioning and does
 not break before 2.0. [Versioning](docs/versioning.md) gives the limits of the
@@ -30,19 +30,6 @@ To deal with this safely, you often need logic scattered between 7-10 files like
 
 With Solid Objects, one actor in one file owns each shopping cart's full state and recovery work. Method calls on that object run one at a time, state lives in your existing SQL database, and scheduled recovery resume after restarts.
 
-Solid Object JavaScript Actors elegantly fit anything where one identifiable thing must remember state, handle competing requests in order, or wake up later:
-
-- Ticket holds and reservations
-- Multiplayer games and shared rooms
-- Shopping carts and checkout recovery
-- Low-rate quotas and account limits
-- Session expiration
-- Job leases and workflows
-- Connected devices
-- Collaborative documents
-
-And so much more.
-
 Deploying on Cloudflare? The [Durable Objects backend](docs/cloudflare.md) runs
 the same actor API on Workers, with durable mailboxes, alarms, and browser
 subscriptions. Start with the [Cloudflare example](examples/cloudflare/README.md).
@@ -54,7 +41,6 @@ subscriptions. Start with the [Cloudflare example](examples/cloudflare/README.md
 - [Why this exists](#why-this-exists)
 - [Good uses](#good-uses)
 - [Solid Objects in the browser](#solid-objects-in-the-browser)
-- [When a transaction is better](#when-a-transaction-is-better)
 - [Guarantees and boundaries](#guarantees-and-boundaries)
 - [Guides](#guides)
 - [Read more](#read-more)
@@ -66,14 +52,17 @@ Solid Objects is ESM-only and requires Node.js 24.4 or newer. TypeScript users
 need TypeScript 5.9 or newer. Coding agents should follow the
 [agent guide](docs/agents.md), which gives each step in order.
 
+From an empty directory:
+
 ```bash
-npm install solid-objects
-npx solid-objects quickstart --yes
+mkdir ticket-demo && cd ticket-demo
+npm init -y
+npm pkg set type=module
+npm install solid-objects@1.2.3
 ```
 
-The quickstart uses Node's built-in SQLite driver and proves that concurrent
-calls to one identity do not overwrite each other. It is an unusually formal
-introduction to addition.
+The walkthrough below uses Node's built-in SQLite driver. No extra database
+package is required.
 
 ## An expiring ticket hold
 
@@ -117,6 +106,8 @@ class TicketSale extends Actor {
 
 const runtime = configure({
   database: sqlite({ path: "tickets.sqlite3" }),
+  // Local demo only: these callbacks allow every call, so replace them before the app
+  // accepts actor IDs from a caller.
   authorizeMessage: () => true,
   authorizeQuery: () => true,
 })
@@ -139,7 +130,7 @@ try {
 }
 ```
 
-Run the background roles in one terminal and place two concurrent holds in
+Run the background worker in one terminal and place two concurrent holds in
 another:
 
 ```bash
@@ -147,10 +138,21 @@ node ticket-sale.mjs work
 node ticket-sale.mjs hold
 ```
 
-Only one buyer gets the ticket. The successful call stores the hold and its
-ten-minute expiry together. Stop the worker process before the deadline and
-restart it afterwards; the reminder is still in `tickets.sqlite3` and runs when
-the process returns. We have now given `available += 1` a recovery plan.
+On the first run, with a new or empty `tickets.sqlite3`, the hold command
+prints two results, one for `ada` and one for `grace`. Exactly one of them is
+`{ held: true, available: 0 }`; the other is `{ held: false, available: 0 }`.
+Either buyer may get the hold. A second run of hold on the same database,
+before the reminder runs, prints `{ held: false, available: 0 }` for both
+buyers. To start over, stop the worker, delete `tickets.sqlite3`, and start
+the worker again.
+
+The hold runs in the caller when no worker runs, so the hold does not need the
+worker. Only the reminder needs the worker. A running worker can also run the
+hold, and the caller still prints the result. The successful hold stores the
+seat and its ten-minute expiry together. Stop the worker process before the
+deadline and restart it afterwards; the reminder is still in `tickets.sqlite3`
+and runs when the process returns. After the reminder runs, available is `1`
+again.
 
 The authorization callbacks above are for this local example only. Production
 policies must bind actor IDs and operations to the authenticated user or tenant.
@@ -163,19 +165,17 @@ that must agree with the write. The original transaction now depends on four oth
 
 Solid Objects makes the application-defined identity the coordination boundary.
 Its state, mailbox, retries, reminders, and staged consequences live in SQLite,
-PostgreSQL, or MySQL. No separate actor service, broker, Cloudflare account, or
-new datastore is required. A process of your application calls
+PostgreSQL, or MySQL, inside the app and database you already run. No separate
+actor service, broker, or new datastore is required, and there is no new runtime
+to operate: a process of your application calls
 `runtime.run(signal)` to run reminders, effects, and queued messages. Redis is
 optional wake-up plumbing, not durable state.
 
 ## Good uses
 
-- Multiplayer rooms, collaborative sessions, and documents with ordered edits.
-- Carts, reservations, and inventory holds with durable expiry.
-- Accounts, devices, and long-lived jobs whose next action depends on committed state.
-- Realtime multi-user state where publications must follow committed revisions.
-
-Different identities can run concurrently. One global identity serializes everything.
+- **Concurrency.** Two processes hold seats for one event at the same time. Commands on one actor run one at a time, so the holds never take more seats than exist. Proof: the [race-conditions guide](docs/guides/race-conditions.md) and its test, `test/guide-race-conditions.test.ts`, which the default CI test job runs.
+- **Crash recovery.** A `SIGKILL` stops a worker in the middle of an operation. The work stays in SQL, and the next worker finishes it and changes the actor state once. Proof: `proveCrashRecovery` in [examples/failure-recovery/demo.ts](examples/failure-recovery/demo.ts), which CI runs with `pnpm run test:recovery`.
+- **Fencing.** A paused worker resumes after a second worker finished the same message. The paused worker lost its activation lease, so the runtime rejects its late commit and the actor state changes once. Proof: `proveFencing` in [examples/failure-recovery/demo.ts](examples/failure-recovery/demo.ts), which `pnpm run test:recovery` also runs. The demo uses `runtime.worker()`, not `runtime.run(signal)`.
 
 ## Solid Objects in the browser
 
@@ -214,6 +214,9 @@ await runtime.install()
 
 await Counter.ref("page-hits").increment()
 ```
+
+The authorization callbacks above are for a local demo only: they allow every
+call, so replace them before the app accepts actor IDs from a caller.
 
 That code runs identically in every tab. `sharedSqliteWasm` elects one database
 holder per origin through the Web Locks API, carries the other tabs' SQL to it
@@ -258,15 +261,6 @@ The wire shapes are documented in the
 [public API reference](docs/api.md), and the platform boundaries in
 [supported versions](docs/support.md).
 
-## When a transaction is better
-
-Often. If all the work happens in one request, use a transaction, constraint, or
-`SELECT ... FOR UPDATE`. It is smaller and faster.
-
-Use Solid Objects when the critical section outlives that transaction: work
-must happen later, survive a restart, or remain ordered across several requests
-or jobs. A plain counter is not a reason to install this package.
-
 ## Guarantees and boundaries
 
 - Calls are durably ordered per identity. Different identities may run concurrently.
@@ -289,15 +283,20 @@ then shows a tested Solid Objects version with its limits:
 - [Prevent race conditions in Node.js](docs/guides/race-conditions.md)
 - [Keep turn-based room state through restarts](docs/guides/persistent-rooms.md)
 - [Offline-first state in the browser with SQLite WASM](docs/guides/offline-first.md)
+- [Re-dispatch stored inbox rows to actors after a crash](docs/guides/inbox-redispatch.md)
+- [Save an order and call an outside service together](docs/guides/transactional-outbox.md)
 
 ## Read more
 
 - [Five-minute Node guide](https://solidobjects.dev/5min/node)
 - [Virtual actors in TypeScript and Node.js](docs/virtual-actors.md)
 - [Guide for coding agents](docs/agents.md)
-- [Choosing Solid Objects](docs/fit.md)
+- [One actor per account in a Hono app](docs/hono.md)
 - [Comparisons with Restate, DBOS, RivetKit, and Graphile Worker](docs/comparisons.md)
 - [Public API](docs/api.md)
+- [Authorization](docs/authorization.md)
+- [Errors and recovery](docs/errors-and-recovery.md)
+- [Database schema](docs/database-schema.md)
 - [Versioned benchmark results](https://github.com/cardmagic/solid-objects-js/blob/main/docs/benchmarks.md)
 - [Versioning](docs/versioning.md)
 - [Operations and recovery](docs/operations.md)

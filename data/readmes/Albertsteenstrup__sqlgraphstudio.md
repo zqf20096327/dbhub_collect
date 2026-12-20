@@ -1,58 +1,54 @@
-# SQLGraphStudio
+# SQL Graph Studio
 
-![SQLGraphStudio in use](docs/demo-20261405.gif)
+![SQL Graph Studio in use](docs/demo.gif)
 
-A native macOS database explorer for **SQLite and PostgreSQL**. Explore schemas as interactive graphs, browse rows, follow relationships, run queries, and export results.
+See a PostgreSQL or SQLite database as a graph, and work with its rows as in a spreadsheet. It runs on your computer.
 
-[**Download the latest release**](../../releases/latest) · **macOS 15+**
+## Start
 
-Open the DMG, drag SQLGraphStudio to Applications, and launch. No Xcode or Swift required.
-
-Upgrading from SQLite Graph Studio keeps your settings and saved work. On the first launch, review **Coding Agents** setup to update existing MCP helper paths to `SQLGraphStudio.app`; the MCP server name stays `sqlite-graph-studio`.
-
-## Supported databases
-
-Choose **File → Choose file/folder…** (⌘O) or **Choose file/folder** on the welcome screen.
-
-| Database | How to open it | Available operations |
-| --- | --- | --- |
-| **SQLite** | Select a local SQLite database file. | Browse, query, export, edit rows, and change schema. |
-| **PostgreSQL** | Select a `.postgres` or `.pgstudio` JSON connection document, or a custom-format PostgreSQL backup. See [connection setup and backup requirements](docs/user-guide.md#postgresql-connections). | Read-only schema and row browsing, queries, relationship exploration, and exports. Backup opening requires a compatible local PostgreSQL runtime. |
-
-For either engine, open versioned SQL migrations or a `schema.sql`/`structure.sql` file to explore a schema without a running database. These [migration models](docs/user-guide.md#migration-data-models) contain structure only, with no row browsing or query execution. Select a project folder to discover supported sources within it.
-
-## Features
-
-- **Schema graphs** — Explore foreign keys, search tables, and organise large models with groups and notes.
-- **Data browsing** — Sort, filter, inspect records, and follow their relationships. Edit SQLite rows inline.
-- **SQL and exports** — Run queries with explain plans, cancellation, and bounded results; export loaded or matching rows.
-- **Flexible sources** — Open SQLite files, PostgreSQL connection documents or backups, or search an entire project folder.
-- **Migration models** — Explore schemas from versioned SQL files and step through their history without a database server.
-
-## AI coding agents
-
-Connect Codex or Claude Code through **Coding Agents → Install local MCP and skills…** to explore schemas and show graphs and data inside supported chats. Review the setup, install, then restart your agent.
-
-Or register both clients from Terminal after installing the app in `/Applications`:
+Give this to your coding agent, or run it yourself. It needs [Node 26](https://nodejs.org).
 
 ```bash
-"/Applications/SQLGraphStudio.app/Contents/MacOS/StudioMCP" setup all
+git clone https://github.com/Albertsteenstrup/sqlgraphstudio.git && cd sqlgraphstudio && npm ci && npm start
 ```
 
-Three included skills: [explore](Skills/database-explore/SKILL.md), [group tables](Skills/graph-clusters/SKILL.md), and [add descriptions](Skills/schema-descriptions/SKILL.md).
+Open http://localhost:4173. A sample database is ready to try.
 
-## Build from source
+## Use
 
-Requires Swift 6.3 and compatible Xcode.
+1. **Connect.** Click the database name. Paste a PostgreSQL connection string from Supabase, Neon or any other host, or choose a SQLite file.
+2. **Explore.** Click a group, then a table. Hover a PK or FK to see the linked tables.
+3. **Go deeper.** Use Find path to join two tables, Rows to work with data and SQL to run a query.
+
+## Rows
+
+| To | Do this |
+|---|---|
+| Select | Click a cell, a row number or a column name. Hold ⇧ for a range and ⌘ to add more. |
+| Sort and filter | Hover a column name and click the arrow, or press ⌥↓. |
+| Copy, cut and paste | ⌘C, ⌘X and ⌘V, also to and from Excel and Google Sheets |
+| Edit | Type, double-click or press ↵. ⌥↵ adds a line and Esc cancels. |
+| Clear, fill down, undo, redo | ⌫, ⌘D, ⌘Z, ⇧⌘Z |
+| Move | Arrows, ⇥ and ↵. ⌘ and an arrow go to the edge. |
+| Open linked rows | Click the arrow in the cell, or press ⌥↵. |
+
+On Windows and Linux, use Ctrl for ⌘ and Alt for ⌥.
+
+An edit is saved to the database at once. You can edit a PostgreSQL table that has a primary key when your database user may update it. A SQLite file opens as a copy, so it is read-only. SQL queries are always read-only.
+
+## Save databases
+
+Save one database for each application, department or environment that you want to switch between. Ask your coding agent to connect them by name. It uses the Supabase or Neon CLI, or an export from Lovable, and the [connect-database](Skills/connect-database/SKILL.md) skill. It saves to `.env`, or to another place that you name.
+
+Or write them in `.env` yourself:
 
 ```bash
-git clone https://github.com/Albertsteenstrup/sqlgraphstudio.git
-cd sqlgraphstudio
-bash script/build_and_run.sh
+DATABASE_URL_Webshop=postgresql://…
+DATABASE_URL_HR=postgresql://…
 ```
 
-## More
+The part after `DATABASE_URL_` is the name in the app, and `_` shows as a space. Restart the app, then click the database name to switch.
 
-[User guide](docs/user-guide.md) · [Query and export contracts](docs/query-data-contracts.md) · [Record exploration](docs/record-exploration.md) · [Building and packaging](docs/packaging.md)
+The agent also groups the tables by topic with the [graph-clusters](Skills/graph-clusters/SKILL.md) skill. Ask it again after the tables change, and it updates the groups.
 
-[Report an issue](../../issues) with your macOS version and steps to reproduce. [MIT license](LICENSE).
+[MIT license](LICENSE)

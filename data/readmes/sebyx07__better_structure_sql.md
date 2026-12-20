@@ -99,13 +99,15 @@ What the code dumps today. A dash means the adapter returns nothing for that obj
 | Views | yes, ordered by dependency | yes, from `SHOW CREATE VIEW` (no database name), ordered by dependency | original `CREATE VIEW` statement |
 | Materialized views | yes, with their indexes | - | - |
 | Functions | functions and procedures | stored procedures and functions | - |
-| Triggers | yes | yes, firing order kept | yes |
+| Triggers | yes, firing modes kept | yes, firing order kept | yes |
 | Extensions | yes | - | in their place, the PRAGMAs `application_id`, `auto_vacuum`, `user_version` when non-zero |
 | Enum, composite and range types | `CREATE TYPE` | inline `enum(...)` / `set(...)` column types | - |
 | Domains | `CREATE DOMAIN` with default, `NOT NULL` and checks | - | - |
 | Sequences | `CREATE SEQUENCE`, `OWNED BY` for serial columns | - | - |
 | Comments | tables, columns, indexes, views, functions, procedures | tables (column comments are written as SQL comments) | - |
 | `schema_migrations` rows | yes | yes | yes |
+
+Affected PostgreSQL `varchar` `IN`-list checks are dumped in a replay-stable form. See the [PostgreSQL adapter notes](docs/features/multi-database.md#check-constraint-output) for the scope and the one-time SQL diff on upgrade.
 
 Not supported:
 

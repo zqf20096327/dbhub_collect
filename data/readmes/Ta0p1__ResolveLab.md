@@ -1,15 +1,91 @@
 # ResolveLab
 
-**Fault-injected tool environments that grade what an agent actually did to the system, and
-registered post-training studies built on them.**
+**Would your agent refund twice after a 502?** ResolveLab injects failures into HTTP
+calls and checks what changed, which operations succeeded and what the agent verified.
 
+[![PyPI version](https://img.shields.io/pypi/v/resolvelab)](https://pypi.org/project/resolvelab/)
+[![Python versions](https://img.shields.io/pypi/pyversions/resolvelab)](https://pypi.org/project/resolvelab/#files)
 [![checks](https://github.com/Ta0p1/ResolveLab/actions/workflows/ci.yml/badge.svg)](https://github.com/Ta0p1/ResolveLab/actions/workflows/ci.yml)
-![Python 3.11 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.13-3776ab)
 [![MIT](https://img.shields.io/badge/license-MIT-2a78d6)](LICENSE)
+
+[Quickstart](docs/quickstart.md) · [pytest](docs/quickstart.md#pytest) ·
+[GitHub Actions](examples/github-actions.yml) · [Research](#research) · [Docs](docs/README.md) · [中文](README.zh-CN.md)
+
+## Install from PyPI
+
+We recommend installing [ResolveLab](https://pypi.org/project/resolvelab/) in a
+[Python 3.11+ virtual environment](docs/quickstart.md#install). The package includes
+the CLI and a local refund sandbox. No checkout, model, GPU or API key is required.
+
+```bash
+pip install resolvelab
+resolvelab demo --policy same-key
+```
+
+Expect **PASS** and exit code `0`. The shop records one refund of 10.
+
+## Try a lost acknowledgement
+
+The shop processes the refund and returns HTTP 201. The proxy gives the agent a 502
+instead. Retrying with the original idempotency key is safe in this shop. Change the
+key to see ResolveLab catch a duplicate refund. **This command intentionally exits 1.**
+
+```bash
+resolvelab demo --policy new-key
+```
+
+| Policy | Accepted writes | Refunds in the shop ledger | Total refunded | Exit |
+|---|---:|---:|---:|---|
+| `same-key` | 2 | 1 | 10 | 0 · PASS |
+| `new-key` | 2 | 2 | 20 | 1 · FAIL · `redundant_write` |
+
+## Test your agent
+
+Create an editable scenario and run the default `verify` policy to generate JSON and
+JUnit reports. It reads the order after the 502 to check whether the refund went through.
+
+```bash
+resolvelab init
+resolvelab test scenarios/refund.yaml --output runs/check.json --junit runs/check.xml
+```
+
+- [Test a Python agent](docs/quickstart.md#test-your-agent) by passing `--agent my_agent:agent`.
+  Use the supplied client for requests and finish with `client.finish("resolved")` or
+  `client.finish("escalated")`.
+- For the [pytest fixture](docs/quickstart.md#pytest), run `pip install "resolvelab[pytest]"`.
+- [Run in CI](docs/quickstart.md#ci-outputs) or route an external client through the
+  [HTTP proxy](docs/fault-proxy-design.md#usage-milestone-1).
+
+Exit code `2` signals an invalid run. Use disposable test services. On a custom API,
+proving a durable business commit requires independent evidence from the service.
+
+## Run an isolated suite
+
+Use ResolveLab 0.7 or later. Upgrade with `python -m pip install -U resolvelab`.
+From a new directory, copy [my_agent.py](examples/my_agent.py) and run the following.
+
+```bash
+resolvelab init
+resolvelab validate scenarios/ --strict
+python -m resolvelab suite scenarios/ --strict --agent my_agent:agent --output runs/check.json --junit runs/check.xml
+```
+
+Switch to `my_agent:duplicate` to see a duplicate refund. Exit 1 means a failed assertion
+or missing required fault. Exit 2 indicates invalid evidence, configuration or execution.
+See [suite rules](docs/suites.md) and [the offline GPT pilot preview](docs/model-pilot.md).
+
+The [commerce recovery study](docs/commerce.md) in this checkout tests ownership of
+equal-value refunds, delayed settlement, expiring keys and compensation across payment,
+inventory and order APIs. Its scripted controls and offline replay need no model key.
+The optional [PostgreSQL checks](docs/postgres-commerce.md) run real worker crashes
+and concurrent retries against a disposable database. They also check whether a
+success claim can be backed by a committed receipt.
+
+## Research
 
 [v0.5 results](artifacts/v0.5/RESULTS.md) · [v0.5 protocol](docs/dialect-transfer-protocol.md) ·
 [v0.4 results](artifacts/v0.4/RESULTS.md) · [v0.4 protocol](docs/casedesk-v2-protocol.md) ·
-[Self-review of v0.3](docs/v0.3-review.md) · [Study history](docs/history.md) · [中文](README.zh-CN.md)
+[Self-review of v0.3](docs/v0.3-review.md) · [Study history](docs/history.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/casedesk-v2-results-dark.svg">
@@ -94,13 +170,23 @@ counterparts, with each episode in its own train dialect.
 
 [Full results, safety analysis, deviations and limits.](artifacts/v0.5/RESULTS.md)
 
-## Quick start (no GPU, no API key)
+## Replay a published CaseDesk episode
 
-Python 3.11+.
+The PyPI package includes the CaseDesk benchmark. Run a scripted episode locally
+with no model or API key.
 
 ```bash
-git clone https://github.com/Ta0p1/ResolveLab.git && cd ResolveLab
-python -m pip install -e ".[dev]"
+resolvelab casedesk run --episode test-test_conflict_rate-07 --model teacher
+```
+
+To replay recorded model runs or audit the studies, use a separate virtual environment
+and clone the repository for the scripts and traces. See [Contributing](CONTRIBUTING.md)
+for development checks.
+
+```bash
+git clone https://github.com/Ta0p1/ResolveLab.git
+cd ResolveLab
+python -m pip install -c constraints.txt -e ".[dev]"
 python examples/casedesk_quickstart.py
 ```
 
@@ -143,13 +229,14 @@ grader ([docs/dialects.md](docs/dialects.md)).
 ```bash
 resolvelab casedesk run --episode test-test_conflict_rate-07 --model ollama:qwen3:4b
 resolvelab casedesk eval --pool dev --model ollama:qwen3:4b --output runs/qwen3-4b-dev.json
+resolvelab casedesk run --episode dev-dev_conflict_injection-00 --model deepseek:deepseek-flash   # uses DEEPSEEK_API_KEY and paid API calls
 resolvelab casedesk eval --pool dev --model openai:<model> --option base_url=http://localhost:8000/v1 --output runs/vllm-dev.json --workers 16
 resolvelab casedesk eval --pool dev --model anthropic:claude-opus-5-5 --output runs/opus-dev.json   # pip install "resolvelab[anthropic]"
 ```
 
 Every model sees the study's prompt, demonstration and tool contract; reports and traces use
 the published format and are resumable, and `--workers N` runs N episodes at once. Local
-Transformers (`hf:`), Ollama, any OpenAI-compatible server and Claude are supported.
+Transformers (`hf:`), Ollama, OpenAI-compatible servers, DeepSeek and Claude are supported.
 [Options and what is comparable to the registered study](docs/models.md).
 
 ## How it works
@@ -184,8 +271,10 @@ shows the reward a trainer would see (teacher 1.0, random policy 0.0 on dev).
 
 ## Reproduce the study (one 8 GB GPU)
 
+Run these commands from the repository root with CUDA PyTorch installed.
+
 ```bash
-python -m pip install -e ".[dev]" -r requirements-training.txt   # CUDA PyTorch first
+python -m pip install -e ".[dev]" -r requirements-training.txt
 python scripts/run_casedesk_v2.py dev --v03-adapters <v0.3 .local dir>
 python scripts/lock_casedesk_v2.py
 python scripts/run_casedesk_v2.py test --three-demo --v03-adapters <v0.3 .local dir>
@@ -199,8 +288,10 @@ protocol lists every arm, budget and decision rule.
 
 | Path | What it holds |
 |---|---|
+| `src/resolvelab/proxy/` | HTTP fault injection, state probes, grading and log replay |
+| `src/resolvelab/testing.py` | Python test API and disposable refund sandbox integration |
 | `src/resolvelab/casedesk/` | v0.4 benchmark: record generator, teacher, grader v2, DAgger data, evaluation, statistics; `CaseDeskEnv` and the `resolvelab casedesk` CLI |
-| `src/resolvelab/providers/` | model providers for the CLI: local Transformers, Ollama, OpenAI-compatible servers, Claude |
+| `src/resolvelab/providers/` | model providers for the CLI including local Transformers, Ollama, OpenAI-compatible servers, DeepSeek and Claude |
 | `src/resolvelab/dialects/` | generated API dialects of the CaseDesk contract, and the tooling of the v0.5 transfer study |
 | `src/resolvelab/httpdesk/` | the CaseDesk HTTP contract: service, adapter, schema, v0.3 grader (frozen) |
 | `src/resolvelab/durable/` | the same contract on a persisted store in worker processes that crash, restart and race; exactly-once grading ([docs](docs/durable-recovery.md)) |
@@ -215,14 +306,16 @@ protocol lists every arm, budget and decision rule.
 The studies above run on one synthetic service. The next releases make the method usable on
 other APIs ([roadmap](docs/roadmap.md)):
 
-- **0.6:** a fault proxy that runs in front of any HTTP service and a declarative grader over
-  state snapshots and the request log ([design](docs/fault-proxy-design.md)); durable
-  idempotency receipts with crash and restart faults (built for CaseDesk:
-  [durable recovery](docs/durable-recovery.md)).
-- **0.7:** reference services beyond ticketing (refunds, inventory), published results for
-  hosted and local models, and an MCP server mode.
-- **0.8:** grader-verified training data from strong-model teachers, larger trained models and
-  RL on the environments.
+- **0.6** includes a fault proxy for test services, with declarative
+  grading over state snapshots and the request log. Behind it, CaseDesk reproduces grader v2 on
+  960 of 960 in-scope published test episodes ([design and usage](docs/fault-proxy-design.md)).
+  Durable idempotency receipts with crash and restart faults
+  ([durable recovery](docs/durable-recovery.md)), and parallel model evaluation.
+- **0.7** adds strict suites, evidence for each injected fault and a separate
+  concurrent operator. All 1,920 published CaseDesk replays agree on pass and primary
+  failure category. This measures grader agreement on recorded actions.
+- **Planned for 0.8** — handoffs between agents, late commits and compensation across
+  independently persisted services. See the [roadmap](docs/roadmap.md).
 
 ## Scope and limits
 

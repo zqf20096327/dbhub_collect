@@ -75,15 +75,17 @@ does anything and lists whatever is missing:
 
 | Item | What it is |
 |---|---|
-| `.env.prod` | Passwords and settings: copy `.env.prod.example` and fill in the database, RabbitMQ and SMTP credentials, `TUNNEL_TOKEN` (Cloudflare Zero Trust > Networks > Tunnels > connector token; the tunnel only), `EXTERNAL_DRIVE_UUID` (`sudo blkid`), `EXTERNAL_DRIVE_MOUNT` (the folder the drive is mounted on) and `BACKUP_BASE_DIR`. |
+| `.env.prod` | Passwords and settings: copy `.env.prod.example` and fill in the database, RabbitMQ and SMTP credentials, `TUNNEL_TOKEN` (Cloudflare Zero Trust > Networks > Tunnels > connector token; the tunnel only) and the Cloudflare R2 bucket the backups go to: `R2_ACCOUNT_ID`, `R2_BUCKET` and an R2 API token's `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` (R2 > Manage API tokens, "Object Read & Write"). |
 | `Maroik.DB/PostgreSQL/SQL_Init_Script/Production/Init.sql` | The database the stack starts from: a backup's `pg_dump`, or `Debugging/Init.sql` (same schema, demo data) on a new server. `SQL_Init_Script/SeedDemo.sql` (tracked, shared by both compose files) runs right after it and puts the demo account back to its sample data; other accounts are not touched. |
 | `Maroik.FileStorage/upload/` | Uploaded attachments. Empty is allowed only on a new server: `Deploy.sh` asks first (`ALLOW_EMPTY_UPLOAD=1` skips the question). |
 
 Every backup `Maroik.Crontab/Backup.sh` makes (`Maroik-Backup-YYYY-MM-DD-HH-MM-SS.tar.xz`, daily at 04:00) holds exactly these
-three, laid out like the clone, so extracting it into the clone puts each one where `Deploy.sh` looks. The archives are
-on the backup drive in `BACKUP_BASE_DIR`, and the newest one is also kept next to the clone (in the clone's parent folder).
+three, laid out like the clone, so extracting it into the clone puts each one where `Deploy.sh` looks. Only the newest
+archive is kept next to the clone (in the clone's parent folder); each one is also uploaded to the root of the R2 bucket
+(one `curl` PUT; it needs curl 7.87 or newer, i.e. Ubuntu 24.04 or later, which `Deploy.sh` checks). How long R2 keeps
+them is the bucket's Object Lifecycle rule.
 
-Either choice then starts the whole stack, mounts the backup drive, installs the cron jobs (daily backup at 04:00, resource
+Either choice then starts the whole stack, installs the cron jobs (daily backup at 04:00, resource
 monitoring, and with choice 2 the auto deploy) and closes every inbound port but the mode's (80 / 443 for port forwarding,
 the chosen port without a domain). In the commands below, answer `1` to build
 on the server or `2` when production should follow GitHub's `main`.
@@ -91,20 +93,14 @@ on the server or `2` when production should follow GitHub's `main`.
 ### Restore from a backup (a new server, or after losing the old one)
 
 ```bash
-# 1. Mount the backup drive to reach the archives (Deploy.sh mounts it for good later; `sudo blkid` shows the UUID)
-sudo mkdir -p /mnt/backup                       # the EXTERNAL_DRIVE_MOUNT of the backup's .env.prod
-sudo mount UUID=<backup drive UUID> /mnt/backup
-ls /mnt/backup/Maroik-Backup/                   # pick the newest Maroik-Backup-YYYY-MM-DD-HH-MM-SS.tar.xz
-
-# 2. Clone, then extract the backup over the clone: .env.prod, the Production Init.sql and the uploads land in place
+# 1. Clone, then extract a Maroik-Backup-YYYY-MM-DD-HH-MM-SS.tar.xz (downloaded from the R2 bucket) over the clone:
+#    .env.prod, the Production Init.sql and the uploads land in place
 git clone https://github.com/IkhyeonJo/Maroik.git ~/Maroik
-tar xJf /mnt/backup/Maroik-Backup/Maroik-Backup-YYYY-MM-DD-HH-MM-SS.tar.xz --strip-components=1 -C ~/Maroik
+tar xJf ~/Maroik-Backup-YYYY-MM-DD-HH-MM-SS.tar.xz --strip-components=1 -C ~/Maroik
 
-# 3. Deploy
+# 2. Deploy
 cd ~/Maroik && bash Maroik.DeployOps/Deploy.sh
 ```
-
-On a different machine, check `EXTERNAL_DRIVE_UUID` in the restored `.env.prod` against `sudo blkid` before step 3.
 
 ### First deploy (a new server, no backup)
 
@@ -131,7 +127,7 @@ cd ~/Maroik
 # 1. A fresh backup of the running server (the newest archive is also left next to the clone, in ~)
 bash Maroik.Crontab/Backup.sh
 
-# 2. Take the stack down: containers, volumes (the database too), images and cron jobs; unmounts the backup drive
+# 2. Take the stack down: containers, volumes (the database too), images and cron jobs
 bash Maroik.DeployOps/Undeploy.sh
 
 # 3. Put the backup back in place
@@ -294,7 +290,7 @@ Maroik has been built by one developer since May 2021. It was developed in a pri
 | 2026-09 | Client scripts migrated to TypeScript; repository and E2E tests on real PostgreSQL (Testcontainers); a series of whole-solution reviews fixing race conditions and security gaps; strict TDD and logging rules; mutation testing (Domain 78 % → 92 %) |
 | 2026-09-28 | Moved from the private repository to this public repository, where all development continues; the private repository's cleaned history was merged here in 2026-11 and the private repository deleted |
 | 2026-10 | Service mutation score 70 % → 96 %; TLS ended at Cloudflare through a Cloudflare Tunnel; RSA replaced with ASP.NET Core Data Protection; memory-safety, logging-template, security and banned-API analyzers as build errors; admin and menu safeguards against locking administrators out; GitHub Actions CI (coverage gate, isolated E2E run), release-only minified client scripts, semver from Conventional Commits, images published to GHCR and pulled by the server; calendar reminders delivered by e-mail (scheduled by the domain, sent once a minute by the worker through the mail queue); one pinned .NET SDK with a weekly bump pull request; personal Kanban board; personal File Manager (chunked uploads, quotas, background virus scan, download progress); Income and Expenditure Budget sheets with an Excel-compatible formula engine; `Deploy.sh` hosting modes (Cloudflare Tunnel, port forwarding behind Caddy, no domain) |
-| 2026-11 | Income and expenditure class suggestion with ML.NET (logistic regression on character n-grams, chosen over naive Bayes on the author's own records; trained by the worker, stored in the file storage); unusual-amount marks in the expenditure list; amounts shown in each currency's own decimals; a CSS fix reported upstream to NonFactors Mvc.Grid ships in 8.1.0 (see Open Source Contributions) |
+| 2026-11 | .NET 11; income and expenditure class suggestion with ML.NET (logistic regression on character n-grams, chosen over naive Bayes on the author's own records; trained by the worker, stored in the file storage); unusual-amount marks in the expenditure list; amounts shown in each currency's own decimals; a CSS fix reported upstream to NonFactors Mvc.Grid ships in 8.1.0 (see Open Source Contributions) |
 
 ## Open Source Contributions
 
@@ -523,7 +519,7 @@ dotnet test --project Maroik.Core.Service.Tests            # any single project
 ## Getting Started
 
 ### Prerequisites
-- The .NET 10 SDK version pinned in `global.json` (`rollForward: disable`, so exactly that version)
+- The .NET 11 SDK version pinned in `global.json` (`rollForward: disable`, so exactly that version)
 - Node 22 (`npm ci` in `Maroik.Website/`) for the client scripts and their tests when building on the host
 - Docker and Docker Compose
 - JetBrains Rider (Windows/Linux/Mac)
@@ -608,5 +604,5 @@ For issues and questions, please use the GitHub issue tracker.
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ## Special Notes
-- Deployment needs a real SMTP account (`ServerSetting__SmtpOptions__*` in `.env.prod`) and, for the Cloudflare Tunnel, its token
-  (`TUNNEL_TOKEN`); `.env.prod.example` lists every setting with dummy values.
+- Deployment needs a real SMTP account (`ServerSetting__SmtpOptions__*` in `.env.prod`), a Cloudflare R2 bucket for the backups
+  (`R2_*`) and, for the Cloudflare Tunnel, its token (`TUNNEL_TOKEN`); `.env.prod.example` lists every setting with dummy values.

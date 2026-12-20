@@ -18,6 +18,7 @@
   <a href="./README_EN.md">English</a> •
   <a href="#-核心特性">核心特性</a> •
   <a href="#-快速开始">快速开始</a> •
+  <a href="https://video.nowen.cn/">在线演示</a> •
   <a href="#-客户端与平台">客户端与平台</a> •
   <a href="#%EF%B8%8F-配置说明">配置</a> •
   <a href="./docs/SERVER.md">服务端架构</a> •
@@ -37,56 +38,56 @@ Nowen Video（弄文影视）是基于 **Go + React + SQLite + FFmpeg** 构建�
 
 ## 📸 功能截图
 
-当前界面覆盖桌面端与移动端，并提供日间与夜间模式。首页聚合 Hero 推荐、继续观看、为你推荐、最近添加和类型分区；影视库支持分类切换、筛选、排序、网格 / 列表视图与分页；详情页提供播放、收藏、加入片单、字幕、精彩片段、演职员、相似推荐、技术规格和评分等完整信息。
+以下截图来自新版 Web 界面的公开演示片库，包含桌面和移动网页的浅色／深色主题。首页展示继续观看与推荐，片库支持筛选、排序、切换视图和分页，影片详情集中展示播放、片单、演职员与媒体信息。
 
 <table>
   <tr>
-    <td width="50%"><img src="./docs/assets/screenshots/desktop-light-home.png" alt="桌面端日间模式首页"></td>
-    <td width="50%"><img src="./docs/assets/screenshots/desktop-dark-home.png" alt="桌面端夜间模式首页"></td>
+    <td width="50%"><img src="./docs/assets/screenshots/desktop-light-home-zh.webp" alt="桌面网页日间模式首页"></td>
+    <td width="50%"><img src="./docs/assets/screenshots/desktop-dark-home-zh.webp" alt="桌面网页夜间模式首页"></td>
   </tr>
   <tr>
-    <td align="center">桌面端 · 日间模式 · 首页</td>
-    <td align="center">桌面端 · 夜间模式 · 首页</td>
+    <td align="center">桌面网页 · 日间模式 · 首页</td>
+    <td align="center">桌面网页 · 夜间模式 · 首页</td>
   </tr>
   <tr>
-    <td><img src="./docs/assets/screenshots/desktop-light-library.png" alt="桌面端日间模式影视库列表页"></td>
-    <td><img src="./docs/assets/screenshots/desktop-dark-library.png" alt="桌面端夜间模式影视库列表页"></td>
+    <td><img src="./docs/assets/screenshots/desktop-light-library-zh.webp" alt="桌面网页日间模式影视库列表页"></td>
+    <td><img src="./docs/assets/screenshots/desktop-dark-library-zh.webp" alt="桌面网页夜间模式影视库列表页"></td>
   </tr>
   <tr>
-    <td align="center">桌面端 · 日间模式 · 影视库</td>
-    <td align="center">桌面端 · 夜间模式 · 影视库</td>
+    <td align="center">桌面网页 · 日间模式 · 影视库</td>
+    <td align="center">桌面网页 · 夜间模式 · 影视库</td>
   </tr>
   <tr>
-    <td><img src="./docs/assets/screenshots/desktop-light-details.png" alt="桌面端日间模式媒体详情页"></td>
-    <td><img src="./docs/assets/screenshots/desktop-dark-details.png" alt="桌面端夜间模式媒体详情页"></td>
+    <td><img src="./docs/assets/screenshots/desktop-light-details-zh.webp" alt="桌面网页日间模式媒体详情页"></td>
+    <td><img src="./docs/assets/screenshots/desktop-dark-details-zh.webp" alt="桌面网页夜间模式媒体详情页"></td>
   </tr>
   <tr>
-    <td align="center">桌面端 · 日间模式 · 详情页</td>
-    <td align="center">桌面端 · 夜间模式 · 详情页</td>
+    <td align="center">桌面网页 · 日间模式 · 详情页</td>
+    <td align="center">桌面网页 · 夜间模式 · 详情页</td>
   </tr>
   <tr>
-    <td><img src="./docs/assets/screenshots/mobile-light-home.png" alt="移动端日间模式首页"></td>
-    <td><img src="./docs/assets/screenshots/mobile-dark-home.png" alt="移动端夜间模式首页"></td>
+    <td><img src="./docs/assets/screenshots/mobile-light-home-zh.webp" alt="移动网页日间模式首页"></td>
+    <td><img src="./docs/assets/screenshots/mobile-dark-home-zh.webp" alt="移动网页夜间模式首页"></td>
   </tr>
   <tr>
-    <td align="center">移动端 · 日间模式 · 首页</td>
-    <td align="center">移动端 · 夜间模式 · 首页</td>
+    <td align="center">移动网页 · 日间模式 · 首页</td>
+    <td align="center">移动网页 · 夜间模式 · 首页</td>
   </tr>
   <tr>
-    <td><img src="./docs/assets/screenshots/mobile-light-library.png" alt="移动端日间模式影视库列表页"></td>
-    <td><img src="./docs/assets/screenshots/mobile-dark-library.png" alt="移动端夜间模式影视库列表页"></td>
+    <td><img src="./docs/assets/screenshots/mobile-light-library-zh.webp" alt="移动网页日间模式影视库列表页"></td>
+    <td><img src="./docs/assets/screenshots/mobile-dark-library-zh.webp" alt="移动网页夜间模式影视库列表页"></td>
   </tr>
   <tr>
-    <td align="center">移动端 · 日间模式 · 影视库</td>
-    <td align="center">移动端 · 夜间模式 · 影视库</td>
+    <td align="center">移动网页 · 日间模式 · 影视库</td>
+    <td align="center">移动网页 · 夜间模式 · 影视库</td>
   </tr>
   <tr>
-    <td><img src="./docs/assets/screenshots/mobile-light-details.png" alt="移动端日间模式媒体详情页"></td>
-    <td><img src="./docs/assets/screenshots/mobile-dark-details.png" alt="移动端夜间模式媒体详情页"></td>
+    <td><img src="./docs/assets/screenshots/mobile-light-details-zh.webp" alt="移动网页日间模式媒体详情页"></td>
+    <td><img src="./docs/assets/screenshots/mobile-dark-details-zh.webp" alt="移动网页夜间模式媒体详情页"></td>
   </tr>
   <tr>
-    <td align="center">移动端 · 日间模式 · 详情页</td>
-    <td align="center">移动端 · 夜间模式 · 详情页</td>
+    <td align="center">移动网页 · 日间模式 · 详情页</td>
+    <td align="center">移动网页 · 夜间模式 · 详情页</td>
   </tr>
 </table>
 
@@ -163,6 +164,21 @@ Nowen Video（弄文影视）是基于 **Go + React + SQLite + FFmpeg** 构建�
 - 针对转码缓存、任务恢复、资源边界和长期运行场景进行专门治理
 
 ## 🚀 快速开始
+
+### Cloudflare Workers 一键部署（私人片库轻量版）
+
+没有服务器或 NAS，也可以在自己的 Cloudflare 账号建立私人片库。轻量版支持上传视频和封面、编辑片目信息、搜索、收藏、片单与浏览器续播。视频存入私有 R2 桶，片库与观看数据保存在 D1。
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cropflre/nowen-video/tree/main/web)
+
+1. 在 Cloudflare 账号开通 [R2 存储](https://developers.cloudflare.com/r2/get-started/)，然后点击上方按钮并授权 GitHub。
+2. 保留默认构建命令，确认 Worker 名称，点击 **Deploy**。Cloudflare 会创建并绑定 D1 数据库和 R2 桶。
+3. 在 Worker 的 **设置 → 变量和机密** 添加 `ADMIN_PASSWORD` 机密，输入至少 12 个字符的密码并部署。
+4. 打开部署产生的 `*.workers.dev` 地址，输入密码，再从 **管理片库** 上传影片。
+
+轻量版采用单管理员和浏览器直放，支持 MP4、M4V、WebM。目录扫描、刮削、FFmpeg 转码及多用户管理请使用下方的 Docker / NAS 完整版。R2 开通可能需要账单资料，超出免费额度会按用量计费。[完整部署教程](./web/cloudflare/README.md)
+
+想先看看界面？[官方公开演示](https://video.nowen.cn/)提供 100 部奥斯卡获奖片目、演职员照片和播放样片，无需登录。
 
 ### 一、Docker 部署（推荐）
 
@@ -279,6 +295,16 @@ Web 是 Nowen Video（弄文影视）的主要管理与观影入口，提供媒�
 在本地播放环境下可覆盖 MKV、HEVC、AV1、HDR、杜比视界、DTS、TrueHD、Atmos 等 Web 浏览器不擅长的媒体场景。
 
 详见 [desktop/README.md](./desktop/README.md)。
+
+### 用系统原生播放器打开影片
+
+在「个人设置 → 播放器 → 基础设置 → 默认播放器」选择「系统原生播放器」。更新服务端和使用的客户端后即可使用，原有默认设置保持不变。
+
+- 桌面端直接调用 macOS 的 QuickTime，Windows 和 Linux 调用系统关联的 M3U8 播放器。
+- 网页端可以在「本地播放器」中选择已注册对应协议的应用，也可以从影片详情的「更多操作 → 用本地播放器打开」临时选择。支持 macOS 的 IINA 和 Infuse、Windows 的 PotPlayer、桌面端的 MPV 和 VLC、iOS 的 Infuse 和 VLC，以及 Android 系统选择器。应用需要支持相应的链接协议，部分桌面安装需要单独注册协议。若浏览器拦截，请在播放页点击播放器名称，也可以下载 M3U8 或复制临时链接。
+- 需要用网页唤起 QuickTime 或系统默认的 M3U8 应用时，在**播放设备**上运行播放助手。可在仓库根目录执行 `go build -o nowen-player-helper ./cmd/player-helper` 构建，Windows 输出名加 `.exe`。启动后输入可信的 Nowen Video 服务地址，在上述设置页输入助手显示的 16 位配对码。播放时保持助手运行。请保管好配对码，清除网页配对只会忘记该设备上的配对码。需要让旧配对码失效时，重启助手并传入 `服务器地址 --reset`。
+
+系统播放器读取原片，不会同步进度、自动连播或加载服务端外挂字幕。遇到不支持的格式时，点「用网页播放」即可临时切换。精彩片段仍用网页播放，儿童账号不提供外部播放。临时链接和播放列表仅限单部影片，最长有效 8 小时，请勿分享。
 
 ### 📱 Android
 

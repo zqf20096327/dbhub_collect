@@ -21,7 +21,9 @@ This CLI gets your database into a bucket **you** control, with a manifest you c
 ## Requirements
 
 - Node.js ≥ 20
+- A source database on PostgreSQL 11 or newer (12 or newer for a separate `auth.dump`, see `BACKUPDRILL_AUTH` below). `backup` checks the version before it creates a snapshot.
 - `pg_dump` whose **major version ≥ your Supabase Postgres version** (Supabase runs PG 15–17). On macOS: `brew install libpq` then add it to `PATH`, or point `BACKUPDRILL_PG_DUMP` at the binary. The CLI checks this and refuses to run a mismatched dump.
+- For `drill` and database restores (including `restore --dry-run` and `--finish`), a `pg_restore` (and, for Auth users, a `psql` from the same package) of at least 14.25, 15.20, 16.16, 17.12 or 18.7 in its series, or a 19+ release. Before the November 2026 fix (CVE-2026-116314), a crafted archive could run code on the machine through `pg_restore`; the August 2026 fix (CVE-2026-18408) closed a separate way to run code through `psql` during a restore. The CLI checks the version of the binaries it runs and refuses older ones before opening an archive. PostgreSQL 13 clients get no fix.
 
 ## Install
 
@@ -76,8 +78,8 @@ All recognized variables:
 |---|---|---|
 | `BACKUPDRILL_DATABASE_URL` | Source connection string (falls back to `DATABASE_URL`) | — (required) |
 | `BACKUPDRILL_PROJECT_NAME` | Readable name used in object keys and the manifest | `supabase` |
-| `BACKUPDRILL_SCHEMAS` | Comma-separated schemas to dump. If the list includes `auth`, `dump.pgcustom` copies the Auth tables as-is, including any pending password-reset and confirmation tokens, and BackupDrill skips the separate `auth.dump`. When BackupDrill writes a separate `auth.dump`, it clears those tokens before upload | `public` |
-| `BACKUPDRILL_AUTH` | Supabase Auth users (`auth.users` + `auth.identities`) go into `auth.dump` next to the database dump whenever the role can read them. `off` leaves them out. `on` makes a backup that can't include them exit with code 3; the database backup still completes either way. Also `--auth` / `--no-auth`, or `"auth": true/false` in the config file | on when possible |
+| `BACKUPDRILL_SCHEMAS` | Comma-separated `pg_dump --schema` patterns, such as `public,app_*`. See [Choosing schemas](#choosing-schemas) | `public` |
+| `BACKUPDRILL_AUTH` | On PostgreSQL 12+, BackupDrill tries to write Supabase Auth users to `auth.dump` beside `dump.pgcustom` if the backup role can read every row in `auth.users` and `auth.identities`. `off` skips only `auth.dump`. `on` saves the database backup and exits with code 3 if neither archive contains both tables. Also set with `--auth`, `--no-auth` or `"auth": true/false`. See [Choosing schemas](#choosing-schemas). | on when possible |
 | `BACKUPDRILL_S3_ENDPOINT` | S3-compatible endpoint (R2/B2/self-hosted; omit for AWS S3) | — |
 | `BACKUPDRILL_S3_REGION` | Destination bucket region | `auto` |
 | `BACKUPDRILL_S3_BUCKET` | Destination bucket | — (required) |
@@ -90,6 +92,19 @@ All recognized variables:
 | `BACKUPDRILL_PSQL` | Path to `psql`, which `restore` uses for snapshots with Auth users | next to `pg_restore`, else `psql` on `PATH` |
 | `BACKUPDRILL_STATE_DIR` | Where `restore` keeps its record of restores with Auth users, for `--status` and `--finish` | `~/.backupdrill/restores` |
 | `BACKUPDRILL_PING_URL` | Healthchecks.io ping URL for `backup` and `drill` — see [Alerts with Healthchecks.io](#alerts-with-healthchecksio) | — |
+
+### Choosing schemas
+
+`BACKUPDRILL_SCHEMAS` and `--schema` take `pg_dump --schema` patterns. Outside double quotes, ASCII letters become lowercase and `*` and `?` act as wildcards, so `app_*` matches every schema whose name starts with `app_`. To match `Sales` exactly, quote it: `export BACKUPDRILL_SCHEMAS='"Sales"'`. Leave out the database name. A name containing a comma can't go in the variable; use `--schema` or the config file's `schemas` array.
+
+`manifest.json` lists the schemas the patterns matched, with their tables and grants. Before it creates a snapshot, BackupDrill checks that at least one schema matches and that none of them are PostgreSQL system schemas such as `pg_catalog` or `information_schema`. After the dump it matches the patterns again and fails the backup if a different set of schemas matches.
+
+If your patterns select `auth`, BackupDrill skips `auth.dump` and lets `pg_dump` export the `auth` schema. If `dump.pgcustom` includes `auth.users`, any pending password-reset and confirmation tokens stay intact. BackupDrill also skips `auth.dump` unless every matched schema name starts with a lowercase ASCII letter or `_` and contains only lowercase ASCII letters, digits and `_`. When BackupDrill writes a separate `auth.dump`, it clears those tokens before upload.
+
+Two known limits, until a later release checks the dump's own table list:
+
+- If a schema name has non-ASCII characters and the client encoding isn't UTF-8, `manifest.json` can list a schema that `pg_dump` didn't dump. Run the backup with `PGCLIENTENCODING=UTF8` and leave `client_encoding` out of the connection string.
+- A schema renamed and renamed back, or an Auth table dropped, while the backup runs can go unnoticed. Don't change the database structure during a backup.
 
 ### Config file
 
@@ -133,6 +148,8 @@ export BACKUPDRILL_SUPABASE_STORAGE_SECRET_ACCESS_KEY="…"
 
 With those set, `backupdrill backup` also copies every Storage file into your bucket and records each file's checksum in the manifest. Omit them to back up the database only.
 
+Since 2.12.0, if the Storage copy is incomplete, the snapshot still holds the database dump and any Auth archive, provided BackupDrill can save the manifest and recovery guide afterwards; `backup` then exits with code 3. Files deleted from your project between listing and copying go in `storage.vanished` and aren't counted as missing. A file is skipped if reading it stalls for two minutes, its full key in the backup location would be longer than 1,024 bytes, or the destination hasn't confirmed its upload 15 minutes after the read finished. The snapshot keeps the files that copied, and `storage.partial` counts the skipped ones by reason. If Storage listing, reading or writing fails outright, the manifest lists no Storage files and `storageFailure` records why. That includes a listing request getting no answer for two minutes, or a single upload request for 15 minutes. Files uploaded before the failure may still be in the backup bucket.
+
 ## Egress & cost — read this before scheduling daily backups
 
 A backup pulls data **out** of Supabase, which counts as **egress on your Supabase bill**. Verified rates (2026-07-10, [egress docs](https://supabase.com/docs/guides/platform/manage-your-usage/egress) + [pricing](https://supabase.com/pricing)):
@@ -150,7 +167,7 @@ Rough cost (Pro, Spend Cap OFF, backups = your only egress):
 | 10 GB | $0/month (within 250 GB) | ~$4.50/month |
 | 50 GB | ~$0/month | **~$112/month** ⚠ |
 
-Cost scales with **size × frequency**. Run `backupdrill estimate` to project it for *your* project, and prefer weekly (or a smaller scope) once your data is large. The compressed dump is smaller than raw DB size, so real DB egress is below the `estimate` upper bound; Storage egress is exact.
+Cost scales with **size × frequency**. Run `backupdrill estimate` to project it for *your* project, and prefer weekly (or a smaller scope) once your data is large. The compressed dump is smaller than raw DB size, so one dump's real DB egress is below the `estimate` upper bound. If the database connection drops partway, `backupdrill backup` starts the dump over up to twice, and each attempt adds egress. For Storage, `estimate` totals the file sizes from the current listing, and the next backup's egress depends on what it actually downloads.
 
 ```bash
 backupdrill estimate --plan pro   # measures your DB + Storage, prints the projection + warnings
@@ -183,9 +200,9 @@ After the restore, the drill counts the rows of every table in the sandbox and c
 
 If you also keep a written record of each drill for your team or an audit (which snapshot, how long the restore took, who checked the app afterwards), there's a free [restore drill log template](https://tally.so/templates/database-restore-drill-log/mZBx5m) on Tally with those fields. `--record` below stores the machine-readable side of the same result in your bucket.
 
-Backups record your installed Postgres extensions in the manifest, and the drill pre-installs them in the sandbox before restoring — including switching to a pgvector-enabled sandbox image when your database uses `vector` columns.
+Backups record your installed Postgres extensions in the manifest, and the drill pre-installs them in the sandbox before restoring. The standard sandbox image doesn't include pgvector, PostGIS or pgRouting, so databases that use them get a different one.
 
-Every drill first pulls the sandbox image (`postgres:<major>-alpine`, or `pgvector/pgvector:pg<major>`) from Docker Hub, so an image you already have is updated to the latest published build of that tag. After the November 2026 PostgreSQL security fix, older versions of `pg_dump` can write `pg_attver` into a backup, and a sandbox without the fix rejects that option. If you already have the image and the update fails or takes more than 5 minutes, the drill uses your copy and prints a warning.
+For databases without PostGIS or pgRouting, each drill first pulls `postgres:<major>-alpine` from Docker Hub, or `pgvector/pgvector:pg<major>` if you use pgvector. An image you already have is updated to the latest published build of that tag. For databases with PostGIS or pgRouting, the drill builds `backupdrill-sandbox:pg<major>-postgis` on your machine. It starts from the pgvector image and installs PostGIS and pgRouting from PostgreSQL's apt repository. The first build needs internet access and typically takes a minute or two. On later drills, Docker checks for a newer base image and reuses cached layers when it can. After the November 2026 PostgreSQL security fix, older versions of `pg_dump` can write `pg_attver` into a backup, and a sandbox without the fix rejects that option. If you already have the image and the update fails or takes more than 5 minutes, the drill uses your copy and prints a warning.
 
 The sandbox restore runs up to 4 parallel `pg_restore` jobs, sized from the CPUs and memory Docker reports, so a 2 vCPU / 8 GB machine gets 2. Table data and index builds run in parallel. Foreign keys, triggers and policies run on a single connection to keep their error messages separate, including errors about Supabase-managed objects such as `auth.users`. `backupdrill restore` into a real Supabase project stays on a single connection.
 
@@ -219,32 +236,121 @@ backupdrill restore --database --target-supabase-url https://<ref>.supabase.co -
 
 Prefer files on disk instead? Skip the Storage target and pass `--storage-dir ./recovered`.
 
-`--dry-run` writes nothing to the target. Besides checking the target (not the source project, schemas empty, Postgres and `pg_restore` versions, extensions available), it downloads the dump to a temporary directory, checks its sha256 and looks for foreign keys that point outside the backup (see [Tables that reference auth.users](#tables-that-reference-authusers)). The real run repeats those checks before it writes anything; a foreign key into a table that one of the recorded extensions creates is checked again once the extensions are installed. The database restore then runs in a single transaction: if any statement fails, nothing from the snapshot stays on the target, and you can run it again on the same project once you've fixed the cause. (If the connection drops while it commits, the error says so and asks you to check the target first.) Right after that transaction commits, the grants for `anon`, `authenticated` and `service_role` are set in a transaction of their own (see [Grants for anon, authenticated and service_role](#grants-for-anon-authenticated-and-service_role)). Foreign keys between two tables in the backup are the exception to the single transaction: they're added after that, in one more. If rows in your data already break one of them (deleting with triggers switched off, for example under `session_replication_role = replica`, can leave rows like that), the key is added as `NOT VALID` instead of failing the restore. Those rows come back as they are, new writes are still checked, and the report names the key and, when it can count them, how many rows break it. Keys on or into partitioned tables, keys into an extension's tables, and every key in an archive whose foreign key statements BackupDrill can't fully read stay in the main transaction, so a broken one rolls the whole restore back. A key over a generated column is added in the second step but is never relaxed, because the restore recomputes those values; if it breaks, that step fails. Keys added as `NOT VALID` don't fail a drill: the drill passes and lists them in its report. If a step after the main transaction fails for any other reason, the tables and data are already on the target and the error says so. Extensions the run installed stay installed, since the next run needs them too, and the empty-target check doesn't count objects that belong to an extension (except an extension's configuration tables, whose rows a dump can carry). One transaction holds a lock on every table, index and sequence until it commits, so a very large schema can run out of lock slots: on Supabase's smallest compute size, about a thousand tables (partitions count as tables). The restore then stops with nothing written and tells you how to raise `max_locks_per_transaction`.
+To restore a backup downloaded with BackupDrill's download script, pass `--from-dir` the folder that holds `backupdrill-download.json`. The other restore flags work as usual (`--database`, `--target-supabase-url`, `--dry-run`, `--confirm-target`); leave out `--bucket`, `--endpoint`, `--region` and `--prefix`, which `restore` refuses with `--from-dir`. Before writing to the target, `restore` checks the size and SHA-256 of the database dump and of any Auth archive and Storage files the manifest lists, and stops if one is missing or doesn't match; rerun the download script, then retry. With `--finish`, the folder needs `backupdrill-download.json`, the manifest and the database dump; the Auth archive and Storage files can be missing.
+
+The restore works from private copies of those files, kept in your system temp folder (`TMPDIR` if set) and removed when it finishes. Without copy-on-write support, allow room there for the database dump, any Auth archive and the Storage files; a database restore also writes its own working copy of the dump and Auth archive.
+
+```bash
+backupdrill restore --from-dir ./backupdrill-download --database --target-supabase-url https://<ref>.supabase.co --dry-run
+```
+
+`--dry-run` writes nothing to the target. Besides checking the target (not the source project, schemas empty, Postgres and `pg_restore` versions, extensions available), it downloads the dump to a temporary directory, checks its sha256 and looks for foreign keys that point outside the backup (see [Tables that reference auth.users](#tables-that-reference-authusers)). Roles aren't part of a database dump: if your RLS policies name roles you created yourself (`create policy … to app_staff`), create them on the new project first, with the same members as on the source. For snapshots taken with 2.18.1 or later, `--dry-run` lists the roles the access rules name that the target doesn't have, with the statements to create them; only the dry run looks them up. If the restore runs into a missing role, it rolls back and the error names the role and gives the statement. Create the roles named only by the Storage access rules before the restore too; without them, those rules can't be recreated once the database is restored. The real run repeats those checks, all but the role lookup, before it writes anything; a foreign key into a table that one of the recorded extensions creates is checked again once the extensions are installed. The database restore then runs in a single transaction: if any statement fails, nothing from the snapshot stays on the target, and you can run it again on the same project once you've fixed the cause. (If the connection drops while it commits, the error says so and asks you to check the target first.) Right after that transaction commits, the grants for `anon`, `authenticated` and `service_role` are set in a transaction of their own (see [Grants for anon, authenticated and service_role](#grants-for-anon-authenticated-and-service_role)). Foreign keys between two tables in the backup are the exception to the single transaction: they're added after that, in one more. If rows in your data already break one of them (deleting with triggers switched off, for example under `session_replication_role = replica`, can leave rows like that), the key is added as `NOT VALID` instead of failing the restore. Those rows come back as they are, new writes are still checked, and the report names the key and, when it can count them, how many rows break it. Keys on or into partitioned tables, keys into an extension's tables, and every key in an archive whose foreign key statements BackupDrill can't fully read stay in the main transaction, so a broken one rolls the whole restore back. A key over a generated column is added in the second step but is never relaxed, because the restore recomputes those values; if it breaks, that step fails. Keys added as `NOT VALID` don't fail a drill: the drill passes and lists them in its report. If a step after the main transaction fails for any other reason, the tables and data are already on the target and the error says so. Extensions the run installed stay installed, since the next run needs them too, and the empty-target check doesn't count objects that belong to an extension (except an extension's configuration tables, whose rows a dump can carry). One transaction holds a lock on every table, index and sequence until it commits, so a very large schema can run out of lock slots: on Supabase's smallest compute size, about a thousand tables (partitions count as tables). The restore then stops with nothing written and tells you how to raise `max_locks_per_transaction`.
 
 Snapshots taken with 2.10.0 or later usually hold the Auth users as well. For those, `restore` writes the Auth users, the database and the triggers on the Auth tables that it can recreate in **one** transaction. Triggers it can't recreate, and policies on the Auth tables, are listed as manual steps. A foreign key like `profiles.id → auth.users` then finds its users. If anything fails before the commit, the target is left as it was. The grants and some foreign keys come after the commit, as with any restore (see above). A few things come with that:
 
-- **`psql` is needed.** It comes from the same PostgreSQL client package as `pg_restore`, and it must be 17.6, 16.10, 15.14, 14.19, 13.22 or newer. Those releases protect psql from commands smuggled into an archive.
+- **`psql` is needed.** It comes from the same PostgreSQL client package as `pg_restore`, and both must be at least 14.25, 15.20, 16.16, 17.12 or 18.7 in their series, or a 19+ release (see [Requirements](#requirements)).
 - **The target has to be a new project.** No Auth users, and no triggers or policies of its own on the Auth tables.
 - **Links and codes from before don't work.** Password-reset, email-confirmation and email or phone change links that were pending at backup time are cleared.
-- **Everyone signs in again**, because sessions aren't in the snapshot.
+- **Sessions don't carry over**, so users sign in again. Anonymous users can't get back into their old accounts, and users whose password hashes were encrypted with the old project's key need a password reset; the Auth notes from `backupdrill restore` and in the snapshot's `RECOVERY.md` give how many of each there are.
 - **Auth settings are yours to set up again.** Sign-in providers, SMTP, redirect URLs and the site URL live in the Supabase dashboard, not in the database. Users who signed in with Google or GitHub keep that sign-in method; reconfigure the same OAuth app in the new project.
 - **MFA factors aren't backed up.** Users who had MFA sign in with one factor until they enroll again.
 
-If the restore is cut off while it commits, `backupdrill restore --status` (same `BACKUPDRILL_TARGET_DATABASE_URL`, same machine) says whether it committed. If it did, `backupdrill restore --finish --confirm-target <ref>` does the grants and foreign keys that come after the commit, and it can be run again safely. `--skip-auth` leaves the Auth users out and restores the database the way 2.9 did; use it if you already copied the users into the target yourself.
+If the restore is cut off while it commits, run `backupdrill restore --status` on the same machine with the same `BACKUPDRILL_TARGET_DATABASE_URL`:
 
-Or restore by hand. For a snapshot with Auth users, follow step 4 of its `RECOVERY.md`, which restores `auth.dump` and `dump.pgcustom` in one transaction. For a snapshot without them, restore the dump into an **empty** database, without `--clean`:
+- `in progress`: wait and run `--status` again.
+- `aborted`: the restore rolled back. Fix the cause, then run the restore again.
+- `committed`: the database transaction committed. If it says the grants or foreign keys after the commit may be missing, run `backupdrill restore --finish --confirm-target <ref>` with the original snapshot settings (including `--from-dir` if you used it); it can be run again safely.
+- "This target isn't the database the record was written for": if `BACKUPDRILL_TARGET_DATABASE_URL` points somewhere else, set it to the target you restored into and run `--status` again. If the database was recreated since, its contents can't tell you what happened to the old one: check that the replacement has nothing in the schemas you restore before starting a new restore there.
+- `unknown`, or no record on this machine: connect to the target and check for one of the snapshot's tables that wasn't there before, and whether `auth.users` has the snapshot's users. Run the restore again only once you've confirmed it rolled back.
+
+`--skip-auth` leaves the Auth users out and restores the database the way 2.9 did; use it if you already copied the users into the target yourself.
+
+Or restore by hand. For a snapshot with Auth users, follow step 4 of its `RECOVERY.md`, which restores `auth.dump` and `dump.pgcustom` in one transaction. For a snapshot without them, restore the dump into an **empty** database in one transaction too, without `--clean`; a `RECOVERY.md` written by 2.13.0 or later has the same commands. Install the extensions the snapshot lists first (step 2 of its `RECOVERY.md`, or `database.extensions` in `manifest.json`): the dump uses their types. If the snapshot's schema list includes `auth`, `storage` or `realtime`, keep in mind that a new Supabase project already has those schemas, with tables of their own: if the dump creates any of those tables again, the restore rolls back there. If that happens, email support@backupdrill.com with the project name and the snapshot time.
+
+First save Supabase's root certificate as `supabase-ca.crt` in the folder you run the restore from. The connections below use it to check the Session Pooler's certificate, as the CLI does:
 
 ```bash
-pg_restore --no-owner --no-privileges --dbname "<target-connection-string>" dump.pgcustom
+cat > supabase-ca.crt <<'PEM'
+-----BEGIN CERTIFICATE-----
+MIIDxDCCAqygAwIBAgIUbLxMod62P2ktCiAkxnKJwtE9VPYwDQYJKoZIhvcNAQEL
+BQAwazELMAkGA1UEBhMCVVMxEDAOBgNVBAgMB0RlbHdhcmUxEzARBgNVBAcMCk5l
+dyBDYXN0bGUxFTATBgNVBAoMDFN1cGFiYXNlIEluYzEeMBwGA1UEAwwVU3VwYWJh
+c2UgUm9vdCAyMDIxIENBMB4XDTIxMDQyODEwNTY1M1oXDTMxMDQyNjEwNTY1M1ow
+azELMAkGA1UEBhMCVVMxEDAOBgNVBAgMB0RlbHdhcmUxEzARBgNVBAcMCk5ldyBD
+YXN0bGUxFTATBgNVBAoMDFN1cGFiYXNlIEluYzEeMBwGA1UEAwwVU3VwYWJhc2Ug
+Um9vdCAyMDIxIENBMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqQXW
+QyHOB+qR2GJobCq/CBmQ40G0oDmCC3mzVnn8sv4XNeWtE5XcEL0uVih7Jo4Dkx1Q
+DmGHBH1zDfgs2qXiLb6xpw/CKQPypZW1JssOTMIfQppNQ87K75Ya0p25Y3ePS2t2
+GtvHxNjUV6kjOZjEn2yWEcBdpOVCUYBVFBNMB4YBHkNRDa/+S4uywAoaTWnCJLUi
+cvTlHmMw6xSQQn1UfRQHk50DMCEJ7Cy1RxrZJrkXXRP3LqQL2ijJ6F4yMfh+Gyb4
+O4XajoVj/+R4GwywKYrrS8PrSNtwxr5StlQO8zIQUSMiq26wM8mgELFlS/32Uclt
+NaQ1xBRizkzpZct9DwIDAQABo2AwXjALBgNVHQ8EBAMCAQYwHQYDVR0OBBYEFKjX
+uXY32CztkhImng4yJNUtaUYsMB8GA1UdIwQYMBaAFKjXuXY32CztkhImng4yJNUt
+aUYsMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAB8spzNn+4VU
+tVxbdMaX+39Z50sc7uATmus16jmmHjhIHz+l/9GlJ5KqAMOx26mPZgfzG7oneL2b
+VW+WgYUkTT3XEPFWnTp2RJwQao8/tYPXWEJDc0WVQHrpmnWOFKU/d3MqBgBm5y+6
+jB81TU/RG2rVerPDWP+1MMcNNy0491CTL5XQZ7JfDJJ9CCmXSdtTl4uUQnSuv/Qx
+Cea13BX2ZgJc7Au30vihLhub52De4P/4gonKsNHYdbWjg7OWKwNv/zitGDVDB9Y2
+CMTyZKG3XEu5Ghl1LEnI3QmEKsqaCLv12BnVjbkSeZsMnevJPs1Ye6TjjJwdik5P
+o/bKiIz+Fq8=
+-----END CERTIFICATE-----
+PEM
 ```
 
-One error is expected and harmless: `schema "public" already exists` — the target always has it. An error on a foreign key into `auth.users` means the users have to be copied in first (see [Tables that reference auth.users](#tables-that-reference-authusers)). After that, set the grants yourself (next section). Don't use `--clean` against a Supabase project: it drops and recreates the `public` schema, and with it the grants Supabase put on it. The `backupdrill restore` command above handles all of this (plus verification) for you.
+Before running the first `pg_restore` command below, check `pg_restore --version` and `psql --version` against the client versions under [Requirements](#requirements). Then write `database.list`, the archive's list without the `CREATE SCHEMA` entries for schemas the target already has (`public`, the ones you created for extensions, and the ones a new project comes with). The block uses `psql` to ask the target which schemas it has: when the terminal pauses, type the target's database password and press Enter (nothing shows while you type, and the password stays out of the URL, the command line and your shell history). Go on only if it prints `database.list is ready`; if it fails, fix the error and run it again:
+
+```bash
+(
+  set -euo pipefail
+  work=$(mktemp -d backupdrill-restore.XXXXXX)
+  trap 'rm -rf "$work"' EXIT
+  rm -f database.list
+  IFS= read -rs PGPASSWORD || exit; export PGPASSWORD   # hidden prompt
+  unset PGHOSTADDR PGOPTIONS PGSERVICE PGSERVICEFILE
+  export PGGSSENCMODE=disable
+  pg_restore -l dump.pgcustom > "$work/full.list"
+  schema_entry='^[0-9]+; [0-9]+ [0-9]+ SCHEMA - '
+  while IFS= read -r entry; do
+    if [[ $entry =~ $schema_entry ]]; then
+      printf '%s\n' "$entry" > "$work/entry.list"
+      create=$(pg_restore -O -L "$work/entry.list" -f - dump.pgcustom | sed -n '/^CREATE SCHEMA /,$p')
+      exists=$(psql -X -At -v ON_ERROR_STOP=1 -v create="$create" --dbname "postgresql://postgres.<target-ref>@<target-pooler-host>:5432/postgres?sslmode=verify-full&sslrootcert=supabase-ca.crt" <<'SQL'
+select exists (select 1 from pg_namespace n,
+  lateral (values ('CREATE SCHEMA "' || replace(n.nspname, '"', '""') || '";'),
+                  (case when n.nspname ~ '^[a-z_][a-z0-9_]*$' then 'CREATE SCHEMA ' || n.nspname || ';' end)) c(s)
+  where starts_with(:'create', c.s || E'\n'));
+SQL
+      )
+      if [ "$exists" = t ]; then continue; fi
+    fi
+    printf '%s\n' "$entry"
+  done < "$work/full.list" > "$work/database.list"
+  mv "$work/database.list" database.list
+  echo "database.list is ready"
+)
+```
+
+Then restore. Use a `pg_restore` at least as new as the `pg_dump` that wrote the archive (`database.pgDumpVersion` in `manifest.json`). pg_restore 17 and newer write `SET transaction_timeout`, which PostgreSQL 16 and older reject, so with those the target has to run PostgreSQL 17 or newer. Type the password again when the terminal pauses, and wait for `restore committed` before you set the grants:
+
+```bash
+(
+  set -euo pipefail
+  IFS= read -rs PGPASSWORD || exit; export PGPASSWORD   # hidden prompt
+  unset PGHOSTADDR PGOPTIONS PGSERVICE PGSERVICEFILE
+  export PGGSSENCMODE=disable
+  pg_restore --single-transaction --exit-on-error --no-owner --no-privileges -L database.list \
+    --dbname "postgresql://postgres.<target-ref>@<target-pooler-host>:5432/postgres?sslmode=verify-full&sslrootcert=supabase-ca.crt" dump.pgcustom
+  echo "restore committed"
+)
+```
+
+An error before the commit rolls the restore back: the snapshot's tables aren't left on the target, but extensions you installed first stay, and a sequence that already existed there can keep a new value. If the connection drops during the commit, reconnect and check for one of the snapshot's tables that wasn't on the target before. Run it again only once you've confirmed the restore rolled back. If a foreign key into `auth.users` fails with `is not present in table "users"`, some restored rows point at users the target doesn't have; copy them in first, keeping their IDs (see [Tables that reference auth.users](#tables-that-reference-authusers)). If another foreign key reports a missing parent row, use the table and key values in the error to see what the restore is missing. If you need the data before you can fix that, delete that key's `FK CONSTRAINT` line from `database.list` (and its `COMMENT ... CONSTRAINT` line, if the key has a comment), run the restore again, and add the key back after fixing the reference. `backupdrill restore` can add such a key as `NOT VALID` after the commit when the snapshot has both tables and their data. That excludes keys involving partitioned tables, extension tables or generated columns, and if the CLI can't match the foreign key definitions to the archive's list, it keeps all of them in the main transaction. Don't use `--clean` against a Supabase project: it drops and recreates the `public` schema, and with it the grants Supabase put on it. `backupdrill restore` runs these steps for you and checks the target before and after; it doesn't copy in Auth users the snapshot doesn't have.
 
 ### Grants for anon, authenticated and service_role
 
 supabase-js and the other client libraries reach your tables through the Data API, as `anon`, `authenticated` or `service_role`. Postgres refuses any table those roles have no grant on, with `42501 permission denied`, before row-level security even runs.
 
-The dump doesn't carry grants, so a restored table only gets what the target project hands out by default. Supabase used to grant every new table in `public` to all three roles. It stopped doing that for new projects on May 30, 2026, and for existing projects on October 30, 2026 ([Supabase's announcement](https://github.com/orgs/supabase/discussions/45329)). On a project that has switched, a plain `pg_restore` brings back every table and row, and the app still gets `42501` on all of them. On a project that hasn't switched yet, it does the opposite: every restored table is open to `anon`, including the ones you had closed.
+The dump doesn't carry grants, so a restored table only gets what the target project hands out by default. Supabase used to grant every new table in `public` to all three roles. It stopped doing that for new projects on May 30, 2026, and for existing projects on October 30, 2026 ([Supabase's announcement](https://github.com/orgs/supabase/discussions/45329)). On a project that has switched, a plain `pg_restore` brings back every table and row, and the app still gets `42501` on all of them. If the target grants `anon` access to new `public` tables by default, restored tables inherit those grants, including tables you kept private on the source. Views use their owner's rights by default and can expose rows if the owner bypasses RLS. A `security_invoker` view uses the caller's rights.
 
 So each backup also records, in `manifest.json` under `database.grants`, what `anon`, `authenticated`, `service_role` and `PUBLIC` were granted on every table, view, sequence and function in the backed-up schemas (column-level grants and schema `USAGE` included). It reads them right before and right after the dump and keeps only the grants both reads agree on, for objects that weren't dropped and recreated in between. A grant added or removed while the dump runs is left off until the next backup. One taken away and given back during the dump looks unchanged to both reads, so it is kept. After the data is in, `restore` and `drill` take those four roles off every restored object and grant back exactly what the source had, whatever the target's defaults are, then read the grants back to check they took. Objects that belong to an extension are left alone. The report has an `API grants` line. `pg_restore` runs in its own process, so the grants can't go into its transaction: for the moment between its commit and the grants, the restored objects have the target's defaults. If setting the grants fails, `restore` tries to revoke those roles' access to the restored objects instead. If that works, your app gets `42501` until you grant what it needs; if it fails too, the error tells you to check the target's default grants before the app goes live.
 
@@ -258,6 +364,20 @@ grant all on all sequences in schema public to anon, authenticated, service_role
 grant execute on all functions in schema public to anon, authenticated, service_role;
 ```
 
+### Storage access rules
+
+Private buckets rely on the policies on `storage.objects` (and sometimes `storage.buckets`) to decide who can read and upload which files. They live in the `storage` schema, which isn't in the dump unless you back it up on purpose, so a new project gets your files back with no rules at all, and nobody can reach them through the API.
+
+Since 2.16.0, each backup also records those policies in `manifest.json` under `storagePolicies`: name, table, permissive or restrictive, command, roles, and the `USING` and `WITH CHECK` expressions. It reads them before the dump and again after the Storage copy, and keeps them only if both reads match. If they changed in between, or the backup's role can't read them, the manifest says why and the restore leaves them to you, as before. A backup whose schema list already includes `storage` has the policies in the dump and doesn't record them separately.
+
+When the same run also uploads the files into the target project (`--target-supabase-url`), `restore` creates the recorded policies after the data and the grants are in, in one transaction, and reads them back. A restore of the database alone leaves the target's Storage policies as they are and points you to the SQL in `RECOVERY.md`. If any one of the policies fails (say it calls a function from a schema that isn't in the backup, or names a role the new project doesn't have), none are created, so a restrictive rule can't go missing while the permissive ones it limits are in place. It also creates none if the target's Storage tables already hold files or buckets, which the recorded policies could open up, already have policies that differ from the recorded ones, or have row level security turned off. In those cases, and when it can't check or create the policies, `restore` doesn't upload the files either.
+
+Restored files come back without an owner and with new upload times and metadata. A policy can read those columns in a way that changes what it allows: `owner_id IS NULL`, for example, matches every restored file. So `restore` leaves all the policies to you when one reads a column that changes, uses `owner` or `owner_id` other than in a plain `=` comparison, or passes the file's columns to a function of your own. The files are still uploaded, and nobody can reach them through the API until the policies exist. Set the columns the policies need, then run the SQL in `RECOVERY.md`.
+
+Whenever `restore` tries to create the recorded policies and doesn't, the database restore still stands, `restore` exits with status 1 and says why, and `RECOVERY.md` has the SQL. A database-only restore of a snapshot with files doesn't create them, but it checks the target's Storage tables without changing them: if row level security is off there, or policies other than the recorded ones are already in place, it says the files shouldn't be uploaded yet and exits with status 1. `restore --finish` creates the policies only if the restore it finishes was uploading the files too. When the snapshot has no copy of the policies (they changed during the backup, or couldn't be read), `restore` prints a warning and you recreate them from your own migrations. `drill` rebuilds the policies one by one in the sandbox against empty copies of the Storage tables and fails if one can't be created; a policy that needs something the sandbox doesn't have, such as `auth.users` or a Storage function of your own, is reported as not checked.
+
+Restoring by hand, run the SQL in step 6 of the snapshot's `RECOVERY.md` after the grants. It stops without changing anything if the project's Storage tables already have policies or have row level security turned off.
+
 ### Tables that reference auth.users
 
 This section is about snapshots without Auth users: those taken before 2.10.0, with `--no-auth`, or by a role that couldn't read the Auth tables, and restores with `--skip-auth`. (A snapshot's `manifest.json` says under `auth` whether it has them.) Plenty of Supabase apps have a table like `profiles` whose `id` is a foreign key to `auth.users(id)`. When the restore recreates that key in a new project, Postgres checks every `profiles` row against `auth.users`, and in a new project that table is empty, so the restore fails.
@@ -268,18 +388,18 @@ A drill of such a snapshot can't catch this. Its sandbox has no `auth.users` at 
 ✗ references outside the backup: public.profiles → auth.users (profiles_id_fkey): 200 of 200 row(s) point at auth.users rows the target doesn't have
 ```
 
-While that check fails, no snapshot data is written. Copy the users into the new project first, then run the restore. While the old project is still reachable, the Postgres tools can do it. Use the Session pooler string of each project, and type the passwords at hidden prompts so they stay out of your shell history:
+While that check fails, no snapshot data is written. Copy the users into the new project first, then run the restore. While the old project is still reachable, the Postgres tools can do it. Use the Session pooler string of each project and save `supabase-ca.crt` as shown under the manual restore above. When the terminal pauses, type the old project's database password and press Enter, then the new project's (nothing shows while you type, and the passwords stay out of your shell history):
 
 ```bash
 read -rs OLD_PW; read -rs NEW_PW
-PGPASSWORD="$OLD_PW" pg_dump --data-only --table=auth.users --table=auth.identities \
-  "postgresql://postgres.<old-ref>@<old-pooler-host>:5432/postgres" |
-  PGPASSWORD="$NEW_PW" psql -v ON_ERROR_STOP=1 \
-  "postgresql://postgres.<new-ref>@<new-pooler-host>:5432/postgres"
+PGGSSENCMODE=disable PGPASSWORD="$OLD_PW" pg_dump --data-only --table=auth.users --table=auth.identities \
+  "postgresql://postgres.<old-ref>@<old-pooler-host>:5432/postgres?sslmode=verify-full&sslrootcert=supabase-ca.crt" |
+  PGGSSENCMODE=disable PGPASSWORD="$NEW_PW" psql -v ON_ERROR_STOP=1 \
+  "postgresql://postgres.<new-ref>@<new-pooler-host>:5432/postgres?sslmode=verify-full&sslrootcert=supabase-ca.crt"
 unset OLD_PW NEW_PW
 ```
 
-`auth.identities` holds each user's sign-in methods; users copied with it can sign in to the new project with their old password. If the old project is gone, the users can only come from a backup that includes them: a backupdrill snapshot taken with 2.10.0 or later, or Supabase's own daily backups on a paid plan.
+Copy `auth.identities` with `auth.users` to keep the sign-in records, and set up the providers again in the new project. A recreated SSO provider gets a new ID, so check whether its users can still reach their original accounts. Users can keep their old passwords if the new project can read their password hashes; users whose hashes were encrypted with the old project's key need a password reset. If the old project is gone, the users can only come from a backup that includes them: a backupdrill snapshot taken with 2.10.0 or later, or Supabase's own daily backups on a paid plan.
 
 Triggers you created on `auth.users`, such as the common one that inserts a `profiles` row on sign-up, belong to that table, so a snapshot without Auth users doesn't have them either. Create them again after the restore.
 

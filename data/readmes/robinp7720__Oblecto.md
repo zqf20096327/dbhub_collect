@@ -25,6 +25,7 @@ Oblecto is a self-hosted media server for the movies and TV shows you already ow
 - Direct play, and on-the-fly conversion to HLS with FFmpeg when a device needs it.
 - A Jellyfin-compatible API on port 8096, so Jellyfin apps on phones, TVs and desktops can sign in, browse, keep favourites and play.
 - Accounts with groups and permissions, per-user preferences and avatars, and an optional profile picker on the local network.
+- Library managers can open **Settings → Storage usage** to compare indexed local storage by media type, find the largest movies and series, and select a series to inspect individual episodes.
 - Personal viewing statistics and full session history, plus administrator library and playback-health dashboards. Per-folder title counts, indexed files, known storage and problem counts appear in Settings → Statistics and beside folders in Settings → Libraries; overlapping folders include the same files. Open Statistics from the account menu, or Settings → Statistics with `statistics.view`. Tracking begins after upgrade; see [metric definitions and retention](docs/API.md#statistics).
 - A problem files page for anything that could not be identified or read, with retry.
 - Optional [federation between Oblecto servers](docs/FEDERATION.md), with mutual pairing, library synchronization and remote playback, plus seedbox import.
@@ -47,6 +48,8 @@ oblecto start
 ```
 
 `oblecto adduser` asks for the password when you pass `-`. Then open `http://localhost:8080` and sign in. Add your library folders under Settings.
+
+The sign-in form shows the current server below **Sign in**. To switch servers, choose **Change**, enter the full server URL and select **Save**. Switching servers clears the password field.
 
 With SQLite, Oblecto uses the native `sqlite3` module when its binary is installed, and Node's built-in `node:sqlite` otherwise. The native module keeps the server responsive during long queries, which matters for large libraries. npm 12 skips the step that installs its binary, so to get it, allow that step:
 
@@ -76,7 +79,7 @@ docker exec -it oblecto oblecto adduser USERNAME - "Your Name" you@example.com A
 
 The first start writes a config into the `/etc/oblecto` volume. Everything Oblecto keeps lives there: config, SQLite database, artwork and logs.
 
-Library browsing uses indexed queries and database-aggregated facets. Facets are cached per viewer and filter set for up to 30 seconds, with invalidation after relevant writes. Migration 0015 adds the supporting indexes; SQLite refreshes planner statistics after migration and runs bounded optimization at startup and hourly. The web app loads pages and playback on demand. Unset playback quality preferences use Auto, starting at a low rendition and adapting to bandwidth; saved Original and fixed-quality choices are preserved. Compatible H.264 video can be copied while unsupported audio is converted to AAC. See [streaming diagnostics](docs/STREAMING.md#preparation-and-startup-latency) for preparation and startup measurements.
+Library browsing uses indexed queries and database-aggregated facets. Facets are cached per viewer and filter set for up to 30 seconds, with invalidation after relevant writes. Migration 0015 adds the supporting indexes; SQLite refreshes planner statistics after migration and runs bounded optimization at startup and hourly. The web app loads pages and playback on demand. Auto plays compatible originals directly when the browser reports enough bandwidth. Otherwise playback starts at a low rendition and builds a buffer before switching up. Saved Original and fixed-quality choices are preserved. Compatible H.264 video can be copied while unsupported audio is converted to AAC. See [streaming diagnostics](docs/STREAMING.md#preparation-and-startup-latency) for preparation and startup measurements.
 
 ## Configuration
 
@@ -90,6 +93,8 @@ Oblecto reads `OBLECTO_CONFIG_PATH`, or `/etc/oblecto/config.json`. Anything the
 | `database` | `sqlite` with `storage` for the file, or `mariadb`/`mysql` with `host`, `username`, `password` and `database` |
 | `database.migrateOnStart` | Update the database schema when Oblecto starts (on) |
 | `movies.directories`, `tvshows.directories` | Library folders |
+| `movies.movieIdentifiers`, `movies.movieUpdaters` | Ordered lists supporting `tmdb` |
+| `tvshows.seriesIdentifiers`, `tvshows.episodeIdentifiers`, `tvshows.seriesUpdaters`, `tvshows.episodeUpdaters` | Ordered lists supporting `tmdb` and `tvdb`. Settings and startup checks reject unsupported provider names. |
 | `themoviedb.key`, `tvdb.key`, `fanart.tv.key` | Metadata and artwork API keys (the project's, unless you set your own) |
 | `authentication.secret` | Signs sign-ins; `oblecto init` generates it |
 | `authentication.tokenLifetimeDays` | How long a web sign-in lasts (30) |
@@ -103,14 +108,28 @@ Oblecto reads `OBLECTO_CONFIG_PATH`, or `/etc/oblecto/config.json`. Anything the
 | `ffmpeg.pathFFmpeg`, `ffmpeg.pathFFprobe` | FFmpeg and ffprobe to use, if not the ones on `PATH` |
 | `streaming.trickplay`, `streaming.trickplayInterval`, `streaming.detectSegments` | Generate seek thumbnails (on), every 10 seconds (1–60); detect intro/credit segments (on). Existing libraries: Settings → Maintenance → Analyse playback |
 | `streaming.encoderMode` | `segment` (default) or opt-in `window` for sequential HLS production in bounded 12-second runs; see performance acceptance in [streaming](docs/STREAMING.md) |
-| `streaming`, `transcoding` | Playback cache, encoder limits and hardware encoding; see [docs/STREAMING.md](docs/STREAMING.md) |
+| `streaming`, `transcoding` | Playback cache, encoder limits, GPU decoding, scaling, tone mapping and encoding; see [docs/STREAMING.md](docs/STREAMING.md) |
+| `artwork.languages` | Ordered language codes for shared library images, default `["en"]` |
+| `artwork.allowOtherLanguages` | Allow other languages after preferred and untagged images, default `false` |
 | `assets`, `artwork` | Where artwork, avatars and seek thumbnails (`assets.trickplayLocation`) are stored, and the sizes artwork is scaled to |
 | `federation`, `seedboxes` | Federation with other Oblecto servers ([docs/FEDERATION.md](docs/FEDERATION.md)) and seedbox imports |
 | `web.enabled` | Serve the web app (on) |
 
+Scans skip seedbox files already queued or downloading and avoid concurrent writes to the same destination. Failed transfers can be retried on the next scan.
+
+If a seedbox import is missing, open **Settings → Seedboxes** and refresh **Import Status**. It shows the last 20 failures since server startup, including which seedbox and operation failed. To check the configured username and password, edit the seedbox and choose **Test connection**. Saving an enabled seedbox also checks the login and keeps the dialog open if it fails. Restart Oblecto after saving to apply the new credentials to imports.
+
 Oblecto refuses to start without a config file or a signing secret, and says why. Startup awaits database migration, group initialization and playback cache preparation before opening the APIs. If required startup fails, acquired services and the database are closed.
 
 On SIGINT or SIGTERM, Oblecto stops accepting requests and polling seedboxes, drains accepted background jobs (including their follow-up work), ends playback, and closes the database last. Cleanup continues if a service fails, and failures produce a nonzero exit. The shutdown deadline is 15 seconds; work still running at that deadline is interrupted. Requests arriving on existing HTTP connections during shutdown receive HTTP 503.
+
+## Choosing artwork
+
+In **Settings → Artwork**, enter preferred language codes in order. For example, `fr-CA, en` tries Canadian French, other French images, English, then untagged artwork. Oblecto compares language tags across providers. An untagged image may still contain text. The web app and Jellyfin share these images across accounts.
+
+After changing languages or widths, run **Settings → Maintenance → Artwork** for movies or TV. This fills gaps, repairs resized copies and reconsiders automatic choices when the language settings change. If a replacement cannot be downloaded, the current image stays in place. Oblecto keeps a small `.jpg.json` file beside each new original to remember its source and selection mode. Include these files in backups.
+
+For an individual title, open **More actions → Manage artwork** with library management permission. Choose a poster, backdrop or episode banner, filter by language, upload a file or remove the current image. Reveal hidden episode details first if you use spoiler protection. Choose **Use automatic selection** and apply it to replace a manual choice or an older image. Maintenance preserves uploads, manual choices and original files with no selection record.
 
 ## Groups and permissions
 

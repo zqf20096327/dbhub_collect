@@ -1,25 +1,25 @@
 <div align="center">
-  <img src="public/logo.png" alt="Discuss" width="480" />
-  <p>Self-hosted comments for static sites. One script tag. Your data, your server, no subscriptions.</p>
+  <img src="public/logo.png" alt="Discuss comment system" width="480" />
+  <p>Discuss is an ultra-lightweight, fast, open-source comment system. A customisable 10 KB widget, threaded replies, an admin dashboard with moderation and spam controls, multi-site support, and plugins. Works on Hugo, Jekyll, Eleventy, Astro, WordPress, or any site. A self-hosted, private alternative to Disqus, giscus, Isso, and Remark42.</p>
   <p>
     <img src="https://img.shields.io/github/actions/workflow/status/karthikeyankc/discuss/ci.yml?branch=main&label=CI" alt="CI">
-    <img src="https://img.shields.io/badge/unit_tests-179%20passing-brightgreen" alt="Unit Tests">
-    <img src="https://img.shields.io/badge/browser_tests-82%20passing-brightgreen" alt="Browser Tests">
-    <img src="https://img.shields.io/badge/coverage-90%25-brightgreen" alt="Coverage">
-    <img src="https://img.shields.io/github/license/karthikeyankc/discuss" alt="License">
+    <img src="https://img.shields.io/badge/unit_tests-369%20passing-brightgreen" alt="Unit Tests">
+    <img src="https://img.shields.io/badge/browser_tests-144%20passing-brightgreen" alt="Browser Tests">
+    <img src="https://img.shields.io/badge/coverage-84%25-brightgreen" alt="Coverage">
+    <a href="#license"><img src="https://img.shields.io/badge/licence-AGPL--3.0%20server%2C%20MIT%20widget-blue" alt="Licence: AGPL-3.0 server, MIT widget"></a>
     <img src="https://img.shields.io/github/v/tag/karthikeyankc/discuss?label=version" alt="Version">
   </p>
-  <p><a href="https://karthikeyankc.github.io/discuss/">Live Demo</a></p>
+  <p><a href="https://karthikeyankc.github.io/discuss/">Website and live demo</a> · <a href="#quick-start">Deploy in one command</a></p>
   <img src="docs/screenshot.png" alt="Discuss screenshot" width="720" />
 </div>
 
 ---
 
-## Table of Contents
+## Table of contents
 
 - [Features](#features)
 - [Bundle size](#bundle-size)
-- [Quick Start](#quick-start)
+- [Quick start](#quick-start)
 - [Embedding](#embedding)
   - [Basic embed](#basic-embed)
   - [Unstyled embed](#unstyled-embed)
@@ -33,16 +33,20 @@
   - [Colours, title, and icons](#colours-title-and-icons)
   - [Widget HTML structure](#widget-html-structure)
   - [Example stylesheet](#example-stylesheet)
+- [Plugins](#plugins)
 - [Configuration](#configuration)
-- [Email Notifications](#email-notifications)
+- [Email notifications](#email-notifications)
   - [Choosing a provider](#choosing-a-provider)
   - [Gmail setup](#gmail-setup)
   - [Resend setup](#resend-setup)
   - [Postmark setup](#postmark-setup)
 - [Deployment](#deployment)
-  - [systemd](#systemd)
-  - [Nginx](#nginx)
-  - [Apache](#apache)
+  - [One-command install](#one-command-install)
+  - [Cloud providers](#cloud-providers)
+  - [Behind your own web server](#behind-your-own-web-server)
+  - [Coolify](#coolify)
+  - [Manual install](#manual-install)
+- [Importing comments](#importing-comments)
 - [Upgrading](#upgrading)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
@@ -54,18 +58,21 @@
 
 | Feature | Description |
 |---|---|
-| **Lightweight embed** | A `<link>` and a `<script>`. No npm, no bundler, nothing to install on the host page. `client.js` is 5.8 KB gzip; `client.css` is 12.7 KB gzip. Total: ~18.5 KB. |
+| **Ultra-lightweight embed** | A `<link>` and a `<script>`. No npm, no bundler, nothing to install on the host page. `client.js` is 5.2 KB gzip and `client.css` is 5.4 KB gzip, about 10.6 KB in total, and Discuss serves both compressed. |
 | **SQLite, no database server** | Everything lives in a single file on your machine. Nothing to provision, nothing to pay for, trivial to back up. |
-| **Markdown** | Bold, italic, code blocks, lists, and blockquotes. Rendered server-side and sanitised. Commenters get a live preview as they type. |
+| **Markdown** | Bold, italic, code blocks, lists, blockquotes, and images from `https://` links. Rendered server-side and sanitised. |
 | **Nested replies** | Threaded conversations up to three levels deep, with collapsible thread lines. |
-| **Spam protection** | Honeypot field catches bots silently. Blocked word list queues matching comments for manual review. Both are configurable per domain. |
-| **Email notifications** | Get notified when a new comment arrives or when someone replies. Visitors get notified when someone replies to them too. SMTP credentials are stored encrypted (AES-256-GCM). |
-| **Admin dashboard** | Approve, reject, pin, edit, and delete comments. Search across all threads. Everything is at `/admin`. |
+| **Spam protection** | Honeypot field catches bots silently. Blocked words hold matching comments for review, and a site can hold every comment. The official Akismet plugin files spam in its own view and tells Akismet when you disagree with it. All of it is set per domain. |
+| **Email notifications** | Get notified when a new comment arrives or when someone replies. Visitors who left an email get a short notice when someone replies to them, with a link to the thread. SMTP passwords are stored encrypted (AES-256-GCM). |
+| **Admin dashboard** | Approve, hold, pin, edit, and delete comments, with Pending and Spam views. Search across all threads, and run several sites from one install. Everything is at `/admin`. |
+| **Plugins** | Each site installs the plugins it wants from the dashboard, and each gets a settings page of its own. Plugins run when a comment is saved, so they add nothing to the widget. The official plugins check comments with Akismet and render TeX math. See [Plugins](#plugins). |
+| **Rate limits** | Each visitor can post 5 comments a minute and 30 an hour, and names, thread keys, and comment sizes have limits. |
 | **Full customisation** | Every colour, border, and surface is a CSS variable. Swap the widget's icons with your own SVGs, or hide them. Override the form title. Skip `client.css` entirely and write your own styles from scratch. |
 | **Gravatar with initials fallback** | Shows a commenter's Gravatar if they have one. Falls back to a clean initial avatar if they don't. |
-| **Stable thread keys** | Widget reads `<link rel="canonical">` automatically, so threads survive URL changes on Ghost, Hugo, Jekyll, and WordPress with no config. Override manually with `data-url` when needed. |
+| **Import from Disqus and WordPress** | Upload a Disqus or WordPress export in the dashboard, and your old comments come across with their replies, dates, and pages. See [Importing comments](#importing-comments). |
+| **Stable thread keys** | Threads are keyed by the page's path, separately for each site. Set `data-url` to a key that never changes, and a thread survives URL changes. |
 | **Comment editing** | Authors can edit their own comments within 15 minutes of posting. Edits are inline with no page reload required. The edit token is stateless: the server derives it from an HMAC-SHA256 of the comment ID and timestamp, so nothing extra is stored in the database. The token lives in memory only, so reloading the page clears it. |
-| **MIT licensed** | Free to use, self-host, and modify. |
+| **Open source** | The server is AGPL-3.0, and the widget you embed is MIT. Free to use, self-host, and modify. |
 
 ---
 
@@ -73,15 +80,27 @@
 
 | File | Raw | Gzip |
 |---|---|---|
-| `client.js` | 18.05 KB | 5.83 KB |
-| `client.css` | 92.36 KB | 12.65 KB |
-| **Total** | **110.41 KB** | **18.49 KB** |
+| `client.js` | 16.88 KB | 5.17 KB |
+| `client.css` | 27.31 KB | 5.39 KB |
+| **Total** | **44.19 KB** | **10.55 KB** |
 
 Run `npm run bundle-size` locally to check current sizes after a build.
 
+`client.css` carries only the design-system rules the widget uses. The build drops every rule whose classes never appear in `src/client/`, then minifies the result. Discuss serves `client.js` and `client.css` brotli- or gzip-compressed, from copies made at build time, so they arrive compressed even when nothing in front of Discuss compresses. Browsers cache them for an hour, then use the cached copy while checking for a new one in the background for up to a week.
+
 ---
 
-## Quick Start
+## Quick start
+
+On a fresh Debian or Ubuntu server, one command installs Discuss and serves it over HTTPS. Point your domain's DNS at the server first:
+
+```bash
+curl -fsSL https://github.com/karthikeyankc/discuss/releases/latest/download/install.sh | sudo DOMAIN=comments.example.com bash
+```
+
+Then open `https://comments.example.com/admin`, sign in with the admin you created at the end of the install, register your site, and copy the embed snippet. [Deployment](#deployment) lists the other ways to run it, and the providers it works on.
+
+To try it on your own computer instead:
 
 ```bash
 git clone https://github.com/KarthikeyanKC/discuss.git
@@ -96,7 +115,7 @@ Visit `/admin` to log in, register your first domain, and grab your embed snippe
 
 For local development use `npm run dev` instead. It restarts on file changes.
 
-When you're ready to run this in production, head to the [Deployment](#deployment) section. It covers running the server as a systemd service with automatic restarts, and configuring Nginx or Apache as a reverse proxy with SSL.
+When you're ready to run it in production, see [Deployment](#deployment).
 
 ---
 
@@ -111,10 +130,10 @@ Go to **Admin > Domains > Settings > Embed** and copy the snippet for your domai
 ```html
 <link rel="stylesheet" href="https://discuss.example.com/client.css">
 <div id="discuss-comments"></div>
-<script src="https://discuss.example.com/client.js"></script>
+<script async src="https://discuss.example.com/client.js"></script>
 ```
 
-The script figures out the server URL from its own `src`, then pulls the domain's colour and settings automatically. Every page gets its own comment thread based on `window.location.pathname` with nothing else to configure.
+`async` lets the page carry on loading while the script downloads, so a slow Discuss server never holds up your page. The script figures out the server URL from its own `src`, then pulls the domain's colour and settings automatically. Every page gets its own comment thread based on `window.location.pathname` with nothing else to configure.
 
 ### Unstyled embed
 
@@ -122,28 +141,28 @@ If you want full control over the look, skip the `<link>` tag entirely:
 
 ```html
 <div id="discuss-comments"></div>
-<script src="https://discuss.example.com/client.js"></script>
+<script async src="https://discuss.example.com/client.js"></script>
 ```
 
-The widget loads with no styles at all. Every element has a named class, so you have full control. See [Customisation](#customisation) for the list of CSS custom properties and an example stylesheet.
+The widget loads with no styles at all. Every element has a named class, so you have full control. Your stylesheet needs `.discuss-hidden { display: none; }` to hide closed reply forms, and a rule for `.discuss-collapsed` if you want folding a thread to hide its replies. See [Customisation](#customisation) for the list of CSS custom properties and an example stylesheet.
 
 ### Stable thread keys
 
 By default the widget uses `window.location.pathname` as the thread's identifier. If you ever rename a URL, the comments under the old path become unreachable from the widget (they're still in the database, just disconnected).
 
-The widget checks `<link rel="canonical">` automatically, so if your site already outputs canonical tags (Ghost, Hugo, Jekyll, and WordPress all do), threads survive slug changes with no extra config.
+Keys are separate for each site, so two sites on one Discuss server can each have their own `/about` thread.
 
-If you need to set the key manually, use the `data-url` attribute:
+To keep a thread when a URL changes, set the key yourself with the `data-url` attribute:
 
 ```html
 <div id="discuss-comments" data-url="/posts/my-stable-slug"></div>
 ```
 
-Pick a value that will never change: a post ID, a UUID, or a slug you're permanently committed to. `data-url` takes priority over both the canonical tag and `window.location.pathname`.
+Pick a value that will never change: a post ID, a UUID, or a slug you're permanently committed to. `data-url` takes priority over `window.location.pathname`.
 
 ### Programmatic options
 
-The snippet from your admin dashboard handles everything automatically for most sites. Use `new DiscussWidget({...})` when you need to override the thread key, the brand colour, or the form's appearance:
+The snippet from your admin dashboard handles everything automatically for most sites. Use `new DiscussWidget({...})` when you need to override the thread key, the brand colour, or the form's appearance. Leave `async` off the script tag here, since the code after it needs the script to have run:
 
 ```html
 <link rel="stylesheet" href="https://discuss.example.com/client.css">
@@ -151,6 +170,7 @@ The snippet from your admin dashboard handles everything automatically for most 
 <script src="https://discuss.example.com/client.js"></script>
 <script>
   new DiscussWidget({
+    container: document.getElementById('discuss-comments'),
     serverUrl: 'https://discuss.example.com',
     postUrl: '/posts/my-post',
     primaryColor: '#2563eb',
@@ -160,9 +180,10 @@ The snippet from your admin dashboard handles everything automatically for most 
 
 | Option | Default | Description |
 |---|---|---|
+| `container` | the `#discuss-comments` element | Element the widget renders into. A widget created this way replaces the automatic one, so the page loads comments once. If you load `client.js` after the page has finished loading, create the `#discuss-comments` element after the script runs, or the automatic widget starts first and the comments are fetched twice. |
 | `serverUrl` | inferred from script `src` | URL of your Discuss server |
 | `postUrl` | `window.location.pathname` | Thread key for this page |
-| `primaryColor` | fetched from server | Brand colour for buttons and links |
+| `primaryColor` | fetched from server | Brand colour for buttons and links, in any CSS form. A colour the browser can't read is ignored. |
 | `domainId` | *(none)* | Required when posting from a cross-origin admin context |
 | `darkSelector` | *(none)* | CSS selector that activates dark mode. When this selector matches an ancestor of the widget, the dark colour tokens are applied. Example: `'[data-theme="dark"]'` or `'.dark'` |
 | `title` | `'Leave a comment'` | Heading above the comment form |
@@ -170,6 +191,7 @@ The snippet from your admin dashboard handles everything automatically for most 
 | `icons.name` | built-in person icon | Icon inside the name input. Pass any SVG string, or `''` to hide it |
 | `icons.email` | built-in envelope icon | Icon inside the email input. Pass any SVG string, or `''` to hide it |
 | `icons.submit` | built-in send icon | Icon inside the submit button. Pass any SVG string, or `''` to hide it |
+| `remember` | `true` | Fill in a returning commenter's name and email. After a comment is posted, both are kept in the visitor's browser, in `localStorage` for your site, and never sent anywhere until the next comment. Pass `false` to turn it off, for example if your privacy policy doesn't cover it. |
 
 See [Colours, title, and icons](#colours-title-and-icons) for examples of customising the form's appearance.
 
@@ -207,6 +229,13 @@ The edit window is enforced server-side. If more than 15 minutes have elapsed si
 ## Customisation
 
 The default styles are just a starting point. You can override individual tokens, restyle specific components, or skip `client.css` entirely and write your own from scratch.
+
+Every rule in `client.css` is scoped with `:where(#discuss-comments)`, which keeps it off the rest of your page but adds no specificity, and none uses `!important`. So a plain class selector in your own stylesheet, loaded after `client.css`, wins.
+
+```css
+.discuss-comment-name { color: #b45309; }
+.discuss-btn-primary { border-radius: 999px; }
+```
 
 ### CSS custom properties
 
@@ -251,14 +280,18 @@ All colours, borders, and surfaces are CSS custom properties set on `#discuss-co
 
 **Primary scale**
 
-When you pass `primaryColor` to `DiscussWidget`, the widget generates a 10-stop scale and sets `--brand-50` through `--brand-900` on the container. You can also set the scale yourself:
+`client.css` derives `--brand-50` through `--brand-900` from one colour, `--discuss-brand`, in OKLCH. Each shade keeps the brand's hue and gets a fixed lightness, so white text on the Post button stays readable (about 5:1 or better) whatever the colour. A very light brand, such as yellow, comes out as a deeper shade of itself on the button for that reason.
+
+Set the colour on your page, in any CSS form, and the widget picks it up with no option at all:
 
 ```css
-#discuss-comments {
-    --brand-600: #7c3aed;
-    --brand-700: #6d28d9;
-    --on-primary: #fff;
-}
+:root { --discuss-brand: #7c3aed; }
+```
+
+Because it's plain CSS, `var()` and `light-dark()` work, and a brand that changes in dark mode changes in the widget too. Browsers without relative colours (before Chrome 119, Firefox 128, and Safari 18) keep the default palette, with your colour on the button. To pick every shade yourself, set them after `client.css`:
+
+```css
+.discuss-root { --brand-600: #7c3aed; --brand-700: #6d28d9; }
 ```
 
 **Dark mode**
@@ -277,7 +310,7 @@ new DiscussWidget({ darkSelector: '.dark' });
 new DiscussWidget({ darkSelector: '[data-theme="dark"]' });
 ```
 
-When that selector matches an ancestor of the widget, the full set of dark colour tokens kicks in automatically. The widget injects a scoped `<style>` tag at runtime, so it works with any selector your site uses: class, attribute, or otherwise.
+When that selector matches an ancestor of the widget, the full set of dark colour tokens kicks in automatically. The widget adds a scoped stylesheet at runtime, so it works with any selector your site uses: class, attribute, or otherwise.
 
 To override individual dark mode tokens on top of the defaults, target the same selector yourself in your stylesheet:
 
@@ -291,7 +324,7 @@ To override individual dark mode tokens on top of the defaults, target the same 
 
 **Brand colour**
 
-The brand colour controls buttons, links, and focus rings. The easiest way to set it is through the admin dashboard under **Domains > Settings > Appearance**. It applies to all visitors automatically. If you want to override it per-page, pass `primaryColor` to `new DiscussWidget`:
+The brand colour controls buttons, links, and focus rings. The easiest way to set it is through the admin dashboard under **Domains > Settings > Appearance**. It applies to all visitors automatically. To override it on a page, set `--discuss-brand` in your CSS (see Primary scale above), or pass `primaryColor` to `new DiscussWidget`, which takes any CSS colour, including `var(--your-colour)`:
 
 ```html
 <script>
@@ -349,49 +382,61 @@ The widget uses the system font stack by default. Point it at any font your page
 
 ### Widget HTML structure
 
+The widget's markup carries no inline styles, so every part can be styled from your stylesheet.
+
 ```
 #discuss-comments
-├── .discuss-comment-row
-│   ├── .discuss-avatar
-│   └── .discuss-comment-content
-│       ├── .discuss-comment-body
-│       ├── .discuss-action-btn       (Reply / Share)
-│       ├── .discuss-reply-form       (hidden by default)
-│       └── .discuss-nested
-│           └── .discuss-comment-row  (recurses)
-│
+└── .discuss-root
+    ├── .discuss-title                  ("Leave a comment")
+    ├── .discuss-notice                 (shown after a post that waits for approval)
+    ├── form.discuss-form               (the main form, see below)
+    ├── .discuss-count                  ("3 Comments")
+    └── .discuss-comment-row            (one per comment, id="comment-<id>")
+        ├── .discuss-collapse-line
+        │   └── .discuss-thread-line
+        ├── .discuss-avatar .discuss-comment-avatar
+        │   └── .discuss-avatar-initials .discuss-avatar-c0 … c7
+        │       └── img.discuss-avatar-img   (gets .discuss-avatar-loaded once it loads)
+        └── .discuss-comment-content
+            ├── .discuss-comment-meta
+            │   ├── .discuss-comment-name
+            │   ├── .discuss-badge            (Author, Pinned)
+            │   ├── .discuss-comment-edited
+            │   ├── .discuss-comment-dot
+            │   ├── .discuss-comment-date
+            │   └── .discuss-collapse-btn
+            └── .discuss-collapse-target
+                ├── .discuss-comment-body     (the comment's HTML)
+                ├── .discuss-comment-actions
+                │   └── .discuss-action-btn   (Reply, Share, Edit)
+                ├── .discuss-reply-form       (empty until Reply is pressed)
+                └── .discuss-nested           (replies, three levels deep)
+
+form.discuss-form
 └── .discuss-form-container
     ├── .discuss-form-textarea
     └── .discuss-form-bottom
         ├── .discuss-form-inputs
-        │   ├── .discuss-form-input-wrapper
-        │   │   └── .discuss-form-input   (name)
-        │   └── .discuss-form-input-wrapper
-        │       └── .discuss-form-input   (email)
+        │   └── .discuss-form-input-wrapper   (name, then email)
+        │       └── .discuss-form-input
         └── .discuss-form-actions
             └── .discuss-btn .discuss-btn-primary
 ```
 
 | Class | Notes |
 |---|---|
-| `.discuss-comment-row` | Wraps avatar and comment content |
-| `.discuss-avatar` | Circular avatar, Gravatar if available or initials otherwise |
-| `.discuss-comment-body` | Rendered markdown prose |
-| `.discuss-badge` | Author / Moderator / Pinned label |
-| `.discuss-badge-info` | Blue badge variant (Pinned) |
-| `.discuss-badge-success` | Green badge variant (Author) |
-| `.discuss-badge-warning` | Amber badge variant (Moderator) |
-| `.discuss-reply-tag` | Inline @-mention link to parent comment |
-| `.discuss-action-btn` | Reply / Share buttons below a comment |
-| `.discuss-thread-line` | Vertical clickable thread collapse line |
-| `.discuss-form-container` | Outer wrapper for the comment form |
-| `.discuss-form-textarea` | Main comment textarea |
-| `.discuss-form-input-wrapper` | Wraps icon + input field |
-| `.discuss-input-no-icon` | Added to `.discuss-form-input-wrapper` when the icon slot is empty; resets left padding |
-| `.discuss-form-input` | Name / email text inputs |
-| `.discuss-form-actions` | Wraps the submit button |
-| `.discuss-btn-primary` | Submit button |
-| `.discuss-hidden` | Utility: `display: none !important`. Used by JS to show and hide elements |
+| `.discuss-comment-row` | Wraps one comment. Gets `.discuss-collapsed` when its thread is folded. |
+| `.discuss-avatar-initials` | The initials behind the avatar, coloured by `.discuss-avatar-c0` to `.discuss-avatar-c7`. |
+| `.discuss-avatar-img` | The Gravatar. Hidden until it loads, then `.discuss-avatar-loaded` shows it. |
+| `.discuss-comment-name`, `.discuss-comment-date` | The commenter's name and the date. |
+| `.discuss-comment-body` | The comment, rendered from Markdown and sanitised. |
+| `.discuss-badge` | Author and Pinned labels, with `.discuss-badge-success` and `.discuss-badge-info`. |
+| `.discuss-reply-tag` | The link to the comment a deep reply answers. |
+| `.discuss-children-flat` | Replies past the third level, shown at the third level. |
+| `.discuss-thread-line` | The line you click to fold a thread. |
+| `.discuss-hidden` | Hides an element. The widget's JavaScript uses it, so keep it. |
+
+The comment a shared link points at matches `.discuss-comment-row:target`. A site with a sticky header can set `--discuss-scroll-offset` to its height, so the comment isn't hidden under it.
 
 ### Example stylesheet
 
@@ -600,24 +645,37 @@ If you embed without `client.css`, here is a minimal starting point. Copy it, ex
 
 .discuss-spinner { display: inline-block; }
 
-.discuss-hidden { display: none !important; }
+.discuss-title { margin: 0 0 1.25rem; font-size: 1.125rem; font-weight: 600; }
+.discuss-count { margin: 0 0 1.25rem; font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.025em; color: var(--text-tertiary); }
+.discuss-comment-meta { display: flex; align-items: center; gap: 0.375rem; flex-wrap: wrap; margin-bottom: 0.375rem; }
+.discuss-comment-name { font-weight: 600; font-size: 0.875rem; }
+.discuss-comment-date, .discuss-comment-edited, .discuss-comment-dot { font-size: 0.8125rem; color: var(--text-muted); }
+.discuss-comment-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.discuss-collapse-btn { background: none; border: none; padding: 0; cursor: pointer; color: var(--text-muted); }
+.discuss-collapse-btn svg { width: 14px; height: 14px; transition: transform 150ms; }
+.discuss-collapsed > .discuss-comment-content > .discuss-collapse-target,
+.discuss-collapsed + .discuss-children-flat { display: none; }
+.discuss-children-flat { display: contents; }
+.discuss-reply-form { margin-top: 1rem; }
+.discuss-reply-tag svg { width: 12px; height: 12px; }
+.discuss-avatar-initials { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #fff; font-weight: 600; }
+.discuss-avatar-img { position: absolute; inset: 0; opacity: 0; }
+.discuss-avatar-loaded { opacity: 1; }
+.discuss-avatar-c0, .discuss-avatar-c4 { background: #0d4891; }
+.discuss-avatar-c1, .discuss-avatar-c5 { background: #16a34a; }
+.discuss-avatar-c2, .discuss-avatar-c6 { background: #b45309; }
+.discuss-avatar-c3, .discuss-avatar-c7 { background: #6b21a8; }
+
 .discuss-flex { display: flex; }
 .discuss-flex-col { flex-direction: column; }
-.discuss-flex-wrap { flex-wrap: wrap; }
-.discuss-flex-1 { flex: 1 1 0%; }
-.discuss-flex-shrink-0 { flex-shrink: 0; }
-.discuss-items-center { align-items: center; }
 .discuss-justify-end { justify-content: flex-end; }
 .discuss-gap-2 { gap: 0.5rem; }
 .discuss-gap-4 { gap: 1rem; }
 .discuss-gap-6 { gap: 1.5rem; }
-.discuss-text-sm { font-size: 0.875rem; }
-.discuss-text-xs { font-size: 0.75rem; }
-.discuss-text-lg { font-size: 1.125rem; }
-.discuss-font-semibold { font-weight: 600; }
-.discuss-uppercase { text-transform: uppercase; }
-.discuss-tracking-wide { letter-spacing: 0.025em; }
 .discuss-mb-10 { margin-bottom: 2.5rem; }
+
+/* Last, so it wins over the display rules above. */
+.discuss-hidden { display: none; }
 
 /* Dark mode: use whatever selector your site uses,
    or pass darkSelector to new DiscussWidget({...}) to have this injected automatically */
@@ -634,32 +692,71 @@ If you embed without `client.css`, here is a minimal starting point. Copy it, ex
 
 ---
 
+## Plugins
+
+Plugins add features to a site's comments, such as math or highlighted code. They run on the server when a comment is saved, so showing a thread costs nothing extra and the widget stays the same size. Each site installs the plugins it wants from Site Settings, then Plugins, and each installed plugin has its own settings page.
+
+Official plugins live in [`plugins/`](plugins). The plugin API is experimental until it has proven itself, and its changes are listed in the changelog.
+
+### Writing a plugin
+
+A plugin is a folder with a manifest, `discuss-plugin.json`, and an ES module, `index.js`, that exports a function for each hook it uses. Plugins can render math and code blocks when a comment is saved, check a comment before it's saved, and hear about a moderator's decisions. Each can bring its own icon and settings, and the dashboard gives it a page.
+
+```bash
+DISCUSS_PLUGIN_DEV=/path/to/your-plugins npm run dev
+```
+
+[Writing a plugin](docs/plugins.md) starts with a working plugin built step by step, then covers every hook, the HTML a plugin may return, settings, limits, testing, and how to get a plugin into Discuss.
+
+### Akismet
+
+The Akismet plugin checks every new and edited comment with [Akismet](https://akismet.com). A comment it calls spam goes to the dashboard's Spam view, out of the thread, and nobody is emailed about it. When you mark a comment as spam, or take one out of spam, the plugin tells Akismet, so it learns from your decisions. If Akismet can't be reached, comments wait for review instead of being published unchecked.
+
+To turn it on, set `ENCRYPTION_KEY` so the API key can be stored encrypted, then open Site Settings, then Plugins, install Akismet, enter your API key, and turn it on. Akismet's own terms decide whether your site needs a paid plan.
+
+Akismet is run by Automattic, and the plugin sends it each comment with the commenter's name, email, IP address, and browser. Say so in your site's privacy policy. Discuss keeps the IP address, browser, and referrer only while a moderator might still need them, and deletes them once a comment is published or deleted, or after 30 days.
+
+### Math
+
+The Math plugin renders TeX in comments, `$…$` inline and `$$…$$` as a block, with [Temml](https://temml.org). It renders when a comment is saved, into MathML that browsers draw themselves, so readers download no script and no font. "It costs $5 and $10" stays text, and TeX that doesn't parse is shown as written, marked in red. To turn it on, open Site Settings, then Plugins, and install Math. What it supports is in [its README](plugins/math/README.md).
+
+---
+
 ## Configuration
 
 All configuration is done via environment variables. Copy `.env.example` to `.env` and set values before starting the server.
 
 | Variable | Default | Required | Description |
 |---|---|---|---|
-| `JWT_SECRET` | *(none)* | **Yes** | Signs admin session tokens. Generate with: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
-| `ENCRYPTION_KEY` | *(none)* | Recommended | 32-byte hex key for encrypting SMTP credentials at rest (AES-256-GCM). Generate the same way as `JWT_SECRET`. If not set, credentials are stored as plaintext. |
+| `JWT_SECRET` | *(none)* | **Yes** | Signs admin session tokens. At least 32 characters. Generate with: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
+| `ENCRYPTION_KEY` | *(none)* | Recommended | 32-byte hex key for encrypting SMTP passwords and plugin keys at rest (AES-256-GCM). Generate the same way as `JWT_SECRET`. Discuss won't save an SMTP password or a plugin key without it. |
 | `PORT` | `3000` | No | Port the server listens on. |
 | `HOST` | `127.0.0.1` | No | Interface the server binds to. The default is localhost-only, which is correct behind a reverse proxy. Don't set to `0.0.0.0` unless you have a specific reason to expose the port directly. |
 | `DB_PATH` | `discuss.db` in the project root | No | Path to the SQLite database. Set it to keep the database outside the code folder, for example when a deploy replaces that folder. SQLite writes its `-wal` and `-shm` files next to the database, so its folder must be writable by the server. |
+| `TRUST_PROXY` | `loopback` | No | Which proxies may tell Discuss the visitor's IP through `X-Forwarded-For`. The default trusts a proxy on the same machine, which fits the Nginx and Apache setups below. Set a number of hops, a comma-separated list of addresses, or `false` when the proxy runs elsewhere, such as in another container. |
 | `APP_URL` | *(none)* | No | Public URL of your Discuss instance, e.g. `https://discuss.example.com`. Used to generate dashboard links and the logo in notification emails. |
-| `NODE_ENV` | `development` | No | Set to `production` for production deployments. |
+| `NODE_ENV` | *(none)* | No | `npm start` sets `production` and `npm run dev` sets `development`. |
+| `COMMENT_RATE_PER_MINUTE` | `5` | No | New comments one visitor can post in a minute. The signed-in site owner isn't limited. |
+| `COMMENT_RATE_PER_HOUR` | `30` | No | New comments one visitor can post in an hour. |
+| `ADMIN_USERNAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | *(none)* | No | Create the first admin when Discuss starts, for hosts where you can't run `npm run setup`, such as a deploy button. They're used only while there's no admin at all, so changing them later changes nothing. The password needs at least 12 characters. Remove `ADMIN_PASSWORD` once you've signed in. |
 
-The server refuses to start in production if `JWT_SECRET` is not set.
+Discuss refuses to start unless `JWT_SECRET` is set to at least 32 characters and isn't the example value from `.env.example`. The only exception is `NODE_ENV` set to `development` or `test`, where a built-in secret is used. It also refuses an `ENCRYPTION_KEY` that isn't 64 hexadecimal characters.
+
+The rate limits count each visitor by IP address. Behind a CDN such as Cloudflare, Discuss sees the CDN's address unless your proxy restores the visitor's, so either have Nginx restore it from the CDN's published address ranges (`set_real_ip_from` and `real_ip_header`), or let only the CDN reach your server. Raising `TRUST_PROXY` instead lets anyone who can reach the server directly choose their own address.
 
 Settings that vary per site (brand colour, spam controls, SMTP credentials) are configured through the admin dashboard under **Domains > Settings**, not via environment variables. This lets you run multiple sites from a single Discuss instance with independent configurations.
 
 ---
 
-## Email Notifications
+## Email notifications
 
 Discuss sends email notifications when new comments are posted or when someone replies. Configuration is per-domain under **Admin > Domains > Settings > Notifications**.
 
 - **Admin notifications** tell you when a new comment arrives or when someone replies to one of your comments.
-- **Commenter notifications** go out automatically when someone replies to a visitor's comment. They don't need to opt in.
+- **Commenter notifications** tell a visitor who left an email that someone replied, once the reply is published. The address was typed by whoever posted the comment and never confirmed, so the email is a short fixed notice with a link to the thread, and never includes anyone's comment or name. One address gets at most five a day, and a site can turn them off under Notifications.
+- **Limits.** The site owner gets at most 20 notification emails an hour for each site. The rest wait in the dashboard.
+
+Without "Use SSL/TLS", Discuss requires the SMTP server to upgrade the connection with STARTTLS, so the password never crosses the network in the clear. A relay on the same machine is exempt. For a relay on your own network that can't encrypt, tick "Allow an unencrypted connection".
 
 Set `ENCRYPTION_KEY` in `.env` before entering any SMTP credentials. If you skip it, credentials are stored as plaintext.
 
@@ -705,6 +802,7 @@ Gmail requires an **App Password**. Your regular Google account password won't w
 | SSL/TLS | On |
 | Username | `resend` |
 | Password | your API key |
+| From address | an address on your verified domain, such as `comments@example.com` |
 
 ### Postmark setup
 
@@ -718,6 +816,7 @@ Gmail requires an **App Password**. Your regular Google account password won't w
 | SSL/TLS | Off |
 | Username | your server API token |
 | Password | your server API token |
+| From address | an address on a sender signature or domain you verified in Postmark |
 
 Use **Send test email** in the Notifications tab to verify your settings. The **Preview** links show you how each template looks before a real comment triggers it.
 
@@ -725,13 +824,84 @@ Use **Send test email** in the Notifications tab to verify your settings. The **
 
 ## Deployment
 
-### Requirements
+Discuss runs wherever one Node.js process can keep a file on disk, such as a VPS, a free cloud VM, or a container host with a volume. It can't run on Vercel, Netlify Functions, or Cloudflare Workers, because they have no lasting disk. Your site can stay on any of those. Only the Discuss server needs a home of its own.
+
+| Where you're running it | How | HTTPS |
+|---|---|---|
+| A new Debian or Ubuntu server, on any provider | [One-command install](#one-command-install), over SSH or as the server's [startup script](#cloud-providers) | Caddy, set up for you |
+| A server that already runs Nginx, Apache, or another web server | [One-command install](#one-command-install) without a domain, then [behind your own web server](#behind-your-own-web-server) | Your web server's |
+| A server that runs Coolify | [Coolify](#coolify), from the repository, with a volume for the database | Coolify's proxy |
+| Anywhere else Node.js 22 runs | [Manual install](#manual-install) | Your reverse proxy's |
+
+### One-command install
+
+`install.sh` sets up Discuss on a fresh Debian or Ubuntu server, on Intel or ARM. It installs Node.js, runs Discuss as its own user under systemd, generates the secrets, and, given a domain, serves it over HTTPS with [Caddy](https://caddyserver.com), which gets the certificate on its own. Point the domain's DNS at the server first. Then, over SSH:
+
+```bash
+curl -fsSL https://github.com/karthikeyankc/discuss/releases/latest/download/install.sh | sudo DOMAIN=comments.example.com bash
+```
+
+It asks for your admin account at the end. Run the same command again to upgrade. It copies the database to `/var/lib/discuss/backups` first. The settings live in `/etc/discuss/discuss.env`, and the database in `/var/lib/discuss`.
+
+### Cloud providers
+
+Most providers can also run it as the server's startup script, so Discuss is ready when the server boots. Nobody is there to answer questions then, so give the admin in the script, and change the password after you sign in, since the provider keeps a copy of the script:
+
+```bash
+#!/bin/bash
+export DOMAIN=comments.example.com
+export ADMIN_USERNAME=you ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='a long password'
+curl -fsSL https://github.com/karthikeyankc/discuss/releases/latest/download/install.sh | bash
+```
+
+Where that goes, and what to open, on common providers. Pick Ubuntu 24.04 as the image.
+
+| Provider | Startup script | Ports 80 and 443 |
+|---|---|---|
+| DigitalOcean | Create Droplet, then Advanced options, then Add initialization scripts. | Open unless you've added a cloud firewall. |
+| Oracle Cloud | Create instance, then Advanced options, then Management, then the cloud-init script. The Always Free shapes are enough. | Add ingress rules to the subnet's security list. The script opens the server's own firewall, which Oracle's Ubuntu images close. |
+| AWS Lightsail | Create instance, then Add launch script. | Add an HTTPS rule under the instance's Networking tab. |
+| AWS EC2 | Launch instance, then Advanced details, then User data. | Allow HTTP and HTTPS in the security group. |
+| Google Cloud | Use SSH from the VM's page and run the command above. A startup script runs on every boot, which would upgrade Discuss each time. The e2-micro VM is free in us-west1, us-central1, and us-east1. | Tick Allow HTTP traffic and Allow HTTPS traffic when you create the VM. |
+
+The install log is in `/var/log/cloud-init-output.log` when it ran as a startup script.
+
+### Behind your own web server
+
+On a server that already runs Nginx, Apache, or another web server, run the command without `DOMAIN=...`. Discuss then listens on `127.0.0.1:3000`, and your web server proxies your domain to it, as in [Nginx](#nginx) or [Apache](#apache). Given a domain, the script stops before it changes anything if another web server holds ports 80 or 443.
+
+### Coolify
+
+Discuss deploys on [Coolify](https://coolify.io) straight from this repository. Add a resource, pick Public Repository, paste `https://github.com/karthikeyankc/discuss`, keep the Railpack build pack, and set the port to 3000. Then, before the first deploy:
+
+1. Under General, set the start command to `node src/server.js`. The default, `npm start`, reads a `.env` file, and the container won't have one.
+2. Under Persistent Storage, add a volume mounted at `/app/data`. Without it, each deploy starts with an empty database.
+3. Under Environment Variables, add the settings below, with a `JWT_SECRET` and an `ENCRYPTION_KEY` generated as in [Configuration](#configuration).
+4. Under Domains, give your domain with `https://`. Coolify's proxy gets the certificate.
+
+```bash
+NODE_ENV=production
+HOST=0.0.0.0
+DB_PATH=/app/data/discuss.db
+TRUST_PROXY=1
+JWT_SECRET=...
+ENCRYPTION_KEY=...
+ADMIN_USERNAME=you
+ADMIN_EMAIL=you@example.com
+ADMIN_PASSWORD=a long password
+```
+
+`HOST=0.0.0.0` lets Coolify's proxy reach Discuss inside its container, and `TRUST_PROXY=1` trusts that proxy for the visitor's address. Remove `ADMIN_PASSWORD` once you've signed in. Redeploying upgrades Discuss and keeps the database in the volume.
+
+### Manual install
+
+#### Requirements
 
 - Node.js >= 22.0.0
 - A Linux server
 - A reverse proxy (Nginx recommended)
 
-### Install
+#### Install
 
 ```bash
 git clone https://github.com/KarthikeyanKC/discuss.git
@@ -743,7 +913,9 @@ cp .env.example .env
 
 Edit `.env` and set `JWT_SECRET` at minimum.
 
-### systemd
+To set a new password for an admin, run `npm run setup -- --reset <username>`. It signs that admin out everywhere. Signing out of the dashboard also ends every session of that admin.
+
+#### systemd
 
 systemd keeps the server running after reboots and restarts it if it crashes. Create `/etc/systemd/system/discuss.service`, replacing `/var/www/discuss` with wherever you cloned the repo and `www-data` with the user you want it to run as:
 
@@ -775,7 +947,7 @@ sudo systemctl start discuss
 
 Check that it's running with `sudo systemctl status discuss`.
 
-### Nginx
+#### Nginx
 
 This config proxies requests from your public domain to the Node server on port 3000. Replace `discuss.example.com` with your domain:
 
@@ -783,6 +955,20 @@ This config proxies requests from your public domain to the Node server on port 
 server {
     listen 443 ssl;
     server_name discuss.example.com;
+
+    # Discuss compresses the widget and its own JSON. This covers the dashboard's
+    # scripts and styles, which make its first load about four times smaller.
+    gzip on;
+    gzip_types text/css application/javascript;
+
+    # Room for a Disqus or WordPress export in the dashboard's Import tab.
+    location ~ ^/api/admin/domains/\d+/import$ {
+        client_max_body_size 50m;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
 
     location / {
         proxy_pass http://127.0.0.1:3000;
@@ -798,7 +984,7 @@ server {
 > [!TIP]
 > **Setting up SSL with Certbot?** Configure the port 80 block only, then run `certbot --nginx -d discuss.example.com`. Certbot will get the certificate and rewrite your config automatically.
 
-### Apache
+#### Apache
 
 First enable the modules you need:
 
@@ -831,6 +1017,28 @@ Then add a VirtualHost. Replace `discuss.example.com` with your domain and fill 
 
 ---
 
+## Importing comments
+
+Discuss imports the comments from a Disqus or WordPress export, from the dashboard.
+
+1. Export your comments. For Disqus, [request an export](https://help.disqus.com/en/articles/1717164-comments-export), and Disqus emails you a link to a compressed file. Unzip it to get the XML. For WordPress, go to Tools → Export and choose All content.
+2. In the dashboard, open the site's settings and go to the Import tab.
+3. Choose the file, and add your email in the old system if you'd like your comments to get the Author badge.
+4. Press Check file. Discuss reads the export and tells you what it would import, without writing anything.
+5. Press Import.
+
+Each comment keeps its date, its replies, and its page. A comment lands on its page's path, so comments from an old domain land on the same path on the new one. If your pages set `data-url`, rename the imported threads with the SQL in [Renaming a post URL](#renaming-a-post-url).
+
+Spam, deleted comments, and pingbacks are left out. A reply to a comment that's left out moves up to the nearest comment above it. WordPress comments that were waiting for approval wait in the dashboard. Imported comments skip the blocked-word check and send no notifications.
+
+Each imported comment shows the commenter's Gravatar when they have one, as new comments do. Their email addresses themselves are left out unless you tick "Keep commenters' email addresses". With them kept, a commenter gets an email when someone replies to their old comment, from a server they've never used, so only keep them if your privacy policy covers it.
+
+Importing the same file twice is safe. Comments that were already imported are skipped, so if an import stops partway, importing the file again finishes it.
+
+Discuss accepts exports up to 50 MB, which is tens of thousands of comments. Nginx refuses uploads over 1 MB unless you raise `client_max_body_size` for the import address, as the [Nginx](#nginx) config does.
+
+---
+
 ## Upgrading
 
 Always back up your database before upgrading. discuss runs SQLite in WAL mode, which keeps recent writes in `discuss.db-wal` until it folds them into `discuss.db`, so copy the database while discuss is stopped.
@@ -844,7 +1052,7 @@ sudo systemctl start discuss
 sudo systemctl status discuss
 ```
 
-Schema migrations run automatically on startup. No manual SQL is needed.
+Schema migrations run automatically on startup. No manual SQL is needed. If one fails, Discuss stops with a FATAL line and leaves the database as it was.
 
 discuss folds the `-wal` file into `discuss.db` when it stops and when it starts. Versions up to v0.5.8 don't, so on those, or to back up without stopping discuss, use SQLite's own copy, which includes the `-wal` file.
 
@@ -853,6 +1061,95 @@ sqlite3 discuss.db ".backup discuss.db.bak"
 ```
 
 If you set `DB_PATH`, use that path in place of `discuss.db`.
+
+### v0.8.3
+
+**New:** an official math plugin, contributed by @Libbum, renders TeX in comments as MathML. A one-command installer sets up Discuss on a fresh Debian or Ubuntu server, and Discuss can create the first admin from `ADMIN_USERNAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
+
+**Fix:** display math on the line straight after a sentence renders as math. Comments saved before the upgrade are rendered again the first time Discuss starts. See the [upgrading guide](docs/upgrading.md#upgrading-to-v083).
+
+### v0.8.2
+
+**New:** comments can show images from `https://` links, written in Markdown. Returning commenters find their name and email already filled in, kept only in their own browser.
+
+**Check:** if your site sends its own Content Security Policy, its `img-src` has to allow the images commenters link to. To stop the widget remembering commenters, pass `remember: false` to `new DiscussWidget`. See the [upgrading guide](docs/upgrading.md#upgrading-to-v082).
+
+### v0.8.1
+
+**Fix:** comments on a site's home page are no longer skipped when importing from Disqus or WordPress. Import the same file again to add them. API errors now come back as JSON, so the widget and the dashboard show the real message.
+
+**Check:** the database upgrade on start is now all or nothing. If Discuss stops with a FATAL line, the database is unchanged. See the [upgrading guide](docs/upgrading.md#upgrading-to-v081).
+
+### v0.8.0
+
+**New:** the widget is restyled with plain CSS, so a class selector in your own stylesheet now overrides it without `!important`. The widget is about 10.5 KB gzipped, down from 12.4, and the brand colour can be set in CSS with `--discuss-brand`.
+
+**Check:** custom brand colours are now mixed in OKLCH so the Post button stays readable, which makes bright colours such as yellow come out deeper. If your stylesheet matched the widget's old inline styles, switch to the classes under [Widget HTML structure](#widget-html-structure). See the [upgrading guide](docs/upgrading.md#upgrading-to-v080).
+
+### v0.7.1
+
+**New:** plugins can ship a stylesheet and fonts, the embed loads without holding up your page, and thread responses are compressed and revalidated instead of downloaded again.
+
+**Fix:** notifications through Resend and Postmark. Fill in the new **From address** under Notifications. Shared comment links now scroll to the comment, and domains are saved as bare lowercase hostnames.
+
+**Optional:** take the new snippet from the Embed tab, or add `async` to your `<script>` tag, unless your page calls `new DiscussWidget` straight after it.
+
+### v0.7.0
+
+**New:** plugins, installed per site from Site Settings, then Plugins. The official Akismet plugin checks new and edited comments and files spam in a new Spam view. A site can hold every comment for review, and the widget tells a commenter when their comment is waiting. See [Plugins](#plugins).
+
+**Security:** this release closes several ways a stranger could misuse a Discuss server, most of them in mail. Before you restart, check these.
+
+- `JWT_SECRET` must be at least 32 characters and not the example value, or Discuss won't start. It prints why.
+- `ENCRYPTION_KEY`, if set, must be 64 hexadecimal characters. Without it, Discuss won't save a new SMTP password.
+- SMTP without SSL/TLS must upgrade with STARTTLS. For a relay that can't, tick "Allow an unencrypted connection" in the site's Notifications settings.
+- Posting is rate limited for each visitor's IP address. Behind Cloudflare or another CDN, read the rate limit note under [Configuration](#configuration).
+
+Reply emails to commenters no longer quote anyone, Delete wipes what the commenter wrote, and signing out ends every session. The full list is in the [upgrading guide](docs/upgrading.md#upgrading-to-v070).
+
+### v0.6.6
+
+**Changed:** the widget is now about 12 KB gzipped, down from 19 KB, and looks the same. Discuss serves `client.js` and `client.css` compressed itself, and browsers cache them for an hour, then use the cached copy while checking for a new one for up to a week. Nothing to do on upgrade.
+
+### v0.6.5
+
+**New:** import comments from Disqus and WordPress in the dashboard. See [Importing comments](#importing-comments). If Discuss runs behind Nginx, add the import `location` from the [Nginx](#nginx) config so exports bigger than 1 MB get through.
+
+**Fix:** the Post button goes back to "Post", with its icon, after a comment is posted.
+
+### v0.6.4
+
+**Changed:** badges, tags, buttons, and avatars are rounded squares now, drawn as squircles in Chrome and Edge 139 and later. To bring round avatars back, set `border-radius: 50%` and `corner-shape: round` on `#discuss-comments .discuss-avatar`.
+
+**Fix:** the Pinned and Author badges switch to dark colours in dark mode, and the Post button is as tall as the name and email fields.
+
+### v0.6.3
+
+**Fix:** with a brand colour and `darkSelector`, links and focus rings in dark mode now switch to the light end of your brand colour. Before, they kept the dark light-mode colour, which was hard to read on a dark background.
+
+**Licence:** the Discuss server is now AGPL-3.0, and the widget you embed stays MIT. Earlier releases stay MIT.
+
+**Fix:** a second process opening the database at the same moment as Discuss, such as a backup, no longer makes startup fail with "database is locked".
+
+### v0.6.2
+
+**Removed:** the unused `fav_count` field. Nothing ever wrote it, and the API always returned `0`. The first start drops the column. Likes come back later as part of an engagement plugin.
+
+### v0.6.1
+
+**Security:** the dashboard API now answers only the dashboard. Before this, a script on a registered site could make signed-in requests to it, which mattered most when the site and Discuss share a parent domain. Changing the SMTP host now asks for the password again, replies have to stay in their own thread, and edits are checked against the blocked-word list. Upgrade as soon as you can.
+
+**New:** `TRUST_PROXY` sets which proxies Discuss trusts for the visitor's IP. The default suits Nginx or Apache on the same machine. If your proxy runs on another machine or in another container, set it, or every visitor will share the proxy's address for rate limiting.
+
+### v0.6.0
+
+**Security:** commenter names, emails, and post URLs are now escaped everywhere the widget, the dashboard, and notification emails show them. Before this, a comment could run a script in a reader's browser or in your signed-in dashboard. Thanks to Cherry7593 for reporting and fixing the first of these in #24. Upgrade as soon as you can.
+
+**Breaking:** reading comments now needs a registered site, the same as posting. A request from an origin that isn't under **Domains** or in a site's additional allowed origins gets `403` instead of the comments, and two sites on one server no longer see each other's comments on pages with the same path. Thanks to Cherry7593 for #23.
+
+**Breaking:** the widget's CSS layer is now named `dds` instead of `ken`, after discuss moved to its own design system. Styles that target `@layer ken` need the new name.
+
+**Fix:** a page that creates its own `new DiscussWidget()` right after `client.js` now gets one widget instead of two, and `container` defaults to the `#discuss-comments` element.
 
 ### v0.5.9
 
@@ -937,14 +1234,25 @@ To avoid this situation, pin threads to a stable key using `data-url`. See [Stab
 
 ## Roadmap
 
+The plugin work follows the [plugin design](docs/design/plugins.md).
+
 | Version | Feature | Status |
 |---|---|---|
-| v0.6.0 | Import comments | Planned |
-| v0.6.0 | Comment reporting | Planned |
-| v1.0.0 | Comment favouriting | Planned |
-| v1.0.0 | Comment sorting (newest, oldest, most liked) | Planned |
-| v1.0.0 | Rate limiting per domain and IP address | Planned |
-| v1.1.0 | Comment mentions | Planned |
+| v0.7.0 | The plugin system, with a plugin directory and a settings page for each plugin | Released |
+| v0.7.0 | The Akismet plugin, a Spam view, and holding every comment for review | Released |
+| v0.7.0 | Rate limiting for each visitor's IP address | Released |
+| v0.8.3 | The math plugin, by [Libbum](https://github.com/Libbum) | Released |
+| Next | A code highlighting plugin, by [Libbum](https://github.com/Libbum) | In progress |
+| Next | A documented JSON API for building your own front end (headless mode) | Planned |
+| Next | Brand colours generated in CSS, with contrast that holds for every colour | Planned |
+| Later | Likes and reactions, as an engagement plugin | Planned |
+| Later | A signed plugin index, for installing community plugins from the dashboard | Planned |
+| Later | A ceiling on new comments for each site | Planned |
+| Later | Webhooks | Planned |
+| Later | Comment reporting | Planned |
+| Later | Comment sorting by newest and oldest | Planned |
+| Later | Comment mentions | Planned |
+| Later | A server-rendered dashboard | Planned |
 
 Have a feature request? [Open an issue](https://github.com/karthikeyankc/discuss/issues) and let's talk about it.
 
@@ -988,4 +1296,12 @@ See [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## License
 
-MIT © [Karthikeyan KC](https://github.com/KarthikeyanKC)
+The Discuss server is licensed under the [GNU Affero General Public License v3.0](LICENSE). You can run, change, and share it freely. If you run a changed version for other people over a network, you have to offer them its source.
+
+The widget that sites embed (`src/client/`, `src/design-system/`, `public/client.js`, and `public/client.css`) is licensed under the [MIT License](LICENSE-MIT), so embedding it puts no conditions on your site.
+
+Each plugin in `plugins/` is under the AGPL-3.0 or the MIT License, as its manifest says. Its author keeps the copyright.
+
+Discuss v0.6.2 and earlier were released under the MIT License, and those releases stay under it.
+
+© [Karthikeyan KC](https://github.com/KarthikeyanKC)

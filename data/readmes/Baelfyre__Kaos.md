@@ -2,7 +2,7 @@
   <img src="./assets/branding/kontrolled-kaos-hero-banner.png" alt="Kontrolled Kaos: Dual K emblem and AI-Assisted Development Framework" width="100%" />
   <p><strong>Kontrolled Kaos</strong><br />AI-Assisted Development Framework</p>
   <p><a href="docs/setup/INSTALLATION.md">Install</a> | <a href="docs/reference/README.md">Documentation</a> | <a href="docs/reference/specialists/README.md">Specialists</a> | <a href="docs/governance/README.md">Governance</a> | <a href="CHANGELOG.md">Changelog</a></p>
-  <p><a href="https://github.com/Baelfyre/Kaos/releases/tag/v1.12.0"><img src="https://img.shields.io/badge/published-v1.12.0-blue" alt="Published release v1.12.0" /></a> <a href="https://github.com/Baelfyre/Kaos/actions/workflows/validate.yml"><img src="https://github.com/Baelfyre/Kaos/actions/workflows/validate.yml/badge.svg" alt="Validation status" /></a> <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></p>
+  <p><a href="https://github.com/Baelfyre/Kaos/releases/tag/v1.13.0"><img src="https://img.shields.io/badge/published-v1.13.0-blue" alt="Published release v1.13.0" /></a> <a href="https://github.com/Baelfyre/Kaos/actions/workflows/validate.yml"><img src="https://github.com/Baelfyre/Kaos/actions/workflows/validate.yml/badge.svg" alt="Validation status" /></a> <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license" /></p>
 </div>
 
 ## From Orchestra to Kontrolled Kaos
@@ -21,9 +21,9 @@ Kontrolled Kaos coordinates AI-assisted development across specialists for archi
 
 Kontrolled Kaos is **not an AI model**. It works around compatible coding hosts and does not replace engineering judgment.
 
-**Development source:** package version `1.12.1` is a maintenance candidate. The latest independently published GitHub release remains `v1.12.0`; the source-version update alone is not publication. Experimental host-native Scribe remains disabled pending verified repository-only read isolation.
+**Current published release:** immutable [GitHub release `v1.13.0`](https://github.com/Baelfyre/Kaos/releases/tag/v1.13.0) (release ID `489887567`) targets `6708b67be5d4170af535c4c2ab1a5c5421306eab`. It adds read-only access to the verified Registry v0.5.0 catalog and Cloak’s optional pinned UI/UX reference shelf. These references remain advisory. No authenticated production runtime evidence provider exists yet (missing or unverified evidence fails closed), and experimental host-native Scribe and Dagger remain disabled.
 
-The [v1.12.1 release candidate](docs/releases/v1.12.1-maintenance-release-candidate.md) includes an opt-in UTM workflow. Its [read-only public GitHub API data-handling addendum](docs/legal/V1_12_1_UTM_PUBLIC_GITHUB_API_ADDENDUM.md) describes the metadata requests and local-report boundaries; it does not enable this option automatically.
+The [v1.13.0 release record](docs/releases/v1.13.0-technology-stack-catalog-release-candidate.md) covers the trusted read-only Registry catalog and Cloak’s pinned UI/UX reference shelf. The [v1.12.4 release record](docs/releases/v1.12.4-adaptive-specialist-routing-release-candidate.md) covers routing recovery and adaptive specialist concurrency. Saver, Standard, and Extreme are resource preferences, not fixed specialist-count tiers; the explicit concurrency cap is a ceiling sized against independent work and eligible roles. Live provider capacity and automatic 429 backpressure remain unqualified. The [read-only public GitHub API data-handling addendum](docs/legal/V1_12_1_UTM_PUBLIC_GITHUB_API_ADDENDUM.md) describes the metadata requests and local-report boundaries; it does not enable that option automatically.
 
 ## Quick start
 
@@ -49,8 +49,10 @@ Conductor chooses the smallest useful specialist route. [Compatibility](docs/set
 | --- | --- | --- |
 | **Specialist coordination** | Focused roles, bounded execution, and handoffs | Tool access never creates permission |
 | **Assurance and governance** | Evidence-based validation and human-controlled boundaries | Passing tests never authorizes a merge |
+| **Technology stack fit** | `/compliance-registry catalog` reads the 12-matrix, 81-row catalog from trusted Registry release `registry-v0.5.0` | Reference-only guidance; Clockwork owns feasibility and final selection |
 | **Security and adversarial review** | [Cipher](skills/cipher/SKILL.md) provides scoped, evidence-based source review; [Dagger](skills/dagger/SKILL.md) supports authorized adversarial validation planning | Cipher runtime and live penetration testing remain unqualified; Dagger execution requires exact target-owner authorization, Conductor routing, a non-production target, and a passing guardrail |
 | **Optional visual refinement** | [Cloak](skills/cloak/SKILL.md) offers optional [8-point spacing and visual refinement](skills/cloak/VISUAL_REFINEMENT_8PT_GUIDE.md) | Advisory under project tokens, accessibility, and responsive behavior; rendered effectiveness needs rendered evidence |
+| **Supplemental UI/UX references** | The `/uiux-reference` command lets Cloak consult a pinned, category-routed reference shelf | Optional reference material; not a design gate, compliance rule, or dependency source |
 | **Artifact authoring and review** | [Scribe artifact guidance](skills/scribe/ARTIFACT_AUTHORING_AND_BACKEND_SELECTION_GUIDE.md) records requirements and backend evidence; [Cloak artifact guidance](skills/cloak/ARTIFACT_VISUAL_ACCESSIBILITY_GUIDE.md) covers visual hierarchy and accessibility | Guides do not establish backend capability, output correctness, or cloud-operation authorization |
 | **Adaptive memory** | Local observations, opt-in read-only context, and shadow learning | No automatic authority, preference promotion, or private cloud sync |
 | **Adaptive discovery** | Scoped capability-memory contracts and offline planning | Live host discovery and trusted private-memory writes are not activated |
@@ -88,7 +90,7 @@ Release governance uses a proportional [evidence-first relevance, validation, an
 
 ## Latest release
 
-**[Kontrolled Kaos v1.12.0](https://github.com/Baelfyre/Kaos/releases/tag/v1.12.0)** is the latest published GitHub source/plugin release. It introduces the Kontrolled Kaos identity and updated host entry points, while retaining the existing specialists and governed workflow. See the [v1.12.0 changes and limitations](docs/reference/releases/v1.12.0.md), [release history](docs/reference/releases/README.md), and [changelog](CHANGELOG.md).
+**[Kontrolled Kaos v1.13.0](https://github.com/Baelfyre/Kaos/releases/tag/v1.13.0)** is the latest published GitHub source/plugin release (immutable release ID `489887567`, exact commit `6708b67be5d4170af535c4c2ab1a5c5421306eab`). It adds reference-only technology stack catalog access from Registry v0.5.0 and Cloak’s optional pinned UI/UX references. Live provider capacity and automatic 429 backpressure remain unqualified. See the [v1.13.0 release record](docs/releases/v1.13.0-technology-stack-catalog-release-candidate.md), [release history](docs/reference/releases/README.md), and [changelog](CHANGELOG.md).
 
 ## Support
 

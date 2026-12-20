@@ -78,7 +78,7 @@ Use it to gate access to your software, issue time-limited keys, track validatio
 - **Single binary** — API and admin UI in one deployable artifact
 - **Simple API** — public validation endpoint for client applications
 - **Harbor integration** — optional short-lived registry credentials for container image distribution
-- **OIDC SSO** — optional single sign-on via any standards-compliant identity provider
+- **OIDC SSO** — optional single sign-on through OIDC providers meeting the documented claim requirements
 - **Kubernetes-ready** — Helm chart with Ingress, External Secrets, and health probes
 
 ## ⚖️ Comparison
@@ -121,7 +121,7 @@ built-in billing, or client SDKs beyond Go.
 - **Audit log** — append-only record of admin mutations (who, what, when, IP) for compliance
 - Single binary distribution with embedded UI (published releases: Linux amd64/arm64; see [docs/deployment.md](docs/deployment.md#platforms))
 - PostgreSQL storage with automatic migrations
-- Prometheus metrics on a dedicated listener (`/metrics` on `:9090` by default)
+- Prometheus metrics on a dedicated listener (`/metrics` on `:9090` by default), including bounded OIDC flow outcomes
 - Helm chart for Kubernetes deployment
 
 ## 🚀 Quick Start
@@ -129,6 +129,8 @@ built-in billing, or client SDKs beyond Go.
 > **New here?** See [QUICKSTART.md](QUICKSTART.md) for a step-by-step get-running guide.
 
 Container images are published to `ghcr.io/alvarorg14/openlicensd` on release (image tags: `X.Y.Z`, `X.Y`, `latest`; git tags: `vX.Y.Z`). The Helm chart is published to `oci://ghcr.io/alvarorg14/charts/openlicensd`.
+
+To try merged changes before a release candidate, use a [development build from `main`](docs/deployment.md#development-builds-from-main). Docker and Helm share a version based on the latest published stable server release and the commit SHA. The CI run lists the exact version.
 
 ```bash
 helm install openlicensd oci://ghcr.io/alvarorg14/charts/openlicensd \
@@ -143,7 +145,9 @@ Try the published image with Docker Compose (pin with `OPENLICENSD_IMAGE_TAG=X.Y
 make stack-up
 ```
 
-Open http://localhost:8080 and sign in with `admin@example.com` / `admin`.
+Open http://localhost:8080 and sign in with `admin@example.com` / `admin`. For SSO-only bootstrap and offline administrator recovery, see [OIDC administrator recovery](docs/oidc-sso.md#administrator-bootstrap-and-recovery).
+
+For Compose OIDC configuration and environment file precedence, see [deployment](docs/deployment.md#docker-compose-evaluation); historical OIDC upgrades require the [controlled-stop procedure](docs/upgrade.md#historical-oidc-identity-upgrade-migration-016).
 
 For local development:
 
@@ -205,7 +209,8 @@ result, _ := client.Validate(ctx, licenseKey)
 | `OPENLICENSD_DATABASE_STATEMENT_TIMEOUT_SECONDS` | `0` | PostgreSQL statement timeout in seconds (`0` = server default) |
 | `OPENLICENSD_BOOTSTRAP_ADMIN_EMAIL` | — | Email for first admin (required on empty database) |
 | `OPENLICENSD_BOOTSTRAP_ADMIN_PASSWORD_HASH` | — | Bcrypt hash for bootstrap admin password |
-| `OPENLICENSD_SESSION_TTL_HOURS` | `24` | Session lifetime in hours |
+| `OPENLICENSD_SESSION_TTL_HOURS` | `24` | Session inactivity lifetime in hours |
+| `OPENLICENSD_SESSION_MAX_LIFETIME_HOURS` | `168` | Absolute session lifetime in hours |
 | `OPENLICENSD_REQUEST_TIMEOUT_SECONDS` | `30` | Per-request context deadline in seconds (`0` disables) |
 | `OPENLICENSD_REQUEST_BODY_MAX_BYTES` | `1048576` | Maximum HTTP request body size in bytes |
 | `OPENLICENSD_SESSION_CLEANUP_INTERVAL_MINUTES` | `60` | Interval for deleting expired/revoked sessions (`0` disables) |
@@ -270,7 +275,17 @@ See [docs/harbor-registry-credentials.md](docs/harbor-registry-credentials.md) f
 
 ## 🔐 OIDC SSO
 
-When `OPENLICENSD_OIDC_ENABLED=true`, admins can sign in through any standards-compliant OIDC identity provider (Google, Entra ID, Keycloak, Okta, GitLab, and others). Users are provisioned on first login when the IdP issues `email_verified: true`; roles are managed locally in the admin UI.
+Configure multiple simultaneous OIDC providers using `OPENLICENSD_OIDC_PROVIDERS`; see the [OIDC SSO guide](docs/oidc-sso.md#multiple-providers) for provider-specific settings and Helm examples.
+
+Start with [authentication setup](docs/oidc/getting-started.md), then choose the [Google](docs/oidc/google.md), [Microsoft Entra](docs/oidc/microsoft-entra-id.md), or [generic OIDC](docs/oidc/generic.md) guide. See [configuration](docs/oidc/configuration.md), [migration](docs/oidc/migration.md), and [troubleshooting](docs/oidc/troubleshooting.md) for operations. Hosted-provider validation status is recorded in the [compatibility matrix](docs/oidc/compatibility.md).
+
+Administrators can inspect provider metadata and informational related-account matches; matching email alone does not establish common ownership. Account security operations require fresh authentication. Unlinked identities remain reserved, and administrators can revoke, restore, or explicitly release them. Existing unattributed OIDC sessions are revoked on upgrade; see the [upgrade guide](docs/upgrade.md#identity-lifecycle-and-session-security) before deploying.
+
+Optional provider-scoped role mappings assign a role from trusted `roles` or `groups` ID-token claims when an account is created. An optional claim allowlist can restrict each subsequent sign-in. See [role mapping and access policy](docs/oidc-sso.md#role-mapping-and-access-policy).
+
+Users can link and remove sign-in methods from **Account security** after signing in again. Administrators can inspect linked identities and manage them through the API. See [identity management](docs/oidc-sso.md#managing-linked-identities) for recovery and rollout considerations.
+
+When `OPENLICENSD_OIDC_ENABLED=true`, admins can sign in through configured Google, Microsoft Entra, or generic OIDC providers that meet the documented claim requirements. By default, users are provisioned on first login when the IdP issues `email_verified: true`; Microsoft Entra ID can use the explicit tenant-specific trusted-issuer policy described in the OIDC guide. Roles are managed locally in the admin UI.
 
 Register this redirect URI with your IdP:
 
@@ -356,3 +371,5 @@ Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 ---
 
 <sub>Made with ❤️ using Go, Vue, and PostgreSQL</sub>
+
+Existing OIDC deployments must confirm their historical issuer before upgrading to issuer-scoped identities; see the [OIDC migration guide](docs/oidc-sso.md#upgrading-existing-oidc-identities).

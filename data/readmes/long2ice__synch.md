@@ -2,7 +2,7 @@
 
 ![pypi](https://img.shields.io/pypi/v/synch.svg?style=flat)
 ![docker](https://img.shields.io/docker/cloud/build/long2ice/synch)
-![license](https://img.shields.io/github/license/long2ice/synch)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/long2ice/synch/blob/dev/LICENSE)
 ![workflows](https://github.com/long2ice/synch/workflows/pypi/badge.svg)
 ![workflows](https://github.com/long2ice/synch/workflows/ci/badge.svg)
 
@@ -257,4 +257,4 @@ from [Jetbrains](https://www.jetbrains.com/?from=synch).
 
 ## License
 
-This project is licensed under the [Apache-2.0](https://github.com/long2ice/synch/blob/master/LICENSE) License.
+This project is licensed under the [MITNC-1.0](https://github.com/long2ice/synch/blob/dev/LICENSE) License.

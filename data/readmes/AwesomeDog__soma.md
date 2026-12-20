@@ -18,6 +18,10 @@
   <a href="https://github.com/AwesomeDog/soma/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/AwesomeDog/soma?style=social"></a>
 </p>
 
+<p align="center">
+  If Soma is useful to you, please <a href="https://github.com/AwesomeDog/soma">star it on GitHub</a> — it helps others discover the project.
+</p>
+
 ---
 
 **Soma is a local knowledge-base search engine that actually understands your material.**
@@ -87,7 +91,7 @@ else's server.
 | **Exact lexical search** | Prefix match, `"quoted phrases"`, `-exclusions`, per-project scoping |
 | **Multilingual + CJK** | Unicode NFKC normalization, camelCase/snake_case/path tokenization, CJK unigram, bigram and trigram indexing so 1–2 character queries still work |
 | **Rich file extraction** | PDF text extraction, Office/EPUB → Markdown, OCR, vision-LLM image understanding, audio/video transcription |
-| **Local models only** | EmbeddingGemma, Qwen3 reranker, Qwen3-VL, Whisper — all run locally through `llama.cpp` / `whisperfile` |
+| **Local models only** | EmbeddingGemma, Qwen3 reranker, Qwen3-VL, Qwen3-ASR — all run locally through `llama.cpp` |
 | **Built-in web UI** | `soma server` gives you a searchable browser interface on `http://localhost:8181` |
 | **HTTP API** | `POST /api/run` mirrors a strict subset of the CLI, so agents and scripts get the same contract |
 | **Workspaces** | Isolate environments; `soma init` keeps config + index inside `.soma/` so the index travels with the folder |
@@ -143,7 +147,7 @@ Every stage — expansion, embedding, retrieval and reranking — runs locally.
 | **PDF** | `.pdf` | Text-layer extraction |
 | **Office & ebooks** | `.docx`, `.xlsx`, `.pptx`, `.epub`, … | Converted to Markdown via Pandoc |
 | **Images & screenshots** | `.png`, `.jpg`, `.webp`, … | OCR text + vision-LLM description |
-| **Audio & video** | `.mp3`, `.wav`, `.m4a`, `.mp4`, `.mkv`, … | FFmpeg + Whisper transcription |
+| **Audio & video** | `.mp3`, `.wav`, `.m4a`, `.mp4`, `.mkv`, … | FFmpeg + Qwen3-ASR transcription |
 
 Multimedia extraction is optional — text-only indexing works on a modest machine.
 
@@ -166,9 +170,6 @@ npm install -g @awesomedog/soma
 
 Grab the single-file executable for your platform from
 [**Releases**](https://github.com/AwesomeDog/soma/releases) — Windows x64, macOS ARM64, Linux x64.
-
-> On Linux, prefer the npm install above: the standalone binary needs the system `libm` preloaded,
-> which the npm launcher does for you. See the FAQ if you need the raw binary.
 
 ```shell
 soma --version
@@ -413,10 +414,20 @@ No. Indexing and searching are 100% local. The only network access is downloadin
 (`soma sync` / `soma system pull`), which you can also do offline via `--export` / `--import`.
 
 **Do I need an OpenAI / Anthropic API key?**
-No. Soma bundles a local inference stack (`llama.cpp`, `whisperfile`) and downloads open-weight models.
+No. Soma bundles a local inference stack (`llama.cpp`) and downloads open-weight models.
 
 **Do I need a GPU?**
 No. Everything runs on CPU. A GPU mainly accelerates embedding and vision extraction.
+
+**Image extraction fails on Windows with an AMD integrated GPU. What do I do?**
+Some AMD drivers reset the GPU during vision extraction, leaving failed image documents and a
+`vk::Queue::submit: ErrorDeviceLost` message in the log. Force the local model server onto CPU
+for that session, then rerun the failed documents:
+
+```powershell
+$env:LLAMA_ARG_DEVICE = 'none'
+soma sync --retry-failed
+```
 
 **Does it modify or move my files?**
 No. Soma reads your files and writes its index elsewhere. Your folders stay untouched.
@@ -437,26 +448,8 @@ to learn.
 By default under XDG state directories. Run `soma init` in a folder to keep config and index in `./.soma/`, so the
 searchable index travels with the directory.
 
-**On Linux, Soma fails with `undefined symbol: sqrtf`. What do I do?**
-The bundled `sqlite-vec` extension is built without a `libm` dependency, and Soma itself does not link `libm`, so the
-math symbols it needs are missing from the process. Preload the system `libm` as a workaround:
-
-> Installed via npm? The launcher preloads `libm` for you; the rest applies to the standalone binary.
-
-```shell
-# locate your libm
-ldconfig -p | grep libm.so.6
-
-# then, depending on your distro
-LD_PRELOAD=/usr/lib/libm.so.6 soma sync                     # Arch / Manjaro
-LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libm.so.6 soma sync    # Debian / Ubuntu
-LD_PRELOAD=/usr/lib64/libm.so.6 soma sync                   # RHEL / Fedora / Oracle Linux
-```
-
-`LD_PRELOAD` can also be exported once in your shell profile instead of typed per command.
-
 **Something looks stale or broken. What do I run?**
-`soma sync` for the normal cycle, `soma system scan` for a full re-read of every file, `soma status` for diagnostics.
+`soma sync` for the normal cycle, `soma sync --retry-failed` to retry failed extractions, `soma system scan` for a full re-read of every file, `soma status` for diagnostics.
 
 ## Development
 
@@ -493,23 +486,23 @@ Issues and pull requests are welcome — see [docs/specs/prd.md](docs/specs/prd.
 
 ## Credits
 
-Soma bundles [sqlite-vec](https://github.com/asg017/sqlite-vec), Copyright (c) 2024 Alex Garcia, under the
-[MIT License](https://github.com/asg017/sqlite-vec/blob/v0.1.9/LICENSE-MIT).
+Soma bundles the [photostructure/sqlite-vec](https://github.com/photostructure/sqlite-vec) build of sqlite-vec,
+Copyright (c) 2024 Alex Garcia, under the
+[MIT License](https://github.com/photostructure/sqlite-vec/blob/v2.1.1/LICENSE-MIT).
 
 Soma downloads and invokes several external command-line tools locally. Thanks to the maintainers of
 [pdfium-helper's `opencc-rs` CLI](https://github.com/laisuk/pdfium-helper),
 [FFmpeg](https://ffmpeg.org/) and [Jellyfin FFmpeg](https://github.com/jellyfin/jellyfin-ffmpeg),
-[Pandoc](https://pandoc.org/), [llamafile's `whisperfile`](https://github.com/mozilla-ai/llamafile),
+[Pandoc](https://pandoc.org/),
 [RapidOCR-CLI](https://github.com/AwesomeDog/RapidOCR-CLI), and
 [llama.cpp](https://github.com/ggml-org/llama.cpp) for powering PDF extraction, Office/EPUB conversion, media
 processing, transcription, OCR, and local model inference.
 
 The local search pipeline relies on model releases and quantizations from
-[whisper.cpp](https://huggingface.co/ggerganov/whisper.cpp),
+[Qwen3-ASR](https://huggingface.co/ggml-org/Qwen3-ASR-1.7B-GGUF),
 [EmbeddingGemma](https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF),
 [QMD Query Expansion](https://huggingface.co/tobil/qmd-query-expansion-1.7B-gguf),
-[Qwen3 Reranker](https://huggingface.co/ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF),
-[Qwen3-4B-Instruct](https://huggingface.co/bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF), and
+[Qwen3 Reranker](https://huggingface.co/ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF), and
 [Qwen3-VL](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF). Thanks to their authors, maintainers and publishers
 for making private, local-first search possible.
 

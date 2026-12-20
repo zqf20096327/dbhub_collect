@@ -29,7 +29,7 @@
 - pnpm v12
 - PostgreSQL v18, running on this machine
 
-We recommend using [mise](https://mise.jdx.dev/) to manage your Node.js and pnpm versions. On macOS, install PostgreSQL with `brew install postgresql@18 && brew services start postgresql@18` and put `$(brew --prefix postgresql@18)/bin` on your `PATH`. On a Linux machine or a cloud agent, `bash scripts/cloud/setup.sh` installs all three ([cloud agents](./.agents/guides/cloud-agents.md)).
+pnpm downloads the Node.js the scripts run on, so any Node.js that runs pnpm 12 will do. We recommend [mise](https://mise.jdx.dev/) for both. On macOS, install PostgreSQL with `brew install postgresql@18 && brew services start postgresql@18` and put `$(brew --prefix postgresql@18)/bin` on your `PATH`. On a Linux machine or a cloud agent, `bash scripts/cloud/setup.sh` installs all three ([cloud agents](./.agents/guides/cloud-agents.md)).
 
 ### Installation
 
@@ -46,9 +46,9 @@ No environment variable is required: the apps use local defaults, sign-in codes 
 - `pnpm dev:prune` to let Portless remove orphaned servers left by crashed sessions. A stack's services stop by themselves within seconds of its `pnpm dev` or `pnpm start` ending, even when that process is force-killed
 - `pnpm build` to create a production build
 - `pnpm start` to build every app and serve the production builds at the same Portless URLs as `pnpm dev`, with local sign-in and the mailbox working the same way. Stop the checkout's `pnpm dev` first (`pnpm dev:stop`), since both use the same routes
-- `pnpm lint` to run linting
-- `pnpm typecheck` to run TypeScript type checking
-- `pnpm knip --production` to check for unused code
+- `pnpm lint` to run linting and type checking in one pass
+- `pnpm typecheck` to run only the type check, package by package, with Next.js's generated route types
+- `pnpm knip` to check for unused files, exports, package subpaths and dependencies
 - `pnpm test` to run tests with Vitest
 - `pnpm e2e` to run end-to-end tests with Playwright, or `pnpm e2e:main` and `pnpm e2e:api` for one app (they pass further arguments, such as a test file, to Playwright)
 - `pnpm i18n:lint` to run i18n linting
@@ -64,7 +64,7 @@ See [worktree database setup](./packages/db/local-databases.md#worktree-database
 
 ## Contributing
 
-We're not accepting pull requests from external contributors right now. See [contributing](./CONTRIBUTING.md) for how to report bugs and share ideas instead.
+Pull requests that fix an open issue with the Todo status, fix a bug or make Zoonk faster are welcome. For a big feature, start a discussion first. See [contributing](./CONTRIBUTING.md).
 
 ## Reporting bugs
 

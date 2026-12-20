@@ -140,12 +140,13 @@ One engine, built from parts you can swap:
 
 - **One file says what runs.** `engine.config.ts` names the plugins and their settings; a field left out keeps its
   default, and no file at all runs the defaults.
-- **Plugins are plain functions.** `documents()`, `text()`, `mcp()`: each a function that `definePlugin` makes. Six
-  kinds: file readers (`documents`, `text`), sources (`folder`, `records`, `http`), retrievers (`vector`,
-  `keyword`, `figures`), a reranker (`sidecar` on your machine, or `cohere`), an answerer (`agent`, `scripted`) and
-  surfaces (`mcp`, `app`).
+- **Plugins are plain functions.** `documents()`, `text()`, `mcp()`: each a function that `definePlugin` makes. Seven
+  kinds: file readers (`documents`, `text`), sources (`folder`, `records`, `http`), steps every item's words go
+  through before they are kept (`redact`), retrievers (`vector`, `keyword`, `figures`), a reranker (`sidecar` on your
+  machine, or `cohere`), an answerer (`agent`, `scripted`) and surfaces (`mcp`, `app`).
 - **Profiles.** A configuration of its own, with its own corpus and index: `default` is what `./engine up` starts,
-  and `erb` is the configuration Louvain ran EnterpriseRAG-Bench with. `./engine profile set <name>` switches.
+  and `erb` records the configuration Louvain's own build was scored with on EnterpriseRAG-Bench, and runs it from
+  this repository ([Benchmark method](docs/benchmark-method.md) lists what differs). `./engine profile set <name>` switches.
 - **Three ways in.** MCP tools for your agent at `/mcp`, an HTTP door for ingest (off unless configured), and
   Search and Ask in a browser at `/app/`.
 - **A new plugin in one command.** `./engine plugin new <kind> <name>` writes a reader, source or reranker package
@@ -210,7 +211,7 @@ configuration ships as one ([Profiles](docs/configuration.md#profiles)).
 | `packages/engine-core` | The contracts every plugin is written against, and the pure code: no I/O |
 | `packages/engine` | Ingest, the fenced reads, search and the tool server |
 | `packages/cli` | `./engine`'s commands: loads `engine.config.ts` and starts the engine |
-| `packages/plugins` | `reader-documents` (PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, RTF, HTML, CSV, mail), `reader-text` (text, Markdown), `reranker-sidecar` (`BAAI/bge-reranker-v2-m3` on your machine, a 2.3 GB download, best with a GPU), `reranker-cohere` (Cohere's Rerank API), `source-http` (an ingest door, off unless configured) |
+| `packages/plugins` | `reader-documents` (PDF, Word, Excel, PowerPoint, OpenDocument, EPUB, RTF, HTML, CSV, mail), `reader-text` (text, Markdown), `reranker-sidecar` (`BAAI/bge-reranker-v2-m3` on your machine, a 2.3 GB download, best with a GPU), `reranker-cohere` (Cohere's Rerank API), `source-http` (an ingest door, off unless configured), `step-redact` (email, phone and card numbers, and patterns you name, redacted before an item is kept) |
 | `apps/app` | Search and Ask in a browser, at `/app/` |
 | `services` | The embedding sidecar (`Xenova/bge-base-en-v1.5`) and the BM25 keyword sidecar |
 | `examples/` | `sample-corpus` (four invented documents), `agent` (an agent's side of the tools), `an-ingest-source` |
@@ -225,8 +226,9 @@ The engine starts with the two readers, the `folder` and `records` sources, the 
 
 ## What it promises
 
-- **The fence comes first in every read.** Each read resolves the reader's readable collections once and applies them
-  inside every statement it sends, so no row outside them is ranked, counted or returned. A retriever gets a reading
+- **The fence comes first in every read.** Each request resolves the reader's readable collections once and joins them
+  inside every statement it sends, as a SQL relation the host names, so no row outside them is ranked, counted or
+  returned. A retriever gets a reading
   already narrowed to that set, and every row it returns is checked against the set again. The engine's own token
   reads everything loaded; every other reader, made with `./engine reader add`, reads the collections
   `engine.config.ts` grants it and nothing else ([Permissions](docs/permissions.md)).
@@ -272,6 +274,18 @@ The engine starts with the two readers, the `folder` and `records` sources, the 
 | [At scale](docs/scale.md) | Load speed, search latency, disk and memory at 10,000 and 100,000 passages, measured |
 | [The app](docs/app.md) | Search and Ask in a browser: turning it on, the model key, what each page does |
 | [Benchmark method](docs/benchmark-method.md) | Louvain's EnterpriseRAG-Bench run, part by part |
+
+## Releases
+
+Every release is on npm: `@louvain/engine-core`, `@louvain/doctext`, `@louvain/embeddings`, `@louvain/netguard`,
+`@louvain/engine`, `@louvain/engine-pg-rebac`, `@louvain/step-redact` and the two file readers, `@louvain/reader-text`
+and `@louvain/reader-documents`, one version for all, and the `louvain-engine` launcher. The keyword index is on
+ghcr.io as `ghcr.io/louvain-ai/bm25`, at the same version, for amd64 and arm64, signed with cosign. release-please
+keeps a release pull request from `main`'s conventional commits; merging it tags the release and runs `publish.yml`,
+which builds the tag, packs each package with pnpm and publishes it in dependency order, skipping any version already
+published, and builds the keyword index image on each platform's own runner. npm's trusted publishing authenticates
+it, with no token: each package names this repository, `publish.yml` and the `npm` environment as its trusted
+publisher, and npm adds a provenance statement to every version.
 
 ## Contributing, security, licence and trademarks
 

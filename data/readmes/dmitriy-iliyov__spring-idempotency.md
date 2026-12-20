@@ -91,7 +91,7 @@ own APIs, and the one this service uses on its booking endpoint.
 
 | Service | Listens to | Does | Built on |
 |---------|------------|------|----------|
-| `ride-service` | HTTP `POST /api/v1/rides` | Books a ride, charges it through Stripe, stages the receipt job | idempify (`@Idempotent`, PostgreSQL store, Redis cache, metrics), oncebox outbox |
+| `ride-service` | HTTP `POST /api/v1/rides` and `POST /api/v1/rides/{id}/cancel` | Books a ride, charges it through Stripe, stages the receipt job and handles cancellations | idempify (`@Idempotent`, PostgreSQL store, Redis cache, metrics), oncebox outbox |
 | `receipt-service` | Kafka `ride-receipts` | Keeps and sends the receipt of a charged ride, once per ride | oncebox inbox |
 | `ride-simulator` | - | Books rides the way a mobile client on a bad network does | - |
 
@@ -122,6 +122,30 @@ repeat takes the key over and runs the booking again, and every step is safe to 
 its key, Stripe answers the same key with the same charge, and a charge already recorded is not recorded twice.
 A completed answer stays replayable for 24 hours.
 
+### Cancelling a ride - `ride-service`
+
+Send `POST /api/v1/rides/{id}/cancel` with the rider's `Authorization` header, a new UUID in `Idempotency-Key`
+and a JSON body such as `{"reason": "Change of plans"}`. Keep that key for retries of the same cancellation.
+
+idempify's `TRANSACTIONAL_BLOCKING` processor commits the key claim, cancellation, audit record and response
+in a single transaction. If a duplicate arrives under the same key before that transaction commits, it waits
+and receives the same `200` response, including the original `cancelledAt` timestamp.
+
+### idempify settings in `ride-service`
+
+These paths are relative to `idempify` in [application.yml](ride-service/src/main/resources/application.yml).
+See the [idempify 0.1.0 configuration reference](https://github.com/dmitriy-iliyov/idempify/tree/v0.1.0#configuration) for the other options.
+
+| Property | Value | Why |
+| --- | --- | --- |
+| `schema.mode` | `FLYWAY` | Flyway migrates the idempotency table alongside the application's schema. |
+| `cache.enabled` | `true` | Replays check the cache first and read the operation row on a miss. |
+| `cache.type` | `DISTRIBUTED` | Service instances share recorded responses through Redis. |
+| `cache.name` | `ride-service` | The cache name keeps this service's keys separate in Redis. |
+| `metrics.enabled` | `true` | Register the idempotency meters used by the dashboard. |
+| `response.excluded-headers` | `X-Correlation-Id` | A retry gets the correlation ID in its own logs. |
+| `fingerprint.canonicalizer.excluded-fields` | `client.appVersion` | An app update between a lost response and its retry leaves the ride fingerprint unchanged. |
+
 ## 🛡️ Guarantees
 
 | Hop | Guarantee | How |
@@ -149,6 +173,13 @@ Receipts carry no ordering guarantee across rides; each ride has exactly one.
 | Stripe unreachable, rate limited or still busy with the key | `503` `payment-provider-unavailable` | A new attempt, charged under the same Stripe key |
 | A ride left uncharged for more than 23 hours | `409` `booking-expired` | The same; book again under a new key |
 
+Cancellation has two additional refusals.
+
+| What happened | Answer |
+|---------------|--------|
+| The ride does not exist or belongs to another rider | `404` `ride-not-found` |
+| The ride was already cancelled under a different key | `409` `ride-already-cancelled` |
+
 On the receipt side a job that fails is retried three times, a second apart, and then moved to the
 `ride-receipts-dlt` topic with nothing kept, so it can be inspected and replayed. On the ride side a job Kafka
 does not take is retried by oncebox with backoff and, when its retries run out, moved to the outbox dead letter
@@ -158,13 +189,25 @@ table.
 
 | Table | Service | Kept for | Cleaned by |
 |-------|---------|----------|------------|
-| `idempotent_operations` | `ride-service` | 24 h after the operation completed | The reaper, every 5 minutes, 1000 rows a batch |
+| `idempotent_operations` | `ride-service` | 24 h after the operation completed | The reaper, configurable schedule and batch size (defaults: every 5 minutes, 1000 rows a batch) |
 | `outbox_events` | `ride-service` | 24 h after the job was sent | oncebox |
 | `inbox_events` | `receipt-service` | 24 h after the job was consumed | oncebox |
 
-A record still in process has no expiry and is never deleted by the reaper. The rides themselves keep their key
-for good, which is what lets a repeat that arrives after its record expired find its ride instead of booking a
-new one.
+The reaper's schedule and batch size can be configured using the following properties:
+
+```yaml
+rides:
+  reaper:
+    initial-delay: 1m
+    fixed-delay: 5m
+    batch-size: 1000
+```
+A record still in process has no expiry. The reaper deletes one only once it was created more than 60 minutes ago
+and its lease has run out: the claim of a booking whose process died before it completed and whose key was never
+retried. A booking is bounded by the 2-minute lease of its charge, so a record still being
+worked on is never touched, and a retry after its record is gone is a first attempt that finds its ride by the key,
+while Stripe answers the same key with the same charge. The rides themselves keep their key for good, which is what
+lets a repeat that arrives after its record expired find its ride instead of booking a new one.
 
 ## 🚀 Quick start
 
@@ -181,6 +224,8 @@ docker compose --profile apps up -d --build --wait
 | `ride-service` | http://localhost:8080 |
 | `receipt-service` | http://localhost:8081 |
 | Health | http://localhost:8080/actuator/health |
+| Swagger UI | http://localhost:8080/swagger-ui/index.html |
+| OpenAPI document | http://localhost:8080/v3/api-docs |
 
 The `docker` profile seeds three riders: `local.user@example.com`, `second.user@example.com` and
 `third.user@example.com`.
@@ -241,9 +286,10 @@ The simulator books rides the way a phone on a bad network does: every booking g
 third one sends its request and hangs up before the answer, and the client retries it under the same key, backing
 off, until the answer is definitive.
 
+Pass `--simulator.failure-rate=0.5` to lose the first answer of half the bookings.
 ```bash
 ./mvnw -pl ride-simulator -am package -DskipTests
-java -jar ride-simulator/target/ride-simulator-0.1.0.jar
+java -jar ride-simulator/target/ride-simulator-0.2.0.jar
 # Booking 7d2c... for second.user@example.com attempt 1 got no answer, retrying under the same key
 # Booking 7d2c... for second.user@example.com answered 201 after 2 attempt(s): {"id":12,...}
 ```
@@ -283,8 +329,23 @@ executable jar - and drive them over HTTP.
 - ✅ A booked ride end to end - its receipt in the receipt service's database
 - ✅ The reaper - expired records deleted, live and in-process ones kept
 
-`./mvnw -pl :load-tests gatling:test` runs the Gatling simulation against a running stack: ten bookings a second
-for a minute, a fifth of them repeated under the same key and checked against their first answer.
+`./mvnw -pl :load-tests gatling:test` runs the Gatling simulation against a running stack using the default constant-load profile: ten bookings a second for a minute, a fifth of them repeated under the same key and checked against their first answer.
+
+For a step-load test, use `-Dprofile=step` to increase the booking rate level by level:
+```bash
+./mvnw -pl :load-tests gatling:test \
+  -Dprofile=step \
+  -DstepUsersPerSecond=5 \
+  -Dsteps=5 \
+  -DstepSeconds=30
+```
+The step-load profile accepts:
+- `profile`: `constant` (default) or `step`
+- `stepUsersPerSecond`: users-per-second increment and starting rate (default `5`)
+- `steps`: number of load levels (default `5`)
+- `stepSeconds`: duration of each level in seconds (default `30`)
+
+The existing constant-load profile remains unchanged.
 
 ## 📦 Modules
 

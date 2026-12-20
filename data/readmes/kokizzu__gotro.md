@@ -53,6 +53,12 @@ For newer framework `W2` can achieve `20K` rps on Ryzen3 3100 without session lo
 
 `go get -u -v github.com/kokizzu/gotro` or for Go 1.16+: `go mod download github.com/kokizzu/gotro` or just import one of the sub-library and run `go mod tidy` 
 
+## Goose port
+
+The Go packages remain intact. Goose implementations and package tests are
+co-located with their matching Go packages; the coverage, differences, and
+commands are documented in [`GOOSE.md`](GOOSE.md).
+
 ## Contributors
 
 - [Ahmad Akbar Fauzi](//github.com/akbarfa49)

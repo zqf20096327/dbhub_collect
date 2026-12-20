@@ -2,7 +2,7 @@
 
 The open source CMS for [Astro](https://astro.build): a visual editor at `/admin`, pages built from sections, a form builder, a built-in CRM, and an MCP server your AI agent edits through, beside you. One package, a small SQLite database you own, and your own components still draw every page. A change is on the site about a second after it is published, with no rebuild.
 
-**[Try the demo](https://realestate.deployvelocity.com/demo/)** · **[Docs](https://docs.deployvelocity.com/cms/)** · **[deployvelocity.com/cms](https://deployvelocity.com/cms)** · MIT · open beta
+**[Try a demo](https://deployvelocity.com/cms/demo/)** · **[Docs](https://docs.deployvelocity.com/cms/)** · **[deployvelocity.com/cms](https://deployvelocity.com/cms)** · MIT · open beta
 
 <img src="docs/screenshots/demo.gif" width="100%" alt="The visual editor on a live page: an AI agent connected over MCP rewrites the page's opening, the editor says Claude is working on this, the change appears on the page as it is saved, and a person publishes it">
 
@@ -15,12 +15,12 @@ Run it in an Astro site with a server adapter. It installs the CMS, makes you th
 - **Edit on the page.** Pages are sections from your template. Type on the page, drag sections by name, swap pictures and links, and try the theme's colors and fonts before publishing.
 - **Forms and a CRM, built in.** Build a form in the editor and place it on a page. Everyone who writes in becomes a contact, on a pipeline board with deals and a forecast.
 - **Made for agents.** Paste the site's MCP address into Claude or ChatGPT, sign in and press Allow (OAuth). The agent builds pages from the template's own sections, and you see its changes arrive in your open editor as it saves.
-- **Host-neutral.** Node on a server, Vercel, or Cloudflare Workers (experimental), on SQLite, libSQL or D1. Nothing is tied to one cloud.
+- **Host-neutral.** Node on a server, Vercel, or Cloudflare Workers (experimental, one command: `npx velocity-cms deploy cloudflare`), on SQLite, libSQL or D1. Nothing is tied to one cloud.
 - **Yours.** MIT licensed, self-hosted, and the content is in a database you own.
 
 > **Open beta.** Versions are `0.x`: the plugin API and the template API may still change between releases, each change with a note on how to move. The packages are on npm as `@velocity-astro/cms-*`, with the `velocity-cms` command.
 
-The demo is a real estate site on the CMS, with one click into its editor. Everyone shares it and it starts over every night, so change whatever you like.
+There is a demo for each [Velocity Premium](https://deployvelocity.com/premium) template on the CMS (real estate, restaurant, law firm and eight more), listed at [deployvelocity.com/cms/demo](https://deployvelocity.com/cms/demo/), each with one click into its editor. Everyone shares them and they are reset to their starting content, so change whatever you like. A public demo can show a strip across the top of its editor with links of its own (`velocityCms({ demoBar })`), seen only by the demo's shared visitor.
 
 ## What it does
 
@@ -38,7 +38,7 @@ The demo is a real estate site on the CMS, with one click into its editor. Every
 | **Editor** | A home that says what is waiting, one bar at the top of every screen, search with Ctrl or Command and K, light and dark, and a layout that fits a phone. |
 | **AI agents** | Rules and skills for coding agents, installed into every site and kept to the CMS's version. A `check` command that names each rule a site breaks and how to fix it. An MCP server on every site that Claude and ChatGPT connect to by its address (OAuth), with tools that build pages from the template's own sections and skills that teach the job. Access tokens and content commands for scripts. |
 | **Site** | Live pages from a cache that a publish clears. Search and the sitemap follow. A fully static build is an option. |
-| **Hosting** | Node on a server and Vercel, with a SQLite file or a hosted libSQL database. Cloudflare Workers with D1 and R2 is experimental. |
+| **Hosting** | Astro 7, built and tested on 7.5. Node on a server and Vercel, with a SQLite file or a hosted libSQL database. Cloudflare Workers with D1 and R2 is experimental, set up and deployed with one command (`velocity-cms deploy cloudflare`). |
 
 ## A look around
 
@@ -74,15 +74,32 @@ A deployed site needs `VELOCITY_CMS_SECRET` and its address (`site` in the Astro
 
 With `@astrojs/cloudflare` as the adapter, the CMS runs as a Worker: the content in a D1 database, uploads in an R2 bucket, both by binding, with no address or keys.
 
+One command does the whole setup, and deploys again when run again:
+
+```sh
+npx velocity-cms deploy cloudflare you@example.com "Your Name"
+```
+
+It signs you in to Cloudflare through Wrangler if you are not yet, installs the adapter and Wrangler if the site lacks them, makes the D1 database and the R2 bucket, fills in `wrangler.jsonc` (bindings and `vars`), makes the site's secret and keeps it in `.env.cloudflare` (out of git), builds for Workers and deploys. The first time, it reads the Worker's `workers.dev` address from the deploy and builds once more with it. Then it puts the starting content in the empty database (a Premium template's `cms/seed.db`, with `velocity-cms load`; or the site's own `seed` script, as the starter has) and prints a link that signs you in at `/admin`. Options: `--name <worker>`, `--url https://your-domain` once a domain is on the Worker, `--content <file>`. `velocity-cms link you@example.com --cloudflare` prints a new link later.
+
+A site picks the Cloudflare adapter with `DEPLOY_TARGET=cloudflare`, which the command sets: Velocity and the starter do it in their Astro config, and Cloudflare's own builds (`WORKERS_CI`) choose it by themselves. A site whose config names only another adapter needs `npx astro add cloudflare` first.
+
+By hand, it comes to this:
+
 ```jsonc
-// wrangler.jsonc
+// wrangler.jsonc. No "main": `astro build` writes the Worker (dist/server/entry.mjs) and the config
+// Wrangler deploys from (dist/server/wrangler.json, found through .wrangler/deploy/config.json).
 {
+  "name": "my-site",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "d1_databases": [{ "binding": "DB", "database_name": "my-site", "database_id": "<from wrangler d1 create>" }],
-  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "my-site-media" }]
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "my-site-media" }],
+  "vars": { "VELOCITY_CMS_DATABASE_URL": "d1:DB", "VELOCITY_CMS_R2_BUCKET": "MEDIA", "VELOCITY_CMS_ORIGIN": "https://example.com" }
 }
 ```
+
+Build first, then deploy, from the site's own folder: `astro build`, then `npx wrangler deploy`. Set the secret with `npx wrangler secret put VELOCITY_CMS_SECRET`.
 
 ```sh
 # .env, which a Worker reads while you develop. `npx velocity-cms init` fills these in from the Wrangler config.
@@ -90,14 +107,14 @@ VELOCITY_CMS_DATABASE_URL=d1:DB
 VELOCITY_CMS_R2_BUCKET=MEDIA
 ```
 
-- **The commands work as elsewhere.** `owner`, `link`, `token` and a seed script reach the D1 database through Wrangler, which the site installs: the local one `astro dev` and `wrangler dev` use, or the real one where the Wrangler config marks the binding `"remote": true`.
+- **The commands work as elsewhere.** `owner`, `link`, `token` and a seed script reach the D1 database through Wrangler, which the site installs: the local one `astro dev` and `wrangler dev` use, or the real one where the Wrangler config marks the binding `"remote": true` (or `VELOCITY_CMS_WRANGLER_CONFIG` names a config that does, as `deploy cloudflare` writes in `.wrangler/`).
+- **A starting database is loaded, not copied.** D1 takes no file and no statement over 100 KB, so `velocity-cms load cms/seed.db` copies it row by row, with every value bound, into a database that must be empty.
 - **Pages are kept by Cloudflare's cache**, which every copy of the Worker shares and a publish clears: `cache: { provider: cacheCloudflare() }` from `@astrojs/cloudflare/cache`, in place of `memoryCache()`.
 - **Images are made lighter by Cloudflare's Images binding** (`IMAGES`, which the adapter adds), since the library used elsewhere does not run in a Worker.
-- **For the deployed Worker**, set the secret with `npx wrangler secret put VELOCITY_CMS_SECRET` and the other settings under `vars` in the Wrangler config.
 - **A page built ahead of time with a library a Worker cannot load** (`sharp`, for one) needs `cloudflare({ prerenderEnvironment: 'node' })`, so that it is built in Node.
 - **A save is kept whole or not at all.** D1 holds no transaction open, so each save is sent as one batch, and is refused as a conflict when what it was decided from changed meanwhile.
 
-[`examples/starter`](examples/starter) runs this way with `npm run check:workers`.
+[`examples/starter`](examples/starter) runs this way with `npm run check:workers`, and deploys with `npx velocity-cms deploy cloudflare` from its folder (after `pnpm install && pnpm build` at the repository's root).
 
 ## Working with an AI agent
 

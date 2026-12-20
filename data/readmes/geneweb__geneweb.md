@@ -55,17 +55,14 @@ What sets GeneWeb apart:
 <details>
 <summary><strong>Building from source</strong></summary>
 
-You need [OCaml](https://ocaml.org) 4.10+ and
+You need [OCaml](https://ocaml.org) 4.14.4+ and
 [opam](https://opam.ocaml.org).
 
 ```sh
-# Install dependencies, configure and build
+# Install dependencies and build
 opam install . --deps-only
-ocaml ./configure.ml
 make distrib
 ```
-
-See `ocaml ./configure.ml --help` for configuration options.
 
 </details>
 
@@ -115,6 +112,17 @@ sudo setcap 'cap_net_bind_service=+ep' gwd
 </details>
 
 ---
+
+## Hosting GeneWeb on a server
+
+Run `gwd` behind an HTTPS reverse proxy, with the bases and any media in
+persistent storage. Keep the `gwsetup` administration interface accessible
+only to the operator. For a private tree, restrict who can reach `gwd` and
+check what visitors can see before sharing the address.
+
+For a hosted example, the [GeneWeb guide for Weeny Cloud](https://weeny.cloud/recipes/geneweb)
+shows how to deploy on an x86-64 Linux server, import a GEDCOM, invite readers
+to a private HTTPS address, and back up the bases.
 
 ## Documentation
 

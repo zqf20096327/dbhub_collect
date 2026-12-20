@@ -26,7 +26,7 @@ Roundcube is webmail bolted onto one mailbox. Thunderbird does not run in a
 browser. Commercial clients want to pull your mail onto their servers. nexmail
 is the third option — and if you can use Outlook, you should feel at home.
 
-> **Version 0.38.0.** It reads, writes, searches, sorts, labels, sends,
+> **Version 0.40.3.** It reads, writes, searches, sorts, labels, sends,
 > schedules, prints, answers for you while you are away, keeps a calendar and
 > your address books in sync with iCloud or Google, invites people to your own
 > appointments, rephrases a draft with an AI service of your choice, connects
@@ -80,6 +80,12 @@ long-press to select several and act on them from a bar within thumb reach.
 The calendar shows the month with a dot per calendar and the day's events
 below it, or the month as a running list.
 
+**As the computer's mail app.** Installed as a web app from Chrome or Edge,
+nexmail can be picked as the default mail program in Windows (*Settings → Apps
+→ Default apps → MAILTO*) or on Linux (KDE: *System Settings → Default
+Applications → Email client*). A `mailto:` link anywhere on the computer then
+opens a new message in nexmail, sent from your first mailbox.
+
 **The iPhone and iPad app.** nexmail has a native app that pairs with your
 server by QR code and talks to it under `/api/app/1`, a surface of its own that
 does not break when the server is updated. Besides reading, writing and sorting
@@ -98,6 +104,13 @@ original, and they become attachments like files from your device. The picture
 button in the toolbar puts them into the text instead. Every picture in the text
 can be sized by its corners, and the recipient sees it at that size. Immich is
 off until the operator switches it on (*Server › Connections › Immich*).
+
+**Folders and subfolders.** Folders with subfolders start folded; the arrow in
+front opens them, Alt-click opens every level below, and a folded folder counts
+the unread mail beneath it. A folder's menu folds or unfolds a whole mailbox at
+once. What is open and which mailboxes are folded is saved with your account, so
+it stays after signing out and in every browser. Prefer everything open? Switch
+off *Collapse subfolders* under *My account › Appearance*.
 
 **Conversations.** Related messages fold into one row — matched by the reply
 chain first, subject only as a fallback and only when sender, subject and a
@@ -510,8 +523,8 @@ under *Settings › Server › Sign-in*, in three cards:
 Each provider has two more switches: **New people get an account** (off by
 default: only invited people and linked accounts come in) and **The provider
 checks the second factor itself** (on by default; switched off, an account with
-its own second factor is asked for the code after the provider, as after the
-password).
+its own second factor is asked for its code or passkey after the provider, as
+after the password).
 
 **Microsoft Entra ID** works with a single tenant
 (`https://login.microsoftonline.com/<tenant ID>/v2.0`) as well as with `common`
@@ -823,8 +836,12 @@ internet it is not, and nexmail says so where you make the choice. The operator
 can require a second factor of everybody under *Settings › Server › Sign-in*;
 whoever has none sets it up at the next sign-in. Passkeys (over https) sign in
 without password or code and count as a second factor; the operator can switch
-them off. A lost phone is handled by the operator, who resets that account's
-second factor under *Accounts*.
+them off. An account that signs in only through a provider and has no password
+uses a passkey as its second factor and adds it right on the sign-in page,
+unless every provider it is linked to checks the second factor itself. Every
+second factor, a passkey alone too, comes with recovery codes. A lost phone is
+handled by the operator, who resets that account's second factor under
+*Accounts*.
 
 **Sessions live on the server, not in a token.** That costs one query per
 request and buys *sign out everywhere* with immediate effect. Devices are listed

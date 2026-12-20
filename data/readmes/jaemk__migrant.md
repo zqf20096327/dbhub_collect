@@ -10,8 +10,10 @@
 | Feature            |    Backend                                          |
 |--------------------|------------------------------------------------------|
 | `postgres`         | Enable postgres connectivity                        |
+| `postgres-rustls`  | Enable `postgres` with TLS through rustls           |
 | `sqlite`           | Enable sqlite connectivity                          |
 | `mysql`            | Enable mysql connectivity                           |
+| `mysql-rustls`     | `mysql` with TLS through rustls, instead of `mysql` |
 | `update`           | Enable `self-update` functionality                  |
 | `vendored-openssl` | Statically vendor OpenSSL (for static/musl builds)  |
 
@@ -30,7 +32,7 @@ If a `.env` file exists, it will be "sourced" automatically before your `Migrant
 by default, so do not wrap your SQL in your own `begin`/`commit`. For DDL a backend cannot run in a
 transaction (e.g. postgres `create index concurrently` or `alter type ... add value`), opt a direction out
 with a `-- migrant:no-transaction` comment line in that migration file. See the
-[docs](https://jaemk.github.io/migrant/).
+[docs](https://jaemk.github.io/migrant/guide/).
 
 
 ### Installation
@@ -44,54 +46,55 @@ Note: `migrant self update` only works when the binary was built with the `updat
 
 By default `migrant` builds without any database features, so at least one of `postgres` / `sqlite` / `mysql`
 is required for a useful binary.
-Some drivers require their dev libraries (`postgresql`: `libpq-dev`); the `sqlite` feature bundles sqlite.
+On Linux, `postgres` and `mysql` need the OpenSSL headers (`libssl-dev`), unless `vendored-openssl` is enabled too.
+The `sqlite` feature bundles sqlite.
 [Self update](https://github.com/jaemk/self_update) functionality (updating to the latest GitHub release) is available behind the `update` feature.
 The binary releases are built with all features.
 
 **Building from source (`crates.io`):**
 
+Without a `--version` this installs 0.x until 1.0 is released.
+
 ```shell
 # install with `postgres`
-cargo install migrant --features postgres
+cargo install migrant --version 1.0.0-rc.8 --features postgres
 
 # install with bundled sqlite
-cargo install migrant --features sqlite
+cargo install migrant --version 1.0.0-rc.8 --features sqlite
 
 # all
-cargo install migrant --features 'postgres sqlite mysql update'
+cargo install migrant --version 1.0.0-rc.8 --features 'postgres sqlite mysql update'
 ```
 
 ### Simple Usage
 
-`migrant init [--type <database-type>, --location <project-dir>, --default-from-env, --no-confirm]` - Initialize project by creating a `Migrant.toml` file with db info/credentials.
-When run interactively (without `--no-confirm`), `setup` will be run automatically.
-`--default-from-env` seeds all settings values as `env:VAR` references instead of literal values.
+```shell
+migrant init --url sqlite:app.db   # write a Migrant.toml and create the migrations table
+migrant new create-users --edit    # create migrations/<timestamp>_create-users/{up,down}.sql
+migrant apply                      # apply every pending migration
+migrant status                     # show what is applied and pending
+migrant redo                       # revert the latest migration and apply it again
+migrant apply --down               # revert the latest migration
+```
 
-`migrant setup` - Verify database info/credentials and setup a `__migrant_migrations` table if missing.
+For postgres or mysql, `migrant init --type postgres --url env:DATABASE_URL` reads the connection from the
+environment or a `.env` file.
 
-`migrant new <tag> [--repeatable]` - Generate new up & down files with the given `<tag>` under the specified `migration_location`. `--repeatable` generates only an `up.sql`, carrying the `-- migrant:repeatable` directive, for a migration that re-runs whenever its SQL changes.
+| Command | |
+|---------|---|
+| `init`, `setup` | Create a `Migrant.toml`, and the migrations table |
+| `new`, `edit` | Create and edit migrations |
+| `apply`, `redo` | Apply, revert, and re-apply migrations |
+| `list`, `status`, `tui` | Show the state of each migration |
+| `check` | Check the migration files without a database |
+| `repair` | Accept changed migrations and forget deleted ones |
+| `shell`, `connect-string`, `which-config` | Open a database repl, and show what is configured |
+| `self update`, `self completions` | Update the binary, and print shell completions |
 
-`migrant edit <tag> [--down]` - Edit the `up` [or `down`] migration file with the given `<tag>`.
-
-`migrant list` - Display all available .sql files and mark those applied.
-
-`migrant status [--format <text|json>]` - Report every managed migration's applied/pending state with summary counts, as pretty text (default) or JSON. Repeatable migrations are annotated, and marked stale when due to re-run.
-
-`migrant apply [--down, --step N, --force, --fake, --no-sync, --rerun-repeatable, --allow-unknown-tags, --allow-out-of-order, --allow-checksum-mismatch]` - Apply all pending migrations. `--down` reverses direction and applies a single step by default; `--step N` applies exactly N steps in either direction. `--rerun-repeatable` re-runs every repeatable migration even if its SQL is unchanged. The `--allow-*` flags each bypass one otherwise-fatal consistency check.
-
-`migrant redo [--all, --force, --no-sync, --rerun-repeatable]` - Re-apply the latest migration (down then up). Repeatable migrations are forward-only, so `redo` does not revert them and says so.
-
-`migrant tui` - Open an interactive terminal UI for viewing and applying migrations.
-
-`migrant shell` - Open a repl
-
-`migrant which-config` - Display the full path of the `Migrant.toml` file being used
-
-`migrant connect-string` - Display either the connection-string generated from config-params or the database-path for sqlite
-
-`migrant self update` - Update to the latest version released on GitHub.
-
-`migrant self bash-completions install [--path <path>]` - Generate a bash completion script and save it to the default or specified path.
+See the [quickstart](https://jaemk.github.io/migrant/guide/quickstart.html), every
+[command and option](https://jaemk.github.io/migrant/guide/cli.html), and
+[recipes](https://jaemk.github.io/migrant/guide/recipes.html) for deploying, CI, existing databases, and moving
+from another tool.
 
 
 ### Usage as a library
@@ -106,10 +109,11 @@ can be embedded in your actual project.
 
 The library and the CLI are versioned and released separately, triggered by pushing a tag:
 
-- `lib-v<version>` publishes `migrant_lib` to crates.io. The tag must match the version in `migrant_lib/Cargo.toml`.
+- `lib-v<version>` publishes `migrant_macros` and `migrant_lib` to crates.io. The tag must match the version in
+  `migrant_lib/Cargo.toml` and `migrant_macros/Cargo.toml`, which move together.
 - `cli-v<version>` publishes `migrant` to crates.io and builds release binaries
-  (linux gnu/musl, macos x86_64/aarch64, windows) attached to a GitHub release.
-  The tag must match the version in `Cargo.toml`.
+  (linux gnu/musl x86_64/aarch64, macos x86_64/aarch64, windows) attached to a GitHub release
+  with their checksums. The tag must match the version in `Cargo.toml`.
 
 When both change, tag `lib-v*` first so the published CLI can resolve its `migrant_lib` dependency.
 
@@ -121,4 +125,5 @@ See [CONTRIBUTING](https://github.com/jaemk/migrant/blob/main/CONTRIBUTING.md)
 
 ### Docker
 
-An image with the binary installed is available at `jaemk/migrant:latest`
+`docker run --rm -v "$PWD:/project" jaemk/migrant:1.0.0-rc.8 status` runs the CLI on the project in the current
+directory. See [Install](./docs/src/install.md#docker).

@@ -71,20 +71,29 @@ via `VITE_DEV_ORIGIN` in [package.json](package.json), or the port with `PORT=�
   whatever you set sticks to that song for you next time (the horn player reads in Eb), and each
   bandmate keeps their own
 - **Live preview** while writing — see the rendered sheet as you type
-- **Import** from ChordPro, OnSong, and pasted Ultimate Guitar / Chordify / CifraClub charts —
+- **Import** from ChordPro, OnSong, SongbookPro and pasted Ultimate Guitar / Chordify / CifraClub charts —
   drop in loose files or a whole `.zip` backup and Gigboy converts them to ChordPro
 - **Print / PDF export** — a setlist as a single large-type sheet, or the full charts one song per page
+- **Music by / Lyrics by** — separate composer and lyricist fields, written to ChordPro's
+  standard `{composer}` and `{lyricist}` directives
 - **Search & filter** by title, artist, tag, or language — across English, Norwegian, Spanish,
   Portuguese, French, Italian, German, and more
+- **In your language** — the app and its built-in user guide are in English, Norwegian, Danish,
+  Spanish, Italian and Brazilian Portuguese; each member picks their own
 
 ### Built for bands, not solo users bolted onto a band feature later
 - **Shared song libraries** — every song, songlist, and setlist belongs to the band, with
   per-member editor/viewer roles and invite links to bring people in
 - **Setlists & songlists** — ordered setlists for the actual gig, freeform songlists for
   everything else
-- **Gigs & tours** — keep every show in one place: date, get-in and sound-check times, venue, a
-  contact person, and the setlist, technical rider and press kit for that gig. See them as a
-  calendar, cards or a list, group them into tours, and let old gigs fall into an archive
+- **Setlist breaks** — split a setlist into sets with timed breaks; the printed sheet and Concert
+  Mode show each set and a break countdown
+- **Gigs, rehearsals & tours** — keep every show in one place: date, get-in and sound-check times,
+  venue, a contact person, and the setlist, songs, technical rider and press kit for that gig.
+  Rehearsals sit on the same calendar. See them as a calendar, cards or a list, group them into
+  tours, and let old gigs fall into an archive
+- **Who can make it** — every member answers Yes, Maybe or No for each gig and rehearsal, with
+  a count everyone can see
 - **Calendar subscription** — each member gets a private link that keeps Google, Apple or Outlook
   calendar up to date with the band's gigs, including the schedule and contact
 - **Now-playing sync** — one device leads Concert Mode and the whole band's screens follow
@@ -100,13 +109,16 @@ via `VITE_DEV_ORIGIN` in [package.json](package.json), or the port with `PORT=�
   gigs a press kit lists and they appear as dates on its shared page
 - **Concert Mode** — a stripped-down, phone-first performance view: one-line song header, text
   size controls, paged or continuous scrolling with hands-free autoscroll, a silent BPM pulse,
-  and a settings cog for the rest (all remembered per device)
+  page-turner pedal support, a tuner in the menu, and a settings cog for the rest (all remembered
+  per device). On a wide screen, pages flow into columns like a printed chord sheet, so most
+  songs fit on one page
 - **Band logo upload** — used across the press kit and public pages
 - **Attachments** — PDFs up to 20MB per song (scanned sheet music, lyric sheets, whatever the gig needs)
 
 ### Rehearsal tools that live where the songs do
 - **Browser-based audio recorder** — capture a take straight from the song page, no separate app;
-  leave timestamped comments on a take ("fix the turnaround at 1:12") that jump the player to that spot
+  leave timestamped comments on a take ("fix the turnaround at 1:12") that jump the player to that
+  spot, and loop a tricky bit at 50–90% speed
 - **Visual metronome & tuner** — no more digging for a physical tuner mid-rehearsal
 - **Typed notes** — drop text notes right on the song sheet, anchored where you put them; each band member keeps their own, and you can show or hide whose you see
 - **Custom chord voicings** — pin the fingering your band actually plays for a chord; it replaces
@@ -115,7 +127,7 @@ via `VITE_DEV_ORIGIN` in [package.json](package.json), or the port with `PORT=�
 ### Your data stays yours
 - **Full export, no lock-in** — download every band's entire songbook (songs as plain ChordPro
   files, plus every recording, press kit image, technical rider, and gig) as a single ZIP, any time,
-  from account settings
+  from account settings — and **Import data** brings that ZIP back into a new or existing band
 - **Offline-capable PWA** — install it, and it keeps working without a connection
 - **Admin-controlled storage quotas** — self-hosters can cap how much each user's bands are
   allowed to store, right from the admin dashboard
@@ -195,6 +207,10 @@ npm install
 npm run dev
 ```
 
+Tests: `npm test` runs the unit and server tests; `npm run test:e2e` runs browser smoke tests
+(library, song tools, concert mode, user guide) against the demo build, on a desktop and a phone
+screen. The first time, install the browser with `npx playwright install chromium`. CI runs both.
+
 Open [http://localhost:5173](http://localhost:5173) for the frontend. The API server runs
 separately — see the "Development (without Docker)" section of [SELFHOSTING.md](SELFHOSTING.md)
 for running `server:dev` against a local Postgres instance.
@@ -224,10 +240,10 @@ Supported directives: `title` (or `t`), `subtitle` (or `st`), `artist`, `intro`,
 
 ## Adding songs
 
-1. Click **Add Song** in the nav bar.
-2. Fill in title, artist, language, key, capo, and BPM.
+1. Press the round **+** button in the Library.
+2. Fill in title, artist, music and lyrics credits, language, key, and BPM.
 3. Write or paste ChordPro lyrics — toggle **Preview** to see the rendered result.
-4. Click **Save Song** — the song is stored and you land directly on the song view.
+4. Click **Save song** — the song is stored and you land directly on the song view.
 
 ## Deploying
 
@@ -257,7 +273,7 @@ server/
 
 ## Codebase knowledge graph
 
-`graphify-out/graph.json` is a generated knowledge graph of this codebase (symbols/functions/components as nodes, relationships as edges), used by AI coding assistants to navigate the project faster than blind file search. Regenerate it after code changes with:
+`graphify-out/graph.json` is a generated knowledge graph of this codebase (symbols/functions/components as nodes, relationships as edges), used by AI coding assistants to navigate the project faster than blind file search. It isn't committed (it was 49 MB and went stale between refreshes); build it locally when you want one:
 
 ```bash
 graphify update .

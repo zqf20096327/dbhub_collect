@@ -161,7 +161,7 @@ The producer can send one message, a batch of comma-separated JSON objects in **
 - Search a topic by key, header, or JSON fields, with several conditions joined by AND/OR and `equals` / `contains` / "field exists". The scan shows its progress and can be stopped at any point.
 - Seek by offset or time, and read newest-first or oldest-first.
 - Chosen JSON fields can be shown as their own columns.
-- Export chosen JSON fields of a topic to CSV, within the partition, range, and filters set in the toolbar, with progress shown while it runs.
+- Export JSON fields of a topic to CSV from **Export CSV** in the topic header: pick a partition, a time range, and conditions, click fields in the tree to make them columns, and see the first rows of the file before downloading. Progress shows while it runs.
 - Attach a `.proto` file to a topic to read its protobuf messages as JSON, with columns, search, and export working on them. Files used before are one click away.
 - With a Schema Registry set on the connection, values written by the Confluent protobuf serializer are read with the schema their header names, references included.
 - Reset a consumer group's offsets to the start, the end, or a point in time; before anything is sent, you see how many messages the group will re-read or skip.
@@ -180,11 +180,11 @@ The producer can send one message, a batch of comma-separated JSON objects in **
 
 ## Cross-source links
 
-The same value lives in three places at once: `user_id` in a Kafka event, the `profile:1008` key in Redis, a column in `public.orders`. Normally that means copying it from window to window. Kizuna lets you describe the jump once.
+The same value lives in three places at once: `user_id` in a Kafka event, the `profile:1019` key in Redis, a column in `public.orders`. Normally that means copying it from window to window. Kizuna lets you describe the jump once.
 
 **Setup takes half a minute.** Right-click a message → **Create link…** → point at the `user_id` field and say it addresses the `profile:*` key in Redis. Done.
 
-**After that it just works.** Right-click any message in that topic and the menu already offers `Redis: profile:1008`. From there the same gesture opens `public.orders` filtered by that same `user_id`. Kizuna builds the filter, the breadcrumb, and the reverse jumps itself — nothing gets copied by hand.
+**After that it just works.** Right-click any message in that topic and the menu already offers `Redis: profile:1019`. From there the same gesture opens `public.orders` filtered by that same `user_id`. Kizuna builds the filter, the breadcrumb, and the reverse jumps itself — nothing gets copied by hand.
 
 The clip below shows exactly that: the menu is empty, then the jump appears in it.
 

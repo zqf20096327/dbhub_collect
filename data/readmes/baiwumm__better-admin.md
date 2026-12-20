@@ -14,11 +14,11 @@
 
 <p align="center">
   One product, one UI, one set of business logic, one database —<br />
-  an open-source full-stack admin system (admin dashboard template) implemented independently with <strong>React, Vue, Next.js, Nuxt, and NestJS</strong>.
+  an open-source full-stack admin system (admin dashboard template) implemented independently with <strong>React, Vue, Next.js, Nuxt, Svelte, and NestJS</strong>.
 </p>
 
 <p align="center">
-  <a href="https://better-admin.baiwumm.com"><img src="https://img.shields.io/badge/docs-live-0A0A0A?style=flat-square" alt="Docs site" /></a>
+  <a href="https://www.better-admin.cc"><img src="https://img.shields.io/badge/docs-live-0A0A0A?style=flat-square" alt="Docs site" /></a>
   <a href="https://github.com/baiwumm/better-admin/actions/workflows/ci.yml"><img src="https://github.com/baiwumm/better-admin/actions/workflows/ci.yml/badge.svg?branch=main&style=flat-square" alt="CI" /></a>
   <img src="https://img.shields.io/github/package-json/v/baiwumm/better-admin?style=flat-square&label=version" alt="Current version" />
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-0A0A0A?style=flat-square" alt="MIT License" /></a>
@@ -30,13 +30,14 @@
   <img src="https://img.shields.io/badge/Vue-3.5-111?style=flat-square&logo=vuedotjs&logoColor=42b883&labelColor=111" alt="Vue 3.5" />
   <img src="https://img.shields.io/badge/Next.js-16-111?style=flat-square&logo=nextdotjs&logoColor=fff&labelColor=111" alt="Next.js 16" />
   <img src="https://img.shields.io/badge/Nuxt-4-111?style=flat-square&logo=nuxt&logoColor=00DC82&labelColor=111" alt="Nuxt 4" />
+  <img src="https://img.shields.io/badge/Svelte-5-111?style=flat-square&logo=svelte&logoColor=FF3E00&labelColor=111" alt="Svelte 5" />
   <img src="https://img.shields.io/badge/NestJS-11-111?style=flat-square&logo=nestjs&logoColor=DD0031&labelColor=111" alt="NestJS 11" />
   <img src="https://img.shields.io/badge/ORM-Drizzle-111?style=flat-square&logo=drizzle&logoColor=C5F7A6&labelColor=111" alt="Drizzle ORM" />
   <img src="https://img.shields.io/badge/DB-PostgreSQL-111?style=flat-square&logo=postgresql&logoColor=336791&labelColor=111" alt="PostgreSQL (Supabase)" />
 </p>
 
 <p align="center">
-  📚 <a href="https://better-admin.baiwumm.com">Documentation</a> ·
+  📚 <a href="https://www.better-admin.cc">Documentation</a> ·
   🧩 <a href="docs/feature-matrix.md">Feature matrix</a> ·
   🤖 <a href="AGENTS.md">Dev conventions</a> ·
   📈 <a href="docs/progress.md">Progress log</a>
@@ -50,12 +51,12 @@
 
 ## ✨ Highlights
 
-- **Five-stack parity**: one product, one UI, one set of business logic, one database — implemented independently with React, Vue, Next.js, Nuxt, and NestJS.
-- **29/29 feature parity**: all four frontends stay aligned, with only two intentional architecture differences ([feature matrix](docs/feature-matrix.md)).
-- **Auth & RBAC**: dual-token JWT sessions and permission bitmasks, enforced on the server ([auth docs](https://better-admin.baiwumm.com/docs/architecture/auth/)).
-- **Contract-first API**: OpenAPI is the single source of truth for every app ([API contract](https://better-admin.baiwumm.com/docs/architecture/api/)).
-- **One data layer**: PostgreSQL + Drizzle ORM with the same 17 tables across stacks ([database design](https://better-admin.baiwumm.com/docs/architecture/database/)).
-- **UI consistency**: React is the UI source of truth; Hero UI and Nuxt UI v4 are aligned visually and behaviorally ([UI spec](https://better-admin.baiwumm.com/docs/design/ui/)).
+- **Multi-stack parity**: one product, one UI, one set of business logic, one database — implemented independently with React, Vue, Next.js, Nuxt, Svelte, and NestJS.
+- **Feature parity**: the first four frontends (React / Vue / Next.js / Nuxt) are aligned at 30/30 with only two intentional architecture differences; Svelte has implemented all of M0–M4 (Playground: 9 demo pages + 1 unsupported notice) and its 30 applicable features are ✅ after the first launch on 2026-12-18; the Java backend implements the same contract (77/77 operations verified), ships code only, and is not deployed ([feature matrix](docs/feature-matrix.md)).
+- **Auth & RBAC**: dual-token JWT sessions and permission bitmasks, enforced on the server ([auth docs](https://www.better-admin.cc/docs/architecture/auth/)).
+- **Contract-first API**: OpenAPI is the single source of truth for every frontend and backend ([API contract](https://www.better-admin.cc/docs/architecture/api/)).
+- **One data layer**: PostgreSQL + Drizzle ORM with the same 17 tables across stacks ([database design](https://www.better-admin.cc/docs/architecture/database/)).
+- **UI consistency**: React is the UI source of truth; Hero UI, Nuxt UI v4, and shadcn-svelte align page structure, interactions, and visuals to that baseline ([UI spec](https://www.better-admin.cc/docs/design/ui/)).
 
 ## 🌐 Live Demo
 
@@ -63,14 +64,17 @@ All sites run in read-only demo mode: the login page offers one-click "Admin / R
 
 | App | URL | Hosting |
 | --- | --- | --- |
-| Docs | <https://better-admin.baiwumm.com> | Tencent Cloud EdgeOne Makers (static export) |
-| React (UI reference) | <https://react.baiwumm.com> | Vercel |
-| Vue | <https://vue.baiwumm.com> | Vercel |
-| Next.js | <https://next.baiwumm.com> | Vercel |
-| Nuxt | <https://nuxt.baiwumm.com> | Vercel |
-| NestJS API | <https://nest.baiwumm.com> | Render |
+| Docs | <https://www.better-admin.cc> | Tencent Cloud EdgeOne Makers (static export) |
+| React (UI reference) | <https://react.better-admin.cc> | Tencent Cloud EdgeOne Makers (static SPA) |
+| Vue | <https://vue.better-admin.cc> | Tencent Cloud EdgeOne Makers (static SPA) |
+| Next.js | <https://next.better-admin.cc> | Vercel |
+| Nuxt | <https://nuxt.better-admin.cc> | Vercel |
+| Svelte | <https://svelte.better-admin.cc> | Tencent Cloud EdgeOne Makers (static SPA) |
+| NestJS API | <https://api.better-admin.cc> | Render |
 
-- Swagger: <https://nest.baiwumm.com/docs>
+All five frontends (React, Vue, Next.js, Nuxt, Svelte), the docs site, and the NestJS API are live; the Java backend ships code only and is not deployed.
+
+- Swagger: <https://api.better-admin.cc/docs>
 - API contract (single source of truth): [`apps/nest/openapi/openapi.yaml`](apps/nest/openapi/openapi.yaml)
 - Database: one PostgreSQL instance (Supabase) shared by every app, accessed through Drizzle ORM
 
@@ -78,16 +82,17 @@ All sites run in read-only demo mode: the login page offers one-click "Admin / R
 
 | Page | Contents |
 | --- | --- |
-| [Overview](https://better-admin.baiwumm.com/docs/) | App responsibilities, data flow, and architecture rules |
-| [Quick start](https://better-admin.baiwumm.com/docs/start/quick-start/) | Run all five apps locally |
-| [API contract](https://better-admin.baiwumm.com/docs/architecture/api/) | Response envelope, pagination, and error codes |
-| [Auth & RBAC](https://better-admin.baiwumm.com/docs/architecture/auth/) | Dual-token JWT and permission bitmasks |
-| [Database design](https://better-admin.baiwumm.com/docs/architecture/database/) | 17 tables and permission-bit storage |
-| [UI spec](https://better-admin.baiwumm.com/docs/design/ui/) | Design tokens and component priority |
-| [React implementation](https://better-admin.baiwumm.com/docs/frontends/react/) | UI reference, structure, and data flow |
-| [Vue implementation](https://better-admin.baiwumm.com/docs/frontends/vue/) | React parity with Nuxt UI v4 |
-| [Next.js implementation](https://better-admin.baiwumm.com/docs/frontends/next/) | Full-stack App Router implementation |
-| [Nuxt implementation](https://better-admin.baiwumm.com/docs/frontends/nuxt/) | Full-stack Nitro implementation |
+| [Overview](https://www.better-admin.cc/docs/) | App responsibilities, data flow, and architecture rules |
+| [Quick start](https://www.better-admin.cc/docs/start/quick-start/) | Run all apps locally |
+| [API contract](https://www.better-admin.cc/docs/architecture/api/) | Response envelope, pagination, and error codes |
+| [Auth & RBAC](https://www.better-admin.cc/docs/architecture/auth/) | Dual-token JWT and permission bitmasks |
+| [Database design](https://www.better-admin.cc/docs/architecture/database/) | 17 tables and permission-bit storage |
+| [UI spec](https://www.better-admin.cc/docs/design/ui/) | Design tokens and component priority |
+| [React implementation](https://www.better-admin.cc/docs/frontends/react/) | UI reference, structure, and data flow |
+| [Vue implementation](https://www.better-admin.cc/docs/frontends/vue/) | React parity with Nuxt UI v4 |
+| [Next.js implementation](https://www.better-admin.cc/docs/frontends/next/) | Full-stack App Router implementation |
+| [Nuxt implementation](https://www.better-admin.cc/docs/frontends/nuxt/) | Full-stack Nitro implementation |
+| [Svelte implementation](https://www.better-admin.cc/docs/frontends/svelte/) | SvelteKit SPA + shadcn-svelte implementation (M0–M4 complete and live, including Playground 9 demos + 1 unsupported notice) |
 
 ## 🧱 Tech Stack
 
@@ -97,10 +102,12 @@ All sites run in read-only demo mode: the login page offers one-click "Admin / R
 | Vue | [`apps/vue`](apps/vue) | Vue 3.5 + Vite 8 + Pinia + vue-query | Nuxt UI v4 |
 | Next.js | [`apps/next`](apps/next) | Next 16 App Router (full-stack, no NestJS dependency) | Hero UI v3 |
 | Nuxt | [`apps/nuxt`](apps/nuxt) | Nuxt 4 + Nitro (full-stack, no NestJS dependency) | Nuxt UI v4 |
+| Svelte | [`apps/svelte`](apps/svelte) | Svelte 5 + SvelteKit 3 SPA (pure frontend) + TanStack Query/Table | shadcn-svelte |
 | NestJS | [`apps/nest`](apps/nest) | Nest 11 + Drizzle ORM + PostgreSQL | — |
+| Java | [`apps/java`](apps/java) | Java + Spring Boot + jOOQ (parallel backend, code only, not deployed) | — |
 | Docs site | [`apps/website`](apps/website) | Next 16 static export; fumadocs for `/docs` | fumadocs-ui |
 
-React is the **UI source of truth**: the four frontends share page structure, interactions, visuals, and design tokens (see [`docs/ui-spec.md`](docs/ui-spec.md)).
+React is the **UI source of truth**: the frontends share page structure, interactions, and behavior (see [`docs/ui-spec.md`](docs/ui-spec.md)); the first four share the same design tokens, while Svelte uses shadcn-svelte defaults.
 
 ## 📁 Project Structure
 
@@ -119,23 +126,23 @@ Each app is self-contained: no pnpm workspace, separate lockfile / install / bui
 ## 🚀 Quick Start
 
 ```bash
-# Backend API (data source for React / Vue; needs DATABASE_URL and friends in .env)
+# Backend API (data source for React / Vue / Svelte; inject server-side env vars first, see AGENTS.md §9)
 cd apps/nest && pnpm install
 pnpm db:migrate && pnpm db:seed
 pnpm start:dev            # http://localhost:3000/api (Swagger at /docs)
 
 # Any frontend
-cd apps/react && pnpm install && pnpm dev    # or apps/vue
+cd apps/react && pnpm install && pnpm dev    # or apps/vue / apps/svelte
 cd apps/next && pnpm install && pnpm dev     # or apps/nuxt (full-stack, connects to the DB directly)
 ```
 
-Requirements: Node.js ≥ 20, pnpm (version pinned per app), and a PostgreSQL connection string in server-side env vars (see each app's `.env.example`).
+Requirements: Node.js ≥ 22 (SvelteKit 3 requires ≥ 22.17; CI uses Node 22, EdgeOne deployments pin a preinstalled version per app: `22.21.1`, Svelte `24.18.0`), pnpm (version pinned per app), and a PostgreSQL connection string in server-side env vars (see each app's `.env.example`).
 
 ## 🤖 Ask an AI About the Code
 
 This repository is indexed by [XERJ Corpus Hub](https://hub.xerj.org/contributors/baiwumm) as an agent-readable corpus. Point an AI coding agent at the repo and ask where a feature lives or how it works — answers cite files and lines instead of relying on model memory.
 
-- AI entry point for the docs site: [`llms.txt`](https://better-admin.baiwumm.com/llms.txt)
+- AI entry point for the docs site: [`llms.txt`](https://www.better-admin.cc/llms.txt)
 
 ## 📚 Repository Docs
 
@@ -145,15 +152,15 @@ Repository documentation:
 | --- | --- |
 | [`AGENTS.md`](AGENTS.md) | Development conventions and agent rules |
 | [`docs/requirements.md`](docs/requirements.md) | Product requirements |
-| [`docs/feature-matrix.md`](docs/feature-matrix.md) | Feature parity across the four frontends |
+| [`docs/feature-matrix.md`](docs/feature-matrix.md) | Feature parity across the frontends |
 | [`docs/launch-runbook.md`](docs/launch-runbook.md) | Deployment, smoke tests, rollback |
 
 ## ❓ FAQ
 
 **What is Better Admin?**
-An open-source full-stack admin system (admin dashboard template): one product, UI, business logic, and database, implemented independently with React, Vue, Next.js, Nuxt, and NestJS.
+An open-source full-stack admin system (admin dashboard template): one product, UI, business logic, and database, implemented independently with React, Vue, Next.js, Nuxt, Svelte, and NestJS.
 
-**Why implement the same product five times?**
+**Why implement the same product across multiple stacks?**
 To compare how one product lands across different stacks and provide a reference implementation; every app runs, builds, and deploys independently.
 
 **Do all versions share the same database?**

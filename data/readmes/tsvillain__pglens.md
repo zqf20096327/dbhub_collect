@@ -1,11 +1,20 @@
 # pglens
 
-A no-code PostgreSQL workstation. Browse, filter, edit, visualize, and query your
+**Your agent reads the database. Only you change it.**
+
+`pglens mcp` gives Claude Code, Cursor and Codex read-only access to your
+PostgreSQL database. Writes the agent proposes wait until you click Approve.
+See [Coding agents](#coding-agents-mcp).
+
+pglens is also an open-source pgAdmin alternative you install with one command.
+Browse, filter, edit, visualize, and query your
 PostgreSQL databases from a fast local web UI. Every no-code action has a
 "Show SQL" disclosure, and the UI never sends raw SQL fragments: the server turns
 structured specs into parameterized queries. When you want to write SQL yourself,
 any tab switches to Advanced mode. New in 3.6: ask in plain English and review
 the SQL AI mode writes before you run it.
+
+pglens runs on your machine and sends no telemetry. See [Security Note](#security-note).
 
 Website: [pglens.org](https://pglens.org) · Release history: [CHANGELOG.md](CHANGELOG.md)
 
@@ -30,6 +39,10 @@ Website: [pglens.org](https://pglens.org) · Release history: [CHANGELOG.md](CHA
   grounded on your live schema, opened in the editor for review. Bring your own
   key for Anthropic or OpenAI, or run a local Ollama model. See
   [AI mode](#ai-mode-beta).
+- **Coding agents (MCP)** — `pglens mcp` gives Claude Code, Cursor or Codex
+  read-only access to one database. Writes the agent proposes wait on the
+  Agent requests page until you approve them. See
+  [Coding agents](#coding-agents-mcp).
 - **Advanced (SQL) mode** — per-tab `[ No-code | Advanced ]` toggle into a
   schema-aware Monaco editor, transaction mode (`BEGIN`/`Commit`/`Rollback`,
   idle auto-rollback), multi-statement result tabs with `EXPLAIN ANALYZE` timing,
@@ -139,6 +152,38 @@ Turn sharing off to send the schema only.
 settings. The only model SQL pglens runs without your click is the row count,
 which runs as `SELECT count(*)` in a read-only transaction with a 3-second
 timeout. Set `PGLENS_AI_DISABLED=1` to hide AI mode entirely.
+
+### Coding agents (MCP)
+
+`pglens mcp` serves one saved connection to a coding agent over the Model
+Context Protocol (stdio). The agent can list tables, describe them and run
+read-only queries; it can't change anything on its own.
+
+```bash
+claude mcp add pglens -- pglens mcp --connection mydb
+```
+
+For Cursor (`.cursor/mcp.json`) or Codex (`~/.codex/config.toml`), run the
+same command: `pglens` with the arguments `mcp --connection mydb`. Options:
+`--connection <name|id>` (optional when one connection is saved),
+`--url <url>` instead of a saved connection, `--schema <schema>`.
+
+**Tools.** `list_tables`, `describe_table`, `query` (one read-only statement,
+100 rows by default, up to 1,000), `propose_write` and `proposal_status`.
+
+**Reads stay read-only.** Every query runs in a `READ ONLY` transaction that is
+rolled back, after a check that rejects writes, DDL and side-effecting
+functions. Queries time out after 15 seconds. Credential-like columns and your
+AI-mode redaction list come back as `[redacted]`. Every call is logged
+(`pglens logs`).
+
+**Writes need your approval.** `propose_write` sends SQL and a reason to the
+**Agent requests** page (sidebar, with a pending count). Approve runs all of it
+in one transaction on the saved connection; reject sends the agent your note.
+A statement Postgres won't run in a transaction (`CREATE INDEX CONCURRENTLY`,
+`REINDEX CONCURRENTLY`, `VACUUM`) has to be proposed on its own, and then runs
+outside one. The pglens server must be running to approve. Proposals need a saved
+connection, so `--url` mode can't propose.
 
 ### Stop the Server
 
@@ -334,6 +379,10 @@ newer version once a day (npm if GitHub is unreachable; set
 `PGLENS_NO_UPDATE_CHECK=1` to turn it off), the only feature that talks to the
 internet is AI mode with a cloud provider, and only when you ask a question; see
 [AI mode](#ai-mode-beta) for exactly what is sent.
+
+The pglens.org website counts page views with cookieless Vercel Web Analytics
+and records anonymous sessions with Microsoft Clarity (cookies off, typed text
+masked). That is the website only, never the app. Details: [pglens.org/privacy](https://pglens.org/privacy).
 
 ## License
 

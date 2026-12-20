@@ -7,7 +7,7 @@
   <a href="https://github.com/AncientiCe/palace-rs/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/AncientiCe/palace-rs?sort=semver"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <img alt="Platforms: Linux, macOS, Windows" src="https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-informational">
-  <img alt="Rust 1.82+" src="https://img.shields.io/badge/rust-1.82%2B-orange?logo=rust">
+  <img alt="Rust 1.91+" src="https://img.shields.io/badge/rust-1.91%2B-orange?logo=rust">
   <a href="https://registry.modelcontextprotocol.io"><img alt="Listed in the MCP registry" src="https://img.shields.io/badge/MCP-registry-8250df"></a>
   <a href="https://mcpservers.org/servers/ancientice/palace-rs"><img alt="Listed on mcpservers.org" src="https://mcpservers.org/badge.svg"></a>
   <a href="https://glama.ai/mcp/servers/AncientiCe/palace-rs"><img alt="palace-rs MCP server on Glama" src="https://glama.ai/mcp/servers/AncientiCe/palace-rs/badges/score.svg"></a>
@@ -18,6 +18,10 @@
   <b>Local-first memory for coding agents.</b><br>
   Your agent remembers decisions, fixes, commands, and preferences between sessions.<br>
   One binary, one SQLite file, no API keys, no cloud.
+</p>
+
+<p align="center">
+  <b>For teams:</b> <a href="https://palacememory.com/trial?utm_source=github&utm_medium=readme&utm_campaign=trial_60d&utm_content=top">Palace Server</a>, shared self-hosted memory. 60-day trial, no card.
 </p>
 
 <p align="center">
@@ -97,10 +101,12 @@ irm https://raw.githubusercontent.com/AncientiCe/palace-rs/main/scripts/install.
 
 The scripts download the matching GitHub Release binary, verify its SHA-256
 checksum, and install it. To upgrade later, run the same command again.
-The Linux binary needs glibc 2.39 or newer (Ubuntu 24.04+, Debian 13+);
-on an older system, build from source.
+The Linux binary needs glibc 2.39 or newer (Ubuntu 24.04+, Debian 13+).
+Older systems such as Ubuntu 22.04 can't run Palace, not even built from
+source: the ONNX Runtime library it links needs glibc 2.38 or newer. On Linux
+ARM64 there is no release binary yet, so build from source (below).
 
-**Homebrew (macOS Apple Silicon / Linux)**
+**Homebrew (macOS Apple Silicon / Linux x86_64)**
 
 ```bash
 brew tap AncientiCe/palace
@@ -127,7 +133,9 @@ above, Claude Code users can add Palace as a plugin instead of running
 ```
 
 The plugin brings the MCP server and the memory hooks, and calls `palace` from
-your `PATH`. It can't write `~/.claude/CLAUDE.md`, so run `palace install` too
+your `PATH`. It also needs Node.js (`node` on your `PATH`): the plugin starts
+the MCP server and the hooks through a small Node script, and without `node`
+they fail to start without an error message. It can't write `~/.claude/CLAUDE.md`, so run `palace install` too
 if you want the always-on rule. While the plugin is enabled, `palace install`
 writes only the rule and removes its own Claude Code MCP entry and hooks, so
 nothing runs twice. Hooks left in `settings.json` by an earlier install stay
@@ -135,22 +143,35 @@ silent while the plugin is on.
 
 **MCP registry / MCPB bundle.** Palace is listed in the official
 [MCP registry](https://registry.modelcontextprotocol.io) as
-`io.github.ancientice/palace-rs`. Each release also ships a `palace-<version>.mcpb`
+`io.github.AncientiCe/palace-rs`. Each release also ships a `palace-<version>.mcpb`
 bundle (Linux x86_64, macOS arm64, Windows x86_64) for one-click install in
 MCPB-aware hosts such as Claude Desktop.
 
 **From source**
+
+With Rust 1.91 or newer, install the published crate:
+
+```bash
+cargo install palace-rs --locked   # installs the palace binary into ~/.cargo/bin
+```
+
+Or build a checkout:
 
 ```bash
 git clone https://github.com/AncientiCe/palace-rs && cd palace-rs
 cargo build --release   # binary at target/release/palace
 ```
 
+On Linux the build also needs a C/C++ compiler, `pkg-config` and the OpenSSL
+headers (`build-essential pkg-config libssl-dev` on Debian and Ubuntu).
+
 | Platform | Status |
 |---|---|
 | Linux x86_64 | Supported (glibc 2.39 or newer) |
+| Linux ARM64 | No release binary yet; build from source (not tested) |
 | macOS Apple Silicon | Supported |
 | Windows x86_64 | Supported |
+| Windows ARM64 | Supported (install script) |
 | macOS Intel | Not supported (no ONNX Runtime build) |
 
 The embedding model (~23 MB) downloads from Hugging Face the first time you
@@ -360,7 +381,7 @@ have. Use `--client <name>` to configure one explicitly.
 | Goose | `goose` | Goose `config.yaml` (`extensions`) | Goose `.goosehints` | `~/.agents/plugins/palace` (save nudge only; Goose hooks can't inject context; needs `sh` on Windows) |
 | Windsurf | `windsurf` | `~/.codeium/windsurf/mcp_config.json` | `~/.codeium/windsurf/memories/global_rules.md` | None. Cascade hooks can't inject context. Devin Local reuses the Claude Code hooks. |
 | Antigravity | `antigravity` | `~/.gemini/config/mcp_config.json` | `~/.gemini/config/rules/palace.md` (always on; `~/.gemini/GEMINI.md` is left to Gemini CLI) | None yet. The always-on rule carries the protocol. |
-| Claude Desktop | `claude-desktop` | `claude_desktop_config.json` | `~/.claude/CLAUDE.md` | None. Use the [MCP prompts](#mcp-prompts) instead. |
+| Claude Desktop | `claude-desktop` | `claude_desktop_config.json` | `~/.claude/CLAUDE.md` | None. Add the [Claude Chat instructions](#claude-chat) instead. |
 
 Rule files are written as a managed block. Your existing content is kept.
 
@@ -410,6 +431,42 @@ claude mcp add palace -- palace mcp
 
 </details>
 
+### Claude Chat
+
+Chat in the Claude desktop app has no hooks and doesn't read `CLAUDE.md`, so
+Claude can have the Palace tools and still not use them until you ask. A short
+note in your Claude instructions tells it when to use them:
+
+1. Connect Palace to the desktop app (macOS or Windows), then fully quit and
+   reopen it:
+
+   ```bash
+   palace install --client claude-desktop
+   ```
+
+2. In Claude, open **Settings → Your Claude → Instructions**, paste this and
+   save:
+
+   ```text
+   Palace is my long-term memory, available through the palace_* tools. If they
+   are listed by name only, load them with tool search first.
+   - Before your first answer in a chat about my work, projects, people, plans or
+     past decisions, call palace_session_context (agent_name "claude-chat") and
+     palace_search with the topic. Do this without being asked.
+   - Search Palace before saying you don't know something about me or my history.
+   - When I make a decision or state a preference, save it with palace_remember.
+   - After substantial work, call palace_diary_write with a short summary.
+   - If the palace_* tools are not available, say so once and carry on.
+   ```
+
+3. Start a new chat and ask about something Palace already holds, such as
+   "What did we decide about the database schema?" Claude should call
+   `palace_search` before it answers.
+
+`palace install` can't do step 2 for you: the instructions are stored in your
+Claude account, not in a file on your machine. Palace itself runs on your
+computer, so the tools are only available while the desktop app can reach it.
+
 ### MCP prompts
 
 Claude Desktop cannot run hooks, so the server offers two prompts in its
@@ -441,7 +498,7 @@ override it for one process.
 ### Remote mode (shared team memory)
 
 By default, `palace mcp` serves your local palace. Remote mode turns it into a
-stdio-to-HTTP bridge to a shared [Palace Server](https://palacememory.com),
+stdio-to-HTTP bridge to a shared [Palace Server](https://palacememory.com/?utm_source=github&utm_medium=readme&utm_campaign=remote_mode),
 the commercial, self-hosted team edition. Client registrations do not change.
 
 ```bash
@@ -461,7 +518,7 @@ palace local            # back to the local palace
 Try this with one teammate and one ticket. Give both agents access to the
 same investigation on your own infrastructure. The team trial includes 10
 seats for 60 days, with no credit card:
-[Start the team trial](https://palacememory.com/trial?utm_source=github&utm_medium=readme&utm_campaign=team_trial_14d).
+[Start the team trial](https://palacememory.com/trial?utm_source=github&utm_medium=readme&utm_campaign=trial_60d&utm_content=remote_mode).
 
 ---
 
@@ -478,7 +535,7 @@ Run `palace <command> --help` for every flag.
 | `palace doctor` | Check the binary, database, MCP configs, and rules |
 | `palace seed-adoption-facts` | Seed knowledge-graph facts that make agent recall measurable |
 | `palace feedback` | Open a pre-filled public GitHub discussion to share feedback (`--no-open` prints the link, `--done` pauses the reminder after you posted) |
-| `palace report slow-search` | Draft a GitHub issue about the last search over 1 s: counts, sizes and timings only (`--submit` opens it pre-filled; you post it yourself) |
+| `palace report slow-search` | Draft a GitHub issue about the latest search over 1 s: counts, sizes and timings only (`--submit` opens it pre-filled; you post it yourself) |
 
 **Adding memory**
 
@@ -896,9 +953,9 @@ convention question account for the difference.
   after 3 unanswered hints at most once a month. Set
   `PALACE_FEEDBACK_DISABLED=1` to never see the hint.
 - **Slow-search reports are drafts you post yourself.** When a search takes
-  over 1 second (after the model is loaded), Palace keeps that one
-  measurement locally and, at most once a week, suggests
-  `palace report slow-search`. That prints a draft issue with your Palace
+  over 1 second (after the model is loaded), Palace keeps that measurement
+  locally. Once 3 searches have been slow within 7 days, and at most once a
+  week, it suggests `palace report slow-search`. That prints a draft issue with your Palace
   version, OS, embedding model, drawer, wing and room counts, database size
   and the search's timings. It never includes queries, memory text, wing or
   room names, or paths. `--submit` opens it as a pre-filled GitHub issue that
@@ -917,6 +974,7 @@ mine a repository.
 | Problem | Fix |
 |---|---|
 | The agent never calls Palace | Run `palace doctor`, then fully restart the agent app. In the Codex CLI, run `/hooks` once to trust the hooks. |
+| Claude Chat only uses Palace when asked | Add the [Claude Chat instructions](#claude-chat) to your Claude settings, then start a new chat. |
 | `palace: command not found` | Open a new terminal so `PATH` picks up the install directory, or run `palace doctor` with the full path. |
 | No search results | Check `palace status`. If the project has no drawers, run `palace init <dir> --yes --auto-mine`. |
 | Results are out of date | Run `palace mine <dir>` again (only changed files are processed), or keep `palace watch <dir>` running. |
@@ -934,7 +992,8 @@ mine a repository.
 No. After `palace install`, hooks inject relevant memory at session start, when
 you send a prompt, and while the agent reads code. The installed rule tells the
 agent to search memory before answering history questions and to save what it
-learned afterwards.
+learned afterwards. Claude Chat has no hooks, so it needs a
+[one-time setup](#claude-chat).
 
 </details>
 

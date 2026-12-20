@@ -14,7 +14,7 @@
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Checked with mypy](https://img.shields.io/badge/mypy-checked-blue.svg)](https://mypy-lang.org/)
 
-🌐 **Language:** **English** | [Español](README.es.md) · [Architecture](docs/ARCHITECTURE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Changelog](CHANGELOG.md) · [Contributing](#-contributing) · [PyPI Package](https://pypi.org/project/chatflow-agent/) · [Report Issue](https://github.com/GustavoBaranda/chatflow-agent/issues)
+🌐 **Language:** **English** | [Español](README.es.md) · [Scope and limits](#scope-and-limits) · [Architecture](docs/ARCHITECTURE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Changelog](CHANGELOG.md) · [Contributing](#-contributing) · [PyPI Package](https://pypi.org/project/chatflow-agent/) · [Report Issue](https://github.com/GustavoBaranda/chatflow-agent/issues)
 
 > **Build autonomous multi-agent swarms for WhatsApp, Telegram, custom webhook applications, and CLI in Python with a lightweight, provider-agnostic core.**
 
@@ -25,7 +25,7 @@ pip install chatflow-agent
 `chatflow-agent` is an async-first Python framework for orchestrating multi-agent conversational workflows across real-world messaging channels. Inspired by lightweight agent handoff patterns, it combines provider-agnostic LLM engines with built-in concurrency locks, transactional turn rollbacks, SQLite persistence, and turnkey channel adapters for **WhatsApp (Meta Cloud API)**, **Telegram**, and **CLI**, plus a custom webhook example application.
 
 > [!NOTE]
-> **What's New in `0.4.0`:** Native `httpx` `GeminiEngine` (only 2 core dependencies: `pydantic` and `httpx`), runtime Pydantic tool-argument validation, credential redaction & sanitized error handling across engines and WhatsApp outbound logs, hardened SQLite concurrency/timeouts (`turn_timeout`, `spawn_turn()`, `reset_session_async()`), `TelegramChannel` concurrent updates & bounded `RetryAfter` handling, and collision-resistant synthetic tool-call IDs for OpenAI and Gemini. See the full [Changelog](CHANGELOG.md#040---2026-11-22) and the [`0.3.4` → `0.4.0` Migration Guide](docs/MIGRATION_0.4.md).
+> **What's New in `0.4.1` (current stable, 2026-12-07):** Keyword-only retry settings on `OpenAIEngine` and `AnthropicEngine` (`max_retries=3`, `base_delay=1.0`, `max_delay=10.0`) plus optional `attempt_timeout_seconds`; stricter `GeminiEngine` constructor checks; optional `turn_timeout` on `TelegramChannel` and on `Runner.run()`; `dedup_ttl_hours` must be a finite number of hours in `(0, 1000000]`; `CLIChannel` `/reset` goes through `Runner.reset_session()`; file-backed SQLite turns commit once, at the end. The `0.4.0` line still supplies the native `httpx` `GeminiEngine`, runtime Pydantic tool-argument validation, credential redaction, and collision-resistant synthetic tool-call IDs. See the [0.4.1 changelog](CHANGELOG.md#041---2026-12-07), the [0.4.0 changelog](CHANGELOG.md#040---2026-11-22), and the [`0.3.4` → `0.4.0` Migration Guide](docs/MIGRATION_0.4.md).
 
 ![chatflow-agent Architecture: Input Channels (WhatsApp, Telegram, Webhook, CLI) connected to Runner and Session Memory, orchestrating a Triage Agent and a Specialist Agent with autonomous peer handoff and @agent.tool actions](https://raw.githubusercontent.com/GustavoBaranda/chatflow-agent/main/docs/images/architecture-en.png)
 
@@ -34,19 +34,21 @@ pip install chatflow-agent
 ## Table of Contents
 
 1. [Key Features](#key-features)
-2. [Installation & Requirements](#installation--requirements)
-3. [Quickstart](#quickstart)
-4. [Our Contributors](#our-contributors)
-5. [Supported Providers & Configuration](#supported-providers--configuration)
-6. [Agents, Tools & Handoffs](#agents-tools--handoffs)
-7. [Sessions, Persistence & Concurrency](#sessions-persistence--concurrency)
-8. [Tool Idempotency & Side-Effect Handling](#tool-idempotency--side-effect-handling)
-9. [Available Channels](#available-channels)
-10. [Usage Examples](#usage-examples)
-11. [Technical Documentation](#technical-documentation)
-12. [Contributing](#-contributing)
-13. [Support the Project](#-support-the-project)
-14. [License](#license)
+2. [Scope and limits](#scope-and-limits)
+3. [Installation & Requirements](#installation--requirements)
+4. [Quickstart](#quickstart)
+5. [Our Contributors](#our-contributors)
+6. [Supported Providers & Configuration](#supported-providers--configuration)
+7. [Agents, Tools & Handoffs](#agents-tools--handoffs)
+8. [Sessions, Persistence & Concurrency](#sessions-persistence--concurrency)
+9. [Tool Idempotency & Side-Effect Handling](#tool-idempotency--side-effect-handling)
+10. [Available Channels](#available-channels)
+11. [Testing your agents](#testing-your-agents)
+12. [Usage Examples](#usage-examples)
+13. [Technical Documentation](#technical-documentation)
+14. [Contributing](#-contributing)
+15. [Support the Project](#-support-the-project)
+16. [License](#license)
 
 ---
 
@@ -57,6 +59,20 @@ pip install chatflow-agent
 * **Multi-Provider Freedom:** Run agents on **Google Gemini**, **OpenAI**, **Anthropic Claude**, **xAI Grok**, **DeepSeek**, **Groq**, or local models via **Ollama** (**Google Gemma**, Llama, Mistral, Qwen, Phi) and **vLLM**—even mixing different providers within the same multi-agent swarm.
 * **Autonomous Peer Handoffs:** Agents delegate conversations to specialist peers dynamically based on user intent, persisting the active specialist and session metadata across turns and server restarts.
 * **Production-Hardened Resilience:** Per-session `asyncio.Lock` serialization, non-blocking worker-thread offloading for file-backed SQLite stores, automatic history/agent/metadata rollback on mid-turn failures or timeouts, and an anti-500 webhook shield for Meta Cloud API.
+
+---
+
+## Scope and limits
+
+`chatflow-agent` 0.4.1 runs one complete turn inside one process. The list below is that contract. It is not a schedule of later features. Mechanisms are in [Scope and limits](docs/ARCHITECTURE.md#scope-and-limits). What you see when a limit is hit is in [Troubleshooting](docs/TROUBLESHOOTING.md).
+
+* **Complete turns.** `Runner.run_async()` finishes a turn and returns one `AgentResponse`, or restores the checkpoint and raises. `BaseEngine.generate_turn_async()` returns one `EngineTurnResult` (`text`, `tool_calls`, `raw_response`) after the provider response is complete. There is no token-streaming method.
+* **Concurrency.** Turns of one session take an `asyncio.Lock` for one store instance and one running event loop. Other sessions can proceed. `SessionStore` raises `CrossLoopTurnError` when that session is already in use on another loop. `SQLiteSessionStore` does not raise that error, and turns from different loops can interleave. Separate processes and store instances are not coordinated.
+* **SQLite.** A `Runner` turn on `SQLiteSessionStore` keeps history, the active agent, and metadata in memory and writes them once, at the end, in `commit_turn()`. A crash before that commit leaves the previous committed turn. Writes made outside a turn still commit immediately. A file-backed store persists with that file. `SQLiteSessionStore(":memory:")` is lost when the store is closed or the process exits. `busy_timeout` is 10 seconds per operation. This is not a distributed lock.
+* **Synchronous tools.** A `def` tool runs on a worker thread. A turn timeout or cancellation does not stop it after it has started. That session stays fenced until the callable returns or raises. Other sessions continue.
+* **WhatsApp admission.** With an attached `Runner`, the channel records the `wamid`, queues the background turn, and returns HTTP 200. If the process stops after that record and before the turn finishes, the id stays stored and a later delivery of the same `wamid` is skipped. That is at-most-once, not exactly-once. A provider failure during the background turn does not change that HTTP 200; the user receives `fallback_message`. A store that does not implement deduplication, and a deduplication write that stays locked past `busy_timeout`, are different: those requests return HTTP 500 and do not record the id.
+* **Custom stores.** `BaseSessionStore.supports_message_dedup` is `False`. The inherited `is_message_processed()` and `record_processed_message()` raise `MessageDedupNotSupportedError` and do not store the id. A store that records ids overrides both methods and sets `supports_message_dedup = True`. Setting the flag without those overrides still raises. `SessionStore` and `SQLiteSessionStore` already record ids. A store that never calls the methods can leave the flag `False`.
+* **Speech and audio.** There is no speech-to-text, text-to-speech, or audio API. A WhatsApp message whose type is not text, including a voice note, is not transcribed. When outbound credentials are set, the channel sends `unsupported_media_message`. Speech is not planned for the core install: convert audio to text before `Runner.run_async()` and the reply back to audio after it, in application code or a separate package ([#269](https://github.com/GustavoBaranda/chatflow-agent/issues/269)).
 
 ---
 
@@ -77,12 +93,12 @@ pip install "chatflow-agent[whatsapp]"
 # With Telegram Bot connector (python-telegram-bot)
 pip install "chatflow-agent[telegram]"
 
-# With custom FastAPI Webhook service dependencies (FastAPI + Uvicorn)
-pip install "chatflow-agent[webhook]"
-
-# Complete channel bundle (telegram, whatsapp, and webhook extras)
+# Complete channel bundle (telegram and whatsapp extras)
 pip install "chatflow-agent[all]"
 ```
+
+> [!NOTE]
+> The `webhook` extra is deprecated in `0.5.0` and scheduled for removal in `0.6.0` (it continues to install `fastapi` and `uvicorn` throughout `0.5.x` for backward compatibility). Use `pip install "chatflow-agent[whatsapp]"` for `WhatsAppChannel`, install `fastapi` and `uvicorn` directly for your own FastAPI service, or install `starlette` and `uvicorn` directly to run [`examples/webhook_api_service.py`](examples/webhook_api_service.py).
 
 ---
 
@@ -147,7 +163,7 @@ print(f"[{response.active_agent_name}]: {response.content}")
 ```
 
 > [!NOTE]
-> `runner.run()` manages its own event loop via `asyncio.run()`. Calling `runner.run()` from inside an already running event loop (such as a FastAPI endpoint or an `async def` function) raises a `RuntimeError` directing you to `await runner.run_async(...)` instead.
+> `runner.run()` manages its own event loop via `asyncio.run()`. Calling `runner.run()` from inside an already running event loop (such as a FastAPI endpoint or an `async def` function) raises a `RuntimeError` directing you to `await runner.run_async(...)` instead. Optional keyword-only `turn_timeout` is forwarded to `run_async()`; omit it, or pass `None`, for no limit.
 
 ---
 
@@ -161,37 +177,37 @@ print(f"[{response.active_agent_name}]: {response.content}")
     <tr>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/GustavoBaranda">
-          <img src="https://github.com/GustavoBaranda.png?size=64" width="64" height="64" alt="@GustavoBaranda" /><br />
+          <img src="https://avatars.githubusercontent.com/u/99224470?v=4&s=100" width="64" height="64" alt="@GustavoBaranda" /><br />
           <sub><b>@GustavoBaranda</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/KeuqS">
-          <img src="https://github.com/KeuqS.png?size=64" width="64" height="64" alt="@KeuqS" /><br />
+          <img src="https://avatars.githubusercontent.com/u/50778230?v=4&s=100" width="64" height="64" alt="@KeuqS" /><br />
           <sub><b>@KeuqS</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/mehdimirzafaruk">
-          <img src="https://github.com/mehdimirzafaruk.png?size=64" width="64" height="64" alt="@mehdimirzafaruk" /><br />
+          <img src="https://avatars.githubusercontent.com/u/78604694?v=4&s=100" width="64" height="64" alt="@mehdimirzafaruk" /><br />
           <sub><b>@mehdimirzafaruk</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/wzd8888">
-          <img src="https://github.com/wzd8888.png?size=64" width="64" height="64" alt="@wzd8888" /><br />
+          <img src="https://avatars.githubusercontent.com/u/324454403?v=4&s=100" width="64" height="64" alt="@wzd8888" /><br />
           <sub><b>@wzd8888</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/kudala-bharani">
-          <img src="https://github.com/kudala-bharani.png?size=64" width="64" height="64" alt="@kudala-bharani" /><br />
+          <img src="https://avatars.githubusercontent.com/u/121555407?v=4&s=100" width="64" height="64" alt="@kudala-bharani" /><br />
           <sub><b>@kudala-bharani</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/mikemikimike">
-          <img src="https://github.com/mikemikimike.png?size=64" width="64" height="64" alt="@mikemikimike" /><br />
+          <img src="https://avatars.githubusercontent.com/u/186855910?v=4&s=100" width="64" height="64" alt="@mikemikimike" /><br />
           <sub><b>@mikemikimike</b></sub>
         </a>
       </td>
@@ -199,158 +215,168 @@ print(f"[{response.active_agent_name}]: {response.content}")
     <tr>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/ganeshmshetty">
-          <img src="https://github.com/ganeshmshetty.png?size=64" width="64" height="64" alt="@ganeshmshetty" /><br />
+          <img src="https://avatars.githubusercontent.com/u/174030451?v=4&s=100" width="64" height="64" alt="@ganeshmshetty" /><br />
           <sub><b>@ganeshmshetty</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/krishna2707">
-          <img src="https://github.com/krishna2707.png?size=64" width="64" height="64" alt="@krishna2707" /><br />
+          <img src="https://avatars.githubusercontent.com/u/104905235?v=4&s=100" width="64" height="64" alt="@krishna2707" /><br />
           <sub><b>@krishna2707</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/jsdhwfmax">
-          <img src="https://github.com/jsdhwfmax.png?size=64" width="64" height="64" alt="@jsdhwfmax" /><br />
+          <img src="https://avatars.githubusercontent.com/u/185589469?v=4&s=100" width="64" height="64" alt="@jsdhwfmax" /><br />
           <sub><b>@jsdhwfmax</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/aazminu">
-          <img src="https://github.com/aazminu.png?size=64" width="64" height="64" alt="@aazminu" /><br />
+          <img src="https://avatars.githubusercontent.com/u/203570326?v=4&s=100" width="64" height="64" alt="@aazminu" /><br />
           <sub><b>@aazminu</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
-        <a href="https://github.com/HarshRajSinghania">
-          <img src="https://avatars.githubusercontent.com/u/40535627?v=4&s=64" width="64" height="64" alt="@HarshRajSinghania" /><br />
-          <sub><b>@HarshRajSinghania</b></sub>
+        <a href="https://github.com/ompatil1906">
+          <img src="https://avatars.githubusercontent.com/u/162890913?v=4&s=100" width="64" height="64" alt="@ompatil1906" /><br />
+          <sub><b>@ompatil1906</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
-        <a href="https://github.com/ompatil1906">
-          <img src="https://github.com/ompatil1906.png?size=64" width="64" height="64" alt="@ompatil1906" /><br />
-          <sub><b>@ompatil1906</b></sub>
+        <a href="https://github.com/sarantez">
+          <img src="https://avatars.githubusercontent.com/u/219886830?v=4&s=100" width="64" height="64" alt="@sarantez" /><br />
+          <sub><b>@sarantez</b></sub>
         </a>
       </td>
     </tr>
     <tr>
       <td align="center" valign="top" width="16.66%">
-        <a href="https://github.com/sarantez">
-          <img src="https://github.com/sarantez.png?size=64" width="64" height="64" alt="@sarantez" /><br />
-          <sub><b>@sarantez</b></sub>
-        </a>
-      </td>
-      <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/hyverysmart">
-          <img src="https://github.com/hyverysmart.png?size=64" width="64" height="64" alt="@hyverysmart" /><br />
+          <img src="https://avatars.githubusercontent.com/u/174257490?v=4&s=100" width="64" height="64" alt="@hyverysmart" /><br />
           <sub><b>@hyverysmart</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/Aaqibhafeezkhan">
-          <img src="https://github.com/Aaqibhafeezkhan.png?size=64" width="64" height="64" alt="@Aaqibhafeezkhan" /><br />
+          <img src="https://avatars.githubusercontent.com/u/292322256?v=4&s=100" width="64" height="64" alt="@Aaqibhafeezkhan" /><br />
           <sub><b>@Aaqibhafeezkhan</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/SumiRann1">
-          <img src="https://github.com/SumiRann1.png?size=64" width="64" height="64" alt="@SumiRann1" /><br />
+          <img src="https://avatars.githubusercontent.com/u/183981948?v=4&s=100" width="64" height="64" alt="@SumiRann1" /><br />
           <sub><b>@SumiRann1</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/jay23606">
-          <img src="https://github.com/jay23606.png?size=64" width="64" height="64" alt="@jay23606" /><br />
+          <img src="https://avatars.githubusercontent.com/u/4602056?v=4&s=100" width="64" height="64" alt="@jay23606" /><br />
           <sub><b>@jay23606</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/Iqranawaz-debug">
-          <img src="https://github.com/Iqranawaz-debug.png?size=64" width="64" height="64" alt="@Iqranawaz-debug" /><br />
+          <img src="https://avatars.githubusercontent.com/u/189026955?v=4&s=100" width="64" height="64" alt="@Iqranawaz-debug" /><br />
           <sub><b>@Iqranawaz-debug</b></sub>
+        </a>
+      </td>
+      <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/dbdefault">
+          <img src="https://avatars.githubusercontent.com/u/246079841?v=4&s=100" width="64" height="64" alt="@dbdefault" /><br />
+          <sub><b>@dbdefault</b></sub>
         </a>
       </td>
     </tr>
     <tr>
       <td align="center" valign="top" width="16.66%">
-        <a href="https://github.com/dbdefault">
-          <img src="https://github.com/dbdefault.png?size=64" width="64" height="64" alt="@dbdefault" /><br />
-          <sub><b>@dbdefault</b></sub>
-        </a>
-      </td>
-      <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/Erfouni">
-          <img src="https://github.com/Erfouni.png?size=64" width="64" height="64" alt="@Erfouni" /><br />
+          <img src="https://avatars.githubusercontent.com/u/232311059?v=4&s=100" width="64" height="64" alt="@Erfouni" /><br />
           <sub><b>@Erfouni</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/bercedev">
-          <img src="https://github.com/bercedev.png?size=64" width="64" height="64" alt="@bercedev" /><br />
+          <img src="https://avatars.githubusercontent.com/u/75228263?v=4&s=100" width="64" height="64" alt="@bercedev" /><br />
           <sub><b>@bercedev</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/Gokulnaath07">
-          <img src="https://github.com/Gokulnaath07.png?size=64" width="64" height="64" alt="@Gokulnaath07" /><br />
+          <img src="https://avatars.githubusercontent.com/u/69805954?v=4&s=100" width="64" height="64" alt="@Gokulnaath07" /><br />
           <sub><b>@Gokulnaath07</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/tyza66">
-          <img src="https://github.com/tyza66.png?size=64" width="64" height="64" alt="@tyza66" /><br />
+          <img src="https://avatars.githubusercontent.com/u/83948628?v=4&s=100" width="64" height="64" alt="@tyza66" /><br />
           <sub><b>@tyza66</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/rahul05ranjan">
-          <img src="https://github.com/rahul05ranjan.png?size=64" width="64" height="64" alt="@rahul05ranjan" /><br />
+          <img src="https://avatars.githubusercontent.com/u/11793455?v=4&s=100" width="64" height="64" alt="@rahul05ranjan" /><br />
           <sub><b>@rahul05ranjan</b></sub>
+        </a>
+      </td>
+      <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/MbappeWU">
+          <img src="https://avatars.githubusercontent.com/u/41976297?v=4&s=100" width="64" height="64" alt="@MbappeWU" /><br />
+          <sub><b>@MbappeWU</b></sub>
         </a>
       </td>
     </tr>
     <tr>
       <td align="center" valign="top" width="16.66%">
-        <a href="https://github.com/bfs2021">
-          <img src="https://github.com/bfs2021.png?size=64" width="64" height="64" alt="@bfs2021" /><br />
-          <sub><b>@bfs2021</b></sub>
-        </a>
-      </td>
-      <td align="center" valign="top" width="16.66%">
-        <a href="https://github.com/MbappeWU">
-          <img src="https://github.com/MbappeWU.png?size=64" width="64" height="64" alt="@MbappeWU" /><br />
-          <sub><b>@MbappeWU</b></sub>
-        </a>
-      </td>
-      <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/madhavidayma21">
-          <img src="https://github.com/madhavidayma21.png?size=64" width="64" height="64" alt="@madhavidayma21" /><br />
+          <img src="https://avatars.githubusercontent.com/u/98448374?v=4&s=100" width="64" height="64" alt="@madhavidayma21" /><br />
           <sub><b>@madhavidayma21</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/dannyward630">
-          <img src="https://github.com/dannyward630.png?size=64" width="64" height="64" alt="@dannyward630" /><br />
+          <img src="https://avatars.githubusercontent.com/u/71604164?v=4&s=100" width="64" height="64" alt="@dannyward630" /><br />
           <sub><b>@dannyward630</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/IENVYshanks">
-          <img src="https://github.com/IENVYshanks.png?size=64" width="64" height="64" alt="@IENVYshanks" /><br />
+          <img src="https://avatars.githubusercontent.com/u/139435017?v=4&s=100" width="64" height="64" alt="@IENVYshanks" /><br />
           <sub><b>@IENVYshanks</b></sub>
         </a>
       </td>
       <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/jamesyshd19-cmyk">
+          <img src="https://avatars.githubusercontent.com/u/335269212?v=4&s=100" width="64" height="64" alt="@jamesyshd19-cmyk" /><br />
+          <sub><b>@jamesyshd19-cmyk</b></sub>
+        </a>
+      </td>
+      <td align="center" valign="top" width="16.66%">
         <a href="https://github.com/jwalith4418-Mj">
-          <img src="https://github.com/jwalith4418-Mj.png?size=64" width="64" height="64" alt="@jwalith4418-Mj" /><br />
+          <img src="https://avatars.githubusercontent.com/u/232281058?v=4&s=100" width="64" height="64" alt="@jwalith4418-Mj" /><br />
           <sub><b>@jwalith4418-Mj</b></sub>
+        </a>
+      </td>
+      <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/helmipradita">
+          <img src="https://avatars.githubusercontent.com/u/50313181?v=4&s=100" width="64" height="64" alt="@helmipradita" /><br />
+          <sub><b>@helmipradita</b></sub>
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/curforever">
+          <img src="https://avatars.githubusercontent.com/u/77817413?v=4&s=100" width="64" height="64" alt="@curforever" /><br />
+          <sub><b>@curforever</b></sub>
         </a>
       </td>
     </tr>
   </tbody>
 </table>
 <!-- ALL-CONTRIBUTORS-LIST:END -->
+
+Earlier contributors whose GitHub accounts are no longer available: HarshRajSinghania, bfs2021.
 
 See the [full contributor graph on GitHub](https://github.com/GustavoBaranda/chatflow-agent/graphs/contributors) or check the [Contributing](#-contributing) section to join the project.
 
@@ -438,14 +464,14 @@ load_dotenv()
 
 These limits apply to one HTTP attempt. They are separate from a turn limit. The sleep between retries is outside the attempt timeout.
 
-* **`GeminiEngine(timeout_seconds=30.0)` bounds each attempt in total.** `generate_turn_async()` wraps the POST in `asyncio.wait_for(..., timeout=timeout_seconds)`. A slow or trickling response cannot outlast that value. A client the engine opens for that attempt is constructed with the same `httpx` timeout. Inside `async with runner:`, the shared pool has no client-wide timeout; each request passes `timeout=timeout_seconds`.
-* **`OpenAIEngine(timeout=60.0)` and `AnthropicEngine(timeout=60.0)` bound each HTTP operation, not the whole attempt.** The number is passed to `httpx.AsyncClient`, which applies it separately to connect, read, write, and pool. A response that keeps delivering bytes inside each read window can take longer than `timeout`.
-* **What is retried.** A read, write, or pool timeout raises `ProviderError` and is not retried. `ConnectError` and `ConnectTimeout` are retried. On Gemini, a total-attempt `asyncio.TimeoutError` is retried only when the attempt trace shows the connection was still opening and the request had not started to be sent. Retriable HTTP statuses are `429`, `500`, `502`, `503`, and `504`, plus `529` on Anthropic. One counter starts at 0 and is shared by those connect failures and statuses. While it is below `max_retries`, the engine waits and tries again. `max_retries` is a `GeminiEngine` constructor argument (default 3) and is fixed at 3 on `OpenAIEngine` and `AnthropicEngine`. That is one initial attempt plus at most 3 retries (4 attempts).
-* **The wait between attempts** is exponential backoff plus jitter, capped by `max_delay` (default 10 seconds), so the sleep never exceeds `max_delay`. On a status retry, a valid numeric `Retry-After` replaces the exponential base; Gemini also accepts an HTTP-date. An invalid, negative, or non-finite value is ignored. Connect retries do not read `Retry-After`. This sleep is not part of `timeout` or `timeout_seconds`.
-* **A whole turn** is bounded by keyword-only `Runner.run_async(..., turn_timeout=...)`. The limit starts once the turn holds the session lock, so queue wait does not count. It must be a positive finite number; `None` (the default) sets no limit. On expiry the turn's async work is cancelled, the session is restored, and `TimeoutError` is raised. It does not stop a synchronous (`def`) tool that has already started in its worker thread; the session stays fenced until that tool returns. See [Production Resilience & Concurrency](#production-resilience--concurrency). `Runner.run()` does not accept `turn_timeout`, so `CLIChannel` has no turn limit. `TelegramChannel` calls `run_async()` with no turn limit ([#238](https://github.com/GustavoBaranda/chatflow-agent/issues/238), [#239](https://github.com/GustavoBaranda/chatflow-agent/issues/239)). `WhatsAppChannel(llm_timeout_seconds=120.0)` applies that value as the turn limit after the lock is held; `None` or `inf` sets no limit, and `queue_timeout_seconds` bounds only the wait for the session.
-* **An injected `http_client` keeps its own `httpx` timeout, and the engine never closes it.** `OpenAIEngine` and `AnthropicEngine` then do not apply their `timeout` parameter to the request. `GeminiEngine` still wraps the attempt in `asyncio.wait_for(..., timeout=timeout_seconds)` and does not replace the timeout configured on that client, so the client's own limit can fire first.
+* **`GeminiEngine(timeout_seconds=30.0)` bounds each attempt in total.** `generate_turn_async()` wraps the POST in `asyncio.wait_for(..., timeout=timeout_seconds)`. A slow or trickling response cannot outlast that value. The value must be a finite number of seconds greater than 0; a boolean, `0`, a negative number, `None`, or a non-finite number raises `ConfigurationError`. A client the engine opens for that attempt is constructed with the same `httpx` timeout. Inside `async with runner:`, the shared pool has no client-wide timeout; each request passes `timeout=timeout_seconds`.
+* **`OpenAIEngine(timeout=60.0)` and `AnthropicEngine(timeout=60.0)` bound each HTTP operation, not the whole attempt.** The number is passed to `httpx.AsyncClient`, which applies it separately to connect, read, write, and pool. A response that keeps delivering bytes inside each read window can take longer than `timeout`. To bound the total duration of each single HTTP attempt (excluding retry backoff), pass the optional keyword-only `attempt_timeout_seconds` (positive finite number; default `None` preserves existing behavior). When it expires, the attempt is cancelled, `ProviderError` is raised, and the attempt is not retried.
+* **What is retried.** A read, write, or pool timeout raises `ProviderError` and is not retried. An `attempt_timeout_seconds` expiry on `OpenAIEngine` or `AnthropicEngine` also raises `ProviderError` and is not retried. `ConnectError` and `ConnectTimeout` are retried. On Gemini, a total-attempt `asyncio.TimeoutError` is retried only when the attempt trace shows the connection was still opening and the request had not started to be sent. Retriable HTTP statuses are `429`, `500`, `502`, `503`, and `504`, plus `529` on Anthropic. One counter starts at 0 and is shared by those connect failures and statuses. While it is below `max_retries`, the engine waits and tries again. `max_retries` defaults to 3: one initial attempt plus at most 3 retries (4 attempts). `GeminiEngine` takes it as a normal constructor argument. `OpenAIEngine` and `AnthropicEngine` take it only as a keyword argument, for example `OpenAIEngine(api_key=..., max_retries=1)`. A boolean, a negative number, or a non-integer raises `ConfigurationError`; `0` is allowed.
+* **The wait between attempts** is exponential backoff plus jitter. The exponential base is `base_delay` (default `1.0` seconds) and the sleep is capped by `max_delay` (default `10.0` seconds), so it never exceeds `max_delay`. `GeminiEngine` takes both as normal constructor arguments. On `OpenAIEngine` and `AnthropicEngine` both are keyword-only, for example `AnthropicEngine(api_key=..., base_delay=0.5, max_delay=4.0)`. A boolean, a negative number, or a non-finite number raises `ConfigurationError`; `0` is allowed. `max_delay` may be lower than `base_delay`. On a status retry, a valid numeric `Retry-After` replaces the exponential base; Gemini also accepts an HTTP-date. An invalid, negative, or non-finite `Retry-After` is ignored. Connect retries do not read `Retry-After`. This sleep is not part of `timeout`, `attempt_timeout_seconds`, or `timeout_seconds`.
+* **A whole turn** is bounded by keyword-only `Runner.run_async(..., turn_timeout=...)`. The limit starts once the turn holds the session lock, so queue wait does not count. It must be a positive finite number; `None` (the default) sets no limit. On expiry the turn's async work is cancelled, the session is restored, and `TimeoutError` is raised. It does not stop a synchronous (`def`) tool that has already started in its worker thread; the session stays fenced until that tool returns. See [Production Resilience & Concurrency](#production-resilience--concurrency). `Runner.run(..., *, turn_timeout=None)` forwards that same keyword-only limit to `run_async()`; the rollback happens on time, but `run()` can return later than the limit while an already-running synchronous tool finishes. `CLIChannel(..., *, turn_timeout=None)` forwards that keyword-only value to `run()` for every turn it dispatches, from the interactive loop and from `send_message()` ([#266](https://github.com/GustavoBaranda/chatflow-agent/issues/266)). `None`, the default, keeps the unbounded CLI turn. On expiry the CLI prints the timeout to stderr and reads the next line; the runner has already rolled the session back. A synchronous tool that already started keeps running, and `run()` waits for it as described for `Runner.run()` below. `TelegramChannel(..., *, turn_timeout=None)` forwards that keyword-only value to `run_async()` ([#239](https://github.com/GustavoBaranda/chatflow-agent/issues/239)). `None`, the default, keeps the previous unbounded dispatch. A positive finite value rolls the turn back on expiry and the bot sends `fallback_message`. Set it in production when `concurrent_updates` is `False` or tools are synchronous, so one stalled turn does not hold later updates; a synchronous tool that already started still fences only that chat. `WhatsAppChannel(llm_timeout_seconds=120.0)` applies that value as the turn limit after the lock is held; `None` or `inf` sets no limit, and `queue_timeout_seconds` bounds only the wait for the session.
+* **An injected `http_client` keeps its own `httpx` timeout, and the engine never closes it.** `OpenAIEngine` and `AnthropicEngine` then do not apply their `timeout` parameter to the request, while `attempt_timeout_seconds` (if set) still wraps each attempt in `asyncio.wait_for`. `GeminiEngine` still wraps the attempt in `asyncio.wait_for(..., timeout=timeout_seconds)` and does not replace the timeout configured on that client, so the client's own limit can fire first.
 
-`OpenAIEngine` and `AnthropicEngine` have no separate total-attempt timeout. Pass `turn_timeout` when the turn's async work must stop at a fixed wall-clock time.
+In short: `timeout` is `httpx`'s per-operation limit, `attempt_timeout_seconds` bounds a single HTTP attempt in total (without including backoff or retries), and `Runner.run_async(..., turn_timeout=...)` / `Runner.run(..., *, turn_timeout=...)` bounds the turn's async work across attempts, backoff, tools, and handoffs.
 
 ### Engine Resolution Precedence (`resolve_engine`)
 
@@ -627,9 +653,9 @@ Validation also applies when application code calls a decorated `Tool` directly,
 
 | Parameter / Exception | Default / Base | Description |
 | :--- | :--- | :--- |
-| `max_tool_iterations` (`Runner`) | `10` | Maximum tool-execution loops allowed in a single turn. |
-| `max_handoffs_per_turn` (`Runner`) | `5` | Maximum agent-to-agent transfers allowed within a single turn; when exceeded, records an error `ToolResult` (`is_error=True`) and skips remaining tool calls in that batch. |
-| `turn_timeout` (`run_async`) | `None` | Optional per-turn execution limit in seconds (starts after acquiring the session lock). |
+| `max_tool_iterations` (`Runner`) | `10` | Integer >= 1. Exhaustion raises `MaxIterationsError` and rolls back the turn. See the [0.5 migration guide](docs/MIGRATION_0.5.md). |
+| `max_handoffs_per_turn` (`Runner`) | `5` | Integer >= 0. A value of 0 disables handoffs. Maximum agent-to-agent transfers allowed within a single turn; when exceeded, records an error `ToolResult` (`is_error=True`) and skips remaining tool calls in that batch. |
+| `turn_timeout` (`run_async`, `run`) | `None` | Optional per-turn execution limit in seconds, keyword-only on both. `run()` forwards it to `run_async()`. It starts after acquiring the session lock. |
 | `ChatFlowError` | `Exception` | Base class for all custom exceptions in `chatflow_agent`. |
 | `ConfigurationError` | `ChatFlowError`, `ValueError` | Raised early on invalid agent, engine, provider, or endpoint configuration (e.g., unsupported provider, contradictory Gemini base_url, missing api_key for custom endpoint). |
 | `ProviderError` | `ChatFlowError` | Raised on LLM API errors, blocked responses, or malformed payloads (error excerpts capped at 1,000 chars). |
@@ -639,6 +665,7 @@ Validation also applies when application code calls a decorated `Tool` directly,
 | `AgentHandoffError` | `ChatFlowError` | Raised when a handoff targets an unknown or unauthorized agent (not declared in `current_agent.handoffs`). |
 | `ReentrantTurnError` | `ChatFlowError`, `RuntimeError` | Raised when a turn attempts to start another turn for the same session inline. |
 | `SessionDeletedError` | `ChatFlowError` | Raised when a running SQLite turn's session is deleted concurrently. |
+| `MessageDedupNotSupportedError` | `ChatFlowError` | Raised when `is_message_processed()` or `record_processed_message()` is called on a store that does not record message ids. |
 | `DependencyError` | `ChatFlowError` | Raised when an optional provider or channel package is not installed. |
 | `JsonCodecError` | `ChatFlowError` | Raised when session metadata or other JSON encoding cannot be completed without unsafe coercion. |
 
@@ -696,8 +723,8 @@ finally:
   * **Turns started from inside a turn:** code started by a turn (a tool, or a task or thread the tool starts) cannot start another turn of the same session while that turn is running: `runner.run_async()` / `runner.run()` raise `ReentrantTurnError` (a `RuntimeError`) instead of waiting for a lock the current turn may be waiting on. To queue a follow-up turn for the same session, call `runner.spawn_turn(session_id, message)`: it returns an `asyncio.Task` that runs after the current turn ends. Never await that task inside the turn that spawned it; await it (or read its exception) afterwards. Turns of other sessions can be awaited from a tool normally.
   * **Deleting a SQLite session:** `SQLiteSessionStore.delete()` and `clear()` do not wait for running turns. A turn running against `SQLiteSessionStore` when its session is deleted fails with `SessionDeletedError` and leaves no session rows behind; a turn waiting for that session starts a new, empty one. Deleting erases the SQLite session's data; it does not block its id, so a new message creates the session again. This deletion guard is specific to `SQLiteSessionStore` and must not be inferred for the in-memory `SessionStore`.
   * **SQLite and the event loop:** with a file-backed `SQLiteSessionStore`, session reads and writes made by the `Runner`, the WhatsApp webhook and Telegram's `/reset` run in a pool of 4 worker threads owned by the store, so a slow disk or a database locked by another writer does not stop other requests, sessions or timeouts. A SQLite call that has started cannot be interrupted: a cancelled or timed-out turn waits for its running write, rolls back, and only then raises (the timeout is detected on time but reported once the rollback is stored, up to `busy_timeout`, 10 s, per write while the database is locked). The WhatsApp webhook still acknowledges after its deduplication write, and answers HTTP 500 if the lock outlasts `busy_timeout` (Meta then retries). `SessionStore`, `:memory:` SQLite stores, subclasses and custom stores keep running on the event loop. This does not make one SQLite file safe for several workers or processes.
-  * **Turn time limit:** `await runner.run_async(session_id, message, turn_timeout=30)` limits the turn itself (keyword-only, seconds). The limit starts once the turn holds the session, so time spent waiting behind earlier turns of the same session does not count. When it expires the turn is cancelled, the session is restored to its state before the turn, and `TimeoutError` is raised. It must be a positive finite number; the default, `None`, sets no limit.
-  * **Synchronous tools after a timeout:** a synchronous (`def`) tool runs in a worker thread, and Python cannot stop a callable that has already started. The timeout and conversational rollback are still reported without waiting for that callable indefinitely, but the session remains fenced until the callable really returns or raises. Later turns of that session do not start while it is running; for channels, this residual-work wait counts toward `queue_timeout_seconds`. Other sessions continue normally. If the callable never finishes, the affected session remains fenced (bounded channel requests receive their configured queue-timeout fallback); use timeouts in the tool's own I/O and design side effects to be idempotent. Async tools remain cancellable normally.
+  * **Turn time limit:** `await runner.run_async(session_id, message, turn_timeout=30)` limits the turn itself (keyword-only, seconds). `runner.run(session_id, message, turn_timeout=30)` forwards the same limit. The limit starts once the turn holds the session, so time spent waiting behind earlier turns of the same session does not count. When it expires the turn is cancelled, the session is restored to its state before the turn, and `TimeoutError` is raised. It must be a positive finite number; the default, `None`, sets no limit. `CLIChannel(turn_timeout=...)` forwards one to `run()` for every turn it dispatches.
+  * **Synchronous tools after a timeout:** a synchronous (`def`) tool runs in a worker thread, and Python cannot stop a callable that has already started. With `Runner.run_async()`, the timeout and conversational rollback are still reported without waiting for that callable indefinitely, while the session remains fenced until the callable really returns or raises. With `Runner.run()`, rollback still occurs when `turn_timeout` expires, but closing its private event loop waits for the default executor where that callable runs, so `TimeoutError` is normally raised only after the callable returns or raises. On Python 3.10 and 3.11 that wait has no bound; on Python 3.12+ asyncio stops waiting after 300 seconds and emits a `RuntimeWarning`, so `run()` can then raise while the callable is still running. Later turns of that session do not start while it is running; for channels, this residual-work wait counts toward `queue_timeout_seconds`. Other sessions continue normally. If the callable never finishes, the affected session remains fenced (bounded channel requests receive their configured queue-timeout fallback); use timeouts in the tool's own I/O and design side effects to be idempotent. Async tools remain cancellable normally.
   * **WhatsApp:** each message has two separate limits. `queue_timeout_seconds` (default 120) bounds the wait behind earlier turns of the same session: if it expires, the user receives `fallback_message` and the turn is never run (the message is not added to the history and, as before, a Meta retry of the same `wamid` is discarded). `llm_timeout_seconds` (default 120) bounds the turn itself and starts once the turn holds the session: when it expires the turn is cancelled and rolled back and the user receives `fallback_message`. A reply can therefore take up to `queue_timeout_seconds + llm_timeout_seconds`. The logs tell the cases apart: `Session busy ...` (queue limit), `Turn timed out ...` (turn limit), `Dispatch backstop expired ...` (a `dispatch_async()` override that never reached `Runner.run_async()`), and `TimeoutError raised while dispatching ...` (a `TimeoutError` from the provider or other code, not a channel limit). `llm_timeout_seconds=None` or `inf` sets no turn limit.
 
 * **Meta Anti-500 Error Shield:** Meta's webhook infrastructure retries delivery aggressively if your endpoint returns HTTP 500. `WhatsAppChannel` catches any upstream LLM outages or rate limits, returns **HTTP 200** to Meta to prevent retry storms, dispatches the configured `fallback_message` to the user, and logs clean diagnostic details.
@@ -902,6 +929,7 @@ channel = TelegramChannel(
     fallback_message="Sorry, a temporary issue occurred. Please retry in a few moments.",
     concurrent_updates=True,  # Optional (False by default): process distinct chats concurrently
     max_retry_after_seconds=60.0,  # Optional (60.0 by default): abort RetryAfter waits exceeding this cap
+    turn_timeout=30.0,  # Optional (None by default): bound each turn; recommended in production
 )
 
 channel.attach(runner)
@@ -936,6 +964,49 @@ if __name__ == "__main__":
 
 ---
 
+## Testing your agents
+
+[`chatflow_agent.testing.ScriptedEngine`](src/chatflow_agent/testing.py) replays a fixed script of model turns ([#274](https://github.com/GustavoBaranda/chatflow-agent/issues/274)). Your tests run the real `Runner`, tools, handoffs, and session stores without calling a provider or needing an API key. It needs nothing beyond the core install and does not import a test framework.
+
+```python
+import pytest
+
+from chatflow_agent import Agent, Runner
+from chatflow_agent.testing import ScriptedEngine, call_tool, handoff_to, reply
+
+
+@pytest.mark.asyncio
+async def test_refund_goes_to_billing() -> None:
+    billing = Agent(name="Billing", instructions="Handle refunds.")
+    triage = Agent(name="Triage", instructions="Route users.", handoffs=[billing])
+
+    @billing.tool
+    def issue_refund(order_id: str) -> str:
+        return f"Refund issued for {order_id}."
+
+    engine = ScriptedEngine([
+        handoff_to("Billing"),
+        call_tool("issue_refund", order_id="A-17"),
+        reply("Your refund is on its way."),
+    ]).attach(triage, billing)
+
+    runner = Runner(starting_agent=triage)
+    response = await runner.run_async("user-1", "I want a refund for order A-17.")
+
+    assert response.active_agent_name == "Billing"
+    assert response.tool_calls_executed == ["transfer_to_billing", "issue_refund"]
+    assert response.content == "Your refund is on its way."
+    assert engine.remaining == 0
+```
+
+* **Steps:** `reply(text)` answers; `call_tool(name, **args)` calls one tool; `call_tools(call_tool(...), handoff_to(...))` requests several calls in one model turn; `handoff_to(agent_name, reason=None)` calls the current agent's handoff tool, with its name resolved when the step runs; `fail(exc)` raises `exc` from the engine, for example `ProviderError`; a callable `(agent, history) -> EngineTurnResult` runs your own logic.
+* **Attach it to the agents.** `engine.attach(*agents)` sets the engine on each agent. An engine attached to an agent wins over its `provider` and `base_url` and over `Runner(engine=...)`, so no request reaches a provider. Passing the engine only to `Runner(engine=...)` is not enough when an agent sets `provider` or `base_url`.
+* **Assertions:** `engine.calls` records each call's agent name and a copy of the history it received. `engine.remaining` counts unused steps. A call after the last step raises `ScriptExhaustedError`, an `AssertionError`, and the turn rolls back.
+* **Real tools.** Scripted tool calls run your tools, including argument validation. Their side effects are real, so replace external services in the tool itself.
+* **Order.** Steps are consumed in call order across every agent and session that shares the engine. For concurrent turns of different sessions, use one engine per session.
+
+---
+
 ## Usage Examples
 
 Ready-to-run reference scripts are available in the [`examples/`](examples/) directory:
@@ -953,7 +1024,7 @@ Ready-to-run reference scripts are available in the [`examples/`](examples/) dir
 
 ## Technical Documentation
 
-* **[Architecture Guide](docs/ARCHITECTURE.md):** Deep dive into the internal execution loop, message schemas, engine adapters, and session persistence.
+* **[Architecture Guide](docs/ARCHITECTURE.md):** Deep dive into the internal execution loop, message schemas, engine adapters, and session persistence. [Scope and limits](docs/ARCHITECTURE.md#scope-and-limits) states the current guarantees.
 * **[Migration Guide (0.3.4 → 0.4.0)](docs/MIGRATION_0.4.md):** Upgrade instructions, breaking changes, and new features in `0.4.0`.
 * **[Troubleshooting](docs/TROUBLESHOOTING.md):** Common errors and how to fix them (API keys, upgrades from `0.3.x`, optional extras, WhatsApp signatures, timeouts, SQLite locks).
 * **[Changelog](CHANGELOG.md):** Release history, new features, security advisories, and breaking changes.

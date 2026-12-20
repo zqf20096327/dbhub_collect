@@ -6,14 +6,14 @@ The Banjar word for *bored* — a deliberately boring full-stack starter.
 [![codecov](https://codecov.io/gh/maulanashalihin/dulak/graph/badge.svg)](https://codecov.io/gh/maulanashalihin/dulak)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Bun](https://img.shields.io/badge/runtime-Bun_1.4-black?logo=bun&logoColor=white)](https://bun.sh)
-[![Website](https://img.shields.io/badge/website-dulak.pages.dev-059669?style=flat&logo=astro&logoColor=white&labelColor=%230d1117)](https://dulak.pages.dev)
-[![npm](https://img.shields.io/npm/v/create-dulak?color=%23059669&label=create-dulak)](https://www.npmjs.com/package/create-dulak)
 
-A full-stack starter running entirely on **Bun**: **Hono** for HTTP,
-**bun:sqlite** for data, **Inertia v3** for server-driven UI with
-**in-process SSR** — no separate SSR server, it runs inside the same Bun
-process — with React, Svelte, and Vue templates. Auth, uploads,
-migrations, tests, Docker — wired end to end.
+A production-shaped, full-stack boilerplate: **Hono** (HTTP) + **bun:sqlite**
+(database) + **Inertia v3 / React 19** (server-driven UI with in-process SSR),
+running entirely on **Bun**, with a **beUI** motion UI ([beui.dev](https://beui.dev/),
+the `@beui` shadcn registry, components in `src/client/components/motion/`).
+Auth (register / login / logout / forgot-password /
+Google OAuth), roles, rate limiting, tus uploads, migrations, tests, and Docker
+are wired end to end.
 
 ```mermaid
 flowchart LR
@@ -34,85 +34,37 @@ flowchart LR
 
 ## Philosophy
 
-**Dulak** is the Banjar word for *bored* — and the name is the manifesto:
-code that is "boring" is the most valuable code there is. Boring here does
-not mean dull — it means **predictable**. No surprises, no clever tricks
-that require the next maintainer to reverse-engineer intent. Whoever comes
-later — human or AI agent — should be able to understand the code, change
-it, and not be afraid of breaking it.
+**Dulak** is the Banjar word for *bored* — the name is the philosophy. Every
+choice favors the next maintainer — human or AI agent — over cleverness:
 
-- **Deliberately boring.** Every choice trades "clever" for "obviously
-  right". When two ways of doing the same thing exist, only one is kept —
-  the simpler one. Route handlers are written inline in their route file
-  instead of being split into abstract controllers. Boring? Yes.
-  Followable at a glance? Far more.
-
-- **Zero-dependency where it's cheap.** Every dependency is a liability:
-  it must be upgraded, audited, and can break under you. When 60 lines of
-  our own code are enough, we write them: the rate limiter is hand-rolled
-  (`rate-limit.ts`), the Google OAuth client is plain `fetch` (no SDK),
-  CSS is vanilla by default, and the database layer is raw `bun:sqlite`
-  prepared statements — no ORM.
-
-- **One runtime, zero setup.** Not a PHP/Laravel-style stack — no separate
-  language runtime, package manager, web server, and database to install
-  and wire together before your first `php artisan serve`. The whole stack
-  is Bun: `Bun.serve` is the HTTP server, `bun:sqlite` is the database,
-  `Bun.build` is the bundler, `bun test` is the test runner, `bun install`
-  is the package manager. Setup is exactly three steps — install Bun,
-  scaffold with `bun create dulak`, run `bun run dev` — and you have a
-  running app with auth, migrations, SSR, and tests.
-
-- **One obvious way to do things.** Structure is standardized, on purpose:
-  routes only live in `routes/<feature>.routes.ts`, all SQL lives in
-  `db.ts`, environment variables are read only in `config.ts`. No
-  "structural creativity" — that is the point. When everyone writes the
-  same way, anyone can find anything.
-
-- **Discoverability as a contract.** Given a URL you can name the file
-  that owns it: `/login` → `routes/auth.routes.ts`, `/uploads` →
-  `routes/uploads.routes.ts`. Every URL lives in exactly one file, with
-  its GET render and POST actions together. Paste a broken URL and you
-  land in exactly one place — no guessing.
-
-- **Production-grade guardrails, not a production app.** The
-  infrastructure a deployed app needs — CSRF, rate limiting, security
-  headers, versioned migrations, graceful shutdown, Docker, CI — is wired
-  and tested from day one, not scaffolded. What is missing is your
-  business logic, and that is the point: you start from a skeleton that
-  already works, not one you have to harden.
-
-- **Boring versions, pinned, not chased.** A starter gets forked and
-  maintained for years — its dependencies decide how much forced
-  maintenance lands on the fork owner. "Current" does not mean "always
-  the latest": Dulak pins specific stable versions (Hono 4.x, Bun 1.4+,
-  Inertia v3) and upgrades only when there is a concrete reason. A pinned
-  version is a resting point, not a moving target that drags every fork
-  into an upgrade cycle.
-  - **No inherited rewrite churn.** A dependency whose next major is a
-    full rewrite strands the boilerplate on a legacy track with no upgrade
-    path.
-  - **Breaking changes become schedulable.** On a stable track, upgrades
-    are deliberate, documented migrations you can plan and test — not
-    emergency fixes when a beta dependency shifts under you.
-  - **A new major must prove itself.** It ships when there is a concrete
-    reason (security, ecosystem, maintenance), not because it is the
-    newest thing.
-
-
+- **Minimal dependencies.** Tailwind CSS v4 (via `@tailwindcss/cli`, no
+  PostCSS), a hand-rolled rate limiter and OAuth client instead of packages
+  that pin the stack, raw `bun:sqlite` instead of an ORM. Dependencies are a
+  liability; when a hand-rolled 60-line module does the job, it ships.
+- **One obvious way to do things.** A single structural convention (codified
+  in `AGENTS.md`): routes in `routes/<feature>.routes.ts` with handlers
+  inline, shared logic as flat modules, all SQL in `db.ts`, schema in
+  versioned migrations. No feature folders, no second way to do the same
+  thing.
+- **Discoverability as a contract.** Given any URL you can derive the file
+  that owns it: `src/server/routes/` mirrors URL namespaces, every URL lives
+  in exactly one file (GET renders + POST actions together), and new
+  features get their own `<feature>.routes.ts`. Tests run deterministically
+  (`bun test --isolate`). The repo is built to be extended safely by anyone.
+- **Production-shaped, not production.** The guardrails a deployed app needs
+  — migrations, CSRF, rate limiting, security headers, session rotation,
+  graceful shutdown, CI, Docker — are wired from day one, so you start with a
+  skeleton that is *shaped* like a production app. But it is not one: the
+  only pre-built feature is auth, and anything deployment-specific
+  (Redis-backed rate limiting for horizontal scaling, CDN, observability) is
+  a deliberate swap point. The product is yours to add by following the
+  conventions.
+- **Boring versions, current versions.** Hono 5.x (stable, runtime-agnostic),
+  Bun 1.4+. Upgrades are deliberate decisions, not defaults.
 - **Correctness over cleverness.** Synchronous, explicitly typed,
-  parameterized queries; fail-fast configuration; deterministic tests
-  (`bun test --isolate`). Prefer the boring implementation that is
-  obviously correct over the clever one that is hard to verify.
-
-- **Built for AI agents.** The "next maintainer" includes the agent
-  writing the next feature — which, in this project, is the main way the
-  code evolves. That is why conventions are codified where agents read
-  them (`AGENTS.md`), validation errors have exact, documented shapes
-  (TypeBox), mistakes fail at compile time (`strict` +
-  `noUncheckedIndexedAccess`), and the test suite runs deterministically
-  as the safety net. A codebase an agent can extend without inventing
-  conventions is a codebase that stays coherent.
+  parameterized queries, fail-fast config, documented decisions (see
+  "Notes / decisions" below). If a piece can't be explained in one sentence,
+  it doesn't belong in a starter.
 
 ## Quick start
 
@@ -123,25 +75,20 @@ cd my-app
 bun run dev          # http://localhost:4000
 
 # Or pick a template directly:
-bun create dulak@latest my-app --template svelte-vanilla
+bun create dulak@latest my-app --template svelte-tailwind
 ```
 
 ### Templates
 
 | Template          | Stack                              | Branch                    |
 | ----------------- | ---------------------------------- | ------------------------- |
-| `default`         | React 19 + vanilla CSS             | `main`                    |
-| `svelte-vanilla`  | Svelte 5 + scoped `<style>` CSS    | `template/svelte-vanilla` |
-| `vue-vanilla`     | Vue 3 + scoped `<style>` CSS       | `template/vue-vanilla`    |
+| `default`         | React 19 + Tailwind CSS v4         | `main`                    |
 | `svelte-tailwind` | Svelte 5 + Tailwind CSS v4         | `template/svelte-tailwind`|
-| `react-tailwind`  | React 19 + Tailwind CSS v4         | `template/react-tailwind` |
 | `vue-tailwind`    | Vue 3 + Tailwind CSS v4            | `template/vue-tailwind`   |
 
-The `default` template (this branch) uses React 19 with co-located vanilla
-CSS — no CSS framework. The `svelte-vanilla` and `vue-vanilla` templates
-use native scoped `<style>` blocks (Svelte/Vue SFCs). The `*-tailwind`
-templates add Tailwind CSS v4 (via `@tailwindcss/cli`, no PostCSS) with
-the same auth, roles, SSR, and test suite.
+All templates use Tailwind CSS v4 (via `@tailwindcss/cli`, no PostCSS) with
+beUI tokens, and share the same auth, roles, SSR, and test suite — only the
+client framework differs.
 
 ### Scripts
 
@@ -188,6 +135,7 @@ the same auth, roles, SSR, and test suite.
 | Variable | Default | Notes |
 | --- | --- | --- |
 | `PORT` | `4000` | In dev, auto-increments to the next free port if busy (prod fails fast) |
+| `HOST` | _(all interfaces)_ | Bind address — set `127.0.0.1` when a same-host reverse proxy fronts the app |
 | `APP_URL` | `http://localhost:4000` | Absolute base URL (email links, OAuth redirects) |
 | `DATABASE_PATH` | `./data/app.sqlite` | |
 | `SSR` | `true` | `false` ships an empty shell — client renders from scratch (no hydrate) |
@@ -260,8 +208,11 @@ src/
 │   ├── pages.ts            # explicit page registry (shared by SSR + bundle)
 │   ├── pages/              # Login, Register, Dashboard, ForgotPassword,
 │   │                       # ResetPassword, Admin, NotFound
-│   ├── components/         # Layout, AuthLayout, Field
-│   └── styles.css          # plain CSS, light/dark
+│   ├── components/         # Layout, AuthLayout, Brand, Field
+│   ├── tailwind.css        # @import tailwindcss + beUI @theme inline bridge + utilities
+│   ├── styles.css          # beUI theme CSS variables only (verbatim beui.dev/theme.css)
+│   ├── components/motion/  # beUI components (registry copy-paste source)
+│   └── lib/                # beUI helpers (ease, sound, utils, …)
 ├── shared/
 │   ├── types.ts            # User, Role, FlashData, SharedPageProps, Paginated
 │   └── inertia.d.ts        # InertiaConfig augmentation → typed props.auth
@@ -359,25 +310,35 @@ docker compose up -d --build
 - `./data` volume keeps the SQLite database across restarts; healthcheck hits
   `/health`.
 
-Alternatives: `bun build --compile` for a single binary, or plain
-`bun run start` behind your process supervisor (it handles SIGTERM
-gracefully). No Docker? Follow the
-[Linux VPS guide](https://dulak.pages.dev/deployment/vps/) — Bun +
-systemd + Cloudflare (origin rule or tunnel), no reverse proxy to
-install.
+Alternatives: plain `bun run start` behind your process supervisor
+(it handles SIGTERM gracefully), or — on a bare VPS with systemd —
+the AOT compiled binary (`bun compile`, needs Bun 1.5.0+ to build;
+see `prompts/deploy-systemd.md`). Note older Bun's
+`bun build --compile` produces bytecode executables that still run
+on the JIT, not AOT binaries.
 
 ## Styling
 
-**Vanilla CSS by design** (`src/client/styles.css`, ~6KB): design tokens via CSS
-variables, light/dark via `prefers-color-scheme`, no framework. Chosen to keep
-the starter zero-dependency and zero extra build steps — the CSS is bundled and
-content-hashed by the same `Bun.build` pipeline as the JS.
+**UI is beUI exclusively** — animated components from the `@beui` shadcn
+registry live in `src/client/components/motion/` (skill:
+`.agents/skills/beui`), styled with Tailwind CSS v4 utility classes directly
+in React components. No boilerplate-era design tokens remain.
 
-Adding **Tailwind v4** is a per-project decision — the boilerplate stays
-vanilla CSS by design. It is verified to work without PostCSS using only
-`@tailwindcss/cli` as a pre-build step; dark mode and existing CSS variables
-bridge cleanly. See the
-[Tailwind v4 setup guide](.llm-wiki/wiki/concepts/tailwind-v4-setup.md).
+The beUI theme (`https://beui.dev/theme.css`) is the single source: CSS
+variables in `src/client/styles.css`, bridged to Tailwind tokens via
+`@theme inline` in `src/client/tailwind.css`, so utilities like
+`bg-background`, `text-foreground`, `bg-card`, and `text-muted-foreground`
+auto-switch on dark mode via `var()` resolution — no duplicated values.
+
+Dark mode: an inline head script (`themeBoot` in `src/server/inertia.ts`,
+no-FOUC) sets `[data-theme]` and the `.dark` class on `<html>`; the `dark:`
+variant maps to both. Prefer token utilities over one-off `dark:` overrides.
+
+`src/client/styles.css` holds **only** beUI theme variables — no component
+CSS. Layout tweaks go through `className` on beUI components. The Tailwind
+CLI (`@tailwindcss/cli`) runs as a pre-build step in `src/server/assets.ts`
+(no PostCSS), outputting `src/client/.tailwind.css` which is imported before
+`styles.css` in `app.tsx`.
 
 ## Notes / decisions
 - **Bun 1.4+ required** — avatar upload uses `Bun.Image` (decode, resize,
@@ -406,9 +367,6 @@ bridge cleanly. See the
   relies on the Web `CompressionStream`, which is not reliably present in
   every Bun 1.3.14 context; `node:zlib` is. `busy_timeout = 5000` is set so
   concurrent writes wait instead of failing with SQLITE_BUSY.
-- Prefer Svelte, Vue, or Tailwind? `bun create dulak@latest my-app --template svelte-tailwind`
-  (or `react-tailwind` / `vue-tailwind`). The server side is adapter-agnostic —
-  Inertia v3 works with React, Svelte, or Vue. The Svelte template follows a
-  verified migration guide (Bun.build plugin, SSR, API mapping) in the
-  [Svelte 5 migration guide](.llm-wiki/wiki/concepts/svelte-5-migration.md);
-  the Vue template uses the same architecture (`vue-plugin.ts`, `@inertiajs/vue3`).
+- Prefer Svelte or Vue? `bun create dulak@latest my-app --template svelte-tailwind`
+  (or `vue-tailwind`). The server side is adapter-agnostic — Inertia v3
+  works with React, Svelte, or Vue.

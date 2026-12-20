@@ -15,15 +15,23 @@
 ```js
 import { open } from "lowdb";
 
-const init = { posts: [] }; // if db.jsonl is new
+// Reads db.jsonl, or creates it with init if it does not exist
+const init = { posts: [] };
 const db = open("db.jsonl", init);
 
+// Reads the data
+db.data.posts; // []
+
+// Changes the data: appends one line to db.jsonl
 db.update((draft) => {
   draft.posts.push({ title: "lowdb is awesome", views: 100 });
 });
 
-db.data.posts[0].title; // 'lowdb is awesome'
-db.data.posts[0].views = 0; // TypeError: lowdb: db.data is read-only
+// Reads with plain JavaScript: no query API
+db.data.posts.filter((post) => post.views > 50); // [{ title: 'lowdb is awesome', views: 100 }]
+
+// Changes outside db.update() throw, with the fix
+db.data.posts[0].views = 0; // TypeError: lowdb: db.data is read-only. To change it: db.update(…)
 ```
 
 `db.jsonl` after the update
@@ -61,6 +69,8 @@ When the process exits, it is compacted back to the data
 npm install lowdb
 ```
 
+Node 22 or later.
+
 ## Why lowdb
 
 An agent can write a JSON database, but it will ask you to choose: the file format, what a crash mid-write leaves, what a failed update does to the file. Then you maintain that code.
@@ -82,7 +92,7 @@ It is compacted back to the data alone when it gets too large, on `db.close()` a
 
 ### Open
 
-The second argument is the data to create the file with, if it does not exist. The data is always an object.
+Reads the file into `db.data`, or creates it with the second argument if it does not exist. The data is always an object.
 
 `:memory:` writes no file, for tests:
 
@@ -92,11 +102,17 @@ const db = open(":memory:", { posts: [] });
 
 ### Read
 
-`db.data` is the data, read-only: read it like any object, change it with `update` only.
+`db.data` is the data, read-only. It is plain JavaScript: no query API, read it with the methods you already know.
 
 ```js
+db.data.posts.find((post) => post.id === 1);
 db.data.posts.filter((post) => post.views > 50);
+db.data.posts.some((post) => post.tags.includes("lowdb"));
+db.data.posts.reduce((total, post) => total + post.views, 0);
+db.data.posts.toSorted((a, b) => b.views - a.views).slice(0, 10);
 ```
+
+Methods that change the array in place, like `sort` or `push`, throw: use `toSorted`, or change it with `update`.
 
 ### Update
 
@@ -148,10 +164,23 @@ db.close();
 ```
 
 ```js
-// Closed at the end of the block: for a script or a test
+// Closed at the end of the block: for a script or a test.
+// `using` needs Node 24: on Node 22, call db.close()
 {
   using db = open("db.jsonl", { posts: [] });
 }
+```
+
+### Module reloads (HMR)
+
+A dev server that reloads modules (HMR in Next.js, Vite…) runs `open` again while the first db still holds the file, which throws. Keep the db on `globalThis`, so a reload reuses it:
+
+```ts
+import { open, type Db } from "lowdb";
+
+const g = globalThis as { db?: Db<Data> };
+
+export const db = (g.db ??= open<Data>("db.jsonl", { posts: [] }));
 ```
 
 ## From v7 to v8

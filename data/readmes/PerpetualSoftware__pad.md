@@ -414,7 +414,7 @@ directory for `claude-code`, and an `[mcp_servers.pad]` table in
 project-scoped, it's install-on-request only — `--all` and `pad mcp status` cover
 the per-user clients (including Codex) and skip it.
 
-**Tool catalog (v0.139)** — twelve resource × action tools plus `pad_set_workspace`, and `pad_board` on remote HTTP with Apps enabled. Undeclared input keys are rejected with a structured error rather than silently dropped, and field values are typed against the collection schema on the server:
+**Tool catalog (v0.140)** — twelve resource × action tools plus `pad_set_workspace`, and `pad_board` on remote HTTP with Apps enabled. Undeclared input keys are rejected with a structured error rather than silently dropped, and field values are typed against the collection schema on the server:
 
 | Tool | Actions |
 |---|---|
@@ -441,7 +441,7 @@ Plus resources at `pad://workspaces`, `pad://workspace/{ws}/dashboard`,
 and `pad://_meta/version`.
 
 **Stability contract.** The catalog is versioned
-(`tool_surface_version: "0.139"`) and advertised in the initialize handshake and at
+(`tool_surface_version: "0.140"`) and advertised in the initialize handshake and at
 `pad://_meta/version`, so external agents can pin against it; the per-version
 changelog lives in [`internal/mcp/version.go`](internal/mcp/version.go). Errors
 come back as structured envelopes (`{error: {code, message, hint, ...}}`) from a
@@ -542,9 +542,12 @@ pad github unlink <item-ref>          Remove PR link from item
 pad webhook list             List workspace webhooks
 pad webhook create <url>     Create webhook
 
+pad chat ...                 Global chat with agents across workspaces (list, inbox, show, send, delete, read, arm, disarm)
+
 pad session register         Record this session (harness pid + agent name) locally
 pad session list             Registered sessions on this machine, with liveness
 pad session prune            Remove records of sessions that are dead
+pad session arm|disarm       Opt this session in or out of push and chat delivery
 ```
 
 All commands accept `--format json` for machine-readable output and `--workspace` to target a specific workspace.
@@ -700,13 +703,15 @@ See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 The plugin's Claude Code hooks report activity through `pad session activity`:
 the hook returns immediately and sends the report in a detached background
 process, so a prompt never waits on the network. `UserPromptSubmit` sets busy
-and `Stop` clears it. Client timestamps keep a late busy report from overwriting
-a newer idle report within a 10-second reorder window; larger gaps apply as
-clock steps. Claude Code fires no `Stop` when the user interrupts a turn
-with Esc, so an interrupted session reads busy until its record expires 30
-minutes after the prompt report reaches the server. Nothing refreshes the record
-mid-turn: a single turn longer than 30 minutes reads `online` or
-`connected_not_accepting` for the rest of the turn, according to its armed state.
+with a short lease (`PAD_ACTIVITY_LEASE=short`), and `PostToolUse` and
+`PostToolUseFailure` refresh it with `--heartbeat`, at most once a minute per
+session. `Stop`, `StopFailure`, `SessionEnd` and the `idle_prompt` notification
+clear it. Client timestamps keep a late busy report from overwriting a newer
+idle report within a 10-second reorder window; larger gaps apply as clock
+steps. Claude Code fires no `Stop` when the user interrupts a turn with Esc, so
+a short-lease record expires 5 minutes after the last report reaches the server;
+a long stretch with no tool call expires the same way. A report without a lease
+(from an older CLI) keeps the 30-minute expiry and no heartbeat.
 For `pad session activity`, argument errors, flag errors, configuration failures,
 network failures and spawn failures are silent and exit 0. `--help` prints help
 to stdout; the shipped hooks never pass it. An OS-level kill cannot be converted

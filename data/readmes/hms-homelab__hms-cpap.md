@@ -38,6 +38,7 @@ and shows you the data. It is a fully local-first experience.
 | BMC / React Health | Luna |
 | Löwenstein | Prisma Line (20A, 20C, 25S, 25ST), Prisma Smart (Max, Plus, Soft) |
 | Sefam | S.Box AUTO (1263R), SleepBox AUTO (1200R) |
+| Resvent | iBreeze 20A |
 
 **How each machine gets here**
 
@@ -49,8 +50,10 @@ and shows you the data. It is a fully local-first experience.
 | ResMed AirCurve 11 | ✅ after the night | ✅ live | ✅ live | ✅ live | ✅ live | Not tested yet |
 | Philips DreamStation 2 | ✅ after the night, through OSCAR | ✅ live, through OSCAR | ✅ after the night | ✅ after the night | ❌ | ❌ |
 | BMC / React Health Luna | ✅ after the night | ✅ live | ❌ | ❌ | ✅ after the night | Not tested yet |
-| Löwenstein prisma20A (Prisma Line) | ✅ after the night | Not tested yet | ❌ | ❌ | ❌ | ❌ |
-| Löwenstein Prisma Line (20C, 25S, 25ST), Prisma Smart | ✅ after the night | ❌ | ❌ | ❌ | ❌ | ❌ |
+| Löwenstein prisma20A (Prisma Line) | ✅ after the night | Not supported yet | ❌ | ❌ | ❌ | ❌ |
+| Löwenstein Prisma SMART max | ✅ after the night | ✅ live | ❌ | ❌ | ❌ | ❌ |
+| Löwenstein Prisma Line (20C, 25S, 25ST), other Prisma Smart models | ✅ after the night | Not tested yet | ❌ | ❌ | ❌ | ❌ |
+| Resvent iBreeze 20A | ✅ after the night | ✅ after the night | ❌ | ❌ | ❌ | ❌ |
 | Sefam S.Box, SleepBox | ✅ after the night | Not tested yet | ❌ | ❌ | Not tested yet | Not tested yet |
 
 ✅ live: charts update during therapy. ✅ after the night: the night arrives
@@ -60,19 +63,22 @@ yet shown on a real machine. What each machine gives you, and why:
 
 ## Features
 
-- **Dashboard** with the key numbers per night, 30-day trends, pressure gauges, and a per-night CpapDash Index (usage + AHI + leak in one number)
-- **Session detail** with 13 zoomable signal charts, event markers, and live view while you sleep (ResMed, Luna, and a DreamStation card whose files are not encrypted); a minute the machine did not measure is left empty, never drawn as 0
+- **Dashboard** laid out like the CpapDash app: the CpapDash Index as a ring (the 7-night average, last night beside it), AHI, usage and mask leak as gauges, the night's OAI, CAI, HI and RERA with their share of all events, a dot per event you can point at or tap to see its type, time and length, time in apnea, 30-day trends with tooltips, and the AI summary
+- **Session detail** with AHI, duration and events gauges (the events split by type, with the night's time in apnea), 13 zoomable signal charts, event markers, and live view while you sleep (ResMed, Luna, a Prisma SMART max through a Sleep Bridge Lite, and a DreamStation card whose files are not encrypted); a minute the machine did not measure is left empty, never drawn as 0
 - **Luna flow and pressure charts**, per minute, growing live while the night is written through a Sleep Bridge Lite
+- **Remote**: with one switch in Settings, a phone paired at home reads this hms-cpap from anywhere with the CpapDash app, through CpapDash's relay, encrypted from the phone to hms-cpap; nothing is kept in the cloud (needs the Remote plan or Pro on the CpapDash account; up to 3 hms-cpaps per account)
 - **DreamStation live flow** from a card whose files are not encrypted: flow, breathing rate and I:E while the session is open, the pressure chart saying "Pressure arrives when the session ends", and the delivered pressure after mask-off
 - **Events explorer**: every respiratory event across all nights, filterable by date, type, and duration
 - **PDF reports** for a date range, made for handing to your doctor
 - **Pulse oximetry**: Wellue O2Ring SpO2/HR overlay with ODI, imported by CSV upload
 - **Sleep Bridge Lite receiver**: a bridge on the SD card's wires sends every write to hms-cpap as the machine makes it, and the card's files are rebuilt here, live
 - **AirSense 11 over Bluetooth** (off by default): this computer pairs with the machine itself and reads its daily summary and its live night, no card involved, on macOS, Windows and Linux; a Mule & Miner in the same mode can send the night here instead
+- **Bluetooth nights that end when the machine says so**: a stream that drops and comes back leaves the night in progress; it is finished by the machine's own summary after therapy ends, never by a timer. A night cut short is pulled again from the machine's stored pages, and its menu on the Sessions page offers "Recover from the machine"
+- **Apple Watch** (off by default): sleep stages, blood oxygen, heart rate and breathing rate beside the CPAP night, sent from the iPhone by Health Auto Export; set up from the Devices page. The watch's blood oxygen is shown as spot readings, never turned into an ODI
 - **Philips DreamStation 2 over Bluetooth** (off by default): read after the night from this computer's Bluetooth or through a Mule & Miner, once a day at your time or when you ask
 - **Manual upload page**: drag in a CPAP `.zip` or O2Ring `.csv` from any browser, no shared network needed
-- **Home Assistant**: 47+ sensors via MQTT auto-discovery, or install it as an add-on and run it inside HA
-- **Equipment & supply reminders**: track mask, filters, tubing per profile; days-left sensors and due/overdue events for automations
+- **Home Assistant**: 47+ sensors via MQTT auto-discovery, or through the [CpapDash integration](https://github.com/hms-homelab/cpapdash-homeassistant) (no MQTT broker needed); install it as an add-on and run it inside HA
+- **Equipment & supply reminders**: track mask, filters, tubing per profile, each with its picture or icon; days-left sensors and due/overdue events for automations
 - **SleepHQ export** (off by default): forward each finished night to SleepHQ
 - **ResMed myAir comparison** (off by default, read-only): put ResMed's own nightly score next to CpapDash's
 - **LLM night summaries** (off by default): plain-language write-ups via Ollama or any OpenAI-compatible endpoint
@@ -93,7 +99,9 @@ that applies it all.
 
 ### Home Assistant add-on (easiest if you run HA)
 
-Settings -> Apps -> three dots -> Repositories, add:
+[![Add this repository to Home Assistant](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fhms-homelab%2Fhms-cpap-ha-addon)
+
+Or Settings -> Apps -> three dots -> Repositories, add:
 
 ```
 https://github.com/hms-homelab/hms-cpap-ha-addon
@@ -618,8 +626,10 @@ streams the night (Sleep Bridge, Mule & Miner) that is the first burst after
 the mask comes off on the stream and the files stop, a minute or two. An
 AirSense 11 or AirCurve 11 read over this computer's Bluetooth says `ON` when
 its stream starts and `OFF` when it ends. With a card read over WiFi or from a folder it is when
-the night is over: an hour with no growth, ResMed's own rule for a closed
-night, so a mask back on within it is the same night.
+the night is over, which the machine says itself: the STR.edf it writes at
+mask-off ends at the night's last data. A night with no such STR after an
+hour of no growth is partial: SleepHQ still gets it, but it is not
+announced as a completed night until an STR ends it.
 
 The times in these payloads are only as right as the zone hms-cpap runs in:
 the machine keeps local time, so set `TZ` on a Docker container (see

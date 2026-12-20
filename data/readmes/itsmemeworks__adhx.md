@@ -50,7 +50,7 @@ https://github.com/user-attachments/assets/56130b2a-1e79-4d70-85e9-177de0efdb91
 - **Home.** What your people saved that you haven't seen yet, full screen, one after another. Every post says why it's there (saved together, sent to you, a friend you watch a lot). Then it stops: "You're all caught up. Go touch grass."
 - **A real copy of everything.** Every save is downloaded once, at the best quality available (up to 4K), and served by your ADHX. Nothing streams from the networks at watch time, and nothing vanishes when they delete it.
 - **Search by what you remember.** Words, what's in the picture, sampled video frames, what's said in a video, and text on screen (that meme's caption, burned-in subtitles). Three open models do it on your own server, free: EmbeddingGemma 2, Whisper and Florence-2. No API key, no cloud bill.
-- **Faces and notes.** See which of your people saved what: their notes float up as the post plays, and a tap on the face shows everyone who saved it, reacted or watched. Saves are shared with your people by default; **Just for me** keeps one to yourself.
+- **Faces and notes.** See which of your people saved what: their notes float up as the post plays, and a tap on the face shows everyone who saved it, reacted or watched. A save marked **Just for me** keeps both the save and its note private.
 - **Reactions everywhere.** 😂 or "who sent this 💀" on any post. Reactions stay on the post, and **Channels → Reactions** plays everything your people reacted to.
 - **Send the file, not the link.** Straight to a friend's Home with a note, or out to WhatsApp, Messages or anywhere else as the actual video.
 - **Channels.** ADHX groups everyone's saves into rabbit holes and names them, and gives every friend a channel of everything they kept.
@@ -143,7 +143,13 @@ docker run -d --name adhx -p 3000:3000 -v adhx:/data ghcr.io/itsmemeworks/adhx
 docker logs adhx | grep setup
 ```
 
-Open the link it prints, add your email and pick your name: you're the owner. Then go to **Admin → Invites → Make a group link**, drop it in your group chat, and let people in as they pick their names. There's nothing to configure: ADHX makes its own secret and works out its own address. The first start also downloads the search models (about 800 MB) in the background.
+Open the private setup link from the log, add your email and pick your name. You're the owner. ADHX makes its own secret and remembers the address used for setup. The first start also downloads the search models (about 800 MB) in the background.
+
+**Invite your friends.** First check that a friend can reach the intended HTTPS address. Choose **Admin → Invites → Make a group link → Copy message**. Each friend opens the link in Safari or Chrome, chooses a name and taps **Join**. Confirm their name in the chat before you choose **Let them in**. They can open the feed straight away, without installing the phone app.
+
+People who join a group link start with **Just for me**. Turn it off on a save to share that save and its note. For one trusted recipient, **Invite one person** lets whoever claims the link in immediately. New saves from that account are shared by default. Each member can change their default under **Settings → You**. This leaves earlier saves unchanged.
+
+Group links expire after seven days or 25 requests. [Choose how friends reach your server](docs/self-hosting.md#sharing-without-a-vpn) before publishing anything. A private server can use a separate, access-controlled address for web invitations.
 
 **Rather have an AI do it?** Every guide here is written by hand, but you don't have to read them. Point your favourite coding agent (Claude Code, Codex, Cursor, Gemini CLI …) at this repository and ask it to set ADHX up on your server. [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) and the deploy recipes tell it everything it needs, from the installer to the Mac helper.
 
@@ -222,7 +228,7 @@ Where next:
 | Understand database indexes, query performance and growth limits                                               | [Database performance](docs/database-performance.md)                             |
 | Know exactly what your server stores and who can see it                                                        | [Privacy](PRIVACY.md)                                                            |
 
-Kept media and shared post previews can be opened by anyone who can reach your server and knows the address. Invites and the email allowlist protect accounts, not playback, so put it on a private network or VPN if that's the boundary you want.
+Anyone who can reach the server and knows a shared post's address can open its preview and kept files. The email allowlist controls account creation. Keep your server on a private network or put an access check in front of every public route, including media.
 
 A new ADHX stays out of search engines: robots.txt turns crawlers away, the sitemap is empty and every page says `noindex`. Shared links still open, and still unfold into a card in chats. To be found, the owner turns on **Show up in search engines** in Admin → System → Settings (`PUBLIC_PAGES=on`). A server that already had a public channel before this switch existed keeps being listed after the upgrade, and shows the switch On.
 
@@ -260,7 +266,7 @@ The page refreshes itself every 15 seconds, and the **System** menu entry shows 
 - **Phone:** share from any app to **ADHX** with the [phone apps](#phone-apps).
 - **Web:** paste a link anywhere in ADHX, or press **Paste**.
 - **Desktop:** the [browser extension](extension/README.md) adds a toolbar button, a right-click item and `⌘⇧A` / `Ctrl+Shift+A`.
-- **iPhone without the app:** **Settings → Add to the iOS share menu** walks you through a three-step Shortcut.
+- **iPhone without the app.** Paste a link, or use the [optional Shortcut](docs/install-phone-apps.md#iphone).
 - **Anywhere:** put your address in front of a link, as in `https://adhx.example.com/https://www.youtube.com/watch?v=…`.
 - **X bookmarks:** connect X once in Settings and new bookmarks arrive about every hour ([setup](docs/self-hosting.md#x-bookmark-sync-optional)).
 
@@ -268,21 +274,17 @@ Short share links (`pin.it`, Reddit's `/s/` links, `on.soundcloud.com`, `youtu.b
 
 ## Phone apps
 
-ADHX Share for iPhone and Android puts ADHX in your phone's share menu and plays Home, Channels and Live full screen. It reacts, searches, sends the real file, explains why each post is there, invites people, changes your picture (photo or selfie, cropped on the phone) and turns sideways for watching. The phone only ever talks to your own ADHX; it never opens the website.
+Open your invitation in Safari or Chrome. Once you can see the feed you can watch, search, react and paste a link. Your friends can try ADHX before installing anything.
 
-**Connect it** in one of two ways:
+To get **Share → ADHX** in other apps, tap **Add ADHX to Share** in the feed or open **Settings → Phone app**.
 
-- **Sign in with email:** type your ADHX's address and your email, then the 6-digit code it sends you. This needs [sign-in emails](docs/self-hosting.md#sign-in-links) to be set up.
-- **Pairing code:** on your computer, open **Settings → Phone app → Show the code** and scan it, or type the address and the 8-character code. Joining from an invite link? The code is on the "You're in." screen.
+1. Install the option your host offers. On iPhone look for TestFlight or the App Store. On Android look for Google Play or **Install from Chrome**. Store links appear only when configured.
+2. For the native app, return to that browser and tap **Open the ADHX app**. In ADHX, tap **Connect this phone**. Confirm your name in the browser where you joined.
+3. Pick **Watch with sound** or **Start muted**. In another app, share a post to **ADHX**, check who can see it and save. In ADHX you can send the video file to another app.
 
-**Install it.** The apps aren't in the stores, so [Install the phone apps](docs/install-phone-apps.md) walks you through it, step by step:
+[Install the phone apps](docs/install-phone-apps.md) covers the web share target on Android, an optional iPhone Shortcut, manual downloads, email and pairing codes. [Server setup](docs/self-hosting.md#phone-installation) explains which links to offer. A separate invitation gateway must support phone access explicitly.
 
-- **Android:** download `adhx-<version>.apk` from the [latest release](https://github.com/itsmemeworks/adhx/releases/latest), allow your browser to install it, done. [Obtainium](https://github.com/ImranR98/Obtainium) can watch for updates.
-- **iPhone, anywhere:** TestFlight, once whoever runs your ADHX sets it up (Settings → Phone app shows the link).
-- **iPhone in the EU:** [AltStore PAL](docs/install-phone-apps.md#iphone-in-the-eu), Apple's own install prompts, no weekly refresh. Needs a one-time listing by the owner.
-- **iPhone everywhere else:** [SideStore](docs/install-phone-apps.md#iphone-everywhere-else) with your free Apple Account. It refreshes the app every week for you.
-
-Code: [`apps/ios`](apps/ios/README.md) and [`apps/android`](apps/android/README.md). The API they use: [phone app spec](docs/specs/phone-app.md).
+Code and API details are in the [iPhone guide](apps/ios/README.md), [Android guide](apps/android/README.md) and [phone app spec](docs/specs/phone-app.md).
 
 ## Search from Claude and other agents
 

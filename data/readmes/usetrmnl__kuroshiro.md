@@ -74,6 +74,8 @@ volumes:
 - **Device Groups.** Put Devices of any model in a named Group that owns one set of Screens and Schedules; each member shows them rendered for its own panel, at its own pace.
 - **Devices.** Auto-provisioning, battery, Wi-Fi, firmware version, Qwiic sensor readings, logs, Sleep Mode, Special Functions, and a Device Simulator to poll as any Device without hardware.
 - **Alerts and metrics.** A sweep watches for low battery, offline Devices and failing fetches and notifies through an [Apprise](https://github.com/caronc/apprise-api) sidecar. `/metrics` serves Prometheus gauges.
+- **MCP Server.** Switch it on and a coding agent or desktop assistant you already run (Claude Code, Cursor) lists, reads, creates and changes your Plugins over the Model Context Protocol. It never shows the client a stored secret.
+- **Assistant.** No such client? Point Kuroshiro at any OpenAI-compatible server (OpenAI, OpenRouter, Ollama, LM Studio) and a chat page in the admin UI builds and changes Plugins for you with the same tools, showing every call and every render. Absent until you configure it.
 - **Mirroring.** Show what the official TRMNL cloud would show, on a Device Kuroshiro manages.
 
 ## Status
@@ -158,6 +160,13 @@ A Plugin: its Template with a live preview, Data Sources and source Recipe
     <source media="(prefers-color-scheme: dark)" srcset="packages/site/public/screenshots/plugin-dark.png" />
     <img src="packages/site/public/screenshots/plugin-light.png" alt="A Plugin: its Template with a live preview, Data Sources and source Recipe" />
   </picture>
+</p>
+
+The Assistant creating a Poll Plugin and changing it on request ([watch the 45-second recording](https://usetrmnl.github.io/kuroshiro/tour/assistant), made in real time with `deepseek-flash-latest` through OpenRouter)
+<p align="center">
+  <a href="https://usetrmnl.github.io/kuroshiro/tour/assistant">
+    <img src="packages/site/public/videos/assistant-demo.png" alt="The Assistant page: a conversation in which the Assistant has changed and rendered a weather Plugin" />
+  </a>
 </p>
 
 The Alerts page
@@ -274,6 +283,10 @@ An entry that is not a host name, an address or a CIDR range is ignored with a l
 
 Set `KUROSHIRO_ADMIN_PASSWORD` to make the admin UI and API ask for a password (scripts send `Authorization: Bearer <password>`); Devices, Webhook senders and scrapers never sign in. Unset, the admin UI is open.
 
+Set `KUROSHIRO_MCP_ENABLED=true`, or turn the switch on under Instance Settings (which wins over it), to start the [MCP Server](#mcp-server) at `/mcp`. It is off by default.
+
+Set `KUROSHIRO_ASSISTANT_BASE_URL` and `KUROSHIRO_ASSISTANT_MODEL`, with `KUROSHIRO_ASSISTANT_API_KEY` for a provider that asks for one, or enter them under Instance Settings (which win over them), to turn on the [Assistant](#assistant). It is absent until a base URL and a model are set.
+
 Set `KUROSHIRO_DEMO_MODE=true` in your `.env` to start with a furnished instance instead of an empty one — Kuroshiro seeds a showcase Device, Plugins and Screens the first time it boots against an empty database.
 
 To start postgres in docker you can run
@@ -332,6 +345,66 @@ Plugins pull outside data into a [Liquid](https://shopify.github.io/liquid/)-ren
 - **Webhook**: an external system `POST`s JSON to the Plugin's own token-secured URL, and Kuroshiro renders on arrival. Choose how each POST combines with what's already stored—replace outright (`standard`), recursively merge objects (`deep_merge`), or append to an array up to a configurable limit (`stream`).
 
 Don't want to build a Plugin from scratch? Search [trmnl.com](https://trmnl.com/recipes)'s Recipes by name, category and install count in the Recipe Gallery without leaving Kuroshiro, or paste a Recipe's id or URL, and Kuroshiro imports it as a ready-to-use Poll Plugin. For OG devices with a Qwiic sensor add-on attached, CO₂, humidity, pressure and temperature readings are parsed straight off the device's poll and exposed to every template as `sensors.*`—no extra setup required.
+
+---
+
+## MCP Server
+
+An AI client you run yourself can work on your Plugins through the [Model Context Protocol](https://modelcontextprotocol.io/): write a Template, look at the data it reads, fix it. Kuroshiro only answers the client's calls; the client, its model and the bill for it are yours ([ADR-0080](docs/adr/0080-an-mcp-server-inside-the-admin-api-lets-an-ai-client-work-on-plugins.md)).
+
+1. **Turn it on** under Instance → Instance Settings → MCP Server, or set `KUROSHIRO_MCP_ENABLED=true`. It is off by default, and `/mcp` answers `404` while it is.
+2. **Copy the client configuration** the same row then shows into your client, for Claude Code a `.mcp.json` in your project:
+
+   ```json
+   {
+     "mcpServers": {
+       "kuroshiro": {
+         "type": "http",
+         "url": "http://kuroshiro.local:3000/mcp",
+         "headers": { "Authorization": "Bearer YOUR_ADMIN_PASSWORD" }
+       }
+     }
+   }
+   ```
+
+   The `headers` line is only there when `KUROSHIRO_ADMIN_PASSWORD` is set: the MCP Server is a route of the admin API and asks for the same password, so the client's configuration holds it. Without an admin password, anyone who can reach the server can connect.
+
+| Tool | What it does |
+|---|---|
+| `list-plugins` | Lists every Plugin with its kind and the Devices it is assigned to |
+| `get-plugin` | Reads one Plugin whole: Templates, Data Sources, Plugin Fields, Field Values and settings |
+| `create-plugin` | Creates a Poll or Webhook Plugin, assigned to no Device |
+| `update-plugin` | Changes a Plugin. Each list sent is the whole set, so a Data Source left out is deleted |
+| `preview-plugin-data` | Shows what a Template can read, for the stored Plugin or a draft, and stores nothing |
+| `render-plugin` | Renders a Plugin, or a draft of it, to the image a Device would receive: its Device Model's size, dithered and in its Palette. Answers the Liquid error when a Template fails, and stores nothing |
+
+- **Redacted secrets.** Data Source header values, password Field Values and the Webhook Token are hidden from the client: `get-plugin` answers `__KUROSHIRO_REDACTED__` for them, `preview-plugin-data` answers `••••••••` for a password Field Value, and `__KUROSHIRO_REDACTED__` written back keeps the stored one. A secret typed into a Data Source's URL or body is not redacted and is sent as stored. Copy a Webhook URL from the Plugin's page.
+- **Only Plugins.** No tool deletes a Plugin or touches Screens, Plugin Assignments or Devices. A saved change does reach the Devices a Plugin is assigned to at their next render.
+
+---
+
+## Assistant
+
+A chat page in the admin UI where a language model you configure works on your Plugins with the six tools the [MCP Server](#mcp-server) has: ask for a Plugin, watch it being created, rendered and fixed, and open it from the conversation ([ADR-0081](docs/adr/0081-an-assistant-in-the-admin-ui-works-on-plugins-through-a-provider-the-admin-configures.md)). It is for the admin who runs no MCP client; the two are independent of each other.
+
+1. **Configure a provider** under Instance → Instance Settings → Assistant: a base URL, a model and, where the provider asks for one, an API key. Any server that speaks OpenAI-compatible chat completions with tool calling works:
+
+   | Provider | Base URL |
+   |---|---|
+   | OpenAI | `https://api.openai.com/v1` |
+   | OpenRouter | `https://openrouter.ai/api/v1` |
+   | Ollama | `http://<host>:11434/v1` |
+   | LM Studio | `http://<host>:1234/v1` |
+
+   The address is reached from Kuroshiro's server, not from your browser, so for a provider on the same machine as a Kuroshiro container use the host's address, not `localhost`. `KUROSHIRO_ASSISTANT_BASE_URL`, `KUROSHIRO_ASSISTANT_MODEL` and `KUROSHIRO_ASSISTANT_API_KEY` set the same three where Kuroshiro is started; a value saved in Instance Settings wins.
+2. **Test the connection** with the button in the same section. It says whether the model answered and accepts tools: a model without tool calling cannot be used.
+3. **Open "Assistant"** in the navigation, which is there once a base URL and a model are set, and ask.
+
+- **What is sent to the provider.** Your messages, Plugin Templates and whatever the tools read: Field Values that are not passwords, Data Source URLs and bodies, what a Data Source answered, a Webhook Payload, Device names (from `list-plugins`) and, when a Device is named for `preview-plugin-data`, its Sensors and `trmnl.device` values. With a hosted provider that is a third party. Data Source header values, password Field Values and the Webhook Token are redacted (`__KUROSHIRO_REDACTED__` from `get-plugin`, `••••••••` from `preview-plugin-data` for a password Field Value). A secret typed into a Data Source's URL or body is not, and is sent as stored. The API key stays on the server and is never shown again.
+- **Changes are saved without asking.** `create-plugin` and `update-plugin` act the moment the model calls them, and there is no undo. Every call is shown in the conversation with a link to the Plugin it touched, and a render shows its image. The model itself is told only that it rendered, or given the Liquid error.
+- **Only Plugins, and nothing is deleted**, as for the MCP Server.
+- **Nothing of a conversation is stored.** It lives in the browser tab and is gone on reload. A turn stops after twenty tool-call steps, or when you press "Stop". Kuroshiro counts no tokens: the provider's dashboard shows the spend.
+- **Behind a reverse proxy** that buffers responses, a reply arrives all at once instead of as it is written. Turn buffering off for `/api/assistant/chat`.
 
 ---
 

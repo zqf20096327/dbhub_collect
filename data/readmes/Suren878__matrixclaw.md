@@ -21,16 +21,18 @@ up again later without losing anything.
 
 ## Features
 
-- **One session, many clients.** Terminal TUI, Telegram bot, and any client of
-  the local HTTP API (an iOS Swift client package is included) share the same
-  sessions. Closing a client never ends a session.
+- **One session, many clients.** Terminal TUI, Telegram bot, a web client the
+  daemon serves itself, and any client of the local HTTP API (an iOS Swift
+  client package is included) share the same sessions. Closing a client never
+  ends a session.
 - **Many LLM providers.** OpenAI and OpenAI-compatible APIs, OpenAI Codex
   subscription (OAuth), Anthropic, Gemini, Qwen, and presets for DeepSeek,
   OpenRouter, Vercel AI Gateway, NVIDIA NIM, Hugging Face, NovitaAI, GMI Cloud,
   StepFun, Ollama Cloud, Kilo Code, xAI / Grok, Z.AI / GLM, MiniMax, Kimi,
   AiHubMix, plus custom endpoints. Provider and model are chosen per session:
-  `/provider` opens a provider's model picker, and **Default for new sessions**
-  sets the owner's default.
+  `/provider` opens a provider's model picker, **Default for new sessions**
+  sets the owner's default and **Fallback models** the models a run moves on
+  to when its model keeps failing.
 - **Tools with approvals.** File, shell, web and MCP tools pause before risky
   actions; allow / ask / deny rules per session or globally decide what asks.
   A denial with a reason goes back to the model instead of failing the run.
@@ -53,6 +55,9 @@ up again later without losing anything.
 - **Hooks.** Claude Code-compatible hooks (PreToolUse, PostToolUse, Stop,
   SessionStart, ...) from setup.json or a trusted project's
   `.matrixclaw/hooks.json`. See [Hooks](docs/HOOKS.md).
+- **Project checks.** `.matrixclaw/checks.json` declares a project's build,
+  test and lint commands and the files each covers; the agent runs exactly
+  those after changes they cover. See [Project checks](docs/CHECKS.md).
 - **Shell sandbox.** In `full_auto`, commands may write only the working
   directory, its `.git`, temporary directories and package caches (bubblewrap,
   Landlock or sandbox-exec). See [Shell sandbox](docs/SANDBOX.md).
@@ -70,20 +75,27 @@ up again later without losing anything.
 - **External agents.** Codex app-server and Claude Code sessions attach to the
   same session model.
 - **Todo list, memory and search.** `todo_write` tracks multi-step work;
-  `memory` keeps approved durable notes; `session_search` searches past
-  conversations. After a long session the agent files skill drafts and memory
-  suggestions, which stay quarantined until you approve them
-  ([Skills](docs/SKILLS.md)).
+  `memory` keeps approved durable notes, which every run sees as a one-line
+  index and reads or searches on demand; `session_search` searches what was
+  said in past conversations. After a long session the agent files skill
+  drafts and memory suggestions, which stay quarantined until you approve
+  them ([Memory](docs/MEMORY.md), [Skills](docs/SKILLS.md)).
 - **Web and browser.** `web_search` (DuckDuckGo, Tavily, Serper, SearXNG) and
   `web_fetch`; interactive browser tools through an MCP browser server.
 - **Voice.** Local TTS (Piper, Supertonic 3) and STT (Whisper.cpp), realtime
   speech-to-speech (Gemini Live, Grok Voice, OpenAI Realtime), and an optional
   Asterisk/SIP telephony gateway.
-- **MCP both ways.** Use MCP servers as tools, or expose MatrixClaw tools to
-  other MCP hosts.
+- **MCP both ways.** Use MCP servers as tools (stdio or http with headers or
+  an OAuth sign-in), read their resources and send their prompts; when many
+  servers bring many tools, runs load them on demand with `tool_search`. Or
+  expose MatrixClaw tools to other MCP hosts. See [MCP](docs/MCP.md).
 - **Automation.** Reminders and scheduled AI tasks, delivered to your clients.
-- **Usage ledger.** Token usage per generation (prompt, cache, output,
-  reasoning) in `/usage` and `/context`.
+- **Cost and spend limits.** Every generation is priced when it is recorded;
+  `/usage` sums cost and tokens per session (with its subagents), model and
+  day, `/trace` shows a run step by step, and session and daily spend limits
+  stop runs. See [Usage](docs/USAGE.md).
+- **Evals.** `matrixclaw eval run` measures the agent on a suite of real
+  tasks with a chosen model, on an isolated daemon. See [Evals](docs/EVALS.md).
 
 ## An alternative to OpenClaw, Claude Code, Codex and OpenCode
 
@@ -169,7 +181,9 @@ sending changes.
 2. Run `matrixclaw` again (or `matrixclaw tui [WORKDIR]`). It starts the daemon
    when needed and opens the terminal chat for the current directory.
 3. Ask for something. Approve or deny tool calls as they come up.
-4. Open your Telegram bot and continue the same session with `/sessions`.
+4. Open your Telegram bot and continue the same session with `/sessions`,
+   or open `http://127.0.0.1:8080/` in a browser and sign in with the API
+   token (`daemon.api_token` in setup.json); see [Web client](docs/WEB.md).
 
 Exiting the TUI closes only the terminal client; the daemon keeps running.
 `matrixclaw status` and `matrixclaw doctor` show what is configured and
@@ -223,9 +237,10 @@ visible in the other. These are client commands, not model tools.
 /undo, /rewind        revert the last run's file changes, or go back to a checkpoint
 /hooks                list hooks and trust a project's hook file
 /context              inspect, compact or clear the session context
-/usage                runs, steps and token usage
+/usage [days]         cost, cache savings and tokens by model and day; spend limits
+/trace [runs]         what the latest run did, step by step: calls, times, retries, cost
 /continue             continue the latest run with a fresh budget
-/budget               show or override the session's run budget
+/budget               show or override the session's run budget and spend limit
 /todo [clear]         show or clear the todo list
 /memory               durable assistant memory and suggestions awaiting approval
 /search <query>       search stored message history
@@ -309,7 +324,10 @@ database, lives in `~/.local/state/matrixclaw`. Edit setup with
 [`setup.example.json`](setup.example.json) for the file layout.
 
 The daemon API listens on loopback (`127.0.0.1:8080` by default) and refuses a
-non-loopback bind unless `MATRIXCLAW_ALLOW_REMOTE_HTTP=1` is set.
+non-loopback bind unless `MATRIXCLAW_ALLOW_REMOTE_HTTP=1` is set. The same
+address serves the web client; reach it from another machine through an SSH
+tunnel or a TLS reverse proxy ([Web client](docs/WEB.md#reaching-it-from-another-machine)),
+or turn it off with `daemon.web.enabled: false`.
 
 ## Architecture
 
@@ -317,6 +335,7 @@ non-loopback bind unless `MATRIXCLAW_ALLOW_REMOTE_HTTP=1` is set.
 flowchart LR
     TUI[Terminal TUI] --> API[Daemon HTTP API]
     TG[Telegram client] --> API
+    WEB[Web client] --> API
     IOS[Other API clients] --> API
     API --> CP[Control plane]
     CP --> CORE[Core: sessions, runs, approvals, tasks]
@@ -344,20 +363,24 @@ tool contract and API roles.
 | --- | --- |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | daemon, core, runs, modules, API, package map |
 | [docs/TELEGRAM.md](docs/TELEGRAM.md) | Telegram client, approvals, inline and guest mode, files, voice |
+| [docs/WEB.md](docs/WEB.md) | web client served by the daemon: sign-in, screens, remote access |
 | [docs/SUBAGENTS.md](docs/SUBAGENTS.md) | agent types, agent files, output schema, worktree children |
 | [docs/SANDBOX.md](docs/SANDBOX.md) | shell sandbox for `full_auto` |
 | [docs/GOALS.md](docs/GOALS.md) | `/goal`, check command, budgets |
+| [docs/USAGE.md](docs/USAGE.md) | prices, cost, spend limits, `/usage`, `/trace` |
 | [docs/HOOKS.md](docs/HOOKS.md) | Claude Code-compatible hooks, diagnostics after edits |
 | [docs/LSP.md](docs/LSP.md) | language servers and the `lsp` tool |
 | [docs/CHECKPOINTS.md](docs/CHECKPOINTS.md) | file checkpoints, `/undo`, `/rewind` |
 | [docs/REPO_MAP.md](docs/REPO_MAP.md) | `repo_map` tool |
 | [docs/SKILLS.md](docs/SKILLS.md) | skills library, session learning |
 | [docs/EXTERNAL_AGENTS.md](docs/EXTERNAL_AGENTS.md) | Codex and Claude Code runtimes, subagents |
-| [docs/MCP.md](docs/MCP.md) | MCP client and server |
+| [docs/MCP.md](docs/MCP.md) | MCP client and server, OAuth sign-in, resources, prompts, `tool_search` |
+| [docs/MEMORY.md](docs/MEMORY.md) | memory entries, the prompt's memory index, `session_search` |
+| [docs/EVALS.md](docs/EVALS.md) | `matrixclaw eval`, the task suite |
 | [docs/BROWSER.md](docs/BROWSER.md) | browser tools through MCP |
 | [docs/WEB_SEARCH.md](docs/WEB_SEARCH.md) | Web search, page reading and HTTP API requests |
 | [docs/VOICE.md](docs/VOICE.md) | local TTS/STT, realtime voice, telephony |
-| [docs/IMAGES.md](docs/IMAGES.md) | image generation and editing |
+| [docs/IMAGES.md](docs/IMAGES.md) | image generation and editing, images tools return |
 | [docs/STORAGE.md](docs/STORAGE.md) | storage module and Telegram files |
 | [docs/TODO_LIST.md](docs/TODO_LIST.md) | todo list |
 | [docs/TESTING.md](docs/TESTING.md) | testing strategy |

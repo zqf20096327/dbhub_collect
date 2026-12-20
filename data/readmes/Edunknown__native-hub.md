@@ -40,6 +40,12 @@ App data: `%APPDATA%\dev.nativehub.app` (database) and `%LOCALAPPDATA%\dev.nativ
 
 Download `NATIVE-HUB_<version>_x64-portable.zip`, unzip it anywhere (a USB drive works) and open `NATIVE HUB.exe`. Because the folder contains a file named `portable`, everything stays next to the executable: `data\` (database, downloads and WebView profile) and `Games\`. Requires WebView2, which ships with Windows 11. Delete the `portable` file to make it behave like the installed version. The optional GitHub token still lives in the Credential Manager of the current Windows user.
 
+### macOS
+
+Download `NATIVE.HUB_<version>_universal.dmg` (macOS 11 or later, Apple Silicon and Intel), open it and drag NATIVE HUB to Applications. It is not signed with an Apple Developer ID: the first time, macOS may refuse to open it; go to System Settings › Privacy & Security and click "Open Anyway" (or right-click the app › Open).
+
+On a Mac only the macOS builds each project publishes are installed (about 350 in the catalog; fewer for Intel). A Mac cannot open Windows games, so projects that only publish a Windows build show as "No Mac build". NATIVE HUB picks the build for your processor: universal or Apple Silicon on M-series Macs (Intel-only builds only when there is nothing else, through Rosetta 2) and universal or Intel on Intel Macs. It installs ZIP, tar and `.dmg` files (the image is mounted read-only, the app is copied and the image is unmounted; nothing runs). Games go to `~/Games/NATIVE HUB`; data to `~/Library/Application Support/dev.nativehub.app`; the GitHub token to the macOS keychain. "Add to Steam", Proton and the Steam Deck features are not in the Mac version.
+
 ## Documentation
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): analysis, architecture, risks, data model, adapters, security, folder layout and details of every phase. Spanish: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
@@ -52,13 +58,14 @@ Download `NATIVE-HUB_<version>_x64-portable.zip`, unzip it anywhere (a USB drive
 | Rust (`rustup`) | Tauri backend |
 | Microsoft C++ Build Tools + Windows SDK | Linking the Windows executable |
 | WebView2 | UI engine (ships with Windows 11) |
+| Xcode Command Line Tools (`xcode-select --install`) | Building on a Mac |
 
 ```powershell
 npm install                 # dependencies
 npm run dev                 # UI in the browser: http://localhost:1420
 npm run tauri dev           # desktop app (needs Rust and C++ Build Tools)
-npm run tauri build         # NSIS installer in target\release\bundle\nsis
-npm run catalog:update      # re-import Recompendium and check releases on GitHub
+npm run tauri build         # NSIS installer in target\release\bundle\nsis (on a Mac: .app and .dmg in target/release/bundle)
+npm run catalog:update      # re-import Recompendium (public JSON catalog + data repo) and check releases on GitHub
 npm run catalog:build       # only merge sources and check entries not reviewed in 12 h
 npm run catalog:covers      # resolve IGDB covers and screenshots (needs IGDB_CLIENT_ID / IGDB_CLIENT_SECRET)
 npm run catalog:funding     # donation links from each repository's FUNDING.yml ("Support the author")
@@ -74,7 +81,7 @@ Releases are built by GitHub Actions (`.github/workflows/release.yml`):
 2. Write the notes in `docs/releases/v<version>.md`. Its first paragraph is the summary the app shows in the update prompt.
 3. Push a tag: `git tag v<version> && git push origin v<version>`.
 
-The workflow runs the core tests, builds the signed installer, `latest.json` and the portable ZIP, and leaves everything in a **draft** release with the SHA-256 checksums. Nothing reaches users until the draft is published on GitHub.
+The workflow runs the core tests, builds the signed installer, `latest.json`, the portable ZIP, the AppImage and the universal macOS `.dmg`, and leaves everything in a **draft** release with the SHA-256 checksums. Nothing reaches users until the draft is published on GitHub.
 
 It needs two repository secrets: `TAURI_SIGNING_PRIVATE_KEY` (the contents of the updater private key, which never goes in the repo) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` (empty if the key has no password). To build by hand instead:
 
@@ -84,7 +91,7 @@ $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = ""
 npm run tauri build
 ```
 
-Every push and pull request runs `.github/workflows/ci.yml`: core tests on Windows and Linux, lint, type check and frontend build, catalog and adapter validation (`node scripts/check-catalog.mjs`) and a check of the desktop app on Windows.
+Every push and pull request runs `.github/workflows/ci.yml`: core tests on Windows, Linux and macOS, lint, type check and frontend build, catalog and adapter validation (`node scripts/check-catalog.mjs`) and a check of the desktop app on Windows, Linux and macOS.
 
 Layout: `src/` UI, `src-tauri/` desktop app, `crates/core/` Rust core (SQLite, releases, scanner, downloads, installation, updates, sync), `catalog/` catalog data and adapters, `scripts/` catalog generation.
 
@@ -107,7 +114,7 @@ Layout: `src/` UI, `src-tauri/` desktop app, `crates/core/` Rust core (SQLite, r
 ## Licenses and attribution
 
 - **Code.** NATIVE HUB's source code is under the [MIT license](LICENSE). The catalog data in `catalog/` is not: it keeps its own license, below.
-- **Catalog.** Includes data from [Recompendium](https://recompendium.com) under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license. The derived catalog (`catalog/`) is distributed under the same license; see [catalog/LICENSE.md](catalog/LICENSE.md).
-- **Covers.** Cover art comes from [IGDB](https://www.igdb.com). The catalog only stores IGDB image IDs; the app downloads each image from images.igdb.com the first time it is shown and caches it locally. The images belong to their publishers.
+- **Catalog.** Includes data from [Recompendium](https://recompendium.com) under the [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) license. Recompilations, ports, decompilations and mods come from Recompendium's open data ([catalogo.json](https://recompendium.com/datos/catalogo.json), [documentation](https://recompendium.com/en/datos/)); its data repository ([Nio03/unricopie](https://github.com/Nio03/unricopie)) fills in GitHub statistics and a few fields the JSON does not include. The app reads that catalog at startup at most once a day, with a local cache and conditional requests (ETag / Last-Modified), and anything new goes to the review queue. The derived catalog (`catalog/`) is distributed under the same license; see [catalog/LICENSE.md](catalog/LICENSE.md).
+- **Covers.** Cover art comes from [IGDB](https://www.igdb.com). The catalog only stores IGDB image IDs; the app downloads each image from images.igdb.com the first time it is shown and caches it locally. Games with no IGDB ID use the cover from Recompendium's catalog (also sourced from IGDB), downloaded once from recompendium.com. The images belong to their publishers.
 - **Linked projects.** Each recompilation or port belongs to its authors and has its own license; NATIVE HUB only links to and downloads their official releases.
 - **Game and console names.** They are trademarks of their respective owners. NATIVE HUB is not affiliated with any of them.

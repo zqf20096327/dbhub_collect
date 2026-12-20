@@ -13,6 +13,7 @@
   <img src="https://img.shields.io/badge/Vue-3.5-4FC08D?style=flat-square&logo=Vue.js" alt="Vue Version" />
   <img src="https://img.shields.io/badge/Kratos-v2-00ADD8?style=flat-square" alt="Kratos" />
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" />
+  <img src="https://img.shields.io/github/last-commit/tx7do/go-wind-uba?style=flat-square" alt="Last Commit" />
   <img src="https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square" alt="PRs Welcome" />
 </p>
 
@@ -481,7 +482,7 @@ cd backend
 # 构建入仓运维 CLI
 make ingest
 
-# 建 gw_uba 库表，并确保声明的 Routine Load 任务在跑（幂等；--wait 等 Doris 就绪）
+# 建 go_wind_uba 库表，并确保声明的 Routine Load 任务在跑（幂等；--wait 等 Doris 就绪）
 ./bin/uba-ingest -c app/core/service/configs apply --wait 5m
 
 # 观测：任务状态 / 位点延迟 / 错误计数；脚本声明了但没在消费 → 退出码 1

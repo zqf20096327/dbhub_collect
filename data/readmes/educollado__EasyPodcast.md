@@ -1,6 +1,6 @@
 # EasyPodcast
 
-[![Versión](https://img.shields.io/badge/versión-2.1.0-blue)](https://github.com/educollado/EasyPodcast/releases/latest)
+[![Versión](https://img.shields.io/badge/versión-2.3.0-blue)](https://github.com/educollado/EasyPodcast/releases/latest)
 [![PHP](https://img.shields.io/badge/PHP-8%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![SQLite](https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 [![Docker](https://img.shields.io/badge/Docker-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/educollado/EasyPodcast/pkgs/container/easypodcast)
@@ -11,6 +11,10 @@ Aplicación en **PHP + SQLite** para publicar un podcast con web pública, feed 
 > 📘 **[Manual de usuario de EasyPodcast](MANUAL_USUARIO.md)**
 >
 > Guía paso a paso para configurar el canal, publicar capítulos y utilizar todas las herramientas del panel.
+
+> 🧭 **[Mejoras propuestas y hoja de ruta](ROADMAP.md)**
+>
+> Ideas pendientes de evaluación para futuras versiones.
 
 ---
 
@@ -102,10 +106,10 @@ docker run -d \
   -v $(pwd)/data/audios:/var/www/html/audios \
   -v $(pwd)/data/images:/var/www/html/images \
   -v $(pwd)/data/cache:/var/www/html/cache \
-  ghcr.io/educollado/easypodcast:2.1.0
+  ghcr.io/educollado/easypodcast:2.3.0
 ```
 
-La etiqueta `2.1.0` fija esta release; usa `latest` si prefieres seguir automáticamente la versión estable más reciente. Ambas imágenes se publican para `linux/amd64` y `linux/arm64` sobre una base PHP/Apache fijada a una versión concreta, no sobre una etiqueta flotante. Así las actualizaciones de seguridad del contenedor pasan a ser cambios explícitos y revisables.
+La etiqueta `2.3.0` fija esta release; usa `latest` si prefieres seguir automáticamente la versión estable más reciente. Ambas imágenes se publican para `linux/amd64` y `linux/arm64` sobre una base PHP/Apache fijada a una versión concreta, no sobre una etiqueta flotante. Así las actualizaciones de seguridad del contenedor pasan a ser cambios explícitos y revisables.
 
 ## Otros servidores HTTP
 
@@ -138,8 +142,9 @@ La interfaz está disponible en español, catalán, alemán, inglés, francés, 
 - `feed.php` genera el RSS en tiempo real; `feed.xml` se regenera automáticamente tras cada cambio.
 - `rss_item_limit`: número máximo de episodios en el feed (`0` = sin límite).
 - Las **palabras clave (iTunes/iVoox)** se introducen separadas por comas en la configuración del podcast y se publican como `itunes:keywords` para los directorios compatibles.
+- Los **enlaces de apoyo** permiten configurar hasta cinco opciones HTTPS de donación o membresía por podcast; aparecen en la web pública y en el RSS como `<podcast:funding>`, y la API REST los expone mediante `funding_links` en `/api/v1/podcast`.
 - `home_items_per_page`: episodios por página en portada y búsqueda (mínimo 1, por defecto 20).
-- La publicación programada usa la hora local configurada en PHP y se activa en la siguiente petición web; los administradores pueden previsualizar episodios `scheduled` antes de su publicación.
+- La publicación programada usa la hora local configurada en PHP. Puede ejecutarse cada minuto mediante `tools/publish_scheduled.php`; la activación en la siguiente visita se conserva como respaldo y los administradores pueden previsualizar episodios `scheduled`.
 - Las imágenes incluidas en el contenido importado se adaptan al ancho del episodio sin deformarse, aunque el feed indique dimensiones fijas.
 
 ### SEO
@@ -150,6 +155,25 @@ La interfaz está disponible en español, catalán, alemán, inglés, francés, 
 - Datos estructurados JSON-LD (`PodcastSeries` en portada, `PodcastEpisode` en episodio).
 - `robots.txt` dinámico con URL del sitemap calculada desde `podcast.link`.
 - `sitemap.xml` estático regenerado automáticamente.
+
+### Publicación programada exacta
+
+El comando CLI publica de forma idempotente todos los episodios `scheduled` cuya fecha ya ha llegado, incluidos los de instalaciones Multipodcast:
+
+```bash
+cd /srv/www/aratospodcast.com/www
+php tools/publish_scheduled.php
+```
+
+Solo cuando publica algún episodio regenera `feed.xml`, `sitemap.xml` e invalida la caché. Un bloqueo no bloqueante evita solapamientos; si otra ejecución sigue activa, la nueva termina correctamente sin hacer cambios. La publicación activada por visitas continúa funcionando como respaldo.
+
+Para ejecutarlo cada minuto con cron, usa el mismo usuario que ejecuta PHP y verifica que su zona horaria coincide con la configurada para la web:
+
+```cron
+* * * * * cd /srv/www/aratospodcast.com/www && /usr/bin/php tools/publish_scheduled.php >> /var/log/easypodcast-scheduler.log 2>&1
+```
+
+Si la base de datos está fuera de la raíz, define su ruta en la propia entrada: `PODCAST_DB_PATH=/ruta/podcast.sqlite`. En Docker puede invocarse el mismo comando mediante `docker exec` desde el cron del host. Tras configurarlo, ejecuta una vez el comando manualmente y comprueba que devuelve el código `0` y el número de episodios publicados.
 
 ### Seguridad
 
@@ -227,6 +251,7 @@ Las imágenes y los audios importados se validan por su MIME real. Los ZIP solo 
 | `management` | Credenciales, rol global y configuración 2FA (TOTP) |
 | `management_podcasts` | Podcasts que puede gestionar cada usuario |
 | `social` | Enlaces a redes sociales aislados por podcast |
+| `podcast_funding_links` | Enlaces ordenados de donación o membresía aislados por podcast |
 | `pages` | Páginas estáticas por podcast con jerarquía padre/hijo |
 | `api_tokens` | Tokens de API aislados por podcast |
 | `estadisticas` | Datos brutos de descargas/reproducciones (7 días) |
@@ -290,6 +315,10 @@ Y actualiza `schema.sql` con `PRAGMA user_version = 27`.
 | 27 | Añade un idioma independiente para la portada y el panel global Multipodcast |
 | 28 | Activa el modo WAL y la optimización de concurrencia de SQLite |
 | 29 | Añade `oc_itunes_keywords` al podcast para publicar palabras clave en directorios RSS |
+| 30 | Añade transcripciones WebVTT de Podcasting 2.0 a los episodios |
+| 31 | Crea los capítulos interactivos asociados a episodio y podcast |
+| 32 | Añade enlaces e imágenes opcionales a los capítulos interactivos |
+| 33 | Crea enlaces de apoyo ordenados y aislados por podcast |
 
 ---
 
@@ -306,8 +335,11 @@ Y actualiza `schema.sql` con `PRAGMA user_version = 27`.
 ├── robots.php                       # robots.txt dinámico
 ├── sitemap.xml                      # Sitemap estático
 ├── track.php                        # Seguimiento de descargas
+├── transcript.php                   # Transcripciones WebVTT públicas
+├── chapters.php                     # Capítulos JSON Podcasting 2.0
 ├── admin.php                        # Login/logout admin
 ├── canonical_redirect.php           # Redirección canónica 301
+├── SERVIDORES_WEB.md                # Configuración para Apache, Nginx, OpenResty y Caddy
 ├── .htaccess                        # Reglas Apache
 ├── .htaccess.default                # Plantilla para regenerar .htaccess
 ├── schema.sql                       # Esquema de base de datos
@@ -344,6 +376,8 @@ Y actualiza `schema.sql` con `PRAGMA user_version = 27`.
 │   ├── episode_save_handler.php     # Validación y guardado de episodios
 │   ├── episode_query.php            # Consultas de episodios
 │   ├── episode_seo.php               # SEO de episodios
+│   ├── transcript_service.php       # Validación y preparación de WebVTT
+│   ├── chapter_service.php          # Validación y JSON de capítulos interactivos
 │   ├── upload_service.php           # Subida de audio/imagen e ID3
 │   ├── id3_service.php              # Metadatos ID3 para MP3
 │   ├── seo_helpers.php              # Canonical, URLs, meta description

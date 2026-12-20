@@ -93,6 +93,6 @@ QLens 对真 HDR 图（16bit+）走 **16F 物理直通**（scRGB 1.0 = 80nit）�
 - [构建与发布](docs/07-build.md) —— 依赖 / 编译 / 系统要求
 - [验证协议（Anchorlaw）](docs/08-anchorlaw.md) —— 任何声称必须有可验证的实践锚点 ★
 
-## 开源协议
+## 许可协议
 
 [LICENSE](LICENSE)

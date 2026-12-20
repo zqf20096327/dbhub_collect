@@ -17,6 +17,17 @@ A self-hosted alternative to SSRS or Power BI Report Server.
 
 *Ask an agent in plain language: it inspects your data sources, answers with the data, then builds and saves the report.*
 
+## What's new in version 10.3
+* **MCP server**: the AI agents are served to Claude, Copilot, Cursor and the other AI clients, with OAuth 2.1 and the rights of the user.
+* **Web schedules**: the users schedule their reports from the Web Report Server and manage them in *My schedules*.
+* **Guests and feedbacks**: access without account, links to an accounts portal, and feedbacks sent on a report result.
+* **Reports**: parallel execution of the models, partial results clearly reported, enumerated lists loaded on demand with descriptions of their values, column descriptions, links for the web addresses, old Excel files (XLS) read.
+* **Security**: encryption of the secrets with a certificate, variables of the installation, and many security fixes.
+
+**10.3.1**: web schedules available on a default installation, with their own panel; samples on a local SQLite database; fixes.
+
+See the [10.3](https://github.com/ariacom/Seal-Report/releases/tag/v10.3) and [10.3.1](https://github.com/ariacom/Seal-Report/releases/tag/v10.3.1) release notes for details.
+
 ## What's new in version 10
 * **MIT License**: free for everyone, including commercial and embedded use.
 * **AI Agents**: design reports, analyze data, manage data sources and schedules by chat, with your own provider (OpenAI, Azure OpenAI, Anthropic, or local models through Ollama).
@@ -32,12 +43,12 @@ See the [release notes](https://github.com/ariacom/Seal-Report/releases) for det
 * **Native Pivot Tables**: Drag and drop elements directly in a pivot table (cross tab) and display them in your report.
 * **HTML5 Charts**: Define and display chart series in two mouse clicks (support of ChartJS, ECharts, Plotly, ScottPlot and Gauge libraries).
 * **Maps**: Display the rows of a model having a latitude and a longitude on an interactive map, with colors, sizes and popups (OpenStreetMap, OpenTopoMap, OpenHikingMap, IGN or your own tiles).
-* **AI Agents**: Chat with role-based AI agents to design reports, analyze data, manage data sources, schedule executions or administer the server — using your own provider (OpenAI, Azure OpenAI, Anthropic or Ollama, including local models). AI tasks can also be embedded in reports.
+* **AI Agents**: Chat with role-based AI agents to design reports, analyze data, manage data sources, schedule executions or administer the server — using your own provider (OpenAI, Azure OpenAI, Anthropic or Ollama, including local models). The agents are also served to Claude, Copilot, Cursor and the other AI clients by the built-in MCP server (OAuth 2.1), with the rights of the user. AI tasks can also be embedded in reports.
 * **Fully responsive HTML rendering with the Razor engine**: Use the power of HTML5 in the report result (Bootstrap layout, responsiveness, table sorting and filtering). Customize your report presentation in HTML with Razor parsing.
 * **Excel and PDF**: Full control of your report result in Excel (ClosedXML library) or PDF (QuestPDF library). Several other formats are available (XML, JSON, Text, CSV) or can easily be customized.
 * **KPI and Widget Views**: Create and display your Key Performance Indicators in a single report.
-* **Web Report Server**: Publish your reports on the web (Windows and Linux with .NET).
-* **Report Scheduler**: Schedule report executions and generate results in folders, FTP/SFTP servers or SharePoint document libraries, or send them by email (SMTP, SendGrid or MS Graph) — integrated with the Windows Task Scheduler or available as a service.
+* **Web Report Server**: Publish your reports on the web (Windows and Linux with .NET). Users can schedule their reports from the web, send a feedback on a result, and an access without account can be given to guests.
+* **Report Scheduler**: Schedule report executions and generate results in folders, FTP/SFTP servers or SharePoint document libraries, or send them by email (SMTP, SendGrid or MS Graph) — integrated with the Windows Task Scheduler or available as a service. The users of the Web Report Server manage their own schedules.
 * **Drill down navigation and sub-reports**: Navigate in your report result to drill to a detail or to execute another report.
 * **Report Tasks & ETL**: Define tasks to perform your ETL or batch operations (data load, Excel load, file download from FTP or SFTP, zip, backup, data processing, etc.) or to trigger procedures from external assemblies.
 * **Native support of MongoDB**.
@@ -45,7 +56,8 @@ See the [release notes](https://github.com/ariacom/Seal-Report/releases) for det
 * **Low TCO (total cost of ownership)**: Designed for minimal ongoing maintenance.
 
 ## Built with Seal Report
-* **[Seal Open Data](https://sealopendata.fr/)**: a portal of French public data in production. It crosses the datasets of data.gouv.fr (territories, companies, housing, population...) in reports, maps and an AI agent, also served to Claude and the other MCP clients by the Seal MCP server.
+* **[Seal Open Data France](https://sealopendata.fr/)**: a portal of French public data in production. It crosses the datasets of data.gouv.fr (territories, companies, housing, population...) in reports, maps and an AI agent, also served to Claude and the other MCP clients by the Seal MCP server.
+* **[Seal Open Data UK](https://sealopendata.co.uk/)**: the same portal for England and Wales, with the public data of the ONS, HM Land Registry, Companies House and others joined up by district, LSOA and postcode.
 
 ## Quick Start
 1. **Install**: Download the latest setup from <a href="https://github.com/ariacom/Seal-Report/releases" target=_blank>GitHub Releases</a>.

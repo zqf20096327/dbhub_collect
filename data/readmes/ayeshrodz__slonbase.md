@@ -16,7 +16,7 @@
   <a href="https://github.com/ayeshrodz/slonbase/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/ayeshrodz/slonbase/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://github.com/ayeshrodz/slonbase/releases"><img alt="Release" src="https://img.shields.io/github/v/release/ayeshrodz/slonbase?display_name=tag&sort=semver&color=4f7a6c"></a>
   <a href="https://github.com/ayeshrodz/slonbase/pkgs/container/slonbase"><img alt="Docker image" src="https://img.shields.io/badge/ghcr.io-slonbase-4f7a6c?logo=docker&logoColor=white"></a>
-  <img alt="PostgreSQL 14+" src="https://img.shields.io/badge/PostgreSQL-14%2B-336791?logo=postgresql&logoColor=white">
+  <img alt="PostgreSQL 15+" src="https://img.shields.io/badge/PostgreSQL-15%2B-336791?logo=postgresql&logoColor=white">
   <img alt="Rust" src="https://img.shields.io/badge/Rust-1.89%2B-b7410e?logo=rust&logoColor=white">
   <a href="LICENSE"><img alt="Apache 2.0 license" src="https://img.shields.io/badge/license-Apache--2.0-4f7a6c"></a>
 </p>
@@ -76,8 +76,9 @@ can query, replicate, back up and scale with the tools you already trust.
   designer and a sign-in page you lay out yourself, with your name, colours and logo.
 - 🚀 **Fast where it matters.** Written in Rust with tokio and axum; filters compile to
   parameterized SQL that uses your indexes ([benchmarks](bench/README.md)).
-- 📦 **One static binary.** A 10 MB download (22 MB on disk) with the dashboard built in. Install it with
-  Docker, `.deb`/`.rpm` packages or a plain binary, and finish with a setup wizard.
+- 📦 **One static binary.** Everything, dashboard included, in one executable (see
+  [footprint](docs/benchmarks.md#footprint)). Install it with Docker, `.deb`/`.rpm` packages or a
+  plain binary, and finish with a setup wizard.
 
 ## Features
 
@@ -86,7 +87,7 @@ can query, replicate, back up and scale with the tools you already trust.
 <td width="50%" valign="top">
 
 **Data**
-- Base, auth and view collections, with 14 field types; live previews of views
+- Base, auth and view collections, with 16 field types; live previews of views
 - A filter language for queries and access rules: relation paths, `@request.*`, `@collection.*`
 - `expand`, back-relations, sorting and paging
 - `fields` with nested paths and plain-text `:excerpt`s of HTML, as in PocketBase
@@ -134,7 +135,8 @@ PostgreSQL), and its API stays compatible with [PocketBase](https://pocketbase.i
 that inspired it, so you can bring an existing app along. See also
 [how the two differ](https://slonbase.com/docs/slonbase-and-pocketbase/):
 
-- the PocketBase JavaScript and Dart SDKs work against slonbase as they are;
+- the PocketBase JavaScript SDK works against slonbase as it is (tested against PocketBase 0.43 in
+  CI; the Dart SDK uses the same API and is expected to work, but isn't tested);
 - most `pb_hooks` and `pb_migrations` files run unchanged;
 - `slonbase import-pocketbase` brings over collections, records, files and settings, with users'
   password hashes, so nobody has to reset a password.
@@ -185,10 +187,10 @@ repositories are described in the [installation guide](docs/installation.md#3-in
 From 2.7.0 the releases also carry **experimental** archives for
 [macOS (Apple silicon)](docs/installation.md#macos) and [Windows (x64)](docs/installation.md#windows),
 not signed, with a checksum and a build attestation for each.
-PostgreSQL isn't bundled: slonbase connects to any 14+ server, on the same machine, elsewhere,
+PostgreSQL isn't bundled: slonbase connects to any 15+ server, on the same machine, elsewhere,
 or a managed service.
 
-Then connect from your app with any HTTP client, or with the PocketBase SDKs, which work with
+Then connect from your app with any HTTP client, or with the PocketBase JavaScript SDK, which works with
 slonbase's API:
 
 ```js
@@ -224,7 +226,8 @@ anything it does, you can script too.
 ## Documentation
 
 The guides are also on the documentation site, with search:
-**[slonbase.com/docs](https://slonbase.com/docs/)**.
+**[slonbase.com/docs](https://slonbase.com/docs/)**, whose home page lists every guide in
+order. This is a selection of them.
 
 - [Quick start](docs/quickstart.md): from nothing to a running backend and a first request
 - [Features](docs/features.md): everything slonbase does, in one page
@@ -235,7 +238,7 @@ The guides are also on the documentation site, with search:
 - [Running in production](docs/deployment.md): reverse proxy, PostgreSQL, several instances,
   backups, monitoring, security
 - [API](docs/api.md): endpoints, collections, filters and rules, files, realtime
-- [Extending](docs/extending.md): JavaScript hooks and the Rust library
+- [Extending](docs/extending.md): JavaScript hooks, routes and cron jobs, and the [Rust library](docs/rust.md)
 - [Automations](docs/automations.md): steps that pass data on, run on a schedule or when a record changes, signed webhooks, and email templates
 - [Migrations](docs/migrations.md): collections and data changes in code
 - [Projects](docs/projects.md): several isolated installations, one database each, on one server
@@ -257,11 +260,12 @@ The guides are also on the documentation site, with search:
 | `slonbase import-pocketbase <pb_data or backup.zip>` | Import a PocketBase installation. |
 | `slonbase migrate up\|down\|create\|collections\|history-sync\|list ...` | Apply, revert or write [migrations](docs/migrations.md); `history-sync` forgets applied migrations whose files were deleted. |
 | `slonbase types` | Write `types.d.ts`: the hook API and each collection's records, [for your editor](docs/extending.md#types-for-your-editor). |
-| `slonbase project list\|create\|hosts\|delete ...` | Manage [projects](docs/projects.md); `hosts` shows or sets the host names a project is served on. `--project <name>` runs `superuser`, `import-pocketbase` and `migrate` on one. |
+| `slonbase project list\|create\|hosts\|delete ...` | Manage [projects](docs/projects.md); `hosts` shows or sets the host names a project is served on. `--project <name>` runs `superuser`, `import-pocketbase`, `migrate` and `types` on one. |
 | `slonbase rekey [--to <key>]` | Re-encrypt the settings of every installation with another [encryption key](docs/configuration.md#encrypting-the-settings), or remove the encryption. Stop every instance first. |
-| `slonbase decrypt-backup <backup> <archive.zip>` | Turn an encrypted [backup](docs/configuration.md#backups) back into its zip. |
+| `slonbase backup keygen` | Make an offline key for [backups](docs/configuration.md#backups): writes the identity file and prints the recipient to encrypt for. |
+| `slonbase decrypt-backup [--identity <file>] <backup> <archive.zip>` | Turn an encrypted [backup](docs/configuration.md#backups) back into its zip; `--identity` is for a backup encrypted for an offline key. |
 
-`slonbase --help` lists every option.
+[Every command and option](docs/cli.md) is on the command line page; `slonbase --help` lists them too.
 
 ## Performance
 
@@ -291,7 +295,10 @@ one machine and will differ on yours: the [bench README](bench/README.md) has th
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome; see
-[CONTRIBUTING.md](CONTRIBUTING.md). The quickest checks:
+[CONTRIBUTING.md](CONTRIBUTING.md). New here? Start with the issues labelled
+[`help wanted`](https://github.com/ayeshrodz/slonbase/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22)
+and the [roadmap](ROADMAP.md) of where help is welcome. Contributions stay under Apache 2.0, with
+a sign-off on each commit and no CLA. The quickest checks:
 
 ```sh
 cargo test                                                    # unit tests
@@ -306,9 +313,9 @@ Please report security problems [privately](SECURITY.md).
 slonbase is licensed under the [Apache License 2.0](LICENSE): free to use, modify, host and sell
 services around, with an explicit patent grant. The name and logo are covered by the
 [trademark policy](TRADEMARKS.md). Releases up to 2.3.0 were MIT. Contributions are accepted
-under a short [CLA](CLA.md) (you keep your copyright). Everything released under Apache 2.0 stays
-under it; the maintainer may in future offer separately licensed commercial features or hosted
-services, which is what the CLA makes possible. See [license and contributing terms](docs/licensing.md).
+under the same Apache 2.0 license, with a
+[sign-off](CONTRIBUTING.md#signing-off-your-commits) on each commit and no CLA: you keep your
+copyright, and your work stays under Apache 2.0. See [license and contributing terms](docs/licensing.md).
 
 The dashboard vendors Preact (MIT) and htm (Apache-2.0); their licenses are in
 [ui/app/vendor](ui/app/vendor). It ships the IBM Plex Sans and JetBrains Mono fonts (SIL

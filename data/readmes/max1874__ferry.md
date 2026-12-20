@@ -1,329 +1,130 @@
-<div align="center">
-  <img src="AppIcon.appiconset/icon_256x256.png" width="160" alt="Ferry app icon">
-  <h1>Ferry</h1>
-  <p><strong>Your devices, one timeline, on your own network.</strong></p>
-  <p>
-    <img alt="Go 1.26" src="https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&logoColor=white">
-    <img alt="iOS 26+" src="https://img.shields.io/badge/iOS-26%2B-111827?logo=apple">
-    <img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&logoColor=white">
-    <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-22c55e">
-    <img alt="No cloud account" src="https://img.shields.io/badge/cloud%20account-none-06b6d4">
-  </p>
-  <p><a href="#quick-start"><strong>Quick start</strong></a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="README.zh-Hans.md">简体中文</a></p>
-</div>
-
 <p align="center">
-  <a href="https://max1874.com/ferry/"><img src="docs/demo.en.gif" width="600" alt="A link sent from the iPhone shows up in the Mac's timeline, and the Mac sends back a photo"></a>
-  <br>
-  <sub>A recorded demo from <a href="https://max1874.com/ferry/">max1874.com/ferry</a>, where you can try it yourself.</sub>
+  <img alt="Go 1.26" src="https://img.shields.io/badge/Go-1.26-00ADD8?logo=go&amp;logoColor=white">
+  <img alt="iOS 26+" src="https://img.shields.io/badge/iOS-26%2B-111827?logo=apple">
+  <img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-3DDC84?logo=android&amp;logoColor=white">
+  <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-22c55e">
+  <img alt="No cloud account" src="https://img.shields.io/badge/cloud%20account-none-06b6d4">
 </p>
 
-## Deploy with your agent
+# Ferry
 
-Copy the prompt below and send it to an agent that can run commands on the computer where you want Ferry installed. It will guide the Docker deployment; you may need to approve installation or system permissions.
+[简体中文](README.zh-Hans.md) · [Quick start](#quick-start) · [Features](#features) · [Troubleshooting](#troubleshooting)
 
-```text
-Deploy Ferry with Docker on this computer so my phone and other computers on the same private network can use it. Carry out the deployment, not just describe the steps.
+Ferry is a shared chat for your own devices on a **trusted private network**. Send text, links and files through a browser; history and original files stay on your server. No cloud account or automatic clipboard monitoring.
 
-Read https://github.com/max1874/ferry/blob/main/README.md and check https://github.com/max1874/ferry/releases/latest. Use the latest stable release's Docker Compose bundle and its matching published image.
+**Send from one screen. Pick it up on another.**
 
-Check the OS, CPU architecture, Docker Engine and Compose v2, and whether Ferry is already installed. If dependencies are missing, explain what needs installing and get my approval. Preserve any existing deployment, configuration and data; back it up before an upgrade.
+[![Ferry Web demo from light to dark: photos, files, tags, search, editing, forwarding and timeline notifications](docs/demo.en.gif)](docs/demo.en.gif)
 
-For a new deployment, use a dedicated directory, keep the bundle's layout, configure persistent storage and a suitable private LAN IP, check the port is available, then pull and start Ferry. If several networks are plausible, ask which one my devices use. Keep Ferry on the trusted private network; do not expose it to the public Internet or disable the firewall.
+Photos, files and shared timelines, shown in light and dark themes.
 
-Check container status, logs and HTTP access through the chosen LAN address, and fix any deployment errors. Report the installed version, deployment directory, browser URL, and commands for stopping, starting, upgrading and backing up. Then guide me to Devices → Connect another device to scan the QR code and complete a text and file transfer. Distinguish checks you performed from anything still needing my phone or confirmation; do not claim cross-device success from a local check alone.
-```
+Recorded from the [integrated fork at c971627](https://github.com/Xalalau/ferry/commit/c97162793159664086475c2bcf2a6167116a7b25). Some demonstrated features are proposed separately and are not part of this presentation update; see the [capture scope](docs/readme-showcase.md).
 
-Prefer to run the commands yourself? Follow [Quick start](#quick-start).
+**[Get started with the Web app](#quick-start)** · [Get the native apps](#native-apps)
 
-## What is Ferry?
+<details>
+<summary><strong>Explore the desktop, phone layouts and light theme</strong></summary>
 
-Ferry is a self-hosted clipboard and file ferry for the devices on one trusted private network. It looks like a chat: everything you send lands in a single timeline that every joined device can read, so moving a link from your phone to your laptop is a paste and a copy, not an email to yourself.
-
-One Go process serves the Web app and the API, stores messages and device identities in SQLite, and keeps uploaded bytes in a local blob directory. Nothing leaves the network you run it on, and there is no account to create.
+[![Ferry on desktop in the dark theme](docs/images/features/showcase-desktop-dark.png)](docs/images/features/showcase-desktop-dark.png)
 
 <p align="center">
-  <img src="docs/screenshot-web.png" width="820" alt="The Ferry web timeline: a shared link, a shell command, a text file and an image, each labelled with the device that sent it">
+  <a href="docs/images/features/showcase-narrow-dark.png"><img src="docs/images/features/showcase-narrow-dark.png" width="280" alt="Ferry on a phone-sized screen in the dark theme"></a>
+  <a href="docs/images/features/showcase-narrow-light.png"><img src="docs/images/features/showcase-narrow-light.png" width="280" alt="The same shared timeline on a phone-sized screen in the light theme"></a>
 </p>
 
-## Why not just message yourself?
+[![Ferry on desktop in the light theme](docs/images/features/showcase-desktop-light.png)](docs/images/features/showcase-desktop-light.png)
 
-Because the round trip is the cost. A self-chat in a messaging app sends your clipboard to somebody else's servers, compresses your screenshots, and needs an account on every device. AirDrop needs both devices awake, unlocked and in the same room, and it has no history to scroll back through.
+Web captures with sample data; the narrow layouts are also Web. Lake photo: [“Mountains by the lake” by Georgia Dixon](https://commons.wikimedia.org/wiki/File:Mountains_by_the_lake_(Unsplash).jpg), CC0.
 
-| Area | Ferry behavior |
-| --- | --- |
-| Where content lives | One process you run, on hardware you own |
-| Account | None; a device joins with an optional shared password and gets a revocable token |
-| History | A persistent timeline, not a transfer that disappears when it lands |
-| Files | Stored and served as uploaded, up to 64 MB, no re-encoding |
-| Clipboard | Read and written only by your own paste shortcut and copy control |
-| Network | Loopback by default; LAN and all-interface listeners are explicit opt-ins; never a hostname or public address |
+</details>
 
-## A browser is all a device needs
+[Watch the Web demo](docs/demo.en.gif) · [Try the interactive demo](https://max1874.com/ferry/) · [Browse the feature gallery](docs/whats-new.md)
 
-Phones, tablets and computers join Ferry by opening its address in a browser. There is nothing to install on them. The Web app sends text, links, photos and files, copies a message with one tap, previews images and downloads files.
+## Features
 
-Native iOS and Android apps are optional. GitHub Releases include the Android APK; iOS is distributed separately. See [Native apps](#native-apps).
+- **Send and pick up.** Share text and links, edit messages, reply or delete in bulk.
+- **Move files.** Review photos and files before sending, browse images and play supported media. Downloads preserve the original bytes Ferry receives.
+- **Find things again.** Search, favorites, tags, filters and shared timelines keep your history organized.
+- **Make it yours.** Shared profiles, local themes, [local display time zones](docs/time-display.md), an optional app lock and notifications.
+- **Keep a copy.** Export a timeline or file group with its original attachments.
+- **Connect your tools.** Scoped API tokens and an optional Agent timeline for your own connector.
+
+These describe the current source. See the [user guide](docs/user-guide.md) for steps and platform limits, the [feature reference](docs/features.md) for details, and [release notes](https://github.com/max1874/ferry/releases) for each published version.
 
 ## Quick start
 
-You need one computer that stays on, with Docker and Docker Compose v2, on a 64-bit x86 (`amd64`) or ARM (`arm64`) system. You do not need to clone this repository or install Go.
+Choose one Docker option below. You need **Docker with Compose v2** on a computer that stays on. Start in a fresh directory for a new installation; [back up first](#upgrade-and-back-up) when updating an existing one.
 
-1. **Download the Compose files** from the [latest release](https://github.com/max1874/ferry/releases/latest) and enter their directory:
+### Install the published Docker image
 
-   ```bash
-   curl -fLO https://github.com/max1874/ferry/releases/download/v1.0.6/ferry-1.0.6-docker-compose.tar.gz
-   tar -xzf ferry-1.0.6-docker-compose.tar.gz
-   cd ferry
-   ```
+Download a **Compose bundle** from the [release page](https://github.com/max1874/ferry/releases/latest). It includes the deployment and backup files. Example for [v1.0.9](docs/releases/1.0.9.md):
 
-   The download holds `compose.yaml`, `.env.example` and `scripts/ferry-data.sh` for backups; keep that layout. It is not the program itself: Compose pulls the public image `ghcr.io/max1874/ferry:1.0.6` when Ferry starts.
-
-2. **Create your settings file:**
-
-   ```bash
-   cp .env.example .env
-   ```
-
-3. **Find this computer's LAN IP address.** It usually starts with `192.168.`, `10.` or `172.16.`–`172.31.`.
-
-   | System | Command |
-   | --- | --- |
-   | macOS | `ipconfig getifaddr en0` (Wi-Fi) or `ipconfig getifaddr en1` |
-   | Linux | `hostname -I` |
-   | Windows | `ipconfig`, then read "IPv4 Address" |
-
-4. **Write it into `.env`.** Change `FERRY_HOST_IP=127.0.0.1` to your address, for example:
-
-   ```dotenv
-   FERRY_HOST_IP=192.168.1.20
-   ```
-
-   Leaving `127.0.0.1` keeps Ferry reachable from this computer only.
-
-5. **Start Ferry:**
-
-   ```bash
-   docker compose up -d
-   docker compose logs ferry
-   ```
-
-   The log names the address to open, for example `open Ferry at http://192.168.1.20:42817 from devices on the same private network`.
-
-6. **Open that address in a browser** on this computer. The first device joins directly.
-
-## Your first transfer between two devices
-
-1. On the computer, choose **Connect another device** on the empty timeline, or open **Devices**. Ferry shows its address and a QR code.
-2. On your phone, join the same Wi-Fi or private network, then scan the code with the camera, or type the address into the browser.
-3. The phone joins directly. If you have set an access password, it asks for that password first.
-4. Paste some text on the phone and send it. It appears on the computer; choose **Copy** on the message.
-5. Send a photo or file from the computer. The phone previews images inline and downloads other files.
-
-Any joined browser can turn on the shared password in **Devices → Access password**. It gates only new devices; joined devices stay joined until revoked.
-
-Choose **Delete** on a message in the current source (**Recall** in published clients) and confirm to remove it from the server and updated devices. Any joined device can delete any message without a time limit; existing copies, downloads and backups remain outside deletion.
-
-To delete several messages at once, choose **Select messages** (**Select** on Android), pick the messages and confirm once. **Stop** lets the request already sent finish and starts no further one. Failed and unsent items stay selected for **Retry**; successful deletions are not repeated. This is in the current source, not yet in a published release or app. See [Message recall](docs/message-recall.md#recalling-several-messages-current-source).
-
-Scrolled up to read older messages? The ↓ above the composer takes you back to the newest one without sending your draft. New messages, including your own text or file sends, preserve your reading position until you return to the bottom. This is in the current source of the Web app and the native apps, not yet in a published release or app.
-
-The button beside **Ferry** at the top of the Web sidebar folds it into a column of icons and opens it again. On a desktop your browser remembers the choice; on a phone-width screen the full sidebar opens over the chat until you pick something or tap outside it. To see where your data is kept, hover over, focus or tap **Local** at the bottom of the sidebar (the server icon when folded). This is in the current source of the Web app, not yet in a published release.
-
-To send several files, pick them together or drop them onto the chat. In the iOS app, **+** offers **Photos**, for several photos and videos in the order you tap them, and **Files**. They wait above the message field until you press Send, then arrive in order, one message per file. If one fails, it stays queued with the rest, and the next Send continues from it without repeating what already arrived. This is in the current source of the Web app and the native apps, not yet in a published release or app.
-
-## Upgrade and back up
-
-For live recall, upgrade the server before updating native clients. Older clients may retain already loaded messages until reloaded or reconnected.
-
-Back up before every upgrade. From the deployment directory:
-
-```bash
-scripts/ferry-data.sh backup ../ferry-backup-$(date +%F).tar.gz
-```
-
-Then change only the version at the end of `FERRY_IMAGE` in `.env`, pull and recreate the container:
-
-```bash
-docker compose pull
+```sh
+curl -fLO https://github.com/max1874/ferry/releases/download/v1.0.9/ferry-1.0.9-docker-compose.tar.gz
+tar -xzf ferry-1.0.9-docker-compose.tar.gz
+cd ferry
+cp .env.example .env
 docker compose up -d
-docker compose logs --tail=100 ferry
+docker compose logs --tail=50 ferry
 ```
 
-To restore, name the archive and a new safety backup of the current data:
-
-```bash
-scripts/ferry-data.sh restore ../ferry-backup-2026-09-14.tar.gz ../before-restore.tar.gz
-```
-
-The tool briefly stops a running Ferry so SQLite and blobs are archived together, and refuses archives that contain anything other than Ferry's data. Restore writes the safety backup before it replaces the volume, and restarts Ferry only after a successful restore that began with Ferry running. Copy backups off the server; they contain messages, files, hashed device tokens and the password verifier.
-
-### Moving an existing source deployment to the image
-
-If you deployed Ferry from a `git clone` with `docker compose up --build`, upgrade in the same directory so Compose keeps the same volume:
-
-```bash
-scripts/ferry-data.sh backup ../ferry-backup-before-upgrade.tar.gz
-git pull --ff-only
-docker compose pull
-docker compose up -d
-docker compose logs --tail=100 ferry
-```
-
-If your `.env` sets `COMPOSE_FILE` to include `compose.build.yaml`, remove that file from the line first, keeping any override file, or Compose keeps building the source instead of using the image. Messages, files, device identities and the password carry over. To keep building from source instead, see [Build the image from source](#build-the-image-from-source).
-
-## Other ways to deploy
-
-### Try it on this computer only
-
-Skip steps 3 and 4 of the quick start. Ferry then listens on `http://127.0.0.1:42817`, which only this computer can open, and the Devices page tells you to use a LAN address before it shows a QR code.
-
-### Settings
-
-| Setting | Default | Meaning |
-| --- | --- | --- |
-| `FERRY_IMAGE` | `ghcr.io/max1874/ferry:1.0.6` | Image and version to run |
-| `FERRY_HOST_IP` | `127.0.0.1` | Host address Docker publishes the port on; must be loopback or private |
-| `FERRY_PORT` | `42817` | Port on the host and in the container |
-| `FERRY_TRUSTED_ORIGIN` | empty | Origin of your own TLS reverse proxy |
-| `FERRY_LISTEN_HOST` | the container's own IP | Address Ferry listens on inside the container |
-
-The default listener needs the container to have exactly one IP address, and startup fails otherwise. Set `FERRY_LISTEN_HOST=0.0.0.0` (or `::`) to listen on every interface of the container, for example when it joins a second Docker network. In a normal bridge container, `0.0.0.0` still reaches the outside only through the port published on `FERRY_HOST_IP`. With `network_mode: host` the container's interfaces are the host's, so every host interface the firewall allows can reach Ferry.
-
-### Behind a reverse proxy you already run
-
-To reach Ferry through a private domain with your own TLS proxy (for example on a VPN), set the one browser origin Ferry should accept. The proxy must forward the original `Host` header, which Caddy does by default. Requests whose `Host` or `Origin` names any other domain are still rejected. The proxy-to-Ferry hop is plain HTTP, so keep it on loopback or a private network. Where `reverse_proxy` points depends on where the proxy runs.
-
-**Proxy on the host, or a proxy container with `network_mode: host`.** Set `FERRY_TRUSTED_ORIGIN=https://ferry.example.com` in `.env`, keep `FERRY_HOST_IP=127.0.0.1`, and connect to the published port:
-
-```Caddyfile
-ferry.example.com {
-  reverse_proxy 127.0.0.1:42817
-}
-```
-
-**Proxy in its own bridge container.** Inside that container `127.0.0.1` is the proxy itself, so attach Ferry to the proxy's Docker network and use the service name. Ferry then has two IP addresses, so set both `FERRY_TRUSTED_ORIGIN=https://ferry.example.com` and `FERRY_LISTEN_HOST=0.0.0.0` in `.env`, and add a `compose.override.yaml` next to `compose.yaml`. Compose loads that file automatically only when no files are named; with `COMPOSE_FILE` or `-f`, list it last, as in `COMPOSE_FILE=compose.yaml:compose.build.yaml:compose.override.yaml`, or the container loses the proxy network. This setup has not yet been tested end to end; please open an issue if it misbehaves.
-
-```yaml
-services:
-  ferry:
-    networks: [default, proxy]
-
-networks:
-  proxy:
-    external: true
-    name: caddy_default # the proxy's network; see `docker network ls`
-```
-
-```Caddyfile
-ferry.example.com {
-  reverse_proxy ferry:42817
-}
-```
+Keep the extracted directory layout. This release supports 64-bit `amd64` and `arm64` and has a **64 MiB** file limit. Newer source builds have additional features and higher limits.
 
 ### Build the image from source
 
-From a clone of this repository, `compose.build.yaml` builds the current checkout instead of pulling the published image. It uses the same service, volume and settings. To use it for every command, including the backup script, add `COMPOSE_FILE=compose.yaml:compose.build.yaml` to `.env` (separate the files with `;` on Windows) and run `docker compose up --build -d`. The one-off equivalent is:
+Clone this repository using its **Code** menu, check out the revision you want, then run from its root:
 
-```bash
-docker compose -f compose.yaml -f compose.build.yaml up --build -d
+```sh
+cp .env.example .env
+docker compose -f compose.yaml -f compose.build.yaml up -d --build
+docker compose logs --tail=50 ferry
 ```
 
-Naming files turns off automatic loading of `compose.override.yaml`. If you use one, such as the proxy network above, name it too:
+Use the same Compose files for later commands and backups. [Build and proxy options](docs/docker-deployment.md) · [Run without Docker](docs/user-guide.md#other-ways-to-run).
 
-```bash
-docker compose -f compose.yaml -f compose.build.yaml -f compose.override.yaml up --build -d
-```
+### Your first transfer between two devices
 
-### Run from source without Docker
+1. Open **<http://127.0.0.1:42817>** on the server computer. For a phone, set `FERRY_HOST_IP` in `.env` to the computer's [private LAN IP](docs/setup-notes.md#find-your-lan-address), then rerun the same Compose `up` command.
+2. On the computer, open the LAN URL, such as `http://192.168.1.20:42817`. Choose **Devices → Connect another device** and scan with a phone on the same Wi-Fi. Enter the shared join password if one is set.
+3. Send text from the phone. On the computer, right-click or long-press the message and choose **Copy**. Then send a photo or file back and download it on the phone.
 
-Requirements: Go 1.26.3 or newer.
+### Deploy with your agent
 
-```bash
-go run ./cmd/ferry -listen 127.0.0.1:42817
-go run ./cmd/ferry -lan -listen 192.168.1.20:42817   # reachable on the LAN
-go run ./cmd/ferry -lan -listen 0.0.0.0:42817        # every interface; Ferry logs a warning
-go run ./cmd/ferry -listen 127.0.0.1:42817 -trusted-origin https://ferry.example.com
-```
+Give the [deployment prompt](docs/setup-notes.md#deploy-with-your-agent) to an agent that can run commands on your server computer.
 
-Local state goes to the ignored `./ferry-data` directory; use `-data-dir` to choose another.
+## Upgrade and back up
+
+Before changing versions, stop writes and make a new server backup using the same Compose configuration and data volume. Follow the [backup and rollback guide](docs/user-guide.md#update-and-back-up); a conversation export cannot restore the server. For published images, follow the target version's [release instructions](https://github.com/max1874/ferry/releases).
+
+**Never run an older server on a migrated database or use `docker compose down -v` when keeping data.**
 
 ## Troubleshooting
 
-| Symptom | Likely cause and fix |
+| Symptom | Check |
 | --- | --- |
-| The phone cannot open the address | The log says `on this computer only`: set `FERRY_HOST_IP` in `.env` to the server's LAN IP and run `docker compose up -d`. Otherwise check that the phone is on the same network, not a guest Wi-Fi with client isolation or a mobile connection, and that the server's firewall allows the port. |
-| The Devices page shows no QR code | The page is open at `localhost` or `127.0.0.1`. Open Ferry through the server's LAN IP, then use the QR code from there. |
-| The proxy returns `421 Misdirected Request` with `invalid_host` | `FERRY_TRUSTED_ORIGIN` is missing or does not exactly match the address in the browser, or the proxy rewrites `Host`. |
-| The container exits with `expected exactly one container IP address` | The container joined more than one Docker network. Set `FERRY_LISTEN_HOST=0.0.0.0` in `.env`. |
-| `published-host must be a loopback or private/link-local IP address` | `FERRY_HOST_IP` is a public address or a hostname. Use the server's private IP. |
-| `bind: address already in use` or `port is already allocated` | Another program uses port 42817. Set another `FERRY_PORT` in `.env` and open the new address. |
-| `docker compose pull` fails | `denied` or `unauthorized`: run `docker logout ghcr.io` to drop stale credentials; the image is public. `no matching manifest`: the server is not `amd64` or `arm64`, such as a 32-bit Raspberry Pi OS; build from source there. A timeout: check the server's Internet access or proxy. |
+| Phone cannot connect, or no sharing QR code | Set `FERRY_HOST_IP` to the server's private IP, recreate the container and open its LAN URL. Check Wi-Fi isolation and firewall rules. |
+| Port already in use | Change `FERRY_PORT` in `.env`, recreate the container and use the new port. |
+| Multiple container IPs or `421 invalid_host` behind a proxy | Check `FERRY_LISTEN_HOST` and `FERRY_TRUSTED_ORIGIN` in the [network guide](docs/docker-deployment.md#listen-address-options). |
+| No matching image manifest | Published images support 64-bit `amd64` and `arm64`. A source build needs a repository checkout. |
+| Old client cannot see a large attachment | Use the current Web app; the v1.0.5 feed omits files over 64 MiB. |
 
 ## Native apps
 
-The Web app works on every device. Optional native apps connect to the same Server; upgrade the server first for recall.
+The browser is enough, or install the native iOS App and Android App:
 
-| App | Current state |
-| --- | --- |
-| iOS | Native SwiftUI MVP for iOS 26; FerryDrop 1.0.1 is on the [App Store](https://apps.apple.com/us/app/ferrydrop/id6810960820); 1.0.2 (3), with Delete, file queueing and the kept reading place, is in App Review |
-| Android | Native Compose MVP for Android 8+; [download the signed APK](https://github.com/max1874/ferry/releases/download/v1.0.6/FerryDrop-1.0.2-4.apk), app version 1.0.2 (4). Deleting and the timeline verified on a real phone |
+- **iOS 26+:** [App Store](https://apps.apple.com/us/app/ferrydrop/id6810960820).
+- **Android 8+:** [Signed Android 1.0.5 (7) APK](https://github.com/max1874/ferry/releases/download/v1.0.9/FerryDrop-1.0.5-7.apk).
 
-**iOS.** Open `ios/Ferry/Ferry.xcodeproj` in Xcode 26.6 or newer and run the `Ferry` scheme. Simulator builds need no Team; a physical device requires your Apple Development Team. Enter the Server URL, a device name and the optional password. For an archive, set the Team in Xcode and keep certificates and profiles outside Git:
-
-```bash
-xcodebuild archive -project ios/Ferry/Ferry.xcodeproj -scheme Ferry \
-  -destination 'generic/platform=iOS' -archivePath /tmp/Ferry.xcarchive \
-  DEVELOPMENT_TEAM=YOUR_TEAM_ID
-```
-
-Store export is a maintainer-authorized step. When it is authorized, copy `ios/ExportOptions.plist.example` to the ignored `ios/ExportOptions.plist`, replace `YOUR_TEAM_ID`, and pass that file to `xcodebuild -exportArchive`.
-
-**Android.** Download and open the [release APK](https://github.com/max1874/ferry/releases/download/v1.0.6/FerryDrop-1.0.2-4.apk), allow installation from that source if prompted, then enter your server address. Earlier debug builds may use a different signing certificate; see the [release upgrade notes](docs/releases/1.0.6.md#install) before replacing one.
-
-To build from source, open `android/` in Android Studio, or build the debug APK with JDK 17 or newer and Android SDK 37 (the wrapper pins Gradle 9.8.1; Android Gradle Plugin 9.4.1, Kotlin 2.4.21):
-
-```bash
-cd android
-./gradlew :app:assembleDebug
-```
-
-The APK is produced below `android/app/build/outputs/apk/debug/`. For a signed release, copy `android/signing.properties.example` to the ignored `android/signing.properties`, restrict it to the current user, create the referenced keystore locally, and run `./gradlew :app:bundleRelease`. Any Gradle task graph that packages a release fails if signing configuration is absent or incomplete.
+New source features may need a newer client. To build [Android](android/) or [iOS](ios/Ferry/Ferry.xcodeproj), see the [build instructions](docs/user-guide.md#other-ways-to-run).
 
 ## Development
 
-| Component | Current state |
-| --- | --- |
-| Server + Web | Go/SQLite; published as a two-architecture container image from 1.0.0 |
-| iOS App | Native SwiftUI MVP; separate App Store / TestFlight distribution |
-| Android App | Native Compose MVP; signed APK in GitHub Releases, or build from source |
-
-Automatic discovery, clipboard synchronisation, background transfer, and TLS/public-Internet exposure are not part of the current milestone. iOS distribution is separate from GitHub Releases; its recall update is currently in internal TestFlight.
-
-Requirements for contributors: Go 1.26.3, Docker with Compose v2, and optionally Xcode 26.6 or Android Studio with JDK 17+ and SDK 37. CI does not run on pushes or pull requests; the maintainer starts the GitHub Actions workflow by hand, for example before a release. Its gates are:
-
-```bash
-scripts/check-repo.sh
-go test -race -count=1 ./...
-go vet ./...
-node --check internal/webui/assets/app.js
-docker compose config
-scripts/ferry-data.sh self-test
-(cd android && ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug)
-xcodebuild test -project ios/Ferry/Ferry.xcodeproj -scheme Ferry \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro,OS=latest' \
-  -only-testing:FerryTests \
-  -derivedDataPath /tmp/FerryDerivedData
-```
-
-CI also builds the `linux/amd64` and `linux/arm64` image, starts each architecture, checks that data survives a restart and a move from a source build, and keeps the result as the release candidate. [docs/release-process.md](docs/release-process.md) describes how a candidate becomes a release.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) before submitting a change. Product boundaries live in [docs/product-core.md](docs/product-core.md), and [api/openapi.yaml](api/openapi.yaml) is the HTTP contract.
+[Contributing](CONTRIBUTING.md) · [Product boundaries](docs/product-core.md) · [Design system](docs/design-system.md) · [Release process](docs/release-process.md). [CI](.github/workflows/ci.yml) is started manually.
 
 ## Security
 
-Ferry uses unencrypted HTTP on a trusted private network. Keep it off the public Internet. Every content, settings and device endpoint requires a revocable device Bearer token; the optional shared password gates only new devices. Read [SECURITY.md](SECURITY.md) before deployment or vulnerability reporting.
+Use Ferry on a **trusted private network**; it serves plain HTTP. Joined devices share access and can delete shared content. Link previews are **off server-wide by default**; enabling them lets the server contact link publishers, including for one-time links. See [Security](SECURITY.md) and [Privacy](PRIVACY.md).
 
 ## License
 
-Ferry is licensed under the [MIT License](LICENSE). The Web app bundles [Tabler Icons](internal/webui/assets/tabler-icons-LICENSE.txt) and the [QR Code generator library](internal/webui/assets/qrcodegen-LICENSE.txt), both under the MIT License.
+Ferry is licensed under the [MIT License](LICENSE). The Web app's [Tabler Icons](internal/webui/assets/tabler-icons-LICENSE.txt) and [QR generator](internal/webui/assets/qrcodegen-LICENSE.txt) are also MIT licensed.

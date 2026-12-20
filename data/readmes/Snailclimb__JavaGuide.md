@@ -142,6 +142,21 @@ JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.
 - [Java 24 新特性概览](./docs/java/new-features/java24.md)
 - [Java 25 新特性概览](./docs/java/new-features/java25.md)
 
+## Go
+
+- [Go 基础常见面试题总结](./docs/go/go-basic-questions.md)
+- [Go 并发编程常见面试题总结](./docs/go/go-concurrency-questions.md)
+- [Go 运行时常见面试题总结](./docs/go/go-runtime-questions.md)
+- [Go 后端开发常见面试题总结](./docs/go/go-backend-questions.md)
+
+## Python
+
+- [Python 后端面试指南](./docs/python/README.md)
+- [Python 基础常见面试题总结](./docs/python/python-basic-questions.md)
+- [Python 并发编程常见面试题总结](./docs/python/python-concurrency-questions.md)
+- [Python 运行时常见面试题总结](./docs/python/python-runtime-questions.md)
+- [Python 后端开发常见面试题总结](./docs/python/python-backend-questions.md)
+
 ## 计算机基础
 
 ### 操作系统
@@ -237,7 +252,7 @@ JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.
 
 - [MySQL 索引详解](./docs/database/mysql/mysql-index.md)
 - [MySQL 索引失效场景总结](./docs/database/mysql/mysql-index-invalidation.md)
-- [MySQL 事务隔离级别图文详解)](./docs/database/mysql/transaction-isolation-level.md)
+- [MySQL 事务隔离级别图文详解](./docs/database/mysql/transaction-isolation-level.md)
 - [MySQL 三大日志(binlog、redo log 和 undo log)详解](./docs/database/mysql/mysql-logs.md)
 - [MySQL 备份与恢复详解](./docs/database/mysql/mysql-backup-and-restore.md)
 - [InnoDB 存储引擎对 MVCC 的实现](./docs/database/mysql/innodb-implementation-of-mvcc.md)
@@ -324,7 +339,7 @@ JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.
 
 **重要知识点详解**：
 
-- [IoC & AOP详解（快速搞懂）](./docs/system-design/framework/spring/ioc-and-aop.md)
+- [IoC & AOP 详解（快速搞懂）](./docs/system-design/framework/spring/ioc-and-aop.md)
 - [Spring 事务详解](./docs/system-design/framework/spring/spring-transaction.md)
 - [Spring 中的设计模式详解](./docs/system-design/framework/spring/spring-design-patterns-summary.md)
 - [SpringBoot 自动装配原理详解](./docs/system-design/framework/spring/spring-boot-auto-assembly-principles.md)

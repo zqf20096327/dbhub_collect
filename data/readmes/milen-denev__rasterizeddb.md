@@ -266,6 +266,15 @@ The dialect is PostgreSQL's. What is implemented:
   `runs` finds a document that said `running`. `CREATE INDEX … USING gin
   (to_tsvector('english', title || ' ' || body))` indexes it: a match over
   any of those columns in that configuration is answered from the index.
+- **SIMD kernels**: scans, aggregates, joins and `IN` subqueries run their
+  inner loops a column at a time (AVX2, AVX-512 where the processor has it):
+  [docs/simd-kernels.md](docs/simd-kernels.md).
+- **Search columns** — a column declared `search_text` is a search box over
+  its text: `WHERE search(title, body, 'dark knigth') ORDER BY search_score()
+  DESC` forgives typos, completes the last word and ranks the rows, with
+  nothing to index or configure. `search_text('english', semantic)` also
+  finds a row by what its text means, with a model that ships with the
+  engine: [docs/search.md](docs/search.md).
 - **CTEs** — `WITH name AS (SELECT …)`, materialised, which gives PostgreSQL's
   pre-12 semantics: an optimisation fence, evaluated once however many times it
   is referenced.
@@ -339,9 +348,9 @@ inserts, updates and deletes alike, and two transactions updating the same row
 get a serialization failure (`40001`) rather than one silently losing.
 
 `READ COMMITTED` (the default) takes a fresh snapshot per statement;
-`REPEATABLE READ` fixes one for the transaction. `SERIALIZABLE` is accepted and
-behaves as `REPEATABLE READ` — it does **not** detect write skew, which needs
-predicate locking.
+`REPEATABLE READ` fixes one for the transaction. `SERIALIZABLE` adds
+serializable snapshot isolation: a transaction that would complete a write
+skew fails with 40001 and is retried (`docs/mvcc.md` §9).
 
 Savepoints work — `SAVEPOINT`, `ROLLBACK TO SAVEPOINT`, `RELEASE` — which is
 what an ORM's nested transactions are built from. A failed statement poisons
@@ -600,9 +609,12 @@ how a service running as another user is given access.
 
 Measured on one machine with 64-byte requests, a unix socket doubled the
 requests one connection could carry (81,000 to 160,000 a second, median
-latency 12 µs to 5 µs). A single point query's median latency fell from 67 µs
-to 56 µs. Under heavy concurrent load the query engine, not the transport, is
-the limit, and the two perform the same.
+latency 12 µs to 5 µs). That is the transport alone, an echo with no query
+behind it. A single point query's median latency fell from 67 µs to 56 µs.
+Under heavy concurrent load the query engine, not the transport, is the limit,
+and the two perform the same. For whole workloads (TPC-C, TPC-H, YCSB, mixed
+and concurrent writes, data larger than memory, recovery after a crash) beside
+PostgreSQL, see [docs/performance.md](docs/performance.md).
 
 ### rdb_studio — the desktop console
 
@@ -652,8 +664,17 @@ and why the surface is statements rather than an `information_schema`.
 ### Multi-primary replication
 
 Every node accepts reads and writes. A transaction committed on one is shipped
-to the others and applied there, so the cluster converges without any node being
-designated the writer and without a failover step when one goes away.
+to the others and applied there, with no node designated the writer and no
+failover step when one goes away.
+
+It is asynchronous and eventually consistent, not serializable across nodes:
+two nodes that change the same row at the same time both commit, and can end up
+holding different values (`REPLICATION CHECK` finds them). Where nodes may write
+the same rows, use certified mode (`--raft-mode certified`), which fails the
+later of two overlapping transactions with `40001` on every node.
+[docs/replication-guarantees.md](docs/replication-guarantees.md) goes through
+partitions, conflicts, long disconnections, duplicate delivery and partial
+failures, with the tests behind each answer.
 
 ```sh
 # node 1
@@ -1003,7 +1024,7 @@ These are not part of any release:
 
 - Sharding across nodes. A design exists in [docs/sharding.md](docs/sharding.md); nothing of it is built.
 - Compression of table files. Replication links and backups are compressed (zstd); the data files are not.
-- Vector and tensor types. Arrays are supported.
+- Tensor types, and pgvector's `halfvec` and `sparsevec`. Vectors are built: [docs/vector-search.md](docs/vector-search.md).
 - Immutable (append-only) tables.
 
 #### Clients

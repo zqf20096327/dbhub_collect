@@ -1,6 +1,6 @@
 # Skeledok
 
-**Skeledok** is a digital twin tool divided into a client and a server. This tool helps to serve gemeente Leeuwarden in their attempt to create a digital twin of "Spoordok".
+**Skeledok** is a digital twin tool divided into the frontend and the backend. This tool helps to serve gemeente Leeuwarden in their attempt to create a digital twin of "Spoordok".
 
 ## Preview
 
@@ -17,17 +17,20 @@
 
 ### Prerequisites
 
+> [!IMPORTANT]
+> This is required for building, testing and running. So do this before you
+> try the instructions below.
+
 Ensure you have the following installed on your system:
-- Runtime: [Java JDK 21](./doc/Java-21-help.md)
-- Client tooling: [Node.js](./doc/Node-help.md)
+- Containerization tools: [Docker](./doc/Docker-help.md)
 - Repository cloned (`git clone https://github.com/Ggjorven/Skeledok.git`)
 
 ### Building, Testing & Running
 
-The tool is split into a [client](./client/) and a [server](./server/). Build instructions can be found below:
-- All-in-one - [ALL-IN-ONE.md](./doc/ALL-IN-ONE.md)
-- Client - [CLIENT.md](./doc/CLIENT.md)
-- Server - [SERVER.md](./doc/SERVER.md)
+The tool is split into the [frontend](./frontend/) and the [backend](./backend/). Build instructions can be found below:
+- All-in-one - [**Docker**](./doc/docker/ALL-IN-ONE.md)
+- Frontend -  [**Docker (recommended)**](./doc/docker/FRONTEND.md) | [Local](./doc/local/FRONTEND.md)
+- Backend - [**Docker (recommended)**](./doc/docker/BACKEND.md) | [Local](./doc/local/BACKEND.md)
 
 Supported platforms are:
 - **Windows**

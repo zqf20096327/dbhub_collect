@@ -3,7 +3,6 @@
 </p>
 
 # Coven
-
 **Local harness substrate for project-scoped agent sessions**
 
 Run Codex, Claude Code, GitHub Copilot CLI, and future coding harnesses inside explicit local project boundaries.
@@ -13,6 +12,7 @@ Launch, observe, attach, and coordinate agent work through one neutral runtime s
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows%20x64-9A8ECD?style=flat-square)](https://docs.opencoven.ai/docs/guide/platforms)
 [![npm](https://img.shields.io/badge/npm-%40opencoven%2Fcli-9A8ECD?style=flat-square)](https://www.npmjs.com/package/@opencoven/cli)
 [![Built with Rust](https://img.shields.io/badge/built%20with-Rust-9A8ECD?style=flat-square)](https://www.rust-lang.org/)
+[![Security: A — Skills Directory](https://www.skillsdirectory.com/api/skills/opencoven-coven-parallel-work/badge)](https://www.skillsdirectory.com/skills/opencoven-coven-parallel-work)
 
 | 🌐 **Ecosystem**                                      | 💬 **Community**                            | 🛠️ **Development**                                             |
 | :---------------------------------------------------- | :------------------------------------------ | :------------------------------------------------------------- |
@@ -46,8 +46,11 @@ The Rust daemon is the authority boundary. All clients — including the CLI its
 
 ## Install
 
+The npm package requires Node.js 18 or newer. Keep optional dependencies enabled so npm installs the native executable for your platform.
+
 ```bash
 npm install -g @opencoven/cli
+coven --version
 coven doctor
 ```
 
@@ -70,33 +73,40 @@ containers are documented at **https://docs.opencoven.ai/docs/guide/install**.
 
 ## Quick start
 
+Open a terminal in a project you trust. This example uses the [Codex CLI](https://docs.opencoven.ai/docs/harnesses/installing). Doctor checks whether Coven can find it. A missing Coven Code engine affects the interactive UI, but you can still run Codex directly through Coven.
+
+If you are already signed in to Codex, skip setup. Otherwise, review the login command before giving consent. Codex handles authentication.
+
 ```bash
-cd /path/to/your/project
-
-# 1. Complete provider-owned login
 coven setup codex
+```
 
-# 2. Check local readiness
-coven doctor
+Check whether the local daemon is running.
 
-# 3. Start the daemon
+```bash
+coven daemon status
+```
+
+Start it only if it is stopped.
+
+```bash
 coven daemon start
+```
 
-# 4. Launch a session
-coven run codex "fix the failing tests"
+Ask Codex to explain the current project. The read-only option restricts writes. Codex can still send project context to its provider, which may charge for the request.
 
-# 5. Browse and manage sessions
+```bash
+coven run codex "Explain this project without modifying any files." --permission read-only
 coven sessions
+```
 
-# 6. Stop the daemon when done
+Look for the completed session in the list. If you started the daemon for this example and no other work is running, you can stop it. Session history survives a restart.
+
+```bash
 coven daemon stop
 ```
 
-Bare `coven` opens the interactive Coven UI instead — see
-[Interactive UI](https://docs.opencoven.ai/docs/cli/interactive). The command
-reference lives at [docs.opencoven.ai/docs/cli](https://docs.opencoven.ai/docs/cli).
-
----
+For an interactive session, run [`coven`](https://docs.opencoven.ai/docs/cli/interactive). See the [CLI reference](https://docs.opencoven.ai/docs/cli) for other workflows.
 
 ## Documentation
 
@@ -112,10 +122,18 @@ Start with:
 - [Memory](https://docs.opencoven.ai/docs/memory-models)
 - [Troubleshooting](https://docs.opencoven.ai/docs/reference/troubleshooting) — or run `coven doctor` first
 
-This repository keeps only documentation that must evolve with the source:
+If an upgrade leaves Coven unable to open its database, preserve the profile and check `coven doctor --help`. CLI 0.5.3 lacks the compatibility report. If the option is missing, record `coven --version` and ask for help before retrying.
+
+On builds that list `--compatibility`, run `coven doctor --compatibility --json`. This reports the CLI, engine, daemon negotiation and audit schema without initializing or migrating the store. A successful exit means the report was produced. Check `wardAudit.state` and `daemon.state` separately. A migration requires a compatible writer. If the schema is unknown, damaged or inconsistent, keep the profile intact and contact support. For a busy store, retry after active work finishes.
+
+The diagnostic checks write-ahead log databases using a private temporary snapshot of up to 1 GiB. It reports `snapshot_limit` for larger snapshots and `journal_present` for a nonempty rollback journal. Neither result establishes compatibility.
+
+This repository keeps only documentation that must evolve with the source. Start with the four-bucket **[repository docs index](docs/index.md)** to separate live contracts, active plans, and archived history:
 
 | Local document | Why it remains here |
 | --- | --- |
+| [Repository docs index](docs/index.md) | Scannable map of guides, live contracts/specs, active plans, and archived records |
+| [Open work ledger](docs/plans/open-work.md) | Reconciled maintainer ledger of open epics, landed slices, and next unblocked steps |
 | [API contract](docs/API-CONTRACT.md) | Normative `coven.daemon.v1` request, response, error, and compatibility contract |
 | [Architecture](docs/ARCHITECTURE.md) | Source-adjacent crate ownership, authority boundaries, and dependency direction |
 | [Session lifecycle](docs/SESSION-LIFECYCLE.md) | Normative state-machine and persistence behavior |

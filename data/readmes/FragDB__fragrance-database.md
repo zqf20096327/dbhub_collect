@@ -1,10 +1,10 @@
 # FragDB - Fragrance Database (Multilingual)
 
-The most comprehensive fragrance database available — **161,100+ structured records** across six interconnected CSV files with **23 language translations**, plus **5.3M+ user-generated content rows** in Apache Parquet companion datasets covering **user reviews**, **editorial news articles**, and **community discussions**.
+The most comprehensive fragrance database available — **161,700+ structured records** across six interconnected CSV files with **23 language translations**, plus **5.4M+ user-generated content rows** in Apache Parquet companion datasets covering **user reviews**, **editorial news articles**, and **community discussions**.
 
 [![License: CC-BY-NC-4.0](https://img.shields.io/badge/License-CC--BY--NC--4.0-yellow.svg)](LICENSE.md)
 [![Records](https://img.shields.io/badge/Records-146%2C435-blue)](https://fragdb.net)
-[![Reviews](https://img.shields.io/badge/User%20Reviews-5.0M-red)](SPEC.md)
+[![Reviews](https://img.shields.io/badge/User%20Reviews-5.1M-red)](SPEC.md)
 [![News](https://img.shields.io/badge/News%20Articles-26K-purple)](SPEC.md)
 [![Languages](https://img.shields.io/badge/Languages-23-green)](DATA_DICTIONARY.md)
 [![Files](https://img.shields.io/badge/CSV%20Files-6-orange)](DATA_DICTIONARY.md)
@@ -18,17 +18,17 @@ FragDB provides structured data for the fragrance industry:
 
 | File | Records | Fields | Description |
 |------|---------|--------|-------------|
-| `fragrances.csv` | 146,435 | 30 | Main fragrance database |
-| `brands.csv` | 8,678 | 54 | Brand profiles + translations |
-| `perfumers.csv` | 3,253 | 42 | Perfumer profiles + translations |
-| `notes.csv` | 2,663 | 55 | Fragrance notes + translations |
+| `fragrances.csv` | 146,924 | 30 | Main fragrance database |
+| `brands.csv` | 8,723 | 54 | Brand profiles + translations |
+| `perfumers.csv` | 3,270 | 42 | Perfumer profiles + translations |
+| `notes.csv` | 2,682 | 55 | Fragrance notes + translations |
 | `accords.csv` | 92 | 27 | Accords + translations |
 | `translations.csv` | 34 | 25 | Vocabulary: gender & voting labels × 23 languages |
 
 ### Snapshot freshness
 
-- **Data refreshed**: 2026-12-01 (v5.23) — an incremental update: the 1,009 fragrances new at the source were added on 2026-12-01; the existing 145,426 records are carried over from v5.22
-- **Reviews, news, news comments** (parquet): refreshed in this release — latest review 2026-11-30, latest article 2026-11-28, latest news comment 2026-12-01
+- **Data refreshed**: 2026-12-08 (v5.24) — a full catalogue refresh, including existing fragrance pages.
+- **Reviews, news, news comments** (Parquet): refreshed in this release. See the companion datasets below for counts.
 
 ### Key Features
 
@@ -37,7 +37,7 @@ FragDB provides structured data for the fragrance industry:
 - **Rich fragrance data** — Notes pyramid, accords, ratings, votes
 - **Brand profiles** — Logo, country, website, parent company (country/activity translated)
 - **Perfumer profiles** — Photo, status, company, education, biography (status translated)
-- **Notes reference** — 2,663 notes with translations, Latin names, groups, odor profiles
+- **Notes reference** — 2,682 notes with translations, Latin names, groups, odor profiles
 - **Accords reference** — Display colors + translated names
 - **Translation vocabulary** — 34 entries for gender and voting labels
 - **Pipe-delimited CSV** — Easy parsing, UTF-8 encoded
@@ -138,42 +138,42 @@ See [DATA_DICTIONARY.md](DATA_DICTIONARY.md) for complete field documentation.
 
 FragDB ships with **three Apache Parquet datasets** containing **5.3 million rows** of user-generated content and editorial coverage — the largest publicly-organized corpus of fragrance reviews and perfumery journalism. Use them for NLP, sentiment analysis, recommendation systems, market research, or training language models on fragrance-specific text.
 
-### `comments.parquet` — 5.0 Million User Reviews in 23 Languages
+### `comments.parquet` — 5.1 Million User Reviews in 23 Languages
 
 The world's largest collection of structured fragrance reviews. Every entry includes the perfume ID (joinable with `fragrances.csv`), author username, posting date, full review text, avatar URL, and language code.
 
-- **5,067,950 user reviews** covering every major perfume in the database
-- **23 languages** — English (1.96M reviews), Russian, Portuguese, Spanish, Korean, Turkish, Japanese, Polish, Italian, Hungarian, Serbian, Swedish, German, Hebrew, Ukrainian, French, Arabic, Greek, Czech, Chinese, Romanian, Mongolian, Dutch
-- **Coverage:** 67.5% of all fragrances in the database have at least one review (98,792 of 146,435 PIDs)
+- **5,102,074 user reviews** covering every major perfume in the database
+- **23 languages** — English (1.99M reviews), Russian, Portuguese, Spanish, Korean, Turkish, Japanese, Polish, Italian, Hungarian, Serbian, Swedish, German, Hebrew, Ukrainian, French, Arabic, Greek, Czech, Chinese, Romanian, Mongolian, Dutch
+- **Coverage:** 67.6% of all fragrances in the database have at least one review (99,252 of 146,924 PIDs)
 - **Deterministic global primary key** — stable comment IDs survive re-scrapes
-- **Zero duplicate rows**; every `pid` joins `fragrances.csv` except 66 reviews (0.001%) on 13 perfumes no longer in the catalogue
+- **Catalogue joins:** 66 reviews reference 13 perfumes no longer in the catalogue.
 - **Independent UGC per language** — each language is genuine localized content, not machine translation
 - **8 fields:** `pid`, `lang`, `comment_id`, `author`, `date`, `text`, `avatar_url`, `gradient_class`
 - **PyArrow large_string format** — combined corpus exceeds 32-bit string offset limit
 
 **Use cases:** sentiment analysis · review classification · recommendation systems · perfume similarity from text · language detection benchmark · multilingual NLP training corpus · fragrance market research · author network analysis · trend detection by language
 
-### `news.parquet` — 26,236 Editorial Articles (2008–2026)
+### `news.parquet` — 26,298 Editorial Articles (2008–2026)
 
 Two decades of professional fragrance journalism. Every article includes title, author, full text (plain + HTML), category, related perfumes/brands/perfumers, publication date, and main image. Foreign keys to fragrances, brands, and perfumers make this a powerful resource for content-based recommendation and knowledge graph construction.
 
-- **26,236 editorial articles** from 2008 to 2026 — the complete public archive
-- **30+ categories** — top: New Fragrances (33.7%), Fragrance Reviews (24.3%), Niche Perfumery (10.1%), Designer Brands, Interviews, History, Industry News, Niche Houses, and more
+- **26,298 editorial articles** from 2008 to 2026 — the complete public archive
+- **30+ categories** — top: New Fragrances (33.7%), Fragrance Reviews (24.3%), Niche Perfumery (10.0%), Designer Brands, Interviews, History, Industry News, Niche Houses, and more
 - **Bilingual storage** — `text` (plain) for NLP / search, `text_html` (preserved markup) for rich display
 - **Linked entities** — `related_pids[]`, `related_brands[]`, `related_perfumers[]` as JSON arrays
-- **128,869 PID references** — all but 178 (0.14%) resolve; those point to perfumes no longer in the catalogue
-- **Modern + archived** — 58.9% archived legacy articles, 41.1% modern articles, all dated except 21 of the 28 newest (NID 26,719 and above)
+- **129,111 PID references** — 178 (0.14%) point to perfumes no longer in the catalogue.
+- **Modern and archived articles** — 58.8% use the legacy archive format. Some articles have no publication date; see [SPEC.md](SPEC.md).
 - **16 fields:** `nid`, `title`, `category`, `author`, `url`, `is_archived`, `date_unix`, `description`, `text`, `text_html`, `main_image`, `article_images`, `related_pids`, `related_brands`, `related_perfumers`, `comments_count`
 - **List fields stored as JSON-encoded strings** — never null (empty = `"[]"`)
 
 **Use cases:** content recommendation · article search engine · perfume knowledge graph · trend analysis · author influence study · category classification · entity linking · timeline analysis · industry research · niche perfumery research · fragrance journalism corpus
 
-### `news_comments.parquet` — 283,583 Threaded Community Comments
+### `news_comments.parquet` — 284,466 Threaded Community Comments
 
 Community discussions attached to editorial articles, with threading support for replies. Joinable with `news.parquet` via `nid`.
 
-- **283,583 threaded comments** across **23,442 articles** (89.4% of news articles have at least one comment)
-- **5.8% reply rate** — threaded conversations with reply detection (`is_reply` flag)
+- **284,466 threaded comments** across **23,504 articles** (89.4% of news articles have at least one comment)
+- **5.9% reply rate** — threaded conversations with reply detection (`is_reply` flag)
 - **100% populated timestamps** — `date_unix` parsed for every comment
 - **9 fields:** `nid`, `comment_id`, `is_reply`, `author`, `date`, `date_unix`, `text`, `avatar_url`, `gradient`
 - **Zero foreign key orphans** against `news.parquet.nid`
@@ -284,7 +284,7 @@ of a response before you pay for anything.
 
 ```bash
 curl -H "Authorization: Bearer <your test key>" \
-  "https://fragdb.net/api/v1/fragrances/f_9kwkhn9yqx?level=full"
+  "https://fragdb.net/api/v1/fragrances/<fragrance_id>?level=full"
 ```
 
 That id is one of the five public samples, so the call works on a test key.
@@ -309,6 +309,13 @@ content and a status flag.
 
 Reviews, news articles and community comments are **not** in the API — those stay in the
 downloadable files described in this README.
+
+## What's New in v5.24
+
+- The 2026-12-08 snapshot refreshes the full catalogue, including existing entries. The release adds 494 fragrances and omits five previously listed entries, for a net gain of 489.
+- **146,924 fragrances**, **8,723 brands**, **3,270 perfumers**, and **2,682 notes**. Brand pages were renamed or consolidated at the source; affected references were checked for continuity.
+- The companion Parquet files now contain **5,102,074 reviews**, **26,298 articles**, and **284,466 article comments**.
+- The CSV and Parquet schemas are unchanged, so the sample files are unchanged.
 
 ## What's New in v5.23
 
@@ -498,7 +505,7 @@ Preview: [SAMPLE_PREVIEW.md](SAMPLE_PREVIEW.md)
 - **Market Research** — Country-of-origin analysis, parent company portfolios, perfumer productivity stats
 
 ### Parquet Datasets ($400+ tiers)
-- **NLP & Sentiment Analysis** — Train models on 5.0M multilingual fragrance reviews
+- **NLP & Sentiment Analysis** — Train models on 5.1M multilingual fragrance reviews
 - **Recommender Systems** — Hybrid models combining CSV structure with review text similarity
 - **Language Models** — Domain-specific corpus for fragrance/perfumery LLM fine-tuning
 - **Review Classification** — Identify positive/negative reviews, fake review detection
@@ -517,14 +524,14 @@ The free sample contains 10 records per file. The full FragDB database includes:
 
 | Feature | Free Sample | Full Database |
 |---------|-------------|---------------|
-| Fragrances | 10 | 146,435 |
-| Brands | 10 | 8,678 |
-| Perfumers | 10 | 3,253 |
-| Notes | 10 | 2,663 |
+| Fragrances | 10 | 146,924 |
+| Brands | 10 | 8,723 |
+| Perfumers | 10 | 3,270 |
+| Notes | 10 | 2,682 |
 | Accords | 10 | 92 |
 | Translations | 34 (full) | 34 |
 | Languages | 23 | 23 |
-| Total Records | ~84 | 161,155 |
+| Total Records | ~84 | 161,725 |
 | Updates | None | Regular |
 | Commercial Use | No — sample is CC BY-NC 4.0 | Yes (licensed) |
 

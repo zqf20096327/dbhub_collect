@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/github/license/prodioslabs/mongoscope)](./LICENSE)
 [![Docs](https://img.shields.io/badge/docs-mongoscope.prodioslabs.in-informational)](https://mongoscope.prodioslabs.in/docs)
 
-**See which MongoDB queries are killing your latency—without leaving the terminal.**
+**See which MongoDB queries are killing your latency, without leaving the terminal.**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/prodioslabs/mongoscope/main/install.sh | bash
@@ -38,10 +38,10 @@ Press `Enter` on a pattern for the query detail, `5` for Logs, `q` to quit.
 
 ## What you get
 
-| Area         | What it surfaces                                                                                                 |
+| Area         | What it shows                                                                                                    |
 | ------------ | ---------------------------------------------------------------------------------------------------------------- |
 | Slow Queries | Aggregated patterns from logs or live `system.profile`; History compare on static logs; export JSON/CSV/Markdown |
-| Live Ops     | `currentOp`, COLLSCAN highlights, kill-op, collection `top`                                                      |
+| Live Ops     | `currentOp`, COLLSCAN highlights, kill-op, collection `top`, host CPU/mem + mongod CPU/RSS (FTDC)                |
 | Replication  | Topology, oplog window, lag sparkline, heartbeats, elections                                                     |
 | Indexes      | Inventory, build %, `$indexStats`, jump from a slow query                                                        |
 | Logs         | File tail or rolling `getLog` buffer from a live connection                                                      |
@@ -51,23 +51,25 @@ Connections land in your OS keychain (`Bun.secrets`) when available, otherwise p
 ## Quick start
 
 1. Run `mongoscope` in a real interactive terminal (do not pipe stdout).
-2. On the Welcome screen, pick a log from `/var/log/mongodb` or your `--log-dir` (default `.`).
+2. On the Welcome screen, pick a log from a detected platform folder (Linux packages: `/var/log/mongodb`; macOS Homebrew when present: `$(brew --prefix)/var/log/mongodb`, and `/var/log/mongodb` when that directory exists) or from `--log-dir` (default: current directory).
 3. Press `Enter`. MongoScope parses the last 100k lines and opens the dashboard on **Slow Queries**.
 
 For live tabs, press `2` (Live Ops) and fill in the inline add form, use `Ctrl+K` → Manage connections, or start with `mongoscope --uri mongodb://localhost:27017` for a session-only connect. See [Connections](https://mongoscope.prodioslabs.in/docs/connections).
 
-If `/var/log/mongodb` is root-owned, Welcome offers **retry with sudo** (`r`): a short-lived `sudo ls` / `sudo tail`, while the app itself never runs as root. See [Permissions and elevated access](https://mongoscope.prodioslabs.in/docs/getting-started#permissions-and-elevated-access).
+If a listed log directory is root-owned (common for Linux `/var/log/mongodb`), Welcome offers **retry with sudo** (`r`): a short-lived `sudo ls` / `sudo tail`, while the app itself never runs as root. See [Permissions and elevated access](https://mongoscope.prodioslabs.in/docs/getting-started#permissions-and-elevated-access).
 
-| Key                       | Action                                           |
-| ------------------------- | ------------------------------------------------ |
-| `1`–`5` / Tab / Shift+Tab | Switch tabs                                      |
-| `c`                       | Connections (Live Ops / Replication / Indexes)   |
-| `l`                       | Toggle Static ↔ Live (Slow Queries / Logs)       |
-| `x`                       | Export Slow Queries patterns (JSON/CSV/Markdown) |
-| `?`                       | Help                                             |
-| `Ctrl+K`                  | Command palette                                  |
-| `m` / `t`                 | Light-dark / cycle theme                         |
-| `q`                       | Quit                                             |
+| Key                       | Action                                                                     |
+| ------------------------- | -------------------------------------------------------------------------- |
+| `1`–`5` / Tab / Shift+Tab | Switch tabs                                                                |
+| `c`                       | Connections (Live Ops / Replication / Indexes)                             |
+| `l`                       | Toggle Static ↔ Live (Slow Queries / Logs)                                 |
+| `b`                       | Static time range — absolute / now- / end- / presets (Slow Queries / Logs) |
+| `x`                       | Export Slow Queries patterns (JSON/CSV/Markdown)                           |
+| `s`                       | Slow Queries: log tail size / live sample window                           |
+| `?`                       | Help                                                                       |
+| `Ctrl+K`                  | Command palette                                                            |
+| `m` / `t`                 | Light-dark / cycle theme                                                   |
+| `q`                       | Quit                                                                       |
 
 Full reference: [Keyboard shortcuts](https://mongoscope.prodioslabs.in/docs/shortcuts).
 
@@ -92,8 +94,8 @@ mongoscope --help
 | Flag                                                        | Status                                                                                                |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `-h`, `--help` / `-v`, `--version`                          | Print and exit immediately (`package.json` in dev; `MONGOSCOPE_EMBEDDED_VERSION` in release binaries) |
-| `--log-dir`                                                 | Welcome screen’s second log list (default `.`)                                                        |
-| `--log-path`                                                | Parse that log file on startup (skips picker; invalid path exits 1)                                   |
+| `--log-dir`                                                 | Extra directory listed on Welcome alongside platform log folders (default: current directory)         |
+| `--log-path`                                                | Parse this MongoDB log file on startup and skip Welcome (must be an existing file)                    |
 | `--uri`                                                     | Ephemeral live connect for this session (not saved to keychain)                                       |
 | `--host`, `--port`, `--username`, `--password`, `--auth-db` | Build a URI and ephemeral-connect (do not combine with `--uri`; default port 27017)                   |
 

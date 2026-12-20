@@ -170,17 +170,27 @@ Options:
     --exclude-query regex  : any query matching the given regex will be excluded
                              from the report. For example: "^(VACUUM|COMMIT)"
                              You can use this option multiple times.
+    --exclude-queryid ID   : exclude entries with the given query id from report.
+                             Requires %Q in log_line_prefix. Can be used multiple
+                             times or given as a comma separated list.
     --exclude-time  regex  : any timestamp matching the given regex will be
                              excluded from the report. Example: "2013-04-12 .*"
                              You can use this option multiple times.
     --explain-url URL      : use it to override the url of the graphical explain
                              tool. Default: https://explain.depesz.com/
     --histogram-query VAL  : use custom inbound for query times histogram.
-                            Default inbound in milliseconds:
-                         0,1,5,10,25,50,100,500,1000,10000
+                            Default inbound in milliseconds, leading and
+                            trailing empty ranges are not reported:
+                         0,1,2,5,10,25,50,100,250,500,1000,2500,5000,10000,
+                         30000,60000,300000,600000,1800000,3600000
     --histogram-session VAL: use custom inbound for session times histogram.
-                            Default inbound in milliseconds:
-                         0,500,1000,30000,60000,600000,1800000,3600000,28800000
+                            Default inbound in milliseconds, leading and
+                            trailing empty ranges are not reported:
+                         0,500,1000,5000,10000,30000,60000,300000,600000,
+                         1800000,3600000,7200000,14400000,28800000,86400000
+    --top-hosts number     : number of hosts reported in the time series of
+                             connections per host, the connections of the other
+                             hosts are summed. Use 0 to disable. Default: 10.
     --include-file filename: path of the file that contains each regex to the
                              queries to include from the report. One regex per
                              line.
@@ -252,6 +262,7 @@ transferred. CSV records are filtered with awk, multiline fields are preserved.
                                  -o PreferredAuthentications=hostbased,publickey
     --ssh-port port          ssh port to use for the connection. Default: 22.
     --ssh-program ssh        path to the ssh program to use. Default: ssh.
+    --ssh-sudo               use sudo to list and read the remote log files.
     --ssh-timeout second     timeout to ssh connection failure. Default: 10 sec.
     --ssh-user username      connection login name. Defaults to running user.
 
@@ -335,6 +346,14 @@ or worst, call it from a remote host:
 you don't need to specify any log file at command line, but if you have other
 PostgreSQL log files to parse, you can add them as usual.
 
+The log format is autodetected: PostgreSQL logging to syslog (syslog2 format)
+or PostgreSQL stderr output captured by journald, ex: with the Debian/Ubuntu
+postgresql@.service when no log file is configured. In this last case the
+journal timestamp, host and identifier are removed and the lines are parsed
+as stderr:
+
+    pgbadger -p '%m [%p] %q%u@%d ' --journalctl 'journalctl -u postgresql@17-main.service'
+
 To rebuild all incremental html reports after, proceed as follow:
 
     rm /path/to/reports/*.js
@@ -364,9 +383,23 @@ the log format use \`jsonlog\`:
 This is the same as with the jsonlog extension, the json format is different
 but pgBadger can parse both formats.
 
+Google Cloud Logging exports of CloudSQL and AlloyDB logs are supported with
+one entry per line (log sink) or as a json array pretty-printed on multiple
+lines (Logs Explorer download or `gcloud logging read --format=json`). Give
+the log_line_prefix to extract all information from the textPayload:
+
+    pgbadger -p '%m [%p]: [%l-1] db=%d,user=%u ' -o alloydb_out.html alloydb.json
+
 pgBadger also supports logs produced by CloudNativePG Postgres operator for Kubernetes:
 
     pgbadger -f jsonlog -o cnpg_out.html cnpg.log
+
+pgBadger also supports logs of Azure Database for PostgreSQL archived to a
+storage account through Diagnostic Settings (PT1H.json files). They are
+autodetected, give the log_line_prefix configured on the server to extract
+user, database, client and application information from the messages:
+
+    pgbadger -p '%m [%p]: [%l-1] xact=%x,user=%u,db=%d,client=%h, app=%a' -o azure_out.html PT1H.json
 
 To create a cumulative report over a month use command:
 
@@ -514,6 +547,10 @@ need to install it. You can install it on a Debian-like system using:
 and on RPM-like system using:
 
         sudo yum install perl-JSON-XS
+
+or on openSUSE using:
+
+        sudo zypper install perl-JSON-XS
 
 Compressed log file format is autodetected from the file extension. If pgBadger finds
 a gz extension, it will use the zcat utility; with a bz2 extension, it will use bzcat;

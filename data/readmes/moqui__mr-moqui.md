@@ -7,10 +7,12 @@
 >   where files are kept) are not stable. They change without migrations, and a database from an earlier build may
 >   need to be emptied and loaded again (`./moq clean-db`, `./moq load`).
 > - **Security.** Run it only on development machines, with no real business data or credentials, and do not expose
->   it to the internet. A security review is under way. Until 0.1.0 its findings, open vulnerabilities included, are
->   recorded openly in this repository ([plans/Security-Review.md](plans/Security-Review.md),
->   [docs/security/](docs/security/Attack-Surface.md)): with no production systems to protect, the repository is the
->   project's internal disclosure. From 0.1.0 the project follows Moqui Java's policy: a vulnerability is reported
+>   it to the internet. The first security review is finished (every finding fixed, accepted, refuted or carried to
+>   [plans/Remaining-Work.md](plans/Remaining-Work.md#sessions-notifications-and-security), 2026-11-27); its register
+>   is [plans/archive/Security-Review.md](plans/archive/Security-Review.md) and its map
+>   [docs/security/](docs/security/Attack-Surface.md). Until 0.1.0 findings, open vulnerabilities included, are recorded
+>   openly in this repository: with no production systems to protect, the repository is the project's internal
+>   disclosure. From 0.1.0 the project follows Moqui Java's policy: a vulnerability is reported
 >   privately to the board ([SECURITY.md](SECURITY.md)) and kept in the board's private repository until it is fixed.
 
 Moqui is a framework for building business applications. An application is a component made of artifacts written in
@@ -29,13 +31,16 @@ under [Applications](#applications).
 
 ## Quick Start
 
+A release's builds (the server for Linux and macOS, the desktop and Android apps) and what to know before using them
+are in [Downloads](docs/Downloads.md). To build from source:
+
 ```sh
 git clone https://github.com/moqui/mr-moqui.git
 cd mr-moqui
 ./moq component-get apps   # Optional: the applications (Marble ERP, IronStone BOSS and PASS, with Mantle)
 ./moq build                # Every feature and the dev tools; --lite for a smaller, quicker build
 ./moq load                 # Load all data, including demo; the first run on an empty database loads it too
-./moq trust-dev-cert       # Trust the localhost development CA for this user (macOS and Linux)
+./moq trust-dev-cert       # Trust the localhost development CA for this user (macOS, Linux and Windows; moq.cmd on Windows)
 ./moq run                  # Start moqui on HTTPS 8443; ctrl-c to stop
 ```
 
@@ -48,8 +53,13 @@ archive once. It makes the release binary (`target/release/moqui`, the Maximal
 [package](docs/Build-Test.md#packages): every feature, embedded Postgres and the dev tools), which `./moq` then uses
 to load data and run. To deploy to a server, a container or a cluster, see [Run and Deploy](docs/Run-Deploy.md).
 
-Use `./moq clean` to prune obsolete build artifacts or `./moq clean-dev` to reset a stopped development instance.
-`./moq clean-all --dry-run` previews the combined instance and build cleanup.
+Run `./moq load` and `./moq run` as a regular user, not root: the embedded Postgres will not start as root. Video and
+audio previews need FFmpeg's build tools ([The GPL helper](docs/Build-Test.md#the-gpl-helper)); without them the
+build warns and leaves media out.
+
+Use `./moq clean` to prune obsolete build artifacts or `./moq clean-dev` to reset a stopped development instance (it prunes them too).
+`./moq clean-all --dry-run` previews the combined instance and build cleanup. `./moq clean-desktop` and
+`./moq clean-mobile` remove one app's build output and keep the server's build.
 
 ## What is in the framework
 
@@ -67,21 +77,43 @@ Use `./moq clean` to prune obsolete build artifacts or `./moq clean-dev` to rese
   [Component-Deploy](docs/tools/Component-Deploy.md)).
 - **Communication.** Mail (SMTP, IMAP, POP), chat, and voice and video calls in the Comms app, with SIP trunks,
   voicemail, SMS and XMPP ([Comms](docs/tools/Comms.md), [docs/interfaces](docs/README.md#interfaces-system-interfaces)).
+  Chat has end-to-end encrypted devices ([Chat-Keys](docs/interfaces/Chat-Keys.md)), call recording, and bridges to
+  RCS, GroupMe, iMessage, a phone's SIM texts and mesh radios, several not yet tried against the live service
+  ([Chat-Bridges](docs/interfaces/Chat-Bridges.md)).
+- **Documents and drawing.** Wiki pages and whiteboards (Excalidraw) that people edit together live, CalcGrid
+  spreadsheets whose data sheets read from the database, and forms kept in the database with dated fields
+  ([Whiteboards](docs/tools/Comms.md#whiteboards), [Db-Forms](docs/ui/Db-Forms.md),
+  [CalcGrid](plans/archive/IronCalc-DB.md)).
+- **Maps.** A Maps app with saved views and map providers, a local map beside any address, and optional Overture data
+  for places, buildings and address matching ([Maps](docs/tools/Maps.md)).
 - **Files and sync.** CalDAV, CardDAV, WebDAV and SFTP for phones and desktop apps ([Sync](docs/interfaces/Sync.md)).
 - **Git hosting and CI.** Repositories over HTTPS and SSH with merge requests, and pipelines on Docker or Podman
   runners ([Git-Hosting](docs/interfaces/Git-Hosting.md), [Pipelines](docs/interfaces/Pipelines.md)).
 - **Agents and models.** The Assist drawer, whose writes wait for the user's approval, an MCP server and client, an
   A2A server and client, and an OpenAI-compatible gateway ([Assist](docs/ai/Assist.md), [MCP](docs/ai/MCP.md),
-  [A2A](docs/ai/A2A.md), [Gateway](docs/ai/Gateway.md)).
+  [A2A](docs/ai/A2A.md), [Gateway](docs/ai/Gateway.md)); coding agents on conversations
+  ([Agent-Code](docs/ai/Agent-Code.md)); and a built-in engine that runs local models on the CPU or a GPU for speech to
+  text, text to speech, embeddings and reranking, behind Ctrl+F by meaning and the `ec.ml` script API
+  ([Built-In-Models](docs/ai/Built-In-Models.md), [Semantic-Find](docs/ui/Semantic-Find.md),
+  [JS-ML](docs/dev/JS-ML.md)).
 - **Clients.** A desktop app and an Android app that work with a server, offline too
   ([Desktop-Client](docs/ui/Desktop-Client.md), [Mobile-Client](docs/ui/Mobile-Client.md)).
 - **Deployment.** One server, a container, a cluster that coordinates through the shared database, and an edge node
-  in front of a server with no public port ([Run and Deploy](docs/Run-Deploy.md#choose-a-topology)).
+  in front of a server with no public port ([Run and Deploy](docs/Run-Deploy.md#choose-a-topology)); certificates by
+  ACME; and managed instances, a server that provisions and runs MR Moqui, Postgres, MySQL and OpenSearch on Docker and
+  Podman hosts, with deploys and monitoring ([Managed instances](docs/Run-Deploy.md#managed-instances)).
+- **Security.** The framework against OWASP ASVS 5.0 at levels 1 and 2, requirement by requirement, with proofs a
+  certifier runs against a deployment, and the apps against MASVS ([proofs](docs/security/proofs/README.md)); a map
+  of the attack surface ([Attack-Surface](docs/security/Attack-Surface.md)); secrets sealed at rest, and vaults for
+  secrets under keys the server does not hold ([Vaults](docs/security/Vaults.md)).
 - **Developer tools.** Dev AIDE, an IDE in the browser at `/qapps/dev`
-  ([README](runtime/components/dev/dev-aide/README.md)); type declarations, `check`, `lint` and a language server
+  ([README](runtime/components/dev/dev-aide/README.md)), with HEMP for analysis and design
+  ([the HEMP book](runtime/components/dev/dev-aide/book/README.md)) and a terminal in the browser
+  ([Terminal](docs/ui/Terminal.md)); type declarations, `check`, `lint` and a language server
   ([JS-Types-Tooling](docs/dev/JS-Types-Tooling.md)); server and browser specs and load scripts in JavaScript
   ([JS-Testkit](docs/dev/JS-Testkit.md), [JS-Test-Client](docs/dev/JS-Test-Client.md),
-  [Load-Runner](docs/tools/Load-Runner.md)).
+  [Load-Runner](docs/tools/Load-Runner.md)); Markdown docs of the artifacts ([Autodoc](docs/dev/Autodoc.md)); and the
+  release audit and release test ([Before a release](docs/Build-Test.md#before-a-release)).
 - **Native components.** A component can add Rust beside its XML: services, tools, resource schemes and template
   renderers in a `Cargo.toml` and `src/` next to its `component.xml`, which `./moq build` links into the binary
   ([Native-Components](docs/dev/Native-Components.md); `runtime/components/dev/example` has one of each, and the
@@ -101,23 +133,29 @@ out under `runtime/components/addon/`. The repository, its directory and its `co
 | [mr-pass](https://github.com/moqui/mr-pass) | IronStone PASS, the Public Application Software Suite: Forum, Shop, Smithy (git hosting), and the customer and supplier pages of the BOSS apps | Built |
 | [mr-marble](https://github.com/moqui/mr-marble) | Marble ERP and the Simple Screens library it is built from, ported from Moqui Java | Ported |
 | [mr-l10n](https://github.com/moqui/mr-l10n) | Language packs: Spanish and Simplified Chinese | Covers the framework, Mantle, Marble, the BOSS apps, and PASS |
-| [mr-home](https://github.com/moqui/mr-home) | IronStone HOME: BOSS's capabilities for a household | In design |
-| [mr-three](https://github.com/moqui/mr-three) | IronStone THREE: 3D in business screens, and a town to walk through to reach them | In design |
+| [mr-home](https://github.com/moqui/mr-home) | IronStone HOME: BOSS's capabilities for a household | In design, not in the 0.1 releases |
+| [mr-three](https://github.com/moqui/mr-three) | IronStone THREE: 3D in business screens, and a town to walk through to reach them | In design, not in the 0.1 releases |
 
 ```sh
 ./moq component-get apps      # The 'apps' set: mr-marble, mr-boss and mr-pass, and mr-mantle, which they depend on
 ./moq component-get mr-boss   # One component and what it depends on
-./moq component-get mr-l10n mr-home mr-three
-./moq git-pull                # Pull this repository and each component's
+./moq component-get mr-l10n   # The language packs
+./moq git-pull                # Pull this repository, each component's and the GPL helper's
 ```
+
+`./moq build` also clones [mr-gpl-helper](https://github.com/moqui/mr-gpl-helper) (GPL-3.0, the program that drives a
+radio running Meshtastic and processes media through FFmpeg) into `helpers/` and builds its executable,
+`moqui-gpl-helper`, beside `moqui`. It runs as a process of its own and is never linked; `./moq archive` and the
+desktop app carry it beside `moqui` with its source offer, and `--no-gpl-helper` leaves it out
+([Build-Test](docs/Build-Test.md#the-gpl-helper)).
 
 ## Status
 
 The framework is built and the applications above run on it. Before the first release, work continues on the
 security review, on mail and agent features that have run against few live providers and models so far, on reviewing
 the newer screens in the browser, on Moqui Java functionality not yet covered, and on tests and fixes. Performance is
-the phase after that. What is open is in [plans/Remaining-Work.md](plans/Remaining-Work.md), and what follows 0.1.0 in
-[plans/Future-Plans.md](plans/Future-Plans.md).
+the phase after that. What is open is in [plans/Remaining-Work.md](plans/Remaining-Work.md), the testing still needed in
+[plans/Testing-Needed.md](plans/Testing-Needed.md), and what follows 0.1.0 in [plans/Future-Plans.md](plans/Future-Plans.md).
 
 ## Coming from Moqui Java
 

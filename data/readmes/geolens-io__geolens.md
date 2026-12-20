@@ -29,6 +29,9 @@
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/geolens-io/geolens/badge)](https://securityscorecards.dev/viewer/?uri=github.com/geolens-io/geolens)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15857/badge)](https://www.bestpractices.dev/projects/15857)
 
+[![AWS Marketplace](https://img.shields.io/badge/AWS_Marketplace-FF9900?style=flat-square)](https://aws.amazon.com/marketplace/pp/prodview-gsitzygpjp2li)
+[![Azure Marketplace](https://img.shields.io/badge/Azure_Marketplace-0078D4?style=flat-square)](https://marketplace.microsoft.com/en-us/product/cartoconcepts.geolens)
+
 </div>
 
 <p align="center">
@@ -53,7 +56,9 @@ or Microsoft to use the map builder. Demo data may be wiped at any time.
 
 ## Quick start
 
-You need Git, curl and Docker with the Compose plugin, with 8 GB of memory available to Docker.
+You need Git, curl and Docker with the Compose plugin.
+For installation, make 8 GB of memory available to Docker. Before running in production,
+[check capacity](RUNBOOK.md#sizing-a-deployment) for your maps and imports.
 
 ```sh
 curl -fsSL https://getgeolens.com/install.sh | sh    # clone, generate secrets, start the stack
@@ -103,29 +108,12 @@ verifying the script, building from source and running in production.
 
 ## How it fits together
 
-```mermaid
-flowchart LR
-    subgraph IN ["Bring data in"]
-      F["Files<br/>GeoPackage · Shapefile · GeoParquet<br/>GeoTIFF · COPC · 3D Tiles"]
-      DB["Databases<br/>PostGIS tables · SQL Server"]
-      SVC["Services<br/>ArcGIS · WFS · OGC API Features"]
-      ST["Remote STAC assets"]
-    end
-    subgraph GL ["GeoLens"]
-      CAT["Catalog<br/>search · metadata · provenance"]
-      MB["Map builder<br/>styles · 3D · analysis · stories · dashboards · sharing"]
-      STD["Open APIs<br/>OGC API · STAC · DCAT · tiles"]
-    end
-    subgraph OUT ["Use it anywhere"]
-      WEB["Browsers and embeds"]
-      GIS["QGIS · ArcGIS · CesiumJS"]
-      CODE["curl · Python · TypeScript · DuckDB"]
-      AG["AI agents via MCP"]
-    end
-    F & DB & SVC & ST --> CAT
-    CAT --> MB --> WEB
-    CAT --> STD --> GIS & CODE & AG
-```
+<a href=".github/assets/geolens-how-it-fits.svg">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/geolens-how-it-fits-dark.svg">
+  <img src=".github/assets/geolens-how-it-fits.svg" alt="Diagram of how data flows through GeoLens. Files (GeoPackage, Shapefile, GeoParquet, GeoTIFF, COPC, 3D Tiles) are uploaded, PostGIS tables are served in place and SQL Server tables imported, ArcGIS, WFS and OGC API Features services are imported and refreshed, and remote STAC assets are referenced, all into the GeoLens catalog. The catalog feeds the map builder, which shares maps to browsers and embeds, and the open APIs (the REST API, OGC API, STAC, DCAT, tiles). QGIS, ArcGIS and CesiumJS, code in curl, Python, TypeScript or DuckDB, and AI agents through MCP read and query the data from those APIs, and agents can also build maps." width="100%">
+</picture>
+</a>
 
 ## One catalog for scattered data
 
@@ -225,7 +213,7 @@ the API, and an MCP server lets AI agents search the catalog and, with a `map_au
 create and style maps. The [API reference](https://docs.getgeolens.com/guides/api/) and
 [SDK guides](https://docs.getgeolens.com/guides/sdk/) document them, and the
 [examples gallery](https://geolens-io.github.io/geolens-examples/) has runnable code for
-MapLibre, Leaflet, OpenLayers, the ArcGIS Maps SDK, QGIS and DuckDB.
+MapLibre, deck.gl, Leaflet, OpenLayers, the ArcGIS Maps SDK, QGIS, Rasterio and DuckDB.
 
 ## Optional AI
 

@@ -1,10 +1,10 @@
 {
  "wal-g/wal-g": {
-  "commit_7d": 24,
-  "commit_90d": 270,
+  "commit_7d": 15,
+  "commit_90d": 276,
   "rel_ver": "v3.0.11",
   "rel_pub": "2026-12-02",
-  "rel_days": 14,
+  "rel_days": 18,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 256,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "Go": 87,
    "Shell": 11,
@@ -23,8 +23,8 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
@@ -55,7 +55,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"a160bb90a45c4b5c271f45a33700b94d1545eeed10b1c3dc3cf8ab353587fe01\"",
+   "release": "W/\"b6d099ff37094daaebab6b64c8bb5f0081ed9f94ab9dee619301c0ed7db2c6b7\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -113,11 +113,11 @@
   }
  },
  "matrixorigin/matrixone": {
-  "commit_90d": 1936,
-  "commit_7d": 145,
-  "rel_ver": "v4.2.8-hotfix-20261127",
-  "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "commit_90d": 2022,
+  "commit_7d": 264,
+  "rel_ver": "v4.2.9-hotfix-20261219",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -133,13 +133,33 @@
    "C++": 2,
    "PLpgSQL": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v4.2.9-hotfix-20261219",
+    "d": "2026-12-19",
+    "n": "Released December 19, 2026 from [`ff2495ccd3`](https://github.com/matrixorigin/matrixone/commit/ff2495ccd3c9b1111a977bace98856e3a96abd2c). This hotfix includes seven changes since `v4.2.9-hotfix-20261218`.\n\n## Upgrade and deployment\n\nDrain transactions and DDL, then shut down the entire cluster. Replace all compute nodes (CNs) before replacing transaction nodes (TNs). Resume traffic once all nodes are on the same version. See the [upgrade procedure](https://github.com/matrixorigin/matrixone/blob/ff2495ccd3c"
+   },
+   {
+    "t": "v4.2.9-hotfix-20261218",
+    "d": "2026-12-18",
+    "n": "Released December 18, 2026 from [`be6a516702`](https://github.com/matrixorigin/matrixone/commit/be6a5167027713e561a85b3141594aedc1838a33). This hotfix includes one backport PR since `v4.2.9-hotfix-20261217`.\n\n## Upgrade and deployment\n\nDrain transactions and DDL, then shut down the entire cluster. Replace compute nodes (CNs) before transaction nodes (TNs). Resume traffic once all nodes are on the same version. See the [upgrade procedure](https://github.com/matrixorigin/matrixone/blob/be6a5167027713e561a85b3"
+   },
+   {
+    "t": "v4.2.9-hotfix-20261217",
+    "d": "2026-12-17",
+    "n": "Released December 17, 2026 from [`33944b42e2`](https://github.com/matrixorigin/matrixone/commit/33944b42e216ea97f3e089252ba6c66a6b001c10). This hotfix includes four changes since `v4.2.9-hotfix-20261216`.\n\n## Upgrade and deployment\n\nDrain transactions and DDL, then shut down the entire cluster. Replace all compute nodes (CNs) before replacing transaction nodes (TNs). Upgrade Proxy to apply the cooldown fix. Resume traffic after the cluster is on the same version. See the [upgrade procedure](https://github.c"
+   },
+   {
+    "t": "v4.2.9-hotfix-20261216",
+    "d": "2026-12-16",
+    "n": "Released December 16, 2026 from [`e68641c8ae`](https://github.com/matrixorigin/matrixone/commit/e68641c8ae5de6c97b72f68df498b7ec90063aa7). This first hotfix for `v4.2.9` includes 19 changes.\n\n## Upgrade and deployment\n\nDrain transactions and DDL, then shut down the entire cluster. Replace all compute nodes (CNs) before replacing transaction nodes (TNs). Resume traffic after the cluster is on the same version. See the [upgrade procedure](https://github.com/matrixorigin/matrixone/blob/e68641c8ae5de6c97b72f68d"
+   },
    {
     "t": "v4.2.8-hotfix-20261127",
     "d": "2026-11-27",
@@ -169,33 +189,17 @@
     "t": "v4.2.8-hotfix-20261119",
     "d": "2026-11-19",
     "n": "* **MySQL TLS connections:** Preserve bytes already buffered when switching a connection to TLS. Clients that send the SSLRequest and TLS ClientHello together no longer hang or receive EOF before authentication on this path. [#32748](https://github.com/matrixorigin/matrixone/pull/32748)"
-   },
-   {
-    "t": "v4.1.6-hotfix-20261119",
-    "d": "2026-11-19",
-    "n": "Release date: November 19, 2026\n\nMaintenance release from `4.1.6-hotfix` at commit `fcb9d50f0958b18618a8057e8621fd1984972ee5`. It includes six changes since `v4.1.6-hotfix-20261113`.\n\n## What's Changed\n\n- Correct BOOL ZoneMap handling. #32725\n- Preserve grouping-extension semantics in CREATE TABLE AS SELECT. #32520\n- Return exact BOOL bounds from `metadata_scan`. #32801\n- Deduplicate grouping NULL values in `DISTINCT`. #32802\n- Allow stable `IN` predicates to use ZoneMap filtering. #32786\n- Preserve string "
-   },
-   {
-    "t": "v4.2.1-hotfix-20261117",
-    "d": "2026-11-17",
-    "n": "Release commit: `9df4a8e84efd151dd366336672c89db119235bc9` (`v4.2.1-hotfix`).\nMongoDB PR CI passed. Iceberg CI stopped during dependency setup because the MinIO image pull was denied; it did not produce an Iceberg functional result. See [the failed setup](https://github.com/matrixorigin/matrixone/actions/runs/44064349496)."
-   },
-   {
-    "t": "v4.2.1-hotfix-20261115",
-    "d": "2026-11-15",
-    "n": "Release date: November 15, 2026  \nMatrixOne version: v4.2.1-hotfix-20261115  \nRelease commit: `4711b18e82b0321b6727bad6ef173ea8e908e3d2` (`v4.2.1-hotfix`).\n\n## Changes\n\n- Consolidate missing fixes from the dated 4.2.1 hotfix releases through `20261104`, covering pipeline completion and cancellation, logical-ID index types, materialized CTE cleanup, subscription secondary indexes, window aggregates, vector ownership and memory admission, and physical backup/restore retention and history. The existing ETL dir"
-   },
-   {
-    "t": "v4.2.8-hotfix-20261114",
-    "d": "2026-11-14",
-    "n": "Release date: November 14, 2026  \nMatrixOne version: v4.2.8-hotfix-20261114\n\nThis hotfix builds on `v4.2.8`, adding #32704 and #32710 from `v4.2.8-hotfix`. Release commit: `c66030006fcc30f3f987be34c5981ab5c1d5bdf0`.\n\n## Key Improvements\n\n### Large-value write memory\n\n* Bound CN spill runs and writer memory retention for large variable-length values, including the UPDATE and VARCHAR-to-INT COPY ALTER path used by the MOI token-table migration.\n\n### Historical catalog lookup\n\n* Preserve primary-key pruning du"
    }
   ],
   "etag": {
-   "release": "W/\"b1f71d35e3a8f9a753e1dbd42588b6603dac653c90e704096698fe98903041f6\"",
+   "release": "W/\"3f6b63ee5b19834f4b2ed621f48160b80cd493cf046b42cbc65fd5f0b7683706\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-19",
+   "2026-12-18",
+   "2026-12-17",
+   "2026-12-16",
    "2026-11-27",
    "2026-11-26",
    "2026-11-24",
@@ -221,19 +225,15 @@
    "2026-10-25",
    "2026-10-25",
    "2026-10-21",
-   "2026-10-21",
-   "2026-10-20",
-   "2026-10-18",
-   "2026-10-14",
-   "2026-09-28"
+   "2026-10-21"
   ]
  },
  "quentinhardy/odat": {
-  "commit_90d": 0,
+  "commit_90d": 69,
   "commit_7d": 0,
   "rel_ver": "5.1.1",
   "rel_pub": "2022-04-27",
-  "rel_days": 1694,
+  "rel_days": 1698,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -247,20 +247,24 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "security": "20261126"
+   "security": "20261126",
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
-  }
+   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\"",
+   "release": "W/\"08d70842c6a1f2e68b7dd0cb7a5a97d41b6f41b06eed9f089b6562baa21ec9b8\""
+  },
+  "rel_dates": []
  },
  "pgaudit/pgaudit": {
-  "commit_90d": 6,
+  "commit_90d": 8,
   "commit_7d": 0,
   "rel_ver": "19.0",
   "rel_pub": "2026-11-17",
-  "rel_days": 29,
+  "rel_days": 33,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -276,14 +280,14 @@
    "Makefile": 1,
    "Shell": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "etag": {
-   "release": "W/\"f33c96d3f5616b723ad07caeaaae2e77c10aa0c3c4d7026aa400246a8467b6d4\"",
+   "release": "W/\"b0bcc41bb0fb560e2bf45b0d21251856acade24df7c35c55546559670d4f606a\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -328,12 +332,12 @@
   ]
  },
  "designcomputer/mysql_mcp_server": {
-  "commit_90d": 5,
-  "commit_7d": 0,
-  "rel_ver": "v0.4.5",
-  "rel_pub": "2026-10-28",
-  "rel_days": 49,
-  "rel_n90": 3,
+  "commit_90d": 7,
+  "commit_7d": 3,
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -347,15 +351,32 @@
    "Python": 98,
    "Dockerfile": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "security": "20261212",
-   "commit": "20261028",
-   "release": "20261028"
+   "security": "20261220",
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "security": "W/\"b5d47085cd20e9dfeddaadd283f15388da08285e9e878def3433660452769541\""
-  }
+   "security": "W/\"da9001ada12548354897766c258a2ccc70edc16e6d095cd1ccf1bcea46b6f106\"",
+   "release": "W/\"6f31158223a13fe96917461091515ced8886d2c68d7918c65d2243d8f43e00c0\""
+  },
+  "rel_dates": [
+   "2026-12-19",
+   "2026-10-28"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.5.0",
+    "d": "2026-12-19",
+    "n": "- **Tool Name Prefix:** New optional `TOOL_NAME_PREFIX` setting namespaces the tool names (e.g. `prod_execute_sql`) so multiple instances connected to different databases can run in one MCP client without tool-name collisions. The prefix is also applied to tool references in descriptions and in the `explore_database` and `analyze_table` prompts. It is validated at startup (letters, numbers, `_` and `-`, at most 48 characters, so every tool name stays within the 64-character limit some clients enforce), and "
+   },
+   {
+    "t": "v0.4.5",
+    "d": "2026-10-28",
+    "n": "- **Reflected Identifier in Errors:** `validate_identifier` no longer echoes a rejected table or database name in its error, which `get_schema_info` and `get_table_sample` returned to the client verbatim. The check now uses `re.fullmatch`, so a trailing newline no longer passes (#102)."
+   }
+  ]
  },
  "maxpou/docker-symfony": {
   "commit_90d": 0,
@@ -407,7 +428,7 @@
   "commit_7d": 0,
   "rel_ver": "1.5.2",
   "rel_pub": "2026-03-08",
-  "rel_days": 283,
+  "rel_days": 287,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -430,7 +451,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.17.2",
   "rel_pub": "2026-12-10",
-  "rel_days": 9,
+  "rel_days": 10,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -491,7 +512,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.4.0",
   "rel_pub": "2025-10-28",
-  "rel_days": 414,
+  "rel_days": 418,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -556,7 +577,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.93.2",
   "rel_pub": "2024-08-02",
-  "rel_days": 866,
+  "rel_days": 870,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -612,7 +633,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.12.1",
   "rel_pub": "2026-09-08",
-  "rel_days": 102,
+  "rel_days": 103,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -634,7 +655,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.1",
   "rel_pub": "2020-07-16",
-  "rel_days": 2344,
+  "rel_days": 2348,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -699,11 +720,11 @@
   "enriched_at": "20260927"
  },
  "cljoly/rusqlite_migration": {
-  "commit_90d": 20,
+  "commit_90d": 14,
   "commit_7d": 0,
   "rel_ver": "v2.9.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 23,
+  "rel_days": 27,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -716,13 +737,13 @@
    "Rust": 99,
    "Shell": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"6897da55ce3df8e8f772ffdc9046a393fc8f2522c92b123ad5561c8f18f72c28\""
+   "release": "W/\"7f9933c61fd77f10d8d3bbcdb50bda20fa725b175be3429cd59bd224307cc7e5\""
   },
   "rel_dates": [
    "2026-11-23",
@@ -777,7 +798,7 @@
  "Axial-SQL/AxialSqlTools": {
   "rel_ver": "4.13",
   "rel_pub": "2026-09-19",
-  "rel_days": 88,
+  "rel_days": 92,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -825,7 +846,7 @@
  "imanuelcostigan/RSQLServer": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2017-06-17",
-  "rel_days": 3469,
+  "rel_days": 3473,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -844,7 +865,7 @@
  "xraypy/XrayDB": {
   "rel_ver": "4.5.8",
   "rel_pub": "2025-07-18",
-  "rel_days": 516,
+  "rel_days": 520,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -864,7 +885,7 @@
  "metrico/fluXpipe": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2023-10-03",
-  "rel_days": 1170,
+  "rel_days": 1174,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -910,7 +931,7 @@
  "Zhwt/go-mcp-mysql": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2025-03-19",
-  "rel_days": 637,
+  "rel_days": 641,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -927,7 +948,7 @@
  "dofusdude/doduda": {
   "rel_ver": "v0.7.3",
   "rel_pub": "2026-05-19",
-  "rel_days": 211,
+  "rel_days": 215,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -960,7 +981,7 @@
  "proj-airi/duckdb-wasm": {
   "rel_ver": "v0.4.29",
   "rel_pub": "2025-10-11",
-  "rel_days": 431,
+  "rel_days": 435,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -980,7 +1001,7 @@
  "vcian/php-db-auditor": {
   "rel_ver": "v2.1.0",
   "rel_pub": "2023-11-21",
-  "rel_days": 1121,
+  "rel_days": 1125,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1010,7 +1031,7 @@
  "FuturistiCoder/LiteDB.Realtime": {
   "rel_ver": "v1.1.1",
   "rel_pub": "2022-11-11",
-  "rel_days": 1496,
+  "rel_days": 1500,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1041,7 +1062,7 @@
  "orbitdb-archive/orbit-db-http-api": {
   "rel_ver": "0.3.0-rc.4",
   "rel_pub": "2019-07-10",
-  "rel_days": 2716,
+  "rel_days": 2720,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1088,7 +1109,7 @@
  "nycmeshnet/meshdb": {
   "rel_ver": "v0.0",
   "rel_pub": "2023-09-08",
-  "rel_days": 1195,
+  "rel_days": 1199,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1153,7 +1174,7 @@
  "InPhyT/COVID19-Italy-Integrated-Surveillance-Data": {
   "rel_ver": "v42.0.0",
   "rel_pub": "2022-11-02",
-  "rel_days": 1505,
+  "rel_days": 1509,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1230,7 +1251,7 @@
  "patrick-zippenfenig/ClickHouseNIO": {
   "rel_ver": "v1.6.1",
   "rel_pub": "2026-04-16",
-  "rel_days": 244,
+  "rel_days": 248,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1247,7 +1268,7 @@
  "mnemosyne-systems/billetsys": {
   "rel_ver": "0.3.0",
   "rel_pub": "2026-06-03",
-  "rel_days": 196,
+  "rel_days": 200,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1268,7 +1289,7 @@
  "kocoygroup-id/AsaDB": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-07-23",
-  "rel_days": 146,
+  "rel_days": 150,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1318,7 +1339,7 @@
  "catman85/JavaFX-Student-Management-System": {
   "rel_ver": "1.0.0",
   "rel_pub": "2018-11-17",
-  "rel_days": 2951,
+  "rel_days": 2955,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1353,7 +1374,7 @@
  "open-enterprise-solutions/enterprise": {
   "rel_ver": "nightly",
   "rel_pub": "2026-09-27",
-  "rel_days": 80,
+  "rel_days": 84,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -1387,7 +1408,7 @@
  "FreeLeh/PyFreeDB": {
   "rel_ver": "v1.0.4",
   "rel_pub": "2025-01-25",
-  "rel_days": 690,
+  "rel_days": 694,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1405,7 +1426,7 @@
  "WowoEngine/SawitDB-PHP": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-01-05",
-  "rel_days": 345,
+  "rel_days": 349,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1489,7 +1510,7 @@
  "thermondo/django-heroku-connect": {
   "rel_ver": "6.0.0",
   "rel_pub": "2025-12-22",
-  "rel_days": 359,
+  "rel_days": 363,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1506,7 +1527,7 @@
  "zikwall/clickhouse-buffer": {
   "rel_ver": "v4.0.5",
   "rel_pub": "2023-11-30",
-  "rel_days": 1112,
+  "rel_days": 1116,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1536,7 +1557,7 @@
  "thoven87/strand": {
   "rel_ver": "1.0.0-alpha2",
   "rel_pub": "2026-09-28",
-  "rel_days": 79,
+  "rel_days": 83,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -1557,7 +1578,7 @@
  "OrcaPracticas/GQL": {
   "rel_ver": "api",
   "rel_pub": "2018-08-31",
-  "rel_days": 3029,
+  "rel_days": 3033,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1608,7 +1629,7 @@
  "sensu-plugins/sensu-plugins-postgres": {
   "rel_ver": "4.3.0",
   "rel_pub": "2021-09-16",
-  "rel_days": 1917,
+  "rel_days": 1921,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1640,7 +1661,7 @@
  "fifthlang/fifthlang": {
   "rel_ver": "v0.10.0",
   "rel_pub": "2026-03-26",
-  "rel_days": 265,
+  "rel_days": 269,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1716,7 +1737,7 @@
  "tibordp/pyncette": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2025-10-20",
-  "rel_days": 422,
+  "rel_days": 426,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1780,7 +1801,7 @@
  "MeGustas-5427/SQL_Tutorials": {
   "rel_ver": "0.01",
   "rel_pub": "2021-01-14",
-  "rel_days": 2162,
+  "rel_days": 2166,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1811,7 +1832,7 @@
  "dmarc-analyzer-net/DmarcAnalyzerApp": {
   "rel_ver": "v0.13.0",
   "rel_pub": "2026-08-31",
-  "rel_days": 107,
+  "rel_days": 111,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1845,7 +1866,7 @@
  "LucaMozzo/DbDataReaderMapper": {
   "rel_ver": "1.3.0",
   "rel_pub": "2025-01-31",
-  "rel_days": 684,
+  "rel_days": 688,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1862,7 +1883,7 @@
  "a179346/knex-tree": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2021-09-11",
-  "rel_days": 1922,
+  "rel_days": 1926,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2487,7 +2508,7 @@
  "osvaldoandrade/ledgerdb": {
   "rel_ver": "v0.2.20",
   "rel_pub": "2026-06-10",
-  "rel_days": 189,
+  "rel_days": 193,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2538,7 +2559,7 @@
  "DejavuMoe/sani": {
   "rel_ver": "v0.9.6",
   "rel_pub": "2026-10-10",
-  "rel_days": 67,
+  "rel_days": 71,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2674,7 +2695,7 @@
  "anipottsbuilds/imessage-mcp": {
   "rel_ver": "v3.3.2",
   "rel_pub": "2026-10-23",
-  "rel_days": 54,
+  "rel_days": 58,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2767,15 +2788,20 @@
   }
  },
  "prod-forge/backend": {
-  "commit_90d": 171,
+  "commit_90d": 180,
   "commit_7d": 0,
-  "rel_ver": "v1.1.0",
-  "rel_pub": "2026-11-27",
-  "rel_days": 19,
-  "rel_n90": 3,
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 8,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "rel_notes": [
+   {
+    "t": "v1.2.0",
+    "d": "2026-12-12",
+    "n": "# [1.2.0](https://github.com/prod-forge/backend/compare/v1.1.0...v1.2.0) (2026-12-12)\n\n### Bug Fixes\n\n- **auth:** match the login email case-insensitively ([#77](https://github.com/prod-forge/backend/issues/77)) ([2914350](https://github.com/prod-forge/backend/commit/29143500a68c0406b909fd76471fe555b0003c5d)), closes [#75](https://github.com/prod-forge/backend/issues/75)\n- **todos:** trim and reject empty or whitespace-only todo titles ([#78](https://github.com/prod-forge/backend/issues/78)) ([e158e36](http"
+   },
    {
     "t": "v1.1.0",
     "d": "2026-11-27",
@@ -2803,18 +2829,19 @@
    "JavaScript": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261104",
    "contrib": "20261104",
    "lang": "20261104"
   },
   "etag": {
-   "release": "W/\"7f7956f317d50335571ee194976eb374d370c072cc8c979ecaa9952ecc4232fd\""
+   "release": "W/\"47d29cd5eb8b351b61042efea2d580eb1d907de9d22cafb0728d6cfb4d4ca2f9\""
   },
   "rel_dates": [
+   "2026-12-12",
    "2026-11-27",
    "2026-11-09",
    "2026-11-04"
@@ -2859,7 +2886,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-11-14",
-  "rel_days": 32,
+  "rel_days": 36,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2929,7 +2956,7 @@
   },
   "rel_ver": "v0.1.4",
   "rel_pub": "2026-07-23",
-  "rel_days": 146,
+  "rel_days": 150,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2986,7 +3013,7 @@
   },
   "rel_ver": "5.0.0",
   "rel_pub": "2026-11-22",
-  "rel_days": 24,
+  "rel_days": 28,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3027,7 +3054,7 @@
   },
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-07-15",
-  "rel_days": 154,
+  "rel_days": 158,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3056,7 +3083,7 @@
   },
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 23,
+  "rel_days": 27,
   "rel_n90": 13,
   "rel_pre": false,
   "rel_none": false,
@@ -3254,5 +3281,384 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "QWAT/QWAT": {
+  "etag": {
+   "release": "W/\"b11880121ba57039c63e0086603af27bca31bae773b06d10f977941b3254bba9\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "1.6.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-17",
+   "2026-12-11",
+   "2026-11-02",
+   "2026-10-28"
+  ],
+  "rel_notes": [
+   {
+    "t": "1.6.0",
+    "d": "2026-12-17",
+    "n": "## What's Changed\r\n* Fix and improve QGIS project by @kandre in https://github.com/QWAT/QWAT/pull/365\r\n\r\n\r\n**Full Changelog**: https://github.com/QWAT/QWAT/compare/1.5.0...1.6.0"
+   },
+   {
+    "t": "1.6.0rc1",
+    "d": "2026-12-11",
+    "n": "## What's Changed\r\n* Fix and improve QGIS project by @kandre in https://github.com/qwat/QWAT/pull/365\r\n\r\n\r\n**Full Changelog**: https://github.com/qwat/QWAT/compare/1.5.0...1.6.0rc1"
+   },
+   {
+    "t": "1.5.0",
+    "d": "2026-11-02",
+    "n": "* Upgrade project to QGIS 3.44 DB 1.5.0 by @ponceta in https://github.com/qwat/QWAT/pull/359"
+   },
+   {
+    "t": "1.5.0rc2",
+    "d": "2026-10-28",
+    "n": "* Upgrade project to QGIS 3.44 DB 1.5.0 by @ponceta in https://github.com/qwat/QWAT/pull/359"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 13,
+  "lang": {
+   "QML": 94,
+   "Python": 5,
+   "Makefile": 1,
+   "Batchfile": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "WhitehatD/crag": {
+  "etag": {
+   "release": "W/\"59eb281eacbde58fe3d94fd63a81815fedb49b9c9fe60d1a3f566e1d82b96707\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.0.7",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-19",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-02",
+   "2026-12-02",
+   "2026-12-02"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.0.7",
+    "d": "2026-12-19",
+    "n": "### Added\n\n- OpenCode, 1.x and 2.x, the CLI and the desktop app. `crag init` writes a\n  plugin to `~/.config/opencode/plugins/crag.js` (OpenCode has hooks only as\n  plugins; the one file serves both plugin APIs), registers crag's MCP server under\n  `mcp.crag` in `~/.config/opencode/opencode.json`, and lists its\n  instructions file there under `instructions`. OpenCode gets notes with each\n  prompt, notes when a file opens, save and recall, and its prompts, tool\n  calls (failed ones included) and replies are "
+   },
+   {
+    "t": "v1.0.6",
+    "d": "2026-12-03",
+    "n": "### Added\n\n- Usage counts include what crag did for you: sessions started, sessions\n  whose first prompt opened with your memory, and notes one agent saved that\n  another one was given. The account page leads with them.\n\n### Changed\n\n- Usage counts are on without a question at `crag init`; init says what is\n  sent (anonymous counts only, never prompts, notes, code or names) and how\n  to turn it off (`crag telemetry off`). `--telemetry off`, `CRAG_TELEMETRY=off`,\n  `DO_NOT_TRACK` and CI still turn it off."
+   },
+   {
+    "t": "v1.0.5",
+    "d": "2026-12-03",
+    "n": "### Changed\n\n- `crag init` trusts crag's own hooks in Codex, as Codex's \"Trust all\" would,\n  so Codex no longer asks again about hooks you installed by running init.\n  Your other hooks keep the trust you gave them, even when hooks move in the\n  file; a crag hook you turned off in Codex stays off.\n- `crag init` allows crag's two tools (save, recall) in every agent that\n  asks before each tool call: Claude Code (`permissions.allow`), Codex\n  (`default_tools_approval_mode`), Gemini CLI and Qwen Code (`trust` o"
+   },
+   {
+    "t": "v1.0.4",
+    "d": "2026-12-03",
+    "n": "1.0.3 was built but not published: its Windows install check caught the\nfirst item below.\n\n### Fixed\n\n- `crag init` on a new machine registers the agents' MCP server even while\n  the daemon is still starting (it waited 20 s; a first start took 25 s on a\n  fresh Windows machine, and the MCP server was left out).\n\n### Added\n\n- `crag status` reads, from each agent's own settings, whether it will run\n  crag, and says what to do when not: Codex hooks not trusted yet (checked\n  against the exact hash Codex stores"
+   },
+   {
+    "t": "v1.0.3",
+    "d": "2026-12-03",
+    "n": "### Changed\n\n- Usage reports go out through the day, not once it is over: each hour the\n  daemon sends today's counts so far, and the server keeps the newest. The\n  account page is current within the hour. What a report holds is unchanged:\n  counts only.\n- Hook times are counted in finer ranges as well (50 ms steps up to 300 ms,\n  then 400, 500, 750 ms, 1, 2 and 5 s), so a typical time reads as a number,\n  like 320 ms, instead of a range like \"under 500 ms\". Still ranges: no single\n  run's time leaves the m"
+   },
+   {
+    "t": "v1.0.2",
+    "d": "2026-12-02",
+    "n": "### Changed\n\n- crag no longer needs git. A folder outside every git repository is a\n  project of its own, named after the folder, and its subfolders belong to\n  it: notes are saved there and delivered with your prompts, as in a\n  repository. Inside a repository nothing changes. The home folder and a\n  filesystem root are still no project."
+   },
+   {
+    "t": "v1.0.1",
+    "d": "2026-12-02",
+    "n": "### Fixed\n\n- The npm package works with npm 12, which blocks install scripts by default.\n  It has no install script now: the first run downloads the binary for the\n  machine from this release, checks its SHA-256 and puts it in `~/.crag/bin`,\n  where every installer puts it. `npx @whitehatd/crag init` sets crag up.\n- The npm page shows what crag is, and its license reads FSL-1.1-ALv2.\n- The Linux binary runs on Ubuntu 22.04, Debian 12 and newer. 1.0.0's needed\n  glibc 2.43 and failed to start on most Linux m"
+   },
+   {
+    "t": "v1.0.0",
+    "d": "2026-12-02",
+    "n": "agent on a machine. It is a single Rust binary and one SQLite file, and it makes no paid AI"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 79,
+   "Python": 18,
+   "JavaScript": 2,
+   "Shell": 1,
+   "TypeScript": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "anarthal/nativepg": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C++": 99,
+   "CMake": 1,
+   "Python": 0,
+   "Shell": 0,
+   "PLpgSQL": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "levch6/coursehub": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 95,
+   "HTML": 2,
+   "HCL": 1,
+   "JavaScript": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "thruputchain/ramdb": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Deltropy/DeltaRAG-Studio": {
+  "etag": {
+   "release": "W/\"5d6aa782762ea6bdcdf0d3c3eebd027ba2d10d21d569e3b1d6f453a7264722e3\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.3.8",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 19,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-15",
+   "2026-12-13",
+   "2026-12-12",
+   "2026-12-12",
+   "2026-12-09",
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-07",
+   "2026-12-07",
+   "2026-12-07",
+   "2026-12-06",
+   "2026-12-06",
+   "2026-12-06",
+   "2026-12-06",
+   "2026-12-05",
+   "2026-12-05"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.3.8",
+    "d": "2026-12-17",
+    "n": "- `deltarag eval` refuses `--keep-home` when that directory is the DeltaRAG home or already contains `deltarag.db`. Omitting the option still uses a new temporary directory.\n- `deltarag doctor` reports the config file it found, suggests a SQLite backup when a database exists, and warns when the credential file is readable by other users. A keychain write failure stores the key in a mode 0600 file."
+   },
+   {
+    "t": "v0.3.7",
+    "d": "2026-12-17",
+    "n": "## Changelog\n\n### Added\n\n- Dialogs that can contain Markdown render headings, lists, emphasis, links, and math. A plain sentence stays plain text. Release notes, the What's New list, skill prompts, the thinking box, and retrieval snippets use the same renderer.\n- `deltarag -v`, `-V`, and `--version` print the client version and do not contact a server. `deltarag man` and `deltarag help TOPIC` print the manual for a command. `deltarag version` still reports the server.\n- `deltarag login --device` starts an R"
+   },
+   {
+    "t": "v0.3.6",
+    "d": "2026-12-16",
+    "n": "- `pip install deltarag` installs the service and the `deltarag` command together. The command reports `deltarag.__version__`, the same version as the running service. With no arguments it still starts Studio on `http://127.0.0.1:8000` and stores SQLite in `~/.deltarag`.\n- Remote library calls use the tools API and do not fall back to the local database. Writes read `GET /api/v1/system/health` and require the same major.minor as this package unless `--allow-version-skew` is set. A dead host exits 6 and leav"
+   },
+   {
+    "t": "v0.3.5",
+    "d": "2026-12-15",
+    "n": "- `--demo-full` auto-upgrade backs up PostgreSQL with `pg_dump`. It no longer looks for a SQLite file the Full demo stack does not have. Auto-update status names release tags that were held back after three failed upgrades.\n- Same-document writes take a database lease shared by every API process. Deadlines use the database clock, a lost lease is acquired again before the write fails, and waiting backs off instead of polling on a fixed interval. A PostgreSQL deployment can run more than one API worker. Git p"
+   },
+   {
+    "t": "v0.3.4",
+    "d": "2026-12-13",
+    "n": "- Snapshot citation binding now covers multi-document search and historical tree browsing. It checks revision membership, content and location at both query timestamps and preserves the source revision in `origin_version`. SQLite and PostgreSQL can resolve the eligible revision without loading every historical outline. Binding and both new Lab options remain off by default.\n- Lite-to-PostgreSQL migration now copies `ingest_jobs` after `collections` and skips the backend-specific `schema_migrations` ledger. "
+   },
+   {
+    "t": "v0.3.3",
+    "d": "2026-12-12",
+    "n": "- Optional PostgreSQL index maintenance tracks churn, coordinates concurrent rebuilds through a shared lock, and records outcomes. Platform administrators can inspect its status in Lab or through the API.\n- Manual PostgreSQL compaction requires a platform administrator because the active indexes are shared. The automated rebuild remains opt-in."
+   },
+   {
+    "t": "v0.3.2",
+    "d": "2026-12-12",
+    "n": "- Exp 2 adds PostgreSQL fault recovery under concurrent load. Across nine writer termination rounds, PostgreSQL recovered in 2.103 s median and 2.300 s P95 under the two-second test lease. All 623 acknowledged background versions remained readable. The release also archives the Graphiti baseline runs and their execution limitations.\n- `./scripts/dev.sh` starts the API and Studio with hot reload and separate storage for real accounts and the demo sandbox. Online Demo Mode adds a Demo tab alongside regular si"
+   },
+   {
+    "t": "v0.3.1",
+    "d": "2026-12-09",
+    "n": "- A `deltarag` console command starts a local stack without a checkout. It keeps an existing `deltarag.yaml` or `DELTARAG_*` variables, otherwise stores SQLite and attachments in `~/.deltarag`, serves Studio from `frontend/dist` or the bundled copy, and opens the browser. The built Studio is packaged inside the wheel under `deltarag/studio`, so installing the wheel from the release is enough to run the interface.\n- Studio shows the database as a 3D space-time atlas: `history`, `active`, and `staged` partiti"
+   },
+   {
+    "t": "v0.3.0",
+    "d": "2026-12-08",
+    "n": "- In-place upgrade coverage from a v0.2.9-shaped database. Existing documents, history, stored vectors, and conversations stay in place; each existing account receives a personal workspace without changing its other memberships.\n- PostgreSQL deployments should run one API worker and one replica. The same-document write lock is process-local; a distributed lock is planned for v0.4.0."
+   },
+   {
+    "t": "v0.3.0-rc.1",
+    "d": "2026-12-08",
+    "n": "- Reject overlapping requests for the same chat conversation and let platform administrators reclaim SQLite space with `POST /api/v1/collections/{name}/compact?reclaim_space=true`."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 64,
+   "TypeScript": 34,
+   "Shell": 1,
+   "PowerShell": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "allthingssecurity/linux-please": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Atharvaa-dev/smart-campus-management": {
+  "commit_90d": 103,
+  "commit_7d": 59,
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 81,
+   "CSS": 17,
+   "HTML": 3
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

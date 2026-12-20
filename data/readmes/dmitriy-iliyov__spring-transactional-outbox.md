@@ -10,7 +10,7 @@
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5-brightgreen?logo=springboot)](https://spring.io/projects/spring-boot)
 [![Kafka](https://img.shields.io/badge/Kafka-at--least--once-black?logo=apachekafka)](https://kafka.apache.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-outbox%20%26%20inbox-336791?logo=postgresql)](https://www.postgresql.org/)
-[![Built on oncebox](https://img.shields.io/badge/built%20on-oncebox-6f42c1)](https://github.com/dmitriy-iliyov/oncebox)
+[![Built on oncebox](https://img.shields.io/badge/built%20on-oncebox%202.0.0-6f42c1)](https://github.com/dmitriy-iliyov/oncebox)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 </div>
@@ -25,7 +25,7 @@ into a **transactional outbox** in the same transaction as the order, and a poll
 retrying until it gets through. On the other side, the notification service records every consumed event id in a
 **transactional inbox**, so the redeliveries that at-least-once delivery brings with it are recognised and skipped.
 
-> 🧩 **Built on [oncebox](https://github.com/dmitriy-iliyov/oncebox)** - a transactional outbox and inbox
+> **Built on [oncebox](https://github.com/dmitriy-iliyov/oncebox) `2.0.0`**
 > for Spring Boot: polling publication to Kafka or RabbitMQ with per-type retries, backoff, stuck recovery and a DLQ,
 > and idempotent consumption through an inbox. The outbox in `order-service` and the inbox in `notification-service`
 > both run on the `oncebox-starter`.
@@ -43,6 +43,7 @@ retrying until it gets through. On the other side, the notification service reco
 - [See the inbox at work](#-see-the-inbox-at-work)
 - [Observability](#-observability)
 - [Load testing](#-load-testing)
+- [Troubleshooting](#-troubleshooting)
 - [Tests](#-tests)
 - [Modules](#-modules)
 
@@ -379,6 +380,19 @@ tagged with the `application`. Grafana comes with its dashboards provisioned fro
 - **Traces** - the latency of the order API with exemplars that open the trace of a request, and the recent and
   failed traces of both services.
 
+#### Reading the inbox
+
+The `inbox_events_total` counter has four `type` values:
+
+| Type | What it counts | What a rise means |
+|---|---|---|
+| `consumed` | Event ids recorded in the inbox for the first time. This includes attempts whose handling is later rolled back. | More events are reaching the inbox for their first processing attempt; it does not necessarily mean their handling succeeded. |
+| `rejected_duplicates` | Redelivered events whose ids are already recorded in the inbox. | The inbox is skipping duplicate handling as intended. This is expected, for example, after a consumer rebalance or a producer retry. |
+| `failed` | Attempts to handle an event that threw an exception. Each retry counts again. | The handler is failing. The transaction rolls back, including the inbox id, so the event can be retried. If retries are exhausted, it is sent to the dead letter topic. |
+| `cleaned` | Inbox ids removed after they exceed the cleanup TTL. | The cleanup job is removing expired inbox records; this is normal maintenance, not failed notification handling. |
+
+The first row of the **Inbox** dashboard gives a quick operational overview. **Consumed / s** shows the rate of first-time inbox registrations, while **Duplicates skipped** and **Failed handling** count their respective events or attempts over the last hour. **Sent to the dead letter topic** is intended to show successful dead-letter publishes over the last hour, and **Consumer lag** shows how many records on assigned partitions are still waiting to be consumed.
+
 Every metric and what each panel answers are in the [observability guide](docs/observability.md).
 
 ### 🔍 Structured logging
@@ -397,7 +411,8 @@ APP_LOGGING_JSON_FILE_DIR=$PWD/logs \
 
 OpenSearch Dashboards opens on the `service-logs-*` index pattern, with saved searches in Discover: **Orders
 created**, **Orders cancelled**, **Order across both services** (every line naming an order, narrowed with
-`orderId:<id>`) and **Order service errors**. The fields and the shipping are described in the
+`orderId:<id>`), **Order service errors** and **Duplicates skipped by the inbox** (notification-service events the
+inbox already consumed, or the notification was already stored). The fields and the shipping are described in the
 [logging guide](docs/logging.md).
 
 ### 🔗 Distributed tracing
@@ -440,6 +455,105 @@ Rates and durations are system properties (`-Drps=200 -DdurationSeconds=600`). T
 `tests/load-tests/target/gatling/`. While a run is going, the **Outbox** dashboard shows whether publishing keeps
 up with the writes - the pending events should stay flat - and **Orders and notifications** shows the API latency
 and the connection pools.
+
+## 🩺 Troubleshooting
+
+What goes wrong when the stacks are run, by what you see. Problems of building and testing are covered in
+[CONTRIBUTING.md](CONTRIBUTING.md#troubleshooting). The commands below are written for the servlet stack; for the
+root file, drop `-f docker/compose.servlet.yml`. Pass `--profile observability` to `ps` and `logs` as well when the
+stack was started with it.
+
+### `port is already allocated`
+
+```text
+Bind for 0.0.0.0:8180 failed: port is already allocated            # another container holds the port
+failed to bind host port 0.0.0.0:8180/tcp: address already in use  # a process on the host holds it
+```
+
+Something else holds the host port named in the message. `docker ps --filter publish=8180` finds a container
+on it, `lsof -i :8180` (macOS, Linux) or `netstat -ano | findstr :8180` (Windows) a process. Stop it, or move the
+port of the stack: a variable set in the shell wins over the default.
+
+| Host ports | Stack | Variables | Defaults in |
+|---|---|---|---|
+| 8180, 8181 | servlet | `ORDER_SERVICE_PORT`, `NOTIFICATION_SERVICE_PORT` | [`docker/compose.servlet.yml`](docker/compose.servlet.yml) |
+| 3100, 9190, 4418, 9210, 5701 | servlet, observability | `GRAFANA_PORT`, `PROMETHEUS_PORT`, `TEMPO_OTLP_PORT`, `OPENSEARCH_PORT`, `OPENSEARCH_DASHBOARDS_PORT` | [`monitoring/servlet.env`](monitoring/servlet.env) |
+| 5432, 5433, 9092 | root | `ORDERS_DB_PORT`, `NOTIFICATIONS_DB_PORT`, `KAFKA_PORT` | [`.env`](.env) |
+| 3000, 9090, 4318, 9200, 5601 | root, observability | the same names as for the servlet stack | [`monitoring/host.env`](monitoring/host.env) |
+
+```bash
+ORDER_SERVICE_PORT=18180 GRAFANA_PORT=13100 \
+  docker compose -f docker/compose.servlet.yml --profile observability up -d --wait
+```
+
+The URLs above then use the new ports, and so does `-DbaseUrl` of a load test. The services run from source expect
+the default ports of the root file, so moving one means telling them: `DB_PORT=<ORDERS_DB_PORT>` for the order
+service, `DB_PORT=<NOTIFICATIONS_DB_PORT>` for the notification service and
+`KAFKA_BOOTSTRAP_SERVERS=localhost:<KAFKA_PORT>` for both.
+
+### `--wait` fails or times out
+
+```text
+container outbox-servlet-order-service-1 is unhealthy
+application not healthy after 300s
+```
+
+`--wait` gives up when a container reports unhealthy or exits, or, with `--wait-timeout`, when the time runs out.
+The message does not always name the container at fault, so list them all, the finished one-off ones included,
+and read the logs of the one that is not `healthy`, `running` or `Exited (0)`:
+
+```bash
+docker compose -f docker/compose.servlet.yml ps -a
+docker compose -f docker/compose.servlet.yml logs --tail 100 order-service
+```
+
+A service waits for its database and for `kafka-init`, so a broken `kafka` or `orders-db` shows up as a service
+that never starts; `Restarting` means the service itself fails on startup. A service is given about two minutes to
+become ready. On a slow machine, where the image is built from source the first time, allow more, then wait again
+once everything is built:
+
+```bash
+docker compose -f docker/compose.servlet.yml up -d --wait --wait-timeout 600
+```
+
+### Changes not visible in the containers
+
+Compose starts an image already on the machine as it is: the
+`ghcr.io/dmitriy-iliyov/spring-transactional-outbox/*:latest` images pulled or built the first time stay until
+they are replaced, so neither a new release nor a change in your checkout reaches the containers.
+`docker image ls ghcr.io/dmitriy-iliyov/spring-transactional-outbox/*` shows when yours were created.
+
+```bash
+# your checkout
+docker compose -f docker/compose.servlet.yml up -d --build --wait
+
+# the latest release
+docker compose -f docker/compose.servlet.yml pull order-service notification-service
+docker compose -f docker/compose.servlet.yml up -d --wait
+```
+
+An image built with `--build` carries the same `latest` tag as the released one, so it keeps running until the
+next `pull`. `APP_VERSION=0.1.0` runs a release of your choice instead of `latest`.
+
+### No logs in OpenSearch Dashboards
+
+Discover shows no results, or `service-logs-*` has no data. OpenSearch watches the disk its data is on: from 85%
+full it puts no new shards on it, so the `service-logs-<date>` index of the day cannot be created, and from 95% it
+makes its indices read-only. That disk is the Docker disk - the virtual disk of Docker Desktop, or the file system
+of `/var/lib/docker` on Linux - not necessarily the disk your files are on.
+
+```bash
+docker system df                                                    # what Docker takes
+docker compose -f docker/compose.servlet.yml --profile observability logs opensearch | grep -i watermark
+curl -s "http://localhost:9210/_cat/allocation?v"                    # disk.percent of OpenSearch
+curl -s "http://localhost:9210/_cat/indices/service-logs-*?v"        # red, or missing, when it is full
+```
+
+The log shows a line such as `high disk watermark [90%] exceeded on [...]`. Free space: `docker image prune` and
+`docker builder prune` remove unused images and build cache; `docker volume prune` also removes the data of the
+stacks that are not running. Docker Desktop can be given a larger disk under *Settings → Resources*. Once there is
+room, OpenSearch accepts writes again, and Fluent Bit, which retries without limit, delivers the lines it holds.
+Use port 9200 instead of 9210 for the root file.
 
 ## 🧪 Tests
 

@@ -19,7 +19,7 @@ This template provides a robust foundation for building scalable APIs with:
 - 🔐 **Authentication & Authorization** - JWT bearer tokens with Supabase
 - 🏢 **Workspace Management** - Multi-tenant workspace system
 - 👥 **User Management** - Account creation, profiles, and memberships
-- 🛡️ **Role-based Permissions** - SuperAdmin, Admin, User, and Owner roles
+- 🛡️ **Role-based Permissions** - SuperAdmin, Admin and User roles. Workspace ownership is checked in the handlers
 - 📊 **Database Management** - Migrations, seeding, and Drizzle ORM
 - ⚡ **Real-time Development** - Hot reload with tsx and pkgroll
 - 📚 **API Documentation** - Interactive Swagger UI with OpenAPI 3.0 specification
@@ -29,38 +29,36 @@ This template provides a robust foundation for building scalable APIs with:
 #### Authentication
 
 - `POST /login` - User authentication
+- `POST /refresh` - Swap a refresh token for new tokens
 - `POST /signup` - User registration
 
 #### User Profile
 
 - `GET /me` - Current user profile and workspaces
 
-#### Account Management (SuperAdmin only)
-
-- `GET /accounts` - List all accounts
-- `POST /accounts` - Create new account
-- `GET /accounts/:id` - Get account details
-- `PATCH /accounts/:id` - Update account
-
 #### Workspace Management
 
 - `GET /workspaces` - List user workspaces
 - `POST /workspaces` - Create new workspace
 - `GET /workspaces/:id` - Get workspace details with members
-- `PATCH /workspaces/:id` - Update workspace (Admin only)
 - `PATCH /workspaces/:id/profile` - Update your profile in workspace
-- `DELETE /workspaces/:id` - Delete workspace (Admin only)
+- `DELETE /workspaces/:id` - Delete workspace (Admin only, and only the owner or a SuperAdmin who is an admin of the workspace; other admins get 403)
+- `PUT /workspaces/:id/owner` - Make another admin the owner, at once (same callers as delete). Body `{ "accountId" }`: an active account with an admin membership in this workspace
 
 #### Workspace Members
 
 - `GET /workspaces/:id/members` - List workspace members
-- `POST /workspaces/:id/members` - Add member (Admin only)
-- `PUT /workspaces/:id/members/:memberId/role` - Update member role (Admin only)
-- `DELETE /workspaces/:id/members/:memberId` - Remove member (Admin only)
+- `POST /workspaces/:id/members` - Invite a person by email (Admin only). See [Invitations](#invitations)
+- `PUT /workspaces/:id/members/:memberId/role` - Update member role (Admin only; the owner cannot be demoted, by anyone)
+- `DELETE /workspaces/:id/members/:memberId` - Remove member (Admin only; the owner cannot be removed, by anyone)
+- `GET /workspaces/:id/invitations` - List pending invitations (Admin only)
+- `DELETE /workspaces/:id/invitations/:invitationId` - Cancel a pending invitation (Admin only)
+- `POST /invitations/accept` - Accept an invitation (any signed-in user with the invited email)
 
 #### Admin Routes (SuperAdmin only)
 
 - `GET /admin/accounts` - List all accounts with pagination
+- `POST /admin/accounts` - Create an account (the email is stored in lower case; 409 when it is taken, in any case)
 - `PUT /admin/accounts/:id/role` - Update SuperAdmin status
 - `PUT /admin/accounts/:id/status` - Update account status
 - `GET /admin/workspaces` - List all workspaces with pagination
@@ -115,10 +113,8 @@ This template provides a robust foundation for building scalable APIs with:
 4. **Configure environment** (edit `.env`):
 
    ```bash
-   # Database - Option 1: Use DATABASE_URL (recommended for production)
-   DATABASE_URL=postgresql://postgres:your-password@localhost:5432/your-database
-
-   # Database - Option 2: Use individual parameters
+   # Database. The API and `pnpm migrate` use DATABASE_URL instead when it is set.
+   # DATABASE_URL=postgresql://postgres:your-password@localhost:5432/your-database
    POSTGRES_HOST=localhost
    POSTGRES_USER=postgres
    POSTGRES_PASSWORD=your-password
@@ -126,10 +122,10 @@ This template provides a robust foundation for building scalable APIs with:
 
    # Supabase
    SUPABASE_URL=https://your-project.supabase.co
-   SUPABASE_PK=your-public-key
+   SUPABASE_PUBLISHABLE_KEY=your-publishable-key
    ```
 
-5. **Initialize database**:
+5. **Initialize database** (start Postgres first, see [Local Development Options](#local-development-options)):
 
    ```bash
    pnpm run migrate
@@ -169,6 +165,7 @@ Multi-tenant workspace system with:
 - **workspaces** - Tenant containers owned by accounts
 - **profiles** - User presence within workspaces
 - **workspace_memberships** - Role-based access control
+- **workspace_invitations** - Pending, accepted, cancelled and expired invitations
 
 ## Development
 
@@ -184,6 +181,52 @@ Multi-tenant workspace system with:
 ### Testing
 
 Uses [Vitest](https://vitest.dev/) for unit testing. Install the [Vitest VS Code extension](https://marketplace.visualstudio.com/items?itemName=ZixuanChen.vitest-explorer) for the best experience.
+
+The API tests need a Postgres server. Each test file creates its own empty database on it, applies
+the migrations in `drizzle/`, and drops the database at the end. Only the Supabase client is
+stubbed: a token check accepts the bearer token as the account id, and sign-in, sign-up and the
+admin client fail. Without a server, these tests fail with a message that says how to start one.
+
+```bash
+docker run -d --rm --name api-test-pg -p 5432:5432 -e POSTGRES_PASSWORD=postgres postgres:17-alpine
+pnpm test
+```
+
+The tests connect with `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER` and `POSTGRES_PASSWORD`
+(defaults: `localhost`, `5432`, `postgres`, `postgres`). Use a server you can throw away.
+
+### Logging SQL
+
+Set `LOG_SQL=true` in `.env` to log the SQL and parameters of each query at `debug` level. It is
+off by default. Parameters hold personal data, so startup fails unless `NODE_ENV` is `development`
+or `test`.
+
+To read the SQL of one query without running it, call `.toSQL()` on the query.
+
+### Startup settings
+
+- `NODE_ENV` must be `development`, `production` or `test`, in the shell or in `.env`. Startup
+  fails when it is not set. A value in the shell wins over `.env`. `NODE_ENV=production` set only
+  in `.env` still turns on the production checks.
+- `LOG_LEVEL` is one of pino's levels. The default is `info` in production and `debug` otherwise.
+- `TRUST_PROXY` is the number of proxies in front of the app, for example `1` behind one load
+  balancer. The default `0` trusts none. Without it, the rate limiter counts every client behind
+  the proxy as one address.
+- `SENTRY_SAMPLE_RATE` is the share of requests that Sentry traces and profiles, from `0` to `1`.
+  The default is `0.1`. A value outside that range stops startup.
+
+### Audit log
+
+Each of these actions writes a row to `audit_logs`, in the same transaction as the change. If the
+change fails, the row is not written. Read the rows with `GET /admin/audit-logs`.
+
+- Super admin: account created, account status changed, account role changed.
+- Workspace: created, deleted, owner changed.
+- Members: role changed, removed.
+- Invitations: created, cancelled, accepted (`member_added`).
+
+A row names who did it, who it affected and which workspace. An invitation row holds the email and
+role, never the token.
 
 ### Debugging
 
@@ -252,8 +295,8 @@ node --inspect-brk ./node_modules/.bin/tsx src/server.ts
 
 1. **Profile Name Issue**: Set breakpoints at:
 
-   - `workspaces.handlers.ts:17` - Check if profileName is extracted
-   - `workspaces.handlers.ts:39` - See profile creation
+   - `createWorkspace` in `workspaces.handlers.ts` - Check if `profileName` is read from the body
+   - The `createDbProfile` call in the same function - See profile creation
 
 2. **Request Debugging**:
 
@@ -266,9 +309,8 @@ node --inspect-brk ./node_modules/.bin/tsx src/server.ts
 3. **Database Queries**:
 
    ```typescript
-   // Enable query logging
-   const result = await db.select().from(accounts);
-   console.log("SQL:", result.toSQL()); // If using query builder
+   // Print the SQL of a query without running it
+   console.log("SQL:", db.select().from(accounts).toSQL());
    ```
 
 4. **Hot Reload**: Keep debugger attached while making changes - tsx will restart automatically
@@ -313,8 +355,8 @@ Access dashboard at http://localhost:54323
 #### Option 2: Docker PostgreSQL
 
 ```bash
-# Simple setup
-docker compose up -d
+# Simple setup (only the database; the app runs with pnpm dev)
+docker compose up -d db
 
 # Or with custom network
 docker network create mynetwork
@@ -332,6 +374,23 @@ When running migrations for the first time on a new database:
 ```bash
 pnpm run migrate
 ```
+
+The foreign-key migration (`0008`) stops with an error, and deletes nothing, if a workspace has no
+owner account or two accounts share an email when case is ignored. Fix those rows, then run it
+again. It does delete memberships, profiles and invitations that point at a deleted workspace or account.
+
+It also changes every stored account email to lower case.
+
+When the migration stops, `pnpm migrate` only shows exit code 1. drizzle-kit does not print the
+reason. To find the rows, run these two checks by hand:
+
+```sql
+select uuid from workspaces w where not exists (select 1 from accounts a where a.uuid = w.account_id);
+select lower(email) from accounts group by 1 having count(*) > 1;
+```
+
+The first lists workspaces with no owner account. The second lists emails shared by more than one
+account when case is ignored.
 
 #### Schema Changes
 
@@ -407,7 +466,7 @@ For **database/API testing**: Use default `pnpm run seed` (local accounts only)
 
 For **authentication testing**: Use `pnpm run seed --supabase=true` and either:
 
-- Disable email confirmation in Supabase Auth settings, OR
+- Disable email confirmation in Supabase Auth settings (local testing only; see [Invitations](#invitations)), OR
 - Manually confirm users in Supabase dashboard after seeding
 - Replace test emails with working emails in `src/services/db/seeds/accounts.ts`
 
@@ -430,23 +489,15 @@ pnpm dev:workspaces --email=bob@techstartup.com
 
 #### JWT Token Testing
 
-Test and generate JWT tokens for API development and debugging:
+Verify and decode JWT tokens for API development and debugging:
 
 ```bash
-# Generate a test token for development (use actual account ID from seeded data)
-pnpm token-test --generate --account-id=<account-uuid> --email=alice@acmecorp.com
-
 # Verify a token with full payload information
 pnpm token-test --token=<jwt-token> --show-payload --check-expiry
-
-# Test if your JWT secret works with a token
-pnpm token-test --token=<jwt-token> --test-secret
 
 # Decode token without verification (debugging)
 pnpm token-test --token=<jwt-token> --decode-only
 ```
-
-**Note**: Use actual account IDs from your seeded database when generating tokens.
 
 Be sure to update the seeds as new migrations are added.
 
@@ -454,42 +505,52 @@ Be sure to update the seeds as new migrations are added.
 
 ### Row Level Security (RLS)
 
-This project uses **RLS with deny-all policy** as defense-in-depth:
+Row-level security (RLS) is a Postgres feature. It hides table rows from a database role unless a
+policy allows them. This project turns RLS on for every table and adds no policies, so the
+default is "deny".
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│ Data Queries: API → Drizzle ORM → PostgreSQL                │
-│               (Bypasses RLS via DATABASE_URL)               │
-├─────────────────────────────────────────────────────────────┤
-│ Auth: API uses supabase.auth.getClaims() for JWT verify     │
-│       (Works with publishable key, not affected by RLS)     │
-├─────────────────────────────────────────────────────────────┤
-│ Direct Access: Blocked by RLS (no policies = deny all)      │
-│                If publishable key leaks, queries return []  │
-└─────────────────────────────────────────────────────────────┘
-```
+**What RLS protects here: the Supabase Data API only.** The Data API is the REST interface that
+Supabase puts in front of your database. A caller who has your publishable key can reach it
+directly. RLS stops that caller from reading or writing rows.
 
-**How it works:**
+**What RLS does not protect: this API.** The API connects to Postgres as the user in
+`DATABASE_URL`, or as `POSTGRES_USER`. That role must own the tables or have `BYPASSRLS`, or RLS
+hides every row from it. (Give `pnpm migrate` the same settings, so the role that creates the
+tables is the role the API uses.) The API enforces tenancy in application code instead:
+`src/middleware/isAuthorized.ts`, `src/helpers/permissions.ts` and the `WHERE` clauses in
+`src/handlers/`. A missing check there has no second layer below it.
 
-- ✅ RLS enabled on all data tables with **no policies** (deny all)
-- ✅ API uses `DATABASE_URL` (Drizzle ORM) which bypasses RLS
-- ✅ Auth endpoints (`/auth/v1/*`) are not affected by RLS
-- ✅ If publishable key leaks, direct data queries return empty results
+- `pnpm migrate` applies RLS. Each table in `src/schema.ts` ends with `.enableRLS()`, and CI
+  fails if a table does not have it.
+- A role sees no rows unless it owns the table or has `BYPASSRLS`. On Supabase, `service_role`
+  has `BYPASSRLS`, and `SUPABASE_SECRET_KEY` acts as that role. It reads and writes every row.
+  Keep that key on the server and never ship it to a browser or app.
+- Auth endpoints (`/auth/v1/*`) are not affected by RLS.
+
+**If your project does not use the Data API, turn it off.** This API never uses it, so for most
+projects that is the safer setting. Locally, set `enabled = false` in the `[api]` section of
+`supabase/config.toml`. (Removing `public` from `schemas` there does not work: `public` is always
+included.) For a hosted project, turn the Data API off in the Supabase dashboard, or stop
+exposing the `public` schema to it.
+
+### Rate limits
+
+Each running copy of the app counts requests in its own memory. With more than one instance, every
+limit is looser (three instances allow about three times as many requests), and a deploy resets the
+counters. A shared store, such as Redis, is the next step once you run more than one instance.
 
 ### Supabase Keys
 
 | Variable | Purpose | Used By |
 |----------|---------|---------|
-| `DATABASE_URL` | Drizzle ORM data queries | API |
+| `DATABASE_URL` or `POSTGRES_*` | Drizzle ORM data queries and `pnpm migrate`. `DATABASE_URL` wins when set | API |
 | `SUPABASE_PUBLISHABLE_KEY` | Auth operations (getClaims, signIn) | API |
-| `SUPABASE_SECRET_KEY` | Admin operations (optional) | API |
+| `SUPABASE_SECRET_KEY` | Admin operations (optional). Signup needs it to remove the auth user when the account insert fails | API |
 
 **Key formats (2025+):**
 
 - `sb_publishable_*` - Publishable/anon key for client operations
 - `sb_secret_*` - Secret/service role key for admin operations
-
-Legacy key names (`SUPABASE_PK`, `SUPABASE_ANON_KEY`) are still supported for backward compatibility.
 
 ### Token Verification
 
@@ -540,14 +601,12 @@ docker build . --tag node-express
 # or to build with a specific platform
 docker build . --tag node-express --platform linux/amd64
 
-# or build a specific stage eg dev
-docker build . --target dev --tag node-express
-
-# start the docker container
-docker run -d -p 4000:4000 node-express
+# start the docker container with the settings in .env. -e wins over --env-file, so the prod image
+# runs in production even when .env says development.
+docker run -d -p 4000:4000 --env-file .env -e NODE_ENV=production node-express
 
 # view it running on localhost
-curl localhost:4000
+curl localhost:4000/health
 ```
 
 ## Import aliases
@@ -560,6 +619,22 @@ see: https://github.com/privatenumber/pkgroll#aliases
 
 This project uses JWT bearer token for authentication. The claims, id and sub must be set on the token and the token can be verified and decoded using the configured auth provider.
 
+### Sessions
+
+`POST /login` returns an access token, a refresh token and `expiresIn` (seconds). Send the access
+token as `Authorization: Bearer <token>`. Before it expires, send the refresh token to
+`POST /refresh` as `{ "refreshToken": "..." }`. The reply has the same shape as login. Supabase
+rotates refresh tokens, so keep the new one. A 401 with no detail means the refresh token was not
+accepted: sign in again. A 503 means Supabase could not be reached: try again later.
+
+Refresh does not check the account status. Every route that needs sign-in does, so a suspended
+account's new token is refused there.
+
+Login, signup and refresh each have their own limit of 5 requests per 15 minutes per address.
+Login and refresh count only failed requests. Logins and refreshes together, successful or not,
+also share a limit of 60 per 15 minutes per address: each one is a Supabase call from the
+server's address.
+
 ## Permissions
 
 How permissions work.
@@ -567,43 +642,48 @@ How permissions work.
 A resource will have a permission level for each route method based on users role within the workspace. Workspace permissions can be defined in `./src/helpers/permissions.ts`.
 
 Workspace level permissions:
-Admin: Highest level of access to all resources within the workspace.
+Admin: Highest level of access to all resources within the workspace, except that only the workspace owner, or a SuperAdmin who is an admin of the workspace, can delete the workspace or transfer its ownership. Nobody can demote or remove the owner's membership: the owner stays an admin member until they hand ownership to another admin.
 User: Regular user with limited permissions.
 
-Resource level permissions:
-Owner: Has access to their own resources
+Workspace owner: The owner of a workspace is the account in `workspaces.account_id`: the account that created it, or the admin it was last transferred to. The permission map has no owner level. The handlers enforce ownership: `assertActsAsOwner` guards deleting the workspace and transferring it, and the owner's membership cannot be demoted or removed. `PUT /workspaces/:id/owner` moves ownership at once, with no accept step, to an active admin of the workspace. Any other account id gets the same 400. After the transfer the old owner is a normal admin, who can be demoted or removed.
 
 Account level permissions:
 SuperAdmin: Has access to all super only resources.
 
+### Adding a route
+
+Register every route directly on `app` (in `src/routes/`) with `isAuthorized`, and add its path and
+methods to the map in `src/helpers/permissions.ts`. Startup fails if a route skips `isAuthorized`
+or has no entry. Only `GET /health`, `GET /docs` and `GET /openapi.json` may skip it.
+
+Put `validateRequest(...)` after `isAuthorized`, so a caller who may not use a route learns nothing
+about its input from a 400. Startup fails for a route that puts it first.
+
+A public route still goes through `isAuthorized`. Give it an entry that needs no sign-in, as
+`/login` and `/signup` have: `{ permissions: {}, authenticated: false }`.
+
+Startup also fails for an `express.Router()` or a sub-app mounted with `app.use`, because the check
+cannot see the routes inside it. The check does not cover a handler mounted with `app.use` that
+answers requests itself, or a route added after startup.
+
 ### Workspace Authorization Pattern
 
-This API uses a consistent header-based authorization pattern for all workspace-scoped operations.
+This API authorizes workspace operations against the workspace id in the URL path.
 
-#### The `x-workspace-id` Header
+#### The workspace id
 
-All requests that operate within a workspace context **must** include the `x-workspace-id` header, even if the workspace ID is already present in the URL path.
-
-**Why use headers instead of just URL parameters?**
-
-- **Consistency**: Single authorization pattern across all endpoints
-- **Flexibility**: Supports future endpoints that don't naturally include workspace ID in the URL
-- **Security**: Explicit workspace context prevents accidental cross-workspace access
-- **Scalability**: Easy to add additional context headers in the future (e.g., `x-project-id`)
-
-**Example:**
+A workspace route reads the workspace id from the URL path. The `x-workspace-id` header is
+optional. When you send it, it must equal the path id, or the request fails with 400.
 
 ```bash
-# Even though the workspace ID is in the URL, the header is still required
 curl -X GET http://localhost:4000/workspaces/123e4567-e89b-12d3-a456-426614174000/members \
-  -H "Authorization: Bearer your-jwt-token" \
-  -H "x-workspace-id: 123e4567-e89b-12d3-a456-426614174000"
+  -H "Authorization: Bearer your-jwt-token"
 ```
 
 The authorization middleware will:
 
 1. Verify the user is authenticated (via JWT)
-2. Check the user is a member of the specified workspace (via header)
+2. Check the user is a member of the workspace in the path
 3. Validate the user has the required role (User/Admin) for the operation
 
 A role/claim is defined when the account is added to the workspace as a member.
@@ -625,41 +705,50 @@ This ensures profile data is always accessed with proper workspace authorization
 
 see the [documentation for more information](https://supabase.com/docs/reference/javascript/auth-api) on how to use Supabase Auth with this project.
 
+## Invitations
+
+A person joins a workspace only when they accept an invitation, signed in with the email it was
+sent to. An admin cannot add a person directly.
+
+1. An admin calls `POST /workspaces/:id/members` with `{ "email", "role" }`. This stores a pending
+   invitation and returns `{ invitation, token }`. The answer is the same whether or not the email
+   has an account.
+2. **Your project sends the token to the person.** This API sends no email. Add your email step
+   where you call the create endpoint, for example a link such as
+   `https://your-app.example/invitations/accept?token=<token>`. The token is returned only once.
+3. The person signs in and calls `POST /invitations/accept` with `{ "token" }`. The API compares
+   the email in their verified Supabase token with the invitation, in lower case. On a match it
+   creates the membership and the profile in one transaction.
+
+An invitation expires after 14 days. A workspace has at most one pending invitation for an email,
+and the email of a current member cannot be invited (409). The database stores only the SHA-256
+hash of the token.
+
+Removing or demoting an admin cancels the pending invitations they sent. Removing a member also
+cancels the pending invitations to that member's email. And an invitation cannot be accepted while
+its inviter is not an active admin of the workspace, for example while their account is suspended.
+So removing a person, or the admin who invited them, also takes back the way in.
+
+> **Turn on email confirmation in Supabase** (Authentication → Sign In / Providers → Email →
+> Confirm email) in every environment where invitations are used. Without it, anybody can sign
+> up with an email they do not own, and the email match then proves nothing.
+
+Breaking change: `POST /workspaces/:id/members` used to add an existing account at once. It now
+creates an invitation, and the response shape changed.
+
 ## CI/CD Database Migrations
 
 Two different jobs, often confused:
 
-**Verification (active).** `verify-migrations` runs on every pull request
-and on pushes to `main`. It applies the full migration chain to a throwaway
+**Verification (active).** `verify-migrations` runs on every pull request,
+on pushes to `main` and on the `released` release event (a pre-release does not run it). It applies the full migration chain to a throwaway
 `postgres:17-alpine` service container — a fresh database per run, starting
 from empty. It needs no secrets, so it also runs on forks. This is what
 catches a broken or conflicting migration *before* it reaches anything real.
 
-**Deployment (currently disabled).** Applying migrations to a real
-environment on merge — the "migrate on deploy" step — is commented out in
-`.github/workflows/main.yml`. It pointed at a Supabase dev project that has
-since been torn down, so it could only fail, and a permanently red `main`
-teaches everyone to ignore CI. Re-enable it by setting `DEV_DATABASE_URL` to
-a live environment and uncommenting the `migrate-dev` job.
-
-**Production**: still runs on creating a GitHub release (`release.yml`,
-using `PROD_DATABASE_URL`).
-
-### Setup GitHub Secrets
-
-1. Go to your repository's Settings > Secrets and variables > Actions
-2. Add the following secrets:
-
-   - `DEV_DATABASE_URL`: Development database connection string
-   - `PROD_DATABASE_URL`: Production database connection string
-
-   Format: `postgresql://user:password@host:5432/database?sslmode=require`
-
-### How It Works
-
-1. **On merge to main**: The `migrate-dev` job automatically runs pending migrations against your development database
-2. **On release**: The `migrate-prod` job runs migrations against production
-3. Migrations must succeed before any deployment steps run
+**Deployment (none).** No workflow applies migrations to a real database or
+deploys the app. This template has no environment to deploy to. When you add
+one, run `pnpm migrate` against it as a step in your own deploy workflow.
 
 ### Using Supabase Branching (Recommended)
 
@@ -673,13 +762,7 @@ For better schema management, use [Supabase branching](https://supabase.com/docs
 
 A docker image can be built and deployed to a [container registry](https://docs.digitalocean.com/products/container-registry/getting-started/quickstart/). We can configure DigitalOcean to deploy the image once the registry updates using their [App Platform](https://docs.digitalocean.com/products/app-platform/)
 
-The following secrets will need to be added to Github Actions for a successful deployment to DigitalOcean.
-
-### Environment variables for deployment
-
-- `DIGITALOCEAN_ACCESS_TOKEN` https://docs.digitalocean.com/reference/api/create-personal-access-token/
-- `REGISTRY_NAME` eg registry.digitalocean.com/my-container-registry
-- `IMAGE_NAME` the name of the image we are pushing to the repository eg `express-api` it will be tagged with the latest version and a github sha.
+No workflow in this repository deploys to DigitalOcean. Build the image from the `Dockerfile` and push it with your own pipeline.
 
 ### App level environment variables
 
@@ -687,11 +770,18 @@ For information on confguring the app level environment variables see [How to us
 
 - `NODE_ENV`: `production`
 - `APP_URL`: `https://api.example.com`
-- `DATABASE_URL`: `postgresql://postgres.<supabase-id>:password@<region>.pooler.supabase.com:5432/postgres`
 - `SUPABASE_URL`: `https://<supabase-id>.supabase.co`
-- `SUPABASE_PK`: `abcdefghijklm`
+- `SUPABASE_PUBLISHABLE_KEY`: `sb_publishable_abcdefghijklm`
 
-Alternatively, you can use individual database parameters:
+Set `DATABASE_URL`, or the settings below. In production the API fails at startup without one
+of `DATABASE_URL` or `POSTGRES_PASSWORD`.
+
+TLS: with the settings below and `NODE_ENV=production`, the API uses TLS and checks the server's
+certificate against Node's trusted CAs. With `DATABASE_URL`, the URL's `sslmode` decides, and in
+production the API and `pnpm migrate` refuse a URL without one (`?sslmode=verify-full`, or
+`?sslmode=disable` to turn TLS off on purpose). If your provider signs its certificate with its own
+CA (Supabase does), download that CA and set the `NODE_EXTRA_CA_CERTS` environment variable to the
+file's path. Do not turn the check off.
 
 - `POSTGRES_HOST`: `<region>.pooler.supabase.com`
 - `POSTGRES_USER`: `postgres.<supabase-id>`

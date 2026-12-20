@@ -14,6 +14,7 @@
 ![](https://img.shields.io/static/v1?label=&message=Windows&color=blue)
 ![](https://img.shields.io/static/v1?label=&message=iOS&color=blue)
 ![](https://img.shields.io/static/v1?label=&message=Android&color=blue)
+![](https://img.shields.io/static/v1?label=&message=Browser%20(SQLite)&color=blue)
 
 A coroutine-first SQL toolkit with compile-time query validations for Kotlin Multiplatform. PostgreSQL, MySQL/MariaDB,
 and SQLite are supported.
@@ -52,7 +53,7 @@ the code generation for you:
 ```kotlin
 plugins {
     kotlin("multiplatform") // or kotlin("jvm")
-    id("io.github.smyrgeorge.sqlx4k") version "1.18.0"
+    id("io.github.smyrgeorge.sqlx4k") version "1.19.0"
 }
 
 sqlx4k {
@@ -69,13 +70,13 @@ Or add the driver yourself:
 > [Manual setup](https://smyrgeorge.github.io/sqlx4k/codegen/#manual-setup).
 
 ```kotlin
-implementation("io.github.smyrgeorge:sqlx4k-postgres:1.18.0")
+implementation("io.github.smyrgeorge:sqlx4k-postgres:1.19.0")
 // or for MySQL
-implementation("io.github.smyrgeorge:sqlx4k-mysql:1.18.0")
+implementation("io.github.smyrgeorge:sqlx4k-mysql:1.19.0")
 // or for SQLite
-implementation("io.github.smyrgeorge:sqlx4k-sqlite:1.18.0")
+implementation("io.github.smyrgeorge:sqlx4k-sqlite:1.19.0")
 // or for SQLite with encryption (SQLCipher)
-implementation("io.github.smyrgeorge:sqlx4k-sqlite-cipher:1.18.0")
+implementation("io.github.smyrgeorge:sqlx4k-sqlite-cipher:1.19.0")
 ```
 
 ## Showcase
@@ -290,7 +291,7 @@ See [Running queries](https://smyrgeorge.github.io/sqlx4k/guide/queries/),
     - [PostgreSQL LISTEN/NOTIFY](https://smyrgeorge.github.io/sqlx4k/databases/postgresql/#listen-notify)
     - [PostgreSQL Message Queue (PGMQ)](https://smyrgeorge.github.io/sqlx4k/extensions/pgmq/)
     - [SQLDelight](https://smyrgeorge.github.io/sqlx4k/extensions/sqldelight/)
-- [Supported targets](https://smyrgeorge.github.io/sqlx4k/platforms/): JVM, Android, iOS, macOS, Linux, Windows
+- [Supported targets](https://smyrgeorge.github.io/sqlx4k/platforms/): JVM, Android, iOS, macOS, Linux, Windows, Browser (SQLite, wasmJs)
 
 ## Examples
 

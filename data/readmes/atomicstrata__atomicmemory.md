@@ -258,11 +258,14 @@ Status labels are part of the public docs contract:
 
 | Package | Path | Status |
 | --- | --- | --- |
-| `@atomicmemory/vercel-ai-sdk` | `adapters/vercel-ai-sdk` | implemented, publish pending |
+| `@atomicmemory/vercel-ai` | `adapters/vercel-ai` | published |
 | `@atomicmemory/openai-agents` | `adapters/openai-agents` | published |
 | `@atomicmemory/langchain` | `adapters/langchain` | published |
 | `@atomicmemory/langgraph` | `adapters/langgraph` | published |
 | `@atomicmemory/mastra` | `adapters/mastra` | published |
+
+`@atomicmemory/vercel-ai@0.2.0` provides the existing root helpers and the
+`/tools` entry point for AI SDK 5, 6, and 7.
 
 ### Host plugins
 

@@ -53,7 +53,7 @@ Coinio keeps every recurring payment on one page: streaming, cloud storage, the 
 ## Features
 
 - **Real billing cycles.** Weekly, monthly or yearly, every N cycles, charged automatically or paid by hand. Mark a payment paid, skip a period or pause a subscription; the history stays.
-- **161 services built in.** Type "spot" and Spotify fills in with its logo, category and cycle. Any other site gets its own icon.
+- **162 services built in.** Type "spot" and Spotify fills in with its logo, category and cycle. Any other site gets its own icon.
 - **Calendar and reminders.** Payment days months ahead. Reminders, digests and trial, budget and price alerts by email, Telegram, Discord, Slack, ntfy, Gotify, Pushover, webhooks or Apprise, with editable templates.
 - **Any currency.** Each subscription keeps its own currency; totals are converted with daily exchange rates.
 - **History and reports.** What you paid over the last 12 months and what to expect in the next 12, by category.
@@ -99,7 +99,7 @@ docker compose up -d
 | Unraid | Template [`deploy/unraid/coinio.xml`](deploy/unraid/coinio.xml) · [guide](https://docs.getcoinio.me/docs/installation/unraid) |
 | CasaOS | Compose file [`deploy/casaos/docker-compose.yml`](deploy/casaos/docker-compose.yml) · [guide](https://docs.getcoinio.me/docs/installation/casaos) |
 | Portainer | App template [`deploy/portainer/template.json`](deploy/portainer/template.json) · [guide](https://docs.getcoinio.me/docs/installation/portainer) |
-| Dokploy | Compose service from this repository, `./docker-compose.yml` · [guide](https://docs.getcoinio.me/docs/installation/dokploy) |
+| Dokploy | **Coinio** in the built-in template list, or a Compose service from this repository, `./docker-compose.yml` · [guide](https://docs.getcoinio.me/docs/installation/dokploy) |
 
 See [deploy/README.md](deploy/README.md) and the [installation docs](https://docs.getcoinio.me/docs/installation) for details.
 

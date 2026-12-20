@@ -33,7 +33,8 @@ Es el proyecto individual de **Procesos de Ingeniería del Software (curso 2026-
 | **Aplicación desplegada** | https://la-grada-colchonera-1081564062572.europe-southwest1.run.app (Google Cloud Run) |
 | **Sprint 1** (29/09 – 27/10/2026) | Hitos 1, 2, 3 y 4 del enunciado: registro y acceso locales, roles y administración, persistencia, confirmación por correo, inicio de sesión con Google y manejo de errores. 19 PBIs, todos hechos |
 | **Sprint 2** (23/10 – 29/10/2026) | La lógica del juego: partida *survivor*, jugadores y entrenadores, armas, rivales, jefes, mundo procedural, club guardado en el servidor (contratos, entrenamiento, ranking), combinaciones y ultras, logros, música y pantalla de fin. 29 PBIs, todos hechos |
-| **Gestión (DoneTonic)** | [`docs/sprint-1.md`](docs/sprint-1.md) y [`docs/sprint-2.md`](docs/sprint-2.md): backlog de los dos sprints, historias de usuario, trazabilidad tarea → PR, evolución, capturas y retrospectivas |
+| **Sprint 3** (19/11 – 10/12/2026) | Participación: aportaciones en los 25 proyectos de los compañeros y las suyas en este (DLC del Albacete con el sistema de mods, del Real Murcia y de Brasil, filtro por rareza, desafíos diarios, `PUBLIC_URL`), más recuperar y cambiar la contraseña. 12 PBIs, todos hechos |
+| **Gestión (DoneTonic)** | [`docs/sprint-1.md`](docs/sprint-1.md), [`docs/sprint-2.md`](docs/sprint-2.md) y [`docs/sprint-3.md`](docs/sprint-3.md): backlog de los tres sprints, historias de usuario, trazabilidad tarea → PR, evolución, capturas y retrospectivas |
 | **Política de privacidad** | https://la-grada-colchonera-1081564062572.europe-southwest1.run.app/privacidad.html (necesaria para publicar la aplicación de Google) |
 | **Acceso de administrador** | Ver [Acceso como administrador para la revisión](#acceso-como-administrador-para-la-revisión). Las credenciales se envían junto con la entrega |
 | **Revisión requisito a requisito** | [`docs/requisitos.md`](docs/requisitos.md) y [revisión frente al enunciado](docs/sprint-1.md#revisión-de-la-entrega-frente-al-enunciado) |
@@ -47,7 +48,7 @@ Es el proyecto individual de **Procesos de Ingeniería del Software (curso 2026-
 | Entregas por hito (releases) | [hito-1](https://github.com/VelaElDios/la-grada-colchonera-saas/releases/tag/hito-1) · [hito-2](https://github.com/VelaElDios/la-grada-colchonera-saas/releases/tag/hito-2) · [hito-3](https://github.com/VelaElDios/la-grada-colchonera-saas/releases/tag/hito-3) · [hito-4](https://github.com/VelaElDios/la-grada-colchonera-saas/releases/tag/hito-4) · [sprint-1](https://github.com/VelaElDios/la-grada-colchonera-saas/releases/tag/sprint-1) · [sprint-2](https://github.com/VelaElDios/la-grada-colchonera-saas/releases/tag/sprint-2) |
 | Pull requests (uno por tarea y uno por cierre de hito) | [VelaElDios/la-grada-colchonera-saas/pulls](https://github.com/VelaElDios/la-grada-colchonera-saas/pulls?q=is%3Apr+is%3Aclosed+sort%3Acreated-asc) |
 | Integración continua (GitHub Actions) | [Ejecuciones del workflow *CI*](https://github.com/VelaElDios/la-grada-colchonera-saas/actions/workflows/ci.yml) |
-| Gestión del proyecto (DoneTonic: PBIs, tareas, sprints y gráficas) | [`docs/sprint-1.md`](docs/sprint-1.md) · [`docs/sprint-2.md`](docs/sprint-2.md) |
+| Gestión del proyecto (DoneTonic: PBIs, tareas, sprints y gráficas) | [`docs/sprint-1.md`](docs/sprint-1.md) · [`docs/sprint-2.md`](docs/sprint-2.md) · [`docs/sprint-3.md`](docs/sprint-3.md) |
 | Revisión de la entrega frente al enunciado | [`docs/sprint-1.md`](docs/sprint-1.md#revisión-de-la-entrega-frente-al-enunciado) |
 | Configuración del Hito 4 (correo y Google) | [`docs/procesos.md`](docs/procesos.md#configuración-de-los-servicios-externos-google-y-correo) |
 | Decisiones del proyecto (D-01 a D-23) | [`docs/decisiones.md`](docs/decisiones.md) |
@@ -478,7 +479,7 @@ public/
   js/ui/vistas/        Una vista por módulo: inicio, entrar, registro, perfil, admin, jugar y 404
   js/api.js            Cliente de comunicación con la API (único sitio con fetch, timeout de 15 s)
   js/game/             El juego: simulación pura, dibujo en canvas, HUD, sonido, logros y club
-tests/                 322 pruebas automatizadas (unitarias, de API, de base de datos y del juego)
+tests/                 410 pruebas automatizadas (unitarias, de API, de base de datos y del juego)
 docs/                  Bundle documental: index, log, arquitectura, requisitos, decisiones, procesos, sprints, juego y capturas
 memoria/               Memoria del proyecto en LuaLaTeX
 scripts/               Preparación de Google Cloud y modo pruebas del juego
@@ -526,17 +527,23 @@ Todas las rutas están bajo `/api`, reciben y devuelven JSON y usan la cookie de
 | GET | `/api/auth/me` | Sesión | Devuelve el usuario con sesión iniciada |
 | GET | `/api/auth/confirm?token=…` | Público | Confirma la cuenta (enlace del correo) y redirige a la web con un aviso |
 | POST | `/api/auth/resend-confirmation` | Público | Reenvía el correo de confirmación (`{ "email": "..." }`): `202`, igual exista o no la cuenta |
+| POST | `/api/auth/forgot-password` | Público | «¿Olvidaste tu contraseña?» (`{ "email": "..." }`): envía un enlace de un solo uso que caduca en 1 hora; `202`, igual exista o no la cuenta |
+| POST | `/api/auth/reset-password` | Público | Contraseña nueva con el token del enlace (`{ "token", "password" }`); cierra las sesiones abiertas de esa cuenta |
 | GET | `/api/auth/providers` | Público | Qué proveedores externos hay disponibles (`{ "google": true \| false }`) |
 | GET | `/api/auth/google` | Público | Inicia el acceso con Google (redirige a Google) |
 | GET | `/api/auth/google/callback` | Público | Vuelta de Google: abre sesión y redirige a la web |
+| PUT | `/api/users/me/password` | Sesión | Cambia la propia contraseña (`{ "currentPassword", "newPassword" }`): `204`; mantiene esta sesión y cierra las de otros dispositivos |
 | GET | `/api/users` | Admin | Listado de usuarios (email, rol, estado, proveedor y alta; nunca el hash) |
 | GET | `/api/users/:id/active` | Admin | Indica si un usuario está activo: confirmado y no eliminado (no si está conectado) |
 | PATCH | `/api/users/:id/role` | Admin | Cambia el rol (`{ "role": "admin" \| "user" }`) |
 | DELETE | `/api/users/:id` | Propio o admin | Elimina una cuenta (baja lógica): sale del ranking y su email y su mote quedan libres para una cuenta nueva. Nunca se elimina al último administrador |
 | GET | `/api/juego/perfil` | Sesión | Tu club: plantilla, entrenamiento, fichas, puntos, logros y equipaciones |
 | POST | `/api/juego/partidas` | Sesión | Empieza una partida (`{ personaje, entrenador }`): `201 { partidaId }` |
-| POST | `/api/juego/partidas/:id/fin` | Sesión | Termina la partida (`{ tiempo, nivel, jefes, bajas, logros }`): valida el resultado y devuelve recompensas, récord y logros nuevos |
-| POST | `/api/juego/contratar` | Sesión | Gasta una ficha de contrato y ficha a un jugador nuevo (`409` sin fichas) |
+| POST | `/api/juego/partidas/:id/fin` | Sesión | Termina la partida (`{ tiempo, nivel, jefes, bajas, logros, jefesVencidos }`): valida el resultado y devuelve recompensas, récord, logros nuevos y desafíos completados |
+| GET | `/api/juego/desafios` | Sesión | Desafíos diarios de hoy con su progreso (cambian a medianoche de España) |
+| POST | `/api/juego/desafios/:id/reclamar` | Sesión | Recoge el premio de un desafío completado hoy: `409` si aún no está completado o ya se reclamó, `404` si no es de hoy |
+| POST | `/api/juego/contratar` | Sesión | Gasta una ficha de contrato y ficha a un jugador nuevo (`{ pack }` opcional: `atleti` por defecto, `alba`, `murcia` o `brasil`; `409` sin fichas o con el DLC sin activar) |
+| POST | `/api/juego/packs/:pack/activar` | Sesión | Prepara el pack de un mod (`alba`, `murcia` o `brasil`): el club recibe su equipo inicial una sola vez (lo llama el juego al activar el mod en Ajustes → Mods) |
 | POST | `/api/juego/entrenar` | Sesión | Gasta un punto de entrenamiento (`{ personaje, estadistica }`) |
 | PUT | `/api/juego/identidad` | Sesión | Mote y avatar (`{ "apodo": "...", "avatar": "p:koke" \| "e:cholo" }`): `409` si el mote ya lo tiene otro |
 | GET | `/api/juego/ranking` | Sesión | Ranking de la grada (mote y avatar de cada uno, nunca el correo) |
@@ -597,7 +604,7 @@ La configuración y los secretos llegan **solo por variables de entorno** ([`src
 | `ALLOWED_DOMAINS` | No | Dominios de correo permitidos, separados por comas (en producción: `uclm.es,alu.uclm.es`). Lo usa `POST /api/prueba/dominio` |
 | `LOG_LEVEL` | No | Nivel del registro de actividad: `debug`, `info` (por defecto), `warn`, `error` o `silent` |
 | `REQUIRE_EMAIL_CONFIRMATION` | No | Por defecto `true`: las cuentas nuevas quedan pendientes hasta confirmar el correo. Solo se desactiva a propósito con `false` |
-| `PUBLIC_URL` | No | URL pública de la app, para los enlaces de los correos y la vuelta de Google. Si falta se usa la de cada petición |
+| `PUBLIC_URL` | Sí | URL pública de la app, para los enlaces de los correos y la vuelta de Google. Obligatoria en producción (los enlaces llevan un token y su dominio no puede depender de la cabecera `Host`); en Cloud Run sale de la variable del repositorio `vars.PUBLIC_URL`. En local, si falta, se usa la de cada petición |
 | `SMTP_URL` | Sí | Correo saliente: `smtps://usuario:contraseña@servidor:465`. Sin ella, los correos no se envían y su enlace se escribe en el registro (útil en local) |
 | `MAIL_FROM` | Con `SMTP_URL` | Remitente de los correos |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Sí (las dos o ninguna) | Cliente OAuth de Google. URI de redirección autorizada: `<URL de la app>/api/auth/google/callback` |
@@ -632,7 +639,7 @@ No hace falta tener PostgreSQL: en local, las pruebas de base de datos usan `pg-
 TEST_DATABASE_URL=postgresql://usuario:clave@localhost:5432/grada_test npm test
 ```
 
-Son **322 pruebas** en 30 ficheros (más el recorrido con PostgreSQL real, que solo se ejecuta en el CI). Muchas comprueban casos de error, no solo el camino feliz.
+Son **410 pruebas** en 37 ficheros (más el recorrido con PostgreSQL real, que solo se ejecuta en el CI). Muchas comprueban casos de error, no solo el camino feliz.
 
 | Fichero | Pruebas | Qué comprueba |
 |---|---:|---|
@@ -649,7 +656,12 @@ Son **322 pruebas** en 30 ficheros (más el recorrido con PostgreSQL real, que s
 | `tokenSigner.test.js` · `mailer.test.js` · `migrate.test.js` | 3 + 3 + 3 | Tokens firmados, correo por SMTP o por el registro, migraciones que no se repiten |
 | `bootstrap.test.js` · `health.test.js` | 2 + 1 | Arranque con memoria o PostgreSQL y comprobación de salud |
 | `api.database.test.js` | (CI) | Recorrido completo con PostgreSQL real: registro, inicio de sesión y sesión guardada en la base de datos |
-| **Juego:** `juego-club` · `juego-movilidad` · `api.juego` · `juego-personajes` · `juego-habilidades` · `juego-ultras` · `juego-logros` · `game` · `juegoRepository` | 27 · 22 · 15 · 14 · 14 · 13 · 13 · 10 · 8 | Simulación (paso fijo, semilla), mundo y colisiones, personajes, habilidades, ultras, jefes, logros, club, ranking y validación anti-trampas en el servidor |
+| **Juego:** `juego-club` · `juego-movilidad` · `api.juego` · `juego-personajes` · `juego-habilidades` · `juego-ultras` · `juego-logros` · `game` · `juegoRepository` | 27 · 22 · 20 · 14 · 14 · 13 · 13 · 10 · 8 | Simulación (paso fijo, semilla), mundo y colisiones, personajes, habilidades, ultras, jefes, logros, club, ranking y validación anti-trampas en el servidor |
+| `juego-pack-alba.test.js` | 8 | DLC del Albacete Balompié: sus 14 jugadores, entrenadores (ultis de onda y de furia), equipaciones y logros, que el Atleti, los rivales y los jefes siguen igual, el club por packs y la API para activar el DLC y fichar en él |
+| `juego-pack-murcia.test.js` | 9 | DLC del Real Murcia: sus 14 jugadores, entrenadores (ultis de onda y de furia), equipaciones y logros (incluido «Pedro León vs. Mourinho» con sus casos negativos), que el Atleti y el Alba siguen igual, el club por packs, avatares del pack y la API para activar el DLC y fichar en él |
+| `juego-pack-brasil.test.js` | 9 | DLC de la Selección Brasileña: sus 18 jugadores (4 iniciales y 14 desbloqueables), seleccionadores Mário Zagallo y Luiz Felipe Scolari (ultis de onda y de furia), equipaciones y logros (incluido «Superclásico sudamericano»), que los demás packs, rivales y jefes siguen igual, el club por packs y los contratos |
+| `mods.test.js` | 8 | Mods (Ajustes → Mods): registro, desactivado por defecto, estado guardado en el navegador, tema `data-mod-theme`, hoja de estilos solo activa con el mod y que el DLC no deja botones ni selectores propios |
+| `issues-sprint3.test.js` | 3 | Arreglos del cierre del Sprint 3: al portero no se le ofrece «Toque dorado» (#80), el espacio no elige mejora (#81) y borrarte desde el panel de administración no te saca si falla (#72) |
 | **Fase 7:** `juego-sprites` · `juego-habilidades-nuevas` · `juego-mapa` · `juego-menu` | 9 · 8 · 5 · 7 | Muñecos chibi de 32×32 sin piernas (cada persona distinta, peinados, barbas, fotogramas, caché), habilidades, pasivas y combinaciones nuevas, mapa (sombras, edificios en su sitio, público animado, texturas repartidas entre fotogramas) y menú animado |
 
 El CI ejecuta todas las pruebas contra un **PostgreSQL 17 real** y, en otro trabajo, construye la imagen Docker y comprueba que el contenedor responde en `/api/health`.
@@ -748,12 +760,13 @@ gitGraph
 
 ## Gestión del proyecto (DoneTonic)
 
-El trabajo se ha planificado y seguido en **DoneTonic** (espacio *TFG*, equipo *Colchoneros*) con Scrum y dos sprints, los dos cerrados:
+El trabajo se ha planificado y seguido en **DoneTonic** (espacio *TFG*, equipo *Colchoneros*) con Scrum y tres sprints, todos cerrados:
 
 | Sprint | Fechas | Backlog | Etiquetas | Estado |
 |---|---|---|---|---|
 | **Sprint 1** | 29/09/2026 – 27/10/2026 | 19 PBIs (P1–P19), 32 tareas (T1–T32) | Hito 1 a Hito 4 | Hecho (100 %) |
 | **Sprint 2** | 23/10/2026 – 29/10/2026 | 29 PBIs (P20–P48), 50 tareas (T33–T82) | Base del juego, Fase 2 a Fase 6 y Calidad | Hecho (100 %) |
+| **Sprint 3** | 19/11/2026 – 10/12/2026 | 12 PBIs (P49–P60), 20 tareas (T83–T102) | Sprint 3 | Hecho (100 %) |
 
 Cada PBI tiene su historia de usuario y sus criterios de aceptación, y cada tarea corresponde a una rama o a un PR de este repositorio. En [`docs/sprint-1.md`](docs/sprint-1.md) y [`docs/sprint-2.md`](docs/sprint-2.md) están:
 
@@ -828,6 +841,9 @@ Cerrado el Sprint 1, el profesor dejó libertad para el diseño y fijó que el *
 |---|---|
 | **Jugadores** | 36 de la historia del Atleti (4 porteros, 9 defensas, 13 medios y 10 delanteros) con **rareza según lo que fueron en el club**: Leyenda (Oblak, Godín, Koke, Griezmann, Torres, Gabi, Adelardo, Luis Aragonés), Épico (Simeone, Futre, Diego Costa, Forlán, Miranda, Saúl, Courtois, Pantić), Raro (Kun Agüero, Falcao, Julián Álvarez, Llorente, Savić, Trippier, Tiago, Partey) y Común. La posición marca las estadísticas y cada uno puede aprender de 8 a 16 habilidades según su rareza y su forma de jugar |
 | **Entrenadores** | Cholo Simeone (ulti «¡Partido a partido!») y Luis Aragonés (ulti «Furia Roja») |
+| **Mod Albacete Balompié** | Se activa en **Ajustes → Mods** (pestaña nueva; por defecto desactivado, se guarda en el navegador). Con el mod, el juego entero pasa a ser del Alba: plantilla de 14 jugadores (Zalazar y Catali como leyendas, Morientes, Coco, Geli, López Alfaro, Keylor Navas, Molina, Santi Denia, Bjelica, Vallejo, Pacheco, Zozulia y Tomeu Nadal; la primera vez el club recibe gratis su equipo inicial), entrenadores Benito Floro (ulti «¡Queso Mecánico!») y César Ferrando (ulti «Noche en el Belmonte»), 3 equipaciones propias, 4 logros con datos del club y un **tema visual completo** (blanco, negro carbón, oro y granate; `css/mod-albacete.css`). Sin el mod todo es el juego original del Atleti. Rivales, jefes y equilibrio no cambian. Datos en `public/js/game/pack-alba.js` y registro de mods en `public/js/mods.js` |
+| **Mod Real Murcia** | También en **Ajustes → Mods**, excluyente con el del Alba. Convierte el juego en la grada del Murcia: 14 jugadores (Pedro León, Acciari, Aquino, Figueroa y Vidaña como leyendas; Juanmi, Paco Peña, Iván Alonso, Kike, Alberto, Richi, Notario, Juanma y Chando; la primera vez el club recibe gratis su equipo inicial), entrenadores Mario Simón (ulti «¡Vamos, Murcia!») y David Vidal (ulti «Empuje grana»), 3 equipaciones propias (blanca, negra con oro y la del centenario), 4 logros (incluido «Pedro León vs. Mourinho») y un **tema visual completo** (grana, crema, verde y oro; `css/mod-real-murcia.css`). Rivales, jefes y equilibrio no cambian. Datos en `public/js/game/pack-murcia.js`, registro en `public/js/mods.js` y notas en [`docs/dlc-real-murcia.md`](docs/dlc-real-murcia.md) |
+| **Mod Selección Brasileña** | También en **Ajustes → Mods**, excluyente con el resto de mods. Convierte el juego en la torcida de la Seleção: 18 jugadores jugables de las selecciones brasileñas (Pelé, Ronaldo Nazário, Ronaldinho Gaúcho, Garrincha y Roberto Carlos como leyendas; Taffarel, Cafú, Sócrates, Kaká y Romário como épicos; Alisson, Lúcio, Casemiro y Rivaldo como raros; Marcos, Marquinhos, Lucas Paquetá y Raphinha como equipo inicial gratuito al activar el DLC), seleccionadores Mário Zagallo (ulti «¡Joga Bonito!») y Luiz Felipe Scolari (ulti «¡Pentacampeones!»), 3 equipaciones desbloqueables (azul del 58, blanca clásica y verde pentacampeona), 4 logros (incluido «Superclásico sudamericano») y un **tema visual completo** (verde esmeralda, amarillo canarinha y azul cobalto; `css/mod-brasil.css`). Rivales, jefes y equilibrio no cambian. Datos en `public/js/game/pack-brasil.js`, registro en `public/js/mods.js` y notas en [`docs/dlc-seleccion-brasil.md`](docs/dlc-seleccion-brasil.md) |
 | **Habilidades** | 29 armas que se disparan solas, con 5 niveles (gol de carambola, presión alta, la ola, fuera de juego, ruleta, balón, cañonazo de falta, córner, cabezazo, entrada rasante, barrera, chilena, volea, penalti, regate, caño, pared, cántico, VAR, bengala…) y 16 pasivas. Las muy fuertes no suben de nivel hasta cierto minuto |
 | **Combinaciones y ultras** | 29 combinaciones («metas») que se activan al juntar ciertas habilidades y dan bonus; completando varias se consiguen 6 **ULTRAS** (Premio Puskás, Ganador del Balón de Oro, MVP de la Champions, Trofeo Zamora, Bota de Oro histórica y Mejor jugador del Mundial) |
 | **Rivales** | 16 equipos famosos con jugadores genéricos; unos embisten y otros disparan, y aparecen élites (blindado, veloz, furioso) |

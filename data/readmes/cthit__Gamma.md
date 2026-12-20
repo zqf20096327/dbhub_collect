@@ -1,320 +1,96 @@
 # Gamma
 
-Gamma is a **membership and identity management system** built for [Chalmers IT student division](https://chalmers.it). It serves as the central directory for members, groups, OAuth2 clients, and API keys.
+Gamma is the student directory and identity service for the [IT student division at Chalmers](https://chalmers.it).
 
-- **Language:** Java 25
-- **Framework:** Spring Boot 4.0.6
-- **Build:** Gradle 9.5.1 (wrapper)
-- **Database:** PostgreSQL 16+ with Flyway migrations
-- **Cache/Sessions:** Redis 7+
-- **UI:** Thymeleaf + HTMX, styled by a single hand-written stylesheet (`app/src/main/resources/static/css/main.css`, BEM naming)
-- **Auth:** Spring Security, OAuth2 Authorization Server, API keys
+## Modular monolith
 
+One Spring Boot process serves the UI, API and background jobs. The five business modules share PostgreSQL and Redis. Each module owns its writes and publishes focused read models for other modules.
 
-## Quick Start
+| Module | Responsibility |
+| --- | --- |
+| `identity` | Accounts, sign-in, credentials and recovery |
+| `directory` | Groups, posts, memberships and yearbooks |
+| `oauth-clients` | Clients, API keys and OAuth grants |
+| `consent` | Approvals, withdrawals and contact reminders |
+| `data-deletion` | Deletion requests and recipient notifications |
 
-### Prerequisites
+`app` wires the modules to Spring and the external protocols. `core` holds shared domain types, `application` holds shared policies and contracts, and `jdbc` provides database utilities. The build checks module dependencies and the [database ownership test](app/src/test/java/it/chalmers/gamma/adapter/secondary/jdbc/DatabaseOwnershipTest.java) checks table access, cross-module foreign keys and trigger writes against the migrated schema. The [module boundary test](app/src/test/java/it/chalmers/gamma/ModuleBoundaryTest.java) keeps each module's adapters to itself, lets only `app` use another module's repository and lets a module use only what another one publishes: `directory` publishes the package `it.chalmers.gamma.app.directory`, `data-deletion` publishes `it.chalmers.gamma.app.datadeletion`, and the other three publish nothing to their siblings. Revoking sessions advances the account generation and withdraws outstanding reset links in `identity`, which asks `oauth-clients` to delete the account's OAuth grants in the same PostgreSQL transaction. Redis session cleanup can retry independently. INFO keys can only read memberships for their configured group types. Whether a caller sees locked accounts is one decision, [DirectoryVisibility](application/src/main/java/it/chalmers/gamma/app/user/DirectoryVisibility.java), which every profile rule and every query that lists people applies. Each web call is declared a query or a command when its service is [generated](buildSrc/src/main/java/it/chalmers/gamma/codegen/GenerateRpcServices.java), from the verb its name starts with, and the build fails on a verb that is on neither list. Every query and every read-only transaction answers from one PostgreSQL snapshot, so the rows it returns and the visibility rules applied to them are read at the same moment. Who is calling, and whether they are an administrator, is settled once when the request arrives, before that snapshot is taken. The [application boundary test](application/src/test/java/it/chalmers/gamma/app/ApplicationBoundaryTest.java) rejects a read-only transaction without it anywhere in the production code.
 
-- JDK 25 (Temurin recommended)
-- Docker (for Testcontainers dev services and E2E tests)
-- Node.js 20+ and pnpm (for E2E tests)
+## Run locally
 
-### Run locally
+Use JDK 25, Docker, Node.js 22.22 or later and pnpm.
 
-In bash:
-
-```bash
-# Starts Spring Boot with auto-started PostgreSQL and Redis via Testcontainers
+```sh
 DEV_SERVICES_ENABLED=true PRODUCTION=false ./gradlew bootRun
 ```
 
-In PowerShell:
+Open [localhost:8081](http://localhost:8081). The [sample directory](app/src/main/resources/mock/mock.json) includes `dschrute` with password `password1337`. The initial administrator credentials appear in the local startup log. Keep mock data and bootstrap credentials out of production.
 
-```powershell
-$env:DEV_SERVICES_ENABLED="true"; $env:PRODUCTION="false"; ./gradlew bootRun
+For hot reload, add `BASE_URL=http://localhost:5173` to the command and run `cd web && pnpm install --frozen-lockfile && pnpm dev` in another terminal. Open [localhost:5173](http://localhost:5173). Sign-in and passkeys depend on the browser origin.
+
+## Verify
+
+```sh
+./gradlew check
+(cd web && pnpm install --frozen-lockfile && pnpm lint && pnpm typecheck && pnpm format:check)
+(cd e2e && pnpm install --frozen-lockfile && pnpm exec playwright install chromium)
+make e2e
 ```
 
-The app starts on `http://localhost:8081`. On first run, an admin user is auto-created (credentials logged to stdout).
+CI runs the cross-version suite against the published Linux AMD64 image of Gamma at `ff64790a` (schema v18). The Makefile pins its digest. To run it locally, use `make build-image` followed by `make test-upgrade`. Set `GAMMA_TEST_POSTGRES_IMAGE` and `GAMMA_TEST_REDIS_IMAGE` to rehearse with the same container versions as your deployment.
 
-### Mock data
+Each case uses disposable PostgreSQL and Redis containers and keeps the same browser origin and signing key across restarts. The failure test introduces an email collision in v18, checks the full database dump after rollback, starts the old application again and retries the upgrade with the conflict resolved.
 
-When `PRODUCTION=false` or `IS_MOCKING=true`, Gamma loads mock data from `MOCK_DATA_RESOURCE` (default [`mock.json`](app/src/main/resources/mock/mock.json)) on startup. Each kind of data is only created if none of it exists yet. All mock users sign in with the password `password1337`.
+On other architectures, use a native v18 image to avoid emulating the published build.
 
-The mock data can also specify OAuth2 clients and their authorities. The default `mock.json` has none, so add a `clients` section to your mock file to have your clients created on startup:
-
-```json
-"clients": [ {
-  "id": "8e54391c-ec36-4054-a1a9-0a6f5c2aa948",
-  "clientId": "MYAPPCLIENT0000000000000000001",
-  "clientSecret": "my-app-secret",
-  "redirectUrl": "http://localhost:3000/api/auth/callback/gamma",
-  "prettyName": "My app",
-  "description": { "sv": "Min app", "en": "My app" },
-  "emailScope": true,
-  "ownerId": "bc605869-9a4d-46ec-8a29-d00819d4c195",
-  "apiKey": { "id": "ea917118-ce7c-47f2-b024-37e131c33e86", "token": "my-app-api-key" },
-  "authorities": [ {
-    "name": "admin",
-    "superGroupIds": [ "aed27030-ad90-4526-855c-1e909b1dcecb" ],
-    "superGroupPosts": [ {
-      "superGroupId": "aed27030-ad90-4526-855c-1e909b1dcecb",
-      "postId": "7bb1db15-730d-4864-bfc3-99abe7c0ccf8"
-    } ],
-    "userIds": [ "88eec5c2-5ebb-4e13-9a76-fcc4dac9e74f" ]
-  } ]
-} ]
+```sh
+old=$(mktemp -d)
+git archive ff64790acde0e15d36c01a8ff72d6b559632b5e0 | tar -x -C "$old"
+(cd "$old" && ./gradlew :app:bootBuildImage --imageName=gamma-app:v18)
+make build-image
+GAMMA_UPGRADE_IMAGE=gamma-app:v18 make test-upgrade
 ```
 
-| Field | Description |
-|---|---|
-| `id` | Client UUID |
-| `clientId` | OAuth2 client ID, exactly 30 upper case letters and digits |
-| `clientSecret` | Raw client secret, encoded when the client is created |
-| `redirectUrl` | Redirect URL of your application |
-| `emailScope` | Whether the client gets the `email` scope in addition to `openid profile` |
-| `ownerId` | Id of the user that owns the client. Leave it out for an official client |
-| `apiKey` | Optional client API key. Use it with `Authorization: pre-shared <id>:<token>` |
-| `authorities` | Authority names (2-30 lower case letters and digits) with the ids of the super groups and users that have them. `superGroupPosts` gives the authority only to the members of a super group's groups who hold a post, such as the chairman of digIT |
+The integration tests count SQL statements with `pg_stat_statements` in disposable PostgreSQL containers. Directory tests use 10,000 generated students, 2,000 group terms and 24,000 memberships across 20 years. The OAuth tests use 10,000 encrypted OIDC grants for 9,800 accounts across nine clients. Query counts gate the build, and so does use of the lookup indexes at the tested scale.
 
-The client IDs, secrets and API keys are also logged on startup. Clients are only created if the database has no clients yet.
+## Operate
 
-### Run with custom services
+Set `BASE_URL` to the public HTTPS origin. Supply PostgreSQL, Redis and mail credentials through the [environment settings](app/src/main/resources/application.yml). Persist the upload directory, keeping the trailing slash on `UPLOAD_FOLDER`. Back up the entire database, including `g_application_secret`, together with uploads and signing keys. The master secret protects authenticator credentials, queued mail and short-lived OAuth grants.
 
-```bash
-export DB_HOST=localhost DB_PORT=5432 DB_NAME=gamma \
-       DB_USER=gamma DB_PASSWORD=secret \
-       REDIS_HOST=localhost REDIS_PORT=6379 \
-       PRODUCTION=false
-./gradlew bootRun
-```
+### Upgrade from v18
 
-### Build Docker image
+Run the two read-only checks against the existing database before the maintenance window.
 
-```bash
-make build-image      # tags as gamma-app:test
-# or
-./gradlew bootBuildImage && docker image tag app:latest gamma-app:test
-```
+- [check-email-identities.sql](operations/check-email-identities.sql) lists accounts whose email addresses differ only in case. Confirm the correct addresses with the owners and correct them through Gamma before upgrading. Login, recovery and uniqueness use the same case-insensitive identity and retain the original spelling.
+- [check-info-key-scopes.sql](operations/check-info-key-scopes.sql) lists INFO keys and group types that a person's groups previously included outside the key's configured access. Review affected integrations before deployment. `/api/info/v1/users/{id}` and `/api/client/v1/groups/for/{id}` now show an INFO key only the configured types, as `/api/info/v1/blob` already did in v18. Grant a missing type only if the integration is entitled to every view.
 
-### Run E2E tests
+1. Rehearse on an isolated restore of the database with external mail disabled or directed to a test service. Check the restore before scheduling downtime.
+2. Stop Gamma and run the checks again. Take a consistent backup of PostgreSQL, Redis, uploads and signing keys. Keep the existing public origin, database secrets and signing keys.
+3. Start the new version. Flyway applies the pending migrations in a single PostgreSQL transaction. If a migration fails, verify that the schema history still ends at v18, resolve the cause and retry. A failure after the transaction commits needs separate recovery. Never run the v18 binary against the upgraded schema.
+4. Gamma imports live OAuth grants from the Redis authorization index into PostgreSQL on startup and retires the old keys. If import is interrupted, restart the new version to resume. The import window closes one hour after migration. Later restarts skip completed imports. Redis continues to hold sessions, sign-in challenges and rate limits.
+5. Check login, an existing session, a client authorization and the affected INFO integrations before reopening traffic.
 
-Install the test dependencies and Chromium before the first run (and reinstall Chromium after updating Playwright):
+The upgrade also removes an account-scaffold key's managed-account requirement for a group type the key does not read, which v18 never applied. The service API does not promise an order for the lists it returns: v18 built several of them from hash sets, so their order differs after the upgrade and the cross-version suite compares lists regardless of order. OAuth grants are stored in the serialized form of the Spring Authorization Server version that issued them. A grant that a later version cannot read is ignored, and the client asks the person to authorize again.
 
-```bash
-(cd e2e && pnpm install && pnpm exec playwright install --with-deps chromium)
-```
+The mail service must honor `Idempotency-Key` to prevent duplicate delivery when a response is lost. Queued mail is sent one message at a time. A send that gets no connection within 5 seconds or no answer within 15 is retried later, so a slow mail service delays the queue without losing mail. For the [service API](app/src/main/java/it/chalmers/gamma/adapter/primary/api), use a scoped key with `Authorization: pre-shared <id>:<token>`.
 
-Then, from the repository root:
+### Yearbooks
 
-```bash
-make e2e              # builds image then runs tests
-# or with a specific version from GHCR
-make test-e2e GAMMA_VERSION=1.2.3
-```
+Administrators can review suggestions under **Groups → Alumni links**. A match appears only when every past term is dated and points to the same current group by name or historical name. Choose **Connect** to share a yearbook or **Keep separate** to set a suggestion aside. To change a link manually, open the alumni group and choose **Edit → Alumni of**. Memberships and access stay with the original group.
 
-When developing E2E tests, after the setup above and with `gamma-app:test` already built or pulled:
+### Signing keys
 
-```bash
-cd e2e && pnpm test
-```
+Use a persistent [RSA private key](app/src/main/java/it/chalmers/gamma/security/SigningKeys.java) for `OAUTH2_SIGNING_KEY`. Without one, Gamma generates a temporary key at startup. To rotate it without interrupting clients, publish the next public key through `OAUTH2_VERIFICATION_KEYS` first. Wait for clients to refresh `/oauth2/jwks`. Switch signing keys and keep the previous public key in the verification list until its tokens expire. Never put the current signing key in both settings.
 
+### Recovery
 
-## Configuration
+Set `ADMIN_SETUP=false` after initial provisioning and keep it disabled during recovery. Keep administrator passkeys on independent devices. Verify the user's identity and control of the stored recovery address before helping them recover access.
 
-All configuration is environment-variable-driven via `application.yml`.
+If the last administrator loses every passkey, a database operator can run these scripts with `psql -X -v user_id=UUID -f FILE` against the intended database. Verify the account UUID before each step.
 
-| Variable | Default | Description |
-|---|---|---|
-| `SERVER_PORT` | `8081` | HTTP port |
-| `BASE_URL` | `http://localhost:8081` | Public base URL (used for redirect URIs, etc.) |
-| `DB_HOST` | `db` | PostgreSQL host |
-| `DB_PORT` | `5432` | PostgreSQL port |
-| `DB_NAME` | `postgres` | Database name |
-| `DB_USER` | `postgres` | Database user |
-| `DB_PASSWORD` | `postgres` | Database password |
-| `REDIS_HOST` | `redis` | Redis host |
-| `REDIS_PORT` | `6379` | Redis port |
-| `REDIS_PASSWORD` | *(empty)* | Redis password |
-| `PRODUCTION` | `true` | Production mode (disables Thymeleaf caching, dev services, etc.) |
-| `OAUTH2_SIGNING_KEY` | *(empty)* | RSA private key that signs OAuth2 tokens. Will be required in production from v3, see [OAuth2 signing keys](#oauth2-signing-keys) |
-| `OAUTH2_VERIFICATION_KEYS` | *(empty)* | Comma separated keys that are still published so the tokens they signed can be verified, but that no longer sign tokens |
-| `DEV_SERVICES_ENABLED` | `false` | Auto-start PostgreSQL + Redis via Testcontainers |
-| `IS_MOCKING` | `false` | Load mock data on startup |
-| `MOCK_DATA_RESOURCE` | `classpath:/mock/mock.json` | Path to mock data JSON |
-| `ADMIN_SETUP` | `true` | Auto-create admin user on first run |
-| `UPLOAD_FOLDER` | `./uploads/` | File upload directory |
-| `GOTIFY_KEY` | `123abc` | Gotify pre-shared key |
-| `GOTIFY_BASE_URL` | `http://gotify:80` | Gotify service URL |
-| `SESSION_TIMEOUT` | `43200` | Session timeout in seconds |
-| `ROOT_DEBUG_LEVEL` | `INFO` | Root log level |
-| `SERVER_SSL_ENABLED` | *(varies)* | Enable HTTPS |
+1. Run [recover-admin.sql](operations/recover-admin.sql) to revoke old sign-in methods and sessions, withdraw admin access and enable email recovery.
+2. Have the administrator use **Forgot password** to enroll a replacement passkey. Confirm their identity again, then run [restore-admin.sql](operations/restore-admin.sql) for the same UUID.
 
+Offline token verification and external client sessions can outlive a Gamma session.
 
-## OAuth2 signing keys
-
-Gamma signs ID tokens and access tokens with the RSA key in `OAUTH2_SIGNING_KEY` and publishes its public key at `/oauth2/jwks`. Without one, a temporary key is generated on every start, so tokens stop working when Gamma restarts and instances can't verify each other's tokens. Running in production without `OAUTH2_SIGNING_KEY` is deprecated, and Gamma v3 will refuse to start without it ([#1004](https://github.com/cthit/Gamma/issues/1004)).
-
-Both settings take PEM content directly or the location of a PEM file, such as `/run/secrets/gamma-signing-key.pem` or `file:/run/secrets/gamma-signing-key.pem`. Each key gets its [RFC 7638](https://www.rfc-editor.org/rfc/rfc7638) thumbprint as key id (`kid`), so every instance that uses the same key publishes the same key id. Keys must be RSA keys of at least 2048 bits.
-
-Create a key with:
-
-```bash
-openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out gamma-signing-key.pem
-```
-
-### Rotating the signing key
-
-1. Create a new key as above.
-2. Add the new key to `OAUTH2_VERIFICATION_KEYS` and deploy that to every instance. Every instance now publishes and accepts the new key before any of them signs with it. Give clients that cache the published keys time to fetch them again.
-3. Set `OAUTH2_SIGNING_KEY` to the new key, remove the new key from `OAUTH2_VERIFICATION_KEYS` and add the previous key there instead, then deploy. The previous key's public key is enough: `openssl pkey -in previous-key.pem -pubout`. Tokens signed by the previous key still verify.
-4. Once the tokens signed by the previous key have expired, remove it from `OAUTH2_VERIFICATION_KEYS` and deploy. ID tokens live for 30 minutes and access tokens for 5 minutes, so waiting a day is plenty.
-
-Gamma refuses to start if the same key is configured twice, for example as both the signing key and a verification key.
-
-
-## API Keys
-
-Gamma issues scoped API keys for service-to-service access. On first startup with mock data, example keys are created and logged.
-
-| Key Type | Purpose |
-|---|---|
-| `INFO` | Read public info (`/api/info/v1`): groups, super groups, members |
-| `ACCOUNT_SCAFFOLD` | Google account sync data (`/api/account-scaffold/v1`) |
-| `ALLOW_LIST` | Registration allow-list management (`/api/allow-list/v1`) |
-| `CLIENT` | OAuth2 client-level API access |
-
-When developing a service that consumes Gamma APIs, obtain the appropriate key type and pass its ID and token via the `Authorization` header using the `pre-shared` scheme:
-
-```http
-GET /api/info/v1/groups
-Authorization: pre-shared <api_key_id>:<api_key_token>
-```
-
-
-## Developing
-
-### Code style
-
-Google Java Format is enforced by Spotless. Run before committing:
-
-```bash
-./gradlew spotlessApply
-```
-
-### Database migrations
-
-Flyway migrations live in `app/src/main/resources/db/migration/`. Migration files follow the `V<version>__<description>.sql` naming convention.
-
-### Modifying JPA entities
-
-- Domain records are immutable Java records with `@RecordBuilder` for builders.
-- JPA entities live in `adapter/secondary/jpa/` and are mapped to/from domain records via entity converters.
-
-To validate entity mappings against the Flyway migrations, start the application with development services:
-
-```bash
-DEV_SERVICES_ENABLED=true PRODUCTION=false ./gradlew bootRun
-```
-
-Wait for successful application startup. Flyway applies the migrations to the development database, then Hibernate validates the entity mappings (`ddl-auto: validate`). `./gradlew build` compiles and checks the project but does not start the application or validate the database schema.
-
-### Adding a new REST endpoint
-
-1. Create a domain service in the appropriate `app/` sub-package (e.g. `app/user/`).
-2. Create an adapter in `adapter/primary/api/` (`@RestController` with request/response DTOs).
-3. Wire in the facade and use `AccessGuard` for authorization.
-4. Add E2E tests in `e2e/tests/api/`.
-
-### Adding UI pages
-
-1. Create a Thymeleaf controller in `adapter/primary/web/`.
-2. Create templates in `app/src/main/resources/templates/`.
-3. Use HTMX for dynamic partial updates.
-
-
-## Architecture
-
-Gamma follows **Domain-Driven Design** with a **hexagonal (ports & adapters)** architecture.
-
-```
-src/main/java/it/chalmers/gamma/
-├── GammaApplication.java          # Spring Boot entry point
-├── BootstrapRunner.java           # Startup bootstrapper (admin setup, mock data)
-├── ScheduledTasks.java            # Periodic cleanup tasks
-├── adapter/
-│   ├── primary/                   # Inbound ports (driving adapters)
-│   │   ├── api/                   #   REST controllers
-│   │   ├── web/                   #   Thymeleaf MVC controllers
-│   │   └── images/                #   Image serving controller
-│   └── secondary/                 # Outbound ports (driven adapters)
-│       ├── jpa/                   #   JPA persistence (entities, repositories, converters)
-│       ├── redis/                 #   Redis-backed OAuth2 authorization store
-│       ├── image/                 #   Local filesystem image service
-│       └── mail/                  #   Gotify-based notification service
-├── app/                           # Domain + application services
-│   ├── Facade.java                # Base facade with AccessGuard support
-│   ├── <domain>/                  # Each bounded context has:
-│   │   ├── domain/                #   Pure domain records and interfaces
-│   │   └── <Domain>Facade.java    #   Application service orchestrating domain + adapters
-│   ├── user/                      # User management
-│   ├── group/                     # Group management
-│   ├── supergroup/                # Super group management
-│   ├── post/                      # Post/role management
-│   ├── apikey/                    # API key management
-│   ├── client/                    # OAuth2 client management
-│   ├── oauth2/                    # OAuth2 business logic
-│   ├── authentication/            # Authentication domain
-│   ├── admin/                     # Admin operations
-│   ├── image/                     # Image domain
-│   ├── mail/                      # Mail domain
-│   ├── throttling/                # Rate-limit management
-│   ├── validation/                # Shared validation
-│   └── common/                    # Shared value objects / utilities
-├── bootstrap/                     # Seed data bootstrapping
-└── security/                      # Spring Security config, filters, JWK
-```
-
-### Key patterns
-
-- **Domain records:** Business objects are immutable Java records with `@RecordBuilder`.
-- **Facades:** Each domain has a Facade that orchestrates domain logic and adapters, with `AccessGuard` for authorization.
-- **AccessGuard:** Composable authorization checks (`isAdmin()`, `isMe()`, `isSignedIn()`, `isApi()`, etc.).
-- **Separated entity model:** JPA entities are distinct from domain records; entity converters handle mapping.
-- **AbstractEntity hierarchy:** `ImmutableEntity` / `MutableEntity` base classes with automatic `created_at` timestamps.
-
-## Testing
-
-### Java tests
-
-There are currently no Java unit/integration tests. Spotless formatting checks run via `./gradlew check`.
-
-### E2E tests (Playwright + TypeScript)
-
-The E2E suite lives in `e2e/` and uses Playwright with Testcontainers to orchestrate PostgreSQL, Redis, Gotify, and Gamma Docker containers.
-
-Complete the [E2E setup](#run-e2e-tests), including installing Chromium and building or pulling `gamma-app:test`, before running these commands from the repository root.
-
-```bash
-# Run all E2E tests
-cd e2e && pnpm test
-
-# Run with UI mode
-cd e2e && pnpm test:ui
-
-# Checks
-cd e2e && pnpm run format:check && pnpm run typecheck && pnpm run lint
-```
-
-Test files follow the `**/*.it.ts` naming convention:
-- `tests/api/`: API-level integration tests
-- `tests/ui/`: Browser-level UI tests
-
-
-## Project links
-
-- GitHub: https://github.com/cthit/gamma
-- Docker images: `ghcr.io/cthit/gamma`
-
-## License
-
-Zero-Clause BSD (0BSD). See [LICENSE](LICENSE).
+[License](LICENSE)

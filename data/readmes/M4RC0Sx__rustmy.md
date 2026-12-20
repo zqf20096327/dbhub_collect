@@ -15,6 +15,9 @@ wheels with no system libraries to install.
 [![Python coverage](https://img.shields.io/codecov/c/github/M4RC0Sx/rustmy/develop?flag=python&label=python%20coverage)](https://app.codecov.io/gh/M4RC0Sx/rustmy)
 [![Rust coverage](https://img.shields.io/codecov/c/github/M4RC0Sx/rustmy/develop?flag=rust&label=rust%20coverage)](https://app.codecov.io/gh/M4RC0Sx/rustmy)
 [![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://codspeed.io/M4RC0Sx/rustmy)
+[![CodeQL](https://github.com/M4RC0Sx/rustmy/actions/workflows/codeql.yml/badge.svg?branch=develop)](https://github.com/M4RC0Sx/rustmy/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/M4RC0Sx/rustmy/badge)](https://scorecard.dev/viewer/?uri=github.com/M4RC0Sx/rustmy)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17928/badge)](https://www.bestpractices.dev/projects/17928)
 [![Downloads](https://static.pepy.tech/badge/rustmy/month)](https://pepy.tech/project/rustmy)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
 
@@ -474,7 +477,8 @@ with conn.cursor() as cursor:
 
 Python types map to MySQL ones both ways: `int`, `float`, `Decimal`, `str`,
 `bytes`, `bool`, `None`, `date`, `datetime`, `time`, `timedelta`, `uuid.UUID`
-(as text) and JSON (as `str`).
+(as text), JSON (as `str`) and `VECTOR` (as `array.array('f')`; MariaDB's
+come back as `bytes`, since its protocol does not mark them).
 
 ### Many rows at once
 
@@ -761,6 +765,16 @@ URL query arguments use rustmy's names (`charset`, `collation`, `ssl_mode`,
 `ssl_ca`, `connect_timeout`…). The dialect does not send `SET NAMES` on every
 new connection (the handshake already sets the character set), and
 `stream_results=True` / `yield_per` use the streaming cursor.
+
+[SQLModel](https://sqlmodel.tiangolo.com) runs on these dialects with the
+same URLs, blocking and asyncio (`mysql+rustmy_async` with its
+`AsyncSession`); the documentation's
+[FastAPI page](https://m4rc0sx.github.io/rustmy/integrations/fastapi/#sqlmodel)
+shows both.
+
+Flask-SQLAlchemy takes the same URL in `SQLALCHEMY_DATABASE_URI`; the
+[Flask page](https://m4rc0sx.github.io/rustmy/integrations/flask/) also shows
+a `rustmy.Pool` for plain queries.
 
 ### Django
 

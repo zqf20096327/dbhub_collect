@@ -5,7 +5,7 @@
 <h1 align="center">Excaliself</h1>
 
 <p align="center">
-  Your team's whiteboard, on your server.<br>
+  Self-hosted Excalidraw with live collaboration, accounts, folders, and search.<br>
   The <a href="https://excalidraw.com">Excalidraw</a> canvas in a small self-hosted app: live collaboration,
   a shared team space, folders, and search, with every drawing stored in your own Postgres.
 </p>
@@ -49,7 +49,7 @@ Data lives in memory and is gone when the container stops. For real use, see
 
 - **The full Excalidraw editor**, with auto-save. Images pasted into a drawing are stored too.
 - **Live collaboration.** Share a drawing by link and edit it together in real time, with live cursors and follow mode. Links can be for members only or for anyone, including guests without an account.
-- **Team space.** A shared space every member can see and edit, next to each member's private space. Team drawings are always live.
+- **Team and shared spaces.** A Team space every member can see and edit, next to each member's private space. Admins can add more shared spaces, for a client or a smaller group, and pick who is in each. Shared drawings are always live.
 - **Team library.** One Library panel of shapes and icons for the whole team, saved on the server and updated live. Libraries from [libraries.excalidraw.com](https://libraries.excalidraw.com) install into it.
 - **Folders, stars, and recents.** Nest folders and drag drawings between them in the sidebar.
 - **Search** by title and by the text inside drawings, in the gallery and the command palette (<kbd>⌘K</kbd> / <kbd>Ctrl K</kbd>), which also runs actions.
@@ -57,7 +57,7 @@ Data lives in memory and is gone when the container stops. For real use, see
 - **Drop files in.** Drag `.excalidraw` files (or `.png`/`.svg` exports with the scene) from your computer onto a folder in the sidebar.
 - **Trash** with restore. Deleted items are purged automatically after 30 days.
 - **Invite-only accounts.** The first visitor creates the admin account; everyone else joins by invite link.
-- **Connect your AI client.** Claude.ai, Claude Code, Claude Desktop, and other MCP clients can find, read, create, and export drawings, propose changes to them, and move them to the trash. A change waits on the canvas until you click Apply, and then everyone in the drawing sees it live. Clients sign in with OAuth or a personal access token. The instance needs no LLM API key.
+- **Connect your AI client.** Claude.ai, Claude Code, Claude Desktop, and other MCP clients can find, read, create, and export drawings, propose changes to them, and move them to the trash. Before it shows you anything, a client can preview its drawing as a picture, read layout warnings such as overlapping labels, and fix them. It can also import `.excalidrawlib` files into the Team library. A change waits on the canvas until you click Apply, and then everyone in the drawing sees it live. Clients sign in with OAuth or a personal access token. The instance needs no LLM API key.
 - **Single sign-on** with Google Workspace, Microsoft Entra ID, or any OIDC provider (Okta, Authentik, Keycloak). People from your email domains join on their first sign-in, with no invite.
 - **Admin tools** under Settings: manage members and roles, create password-reset links, and see instance stats.
 - **Light and dark themes**, or follow the system setting, with an optional separate theme for the canvas.
@@ -116,15 +116,6 @@ auth secret and a domain, so there is nothing to configure. Open the domain to c
 the admin account. To set it up by hand or to upgrade, see the
 [docs](https://excaliself.com/docs/railway/).
 
-### Hostinger
-
-[![Deploy on Hostinger](https://assets.hostinger.com/vps/deploy.svg)](https://www.hostinger.com/docker-hosting?compose_url=https://raw.githubusercontent.com/maciekzygmunt/excaliself/main/docker-compose.yaml)
-
-The button opens Hostinger's Docker Manager with `docker-compose.yaml`. Before
-you deploy, set `POSTGRES_PASSWORD`, `BETTER_AUTH_SECRET`, and `BASE_URL` in the
-project's environment, as for [Docker Compose](#docker-compose). Open `BASE_URL`
-to create the admin account. See the [docs](https://excaliself.com/docs/hostinger/).
-
 ### App stores
 
 - **TrueNAS**: in **Apps**, search for Excaliself (community train). Set
@@ -149,8 +140,11 @@ Docker Compose reads these from `.env`. Coolify sets them for you.
 | `EXCALISELF_VERSION` | No | Image tag to run: `latest` (default), a release like `1.0.0` or `1.0`, or `main` |
 | `EXCALISELF_PORT` | No | Host port for the app (default `3000`). `127.0.0.1:3000` keeps it local to a reverse proxy |
 | `POSTGRES_USER`, `POSTGRES_DB` | No | Bundled Postgres user and database (default `excaliself`) |
+| `EMBED_ORIGINS` | No | Extra HTTPS origins allowed in [Web Embed](https://excaliself.com/docs/web-embed/), separated by commas. See [Website embeds](https://excaliself.com/docs/environment/#website-embeds) |
 | `IMAGE_UPLOADS_PER_MINUTE` | No | Image uploads allowed per minute, per IP, in each live drawing (default `30`). See [Environment variables](https://excaliself.com/docs/environment/#limits) |
-| `GOOGLE_*`, `MICROSOFT_*`, `OIDC_*`, `SSO_ALLOWED_DOMAINS` | No | Single sign-on. See [Single sign-on](https://excaliself.com/docs/single-sign-on/) |
+| `MAX_IMAGE_MB` | No | Largest image a drawing accepts, in MB, from `1` to `20` (default `4`) |
+| `LIVE_DRAWING_SEATS` | No | People who can be in one live drawing at once (default `25`) |
+| `GOOGLE_*`, `MICROSOFT_*`, `OIDC_*`, `SSO_ALLOWED_DOMAINS`, `SSO_ONLY` | No | Single sign-on. See [Single sign-on](https://excaliself.com/docs/single-sign-on/) |
 | `PREVIEW_MODE` | No | `true` runs a throwaway instance for a pull request preview: an in-memory PGlite instead of Postgres, seeded with an admin and example drawings. It ignores `DATABASE_URL` and `BASE_URL` and makes `BETTER_AUTH_SECRET` optional. `/preview/login` signs in as the admin (`admin@example.com` / `preview-password`), `/preview/login?account=new` as a new member. Data is lost on restart. See [PR previews](./docs/pr-previews.md) |
 | `PREVIEW_HOSTS` | With `PREVIEW_MODE` behind a domain | Comma-separated hosts a preview answers on, e.g. `*.draw.example.com`. Auth refuses other hosts; localhost always works |
 
@@ -163,56 +157,42 @@ If the only admin loses their password, see
 
 Excaliself has an [MCP](https://modelcontextprotocol.io) server at `/api/mcp`.
 Your AI client brings the model, so the instance needs no LLM API key.
+Ask it to create a clickable prototype from a description. It can lay out HTML screens and connect their buttons in one call.
 
-**Claude.ai** (web, desktop, and mobile) signs in with OAuth, with no token.
-In Claude, open **Settings**, then **Connectors**, click **Add custom
-connector**, and enter `https://<your instance>/api/mcp`. Then sign in to
-Excaliself and click **Allow**. The instance must be reachable from the
-public internet over HTTPS.
+In Excaliself, open **Settings**, then **AI assistants**, and click
+**Connect** on your assistant's row:
 
-Other clients use an access token:
+- **Claude** (web, desktop, and mobile): **Add to Claude** opens Claude with
+  the connector filled in. Click **Continue**, choose
+  **Automatic registration (DCR)**, click **Add**, and then **Allow** in
+  Excaliself. No token.
+- **ChatGPT** (web, Business and Enterprise plans): add a custom MCP server
+  under **Plugins** with the URL that the dialog shows, and choose OAuth.
+- **Claude Code** signs in with OAuth too:
 
-1. In Excaliself, open **Settings**, then **MCP**, and click
-   **New token**. Copy the token: you see it only once.
-2. Add the server to your client, with your instance's URL and the token.
+  ```bash
+  claude mcp add --transport http excaliself https://draw.example.com/api/mcp
+  ```
 
-**Claude Code** (the token dialog shows this command filled in):
+  Then run `/mcp` and sign in.
 
-```bash
-claude mcp add --transport http excaliself https://draw.example.com/api/mcp \
-  --header "Authorization: Bearer exs_..."
-```
-
-**Claude Desktop** cannot send a token to a remote server itself, so it
-connects through [`mcp-remote`](https://www.npmjs.com/package/mcp-remote),
-which needs Node. Open **Settings**, then **Developer**, then **Edit Config**,
-add this to `claude_desktop_config.json`, and restart Claude Desktop:
-
-```json
-{
-  "mcpServers": {
-    "excaliself": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://draw.example.com/api/mcp",
-        "--header",
-        "Authorization:${AUTH_HEADER}"
-      ],
-      "env": { "AUTH_HEADER": "Bearer exs_..." }
-    }
-  }
-}
-```
+Claude and ChatGPT connect from their own servers, so the instance must be
+reachable from the public internet over HTTPS. Claude Code also works on
+your own network.
 
 **Other clients** that use Streamable HTTP: the URL is
 `https://<your instance>/api/mcp`. A client that supports OAuth with dynamic
-client registration signs in by itself. Otherwise, send the header
-`Authorization: Bearer <token>`.
+client registration signs in by itself. Otherwise, create an access token
+under **Access tokens** on the same page, and send the header
+`Authorization: Bearer <token>`. See
+[the MCP docs](https://excaliself.com/docs/mcp/) for every client.
 
 The tools:
 
+- `list_spaces` lists the spaces you can use, empty ones included: your
+  private space, Team, and every other shared space you are in. A tool that
+  takes a space accepts its ID or its name, as long as no other space has
+  that name. `private` and `team` are reserved IDs.
 - `list_drawings`, `search_drawings`, and `list_folders` find drawings, with
   their space and folder.
 - `read_drawing` describes a drawing: its shapes, text, and what the arrows
@@ -220,26 +200,33 @@ The tools:
 - `export_drawing` exports a drawing as a PNG or SVG image, for example for
   your documentation. An SVG contains the drawing's fonts. `export_scene`
   exports it as an `.excalidraw` file.
-- `create_drawing` makes a new drawing in your private space or in Team,
-  optionally in a folder, from simple shapes and arrows or a Mermaid flowchart.
+- `create_drawing` makes a new drawing in your private space or in a shared
+  space, optionally in a folder, from simple shapes and arrows or a Mermaid
+  flowchart.
 - `list_library_items` lists the items in the Team library. Pass their IDs
   and positions to `create_drawing` or `edit_drawing` to place copies.
+- `import_library` adds the items of a `.excalidrawlib` file to the Team
+  library, where every Team member sees them, and returns their IDs.
 - `edit_drawing` proposes a change to a drawing: shapes, text, and arrows to
   add, change, or remove. Nothing changes until you click **Apply** on the
   drawing. `get_drawing_edit` tells the client whether you applied it.
-- `create_folder` makes a folder in your private space or in Team, optionally
-  inside another folder.
-- `move_drawing` moves a drawing into a folder, or to the top of its space. A
-  drawing cannot move between your private space and Team.
+- `create_folder` makes a folder in your private space or in a shared space,
+  optionally inside another folder.
+- `move_drawing` moves a drawing into a folder, or to the top of its space.
+  `move_drawing` and `move_folder` also move a drawing, or a folder with
+  everything in it, to another shared space. The client first tells you who
+  loses and gains access and asks you to confirm. Nothing moves into or out of
+  your private space over MCP.
 - `trash_drawing` and `trash_folder` move a drawing, or a folder with
   everything in it, to the trash. `restore_drawing` and `restore_folder` take
   them out again.
 
 A token or a connected app acts as you: it sees what you see, and it can
-trash what you can trash. It can create drawings and folders, and move
-drawings between folders. It cannot change what is in a drawing until you
-click **Apply**, and it cannot delete anything for good: trashed items stay
-in Trash for 30 days.
+trash what you can trash. It can create drawings and folders, add items to
+the Team library, and move drawings between folders, or between shared
+spaces once you confirm. It cannot change what is in a drawing until you
+click **Apply**, and it cannot delete anything for
+good: trashed items stay in Trash for 30 days.
 Revoke a token or disconnect an app under Settings at any time. When an admin
 deletes a member, that member's tokens and apps stop working.
 

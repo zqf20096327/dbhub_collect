@@ -49,6 +49,7 @@ Besides that, the tool provides:
 - [flexible configuration](docs/wiki/configuration.md)
 - [slow start with TODO files](docs/wiki/generate-todo.md)
 - [support of custom checker](docs/wiki/custom-checker.md)
+- [JSON audit output](docs/wiki/json-output.md)
 
 We support the following databases: `SQLite3`, `PostgreSQL` and `MySQL`.  
 We support [ActiveRecord](https://github.com/rails/rails/tree/master/activerecord) only at the moment.
@@ -59,6 +60,12 @@ Follow me and stay tuned for the updates:
 - [Medium](https://evgeniydemin.medium.com/)
 - [Twitter](https://twitter.com/EvgeniyDemin/)
 - [GitHub](https://github.com/djezzzl)
+
+## Recognitions
+
+- [Evil Martians](https://evilmartians.com) lists the gem under Database in [Terraforming Rails](https://github.com/evilmartians/terraforming-rails/blob/master/README.md#database), "a collection of tools and guides to help you turn legacy code into legendary code".
+- Referenced in the book [High Performance PostgreSQL for Rails](https://pragprog.com/titles/aapsql/high-performance-postgresql-for-rails/) by Andrew Atkinson (Pragmatic Bookshelf), and used in its companion app [Rideshare](https://github.com/andyatkinson/rideshare/blob/main/db/README.md#database_consistency). The author also points to its UUID checker in [Avoid UUID Version 4 Primary Keys](https://andyatkinson.com/avoid-uuid-version-4-primary-keys).
+- Listed in [Awesome Ruby](https://github.com/markets/awesome-ruby#database-tools) under Database Tools and on [The Ruby Toolbox](https://www.ruby-toolbox.com/projects/database_consistency).
 
 ## Usage
 

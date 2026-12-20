@@ -30,18 +30,21 @@ Automatic sync brings new records into the same local history, without another e
 
 ## Get started
 
-You'll need an **iPhone running iOS 18 or later**, a **macOS or Linux computer** that can stay awake to receive records, and an AI assistant.
+You'll need an **iPhone running iOS 18 or later**, a **macOS or Linux computer** that can stay awake to receive records, and an AI assistant. Native Windows receivers are unsupported.
 
-1. **Install the app.** Download [the iPhone app from the App Store](https://apps.apple.com/us/app/health-bridge-for-ai/id6786152806). Use iOS Companion **1.2.0 (build 51)** with the Receiver below.
-2. **Set up the receiver.** Install the published [Receiver/CLI 1.2.0](https://github.com/roian6/apple-health-ai-bridge/releases/tag/receiver-v1.2.0) using the [setup guide](docs/setup.md), including a private HTTPS route for sync away from home.
-3. **Pair your iPhone.** [Scan the pairing QR](docs/setup.md#pair-the-iphone), review Apple's Health permissions, and enable **Automatic Sync**.
+- **Direct (Mac or Linux, default)** uses Tailscale Serve or another private HTTPS route.
+- **[Encrypted iCloud Mailbox Beta](docs/icloud-mailbox-service.md#native-url-free-pairing-with-matched-builds) (Mac only)** pairs without a receiver URL. Use the same Apple Account, iCloud Drive and the verified Mac helper.
+
+1. **Install the app.** Download [the iPhone app from the App Store](https://apps.apple.com/us/app/health-bridge-for-ai/id6786152806).
+2. **Set up the receiver.** Check the [latest Receiver/CLI release](https://github.com/roian6/apple-health-ai-bridge/releases/latest) for compatibility with your installed app, then follow the [Direct setup guide](docs/setup.md) or the [Mailbox guide](docs/icloud-mailbox-service.md#native-url-free-pairing-with-matched-builds).
+3. **Pair your iPhone.** Scan your route’s QR with iPhone Camera, review Apple's Health permissions, and enable **Automatic Sync**.
 4. **Connect your AI.** [Choose your client](#choose-your-ai), then [ask your first question](docs/setup.md#ask-your-first-question).
 
-These versions use Batch Protocol `health_bridge.batch.v1` (1.0.0). Already using the bridge? Follow the [upgrade steps](docs/setup.md#existing-users-receivercli-120-upgrade) to keep your database and pairing. For the optional Mac-only iCloud Mailbox Beta, use the [helper verification and installation guide](docs/icloud-mailbox-service.md), including its separate helper-replacement steps.
+The bridge uses Batch Protocol `health_bridge.batch.v1` (1.0.0). Already using the bridge? Follow the [upgrade steps](docs/setup.md#upgrade-the-receiver) to keep your database and pairing. For the optional Mac-only iCloud Mailbox Beta, use the [helper verification and installation guide](docs/icloud-mailbox-service.md), including its separate helper-replacement steps.
 
 ## Choose your AI
 
-Find your assistant's setup guide below.
+Choose a local setup guide or check the connection options for a cloud agent.
 
 ### AI chat apps
 
@@ -78,7 +81,7 @@ Find your assistant's setup guide below.
 </tr>
 <tr>
 <td width="50%" align="center"><a href="docs/clients.md#github-copilot-cli"><img src="assets/clients/github-copilot.svg" alt="" width="24" height="24"><br>GitHub Copilot CLI</a></td>
-<td width="50%" align="center"><a href="docs/clients.md#cursor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/clients/cursor-cube-2d-dark.svg"><img src="assets/clients/cursor-cube-2d-light.svg" alt="" width="21" height="24"></picture><br>Cursor</a></td>
+<td width="50%" align="center"><a href="docs/clients.md#grok-build"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/clients/grok-build-dark.svg"><img src="assets/clients/grok-build.svg" alt="" width="21" height="24"></picture><br>Grok Build</a></td>
 </tr>
 <tr>
 <td width="50%" align="center"><a href="docs/clients.md#vs-code-local-format"><img src="assets/clients/vscode.svg" alt="" width="24" height="24"><br>Visual Studio Code</a></td>
@@ -97,6 +100,21 @@ Find your assistant's setup guide below.
 [Other local MCP clients](docs/setup.md#connect-an-mcp-client-intentionally) can
 use the same read-only server when their configuration supports local stdio.
 
+### Cloud personal agents
+
+These agents run in the cloud. Select one to see how its connection model applies to a local receiver.
+
+<table width="100%">
+<tr>
+<td width="50%" align="center"><a href="docs/clients.md#grok-bot"><img src="assets/clients/grok-bot.png" alt="" width="24" height="24"><br>Grok Bot</a></td>
+<td width="50%" align="center"><a href="docs/clients.md#openai-dots"><img src="assets/clients/openai-dot.svg" alt="" width="24" height="24"><br>OpenAI dots</a></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="docs/clients.md#muse"><img src="assets/clients/muse.svg" alt="" width="24" height="24"><br>Muse</a></td>
+<td width="50%" align="center"><a href="docs/clients.md#tasks-in-gemini"><img src="assets/clients/gemini.svg" alt="" width="24" height="24"><br>Tasks in Gemini</a></td>
+</tr>
+</table>
+
 ## Supported data
 
 Sleep, workouts, steps and energy, heart-rate measurements, weight, and body composition are supported. The [full data catalog](docs/supported-health-data.md) lists individual record types and their availability.
@@ -108,6 +126,10 @@ Health access and MCP queries are **read-only**. The receiver stores your record
 When you use a cloud model, the query results your client sends go to that model provider. Its privacy settings and policies apply.
 
 [Privacy policy](https://healthbridge.chanhyo.dev/privacy) · [Security model](.github/SECURITY.md) · [Remove local data](docs/setup.md#remove-local-bridge-data)
+
+## Community examples
+
+- [Apple Watch Health Monitor](https://github.com/purge-unlimited/apple-watch-health-monitor/blob/main/docs/apple-health-bridge.md): a community-maintained example for manually importing sleep duration and resting heart rate. Includes a synthetic walkthrough tested with receiver v1.3.0.
 
 ## Join the community
 

@@ -19,14 +19,16 @@ One binary, PostgreSQL, optional S3. Built with the same stack as WikiCraft.
 - **Issues**: rich-text descriptions with checklists, `@mentions` and `#issue` references; type
   (epics, stories, tasks, bugs, sub-tasks, your own), status, priority, assignee, reporter, labels,
   epic / parent, sprint, releases (fixed in, found in), components, story points, estimate and time spent, start and due
-  dates, custom fields (text, number, single and multiple choice, date, person, checkbox, URL)
+  dates, custom fields (text, number, single and multiple choice, date, person, checkbox, URL) of
+  the project or **of all projects of the workspace**
 - **Links** (blocks / is blocked by, relates, duplicates, clones, and **link types** of the
   workspace's own, like *causes / is caused by*, optionally a dependency) — blocked issues are
-  flagged everywhere — plus web links, wiki pages and attachments (drag & drop)
+  flagged everywhere — plus web links, wiki pages and attachments (drag & drop, or pasted and
+  dropped right into a description or comment, where pictures show inline)
 - **Comments** with mentions and reactions, **watchers**, in-app **notifications** (also by
   e-mail: bundled a couple of minutes after, or as a daily digest at 08:00 local time), a
   full **history** of every change, **votes**, **time logs** and a weekly **timesheet**; lists
-  as CSV or **Excel**, issues and lists printed or saved as PDF (a print view)
+  as CSV or **Excel** (custom fields included), issues and lists printed or saved as PDF (a print view)
 - **Time tracking**: an original and a remaining estimate (following the time logged, or set by
   hand — logging time can reduce it, keep it or set it anew); **time categories** (Development,
   Meetings, …) with a billable default; a **time report** grouped by person, project, issue,
@@ -58,7 +60,7 @@ One binary, PostgreSQL, optional S3. Built with the same stack as WikiCraft.
 - **Approvals**: a status can wait for a decision — approvers from people, teams, project roles,
   a person field, the assignee, the reporter or the requester (on the portal); several steps in
   sequence or in parallel; quorums (one, all, a number, a share); decisions on the issue, from
-  *Waiting for your approval* or from the e-mail's link, with a comment or handed to someone
+  *Waiting for my approval* or from the e-mail's link, with a comment or handed to someone
   else; substitutes for people away; reminders and timeouts; the approved and rejected moves
   follow the decision and can't be taken by hand; TQL `approval = pending`, `approver = me()`;
   automation triggers; service-level clocks that pause; history and audit log
@@ -81,7 +83,7 @@ One binary, PostgreSQL, optional S3. Built with the same stack as WikiCraft.
   into the sidebar, and **subscriptions**: a filter's results e-mailed on a schedule
 - **Timeline**: epics and issues on a calendar, drag to reschedule, dependency arrows with
   conflict warnings; **Calendar**: issues by due or start date, drag to another day
-- **Your work**: assigned, recently viewed, watching, reported, finished; activity of your projects
+- **My work**: assigned, recently viewed, watching, reported, finished; activity of your projects
 - **Time off**: absences (whole or half days; why only for the person and admins) with a
   substitute who hears about new assignments and missed goals; public holidays per region
   calendar; "away until …" in pickers, mentions, the portfolio and the calendar; each sprint's

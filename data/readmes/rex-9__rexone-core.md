@@ -6,7 +6,7 @@
 
 ### Start from One. Not from Zero. A battle-hardened Rails foundation, forged so the product can wage the interesting war.
 
-A battle-hardened, production-grade API core for modern web and mobile products. Authentication, hierarchical IAM, Stripe billing, access control, media pipelines, notifications, durable AI queues, real-time Action Cable WebSockets, background job topologies, operational administration, and glass-box observability stand ready—not as scattered trophies, but as one disciplined system.
+A battle-hardened, production-grade API core for modern web and mobile products. Authentication, hierarchical IAM, Stripe billing, access control, media pipelines, notifications, durable AI queues, real-time Action Cable WebSockets, background job topologies, operational administration, and glass-box observability stand ready - not as scattered trophies, but as one disciplined system.
 
 Built under an immutable creed: **Start from One. Not from Zero. Clear in thought, exact in structure, simple in use, and strong enough to endure what comes after launch.**
 
@@ -19,7 +19,7 @@ Built under an immutable creed: **Start from One. Not from Zero. Clear in though
 [![Sponsor rex-9](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/rex-9)
 [![Product Hunt](https://img.shields.io/badge/Product_Hunt-Live-DA552F?logo=producthunt&logoColor=white)](https://www.producthunt.com/products/rexone)
 [![Live Demo](https://img.shields.io/badge/Live_Demo-rexone.rex9.me-FF2238?logo=firefox&logoColor=white)](https://rexone.rex9.me)
-[![CI](https://github.com/rex-9/rexone-core/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/rex-9/rexone-core/actions/workflows/test.yml)
+[![CI/CD](https://github.com/rex-9/rexone-core/actions/workflows/ci-cd.yml/badge.svg?branch=main)](https://github.com/rex-9/rexone-core/actions/workflows/ci-cd.yml)
 
 **API-first · Modular · Observable · Queue-aware · Built to grow**
 
@@ -56,7 +56,7 @@ Built under an immutable creed: **Start from One. Not from Zero. Clear in though
 
 ## 🏛️ The RexOne Architecture Foundation (The RexOne Approach)
 
-RexOne is not merely a starter kit—it is an **Architectural Foundation**. It establishes an authoritative, battle-tested engineering standard designed for founders and teams building mission-critical products.
+RexOne is not merely a starter kit - it is an **Architectural Foundation**. It establishes an authoritative, battle-tested engineering standard designed for founders and teams building mission-critical products.
 
 ### The Architectural Sweet Spot: Neither Extreme Monolith Nor Overrated Microservices
 
@@ -84,7 +84,7 @@ webview shell masquerading as app.       • Waka (I/O jobs / Fibers)           
    Traditional extreme monoliths (and single-framework runtimes) cram API routing, database models, background queues, CPU-bound video transcoding, and frontend rendering into one single process. When an image upload or queue spike pegs CPU or leaks memory, the entire customer-facing site drops offline. Furthermore, extreme web monoliths treat mobile apps as an afterthought, wrapping web pages in sluggish webview shells. RexOne eliminates this fragility: backend workloads are container-isolated (`api`, `waka`, `media`, `db`, `garage`), while web and mobile exist as independent, first-class clients.
 2. **Why Not Overrated Microservices?**
    Microservices are an organizational pattern for 500-person enterprises. For early- and growth-stage teams, microservices introduce distributed transaction hell, network latency between internal services, API version choreography across a dozen repositories, and an enormous DevOps tax. RexOne unifies all models, business workflows, database migrations, and IAM authorization into a single, cohesive, modular Rails 8 engine with zero internal network hops.
-3. **The Sweet Spot — The RexOne Architectural Foundation**:
+3. **The Sweet Spot - The RexOne Architectural Foundation**:
    An **API-First Modular Monolith** at the code level, deployed as **workload-isolated containers** at the infrastructure level, serving decoupled, pure **React 19 Web** and 60fps **Flutter 3 Native Mobile** clients under an unyielding engineering constitution (`LAW.md`).
 
 ---
@@ -103,7 +103,7 @@ Comparing RexOne to lightweight starters (like Create T3 App or Supabase templat
 
 ### The Purpose: Start from One. Not from Zero.
 
-Software has never been easier to generate, but more code does not automatically mean better systems. Human developers and AI coding agents can move fast, but speed without disciplined architecture burns money, AI compute, and human energy—wasting thousands of expensive tokens rewriting weak abstractions, fixing hallucinatory debt, or having to rebuild the exact same foundation again and again for every product.
+Software has never been easier to generate, but more code does not automatically mean better systems. Human developers and AI coding agents can move fast, but speed without disciplined architecture burns money, AI compute, and human energy - wasting thousands of expensive tokens rewriting weak abstractions, fixing hallucinatory debt, or having to rebuild the exact same foundation again and again for every product.
 
 RexOne turns that repeated, expensive grind into a battle-tested architectural baseline.
 
@@ -127,11 +127,11 @@ Discipline-Driven Development establishes that **architectural discipline, an un
 
 ### 💎 Why Ruby on Rails 8 for the Core? (Instead of a TypeScript/Node Monolith)
 
-A frequent question in today’s JavaScript-heavy landscape is: *“The Node/TypeScript ecosystem is larger—why choose Ruby on Rails for the backend Core?”*
+A frequent question in today’s JavaScript-heavy landscape is: *“The Node/TypeScript ecosystem is larger - why choose Ruby on Rails for the backend Core?”*
 
 1. **Platform Concurrency & ACID Durability**: Full-stack Node monoliths struggle when managing long-lived WebSockets, multi-stage background media compression, and transactional billing ledgers. Rails 8 with **Solid Queue** (Fiber + Thread hybrid concurrency) and PostgreSQL 18 provides rock-solid durability without external Redis brokers, queue services, or 10-second serverless execution limits.
 2. **Zero Cloud Hostage Fees**: BaaS solutions (Supabase, Firebase) and serverless hosts (Vercel) lure developers in with "5-minute MVPs," but quickly turn into \$500–\$5,000/mo cloud ransoms. RexOne Core runs the entire platform (API, PostgreSQL, Solid Queue, Solid Cable, self-hosted Garage S3) cleanly on a single VPS via Docker Compose.
-3. **AI Agent Determinism (The Antidote to JS Churn)**: Autonomous AI coding agents (Claude, Cursor, Copilot) frequently hallucinate or break when operating in the fragmented JavaScript ecosystem with its endless package churn and conflicting patterns. Rails 8's strict convention-over-configuration—reinforced by `LAW.md` and `AGENTS.md`—gives AI coding agents deterministic rails to run on, producing clean, durable code without technical debt.
+3. **AI Agent Determinism (The Antidote to JS Churn)**: Autonomous AI coding agents (Claude, Cursor, Copilot) frequently hallucinate or break when operating in the fragmented JavaScript ecosystem with its endless package churn and conflicting patterns. Rails 8's strict convention-over-configuration - reinforced by `LAW.md` and `AGENTS.md` - gives AI coding agents deterministic rails to run on, producing clean, durable code without technical debt.
 
 ### ⏱️ The 9-Month Delusion: How Teams Waste $200,000 Rebuilding the Exact Same Wheel
 
@@ -191,7 +191,7 @@ Here is the unvarnished, brutal truth of what actually happens over the subseque
 │                                                                                        │
 │  Week 2:  Wire your business logic to existing, fully-tested controllers.              │
 │                                                                                        │
-│  Week 3:  Run 1,785+ passing automated tests. Deploy staging. Ship to production.      │
+│  Week 3:  Run 2,000+ passing automated tests. Deploy staging. Ship to production.      │
 └────────────────────────────────────────────────────────────────────────────────────────┘
 Result: 8 to 11 months of soul-crushing plumbing deleted. You launch in weeks.
 ```
@@ -242,8 +242,8 @@ Exponential technical debt & token burn before the product even launches
 
 RexOne breaks this cycle decisively:
 
-- **Constitutional Law (`LAW.md`)**: Law U12 enforces _zero loose code, zero backward-compatibility shims, complete wipeout and replacement_. If code deviates from the law, the code is wrong—fix the code. Law U13 enforces human-readable plain English with zero esoteric syntax.
-- **Operational Agent Governance (`AGENTS.md`)**: Strict guidelines for AI coding tools—never read `.env` secrets, never run destructive git operations, and synchronize documentation in the exact same turn as code changes.
+- **Constitutional Law (`LAW.md`)**: Law U12 enforces _zero loose code, zero backward-compatibility shims, complete wipeout and replacement_. If code deviates from the law, the code is wrong - fix the code. Law U13 enforces human-readable plain English with zero esoteric syntax.
+- **Operational Agent Governance (`AGENTS.md`)**: Strict guidelines for AI coding tools - never read `.env` secrets, never run destructive git operations, and synchronize documentation in the exact same turn as code changes.
 - **AI Turns from an Architect into a Worker**: The architecture has already been decided. AI works cleanly inside it.
 
 ### Born from Battle-Tested Production Reality
@@ -254,13 +254,13 @@ RexOne was not born from framework fandom or an abstract weekend thought experim
 - **Multi-Cloud & Polyglot Background**: Extensive real-world production engineering across AWS SAM, Microsoft Azure, FastAPI (Python), Laravel & TALL/Filament (PHP), NestJS & Next.js (Node/TypeScript), Go, Prisma, MongoDB, MySQL, and PostgreSQL.
 
 **The Golden Architectural Rule**:
-Server frameworks on the frontend create clumsy UX; client languages on the backend create loose, messy architectures. RexOne combines the strongest technologies that survived this crucible—**Rails 8 API Core + React 19 Web + Flutter 3 Mobile**—with crystal-clear boundaries, workload-separated queues, self-hosted S3 storage (Garage), full-stack observability, and constitutional laws.
+Server frameworks on the frontend create clumsy UX; client languages on the backend create loose, messy architectures. RexOne combines the strongest technologies that survived this crucible - **Rails 8 API Core + React 19 Web + Flutter 3 Mobile** - with crystal-clear boundaries, workload-separated queues, self-hosted S3 storage (Garage), full-stack observability, and constitutional laws.
 
 The foundation is designed to **bend around the product**, never to make the product kneel before the framework.
 
-Instead of hardcoding a rigid SaaS "Teams" hierarchy into domains where it doesn't belong (which is painful to dismantle if the product is an educational platform, clinic, or marketplace), RexOne provides rock-solid IAM primitives (roles, permissions, and 23 canonical resources), leaving domain hierarchy entirely to the business.
+Instead of hardcoding a rigid SaaS "Teams" hierarchy into domains where it doesn't belong (which is painful to dismantle if the product is an educational platform, clinic, or marketplace), RexOne provides rock-solid IAM primitives (roles, permissions, and 26 canonical resources), leaving domain hierarchy entirely to the business.
 
-RexOne Core brings startup speed with battle-tested discipline—and zero final-hour whispers of _“we should probably build that before launch.”_
+RexOne Core brings startup speed with battle-tested discipline - and zero final-hour whispers of _“we should probably build that before launch.”_
 
 It is a particularly good fit when you want to:
 
@@ -301,7 +301,7 @@ The difficult part is rarely another controller or CRUD endpoint. It is preservi
 
 So the ambition was never to build the largest foundation possible.
 
-It was to build a **clear one**—strong enough to carry ambitious products, flexible enough to surrender its shape to them, and disciplined enough that the next developer can enter the codebase without a map drawn in blood.
+It was to build a **clear one** - strong enough to carry ambitious products, flexible enough to surrender its shape to them, and disciplined enough that the next developer can enter the codebase without a map drawn in blood.
 
 No prophecy. No magic. No shortcuts disguised as momentum.
 
@@ -314,11 +314,11 @@ Just deliberate engineering, tested boundaries, and a foundation built to remain
 | Architectural Pillar | Flagship Capabilities | Differentiator vs Traditional Stacks |
 | :--- | :--- | :--- |
 | 🔐 **Identity & Security** | Devise + JWT, 6-digit passcode auth, Google SSO, single-session lock, self-account deletion | Complete zero-trust lifecycle; zero vendor lock-in to Auth0 or Clerk ($$$). |
-| 🛡️ **IAM & Access Control** | Granular RBAC, 96+ system permissions across 23 resources, declarative `user.can?`, frontend `<AccessGate>` | Eliminates clumsy hardcoded roles; scales seamlessly from simple app to enterprise IAM. |
+| 🛡️ **IAM & Access Control** | Granular RBAC, 104 system permissions across 26 resources, declarative `user.can?`, frontend `<AccessGate>` | Eliminates clumsy hardcoded roles; scales seamlessly from simple app to enterprise IAM. |
 | 💳 **Universal Commerce** | Stripe checkout & billing, Google Play / Apple IAP contracts, discount coupons, referral ledger, durable access entitlements | Multi-provider architecture; entitlement engine divorces billing vendor from access rights. |
 | ⚡ **Hybrid Queues (Solid Queue)** | Rails 8 Fiber isolation (50 I/O workers) + isolated OS threads for media & cron, zero Redis dependency | Blazing fast concurrency on PostgreSQL; zero extra server RAM or external Redis costs. |
 | 📦 **S3 Storage & Media Engine** | Self-hosted Garage S3, async libvips image optimization, FFmpeg video transcoding, SRT subtitles, signed URLs | 100% self-hosted object storage with zero egress fees; dedicated media container prevents CPU lockup. |
-| 🤖 **Queued AI & Speech** | DeepSeek V3/V4 + Gemini 2.5 Flash, universal TOON serialization, Telegram chunking, live 16kHz STT & binary TTS | Saves 30–60% tokens (no raw JSON); background queued inference survives client disconnects. |
+| 🤖 **Queued AI & Speech** | DeepSeek V3/V4 + Gemini 3.5 Flash, universal TOON serialization, Telegram chunking, live 16kHz STT & binary TTS | Saves 30-60% tokens (no raw JSON); background queued inference survives client disconnects with automatic model-deprecation fallback. |
 | 📱 **Native Tri-Platform Synchrony** | Rails 8.1 API + React 19 Web + Flutter 3 native app, shared OpenAPI v1 specs, Drift SQLite offline storage | Exact contract parity across Web and Mobile; true 60fps native Flutter with offline-first sync. |
 | 📊 **Glass-Box Observability** | Rails Pulse metrics, Rails Error Dashboard (RED), client log ingestion, dual admin portals (internal + API) | Zero external SaaS monitoring fees (Datadog/Sentry); complete operational visibility out of the box. |
 
@@ -335,12 +335,12 @@ Just deliberate engineering, tested boundaries, and a foundation built to remain
 | | Brute-Force Password Retry Cooldown | ✅ | ✅ | ✅ | [Authentication & Security](docs/FOUNDATION.md#authentication-and-security) |
 | | 6-Digit Password Reset Lifecycle | ✅ | ✅ | ✅ | [Authentication & Security](docs/FOUNDATION.md#authentication-and-security) |
 | | Self-Service Account & Data Deletion (GDPR/Apple) | ✅ | ✅ | ✅ | [Authentication & Security](docs/FOUNDATION.md#authentication-and-security) |
-| **🛡️ Access Control & IAM** | Hierarchical Roles & 96+ System Permissions | ✅ | ✅ | ✅ | [IAM & Access Control](docs/FOUNDATION.md#iam-and-access-control) |
-| | 23 Canonical Domain Resources | ✅ | ✅ | ✅ | [IAM & Access Control](docs/FOUNDATION.md#iam-and-access-control) |
+| **🛡️ Access Control & IAM** | Hierarchical Roles & 104 System Permissions | ✅ | ✅ | ✅ | [IAM & Access Control](docs/FOUNDATION.md#iam-and-access-control) |
+| | 26 Canonical Domain Resources | ✅ | ✅ | ✅ | [IAM & Access Control](docs/FOUNDATION.md#iam-and-access-control) |
 | | Declarative `user.can?(action, resource)` Engine | ✅ | ✅ | ✅ | [IAM & Access Control](docs/FOUNDATION.md#iam-and-access-control) |
 | | UI Access Gates (`<AccessGate>` / `AppAccessGate`) | N/A | ✅ | ✅ | [IAM & Access Control](docs/FOUNDATION.md#iam-and-access-control) |
 | | Client Admin IAM Manager (Roles & Permission Toggles) | ✅ | ✅ | N/A | [IAM & Access Control](docs/FOUNDATION.md#iam-and-access-control) |
-| **💳 Commerce & Billing** | Stripe Checkout Session Creation & Handoff | ✅ | ✅ (Redirect) | ✅ (WebView) | [Universal Payments](docs/PAYMENT.md) |
+| **💳 Commerce & Billing** | Stripe Checkout Session Creation & Handoff | ✅ | ✅ (Redirect) | ✅ (System Browser + Web `/payment/mobile-return` Bounce / WebView Fallback) | [Universal Payments](docs/PAYMENT.md) |
 | | Recurring Subscriptions (Tiers, Resumption, Cancellation) | ✅ | ✅ | ✅ | [Universal Payments](docs/PAYMENT.md) |
 | | One-Time Purchases & Lifetime Products | ✅ | ✅ | ✅ | [Universal Payments](docs/PAYMENT.md) |
 | | Multi-Provider In-App Purchases (Google Play & Apple App Store) | ✅ | N/A | ✅ | [Universal Payments](docs/PAYMENT.md) |
@@ -356,13 +356,14 @@ Just deliberate engineering, tested boundaries, and a foundation built to remain
 | | Zero Redis Dependency (Pure PostgreSQL Concurrency) | ✅ | N/A | N/A | [Background Processing](#background-processing) |
 | **📦 Object Storage & Media** | Self-Hosted Garage S3 (Port 3100 API / 3101 Admin) | ✅ | N/A | N/A | [Media Playback](docs/MEDIA_PLAYBACK.md) |
 | | Cloudinary & Local Filesystem Fallback Adapters | ✅ | N/A | N/A | [Media Playback](docs/MEDIA_PLAYBACK.md) |
+| | Direct-to-Garage S3 Presigned Single/Multipart Uploads (`/v1/assets/uploads/*`) | ✅ | ✅ | ✅ | [Ecosystem Matrix](ECOSYSTEM.md) |
 | | Universal S3 Key Addressing (`user/{id}/...`, `admin/...`) | ✅ | ✅ | ✅ | [Media Playback](docs/MEDIA_PLAYBACK.md) |
 | | Async Image Optimization & WebP Conversion (libvips) | ✅ | N/A | N/A | [Media Playback](docs/MEDIA_PLAYBACK.md) |
 | | Video Transcoding & CRF Tuning (FFmpeg) | ✅ | N/A | N/A | [Media Playback](docs/MEDIA_PLAYBACK.md) |
 | | Synchronized SRT Subtitle & Lyric Extraction | ✅ | N/A | ✅ | [Media Playback](docs/MEDIA_PLAYBACK.md) |
 | | Short-Lived Signed Playback URLs (`/playback`) | ✅ | ✅ | ✅ | [Media Playback](docs/MEDIA_PLAYBACK.md) |
 | | Offline AES-GCM Encrypted Media Downloads (Drift SQLite) | N/A | N/A | ✅ | [Ecosystem Matrix](ECOSYSTEM.md#3-rexone_mobile-the-flutter-mobile-client) |
-| **🤖 AI & Speech Workflows** | Multi-Provider LLM Engine (DeepSeek V3/V4 & Gemini 2.5) | ✅ | ✅ | ✅ | [AI Manual](docs/AI_MANUAL.md) |
+| **🤖 AI & Speech Workflows** | Multi-Provider LLM Engine (DeepSeek V3/V4 & Gemini 3.5+) | ✅ | ✅ | ✅ | [AI Manual](docs/AI_MANUAL.md) |
 | | Universal TOON Serialization (30–60% Token Savings) | ✅ | ✅ | ✅ | [AI Manual](docs/AI_MANUAL.md) |
 | | Durable Background Queued Inference | ✅ | ✅ | ✅ | [AI Manual](docs/AI_MANUAL.md) |
 | | Telegram-Style Message Chunking (2,000-char limits) | ✅ | ✅ | ✅ | [AI Manual](docs/AI_MANUAL.md) |
@@ -390,11 +391,12 @@ Just deliberate engineering, tested boundaries, and a foundation built to remain
 | | Rails Error Dashboard (RED) In-App Exception Tracking | ✅ | N/A | N/A | [Observability](docs/FOUNDATION.md#observability-and-administration) |
 | | Administrate Server-Rendered Portal (`/admin`) | ✅ | N/A | N/A | [Observability](docs/FOUNDATION.md#observability-and-administration) |
 | | Client Admin Management Portal | ✅ | ✅ | N/A | [Observability](docs/FOUNDATION.md#observability-and-administration) |
+| | Runtime Settings Engine (`/v1/admin/settings`, `/v1/settings/public`) | ✅ | ✅ | N/A | [Ecosystem](ECOSYSTEM.md) |
 | | Docker 5-Container Topology with `/up` Healthchecks | ✅ | N/A | N/A | [Deployment](docs/DEPLOYMENT.md) |
 | | Automated Log Rotation & VPS Cleanup Scripts | ✅ | N/A | N/A | [Maintenance](docs/MAINTENANCE.md) |
 | **🛡️ Quality, Security & Law** | Strict Constitutional Law (`LAW.md` Zero-Shim Discipline) | ✅ | ✅ | ✅ | [Constitutional Law](LAW.md) |
 | | Operational AI Governance (`AGENTS.md`) | ✅ | ✅ | ✅ | [Agent Governance](AGENTS.md) |
-| | 1,785+ Automated Tests (RSpec + Vitest + Flutter) | ✅ | ✅ | ✅ | [Quality Toolchain](docs/FOUNDATION.md#quality-toolchain) |
+| | 2,000+ Automated Tests (RSpec + Vitest + Playwright + Flutter) | ✅ | ✅ | ✅ | [Quality Toolchain](docs/FOUNDATION.md#quality-toolchain) |
 | | Security Boot Guard & Zero-Trust CORS | ✅ | N/A | N/A | [Security Architecture](docs/SECURITY.md) |
 | | Pre-Commit Secret Scanning & Key Entropy Checks | ✅ | ✅ | ✅ | [Security Architecture](docs/SECURITY.md) |
 | | Strict UTC Transport & Client Local Formatting (Law U10) | ✅ | ✅ | ✅ | [Constitutional Law](LAW.md) |
@@ -516,9 +518,10 @@ cd ../rexone-web && ./scripts/dev.sh
 Built-in operational consoles are mounted directly into the engine, secured by administrative authorization and centralized through `AdminAuthService` (with automated attempt cooldowns, IP failure lockouts, and `Rack::Attack` rate limiting):
 
 - **Resource Administration**: `/admin` (Administrate engine for core models, users, and credentials)
-- **AI Profiles, Runs & Pricing**: `/admin/ai/profiles` (prompt models), `/admin/ai/runs` (telemetry & cost audit), & `/admin/ai/prices` (model pricing)
+- **Runtime Settings**: `/admin/settings` & `/v1/admin/settings` (53 typed runtime configuration keys across 8 categories persisted in PostgreSQL, hot-reloaded without redeploying while keeping `.env` strictly for secrets, boot & storage infrastructure)
+- **AI Profiles, Runs & Pricing**: `/admin/ai/profiles` & `/v1/admin/ai/profiles` (prompt models, auto-recovered via `Ai::ModelDeprecationService` + `ai.deprecated_models` with `ai_model_deprecated` Super Admin alerts), `/admin/ai/prices` & `/v1/admin/ai/prices` (token rate cards CRUD + upstream sync), & `/admin/ai/runs` & `/v1/admin/ai/runs` (telemetry, `http_status`/`provider_error` diagnostics & cost audit)
 - **Application Performance Monitoring (APM)**: `/admin/pulse` (request, SQL query, and job latency metrics)
-- **Error Tracking**: `/admin/red` (Rails Error Dashboard with stack traces and request parameters)
+- **Error Tracking**: `/admin/red` (Rails Error Dashboard with stack traces, request parameters, and optional Discord alerts via `DISCORD_WEBHOOK_URL`)
 - **Queue & Real-Time Inspection**: `/admin/queue` (Solid Queue), `/admin/cache`, and `/admin/cable`
 - **Interactive API Documentation**: `/admin/api-docs` (Swagger / OpenAPI 3.0 specification, HTTP Basic Auth protected)
 - **System Health**: `/up` (automated zero-downtime container health probes)
@@ -552,7 +555,9 @@ To maintain high architectural discipline without cluttering the primary showcas
 The production image is multi-stage, runs as an unprivileged non-root user, precompiles Bootsnap, and includes health-check probes.
 
 - **Zero-Trust Boot Guard**: Refuses to boot if production keys (`RAILS_SECRET_KEY_BASE`, `PG_PASSWORD`, `S3_ADMIN_TOKEN`) match placeholders.
-- **Automated VPS Maintenance**: Includes [`./scripts/vps_cleanup.sh`](scripts/vps_cleanup.sh) for recurring Coolify image pruning and builder cache recycling.
+- **Workstation & Prod VPS Health Doctor**: Run `./scripts/doctor.sh` on macOS, Linux/WSL, or Windows Git Bash (`sh scripts/doctor.sh`) to automatically run Local Dev checks on developer machines and Production VPS checks on headless Linux/Coolify servers (optional flags: `--ai` for AI-ready Markdown, `--json` for structured JSON, `--fast` for instant checks, `--dev`/`--prod` to override). Inspects CPU/RAM/swap, cloud-sync traps, Docker/JVM contention, rebuildable caches, and Before/During/After workflow practices without reading secrets or mutating files.
+- **Automated VPS, IAM & AI Maintenance**: Includes [`./scripts/vps_cleanup.sh`](scripts/vps_cleanup.sh) for recurring Coolify image pruning and builder cache recycling, [`./scripts/sync_iam_permissions.sh`](scripts/sync_iam_permissions.sh) for non-destructive IAM permission catalog and system role synchronization whenever new models/resources are introduced, [`./scripts/sync_ai_prices.sh`](scripts/sync_ai_prices.sh) for transparent upstream AI pricing syncs (deduplicating bare/prefixed LiteLLM keys and falling back to audio input rates) with per-provider breakdown and active-profile rate auditing, and [`./scripts/sync_ai_profiles.sh`](scripts/sync_ai_profiles.sh) to sync default AI settings (`ai.gemini_model`), baseline pricing, and all system AI profiles to `gemini-4-hydrogen` with safe thinking/Burmese token budgets.
+- **Unified AI Cost Normalization & Baseline Rates**: `Ai::RunService` normalizes OpenAI, DeepSeek, Gemini (OpenAI-compatible and native `usageMetadata` including `thoughtsTokenCount`), and Anthropic (cache read/creation without double-subtraction) usage payloads. `Ai::CostCalculator` handles Anthropic 1.25x cache-creation pricing, verified `AiConstants::Pricing::BASELINE_RATES` offline fallbacks (while respecting admin-discarded prices), `calculate_transcription`, and Azure TTS character pricing. Default models: `gemini-4-hydrogen` and `claude-sonnet-4-6`.
 
 For the complete production deployment playbook, see **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)**.
 
@@ -621,7 +626,7 @@ RexOne is architected, forged, and maintained by Rex ([@rex-9](https://github.co
 
 > _"Sharing is like lighting candles from one candle to another: sharing one's light does not make its own flame dimmer or weaker, but the world illuminates more and more with each light shared... making the world more and more beautiful... one light at a time..."_
 >
-> — **Htet Naing (Rex9)**, _Creator of RexOne_
+> - **Htet Naing (Rex9)**, _Creator of RexOne_
 
 ## Author
 

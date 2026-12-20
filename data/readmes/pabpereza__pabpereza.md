@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://pabpereza.dev"><img src="static/img/banner_github.jpg" alt="pabpereza.dev, DevOps, Seguridad, Cloud e IA" width="100%"></a>
+</p>
+
 # Hello there! <img src="https://media.giphy.com/media/hvRJCLFzcasrR4ia7z/giphy.gif" width="25px"> 
 
 [![YouTube Subscribers](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fpabpereza%2Fmediakit%2Fmain%2Fsrc%2Fdata%2Fmetrics.json&query=%24.global.totalProfessionals&label=Suscriptores&style=for-the-badge&logo=youtube&color=FF0000)](https://www.youtube.com/c/pabpereza?sub_confirmation=1)
@@ -41,6 +45,10 @@ Mi nombre es Pablo Pérez-Aradros, soy un entusiasta de la ciberseguridad especi
 ## Podcast y directos
 <p align=center>
 
+<a href='https://youtu.be/DeryBjnY1Po' target='_blank'>
+  <img height='140px' src='https://img.youtube.com/vi/DeryBjnY1Po/mqdefault.jpg' />
+</a>
+
 <a href='https://youtu.be/X0vm8cJ674w' target='_blank'>
   <img height='140px' src='https://img.youtube.com/vi/X0vm8cJ674w/mqdefault.jpg' />
 </a>
@@ -49,13 +57,10 @@ Mi nombre es Pablo Pérez-Aradros, soy un entusiasta de la ciberseguridad especi
   <img height='140px' src='https://img.youtube.com/vi/5tH-uroFfW8/mqdefault.jpg' />
 </a>
 
-<a href='https://youtu.be/VgIFJiAj0e4' target='_blank'>
-  <img height='140px' src='https://img.youtube.com/vi/VgIFJiAj0e4/mqdefault.jpg' />
-</a>
-
 </p>
 
 ## Últimas entradas del blog
+- [El primer contenedor es de 1979, la historia antes de Docker](https://pabpereza.dev/blog/el_primer_contenedor_es_de_1979_chroot)
 - [La cadena de suministro de software es más frágil de lo que crees, caso PHP2Shell](https://pabpereza.dev/blog/cadena_de_suministro_de_software_php2shell)
 - [AWS Emulator, el emulador oficial para probar AWS en local gratis y sin cuenta](https://pabpereza.dev/blog/aws_emulator_probar_aws_en_local_gratis)
 - [Octubre negro para la seguridad, resumen de vulnerabilidades de octubre de 2026](https://pabpereza.dev/blog/resumen_vulnerabilidades_octubre_2026)
@@ -65,7 +70,6 @@ Mi nombre es Pablo Pérez-Aradros, soy un entusiasta de la ciberseguridad especi
 - [ZimaBoard 2: Análisis a fondo y Guía de Despliegue (Tu homelab en serio)](https://pabpereza.dev/blog/2026/zimaboard2_nas_casero/zimaborad2_nas_casero)
 - [Instala tu propio asistente IA en 10 minutos con OpenClaw](https://pabpereza.dev/blog/openclaw-instalacion-primeros-pasos)
 - [Cómo entrar en IT en 2026 - realidad, retos y oportunidades](https://pabpereza.dev/blog/entrar_en_it_2026)
-- [Windows en Docker: Cómo ejecutar Windows 11 dentro de un contenedor](https://pabpereza.dev/blog/windows-en-docker-kvm)
 
 
 ---

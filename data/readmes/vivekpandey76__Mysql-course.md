@@ -1,5 +1,11 @@
 <div align="center">
 
+<a href="https://buymeacoffee.com/codewithvivek" target="_blank" title="Support CodeWithVivek on Buy Me a Coffee">
+  <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50">
+</a>
+
+**☕ If this repo helps you, [buy me a coffee](https://buymeacoffee.com/codewithvivek) to support more free content.**
+
 # 🐬 MySQL — From Zero to Query Master
 
 ### A hands-on, example-driven guide to writing real-world SQL in MySQL
@@ -75,6 +81,14 @@ Real-world SQL problems with datasets, expected output, and fully explained solu
 | 5 | String parsing with `SUBSTRING_INDEX`, longest win streak, pivot & unpivot reshaping, first/last order per customer | [Problem Set 5](interview-questions/problem-set-05.md) |
 | 6 | Consecutive-day orders, "bought all products", missing IDs, `NOT EXISTS` + theory: `GROUP BY` rules, `DELETE`/`TRUNCATE`/`DROP`, `IFNULL` vs `COALESCE` | [Problem Set 6](interview-questions/problem-set-06.md) |
 
+## 🧠 100 SQL Interview Problems
+
+100 classic interview problems on one shared dataset (employees, customers, orders, products and more). Each problem has the expected output, a solution, an explanation of the approach, and an optimised solution wherever the first attempt was wrong, fragile or could be simpler. Every query was run on MySQL 9.6 and checked against the expected output.
+
+| Set | Focus | Link |
+|-----|-------|------|
+| 1–100 | Nth highest, anti-joins, top-N per group, running totals, `LAG`/`LEAD`, gaps and islands, Pareto, retention and cohorts | [100 SQL Problems](100-SQL-Problems/100_SQL_Questions_and_Solutions.md) · [Dataset](100-SQL-Problems/100_SQL_Dataset.sql) |
+
 ## 🏆 LeetCode SQL 50
 
 Full walkthroughs of the **complete** [LeetCode SQL 50](https://leetcode.com/studyplan/top-sql-50/) study plan — all 50 problems, the fastest way to get interview-ready. Each problem includes the **original LeetCode link**, the schema and sample data, real verified output, a **"How to approach it"** breakdown, and the trade-offs behind the solution.
@@ -102,6 +116,7 @@ SQL questions candidates report from real interview rounds, grouped by company. 
 | Company | Focus | Link |
 |---------|-------|------|
 | Accenture | Latest login per country, never-sold products, pivot/unpivot, de-duplication, rolling averages + theory: `RANK` vs `DENSE_RANK`, `WHERE` vs `HAVING`, `DELETE`/`TRUNCATE`/`DROP` | [Accenture SQL Questions](company-based-questions/accenture_sql_questions.md) |
+| Deloitte | Messy-text filters (`TRIM`/`LOWER`, NULL), latest-N with tie-breakers, above-location-average, `UNION` vs `UNION ALL`, daily streaks, success percentages, `LEAD` time-to-next-order, gaps and islands | [Deloitte SQL Questions](company-based-questions/deloitte_sql_questions.md) |
 | TCS | Nth highest salary, self-join managers, zero-count `LEFT JOIN`s, top-N per group, missing IDs with recursive CTE, cloning tables, two-way routes | [TCS SQL Questions](company-based-questions/tcs_sql_questions.md) |
 
 ## 🗂️ Repository Structure
@@ -123,6 +138,9 @@ mysql/
 │   ├── 11-union-and-union-all.md
 │   ├── 12-recursive-cte.md
 │   └── 13-indexes.md
+├── 100-SQL-Problems/     # 100 interview problems: dataset + solutions
+│   ├── 100_SQL_Dataset.sql
+│   └── 100_SQL_Questions_and_Solutions.md
 ├── interview-questions/  # Practice problem sets with solutions
 │   ├── problem-set-01.md
 │   ├── problem-set-02.md
@@ -140,6 +158,7 @@ mysql/
 │   └── set-01-rolling-sum-pattern.md
 ├── company-based-questions/  # Real interview questions by company
 │   ├── accenture_sql_questions.md
+│   ├── deloitte_sql_questions.md
 │   └── tcs_sql_questions.md
 ├── assets/               # Diagrams & images
 │   ├── Indexing.png

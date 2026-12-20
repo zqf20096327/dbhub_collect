@@ -1,28 +1,106 @@
 # Prism Coder
 
-**Give your AI agent memory that lasts — and see the cloud tokens it never had to spend.** Persistent sessions, knowledge graphs, offline tool-routing, and an auditable savings meter. Fully local and free.
+**Give your AI agent memory that lasts — and see the cloud tokens it never had to spend.** Persistent sessions, knowledge graphs, local tool-routing, and an auditable savings meter. Memory is fully local and free.
 
-> **Current release: v20.22.5 — oMLX coding, review, and images**
-> Save exact coder and reviewer assignments, including models from an existing
-> or managed oMLX server. The image model has its own setting. Compatible oMLX
-> servers support controlled PNG requests with local screening. See the
-> [oMLX guide](docs/omlx.md).
+> **Current release: v20.23.0 — your own Ollama model, at full size**
+> Pick any Ollama model your plan allows: Prism runs it at its own context size,
+> for code and chat, and for images when the model can see them. Prism's safety
+> policy now comes from Synalux, verified by hash, and keeps working offline once
+> loaded. Sign in once in `prism dashboard` → **Account**.
+> [What's new](#whats-new-in-v20230)
 
 [![npm](https://img.shields.io/npm/v/prism-mcp-server?color=cb0000&label=npm)](https://www.npmjs.com/package/prism-mcp-server)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-00ADD8)](https://github.com/modelcontextprotocol/servers)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Models on HuggingFace](https://img.shields.io/badge/🤗-prism--coder-yellow)](https://huggingface.co/dcostenco)
 
-![Prism dashboard Local AI connection panel with Preview connection, Use this server, and optional managed-server setup](docs/screenshots/local-ai-connection.png)
+![Prism dashboard Test panel: an image test on Ollama passed, with the reference (a solid red square) shown next to the model's own answer](docs/screenshots/local-ai-ollama-test-image.png)
 
-*Local AI dashboard development preview. Screenshots below use an isolated demo
-with illustrative inventory and responses; they do not show a live account or
-prove model accuracy. The npm release may show an earlier interface.*
+*A real run of the dashboard's own test on a local Ollama vision model, in the
+v20.23.0 dashboard. The model name is replaced by a placeholder; everything else
+is as captured. A passing test proves the model ran on your machine, not that its
+answer is accurate.*
 
-Prism Coder is an [MCP server](https://modelcontextprotocol.io) that gives Claude, Cursor, and other AI tools long-term memory that survives across sessions. It ships with the open-weight `prism-coder` model fleet (2B–27B) for fast, offline tool-routing — no cloud required. And it keeps score: every call served locally is metered, so `prism savings` shows the token volume that never reached your cloud model — [measured honestly, in tokens](#local_savings--what-local-serving-actually-displaced).
+## Why developers use Prism
 
-**No account needed. No API keys. Runs on your machine.**  
-A paid subscription adds cloud sync, higher model tiers, and team features through the [Synalux portal](https://synalux.ai).
+- **One memory for every agent you use.** Claude Code, Claude Desktop, Cursor,
+  Gemini CLI and Codex share the same project memory: handoffs, a session ledger,
+  a knowledge graph and search. `prism connect` sets them all up in one command.
+- **Your own machine does the work first.** Prism picks a local Ollama or oMLX
+  model from what is installed, your free memory and the request's context, and
+  uses the cloud only when your plan and your settings allow it.
+- **You can see what it saved.** `prism savings` shows how many tokens local
+  models served instead of your cloud model: counted, not estimated in dollars.
+- **Bring your own model (new in v20.23.0).** Choose an Ollama model and Prism
+  runs it with its own context, for code, chat and images; on a plan with the
+  top size class, at any size.
+- **Checked before it answers.** Local requests run under the safety policy
+  Synalux serves, applied on your device. A request it holds back goes to your
+  plan's cloud only when your plan and settings allow it; otherwise it is refused
+  or handed back to your agent. Image requests stay on your device. When Prism
+  cannot decide, it hands the request back instead of guessing.
+- **Skills arrive when they help.** Skills load from what your prompt is about,
+  on the first turn and mid-session; in Claude Code, protected rules come back
+  after the agent compacts its context.
+- **Free on your machine.** Memory, the dashboard and direct use of local models
+  need no account and no API key; managed local inference needs a free Synalux
+  sign-in once.
+
+## Try it in two minutes
+
+```bash
+npm install -g prism-mcp-server
+prism connect      # sets up every agent host it finds
+prism dashboard    # opens the dashboard in your browser
+```
+
+Then, in the dashboard:
+
+1. **Account** → sign in to Synalux (free). Prism downloads its safety policy
+   once and keeps it, so later requests also work offline.
+2. **Account & Settings → Local AI → Models** → choose your Ollama model for
+   coder and reviewer, then **Save coding preference**.
+3. **3. Test** → Backend **Ollama**, Purpose **Coder** → **Test saved model**.
+
+![Dashboard Ollama models box: the same 35B Ollama model saved for coder and reviewer, stored at 32.6 GiB, with a host RAM estimate of 19.1 GiB](docs/screenshots/local-ai-ollama-models.png)
+
+![Dashboard Test panel: a coder test on Ollama passed and the model replied LOCAL_READY](docs/screensho
+
+[...截断...]
+
+ts/local-ai-ollama-test-coder.png)
+
+## How Prism compares
+
+Prism is an MCP server: it adds memory, local model routing and skills to the
+agents you already use (Claude Code, Codex, Cursor and others), so several of
+the products below are hosts Prism works inside, not only alternatives.
+
+| Product | Memory across sessions | Model routing | Skills or rules injection | Runs locally | MCP | Free / paid from |
+|---|---|---|---|---|---|---|
+| **Prism Coder** | Yes, shared by every connected agent | Automatic: local model by installed models, free RAM and context; cloud only if your plan and settings allow | Yes: by prompt, mid-session, and after compaction (Claude Code) | Yes; memory needs no account, local inference a free sign-in once | Yes | Free locally · Pro $9.99/mo · Team $14.99/mo for 2 seats |
+| [GitHub Copilot](https://docs.github.com/en/copilot/get-started/plans) | Yes, paid plans | Automatic, among cloud models | Yes (agent skills) | — | Yes | Free tier · Pro $10/mo |
+| [Kilo Code](https://kilo.ai/pricing) | Yes, opt-in per project | Automatic, among cloud models | Yes (marketplace) | Partly | Yes | Free, usage billed · Teams $15/user |
+| [Claude Code](https://claude.com/pricing) | Yes (CLAUDE.md, auto memory) | You choose the model; fallback models | Yes (skills) | Partly | Yes | From Claude Pro $20/mo |
+| [Letta Code](https://www.letta.com/pricing) | Yes (git-tracked memory) | You choose the model | Yes | Yes | Partly | Free · Pro $20/mo |
+| [ByteRover CLI](https://github.com/campfirein/byterover-cli) | Yes (context tree) | You switch between providers | Yes | Yes | Yes | See project |
+| [claude-mem](https://github.com/thedotmack/claude-mem) | Yes | — | Yes (session-start index) | Yes | Yes | Free · cloud sync $12/mo |
+| [Mem0](https://mem0.ai/pricing) | Yes (memory API) | — | Partly | Partly (self-host) | Yes | Free tier · custom |
+| [Supermemory](https://supermemory.ai/pricing/) | Yes (memory API) | — | Partly | Partly | Yes | $5 free credits/mo · Pro $19 |
+| [Zep](https://www.getzep.com/pricing/) | Yes (knowledge graph) | — | Partly (Agent Skills) | Partly (Graphiti self-hosted) | Yes | 10,000 free credits/mo · Flex $125 |
+| [Pieces](https://pieces.app/pricing) | Yes, on device | You choose per question | — | Partly | Yes | 7-day trial · Pro $18.99 |
+| [MemPalace](https://github.com/MemPalace/mempalace) | Yes | — | Partly | Yes | Yes | Free (MIT) |
+
+Checked on 2026-12-18 against each product's own documentation and pricing page.
+"—" means we did not find the feature in those sources, not that the product
+lacks it. Plans change often; follow the links for current terms. Prism uses
+[Ollama](https://ollama.com) and oMLX to run local models; it does not replace them.
+
+Prism Coder is an [MCP server](https://modelcontextprotocol.io) that gives Claude, Cursor, and other AI tools long-term memory that survives across sessions. It works with open-weight `prism-coder` models for fast local tool-routing. And it keeps score: every call served locally is metered, so `prism savings` shows the token volume that never reached your cloud model — [measured honestly, in tokens](#local_savings--what-local-serving-actually-displaced).
+
+**Memory, the dashboard and direct use of local models need no account and no API keys, and work offline.**  
+Managed local inference (`prism_infer`) also needs the safety and decision policy that Synalux serves: Prism downloads it after you sign in to Synalux in the Prism dashboard (`prism dashboard`, Account), verifies it and keeps it on disk, so later calls also work offline. See [Local inference and the Synalux policy](#local-inference-and-the-synalux-policy).  
+Cloud sync, cloud answers and team features come with a Synalux account that includes them, through the [Synalux portal](https://synalux.ai).
 
 ---
 
@@ -30,89 +108,4 @@ A paid subscription adds cloud sync, higher model tiers, and team features throu
 
 - **Session memory that survives restarts** — resume projects with handoff notes,
   recent work, open TODOs, and configurable quick, standard, or deep context.
-- **Local-first inference** — local Ollama models use automatic 2B/4B/9B/27B
-  selection based on installed models, available RAM, context fit, and
-  subscription entitlements. Eligible text-only coding can prefer configured
-  oMLX; explicit task choices override the saved backend preference.
-- **Optional host-authorized tasks** — a host can require review of the exact
-  request, context and evidence before local execution. Expiring task packets
-  run through the host CLI; ordinary tool arguments cannot approve them.
-  See the [host-authorized workflow](docs/omlx.md#host-authorized-tasks).
-- **A savings meter you can audit** — `prism savings` (or the `local_savings`
-  tool from any host) reports the token volume local serving kept off your
-  cloud model: headline, local share, per-model breakdown. It reports tokens,
-  never an invented dollar figure, and prints its assumptions and known
-  undercounts inline — a number you can check, not marketing.
-- **Route-output enforcement** — route mode returns only well-formed calls to
-  tools the host actually advertised. Standard and higher plans can add
-  authenticated deterministic correction; `route_guard: "local"` disables that
-  correction only. `cloud_fallback: false` forbids cloud inference fallback and
-  `verify: false` (with no `evidence`) disables the grounding verifier. With all
-  three off, no request carries your prompt, draft or evidence; the per-call
-  entitlement check and telemetry still contact the portal and carry neither.
-- **One setup for every agent** — `prism connect` configures Claude Code,
-  Claude Desktop, Cursor, Gemini CLI, and Codex while preserving unrelated
-  settings.
-- **Subscription-aware skills** — entitled skills are s
-
-[...截断...]
-
-ynchronized before the
-  host launches, with safe upgrades, downgrades, conflict preservation, and
-  offline last-good recovery.
-- **Hook-free startup** — MCP metadata and native instructions request Prism's
-  startup context without requiring lifecycle hooks or a Prism-owned launcher.
-  Where a host offers hooks (Claude Code, Codex), `prism connect` adds two
-  small ones on top: mid-session prompt routing, and a post-compaction
-  re-injection of the protected-floor digest.
-- **Prompt-triggered Factory** — enabled by default for suitable bounded
-  implementation requests with explicit files, an allowed write list, and a
-  verification command. The host starts and monitors the recommended pipeline;
-  BCBA requests stay with the host. A dashboard toggle or
-  `PRISM_DARK_FACTORY_ENABLED=false` disables Factory after an MCP restart.
-  Try the [three-test filename fix](examples/factory-filename-fix/README.md).
-- **Safe escalation and observability** — inference outcomes are explicit,
-  reserved text remains fail-closed (clinical images are processed locally,
-  never sent to the cloud), and local/cloud usage is recorded for
-  review.
-
-### Local AI in the dashboard
-
-Run `prism dashboard`, open **Account & Settings → Local AI**, then work through
-**Connection → Models → Test**. These controls configure local inference;
-session memory continues to work without installing a model.
-
-| Step | What you do | What to expect |
-| --- | --- | --- |
-| **1. Connection** | Choose an existing oMLX server or a Prism-managed installation, then **Preview connection**. | Review the effect on coder, reviewer and image assignments before **Use this server** switches the shared oMLX connection. Saved model IDs are preserved. |
-| **2. Models** | Choose **Coder execution** and **Reviewer execution**, then **Save execution roles**. Auto uses the local backend preferences below. Save the separate **Image model** form independently. | Detected local models, Synalux-managed cloud and trusted configured host profiles stay distinct. Saving loads no weights and executes no host. Missing exact choices refuse rather than substitute. |
-| **3. Test** | Select backend and purpose, then **Test saved model**. | A small request may load the saved model. The result reports execution or a blocking reason, with no cloud inference fallback. |
-
-**Coding and review.** Auto prefers configured oMLX for eligible coding. You can
-choose Ollama instead; explicit task choices take precedence. oMLX coding and
-review need the integration's separate text safety classifier. Local drafts and
-reviews still need host inspection and tests.
-
-In host-authorized mode (`PRISM_HOST_TASKS=required`), `prism local run`
-executes reviewed local tasks. A host or Synalux cloud role must be handled by
-its host/cloud executor; Prism refuses to replace it with a local worker.
-An explicit local task choice can override the saved role.
-
-![Local AI coding model selectors with separate coder and reviewer assignments](docs/screenshots/local-ai-coding-models.png)
-
-*The screenshot shows the model-selector detail. The current dashboard also
-includes the execution-role controls described in the table above.*
-
-**Images have their own choice.** Select an oMLX vision model under **Image
-model**, then **Save image preference**. It may be the same model used for
-coding, but the setting is independent. **Refresh image models** reads
-metadata without loading a model. Vision metadata and RAM estimates are
-advisory; each request repeats compatibility and resource checks. The saved
-Ollama image option currently refuses execution; leave the image backend
-**Not selected** to retain existing image routing.
-
-![Independent image-model preference and selected-model server compatibility status](docs/screenshots/local-ai-image-model.png)
-
-**Read image-test results in two parts.** The built-in diagnostic sends a red
-square. **Reference facts** describe that known PNG; **AI observations** contain
-the model's answer. A wrong answer can
+- **Local-fi

@@ -110,7 +110,7 @@ AI 只做**助手**，不参与同步链路：未启用供应商时不产生任�
 [![数据库能力地图与专属迁移链路](docs/images/jync_dbmaps.png)](https://jync.qqmu.com/database.html)
 
 - **六类日志 CDC**：MySQL binlog、Oracle LogMiner、达梦 LogMiner、PostgreSQL 系逻辑解码、SQL Server CDC、崖山 YStream。
-- **只作源的引擎**：Doris、ClickHouse、Hive、Impala、TDengine、Apache IoTDB（2.0 表模型）、Elasticsearch、MongoDB 没有日志 CDC，走轮询或全表比对。
+- **实时同步只作源的引擎**：Doris、ClickHouse、Hive、Impala、TDengine、Apache IoTDB（2.0 表模型）、Elasticsearch、MongoDB 没有日志 CDC，走轮询或全表比对；其中 TDengine、Apache IoTDB 可在 ETL 中作为目标（Apache IoTDB 本版仅 APPEND，目标表须预先存在）。
 - **Redis 是同步目标**：把每一行按 CDC 投影为 JSON / HASH 缓存，支持 TTL、前缀清扫与基线重建。
 - **Kafka / RocketMQ 是事件目标，也可以作为源**：日志 CDC / ETL 按行发布 JSON 事件；MQ 源消费同样的 JSON 事件写入数据库或 Redis，目标提交后才提交消费组位点（at-least-once）。MQ → MQ 会被拒绝。
 - **自定义数据库**：JDBC URL + 驱动类名 + 驱动 jar，运行时独立类加载，可选方言家族。
@@ -118,8 +118,8 @@ AI 只做**助手**，不参与同步链路：未启用供应商时不产生任�
 
 ### CDC 前提（任务页「自检」逐项检查）
 
-- **MySQL binlog**：`binlog_format=ROW`、`binlog_row_image=FULL`，账号需 `REPLICATION SLAVE` 与 `REPLICATION CLIENT`。
-- **Oracle LogMiner / 达梦 LogMiner**：开启 `ARCHIVELOG`，并配置库级或表级 `SUPPLEMENTAL LOG DATA (ALL) COLUMNS`。达梦只能挖掘归档文件（在线 redo 加入会报 `-4546`）；DM8 归档进程会持续追赶 redo，若归档高水位落后，可在项目详情开启「达梦日志归档」按需切换（需 `ALTER SYSTEM` 权限）。
+- **MySQL binlog**：`binlog_format=ROW`，推荐 `binlog_row_image=FULL`（MINIMAL/NOBLOB 下仅直连 JDBC 单目标的 UPDATE 会按位图部分更新，一源多目标 / Redis / Kafka / RocketMQ 的缺列 UPDATE 会跳过并计数），账号需 `REPLICATION SLAVE` 与 `REPLICATION CLIENT`。
+- **Oracle LogMiner / 达梦 LogMiner**：开启 `ARCHIVELOG`，并配置库级或表级 `SUPPLEMENTAL LOG DATA (ALL) COLUMNS`。达梦只能挖掘归档文件（在线 redo 加入会报 `-4546`）；DM8 归档进程会持续追赶 redo，若归档高水位落后，可在项目详情开启「达梦日志归档」按需切换（需 `ALTER SYSTEM` 权限；仅当已归档积压追平且在线 redo 高于归档高水位时才切换，最多每 5 秒一次）。
 - **PostgreSQL 系**：`wal_level=logical`；SQL Server 开启库级 CDC；崖山 YStream 需逐表补充日志。
 - 默认轮询模式不碰源库 binlog，也不建触发器，一个只读账号即可；完整清单见[配置与调优](docs/configuration.md)。
 

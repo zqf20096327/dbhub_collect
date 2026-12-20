@@ -1,0 +1,93 @@
+# Apple Ops
+
+Apple Ops is a Next.js operations console for App Store Connect. It keeps routine intent simple—sync an app or add a tester—while server-side services own Apple authentication, idempotency, persisted operation steps, smart defaults and audit history.
+
+## Requirements
+
+- Node.js 20+
+- PostgreSQL 15+
+- An App Store Connect team API key with the least privileges required for your workflows
+
+## Install and run
+
+```bash
+npm install
+cp .env.example .env
+npm run db:deploy
+npm run db:seed
+npm run dev
+```
+
+Open `http://localhost:3000`. Sign in with `ADMIN_USERNAME` and `ADMIN_PASSWORD`. `ADMIN_EMAIL` is optional internal profile data and is not used to sign in. Change the bootstrap password immediately and never commit `.env`.
+
+## Environment
+
+`DATABASE_URL` points at PostgreSQL. `AUTH_SECRET` must be at least 32 random characters. `ADMIN_USERNAME` defaults to `admin` during seed; `ADMIN_EMAIL` defaults to `<username>@appleops.local`. `APPLE_ISSUER_ID`, `APPLE_KEY_ID`, and `APPLE_PRIVATE_KEY` authenticate App Store Connect; keep all three server-only. Store a PEM key on one line with literal `\\n` separators when your hosting provider requires it. `CRON_SECRET` protects background reconciliation. Only the display name may use the `NEXT_PUBLIC_` prefix.
+
+## Docker Compose
+
+The Compose stack contains the application, a one-shot migration service, and an optional seed service. It deliberately does not include PostgreSQL; set `DATABASE_URL` to your external database before starting it.
+
+```bash
+cp .env.example .env
+# Edit .env, especially DATABASE_URL, AUTH_SECRET, ADMIN_USERNAME and ADMIN_PASSWORD
+docker compose build
+docker compose --profile tools run --rm seed
+docker compose up -d
+docker compose ps
+```
+
+The app is available at `http://localhost:${APP_PORT:-3000}`. On Docker Desktop, use `host.docker.internal` instead of `localhost` when PostgreSQL runs on the host. For a remote managed database, use its normal DNS name. `docker compose up` automatically runs pending migrations and starts the app only after they succeed.
+
+## Apple API key setup
+
+In App Store Connect, open **Users and Access → Integrations**, create a team API key, download the `.p8` key once, and record its Issuer ID and Key ID. Put the PEM contents in `APPLE_PRIVATE_KEY`. The application signs short-lived ES256 JWTs and never renders the private key back to a browser.
+
+After starting the app, sign in, open **Settings**, configure smart defaults, then choose **Sync Apple**. Initial sync fetches apps, team users, and pending invitations; app sync fetches builds, TestFlight groups, memberships, and testers. Developer resources, feedback, releases, reviews, and analytics each expose a cached sync action.
+
+Internal tester setup first resolves an existing team user, pending invitation, Beta Tester, and local cache. Apple Ops asks for first and last name only when Apple requires a brand-new team invitation, then resumes the persisted operation after acceptance.
+
+## Operations and reconciliation
+
+Mutations return a persisted operation immediately. Next.js `after()` starts best-effort processing after the response; the cron endpoint recovers pending or retryable operations after restarts:
+
+```bash
+curl -X POST http://localhost:3000/api/cron/reconcile \
+  -H "Authorization: Bearer $CRON_SECRET"
+```
+
+Schedule this every minute in production. It reconciles users, invitations, apps, TestFlight data, developer resources, reviews, feedback, analytics, waiting tester workflows, and failed webhook processing. Operation and webhook idempotency prevent double-click, multi-tab, cron, and duplicate-delivery overlap.
+
+For subscription lookup, configure the `APPLE_IAP_*` variables. `APPLE_ROOT_CA_PATHS` is a comma-separated list of Apple root certificate files used for signed-data verification. Production and sandbox are always selected explicitly. Configure `APPLE_WEBHOOK_SECRET` in both Apple and the server before enabling `/api/webhooks/apple`.
+
+## Database
+
+- Development migration: `npm run db:migrate`
+- Production deployment: `npm run db:deploy`
+- Bootstrap owner: `npm run db:seed`
+- Inspect locally: `npx prisma studio`
+
+All Apple entities retain normalized query columns plus `rawJson` for debugging. Multi-step local writes use transactions; Apple network calls are never held inside a database transaction.
+
+## Production deployment
+
+1. Provision PostgreSQL and set all environment variables in the host's secret manager.
+2. Run `npm ci`, `npm run db:deploy`, `npm run build`, then `npm start`.
+3. Configure HTTPS, a one-minute authenticated reconciliation schedule, and database backups.
+4. Create the first owner with `ADMIN_USERNAME` and a one-time `ADMIN_PASSWORD`, run the seed, then remove the password variable.
+5. Rotate Apple keys and `AUTH_SECRET` according to your security policy.
+
+## Security notes
+
+Auth.js manages signed, HTTP-only sessions. Every protected view verifies the active database user on the server. API mutations enforce same-origin requests, validate input, check RBAC, and write audit events. Apple credentials never cross the server boundary. Use least-privileged Apple roles, terminate TLS at the edge, restrict database ingress, and protect logs from sensitive payloads.
+
+## Verification
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```
+
+The global visual rules live in `design-system/MASTER.md`; the generated recommendation is retained under `design-system/apple-ops/MASTER.md`.

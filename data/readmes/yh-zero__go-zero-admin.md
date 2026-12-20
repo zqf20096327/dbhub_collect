@@ -1,12 +1,20 @@
-# go-zero-admin
+# go-zero-admin · Go + React 开源管理后台
 
-[![CI](https://github.com/yh-zero/go-zero-admin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yh-zero/go-zero-admin/actions/workflows/ci.yml) · [视频教程](https://www.bilibili.com/video/BV15mW76qE3J/) · [MIT 许可证](LICENSE)
+⭐ **觉得有用？请在右上角点个 [Star](https://github.com/yh-zero/go-zero-admin)，让更多人发现它！**
 
-go-zero-admin 是基于 go-zero、React 和 Ant Design 的开源管理后台。开箱即可管理用户、部门、角色权限、文件和审计记录，并提供登录失败锁定、登录设备管理、安全事件和异常登录提醒。配置模型后，还可以用自己的资料进行知识库问答，运行带审批的工作流并查看用量。
+[![CI](https://github.com/yh-zero/go-zero-admin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yh-zero/go-zero-admin/actions/workflows/ci.yml) · [快速开始](#快速开始) · [界面预览](#界面预览) · [接入 AI](#接入-dify-和-ragflow) · [开发与贡献](#开发与贡献) · [视频教程](https://www.bilibili.com/video/BV15mW76qE3J/) · [MIT 许可证](LICENSE)
+
+**新项目第一天，就开始写业务。** go-zero-admin 基于 **go-zero、React、TypeScript 和 Ant Design**，内置登录、RBAC 角色权限、操作审计和异步 CSV 导出。
+
+- **一条命令，5 个基础服务。** Docker Compose 启动前后端、MySQL 和 Redis，文件管理和 AI 按需开启。
+- **查询、修改、导出分别授权。** 例如，主管可以查看下级部门的用户，却只能导出本部门的名单。接口由 Casbin 鉴权。
+- **用原账号访问团队 AI。** 按角色开放 Dify 对话、工作流和 RAGFlow 知识库，回答附带的引用可直接查看。
+
+[![go-zero-admin 登录实录，输入密码时猫咪捂眼，登录成功后挥爪](ai_document/screenshots/login-cat.gif)](ai_document/screenshots/login-cat.gif)
 
 ## 快速开始
 
-在本机体验用户、部门和角色管理，只需 Git、已启动的 Docker（支持 `linux/amd64` 的 Linux 容器）和 Docker Compose 2.24 或更高版本。首次构建需要联网下载镜像、Go 模块和前端依赖，编译在容器中完成。
+准备 Git、支持 `linux/amd64` 容器的 Docker 和 Docker Compose 2.24+。首次构建需要联网，无需本机安装 Go 或 Node.js。已有数据卷请先看[升级说明](#已有数据库升级)。
 
 ```sh
 git clone --recursive https://github.com/yh-zero/go-zero-admin.git
@@ -14,45 +22,66 @@ cd go-zero-admin
 docker compose up -d --build --wait
 ```
 
-命令成功后打开[本地管理后台](http://127.0.0.1:18080)。全新数据卷的演示账号是 `admin`，密码是 `Admin@123456`。输入页面上的图形验证码，登录后从工作台进入 **系统管理 → 用户管理**，在「用户列表」中确认能看到初始化的管理员。
+打开 [http://127.0.0.1:18080](http://127.0.0.1:18080)，输入账号 `admin`、密码 `Admin@123456` 和页面验证码。新库演示账号仅供本地体验，部署前请修改密码。
 
-用完后在**仓库根目录**运行 `docker compose stop`。下次在同一目录运行 `docker compose up -d --wait`，即可继续使用演示卷里的数据。若端口已被占用，或启动未就绪，见[演示端口与排障](ai_document/dev-guide.md#基础后台演示)。
-
-开发 AI、App 或租户功能时，使用后端子目录里的[完整平台开发栈](ai_document/dev-guide.md#完整平台开发栈)。
+| 我想用 | 如何开启 |
+| --- | --- |
+| 文件管理与头像 | [启用文件扩展](ai_document/dev-guide.md#基础后台演示)，使用 RustFS 存储文件 |
+| AI 工作台 | [接入 Dify 和 RAGFlow](#接入-dify-和-ragflow)，只增加一个 `ai-rpc` 服务，复用现有 MySQL |
+| App 用户、会员和多租户 | [启动完整平台](ai_document/dev-guide.md#完整平台开发栈) |
+| 免编译部署 | 若 [Releases](https://github.com/yh-zero/go-zero-admin/releases) 提供对应版本，按[部署包说明](ai_document/dev-guide.md#发布免编译部署包)加载镜像 |
 
 ### 已有数据库升级
 
-新库由完整初始化 SQL 自动建表并写入当前迁移版本，无需额外命令。已有数据库不要重新导入初始化 SQL；先备份并核对版本。已有 version=2 可执行升级，**没有 `schema_migrations` 的旧库不要直接执行 `up`**，应先按[迁移说明](ai_document/dev-guide.md#数据库版本化迁移)核对基线。
-
-```powershell
-# 查看版本
-docker compose --profile migrate run --rm migrate status
-
-# 执行旧库升级
-docker compose --profile migrate run --rm migrate up
-```
-
-迁移数据库地址默认使用本地开发配置；其他环境可设置 `MYSQL_DATASOURCE` 覆盖。迁移入口、版本状态和失败恢复见[数据库版本化迁移](ai_document/dev-guide.md#数据库版本化迁移)。
-
-## 从资料到有来源的回答
-
-先启动完整平台开发栈及其前端。在后端 `.env.local` 配置聊天模型密钥（默认 DeepSeek 使用 `AI_DEEPSEEK_KEY`）；知识库还需要独立的 Embedding 密钥 `AI_QWEN_KEY` 和 Compose 中的 Qdrant。修改后在后端目录运行 `docker compose --env-file .env.local up -d --force-recreate ai-rpc`。模型调用和向量化可能产生供应商费用。[模型与邮件配置](ai_document/dev-guide.md#ai-与邮件)
-
-进入「AI 功能 → 知识库」，新建知识库，导入一篇 UTF-8 TXT 或 Markdown（每篇最多 64 KiB）。等资料显示「可使用」，输入问题查找原文，再生成带引用的回答。点击来源可打开对应原文。可以从仓库提供的[演示资料和测试问题](ai_document/ai-rag/README.md)开始。
-
-## 开发与贡献
-
-- 修改功能前，先读[根开发规范](AGENTS.md)，再读[后端增量规范](go-zero-admin/AGENTS.md)或[前端增量规范](go-zero-admin-react/AGENTS.md)。
-- 新增接口时，从 [API 定义](go-zero-admin/application/admin/api/desc/admin.api)和[共享契约](ai_document/api-contract.md)开始，通过[生成脚本](go-zero-admin/data/scripts/gen.ps1)更新生成物。开发页面的命令与代理设置见[前端说明](go-zero-admin-react/README.md)。
-- 提交改动时写明受影响的行为和验证结果。租户隔离、鉴权、数据范围及其设计依据见[架构说明](ai_document/architecture.md)。其他主题见[文档索引](ai_document/README.md)。
+空卷首次启动会自动建表。已有 `v1.0.0` 库请先[备份并验证恢复](ai_document/dev-guide.md#数据库备份)，再按[迁移指南](ai_document/dev-guide.md#数据库版本化迁移)一次升级到 `v1.0.1`。**不要向已有库重新导入初始化 SQL。** 缺少 `schema_migrations` 或使用过未发布迁移的库，请先[核对基线](go-zero-admin/data/db/migrations/README.md#升级前检查)。
 
 ## 界面预览
 
-![猫咪登录动态](ai_document/screenshots/login-cat.gif)
-![管理工作台](ai_document/screenshots/dashboard.jpg)
-![部门管理](ai_document/screenshots/departments.jpg)
-![菜单管理](ai_document/screenshots/menus.jpg)
-![角色授权](ai_document/screenshots/roles.jpg)
-![APP 用户](ai_document/screenshots/app-users.jpg)
-![APP 用户详情](ai_document/screenshots/app-user-details.jpg)
-![租户管理](ai_document/screenshots/tenants.jpg)
+以下画面来自本地完整平台，使用演示数据。点击图片可查看大图。
+
+[![管理工作台展示用户、角色、文件、审计统计及最近操作](ai_document/screenshots/dashboard.jpg)](ai_document/screenshots/dashboard.jpg)
+
+### 角色与数据权限
+
+| 哪些页面能进，哪些按钮能用 | 哪些用户能查、能改、能导出 |
+| --- | --- |
+| [![角色授权面板，分别勾选菜单入口与操作权限](ai_document/screenshots/roles.jpg)](ai_document/screenshots/roles.jpg) | [![部门主管的查询范围覆盖下级，写入和导出仅限本部门](ai_document/screenshots/role-range.jpg)](ai_document/screenshots/role-range.jpg) |
+
+| 部门与成员 | 菜单与操作权限 |
+| --- | --- |
+| [![部门树、负责人及直属成员](ai_document/screenshots/departments.jpg)](ai_document/screenshots/departments.jpg) | [![管理菜单层级、页面路径和操作权限](ai_document/screenshots/menus.jpg)](ai_document/screenshots/menus.jpg) |
+
+### 接入 Dify 和 RAGFlow
+
+已有平台可直接接入，也可以先[独立部署其中一个](ai_document/dev-guide.md#独立部署-dify-或-ragflow)。按[连接指南](ai_document/dev-guide.md#ai-与邮件)配置根目录的 `.env`，再启动 AI 扩展。
+
+```sh
+docker compose -f compose.yaml -f compose.ai.yaml up -d --build --wait
+```
+
+全局超级管理员进入「AI 应用 → 应用管理」，首次点击「已有平台，开始接入」。向导能识别 Dify 表单参数，也能列出 RAGFlow 助手和数据集。启用应用后，为成员分配应用角色和工作台使用权限。模型调用可能产生费用。
+
+| 接入向导 | 应用与角色授权 |
+| --- | --- |
+| [![Dify 接入向导识别应用后，管理员选择授权角色](ai_document/screenshots/ai-wizard.jpg)](ai_document/screenshots/ai-wizard.jpg) | [![管理 Dify 智能助手、RAGFlow 知识检索和知识问答](ai_document/screenshots/ai-apps.jpg)](ai_document/screenshots/ai-apps.jpg) |
+
+| 知识检索与引用 | 调用记录 |
+| --- | --- |
+| [![AI 工作台检索 RAGFlow 知识库并展示原文来源](ai_document/screenshots/ai-chat.jpg)](ai_document/screenshots/ai-chat.jpg) | [![按应用查看调用状态、耗时和已知 Token 用量](ai_document/screenshots/ai-calls.jpg)](ai_document/screenshots/ai-calls.jpg) |
+
+### App 用户与多租户
+
+[![App 用户列表，支持账号审核、停用和登录设备管理](ai_document/screenshots/app-users.jpg)](ai_document/screenshots/app-users.jpg)
+
+| App 用户详情 | 创建独立租户 |
+| --- | --- |
+| [![App 用户资料、会员和登录设备入口](ai_document/screenshots/app-user-details.jpg)](ai_document/screenshots/app-user-details.jpg) | [![租户创建表单，设置租户标识和初始管理员](ai_document/screenshots/tenants.jpg)](ai_document/screenshots/tenants.jpg) |
+
+## 开发与贡献
+
+想加第一个业务模块？从[可运行的设备管理示例](ai_document/module-example.md)开始，走通建表、生成接口、页面授权和 CSV 导出。
+
+- **后端**在 `go-zero-admin/` 运行 `go run ./pkg/cmd/dev doctor` 检查环境，按 [go-zero 官方规范与项目约定](go-zero-admin/AGENTS.md)使用[代码生成工具](ai_document/dev-guide.md#开发工具)。
+- **前端**按[本地开发指南](go-zero-admin-react/README.md#本地开发)安装依赖，连接基础版时运行 `pnpm dev:demo`。
+
+贡献前请阅读 [AGENTS.md](AGENTS.md)。使用 AI 编程助手时，把[系统架构](ai_document/architecture.md)和[接口契约](ai_document/api-contract.md)一起交给它。提交时请说明改动和验证结果。

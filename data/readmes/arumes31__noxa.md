@@ -2,59 +2,59 @@
 
 <img src="assets/readme/hero.svg" width="100%" alt="noXa: self-hosted voice, video, screen sharing and chat on a server you run yourself. Go server, Windows desktop client, installable web app, PostgreSQL." />
 
-[![CI](https://github.com/arumes31/noxa/actions/workflows/ci.yml/badge.svg)](https://github.com/arumes31/noxa/actions/workflows/ci.yml)
-[![Security Analysis](https://github.com/arumes31/noxa/actions/workflows/security.yml/badge.svg)](https://github.com/arumes31/noxa/actions/workflows/security.yml)
-[![Go Version](https://img.shields.io/github/go-mod/go-version/arumes31/noxa)](https://go.dev/)
-[![Container Image](https://img.shields.io/badge/container-ghcr.io-blue?logo=docker)](https://github.com/arumes31/noxa/pkgs/container/noxa)
-[![License](https://img.shields.io/github/license/arumes31/noxa)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/arumes31/noxa?style=flat-square&labelColor=black&logo=github)](https://github.com/arumes31/noxa/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/arumes31/noxa/ci.yml?branch=main&style=flat-square&labelColor=black&logo=githubactions&label=CI)](https://github.com/arumes31/noxa/actions/workflows/ci.yml)
+[![Security](https://img.shields.io/github/actions/workflow/status/arumes31/noxa/security.yml?branch=main&style=flat-square&labelColor=black&logo=githubactions&label=security)](https://github.com/arumes31/noxa/actions/workflows/security.yml)
+[![GHCR](https://img.shields.io/badge/ghcr.io-arumes31%2Fnoxa-2496ED?style=flat-square&labelColor=black&logo=docker)](https://github.com/arumes31/noxa/pkgs/container/noxa)
+[![Go](https://img.shields.io/github/go-mod/go-version/arumes31/noxa?style=flat-square&labelColor=black&logo=go)](https://go.dev/)
+[![License](https://img.shields.io/github/license/arumes31/noxa?style=flat-square&labelColor=black)](LICENSE)
 
-[Try it](#public-test-server) • [Features](#features) • [Quick Start](#quick-start) • [Server Setup](#new-server-setup) • [Architecture](#architecture) • [Configuration](#configuration) • [Mobile / PWA](#mobile) • [Permissions](#permissions) • [ServerQuery API](#serverquery) • [Operations](#operations) • [Security](#security) • [Encryption](#encryption) • [Development](#development-and-checks)
+[Try it](#try-it) • [What you can do](#what-you-can-do) • [What is encrypted](#what-is-encrypted) • [Set up a server](#set-up-a-server) • [Use the client](#use-the-client) • [Documentation](#documentation)
 
 ---
 
-<img width="1280" height="800" alt="Current noXa desktop client in OLED Midnight with fictional demo conversations" src="website/public/assets/screenshots/app-chat.png" />
+<img src="assets/readme/demo.gif" width="100%" alt="noXa demo: the client updates itself, connects to a server, joins a voice channel where several people talk, chats in the channel, watches a channel screen stream, sends an end-to-end encrypted direct message and accepts a private call with a screen share and camera." />
 
-*Actual client UI with fictional demo data; [capture details](website/README.md#product-screenshot-provenance).*
-
+*The real client UI with fictional demo data: self-update, connect, voice channel, channel chat, channel stream, private message, private call with screen share.
+Shared screens show [Big Buck Bunny](https://peach.blender.org/) (c) Blender Foundation, CC BY 3.0.
+Regenerate with `node website/scripts/record-demo.mjs`.*
 
 </div>
 
-## 🌟 Overview
+## What noXa is
 
-**noXa** combines voice channels, camera and screen sharing, direct and group
-conversations, and channel forums in a desktop client and an installable web app. Its Go server uses a
-framed control protocol, a **Pion WebRTC SFU**, PostgreSQL for persistent state,
-and an optional Redis readiness dependency (one server process; Redis carries no fan-out). Named roles control access and moderation.
+noXa is a voice, video and chat app that you host yourself: voice channels,
+camera and screen sharing, direct and group conversations, and forums. It has
+a Windows desktop client and an installable web app for phones and browsers.
+The server is one Go process with PostgreSQL.
 
-The published desktop binary targets **Windows x64**. The Wails source also has
-Linux/macOS platform code; CI exercises Windows and Linux, but does not publish
-Linux/macOS desktop releases. The Vite frontend uses the native Go bridge: it is
-not a standalone browser client. [`website/`](website/README.md) is a separate
-static product/download website hosted at [noxa.wowcraft.pw](https://noxa.wowcraft.pw/).
+## Why
 
-<a id="public-test-server"></a>
+- **Your server, your data.** Accounts, messages and files live on a machine you control; there is no central account service.
+- **Private by design.** Direct messages, private groups, calls and channel media are end-to-end encrypted; see [what is encrypted](#what-is-encrypted).
+- **Built for groups that talk.** Low-latency Opus voice, screen sharing that keeps its frame rate in games, roles and channel permissions for communities.
 
-### Try the public test server
+<a id="try-it"></a>
+
+## Try it
 
 | Open | Address |
 | :--- | :--- |
 | Website and downloads | [noxa.wowcraft.pw](https://noxa.wowcraft.pw/) |
-| Mobile / browser client | [Launch the PWA](https://noxa.wowcraft.pw/app/) |
-| Desktop server address (Server IP / hostname) | `wowcraft.pw` (default control port `12333`) |
-| Windows x64 client | [Download for Windows](https://github.com/arumes31/noxa/releases/latest/download/noxa-client-windows-amd64.exe) |
+| Web app (phone or browser) | [Launch the PWA](https://noxa.wowcraft.pw/app/) |
+| Windows x64 client | [Download](https://github.com/arumes31/noxa/releases/latest/download/noxa-client-windows-amd64.exe) |
+| Public test server | `wowcraft.pw` (default control port `12333`) |
 
-This is a public **test server** for trying noXa. The Windows download redirects
-to the current GitHub Release. GitHub Pages is no longer used.
-
-Link your account through **Connections → PWA / Mobile login** in the desktop
-client, or continue as a guest when the server permits it. The dialog includes a
-QR code, a PWA link, and installation guidance. On Android, install from Chrome;
-on iPhone/iPad, open in Safari and add to the Home Screen; on macOS, use Safari's
-Add to Dock where available or Chrome's install option. Browser features and
-system permissions determine the available voice, camera and notification tools.
+This is a public **test server** for trying noXa. Link your account through
+**Connections → PWA / Mobile login** in the desktop client, or continue as a
+guest when the server permits it. On macOS, use Safari's Add to Dock where
+available or Chrome's install option. Browser features and system permissions
+determine the available voice, camera and notification tools.
 
 <details>
 <summary>More current interface screenshots</summary>
+
+![Desktop client chat in OLED Midnight with fictional demo conversations](website/public/assets/screenshots/app-chat.png)
 
 ![Role management with fictional demo roles](website/public/assets/screenshots/app-roles.png)
 
@@ -62,38 +62,112 @@ system permissions determine the available voice, camera and notification tools.
 
 </details>
 
-<p align="center">
-  <img src="assets/readme/encryption.svg" width="100%" alt="End-to-end encrypted: direct messages and private groups with their attachments, edits and deletes, channel voice, video and screen sharing, and p
+## What you can do
 
-[...截断...]
+- **Talk:** voice channels with push-to-talk or voice activation, per-person volume, priority speaker, whisper, a raise-hand queue, positional audio.
+- **Share:** camera and screen sharing with selectable resolution and application or system audio, a Studio that mixes several sources, private calls outside channels.
+- **Chat:** direct messages, private groups, channel chat and forums with replies, reactions, polls, pins, voice messages, markdown, file sharing with resumable uploads, search.
+- **Run a community:** named roles, per-channel access rules with an access checker, moderation tools, word and domain filters, an anti-raid shield, audit log, invites.
+- **Automate:** incoming webhooks, the ServerQuery text protocol, gRPC, an event WebSocket.
+- **On the desktop:** several servers in tabs, a speaker overlay for games, global hotkeys, Windows notifications with inline reply, signed automatic updates.
 
-rivate calls. Readable by the server: channel and global chat, forum posts, and metadata such as who talks to whom and when.">
-</p>
+More detail: [Features](docs/guide/features.md) and the other [guides](#documentation).
 
-> [!NOTE]
-> **Encryption boundaries** (details in [Encryption](#encryption)): direct
-> messages and private groups are end-to-end encrypted with Olm (vodozemac),
-> and channel voice, video and screen sharing are end-to-end encrypted with a
-> key shared by the channel's members. Private calls (direct and group) are
-> end-to-end encrypted with per-call keys sent over Olm. Channel/global chat
-> and forum bodies are **not** end-to-end encrypted yet. Upgrading? Deploy the
-> server before or together with the clients: see
-> [Upgrading to end-to-end encryption](#e2ee-upgrade).
-
-<a id="features"></a>
+## What is encrypted
 
 <p align="center">
-  <img src="assets/readme/section-features.svg" width="100%" alt="Features: what you get">
+  <img src="assets/readme/encryption.svg" width="100%" alt="End-to-end encrypted: direct messages and private groups with their attachments, edits and deletes, channel voice, video and screen sharing, and private calls. Readable by the server: channel and global chat, forum posts, and metadata such as who talks to whom and when.">
 </p>
 
-## ✨ Key Features
+| End-to-end encrypted (the server cannot read it) | Readable by the server |
+| :--- | :--- |
+| Direct messages and private groups, with attachments, edits and deletes (Olm) | Channel and server-wide chat (encrypted in transit and at rest with server-managed keys) |
+| Voice, video and screen sharing in channels | Forum posts |
+| Private calls, direct and group | Metadata: who talks to whom, when, message sizes and device lists |
 
-### 🎙️ Voice, video, and screen sharing
+Every connection uses TLS 1.3; the desktop client pins the server's certificate
+on first use. Details and upgrade notes: [Security and encryption](docs/guide/security.md).
 
-* **Pion WebRTC SFU**: Routes individual publisher tracks to authorized subscribers, with separate camera, screen, microphone, and shared-audio streams. A new video receiver briefly probes the measured source rate and keeps an increase only when receiver feedback confirms it; congestion and missing feedback end that startup probe.
-* **Video packet repair**: The server waits only when a packet sequence has a gap, for up to 2.5 seconds. Ordered packets pass through immediately; a completed repair is released immediately too. Each incoming video track has hard limits of 16 MiB of encoded RTP and 16,384 queued packets (metadata adds overhead); storage pressure can end the wait earlier. The outgoing video queue retains a bounded repair backlog while congestion pacing drains it; audio keeps its separate low-latency queue. Configured relay bitrate ceilings still apply, including their burst limits. This is an on-demand repair window, not a fixed playback delay or a guarantee against freezes and bandwidth adaptation.
-* **Opus controls**: Per-channel bitrate, Forward Error Correction (FEC), Discontinuous Transmission (DTX), and stereo settings. The default bitrate is 32 kbps; latency and capacity depend on the network and host.
-* **One quality per stream**: Each camera or screen share uploads one encoding using the sender's selected settings. Screen sharing keeps the selected resolution unless the uplink is congested (see Screen-share resolution) while actual FPS can adapt to the sender's resources. All viewers receive the same source; a slower viewer needs the sender to lower the source settings manually. Different shares retain independent sender settings. On updated servers, video and screen-share audio upload pause without viewers or an active server recording; capture and previews remain available. Legacy publishers with multiple layers retain their compatible receive controls.
-* **Screen-share audio choices**: In channel shares and private calls, choose **No audio**, **Shared application**, or **System audio**. Application audio requires a window (on the desktop: Windows 11, WASAPI process loopback). It can include other windows of the same application. If application-only capture is unavailable or cannot be confirmed, video still starts without audio and a short notification explains the fallback. System audio is only shared when explicitly selected.
-* **Screen-share resolution**: The share dialog offers 720p, 1080p, 1440p, 4K, **Original source resolution**, and **Custom** dimensions (160–8192 pixels, 15/30/60 fps). The desktop app shares natively (see the [client README](client/README.md)): its output is at most 1080p, and a bandwidth ladder lowers bitrate, frame rate and then size under congestion and climbs back when the uplink recovers. Server limits still apply. The PWA shares through its browser, which applies the selected preset itself.
-* **Live share controls**: **Change source** and **Change quality** reopen the share picker with the running share's settings; starting from it replaces the share. Watched-stream details show mea
+## Set up a server
+
+You need a Linux host with Docker Engine and the Compose plugin. The server
+image is published for `linux/amd64` and `linux/arm64` at
+[`ghcr.io/arumes31/noxa`](https://github.com/arumes31/noxa/pkgs/container/noxa).
+The repository provides the Compose file and setup scripts.
+
+```bash
+git clone https://github.com/arumes31/noxa.git && cd noxa
+cp .env.example .env
+echo 'NOXA_IMAGE=ghcr.io/arumes31/noxa:main' >> .env    # use the published image instead of building
+
+docker compose pull noxa
+docker compose up -d postgres
+
+# One-time setup, with the server stopped: schema, owner account, roles.
+docker compose --profile tools run --rm --no-deps noxa-operator /out/migrate
+read -r -s -p 'Owner password: ' OWNER_PASSWORD; printf '\n'
+printf '%s\n' "$OWNER_PASSWORD" | docker compose --profile tools run -T --rm --no-deps noxa-operator \
+  /out/adduser -nickname owner -password-stdin
+unset OWNER_PASSWORD
+docker compose --profile tools run --rm --no-deps noxa-operator /out/role-setup \
+  -owner-uid '<unique_id printed by adduser>' \
+  -activate -confirm ACTIVATE-ROLES-V1 \
+  -chat-master-key-file /data/keys/chat_master.key -query-timeout 30s
+```
+
+Before the first start, create the two restricted database roles and put their
+passwords in `.env`: [Runtime database privilege separation](docs/guide/operations.md#runtime-database-privilege-separation).
+Then start the server and check it:
+
+```bash
+docker compose up -d noxa
+docker compose exec noxa wget -qO- http://127.0.0.1:12337/readyz
+```
+
+`.env.example` is a development setup. Before other people can reach the
+server, set `NOXA_DEV_MODE=false`, a server password, your own database
+credentials and verified database TLS:
+[Prepare the server for other users](docs/guide/server-setup.md#5-prepare-the-server-for-other-users).
+The full walkthrough, including building from source, is in
+[Server setup](docs/guide/server-setup.md); the web app for phones needs a
+domain with a trusted certificate, see [Mobile web app](docs/guide/configuration.md#mobile).
+
+## Use the client
+
+1. Download the [Windows client](https://github.com/arumes31/noxa/releases/latest/download/noxa-client-windows-amd64.exe) and start it. It updates itself from signed releases.
+2. Enter the server's address (for example `voice.example.org`; port `12333` is the default), your account name and password. The server's join password, if it has one, is a separate field.
+3. On the first connection, compare the certificate fingerprint the client shows with the one in the server's startup log, then trust it.
+4. Click a voice channel to join. Choose push-to-talk or voice activation and test your microphone under **Settings → Capture**.
+5. To use your phone, open **Connections → PWA / Mobile login** in the desktop client and scan the QR code. On Android install from Chrome; on iPhone open in Safari and add to the Home Screen.
+
+The published desktop build is for Windows x64. Linux and macOS code exists in
+the source but no builds are published; use the web app there. More in the
+[client README](client/README.md).
+
+## Documentation
+
+| Guide | Contents |
+| :--- | :--- |
+| [Features](docs/guide/features.md) | Everything the apps do, including Studio and roles |
+| [Server setup](docs/guide/server-setup.md) | Quick start, first owner, roles, going public |
+| [Configuration](docs/guide/configuration.md) | All settings, DNS SRV, certificates, mobile web app |
+| [Operations](docs/guide/operations.md) | Diagnostics, data retention, database roles, backups |
+| [Security and encryption](docs/guide/security.md) | Threat boundaries, encryption in detail, identity verification |
+| [ServerQuery administration](docs/guide/serverquery.md) | Text protocol, integration scopes, bots |
+| [Architecture](docs/guide/architecture.md) | Components, ports and protocols |
+| [Development](docs/guide/development.md) | Building, tests, project structure, branding assets |
+
+## License
+
+The project code is licensed under the **MIT License**; see [LICENSE](LICENSE).
+Bundled third-party assets retain their own terms. In particular, German spoken
+announcements include CC BY 4.0 attribution; see the
+[speech asset notes](client/frontend/src/assets/speech/README.md) and bundled
+[audio notices](client/frontend/public/noxa-audio-licenses.txt).
+The server image redistributes the Supertonic 3 model under the BigScience
+OpenRAIL-M license, including its use restrictions
+([docker/speech/SUPERTONIC-3-OPENRAIL-M-LICENSE.txt](docker/speech/SUPERTONIC-3-OPENRAIL-M-LICENSE.txt),
+with the sherpa-onnx (Apache-2.0) and ONNX Runtime (MIT) licenses in
+`/opt/noxa-speech/licenses` of the image), and the Debian glibc and C++ runtime
+libraries (LGPL and GPL with runtime exception; copyright files beside them in
+`/opt/noxa-speech/lib`).

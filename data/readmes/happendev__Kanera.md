@@ -162,7 +162,7 @@ Press `?` to open a shortcut sheet that reflects the current screen. Use two-key
 
 ### Up next keeps priorities in order
 
-Build one ranked queue from cards assigned to you across every accessible board. Reorder it as priorities change, keep source boards and due dates visible, and see the same order on Home, My Cards, board cards, and Table.
+Build one ranked queue from cards assigned to you across every accessible board. Reorder it as priorities change, keep source boards and due dates visible, and see the same order on Home, My Cards, board cards, and Table. Dated cards join their assignees' queues in due-date order and move up on the day they're due, without passing work already in progress or due; a workspace admin can turn **Auto-queue by due date** off in settings.
 
 ![Kanera My Cards showing a ranked Up next queue beside assigned work](docs/readme-assets/my-cards-up-next.jpg?v=20261126checklists1)
 
@@ -178,13 +178,13 @@ Export the filtered result to Excel as a multi-sheet workbook containing card ro
 
 ### Team Cards Overview shows what everyone is busy with
 
-Open **Overview** in **Team Cards** to see everyone’s work across boards. One panel per teammate answers "what is each person working on, and what is next?" without opening each board in turn: their In progress cards longest-running first with time in progress, what they recently moved or created themselves, the head of their Up next queue, their other assigned cards by due date, and what they finished this week. Open, In progress, Overdue, and Done counts expand into the full list, in-progress work with no assignee gets its own panel, and folding a section folds it for everyone.
+Open **Overview** in **Team Cards** to see everyone’s work across boards. One panel per teammate answers "what is each person working on, and what is next?" without opening each board in turn: their In progress cards longest-running first with time in progress, what they recently moved or created themselves, their whole Up next queue, their other assigned cards by due date, and what they finished this week. Open, In progress, Overdue, and Done counts expand into the full list, in-progress work with no assignee gets its own panel, and folding a section folds it for everyone.
 
-![Kanera Team overview with panels for Ben Ortega, Grace Liu, and Henry Walsh showing their In progress cards with time in progress, recent activity, Up next, and assigned work](docs/readme-assets/team-overview.jpg?v=20261105refresh2)
+![Kanera Team overview with panels for Ben Ortega, Grace Liu, and Henry Walsh showing their In progress cards with time in progress, recent activity, Up next, and assigned work](docs/readme-assets/team-overview.jpg?v=20261210overview)
 
-Pick one teammate to see just their panel with their Up next queue docked beside it. Reorder their queue, and queue what they should do next from the open cards they have not queued yet, listed soonest due first.
+Curate anyone's Up next right in their panel: drag a card in from their In progress or Assigned work, drag to reorder, and remove a card with its ×. Pick one teammate to see just their panel with their queue docked beside it, where you can also queue what they should do next from the open cards they have not queued yet, listed soonest due first.
 
-![Kanera Team overview focused on Ben Ortega with his ranked Up next queue and the open cards not yet queued docked beside his panel](docs/readme-assets/team-overview-up-next.jpg?v=20261105refresh2)
+![Kanera Team overview focused on Ben Ortega with his ranked Up next queue and the open cards not yet queued docked beside his panel](docs/readme-assets/team-overview-up-next.jpg?v=20261210overview)
 
 ### Dependencies show what can move next
 
@@ -360,6 +360,7 @@ pnpm test:api             # Run API unit and route tests
 pnpm test:cli             # Run CLI tests
 pnpm test:sdk             # Run SDK tests
 pnpm test:api:integration # Run API integration tests with isolated PostgreSQL
+pnpm test:replica-alert   # Check the Prometheus replica alert in Docker
 ```
 
 ### Architecture at a glance
@@ -374,14 +375,14 @@ pnpm test:api:integration # Run API integration tests with isolated PostgreSQL
 - **Typed API client:** `@kanera/sdk` wraps the public API with card-key resolution, cursor iteration, idempotent retries, and webhook signature verification. See [packages/sdk/README.md](packages/sdk/README.md).
 - **Agent-native CLI:** `kanera` exposes the same tool layer as the MCP server to any agent that can run shell commands, with a machine-readable command catalog and exit codes that distinguish "not permitted" from "failed". Try it without a global install using `npx -y @kanera/cli commands`, or install it with `npm install --global @kanera/cli`.
 
-Kanera also supports MCP event subscriptions for card creation, updates, moves, and new comments, delivered through verified HTTPS callbacks. See [MCP events](apps/mcp/MCP_EVENTS.md) for filtering, subscription lifetimes, and deployment checks.
+Kanera also supports MCP event subscriptions for card creation, updates, moves, and new comments, delivered through verified HTTPS callbacks. They need a client that connects to `/mcp` directly and receives webhooks, such as the ChatGPT plugin in a cloud conversation; ChatGPT apps used from Codex and local stdio or CLI sessions cannot subscribe. See [MCP events](apps/mcp/MCP_EVENTS.md) for supported clients, filtering, subscription lifetimes, and deployment checks.
 
-Hosted MCP clients connect to `https://mcp.kanera.app/mcp`. See the [AI and MCP guide](https://www.kanera.app/docs/ai-mcp) for supported clients and setup instructions. For the command line, see [apps/cli/README.md](apps/cli/README.md).
+Hosted MCP clients connect to `https://mcp.kanera.app/mcp`. Install the [Kanera plugin for Google Antigravity](integrations/plugins/kanera/README.md) to get the OAuth connection and skill together. For manual setup in hosts that reject dots in tool names, use `https://mcp.kanera.app/mcp?tool_names=underscore` to get names such as `cards_get`. See the [AI and MCP guide](https://www.kanera.app/docs/ai-mcp) for supported clients and setup instructions. For the command line, see [apps/cli/README.md](apps/cli/README.md).
 
 ## License
 
 Kanera is source available under the [Elastic License 2.0](LICENSE). You may inspect, modify, and self-host it for your own use, but may not provide Kanera to third parties as a hosted or managed service.
 
-The `@kanera/sdk` API client is the exception: it is [MIT licensed](packages/sdk/LICENSE) so it can be embedded in any application without license-policy friction.
+The `@kanera/sdk` API client and the `@kanera/cli` command-line tool are the exceptions: they are licensed under the [Apache License 2.0](packages/sdk/LICENSE) so they can be embedded in any application or pipeline without license-policy friction. For the CLI that includes the MCP tool layer and shared contracts bundled into the published executable.
 
 The Kanera name, logo, and brand assets are covered separately by [TRADEMARKS.md](TRADEMARKS.md).

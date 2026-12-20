@@ -1,19 +1,21 @@
-### G'day/Aloha/Hello there 🤗,
+<!-- Spaces in this art are non-breaking (U+00A0); normal spaces would collapse and break the alignment -->
+<h4 align="center"><samp>
+██████╗  █████╗ ███╗   ███╗███████╗███╗   ██╗ ██████╗ <br>
+██╔══██╗██╔══██╗████╗ ████║██╔════╝████╗  ██║██╔════╝ <br>
+██║  ██║███████║██╔████╔██║█████╗  ██╔██╗ ██║██║  ███╗<br>
+██║  ██║██╔══██║██║╚██╔╝██║██╔══╝  ██║╚██╗██║██║   ██║<br>
+██████╔╝██║  ██║██║ ╚═╝ ██║███████╗██║ ╚████║╚██████╔╝<br>
+╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚══════╝╚═╝  ╚═══╝ ╚═════╝ 
+</samp></h4>
 
-<h1 align="center">Hi 👋, I'm Damon Wu</h1>
 <h3 align="center">A passionate software engineer from Sydney</h3>
-<h5 align="center">Welcome to <a href="https://dameng.vercel.app">damengrandom </a> repository, this is damengrandom profilio repository.</h5>
+<h5 align="center">Welcome to <a href="https://dameng.vercel.app">damengrandom </a> repository, this is damengrandom profile repository.</h5>
 
 <p align="center">
   <img src="https://komarev.com/ghpvc/?username=damonwu&label=Profile%20views&color=0e75b6&style=flat" alt="damonwu" />
 </p>
 
----
-
-- 🔭 I’m currently working on **Vue/React UI projects + some AI stuffs**
-- 👯 I’m looking to collaborate on **open-source frontend projects**
-- 📫 How to reach me (Discord 🏕): **mundo5568**
-- ⚡ Fun fact: I love to work on some fancy projects ~
+<p align="center"><code>curl -L https://dameng.vercel.app</code></p>
 
 ---
 
@@ -37,6 +39,7 @@ Here are some personal note collections I keep updating and revisiting:
 
 ---
 
+<!--
 ### Where is the future ☯️
 
 ---
@@ -63,12 +66,12 @@ To me (on 28/11/2026): lost job at 23 Nov 2026 ..
 Anything can happen in our life. We cannot choose what happens to us, but we can choose how we respond. From [I Ching](https://en.wikipedia.org/wiki/I_Ching) I have learned, the whole world is `0` and `1`, just like coin, which has 2 sides, when dark side comes to us, we should look the positive side, and when bright side shows, we should look at the negative side, balance is key and eventually we can find `0.5` for our own life pace. So keep a good heart, say good words, do good thing and embrace the storm & thunder and sunshine days together, and remember: 就算跪也要跪到終點 — never give up !!!
 
 ---
+-->
 
 ### Doing 🚀
 
-<p align="left">
-  Please check my current AI agent side project <a href="https://github.com/DamengRandom/oh-my-workers" target="_blank">oh-my-workers</a> (Your star is the biggest motivation for me to keep going 🙏)
-</p>
+- 🐚 I'm currently learning **Bash**: [bash-recall-102](https://github.com/DamengRandom/bash-recall-102)
+- 📗 I'm currently studying **Next.js**: [next-docker-recall-2026](https://github.com/DamengRandom/next-docker-recall-2026)
 
 ---
 

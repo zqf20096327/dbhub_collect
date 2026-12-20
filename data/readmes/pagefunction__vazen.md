@@ -12,6 +12,7 @@
 
 - [**pnpm**](https://pnpm.io) :: Fast, disk-efficient package manager
 - [**portless**](https://portless.sh) :: Clean local hostnames for app development
+- [**Tailscale**](https://tailscale.com) :: Share the dev server on a private tailnet
 - [**commitlint**](https://commitlint.js.org/) :: Enforces Conventional Commits
 - [**lefthook**](https://lefthook.dev/) :: Fast Git hooks (pre-commit, pre-push, etc.)
 - [**fallow**](https://fallow.tools) :: Dead-code analysis and project cleanup
@@ -47,9 +48,11 @@
 ## Local Development
 
 - [**portless**](https://portless.sh/) :: apps run on hostnames, no ports to remember
+- [**Tailscale**](https://tailscale.com/) :: tailnet HTTPS access to a local dev server from another machine
 - Local hosts :: `https://local.web.vazen.id`, `https://local.docs.vazen.id`
 - `.id` over `.localhost` :: OAuth providers like Google reject `.localhost` redirect URLs
 - Dev scripts :: wired to portless in [`apps/web/package.json`](apps/web/package.json) and [`apps/docs/package.json`](apps/docs/package.json)
+- Tailscale :: `pnpm web:dev:tailscale` shares web on the tailnet, `pnpm web:dev:tailscale:service` as `https://vazen.<tailnet>.ts.net` after a console setup (see dev toolkit)
 
 ### Environment variables
 
@@ -78,4 +81,4 @@
 
 ### License
 
-- MIT License :: See the [LICENSE](LICENSE) file for details.
+- MIT License :: See the [license](license) file for details.

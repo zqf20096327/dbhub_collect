@@ -8,44 +8,72 @@ A Visual Basic 6 clone for macOS, Windows and Linux, with the authentic Windows 
 
 Design forms, write VB6 code and run it, in the Windows 98 look you remember.
 
+Like the project? All support helps. Thank you in advance!
+
+<a href="https://ko-fi.com/stigern"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" height="48"></a>
+
 ## What it does
 
-- **New and recent projects:** the startup chooser offers Standard EXE, MDI Application, Sub Main, Data Project and AI Wizard, plus Existing and Recent tabs. It also includes runnable Text Editor (plain-text files, File/Edit menus and a status line), Drawing App (colours, brush sizes and a canvas) and Serial Terminal (port, baud rate and text send/receive) presets with editable VB code. File > New Project opens it again; recently opened and saved projects also appear in the File menu.
+- **Projects:** start from Standard EXE, MDI Application, Sub Main, Data Project, VB Enterprise Edition Controls or the AI Wizard, or from a ready-made Text Editor, Drawing App or Serial Terminal.
 - **Form designer:** drag controls onto a form, set their properties and double-click to write event code.
-- **Menus:** Tools > Menu Editor (Ctrl+E) builds a form's menus as in VB6: `&` access keys, separators, submenus, Checked, Enabled and Visible, Shortcut keys, menu control arrays (`Load mnuMRU(i)` for a recent-files list) and `PopupMenu` for context menus. Each form window draws its own Win98 menu bar under its title bar, on every system (on macOS a program's menus never go into the menu bar at the top of the screen). On macOS a Ctrl shortcut also answers to Cmd, except Cmd+C, X, V, A, Z, W and Q, which stay with the Mac.
-- **MDI:** Project > Add MDI Form makes the project's MDI form (the AppWorkspace grey; it holds aligned controls such as a Toolbar, a StatusBar or a PictureBox with Align, and invisible ones). Forms with `MDIChild = True` open inside it as Win98 child windows that move, resize, minimize and maximize within it ("MDIForm1 - [Form2]"); `Arrange`, `ActiveForm`, the Window list menu and merged child menus work as in VB6, and `Dim f As New Form2: f.Show` opens another instance of a form.
-- **The VB6 language:** subs, functions, control arrays, `On Error`, `MsgBox`, `InputBox` and the familiar run-time error dialog. It also covers class modules (`Property Get/Let/Set`, `Event`/`RaiseEvent`/`WithEvents`, `Implements`), file I/O (`Open`, `Print #`, `Line Input`, `Get`/`Put`, `Dir`…), `SaveSetting`/`GetSetting`, `TypeOf`, named arguments, `Option Base`/`Compare`, `GoSub`, `#If`, the financial functions, `CreateObject` with ADO, `Scripting.Dictionary` and `FileSystemObject`, and VB6's own number and date rules.
-- **Graphics and printing:** `Print`, `Line`, `Circle`, `PSet`, `PaintPicture`, `ScaleMode`, `AutoRedraw` and the `Paint` event on forms and PictureBoxes; the `Printer` object and the `Printers` collection print through a print preview and the system's print dialog (on macOS also Save as PDF).
-- **Forms at run time:** `MousePointer` (the hourglass), the `Validate` event with `CausesValidation`, Alt+letter access keys, drag and drop (`DragDrop`/`DragOver`, OLE drag and drop with `DataObject`, and files dropped from Finder or Explorer), `Me.Controls`, `Forms`, `Clipboard` and `Screen`.
-- **Code window:** Visual Studio-style colours (or classic VB6), folding of procedures and blocks (Edit > Outlining, Ctrl+M), indentation guides, procedure separators, matching `If`/`End If` highlighting, and automatic `End` lines. IntelliSense with an explanation for each item: List Members (Ctrl+J), List Constants, Complete Word (Ctrl+Space), Parameter Info and Quick Info (hover or Ctrl+Shift+I).
-- **Run and debug:** F5 runs the program in real windows. Breakpoints (F9), stepping (F8), the Immediate, Locals, Watch and Call Stack windows, data tips and Set Next Statement work as in VB6. Edit and Continue: edit the code in break mode and F5 carries on with every variable kept. Programs can start in `Sub Main` and read `Command$`.
-- **Open VB6 projects:** File > Open Project reads `.vbp` projects with their `.frm`, `.frx`, `.bas` and `.cls` files, and shows a report of anything VibeBasic cannot use.
-- **Make app:** File > Make builds a standalone program from your project, with its icon and the version information from Project Properties > Make. On macOS it is an `.app` that also opens the file types you list. On Windows, Make writes a single `<Name>.exe` (the project's icon and version information in its resources; it runs on Windows 10 and 11, which have the WebView2 runtime). File types are not registered there: Open With passes the file to `Command$`. On Linux it writes the `<Name>` executable with a `<Name>.desktop` launcher and `<Name>.png` icon next to it (it needs WebKitGTK 4.1, as VibeBasic does). Make only replaces a program it made itself.
-- **Controls:** 59 control types across the built-in controls and 22 optional component libraries. A new project's toolbox starts with 19 built-in controls and Pointer. Enable the others under **Project > Components (Ctrl+T)**, or right-click the toolbox and choose Components; the selection is saved with each project:
-  - Common Controls: TreeView, ListView, Toolbar, StatusBar, ImageList, ImageCombo, CoolBar (bands host other controls), DTPicker, FlatScrollBar, Animation (GIF, APNG, WebP and MP4 instead of AVI) and others, plus the Access-style Calendar (MSCAL).
-  - Media and data: MSFlexGrid, MSChart, RichTextBox, MaskedEdit, MMControl and MediaPlayer.
+- **Menus:** the VB6 Menu Editor (Ctrl+E) with access keys, submenus, shortcuts, menu arrays and popup menus.
+- **MDI:** an MDI form with child windows, `Arrange`, a Window list and merged menus.
+- **The VB6 language:** subs, functions, classes with events, control arrays, `On Error`, file I/O, `SaveSetting`, ADO, `Dictionary`, `FileSystemObject` and VB6's own number and date rules.
+- **Graphics and printing:** `Line`, `Circle`, `PSet`, `PaintPicture` and `AutoRedraw`, and the `Printer` object with a print preview.
+- **Forms at run time:** drag and drop (also files from Finder or Explorer), `Validate`, `Clipboard`, `Screen`, `Forms` and the hourglass.
+- **Code window:** VB6 or Visual Studio colours, folding, and IntelliSense with a short explanation for each item.
+- **Run and debug:** F5 runs the program in real windows, with breakpoints, stepping, the Immediate, Locals, Watch and Call Stack windows, and Edit and Continue.
+- **Open VB6 projects:** reads `.vbp` projects with their `.frm`, `.frx`, `.bas` and `.cls` files.
+- **Make app:** builds a standalone program: an `.app` on macOS, a single `.exe` on Windows, an executable on Linux.
+- **Controls:** 61 control types. Turn on more under **Project > Components (Ctrl+T)**:
+  - Common Controls: TreeView, ListView, Toolbar, StatusBar, ImageList, CoolBar, DTPicker, Calendar and more.
+  - Media and data: MSFlexGrid, MSChart, RichTextBox, MaskedEdit and MediaPlayer.
   - Networking: WebBrowser, Inet and Winsock.
-  - Serial ports and system information: MSComm (for an Arduino or a 3D printer over USB) and SysInfo. `CommPort` n opens COMn on Windows (as in VB6), the n-th `/dev/cu.*` device on macOS and the n-th `/dev/ttyUSB*` or `/dev/ttyACM*` device on Linux; the extra property `PortName` takes the port itself, e.g. `MSComm1.PortName = "/dev/cu.usbmodem1101"` or `"COM5"`.
-  - Databases: the Data control, the ADO Data Control, DataGrid, DataList and DataCombo, with data binding. They use SQLite files (`.db`) instead of Jet `.mdb` files.
-  - Sheridan 3D controls: SSPanel (with the flood bar), SSFrame, SSCommand, SSCheck, SSOption and SSRibbon.
-  - Microsoft Agent, with characters of its own.
-- **AI assistant:** connects to any OpenAI-compatible server, such as Ollama or vLLM.
-  - **AI Wizard** under Tools or File > New Project builds a new program from your description. Pick an example, colours, language, form size and improvements, then review the request before creating it. You can explore the wizard before setting up an AI server.
-  - Ask AI (Ctrl+I) writes code in the code window, or lays out controls in the form designer.
-  - The Ask AI dialog shows the context to send. Choose selected code, the current procedure or the whole code file; optionally ask for a minimal change, preserve the layout or request an explanation. Include a schematic of the current form from either the designer or its code window, and attach up to two reference images (PNG, JPEG or WebP, at most 5 MiB each). Thumbnails and remove buttons let you review the attachments before sending. These choices do not change the global AI preferences; if a server omits images, the answer or proposal shows a warning.
-  - **Ask AI** in the error dialog suggests a fix for the line that failed.
-  - Every suggestion is shown as a preview. You can refine it with **Change...**, and it is applied as one undo step.
-  - With a vision model, the AI sees a picture of your form. A layout check catches overlapping controls and cut-off captions, and the AI places controls relative to each other ("below Text1", "arrange as a row").
-  - Generated code is checked before you see it: syntax, event signatures, missing procedures and wrong properties. Problems go back to the model once.
-  - Questions get plain answers. Tools > AI Log shows each request's model, token counts, timing and outcome.
+  - Serial ports: MSComm, for an Arduino or a 3D printer over USB.
+  - Databases: Data, ADO Data, DataGrid, DataList and DataCombo, on SQLite files.
+  - Sheridan 3D controls and Microsoft Agent, with characters of its own.
+  - **GameView**, VibeBasic's own control for 2D games: sprites that move, collide and animate, solid platforms to stand and jump on, keyboard and mouse, and a camera. Sprites can be pixel art made from a short recipe such as `"sprite:alien:color=red,seed=3"` (29 presets: heroes, enemies, ships, coins, trees, tiles, explosions and more, a new variant for every seed, plus any animal or person built from parts such as `"sprite:animal:ears=pointy,snout=yes,tail=curly,color=pink"`), your own pixel grid, shapes, text or emoji, so no picture files are needed. The **sprite designer** (Tools > Sprite Designer, or Edit Sprite... on a look in the code) has variants to pick from and a pixel editor. The game's screen stretches to fill the control (Stretch, on by default), so a 640 x 480 game fills a wide window.
+  - **Game3DView**, VibeBasic's own control for 3D games in the style of 1990s consoles: chunky pixels at 640 x 480 (stretched to fill the control), swimming textures, wobbling corners, dithering with 5-bit color and fog, and the PlayStation's four see-through blend modes (`o.Blend = "add"` for fire and light, `"subtract"` for shadows, `"half"`, `"quarter"`). Objects are shapes written as text (`"cube:2:red"`, `"sphere:1:yellow"`, `"capsule:0.3x1.6:tan"`, `"wedge:2x1x3:gray"`), pixel-art sprites that always face the camera (`"sprite:tree"`), with texture words such as `"grass"`, `"bricks"` or `"crate"`, so no model or picture files are needed. 25 ready-made models (`"model:soldier"`, `"model:house"`) and models of the program's own (`Game3D1.DefineModel "shop", "box 6 3 5 0 0 0 main", "pyramid 6.6 1.6 5.6 0 3 0 second"`) are one object each. Generators build a different model each time from a few settings: `"gen:tree:kind=pine"`, `"gen:house:floors=2,roof=gable"`, `"gen:creature:legs=4,horns=on"`, rocks, plants and vehicles, so a loop makes a varied forest, village or herd. The ground can be real terrain instead of a flat plane: `"terrain:150x150:kind=island"` (also hills, mountains, valley, dunes and canyon, with water and a seed), and `Game3D1.GroundAt(x, z)` says how high it is. Objects move, turn, collide, stand on the terrain or on Solid floors and walls, and can be built from parts (`o.Parent = car`). The camera follows the player with one line (`Game3D1.Follow player`), or looks through the player's eyes for a first-person game (`Game3D1.FirstPerson player`, with mouse look).
+  - **SoundFX**, VibeBasic's own sound effects: `Sfx1.Play "coin"` plays a sound made on the spot from a short recipe such as `laser:slide=-24`, so no sound files are needed. 19 presets (coin, jump, laser, explosion, powerup and more), music from notes with real synthesized instruments and drums (`"notes:T120 Ipiano CEGE & Idrums L8 K+H H S+H H K+H H S+H H"`) or seven ready-made songs (`Sfx1.PlayNotes "song:rock", 40, True`), plain words such as `"gameover"` or `"score"` for presets, and a sound designer with sliders, a waveform and Export WAV.
+- **AI assistant** (all of it in the **AI** menu): works with any OpenAI-compatible server: local ones such as Ollama, LM Studio or vLLM, or cloud services such as DeepSeek, OpenRouter or OpenAI:
+  - **AI Wizard** builds a whole program from your description, and can keep improving it afterwards.
+  - **Ask AI** (Ctrl+I) writes code or lays out controls, and suggests a fix when the program stops on an error.
+  - **Test and Fix the Program** tries your program and fixes run-time errors.
+  - **Improve the Program** makes a long run of small improvements toward a goal you give: it plans the steps with test cases, tries several attempts a round and keeps the best, checks every round against the tests of the earlier ones, and saves each kept round with a report.
+  - **Sound effects:** tick it in the Wizard or Ask AI and the AI adds a SoundFX with sounds for your program. In the sound designer, **Describe with AI** turns "a heavy metal door slamming" into sounds to listen to.
+  - **3D games:** describe one ("a first-person shooter in a town") and the AI Wizard builds it with a Game3DView. Tick **3D models** and the AI uses the ready-made models and designs its own for what they lack, such as a shop or a pistol. Before you see an answer, the AI checks the game code, runs the game, holds the keys and clicks the crosshair, and a model that sees pictures gets pictures of the running game.
+  - **Pixel-art sprites:** tick it in the Wizard or Ask AI and the AI gives the player, the enemies and the items pixel-art looks. In the sprite designer, **Describe with AI** turns "a small purple bat with big eyes" into sprites to pick from.
+  - **Project rules** (the AI tab of Project > Project Properties) are standing instructions for one project, such as "comments in Norwegian" or "never change Form2", sent with every request.
+  - **Effort** sets how hard the AI works: from Quick to Maximum, where it plans, tests and reviews its own answer.
+  - With a vision model the AI sees your form. Every change from Ask AI is shown as a preview first and can be undone in one step; the AI Wizard runs straight through and asks once at the end whether to keep what it made.
 
-![The AI Wizard: a program description, look and improvements, and the request the AI gets](docs/images/ai-wizard.jpg)
+![The AI Wizard: a program description, look, improvements, Effort and the request the AI gets](docs/images/ai-wizard.jpg)
 
 The **AI Wizard** turns a description into a new program; the request it will send updates as you choose.
 
-![Ask AI in a code window: the request, what to work on, images, instructions and the context to send](docs/images/ask-ai.jpg)
+![Ask AI in a code window: the request, what to work on, images, instructions, AI power and the context to send](docs/images/ask-ai.jpg)
 
-**Ask AI** changes the code or form you are working on, and shows exactly what it will send.
+**Ask AI** changes the code or form you are working on, and shows exactly what it will send. **Effort** sets how hard the AI works on it.
+
+<img src="docs/images/gameview.png" width="684" alt="A small game made with GameView: a pixel-art spaceship dodging falling rocks above a strip of grass, with a score, in a game window in the Windows 98 look">
+
+**GameView** runs 2D games in your program. This one is about 50 lines of VB code, with pixel-art sprites from recipes and no picture files.
+
+<img src="docs/images/fps-game.gif" width="480" alt="A first-person shooter made with Game3DView and the AI Wizard: walking over green hills toward brick buildings and trees, firing yellow tracer bullets at the crosshair, with the number of enemies left at the top">
+
+**Game3DView** runs 3D games. This first-person shooter, Operation Sandstorm, is one VB form: a hilly map, twelve buildings you can walk into, soldiers who patrol and shoot back, ammo and medkits, mouse look and WASD. No model or picture files.
+
+<img src="docs/images/worlds.gif" width="480" alt="Four generated 3D worlds, one after another, seen from a camera circling above: an island with palms, oaks and houses in the sea, a valley with pine forest, houses and a river between grey mountains, a red canyon with cacti and a buggy, and green hills with lakes, birches and a village">
+
+Worlds are generated too: terrain of six kinds and trees, houses, rocks, plants, creatures and vehicles that differ each time. These four come from one short program of about 70 lines.
+
+<img src="docs/images/sound-designer.png" width="522" alt="The sound designer: a list of named sounds, a preset and wave, the recipe, sliders for pitch, length and more, a waveform, and Describe with AI">
+
+The **sound designer** (Tools > Sound Designer) makes the project's own sounds and music: they show in the Project Explorer under Sounds and Music and play in code as `Sfx1.Play "@boom"`, and the AI is told about them and uses them. It also opens from the Sounds property of a SoundFX. Every sound is a one-line recipe that the AI can write too.
+
+<img src="docs/images/sprite-designer.png" width="594" alt="The sprite designer: a large animated preview of a purple alien, the preset, colours, seed, size, detail and shade, a grid of variants, the look text, Copy look, Export PNG and Describe with AI">
+
+The **sprite designer** makes a sprite's look. Every sprite is a one-line recipe too, such as `"sprite:alien:color=mediumpurple,seed=6"`, drawn as sharp pixel art. A small local model cannot draw a pixel grid, but it can name parts: a pig is `"sprite:animal:ears=pointy,snout=yes,tail=curly,color=pink"` and a wizard `"sprite:person:hat=pointy,beard=yes,clothes=robe,item=staff,color=purple"`. When it must draw, it writes only the left half (`mirror=x`) and the grid is shaded and cleaned up.
 
 ## Download
 
@@ -74,13 +102,17 @@ npm install
 npm run tauri dev      # run the IDE
 npm run build:app      # build VibeBasic.app (scripts/build-app.sh runs tauri build)
 npm test               # run the tests
+npm run ci             # run CI locally: type check, tests, frontend build, Rust tests
 ```
 
-On Windows and Linux, build with `npx tauri build --bundles nsis` or `npx tauri build --bundles deb,appimage` (tauri.conf.json lists only the macOS bundle). The release files are built by GitHub Actions (`.github/workflows/release.yml`) for each version tag; CI (`ci.yml`) runs the type check and the tests on all three systems.
+On Windows and Linux, build with `npx tauri build --bundles nsis` or `npx tauri build --bundles deb,appimage` (tauri.conf.json lists only the macOS bundle). The release files are built without GitHub Actions: Windows and Linux with `npm run release:local` (`scripts/release-local.mjs`), macOS on a Mac with `scripts/release-macos.sh`; CI (`ci.yml`) runs the type check and the tests on all three systems for every push, but `main` does not require it: run `npm run ci` (`scripts/ci.mjs`, the same steps) locally before pushing to `main`.
 
-GitHub is the source of truth: `main` holds the current source, and version tags identify released source. Publish a release by pushing its version tag after the version files and changelog are committed to `main`. GitHub Actions runs the tests and builds every download from that tag; reruns replace all release assets with those builds. Local builds are for development and testing.
+GitHub holds the source and the releases: `main` holds the current source, and version tags identify released source. Publish a release by pushing its version tag after the version files and changelog are committed to `main`, then build the downloads from that tag:
 
-To retry a release after a runner or package-mirror failure, run the Release workflow manually with the existing tag. Choose `linux` to rebuild only the Linux downloads, or `all` for every platform. Both the source and release notes are read from that tag; existing downloads for other platforms are kept.
+- **Windows and Linux**, on a Windows PC: `npm run release:local`. It checks out the tag in a temporary worktree, runs the tests and builds the Windows installer and portable zip on the PC, and at the same time the Linux .deb and AppImage over SSH on a Linux machine with Docker, in an Ubuntu 22.04 container so they run on older systems too. Name that machine in `.env.local`: `LINUX_BUILD_HOST=user@host`. When both have built, it creates the GitHub release with the tag's changelog section as its notes, if there is none yet, and uploads the files. `--only windows` or `--only linux` builds one, `--no-upload` keeps the files in `release-files/<version>`, and `--tag v1.2.3` builds another tag.
+- **macOS**, on a Mac: `git checkout vX.Y.Z && npm ci && scripts/release-macos.sh` runs the tests, builds and signs the app (see Code signing below) and uploads its zip to the release.
+
+Running a script again replaces that platform's files. Other local builds are for development and testing. As a backup, the Release workflow on GitHub (`.github/workflows/release.yml`, run by hand with an existing tag) builds Windows and Linux; choose `linux` to rebuild only the Linux downloads.
 
 ### Code signing (macOS)
 
@@ -94,22 +126,36 @@ APPLE_SIGNING_IDENTITY="Apple Development: Your Name (TEAMID)"
 
 ## AI setup
 
-In the desktop app, **Tools > Options > AI > Search LAN...** finds AI servers on this computer, your local network or Tailscale. Select the networks/devices and ports to check, then press Start. Choose a result and press Use to fill the server URL and model; press OK in Options to keep them. The search shows each server's kind, models and response time, supports Stop/Close, and remembers your ports and five recent server URLs.
+The easiest way: **Help > Get Started with AI** walks you through it, and opens by itself the first time VibeBasic starts. It finds a local server on this computer, your network or Tailscale, tells you what to install if you have none (LM Studio or Ollama, and Qwen 4 when your computer has the memory for it), or sets up a cloud service.
 
-For **Tailscale**, connect its desktop client and tick **Include Tailscale peers**. VibeBasic reads the local client's known online IPv4 peers and lists them individually; select the devices to check. Untick LAN networks to search only Tailscale. The full Tailscale address range is never swept. The AI server must listen on its Tailscale address or all interfaces, and your tailnet's access policy must allow the chosen port. Peer connections allow two seconds for direct or relayed connections. If Tailscale is missing or disconnected, the dialog explains how to reconnect and LAN search remains available.
+To set it up by hand:
 
-The default ports are 11434 (Ollama), 1234 (LM Studio), 8000 (vLLM) and 8080 (llama.cpp). LAN discovery checks selected private IPv4 networks, capped to /24; link-local networks are optional. LAN and Tailscale discovery together are capped to 1,024 hosts, plus localhost. Merely opening the dialog sends no probes. Your API key is excluded from discovery unless you select **Use API key when searching**. A server must listen on the relevant network address and allow the chosen port through its firewall to be found. Search LAN requires the macOS, Windows or Linux desktop app.
+1. Open **AI > AI Settings** (the AI tab of Tools > Options).
+2. Enter the server's base URL, such as `http://<host>:11434/v1` for Ollama or `http://<host>:8000/v1` for vLLM. Or press **Search LAN...** to find servers on this computer, your network or Tailscale.
+3. Press **Test Connection**. It picks the model and finds out whether it can see pictures.
 
-Set up the AI under Tools > Options > AI. Enter the server's base URL, for example `http://<host>:11434/v1` for Ollama or `http://<host>:8000/v1` for vLLM, and press Test Connection: it picks the model, and finds out whether the server understands pictures and structured output. A vision model (such as Qwen3-VL or a multimodal Qwen) lets the AI see your forms. Thinking sets reasoning effort. Medium is the default; Low, Medium and XHigh are available (with legacy High and Server default choices). The **Output budget (tokens)** field sets `max_tokens`, initially 65536: reasoning and the final answer share this budget. It is separate from the model’s total context window, which also contains input and images. Fast follow-up rounds are opt-in; otherwise follow-ups keep your selected effort.
+### Cloud AI services
 
-If a response reaches `finish_reason=length`, VibeBasic reports that the output limit was reached and does not retry or continue automatically. Reasoning alone, an empty answer or an interrupted response is not a successful result. Tool calls stay separate from answer text; VibeBasic does not execute them automatically. HTTP failures, timeouts and refused connections have distinct outcomes.
+Any service with an OpenAI-compatible API works too. Enter its base URL and your API key, then press Test Connection:
 
-**Tools > AI Log** shows content-free diagnostics: client/server request IDs, model, reasoning effort, `max_tokens`, token usage (including reasoning when reported), HTTP status, finish reason, duration and failure category. It does not record prompts, pictures, reasoning text, answer text, tool arguments or raw server error bodies. Counts not reported by the server are shown as unavailable.
+| Service | Base URL |
+|---|---|
+| DeepSeek | `https://api.deepseek.com/v1` |
+| OpenRouter (Claude, Gemini, DeepSeek, Qwen and more) | `https://openrouter.ai/api/v1` |
+| OpenAI | `https://api.openai.com/v1` |
+| Groq | `https://api.groq.com/openai/v1` |
 
+Cloud services charge per token. Effort Thorough and Maximum send several requests per answer, so they cost more. When a service has a lower output limit than VibeBasic asks for, VibeBasic uses the service's limit.
 
-To create a program, choose **Tools > AI Wizard...** or **File > New Project > AI Wizard**. Start from an example or describe your own program, choose its colours, language and size, and adjust the improvements and sliders. The request updates as you make choices; Copy puts it on the clipboard. Press Create to ask the AI, then review the generated form and code before applying them.
+Good to know:
 
-You can open and explore the wizard before configuring AI. If setup is needed when you press Create, save the server and model in Options to continue with the same request. If you turned off the startup chooser, the wizard remains available under Tools; **Tools > Options > General > Prompt for project at startup** restores the chooser.
+- **Search LAN** checks the usual ports (Ollama 11434, LM Studio 1234, vLLM 8000, llama.cpp 8080) only when you press Start, and sends your API key only if you tick that. For Tailscale, tick **Include Tailscale peers** and choose the devices.
+- A **vision model** (such as Qwen3-VL) lets the AI see your forms.
+- **Presets** keep several servers and models. When the server cannot be reached (your LAN server while you are away), VibeBasic tries the other presets with the same model, such as the same server over Tailscale.
+- **Sampling** (temperature, top P, top K, min P) can be set per preset; Auto uses Qwen's recommended values for Qwen models and temperature 0.2 for others.
+- **Thinking** and **Output budget** are set in Options and can be changed for each request in Ask AI. **Effort** (Quick, Normal, Thorough, Maximum) trades speed for better answers.
+- **AI > AI Log** shows the model, token counts, timing and outcome of each request, never your prompts or answers.
+- You can explore the AI Wizard before setting up a server. It asks for the setup when you press Create.
 
 ## Status
 
@@ -119,6 +165,18 @@ Not supported yet: `Declare` (calling DLLs and system APIs), UserControls, Prope
 
 The look is inspired by Visual Basic 6 and Windows 98. The UI uses [98.css](https://github.com/jdan/98.css). All icons and Agent characters are original artwork.
 
+## Support the project
+
+If you like VibeBasic and want to support its development, you can buy me a coffee on Ko-fi. All support helps. Thank you in advance!
+
+<a href="https://ko-fi.com/stigern"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" height="48"></a>
+
 ## License
 
 VibeBasic is released under the [MIT License](LICENSE). The bundled 98.css and fonts in `src/ui98/vendor/` keep their own licenses, which are next to them in that folder.
+
+## More nostalgia
+
+Looking for more 90s nostalgia? Check out [Bevel95](https://github.com/madkmedia/Bevel95) by madkmedia.
+
+[![Bevel95 by madkmedia](docs/images/bevel95.png)](https://github.com/madkmedia/Bevel95)

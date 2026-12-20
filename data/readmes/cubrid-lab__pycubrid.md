@@ -21,6 +21,10 @@
 [![docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://cubrid-lab.github.io/pycubrid/)
 <!-- BADGES:END -->
 
+[![2026 Open Source Developer Contest - Bronze Award](https://img.shields.io/badge/2026_Open_Source_Developer_Contest-Bronze_Award-93602F?style=flat)](https://www.oss.kr/pages/10/4716)
+
+Part of the CUBRID Lab Python ecosystem, recognized with the Bronze Award at Korea's 2026 Open Source Developer Contest.
+
 ---
 
 > **Status: Stable DB-API (1.x); evolving extensions.** The PEP 249
@@ -29,8 +33,8 @@
 > compatible but may change in a MINOR following an individual maintainer
 > decision, user-impact assessment and clear migration notes. Earlier
 > deprecation warnings are preferred when practical; there is no universal
-> 28-day wait for ordinary extensions. The already announced `pycubrid.compat`
-> retirement retains its [separate published-warning and 28-day requirement](https://github.com/cubrid-lab/pycubrid/blob/main/docs/COMPAT_MIGRATION.md).
+> 28-day wait for ordinary extensions. The former `pycubrid.compat` namespaces
+> were removed; see the [migration guide](https://github.com/cubrid-lab/pycubrid/blob/main/docs/COMPAT_MIGRATION.md).
 > PATCH releases remain compatible except narrow security exceptions.
 > This prospectively revises the earlier broader 1.x extension guarantee:
 > a `<2.0` dependency range alone cannot prevent a disclosed breaking MINOR.

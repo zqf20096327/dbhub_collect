@@ -29,17 +29,19 @@
   <a href="https://gizmodata.com"><img src="https://img.shields.io/badge/by-GizmoData%E2%84%A2-f15a24.svg" alt="by GizmoData™"></a>
 </p>
 
-<h3 align="center">Fast, secure, remote DuckDB SQL on Hardcharger Engine. Every feature included.</h3>
+<h3 align="center">The secure, open-source distributed DuckDB SQL engine</h3>
 <p align="center"><a href="https://github.com/gizmodata/hardcharger-engine">Hardcharger Engine</a> is GizmoData's performance fork of <a href="https://duckdb.org">DuckDB</a>.</p>
 
-<p align="center">The quickest start: fully managed, nothing to install.</p>
-<p align="center">
-  <a href="https://gizmodata.com/cloud"><img src="docs/assets/gizmodata-cloud-badge.png" alt="Run it on GizmoData Cloud" height="48"></a>
-<
+<p align="center"><a href="#try-a-three-node-cluster">Try a three-node cluster locally</a> · <a href="https://docs.hardcharger.gizmodata.com/guides/distributed/">Distributed query guide</a></p>
+
+<p align="center">For a managed single-node server:</p>
+<p align=
 
 [...截断...]
 
-/p>
+"center">
+  <a href="https://gizmodata.com/cloud"><img src="docs/assets/gizmodata-cloud-badge.png" alt="Run it on GizmoData Cloud" height="48"></a>
+</p>
 <h3 align="center">
   <a href="https://docs.hardcharger.gizmodata.com">📖 Documentation</a>
   &nbsp;·&nbsp;
@@ -56,11 +58,16 @@
 
 ## 🏎️ What is Hardcharger?
 
-**Hardcharger™** puts [Hardcharger Engine 2.0](https://github.com/gizmodata/hardcharger-engine),
-GizmoData's performance fork of [DuckDB 2.0](https://duckdb.org), on the network. Clients
-connect over [**Chargewire**](https://github.com/gizmodata/chargewire), an open HTTP protocol
-that moves [Apache Arrow](https://arrow.apache.org) record batches straight from the engine to
-your application: no gRPC, no Flight, no sidecars.
+**Hardcharger™** runs DuckDB SQL on one server or across a cluster. Connect to one endpoint
+and query shared DuckLake and Iceberg tables or Parquet files. The coordinator plans each
+statement, splits work across nodes when that costs less, and returns one result. Workers
+can scan and aggregate near the data, repartition rows for a join, or write to DuckLake
+together in a single transaction.
+
+Each node runs [Hardcharger Engine](https://github.com/gizmodata/hardcharger-engine),
+GizmoData’s performance fork of [DuckDB](https://duckdb.org). Clients use
+[Chargewire](https://github.com/gizmodata/chargewire) to stream [Apache Arrow](https://arrow.apache.org)
+record batches over HTTP.
 
 It is the successor to [GizmoSQL](https://github.com/gizmodata/gizmosql), rebuilt from
 scratch for DuckDB 2.0, and it is free: no editions, no license keys. Everything that was
@@ -72,7 +79,7 @@ Enterprise in GizmoSQL is in every Hardcharger build.
   performance changes from GizmoData on top: join planning for OR conditions under `DISTINCT`
   and for timestamp-to-date keys, integer range filters, filtered scans, read-ahead, substring
   search and regex extraction
-  ([the changes and what we measured](https://github.com/gizmodata/hardcharger-engine/blob/v2.0.1/docs/optimizations.md)).
+  ([the changes and what we measured](https://github.com/gizmodata/hardcharger-engine/blob/v2.0.6/docs/optimizations.md)).
   DuckDB's SQL syntax, extensions and file format are unchanged.
 - ⚡ **Chargewire on the wire.** A query and its first rows come back in one HTTP round trip.
   Large results stream as Arrow IPC, compressed with LZ4 or zstd when asked, and can be resumed. Bulk ingest
@@ -83,23 +90,20 @@ Enterprise in GizmoSQL is in every Hardcharger build.
 - 🔭 **Observable.** Instrumentation into a DuckDB file or PostgreSQL, catalog logging (also
   into DuckLake), a Prometheus `/metrics` endpoint, query profiles and `KILL SESSION`.
 - 🧩 **Configured your way.** Flags, `HARDCHARGER_*` environment variables, or a YAML file.
-- 🌐 **Ready to scale out.** Results are already described as partitions with locations,
-  so distributed query execution can arrive without a protocol change.
+- 🌐 **Distributed query.** Run queries and lake writes across the nodes of a cluster over
+  shared data (DuckLake, Iceberg, Parquet), with the single node's answer. A cost-based
+  planner decides per statement whether one node or the cluster runs it
+  ([guide](docs/distributed.md)). A server that isn't a cluster node runs as before.
 
 📖 **[The documentation](https://docs.hardcharger.gizmodata.com)** covers installing, connecting
 from every client, security, operations and the full reference.
 
-## 🖥️ Desktop app (v2.1.0+)
+## Try a three-node cluster
 
-Run Hardcharger from a native app for macOS 15+ on Apple silicon or Windows: start and
-stop the server, open its SQL workspace, manage settings, and follow the logs. Closing
-the window leaves the server running in the macOS menu bar or Windows system tray;
-**Quit Hardcharger** stops it.
+With [Hardcharger v2.15.0](https://github.com/gizmodata/hardcharger/releases/tag/v2.15.0)
+or later installed, start a coordinator and two workers on your computer. Choose a local
+administrator password and keep this terminal open.
 
-<p align="center">
-  <img src="docs/assets/desktop-preview-light.png" alt="Hardcharger desktop app, local server page (design preview), light theme: server status with the Open SQL workspace button, server address, uptime and database size, and the administrator credentials other programs on this computer sign in with" width="49%">
-  <img src="docs/assets/desktop-preview-dark.png" alt="Hardcharger desktop app, local server page (design preview), dark theme" width="49%">
-</p>
-
-The dashboard images show the design preview with sample data. The app runs the same
-`hardcharger-server` executable shipped in t
+```bash
+HARDCHARGER_ADMIN_PASSWORD='choose-a-local-password' hardcharger-server \
+ 

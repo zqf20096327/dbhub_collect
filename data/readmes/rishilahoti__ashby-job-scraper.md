@@ -1,12 +1,12 @@
 # Ashby Jobs
 
-A production-grade system that scrapes public job listings across **Ashby, Lever, and Greenhouse** — hundreds of companies and counting — persists them in PostgreSQL, tracks changes over time, and surfaces actionable opportunities through a Next.js frontend with intelligent scoring.
+A production-grade system that scrapes public job listings from 15 sources (Ashby, Greenhouse, Lever, Workday, SmartRecruiters, Y Combinator, Wellfound and more) — 850K+ open jobs from 23,000+ companies, live at [jobs.whatrunsindia.com](https://jobs.whatrunsindia.com) — persists them in PostgreSQL, tracks changes over time, and surfaces actionable opportunities through a Next.js frontend with intelligent scoring.
 
 ## Features
 
-- **Multi-ATS** — Ashby, Lever, and Greenhouse job boards in one feed, via per-source fetch/normalize adapters
-- **Self-growing registry** — Daily crawl-based discovery (Common Crawl CDX API) finds new Ashby/Greenhouse company boards, verifies each against the live API, and adds it automatically — no manual JSON editing required
-- **Self-Service Company Addition** — Paste any Ashby, Lever, or Greenhouse job board URL in the frontend to add and scrape a new company in real time
+- **Multi-ATS** — Ashby, Greenhouse, Lever, Workday, SmartRecruiters, Workable, Recruitee, Teamtailor, Pinpoint, Keka, Rippling, Personio, Breezy, Y Combinator and Wellfound in one feed, via per-source fetch/normalize adapters
+- **Self-growing registry** — Daily crawl-based discovery (Common Crawl CDX API) finds new company boards on every source except Lever, verifies each against the live API, and adds it automatically — no manual JSON editing required
+- **Self-Service Company Addition** — Paste a job board URL from any of the 15 sources in the frontend to add and scrape a new company in real time
 - **Automated Scraping** — Runs its own cron (default daily) inside the scraper container (no external scheduler needed)
 - **Change Detection** — Tracks new, updated, and removed postings via content hashing
 - **Intelligent Scoring** — Ranks jobs by keyword relevance, location, remote preference, department, and freshness
@@ -22,7 +22,7 @@ A production-grade system that scrapes public job listings across **Ashby, Lever
 │ Docker Compose (self-hosted VM)                              │
 │                                                               │
 │  scraper container ─→ Scheduler ─→ Registry + DB ─→ Fetch ─→ │
-│  Normalize ─→ PgSQL   (Ashby/Lever/Greenhouse adapters)       │
+│  Normalize ─→ PgSQL   (one adapter per ATS source)            │
 │                              │                                │
 │                       Diff Engine                             │
 │                              │                                │
@@ -37,7 +37,7 @@ A production-grade system that scrapes public job listings across **Ashby, Lever
 │                                                                │
 │ Server Components ─→ PostgreSQL queries ─→ Scored job feed    │
 │ /add page ─→ POST /api/companies ─→ Live scrape + insert      │
-│   (source selector: Ashby / Lever / Greenhouse)                │
+│   (source selector: any of the 15 sources)                     │
 │ Status tracking ─→ localStorage (per-browser, not DB)         │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -50,7 +50,7 @@ The frontend, the database and the scraper share one server:
 - **Database** — Postgres 17 runs on the same Oracle ARM server as the frontend (`db` in `deploy/web/docker-compose.yml`), with no published port. The web app reaches it on the compose network; everything else comes in through the Cloudflare Tunnel at `db.whatrunsindia.com`, which only lets through the Access service token `jobs-db` (`cloudflared access tcp` on the client side). Nightly backups: `deploy/db/backup.sh`.
 - **Scraper** — `scraper` in `deploy/web/docker-compose.yml` (capped at one core and 2 GB) runs `node index.js start`, which scrapes immediately on boot then follows `CRON_SCHEDULE` (21:00 UTC daily, so the digest is ready long before the 09:00 IST LinkedIn post). `.github/workflows/build-images.yml` builds the arm64 image and pushes it to GHCR on every push to `main`; this server crontab line picks it up within 15 minutes, recreating the container only when the image changed:
   `*/15 * * * * cd ~/ashby-web && docker compose pull -q scraper && docker compose up -d scraper >/dev/null 2>&1 && docker image prune -f >/dev/null`
-- **One-time data backfills** (e.g. the location canonicalization migration) don't run automatically on startup — they can scan the whole `jobs` table, which shouldn't happen silently on every scraper restart. Run them once per database with `docker compose exec scraper node index.js migrate`.
+- **Re-scoring before a web deploy:** `docker compose exec scraper node index.js migrate` sets up the schema and re-scores jobs if the rules changed, so new columns are filled before the site reads them. The nightly run does the same on its own.
 
 SSL note: the tunnel encrypts database traffic, so the database runs without SSL. `src/store/db.js` and `web/lib/db.ts` still turn SSL on (without CA verification) when a connection string includes `sslmode=require`.
 
@@ -87,9 +87,9 @@ npx next dev -p 3000
 
 ## Adding Companies
 
-### Automatically (Ashby + Greenhouse)
+### Automatically (every source except Lever)
 
-The `discover` command scans Common Crawl's free CDX index for each ATS's hosted job-board domain, verifies every candidate slug against the live posting API, and adds confirmed-active companies straight to the database:
+The `discover` command scans Common Crawl's free CDX index for each ATS's hosted job-board domain (Y Combinator reads its own company list instead), verifies every candidate slug against the live posting API, and adds confirmed-active companies straight to the database:
 
 ```bash
 node index.js discover --source ashby
@@ -97,16 +97,16 @@ node index.js discover --source greenhouse
 node index.js discover --source ashby --dry-run   # preview without writing
 ```
 
-Runs daily via `.github/workflows/discover.yml`. Lever isn't included here — it blocks Common Crawl's bot in its own `robots.txt`, so there's no free crawl index to query for it; new Lever companies currently need a manual `site:jobs.lever.co` search-engine query and a CLI `add`.
+Runs daily via `.github/workflows/discover.yml`: Y Combinator every day, each other source once a week. Lever isn't included here — it blocks Common Crawl's bot in its own `robots.txt`, so there's no free crawl index to query for it; new Lever companies currently need a manual `site:jobs.lever.co` search-engine query and a CLI `add`.
 
 ### Via the Web UI
 
-Navigate to `/add` in the frontend. Pick Ashby, Lever, or Greenhouse, then paste a job board URL (e.g. `https://jobs.ashbyhq.com/stripe`) or just the slug (`stripe`). The system validates the board against that platform's API, scrapes all open positions, and adds them to the database in real time. Future cron runs pick up the new company automatically.
+Navigate to `/add` in the frontend. Pick a source, then paste a job board URL (e.g. `https://jobs.ashbyhq.com/stripe`) or just the slug (`stripe`). The system validates the board against that platform's API, scrapes all open positions, and adds them to the database in real time. Future cron runs pick up the new company automatically.
 
 ### Via the CLI
 
 ```bash
-node index.js add <slug> -n "Company Name" -s ashby|lever|greenhouse   # -s defaults to ashby
+node index.js add <slug> -n "Company Name" -s <source>   # any of the 15 sources; defaults to ashby
 node index.js run   # scrape immediately
 ```
 
@@ -117,9 +117,9 @@ node index.js run   # scrape immediately
 | `node index.js run` | Run a single scrape cycle across all due companies |
 | `node index.js start` | Start the cron-based scheduler |
 | `node index.js report` | Generate a Markdown report from existing data |
-| `node index.js migrate` | Run one-time database backfills that don't run automatically on startup |
-| `node index.js add <slug> [-s source]` | Add a company to the source registry (ashby/lever/greenhouse) |
-| `node index.js discover -s <source> [--dry-run]` | Crawl Common Crawl for new Ashby/Greenhouse companies and verify+add them |
+| `node index.js migrate` | Set up the schema and re-score jobs if the rules changed |
+| `node index.js add <slug> [-s source]` | Add a company to the source registry (any of the 15 sources) |
+| `node index.js discover -s <source> [--dry-run]` | Find new companies for a source (all but Lever) and verify+add them |
 
 ## Configuration
 
@@ -151,7 +151,7 @@ Intelligence rules (keyword weights, preferred locations, etc.) are in `src/conf
 ├── Dockerfile               Scraper image (built by build-images.yml → GHCR)
 ├── .github/workflows/
 │   ├── build-images.yml    Builds + pushes the scraper image to GHCR (on push to main)
-│   └── discover.yml        Scheduled Ashby/Greenhouse discovery (daily)
+│   └── discover.yml        Scheduled discovery for every source but Lever (daily)
 ├── src/
 │   ├── config/             Environment + rules.json + per-source fetch config
 │   ├── scheduler/          Cron + pipeline orchestration

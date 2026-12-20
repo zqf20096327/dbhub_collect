@@ -1,11 +1,11 @@
 {
  "typicode/lowdb": {
-  "commit_7d": 0,
-  "commit_90d": 0,
-  "rel_ver": "v7.0.0",
-  "rel_pub": "2023-12-26",
-  "rel_days": 1086,
-  "rel_n90": 0,
+  "commit_7d": 2,
+  "commit_90d": 11,
+  "rel_ver": "v8.0.3",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 38,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "JavaScript": 99,
    "Shell": 1
@@ -21,14 +21,41 @@
   "dim_ts": {
    "lang": "20260929",
    "security": "20261126",
-   "commit": "20261201",
-   "release": "20261202"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\"",
-   "release": "W/\"946442b5f42f49ab85ccec8d00c97ae7bccc1a4af21e4df663cde6ec7d615f6b\""
+   "release": "W/\"63f484c25bd38beb6b8fd1d867977e9ec07bf761ded1e72573c99b8eec8bbd6f\""
   },
-  "rel_dates": []
+  "rel_dates": [
+   "2026-12-14",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-03"
+  ],
+  "rel_notes": [
+   {
+    "t": "v8.0.3",
+    "d": "2026-12-14",
+    "n": "## Fixes\n\n- The minimum Node version is 22, not 26. #635"
+   },
+   {
+    "t": "v8.0.2",
+    "d": "2026-12-10",
+    "n": "## Performance\r\n\r\n- Assigning the same value, or putting back an object read from the draft, no longer appends an op. Idempotent updates like `Object.assign(post, body)` now write only the fields that changed: about 2× faster, and a smaller file between compactions. Comparison is by reference, so real changes cost nothing more. #632"
+   },
+   {
+    "t": "v8.0.1",
+    "d": "2026-12-10",
+    "n": "- New [Module reloads (HMR)](https://github.com/typicode/lowdb#module-reloads-hmr) section. Thanks @NginxL #629\n- **Module reloads (HMR)**: when a dev server (Next.js, Vite…) reloads the module that calls `open()`, the \"already open\" error now says what to do: keep the db on `globalThis`. #628, #630\nconst g = globalThis as { db?: Db<Data> };\nexport const db = (g.db ??= open<Data>(\"db.jsonl\", { posts: [] }));\n- The README now says that `open()` reads an existing file into `db.data`, and the first example c"
+   },
+   {
+    "t": "v8.0.0",
+    "d": "2026-12-03",
+    "n": "- **API removed**: the sync and async classes (`Low`, `LowSync`), the adapters (`JSONFile`, `LocalStorage`, …), the presets and the `lowdb/node` and `lowdb/browser` entry points are gone.\n- **File is `.jsonl`**: see below to migrate an existing `db.json`.\n🦉 lowdb 8 is built on [JSONL](https://jsonlines.org), [JSON Patch](https://datatracker.ietf.org/doc/html/rfc6902) and [Proxies](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy). Rethought for code written by agen"
+   }
+  ]
  },
  "pingcap/awesome-database-learning": {
   "commit_7d": 0,
@@ -55,7 +82,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.3.9",
   "rel_pub": "2023-11-19",
-  "rel_days": 1123,
+  "rel_days": 1127,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -79,11 +106,11 @@
   }
  },
  "datadrivenconstruction/OpenConstructionERP": {
-  "commit_90d": 4831,
-  "commit_7d": 277,
-  "rel_ver": "v20.6.2",
-  "rel_pub": "2026-11-30",
-  "rel_days": 16,
+  "commit_90d": 5407,
+  "commit_7d": 807,
+  "rel_ver": "v21.0.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -108,13 +135,43 @@
    "HTML": 0,
    "Rust": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "v21.0.0",
+    "d": "2026-12-18",
+    "n": "* Desktop exit: give the fast postgres stop 20 s by @datadrivenconstruction in https://github.com/datadrivenconstruction/OpenConstructionERP/pull/694\n* ci: pull postgres:16 from the mirror.gcr.io Docker Hub mirror by @datadrivenconstruction in https://github.com/datadrivenconstruction/OpenConstructionERP/pull/836"
+   },
+   {
+    "t": "v20.10.0",
+    "d": "2026-12-16",
+    "n": "* ci(pg): chain the non-matrix PostgreSQL lanes; defer SQLAlchemy 2.1 by @datadrivenconstruction in https://github.com/datadrivenconstruction/OpenConstructionERP/pull/678\n* test: quote-tier export over HTTP on PostgreSQL by @datadrivenconstruction in https://github.com/datadrivenconstruction/OpenConstructionERP/pull/709"
+   },
+   {
+    "t": "v20.9.0",
+    "d": "2026-12-11",
+    "n": "The Design editor sits under one top bar, takeoff learns rooms and PDF vectors, and the 4D view repaints only what changed.\n\n### Added\n\n- Takeoff: a one-click room layer built by a topology engine, with hover preview and batch undo (#630).\n- Takeoff: a client-side PDF vector layer with a scale engine, vector snapping and a scale suggestion (#647).\n\n### Changed\n\n- The Design editor shows one top bar: the ERP bar carries the editor title row, undo and redo (#681).\n- The 4D view keeps element state indexed by "
+   },
+   {
+    "t": "v20.8.0",
+    "d": "2026-12-08",
+    "n": "- US starter estimate rules on UniFormat with MasterFormat codes beside them; a rule set declares its classification. When no cost database serves the country, the estimate names the one to load instead of showing a zero total (#607).\n- Arabic spelling of \"databases\" and \"rules\" corrected (#625, issue #622).\n* fix(i18n): Arabic spelling of databases and rules by @datadrivenconstruction in https://github.com/datadrivenconstruction/OpenConstructionERP/pull/625"
+   },
+   {
+    "t": "v20.7.1",
+    "d": "2026-12-03",
+    "n": "Element groups now turn into a resource-based estimate in one step, all cost regions can share one vector collection, and the hosted demo no longer stalls on 3D.\n\n### Added\n\n- Build an estimate automatically from the match wizard: groups are matched in batches, confident matches become bill positions with labour, material and machine rows per unit, and the rest wait for review. Each position records where it came from, the group, the matched work item, the confidence and who confirmed it.\n- One vector colle"
+   },
+   {
+    "t": "v20.7.0",
+    "d": "2026-12-02",
+    "n": "A full ISO 19650 common data environment and site-control workflow: organisations with private work in progress, naming masks, an issues register across every source, building codes you can cite, site notices, zones and progress, openings, federation, and signed links.\n\n### Added\n\n- Project organisations with task-team work in progress: a container stays private to its organisation until it is shared, in lists, search, dashboards and the issues register.\n- Structured document naming masks per project and fo"
+   },
    {
     "t": "v20.6.2",
     "d": "2026-11-30",
@@ -134,43 +191,19 @@
     "t": "v20.5.1",
     "d": "2026-11-28",
     "n": "Security fixes for project access and file paths, dependency updates past known advisories, and safer Excel imports.\n\n### Security\n\n- Equipment rental update, return and delete check access to the rental's project; a user outside the project gets 404.\n- A project bundle import can no longer name a document path outside its own project, and document, photo and share link downloads serve files only from the document's own project folder; importing needs the project create or update permission.\n- Auth tokens a"
-   },
-   {
-    "t": "v20.5.0",
-    "d": "2026-11-28",
-    "n": "- Save a BOQ position with its resources as a cost item, refresh it later, check its composition against the stored rate, and replace a single resource by a ranked database match after confirming it."
-   },
-   {
-    "t": "v20.4.1",
-    "d": "2026-11-26",
-    "n": "Fixes: the two benchmark pages have distinct names in every language, market variants of cost databases are listed for every role with install kept to editors, stale resource changes are refused, and generated design texts follow the interface language."
-   },
-   {
-    "t": "v20.3.0",
-    "d": "2026-11-25",
-    "n": "The data paths panel on every module page now opens on a plain-words overview: where the numbers come from, what the module holds right now, who uses them next, and which gaps break what.\n\n### Added\n\n- Data paths overview tab: a three-step story with live counts and amounts, a health strip naming each empty path and what it breaks with a link to fix it, inputs, module and outputs side by side, and the settings that change the numbers.\n- Real inputs and outputs for fourteen modules that showed almost nothing"
-   },
-   {
-    "t": "v20.4.0",
-    "d": "2026-11-25",
-    "n": "- Estimate money stays in the project currency, link status and element exports filter in the database, and an RFQ without a project currency is refused with a clear code."
-   },
-   {
-    "t": "v20.2.1",
-    "d": "2026-11-23",
-    "n": "Every demo project now opens Design with a confirmed brief, and where the project has a model it shows up as design revision 1, so the editor, revisions and acceptance pages have something real to look at. The editor also explains a missing brief instead of loading forever, and the public demo says plainly that it is read only.\n\nInstall or upgrade with `pip install -U openconstructionerp`, or use the installers below.\n\nThe macOS build is for Apple Silicon only. On an Intel Mac, install with pip or Docker."
-   },
-   {
-    "t": "v20.2.0",
-    "d": "2026-11-22",
-    "n": "Design gets its own section, from brief and revisions to the estimate, with a full browser editor installed on demand, and every module page opens its data paths.\n\n### Added\n\n- Design section. A design has a brief, revisions with acceptance and a link contract, and its model drives quantities into the estimate, activities into the schedule and packages into procurement. The section stays in the menu, and the light engine works without any download.\n- The full browser design editor is installed from the work"
    }
   ],
   "etag": {
-   "release": "W/\"c570b10eda050a78b697b87b1fb28bdef3494ed779b805c09d7178e07c43bb56\"",
-   "security": "W/\"d5e2533d0b4f3ec1301734ccf34302f888db20d638f0ff0aff4613d4154340df\""
+   "release": "W/\"4051e1fca8b825250664666a5d693b44eadd847319f65ba33a53a187982c1f20\"",
+   "security": "W/\"d751bcf6cade6882d2f9dd29236b870130f6d892118aa5b57458e3a5d2add0f9\""
   },
   "rel_dates": [
+   "2026-12-18",
+   "2026-12-16",
+   "2026-12-11",
+   "2026-12-08",
+   "2026-12-03",
+   "2026-12-02",
    "2026-11-30",
    "2026-11-30",
    "2026-11-30",
@@ -194,13 +227,7 @@
    "2026-11-09",
    "2026-11-09",
    "2026-11-07",
-   "2026-11-06",
-   "2026-11-02",
-   "2026-10-28",
-   "2026-10-22",
-   "2026-10-22",
-   "2026-10-22",
-   "2026-10-19"
+   "2026-11-06"
   ]
  },
  "opengauss-mirror/openGauss-server": {
@@ -251,7 +278,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.2.1",
   "rel_pub": "2024-07-21",
-  "rel_days": 878,
+  "rel_days": 882,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -288,7 +315,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.8.5",
   "rel_pub": "2021-10-13",
-  "rel_days": 1890,
+  "rel_days": 1894,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -330,7 +357,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.5.3",
   "rel_pub": "2026-12-03",
-  "rel_days": 16,
+  "rel_days": 17,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -422,7 +449,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.3",
   "rel_pub": "2024-06-13",
-  "rel_days": 916,
+  "rel_days": 920,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -445,7 +472,7 @@
   "commit_7d": 8,
   "rel_ver": "v0.16.0",
   "rel_pub": "2026-11-09",
-  "rel_days": 37,
+  "rel_days": 41,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -496,7 +523,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.3.0",
   "rel_pub": "2018-01-29",
-  "rel_days": 3246,
+  "rel_days": 3247,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -534,7 +561,7 @@
   "commit_7d": 0,
   "rel_ver": "2026-11-06",
   "rel_pub": "2026-11-05",
-  "rel_days": 41,
+  "rel_days": 45,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -550,7 +577,7 @@
    "Lua": 0,
    "R": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261220",
   "rel_notes": [
    {
     "t": "2026-11-06",
@@ -569,15 +596,14 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"3e316bdbfe83dece83c1ce0949f543a75a85d3d46b0ee634348256a3c1c042e0\""
+   "release": "W/\"ce9bcfab4ef53d57df3ba97ed0f324e30c7c545f5da35dd8a58d8b081d05d14f\""
   },
   "rel_dates": [
-   "2026-11-05",
-   "2026-08-26"
+   "2026-11-05"
   ]
  },
  "passwordcockpit/passwordcockpit": {
@@ -585,7 +611,7 @@
   "commit_7d": 0,
   "rel_ver": "1.5.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "rel_days": 23,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -636,7 +662,7 @@
   "commit_7d": 0,
   "rel_ver": "v26.5.2",
   "rel_pub": "2026-05-21",
-  "rel_days": 209,
+  "rel_days": 213,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -678,7 +704,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.1",
   "rel_pub": "2020-06-17",
-  "rel_days": 2373,
+  "rel_days": 2377,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -710,7 +736,7 @@
  "NotCompsky/tagem": {
   "rel_ver": "0.2.0-beta1",
   "rel_pub": "2020-12-06",
-  "rel_days": 2201,
+  "rel_days": 2205,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -731,7 +757,7 @@
  "limboo-ai/limboo": {
   "rel_ver": "v1.20.0",
   "rel_pub": "2026-08-30",
-  "rel_days": 108,
+  "rel_days": 112,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -785,7 +811,7 @@
  "formzillion/formzillion.com": {
   "rel_ver": "0.0.2",
   "rel_pub": "2023-05-04",
-  "rel_days": 1322,
+  "rel_days": 1326,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -806,7 +832,7 @@
  "UESTCByteDance/ByteRhythm": {
   "rel_ver": "v2.2",
   "rel_pub": "2023-09-04",
-  "rel_days": 1199,
+  "rel_days": 1203,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -824,7 +850,7 @@
  "leoantony72/goswift": {
   "rel_ver": "v1.1.1",
   "rel_pub": "2025-01-20",
-  "rel_days": 695,
+  "rel_days": 699,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -869,7 +895,7 @@
  "ChangSZ/mall-go": {
   "rel_ver": "v0.0.1",
   "rel_pub": "2024-07-17",
-  "rel_days": 882,
+  "rel_days": 886,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -890,7 +916,7 @@
  "feugy/melodie": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2022-03-30",
-  "rel_days": 1722,
+  "rel_days": 1726,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -911,7 +937,7 @@
  "SeldonIO/goven": {
   "rel_ver": "v0.2.1",
   "rel_pub": "2022-04-12",
-  "rel_days": 1709,
+  "rel_days": 1713,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -984,7 +1010,7 @@
  "huaweicloud/huaweicloud-sdk-net-v3": {
   "rel_ver": "v3.1.222",
   "rel_pub": "2026-12-10",
-  "rel_days": 9,
+  "rel_days": 10,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -1093,7 +1119,7 @@
  "LostKobrakai/Migrations": {
   "rel_ver": "0.1.8",
   "rel_pub": "2016-12-06",
-  "rel_days": 3662,
+  "rel_days": 3666,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1140,7 +1166,7 @@
  "parihaaraka/sqt": {
   "rel_ver": "v0.6.0",
   "rel_pub": "2026-09-18",
-  "rel_days": 89,
+  "rel_days": 93,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1161,7 +1187,7 @@
  "xiaoxiaoranxxx/POT-ZHIYUN": {
   "rel_ver": "v1.7",
   "rel_pub": "2025-01-30",
-  "rel_days": 685,
+  "rel_days": 689,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1210,7 +1236,7 @@
  "lukasturcani/stk-vis": {
   "rel_ver": "v2021.6.6.0",
   "rel_pub": "2021-06-06",
-  "rel_days": 2019,
+  "rel_days": 2023,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1231,7 +1257,7 @@
  "jariolaine/apex-blog": {
   "rel_ver": "v24.1.0.20240714",
   "rel_pub": "2024-07-14",
-  "rel_days": 885,
+  "rel_days": 889,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1293,7 +1319,7 @@
  "crate/crate-operator": {
   "rel_ver": "crate-operator-crds-2.64.1",
   "rel_pub": "2026-09-07",
-  "rel_days": 100,
+  "rel_days": 104,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1366,7 +1392,7 @@
  "purarue/sqlite_backup": {
   "rel_ver": "v0.1.8",
   "rel_pub": "2026-01-14",
-  "rel_days": 336,
+  "rel_days": 340,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1401,7 +1427,7 @@
  "dogsheep/genome-to-sqlite": {
   "rel_ver": "0.1",
   "rel_pub": "2019-09-19",
-  "rel_days": 2645,
+  "rel_days": 2649,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1450,7 +1476,7 @@
  "taco-xyz/tacoq": {
   "rel_ver": "relay@0.4.2",
   "rel_pub": "2025-04-14",
-  "rel_days": 611,
+  "rel_days": 615,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1484,7 +1510,7 @@
  "coast-framework/lighthouse": {
   "rel_ver": "v1.1.4",
   "rel_pub": "2018-12-21",
-  "rel_days": 2917,
+  "rel_days": 2921,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1502,7 +1528,7 @@
  "mahdi22/ansible-mariadb-install": {
   "rel_ver": "1.1.0",
   "rel_pub": "2022-05-12",
-  "rel_days": 1679,
+  "rel_days": 1683,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1519,7 +1545,7 @@
  "Heroes-Profile/heroesprofile": {
   "rel_ver": "v2.0.2",
   "rel_pub": "2026-09-26",
-  "rel_days": 81,
+  "rel_days": 85,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1703,7 +1729,7 @@
  "HelgeSverre/sql-splitter": {
   "rel_ver": "v1.21.0",
   "rel_pub": "2026-08-05",
-  "rel_days": 133,
+  "rel_days": 137,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1739,7 +1765,7 @@
  "upfor/juggler": {
   "rel_ver": "1.0.5",
   "rel_pub": "2021-10-11",
-  "rel_days": 1892,
+  "rel_days": 1896,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1788,7 +1814,7 @@
  "jessedelira/gym-tracker": {
   "rel_ver": "v1.0.2",
   "rel_pub": "2025-04-28",
-  "rel_days": 597,
+  "rel_days": 601,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1879,7 +1905,7 @@
  "oracle/coherence-visualvm": {
   "rel_ver": "1.7.5",
   "rel_pub": "2025-07-16",
-  "rel_days": 521,
+  "rel_days": 522,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1937,7 +1963,7 @@
  "segasai/sqlutilpy": {
   "rel_ver": "0.23.0",
   "rel_pub": "2024-08-29",
-  "rel_days": 839,
+  "rel_days": 843,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2060,7 +2086,7 @@
  "zhihui-hu/one-mail": {
   "rel_ver": "v26.806.2208",
   "rel_pub": "2026-08-06",
-  "rel_days": 132,
+  "rel_days": 136,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2087,7 +2113,7 @@
  "xiuno/dbx": {
   "rel_ver": "v1.1",
   "rel_pub": "2020-08-18",
-  "rel_days": 2311,
+  "rel_days": 2315,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2660,7 +2686,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.7",
   "rel_pub": "2026-11-25",
-  "rel_days": 24,
+  "rel_days": 25,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -2884,7 +2910,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2020-11-14",
-  "rel_days": 2226,
+  "rel_days": 2227,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2969,9 +2995,9 @@
   }
  },
  "rdborg/Mediarium": {
-  "rel_ver": "v4.1.3",
-  "rel_pub": "2026-12-01",
-  "rel_days": 15,
+  "rel_ver": "v4.2.1",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -2987,17 +3013,37 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261205",
+   "release": "20261220",
    "security": "20261006",
    "contrib": "20261006",
    "lang": "20261006",
-   "commit": "20261124"
+   "commit": "20261220"
   },
-  "commit_90d": 107,
-  "commit_7d": 8,
+  "commit_90d": 118,
+  "commit_7d": 2,
   "rel_notes": [
+   {
+    "t": "v4.2.1",
+    "d": "2026-12-19",
+    "n": "**Install or update:** the Docker image is `ghcr.io/rdborg/mediarium:4.2.1` (also `:latest`), for `linux/amd64` and `linux/arm64`. A running Mediarium offers this version under Settings > Basics > General, where **Update now** installs it. New here? Start with the [install guide](https://github.com/rdborg/Mediarium/blob/main/docs/INSTALL.md) or [mediarium.app](https://mediarium.app)."
+   },
+   {
+    "t": "v4.2.0",
+    "d": "2026-12-13",
+    "n": "**Install or update:** the Docker image is `ghcr.io/rdborg/mediarium:4.2.0` (also `:latest`), for `linux/amd64` and `linux/arm64`. A running Mediarium offers this version under Settings > Basics > General, where **Update now** installs it. New here? Start with the [install guide](https://github.com/rdborg/Mediarium/blob/main/docs/INSTALL.md) or [mediarium.app](https://mediarium.app).\n- **Search for titles in your own language.** New list under Settings > Finding releases > Quality > \"Also search titles in\"."
+   },
+   {
+    "t": "v4.1.5",
+    "d": "2026-12-13",
+    "n": "- **Discover no longer shows empty Movies and TV shows headings before a TMDB key is added.** The note about adding the key is all that shows.\n**Install or update:** the Docker image is `ghcr.io/rdborg/mediarium:4.1.5` (also `:latest`), for `linux/amd64` and `linux/arm64`. A running Mediarium offers this version under Settings > Basics > General, where **Update now** installs it. New here? Start with the [install guide](https://github.com/rdborg/Mediarium/blob/main/docs/INSTALL.md) or [mediarium.app](https:"
+   },
+   {
+    "t": "v4.1.4",
+    "d": "2026-12-06",
+    "n": "**Install or update:** the Docker image is `ghcr.io/rdborg/mediarium:4.1.4` (also `:latest`), for `linux/amd64` and `linux/arm64`. A running Mediarium offers this version under Settings > Basics > General, where **Update now** installs it. New here? Start with the [install guide](https://github.com/rdborg/Mediarium/blob/main/docs/INSTALL.md) or [mediarium.app](https://mediarium.app).\n- **Add a download by hand: add it anyway (in-app report).** When the release name says another season than the one you chose"
+   },
    {
     "t": "v4.1.3",
     "d": "2026-12-01",
@@ -3027,32 +3073,16 @@
     "t": "v4.0.8",
     "d": "2026-11-15",
     "n": "**Install or update:** the Docker image is `ghcr.io/rdborg/mediarium:4.0.8` (also `:latest`), for `linux/amd64` and `linux/arm64`. A running Mediarium offers this version under Settings > System, where **Update now** installs it. New here? Start with the [install guide](https://github.com/rdborg/Mediarium/blob/main/docs/INSTALL.md) or [mediarium.app](https://mediarium.app).\n- **Add a book, an audiobook or an album by hand.** When the databases don't have it or keep finding the wrong one, the Books and Music"
-   },
-   {
-    "t": "v4.0.7",
-    "d": "2026-11-13",
-    "n": "**Install or update:** the Docker image is `ghcr.io/rdborg/mediarium:4.0.7` (also `:latest`), for `linux/amd64` and `linux/arm64`. A running Mediarium offers this version under Settings > System, where **Update now** installs it. New here? Start with the [install guide](https://github.com/rdborg/Mediarium/blob/main/docs/INSTALL.md) or [mediarium.app](https://mediarium.app)."
-   },
-   {
-    "t": "v4.0.6",
-    "d": "2026-11-12",
-    "n": "**Install or update:** the Docker image is `ghcr.io/rdborg/mediarium:4.0.6` (also `:latest`), for `linux/amd64` and `linux/arm64`. A running Mediarium offers this version under Settings > System, where **Update now** installs it. New here? Start with the [install guide](https://github.com/rdborg/Mediarium/blob/main/docs/INSTALL.md) or [mediarium.app](https://mediarium.app).\n- A Newznab or Torznab indexer that takes a show's IMDb or TheTVDB id is now asked by id as well as by name, for a season or an episode"
-   },
-   {
-    "t": "v4.0.5",
-    "d": "2026-11-11",
-    "n": "**Install or update:** the Docker image is `ghcr.io/rdborg/mediarium:4.0.5` (also `:latest`), for `linux/amd64` and `linux/arm64`. A running Mediarium offers this version under Settings > System, where **Update now** installs it. New here? Start with the [install guide](https://github.com/rdborg/Mediarium/blob/main/docs/INSTALL.md) or [mediarium.app](https://mediarium.app)."
-   },
-   {
-    "t": "v4.0.4",
-    "d": "2026-11-10",
-    "n": "- Searching for a song written with dots, like S.T.A.Y., found unrelated songs. The dots of an acronym are now dropped before asking the music database (#143, SanketBaraiya).\n**Install or update:** the Docker image is `ghcr.io/rdborg/mediarium:4.0.4` (also `:latest`), for `linux/amd64` and `linux/arm64`. A running Mediarium offers this version under Settings > System, where **Update now** installs it. New here? Start with the [install guide](https://github.com/rdborg/Mediarium/blob/main/docs/INSTALL.md) or "
    }
   ],
   "etag": {
-   "release": "W/\"9a574236489be485ac9c585d1a76c5f0ded652eb585d7d9b1524ee0804ed268d\""
+   "release": "W/\"6d0ef47089d45ed28d80b1241d129629e76c51121b0dd0f7bff70092e3314b8a\""
   },
   "rel_dates": [
+   "2026-12-19",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-06",
    "2026-12-01",
    "2026-11-24",
    "2026-11-22",
@@ -3078,10 +3108,6 @@
    "2026-10-25",
    "2026-10-24",
    "2026-10-23",
-   "2026-10-22",
-   "2026-10-22",
-   "2026-10-22",
-   "2026-10-22",
    "2026-10-22"
   ]
  },
@@ -3189,7 +3215,7 @@
  "thekeny/kvllay": {
   "rel_ver": "v1.0.0-rc.4",
   "rel_pub": "2026-10-26",
-  "rel_days": 51,
+  "rel_days": 55,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -3357,19 +3383,21 @@
   }
  },
  "FranciscoMoretti/chat-js": {
-  "commit_90d": 927,
-  "commit_7d": 62,
+  "commit_90d": 632,
+  "commit_7d": 14,
   "etag": {
-   "release": "W/\"991c03982a38f0a018b6eb2a9cf8ee7ac8ba722e5809fd14a6f842f5e27614bc\"",
-   "security": "\"7a33920d2530592992c402861467081e4f66544720ee98521c0fd1920cd6eb4c\""
+   "release": "W/\"5fd7263a928db849ab301d4e64f50a91f0db2fc9ec2ae04b37e9e22a1bfaea93\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
-  "rel_ver": "chat-js@1.0.0-beta.7",
-  "rel_pub": "2026-12-01",
-  "rel_days": 15,
-  "rel_n90": 14,
+  "rel_ver": "chat-js@1.0.0-beta.8",
+  "rel_pub": "2026-12-02",
+  "rel_days": 18,
+  "rel_n90": 16,
   "rel_pre": true,
   "rel_none": false,
   "rel_dates": [
+   "2026-12-02",
+   "2026-12-02",
    "2026-12-01",
    "2026-11-29",
    "2026-11-29",
@@ -3383,10 +3411,19 @@
    "2026-11-27",
    "2026-11-27",
    "2026-11-27",
-   "2026-11-27",
-   "2026-09-05"
+   "2026-11-27"
   ],
   "rel_notes": [
+   {
+    "t": "chat-js@1.0.0-beta.8",
+    "d": "2026-12-02",
+    "n": "New ChatJS apps use Next.js 16.5.0 and registry 0.2.0-beta.16. Generated pnpm apps and Electron workspaces allow dependencies to install as soon as their versions are published. In the ChatJS reference app, upgrading from 16.3.0 reduced median cold Turbopack compilation time from 11.0 to 9.1 seconds and peak memory from 3.44 to 2.32 GiB across three local runs.\n\n```sh\nnpx chat-js@1.0.0-beta.8 create my-app\n```\n\n[pnpm scaffold change](https://github.com/FranciscoMoretti/chat-js/pull/1063) · [Upgrade and ben"
+   },
+   {
+    "t": "@chat-js/registry@0.2.0-beta.16",
+    "d": "2026-12-02",
+    "n": "The Parallel Responses picker uses a compact switch for choosing multiple models. ChatJS CLI 1.0.0-beta.8 pins this registry for new apps.\n\n[ChatJS release](https://github.com/FranciscoMoretti/chat-js/releases/tag/chat-js%401.0.0-beta.8) · [npm package](https://www.npmjs.com/package/@chat-js/registry/v/0.2.0-beta.16)"
+   },
    {
     "t": "chat-js@1.0.0-beta.7",
     "d": "2026-12-01",
@@ -3426,16 +3463,6 @@
     "t": "@chat-js/registry@0.2.0-beta.13",
     "d": "2026-11-29",
     "n": "ChatJS CLI `1.0.0-beta.4` pins this registry for new apps. The registry uses official EVE 1.6.0 and indexes text imported through upstream history when ChatJS creates new branches.\n\n[EVE upgrade](https://github.com/FranciscoMoretti/chat-js/pull/1053) · [Release verification](https://github.com/FranciscoMoretti/chat-js/actions/runs/46269385118) · [npm package](https://www.npmjs.com/package/@chat-js/registry/v/0.2.0-beta.13)"
-   },
-   {
-    "t": "@chat-js/registry@0.2.0-beta.12",
-    "d": "2026-11-29",
-    "n": "The ChatJS beta CLI pins this registry for new apps. Image Gallery stores generated raster images and SVGs and links back to the conversation branch that produced each result. Tool renderers can opt in to display preliminary outputs with `preliminarySchema`, and tools can declare placement in the composer menu. [Gallery and tool streaming](https://github.com/FranciscoMoretti/chat-js/pull/1050) · [Gallery fixes](https://github.com/FranciscoMoretti/chat-js/pull/1051)\n\n[Release verification](https://github.co"
-   },
-   {
-    "t": "chat-js@1.0.0-beta.2",
-    "d": "2026-11-27",
-    "n": "Create an app with the beta CLI.\n\n```sh\nnpx chat-js@beta create my-app\n```\n\nThis CLI pins `@chat-js/registry@0.2.0-beta.11`. New apps include fixes for Electron imports, conversation recovery, compaction billing attribution, and project navigation. Deep Research can turn a successful source search into a downloadable Markdown report and preserve access after reload. [CLI and tooling](https://github.com/FranciscoMoretti/chat-js/pull/1037) · [App fixes](https://github.com/FranciscoMoretti/chat-js/pull/1038) "
    }
   ],
   "sec_n": 0,
@@ -3450,11 +3477,11 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
-   "security": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
    "contrib": "20261120",
    "lang": "20261120"
   }
@@ -3466,7 +3493,7 @@
   },
   "rel_ver": "v0.1.1",
   "rel_pub": "2026-11-18",
-  "rel_days": 28,
+  "rel_days": 32,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3576,7 +3603,7 @@
   },
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-11-29",
-  "rel_days": 17,
+  "rel_days": 21,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3607,6 +3634,269 @@
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"
+  }
+ },
+ "L1agushka/alrosa-it": {
+  "etag": {
+   "release": "W/\"863d9d518aeffd2bf70d24da9f87cdab33d7088760503cf0c2db3b1758fc0944\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-16"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.0.0",
+    "d": "2026-12-16",
+    "n": "Первый релиз Migration Desk для защиты учебного проекта по кейсу АЛРОСА ИТ.\n\n- Импорт CSV/XLSX, критерии подразделений, волны перехода и отчёт с причинами задержек.\n- Личный реестр и правила ПО для каждого гостя. Правки и пересчёт сохраняются в истории проверок.\n- Ассистент с цитатами из докум"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 54,
+   "JavaScript": 33,
+   "CSS": 10,
+   "TypeScript": 2,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "AmitXShukla/GeneralLedger": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 94,
+   "SCSS": 6
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "raphaelgaeta/Acrux": {
+  "etag": {
+   "release": "W/\"cf39cb6a7c00391a7173f8facab2f08a822c29535eb1af8cb297509c355bfd26\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.4.1",
+  "rel_pub": "2026-12-15",
+  "rel_days": 5,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-15",
+   "2026-12-15",
+   "2026-12-05",
+   "2026-11-18",
+   "2026-11-17",
+   "2026-11-16",
+   "2026-11-11",
+   "2026-11-10",
+   "2026-11-08"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.4.1",
+    "d": "2026-12-15",
+    "n": "CSV, Excel and SQLite files; `uninstall.sh`, next to it, removes it. No\nitem to the right-click menu of Parquet, CSV, xlsx and SQLite files\nRedistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe),"
+   },
+   {
+    "t": "v0.4.0",
+    "d": "2026-12-15",
+    "n": "CSV, Excel and SQLite files; `uninstall.sh`, next to it, removes it. No\nRedistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe),"
+   },
+   {
+    "t": "v0.3.3",
+    "d": "2026-12-05",
+    "n": "CSV, Excel and SQLite files; `uninstall.sh`, next to it, removes it. No\nRedistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe),"
+   },
+   {
+    "t": "v0.3.2",
+    "d": "2026-11-18",
+    "n": "CSV, Excel and SQLite files; `uninstall.sh`, next to it, removes it. No\nRedistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe),"
+   },
+   {
+    "t": "v0.3.1",
+    "d": "2026-11-17",
+    "n": "CSV, Excel and SQLite files; `uninstall.sh`, next to it, removes it. No\nRedistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe),"
+   },
+   {
+    "t": "v0.3.0",
+    "d": "2026-11-16",
+    "n": "CSV, Excel and SQLite files; `uninstall.sh`, next to it, removes it. No\nRedistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe),\n* A benchmark against pandas, Polars and DuckDB by @raphaelgaeta in https://github.com/raphaelgaeta/Acrux/pull/21\n* feat: choose the xlsx sheet or the SQLite table in the Avalonia app by @raphaelgaeta in https://github.com/raphaelgaeta/Acrux/pull/28"
+   },
+   {
+    "t": "v0.2.1",
+    "d": "2026-11-11",
+    "n": "Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe),"
+   },
+   {
+    "t": "v0.2.0",
+    "d": "2026-11-10",
+    "n": "Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe),"
+   },
+   {
+    "t": "v0.1.0",
+    "d": "2026-11-08",
+    "n": "Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe),\n* Acrux.Cli and a core that runs on Linux: formats by content, SQLite, honest dates by @raphaelgaeta in https://github.com/raphaelgaeta/Acrux/pull/2"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C#": 71,
+   "Python": 15,
+   "Shell": 6,
+   "PowerShell": 4,
+   "Inno Setup": 3
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "jehankumar/MCP-Task-Manager-Agent": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 59,
+   "HTML": 41
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "glinbor-studio/holgura": {
+  "etag": {
+   "release": "W/\"e90fc60bc5323b74c4f6255c61449c4cf689fcc760e6ee7ff6f2021402714674\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.2.1",
+  "rel_pub": "2026-12-06",
+  "rel_days": 14,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-06",
+   "2026-12-06",
+   "2026-11-28",
+   "2026-11-27",
+   "2026-11-27",
+   "2026-11-27",
+   "2026-11-27",
+   "2026-11-27"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.2.1",
+    "d": "2026-12-06",
+    "n": "## Firma\n\nAPK firmado con la clave de Holgura. Huella SHA-256 del certificado: `93aa3a7aa18eccbde21e21d02ebc6f7a86f1184c52ac9986fafc859da6b7f6d0`\n\n## Privacidad\n\nEsta versión **no tiene permiso de internet ni de red**: no puede enviar datos a ningún sitio.\n\nPermisos que declara el APK (leídos con `aapt2` al compilar):\n\n- `android.permission.USE_BIOMETRIC`\n- `android.permission.USE_FINGERPRINT`\n- `app.holgura.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`\n\n\n<!-- Release notes generated using configuration in ."
+   },
+   {
+    "t": "v0.2.0",
+    "d": "2026-12-06",
+    "n": "## Firma\n\nAPK firmado con la clave de Holgura. Huella SHA-256 del certificado: `93aa3a7aa18eccbde21e21d02ebc6f7a86f1184c52ac9986fafc859da6b7f6d0`\n\n## Privacidad\n\nEsta versión **no tiene permiso de internet ni de red**: no puede enviar datos a ningún sitio.\n\nPermisos que declara el APK (leídos con `aapt2` al compilar):\n\n- `android.permission.USE_BIOMETRIC`\n- `android.permission.USE_FINGERPRINT`\n- `app.holgura.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`\n\n\n<!-- Release notes generated using configuration in ."
+   },
+   {
+    "t": "v0.1.5",
+    "d": "2026-11-28",
+    "n": "## Firma\n\nAPK firmado con la clave de Holgura. Huella SHA-256 del certificado: `93aa3a7aa18eccbde21e21d02ebc6f7a86f1184c52ac9986fafc859da6b7f6d0`\n\n## Privacidad\n\nEsta versión **no tiene permiso de internet ni de red**: no puede enviar datos a ningún sitio.\n\nPermisos que declara el APK (leídos con `aapt2` al compilar):\n\n- `android.permission.USE_BIOMETRIC`\n- `android.permission.USE_FINGERPRINT`\n- `app.holgura.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`\n\n\n<!-- Release notes generated using configuration in ."
+   },
+   {
+    "t": "v0.1.4",
+    "d": "2026-11-27",
+    "n": "## Firma\n\nAPK firmado con la clave de Holgura. Huella SHA-256 del certificado: `93aa3a7aa18eccbde21e21d02ebc6f7a86f1184c52ac9986fafc859da6b7f6d0`\n\n## Privacidad\n\nEsta versión **no tiene permiso de internet ni de red**: no puede enviar datos a ningún sitio.\n\nPermisos que declara el APK (leídos con `aapt2` al compilar):\n\n- `android.permission.USE_BIOMETRIC`\n- `android.permission.USE_FINGERPRINT`\n- `app.holgura.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`\n\n\n<!-- Release notes generated using configuration in ."
+   },
+   {
+    "t": "v0.1.3",
+    "d": "2026-11-27",
+    "n": "## Firma\n\nAPK firmado con la clave de Holgura. Huella SHA-256 del certificado: `93aa3a7aa18eccbde21e21d02ebc6f7a86f1184c52ac9986fafc859da6b7f6d0`\n\n## Privacidad\n\nEsta versión **no tiene permiso de internet ni de red**: no puede enviar datos a ningún sitio.\n\nPermisos que declara el APK (leídos con `aapt2` al compilar):\n\n- `android.permission.USE_BIOMETRIC`\n- `android.permission.USE_FINGERPRINT`\n- `app.holgura.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`\n\n\n<!-- Release notes generated using configuration in ."
+   },
+   {
+    "t": "v0.1.2",
+    "d": "2026-11-27",
+    "n": "## Privacidad\n\nEsta versión **no tiene permiso de internet ni de red**: no puede enviar datos a ningún sitio.\n\nPermisos que declara el APK (leídos con `aapt2` al compilar):\n\n- `android.permission.USE_BIOMETRIC`\n- `android.permission.USE_FINGERPRINT`\n- `app.holgura.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`\n\n\n<!-- Release notes generated using configuration in .github/release.yml at 15d22ec3a7e6b1abc866fce25bddc20b821084e9 -->\n\n## What's Changed\n### Novedades\n* feat: merge the payroll split into Destinos, "
+   },
+   {
+    "t": "v0.1.1",
+    "d": "2026-11-27",
+    "n": "<!-- Release notes generated using configuration in .github/release.yml at 3ed8365b18e90066341445eb0d270b957b1f4102 -->\n\n## What's Changed\n### Novedades\n* feat: payroll screen, own keypad, status bar insets, new logo and cleanup by @Glinbor10 in https://github.com/Glinbor10/holgura/pull/7\n### Otros cambios\n* docs: redesign README and fix BOM in config files by @Glinbor10 in https://github.com/Glinbor10/holgura/pull/3\n\n\n**Full Changelog**: https://github.com/Glinbor10/holgura/compare/v0.1.0...v0.1.1"
+   },
+   {
+    "t": "v0.1.0",
+    "d": "2026-11-27",
+    "n": "<!-- Release notes generated using configuration in .github/release.yml at 06513ec143268437a0a3b95233d0a6633c128b38 -->\n\n## What's Changed\n### Otros cambios\n* feat: initial import of Holgura by @Glinbor10 in https://github.com/Glinbor10/holgura/pull/1\n* ci: build the APK only on releases and speed up PR checks by @Glinbor10 in https://github.com/Glinbor10/holgura/pull/2\n\n## New Contributors\n* @Glinbor10 made their first contribution in https://github.com/Glinbor10/holgura/pull/1\n\n**Full Changelog**: https:/"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 94,
+   "Java": 3,
+   "Shell": 2,
+   "HTML": 1,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

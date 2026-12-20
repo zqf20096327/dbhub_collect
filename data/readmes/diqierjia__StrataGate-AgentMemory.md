@@ -4,8 +4,6 @@
 
 # StrataGate
 
-Project source, releases, and issues are available on [GitHub](https://github.com/diqierjia/StrataGate-AgentMemory). [Gitee](https://gitee.com/diqier4123/StrataGate-AgentMemory) remains a synchronized repository.
-
 ### Recent conversations stay detailed. Older memories grow more concise.
 
 StrataGate is a cross-session memory plugin for DeepSeek Harness. Daily notes help resume recent work, layered conversation memory preserves historical detail that can be expanded, and long-term Events and the topic directory retain important information and help locate its sources. The knowledge graph, semantic vector retrieval, and reranking can be enabled as needed.
@@ -162,6 +160,8 @@ The DeepSeek Harness plugin seals a memory Block every **6 complete turns** by d
 The model summarizes L0–L2 while deterministic rules generate L3/L4—**none of these views overwrites L5 source records**. As new ready Blocks accumulate, older Blocks decay to lighter views by default; the agent can expand sources when details are needed, and users can manually pick a display level that takes priority over automatic compression and resets that Block's decay anchor.
 
 ![StrataGate Conversation memory UI: stacked memory Blocks thinning for older turns, L0–L5 depth bar, and original-text expansion](docs/assets/stratagate-market-conversation.png)
+
+Background memory requests use `purpose: 'stratagate-memory'`, distinct from host compaction. When using billion-context or another context compression plugin alongside StrataGate, let only one handle single-session context compression; for example, keep billion-context enabled and turn off automatic Conversation memory folding in StrataGate while retaining long-term memory and recall.
 
 See [L3/L4 pruning rules, decay formula, default schedule, and manual selection](docs/MEMORY_DETAILS.md#conversation-memory) (and [Architecture](docs/ARCHITECTURE.md)).
 

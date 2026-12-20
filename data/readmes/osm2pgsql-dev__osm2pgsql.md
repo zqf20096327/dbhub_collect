@@ -47,7 +47,6 @@ to configure and build itself.
 
 Required libraries are
 
-* [CLI11](https://github.com/CLIUtils/CLI11)
 * [expat](https://libexpat.github.io/)
 * [proj](https://proj.org/)
 * [bzip2](http://www.bzip.org/)
@@ -60,14 +59,15 @@ Required libraries are
 * [potrace](https://potrace.sourceforge.net/) (optional, for generalization only)
 * [Python](https://python.org/) (only for running tests)
 * [Psycopg](https://www.psycopg.org/) (only for running tests)
+* [protozero](https://github.com/mapbox/protozero) (>= 1.6.3)
 
 The following libraries are included in the `contrib` directory. You can build
 with other versions of those libraries (set the `EXTERNAL_*libname*` CMake
 option to `ON`) but make sure you are using a compatible version:
 
+* [CLI11](https://github.com/CLIUtils/CLI11)
 * [fmt](https://fmt.dev/) (>= 7.1.3)
 * [libosmium](https://osmcode.org/libosmium/) (>= 2.17.0)
-* [protozero](https://github.com/mapbox/protozero) (>= 1.6.3)
 
 It also requires access to a database server running
 [PostgreSQL](https://www.postgresql.org/) (version 12+ works, 14+ strongly
@@ -87,7 +87,8 @@ On a Debian or Ubuntu system, this can be done with:
 ```sh
 sudo apt-get install make cmake g++ libboost-dev \
   libexpat1-dev zlib1g-dev libpotrace-dev \
-  libopencv-dev libbz2-dev libpq-dev libproj-dev lua5.3 liblua5.3-dev \
+  libopencv-dev libbz2-dev libpq-dev libproj-dev libprotozero-dev \
+  lua5.4 liblua5.4-dev \
   pandoc nlohmann-json3-dev pyosmium
 ```
 
@@ -97,7 +98,7 @@ On a Fedora system, use
 sudo dnf install cmake make gcc-c++ libtool boost-devel bzip2-devel \
   expat-devel fmt-devel json-devel libpq-devel lua-devel zlib-devel \
   potrace-devel opencv-devel python3-osmium \
-  postgresql-devel proj-devel proj-epsg pandoc
+  postgresql-devel proj-devel proj-epsg protozero-devel pandoc
 ```
 
 On RedHat / CentOS first run `sudo yum install epel-release` then install
@@ -106,14 +107,15 @@ dependencies with:
 ```sh
 sudo yum install cmake make gcc-c++ boost-devel expat-devel zlib-devel \
   potrace-devel opencv-devel json-devel python3-osmium \
-  bzip2-devel postgresql-devel proj-devel proj-epsg lua-devel pandoc
+  bzip2-devel postgresql-devel proj-devel proj-epsg protozero-devel \
+  lua-devel pandoc
 ```
 
 On a FreeBSD system, use
 
 ```sh
 pkg install devel/cmake devel/boost-libs textproc/expat2 \
-  databases/postgresql94-client graphics/proj lang/lua52
+  databases/postgresql94-client graphics/proj lang/lua54
 ```
 
 On Alpine, use
@@ -121,7 +123,7 @@ On Alpine, use
 ```sh
 apk --update-cache add cmake make g++ nlohmann-json \
   postgresql-dev boost-dev expat-dev bzip2-dev zlib-dev \
-  libpq proj-dev lua5.3-dev luajit-dev
+  libpq proj-dev lua5.4-dev luajit-dev
 ```
 
 Once dependencies are installed, use CMake to build the Makefiles in a separate

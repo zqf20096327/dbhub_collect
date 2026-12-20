@@ -165,10 +165,11 @@ Commands:
     reset                Roll back all migrations
     status               Dump the migration status for the current DB
     version              Print the current version of the database
+    init                 Create the migrations directory with a starter SQL migration
     create NAME [sql|go] Creates new migration file with the current timestamp
     env                  Print the current Goose environment configuration
     fix                  Apply sequential ordering to migrations
-    validate             Check migration files without running them
+    validate             Check migration file structure, not SQL queries
 ```
 
 </details>
@@ -497,6 +498,10 @@ func Down(tx *sql.Tx) error {
 
 Note that Go migration files must begin with a numeric value, followed by an underscore, and must
 not end with `*_test.go`.
+
+A custom binary can also run the `validate` command without a database connection, for example
+`goose.RunContext(ctx, "validate", nil, dir)`. It parses each SQL migration and checks that each Go
+migration file in `dir` is registered in the binary.
 
 # Hybrid Versioning
 

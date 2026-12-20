@@ -29,10 +29,10 @@
  },
  "valeriansaliou/sonic": {
   "commit_7d": 0,
-  "commit_90d": 249,
+  "commit_90d": 68,
   "rel_ver": "v1.10.2",
   "rel_pub": "2026-10-05",
-  "rel_days": 72,
+  "rel_days": 76,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -41,7 +41,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 43,
-  "enriched_at": "20261208",
+  "enriched_at": "20261220",
   "lang": {
    "Rust": 97,
    "Shell": 3,
@@ -50,22 +50,18 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261111",
-   "release": "20261111",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261208"
   },
   "etag": {
-   "release": "W/\"df664e42c4c2241f36ce70592cea10f2c3ea8ad25df010a84f67a7c0f69890e2\"",
+   "release": "W/\"19d6194b7ac531e3d5d360e45f9b85d625d099308e698c21fd792254fc9b502b\"",
    "security": "\"6c676c1c9567643c362ff6e337077f8ce92347c6e658c6497517c844c5d805b0\""
   },
   "rel_dates": [
    "2026-10-05",
    "2026-09-25",
-   "2026-09-21",
-   "2026-09-15",
-   "2026-09-15",
-   "2026-08-16",
-   "2026-08-16"
+   "2026-09-21"
   ],
   "rel_notes": [
    {
@@ -106,12 +102,12 @@
   ]
  },
  "Worklenz/worklenz": {
-  "commit_7d": 31,
-  "commit_90d": 900,
-  "rel_ver": "v3.4.4",
-  "rel_pub": "2026-11-26",
-  "rel_days": 20,
-  "rel_n90": 10,
+  "commit_7d": 0,
+  "commit_90d": 905,
+  "rel_ver": "v3.4.6",
+  "rel_pub": "2026-12-10",
+  "rel_days": 10,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 30,
@@ -128,7 +124,7 @@
    "GHSA-pg75-fvgr-6p9j(-,high)"
   ],
   "contrib_n": 17,
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "lang": {
    "TypeScript": 64,
    "JavaScript": 24,
@@ -138,11 +134,21 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "v3.4.6",
+    "d": "2026-12-10",
+    "n": "**Before upgrading**, stop all application writers, back up the database and object storage, and verify the backups. Review the [Docker setup guide](https://github.com/Worklenz/worklenz/blob/v3.4.6/DOCKER_SETUP.md#database-migrations-and-upgrades) before starting the new version.\nThis release adds no new database migrations since v3.4.5, and the fix needs no manual database changes. If you are upgrading from an earlier version, Docker Compose deployments run pending migrations before the backend starts. Oth"
+   },
+   {
+    "t": "v3.4.5",
+    "d": "2026-12-07",
+    "n": "**Before upgrading**, stop all application writers, back up the database and object storage, and verify the backups. Review the [Docker setup guide](https://github.com/Worklenz/worklenz/blob/v3.4.5/DOCKER_SETUP.md#database-migrations-and-upgrades) before starting the new version.\nThis release adds 16 database migrations. Docker Compose deployments run them before the backend starts. Other deployments should run `npm run migrate:up` in `worklenz-backend` before starting the new version. They include:\n### Dat"
+   },
    {
     "t": "v3.4.4",
     "d": "2026-11-26",
@@ -182,23 +188,15 @@
     "t": "v3.2.1",
     "d": "2026-10-19",
     "n": "## What's Changed\r\n\r\n### Fixes\r\n- Fixed issues with self-hosted licensing, duplicate team members, and copying invitation links. ([#579](https://github.com/Worklenz/worklenz/pull/579))\r\n\r\n### Dependency Updates\r\nUpdated backend dependencies:\r\n- compression: 1.8.1 → 1.8.2 ([[#501](https://github.com/Worklenz/worklenz/pull/501)](https://github.com/Worklenz/worklenz/pull/501))\r\n- axios: 1.16.1 → 1.20.0 ([[#500](https://github.com/Worklenz/worklenz/pull/500)](https://github.com/Worklenz/worklenz/pull/500))\r"
-   },
-   {
-    "t": "v3.2.0",
-    "d": "2026-10-08",
-    "n": "1. Back up your PostgreSQL database and existing object storage data."
-   },
-   {
-    "t": "v3.1.0",
-    "d": "2026-09-25",
-    "n": "- Independent directories containing their own backend routes, database migrations, frontend UI components, and state management.\n- Reuses the core backend's compiled modules and PostgreSQL connection pool, ensuring optimal resource usage with zero duplicate connection overhead.\n- **Isolated Addon Database Migrations**:\n- Each addon tracks its schema in a dedicated tracking table (e.g. `pgmigrations_<addon_id>`), guaranteeing zero interference with the core database schema.\n- Scoped PostgreSQL constraint gu"
    }
   ],
   "etag": {
-   "release": "W/\"86acbbd3c7698106063f5e47f05708515a94b8eb2f2c050f0ffcaf35e11b9275\"",
-   "security": "W/\"39374459250b3e4e2bc78e92293080d87a240d71124e67bd83f15c4c72c918c0\""
+   "release": "W/\"a062059e391f806c3b693673568e73d40efe55440c73df1ce1e5f5d91e7577de\"",
+   "security": "W/\"61f8ac09822a9af578c7fd3e13189186003340f603506eb2c63405200534a841\""
   },
   "rel_dates": [
+   "2026-12-10",
+   "2026-12-07",
    "2026-11-26",
    "2026-11-23",
    "2026-11-19",
@@ -266,7 +264,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.73.0",
   "rel_pub": "2023-07-09",
-  "rel_days": 1256,
+  "rel_days": 1260,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -282,12 +280,12 @@
    "Shell": 18,
    "Go Template": 3
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "etag": {
-   "security": "W/\"93acfbcac02925fe77e426b727af9279e72d7e028aaeb33f3fa4ada76a8369a4\""
+   "security": "W/\"3c978b5bcd978dbcbd7856bf07d2075ff20983a9471ff01e7e533a8ad01eb914\""
   },
   "dim_ts": {
-   "security": "20261205"
+   "security": "20261220"
   }
  },
  "TongchengOpenSource/ckibana": {
@@ -295,7 +293,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.5",
   "rel_pub": "2024-08-29",
-  "rel_days": 839,
+  "rel_days": 843,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -310,7 +308,7 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261103",
+  "enriched_at": "20261220",
   "rel_notes": [
    {
     "t": "v1.0.5",
@@ -329,16 +327,20 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261103",
-   "release": "20261103"
-  }
+   "commit": "20261220",
+   "release": "20261220"
+  },
+  "etag": {
+   "release": "W/\"6aab9ebe4f4cd115e8ec8b4cb397baf4aace25f9590a95f3e01ad76bbf0858db\""
+  },
+  "rel_dates": []
  },
  "rap2hpoutre/pg-anonymizer": {
   "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v0.8.1",
   "rel_pub": "2024-02-13",
-  "rel_days": 1037,
+  "rel_days": 1041,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -439,7 +441,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.18.0",
   "rel_pub": "2024-08-18",
-  "rel_days": 850,
+  "rel_days": 854,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -466,7 +468,7 @@
   "commit_7d": 16,
   "rel_ver": "v0.2.1",
   "rel_pub": "2026-11-25",
-  "rel_days": 24,
+  "rel_days": 25,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -581,7 +583,7 @@
   "commit_7d": 0,
   "rel_ver": "3.0.0",
   "rel_pub": "2026-03-16",
-  "rel_days": 275,
+  "rel_days": 279,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -622,7 +624,7 @@
   "commit_7d": 0,
   "rel_ver": "0.1.0",
   "rel_pub": "2020-08-08",
-  "rel_days": 2321,
+  "rel_days": 2325,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -688,12 +690,12 @@
   "enriched_at": "20260927"
  },
  "nextras/migrations": {
-  "commit_90d": 10,
+  "commit_90d": 25,
   "commit_7d": 0,
-  "rel_ver": "v3.5.0",
-  "rel_pub": "2026-01-13",
-  "rel_days": 337,
-  "rel_n90": 0,
+  "rel_ver": "v3.6.0",
+  "rel_pub": "2026-11-04",
+  "rel_days": 46,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -707,8 +709,13 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261104",
+  "enriched_at": "20261220",
   "rel_notes": [
+   {
+    "t": "v3.6.0",
+    "d": "2026-11-04",
+    "n": "- fix Doctrine ORM 3 structure diffs dropping all unmapped tables and sequences, including the migrations table (reported by @ondraondra81 in https://github.com/nextras/migrations/issues/158). Generated migrations now never drop tables or sequences that are not mapped to entities, as with ORM 2, so tables of removed entities have to be dropped manually. On ORM 3, foreign keys from mapped to unmapped tables are still dropped.\n- add support for nette/di 3.1 and 3.2, including dynamic parameters in `dir` and g"
+   },
    {
     "t": "v3.5.0",
     "d": "2026-01-13",
@@ -726,9 +733,15 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261104",
-   "release": "20261104"
-  }
+   "commit": "20261220",
+   "release": "20261220"
+  },
+  "etag": {
+   "release": "W/\"a1185e86aeadb029fb38337070389686ec29f60932d2a98a291f525fe5382474\""
+  },
+  "rel_dates": [
+   "2026-11-04"
+  ]
  },
  "overmind1980/oeasy-linux-tutorial": {
   "rel_ver": null,
@@ -769,7 +782,7 @@
  "Tomiwa-Ot/e-commerce": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-04-18",
-  "rel_days": 1703,
+  "rel_days": 1707,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -790,7 +803,7 @@
  "kangvcar/GeekMovie": {
   "rel_ver": "v5.01",
   "rel_pub": "2019-03-28",
-  "rel_days": 2820,
+  "rel_days": 2824,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -864,7 +877,7 @@
  "nedap/mysql-binuuid-rails": {
   "rel_ver": "v1.3.0",
   "rel_pub": "2021-04-13",
-  "rel_days": 2073,
+  "rel_days": 2077,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -882,7 +895,7 @@
  "otavia-projects/otavia": {
   "rel_ver": "v0.4.5",
   "rel_pub": "2024-09-16",
-  "rel_days": 821,
+  "rel_days": 825,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -903,7 +916,7 @@
  "tylercollier/openresync": {
   "rel_ver": "v0.4.0-alpha",
   "rel_pub": "2022-08-13",
-  "rel_days": 1586,
+  "rel_days": 1590,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -924,7 +937,7 @@
  "clb21565/mobileOG-db": {
   "rel_ver": "beatrix-1.0-alpha",
   "rel_pub": "2021-06-28",
-  "rel_days": 1997,
+  "rel_days": 2001,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -957,7 +970,7 @@
  "ichtrojan/essential-kit": {
   "rel_ver": "v0.3",
   "rel_pub": "2018-01-30",
-  "rel_days": 3242,
+  "rel_days": 3246,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -993,7 +1006,7 @@
  "seralexeev/sqlc-typescript": {
   "rel_ver": "v0.0.24",
   "rel_pub": "2025-03-02",
-  "rel_days": 654,
+  "rel_days": 658,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1109,7 +1122,7 @@
  "jegelstaff/formulize": {
   "rel_ver": "v8.21",
   "rel_pub": "2026-08-20",
-  "rel_days": 118,
+  "rel_days": 122,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1130,7 +1143,7 @@
  "pgElephant/pgBalancer": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2025-10-29",
-  "rel_days": 413,
+  "rel_days": 417,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1151,7 +1164,7 @@
  "mistachkin/eagle": {
   "rel_ver": "release-1.0-beta-55",
   "rel_pub": "2024-08-15",
-  "rel_days": 853,
+  "rel_days": 857,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1172,7 +1185,7 @@
  "kivS/lite-queen": {
   "rel_ver": "v0.0.1",
   "rel_pub": "2024-10-19",
-  "rel_days": 788,
+  "rel_days": 792,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1285,7 +1298,7 @@
  "cwt/neosqlite": {
   "rel_ver": "v1.16.3",
   "rel_pub": "2026-09-15",
-  "rel_days": 92,
+  "rel_days": 96,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -1337,7 +1350,7 @@
  "surftimer/SurfTimer-Web-Stats": {
   "rel_ver": "v2.13",
   "rel_pub": "2022-12-12",
-  "rel_days": 1465,
+  "rel_days": 1469,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1369,7 +1382,7 @@
  "pknu-wap/WAG": {
   "rel_ver": "v1.1.4",
   "rel_pub": "2025-02-02",
-  "rel_days": 682,
+  "rel_days": 686,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1423,7 +1436,7 @@
  "DEADSEC-SECURITY/family-vault": {
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-03-03",
-  "rel_days": 288,
+  "rel_days": 292,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1520,7 +1533,7 @@
  "johnnyoshika/mcp-server-sqlite-npx": {
   "rel_ver": "v0.8.0",
   "rel_pub": "2025-10-25",
-  "rel_days": 417,
+  "rel_days": 421,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1538,7 +1551,7 @@
  "hitesh22rana/chronoverse": {
   "rel_ver": "v1.6.2",
   "rel_pub": "2026-09-12",
-  "rel_days": 95,
+  "rel_days": 99,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -1615,7 +1628,7 @@
  "gosom/gosql2pc": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2023-03-25",
-  "rel_days": 1362,
+  "rel_days": 1366,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1654,7 +1667,7 @@
  "austinheap/laravel-database-influxdb": {
   "rel_ver": "v0.1.8",
   "rel_pub": "2018-03-03",
-  "rel_days": 3210,
+  "rel_days": 3214,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1671,7 +1684,7 @@
  "Pixelshaped/flat-mapper-bundle": {
   "rel_ver": "2.4.0",
   "rel_pub": "2026-02-16",
-  "rel_days": 303,
+  "rel_days": 307,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1794,7 +1807,7 @@
  "achi777/db-tool": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-08-19",
-  "rel_days": 119,
+  "rel_days": 123,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1878,7 +1891,7 @@
  "hyvor/laravel-json-meta": {
   "rel_ver": "1.0.1",
   "rel_pub": "2024-05-02",
-  "rel_days": 958,
+  "rel_days": 962,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1895,7 +1908,7 @@
  "bocaletto-luca/Movies-Database": {
   "rel_ver": "v0.9.0",
   "rel_pub": "2025-07-03",
-  "rel_days": 531,
+  "rel_days": 535,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2008,7 +2021,7 @@
  "oelna/microblog": {
   "rel_ver": "v2.2",
   "rel_pub": "2023-09-29",
-  "rel_days": 1174,
+  "rel_days": 1178,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2072,7 +2085,7 @@
  "EternalNight996/memory-eternal": {
   "rel_ver": "v0.61.9",
   "rel_pub": "2026-12-11",
-  "rel_days": 5,
+  "rel_days": 9,
   "rel_n90": 28,
   "rel_pre": false,
   "rel_none": false,
@@ -2638,7 +2651,7 @@
  "everest-an/Awareness-Market": {
   "rel_ver": "v0.12.5",
   "rel_pub": "2026-08-27",
-  "rel_days": 111,
+  "rel_days": 115,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -2664,7 +2677,7 @@
  "KoninMikhail/workhold-durable-work-queue": {
   "rel_ver": "v1.0.4",
   "rel_pub": "2026-10-10",
-  "rel_days": 67,
+  "rel_days": 71,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -2733,7 +2746,7 @@
    "release": "W/\"e0b53c18d631c9f6fa2dfdabb2c67eaf18c18b0c50b25fa43b1bef7eb90d30c1\""
   },
   "rel_pub": "2026-11-09",
-  "rel_days": 40,
+  "rel_days": 41,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_dates": [
@@ -2768,7 +2781,7 @@
  "themartz90/folderhug": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-10-16",
-  "rel_days": 61,
+  "rel_days": 65,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -2872,7 +2885,7 @@
  "saanuregh/dgopher": {
   "rel_ver": "v0.11.0",
   "rel_pub": "2026-12-10",
-  "rel_days": 9,
+  "rel_days": 10,
   "rel_n90": 21,
   "rel_pre": false,
   "rel_none": false,
@@ -3024,7 +3037,7 @@
   "commit_7d": 11,
   "rel_ver": "v2.31.1",
   "rel_pub": "2026-12-15",
-  "rel_days": 1,
+  "rel_days": 5,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -3143,7 +3156,7 @@
   },
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-11-07",
-  "rel_days": 39,
+  "rel_days": 43,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3213,7 +3226,7 @@
   },
   "rel_ver": "v1.10.0",
   "rel_pub": "2026-11-09",
-  "rel_days": 37,
+  "rel_days": 41,
   "rel_n90": 24,
   "rel_pre": false,
   "rel_none": false,
@@ -3348,7 +3361,7 @@
   },
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 33,
+  "rel_days": 37,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3480,5 +3493,190 @@
    "lang": "20261201"
   },
   "rel_n90": 0
+ },
+ "StanislavV01/pdfctx": {
+  "commit_90d": 111,
+  "commit_7d": 20,
+  "etag": {
+   "release": "W/\"8c66171b6f1621397b8a58a39806cff2cf6c103095227880993a54e30ea8ee1c\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.4.1",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-14",
+   "2026-12-13",
+   "2026-12-12"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.4.1",
+    "d": "2026-12-14",
+    "n": "**Table headers across page breaks.** A table that continues on the next page without repeating its header now keeps the header from the previous page, so its rows are indexed as `Debt premiums | 2018: 302` instead of `col1: 302`.\r\n\r\n- Fires on 37 of 8,865 tables in the 84 FinanceBench filings; spot checks gave the right years.\r\n- Retrieval (corpus scope, 150 questions, fresh index): recall@3/5/10 unchanged.\r\n\r\n`pip install -U pdfctx`"
+   },
+   {
+    "t": "v0.4.0",
+    "d": "2026-12-13",
+    "n": "**pdfctx v0.4.0: an agent using pdfctx answers FinanceBench as well as PageIndex, with no model at indexing time.**\r\n\r\nHeld-out FinanceBench (67 questions), same answering model (gpt-6.2-sol) and grader for every system:\r\n\r\n| setting | system | strict | lenient (Mafin/PageIndex criteria) | tool calls | tokens / question |\r\n|---|---|---|---|---|---|\r\n| told the filing | **pdfctx** | **0.776** | **0.970** | 2.2 | 11.5k |\r\n| told the filing | PageIndex 0.8.11 | 0.776 | 0.970 | – | – |\r\n| all 84 filings | *"
+   },
+   {
+    "t": "v0.2.0",
+    "d": "2026-12-12",
+    "n": "Document retrieval for AI agents: navigate, search and cite long documents.\r\n\r\n## Highlights\r\n- **Every format:** PDF, Word, PowerPoint, HTML, Markdown and text, plus an optional Docling backend for scans (`pdfctx[docling]`).\r\n- **Multi-document search:** document cards and routing. FinanceBench, all 84 filings: evidence page in the top 10 for 50% of questions (21% in v0.1).\r\n- **Whole-document reading:** `plan_read` and `read_chunk` for \"list every…\" questions; optional `ask_document` with an Anthropic o"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 85,
+   "TypeScript": 10,
+   "HTML": 3,
+   "Shell": 1,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Hazrat-Ali9/PostgreSQL-Integration": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "AdamBien/zdb": {
+  "etag": {
+   "release": "W/\"5fa9a2931be4101198d50fbdafc4b0f75d3d444f1aa493506bcd938bd958f65e\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v2026.12.17.02.9",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-19",
+   "2026-12-19",
+   "2026-12-19",
+   "2026-12-18",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "rel_notes": [
+   {
+    "t": "v2026.12.17.02.9",
+    "d": "2026-12-19",
+    "n": "**Full Changelog**: https://github.com/AdamBien/zdb/compare/v2026.12.17.02.8...v2026.12.17.02.9"
+   },
+   {
+    "t": "v2026.12.17.02.8",
+    "d": "2026-12-19",
+    "n": "**Full Changelog**: https://github.com/AdamBien/zdb/compare/v2026.12.17.02.7...v2026.12.17.02.8"
+   },
+   {
+    "t": "v2026.12.17.02.7",
+    "d": "2026-12-19",
+    "n": "**Full Changelog**: https://github.com/AdamBien/zdb/compare/v2026.12.17.02.6...v2026.12.17.02.7"
+   },
+   {
+    "t": "v2026.12.17.02.6",
+    "d": "2026-12-18",
+    "n": "**Full Changelog**: https://github.com/AdamBien/zdb/compare/v2026.12.17.02.5...v2026.12.17.02.6"
+   },
+   {
+    "t": "v2026.12.17.02.5",
+    "d": "2026-12-17",
+    "n": "**Full Changelog**: https://github.com/AdamBien/zdb/compare/v2026.12.17.01.4...v2026.12.17.02.5"
+   },
+   {
+    "t": "v2026.12.17.01.4",
+    "d": "2026-12-17",
+    "n": "**Full Changelog**: https://github.com/AdamBien/zdb/compare/v2026.12.17.01.3...v2026.12.17.01.4"
+   },
+   {
+    "t": "v2026.12.17.01.3",
+    "d": "2026-12-17",
+    "n": "**Full Changelog**: https://github.com/AdamBien/zdb/compare/v2026.12.17.01.2...v2026.12.17.01.3"
+   },
+   {
+    "t": "v2026.12.17.01.2",
+    "d": "2026-12-17",
+    "n": "**Full Changelog**: https://github.com/AdamBien/zdb/commits/v2026.12.17.01.2"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "cosolar/minispeed": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Vue": 58,
+   "Python": 30,
+   "CSS": 7,
+   "JavaScript": 5,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

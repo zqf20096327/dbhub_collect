@@ -122,6 +122,21 @@ sync_binlog = 0
 innodb_flush_log_at_trx_commit = 0
 ```
 
+### Checking the config files: --strict-config
+
+By default, a `--defaults-file` or `--defaults-extra-file` that cannot be loaded only logs a warning and the
+run goes on without it, and unknown options in the `[mydumper]` / `[myloader]` groups are ignored. With
+`--strict-config` (on the command line, or `strict-config = 1` in the `[mydumper]` or `[myloader]` group of the
+defaults file) they stop with an error when:
+
+- a config file cannot be loaded (for instance a UTF-8 BOM, or a key before the first group);
+- the program's group has an unknown option;
+- a value is not applied as written: a value for an option that takes none (`no-data = 0` enables
+  `--no-data`), or the keys after a value starting with `-`, which ends the options (`routines = --`).
+
+The per-product groups, such as `[myloader_mysql_8]`, are checked the same way when they are read, after
+connecting, and only the ones that match the server. Use `--print-defaults` to check the other groups without connecting.
+
 ### Binary log during restore
 
 By default myloader runs `SET SESSION SQL_LOG_BIN = 0`, so the restore is not written to the binary log. `--enable-binlog` (or `enable-binlog` in the `[myloader]` section) changes this, and overrides any `SQL_LOG_BIN` in `[myloader_session_variables]`:
@@ -259,6 +274,22 @@ split-partitions = 1
 
 [`db`.`table`]
 partition_regex = (p1|p3)
+```
+
+`--partition-per-file` (or `partition-per-file = 1` in a table section) dumps
+each partition into its own data files: `db.table.X.sql`, and its `-F` sub
+parts `db.table.X.N.sql`, only hold rows of one partition. It implies
+`split-partitions`, unless the table section sets `split-partitions = 0`, and
+can be used with `--partition-regex`. `X` is the position of the partition in
+the table (`PARTITION_ORDINAL_POSITION` - 1, whatever partitions the regex
+dumps), and the table section of the metadata file maps each number to its
+partition, also for empty partitions, which have no file:
+```bash
+[`db`.`table`]
+real_table_name=table
+rows = 700
+partition_00000 = p0
+partition_00001 = p1
 ```
 
 IMPORTANT: when using options that don't require an argument like: --no-data or --events, you need to set any value to those variables which will always indicate: TRUE/ON/ENABLE. It is a MISCONCEPTION if you think that adding `--no-data=0` will export data:

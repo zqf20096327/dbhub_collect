@@ -50,7 +50,7 @@ Auténtico removes that stack:
 - **Embedded SQLite** — no separate database server; the entire state lives in one file
 - **No external infrastructure** — no Redis, no Postgres, no message queues
 - **Built-in admin UI** — a React dashboard compiled into the binary; nothing to deploy separately
-- **Standards-compliant OAuth 2.0 / OIDC** — relying parties configure themselves automatically via OIDC Discovery; tokens are RS256-signed JWTs verifiable without calling home
+- **Standards-compliant OAuth 2.0 / OIDC** — relying parties configure themselves automatically via OIDC Discovery; tokens are signed with RS256 by default and can be verified locally
 
 The operational surface area is a binary and a `.env` file. That is a meaningful reduction in the things that can break.
 
@@ -109,7 +109,7 @@ It is not designed for organizations that require horizontal scaling of the auth
 
 - **OIDC Discovery** — publishes `/.well-known/openid-configuration` so relying parties auto-configure without hardcoding endpoints
 - **JWK Set** — exposes public signing keys at `/oauth2/.well-known/jwks.json` for independent token verification
-- **RS256 JWT Signing** — asymmetric signing; the private key never leaves the IdP
+- **JWT Signing** — RS256 by default, with ES256, ES384 and experimental ML-DSA-65 available for new installations. The private key never leaves the IdP
 - **Authorization Code Flow + PKCE** (RFC 7636, S256 enforced by default) — the right default for web and native apps; federation validates registered clients, redirect URIs, scopes, and PKCE before issuing codes
 - **Authorization request validation** — signed continuation parameters are checked against the current client, callback URI, scopes, and PKCE before signup, email verification, magic-link login, and passkey authentication.
 - **Code-only authorization responses** — authorization and client registration support only `response_type=code`; implicit and hybrid response types are rejected.
@@ -127,11 +127,12 @@ It is not designed for organizations that require horizontal scaling of the auth
 - **Token Introspection** (RFC 7662) — for resource servers to validate opaque tokens
 - **Token Revocation** (RFC 7009) — explicit token invalidation; privileged bearer revocation requires the admin audience and current admin role
 - **UserInfo Endpoint** — standard OIDC identity claims
+- **Back-Channel Logout** (OIDC Back-Channel Logout 1.0) — clients with a `backchannel_logout_uri` receive a best-effort, signed Logout Token server-to-server when a user's browser session or account access ends (logout, session revocation, expiry, deactivation, password reset; not single OAuth session deactivation). Autentico delivers up to 8 notifications concurrently and queues up to 256 more. It records overflow as a delivery failure. ID tokens from browser logins carry a per-client `sid` that stays the same across refreshes; password-grant clients should keep the `sid` from the latest ID token
 - **Keycloak-compatible paths** — `/oauth2/protocol/openid-connect/token` and `/oauth2/protocol/openid-connect/userinfo` are registered alongside standard paths, easing migration from Keycloak
 
 ### Authentication
 
-- **Invite-only signup** — admins can issue personal links, email invitations through SMTP, or reusable shared links with use limits and expiration. Manage and revoke invitations under **Users → Signup invites**.
+- **Invite-only signup** — admins can issue personal links, email invitations through SMTP, or reusable shared links with use limits and expiration. Manage and revoke invitations under **Users → Signup invites**. The audit log records link rotation and email delivery separately on retry.
 
 - **Password visibility** — accessible show/hide controls on sign-in, signup, reset, onboarding and account password forms; masked by default
 - **Three auth modes** — `password`, `password_and_passkey`, or `passkey_only` — switchable at runtime without restart
@@ -152,9 +153,9 @@ It is not designed for organizations that require horizontal scaling of the auth
 - **Self-signup** — optionally allow end users to register accounts on the login page, globally or per client
 - **User CRUD** — full user lifecycle management with role support (`user`, `admin`)
 - **Custom claims** — assign custom string claims to users and groups; group claims are inherited as `group.claim`, or optionally merged into arrays under their local names, with individual claims taking precedence; emitted into the ID token, access token, and UserInfo response when the `custom_claims` scope is granted
-- **Client access restriction**: limit a client to listed users and members of listed groups; enforced on login, SSO, consent, every user grant, device approval and ForwardAuth
+- **Client access restriction**: limit a client to listed users and members of listed groups; enforced on login, SSO, consent, every user grant, device approval and ForwardAuth. The audit log identifies changes to restrictions and allowlists without listing members.
 - **User groups** — organize users into groups; group names are emitted as a `groups` claim when the `groups` scope is granted
-- **Soft deletes** — users and clients are deactivated, not destroyed, preserving audit history
+- **Client lifecycle** — deactivate and reactivate clients with the status toggle or PUT. DELETE permanently removes the registration and its grants while preserving audit history.
 - **Account self-service** — users can manage their own profile, security settings, sessions, passkeys, MFA, and connected providers via the built-in Account UI
 
 ### Operations
@@ -172,9 +173,9 @@ It is not designed for organizations that require horizontal scaling of the auth
 
 | Layer       | Choice                        | Rationale                                                     |
 | ----------- | ----------------------------- | ------------------------------------------------------------- |
-| Language    | Go 1.25                       | Single-binary deployment, strong concurrency, type safety     |
+| Language    | Go 1.26                       | Single-binary deployment, strong concurrency, type safety     |
 | Database    | SQLite (`modernc.org/sqlite`) | No CGo, no external server, sufficient for IdP write patterns |
-| JWT Signing | RS256 (RSA 2048)              | Asymmetric — relying parties verify without holding secrets   |
+| JWT Signing | RS256 (default), ES256, ES384 or ML-DSA-65 | Asymmetric — relying parties verify without holding secrets   |
 | WebAuthn    | `go-webauthn/webauthn`        | Standards-compliant FIDO2/WebAuthn implementation             |
 | TOTP        | RFC 6238 compliant            | Compatible with Google Authenticator, Authy, 1Password, etc.  |
 | CSRF        | `gorilla/csrf`                | Protects browser-facing form endpoints                        |
@@ -216,7 +217,7 @@ Each package in `pkg/` owns a vertical slice of IdP functionality. The conventio
 | `pkg/admin`         | Embedded Admin UI (static files + stats handler)                                 |
 | `pkg/config`        | Bootstrap and runtime configuration                                              |
 | `pkg/db`            | SQLite initialization, schema, and incremental migrations                        |
-| `pkg/key`           | RSA key loading (env or ephemeral) and JWK Set generation                        |
+| `pkg/key`           | Persistent signing key loading and JWK Set generation                                |
 
 ### Architecture Philosophy
 
@@ -245,6 +246,20 @@ In practice, "200 concurrent logins" corresponds to **20,000–40,000 daily acti
 
 See [`stress/README.md`](stress/README.md) for the full methodology and how to reproduce these numbers.
 
+### Choosing a JWT signing algorithm
+
+New installations default to **RS256**. To use ECDSA, choose **ES256** (P-256) or **ES384** (P-384) when creating `.env`.
+
+```bash
+autentico init --signing-algorithm ES256
+```
+
+For first-run auto-setup, use `AUTENTICO_JWT_SIGNING_ALG=ES384 autentico start --auto-setup`. One key and algorithm apply to all clients for access, ID and back-channel logout tokens. Discovery advertises the selected algorithm and JWKS publishes its public key. Refresh tokens continue to use HS256. Changing algorithms on an existing installation is unsupported.
+
+**Upgrading an existing installation?** Verify that `AUTENTICO_PRIVATE_KEY` contains your persistent signing key. Startup now stops before opening the database if the key is missing, unreadable, unsupported or incompatible with the selected algorithm. `init` and `start --auto-setup` generate a signing key only when creating a new `.env`.
+
+Keep RS256 for [OIDC Discovery conformance](https://openid.net/specs/openid-connect-discovery-1_0.html#ProviderMetadata). Check that every relying party supports your chosen algorithm before opting into ECDSA or experimental `ML-DSA-65`. Most third-party OIDC libraries cannot verify ML-DSA-65 tokens. Autentico’s ForwardAuth, introspection, UserInfo and embedded UIs support all four algorithms.
+
 ### Why RS256 over HS256
 
 Symmetric signing (HS256) requires every party that verifies a token to also hold the signing secret. As relying parties multiply, so does the secret distribution problem. RS256 keeps the private key exclusively with Auténtico; relying parties verify independently using the public JWKS. This is the correct architecture for an IdP regardless of scale.
@@ -261,7 +276,7 @@ The full setup requires three commands: initialize configuration, start the serv
 
 ### Prerequisites
 
-- Go 1.25 or later
+- Go 1.26.12 or later
 - `make` (optional, for Makefile targets)
 - Node.js 20+ and `pnpm` (only if building the Admin UI from source)
 
@@ -361,9 +376,11 @@ These are infrastructure-level settings read once at startup. Changing them requ
 | `AUTENTICO_APP_URL`              | Base URL (used to derive issuer, domain, port)                 | `http://localhost:9999` |
 | `AUTENTICO_APP_OAUTH_PATH`       | Path prefix for OAuth2 endpoints                               | `/oauth2`               |
 | `AUTENTICO_DB_FILE_PATH`         | SQLite database file path                                      | `./autentico.db`     |
-| `AUTENTICO_PRIVATE_KEY`          | Base64-encoded RSA private key PEM                             | _(generated by init)_   |
+| `AUTENTICO_JWT_SIGNING_ALG`      | Installation signing algorithm, set when creating `.env`        | `RS256`                 |
+| `AUTENTICO_PRIVATE_KEY`          | Required base64-encoded PEM matching the signing algorithm     | _(generated by init)_   |
+| `AUTENTICO_CREDENTIAL_HASH_ALG` | Hash new user passwords and client secrets with `bcrypt` or opt-in `argon2id`; verification accepts both, without login rehashing | `bcrypt` |
 | `AUTENTICO_TOTP_ENCRYPTION_KEY` | Required persistent base64-encoded 32-byte TOTP encryption key; generated by init | _(generated by init)_ |
-| `AUTENTICO_ACCESS_TOKEN_SECRET`  | HMAC secret for access token signing                           | _(generated by init)_   |
+| `AUTENTICO_ACCESS_TOKEN_SECRET`  | Required bootstrap secret, separate from the JWT signing key   | _(generated by init)_   |
 | `AUTENTICO_REFRESH_TOKEN_SECRET` | HMAC secret for refresh token signing                          | _(generated by init)_   |
 | `AUTENTICO_CSRF_SECRET_KEY`      | Secret for CSRF token generation                               | _(generated by init)_   |
 | `AUTENTICO_CSRF_COOKIE_NAME` | CSRF cookie name | `_gorilla_csrf` |
@@ -451,7 +468,7 @@ Auténtico's `auth_mode` setting controls which credential types are accepted. I
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `password`             | Standard username + password. MFA is applied on top if `mfa_enabled` is true.                                                                                                 |
 | `password_and_passkey` | Users can authenticate with either password or a registered passkey. Password flow optionally includes MFA.                                                                   |
-| `passkey_only`         | Password authentication is disabled. Users authenticate exclusively with passkeys. New users can sign up when self-signup is enabled. |
+| `passkey_only`         | Password authentication is disabled. Users authenticate exclusively with passkeys; Enter in the username field starts passkey login. New users can sign up when self-signup is enabled. |
 
 ---
 
@@ -508,7 +525,7 @@ The Admin UI is a React application (built with yarcl) embedded into the Go bina
 - Create clients with all registration options (redirect URIs, grant types, response types, scopes, auth method, client type)
 - Edit client configuration
 - View client details (including redirect URIs, grant types, and creation metadata)
-- Deactivate clients
+- Deactivate and reactivate clients, or permanently delete an inactive client after confirming its ID
 
 **Sessions**
 
@@ -668,7 +685,7 @@ The dev server proxies API requests to the Go server on port 9999.
 | `/oauth2/register`             | GET    | List all registered clients     |
 | `/oauth2/register/{client_id}` | GET    | Get a specific client           |
 | `/oauth2/register/{client_id}` | PUT    | Update a client's configuration |
-| `/oauth2/register/{client_id}` | DELETE | Deactivate a client             |
+| `/oauth2/register/{client_id}` | DELETE | Permanently delete a client     |
 
 ### Admin API (Admin Auth Required)
 
@@ -746,7 +763,7 @@ curl -X POST http://localhost:9999/oauth2/register \
   }'
 ```
 
-The `client_secret` in the response is shown once. Store it securely — it is bcrypt-hashed in the database and cannot be retrieved.
+The `client_secret` in the response is shown once. Store it securely — it is hashed in the database with bcrypt or opt-in Argon2id and cannot be retrieved.
 
 ### Register a Public Client (SPA/Mobile)
 
@@ -829,22 +846,22 @@ As an identity provider, Auténtico is a critical trust boundary. The following 
 - **Secrets** — the `.env` secrets (`AUTENTICO_PRIVATE_KEY`, `*_SECRET`, `*_KEY`) must be generated fresh per deployment and stored with appropriate access controls (environment injection, secrets manager).
 - **CSRF** — `gorilla/csrf` protects all browser-facing form endpoints. The CSRF secret must be stable across restarts (so set `AUTENTICO_CSRF_SECRET_KEY` explicitly in production rather than regenerating it).
 - **Redirect URI validation** — exact registered URIs use byte-for-byte matching. A compatibility wildcard can match one plain path segment for test callbacks; host, surrounding path and query remain fixed.
-- **Client secrets** — stored as bcrypt hashes. The plaintext is only available at registration time.
+- **Client secrets** — stored as bcrypt hashes by default, or Argon2id when opted in with `AUTENTICO_CREDENTIAL_HASH_ALG=argon2id`. The plaintext is only available at registration time.
 - **Verification resend privacy** — accepted resend requests use one generic response and delay policy; SMTP delivery runs in the background with bounded concurrency and operation timeouts.
 - **Opaque redirect state** — authorization and logout callbacks URL-encode state and preserve existing callback query parameters.
 - **Token introspection** — confidential clients authenticate to inspect their own tokens; admin bearer callers need the admin API audience and current admin role. Access and refresh tokens are checked against their own expiry, and `exp` reports the submitted token's lifetime. `aud` reports the submitted JWT's audiences as an array; `jti` reports its JWT identifier. Missing optional claims are omitted.
 - **Magic-link limits**: One email per account per minute. Resends share five incorrect-code attempts and the original expiry across clients; exhausted windows stay blocked until expiry.
 - **Administrator access**: The last active admin cannot be demoted, deactivated or deleted, including through self-service or approved deletion. Create or promote another active admin first.
 - **Account deletion**: Immediate deletion requires current-password confirmation, rechecks live credentials and the caller session in its transaction, and records an audit event. Passwordless accounts use admin review.
-- **Password hashing** — user passwords are bcrypt-hashed.
+- **Password hashing** — bcrypt by default; opt into Argon2id for new user passwords and client secrets with `AUTENTICO_CREDENTIAL_HASH_ALG=argon2id` and restart. Both stored formats remain verifiable, without login rehashing. See [credential hashing](https://getautentico.dev/authentication/password/#credential-hashing) for costs and downgrade compatibility.
 - **Account lockout** — configure `account_lockout_max_attempts` and `account_lockout_duration` to limit single-account brute-force exposure. Password attempts share an atomic account-level budget across login and confirmation.
 - **Consistent browser MFA and consent** — password, signup, email verification, magic links, passkeys and federation share current-client MFA and consent checks. Passkeys and upstream logins do not replace configured local MFA. Routine schema 18 preserves sessions and records completed MFA evidence for SSO; older sessions need fresh authentication when MFA is required.
 - **Bound consent and authentication time** — consent requires a short-lived continuation bound to the browser and original request, and rechecks current client, MFA and session freshness on display and approval. Signed `prompt`/`max_age` controls survive all browser login paths; token rotation preserves original `auth_time`.
 - **Rate limiting** — built-in two-tier per-IP rate limiter on `/oauth2/signup` (POST, including `/signup/`), `/oauth2/login`, `/oauth2/mfa`, `/oauth2/token`, `/oauth2/passkey/login/finish`, and `POST /account/api/deletion-request`. A per-second limit (default 5 rps / burst 10) stops rapid bursts; a per-minute limit (default 20 rpm / burst 20) caps sustained enumeration. Set `AUTENTICO_RATE_LIMIT_RPS=0` to disable both.
 - **Federation network protection**: Discovery, token and signing-key requests reject private and metadata addresses at connection time, including redirects and DNS changes. Providers need public endpoints.
 - **Trusted proxy IPs** — forwarding headers are ignored unless the connecting peer matches `AUTENTICO_TRUSTED_PROXIES`. Trusted chains are read from right to left for rate limits, audit logs and session IPs. After upgrading a proxied deployment, configure the proxy CIDRs to retain per-client limits; otherwise clients share the proxy IP and budget.
-- **Anti-timing delay** — auth endpoints add a random delay (default 50–150 ms) to prevent user enumeration via response timing. A bcrypt dummy hash is also computed on unknown usernames so the CPU cost is indistinguishable from a wrong-password attempt. Configurable via `AUTENTICO_ANTI_TIMING_MIN_MS` / `AUTENTICO_ANTI_TIMING_MAX_MS`; set both to `0` to disable (e.g. for profiling).
-- **RS256 signing** — the RSA private key never leaves the server. Relying parties verify tokens using the public JWKS.
+- **Anti-timing delay** — auth endpoints add a random delay (default 50–150 ms) to prevent user enumeration via response timing. Unknown usernames perform a dummy verification using the selected credential hash algorithm. Mixed stored algorithms and costs can have different verification latencies. Configurable via `AUTENTICO_ANTI_TIMING_MIN_MS` / `AUTENTICO_ANTI_TIMING_MAX_MS`; set both to `0` to disable (e.g. for profiling).
+- **JWT signing** — the private key never leaves the server. Relying parties verify tokens using the public JWKS.
 - **ROPC scope** — restrict the password grant to only clients that genuinely need it by omitting `"password"` from other clients' `grant_types`.
 
 ---
@@ -1092,6 +1109,7 @@ The review is structured as a 10-phase audit. Each phase reads the spec, verifie
 | 8 | OIDC RP-Initiated Logout 1.0 | ✅ Done |
 | 9 | RFC 7591 — Dynamic Client Registration | ✅ Done |
 | 10 | RFC 8414 — Authorization Server Metadata | ✅ Done |
+| 14 | OIDC Back-Channel Logout 1.0 | ✅ Done |
 
 This process effectively turns the RFCs into an executable specification enforced by tests.
 

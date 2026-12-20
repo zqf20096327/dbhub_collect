@@ -10,6 +10,13 @@ enabling:
 - Object Store operations (uploading, downloading, deleting files) from SQL
 - Works on Postgres Cluster
 
+Supports PostgreSQL 15–18; PostgreSQL 15 is the default build target. PostgreSQL 14 and older are no longer supported.
+
+Subscription and foreign-server configuration management require a database
+superuser. Other SQL roles need `USAGE` on the configured foreign server to use
+the NATS data functions. See the [security review and deployment notes](docs/security/rust-in-peace-review.md)
+for callback ownership requirements and upgrade considerations.
+
 ## ⚙️ Install
 
 See [INSTALL.md](INSTALL.md) for instructions on how to install required system dependencies.
@@ -66,7 +73,7 @@ cargo pgrx test
 
 ## 🦀 Minimum supported Rust version
 
-- `Rust 1.88.0`
+- `Rust 1.99.1`
 
 ## 📚 Documentation
 

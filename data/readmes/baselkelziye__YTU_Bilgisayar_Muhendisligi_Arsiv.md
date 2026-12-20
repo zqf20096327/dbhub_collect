@@ -55,8 +55,8 @@ YTU CE notlar deposu. Bu depo, Yıldız Teknik Üniversitesi Bilgisayar Mühendi
 - 📋 Çok Disiplinli Tasarım Projesi -> Mesleki Seçmeli 2
 - 📋 Sosyal Seçmeli 1 -> Sosyal Seçmeli dersler
 - 📋 Mesleki Seçmeli 1 -> Mesleki Seçmeli dersler
-- 📋 Ara Projeler -> yapılıp yüklenen ara projeler
-- 📋 Bitirme Projesi -> yapılıp yüklenen bitirme projeleri
+- 📋 Bilgisayar Projesi -> yapılıp yüklenen ara projeler
+- 📋 Bitirme Çalışması -> yapılıp yüklenen bitirme projeleri
 - 📋 readme_olustur -> readme dosyası oluşturmak için kullanılan python kodu
 - 📋 ders_kayitlari -> (dersin klasöründe) gerçek ders kayıtlarının altyazıları, çalışma özetleri ve PDF'leri
 - 📋 taslaklar -> eski yazılmış staj defteri ve readme örnekleri
@@ -83,4 +83,4 @@ YTU CE notlar deposu. Bu depo, Yıldız Teknik Üniversitesi Bilgisayar Mühendi
 ## 🔍 Kavramlar
 - 💡 **:star::star::star:KOOP:star::star::star:**
   - 📘 **S: KOOP Nedir?** **C:** İşletmede Mesleki Eğitim kapsamında uygulanan YTÜ KOOP Modeli (CO-OP - Cooperative Education), geleneksel stajın yeniden tanımlanmış inovatif halidir. Çoğunlukla stajla karıştırılan KOOP, üniversite ve iş dünyası arasındaki iş birliğini geliştirmeyi amaçlar. Bu bağlamda altı çizilmesi gereken nokta, belli programlarda var olan stajın bir zorunluluk olduğudur; KOOP ise gönüllülük esasına dayanır.
-  - 📘 Üniversite, KOOP yapmak isteyen öğrenciyle uygun sektördeki işvereni tanıştırır. İşveren de aradığı nitelikteki öğrenciyi KOOP Eğitimi süresince iş hayatına hazırlamaya başlar. Ayrıca, araştırmalara göre, KOOP Eğitimi uygulayan üniversitenin ilerleyen yıllarda tercih edilme oranı yükselme göstermektedir. Özetle KOOP'un amacı, üniversite ile iş dünyası arasındaki bağı daha organik biçimde içselleştirerek kuvvetlendirmektir. Bu şekilde öğrenci 4.sınıf 2.dönemini okul dersleri ye
+  - 📘 Üniversite, KOOP yapmak isteyen öğrenciyle uygun sektördeki işvereni tanıştırır. İşveren de aradığı nitelikteki öğrenciyi KOOP Eğitimi süresince iş hayatına hazırlamaya başlar. Ayrıca, araştırmalara göre, KOOP Eğitimi uygulayan üniversitenin ilerleyen yıllarda tercih edilme oranı yükselme göstermektedir. Özetle KOOP'un amacı, üniversite ile iş dünyası arasındaki bağı daha organik biçimde içselleştirerek kuvvetlendirmektir. Bu şekilde öğrenci 4.sınıf 2.dönemini okul der

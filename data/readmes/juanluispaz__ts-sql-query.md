@@ -203,15 +203,14 @@ import { PgPoolQueryRunner } from 'ts-sql-query/postgresql/pg'
 | `ts-sql-query/sqlite/better-sqlite3`, `ts-sql-query/sqlite/node-sqlite`, `ts-sql-query/sqlite/bun-sqlite`, `ts-sql-query/sqlite/bun-sql`, `ts-sql-query/sqlite/sqlite-wasm` | The query runners of `better-sqlite3`, `node:sqlite`, `bun:sqlite`, Bun SQL and the official SQLite WASM build |
 | `ts-sql-query/sqlserver` | `SqlServerConnection` |
 | `ts-sql-query/sqlserver/mssql` | The query runners of `mssql` |
-| `ts-sql-query/IDEncrypter` | `IDEncrypter` and `isValidEncryptedID` |
 
-The paths of version 1 (`ts-sql-query/connections/PostgreSqlConnection`, `ts-sql-query/queryRunners/PgPoolQueryRunner`, `ts-sql-query/extras/types`, …) still work, so code written for it keeps compiling: each name they export is marked deprecated, with the path to import it from now. See [Migrating from v1](https://ts-sql-query.readthedocs.io/en/latest/about/changelog/migrating-from-v1/).
+The paths of version 1 (`ts-sql-query/connections/PostgreSqlConnection`, `ts-sql-query/queryRunners/PgPoolQueryRunner`, `ts-sql-query/extras/types`, …) are kept to ease the move to version 2, so it can be done step by step: each name they export is marked deprecated, with the path to import it from now. They don't keep all the code written for version 1 compiling: [Migrating from v1](https://ts-sql-query.readthedocs.io/en/latest/about/changelog/migrating-from-v1/) lists what changed.
 
 TypeScript consumers must use `moduleResolution: "node16"`, `"nodenext"` or `"bundler"` for these paths to resolve.
 
 ### Escape hatch for advanced use cases
 
-If you need to reach into anything that isn't on the public list — abstract base classes (`AbstractSqlBuilder`, `AbstractQueryRunner`, `ManagedTransactionQueryRunner`, …), the per-database error mappers under `queryRunners/databaseErrorMappers/`, the expression/builder internals, etc. — every file in the package remains importable under the `ts-sql-query/__UNSUPPORTED__/<original/path>` prefix:
+If you need to reach into anything that isn't on the public list — abstract base classes (`AbstractSqlBuilder`, `AbstractQueryRunner`, `ManagedTransactionQueryRunner`, …), the per-database error mappers under `queryRunners/<database>/errorMappers/`, the expression/builder internals, etc. — every file in the package remains importable under the `ts-sql-query/__UNSUPPORTED__/<original/path>` prefix:
 
 ```ts
 // Public, stable
@@ -220,7 +219,7 @@ import { Table } from 'ts-sql-query'
 // Unsupported, no stability guarantees
 import { AbstractSqlBuilder } from 'ts-sql-query/__UNSUPPORTED__/sqlBuilders/AbstractSqlBuilder'
 import { ManagedTransactionQueryRunner } from 'ts-sql-query/__UNSUPPORTED__/queryRunners/ManagedTransactionQueryRunner'
-import { PostgresErrorMapper } from 'ts-sql-query/__UNSUPPORTED__/queryRunners/databaseErrorMappers/PostgresErrorMapper'
+import { getPostgresEngineErrorReason } from 'ts-sql-query/__UNSUPPORTED__/queryRunners/postgreSql/errorMappers/PostgresErrorMapper'
 ```
 
 Anything imported through `__UNSUPPORTED__/` may change, break or disappear in any release, including patch releases. The `__UNSUPPORTED__/` prefix is mandatory — the natural paths (e.g. `ts-sql-query/sqlBuilders/...`) remain blocked.
@@ -233,7 +232,7 @@ For AI agents, the package includes the documentation of its version (`AGENTS.md
 
 ## Working on ts-sql-query
 
-The project runs on Node.js 22 or newer and on Bun. After cloning:
+The project runs on Node.js 22 or newer and on Bun; its linter needs Node.js 22.18 or newer, which loads the plugin of the project, a `.ts` file, by stripping its types. After cloning:
 
 ```sh
 $ bun install && bun run codegen
@@ -241,7 +240,7 @@ $ bun install && bun run codegen
 
 - `bun run validate` type-checks the library, and `bun run validate:tests` the tests.
 - `bun run tests` runs the whole matrix of tests against the mock, in seconds. `bun run tests --docker --wasm` runs it against the real databases, which needs Docker.
-- `bun run docs` serves the documentation and `bun run docs:check` builds it in strict mode; both need `mkdocs`, with the packages of `docs/requirements.txt`.
+- `bun run docs` serves the documentation and `bun run docs:check` builds it in strict mode; both need `zensical`, with the packages of `docs/requirements.txt`.
 
 The same scripts work with `npm run`. See [`test/README.md`](https://github.com/juanluispaz/ts-sql-query/blob/master/test/README.md) for how the tests are organized and run, and [`CLAUDE.md`](https://github.com/juanluispaz/ts-sql-query/blob/master/CLAUDE.md) for the conventions of the project.
 

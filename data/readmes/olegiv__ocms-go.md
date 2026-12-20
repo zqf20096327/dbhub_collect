@@ -13,7 +13,7 @@
 
 **Live demo:** [ocms-demo.fly.dev](https://ocms-demo.fly.dev/) · **Admin:** [/admin](https://ocms-demo.fly.dev/admin)
 
-Poke around, break things, see how it feels. The demo resets to a clean state every 24 hours (daily cron at 01:00 UTC, plus a catch-up reset on machine wake if Fly auto-stopped the instance during a quiet period). Worst-case staleness: 24h + the idle gap.
+Use **Fill demo credentials** to sign in. Open the sample article from the dashboard or create a draft and choose an image from the media library. Other visitors share the demo, so use sample content. Drafts are cleared at the daily 01:00 UTC reset or on the next wake if the reset was missed.
 
 Hosted on [Fly.io](https://fly.io) — see [`fly.toml`](fly.toml) and [`docs/demo-deployment.md`](docs/demo-deployment.md) for the full deployment recipe.
 
@@ -122,6 +122,7 @@ Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and the [Good f
 - **Sample Theme Archive**: Upload [Tiny Sample](examples/themes/tiny-sample.tar.gz) to try theme import and activation with a minimal HTML theme; the import card links to it, and [examples/README.md](examples/README.md) describes it.
 
 ### Module System
+- **[Header and Footer Scripts](docs/snippets-module.md)** lets administrators add trusted HTML, JavaScript and styles site-wide or per translation of a Page or Post. The optional `snippets` module includes a separate preview for saved drafts.
 - **Extensible Architecture**: Add custom functionality via modules
 - **Module Lifecycle**: Init, routes, admin routes, and shutdown hooks
 - **Module Migrations**: Modules can have their own database migrations
@@ -159,7 +160,7 @@ Contributions welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and the [Good f
 - **Authentication**: Secure session-based authentication with argon2id password hashing
 - **Two-Factor Authentication**: Authenticator apps (TOTP) with single-use recovery codes, required for every account in production; admin reset and `ocms mfa-reset` for lost devices. See [docs/login-security.md](docs/login-security.md)
 - **Account Security Page**: Every account (admin, editor or public) sets up or replaces its authenticator app, issues new recovery codes and, where a second factor is not required, turns it off at `/account/security`
-- **Confirmation for Sensitive Changes**: Changes that could hand an account over (a new password or email for any user, giving or taking away the admin role, resetting another user's second factor), theme imports and switching on the DB Manager module ask for the acting administrator's current password; wrong attempts count toward the login lockout
+- **Confirmation for Sensitive Changes**: Changes that could hand an account over (a new password or email for any user, giving or taking away the admin role, resetting another user's second factor), theme imports and switching on DB Manager or Header and Footer Scripts ask for the acting administrator's current password; wrong attempts count toward the login lockout
 - **Event Logging**: Comprehensive audit trail for all actions
 - **Admin Dashboard**: Modern responsive UI with HTMX and Alpine.js
   - Statistics overview
@@ -213,7 +214,7 @@ Prebuilt release binaries have no external runtime dependencies beyond the opera
 
 Building from source requires:
 
-- Go 1.27.4 or later
+- Go 1.27.5 or later
 - [Node.js 24](https://nodejs.org/) with npm for frontend dependencies
 - [sqlc](https://sqlc.dev/) for SQL code generation
 - [templ](https://templ.guide/) for type-safe HTML templates
@@ -223,11 +224,17 @@ Building from source requires:
 
 ### Prebuilt binary (recommended)
 
-Download the latest release archive for your OS and architecture:
+Download the latest release archive for your OS and architecture, verify it
+with the [GitHub CLI](https://cli.github.com/) (`gh`), then extract it; each
+step runs only when the one before it worked:
 
 ```bash
-curl -L https://github.com/olegiv/ocms-go/releases/latest/download/ocms-linux-amd64.tar.gz | tar -xz
-./ocms -version
+v=$(gh release view --repo olegiv/ocms-go --json tagName --jq .tagName) &&
+  curl -fLO "https://github.com/olegiv/ocms-go/releases/download/$v/ocms-linux-amd64.tar.gz" &&
+  gh attestation verify ocms-linux-amd64.tar.gz --repo olegiv/ocms-go \
+    --source-ref "refs/tags/$v" --signer-workflow olegiv/ocms-go/.github/workflows/release.yml &&
+  tar -xzf ocms-linux-amd64.tar.gz &&
+  ./ocms -version
 ```
 
 First run — scaffold a site and start it:
@@ -243,6 +250,12 @@ cd my-site
 `custom/` directories.
 The development scaffold seeds a default password, so `init -host` accepts
 only loopback addresses or `localhost`.
+On a local development site, the terminal shows both the website and admin
+URLs once the server is listening. Use `../ocms serve --open` to open both
+in your default browser. The URLs use the actual port, including an override
+such as `OCMS_SERVER_PORT=8081` in `my-site/.env`. If no desktop browser is
+available, the server keeps running. Press Ctrl+C to stop it.
+
 `ocms serve` starts the server, reading `./.env` from the current directory.
 Running `ocms` with no command is equivalent to `ocms serve`. When
 `OCMS_ENV` is unset or empty after loading the environment file, the server
@@ -252,6 +265,7 @@ The server applies pending database migrations when it starts. To run the
 core ones without starting it, use `ocms migrate [-db <path>]
 up|down|status|version`, which reads `./.env` (or the file `OCMS_ENV_FILE`
 names) like `serve`; module migrations still run when the server starts.
+It refuses while a server uses the database: stop the site or dev server first.
 `make migrate-up`, `migrate-down` and `migrate-status` run it (add
 `DB_PATH=<path>` for another database). `make migrate-create` still uses the
 goose CLI, which does not know the Go migration and cannot roll it back.
@@ -270,7 +284,7 @@ authenticator-app secrets of two-factor authentication, and without it enrolled
 users can sign in only with recovery codes. Someone who lost both their
 authenticator and recovery codes is reset by an administrator on the user page,
 or with `ocms mfa-reset [-db <path>] <email>`, which reads `./.env` like
-`ocms migrate`.
+`ocms migrate` and likewise needs the server stopped.
 The generated `.env` explicitly sets `OCMS_ENV=development` for the seeded
 bootstrap. An older scaffold without this setting needs it for a local
 bootstrap. Production startup rejects default seeded credentials.
@@ -281,14 +295,20 @@ Available release archives:
 - `ocms-linux-arm64.tar.gz`
 - `ocms-darwin-arm64.tar.gz`
 
-Each release also ships `checksums.txt`, and every archive published after
-v0.28.0 carries a signed build-provenance attestation that ties it to the
-release workflow run, commit and tag. Verify a download before running it:
+Every archive published after v0.28.0 carries a signed build-provenance
+attestation that ties it to the release workflow run, commit and tag, which
+`gh attestation verify` checks: here against the latest release's tag, so an
+older genuine archive does not pass. Each release also ships
+`checksums.txt`, attested the same way from v0.34.0.
 
-```bash
-curl -LO https://github.com/olegiv/ocms-go/releases/latest/download/ocms-linux-amd64.tar.gz
-gh attestation verify ocms-linux-amd64.tar.gz --repo olegiv/ocms-go
-```
+From v0.34.0 every archive also contains `ocmsctl`, the deployment tool for
+Ubuntu servers with Plesk that run sites under systemd. It runs on your
+workstation, installs itself on the server and deploys the server's `ocms`,
+so a setup takes the archive for your workstation and the one for the
+server, from the same release (one archive, on a Linux workstation with the
+server's architecture):
+[From a release download](https://github.com/olegiv/ocms-go/blob/master/docs/deploy-ubuntu-plesk.md#from-a-release-download)
+shows how to verify them and set up a server.
 
 `go install` is not supported for the CMS binary because Go does not run the frontend asset pipeline before evaluating `//go:embed`.
 
@@ -308,7 +328,7 @@ gh attestation verify ocms-linux-amd64.tar.gz --repo olegiv/ocms-go
 3. Install required tools:
    ```bash
    go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
-   go install github.com/a-h/templ/cmd/templ@v0.3.1100
+   go install github.com/a-h/templ/cmd/templ@v0.3.1118
    go install github.com/pressly/goose/v3/cmd/goose@latest
    ```
 
@@ -499,7 +519,9 @@ make run
 | `make templ` | Regenerate templ Go code from `.templ` files |
 | `make build-ctl` | Build `ocmsctl`, the deployment tool, for this machine and the server |
 | `make server-setup HOST=...` | Install or update `ocmsctl` on a server and prepare it |
-| `make deploy HOST=... SITES="..."` | Build, upload, install and restart sites behind a health check ([guide](docs/deploy-ubuntu-plesk.md)) |
+| `make deploy HOST=... SITES="..." RELEASE=vX.Y.Z\|local` | Build, upload, install and restart sites behind a health check; `RELEASE=local` deploys the working tree as it is ([guide](docs/deploy-ubuntu-plesk.md)) |
+| `make server-migrate HOST=... [LAYOUT=...]` | Move a shell-script server onto `ocmsctl`, optionally into a layout |
+| `make server-layout HOST=... LAYOUT=separate\|shared` | Give every site its own track, or put sites on one shared file ([layouts](docs/deploy-ubuntu-plesk.md#layouts)) |
 | `make pull HOST=... SITE=...` | Copy a scrubbed production snapshot into this checkout |
 | `make commit-prepare` | Test the staged tree and draft a message from its diff |
 | `make commit-do` | Recheck the prepared tree and approve the commit in a terminal |
@@ -533,9 +555,7 @@ renamed or replaced admin is not brought back by a restart with
 
 With `OCMS_DEMO_MODE=true` (requires `OCMS_DO_SEED=true`), additional demo content is seeded including sample pages, categories, tags, media, and menu items. Two demo users are created:
 
-- **Admin**: demo@example.com; its password is rotated to a random value on
-  every startup and shown in the informer bar (the default admin's
-  `changeme1234` is rotated away too)
+- **Admin** (`demo@example.com`). Follow the back-office link in the demo banner and choose **Fill demo credentials** on the sign-in page. The password changes on every startup. Demo mode also replaces the default admin password if it is still `changeme1234`.
 - **Editor**: editor@example.com / demo1234demo
 
 See [docs/demo-deployment.md](docs/demo-deployment.md) for Fly.io deployment and demo configuration details.
@@ -982,7 +1002,7 @@ Modules can be enabled/disabled from the admin UI at **Admin > Modules**. When a
 ### Site instances
 
 Several sites can share one checkout of oCMS, each a small repository holding
-only its own `custom/themes/`, `custom/modules/`, `.env` and deploy wrappers,
+only its own `custom/themes/`, `custom/modules/`, environment and target settings,
 with `core` symlinked here. Their entire build is shared — the site Makefile is
 usually one line:
 
@@ -997,8 +1017,8 @@ site repo for the full list, and override variables *before* the include.
 `sync-modules` copies the site's Go modules into this tree so the compiler can
 see them. Things worth knowing about it:
 
-- **It adds; it does not replace.** One binary serves every instance, so it must
-  carry every site's modules. `make clean-modules` removes a site's own copies.
+- **It adds to the working tree.** A shared binary must carry the modules for all
+  sites that use it. `make clean-modules` removes a site's own copies.
 - **Ownership is tracked** in `custom/modules/.owners`, so a module you delete
   from your site repo is removed here on your next sync, and two sites picking
   the same module name is an error rather than a silent overwrite.
@@ -1006,10 +1026,11 @@ see them. Things worth knowing about it:
   and `make build` cannot disagree about the generated output.
 - **Targets that touch this tree hold a lock** (`.site-build.lock`), so two sites
   cannot build into it at once.
-- **The union lives only in this working tree.** After a fresh clone or a
-  `git clean -fdx` here, run `make sync-modules` from *each* site that owns
-  modules before building a binary you intend to deploy — otherwise that binary
-  omits the others' modules and the deploy scripts ship it to every instance.
+- **Tagged site builds use an isolated checkout.** `make deploy RELEASE=TAG`
+  uses core's controller to build the site artifact with the site's committed
+  modules and deploy it to its release track. For a shared binary built from a
+  fresh checkout, sync modules from the sites that will use it, or build an
+  exact tag from core with `MODULES_FROM=../site`.
 
 Set `OCMS_DB_PATH` in each site's `.env`; it and `OCMS_CUSTOM_DIR` /
 `OCMS_UPLOADS_DIR` are resolved against the site directory, because `dev` and
@@ -1152,7 +1173,7 @@ git commit -m "Update Claude Code shared submodule"
 
 ## Technology Stack
 
-- **Backend**: Go 1.27.4+
+- **Backend**: Go 1.27.5+
 - **Database**: SQLite with [goose](https://github.com/pressly/goose) migrations
 - **SQL**: Type-safe queries with [sqlc](https://sqlc.dev/)
 - **Templates**: [templ](https://templ.guide/) for type-safe HTML

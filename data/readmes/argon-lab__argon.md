@@ -55,8 +55,8 @@ argon doctor
 ```
 
 Use a current supported MongoDB patch release in production. Source builds use
-Go 1.26.11 or newer, as declared in `go.mod`. Use a patched toolchain: on the
-Go 1.27 line that means 1.27.4 or newer, which carry the same standard-library fixes.
+Go 1.26.12 or newer, as declared in `go.mod`. Use a patched toolchain: on the
+Go 1.27 line that means 1.27.5 or newer, which carry the same standard-library fixes.
 
 ## The flow
 
@@ -206,9 +206,9 @@ or [an OpenAI Agents SDK agent in a sandbox](examples/openai_agents_sandbox.py).
 ## For AI agents
 
 ```bash
-claude mcp add argon -- argon mcp        # 14 tools: sandbox, diff, merge, undo, pins
+claude mcp add argon -- argon mcp        # 16 tools: sandbox, diff, merge, undo, pins
 # Install the published Python SDK and LangGraph adapter.
-python3 -m pip install 'argon-agents[langgraph]==0.3.0'
+python3 -m pip install 'argon-agents[langgraph]==0.5.0'
 ```
 
 Start `argon console --no-browser` in another terminal, then:
@@ -332,12 +332,12 @@ model, stated honestly: [ARCHITECTURE.md](docs/ARCHITECTURE.md).
 Thank you to everyone who has made Argon better.
 
 <a href="https://argonlabs.tech/about#contributors">
-  <img src="https://argonlabs.tech/contributors.svg" alt="Argon contributors" height="64">
+  <img src="https://argonlabs.tech/contributors.svg" alt="Argon contributors">
 </a>
 
-What each person shipped, and the release it shipped in, is listed at
-[argonlabs.tech/about#contributors](https://argonlabs.tech/about#contributors).
-Every release also names its new contributors in the
+Everyone is also listed by name at
+[argonlabs.tech/about#contributors](https://argonlabs.tech/about#contributors),
+and each release names its new contributors in the
 [release notes](https://github.com/argon-lab/argon/releases).
 
 New here? Start with a

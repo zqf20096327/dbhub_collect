@@ -1,28 +1,28 @@
 {
  "twentyhq/twenty": {
-  "commit_7d": 497,
-  "commit_90d": 4538,
-  "rel_ver": "twenty/v2.65.0",
-  "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "commit_7d": 541,
+  "commit_90d": 5391,
+  "rel_ver": "twenty/v2.74.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 15,
+  "sec_n": 30,
   "sec_worst": "critical",
-  "sec_last": "2026-10-27",
+  "sec_last": "2026-12-16",
   "sec_ids": [
+   "GHSA-h4f6-m4hv-fv5p(-,low)",
+   "GHSA-7h4p-6546-mvmg(-,low)",
+   "GHSA-gww5-8x39-v3mr(-,medium)",
    "GHSA-qf3h-pmgc-fcw6(-,medium)",
    "GHSA-j86q-q8c2-f8x7(-,medium)",
    "GHSA-9pfj-h2fx-29hg(-,medium)",
    "GHSA-m4vm-35cw-44rq(-,high)",
-   "GHSA-pg47-7c3r-fwfx(-,medium)",
-   "GHSA-8w82-h3w4-62r5(-,medium)",
-   "GHSA-v93q-4jcx-7p9m(CVE-2026-85055,medium)",
-   "GHSA-mm7j-q9q3-qqwj(CVE-2026-73069,critical)"
+   "GHSA-9jvf-x6j3-p524(-,low)"
   ],
   "contrib_n": 464,
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "lang": {
    "TypeScript": 82,
    "MDX": 15,
@@ -32,67 +32,84 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
    {
-    "t": "twenty/v2.65.0",
-    "d": "2026-11-27",
-    "n": "<!-- generated-release-notes v1 -->\n\n## ✨ New features\n\n- feat(ai-chat): cancel a pending tool approval when the user sends a new message ([#31466](https://github.com/twentyhq/twenty/pull/31466)) by @etiennejouan\n- feat(ai-chat): show attachments inside the composer ([#31478](https://github.com/twentyhq/twenty/pull/31478)) by @etiennejouan\n- feat(inbox): allow attachments in direct messages ([#31605](https://github.com/twentyhq/twenty/pull/31605)) by @etiennejouan\n\n## 💅 Improvements & UX\n\n- Restrict ma"
+    "t": "twenty/v2.74.0",
+    "d": "2026-12-18",
+    "n": "<!-- generated-release-notes v1 -->\r\n\r\n## ⚠️ Breaking changes\r\n\r\n- [BREAKING_CHANGE] Require direction on calls and role on call participants at creation ([#33698](https://github.com/twentyhq/twenty/pull/33698)) by @ehconitin\r\n\r\n## ✨ New features\r\n\r\n- feat(workflow): set the assignee from the Send to Inbox step ([#33625](https://github.com/twentyhq/twenty/pull/33625)) by @etiennejouan\r\n- feat(sdk): let apps read their workspace subscription ([#33771](https://github.com/twentyhq/twenty/pull/33771)) by "
    },
    {
-    "t": "sdk/v2.65.0",
-    "d": "2026-11-27",
-    "n": "<!-- generated-release-notes v1 -->\n\n## 💅 Improvements & UX\n\n- Restrict marketplace app roles to their requested and agent roles ([#30783](https://github.com/twentyhq/twenty/pull/30783)) by @prastoin\n- Formula fields: store the formula in its own column, and let the AI chat and MCP create formulas and rollups ([#31456](https://github.com/twentyhq/twenty/pull/31456)) by @FelixMalfait\n- Add a pinned field setting to list views ([#31470](https://github.com/twentyhq/twenty/pull/31470)) by @bosiraphael\n- Remo"
+    "t": "sdk/v2.74.0",
+    "d": "2026-12-18",
+    "n": "<!-- generated-release-notes v1 -->\r\n\r\n## ✨ New features\r\n\r\n- feat(sdk): let apps read their workspace subscription ([#33771](https://github.com/twentyhq/twenty/pull/33771)) by @etiennejouan\r\n\r\n## 💅 Improvements & UX\r\n\r\n- Let billing admins buy one-time credit top-ups from the billing page ([#33108](https://github.com/twentyhq/twenty/pull/33108)) by @etiennejouan\r\n- Pilot categories on phone and email fields ([#33558](https://github.com/twentyhq/twenty/pull/33558)) by @FelixMalfait\r\n- Dashboard filters"
    },
    {
-    "t": "twenty/v2.64.1",
-    "d": "2026-11-27",
-    "n": "- Match webhooks through the shared database-event matcher ([#31501](https://github.com/twentyhq/twenty/pull/31501)) by @FelixMalfait"
+    "t": "twenty/v2.73.0",
+    "d": "2026-12-16",
+    "n": "- Enqueue database event workflow triggers in one bulk add ([#33356](https://github.com/twentyhq/twenty/pull/33356)) by @FelixMalfait\n- Stop the background integration DB reset from rewriting built dist folders ([#33594](https://github.com/twentyhq/twenty/pull/33594)) by @prastoin\n- Pause the upgrade while Postgres is under pressure ([#33459](https://github.com/twentyhq/twenty/pull/33459)) by @prastoin"
    },
    {
-    "t": "sdk/v2.64.1",
-    "d": "2026-11-27",
-    "n": "<!-- generated-release-notes v1 -->\n\nTwo breaking changes complete the view-privacy migration. The `visibility` field is removed from the view schema on a 2.64 server. Queries that select or send it will fail; switch to `isPrivate`. App manifests are affected too: `defineView()` no longer accepts `visibility`, and `ViewVisibility` is no longer exported from `twenty-sdk/define`.\n\nViews and their child entities are now hard-deleted. Any query filtering on `deletedAt` for view types needs to be removed.\n\nInsta"
+    "t": "sdk/v2.73.0",
+    "d": "2026-12-16",
+    "n": "<!-- generated-release-notes v1 -->\n\n## ✨ New features\n\n- feat(apps): require tool front components to answer approvals ([#32958](https://github.com/twentyhq/twenty/pull/32958)) by @etiennejouan\n- feat(inbox): let apps pick the assignee of a new inbox conversation ([#33300](https://github.com/twentyhq/twenty/pull/33300)) by @etiennejouan\n- feat(inbox): let apps assign and unassign an inbox thread ([#33306](https://github.com/twentyhq/twenty/pull/33306)) by @etiennejouan\n\n## 💅 Improvements & UX\n\n- Twent"
    },
    {
-    "t": "twenty/v2.63.0",
-    "d": "2026-11-24",
-    "n": "<!-- generated-release-notes v1 -->\n\nTable columns get three new shapes. A filtered one-to-many column shows related records narrowed by filter, sort, and limit. Summary columns aggregate those records per row: count, sum, or average. Columns can be renamed, and filtered columns can show a single field of their records instead of chips.\n\nWhatsApp arrives as a connected app. Members link by QR code, pick which conversations to import, and see messages sync to People. The call recorder gains per-member prefer"
+    "t": "twenty/v2.72.0",
+    "d": "2026-12-16",
+    "n": "- Let ClickHouse inserts in flight finish before closing the clients ([#32485](https://github.com/twentyhq/twenty/pull/32485)) by @FelixMalfait\n- Revert \"Let ClickHouse inserts in flight finish before closing the clients (#32485)\" ([#32863](https://github.com/twentyhq/twenty/pull/32863)) by @Weiko"
    },
    {
-    "t": "sdk/v2.63.0",
-    "d": "2026-11-24",
-    "n": "<!-- generated-release-notes v1 -->\n\nOne breaking change: `updateFocusedTab` is removed. Switch to `updateTabPresence({ tabId, status })` where status is `'FOCUSED'` or `'OPEN'`. `twenty app build` is also fixed: it no longer crashes when a source file imports a `twenty-ui` export at module level.\n\n`twenty-sdk` gains a new `twenty-sdk/email` entry point exporting `isWorkEmail`, `isWorkDomain`, `getDomainFromEmail`, and the full provider list. Apps can now share the server's email classifier instead of maint"
+    "t": "sdk/v2.72.0",
+    "d": "2026-12-16",
+    "n": "<!-- generated-release-notes v1 -->\r\n\r\n## ⚠️ Breaking changes\r\n\r\n- [BREAKING_CHANGE] Share private workflows with a role ([#32602](https://github.com/twentyhq/twenty/pull/32602)) by @Weiko\r\n- feat(inbox): add per-key notification settings [BREAKING_CHANGE] ([#32805](https://github.com/twentyhq/twenty/pull/32805)) by @etiennejouan\r\n- Consistent color menus ([#32821](https://github.com/twentyhq/twenty/pull/32821)) by @Bonapara\r\n- chore(inbox): remove the unread summary flags and the open threads summary q"
    },
    {
-    "t": "twenty/v2.62.0",
-    "d": "2026-11-23",
-    "n": "<!-- generated-release-notes v1 -->\n\nThe `NOT_STARTED` workflow run status is removed in this release. The upgrade command converts any runs in that state to `ENQUEUED` automatically. Update any custom integrations, filters, or views that reference `NOT_STARTED` before upgrading.\n\nA regression from 2.61 is fixed for team members without the Applications permission. Those members were seeing an empty sidebar — Companies, People, Opportunities, Tasks, Notes, and Dashboards all gone. Navigation is restored f"
+    "t": "twenty/v2.71.0",
+    "d": "2026-12-16",
+    "n": "<!-- generated-release-notes v1 -->\r\n\r\n## 💅 Improvements & UX\r\n\r\n- [agent-chat 2/3] 3D agent avatars ([#32064](https://github.com/twentyhq/twenty/pull/32064)) by @Bonapara\r\n- Declare allowed outbound hosts on the call recorder ([#32288](https://github.com/twentyhq/twenty/pull/32288)) by @ehconitin\r\n- Chat attachment previews ([#32377](https://github.com/twentyhq/twenty/pull/32377)) by @Bonapara\r\n- Confine an installed application's agent to its grant in workflow steps ([#32418](https://github.com/twentyh"
    },
    {
-    "t": "sdk/v2.62.0",
-    "d": "2026-11-23",
-    "n": "<!-- generated-release-notes v1 -->\n\nThis release fixes a sidebar regression that left non-admin members without the Applications permission unable to see standard navigation items. Companies, People, Opportunities, Tasks, Notes, Dashboards, and folders all disappeared when the customizable sidebar flag was disabled.\n\nNo SDK exports, types, or CLI commands changed. Package consumers do not need to update their code.\n\n## 🌟 Highlights\n\n- Sidebar navigation items (Companies, People, Opportunities, Tasks, No"
+    "t": "twenty/v2.70.0",
+    "d": "2026-12-07",
+    "n": "- Pin Redis to 8 in CI workflows ([#32582](https://github.com/twentyhq/twenty/pull/32582)) by @BOHEUS\n- Pin Redis to 8 in self-host and dev Compose ([#32583](https://github.com/twentyhq/twenty/pull/32583)) by @BOHEUS"
    },
    {
-    "t": "twenty/v2.61.0",
-    "d": "2026-11-22",
-    "n": "- Stop the ClickHouse service from reopening clients after shutdown ([#30586](https://github.com/twentyhq/twenty/pull/30586)) by @abdulrahmancodes\n- Set core statement_timeout from PG_DATABASE_PRIMARY_TIMEOUT_MS ([#30646](https://github.com/twentyhq/twenty/pull/30646)) by @etiennejouan\n- Patch zlib and the PostgreSQL client in the server image ([#30767](https://github.com/twentyhq/twenty/pull/30767)) by @prastoin\n- Move database event files out of graphql-query-runner ([#30833](https://github.com/twentyhq/t"
+    "t": "twenty/v2.69.0",
+    "d": "2026-12-07",
+    "n": "- Run front components in a sandboxed iframe, shared with the MCP App runtime ([#32482](https://github.com/twentyhq/twenty/pull/32482)) by @FelixMalfait"
    },
    {
-    "t": "sdk/v2.61.0",
-    "d": "2026-11-22",
-    "n": "App manifests gain `billing.prices` for real-currency per-member pricing. Agents support `isPrivate` and `createdByUserWorkspaceId`. Three new APIs — `connectedAccount`, `READ_PRIVATE_CHANNELS`, and `calendarChannels` — let an app map calendar channels to their owners without user context.\n- Agents now support `isPrivate: true` with a `createdByUserWorkspaceId` owner; a private agent is visible only to its owner. ([#30772](https://github.com/twentyhq/twenty/pull/30772)) by @Weiko"
+    "t": "sdk/v2.70.0",
+    "d": "2026-12-07",
+    "n": "<!-- generated-release-notes v1 -->\n\n## ✨ New features\n\n- feat(ai): treat a reply to Ada as a mention ([#32562](https://github.com/twentyhq/twenty/pull/32562)) by @etiennejouan\n\n## 💅 Improvements & UX\n\n- [agent-chat 1/3] Agent activity in chat ([#31966](https://github.com/twentyhq/twenty/pull/31966)) by @Bonapara\n- Retire the inbox naming flag key ([#32115](https://github.com/twentyhq/twenty/pull/32115)) by @bosiraphael\n- Raise soft Banner text contrast with step 11 colors ([#32208](https://github.com/"
    }
   ],
   "etag": {
-   "release": "W/\"5bc224785a19a9e805fc9783c57b16293d96a85f485989b526efe61e3e41e5ce\"",
-   "security": "W/\"f122f8ec9585d89c3581808f983495d94b670d3e97255086fb481471b983ee8b\""
+   "release": "W/\"e6a9a30517563272a88a865cded7d14e1cc881cf171da3145b2288d66ca9cfda\"",
+   "security": "W/\"123c96dc60f4f0511856c7334684473f4fb78083f7756c109f800323cff48b45\""
   },
   "rel_dates": [
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-07",
+   "2026-12-07",
+   "2026-12-07",
+   "2026-12-07",
+   "2026-12-05",
+   "2026-12-05",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-12-03",
+   "2026-12-03",
    "2026-11-27",
    "2026-11-27",
    "2026-11-27",
@@ -105,33 +122,16 @@
    "2026-11-22",
    "2026-11-22",
    "2026-11-16",
-   "2026-11-16",
-   "2026-11-13",
-   "2026-11-13",
-   "2026-11-09",
-   "2026-11-09",
-   "2026-11-09",
-   "2026-11-09",
-   "2026-11-05",
-   "2026-11-05",
-   "2026-11-05",
-   "2026-11-05",
-   "2026-11-03",
-   "2026-11-03",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-27"
+   "2026-11-16"
   ]
  },
  "apache/doris": {
-  "commit_7d": 93,
-  "commit_90d": 1485,
-  "rel_ver": "4.1.5-release",
-  "rel_pub": "2026-10-15",
-  "rel_days": 62,
-  "rel_n90": 2,
+  "commit_7d": 79,
+  "commit_90d": 1425,
+  "rel_ver": "4.2.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -139,7 +139,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 330,
-  "enriched_at": "20261208",
+  "enriched_at": "20261220",
   "lang": {
    "Java": 48,
    "C++": 46,
@@ -149,20 +149,25 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261208"
   },
   "etag": {
-   "release": "W/\"c28d8705e010828eec3f26152e01013192da1c93c5cf7e7a6d89ab4346789dd9\"",
+   "release": "W/\"c844dc3a814c7c7866a0d3d4b428a3c4c9794839fbd0c4b63eaddfdd1e2d4a32\"",
    "security": "\"6c676c1c9567643c362ff6e337077f8ce92347c6e658c6497517c844c5d805b0\""
   },
   "rel_dates": [
+   "2026-12-14",
    "2026-10-15",
-   "2026-09-29",
-   "2026-09-07"
+   "2026-09-29"
   ],
   "rel_notes": [
+   {
+    "t": "4.2.0",
+    "d": "2026-12-14",
+    "n": "[Change Log](https://github.com/apache/doris/issues/71737)\n\n- Official Downloads: https://doris.apache.org/download\n\n- Source:\n    - [apache-doris-4.2.0-src.tar.gz](https://dist.apache.org/repos/dist/release/doris/4.2/4.2.0/apache-doris-4.2.0-src.tar.gz) ([asc](https://dist.apache.org/repos/dist/release/doris/4.2/4.2.0/apache-doris-4.2.0-src.tar.gz.asc))([sha512](https://dist.apache.org/repos/dist/release/doris/4.2/4.2.0/apache-doris-4.2.0-src.tar.gz.sha512))\n\n- Binary(x64):\n    - [apache-doris-4.2.0-bin-x6"
+   },
    {
     "t": "4.1.5-release",
     "d": "2026-10-15",
@@ -186,12 +191,12 @@
   ]
  },
  "h2database/h2database": {
-  "commit_7d": 16,
-  "commit_90d": 353,
-  "rel_ver": "version-2.5.252",
-  "rel_pub": "2026-09-24",
-  "rel_days": 83,
-  "rel_n90": 1,
+  "commit_7d": 54,
+  "commit_90d": 413,
+  "rel_ver": "version-2.6.260",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -201,7 +206,7 @@
    "GHSA-h376-j262-vhq6(-,critical)"
   ],
   "contrib_n": 167,
-  "enriched_at": "20261215",
+  "enriched_at": "20261220",
   "lang": {
    "Java": 95,
    "HTML": 4,
@@ -211,11 +216,16 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261215"
   },
   "rel_notes": [
+   {
+    "t": "version-2.6.260",
+    "d": "2026-12-18",
+    "n": "<li>Issue #4529: Refused Restore or Backup releases the file lock of a database opened with nioMapped:, async:, retry: or split:</li>\n<li>Issue #4491: Restore over an open database loses committed rows without an error</li>\n<li>Issue #4504: 2.5.x: deleting rows leaks pages, so the database file grows without bound</li>\n<li>Issue #4479: persisted WRITE_DELAY restored when database reopens</li>\n<li>Issue #4446: Committed data lost after reopening a crashed database once RETENTION_TIME elapsed (stale store hea"
+   },
    {
     "t": "version-2.5.252",
     "d": "2026-09-24",
@@ -233,19 +243,20 @@
    }
   ],
   "etag": {
-   "release": "W/\"4a3a8e2360bde012b31fe33d7b015f12f0a24666356be0f66f7e655ecbc09705\"",
+   "release": "W/\"8842f9415c077f616cb6253030aeaef0326fa06bb6b0843135ee8e28ac932712\"",
    "security": "W/\"f3ff93798dc24b31ebdd031d533f01f1ad1d1e42fdef207945848a805528a915\""
   },
   "rel_dates": [
+   "2026-12-18",
    "2026-09-24"
   ]
  },
  "codedogQBY/ReadAny": {
-  "commit_7d": 8,
-  "commit_90d": 65,
+  "commit_7d": 0,
+  "commit_90d": 24,
   "rel_ver": "v1.3.7",
   "rel_pub": "2026-11-29",
-  "rel_days": 17,
+  "rel_days": 21,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -254,7 +265,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 12,
-  "enriched_at": "20261201",
+  "enriched_at": "20261220",
   "lang": {
    "TypeScript": 65,
    "HTML": 25,
@@ -264,8 +275,8 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
@@ -291,7 +302,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"3369cd3961c7da17af9c13eb00110ef43b2c5463838131cd1ace2aed319711b7\"",
+   "release": "W/\"a35beb373481cd02ca30b945b200c169818e3a831c0c145d42d90579ad45bea5\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -303,7 +314,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.15.0",
   "rel_pub": "2024-08-16",
-  "rel_days": 852,
+  "rel_days": 856,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -329,18 +340,21 @@
   }
  },
  "ariacom/Seal-Report": {
-  "commit_90d": 305,
-  "commit_7d": 11,
-  "rel_ver": "v10.2",
-  "rel_pub": "2026-10-08",
-  "rel_days": 69,
-  "rel_n90": 1,
+  "commit_90d": 303,
+  "commit_7d": 23,
+  "rel_ver": "v10.3.1",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 1,
+  "sec_n": 4,
   "sec_worst": "high",
-  "sec_last": "2026-10-09",
+  "sec_last": "2026-12-17",
   "sec_ids": [
+   "GHSA-f96j-f33c-hj5r(-,medium)",
+   "GHSA-9m5x-9285-g7m9(-,high)",
+   "GHSA-m2jp-w6g7-xgh9(-,medium)",
    "GHSA-wgj2-p45w-v5mr(-,high)"
   ],
   "contrib_n": 13,
@@ -351,13 +365,23 @@
    "TypeScript": 3,
    "CSS": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "v10.3.1",
+    "d": "2026-12-19",
+    "n": "- **Samples** use a local Northwind SQLite database instead of a remote SQL Server.\n- ETL tasks on SQLite: table and column names containing spaces."
+   },
+   {
+    "t": "v10.3",
+    "d": "2026-12-17",
+    "n": "- `database_get_sample_values` gives the description of the enumerated values; `device_list` no longer shows the servers of the devices (SMTP, FTP, SharePoint).\n- Report execution links no longer refused ('invalid path'); the classes of `Assemblies\\Dynamics` compile (portable PDB).\nSeal Report 10.3 turns the AI agents into an **MCP server** usable from Claude, Copilot, Cursor and the other AI clients, adds **web schedules** for the users of the Web Report Server, an **access without account** (guests) with "
+   },
    {
     "t": "v10.2",
     "d": "2026-10-08",
@@ -375,12 +399,13 @@
    }
   ],
   "etag": {
-   "release": "W/\"28d173dc7c24eb12ebe0e2901c6805bcc9fdf0a7b46f4ba4446f6aad9e1a2be1\"",
-   "security": "W/\"9c384603bc03a786cd92475f7a05e843b3a4a335736281cfe6f552ce72344eeb\""
+   "release": "W/\"e666d411a408f80af66e9c4c7d48d4ca5295f9f5c44aaea1086ae5d1474b3d90\"",
+   "security": "W/\"528371b9fc5a8f77c0179dffbd062613adb97f839c31a3528939046c280a0068\""
   },
   "rel_dates": [
-   "2026-10-08",
-   "2026-09-16"
+   "2026-12-19",
+   "2026-12-17",
+   "2026-10-08"
   ]
  },
  "dpapathanasiou/simple-graph": {
@@ -388,7 +413,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.1.0",
   "rel_pub": "2022-12-31",
-  "rel_days": 1446,
+  "rel_days": 1450,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -407,11 +432,11 @@
   }
  },
  "HDFGroup/hdf5": {
-  "commit_90d": 131,
-  "commit_7d": 13,
+  "commit_90d": 143,
+  "commit_7d": 10,
   "rel_ver": "2.3.0",
   "rel_pub": "2026-11-25",
-  "rel_days": 21,
+  "rel_days": 25,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -436,7 +461,7 @@
    "CMake": 3,
    "HTML": 2
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "rel_notes": [
    {
     "t": "2.3.0",
@@ -460,13 +485,13 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "etag": {
-   "release": "W/\"55a13d1444ff2ea562b7aa7f818377f84ffb468ff5d100287193052cd089a5a5\"",
-   "security": "W/\"c1e4f33ba737f8e01132546c673c2a20778dfb524fdb1e650335674f9b340f71\""
+   "release": "W/\"2a5ce0e26109869a0be6f26fcf4737bce1a671a5a2227b1a4ca1e3eb9e7b40e9\"",
+   "security": "W/\"16de51050b86e75d38cdf2d7808256f4faa81c4aedd5fea53396c5e6efd6acc1\""
   },
   "rel_dates": [
    "2026-11-25"
@@ -489,26 +514,26 @@
   "enriched_at": "20260927"
  },
  "cometbft/cometbft": {
-  "commit_90d": 39,
-  "commit_7d": 0,
-  "rel_ver": "v0.38.26",
-  "rel_pub": "2026-08-13",
-  "rel_days": 125,
-  "rel_n90": 0,
+  "commit_90d": 49,
+  "commit_7d": 4,
+  "rel_ver": "v0.40.1",
+  "rel_pub": "2026-12-05",
+  "rel_days": 15,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 12,
+  "sec_n": 13,
   "sec_worst": "critical",
-  "sec_last": "2026-01-23",
+  "sec_last": "2026-12-05",
   "sec_ids": [
+   "GHSA-xhmq-g59g-c4cv(-,medium)",
    "GHSA-c32p-wcqj-j677(-,critical)",
    "GHSA-hrhf-2vcr-ghch(-,high)",
    "GHSA-r3r4-g7hq-pq4f(-,high)",
    "GHSA-22qq-3xwm-r5x4(CVE-2025-24371,low)",
    "GHSA-p7mv-53f2-4cwj(-,high)",
    "GHSA-g5xx-c4hv-9ccc(-,medium)",
-   "GHSA-hg58-rf2h-6rr7(-,medium)",
-   "GHSA-555p-m4v6-cqxv(-,low)"
+   "GHSA-hg58-rf2h-6rr7(-,medium)"
   ],
   "contrib_n": 376,
   "lang": {
@@ -518,8 +543,18 @@
    "BibTeX Style": 2,
    "Bluespec": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "rel_notes": [
+   {
+    "t": "v0.40.1",
+    "d": "2026-12-05",
+    "n": "**This release contains important security fixes. We recommend all chains upgrade to this patch release as soon as possible using a coordinated upgrade.**\n\n**This release is state breaking.**\n\n## What's Changed\n* fix(types/time): require strict majority crossing in WeightedMedian by @cosmos-security-patch-promotion[bot] in [GHSA-xhmq-g59g-c4cv](https://github.com/cometbft/cometbft/security/advisories/GHSA-xhmq-g59g-c4cv)\n* fix(state): accept the pre-fix median block time when validating by @aljo242\n* fix(pr"
+   },
+   {
+    "t": "v0.38.27",
+    "d": "2026-12-05",
+    "n": "**This release contains important security fixes. We recommend all chains upgrade to this patch release as soon as possible using a coordinated upgrade.**\n\n**This release is state breaking.**\n\n## What's Changed\n* fix(types/time): require strict majority crossing in WeightedMedian by @cosmos-security-patch-promotion[bot] in [GHSA-xhmq-g59g-c4cv](https://github.com/cometbft/cometbft/security/advisories/GHSA-xhmq-g59g-c4cv)\n* fix(state): accept the pre-fix median block time when validating by @aljo242\n* fix(de"
+   },
    {
     "t": "v0.38.26",
     "d": "2026-08-13",
@@ -537,22 +572,25 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
-   "security": "20261205"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "etag": {
-   "security": "W/\"4907d4946e3d1a359dacb0c3ccca9c4692cfa53bcaf24930bde08a2e134bd56c\"",
-   "release": "W/\"b438e57ecb3ce20119b845e782a58fa2776cfec73ca4ad3f28b583b650a4f1b4\""
+   "security": "W/\"a634ee29e8daadf9eaac877a048f173a0681f534eb4a47c550738a29fb438bee\"",
+   "release": "W/\"ddab80aa4cbdda73246252f776eda4c13b11a0d06a6ea9b15ad803704e3a0c1b\""
   },
-  "rel_dates": []
+  "rel_dates": [
+   "2026-12-05",
+   "2026-12-05"
+  ]
  },
  "Belphemur/node-json-db": {
-  "commit_90d": 38,
-  "commit_7d": 0,
+  "commit_90d": 39,
+  "commit_7d": 4,
   "rel_ver": "v2.6.2",
   "rel_pub": "2026-11-17",
-  "rel_days": 29,
+  "rel_days": 33,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -565,7 +603,7 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261220",
   "rel_notes": [
    {
     "t": "v2.6.2",
@@ -594,11 +632,11 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"0da77757ac137e130b9a891054989b7931a76c72cd545e26ecb86cf62423d432\""
+   "release": "W/\"d08ce23023caf19f252aa559d27d8e3a222fa1bcb6c94fa9f61f2f8109af80ab\""
   },
   "rel_dates": [
    "2026-11-17",
@@ -610,7 +648,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.9.0",
   "rel_pub": "2025-10-23",
-  "rel_days": 419,
+  "rel_days": 423,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -648,7 +686,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.0",
   "rel_pub": "2019-08-29",
-  "rel_days": 2666,
+  "rel_days": 2670,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -679,11 +717,11 @@
   "enriched_at": "20260927"
  },
  "arangodb/go-driver": {
-  "commit_90d": 24,
-  "commit_7d": 0,
-  "rel_ver": "v2.4.2",
-  "rel_pub": "2026-11-26",
-  "rel_days": 20,
+  "commit_90d": 22,
+  "commit_7d": 7,
+  "rel_ver": "v2.5.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -697,16 +735,20 @@
    "Shell": 1,
    "Makefile": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261220",
   "etag": {
-   "release": "W/\"79839aec2e05de38cc680d02e6dab4e0b9e500cd4373e19a33aae88177f63805\""
+   "release": "W/\"550d277c6e256ba8eae90fc820bba1547348260cd07a9b82489be62f57473802\""
   },
   "rel_dates": [
-   "2026-11-26",
-   "2026-09-17",
-   "2026-09-11"
+   "2026-12-17",
+   "2026-11-26"
   ],
   "rel_notes": [
+   {
+    "t": "v2.5.0",
+    "d": "2026-12-17",
+    "n": "- Fix: `NewJWTAuthWrapper` logs in again when `ReadDocuments`, `DeleteDocuments` or any other call gets HTTP 401 as an error, e.g. after the JWT expired. A request is repeated once, and only when ArangoDB's authentication layer rejected it (`errorNum` 11); a 401 from a Foxx service, a network error, or a failed response decoding is never repeated, so writes are not applied twice. `RetryOn503` and `AsyncConnectionWrapper` now return the response together with the error.\n- Fix: `NumberOfServers` returns the s"
+   },
    {
     "t": "v2.4.2",
     "d": "2026-11-26",
@@ -724,8 +766,8 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206"
+   "commit": "20261220",
+   "release": "20261220"
   }
  },
  "azer/crud": {
@@ -733,7 +775,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.2.0",
   "rel_pub": "2021-11-24",
-  "rel_days": 1848,
+  "rel_days": 1852,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -752,7 +794,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.3.12",
   "rel_pub": "2026-12-03",
-  "rel_days": 13,
+  "rel_days": 17,
   "rel_n90": 29,
   "rel_pre": false,
   "rel_none": false,
@@ -861,12 +903,12 @@
   ]
  },
  "zusam/zusam": {
-  "commit_90d": 0,
-  "commit_7d": 0,
-  "rel_ver": "0.6.1",
-  "rel_pub": "2026-03-02",
-  "rel_days": 289,
-  "rel_n90": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": "0.6.2",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -883,17 +925,26 @@
    "Python": 3,
    "Twig": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
-   "security": "20261205"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "etag": {
-   "security": "W/\"869347610c14b765e528014ea6e32b4503ead4a65cb504aeb4ccae0e3c483010\"",
-   "release": "W/\"25f8495199a737aa734cad7ede6fc41c2abfe079cc4885851513cce9bb55c316\""
+   "security": "W/\"34830ea91d8df27c88a5f95fcaacca96dacf0a6f5c47559c10ce34379ea74c17\"",
+   "release": "W/\"3a4de89f46b94569d1a229241847c9ec5d059ed4ed5fbfe73a0068f9513c033b\""
   },
-  "rel_dates": []
+  "rel_dates": [
+   "2026-12-18"
+  ],
+  "rel_notes": [
+   {
+    "t": "0.6.2",
+    "d": "2026-12-18",
+    "n": "This update has no database structure change."
+   }
+  ]
  },
  "magenx/Magento-mysql": {
   "commit_90d": 0,
@@ -916,7 +967,7 @@
   "commit_7d": 0,
   "rel_ver": "3.4.0",
   "rel_pub": "2026-03-18",
-  "rel_days": 273,
+  "rel_days": 277,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -987,7 +1038,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.2",
   "rel_pub": "2026-05-20",
-  "rel_days": 210,
+  "rel_days": 214,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1044,7 +1095,7 @@
   "commit_7d": 0,
   "rel_ver": "v6.5.0",
   "rel_pub": "2026-01-29",
-  "rel_days": 321,
+  "rel_days": 325,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1064,7 +1115,7 @@
  "864381832/x-RdbmsSyncTool": {
   "rel_ver": "v0.0.3",
   "rel_pub": "2021-02-02",
-  "rel_days": 2146,
+  "rel_days": 2147,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1151,7 +1202,7 @@
  "ThinkThinkAI/CommandAI": {
   "rel_ver": "v0.31.0",
   "rel_pub": "2024-10-26",
-  "rel_days": 781,
+  "rel_days": 785,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1182,7 +1233,7 @@
  "agu-z/roc-pg": {
   "rel_ver": "0.1.1",
   "rel_pub": "2025-06-17",
-  "rel_days": 547,
+  "rel_days": 551,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1241,7 +1292,7 @@
  "clicksiem/clickdetect": {
   "rel_ver": "1.19.0",
   "rel_pub": "2026-09-14",
-  "rel_days": 93,
+  "rel_days": 97,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -1260,7 +1311,7 @@
  "yandex/ch-tools": {
   "rel_ver": "v1.0.3-test",
   "rel_pub": "2023-08-11",
-  "rel_days": 1223,
+  "rel_days": 1227,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1389,7 +1440,7 @@
  "amirroid/KtorAdmin": {
   "rel_ver": "1.6.1",
   "rel_pub": "2026-09-02",
-  "rel_days": 105,
+  "rel_days": 109,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -1438,7 +1489,7 @@
  "syalia-srl/beaver": {
   "rel_ver": "v2.4.1",
   "rel_pub": "2026-08-10",
-  "rel_days": 128,
+  "rel_days": 132,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -1472,7 +1523,7 @@
  "opis/orm": {
   "rel_ver": "1.0.0",
   "rel_pub": "2018-09-04",
-  "rel_days": 3025,
+  "rel_days": 3029,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1489,7 +1540,7 @@
  "gflewis/sndml3": {
   "rel_ver": "v3.5.1.2",
   "rel_pub": "2026-02-04",
-  "rel_days": 315,
+  "rel_days": 319,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1520,7 +1571,7 @@
  "DevsHero/db2vec": {
   "rel_ver": "v0.5.7",
   "rel_pub": "2025-05-18",
-  "rel_days": 577,
+  "rel_days": 581,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1538,7 +1589,7 @@
  "PrivateRookie/dcli": {
   "rel_ver": "0.0.7",
   "rel_pub": "2021-01-03",
-  "rel_days": 2173,
+  "rel_days": 2177,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1575,7 +1626,7 @@
  "chand1012/sq": {
   "rel_ver": "v0.1.2",
   "rel_pub": "2024-02-26",
-  "rel_days": 1024,
+  "rel_days": 1028,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1635,7 +1686,7 @@
  "hoangsonww/Meadows-Social-Media": {
   "rel_ver": "v1.2.3",
   "rel_pub": "2025-05-19",
-  "rel_days": 576,
+  "rel_days": 580,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1656,7 +1707,7 @@
  "zorantica/dome": {
   "rel_ver": "v6.0.0",
   "rel_pub": "2024-08-20",
-  "rel_days": 848,
+  "rel_days": 852,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1701,7 +1752,7 @@
  "Xexr/mcp-libsql": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2025-06-03",
-  "rel_days": 561,
+  "rel_days": 565,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1719,7 +1770,7 @@
  "edgeflare/pigo": {
   "rel_ver": "v0.0.5",
   "rel_pub": "2026-09-18",
-  "rel_days": 89,
+  "rel_days": 93,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1740,7 +1791,7 @@
  "antonkomarev/php-db-migration-validator": {
   "rel_ver": "1.0.2",
   "rel_pub": "2022-01-16",
-  "rel_days": 1795,
+  "rel_days": 1799,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1852,7 +1903,7 @@
  "squareops/terraform-kubernetes-mysql": {
   "rel_ver": "v2.1.1",
   "rel_pub": "2024-08-20",
-  "rel_days": 848,
+  "rel_days": 852,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1869,7 +1920,7 @@
  "afnx/afn-php-framework": {
   "rel_ver": "v0.9.2",
   "rel_pub": "2025-10-10",
-  "rel_days": 432,
+  "rel_days": 436,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1921,7 +1972,7 @@
  "mattjaikaran/django-ninja-boilerplate": {
   "rel_ver": "v1.11.0",
   "rel_pub": "2026-08-15",
-  "rel_days": 123,
+  "rel_days": 127,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -1969,7 +2020,7 @@
  "h4kbas/neosql.nvim": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-03-16",
-  "rel_days": 275,
+  "rel_days": 279,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2041,7 +2092,7 @@
  "haroya01/query-audit": {
   "rel_ver": "v0.6.0",
   "rel_pub": "2026-09-04",
-  "rel_days": 103,
+  "rel_days": 107,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -2058,7 +2109,7 @@
  "Cimpress-MCP/j2v": {
   "rel_ver": "v1.4.3",
   "rel_pub": "2019-10-30",
-  "rel_days": 2604,
+  "rel_days": 2608,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2175,7 +2226,7 @@
  "josortmel/EcoDB": {
   "rel_ver": "v1.3.2",
   "rel_pub": "2026-07-01",
-  "rel_days": 168,
+  "rel_days": 172,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2219,7 +2270,7 @@
  "schapman1974/briskdb": {
   "rel_ver": "v0.1.0-beta.1",
   "rel_pub": "2026-09-27",
-  "rel_days": 80,
+  "rel_days": 84,
   "rel_n90": 8,
   "rel_pre": true,
   "rel_none": false,
@@ -2246,7 +2297,7 @@
  "Ikolvi/Tracelet": {
   "rel_ver": "tracelet_sync-v3.8.8",
   "rel_pub": "2026-09-18",
-  "rel_days": 89,
+  "rel_days": 93,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2273,7 +2324,7 @@
  "simonw/llm-tools-sqlite": {
   "rel_ver": "0.1",
   "rel_pub": "2025-05-27",
-  "rel_days": 568,
+  "rel_days": 572,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2739,7 +2790,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-09-30",
-  "rel_days": 77,
+  "rel_days": 81,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3187,7 +3238,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-02-24",
-  "rel_days": 298,
+  "rel_days": 299,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3388,7 +3439,7 @@
  "Cookiezisg/Anselm": {
   "rel_ver": "v0.1.4",
   "rel_pub": "2026-09-20",
-  "rel_days": 87,
+  "rel_days": 91,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -3415,7 +3466,7 @@
  "openwhistle/OpenWhistle": {
   "rel_ver": "v2.4.1",
   "rel_pub": "2026-10-28",
-  "rel_days": 49,
+  "rel_days": 53,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3619,7 +3670,7 @@
   },
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-11-01",
-  "rel_days": 45,
+  "rel_days": 49,
   "rel_n90": 22,
   "rel_pre": false,
   "rel_none": false,
@@ -3728,16 +3779,38 @@
  },
  "bureaucatorg/bureaucat": {
   "etag": {
-   "release": "W/\"ccdaeee66ffcbae4c8bd663ded8a12f7dc3235fca1644fc0a99c35591d153eb3\"",
+   "release": "W/\"ab16a3bfa2855cf73356b2e15f6794a3f84f317923da93f2daeea21ed64b33af\"",
    "security": "\"2442c31fe7795c6d824092b579433fa02653c665513670d2c7de6f4769564a23\""
   },
-  "rel_ver": "v0.16.41",
-  "rel_pub": "2026-11-09",
-  "rel_days": 37,
-  "rel_n90": 26,
+  "rel_ver": "v0.21.4",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
   "rel_dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-15",
+   "2026-12-14",
+   "2026-12-11",
+   "2026-12-10",
+   "2026-12-07",
+   "2026-12-06",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-01",
+   "2026-11-30",
+   "2026-11-30",
+   "2026-11-28",
+   "2026-11-27",
+   "2026-11-25",
+   "2026-11-25",
+   "2026-11-18",
+   "2026-11-17",
+   "2026-11-13",
+   "2026-11-12",
    "2026-11-09",
    "2026-11-07",
    "2026-11-07",
@@ -3745,77 +3818,58 @@
    "2026-11-06",
    "2026-11-02",
    "2026-10-30",
-   "2026-10-28",
-   "2026-10-28",
-   "2026-10-21",
-   "2026-10-19",
-   "2026-10-16",
-   "2026-10-16",
-   "2026-10-14",
-   "2026-10-14",
-   "2026-10-09",
-   "2026-10-09",
-   "2026-10-08",
-   "2026-10-07",
-   "2026-10-02",
-   "2026-10-02",
-   "2026-10-02",
-   "2026-10-01",
-   "2026-10-01",
-   "2026-09-29",
-   "2026-09-29",
-   "2026-08-17"
+   "2026-10-28"
   ],
   "rel_notes": [
    {
-    "t": "v0.16.41",
-    "d": "2026-11-09",
-    "n": "## Changelog\n* 6af0043afa5c392178d8fd6c330f7a6cd3fa2dbf feat(assistant): readable workflow approvals and live UI refresh\n* 562a9b5446d913d74e1a0ff5778e333adae6a013 fix(uploads): require authentication to download uploaded files"
+    "t": "v0.21.4",
+    "d": "2026-12-17",
+    "n": "## Changelog\n* c08963b208c0111911580323c441cdf67b2752a7 feat(tasks): add copy task ID button to breadcrumb\n* 7b32de81d5a586097e0a13a5275ab87a92264de4 feat(theme): scatter snowflakes on mouse click\n* 83c2c88e6e081f948a45b06a13046a800b4675fc feat(webhooks): add signed outgoing webhooks for task and comment events\n* 0319717e01642ac4003a7b45a0491e7f8ad59ece fix(theme): disable snow background in Safari"
    },
    {
-    "t": "v0.16.40",
-    "d": "2026-11-07",
-    "n": "## Changelog\n* 2dc19fa64a16352a5f75cf78923f2b04ca142d3c feat(cli)!: generate API commands from the assistant catalog\n* 5837d0a653a623d1f800f12af3a13a353b311a7f fix(tasks): return comment and subtask counts from single-task endpoints"
+    "t": "v0.21.3",
+    "d": "2026-12-17",
+    "n": "* b22cd8c823e2dff963db1573d9792ec01c57ea56 feat(git): allow unlinking and restoring auto-linked pull requests"
    },
    {
-    "t": "v0.16.39",
-    "d": "2026-11-07",
-    "n": "* 1f2044cf41ff67fd9cf0b85f5a03db07d551aba5 eat(settings): add MCP setup and API skill sections\n* bbe47320decfe24286dbab533ca6d92fc6251d64 fix(settings): show the token export step in MCP setup snippets"
+    "t": "v0.21.2",
+    "d": "2026-12-16",
+    "n": "## Changelog\n* cb773bb17f110800f65d4b93912adb2f8d707763 feat(git): verify GitLab webhooks with signing tokens"
    },
    {
-    "t": "v0.16.38",
-    "d": "2026-11-07",
-    "n": "## Changelog\n* d1ae32f4a4925ca8856e651f7807ed3254833b11 feat(board): show recently closed tasks and load board separately from list"
+    "t": "v0.21.1",
+    "d": "2026-12-15",
+    "n": "## Changelog\n* bd33aa5eeedffee60c7a753f5a46cc8755a9c3c1 feat(assistant): add copy button to assistant replies\n* 6c0bf91ee386bdcd2dbedf84a6705b40abe0d45a feat(dashboard): add filters, search and sort to assigned tasks\n* 725958b1c509b565717d87ddbb6ef58b0275dce0 feat(git): link forge pull requests to tasks and auto-close on merge"
    },
    {
-    "t": "v0.16.37",
-    "d": "2026-11-06",
-    "n": "## Changelog\n* 8e726d63bd5d67b33481c6fea573931b71671934 feat(attachments): preview pdf, csv and markdown files in the browser\n* c164be631c2208d7b30ef5d4756a65446b4f9921 feat(editor): enable tables in task descriptions and comments"
+    "t": "v0.21.0",
+    "d": "2026-12-14",
+    "n": "* c4ddd2da8909ecfcc0506216ab7e13eadb1d1126 fix(workspaces): remove first-login switcher hint\n* ffd66cdb54f81f41cd8535c2848d7fd9a6229ef0 feat(workspaces): make workspaces a first-class access boundary"
    },
    {
-    "t": "v0.16.36",
-    "d": "2026-11-02",
-    "n": "## Changelog\n* 177b6355d20fd59011f56060158ef51af731c37f fix(auth): preserve redirect path through SSO login\n* d70843be74664f8e702016ce0f36d9b463d00556 fix(mattermostbot): show usernames instead of user IDs in approval prompts"
+    "t": "v0.20.2",
+    "d": "2026-12-11",
+    "n": "* 19cc59843688867de3296a53c526d58be842068b refactor(feedback)!: remove anonymous feedback feature"
    },
    {
-    "t": "v0.16.35",
-    "d": "2026-10-30",
-    "n": "## Changelog\n* 1cd38b87243abf96aab79671ca9d1cc32f103655 feat(admin): add user details dialog to admin users page\n* 42bde54f796fa42ae246e18e6afdc6d20f2691cc feat(editor): add checklists to the rich text editor\n* ed78b324d35c6bc0876ef06518048805fc22c0a1 feat(email): modify workflow email design\n* d675d95818e9cf0aceeaff2cfc19722c3f0fb135 feat(tasks): add start and due dates to the create task dialog"
+    "t": "v0.20.1",
+    "d": "2026-12-10",
+    "n": "## Changelog\n* 401cc5e9b86ada261c9bf0e433038968e255cb1e ci(test): run tests on pull requests and manual dispatch only\n* 5e65039ee4a0f7bc50b7810d4e77b076de0b3886 feat(assistant): read and attach files posted in Mattermost threads\n* da3ab6e5bf5270f3a8c8c1a6d3e486592295d1cd feat(auth): replace read-only/read-write PATs with fine-grained tokens\n* f7b36ce7c14fd0badc6a67da2035ba3ed6b94559 feat(board): order state columns by the project workflow\n* e10c339180cefe852851cefb7d4e89173d872b41 feat(cycles,modules): add "
    },
    {
-    "t": "v0.16.34",
-    "d": "2026-10-28",
-    "n": "## Changelog\n* 1bbce40b11270b6f5269f69684f5741b4ef351c3 feat(activity): nest workflow assignee changes under their trigger"
+    "t": "v0.20.0",
+    "d": "2026-12-07",
+    "n": "* 8e3f4d1a68d7dbe5675dec7a5d3f0157b429ecc5 chore: add testcontainers for testing\n* 6714e5eb6497f79f2092fae5ef2e037fdb595a6a fix(dashboard): show avatar tip only to SSO users\n* 25c496a86aadb50ac01a15c336dfd1e73c471918 fix(dashboard): show avatar tip only when SSO is enabled\n* a38392dfa02a3de6c500b2d166addcdb765f715d fix(search): apply typo threshold reliably and keep @ in mention snippets\n* 42da713087b5fc412fcdb962115442270fe4a231 fix(workflow): count cross-project moves as state visits"
    },
    {
-    "t": "v0.16.33",
-    "d": "2026-10-28",
-    "n": "## Changelog\n* 2f085c483b34987600ed2922bd53f7bea8d54d96 feat(filters): add task and comment attachment filters\n* 50c67d051e419c67a61fe22403929f55f6a17f39 feat(notifications): add full notifications page with pagination"
+    "t": "v0.19.0",
+    "d": "2026-12-06",
+    "n": "## Changelog\n* 76467638eadf7a9382b17b5e82f892666585f2cf feat(tasks): open task details in a side sheet\n* ff02f6d7aab99364cb7f393aff7eb3ce75c6d3a5 fix(tasks): enforce workflow entry and delete rules on task moves"
    },
    {
-    "t": "v0.16.32",
-    "d": "2026-10-21",
-    "n": "## Changelog\n* 79575ddd4830700ea38dc5adc3900b43c456daae feat(attachments): navigate between images in the lightbox"
+    "t": "v0.18.1",
+    "d": "2026-12-03",
+    "n": "## Changelog\n* 12f3dd7b5eff755e6e126317edf2c83d05f1f7a7 build(release): migrate to dockers_v2 with multi-arch images\n* 474bf684d5d4f0f979ea2e1f9e5707c10880fc34 ci(release): bump workflow actions to Node 24 majors"
    }
   ],
   "sec_n": 0,
@@ -3830,13 +3884,16 @@
    "SCSS": 3,
    "HTML": 1
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261111",
+   "release": "20261220",
    "security": "20261111",
    "contrib": "20261111",
-   "lang": "20261111"
-  }
+   "lang": "20261111",
+   "commit": "20261220"
+  },
+  "commit_90d": 276,
+  "commit_7d": 25
  },
  "skyrocks/dsh-db": {
   "commit_90d": 12,
@@ -3847,7 +3904,7 @@
   },
   "rel_ver": "v0.2.5",
   "rel_pub": "2026-11-27",
-  "rel_days": 22,
+  "rel_days": 23,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -4008,7 +4065,7 @@
   },
   "rel_ver": "v1.0.4",
   "rel_pub": "2026-11-12",
-  "rel_days": 34,
+  "rel_days": 38,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -4092,7 +4149,7 @@
   },
   "rel_ver": "v0.1.6",
   "rel_pub": "2026-11-28",
-  "rel_days": 18,
+  "rel_days": 22,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -4198,7 +4255,7 @@
   },
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-11-21",
-  "rel_days": 25,
+  "rel_days": 29,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4375,7 +4432,7 @@
   },
   "rel_ver": "v1.0",
   "rel_pub": "2026-12-05",
-  "rel_days": 14,
+  "rel_days": 15,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4404,6 +4461,407 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "JotaMarcos/Apostila-de-Programacao-Orientada-a-Objetos-com-Java-25": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 96,
+   "Shell": 2,
+   "Dockerfile": 2
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "goliajp/mailrs": {
+  "etag": {
+   "release": "W/\"9ace87e4bfc213b6808aafa4abbfa523eefb4b61c98dced499fa3e39fabf880f\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v3.0.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 13,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-07",
+   "2026-12-06",
+   "2026-12-06",
+   "2026-12-05"
+  ],
+  "rel_notes": [
+   {
+    "t": "v3.0.0",
+    "d": "2026-12-07",
+    "n": "**Full Changelog**: https://github.com/goliajp/mailrs/compare/v2.9.30...v3.0.0"
+   },
+   {
+    "t": "v3.0.0-rc.4",
+    "d": "2026-12-06",
+    "n": "**Full Changelog**: https://github.com/goliajp/mailrs/compare/web-v2026.09.10-1...v3.0.0-rc.4"
+   },
+   {
+    "t": "v2.265.0",
+    "d": "2026-12-06",
+    "n": "**Full Changelog**: https://github.com/goliajp/mailrs/compare/v2.9.30...v2.265.0"
+   },
+   {
+    "t": "v2.265.0-rc.4",
+    "d": "2026-12-05",
+    "n": "**Full Changelog**: https://github.com/goliajp/mailrs/compare/web-v2026.09.10-1...v2.265.0-rc.4"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 62,
+   "TypeScript": 17,
+   "Swift": 9,
+   "Kotlin": 8,
+   "Python": 3
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Enki-Engineer/pecule": {
+  "etag": {
+   "release": "W/\"bb6b6307e27fa8df4ab10c7a22f35398cc2cc41094d9df8afa093b9f5ea27012\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.133.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 30,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-19",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-12",
+   "2026-12-12",
+   "2026-12-12",
+   "2026-12-12",
+   "2026-12-12",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-11"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.133.0",
+    "d": "2026-12-19",
+    "n": "<!-- installer -->\n## Installer ou mettre à jour\n\n| Format | Pour qui | Installer | Mettre à jour |\n| --- | --- | --- | --- |\n| **Docker** | Un ordinateur, un serveur, un NAS : le plus simple | [`compose.yaml`](https://github.com/Enki-Engineer/pecule/releases/download/v1.133.0/compose.yaml), puis `docker compose up -d` | `docker compose pull && docker compose up -d` |\n| **Archive prête à l'emploi** | Un hébergement Node.js, sans Docker ni build | `npm create pecule`, ou [`pecule.tar.gz`](https://github"
+   },
+   {
+    "t": "v1.132.0",
+    "d": "2026-12-18",
+    "n": "<!-- installer -->\n## Installer ou mettre à jour\n\n| Format | Pour qui | Installer | Mettre à jour |\n| --- | --- | --- | --- |\n| **Docker** | Un ordinateur, un serveur, un NAS : le plus simple | [`compose.yaml`](https://github.com/Enki-Engineer/pecule/releases/download/v1.132.0/compose.yaml), puis `docker compose up -d` | `docker compose pull && docker compose up -d` |\n| **Archive prête à l'emploi** | Un hébergement Node.js, sans Docker ni build | `npm create pecule`, ou [`pecule.tar.gz`](https://github"
+   },
+   {
+    "t": "v1.131.0",
+    "d": "2026-12-18",
+    "n": "<!-- installer -->\n## Installer ou mettre à jour\n\n| Format | Pour qui | Installer | Mettre à jour |\n| --- | --- | --- | --- |\n| **Docker** | Un ordinateur, un serveur, un NAS : le plus simple | [`compose.yaml`](https://github.com/Enki-Engineer/pecule/releases/download/v1.131.0/compose.yaml), puis `docker compose up -d` | `docker compose pull && docker compose up -d` |\n| **Archive prête à l'emploi** | Un hébergement Node.js, sans Docker ni build | `npm create pecule`, ou [`pecule.tar.gz`](https://github"
+   },
+   {
+    "t": "v1.130.0",
+    "d": "2026-12-18",
+    "n": "<!-- installer -->\n## Installer ou mettre à jour\n\n| Format | Pour qui | Installer | Mettre à jour |\n| --- | --- | --- | --- |\n| **Docker** | Un ordinateur, un serveur, un NAS : le plus simple | [`compose.yaml`](https://github.com/Enki-Engineer/pecule/releases/download/v1.130.0/compose.yaml), puis `docker compose up -d` | `docker compose pull && docker compose up -d` |\n| **Archive prête à l'emploi** | Un hébergement Node.js, sans Docker ni build | `npm create pecule`, ou [`pecule.tar.gz`](https://github"
+   },
+   {
+    "t": "v1.129.1",
+    "d": "2026-12-18",
+    "n": "<!-- installer -->\n## Installer ou mettre à jour\n\n| Format | Pour qui | Installer | Mettre à jour |\n| --- | --- | --- | --- |\n| **Docker** | Un ordinateur, un serveur, un NAS : le plus simple | [`compose.yaml`](https://github.com/Enki-Engineer/pecule/releases/download/v1.129.1/compose.yaml), puis `docker compose up -d` | `docker compose pull && docker compose up -d` |\n| **Archive prête à l'emploi** | Un hébergement Node.js, sans Docker ni build | `npm create pecule`, ou [`pecule.tar.gz`](https://github"
+   },
+   {
+    "t": "v1.129.0",
+    "d": "2026-12-17",
+    "n": "<!-- installer -->\n## Installer ou mettre à jour\n\n| Format | Pour qui | Installer | Mettre à jour |\n| --- | --- | --- | --- |\n| **Docker** | Un ordinateur, un serveur, un NAS : le plus simple | [`compose.yaml`](https://github.com/Enki-Engineer/pecule/releases/download/v1.129.0/compose.yaml), puis `docker compose up -d` | `docker compose pull && docker compose up -d` |\n| **Archive prête à l'emploi** | Un hébergement Node.js, sans Docker ni build | `npm create pecule`, ou [`pecule.tar.gz`](https://github"
+   },
+   {
+    "t": "v1.128.0",
+    "d": "2026-12-17",
+    "n": "<!-- installer -->\n## Installer ou mettre à jour\n\n| Format | Pour qui | Installer | Mettre à jour |\n| --- | --- | --- | --- |\n| **Docker** | Un ordinateur, un serveur, un NAS : le plus simple | [`compose.yaml`](https://github.com/Enki-Engineer/pecule/releases/download/v1.128.0/compose.yaml), puis `docker compose up -d` | `docker compose pull && docker compose up -d` |\n| **Archive prête à l'emploi** | Un hébergement Node.js, sans Docker ni build | `npm create pecule`, ou [`pecule.tar.gz`](https://github"
+   },
+   {
+    "t": "v1.127.0",
+    "d": "2026-12-16",
+    "n": "<!-- installer -->\n## Installer ou mettre à jour\n\n| Format | Pour qui | Installer | Mettre à jour |\n| --- | --- | --- | --- |\n| **Docker** | Un ordinateur, un serveur, un NAS : le plus simple | [`compose.yaml`](https://github.com/Enki-Engineer/pecule/releases/download/v1.127.0/compose.yaml), puis `docker compose up -d` | `docker compose pull && docker compose up -d` |\n| **Archive prête à l'emploi** | Un hébergement Node.js, sans Docker ni build | `npm create pecule`, ou [`pecule.tar.gz`](https://github"
+   },
+   {
+    "t": "v1.126.0",
+    "d": "2026-12-16",
+    "n": "<!-- installer -->\n## Installer ou mettre à jour\n\n| Format | Pour qui | Installer | Mettre à jour |\n| --- | --- | --- | --- |\n| **Docker** | Un ordinateur, un serveur, un NAS : le plus simple | [`compose.yaml`](https://github.com/Enki-Engineer/pecule/releases/download/v1.126.0/compose.yaml), puis `docker compose up -d` | `docker compose pull && docker compose up -d` |\n| **Archive prête à l'emploi** | Un hébergement Node.js, sans Docker ni build | `npm create pecule`, ou [`pecule.tar.gz`](https://github"
+   },
+   {
+    "t": "v1.125.0",
+    "d": "2026-12-13",
+    "n": "<!-- installer -->\n## Installer ou mettre à jour\n\n| Format | Pour qui | Installer | Mettre à jour |\n| --- | --- | --- | --- |\n| **Docker** | Un ordinateur, un serveur, un NAS : le plus simple | [`compose.yaml`](https://github.com/Enki-Engineer/pecule/releases/download/v1.125.0/compose.yaml), puis `docker compose up -d` | `docker compose pull && docker compose up -d` |\n| **Archive prête à l'emploi** | Un hébergement Node.js, sans Docker ni build | `npm create pecule`, ou [`pecule.tar.gz`](https://github"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 83,
+   "JavaScript": 8,
+   "Rust": 7,
+   "CSS": 1,
+   "NSIS": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "syntaxy-lab/Amicite": {
+  "etag": {
+   "release": "W/\"ce5d553391b780d9b710e522de5a84d34528dcdaf34d8b4227efb2dea27dc9ff\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.1.32",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 16,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-12",
+   "2026-12-12",
+   "2026-12-12"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.1.32",
+    "d": "2026-12-14",
+    "n": "**Full Changelog**: https://github.com/syntaxy-lab/Amicite/compare/v1.1.31...v1.1.32"
+   },
+   {
+    "t": "v1.1.31",
+    "d": "2026-12-14",
+    "n": "**Full Changelog**: https://github.com/syntaxy-lab/Amicite/compare/v1.1.30...v1.1.31"
+   },
+   {
+    "t": "v1.1.30",
+    "d": "2026-12-14",
+    "n": "**Full Changelog**: https://github.com/syntaxy-lab/Amicite/compare/v1.1.29...v1.1.30"
+   },
+   {
+    "t": "v1.1.29",
+    "d": "2026-12-14",
+    "n": "**Full Changelog**: https://github.com/syntaxy-lab/Amicite/compare/v1.1.28...v1.1.29"
+   },
+   {
+    "t": "v1.1.27",
+    "d": "2026-12-13",
+    "n": "**Full Changelog**: https://github.com/syntaxy-lab/Amicite/compare/v1.1.26...v1.1.27"
+   },
+   {
+    "t": "v1.1.26",
+    "d": "2026-12-13",
+    "n": "**Full Changelog**: https://github.com/syntaxy-lab/Amicite/compare/v1.1.25...v1.1.26"
+   },
+   {
+    "t": "v1.1.25",
+    "d": "2026-12-13",
+    "n": "**Full Changelog**: https://github.com/syntaxy-lab/Amicite/compare/v1.1.24...v1.1.25"
+   },
+   {
+    "t": "v1.1.24",
+    "d": "2026-12-13",
+    "n": "**Full Changelog**: https://github.com/syntaxy-lab/Amicite/compare/v1.1.23...v1.1.24"
+   },
+   {
+    "t": "v1.1.23",
+    "d": "2026-12-13",
+    "n": "**Full Changelog**: https://github.com/syntaxy-lab/Amicite/compare/v1.1.22...v1.1.23"
+   },
+   {
+    "t": "v1.1.22",
+    "d": "2026-12-13",
+    "n": "**Full Changelog**: https://github.com/syntaxy-lab/Amicite/compare/v1.1.21...v1.1.22"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 98,
+   "Shell": 1,
+   "JavaScript": 1,
+   "CSS": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "ChristianMunoz31/local-app-studio": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 63,
+   "TypeScript": 35,
+   "Rust": 1,
+   "CSS": 0,
+   "NSIS": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "liuwhao/kb-builder": {
+  "etag": {
+   "release": "W/\"f911ba4b91366327e471abedd376c02fb72d7808868be8f90a5496f18caa7486\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.9.6",
+  "rel_pub": "2026-12-13",
+  "rel_days": 7,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-13",
+   "2026-12-03"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.9.6",
+    "d": "2026-12-13",
+    "n": "原来给 RAGFlow 批量传文件的小工具，现在也能把资料写进 Elasticsearch、OpenSearch、Milvus 和 ChromaDB，或交给 FastGPT 解析。已有的 RAGFlow、Dify Classic、WeKnora、PostgreSQL（pgvector）和 Qdrant 配置仍可使用。\n- 连接 Elasticsearch 或 OpenSearch 时直接填索引名称，分别测试存储和嵌入服务。修改文档后，内容相同的片段可复用已有向量。\n- FastGPT 可以选择已有知识库，上传后继续查询处理进度。Milvus 和 Chro"
+   },
+   {
+    "t": "v0.9.2",
+    "d": "2026-12-03",
+    "n": "**试自己的资料**　支持 RAGFlow、Dify Classic、WeKnora，以及直连 PostgreSQL（pgvector）和 Qdrant。桌面和命令行共用处理流程。连接向量数据库时还要配置嵌入服务。入库后可用有预期文档的问题检查召回并核对出处。"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 97,
+   "HTML": 2,
+   "PowerShell": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Casz4/Docker-templates-4-beginners-": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "HTML": 60,
+   "Python": 24,
+   "Dockerfile": 16
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

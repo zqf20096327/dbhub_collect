@@ -1,18 +1,18 @@
 <div align="center">           
+                  
+# Silvaxs                                                     
+                  
+### Angehende Fachinformatikerin · Python · SQL · Web · Android                        
                 
-# Silvaxs                        
+Ich suche eine **Ausbildung als Fachinformat   ikerin** ab 2027.        
    
-### Angehende Fachinformatikerin · Python · SQL · Web · Android              
-          
-Ich suche eine **Ausbildung als Fachinformatikerin** ab 2027.   
-
 [![English](https://img.shields.io/badge/English_version-README.md-0A66C2?style=flat-square)](README.en.md)
 [![E-Mail](https://img.shields.io/badge/E--Mail-nexusovertex%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:nexusovertex@gmail.com)
 [![Portfolio](https://img.shields.io/badge/Portfolio-.-8A2BE2?style=flat-square)](https://)
 [![GitLab](https://img.shields.io/badge/GitLab--FC6D26?style=flat-square&logo=gitlab&logoColor=white)](https://gitlab.com/)
 
 Marokko 🇲🇦 · Bereit für einen Umzug nach Deutschland
-  
+      
 </div>
          
 ---   
@@ -29,7 +29,7 @@ Ich programmiere gern Anwendungen und arbeite mit Daten, zum Beispiel mit SQL, D
 
 | Zeitraum | Abschluss | Einrichtung |
 |---|---|---|
-| 2026 – Bis jetzt   | **Bachelor in KI und Datenwissenschaft** (dreijähriges Hochschulstudium nach dem Abitur, Abschluss 2027) | Fachhochschule für Technologie, Marokko |
+| 2026 – Bis heute   | **Bachelor in KI und Datenwissenschaft** (dreijähriges Hochschulstudium nach dem Abitur, Abschluss 2027) | Fachhochschule für Technologie, Marokko |
 | 2024 – 2026 | **DUT Informatik** (Informatikingenieurwesen, zweijähriges Hochschulstudium nach dem Abitur) — abgeschlossen | Fachhochschule für Technologie, Marokko |
 | 2023 – 2024 | **Abitur**, Physikalische Wissenschaften | Marokko |
 

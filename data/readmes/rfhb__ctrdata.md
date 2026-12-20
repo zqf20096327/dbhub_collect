@@ -1093,7 +1093,7 @@ R (2026). “Aggregating and analysing clinical trials data from multiple
 public registers using R package ctrdata.” *Research Synthesis Methods*,
 *17*(3), 624-656. ISSN 1759-2879, 1759-2887.
 <doi:10.1017/rsm.2025.10061> <https://doi.org/10.1017/rsm.2025.10061>.
-or <br/>Herold R (2026-11-02). *ctrdata: Retrieve and Analyze Clinical
+or <br/>Herold R (2026-12-18). *ctrdata: Retrieve and Analyze Clinical
 Trials Data from Public Registers*. R package version 1.26.3.9001,
 <https://cran.r-project.org/package=ctrdata>.
 </blockquote>

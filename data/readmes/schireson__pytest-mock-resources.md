@@ -1,7 +1,6 @@
-![CircleCI](https://img.shields.io/circleci/build/gh/schireson/pytest-mock-resources/master)
-[![codecov](https://codecov.io/gh/schireson/pytest-mock-resources/branch/master/graph/badge.svg)](https://codecov.io/gh/schireson/pytest-mock-resources)
-[![Documentation
-Status](https://readthedocs.org/projects/pytest-mock-resources/badge/?version=latest)](https://pytest-mock-resources.readthedocs.io/en/latest/?badge=latest)
+[![Test](https://github.com/schireson/pytest-mock-resources/actions/workflows/test.yml/badge.svg)](https://github.com/schireson/pytest-mock-resources/actions/workflows/test.yml)
+[![codecov](https://codecov.io/gh/schireson/pytest-mock-resources/branch/main/graph/badge.svg)](https://codecov.io/gh/schireson/pytest-mock-resources)
+[![Documentation Status](https://readthedocs.org/projects/pytest-mock-resources/badge/?version=latest)](https://pytest-mock-resources.readthedocs.io/en/latest/?badge=latest)
 
 ## Introduction
 
@@ -50,10 +49,10 @@ documentation](https://docs.pytest.org/en/latest/fixture.html).
 In the above example, your test file could look something like
 
 ```python
-from pytest_mock_resources import create_postgres_fixture
+from pytest_mock_resources import postgres_fixture
 from models import ModelBase
 
-pg = create_postgres_fixture(ModelBase, session=True)
+pg = postgres_fixture(ModelBase, session=True)
 
 def test_view_function_empty_db(pg):
   response = view_function(pg)
@@ -79,13 +78,13 @@ def test_view_function_user_with_purchases(pg):
 - SQLite
 
   ```python
-  from pytest_mock_resources import create_sqlite_fixture
+  from pytest_mock_resources import sqlite_fixture
   ```
 
 - Postgres
 
   ```python
-  from pytest_mock_resources import create_postgres_fixture
+  from pytest_mock_resources import postgres_fixture
   ```
 
 - Redshift
@@ -94,31 +93,37 @@ def test_view_function_user_with_purchases(pg):
   functionality as possible (including redshift's `COPY`/`UNLOAD` commands).
 
   ```python
-  from pytest_mock_resources import create_redshift_fixture
+  from pytest_mock_resources import redshift_fixture
   ```
 
 - Mongo
 
   ```python
-  from pytest_mock_resources import create_mongo_fixture
+  from pytest_mock_resources import mongo_fixture
   ```
 
 - Redis
 
   ```python
-  from pytest_mock_resources import create_redis_fixture
+  from pytest_mock_resources import redis_fixture
   ```
 
 - MySQL
 
   ```python
-  from pytest_mock_resources import create_mysql_fixture
+  from pytest_mock_resources import mysql_fixture
+  ```
+
+- SQL Server
+
+  ```python
+  from pytest_mock_resources import mssql_fixture
   ```
 
 - Moto
 
   ```python
-  from pytest_mock_resources import create_moto_fixture
+  from pytest_mock_resources import moto_fixture
   ```
 
 ## Features
@@ -126,61 +131,22 @@ def test_view_function_user_with_purchases(pg):
 General features include:
 
 - Support for "actions" which pre-populate the resource you're mocking before the test
-- [Async fixtures](https://pytest-mock-resources.readthedocs.io/en/latest/async.html)
-- Custom configuration for container/resource startup
+- [Async fixtures](https://pytest-mock-resources.readthedocs.io/en/stable/async.html)
+- Custom [configuration](https://pytest-mock-resources.readthedocs.io/en/stable/config.html) for container/resource startup
 
 ## Installation
 
 ```bash
-# Basic fixture support i.e. SQLite
-pip install "pytest-mock-resources"
-
-# General, docker-based fixture support
-pip install "pytest-mock-resources[docker]"
-
-# Mongo fixture support, installs `pymongo`
-pip install "pytest-mock-resources[mongo]"
-
-# Moto fixture support, installs non-driver extras specific to moto support
-pip install "pytest-mock-resources[moto]"
-
-# Redis fixture support, Installs `redis` client
-pip install "pytest-mock-resources[redis]"
-
-# Redshift fixture support, installs non-driver extras specific to redshift support
-pip install "pytest-mock-resources[redshift]"
+pip install "pytest-mock-resources[postgres-binary]"  # plus the extra(s) for the resources you use
 ```
 
-Additionally there are number of **convenience** extras currently provided
-for installing drivers/clients of specific features. However in most cases,
-you **should** already be installing the driver/client used for that fixture
-as as first-party dependency of your project.
+See the [installation docs](https://pytest-mock-resources.readthedocs.io/en/stable/) for every extra, and for
+Docker requirements.
 
-As such, we recommend against using these extras, and instead explcitly depending
-on the package in question in your own project's 1st party dependencies.
+## Documentation
 
-```bash
-# Installs psycopg2/psycopg2-binary driver
-pip install "pytest-mock-resources[postgres-binary]"
-pip install "pytest-mock-resources[postgres]"
-
-# Installs asyncpg driver
-pip install "pytest-mock-resources[postgres-async]"
-
-# Installs pymysql driver
-pip install "pytest-mock-resources[mysql]"
-```
-
-## Possible Future Resources
-
-- Rabbit Broker
-- AWS Presto
+Full documentation, including a page for each resource, is at
+[pytest-mock-resources.readthedocs.io](https://pytest-mock-resources.readthedocs.io/en/stable/).
 
 Feel free to file an [issue](https://github.com/schireson/pytest-mock-resources/issues) if you find
 any bugs or want to start a conversation around a mock resource you want implemented!
-
-## Python 2
-
-Releases in the 1.x series were supportive of python 2. However starting from 2.0.0, support for
-python 2 was dropped. We may accept bugfix PRs for the 1.x series, however new development and
-features will not be backported.

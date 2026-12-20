@@ -1,5 +1,8 @@
 # Awareness Local
 
+[![Awareness MCP connector](https://glama.ai/mcp/connectors/market.awareness/awareness/badges/score.svg)](https://glama.ai/mcp/connectors/market.awareness/awareness)
+[![everest-an/Awareness-Market MCP server](https://glama.ai/mcp/servers/everest-an/Awareness-Market/badges/score.svg)](https://glama.ai/mcp/servers/everest-an/Awareness-Market)
+
 <p align="center">
   <strong>Languages:</strong> English | <a href="./README.zh-CN.md">简体中文</a>
 </p>
@@ -349,7 +352,14 @@ If Awareness Local saves you from re-explaining your codebase to your AI agent, 
 
 ## License
 
-MIT
+The local client in this repository (CLI, MCP server, local daemon) is released under the **MIT License** — see [LICENSE](./LICENSE).
+
+### Scope, hosted service & commercial use
+
+- **MIT covers this repository only** — the local, single-user client.
+- The **hosted service** at [awareness.market](https://awareness.market) (multi-tenant cloud, team collaboration, audit trails, billing, managed AI Database Box provisioning) and the **Enterprise Edition** (SSO, RBAC, audit export, deletion certificates, offline license keys) are separate proprietary offerings. Their source code is not in this repository and is **not** licensed under MIT. Use of the hosted service is governed by the [Terms of Service](https://awareness.market/legal/terms).
+- **No resale of the hosted service.** You may not resell, white-label, or offer a competing hosted/managed service using the Awareness hosted service, the Awareness name, or the Awareness trademarks without a written commercial agreement. Enterprise self-hosting requires a valid commercial license key. Contact **e@awareness.market** for licensing.
+- The MIT license grants no rights to the **Awareness** name, logo, or other brand assets to imply endorsement or affiliation.
 
 ---
 
@@ -358,3 +368,9 @@ MIT
 **Compatible with:** OpenClaw, AutoGPT, LangChain, MetaGPT.
 **Key Technology:** OMP (Open Memory Protocol), LatentMAS, Shared Thought Space, One-click Deployment.
 **Focus:** Solving AI "Lobster Memory" (Long-term memory loss), Automating complex workflows, Simplifying Agent setup.
+
+## Community
+
+- Discussions: https://github.com/everest-an/Awareness-Market/discussions (Q&A, ideas, show and tell)
+- Issues: bug reports
+- Enterprise / licensed self-hosting: e@awareness.market

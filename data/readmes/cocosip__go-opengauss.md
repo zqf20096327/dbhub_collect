@@ -5,24 +5,22 @@ A pure-Go [`database/sql`](https://pkg.go.dev/database/sql) driver for
 protocol (3.51) with no cgo, no external client libraries and no C compiler at
 build time.
 
-The latest published release is `v0.1.3`. Implementation and offline protocol
-tests are complete for the features below; `v0.1.3` adds the array helpers
-described under [Value mapping](#value-mapping). Live acceptance covers
-openGauss 7.0.0 in the PG, A and B compatibility modes (2026-11-27, 2026-12-01,
-2026-12-02, 2026-12-09 and 2026-12-14; see the tracker); the 2026-12-14 run
-added TLS `verify-full`, PG mode, logical decoding and COPY progress, on a
-server with the thread pool enabled. The 2026-12-09 run exercised MD5
-authentication. The 2026-12-16 run checked the `compatibilityMode` declaration
-in PG, A and B modes: auto detection, explicit match and mismatch rejection
-passed over TLS `sslmode=require`, together with quoted-identifier COPY.
-5.x/6.x builds and HA remain open; thread-pool mode rejects LISTEN/NOTIFY. See
+Implementation and offline protocol tests are complete for the features below,
+including the SQL compatibility mode declaration (`Config.CompatibilityMode` and
+`compatibilityMode`) and mode-aware quoted identifiers (`CopyIn` and `Listener`,
+using backticks in B mode or `U&"..."` when a B-mode name contains a backtick).
+Live acceptance covers openGauss 7.0.0 in the PG, A and B compatibility modes.
+On 2026-12-17 the 28-case live suite ran in all three mode databases over
+`sslmode=require` with the server CA: 27 passed per database and only the
+thread-pool `TestLiveNotifications` case skipped. 5.x/6.x builds, C/D modes and
+HA remain open; thread-pool mode rejects LISTEN. See
 [docs/development-progress.md](docs/development-progress.md) for the exact
-acceptance state and [docs/feature-matrix.md](docs/feature-matrix.md) for the
-per-version evidence.
+acceptance state, [docs/feature-matrix.md](docs/feature-matrix.md) for the
+feature matrix, and [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## Requirements
 
-- Go 1.26 or newer (`go.mod` declares `go 1.26.0`).
+- A Go toolchain matching or newer than the version declared in [go.mod](go.mod).
 - Any openGauss build that accepts protocol 3.51, SHA256, MD5-SHA256, SM3, MD5
   or cleartext password authentication.
 
@@ -36,7 +34,7 @@ The module is public and recorded by `sum.golang.org`, so the default
 `GOSUMDB`, `GOPRIVATE` and `GOFLAGS` settings install it; no `GOSUMDB=off` or
 `GOPRIVATE=github.com/cocosip/*` workaround is needed. A first lookup of a
 brand-new tag can answer 404 for a few minutes while `sum.golang.org` records
-it; `v0.1.0` was reported that way and now verifies.
+it; retrying after a few minutes verifies normally.
 
 ## Usage
 
@@ -112,22 +110,23 @@ db := sql.OpenDB(connector)
 
 ## Configuration
 
-Both libpq keyword/value DSNs and PostgreSQL-style URLs are accepted.
-Precedence is DSN > service file > environment > `.pgpass`, as in libpq.
+Both libpq keyword/value DSNs and URLs (`postgres://`, `postgresql://`,
+`opengauss://`) are accepted. Precedence is DSN > service file > environment >
+`.pgpass`, as in libpq.
 
 | Parameter | Meaning |
 | --- | --- |
 | `host`, `port` | Target list. A host starting with `/` is a Unix-domain socket directory. |
 | `user`, `password` | Login credentials. `user` defaults to the OS user name, as in libpq; `password` falls back to the passfile. `NewConnectorFromConfig` keeps requiring an explicit `User`. |
 | `dbname`, `database` | Database name; defaults to the user name. |
-| `sslmode` | `disable`, `allow`, `prefer` (default), `require`, `verify-ca`, `verify-full`. |
+| `sslmode` | `disable`, `allow`, `prefer` (default), `require`, `verify-ca`, `verify-full`, or a name registered with `RegisterTLSConfig`. |
 | `sslrootcert`, `sslcert`, `sslkey` | CA file and client certificate key pair. |
-| `sslinline` | Treat `sslrootcert`, `sslcert` and `sslkey` values as PEM data, not paths. |
+| `sslinline` | `true`/`1` or `false`/`0`; treat `sslrootcert`, `sslcert` and `sslkey` values as PEM data, not paths. |
 | `sslpassword` | Passphrase for an RFC 1423 encrypted `sslkey`. |
 | `connect_timeout` | Per-target connect and startup timeout in seconds. |
 | `target_session_attrs` | `any`, `read-write`, `read-only`, `primary`, `standby`, `prefer-standby`. |
 | `vector_types` | `off` (default) or `auto`; `auto` probes the vector family OIDs once per physical connection. |
-| `compatibilityMode` | `auto` (default), `A`, `B`, `C`, `PG` or `D`; declares the database SQL compatibility mode. `compatibility_mode` is accepted as an alias. |
+| `compatibilityMode` | `auto` (default), `A`, `B`, `C`, `PG` or `D`; declares the database SQL compatibility mode. The option name is case-insensitive and `compatibility_mode` is the only alias; values are case-insensitive. |
 | `application_name`, `fallback_application_name` | Startup `application_name`. |
 | `options` | Startup `options` command-line string. |
 | `krbsrvname`, `krbspn` | GSSAPI service name (default `postgres`) and an explicit service principal. |
@@ -155,7 +154,10 @@ without its counterpart is rejected too.
 `compatibilityMode` describes the database's fixed SQL compatibility mode; it
 never changes the wire protocol or sets the server's mode. It is a driver
 setting and is not sent as a startup runtime parameter. Values are
-case-insensitive. An explicit concrete mode is validated against
+case-insensitive. Other spellings such as `mode` or `compatibleMode` are not
+aliases; like any other unknown DSN key they are sent as startup runtime
+parameters and never select the driver's compatibility mode. An explicit
+concrete mode is validated against
 `SHOW sql_compatibility` when the physical connection opens; a mismatch fails
 with both values. A DSN declaration overrides a service-file declaration even
 when the two use different accepted spellings. Conflicting alias spellings in
@@ -171,7 +173,9 @@ names and ordinary `$n` queries skip the probe. `Listener` is a dedicated
 mode-aware session: auto resolves the mode once when that session opens (and
 again after reconnect), before any channel command, so a simple first channel
 still shares that one session-open probe. A quoted identifier uses backticks
-in B mode and standard double quotes in PG, A, C and D modes. When a quoted
+in B mode and standard double quotes in PG, A, C and D modes. A B-mode name
+containing a backtick uses a U&"..." identifier, because B mode's backtick
+syntax cannot escape embedded backticks. When a quoted
 `CopyIn` is the first auto-mode need on an unresolved connection, its probe
 runs on the transaction's pinned session after `BEGIN`; a server-side probe
 failure aborts that transaction. Declare a concrete `compatibilityMode` to
@@ -278,11 +282,10 @@ Capabilities that differ are probed from the server:
 - new SQL is passed through, and the server decides whether it can run it.
 
 Live evidence currently covers 7.0.0 in PG, A and B compatibility modes,
-including a TLS `verify-full` pass, logical decoding and COPY progress on a
-thread-pool server. The 2026-12-02 B-mode pass on build 2397a86f covers the
-`v0.1.3` runtime parameters, a raw `[]byte` bytea round trip and an array round
-trip. 5.x and 6.x runs still need their own endpoints; a 6.x dataVec build may
-use OIDs other than the 7.x kernel types, which the catalog probe handles.
+including TLS `verify-full` and `sslmode=require` with the server CA, logical
+decoding, COPY progress and the 2026-12-17 full suite. 5.x and 6.x runs still
+need their own endpoints; a 6.x dataVec build may use OIDs other than the 7.x
+kernel types, which the catalog probe handles.
 
 ## Features
 
@@ -367,8 +370,9 @@ use OIDs other than the 7.x kernel types, which the catalog probe handles.
   `wal_level=logical`, a free slot and an account with replication rights;
   the change rows keep the output plugin's text in `LogicalChange.Data`.
 - `QuoteIdentifier` and `QuoteLiteral` are exported for callers that build SQL
-  by hand; the first returns a standard double-quoted identifier, because a
-  B-mode database reads that as a string and needs backticks.
+  by hand; `QuoteIdentifier` returns a standard double-quoted identifier, because
+  a B-mode database reads that as a string and needs backticks (or `U&"..."`
+  when the name contains a backtick).
 - `Config.PreparedBinaryResults` opts prepared statements into binary results
   for int2/int4/int8, bytea and uuid; other types and one-shot queries stay
   text, and the decoded Go values match the text path.
@@ -407,7 +411,7 @@ db := sql.OpenDB(connector)
   `sslkey`/`sslpassword` (2026-12-15). A mutually authenticated
   client-certificate exchange remains unmeasured because the test server does
   not request a client certificate. See the
-  [TLS status](docs/development-progress.md#deferred-scope).
+  [open items](docs/development-progress.md#open-items).
 - `Config.PreparedBinaryResults` opts prepared statements into the server's
   binary result format for int2/int4/int8, bytea and uuid; unsupported types
   and one-shot queries stay text. The decoded Go values match the text path.
@@ -430,7 +434,8 @@ db := sql.OpenDB(connector)
   the server early.
 - A B (MySQL) database reads `"name"` as a string, not an identifier, so
   `CopyIn` and the listener write simple lower-case names bare and quote names
-  that need quoting with B-mode backticks or PG/A/C/D double quotes. `CopyIn`
+  that need quoting with B-mode backticks (U&"..." when the name contains a
+  backtick) or PG/A/C/D double quotes. `CopyIn`
   probes `sql_compatibility` only for a name that needs quoting; `Listener`
   resolves auto mode once when its dedicated session opens, even if its first
   channel is a simple name.
@@ -462,17 +467,15 @@ golangci-lint run ./...
 ```
 
 The live acceptance suite runs against a disposable database when
-`OPENGAUSS_DSN` is set. The 2026-12-14 pass ran over `sslmode=verify-full` and
-needs `OPENGAUSS_SSLROOTCERT` for the server CA; the TLS cases run only when
-that variable is set. The recorded 7.0.0 passes cover PG, A and B compatibility
-modes; 5.x and 6.x still need their own endpoints. A thread-pool server rejects
+`OPENGAUSS_DSN` is set; set `OPENGAUSS_SSLROOTCERT` to the server CA for
+`TestLiveTLS`. The recorded 7.0.0 passes cover PG, A and B compatibility modes;
+5.x and 6.x still need their own endpoints. A thread-pool server rejects
 `LISTEN`, so `TestLiveNotifications` skips there and a test that skips is not a
 pass. The live account must be able to create tables (and, for the function
 example, functions) in `public`: an openGauss database owner may still lack
 `CREATE` on the `public` schema and function creation in `public` needs
 `sysadmin`. When the server is reachable only through a tunnel, forward a local
-port to it and point the DSN at the forward: the 2026-12-09 run reached its
-server that way.
+port to it and point the DSN at the forward.
 
 ```sh
 OPENGAUSS_DSN="host=... user=... password=... dbname=..." \

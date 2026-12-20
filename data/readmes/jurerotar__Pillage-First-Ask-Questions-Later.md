@@ -15,26 +15,26 @@ Play in your browser without an account or download.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark) and (min-width: 1200px)" srcset="/.github/assets/landing/image-3-dark-20261130221249-720.avif">
-    <source media="(prefers-color-scheme: dark) and (min-width: 768px)" srcset="/.github/assets/landing/image-3-dark-20261130221249-480.avif">
-    <source media="(prefers-color-scheme: dark)" srcset="/.github/assets/landing/image-3-dark-20261130221249-240.avif">
-    <source media="(min-width: 1200px)" srcset="/.github/assets/landing/image-3-light-20261130221249-720.avif">
-    <source media="(min-width: 768px)" srcset="/.github/assets/landing/image-3-light-20261130221249-480.avif">
-    <img src="/.github/assets/landing/image-3-light-20261130221249-240.avif" width="32%" alt="Map view">
+    <source media="(prefers-color-scheme: dark) and (min-width: 1200px)" srcset="/.github/assets/landing/image-3-dark-20261214182854-720.avif">
+    <source media="(prefers-color-scheme: dark) and (min-width: 768px)" srcset="/.github/assets/landing/image-3-dark-20261214182854-480.avif">
+    <source media="(prefers-color-scheme: dark)" srcset="/.github/assets/landing/image-3-dark-20261214182854-240.avif">
+    <source media="(min-width: 1200px)" srcset="/.github/assets/landing/image-3-light-20261214182854-720.avif">
+    <source media="(min-width: 768px)" srcset="/.github/assets/landing/image-3-light-20261214182854-480.avif">
+    <img src="/.github/assets/landing/image-3-light-20261214182854-240.avif" width="32%" alt="Map view">
   </picture><picture>
-    <source media="(prefers-color-scheme: dark) and (min-width: 1200px)" srcset="/.github/assets/landing/image-1-dark-20261130221249-720.avif">
-    <source media="(prefers-color-scheme: dark) and (min-width: 768px)" srcset="/.github/assets/landing/image-1-dark-20261130221249-480.avif">
-    <source media="(prefers-color-scheme: dark)" srcset="/.github/assets/landing/image-1-dark-20261130221249-240.avif">
-    <source media="(min-width: 1200px)" srcset="/.github/assets/landing/image-1-light-20261130221249-720.avif">
-    <source media="(min-width: 768px)" srcset="/.github/assets/landing/image-1-light-20261130221249-480.avif">
-    <img src="/.github/assets/landing/image-1-light-20261130221249-240.avif" width="32%" alt="Resources view">
+    <source media="(prefers-color-scheme: dark) and (min-width: 1200px)" srcset="/.github/assets/landing/image-1-dark-20261214182854-720.avif">
+    <source media="(prefers-color-scheme: dark) and (min-width: 768px)" srcset="/.github/assets/landing/image-1-dark-20261214182854-480.avif">
+    <source media="(prefers-color-scheme: dark)" srcset="/.github/assets/landing/image-1-dark-20261214182854-240.avif">
+    <source media="(min-width: 1200px)" srcset="/.github/assets/landing/image-1-light-20261214182854-720.avif">
+    <source media="(min-width: 768px)" srcset="/.github/assets/landing/image-1-light-20261214182854-480.avif">
+    <img src="/.github/assets/landing/image-1-light-20261214182854-240.avif" width="32%" alt="Resources view">
   </picture><picture>
-    <source media="(prefers-color-scheme: dark) and (min-width: 1200px)" srcset="/.github/assets/landing/image-4-dark-20261130221249-720.avif">
-    <source media="(prefers-color-scheme: dark) and (min-width: 768px)" srcset="/.github/assets/landing/image-4-dark-20261130221249-480.avif">
-    <source media="(prefers-color-scheme: dark)" srcset="/.github/assets/landing/image-4-dark-20261130221249-240.avif">
-    <source media="(min-width: 1200px)" srcset="/.github/assets/landing/image-4-light-20261130221249-720.avif">
-    <source media="(min-width: 768px)" srcset="/.github/assets/landing/image-4-light-20261130221249-480.avif">
-    <img src="/.github/assets/landing/image-4-light-20261130221249-240.avif" width="32%" alt="Village view">
+    <source media="(prefers-color-scheme: dark) and (min-width: 1200px)" srcset="/.github/assets/landing/image-4-dark-20261214182854-720.avif">
+    <source media="(prefers-color-scheme: dark) and (min-width: 768px)" srcset="/.github/assets/landing/image-4-dark-20261214182854-480.avif">
+    <source media="(prefers-color-scheme: dark)" srcset="/.github/assets/landing/image-4-dark-20261214182854-240.avif">
+    <source media="(min-width: 1200px)" srcset="/.github/assets/landing/image-4-light-20261214182854-720.avif">
+    <source media="(min-width: 768px)" srcset="/.github/assets/landing/image-4-light-20261214182854-480.avif">
+    <img src="/.github/assets/landing/image-4-light-20261214182854-240.avif" width="32%" alt="Village view">
   </picture>
 </p>
 
@@ -43,6 +43,13 @@ Play in your browser without an account or download.
 Choose your tribe, game speed, and difficulty when you create a world. The game world is completely yours, forever.
 
 [Remember: pillage first, ask questions later! ⚔️🔥](https://pillagefirst.com/game-worlds/create)
+
+# Host your own version
+
+Deploy Pillage First! to Netlify or follow the [self-hosting guide](https://pillagefirst.com/self-hosting)
+to set up a GitHub fork, transfer your saves and update your copy.
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/jurerotar/Pillage-First-Ask-Questions-Later)
 
 # Motivation
 

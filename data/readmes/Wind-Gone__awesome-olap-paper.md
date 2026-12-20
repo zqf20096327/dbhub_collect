@@ -8,10 +8,10 @@
 
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=120&section=header&text=Awesome%20OLAP%20Paper&fontSize=40" alt="Awesome OLAP Paper banner">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=680&lines=Awesome+OLAP+Paper;643+papers+indexed" alt="Typing summary">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=3000&pause=1000&color=36BCF7&center=true&vCenter=true&width=680&lines=Awesome+OLAP+Paper;646+papers+indexed" alt="Typing summary">
 </div>
 
-![papers](https://img.shields.io/badge/papers-643-blue?style=for-the-badge) ![categories](https://img.shields.io/badge/categories-7-purple?style=for-the-badge) ![VLDB 27](https://img.shields.io/badge/VLDB%2027-63-orange?style=for-the-badge) ![SIGMOD 27](https://img.shields.io/badge/SIGMOD%2027-110-red?style=for-the-badge) ![ICDE](https://img.shields.io/badge/ICDE-20-blueviolet?style=for-the-badge) [![license](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
+![papers](https://img.shields.io/badge/papers-646-blue?style=for-the-badge) ![categories](https://img.shields.io/badge/categories-7-purple?style=for-the-badge) ![VLDB 27](https://img.shields.io/badge/VLDB%2027-63-orange?style=for-the-badge) ![SIGMOD 27](https://img.shields.io/badge/SIGMOD%2027-110-red?style=for-the-badge) ![ICDE](https://img.shields.io/badge/ICDE-20-blueviolet?style=for-the-badge) [![license](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
 
 [Changelog](CHANGELOG.md) · Web version: [Paper Explorer](https://wind-gone.top//papers/?repo=olap)
 
@@ -21,11 +21,11 @@
 | Section | Papers |
 | --- | ---: |
 | [Architecture Design](#architecture-design) | 190 |
-| [Query](#query) | 163 |
+| [Query](#query) | 165 |
 | [Storage](#storage) | 59 |
 | [Database Kernel](#database-kernel) | 51 |
 | [Testing](#testing) | 114 |
-| [Benchmarking](#benchmarking) | 34 |
+| [Benchmarking](#benchmarking) | 35 |
 | [Data Management](#data-management) | 32 |
 
 </details>
@@ -217,7 +217,7 @@ Thanks to all authors of the paper/repository I cite :D
 2. [Federated Computation of ROC and PR Curves](https://www.vldb.org/pvldb/vol20/p325-xu.pdf) [VLDB 27]
 3. [DQSim: Does the Task Assignment Slow Down Your Distributed Database System?]() [SIGMOD 27]
 4. [NOC-NOC: Towards Performance-optimal Distributed Transactions](https://dl.acm.org/doi/pdf/10.1145/3639264#page=1.52) [SIGMOD 24]
-5. [Native Distributed Databases: Problems, Challenges and Opportunities](https://www.vldb.org/pvldb/vol17/p4217-xu.pdf) [VLDB 24 Tutorial]
+5. [Native Distributed Databases: Problems, Challenges and Opportunities](https://www.vldb.org/pvldb/vol17/p4217-xu.pdf) [VLDB 24]
 6. [Consistency in Non-Transactional Distributed Storage Systems](https://arxiv.org/pdf/1512.00168) [arXiv 15]
 
 ### Transaction Database
@@ -269,14 +269,14 @@ Thanks to all authors of the paper/repository I cite :D
 ### Vector Database
 
 #### Systems
-1. [Can You Trust the Vectors in Your Vector Database? Black-Hole Attack from Embedding Space Defects](https://www.vldb.org/pvldb/vol20/p31-li.pdf) [VLDB 27]
+1. [Can You Trust the Vectors in Your Vector Database? Black-Hole Attack from Embedding Space Defects](https://www.vldb.org/pvldb/vol20/p31-tang.pdf) [VLDB 27]
 2. [Phantom Neighbors: Information Leakage and Its Prevention in Access-Controlled Vector Databases]() [SIGMOD 27]
 
 #### Survey
-1. [Advances of Query Processing in Vector Databases](https://vdb-query-processing.github.io/static/pdfs/vector_tutorial_vldb2026.pdf) [VLDB 26 Tutorial]
+1. [Advances of Query Processing in Vector Databases](https://vdb-query-processing.github.io/static/pdfs/vector_tutorial_vldb2026.pdf) [VLDB 26]
 2. [A Survey on Query Processing in Vector Databases](https://xiejiadong.github.io/files/paper/vector_survey.pdf) [arXiv 26]
 3. [Filtered Approximate Nearest Neighbor Search in Vector Databases: System Design and Performance Analysis](https://arxiv.org/pdf/2602.11443) [arXiv 26]
-4. [Vector Search for the Future: From Memory-Resident, Static Heterogeneous Storage, to Cloud-Native Architectures](https://arxiv.org/pdf/2601.01937) [SIGMOD 26 tutorial]
+4. [Vector Search for the Future: From Memory-Resident, Static Heterogeneous Storage, to Cloud-Native Architectures](https://arxiv.org/pdf/2601.01937) [SIGMOD 26]
 5. [BigVectorBench: Heterogeneous Data Embedding and Compound Queries are Essential in Evaluating Vector Databases](https://www.vldb.org/pvldb/vol18/p1536-zhan.pdf) [VLDB 25]
 6. [向量数据库及DB4LLM技术](https://www.jos.org.cn/jos/news/view/20250909140220001) [JOS 25]
 7. [Evaluating and Generating Query Workloads for High Dimensional Vector Similarity Search](https://dl.acm.org/doi/pdf/10.1145/3711896.3737383) [KDD 25]
@@ -402,6 +402,7 @@ Thanks to all authors of the paper/repository I cite :D
 15. [Adaptive Optimization of Very Large Join Queries](https://15799.courses.cs.cmu.edu/spring2025/papers/07-joins1/neumann-sigmod2018.pdf) [SIGMOD 18]
 16. [Leveraging Re-costing for Online Optimization of Parameterized Queries with Guarantees](https://15799.courses.cs.cmu.edu/spring2025/papers/16-parametric/dutt-sigmod2017.pdf) [SIGMOD 17]
 17. [Sampling-Based Query Re-Optimization](https://pages.cs.wisc.edu/~wentaowu/papers/sigmod16-reoptimization.pdf) [SIGMOD 16]
+18. [Rethinking Query Optimization for Multi-Agent Systems](https://www.vldb.org/pvldb/vol20/p46-kaoudi.pdf) [VLDB 27]
 #### Robust Query Optimization
 1. [Approximate Query Processing under Updates](https://dl.acm.org/doi/pdf/10.1145/3769760) [SIGMOD 26]
 2. [ROME: Robust Query Optimization via Parallel Multi-Plan Execution](https://dl.acm.org/doi/10.1145/3654973) [SIGMOD 24]
@@ -442,6 +443,7 @@ Thanks to all authors of the paper/repository I cite :D
 16. [STHoles: a multidimensional workload-aware histogram](http://www.cs.columbia.edu/~gravano/Papers/2001/sigmod01b.pdf) [SIGMOD 01]
 17. [Selectivity Estimation using Probabilistic Models](https://dl.acm.org/doi/pdf/10.1145/375663.375727)[SIGMOD 01]
 18. [Approximating multi-dimensional aggregate range queries over real attributes](https://dl.acm.org/doi/pdf/10.1145/335191.335448) (**GENHIST**) [SIGMOD 00]
+19. [Metis: Workload-Aware Multi-Dimensional Histograms for Cardinality Estimation](https://www.vldb.org/pvldb/vol20/p122-huang.pdf) [VLDB 27] [![](https://img.shields.io/github/stars/DBHammer/Metis?style=social&label=Code+Stars)](https://github.com/DBHammer/Metis)
 
 ##### Sampling
 1. [Combining Aggregation and Sampling (Nearly) Optimally for Approximate Query Processing](https://arxiv.org/pdf/2103.15994.pdf) [SIGMOD 21]
@@ -610,7 +612,7 @@ Thanks to all authors of the paper/repository I cite :D
 8.  [Rethinking LSM-tree based Key-Value Stores: A Survey](https://arxiv.org/pdf/2507.09642) [arXiv 25]
 9. [How to Grow an LSM-tree? Towards Bridging the Gap Between Theory and Practice](https://dl.acm.org/doi/pdf/10.1145/3725310) [SIGMOD 25]
 10. [CaaS-LSM: Compaction-as-a-Service for LSM-based Key-Value Stores in Storage Disaggregated Infrastructure](https://qiaolin-yu.github.io/pubs/V2mod124-yu.pdf) [SIGMOD 24]
-11. [Dissecting, Designing, and Optimizing LSM-based Data Stores](https://dl.acm.org/doi/pdf/10.1145/3514221.3522563) [SIGMOD 22 Tutorial]
+11. [Dissecting, Designing, and Optimizing LSM-based Data Stores](https://dl.acm.org/doi/pdf/10.1145/3514221.3522563) [SIGMOD 22]
 12. [Magma: A High Data Density Storage Engine Used in Couchbase](https://www.vldb.org/pvldb/vol15/p3496-lakshman.pdf#page=1.23) [VLDB 22]
 
 ### Index
@@ -686,7 +688,7 @@ Thanks to all authors of the paper/repository I cite :D
 7. [GPU Database Systems Characterization and Optimization](https://www.vldb.org/pvldb/vol17/p441-cao.pdf) [[VLDB 24](https://github.com/jiashenC/gpudb-char-and-opt)]
 8. [The Art of Latency Hiding in Modern Database Engines](https://www.vldb.org/pvldb/vol17/p577-huang.pdf) [[VLDB 24](https://github.com/sfu-dis/mosaicdb)]
 9. [A survey on transactional stream processing](https://link.springer.com/article/10.1007/s00778-023-00814-z) [VLDBJ 23]
-10. [Disaggregated Database Systems](https://www.cs.purdue.edu/homes/csjgwang/pubs/SIGMOD23_Tutorial_DisaggregatedDB.pdf) [VLDB 23 Tutorial]
+10. [Disaggregated Database Systems](https://www.cs.purdue.edu/homes/csjgwang/pubs/SIGMOD23_Tutorial_DisaggregatedDB.pdf) [VLDB 23]
 11. [Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics](https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf) [CIDR 21]
 
 ### Optimization
@@ -703,7 +705,7 @@ Thanks to all authors of the paper/repository I cite :D
 
 ### Functional Bug
 #### Logical Bug
-1. [Distribution-Aware Distributed Database Testing](https://www.vldb.org/pvldb/vol20/p163-zhou.pdf) [VLDB 27]
+1. [Distribution-Aware Distributed Database Testing](https://www.vldb.org/pvldb/vol20/p163-liu.pdf) [VLDB 27] [![](https://img.shields.io/github/stars/duerwuyi/DAT?style=social&label=Code+Stars)](https://github.com/duerwuyi/DAT)
 2. [OraclePlate: Detecting Logic Bugs in DBMSs via Cascaded Rewriting-Based Test Oracle Composition]() [SIGMOD 27]
 3. [Anomaly Pattern-guided Transaction Bug Testing in Relational Databases](https://arxiv.org/pdf/2511.17377) [SIGMOD 26]
 4. [Automated Discovery of Test Oracles for Database Management Systems Using LLMs](https://arxiv.org/pdf/2510.06663) [arXiv 26]
@@ -846,6 +848,7 @@ Thanks to all authors of the paper/repository I cite :D
 
 ### AI
 1. [TPCx-AI - An Industry Standard Benchmark for Artificial Intelligence and Machine Learning Systems](https://dl.acm.org/doi/pdf/10.14778/3611540.3611554) [VLDB 23]
+2. [AgenticDataBench: A Comprehensive Benchmark for Data Agents](https://www.vldb.org/pvldb/vol20/p452-li.pdf) [VLDB 27] [![](https://img.shields.io/github/stars/AgenticDataBench/AgenticDataBench?style=social&label=Code+Stars)](https://github.com/AgenticDataBench/AgenticDataBench)
 
 ### OLTP
 1. [Transaction Order Under Attack: Benchmarking MEV in DAG-based BFT Consensus Protocols: [Experiments & Analysis]]() [SIGMOD 27]

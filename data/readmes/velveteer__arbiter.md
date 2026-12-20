@@ -18,7 +18,8 @@ A PostgreSQL job queue for Haskell applications.
 
 Add the repository to your project. Replace `arbiter-simple` with
 `arbiter-orville` or `arbiter-hasql` in the lists below to use that backend.
-Orville also needs `arbiter-libpq` for the listener, and Hasql also needs `pqi-ffi`.
+Orville keeps `arbiter-libpq` for the listener. Hasql drops `arbiter-libpq` and
+needs `pqi-ffi` or `pqi-native`.
 
 **Cabal** - add to your `cabal.project`:
 
@@ -70,7 +71,8 @@ type AppRegistry = '[ Queue "email_queue" EmailPayload ]
 import Arbiter.Migrations qualified as Mig
 import Data.Proxy (Proxy (..))
 
-Mig.runMigrationsForRegistry (Proxy @AppRegistry) connStr "arbiter" Mig.defaultMigrationConfig
+-- Throws Mig.MigrationFailed on failure
+Mig.runMigrationsForRegistryOrThrow (Proxy @AppRegistry) connStr "arbiter" Mig.defaultMigrationConfig
 ```
 
 **Producer** - enqueues only, no worker configuration:
@@ -78,28 +80,30 @@ Mig.runMigrationsForRegistry (Proxy @AppRegistry) connStr "arbiter" Mig.defaultM
 ```haskell
 import Arbiter.Core qualified as Arb
 import Arbiter.Simple qualified as ArbS
+import Control.Monad (void)
 
-env <- ArbS.createSimpleEnv (Proxy @AppRegistry) connStr "arbiter"
-
-ArbS.runSimpleDb env $
-  void $ Arb.insertJob (Arb.defaultJob $ SendWelcome "alice@example.com" "Alice")
+ArbS.withSimpleDb (Proxy @AppRegistry) connStr "arbiter" Arb.defaultPoolConfig $ \runDb ->
+  runDb $ void $ Arb.insertJob (Arb.defaultJob $ SendWelcome "alice@example.com" "Alice")
 ```
 
 **Worker** - a separate process:
 
 ```haskell
 import Arbiter.Worker qualified as Worker
+import Control.Monad.IO.Class (liftIO)
 
 main :: IO ()
 main = do
-  -- One pool of five worker threads, each handler in a transaction
-  config <- Worker.transactionalWorkerConfig 5 processEmail
-  let workers = [Worker.namedWorkerPool config]
-  poolCfg <- Worker.poolConfigForWorkers workers
-  env <- ArbS.createSimpleEnvWithConfig (Proxy @AppRegistry) connStr "arbiter" poolCfg
-  ArbS.runSimpleDb env $ Worker.runWorkerPools workers
+  -- One pool of five worker threads. The handler acks each job.
+  config <- Worker.manualWorkerConfig 5 processEmail
+  Worker.runWorkerPoolsIn (ArbS.withSimpleDb (Proxy @AppRegistry) connStr "arbiter") config
 
-processEmail :: Arb.JobHandler (ArbS.SimpleDb AppRegistry IO) EmailPayload ()
-processEmail _conn job = case Arb.payload job of
-  SendWelcome recipient name -> liftIO $ sendEmail recipient ("Welcome, " <> name)
+processEmail
+    :: Arb.JobRead EmailPayload
+    -> Worker.BatchCallbacks (ArbS.SimpleDb AppRegistry IO) EmailPayload ()
+    -> ArbS.SimpleDb AppRegistry IO ()
+processEmail job cbs = case Arb.payload job of
+  SendWelcome recipient name -> do
+    liftIO $ sendEmail recipient ("Welcome, " <> name)
+    Worker.ack cbs job
 ```

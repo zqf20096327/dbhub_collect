@@ -1,18 +1,27 @@
 # FeistyDB
 
+[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Ffeistydog%2FFeistyDB%2Fbadge%3Ftype%3Dswift-versions)](https://swiftpackageindex.com/feistydog/FeistyDB)
+[![](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Ffeistydog%2FFeistyDB%2Fbadge%3Ftype%3Dplatforms)](https://swiftpackageindex.com/feistydog/FeistyDB)
+
 A powerful and performant Swift interface to [SQLite](https://sqlite.org) featuring:
 
 - Type-safe and type-agnostic database values.
-- Thread-safe synchronous and asynchronous database access.
--  Full support for [transactions](#perform-a-transaction) and savepoints.
+- [Conversion](#fetch-objects) of result rows and columns to your own types, including JSON.
+- Thread-safe synchronous, asynchronous, and `async`/`await` database access.
+- Full support for [transactions](#perform-a-transaction) and savepoints.
+- Prepared statement caching.
 - [Custom SQL functions](#custom-sql-functions), including aggregate and window functions.
 - [Custom collating sequences](#custom-collating-sequences).
-- Custom commit, rollback, update, and busy handler hooks.
+- Custom commit, rollback, update, WAL commit, and busy handler hooks.
 - Custom virtual tables.
 - Custom FTS5 tokenizers.
-- Optional support for pre-update hooks and [sessions](https://www.sqlite.org/sessionintro.html)
+- Optional support for pre-update hooks and [sessions](https://www.sqlite.org/sessionintro.html).
 
 FeistyDB allows fast, easy database access with robust error handling.  It is not a general-purpose object-relational mapper.
+
+## Requirements
+
+Swift 6.2 or later
 
 ## Installation
 
@@ -25,18 +34,60 @@ Add a package dependency to https://github.com/feistydog/FeistyDB in Xcode.
 1. Clone the [FeistyDB](https://github.com/feistydog/FeistyDB) repository.
 2. `swift build`.
 
-### CSQLite and SQLite Build Options
+### Package Traits
 
 FeistyDB is built atop [CSQLite](https://github.com/sbooth/CSQLite), a Swift package of the SQLite [amalgamation](https://sqlite.org/amalgamation.html) with the [carray](https://www.sqlite.org/carray.html), [decimal](https://sqlite.org/src/file/ext/misc/decimal.c), [ieee754](https://sqlite.org/src/file/ext/misc/ieee754.c), [series](https://sqlite.org/src/file/ext/misc/series.c), [sha3](https://sqlite.org/src/file/ext/misc/shathree.c), and [uuid](https://sqlite.org/src/file/ext/misc/uuid.c) extensions added.
 
-Unfortunately there is no way using Swift Package Manager to expose [package features](https://forums.swift.org/t/my-swiftpm-wishlist-aka-proposal-proposals/35292) or build options, in this case the SQLite [pre-update hook](https://sqlite.org/c3ref/preupdate_count.html) and the [session](https://sqlite.org/sessionintro.html) extension. For this reason SQLite build options must be customized by changing to a local CSQLite package dependency and editing [CSQLite/Package.swift](https://github.com/sbooth/CSQLite/blob/main/Package.swift).
+Features may be enabled or disabled using package traits.
+
+| Package Trait | Default | Enables | SQLite Option |
+| --- | :---: | --- | --- |
+| ENABLE_DATABASE_CONCURRENCY | Y | `DatabaseActor`; `DatabaseQueue` and `DatabaseReadQueue` on platforms where Dispatch is available | [SQLITE_THREADSAFE=2](https://sqlite.org/threadsafe.html) |
+| ENABLE_COLUMN_METADATA | | `Statement.databaseName(ofColumn:)`, `tableName(ofColumn:)`, and `originName(ofColumn:)` | [SQLITE_ENABLE_COLUMN_METADATA](https://sqlite.org/compile.html#enable_column_metadata) |
+| ENABLE_NORMALIZE | | `Statement.normalizedSQL` | [SQLITE_ENABLE_NORMALIZE](https://sqlite.org/compile.html#enable_normalize) |
+| ENABLE_PREUPDATE_HOOK | | `Database.setPreUpdateHook(_:)` and `PreUpdateChange` | [SQLITE_ENABLE_PREUPDATE_HOOK](https://sqlite.org/c3ref/preupdate_blobwrite.html) |
+| ENABLE_SESSION | | `Session`, `Changeset`, `Changegroup`, and related types | [SQLITE_ENABLE_SESSION](https://sqlite.org/sessionintro.html) |
+
+`ENABLE_DATABASE_CONCURRENCY` enables the CSQLite `THREADSAFE_MULTITHREAD` trait; the other traits enable the CSQLite trait of the same name.
+
+> [!NOTE]
+> The `ENABLE_SESSION` trait also enables the `ENABLE_PREUPDATE_HOOK` trait.
+
+To enable a trait, list it in the package dependency along with the default traits:
+
+```swift
+.package(url: "https://github.com/feistydog/FeistyDB", from: "…", traits: [.defaults, "ENABLE_SESSION"])
+```
+
+Listing traits without `.defaults` disables the default traits, including `ENABLE_DATABASE_CONCURRENCY`.
+
+When building FeistyDB directly, use `swift build --traits ENABLE_SESSION`.
+
+#### SQLite Configuration
+
+FeistyDB uses CSQLite's default traits, which reflect the SQLite [recommended compile-time options](https://sqlite.org/compile.html#recommended_compile_time_options), with one addition: the `ENABLE_DATABASE_CONCURRENCY` trait enables `THREADSAFE_MULTITHREAD` (`SQLITE_THREADSAFE=2`), which `DatabaseQueue`, `DatabaseReadQueue`, and `DatabaseActor` require.
+
+Without `ENABLE_DATABASE_CONCURRENCY`, SQLite is built in single-thread mode (`SQLITE_THREADSAFE=0`) unless another package requests a thread-safe mode. In single-thread mode SQLite must only be used from one thread at a time, including when using separate `Database` instances. To use single-thread mode, disable the default traits:
+
+```swift
+.package(url: "https://github.com/feistydog/FeistyDB", from: "…", traits: [])
+```
+
+To change other SQLite options, add CSQLite as a direct dependency and enable the [traits](https://github.com/sbooth/CSQLite#customization) you need. Traits are combined across all packages in the build, so enabling a CSQLite trait in your package enables it for FeistyDB too. If a package requests `THREADSAFE_SERIALIZED`, it takes precedence over FeistyDB's multi-thread mode.
+
+#### WebAssembly
+
+FeistyDB builds for WebAssembly using a [Swift SDK for WebAssembly](https://www.swift.org/documentation/articles/wasm-getting-started.html). On WASI some features are unavailable or behave differently:
+
+- `DatabaseQueue` and `DatabaseReadQueue` are unavailable because Dispatch is unavailable. Use `DatabaseActor` for asynchronous access.
+- [WAL mode](https://sqlite.org/wal.html) is unavailable because SQLite doesn't support shared memory on WASI. `pragma journal_mode=wal` leaves the journal mode unchanged.
+- SQLite locks databases using a lock file ([`unix-dotfile`](https://sqlite.org/vfs.html)), so only one connection can hold a lock on a database at a time. While one connection is reading or writing, other connections to the same database, including readers, get `SQLITE_BUSY`.
+- SQLite extensions can't be loaded at run time.
+- Databases can only be opened in host directories the WebAssembly runtime makes available, which may not include the temporary directory.
 
 ## Quick Start
 
 ```swift
-// Initialize FeistyDB
-try FeistyDB.initialize()
-
 // Create an in-memory database
 let db = try Database()
 
@@ -48,7 +99,7 @@ try db.execute(sql: "INSERT INTO t1(a,b) VALUES (?,?);",
                parameterValues: [33, "lulu"])
 
 // Retrieve the values
-try db.execute(sql: "SELECT a,b FROM t1;") { row in
+try db.results(sql: "SELECT a,b FROM t1;") { row in
     let a: Int = try row.value(at: 0)
     let b: String = try row.value(at: 1)
 }
@@ -56,16 +107,30 @@ try db.execute(sql: "SELECT a,b FROM t1;") { row in
 
 ### Segue to Thread Safety
 
-FeistyDB uses SQLite with thread safety disabled for improved performance. While this increases performance, it also means a `Database` instance may only be accessed from a single thread or dispatch queue at a time.
+By default FeistyDB builds SQLite in [multi-thread mode](https://sqlite.org/threadsafe.html), which avoids the cost of locking inside SQLite. Separate `Database` instances may be used on different threads at the same time, but a single `Database` instance may only be accessed from one thread or dispatch queue at a time.
 
-Most applications should not create a `Database` directly but instead should use a thread-safe `DatabaseQueue`.
+Most applications should not create a `Database` directly but instead should use a `DatabaseActor` or a `DatabaseQueue`, both of which serialize access to a database.
+
+```swift
+// Create an actor serializing access to an in-memory database
+let dbActor = try DatabaseActor()
+
+// Perform a database access
+let count = try await dbActor.perform { db in
+    try db.prepare(sql: "SELECT count(*) FROM t1;").scalar() as Int
+}
+```
+
+Database work inside the actor should not suspend because an `await` during an open transaction allows other tasks to execute statements as part of that transaction. For this reason `perform`, `transaction`, `readTransaction`, and `savepoint` take synchronous blocks.
+
+`DatabaseQueue` provides the same serialization using a dispatch queue.
 
 ```swift
 // Create a queue serializing access to an in-memory database
 let dbQueue = try DatabaseQueue(label: "myapp.database-isolation-queue")
 ```
 
-This creates a queue which may be used from multiple threads or dispatch queues safely.  The queue serializes access to the database ensuring only a single operation occurs at a time. Database operations may be performed synchronously or asynchronously.
+This creates a queue which may be used from multiple threads or dispatch queues safely. The queue serializes access to the database ensuring only a single operation occurs at a time. Database operations may be performed synchronously or asynchronously.
 
 ```swift
 // Perform a synchronous database access
@@ -95,24 +160,31 @@ The core of FeistyDB is the types `Database`, `Statement`, and `Row`.
 
 The fundamental type for native database values is `DatabaseValue`.
 
-- `DatabaseValue` contains an integer, floating-point, textual, or blob value.
+- `DatabaseValue` contains an integer, floating-point, text, BLOB, or null value.
 
-Type-safe access to database values is provided by classes implementing the `ColumnConvertible` protocol.
+Type-safe access to database values is provided by types adopting the `ColumnConvertible` protocol.
 
 - `ColumnConvertible` is a type that can be initialized from a column in a result row.
 
-SQL parameter binding is provided by classes implementing the `ParameterBindable` protocol.
+SQL parameter binding is provided by types adopting the `ParameterBindable` protocol.
 
-- `ParameterBindable ` is a type that can bind its value to an SQL parameter.
+- `ParameterBindable` is a type that can bind its value to an SQL parameter.
 
-General object storage is provided by classes implementing the `DatabaseSerializable` protocol.
+General object storage is provided by types adopting the `DatabaseSerializable` protocol.
 
-- `DatabaseSerializable ` is a type that can be serialized to and deserialized from a database column.
+- `DatabaseSerializable` is a type that can be serialized to and deserialized from a database column.
 
-Thread-safe access to a database is provided by `DatabaseQueue`.
+Conversions that are not a type's own, or for types you don't control, are provided by converter values.
 
-- `DatabaseQueue` serializes work items on a database.
-- `DatabaseReadQueue` serializes read operations on a database.
+- `ColumnConverter` converts a column to a type, for example a `Date` stored as seconds since 1970 or a `Codable` type stored as JSON.
+- `ParameterBinder` binds a value of a type to an SQL parameter.
+- `RowConverter` converts a result row to a type. A type adopting `RowConvertible` provides its own `RowConverter`.
+
+Serialized access to a database is provided by `DatabaseActor` and `DatabaseQueue`.
+
+- `DatabaseActor` serializes work on a database using Swift concurrency.
+- `DatabaseQueue` serializes work items on a database using a dispatch queue.
+- `DatabaseReadQueue` serializes read operations on a database using a dispatch queue.
 
 ## Examples
 
@@ -163,10 +235,10 @@ for i in 0..<5 {
 
 ### Fetch Data
 
-The closure passed to `execute()` will be called with each result row.
+The closure passed to `results(sql:)` will be called with each result row.
 
 ```swift
-try db.execute(sql: "SELECT * FROM t1;") { row in
+try db.results(sql: "SELECT * FROM t1;") { row in
     let x: Int = try row.value(at: 0)
     let y: Int? = try row.value(at: 1)
 }
@@ -174,24 +246,63 @@ try db.execute(sql: "SELECT * FROM t1;") { row in
 
 *row* is a `Row` instance.
 
+A statement returning a single value may use `scalar()`.
+
+```swift
+let count: Int = try db.prepare(sql: "SELECT count(*) FROM t1;").scalar()
+```
+
+### Fetch Objects
+
+A type adopting `RowConvertible` can be created directly from result rows.
+
+```swift
+struct Point: RowConvertible {
+    let x: Int
+    let y: Int?
+
+    init(row: Row) throws {
+        x = try row.value(at: 0)
+        y = try row.value(at: 1)
+    }
+}
+
+let points = try db.query(RowConverter<Point>.default, sql: "SELECT a,b FROM t1;")
+```
+
+Columns may be converted using a `ColumnConverter`.
+
+```swift
+let created: Date = try row.value(named: "created", using: .timeIntervalSince1970)
+let settings: Settings? = try row.value(named: "settings", using: .json())
+```
+
 ### Perform a Transaction
 
 ```swift
-let result = try db.transaction { db in
-    // Do something with `db`
-    return .commit
+let count = try db.transaction { db, action in
+    try db.execute(sql: "DELETE FROM items WHERE expired = 1;")
+    if db.changes > 1_000 {
+        // The default action is .commit
+        action = .rollback
+    }
+    return db.changes
 }
-// Result is either `.commit`. or `.rollback`
 ```
 
 Database transactions may also be performed asynchronously using `DatabaseQueue`.
 
 ```swift
-dbQueue.asyncTransaction { db in
-    // Do something with `db`
-    return .commit
+dbQueue.asyncTransaction { db, _ in
+    try db.execute(sql: "DELETE FROM items WHERE expired = 1;")
+    return db.changes
 } completion: { result in
-    // Handle any errors that occurred
+    switch result {
+    case .success(let count):
+        print("Deleted \(count) items")
+    case .failure(let error):
+        print("Transaction failed: \(error)")
+    }
 }
 ```
 
@@ -234,6 +345,12 @@ try db.addCollation("localized_compare", { (lhs, rhs) -> ComparisonResult in
 ```swift
 let s = try db.prepare(sql: "SELECT * FROM t1 ORDER BY a COLLATE localized_compare;")
 ```
+
+## Documentation
+
+The [latest documentation](https://swiftpackageindex.com/feistydog/FeistyDB/main/documentation/feistydb) is hosted by [Swift Package Index](https://swiftpackageindex.com/).
+
+All public classes, structs, and functions should be documented. If you notice a documentation shortcoming please [open a new issue](https://github.com/feistydog/FeistyDB/issues/new/choose).
 
 ## License
 

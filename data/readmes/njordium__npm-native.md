@@ -75,6 +75,20 @@ On Debian and Ubuntu, nginx is installed from the official [nginx.org](https://n
 
 Alpine always uses Alpine's nginx package.
 
+### Real client IP
+
+`X-Real-IP` is trusted from local subnets (10/8, 172.16/12, 192.168/16) only. Since v1.3.10 the CDN ranges NPM fetches (CloudFront, Cloudflare) are no longer trusted, since anyone can send the header through a CDN and pass IP access lists (upstream #6081). Set `NPM_CDN_REAL_IP=yes` if NPM sits behind a CDN that sends `X-Real-IP`.
+
+### Hide the server
+
+The nginx version is never shown (`server_tokens off`). `NPM_HIDE_SERVER=yes` also removes the `Server: nginx` header (headers-more module) and the "nginx" line on nginx's own error pages (`sub_filter`). The setting is applied by `--update` (not by `--verify`) and kept on later updates; `NPM_HIDE_SERVER=no` removes it.
+
+```bash
+sudo NPM_HIDE_SERVER=yes bash npm-installer.sh --update
+```
+
+Debian/Ubuntu OS nginx and Alpine use the distro's headers-more package. nginx.org has none, so the installer builds the module from source (gcc, make, pcre2/zlib headers are installed) and adds an apt hook (`/etc/apt/apt.conf.d/80npm-headers-more`) that rebuilds it before an nginx upgrade is unpacked. If a build fails, the header comes back and nginx keeps running; `--verify` reports it.
+
 ## Usage
 
 ```
@@ -241,7 +255,7 @@ The script builds NPM entirely from source:
 1. **System packages** -- curl, git, nginx, certbot, build-essential, jq, rsync, sqlite3
 2. **Node.js 22 LTS** -- via NodeSource repository (includes npm)
 3. **Source clone** -- shallow git clone of the target NPM release tag
-4. **Frontend build** -- `pnpm install -> pnpm upgrade -> pnpm build` (React/Vite). pnpm fetch tunables raise the registry timeout to 5 min and retries to 5; install calls are wrapped in a 3-attempt exponential-backoff retry to survive transient ECONNRESET / fetch timeouts.
+4. **Frontend build** -- `pnpm import` (upstream yarn.lock) `-> pnpm install --frozen-lockfile -> pnpm build` (React/Vite), so the UI uses the same library versions as the official Docker image; without a usable yarn.lock it falls back to `pnpm install -> pnpm upgrade`. pnpm fetch tunables raise the registry timeout to 5 min and retries to 5; install calls are wrapped in a 3-attempt exponential-backoff retry to survive transient ECONNRESET / fetch timeouts.
 5. **Backend assembly** -- copies backend to `/opt/nginx-proxy-manager/`, installs production dependencies, rebuilds native addons (bcrypt, better-sqlite3)
 6. **nginx config** -- self-contained config with the custom variable maps (`$x_forwarded_scheme`, `$x_forwarded_proto`) that NPM's templates require
 7. **systemd service** -- installs and enables `nginx-proxy-manager.service`, starts on boot, polls `/api/` until it returns `{status:OK}` (catches silent knex migration failures)

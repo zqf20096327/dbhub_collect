@@ -6,7 +6,7 @@
 
 一个面向国内企业的开源 IT 服务管理系统，覆盖 ITIL 核心流程，支持 BPMN 工作流编排、CMDB、SLA、知识库和多租户。
 
-[![Go](https://img.shields.io/badge/Go-1.26.11-00ADD8?logo=go&logoColor=white)](https://go.dev/)
+[![Go](https://img.shields.io/badge/Go-1.26.12-00ADD8?logo=go&logoColor=white)](https://go.dev/)
 [![Next.js](https://img.shields.io/badge/Next.js-15.5-black?logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License](https://img.shields.io/badge/License-Apache--2.0-green)](./LICENSE)
@@ -20,6 +20,8 @@
 [![Stars](https://img.shields.io/github/stars/heidsoft/itsm?style=flat)](https://github.com/heidsoft/itsm/stargazers)
 
 [简体中文](./README.md) · [English](./README.en.md)
+
+[快速启动](#快速开始) · [创建第一张工单](#创建第一张工单) · [验证管理功能](#验证管理功能) · [升级指南](./UPGRADE.md)
 
 </div>
 
@@ -55,6 +57,9 @@
   - [环境要求](#环境要求)
   - [使用 Docker 启动开发环境](#使用-docker-启动开发环境)
   - [验证启动结果](#验证启动结果)
+  - [创建第一张工单](#创建第一张工单)
+  - [验证管理功能](#验证管理功能)
+  - [验证审批与人工交付](#验证审批与人工交付)
   - [本机热更新开发](#本机热更新开发)
   - [可选 AI 与监控组件](#可选-ai-与监控组件)
 - [使用示例](#使用示例)
@@ -101,21 +106,21 @@
 
 | 能力域 | 状态 | 说明 |
 |:---|:---:|:---|
-| 工单与事件 | 可用 | 状态流转、分派、SLA、BPMN 绑定、租户隔离已完整。工作台保留领域原始状态，按生命周期阶段筛选列表及总数（见 `TestQueryPhaseFilterSkipsDomainsWithoutMatchingStatuses`） |
+| 工单与事件 | 可用 | 状态流转、分派、SLA、BPMN 绑定、租户隔离已完整。工作台保留领域原始状态，按生命周期阶段筛选列表及总数（见 `TestQueryPhaseFilterSkipsDomainsWithoutMatchingStatuses`）。审批限定本人当前级别的待办（见 `TestTicketApprovalOwnershipRoutes`） |
 | 工单类型与动态表单 | 可用 | 自定义字段、表单 Preset、Workflow/SLA 绑定 |
 | 变更管理 | 可用 | 风险评估、审批链、回滚清单、PIR；提交门禁已收口（关键 CI/开放事件强制 high 风险等级 + 窗口冲突拦截）；审批主链路已原子化，会签/阈值/多级链在审批端点真实生效（未达阈值返回 pending），终态流转与审批链收口同事务；实施结果可如实记录（失败入口 + 失败/回滚原因必填并落 `outcomeNote`，PIR 仅对 completed/rolled_back/failed 开放）；失败可回退可验证——回滚清单逐项确认（done/skipped/failed + 备注/确认人/时间），未确认完所有步骤不许标记已回滚，实施开始后清单锁定；支持按创建人所属部门匹配已部署的 BPMN 流程 |
-| 问题与 Known Error | 可用 | 根因分析、临时方案、关联事件、SLA（与工单/事件同一引擎）、评论、知识沉淀 |
-| 服务目录与请求 | 预览 | 目录管理、请求审批、服务任务；审批由 BPMN 唯一编排（三级审批网关 + 审批计划变量），免审批目录项直接履约；审批入口按当前节点审批人集合门控，非本级审批人看不到审批按钮；交付链路已收口「失败即终态」——执行权原子领取（重复执行 409 不再二次交付）、失败可重试（尝试次数封顶 5 次）、可人工判定并留痕；交付已接阿里云 ECS 真实 Provider（租户凭据库 `secret://` 引用，未配置即失败关闭），目前仅覆盖 ECS，中途失败的回滚补偿尚未实现 |
-| CMDB | 可用 | CI 类型、配置项、关系、拓扑、影响分析 |
-| CMDB 云发现 | 预览 | 阿里云/腾讯云/AWS/火山引擎/K8s 五类资源自动发现，差异落云资源后按云服务类型回写配置项（表外类型显式跳过、必填属性凑不齐时转人工补全、资源失联只标同步滞后不改生命周期）；覆盖水位线：中断 scope 断点续扫、缺失判定按窗口水位线（补采不误退役）、连续失败自动重置；主流云 API 无修改时间过滤，增量体现为覆盖进度推进；真实账号验收待做 |
-| BPMN 与审批 | 预览 | 流程定义、实例、任务、变量、执行历史；审批是 BPMN 唯一编排（业务侧无直批通道），三级审批网关 + 审批计划变量驱动，会签/阈值/多级链在审批端点真实生效；审批资格由后端判定并随响应下发，前端据此决定是否渲染审批入口，越权者拿不到可点击的审批按钮 |
+| 问题与 Known Error | 可用 | 根因分析、临时方案、关联事件、SLA（与工单/事件同一引擎）、评论、知识沉淀及评审结果回显（见 `TestProblemKnowledgeRouteContract`） |
+| 服务目录与请求 | 预览 | 待我审批支持跨页查询与重试，履约统计使用服务端总数。目录管理、请求审批、服务任务，审批队列支持跨页处理，人工服务支持开始履约和确认交付（见 `ServiceQueue.test.tsx`、`TestManualDeliveryDetailAndStatus`）；审批由 BPMN 唯一编排（三级审批网关 + 审批计划变量），免审批目录项直接履约；审批入口按当前节点审批人集合门控，非本级审批人看不到审批按钮；交付链路已收口「失败即终态」——执行权原子领取（重复执行 409 不再二次交付）、失败可重试（尝试次数封顶 5 次）、可人工判定并留痕；交付已接阿里云 ECS 真实 Provider（租户凭据库 `secret://` 引用，未配置即失败关闭），目前仅覆盖 ECS，中途失败的回滚补偿尚未实现 |
+| CMDB | 可用 | 类型列表使用 `cmdb:read`，新建和编辑另需 `cmdb:write`，删除另需 `cmdb:delete`（见 `cmdb-types/__tests__/permissions.test.tsx`）。CI 类型、配置项、关系、拓扑、影响分析。关系页支持服务端搜索根配置项（见 `relationships-search.test.tsx`） |
+| CMDB 云发现 | 预览 | 发现缓存按租户和用户隔离，认证后刷新配置项。云资源核对页列出达到连续缺失阈值的配置项供人工复核（`TestReconciliationRetirementReview`），系统不会自动退役。 数据认证支持[周期排期与验收](./docs/operations/cmdb-certification.md)、按租户与类型去重、逾期筛选和确认历史。PostgreSQL 并发回归见 `TestCertificationSchedulerPostgres`，仍需真实租户签字。 阿里云/腾讯云/AWS/火山引擎/K8s 五类资源自动发现，差异落云资源后按云服务类型回写配置项（表外类型显式跳过、必填属性凑不齐时转人工补全、资源失联只标同步滞后不改生命周期）；覆盖水位线：中断 scope 断点续扫、缺失判定按窗口水位线（补采不误退役）、连续失败自动重置；主流云 API 无修改时间过滤，增量体现为覆盖进度推进；真实账号验收待做 |
+| BPMN 与审批 | 预览 | 实例按业务键和状态统计（见 `TestInstanceStatsScopedBusinessKey`）。手动发起人取自登录身份（见 `TestStartProcess_AuthenticatedStarterIsImmutable`）。多版本定义、按版本读写人工审批配置与 SLA（见 `TestDesignerVersionConfiguration`）、实例、任务、变量、执行历史；审批是 BPMN 唯一编排（业务侧无直批通道），三级审批网关 + 审批计划变量驱动，会签/阈值/多级链在审批端点真实生效；审批资格由后端判定并随响应下发，前端据此决定是否渲染审批入口，越权者拿不到可点击的审批按钮 |
 | SLA | 可用 | 策略、截止时间、预警、违规统计 |
-| 知识与 RAG | 预览 | 文章管理、关键词/向量检索、问答降级、问题→知识沉淀（`POST /problems/:id/knowledge`，草稿进评审流）、发布门禁（未过评审不可发布，通过即入检索、驳回即出检索） |
-| AI 辅助 | 预览 | LLM Gateway、分诊、摘要、RAG |
-| 通知与连接器 | 预览 | 站内通知、投递审计、渠道诊断（通知已达可用）；飞书/企微/钉钉连接器均已实现（预览，部署就绪由 READY 环境变量申报） |
+| 知识与 RAG | 预览 | 知识搜索区分无结果与服务降级，历史事件按事件权限和数据范围检索（见 `TestIncidentSearchUsesIncidentScope`）、文章管理、评审分页与版本冲突保护（见 `TestStaleReviewCannotPublishOrAppendHistory`）、关键词/向量检索、问答降级、问题→知识沉淀（`POST /problems/:id/knowledge`，草稿进评审流）、发布门禁（未过评审不可发布，通过即入检索、驳回即出检索） |
+| AI 辅助 | 预览 | 单次流式请求中重复的工具调用 ID 复用首次回执。LLM Gateway、分诊、摘要、RAG。会话按租户与用户隔离，Agent 复核和工具调用有权限检查，见 `TestChatContinuationOwnership` 和 `TestAgentChatRejectsInvalidOrUnlistedTools` |
+| 通知与连接器 | 预览 | 探测失败可重试，未知状态单独显示。站内通知、投递审计、渠道诊断（通知已达可用）；飞书/企微/钉钉连接器均已实现（预览，部署就绪由 READY 环境变量申报） |
 | 应用市场与扩展交付 | 可用 | 商品目录、版本行与上下架；连接器与技能是可交付类型，技能安装按版本行 `skill://<技能码>` 激活本进程已注册的运行时技能，装不上即 `status=failed` 并给出可用技能码而不是假成功；`POST /marketplace/items/:id/upgrade` 承担升级与回滚（目标版本可点名、更旧即回滚、升级前按目标版本复核依赖、运行态起不来保持原版本），界面侧以弹窗列出该商品已发布版本供选择并写明「从 vX 变更为 vY」后二次确认，换版本会重新装载运行态；`auto_upgrade` 是可生效的显式开关并由 worker 周期执行；`GET /marketplace/dependency-status` 逐条复核存量安装的前置依赖，缺版本声明的存量商品单列 `declaration_missing` 不并入健康；**插件（plugin）暂不交付**——平台没有宿主运行时，安装/升级返回 `501`、上架返回 `400`；技能随发布分发，制品仓库/签名校验/沙箱执行尚未实现 |
-| RBAC/多租户 | 可用 | 角色权限、Endpoint ACL、租户隔离、审计日志 |
-| 报表与运营 | 预览 | SLA 与事件局部指标、Dashboard；管理者统一视图 `GET /reports/service-quality` 单请求聚合 KPI/SLA/满意度/趋势与工单/问题/变更统计（行级 tenant/own 口径），报表中心顶部总览已接入，窗口 30/60/90 天可切换 |
+| RBAC/多租户 | 可用 | 角色权限、独立只读权限目录、部门操作权限、租户分页与筛选、Endpoint ACL、租户隔离、审计日志（见 `admin-access-flows.test.tsx`、`TestTenantAdminListHonorsFiltersAndPagination`） |
+| 报表与运营 | 预览 | 服务质量总览按租户和用户隔离缓存。SLA 与事件局部指标、Dashboard；管理者统一视图 `GET /reports/service-quality` 单请求聚合 KPI/SLA/满意度/趋势与工单/问题/变更统计（行级 tenant/own 口径），报表中心顶部总览已接入，窗口 30/60/90 天可切换。工单分析与预测导出记录范围、行数和 SHA-256，审计失败则阻止下载 (`TestReportArtifact`)。预测导出使用历史数据规则估算，置信度未经校准 |
 
 > **成熟度说明**：**可用** = 核心功能完整，可进入生产验收；**预览** = 功能已实现但仍在打磨，生产使用前请评估限制条件。详细限制和验收要点见各模块文档。
 
@@ -125,47 +130,107 @@
 
 ### 环境要求
 
-- Docker Desktop 或兼容的 Docker Engine/Compose
-- Git
-- 建议至少 4 核 CPU、8 GB 内存
+- Docker Desktop 或 Docker Engine，使用 Compose v2.24 及以上版本
+- 使用 Git 克隆，或[下载 main 分支 ZIP](https://github.com/heidsoft/itsm/archive/refs/heads/main.zip) 后解压。
+- 建议至少 4 核 CPU、8 GB 内存。首次构建建议预留 20 GB 磁盘空间，并确认 Docker 数据目录和宿主机都有余量。
 
 ### 使用 Docker 启动开发环境
 
-本仓库提供两份 Compose 文件。请**不要**直接执行不带 `-f` 的 `docker compose up`——
-仓库根目录没有默认的 `docker-compose.yml`：
+本地试用选择 `docker-compose.dev.yml`。默认启动 PostgreSQL、Redis、一次性初始化服务、后端和前端。AI、对象存储和监控组件可按需启用。
 
 | 文件 | 用途 |
 |:---|:---|
-| `docker-compose.dev.yml` | 本地开发。核心服务默认启动；`--profile ai` 加 Ollama，`--profile monitoring` 加 Prometheus + Grafana |
+| `docker-compose.dev.yml` | 本地开发。核心服务默认启动；`--profile ai` 加 Guidance 和 Ollama，`--profile storage` 加 MinIO，`--profile monitoring` 加 Prometheus + Grafana |
 | `docker-compose.prod.yml` | 生产部署。需要 `.env.prod`，包含 nginx 与后台 worker |
+
+**获取源码**。使用 ZIP 时，解压后进入包含 `Makefile` 和 `docker-compose.dev.yml` 的目录，跳过下面的克隆命令。
 
 ```bash
 git clone https://github.com/heidsoft/itsm.git
 cd itsm
+```
 
-cp .env.dev.example .env
+**启动服务**。在项目根目录执行以下命令。
+
+```bash
 make dev-start-docker
 ```
 
-启动后访问：
+首次启动会下载镜像和依赖，无需在本机安装 Go、Node.js 或手动创建 `.env`。没有 Make 时，在仓库根目录执行以下等价命令。
+
+```bash
+docker compose -f docker-compose.dev.yml up -d --build --wait --wait-timeout 420
+```
+
+命令会等待登录页和数据库初始化就绪。本地端口仅绑定 `127.0.0.1`，以下地址使用默认端口。
 
 | 服务 | 地址 |
 |:---|:---|
-| Web | <http://localhost:3000> |
-| 后端 API | <http://localhost:8090> |
+| Web（`DEV_FRONTEND_PORT`） | <http://localhost:3000> |
+| 后端 API（`DEV_BACKEND_PORT`） | <http://localhost:8090> |
+| PostgreSQL（`DEV_POSTGRES_PORT`） | `127.0.0.1:55432` |
+| Redis（`DEV_REDIS_PORT`） | `127.0.0.1:6379` |
 | Swagger | <http://localhost:8090/swagger/index.html> |
-| MinIO Console | <http://localhost:9001> |
+| MinIO Console (`storage`) | <http://localhost:9001> |
 
-开发环境默认登录：
+**首次登录**。打开 [本地登录页](http://localhost:3000/login)，使用本地开发账号。
 
 ```text
 用户名：admin
-密码：admin123
+密码：dev12345678!
 ```
 
-该账号只用于本地开发。生产环境的管理员密码由 `.env.prod` 中的 `ADMIN_PASSWORD` 决定（初始化容器 `itsm-init` 首次启动时写入），请以你自己的 `.env.prod` 为准，不要使用任何文档示例密码。任何可被其他人访问的部署都必须先修改管理员密码、`JWT_SECRET`、数据库、Redis 和对象存储凭据。
+该账号只用于本地开发，口令是 `docker-compose.dev.yml` 中 `ADMIN_PASSWORD` 的默认值；若你在 `.env` 里自定义了 `ADMIN_PASSWORD`，首次初始化会使用该值。已有数据卷的密码不会随配置修改而重置。生产环境的管理员密码由 `.env.prod` 中的 `ADMIN_PASSWORD` 决定（初始化容器 `itsm-init` 首次启动时写入），请以你自己的 `.env.prod` 为准，不要使用任何文档示例密码。任何可被其他人访问的部署都必须先修改管理员密码、`JWT_SECRET`、数据库、Redis 和对象存储凭据。
 
-### （可选）一键填充演示数据
+### 验证启动结果
+
+```bash
+make dev-status
+make dev-health
+```
+
+健康检查会从前端容器访问登录页和同源 API。看到 `OK /login + /api/v1/readyz` 表示两项检查都通过。没有 Make 时，可执行以下命令。
+
+```bash
+docker compose -f docker-compose.dev.yml ps -a
+docker compose -f docker-compose.dev.yml exec -T itsm-frontend node scripts/dev-ready.mjs
+```
+
+| 现象 | 处理方式 |
+|:---|:---|
+| `itsm-init` 显示 `Exited (0)` | 初始化已完成。它只运行一次，其他四个服务应保持运行。 |
+| 启动超时或健康检查失败 | 用 `make dev-logs` 查看日志，按 Ctrl+C 退出日志跟踪。修复原因后重新执行启动命令。 |
+| 端口被占用 | 在根目录 `.env` 中修改上表对应端口并重新启动。例如设置 `DEV_FRONTEND_PORT=3100` 后访问 `http://localhost:3100/login`。 |
+| 登录后列表为空 | 新装环境只创建基础配置。可以直接建单，也可以按下文导入演示数据。 |
+
+日常停止使用 `make dev-stop-docker`，下次启动保留数据。**`make dev-clean` 会删除本地数据库和对象存储数据**，仅在确认需要重置环境时使用。
+
+### 创建第一张工单
+
+1. 用开发管理员账号登录，打开[创建工单](http://localhost:3000/tickets/create)，填写标题和描述后提交。
+2. 记录工单编号，在详情页依次执行「接单」「解决」「关闭」，按提示填写处理结果和关闭说明。
+3. 刷新详情，确认同一编号的工单仍显示「已关闭」。如果已配置自动分派或审批，先检查当前处理人和待办，再由对应账号继续。
+
+这条路径适合单人试用，不需要预先导入演示数据。多人流程见[验证审批与人工交付](#验证审批与人工交付)。
+
+### 验证管理功能
+
+- **工作流**。在「工作流管理」选择具体版本，打开设计器，保存后重新打开同一版本核对审批人和 SLA。实际任务分派仍按 BPMN 节点配置执行。批量删除确认框逐项列出流程标识和版本。
+- **CMDB**。在「CI 关系管理」输入名称、资产标签或序列号，选择根配置项。搜索只改变候选，选中后才切换关系视图。相同名称可通过 ID 区分。
+- **系统与组织**。配置页只提交修改过的字段。SMTP 密码留空保留原值。查看部门负责人需要用户读取权限，新增、编辑、删除部门分别由后端独立授权。
+- **角色与租户**。仅具备权限目录读取权时可查权限码，查看角色授权还需 `role:read`。租户总数对应当前筛选，状态统计只计算本页。普通租户管理员只能查询本租户。
+
+工作流、部门负责人和系统配置目录每次最多读取 50 页，每页 100 条。超出限制时页面会提示加载失败，避免用不完整数据生成选项或统计。
+
+### 验证审批与人工交付
+
+新装环境的管理员账号可以建单。多人评审需要独立账号。请在本地测试环境创建测试用户，分别登录验证以下流程。
+
+1. **问题转知识**。在问题详情补充根因或解决方案，打开「知识沉淀」并生成草稿。点击「查看」并提交评审。由另一名有知识读写权限的用户打开「知识审核」批准。重新打开问题详情，应显示「已发布」。作者不能自审。
+2. **服务请求审批**。默认三级审批依次需要主管（`manager`）、IT 管理员（`it_admin`）和安全管理员（`security_admin`）。为每一级配置申请人以外的在职审批人。自定义流程按实际审批链配置。提交需要审批的服务后，由各级审批人打开「目录审批」核对申请理由并批准。
+3. **人工交付**。选择类型为 `custom` 的服务。审批结束后，由具备请求写权限且可查看该请求的服务台处理人或管理员打开「服务请求」详情，点击「开始人工履约」。实际办妥后再点击「确认已交付」。申请人可在「我的请求」查看结果。交付确认不可撤回。
+
+### （可选）填充演示数据（需本机 Go）
 
 空系统只有功能模板，没有业务记录。执行以下命令可播种一套演示数据
 （8 条事件、2 个问题、3 个变更、5 篇知识库文章），方便快速了解各模块的实际使用效果：
@@ -177,32 +242,9 @@ make dev-seed-demo   # 幂等，可重复执行
 演示数据使用 `INC-DEMO-xxxx` / `PRB-DEMO-xxxx` / `CHG-DEMO-xxxx` 固定编号，
 覆盖事件生命周期各状态（new → escalated → closed）。生产部署**不会**预置这些虚构记录。
 
-### 验证启动结果
-
-```bash
-make dev-status
-make dev-health
-
-curl http://localhost:8090/api/v1/health
-curl http://localhost:3000/api/health
-```
-
-查看日志和停止环境：
-
-```bash
-make dev-logs
-make dev-stop-docker
-```
-
-清理数据卷会删除本地数据库和对象存储数据：
-
-```bash
-make dev-clean
-```
-
 ### 本机热更新开发
 
-Docker 提供 PostgreSQL、Redis 和 MinIO，本机运行 Go 与 Next.js：
+Docker 提供 PostgreSQL 和 Redis，本机运行 Go 与 Next.js：
 
 ```bash
 make dev-start-local
@@ -216,13 +258,16 @@ make dev-status
 基础开发栈不会强制启动 Ollama 和监控组件：
 
 ```bash
-# Ollama
-docker compose --env-file .env -f docker-compose.dev.yml \
-  --profile dev --profile ai up -d
+# MinIO
+docker compose -f docker-compose.dev.yml --profile storage up -d minio
+
+# Guidance + Ollama
+docker compose -f docker-compose.dev.yml \
+  --profile ai up -d
 
 # Prometheus + Grafana
-docker compose --env-file .env -f docker-compose.dev.yml \
-  --profile dev --profile monitoring up -d
+docker compose -f docker-compose.dev.yml \
+  --profile monitoring up -d
 ```
 
 没有可用模型时，ITIL 主流程应保持运行；AI 能力必须按配置降级。
@@ -234,46 +279,47 @@ docker compose --env-file .env -f docker-compose.dev.yml \
 所有 API 返回统一格式 `{ code: number, message: string, data: any }`。
 
 ```bash
+(
+set -eo pipefail
+cookies=$(mktemp)
+trap 'rm -f "$cookies"' EXIT
 # 1. 登录并保存 HttpOnly 会话 Cookie（示例账号仅限本地开发）
-curl -X POST http://localhost:8090/api/v1/auth/login \
+curl -fsS -X POST http://localhost:8090/api/v1/auth/login \
   -H "Content-Type: application/json" \
-  -c /tmp/itsm-cookies.txt \
-  -d '{"username":"admin","password":"admin123"}'
+  -c "$cookies" \
+  -d '{"username":"admin","password":"dev12345678!"}' | jq -e '{code,message} | select(.code == 0)'
 
 # 登录响应不向 JavaScript 暴露 access token。
 # 写操作还需要双提交 CSRF token；以下示例需要 jq。
-CSRF_TOKEN=$(curl -s -b /tmp/itsm-cookies.txt -c /tmp/itsm-cookies.txt \
-  http://localhost:8090/api/v1/csrf-token | jq -r '.data.csrfToken')
+CSRF_TOKEN=$(curl -s -b "$cookies" -c "$cookies" \
+  http://localhost:8090/api/v1/csrf-token | jq -er '.data.csrfToken')
 
-# 2. 查询当前租户可用的工单类型
-curl -X GET "http://localhost:8090/api/v1/ticket-types?status=active&page=1&pageSize=20" \
-  -b /tmp/itsm-cookies.txt
+# 2. 按编码查找当前租户的「其他工单」类型
+TICKET_TYPE_ID=$(curl -fsS "http://localhost:8090/api/v1/ticket-types?status=active&page=1&pageSize=100" \
+  -b "$cookies" | jq -er '.data.items[] | select(.code == "general") | .id')
 
-# 3. 使用返回的类型 ID 创建工单；formFields 必须符合该类型字段定义
-TICKET_TYPE_ID=1
-
+# 3. 创建通用工单
 curl -X POST http://localhost:8090/api/v1/tickets \
   -H "Content-Type: application/json" \
   -H "X-CSRF-Token: $CSRF_TOKEN" \
-  -b /tmp/itsm-cookies.txt \
+  -b "$cookies" \
   -d '{
     "title": "打印机无法使用",
     "description": "3楼会议室打印机故障",
     "priority": "medium",
     "ticketTypeId": '"$TICKET_TYPE_ID"',
-    "category": "hardware",
     "formFields": {}
   }'
 
 # 4. 查询工单列表
 curl -X GET "http://localhost:8090/api/v1/tickets?page=1&pageSize=10" \
-  -b /tmp/itsm-cookies.txt
+  -b "$cookies"
 
 # 5. 创建变更请求
 curl -X POST http://localhost:8090/api/v1/changes \
   -H "Content-Type: application/json" \
   -H "X-CSRF-Token: $CSRF_TOKEN" \
-  -b /tmp/itsm-cookies.txt \
+  -b "$cookies" \
   -d '{
     "title": "数据库升级计划",
     "description": "PostgreSQL 14 升级到 16",
@@ -284,8 +330,13 @@ curl -X POST http://localhost:8090/api/v1/changes \
 
 # 6. 查询 SLA 策略（正式路由；/sla/policies 为兼容旧路径）
 curl -X GET "http://localhost:8090/api/v1/sla/definitions?page=1&pageSize=20" \
-  -b /tmp/itsm-cookies.txt
+  -b "$cookies"
+)
 ```
+
+### 工业服务模板
+
+完成平台初始化后，可为指定租户安装工业设备与维修工单配置。安装、角色分配、升级和停用见 [工业模板运维说明](docs/product/cloudmesh-industrial-service-gap-analysis.md#ind-002-运维说明)。
 
 ### 常用开发命令
 
@@ -505,6 +556,8 @@ cd .. && scripts/e2e-isolated-stack.sh down              # 拆栈（含本栈卷
 # 状态机负例、伪造 token 负例与通知/仪表盘联动，共 26 项断言）
 python3 output/dev_business_flow_test.py
 ```
+
+端口被占用时，可通过 `E2E_FRONTEND_URL=http://127.0.0.1:23196` 和 `E2E_BACKEND_URL=http://127.0.0.1:28196` 指定备用端口。
 
 详细分层、测试策略和 E2E 用法见[本地开发命令](./docs/dev-commands-reference.md)（隔离栈见 §2.5）和[测试指南](./docs/testing/README.md)。
 

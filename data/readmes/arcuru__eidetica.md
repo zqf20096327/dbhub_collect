@@ -31,6 +31,8 @@ That includes the underlying storage format, which is still GUARANTEED to change
 
 No backwards compatibility OR MIGRATION PATH is guaranteed before 1.0.
 
+Before you upgrade, [check the Rust API, wire protocols and stored formats separately](docs/src/index.md#upgrading-eidetica).
+
 ## Vision
 
 - Peer-to-Peer Database, built on top of layered [Merkle-CRDTs](https://arxiv.org/abs/2004.00107)
@@ -59,7 +61,9 @@ OrbitDB relies on IPFS and libp2p to sync, but by writing custom synchronization
 
 The library is extremely modular. It is simple to define your own CRDT, your own custom Backend, even your own transport layer if you need to support Bluetooth/Zigbee/etc communication.
 
-See the docs/ for a user guide, examples, internal architecture, and full design docs explaining design decisions.
+See the [current feature overview](https://docs.eidetica.dev/), try the [SQLite example](https://docs.eidetica.dev/user_guide/getting_started.html#working-with-data) or [connect two peers](https://docs.eidetica.dev/user_guide/synchronization_guide.html#two-peer-walkthrough). See [docs/](docs/README.md) for API versions, internal architecture and design docs.
+
+The [Snapshot Bookmark example](examples/at/README.md) shows how to reopen a saved database view after a restart.
 
 ## Data Model
 

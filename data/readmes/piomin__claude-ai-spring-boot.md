@@ -1,6 +1,6 @@
-# Spring Boot Plugin for Claude Code (v1.3.2)
+# Spring Boot Plugin for Claude Code (v1.4.0)
 
-A Claude Code plugin with production-ready skills and agents for building Spring Boot 4.x / Java 21+ applications. Install the plugin and start generating your app — the skills and agents guide Claude to follow best practices for REST APIs with Problem Details errors, a selectable architecture style (layered CRUD, CQRS, or CQRS with Event Sourcing), JPA, Flyway database migrations, security, testing, cloud-native deployment, and Kubernetes.
+A Claude Code plugin with production-ready skills and agents for building Spring Boot 4.x / Java 21+ applications. Install the plugin and start generating your app — the skills and agents guide Claude to follow best practices for REST APIs with Problem Details errors, a selectable architecture style (layered CRUD, hexagonal, CQRS, or CQRS with Event Sourcing), JPA, Flyway database migrations, security, testing, cloud-native deployment, and Kubernetes.
 
 ## Installation
 
@@ -86,7 +86,7 @@ Specialized agents that Claude Code can invoke for specific tasks:
 
 | Agent | Purpose |
 |-------|---------|
-| `spring-boot-engineer` | Build Spring Boot 4.x apps with Problem Details errors, in the architecture style recorded for the project (layered CRUD by default, CQRS or Event Sourcing with the `event-driven` skill); adds the OpenAPI contract rules when the API is built for a UI |
+| `spring-boot-engineer` | Build Spring Boot 4.x apps with Problem Details errors, in the architecture style recorded for the project (layered CRUD by default, hexagonal, or CQRS and Event Sourcing with the `event-driven` skill); adds the OpenAPI contract rules when the API is built for a UI |
 | `architect` | Turns a GitHub issue labeled `architect` into up to 8 small, ordered issues with implementation plans (uses `gh`, runs unattended, read-only on code), in the project's recorded architecture style |
 | `code-reviewer` | Read-only review of a diff or branch: fixes the scope, loads the `conventions` and `code-quality` skills (and `event-driven` for a CQRS or event-sourced project), reports cited findings by severity |
 | `kubernetes-specialist` | K8s deployments, probes, ConfigMap/Secret, Prometheus, Skaffold |
@@ -101,13 +101,12 @@ Reusable knowledge that Claude loads contextually:
 | Skill | What it teaches |
 |-------|-----------------|
 | `conventions` | The architecture decision for a new project (dialog, `## Architecture` block) and the mandatory project rules: No Lombok, constructor injection, RestClient, testing standards, conditional Flyway for relational databases, Problem Details, conditional OpenAPI contract rules for APIs built for a UI |
-| `spring-boot` | Core Spring Boot development with 7 reference guides (web incl. Problem Details and paging, OpenAPI with springdoc 3, data incl. Flyway migrations, security, cloud, Spring AI 2.x, testing) |
+| `spring-boot` | Core Spring Boot development with 8 reference guides (web incl. Problem Details and paging, OpenAPI with springdoc 3, data incl. Flyway migrations, security, cloud, Spring AI 2.x, testing, hexagonal architecture) |
 | `code-quality` | Review checklist loaded on demand from 6 references (correctness, security, performance, Spring signals, REST semantics, code smells); points to `conventions` and other skills for project rules instead of repeating them |
 | `event-driven` | CQRS and Event Sourcing with 6 reference guides: topology (separate command and query services, or a single service), CQRS (commands, queries, events, projections), Event Sourcing (PostgreSQL event store, aggregates rebuilt from events, upcasting, projections with checkpoints), Axon Framework, Kafka (transactional outbox, relay, consumers) or in-process events with Spring Modulith, testing |
-| `design-patterns` | Classic patterns (Factory, Builder, Strategy) + enterprise (Saga, and short summaries of Outbox and CQRS that link to `event-driven`) |
 | `review-triage` | How to answer review feedback (PR comments, reviews, bot findings) without implementing everything: verify each remark against the code, accept, partly accept, reject or defer it with a one-line reason, and report point by point |
 | `testing-patterns` | JUnit 5, Mockito, MockMvc, RestTestClient, Testcontainers with @ServiceConnection, relation and status-endpoint integration tests, Podman |
-| `java-modern` | Java 21+ features: records, sealed classes, pattern matching, virtual threads |
+| `java-modern` | Java 21+ choices for Spring Boot: records vs entities, sealed types with exhaustive switch, virtual threads and pinning, text blocks |
 | `jpa-patterns` | JPA/Hibernate pitfalls (N+1, lazy loading), Hibernate 6/7, optimistic locking across HTTP requests, relation writes with OSIV off, schema drift |
 | `logging-patterns` | Structured JSON logging, SLF4J, MDC, AI-friendly formats |
 
@@ -117,7 +116,7 @@ The plugin enforces these rules via the `conventions` skill:
 
 - **Architecture decision** — asked once for a new project and recorded in its `CLAUDE.md` / `AGENTS.md` (see below)
 - **No Lombok** — explicit constructors, getters/setters, `LoggerFactory.getLogger()`
-- **Constructor injection** — no `@Autowired` on fields
+- **Constructor injection** — never `@Autowired`, in production code and in tests
 - **RestClient** over RestTemplate/WebClient for blocking HTTP calls
 - **RestTestClient** with `@AutoConfigureRestTestClient` for integration tests
 - **Testcontainers** with `@ServiceConnection` (not `@DynamicPropertySource`)
@@ -164,11 +163,11 @@ For a **new project** (no build file yet), Claude asks which architecture style 
 
 | # | Question | Options | Asked when |
 |---|----------|---------|------------|
-| 1 | Architecture style | Layered CRUD / CQRS / CQRS + Event Sourcing | always |
-| 2 | Scope | Which aggregates or bounded contexts | style is not CRUD |
-| 3 | Topology | Separate command and query services / Single service | style is not CRUD |
+| 1 | Architecture style | Layered CRUD / Hexagonal / CQRS / CQRS + Event Sourcing | always |
+| 2 | Scope | Which aggregates or bounded contexts | style is CQRS or Event Sourcing |
+| 3 | Topology | Separate command and query services / Single service | style is CQRS or Event Sourcing |
 | 4 | Event transport | Apache Kafka / In-process events (Spring Modulith) | CQRS as a single service only |
-| 5 | Read model store | PostgreSQL / another store | style is not CRUD |
+| 5 | Read model store | PostgreSQL / another store | style is CQRS or Event Sourcing |
 | 6 | Event store | PostgreSQL append-only table / Axon Framework | style is Event Sourcing |
 
 The answer is written to the project's `CLAUDE.md` (or `AGENTS.md`) and followed in every later session without asking again:
@@ -183,6 +182,7 @@ read-store: postgresql
 ```
 
 - **Layered CRUD** (default) generates what the plugin generated before; the block is the single line `style: layered-crud`.
+- **Hexagonal** (DDD / Clean Architecture) is recorded as the single line `style: hexagonal`: `domain`, `application`, `infrastructure/persistence`, `adapter/in/web` and `config` packages; a separate JPA entity with `@Version` and 409, joined to the domain by a hand-written mapper; `@Transactional` on use cases; an ArchUnit test for the boundaries. It is not combined with CQRS or Event Sourcing.
 - **CQRS** loads the `event-driven` skill: command and query records with one handler each, a write side that keeps JPA, `@Version` and 409, read models updated from domain events, and a transactional outbox when events go through Kafka. Reads become eventually consistent: a query right after a command may return the old state.
   - *Separate services:* a Maven multi-module build with `<name>-events`, `<name>-command-service` and `<name>-query-service`, each service with its own database and Flyway migrations.
   - *Single service:* one module with `command`, `query`, `domain` and `projection` packages, and a test that keeps them extractable.
@@ -195,9 +195,14 @@ read-store: postgresql
   - command endpoints return 201 or 202 with the aggregate id and its version
 - **Axon Framework** (`event-store: axon`) replaces the hand-written event store, command dispatch and projection tracking. Claude first selects the Axon release that supports the project's Spring Boot version, tells you which one, and asks whether events go to Axon Server or to PostgreSQL. The code follows the Axon reference of that version.
 - A prompt that already states the choices ("CQRS, single service, in-process events, PostgreSQL read model, for Order") gets a one-line confirmation instead of questions.
-- An **existing project** without the block is layered CRUD and is not asked, unless you request CQRS.
+- An **existing project** without the block is layered CRUD (hexagonal when it already has `domain` and `adapter/in/web` packages) and is not asked, unless you request CQRS.
 
-Not yet supported, and answered as such in the dialog: **CQRS or Event Sourcing for an API built for a UI**.
+**CQRS or Event Sourcing for an API built for a UI** follows the UI's command resource rules (crud-ui-blueprint `docs/API-CONTRACT.md` section 11):
+
+- **Writes are actions:** each one is a `POST /api/<resource>/{id}/<action>` that returns 202 `{id, version}`. There's no `PUT` or `DELETE`.
+- **The read model** carries `version`, `status`, and `allowedActions` for the current user.
+- **Errors:** a stale version gets 409, and a command the state doesn't allow gets 409 `invalid-state`.
+- **Separate command and query services** sit behind a gateway, with one merged `contract/openapi.json`.
 
 ### APIs built for a UI
 
@@ -208,6 +213,7 @@ Some rules are **required only when the API is built for a UI** (or another clie
 - Problem Details field errors with a fixed set of codes the UI translates, `PUT` with a required `version`
 - typed list filters, relations as `{id, label}` summaries, 409 `in-use` instead of cascading deletes
 - the Keycloak realm layout the UI logs in with (no host or secret in the realm file, sign-in through the UI's host on any cluster), public `/actuator/health` and `/actuator/info`, and a README "Connect a UI" section
+- for CQRS / Event Sourcing: command resources (actions, `allowedActions`, `invalid-state`, a gateway and a merged contract for separate services)
 - a `deploy/` layout shared with the UI repo (kustomize base and overlays for a local cluster, Kubernetes and OpenShift, Secrets created by a Skaffold hook), following the project's `docs/DEPLOY-CONVENTION.md` when it has one
 
 Without a UI, none of this is required: the generated API keeps Problem Details, paging and optimistic locking, and skips the contract export.
@@ -254,7 +260,6 @@ You can also invoke skills and agents directly:
 │   │       ├── security.md
 │   │       ├── smells.md
 │   │       └── spring-conventions.md
-│   ├── design-patterns/SKILL.md
 │   ├── event-driven/
 │   │   ├── SKILL.md
 │   │   └── references/
@@ -265,31 +270,66 @@ You can also invoke skills and agents directly:
 │   │       ├── testing.md
 │   │       └── topology.md
 │   ├── java-modern/SKILL.md
-│   ├── jpa-patterns/SKILL.md
-│   ├── logging-patterns/SKILL.md
+│   ├── jpa-patterns/
+│   │   ├── SKILL.md
+│   │   └── references/
+│   │       ├── entity-design.md
+│   │       ├── lazy-loading.md
+│   │       ├── n-plus-one.md
+│   │       ├── queries.md
+│   │       └── transactions-and-locking.md
+│   ├── logging-patterns/
+│   │   ├── SKILL.md
+│   │   └── references/
+│   │       ├── ai-friendly-logging.md
+│   │       ├── legacy-setup.md
+│   │       ├── mdc.md
+│   │       └── slf4j-basics.md
 │   ├── review-triage/SKILL.md
 │   ├── spring-boot/
 │   │   ├── SKILL.md
 │   │   └── references/
 │   │       ├── ai.md
+│   │       ├── architecture.md
 │   │       ├── cloud.md
 │   │       ├── data.md
 │   │       ├── ui-contract.md
 │   │       ├── security.md
 │   │       ├── testing.md
 │   │       └── web.md
-│   └── testing-patterns/SKILL.md
+│   └── testing-patterns/
+│       ├── SKILL.md
+│       └── references/
+│           ├── integration-tests.md
+│           ├── parameterized-tests.md
+│           └── slice-tests.md
 ├── README.md
 └── LICENSE
 ```
 
+## Evals
+
+`evals/` holds behavioral tests of the plugin, run with `claude plugin eval`. Each case is a `prompt.md` plus `graders/*.md`; the graders are mechanical (a skill was or was not invoked, a generated file does or does not match a pattern), not model-judged.
+
+| Case | Checks |
+|------|--------|
+| `trigger-endpoint` | A prompt to add a Spring Boot endpoint loads `conventions` or `spring-boot` |
+| `trigger-unrelated` | A Python prompt loads none of the Spring skills |
+| `rules-controller-and-test` | A generated controller and `@WebMvcTest` have no `@Autowired`, no Lombok, no `@MockBean`, constructor injection, `@MockitoBean` |
+
+```bash
+claude plugin eval . --no-publish --ablation with-without --runs 3 --max-cost-usd 5 --allow-tools Write Edit
+```
+
+Each run is a real model call: locally it counts against your Claude subscription's usage limit (about 0.15 USD of API-equivalent cost per case and run, as the report shows it). `--ablation with-without` repeats every case without the plugin, so the score delta shows what the skills add. The Plugin eval workflow runs it on pull requests that touch `skills/`, `agents/` or `evals/` (2 runs per case, no baseline) and manually with more runs or `with-without`. It authenticates with the repository secret `CLAUDE_CODE_OAUTH_TOKEN` (create the token with `claude setup-token`); pull requests from forks are skipped. Add a case when a rule is added or a skill misfires.
+
 ## Releases
 
-Pushing a tag without a prefix, for example `1.3.2`, runs `.github/workflows/publish-skills.yml`. It checks the frontmatter of skills and agents and that the tag equals the version in both `plugin.json` files and in the README title, packs `skills/` and `agents/` into `skills.tar.gz`, pushes it as an OCI artifact to `quay.io/pminkows/claude-ai-spring-boot:<tag>` and creates a GitHub release. The workflow needs the repository secrets `QUAY_USERNAME` and `QUAY_PASSWORD` (a Quay robot account with write access to the repository). Run `.github/scripts/validate.sh` locally to do the checks before tagging.
+Pushing a tag without a prefix, for example `1.4.0`, runs `.github/workflows/publish-skills.yml`. It checks the frontmatter of skills and agents and that the tag equals the version in both `plugin.json` files and in the README title, packs `skills/` and `agents/` into `skills.tar.gz`, pushes it as an OCI artifact to `quay.io/pminkows/claude-ai-spring-boot:<tag>` and creates a GitHub release. The workflow needs the repository secrets `QUAY_USERNAME` and `QUAY_PASSWORD` (a Quay robot account with write access to the repository). Run `.github/scripts/validate.sh` locally to do the checks before tagging.
 
 ```bash
 # bump the version in both plugin.json files and in the README title, then
-git tag 1.3.2 && git push origin 1.3.2
+git tag 1.4.0 && git push origin 1.4.0
 ```
 
 The artifact is what the [ai-software-factory](https://github.com/piomin/ai-software-factory) pipelines pull with `oras pull`.

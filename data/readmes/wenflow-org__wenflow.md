@@ -1,69 +1,86 @@
-<div align="center">
-
-<img src="doc/logo/横版logo.png" alt="WenFlow 问流" width="480" />
+# WenFlow 问流
 
 **先说清你想解决的事，再开始学习。**
 
-**问流 WenFlow** 是开源、可自托管的 AI 原生学习平台：先把模糊的目标聊清楚，再生成学习路径，用带白板的回合制课堂带你学，并按遗忘曲线安排复习、按训练负荷管住节奏。
+WenFlow（问流）是一款开源、可自托管的 AI 原生学习平台。它不设预置课程和固定题库，而是从你当下想解决的具体问题出发，经过目标澄清、路径规划、带随堂白板的回合式教学，把掌握证据、遗忘曲线复习与学习负荷调控串成一个完整闭环。
 
 [![Demo](https://img.shields.io/badge/demo-wenflow.org-2563eb.svg)](https://wenflow.org)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/wenflow-org/wenflow/actions/workflows/quality-check.yml/badge.svg?branch=main)](https://github.com/wenflow-org/wenflow/actions/workflows/quality-check.yml)
 
-[English](README_EN.md) · 中文 · [快速开始](#快速开始)
+[English](README_EN.md) · 中文 · [设计思路](#为什么要做-wenflow) · [工作流程](#工作流程) · [快速开始](#快速开始) · [架构与文档](#架构与文档)
 
-</div>
+> 在线体验：[wenflow.org](https://wenflow.org) · [设计愿景](https://wenflow.org/vision)。Demo 站点仅用于功能体验，账号与数据会定期清理，请勿存放重要信息。
 
-在线体验：[wenflow.org](https://wenflow.org)。Demo 站仅作演示，账号与数据会定期清理，请勿存放重要信息。
+---
 
-## 为什么说是「AI 原生」
+## 为什么要做 WenFlow
 
-WenFlow 没有预置课程和题库。你直接提出一个想解决的问题，系统先通过对话把目标聊清楚，再动态生成路径和每一节课。
+AI 已经把“获取知识”和“拿到答案”的成本压得很低，但真正把人卡住的，往往不是找不到资料：
 
-## 和直接问 AI 有什么区别？
+- **直接找通用 AI 聊**：聊的时候很容易产生“我都看懂了”的错觉，合上对话框面对真问题时依然用不出来；目标边界、学习节奏、阶段检验和后续复习也全得靠自己记、自己推。
+- **按传统网课或书单学**：一上来先囤课、列书单，通用大纲和自己眼下的真实场景错位，往往学不到一半就因为太枯燥或用不上而停下来；或者前两天用力过猛，后面直接放弃。
 
-直接问 ChatGPT 或 DeepSeek 也能拿到答案，但定目标、拆计划、检查自己有没有真懂、过几天复习，这些事全得靠你自己记着做。
+因此，WenFlow 把关注点放在**那些无法直接外包给 AI 代劳、需要你自己建立底层认知和独立判断的问题**（比如业务决策、复杂领域入门、教育与沟通等），并在产品上做了几项明确取舍：
 
-| | 直接问通用 AI 助手 | 用 WenFlow |
+1. **先问清问题，再生成路径**：不假设你一上来就有完整计划，也不给你塞通用课表；通过多轮追问明确背景、边界、验收标准和每天可用时间，确认后再拆成阶段任务。
+2. **用回合式课堂替代自由聊天框**：每节课按「进入 → 学习 → 梳理 → 应用 → 检查 → 完成」的阶段推进，随堂白板会跟着讲解节奏展开结构化对照与关系图；一旦发现卡住，系统会切换讲法或补足前置概念，而不是一直顺着往下讲。
+3. **把复习和疲劳算进系统里**：课后将掌握度写回学习者模型，薄弱点按 **FSRS-6** 遗忘曲线重新安排回顾；同时按日追踪学习负荷与疲劳趋势，状态透支时主动提示放缓节奏或改做轻量巩固。
+
+| 维度 | 通用 AI 助手 | WenFlow |
 |---|---|---|
-| **定目标** | 得自己想清楚要学什么、学到哪一步 | 多轮追问，把模糊目标聊清楚，定出怎样算做到，再由你确认 |
-| **排计划** | 计划靠自己记、自己推动 | 生成一条分阶段的学习路径，今天该学什么直接摆出来 |
-| **上课** | 一问一答，默认不检查你是否真的学会 | 回合制课堂：讲一段、问一段；卡住了换讲法、补前置 |
-| **记住你** | 默认不追踪你的学习进度 | 记住薄弱点，下节课接着讲，并按遗忘曲线安排复习 |
-| **管节奏** | 不关心你累不累 | 追踪训练负荷与疲劳，冲太猛时提醒减速 |
+| **目标界定** | 需要自己想清楚范围、前提和完成标准 | 多轮追问收敛边界与验收标准，确认后才进入路径规划 |
+| **学习路径** | 计划靠自己整理和督促推进 | 动态生成分阶段路径与今日可执行任务，后续按表现重排 |
+| **课堂机制** | 单轮问答，默认不检验是否真会用 | 回合式教学 + 动态白板，含算式复算、防剧透与随堂检验护栏 |
+| **记忆与复习** | 默认不追踪跨会话的薄弱点 | 沉淀概念掌握证据，薄弱点在后续课程衔接，并按遗忘曲线安排复习 |
+| **节奏控制** | 不感知学习强度与疲劳变化 | 结合负荷与疲劳状态调节推进速度，避免前期透支后放弃 |
 
-背后的想法写在[愿景页](https://wenflow.org/vision)。
+---
 
-## 它适合什么场景
+## 工作流程
 
-如果只是想学「某个软件怎么操作」，或者写段脚本批量处理文件，现在直接让 AI 代做就行，没必要专门花时间学。WenFlow 更适合要自己做判断、把底层逻辑想明白的问题——比如带娃遇到作业冲突、做业务决策，或者系统吃透一个新领域。
+### 1. 从一句话到一个完整学习闭环
 
-## 以一个真实问题为例
+以「做产品用户研究时，想弄懂用户为什么会做出不划算的选择，先搭一张机制判别地图」为例，整个过程分四步走完：
 
-比如：「孩子不愿写作业，一催就吵，想搞清楚原因，以后自己知道该不该管、怎么管。」
-
-从一句话到上完第一节课：
-
-| ![目标澄清：AI 连续追问，左侧实时收集目标信息](doc/images/goal-clarification.png) | ![学习路径：阶段、任务与进度](doc/images/learning-path.png) |
+| ① 目标澄清与方案确认（目标规划） | ② 动态阶段路径（学习路径） |
 |---|---|
-| ![课堂白板：随讲解更新的归因对照表](doc/images/round-based-learning.png) | ![学习状态：训练负荷、疲劳度与今天的安排](doc/images/learning-state.png) |
+| ![目标澄清与方案确认：学情画像与方向大纲确认弹窗](doc/images/goal-clarification-2026-12.png) | ![学习路径：6 个阶段，首阶段 2 节课已备好](doc/images/learning-path-2026-12.png) |
+| ③ 回合式课堂与白板（学习台） | ④ 负荷、疲劳与复习调控（学习状态） |
+| ![课堂白板：随讲解展开的结构化对照](doc/images/round-based-learning-2026-12.png) | ![学习状态：学习负荷、学习疲劳与整体状态趋势](doc/images/learning-state-2026-12.png) |
 
-- **① 聊清目标**（左上）：AI 先问孩子的年级、磨蹭时具体是什么样、你现在怎么处理。左侧 7 个字段边聊边收集，其中 3 个由平台先按你的描述填上，标成「平台暂定」，可以直接改。
-- **② 生成路径**（右上）：方案确认后才排课：3 个阶段，两三周，每次 25 分钟。第一阶段的 3 节课已经备好，后两个阶段根据你的实际表现再生成。
-- **③ 带白板的课堂**（左下）：白板上并排列出「就是懒」和三条具体表现，每轮问答后逐格更新归因判断；答偏时直接指出哪里对不上。
-- **④ 学习状态**（右下）：这节课一共 43 分钟，训练负荷和疲劳度都是 29.5，整体状态偏低，页面建议今天以复习或轻量任务为主；同时记下这节课还没站稳的一点，放到下节课开头再练。
+1. **目标澄清**：不急着开讲，先通过对话把动机、已有基础和每天能抽出的时间对齐，形成左侧学情画像；大纲成形后在弹窗核对预计产出与方向拆分，确认后才触发路径生成。
+2. **阶段路径**：首阶段直接生成可执行课节（支持开课前微调任务），后续阶段保留骨架并在前序完成后结合实际掌握情况动态解锁或重排。
+3. **回合式课堂与白板**：课堂按步骤推进讲解与随堂提问，左侧白板按教学意图分步展开对照表或因果图；内置算式复算、防剧透与答案泄漏检测，课后也可开启「延伸学」就本课内容继续追问深挖。
+4. **状态评估与反馈**：学完自动生成课后学习反馈与下一步重排建议（加速推进或放慢巩固），并将掌握证据写回个人画像和 FSRS-6 复习队列，在学习状态页结合近 7 天负荷/疲劳趋势给出当日安排建议。
 
-另外：
+<details>
+<summary>查看截图：课后学习反馈与下一步建议</summary>
 
-- 支持上传课程讲义或书籍，讲到相关处检索并引用原文段落。
-- 兼容任意 OpenAI 接口的供应商，学习者也可以自带 API Key。
-- SQLite 本地文件存储，零外部数据库依赖；MIT 协议，可完全自托管。
+![课后学习反馈：汇总知识点掌握、主题总结与下一步建议](doc/images/learning-loop-overview-2026-12.png)
+
+</details>
+
+### 2. 资料库、多模型路由与可观测后台
+
+- **个人资料库（`/library`）**：支持上传课程讲义或专业书籍，切块后建立向量索引（Embedding + Rerank 语义重排），教学时自动检索并引用对应阶段的原文段落。
+- **多模型与外部接入**：统一 OpenAI 兼容网关，支持对话 / 向量 / 重排三类模型槽位、单默认模型与学习者自有 Key（BYOK）、结构化输出与思考模式控制；外部接入支持联网搜索与网页抓取（系统设置 → 模型与外部接入）。
+- **管理与仿真后台（`/admin`）**：独立可观测控制台，数据全部来自真实 API，涵盖平台总览、Token 成本分析、Agent 执行链路与审计日志、字段流转与字段血缘、Prompt / Skill 版本 A/B 实验，以及**虚拟学习者实验室**（内置可按需加载的 100 张金标学习者卡库、跨日仿真与独立 LLM 裁判）。
+
+<details>
+<summary>查看截图：管理后台（/admin）平台总览</summary>
+
+![管理后台平台总览：教学闭环、Skill 调用量与待处理告警](doc/images/admin-overview-2026-12.png)
+
+</details>
+
+---
 
 ## 快速开始
 
-只需要一个 OpenAI 兼容接口的 API Key。默认按 [DeepSeek](https://platform.deepseek.com/) 配置，也可以在管理后台换成任意兼容供应商。
+只需一个兼容 OpenAI 协议的 API Key 即可启动。系统默认按 [DeepSeek](https://platform.deepseek.com/) 配置，管理员可在后台切换至任意兼容供应商，学习者也可在个人设置里填写自有 Key（BYOK）。
 
-### Docker（Linux / macOS）
+### Docker 部署（Linux / macOS）
 
 ```bash
 git clone https://github.com/wenflow-org/wenflow.git
@@ -71,373 +88,82 @@ cd wenflow
 ./docker-start.sh
 ```
 
-首次运行会引导补齐 `backend/.env`：填一个 `AI_API_KEY`，其余密钥自动生成。启动后访问 [http://localhost](http://localhost)。
+首次运行只需确认管理后台登录口令（留空可自动生成强口令）与端口，**支持不填 API Key 直接启动**：启动后登录 [http://localhost/admin](http://localhost/admin)，在后台欢迎引导中填写模型地址与密钥即可。
 
 ### 本地开发（Windows / Linux / macOS）
 
-前置条件：**Node.js >= 22.23.4**（`node -v` 确认）。
+环境要求：**Node.js >= 22.23.4**（可通过 `node -v` 确认）。
 
 ```bash
-# 1) 克隆并安装依赖（务必用 npm ci，原因见下方「常见坑」）
+# 1) 克隆仓库并安装依赖（请使用 npm ci，勿用 npm install）
 git clone https://github.com/wenflow-org/wenflow.git
 cd wenflow
 npm ci && npm --prefix backend ci && npm --prefix frontend ci
 
-# 2) 配置 backend/.env（Windows 交互式向导；Linux / macOS 见下方折叠）
-npm run env:setup
-
-# 3) 一键启动（双库迁移、同步内置 Prompt，再拉起前后端）
+# 2) 一键启动（自动生成 backend/.env 密钥、建库迁移、同步 Prompt 并拉起服务）
 npm run dev
 ```
 
-<details>
-<summary><b>Linux / macOS 手工配置 backend/.env</b></summary>
+支持**无 Key 零配置启动**：如果尚未配置模型密钥，启动后会自动弹出管理后台登录入口（默认开发管理员账号密码会打印在终端中）。登录后按首页引导填入模型接口地址与 API Key 并选择默认模型，即可前往学习端开始使用。
 
-```bash
-cp backend/.env.example backend/.env
-```
+> 如需在启动前预先通过终端配置密钥，可运行跨平台向导 `npm run env:setup`（Windows / macOS / Linux 通用）。
 
-至少填写四项（`JWT_SECRET` ≥32 位随机串，加密键为 32 字节 Base64）：
+启动后默认入口：
 
-```dotenv
-JWT_SECRET=<至少 32 位随机串>
-SECRET_ENCRYPTION_CURRENT_KEY_ID=v1
-SECRET_ENCRYPTION_KEYS=v1:<32 字节 Base64>
-AI_API_KEY=<真实 key>
-```
+- **管理后台（配置与观测）**：[http://localhost:5173/admin](http://localhost:5173/admin)
+- **学习端**：[http://localhost:5173](http://localhost:5173)
+- **后端接口**：[http://localhost:3001](http://localhost:3001)
 
-生成随机值：
-
-```bash
-node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"
-node -e "console.log('v1:'+require('crypto').randomBytes(32).toString('base64'))"
-```
-
-</details>
-
-启动后：
-
-- 学习端：http://localhost:5173
-- 管理后台：http://localhost:5173/admin（用上一步设置的管理员账号登录）
-- 后端接口：http://localhost:3001
-
-> 起不来或行为异常时，先跑 `npm run doctor`：只读、秒级，逐项体检 Node / 依赖 / `.env` / 双库 / CORS / 端口并给出修复建议。
-> 从 0 部署到可用需要配哪些（必需 / 按需增强 / 访问拓扑三档），见 [`DEPLOYMENT.md`](DEPLOYMENT.md) 的「从 0 到可用：必需与可选配置」。
-
-<details>
-<summary><b>新机启动清单（实测：空 AI Key + 无插件密钥）</b></summary>
-
-| 项 | 是否必需 | 实测说明 |
-|---|---|---|
-| Node.js >= 22.23.4 + npm | 必需 | 版本不足会在 Prisma / Vite 阶段失败 |
-| `backend/.env` | 必需 | 缺失时启动脚本退出；Linux/macOS 需按上面第 2 步手工创建 |
-| `JWT_SECRET`（≥32 位） | 必需 | 缺失或弱值 fail-fast |
-| `SECRET_ENCRYPTION_CURRENT_KEY_ID` + `SECRET_ENCRYPTION_KEYS` | 必需 | `prisma:prepare` 的 `runtime:validate` 会校验；缺了直接退出 |
-| `DATABASE_URL` / `SYSTEM_DATABASE_URL` | 必需 | 默认 `file:./dev.db` / `file:../system.db`，SQLite 零外部依赖 |
-| `AI_API_URL` / `AI_API_KEY` / `AI_MODEL` | 一键启动必需；后端进程非必需 | 空 key 时后端仍能 `/readyz` = `ready`，但 `aiConfiguration` = `warning`，目标对话 / 路径 / 课堂不可用。Windows `npm run dev` 会在启动前拦截空 key；Linux `start-dev.sh` 不拦截 |
-| Embedding / Rerank | 可选 | 空值启动正常；语义检索与重排 fail-open 回退关键词/窗口 |
-| 联网 / 决策 / 生图 / MCP 插件 | 可选 | 新库默认 4 个插件 bundle 启用；无密钥时页面显示「缺少密钥」。全部停用后重启仍 `ready`。MCP 自带一个 `file-reader` 本机工具，可在插件页停用或删除 |
-| `INIT_ADMIN_PASSWORD` | 开发可选 / 生产必需 | 开发不填用内置默认密码；生产留空则跳过创建 |
-
-**只想先看界面、暂时没有 AI Key**：Windows 的 `npm run dev` 会拦截空 `AI_API_KEY`，可绕过一键脚本分步启动：
-
-```bash
-npm --prefix backend run prisma:prepare
-npm --prefix backend run dev:server   # 3001
-npm --prefix frontend run dev         # 5173
-```
-
-此时后端仍可登录后台、打开插件配置页与各项只读页面；`/readyz` 保留 `aiConfiguration=warning`，所有 AI 调用不可用。
-
-</details>
-
-<details>
-<summary><b>首次使用与常见坑</b></summary>
-
-- **依赖一律用 `npm ci`，不要用 `npm install`。** 本项目 lockfile 里带镜像来源的 optional / peer 条目（如 `@parcel/watcher`、`@bufbuild/protobuf`），`npm install` 会按当前解析结果重写 lockfile 并整批删掉这些行，实测一次就是数百行纯删除，不是代码改动。需要手动装依赖时：`npm ci && npm --prefix backend ci && npm --prefix frontend ci`。
-- `npm run dev` 已内置 `prisma:prepare`（生成双 Prisma Client + 双库迁移部署）。只有在手动分步、或显式跳过（PowerShell `./start-dev.ps1 -SkipPrisma`，bash `./start-dev.sh --skip-prisma`）时，才需要自己先跑 `npm --prefix backend run prisma:prepare`。
-- 跳过 Prisma 的选项同时会跳过启动前的 core prompts 同步，仅适用于数据库与 prompts 都已就绪的环境。
-- Windows 下 `backend/.env` 缺失或 `JWT_SECRET` 不合格时，`start-dev.ps1` 会自动拉起初始化向导；Linux/macOS 的 `start-dev.sh` 不会生成密钥，需按上面第 2 步手工填写。
-- **空 AI Key 的边界**：后端进程能启动，但 `npm run dev`（Windows）会在启动前拦下；纯 UI/后台验收按上面的分步命令启动。不要用占位 key 冒充已配置——`sk-your-api-key` 会被当作未配置。
-- **端口**：默认占用 3001（后端）与 5173（前端）；被占用时一键启动会退出，先停掉旧进程。
-- npm 11.16+ 若在安装时提示 `allow-scripts ... not yet covered`，说明 Prisma / esbuild 等包的安装脚本未执行；按提示运行 `npm approve-scripts --allow-scripts-pending` 后重跑 `npm ci`。本机实测即使跳过这些脚本，Prisma 生成、Vite 开发与前端构建仍可用，但排障时先按提示批准更稳。
-- 运行状态探针：`/health`、`/livez` 只表示进程活着，`/readyz` 才代表双库与核心运行态可接收流量。重启后端用统一入口 `node backend/restart.mjs --port=<端口>`（`--status` 查状态、`--stop` 停服务），不要手工杀端口或用裸 `ts-node` 启动。
-
-</details>
-
-## 项目状态
-
-WenFlow 由个人独立研发，自 2026 年 4 月首个版本起持续迭代，目前仍是用于验证教学概念的早期实验项目，接口、数据表结构与提示词协议都可能调整。
-
-功能验证以内置的 AI 虚拟学习者实验室为主，公开演示站 [wenflow.org](https://wenflow.org) 可在线体验完整闭环。
-
-- `main`：稳定分支，默认克隆到这里
-- `develop`：主开发分支，最新功能与日常提交在这里
+> 遇到启动问题可先运行只读诊断 `npm run doctor`。完整环境变量说明、局域网调试与生产部署见 [DEPLOYMENT.md](DEPLOYMENT.md)。
 
 ---
 
-## 工程实现
+## 架构与文档
 
-支撑上面这些体验的工程决定（细节在对应文档）：
+### 技术栈
 
-| 主题 | 一句话 | 深入 |
-|---|---|---|
-| 课堂回合协议 | 讲解、提问、随堂检查按回合推进；连续卡壳时切到「伴学补强」，课后的掌握证据写回学习者画像 | [Agent / Skill 全景](doc/AGENT_SKILL_MANUAL.md) |
-| 学习者模型 | 把长期画像、近期状态、路径级记忆（FSRS-6 复习调度）聚合成一份学习者快照，供教学与路径重排消费 | [学习者模型架构](doc/LEARNER_MODEL_ARCHITECTURE.md) |
-| 学习负荷模型 | 借鉴耐力训练的负荷 / 疲劳 / 状态思路，按天推进，用相对量判断「还能不能加量」 | [学习者中心与状态融合](doc/LEARNER_CENTER_AND_STATE_FUSION.md) |
-| 教育理论映射 | 每条教学设计登记理论来源、文献与代码落点 | [教育理论地图](doc/EDUCATIONAL_THEORY_MAP.md) |
-| 路径生产与重排 | 路径怎么生成、何时触发重排的契约 | [契约](doc/PATH_PRODUCTION_REPLAN_CONTRACT.md) |
-| 提示词与 Skill | File-as-Truth：YAML 真源 → 编译产物 → 数据库镜像，带守门检查与一键回滚 | [Skill 协议 v4](doc/SKILL_PROTOCOL_V4.md) · [开发指南](doc/SKILL_DEVELOPMENT_GUIDE.md) |
-| 模型网关 | OpenAI 兼容接入，按 Agent / Skill 路由模型，SSE 流式、重试预算、思考模式 | [网关设计](doc/MODEL_GATEWAY_DESIGN.md) |
-| 课堂白板 | 结构化教学图按回合随讲随画、逐格更新，把因果与对照画出来，降低纯文字认知负荷 | [教学图研究](doc/DIAGRAM_PEDAGOGY_RESEARCH.md) |
-| 管理后台 | 学习端之外的运营与可观测后台（`/admin`），数据全部来自真实 API | [页面清单](frontend/src/views/admin-redesign/manifest.ts) |
-
-<details>
-<summary><b>课堂的一个回合是怎么跑的</b></summary>
-
-每一节课按回合推进：讲解 → 提问 → 随堂检查。
-
-```mermaid
-flowchart TD
-    Q["从一个问题开始"] --> G["目标澄清<br/>多轮追问"]
-    G -->|你明确确认| P["路径规划<br/>阶段与每日任务"]
-    P --> T["回合式课堂<br/>讲解 · 提问<br/>随堂检查"]
-    T -->|没掌握| T
-    T -->|连续卡壳或求助| H["伴学补强<br/>换讲法·补前置"]
-    H --> T
-    T -->|本节学完| W["课后总结与<br/>掌握度评估"]
-    W --> R["路径调整建议"]
-    R -->|你确认后| P
-    W -.->|薄弱点写入画像| T
-```
-
-- **不会自作主张**：生成路径、调整计划都要经过学习者的明确确认，系统不会偷偷改路线。
-- **卡壳有兜底**：连续答错或明确求助时，课堂会切进「伴学补强」，先补齐前置概念再往下走，而不是硬念下一段。
-- **跨课有记忆**：每节课的掌握情况会沉淀进学习画像，下一节课从上次的薄弱点自然接上，并按记忆规律安排复习。
-- **讲解不刷屏**：限制单轮知识量与篇幅，长对话自动压缩。
-
-</details>
-
-<details>
-<summary><b>学习负荷的四个读数</b></summary>
-
-很多人学三天就放弃，不是懒，是开头冲太猛。WenFlow 借鉴耐力训练里「负荷 / 疲劳 / 状态」的思路，给学习强度也装了一块仪表盘：
-
-| 界面上的读数 | 缩写 | 它在告诉你什么 |
-|---|---|---|
-| **学习压力** | LSS | 这一节课学得有多猛：由认知负荷、效率、时长、完成率与任务类型综合算出 |
-| **训练负荷** | KTL | 长期学习压力的累积：变化平缓，反映近期的底子 |
-| **疲劳程度** | LF | 近期学习压力的累积：变化快，连着学几天就会上去 |
-| **整体状态** | LSB | 综合读数：现在处于精力充沛、最优训练区还是该休息；刚起步、数据不足时显示「积累中」 |
-
-四个读数刻度不同，产品里只看趋势、不横向比数值。判定用的是相对量（疲劳相对底子涨了多快），所以习惯每天多学几节课的人不会被误判成「过度疲劳」。
-
-这是一套工程启发式口径，不是医学或运动科学上的测量。实现见 `backend/src/services/learning/learning-load.pmc.ts` 与 `learning-load-verdict.ts`。
-
-</details>
-
-<details>
-<summary><b>虚拟学习者实验室怎么工作</b></summary>
-
-没有大规模真人样本时，怎么知道教学有没有效？项目内置 Virtual Learner Lab，让 AI 来当学生：
-
-- **AI 扮演学习者**：从角色卡派生出有基础、有性格、有时间预算的虚拟学习者，像真实用户一样走完「澄清目标 → 生成路径 → 上课答题」。
-- **黑盒模拟**：只用产品界面能看到的动作，不改数据、不读内部状态；另有辅助模拟，由人选定故事与目标后跑完整链路。
-- **独立裁判**：教学结束后，由不参与教学的裁判与角色保真审计给教学质量打分。
-- **角色卡库**：仓库自带覆盖学科、工程实操、应试、业务诊断等场景的角色卡；卡只是档案，派生学习者时才创建账号。
-
-需要知道的局限：虚拟学习者自带偏置，而它目前是主要的评测语料，偏置可能被误读成产品特性。已知偏差在[设计文档](doc/VIRTUAL_LEARNER_DESIGN.md)第 11 节逐条量化；链路实现见[链路说明](doc/VIRTUAL_LEARNER_CHAIN.md)。
-
-</details>
-
-## 技术栈
-
-| 层级 | 技术 |
-|------|------|
+| 层级 | 技术选型 |
+| --- | --- |
 | **前端** | Vue 3 + TypeScript + Vite + Pinia |
 | **后端** | Node.js + Express + TypeScript + Prisma |
-| **数据库** | SQLite 双库架构（业务库 + system 库），零外部数据库依赖即可跑通 |
-| **AI 接入** | OpenAI 兼容网关，支持 SSE 流式、重试预算与 thinking mode 控制；Embedding / Rerank 可选，未配置时 fail-open 回退关键词检索 |
-| **Agent / Skill** | 5 个顶层 Agent（目标 / 路径 / 教学 / 画像 / 仿真）+ Skill 执行层 + 流程编排器 + 持久化事件链 |
+| **数据库** | SQLite 双库架构（业务库 + System DB；支持拆分独立遥测库），零外部数据库依赖 |
+| **Agent / Skill** | 5 个顶层 Agent（目标 / 路径 / 教学 / 画像 / 仿真）+ Skill 执行层 + 编排器 + 持久化事件链 |
+| **提示词管理** | File-as-Truth：`prompts/core/*.yaml` 真源 → 内存编译 → 数据库运行镜像（支持校验门禁与 A/B 实验） |
 | **安全** | JWT + CSRF + 登录限流 + Secret AES-256-GCM 静态加密 + 敏感存储权限审计 |
-| **部署** | Docker（Nginx + 后端，只发布 Nginx 端口）或本地 `npm run dev` |
+| **部署** | Docker（Nginx + 后端）或本地 `npm run dev` |
 
 <details>
-<summary><b>项目结构</b></summary>
+<summary>展开查看：核心模块与设计文档</summary>
 
-```text
-backend/            Node.js + Express + TypeScript 后端
-  src/
-    agents/         顶层 Agent（含 learner-model-agent / simulation-agent）
-    skills/         Skill 实现（提示词真源在 prompts/，不在此处硬编码）
-    coordinators/   业务流程编排（目标 / 路径 / 教学 / 学习者 / 仿真）
-    gateway/        OpenAI 兼容模型网关
-    routes/         HTTP 路由（用户端 / 管理端）
-    services/       领域服务与数据访问
-    virtual-lab/    虚拟学习者实验室
-    events/         持久化事件与 outbox
-    scripts/        正式工具：门禁 / 只读审计 / 探针 / 回填 / 运维
-  prisma/           主库 schema 与 migrations；system/ 为 System DB
-frontend/           Vue 3 + TypeScript + Vite 前端
-  src/
-    views/v2/             学习者端页面
-    views/admin-redesign/ 管理端页面与场景清单 manifest.ts
-    components/mk/        管理端共享原语（MkKpi / MkRowList / MkDistBand …）
-    api/ · stores/ · router/ · composables/
-prompts/            File-as-Truth 提示词：core/*.yaml 真源 → skill.*.md 编译产物
-scripts/            仓库根脚本（跑批 / 巡检 / 演示 / 门禁），索引见 doc/DEV_SCRIPTS.md
-virtual-learners/   虚拟学习者语料：presets.yaml + 学习者卡库 cards/
-doc/                设计文档总索引 doc/README.md（过程材料在 gitignored 的 doc/local/）
-.github/workflows/  CI 门禁 quality-check.yml
-```
+| 领域 | 文档 | 说明 |
+| --- | --- | --- |
+| **核心架构** | [Skill 协议 v4](doc/architecture/SKILL_PROTOCOL_V4.md) · [Agent / Skill 全景](doc/architecture/AGENT_SKILL_MANUAL.md) | 顶层 Agent、Skill 协议、字段路由与执行边界 |
+| **模型网关** | [网关设计](doc/architecture/MODEL_GATEWAY_DESIGN.md) | 供应商注册表、路由解析、SSE 流式、重试预算与思考模式 |
+| **路径与知识** | [Goal / Path 澄清契约](doc/architecture/GOAL_PATH_CLARIFICATION_CONTRACT.md) · [路径生产与重排](doc/architecture/PATH_PRODUCTION_REPLAN_CONTRACT.md) · [KC 图谱](doc/architecture/KC_CONCEPT_IDENTITY_AND_GRAPH_DESIGN.md) | 澄清门控、阶段生成、重排条件与概念身份注册 |
+| **学习者模型** | [学习者模型架构](doc/architecture/LEARNER_MODEL_ARCHITECTURE.md) · [学习者状态与评估](doc/architecture/LEARNER_STATE_AND_EVALUATION.md) | 快照契约、信号作用域、FSRS-6 调度、负荷/疲劳融合、BKT 与校准闭环 |
+| **虚拟实验室** | [虚拟学习者设计](doc/virtual-lab/VIRTUAL_LEARNER_DESIGN.md) · [链路 SoT](doc/virtual-lab/VIRTUAL_LEARNER_CHAIN.md) · [模拟日期契约](doc/virtual-lab/VIRTUAL_LEARNER_SIMULATED_DAY_CONTRACT.md) | 角色卡派生、跨日仿真与黑盒评测纪律 |
+| **教学研究** | [教育理论地图](doc/pedagogy/EDUCATIONAL_THEORY_MAP.md) · [教学图研究](doc/pedagogy/DIAGRAM_PEDAGOGY_RESEARCH.md) | 教学机制理论溯源与白板图型证据分级 |
+| **开发与运维** | [Skill 开发指南](doc/guides/SKILL_DEVELOPMENT_GUIDE.md) · [Prompt 调整指引](doc/guides/PROMPT_ADJUSTMENT_GUIDE.md) · [开发脚本手册](doc/guides/DEV_SCRIPTS.md) · [管理端手册](doc/admin/ADMIN_OPERATIONS_MANUAL.md) | 扩展 Skill、调整提示词、脚本工具与后台运维规范 |
 
 </details>
 
-<details>
-<summary><b>页面地图：学习者端</b></summary>
+### 文档索引
 
-落地页 `/` 与 `/vision`，登录 `/login`、注册 `/register`，登录后进入学习台。
+- **设计文档总索引**：[doc/README.md](doc/README.md)（含分类导航、仓库目录地图及前后台页面清单）
+- **部署与安全**：[DEPLOYMENT.md](DEPLOYMENT.md) · [SECURITY.md](SECURITY.md)
+- **开发规范**：[CONTRIBUTING.md](CONTRIBUTING.md)
+- **更新日志**：[CHANGELOG.md](CHANGELOG.md)
 
-顶栏 / 底栏五个入口：
+---
 
-| 页面 | 路径 | 说明 |
-|------|------|------|
-| 学习台 | `/dashboard` | 今日行动、路径进度、连续学习天数 |
-| 目标规划 | `/goal-conversation` | 多轮对话澄清真实目标 |
-| 学习路径 | `/learning-paths` | 路径列表与进度 |
-| 知识图谱 | `/knowledge-map` | 全部路径的知识聚合视图（学习页内只看当前路径） |
-| 学习状态 | `/learning-state` | 训练负荷、疲劳度与掌握进度 |
+## 关于项目
 
-核心学习流：注册 / 登录 → `/onboarding` 引导 → `/goal-conversation` 澄清目标 → 你确认后生成路径 → `/learning-paths` → `/learning-path/:id` 路径详情 → `/learn/:taskId` 回合式学习 → `/learn/:taskId/evaluation/:sessionId` 课后评估。
+WenFlow 由个人独立开发，自 2026 年 4 月首个版本以来持续迭代至今。从目标澄清、路径规划、回合式课堂到可观测管理后台和虚拟学习者实验室，整条主链路已完整跑通，代码与设计文档全部公开。
 
-个人中心在 `/user/*`：账户、设置（含 API 接入）、调用日志、成就、学习历史，页内还可进「资料库」（`/library`，上传学某课 / 学某书的资料供课堂引用）。
+无论是想自托管一个围绕自身问题推进的 AI 学习环境，还是拆解参考其中的多 Agent 教学编排、学习者状态建模与仿真评测体系，都欢迎直接部署体验或二次改造。
 
-</details>
-
-<details>
-<summary><b>页面地图：管理端</b></summary>
-
-管理后台在 `/admin`，数据全部来自真实 API：每次调用的 Token 成本、模型耗时、Agent 执行链路与重试时间线都能在这里查到。侧栏分五组，另有一个置顶的平台总览：
-
-- **运营**：运营中心（待办、反馈、成就、公告、站内通知）、系统设置（模型与接入、数据导出、会话安全、访问与注册）、用户账号
-- **学习**：目标对话、学习路径、教学会话、学习状态、复习积压
-- **仿真**：虚拟学习者、会话评审报告、学习者卡库
-- **Skill**：字段流转、Skill 目录、插件
-- **观测与排查**：执行日志、审计日志、成本分析、健康中心
-
-运营工作台覆盖教学会话、学习状态风险、复习积压、反馈与公告。
-
-页面清单以 [`frontend/src/views/admin-redesign/manifest.ts`](frontend/src/views/admin-redesign/manifest.ts) 为准；页面新增、下线与旧链接重定向的历史见 [`CHANGELOG.md`](CHANGELOG.md)。
-
-</details>
-
-## 运维与进阶
-
-部署拓扑（Docker / 本机 Nginx）、反向代理与前端环境变量见 [`DEPLOYMENT.md`](DEPLOYMENT.md)；下面只留仓库内的运维入口。
-
-<details>
-<summary><b>局域网多设备调试（手机 / 平板真机）</b></summary>
-
-```bash
-npm run dev:lan                     # 自动获取局域网 IP
-./start-lan.ps1 -LanIP 192.168.31.26  # 或手动指定
-```
-
-会把局域网 IP 加入 `CORS_ORIGIN`，适合多设备调试前台页面；不改变管理员登录的 `ADMIN_ACCESS_MODE` 限制。
-
-</details>
-
-<details>
-<summary><b>质量门禁（与 CI 一致）</b></summary>
-
-`npm run check` 串起三个阶段，与 CI 的三个并行 job 一一对应：
-
-```bash
-npm run check:quality   # secret 扫描 → Prisma 双 schema 校验 → 空库迁移回放 → 前后端 typecheck →
-                        # LLM 调用契约 → 常量来源 → 双库迁移部署 → prompts 门禁 → 设计系统守卫 →
-                        # 路由-数据边界 → 启动入口守卫 → doc 死链 → lint
-npm run check:test      # 后端 + 前端测试（含覆盖率）
-npm run check:build     # 后端 + 前端构建
-npm run check           # 三者依次全跑（等价于 CI）
-```
-
-CI（`.github/workflows/quality-check.yml`）在 push main/master/develop 与 PR 时执行；失败可用 `npm run ci:status` 回看最近 run 的失败 job / 步骤 / 错误行。
-
-</details>
-
-<details>
-<summary><b>Prompt 初始化与维护</b></summary>
-
-真源是 `prompts/core/*.yaml`，编译产物是 `prompts/skill.*.md`，数据库 `agent_prompts` 只是运行时镜像；编辑 → 编译 → 发布的机制见 [`doc/SKILL_PROTOCOL_V4.md`](doc/SKILL_PROTOCOL_V4.md)，目录说明见 [`prompts/_README.md`](prompts/_README.md)。
-
-```bash
-cd backend
-npm run prompts:compile-all    # core/*.yaml → skill.*.md（不写库）
-npm run prompts:sync-core      # 同步数据库 ACTIVE 版本（启动时也会自动执行）
-npm run prompts:backfill-core  # 升级后只补新增节点，不覆盖已有 ACTIVE 配置
-npm run prompts:lint && npm run prompts:core:check
-```
-
-</details>
-
-<details>
-<summary><b>数据与存储</b></summary>
-
-两个 SQLite 库，相对 URL 按各自 schema 目录解析：
-
-| 库 | Schema | 环境变量 | 默认路径 |
-|----|--------|----------|----------|
-| 主库 | `backend/prisma/schema.prisma` | `DATABASE_URL` | `file:./dev.db` |
-| System DB | `backend/prisma/system/schema.prisma` | `SYSTEM_DATABASE_URL` | `file:../system.db` |
-
-- 迁移与校验：`npm run prisma:migrate:verify-clean`（空库回放）、`npm run prisma:baseline:audit`（只读审计）、`npm --prefix backend run prisma:migrate:deploy:all`
-- 备份与维护：`npm run database:backup:create` / `database:backup:verify` / `database:vacuum:status` / `database:vacuum`
-- **换 worktree 或移动目录后连错库**：Prisma 客户端会把生成时的相对路径写进 `node_modules/.prisma/client/index.js`，应用可能仍解析到另一棵树的库，表现为“迁移与运行数据分离”。修复方式是**在当前工作区**重新生成客户端并部署迁移：`npm --prefix backend run prisma:prepare`。
-- 不要继续使用旧的 `file:./prisma/*.db`，也不要把 System URL 改成 `file:./system.db`。
-
-</details>
-
-<details>
-<summary><b>管理员账户与反向代理</b></summary>
-
-首次启动时按 `backend/.env` 自动创建初始管理员（`INIT_ADMIN_NAME` / `INIT_ADMIN_PASSWORD`，已有管理员则跳过）。首次登录后请立即修改密码。
-
-管理员登录默认 `ADMIN_ACCESS_MODE=private`（仅本机与局域网），可设 `loopback`（仅本机）或 `any`，并用 `ADMIN_ALLOWED_IPS` 精确放行；该策略可在管理端「模型与接入」页热生效。确有公网远程管理需求时，请配合 VPN 或精确 IP 白名单。详见 [`doc/ADMIN_OPERATIONS_MANUAL.md`](doc/ADMIN_OPERATIONS_MANUAL.md)。
-
-反向代理注意：
-
-- `CORS_ORIGIN` 不要写尾部 `/`（`https://demo.example.com` 而不是 `https://demo.example.com/`）
-- `TRUST_PROXY` 填直连后端的代理 IP/CIDR，生产禁止用 `true`
-- 不要暴露可绕过代理直连的后端端口（Docker 默认只发布 Nginx）
-- 遇到“请求来源不被允许”时，先比对浏览器 `Origin` 与 `CORS_ORIGIN`
-
-</details>
-
-<details>
-<summary><b>常用命令索引</b></summary>
-
-完整明文见根 `package.json` 与 [`doc/DEV_SCRIPTS.md`](doc/DEV_SCRIPTS.md)（三个脚本目录的定位、跑批链路与工具索引）：
-
-| 分类 | 命令 | 说明 |
-|------|------|------|
-| 启动 | `npm run dev` / `dev:win` / `dev:unix` | 跨平台 / Windows / Linux·macOS |
-| 启动 | `npm run dev:lan` / `dev:nginx` | 局域网调试 / 本机 Nginx 测试部署 |
-| 后端重启 | `node backend/restart.mjs --port=3011` | 统一入口：类型快检 → 停旧进程 → 起进程 → 等 `/readyz`；`--status` 查状态、`--stop` 停服务 |
-| 自诊 | `npm run doctor` | 只读体检；`-- --deep` 追加 prompts 对账 |
-| 门禁 | `npm run check` | `check:quality` + `check:test` + `check:build` |
-| 测试 | `npm run test` / `test:coverage` | 后端 Jest（CI 用 `--runInBand`）/ 覆盖率 |
-| 安全 | `npm run security:scan` / `permissions:audit` / `secrets:audit` | 密钥扫描 / 权限审计 / Secret 迁移审计（对应的 `*:repair`、`*:migrate` 才写库） |
-| 运维 | `npm run ci:status` | 回看最近 CI run 的失败 job / 步骤 / 错误行 |
-
-</details>
-
-## 文档
-
-- 文档总索引：[`doc/README.md`](doc/README.md)（按「活规范 / 设计方案 / 参考资料 / 结果台账」分类）
-- 部署 / 安全 / 运营：[`DEPLOYMENT.md`](DEPLOYMENT.md) · [`SECURITY.md`](SECURITY.md) · [`doc/ADMIN_OPERATIONS_MANUAL.md`](doc/ADMIN_OPERATIONS_MANUAL.md)
-- 开发脚本：[`doc/DEV_SCRIPTS.md`](doc/DEV_SCRIPTS.md)
-- 更新日志：[`CHANGELOG.md`](CHANGELOG.md)
-- 参与开发：[`CONTRIBUTING.md`](CONTRIBUTING.md)（分支模型、门禁、提交规范与共享工作树纪律）
+- `main`：稳定分支（默认克隆分支）
+- `develop`：主开发分支
 
 ## License
 

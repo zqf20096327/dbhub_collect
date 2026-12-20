@@ -58,6 +58,33 @@ modelBuilder.Entity<Transaction>()
                 (tableRefs, oldUserBalance) => new UserBalance { Balance = oldUserBalance.Balance + tableRefs.Old.Value }))); // Update all matched values
 ```
 
+Conditions placed before the first action are combined by AND. A condition placed after an action guards only the actions that follow it:
+
+```cs
+modelBuilder.Entity<Transaction>()
+    .AfterInsert(trigger => trigger
+        .Action(action => action
+            .Condition(tableRefs => tableRefs.New.Value > 100)
+            .Insert(tableRefs => new Audit { Kind = "big" }) // Only when Value > 100
+            .Condition(tableRefs => tableRefs.New.Value < 5)
+            .Insert(tableRefs => new Audit { Kind = "small" }))); // Only when Value < 5
+```
+
+`Else` starts the else-branch of the condition: the actions after it are performed when the condition is not passed (also when it is NULL).
+It is available only right after a condition and its actions, so `Insert(...).Else()` without a condition and a second `Else()` for the same condition do not compile:
+
+```cs
+modelBuilder.Entity<Transaction>()
+    .AfterInsert(trigger => trigger
+        .Action(action => action
+            .Condition(tableRefs => tableRefs.New.Value > 100)
+            .Insert(tableRefs => new Audit { Kind = "big" })
+            .Else()
+            .Insert(tableRefs => new Audit { Kind = "regular" })));
+```
+
+A condition placed after the else-branch starts a new block. SQLite has no ELSE in a trigger, so the else-branch becomes a separate trigger there.
+
 After delete Transaction entity, execute raw SQL. Pass deleted entity fields as arguments. 
 
 ```cs
@@ -83,9 +110,26 @@ TriggerFunctions.GetColumnName<Transaction>(transaction => transaction.Value);
 | Before Update     | +          | -          | +      | +     | +      |
 | After Update      | +          | +          | +      | +     | +      |
 | Instead Of Update | +          | +          | +      | -     | +      |
+| Before Update Of  | +          | -          | +      | +     | +      |
+| After Update Of   | +          | +          | +      | +     | +      |
 | Before Delete     | +          | -          | +      | +     | +      |
 | After Delete      | +          | +          | +      | +     | +      |
 | Instead Of Delete | +          | +          | +      | -     | +      | 
+
+### Triggers on specific columns
+
+`BeforeUpdateOf` and `AfterUpdateOf` fire only when the listed columns are updated.
+
+```csharp
+modelBuilder.Entity<Post>()
+    .AfterUpdateOf(x => new { x.Title, x.Body }, trigger => trigger
+        .Action(action => action
+            .Insert(refs => new PostHistory { PostId = refs.New.Id, Title = refs.New.Title })));
+```
+
+PostgreSQL, SQLite and Oracle use the native `UPDATE OF` clause.
+SQL Server has no such clause, so the body runs when any of the columns is in the `SET` list (`UPDATE(column)`), even if the value is the same.
+MySQL has no such clause either, so the body runs only when the value of any of the columns has actually changed.
 
 ### Available actions after trigger has worked
 
@@ -95,6 +139,34 @@ TriggerFunctions.GetColumnName<Transaction>(transaction => transaction.Value);
 - Upsert
 - Delete
 - ExecuteRawSql
+- Abort
+- SetNew
+
+### Aborting the statement and changing the new row
+
+`Abort` raises an error with the passed message, the statement that fired the trigger is rolled back.
+It works in any trigger, together with `Condition` it validates the data:
+
+```csharp
+modelBuilder.Entity<Post>()
+    .AfterUpdate(trigger => trigger
+        .Action(action => action
+            .Condition(refs => refs.New.Version < refs.Old.Version)
+            .Abort("Version can't decrease")));
+```
+
+`SetNew` changes values of the row that is being inserted or updated, only the assigned members are changed.
+It is available in `BeforeInsert`, `BeforeUpdate` and `BeforeUpdateOf` triggers only: the action is not offered in other triggers (the callback of these methods is a `BeforeTrigger`, its group is a `BeforeActionsGroup`):
+
+```csharp
+modelBuilder.Entity<Post>()
+    .BeforeUpdate(trigger => trigger
+        .Action(action => action
+            .SetNew(refs => new Post { Version = refs.Old.Version + 1, UpdatedAt = DateTime.UtcNow })));
+```
+
+`SetNew` is not supported by SQL Server (it has no BEFORE triggers) and SQLite (`NEW` is read-only in its triggers), the SQL generation throws `NotSupportedException` there.
+MySQL allows an `Abort` message of up to 128 characters.
 
 ## Laraue.EfCoreTriggers.PostgreSql
 
@@ -271,7 +343,7 @@ modelBuilder.Entity<Transaction>()
 
 Trigger naming strategy can be changed replacing the function:
 ```cs
-Laraue.EfCoreTriggers.Common.Constants.GetTriggerName = (
+Laraue.Linq2Triggers.Core.Constants.GetTriggerName = (
     TriggerTime triggerTime,
     TriggerEvent triggerEvent,
     Type triggerEntityType) => $"{triggerTime}_{triggerEvent}_{triggerEntityType.Name}".ToLower();
@@ -279,8 +351,37 @@ Laraue.EfCoreTriggers.Common.Constants.GetTriggerName = (
 Trigger name always starts with the annotation key as soon as no other way found to determine trigger annotations.
 The key can also override:
 ```csharp
-Laraue.EfCoreTriggers.Common.Constants.AnnotationKey = "lc_trigger_"
+Laraue.Linq2Triggers.Core.Constants.AnnotationKey = "lc_trigger_"
 ```
+
+A single trigger can be named explicitly, this name wins over the naming strategy:
+```csharp
+.AfterUpdate(trigger => trigger
+    .SetTriggerName("PostChanged")
+    .Action(...))
+```
+The name is the trigger identity, names should be unique per entity. Changing it makes the migration drop and recreate the trigger.
+
+#### Names of `BeforeUpdateOf` / `AfterUpdateOf` triggers
+
+Such triggers are named by `Constants.GetTriggerNameWithMembers`. By default it takes the name made
+by `Constants.GetTriggerName` and adds the suffix `_OF_` and a hash of the members list,
+like `..._OF_3A9F21C4`. It keeps the trigger from colliding with a plain update trigger of the same entity
+and with `...Of` triggers of other members. The suffix has the same length (12 characters) for any members list,
+so a long list doesn't make the name longer. The whole name still has to fit the identifier limit
+of the database (63 bytes in PostgreSQL), for a long entity name use `SetTriggerName`.
+The hash is stable, so the name doesn't change between runs.
+
+To build the name another way, for example from the members themselves, replace the function,
+its result is used as is:
+```csharp
+Laraue.Linq2Triggers.Core.Constants.GetTriggerNameWithMembers = (
+    TriggerTime triggerTime,
+    TriggerEvent triggerEvent,
+    Type triggerEntityType,
+    IReadOnlyList<string> members) => $"{triggerTime}_{triggerEvent}_{triggerEntityType.Name}_{string.Join("_", members)}";
+```
+`SetTriggerName` skips the suffix and the strategy, so its result is used as is for a single trigger.
 
 ### Generic triggers
 

@@ -76,6 +76,38 @@ the pinned PyTorch CPU top-k parity contract.
 > | tiny.en, 124.5 s / 5 windows | transcribe only, no timestamps | **1.52× faster** |
 > | tiny.en, 300 s / 10 windows | transcribe only, no timestamps | **1.51× faster** |
 
+## Browser playground
+
+The browser application in [`site/`](site/) runs the WebAssembly transcription
+and speaker-attribution pipeline locally. Each run keeps the recording,
+language, audio clean-up setting, and speaker names selected when it starts.
+Selecting another file or editing those settings prepares the next run and
+does not rename or relabel the current result.
+
+**Stop** cancels a pending file read or stops processing once the engine has
+started. Text already received remains available as an **incomplete** Markdown
+or HTML download, with timestamps relative to the original recording. These
+exports contain only received transcript windows and omit speaker attribution;
+they do not claim the recording was fully processed. File-read and engine
+failures also preserve received text. If no new text arrived, an earlier result
+remains available.
+
+Stopping an active engine requires **Reload cached models** before another run.
+Verified files stay in browser storage and are rechecked on reload; only missing
+files need downloading. A stopped file read leaves already-loaded models ready
+to use. Late messages from an old worker or run cannot overwrite a newer result.
+
+The browser lifecycle regression suite runs the actual application and worker
+JavaScript with controlled DOM, worker, WASM, and loader boundaries:
+
+```bash
+node --experimental-vm-modules --test site/harness/app-lifecycle.test.mjs
+```
+
+It checks cancellation, partial exports, run ownership, recovery, and message
+ordering without downloading models or running inference. It does not replace
+real-browser rendering or model-runtime validation.
+
 ---
 
 ## The Problem
@@ -88,10 +120,4 @@ Agent workflows make the problem worse. Modern LLM agents need **structured**, *
 
 `franken_whisper` is a single Rust binary that wraps every major Whisper backend behind a unified, agent-first interface — and ships its own engine:
 
-- **A real in-process Whisper engine, in pure Rust.** ggml model parsing, log-mel frontend, encoder/decoder transformer inference on FrankenTorch CPU kernels, greedy decoding with whisper.cpp's full timestamp-rule suite, and cross-attention DTW word timestamps. No FFI, no Python, no subprocess — drop a ggml model file in place and transcribe.
-- **Rust-native Sortformer speaker diarization by default.** The in-process fused model emits anonymous activity lanes and overlapping turns for up to four speakers, then projects that independent timeline onto Whisper segments. It remains development-uncertified: four lanes are a hard capacity boundary, not proof that a recording has no additional speakers. Known intervals and requests beyond that capacity use the bounded acoustic path, which is an available but uncertified fallback. Explicit ECAPA modes remain available for experiments with pinned speaker embeddings. None of these modes claims gender or biometric identity.
-- **Adaptive Bayesian backend routing.** Each `auto` request runs a formal decision contract with an explicit loss matrix, per-backend Beta posteriors, Brier-scored calibration, and deterministic fallback when the model is mis-calibrated.
-- **Real-time NDJSON streaming.** Every pipeline stage emits sequenced, timestamped events on stable schema `v1.1.0` (the 1.0.0 contract plus the additive listen-event family). No fragile regex; agents parse JSON.
-- **Durable run history.** Every transcription persists to SQLite with full event logs, replay envelopes, and JSONL export/import, even when the process crashes mid-run.
-- **Cooperative cancellation.** Ctrl+C propagates through the pipeline via
-  cancellation tok
+- **A real in-process Whisper engine, in pure Rust.** ggml model pars

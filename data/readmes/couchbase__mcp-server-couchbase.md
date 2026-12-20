@@ -29,6 +29,7 @@ Full documentation: [docs.couchbase.com/mcp-server](https://docs.couchbase.com/m
   - [Connection and Authentication](#operational-insights-connection-and-authentication)
   - [Tools](#operational-insights-tools)
   - [Exporting Large Results](#exporting-large-results)
+- [Agent Memory Server (preview)](#agent-memory-server-preview)
 - [Common Configuration](#common-configuration)
   - [Safety Controls](#safety-controls)
   - [Transports](#transports)
@@ -60,17 +61,17 @@ Once connected, you can ask things like:
 
 ## Choosing a Server
 
-This package ships two MCP servers. Each one is started by its own subcommand, connects to a different kind of cluster, and has its own tools. Pick the one that matches your cluster, follow its section for setup and tools, then use [Common Configuration](#common-configuration) for the settings both share. To use both, register each as a separate server in your MCP client.
+This package ships three MCP servers. Each one is started by its own subcommand, connects to a different kind of cluster, and has its own tools. Pick the one that matches your cluster, follow its section for setup and tools, then use [Common Configuration](#common-configuration) for the settings both share. To use both, register each as a separate server in your MCP client.
 
-| | [Operational server](#operational-server) | [Operational Insights server](#operational-insights-server) |
-| --- | --- | --- |
-| Use it with | A Couchbase cluster (Capella or self-managed) | A self-managed [Operational Insights](https://docs.couchbase.com/operational-insights/current/intro/intro.html) cluster (not available on Capella) |
-| Subcommand | `operational` (the default) | `operational-insights` |
-| Connection string | `couchbase://` / `couchbases://` | **HTTP(S) URL**, e.g. `http://localhost:8095` |
-| Credential variables | `CB_CONNECTION_STRING`, `CB_USERNAME`, … | `CB_OPERATIONAL_INSIGHTS_CONNECTION_STRING`, `CB_OPERATIONAL_INSIGHTS_USERNAME`, … |
-| Tools | 52 — cluster health, schema, KV, SQL++, indexes, full-text and vector search, query performance | 13 — schema, SQL++ (sync and async), indexes, exports |
-| Default HTTP port | `8000` | `8001` |
-| Default log file | `mcp_server.log` | `mcp_server_operational_insights.log` |
+| | [Operational server](#operational-server) | [Operational Insights server](#operational-insights-server) | [Agent Memory server](#agent-memory-server-preview) (preview) |
+| --- | --- | --- | --- |
+| Use it with | A Couchbase cluster (Capella or self-managed) | A self-managed [Operational Insights](https://docs.couchbase.com/operational-insights/current/intro/intro.html) cluster (not available on Capella) | Couchbase Agent Memory (not connected yet) |
+| Subcommand | `operational` (the default) | `operational-insights` | `agent-memory` |
+| Connection string | `couchbase://` / `couchbases://` | **HTTP(S) URL**, e.g. `http://localhost:8095` | None yet |
+| Credential variables | `CB_CONNECTION_STRING`, `CB_USERNAME`, … | `CB_OPERATIONAL_INSIGHTS_CONNECTION_STRING`, `CB_OPERATIONAL_INSIGHTS_USERNAME`, … | None yet |
+| Tools | 52 — cluster health, schema, KV, SQL++, indexes, full-text and vector search, query performance | 13 — schema, SQL++ (sync and async), indexes, exports | None yet (only `get_server_configuration_status`) |
+| Default HTTP port | `8000` | `8001` | `8002` |
+| Default log file | `mcp_server.log` | `mcp_server_operational_insights.log` | `mcp_server_agent_memory.log` |
 
 > The subcommand is optional for the operational server today — a bare `couchbase-mcp-server` starts it — but naming it keeps your configuration unambiguous. Options go after the subcommand: `couchbase-mcp-server operational --transport=http`. Check the installed version with `uvx couchbase-mcp-server --version`.
 
@@ -151,14 +152,16 @@ git clone https://github.com/couchbase/mcp-server-couchbase.git
 
 ### Operational Connection and Authentication
 
-Use **either** a username and password **or** a client certificate (mTLS). If both are set, the certificate is used. This applies to every tool, including those that call Couchbase's REST endpoints directly; mTLS needs a `couchbases://` connection string. The certificate must map to a Couchbase user with the roles the tool needs.
+Use **either** a username and password **or** a client certificate (mTLS). If both are set, the certificate is used. This applies to every tool, including those that call Couchbase's REST endpoints directly; mTLS needs a `couchbases://` connection string. The certificate must map to a Couchbase user with the roles the tool needs. Alternatively, the server can authenticate with a short-lived JWT from your identity provider instead of a password (see [JWT authentication](#jwt-authentication)).
 
 | Environment Variable | CLI Argument | Description |
 | --- | --- | --- |
 | `CB_CONNECTION_STRING` | `--connection-string` | Connection string to the cluster. **Required** |
 | `CB_USERNAME` / `CB_PASSWORD` | `--username` / `--password` | Basic authentication |
-| `CB_CLIENT_CERT_PATH` / `CB_CLIENT_KEY_PATH` | `--client-cert-path` / `--client-key-path` | mTLS authentication |
+| `CB_CLIENT_CERT_PATH` / `CB_CLIENT_KEY_PATH` | `--client-cert-path` / `--client-key-path` | mTLS authentication. The key must be unencrypted; passphrase-protected keys are not supported |
+| `CB_MCP_CLUSTER_JWT_*` | `--cluster-jwt-*` | JWT authentication with a token from your identity provider (see [JWT authentication](#jwt-authentication)) |
 | `CB_CA_CERT_PATH` | `--ca-cert-path` | Root certificate for a self-signed/untrusted server certificate (not needed for Capella) |
+| `CB_TLS_DISABLE_X509_STRICT` | `--disable-x509-strict` | Turns off only the strict X.509 check of the server certificate for the REST-based tools. Strict checking is on by default; disabling it, **which is not advisable and is at your own risk**, is a short-term workaround (see [Strict X.509 validation](#strict-x509-validation)) |
 
 <details>
 <summary>mTLS example</summary>
@@ -180,6 +183,69 @@ Use **either** a username and password **or** a client certificate (mTLS). If bo
 ```
 
 </details>
+
+#### JWT authentication
+
+Instead of a password, the operational server can get a short-lived JWT from your identity provider and authenticate to Couchbase with it, renewing it before it expires. The identity is managed, and revoked, in the identity provider.
+
+| Environment Variable | CLI Argument | Description |
+| --- | --- | --- |
+| `CB_MCP_CLUSTER_JWT_TOKEN_URL` | `--cluster-jwt-token-url` | Token endpoint of your identity provider. **Required** |
+| `CB_MCP_CLUSTER_JWT_CLIENT_ID` | `--cluster-jwt-client-id` | Client id the server authenticates to the identity provider with. **Required** |
+| `CB_MCP_CLUSTER_JWT_CLIENT_SECRET` | `--cluster-jwt-client-secret` | Secret for that client. **Required**. Use the environment variable rather than the flag, so the secret stays out of the process list and shell history |
+| `CB_MCP_CLUSTER_JWT_AUDIENCE` | `--cluster-jwt-audience` | Audience the token is issued for. Must match an audience configured for this issuer in the cluster's JWT settings. **Required** |
+| `CB_MCP_CLUSTER_JWT_SCOPE` | `--cluster-jwt-scope` | Scope to request with the token, for identity providers that need one. Optional |
+
+The same settings work in two modes. The server picks the mode from whether [OAuth](#oauth-21-authorization) is on:
+
+| OAuth | How the server gets the token | Who Couchbase sees |
+| --- | --- | --- |
+| Off (stdio, or HTTP without OAuth) | `client_credentials` grant | One application identity for every call |
+| On (HTTP with OAuth) | RFC 8693 token exchange of the caller's OAuth token | **Each calling user**, with their own Couchbase roles |
+
+- **TLS is required.** Use `couchbases://`, plus `CB_CA_CERT_PATH` for a self-signed CA. Over plain `couchbase://` every key-value operation fails with an authentication error.
+- Couchbase Server needs JWT authentication enabled with an issuer for your identity provider (Enterprise Edition).
+- Set all four required settings, or none. A partial set, or a combination with `CB_PASSWORD` or a client certificate, fails at startup.
+- If a token can't be obtained, the tool call fails. The server never falls back to another credential.
+- With token exchange, the server keeps one cluster connection per user. Connections unused for 30 minutes are closed, and at most 100 are kept open per process.
+- The Operational Insights server does not support JWT authentication.
+
+<details>
+<summary>JWT example (client credentials)</summary>
+
+```json
+{
+  "mcpServers": {
+    "couchbase": {
+      "command": "uvx",
+      "args": ["couchbase-mcp-server", "operational"],
+      "env": {
+        "CB_CONNECTION_STRING": "couchbases://connection-string",
+        "CB_CA_CERT_PATH": "/path/to/cluster-ca.pem",
+        "CB_MCP_CLUSTER_JWT_TOKEN_URL": "https://idp.example.com/realms/example/protocol/openid-connect/token",
+        "CB_MCP_CLUSTER_JWT_CLIENT_ID": "couchbase-mcp-server",
+        "CB_MCP_CLUSTER_JWT_CLIENT_SECRET": "<client_secret>",
+        "CB_MCP_CLUSTER_JWT_AUDIENCE": "couchbase-cluster"
+      }
+    }
+  }
+}
+```
+
+For per-user identity, run with `--transport=http` and add the [OAuth](#oauth-21-authorization) settings. The cluster JWT settings stay the same.
+
+</details>
+
+#### Strict X.509 validation
+
+Python 3.13 made strict X.509 validation (RFC 5280) the default for TLS clients. A private CA whose Basic Constraints extension is not marked critical fails that check with `Basic Constraints of CA cert not marked critical`. The Couchbase SDK connection accepts such a CA, so only the tools that call Couchbase's REST endpoints are affected.
+
+Strict validation is therefore **on by default** for those REST calls, on every Python version. **The recommended fix for a rejected CA is to reissue it with Basic Constraints marked critical**, not to turn the strict check off.
+
+> [!WARNING]
+> **Disabling strict X.509 validation is NOT advisable, and you do so entirely at your own risk.**
+>
+> Setting `CB_TLS_DISABLE_X509_STRICT=true` (or passing `--disable-x509-strict`) makes the REST-based tools accept certificate chains that fail the strict RFC 5280 checks, which weakens the protection TLS gives against forged or malformed certificates and man-in-the-middle attacks. The server certificate chain and the host name are still verified, but nothing else is promised. Couchbase does not recommend this setting and cannot vouch for the security of a deployment that uses it. Only set it as a short-term workaround, on a network you trust, while you replace the non-compliant CA.
 
 ### Operational Tools
 
@@ -331,7 +397,7 @@ The 🖥️ tools reach Couchbase through admin REST endpoints that Capella does
 <details>
 <summary>Every environment variable and CLI flag for the <code>operational</code> server</summary>
 
-The [Operational Insights server](#operational-insights-server) accepts the same options, except that it has its own [connection settings](#operational-insights-connection-and-authentication) and no `CB_MCP_EMBEDDING_MODEL_*` options.
+The [Operational Insights server](#operational-insights-server) accepts the same options, except that it has its own [connection settings](#operational-insights-connection-and-authentication) and no `CB_MCP_EMBEDDING_MODEL_*` or `CB_MCP_CLUSTER_JWT_*` options.
 
 | Environment Variable | CLI Argument | Description | Default |
 | ---------------------------- | ------------------------ | ------------------------------------------------------------------------------------------- | ---------------------------------------- |
@@ -339,8 +405,14 @@ The [Operational Insights server](#operational-insights-server) accepts the same
 | `CB_USERNAME` | `--username` | Username with access to required buckets for basic authentication | **Required (or Client Certificate and Key needed for mTLS)** |
 | `CB_PASSWORD` | `--password` | Password for basic authentication | **Required (or Client Certificate and Key needed for mTLS)** |
 | `CB_CLIENT_CERT_PATH` | `--client-cert-path` | Path to the client certificate file for mTLS authentication | **Required if using mTLS (or Username and Password required)** |
-| `CB_CLIENT_KEY_PATH` | `--client-key-path` | Path to the client key file for mTLS authentication | **Required if using mTLS (or Username and Password required)** |
+| `CB_CLIENT_KEY_PATH` | `--client-key-path` | Path to the client key file for mTLS authentication. Must be unencrypted; passphrase-protected keys are not supported | **Required if using mTLS (or Username and Password required)** |
 | `CB_CA_CERT_PATH` | `--ca-cert-path` | Path to server root certificate for TLS if server is configured with a self-signed/untrusted certificate. This will not be required if you are connecting to Capella | |
+| `CB_TLS_DISABLE_X509_STRICT` | `--disable-x509-strict` | Turns off only the strict X.509 (RFC 5280) check of the server certificate for the REST-based tools; the chain and host name are still verified. **Setting it to `true` is not advisable and is at your own risk.** See [Strict X.509 validation](#strict-x509-validation) | `false` |
+| `CB_MCP_CLUSTER_JWT_TOKEN_URL` | `--cluster-jwt-token-url` | Token endpoint of the identity provider. With the client id, secret and audience, makes the server authenticate to the cluster with a JWT instead of a password (see [JWT authentication](#jwt-authentication)). Requires `couchbases://` | None |
+| `CB_MCP_CLUSTER_JWT_CLIENT_ID` | `--cluster-jwt-client-id` | Client id the server authenticates to the identity provider with. Required for JWT authentication | None |
+| `CB_MCP_CLUSTER_JWT_CLIENT_SECRET` | `--cluster-jwt-client-secret` | Secret for the client id. Required for JWT authentication. Prefer the environment variable over the flag | None |
+| `CB_MCP_CLUSTER_JWT_AUDIENCE` | `--cluster-jwt-audience` | Audience the cluster token is issued for; must match an audience configured for the issuer in the cluster's JWT settings. Required for JWT authentication | None |
+| `CB_MCP_CLUSTER_JWT_SCOPE` | `--cluster-jwt-scope` | Scope to request with the cluster token, for identity providers that need one | None |
 | `CB_MCP_READ_ONLY_MODE` | `--read-only-mode` | Prevent all data modifications (KV, Query, scope/collection management, index management, and FTS index management). When enabled, write tools are not loaded. | `true` |
 | `CB_MCP_TRANSPORT` | `--transport` | Transport mode: `stdio`, `http` | `stdio` |
 | `CB_MCP_HOST` | `--host` | Host for the HTTP transport mode | `127.0.0.1` |
@@ -510,9 +582,21 @@ Instead of returning rows, `operational_insights_run_query_sync` and `operationa
 - Exports are **blocked in read-only mode** (they write to external storage), so they need `CB_MCP_READ_ONLY_MODE=false` or a token with `couchbase-mcp:write`.
 - `csv` is not offered, because it needs an explicit output schema that can't be inferred from an arbitrary `SELECT`.
 
+## Agent Memory Server (preview)
+
+The `agent-memory` server is the start of the [Couchbase Agent Memory](https://docs.couchbase.com/agent-mem/current/about-agent-mem.html) integration. It is a skeleton for now: it does not connect to Agent Memory, takes no Agent Memory credentials, and has no Agent Memory tools. The only tool it serves is `get_server_configuration_status`.
+
+```bash
+couchbase-mcp-server agent-memory --transport=http
+```
+
+- It accepts the shared options (transport, logging, OAuth, auditing, disabling tools) from [Common Configuration](#common-configuration), listens on port `8002` and logs to `mcp_server_agent_memory.log`.
+- The Agent Memory SDK (`couchbase-agent-memory`) needs **Python 3.12 or newer**. On Python 3.11 the SDK is not installed. The operational and Operational Insights servers still run on 3.11.
+- Its audit events use their own block, `0x11000` (69632). See [Auditing](#auditing).
+
 ## Common Configuration
 
-These settings work the same way for both servers. Every option can be set as an environment variable or as a CLI flag after the subcommand.
+These settings work the same way for every server. Every option can be set as an environment variable or as a CLI flag after the subcommand.
 
 ### Safety Controls
 
@@ -553,6 +637,36 @@ delete_document_by_id
 # Index advisor
 get_index_advisor_recommendations
 ```
+
+##### Disabling a whole category
+
+Instead of listing every tool, you can name a **category** to disable all the tools in it. Tool and category names can be mixed, in the comma-separated list or in the file:
+
+```bash
+# Give the agent no KV or Search tools, and no get_index_stats
+CB_MCP_DISABLED_TOOLS="document-kv,search,get_index_stats"
+```
+
+Operational server categories:
+
+| Category | Tools |
+| --- | --- |
+| `cluster-setup-and-health` | `get_server_configuration_status`, `test_cluster_connection`, `get_cluster_health_and_services`, `get_client_connectivity_report`, `get_cluster_health_snapshot` 🖥️, `get_cluster_metrics` 🖥️, `get_cluster_tasks` 🖥️, `get_bucket_config` 🖥️, `get_cluster_system_events` 🖥️, `discover_tool_input_values` 🖥️, `get_cluster_query_vitals` 🖥️, `get_index_stats` 🖥️ |
+| `data-model-and-schema` | `get_buckets_in_cluster`, `get_scopes_in_bucket`, `get_collections_in_scope`, `get_scopes_and_collections_in_bucket`, `get_schema_for_collection`, `create_scope` ✏️, `create_collection` ✏️, `delete_scope` ✏️, `delete_collection` ✏️ |
+| `document-kv` | `get_document_by_id`, `lookup_subdocument`, `document_exists_by_id`, `upsert_document_by_id` ✏️, `insert_document_by_id` ✏️, `replace_document_by_id` ✏️, `delete_document_by_id` ✏️, `mutate_subdocument` ✏️, `touch_document_by_id` ✏️, `get_and_touch_document_by_id` ✏️ |
+| `query-and-index` | `run_sql_plus_plus_query`, `explain_sql_plus_plus_query`, `get_index_advisor_recommendations`, `list_indexes`, `run_vector_query`, `create_query_index` ✏️, `create_index` ✏️, `build_index` ✏️, `drop_index` ✏️, `get_active_queries` 🖥️, `delete_active_query` ✏️ 🖥️ |
+| `search` | `list_search_indexes`, `get_search_index_definition`, `run_search`, `run_vector_search`, `upsert_search_index` ✏️, `drop_search_index` ✏️ |
+| `query-performance` | `get_longest_running_queries`, `get_most_frequent_queries`, `get_queries_with_largest_response_sizes`, `get_queries_with_large_result_count`, `get_queries_using_primary_index`, `get_queries_not_using_covering_index`, `get_queries_not_selective` |
+
+Operational Insights server categories:
+
+| Category | Tools |
+| --- | --- |
+| `cluster-setup-and-health` | `get_server_configuration_status` |
+| `data-model-and-schema` | `operational_insights_get_databases_in_cluster`, `operational_insights_get_scopes_in_database`, `operational_insights_get_collections_in_scope`, `operational_insights_get_schema_for_collection` |
+| `query-and-index` | `operational_insights_run_query_sync`, `operational_insights_run_query_async`, `operational_insights_get_async_query_results`, `operational_insights_discard_async_query_results`, `operational_insights_cancel_async_query`, `operational_insights_explain_query`, `operational_insights_list_indexes`, `operational_insights_create_index` ✏️ |
+
+A name that is neither a tool nor a category is ignored with a warning in the startup log that suggests close matches and lists the valid categories. Categories also work in [`CB_MCP_CONFIRMATION_REQUIRED_TOOLS`](#requiring-confirmation-elicitation).
 
 On Capella, the operational server also [disables some admin tools automatically](#tools-disabled-automatically-on-capella).
 
@@ -628,11 +742,11 @@ uvx couchbase-mcp-server operational --transport=http --host=0.0.0.0 \
 ```
 
 - Each entry is a bare host name or IPv4 address, as it appears in the `Host` header: no scheme, port or path. A `*` matches any text (`*.example.com`). Matching is case-insensitive and ignores the port.
-- With a list set, a request whose `Host` is not listed is rejected with `421`, **whatever address the server is bound to**. Without one, `Host` is only checked on a loopback bind (loopback names only).
-- `127.0.0.1`, `localhost`, `::1` and the address the server is bound to are always admitted, so health checks on loopback keep working.
+- With a list set, a request whose `Host` is not listed is rejected with `421`, **whatever address the server is bound to**. Without one, `Host` is not checked at all, even on a loopback bind, unless `--allowed-origins` lists origins; then, on a loopback bind only, `Host` is limited to loopback names.
+- `127.0.0.1`, `localhost` and `::1` are always admitted, so health checks on loopback keep working. So is the local address the request arrived on: on a `0.0.0.0` bind that is whichever of the machine's IPs the client connected to, so a request by IP (`http://<machine IP>:<port>`) gets through even when that IP is not listed. A rebound page always sends the attacker's domain as `Host`, so DNS-rebinding protection still holds.
 - A host list does not restrict `Origin`: with no `--allowed-origins`, every origin is admitted (and no CORS headers are added). Add `--allowed-origins` to restrict which web pages may call the server.
 - **Behind a reverse proxy or load balancer, list the public name clients use** (and any internal name the proxy or probes send, such as a Kubernetes service name), or every request fails with `421`.
-- Unset, empty, or a lone `*` adds no restriction. Ports and IPv6 literals are rejected at startup (list a hostname that resolves to the address); a malformed entry stops the server with an error naming it, and a lone `*` cannot be combined with others.
+- Unset, empty, or a lone `*` adds no restriction (and, with no `--allowed-origins` list either, no `Host` check even on a loopback bind). Ports and IPv6 literals are rejected at startup (list a hostname that resolves to the address); a malformed entry stops the server with an error naming it, and a lone `*` cannot be combined with others.
 - Ignored with the `stdio` transport. Like `--allowed-origins`, this is not authentication; use [OAuth](#oauth-21-authorization) for that.
 
 #### Multiple workers
@@ -667,7 +781,8 @@ With `--transport=http`, either server can act as an **OAuth 2.1 resource server
 
 - OAuth turns on only when all three of `CB_MCP_OAUTH_JWT_JWKS_URI`, `CB_MCP_OAUTH_JWT_ISSUER` and `CB_MCP_OAUTH_JWT_AUDIENCE` are set; setting only some fails at startup.
 - `CB_MCP_OAUTH_MCP_BASE_URL` additionally publishes RFC 9728 Protected Resource Metadata so clients can discover the authorization server.
-- Access is gated by two scopes in the token's `scope`/`scp` claim: `couchbase-mcp:read` (read tools) and `couchbase-mcp:write` (write tools). Full access needs both. Rename them with `CB_MCP_OAUTH_SCOPE_READ_LABEL` / `CB_MCP_OAUTH_SCOPE_WRITE_LABEL` if your IdP can't emit these labels. Both servers use the same labels, so one IdP configuration covers both.
+- Access is gated by two scopes in the token's `scope`/`scp` claim: `couchbase-mcp:read` (read tools) and `couchbase-mcp:write` (write tools). Full access needs both. Rename them with `CB_MCP_OAUTH_SCOPE_READ_LABEL` / `CB_MCP_OAUTH_SCOPE_WRITE_LABEL` if your IdP can't emit these labels. All servers use the same labels, so one IdP configuration covers all of them.
+- OAuth decides which tools a caller may use. What the caller may do in the cluster depends on the cluster credential: with a password, every call runs as that database user. With [JWT authentication](#jwt-authentication), the operational server exchanges the caller's token and reaches the cluster as that user.
 
 ```bash
 uvx couchbase-mcp-server operational \
@@ -724,7 +839,7 @@ Records are JSON Lines using the same field vocabulary as Couchbase Server and S
 
 - **Identity** — `real_userid` is the caller: `oauth` (the token subject), `local` (the OS user, on stdio) or `anonymous` (HTTP without OAuth, which warns at startup).
 - **Correlation** — `cid` groups every record from one request, and is sent as the SQL++ `client_context_id`, so it joins exactly with Couchbase Server's `clientContextId`. There is deliberately no session identifier.
-- **Events** — a fixed, numbered catalogue (lifecycle, initialize, token rejected, scope denied, read-only block, confirmation declined/skipped, and a read/write pair per tool category). `query` and `search` are the exceptions: each is recorded as a single event rather than a read/write pair, because the distinction could not be made reliably for statement-driven and search surfaces. Vector operations sit inside those two categories. The full catalogue ships as `descriptor.json` in the package. The operational server uses block `0xF000` (61440), Operational Insights `0x10000` (65536), and both share `0xE000` (57344) for core events.
+- **Events** — a fixed, numbered catalogue (lifecycle, initialize, token rejected, scope denied, read-only block, confirmation declined/skipped, and a read/write pair per tool category). `query` and `search` are the exceptions: each is recorded as a single event rather than a read/write pair, because the distinction could not be made reliably for statement-driven and search surfaces. Vector operations sit inside those two categories. The full catalogue ships as `descriptor.json` in the package. The operational server uses block `0xF000` (61440), Operational Insights `0x10000` (65536), Agent Memory `0x11000` (69632), and all three share `0xE000` (57344) for core events.
 - **Filtering** — `CB_MCP_AUDIT_LOG_DISABLED_EVENTS` suppresses *read* events by numeric id (e.g. `61490,61492`). Write and security events cannot be disabled, and neither can the single-event categories `query` (61507, or 65603 on Operational Insights) and `search` (61510): one event covers each category's writes as well as its reads, so switching it off would lose a mutation record.
 - **Rotation** — by size (`CB_MCP_AUDIT_LOG_ROTATION_MAX_SIZE_MB`, default 10) and age (`CB_MCP_AUDIT_LOG_ROTATION_INTERVAL`, default `1d`), whichever comes first; `0` switches either off. Rotated files are timestamped and gzipped; the live file stays plain text for `tail -f`.
 - **Per-process files** — host and pid are inserted into the name (`audit.log` → `audit.<host>.<pid>.log`), so concurrent processes never share a file.

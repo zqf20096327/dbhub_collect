@@ -76,6 +76,15 @@ The extension can now be enabled inside the appropriate database like this, e.g.
 This will create the needed tables and functions under schema `pgstatviz` (note the lack of
 underscore in the schema name).
 
+### Upgrading the extension
+
+After installing a newer version of the extension files, update the extension in each database where
+it is enabled:
+
+    ALTER EXTENSION pg_statviz UPDATE;
+
+Snapshots taken by the previous version are kept.
+
 ## Installing the utility
 
 The visualization utility can be installed from [PyPi](https://pypi.org/project/pg_statviz/):
@@ -324,6 +333,8 @@ includes:
 
 - The captured PostgreSQL version and role (primary/standby) and the hostname,
   so suggestions can be tailored to your actual server.
+- The standby and replication slot names on the replication chart, with each
+  standby's address where two standbys share an `application_name`.
 - The relevant `pg_settings` snapshot for the chart in question (e.g.
   `shared_buffers` and `bgwriter_*` for buffer charts, `checkpoint_*` and
   `max_wal_size` for checkpoint charts), so the advice is grounded in your
@@ -350,13 +361,13 @@ Table | Description
 `pgstatviz.conf` | PostgreSQL server configuration data
 `pgstatviz.conn` | Connection data
 `pgstatviz.db` | PostgreSQL server and database statistics
-`pgstatviz.io` | I/O stats data
+`pgstatviz.io` | I/O stats data (PostgreSQL 16+)
 `pgstatviz.lock` | Locks data
 `pgstatviz.lockwait` | Lock wait statistics data (PostgreSQL 19+)
 `pgstatviz.repl` | Replication stats data
 `pgstatviz.slru` | SLRU cache stats data
 `pgstatviz.wait` | Wait events data
-`pgstatviz.wal` | WAL generation data
+`pgstatviz.wal` | WAL generation data (PostgreSQL 14+)
 
 ## Export data
 

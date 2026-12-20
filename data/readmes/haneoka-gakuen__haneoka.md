@@ -1,104 +1,24 @@
-<p align="center">
-  <img src="docs/assets/haneoka-header.png" alt="Haneoka" width="1200" />
-</p>
-
 # Haneoka
 
-[![CI](https://github.com/haneoka-gakuen/haneoka/actions/workflows/ci.yml/badge.svg)](https://github.com/haneoka-gakuen/haneoka/actions/workflows/ci.yml)
-[![Deploy](https://github.com/haneoka-gakuen/haneoka/actions/workflows/deploy-cloudflare.yml/badge.svg)](https://github.com/haneoka-gakuen/haneoka/actions/workflows/deploy-cloudflare.yml)
-[![License: MPL-2.0](https://img.shields.io/badge/license-MPL--2.0-2f356f.svg)](LICENSE)
+[Haneoka](https://haneoka.org/) is a fan-run database and community for *BanG Dream! Our Notes*. Browse cards and stories, follow event rankings, build a team or share a chart.
 
-Unofficial database, tools and community for *BanG Dream! Our Notes*, at [haneoka.org](https://haneoka.org).
+| Server | English | 日本語 | 简体中文 | 繁體中文 | 한국어 |
+| --- | --- | --- | --- | --- | --- |
+| Japan | [JP](https://haneoka.org/jp/en/) | [日本版](https://haneoka.org/jp/ja/) | [日服](https://haneoka.org/jp/zh-CN/) | [日服](https://haneoka.org/jp/zh-TW/) | [일본 서버](https://haneoka.org/jp/ko/) |
+| International | [Global](https://haneoka.org/intl/en/) | [グローバル版](https://haneoka.org/intl/ja/) | [国际服](https://haneoka.org/intl/zh-CN/) | [國際服](https://haneoka.org/intl/zh-TW/) | [글로벌 서버](https://haneoka.org/intl/ko/) |
 
-## Features
+[Team builder](https://haneoka.org/en/team-builder/) · [Chart editor](https://haneoka.org/en/chart-editor/) · [Story editor](https://haneoka.org/en/story-editor/) · [Community](https://haneoka.org/en/community/) · [App downloads](https://github.com/haneoka-gakuen/haneoka-app/releases)
 
-- Searchable catalogue in five languages, for every server
-- Audio, video, comic, Live2D, Spine and story viewers
-- Chart and story players, with Sonolus-compatible engines
-- Team builder with separate server inventories, event planning, card import, manual skill-order editing and best/worst cumulative-timing score goals
-- Chart editor with an on-demand beginner guide, practice chart, compact original-note tools, direct canvas editing, three flick directions, SEKAI chart import into Our Notes, Bestdori-style shortcuts, cloud drafts, version history, publishing and remixes; authors can continue editing their charts from the detail page
-- Community charts ranked by the shared post recommendation system, with latest, popularity and difficulty sorting
-- Gekiso Arena schedule, rankings, song rules and team building
-- Event trackers, player lookup, song rankings and calendars; rankings share player ID and username search
-- Song jacket puzzles with original-game openings, screenshot recognition, local progress, faster solving and independent step-by-step replay
-- Community posts, playlists and accounts
-- Embeddable players and a [public API](https://docs.haneoka.org)
-- [Native app](https://github.com/haneoka-gakuen/haneoka-app) for Android, iOS, Windows, macOS and Linux
+## Feedback
 
-The site is an Astro application with route-scoped Lit workspaces. `src/components` holds the shell, `src/lit` the workspaces, and `src/styles` the Material Design 3 styles.
+[Report a bug](https://github.com/haneoka-gakuen/haneoka/issues/new?template=bug_report.yml) · [Correct catalog data](https://github.com/haneoka-gakuen/haneoka/issues/new?template=resource_report.yml) · [Suggest a feature](https://github.com/haneoka-gakuen/haneoka/issues/new?template=feature_request.yml) · [Improve the docs](https://github.com/haneoka-gakuen/haneoka/issues/new?template=documentation.yml) · [Ask a question](https://github.com/haneoka-gakuen/haneoka/discussions)
 
-## Development
+For security issues, email [contact@haneoka.org](mailto:contact@haneoka.org) privately.
 
-Start with the [repository map](L1.md) and [development guide](docs/DEV_GUIDE.md)
-to find the relevant source area and checks. Architecture maps and core file
-coordinates follow the [GEB maintenance guide](docs/GEB使用与维护指南.md).
+## Developer resources
 
-Requirements:
-
-- Node.js 24 and Corepack
-- Python 3.13, FFmpeg, and `vgmstream-cli` when processing resources
-- A modern WebGL2 browser for interactive renderers
-
-```sh
-corepack enable
-pnpm install --frozen-lockfile
-pnpm typecheck
-pnpm lint
-HANEOKA_CUBISM_RUNTIME_POLICY=optional pnpm build
-```
-
-Run the application and Worker locally:
-
-```sh
-cp .dev.vars.example .dev.vars
-pnpm db:schema:bootstrap:local
-pnpm dev:worker
-pnpm dev
-```
-
-For a static build with the local catalog preview server:
-
-```sh
-pnpm build
-HOST=127.0.0.1 PORT=3000 pnpm preview
-```
-
-A complete catalog requires an authorized resource release. Build one with the
-[resource pipeline](scripts/README.md), or set `RESOURCE_RELEASE_ROOT` to an
-existing release directory. Cubism playback also requires an authorized
-runtime at the path printed by `pnpm runtime:cubism:source-path`, or through
-`HANEOKA_CUBISM_RUNTIME_DIR`.
-
-For Bestdori content, provide a local mirror containing `api/`, `assets/`, and
-`res/` to the Worker:
-
-```sh
-BESTDORI_RAW_MIRROR_ROOT=/absolute/path/to/bestdori-mirror pnpm dev:worker
-```
-
-## Data and deployment
-
-- Catalog documents and media are stored as immutable releases in R2.
-- Accounts and community data use D1.
-- Production schema changes use committed migrations under
-  [`worker/database`](worker/database/README.md).
-- Production deployment is defined in `wrangler.jsonc` and
-  `.github/workflows/deploy-cloudflare.yml`.
-
-Forks must configure their own Cloudflare Worker, D1 database, R2 buckets,
-email sender, Turnstile widget, OAuth applications, domains, and secrets.
-Never commit credentials, private packages, or licensed runtime files.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md), [SUPPORT.md](SUPPORT.md), and
-[SECURITY.md](SECURITY.md).
-
-## License
-
-Haneoka-authored files are licensed under [MPL-2.0](LICENSE) unless noted
-otherwise. Third-party runtimes, adapted code, fonts, icons, and game materials
-retain their own terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-Haneoka is an unofficial project and is not affiliated with or endorsed by the
-rights holders of _BanG Dream!_ or _BanG Dream! Our Notes_.
+- [Public API](https://docs.haneoka.org/) and [embed guide](docs/EMBED.md)
+- [Vega](https://github.com/haneoka-gakuen/vega) plays visual novels and animated scenes.
+- [Altair](https://github.com/haneoka-gakuen/altair) brings story editing, translation and preview into one workspace.
+- [Cassiopeia](https://github.com/haneoka-gakuen/cassiopeia) handles rhythm-game charts, judgement and scoring.
+- [Request corresponding source](https://github.com/haneoka-gakuen/haneoka/issues/new?template=source.yml) for a client release using the page URL and build identifier or date of access.

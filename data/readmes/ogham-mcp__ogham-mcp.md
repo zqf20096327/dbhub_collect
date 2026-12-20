@@ -62,6 +62,14 @@ Run the schema migration (`sql/schema.sql` for Supabase, `sql/schema_postgres.sq
 | **Docker** | `docker pull ghcr.io/ogham-mcp/ogham-mcp` | Isolation, self-hosted |
 | **Git clone** | `git clone` + `uv sync` | Development, contributions |
 
+A bare `uvx ogham-mcp` installs only the core dependencies, which cover Supabase with Ollama or OpenAI embeddings. Any other backend or embedder needs its extra, or the server stops at startup with a missing import:
+
+```bash
+uvx --from 'ogham-mcp[postgres,gemini]' ogham-mcp   # Postgres/Neon with Gemini embeddings
+```
+
+The extras are `postgres`, `gemini`, `mistral`, `voyage`, `onnx` and `rerank`. `ogham init` adds the ones your choices need to the config it writes.
+
 #### Claude Code
 
 ```bash
@@ -147,7 +155,8 @@ The MCP specification now defines two standard transports, stdio and Streamable 
 ### Entry points
 
 - **`ogham`** -- the CLI. Use this for `ogham init`, `ogham health`, `ogham search`, and other commands you run yourself. Running `ogham` with no arguments starts the MCP server.
-- **`ogham-serve`** -- starts the MCP server directly. This is what MCP clients should call. When you run `uvx ogham-mcp`, it invokes `ogham-serve`.
+- **`ogham-serve`** -- starts the MCP server directly. This is what MCP clients should call.
+- **`ogham-mcp`** -- the same CLI as `ogham`, named after the package so that `uvx ogham-mcp` works. With no arguments it starts the MCP server.
 
 </details>
 
@@ -228,6 +237,7 @@ Memories are stored as rows with vector embeddings. Search combines pgvector cos
 - **Typed-edge graph (v0.16)** -- `store_triple` / `query_join` for two-fact join queries against a controlled predicate vocabulary. [docs](https://ogham-mcp.dev/docs/typed-edges/)
 - **Knowledge graph** -- auto-linking, spreading-activation retrieval, and connection suggestions via shared entities.
 - **Wiki layer** -- synthesize a tag's memories into a cached markdown page; walk the graph; lint health.
+- **Dashboard (v0.23)** -- `ogham dashboard` shows a profile's memories as a graph in your browser, with search, entities, a timeline and a reading panel. [details](#dashboard)
 - **Open Knowledge Format** -- portable round-trip bundles (markdown + a self-contained graph viewer), OKF v0.3.
 - **Entity enrichment** -- regex entity tags across 18 languages with no LLM in the write path; a timeline table; Lost-in-the-Middle reordering.
 - **Memory lifecycle** -- FRESH / STABLE / EDITING stages, ACT-R importance, Hebbian decay, and automatic condensing.
@@ -313,7 +323,7 @@ ogham search "q" --tags "a,b"   # Filter by comma-separated tags
 ogham list                      # List recent memories
 ogham list --json               # JSON output
 ogham delete <id>               # Delete a memory by ID
-ogham use <profile>             # Switch default profile
+ogham use <profile>             # Set the active profile
 ogham profiles                  # List profiles and counts
 ogham stats                     # Profile statistics
 ogham export -o backup.json     # Export memories (JSON)
@@ -536,6 +546,28 @@ Existing entities are classified from their type on upgrade. Nothing in retrieva
 reads it yet -- it exists so that when enrichment does start writing entities, a
 machine-suggested one is distinguishable from adapter-derived fact.
 
+### Dashboard
+
+```bash
+pip install "ogham-mcp[dashboard]"
+ogham dashboard                       # http://127.0.0.1:3113
+ogham dashboard --profile work --port 3113
+```
+
+![The Ogham dashboard showing 241 memories from a LongMemEval benchmark profile as a graph, with search and filter controls on the left and recent memories on the right](https://raw.githubusercontent.com/ogham-mcp/ogham-mcp/main/docs/images/dashboard-graph.png)
+
+*The dashboard on one profile of the LongMemEval benchmark data: 241 memories, 4,950 connections, and the entities they share drawn as diamonds.*
+
+`ogham dashboard` serves a local page that shows one profile's memories as a graph: each memory is a dot and each relationship a line, laid out so that strongly linked memories cluster. From the page you can:
+
+- find memories by first line or tag as you type, or run a hybrid search over the profiles shown. The hybrid search makes one embedding request and only reads: it records no access and changes no link.
+- hide links below a chosen strength, show the entities that two or more memories share, and colour memories by profile, confidence or importance.
+- click a memory to read it, see its connections and the topic summaries that cite it, and narrow the graph to its neighbourhood.
+- move a timeline slider, or press Play, to see the graph grow by creation date.
+- add other profiles, each in its own colour.
+
+The dashboard has no login and binds to `127.0.0.1` by default; keep it there. Above 2,000 memories the page shows the best-connected ones and says how many it left out. The earlier page of figures is at `/overview`. The graph library, [force-graph](https://github.com/vasturiano/force-graph) (MIT), ships inside the package, so the page makes no third-party request.
+
 ### Importers
 
 | Tool | Description | Key parameters |
@@ -558,7 +590,7 @@ machine-suggested one is distinguishable from adapter-derived fact.
 | `export_profile` | Export all memories in active profile | `format` (`json`, `markdown`, or `okf`), `include_viewer` (default true for OKF) |
 | `import_memories_tool` | Import a JSON export string OR auto-detect an OKF bundle directory by path | `data`, `dedup_threshold` |
 
-**`--format okf`** writes an [Open Knowledge Format v0.3](https://github.com/open-knowledge-format/open-knowledge-format) conformant bundle: a directory of one-markdown-file-per-memory with YAML frontmatter, a bundle-root `index.md` declaring `okf_version: "0.3"`, and a self-contained `viewer.html` (Cytoscape.js graph, opens with `file://`, no server or CDN needed). Round-trip preserves UUID, content, tags, source, and metadata; the embedding is regenerated on import. Pass `include_viewer=false` to skip the HTML graph. See the [OKF round-trip write-up](https://ogham-mcp.dev/blog/okf-round-trip-v015/) for the background.
+**`--format okf`** writes an [Open Knowledge Format v0.3](https://github.com/open-knowledge-format/open-knowledge-format) conformant bundle: a directory of one-markdown-file-per-memory with YAML frontmatter, a bundle-root `index.md` declaring `okf_version: "0.3"`, and a self-contained `viewer.html` (force-graph graph, opens with `file://`, no server or CDN needed). Round-trip preserves UUID, content, tags, source, and metadata; the embedding is regenerated on import. Pass `include_viewer=false` to skip the HTML graph. See the [OKF round-trip write-up](https://ogham-mcp.dev/blog/okf-round-trip-v015/) for the background.
 
 ### Maintenance
 
@@ -631,7 +663,7 @@ The bundle is a directory tree:
 ogham-okf-<profile>-<timestamp>/
 ├── index.md                     # declares okf_version: "0.3" (+ x-ogham-graph-version: 2)
 ├── context.jsonld               # predicate URIs, with Schema.org alignments where they fit
-├── viewer.html                  # self-contained Cytoscape.js graph (opens with file://)
+├── viewer.html                  # self-contained force-graph graph (opens with file://)
 ├── memories/
 │   ├── <slug>-<uuid8>.md        # one markdown file per memory
 │   └── ...
@@ -642,7 +674,7 @@ ogham-okf-<profile>-<timestamp>/
 
 Each memory file has YAML frontmatter (`type`, `tags`, `generated`, optional `title`, and Ogham's own keys prefixed `x-ogham-`, such as `x-ogham-id` and `x-ogham-source`) and the memory body as markdown. Links to entities are written as standard Markdown links in a marked section at the end of the body, so any OKF v0.3 reader sees the edges; the importer strips that section, so content round-trips byte for byte. Full key list: [docs/okf-format.md](https://github.com/ogham-mcp/ogham-mcp/blob/main/docs/okf-format.md). `type:` is derived from the first `type:X` tag alphabetically (falling back to `Memory`). Round-trip preserves UUID, content, tags, source, and any extension metadata; the embedding is regenerated on import.
 
-The `viewer.html` is a 425 KB self-contained file with [Cytoscape.js](https://github.com/cytoscape/cytoscape.js) (MIT) vendored inline -- no server, no internet, no CDN. Open it in any browser via `file://` to see your memories as a graph coloured by type, with edges following intra-bundle markdown links. Pass `include_viewer=false` to skip it.
+The `viewer.html` is a self-contained file, about 230 KB plus the bundle's own text, with [force-graph](https://github.com/vasturiano/force-graph) (MIT) inlined -- the same library as the dashboard. No server, no internet, no CDN. Open it in any browser via `file://` to see your memories as a graph coloured by type, with edges following intra-bundle markdown links; click a memory to read it. Pass `include_viewer=false` to skip it.
 
 Import behaviour:
 
@@ -921,6 +953,8 @@ cp -r skills/ogham-research skills/ogham-recall skills/ogham-maintain ~/.claude/
 Full docs and integration guides at [ogham-mcp.dev](https://ogham-mcp.dev).
 
 ## Credits
+
+The dashboard knowledge graph is by C. Rhys Campbell ([@crhysc](https://github.com/crhysc)).
 
 Inspired by [Nate B Jones](https://www.youtube.com/watch?v=2JiMmye2ezg) and his work on persistent AI memory.
 

@@ -1,7 +1,7 @@
 <h1 align="center">
     <br>
     <a href="https://easyappointments.org">
-        <img src="https://raw.githubusercontent.com/alextselegidis/easyappointments-wordpress-plugin/master/assets/icon-128x128.png" alt="Easy!Appointments" width="128">
+        <img src="assets/icon-128x128.gif" alt="Easy!Appointments" width="128">
     </a>
     <br>
     Easy!Appointments - WordPress Plugin
@@ -11,7 +11,8 @@
 <br>
 
 <h4 align="center">
-    Add a full appointment booking system to WordPress. No monthly fees, no per-booking charges, your data on your server.
+    Add a full appointment booking system to WordPress.<br>
+    No monthly fees, no per-booking charges, your data on your server.
 </h4>
 
 <p align="center">

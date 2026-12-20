@@ -2,15 +2,24 @@
 
 **Connect your apps and local AI agents to WhatsApp without spinning up Chromium, Node.js, PostgreSQL, Redis, or external transcription APIs.**
 
-Self-hosted WhatsApp Web gateway, embedded Web Console, and native local MCP Server in a single Rust container (~55 MB).
+Self-hosted WhatsApp Web gateway, embedded Web Console, offline Whisper transcription, and native local MCP Server in a **single Rust binary (`linux-x86_64` / `linux-arm64`) or Docker container (~55 MB)** — with **100% feature parity** between both.
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/SoftagonSistemas/whatsapp-gateway-relay-softagon)](https://github.com/SoftagonSistemas/whatsapp-gateway-relay-softagon/releases)
 [![Docker Hub](https://img.shields.io/badge/Docker%20Hub-softagon%2Frelay-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/softagon/relay)
 
-> **Docs:** [Português (BR)](docs/pt-BR/README.md) · [English](docs/en/README.md) · [Español](docs/es/README.md) · [Français](docs/fr/README.md) · [Bahasa Indonesia](docs/id/README.md) · [Basa Betawi](docs/bew/README.md) · [Basa Sunda](docs/su/README.md) · [Basa Jawa](docs/jv/README.md) · [Hata Batak Toba](docs/bbc/README.md) · [Bahasa Melayu](docs/ms/README.md) · [Grok Bot Guide](docs/grok-bot.md) · [Add to Grok Bot (1-Click Template)](https://x.ai/bot/Xe4LpCGaepuE-J2BYH363) · [Changelog & Roadmap](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+> **Website & AI Install Prompt:** [relay.softagon.app](https://relay.softagon.app) · **Agent-First Install:** [`SKILL.md`](SKILL.md) ([`relay.softagon.app/skill.md`](https://relay.softagon.app/skill.md)) · [Markdown](https://relay.softagon.app/index.md) · [`llms.txt`](https://relay.softagon.app/llms.txt) · [`llms-full.txt`](https://relay.softagon.app/llms-full.txt)
+>
+> **Docs:** [Português (BR)](docs/pt-BR/README.md) · [English](docs/en/README.md) · [Español](docs/es/README.md) · [Français](docs/fr/README.md) · [Bahasa Indonesia](docs/id/README.md) · [Basa Betawi](docs/bew/README.md) · [Basa Sunda](docs/su/README.md) · [Basa Jawa](docs/jv/README.md) · [Hata Batak Toba](docs/bbc/README.md) · [Bahasa Melayu](docs/ms/README.md) · [Native Binary & AI Sandboxes](docs/native-and-sandboxes.md) · [Grok Bot Guide](docs/grok-bot.md) · [Add to Grok Bot (1-Click Template)](https://x.ai/bot/Xe4LpCGaepuE-J2BYH363) · [`llms.txt`](llms.txt) · [Changelog & Roadmap](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-## Quick Start (One-Line Docker Run)
+## Quick Start (Docker or Native Binary)
+
+| Environment | Recommended Format | Included Features |
+|---|---|---|
+| **VPS / Production Server / Docker Desktop** | **Docker (`softagon/relay:latest`)** | Full parity: **Whisper enabled by default**, 10-language Web Console, SQLite WAL & 30 MCP tools |
+| **AI Sandboxes (Meta Use AI / Muse, Grok Bot), Raspberry Pi or No-Docker Linux** | **Native Binary (`linux-x86_64` / `linux-arm64`)** from [GitHub Releases](https://github.com/SoftagonSistemas/whatsapp-gateway-relay-softagon/releases) | **Exact same binary** (`.tar.gz` + `.sha256`, Whisper on by default) — zero root/Docker needed, survives persistent workspace resets |
+
+### Option A — One-Line Docker Run
 
 ```bash
 KEY="$(openssl rand -hex 32)" && echo "RELAY_API_KEY=$KEY" && docker run -d --name softagon-relay --restart unless-stopped -p 127.0.0.1:8080:8080 -v relay-data:/data -e RELAY_API_KEY="$KEY" softagon/relay:latest
@@ -20,6 +29,12 @@ KEY="$(openssl rand -hex 32)" && echo "RELAY_API_KEY=$KEY" && docker run -d --na
 
 Open **`http://localhost:8080/console`** (or `/manager`), paste the printed `RELAY_API_KEY`, type a phone number, and scan the live SVG QR code.
 
+### Option B — Native Linux Binary (No Docker / AI Sandboxes)
+
+Every [GitHub Release](https://github.com/SoftagonSistemas/whatsapp-gateway-relay-softagon/releases) publishes verified **`linux-x86_64`** and **`linux-arm64`** native binaries (`.tar.gz` + `.sha256`) built with **100% feature parity** with Docker — **Whisper offline transcription enabled by default**, embedded 10-language Web Console, SQLite WAL, and all 30 MCP tools in one executable. Ideal for AI cloud computers/sandboxes (Meta Use AI / Muse, Grok Bot), Raspberry Pi, or rootless Linux hosts where Docker is unavailable or non-persistent.
+
+See the **[Native Binary & AI Sandboxes Guide](docs/native-and-sandboxes.md)** for SHA-256 verified setup in `~/workspace/softagon-relay`, `RELAY_API_KEY_FILE` (`chmod 600`) + `RELAY_ENV_FILE`, and loopback-only pairing (8-character phone code or `qr.png`).
+
 ![Softagon Relay Web Console walkthrough](docs/images/demo.gif)
 
 ---
@@ -27,7 +42,7 @@ Open **`http://localhost:8080/console`** (or `/manager`), paste the printed `REL
 ## What It Includes
 
 - **Single container, zero external databases:** native Rust binary (Tokio + Axum) with embedded **SQLite (WAL)** — no PostgreSQL, Redis, RabbitMQ, or Chromium required.
-- **Embedded Raycast-style Web Console (`/console`):** keyboard-first Vue 3 UI (`⌘K`/`Ctrl+K`), Light/Dark theme, **10 languages** — Português (`pt-BR`), English (`en`), Español (`es`), Français (`fr`), Bahasa Indonesia (`id`), Basa Betawi (`bew`, Jakarta & Bekasi), Basa Sunda (`su`, Bandung & Bekasi), Basa Jawa (`jv`, Surabaya), Hata Batak Toba (`bbc`, Medan), and Bahasa Melayu (`ms`, Medan) — **WebMCP-ready** (`document.modelContext.registerTool` + declarative agentic HTML forms so browser AI agents like Claude/ChatGPT can inspect health, sessions, webhooks, and send messages natively), live SVG QR & 8-character code pairing (personal & **WhatsApp Business / Coexistence** via `whatsapp-rust 0.8.0`), localized protocol errors, test messaging, all 11 webhook events, live OpenAPI runner (`/console/api`), and dedicated **MCP Server Reference (`/console/mcp`)** with copyable setup snippets and searchable catalog of all 29 tools.
+- **Embedded Raycast-style Web Console (`/console`):** keyboard-first Vue 3 UI (`⌘K`/`Ctrl+K`), Light/Dark theme, **10 languages** — Português (`pt-BR`), English (`en`), Español (`es`), Français (`fr`), Bahasa Indonesia (`id`), Basa Betawi (`bew`, Jakarta & Bekasi), Basa Sunda (`su`, Bandung & Bekasi), Basa Jawa (`jv`, Surabaya), Hata Batak Toba (`bbc`, Medan), and Bahasa Melayu (`ms`, Medan) — **WebMCP-ready** (`document.modelContext.registerTool` + declarative agentic HTML forms so browser AI agents like Claude/ChatGPT can inspect health, sessions, webhooks, and send messages natively), live SVG QR & 8-character code pairing (personal & **WhatsApp Business / Coexistence** via `whatsapp-rust 0.8.0`), localized protocol errors, test messaging, all 12 webhook events, live OpenAPI runner (`/console/api`), and dedicated **MCP Server Reference (`/console/mcp`)** with copyable setup snippets and searchable catalog of all 30 tools.
 - **Native Local MCP Server (`v0.3.0+`, `rmcp`):** connects local AI agents (Claude Desktop, Cursor, Antigravity, VS Code) directly to the internal `RelayService` without going through HTTP REST:
   - **STDIO** (default local mode): `softagon-relay mcp --stdio` (logs routed to `stderr`).
   - **Streamable HTTP**: `softagon-relay mcp --http` or `MCP_HTTP_ENABLED=true` — binds to `127.0.0.1` by default (Docker opt-in: `MCP_HTTP_HOST=0.0.0.0` + `MCP_ALLOW_CONTAINER_BIND=true` behind `-p 127.0.0.1:8091:8091`), `Origin` validation (anti-DNS rebinding), Bearer auth, destructive tools blocked by default, and SQLite audit log (`mcp_audit_log`).
@@ -85,9 +100,9 @@ Measured in continuous real-world production (**2026-11-27/28**, `linux/amd64`, 
 
 > **Standalone STDIO (no `serve` container running):** add `"-e", "MCP_RESTORE_SESSIONS=true"` to `args` so STDIO reconnects your persisted WhatsApp sessions directly. Never set `MCP_RESTORE_SESSIONS=true` while another `softagon-relay` server is already connected to the same `/data` volume.
 
-If you prefer running natively without Docker, prebuilt `linux-x86_64` binaries are attached to [GitHub Releases](https://github.com/SoftagonSistemas/whatsapp-gateway-relay-softagon/releases).
+If you prefer running natively without Docker, prebuilt **`linux-x86_64`** and **`linux-arm64`** binaries (`.tar.gz` + `.sha256`, with Whisper and Web Console embedded) are attached to [GitHub Releases](https://github.com/SoftagonSistemas/whatsapp-gateway-relay-softagon/releases) — see [Native Binary & AI Sandboxes](docs/native-and-sandboxes.md).
 
-Tools exposed: `list_sessions`, `create_session`, `create_pairing_link` (zero-login auto-renewing QR page `/pair/{token}` + `qr.png`), `request_pair_code` (8-character phone code alternative), `get_session_status`, `list_chats`, `search_messages`, `get_chat_messages`, `get_message_transcription`, `get_contact` (`@lid` phone & display name resolution), `list_contacts`, `save_contact`, `sync_contacts`, `check_whatsapp`, `get_profile_picture`, `list_groups`, `get_group_info`, `subscribe_presence`, `send_chat_presence`, `mark_read`, `send_text_message` (with `reply_to_message_id`), `send_media_message` (`media_url` or `data_base64`, `as_voice_note`, `sticker`), `send_reaction`, `send_location`, `send_contact`, `edit_message`, `revoke_message`, and (disabled unless `MCP_ALLOW_DESTRUCTIVE=true` + `confirm: true`) `logout_session` / `delete_session`.
+Tools exposed: `list_sessions`, `create_session`, `create_pairing_link` (zero-login auto-renewing QR page `/pair/{token}` + `qr.png`), `request_pair_code` (8-character phone code alternative), `get_session_status`, `list_chats`, `search_messages`, `get_chat_messages`, `get_message_transcription`, `get_contact` (`@lid` phone & display name resolution), `list_contacts`, `save_contact`, `sync_contacts`, `check_whatsapp`, `get_profile_picture`, `list_groups`, `get_group_info`, `subscribe_presence`, `send_chat_presence`, `archive_chat`, `mark_read`, `send_text_message` (with `reply_to_message_id`), `send_media_message` (`media_url` or `data_base64`, `as_voice_note`, `sticker`), `send_reaction`, `send_location`, `send_contact`, `edit_message`, `revoke_message`, and (disabled unless `MCP_ALLOW_DESTRUCTIVE=true` + `confirm: true`) `logout_session` / `delete_session`.
 
 > **Using Grok Bot?** Import our official **[1-Click Grok Bot Template](https://x.ai/bot/Xe4LpCGaepuE-J2BYH363)** (or copy [`integrations/grok-bot/TEMPLATE.md`](integrations/grok-bot/TEMPLATE.md)) and follow the **[Grok Bot Integration Guide](docs/grok-bot.md)** — zero-login `/pair/{token}` QR pairing, direct `bearer_token` routine webhooks with `session.disconnected` alerts, `WEBHOOK_COALESCE_SECONDS=4` (global default `0` for zero-latency APIs; `4s` in Grok Bot kit to coalesce rapid client message bursts and preserve hourly routine quotas), HTTP `429 Retry-After`, automatic `@lid` history migration, and dynamic `RELAY_HOME` persistence.
 

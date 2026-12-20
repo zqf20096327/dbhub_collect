@@ -10,24 +10,35 @@
 
 # CoreMan
 
-**把 Claude Code 和 Codex 变成团队在飞书、企业微信里随时能找的 AI 员工。**
+**把 Claude Code、Codex 等 AI 编程助手变成团队在飞书、企业微信里随时能找的 AI 员工。**
 
-在群里 @ 它，或者私聊它，它就在你们自己的机器上调用 Claude Code / Codex 干活，再把结果发回聊天。管理员在一个后台里管理所有 AI 员工：用什么模型、跑在哪台机器、装了哪些技能、谁可以使用。
+在群里 @ 它，或者私聊它，它就在你们自己的机器上调用 Claude Code、Codex、OpenCode 或 Antigravity 干活，再把结果发回聊天。管理员在一个后台里管理所有 AI 员工：用什么模型、跑在哪台机器、装了哪些技能、能调哪些业务系统、谁可以使用。
+
+**视频了解 CoreMan**
+
+| [![平台篇 · 别再让人当接口](web/public/films/platform.jpg)](https://cdn.jsdelivr.net/gh/wxkingstar/CoreMan@8f03a1d58514abd96e120897400879207054dae3/web/public/films/platform.mp4) | [![开发篇 · 刚好一百元，为什么没减？](web/public/films/checkout.jpg)](https://cdn.jsdelivr.net/gh/wxkingstar/CoreMan@8f03a1d58514abd96e120897400879207054dae3/web/public/films/checkout.mp4) |
+| :---: | :---: |
+| [▶ 平台篇 · 别再让人当接口](https://cdn.jsdelivr.net/gh/wxkingstar/CoreMan@8f03a1d58514abd96e120897400879207054dae3/web/public/films/platform.mp4) | [▶ 开发篇 · 刚好一百元，为什么没减？](https://cdn.jsdelivr.net/gh/wxkingstar/CoreMan@8f03a1d58514abd96e120897400879207054dae3/web/public/films/checkout.mp4) |
+| 02:08 · [下载 MP4](web/public/films/platform.mp4?raw=true) | 01:04 · [下载 MP4](web/public/films/checkout.mp4?raw=true) |
 
 - **扫码就有机器人**：新建 AI 员工时用飞书或企业微信扫一下，机器人自动创建好，不用去开放平台手动配应用。聊天走平台长连接，不需要公网 IP 或回调域名。
-- **在你自己的环境里执行**：CoreMan 自托管；AI 在你指定的机器上、以指定的系统用户运行，工作文件留在那台机器上。
-- **为团队设计**：团队与角色、技能审批、定时任务、对话记录、用量统计、审计日志开箱即有。
+- **在你自己的环境里执行**：CoreMan 自托管；AI 在你指定的机器上、以指定的系统用户运行，工作文件留在那台机器上。额度用完时可以自动换席位或换机器接着干。
+- **像同事一样融入团队**：群里不 @ 也能在该说话时接话，有调度员分派任务、跟进到完成；以提问人本人的身份读写飞书和业务系统，写操作先请人确认。
+- **为团队设计**：团队与角色、技能审批、任务平台、定时任务、对话记录、用量统计、审计日志开箱即有。
 
 > [!NOTE]
-> CoreMan 不提供模型额度。请自行安装并登录 Claude Code 或 Codex，使用你自己的订阅或 API 账号。
+> CoreMan 不提供模型额度。请自行安装并登录 Claude Code、Codex 等 CLI，使用你自己的订阅或 API 账号。
 
 ## 它能做什么
 
-- **在群里分担工作**：「@周报小助手 汇总本周群里讨论过的需求」。回复流式输出，可以折叠查看思考过程，支持图片、文件和引用消息。
-- **做个人助理**：在私聊里发「连接飞书」或「连接企业微信」并选择授权范围后（企业微信需先在管理台「我的企业微信」扫码绑定一次），它可以读取和办理你本人的消息、日程、邮件、任务、文档、审批等事务，比如查日程、约会议、发邮件（发送需在最高档授权并由你明确要求）。这些能力只在你和它的私聊里使用。
+- **在群里分担工作**：「@周报小助手 汇总本周群里讨论过的需求」。回复以飞书富卡片流式输出，可以折叠查看思考过程，支持图片、文件、语音和引用消息；长任务的卡片显示进度和死活，做完提醒你回来看。
+- **在群里主动接话、分派任务**：打开群聊旁听后，AI 员工不被 @ 也会在该它说话时回一句；设一位调度员，它会把群里的请求记成任务、交给合适的 AI 员工，需要几位配合的事由它牵头拆分并跟进。
+- **替你办本人的事务**：用到飞书时点一下它发来的授权卡片，或在私聊里发「连接企业微信」，它就能以你的身份读取和办理消息、日程、邮件、任务、文档、多维表格、审批等事务。在群里也能以提问人身份写文档和表格，有后果的操作先由你点卡片确认。
+- **做你的专属个人助理**：开通个人助理后，它替你盯飞书消息、记着要跟进的事、整理你的知识库（兼容 Obsidian 笔记），按免打扰设置给你发摘要；替你发出的写操作，在场时点卡片确认，不在场时提交审批。
 - **按时自动干活**：私聊里说「每个工作日 9 点总结我的飞书未读消息」，点一下确认就建好定时任务。管理员也可以配置定时任务，把结果推送到群聊、私聊或邮件。
-- **拿不准时找人**：通过人工求助把问题转给指定同事，同事回复后 AI 接着处理。
-- **统一管理能力**：从 Git 插件市场同步技能，审批后装给 AI 员工；AI 调用内部业务系统时，带的是提问人本人的身份。
+- **调用业务系统**：管理员登记内部系统的接口目录，AI 员工按提问人的身份经平台代理调用；写操作发确认卡，批量写操作先试跑、后台逐项执行。业务系统也能反过来通过 API 给 AI 员工派任务。
+- **写代码、开 PR**：工作目录是 Git 仓库时打开开发模式，每个会话在自己的 worktree 里改代码、开 PR，还能启动开发环境预览，改完几秒就能在浏览器里看到。
+- **拿不准时找人**：通过人工求助或任务平台把问题转给指定同事，同事回复后 AI 接着处理。
 
 ## 工作原理
 
@@ -35,26 +46,53 @@
 flowchart LR
     Chat["飞书 / 企业微信<br/>群聊、私聊"] <-->|平台长连接| CM["CoreMan<br/>管理台、调度、权限"]
     CM <-->|Runtime 主动连回| RT["Runtime<br/>你的服务器或电脑"]
-    RT --> CLI["Claude Code / Codex<br/>在 AI 员工的工作目录里执行"]
+    RT --> CLI["Claude Code / Codex / OpenCode / Antigravity<br/>在 AI 员工的工作目录里执行"]
 ```
 
 - **CoreMan** 是用 Docker Compose 部署的管理端，负责收发聊天消息、排队调度、权限和数据存储。
-- **Runtime** 是装在 Linux 或 macOS 用户环境里的守护进程。它主动连回 CoreMan，所在机器不需要开放入站端口；一个 Runtime 同时提供这个用户已登录的 Claude Code 和 Codex。
+- **Runtime** 是装在 Linux 或 macOS 用户环境里的守护进程。它主动连回 CoreMan，所在机器不需要开放入站端口；一个 Runtime 同时提供这个用户已登录的各个 CLI，每个 CLI 可以登记多个账号席位。
 - **AI 员工** 由一个飞书或企业微信机器人、一个 Runtime、模型、工作目录、提示词和技能组成。
 
 各组件的关系见 [架构与服务拓扑](docs/architecture.md#service-topology)，术语见 [术语表](docs/glossary.md)。
 
 ## 快速开始
 
-下面的流程在一台电脑上就能跑通。
+下面的流程在一台电脑上就能跑通。有两条路：先用「快速体验」几分钟跑起来；要长期使用再走「正式部署」。
+
+### 快速体验（推荐先用这个）
+
+**准备：** 一台装有 Docker（含 Compose v2）的电脑，并在这台电脑上装好、登录 Claude Code 或 Codex 等至少一个。
+
+**开始前确认：**
+
+- **系统与 Python**：这台电脑的系统是 macOS 或 Linux（运行时不支持 Windows），并装有 Python 3.10 或以上，Debian / Ubuntu 还要先装 `python3-venv`；不满足时，引导第二步接入运行时的安装命令会直接报错退出。
+- **Git**：从 Git 仓库装技能、拉取代码仓库、使用开发模式都要用到，没装时这些操作会失败。
+- **Linux 常驻**：运行时装成用户级 systemd 服务，先执行 `loginctl enable-linger`，否则退出登录后它就停了；没有用户级 systemd 时只起一个后台进程，开机不会自动启动。完整要求见 [Runtime 安装说明](runtime_daemon/README.md#系统要求)。
+- **扫码账号**：飞书账号要属于某个企业（没有可以在飞书里免费建一个），且不是国际版 Lark，否则引导第三步扫码后建不出 AI 员工；也可以改用企业微信扫码。详见 [飞书接入](docs/feishu.md#扫码创建与管理飞书应用)。
+- **`--wait` 报错**：`docker compose up -d --wait` 报错不一定是启动失败，个别 Compose 版本会因为 `init`、`migrate`、`storage-init` 这几个跑完就退出的一次性服务而报错；改用 `docker compose up -d`，再用 `docker compose ps` 确认其余服务都在运行，就可以接着执行 `setup-info`。详见 [运行维护](docs/operations.md#快速体验版)。
+
+```bash
+mkdir coreman && cd coreman
+curl -fsSLO https://github.com/wxkingstar/CoreMan/releases/latest/download/compose.yaml
+docker compose up -d --wait
+docker compose run --rm setup-info
+```
+
+打开打印出的地址登录，按引导完成四步：确认访问地址，在这台电脑上接入运行时，扫码创建第一个 AI 员工，在聊天里发第一条消息。
+
+- 8080 端口被占用，或要用别的地址访问时，在 `compose.yaml` 旁边建一个 `.env` 文件写上 `COREMAN_PORT=9000`（端口随意；需要时再加一行 `COREMAN_PUBLIC_URL=...`），再执行上面的命令。Compose 会自动读这个文件，之后的 `setup-info` 也会打印同一个地址。
+- 快速体验版仅供体验，不能迁移到正式部署；不要了就 `docker compose down -v`，会清掉全部数据。
+- 部署细节与升级见 [运行维护](docs/operations.md#快速体验版)。
+
+### 正式部署
 
 **准备：**
 
 - 一台装有 Git、Python 3 和 Docker（含 Compose v2）的电脑或服务器，用来运行 CoreMan。
-- 一个装好并登录了 Claude Code 或 Codex 的 Linux / macOS 用户环境，用来运行 Runtime。试用时可以就是上面这台电脑。
+- 一个装好并登录了 Claude Code、Codex、OpenCode 或 Antigravity 中至少一个的 Linux / macOS 用户环境，用来运行 Runtime。试用时可以就是上面这台电脑。
 - 一个飞书或企业微信账号，用来扫码创建机器人。
 
-### 1. 启动 CoreMan
+#### 1. 启动 CoreMan
 
 ```bash
 git clone https://github.com/wxkingstar/CoreMan.git
@@ -69,14 +107,14 @@ cp .env.example .env
 启动后打开 <http://localhost/>，用户名为 `admin`，密码用下面的命令查看：
 
 ```bash
-grep BOOTSTRAP_ADMIN_PASSWORD .env
+./deploy/coreman setup-info
 ```
 
 80 端口被占用时，先在 `.env` 里设置 `CADDY_HTTP_PORT=8080`、`CADDY_HTTPS_PORT=8443`、`PUBLIC_BASE_URL=http://localhost:8080`，再执行 `./deploy/coreman up`。
 
-### 2. 接入 Runtime
+#### 2. 接入 Runtime
 
-在「运行时管理」点「安装运行时」，填写项目主目录（AI 员工的工作目录都会建在它下面），生成安装命令。到已经登录 Claude Code 或 Codex 的用户环境里执行这条命令，安装完成后列表里就会出现这台机器，并显示 Claude Code 和 Codex 的登录状态。
+在「运行时管理」点「安装运行时」，填写项目主目录（AI 员工的工作目录都会建在它下面），生成安装命令。到已经登录这些 CLI 的用户环境里执行这条命令，安装完成后列表里就会出现这台机器，并显示各个 CLI 的登录状态和额度。
 
 <p align="center"><img src="docs/images/readme/zh/install-runtime.png" width="620" alt="安装运行时：复制一条 curl 命令到目标机器执行"></p>
 
@@ -100,36 +138,41 @@ Linux 需要用户级 systemd，Debian / Ubuntu 还要先安装 `python3-venv`�
 
 ![AI 员工列表](docs/images/readme/zh/console-bots.png)
 
-每台机器上的 Claude Code、Codex 是否登录、是否在线，都能在运行时管理里看到：
+每台机器上各个 CLI 是否登录、是否在线、额度还剩多少，都能在运行时管理里看到：
 
 ![运行时管理](docs/images/readme/zh/console-runtimes.png)
 
-管理台支持中文、日文和英文。
+管理台支持中文、日文和英文。管理台能做的事，`coreman` 命令行也都能做：在服务器上直接执行，或在自己电脑上 `coreman login` 后以本人身份操作远程 CoreMan。
 
 ## 功能一览
 
-- **聊天接入**：飞书、企业微信长连接收发，流式回复与思考过程，图片、文件、引用消息，交互问答卡片，飞书斜杠指令（`/new`、`/stop` 等）。
-- **AI 员工**：扫码创建机器人，提示词、模型、工作目录、协作者、使用白名单与团队归属，切换运行时并迁移工作区与记忆；飞书应用的权限、菜单、可用范围和发布也能在管理台里完成。
-- **个人授权**：成员在私聊里连接飞书或企业微信，按档位授权读取和办理本人事务（企业微信先在「我的企业微信」扫码绑定一次）；只在本人私聊和本人的定时任务中使用，相关对话只有本人能查看。
-- **任务与协作**：定时任务（投递到私聊、群聊、邮件或企业微信群机器人）、成员自建的 AI 定时任务、人工求助、会话管理、飞书 AI 员工之间的协作。
-- **技能与业务系统**：技能目录与安装审批、环境预设、记忆同步；按提问人签发短期令牌访问内部业务系统。
-- **团队与治理**：团队、角色、通讯录同步与平台登录、加密凭证、用量与成本统计、AI 员工体检、审计日志、公告。
-- **自托管运维**：Docker Compose 部署、数据库迁移、网关排空升级与回滚、可选 S3 附件存储、Prometheus 指标与告警。
+- **聊天接入**：飞书、企业微信长连接收发；飞书富卡片流式回复（按钮、表单、人员、图片、折叠面板）与思考过程；图片、文件、语音转写、合并转发、引用消息；群话题独立会话；上一条还在处理时新消息排队并让你选择等待或停下；长任务进度卡与完成提醒；建议追问；飞书斜杠指令（`/new`、`/stop` 等）。
+- **群聊旁听与调度**：不 @ 也能在该说话时接话（新建的飞书机器人默认旁听：只记录不发言），同群多个机器人只让最合适的接；调度员把请求记成任务、交接给执行员工、按需跟进，也能自己牵头多人配合的目标；调度员知识库每天从规则文档、任务和群对话里编译团队职责与口径。
+- **任务平台**：人与 AI 员工之间派活、转交、验收；AI 员工可以拆子任务给别的员工或同事，结果自动回流；截止提醒、统一账本，人工求助也并入其中。
+- **AI 员工**：扫码创建机器人，提示词、模型、推理强度、输出详细度、工作目录、协作者、使用白名单与团队归属；规则文档放在 `AGENTS.md` 和 `docs/` 并每日备份到 Git；飞书应用的权限、菜单、可用范围和发布也能在管理台里完成。
+- **运行时**：Claude Code、Codex、OpenCode、Antigravity 四种底座；人人可注册私有或公开的运行时；多席位管理台登录与整机切换；额度按账号采集展示；额度用完时自动换席位、换机器、再换底座，工作目录、记忆和会话跟着走；同一网络区的节点之间局域网直连换机。
+- **个人授权与个人助理**：成员按档位授权 AI 员工读取和办理本人的飞书、企业微信事务，用到时自动弹出授权并续接；个人助理是每人一份的专属应用，盯消息、待跟进、子任务、能力缺口、个人知识库，内容按本人密钥加密。
+- **业务系统**：接口目录（OpenAPI 规范）分层浏览与搜索；按提问人签发短期令牌，或以 MCP 交付；平台代理调用，写操作确认卡、高风险操作走审批、批量写操作试跑与进度页；区分真实环境与测试环境；业务系统可以通过 API 代员工发起任务。
+- **技能与开发**：从 Git 插件市场同步技能、安装审批、全局技能、MCP 技能与 OAuth 授权、环境预设、记忆同步；开发模式按会话建 worktree 开 PR，开发环境预览热更新；成员凭证经安全表单收集，可一次性使用。
+- **对外接口**：成员 API 令牌驱动 AI 员工（私聊或群承接），成员本机经 OAuth 接入目录 MCP，`/docs` 文档站同时提供网页和给 AI 读的 `llms.txt`。
+- **团队与治理**：团队、角色、新成员默认团队、通讯录定时同步与扫码登录、加密凭证、用量与成本统计（内置官方模型价格）、AI 员工体检、审计日志、公告与版本更新页。
+- **自托管运维**：Docker Compose 部署、数据库迁移、网关排空升级与回滚、可选 S3 兼容对象存储、Prometheus 指标与告警、覆盖全部管理页面的命令行。
 
 ## 部署到生产环境
 
 - **域名与 HTTPS**：在 `.env` 中把 `CADDY_SITE_ADDRESS` 设为你的域名（例如 `coreman.example.com`），`PUBLIC_BASE_URL` 设为对应的 `https://` 地址，Caddy 会自动申请证书。浏览器和所有 Runtime 都需要能访问这个地址。
 - **平台登录与通讯录**：在「团队与用户」建立团队，在「平台应用」配置通讯录同步和登录。确认平台登录可用后，在「设置」中关闭引导管理员登录。
 - **执行边界**：AI CLI 以 Runtime 所属系统用户的权限运行。请为 Runtime 准备独立、最小权限的系统用户，按需隔离文件和网络；提示词约束不能代替操作系统隔离。信任模型见 [安全说明](SECURITY.md)。
-- **升级与备份**：用 `./deploy/coreman build` 构建新版本，再用 `./deploy/coreman upgrade all <标签>` 滚动升级，详见 [运行维护](docs/operations.md)。定期备份 `.env` 和数据库；`MASTER_KEY` 丢失后，库里加密保存的凭证无法解密。
+- **升级与备份**：用 `./deploy/coreman build` 构建新版本，再用 `./deploy/coreman upgrade all <标签>` 滚动升级，详见 [运行维护](docs/operations.md)。定期备份 `.env`、数据库和对象存储，步骤见 [备份与恢复](docs/operations.md#备份与恢复)；`MASTER_KEY` 丢失后，库里加密保存的凭证无法解密。
 
-项目仍处于早期阶段（当前发布版本 0.2.0），`main` 分支持续加入新功能，变更见 [CHANGELOG](CHANGELOG.md)。
+当前版本 1.0.0。之后每天发一个补丁版本（1.0.1、1.0.2…），带镜像和快速体验用的 `compose.yaml`，逐日变化见 [GitHub Releases](https://github.com/wxkingstar/CoreMan/releases)，汇总见 [CHANGELOG](CHANGELOG.md)。
 
 ## 文档
 
 - 概念与结构：[术语表](docs/glossary.md) · [架构与服务拓扑](docs/architecture.md#service-topology)
-- 接入与能力：[飞书](docs/feishu.md) · [企业微信](docs/wecom.md) · [技能与审批](docs/skills-management.md) · [记忆](docs/memories.md) · [定时任务](docs/cron-jobs.md) · [人工求助](docs/escalations.md) · [飞书 AI 员工协作](docs/features/feishu-bot-collaboration.md) · [向同事求助](docs/features/feishu-human-collaboration.md) · [个人凭证](docs/features/personal-credentials.md)
-- 运维与集成：[运行维护](docs/operations.md) · [管理命令](docs/admin-cli.md) · [基础设施 API](docs/infrastructure-api.md) · [业务令牌提供方](docs/business-token-providers.md) · [对象存储](docs/object-storage.md) · [统计与体检](docs/statistics-and-health.md) · [IM 回复时限](docs/im-reply-lifecycle.md)
+- 接入与能力：[飞书](docs/feishu.md) · [企业微信](docs/wecom.md) · [技能与审批](docs/skills-management.md) · [记忆](docs/memories.md) · [定时任务](docs/cron-jobs.md) · [人工求助](docs/escalations.md) · [飞书 AI 员工协作](docs/features/feishu-bot-collaboration.md) · [向同事求助](docs/features/feishu-human-collaboration.md) · [个人凭证](docs/features/personal-credentials.md) · [规则文档与每日备份](docs/features/rules-backup.md) · [调度员知识库](docs/features/dispatcher-knowledge-base.md) · [飞书富卡片](docs/features/feishu-rich-cards.md) · [开发模式](docs/features/dev-mode.md) · [通过 API 驱动 AI 员工](docs/features/api-tasks.md)
+- 运行时：[多席位](docs/features/runtime-seats.md) · [自动切换](docs/features/runtime-auto-switch.md) · [OpenCode](docs/features/opencode-runtime.md) · [Antigravity](docs/features/antigravity-runtime.md) · [运行时观测](docs/runtime-observations.md)
+- 运维与集成：[运行维护](docs/operations.md) · [管理命令](docs/admin-cli.md) · [基础设施 API](docs/infrastructure-api.md) · [业务系统操作目录](docs/business-system-catalog.md) · [业务系统 MCP 交付](docs/features/system-mcp.md) · [业务令牌提供方](docs/business-token-providers.md) · [云签名代理与审批](docs/tower-approval.md) · [对象存储](docs/object-storage.md) · [统计与体检](docs/statistics-and-health.md) · [IM 回复时限](docs/im-reply-lifecycle.md) · [文档站](docs/docs-site.md)
 - 运行环境：[Runtime Daemon](runtime_daemon/README.md) · [Linux 环境手册](docs/environment-creation/README.md)
 - 参与开发：[本地开发与测试](docs/development.md)
 

@@ -12,7 +12,7 @@ one workspace. Everyday editing uses visual controls
 and guided save dialogs, so you don't need programming or file-format
 knowledge to get started.
 
-[Download the beta](https://github.com/Spelunkern/GX-Studio/releases) ·
+[Download GX Studio](https://github.com/Spelunkern/GX-Studio/releases) ·
 [Screenshot gallery](gallery/README.md) · [Editing guide](docs/editing.md) ·
 [Build and release guide](docs/building.md)
 
@@ -41,8 +41,8 @@ knowledge to get started.
 
 | Platform | Archive suffix | Launcher |
 | --- | --- | --- |
-| Windows x86-64 | `windows-x64.tar.gz` | `GX Studio.exe` |
-| Linux x86-64 | `linux-x64.tar.gz` | `GX Studio` |
+| Windows x86-64 | `windows-x64.zip` | `GX Studio.exe` |
+| Linux x86-64 | `linux-x64.zip` | `GX Studio` |
 
 1. Download the archive for your system from [Releases](https://github.com/Spelunkern/GX-Studio/releases).
 2. Extract the entire folder to a writable location. Run the launcher inside
@@ -79,7 +79,7 @@ the SData envelope the editor can identify.
 folder has its own settings and backups. Paths under the portable folder
 move with it. External paths keep their absolute locations.
 
-## What the beta covers
+## Supported formats
 
 | Format or source | Editing and previews |
 | --- | --- |
@@ -91,10 +91,10 @@ move with it. External paths keep their absolute locations.
 | `.MON`, `.ITM`, `.IT2`, `.MLT`, `.ALT` | Model tables, equipment, animation references and supported effect bindings. |
 | Cloak `.PC` and `.CTL`, emblem `.DAT` | Cloak geometry and textures, emblem placement and texture catalogs. |
 | Client `.wld` | Live map creation and editing. Terrain, lightmaps, water, sky and fog, audio, labels, objects, animations, effects and placed dungeons. |
-| Server `.svmap` | Client minimap and editing for ladders, NPC patrols, monster areas, portals, spawn boxes, and named areas. |
+| Server `.svmap` | Client minimap and editing for ladders, NPC patrols, monster areas, portals, spawn boxes, and named areas. Ladder objects placed in the WLD also rewrite the `.svmap` ladder list, so the server knows every ladder. |
 | Asset viewers | `.3DC`, `.3DO`, `.3DE`, `.ANI`, `.MANI`, `.VANI`, `.WTR`, `.SMOD`, `.DG`, `.EFT`, `.SEFF`, images, fonts and `.ogg`. |
 
-**Beta limits.** Several GX World catalogs remain outside editing coverage. Some historical
+**Format and preview limits.** Several GX World catalogs remain outside editing coverage. Some historical
 encrypted SData variants open read-only. Live 3D requires a compatible
 Shaiya GX renderer and loose client data. See the
 [editing guide](docs/editing.md) for field ownership, save behavior, recovery,

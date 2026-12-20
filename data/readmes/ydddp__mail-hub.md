@@ -48,7 +48,7 @@ docker run -d \
 
 ### Node.js（开发）
 
-需要 Node.js 22+（推荐 24 LTS）：
+需要 Node.js 22+（推荐 24 或 26 LTS）：
 
 ```bash
 git clone https://github.com/ydddp/mail-hub.git
@@ -81,7 +81,7 @@ pm2 start ecosystem.config.cjs
 
 ## 浏览器助手
 
-在注册网站上用的 Tampermonkey 脚本：唤出一条小面板取一个临时邮箱，点「填入」自动写进网页的邮箱框，收到邮件后再一键填入验证码或打开验证链接，最后上报成功并关闭邮箱。网页跳转（包括跳到第三方登录页）后会接着显示同一个邮箱。
+在注册网站上用的 Tampermonkey 脚本：唤出一条小面板取一个临时邮箱，点「填入」自动写进网页的邮箱框，收到邮件后再一键填入验证码或打开验证链接，最后上报成功或弃用并关闭邮箱。网页跳转（包括跳到第三方登录页）后会接着显示同一个邮箱。
 
 先装好 [Tampermonkey](https://www.tampermonkey.net/)，再从下面两处任选一处安装：
 
@@ -103,6 +103,7 @@ pm2 start ecosystem.config.cjs
 | Mail.tm | ✅ | REST | 数天 |
 | Mail.gw | ✅ | REST | 8 天 |
 | TempMail.lol | ✅ | REST | 1 小时 |
+| TempMailKey | ✅ | REST | 24 小时 |
 | TempMail.ing | ✅ | REST | 10 分钟 |
 | Temp-Mail.io | ✅ | REST | ~24 小时 |
 | Maildrop.cc | ✅ | GraphQL | ~24 小时（公开可读） |
@@ -121,8 +122,17 @@ pm2 start ecosystem.config.cjs
 |------|------|------|
 | Outlook | 账号池 | 导入 Outlook 账号，自动识别 Microsoft Graph、Outlook REST 与 IMAP XOAUTH2（含 Thunderbird 公共 OAuth 令牌）；支持裸账号授权补全；1:1 分配，关闭后回池；可选 `+` 子地址别名；账号页可分开展示收件地址和到达时段，并加载更早邮件 |
 | YYDS Mail | API Key 池 | 导入 Key，按 key 轮转，单 Key 每日 20,000 次调用 |
-| IMAP 域名邮箱 | 账号池 | 连接自有域名邮箱（catch-all），一个邮箱支撑多个收件箱；生成人名形态地址，默认调度顺序排最前 |
+| 域名邮箱 | 账号池 | Cloudflare Email Worker 本地收件或传统 IMAP，均用 `provider: "imap"`；默认调度顺序排最前 |
 | iCloud 别名 | 地址池 | 用 iCloud+ 的隐藏邮件地址签发 `@icloud.com` 地址，转发到你自己的信箱后按收件人分拣；地址回收复用，后台按 Apple 的限速自动补货 |
+
+## 用自己的域名收件
+
+准备一个托管在 Cloudflare 的域名和可从公网访问的 HTTPS Mail Hub，设置独立的管理员 `API_SECRET`。打开 **域名邮箱 → 接入 Worker**，填域名（不是邮箱地址），核对自动填入的 Mail Hub 网址。
+
+- **我自己配置**：照向导复制 Worker 脚本、接收地址和一次性显示的接收密钥，在 Cloudflare 部署并设置 Catch-all。不需要提供 Cloudflare Token。
+- **用 Token 自动接入**：按向导申请限账户、限域名的 API Token。先预览，确认后再创建或复用 `mail-hub-inbound` 并设置 Catch-all。不会保存 Token，操作完成后可以撤销。已有其他收信服务的 MX 时先确认迁移方案，不要删除记录。
+
+从其他邮箱给向导提供的测试地址发信，检查送达，再确认接入。多个域名可共用同一 Worker；**批量导入域名只改 Mail Hub，不部署 Worker，也不检查实际送达**。发号开关不影响收件。恢复 IMAP 前先把 Cloudflare 路由切回原邮箱。详见 [管理 API](docs/API.md#imap-domain-email-admin)。
 
 ## 自定义渠道
 
@@ -183,11 +193,17 @@ curl "http://localhost:3100/api/inbox/{id}/code?wait=true" \
 curl "http://localhost:3100/api/inbox/{id}/code?selection=matching&wait=true&excludeMessageId=message-123" \
   -H "Authorization: Bearer YOUR_KEY"
 
-# 上报结果
+# 上报结果（outcome 支持 success / fail / discard；旧字段 success: true/false 仍向后兼容）
 curl -X POST http://localhost:3100/api/inbox/{id}/report \
   -H "Authorization: Bearer YOUR_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"success": true, "service": "twitter.com"}'
+  -d '{"outcome": "success", "service": "twitter.com"}'
+
+# 弃用当前 Outlook 账号 / iCloud 别名（仅对该服务排除，不触发域名自动封禁）
+curl -X POST http://localhost:3100/api/inbox/{id}/report \
+  -H "Authorization: Bearer YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"outcome": "discard", "service": "twitter.com"}'
 
 # 关闭收件箱
 curl -X DELETE http://localhost:3100/api/inbox/{id} \

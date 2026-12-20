@@ -70,13 +70,13 @@ restore:
     filesystem_queue_size: 4  # Items per filesystem queue.
     direct_chunks: true       # Buffer only partial chunks.
     direct_write: true        # Write file payload directly across TAR chunk boundaries.
-    download_range_size: 134218368  # 16 encrypted 8 MiB frames per S3 GET. Use 0 for a GET per read.
+    # download_range_size: 0  # Set to 0 for one GET per read. Omit for 16 chunks per GET.
     decrypt_threads: 2        # Threads per archive. Use auto to share the CPU budget across workers.
 ```
 
-By default, `ch-backup restore` uses two worker processes. For local part TARs it reads 8,388,648 bytes
-per chunk (8 MiB plus 40 bytes of NaCl metadata), and writes 8 MiB chunks.
-Only local part TARs default to 129 MiB encryption and filesystem buffers. A smaller
+By default, `ch-backup restore` uses two worker processes. It reads uncompressed local part TARs
+in 8 MiB chunks (plus 40 bytes for an encrypted frame), with 16 chunks per GET.
+The TAR writer needs 8 MiB at the default write chunk size. A smaller
 filesystem buffer also limits the default write chunk. Config files and
 `--config-parameter` override these defaults. For an existing backup, keep
 `encryption.chunk_size` equal to the value used when it was created.
@@ -512,11 +512,10 @@ Behavior and limitations:
 - Set `multiprocessing.full_metadata_read_threads` to control concurrent full-metadata reads
   for copy deduplication (default: `2`). Copy uses the target configuration.
   Use `1` for sequential reads. Higher values can reduce waiting but retain more metadata.
-- By default, deduplicated data parts of the backup are stored in older backups. If such a backup is already
-  present in the target storage, the deduplication link is kept. A link to a local part is also kept
-  if the copy of that backup is not completed but already holds files of the part, e.g. after its
-  scope `files`, as deduplication of new backups does. Otherwise, the data part is copied
-  into the copied backup. `--all` copies older backups first, so deduplication is kept in the target storage.
+- By default, copy keeps a deduplication link when the older backup already exists in target storage.
+  For an unfinished copy, a local part can be reused only if its owner's `files` scope is
+  `completed` and the part files are present. Otherwise, copy writes the part from source.
+  `--all` copies older backups first so later backups can reuse their parts.
 - With a positive target `copy.deduplication_age_limit`, cloud copy can discover a matching
   part in a completed target backup within that window. Both source references and encryption
   settings must match. With the default zero window, copy still honors usable source links.
@@ -541,7 +540,17 @@ Behavior and limitations:
   This additional lookup reuses only TAR parts, whose stored archive size can be checked.
   Legacy per-file parts are copied from source because their metadata has no individual file sizes.
   This applies to source links too: without an eligible target owner, the part is copied from source.
-  The window is independent of `backup.deduplication_age_limit`, `deduplication_start_time`
+  Set `copy.deduplication_start_time` to an ISO 8601 timestamp with a time zone
+  (for example `2026-10-18T00:00:00Z`) to exclude older physical local owners.
+  The timestamp is inclusive. With a positive age limit the later lower bound applies.
+  With a zero age limit it restricts existing source links and reuse of parts copied
+  earlier in the command. It does not enable discovery of unrelated target parts.
+  Copy rejects encrypted parts with different known keys or formats. If either
+  key identifier is missing, the part is eligible without reading the TAR.
+  With `copy.reencrypt`, the owner must also be a published export under the target key.
+  After a key rotation, reusing a legacy part can leave the copy unreadable with
+  the new key. Set `copy.deduplication_start_time` after the rotation to exclude older owners.
+  The window is independent of `backup.deduplication_age_limit`, `backup.deduplication_start_time`
   and `deduplicate_parts`; historical backups copied with `--all` use the same current-time bound.
   Reading full metadata and listing part files in eligible target backups costs additional S3
   requests. Each candidate's full metadata is read once for the index, file listings are grouped
@@ -934,20 +943,6 @@ access. `delete BACKUP`, `delete BACKUP --purge-partial` and `purge` retry clean
 without the flag; purge retries even without retention. The marker is deleted last.
 Unknown original/copy provenance prevents automatic UNFREEZE.
 
-New cloud backups store restore settings in `cloud_storage_info.json` and claim an
-empty cloud prefix with `.cloud_storage_owner.json`. Legacy cloud data without
-proven ownership remains pending. Dependent cloud restore/copy requires readable
-manifests or the descriptor; settings are never guessed from object names.
-
-For a pre-upgrade cloud backup with readable full metadata, use
-`ch-backup adopt-cloud-storage BACKUP --confirm-owner` before delete/purge.
-Enable the shared `lock.zk_flock` first. The flag asserts that the entire sanitized
-prefix belongs exclusively to this backup, including historical objects; verify
-that from the storage's backup history before running it. The command rejects
-conflicting names, metadata or owner claims and writes no payload. It cannot prove
-historical ownership from LIST; leave ambiguous prefixes unclaimed. A successful
-adoption unblocks strict inventory and permits later cleanup of that cloud prefix.
-
-Writers also refuse nonempty cloud prefixes without an owner claim. Before
-resuming a legacy copy or deleting legacy cloud data, adopt its verified owner;
-readable manifests alone do not bypass the ownership check.
+New cloud backups store restore settings in `cloud_storage_info.json`.
+Dependent cloud restore/copy requires readable manifests or the descriptor.
+Partial deletion keeps cloud files while other backups still reference cloud parts.

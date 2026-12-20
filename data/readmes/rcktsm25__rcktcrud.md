@@ -1,55 +1,53 @@
-# RCKTCRUD
+# RCKTCRUD — Evaluación N.º 3
 
-## 1. Mi proyecto
+## 1. La aplicación
 
-Hice este CRUD con Django y TiDB Cloud para gestionar registros. Tiene panel, búsqueda, administrador, perfil con foto y notificaciones. Usé Bootstrap 5 y CSS propio para el diseño en blanco, negro y verde lima, con modo claro y oscuro.
+Hice RCKTCRUD con Django para gestionar registros. En la página principal puedo ver la tabla sin iniciar sesión. Para trabajar con los mismos datos desde la API usé Django REST Framework.
 
-Mis modelos principales son `Dato` (nombre, valor, fecha y estado) y `Producto` (nombre, precio, stock y disponibilidad). Incluí seis registros y tres productos de ejemplo.
+La tabla principal se llama `Dato`. Cada registro tiene un identificador automático (`id`), un nombre (`nombre`), un número entero (`valor`) y un estado (`activo`) que indica si está activo o inactivo. También guardo la fecha y hora de creación en `fecha_creacion`.
 
-## 2. Cómo ejecutarlo
+## 2. Cómo ejecutarla
 
-Uso Python 3.13. Desde la carpeta del proyecto:
+Usé Python 3.13 y SQLite. Desde la carpeta donde está `manage.py`, creo y activo el entorno virtual.
+
+En macOS o Linux uso estos comandos.
 
 ```sh
 python3 -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
-cp config/conexion.ejemplo.json config/conexion.local.json
 ```
 
-Creo la base `mi_crud` en TiDB y completo el archivo local con mi conexión. Ese archivo y sus claves no se suben a Git.
+En Windows uso PowerShell.
+
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
+
+Después instalo las dependencias, aplico las migraciones y levanto el servidor.
 
 ```sh
+pip install -r requirements.txt
 python manage.py migrate
-python manage.py preparar_demo
-python manage.py createsuperuser
+python manage.py preparar_datos
 python manage.py runserver
 ```
 
-Abro http://127.0.0.1:8000/. En Windows activo el entorno con `venv\Scripts\activate`.
+Abro la [página principal](http://127.0.0.1:8000/) para ver los datos de ejemplo. Para probar los cambios desde la API, [creo mi cuenta](http://127.0.0.1:8000/registro/) e [inicio sesión](http://127.0.0.1:8000/login/). La base SQLite y las cuentas locales quedan fuera del repositorio.
 
-La pauta pide mysqlclient con `ssl_mode="REQUIRED"`. En mi Mac falla su biblioteca nativa, por eso dejé PyMySQL como alternativa con verificación TLS.
+Para desplegar la aplicación con TiDB sigo [los pasos de Vercel](docs/vercel.md).
 
-## 3. Cuenta de prueba
+## 3. La API
 
-`preparar_demo` crea el usuario **rckt_demo**, con contraseña **RcktDemo!2026**. Solo puede consultar. Para crear, editar y eliminar uso el administrador que genero con `createsuperuser`.
+En [la API](http://127.0.0.1:8000/api/datos/) puedo consultar los registros sin iniciar sesión. Para crear, editar o eliminar un registro tengo que iniciar sesión.
 
-## 4. Cómo funciona
+| Método | Dirección | Qué hace |
+| --- | --- | --- |
+| GET | `/api/datos/` | Lista todos los registros. |
+| GET | `/api/datos/<id>/` | Muestra un registro por su ID. |
+| POST | `/api/datos/` | Crea un registro. |
+| PUT | `/api/datos/<id>/` | Actualiza el registro completo. |
+| PATCH | `/api/datos/<id>/` | Actualiza solo los campos que envío. |
+| DELETE | `/api/datos/<id>/` | Elimina el registro. |
 
-Las rutas llaman a las vistas, que consultan los modelos y muestran las plantillas. Uso `ModelForm` para validar, POST con CSRF para guardar o eliminar y confirmación antes de borrar. Después vuelvo a la lista.
-
-El acceso usa `LoginView`, `LogoutView` y `login_required`. Solo los administradores con permisos modifican registros. Guardo las visitas al panel en la sesión. Cada usuario edita su perfil y marca sus notificaciones como leídas; las fotos se validan y se convierten a miniaturas.
-
-Para comprobarlo ejecuto:
-
-```sh
-python manage.py check
-```
-
-Antes de publicar el sitio debo configurar HTTPS, `DJANGO_ENV=production`, una clave privada, dominios permitidos y límites de acceso. También debo cambiar las claves administrativas y desactivar la cuenta de prueba.
-
-## 5. Evidencias
-
-- [SQL Editor de TiDB con las tablas](capturas/tidb-sql-editor.png).
-
-Diseño y desarrollo: **rcktDev**.
+Por ejemplo, para consultar el registro con ID 3 uso `/api/datos/3/`. La API devuelve `id`, `nombre`, `valor` y `activo`. La fecha de creación queda guardada en la base de datos.

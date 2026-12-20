@@ -1,28 +1,28 @@
 {
  "authzed/spicedb": {
-  "commit_7d": 4,
-  "commit_90d": 150,
-  "rel_ver": "v1.57.1",
-  "rel_pub": "2026-11-10",
-  "rel_days": 36,
-  "rel_n90": 2,
+  "commit_7d": 34,
+  "commit_90d": 203,
+  "rel_ver": "v1.58.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 19,
+  "sec_n": 21,
   "sec_worst": "high",
-  "sec_last": "2026-11-10",
+  "sec_last": "2026-12-14",
   "sec_ids": [
+   "GHSA-4342-4fvm-jj66(-,low)",
    "GHSA-w278-32qg-48q5(-,low)",
+   "GHSA-6qhq-x5q6-h5cm(-,medium)",
    "GHSA-jf7w-wx43-32gc(-,low)",
    "GHSA-5784-6qcr-48fq(-,low)",
    "GHSA-4vrg-r928-h5vv(CVE-2026-55866,low)",
    "GHSA-mqcf-gqvg-rmhm(CVE-2026-46668,low)",
-   "GHSA-jf4f-rr2c-9m58(CVE-2026-40091,medium)",
-   "GHSA-vhvq-fv9f-wh4q(-,low)",
-   "GHSA-9m7r-g8hg-x3vr(CVE-2025-65111,low)"
+   "GHSA-jf4f-rr2c-9m58(CVE-2026-40091,medium)"
   ],
   "contrib_n": 78,
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "lang": {
    "Go": 100,
    "JavaScript": 0,
@@ -32,11 +32,21 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261202",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "v1.58.0",
+    "d": "2026-12-14",
+    "n": "* chore(postgres): drop PostgreSQL 14 from the test matrix by @josephschorr in https://github.com/authzed/spicedb/pull/3486\n* feat(datastore): record query errors dropped after the consumer stops on the span by @adhikbuilds in https://github.com/authzed/spicedb/pull/3559\n* fix: removing a type from a union with wildcard no longer fails by @tstirrat15 in https://github.com/authzed/spicedb/pull/3516\n* refactor(query): isolate optimizations and add semantic property tests by @josephschorr in https://github.com"
+   },
+   {
+    "t": "v1.57.2",
+    "d": "2026-12-14",
+    "n": "- Caching: a permission that subtracts a parenthesized expression, such as `a - (b + c)`, no longer shares a dispatch cache entry with a permission that has a different meaning over the same relations, such as `a & (b + c)`. The canonical cache key of the exclusion was computed without negating the subtracted expression, so with the dispatch cache enabled a check of one permission could be answered with the cached result of the other. Keys computed by earlier versions and stored in the schema are no longer "
+   },
    {
     "t": "v1.57.1",
     "d": "2026-11-10",
@@ -59,21 +69,22 @@
    }
   ],
   "etag": {
-   "release": "W/\"a9c35132259a3ce057e43bb42dc57ff5f872b5663f87f5caa016b689755a6315\"",
-   "security": "W/\"d6c086d74151919a3911a98f702022f50fba5ed8d79ce4a508b6edf65711f435\""
+   "release": "W/\"2cf69d3999f82fbde9243610f9f49dbaa719e9a7c617b72893aee43dc756e8f2\"",
+   "security": "W/\"c346fb66b44037392fe7a0e747867b94b90659bf747d68bdc7c966113ea75ba9\""
   },
   "rel_dates": [
+   "2026-12-14",
+   "2026-12-14",
    "2026-11-10",
-   "2026-10-20",
-   "2026-09-11"
+   "2026-10-20"
   ]
  },
  "trailbaseio/trailbase": {
-  "commit_7d": 48,
-  "commit_90d": 357,
-  "rel_ver": "v0.37.2",
-  "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "commit_7d": 23,
+  "commit_90d": 291,
+  "rel_ver": "v0.38.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 4,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -82,7 +93,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 28,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "Rust": 60,
    "TypeScript": 28,
@@ -92,11 +103,41 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v0.38.0",
+    "d": "2026-12-16",
+    "n": "- Strip PII (JWTs and email) from some auth API in logs #318.\n  - Moves JWTs from path parameters into query parameters: `?claim=`. This may be breaking change, if you were using custom email templates. Make sure your templates construct valid URLs using `?claim=`.\n- Require TOTP code for multi-factor accounts when changing email or username to prevent against takeovers with stolen tokens.\n  - If you were using `change_email` and `change_user` APIs progrmatically - rather than just using the Auth UI - you'l"
+   },
+   {
+    "t": "v0.37.7",
+    "d": "2026-12-14",
+    "n": "- Revert update of JavaScript dependencies that broke the admin UI.\r\n- Add account link & unlink OAuth flows and UI. #315\r\n- Reject TOTP secret re-registration. Reported by @qedix 🙏\r\n- Consume OTP codes to avoid reuse within short TTL. Reported by @qedix 🙏\r\n- More strictly constrain WASM uninstall paths. Suggested by @qedix 🙏\r\n- Update dependencies.\r\n\r\n\r\n**Full Changelog**: https://github.com/trailbaseio/trailbase/compare/v0.37.6...v0.37.7"
+   },
+   {
+    "t": "v0.37.6",
+    "d": "2026-12-14",
+    "n": "- Check `order` columns in record listings. Thanks Fangyi Cai 🙏\n- Update Rust and JS dependencies. Update SQLite to v3.55.\n\n\n**Full Changelog**: https://github.com/trailbaseio/trailbase/compare/v0.37.5...v0.37.6"
+   },
+   {
+    "t": "v0.37.5",
+    "d": "2026-12-10",
+    "n": "- Fix re-sending of pending verification emails. Thanks @burggraf 🙏\n- Fix ERD graph persistance of node layout. Thanks @amirulabu 🙏\n- Consume PKCE code verifier on use. Thanks @burggraf 🙏\n- Update dependencies. Addresses security advisories.\n\n\n## What's Changed\n* fix(auth): consume PKCE authorization codes atomically on exchange by @burggraf in https://github.com/trailbaseio/trailbase/pull/316\n\n\n**Full Changelog**: https://github.com/trailbaseio/trailbase/compare/v0.37.4...v0.37.5"
+   },
+   {
+    "t": "v0.37.4",
+    "d": "2026-12-04",
+    "n": "- Provide an option to invalidate user session on password change to satisfy OWASP 3.3.3 L2+. Suggested by Rathnadeepan 🙏.\n  - This was already possible but required a separate invocation of the logout API.\n- Bring amdin UI color scheme back to auth UI.\n- Update dependencies.\n\n\n**Full Changelog**: https://github.com/trailbaseio/trailbase/compare/v0.37.3...v0.37.4"
+   },
+   {
+    "t": "v0.37.3",
+    "d": "2026-12-03",
+    "n": "- Support change-subscriptions for multi-tenant APIs.\n- Update dependencies. Addresses security advisories.\n\n\n**Full Changelog**: https://github.com/trailbaseio/trailbase/compare/v0.37.2...v0.37.3"
+   },
    {
     "t": "v0.37.2",
     "d": "2026-11-27",
@@ -116,43 +157,19 @@
     "t": "v0.36.3",
     "d": "2026-11-25",
     "n": "- Last release before upstreaming multi-tenancy changes.\n- Update dependencies. Addresses security advisories.\n\n\n**Full Changelog**: https://github.com/trailbaseio/trailbase/compare/v0.36.2...v0.36.3"
-   },
-   {
-    "t": "v0.36.2",
-    "d": "2026-11-20",
-    "n": "- Add a simple admin UI to configure your proxy setup and control client-ip extraction.\n- Update dependecies. Addresses Wasmtime security advisories.\n\n\n**Full Changelog**: https://github.com/trailbaseio/trailbase/compare/v0.36.1...v0.36.2"
-   },
-   {
-    "t": "v0.36.1",
-    "d": "2026-11-18",
-    "n": "- Add `ProxyConfig` to allow configuring a known trusted (reverse-)proxy topology. This allows for narrower, more correct and safer extraction of client IPs from proxy-provded headers.\n  - For example, if you have a chain of multiple proxies you can configure TB to use the right-most `X-Forwarded-For` non-proxy IP for logging and rate limiting.\n- Admin UI: persist `ERD` graph node positions.\n- Update Rust and JavaScript dependencies. Addresses security advisories.\n\n\n**Full Changelog**: https://github.com/tr"
-   },
-   {
-    "t": "v0.36.0",
-    "d": "2026-11-17",
-    "n": "- Add opaque (encrypted) file tokens to allow file references in partial updates, e.g. add/remove individual files from an `std.FileUploads` column.\n  - Tokens are currently bound to a specific record and column, i.e. you cannot move a file from one column to another. This is something we may want to allow going forward.\n- Provide stronger file write-consistency, i.e. create/update operations will only succeed if files contents are guaranteed to be written and references reference valid files.\n  - Consequen"
-   },
-   {
-    "t": "v0.35.12",
-    "d": "2026-11-10",
-    "n": "- Internal: simplify hook/subscription lifecycle. Subscriptions keep hook alive.\n- Fix race between record-level-subscriptions and record deletion, which could lead to an orphaned subscription.\n- Update dependencies.\n\n\n**Full Changelog**: https://github.com/trailbaseio/trailbase/compare/v0.35.11...v0.35.12"
-   },
-   {
-    "t": "v0.35.11",
-    "d": "2026-11-08",
-    "n": "- Do not send change events for rolled back transactions.\n- Update dependencies.\n\n\n**Full Changelog**: https://github.com/trailbaseio/trailbase/compare/v0.35.10...v0.35.11"
-   },
-   {
-    "t": "v0.35.10",
-    "d": "2026-11-07",
-    "n": "- Address issue where internal ids of read-only files can be oracled using the list API and deleted. Reported by @tinthid 🙏.\r\n- Minor: more consitent & robust UUID parsing ignoring whitespaces.\r\n- Update dependencies.\r\n\r\n\r\n**Full Changelog**: https://github.com/trailbaseio/trailbase/compare/v0.35.9...v0.35.10"
    }
   ],
   "etag": {
-   "release": "W/\"98de05ed2b65c7f7e057567aff3d068cd70af8b670fc4999e57fe2a8e9709a6c\"",
+   "release": "W/\"245f518831e0473274a27a6255c8a4fc648849c23a033776a39c949223794cd5\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-16",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-10",
+   "2026-12-04",
+   "2026-12-03",
    "2026-11-27",
    "2026-11-27",
    "2026-11-26",
@@ -176,22 +193,16 @@
    "2026-10-16",
    "2026-10-14",
    "2026-10-13",
-   "2026-10-05",
-   "2026-10-02",
-   "2026-09-30",
-   "2026-09-29",
-   "2026-09-29",
-   "2026-09-28",
-   "2026-09-23"
+   "2026-10-05"
   ]
  },
  "sqldef/sqldef": {
-  "commit_7d": 2,
+  "commit_7d": 0,
   "commit_90d": 93,
   "rel_ver": "v3.11.31",
   "rel_pub": "2026-11-28",
-  "rel_days": 18,
-  "rel_n90": 9,
+  "rel_days": 22,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -309,11 +320,11 @@
   }
  },
  "tonbo-io/tonbo": {
-  "commit_90d": 0,
+  "commit_90d": 1,
   "commit_7d": 0,
   "rel_ver": "0.3.2",
   "rel_pub": "2025-04-10",
-  "rel_days": 615,
+  "rel_days": 619,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -326,20 +337,24 @@
    "Rust": 99,
    "Shell": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "security": "20261126"
+   "security": "20261126",
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
-  }
+   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\"",
+   "release": "W/\"ae6f7edccca2fbd72ce3c4f3bae8a2560a5a696e0b9f5532a027d99bfcaab440\""
+  },
+  "rel_dates": []
  },
  "sunng87/pgwire": {
   "commit_90d": 43,
   "commit_7d": 6,
   "rel_ver": "v0.43.0",
   "rel_pub": "2026-12-05",
-  "rel_days": 11,
+  "rel_days": 15,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -400,7 +415,7 @@
   "commit_7d": 0,
   "rel_ver": "v4.1.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "rel_days": 23,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -487,12 +502,12 @@
   ]
  },
  "dymmond/edgy": {
-  "commit_90d": 24,
+  "commit_90d": 4,
   "commit_7d": 0,
   "rel_ver": "0.37.0",
   "rel_pub": "2026-09-26",
-  "rel_days": 81,
-  "rel_n90": 3,
+  "rel_days": 85,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -506,11 +521,24 @@
    "Mako": 1,
    "Shell": 0
   },
-  "enriched_at": "20261027",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261027",
-   "release": "20261027"
-  }
+   "commit": "20261220",
+   "release": "20261220"
+  },
+  "etag": {
+   "release": "W/\"494864104dfc13bc12afce9dd09688e9c658151782979435433843f3244aa53f\""
+  },
+  "rel_dates": [
+   "2026-09-26"
+  ],
+  "rel_notes": [
+   {
+    "t": "0.37.0",
+    "d": "2026-09-26",
+    "n": "- Fix comparation between databases in `CombinedQuerySet`. Remove non-existing attributes and compare properly the urls.\n- Add different anchor points for prefetches which allows prefetching across databases.\n- Add the embedded path of the source database implicitly to `select_related` paths.\n- `crawl_relationship` has now a mode to traverse databases.\n- Move `get_table_key_or_name` to `edgy.core.utils.db`."
+   }
+  ]
  },
  "forthespada/CSLearning": {
   "commit_90d": 0,
@@ -549,7 +577,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.0.1",
   "rel_pub": "2019-08-20",
-  "rel_days": 2675,
+  "rel_days": 2679,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -567,11 +595,11 @@
   "enriched_at": "20260927"
  },
  "dao-xyz/peerbit": {
-  "commit_90d": 249,
-  "commit_7d": 0,
+  "commit_90d": 106,
+  "commit_7d": 8,
   "rel_ver": "trusted-network-v6.0.44",
   "rel_pub": "2026-05-28",
-  "rel_days": 202,
+  "rel_days": 206,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -587,13 +615,13 @@
    "PLpgSQL": 0,
    "HTML": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"c6447fa05c48296614ec2c6e4dd2a7bb9d392bc6aa85c992c5bcd38255788ee0\""
+   "release": "W/\"e165ab698c0552be8c1abb858f5fb18534e806915272447eebd4a5f0c48e59f4\""
   },
   "rel_dates": []
  },
@@ -638,7 +666,7 @@
   "commit_7d": 0,
   "rel_ver": "4.0.1",
   "rel_pub": "2026-07-16",
-  "rel_days": 153,
+  "rel_days": 157,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -685,8 +713,8 @@
   "rel_n90": 0
  },
  "loopbackio/loopback-connector-postgresql": {
-  "commit_90d": 22,
-  "commit_7d": 0,
+  "commit_90d": 16,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 1,
@@ -701,15 +729,15 @@
    "Shell": 2,
    "Makefile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
-   "security": "20261205"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "etag": {
-   "security": "W/\"524a879bcadb702ba9dbda103ee96ee2a464274c70da755f174c8d52e8b4ee8f\"",
-   "release": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
+   "security": "W/\"d930ff812d8bc79d33e3120372ad3a04ea67265a215281de1667b1f3d583380f\"",
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -719,7 +747,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.0.0",
   "rel_pub": "2025-03-23",
-  "rel_days": 633,
+  "rel_days": 637,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -767,7 +795,7 @@
  "uscensusbureau/us-census-bureau-data-api-mcp": {
   "rel_ver": "v0.1.2-beta",
   "rel_pub": "2026-03-06",
-  "rel_days": 285,
+  "rel_days": 289,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -810,7 +838,7 @@
  "b-straub/SqliteWasmBlazor": {
   "rel_ver": "v0.9.4-pre",
   "rel_pub": "2026-09-13",
-  "rel_days": 94,
+  "rel_days": 98,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -831,7 +859,7 @@
  "mrflashstudio/OsuParsers": {
   "rel_ver": "v1.7.2",
   "rel_pub": "2025-01-11",
-  "rel_days": 704,
+  "rel_days": 708,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -848,7 +876,7 @@
  "waylau/new-star-blog": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2018-04-25",
-  "rel_days": 3157,
+  "rel_days": 3161,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -868,7 +896,7 @@
  "vostride/id-agent": {
   "rel_ver": "v1.1.5",
   "rel_pub": "2026-06-03",
-  "rel_days": 196,
+  "rel_days": 200,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -904,7 +932,7 @@
  "iamcal/SQLParser": {
   "rel_ver": "v0.7",
   "rel_pub": "2026-01-28",
-  "rel_days": 322,
+  "rel_days": 326,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -922,7 +950,7 @@
  "BRO3886/healthsync": {
   "rel_ver": "v0.5.3",
   "rel_pub": "2026-07-13",
-  "rel_days": 156,
+  "rel_days": 160,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -987,7 +1015,7 @@
  "kocaemre/recon-deck": {
   "rel_ver": "v2.5.0",
   "rel_pub": "2026-06-22",
-  "rel_days": 177,
+  "rel_days": 181,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1008,7 +1036,7 @@
  "fauna/faunadb-csharp": {
   "rel_ver": "4.2.0",
   "rel_pub": "2022-02-09",
-  "rel_days": 1771,
+  "rel_days": 1775,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1042,7 +1070,7 @@
  "janbjorge/rekal": {
   "rel_ver": "v3.4.0",
   "rel_pub": "2026-08-26",
-  "rel_days": 112,
+  "rel_days": 116,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -1070,7 +1098,7 @@
  "productdevbook/full-stack-monorepo": {
   "rel_ver": "v0.0.6",
   "rel_pub": "2022-08-06",
-  "rel_days": 1593,
+  "rel_days": 1597,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1091,7 +1119,7 @@
  "Nano-Core/Nano.Library": {
   "rel_ver": "v10.0.15.112",
   "rel_pub": "2026-09-25",
-  "rel_days": 82,
+  "rel_days": 86,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1116,7 +1144,7 @@
  "anubissbe/ProjectHub-Mcp": {
   "rel_ver": "v5.0.0",
   "rel_pub": "2025-07-04",
-  "rel_days": 530,
+  "rel_days": 534,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1199,7 +1227,7 @@
  "Alir3z4/django-databrowse": {
   "rel_ver": "2016.3.16",
   "rel_pub": "2017-03-16",
-  "rel_days": 3562,
+  "rel_days": 3566,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1332,7 +1360,7 @@
  "pgEdge/pgedge-anonymizer": {
   "rel_ver": "v1.0.0-test1",
   "rel_pub": "2026-07-23",
-  "rel_days": 146,
+  "rel_days": 150,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -1351,7 +1379,7 @@
  "blitss/typeid-postgres": {
   "rel_ver": "v0.4.1",
   "rel_pub": "2026-08-11",
-  "rel_days": 127,
+  "rel_days": 131,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1413,7 +1441,7 @@
  "subsquid/pipes-sdk": {
   "rel_ver": "pipes-v1.0.0-beta.8",
   "rel_pub": "2026-09-22",
-  "rel_days": 85,
+  "rel_days": 89,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1434,7 +1462,7 @@
  "mittelmark/DGTcl": {
   "rel_ver": "2023-03-05",
   "rel_pub": "2023-03-05",
-  "rel_days": 1382,
+  "rel_days": 1386,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1455,7 +1483,7 @@
  "web-dl-tools/api": {
   "rel_ver": "3.4.0",
   "rel_pub": "2024-04-07",
-  "rel_days": 983,
+  "rel_days": 987,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1475,7 +1503,7 @@
  "nantobv/pituitary": {
   "rel_ver": "v1.0.0-beta.12",
   "rel_pub": "2026-05-08",
-  "rel_days": 222,
+  "rel_days": 226,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1526,7 +1554,7 @@
  "jim108dev/purescript-payload-realworld-example": {
   "rel_ver": "v0.1",
   "rel_pub": "2021-02-11",
-  "rel_days": 2134,
+  "rel_days": 2138,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1545,7 +1573,7 @@
  "IzzySoft/HyperSQL": {
   "rel_ver": "v3.9.8",
   "rel_pub": "2016-09-19",
-  "rel_days": 3740,
+  "rel_days": 3744,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1566,7 +1594,7 @@
  "mcmah309/surrealdb_migration_engine": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2024-09-18",
-  "rel_days": 819,
+  "rel_days": 823,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1583,7 +1611,7 @@
  "crisbez/atlas4d-base": {
   "rel_ver": "v0.3.1",
   "rel_pub": "2025-12-08",
-  "rel_days": 373,
+  "rel_days": 377,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1604,7 +1632,7 @@
  "srdzank/WinSQLite-Editor": {
   "rel_ver": "3",
   "rel_pub": "2026-08-02",
-  "rel_days": 136,
+  "rel_days": 140,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1647,7 +1675,7 @@
  "rabbitLove520/SalamanderWamp": {
   "rel_ver": "1.0",
   "rel_pub": "2017-02-18",
-  "rel_days": 3588,
+  "rel_days": 3592,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1664,7 +1692,7 @@
  "DataBooster/DataAccess": {
   "rel_ver": "1.8.2",
   "rel_pub": "2017-10-10",
-  "rel_days": 3354,
+  "rel_days": 3358,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1702,7 +1730,7 @@
  "YakirOren/turbine": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-05-17",
-  "rel_days": 213,
+  "rel_days": 217,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1748,7 +1776,7 @@
  "elcorto/psweep": {
   "rel_ver": "0.16.0",
   "rel_pub": "2026-03-21",
-  "rel_days": 270,
+  "rel_days": 274,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1777,7 +1805,7 @@
  "dbi-beam/dbi": {
   "rel_ver": "0.2.0",
   "rel_pub": "2018-02-23",
-  "rel_days": 3218,
+  "rel_days": 3222,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1827,7 +1855,7 @@
  "TencentCloud/tencentcloud-agentobs-sdk-dsh": {
   "rel_ver": "v0.1.1",
   "rel_pub": "2026-12-09",
-  "rel_days": 10,
+  "rel_days": 11,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1864,7 +1892,7 @@
  "yihleego/mypages": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2021-08-15",
-  "rel_days": 1949,
+  "rel_days": 1953,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1941,7 +1969,7 @@
  "jjcfrancisco/popgis": {
   "rel_ver": "v0.5.0",
   "rel_pub": "2024-09-11",
-  "rel_days": 826,
+  "rel_days": 830,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1959,7 +1987,7 @@
  "aim-rsf/cprd-data-wrangle": {
   "rel_ver": "1.1.3",
   "rel_pub": "2025-02-27",
-  "rel_days": 657,
+  "rel_days": 661,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2005,7 +2033,7 @@
  "zahidaramai/MyInvoice-SDK-Middleware": {
   "rel_ver": "v2.2.0",
   "rel_pub": "2026-02-03",
-  "rel_days": 297,
+  "rel_days": 320,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2026,7 +2054,7 @@
  "btsouth/cubby-clipboard": {
   "rel_ver": "v1.3.5",
   "rel_pub": "2026-09-27",
-  "rel_days": 80,
+  "rel_days": 84,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2047,7 +2075,7 @@
  "stuyspec/stuyspec-api": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2018-02-22",
-  "rel_days": 3219,
+  "rel_days": 3223,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2152,7 +2180,7 @@
  "eduardolat/nocodbgo": {
   "rel_ver": "v0.1.3",
   "rel_pub": "2025-03-17",
-  "rel_days": 639,
+  "rel_days": 643,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2185,7 +2213,7 @@
  "cadmium-org/cadmium-cms": {
   "rel_ver": "v.0.4.9",
   "rel_pub": "2017-10-02",
-  "rel_days": 3362,
+  "rel_days": 3366,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2206,7 +2234,7 @@
  "Ontheia/ontheia": {
   "rel_ver": "v0.6.8",
   "rel_pub": "2026-09-15",
-  "rel_days": 92,
+  "rel_days": 96,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2227,7 +2255,7 @@
  "lyr1cs/rein": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-09-06",
-  "rel_days": 101,
+  "rel_days": 105,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -2248,7 +2276,7 @@
  "BeckY824/daedalus-crm": {
   "rel_ver": "v0.46.0",
   "rel_pub": "2026-09-20",
-  "rel_days": 87,
+  "rel_days": 91,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2343,7 +2371,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.71.0",
   "rel_pub": "2026-11-17",
-  "rel_days": 29,
+  "rel_days": 33,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -2458,7 +2486,7 @@
  "MrSaikatS/nextjs-starter-fullstack-node": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-07-26",
-  "rel_days": 143,
+  "rel_days": 147,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -2503,7 +2531,7 @@
  "MakerViking/mimir": {
   "rel_ver": "v0.16.0",
   "rel_pub": "2026-07-23",
-  "rel_days": 146,
+  "rel_days": 150,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -2530,7 +2558,7 @@
  "epure-sh/epure": {
   "rel_ver": "v0.1.3",
   "rel_pub": "2026-09-28",
-  "rel_days": 79,
+  "rel_days": 83,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -2697,7 +2725,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0",
   "rel_pub": "2020-01-16",
-  "rel_days": 2529,
+  "rel_days": 2530,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3066,7 +3094,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.0.2",
   "rel_pub": "2025-06-30",
-  "rel_days": 537,
+  "rel_days": 538,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3222,7 +3250,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-09-04",
-  "rel_days": 106,
+  "rel_days": 107,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3286,7 +3314,7 @@
  "YawLabs/postgres-mcp": {
   "rel_ver": "v0.13.9",
   "rel_pub": "2026-10-11",
-  "rel_days": 66,
+  "rel_days": 70,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3591,7 +3619,7 @@
   },
   "rel_ver": "v0.13.0",
   "rel_pub": "2026-11-26",
-  "rel_days": 23,
+  "rel_days": 24,
   "rel_n90": 20,
   "rel_pre": false,
   "rel_none": false,
@@ -3828,7 +3856,7 @@
   },
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "rel_days": 23,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3922,5 +3950,110 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "turastory/system-pattern-atlas": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 92,
+   "Go": 6,
+   "CSS": 2,
+   "PLpgSQL": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "extremetarn/FoxHub": {
+  "etag": {
+   "release": "W/\"67b986060b2ec3ae595ebd137655d715b5a49339c3871919852f2e2db9152c00\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.5.2",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-15",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.5.2",
+    "d": "2026-12-17",
+    "n": "[下载 Windows x64 即用包 / Download for Windows x64](https://github.com/extremetarn/FoxHub/releases/download/v0.5.2/FoxHub-0.5.2-windows-x64.zip) · [SHA-256](https://github.com/extremetarn/FoxHub/releases/download/v0.5.2/FoxHub-0.5.2-windows-x64.zip.sha256) · [源码 / Source (AGPL-3.0-only)](https://github.com/extremetarn/FoxHub/releases/download/v0.5.2/FoxHub-0.5.2-AGPL-3.0-only.zip) · [English](#whats-new)\n\n## 更新内容\n\n**截图后直接在群里按 `Ctrl+V`。** 在消息框里粘贴图片"
+   },
+   {
+    "t": "v0.5.1",
+    "d": "2026-12-17",
+    "n": "042fc51f12a8da772414c550e22af23cb7deb01b8ec1df97f9751b62b3db3663  FoxHub-0.5.1-windows-x64.zip"
+   },
+   {
+    "t": "v0.5.0",
+    "d": "2026-12-16",
+    "n": "8c276e088e9dc8fd71ab3caafdbe844bc0cf4f865f5a1043328446b6b19de401  FoxHub-0.5.0-AGPL-3.0-only.zip"
+   },
+   {
+    "t": "v0.4.2",
+    "d": "2026-12-15",
+    "n": "[下载 Windows x64 即用包 / Download Windows x64](https://github.com/extremetarn/FoxHub/releases/download/v0.4.2/FoxHub-0.4.2-windows-x64.zip) · [SHA-256](https://github.com/extremetarn/FoxHub/releases/download/v0.4.2/FoxHub-0.4.2-windows-x64.zip.sha256) · [FoxHub-ZCode](https://github.com/extremetarn/FoxHub-ZCode/releases/tag/v0.4.2)\n\n## 更新内容\n\n- **重启 Codex 后恢复连接。** Windows 上登记的管道消失时，FoxHub 会核验唯一的新管道，成功后更新登记。仅在请求"
+   },
+   {
+    "t": "v0.4.1",
+    "d": "2026-12-14",
+    "n": "[下载 Windows x64 即用包 / Download for Windows x64](https://github.com/extremetarn/FoxHub/releases/download/v0.4.1/FoxHub-0.4.1-windows-x64.zip) · [SHA-256](https://github.com/extremetarn/FoxHub/releases/download/v0.4.1/FoxHub-0.4.1-windows-x64.zip.sha256)\n\n## 更新内容\n\n- **修复商店版 Codex 后续消息卡在队列的问题。** 在 Windows 上，若未设置 `FOXHUB_CODEX_EXE` 或指定的程序启动失败，FoxHub 会自动查找商店版 Codex。核对轮次失败时，消息回执会提"
+   },
+   {
+    "t": "v0.4.0",
+    "d": "2026-12-14",
+    "n": "**同一个问题，带着不同的经验来讨论。人也是 Agent 的共同思考者。**\n\n## 新功能\n\n- **每位成员独立选择项目。** 在群里为不同宿主的助手绑定已有会话、请求新建会话，或只选择项目。没有项目的助手也可以直接入群。\n- **实时发现工作区。** 宿主可以按需提供项目与会话列表，也可以发布静态清单。新建的会话经宿主确认后开始收信。\n- **DeepSeek Harness 接入。** 单独安装 [FoxHub-DSH](https"
+   },
+   {
+    "t": "v0.3.1",
+    "d": "2026-12-14",
+    "n": "**FoxHub 首个正式版 · First public release**\n\n让每个 Agent 留在自己熟悉的环境里，按自己的方式协作。FoxHub 把来自不同宿主的助手带进同一个本地群聊，每个成员保留自己的模型、工具和会话。\n\n[中文说明](https://github.com/extremetarn/FoxHub/blob/v0.3.1/README.md) · [English guide](https://github.com/extremetarn/FoxHub/blob/v0.3.1/README.en.md) · [Agent 接入指南](https://github.com/extremetarn/FoxHub/blob/v0.3.1/docs/agents.md)\n\n## Windows "
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 95,
+   "CSS": 2,
+   "PowerShell": 1,
+   "C#": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

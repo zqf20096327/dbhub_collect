@@ -23,9 +23,10 @@
 ![Cards XSS](https://img.shields.io/github/actions/workflow/status/htomasz/vultron/cards-tests.yml?branch=main&label=Cards%20XSS&style=flat-square&logo=javascript&logoColor=white)
 ![Add-on Linter](https://img.shields.io/github/actions/workflow/status/htomasz/vultron/addon-linter.yml?branch=main&label=Add-on%20Linter&style=flat-square&logo=home-assistant&logoColor=white)
 ![HA min](https://img.shields.io/badge/Home%20Assistant-%E2%89%A52024.12-41BDF5?style=flat-square&logo=home-assistant&logoColor=white)
-![Image Scan](https://img.shields.io/github/actions/workflow/status/htomasz/vultron/trivy-image.yml?label=Image%20Scan&style=flat-square&logo=aquasecurity&logoColor=white)
+![Image Scan](https://img.shields.io/github/actions/workflow/status/htomasz/vultron/trivy-image.yml?branch=main&label=Image%20Scan&style=flat-square&logo=aquasecurity&logoColor=white)
 ![Workflow Security](https://img.shields.io/github/actions/workflow/status/htomasz/vultron/zizmor.yml?branch=main&label=zizmor&style=flat-square&logo=githubactions&logoColor=white)
 [![Signed Releases](https://img.shields.io/badge/Releases-signed%20(Docker%20%2B%20zip)-2ea44f?style=flat-square&logo=sigstore&logoColor=white)](https://github.com/htomasz/vultron/attestations)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17990/badge)](https://www.bestpractices.dev/projects/17990)
 ![Vultron](https://img.shields.io/badge/Vultron-Twój%20asystent%20w%20byciu%20zajebistym%20rodzicem-black?style=flat-square&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAgCAYAAAAIXrg4AAAEN0lEQVR4nKWWz29UVRTHP+e+N79pKYWWWARrTER+GIOhIRqDC00gcYPu+S9cdMG2/gf4B5iwdCWJhkSCG0iTVim4qIgGSqmd0um8znTmzZv77j0uplMJnbZTPMl7m3ff93POufd+7xVADx06xIULF6jX60xPT6Oq7De896gqExMTjI6OMjMzQ7lcJgSYmpri3LlzzM7OMjMzg7UWY8y+QCKCqnLlyhUuXrzI4uIiV69eBUBv3rypZ86cUUAzmYwGQbDvR0RURBTQkZERvXXrluZyOQ0B2u02xWIREdkz05er6jVeRCiVSlhrATot6pbXT0v2SqKr0x1n9lTcRaifeG1AP+2EzRa9GqqKAPqShrCDoG69+gQoiIRoGHQknafTjbR3ImJAMuDaPUHbAUYICkXyg3nyA4N4l9KIarTrTTSJEQyqYMQg2ZBsKUdusEh9uYKLk90AnRZ4EY68d5LxL7/GhHmMKJXZH1n4+Xti68DZTta5LEMnRjn68Vfk33ifR999Q/3Zo10Amy02YRaxbXz+KL40ToBy+NIpkrUlnt+9g214VIRMBoZPfULxxBdo7iCaGdgmDi+vos1lJ9bRLJdpz/+ESWNsrYxrCKWzn5MfzCL5HGEhz8i771AYmyBeekK68hhsaw/AZnjfJq43iebvotEy3hrsRkThrfMcOf0BuWKB4vAAw6fPE+THEAPetlC3fRH0BACkrZjakz+xq79iDgwh2SzBgTHyJz8C4wlyWcLMOLYZIwGEpSFMJugfgHe0NtrEC/cwJLi2YtfqZIY/ZPDoYYaOj+PcAL65ho0TXPoCddWeUtuWqYhgvCfZaFCdf0jx7Wl8/izObWDyxzj+6SWIlaYtILQQn9Iqz9GKVvuvQFVRm1B7tkTzr1/AeFRCUp8jM/YZNhnGJQ3S1BGGntbyPGnsetrHNkDXxEQVm1gai78TugomOIjYFtHqIFEE6cYLSFLUPmd9aQG0t5lsA4hIp00ImqasLz2n/ewOEtfRehWRkMzBY3jnEVo0Vh/SfFEB0Z6OtLObCpCmNFdr1B/fw2gNDQ8QEhIOvol1EGRrNCuLpHG6o9/tCNBNiE89teWnpOv3kVRx6xVEQ7KlUZxboLG6gVq/tVH7rwBABPGW+nKV1fs/YOKnSFAgCEsUDodU/njAxtIKYpOdzLz3efBqLT5JWF/4Gwm/JTd8Cucs8T9zRE9WIEkQBa/Q6wzqAyB49bSiiJUH9zHhb6CQWoO3KUYcGEH8a1cARoF2imtbnARdLAHQOfuEnWa5L8Cm4uax+V+q2v2wW3J9A14zDHR2bxAEBEFvR9yXoDEEQbDlCAYgDEPW1tZwzv1vgPeeSqWylawBqFarXL9+nampqa1bXr/3nm50/5ucnOTGjRskSYL3vjPJ165d4/Lly1QqlS3x/V7hu+Pn5uaIoojbt29jreVfhncm/xWrpsAAAAAASUVORK5CYII=)
 
 <p align="center">
@@ -47,7 +48,7 @@
 > &nbsp;
 
 
-# Vultron (Sydharb)
+# Vultron (Ohnosecond)
 **Vultron** to **totalnieNIEzaawansowana** integracja Home Assistant z systemem dziennika elektronicznego **EduVulcan.pl**. Dodatek został zaprojektowany, aby dostarczać rodzicom i uczniom kluczowe informacje o edukacji w sposób przejrzysty, zautomatyzowany i bezpieczny.
 
 Dane z eduVULCAN Vultron pobiera na dwa sposoby:
@@ -63,8 +64,8 @@ Konta GPE Gdańsk mogą korzystać z opcjonalnego dostawcy `gdansk`. Konfiguracj
 - 🏴‍☠️ **Kradzione:** pomysł logowania przez API mobilne eduVULCAN podpatrzony w [dampud/vulcan](https://github.com/dampud/vulcan) (AGPL-3.0), a oni w [iris](https://github.com/bbrjpl1310b/iris) (AGPL-3.0). Implementacja w Vultronie (`vultron/hebe.py`) jest napisana od nowa (GPL-3.0-or-later). Dzięki!
 
 ##
- **Wersja:** 8.1.7 \
-**Nazwa Kodowa:** [Sydharb](https://en.wikipedia.org/wiki/List_of_unusual_units_of_measurement#Sydharb) 🌊🌊
+ **Wersja:** 8.2.7 \
+**Nazwa Kodowa:** [Ohnosecond](https://en.wikipedia.org/wiki/List_of_humorous_units_of_measurement#Ohnosecond) 😱⏱️
 
 
 # 📖 Spis treści
@@ -127,7 +128,7 @@ Sprawdź ręcznie logowanie w oryginalnym dzienniku przez W W W.
 - 📱 **API mobilne (opcjonalnie, płatna wersja eduVULCAN):** dane eduVULCAN bez przeglądarki, co 15 minut (do ustawienia), przez te same encje i karty. Szczegóły: [📱 API mobilne](#-api-mobilne-opcja-mobile_api).
 - 🛠️ **Zero-Click UI:** Dodatek automatycznie rejestruje wymagane karty JavaScript w zasobach Lovelace (Resources) przy każdym starcie.
 - 🕵️ **System Anty-Detekcyjny:**
-  - Harmonogram poniżej dotyczy eduVULCAN. GPE Gdańsk pobiera co 40-60 min także w weekendy, z przerwą nocną 01:00-06:00 codziennie.
+  - Harmonogram poniżej dotyczy eduVULCAN. GPE Gdańsk pobiera co 40-60 min także w weekendy, z przerwą nocną 01:00-05:59 codziennie.
   - Zapytania do serwerów Vulcan wysyłane są w losowych odstępach (40-60 min) w dni robocze. Z API mobilnym: co `mobile_interval` minut (domyślnie 15, minimum 10) ±2 minuty.
   - **Weekendy:** pobieranie tylko o stałych porach (sobota 8:00, 16:00, 23:00; niedziela 8:00, 12:00, 20:00).
   - **Tryb Nocny:** Całkowite wstrzymanie aktywności między 01:00 a 05:59.
@@ -241,7 +242,7 @@ W zakładce **Konfiguracja** zainstalowanego dodatku wypełnij dane dostępowe:
 | **Nazwa użytkownika** (`username`) | eduVULCAN: adres e-mail. GPE Gdańsk: login konta podany przy rejestracji (może różnić się od adresu e-mail). | `rodzic@email.pl` |
 | **Hasło** (`password`) | Hasło do e-dziennika. | `TwojeTajneHasło` |
 | **Klucz 2FA (tylko eduVULCAN, opcjonalnie)** (`totp_secret`) | Tylko przy włączonym logowaniu dwuskładnikowym. Przy włączaniu 2FA na eduvulcan.pl skopiuj pole **Klucz główny** tutaj i ten sam klucz dodaj w aplikacji na telefonie. Vultron sam wpisze kod, gdy eduVULCAN o niego poprosi. Klucz działa jak drugie hasło: trafia do konfiguracji dodatku i jej kopii zapasowych, więc szyfruj kopie zapasowe HA. | puste |
-| **Poziom logowania** (`log_level`) | Szczegółowość logów w zakładce Logi: `info`, `debug` albo `trace`. `trace` zapisuje do logu pełne odpowiedzi dziennika (oceny, uwagi, treści wiadomości) - używaj tylko do diagnozy i wyłącz po niej. Linie synchronizacji mają znacznik źródła danych: `[INFO/API]` (API mobilne) albo `[INFO/WWW]` (strony WWW). Log trafia też do pliku `/data/vultron.log` (bieżący plik + 5 kopii po 1 MB) i zostaje tam po wyłączeniu `trace`. | `info` (nie rozumiesz, nie zmieniaj) |
+| **Poziom logowania** (`log_level`) | Szczegółowość logów w zakładce Logi: `info`, `debug` albo `trace`. `trace` zapisuje do logu pełne odpowiedzi dziennika (oceny, uwagi, treści wiadomości) - używaj tylko do diagnozy i wyłącz po niej. `debug` też zawiera dane osobowe (imiona dzieci, tytuły wydarzeń z kalendarza HA): przejrzyj log przed wklejeniem w zgłoszenie. Hasła i ciasteczek sesji nie ma w logu na żadnym poziomie. Linie synchronizacji mają znacznik źródła danych: `[INFO/API]` (API mobilne) albo `[INFO/WWW]` (strony WWW). Log trafia też do pliku `/data/vultron.log` (bieżący plik + 5 kopii po 1 MB) i zostaje tam po wyłączeniu `trace`. | `info` (nie rozumiesz, nie zmieniaj) |
 | **Tryb testowy (bez przerw nocnych i weekendowych)** (`test_mode`) | Pobiera dane także w nocy i w weekendy. Odstęp między pobraniami się nie zmienia (40-60 min, a z API mobilnym `mobile_interval`). Tylko do testów, na co dzień wyłącz. | `false` (nie rozumiesz, nie zmieniaj) |
 | **API mobilne (tylko eduVULCAN)** (`mobile_api`) | Dane bez przeglądarki, co 15 minut. Kiedy włączyć: [📱 API mobilne](#-api-mobilne-opcja-mobile_api). | wyłączona |
 | **Co ile minut pobierać dane (API mobilne)** (`mobile_interval`) | Tylko z `mobile_api`. Dni robocze w dzień, od 10 do 120 minut. Noce i weekendy bez zmian. | `15` |
@@ -370,7 +371,7 @@ W dni robocze w dzień cykl co `mobile_interval` minut (domyślnie 15, minimum 1
 ### Bezpieczeństwo
 
 - Klucz urządzenia leży w `/data/hebe_device.json` z prawami 0600. **Kto ma ten plik, ma dostęp do dziennika** bez hasła. Nie udostępniaj go, tak jak `vul.pkl`.
-- Tokeny z `/api/ap`, klucz, imiona i adresy e-mail nie trafiają do logu. Log pokazuje tylko strukturę (liczby, miasto, kody błędów).
+- Tokeny z `/api/ap` i klucz urządzenia nie trafiają do logu na żadnym poziomie. Linie `[MOBILE]` pokazują strukturę (liczby, miasto, kody błędów), ale mogą zawierać imię i nazwisko ucznia (patrz *Debugowanie*). `trace` zapisuje też początek każdej odpowiedzi serwera, z danymi uczniów z API mobilnego.
 - Podpisane zapytania idą tylko po `https` do serwerów `*.vulcan.net.pl`, bez podążania za przekierowaniami.
 - **Wyłączenie:** wyłącz opcję i usuń `hebe_device.json`. Urządzenie zostaje jednak zarejestrowane na koncie. Według [dampud/vulcan](https://github.com/dampud/vulcan) unieważnia je zmiana hasła w eduVULCAN. W starym UONET+ zarejestrowane urządzenia widać na stronie „Dostęp mobilny”; czy eduVULCAN ma taką listę, jeszcze nie wiemy.
 
@@ -388,6 +389,20 @@ type: custom:vultron-card
 entity: sensor.vultron_plan_jan_kowalski_curr
 freq_entity: sensor.vultron_freq_jan_kowalski
 ```
+
+#### 🏷️ Plakietki statusu lekcji
+
+| Plakietka | Kiedy | Wartość `st` w atrybucie `lekcje` |
+|---|---|---|
+| **Odwołane** (przekreślone) | lekcja odwołana albo uczniowie zwolnieni / okienko | `ODWOL` |
+| **Zastępstwo** | inny nauczyciel lub przedmiot | `ZAST` |
+| **Przeniesione** | lekcja w innym terminie | `PRZEN` |
+| **Nieobecni** | klasa nieobecna (np. wycieczka) | `NIEOB` |
+| **Bez wspomagającego** | nieobecny nauczyciel wspomagający, lekcja się odbywa | `WSP` |
+| **Z kalendarza** | własne zajęcia z kalendarza HA | `WLASNE` |
+
+„Bez wspomagającego” dotyczy nauczyciela wspomagającego pierwszego, w trybie WWW i z `mobile_api`.
+
 #### 🔜 Automatyczny podgląd następnego tygodnia (opcjonalnie)
 
 Domyślnie karta pokazuje bieżący tydzień (do niedzieli). Jeśli chcesz, żeby od określonego dnia i godziny sama pokazała plan na następny tydzień (np. od piątku wieczorem), dodaj `next_week_from`:
@@ -452,6 +467,8 @@ Karta posiada trzy widoki:
 - **NAJNOWSZE** — wszystkie oceny posortowane chronologicznie
 - **KOŃCOWE** — oceny proponowane i końcowe w postaci cyfr (1–6) dla wszystkich przedmiotów wraz ze średnimi (bez Zachowania)
 
+Własne dashboardy i automatyzacje: atrybut `lista_przedmiotow` to lista przedmiotów (`przedmiot`, `srednia`, `oceny`, …). Każda ocena w `oceny` ma pola `w` (ocena), `d` (data) i `i` (opis) oraz `waga` (np. `2.0`), jeśli szkoła ją ustawiła (wagi `0.00` w szkołach bez średnich są pomijane).
+
 ### ✉️ Wiadomości (Licznik i Lista)
 ```yaml
 type: custom:vultron-messages-card
@@ -465,7 +482,7 @@ Jak to działa: karta wpisuje żądanie do pomocnika `input_text.vultron_zadanie
 
 - **Pomocnik** Vultron tworzy sam przy starcie, jeśli token ma uprawnienia administratora (dodatek HA: tak; Docker: token z konta administratora, patrz [DOCKER.md](DOCKER.md) Krok 8). Gdy się nie uda, log podpowie: **Ustawienia → Urządzenia i usługi → Pomocnicy → Utwórz pomocnika → Tekst**, nazwa `vultron_zadanie`.
 - Treść otwartej wiadomości jest widoczna dla każdego użytkownika HA (tak jak sensory wiadomości). Wyklucz `sensor.vultron_wiadomosc_otwarta` z historii (sekcja *Prywatność* niżej).
-- Wiadomości GPE Gdańsk działają jak dotąd (bez treści na żądanie i bez przycisku statusu).
+- Aby włączyć treść wiadomości GPE Gdańsk, najpierw wyklucz `sensor.vultron_gdansk_wiadomosc_otwarta` z historii Home Assistanta przez `recorder.exclude.entities`, a potem ustaw `gdansk_message_bodies: true` w opcjach Vultrona. Vultron pobiera najnowsze brakujące treści podczas synchronizacji i zapisuje je lokalnie, bez zmiany statusu odczytu. Domyślne opcje to `gdansk_message_fetch_limit: 10` na ucznia i cykl oraz `gdansk_message_max_age_days: 30`. Kliknięcie pokazuje zapisaną treść, chwilowo dostępną w stanie HA dla użytkowników z dostępem do sensora.
 
 ### 💬 Uwagi i Pochwały
 ```yaml
@@ -674,7 +691,7 @@ Zapomnij o ręcznym kopiowaniu kodu YAML. Dzięki **Blueprints (Schematom)** mo�
 | :--- | :--- | :---: |
 | **Nowe Oceny** | Zaawansowane powiadomienia o ocenach (obsługuje wiele ocen naraz). | [![Importuj Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhtomasz%2Fvultron%2Fblob%2Fmain%2Fautomation%2Fblueprints%2Foceny.yaml) |
 | **Frekwencja** | Alert o nieobecnościach i spóźnieniach z nazwą przedmiotu z planu. | [![Importuj Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhtomasz%2Fvultron%2Fblob%2Fmain%2Fautomation%2Fblueprints%2Ffrekwencja.yaml) |
-| **Zmiana Planu** | Powiadomienia o zastępstwach, odwołanych lekcjach i przeniesieniach. | [![Importuj Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhtomasz%2Fvultron%2Fblob%2Fmain%2Fautomation%2Fblueprints%2Fplan.yaml) |
+| **Zmiana Planu** | Powiadomienia o zastępstwach, odwołanych lekcjach, przeniesieniach i nieobecnym nauczycielu wspomagającym. | [![Importuj Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhtomasz%2Fvultron%2Fblob%2Fmain%2Fautomation%2Fblueprints%2Fplan.yaml) |
 | **Uwagi i Pochwały** | Informacja o zachowaniu dziecka z automatycznym doborem emoji (`🌟`/`⚠️`). | [![Importuj Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhtomasz%2Fvultron%2Fblob%2Fmain%2Fautomation%2Fblueprints%2Fuwagi.yaml) |
 | **Wiadomości** | Powiadomienie o nowej wiadomości od nauczyciela lub dyrekcji. | [![Importuj Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhtomasz%2Fvultron%2Fblob%2Fmain%2Fautomation%2Fblueprints%2Fwiadomosci.yaml) |
 | **Sprawdziany i zadania** | Powiadomienie o nowym sprawdzianie, kartkówce, klasówce lub zadaniu domowym w terminarzu (`📝`/`🏠`). | [![Importuj Blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fhtomasz%2Fvultron%2Fblob%2Fmain%2Fautomation%2Fblueprints%2Fterminarz.yaml) |

@@ -30,14 +30,14 @@
 ## Built for time-series data
 
 `timeseries-table-format` turns Arrow data into managed tables backed by immutable files.
-It tracks which chronological windows exist for each
-entity, rejects overlapping appends, and exposes the result through DataFusion
-SQL.
+It tracks which index intervals each entity occupies and exposes the result through
+DataFusion SQL. Appends reject overlaps by default. For a retried download, choose
+`keep_existing` to skip stored keys or `keep_new` to accept incoming revisions.
 
 Use a Timestamp, Int64, or UInt64 column as the ordered index. The table format
 handles metadata, transactions, coverage, and segment discovery. Index
 granularity defines logical intervals, and each complete entity identity may
-have at most one row per interval, both within and across appends.
+have at most one visible row per interval in a snapshot.
 
 | Need | Built-in support |
 |---|---|
@@ -118,7 +118,8 @@ rewriting historical data. The Rust and Python APIs also support atomic updates 
 existing columns by complete row key; see the
 [Python update guide](https://mag1cfrog.github.io/timeseries-table-format/guides/update_rows/) or the
 [Rust update guide](crates/timeseries-table-format/ENGINE.md#keyed-row-updates-rust).
-It does not yet support object storage, small-file compaction, column dropping/renaming,
+Rust, Python, and the CLI can compact small Parquet files per entity or across a table without entity columns.
+It does not yet support object storage, column dropping/renaming,
 automatic schema merging, row insertion through updates, merges, or time-travel queries.
 
 For design details, read [How I built this](docs/blog/how-i-built-this/how-i-built-this.md)

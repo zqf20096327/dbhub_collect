@@ -89,6 +89,13 @@ docker pull keinos/sqlite3:latest
 ```shellsession
 $ docker pull keinos/sqlite3:latest
 **snip**
+
+$ # Check vulnerabilities/CVEs
+$ docker scout cves keinos/sqlite3:latest
+**snip**
+## Packages and Vulnerabilities
+
+  No vulnerable packages detected
 ```
 
 ### Specify the version to pull
@@ -205,10 +212,4 @@ RUN sqlite3 --version
 
 - Dockerfile: [MIT License](https://github.com/KEINOS/Dockerfile_of_SQLite3/blob/master/LICENSE.md) by [The Dockerfile of SQLite3 Contributors](https://github.com/KEINOS/Dockerfile_of_SQLite3/graphs/contributors).
 - SQLite: [Public Domain](https://sqlite.org/copyright.html) by [D. Richard Hipp](https://en.wikipedia.org/wiki/D._Richard_Hipp) and [SQLite.org](https://sqlite.org/).
-- The below packages in the container are: [GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)
-  - [GNU patch](https://savannah.gnu.org/projects/patch/)
-  - [GNU make](https://www.gnu.org/software/make/)
-  - [GNU dbm](https://www.gnu.org.ua/software/gdbm/) (gdbm)
-  - [Debian fakeroot](https://salsa.debian.org/clint/fakeroot)
-  - [GNU Readline Library](https://tiswww.cwru.edu/php/chet/readline/rltop.html)
-  - [GNU Tar](https://www.gnu.org/software/tar/)
+- Alpine packages and statically linked components: see [licenses and corresponding sources](LICENSES/README.md). Each image includes its exact package inventory, license texts, Alpine build recipes, and source archives under `/usr/share/sqlite3/licensing/`.

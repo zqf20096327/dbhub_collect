@@ -1,212 +1,179 @@
-<div align="center">
+<p align="center">
+  <img src="docs/media/banner.svg" width="100%" alt="CineTrack">
+</p>
 
-  <img src="https://raw.githubusercontent.com/vamshir21/CineTrack/main/frontend/public/favicon.ico" width="84" alt="CineTrack Logo" style="border-radius: 20%;" />
+<h1 align="center">Start on your laptop. Pick up on your TV.</h1>
 
-  # CineTrack 4.0
-  ### *The Netflix of Local Media & LAN Streaming.*
+<p align="center">
+  CineTrack turns your Ubuntu laptop into a media server for your home.<br>
+  Watch your own movies and shows on Android TV or in a browser, with a separate list and viewing history for each profile.
+</p>
 
-  **A production-grade, privacy-first media center and home streaming platform that transforms your offline movie and TV collection into a multi-device Netflix experience across phones, tablets, smart TVs, and desktop.**
+<p align="center">
+  <a href="https://github.com/vamshir21/CineTrack/releases/download/v5.0.0/cinetrack_5.0.0_all.deb"><img src="docs/media/ubuntu.svg" width="40%" alt="Download CineTrack 5.0.0 for Ubuntu (.deb)"></a>
+  &nbsp;
+  <a href="https://github.com/vamshir21/CineTrack/releases/download/v5.0.0/CineTrack-TV-3.2.1.apk"><img src="docs/media/android-tv.svg" width="40%" alt="Download CineTrack TV 3.2.1 for Android TV (.apk)"></a>
+</p>
 
-  <p align="center">
-    <a href="https://github.com/vamshir21/CineTrack/releases/tag/v4.0.0"><img src="https://img.shields.io/badge/Release-v4.0.0-E50914?style=for-the-badge&logo=netflix&logoColor=white" alt="Release"></a>
-    <a href="https://github.com/vamshir21/CineTrack/actions"><img src="https://img.shields.io/badge/Tests-41%2F41%20Passing-brightgreen?style=for-the-badge&logo=githubactions&logoColor=white" alt="Tests"></a>
-    <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React"></a>
-    <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI"></a>
-    <a href="https://www.videolan.org/"><img src="https://img.shields.io/badge/VLC-libVLC%20Engine-FF8800?style=for-the-badge&logo=vlcmediaplayer&logoColor=white" alt="VLC"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License"></a>
-  </p>
+<p align="center">
+  <a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp;
+  <a href="#tour">Tour</a> &nbsp;·&nbsp;
+  <a href="#tv-remote">TV remote</a> &nbsp;·&nbsp;
+  <a href="#faq">FAQ</a> &nbsp;·&nbsp;
+  <a href="https://github.com/vamshir21/CineTrack/releases/tag/v5.0.0">Release notes</a>
+</p>
 
-  <p align="center">
-    <a href="#-downloads"><strong>Download</strong></a> •
-    <a href="#-ui-showcase"><strong>UI Showcase</strong></a> •
-    <a href="#-features"><strong>Features</strong></a> •
-    <a href="#-why-cinetrack"><strong>Why CineTrack?</strong></a> •
-    <a href="#-lan-streaming--mdns"><strong>LAN & Mobile</strong></a> •
-    <a href="#-architecture"><strong>Architecture Guide</strong></a> •
-    <a href="#-shortcuts"><strong>Shortcuts</strong></a>
-  </p>
+![CineTrack on Android TV with a featured title and a row of movies](docs/screenshots/android-tv-home.png)
 
-</div>
+<p align="center">
+  <a href="https://github.com/vamshir21/CineTrack/releases"><img alt="Latest GitHub release" src="https://img.shields.io/github/v/release/vamshir21/CineTrack?color=d7082a&amp;label=release"></a>
+  <a href="https://github.com/vamshir21/CineTrack/releases"><img alt="Total release asset downloads" src="https://img.shields.io/github/downloads/vamshir21/CineTrack/total?color=394457"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-394457"></a>
+</p>
 
----
+**New in [v5.0.0](CHANGELOG.md)** · Install the Ubuntu server with APT, browse the library with your TV remote, and switch audio or adjust captions during playback. The server and TV app have independent version numbers.
 
-> [!IMPORTANT]
-> **Dual Playback Engine & 100% Privacy:** CineTrack never sends your files to external servers or requires a third-party account. On the host desktop, it decodes directly via native **libVLC hardware acceleration** with zero transcoding. Across your Wi-Fi network (phones, tablets, TVs), it streams via **HTTP 206 byte-range streaming** with on-the-fly audio remuxing and dynamic WebVTT subtitle extraction.
+## Quick start
 
----
+![Media folders connect to the Ubuntu server, which streams over home Wi-Fi to Android TV and web browsers](docs/media/network.svg)
 
-## 📥 Downloads
+### 1. Start the server
 
-CineTrack is distributed as ready-to-run source archives:
-
-| Version | Engine & Stack | Key Highlights | Direct Download |
-| :--- | :--- | :--- | :---: |
-| 🚀 **CineTrack 4.0** <br>*(Latest Release)* | React 19 · FastAPI · libVLC · HTTP 206 | **LAN Streaming & mDNS (`cinema.local`)**, **Multi-Profile System with Kids Isolation**, **2104 Admin PIN Protection**, **Rich Netflix-Grade Web Media Player** (audio & WebVTT track switcher, double-tap seek, scrub preview, end-credits countdown), **Mobile Responsive UI** (bottom nav, auto-landscape), **Zero-Clipping Adaptive Rails** | [**⬇️ Download v4.0.0 (.zip)**](https://github.com/vamshir21/CineTrack/archive/refs/tags/v4.0.0.zip) |
-| 🌟 **CineTrack 3.0** <br>*(Previous)* | React 19 · FastAPI · libVLC | Upcoming Theaters/OTT Hub with Global Stream Finder, Franchise Binge Rails, Cast & Crew Filmography Hub, Mood-Based Vibe Selector & Shuffle, Rotten Tomatoes & IMDb Ratings, Light Mode & Theme Toggle | [**⬇️ Download v3.0.0 (.zip)**](https://github.com/vamshir21/CineTrack/archive/refs/tags/v3.0.0.zip) |
-| 📦 **CineTrack 2.0** <br>*(Classic)* | React 19 · FastAPI · libVLC | Complete Netflix-style rebuild, Top 10 rail, 4K badges, Play Something, Library Stats, Permanent Deletion controls | [**⬇️ Download v2.0.0 (.zip)**](https://github.com/vamshir21/CineTrack/archive/refs/tags/v2.0.0.zip) |
-
----
-
-## 🖼️ UI Showcase
-
-<div align="center">
-
-### 1. Cinematic Hero Banner & Adaptive Netflix Rails
-*Full-width dynamic backdrop slideshow with focal positioning, smooth gradient overlays, carousel dots, and responsive horizontal rails.*
-
-<img src="https://github.com/user-attachments/assets/4f38542f-f2a4-4d6a-80ac-d5f5d4dcc9ba" width="100%" alt="CineTrack - Hero Banner & Browse Experience" />
-
-<br><br>
-
-### 2. Netflix-Style Expanded Hover Cards & Top 10 Rail
-*Smooth Framer Motion scale-up positioned directly over the hovered card with zero vertical clipping on Continue Watching, metadata previews, action triggers, and authentic outlined Top 10 numbers.*
-
-<img src="https://github.com/user-attachments/assets/1afd20f9-03a0-49c3-ba4d-179724d09c86" width="100%" alt="CineTrack - Hover Cards & Top 10 Numbered Rail" />
-
-<br><br>
-
-### 3. Pro Web Player with Track Switcher & End-Credits Countdown
-*Full-featured HTML5 web video suite with centered controls, audio track switcher, WebVTT subtitle switcher, draggable timeline with hover preview tooltip, next episode button, and end-credits countdown.*
-
-<img src="https://github.com/user-attachments/assets/5c8e44de-5f6b-4d8f-951d-3686480e2d70" width="85%" alt="CineTrack - Video Playback Rig & Next Episode Countdown" />
-
-<br><br>
-
-### 4. Executive Library Dashboard & Storage Management
-*Glassmorphism metric cards displaying total storage in GB, hours watched, title counts, in-library search/sort, and disk-level permanent file deletion.*
-
-<img src="https://github.com/user-attachments/assets/65ba90a9-21c8-4c6a-8578-9031e9291cd9" width="100%" alt="CineTrack - Library Stats Dashboard & Storage Management" />
-
-</div>
-
----
-
-## ⚡ Why CineTrack?
-
-| Capability | **CineTrack 4.0** | **Generic Media Players (VLC / MPV)** | **Heavy Media Servers (Plex / Jellyfin)** |
-| :--- | :---: | :---: | :---: |
-| **Streaming Platform UX** | **Authentic Netflix Quality** | Basic File Player | Generic Web UI |
-| **Local Desktop Playback** | **Direct libVLC Hardware GPU** | Direct Player | Browser Video / Transcoded HLS |
-| **LAN & Mobile Streaming** | **HTTP 206 Partial Content + mDNS** | Streaming Wizard (Complex) | Heavy Server Transcoder |
-| **Privacy & Accounts** | **100% Offline / Zero Account** | 100% Offline | Account & Cloud Dependencies |
-| **Multi-User Profiles** | **Yes (Avatars, Kids Mode Isolation)** | No | Cloud Account Dependent |
-| **Admin Protection** | **2104 PIN Protection on Deletion/Config** | None | Role Perms |
-| **Automatic Next Episode** | **Yes (Settings-Driven Countdown)** | Manual / Playlist | Yes |
-| **Discovery & Ratings** | **RT (🍅 Critic / 🍿 Popcorn), IMDb, Vibes** | None | Add-ons Required |
-| **Device Flexibility** | **Mobile Bottom Nav, Auto-Landscape** | Desktop Only | App Store Downloads |
-
----
-
-## ✨ Core Features
-
-### 🚀 LAN Streaming & Multi-Device Freedom (New in v4.0)
-* **Zero-Config mDNS Network Name:** Access your library on any device at **`http://cinema.local:8088`** without memorizing IP addresses.
-* **Dual Playback Engine:**
-  * **Local Host (Ubuntu):** Direct libVLC bitstream hardware acceleration with 0% transcoding overhead.
-  * **LAN & Remote Devices:** HTTP 206 Range-Request video streaming with on-the-fly FFmpeg AAC audio remuxing and dynamic WebVTT subtitle extraction.
-* **Mobile & Tablet Optimized:**
-  * Auto-fullscreen and auto-landscape orientation lock on mobile devices.
-  * Mobile double-tap gestures: double-tap left seeks -10s; double-tap right seeks +10s with ripple animations.
-  * Sticky Mobile Bottom Navigation bar (`MobileBottomNav.tsx`).
-* **Netflix-Grade Web Media Player:**
-  * Centered large play/pause suite.
-  * Interactive scrub bar with hover timecode tooltip and video thumbnail preview.
-  * Real-time audio and subtitle track selector dialog.
-  * End-credits countdown popup with configurable threshold and next-episode button.
-
-### 🛡️ Profiles, Kids Mode & Admin PIN 2104 Security (New in v4.0)
-* **Multi-User Profiles:** Independent Continue Watching rows and watchlists for each household member.
-* **Kids Mode Isolation:** Automatic certification filtering (`G`, `PG`, `TV-Y`, `TV-Y7`, `TV-G`), hiding mature and R-rated content.
-* **Admin PIN Safeguards (`2104`):** Only authenticated admins can permanently delete files from disk, rescan media, or modify system settings. Non-admin users have read-only streaming access.
-
-### 🌟 Discovery, Filmography & Multi-Source Ratings
-* **Upcoming In-Theaters & OTT Hub:** Full-screen explorer for anticipated theater and digital streaming releases with release countdowns and universal stream finder.
-* **Franchise & Movie Saga Rails:** Automatic grouping of cinematic universes (*The Hunger Games*, *Harry Potter*, *Star Wars*) in chronological watch order.
-* **Actor & Director Filmography Hub:** Click any cast member to see local titles ready to play alongside external works tagged with legal streaming badges (Netflix, Prime, Disney+, Apple TV).
-* **"Surprise Me by Vibe" Mood Selector:** Curated mood rails (*Mind-Benders*, *Adrenaline Rush*, *Crime Thriller*, *Action*, *Feel-Good*, *Dystopian*) with slot-machine shuffle modal.
-* **Rotten Tomatoes & IMDb Ratings:** Side-by-side critic score (🍅), audience popcorn score (🍿), and IMDb score.
-
----
-
-## ⌨️ Desktop & Player Keyboard Shortcuts
-
-| Key | Action | Context |
-| :---: | :--- | :--- |
-| <kbd>Space</kbd> | Play / Pause video | Video Player |
-| <kbd>F</kbd> | Toggle Fullscreen | Video Player |
-| <kbd>M</kbd> | Toggle Mute | Video Player |
-| <kbd>←</kbd> / <kbd>→</kbd> | Seek Backward / Forward 5s | Video Player |
-| <kbd>J</kbd> / <kbd>L</kbd> | Seek Backward / Forward 10s | Video Player |
-| <kbd>N</kbd> | Play Next Episode | Video Player (Series) |
-| <kbd>S</kbd> | Audio & Subtitle Track Menu / "Play Something" | Video Player / Global |
-| <kbd>/</kbd> | Focus Library Search | Global |
-| <kbd>Esc</kbd> | Close Modal / Exit Player | Global |
-
----
-
-## 🚀 Quick Start (Ubuntu Linux)
-
-### 1. Prerequisites
-Ensure you have Python 3.10+, Node.js 18+, and VLC installed:
-```bash
-sudo apt update && sudo apt install -y python3 python3-venv nodejs npm vlc ffmpeg curl avahi-daemon avahi-utils
-```
-
-### 2. Clone & Setup
-```bash
-git clone https://github.com/vamshir21/CineTrack.git
-cd CineTrack
-
-# Run the automated installer
-chmod +x install.sh launch-cinetrack.sh
-./install.sh
-```
-
-### 3. TMDB API Key Setup
-Get a free API key from [The Movie Database (TMDB)](https://www.themoviedb.org/settings/api):
-```bash
-cp .env.example .env
-nano .env
-# Set: TMDB_API_KEY=your_tmdb_v3_key
-```
-
-### 4. Launch CineTrack
-```bash
-./launch-cinetrack.sh
-```
-* **Local Desktop:** Open [**`http://localhost:8088`**](http://localhost:8088)
-* **LAN Devices:** Open [**`http://cinema.local:8088`**](http://cinema.local:8088) or `http://<YOUR_IP>:8088`
-
----
-
-## 📖 In-Depth Engineering Documentation
-
-For a comprehensive, byte-level architectural breakdown of every layer of CineTrack 4.0, read the official guide:
-👉 [**Master Architecture & Developer Guide**](docs/MASTER_ARCHITECTURE_GUIDE.md)
-
----
-
-## 🧪 Automated Testing
-
-CineTrack includes an automated unit & regression test suite:
+Download the [Ubuntu installer](https://github.com/vamshir21/CineTrack/releases/download/v5.0.0/cinetrack_5.0.0_all.deb) and run these commands in the download folder. The package targets **Ubuntu 26.04** with the **Universe** repository enabled and includes the web app.
 
 ```bash
-# Run all 41 unit, deletion, LAN, and profile tests
-./venv/bin/python -m unittest discover tests
+sudo apt update
+sudo apt install ./cinetrack_5.0.0_all.deb
+cinetrack
 ```
 
-Expected output:
-```text
-Ran 41 tests in 22.091s
-OK
-```
+You can also launch **CineTrack** from the applications menu. Keep the laptop awake and the app open while another device is watching.
 
----
+### 2. Add movies and shows
 
-## 📄 License
+Choose an administrator profile and open **Settings → Media Folders**. For posters and descriptions, first add a TMDB key under **Settings → The Movie Database (TMDB) Integration**. Then add your folders and select **Scan Media Library**. CineTrack indexes the files where they are.
 
-Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more information.
+### 3. Choose a screen
 
-<div align="center">
-  <sub>Built with ❤️ by <a href="https://github.com/vamshir21">vamshir21</a></sub>
-</div>
+Open **Settings → Stream on Phone & TV** on the laptop. Connect your other devices to the same home network.
+
+| Screen | How to watch |
+| --- | --- |
+| Android TV 8.0 or later | [Download the APK](https://github.com/vamshir21/CineTrack/releases/download/v5.0.0/CineTrack-TV-3.2.1.apk) and [install it on the TV](docs/ANDROID_TV.md#install-and-connect). Select the discovered server. If it doesn't appear, enter the LAN address shown on the laptop. |
+| Phone or tablet | Scan the QR code with your camera to open the web player. |
+| Another computer | Open [cinema.local:8088](http://cinema.local:8088) or use the displayed LAN address and port. |
+| Ubuntu laptop | Play locally with VLC or select the browser player in Settings. Press **F11** for fullscreen. |
+
+**Can't connect?** [Check the server and network](TROUBLESHOOTING.md#tv-or-phone-cannot-find-the-server).
+
+**Already using CineTrack?** [Read the upgrade notes](TROUBLESHOOTING.md#upgrading) · [Download SHA-256 checksums](https://github.com/vamshir21/CineTrack/releases/download/v5.0.0/SHA256SUMS)
+
+## Tour
+
+### Resume on another screen
+
+Pause an episode on the laptop. Choose the same profile on the TV and press **OK** on the title in **Continue Watching**. Each profile has its own progress and **My List**, so someone else can start the same series from episode one.
+
+| Ubuntu desktop | Android TV |
+| :---: | :---: |
+| [![CineTrack desktop library with a featured film and posters](docs/screenshots/hero_home.jpg)](docs/screenshots/hero_home.jpg) | [![Android TV series details with language options and episode summaries](docs/screenshots/android-tv-details.png)](docs/screenshots/android-tv-details.png) |
+| Browse posters and manage folders. | Browse seasons and choose an episode. |
+
+### Find something for tonight
+
+On the desktop, **Surprise Me by Vibe** narrows the choices by mood. On TV, **Surprise me** opens an unwatched suggestion so you can read the synopsis before starting it.
+
+<details>
+<summary><strong>See library statistics, the next-episode prompt and TV startup animation</strong></summary>
+
+#### Library statistics
+
+![Library dashboard with title counts, storage use and watch time](docs/screenshots/library_stats.jpg)
+
+#### Next episode
+
+![Countdown with Play Now and Watch Credits actions](docs/screenshots/player_upnext.png)
+
+#### TV startup preview
+
+![CineTrack animated wordmark](tv/CineTrack-intro.gif)
+
+The startup sound can be turned off under **Settings → Playback** on the TV.
+
+</details>
+
+## TV remote
+
+| During playback | Action |
+| :--- | :--- |
+| <kbd>OK</kbd> | Pause or resume |
+| <kbd>←</kbd> &nbsp; <kbd>→</kbd> | Skip back or forward 10 seconds |
+| <kbd>↑</kbd> | Choose audio, subtitles and caption appearance |
+| <kbd>↓</kbd> | Change quality, playback speed or picture size |
+| <kbd>Back</kbd> | Close an open menu, or return from playback to Home |
+
+**On Home**, press Left at the first card to open navigation. Right returns to your selected card. Up and Down change rows, and Right stops at the last title.
+
+[Android TV setup and controls](docs/ANDROID_TV.md) · [Troubleshooting](TROUBLESHOOTING.md)
+
+## FAQ
+
+<details>
+<summary><strong>Does the laptop need to stay on?</strong></summary>
+
+Yes. The Ubuntu app runs the server and reads your media files. Closing it or putting the laptop to sleep interrupts streaming. Keep external drives mounted while watching.
+
+</details>
+
+<details>
+<summary><strong>Where are my files and viewing history stored?</strong></summary>
+
+Your videos stay in the folders you select. CineTrack stores its SQLite database, artwork and stream cache under `~/.cinetrack/` on the laptop. Online metadata lookups contact external services. Back up the data directory before upgrading.
+
+</details>
+
+<details>
+<summary><strong>Why does a video play on the laptop but buffer on TV?</strong></summary>
+
+Local VLC playback and the TV's decoder support different formats. CineTrack can use FFmpeg on the laptop to convert a stream. Try **Down → Playback Options → 720p** and check both Wi-Fi quality and laptop CPU usage. Some image-based subtitles cannot be converted to text.
+
+</details>
+
+<details>
+<summary><strong>Can I use CineTrack outside my home?</strong></summary>
+
+CineTrack is designed for a trusted home network. Its server uses HTTP and listens on the laptop's network interfaces. Keep it off the public internet. Profiles organize viewing activity and do not provide network access control.
+
+</details>
+
+<details>
+<summary><strong>How does CineTrack fit alongside other media centers?</strong></summary>
+
+CineTrack pairs an Ubuntu desktop player and server with a native Android TV app and a browser player. If your setup calls for something else, compare the projects by the devices and playback paths you need.
+
+| If you need… | Explore |
+| --- | --- |
+| Dedicated clients for devices such as Roku, iOS and webOS | [Jellyfin's client catalog](https://jellyfin.org/downloads/) |
+| A server with a documented remote access workflow | [Plex Remote Access](https://support.plex.tv/articles/200289506-remote-access/) |
+| A TV interface for local video, music, photos and games | [Kodi's media center](https://kodi.tv/about/) |
+
+</details>
+
+## Development
+
+| Guide | What's inside |
+| --- | --- |
+| [Build from source](docs/DEVELOPMENT.md) | Ubuntu setup, React development, Debian packaging and TV signing |
+| [Architecture](docs/MASTER_ARCHITECTURE_GUIDE.md) | FastAPI, SQLite, VLC, FFmpeg, Compose and Media3 playback paths |
+| [Remote navigation check](docs/DEVELOPMENT.md#remote-navigation-check) | Reproduce rapid scrolling, row boundaries and sidebar focus on Android TV |
+| [Changelog](CHANGELOG.md) | Release history and upgrade notes |
+
+### Where to help next
+
+- **Device coverage** — share your TV model, Android version, file format and playback results. The [release checks](docs/ANDROID_TV.md#release-checks) cover emulated navigation.
+- **Ubuntu installation** — report fresh-install results and any missing dependencies with your Ubuntu version.
+- **Accessibility** — suggest improvements to caption readability, focus contrast and remote navigation.
+
+Read the [contribution guide](CONTRIBUTING.md), [report a bug](https://github.com/vamshir21/CineTrack/issues/new?template=bug.yml) or [propose a feature](https://github.com/vamshir21/CineTrack/issues/new?template=feature.yml).
+
+CineTrack is available under the [MIT License](LICENSE).

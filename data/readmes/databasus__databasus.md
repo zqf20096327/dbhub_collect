@@ -9,6 +9,7 @@
   [![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
   [![MariaDB](https://img.shields.io/badge/MariaDB-003545?logo=mariadb&logoColor=white)](https://mariadb.org/)
   [![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+  [![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
   <br />
   [![Apache 2.0 License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
   [![Docker Pulls](https://img.shields.io/docker/pulls/databasus/databasus?color=brightgreen)](https://hub.docker.com/r/databasus/databasus)
@@ -120,11 +121,13 @@ Databasus performs a real restore to confirm backups are usable, not just intact
 
 ### 💾 **Supported databases**
 
-- **PostgreSQL**: 12 to 19 (logical), 17 to 19 (physical)
-- **MySQL**: 5.7, 8.0, 8.4, 9 and 26 (logical only)
-- **MariaDB**: 5.5, 10, 11, 12 and 13 (logical only)
-- **MongoDB**: 4.2+, 5, 6, 7, 8 and 9 (logical only)
+- **PostgreSQL**: 12 to 16 (logical), 17 to 19 (logical and physical)
+- **MySQL**: 5.7, 8.0, 8.4, 9 and 26
+- **MariaDB**: 5.5, 10, 11, 12 and 13
+- **MongoDB**: 4.2+, 5, 6, 7, 8 and 9
+- **SQLite**: 3
 - **Managed PostgreSQL**: [Neon](https://databasus.com/faq/neon) and [Supabase](https://databasus.com/faq/supabase)
+- **Files and directories**: when something next to the database also needs a backup, such as code or configs
 
 ### 🐳 **Self-hosted & secure**
 
@@ -292,7 +295,7 @@ To provision an account without signing up in the browser, for example from a de
 docker exec -it databasus ./main --create-user --email="ops@example.com" --password="YourSecurePassword123" --role=admin
 ```
 
-`--role` is `admin` or `member`, the password needs at least 8 characters, and `--name` optionally sets the display name. On an instance that holds no account yet, the first account must use `--role=admin` and administers the instance. Running the command again for the same account changes nothing, so a deployment can run it on every rollout; rotate the password with `--new-password`.
+`--role` is `admin` or `member`, the password needs at least 8 characters, and `--name` optionally sets the display name. On an instance that holds no account yet, the first account must use `--role=admin` and administers the instance. To change the password, use `--new-password`.
 
 ### 💾 Backing up Databasus itself
 
@@ -327,6 +330,14 @@ Before each release, Databasus runs automated checks to reduce the risk of vulne
 In addition to these release checks, Databasus is regularly audited by penetration testers and AI security tools. Report vulnerabilities privately using [SECURITY.md](https://github.com/databasus/databasus?tab=security-ov-file#readme); security reports take priority.
 
 Fixed vulnerabilities are published as advisories, with CVEs where assigned, on the [repository's Security page](https://github.com/databasus/databasus/security). A public advisory history shows a reliable product that is actively maintained and hardened by real-world use. Every advisory on that page is a hole that was found and closed before attackers got to it. Unaudited tools have nothing to publish, which does not mean they have nothing to fix: nobody has looked yet.
+
+### S3 Object Lock requirements
+
+Set days only on a bucket with Object Lock enabled and no default retention. Databasus verifies irreversible COMPLIANCE on each version from upload initiation. Leave days empty to inherit bucket rules without checking a minimum until removal. Pause uploads and connection tests and let pending writes finish before changing defaults. A change between inspection and creation can override the intended protection.
+
+Allow configuration and retention reads, retention writes and version reads. Cleanup also needs version listing, deletion and legal hold checks. If you set a minimum number of days and Databasus cannot tell whether S3 stored the object, the write fails and cleanup stays pending. With days empty, Databasus can retry after a lost response and succeed. Test files can remain after a lost response, under protection or when a replaceable file cannot be deleted safely. Remove them after expiry.
+
+Before upgrading, reconcile all files and pending deletions with the current destination. Earlier changes cannot be reconstructed and matching versions in the wrong bucket could be permanently deleted. Migration records the current destination for existing files and pending deletions with no address history.
 
 ---
 

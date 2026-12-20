@@ -72,8 +72,13 @@ walkthrough is in [`docs/QUICKSTART.md`](docs/QUICKSTART.md).
 - What's stripped before anything is kept, in the memories and in that conversation text:
   credentials in recognisable shapes (API keys, tokens, private keys, passwords in URLs, a
   value after a name like `password=` or `api_key:`), and most passwords named in a sentence
-  ("my wifi password is …", "the PIN is …"): the value goes, the sentence stays. Not every
+  ("my wifi password is …", "the PIN is …"), and door, lock, lockbox, gate, alarm, keypad,
+  garage and backup codes given with their digits ("the gate code is #1234"): the value
+  goes, the sentence stays. Memories saved before a release that widens this keep their
+  words; older conversation text and the last exchange read back redacted. Not every
   secret has a shape, so don't paste things you wouldn't want kept.
+  This covers credentials only. Email addresses, phone numbers and other contact details
+  aren't removed: they're kept if you or your AI save them, and you can forget any memory.
 - It doesn't read or change your CLAUDE.md files or Claude Code's own auto memory
   (MEMORY.md), so they run side by side. A committed CLAUDE.md stays the place for rules
   your team shares through git.
@@ -117,7 +122,7 @@ Once installed it runs on its own. A few commands are worth knowing:
 counterparts dashboard          # look at the memory in your browser
 counterparts ask "..."          # ask the memory a question
 counterparts scope . --off      # don't remember this directory
-counterparts export --out <dir> --passphrase <secret>   # an encrypted copy of everything
+counterparts export --out <dir>                         # an encrypted copy of everything (asks for a passphrase)
 counterparts --help             # the rest
 ```
 

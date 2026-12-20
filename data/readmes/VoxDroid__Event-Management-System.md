@@ -1,227 +1,114 @@
-# EMS - Event Management System
-
 <div align="center">
-  <img width="500px" src="https://raw.githubusercontent.com/VoxDroid/Event-Management-System/main/assets/icon/EMS_Icon.png">
+  <img width="160" src="assets/icon/EMS_Icon.png" alt="EMS Logo">
+  <h1>EMS — Event Management System</h1>
+  <p>Open-source PHP event scheduling, conflict-checked facility management, RBAC, and interactive calendar platform.</p>
+  <p>
+    <a href="https://voxdroid.github.io/Event-Management-System/">Live Showcase</a>
+    &middot;
+    <a href="https://github.com/VoxDroid/Event-Management-System/releases">Releases</a>
+    &middot;
+    <a href="CHANGELOG.md">Changelog</a>
+    &middot;
+    <a href="LICENSE">MIT License</a>
+  </p>
 </div>
 
-<div align="center">
-  <img alt="GitHub all releases" src="https://img.shields.io/github/downloads/VoxDroid/Event-Management-System/total?style=flat-square&svg=true">
-  <img alt="GitHub repo size" src="https://img.shields.io/github/repo-size/VoxDroid/Event-Management-System?style=flat-square&svg=true">
-  <img alt="Last Commit" src="https://img.shields.io/github/last-commit/VoxDroid/Event-Management-System?style=flat-square&svg=true">
-  <img alt="License" src="https://img.shields.io/github/license/VoxDroid/Event-Management-System?style=flat-square&svg=true">
-</div>
+## Overview
 
-<p align="center">
-  <a href="https://ko-fi.com/O4O6LO7Q1" target="_blank">
-    <img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="ko-fi" style="border: 0;">
-  </a>
-</p>
+**EMS v2.2.2** keeps its lightweight, zero-framework **PHP 8.2+ / PDO (SQLite, MySQL, PostgreSQL) / Apache & Nginx** stack while delivering end-to-end security hardening, RFC 5545 iCalendar compliance, WCAG AA / 1.4.11 accessibility, and 100% PCOV test coverage:
 
-## Introduction
+- **Apple HIG Neutral UI & Accessibility:** Self-hosted **JetBrainsMono Nerd Font**, frosted translucent glass navigation, three WCAG AA monochrome themes (`Graphite` Obsidian, `Paper` Alabaster, `Nordic` Titanium), global `:focus-visible` outlines, `forced-colors` support, `prefers-reduced-motion` compliance, skip-to-content navigation, zero emojis, and zero Bootstrap/jQuery bloat.
+- **Studio-Lit 3D & Precision Blender Iconography:** 3D satin-aluminum hexagonal emblem with brushed titanium outline ring plus 18 optically centered, continuous-spline SF-Symbols-grade in-app icons rendered reproducibly via `scripts/blender/render_icons.py` using the in-repo reference asset.
+- **Conflict-Free Facility Scheduling:** Transactional server-side overlap checks with explicit status state-machine enforcement (`pending -> active/denied`, `active -> ongoing/denied/completed`, `ongoing -> completed`) and real-time `/api/conflict` validation.
+- **Interactive Calendar & RFC 5545 iCal Export:** Month grid with midnight-safe half-open boundaries and compliant `.ics` export (`/calendar.ics`) with UTC `DTSTART`/`DTEND`, mandatory `DTSTAMP`, backslash-first escaping, and UTF-8-safe 75-octet line folding.
+- **Defense-in-Depth Security:** Constant-time login verification, SHA-256 hashed password reset tokens with uniform out-of-band `/recover` responses, CSRF token rotation on authentication and `POST`-only admin mutations/backups, `current_password` re-authentication on profile updates, strict CSP (`object-src 'none'`, zero inline styles/scripts), `Permissions-Policy`, `COOP`, HSTS, and strict `.env` / SQLite path validation.
+- **100% Line, Method & Class Coverage:** 25 PHPUnit 11 tests (1,421 assertions) running in randomized order (`executionOrder="random"`, `UTC`) covering 100.00% of `src/` classes, methods, and lines via PCOV, including SQLi/wildcard/XSS tests and a 500-event scheduling stress test.
 
-EMS (Event Management System) is an open-source platform designed to streamline event organization and facility management. It offers a user-friendly, centralized solution for scheduling events, managing event details, and fostering community engagement through interactive features. Built with PHP and compatible with modern web servers and databases, EMS is ideal for organizations, communities, or individuals looking to manage events efficiently.
+## Screenshots
 
-## Features
+| Event Operations (Graphite) | Facility Calendar (Paper) | Administration Console (Nordic) |
+| :---: | :---: | :---: |
+| ![Dashboard Graphite](assets/preview/dashboard_graphite.png) | ![Calendar Paper](assets/preview/calendar_paper.png) | ![Admin Nordic](assets/preview/admin_nordic.png) |
 
-- **Event Data Management:** Store and manage event details such as date, time, location, and facilities in a centralized database.
-- **Online Event Scheduling:** Schedule events seamlessly through an intuitive web interface.
-- **Interactive Calendar:** View scheduled events and check facility availability with a dynamic calendar system.
-- **User Profiles:** Create and customize user profiles with personalized settings and preferences.
-- **Event Request and Approval Workflow:** Users can submit event requests, which admins can approve or deny with remarks.
-- **Comment and Feedback System:** Engage with events through comments, likes, and dislikes, fostering interaction between users and organizers.
-- **User Management:** Admins can manage user roles, permissions, and event approvals.
-- **Security Features:** Includes secure login, password reset, user registration, and data protection mechanisms.
-- **Event Status Tracking:** Monitor events through statuses like ongoing, approved, pending, completed, or denied.
-- **Responsive Design:** Accessible on various devices with a modern, responsive interface.
+## Directory Structure
 
-## Prerequisites
+```text
+Event-Management-System/
+├── bin/ems                     # CLI utility (init [--seed-demo], sync, backup, stats)
+├── config/app.php              # Environment-driven configuration loader & validator
+├── database/migrations/        # Portable SQLite / MySQL / PostgreSQL schema reference
+├── public/                     # Web root (index.php, .htaccess, assets/css, fonts, icons, js)
+├── scripts/blender/            # Reproducible headless Blender icon pipeline & reference source
+├── src/                        # PSR-4 VoxDroid\EMS\ services and HTTP Router (100% covered)
+├── templates/                  # Server-rendered PHP views (strict CSP, zero inline styles)
+├── tests/                      # PHPUnit 11 unit, integration, security & stress suites
+└── assets/                     # Brand icon and 2x Retina preview screenshots
+```
 
-Before installing EMS, ensure your system meets the following requirements:
+## Quick Start
 
-- **Operating System:** Windows, macOS, Linux, or any modern OS.
-- **Web Server:** Apache (with `mod_rewrite`), Nginx, or equivalent.
-- **Database:** MySQL 5.7+, PostgreSQL 10+, or equivalent.
-- **PHP:** Version 7.4 or higher (8.0+ recommended) with extensions:
-  - `pdo_mysql` or `pdo_pgsql`
-  - `mbstring`
-  - `json`
-  - `openssl`
-- **Composer:** For managing PHP dependencies (optional, if using additional packages).
-- **Node.js and npm:** For building front-end assets (if using custom JavaScript or CSS).
-- **Git:** For cloning the repository.
-- **Web Browser:** Latest version of Chrome, Firefox, Safari, or Edge.
+### Prerequisites
 
-## Installation
+- PHP 8.2+ with `pdo_sqlite` (or `pdo_mysql` / `pdo_pgsql`), `mbstring`, `xml`, `json`
+- Composer 2.x
 
-Follow these steps to set up EMS on your local or production server:
+### Run Locally (Zero-Config SQLite)
 
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/VoxDroid/EMS.git
-   cd EMS
-   ```
+```bash
+git clone https://github.com/VoxDroid/Event-Management-System.git
+cd Event-Management-System
+cp .env.example .env
+composer install
+php bin/ems init --seed-demo
+php -S 127.0.0.1:8080 -t public public/index.php
+```
 
-2. **Configure the Web Server:**
-   - Point your web server to the `EMS` directory as the document root.
-   - For Apache, ensure `.htaccess` is enabled and `mod_rewrite` is active.
-   - For Nginx, configure a server block (example configuration available in the [docs](#documentation) section).
+Open `http://127.0.0.1:8080`. Default development accounts (only created when `--seed-demo` is passed in non-production environments):
 
-3. **Set Up the Database:**
-   - Create a database in MySQL or PostgreSQL.
-   - Run the `database_setup.php` script to initialize the database schema:
-     ```bash
-     php database_setup.php
-     ```
-   - Alternatively, import the SQL schema from `database/schema.sql` if provided.
+- **Administrator:** `admin` / `AdminPass!2026`
+- **Organizer:** `elena` / `Organizer!2026`
 
-4. **Configure Database Credentials:**
-   - Copy `db_connection_settings.example.php` to `db_connection_settings.php`:
-     ```bash
-     cp db_connection_settings.example.php db_connection_settings.php
-     ```
-   - Edit `db_connection_settings.php` with your database credentials:
-     ```php
-     <?php
-     define('DB_HOST', 'localhost');
-     define('DB_NAME', 'ems_database');
-     define('DB_USER', 'your_username');
-     define('DB_PASS', 'your_password');
-     ?>
-     ```
+> Never seed demo accounts in production (`APP_ENV=production` rejects `--seed-demo` automatically). Change any development credentials before exposing an instance.
 
-5. **Install Dependencies (if applicable):**
-   - If using Composer for additional PHP packages:
-     ```bash
-     composer install
-     ```
-   - If using npm for front-end assets:
-     ```bash
-     npm install
-     npm run build
-     ```
+### Production (Apache / Nginx + MySQL or PostgreSQL)
 
-6. **Set File Permissions:**
-   - Ensure the web server has write permissions for directories like `uploads/` or `cache/`:
-     ```bash
-     chmod -R 775 uploads cache
-     chown -R www-data:www-data uploads cache
-     ```
+1. Point your virtual host document root to `public/` (`public/.htaccess` enables `mod_rewrite`, disables directory listing/dotfiles, and sets baseline security headers on Apache).
+2. Configure `.env` with `APP_ENV=production`, `DB_DRIVER=mysql` or `DB_DRIVER=pgsql`, non-root credentials, and `APP_TRUSTED_PROXIES` if behind a reverse proxy.
+3. Run `php bin/ems init` to create tables and secondary indexes idempotently.
 
-7. **Access the Application:**
-   - Open your web browser and navigate to `http://your-server/EMS`.
-   - Log in with default credentials:
-     - **Admin:** `username: admin`, `password: admin_password`
-     - **User:** `username: user`, `password: user_password`
-   - Change default passwords immediately after first login.
+## Docker Deployment
 
-## Usage
+Run EMS with zero local PHP setup using the included `Dockerfile` and `docker-compose.yml`:
 
-1. **Logging In:**
-   - Access the EMS URL and log in with your credentials.
-   - Admins have access to user management and event approval features.
+```bash
+# Default zero-config SQLite stack (http://localhost:8080)
+docker compose up -d --build
 
-2. **Creating Events:**
-   - Navigate to the "Create Event" section, fill in details (title, date, duration, facility, etc.), and submit for approval.
-   - Admins will review and approve/deny requests.
+# MySQL 8.4 stack (http://localhost:8081)
+MYSQL_PASSWORD=your_strong_pass MYSQL_ROOT_PASSWORD=your_root_pass \
+  docker compose --profile mysql up -d --build
 
-3. **Managing Events:**
-   - View ongoing, approved, pending, or archived events via the dashboard or respective sections.
-   - Interact with events by liking, disliking, or commenting.
+# PostgreSQL 16 stack (http://localhost:8082)
+POSTGRES_PASSWORD=your_strong_pass \
+  docker compose --profile postgres up -d --build
+```
 
-4. **User Management:**
-   - Admins can edit user roles, reset passwords, or deactivate accounts from the admin panel.
+The container serves `/var/www/html/public` via hardened Apache (`ServerTokens Prod`, `mod_rewrite`, `mod_headers`), runs `php bin/ems init` on startup, and includes a built-in `/api/health` Docker `HEALTHCHECK`.
 
-5. **Calendar View:**
-   - Use the interactive calendar to check event schedules and facility availability.
+## Testing & Verification
 
-## Testing
+```bash
+composer lint
+composer test
+composer test:coverage-gate
+```
 
-EMS includes a basic test suite for core functionalities:
+## Rebuilding Custom Blender Icons
 
-1. **Run Tests:**
-   - If PHPUnit is set up, run:
-     ```bash
-     vendor/bin/phpunit tests
-     ```
-   - Tests cover database connectivity, event creation, and user authentication.
-
-2. **Manual Testing:**
-   - Test event creation, approval workflows, and comment systems manually through the web interface.
-   - Verify responsive design on mobile and desktop browsers.
-
-## Troubleshooting
-
-- **Database Connection Errors:**
-  - Verify credentials in `db_connection_settings.php`.
-  - Ensure the database server is running and accessible.
-- **404 Errors:**
-  - Check web server configuration and `.htaccess` for Apache.
-  - Ensure the correct document root is set.
-- **Permission Issues:**
-  - Confirm the web server user has write access to `uploads/` and `cache/` directories.
-- **Slow Performance:**
-  - Enable caching (e.g., OPCache for PHP).
-  - Optimize database queries or indexes (see `database/optimization.sql` if provided).
-
-For further assistance, contact [izeno.contact@gmail.com](mailto:izeno.contact@gmail.com) or open an issue on [GitHub](https://github.com/VoxDroid/Event-Management-System/issues).
-
-## Contributing
-
-We welcome contributions from the community! To contribute:
-
-1. Fork the repository.
-2. Create a feature branch (`git checkout -b feature/your-feature`).
-3. Commit your changes (`git commit -m "Add your feature"`).
-4. Push to the branch (`git push origin feature/your-feature`).
-5. Open a pull request.
-
-Please read our [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community standards.
-
-## Security
-
-Found a security vulnerability? Please report it responsibly by emailing [izeno.contact@gmail.com](mailto:izeno.contact@gmail.com). Do not disclose vulnerabilities publicly until they are resolved. See [SECURITY.md](SECURITY.md) for our security policy.
-
-## Documentation
-
-Additional documentation is available in the `docs/` directory or online at [GitHub Pages](#) (coming soon). Topics include:
-
-- Web server configuration (Apache/Nginx).
-- Database schema and optimization.
-- API endpoints (planned).
-- Developer setup for contributing.
-
-## Demo Images
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/VoxDroid/Event-Management-System/main/assets/demo_img/Demo1.png">
-  <img src="https://raw.githubusercontent.com/VoxDroid/Event-Management-System/main/assets/demo_img/Demo2.png">
-  <img src="https://raw.githubusercontent.com/VoxDroid/Event-Management-System/main/assets/demo_img/Demo3n.png">
-  <img src="https://raw.githubusercontent.com/VoxDroid/Event-Management-System/main/assets/demo_img/Demo4.png">
-  <img src="https://raw.githubusercontent.com/VoxDroid/Event-Management-System/main/assets/demo_img/Demo5.png">
-  <img src="https://raw.githubusercontent.com/VoxDroid/Event-Management-System/main/assets/demo_img/Demo6.png">
-  <img src="https://raw.githubusercontent.com/VoxDroid/Event-Management-System/main/assets/demo_img/Demo7.png">
-  <img src="https://raw.githubusercontent.com/VoxDroid/Event-Management-System/main/assets/demo_img/Demo8.png">
-  <img src="https://raw.githubusercontent.com/VoxDroid/Event-Management-System/main/assets/demo_img/Demo9.png">
-  <img src="https://raw.githubusercontent.com/VoxDroid/Event-Management-System/main/assets/demo_img/Demo10.png">
-</div>
+```bash
+blender --background --python scripts/blender/render_icons.py
+```
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Contributors
-
-- [@VoxDroid](https://github.com/VoxDroid) - Project Lead
-- [Contribute to become a listed contributor!](CONTRIBUTING.md)
-
-## Contact
-
-For questions, feedback, or support, reach out to:
-
-- **Email:** [izeno.contact@gmail.com](mailto:izeno.contact@gmail.com)
-- **GitHub:** [@VoxDroid](https://github.com/VoxDroid)
-- **Issues:** [GitHub Issues](https://github.com/VoxDroid/Event-Management-System/issues)
-
----
-
-Thank you for using EMS! We look forward to your contributions and feedback.
+Licensed under the [MIT License](LICENSE).

@@ -1,11 +1,11 @@
 {
  "kysely-org/kysely": {
-  "commit_7d": 13,
-  "commit_90d": 193,
-  "rel_ver": "v0.29.9",
-  "rel_pub": "2026-11-12",
-  "rel_days": 34,
-  "rel_n90": 6,
+  "commit_7d": 33,
+  "commit_90d": 282,
+  "rel_ver": "v0.29.10",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 5,
@@ -19,7 +19,7 @@
    "GHSA-wmrf-hv6w-mr66(CVE-2026-32763,high)"
   ],
   "contrib_n": 159,
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "lang": {
    "TypeScript": 95,
    "MDX": 2,
@@ -29,11 +29,26 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "v0.29.10",
+    "d": "2026-12-17",
+    "n": "* `rollback()` throws `AbortedTransactionError` after the database rolled back a controlled transaction, instead of succeeding without sending another rollback. Check `isRolledBack` first. `isAbortedTransactionError` is no longer a type guard. (https://github.com/kysely-org/kysely/pull/2223)\n* `instanceof AbortedTransactionError` no longer matches an aborted PGlite commit, which now rethrows the original database error. Use `isAbortedTransactionError`. (https://github.com/kysely-org/kysely/pull/2266)\nKysely"
+   },
+   {
+    "t": "v0.28.21",
+    "d": "2026-12-17",
+    "n": "* `rollback()` throws `AbortedTransactionError` after the database rolled back a controlled transaction, instead of succeeding without sending another rollback. Check `isRolledBack` first. `isAbortedTransactionError` is no longer a type guard. (https://github.com/kysely-org/kysely/pull/2223)\nKysely now notices when the database ends a transaction on its own. Before, it just kept treating it as active 😬. SQLite marks the original error when a failing statement rolls back the transaction (e.g. `INSERT OR R"
+   },
+   {
+    "t": "v0.30.0-beta.3",
+    "d": "2026-12-05",
+    "n": "You can now use `mysql2/promise`, where in the past it would hang forever since we only supported the callback style of `mysql2` root import.\nWe've got a new `$parseRows` method on query builders, `sql` template tags and `db` that parses result rows with any [Standard Schema](https://standardschema.dev) (zod, valibot, arktype, etc.). The schema's input type is checked against the query's output type at compile-time, and the schema's output type becomes the result type:\n* feat(postgres): support introspectin"
+   },
    {
     "t": "v0.29.9",
     "d": "2026-11-12",
@@ -68,31 +83,22 @@
     "t": "v0.29.6",
     "d": "2026-09-16",
     "n": "#### PostgreSQL 🐘 / SQLite 📘"
-   },
-   {
-    "t": "v0.30.0-beta.2",
-    "d": "2026-09-14",
-    "n": "You can now use `mysql2/promise`, where in the past it would hang forever since we only supported the callback style of `mysql2` root import.\n* feat(postgres): support introspecting materialized views. by @igalklebanov in https://github.com/kysely-org/kysely/pull/2010\n* feat(mysql): support both `mysql2` and `mysql2/promise` in `MysqlDialect`. by @igalklebanov in https://github.com/kysely-org/kysely/pull/1958\n* feat(mysql): add `withNonDefaultDatabases` to support introspection of non-default databases. by "
-   },
-   {
-    "t": "v0.29.5",
-    "d": "2026-08-10",
-    "n": "Hey 👋 \r\n\r\nA small batch of bug fixes. Please report any issues. 🤞😰🤞\r\n\r\nTypeScript 7 is allowing for deeper computations which now cause way more instantiations and wall clock times in various scenarios. We're diving deep into our types and finding optimizations. In this version @koskimas brought some nice wins for builder vs. builder assignability checks.\r\n\r\nWe're also revamping the docs site, working on style, message and usefulness. Swing by our Discord and share your opinions/ideas. We got do"
    }
   ],
   "etag": {
-   "release": "W/\"01cb5ec810e141e31f754fd3cfc0ace448cfdfdfa31f1ec2c6659e3d7bfa4a73\"",
-   "security": "W/\"a977d6cc2d6a3644d8adf8e3c2ca61ad2954a2941b2a65c85703bce73bda1ddc\""
+   "release": "W/\"eba755b32b4bc90ea1f1d862061283f0bee505aa32e10d58c33d57b8db8f94ff\"",
+   "security": "W/\"70496fa8e12e9f0edeaa183e2d29df51450179b4fe148f3cb908250284d63c03\""
   },
   "rel_dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-05",
    "2026-11-12",
    "2026-11-12",
    "2026-11-01",
    "2026-11-01",
    "2026-10-17",
-   "2026-10-17",
-   "2026-09-16",
-   "2026-09-14"
+   "2026-10-17"
   ]
  },
  "apache/curator": {
@@ -100,7 +106,7 @@
   "commit_90d": 2,
   "rel_ver": "apache-curator-5.9.0",
   "rel_pub": "2025-06-26",
-  "rel_days": 538,
+  "rel_days": 542,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -142,7 +148,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.8",
   "rel_pub": "2025-12-02",
-  "rel_days": 379,
+  "rel_days": 383,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -163,20 +169,20 @@
    "Dockerfile": 0,
    "CSS": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "etag": {
-   "security": "W/\"62c4f85b93e510fbece2af0d73f9a9f99a899f801b57762b9b20fff3ad57e676\""
+   "security": "W/\"92ce63087cf619c43d5948c1733e6a3d2f1409d04d995d000b9b04efbb125f9f\""
   },
   "dim_ts": {
-   "security": "20261205"
+   "security": "20261220"
   }
  },
  "long2ice/synch": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": "v0.7.2",
   "rel_pub": "2021-09-18",
-  "rel_days": 1915,
+  "rel_days": 1919,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -190,14 +196,22 @@
    "Makefile": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261220",
+  "etag": {
+   "release": "W/\"1564e7d8b8fb0a2e519ce6f169363ebb4b5f129b0e2112aa826634d0214bb357\""
+  },
+  "rel_dates": [],
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220"
+  }
  },
  "orderbynull/lottip": {
   "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v0.3",
   "rel_pub": "2017-06-27",
-  "rel_days": 3459,
+  "rel_days": 3463,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -220,7 +234,7 @@
   "commit_7d": 0,
   "rel_ver": "v5.0.0-pre.0.20261207012125.fde5b1a57f90",
   "rel_pub": "2026-12-07",
-  "rel_days": 9,
+  "rel_days": 13,
   "rel_n90": 13,
   "rel_pre": false,
   "rel_none": false,
@@ -318,7 +332,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.11.2",
   "rel_pub": "2019-02-20",
-  "rel_days": 2856,
+  "rel_days": 2860,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -354,7 +368,7 @@
  },
  "mvysny/vaadin-on-kotlin": {
   "commit_90d": 11,
-  "commit_7d": 3,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -385,7 +399,7 @@
   "commit_7d": 10,
   "rel_ver": "v12.0.31",
   "rel_pub": "2026-12-03",
-  "rel_days": 13,
+  "rel_days": 17,
   "rel_n90": 19,
   "rel_pre": false,
   "rel_none": false,
@@ -503,7 +517,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.4.5",
   "rel_pub": "2025-01-07",
-  "rel_days": 708,
+  "rel_days": 712,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -524,7 +538,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.3.3",
   "rel_pub": "2026-06-27",
-  "rel_days": 172,
+  "rel_days": 176,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -547,7 +561,7 @@
   "commit_7d": 0,
   "rel_ver": "1.3.0-latest",
   "rel_pub": "2024-04-21",
-  "rel_days": 969,
+  "rel_days": 973,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -569,7 +583,7 @@
   "commit_7d": 5,
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-11-02",
-  "rel_days": 44,
+  "rel_days": 48,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -635,10 +649,10 @@
   "enriched_at": "20260927"
  },
  "ralforion/orionbelt-semantic-layer": {
-  "rel_ver": "v3.1.1",
-  "rel_pub": "2026-11-19",
-  "rel_days": 27,
-  "rel_n90": 13,
+  "rel_ver": "v3.3.1",
+  "rel_pub": "2026-12-08",
+  "rel_days": 12,
+  "rel_n90": 16,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -653,17 +667,20 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261205",
-  "commit_90d": 475,
-  "commit_7d": 50,
+  "enriched_at": "20261220",
+  "commit_90d": 481,
+  "commit_7d": 26,
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261124"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"b713628e5b536cb3b3303d9cc95a42cb8ed94ebc7b46bc0d7008a90563991224\""
+   "release": "W/\"a82caca0e32185af3790aa143d6b25f209d6257f0c988ac0dfc366b950e07867\""
   },
   "rel_dates": [
+   "2026-12-08",
+   "2026-12-07",
+   "2026-11-26",
    "2026-11-19",
    "2026-11-17",
    "2026-11-11",
@@ -676,17 +693,24 @@
    "2026-09-26",
    "2026-09-25",
    "2026-09-24",
-   "2026-09-24",
-   "2026-09-13",
-   "2026-09-11",
-   "2026-09-11",
-   "2026-09-10",
-   "2026-09-10",
-   "2026-09-09",
-   "2026-09-09",
-   "2026-09-09"
+   "2026-09-24"
   ],
   "rel_notes": [
+   {
+    "t": "v3.3.1",
+    "d": "2026-12-08",
+    "n": "- **OBSL's Postgres and MySQL connections no longer hold a transaction, or its locks, between queries.** A DB-API connection starts with auto-commit off, so OBSL's first `SELECT` on a connection opened a transaction that nothing ended, and the connection pool kept it open. On Postgres the connection stayed *idle in transaction* and held a lock on every table it had read, so a `DROP TABLE`, `TRUNCATE` or `ALTER TABLE` from another session, such as a nightly load, waited for as long as OBSL ran. MySQL held a "
+   },
+   {
+    "t": "v3.3.0",
+    "d": "2026-12-07",
+    "n": "| `overrideDatabaseTimezone` has no effect | Remove it from your models; it is still accepted |\n- **The Additional Use Grant says what needs a commercial license.** It said only that embedding OrionBelt in a commercial product, or providing it as part of a commercial service, needs one. It now defines a Commercial Offering: a product or service provided to third parties as part of a commercial activity, paid or free, that includes OrionBelt, needs it to operate, or runs on it, even behind the scenes. It als"
+   },
+   {
+    "t": "v3.2.0",
+    "d": "2026-11-26",
+    "n": "- **Tokens for BI tools.** Under `AUTH_MODE=oidc`, a signed-in user creates a long-lived token for a BI tool that cannot sign in (`POST /v1/auth/tokens`): it acts as that user, with a subset of their scopes (default `obsl:read`), for 90 days by default and at most `TOKEN_MAX_DAYS` (365), and is shown once. Tools send it as their password: REST `Authorization: Bearer`, Flight SQL username `token`, the Postgres protocol over TLS. Revoking it, or its expiry, stops it at once everywhere: REST and Flight check i"
+   },
    {
     "t": "v3.1.1",
     "d": "2026-11-19",
@@ -721,21 +745,6 @@
     "t": "v2.34.0",
     "d": "2026-10-08",
     "n": "- **OBSQL `NOT LIKE` is no longer inverted.** `NOT LIKE 'M%'` returned only the matching rows, and `ILIKE` matched case-sensitively; `BETWEEN`, `NOT BETWEEN` and `NOT IN` are now translated instead of refused (#521). A plain `ORDER BY` puts NULLs last, as Postgres does, also through Dremio federation (#514).\n- **pgwire works with Apache Superset, SQLAlchemy 2.x, psycopg 3 and pgjdbc.** Catalog probes for connect and reflection are answered (#509, #512); parameterised statements are described and binary resu"
-   },
-   {
-    "t": "v2.33.1",
-    "d": "2026-10-02",
-    "n": "## [2.33.1] - 2026-10-02\n\n### Security\n\n- **SPARQL queries can no longer make the server fetch a URL.** rdflib answers a `SERVICE <url>` clause with an outbound HTTP request, so any caller of the SPARQL endpoints could make the API request an arbitrary address, the cloud metadata service included. `SERVICE` is now refused with a 400 before the query runs. `FROM` and `FROM NAMED` are refused too: on a model graph they were ignored, but on a dataset-backed graph rdflib loads each source, a URL or a local path"
-   },
-   {
-    "t": "v2.33.0",
-    "d": "2026-10-02",
-    "n": "- **Compilation is about 2.4x faster on a large model.** Every read of a model's measure namespace rebuilt the synthesized row counts, and one compilation read it hundreds of times: about 30 rebuilds per TPC-DS query. The namespace is now computed once per model per compilation, so a role-expanded copy of the model still gets its own. On the TPC-DS example model and its 40 queries (DuckDB), the mean compile time drops from 5.9 ms to 2.4 ms, the p95 from 18.2 ms to 5.1 ms, and the slowest query (Q83) from 19"
-   },
-   {
-    "t": "v2.32.0",
-    "d": "2026-09-26",
-    "n": "## [2.32.0] - 2026-09-26\n\n### Added\n\n- **Lineage of dimensions, measures, metrics, rules and queries.** A lineage follows references down to the tables: columns (computed columns included), filter and grain columns, the measures and metrics a metric or rule reads, rules a rule references, and for a query its raw `select.fields` columns, `exists` subqueries, and the joins the planner chose, named as declared (with their `pathName`, role-playing joins included), across every leg of a multi-fact query. The API"
    }
   ]
  },
@@ -785,7 +794,7 @@
  "kobsio/klogs": {
   "rel_ver": "v0.19.1",
   "rel_pub": "2026-04-12",
-  "rel_days": 248,
+  "rel_days": 252,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -836,7 +845,7 @@
  "fyonecon/ginlaravel": {
   "rel_ver": "update2023",
   "rel_pub": "2023-11-22",
-  "rel_days": 1120,
+  "rel_days": 1124,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -902,7 +911,7 @@
  "marklogic/java-client-api": {
   "rel_ver": "8.2.0",
   "rel_pub": "2026-09-03",
-  "rel_days": 104,
+  "rel_days": 108,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -923,7 +932,7 @@
  "zhouyangtingwen/ChatGPT-Stacks": {
   "rel_ver": "v1.0.2",
   "rel_pub": "2023-05-07",
-  "rel_days": 1319,
+  "rel_days": 1323,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -973,7 +982,7 @@
  "TheAcharya/csv2notion-neo": {
   "rel_ver": "v2.2.1",
   "rel_pub": "2026-07-27",
-  "rel_days": 142,
+  "rel_days": 146,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1008,7 +1017,7 @@
  "cardmagic/solid-objects-ruby": {
   "rel_ver": "v0.16.0",
   "rel_pub": "2026-09-23",
-  "rel_days": 84,
+  "rel_days": 88,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1044,7 +1053,7 @@
  "driftprogramming/pgxpoolmock": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2021-06-04",
-  "rel_days": 2021,
+  "rel_days": 2025,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1147,7 +1156,7 @@
  "userver-framework/uservice-dynconf": {
   "rel_ver": "v2.15",
   "rel_pub": "2026-03-20",
-  "rel_days": 271,
+  "rel_days": 275,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1168,7 +1177,7 @@
  "kahz12/Grimore-MD": {
   "rel_ver": "v3.3.1",
   "rel_pub": "2026-08-11",
-  "rel_days": 127,
+  "rel_days": 131,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1201,7 +1210,7 @@
  "joaopm33/fundspy": {
   "rel_ver": "v1.1",
   "rel_pub": "2021-05-01",
-  "rel_days": 2055,
+  "rel_days": 2059,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1258,7 +1267,7 @@
  "eugenioenko/autentico": {
   "rel_ver": "v2.1.4",
   "rel_pub": "2026-08-24",
-  "rel_days": 114,
+  "rel_days": 118,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1292,7 +1301,7 @@
  "miirnigs/Leyfi": {
   "rel_ver": "v1.0.1-alpha",
   "rel_pub": "2022-09-13",
-  "rel_days": 1555,
+  "rel_days": 1559,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1310,7 +1319,7 @@
  "farid007/HashExploit": {
   "rel_ver": "1.0",
   "rel_pub": "2020-07-10",
-  "rel_days": 2350,
+  "rel_days": 2354,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1362,7 +1371,7 @@
  "rjsears/Pool_Fill_Control": {
   "rel_ver": "V3.5.0",
   "rel_pub": "2019-02-17",
-  "rel_days": 2859,
+  "rel_days": 2863,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1453,7 +1462,7 @@
  "oracle-samples/oci-vscode-toolkit": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2025-11-12",
-  "rel_days": 399,
+  "rel_days": 403,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1489,7 +1498,7 @@
  "smolcars/react-native-turbo-sqlite": {
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-08-17",
-  "rel_days": 121,
+  "rel_days": 125,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1572,7 +1581,7 @@
  "tomroh/bcputility": {
   "rel_ver": "v0.4.3",
   "rel_pub": "2024-07-09",
-  "rel_days": 890,
+  "rel_days": 894,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1602,7 +1611,7 @@
  "Talos-popcorn/toolhub": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-09-06",
-  "rel_days": 101,
+  "rel_days": 105,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1688,7 +1697,7 @@
  "dimanikulin/fva": {
   "rel_ver": "v0.0.0",
   "rel_pub": "2022-02-06",
-  "rel_days": 1774,
+  "rel_days": 1778,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1709,7 +1718,7 @@
  "oForevero/liquibase-4.25.2-dm-kingbase": {
   "rel_ver": "V1.1",
   "rel_pub": "2024-06-28",
-  "rel_days": 904,
+  "rel_days": 905,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1735,7 +1744,7 @@
  "codingpeasant/blocace": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2020-05-31",
-  "rel_days": 2390,
+  "rel_days": 2394,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1827,7 +1836,7 @@
  "devfros/nORM": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-06-05",
-  "rel_days": 194,
+  "rel_days": 198,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1846,7 +1855,7 @@
  "AayushK47/fireshell": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2021-05-14",
-  "rel_days": 2042,
+  "rel_days": 2046,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1863,7 +1872,7 @@
  "AthennaMind/dumputils-container": {
   "rel_ver": "v1.3.0",
   "rel_pub": "2023-02-14",
-  "rel_days": 1401,
+  "rel_days": 1405,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1911,7 +1920,7 @@
  "EvgeniyPatlan/ducksdb-mysql-engine": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-06-18",
-  "rel_days": 181,
+  "rel_days": 185,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1963,7 +1972,7 @@
  "SwonDev/Stacklume": {
   "rel_ver": "v0.5.1",
   "rel_pub": "2026-04-07",
-  "rel_days": 253,
+  "rel_days": 257,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2010,7 +2019,7 @@
  "forattini-dev/s3db.js": {
   "rel_ver": "v21.6.2",
   "rel_pub": "2026-04-13",
-  "rel_days": 247,
+  "rel_days": 251,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2076,7 +2085,7 @@
  "mike-jung/ubiaccess-framework": {
   "rel_ver": "1.2.1",
   "rel_pub": "2023-02-09",
-  "rel_days": 1406,
+  "rel_days": 1410,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2148,7 +2157,7 @@
  "BieleckiLtd/Gridlet": {
   "rel_ver": "v1.14.0",
   "rel_pub": "2026-08-22",
-  "rel_days": 116,
+  "rel_days": 120,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -2189,7 +2198,7 @@
  "Fu-Jie/mimo-free-api-mcp": {
   "rel_ver": "v1.2.1",
   "rel_pub": "2026-04-26",
-  "rel_days": 234,
+  "rel_days": 238,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2236,7 +2245,7 @@
  "mann1x/claude-hooks": {
   "rel_ver": "v1.19.0",
   "rel_pub": "2026-09-29",
-  "rel_days": 78,
+  "rel_days": 82,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -2389,7 +2398,7 @@
   "commit_7d": 0,
   "rel_ver": "2.4.1-springboot3",
   "rel_pub": "2024-08-27",
-  "rel_days": 844,
+  "rel_days": 845,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -2873,7 +2882,7 @@
  "dialectforge/FlowState": {
   "rel_ver": "v2.0.1",
   "rel_pub": "2026-10-17",
-  "rel_days": 60,
+  "rel_days": 64,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3051,7 +3060,7 @@
  "ralfiannor/whatsapp-work": {
   "rel_ver": "v0.3.2",
   "rel_pub": "2026-11-02",
-  "rel_days": 44,
+  "rel_days": 48,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -3119,16 +3128,31 @@
  },
  "Zen-Labs-Corp/hatamoto": {
   "etag": {
-   "release": "W/\"82be6f35d517a304d9b0a4cc99bd904742254b3af062b0c2e6860f9c19723d4b\"",
-   "security": "\"9fe4433d0f54e36b6f8825bfd9906602caa94771f77f4ef7f877996b51d7b70e\""
+   "release": "W/\"2fc84bbe8c079e8e74d5eb5c2b53daca9fb186aab9bb17f48e90e5b90f735207\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
-  "rel_ver": "v1.4.2",
-  "rel_pub": "2026-11-22",
-  "rel_days": 24,
-  "rel_n90": 25,
+  "rel_ver": "v1.5.9",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
   "rel_dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-12",
+   "2026-12-11",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-09",
+   "2026-12-07",
+   "2026-11-29",
+   "2026-11-25",
+   "2026-11-25",
+   "2026-11-24",
+   "2026-11-24",
    "2026-11-22",
    "2026-11-21",
    "2026-11-20",
@@ -3143,67 +3167,57 @@
    "2026-11-11",
    "2026-11-10",
    "2026-11-10",
-   "2026-11-09",
-   "2026-11-08",
-   "2026-11-06",
-   "2026-11-05",
-   "2026-11-02",
-   "2026-11-02",
-   "2026-11-02",
-   "2026-10-30",
-   "2026-10-29",
-   "2026-10-28",
-   "2026-10-27"
+   "2026-11-09"
   ],
   "rel_notes": [
    {
-    "t": "v1.4.2",
-    "d": "2026-11-22",
+    "t": "v1.5.9",
+    "d": "2026-12-17",
     "n": "Signed release. What changed: https://hatamoto.dev/changelog"
    },
    {
-    "t": "v1.4.1",
-    "d": "2026-11-21",
+    "t": "v1.5.8",
+    "d": "2026-12-17",
     "n": "Signed release. What changed: https://hatamoto.dev/changelog"
    },
    {
-    "t": "v1.4.0",
-    "d": "2026-11-20",
+    "t": "v1.5.7",
+    "d": "2026-12-16",
     "n": "Signed release. What changed: https://hatamoto.dev/changelog"
    },
    {
-    "t": "v1.3.9",
-    "d": "2026-11-20",
+    "t": "v1.5.6",
+    "d": "2026-12-16",
     "n": "Signed release. What changed: https://hatamoto.dev/changelog"
    },
    {
-    "t": "v1.3.8",
-    "d": "2026-11-20",
+    "t": "v1.5.5",
+    "d": "2026-12-12",
     "n": "Signed release. What changed: https://hatamoto.dev/changelog"
    },
    {
-    "t": "v1.3.7",
-    "d": "2026-11-18",
+    "t": "v1.5.4",
+    "d": "2026-12-11",
     "n": "Signed release. What changed: https://hatamoto.dev/changelog"
    },
    {
-    "t": "v1.3.6",
-    "d": "2026-11-17",
+    "t": "v1.5.3",
+    "d": "2026-12-10",
     "n": "Signed release. What changed: https://hatamoto.dev/changelog"
    },
    {
-    "t": "v1.3.5",
-    "d": "2026-11-15",
+    "t": "v1.5.2",
+    "d": "2026-12-10",
     "n": "Signed release. What changed: https://hatamoto.dev/changelog"
    },
    {
-    "t": "v1.3.4",
-    "d": "2026-11-15",
+    "t": "v1.5.1",
+    "d": "2026-12-09",
     "n": "Signed release. What changed: https://hatamoto.dev/changelog"
    },
    {
-    "t": "v1.3.3",
-    "d": "2026-11-13",
+    "t": "v1.5.0",
+    "d": "2026-12-07",
     "n": "Signed release. What changed: https://hatamoto.dev/changelog"
    }
   ],
@@ -3219,16 +3233,16 @@
    "HTML": 3,
    "CSS": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261124",
-   "security": "20261110",
+   "release": "20261220",
+   "security": "20261220",
    "contrib": "20261110",
    "lang": "20261110",
-   "commit": "20261205"
+   "commit": "20261220"
   },
-  "commit_90d": 6244,
-  "commit_7d": 509
+  "commit_90d": 8061,
+  "commit_7d": 519
  },
  "DZBuild-com/dzbuild-pos": {
   "etag": {
@@ -3290,7 +3304,7 @@
   },
   "rel_ver": "v3.0",
   "rel_pub": "2026-05-31",
-  "rel_days": 199,
+  "rel_days": 203,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3408,7 +3422,7 @@
   },
   "rel_ver": "nightly-20261126",
   "rel_pub": "2026-11-26",
-  "rel_days": 3,
+  "rel_days": 24,
   "rel_n90": 20,
   "rel_pre": true,
   "rel_none": false,
@@ -3738,5 +3752,230 @@
    "lang": "20261202"
   },
   "rel_n90": 0
+ },
+ "bbaz123/novel-studio": {
+  "etag": {
+   "release": "W/\"84cb6f31a90a71c6922f2a0e703611956ed7f20d89cbc733bb8e1ea9b49ab792\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.3.2",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 16,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-14",
+   "2026-12-13",
+   "2026-12-09",
+   "2026-10-25",
+   "2026-10-21",
+   "2026-10-18",
+   "2026-10-18",
+   "2026-10-18",
+   "2026-10-17",
+   "2026-10-14",
+   "2026-10-13",
+   "2026-10-09",
+   "2026-10-07",
+   "2026-10-04",
+   "2026-10-02",
+   "2026-09-29"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.3.2",
+    "d": "2026-12-14",
+    "n": "## v1.3.2（2026-12-14）\n\n承接 `v1.3.1`。本版只做一件事：把「一次运行能花多少钱」「一章装多少内容」这两条边界的控制权交回作者，并让越界全部有声、有据、可回滚。不改数据库结构，不动引擎已有的预算/次数硬保护。\n\n### 费用上限：作者说了算，但越界必须说出来\n\n- **P0 截断不再静默**：作者把费用上限填成 10 元、服务端按上限存成 2 元时，之前界面没有任何提示。现在把「填了"
+   },
+   {
+    "t": "v1.3.1",
+    "d": "2026-12-13",
+    "n": "## v1.3.1 · AI 写作故障可读化 + 写作任务 Key 入口\r\n\r\n承接 v1.3.0。本版只做一件事：把「AI 写作任务失败」从一句看不懂的源码定位，变成能照着做的指引，并在界面里补上**写作任务专用 Key** 的填写入口。不改创作逻辑、判据阈值、数据库结构与计费路径。\r\n\r\n### 修复：报错不再是源码定位\r\n\r\n事故原文（2026-12-13）：「AI 报错历史」里只有一行 `node:internal/modules/package_json_reader:301`——那"
+   },
+   {
+    "t": "v1.3.0",
+    "d": "2026-12-09",
+    "n": "- **剧情线 / 同步 / CI**：剧情线路由独立为 `server/routes/plotline-routes.mjs` 并补离线断言；OpenViking 全量同步改差量写 + 逐条 tombstone；CI 首轮失败即红（`NOVELSTUDIO_CI_RETRY=0`）；`npm start` 前置 `node:sqlite` 版本检查。"
+   },
+   {
+    "t": "v1.2.7",
+    "d": "2026-10-25",
+    "n": "- **宿主层出口隔离（deny-by-default）**：插件守卫 + 进程 sandbox + Ed25519 证据锚 / git 仓库锚（AC-21…AC-24）。"
+   },
+   {
+    "t": "v1.2.6",
+    "d": "2026-10-21",
+    "n": "从 **v1.2.4 增量升级**，不回退任何既有能力；数据与 API 兼容，无需迁移。\r\n本版把中间**未单独发版**的 v1.2.5 一并包含，并补齐 v1.2.4 发布页已列出、但 `v1.2.4` 标签里缺的三项收尾。\r\n\r\n本版主题：让「改没改」和「修没修好」都留下**可复核的证据**——审稿不再因为拿错底本把六条意见全拒收，\r\n写作不再把「模型被输出上限截断」当成「章写完了」，作者自己的审稿/修稿之外还多"
+   },
+   {
+    "t": "v1.2.4",
+    "d": "2026-10-18",
+    "n": "从 **v1.2.3 增量升级**，不回退任何既有能力；数据与 API 兼容，无需迁移。\r\n\r\n本版主题：把\"修稿到底修好了几条\"从**看起来像**变成**可复核的事实链**——\r\n单段与分段修稿共用同一个终验出口，未跑语义复验的条目永远不算通过，\r\n审稿对照从弹窗升级成独立工作区，写作台不再被挤压。\r\n\r\n### ✨ 新增\r\n\r\n- **统一终验出口**（`public/revision-finalize.js`）：单请求与分段修稿都过\r\n  `finalizeRe"
+   },
+   {
+    "t": "v1.2.3",
+    "d": "2026-10-18",
+    "n": "半成品版本-请忽略//ai调试，严重bug"
+   },
+   {
+    "t": "v1.2.1",
+    "d": "2026-10-18",
+    "n": "- **P05** 5 处 `readBody().catch(() => ({}))` 改为解析失败即返回 400/413，不再执行备份/删蓝图/启动追踪等副作用。"
+   },
+   {
+    "t": "v1.2.0",
+    "d": "2026-10-17",
+    "n": "<html>\r\n<body>\r\n<!--StartFragment--><pre data-pm-slice=\"0 0 []\"><code>&gt; 实验通道（`Experimental-Version-v1.0` 即默认分支）。本版不含破坏性业务行为变更，\r\n&gt; 数据目录与 schema 不需要手工迁移（启动时自动迁移）。\r\n\r\n## 一句话\r\n\r\n把「长篇小说到第 40 章才开始崩」这件事，从**靠提示词祈祷**改成**可执行、可复核的判据**：\r\n伏笔有没有被支付、角色状态有没有漂移、审稿引用的原文是否真的存在，现"
+   },
+   {
+    "t": "v1.1.9",
+    "d": "2026-10-14",
+    "n": "1"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 99,
+   "CSS": 1,
+   "PowerShell": 0,
+   "HTML": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "jonobuilds/laravel-rust-tenancy": {
+  "etag": {
+   "release": "W/\"fb01ca124e62e609f6be301c27500154b0bde7ca138416cce979cda1f397f73f\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.3.0-beta.1",
+  "rel_pub": "2026-12-08",
+  "rel_days": 12,
+  "rel_n90": 19,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-06",
+   "2026-12-05",
+   "2026-12-05",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-02",
+   "2026-12-02",
+   "2026-12-02"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.3.0-beta.1",
+    "d": "2026-12-08",
+    "n": "- **A template URL's `user` and `password` query parameters replaced every tenant's own credentials.** Both `SQLx` and Laravel Rust 0.3 read them after the URL's user info, so with a role or MySQL user per tenant, a template such as `postgres://admin@host/db?user=admin&password=…` logged every tenant in as the admin account. The package now drops both parameters when it builds a tenant's URL, and keeps the rest. Test: `credentials_in_query_parameters_never_replace_the_tenants`.\n- **Low, fixed: the MySQL p"
+   },
+   {
+    "t": "v0.2.0-beta.8",
+    "d": "2026-12-08",
+    "n": "- **A provisioning run that failed after creating the tenant's database left it behind**, with its identity stored on the tenant's row, and the next run refused it as an existing database. With a role per tenant, role creation failing (as on Neon) also reported \"no role was made; nothing was made\" while the database stayed. Now any failure after the database is created (accounts, credentials, migrations, grants; on PostgreSQL and MySQL, from `provision`, `resume_provisioning`, `tenants:create-database` and "
+   },
+   {
+    "t": "v0.2.0-beta.7",
+    "d": "2026-12-06",
+    "n": "- **Rolling tenant migrations: `tenants:migrate --rolling`.** Runs tenant migrations as one durable workflow run, worked by the queue workers: a canary batch first (one tenant by default, `--canary=COUNT`, or `--canary-tenant=KEY` repeated), stopping before anyone else if any canary fails, then the rest in batches (`--batch=COUNT`, default 10, with `--batch-pause=SECONDS` between them). Each tenant migrates exactly as plain `tenants:migrate` migrates it, as its own recorded step: a failed tenant is recorded"
+   },
+   {
+    "t": "v0.2.0-beta.6",
+    "d": "2026-12-05",
+    "n": "- **The fix:** a tenant-aware workflow store, the `tenancy` driver, wrapping the framework's `database` store (`memory` in tests). Tokens and unique keys are kept per tenant, with central runs in their own segment, as the tenant cache store does. Inside a tenant scope, `find`, `cancel`, `waiting_for`, listing and the store's retry see only the tenant's runs. Each run's tenant is written into the run's own row when it's created, where no attribute can reach it, and attributes that would collide with the stor"
+   },
+   {
+    "t": "v0.2.0-beta.5",
+    "d": "2026-12-05",
+    "n": "- **`tenancy:install` reads `.env`** and says which central-driver lines to change where they are and which to add. The starters' `.env` has `SESSION_CONNECTION=` and three more already, empty; the first assignment counts, so adding the lines at the end, as the steps used to say, left the application refusing to boot. It reads `Cargo.toml` too, and prints the exact line for a MySQL or SQLite application still on the default `postgres` feature, and that a `laravel = { package = \"laravel-rust\", … }` line be"
+   },
+   {
+    "t": "v0.2.0-beta.4",
+    "d": "2026-12-04",
+    "n": "- **`mysql_users`**: use `tenant_users`. The old module re-exports the new one, so `mysql_users::migrations()` still registers the same migrations.\n- **`tenant_users`**, the per-tenant account module under a driver-neutral name: register `tenant_users::migrations()` for the central `tenant_database_users` table on MySQL and PostgreSQL alike.\n- **`TenancyConfig::tenant_user_prefix`**, the driver-neutral name of the prefix tenants' MySQL users and PostgreSQL roles start with (default `tnt_`). The error messag"
+   },
+   {
+    "t": "v0.2.0-beta.3",
+    "d": "2026-12-04",
+    "n": "Still pins `laravel-rust` `=0.2.0`. Adds pending tenant databases, tenants on their own database servers and lifecycle events, all reviewed independently (REVIEW-8) and none experimental, with that review's findings fixed or documented. **Run `migrate`** before deploying if you use per-tenant database accounts, and **update an application-written finder's `store_database_identity`**, whose signature changed (see Breaking and the upgrade guide). MySQL applications with per-tenant users should run `tenants:db"
+   },
+   {
+    "t": "v0.2.0-beta.2",
+    "d": "2026-12-04",
+    "n": "- **Login handoff** (`handoff` module), **experimental**: it signs a user in on a tenant's domain from a token made on the central domain, and has not had an independent review. A user signed in on the central domain continues, signed in as themselves, on their tenant's domain. `Handoff::new::<U>(tenant, user_id).redirect_to(..)?.create()` makes a one-time token, and `handoff::consume` on a tenant route redeems it, with exactly impersonation's checks: the tenant's own host only, once, atomically, expiring a"
+   },
+   {
+    "t": "v0.2.0-beta.1",
+    "d": "2026-12-04",
+    "n": "- Docs, the roadmap, the known limits and test ignore reasons no longer give planned work (row-level security, the per-tenant owner role, opaque database names) a version number.\n- **The re-pin workflow tests what it reports.** `scripts/repin_relax.sh` relaxes both `laravel-rust` pins (the dev-dependency was left at the old version, so the run tested two framework versions at once and reported the old one), refuses a graph with more than one, and reports the version tested. The workflow sets `TENANCY_TEST_R"
+   },
+   {
+    "t": "v0.1.0-beta.9",
+    "d": "2026-12-03",
+    "n": "- **Resource syncing (experimental)** (`syncing` module, `tenants:sync`). Experimental: it writes into every tenant that holds a copy, and has not had an independent review. A central row copied into the tenants that use it. Implement `SyncedResource` to read the central row and write or delete the current tenant's copy with your own tenant model. `attach` records a copy and writes it, `push` writes the central row into every recorded tenant (or deletes the copies once the central row is gone), `detach` del"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 99,
+   "Shell": 1,
+   "Python": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "mountarkv/sql-database-full-course": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

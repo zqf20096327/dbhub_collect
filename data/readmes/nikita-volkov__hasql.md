@@ -111,10 +111,12 @@ case result of
   -- The session failed, the connection is still live and reusable.
   Left (Errors.SessionUseError err) -> ...
   -- The connection is gone. Hasql has already closed it.
-  Left (Errors.ConnectionUseError reason) -> ...
+  Left (Errors.ConnectionUseError err) -> ...
 ```
 
 A `ConnectionUseError` means the handle is spent. Hasql finished the connection before returning, so every later `use` on it reports the same error and `release` is a no-op. Pools must discard it rather than return it. A `SessionUseError` carries a `SessionError` and leaves the connection untouched.
+
+The `ConnectionError` payload of a `ConnectionUseError` says where the diagnostic came from. A `ServerConnectionError` carries the full `ServerError` the server announced before dying - a `FATAL` with SQLSTATE `57P01` in response to `pg_terminate_backend`, say - and `toSqlState` reports its code. A `LocalConnectionError` means the driver observed the death itself, with no server diagnostic to report: a dropped socket, a bare EOF, a refused send. Both mean the same thing operationally; the split carries no retryability verdict.
 
 All three types implement `IsError`, which renders a message and details for logging and exposes the server's SQLSTATE through `toSqlState` where one was reported.
 
@@ -136,9 +138,6 @@ Per-module API docs are on [Hackage](https://hackage.haskell.org/package/hasql),
 
 Hasql is not just a single library, it is a granular ecosystem of composable libraries, each isolated to perform its own task and stay simple. Each one is separately versioned and separately owned, so a change in one doesn't ripple into the others and anyone can publish an alternative without asking. Instead of debating how transactions or cursors should be abstracted, the ecosystem carries competing answers side by side. [Why Make It an Ecosystem?](https://github.com/nikita-volkov/hasql-docs/blob/main/why-an-ecosystem.md) gives the full argument.
 
-<!-- TODO: curate this list. Every published extension is still on a pre-2.x
-     release, and at least one entry below redirects the reader elsewhere. -->
-
 - ["hasql"](https://github.com/nikita-volkov/hasql) - the root of the ecosystem, which provides the essential abstraction over the PostgreSQL client functionality and mapping of values. Everything else revolves around that library.
 
 - ["hasql-transaction"](https://github.com/nikita-volkov/hasql-transaction) - an STM-inspired composable abstraction over database transactions providing automated conflict resolution.
@@ -159,7 +158,7 @@ Hasql is not just a single library, it is a granular ecosystem of composable lib
 
 - ["hasql-listen-notify"](https://github.com/awkward-squad/hasql-listen-notify) / ["hasql-notifications"](https://github.com/diogob/hasql-notifications) - Support for PostgreSQL asynchronous notifications.
 
-- ["hasql-optparse-applicative"](https://github.com/sannsyn/hasql-optparse-applicative) - "optparse-applicative" parsers for Hasql.
+- ["hasql-optparse-applicative"](https://github.com/nikita-volkov/hasql-optparse-applicative) - "optparse-applicative" parsers for Hasql.
 
 - ["hasql-implicits"](https://github.com/nikita-volkov/hasql-implicits) - implicit definitions, such as default codecs for standard types.
 

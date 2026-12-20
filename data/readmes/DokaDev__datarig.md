@@ -4,7 +4,7 @@
 
 [![Docs](https://img.shields.io/badge/docs-dokadev.github.io%2Fdatarig-informational)](https://dokadev.github.io/datarig/) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-20B2AA)](https://deepwiki.com/DokaDev/datarig) [![Built With Ratatui](https://img.shields.io/badge/Built_With_Ratatui-000?logo=ratatui&logoColor=fff)](https://ratatui.rs/) [![Rust 1.93+](https://img.shields.io/badge/rust-1.93%2B-orange?logo=rust)](https://www.rust-lang.org/)
 
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=fff)](https://dokadev.github.io/datarig/guide/postgresql.html) [![MySQL 8.0+](https://img.shields.io/badge/MySQL_8.0%2B-4479A1?logo=mysql&logoColor=fff)](https://dokadev.github.io/datarig/guide/mysql.html)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=fff)](https://dokadev.github.io/datarig/guide/postgresql.html) [![MySQL 8.0+](https://img.shields.io/badge/MySQL_8.0%2B-4479A1?logo=mysql&logoColor=fff)](https://dokadev.github.io/datarig/guide/mysql.html) [![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=fff)](https://dokadev.github.io/datarig/guide/sqlite.html) [![SQL Server 2017+](https://img.shields.io/badge/SQL_Server_2017%2B-CC2927)](https://dokadev.github.io/datarig/guide/sqlserver.html)
 
 datarig is a terminal database client and SQL editor (TUI): browse, query, edit and monitor
 your databases. Keyboard-first, light, fast and safe by default.
@@ -74,6 +74,13 @@ match, and move across columns while the row numbers stay in place.
 
 ![Searching a wide result and moving across its columns](https://dokadev.github.io/datarig/demo/search.gif)
 
+**Follow the links between tables.** The Relations tab draws a table with the tables it
+references and those that reference it as cards, and lights a link as you move between them;
+from a cell, `g d` opens the row its foreign key references.
+[Relations](https://dokadev.github.io/datarig/guide/relations.html)
+
+![The orders table's links in the Relations tab: moving between the cards lights each link, the columns shown change, a neighbour becomes the start and back, then a customer_id cell opens the customer it references](https://dokadev.github.io/datarig/demo/relations.gif)
+
 **Chart a result.** The fetched rows as bars, horizontal bars or lines: a text column splits
 the values into series, and a cursor shows the exact values of each point. Nothing runs again.
 [Charts](https://dokadev.github.io/datarig/guide/charts.html)
@@ -134,13 +141,13 @@ keyboard help. Next: [Getting started](https://dokadev.github.io/datarig/getting
 | `crates/core` | UI-free core: driver interface, SQL tooling and the safety classifier, profiles, secrets, config |
 | `crates/export-formats` | the Excel and Parquet writers of the export |
 | `crates/i18n` | the UI text: the catalogs (`locales/en/`, `locales/ko/`, one file per area) and their typed messages |
-| `crates/drivers/postgres`, `crates/drivers/mysql` | the database drivers |
+| `crates/drivers/postgres`, `crates/drivers/mysql`, `crates/drivers/sqlite`, `crates/drivers/mssql` | the database drivers: PostgreSQL, MySQL and MariaDB, SQLite, SQL Server |
 | `crates/ssh`, `crates/tls` | SSH tunnels, TLS (rustls) |
 | `crates/update` | the update check's HTTPS request to GitHub |
 | `crates/tui` | the terminal UI and the `datarig` binary |
 | `crates/bench` | benchmarks and the CI performance budgets |
-| `dev/` | Docker Compose with PostgreSQL, MySQL, PgBouncer and an SSH bastion for the tests; see [dev/README.md](https://github.com/DokaDev/datarig/blob/main/dev/README.md) |
-| `vendor/` | patched tokio-postgres, mysql_async and ssh-key; see [vendor/README.md](https://github.com/DokaDev/datarig/blob/main/vendor/README.md) |
+| `dev/` | Docker Compose with PostgreSQL, MySQL, MariaDB, SQL Server, PgBouncer and an SSH bastion for the tests; see [dev/README.md](https://github.com/DokaDev/datarig/blob/main/dev/README.md) |
+| `vendor/` | patched tokio-postgres, mysql_async, tiberius and ssh-key; see [vendor/README.md](https://github.com/DokaDev/datarig/blob/main/vendor/README.md) |
 | `docs/` | [architecture](https://github.com/DokaDev/datarig/blob/main/docs/architecture.md), [performance](https://github.com/DokaDev/datarig/blob/main/docs/perf.md), the generated [key bindings](https://github.com/DokaDev/datarig/blob/main/docs/keybindings.md) and [theme tokens](https://github.com/DokaDev/datarig/blob/main/docs/themes.md), and the documentation site (`docs/site`) |
 
 Please open an issue before a pull request. How to build, test and send a change:

@@ -21,7 +21,8 @@ provides built-in historical charts without requiring Prometheus or Grafana.
 </p>
 
 Beyond Spring Boot, native coverage extends to Quarkus and Micronaut, selected
-Python and Node.js frameworks, and HTTP traffic through Caddy and Traefik.
+Python, Node.js, PHP, and Rust frameworks, and HTTP traffic through Caddy and
+Traefik.
 [StatLite Metrics v1](docs/statlite-metrics-v1.md) is a fully supported alternative
 for applications that expose their own metrics endpoint.
 It collects traffic, latency, CPU, memory, optional application health, and
@@ -31,9 +32,12 @@ continuously sending application metrics to a third-party monitoring SaaS.
 The dashboard highlights elevated server error rates even while an application
 reports UP. See the [Attention guide](docs/attention.md).
 
-StatLite is built for [resource-constrained servers](docs/low-resource-monitoring.md).
-Low memory, CPU, disk, and operational overhead are treated as product
-constraints.
+StatLite is built for resource-constrained servers.
+
+- **Memory** is approximately 15 MiB at idle in [measured deployments](docs/low-resource-monitoring.md).
+- **Disk** is approximately 1.2 GiB for five applications at the default
+  30-second polling interval and 90-day retention. See the
+  [disk space guide](docs/disk-usage.md) for other configurations.
 
 Learn how to set up [lightweight Spring Boot monitoring without Prometheus and Grafana](https://pvrlabs.xyz/articles/lightweight-spring-boot-monitoring.html).
 
@@ -88,8 +92,11 @@ docker run --rm \
 Open <http://127.0.0.1:9090>. This monitors StatLite itself; history is discarded
 when the container is removed.
 
-See the [Docker guide](docs/docker.md) for monitoring applications, persistent
-storage, and networking.
+[Run the Spring Boot Compose demo](examples/spring-actuator-demo/#run-with-docker-compose)
+or [add StatLite to your application stack](docs/docker.md#deploy-alongside-an-application-with-compose)
+with persistent SQLite storage. For a native Linux service, see
+[systemd deployment](docs/systemd.md). For VPS dashboard access, see
+[Security and Remote Access](docs/security.md).
 
 ## Configure an application
 
@@ -120,32 +127,50 @@ SSH login and keep the dashboard port private. See
 For proxy-level HTTP monitoring, select one [Caddy host](docs/targets/caddy.md)
 or one [Traefik service](docs/targets/traefik.md).
 
+## Alerts and automation
+
+Use scheduled API checks to get notified when collection fails, an application
+reports unhealthy, the HTTP 5xx rate exceeds a threshold, host memory or disk
+usage is high, or process CPU usage stays high.
+
+Run the [API automation examples](examples/api-automation/) with cron or a
+systemd timer and connect them to your preferred notification service. The
+[Telegram recipe](examples/api-automation/telegram.md) is a complete example
+for health and collection alerts, with recovery messages.
+
 ## Supported metric sources
 
 StatLite collects application health, traffic, latency, CPU, and memory metrics,
-depending on the integration. Spring Boot Actuator is the reference for
-application metrics and health.
+depending on the integration.
 
-- **[Spring Boot](docs/targets/spring.md):** Actuator health, request metrics,
-  JVM heap, process CPU, and optional host metrics. Supports Micrometer
-  Prometheus and Actuator JSON.
-- **[Quarkus](docs/targets/quarkus.md):** Request, latency, CPU, JVM heap, and
-  process metrics through Micrometer Prometheus/OpenMetrics. Optional SmallRye
-  Health.
-- **[Micronaut](docs/targets/micronaut.md):** Request, latency, CPU, JVM heap,
-  and process metrics through Micrometer Prometheus. Optional management health.
-- Python exporters for [FastAPI](docs/targets/fastapi.md), [Django](docs/targets/django.md), [Flask](docs/targets/flask.md).
-- Node.js exporters for [Express](docs/targets/express.md), [Fastify](docs/targets/fastify.md), and [Hono](docs/targets/hono.md).
-- **[StatLite Metrics v1](docs/statlite-metrics-v1.md):** A small JSON endpoint
-  for applications in any language. [Integration guides](docs/integrate/) cover
-  FastAPI, Express, [AdonisJS](docs/integrate/node/adonisjs.md), [TanStack Start](docs/integrate/node/tanstack-start.md),
-  [Vue/Nuxt](docs/integrate/node/vue-nuxt.md), Django, Go `net/http`, and Gin.
+- **[Spring Boot](docs/targets/spring.md)** provides application metrics and
+  health through Actuator. It supports Actuator JSON and Micrometer Prometheus.
+- **Node.js** has native targets for [Express](docs/targets/express.md),
+  [Fastify](docs/targets/fastify.md), and [Hono](docs/targets/hono.md).
+  [NestJS](docs/integrate/node/nestjs.md) uses the Express or Fastify target.
+- **Python** has native targets for [FastAPI](docs/targets/fastapi.md),
+  [Django](docs/targets/django.md), and [Flask](docs/targets/flask.md).
+- **PHP** has native [Laravel](docs/targets/laravel.md) and [Symfony](docs/targets/symfony.md) targets for PHP-FPM with APCu.
+- **Rust** has native [Axum](docs/targets/axum.md) and [Actix Web](docs/targets/actix.md) targets, with optional Linux process metrics.
+- **Other Java frameworks** include native Micrometer targets for
+  [Quarkus](docs/targets/quarkus.md) and [Micronaut](docs/targets/micronaut.md).
+- **Reverse proxies** have native targets for [Caddy](docs/targets/caddy.md) and
+  [Traefik](docs/targets/traefik.md) to monitor HTTP traffic and latency.
+- **[StatLite Metrics v1](docs/statlite-metrics-v1.md)** lets applications in
+  any language expose a small JSON endpoint using application-owned
+  instrumentation. Recipes cover [AdonisJS](docs/integrate/node/adonisjs.md),
+  [Next.js](docs/integrate/node/nextjs.md),
+  [Vue/Nuxt](docs/integrate/node/vue-nuxt.md),
+  [TanStack Start](docs/integrate/node/tanstack-start.md),
+  [Java](docs/integrate/java/), [Go](docs/integrate/go/),
+  [Rust](docs/integrate/rust/), and other frameworks.
 
 StatLite and its integration helpers send no telemetry to external collection
 services. StatLite polls your configured endpoints, and metrics remain under
 your control.
 
-See [Supported integrations](docs/integrations.md) for details.
+See [Supported integrations](docs/integrations.md) for native target details
+and the [integration index](docs/integrate/) for available recipes.
 
 ## Documentation
 

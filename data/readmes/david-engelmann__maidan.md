@@ -31,6 +31,7 @@
   <a href="https://github.com/david-engelmann/maidan/releases"><img src="https://img.shields.io/github/v/release/david-engelmann/maidan?sort=semver&color=e8501c" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/david-engelmann/maidan" alt="MIT license"></a>
   <a href="https://glama.ai/mcp/servers/david-engelmann/maidan"><img src="https://glama.ai/mcp/servers/david-engelmann/maidan/badges/score.svg" alt="david-engelmann/maidan MCP server on Glama"></a>
+  <a href="https://hol.org/registry/plugins/io.github.david-engelmann%2Fmaidan"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fhol.org%2Fapi%2Fregistry%2Fbadges%2Fplugin%3Fslug%3Dio.github.david-engelmann%252Fmaidan%26metric%3Drelease" alt="Maidan in the HOL plugin registry"></a>
 </p>
 
 <p align="center">
@@ -153,6 +154,13 @@ point any MCP client at it and sign in when the browser opens:
 
 ```sh
 claude mcp add --transport http maidan https://maidan.world/mcp/streamable
+```
+
+Or install it as a Claude Code plugin, which adds the same server and the
+claimant and reviewer skills:
+
+```sh
+/plugin install maidan --marketplace david-engelmann/maidan
 ```
 
 Cursor, Codex, VS Code and Zed take the same URL. Your own loop can use the

@@ -64,7 +64,7 @@ implementation 'org.apache.cayenne:cayenne:5.0-RC1'
 
 ```java
 CayenneRuntime cayenneRuntime = CayenneRuntime.of()
-    .addConfig("cayenne-demo.xml")
+    .addProject("cayenne-demo.xml")
     .defaultDataNode(CayenneDataSource
              .of("jdbc:mysql://localhost:3306/cayenne_demo")
              .userName("username")
@@ -105,7 +105,7 @@ context.commitChanges();
 #### Select Objects
 
 ```java
-List<Painting> paintings = ObjectSelect.query(Painting.class)
+List<Painting> paintings = ObjectSelect.of(Painting.class)
         .where(Painting.ARTIST.dot(Artist.DATE_OF_BIRTH).year().lt(1900))
         .prefetch(Painting.ARTIST.joint())
         .select(context);
@@ -114,7 +114,7 @@ List<Painting> paintings = ObjectSelect.query(Painting.class)
 #### Exists Subqueries
 
 ```java
-long count = ObjectSelect.query(Artist.class)
+long count = ObjectSelect.of(Artist.class)
     .where(Artist.PAINTING_ARRAY.dot(Painting.PAINTING_TITLE).like("painting%").exists())
     .selectCount(context);
 ```
@@ -123,7 +123,8 @@ long count = ObjectSelect.query(Artist.class)
 
 ```java
 List<Object[]> artistAndPaintingCount = ObjectSelect
-    .columnQuery(Artist.class, Artist.SELF, Artist.PAINTING_ARRAY.count())
+    .of(Artist.class)
+    .columns(Artist.SELF, Artist.PAINTING_ARRAY.count())
     .where(Artist.ARTIST_NAME.like("a%"))
     .having(Artist.PAINTING_ARRAY.count().lt(5L))
     .orderBy(Artist.PAINTING_ARRAY.count().desc(), Artist.ARTIST_NAME.asc())
@@ -141,8 +142,8 @@ for(Object[] next : artistAndPaintingCount) {
 
 ```java
 // Selecting objects
-List<Painting> paintings = SQLSelect
-    .query(Painting.class, "SELECT * FROM PAINTING WHERE PAINTING_TITLE LIKE #bind($title)")
+List<Painting> paintings = SQLQuery
+    .of(Painting.class, "SELECT * FROM PAINTING WHERE PAINTING_TITLE LIKE #bind($title)")
     .param("title", "painting%")
     .upperColumnNames()
     .localCache()
@@ -150,14 +151,15 @@ List<Painting> paintings = SQLSelect
     .select(context);
 
 // Selecting scalar values
-List<String> paintingNames = SQLSelect
-    .scalarQuery("SELECT PAINTING_TITLE FROM PAINTING WHERE ESTIMATED_PRICE > #bind($price)", String.class)
+List<String> paintingNames = SQLQuery
+    .of("SELECT PAINTING_TITLE FROM PAINTING WHERE ESTIMATED_PRICE > #bind($price)")
+    .column(String.class)
     .param("price", 100000)
     .select(context);
 
 // Insert values
-int inserted = SQLExec
-    .query("INSERT INTO ARTIST (ARTIST_ID, ARTIST_NAME) VALUES (#bind($id), #bind($name))")
+int inserted = SQLQuery
+    .of("INSERT INTO ARTIST (ARTIST_ID, ARTIST_NAME) VALUES (#bind($id), #bind($name))")
     .paramsArray(55, "Picasso")
     .update(context);
 

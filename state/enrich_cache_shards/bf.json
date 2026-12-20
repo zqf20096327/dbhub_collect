@@ -1,11 +1,11 @@
 {
  "redis/redis": {
-  "commit_7d": 13,
-  "commit_90d": 212,
-  "rel_ver": "8.12.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 24,
-  "rel_n90": 16,
+  "commit_7d": 18,
+  "commit_90d": 226,
+  "rel_ver": "8.12.2",
+  "rel_pub": "2026-12-08",
+  "rel_days": 12,
+  "rel_n90": 23,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 30,
@@ -22,7 +22,7 @@
    "GHSA-qrv7-wcrx-q5jp(CVE-2025-46818,medium)"
   ],
   "contrib_n": 381,
-  "enriched_at": "20261213",
+  "enriched_at": "20261220",
   "lang": {
    "C": 68,
    "Tcl": 29,
@@ -32,15 +32,27 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261213"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "etag": {
-   "release": "W/\"ce1cea528e7d1950f4f1f23fe73400702ccd68cae8e810f785ddca57fd3aa0fd\"",
-   "security": "W/\"1d32dd0090fa2083f282df076a601c00e77bbe802c606f2a9899b4f77c98f5e2\""
+   "release": "W/\"da3627b5f89124abc4d783c55f9f223d42443775b41bcf5a448b11a62d2af8db\"",
+   "security": "W/\"6d64878c6740f3c950df5d26815e429bd3b76d3b70cfcd07bbd996a48256d9fa\""
   },
   "rel_dates": [
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-12-04",
    "2026-11-22",
    "2026-11-12",
    "2026-11-01",
@@ -51,72 +63,67 @@
    "2026-10-26",
    "2026-10-26",
    "2026-10-26",
-   "2026-10-26",
-   "2026-09-17",
-   "2026-09-17",
-   "2026-09-17",
-   "2026-09-17",
-   "2026-09-17"
+   "2026-10-26"
   ],
   "rel_notes": [
    {
-    "t": "8.12.0",
-    "d": "2026-11-22",
-    "n": "- New command: `BITRANGEINTARRAY` equivalent to redis-roaring’s `R.RANGEINTARRAY`, to return set bit offsets within a specified range\n- Redis query engine: `EXPLAINSCORE` is now supported for `FT.HYBRID`\n- Compressed bitmaps — Integrated redis-roaring into Redis core for lower memory usage and faster bitmap operations.\nThis is the General Availability release of Redis 8.12 in Redis Open Source.\nSpecial thanks to Antonio Viggiano, the original creator of redis-roaring, for contributing this capability!\n-"
+    "t": "8.12.2",
+    "d": "2026-12-08",
+    "n": "Update urgency: `SECURITY`: There are security fixes in the release.\r\n\r\n### Security fixes\r\n\r\n- Lua debugger (`SCRIPT DEBUG`) I/O was bound to a global connection rather than the client running the script, which could allow access across ACL users and lead to a use-after-free\r\n- Sentinel: a run ID or address received in a hello message was written to `sentinel.conf` unquoted, so a crafted value could inject lines into the config file, which may lead to Remote Code Execution\r\n- ACL: after a client's user was"
    },
    {
-    "t": "8.12-rc3",
-    "d": "2026-11-12",
-    "n": "This is the third Release Candidate of Redis 8.12 in Redis Open Source.\n- #16105 `RedisModule_GetUsedMemoryRatioEstimate` - like `RedisModule_GetUsedMemoryRatio`, but can be called from module threads without holding the GIL\n- #16042 Redis could crash with `io-threads` > 1 when running module commands that use `getkeys-api` or `getchannels-api`\n- #16165 Redis could crash when a module read a sorted set emptied by `ZPOPMIN`/`ZPOPMAX` from its keyspace notification\n- #16146 A malformed `RESTORE` payload or RD"
+    "t": "8.10.5",
+    "d": "2026-12-08",
+    "n": "Update urgency: `SECURITY`: There are security fixes in the release.\r\n\r\n### Security fixes\r\n\r\n- ACL: after a client's user was deleted or its authentication was revoked, commands it still ran (queued in `MULTI`/`EXEC`, or a blocked command woken before the client was freed) ran as the `default` user"
    },
    {
-    "t": "8.12-rc2",
-    "d": "2026-11-01",
-    "n": "This is the second Release Candidate of Redis 8.12 in Redis Open Source.\r\n\r\nRelease Candidates are feature-complete pre-releases. Pre-releases are not suitable for production use.\r\n\r\n### New Features\r\n\r\n- #16082 Update the Search module to include all RedisSearch-related content that was intended for RC1"
+    "t": "8.8.6",
+    "d": "2026-12-08",
+    "n": "Update urgency: `SECURITY`: There are security fixes in the release.\r\n\r\n### Security fixes\r\n\r\n- ACL: after a client's user was deleted or its authentication was revoked, commands it still ran (queued in `MULTI`/`EXEC`, or a blocked command woken before the client was freed) ran as the `default` user"
    },
    {
-    "t": "8.12-rc1",
-    "d": "2026-10-29",
-    "n": "- RediSearch/RediSearch#11202 Incomplete UTF-8 characters no longer reads out of bounds in indexed TEXT fields. (MOD-18088)\n- RediSearch/RediSearch#11230 Hash documents are no longer re-indexed when no vector indexed field is touched. (MOD-17688)\n- RediSearch/RediSearch#10872 Shard no longer crashes with SIGSEGV when `RESTORE` of a legacy `ft_index0` payload is issued outside an RDB load. (MOD-15685)\n- RediSearch/RediSearch#10728 GC timer arming off the main thread on ARM no longer causes random shard crash"
+    "t": "8.6.10",
+    "d": "2026-12-08",
+    "n": "Update urgency: `SECURITY`: There are security fixes in the release.\r\n\r\n### Security fixes\r\n\r\n- ACL: after a client's user was deleted or its authentication was revoked, commands it still ran (queued in `MULTI`/`EXEC`, or a blocked command woken before the client was freed) ran as the `default` user"
    },
    {
-    "t": "8.10.3",
-    "d": "2026-10-26",
-    "n": "Update urgency: SECURITY: There is a security fix in the release.\r\n\r\n### Security fixes\r\n\r\n- Heap buffer overflow when propagating a `PUBLISH`/`SPUBLISH` message larger than 4GB over the cluster bus in cluster mode"
+    "t": "8.4.10",
+    "d": "2026-12-08",
+    "n": "Update urgency: `SECURITY`: There are security fixes in the release.\r\n\r\n### Security fixes\r\n\r\n- ACL: after a client's user was deleted or its authentication was revoked, commands it still ran (queued in `MULTI`/`EXEC`, or a blocked command woken before the client was freed) ran as the `default` user"
    },
    {
-    "t": "8.8.4",
-    "d": "2026-10-26",
-    "n": "Update urgency: SECURITY: There is a security fix in the release.\r\n\r\n### Security fixes\r\n\r\n- Heap buffer overflow when propagating a `PUBLISH`/`SPUBLISH` message larger than 4GB over the cluster bus in cluster mode"
+    "t": "8.2.13",
+    "d": "2026-12-08",
+    "n": "Update urgency: `SECURITY`: There are security fixes in the release.\r\n\r\n### Security fixes\r\n\r\n- ACL: after a client's user was deleted or its authentication was revoked, commands it still ran (queued in `MULTI`/`EXEC`, or a blocked command woken before the client was freed) ran as the `default` user"
    },
    {
-    "t": "8.6.8",
-    "d": "2026-10-26",
-    "n": "Update urgency: SECURITY: There is a security fix in the release.\r\n\r\n### Security fixes\r\n\r\n- Heap buffer overflow when propagating a `PUBLISH`/`SPUBLISH` message larger than 4GB over the cluster bus in cluster mode"
+    "t": "8.12.1",
+    "d": "2026-12-04",
+    "n": "Update urgency: `HIGH`: There are critical bugs that may affect a subset of users.\r\n\r\n### Bug fixes\r\n\r\n- #16307 With TLS enabled, clients could hang in the TLS handshake (and stay in `CLIENT LIST`) once the server had more than 1024 connections, due to an out-of-bounds read in the event loop"
    },
    {
-    "t": "8.4.8",
-    "d": "2026-10-26",
-    "n": "Update urgency: SECURITY: There is a security fix in the release.\r\n\r\n### Security fixes\r\n\r\n- Heap buffer overflow when propagating a `PUBLISH`/`SPUBLISH` message larger than 4GB over the cluster bus in cluster mode"
+    "t": "8.10.4",
+    "d": "2026-12-04",
+    "n": "- #16110 Listpack entries with an encoded length of exactly 16383, 2097151 or 268435455 bytes written by 8.8.0 - 8.10.3 could not be read by other Redis versions (and vice versa); such data is now converted on load"
    },
    {
-    "t": "8.2.11",
-    "d": "2026-10-26",
-    "n": "Update urgency: SECURITY: There is a security fix in the release.\r\n\r\n### Security fixes\r\n\r\n- Heap buffer overflow when propagating a `PUBLISH`/`SPUBLISH` message larger than 4GB over the cluster bus in cluster mode"
+    "t": "8.8.5",
+    "d": "2026-12-04",
+    "n": "- #16109 Listpack entries with an encoded length of exactly 16383, 2097151 or 268435455 bytes written by 8.8.0 - 8.8.4 could not be read by other Redis versions (and vice versa); such data is now converted on load"
    },
    {
-    "t": "7.4.12",
-    "d": "2026-10-26",
-    "n": "Update urgency: SECURITY: There is a security fix in the release.\r\n\r\n### Security fixes\r\n\r\n- Heap buffer overflow when propagating a `PUBLISH`/`SPUBLISH` message larger than 4GB over the cluster bus in cluster mode"
+    "t": "8.6.9",
+    "d": "2026-12-04",
+    "n": "Update urgency: `HIGH`: There are critical bugs that may affect a subset of users.\r\n\r\n### Bug fixes\r\n\r\n- #16307 With TLS enabled, clients could hang in the TLS handshake (and stay in `CLIENT LIST`) once the server had more than 1024 connections, due to an out-of-bounds read in the event loop\r\n- #16153 `ZRANGESTORE` with the same source and destination key could cause a use-after-free when `key-memory-histograms` or `cluster-slot-stats-enabled` is enabled"
    }
   ]
  },
  "apache/shardingsphere": {
-  "commit_7d": 29,
-  "commit_90d": 678,
+  "commit_7d": 13,
+  "commit_90d": 543,
   "rel_ver": "5.5.3",
   "rel_pub": "2026-02-28",
-  "rel_days": 291,
+  "rel_days": 295,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -125,7 +132,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 322,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "Java": 95,
    "ANTLR": 4,
@@ -135,8 +142,8 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
@@ -157,17 +164,17 @@
    }
   ],
   "etag": {
-   "release": "W/\"e35a295e70a24c6188d0b692c38a1410481819f388f57a0ef106943bff3ea349\"",
+   "release": "W/\"e94bb8a18ec33161f71ef851e540bd91e4215623640086422780e2185ec3c8c5\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": []
  },
  "SeaQL/sea-orm": {
-  "commit_7d": 0,
-  "commit_90d": 62,
+  "commit_7d": 2,
+  "commit_90d": 55,
   "rel_ver": "2.0.4",
   "rel_pub": "2026-09-27",
-  "rel_days": 80,
+  "rel_days": 84,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -176,7 +183,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 286,
-  "enriched_at": "20261201",
+  "enriched_at": "20261220",
   "lang": {
    "Rust": 99,
    "Shell": 0,
@@ -186,8 +193,8 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
@@ -223,14 +230,12 @@
    }
   ],
   "etag": {
-   "release": "W/\"109c7fe3db6334f44f70cea6935b6688c86548cbe2bcdd2b51f0a466ff4bc7fd\"",
+   "release": "W/\"72137be0d7c83501dc8ce2db824cff9eb622fccc7126cba9749ac8a05f33e367\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
    "2026-09-27",
-   "2026-09-27",
-   "2026-09-13",
-   "2026-09-13"
+   "2026-09-27"
   ]
  },
  "Maxteabag/sqlit": {
@@ -238,7 +243,7 @@
   "commit_90d": 45,
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "rel_days": 23,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -289,12 +294,12 @@
   ]
  },
  "aws/aws-sdk-pandas": {
-  "commit_7d": 5,
-  "commit_90d": 89,
-  "rel_ver": "3.18.0",
-  "rel_pub": "2026-10-27",
-  "rel_days": 50,
-  "rel_n90": 1,
+  "commit_7d": 15,
+  "commit_90d": 112,
+  "rel_ver": "3.19.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 3,
@@ -306,7 +311,7 @@
    "GHSA-g8fh-6w6x-mhqf(CVE-2026-119301,high)"
   ],
   "contrib_n": 162,
-  "enriched_at": "20261210",
+  "enriched_at": "20261220",
   "lang": {
    "Python": 78,
    "Jupyter Notebook": 22,
@@ -316,11 +321,16 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261202",
-   "release": "20261202",
-   "security": "20261210"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "3.19.0",
+    "d": "2026-12-17",
+    "n": "* ✨ **New: Athena DuckDB engine support (preview).** `wr.athena` detects Athena DuckDB workgroups and runs on them (#3609, #3610, #3611). Workgroups on Athena engine version 3 behave as before. Thanks to @iconara for building this! ([tutorial](https://aws-sdk-pandas.readthedocs.io/en/latest/tutorials/006%20-%20Amazon%20Athena.html))\n* feat(athena): DuckDB Iceberg support by @iconara in https://github.com/aws/aws-sdk-pandas/pull/3611\n* feat(athena): Support for reading results from Athena's DuckDB engine b"
+   },
    {
     "t": "3.18.0",
     "d": "2026-10-27",
@@ -338,10 +348,11 @@
    }
   ],
   "etag": {
-   "release": "W/\"2c5e88d3858f5720e5e08974162071bebbe554384e71a14f4585201efa398dab\"",
-   "security": "W/\"149ab17f3f9ce4f88478b6026e6b6ddaeacc110d1b2ec4f732544a07c1937db0\""
+   "release": "W/\"9d598a3c132af66393b51690919165cd59015d2cc006ad4ad41c63100b4279b0\"",
+   "security": "W/\"cfda209660a562fedba512e8e0c510b964ad13675efd2fb2978eb6a4a87ef650\""
   },
   "rel_dates": [
+   "2026-12-17",
    "2026-10-27"
   ]
  },
@@ -370,12 +381,12 @@
   }
  },
  "robherley/snips.sh": {
-  "commit_90d": 8,
+  "commit_90d": 9,
   "commit_7d": 0,
-  "rel_ver": "v0.15.0",
-  "rel_pub": "2026-10-25",
-  "rel_days": 52,
-  "rel_n90": 1,
+  "rel_ver": "v0.16.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 14,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -390,13 +401,18 @@
    "JavaScript": 3,
    "Just": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v0.16.0",
+    "d": "2026-12-06",
+    "n": "## What's Changed\r\n* build(deps): bump the gomod group with 2 updates by @dependabot[bot] in https://github.com/robherley/snips.sh/pull/317\r\n* build(deps): bump github/codeql-action from 4.38.2 to 4.39.1 in the actions group by @dependabot[bot] in https://github.com/robherley/snips.sh/pull/318\r\n* fix(ci): restore dependency checks and migrate CodeQL setup by @robherley in https://github.com/robherley/snips.sh/pull/323\r\n* build(deps): bump the gomod group with 13 updates by @dependabot[bot] in https://github"
+   },
    {
     "t": "v0.15.0",
     "d": "2026-10-25",
@@ -414,12 +430,12 @@
    }
   ],
   "etag": {
-   "release": "W/\"b54bf33243c600f4e6e9e8d6ab4864676aa3f9c7be980a62d18dda7143a7de4b\"",
+   "release": "W/\"819695df00ddab88e82e130a4cacbd4d395ea07c763d759641124699ce467d19\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
-   "2026-10-25",
-   "2026-09-08"
+   "2026-12-06",
+   "2026-10-25"
   ]
  },
  "anse1/sqlsmith": {
@@ -427,7 +443,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.5",
   "rel_pub": "2026-05-15",
-  "rel_days": 215,
+  "rel_days": 219,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -474,7 +490,7 @@
   "commit_7d": 0,
   "rel_ver": "1.3.0",
   "rel_pub": "2018-09-24",
-  "rel_days": 3005,
+  "rel_days": 3009,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -526,7 +542,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.0.20",
   "rel_pub": "2020-12-25",
-  "rel_days": 2185,
+  "rel_days": 2186,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -587,13 +603,13 @@
    "Makefile": 9,
    "Go Template": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "\"4c13438c8d2b3df9d6cc1cfc9dc9028fb7a150accc879fc600124a8ed990767b\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -619,7 +635,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.4.2",
   "rel_pub": "2024-08-12",
-  "rel_days": 856,
+  "rel_days": 860,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -642,7 +658,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-06-30",
-  "rel_days": 169,
+  "rel_days": 173,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -717,7 +733,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.25.0",
   "rel_pub": "2024-02-06",
-  "rel_days": 1044,
+  "rel_days": 1048,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -752,7 +768,7 @@
   "enriched_at": "20260927"
  },
  "couchbase/couchbase-lite-c": {
-  "commit_90d": 11,
+  "commit_90d": 9,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -768,14 +784,14 @@
    "Shell": 3,
    "Objective-C": 2
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261220",
   "etag": {
-   "release": "\"d65c4a42bdbe3209e78941a3d5a951e9a908857c4dbb93ddbf5498df9540dba9\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
   "rel_dates": [],
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "rel_n90": 0
  },
@@ -784,7 +800,7 @@
   "commit_7d": 0,
   "rel_ver": "26.11.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "rel_days": 23,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -901,7 +917,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.2.7",
   "rel_pub": "2022-08-15",
-  "rel_days": 1584,
+  "rel_days": 1588,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -935,7 +951,7 @@
  "Bisonai/orakl": {
   "rel_ver": "1.0.0",
   "rel_pub": "2023-06-07",
-  "rel_days": 1288,
+  "rel_days": 1292,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -956,7 +972,7 @@
  "artie-labs/ducktape": {
   "rel_ver": "v0.2.10",
   "rel_pub": "2026-09-09",
-  "rel_days": 98,
+  "rel_days": 102,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1046,7 +1062,7 @@
  "DoktainerApp/doktainer": {
   "rel_ver": "v0.2.6",
   "rel_pub": "2026-09-24",
-  "rel_days": 83,
+  "rel_days": 87,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1067,7 +1083,7 @@
  "cortex-lab/alyx": {
   "rel_ver": "3.6.4",
   "rel_pub": "2026-08-28",
-  "rel_days": 110,
+  "rel_days": 114,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -1145,7 +1161,7 @@
  "kristijorgji/goseeder": {
   "rel_ver": "v1.0.5",
   "rel_pub": "2024-03-19",
-  "rel_days": 1002,
+  "rel_days": 1006,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1163,7 +1179,7 @@
  "webiny/commodo": {
   "rel_ver": "@commodo/name@1.2.2-beta.20",
   "rel_pub": "2020-11-17",
-  "rel_days": 2220,
+  "rel_days": 2224,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1227,7 +1243,7 @@
  "AarhamH/chamber": {
   "rel_ver": "chamber-v0.1.2",
   "rel_pub": "2026-01-05",
-  "rel_days": 345,
+  "rel_days": 349,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1272,7 +1288,7 @@
  "couchbase/mcp-server-couchbase": {
   "rel_ver": "v1.0.2rc4",
   "rel_pub": "2026-09-15",
-  "rel_days": 92,
+  "rel_days": 96,
   "rel_n90": 8,
   "rel_pre": true,
   "rel_none": false,
@@ -1334,7 +1350,7 @@
  "ernsheong/keycloak-postgres-nginx": {
   "rel_ver": "1.0",
   "rel_pub": "2017-09-15",
-  "rel_days": 3379,
+  "rel_days": 3383,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1408,7 +1424,7 @@
  "dymmond/databasez": {
   "rel_ver": "0.13.0",
   "rel_pub": "2026-08-24",
-  "rel_days": 114,
+  "rel_days": 118,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1540,7 +1556,7 @@
  "0GiS0/tour-of-heroes-dotnet-api": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-01-25",
-  "rel_days": 325,
+  "rel_days": 329,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1590,7 +1606,7 @@
  "aalexmrt/django-invoices-generator": {
   "rel_ver": "0.0.3",
   "rel_pub": "2023-07-13",
-  "rel_days": 1252,
+  "rel_days": 1256,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1680,7 +1696,7 @@
  "cusaldmsr/Algounix-Hospital-Management-System": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2025-06-15",
-  "rel_days": 549,
+  "rel_days": 553,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1769,7 +1785,7 @@
  "Kitura/Swift-Kuery-SQLite": {
   "rel_ver": "2.0.1",
   "rel_pub": "2019-04-10",
-  "rel_days": 2807,
+  "rel_days": 2811,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1815,7 +1831,7 @@
  "SoheilGtex/finance-data-pipelines": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-09-23",
-  "rel_days": 84,
+  "rel_days": 88,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1848,7 +1864,7 @@
  "IceFireDB/icefiredb-crdt-kv": {
   "rel_ver": "v0.2.2",
   "rel_pub": "2025-05-11",
-  "rel_days": 584,
+  "rel_days": 588,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1866,7 +1882,7 @@
  "liquibase/setup-liquibase": {
   "rel_ver": "v3.0.0",
   "rel_pub": "2026-05-26",
-  "rel_days": 204,
+  "rel_days": 208,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1949,7 +1965,7 @@
  "nafg/slick-migration-api-flyway": {
   "rel_ver": "v0.11.0",
   "rel_pub": "2024-04-09",
-  "rel_days": 981,
+  "rel_days": 985,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1996,7 +2012,7 @@
  "yeongseon/azure-functions-db-python": {
   "rel_ver": "v0.5.3",
   "rel_pub": "2026-09-11",
-  "rel_days": 96,
+  "rel_days": 100,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -2048,7 +2064,7 @@
  "ARYPROGRAMMER/Mindful-App": {
   "rel_ver": "v2.1.6",
   "rel_pub": "2025-04-11",
-  "rel_days": 614,
+  "rel_days": 618,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2084,7 +2100,7 @@
  "polardb/polardbx-proxy": {
   "rel_ver": "v1.0.2",
   "rel_pub": "2026-09-20",
-  "rel_days": 90,
+  "rel_days": 91,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2108,7 +2124,7 @@
  "az82/docker-derby": {
   "rel_ver": "v10.16.1",
   "rel_pub": "2022-09-09",
-  "rel_days": 1559,
+  "rel_days": 1563,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2243,7 +2259,7 @@
  "pimify/pimify": {
   "rel_ver": "v0.1.5-rc3",
   "rel_pub": "2025-05-11",
-  "rel_days": 584,
+  "rel_days": 588,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2270,7 +2286,7 @@
  "EnigmaBridge/hibernate4-sqlite-dialect": {
   "rel_ver": "v0.1.2",
   "rel_pub": "2016-08-05",
-  "rel_days": 3785,
+  "rel_days": 3789,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2528,7 +2544,7 @@
   "commit_7d": 0,
   "rel_ver": "nacos2.4.3-dm8",
   "rel_pub": "2025-07-27",
-  "rel_days": 510,
+  "rel_days": 511,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2558,7 +2574,7 @@
   "commit_7d": 1,
   "rel_ver": "v0.12.10",
   "rel_pub": "2026-12-02",
-  "rel_days": 17,
+  "rel_days": 18,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -3200,7 +3216,7 @@
  "sqlambda/pg_licht": {
   "rel_ver": "v4.6.0",
   "rel_pub": "2026-10-04",
-  "rel_days": 73,
+  "rel_days": 77,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3399,7 +3415,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-09-21",
-  "rel_days": 89,
+  "rel_days": 90,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3464,7 +3480,7 @@
   },
   "rel_ver": "v1.3.5",
   "rel_pub": "2026-10-12",
-  "rel_days": 65,
+  "rel_days": 69,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3511,7 +3527,7 @@
   },
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-11-11",
-  "rel_days": 35,
+  "rel_days": 39,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3600,7 +3616,7 @@
   },
   "rel_ver": "v1.11.0",
   "rel_pub": "2026-11-16",
-  "rel_days": 30,
+  "rel_days": 34,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3691,7 +3707,7 @@
   },
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-11-26",
-  "rel_days": 20,
+  "rel_days": 24,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3805,5 +3821,314 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "kiyeonjeon21/noetaxis": {
+  "etag": {
+   "release": "W/\"79817d6c6615d5d0ad21ba2f013874026c8bf934c9e8a714590430608e59be7a\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-19"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.5.0",
+    "d": "2026-12-19",
+    "n": "- `noetaxis schema` and `noetaxis query` open SQLite and DuckDB databases, CSV, Parquet and JSON files, and PostgreSQL over TLS, every source read-only, with row limits and statement timeouts that are never silent.\n- `noetaxis profile`, `discover`, `model`, `resolve` and `metric` profile every column, infer relationships with their confidence and evidence, build the semantic model and compile a metric to join-guarded SQL, natively on SQLite, DuckDB and PostgreSQL within a row budget."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 99,
+   "Shell": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "tuzaizi8/asset-allocation-management": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 53,
+   "TypeScript": 46,
+   "JavaScript": 1,
+   "CSS": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "TheAndreyZakharov/AI-Companion": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 95,
+   "Shell": 3,
+   "PowerShell": 2,
+   "Batchfile": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "zl2237/fin-api-test": {
+  "etag": {
+   "release": "W/\"0c70dabf863cbfa63f72c4913a20d5c3fe0f9b52e9e58e14f2d56f950f600932\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-16"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.2.0",
+    "d": "2026-12-16",
+    "n": "- Short per-phase DB sessions; the engine is pure computation and reads injected I/O ports\n- 424 commits since v0.1.0; backend tests 730+ → **3267** (fake-db), frontend **486**; mypy 301 → 0 errors; 102 endpoints, 25 with response models"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 64,
+   "Vue": 19,
+   "TypeScript": 16,
+   "CSS": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "melaio/melaio-web-database": {
+  "etag": {
+   "release": "W/\"4cd64fd60a5673491c2d8d23755116d1fd4a3409aad1ff2a3d194d5a1f7c173b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.14.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 5,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-15",
+   "2026-12-15",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-13",
+   "2026-12-13"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.14.0",
+    "d": "2026-12-15",
+    "n": "- Two database migrations (0015 and 0016) run automatically at startup. Back up your database first.\n`ghcr.io/melaio/melaio-web-db:1.14.0` (linux/amd64, linux/arm64)"
+   },
+   {
+    "t": "v1.13.0",
+    "d": "2026-12-15",
+    "n": "- No database migration and no new dependencies since v1.12.0.\n* feat(web): find bar on results and share pages, pinned column rule by @dukk308 in https://github.com/melaio/melaio-web-database/pull/7\n**Full Changelog**: https://github.com/melaio/melaio-web-database/compare/v1.12.0...v1.13.0"
+   },
+   {
+    "t": "v1.12.0",
+    "d": "2026-12-14",
+    "n": "- ⚠️ Migration `0014_drop_db_board` runs on start and **permanently deletes all dashboards** (tables `db_board`, `db_board_viewer`). Back up the store first if you need them.\n* feat: remove dashboards, admin Settings tab, ref share column picker,… by @dukk308 in https://github.com/melaio/melaio-web-database/pull/6\n- **Dashboards** (`/boards`) and their API (`API-DB-BOARD-*`) are gone. Saved scripts and their charts stay.\n* test(transform): make TestApplySpeed stable on CI runners by @dukk308 in https:"
+   },
+   {
+    "t": "v1.11.0",
+    "d": "2026-12-14",
+    "n": "### New database dialog\n- Connection menu › **New database…** on PostgreSQL, MySQL and ClickHouse connections (not on read-only profiles).\n- One database migration runs automatically on start: `0013_connection_color` (new table `connection_color`). Back up the store before upgrading.\n- PostgreSQL: owner, template, encoding, collate, ctype, tablespace, connection limit.\n- Fill in the engine's options and see the `CREATE DATABASE` SQL update as you type:\n- MySQL: charset, collation.\n- ClickHouse: cluster,"
+   },
+   {
+    "t": "v1.10.0",
+    "d": "2026-12-14",
+    "n": "- New My shares screen (`SCR-DBW-SHARES`) to remove or stop links. The standalone share page (`SCR-DBW-SHARE`) shows rows as a grid or JSON.\n- New `API-DB-CH-QUERYLOG`: History (from `system.query_log`, latest 500) and Top queries (by time, memory, errors or count), last 24h by default (up to 168h). Filters: errors only, mine only.\n- New Dashboards screen (`SCR-DBW-BOARDS`): tiles from saved scripts, shared filters, shareable with accounts/roles. Each tile runs with the viewer's own grants, cached and row-l"
+   },
+   {
+    "t": "v1.9.0",
+    "d": "2026-12-13",
+    "n": "## What's Changed\r\n* feat: delete users (API-USER-DELETE) and focus mode toggle by @dukk308 in https://github.com/melaio/melaio-web-database/pull/2\r\n\r\n\r\n**Full Changelog**: https://github.com/melaio/melaio-web-database/compare/v1.8.0...v1.9.0"
+   },
+   {
+    "t": "v1.8.0",
+    "d": "2026-12-13",
+    "n": "## What's Changed\r\n* feat(web): SQL editor suggestions — joins, tables, snippets, CTE colu… by @dukk308 in https://github.com/melaio/melaio-web-database/pull/1\r\n\r\n## New Contributors\r\n* @dukk308 made their first contribution in https://github.com/melaio/melaio-web-database/pull/1\r\n\r\n**Full Changelog**: https://github.com/melaio/melaio-web-database/compare/v1.7.0...v1.8.0"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Go": 42,
+   "TypeScript": 40,
+   "CSS": 15,
+   "JavaScript": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "antiquelooper/DBique": {
+  "etag": {
+   "release": "W/\"ef6bf84e5c4463e3f85785b41e7ab9705cf5b75a79f1b09e54bd85a84cfba332\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.5.5",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-18",
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-13",
+   "2026-12-12",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-07"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.5.5",
+    "d": "2026-12-18",
+    "n": "SQLite now does what the other engines do: a query tab can keep its connection, a connection can attach other files, and you can edit table structure, dump and restore, and compare schemas. Installed 0.3.1 to 0.5.4 apps offer this update on launch.\n- **Keep session in SQLite query tabs.** As in PostgreSQL, the tab runs everything on one connection, so a transaction, temporary tables, `ATTACH` and `PRAGMA` settings last from one run to the next. While a transaction is open the tab shows **Commit** and **Roll"
+   },
+   {
+    "t": "v0.5.4",
+    "d": "2026-12-17",
+    "n": "- PostgreSQL restore no longer runs role membership `GRANT`/`REVOKE` or database, tablespace and parameter privileges: like `ALTER ROLE`, they reach beyond the database. They are listed as not run. `USER MAPPING` statements, skipped before, now run.\n- SQLite: the app no longer closes when a script attaches a file whose names are not UTF-8.\n- PostgreSQL: a dump of a domain whose CHECK calls a function restores. A network hiccup under a second no longer closes a connection (Windows).\n- MySQL: schema compare n"
+   },
+   {
+    "t": "v0.5.3",
+    "d": "2026-12-16",
+    "n": "Query results stay away from the AI on Production connections, and updates download only when you ask. Installed 0.3.1 to 0.5.2 apps offer this update on launch.\r\n\r\n### New\r\n\r\n- **Production results never go to the AI.** When you run an AI's query from a Run card on a Production connection, the AI sees only the result's shape (row count, column names), never its values.\r\n- **Settings › AI › Data sent to the AI:** turn off **Send query results to the AI** to keep values from the AI on every connection. I"
+   },
+   {
+    "t": "v0.5.2",
+    "d": "2026-12-13",
+    "n": "A new look, and PostgreSQL gets the tools MySQL has. Installed 0.3.1 to 0.5.1 apps offer this update on launch.\n- **New look.** Calm neutral colors in both themes, without the blue accent. The query editor sits in a card whose header shows the connection and database, with Run and the other actions. Rows, time and the run state move from the status bar to the result toolbar.\n- **Database picker.** Click the database chip in the editor header to switch the tab's default database.\n- **PostgreSQL tools:**\n- Re"
+   },
+   {
+    "t": "v0.5.1",
+    "d": "2026-12-12",
+    "n": "- **Read-only MySQL connections refuse more disguised writes.** A backquoted `SET`, a `--` comment followed by a control character or a non-breaking space, and similar tricks could slip a write past the check. They are now treated as writes.\n- The AI's PostgreSQL `explain` no longer includes row estimates.\n- Renaming a sorted-set member in Redis no longer loses the member when the score is out of range.\n- PostgreSQL drops idle per-database connections and notices dropped ones sooner.\n- **Write actions are g"
+   },
+   {
+    "t": "v0.5.0",
+    "d": "2026-12-10",
+    "n": "- **PostgreSQL.** Connect with host, port, user, and password, over TLS or an SSH tunnel like MySQL. The sidebar shows databases, schemas, and tables. Query tabs run SQL with paging, Count, Stop, Explain, autocomplete, and formatting, and the AI assistant can write and run queries against it. Read-only connections are also refused writes by the server itself, and Production asks before every write. See the PostgreSQL chapter of the manual (Help).\nPostgreSQL joins MySQL, SQLite, MongoDB, and Redis. Installed"
+   },
+   {
+    "t": "v0.4.0",
+    "d": "2026-12-10",
+    "n": "- **SQLite.** Add a connection that points at a `.db` file: **Open…** picks an existing file, **New…** creates an empty one. Browse tables and views, run SQL in a query tab with autocomplete and formatting, count large results, and let the AI assistant write and run queries against it. Read-only and Production work as they do for the other engines. See the SQLite chapter of the manual (Help).\nSQLite joins MySQL, MongoDB, and Redis. Installed 0.3.1 to 0.3.4 apps offer this update on launch.\nMySQL, MongoD"
+   },
+   {
+    "t": "v0.3.4",
+    "d": "2026-12-10",
+    "n": "A tidier sidebar footer that holds up at large font sizes. Installed 0.3.1 to 0.3.3 apps offer this update on launch.\n\n### Changed\n\n- **Sidebar footer icons.** Settings and Help are now icon buttons (hover for their names), so a large sidebar font no longer cuts them off.\n- **Quieter update button.** When a new version is ready, a green download icon with a dot appears at the right end of the footer instead of a bordered green box. Clicking it still installs the update and restarts.\n\n* * *\n\n글자를 키워"
+   },
+   {
+    "t": "v0.3.3",
+    "d": "2026-12-10",
+    "n": "- **User manual tabs and search.** The manual is split into Getting started / MySQL / MongoDB / Redis / AI / Reference tabs, and the sidebar lists only the current tab's pages and sections. **Ctrl+K** searches the whole manual and jumps straight to the matching section.\n- **사용 설명서 탭과 검색.** 설명서를 시작하기 / MySQL / MongoDB / Redis / AI / 레퍼런스 탭으로 나눴고, 사이드바에는 지금 탭의 페이지와 절만 나옵니다. **Ctrl+K**로 설명서 전체를 찾아 "
+   },
+   {
+    "t": "v0.3.2",
+    "d": "2026-12-08",
+    "n": "- **Background updates.** DBique checks on start and every hour, downloads a new version in the background and verifies it. When it is ready, a notice and a green **Update** item at the bottom of the sidebar offer to restart into it; Windows installs without showing a window. If a query is running or a tab has unapplied edits, DBique asks first. After the update, a notice links to what's new.\n- **AI: New chat restarts the agent,** so an agent you updated (for example `omp update`) takes effect without resta"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 62,
+   "TypeScript": 35,
+   "CSS": 2,
+   "NSIS": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

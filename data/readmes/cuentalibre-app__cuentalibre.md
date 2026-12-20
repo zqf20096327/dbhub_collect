@@ -22,6 +22,14 @@
     <a href="#use-it-with-your-ai-agent">AI agents</a>
     ·
     <a href="https://cuentalibre.es/docs/instalar">Self-hosting</a>
+    ·
+    <a href="https://discord.gg/Cj35X5vnQ">Discord</a>
+    ·
+    <a href="https://www.reddit.com/r/cuentalibre/">Reddit</a>
+  </p>
+
+  <p align="center">
+    <a href="https://buymeacoffee.com/jesuspb2h"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" height="44"></a>
   </p>
 
   <p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
@@ -172,14 +180,13 @@ To run a single app: `pnpm --filter @cuentalibre/web dev` (or `api`, `site`).
 
 All of these are off by default and set in `apps/api/.env`; [`.env.example`](apps/api/.env.example) documents each one.
 
-| Feature                                                | Variables                                                                           |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| Sign in with Google                                    | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`                                          |
-| Sending email (invoices, verification, password reset) | `SMTP_URL`, `EMAIL_FROM`, `ACCOUNT_EMAIL_FROM`                                      |
-| Files in an S3-compatible bucket instead of local disk | `STORAGE_DRIVER=s3`, `S3_*`                                                         |
-| Reporting unexpected errors to Sentry                  | `SENTRY_DSN`                                                                        |
-| Reading received invoices and receipts with AI         | `AI_SCAN_MODEL`, `AI_SCAN_API_KEY`, `AI_SCAN_BASE_URL`, `AI_SCAN_MONTHLY_DOCUMENTS` |
-| Help chat about using the app, answered by AI          | `AI_CHAT_MODEL`, `AI_CHAT_API_KEY`, `AI_CHAT_BASE_URL`, `AI_CHAT_DAILY_QUESTIONS`   |
+| Feature                                                           | Variables                                                                                       |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Sign in with Google                                               | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`                                                      |
+| Sending email (invoices, verification, password reset)            | `SMTP_URL`, `EMAIL_FROM`, `ACCOUNT_EMAIL_FROM`                                                  |
+| Files in an S3-compatible bucket instead of local disk            | `STORAGE_DRIVER=s3`, `S3_*`                                                                     |
+| Reporting unexpected errors to Sentry                             | `SENTRY_DSN`                                                                                    |
+| Reading received invoices and receipts with AI, and the help chat | `AI_MODEL`, `AI_API_KEY`, `AI_BASE_URL`, `AI_SCAN_MONTHLY_DOCUMENTS`, `AI_CHAT_DAILY_QUESTIONS` |
 
 ### Checks
 
@@ -264,7 +271,13 @@ Names follow shadcn/ui conventions. Note that `accent` is the hover surface; the
 
 Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: how to report bugs and tax rule errors, how to set up, and how to open a pull request. Please follow the [code of conduct](CODE_OF_CONDUCT.md), and report vulnerabilities as [SECURITY.md](SECURITY.md) explains.
 
+Questions or ideas? Join the community on [Discord](https://discord.gg/Cj35X5vnQ).
+
 If cuentalibre is useful to you, a ⭐ on GitHub helps other autónomos find it.
+
+## Support the project
+
+cuentalibre is free and open source. If you want to help it keep growing, you can [sponsor it on GitHub](https://github.com/sponsors/jesuspb2), once or every month, or [buy me a coffee](https://buymeacoffee.com/jesuspb2h).
 
 ## License
 

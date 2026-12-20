@@ -25,13 +25,13 @@
 
 # Triplox
 
-Triplox is a [Datomic](https://www.datomic.com/)-inspired general-purpose database on top of object storage. The backbone of the engine is [SlateDB](https://github.com/slatedb/slatedb/), a key-value store on top of object-storage. Datomic is the main inspiration and the data model, transaction semantics and query API closely follow Datomic.
+Triplox is a [Datomic](https://www.datomic.com/)-inspired general-purpose database on top of object storage. The storage layer of the engine is [SlateDB](https://github.com/slatedb/slatedb/), a key-value store on top of object-storage. It offers ACID transactions and [Datalog](https://en.wikipedia.org/wiki/Datalog), a logical query language. Incremental Datalog queries stream changes to query results as new data arrives.
 
 The ideas of Triplox are roughly the following (in no particular order):
 - Object storage centric. In it's final version Triplox should simply need a single (or likely two) S3 buckets for deployment. This is currently not the case. See [Architecture](###Architecture) below.
 - The Datomic data model and API as main inspiration.
 - A Client/Server architecture. I hope that this will open the door to ecosystems outside of the JVM.
-- Incremental Datalog queries. You should be able to dynamically subscribe and detach from incremental Datalog queries. This is the most experimental part of Triplox and will need quite a bit of engineering effort to get right, make fast, and fully support of all features of Datalog. See [this page](https://triplox.xyz/incremental-queries/overview/) for an introduction. Views can be built on top of
+- Incremental Datalog queries. You are able to dynamically subscribe and detach from incremental Datalog queries. See [this page](https://triplox.xyz/incremental-queries/overview/) for an introduction. Views can be built on top of
 them. We use [Feldera](https://github.com/feldera/feldera)'s [DBSP](https://crates.io/crates/dbsp) crate under the hood.
 
 ### Getting started
@@ -45,83 +45,45 @@ This will start a Triplox server with an in-memory DB to which you can connect a
 ```bash
 docker run -p 5490:5490 -e TRIPLOX_STORAGE=local -v triplox-data:/var/lib/triplox  ghcr.io/fiv0/triplox:0.1.0-alpha.9
 ```
-In case you are already convinced (which you shouldn't) and want to deploy Triplox in a distributed setting
-I suggest you have a look at the [Operations](https://triplox.xyz/operations/overview/) section on the website.
-
-There is also the option to run Triplox in `dev` mode which is particular useful for testing.
+There is also the option to run Triplox in `dev` mode which creates a new in-memory DB on every connection and is particular useful for testing.
 ```bash
 docker run -p 5490:5490 -e TRIPLOX_STORAGE=dev ghcr.io/fiv0/triplox:0.1.0-alpha.9
 ```
-In this case a new in-memory DB is created on every connection.
+Afterwards you connect with your [favorite client](https://triplox.xyz/clients/overview/).
 
-Afterwards you connect with your favorite client.
-```clj
-(require '[xyz.triplox.api :as tc])
-
-(def conn (tc/connect "localhost" 5490))
-
-;; schema
-(tc/transact conn [{:db/ident :name
-                    :db/valueType :db.type/string
-                    :db/cardinality :db.cardinality/one}
-                   {:db/ident :age
-                    :db/valueType :db.type/long
-                    :db/cardinality :db.cardinality/one}])
-
-;; data
-(tc/transact conn [{:name "alice" :age 30}
-                   {:name "bob" :age 25}])
-
-;; query
-(def db (tc/db conn))
-(tc/q db '{:find [?e ?name ?age]
-           :where [[?e :name ?name]
-                   [?e :age ?age]]})
-;; => [[8796093022209 "alice" 30] [8796093022208 "bob" 25]]
-```
+Please see [Operations](https://triplox.xyz/operations/overview/) to configure Triplox in a distributed setting.
 
 ### Incremental Queries
 
-Triplox supports [incremental queries](https://triplox.xyz/incremental-queries/overview/) and all the constructs available
-in the standard query engine, including `or`/`or-join`,`not`/`not-join`, predicates, functions and aggregates. (Recursive) rules are still on the TODO list as they require fix-point calculations via DBSP which I haven't touched yet. Also see
-[this post](https://triplox.xyz/blog/triplox-log-2-incremental-queries-in-triplox/) for an overview of how incremental queries work
-Triplox.
+Triplox supports [incremental queries](https://triplox.xyz/incremental-queries/overview/). A standard query delivers a result set at a given point in the transaction history. An incremental query first delivers this same result when it is registered and then subsequently delivers changes to the query result while new data is ingested.
 
-```clj
-(def conn (tc/connect "localhost" 5490))
+Consider the query that finds all stock below its reorder threshold at different warehouse locations.
+In the example the locations are Berlin and Hamburg and the low stock thresholds are 10 units for coffee and 8 units for tea.
 
-;; define a :name attribute
-(tc/transact conn [{:db/ident :name
-                    :db/valueType :db.type/string
-                    :db/cardinality :db.cardinality/one}])
-
-;; subscribe to name changes
-(def sub (tc/subscribe conn
-                       '{:find [?e ?name]
-                         :where [[?e :name ?name]]}))
-
-;; take empty initial tuples
-(tc/take! sub)
-;; => []
-
-;; transact a name
-(tc/transact conn [{:name "Ivan"}])
-;; => {:tx-id 2,
-;;     :system-time
-;;     #object[java.time.Instant 0x41c698cf "2026-11-22T13:23:22.647641Z"],
-;;     :committed? true}
-
-;; take the changes
-(tc/take! sub)
-;; => [[[8796093022208 "Ivan"] 1]]
-
-;; The 2-arity bounds the wait and returns ::timeout when nothing changed.
-(tc/take! sub 200)
-;; => :xyz.triplox.api/timeout
-
-;; close the subscription so server resources get released
-(.close sub)
+```clojure
+{:find [?warehouse ?product ?available]
+ :where [[?s :stock/product ?p]
+         [?s :stock/warehouse ?w]
+         [?s :stock/available ?available]
+         [?p :product/name ?product]
+         [?p :product/reorder-at ?threshold]
+         [?w :warehouse/name ?warehouse]
+         [(< ?available ?threshold)]]}
 ```
+
+Each transaction below changes the stock, and the query receives only the tuples that enter (`+`) or leave (`-`) the result set.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/incremental_stock_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="img/incremental_stock_light.svg">
+    <img src="img/incremental_stock_light.svg" alt="Incremental low-stock query example">
+  </picture>
+</p>
+
+Incremental queries use the same syntax as standard queries, meaning `or`, `or-join`, `not`, `not-join`, predicates, functions and aggregates are supported. (Recursive) rules are still on the TODO list as they require fix-point calculations via DBSP which I haven't touched yet. Also see
+[this post](https://triplox.xyz/blog/triplox-log-2-incremental-queries-in-triplox/) for an overview of how incremental queries work
+in Triplox.
 
 If you want to understand or get a feeling for how Triplox deals with incremental queries you can have a look at
 the [incremental tutorial](https://github.com/FiV0/triplox-incremental-tutorial). There is also a [Clerk notebook](https://github.com/FiV0/triplox/tree/34bdd7ee46be6b2e8c9ed4857996e53871087815/examples/clojure#live-stock-notebook) which shows an updating frontend via a local node.
@@ -131,9 +93,6 @@ the [incremental tutorial](https://github.com/FiV0/triplox-incremental-tutorial)
 - [Rust](https://triplox.xyz/clients/rust/)
 - [Clojure](https://triplox.xyz/clients/clojure/)
 - [Java](https://triplox.xyz/clients/java/)
-- Go (TODO)
-- Python (TODO)
-- TS/Cljs (TODO)
 
 If you would like to create another client there is a [PROTOCOL](design/PROTOCOL.md) design doc that should help. Currently the
 HTTP/2 server only supports a custom MessagePack encoding scheme. We plan to add support for `transit+json` and `transit+msgpack`
@@ -152,45 +111,50 @@ as soon as the reader nodes receive new WALs (Write-Ahead Logs) from Object Stor
 
 There are some design decisions that still are up for grabs. In particular the external log has been a thorn in my side and I would like to get rid of it. See [Open Questions > Log](https://triplox.xyz/roadmap/open-questions/#log) on the website.
 
-```
+```mermaid
+%%{init: {"layout": "dagre", "flowchart": {"nodeSpacing": 60, "rankSpacing": 80}}}%%
+flowchart TB
+    subgraph S3["Object Storage (S3)"]
+        SW["<span style='display:inline-block;min-width:220px'>SlateDB<br/>(Writer)</span>"]
+        SR1["<span style='display:inline-block;min-width:220px'>SlateDB<br/>(Reader 1)</span>"]
+        SR2["<span style='display:inline-block;min-width:220px'>SlateDB<br/>(Reader 2)</span>"]
+    end
 
-                   ┌─────────────────────────────────────────────────────────────┐
-                   │                   Object Storage (S3)                       │
-                   │                                                             │
-                   │  ┌─────────────┐      ┌─────────────┐      ┌─────────────┐  │
-                   │  │   SlateDB   │      │   SlateDB   │      │   SlateDB   │  │
-                   │  │  (Writer)   │      │  (Reader 1) │      │  (Reader 2) │  │
-                   │  └──────┬──────┘      └──────┬──────┘      └──────┬──────┘  │
-                   │         │                    │                    │         │
-                   └─────────┼────────────────────┼────────────────────┼─────────┘
-                             │                    │                    │
-     Queries/Indices         ▲ read/write         ▼ read               ▼ read
-                             │                    │                    │
-        ┌────────────────────┴────────┐  ┌────────┴────────┐  ┌────────┴───────┐
-        │         Writer Node         │  │  Reader Node 1  │  │  Reader Node 2 │
-        │                             │  │                 │  │                │
-        │      ┌──────────────┐       │  │                 │  │                │
-  ┌─────┼────▶│   Indexer    │       │  │                 │  │                │
-  │     │      └──────────────┘       │  │                 │  │                │
-  │     │                             │  │                 │  │                │
-  │     └─────────────┬───────────────┘  └─────────────────┘  └────────────────┘
-  │                   │
-  │  Transactions     │ write
-  │                   ▼
-  │     ┌──────────────────────────────────────────────────────────────────────┐
-  │     │                                                                      │
-  │     │                 Log (Kafka, S2, WAL3, etc.)                          │
-  │     │                                                                      │
-  │     │    ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┐                 │
-  └─────┼────┤ tx0 │ tx1 │ tx2 │ tx3 │ tx4 │ tx5 │ tx6 │ ... │                 │
-   read │    └─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘                 │
-        │                                                                      │
-        └──────────────────────────────────────────────────────────────────────┘
+    subgraph WN["Writer Node"]
+        IDX["<span style='display:inline-block;min-width:220px'>Indexer</span>"]
+    end
+    subgraph RN1[" "]
+        R1["<span style='display:inline-block;min-width:220px'>Reader Node 1</span>"]
+    end
+    subgraph RN2[" "]
+        R2["<span style='display:inline-block;min-width:220px'>Reader Node 2</span>"]
+    end
+
+    subgraph LOG["Log (Kafka, S2, WAL3, etc.)"]
+        TX["<span style='display:inline-block;min-width:220px'>tx0&nbsp;│&nbsp;tx1&nbsp;│&nbsp;tx2&nbsp;│&nbsp;tx3&nbsp;│&nbsp;tx4&nbsp;│&nbsp;...</span>"]
+    end
+
+    P1["<span style='display:inline-block;min-width:220px'>&nbsp;</span>"]
+    P2["<span style='display:inline-block;min-width:220px'>&nbsp;</span>"]
+
+    SW <-->|read/write| WN
+    SR1 -->|read| RN1
+    SR2 -->|read| RN2
+    WN -->|write| LOG
+    TX -->|"read<br/>Transactions"| IDX
+    R1 ~~~ P1
+    R2 ~~~ P2
+
+    %% Borderless reader labels match the Writer Node size; P1/P2 are invisible spacers that keep the column order
+    classDef label fill:none,stroke:none
+    classDef ghost fill:none,stroke:none,color:transparent
+    class R1,R2 label
+    class P1,P2 ghost
 ```
 
 ### Getting involved
 
-This project is very much WIP and any help is appreciated. Discussions and feedback happen on [Discord](https://discord.gg/JSaGCaVre).
+This project is very much WIP. Discussions and feedback happen on [Discord](https://discord.gg/JSaGCaVre).
 
 There is lots of things to work on. Feel free to open tickets for features, bugs or general ideas.
 If you are building something more involved it's likely better to discuss it first

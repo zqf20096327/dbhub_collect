@@ -2,123 +2,92 @@
 
 Simply share your images.
 
-![alt tag](https://www.phyxo.net/demo-home.png 'Phyxo screenshot')
+[![Phyxo](https://github.com/nikrou/phyxo/actions/workflows/phyxo.yml/badge.svg)](https://github.com/nikrou/phyxo/actions/workflows/phyxo.yml)
+![PHP >= 8.4](https://img.shields.io/badge/PHP-%E2%89%A5%208.4-777bb4.svg?style=flat)
+![PHPStan level](https://img.shields.io/badge/PHPStan-level%207-brightgreen.svg?style=flat)
+![License GPL-2.0](https://img.shields.io/badge/license-GPL--2.0-blue.svg?style=flat)
+
+Phyxo is a self-hosted photo gallery: upload your pictures, organize them in albums and tags, and choose who sees
+what. It is built on [Symfony](https://symfony.com) and [Doctrine](https://www.doctrine-project.org).
+
+![Phyxo screenshot](https://www.phyxo.net/demo-home.png)
+
+Try it on the [demo](https://demo.phyxo.net/).
+
+## Features
+
+- Albums and sub-albums, tags, calendar views by date taken or date posted, search
+- Private albums and privacy levels, with permissions by user and by group
+- Thumbnails and resized images generated on demand, in several sizes
+- Comments, ratings, favorites and RSS feeds
+- Batch manager to edit many pictures at once
+- Themes and plugins, with settings editable in the admin area
+- A REST API (`/api`)
+- English and French translations
 
 ## Requirements
 
-This project use severals librairies that need at least PHP 8.4.0
-
-[![Phyxo](https://github.com/nikrou/phyxo/actions/workflows/phyxo.yml/badge.svg)](https://github.com/nikrou/phyxo/actions/workflows/phyxo.yml)
-![PHPSTan level](https://img.shields.io/badge/PHPStan-level%206-brightgreen.svg?style=flat)
-![PHP 8](./tools/php-8-ready.svg)
-
-This project uses a database and support all database engines managed by [DBAL](https://www.doctrine-project.org/projects/doctrine-dbal/en/latest/reference/platforms.html#platforms) like Mysql, PostgreSQL and SQLite engines.
+- PHP 8.4 or later, with the GD, Imagick or Gmagick extension
+- A database supported by [Doctrine DBAL](https://www.doctrine-project.org/projects/doctrine-dbal/en/latest/reference/platforms.html#platforms):
+  MySQL/MariaDB, PostgreSQL or SQLite
+- A web server whose document root is the `public/` directory
 
 ## Installation
 
-### From web browser
+### From a release archive
 
-[Download](https://download.phyxo.net/?C=M;O=A) the latest stable version and unarchive it.
-Transfer the content to your web space with any FTP client.
-Open your website (https://example.com/phyxo/public/index.php or your domain name) and install database and first user through web interface.
+1. [Download](https://download.phyxo.net/?C=M;O=A) the latest stable version and unpack it.
+2. Copy its content to your web space.
+3. Open your site in a browser (`https://example.com/` or `https://example.com/phyxo/public/index.php`): the installer
+   creates the database schema and the first user.
 
-You can found more informations on [Installation from source page](../../wiki/Installation-from-source#finish-installation-in-your-favorite-browser)
+More details on the [wiki](../../wiki/Installation-from-source#finish-installation-in-your-favorite-browser).
 
 ### From source
 
-Clone this repository:
+You need [Composer](https://getcomposer.org) and, to build the assets of the themes, [Node.js](https://nodejs.org)
+with npm.
 
 ```sh
-git clone git@github.com:nikrou/phyxo.git
-```
-
-Download the [`composer.phar`](https://getcomposer.org/composer.phar) executable or use the installer.
-
-```sh
-curl -sS https://getcomposer.org/installer | php
-mv composer.phar composer
-```
-
-Update dependencies via composer:
-
-```sh
+git clone https://github.com/nikrou/phyxo.git
+cd phyxo
 composer install
+make build-admin-assets build-public-assets
 ```
 
-Install Phyxo through web interface.
-
-For both methods you can make installation process from command line:
+Then install from the browser as above, or from the command line:
 
 ```sh
-./bin/console phyxo:install
+./bin/console phyxo:install       # database schema and configuration (writes .env.local)
+./bin/console phyxo:user:create   # first user
 ```
 
-And create first user:
+## Upgrade
+
+Replace the files with the new release (or `git pull` and `composer install`), then run:
 
 ```sh
-./bin/console phyxo:user:create
+./bin/console phyxo:upgrade
 ```
 
-## Contributing
+The database schema is also upgraded on the first request after the files changed, and from the admin area. An
+installation older than Phyxo 5.0 must be upgraded to 5.0 first. See [CHANGELOG.md](CHANGELOG.md) for what changed.
 
-If you'd like to contribute, please read the [CONTRIBUTING.md file](CONTRIBUTING.md). You can submit
-a pull request, or feel free to use any other way you'd prefer.
+## Extending Phyxo
 
-## Running tests
-
-You must have install phyxo first, and update base_url in behat.yml.dist
-
-phyxo is tested using a BDD framework - [Behat](http://www.behat.org).
-To run test:
-
-```
-./bin/behat
-```
-
-But there's also unit tests in phyxo runned with [PHPUnit](https://phpunit.de/).
-To run tests:
-
-```sh
-./bin/simple-phpunit --testdox
-```
-
-or
-
-```sh
-make unit-test
-```
-
-You can also get coverage report for tests by running:
-
-```sh
-./bin/simple-phpunit --testdox --coverage-html=coverage
-```
-
-or
-
-```sh
-make unit-test-coverage
-```
-
-## Static code analysis
-
-Analysis is made using [PHPStan](https://github.com/phpstan/phpstan) :
-
-```sh
-composer phpstan
-```
-
-The analysis is made with level 6 but the idea is to increase that level and fix more and more possible issues.
-
-## Demo
-
-You can find, discover and play with a [demo](https://demo.phyxo.net/)
+- [Writing a theme](themes/README.md): `treflez`, the default theme, is the reference.
+- [Writing a plugin](plugins/README.md): `LanguageSwitcher` is a small example.
 
 ## Documentation
 
-Documentation is available on the [wiki](../../wiki). Work in progress...
+- [Wiki](../../wiki) (work in progress)
+- API documentation: `/api/docs` on your installation
 
-## Todo
+## Contributing
 
-- Add more tests
-- See [TODO file](TODO.md).
+Bug reports, documentation and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to set
+up a development environment and run the tests. To report a security issue, see [SECURITY.md](SECURITY.md).
+
+## License
+
+Phyxo is free software released under the [GNU General Public License v2.0](LICENSE).

@@ -1,148 +1,121 @@
 # VirtuDoc
 
+**Search local documentation from your terminal or coding agent.** VirtuDoc
+indexes your docs in SQLite and serves relevant passages through the
+[Model Context Protocol (MCP)](https://modelcontextprotocol.io/). Each result
+points back to a file and section, so you can check the answer yourself.
+
 [![CI](https://github.com/saromanov/virtudoc/actions/workflows/ci.yml/badge.svg)](https://github.com/saromanov/virtudoc/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/saromanov/virtudoc/graph/badge.svg)](https://codecov.io/gh/saromanov/virtudoc/)
+[![Coverage](https://codecov.io/gh/saromanov/virtudoc/graph/badge.svg)](https://codecov.io/gh/saromanov/virtudoc/)
 [![PyPI](https://img.shields.io/pypi/v/virtudoc)](https://pypi.org/project/virtudoc/)
-[![Python versions](https://img.shields.io/pypi/pyversions/virtudoc)](https://pypi.org/project/virtudoc/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/saromanov/virtudoc/blob/main/LICENSE)
+[![Python](https://img.shields.io/pypi/pyversions/virtudoc)](https://pypi.org/project/virtudoc/)
+[![License](https://img.shields.io/badge/license-MIT-blue)](https://github.com/saromanov/virtudoc/blob/main/LICENSE)
 
-<p align="center"><img src="demo.gif" alt="virtudoc demo" width="720"></p>
+[Quickstart](#quickstart) · [Connect an agent](#connect-an-agent) · [CLI reference](https://github.com/saromanov/virtudoc/blob/main/docs/cli.md) · [Documentation](https://github.com/saromanov/virtudoc/tree/main/docs) · [Contributing](#contributing)
 
-**The problem it solves.** Coding agents re-download the same documentation
-every session, work only with public APIs, and invent your internal
-interfaces because your private docs were never reachable. VirtuDoc fixes the
-context side: your documentation is indexed once, locally, and served to any
-MCP client — verified fragments, not model guesses.
+## Quickstart
 
-VirtuDoc is a local documentation server for AI agents. It indexes
-documentation from local directories into SQLite with FTS5 full-text search
-and serves relevant fragments to an agent through MCP tools. Fully offline:
-no network access happens in any mode.
+Ask your coding agent to retry a timed-out payment. How does it know which
+header keeps your payment service from charging the customer twice?
 
-Private and internal docs never leave your computer: there are no API keys,
-request limits, or cloud dependencies.
+**Try this prompt in Codex, OpenCode, Claude Code, or Cursor** after the setup below.
 
-## Installation
+> Use VirtuDoc to look up payments-demo 2.1.0. My first payment request timed
+> out. Write the curl command to retry it with the original key `order-42`.
+> Cite the file and section you used.
+
+**Expected answer** from the sample guide below, citing `payments.md → Payments → Retries`:
 
 ```bash
-pipx install virtudoc   # isolated CLI install, recommended
-# or
-pip install virtudoc
+curl -X POST https://payments.example.test/v2/charges \
+  -H 'X-Payment-Replay: order-42'
 ```
 
-Requires Python 3.11+. The only runtime dependencies are `markdown-it-py`
-(Markdown parsing) and the `mcp` SDK.
+The header name comes from your local guide. The URL is fictional.
 
-A `Dockerfile` is included for an isolated setup that needs no Python on the
-host:
+### 1. Install VirtuDoc and index the sample guide
+
+Run these commands in an empty directory using a POSIX shell and
+[uv](https://docs.astral.sh/uv/guides/tools/).
 
 ```bash
-docker build -t virtudoc .
-docker run --rm -v virtudoc-data:/data virtudoc list
+uv tool install virtudoc
+mkdir -p demo-docs
+cat > demo-docs/payments.md <<'DOC'
+# Payments
+
+## Retries
+
+After a timeout, retry with POST https://payments.example.test/v2/charges.
+Send the original idempotency key in the X-Payment-Replay header.
+The key identifies the payment. A new key creates a second charge.
+DOC
+
+virtudoc add ./demo-docs --name payments-demo --version 2.1.0
 ```
 
-See [Docker](docs/installation.md#docker) for indexing, MCP and HTTP variants.
+### 2. Connect your agent and paste the prompt
 
-Releases are built and published to PyPI by GitHub Actions on `v*` tags
-through OIDC trusted publishing — no tokens are stored in the repository.
-
-## Quick start
+For Codex, register the server once and start a fresh session.
 
 ```bash
-# Register a documentation directory and index it
-# (--version is optional: without it a release add is pinned from the project's
-# lockfiles when one of them pins the dependency, direct or transitive; loose
-# manifests only match declared entries. --agents-hint writes the MCP rule to
-# AGENTS.md or CLAUDE.md)
-virtudoc add /path/to/docs --name mylib --version 2.1.0 --agents-hint
-
-# Index another release of the same library (different id: local/mylib@2.2.0)
-virtudoc add /path/to/docs-2.2 --name mylib --version 2.2.0
-
-# Opt into a working tree, not a release
-virtudoc add /path/to/worktree --name mylib --branch
-
-# Index statistics
-virtudoc list
-
-# Search from the terminal (same ranking as the MCP tools; the MCP response
-# also adds coverage, missing_identifiers and version_mismatch after an
-# auto-refresh)
-virtudoc search "how to handle authentication errors"
-
-# Incremental reindexing after the docs changed
-virtudoc update              # all libraries
-virtudoc update --name mylib
-
-# Full rebuild of one library (applies changed chunk.* settings)
-virtudoc reindex mylib
-
-# Remove a library
-virtudoc remove mylib
-
-# Attach a team convention note to a library (agents receive it with docs)
-virtudoc note add mylib --text "Use the retry helper for all outbound calls."
-virtudoc note add mylib --text "Retries are capped at 3." --path api/retry.md
-virtudoc note list mylib      # status, anchors, review date
-virtudoc note review mylib 3  # confirm after reviewing an anchor change
-
-# Warn when the indexed docs version diverges from the project dependency
-virtudoc link mylib --project /path/to/consuming/project
-virtudoc doctor   # config, sources, index integrity, version drift, stale notes
-
-# Zero-config onboarding: scan the project's manifests and match libraries
-virtudoc init .              # report only; add --link to create the links
-
-# Pull public documentation from a git URL or archive (the only networked command)
-virtudoc fetch --repo https://github.com/org/docs --name theirlib
-
-# Move libraries, descriptions and notes to another machine (see docs/installation.md)
-# Project links stay per-machine: recreate them with `virtudoc init --link`
-virtudoc export            # dump libraries, descriptions and notes to ~/.virtudoc/libraries.toml
-virtudoc import            # register and index everything from the file, notes included
+codex mcp add virtudoc -- virtudoc serve
+codex
 ```
 
-## Connect your agent
+For [OpenCode](#opencode), [Claude Code or Cursor](#claude-code-and-cursor),
+follow the linked setup and open a new session. Paste the [prompt above](#quickstart).
+Check the agent's tool history for `find-library` followed by `get-library-docs`.
 
-Run the MCP server and register it in your agent's config. The server speaks
-stdio by default and refreshes a library incrementally when an agent first
-requests it, so the agent always sees current documentation. Agents spawn the server with a
-default environment, so the data directory is `~/.virtudoc` — set
-`VIRTUDOC_HOME` in the server `env` block if you need a custom location.
+### 3. Check the answer against the guide
 
-**Claude Code** — add to `.mcp.json` in your project (or run
-`claude mcp add virtudoc --scope user -- virtudoc serve`):
+```bash
+virtudoc search "idempotency key" --name payments-demo
+```
+
+Try changing `X-Payment-Replay` to `X-Retry-Key` in `demo-docs/payments.md`.
+Ask the agent to look it up again in a fresh session. With automatic refresh
+enabled (the default), the next lookup should return the new header.
+
+For your own project, run `virtudoc add ./docs --name mylib` from the project
+root. Use the dependency name from your manifest to enable version matching.
+VirtuDoc reads Markdown, MDX, reStructuredText, plain text, and HTML.
+Git is optional.
+
+VirtuDoc requires Python 3.11+ and SQLite FTS5. Local indexing and search
+work offline. Your agent may send retrieved passages to its model provider.
+[Privacy](#privacy-and-network-access) · [Installation options and offline kits](https://github.com/saromanov/virtudoc/blob/main/docs/installation.md)
+
+![VirtuDoc terminal demo](https://raw.githubusercontent.com/saromanov/virtudoc/main/demo.gif)
+
+## Connect an agent
+
+The MCP client starts `virtudoc serve` over stdio. Use the same
+`VIRTUDOC_HOME` for the CLI and the server so they see the same libraries.
+The default is `~/.virtudoc`.
+
+### Codex
+
+Register the local server with the Codex CLI, then start a new session.
+
+```bash
+codex mcp add virtudoc -- virtudoc serve
+codex mcp get virtudoc
+```
+
+If you use a custom index or Codex cannot find the executable, run
+`virtudoc mcp-config --client codex` from this checkout. Merge the generated
+TOML into `~/.codex/config.toml`, replacing any existing VirtuDoc entry.
+See the [Codex setup guide](https://github.com/saromanov/virtudoc/blob/main/docs/mcp.md#codex).
+
+### OpenCode
+
+Merge this entry into your project's `opencode.json`. If OpenCode cannot
+find `virtudoc` on its PATH, replace the first command element with the
+absolute executable path shown by `virtudoc mcp-config`.
 
 ```json
 {
-  "mcpServers": {
-    "virtudoc": {
-      "command": "virtudoc",
-      "args": ["serve"]
-    }
-  }
-}
-```
-
-**Cursor** — add to `.cursor/mcp.json`:
-
-```json
-{
-  "mcpServers": {
-    "virtudoc": {
-      "command": "virtudoc",
-      "args": ["serve"]
-    }
-  }
-}
-```
-
-**OpenCode** — add to `opencode.json` (project root or
-`~/.config/opencode/opencode.json`):
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
   "mcp": {
     "virtudoc": {
       "type": "local",
@@ -153,136 +126,145 @@ default environment, so the data directory is `~/.virtudoc` — set
 }
 ```
 
-`virtudoc add <path> --name <name> --agents-hint` writes a short rule to the
-project's `AGENTS.md` (or `CLAUDE.md`) that tells the agent to call
-`find-library` and `get-library-docs` before writing code.
+### Claude Code and Cursor
 
-## MCP tools
+Run `virtudoc mcp-config` and merge the generated `mcpServers` entry into
+`.mcp.json` for Claude Code or `.cursor/mcp.json` for Cursor. The command
+prints the absolute executable path and data directory.
 
-- `find-library(libraryName, query, projectPath=None)` — find the
-  `local/<name>` id of a library by its name and your question. Call it
-  first. The version is resolved from the project's lockfile or dependency
-  manifest, so the release the project actually uses is ranked first. If
-  that release is not indexed, the response lists the available versions
-  and tells the agent to ask the user.
-- `get-library-docs(libraryId, query, tokens=5000, language, page, mode,
-  section, projectPath=None)` — Markdown fragments with heading paths and source file paths,
-  assembled under the token budget. `total_matches` and `has_more` describe
-  pagination; `page=N+1` continues the ranking. `section` restricts the
-  answer to a heading branch and takes a path, e.g.
-  `"Guide → Authentication"` or a top-level branch name (`"Guide"`) — a
-  bare leaf name alone does not match. Project notes are included before
-  the fragments: each note carries `status` (`current`/`stale`/`unknown`),
-  `stale_reason`, `stale_details` and `reviewed_at`, and a
-  `notes_warning` appears when any note relies on changed documentation.
-  Identifiers from the query that the docs never mention are listed in
-  `missing_identifiers`; notes mentioning them carry `mentions_missing`,
-  and a note whose symbol anchor disappeared is stale with `symbol_removed`.
-  `coverage` reports `matched`, `partial` or `none`: whether query
-  identifiers exist in the documentation, not whether it answers the
-  question. `unreturned_identifiers` names identifiers that exist but are
-  not on this page.
-  Pinned notes are always included; notes that do not fit are counted in
-  `notes_omitted` and never truncated. Empty results state that the index does
-  not cover the query, tell the agent not to answer from memory, and
-  return the library's top-level sections to help rephrase the query.
+For clients that require HTTP, `virtudoc serve --http` listens on
+`127.0.0.1:8765` by default. See the [MCP guide](https://github.com/saromanov/virtudoc/blob/main/docs/mcp.md)
+for transport options.
 
-Optionally expose the server over streamable HTTP on 127.0.0.1 for clients
-without stdio support: `virtudoc serve --http [port]` (default port 8765).
+### Project instructions
 
-## Why not Context7 or a RAG index?
+When registering a library, add `--agents-hint` to write a short usage rule
+to the project's `AGENTS.md` or `CLAUDE.md`.
 
-- **Hosted doc servers (Context7 and similar)** serve public documentation
-  from the network. VirtuDoc indexes the docs you actually work with: private
-  repos, internal specs, vendored doc trees. Nothing leaves your machine —
-  no API keys and no rate limits.
-- **Embedding-based RAG** needs an embedding model, a vector store and
-  re-embedding on every doc change. VirtuDoc is SQLite FTS5 with BM25: one
-  `pip install`, incremental indexing by content hash, and deterministic
-  results — the same query returns the same fragments.
-- **Documentation structure fits BM25 better than similarity search:**
-  chunks are cut along headings, results carry their section path, and the
-  token budget is enforced on a built-in estimate (about 4 characters per
-  token for Latin text, 3 for Cyrillic) — so treat the limit as an
-  estimated budget, not an exact token count, and an agent gets predictable,
-  bounded context.
+To help an agent find project rules before choosing a tool, run
+`virtudoc init . --questions`. Add `--include-pinned-notes` only if you
+want current pinned notes copied into the project. Review the generated
+files for private information before committing them. The
+[agent adoption evaluation](https://github.com/saromanov/virtudoc/tree/main/evals/agent_adoption)
+compares both options with an unprompted baseline.
 
-If you only consume public docs and prefer hosted infrastructure, Context7
-is a good fit. If your documentation is private, internal or must stay
-offline, that is the gap VirtuDoc closes.
+## How to read an MCP response
 
-Supported formats: Markdown (`.md`, `.mdx`), reStructuredText (`.rst`),
-plain text (`.txt`), HTML (`.html`, `.htm`, best-effort text extraction).
-Hidden files and directories are always skipped; a `.virtudocignore` file at
-the source root (`.gitignore`-compatible syntax: globs, `**`, `!` negation,
-directory patterns) excludes generated or vendor trees from indexing.
+`find-library` resolves a library ID for the consuming project. Pass
+`projectPath` to both tools if the server starts outside that project.
+`get-library-docs` refreshes changed files by default and returns ranked
+snippets under an estimated token budget. Use `mode="outline"` to browse
+sections, then narrow the query with `section`.
 
-## How it works
+| Signal | What to check |
+| --- | --- |
+| `version_not_indexed` or `version_mismatch` | Confirm the release before using an example from another version. |
+| `coverage` and `missing_identifiers` | Check whether the docs mention the requested names. A match alone cannot establish that the passage answers the question. |
+| `symbol_evidence` | Distinguish a documented definition from an example or a passing mention. |
+| `call_validation` | Check whether a simple Python call fits the installed declaration, including calls in team notes. |
+| `grounding` | Inspect which query identifiers the installed source confirms or contradicts. |
+| `example_grounding` | Check calls extracted from fenced examples separately, even when the question names no function. |
+| `notes_warning` | Review team notes whose source has changed. |
 
-- The **chunker** splits documents along H2/H3 headings (target chunk size
-  600 tokens, hard limit 1200, 60-token overlap); code blocks are never split.
-- **Search** is SQLite FTS5 with BM25 ranking; fragment scores are BM25
-  values, not positions. Queries cascade: exact `AND` → prefix `AND` with
-  Russian ending / English suffix stemming → `OR`, so Russian inflections
-  (`пакетная` finds `пакетной`) and fuzzy phrasing both resolve.
-- Results are assembled under a token budget (default 5000) with a
-  topic boost for chunks whose heading path matches the query on token
-  boundaries.
-- **Indexing is incremental**: unchanged files are skipped by content hash.
-- **Versions are explicit**: each release gets its own library id
-  (`local/mylib`, `local/mylib@2.2.0`), and ranking resolves the project
-  dependency before choosing snippets. Working branches are opt-in and
-  never shadow a release.
-- All data lives in `~/.virtudoc/` (WAL-mode `index.db`, config, log).
-  Deleting the directory removes the system completely.
+Each snippet carries its own `library_id` and `documentation_version`.
+Run `virtudoc doctor --notes --strict` to flag unsupported references
+before sharing notes.
 
-## Configuration
+**Source checks on `main`.** The declaration checks and `example_grounding`
+were added after the `v0.3.0` tag. Python checks use the AST. Go and
+JavaScript-family checks use declaration patterns. A `verified` result
+means a declaration matched. Check the public import path and signature
+before calling it. Treat `unknown`, `not_installed`, and `skipped` as
+inconclusive. For `code_contradicts`, inspect `absent` before using the example.
 
-`~/.virtudoc/config.toml` (all keys optional):
+## Everyday commands
 
-```toml
-[chunk]
-target_tokens = 600
-max_tokens = 1200
-overlap_tokens = 60
+| Task | Command |
+| --- | --- |
+| List indexed libraries and versions | `virtudoc list` |
+| Match dependencies without changing project links | `virtudoc init .` |
+| Link matching libraries to the project | `virtudoc init . --link` |
+| Index a working tree alongside releases | `virtudoc add ./docs --name mylib --branch` |
+| Refresh changed files | `virtudoc update --name mylib` |
+| Rebuild after changing chunk settings | `virtudoc reindex mylib` |
+| Attach a team rule to a file | `virtudoc note add mylib --path api/retry.md --text "Cap retries at three."` |
+| Review note status | `virtudoc note list mylib` |
+| Check sources, index integrity, and version drift | `virtudoc doctor` |
+| Remove the sample library from the index | `virtudoc remove payments-demo` |
 
-[search]
-default_tokens = 5000
-max_results = 20
+<details>
+<summary>Move documentation to another machine</summary>
 
-[log]
-level = "INFO"
+Use `virtudoc export` and `virtudoc import` to transfer library definitions
+and notes when the destination can read the original source paths.
+Recreate project links with `virtudoc init . --link`.
+
+For an offline machine, transfer the built index instead.
+
+```bash
+# Source machine
+virtudoc export --with-index virtudoc-index.tar.gz
+
+# Destination machine
+virtudoc import --from-bundle virtudoc-index.tar.gz
 ```
 
-Changing `chunk.*` only affects new indexing; the existing index is not
-rebuilt automatically.
+Bundle import verifies the checksum and database integrity, backs up the
+existing database, and replaces it. Search works without the source files.
+Add `--include-sources` when exporting if the destination must also update
+or rebuild the index. Treat bundles as private copies of your documentation.
+
+</details>
+
+## Privacy and network access
+
+**Local search stays on your machine.** The `fetch` command downloads remote
+documentation. When you use MCP, the client receives matching snippets and
+notes. A client using a hosted model may send that context to its provider.
+For an offline workflow, use local sources, a local client, and a local model.
+
+Before indexing private docs, put exclusions in `.virtudocignore` at the
+source root. Hidden files and directories are skipped automatically.
+
+```gitignore
+drafts/
+*.local.md
+secrets/
+```
+
+Run `virtudoc update` after changing exclusions. Use `virtudoc doctor --leaks`
+to scan indexed text for likely credentials. The scanner reports masked
+findings and leaves the indexed content unchanged. Add `--strict` to fail a
+check on warnings.
 
 ## Documentation
 
-- [docs/](docs/index.md) — full documentation: installation, getting
-  started, CLI reference, MCP integration, configuration, indexing and
-  search internals, project notes, version drift warnings
-- [ARCHITECTURE.md](ARCHITECTURE.md) — components, data flows, storage schema
+- [Configuration](https://github.com/saromanov/virtudoc/blob/main/docs/configuration.md) — data directory, token budgets, and refresh settings
+- [Indexing](https://github.com/saromanov/virtudoc/blob/main/docs/indexing.md) and [search](https://github.com/saromanov/virtudoc/blob/main/docs/search.md) — parsing, chunking, and ranking
+- [Versions](https://github.com/saromanov/virtudoc/blob/main/docs/versions.md) and [team notes](https://github.com/saromanov/virtudoc/blob/main/docs/notes.md) — dependency matching and stale guidance
+- [Troubleshooting](https://github.com/saromanov/virtudoc/blob/main/docs/troubleshooting.md) — missing results and connection problems
+- [Architecture](https://github.com/saromanov/virtudoc/blob/main/ARCHITECTURE.md) — components, data flow, and storage
 
-## Development
+## Contributing
+
+From a checkout, create an isolated environment and run the same checks as CI.
 
 ```bash
-pip install -e '.[dev]'
-pytest
+python -m venv .venv
+source .venv/bin/activate  # Windows PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -e '.[dev]' ruff
 ruff check virtudoc tests
-ruff format virtudoc tests
-
-# Notes overhead benchmark (writes bench-results.json)
-pytest -m bench tests/bench -q -s
+ruff format --check virtudoc tests
+python -m pytest -q --cov=virtudoc
 ```
 
-## Status
+For changes to agent behavior, see the [offline grounding checks](https://github.com/saromanov/virtudoc/tree/main/evals/grounding_contract)
+and [live Codex, OpenCode, and Claude evaluations](https://github.com/saromanov/virtudoc/tree/main/evals/stale_symbols).
+Live evaluations use your configured model provider and may incur charges.
 
-Milestones M1 (core: indexing, chunking, FTS5 search, CLI) and M2 (MCP
-server over stdio/HTTP, project notes, outline mode, `.virtudocignore`) are
-done, plus `link`/`doctor` version drift warnings and the `fetch` command.
-Published on PyPI.
+When [reporting a bug](https://github.com/saromanov/virtudoc/issues), include
+the command, Python version, and a minimal example with private data removed.
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+[MIT](https://github.com/saromanov/virtudoc/blob/main/LICENSE)

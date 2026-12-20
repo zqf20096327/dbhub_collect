@@ -5,9 +5,9 @@
 [![Python versions](https://img.shields.io/pypi/pyversions/django-ox)](https://pypi.org/project/django-ox/)
 [![License](https://img.shields.io/pypi/l/django-ox)](https://github.com/oxpull/django-ox/blob/main/LICENSE)
 
-# Django tasks in your database
+# Background tasks for Django, with only a worker to run
 
-Stop running Redis to send an email. django-ox runs Django's Tasks framework in your existing database. When a worker dies, another worker picks up its tasks. You run one process: the worker.
+django-ox is a database-backed task queue for Django's Tasks framework: a backend and a worker. Your database holds the queue and workers dispatch the schedules, so there's no Redis and no scheduler process to run. When a worker dies, another worker picks up its tasks.
 
 Supports Django 5.2 LTS through the `django-tasks` backport, and Django 6.0 / 6.1 through core `django.tasks`. Requires Python 3.12+. The optional `oxpull` app provides task-coordination features and requires Django 6.0+.
 
@@ -417,6 +417,8 @@ Workflows do write task rows. They insert blocked nodes as WAITING tasks. Cancel
 `OxpullBackend`, its unique-task and rate-limit options, `OxpullWorker`, the unique-task decorator and the documented batches API are stable. These surfaces are provisional:
 
 - Per-task policy: `PolicyTask`, `BackoffCallback`, and the `max_attempts`, `backoff` and `timeout` fields accepted through `@task`.
+- `django_ox.task`, the framework's own `task` decorator, typed for django-ox.
+- Task metadata: `context.metadata` and its save methods, `result.metadata`, the `metadata` keyword, `OxTaskContext`, `OxTaskResult`, `supports_metadata`, `METADATA_MAX_BYTES`, `django_ox.E012`, `TaskLeaseLost` and the `task_metadata_*` log events.
 - The testing helpers `django_ox.testing.run_tasks()` and `django_ox.testing.assert_task_count()`.
 - The `ox_retry` and `ox_discard` management commands.
 - Concurrency limits: the `CONCURRENCY_LIMITS` option, the checks `oxpull.E010`, `oxpull.E011` and `oxpull.W008`, the `concurrency_limit_*` log events and the documented bound.

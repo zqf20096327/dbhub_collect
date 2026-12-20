@@ -23,7 +23,7 @@ It is also intended for [TMS Aurelius](https://www.tmssoftware.com/site/aurelius
 - Entity-relationship (ER) diagram editor with a multi-diagram interface
 - Design tables, fields, domains, indexes, triggers, relationships, constraints, views, procedures, generators, and other database objects
 - Logical (application-level) domains
-- Reverse engineering of existing databases
+- Reverse engineering of existing databases, and resync of the model with later changes made in the database
 - DDL (SQL) script generation to create databases
 - Alter-script generation to update databases between versions
 - Version archiving and management; comparison between versions or projects

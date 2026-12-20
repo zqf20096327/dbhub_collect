@@ -1,11 +1,11 @@
 {
  "pubkey/rxdb": {
-  "commit_7d": 65,
-  "commit_90d": 724,
-  "rel_ver": "17.6.0",
-  "rel_pub": "2026-10-05",
-  "rel_days": 72,
-  "rel_n90": 1,
+  "commit_7d": 98,
+  "commit_90d": 1038,
+  "rel_ver": "17.7.2",
+  "rel_pub": "2026-12-15",
+  "rel_days": 5,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 255,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "TypeScript": 93,
    "CSS": 4,
@@ -23,11 +23,21 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "17.7.2",
+    "d": "2026-12-15",
+    "n": "- ADD (storage-sqlite) The query operators `$size`, `$type`, `$mod` and `$elemMatch` are now translated to SQL instead of being run in memory. Queries that use them no longer read and parse every pre-filtered row, and `count()` on these queries runs in SQL instead of being a slow count. `$type` is translated for `string`, `number`, `boolean`, `bool`, `null`, `object` and `array`. `$mod` is translated for integer arguments on fields with a `number` or `integer` schema. `$elemMatch` is translated for arrays o"
+   },
+   {
+    "t": "17.7.0",
+    "d": "2026-12-14",
+    "n": "- ADD `validate-ajv-standalone` plugin that validates with ajv validators precompiled at build time, so the ajv compiler is no longer part of the production bundle. ADD `createAjv()` to the `validate-ajv` plugin to create an ajv instance with the RxDB schema keywords and formats [#9281](https://github.com/pubkey/rxdb/pull/9281)\n- ADD the `resetCollectionOnSchemaChange` setting to `createRxDatabase()`, which is only allowed in dev-mode. When enabled, a collection whose schema was changed without a new versio"
+   },
    {
     "t": "17.6.0",
     "d": "2026-10-05",
@@ -45,20 +55,22 @@
    }
   ],
   "etag": {
-   "release": "W/\"2d464d2582dc56dc09e6cda19ee22f274aa4605afb0f02eb7a9ac15e720f5ad8\"",
+   "release": "W/\"39a8d0fdb2561bb50c15b5315a2e41bb72ee4fdb1287d2c69abef8f41a7b1239\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-15",
+   "2026-12-14",
    "2026-10-05"
   ]
  },
  "bytebase/bytebase": {
-  "commit_7d": 53,
-  "commit_90d": 1039,
-  "rel_ver": "3.25.1",
-  "rel_pub": "2026-12-07",
-  "rel_days": 12,
-  "rel_n90": 6,
+  "commit_7d": 67,
+  "commit_90d": 1020,
+  "rel_ver": "3.26.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -68,7 +80,7 @@
    "GHSA-5r3p-6rj5-7937(-,medium)"
   ],
   "contrib_n": 105,
-  "enriched_at": "20261219",
+  "enriched_at": "20261220",
   "lang": {
    "Go": 49,
    "TypeScript": 43,
@@ -78,11 +90,16 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261219"
   },
   "rel_notes": [
+   {
+    "t": "3.26.0",
+    "d": "2026-12-17",
+    "n": "- **Database catalog: table classification and column labels removed** — Data classification is set on columns only. The table-level **Classification** field is gone from the console, and the catalog API no longer accepts or returns a table's classification or a column's labels. Remove them from API clients and Terraform configurations ([API changes](#api-changes), [upgrade notes](#-upgrade-notes)).\n- **PostgreSQL** — State-based (SDL) changes now manage collations, range types, foreign data wrappers, f"
+   },
    {
     "t": "3.25.1",
     "d": "2026-12-07",
@@ -130,10 +147,11 @@
    }
   ],
   "etag": {
-   "release": "W/\"2505f72cdbbe25ea0f65c54aa427fa40a68efb26ddd95323bd389abf77d5e41c\"",
+   "release": "W/\"e550085dd4f04a51082f43b10726fa28540d36b74e0377e15bd8dbe917d1cf9b\"",
    "security": "W/\"2b193aa233bd2bcf588f1ebd095a8f3e1b43b4318f9bdf4e47e389f3f2da3eab\""
   },
   "rel_dates": [
+   "2026-12-17",
    "2026-12-07",
    "2026-11-20",
    "2026-11-05",
@@ -143,12 +161,12 @@
   ]
  },
  "dbcli/pgcli": {
-  "commit_7d": 0,
-  "commit_90d": 22,
+  "commit_7d": 4,
+  "commit_90d": 12,
   "rel_ver": "v4.7.1",
   "rel_pub": "2026-09-20",
-  "rel_days": 87,
-  "rel_n90": 2,
+  "rel_days": 91,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -156,7 +174,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 181,
-  "enriched_at": "20261128",
+  "enriched_at": "20261220",
   "lang": {
    "Python": 98,
    "Gherkin": 2,
@@ -165,8 +183,8 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
@@ -182,13 +200,10 @@
    }
   ],
   "etag": {
-   "release": "W/\"57ffb83dff577c9e0733f16b87da7e7a613acfb1ead520e001f2d7284cf8ef4e\"",
+   "release": "W/\"f397f8a2f74842edc78550bc5ed968cd8f3709dd56918a45cc34d1dece3d0f03\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
-  "rel_dates": [
-   "2026-09-20",
-   "2026-09-19"
-  ]
+  "rel_dates": []
  },
  "mysql/mysql-server": {
   "commit_7d": 0,
@@ -222,11 +237,11 @@
   "rel_n90": 0
  },
  "manticoresoftware/manticoresearch": {
-  "commit_7d": 19,
-  "commit_90d": 241,
+  "commit_7d": 24,
+  "commit_90d": 246,
   "rel_ver": "release-32.1.3",
   "rel_pub": "2026-11-20",
-  "rel_days": 26,
+  "rel_days": 30,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -235,7 +250,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 62,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "C++": 77,
    "HTML": 9,
@@ -245,8 +260,8 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
@@ -272,12 +287,11 @@
    }
   ],
   "etag": {
-   "release": "W/\"962e9146517873b29195d51389ea3760a21277dc62962873d1ee4dc9b361ab88\"",
+   "release": "W/\"aa2a0537fb5a94f58ad61d104eda9137aa51e90f84389251f2dda1fbdd745c2d\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
-   "2026-11-20",
-   "2026-09-11"
+   "2026-11-20"
   ]
  },
  "tumobi/nideshop": {
@@ -303,11 +317,11 @@
   }
  },
  "filodb/FiloDB": {
-  "commit_90d": 21,
-  "commit_7d": 0,
+  "commit_90d": 24,
+  "commit_7d": 7,
   "rel_ver": "v0.9.17.2",
   "rel_pub": "2022-11-18",
-  "rel_days": 1489,
+  "rel_days": 1493,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -323,10 +337,10 @@
    "Shell": 0,
    "ANTLR": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261202"
   },
   "rel_notes": [
@@ -337,7 +351,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"59c62acd4d4e6d2e0045c0e2e4e07d2d16fb5aa12ac80c10e871b7c828ed27a3\"",
+   "release": "W/\"a197cc92a3031736894ca2b94fea9c860990f47d54ca14398ebaf29d5c778e42\"",
    "security": "\"08e19fa32bd07e0e5adffe718fa34cbdd090b7dbe6c6c0ef6fbd7f87436b9bad\""
   },
   "rel_dates": []
@@ -347,7 +361,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-11-01",
-  "rel_days": 45,
+  "rel_days": 49,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -387,12 +401,12 @@
   }
  },
  "elliothux/open-compute": {
-  "commit_90d": 783,
+  "commit_90d": 417,
   "commit_7d": 0,
-  "rel_ver": "v0.4.0",
-  "rel_pub": "2026-10-31",
-  "rel_days": 46,
-  "rel_n90": 8,
+  "rel_ver": "v0.4.1",
+  "rel_pub": "2026-12-06",
+  "rel_days": 14,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -407,13 +421,18 @@
    "Python": 1,
    "CSS": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v0.4.1",
+    "d": "2026-12-06",
+    "n": "An instance without incompatible retained Worker versions can upgrade in place. The service restarts during that upgrade. Preflight tests the pending database migrations on a read-only snapshot before it replaces the binary.\nR27 reopens the format-1 Durable Object SQLite storage from 0.4.0 and preserves its on-disk marker. Leave the marker and data files in place."
+   },
    {
     "t": "v0.4.0",
     "d": "2026-10-31",
@@ -458,36 +477,20 @@
     "t": "v0.1.9",
     "d": "2026-09-15",
     "n": "The `third_party/workerd` submodule revision is unchanged from 0.1.8: `d711abf405f2d56b6518a863bb5dbcace14289f1`, with the formal pin `v1.20260905.0-open-compute-p3.d711abf4`. `workerd --version` still prints `workerd 2026-09-05`; that date string is not the pin identity, so an unchanged version output here means no runtime upgrade, not a failed one.\n- Pins: official `cloudflare@7.1.0` (npm tarball identity recorded in `release.json`), Cloudflare OpenAPI revision `b8687f42e28fbfcb296a350f7dbf16349ea900af`, "
-   },
-   {
-    "t": "v0.1.8",
-    "d": "2026-09-15",
-    "n": "- A current-head 0.1.7 database is no longer left on the retired migration ledger. Startup adopts that exact head as Refinery V1 only when the previous ledger, checksums, schema, and owner identity all match, then applies later migrations. Drift fails closed instead of committing a partial upgrade. This closes [#51](https://github.com/elliothux/open-compute/issues/51).\n- Platform SQLite now uses an independent Refinery lineage per database. An exact 0.1.7 current head is adopted as the V1 baseline and then "
    }
   ],
   "etag": {
-   "release": "W/\"5e24a82628d010ef4a02453dacc247655e423f5e5d27fb11993b43ab29f833cf\"",
+   "release": "W/\"97dbeebf89d1bfcccaab3f3875f4e1f831474c4bf7b1f31a7a7802e47a4af5ca\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-06",
    "2026-10-31",
    "2026-10-10",
    "2026-10-05",
    "2026-10-01",
    "2026-09-26",
-   "2026-09-22",
-   "2026-09-18",
-   "2026-09-17",
-   "2026-09-15",
-   "2026-09-15",
-   "2026-09-12",
-   "2026-09-12",
-   "2026-09-11",
-   "2026-09-10",
-   "2026-09-09",
-   "2026-09-08",
-   "2026-09-06",
-   "2026-09-05"
+   "2026-09-22"
   ]
  },
  "simov/express-admin": {
@@ -495,7 +498,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.0.0",
   "rel_pub": "2023-02-13",
-  "rel_days": 1402,
+  "rel_days": 1406,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -578,7 +581,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0",
   "rel_pub": "2020-01-25",
-  "rel_days": 2517,
+  "rel_days": 2521,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -591,12 +594,12 @@
   "enriched_at": "20260927"
  },
  "Skyfay/DBackup": {
-  "commit_90d": 363,
+  "commit_90d": 380,
   "commit_7d": 0,
-  "rel_ver": "v5.0.0",
-  "rel_pub": "2026-11-23",
-  "rel_days": 23,
-  "rel_n90": 5,
+  "rel_ver": "v5.1.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 22,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 6,
@@ -618,26 +621,30 @@
    "Dockerfile": 0,
    "MDX": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
-   "security": "20261205"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "etag": {
-   "security": "W/\"d311339fbb54f173af202ddb6e8a2fd315aaae7a89898172c87c50444da67714\"",
-   "release": "W/\"adbe80df05336b2bea7499034b119c2a7e1848c1243b28f8960a2823064305b2\""
+   "security": "W/\"8b51ba91f51d21cf06a1821f6e48df7f5ea1661f5e1f7b86f28736a4943575fb\"",
+   "release": "W/\"7f359798ad497a98dbc8ebc5c7ab50148dd350797dbab8545cb5fb7810e651c3\""
   },
   "rel_dates": [
+   "2026-11-28",
    "2026-11-23",
    "2026-11-10",
    "2026-10-12",
    "2026-10-10",
-   "2026-10-04",
-   "2026-09-16",
-   "2026-09-13"
+   "2026-10-04"
   ],
   "rel_notes": [
+   {
+    "t": "v5.1.0",
+    "d": "2026-11-28",
+    "n": "- **storage**: A directory source on a read-only mount or with a read-only login no longer turns offline in the health check or fails Test connection. Both check a source for read access alone and write no test file there. ([#200](https://github.com/Skyfay/DBackup/issues/200))\n- **credentials**: A saved login is only sent to a new host by someone who may change every kind of connection that signs in with it, or reveal it. Someone who only manages destinations can no longer use the password of a database sou"
+   },
    {
     "t": "v5.0.0",
     "d": "2026-11-23",
@@ -733,7 +740,7 @@
   "commit_7d": 0,
   "rel_ver": "9.0.1",
   "rel_pub": "2026-05-14",
-  "rel_days": 216,
+  "rel_days": 220,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -768,7 +775,7 @@
   "commit_7d": 68,
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-12-07",
-  "rel_days": 9,
+  "rel_days": 13,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -938,7 +945,7 @@
   "commit_7d": 0,
   "rel_ver": "V1.0.0",
   "rel_pub": "2020-07-09",
-  "rel_days": 2351,
+  "rel_days": 2355,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -991,7 +998,7 @@
  "Ardakilic/backmeup": {
   "rel_ver": "v1.5.0",
   "rel_pub": "2019-10-20",
-  "rel_days": 2614,
+  "rel_days": 2618,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1008,7 +1015,7 @@
  "theseus-rs/postgresql-binaries": {
   "rel_ver": "18.6.0",
   "rel_pub": "2026-08-15",
-  "rel_days": 123,
+  "rel_days": 127,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -1057,7 +1064,7 @@
  "2233466866/lnmp": {
   "rel_ver": "1.14-nosql",
   "rel_pub": "2022-10-17",
-  "rel_days": 1521,
+  "rel_days": 1525,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1077,7 +1084,7 @@
  "percona/mysqld_exporter": {
   "rel_ver": "v0.10.1",
   "rel_pub": "2021-06-29",
-  "rel_days": 1999,
+  "rel_days": 2000,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1173,7 +1180,7 @@
  "msyk/FMDataAPI": {
   "rel_ver": "37",
   "rel_pub": "2026-05-31",
-  "rel_days": 199,
+  "rel_days": 203,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1207,7 +1214,7 @@
  "devvsima/dating-bot": {
   "rel_ver": "v1.3.1",
   "rel_pub": "2025-10-17",
-  "rel_days": 425,
+  "rel_days": 429,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1227,7 +1234,7 @@
  "python-discord/metricity": {
   "rel_ver": "v2.8.0",
   "rel_pub": "2024-09-10",
-  "rel_days": 827,
+  "rel_days": 831,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1261,7 +1268,7 @@
  "neosy/elengrab": {
   "rel_ver": "v0.25.5",
   "rel_pub": "2026-09-17",
-  "rel_days": 90,
+  "rel_days": 94,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1304,7 +1311,7 @@
  "dweekly/quicken-mac-mcp": {
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-08-14",
-  "rel_days": 124,
+  "rel_days": 128,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1325,8 +1332,8 @@
  "evanclan/OpenJLPT": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-07-21",
-  "rel_days": 148,
-  "rel_n90": 2,
+  "rel_days": 152,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1338,7 +1345,17 @@
    "TypeScript": 68,
    "Python": 32
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261220",
+  "commit_90d": 4,
+  "commit_7d": 0,
+  "etag": {
+   "release": "W/\"053c2b1926d16671302208756a5ea71de7f1c4950aca779e18d5bf27278e2bd3\""
+  },
+  "rel_dates": [],
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220"
+  }
  },
  "ChanMeng666/automotive-repair-management-system": {
   "rel_ver": null,
@@ -1467,7 +1484,7 @@
  "franzose/doctrine-bulk-insert": {
   "rel_ver": "v2.1.1",
   "rel_pub": "2026-04-29",
-  "rel_days": 231,
+  "rel_days": 235,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1500,7 +1517,7 @@
  "code-rhapsodie/dataflow-bundle": {
   "rel_ver": "v6.0.3",
   "rel_pub": "2026-09-11",
-  "rel_days": 96,
+  "rel_days": 100,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1517,7 +1534,7 @@
  "hashicorp/go-dbw": {
   "rel_ver": "v0.1.5",
   "rel_pub": "2026-03-18",
-  "rel_days": 273,
+  "rel_days": 277,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1611,7 +1628,7 @@
  "volfpeter/uspto-patent-citation-graph": {
   "rel_ver": "v0.2109.0",
   "rel_pub": "2021-09-12",
-  "rel_days": 1921,
+  "rel_days": 1925,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1628,7 +1645,7 @@
  "GhMartingit/xk6-mongo": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-03-24",
-  "rel_days": 267,
+  "rel_days": 271,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1659,7 +1676,7 @@
  "sujankim/jarvis-ai-platform": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-06-01",
-  "rel_days": 198,
+  "rel_days": 202,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1691,7 +1708,7 @@
  "max-ieremenko/SqlDatabase": {
   "rel_ver": "4.4.0",
   "rel_pub": "2025-10-05",
-  "rel_days": 437,
+  "rel_days": 441,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1725,7 +1742,7 @@
  "Snehil-Shah/pg_dispatch": {
   "rel_ver": "v0.1.5",
   "rel_pub": "2025-06-01",
-  "rel_days": 563,
+  "rel_days": 567,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1771,7 +1788,7 @@
  "digitaldutch/roaddanger.org": {
   "rel_ver": "v125",
   "rel_pub": "2018-12-25",
-  "rel_days": 2913,
+  "rel_days": 2917,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1792,7 +1809,7 @@
  "agriya/360contest": {
   "rel_ver": "v1.0b1",
   "rel_pub": "2018-06-26",
-  "rel_days": 3095,
+  "rel_days": 3099,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1914,7 +1931,7 @@
  "itsfuad/FurrDB": {
   "rel_ver": "v0.0.3",
   "rel_pub": "2025-09-19",
-  "rel_days": 453,
+  "rel_days": 457,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2013,7 +2030,7 @@
  "typednotes/lean-pq": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-04-11",
-  "rel_days": 230,
+  "rel_days": 253,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -2073,7 +2090,7 @@
  "akfaiz/migris": {
   "rel_ver": "v0.4.2",
   "rel_pub": "2026-05-23",
-  "rel_days": 207,
+  "rel_days": 211,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2107,7 +2124,7 @@
  "jo20ow/Obsyd": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-08-05",
-  "rel_days": 133,
+  "rel_days": 137,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -2187,7 +2204,7 @@
  "gambolputty/newscorpus": {
   "rel_ver": "2.0.3",
   "rel_pub": "2023-12-28",
-  "rel_days": 1084,
+  "rel_days": 1088,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2230,7 +2247,7 @@
  "arthurwieb/dbelte": {
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-08-25",
-  "rel_days": 113,
+  "rel_days": 117,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -2257,7 +2274,7 @@
  "Tiago-Lira/scrapyd-mongodb": {
   "rel_ver": "0.1.1",
   "rel_pub": "2017-08-13",
-  "rel_days": 3412,
+  "rel_days": 3416,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2299,7 +2316,7 @@
  "Rabb1tQ/DataSmith": {
   "rel_ver": "v0.1.8",
   "rel_pub": "2026-04-07",
-  "rel_days": 253,
+  "rel_days": 257,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2384,7 +2401,7 @@
  "juanchinovas/nativescript-sqlite-access": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2022-04-17",
-  "rel_days": 1704,
+  "rel_days": 1708,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2452,7 +2469,7 @@
  "bit2swaz/aether": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2025-12-13",
-  "rel_days": 368,
+  "rel_days": 372,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3105,7 +3122,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.3.8",
   "rel_pub": "2026-11-30",
-  "rel_days": 19,
+  "rel_days": 20,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -3479,7 +3496,7 @@
   },
   "rel_ver": "desktop-v1.0.11",
   "rel_pub": "2026-10-29",
-  "rel_days": 48,
+  "rel_days": 52,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3594,7 +3611,7 @@
   },
   "rel_ver": "v0.14.0",
   "rel_pub": "2026-11-18",
-  "rel_days": 28,
+  "rel_days": 32,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -3712,7 +3729,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-11-22",
-  "rel_days": 24,
+  "rel_days": 28,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3751,7 +3768,7 @@
   },
   "rel_ver": "v6.1.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 30,
+  "rel_days": 31,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -3869,12 +3886,15 @@
  },
  "JZzzzStudio/CosmicPhantom": {
   "etag": {
-   "release": "\"c51be17cd7b55ac3d670eddea8e95696394819145e71f14999cd91c0658b7fd8\"",
+   "release": "W/\"3806ea7d08a3a7174b8eb6bdb4ddf93a5f920b1ef0dfdbb56da4de5e8227b07e\"",
    "security": "\"c51be17cd7b55ac3d670eddea8e95696394819145e71f14999cd91c0658b7fd8\""
   },
-  "rel_ver": null,
-  "rel_none": true,
-  "rel_dates": [],
+  "rel_ver": "v1.02",
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-08",
+   "2026-12-03"
+  ],
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -3884,14 +3904,32 @@
    "JavaScript": 100,
    "Batchfile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261128",
+   "release": "20261220",
    "security": "20261128",
    "contrib": "20261128",
-   "lang": "20261128"
+   "lang": "20261128",
+   "commit": "20261220"
   },
-  "rel_n90": 0
+  "rel_n90": 2,
+  "commit_90d": 76,
+  "commit_7d": 0,
+  "rel_pub": "2026-12-08",
+  "rel_days": 12,
+  "rel_pre": false,
+  "rel_notes": [
+   {
+    "t": "v1.02",
+    "d": "2026-12-08",
+    "n": "- **单一真源**：`AUTHORITY.md` 权威树是唯一对 Agent 的权威产物，可全量装载；`events.db` 退为原始证据层。"
+   },
+   {
+    "t": "v1.0.1",
+    "d": "2026-12-03",
+    "n": "## 1.01 — 2026-12-03\r\n\r\n首个按对外版本号发布的版本。内部 semver 为 `1.0.1`，后续 1.02 / 1.03 对应 `1.0.2` / `1.0.3`，规则见 [docs/RELEASES.md](docs/RELEASES.md)。\r\n\r\n### Added\r\n\r\n- npm 发布入口 `cosmic-phantom`：`install` / `status` / `remove` / `verify`，通过标准安装器 `add-mcp` 覆盖 25 个宿主\r\n- 安装器写前备份、只合并 `cosmic-phantom`、写后回读、失败回滚、实拉 17 工具校验\r\n- README 2.0：banner、架构图、演示 GIF、社交预"
+   }
+  ]
  },
  "su469843/docker-liook": {
   "etag": {
@@ -3997,5 +4035,249 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "ops0-ai/oxid": {
+  "etag": {
+   "release": "W/\"c30f210ac3c2e56ccd0e72873d4336a5d07b9b4c6d0cd6ac5aa69f864d244a9b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.8.0-rc.1",
+  "rel_pub": "2026-12-20",
+  "rel_days": 0,
+  "rel_n90": 7,
+  "rel_pre": true,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-20",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-17",
+   "2026-12-14",
+   "2026-12-14"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.8.0-rc.1",
+    "d": "2026-12-20",
+    "n": "- docs: note mixed oxid versions on one PostgreSQL state (6dec191)\n- fix: store the typed-value key on PostgreSQL without its NUL (fb72ad4)\n- fix: time out stalled git clones; keep signed URLs out of errors (db4fa40)"
+   },
+   {
+    "t": "v0.7.1",
+    "d": "2026-12-18",
+    "n": "## What's Changed\n\n- chore: release v0.7.1 (c8acd75)\n\n**Full Changelog**: https://github.com/ops0-ai/oxid/compare/v0.7.1-rc.1...v0.7.1\n\n---\n\n## Install\n\n```bash\ncurl -fsSL https://raw.githubusercontent.com/ops0-ai/oxid/main/install.sh | bash\n```\n\nOr with Homebrew (macOS and Linux):\n\n```bash\nbrew install ops0-ai/tap/oxid\n```\n\nOr download manually:\n\n| Platform | Download |\n|----------|----------|\n| Linux (x86_64) | [oxid-linux-amd64.tar.gz](https://github.com/ops0-ai/oxid/releases/download/v0.7.1/oxid-linux-a"
+   },
+   {
+    "t": "v0.7.1-rc.1",
+    "d": "2026-12-18",
+    "n": "## What's Changed\n\n- chore: release v0.7.1-rc.1 (cd76a24)\n- fix: report the OpenTofu language version in plan JSON (98778eb)\n- fix: address the cold review of the plugin dir opt-in (8aafae2)\n- feat: opt in to terraform.d/plugins; report language version (08e9e0c)\n- fix: address the second cold review of install and JSON UI (785bd79)\n- fix: address the first cold review of install and JSON UI (66717c9)\n- docs: describe local provider installation and the JSON UI (a43df30)\n- feat: install providers locally an"
+   },
+   {
+    "t": "v0.7.0",
+    "d": "2026-12-18",
+    "n": "- chore: release v0.7.0 (db78dbf)\n- fix: address the second cold review of the T7 plan output (75de5db)\n- docs: record the final T6 bench (34e1dbd)"
+   },
+   {
+    "t": "v0.6.0",
+    "d": "2026-12-17",
+    "n": "- fix: set PostgreSQL session limits after connecting (2eaa70e)\n- fix: keep marks through single-resource splats and state export (db4eb8c)\n- fix: stop two secret leaks and close the fourth T3 review's gaps (1d8bdb5)\n- fix: keep typed try/can errors through || and error masking (0b32dbf)\n- fix: load a child-configured provider's schema in state export (dbb3f2a)\n- feat: keep module addresses in state (db75e83)\n- fix: route the saved-plan Postgres test through pg_url() (d3ce371)\n- chore: check Postgres readin"
+   },
+   {
+    "t": "v0.5.1",
+    "d": "2026-12-14",
+    "n": "A safety release. Upgrade from 0.5.0 is recommended, especially on Linux and for AWS users.\n\n## Fixed\n\n- **Unnecessary destroy-and-recreate.** Oxid replaced a resource whenever the provider listed any attribute as forcing replacement, even when that attribute had not changed. The AWS provider lists `region` this way, so a tags-only edit of a security-group rule destroyed and re-created it. Oxid now replaces only when a force-new value actually changes, as Terraform and OpenTofu do. Found by our real-AWS ben"
+   },
+   {
+    "t": "v0.5.0",
+    "d": "2026-12-14",
+    "n": "Oxid now fails closed: configurations 0.4 planned with silent nulls stop with an error naming the cause (unknown functions or arguments, modules, `dynamic` blocks, provisioners, `moved`/`import`/`removed`/`check` blocks, `encryption`/`cloud` settings). `init` fails when existing state cannot be imported. Declining the apply prompt exits 1. PostgreSQL users with sensitive outputs must set `OXID_STATE_ENCRYPTION_KEY` before their first 0.5 apply. See the [CHANGELOG](https://github.com/ops0-ai/oxid/blob/main/C"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 96,
+   "Shell": 2,
+   "Python": 1,
+   "TypeScript": 1,
+   "HCL": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "ahmad18189/rbench": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 65,
+   "Rust": 22,
+   "Python": 9,
+   "Shell": 4,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Gavinbombay/Thaladex": {
+  "etag": {
+   "release": "W/\"be8686109ad0d1af0d3b44f7d8b02824716c30678c7821241703ba08809e1175\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 8,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-12",
+   "2026-12-08",
+   "2026-12-02"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.5.0",
+    "d": "2026-12-12",
+    "n": "**Full Changelog**: https://github.com/Gavinbombay/Thaladex/compare/v0.4.0...v0.5.0"
+   },
+   {
+    "t": "v0.4.0",
+    "d": "2026-12-08",
+    "n": "- **Open v1.0 Contender Harness:** Added adapter scaffolds for Letta, Zep, and Graphiti alongside verified local shootouts against Mem0, Qdrant, and ChromaDB (`147x` faster ingest, `9x` less RAM, `#1` on Qwen3 8B and Qwen3 30B Thinking).\n- **Intel NPU 4-Bucket Reranking (`128,256,384,512`, `0 MB` GPU VRAM):** Companion [Cadence v2.0](https://github.com/Gavinbombay/Cadence) cuts LoCoMo compile latency **`4.8x`** (`1207 ms -> 251 ms`), runs `2.48x` faster than CPU FP16 with `1.0000` rank parity, and warms fro"
+   },
+   {
+    "t": "v0.3.3",
+    "d": "2026-12-02",
+    "n": "- **#1 across all 3 local Qwen3 models** (5-way apples-to-apples shootout vs Mem0, Qdrant, ChromaDB, and 8K Window):"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 86,
+   "Python": 14
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "rawmemory/raw-memory": {
+  "etag": {
+   "release": "W/\"f6a1e6625ffadbadc9755c197389b23b6a097fa9d6641a62f0c9082082ca9baa\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.5.0-beta.8",
+  "rel_pub": "2026-12-13",
+  "rel_days": 7,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-13",
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-12-03",
+   "2026-11-30"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.5.0-beta.8",
+    "d": "2026-12-13",
+    "n": "## Raw Memory v0.5.0-beta.8 — Safe Transactional Rebuild, Hardened Markdown Ownership, Aligned JSONL Schema & Interoperability Guide\n\nOne-line macOS Apple Silicon install / upgrade (preserves all local memories & encrypted Vault data):\n\n```bash\ncurl -fsSL https://rawmemory.app/install | bash\n```\n\nOr paste the 1-paragraph AI Agent prompt from https://rawmemory.app/agent-install.md into Claude Code, Cursor, Codex, Antigravity, Gemini CLI, OpenCode, Windsurf, DeepSeek Harness, or WorkBuddy.\n\n### Highlights s"
+   },
+   {
+    "t": "v0.5.0-beta.7",
+    "d": "2026-12-08",
+    "n": "## Raw Memory v0.5.0-beta.7 — Unified Connect Hub, Lightweight CLI/Lite Agent Channel & FrontierMemory v3\n\nOne-line macOS Apple Silicon install / upgrade (preserves all local memories & encrypted Vault data):\n\n```bash\ncurl -fsSL https://rawmemory.app/install | bash\n```\n\nOr paste the 1-paragraph AI Agent prompt from https://rawmemory.app/agent-install.md into Claude Code, Cursor, Codex, Antigravity, Gemini CLI, OpenCode, or Windsurf.\n\n### Highlights since `v0.5.0-beta.6`\n\n- **Unified Context ↔ Agent Conn"
+   },
+   {
+    "t": "v0.5.0-beta.6",
+    "d": "2026-12-08",
+    "n": "## Raw Memory v0.5.0-beta.6 — User-Owned Wiki Vault, Editorial Knowledge Atlas & New-User Hardening\n\nOne-line macOS Apple Silicon install / upgrade (preserves all local memories & encrypted Vault data):\n\n```bash\ncurl -fsSL https://rawmemory.app/install | bash\n```\n\nOr paste the 1-paragraph AI Agent prompt from https://rawmemory.app/agent-install.md into Claude Code, Cursor, Codex, Antigravity, or Windsurf.\n\n### Highlights since `v0.5.0-beta.5`\n\n- **User-Owned Karpathy Wiki Vault & Editorial Monochrome Know"
+   },
+   {
+    "t": "v0.5.0-beta.5",
+    "d": "2026-12-08",
+    "n": "## Raw Memory v0.5.0-beta.5 — Knowledge Cards, Memory v2 & In-App Update Notifier\n\nOne-line macOS Apple Silicon install / upgrade (preserves all local memories & encrypted Vault data):\n\n```bash\ncurl -fsSL https://rawmemory.app/install | bash\n```\n\nOr paste the 1-paragraph AI Agent prompt from https://rawmemory.app/agent-install.md into Claude Code, Cursor, Codex, Antigravity, or Windsurf.\n\n### Highlights since `v0.5.0-beta.4`\n\n- **Human-Facing Knowledge Cards & 3-View Pure-SVG Diagrams** (`REC-207` / `REC-"
+   },
+   {
+    "t": "v0.5.0-beta.4",
+    "d": "2026-12-04",
+    "n": "3. **Pre-filled Feedback Modal Deep Links**: Supports `http://127.0.0.1:8765/#feedback?category=bug&message=...` for 1-click visual confirmation.\n1. **Agent-Aware `raw-memory-feedback` Skill (0 Extra MCP Tools, 0 Prompt Cache Impact)**: Bundled directly into 1-click Agent Connect (`Skills (3)` across Claude Code, Cursor, Codex, and Antigravity) plus 1 static rule line in `Always-On Rule`. Tell your AI *\"帮我给 Raw Memory 报个 Bug\"* — it fetches local scrubbed diagnostics, drafts a clean report, **ask"
+   },
+   {
+    "t": "v0.5.0-beta.3",
+    "d": "2026-12-04",
+    "n": "1. **10-Second In-App Feedback Modal**: Click **反馈** in the bottom-left of Workbench (or from the macOS menu bar popover) to report bugs, UX friction, or feature requests without leaving the app.\n2. **Previewable Privacy-Scrubbed Diagnostics (`GET /api/feedback/diagnostics`)**: Automatically attaches system version, engine state, and scrubbed error logs — with a 1-click full-text preview so you can verify zero memories, chats, URLs, or Vault secrets are included.\n- Beta Guide & Feedback Portal: https:"
+   },
+   {
+    "t": "v0.5.0-beta.2",
+    "d": "2026-12-04",
+    "n": "- Beta Guide & Feedback Portal: https://rawmemory.app/beta"
+   },
+   {
+    "t": "v0.5.0-beta.1",
+    "d": "2026-12-03",
+    "n": "## Feedback & Scrubbed Diagnostics\nRun `rawmemory-diagnostics` (or `curl -fsSL https://rawmemory.app/diagnostics | bash`) to copy a strictly privacy-scrubbed snapshot, and submit your 6-scenario trial report at **`https://rawmemory.app/beta#feedback`**."
+   },
+   {
+    "t": "v0.4.0",
+    "d": "2026-11-30",
+    "n": "- **Today Memory Timeline & Closed-Loop Feedback**: Default chronological view of curated Decisions, typed Personal Memories (`preference` / `fact` / `commitment` / `workflow` / `person` / `episode_note` / `manual`), and Episodes, with inline re-classification, scope/TTL editing, privacy toggle, and adjudication feedback."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 75,
+   "JavaScript": 15,
+   "CSS": 4,
+   "Swift": 3,
+   "TypeScript": 2
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

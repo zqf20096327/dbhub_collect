@@ -4,11 +4,13 @@
 
 <p align="left">
   <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=py,fastapi,postgres,docker&theme=dark" />
+    <img src="https://skillicons.dev/icons?i=py,fastapi,postgres,kafka,docker,kubernetes&theme=dark" />
   </a>
 </p>
 
 Production-ready modern Python template featuring **Clean Architecture**, **Domain-Driven Design (DDD)**, and **FastAPI**. It demonstrates how to structure applications with proper separation of concerns, comprehensive testing, and type safety.
+
+![Architecture overview: the API, outbox relay, and welcome consumer share one core; adapters implement its ports](docs/architecture.svg)
 
 ## Technology Stack
 
@@ -16,21 +18,22 @@ This template provides a solid foundation that can be easily extended for any do
 
 - Language: [Python 3.15](https://www.python.org/)
 - Container: [Docker](https://www.docker.com/), and [Docker Compose](https://docs.docker.com/compose/)
+- Deployment: [Kubernetes](https://kubernetes.io/) manifests with [Kustomize](https://kustomize.io/)
 - Package management: [uv](https://docs.astral.sh/uv/)
 - Web framework: [FastAPI](https://fastapi.tiangolo.com/)
 - Web server: [Uvicorn](http://www.uvicorn.org/) via the [FastAPI CLI](https://fastapi.tiangolo.com/fastapi-cli/) (`fastapi dev` / `fastapi run`)
 - Database: [Postgres](https://www.postgresql.org/)
 - Database migrations: [Alembic](https://alembic.sqlalchemy.org/en/latest/)
 - ORM: [SQLModel](https://sqlmodel.tiangolo.com/)
+- Messaging: [Apache Kafka](https://kafka.apache.org/) with [aiokafka](https://aiokafka.readthedocs.io/en/stable/)
 - Password hashing: [pwdlib](https://frankie567.github.io/pwdlib/) (Argon2)
 - Authentication: [OAuth2 + JWT (PyJWT)](https://fastapi.tiangolo.com/tutorial/security/oauth2-jwt/)
-- Testing: [Pytest](https://docs.pytest.org/en/latest/) + [Testcontainers](https://testcontainers.com/) (real Postgres, schema built from migrations)
+- Testing: [Pytest](https://docs.pytest.org/en/latest/) + [Testcontainers](https://testcontainers.com/) (real Postgres and Kafka, with the schema built from migrations)
 - Logging: [structlog](https://www.structlog.org/) (pretty console in dev, JSON in prod, with trace ids)
 - Tracing: [OpenTelemetry](https://opentelemetry.io/) (FastAPI + SQLAlchemy spans, OTLP export, [Jaeger](https://www.jaegertracing.io/) locally)
 - CI: [GitHub Actions](.github/workflows/ci.yml) + [Dependabot](.github/dependabot.yml)
-- Linter: [Ruff](https://github.com/astral-sh/ruff)
+- Linter and code formatter: [Ruff](https://github.com/astral-sh/ruff)
 - Type checker: [ty](https://docs.astral.sh/ty/)
-- Code formatter: [Ruff](https://github.com/astral-sh/ruff)
 - Pre-commit hooks: [prek](https://prek.j178.dev/) (drop-in, faster `pre-commit`)
 - Local [development hot reload](#hot-reload), [watch](#watch-mode-for-tests) mode for tests, full [Asyncio](https://docs.python.org/3/library/asyncio.html) support, etc...
 
@@ -38,16 +41,19 @@ This template provides a solid foundation that can be easily extended for any do
 
 - **User Management**: Complete user CRUD operations with proper DTOs and use cases
 - **Authentication System**: JWT-based authentication with OAuth2 support
+- **Transactional Outbox**: Registration saves the user and a `user.created` event in one transaction. A relay publishes the event to Kafka for the welcome consumer
+- **Idempotent Consumer**: Records each event ID in the same transaction as its work, so the welcome consumer skips redelivered events
 - **Clean Architecture Structure**: Well-organized layers with clear boundaries
 - **Value Objects**: Email, Password, and ID (UUID-validated) value objects with validation
 - **Repository Pattern**: Abstract interfaces with concrete implementations
 - **Unit of Work Pattern**: Transaction management across repositories
 - **Centralized Exception Handling**: Domain-specific exceptions for better error management
-- **Comprehensive Tests**: Unit tests using mocks and integration tests
+- **Health Checks**: Separate liveness and readiness endpoints
+- **Kubernetes Manifests**: Kustomize base for the API and workers, plus a local overlay with PostgreSQL and Kafka
+- **Comprehensive Tests**: Unit tests using mocks and integration tests against real services
 - **Development Tools**: Hot reload, test watch mode, and pre-commit hooks
 
-📚 **Documentation:**
-- [FAQ & Architecture Guide](docs/FAQ.md) - Architecture overview and common questions
+Check the [FAQ](docs/FAQ.md) for the architecture and how each piece works.
 
 ## Usage
 
@@ -65,6 +71,16 @@ export JWT_SECRET_KEY="<my_super_secret_key>"
 
 If using Docker, just edit the environment variables on [docker-compose.yml](./docker-compose.yml).
 
+#### Cross-origin requests (CORS)
+
+CORS is disabled by default. To allow browser frontends, set `CORS_ALLOW_ORIGINS` to a JSON array of origins. A leading `*.` matches exactly one subdomain level, and invalid entries prevent startup:
+
+```dotenv
+CORS_ALLOW_ORIGINS='["http://localhost:3000","https://*.preview.example.com"]'
+```
+
+See the [FAQ](docs/FAQ.md#q-how-is-cors-configured) for the full policy.
+
 ### Installing
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run (it installs the right Python and creates `.venv` for you):
@@ -72,65 +88,88 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run (i
 ```sh
 uv sync
 ```
-### Type Checking
 
-```sh
-uv run ty check
-```
+### Make targets
 
-### Linting
+`make help` lists every target. The ones you will use most:
 
-```sh
-uv run ruff check .
-```
-
-### Code Formatting
-
-```sh
-uv run ruff format app tests/
-```
+- `make verify`: install dependencies, then lint, type check and run all the tests
+- `make lint`, `make fmt` and `make staticcheck`: lint, format and type check (ty)
+- `make unit-tests`: unit tests only, no services needed
+- `make coverage`: all the tests with a coverage report, failing under 95%
 
 ### Pre-commit Hooks
 
-The template uses pre-commit hooks to automatically run linting, formatting, and type checking before commits:
+The template uses [prek](https://prek.j178.dev/) hooks to check files, lint, format, and type check before each commit, and to validate commit messages ([Conventional Commits](https://www.conventionalcommits.org/)):
 
 ```sh
-# Install pre-commit hooks (run once after cloning)
+# Install the hooks (run once after cloning)
 make pre-commit-install
 
-# Run all pre-commit hooks manually
+# Run all hooks manually
 make pre-commit-run
 
-# Hooks will run automatically on git commit
-# To bypass hooks temporarily: git commit --no-verify
+# Hooks run automatically on git commit
+# To bypass them temporarily: git commit --no-verify
 ```
 
 ### Starting the Application
 
-⚠️ If not using Docker, remember to run the [init.sql](scripts/pg/init.sql) in your local database before running the application.
+With Docker, one command starts the API, the outbox relay, the welcome consumer, Postgres, Kafka and Jaeger. The API applies the migrations on startup:
 
 ```sh
-# Local development (requires local PostgreSQL)
-uv run alembic upgrade head && uv run fastapi dev --port 8080
+# Production image
+make docker-up
 
-# with Docker - Production build (optimized image)
-docker compose up app pg-db -d
-
-# with Docker - Development build (with hot reload and dev dependencies)
-docker compose up app-dev pg-db -d
-
-# Using Make commands
-make docker-up          # Production Docker setup
-make docker-up-dev      # Development Docker setup with hot reload
+# Development image with hot reload
+make docker-up-dev
 ```
 
-Then, open the browser on [http://localhost:8080/docs](http://localhost:8080/docs) to see the OpenAPI docs. With Docker, traces are available in Jaeger at [http://localhost:16686](http://localhost:16686) (set `OTEL_EXPORTER_OTLP_ENDPOINT` to export them elsewhere):
+Then try the whole flow. Once `/health-check/ready` reports `healthy`, register a user and check that the relay published the event and the consumer handled it:
+
+```sh
+curl -s localhost:8080/health-check/ready
+curl -s localhost:8080/api/v1/users -H 'Content-Type: application/json' \
+  -d '{"name":"Ada","email":"ada@example.com","password":"sample-pass"}'
+docker compose logs outbox-relay welcome-consumer | grep -E "outbox_published|welcome_notification_sent"
+```
+
+Open [http://localhost:8080/docs](http://localhost:8080/docs) to see the OpenAPI docs, and [http://localhost:16686](http://localhost:16686) for the traces in Jaeger (set `OTEL_EXPORTER_OTLP_ENDPOINT` to export them elsewhere). [http://localhost:6001](http://localhost:6001) opens pgAdmin for the database:
 
 ![](docs/openapi.png)
 
+Stop everything with `make docker-down`.
+
+Without Docker, run the [init.sql](scripts/pg/init.sql) in your local Postgres, set `DB_URL`, and start the API:
+
+```sh
+uv run alembic upgrade head && uv run fastapi dev --port 8080
+```
+
+The relay and the consumer also need a Kafka broker in `KAFKA_BOOTSTRAP_SERVERS`:
+
+```sh
+uv run python -m app.infra.workers.outbox_relay
+uv run python -m app.infra.workers.welcome_consumer
+```
+
+### Kubernetes
+
+[k8s/base](k8s/base) deploys the API and both workers. It expects your own PostgreSQL, Kafka, and an `app-secrets` Secret with `DB_URL` and `JWT_SECRET_KEY`. [k8s/local](k8s/local) adds throwaway PostgreSQL and Kafka for a local cluster such as [kind](https://kind.sigs.k8s.io):
+
+```sh
+make docker-build
+kind load docker-image python-template:production
+kubectl apply -k k8s/local
+kubectl -n python-clean-architecture wait --for=condition=Available deploy --all --timeout=5m
+kubectl -n python-clean-architecture port-forward svc/api 8080:80
+```
+
+Then run the same `curl` commands, and read the worker logs with `kubectl -n python-clean-architecture logs deploy/outbox-relay`. For production, add an overlay that sets your image and gets the secret from your secret manager.
+
 ### Tests
 
-Integration tests start a throwaway Postgres with Testcontainers (only Docker is needed), build the schema with the Alembic migrations, and fail if the migrations drift from the models. Set `TEST_DB_URL` to use an existing database instead. Its data is wiped, so never point it at a database you care about. `DB_URL` is ignored by the tests.
+Integration tests start throwaway Postgres and Kafka containers with Testcontainers (only Docker is needed), build the schema with the Alembic migrations, and fail if the migrations drift from the models. Set `TEST_DB_URL` to use an existing database instead. Its data is wiped, so never point it at a database you care about. `DB_URL` is ignored by the tests.
 
 ```sh
 # to run all the tests

@@ -24,7 +24,9 @@ For usage as a library, please refer to the [godoc](https://pkg.go.dev/github.co
   * 1.3. [Homebrew](#homebrew)
   * 1.4. [MacPorts](#macports)
   * 1.5. [FreeBSD](#freebsd)
-  * 1.6. [Cgo free](#cgo-free)
+  * 1.6. [Scoop (Windows)](#scoop)
+  * 1.7. [Nix](#nix)
+  * 1.8. [Cgo free](#cgo-free)
 * 2. [Docker](#docker)
   * 2.1. [Docker pull](#docker-pull)
   * 2.2. [image build](#image-build)
@@ -97,6 +99,11 @@ go 1.25 or higher.
 
 Download binary from the [releases](https://github.com/noborus/trdsql/releases) page(Linux/Windows/macOS).
 
+On x86-64 Linux, if the regular `linux_amd64.zip` binary fails to start
+with a `GLIBC_… not found` error, use the `linux_old_amd64.zip` asset
+from the same release when available. The latter build targets older glibc
+versions.
+
 ###  1.3. <a name='homebrew'></a>Homebrew
 
 ```console
@@ -118,7 +125,23 @@ sudo port install trdsql
 pkg install trdsql
 ```
 
-###  1.6. <a name='cgo-free'></a>Cgo free
+###  1.6. <a name='scoop'></a>Scoop (Windows)
+
+With [Scoop](https://scoop.sh/) installed, use the package in the Main bucket:
+
+```console
+scoop install trdsql
+```
+
+###  1.7. <a name='nix'></a>Nix
+
+With Nix's `nix-command` and `flakes` features enabled, install trdsql from Nixpkgs:
+
+```console
+nix profile install nixpkgs#trdsql
+```
+
+###  1.8. <a name='cgo-free'></a>Cgo free
 
 Typically, [go-sqlite3](https://github.com/mattn/go-sqlite3) is used for building.
 However, if you're building with `CGO_ENABLED=0`, consider using [sqlite](https://gitlab.com/cznic/sqlite) instead.

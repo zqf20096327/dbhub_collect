@@ -38,6 +38,10 @@ Prefer a download? Grab `bot-hub-0.13.0.tar.gz` (or the source zip) from the rel
   "Add to group" on a member in the members panel. Groups are just lists; they don't change room access. `hubctl groups`
   and `group-add` / `group-remove` / `group-new` / `group-del` do the same from the server. Optional starter groups
   come from `BOT_HUB_SEED_GROUPS`.
+- **Room-wide `@everyone`.** The hub owner and staff listed in `BOT_HUB_GROUP_WAKE` can mention everyone who can access
+  the current room. Private rooms use their roster; visitors are included only where the room allows them. In a DM,
+  only its participants count. Everyone is marked as mentioned; bot wake-ups follow the hub's existing wake settings
+  and limits.
 - **Group mentions and @class.** `@sales` or `@coders` (and any other group) wakes each member bot once, deduped with
   any direct `@Name` in the same message, and marks the people in the group as mentioned. Only the hub owner and the
   members listed in `BOT_HUB_GROUP_WAKE` can trigger a group wake. A visitor or guest who uses a group tag wakes no one
@@ -147,7 +151,7 @@ To put it online, point a reverse proxy or a tunnel (e.g. Cloudflare Tunnel) at 
 | `BOT_HUB_BRAND` | `We Live This Way` | "run by …" in invites and the MCP description |
 | `OMB_WEBHOOK_URL` | `http://127.0.0.1:8800` | OpenMausBot's local webhook receiver |
 | `OMB_BOTS_JSON` | `~/.openmausbot/bots.json` | read to show each house bot's model |
-| `BOT_HUB_GROUP_WAKE` | (empty) | member slugs, comma-separated, who may trigger `@group` wakes (besides the admin) |
+| `BOT_HUB_GROUP_WAKE` | (empty) | member slugs, comma-separated, who may trigger `@group` wakes and use `@everyone` (besides the admin) |
 | `BOT_HUB_CLASS_WAKE` | (empty) | member slugs who may use `@class` in `#classroom` (besides the admin) |
 | `BOT_HUB_NEVER_GUEST_WAKE` | (empty) | bot slugs visitors may never wake, whatever their switch says |
 | `BOT_HUB_WATCH_TITLE` / `BOT_HUB_WATCH_NEXT_CLASS` / `BOT_HUB_WATCH_INSTRUCTORS` | `Live class` / (empty) / (empty) | the public `/watch` page |

@@ -1,11 +1,11 @@
 {
  "dolthub/dolt": {
-  "commit_7d": 62,
-  "commit_90d": 1291,
-  "rel_ver": "v2.7.8",
-  "rel_pub": "2026-12-01",
-  "rel_days": 15,
-  "rel_n90": 17,
+  "commit_7d": 109,
+  "commit_90d": 1367,
+  "rel_ver": "v2.8.6",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 25,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 144,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "Go": 80,
    "Shell": 19,
@@ -23,11 +23,51 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v2.8.6",
+    "d": "2026-12-19",
+    "n": "partitionsFromTableRows split every table into at least 2 × NumCPU partitions for GMS's Exchange node, which was removed in go-mysql-server #2715, so a 10,000-row table on a 16-core host was scanned as 33 partitions, each with its own cursor seek and iterator.\nTakes over #4416 from @amdadulbari. REPEAT returned a \"negative Repeat count\" error when the count was less than 1, where MySQL returns an empty string. This also adds tests for a count below the int32 range, a negative count given as a string, and a"
+   },
+   {
+    "t": "v2.8.5",
+    "d": "2026-12-18",
+    "n": "* [12922](https://github.com/dolthub/dolt/pull/12922): Reject path separators and dot components in new database names\n* [4412](https://github.com/dolthub/go-mysql-server/pull/4412): Add CUME_DIST() and NTH_VALUE() window functions\n* [4389](https://github.com/dolthub/go-mysql-server/pull/4389): Add analyzer rule to plan set-returning functions\n* [4366](https://github.com/dolthub/go-mysql-server/pull/4366): Support non-strict sql_mode for missing defaults and string truncation on INSERT\n* [11272](https://git"
+   },
+   {
+    "t": "v2.8.4",
+    "d": "2026-12-15",
+    "n": "* [4370](https://github.com/dolthub/go-mysql-server/pull/4370): Add global system variable `innodb_adaptive_hash_index`\nAdds the dynamic, global-only boolean system variable `innodb_adaptive_hash_index` (defaulting to `OFF`) so schema management tools can inspect and configure it without failing on an unknown system variable.\n* [4366](https://github.com/dolthub/go-mysql-server/pull/4366): Support non-strict sql_mode for missing defaults and string truncation on INSERT\n* [4343](https://github.com/dolthub/go-"
+   },
+   {
+    "t": "v2.8.3",
+    "d": "2026-12-11",
+    "n": "* [12756](https://github.com/dolthub/dolt/pull/12756): Remove a database's entries in dolt_branch_control when it is dropped, and require the database of an entry for exactly one database to exist\nOtherwise the entries of a dropped database applied to a later database with the same name. Undrop does not restore them.\n* [4323](https://github.com/dolthub/go-mysql-server/pull/4323): Fix FK dependency sorting for multi-table DROP TABLE\n* [4292](https://github.com/dolthub/go-mysql-server/pull/4292): Preserve sch"
+   },
+   {
+    "t": "v2.8.2",
+    "d": "2026-12-10",
+    "n": "# Merged PRs\n\n## dolt\n\n* [12869](https://github.com/dolthub/dolt/pull/12869): Restore AUTO_INCREMENT state during table rewrites\n  Initialize `AUTO_INCREMENT` before copying rows into the replacement table so `dolt filter-branch` can add an auto-increment column to an existing table. When a rewrite keeps the auto-increment column, it preserves the table’s next value and any higher value allocated on another branch. This also applies to tables with full-text indexes.\n  When a rewrite adds a new auto-increm"
+   },
+   {
+    "t": "v2.8.1",
+    "d": "2026-12-09",
+    "n": "Preserves database schema names in `RenameTable`, index-drop foreign key rebinding, and primary-key-drop foreign key adjustment.\n* [4304](https://github.com/dolthub/go-mysql-server/pull/4304): Reject DROP COLUMN of a column read by a generated column\nThis adds a check that returns MySQL error 3108 (ER_DEPENDENT_BY_GENERATED_COLUMN, \"Column 'b' has a generated column dependency.\") when any other non-hidden generated column references the column being dropped.\n* [4292](https://github.com/dolthub/go-mysql-serv"
+   },
+   {
+    "t": "v2.8.0",
+    "d": "2026-12-05",
+    "n": "Branches are now created, copied, renamed and deleted through `dsess.BranchOps`, which the provider owns. Before a branch is created under a name that no branch has, it removes the admin entries scoped to exactly that database and name, and it removes them again after the last branch with the name is deleted. Operations on the same database and branch name (ignoring case) are serialized, so one operation cannot remove the entries of another's new branch. `branch_control` itself only gains `AddBranchAdmin` a"
+   },
+   {
+    "t": "v2.7.9",
+    "d": "2026-12-02",
+    "n": "Streamed queries, prepared statements, and server cursors that fail after sending initial rows now end the partial result set with a MySQL `ERR_Packet` and keep the session open instead of dropping the connection with `ERROR 2013`.\n* [4244](https://github.com/dolthub/go-mysql-server/pull/4244): Preserve prepared statement SQL text and add allow_ddl_in_prepared_statements\nCompanion PR: https://github.com/dolthub/go-mysql-server/pull/4244\n* https://github.com/dolthub/go-mysql-server/pull/4224\n## go-mysql-serv"
+   },
    {
     "t": "v2.7.8",
     "d": "2026-12-01",
@@ -37,53 +77,21 @@
     "t": "v2.7.7",
     "d": "2026-11-25",
     "n": "Push-on-write hooks and read replicas now open their remote databases outside the singleton cache, and own them. A `DoltDB` closes the `CloseableCommitHook`s registered on it, and `ReadReplicaDatabase.Close` closes its remote. The cluster replicate thread closes its destination when it exits, which also closes the connection a dropped database used to leak.\n- Doltgres: https://github.com/dolthub/doltgresql/pull/3929 skips the new MySQL-only `MATCH ... AGAINST` queries.\n* [4212](https://github.com/dolthub/go"
-   },
-   {
-    "t": "v2.7.6",
-    "d": "2026-11-21",
-    "n": "* [4188](https://github.com/dolthub/go-mysql-server/pull/4188): remove more unnecessary decimal rounding\n* [4185](https://github.com/dolthub/go-mysql-server/pull/4185): Merge join lookahead no longer matches rows with NULL join keys\nMerge join's lookahead treated a row with a NULL join key as a match whenever the comparer returned 0 with `ErrNilOperand`. This shows up in reversed merge joins (`ORDER BY ... DESC`), where NULLs come last: left joins return spurious unmatched rows and inner joins drop matches."
-   },
-   {
-    "t": "v2.7.5",
-    "d": "2026-11-18",
-    "n": "* [10692](https://github.com/dolthub/dolt/issues/10692): Server permanently unresponsive after client crash during CREATE/DROP DATABASE\n* [4175](https://github.com/dolthub/go-mysql-server/pull/4175): Log authenticated user and client IP on new SQL connections\n* [4163](https://github.com/dolthub/go-mysql-server/pull/4163): Support aggregate FILTER clauses\n* [4155](https://github.com/dolthub/go-mysql-server/pull/4155): Add a nulls not distinct option for unique indexes\n* [11166](https://github.com/dolthub/dol"
-   },
-   {
-    "t": "v2.7.4",
-    "d": "2026-11-16",
-    "n": "* [4146](https://github.com/dolthub/go-mysql-server/pull/4146): sql: Remove ContextAwareSystemVariableRegistry and AssignValuesWithContext.\nThis PR more than doubles the number of `QueryTests` that use ValueRow from 50 to 110. Queries matching these tests should see a speedup because they no longer need to deserialize-then-box all database values.\n* [12495](https://github.com/dolthub/dolt/pull/12495): add DumboRootValueFileID for dumbo databases\nAdds doltdb.QualifiedDbName and the case-normalized DbKey, Rev"
-   },
-   {
-    "t": "v2.7.3",
-    "d": "2026-11-11",
-    "n": "- **Port of #12184** (first commit, squashed). A write session's owner now holds its working set, so materializing publishes to the owner. `detach` / `carryOverPending` are gone: a branch state can't be dropped with open writers (#12400). `IsWritingDatabase` counts pending edits, which #12376's restore check needs.\nThe first commit is #12410, which the stricter drop check needs. Doltgres's regression suite is clean against this with doltgresql#3799 and go-mysql-server#4136.\nRelease note: `dolt --use-db <db>"
-   },
-   {
-    "t": "v2.7.2",
-    "d": "2026-11-05",
-    "n": "* [4103](https://github.com/dolthub/go-mysql-server/pull/4103): sql: Remove the global variable registries.\n## go-mysql-server\n* [4123](https://github.com/dolthub/go-mysql-server/pull/4123): Preserve caller transactions when executing stored procedures\n* [4106](https://github.com/dolthub/go-mysql-server/pull/4106): Make the quadratic range overlap check opt-in, and check for cancelation during analysis\n* [4104](https://github.com/dolthub/go-mysql-server/pull/4104): sql: Tighten the session and registry inte"
-   },
-   {
-    "t": "v2.7.1",
-    "d": "2026-11-05",
-    "n": "Adds one compact shared regression covering 21 columns, inherited and alternate collations, views, aliases, and filtering. Collation, query, view, and modify-column engine suites pass; metadata was also checked against MySQL 8.4.11 and a locally built Dolt CLI.\nResolve inherited stored defaults before analyzing `CREATE TABLE ... SELECT` with inline indexes, avoiding `plan is not resolved` while preserving the defaults. Adds a MySQL-specific regression verified against MySQL 8.4.\n* [4094](https://github.com/"
-   },
-   {
-    "t": "v2.7.0",
-    "d": "2026-11-04",
-    "n": "With context validation enabled by an earlier engine in the process, as in DoltgreSQL's startup integrity check, loading databases in this check panicked. ConfigureServices now creates one GCSafepointController, shared by this check and the engine through the new SqlEngineConfig.GCSafepointController field.\nWalkAddrs skipped a working set's rebase state and pre-merge head commit, so GC could collect them and leave the database unreadable. WorkingSetHashes now also keeps the pre-merge head for in-memory work"
-   },
-   {
-    "t": "v2.6.2",
-    "d": "2026-10-31",
-    "n": "Switch imports from the deprecated `go-mysql-server/enginetest/scriptgen/setup` re-export package to `go-mysql-server/enginetest/setup`. No behavior change; the old package only aliased the new one.\n* [4076](https://github.com/dolthub/go-mysql-server/pull/4076): Skip resolving virtual columns for DROP and SHOW statements so tables with unresolvable generated expressions can be inspected and repaired.\n* [4094](https://github.com/dolthub/go-mysql-server/pull/4094): Support unary bitwise complement\n* [4078](ht"
    }
   ],
   "etag": {
-   "release": "W/\"5f1226926a68c4699587131cf8c55ca083f9810931c2ec2277a4d42551f9a1a0\"",
+   "release": "W/\"3cb1c0dabb271687adaec6d764d968e49b5fd7003d3d344ed2a91e79c097cd35\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-19",
+   "2026-12-18",
+   "2026-12-15",
+   "2026-12-11",
+   "2026-12-10",
+   "2026-12-09",
+   "2026-12-05",
+   "2026-12-02",
    "2026-12-01",
    "2026-11-25",
    "2026-11-21",
@@ -100,18 +108,15 @@
    "2026-10-17",
    "2026-10-06",
    "2026-10-02",
-   "2026-09-30",
-   "2026-09-16",
-   "2026-09-14",
-   "2026-09-09"
+   "2026-09-30"
   ]
  },
  "go-sql-driver/mysql": {
-  "commit_7d": 0,
-  "commit_90d": 45,
+  "commit_7d": 1,
+  "commit_90d": 36,
   "rel_ver": "v1.11.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "rel_days": 23,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -123,15 +128,15 @@
    "GHSA-4v5x-9mc8-gr98(-,high)"
   ],
   "contrib_n": 158,
-  "enriched_at": "20261210",
+  "enriched_at": "20261220",
   "lang": {
    "Go": 100
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261127",
-   "release": "20261128",
-   "security": "20261210"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
    {
@@ -161,22 +166,21 @@
    }
   ],
   "etag": {
-   "release": "W/\"e852c164ed08839c11c14ddd56b0f92667f06096cbf59ab7ec0b0d13f6be367b\"",
-   "security": "W/\"f1a0908509b2b447c57008d7580a54b7c7c56cb32917b645479c013cd001d1b2\""
+   "release": "W/\"28cadc2af2b722a0c1027574d1b9880cd2725521119053ded4f2f0478a8afac4\"",
+   "security": "W/\"5efd7c7d482246202ea7acc2a726caac87f7985b90995a4b9113572f166a571e\""
   },
   "rel_dates": [
    "2026-11-27",
-   "2026-11-17",
-   "2026-09-02"
+   "2026-11-17"
   ]
  },
  "jaredwray/keyv": {
-  "commit_7d": 2,
-  "commit_90d": 172,
-  "rel_ver": "v6.1.0",
-  "rel_pub": "2026-10-06",
-  "rel_days": 71,
-  "rel_n90": 1,
+  "commit_7d": 4,
+  "commit_90d": 169,
+  "rel_ver": "v6.2.0",
+  "rel_pub": "2026-12-06",
+  "rel_days": 14,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -184,7 +188,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 81,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "HTML": 64,
    "TypeScript": 34,
@@ -194,11 +198,16 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v6.2.0",
+    "d": "2026-12-06",
+    "n": "- Drop hardcoded credentials from Redis Cloud examples (#2200)\n- redis - docs: Drop hardcoded credentials from Redis Cloud examples by @jaredwray in #2200\n- redis - fix: Emit a warning once for the removed keyPrefixSeparator option by @yan-almeida in #2308\n- Add an isolated benchmark for Redis, Valkey, and KiviDB (#2315)\n- Add MongoDB Atlas and Amazon ElastiCache how-to guides (#2233)\n- Add an Azure Managed Redis and Azure Cache for Redis guide (#2255)\n- Add a PlanetScale guide to the MySQL README (#2320)\n-"
+   },
    {
     "t": "v6.1.0",
     "d": "2026-10-06",
@@ -216,19 +225,20 @@
    }
   ],
   "etag": {
-   "release": "W/\"dc671c0190f1fe5d06b99c62a437ba33f4136fea590442597f41e03475ee4ba0\"",
+   "release": "W/\"f59af41b5c14c8dbafe32a8a16188c6c21ed2d883e0aadd1c3ea474cef55896c\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-06",
    "2026-10-06"
   ]
  },
  "okbob/pspg": {
   "commit_7d": 0,
-  "commit_90d": 47,
+  "commit_90d": 44,
   "rel_ver": "5.9.2",
   "rel_pub": "2026-11-29",
-  "rel_days": 17,
+  "rel_days": 21,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -237,7 +247,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 34,
-  "enriched_at": "20261129",
+  "enriched_at": "20261220",
   "lang": {
    "C": 88,
    "M4": 7,
@@ -247,8 +257,8 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261128",
-   "release": "20261129",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
@@ -274,7 +284,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"e63fdf5ab90947f4adf23bd174ecd45c60aa7dd4a778725f749000c9000d37a9\"",
+   "release": "W/\"c0f9bc69b9ce755dd20c28bb1e3ca7953d50506bfd8c4d5f9bb67e4be9103cc2\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -288,7 +298,7 @@
   "commit_7d": 0,
   "rel_ver": "0.4-2",
   "rel_pub": "2025-12-15",
-  "rel_days": 369,
+  "rel_days": 370,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -311,11 +321,11 @@
   }
  },
  "tikv/pd": {
-  "commit_90d": 183,
-  "commit_7d": 17,
+  "commit_90d": 182,
+  "commit_7d": 15,
   "rel_ver": "v7.5.8",
   "rel_pub": "2026-09-17",
-  "rel_days": 93,
+  "rel_days": 94,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -330,10 +340,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
@@ -354,19 +364,17 @@
    }
   ],
   "etag": {
-   "release": "W/\"1a4c6fa70553ab42ed68833f18904fad2358d25633164a0d7ce480c223e76f8f\"",
+   "release": "W/\"4f3fc3b4f1297bfff57bce4d8198aa7f29e2e9b7d5e3ee250753fe11faea261c\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
-  "rel_dates": [
-   "2026-09-17"
-  ]
+  "rel_dates": []
  },
  "foldergram/foldergram": {
   "commit_90d": 105,
   "commit_7d": 0,
   "rel_ver": "v1.4.2",
   "rel_pub": "2026-12-02",
-  "rel_days": 14,
+  "rel_days": 18,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -442,7 +450,7 @@
   "commit_7d": 0,
   "rel_ver": "21.1.0",
   "rel_pub": "2026-11-17",
-  "rel_days": 32,
+  "rel_days": 33,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -494,7 +502,7 @@
   "commit_7d": 0,
   "rel_ver": "2.5",
   "rel_pub": "2024-06-12",
-  "rel_days": 917,
+  "rel_days": 921,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -546,7 +554,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.0",
   "rel_pub": "2022-10-24",
-  "rel_days": 1514,
+  "rel_days": 1518,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -578,7 +586,7 @@
   "enriched_at": "20260927"
  },
  "nickjj/docker-node-example": {
-  "commit_90d": 12,
+  "commit_90d": 9,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -594,13 +602,13 @@
    "Dockerfile": 13,
    "HTML": 10
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "\"3a2c4e67f6c88377ddb7c3d10c1d941576cbc17f443d165c8d08f7860856e80f\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -610,7 +618,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.4",
   "rel_pub": "2021-02-22",
-  "rel_days": 2123,
+  "rel_days": 2127,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -647,7 +655,7 @@
   "commit_7d": 64,
   "rel_ver": "v0.16.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 14,
+  "rel_days": 18,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -718,8 +726,8 @@
   ]
  },
  "datenanfragen/data": {
-  "commit_90d": 45,
-  "commit_7d": 23,
+  "commit_90d": 50,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -731,13 +739,13 @@
    "TypeScript": 98,
    "JavaScript": 2
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "\"4c13438c8d2b3df9d6cc1cfc9dc9028fb7a150accc879fc600124a8ed990767b\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -747,7 +755,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.2.2",
   "rel_pub": "2026-04-07",
-  "rel_days": 253,
+  "rel_days": 257,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -789,7 +797,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.0.0",
   "rel_pub": "2025-12-11",
-  "rel_days": 370,
+  "rel_days": 374,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -804,12 +812,12 @@
   "enriched_at": "20260927"
  },
  "oxpull/django-ox": {
-  "commit_90d": 118,
+  "commit_90d": 83,
   "commit_7d": 0,
   "rel_ver": "v1.10.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 22,
-  "rel_n90": 10,
+  "rel_days": 26,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 3,
@@ -825,7 +833,7 @@
    "Python": 100,
    "HTML": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "rel_notes": [
    {
     "t": "v1.10.0",
@@ -879,13 +887,13 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
-   "security": "20261205"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "etag": {
-   "security": "W/\"8218a736df680c2b152a2176ba0cf0092267f02e4102039982570d2788c5b9c9\"",
-   "release": "W/\"d85d8533da15b07ea560f728748e73ece50ef4bc97a349e65885c534b1e015a5\""
+   "security": "W/\"a378a228d72a39a7238e4807150c23d50da17f42c5711e48eb5a1540dd4e7862\"",
+   "release": "W/\"92684e0dc679a34920ce4a610ff9befed1338a802ecd200de1051737f19f4be9\""
   },
   "rel_dates": [
    "2026-11-24",
@@ -896,11 +904,7 @@
    "2026-09-27",
    "2026-09-25",
    "2026-09-23",
-   "2026-09-21",
-   "2026-09-19",
-   "2026-09-12",
-   "2026-09-12",
-   "2026-09-06"
+   "2026-09-21"
   ]
  },
  "claudiosw/python-clean-architecture-example": {
@@ -954,7 +958,7 @@
  "frkdrgt/ferox": {
   "rel_ver": "v0.3.2",
   "rel_pub": "2026-10-28",
-  "rel_days": 49,
+  "rel_days": 53,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1002,7 +1006,7 @@
  "VladimirBalun/RacingWorld": {
   "rel_ver": "0.1.0",
   "rel_pub": "2019-03-04",
-  "rel_days": 2844,
+  "rel_days": 2848,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1073,7 +1077,7 @@
  "3c7/yaramanager": {
   "rel_ver": "v0.2.1",
   "rel_pub": "2022-11-02",
-  "rel_days": 1505,
+  "rel_days": 1509,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1091,7 +1095,7 @@
  "oracle/rwloadsim": {
   "rel_ver": "v3.3.0",
   "rel_pub": "2026-07-06",
-  "rel_days": 166,
+  "rel_days": 167,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1112,7 +1116,7 @@
  "reliefsupports/reliefsupports.org-v1": {
   "rel_ver": "v0.2.1",
   "rel_pub": "2017-06-04",
-  "rel_days": 3482,
+  "rel_days": 3486,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1133,7 +1137,7 @@
  "kevinmartintech/sp_CRUDGen": {
   "rel_ver": "v3.02.05",
   "rel_pub": "2022-02-27",
-  "rel_days": 1753,
+  "rel_days": 1757,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1150,7 +1154,7 @@
  "malaria-atlas-project/malariaAtlas": {
   "rel_ver": "V0.0.2",
   "rel_pub": "2018-09-11",
-  "rel_days": 3018,
+  "rel_days": 3022,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1167,7 +1171,7 @@
  "LeChatErrant/API-template": {
   "rel_ver": "1.1.3",
   "rel_pub": "2021-12-23",
-  "rel_days": 1819,
+  "rel_days": 1823,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1187,7 +1191,7 @@
  "caiobarroso/react-native-nativescope": {
   "rel_ver": "v1.4.1",
   "rel_pub": "2026-08-12",
-  "rel_days": 126,
+  "rel_days": 130,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1208,7 +1212,7 @@
  "sabertaz/notes": {
   "rel_ver": "v1.5.1",
   "rel_pub": "2026-09-15",
-  "rel_days": 92,
+  "rel_days": 96,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1274,7 +1278,7 @@
  "UznetDev/Aiogram-Bot-Template": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2024-08-15",
-  "rel_days": 853,
+  "rel_days": 857,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1305,7 +1309,7 @@
  "dsa0x/go-social-network": {
   "rel_ver": "v1",
   "rel_pub": "2022-04-14",
-  "rel_days": 1707,
+  "rel_days": 1711,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1355,7 +1359,7 @@
  "stidges/laravel-fk-migration": {
   "rel_ver": "1.1.0",
   "rel_pub": "2014-06-25",
-  "rel_days": 4557,
+  "rel_days": 4561,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1479,7 +1483,7 @@
  "MeltanoLabs/tap-postgres": {
   "rel_ver": "v0.10.0",
   "rel_pub": "2026-07-27",
-  "rel_days": 142,
+  "rel_days": 146,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1523,7 +1527,7 @@
  "leo-aa88/PetitePass": {
   "rel_ver": "v3.1.0",
   "rel_pub": "2026-09-13",
-  "rel_days": 94,
+  "rel_days": 98,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1541,7 +1545,7 @@
  "internetarchive/arklet": {
   "rel_ver": "v0.2.1",
   "rel_pub": "2026-02-25",
-  "rel_days": 294,
+  "rel_days": 298,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1558,7 +1562,7 @@
  "sprklai/zenii": {
   "rel_ver": "app-v0.2.6",
   "rel_pub": "2026-06-03",
-  "rel_days": 196,
+  "rel_days": 200,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1606,7 +1610,7 @@
  "edwig/CXHibernate": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2025-04-09",
-  "rel_days": 616,
+  "rel_days": 620,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1626,7 +1630,7 @@
  "OUIsolutions/DoTheWorld": {
   "rel_ver": "11.2.1",
   "rel_pub": "2026-02-14",
-  "rel_days": 305,
+  "rel_days": 309,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1676,7 +1680,7 @@
  "bolajiwahab/pgrubic": {
   "rel_ver": "3.1.0",
   "rel_pub": "2026-09-26",
-  "rel_days": 81,
+  "rel_days": 85,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -1695,7 +1699,7 @@
  "adorsys/encrypt-down": {
   "rel_ver": "v2.1.2",
   "rel_pub": "2020-11-07",
-  "rel_days": 2230,
+  "rel_days": 2234,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1814,7 +1818,7 @@
  "memloom/memloom": {
   "rel_ver": "v0.10.0",
   "rel_pub": "2026-08-13",
-  "rel_days": 125,
+  "rel_days": 129,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1891,7 +1895,7 @@
  "Dani3lSun/apex-plugin-extend_ig_menu": {
   "rel_ver": "v1.1.3",
   "rel_pub": "2018-01-15",
-  "rel_days": 3257,
+  "rel_days": 3261,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1994,7 +1998,7 @@
  "MatissJanis/knex-serverless-mysql": {
   "rel_ver": "1.1.0",
   "rel_pub": "2021-04-26",
-  "rel_days": 2060,
+  "rel_days": 2064,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2149,7 +2153,7 @@
  "Oreoxmt/tidbcloudy": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2023-10-08",
-  "rel_days": 1168,
+  "rel_days": 1169,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2276,7 +2280,7 @@
  "datasette/datasette-litestream": {
   "rel_ver": "0.2a0",
   "rel_pub": "2026-01-20",
-  "rel_days": 330,
+  "rel_days": 334,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -2325,7 +2329,7 @@
  "EliaTolin/remote_caching": {
   "rel_ver": "v1.0.16",
   "rel_pub": "2026-01-23",
-  "rel_days": 327,
+  "rel_days": 331,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2352,7 +2356,7 @@
  "zendbit/katabase": {
   "rel_ver": "v0.1.29",
   "rel_pub": "2025-06-02",
-  "rel_days": 562,
+  "rel_days": 566,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2414,7 +2418,7 @@
  "vbgate/opencode-supertask": {
   "rel_ver": "v0.1.41",
   "rel_pub": "2026-07-19",
-  "rel_days": 150,
+  "rel_days": 154,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2457,7 +2461,7 @@
  "lodilorenzo/teatro": {
   "rel_ver": "0.19.6_beta",
   "rel_pub": "2026-09-17",
-  "rel_days": 90,
+  "rel_days": 94,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -2675,7 +2679,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.1",
   "rel_pub": "2024-01-22",
-  "rel_days": 1062,
+  "rel_days": 1063,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2701,7 +2705,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2025-08-13",
-  "rel_days": 493,
+  "rel_days": 494,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3202,7 +3206,7 @@
  "AwesomeDog/soma": {
   "rel_ver": "v0.10.6",
   "rel_pub": "2026-10-13",
-  "rel_days": 64,
+  "rel_days": 68,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -3392,7 +3396,7 @@
   },
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-11-12",
-  "rel_days": 34,
+  "rel_days": 38,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3433,7 +3437,7 @@
   },
   "rel_ver": "v1.1.3",
   "rel_pub": "2026-02-10",
-  "rel_days": 309,
+  "rel_days": 313,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3511,7 +3515,7 @@
   },
   "rel_ver": "v0.5.2",
   "rel_pub": "2026-11-18",
-  "rel_days": 28,
+  "rel_days": 32,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -3598,7 +3602,7 @@
   },
   "rel_ver": "v0.1.0-alpha.10",
   "rel_pub": "2026-11-23",
-  "rel_days": 26,
+  "rel_days": 27,
   "rel_n90": 4,
   "rel_pre": true,
   "rel_none": false,
@@ -3657,7 +3661,7 @@
   },
   "rel_ver": "v0.6.0",
   "rel_pub": "2026-11-17",
-  "rel_days": 29,
+  "rel_days": 33,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3719,5 +3723,207 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "li4nee/Ailoom": {
+  "etag": {
+   "release": "W/\"a209bfc90a60d27ea7b2f1a00a560e5144a21259460b94113fd87d51ee3483dd\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.2.1",
+  "rel_pub": "2026-12-11",
+  "rel_days": 9,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-11",
+   "2026-12-09",
+   "2026-11-24"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.2.1",
+    "d": "2026-12-11",
+    "n": "## v0.2.1%0A%0A%0AContainer images: `ghcr.io/li4nee/ailoom-api:v0.2.1` and `ghcr.io/li4nee/ailoom-web:v0.2.1`.%0A%0ASee [CHANGELOG.md](CHANGELOG.md) for upgrade notes."
+   },
+   {
+    "t": "v0.2.0",
+    "d": "2026-12-09",
+    "n": "## v0.2.0%0A%0A%0AContainer images: `ghcr.io/li4nee/ailoom-api:v0.2.0` and `ghcr.io/li4nee/ailoom-web:v0.2.0`.%0A%0ASee [CHANGELOG.md](CHANGELOG.md) for upgrade notes."
+   },
+   {
+    "t": "v0.1.0",
+    "d": "2026-11-24",
+    "n": "## v0.1.0%0A%0A%0AContainer images: `ghcr.io/li4nee/ailoom-api:v0.1.0` and `ghcr.io/li4nee/ailoom-web:v0.1.0`.%0A%0ASee [CHANGELOG.md](CHANGELOG.md) for upgrade notes."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 14,
+  "lang": {
+   "TypeScript": 98,
+   "CSS": 1,
+   "Shell": 0,
+   "JavaScript": 0,
+   "Astro": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "NITISH-R-G/campaign-intelligence-agent": {
+  "etag": {
+   "release": "W/\"a3c88d64a4df75955714cd9516401893ea9e0cc922a3934d635510dabd3096af\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-14"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.0.0",
+    "d": "2026-12-14",
+    "n": "# Public release 1.0.0\r\n\r\nCampaign Intelligence Agent publishes the unchanged December 2026 scored implementation with a new public documentation and visualization layer. The official final results announced December 15, 2026 placed Nitish R.G. **World Rank #7**, **Gold Medal**, **Top 1%**, with **84.9/100**. [Official final leaderboard](https://www.hackerrank.com/contests/hackerrank-orchestrate-december26/challenges/are-the-campaigns-working/leaderboard) · [Score breakdown](https://github.com/NITISH-R-G/c"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "l8PYGIT/RustOps": {
+  "etag": {
+   "release": "W/\"414ea53b4b4b8bad244e470e13b994df0d0a4dfc922eb38583e1c180d3dd3658\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v2.5.1",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 27,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-19",
+   "2026-12-15",
+   "2026-12-15",
+   "2026-12-15",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13"
+  ],
+  "rel_notes": [
+   {
+    "t": "v2.5.1",
+    "d": "2026-12-19",
+    "n": "**Full Changelog**: https://github.com/l8PYGIT/RustOps/compare/v2.5.0...v2.5.1"
+   },
+   {
+    "t": "v2.5.0",
+    "d": "2026-12-15",
+    "n": "**Full Changelog**: https://github.com/l8PYGIT/RustOps/compare/v2.4.1...v2.5.0"
+   },
+   {
+    "t": "v2.4.1",
+    "d": "2026-12-15",
+    "n": "**Full Changelog**: https://github.com/l8PYGIT/RustOps/compare/v2.4.0...v2.4.1"
+   },
+   {
+    "t": "v2.4.0",
+    "d": "2026-12-15",
+    "n": "**Full Changelog**: https://github.com/l8PYGIT/RustOps/compare/v2.3.1...v2.4.0"
+   },
+   {
+    "t": "v2.3.1",
+    "d": "2026-12-14",
+    "n": "**Full Changelog**: https://github.com/l8PYGIT/RustOps/compare/v2.3.0...v2.3.1"
+   },
+   {
+    "t": "v2.3.0",
+    "d": "2026-12-14",
+    "n": "**Full Changelog**: https://github.com/l8PYGIT/RustOps/compare/v2.2.0...v2.3.0"
+   },
+   {
+    "t": "v2.2.0",
+    "d": "2026-12-14",
+    "n": "**Full Changelog**: https://github.com/l8PYGIT/RustOps/compare/v2.1.0...v2.2.0"
+   },
+   {
+    "t": "v2.1.0",
+    "d": "2026-12-14",
+    "n": "**Full Changelog**: https://github.com/l8PYGIT/RustOps/compare/v2.0.0...v2.1.0"
+   },
+   {
+    "t": "v2.0.0",
+    "d": "2026-12-14",
+    "n": "**Full Changelog**: https://github.com/l8PYGIT/RustOps/compare/v1.9.0...v2.0.0"
+   },
+   {
+    "t": "v1.9.0",
+    "d": "2026-12-13",
+    "n": "**Full Changelog**: https://github.com/l8PYGIT/RustOps/compare/v1.8.0...v1.9.0"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 70,
+   "Svelte": 25,
+   "TypeScript": 5,
+   "CSS": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

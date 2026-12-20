@@ -225,7 +225,7 @@ Secret with the make. One key covers all your cars of that make. See
 [docs/pleos.md](./docs/pleos.md).
 
 Another car later — a second Tesla account, or a Volvo beside a Tesla — goes
-through the same two steps from **Settings → Car accounts → Add a car**. That
+through the same two steps from **Cars → Car accounts → Add a car**. That
 card lists every account EVBook reads through, and is where one is signed back
 in or disconnected.
 
@@ -274,6 +274,7 @@ design and the reasoning behind it.
 | [docs/providers.md](./docs/providers.md) | Adding support for another make: the steps, the rules, the checklist |
 | [docs/api.md](./docs/api.md) | The JSON API |
 | [docs/mqtt.md](./docs/mqtt.md) | Publishing each car's values to an MQTT broker (Node only), and every topic |
+| [docs/mcp.md](./docs/mcp.md) | Letting an AI assistant (Claude, ChatGPT, Cursor) read your logbook over MCP — off by default |
 | [docs/telemetry.md](./docs/telemetry.md) | Opt-in telemetry — off by default, and what it would send |
 | [docs/architecture.md](./docs/architecture.md) | The design, and the reasoning behind it |
 | [docs/development.md](./docs/development.md) | Local development, demo mode, the fake Tesla API |
@@ -314,7 +315,7 @@ session and it stays. See [docs/api.md](docs/api.md#costs) for the details.
 
 **Can I bring my history from another logger?**
 Yes — upload a Tessie export zip, or a plain `pg_dump` backup of a self-hosted
-logger's PostgreSQL database (`.sql` or `.sql.gz`), under Settings → Import
+logger's PostgreSQL database (`.sql` or `.sql.gz`), under Cars → Import
 history. History the car already has for the imported period is replaced, so importing
 the same export twice does not double anything. Other sources are a matter of
 writing an adapter; [docs/import.md](./docs/import.md) shows how.
@@ -326,6 +327,12 @@ Home Assistant's MQTT sensors. A dedicated Home Assistant integration is a
 [proposal](./docs/proposals/home-assistant.md); the Tesla streaming API and the
 official Fleet API are not included. The [JSON API](./docs/api.md) is the other
 integration surface.
+
+**Can I ask an AI assistant about my car?**
+Yes, if you turn it on in Settings → Features: EVBook is then an MCP server that Claude,
+ChatGPT, Cursor and other assistants can connect to after you sign in and
+approve them. They can read drives, charges, trips and statistics, never GPS
+tracks, and can change nothing ([docs/mcp.md](./docs/mcp.md)).
 
 **Where does my data go?**
 Into your own database, and nowhere else to be kept. To do its job the instance

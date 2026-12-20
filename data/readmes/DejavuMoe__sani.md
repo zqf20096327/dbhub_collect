@@ -16,7 +16,7 @@ A self-hosted link shortener with text and file sharing, for one administrator. 
 Paste a long URL, press Enter, and the short link is already on your clipboard. Sani fetches the page title and icon so you can recognize links later, counts clicks without slowing redirects down, and stays out of the way otherwise.
 
 - **Fast where it matters.** Redirects are served from memory: about 130,000 requests per second with sub-millisecond median latency on an 8-core laptop, with every click counted ([numbers below](#performance)).
-- **Quick to use.** Paste a link, text snippet or file anywhere on the page, or drop one in. Custom slugs are checked as you type, the whole dashboard works from the keyboard, editing guards unsaved changes, and deleting offers undo instead of a confirmation dialog.
+- **Quick to use.** Paste a link, text snippet or file anywhere on the page, or drop one in. Custom slugs are checked as you type, the whole dashboard works from the keyboard, with a command palette for common actions, editing guards unsaved changes, and deleting takes effect at once with undo instead of a confirmation dialog.
 - **Simple statistics.** Total and daily clicks, top referrers, last visit. Clicks from crawlers, link previews, prefetches and your own dashboard are not counted.
 - **Tags for organization.** Assign colored tags to links, texts and files while creating or editing them, then filter by a tag or find untagged items. Tags stay private to the administrator.
 - **Per-link controls.** Expiry, visit limits, access passwords, temporary or permanent redirects, and an off switch. You can edit the destination and the change applies immediately.
@@ -47,14 +47,14 @@ Open `http://127.0.0.1:8080/admin/` and choose the admin password. The first vis
 
 The `ghcr.io/dejavumoe/sani` image uses digest-pinned `gcr.io/distroless/static-debian13:nonroot` for `linux/amd64` and `linux/arm64`. It runs as UID/GID `65532:65532`, has no shell or package manager, and keeps data in the `/data` volume. The v2.0.0 amd64 image built from source measured about 32 MB uncompressed on 2026-11-17. Confirm that your target version appears in [Releases](https://github.com/DejavuMoe/sani/releases) before deploying.
 
-The template pins `v2.0.1`. Image tags include `v` and match the Git tag and GitHub Release. Use a published version and change the pin explicitly when upgrading. Data is bound from `./sani-data` beside the Compose file to `/data`. Run the `install` command above to create the directory with ownership `65532:65532` so the container can write to it. If an earlier start created a root-owned directory, [repair its permissions](docs/en/guide/deploy.md#data-permissions).
+The template pins `v2.0.4`. Image tags include `v` and match the Git tag and GitHub Release. Use a published version and change the pin explicitly when upgrading. Data is bound from `./sani-data` beside the Compose file to `/data`. Run the `install` command above to create the directory with ownership `65532:65532` so the container can write to it. If an earlier start created a root-owned directory, [repair its permissions](docs/en/guide/deploy.md#data-permissions).
 
 ### A single binary
 
 Every [release](https://github.com/DejavuMoe/sani/releases/latest) has archives for Linux, macOS and Windows, with `SHA256SUMS` and build provenance:
 
 ```sh
-curl -fsSL https://github.com/DejavuMoe/sani/releases/download/v2.0.1/sani-linux-amd64.tar.gz | tar -xz sani
+curl -fsSL https://github.com/DejavuMoe/sani/releases/download/v2.0.4/sani-linux-amd64.tar.gz | tar -xz sani
 SANI_BASE_URL=https://s.example.com ./sani
 ```
 
@@ -90,7 +90,7 @@ The admin app lives at `/admin/`, the API at `/api/` and shared texts and files 
 
 ## Everyday use
 
-**Keyboard.** `N` new · `/` search · `J`/`K` move · `Enter` open · `C` copy · `E` edit · `Ctrl`+`Enter` (or `⌘`+`Enter` on Mac) save · `Del` (or `⌘⌫` on a Mac) delete, with undo · `X` check several items to turn them on, off or delete them at once · `Esc` close/clear · `?` all shortcuts. Paste a URL, text snippet or file anywhere on the page to start.
+**Keyboard.** `Ctrl`+`K` (or `⌘`+`K` on a Mac) command palette · `N` new · `/` search · `J`/`K` move · `Enter` open · `C` copy · `E` edit · `Ctrl`+`Enter` (or `⌘`+`Enter` on Mac) save · `Del` (or `⌘⌫` on a Mac) delete, with undo (`Ctrl`/`⌘`+`Z` undoes it) · `X` check several items to turn them on, off or delete them at once · `Esc` close/clear · `?` all shortcuts. Paste a URL, text snippet or file anywhere on the page to start.
 
 **Bookmarklet.** Settings → Shortcuts → drag “Shorten this page” to your bookmarks bar. Clicking it opens a small window with the page URL and title filled in. Review them and click “Shorten” to create a link or reuse an existing one, then copy the result.
 

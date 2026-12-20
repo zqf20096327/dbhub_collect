@@ -1,380 +1,192 @@
 # AMDL
 
 <p align="center">
-  <a href="https://github.com/AMDL-Web/apple-music-downloader/actions/workflows/ci.yml"><img src="https://github.com/AMDL-Web/apple-music-downloader/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://amdl.dev"><img src="https://img.shields.io/badge/website-amdl.dev-111827" alt="Website"></a>
   <a href="https://github.com/AMDL-Web/apple-music-downloader/releases"><img src="https://img.shields.io/github/v/release/AMDL-Web/apple-music-downloader?label=release" alt="Latest release"></a>
-  <a href="https://github.com/AMDL-Web/apple-music-downloader/pkgs/container/apple-music-downloader"><img src="https://img.shields.io/badge/ghcr.io-amd64%20%2B%20arm64-blue" alt="Container image on GHCR"></a>
+  <a href="https://github.com/AMDL-Web/apple-music-downloader/actions/workflows/ci.yml"><img src="https://github.com/AMDL-Web/apple-music-downloader/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/AMDL-Web/apple-music-downloader/pkgs/container/apple-music-downloader"><img src="https://img.shields.io/badge/ghcr.io-amd64%20%2B%20arm64-blue" alt="GHCR"></a>
   <img src="https://img.shields.io/github/go-mod/go-version/AMDL-Web/apple-music-downloader" alt="Go version">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-green" alt="AGPL-3.0"></a>
 </p>
 
-<p align="center"><a href="README.zh-CN.md">中文</a></p>
+<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a></p>
 
-amdl downloads music from Apple Music to your own disk. Paste a song, album, playlist,
-artist or radio station link into its web console, or search the catalog there; it resolves
-the tracks, downloads the encrypted media, decrypts it, remuxes and tags it, and saves
-finished `.m4a` files.
+**The fastest Apple Music downloader — pure Go, zero CGO, zero FFmpeg, zero external wrapper.**
 
-This repository holds the whole AMDL project. Each product has its own directory under
-`apps/`, and they share one Go core under `internal/`.
+Measured live: **0.99 s** for a Dolby Atmos track, **1.3 s** for Lossless ALAC, and **4.49 s** for a **24-bit/192 kHz Hi-Res** track.
 
-## Products
+Downloads songs, albums, playlists, artists, stations, and `isrc:` lookups directly to local disk (up to 24-bit/192 kHz Lossless ALAC, optional pure-Go lossless FLAC conversion, and Dolby Atmos). One pure-Go engine powers a native desktop app, an embedded web console, a scriptable CLI/TUI, and a 4-tool progressive-disclosure MCP server covering 71 capabilities.
 
-### Server
+<p align="center">
+  <a href="https://github.com/AMDL-Web/apple-music-downloader/releases/latest"><img src="https://img.shields.io/badge/macOS_Apple_Silicon-.dmg-111827?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Apple Silicon (.dmg)"></a>
+  <a href="https://github.com/AMDL-Web/apple-music-downloader/releases/latest"><img src="https://img.shields.io/badge/Windows_x64-setup.exe-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows x64 (setup.exe)"></a>
+  <a href="https://github.com/AMDL-Web/apple-music-downloader/releases/latest"><img src="https://img.shields.io/badge/Windows_x64_Portable-.tar.gz-0369A1?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows x64 Portable (.tar.gz)"></a>
+</p>
+<p align="center">
+  <sub>No Docker, QEMU, or FFmpeg required · <a href="#linux-install">Linux CLI install</a> · <a href="https://github.com/AMDL-Web/apple-music-downloader/releases/latest">All releases &amp; SHA256</a> · <a href="#docker-compose">Docker / NAS</a></sub>
+</p>
 
-`amdl serve` (`apps/amdl`) is the backend you deploy: one Go process with a SQLite database, a REST +
-Server-Sent Events API on `/api/v1`, and the web console on the same port. It ships as a
-container image built from `deploy/server/`. [Quick start](#quick-start) runs it; the
-rest of this page describes it.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/desktop-hero-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/desktop-hero-light.webp">
+    <img src="./docs/assets/desktop-hero-dark.webp" width="100%" alt="AMDL Desktop App showing a completed 40-track 24-bit/48 kHz ALAC soundtrack download (1.1 GB in 5 seconds) with Play all, active sidebar mini-player, per-track status, 2-account load-balancing activity log, and adaptive dark and light themes">
+  </picture>
+  <br>
+  <sub>Measured on a 2 Gbps link with 2-account cross-region load balancing (JP 22 · CN 20 requests, 4.68 s total), with the sidebar mini-player active.</sub>
+</p>
 
-### Web console
+<p align="center">
+  <!-- Recapture at 1920×1200: YOASOBI アイドル, 13.80 s (天才的なアイドル lit, 様 dim), all three corner controls hidden. -->
+  <img src="./docs/assets/desktop-player.webp" width="100%" alt="AMDL Desktop playing YOASOBI’s アイドル in 24-bit/96 kHz ALAC, with word-synced lyrics beside the cover art">
+  <br>
+  <sub>Built-in lossless player with word-synced lyrics and a backdrop that matches the cover art.</sub>
+</p>
 
-`apps/console` is the browser client: a no-build Preact app, embedded into the server and
-served at `/console/`. It uses only the public API. Its design contract is
-[apps/console/DESIGN.md](apps/console/DESIGN.md).
+## Why it's so fast
 
-### Command line
+**The core idea is to push every local cost outside necessary network transfers close to zero, and hide the remaining requests behind the download via parallelism — so total download speed depends almost entirely on your bandwidth.**
 
-`apps/amdl` builds `amdl`, a client of the API written for agents and scripts: every
-result is JSON on stdout, errors are JSON on stderr with an exit status per kind of
-failure, and `amdl cli search "<task>"` finds the command for a task. `amdl mcp` serves the same
-capabilities as MCP tools, and `amdl` alone in a terminal opens an interactive interface
-for people, which `make tui-web` also builds for browsers over the desktop demo's made-up
-backend. Without a server of its own, `amdl service install` runs the backend on this
-machine as a background service that starts at login, and `amdl wrapper install` gives it
-a wrapper of its own (up to ten accounts): natively on macOS arm64, Linux x86_64 and Windows x86_64 without QEMU, and in a QEMU guest elsewhere
-([docs/install.md](docs/install.md#a-wrapper-amdl-runs)). [docs/cli.md](docs/cli.md)
-describes it all.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/download-pipeline-speed-en-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/download-pipeline-speed-en-light.svg">
+    <img src="./docs/assets/download-pipeline-speed-en-dark.svg" width="100%" alt="AMDL parallel download pipeline trace: 245.1 MiB Hotel California in 4.49 s and Dolby Atmos Blinding Lights in 0.99 s (median of 3 clean runs), with T=0ms cover prefetch warming the head free slot, lyrics, FairPlay key prefetch, and live decrypt+verify all overlapping CDN transfer and only 3.5–5.5 ms of zero-copy faststart tagging and commit">
+  </picture>
+</p>
 
-### Website
+- **Everything parallelizable hides behind CDN transfer:** At job `T = 0 ms` right after metadata resolves, **5000px artwork prefetches into memory** so track 1 already knows the cover size before opening `.m4a`; meanwhile **FairPlay keys and lyrics** fetch concurrently in the background while decryption and verification run **live as chunks arrive**, leaving `0 ms` extra wait when the download finishes.
+- **Saturate your bandwidth:** Tracks ≥16 MiB automatically use **4-stream concurrent Range transfers** with slow-edge tail hedging, bypassing single-stream throttling and stall spikes while preserving resumable encrypted checkpoints.
+- **Millisecond local overhead & streaming-ready M4A:** In-process pure-Go engine via [amcore-hiro-go](https://github.com/SyngUp/amcore-hiro-go) (no external wrapper or QEMU); hot paths for **FairPlay AES decryption, ALAC packet scanning, and Atmos CRC-16 verification** are hand-written zero-CGO `amd64` / `arm64` Plan 9 assembly (AVX-512 / AVX2 / AES-NI / ARMv8 Crypto & PMULL). Pure-Go M4A muxing reserves space at the front and tags **faststart files (`ftyp → moov → mdat`) in place** without rewriting `mdat` when the tags fit. Remaining space sits beside `ilst` for compatible tag editors. See [historical benchmarks](docs/benchmarks.md).
 
-`apps/site` is the project's website, in English and Simplified Chinese: static pages built
-by a zero-dependency Node script. [apps/site/README.md](apps/site/README.md) explains how to
-build and preview it.
+## Other highlights
 
-### Desktop app
+- **Full-fidelity audio, optional FLAC, artwork & lyrics:** Lossless ALAC (up to 24-bit/192 kHz), built-in pure-Go lossless ALAC → FLAC conversion (`download.lossless_format: "flac"` + opt-in library migration wizard, zero `ffmpeg`), Dolby Atmos (`ec3` / `ac3`), Classic AAC (`aac-classic`) & AAC fallback, up to 5000px static & motion artwork, and word-synced `.lrc` / `.ttml` lyrics (with translations and romanization).
+- **Built-in lossless playback, AI-assisted processing rules & custom themes:** The desktop app (local or remote) and the optional `/wasm/` console share the same Go playback engine and stream directly from Apple’s CDN. Other features include visual/JSON processing rules with presets, real-library preview, localized AI prompt/error-fix export, pre-save CLI/HTTP/MCP validation, and rule bundles; custom themes, 16-bit blurred wallpapers, and one-click `amdl` CLI installation from Desktop.
+- **In-process multi-account native engine:** Built directly on [amcore-hiro-go](https://github.com/SyngUp/amcore-hiro-go) across macOS, Windows, and Linux (`amd64` / `arm64`) — sign in directly with Apple ID + 2FA with zero external wrapper daemon, QEMU, Docker, or Linux user namespaces.
+- **Hands-free automation & diagnostics:** Automated Apple Music library sync, 10 built-in webhook presets (**Plex**, **Jellyfin**, **Emby**, **Navidrome**, **ntfy**, **Bark**, **Telegram**, **Discord**, **Slack**, **Gotify**) with debouncing, system alerts, and custom exec hooks, plus an always-on Flight Recorder with one-click sanitized diagnostic ZIP export.
 
-`apps/desktop` is a native app for macOS, Windows and Linux, drawn with
-[MyGo](https://github.com/egoist/mygo)'s native UI. It runs either as a client of a remote
-server or as a standalone backend that runs the pipeline in-process and talks to a wrapper:
-one on this computer, which the app's setup screen installs (plus QEMU where
-the manager cannot run natively, as `amdl wrapper install` does), or one on another machine. Release packages bundle a minimal LGPL 2.1+ FFmpeg 8.1.4 build, while source builds fall back to a system `ffmpeg` if none is staged. Standalone mode runs the backend through `internal/local` on a loopback port, or
-uses the one this computer already runs, such as `amdl service`, so the app and the command
-line share one backend and one download history; the app's own packages sit under
-apps/desktop/internal, private to it. Each release attaches unsigned packages of it for
-macOS, Windows and Linux ([docs/install.md](docs/install.md#the-desktop-app)), and
-`make desktop-web` builds the same app for browsers: a demo on a made-up backend held in
-memory.
+<a id="web-console"></a>
 
-## Repository layout
+## Four ways to use one engine
 
-| Path | What it holds |
-| --- | --- |
-| `apps/` | One directory per product: `amdl` (the server and the command line), `console`, `desktop` and `site` (the website). A non-Go app keeps its own build system in its directory. |
-| `internal/` | The Go core every product shares: the HTTP API, jobs, the download pipeline, the Apple and wrapper clients, storage and config. [Architecture](docs/architecture.md#2-packages) lists each package. |
-| `deploy/` | The Compose file and, under `deploy/server/`, the server's Dockerfile and entrypoint. |
-| `configs/` | The example config and hooks template every install is seeded from. |
-| `docs/` | Reference docs and runbooks ([index](docs/README.md)). |
-| `tools/` | Repository tooling: doc checks, the file splitter, the revert proof for regression tests, the Temari parity check, the README diagrams, the media replay proxy for benchmarks. |
+Every surface talks to the same Go core (`internal/`) over `/api/v1` REST and Server-Sent Events:
 
-What the server needs:
-
-- An Apple Music subscription.
-- A wrapper: the upstream service that holds your Apple Music login. With the binary or
-  desktop install on macOS arm64, Linux x86_64 or Windows x86_64, amdl runs a native
-  runtime itself (`amdl wrapper install`) with no QEMU or Docker; on other architectures
-  it runs wrapper-manager in a QEMU guest. For Docker/NAS, wrapper-manager v2 runs on
-  Linux x86_64 (with user namespaces) or via its QEMU variant on arm64/Synology DSM. See
-  [Wrapper](docs/deployment.md#the-wrapper).
-- Docker with Compose, or Go (version in [`go.mod`](go.mod)) and `ffmpeg`.
+| Surface | Directory | What you get | Guide |
+| --- | --- | --- | --- |
+| **Desktop App** | `apps/desktop` | Native macOS / Windows / Linux app (EN / 简体中文 / 繁體中文 / 日本語), macOS Developer ID signed & notarized, built-in lossless player, custom themes & wallpapers, one-click CLI install, standalone or remote mode, tray panel, Ed25519-verified auto-updates | [Desktop app](docs/install.md#the-desktop-app) |
+| **Web Console** | `apps/console` | Zero-build Preact UI embedded into `amdl serve` at `/console/` (`476 KiB` pre-compressed gzip), plus optional on-demand Beta WASM UI at `/wasm/` with pure-Go playback | [Deployment](docs/deployment.md) |
+| **CLI & TUI** | `apps/amdl` | JSON-first CLI for scripts (`amdl cli search "<task>"`), 20 Hz interactive terminal UI (`amdl`), login background service (`amdl service install`) | [CLI & TUI](docs/cli.md) |
+| **REST / SSE API & MCP** | `internal/api` | Versioned `/api/v1` REST + SSE ([OpenAPI](internal/api/openapi.yaml)) and `amdl mcp` exposing **4 progressive-disclosure MCP tools** covering 71 capabilities | [API](docs/api.md) · [MCP](docs/cli.md#mcp-server) |
 
 ## Quick start
 
-Two ways to run it, side by side:
+You need an active Apple Music subscription. Pick whichever setup fits your machine:
 
-| | Binary | Docker |
-| --- | --- | --- |
-| Suits | A desktop or laptop (macOS, Linux, Windows), no Docker | A NAS or server, next to the wrapper |
-| Install | `curl -fsSL https://raw.githubusercontent.com/AMDL-Web/apple-music-downloader/main/deploy/install/install.sh \| sh` (PowerShell: see the guide) | Copy [`deploy/docker-compose.yml`](deploy/docker-compose.yml) |
-| Runs as | A service that starts at login: `amdl service install --wrapper <url>` | `docker compose up -d` |
-| ffmpeg | Install it yourself; `amdl doctor` prints the command | In the image |
-| Wrapper | Elsewhere, or one amdl runs (natively on macOS arm64, Linux x86_64 and Windows x86_64, else in QEMU): `amdl wrapper install`; none to [try it in simulate mode](docs/install.md#try-it-without-a-wrapper) | A compose service on the same host |
-| Guide | [docs/install.md](docs/install.md) | Below and [docs/deployment.md](docs/deployment.md) |
+### 1. Desktop app (recommended for macOS / Windows)
 
-The rest of this section is the Docker path. The repository's
-[`deploy/docker-compose.yml`](deploy/docker-compose.yml) runs amdl from the prebuilt
-image on GHCR and carries both wrapper setups as commented services. Copy it to an empty
-directory; the first start creates `configs/` and `data/` next to it.
+The [built-in player](docs/install.md#built-in-playback) works in both local and remote modes. Select a song’s artwork to play it, or choose **Play all** on an album. In local mode you can play downloaded ALAC, FLAC, and AAC tracks offline. Streaming requires an Apple Music subscription.
 
-### With wrapper-manager v2 (recommended)
+Click a download badge above to grab the package for your platform from [GitHub Releases](https://github.com/AMDL-Web/apple-music-downloader/releases/latest) (macOS `.dmg` / Windows `setup.exe` / Windows portable `.tar.gz`). macOS builds (Apple Silicon and Intel) are signed with an Apple Developer ID certificate and notarized by Apple, so they open directly and stay current via Ed25519-verified in-app auto-updates (Windows installers are not signed yet; choose *More info › Run anyway* on SmartScreen). On first launch, sign straight into your Apple Music account in-app — no external wrapper, Docker, QEMU, or `ffmpeg` needed. See [docs/install.md](docs/install.md#the-desktop-app).
 
-[wrapper-manager v2](https://github.com/AMDL-Web/wrapper/tree/amdl/manager) runs
-wrapper-lite for you and lets you log in from the console.
+<a id="linux-install"></a>
 
-1. In `docker-compose.yml`, uncomment the `wrapper-manager` service and the `volumes:`
-   block at the end of the file.
-2. Start both:
+### 2. Linux (recommended via terminal)
 
-   ```bash
-   docker compose up -d
-   ```
-
-   Compose builds wrapper-manager from the fork's `amdl` branch, and its first start downloads
-   the wrapper-lite payload it pins, so the wrapper host needs internet access.
-3. Open `http://localhost:18080/`, go to **Settings › Account**, set **Session service**
-   to `http://wrapper-manager:8080`, save, and restart from the notice that appears. Then
-   log in with your Apple ID. If Apple asks for a two-step code, the console asks you for it.
-4. Paste a link into **New download**. Finished files land in `./data/downloads`.
-
-### With a bare wrapper-lite
-
-[wrapper-lite](https://github.com/AMDL-Web/wrapper/tree/amdl), AMDL-Web's fork of upstream's (see
-[The wrapper](docs/deployment.md#the-wrapper)), serves one account and logs in from its
-own command line, not from the console.
-
-- **As a Compose service:** uncomment the `wrapper-lite` service, set **Settings ›
-  Account › Session service** to `http://wrapper-lite:12340` and restart, and put
-  `USERNAME` and `PASSWORD` in a `.env` file next to `docker-compose.yml` for the first start, which logs in. If
-  Apple asks for a two-step code, write it to `2fa.txt` in `./data/wrapper`. The image
-  build downloads the Android NDK and takes a while.
-- **On the host:** keep the session service the container starts with,
-  `http://host.docker.internal:12340`, then log in once and serve
-  (the README's commands):
-
-  ```bash
-  ./wrapper-lite-rootless --login user:pass --code-from-file --base-dir /data
-  ./wrapper-lite-rootless --base-dir /data --host 0.0.0.0 --port 12340
-  ```
-
-**Settings › Account** in the console shows the login command too. Then open
-`http://localhost:18080/` and paste a link.
-
-### From source
+Single-binary CLI, embedded web console, and login background service (automatically verifies `SHA256SUMS`):
 
 ```bash
-go run ./apps/amdl serve
+curl -fsSL https://raw.githubusercontent.com/AMDL-Web/apple-music-downloader/main/deploy/install/install.sh | sh
+amdl service install
+amdl wrapper login
 ```
 
-This reads `configs/config.yaml`, created from
-[`configs/config.example.yaml`](configs/config.example.yaml) on first start, and listens on
-the `server.listen` address. Point `wrapper.address` at your wrapper.
+For the Linux desktop GUI, download the `.deb` package (Debian / Ubuntu) from [GitHub Releases](https://github.com/AMDL-Web/apple-music-downloader/releases/latest) and install via terminal:
 
-Image tags, mounts, `PUID`/`PGID`, reverse proxies and the wrapper options in detail:
-[docs/deployment.md](docs/deployment.md).
+```bash
+sudo apt install ./amdl-desktop_<version>_amd64.deb
+```
 
-## Upgrading from 1.x
+On other distros, unpack `amdl-desktop-<version>-linux-<arch>.tar.gz` (`amd64` or `arm64`) and run `amdl-desktop` (requires GTK 4.14+, with in-app delta auto-updates). PowerShell, Homebrew, Scoop, simulate mode (`make dev`, no Apple ID required), and running from source (`go run ./apps/amdl serve`): [docs/install.md](docs/install.md).
 
-2.0 changes the API, the config keys, the wrapper and the image name. amdl talks to
-wrapper-manager v2 or wrapper-lite, built from AMDL-Web's fork, over HTTP instead of the
-1.x wrapper-manager fork over gRPC; the image is now `ghcr.io/amdl-web/apple-music-downloader`
-(1.x stays at `apple-music-downloader-backend`); and the first start migrates the database
-in a way 1.x cannot read. Back up the database and read
-[docs/upgrading-to-2.0.md](docs/upgrading-to-2.0.md) before you upgrade.
+<a id="docker-compose"></a>
 
-## How it works
+### 3. Docker Compose (NAS / server)
 
-<p align="center">
-  <img src="./docs/assets/architecture.svg" width="100%"
-       alt="Architecture: the web console calls amdl's REST and SSE API; amdl keeps jobs in SQLite, runs each track through its pipeline and writes files to downloads_dir; the wrapper supplies key templates and the Hi-Res manifest, and lyrics and licenses when amdl has no media-user-token; Apple's amp-api serves the catalog and lyrics, its play hosts the AAC-LC playlist and license, and its CDN the encrypted segments">
-</p>
+Copy [`deploy/docker-compose.yml`](deploy/docker-compose.yml) to an empty directory, create `./data/downloads` first so Docker does not auto-create it as `root:root`, and start the container:
 
-**The wrapper.** amdl holds no Apple account and no keys. For each FairPlay key it asks
-the wrapper for a white-box template (`/key`) and decrypts the samples itself, in-process,
-with `internal/fairplay`, a pure-Go translation of
-[Temari](https://github.com/WorldObservationLog/Temari). The wrapper also serves the
-device manifest for Hi-Res ALAC tracks; lyrics and the AAC-LC license come from Apple
-directly when amdl can read a media-user-token, and from the wrapper otherwise. amdl starts without
-a wrapper; `GET /api/v1/wrapper/status` and the console's Settings page say whether it is
-reachable and logged in.
+```bash
+mkdir -p data/downloads
+docker compose up -d
+```
 
-**Apple's catalog.** Every catalog read goes to `amp-api.music.apple.com` with a token
-scraped from `music.apple.com`; amdl needs no Apple developer key. That API is
-undocumented and can change without notice.
+Open `http://localhost:18080/`, go to **Settings › Account**, and sign in directly with your Apple ID (you can also opt into the Beta WASM desktop console at `/wasm/` from the Console banner or Settings). Finished files land in `./data/downloads`. Full Docker, `PUID`/`PGID`, prerelease tag, `/wasm/`, reverse-proxy, and Cloudflare WARP options: [docs/deployment.md](docs/deployment.md).
+
+> **Upgrading:** Coming from `1.x`? Back up your SQLite DB and read [docs/upgrading-to-2.0.md](docs/upgrading-to-2.0.md) first.
+
+## Architecture & verified performance
 
 <p align="center">
-  <img src="./docs/assets/track-download.svg" width="100%"
-       alt="Statechart of one track: resolve, then per codec a fetch phase (choose a manifest, claim the output path, fetch cover and lyrics once, download) and a decrypt phase (decrypt, remux, verify, tag, save), falling back to the next codec when a phase runs out of attempts; ends completed, skipped_existing, failed or cancelled">
+  <img src="./docs/assets/architecture.svg" width="100%" alt="AMDL pure-Go architecture: four client surfaces talk over /api/v1 REST and SSE to a single zero-FFmpeg, zero-external-wrapper Go binary backed by SQLite Schema v15, adaptive 4-stream Range transfers, in-process amcore-hiro-go Apple Music provisioning and FairPlay decryption, and pure-Go progressive M4A muxing and verification">
 </p>
 
-**One track.** Each track is resolved, then downloaded and decrypted. Decrypted samples
-are piped straight into `ffmpeg` for the remux, so no plaintext copy of the whole track is
-written to disk; verifying and tagging happen in `download.temp_dir`, and only the
-finished file moves into `download.downloads_dir`. If that file already exists the track
-is skipped before its cover and lyrics are fetched, or, with `download.overwrite_existing`,
-downloaded again and moved over the old file once complete.
+AMDL runs Apple Music provisioning, FairPlay key acquisition, and hardware-accelerated AES-128-CBC decryption natively in-process via [amcore-hiro-go](https://github.com/SyngUp/amcore-hiro-go) and streams samples directly into the pure-Go progressive M4A muxer so no whole-track plaintext ever touches disk. See [docs/architecture.md](docs/architecture.md) and [docs/download-pipeline.md](docs/download-pipeline.md) for the full track statechart, concurrency pools, and codec fallback chain.
 
-**Codec fallback.** `download.quality_priority` lists the codecs to try in order. The
-download and decrypt phases of each codec have their own `download.max_attempts` budget,
-with backoff between tries. With `download.codec_alternative` on, a codec that runs out
-hands over to the next one, and AAC-LC is appended as the last resort; with it off, only
-the first codec is tried.
+Measured performance summary (full methodology, hardware provenance, and historical baselines in [docs/benchmarks.md](docs/benchmarks.md)):
 
-**Concurrency.** Downloads, decryption, wrapper requests and running jobs each share one
-process-wide pool across all jobs. A full pool serves the earliest-submitted job first, so
-jobs tend to finish one after another.
-
-Stages, retries, pools and encrypted checkpoints: [docs/download-pipeline.md](docs/download-pipeline.md).
-Process lifecycle and package boundaries: [docs/architecture.md](docs/architecture.md).
-
-## Where files land
-
-Finished files go under `download.downloads_dir` (`./data/downloads` with Compose). Songs,
-albums and artists share one library, `library/{AlbumArtist}/{AlbumName}/{SongNumber:02d}.
-{SongName}` by default: a track lands at one path however it was downloaded, and a file
-already there is skipped. Playlists and stations each have their own folder. All three
-path templates are built from variables such as `{AlbumArtist}`, `{PrimaryAlbumArtist}`,
-`{AlbumName}`, `{ArtistName}` (the track performer, useful for compilation filenames) and
-`{SongName}`, with optional `download.disc_folder_format` for multi-disc subfolders
-(`CD1`, `Disc 1`, etc.) and `download.artist_separator` for multi-artist formatting. Standalone covers and
-`.lrc` / `.ttml` lyrics files can be saved next to the audio. The templates, their
-variables and the sidecar options are documented in
-[`configs/config.example.yaml`](configs/config.example.yaml) and
-[docs/download-pipeline.md](docs/download-pipeline.md#output-paths).
-
-## API
-
-[`internal/api/openapi.yaml`](internal/api/openapi.yaml) is the source of truth for every
-request and response. Every path below is under `/api/v1`. The web console at `/console/`
-is the API's only browser client: responses carry no CORS headers.
-
-| | |
+| Area | Measured result |
 | --- | --- |
-| **Library** | `GET /library/albums` · `GET /library/playlists` · `GET /library/{kind}/{id}`: the records of what amdl downloaded, each track's quality slots · `GET /library/summary` · `POST /library/add` · `POST /library/{kind}/{id}/download` · `POST /library/{kind}/{id}/reset` · `POST /library/reset` · `POST /library/{kind}/{id}/pause` · `/resume` · `DELETE /library/{kind}/{id}` · `GET /library/pending` · `DELETE /library/pending/{id}` · `POST /library/pending/{id}/retry` · `POST /library/check` · `GET /library/check`: check the stored files on disk |
-| **Downloads** | `POST /downloads` · `GET /downloads` · `GET/DELETE /downloads/{id}` · `POST /downloads/{id}/cancel` · `POST /downloads/{id}/retry` · `POST /downloads/{id}/move`: runs, one per download of a record |
-| **Events** | `GET /downloads/{id}/events` per job · `GET /downloads/events` overview feed (SSE) |
-| **Lookup** | `POST /lookup`: preview a link's title, artist and cover, and its record, without creating a job |
-| **Search** | `GET /search`: search the catalog for songs, albums, playlists and artists · `GET /artists/{id}/albums`: an artist's albums, page by page · `GET /albums/{id}`: an album's songs, each with its state in the album's record · `GET /playlists/{id}`: a playlist's songs, the same way |
-| **Quality** | `POST /quality`: probe a link's codecs and audio quality without creating a job |
-| **Wrapper** | `GET /wrapper/status` · `POST /wrapper/login` · `POST /wrapper/login/{login_id}/2fa` · `POST /wrapper/logout` |
-| **Accounts** | `GET /accounts` · `PATCH /accounts/{account_id}`: library switches and position · `DELETE /accounts/{account_id}`: log the account out and drop its rows |
-| **Config** | `GET /config` · `PUT /config` · `POST /config/reload` · `GET /hooks` · `PUT /hooks` · `GET /hooks/presets` · `PUT /hooks/{name}` · `DELETE /hooks/{name}` · `POST /hooks/{name}/test` |
-| **Library sync** | `GET /library-sync`: master switch and one entry per account · `POST /library-sync/reset`: one account's anchor |
-| **Apple library** | `GET /apple-library/{kind}`: an account's Apple Music library from a local copy (`?account=`) · `GET /apple-library/playlists/{id}/tracks` · `POST /apple-library/sync` · `GET /apple-library/status`: one entry per account |
-| **System** | `GET /health` · `GET /system` · `POST /system/restart` · `GET /stats` · `GET /logs` · `GET /logs/stream` |
+| **Pure-Go in-process end-to-end download** | 4 full albums (`74 tracks / 3.94 GiB`) in **77.39 s** (99.4% of `55 MB/s` wire limit, **4.97×** vs G0), **308 MiB** local peak RSS; 5-track calibrated **13.11 s**; post-CDN tail **2–9 ms** |
+| **Pure-Go muxing & zero-CGO assembly kernels** | Hardware AES decrypt **12–46 GB/s** (`0 allocs/op`); ALAC Rice asm scan **1.1 GB/s**; Atmos CRC-16 asm verify up to **76 GB/s**; pure-Go M4A mux **8.6× faster** than FFmpeg, heap **-74.7%**, faststart head-`moov` in-place tagging **27.1×** |
+| **Single-process runtime vs historical wrappers** | **0 external processes** (`CGO_ENABLED=0` static binary); cold start **49.7 ms** P50 (**98×** vs `v1` container, **188×** vs QEMU, **62×** vs `native-lite`); idle RSS **34.7–47.1 MiB** (**-81%** vs QEMU); 30s idle CPU **0.03 s** (**33×** less vs QEMU) |
+| **SQLite Schema v10 (133k rows)** | `43.1 ms` atomic migration; `canonical_key` `58.00 → 0.68 ms` (**85.3×**), `ListJobs` top 50 `479 → 17.5 µs` (**27.4×**), `MilestonesAfter(95k)` **5.7×**, per-track WAL commits **-50%** |
+| **Clients & I/O** | Web Console gzip `1,254 → 419 KiB` (**-66.6%**), Desktop tray hide frees up to **384 MiB** & `<= 3 allocs/row`, TUI ANSI **-4.7% to -18.5%** |
 
-Submit an album and follow it:
+## Library layout & automation
 
-```bash
-curl -X POST http://localhost:18080/api/v1/downloads \
-  -H 'Content-Type: application/json' \
-  -d '{"urls":["https://music.apple.com/cn/album/1580904295"]}'
+You can omit individual M4A and FLAC tags with `download.disabled_tags` and configure `.lrc` timing and extra lines separately from embedded lyrics. [ReplayGain](docs/download-pipeline.md#replaygain) is off by default. In `album` mode, completing a partial album also updates the tags of previously downloaded stereo tracks of the same quality.
 
-curl -N http://localhost:18080/api/v1/downloads/{job_id}/events
+Songs, albums, and artists converge into one deduplicated library under `download.downloads_dir` (`./data/downloads` in Docker), with optional multi-disc folders (`download.disc_folder_format`), [processing rules for names and tags](docs/processing-rules.md) with [a guide for AI agents](docs/processing-rules-ai.md), standalone covers, and `.lrc` / `.ttml` sidecars:
+
+```text
+downloads/
+├── library/{PrimaryAlbumArtist}/{AlbumName}/
+│   ├── cover.jpg
+│   └── 01. {SongName}.m4a        # or .flac (lossless_format=flac) + optional .lrc / .ttml and CD1/ disc subfolders
+├── playlists/{PlaylistName}/
+└── stations/{StationName}/
 ```
 
-Errors, stream resumption, job overrides and curl examples for every route:
-[docs/api.md](docs/api.md).
-
-## Configuration
-
-One file, `configs/config.yaml`, created from
-[`configs/config.example.yaml`](configs/config.example.yaml) on first start. The example's
-comments document every key: allowed values, units and defaults. Every key except
-`server.listen`, `database.path` and `tools.ffmpeg` changes through `PUT /api/v1/config`
-(the console's and the desktop app's Settings), which rewrites the file without its
-comments; restart keys, such as the wrapper address, apply after a restart, which the
-console starts from its Settings page (`POST /api/v1/system/restart`). No environment
-variable overrides a key. Radio stations need
-your subscription token: the backend reads it from the wrapper's `GET /token` (a
-wrapper-manager, or amdl's wrapper-lite fork); a wrapper without that route gives it none.
-Details: [docs/configuration.md](docs/configuration.md).
-
-## Automation
-
-- **Job hooks** ([`configs/hooks.example.yaml`](configs/hooks.example.yaml)) call a webhook or run a
-  command when a job is queued or ends, for example to refresh a media server or send a
-  notification. Webhooks can also be edited through the API; commands only in the file.
-- **Library sync** watches your Apple Music library and downloads the album behind each
-  song you add. It needs the wrapper's subscription token.
-
-Both are off by default. See [docs/automation.md](docs/automation.md).
-
-## Limits
-
-- **Audio only.** Music videos are not supported: under L3 the pipeline can only reach
-  low-resolution video.
-- **One user, no user accounts, no auth.** Every endpoint is open on purpose. Put access control
-  in a reverse proxy or gateway in front of it.
-- **Radio is a rolling list.** A station resolves to the tracks Apple offers now, not a
-  fixed tracklist. Live stations such as Apple Music 1 fail with an explicit error.
-- **Undocumented catalog.** `amp-api.music.apple.com` serves the Enhanced HLS manifests
-  and animated covers, and may change without warning.
+Runtime settings and webhooks live in SQLite (`amdl.db`) with optional partial overrides in `configs/config.yaml` (full reference in [`configs/config.example.yaml`](configs/config.example.yaml), [docs/configuration.md](docs/configuration.md), and [docs/download-pipeline.md#output-paths](docs/download-pipeline.md#output-paths)). Trigger media-server refreshes or notifications on job and system events with 10 built-in webhook presets or optional exec hooks ([`configs/hooks.example.yaml`](configs/hooks.example.yaml)), or auto-download newly added Apple Music library songs via **Library sync** ([docs/automation.md](docs/automation.md)).
 
 ## Documentation
 
-| | |
+| Page | Covers |
 | --- | --- |
-| [docs/deployment.md](docs/deployment.md) | Docker, the wrapper, mounts, `PUID`/`PGID`, reverse proxies, releases and image tags |
-| [docs/configuration.md](docs/configuration.md) | Config file, defaults, runtime, restart and file-only keys, reload, restart |
-| [docs/upgrading-to-2.0.md](docs/upgrading-to-2.0.md) | Every breaking change from 1.x, with an upgrade checklist |
-| [docs/install.md](docs/install.md) | The `amdl` binary without Docker: install scripts, ffmpeg, a wrapper amdl runs, the background service |
-| [docs/cli.md](docs/cli.md) | The `amdl` command line, its JSON output and exit statuses, the MCP server and the terminal interface |
-| [docs/api.md](docs/api.md) | Every endpoint with curl examples, job overrides, error codes, SSE semantics |
-| [docs/architecture.md](docs/architecture.md) | Process lifecycle, packages, API conventions, storage |
-| [docs/download-pipeline.md](docs/download-pipeline.md) | Stages, retries, codec fallback, concurrency, encrypted checkpoints, lyrics, output paths |
-| [docs/automation.md](docs/automation.md) | Job hooks and library sync |
-| [docs/benchmarks.md](docs/benchmarks.md) | Measured post-decrypt and end-to-end results |
-| [docs/references.md](docs/references.md) | Outside practices adopted, adapted or declined |
-| [docs/README.md](docs/README.md) | Index of every page in `docs/` |
+| [docs/install.md](docs/install.md) | Desktop app, binary install scripts, Homebrew / Scoop, in-process account login, background service |
+| [docs/deployment.md](docs/deployment.md) | Docker Compose, single-container NAS/VPS image, Cloudflare WARP `catalog.proxy`, mounts, `PUID`/`PGID`, reverse proxies |
+| [docs/configuration.md](docs/configuration.md) | SQLite runtime config (`amdl.db`), optional `config.yaml` overrides, `AMDL_*` env vars, live vs restart keys |
+| [docs/cli.md](docs/cli.md) | `amdl` CLI JSON contracts, exit codes, 20 Hz TUI, and 4-tool progressive-disclosure MCP server |
+| [docs/api.md](docs/api.md) | `/api/v1` curl examples, job overrides, error codes, SSE resumption ([OpenAPI](internal/api/openapi.yaml)) |
+| [docs/architecture.md](docs/architecture.md) | Process lifecycle, package boundaries, storage, [repository layout](docs/architecture.md#repository-layout), and [reading map](docs/architecture.md#reading-map) |
+| [docs/download-pipeline.md](docs/download-pipeline.md) | Track statechart, pure-Go mux & verify, adaptive Range, concurrency pools, lyrics, output paths |
+| [docs/automation.md](docs/automation.md) | Job & system hooks (10 built-in presets + exec) and Apple Music library sync |
+| [docs/benchmarks.md](docs/benchmarks.md) | Verified performance benchmarks and historical v2.0 / v1.x snapshots |
+| [docs/README.md](docs/README.md) | Complete index of all documentation pages |
 
-## Reading map
+## Limits
 
-Where to start reading for a given question. Each pointer names a package and a symbol,
-so it stays valid when files inside the package are split.
+- **Audio only.** Music videos are not supported: under L3 the pipeline can only reach low-resolution video.
+- **Single user, no auth.** Every API endpoint is intentionally unauthenticated. Place access control in a reverse proxy or gateway in front of it.
+- **Radio has no fixed tracklist.** Curated and personalized stations resolve to whatever rolling tracks Apple offers right now; live broadcasts such as Apple Music 1 record a time-bounded `.m4a` clip controlled by `download.radio_duration_seconds` (default 30 s, 1–3600 s).
+- **Undocumented Apple catalog.** `amp-api.music.apple.com` serves Enhanced HLS manifests and motion covers with a scraped web token and may change without notice.
 
-| Question | Start at |
-| --- | --- |
-| How is the process wired together? | `internal/server#Run` |
-| Which HTTP routes exist? | `internal/api#Server.Routes` |
-| What exactly does the API accept and return? | `internal/api/openapi.yaml` |
-| How are jobs queued, run, cancelled and retried? | `internal/jobs#Manager` |
-| How is one track downloaded, decrypted, remuxed and tagged? | `internal/media#Downloader` |
-| Which Apple host answers a request? | `internal/applemusic#ampAPIBase`, `internal/applemusic#CatalogClient.doWithWebAuth` |
-| How does amdl talk to the wrapper? | `internal/wrapper#Client` |
-| How are samples decrypted? | `internal/fairplay#Template` |
-| Where are jobs stored, and how does the schema migrate? | `internal/db#Store` |
-| How is config loaded and validated? | `internal/config#Load`, `internal/config#Config.Validate` |
-| What do job hooks send? | `internal/hooks#Dispatcher` |
-| How does library sync pick albums? | `internal/librarysync#Watcher` |
-| How is the web console served? | `apps/console#Handler` |
-| Which commands and MCP tools exist? | `internal/capability#All`, `apps/amdl/internal/cli#Run`, `apps/amdl/internal/mcpserver#New` |
-| How does the terminal interface work? | `apps/amdl/internal/tui#Run` |
-| How do the clients call the API? | `internal/client#Client` |
-| How does a client run the backend on this machine? | `internal/local#Backend` |
-| How does amdl run a wrapper in QEMU or natively? | `internal/wrapperhost#Supervisor` |
-| How is the website built? | `apps/site/build.mjs#renderPage` |
+## Contributing
 
-## Development
+Requires Go (version in [`go.mod`](go.mod)) and Node.js 26 for script tests (`ffmpeg` is only used by optional test-only golden reference checks in `internal/media`). Run `make dev` for a no-login simulate backend on `127.0.0.1:18080`, `make verify-changed` for routine scoped edits (`make verify` for full local verification), and `make check` for the local equivalent of the core CI jobs. Submit pull requests from feature branches with DCO sign-off (`git commit -s`); see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-You need Go (version in [`go.mod`](go.mod)), `ffmpeg` on `PATH`, and Node.js 26 for the
-script tests.
-
-| Command | What it does |
-| --- | --- |
-| `make verify` | The quick gate before a commit: gofmt check, vet, staticcheck, Go tests, Node script tests |
-| `make check` | The CI gate: gofmt check, build, vet, staticcheck, tests, race detector, `govulncheck`, Node script tests |
-| `make test` | Every Go test: unit, integration, the `amdl` end-to-end scripts |
-| `make race` | The Go tests under the race detector, but for the desktop ui and golden packages (single-threaded rendering) |
-| `make test-short` | The Go tests without the slow integration ones |
-| `make cover` | The Go tests with coverage counted across packages (`build/cover/`) and a summary; CI shows the summary on the run page |
-| `make console-e2e` | The web console's browser tests (Playwright; see [apps/console/e2e](apps/console/e2e/README.md)) |
-| `make dev` | The API in simulate mode on `127.0.0.1:18080`, with a throwaway config and database under `data/dev/` |
-| `make docker` | Build the container image locally |
-| `node apps/site/build.mjs --serve 8080` | Build the website and preview it on `127.0.0.1:8080` |
-| `make help` | Every target |
-
-`make dev` needs no wrapper: simulate mode reads real catalog data and selects real media,
-then simulates the transfer, decryption and file writes while publishing the same statuses
-and events as a real download.
-
-CI runs the `make check` steps on every push to `main` and on every pull request,
-and builds the Docker image. Work lands on `main` through pull requests from feature
-branches. Every commit needs a DCO sign-off (`git commit -s`); see
-[CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
+## Credits & License
 
 [AGPL-3.0](LICENSE).
 
-`internal/fairplay` is a translation of [Temari](https://github.com/WorldObservationLog/Temari),
-which is MIT-licensed; its notice is in `internal/fairplay/doc.go`.
+- Native Apple Music protocol, FairPlay key acquisition, and hardware-accelerated decryption are powered by [amcore-hiro-go](https://github.com/SyngUp/amcore-hiro-go), whose original implementation comes from [Hiro](https://github.com/SyngUp/Hiro) (named after [Hiro Shinosawa (篠澤広)](https://bangumi.tv/character/153582)).

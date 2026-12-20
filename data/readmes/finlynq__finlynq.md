@@ -2,7 +2,7 @@
 
 Two ways to use Finlynq: a free managed cloud at [finlynq.com/cloud](https://finlynq.com/cloud), or self-host with Docker.
 
-Open-source personal finance with a first-party MCP server (58 HTTP / 89 stdio tools) so Claude, ChatGPT, Gemini, Cursor, etc. can query and manage your finances.
+Open-source personal finance with a first-party MCP server (60 HTTP / 89 stdio tools) so Claude, ChatGPT, Gemini, Cursor, etc. can query and manage your finances.
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 
@@ -39,12 +39,13 @@ Before the first `up`, create a sibling `.env` file with three secrets, each gen
 - Self-host or managed cloud
 - REST API + MCP (HTTP & stdio · OAuth 2.1 + DCR)
 - Dark mode, mobile-friendly UI
+- 19 languages, including Arabic and Urdu right to left (all but English are Beta: [suggest a translation fix](https://github.com/finlynq/finlynq/issues/new?template=translation.yml))
 
 ---
 
 ## MCP server
 
-First-party Model Context Protocol server with 58 HTTP / 89 stdio tools covering accounts, transactions, budgets, goals, loans, portfolio, subscriptions, FX rates, rules, splits, bulk edits, and file imports.
+First-party Model Context Protocol server with 60 HTTP / 89 stdio tools covering accounts, transactions, budgets, goals, loans, portfolio, subscriptions, FX rates, rules, splits, bulk edits, and file imports.
 
 - **Claude Web / Mobile / ChatGPT / Gemini / Cursor / Windsurf** — OAuth 2.1 + Dynamic Client Registration. Paste `https://finlynq.com/mcp` into the connector setup; no config file.
 - **Claude Desktop (stdio)** — point at `mcp-server/index.ts` with `PF_USER_ID` in the env block.

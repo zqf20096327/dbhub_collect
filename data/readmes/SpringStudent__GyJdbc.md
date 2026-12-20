@@ -3,7 +3,7 @@
 # GyJdbc
 
 <p align="center">
-  <a href="https://central.sonatype.com/artifact/io.github.springstudent/GyJdbc"><img src="https://img.shields.io/badge/Maven%20Central-14.0.0.RELEASE-blue" alt="Maven Central" /></a>
+  <a href="https://central.sonatype.com/artifact/io.github.springstudent/GyJdbc"><img src="https://img.shields.io/badge/Maven%20Central-15.0.0.RELEASE-blue" alt="Maven Central" /></a>
   <img src="https://img.shields.io/badge/Java-8%2B-orange" alt="Java 8+" />
   <img src="https://img.shields.io/badge/Spring%20JDBC-5.3.x-brightgreen" alt="Spring JDBC 5.3.x" />
   <img src="https://img.shields.io/badge/License-Apache%202.0-blue" alt="Apache 2.0" />
@@ -56,7 +56,7 @@ If your project needs full object-relational management, complex entity state tr
 <dependency>
     <groupId>io.github.springstudent</groupId>
     <artifactId>GyJdbc</artifactId>
-    <version>14.0.0.RELEASE</version>
+    <version>15.0.0.RELEASE</version>
 </dependency>
 ```
 
@@ -469,18 +469,21 @@ new SQL()
 
 ### Nested Subqueries
 
+MySQL requires every `from` subquery (derived table) to carry an alias — use `from(sql, "x")`, `.as("x")` or `sql.asTable("x")`. The framework does not enforce it: a missing alias makes MySQL report 1248 `Every derived table must have its own alias`, while H2 silently accepts it, so it is easy to miss in local tests.
+
 ```java
-// complex nest select sql is ok
+// complex nest select sql is ok — alias each derived table via asTable (required by MySQL)
 new SQL().select("*").from(
         new SQL().select("a.*").from(
                 new SQL().select("b.*").from(
                         new SQL().select("c.*").from(
                                 new SQL().select("d.*").from(
-                                        new SQL().select("e.*").from("nestTable")
-                                ).where("key", "k1")
-                        )
-                ).like("keyLike","Lie").unionAll().select("f.*").from("f").isNotNull("notNull")
-        ).where("condition", "1")
+                                        new SQL().select("e.*").from("nestTable").asTable("e")
+                                ).where("key", "k1").asTable("d")
+                        ).asTable("c")
+                ).like("keyLike","Lie").asTable("b")
+                        .unionAll().select("f.*").from("f").isNotNull("notNull")
+        ).where("condition", "1").asTable("a")
 );
 ```
 
@@ -763,8 +766,7 @@ GyJdbc ships with two layers of tests. Both run with plain `mvn test` — no Doc
 
 Verify that the builders produce the expected SQL string and parameters.
 
-- [`CSqlTest.java`](https://github.com/SpringStudent/GyJdbc/blob/master/src/test/java/com/gysoft/jdbc/sqltest/CSqlTest.java) — SQL builder syntax: select/insert/update/delete, join, union, subqueries, aggregate functions, create/truncate/drop, and more.
-- [`CriteriaTest.java`](https://github.com/SpringStudent/GyJdbc/blob/master/src/test/java/com/gysoft/jdbc/sqltest/CriteriaTest.java) — dynamic `Criteria` condition assembly.
+- [`CSqlTest.java`](https://github.com/SpringStudent/GyJdbc/blob/master/src/test/java/com/gysoft/jdbc/sqltest/CSqlTest.java) — SQL builder syntax and dynamic `Criteria` condition assembly: select/insert/update/delete, join, union, subqueries, aggregate functions, create/truncate/drop, and more.
 
 ### H2 Integration Tests (in-memory, MySQL mode)
 
@@ -784,13 +786,23 @@ mvn -Dtest=EntityDaoImplIT test # H2 integration tests only
 
 ## Important Notes
 
+### like Does Not Escape Wildcards
+
+`like` / `likeR` / `likeL` / `startsWith` / `endsWith` (and their `or*` / `not*` variants) only add the surrounding `%`; `%`, `_` and `\` in the value are **not** escaped. Escape them yourself when you need a literal match (backslash is the escape character under MySQL's default `sql_mode`):
+
+```java
+new Criteria().like("name", "50\\%\\_off");   // bound value: %50\%\_off%
+```
+
+Values are always bound as `?` parameters — this is about LIKE semantics only, not SQL injection.
+
 ### Data-Source Binding Is Thread-Local
 
 Bindings from `@BindPoint` / `DataSourceContext.withDataSource` are stored in a `ThreadLocal` and are **not propagated to child threads**. In async scenarios (`@Async`, thread pools), a child thread cannot see the outer binding and its DB operations fall back to the default data source. To target a data source inside an async task, bind explicitly within the child thread.
 
 ## More Examples
 
-- SQL-generation tests: [CSqlTest.java](https://github.com/SpringStudent/GyJdbc/blob/master/src/test/java/com/gysoft/jdbc/sqltest/CSqlTest.java), [CriteriaTest.java](https://github.com/SpringStudent/GyJdbc/blob/master/src/test/java/com/gysoft/jdbc/sqltest/CriteriaTest.java)
+- SQL-generation tests: [CSqlTest.java](https://github.com/SpringStudent/GyJdbc/blob/master/src/test/java/com/gysoft/jdbc/sqltest/CSqlTest.java)
 - H2 integration tests: [EntityDaoImplIT.java](https://github.com/SpringStudent/GyJdbc/blob/master/src/test/java/com/gysoft/jdbc/jdbctest/EntityDaoImplIT.java), [JdbcRoutingDataSourceIT.java](https://github.com/SpringStudent/GyJdbc/blob/master/src/test/java/com/gysoft/jdbc/jdbctest/JdbcRoutingDataSourceIT.java)
 - Sample projects:
   - [remote-desktop-control](https://github.com/SpringStudent/remote-desktop-control)

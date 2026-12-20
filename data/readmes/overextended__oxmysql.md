@@ -36,17 +36,15 @@ Refer to [NOTICE.md](./NOTICE.md) for additional information and legal notices.
 
 ## Lua query builder
 
-Load the imports you need in your resource's `fxmanifest.lua`:
+Load the Builder library using [cfxlua-require](https://github.com/overextended/cfxlua-require).
 
 ```lua
-server_scripts {
-    '@oxmysql/lib/MySQL.lua',
-    '@oxmysql/lib/Builder.lua',
-    'server.lua',
-}
+local Builder = require '@oxmysql.lib.Builder'
+local MySQL = require '@oxmysql.lib.MySQL'
 ```
 
-`Builder` provides SELECT, INSERT, and UPDATE queries and predicate operators. `MySQL` provides the existing raw SQL functions. The imports work independently and can be loaded in either order.
+`Builder` provides SELECT, INSERT, and UPDATE queries and predicate operators.
+`MySQL` continues to provide the existing raw SQL functions.
 
 ```lua
 local users = Builder.table('users')
@@ -64,15 +62,30 @@ local affectedRows = Builder.table('users')
 local count = MySQL.scalar.await('SELECT COUNT(*) FROM users')
 ```
 
-`insert(rowOrRows, callback?)` accepts a non-empty row map or a dense array of rows with identical column names. `update(values, callback?)` requires a `where` predicate; use `:allowAll():update(values)` to deliberately update every row. Without callbacks, both terminals await internally. Mutation values use the same scalar rules as predicates. Column map keys must be unqualified names. `select()` and `limit()` are unsupported on mutations; `where()` and `allowAll()` are unsupported on inserts.
+Use `:select('id', 'name')` or `:select({ 'id', 'name' })` to select specific columns. Use `:select('*')` or omit `:select()` to select all columns.
 
-Existing builder calls must change from `MySQL.table` / `MySQL.op` to `Builder.table` / `Builder.op` and load `@oxmysql/lib/Builder.lua`.
+To reuse a lookup, pass each `?` value to `:get(...)` or `:first(...)` in the order the string predicates were added. Both methods accept an optional final callback.
+
+```lua
+local selectStash = Builder.table('ox_inventory')
+    :select('data')
+    :where('owner = ?')
+    :where('name = ?')
+
+local stash = selectStash:first('cid12345', 'armoury')
+```
+
+- `insert(rowOrRows, callback?)` accepts a non-empty row map or a dense array of rows with identical column names.
+- `update(values, callback?)` requires a `where` predicate; use `:allowAll():update(values)` to deliberately update every row.
+
+Without callbacks, both terminals await internally. Mutation values use the same scalar rules as predicates. Column map keys must be unqualified names.  
+`select()` and `limit()` are unsupported on mutations; `where()` and `allowAll()` are unsupported on inserts.
 
 For coding agents, the [oxmysql query builder skill](./skills/oxmysql-query-builder/SKILL.md) covers imports, supported queries, execution behavior, and migration from the earlier `MySQL` builder namespace.
 
 ## 🧾 Logging
 
-We have included a module for submitting error logs to [Fivemanage](https://refer.fivemanage.com/overextended), a cloud management service tailored for game servers. Additional logging options and support for other services will be available in the future.
+We have included a module for submitting error logs to [Fivemanage](https://refer.fivemanage.com/overextended), a cloud management service tailored for game servers. This will be moved to [Ox.Logger](https://overextended.dev/docs/ox_lib/Logger/Server) in the future.
 
 ## Lua Language Server
 

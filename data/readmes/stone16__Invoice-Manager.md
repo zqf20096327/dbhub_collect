@@ -8,7 +8,7 @@
 
 一款面向个人报销、小微企业财务与 NAS 玩家的开源发票管理工具：本地 PaddleOCR + AI 视觉大模型（Vision LLM）双引擎交叉核验，20 位全电票号防重，一键导出标准财务报销单 Excel、合并打印 PDF 与归档原件 ZIP。
 
-[![Version](https://img.shields.io/badge/Release-v0.4.0-C2271D.svg)](https://github.com/stone16/Invoice-Manager/releases)
+[![Version](https://img.shields.io/badge/Release-v0.6.0-C2271D.svg)](https://github.com/stone16/Invoice-Manager/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-16A34A.svg)](LICENSE)
 [![GHCR Multi-Arch](https://img.shields.io/badge/GHCR-amd64%20%7C%20arm64-2496ED.svg)](https://github.com/stone16/Invoice-Manager/pkgs/container/invoice-manager)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg)](https://www.python.org/)
@@ -108,24 +108,24 @@
 
 ## NAS 3 步免构建部署
 
-面向 NAS 与个人服务器用户的标准部署方案：**单镜像、2 个容器（`app` + `db`）、仅暴露 1 个端口 `15173`**，原生提供 `linux/amd64` 与 `linux/arm64` 双架构镜像，已适配 **群晖 Synology、绿联 UGOS Pro、威联通 QNAP、飞牛 fnOS**。
+标准部署固定使用 v0.6.0 模板和 `ghcr.io/stone16/invoice-manager:0.6.0`。**单镜像、2 个容器（`app` + `db`）、仅暴露 1 个端口 `15173`**，原生提供 `linux/amd64` 与 `linux/arm64` 双架构镜像，已适配 **群晖 Synology、绿联 UGOS Pro、威联通 QNAP、飞牛 fnOS**。
 
 ### 命令行 3 步启动（Linux / macOS / Windows / SSH 连 NAS）
 
 ```bash
-# 1. 下载生产编排文件
-curl -fsSLO https://raw.githubusercontent.com/stone16/Invoice-Manager/main/deploy/docker-compose.yml
+# 下载固定版本的编排文件并启动
+curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/stone16/Invoice-Manager/v0.6.0/deploy/docker-compose.yml &&
+  docker compose up -d
 
-# 2. 后台拉取并启动服务（无需手建 .env，无需克隆源码）
-docker compose up -d
-
-# 3. 确认服务健康（返回 {"status":"ok",...} 即就绪）
+# 确认服务健康（返回 {"status":"ok",...} 即就绪）
 curl -fsS http://127.0.0.1:15173/api/health
 ```
 
+在新目录执行下载与启动。Windows PowerShell 使用 `curl.exe` 下载和检查健康，确认下载成功后再运行 `docker compose up -d`。已有实例请按[指定版本升级步骤](deploy/README.md#升级到指定版本)保留项目配置和数据。应用初始允许匿名访问，仅在可信内网使用。需要登录时，请先按[部署指南](deploy/README.md#启用本地登录)隔离入口，再初始化管理员。
+
 ### NAS 图形界面部署
 
-直接复制 [`deploy/docker-compose.yml`](deploy/docker-compose.yml) 粘贴到 NAS 的 Docker Compose / 项目面板中点击部署即可。完整的群晖、绿联、威联通、飞牛图文步骤、数据卷升级与 FAQ 请查看 **[`deploy/README.md`](deploy/README.md)**。
+复制 [v0.6.0 的 `deploy/docker-compose.yml`](https://raw.githubusercontent.com/stone16/Invoice-Manager/v0.6.0/deploy/docker-compose.yml) 粘贴到 NAS 的 Docker Compose / 项目面板中点击部署即可。完整的群晖、绿联、威联通、飞牛图文步骤、数据卷升级与 FAQ 请查看 **[`deploy/README.md`](deploy/README.md)**。
 
 > **访问提示**：浏览器打开 `http://<NAS的IP>:15173`（例如 `http://192.168.1.100:15173`）。部署在 NAS 或远程服务器上时，**请务必将 `<NAS的IP>` 替换为设备实际局域网 IP 或域名，不要使用 `localhost`**。
 
@@ -145,6 +145,29 @@ docker compose up -d --build
 
 ---
 
+部署管理员可以按[部署指南](deploy/README.md#启用本地登录)启用本地账号登录。管理员、记账员和只读账号共用一本账，原有部署在启用前仍保持匿名访问。
+
+以下为本地登录验收截图，账号与发票均为合成资料。
+
+![本地登录页](https://github.com/user-attachments/assets/a28c1124-0f5a-4214-a6cf-de55799d750f)
+
+![用户管理中的管理员、记账员和只读账号](https://github.com/user-attachments/assets/d3d8d50e-1354-42c4-b2fe-403ba0916ba7)
+
+### 本地开发登录
+
+使用 Docker Compose 2.24.4 或更新版本。先确认叠加后的三个发布端口都只绑定回环地址。
+
+```bash
+docker compose -f docker-compose.yml -f compose.auth-dev.yml config --format json | python3 -c 'import json,sys; d=json.load(sys.stdin); b=[(s,p.get("host_ip")) for s,v in d["services"].items() for p in v.get("ports",[])]; assert len(b)==3 and all(ip=="127.0.0.1" for _,ip in b),b; print("loopback OK:",b)'
+docker compose -f docker-compose.yml -f compose.auth-dev.yml up -d
+docker compose -f docker-compose.yml -f compose.auth-dev.yml exec backend python -m app.cli bootstrap-admin <用户名>
+docker compose -f docker-compose.yml -f compose.auth-dev.yml restart backend
+```
+
+打开 `http://localhost:15173` 登录。开启认证的开发环境应保持回环绑定。
+
+如需在源码模式复现单点登录，按[本机 OIDC 开发指南](deploy/oidc-dev/README.md)启动 Keycloak 和应用，使用合成账号完成验证和清理。
+
 ## 本地测试与端到端试跑
 
 仓库测试分为 **L1 / L2 / L3** 三层，以下命令均在**仓库根目录**执行；全部使用 **100% 合成占位发票数据**，不依赖任何真实发票或第三方大模型 API Key。
@@ -152,11 +175,31 @@ docker compose up -d --build
 ### 当前已可测范围
 
 - **已覆盖**：`packages/invoice-core` 纯 Python 内核单测（L1）、`backend` 接口/配置/报销集/安全边界单测（L2）、以及合成数电发票的本地脚本与 Docker 全链路 HTTP 闭环（健康检查 → 上传 → 解析 → 查询 → CSV / Excel 导出，L3）。
-- **后续补齐**：`invoice-cli` 命令行整文件夹批量查重与归档测试将在下一里程碑补齐。
+- **命令行**：使用合成 PDF、OFD、XML 和 ZIP 验证安装、批内查重、归档、报销单和四种 A4 拼版。
+
+### 本地批量整理
+
+在仓库根目录执行。使用 Python 3.10–3.13，macOS 需要 13 或更高版本。首次安装下载依赖，批处理在本地运行。
+
+```bash
+python3 -m venv /tmp/im-cli-venv
+/tmp/im-cli-venv/bin/python -m pip install ./packages/invoice-core
+/tmp/im-cli-venv/bin/python scripts/smoke_invoice_cli.py
+/tmp/im-cli-venv/bin/invoice-cli batch ./发票文件夹 --out ./本批整理 --summary-json
+```
+
+Windows 使用 `.venv\Scripts\python.exe` 和 `.venv\Scripts\invoice-cli.exe`，创建虚拟环境时将目标改为 `.venv`。合成试跑使用临时目录，可加 `--out-root` 保留试跑文件。
+
+- 支持同批传入多个文件夹或 PDF、XML、OFD、ZIP 文件。文件夹读取第一层，ZIP 内可读取子目录和嵌套归档。支持数电 XML 和带可读取发票 XML 的 OFD。扫描 PDF 缺少可提取字段时，问题清单提示人工补录。
+- 输出目录须是新目录，且位于输入文件夹之外。其中包含按科目和序号归档的原件、三页签报销单 `报销单.xlsx`、批次明细 `报告.json`，以及有可渲染 PDF 时的打印卷。默认用 200 DPI、2 合 1，每卷最多 100 页。用 `--layout 1up|2up|3up|4up|none`、`--dpi` 和 `--max-pages-per-file` 调整。仅含 XML 或 OFD 的票据保留原件并标记 `PRINT_UNAVAILABLE`。PDF 部分页面渲染失败时，保留已生成页并标记 `PRINT_RENDER_FAILED`。
+- 20 位票号相同的不同格式共享序号，批次总额只计一次。内容完全相同或票号与格式都相同的原件进入问题清单。支持 `--buyer`、`--buyer-tax-id`、`--max-age-days` 和 `--max-amount` 校验。用 `--rules` 传入科目到关键词数组的 JSON 映射。用 `--name-template` 自定义归档名，模板须以序号占位符开头。用 `--no-rename` 在序号后保留原文件名。
+- 终端输出只含批次汇总、问题码和输出目录。逐张字段和原件路径保存在该目录。退出码 `0` 表示完成，`2` 表示已生成报告且有错误项，`1` 表示命令运行失败。查重仅覆盖本批次。
+- 每件原件或归档条目最多 10 MiB。批次最多计入 500 个输入及归档条目、500 MiB 展开数据和 3 层归档，OFD 自身计作一层。归档路径、文件类型或 XML 安全校验失败时，该归档整包拒绝。
+- 网页上传支持 XML、OFD 和 ZIP。同一次上传请求内，同票不同格式复用第一份原件的入库记录。ZIP 上传可在队列中展开为多张票。XML 和 OFD 原件可从详情页下载，网页报销集的合并 PDF 和三件套导出需要 PDF 或图片原件。对隔离的本地 API 可运行 `scripts/smoke_invoice_cli.py --api-url http://127.0.0.1:18080` 验证真实上传和自动清理。
 
 ### L1：纯 Python 内核单测（零 Docker / 零 DB / 零 PaddleOCR）
 
-仅需 Python 3.10+，在仓库外创建干净虚拟环境即可验证 `packages/invoice-core`：
+仅需 Python 3.10–3.13，在仓库外创建干净虚拟环境即可验证 `packages/invoice-core`：
 
 ```bash
 python3 -m venv /tmp/im-l1-venv
@@ -164,7 +207,7 @@ python3 -m venv /tmp/im-l1-venv
 /tmp/im-l1-venv/bin/pytest packages/invoice-core/tests -v
 ```
 
-预期输出摘要：`90 passed`（覆盖字段提取、红字负数票据解析、AI JSON 归一化、双引擎对账、PDF 文本提取与并发渲染、查重与异常风控、3-Sheet Excel 与合并 PDF 导出，以及核心包轻量依赖隔离校验）。
+覆盖字段提取、红字负数票据解析、安全归档解析、双引擎对账、PDF 文本提取与并发渲染、查重与异常校验、CLI 子进程隐私边界、Excel / PDF 导出和核心包轻量依赖隔离。
 
 ### L2：后端单测与兼容层验证
 
@@ -296,10 +339,12 @@ Invoice-Manager/
 ## 路线图
 
 - [x] **v0.1 – v0.3**：PaddleOCR 识别、基础双源比对、Docker 化与早期界面迭代
-- [x] **v0.4.0**（当前版本）：单镜像多架构 NAS 3 步部署、11 个国内外模型预设 + 纯离线模式、印鉴账本 / 暗房审票双主题工作台、原件 ↔ 字段空间联动校对、20 位票号精确防重、报销集与 3-Sheet Excel / 合并 PDF / 规范命名 ZIP 一键导出
+- [x] **v0.4.0**：单镜像多架构 NAS 3 步部署、11 个国内外模型预设 + 纯离线模式、印鉴账本 / 暗房审票双主题工作台、原件 ↔ 字段空间联动校对、20 位票号精确防重、报销集与 3-Sheet Excel / 合并 PDF / 规范命名 ZIP 一键导出
+- [x] **v0.5.0**：可选本地登录与三种账本角色，固定版本的 NAS 部署模板
+- [x] **v0.6.0**：可选企业 OIDC 单点登录与 SSO 账号治理，默认关闭，启用前须通过完整部署验收（[部署说明](deploy/README.md#开启-oidc)）
 - [ ] **下一阶段**：OFD / 数电 XML / ZIP 压缩包批量导入
 - [ ] **下一阶段**：命令行批量工具（`invoice-cli`），支持整文件夹一键解析、查重与报销打包
-- [ ] **规划中**：多用户权限与角色管理、审批流与更多票据类型适配
+- [ ] **规划中**：审批流与更多票据类型适配
 
 ---
 

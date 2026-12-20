@@ -13,13 +13,14 @@ A demonstration using [Nuxt](https://nuxt.com) with server-side rendering, authe
 - [Automatic database migrations](https://hub.nuxt.com/docs/features/database#database-migrations) in development & when deploying
 - User interface made with [Nuxt UI](https://ui.nuxt.com)
 - Embed [Drizzle Studio](https://orm.drizzle.team/drizzle-studio/overview/) in the [Nuxt DevTools](https://devtools.nuxt.com)
-- Cache invalidation and Optimistic UI with [Pinia Colada](https://pinia-colada.esm.dev)
+- Typed server functions with [@nuxthub/functions](https://www.npmjs.com/package/@nuxthub/functions): a form that works without JavaScript, actions and queries
+- Optimistic UI on `/optimistic-todos` with the same functions: each write shows its change at once with `withOverride()` and `.updates()`, and the server's response replaces it or rolls it back
 
 ## Live demo
 
 https://todos.nuxt.dev
 
-https://github.com/atinux/atidone/assets/904724/5f3bee55-dbae-4329-8057-7d0e16e92f81
+https://github.com/user-attachments/assets/539e91ec-e5b6-4390-98b7-d745f1988796
 
 To see an example using Passkeys (WebAuthn) for authentication, checkout [todo-passkeys](https://github.com/atinux/todo-passkeys).
 

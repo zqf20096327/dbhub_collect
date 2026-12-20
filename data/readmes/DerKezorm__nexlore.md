@@ -87,7 +87,10 @@ from one space into another that only resolve for people who may read both.*
   authentik, or a blueprint to import; Microsoft Entra ID also with `common` or `organizations` as the issuer).
   An identity at a provider belongs to an account only once that account linked itself in its profile, came in by
   invitation, or the operator lets new people in through that provider; an account is never found by its mail
-  address. Per provider the operator decides whether it checks the second factor itself. Invitations by link or by
+  address. Per provider the operator decides whether it checks the second factor itself. A passkey counts as the
+  second factor everywhere, after a provider too, and brings recovery codes; where the operator requires a second
+  factor of everybody, an account through a provider only adds a passkey (unless it came through a provider trusted
+  with the factor, or no passkey can be added on that server). Invitations by link or by
   mail, with a display name. A forgotten password is reset through a link by mail, and a mail tells you when your
   account signs in from a new browser. Every account has a mail address: entered in the profile it counts once the
   link mailed to it is opened, the operator can only take one away, and an account through a provider only follows
@@ -102,6 +105,10 @@ from one space into another that only resolve for people who may read both.*
   nexnotes may only add notes there: it sees your account and the names of those spaces, never what your notes say.
   "End access" ends the connection on both sides. The operator enters the address of nexnotes once under
   Server › Connections › Other nex apps (and allows "Connections into the local network" when it runs at home).
+- **Designs from nexdesign**: Insert › Design (also at `/` and in the command palette) puts a design from [nexdesign](https://github.com/DerKezorm/nexdesign)
+  into the page as a picture of its first page with its name linking to the design; it stays readable in Obsidian as
+  an embedded picture with a link. "Refresh" takes a new picture, never by itself. nexlore may only read designs; you
+  connect it like nexnotes under My account › Connections › Other nex apps.
 - **From Immich**: photos and videos from an [Immich](https://immich.app) straight into a note or onto a canvas, at `/`,
   the toolbar's clip, the right-click and the canvas's bar. Each is copied once as the original and kept like an uploaded
   file (attachment folder, name from Immich, place and device taken out). The operator enters the one address of the
@@ -143,7 +150,7 @@ from one space into another that only resolve for people who may read both.*
 - **Settings like in every nex app**: My account and, for the operator, Server, each area at an address of its own.
   Every page has its sidebar with "New note" and the search at the top and the way to the settings at the bottom.
   Light or dark belongs to the account and follows it to every device.
-- English and German; another language is one JSON file, uploaded by the operator (a template to start from is
+- English, German and French; another language is one JSON file, uploaded by the operator (a template to start from is
   offered under Server › General › Languages).
 
 ## Start

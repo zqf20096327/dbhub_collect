@@ -13,21 +13,48 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-336791?logo=postgresql&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white)
 
-## System Screenshots
+## Product Tour
+
+### Patron journey
 
 <p align="center">
-  <img src="assets/system-preview.gif" alt="Animated preview of Libro: sign-in, staff dashboard, catalog, book detail with loan slots, and My Loans" width="800">
+  <img src="assets/tour/patron-journey.gif" alt="Patron journey in six labeled steps: sign in with a demo account, browse the catalog, open a copy, borrow it, track current loans, and check the fine balance" width="860">
 </p>
 
-<p align="center"><sub>Sign-in, staff dashboard, catalog, book detail, and My Loans.</sub></p>
+<p align="center"><sub><b>Sign in</b> → <b>Browse the catalog</b> → <b>Open a copy</b> → <b>Borrow it</b> → <b>Track current loans</b> → <b>Check the balance</b></sub></p>
+
+### Staff journey
+
+<p align="center">
+  <img src="assets/tour/staff-journey.gif" alt="Staff journey in five labeled steps: dashboard, overdue loans with accruing fines, inventory, accounts directory, and audit log" width="860">
+</p>
+
+<p align="center"><sub><b>Dashboard</b> → <b>Manage loans</b> → <b>Inventory</b> → <b>Accounts</b> → <b>Audit log</b></sub></p>
+
+<details>
+<summary><b>All screens</b></summary>
+<br>
+
+| | |
+| :---: | :---: |
+| [<img src="assets/screens/patron-1-sign-in.png" alt="Sign-in page with the demo account panel" width="400">](assets/screens/patron-1-sign-in.png)<br>**1. Sign in.** Demo accounts fill the form. | [<img src="assets/screens/patron-2-catalog.png" alt="Catalog grid with search, filters, and sort" width="400">](assets/screens/patron-2-catalog.png)<br>**2. Catalog.** Search, filter, and sort copies. |
+| [<img src="assets/screens/patron-3-book-detail.png" alt="Book detail with status, replacement cost, and loan slots" width="400">](assets/screens/patron-3-book-detail.png)<br>**3. Book detail.** Status, cost, and loan slots. | [<img src="assets/screens/patron-4-borrowed.png" alt="Book detail after borrowing, with the due-date confirmation" width="400">](assets/screens/patron-4-borrowed.png)<br>**4. Borrowed.** Due in 14 days. |
+| [<img src="assets/screens/patron-5-my-loans.png" alt="My Loans with three current loans and return buttons" width="400">](assets/screens/patron-5-my-loans.png)<br>**5. My Loans.** Current loans and returns. | [<img src="assets/screens/patron-6-account.png" alt="My Account with lifetime count, peso balance, and borrowing history" width="400">](assets/screens/patron-6-account.png)<br>**6. My Account.** Balance and history. |
+| [<img src="assets/screens/staff-1-dashboard.png" alt="Staff dashboard with KPI tiles and charts" width="400">](assets/screens/staff-1-dashboard.png)<br>**7. Dashboard.** KPIs and charts. | [<img src="assets/screens/staff-2-loans.png" alt="Staff loans filtered to overdue loans with accruing fines" width="400">](assets/screens/staff-2-loans.png)<br>**8. Loans.** Overdue loans and live fines. |
+| [<img src="assets/screens/staff-3-inventory.png" alt="Inventory table with add, edit, and delete actions" width="400">](assets/screens/staff-3-inventory.png)<br>**9. Inventory.** Manage physical copies. | [<img src="assets/screens/staff-4-accounts.png" alt="Accounts directory with role badges" width="400">](assets/screens/staff-4-accounts.png)<br>**10. Accounts.** Role-scoped directory. |
+| [<img src="assets/screens/staff-5-audit.png" alt="Audit log with filters and recent events" width="400">](assets/screens/staff-5-audit.png)<br>**11. Audit log.** Who changed what. | |
+
+</details>
 
 ## Project Overview
 
-Libro is a full-stack library management system for the library of Aklan State University – College of Computer Studies (ASU-CCS): a Java 25 / Spring Boot REST API with a React and TypeScript web UI (`ui/`), backed by PostgreSQL. It manages physical book copies, user accounts, and loan history, with role-based screens for students, faculty, library assistants, and the librarian. Each catalog record is one physical copy, which keeps loan history accurate per copy (see [Domain Decisions](docs/guides/domain-decisions.md)).
+Libro is a full-stack library management system for the [Aklan State University – College of Computer Studies (ASU-CCS)](docs/guides/institutional-context.md) library. It pairs a Java 25 / Spring Boot REST API with a React + TypeScript [web UI](docs/guides/web-ui.md) (`ui/`) and PostgreSQL. It manages physical book copies, user accounts, and [loan history](docs/guides/loan.md), with role-based screens for students, faculty, library assistants, and the librarian ([roles and authentication](docs/reference/security-roles-and-jwt-guide.md)). Each catalog record represents one physical copy, keeping loan history accurate per copy (see [Domain Decisions](docs/guides/domain-decisions.md)).
 
 ## Table of Contents
 
-- [System Screenshots](#system-screenshots)
+- [Product Tour](#product-tour)
+  - [Patron journey](#patron-journey)
+  - [Staff journey](#staff-journey)
 - [Project Overview](#project-overview)
 - [Features](#features)
 - [Architecture](#architecture)
@@ -245,7 +272,7 @@ Authorization: Bearer <signed JWT>
 | --- | --- | --- |
 | Books | `GET /app/books/query`, `GET /app/books/{id}`, `POST /app/books/add` | All roles read; library assistants and librarians write. Book responses include advisory `available`; query supports `available` and `copyStatus`. |
 | Users | `POST /app/users/signup`, `GET /app/users`, `GET /app/users/me`, `GET /app/users/{universityId}`, `PUT /app/users/{universityId}/password/reset` | Signup is public; the staff directory supports scoped `role` and text `q` filters. Profiles and resets remain role scoped. |
-| Loans | `POST /app/loans/{bookId}`, `PUT /app/loans/{loanId}/return`, `GET /app/loans/me`, `GET /app/loans`, `GET /app/loans/activity`, `GET /app/loans/top-titles` | Students/faculty borrow and return their own loans; staff get scoped lists and chart aggregates. |
+| Loans | `POST /app/loans/{bookId}`, `PUT /app/loans/{loanId}/return`, `GET /app/loans/me`, `GET /app/loans/me/summary`, `PUT /app/loans/{loanId}/fine/settle`, `GET /app/loans`, `GET /app/loans/activity`, `GET /app/loans/top-titles` | Students/faculty borrow and return their own loans and see their lifetime count and peso fine balance; staff settle fines and get scoped lists and chart aggregates. |
 | Staff | `GET /app/info`, `GET /app/audit` | Staff can see safe build details and role-scoped change history. |
 
 Successful responses use an `ApiResponse` envelope; errors use `ErrorResponse` with a `requestId` and optional stable `code`. List results are paginated (default size 12, maximum 100). Enable `LIBRO_API_DOCS_ENABLED=true` locally for `/swagger-ui.html` and `/v3/api-docs`; they are off by default. See the [Engineering Reference](docs/reference/engineering-reference.md) for the API inventory and response contracts, and the [Roles and JWT Guide](docs/reference/security-roles-and-jwt-guide.md) for permissions.

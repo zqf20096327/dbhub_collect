@@ -1,7 +1,7 @@
 # redb.Identity
 
 > **A transport-agnostic OAuth 2.1 / OpenID Connect server for the redb ecosystem.**
-> Built on [OpenIddict](https://documentation.openiddict.com/) and [redb.Route](https://github.com/redbase-app/redb-route). Every endpoint is a `direct-vm://` route — call it over HTTP, gRPC, RabbitMQ, SignalR, or **straight from another in-process module with zero network overhead**. Ships as `.tpkg` packages for [redb.Tsak](https://github.com/redbase-app/redb-tsak). REDB-backed, cluster-ready, standards-compliant.
+> Built on [OpenIddict](https://documentation.openiddict.com/) and [redb.Route](https://github.com/redbase-app/redb-route). Every endpoint is a `direct-vm://` route — call it over HTTP, gRPC, WS-Trust (SOAP), or **straight from another in-process module with zero network overhead**. Ships as `.tpkg` packages for [redb.Tsak](https://github.com/redbase-app/redb-tsak). REDB-backed, cluster-ready, standards-compliant.
 
 Documentation and articles: <https://redbase.app>
 
@@ -44,12 +44,12 @@ Further documents: [DEPLOYMENT.md](DEPLOYMENT.md) (images, archives, ports, secr
 | If you want… | redb.Identity gives you… |
 |---|---|
 | A full OIDC / OAuth 2.1 server without ASP.NET coupling | A `direct-vm://`-only core: `token`, `authorize`, `userinfo`, `introspect`, `revoke`, `jwks`, `.well-known/openid-configuration`, PAR, JAR (signed request objects), Device Code, Dynamic Registration. |
-| To call Identity from another in-process module **with no HTTP** | `To("direct-vm://identity-token")` from your own `RouteBu
+| To call Identity from another in-process module **with no HTTP** | `To("direct-vm://identity-token")` from your own `RouteBuil
 
 [...截断...]
 
-ilder`. Zero serialization, zero loopback, zero TLS handshake, same exchange. |
-| HTTP / gRPC / RabbitMQ / SignalR endpoints | Drop in the matching facade `.tpkg`. Each facade is a thin transport bridge — no business logic. |
+der`. Zero serialization, zero loopback, zero TLS handshake, same exchange. |
+| HTTP / gRPC / WS-Trust endpoints | Drop in the matching facade `.tpkg` (`redb.Identity.Http`, `.Grpc`, `.Soap`). Each facade is a thin transport bridge — no business logic. Message-bus facades are planned, see the [Roadmap](#roadmap-excerpt). |
 | A drop-in user / group / scope / client / consent / audit / session store | Built-in storage via [redb.Core](https://github.com/redbase-app/redb) typed `*Props` objects. Code-first schemes, no migrations. |
 | Multi-instance / cluster deployment | DataProtection key-ring + signing keys shared through redb object store. Cleanup timers run leader-only via `.Cluster(true)`. |
 | Modern MFA | TOTP (RFC 6238) + SMS/Email OTP + WebAuthn (FIDO2) + Recovery codes. E-mail codes go out through the SMTP channel (`Smtp.Enabled`) or the host's own e-mail channel; SMS OTP needs a delivery channel registered by the host, and none ships. |
@@ -86,5 +86,4 @@ dotnet add package redb.Identity.Client
 | [`redb.Identity.Soap`](https://www.nuget.org/packages/redb.Identity.Soap) | WS-Trust facade — `Issue`, `Validate`, `Cancel`, `Renew` over SOAP on the same core routes; WSDL published on GET; TLS required, and its absence is a refusal to start |
 | [`redb.Identity.Management`](https://www.nuget.org/packages/redb.Identity.Management) | Transport-neutral management + self-service controllers — thin adapters over `direct-vm://identity-manage-*`, shared by every facade |
 | [`redb.Identity.Contracts`](https://www.nuget.org/packages/redb.Identity.Contracts) | Wire DTOs + route-name constants (shared by Core, Http, Client) |
-| [`redb.Identity.Client`](https://www.nuget.org/packages/redb.Identity.Client) | Typed HTTP SDK (`IIdentityClient`) + backchannel OIDC client |
-| [`redb.Identity.DataProtection`](https://www.nuget.org/packages/re
+| [`redb.Identity.Client`](https://www.nuget.org/packages/redb.Identity.Client) | Typed HTTP SDK (`IIdentityClient

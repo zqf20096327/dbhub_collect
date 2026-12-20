@@ -2,6 +2,7 @@
 
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/b8b03bc4beba44a7aee2f879029b2e95)](https://app.codacy.com/gh/EngineScript/EngineScript/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![GPL License](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![Post-Quantum Ready](https://img.shields.io/badge/Post--Quantum-Ready-6F42C1?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNiI%2BPGVsbGlwc2UgY3g9IjEyIiBjeT0iMTIiIHJ4PSIxMC41IiByeT0iNCIvPjxlbGxpcHNlIGN4PSIxMiIgY3k9IjEyIiByeD0iMTAuNSIgcnk9IjQiIHRyYW5zZm9ybT0icm90YXRlKDYwIDEyIDEyKSIvPjxlbGxpcHNlIGN4PSIxMiIgY3k9IjEyIiByeD0iMTAuNSIgcnk9IjQiIHRyYW5zZm9ybT0icm90YXRlKDEyMCAxMiAxMikiLz48Y2lyY2xlIGN4PSIxMiIgY3k9IjEyIiByPSIyIiBmaWxsPSIjZmZmIiBzdHJva2U9Im5vbmUiLz48L3N2Zz4%3D)](#post-quantum-ready)
 [![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04%20%7C%2026.04-E95420?logo=ubuntu&logoColor=white)](https://ubuntu.com/)
 [![Nginx Mainline](https://img.shields.io/badge/Nginx-Mainline-009639?logo=nginx&logoColor=white)](https://nginx.org/)
 [![PHP](https://img.shields.io/badge/PHP-8.5-777BB4?logo=php&logoColor=white)](https://www.php.net/)
@@ -13,13 +14,17 @@
 [![WP-CLI](https://img.shields.io/badge/WP--CLI-21759B?logo=wordpress&logoColor=white)](https://wp-cli.org/)
 [![ACME.sh](https://img.shields.io/badge/ACME.sh-41BDF5?logo=letsencrypt&logoColor=white)](https://github.com/acmesh-official/acme.sh)
 [![phpMyAdmin](https://img.shields.io/badge/phpMyAdmin-6C78AF?logo=phpmyadmin&logoColor=white)](https://www.phpmyadmin.net/)
-[![AWS CLI](https://img.shields.io/badge/AWS_CLI-232F3E?logo=amazonwebservices&logoColor=white)](https://aws.amazon.com/cli/)
+[![AWS CLI](https://img.shields.io/badge/AWS_CLI-232F3E?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI%2BPHJlY3QgeD0iMiIgeT0iMy41IiB3aWR0aD0iMjAiIGhlaWdodD0iMTciIHJ4PSIyLjUiIHN0cm9rZS13aWR0aD0iMS42Ii8%2BPHBhdGggZD0iTTYuNSA5bDMuNSAzLTMuNSAzIi8%2BPHBhdGggZD0iTTEyLjUgMTUuNWg1Ii8%2BPC9zdmc%2B)](https://aws.amazon.com/cli/)
 
 ## A High-Performance WordPress Server Built on Ubuntu and Cloudflare
 
 EngineScript automates the process of building a high-performance LEMP server. We built EngineScript with WordPress users in mind, so the install process takes you from a bare server to a working WordPress installation with Nginx FastCGI cache enabled in about 30 minutes.
 
 EngineScript Release Stage: **Beta**
+
+### Post-Quantum Ready
+
+Every site's HTTPS connections use hybrid post-quantum key exchange (X25519MLKEM768, which pairs NIST's ML-KEM with X25519) by default. A connection that cannot use it gets P-384, or X25519 when it supports nothing better; P-256 is no longer accepted. `es.debug` shows the key exchange in use.
 
 ## Minimum Requirements
 
@@ -31,6 +36,17 @@ Run EngineScript as the root user on a fresh VPS. Setup removes existing Apache,
 - **Cloudflare** *(Free or Paid)*
 
 ----------
+
+<!-- notices:start (written by .github/scripts/update-readme-notices.sh) -->
+
+## Current Notices
+
+- **ACTION** (2026-12-01): PHP and MariaDB patch releases, including security fixes, are no longer installed automatically. Install them regularly with `es.menu` > Update Software > Update Ubuntu Software, or with `apt update` and `apt upgrade`.
+- **WARNING** (2026-12-08): Your server no longer accepts P-256 for key exchange, and prefers P-384 after hybrid post-quantum X25519MLKEM768, following the NSA's advice of 2026-12-02. If `ENGINESCRIPT_AUTO_UPDATE` is off, run `es.update`. `es.debug` shows the key exchange in use. See Post-Quantum Ready.
+
+----------
+
+<!-- notices:end -->
 
 ## Install EngineScript
 
@@ -76,6 +92,30 @@ Before your site is ready to use, add it to Cloudflare. The scripts that add or 
 
 For reference, see the settings EngineScript automatically applies in the [Cloudflare Settings Guide](https://github.com/EngineScript/EngineScript/wiki/Cloudflare-Settings).
 
+### Cloudflare Origin Certificate (Optional)
+
+Your server only accepts connections that present Cloudflare's client certificate (Authenticated Origin Pulls). By default that certificate is shared by every Cloudflare customer, so any Cloudflare account could reach your server. You can give a site its own certificate instead: in `es.menu`, choose **Domain Configuration Tools**, then **Cloudflare Origin Certificate**, and pick the site.
+
+- **What it does:**
+  - EngineScript makes a certificate authority for the site and a client certificate signed by it, both ML-DSA-44 (post-quantum).
+  - It uploads the client certificate to the site's Cloudflare zone.
+  - The site then accepts only Cloudflare connections that present that certificate.
+  - Other sites keep the shared certificate until you switch them too.
+- **When it takes effect:** Cloudflare rolls the certificate out over a few minutes. Until the daily maintenance at least 24 hours later, the site accepts both certificates. After that it accepts only its own.
+- **Renewal:** the client certificate is valid for five years. The daily maintenance renews it 60 days before it expires.
+- **Where the keys are:**
+  - The CA key stays on the server, readable by root only, in `/etc/enginescript/origin-pull/<domain>/`. The daily configuration backup includes it.
+  - The client key is deleted once Cloudflare has it.
+- **What the menu shows:** where the site stands (shared certificate, its own, or switching back), a check of the site through Cloudflare, and what happens next. Every switch ends with a line that says whether it worked.
+- **Switching back:** from the same menu.
+  - EngineScript deletes the certificate from the zone. Once Cloudflare has finished deleting it, EngineScript switches Authenticated Origin Pulls off and on, with the zone's own Authenticated Origin Pulls setting left on, so Cloudflare presents its shared certificate again. Without that, Cloudflare would present no certificate at all.
+  - Until Cloudflare has switched back, usually one to two minutes, the site refuses Cloudflare's requests (HTTP 400). EngineScript checks the site through Cloudflare and switches again if it is still refused.
+  - After that, a background check requests the site through Cloudflare every minute for 30 minutes and switches Authenticated Origin Pulls off and on again if the site is refused. It logs each check to `/var/log/EngineScript/origin-pull-<domain>.log`.
+  - If Cloudflare still has not switched back after about ten minutes, EngineScript uploads the site's own certificate again, so the site answers. You can try switching back later.
+  - The site accepts both certificates until the next daily maintenance at least 24 hours later. That maintenance checks the site through Cloudflare first; if it is refused, it switches Cloudflare back again and waits another day before accepting only the shared certificate.
+- **If the site is refused later:** the menu's check shows it, and the menu offers to switch Authenticated Origin Pulls off and on again. This also works for a site on the shared certificate.
+- **Requirements:** free on every Cloudflare plan. Nginx must be built with OpenSSL 3.5 or later, as current EngineScript builds are.
+
 ### Manual Cloudflare Settings
 
 Although we do our best to automate this process, there are a few settings that we do not currently change through the Cloudflare API. We recommend enabling the following settings manually in Cloudflare:
@@ -90,7 +130,7 @@ Cloudflare passes the server's Brotli or Gzip responses on to visitors as they a
 
 - Email Obfuscation
 - Rocket Loader
-- Automatic HTTPS Rewrites (EngineScript turns it on, so `http://` links in a page become `https://`; Cloudflare compresses those HTML pages itself)
+- Automatic HTTPS Rewrites
 
 For more information, see [This is Brotli from Origin](https://blog.cloudflare.com/this-is-brotli-from-origin/).
 
@@ -141,15 +181,19 @@ Want to support EngineScript? [Sponsor this project](https://github.com/sponsors
 
 ### Automatic Updates
 
-With `ENGINESCRIPT_AUTO_UPDATE=1`, a daily job updates EngineScript. The options below it in `es.config` also install new software releases after EngineScript has tested them. Each is on by default, and `0` switches it off:
+An EngineScript update also brings a server installed by an earlier version up to the current setup, with one-time upgrades such as a new Nginx security rule. The end of the update's output lists the ones it applied, and any that did not finish, which the next update tries again. When the daily update below applies some, you get a note listing them if you have set a Pushbullet token.
+
+With `ENGINESCRIPT_AUTO_UPDATE=1`, a daily job updates EngineScript. The option below it in `es.config` also installs new Nginx releases after EngineScript has tested them. Nginx is compiled on the server, so apt cannot update it. The option is on by default, and `0` switches it off:
 
 |Option|What it updates|
 |-|-|
 |**`AUTO_UPDATE_NGINX`**|Rebuilds Nginx when Nginx, OpenSSL, PCRE2, or zlib has a new release (sites keep serving throughout)|
-|**`AUTO_UPDATE_PHP`**|Patch releases of the installed PHP version (8.5.x). Moving to a new version (8.5 to 8.6) is never automatic.|
-|**`AUTO_UPDATE_MARIADB`**|Patch releases of the installed MariaDB series (12.3.x, or 11.8.x on servers that keep the previous series), after a backup of every database. MariaDB restarts for a few seconds. Moving to a new series (11.8 to 12.3) is never automatic: Update MariaDB in `es.menu` asks.|
 
-A new release waits a day on each server before it is installed. Each update checks that the sites still work, and the Nginx and MariaDB updates put the previous setup back when they do not. With a Pushbullet token, you get a note after each automatic update, after one that failed, and when a newer PHP version or MariaDB series is supported. A failed update is not tried again automatically; run it from `es.menu` > Update Software. `es.debug` shows the last automatic update of each.
+A new release waits a day on each server before it is installed. The update checks that the sites still work, and puts the previous Nginx back when they do not. With a Pushbullet token, you get a note after each automatic update, after one that failed, and when a newer PHP version or MariaDB series is supported. A failed update is not tried again automatically; run it from `es.menu` > Update Software. `es.debug` shows the last automatic update.
+
+PHP and MariaDB patch releases (8.5.x and 12.3.x, for example) are not installed automatically. They include security fixes, so install them regularly. They come with the server's other packages: choose Update Ubuntu Software under Update Software in `es.menu`, which keeps EngineScript's configuration files. You can also run `apt update` and `apt upgrade`; if it asks about a changed configuration file, keep the version that is installed. PHP and MariaDB restart when their packages are updated, so sites can be unavailable for a few seconds.
+
+With EngineScript's repositories, apt never moves a server to another PHP version (8.5 to 8.6) or MariaDB series (11.8 to 12.3). Those are separate steps in the same menu: Switch PHP Version and Update MariaDB. Update MariaDB backs up every database first.
 
 ### EngineScript Commands
 
@@ -170,6 +214,10 @@ A new release waits a day on each server before it is installed. Each update che
 |**`es.update`**|Updates EngineScript|
 |**`es.variables`**|Opens the variable file in Nano. This file resets when EngineScript is updated|
 
+### Shell Prompt
+
+On Ubuntu 26.04, systemd adds terminal codes (OSC 3008) to every shell prompt and command, for terminals that show which host, user, or command each line belongs to. Many SSH clients don't recognize these codes and print them as text before every prompt, so EngineScript turns them off. Nothing on the server uses them. To turn them back on, run `rm /etc/tmpfiles.d/20-systemd-osc-context.conf && systemd-tmpfiles --create`, then log in again.
+
 ### Admin Control Panel Features
 
 EngineScript includes a web-based admin control panel at `https://admin.yourdomain.com`, behind a password. The control panel provides:
@@ -185,14 +233,14 @@ EngineScript includes a web-based admin control panel at `https://admin.yourdoma
 |Software|Version|Source|
 |-|-|-|
 |**Certificate Management**|||
-|ACME.sh||<https://get.acme.sh>|
+|ACME.sh|3.1.8|<https://github.com/acmesh-official/acme.sh>|
 |**Web Server**|||
-|NGINX MAINLINE|1.31.10|<https://nginx.org/en/download.html>|
-|NGINX CACHE PURGE|3.0.4|<https://github.com/nginx-modules/ngx_cache_purge>|
+|NGINX MAINLINE|1.31.11|<https://nginx.org/en/download.html>|
+|NGINX CACHE PURGE|4.0.4|<https://github.com/nginx-modules/ngx_cache_purge>|
 |NGINX HEADERS MORE|0.42|<https://github.com/openresty/headers-more-nginx-module>|
 |NGINX BROTLI|Latest|<https://github.com/google/ngx_brotli>|
-|OPENSSL|4.1.0|<https://www.openssl.org/source/>|
-|PCRE2|10.49|<https://github.com/PCRE2Project/pcre2/releases>|
+|OPENSSL|4.1.1|<https://www.openssl.org/source/>|
+|PCRE2|10.50|<https://github.com/PCRE2Project/pcre2/releases>|
 |ZLIB|1.4|<https://github.com/madler/zlib>|
 |**Application Server**|||
 |PHP|8.5|<https://packages.sury.org/php/>|
@@ -210,8 +258,8 @@ EngineScript includes a web-based admin control panel at `https://admin.yourdoma
 |**Content Management System (CMS)**|||
 |WORDPRESS|Latest|<https://wordpress.org>|
 |PLUGIN: Action Scheduler *(optional)*||<https://wordpress.org/plugins/action-scheduler/>|
-|PLUGIN: EngineScript Site Exporter *(optional)*|2.1.2|[https://github.com/EngineScript/enginescript-site-exporter](https://github.com/EngineScript/enginescript-site-exporter)|
-|PLUGIN: EngineScript Site Optimizer *(optional)*|2.2.0|[https://github.com/EngineScript/enginescript-site-optimizer](https://github.com/EngineScript/enginescript-site-optimizer)|
+|PLUGIN: EngineScript Site Exporter *(optional)*|2.1.3|[https://github.com/EngineScript/enginescript-site-exporter](https://github.com/EngineScript/enginescript-site-exporter)|
+|PLUGIN: EngineScript Site Optimizer *(optional)*|2.3.0|[https://github.com/EngineScript/enginescript-site-optimizer](https://github.com/EngineScript/enginescript-site-optimizer)|
 |PLUGIN: MariaDB Health Checks *(highly recommended)*||<https://wordpress.org/plugins/mariadb-health-checks/>|
 |PLUGIN: Nginx Helper *(required)*||<https://wordpress.org/plugins/nginx-helper/>|
 |PLUGIN: Performance Lab *(optional)*||<https://wordpress.org/plugins/performance-lab/>|
@@ -222,7 +270,7 @@ EngineScript includes a web-based admin control panel at `https://admin.yourdoma
 |PLUGIN: WP Crontrol *(optional)*||<https://wordpress.org/plugins/wp-crontrol/>|
 |PLUGIN: WP Mail SMTP *(optional)*||<https://wordpress.org/plugins/wp-mail-smtp/>|
 |PLUGIN: WP OPcache *(recommended)*||<https://wordpress.org/plugins/flush-opcache/>|
-|WP-CLI||<https://github.com/wp-cli/wp-cli>|
+|WP-CLI|3.0.1|<https://github.com/wp-cli/wp-cli>|
 |WP-CLI: doctor-command||<https://github.com/wp-cli/doctor-command>|
 |WP-CLI: WP Launch Check||<https://github.com/pantheon-systems/wp_launch_check>|
 |**Security**|||

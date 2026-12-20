@@ -83,6 +83,29 @@ The project focuses on:
 
 ---
 
+# 🐳 Docker Deployment
+
+```bash
+docker run -d \
+  --name xsukax-x-rss \
+  --restart unless-stopped \
+  -p 5398:80 \
+  -v xsukax-x-rss-data:/var/www/html \
+  php:8.4-apache \
+  sh -ec '
+    if [ ! -f /var/www/html/index.php ]; then
+      curl -fsSL https://raw.githubusercontent.com/xsukax/xsukax-X-RSS-Generator/main/index.php \
+        -o /var/www/html/index.php
+    fi
+    chown www-data:www-data /var/www/html
+    printf "%s\n" "<FilesMatch \"^[.]\">" "Require all denied" "</FilesMatch>" \
+      > /etc/apache2/conf-enabled/protect-data.conf
+    exec apache2-foreground
+  '
+```
+
+---
+
 # Features
 
 ## RSS Generation

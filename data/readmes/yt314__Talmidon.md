@@ -67,7 +67,8 @@ exactly what concerns them — nothing more.
   grouped by child; the same job is behind the tutor's manual "send now" button, scoped to her
   own tenant only
 - **Lesson reminders** — an hourly job emails parents about lessons starting within 24 hours,
-  marking each lesson so a reminder is never sent twice
+  marking each lesson so a reminder is never sent twice; one that fails to send is tried again the
+  next hour
 - **Reports** — monthly income (lessons held, charged / paid / outstanding, broken down per
   student) and attendance (completed, cancelled, no-shows, hours, missed percentage), each
   exportable to CSV with a UTF-8 BOM so Excel opens Hebrew correctly
@@ -173,6 +174,13 @@ The product is Hebrew and Israel-only by design: one timezone (`Asia/Jerusalem`,
 in the database and local wall-clock time preserved across DST for recurring lessons), one
 calendar, Israeli phone formats, and PrimeNG localized to Hebrew.
 
+The frontend stays on Angular 21 and PrimeNG 21 for now. PrimeNG 21 is MIT-licensed. PrimeNG 22
+moved to the PrimeUI License, which needs a license key: a free Community License for small
+teams that meet its conditions (renewed every year), or a paid commercial one. Without a valid
+key it may show a license notice in the app. PrimeNG 21 requires Angular 21, so Angular 22
+means PrimeNG 22 as well. Angular 21 receives long-term support until about May 2027. Before
+then, the choice is between a PrimeNG key and another component library.
+
 ## Design System
 
 The UI is not stock Aura. `frontend/src/app/core/theme/talmidon-preset.ts` defines the product's
@@ -233,6 +241,9 @@ component may hardcode a color:
 - **Client-side validation mirrors every server-side rule** (`DataAnnotations` on the API
   DTOs ↔ Angular `Validators` in `core/forms/`) — the same password policy, max lengths,
   and cross-field checks (e.g. end time after start time) are enforced on both sides.
+- **Known advisories block the build.** CI runs `npm audit --omit=dev` and fails on any
+  advisory in the packages that ship to the browser. Dev tooling is not gated: some of its
+  advisories are fixed only in Angular CLI 22, which waits on the move to Angular 22.
 
 ## Project Structure
 
@@ -250,7 +261,7 @@ Talmidon/
 │   │   ├── BackgroundJobs/       # Lesson reminders, payment reminders, series generation
 │   │   └── Ai/                   # ILessonPlanner: Gemini / Anthropic + provider selection
 │   ├── Talmidon.Api/             # Controllers, request/response contracts, Program.cs wiring
-│   └── Talmidon.Tests/           # xUnit integration tests — tenant isolation, auth, IDOR, domain rules
+│   └── Talmidon.Tests/           # xUnit v3 integration tests — tenant isolation, auth, IDOR, domain rules
 ├── frontend/
 │   └── src/app/
 │       ├── core/                 # Auth + guards, HTTP interceptors, forms, models, i18n, theme preset
@@ -282,7 +293,8 @@ Talmidon/
 ### Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
-- [Node.js](https://nodejs.org/) 20.19+ and npm (CI and the production image use Node 26)
+- [Node.js](https://nodejs.org/) 26 and npm: the version in `.nvmrc` (`nvm use` picks it up), which CI and
+  the production image use too. Other versions build the app, but count unit test coverage differently.
 - [Docker](https://www.docker.com/) (for PostgreSQL and the local mail sandbox)
 
 ### 1. Start local infrastructure
@@ -344,10 +356,28 @@ dotnet test backend/Talmidon.Tests
 
 The suite runs the real API in-process (`WebApplicationFactory`) against its own `talmidon_test`
 database on the same PostgreSQL server — not mocks, not an in-memory provider — so the actual
-EF Core global query filters and Npgsql behavior are what's under test. The database and its
-schema are created automatically on first run. CI (`.github/workflows/ci.yml`) runs the same
+EF Core global query filters and Npgsql behavior are what's under test. Every run drops and
+recreates that database and builds its schema from the migrations, so a local run starts from
+the same empty state as CI, whichever branch last ran there. Only `talmidon_test` is touched;
+the development database is left alone. CI (`.github/workflows/ci.yml`) runs the same
 suite against a Postgres service container, plus a production build of the frontend, its unit
 tests, and the browser tests below.
+
+To see what the suite covers:
+
+```bash
+dotnet tool restore
+dotnet test backend/Talmidon.Tests --settings backend/coverage.runsettings --results-directory backend/coverage-results
+dotnet reportgenerator -reports:"backend/coverage-results/*/coverage.cobertura.xml" -targetdir:backend/coverage-report
+```
+
+The report is in `backend/coverage-report/index.html`; EF Core migrations are left out of the
+count. CI runs the suite this way: the totals for each project appear in the job summary, the
+report is attached to the run, and the job fails below the floor set in the workflow
+(`MIN_LINES` and `MIN_BRANCHES`, about a point under today's 96% of lines and 86% of branches).
+Raise it when coverage goes up. The test host does not start the Hangfire server, so no
+scheduled job runs in the middle of the suite and the same code gives the same numbers on every
+run; the jobs are tested by calling them directly.
 
 Coverage is aimed at the highest-blast-radius failure modes for a multi-tenant app, plus the
 core domain rules that are easy to silently break in a refactor:
@@ -399,8 +429,24 @@ core domain rules that are easy to silently break in a refactor:
 - **AI provider selection:** which planner gets registered for a given combination of keys and
   explicit configuration — free tier before paid, so a paid key left configured "to try it"
   can't start billing quietly (`LessonPlannerSelectionTests`); Gemini model picking and request
-  shaping (`GeminiModelChoiceTests`, `GeminiRequestTests`). These are pure unit tests — no
-  network, no key needed.
+  shaping (`GeminiModelChoiceTests`, `GeminiRequestTests`); and the Gemini planner against a fake
+  server for everything the provider can answer — a model that no longer exists replaced by the
+  best one the key can use, busy retries and a switch to another model, an exhausted quota not
+  retried, a blocked or cut-off answer, a dropped connection, and the key never passed on in the
+  error details (`GeminiLessonPlannerTests`). These are pure unit tests — no network, no key
+  needed.
+- **Email delivery:** what actually goes over the wire — the Brevo request with its key header,
+  and an SMTP session against a small in-process server, signing in only when a user is set; a
+  refused or unreachable send throws, so the caller logs it (`EmailSenderTests`). Every ASP.NET
+  Identity error has a Hebrew version, so a new Identity release cannot leak an English message
+  into the sign-up forms (`HebrewIdentityErrorDescriberTests`).
+- **Background jobs:** lesson reminders go out once, as one email per parent, for scheduled
+  lessons in the next 24 hours only; a failed send is logged without stopping the others, and
+  tried again on the next hourly run; series
+  generation fills in the coming occurrences and closes a finished series; the monthly payment
+  reminder reaches every parent with open charges, while a tutor's own button reaches only hers;
+  error log cleanup keeps the last 30 days; and every job stays registered on its schedule
+  (`BackgroundJobTests`).
 - **Rate limiting:** the per-IP limit on `/api/auth/*` actually returns 429 once exceeded
   (`RateLimitingTests`) — this needs its own `WebApplicationFactory` with a small permit limit,
   since the shared test fixture intentionally inflates the limit for every other test.
@@ -416,6 +462,34 @@ Vitest specs next to the code they cover. They cover the session and the token-r
 interceptor, the route guards, the sign-in screens, the public library and contact form, the
 dashboard, and `security-headers.spec.ts`, which keeps the CSP in `vercel.json` in step with the
 code.
+
+```bash
+npm run test:coverage
+```
+
+runs the same specs and measures how much of `src/app` they cover, with a report in
+`coverage/talmidon/index.html`. CI runs it this way: the totals appear in the job summary, the
+report is attached to the run, and the job fails if coverage falls below the floor in
+`angular.json` (`coverageThresholds`). The floor sits just under today's coverage as CI measures
+it (about 93% of lines); raise it when new tests push coverage up, so it cannot slide back. Set it
+from the CI numbers: the Node version changes what V8 counts, and Node 22 reports about three
+points more than the Node 26 that CI runs.
+
+```bash
+npm run format
+```
+
+formats the frontend with Prettier (`.prettierrc`: 100 columns, single quotes, the Angular
+parser for templates). CI runs `npm run format:check` and fails on any file that is not
+formatted, so run `npm run format` before pushing, or let the editor format on save.
+
+```bash
+npm run lint
+```
+
+runs ESLint over the code, the templates and the Playwright tests (`eslint.config.js`: the
+recommended rules of ESLint, typescript-eslint and angular-eslint, with its template
+accessibility checks). CI fails on any error.
 
 ### In a real browser
 

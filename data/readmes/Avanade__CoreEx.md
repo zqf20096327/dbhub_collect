@@ -104,7 +104,7 @@ Here is a high-level overview of some of the key capabilities provided by _CoreE
 - **Partitioning Boundaries** — Shared partition sizing across relational outbox writers and relays, deterministic keyless routing, and separate Service Bus session grouping; consumer concurrency and broker partitions are distinct concerns.
 
 **Tooling**
-- **File Processing** — `CoreEx.IO` provides host-neutral CSV flat/routed/hierarchical and nested JSONL validation through one shared lifecycle, streamed diagnostics, optional awaited unit observation in all three modes, and scoped execution. ValidateThenExecute waits for whole-file acceptance; ValidateAndExecute deliberately permits partial writes. JSONL supports opt-in metadata routes, strict native scalars, and nested cardinality. File CodeGen generates typed integrations from `*-file.yaml`; the host owns immutable replay and durable business idempotency. JSON document/XML readers are not implemented.
+- **File Processing** — `CoreEx.IO` handles flat, routed and hierarchical CSV, streaming JSON documents and nested JSONL with shared validation, diagnostics and scoped execution. JSON documents support root or selected arrays and single root objects; JSONL supports optional metadata routes. `ValidateThenExecute` waits for whole-file acceptance; `ValidateAndExecute` deliberately permits partial writes. File CodeGen generates typed integrations from `*-file.yaml`; the host owns immutable replay and durable business idempotency.
 - 🏗️ **Reference Data Code Generation** — Development-time `CoreEx.CodeGen` tooling that scaffolds contracts, read providers/controllers, repositories and mappers, plus opt-in mutation services/controllers, from a single schema-validated `ref-data.yaml` configuration file.
 - **Provisioning & Scaffolding** — Composable `CoreEx.Template` solution/host/AI templates, relational database lifecycle tooling, and a Cosmos provisioning console for declared containers and seed data.
 - 🧪 **Testing Toolkit** — `CoreEx.UnitTesting` provides fluent expectations, event/outbox assertions (SQL Server, PostgreSQL, Cosmos, Azure Service Bus), JSON/YAML seeds, and Aspire E2E lifecycle helpers with real cross-domain hosts and a WireMock host for third-party HTTP.
@@ -138,7 +138,7 @@ The build status is [![CI](https://github.com/Avanade/CoreEx/actions/workflows/C
 Project/Package | Description | Source
 -|-|-
 `CoreEx`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx)](https://www.nuget.org/packages/CoreEx/absoluteLatest) | The foundational `CoreEx` package providing the core runtime primitives, patterns, and abstractions used across all other CoreEx libraries and consuming services. | [Link](./src/CoreEx)
-`CoreEx.IO`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.IO)](https://www.nuget.org/packages/CoreEx.IO/absoluteLatest) | Stream-factory CSV and nested JSONL processing, typed validation/metadata, streamed diagnostics, shared acceptance/replay and scoped Result-returning execution. | [Link](./src/CoreEx.IO)
+`CoreEx.IO`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.IO)](https://www.nuget.org/packages/CoreEx.IO/absoluteLatest) | CSV, streaming JSON documents and nested JSONL with typed validation and metadata, streamed diagnostics, immutable replay and scoped execution. | [Link](./src/CoreEx.IO)
 `CoreEx.AspNetCore`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.AspNetCore)](https://www.nuget.org/packages/CoreEx.AspNetCore/absoluteLatest) | Provides the ASP.NET Core integration layer for CoreEx: the `WebApi` execution helper (MVC and Minimal API variants), middleware for `ExecutionContext` scoping and exception-to-ProblemDetails translation, idempotency key handling, health check configuration, and OpenAPI/NSwag extensions. | [Link](./src/CoreEx.AspNetCore)
 `CoreEx.AspNetCore.NSwag`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.AspNetCore.NSwag)](https://www.nuget.org/packages/CoreEx.AspNetCore.NSwag/absoluteLatest) | Provides the NSwag `IOperationProcessor` integration that reads CoreEx MVC attributes (`[Paging]`, `[Query]`, `[Accepts]`, `[IdempotencyKey]`, `[ProducesNotFoundProblem]`) and injects the corresponding parameters, request bodies, and response entries into the generated OpenAPI specification. | [Link](./src/CoreEx.AspNetCore.NSwag)
 `CoreEx.Azure.Messaging.ServiceBus`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.Azure.Messaging.ServiceBus)](https://www.nuget.org/packages/CoreEx.Azure.Messaging.ServiceBus/absoluteLatest) | Provides Azure Service Bus integration for CoreEx: a `ServiceBusPublisher` implementing `IEventPublisher`, subscriber bases wired to `EventSubscriberBase`, and receiver hosts with built-in resiliency, metrics, and session support. | [Link](./src/CoreEx.Azure.Messaging.ServiceBus)
@@ -152,13 +152,14 @@ Project/Package | Description | Source
 `CoreEx.Database.Postgres`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.Database.Postgres)](https://www.nuget.org/packages/CoreEx.Database.Postgres/absoluteLatest) | Provides the PostgreSQL (Npgsql) implementation of `IDatabase`: `PostgresDatabase`, `PostgresUnitOfWork`, outbox relay, Postgres-specific parameter extensions, and OpenTelemetry metrics for outbox operations. | [Link](./src/CoreEx.Database.Postgres)
 `CoreEx.Database.SqlServer`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.Database.SqlServer)](https://www.nuget.org/packages/CoreEx.Database.SqlServer/absoluteLatest) | Provides the SQL Server (`Microsoft.Data.SqlClient`) implementation of `IDatabase`: `SqlServerDatabase`, `SqlServerUnitOfWork`, session-context stamping, outbox relay, SQL Server-specific parameter extensions, and OpenTelemetry metrics for outbox operations. | [Link](./src/CoreEx.Database.SqlServer)
 `CoreEx.DomainDriven`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.DomainDriven)](https://www.nuget.org/packages/CoreEx.DomainDriven/absoluteLatest) | Provides the foundational Domain-Driven Design (DDD) building blocks for CoreEx: typed entities, aggregate roots with integration-event support, persistence-state tracking, and mutation-guard helpers. | [Link](./src/CoreEx.DomainDriven)
+`CoreEx.DurableTask`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.DurableTask)](https://www.nuget.org/packages/CoreEx.DurableTask/absoluteLatest) | Provides Durable Task SDK integration: `DurableContext` execution-context propagation into activities, orchestrator/activity base classes, idempotent `StartIfAbsentAsync` starts, and command-reply waits with `DurableReplySubscriber`. | [Link](./src/CoreEx.DurableTask)
 `CoreEx.EntityFrameworkCore`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.EntityFrameworkCore)](https://www.nuget.org/packages/CoreEx.EntityFrameworkCore/absoluteLatest) | Provides the Entity Framework Core integration layer: `EfDb<TDbContext>` as the CoreEx-EF bridge, `EfDbModel<TModel>` and `EfDbMappedModel<TValue, TModel, TMapper>` for typed CRUD + query operations, `EfDbExtensions` for paged `IQueryable<T>` mapping helpers, `EfDbInvoker` for OpenTelemetry tracing, and EF `ValueConverter` bridges for CoreEx converter types. | [Link](./src/CoreEx.EntityFrameworkCore)
 `CoreEx.Events`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.Events)](https://www.nuget.org/packages/CoreEx.Events/absoluteLatest) | Provides the CoreEx event publishing and subscribing infrastructure: `EventData` ↔ CloudEvents formatting, a two-phase queue-then-publish pipeline, and configurable subscriber dispatch with structured error handling. | [Link](./src/CoreEx.Events)
 `CoreEx.Redis`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.Redis)](https://www.nuget.org/packages/CoreEx.Redis/absoluteLatest) | Provides Redis-backed atomic coordination leases and retained idempotency outcomes. | [Link](./src/CoreEx.Redis)
 `CoreEx.RefData`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.RefData)](https://www.nuget.org/packages/CoreEx.RefData/absoluteLatest) | Provides the CoreEx reference data framework: typed base classes for reference data items and collections, a hybrid-cache-backed orchestrator, contextual date-validity checking, and a code-serialization collection. | [Link](./src/CoreEx.RefData)
 `CoreEx.Validation`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.Validation)](https://www.nuget.org/packages/CoreEx.Validation/absoluteLatest) | Provides a fluent, property-centric validation framework for .NET classes: composable rules, conditional clauses, strongly-typed error messages, and deep integration with the CoreEx execution and exception model. | [Link](./src/CoreEx.Validation)
 -- | -- | --
-`CoreEx.CodeGen`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.CodeGen)](https://www.nuget.org/packages/CoreEx.CodeGen/absoluteLatest) | Provides the CoreEx development-time code-generation tooling: a deterministic, schema-driven pipeline that scaffolds the full reference-data implementation — contract, controller, service, repository interface, repository, and mapper — from a single YAML configuration file. | [Link](./src/CoreEx.CodeGen)
+`CoreEx.CodeGen`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.CodeGen)](https://www.nuget.org/packages/CoreEx.CodeGen/absoluteLatest) | Development-time generation for reference data and typed CSV, JSON and JSONL ingestion; extends DbEx with EF model templates and relational outbox and operations provisioning. | [Link](./src/CoreEx.CodeGen)
 `CoreEx.UnitTesting`<br/><sub>&nbsp;</sub><br/>[![NuGet version](https://img.shields.io/nuget/vpre/CoreEx.UnitTesting)](https://www.nuget.org/packages/CoreEx.UnitTesting/absoluteLatest) | Provides the complete CoreEx unit- and integration-testing toolkit: fluent expectations, event-capture assertions, JSON seed-data loading, and convenience extensions that bridge UnitTestEx with every major CoreEx subsystem. | [Link](./src/CoreEx.UnitTesting)
 
 
@@ -166,15 +167,19 @@ The included [change log](CHANGELOG.md) details all key changes per published ve
 
 ## Getting Started
 
-**Requirements**: CoreEx targets .NET 8, 9, 10, and 11 (`net8.0`, `net9.0`, `net10.0`, `net11.0`). Infrastructure dependencies — SQL Server or PostgreSQL, Azure Service Bus, Redis — are opt-in per package; take only what the packages you use require.
+**Requirements**: CoreEx targets .NET 10 and 11 (`net10.0`, `net11.0`). Infrastructure dependencies — SQL Server or PostgreSQL, Azure Service Bus, Redis — are opt-in per package; take only what the packages you use require.
 
 → **[Getting Started Guide](./docs/getting-started.md)** — install the template pack, scaffold a new solution, start local infrastructure, add API/Relay/Subscribe hosts, and run your first build.
 
 → **[Functions and File Processing Guide](./docs/getting-started-functions.md)** — build a Blob-to-Service-Bus integration with a mocked HTTP backend.
 
+→ **[Messaging Guide](./docs/messaging.md)** — events vs commands, the transactional outbox, settlement, duplicates, automatic and deferred command replies, tracked operations, and orchestration guidance.
+
+→ **[Durable Workflow Orchestration](./docs/orchestration.md)** — use the Durable Task SDK with CoreEx for idempotent starts, command-reply waits, and the Orders fulfilment saga.
+
 ## Samples
 
-The repository includes [Contoso reference samples](./samples/README.md) that implement a fully working multi-domain service topology — Products, Shopping, and Orders — each with an API host, an Outbox Relay host, and an Event Subscriber host.
+The [Contoso reference samples](./samples/README.md) show Products, Shopping, Customers, and Orders working together. Shopping reserves stock at checkout; Orders coordinates payment and warehouse fulfilment in a dedicated `*.Orchestrator` host. Customers demonstrates Cosmos DB persistence and its change-feed outbox relay.
 
 | Resource | Description |
 |---|---|
@@ -201,7 +206,7 @@ The repository includes an AI workflow set in [`.github/`](./.github/) that give
 | [CoreEx.Template](./src/CoreEx.Template/README.md) | Deterministic full-domain or repository-only scaffolding, hosts and independent CodeGen | `dotnet new install CoreEx.Template::<version>` then the selected `coreex*` templates | Run the same `dotnet new` commands in the terminal |
 | [`coreex-ai`](./src/CoreEx.Template/README.md#template-1----coreex-ai-ai-workflow-assets) | Installs this AI workflow set — agents, skills, prompts, instructions — into any repository | `dotnet new coreex-ai` | Run the same `dotnet new` command in the terminal |
 
-**Skills — the AI-augmented building blocks** — twenty-one skills codify CoreEx's architectural patterns into guided, correct-by-construction workflows: seventeen per-capability (L1) skills that add or modify a single building block, and four end-to-end (L2) skills that orchestrate a full vertical slice in one pass. Each is invoked as `/coreex-<name>` (Claude Code) or via the matching `prompts/coreex-<name>.prompt.md` (Copilot).
+**Skills — the AI-augmented building blocks** — per-capability (L1) skills guide changes to a single building block, and end-to-end (L2) skills guide a complete vertical slice. Invoke them as `/coreex-<name>` in Claude Code or via the matching `prompts/coreex-<name>.prompt.md` in Copilot.
 
 | Group | Skill | What it does |
 |---|---|---|
@@ -222,7 +227,7 @@ The repository includes an AI workflow set in [`.github/`](./.github/) that give
 | Hosts | `coreex-api` | API controllers or Minimal API endpoints — CRUD and business actions |
 | | `coreex-graphql` | GraphQL-lite query bridge (`CoreEx.Data.GraphQL`) on an API host |
 | | `coreex-functions` | Native HTTP/Service Bus/Blob/Timer capabilities and UnitTestEx tests in shared-core or standalone Functions apps |
-| | `coreex-file` | Typed CSV/nested JSONL definitions, generated processors, scoped handlers and immutable source adapters |
+| | `coreex-file` | Typed CSV, JSON document and nested JSONL definitions, generated processors, scoped handlers and immutable source adapters |
 | | `coreex-subscriber` | Event/command subscribers in a Subscribe host |
 | Testing | `coreex-test-api` | Integration tests for an API host |
 | | `coreex-test-subscribe` | Integration tests for a Subscribe host |
@@ -236,6 +241,8 @@ See the [full skill catalog](./.github/coreex-ai-workflows.md#prompts-skills-and
 **Framework-repository-only skills** — [`/acquire-codebase-knowledge`](./.github/skills/acquire-codebase-knowledge/README.md) maps an existing codebase and [`/aspire`](./.github/skills/aspire/README.md) orchestrates Aspire apps locally. Neither is installed by `coreex-ai`.
 
 **Instructions** — 12 scoped instruction files are injected automatically when editing matching file types (contracts, services, repositories, controllers, tests, etc.). No action required.
+
+**Customising** — the installed `coreex*` assets are overwritten on refresh, so never edit them; extend or override them with your own prefixed instruction files and wrapping skills. See [Customising CoreEx AI assets](./.github/coreex-ai-workflows.md#customising-coreex-ai-assets).
 
 → **[Full AI workflow overview](./.github/coreex-ai-workflows.md)**
 

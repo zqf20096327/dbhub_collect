@@ -26,6 +26,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#dashboard-workspaces">Dashboard</a> ·
   <a href="./docs/README.md">Documentation</a> ·
+  <a href="./CHANGELOG.md">Changelog</a> ·
   <a href="https://github.com/paoloronco/orbitpage-chatgpt-app">ChatGPT app</a> ·
   <a href="./CONTRIBUTING.md">Contributing</a> ·
   <a href="./SECURITY.md">Security</a>
@@ -206,6 +207,10 @@ Open `http://GUEST_IP:8080/dashboard/profile` and choose a password for the admi
 The public page is at `http://GUEST_IP:8080`.<br>
 Use the LXC's LAN address shown by the installer for `GUEST_IP`. For local-only access, see [LAN and loopback](./docs/wiki/administration/Deployment.md#lan-and-loopback).
 
+### Heretek community script
+
+The [Heretek-AI/ProxmoxVE fork](https://github.com/Heretek-AI/ProxmoxVE/blob/main/ct/orbitpage.sh) also provides an OrbitPage LXC script maintained by Heretek. It runs the official OrbitPage Linux installer inside the guest. Follow the [Heretek installation guide](./docs/wiki/administration/Deployment.md#heretek-community-script) for setup, resource requirements, backups and updates.
+
 ## Run from source
 
 Follow [Run from source](./docs/wiki/administration/from-source.md) to install dependencies, configure a stable private environment, build the application and start it with Node.js. The guide includes Linux/macOS and Windows PowerShell setup, local addresses, persistent data, HTTPS and source updates.
@@ -295,7 +300,9 @@ shop-files/ (private Shop delivery files, when used)
 
 Back up the whole data directory before upgrades or restores: <code>/app/data</code> in Docker, or your source installation's <code>DATA_DIR</code>. Keep any host-managed secrets backed up separately and private.
 
-The dashboard exports selected application data as JSON, with an optional **Include images (ZIP)** archive. This is separate from a complete infrastructure backup, which must also preserve private Shop files, signing/encryption secrets, newsletter records and provider settings. Follow the [backup and restore guide](./docs/wiki/administration/maintenance.md#create-and-verify-an-infrastructure-backup) for a consistent copy of the whole data directory and protected host configuration.
+To move a page between OrbitPage Cloud and a self-hosted installation, choose **Backup → Download selected** with the default selection. Open the file during setup or through **Backup → Open backup file**. [Review what transfers](./docs/wiki/dashboard/sections/backups-and-demo-mode.md#move-an-orbitpage) before confirming.
+
+Uncheck the media option to export JSON. Partial backups can include uploaded images in a ZIP. This is separate from a complete infrastructure backup, which must also preserve private Shop files, signing/encryption secrets, newsletter records and provider settings. Follow the [backup and restore guide](./docs/wiki/administration/maintenance.md#create-and-verify-an-infrastructure-backup) for a consistent copy of the whole data directory and protected host configuration.
 
 ## Dashboard workspaces
 

@@ -7,8 +7,8 @@ HTTP and SSE API, so the official clients work against it unchanged: the TUI
 
 Two contracts are covered, each checked against the real upstream binary:
 
-- **v1**, frozen at 1.19.5: 188 of 188 operations, used by current clients.
-- **v2** (`/api/*`), pinned at 2.2.5: 169 of 169 operations, including every
+- **v1**, frozen at 1.19.6: 188 of 188 operations, used by current clients.
+- **v2** (`/api/*`), pinned at 2.6.3: 217 of 217 operations, including every
   route the 2.x TUI calls while booting.
 
 The 123 operations that exist only in v2 are opt-in. `/api/*` also carries 46
@@ -32,12 +32,13 @@ ring, so the file size tracks the data.
 ## At a glance
 
 One client, no traffic, both servers on the same machine with the same config.
-Measured against 1.18.31; the 1.19.5 wire is identical apart from two schema
-descriptions, so these numbers carry over, but they were not re-run on 1.19.5.
+Measured against 1.18.31; the 1.19.5 and 1.19.6 wires are identical apart from
+two schema descriptions, so these numbers carry over, but they were not re-run
+on 1.19.6.
 
 | | ocserve | upstream 1.18.31 |
 |---|---:|---:|
-| binary | 68 MB | 177 MB |
+| binary | 72 MB | 177 MB |
 | server RSS, steady | 227 MB | 3,712 MB |
 | boot to healthy | 0.6 s | 4.7 s |
 | read p95 | 0 to 2 ms | 8 to 15 ms |
@@ -89,8 +90,8 @@ aarch64. Each tarball has its own `.sha256`, and the release carries a combined
 `SHA256SUMS`.
 
 ```sh
-tar xzf ocserve-v0.7.4-linux-x86_64.tar.gz
-./ocserve-v0.7.4-linux-x86_64/ocserve --version
+tar xzf ocserve-v0.7.7-linux-x86_64.tar.gz
+./ocserve-v0.7.7-linux-x86_64/ocserve --version
 ```
 
 ### From source
@@ -111,7 +112,7 @@ implicitly):
 ```
 
 `scripts/fetch-release.sh --platform linux-x86_64-musl` selects the static
-build, and a positional tag (`scripts/fetch-release.sh v0.7.4`) pins a version.
+build, and a positional tag (`scripts/fetch-release.sh v0.7.7`) pins a version.
 `install.sh --bin <path>` installs a binary you already have (for example one
 you built) and renders the unit to point at it. `install.sh --bin-only` is the
 different, common case: place the binary and leave systemd untouched.
@@ -130,12 +131,17 @@ opencode attach http://localhost:4096   # the real TUI
 ```
 
 Or open `http://localhost:4096` in a browser. ocserve serves the opencode web
-app itself, embedded and version-matched to the frozen server, the same way
-`opencode serve` does. It does not proxy to a remote site, so it works offline.
+app itself, embedded per surface: the 1.19.6 bundle for the v1 surface and the
+2.2.5 v2 bundle (the last browser-verified build; the 2.6.3 API surface it
+calls is a subset of the served contract, recorded as `D-UI-BUNDLE-SKEW-V2`)
+when the v2 surface is enabled, the same way `opencode serve` does. It does
+not proxy to a remote site, so it works offline.
 
 Data lives in `~/.local/share/ocserve` (`OCSERVE_DATA_DIR` overrides). It reads
-your existing `~/.config/opencode/opencode.json`, auth, and model cache
-read-only, and never writes to them. To bring history across:
+your existing `~/.config/opencode/opencode.json`, auth, and model cache.
+`PATCH /config` writes the shared opencode config by default (the drop-in
+contract); set `OCSERVE_CONFIG_WRITE=overlay` to keep edits in
+`~/.config/ocserve/config.json` instead. To bring history across:
 
 ```sh
 ocserve import --source ~/.local/share/opencode/opencode.db
@@ -187,7 +193,7 @@ tuning knobs are there when you need them.
 
 ## Compatibility
 
-### v1 (frozen at 1.19.5)
+### v1 (frozen at 1.19.6)
 
 Verified by differential replay against the frozen upstream binary and a live
 A/B pair harness. Working: sessions and messages with cursor paging, the SSE
@@ -203,12 +209,12 @@ generated guard requires every operation to be bound or explicitly cited:
 
 ### v2 (opencode 2)
 
-Every v2 `/api/*` operation is bound (169 of 169), including the routes the
+Every v2 `/api/*` operation is bound (217 of 217), including the routes the
 current TUI calls while booting, so a 2.x TUI attaches and lists sessions.
-Checked live against the real `@opencode/cli` 2.2.5 binary:
+Checked live against the real `@opencode/cli` 2.6.3 binary:
 
-- `scripts/pair-v2-check.sh`: 55 vectors, 0 divergences
-- `scripts/spec-validate-v2.sh`: 38 checked, 0 violations
+- `scripts/pair-v2-check.sh`: 0 divergences
+- `scripts/spec-validate-v2.sh`: 0 contract violations
 
 Everything that exists only in the 2.x contract is behind `OCSERVE_V2=1` and
 answers a clean JSON 404 without it, so pointing this at an existing 1.x install
@@ -221,7 +227,7 @@ OCSERVE_V2=1 ocserve serve --port 4096
 The gate is derived mechanically from the two contracts, not by path prefix:
 `/api/*` is part of the frozen 1.x contract too (58 operations, and the
 1.x TUI calls them), so those keep working. What the flag actually gates is
-the 123 operations present in 2.2.5 and absent from the 1.x contract: the run
+the 171 operations present in 2.6.3 and absent from the 1.x contract: the run
 engine (inbox admission, write-ahead claims, `content[]` projection,
 dual-grammar events, `log?after&follow` replay, form service) plus the v2-only
 administration surface.
@@ -264,7 +270,7 @@ hosted bundle instead.
 
 ### Contract
 
-Wire-compatible with upstream 1.19.5 and opencode 2.2.5. A nightly drift watch
+Wire-compatible with upstream 1.19.6 and opencode 2.6.3. A nightly drift watch
 reports when upstream publishes something newer; adopting it is a manual step
 that re-runs every oracle before any compatibility claim is made.
 
@@ -281,7 +287,7 @@ client-facing contract as Linux.
 **Windows** runs the server, the shell tool, the terminal routes and the frozen
 wire contract. The wire was verified in a Windows 11 LTSC VM: `pair-check` 18
 compared, 0 divergent against `opencode-windows-x64@1.18.31`. That run predates
-the move to 1.19.5 and has not been repeated, because the VM was torn down. The terminal
+the move to 1.19.5/1.19.6 and has not been repeated, because the VM was torn down. The terminal
 routes use ConPTY and are covered on the Windows CI runner by a test that
 spawns a real shell and reads its output back through the PTY. That work found
 four bugs a compile check cannot catch, all fixed: the child environment, the
@@ -298,7 +304,8 @@ this README comes from Linux, on one machine, against the same frozen binary.
 
 MIT. Upstream opencode is also MIT, and its notice is retained. See `LICENSE`
 and `THIRD-PARTY.md`. This is an independent implementation, not a fork: it
-never modifies upstream, and it reads upstream config files read-only.
+does not modify the upstream project; config edits from `PATCH /config` write
+the shared opencode config unless `OCSERVE_CONFIG_WRITE=overlay` is set.
 
 ## Build
 
@@ -308,7 +315,9 @@ cargo build --release            # stable Rust 1.98+
 
 ## Gates
 
-Every commit runs these; CI runs them too:
+The required CI checks run these, and the pre-commit hook enforces the
+banned-string and traceability checks. Run the full set locally (builds on the
+build host via `scripts/remote-build.sh`):
 
 ```sh
 cargo fmt --check && cargo clippy --workspace --all-targets -- -D warnings \
@@ -355,7 +364,7 @@ those properties in `~/.config/systemd/user/ocserve-build.slice` and pass
 (`nohup cargo build &`): it stays in the tool class and is capped with it.
 
 The service itself weights CPU so the API wins over its child classes and
-caps each class separately (see `SRE.md` section 5.5). It does not set
+caps each class separately (see `SRE.md` section 5, containment item 5). It does not set
 `CARGO_BUILD_JOBS`, `RAYON_NUM_THREADS` or a build CPU quota.
 
 ## Unmanaged resource policy

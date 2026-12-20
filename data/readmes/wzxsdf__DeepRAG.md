@@ -3,15 +3,16 @@
 # DeepRAG 🔍
 
 **基于 LangGraph 的 Agentic RAG 智能问答系统 — CRAG 纠正式检索增强生成完整实现**
-**Agentic RAG (Corrective RAG) framework on LangGraph — hybrid retrieval, reranking, self-correction, multi-tenant**
+**Agentic RAG (Corrective RAG) framework on LangGraph — hybrid retrieval, reranking, self-correction, eval harness**
 
-CRAG 自纠闭环 · 混合召回(BGE-M3 + BM25/RRF) · Cross-Encoder 重排 · 消融评测基线 · 多租户 JWT · SSE 流式
+CRAG 自纠闭环 · 混合召回(BGE-M3 + BM25/RRF) · Cross-Encoder 重排 · 消融评测基线 · JWT 鉴权与知识库隔离 · SSE 流式
 
 [![CI](https://github.com/wzxsdf/DeepRAG/actions/workflows/ci.yml/badge.svg)](https://github.com/wzxsdf/DeepRAG/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-1.x-green?logo=langchain&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-teal?logo=fastapi&logoColor=white)
 ![Qdrant](https://img.shields.io/badge/Qdrant-dense%2Bsparse-red?logo=qdrant&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![stars](https://img.shields.io/github/stars/wzxsdf/DeepRAG?style=social)](https://github.com/wzxsdf/DeepRAG/stargazers)
 
 [English TL;DR](#-english-tldr) · [评测基线](docs/trials/baseline.md) · [English README](README_EN.md)
@@ -34,8 +35,18 @@ DeepRAG is a production-style **Agentic RAG** system implementing **CRAG (Correc
 
 - **Hybrid retrieval**: BGE-M3 dense + Qdrant native BM25 fused with weighted RRF, then Cross-Encoder (BGE-Reranker-v2-M3) reranking — ablated, with weights sweep archived
 - **Honest evaluation harness**: golden ablation baseline, independent cross-family LLM judge, unanswerable negative set measuring honest-refusal rate, chunk-resumable eval runner with bad-window circuit breaker
-- **Multi-tenant**: forced JWT auth, KB ownership (`owner_id`), tenant propagated from token (request body ignored), per-user cache keys
+- **Multi-user KB isolation**: forced JWT auth (fails fast without `JWT_SECRET`), login/register rate limiting, KB ownership (`owner_id`) — unresolved `kb_ids` are resolved server-side to "public + own private" so retrieval never crosses users; per-user cache keys
 - **Engineering**: FastAPI + SSE streaming, PyMuPDF parent-child chunking (small-to-big), MySQL/Qdrant/OSS/Redis, in-process async ingestion
+
+## 🖼 界面一览
+
+![CRAG 检索问答：执行过程可展开 + 引用溯源](docs/screenshots/chat_citation.png)
+
+*kb 模式问答：执行过程（7 步）可展开观察 CRAG 状态机流转；引用带 rerank 分数/页码/原文预览，可跳转查看原文*
+
+| 知识库管理 | 记忆管理（默认关断，可开启） |
+|---|---|
+| ![知识库管理](docs/screenshots/knowledge_base.png) | ![记忆管理](docs/screenshots/memory.png) |
 
 ## ✨ 核心特性
 
@@ -56,10 +67,12 @@ DeepRAG is a production-style **Agentic RAG** system implementing **CRAG (Correc
 - **分块断点续跑**：逐问 checkpoint、坏窗口熔断、窗口指纹预检（跨时间窗 trial 可解释）
 - 全部 trial 记录入档 `docs/trials/`，基线 `mean±std` 可回归对比
 
-### 🏢 多租户与安全
-- JWT 强制鉴权（401 兜底，无匿名用户），tenant 从 token → users 表 → 检索过滤/入库/缓存世代**全链路贯通**，请求体 tenant_id 忽略（防伪造）
-- KB 归属模型：`owner_id` 私有库 + 公共库兼容，越权 403；`kb_ids` 逐个校验防枚举越权检索
-- 答案缓存按用户隔离；会话历史按归属过滤
+### 🔐 鉴权与知识库隔离
+- JWT 强制鉴权（401 兜底，无匿名用户）；`JWT_SECRET` 未配置**拒绝启动**（无公开默认密钥）；登录/注册内置滑动窗口限流（429）
+- KB 归属模型：`owner_id` 私有库 + 公共库兼容，越权 403；显式 `kb_ids` 逐个校验防枚举；**未选库时服务端收敛为"公共库+本人私有库"再下推检索**（修复：空 kb_ids 曾按 tenant 直通，可检索到他人私有库内容）
+- 请求体 tenant_id 忽略（防伪造）；答案缓存按用户隔离；会话历史按归属过滤
+
+> **诚实口径**：当前"多租户"实为**用户级知识库隔离**——注册用户均在 default 租户，隔离依赖 KB `owner_id` 贯通到检索范围/缓存/会话；真正的租户分配列入企业化路线。
 
 ### 💬 对话与流式
 - SSE 双通道流式：Agent 节点进度（step）+ 逐 token 输出
@@ -97,26 +110,44 @@ flowchart TB
 
 ## 🚀 快速启动
 
+前置：Python 3.11+、Node.js 18+、Docker。
+
+### 方式一：Docker 全栈一键部署（推荐，无需阿里云账号）
+
 ```bash
-# 1. 起依赖服务 (MySQL / Redis / Qdrant)
-docker compose up -d
-
-# 2. 初始化MySQL表
-python scripts/init_mysql.py
-
-# 3. 安装依赖
-pip install --user -e .
-
-# 4. 配置 .env (OSS/Qdrant/MySQL/LLM/embedding 凭据)
-copy .env.example .env
-
-# 5. 起API
-python -m apps.api.main
-
-# 6. 入库流水线为API进程内异步(BackgroundTasks), 无需单独Worker
+cp .env.example .env            # Linux/macOS；Windows: copy .env.example .env
+# 编辑 .env：填 LITELLM_* (LLM)、EMBEDDING_API_KEY、JWT_SECRET(生成: python -c "import secrets; print(secrets.token_urlsafe(48))")
+docker compose -f docker-compose.full.yml up -d
 ```
 
-访问 http://localhost:8000 → `/health` 查依赖状态，`/api/v1/query` 问答（需登录拿 token，见下方查询示例）。
+打开 **http://localhost:5173** 注册即用——默认 `STORAGE_BACKEND=local`（本地磁盘对象存储，不依赖 OSS）+ `SEED_DEMO=true`（首次启动自动灌入 48 篇演示语料，欢迎页点示例问题即可看到 CRAG 检索 + 引用溯源全流程）。
+
+### 方式二：宿主机开发模式
+
+```bash
+# 1. 起依赖服务 (MySQL / Redis / Qdrant, 端口已映射到宿主机)
+docker compose up -d
+
+# 2. 安装依赖 (后端 + 前端)
+pip install -e .
+cd web && npm install && cd ..
+
+# 3. 配置 .env (JWT_SECRET 必填, 未配置API拒绝启动)
+copy .env.example .env        # Linux/macOS: cp .env.example .env
+
+# 4. 初始化MySQL表 (幂等: 建表 + 存量表补列/补索引)
+deeprag init-db               # 等价旧入口: python scripts/init_mysql.py
+
+# 5. 启动 (二选一)
+bash start.sh                 # 一键: 后端:8000 + 前端:5173, 合并日志, Ctrl+C 全停
+# 或分别执行:
+#   python -m apps.api.main   # 后端 (入库流水线为API进程内异步, 无需单独Worker)
+#   cd web && npm run dev     # 前端
+```
+
+两种方式入口都是 **http://localhost:5173**；API 文档在 http://localhost:8000/docs 。
+
+> .env 默认按"宿主机起 API"方式配置（localhost + compose 同款密码 `deeprag_dev`）；若 API 也跑在容器里，把 host 改回服务名 `mysql` / `redis` / `http://qdrant`（docker-compose.full.yml 已自动处理）。
 
 ## 📡 查询示例
 
@@ -137,12 +168,66 @@ curl -X POST http://localhost:8000/api/v1/query \
   -d '{"question":"它输出多少维?","conversation_id":"sess-1","mode":"kb"}'
 ```
 
-## 🔐 鉴权与多租户
+## 🔐 鉴权与知识库隔离
 
 - **强制鉴权**：除 `/auth/*`、`/health`、`/` 外所有业务接口需 `Authorization: Bearer <JWT>`；未带/无效 token → 401
 - **KB 归属**：新建 KB 归属创建者（私有）；存量无主 KB 为公共库。私有库的读/写/删/上传/检索一律仅 owner，越权 → 403
-- **tenant 贯通**：tenant_id 从 JWT → users 表 → 检索过滤/入库/缓存世代全链路服务端取值，请求体字段被忽略（防跨租户伪造）
+- **检索范围收敛**：显式 `kb_ids` 逐个校验（防枚举越权）；未选库时服务端解析为「公共库+本人私有库」显式列表再下推——检索永远不会跨越到他人私有库
+- **限流**：登录按 (邮箱, IP) 滑动窗口限失败次数，注册按 IP 限频（阈值可配，见 .env.example）
 - **缓存隔离**：查询结果缓存键含 user_id，不同用户同问题不复用缓存
+
+### 🔌 MCP Server：让 Claude Code / Cursor 把 DeepRAG 当知识后端
+
+接入三步：**① 生成接入令牌**（网页左下角「MCP 接入」面板，长效 90 天，重新生成即旧令牌失效）→ **② 复制面板里按你的部署方式生成的客户端配置** → **③** 重启客户端。面板给的是带令牌的完整 JSON，下面是它生成的样子：
+
+**Docker 全栈部署（推荐）**——MCP server 在容器内运行，镜像自带，宿主机不需要 Python：
+
+```json
+{ "mcpServers": { "deeprag": {
+    "command": "docker",
+    "args": ["compose", "-f", "/path/to/DeepRAG/docker-compose.full.yml",
+             "run", "--rm", "-T", "--no-deps", "-e", "DEEPRAG_MCP_TOKEN", "api", "deeprag-mcp"],
+    "env": { "DEEPRAG_MCP_TOKEN": "<接入令牌>" } } } }
+```
+
+**宿主机开发模式**——`docker compose up -d` 起依赖、API 跑在本机：
+
+```bash
+uv tool install "deeprag[mcp] @ git+https://github.com/wzxsdf/DeepRAG@v0.4.0"   # 免 clone
+# 或在仓库目录: pip install -e ".[mcp]"
+```
+
+```json
+{ "mcpServers": { "deeprag": { "command": "deeprag-mcp",
+    "env": { "DEEPRAG_ENV_FILE": "/path/to/DeepRAG/.env", "DEEPRAG_MCP_TOKEN": "<接入令牌>" } } } }
+```
+
+- **三个工具**：`kb_list`（列出可见知识库）/ `kb_search`（混合检索 + Cross-Encoder 精排，不调 LLM，约 1~2s）/ `kb_ask`（完整 CRAG 问答，一般 8~30s，答案自带引用与 `kb_grounded` 校验标记；非 grounded 的诚实降级会在 `source` 里注明）
+- **安全口径与 Web 端一致**：令牌只能检索"公共库 + 本人私有库"，且**不能调用 REST API**（最小权限）；越权/失效令牌返回结构化错误
+- **配置定位**：默认读启动目录下的 `.env`。从别的目录启动（Claude Code 通常开在你自己的工作区）必须用 `DEEPRAG_ENV_FILE` 指定后端那份 `.env` 的绝对路径；`.env` 里的相对路径以该文件所在目录为基准
+- **自检**：`deeprag mcp-check -- <启动命令>` 一条命令验证三工具全链路，失败会给出原因、已知故障的修法和 server 日志尾部（旧入口 `python scripts/test_mcp_stdio.py -- …` 等价）
+
+> ⚠️ v0.3.0 没写清楚、v0.3.1 修正的两点：(1) **Docker 全栈部署不要在宿主机运行 MCP 去连它**——文档对象在容器卷里，宿主机进程读不到父块上下文，**不报错但答案质量下降**（`kb_search` 返回的 `parent_chars` 全为 0 即是此症）；(2) 从 v0.3.0 升级需 `docker compose -f docker-compose.full.yml up -d --build` 重建镜像，旧镜像里没有 `deeprag-mcp`。
+>
+> 📝 接不上时先跑自检；想了解每个坑是怎么定位的，见 [MCP 接入实录：七个坑的现象 / 定位 / 修法](docs/articles/mcp-integration-war-story.md)（[English](docs/articles/mcp-integration-war-story.en.md)）。
+
+## 🧰 命令行工具（`deeprag`）
+
+装完包就有一个统一入口（零新增依赖；`deeprag --help` 秒开，重依赖只在对应子命令触发时加载）。容器镜像里同样可用：`docker compose -f docker-compose.full.yml exec api deeprag <子命令>`。
+
+| 命令 | 作用 |
+|---|---|
+| `deeprag init-db` | 初始化 MySQL 表结构，幂等（建表 + 存量表补列/补索引 + 运行时 DDL） |
+| `deeprag seed` | 往 default 知识库灌入 48 篇演示语料（库非空则跳过） |
+| `deeprag eval run [--only all\|retrieval\|crag] [--resumable] [--max-q N]` | golden 消融评测，报告写入 `docs/trials/` |
+| `deeprag eval aggregate [--v2] [trial_id …]` | 把 trial CSV 聚合成基线表（mean±std） |
+| `deeprag eval calibrate-rerank [--pos-n N]` | rerank 阈值标定——**换 rerank 模型后必跑** |
+| `deeprag bench longbench …` | 公开长文档基准 LongBench（见下节） |
+| `deeprag bench score --workspace <目录>` | 对已跑完的 LongBench 工作目录重新打分 / 出报告（不调模型） |
+| `deeprag mcp-check -- <启动命令>` | MCP stdio 全链路自检 |
+| `deeprag doctor [--no-call]` | 部署环境体检（配置 / MySQL 表与列 / Qdrant 版本与维度 / 对象存储 / 模型端点），不打印密钥；`--no-call` 只查配置 |
+
+> `scripts/` 下的旧入口（`init_mysql.py` / `run_w2_eval.py` / `aggregate_baseline.py` / `calibrate_rerank.py` / `test_mcp_stdio.py`）全部保留，参数不变，内部转调上面的子命令。
 
 ## 🧪 评测与消融
 
@@ -156,12 +241,41 @@ curl -X POST http://localhost:8000/api/v1/query \
 
 > **诚实口径**：以上数字来自自建 golden v3 评测集（62问×48文档+10不可答），非公开学术基准；judge 为独立异模型评分，trial 记录全量入档，跨窗口 rerank 分数漂移已识别并防御（窗口指纹/熔断/自愈重试）。
 
+**golden v4/v5 更新**（口径与 v3 不混用，详见 [baseline.md](docs/trials/baseline.md)）：
+v4（100问×48文档+18不可答）控制组 judge_answer **0.894**、诚实降级 **18/18**、kb 首查 p50 9.9s；
+v5（v4 + 20 个带指代的多轮问 = 120问）多轮 judge_answer **0.950**、不可答重验 18/18。
+另有 reranker A/B 定论入档：Qwen3-Reranker-4B 检索召回更优但击穿拒答防线（18/18→17/18），最终采用「Qwen 排序 + bge 分数拒答门控」双模型集成（可选开，默认关）。
+
 复现评测：
 
 ```bash
-python scripts/run_w2_eval.py --only all        # 消融+漏斗+CRAG+不可答
-python scripts/aggregate_baseline.py            # 聚合基线 mean±std
+deeprag eval run --only all        # 消融+漏斗+CRAG+不可答 (旧入口: python scripts/run_w2_eval.py)
+deeprag eval aggregate             # 聚合基线 mean±std (旧入口: python scripts/aggregate_baseline.py)
 ```
+
+### 公开长文档基准：LongBench（跑批器已就绪，全量结果待产出）
+
+自建 golden 集能衡量"改动前后"，但没法和别人比。`deeprag bench longbench` 把 [LongBench (v1)](https://github.com/THUDM/LongBench) 的 12 个文档问答/摘要数据集接进了同一条生产链路：
+
+- **口径**：每题的文档按生产方式入库（段落块 → 父子分块 → 混合检索 + 精排，**最终上下文 = 精排后 top-5 片段**），问题用官方提示词（去掉内联全文那一段），答案按**官方指标**打分（F1 / ROUGE-L，多参考答案取 max）；预测先去掉 `[n]` 引用标记，再按官方 `max_gen` 截断
+- **和谁比**：对应 LongBench 论文里的 *retrieval* 设置（检索器 + 生成模型），不是长上下文读全文的设置
+- **隔离**：默认只连本机 Qdrant（拒绝远程库，需显式 `--allow-remote-qdrant`）、禁用联网搜索（答案必须来自文档）；同一工作目录重跑即续跑；端点偶发 5xx / 超时的题在收尾时自动重试（`--retry-rounds`，默认 2 轮）
+- **报告**：按数据集、按文档长度分桶（0-4k / 4-8k / 8k+），附 token 用量、费用估算（`--price-in/--price-out`）和"精排证据里有没有参考答案"的诊断列
+
+```bash
+pip install -e ".[bench]"            # ROUGE-L 指标依赖(与官方同一个 rouge 实现)
+deeprag bench longbench --list       # 支持的数据集
+# 数据: huggingface.co/datasets/THUDM/LongBench 的 data.zip(114MB, 解压得 data/<dataset>.jsonl); 国内可走 hf-mirror.com
+docker run -d --name deeprag-bench-qdrant -p 127.0.0.1:16333:6333 qdrant/qdrant:v1.15.5
+deeprag bench longbench --data <path>/data --plan --per-dataset 15        # 只看抽样计划, 不调API
+deeprag bench longbench --data <path>/data --per-dataset 15 \
+    --qdrant-host 127.0.0.1 --qdrant-port 16333 --price-in 2 --price-out 8  # 小规模试跑
+deeprag bench score --workspace data/bench/longbench/<目录>                 # 只重新打分/出报告, 不调模型
+```
+
+> 状态：全量 2,350 题的结果尚未产出；产出后会把上面的"非公开基准"注记换成可对比的数字。
+>
+> **抽样试跑（180 题，`smoke_180b`，20261207）的两个观察**，全量跑之前需要先想清楚：① 4 个摘要类数据集（gov_report / qmsum / multi_news / vcsum）占 34% 题量却消耗约 52% 的 LLM 费用，且"通读概括"类任务与"精排 top-5 片段"的证据供给结构性不匹配（kb_grounded 仅 11/60）——要么提高摘要类上下文预算 / 走 map-reduce，要么如实标注为已知弱项；② 问答类的瓶颈更靠召回侧：narrativeqa / qasper / musique 的"证据含答案"仅 13% / 29% / 27%（精排没拦到证据，改写救不回来），与 Roadmap 的精排侧优化是同一条线。
 
 <details>
 <summary><b>全部验证脚本</b></summary>
@@ -202,10 +316,12 @@ DeepRAG/
 ├── src/agents/        # CRAG 状态机 + ReAct/Planner Agent + 查询路由
 ├── src/retrieval/     # 混合检索(RRF) + 嵌入 + Cross-Encoder 精排
 ├── src/storage/       # Qdrant / MySQL(aiomysql) / OSS / Repository 层
-├── src/evaluation/    # golden 集 + 消融评测器(断点续跑/熔断/独立judge)
+├── src/evaluation/    # golden 集 + 消融评测器(断点续跑/熔断/独立judge) + LongBench 公开基准(deeprag bench)
+├── src/cli/           # deeprag 命令行: init-db / seed / eval / bench / mcp-check
 ├── src/core/          # 配置 / LLM网关 / lifespan / 日志
 ├── src/memory/        # 短期记忆治理(默认开) + 长期记忆(默认关断,待A/B)
-├── scripts/           # 验证脚本 + 评测执行器
+├── src/mcp_server/    # MCP server(stdio): Claude Code / Cursor 即插即用
+├── scripts/           # 集成验证脚本 + 旧入口(转调 deeprag CLI)
 ├── docs/trials/       # 全量评测 trial 记录 + 基线
 └── tests/unit/        # 单元测试(CI)
 ```
@@ -215,10 +331,16 @@ DeepRAG/
 - [x] CRAG 自纠闭环（改写重检索 / 反馈重生成 / 阈值拒答校准）
 - [x] 混合检索消融定案（sparse 权重扫参，结论入档）
 - [x] 独立 judge 评测 + 不可答负样本 + 断点续跑评测基建
-- [x] 多租户最小安全版（JWT 强制鉴权 + KB 归属 + tenant 贯通 + 缓存隔离）
-- [ ] **精排侧优化**：剩余口语问缺口的失败签名已定位为 cross-encoder 打分瓶颈（文档在候选池但得分<0.30）→ 本地 reranker / 分问阈值校准
+- [x] 安全加固（检索范围服务端收敛 + JWT fail-fast + 登录/注册限流，20261204）
+- [x] **MCP 之外的部署体验**（20261204）：应用层 Dockerfile + 全栈 compose 一条命令起全套；本地磁盘对象存储后端（摆脱阿里云 OSS 强依赖）；`SEED_DEMO=true` 启动即灌演示语料
+- [x] **MCP server**（20261206）：`kb_list` / `kb_search` / `kb_ask` 三工具，Claude Code / Cursor 即插即用；v0.3.1 补齐接入体验（长效接入令牌 + 面板、容器内运行、`DEEPRAG_ENV_FILE`、stdio 自检脚本）
+- [x] **`deeprag` 命令行**（20261207）：建库 / 演示语料 / golden 评测 / MCP 自检收编为子命令；新增 LongBench 公开长文档基准跑批器（官方口径、隔离、断点续跑）
+- [ ] **待决策：golden 对照复跑**（优先级高）——中文 token 估算校准后多轮治理窗口实质变小，golden v5 多轮 judge 0.950 是旧口径（chars/4）下测得，需重跑确认无回退；同轮可覆盖 kb 片段截断 600 / plan 步骤并行两项行为变化（约 ¥5-8 / 120 问 / 20-40 分钟，`deeprag eval run --only crag`）
+- [ ] **待决策：LongBench 摘要类处理**（全量跑前置）——4 个摘要类数据集占 34% 题量 / ~52% LLM 费用，且与"精排 top-5 证据供给"结构性不匹配（kb_grounded 11/60）：提高上下文预算 / map-reduce / 标注已知弱项只跑问答类，三选一
+- [ ] 精排侧优化：剩余口语问缺口已定位为 cross-encoder 打分瓶颈（文档在候选池但得分<0.30）→ 本地 reranker / 分问阈值校准
 - [ ] 长期记忆质量 A/B 重评（代码保留，默认关断）
-- [ ] Agent 规划与工具深度优化
+- [x] 英文界面 (i18n)（20261207，社区 PR #9：零依赖双语字典，默认中文不变）
+- [ ] LongBench 全量结果并写入 README（跑批器已就绪；前置见上方"摘要类处理"待决策项）
 
 ## 📚 文档
 

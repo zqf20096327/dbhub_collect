@@ -1,17 +1,19 @@
 django-pgpubsub
 ===============
 
-``django-pgpubsub`` provides a framework for building an asynchronous
-and distributed message processing network on top of a Django application
-using a PostgreSQL database. This is achieved by leveraging Postgres'
-[LISTEN/NOTIFY](https://www.postgresql.org/docs/current/sql-notify.html)
-protocol to build a message queue at the database layer.
-The simple user-friendly interface,
-minimal infrastructural requirements and the ability to leverage Postgres'
-transactional behaviour to achieve exactly-once messaging, makes
-``django-pgpubsub`` a solid choice as a lightweight alternative to AMPQ
-messaging services, such as
-[Celery](https://docs.celeryq.dev/en/stable/search.html?q=ampq)
+``django-pgpubsub`` builds on Postgres' [LISTEN/NOTIFY](https://www.postgresql.org/docs/current/sql-notify.html)
+protocol so that a Django application can react to changes in its database, with
+no extra infrastructure. It gives us:
+
+- **Live updates from the database straight to the browser.** Stream
+  notifications to open web requests as server-sent events, with no background
+  worker, polling or message broker in between.
+- **An asynchronous, distributed message processing network.** Run your python
+  callbacks in background worker processes, with exactly-once processing and
+  recovery, as a lightweight alternative to AMQP messaging services such as
+  [Celery](https://docs.celeryq.dev/en/stable/search.html?q=amqp).
+
+Define a channel once and use it either way, or both at the same time.
 
 
 Documentation
@@ -29,11 +31,17 @@ Primary Authors
 Highlights
 ==========
 
+- **Stream Live Updates to the Browser**: an ASGI process holds one database
+  connection which ``LISTEN``s for notifications and pushes each one to every
+  open browser, for example as server-sent events. There is no background
+  worker to run and no polling: a row is inserted and the page updates.
+  Adding another browser never opens another database connection.
+
 - **Minimal Operational Infrastructure**: If you're already running a Django application
   on top of a Postgres database, the installation of this library is the sum total
-  of the operational work required to implement a framework for a distributed
-  message processing framework. No additional frameworks or technologies
-  are required.
+  of the operational work required to stream live updates or to implement a
+  distributed message processing framework. No additional frameworks or
+  technologies are required.
 
 - **Integration with Postgres Triggers (via django-pgtrigger)**:
   To quote the [official](https://www.postgresql.org/docs/current/sql-notify.html)
@@ -55,24 +63,30 @@ Highlights
   on something at the application layer (for example, a ``post_save`` signal,
   which could easily be missed if the ``bulk_create`` method was used).
 
-- **Lightweight Polling**: we make use of the Postgres ``LISTEN/NOTIFY``
-  protocol to have achieve notification polling which uses
-  [no CPU and no database transactions unless there is a message to read.](https://www.psycopg.org/docs/advanced.html#asynchronous-notifications)
-  (Note: This is true when using the `psycopg2` library, which is the default. `psycopg3` is supported,
-   but polling incurs a small CPU cost to fetch the notifications.
-   We hope to fix this in the future once `psycopg3` makes it easier to poll for notifications client side).
+- **Lightweight Polling**: in both modes, we make use of the Postgres ``LISTEN/NOTIFY``
+  protocol to achieve notification polling without database queries while
+  waiting for messages.
 
-- **Exactly-once notification processing**: ``django-pgpubsub`` can be configured so
+- **Two ways to listen**: *streaming listeners* push live notifications to
+  open requests, while *processing listeners* run your python callbacks in
+  ``listen`` worker processes (the Celery-like mode). Both can consume the same
+  channel at the same time. See [Two ways to listen](#two-ways-to-listen).
+
+- **Typed payloads**: every channel declares the type of its payload, so
+  ``notify`` calls and listener functions are checked by ``mypy`` and callbacks
+  receive validated objects instead of loose keyword arguments.
+
+- **Exactly-once notification processing** (processing listeners): ``django-pgpubsub`` can be configured so
   that notifications are processed exactly once. This is achieved by storing
   a copy of each new notification in the database and mandating that a notification
   processor must obtain a postgres lock on that message before processing it.
   This allows us to have concurrent processes listening to the same message channel
-  with the guarantee that no two channels will act on the same notification. Moreover,
+  with the guarantee that no two listeners will act on the same notification. Moreover,
   the use of Django's ``.select_for_update(skip_locked=True)`` method allows
   concurrent listeners to continue processing incoming messages without waiting
   for lock-release events from other listening processes.
 
-- **Durability and Recovery**: ``django-pgpubsub`` can be configured so that
+- **Durability and Recovery** (processing listeners): ``django-pgpubsub`` can be configured so that
   notifications are stored in the database before they're sent to be processed.
   This allows us to replay any notification which may have been missed by listening
   processes, for example in the event a notification was sent whilst the listening
@@ -86,17 +100,34 @@ Highlights
 Quick start
 ===========
 
+Supported versions
+------------------
+
+``django-pgpubsub`` 2.0.0 supports:
+
+- Python 3.10 through 3.14.
+- Django 4.2, 5.2, 6.0, and 6.1, subject to Django's Python compatibility.
+- Psycopg 3.3.9 or later; Psycopg 2 is not supported.
+- django-pgtrigger 4.17.0 or later.
+- PostgreSQL 16 is covered by the project's automated tests.
+
+The tested combinations are:
+
+- Django 4.2 and 5.2 on Python 3.10 through 3.13.
+- Django 6.0 on Python 3.12 through 3.14.
+- Django 6.1 on Python 3.14.
+
 Prerequisites
 -------------
 
-Before using this library, you must be running Django 2.2 (or later) on top
-of a (single) PostgreSQL 11 (or later) database.
+Before using this library, install a supported Python and Django combination
+and connect Django to PostgreSQL using Psycopg 3.
 
 
 Installing
 ----------
 
-    pip install django-pgpubsub
+    pip install "django-pgpubsub==2.0.0"
 
 ``django-pgpubsub`` ships with a ``Notification`` model. This table must
 be added to the app's database via the usual django ``migrate`` command.
@@ -104,64 +135,157 @@ We should also add `pgpubsub` and `pgtrigger` into `INSTALLED_APPS`.
 Additionally, if we wish to run the `pgpubsub` tests, we need to add
 `pgpubsub.tests` into `INSTALLED_APPS` too.
 
-Minimal Example
----------------
+Upgrading from 1.3.1 to 2.0.0
+-----------------------------
 
-Let's get a brief overview of how to use ``pgpubsub`` to asynchronously
-create a ``Post`` row whenever an ``Author`` row is inserted into the
-database. For this example, our notifying event will come from a
-postgres trigger, but this is not a requirement for all notifying events.
-A more detailed version of this example, and an example which
-does not use a postgres trigger, can be found in the
-**Documentation (by Example)** section below.
+Version 2.0.0 is a major release with breaking changes: new minimum Python,
+Django and Psycopg versions, and typed channel payloads. See
+[Migrating to 2.0.0](https://django-pgpubsub.readthedocs.io/en/latest/upgrading.html)
+for exactly what changed and what to do about it.
 
-**Define a Channel**
+Two ways to listen
+------------------
 
-Channels are the medium through which we send notifications.
-We define our channel in our app's ``channels.py`` file as a dataclass
-as follows:
+Channels are how ``pgpubsub`` sends notifications. There are two ways to
+consume them, and the same channel can be used with either, or both:
+
+|                | Streaming listener                           | Processing listener                                |
+|----------------|----------------------------------------------|----------------------------------------------------|
+| **Use it to**  | show live updates to people looking right now | do work: update data, send an email                |
+| **Runs in**    | your ASGI processes, no worker needed        | ``./manage.py listen`` worker processes            |
+| **Delivery**   | every open request gets every notification   | handled once (with ``lock_notifications``)         |
+| **If missed**  | lost: streaming is live only                 | can be stored and replayed with ``--recover``      |
+| **Connections**| one per ASGI process, however many browsers  | one per worker process                             |
+
+Let's look at each in turn, using the same ``Author`` channel. The first example
+streams every new ``Author`` to the browser. The second creates a ``Post`` for
+each new ``Author`` in a background worker.
+
+Streaming live updates to the browser
+-------------------------------------
+
+Suppose we want a page which shows new ``Author`` rows the moment they're
+inserted. With a *streaming listener*, our ASGI server keeps a single database
+connection ``LISTEN``ing to a channel and pushes each notification to every
+open browser, for example as server-sent events. No background worker is
+involved.
+
+First we define a channel in our app's ``channels.py`` file. Here our notifying
+event will come from a postgres trigger, so we also declare the trigger under
+the channel:
 
 ```python
-from dataclasses import dataclass
-
+import pgpubsub
 from pgpubsub.channel import TriggerChannel
 from pgpubsub.tests.models import Author
 
 
-@dataclass
-class AuthorTriggerChannel(TriggerChannel):
+class AuthorTriggerChannel(TriggerChannel[Author]):
     model = Author
+
+
+pgpubsub.post_insert_trigger(AuthorTriggerChannel)
 ```
+
+As with ``django-pgtrigger``, we need to run ``makemigrations`` and ``migrate``
+after declaring a trigger, and ``channels`` must be imported in our app's
+``AppConfig.ready()`` so that the trigger is registered at startup. Notifying
+from a trigger isn't a requirement: a channel can also be notified with
+``pgpubsub.notify``.
+
+Then we create one ``StreamingListener`` and wrap our ASGI application with
+``StreamingListenerApplication``, which starts the listener when the server
+starts and stops it when the server shuts down:
+
+```python
+# streaming.py
+from pgpubsub import StreamingListener
+from pgpubsub.tests.channels import AuthorTriggerChannel
+
+streaming_listener = StreamingListener(channels=[AuthorTriggerChannel])
+
+
+# asgi.py
+from django.core.asgi import get_asgi_application
+from pgpubsub import StreamingListenerApplication
+
+application = StreamingListenerApplication(
+    get_asgi_application(),
+    streaming_listener,
+)
+```
+
+Finally, a view subscribes with ``stream()``. The payload of every trigger
+notification has an ``old`` and a ``new`` field, which are the row before and
+after the change (so for an insert, ``old`` is ``None``). Streaming a single
+channel gives us a fully typed payload, so ``payload.new`` is an ``Author``:
+
+```python
+async def author_notifications(request: HttpRequest) -> StreamingHttpResponse:
+    async def events() -> AsyncIterator[str]:
+        async with streaming_listener.stream(AuthorTriggerChannel) as notifications:
+            async for notification in notifications:
+                author = notification.payload.new
+                yield f'event: author\ndata: {json.dumps({"id": author.pk})}\n\n'
+
+    return StreamingHttpResponse(events(), content_type='text/event-stream')
+```
+
+Now whenever an ``Author`` is inserted into our database, every open page
+receives it straight away.
+
+Streaming is live only (nothing is replayed), and ``pgpubsub`` doesn't know who
+may see a notification, so the view must check permissions itself. See the
+docs on [choosing a listener mode](https://django-pgpubsub.readthedocs.io/en/latest/listener_modes.html)
+and [streaming listeners](https://django-pgpubsub.readthedocs.io/en/latest/streaming.html)
+for slow clients, reconnecting and process topology.
+
+Running background tasks from the database
+------------------------------------------
+
+Now let's use ``pgpubsub`` to asynchronously create a ``Post`` row whenever an
+``Author`` row is inserted into the database, using the same
+``AuthorTriggerChannel`` as above. A more detailed version of this example, and
+an example which does not use a postgres trigger, can be found in the
+[documentation](https://django-pgpubsub.readthedocs.io/en/latest/example_app.html).
 
 **Define a Listener**
 
-A *listener* is the function which processes notifications sent through a channel.
+A processing *listener* is the function which processes notifications sent through a channel.
 We define our listener in our app's ``listeners.py`` file as follows:
 
 ```python
 import datetime
 
 import pgpubsub
+from pgpubsub.channel import TriggerPayload
 from pgpubsub.tests.channels import AuthorTriggerChannel
 from pgpubsub.tests.models import Author, Post
 
 
 @pgpubsub.post_insert_listener(AuthorTriggerChannel)
-def create_first_post_for_author(old: Author, new: Author):
-    print(f'Creating first post for {new.name}')
+def create_first_post_for_author(payload: TriggerPayload[Author]) -> None:
+    assert payload.new is not None
+    print(f'Creating first post for {payload.new.name}')
     Post.objects.create(
-        author_id=new.pk,
+        author_id=payload.new.pk,
         content='Welcome! This is your first post',
         date=datetime.date.today(),
     )
 ```
 
+A trigger listener receives a single ``TriggerPayload`` with the ``old`` and
+``new`` model instances (either may be ``None``, depending on the event) and
+the optional ``context``.
+
 **Note that since ``AuthorTriggerChannel`` is a trigger-based channel, we need
 to perform a ``migrate`` command after first defining the above listener
-so as to install the underlying trigger in the database.**
+so as to install the underlying trigger in the database.** The listener
+decorator installs the same trigger as ``post_insert_trigger``, so if we
+already declared that for streaming above, there is nothing more to add.
 
-Finally, we must also ensure  that this listeners.py module is imported into the app's config
-class. In this example, our app is calls "tests":
+Finally, we must also ensure that this listeners.py module is imported into the app's config
+class. In this example, our app is called "tests":
 
 ```python
 # tests/apps.py
@@ -190,6 +314,16 @@ a ``Post`` object referencing that ``Author``:
 
 https://user-images.githubusercontent.com/18212082/165683416-b5cbeca1-ea94-4cd4-a5a1-81751e1b0feb.mov
 
+
+More documentation
+------------------
+
+The full documentation covers
+[choosing between processing and streaming listeners](https://django-pgpubsub.readthedocs.io/en/latest/listener_modes.html),
+[streaming to open requests](https://django-pgpubsub.readthedocs.io/en/latest/streaming.html),
+[regular channels](https://django-pgpubsub.readthedocs.io/en/latest/channels.html)
+and [upgrading to typed payloads](https://django-pgpubsub.readthedocs.io/en/latest/typed_payloads_upgrade.html).
+
 Live Demos
 ==========
 
@@ -204,3 +338,17 @@ listener function. Note how only one processes is able to process any given
 notification:
 
 https://user-images.githubusercontent.com/18212082/165823588-df91e84a-47f2-4220-8999-8556665e3de3.mov
+
+
+Streaming Database Events to the Browser
+----------------------------------------
+
+A motion-activated camera on a Raspberry Pi records a clip and posts it to a Django backend. The backend persists the video and publishes a notification through django-pgpubsub (Postgres LISTEN/NOTIFY), which delivers it to connected browsers in real time.
+
+
+https://github.com/user-attachments/assets/752d8a9e-37df-49ec-a142-ff48f1c9bb4c
+
+
+
+
+

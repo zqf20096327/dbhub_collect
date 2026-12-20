@@ -14,9 +14,9 @@
   <img src="https://img.shields.io/badge/Swift-5-orange?style=flat-square" alt="Swift 5">
   <img src="https://img.shields.io/badge/dependencies-0-brightgreen?style=flat-square" alt="No dependencies">
   <img src="https://img.shields.io/badge/data-local-blue?style=flat-square" alt="Local only">
-  <img src="https://img.shields.io/badge/tests-340-brightgreen?style=flat-square" alt="340 tests">
+  <img src="https://img.shields.io/badge/tests-370-brightgreen?style=flat-square" alt="370 tests">
   <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License">
-  <img src="https://img.shields.io/badge/status-0.7.5-lightgrey?style=flat-square" alt="Status 0.7.5">
+  <img src="https://img.shields.io/badge/status-0.7.8-lightgrey?style=flat-square" alt="Status 0.7.8">
 </p>
 
 <p align="center">
@@ -27,20 +27,19 @@
 
 Mindscape 是一个纯本地的 macOS 思维导图应用：打开即画，数据全部保存在本机。它没有登录、没有云同步、不依赖任何第三方库；默认不联网，只有手动检查更新或在设置里开启自动检查时才会访问 GitHub。
 
-当前版本：**0.7.5**（功能和数据结构仍可能调整）
+当前版本：**0.7.8**（功能和数据结构仍可能调整）
 
-### 0.7.5 新增
+### 0.7.8 新增
 
-- **备注实时 Markdown**：编辑框按 Obsidian 的方式实时排版，光标所在行显示源码，其它行隐藏标记并直接呈现粗体、斜体、删除线、高亮、行内代码、链接和标题；光标移走后自动恢复渲染
-- **统一引用块**：卡片、属性面板备注框、备注放大弹窗使用同一套引用块——整块铺满文字区、左侧 5pt 色条、上下 4pt 内边距；深色主题单独校色，引用文字为正文色 + 轻微斜体
-- **备注工具条与可编辑大窗**：属性面板新增 Markdown 快捷工具条；备注可打开 820×620 的大窗编辑，修改实时写回，长备注可滚动
-- **内容卡片继续完善**：卡片标签带节点名，引用 / 高亮 / 列表按格式渲染；长卡片不再把相邻节点挤弯，841 节点的卡片排布 56ms → 2.4ms
+- **备注卡片背景色**：属性面板「备注背景」或右键「备注背景」可选默认 + 珊瑚 / 琥珀 / 薄荷 / 天蓝 / 紫罗兰 / 石墨；浅色主题调成粉彩、深色主题压成深色卡片，文字和 Markdown 颜色按对比度重新取色；批量选择可一次设置
+- 颜色保存在节点上，支持撤销 / 重做、复制 / 粘贴、JSON 导入导出和 PNG / PDF 导出
+- 去掉备注卡片引线末端的小圆点，避免卡片被避让挪到节点另一侧时留下孤立的点
 
 ---
 
 ## 截图
 
-截图和 GIF 全部来自 **0.7.5**（示例数据），在 macOS 虚拟机里实拍。
+截图和 GIF 全部来自 **0.7.8**（示例数据），在 macOS 虚拟机里实拍。
 
 <p align="center">
   <img src="docs/screenshots/main.png" width="100%" alt="主界面：目录、画布与 27 个节点的路线图">
@@ -147,6 +146,7 @@ Mindscape 是一个纯本地的 macOS 思维导图应用：打开即画，数据
 - 有子节点的节点是一张**总结卡**：大括号从卡片尖端伸出、罩住整块子节点，读作「这一组内容的总结」
 - 卡片位置跟着布局走：思维导图在左右两侧；组织架构、树形、时间轴在整块下方 + 横向括号；括号图与自由布局一致
 - 配色只从当前主题内部取色，深浅色主题都自动适配；总结卡比备注卡更实一点
+- 备注卡片可以单独选背景色：属性面板「备注背景」或右键「备注背景」提供默认 + 6 种颜色；浅色主题自动调成粉彩、深色主题压成深色卡片，文字和 Markdown 颜色按对比度重新取色；批量选择时可一次设置
 - 备注编辑框按 Obsidian 的方式实时渲染：光标所在行显示 Markdown 源码，其它行隐藏语法标记、直接显示粗体 / 高亮 / 标题等样式；光标移开后上一行自动恢复渲染
 - 备注输入框上方有 Markdown 快捷工具栏：粗体、斜体、删除线、高亮（8 色）、行内代码、链接，以及标题、列表、引用、代码块和清空格式；按选区生效，多行会逐行处理；工具条按面板宽度自动换行，第一行填满、所有行左对齐
 - 备注框从 82pt 增高到 200pt，工具条和七八行备注能同时看到
@@ -280,7 +280,7 @@ Mindscape 是一个纯本地的 macOS 思维导图应用：打开即画，数据
 
 ### 下载
 
-**下载**：[`Mindscape-0.7.5.dmg`](https://github.com/jiuxianzai/Mindscape/releases/download/v0.7.5/Mindscape-0.7.5.dmg)，打开后把 Mindscape 拖进 Applications。
+**下载**：[`Mindscape-0.7.8.dmg`](https://github.com/jiuxianzai/Mindscape/releases/download/v0.7.8/Mindscape-0.7.8.dmg)，打开后把 Mindscape 拖进 Applications。
 
 当前构建为 **ad-hoc 签名**，没有 notarization。首次打开如果被 Gatekeeper 拦下：
 
@@ -308,7 +308,7 @@ open Mindscape.xcodeproj
 打包与本地安装：
 
 ```bash
-make package    # 生成 dist/Mindscape-0.7.5.dmg、.zip 和 .dmg.sha256
+make package    # 生成 dist/Mindscape-0.7.8.dmg、.zip 和 .dmg.sha256
 make publish    # 用 gh 创建 GitHub Release（需已 gh auth login）
 make install    # 安装到 /Applications 并启动
 ```
@@ -427,7 +427,7 @@ Agent 也可以直接访问 `http://127.0.0.1:47821/openapi.json`（实际端口
 | 图标 | SF Symbols |
 | 数据 | 系统 `libsqlite3`，WAL 模式 |
 | 工程 | XcodeGen（`project.yml`） |
-| 测试 | XCTest（340 个用例，含画布交互与渲染回归） |
+| 测试 | XCTest（370 个用例，含画布交互与渲染回归） |
 | 最低系统 | macOS 14 |
 | 架构 | Universal（arm64 + x86_64） |
 | 第三方依赖 | 无 |

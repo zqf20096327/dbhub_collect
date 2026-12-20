@@ -36,26 +36,15 @@ Release artifacts are available in the following formats:
 - CSV
 - JSON
 - JSON splitted (multiple data files)
-- Smile (binary variant of the JSON format)
 - SQL (MySQL, PostgreSQL or SQLite .sql dump files to create and populate a custom database)
 - SQL with single inserts (much smaller .sql dump files with single insert per table; better performance but not supported by all platforms)
 - SQLite database
 
 
-## Notable changes in `>= v2026.8.2`
+## Notable changes in `>= v2027.0.0`
 
-- Added `sprintRaceLaps`, `sprintRaceDistance`, `sprintRaceScheduledLaps` and `sprintRaceScheduledDistance` properties to `Race` object.
-
-To accommodate this change the JSON Schema is bumped to version `v6.5.0`.
-
-
-## Notable changes in `>= v2026.0.1`
-
-- Added new `CircuitLayout` object.
-- Added `layouts` property to `Circuit` object.
-- Added `circuitLayoutId` property to `Race` object.
-
-To accommodate this change the JSON Schema is bumped to version `v6.4.0`.
+- Switched from `.zip` to (npm-compatible) `.tgz` release artifacts and removed Smile artifacts ([#167](https://github.com/f1db/f1db/discussions/167)).
+- Added `*_normalized` columns for case- and accent-insensitive filtering and sorting in the SQL and SQLite database artifacts ([#171](https://github.com/f1db/f1db/discussions/171)).
 
 
 ## F1DB JSON Schema
@@ -65,8 +54,6 @@ schema file contains all F1DB object definitions and serves as the main document
 
 For the splitted distributions the [splitted](https://github.com/f1db/f1db/tree/main/src/schema/current/splitted)
 schema files must be used.
-
-Both the JSON and Smile artifacts validate against the F1DB Json Schema.
 
 See the [Changelog](./CHANGELOG.md) for details about schema changes and version compatibility.
 
@@ -94,7 +81,7 @@ Releases are versioned using a "customized" [CalVer] versioning scheme:
 which uses the following conventions:
 
 - **YYYY** – Full year of the season – `2026`, ..
-- **RR** – Round number within the season – `00`, `01`, `02`, .., `10`, `11`, ..
+- **RR** – Round number within the season – `0`, `1`, `2`, .., `10`, `11`, ..
 - **MICRO** – Patch version – `0`, `1`, `2`, ..
 - **MODIFIER** – An optional text tag like `dev`, `alpha`, `beta`, `rc`, ..
 
@@ -102,12 +89,12 @@ Note this is basically the `YYYY.MINOR.MICRO(-MODIFIER)` pattern where `MINOR` i
 
 Examples:
 
-- **2026.00.0** – Pre-season release before the 1<sup>st</sup> race round of the 2026 season.
-- **2026.00.1** – First pre-season patch release before the 1<sup>st</sup> race round of the 2026 season.
-- **2026.01.0** – Final release after the 1<sup>st</sup> race round of the 2026 season.
-- **2026.02.0** – Final release after the 2<sup>nd</sup> race round of the 2026 season.
-- **2026.02.1** – First patch release after the 2<sup>nd</sup> race round of the 2026 season.
-- **2026.02.2** – Second patch release after the 2<sup>nd</sup> race round of the 2026 season.
+- **2026.0.0** – Pre-season release before the 1<sup>st</sup> race round of the 2026 season.
+- **2026.0.1** – First pre-season patch release before the 1<sup>st</sup> race round of the 2026 season.
+- **2026.1.0** – Final release after the 1<sup>st</sup> race round of the 2026 season.
+- **2026.2.0** – Final release after the 2<sup>nd</sup> race round of the 2026 season.
+- **2026.2.1** – First patch release after the 2<sup>nd</sup> race round of the 2026 season.
+- **2026.2.2** – Second patch release after the 2<sup>nd</sup> race round of the 2026 season.
 
 As you can see we use a special **RR** `00` for pre-season releases.
 
@@ -206,6 +193,7 @@ For a full list of all contributors, see [GitHub Contributors](https://github.co
 - 📱 [GridUP](https://play.google.com/store/apps/details?id=com.gridup.app) - Android app that displays scenarios for how each driver can win the F1 Championship
 - 🌐️ [Gridvex](https://gridvex.app/) – Modern F1 stats & data web app covering standings, schedules, race reports, head-to-head and more
 - ⚙️ [Gridvex API](https://api.gridvex.app/docs/api) - Free F1 REST API with comprehensive endpoints
+- 🌐 [nitropex](https://nitropex.es/) – Spanish-language F1 statistics: every race since 1950, driver and team profiles, circuits and all-time records
 - 🤖 [OvertakeGP](https://play.google.com/store/apps/details?id=com.kkgosu.overtakegp) – OvertakeGP is a fast, focused Formula 1® companion that brings decades of racing data into one clean app
 - 🌐 [Pole Position Fantasy League](https://polepositionfantasyleague.com/) – Free F1 fantasy for you and your mates
 - 🌐 [RaceDataHub](http://www.racedatahub.com/) – Formula 1 results, standings and statistics

@@ -180,6 +180,13 @@ DELETE FROM comments WHERE userid = 3
 
 ### Fetch a single row from a table
 
+By default, `row()` returns the first matching row as an associative array.
+
+Object fetch modes return the fetched object. If no rows match, both return `[]`.
+Use `$userData === []` to check for a missing row.
+
+With `PDO::FETCH_COLUMN`, `row()` returns the list of first-column values, which is empty when no rows match.
+
 ```php
 $userData = $db->row(
     "SELECT * FROM users WHERE userid = ?",
@@ -265,20 +272,28 @@ $statement = EasyStatement::open()
 
 if (strpos($_POST['search'], '@') !== false) {
     // Perform a username search
-    $statement->orWith('username LIKE ?', '%' . $db->escapeLikeValue($_POST['search']) . '%');
+    $pattern = '%' . $db->escapeLikeValue($_POST['search']) . '%';
+    $statement->orWith('username LIKE ? ESCAPE ?', $pattern, '\\');
 } else {
     // Perform an email search
     $statement->orWith('email = ?', $_POST['search']);
 }
 
 // The statement can compile itself to a string with placeholders:
-echo $statement; /* last_login IS NOT NULL OR username LIKE ? */
+echo $statement; /* last_login IS NOT NULL OR username LIKE ? ESCAPE ? */
 
 // All the values passed to the statement are captured and can be used for querying:
 $user = $db->single("SELECT * FROM users WHERE $statement", $statement->values());
 ```
 
 _**Note**: Passing values with conditions is entirely optional but recommended._
+
+> [!TIP]]
+> Bind a single backslash as the `ESCAPE` character when using `escapeLikeValue()`.
+> Add any intended wildcards to the pattern after escaping the search text.
+> For an ODBC connection, pass the underlying engine name to the `EasyDB`
+> constructor (for example, `new EasyDB($pdo, 'sqlsrv')`). A bare `odbc` driver
+> name cannot tell EasyDB whether `[` starts a character class.
 
 #### Variable number of "IN" arguments
 
@@ -322,8 +337,9 @@ Since Version 2.12.0, EasyDB supports placeholders for calling stored procedures
 when inserting or updating data.
 
 The `EasyPlaceholder` class is constructed in the same fashion as other EasyDB methods: The first
-argument, the "mask", must be a string. The mask may contain `?` placeholders, and any subsequent 
-arguments will fill in for the `?` placeholders when the query is executed.
+argument, the "mask", is application-supplied SQL. Bind user input through its placeholders. The 
+mask may contain `?` placeholders, and any subsequent arguments will fill in for the `?` 
+placeholders when the query is executed.
 
 ```php
 $db->insert('user_auth', [

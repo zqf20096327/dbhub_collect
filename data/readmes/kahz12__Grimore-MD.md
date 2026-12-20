@@ -10,6 +10,8 @@
     \/___/  \/_/\/ /\/_____/ \/_/ \/_/\/_____/\/_/\/ /\/___/
 ```
 
+**Project temporarily paused due to hardware limitations**
+
 **An automated knowledge engine for your document vault**
 
 [![Version](https://img.shields.io/badge/version-3.4.0-6B4BCB?style=for-the-badge)](#) [![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/) [![Local-First](https://img.shields.io/badge/Privacy-Local--First-2EA043?style=for-the-badge&logo=ollama&logoColor=white)](https://ollama.com/) [![License](https://img.shields.io/badge/License-MIT-E2B100?style=for-the-badge)](LICENSE)
@@ -111,25 +113,31 @@ grimore ask "what do the PDFs say?" --format pdf
 ```
 
 Filters combine with AND, repeated `--tag` included, and restrict what is
-searched at all — so the Oracle can only cite from what survives them. The same
-narrowing is available on `POST /api/search` as `category` / `tags` / `formats`.
+searched at all — so the Oracle can only cite from what survives them.
+
+### What is my vault about?
+
+`ask` answers from the few passages closest to the question, so it cannot
+answer questions about the whole vault. `overview` can, from what Grimore
+already indexed and with no model call:
+
+```bash
+grimore overview          # categories, most-used tags, each note's summary
+grimore overview -n 0     # counts only
+```
+
+In the shell it is `/overview`, and the shell shows it on its own when you
+ask "what are my notes about?" or "¿de qué tratan mis notas?".
 
 ## Beyond the terminal
 
 | Surface | What it does |
 | :--- | :--- |
 | `grimore mcp` | Read-only stdio MCP: answers, search, indexed passages and review candidates. [Setup](docs/mcp-setup.md). |
-| Obsidian plugin | Local desktop panel for search, indexed sources and read-only review. [Local ZIP 0.1.1](output/obsidian-0.1.1/grimore-readonly-0.1.1.zip). Not installed automatically; manual acceptance pending. |
-| `grimore serve` | Read-first HTTP API + browser UI; scoped writes require an API token. Loopback by default; `--allow-lan` + `--api-token` for LAN. |
-| `grimore graph export` | Dump the vault's link graph to JSON, Graphviz DOT, or Obsidian Canvas. |
-| `grimore pilot init\|check\|observe` | Prepare, validate, and record a pseudonymous 5–10 person pilot journey without vault content. |
+| Obsidian plugin | Local desktop panel for search, indexed sources and read-only review. Published on [GitHub Releases](https://github.com/kahz12/Grimore-MD/releases) or built locally via `python integrations/obsidian/package_plugin.py build --output-dir output/obsidian-0.1.1`. |
 | `--profile <name>` | Switch between named vault profiles defined as `[profiles.<name>]` in `grimore.toml`. |
 | `/thread save\|resume\|list` | Persist shell conversations as JSONL under `~/.grimore/threads` and resume them across sessions. |
 | OpenAI-compatible backend | Point Grimore at llama.cpp server, vLLM, LM Studio, OpenRouter or OpenAI by setting `[cognition].llm_backend = "openai"`. |
-
-Collaboration is **not enabled** on these surfaces. A preparatory
-library-scoped permission contract defines roles and a tested decision kernel; user authentication and end-to-end
-enforcement remain pending. The existing shared API token is not a user account.
 
 ## Architecture
 
@@ -155,7 +163,7 @@ graph TD
 
 ## Privacy
 
-Local-first by construction: with `cognition.allow_remote = false` (the default), LLM calls are rejected unless the endpoint resolves to a loopback address — and the connection is pinned to that validated IP so DNS can't rebind it mid-request. Every destructive operation defaults to `--dry-run`. PII detection, prompt-injection neutralisation (note content **and** client-supplied conversation history), hardened XML parsing for office/EPUB documents (entity-expansion DoS defence), constant-time and brute-force-throttled API-token checks on every `/api/*` route (with `--strict-token` to require the token even from localhost — recommended on Android, where apps share the loopback interface), automatic git snapshots, and path containment via `SecurityGuard` round out the safety model — see the [user guide](docs/USER_GUIDE_EN.md#10-privacy--safety) for the full picture.
+Local-first by construction: with `cognition.allow_remote = false` (the default), LLM calls are rejected unless the endpoint resolves to a loopback address — and the connection is pinned to that validated IP so DNS can't rebind it mid-request. Every destructive operation defaults to `--dry-run`. PII detection, prompt-injection neutralisation (note content **and** prior conversation turns), hardened XML parsing for office/EPUB documents (entity-expansion DoS defence), automatic git snapshots, and path containment via `SecurityGuard` round out the safety model — see the [user guide](docs/USER_GUIDE_EN.md#10-privacy--safety) for the full picture.
 
 ## Documentation
 

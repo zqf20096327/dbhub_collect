@@ -7,7 +7,8 @@ threads should be comfortable to write and to read.
 
 <a href="docs/images/front-page.png"><img src="docs/images/front-page.png" alt="Soliloquy front page" width="400"></a>
 
-- Invite-only. Any member can invite others, and everyone can see who invited whom.
+- Invite-only by default. Any member can invite others, and everyone can see who
+  invited whom. An admin can also open sign-up to anyone.
 - Private by default. An admin can make the forum public, so visitors can read
   threads and search without an account. Visitors cannot post, vote or comment.
 - Admins can rename the forum.
@@ -20,9 +21,11 @@ threads should be comfortable to write and to read.
 - RSS feeds for new threads, all new comments and your own notifications, with
   a secret link per member so feeds work on a private forum.
 - A small read-only JSON API for threads and comments.
-- Notifications outside the forum: desktop alerts in the browser, and phone
-  pushes through [ntfy](https://ntfy.sh/).
+- Notifications outside the forum: Web Push to the browser, on desktop and on
+  phones, and phone pushes through [ntfy](https://ntfy.sh/).
 - Markdown, upvotes, emoji reactions, @mentions, full-text search and dark mode.
+  The front page can sort threads by recent activity or by top, which lets
+  heavily upvoted threads rise above newer ones.
 - Drafts. Text you have not posted yet stays in your browser, so a closed tab
   or a failed post does not lose it.
 - One Go binary and one SQLite file, taking up 5 MB of RAM, to make Sam Altman livid.
@@ -67,7 +70,8 @@ docker run -d -p 8080:8080 -v soliloquy-data:/data \
 The repository has a `compose.yaml` file. It builds the image, keeps the
 database in a named volume called `data`, and publishes the app on
 `127.0.0.1:53684`. Only a reverse proxy on the same host can reach that
-address. To run it by hand:
+address. To use a different port, for example to run a second forum on the
+same host, set `SOLILOQUY_PORT`. To run it by hand:
 
 ```sh
 SOLILOQUY_BASE_URL=https://forum.example.com docker compose up -d --build
@@ -101,8 +105,15 @@ environment variable.
 | `-listen` | `SOLILOQUY_LISTEN_ADDR` | `:8080` | Address to listen on. |
 | `-db` | `SOLILOQUY_DB_PATH` | `soliloquy.db` | Path of the SQLite file. |
 | `-base-url` | `SOLILOQUY_BASE_URL` | `http://localhost:8080` | The public URL of the forum. |
+| `-client-ip-header` | `SOLILOQUY_CLIENT_IP_HEADER` | empty | The header your reverse proxy sets with the real client address, such as `X-Real-IP`. Empty means use the connection address. See [Client address](#client-address). |
 | `-allow-any-origin` | `SOLILOQUY_ALLOW_ANY_ORIGIN` | `false` | Turn off the `Origin` check. This turns off CSRF protection. Use it only on QA and debugging servers. |
+| `-google-client-id` | `SOLILOQUY_GOOGLE_CLIENT_ID` | empty | Google OAuth client ID. Empty turns Google login off. See [Google login](#google-login). |
+| `-google-client-secret` | `SOLILOQUY_GOOGLE_CLIENT_SECRET` | empty | Google OAuth client secret. Required when the client ID is set. |
 | — | `SOLILOQUY_METRICS_TOKEN` | empty | Bearer token for `/metrics`. Read from the environment only, so it does not show up in the process list. Empty turns the endpoint off. |
+
+The two Google settings must be set together. The app refuses to start with
+only one of them, because a half-configured client would show a Google button
+that cannot finish.
 
 The base URL must be the exact URL that users type into their browser. The
 app uses it to build invite and reset links. It also rejects any form post
@@ -129,6 +140,12 @@ and make it public.
 
 The forum is private by default. Visitors are sent to the login page.
 
+Open sign-up is off by default. When an admin turns it on, the login page
+offers a sign-up link and anyone can create an account without an invite. The
+new account has no inviter, so it appears at the top level of the invite tree.
+One address may create 3 accounts an hour; the limit is kept in memory, so a
+restart resets it.
+
 When the forum is public, visitors can read the front page, thread pages and
 search. They see scores but no vote buttons, and a "log in" link in place of
 the new-thread, notifications and account links. Every other page and every
@@ -146,16 +163,16 @@ comments and the 50 newest notifications of one member:
 On a public forum anyone can read the threads and comments feeds. The
 notifications feed is personal, so it always needs the member's token. On a
 private forum each feed needs a secret token: members find their personal
-links in the "feeds" section of their account page, and can reset them there
-if a link leaks. The same token keeps working when the forum is switched
-between public and private. It grants read-only access and cannot be used to
-log in.
+links on their feeds and API page, and can reset them there if a link leaks.
+The same token keeps working when the forum is switched between public and
+private. It grants read-only access and cannot be used to log in.
 
 ### JSON API
 
 The forum has a small read-only JSON API:
 
-- `/api/threads?page=N` lists threads in front page order, 30 per page. The
+- `/api/threads?page=N` lists threads by most recent activity, which is the
+  front page's default order, 30 per page. The
   response has `threads`, `page` and `has_next`.
 - `/api/threads/{id}` returns one thread, with its body as Markdown (`body`)
   and as sanitized HTML (`body_html`), and its comments as a nested tree. Each
@@ -163,11 +180,11 @@ The forum has a small read-only JSON API:
   replies appears with `deleted: true` and no author or body.
 
 Access works like the feeds. A logged-in browser session works, and so does the
-feed token from the account page as `?token=...`. On a public forum no token is
-needed. A refused request gets a 404.
+feed token from the feeds and API page as `?token=...`. On a public forum no
+token is needed. A refused request gets a 404.
 
 Members can find the full API reference, with their own tokenized links, at
-`/account/api`. The account page links to it.
+`/account/api`. The feeds and API page links to it.
 
 ### Notifications
 
@@ -176,15 +193,49 @@ comment on their thread, and an @mention. They can also follow a thread with
 the "follow" button in the line under its title. A followed thread sends one
 notification for each new comment, at any depth, through the same channels as
 the other notifications. Following is opt-in: posting a thread or a comment
-never follows it. In the "notifications" section of the account page they can
-also:
+never follows it. On the notifications page they can also:
 
-- Turn on desktop alerts. The browser shows an alert for each new notification
-  while a forum tab is open in the background. This setting is per browser.
+- Turn on push to the browser (Web Push). The browser shows a notification for
+  each new notification even when the forum is closed, and optionally for each
+  new thread. This setting is per browser. On an iPhone or iPad it works after
+  the forum is added to the home screen. The forum needs `https://` for it.
 - Set an ntfy topic URL (any `https://` server). The forum sends a push for
   each new notification, and optionally for each new thread. A push has the
   author and the thread title, but not the comment text. Anyone who knows the
   topic name can read it, so use a name that is hard to guess.
+
+### Google login
+
+Members can link a Google account to their existing account and then log in
+with it. Google login only opens an account that already exists: an account
+that is not linked to a member is refused, and signing up still needs an invite
+and a password. Members link or remove their Google account on their login
+page. Their password keeps working either way.
+
+The feature is off unless both `SOLILOQUY_GOOGLE_CLIENT_ID` and
+`SOLILOQUY_GOOGLE_CLIENT_SECRET` are set. To turn it on, create an OAuth client
+of type "Web application" in the Google Cloud console and add
+
+```
+<BASE_URL>/login/google/callback
+```
+
+as an authorised redirect URI, with `<BASE_URL>` replaced by the site's base
+URL. The forum asks only for the `openid` scope and stores the account's
+subject identifier, so it never receives an email address, a name or a profile
+picture. The secret is never written to the database or shown on the admin
+page; pass it as an environment variable to keep it out of the process list
+too.
+
+```sh
+SOLILOQUY_BASE_URL=https://forum.example.com \
+SOLILOQUY_GOOGLE_CLIENT_ID=... \
+SOLILOQUY_GOOGLE_CLIENT_SECRET=... \
+./soliloquy
+```
+
+The redirect URI is built from the base URL, so change both together: a base
+URL that does not match the site makes Google reject the callback.
 
 ### Metrics
 
@@ -244,6 +295,38 @@ With nginx, live updates need the response to go through without buffering.
 The app sends `X-Accel-Buffering: no`, so no extra nginx setting is needed for
 that, but make sure that `proxy_read_timeout` is longer than 15 seconds (the
 app sends a keep-alive every 15 seconds).
+
+### Client address
+
+The app limits some actions per client address. Behind a proxy every request
+arrives from the proxy, so set `-client-ip-header` to the header your proxy
+fills with the real client address, and the app uses that instead of the
+connection address. The app reads the last entry of `X-Forwarded-For` because
+each proxy appends the peer it saw and the client controls the earlier entries.
+An IPv6 address is grouped by its `/64` prefix, because one subscriber usually
+owns the whole prefix.
+
+The proxy must set the header itself, never pass on one the client sent:
+
+- nginx: `proxy_set_header X-Real-IP $remote_addr;` with
+  `-client-ip-header X-Real-IP`.
+- Caddy sets `X-Forwarded-For` on its own, so
+  `-client-ip-header X-Forwarded-For` works with the `Caddyfile` above.
+- Cloudflare puts the client address in `CF-Connecting-IP`, so use
+  `-client-ip-header CF-Connecting-IP`. If nginx sits between Cloudflare and
+  the app, it must forward the header with
+  `proxy_set_header CF-Connecting-IP $http_cf_connecting_ip;`, and nginx
+  must accept connections only from Cloudflare's address ranges. Otherwise a
+  client can connect to nginx directly and send any `CF-Connecting-IP` value.
+
+The header is not a security boundary, so there are two ways to get it wrong:
+
+- If the app is also reachable without going through the proxy, clients can
+  send the header themselves and pick any address. Bind it to localhost or
+  restrict it with a firewall.
+- If the app is behind a proxy and the header is not configured, or the proxy
+  does not set it, every visitor shares the proxy's address, so one visitor's
+  limit applies to everybody.
 
 ## Limits
 

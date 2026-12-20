@@ -67,6 +67,21 @@ curl -fsSL https://raw.githubusercontent.com/hayes-roach/DataBug/main/install.sh
 irm https://raw.githubusercontent.com/hayes-roach/DataBug/main/install.ps1 | iex
 ```
 
+**Homebrew** (macOS and Linux)
+
+```sh
+brew tap hayes-roach/databug https://github.com/hayes-roach/DataBug
+brew install --cask databug   # macOS
+brew install databug          # Linux
+```
+
+**Scoop** (Windows)
+
+```powershell
+scoop bucket add databug https://github.com/hayes-roach/DataBug
+scoop install databug/databug
+```
+
 Or grab the `.dmg`, setup `.exe` or `.tar.gz` from the [latest release](https://github.com/hayes-roach/DataBug/releases/latest). DataBug updates itself; see [installing and updating](docs/install.md) for folders, uninstalling and the Windows SmartScreen prompt.
 
 ## Databases
@@ -78,7 +93,7 @@ Or grab the `.dmg`, setup `.exe` or `.tar.gz` from the [latest release](https://
 | Key-value | Redis |
 | Wide-column | Cassandra |
 | Time series | TimescaleDB · QuestDB · InfluxDB |
-| Analytical | DuckDB |
+| Analytical | DuckDB · ClickHouse |
 | Distributed | CockroachDB · Spark SQL |
 
 Drivers, what's tested against live servers, and each query console's language are in [docs/databases.md](docs/databases.md).

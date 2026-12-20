@@ -8,7 +8,7 @@ one query, result, model, and migration API over PostgreSQL, MySQL, and SQLite.
 Its public `Executor` trait keeps the adapter boundary open to future Raven
 database libraries.
 
-Nest is under active initial development. It requires Raven 3.0.0 or later. The current foundation is tested end to end
+Nest is under active initial development. It requires Raven 3.11.0 or later. The current foundation is tested end to end
 with PostgreSQL 16 and 17, MySQL 8.0.43, and bundled SQLite.
 
 ## What works
@@ -38,10 +38,10 @@ Add Nest to `rv.toml`:
 
 ```toml
 [dependencies]
-"github.com/martian56/nest-orm" = "v0.3.1"
+"github.com/martian56/nest-orm" = "v0.13.0"
 ```
 
-Nest currently depends on version `v0.2.0` of all three Raven database drivers.
+Nest 0.8.0 depends on raven-mysql `v0.6.0`, raven-postgres `v0.7.0` and raven-sqlite `v0.6.0`.
 
 ## Quick start with SQLite
 

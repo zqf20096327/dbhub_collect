@@ -10,6 +10,10 @@
   <br />
 
   <p align="center">
+    🔗 <b>Live:</b> <a href="https://ngeos.runasp.net">ngeos.runasp.net</a>
+  </p>
+
+  <p align="center">
     Empowering underprivileged communities worldwide across <b>Education</b>, <b>Clean Water</b>, <b>Healthcare</b>, <b>Food Relief</b>, <b>Zakat Management</b>, and <b>Women Empowerment</b>.
   </p>
 
@@ -27,6 +31,10 @@
     &nbsp;
     <a href="https://github.com/syedmuhammadsaim/NGEOS">
       <img src="https://img.shields.io/badge/GitHub-Repo_Synced-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repo" />
+    </a>
+    &nbsp;
+    <a href="https://code-scope-production.up.railway.app" target="_blank">
+      <img src="https://img.shields.io/badge/%F0%9F%94%8D_CODE--SCOPE-Live_App-15803D?style=for-the-badge&logo=fastapi&logoColor=white" alt="CODE-SCOPE Live App" />
     </a>
     &nbsp;
     <a href="llms.txt">

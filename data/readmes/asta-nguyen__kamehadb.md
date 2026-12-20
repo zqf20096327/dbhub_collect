@@ -27,6 +27,28 @@
 - **Embedded mongosh terminal** — interactive mongosh session with full PTY, ANSI colors, resize, and persistence across tab navigation
 - **Connection URL** — paste `postgresql://`, `mysql://`, `redis://`, etc. to auto-fill connection fields
 
+## Install
+
+macOS (Apple Silicon and Intel) and Linux (x86_64):
+
+```sh
+curl -fsSL https://github.com/asta-nguyen/kamehadb/releases/latest/download/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://github.com/asta-nguyen/kamehadb/releases/latest/download/install.ps1 | iex
+```
+
+The script downloads the latest release, checks its sha256 (and, on macOS, its signature), and installs it. Run it again to update.
+
+- **macOS:** installs `KamehaDB.app` in `~/Applications`. The app is signed ad hoc (free, no Apple Developer account). A file that `curl` downloads is not quarantined, so Gatekeeper opens it without a prompt; a DMG downloaded in a browser still needs the steps in [macOS Gatekeeper](#macos-gatekeeper).
+- **Linux:** installs the app in `~/.local/share/kamehadb`, the `kamehadb` command in `~/.local/bin`, and a launcher entry. It needs GTK 3 and WebKit2GTK 4.1 (`sudo apt install libwebkit2gtk-4.1-0` on Debian/Ubuntu, `sudo dnf install webkit2gtk4.1` on Fedora).
+- **Windows:** installs the app in `%LOCALAPPDATA%\KamehaDB\app`, adds `kamehadb` to your user PATH, a Start-menu shortcut and, on the first install, a Desktop shortcut. The app is unsigned, so SmartScreen may warn the first time; choose **More info → Run anyway**. It needs the Microsoft Edge WebView2 Runtime, which Windows 11 and current Windows 10 already have.
+
+The [releases page](https://github.com/asta-nguyen/kamehadb/releases/latest) also has the DMG, DEB, RPM, AppImage, MSI and NSIS installer.
+
 ## Quick Start
 
 ```bash
@@ -123,32 +145,7 @@ pnpm test       # frontend (vitest)
 pnpm test:go    # Go backend suite
 ```
 
-## Contributing
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, project conventions, verification requirements, and pull request guidance.
-
-## macOS Gatekeeper
-
-Unsigned macOS builds can still be used for local testing, but Gatekeeper may show messages such as `"KamehaDB" is damaged and can't be opened` or `"KamehaDB" cannot be opened because Apple cannot check it for malicious software`.
-
-If you only need to test the app on your own Mac, try one of these:
-
-1. Right-click `KamehaDB.app`, choose `Open`, then confirm.
-2. Remove the quarantine attribute after copying the app to `Applications`:
-
-```bash
-xattr -dr com.apple.quarantine /Applications/KamehaDB.app
-```
-
-If the app is still being run directly from the mounted DMG:
-
-```bash
-xattr -dr com.apple.quarantine "/Volumes/KamehaDB/KamehaDB.app"
-```
-
-You can also disable Gatekeeper globally with `sudo spctl --master-disable`, but that is broader than necessary and should not be left enabled long-term.
-
-### Build for Local Machine
+## Build for Local Machine
 
 ```bash
 # Native build for the current platform (output in build/bin/)
@@ -159,6 +156,26 @@ wails build -platform darwin/universal   # macOS universal .app
 wails build -platform linux/amd64        # Linux binary
 wails build -platform windows/amd64      # Windows .exe
 ```
+
+## Contributing
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for development setup, project conventions, verification requirements, and pull request guidance.
+
+## macOS Gatekeeper
+
+The [install command](#install) avoids this section: it downloads the app with `curl`, which does not quarantine it.
+
+The macOS app is signed ad hoc, not notarized, so a copy downloaded in a browser (the DMG or the zip) is quarantined and Gatekeeper may show messages such as `"KamehaDB" is damaged and can't be opened` or `"KamehaDB" Not Opened`.
+
+To open such a copy, move `KamehaDB.app` (from the DMG or the unzipped folder) to `/Applications` first, then use one of these:
+
+1. Remove the quarantine attribute (this also fixes the "damaged" message):
+
+```bash
+xattr -dr com.apple.quarantine /Applications/KamehaDB.app
+```
+
+2. Or try to open the app once, then go to **System Settings → Privacy & Security**, scroll down to **Security**, click **Open Anyway** next to the KamehaDB message, and confirm with **Open**. On macOS 15 (Sequoia) and later, right-click → **Open** no longer skips this check.
 
 ## Tech Stack
 

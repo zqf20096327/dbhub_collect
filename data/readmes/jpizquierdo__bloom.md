@@ -61,6 +61,27 @@ A brew with its preparation details, extraction-yield diagnostics and a tasting:
   <img alt="Brew detail" src="docs/screenshots/brew-detail.png">
 </picture>
 
+Freezing a bag in portions: each portion becomes its own lot with a code to write on the bag,
+and the form shows how much stays unfrozen. Back from the freezer, typing that code in the beans
+search finds the bag and unfreezes it in one click:
+
+<table>
+  <tr>
+    <td>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/freeze-portions-dark.png">
+        <img alt="Freezing a bag in portions" src="docs/screenshots/freeze-portions.png">
+      </picture>
+    </td>
+    <td>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/bag-code-lookup-dark.png">
+        <img alt="Finding a frozen bag by its code" src="docs/screenshots/bag-code-lookup.png">
+      </picture>
+    </td>
+  </tr>
+</table>
+
 ## Quick start
 
 Bloom ships as a **single container** (API + web UI) that runs alongside Postgres via Docker
@@ -96,6 +117,7 @@ Settings come from environment variables or a local `.env` (copy `.env.example`)
 | `JWT_SECRET` | Access-token signing key, at least 32 characters — **required**: the app refuses to start without it. Generate one with `openssl rand -hex 32`. |
 | `ACCESS_TOKEN_EXPIRE_HOURS` | Access-token lifetime in hours (default 12): how often people sign in again, since there is no refresh flow. |
 | `RESET_TOKEN_EXPIRE_MINUTES` | Lifetime of a password-reset link (default 30). |
+| `API_KEY_PEPPER` | Secret mixed into every API-key hash, at least 32 characters (`openssl rand -hex 32`). Unset or blank disables API keys. Changing it invalidates every existing key. |
 | `SMTP_HOST` / `SMTP_PORT` | Outgoing mail server (default port `587`). Leave the host blank to disable sending — links are written to the log instead. |
 | `SMTP_USER` / `SMTP_PASSWORD` | SMTP credentials, if the server needs them. |
 | `SMTP_TLS` / `SMTP_SSL` | STARTTLS (default `true`, port 587) or implicit TLS (`SMTP_SSL=true`, port 465). |
@@ -125,6 +147,26 @@ curl -s -X POST http://localhost:8000/api/v1/auth/token \
 
 # Use it
 curl http://localhost:8000/api/v1/auth/me -H "Authorization: Bearer <token>"
+```
+
+### API keys for integrations
+
+For dashboards, home automation or assistants, create a personal **API key** instead of
+sharing your password (`POST /api/v1/api-keys`, from a signed-in session). It works with
+password login on or off, including SSO-only setups, and needs `API_KEY_PEPPER` set.
+
+- A key acts **as you**: what it creates is yours, and it sees what you see.
+- **Scopes**: `read` allows `GET` requests, `write` everything else. A key never has admin rights,
+  even if you are an admin, and cannot create or revoke keys.
+- Keys look like `bloom_...`. The secret is shown **once**; Bloom stores only a keyed hash and its
+  first characters, so you can tell keys apart in the list.
+- Optional expiry (`expires_at`, omit for none). Revoke a key with `DELETE /api/v1/api-keys/{id}`;
+  it stays listed as revoked. Several keys can overlap, so you can rotate one without downtime.
+- Resetting your password by email, or an admin deactivating your account, revokes all your keys.
+  With SSO, removing someone at the provider does **not** stop their keys: deactivate them in Bloom.
+
+```bash
+curl http://localhost:8000/api/v1/beans?open_lot=true -H "Authorization: Bearer bloom_..."
 ```
 
 ### Single sign-on (OIDC)

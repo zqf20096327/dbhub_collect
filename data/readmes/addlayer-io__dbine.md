@@ -10,9 +10,9 @@
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/15765/badge)](https://www.bestpractices.dev/projects/15765)
 
 **DBine** is a desktop multi-engine database manager from AddLayer. One app
-works with **130+ databases and cloud services**: relational, analytical,
-document, key-value, graph, time-series and search databases. It runs on
-Windows, macOS and Linux.
+works with **140+ databases and cloud services**: relational, analytical,
+document, key-value, graph, time-series, search and vector databases. It runs
+on Windows, macOS and Linux.
 
 ![DBine overview: an explorer with connections to many engines, a password taken from Azure Key Vault, the query editor with autocompletion and results, a notebook joining two databases into a chart, and a schema compare](docs/media/dbine-overview.gif)
 
@@ -149,8 +149,12 @@ and queries are organized inside each database.
   menu. They share connections, queries and settings. Details:
   [`docs/windows.md`](docs/windows.md).
 - **CodeMirror 6 editor**, with each engine's dialect and table and column
-  autocompletion. It runs the selection or the statement under the cursor, and
-  it can be cancelled with each engine's native mechanism.
+  autocompletion, syntax errors underlined as you type, and a server syntax
+  check that runs nothing. It expands `*`, writes JOIN conditions from foreign
+  keys, adds table aliases, completes INSERT and UPDATE column lists and shows
+  each function's parameters as you type. It runs the selection or the
+  statement under the cursor, and it can be cancelled with each engine's
+  native mechanism.
 - **Script execution** on every engine: the script is split statement by
   statement respecting each engine's terminators, server messages arrive live
   and in order, errors come with their code and line, there are manual
@@ -158,14 +162,18 @@ and queries are organized inside each database.
   session. Details: [`docs/script-execution.md`](docs/script-execution.md).
 - **Cell editing:** when a cell is modified, the update code is generated in
   the engine's language. DBine doesn't run it: it appends it to the query and
-  you decide.
+  you decide. Editing a foreign-key cell lists the referenced rows to pick
+  from, and enum columns offer their values.
+- **Value viewer:** a cell opens as text, a JSON tree, indented XML, hex or an
+  image (PNG, JPEG, GIF, WebP, BMP, SVG); binary and long values the grid
+  shows cut are read whole by the row's key, saved to a file, or replaced
+  from one.
 - **Add rows and documents:** new rows are added to the pending changes
   together with edits and deletions, and the insert code comes out in each
   engine's language (SQL, Redis commands, `insertMany`, Cypher…). Document
   engines add one or several documents from a JSON editor, also in empty
   collections.
-- **Virtualized grid** with several results per run, messages and a cell
-  viewer (with formatted JSON).
+- **Virtualized grid** with several results per run and messages.
 - **Result tabs:** earlier runs keep their results in tabs with their query
   and time; a pinned result isn't replaced by later runs. They're kept,
   encrypted on your computer, when DBine closes or crashes, and each editor
@@ -184,14 +192,22 @@ and queries are organized inside each database.
   JSONL, SQL, XLSX and XML. The export reruns the full query in streaming, so
   it isn't limited to the rows on screen.
 - **Charts** of results with Apache ECharts.
+- **Pivot tables** of results over the whole result, with row and column
+  totals, a colour scale and export to CSV or Excel.
 - **JSON tree view** of results, designed for document databases and available
   on every engine: it unfolds nested fields and JSON columns, with search in
   keys and values, types per field and large arrays grouped.
 - **Graphical execution plans**, in the style of Management Studio: estimated,
-  actual or both, with zoom, panning and full screen.
+  actual or both, with what to look at first, each operator's own time, row
+  misestimates, a flame graph, totals per table and export to PNG, SVG or
+  HTML with the values hidden. Details:
+  [`docs/execution-plans.md`](docs/execution-plans.md).
 - **Search the database:** a text in object names, column names and the code
   of views, routines and triggers, with results as it progresses. Details:
   [`docs/search.md`](docs/search.md).
+- **Find in files:** a text or a regular expression in the project files, the
+  Library and the saved queries at once, with each hit's line. Details:
+  [`docs/find-in-files.md`](docs/find-in-files.md).
 - **Run on several databases:** the editor's code on several databases of a
   connection at once, with the results together in one grid with a `base`
   column. Details:
@@ -215,12 +231,15 @@ and queries are organized inside each database.
 - **ER diagram** of the database:
   - with relationships, search and filtering by one or several schemas;
   - with a "keys only" mode, minimap and export to SVG or PNG;
-  - with automatic layout that handles hundreds of tables.
+  - with automatic layout that handles hundreds of tables;
+  - saved per database with the tables you pick, positions, zoom and notes;
+  - editable: tables, columns and relations, applied through a reviewed script.
 - **Script generator** for the database, choosing what to include: DROP,
   CREATE, indexes, foreign keys, views and routines, data and triggers. It
   comes out in the right order for restoring, with each engine's adjustments
   (for example, `IDENTITY_INSERT` in SQL Server or resynchronizing sequences
-  in PostgreSQL).
+  in PostgreSQL). It can also write one file per object into a folder, in run
+  order, that schema compare reads.
 - **Migrate, clone and sync databases:** "Migrate…" in a database's menu moves
   its tables and data to another database, even of another engine. Only the
   modes that work for that pair of engines are enabled:
@@ -252,7 +271,8 @@ and queries are organized inside each database.
   Details: [`docs/migration.md`](docs/migration.md).
 - **Compare schemas:** "Compare schemas…" in a database's menu shows two
   databases side by side, in the style of WinMerge. They can be on different
-  connections, and even on different engines.
+  connections, and even on different engines, or against a schema snapshot, a
+  scripts folder or a git revision, with an HTML or Markdown report.
   - It compares tables, views, procedures, functions and triggers. It
     highlights what differs in columns, indexes, foreign keys and the primary
     key, and the lines of code that differ.
@@ -269,6 +289,9 @@ and queries are organized inside each database.
     the script, measuring its risks with reads you approve, or summarize it.
 
   Details: [`docs/schema-compare.md`](docs/schema-compare.md).
+- **Command line:** `dbine compare`, `snapshot`, `export`, `docs` and `run`
+  from a terminal or CI, with the saved connections, JSON output and exit
+  codes. Details: [`docs/cli.md`](docs/cli.md).
 - **Compare data:** compares the rows of two tables or collections, on the same
   connection, on different connections or on different engines. It pairs them
   by the primary key, or by the columns you choose, and compares values by what
@@ -297,6 +320,24 @@ and queries are organized inside each database.
     partially.
 
   Details: [`docs/data-compare.md`](docs/data-compare.md).
+- **Configuration compare:** compares two servers' configuration, or a server
+  and a snapshot of how it was: every setting the engine reports, the
+  extensions, plugins and modules with their versions, and the version and
+  edition.
+  - It compares values by their meaning (`4096 kB` and `4MB`, `on` and
+    `true`), marks what needs a restart, what is waiting for one and what
+    can't change, and hides by default the settings that differ on every
+    host by nature (paths, ports, addresses).
+  - Secrets such as connection strings with passwords are compared by hash:
+    never shown, exported or stored.
+  - It writes the engine's own script that makes one side like the other
+    (`ALTER SYSTEM SET`, `SET PERSIST`, `sp_configure`, `CONFIG SET`…), with
+    values in the target's unit and warnings for restarts and settings only a
+    configuration file sets. It opens in a query tab: DBine never runs it.
+  - Snapshots are kept encrypted on the machine. Reports export to HTML and
+    CSV.
+
+  Details: [`docs/config-compare.md`](docs/config-compare.md).
 - **Clone table:** from the explorer, a table, collection or index is cloned
   next to the original, with a name carrying the date and time that can be
   changed.
@@ -363,8 +404,8 @@ and queries are organized inside each database.
     reviewed before running it.
 
   Details: [`docs/backups.md`](docs/backups.md).
-- **Scheduled tasks:** scripts, exports, schema comparisons, backups, database
-  documentation, an AI agent that checks your databases and reports, and
+- **Scheduled tasks:** scripts, exports, schema comparisons, schema
+  snapshots, backups, database documentation, an AI agent that checks your databases and reports, and
   emails that run by themselves with DBine closed, with a system
   notification, history and prior approval of anything that changes data. Details: [`docs/scheduled-tasks.md`](docs/scheduled-tasks.md).
 - **Server jobs:** each server's own scheduled work next to DBine's tasks —
@@ -555,7 +596,8 @@ have used it on 7 different days, and then once a month.
 The installers are in
 [Releases](https://github.com/addlayer-io/dbine/releases/latest):
 
-- **Windows:** `.msi` or `-setup.exe`.
+- **Windows:** `.msi` or `-setup.exe`, or `DBine_x64-portable.exe` to run
+  DBine without installing it (it updates itself too).
 - **macOS:** `.dmg`, in Apple Silicon or Intel version, or with Homebrew:
   `brew install --cask addlayer-io/tap/dbine`.
 - **Linux:** `.AppImage`, `.deb`, `.rpm` or `.flatpak`

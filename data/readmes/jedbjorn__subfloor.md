@@ -25,11 +25,13 @@ with a standing team from the terminal or local browser UI.
 
 ![Subfloor terminal demo: select a shell and harness, then enter its session](https://raw.githubusercontent.com/jedbjorn/subfloor/main/docs/demo.gif)
 
+_Recorded with an earlier roster that included a since-removed map shell; a fresh install now seeds nine shells._
+
 ## What you get
 
-- **A standing team.** A fresh installation seeds ten shells: two Planners,
-  four Developers, two Reviewers, one Admin and one Cartographer. Their memory
-  and decisions survive sessions. Six flavors are available, including DevOps.
+- **A standing team.** A fresh installation seeds nine shells: two Planners,
+  four Developers, two Reviewers and one Admin. Their memory and decisions
+  survive sessions. Five flavors are available, including DevOps.
 - **Durable browser conversations.** Chats keeps message history, queues,
   exact session resume, Stop/Close controls and read-only Diff review.
   [Continue a conversation](docs/README.md#browser-conversations).
@@ -59,7 +61,7 @@ ongoing work and durable records.
 The Linux steps below use Arch Linux (including CachyOS) or Ubuntu LTS, Git, curl,
 Python 3.14.x with `sqlite3`, and a reachable Docker daemon for the default sandbox.
 Select `./sc install --runtime host` for the systemd-supervised Linux host runtime.
-For Apple Silicon native and Docker sandbox setup, see the [macOS CLI quick start](docs/macos-quick-start.md).
+On Apple Silicon macOS, Subfloor runs on the host runtime only; see the [macOS CLI quick start](docs/macos-quick-start.md).
 On Windows, use a Linux VM and keep the checkout on guest storage.
 Set `SC_PYTHON` to an absolute interpreter path if needed.
 Claude Code 2.1.304 or later is the supported minimum; older versions are not
@@ -76,7 +78,9 @@ git fetch super-coder
 git checkout super-coder/main -- .super-coder sc
 ./sc install
 git add -A && git commit --no-verify -m "chore: install subfloor"
-# Open a new terminal so the installed subfloor shell function is available.
+# Open a new bash, fish or macOS zsh session to load the subfloor function.
+# In other shells (including Linux zsh), use ./sc launch and ./sc enter
+# from the repo root.
 subfloor launch
 # Sign in to your chosen harness on the host before entering.
 subfloor enter
@@ -89,7 +93,7 @@ installation has already activated the branch guard. Subsequent shell work
 uses feature branches.
 
 Follow the **[quick start](docs/quick-start.md)** for harness sign-in, the first
-Cartographer and Planner sessions, and your first reviewed PR. Use
+Planner session, and your first reviewed PR. Use
 `subfloor admin` from the host checkout for maintenance.
 
 For the optional per-user installation inventory, run `./sc manager install` from
@@ -139,7 +143,7 @@ for setup, boundaries, and the separate operator-run real-extension acceptance.
 | Start here | Purpose |
 |---|---|
 | [Quick start](docs/quick-start.md) | Installation through the first reviewed PR |
-| [macOS CLI quick start](docs/macos-quick-start.md) | Native and Docker sandbox setup, terminal sessions, maintenance and tested combinations |
+| [macOS CLI quick start](docs/macos-quick-start.md) | Native host setup, isolation in a Linux VM, terminal sessions, maintenance and tested combinations |
 | [User and operator guide](docs/README.md) | Everyday concepts, Sprints, browser conversations and lifecycle |
 | [Dev kit reference](docs/dev-kit.md) | The `.subfloor/dev-kit.json` schema: hooks, provisioning and sandbox extension |
 | [Environment variables](docs/environment.md) | Every variable the engine reads, by audience |
@@ -167,7 +171,7 @@ Subfloor is part of [Designs/OS](https://designs-os.com). Other open-source proj
 - **[Gantt-It](https://jedbjorn.github.io/gantt-it/)** — a Revit add-in that draws Gantt charts in your project, ready to place on sheets. ([source](https://github.com/jedbjorn/gantt-it))
 - **[Splash-It](https://jedbjorn.github.io/splash-it/)** — a Revit add-in that colors view tabs by file, so open models and families are easy to tell apart. ([source](https://github.com/jedbjorn/splash-it))
 - **[md-converter](https://md-converter.designs-os.com)** — a static web app that renders themed Markdown into styled, shareable HTML. ([source](https://github.com/jedbjorn/md-converter))
-- **[Storybench](https://github.com/jedbjorn/storybench)** — a local workspace for developing videos with an AI production agent.
+- **[Storybench](https://designs-os.com/storybench/)** — plan videos and slides together, then review each draft with your coding agent. ([source](https://github.com/jedbjorn/storybench-next))
 - **[AnJ Cloud](https://jedbjorn.github.io/anj-cloud/)** — household file sync from a gateway you host yourself, with clients for Linux, macOS, Windows and Android. ([source](https://github.com/jedbjorn/anj-cloud))
 - **[Pick-It](https://jedbjorn.github.io/pick-it/)** — a Revit add-in that picks any colour on screen, shows its RGB values on the ribbon button and adds it to Revit's custom colours. ([source](https://github.com/jedbjorn/pick-it))
 

@@ -1,11 +1,11 @@
 {
  "TencentCloudBase/CloudBase-AI-Toolkit": {
-  "commit_90d": 1026,
-  "commit_7d": 38,
-  "rel_ver": "v2.38.0",
-  "rel_pub": "2026-12-02",
-  "rel_days": 14,
-  "rel_n90": 19,
+  "commit_90d": 993,
+  "commit_7d": 64,
+  "rel_ver": "v2.39.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 24,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 3,
@@ -24,13 +24,43 @@
    "Shell": 1,
    "Python": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261210"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "v2.39.1",
+    "d": "2026-12-17",
+    "n": "- PostgreSQL 的账号、环境、凭据与网络失败不再一律写成「实例仍在初始化、请稍后重试」：这类回执使用独立的 `PG_CALL_NOT_RETRYABLE`，并指向 `auth(action=\"status\")` 和 `queryEnv(action=\"info\")`。\n- `callCloudApi` 遇到 PostgreSQL 环境不支持的 Action 时，说明这是环境能力边界，给出 `queryPermissions(action=\"getPolicy\")` 与 `managePermissions(action=\"setPolicy\")` 的方向，不再让人改参数重试。\n**完整变更**: https://github.com/"
+   },
+   {
+    "t": "v2.39.0",
+    "d": "2026-12-16",
+    "n": "- 英文用量面板保持纯 ASCII；数据模型与 MySQL 开通按环境判定\n**完整变更**: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/compare/v2.38.4...v2.39.0"
+   },
+   {
+    "t": "v2.38.4",
+    "d": "2026-12-10",
+    "n": "- 错误码登记表补齐 DATABASE_INSTANCE_NOT_FOUND，修掉跨行三元表达漏检。\n**完整变更**: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/compare/v2.38.3...v2.38.4"
+   },
+   {
+    "t": "v2.38.3",
+    "d": "2026-12-04",
+    "n": "**完整变更**: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/compare/v2.38.2...v2.38.3"
+   },
+   {
+    "t": "v2.38.2",
+    "d": "2026-12-04",
+    "n": "**完整变更**: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/compare/v2.38.1...v2.38.2"
+   },
+   {
+    "t": "v2.38.1",
+    "d": "2026-12-04",
+    "n": "- 下线 AI Agent 相关工具与技能：`queryAgents` / `manageAgents` 工具、云托管的 `createAgent` 动作、`cloudbase-agent` 技能，以及 `run` 的 Agent 运行模式不再提供。相关任务请改用常规云函数或云托管部署。\n- 修复网关、云函数、应用、云 API、MySQL 与插件中一批参数与返回值不一致的问题。\n- `@cloudbase/manager-node` 升级到 5.10.8。\n**完整变更**: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/compare/v2.38.0...v2.38."
+   },
    {
     "t": "v2.38.0",
     "d": "2026-12-02",
@@ -50,43 +80,19 @@
     "t": "v2.37.7",
     "d": "2026-11-16",
     "n": "- 独立安装的 skill 统一指向 CloudBase 设置提示词。\n**完整变更**: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/compare/v2.37.6...v2.37.7"
-   },
-   {
-    "t": "v2.37.5",
-    "d": "2026-11-07",
-    "n": "完整改动：https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/compare/v2.37.4...v2.37.5"
-   },
-   {
-    "t": "v2.37.4",
-    "d": "2026-11-04",
-    "n": "**完整变更**: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/compare/v2.37.3...v2.37.4"
-   },
-   {
-    "t": "v2.37.3",
-    "d": "2026-11-04",
-    "n": "**完整变更**: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/compare/v2.37.2...v2.37.3"
-   },
-   {
-    "t": "v2.37.2",
-    "d": "2026-11-04",
-    "n": "- 用量补上 PostgreSQL 与 Token 两个模块，PostgreSQL 环境不再显示「零消耗」\n**完整变更**: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/compare/v2.37.1...v2.37.2"
-   },
-   {
-    "t": "v2.37.1",
-    "d": "2026-11-03",
-    "n": "修复 MCP Apps 面板通过 `ui/message` 绑定环境，并按每次调用的面板语言渲染文案。\n\n## 🐛 问题修复\n\n### MCP Apps\n- 环境绑定改为走 `ui/message`，避免绑定链路错位\n- 面板文案跟随当次调用的语言，不再串用全局 lang\n\n## 贡献者\n\n@binggg\n\n**完整变更**: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/compare/v2.37.0...v2.37.1"
-   },
-   {
-    "t": "v2.37.0",
-    "d": "2026-11-03",
-    "n": "本版本重点加强诊断可读性、破坏性操作的 fail-closed，以及云函数 / PostgreSQL / 云托管路径上的可靠性，并补齐 Codex、通义千问与国内站连接器生态。\n- 支持从 CloudBase skills 构建通义千问技能市场上架包\n### PostgreSQL\n**完整变更**: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/compare/v2.36.2...v2.37.0"
    }
   ],
   "etag": {
-   "release": "W/\"353f87a46525b93742a84744dc402632ac150d95014f8c9e87003c73aac1cf85\"",
-   "security": "W/\"b5f95df188e731cb52b9d8d40969b19d54f0bac1f851a6613f89fc7e8ddf7886\""
+   "release": "W/\"b33ed63391d26df8d21d7a18a713b3e6837ce27eaea0dc1e0839f3707542a96d\"",
+   "security": "W/\"44954ccc207a3beec24971746370f63ddd0ec88e22982b7c2b5a26c684efe067\""
   },
   "rel_dates": [
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-10",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-12-04",
    "2026-12-02",
    "2026-11-19",
    "2026-11-18",
@@ -104,16 +110,7 @@
    "2026-10-10",
    "2026-09-30",
    "2026-09-30",
-   "2026-09-21",
-   "2026-09-20",
-   "2026-09-16",
-   "2026-09-14",
-   "2026-09-13",
-   "2026-09-13",
-   "2026-09-13",
-   "2026-09-08",
-   "2026-09-08",
-   "2026-09-04"
+   "2026-09-21"
   ]
  },
  "arben-adm/mcp-sequential-thinking": {
@@ -121,7 +118,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-10-21",
-  "rel_days": 56,
+  "rel_days": 60,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -144,7 +141,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.13.0b5",
   "rel_pub": "2026-12-07",
-  "rel_days": 9,
+  "rel_days": 13,
   "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
@@ -224,11 +221,11 @@
   "enriched_at": "20260927"
  },
  "biersoeckli/QuickStack": {
-  "commit_90d": 299,
-  "commit_7d": 0,
+  "commit_90d": 151,
+  "commit_7d": 9,
   "rel_ver": "1.0.1",
   "rel_pub": "2026-10-26",
-  "rel_days": 51,
+  "rel_days": 55,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -244,18 +241,17 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"56b07a845ab98babc44ea59ff84b8fc889e09b9648928bb2f5df50e9bf9eb37c\""
+   "release": "W/\"41b2821cc461963349fccf439022a2b045ab907fe168412ef49c969b46aed9ef\""
   },
   "rel_dates": [
    "2026-10-26",
-   "2026-10-09",
-   "2026-09-13"
+   "2026-10-09"
   ],
   "rel_notes": [
    {
@@ -299,7 +295,7 @@
   "commit_7d": 0,
   "rel_ver": "1.2",
   "rel_pub": "2017-09-02",
-  "rel_days": 3392,
+  "rel_days": 3396,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -319,7 +315,7 @@
   "commit_7d": 0,
   "rel_ver": "bottles-201506260",
   "rel_pub": "2015-06-27",
-  "rel_days": 4190,
+  "rel_days": 4194,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -392,8 +388,8 @@
   "commit_7d": 143,
   "rel_ver": "v2.5.0",
   "rel_pub": "2026-12-06",
-  "rel_days": 10,
-  "rel_n90": 29,
+  "rel_days": 14,
+  "rel_n90": 28,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -575,7 +571,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.5.10",
   "rel_pub": "2023-01-27",
-  "rel_days": 1419,
+  "rel_days": 1423,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -610,7 +606,7 @@
  "modx-pro/pdoTools": {
   "rel_ver": "v2.14.0",
   "rel_pub": "2026-09-01",
-  "rel_days": 106,
+  "rel_days": 110,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -643,7 +639,7 @@
  "Archetype-Dynamics/OstrichDB-CLI": {
   "rel_ver": "Rel_v0.9.1_alpha",
   "rel_pub": "2025-05-30",
-  "rel_days": 565,
+  "rel_days": 569,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -664,7 +660,7 @@
  "AmbitionEng/django-pgbulk": {
   "rel_ver": "3.3.0",
   "rel_pub": "2025-11-30",
-  "rel_days": 381,
+  "rel_days": 385,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -738,7 +734,7 @@
  "oracle/nosql": {
   "rel_ver": "v25.3.21",
   "rel_pub": "2025-12-19",
-  "rel_days": 365,
+  "rel_days": 366,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -772,7 +768,7 @@
  "sarfraznawaz2005/indexer": {
   "rel_ver": "3.1.0",
   "rel_pub": "2021-10-02",
-  "rel_days": 1901,
+  "rel_days": 1905,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -789,7 +785,7 @@
  "fly-studio/mysql-es": {
   "rel_ver": "v1.0.0-beta1",
   "rel_pub": "2018-08-22",
-  "rel_days": 3038,
+  "rel_days": 3042,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -807,7 +803,7 @@
  "wingcd/go-xlsx-exporter": {
   "rel_ver": "1.4",
   "rel_pub": "2024-07-11",
-  "rel_days": 888,
+  "rel_days": 892,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -828,7 +824,7 @@
  "AndrewNgo-ini/memoose": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-09-06",
-  "rel_days": 101,
+  "rel_days": 105,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -878,7 +874,7 @@
  "exmanka/ksiVPN-telegram-bot": {
   "rel_ver": "v1.1.1",
   "rel_pub": "2026-09-01",
-  "rel_days": 106,
+  "rel_days": 110,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -912,7 +908,7 @@
  "Puskar-Roy/create-my-api": {
   "rel_ver": "v1.0.12",
   "rel_pub": "2024-05-19",
-  "rel_days": 941,
+  "rel_days": 945,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1050,7 +1046,7 @@
  "opengisch/pum": {
   "rel_ver": "1.9.2",
   "rel_pub": "2026-09-10",
-  "rel_days": 97,
+  "rel_days": 101,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1070,7 +1066,7 @@
  "CacheerPHP/CacheerPHP": {
   "rel_ver": "v5.2.0",
   "rel_pub": "2026-07-06",
-  "rel_days": 163,
+  "rel_days": 167,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1102,7 +1098,7 @@
  "crtgamers/dpanahub-rdm": {
   "rel_ver": "v1.9.0",
   "rel_pub": "2026-02-26",
-  "rel_days": 293,
+  "rel_days": 297,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1123,7 +1119,7 @@
  "twinlabs/forum": {
   "rel_ver": "v1.2.1",
   "rel_pub": "2015-05-04",
-  "rel_days": 4244,
+  "rel_days": 4248,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1143,7 +1139,7 @@
  "vazra/electron-react-ts-rxdb-realm-sqlite": {
   "rel_ver": "v0.1.5",
   "rel_pub": "2020-06-21",
-  "rel_days": 2369,
+  "rel_days": 2373,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1178,7 +1174,7 @@
  "jam-py-v7/jam-py-v7": {
   "rel_ver": "7.0.115",
   "rel_pub": "2026-09-14",
-  "rel_days": 93,
+  "rel_days": 97,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -1199,7 +1195,7 @@
  "hoangsonww/CollabNote-Fullstack-App": {
   "rel_ver": "v1.2.2",
   "rel_pub": "2025-05-19",
-  "rel_days": 576,
+  "rel_days": 580,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1220,7 +1216,7 @@
  "asanikovich/laravel-spatial": {
   "rel_ver": "v1.0.2",
   "rel_pub": "2024-02-16",
-  "rel_days": 1034,
+  "rel_days": 1038,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1342,7 +1338,7 @@
  "ClickHouse/ClickHouse.EntityFrameworkCore": {
   "rel_ver": "0.3.0",
   "rel_pub": "2026-05-27",
-  "rel_days": 206,
+  "rel_days": 207,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1390,7 +1386,7 @@
  "clarisma/geodesk-gol": {
   "rel_ver": "v2.3.7",
   "rel_pub": "2026-09-16",
-  "rel_days": 91,
+  "rel_days": 95,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -1441,7 +1437,7 @@
  "cityofaustin/vision-zero": {
   "rel_ver": "v2.40.0",
   "rel_pub": "2026-09-17",
-  "rel_days": 90,
+  "rel_days": 94,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -1462,8 +1458,8 @@
  "PingCAP-QE/ci": {
   "rel_ver": "v2026.12.6",
   "rel_pub": "2026-12-06",
-  "rel_days": 13,
-  "rel_n90": 12,
+  "rel_days": 14,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1619,7 +1615,7 @@
  "falcondb-lab/falcondb": {
   "rel_ver": "v1.1.3",
   "rel_pub": "2026-03-14",
-  "rel_days": 277,
+  "rel_days": 281,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1691,7 +1687,7 @@
  "RedMads/pyPassword": {
   "rel_ver": "v.1.1",
   "rel_pub": "2021-07-21",
-  "rel_days": 1974,
+  "rel_days": 1978,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1710,7 +1706,7 @@
  "17sho/pass-vault": {
   "rel_ver": "v2.2.3-server",
   "rel_pub": "2026-08-28",
-  "rel_days": 110,
+  "rel_days": 114,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1762,7 +1758,7 @@
  "mah-shamim/php-mysql-quiz-app": {
   "rel_ver": "v.0.0.1",
   "rel_pub": "2024-08-01",
-  "rel_days": 867,
+  "rel_days": 871,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1794,7 +1790,7 @@
  "Throyer/nodejs-api-rest-example": {
   "rel_ver": "1.0.0",
   "rel_pub": "2022-08-05",
-  "rel_days": 1594,
+  "rel_days": 1598,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1841,7 +1837,7 @@
  "caokai1073/Rivus": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-06-11",
-  "rel_days": 188,
+  "rel_days": 192,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1874,7 +1870,7 @@
  "Simatwa/movies-dataset": {
   "rel_ver": "v0.0.1",
   "rel_pub": "2024-11-01",
-  "rel_days": 775,
+  "rel_days": 779,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1934,7 +1930,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.0.3",
   "rel_pub": "2020-01-19",
-  "rel_days": 2523,
+  "rel_days": 2527,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1961,7 +1957,7 @@
   "commit_7d": 32,
   "rel_ver": "v1.19.13",
   "rel_pub": "2026-12-08",
-  "rel_days": 8,
+  "rel_days": 12,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -2076,7 +2072,7 @@
  "erroralex/Latent-Library": {
   "rel_ver": "v1.2.2",
   "rel_pub": "2026-08-24",
-  "rel_days": 114,
+  "rel_days": 118,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -2103,7 +2099,7 @@
  "ephpm/ephpm": {
   "rel_ver": "v0.11.1",
   "rel_pub": "2026-09-20",
-  "rel_days": 87,
+  "rel_days": 91,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2130,7 +2126,7 @@
  "kongzue/DBV3": {
   "rel_ver": "3.0.4",
   "rel_pub": "2024-04-10",
-  "rel_days": 980,
+  "rel_days": 984,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2153,7 +2149,7 @@
  "salesHgabriel/SSync.LiteDB": {
   "rel_ver": "2.1.3",
   "rel_pub": "2026-01-15",
-  "rel_days": 335,
+  "rel_days": 339,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2197,7 +2193,7 @@
  "regro/libcfgraph": {
   "rel_ver": "2023-12-04",
   "rel_pub": "2024-03-08",
-  "rel_days": 1013,
+  "rel_days": 1017,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2915,7 +2911,7 @@
   },
   "rel_ver": "v2.3.4",
   "rel_pub": "2026-11-16",
-  "rel_days": 30,
+  "rel_days": 34,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -3194,5 +3190,354 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "VandanaSh178/AeroDB": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Java": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "2800mhz/Trawl_fishing": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "KitionAI/kition-table": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 61,
+   "TypeScript": 30,
+   "JavaScript": 8,
+   "CSS": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "rlei-odes/planlayer": {
+  "etag": {
+   "release": "W/\"f38e3b2cadde49d5a9714df70e264798963e47a1c0c4a58fa02ef2598d13d9dd\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.12.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 17,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-19",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-09",
+   "2026-12-06",
+   "2026-12-05",
+   "2026-12-05",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-11-29",
+   "2026-11-28",
+   "2026-11-28",
+   "2026-11-22",
+   "2026-11-22",
+   "2026-11-22",
+   "2026-11-21"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.12.0",
+    "d": "2026-12-19",
+    "n": "* **store:** index workforce_transfer.position_id and fix new carry/goal DB test assertions ([ca85bd3](https://github.com/rlei-odes/planlayer/commit/ca85bd3b26ee51e9bcf21ebc65062d60099210eb))\n* **frontend:** goals and investments taken over from the year before, with keep and discard on the goals and investments pages, and a task on Home for controllers ([889aefe](https://github.com/rlei-odes/planlayer/commit/889aefe335cc9e6e8bf2312db954e5fdd16585f9))\n* **backend:** link investments with goal saves, version"
+   },
+   {
+    "t": "v0.11.1",
+    "d": "2026-12-13",
+    "n": "## [0.11.1](https://github.com/rlei-odes/planlayer/compare/v0.11.0...v0.11.1) (2026-12-13)\n\n\n### Bug Fixes\n\n* **backend:** closing forecast months also clears sales plan values in those months ([c5d1f28](https://github.com/rlei-odes/planlayer/commit/c5d1f28b0472d87ae90f413d1beb52b50582ae1b))\n* **backend:** empty workflow lists, oversized detail counts, spread overflows and unplanned figures return 422 or 404 instead of failing ([c827cbd](https://github.com/rlei-odes/planlayer/commit/c827cbdfb01dfb4756aef02a"
+   },
+   {
+    "t": "v0.11.0",
+    "d": "2026-12-13",
+    "n": "* **frontend:** review entities' sales on Status and Overview, and count them when a round closes ([68e4bc8](https://github.com/rlei-odes/planlayer/commit/68e4bc88eeb9dbe9577be44fa458099fa795e84e))"
+   },
+   {
+    "t": "v0.10.0",
+    "d": "2026-12-09",
+    "n": "* **backend:** a password set for an HR user shows in the pay access log, and users who log in through the login provider no longer have a local password ([91a6eab](https://github.com/rlei-odes/planlayer/commit/91a6eab443b867db2d2677d37adaaa99427088e4))\n* **backend:** a dataset the source delivers empty marks its synced members as no longer delivered ([6e8b22c](https://github.com/rlei-odes/planlayer/commit/6e8b22c17add708ae0bb1e6edb84a7161471abcb))\n* **backend:** a hung backup or restore stops after an hour"
+   },
+   {
+    "t": "v0.9.0",
+    "d": "2026-12-06",
+    "n": "* **backend:** Planlayer refuses to start when its database role or tables bypass row-level security, and the Checks page reports it ([9dae21d](https://github.com/rlei-odes/planlayer/commit/9dae21d858ffb6a85a47097698212f3cdb315116))\n* **frontend:** the status page flags cost centers nobody may approve, because everyone who could also plans them ([0dbaebe](https://github.com/rlei-odes/planlayer/commit/0dbaebe8f6a685d1d69c87a0a2fcf32081956fcf))\n* **backend:** item lists, investments and small pay groups stay "
+   },
+   {
+    "t": "v0.8.4",
+    "d": "2026-12-05",
+    "n": "## [0.8.4](https://github.com/rlei-odes/planlayer/compare/v0.8.3...v0.8.4) (2026-12-05)\n\n\n### Bug Fixes\n\n* **backend:** cost forwarding passes costs on in steps, so a receiver can forward what it received, and only a circle is refused ([afbab63](https://github.com/rlei-odes/planlayer/commit/afbab637a7b5e7b2d31df4417a903646d41e07e8))"
+   },
+   {
+    "t": "v0.8.3",
+    "d": "2026-12-05",
+    "n": "## [0.8.3](https://github.com/rlei-odes/planlayer/compare/v0.8.2...v0.8.3) (2026-12-05)\n\n\n### Bug Fixes\n\n* **frontend:** Cost forwarding edits a forwarding in a dialog, and the Sources card explains what it lists ([1b0288a](https://github.com/rlei-odes/planlayer/commit/1b0288acd870a35b8ece9dd381e7fb1a7c95a460))\n* **frontend:** Escape in the Cost forwarding dialog leaves a field first, and closes the dialog from anywhere else ([6bceac6](https://github.com/rlei-odes/planlayer/commit/6bceac6acf36b296c1e281b030"
+   },
+   {
+    "t": "v0.8.2",
+    "d": "2026-12-04",
+    "n": "## [0.8.2](https://github.com/rlei-odes/planlayer/compare/v0.8.1...v0.8.2) (2026-12-04)\n\n\n### Bug Fixes\n\n* **backend:** Master data's source previews show only that a salary is there, not its amount ([3551d36](https://github.com/rlei-odes/planlayer/commit/3551d360932612471c2a5cb5529affff9b7c40dc))\n* **frontend:** the round in setup and Capacity's Workforce tab point to Add staff from HR while people aren't positions yet ([5523a48](https://github.com/rlei-odes/planlayer/commit/5523a48c8df8f49b8d8277ff2e07383"
+   },
+   {
+    "t": "v0.8.1",
+    "d": "2026-12-04",
+    "n": "* **frontend:** a round in setup shows the controller what to check and opens from Home, Responsibilities and Review & save ([3c804db](https://github.com/rlei-odes/planlayer/commit/3c804dbcbc0fce104778c20dcf831f34a01bf467))"
+   },
+   {
+    "t": "v0.8.0",
+    "d": "2026-12-04",
+    "n": "* **frontend:** Sources lists the tables and views queries can read, and a query naming a table outside its schema says where the table is ([c8e16ac](https://github.com/rlei-odes/planlayer/commit/c8e16ac64121813b6a026e73c4225cef03801dbd))"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 62,
+   "TypeScript": 29,
+   "PLpgSQL": 5,
+   "CSS": 4,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "krowten/broker-kit": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 87,
+   "JavaScript": 6,
+   "Python": 4,
+   "Go": 3,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Rhaima96/otaria": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 55,
+   "Vue": 38,
+   "TypeScript": 6,
+   "CSS": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "timewren/timewren": {
+  "etag": {
+   "release": "W/\"d0d0ea5d33951a7064027a488c7644859fa75d543cdcb00051e5a535524f05c2\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.39.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 19,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-01",
+   "2026-11-18",
+   "2026-11-17"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.39.0",
+    "d": "2026-12-01",
+    "n": "No database migrations in this release. Upgrade with `docker compose pull && docker compose up -d`."
+   },
+   {
+    "t": "v0.34.0",
+    "d": "2026-11-18",
+    "n": "### Added\n\n- TimeWren Cloud takes payment: Personal, Solo, Team and Business through Stripe Checkout in EUR with VAT handled by Stripe Tax, a 14-day trial on Solo, Team and Business, and the Stripe customer portal for plan, seats, card and invoices. Self-hosted installs and TimeTrack Cloud are unchanged (#1227).\n- Six Danish TimeTrack calculators for overtime, holiday pay, flex balances, invoice rounding, project budgets, and effective hourly rates (#1219).\n\n### Changed\n\n- Sending an invoice from the web ap"
+   },
+   {
+    "t": "v0.33.0",
+    "d": "2026-11-17",
+    "n": "Self-hosted time tracking and invoicing for freelancers, with prepaid hours (klippekort).\n\n**Install:** `curl -fsSL https://timewren.com/install.sh | sh` or see https://timewren.com/docs/install/quick\n\n**Image:** `ghcr.io/timewren/timewren:0.33.0` (mirror: `docker.io/mahoje/timewren:0.33.0`)\n\n**Try it:** https://demo.timewren.com\n\n### Added\n\n- A public demo mode (`DEMO_MODE=1`) for demo.timewren.com: one-click demo accounts with invented clients, time, klippekort and invoices, a banner, no outgoing e-mail, "
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 77,
+   "Rust": 18,
+   "MDX": 3,
+   "JavaScript": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "tuvatechvalley/fastapi-prod-ready": {
+  "etag": {
+   "release": "W/\"1ce568db045fb0c62b56c366ffb9b001b665bda572eaa84719e32a09c2dbf792\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.3.1",
+  "rel_pub": "2026-12-04",
+  "rel_days": 16,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-04",
+   "2026-12-03",
+   "2026-11-28",
+   "2026-11-28",
+   "2026-11-28"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.3.1",
+    "d": "2026-12-04",
+    "n": "- **PostgreSQL `statement_timeout` detection (`async-engine-pool-config`):** flags explicitly disabled timeouts (`\"0\"`, `0`, `None`, `\"0ms\"`, `\"0s\"`), resolves nested `server_settings` variables inside `connect_args`, and recognizes `SET statement_timeout` in SQLAlchemy `@event.listens_for(..., \"connect\")` listeners and DSN URLs.\n- **Async lazy relationship access check (`async-lazy-relationship-access`):** detects `async def` queries (`select(Model)`, `db.get(Model, ...)`, `db.scalars(...)`) that access no"
+   },
+   {
+    "t": "v0.3.0",
+    "d": "2026-12-03",
+    "n": "### Added\r\n- **SARIF v2.1.0 export (`sarif_export.py`):** `--sarif` (`results.sarif`) and `--format sarif` stdout support in `backend_report.py` and `verify.py` for GitHub Code Scanning integration.\r\n- **Reusable Composite GitHub Action (`action.yml`):** Zero-dependency CI gate with `verdict`, `blocking-count`, `warning-count`, `sarif-file`, `report-file`, and `findings-file` outputs.\r\n- **Project configuration (`config_loader.py`):** Stdlib `tomllib` loader for `.fastapi-prod-ready.toml` and `pyproject.tom"
+   },
+   {
+    "t": "v0.2.1",
+    "d": "2026-11-28",
+    "n": "Patch release calibrating three false alarms discovered when running `0.2.0` on real FastAPI + PostgreSQL backends. Zero external dependencies — pure Python 3.11+ stdlib on macOS, Linux, and Windows.\n- **Accurate engine finding titles (`ast_audit.py`):** Renamed engine findings to *\"Database engine missing ...\"* and included the exact call name (`create_engine` / `create_async_engine`)."
+   },
+   {
+    "t": "v0.2.0",
+    "d": "2026-11-28",
+    "n": "- **Alembic PostgreSQL hazards:** Blocks on `op.drop_constraint(None, ...)` (crashes on PostgreSQL) and warns on existing-table `op.create_foreign_key(...)`.\n- **Hardened `templates/starter_app/` & `CONCURRENCY-AND-ASYNC.md`:** Real per-user `Withdrawal` idempotency (`UniqueConstraint(\"owner_id\", \"idempotency_key\")`), per-user scoped `Order` idempotency, SQLAlchemy 2.0 autobegin-safe transactions, `/readyz` returning `503 Service Unavailable` on DB failure, and `NullPool` + offline support in `alembic/env.p"
+   },
+   {
+    "t": "v0.1.1",
+    "d": "2026-11-28",
+    "n": "Open-source [Agent Skills](https://agentskills.io) bundle and zero-dependency Python 3.11+ toolkit for **FastAPI + PostgreSQL + SQLAlchemy 2.0 (async) + Alembic** backends.\n- Recognizes `APIRouter(prefix=...)`, `Annotated` auth & DB session aliases, Turkish dependency names, project domain exceptions, PgBouncer (`NullPool` + `command_timeout`), `jwt.decode` signature/algorithm verification, and bounded pagination."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

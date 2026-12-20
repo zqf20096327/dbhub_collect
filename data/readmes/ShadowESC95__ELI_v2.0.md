@@ -5,7 +5,7 @@ Website: https://geteli.tech
 
 **A strictly local, private AI assistant and cognitive runtime.**
 
-![License](https://img.shields.io/badge/license-Apache%202.0-blue)
+![License](https://img.shields.io/badge/license-AGPL--3.0-blue)
 [![Release](https://img.shields.io/github/v/release/ShadowESC95/ELI_v2.0?label=release&color=success)](https://github.com/ShadowESC95/ELI_v2.0/releases/latest)
 ![Platform](https://img.shields.io/badge/platform-Linux%20·%20macOS%20·%20Windows-lightgrey)
 ![GPU](https://img.shields.io/badge/GPU-CUDA%20·%20Vulkan%20·%20Metal-76B900)
@@ -31,7 +31,8 @@ like and it tunes itself to the hardware you've got, from a laptop to a multi-GP
 > **v2 is live software, not a polished product drop.** ELI touches real hardware, and
 > there will be rough edges — especially off the Linux + NVIDIA path I run daily. I'd rather get a
 > bug report than a compliment: **[open an issue](https://github.com/ShadowESC95/ELI_v2.0/issues)**.
-> ELI v3 is in active private development; this repo stays the public v2 line.
+> This repository is the open-source v2 line (GNU AGPL-3.0); ELI v3, the paid edition, is developed
+> separately ([geteli.tech](https://geteli.tech)).
 
 ## Contents
 - [What is ELI?](#what-is-eli)
@@ -180,8 +181,8 @@ paths, or the release is rejected.
 
 | Platform | Download | Notes |
 |---|---|---|
-| **Windows** | `ELI-Setup-<v>.exe` | Per-user install; asks for administrator rights only when the Microsoft VC++ runtime is missing. Offers a **fresh-install** option when it finds existing data; GPU acceleration is offered on first start, as on every build. Shortcuts: **ELI** (desktop + Start Menu), **ELI Server** (Start Menu only), Uninstall. Portable alternative: `ELI_v2-<v>-windows-x64.zip` → run `ELI\ELI.exe`. |
-| **macOS** (Apple Silicon) | `ELI_v2-<v>-macos-arm64.dmg` | Drag to Applications. **Metal GPU acceleration built in.** Unsigned: first launch is right-click → Open. |
+| **Windows** | `ELI-Setup-<v>.exe` | Per-user install; asks for administrator rights only when the Microsoft VC++ runtime is missing. Offers a **fresh-install** option when it finds existing data; GPU acceleration is offered on first start, as on every build. Shortcuts: **ELI** (desktop + Start Menu), **ELI Server** (Start Menu only), Uninstall. Portable alternative: `ELI_v2-<v>-windows-x64.zip` → run `ELI\ELI.exe`. With **Smart App Control** on, Windows runs a program it does not already know only when it is code-signed: Setup says so before it installs, and ELI says so if Windows refuses its engine ([code signing policy](docs/CODE_SIGNING.md)). |
+| **macOS** (Apple Silicon) | `ELI_v2-<v>-macos-arm64.dmg` | Drag to Applications. **Metal GPU acceleration built in.** Not notarized by Apple: the first time, macOS says it cannot verify ELI — click Done, then **System Settings → Privacy & Security → Open Anyway** (from macOS 15 a right-click → Open no longer lets it through). The disk image's "Read me first" says the same. |
 | **Linux** | `ELI_v2-<v>-x86_64.AppImage` | `chmod +x` and run. Offers **applications-menu integration** (ELI, ELI Server, and a working Uninstall). **Needs glibc 2.39 or newer** (check with `ldd --version`): Ubuntu 24.04+, Debian 13+, Fedora 40+, Linux Mint 22+, Pop!_OS 24.04+, RHEL / AlmaLinux / Rocky 10+, openSUSE Leap 16+ and Tumbleweed, Arch. On an older system (Ubuntu 22.04, Debian 12, Mint 21, RHEL 9) it does not start; install from source there (the `linux-portable` package below). Verified on Arch, Ubuntu, Debian, Fedora, and openSUSE. **Self-contained GUI** — bundles its own Qt + full xcb-util lib family, so it launches on a bare desktop with no extra packages. The graphics libraries (`libGL`) come from the system, as on every desktop. **Alpine/musl** needs the `gcompat` shim (see `docs/CROSS_PLATFORM.md`). |
 
 **First launch walks you through everything:**
@@ -468,7 +469,7 @@ SECURITY.md, not in a public issue.
 
 ## Tested on & known limitations
 
-*Last updated 2026-11-20 (v2.5.36).*
+*Last updated 2026-12-16 (v2.5.52).*
 
 I'd rather tell you exactly what I've run than pretend it's flawless everywhere.
 
@@ -476,7 +477,9 @@ I'd rather tell you exactly what I've run than pretend it's flawless everywhere.
 the full test suite (passing locally save a few machine-specific skips), voice (USB/Bluetooth headset
 auto-resolve verified on Linux), vision, the server, the AppImage with the CUDA GPU
 pack, all of it. **The Windows installer has also been field-run on real hardware** — install,
-first-boot GPU + model flow, voice and chat. On top of that, **every release is launch-tested in
+first-boot GPU + model flow, voice and chat — and testers ran v2.5.42 on a Windows PC with a 4 GB
+GPU and a laptop with none: Smart App Control refused its engine without a word, which v2.5.43 now
+says plainly, in Setup and when ELI opens. On top of that, **every release is launch-tested in
 CI on Windows, macOS and Linux**: the pipeline boots each built bundle and verifies the runtime
 stack, bundled voices and data paths before it may publish.
 
@@ -610,23 +613,32 @@ what works, what breaks, what's missing shapes future releases and tells me whet
   bugs, ideas, or a plain "I tried it and…" are all invaluable.
 - **Want to contribute code?** Pull requests are welcome — please read
   **[CONTRIBUTING.md](CONTRIBUTING.md)** first. Contributions are accepted under the same
-  **Apache License 2.0** as the rest of the project (its section 5).
+  **AGPL-3.0** terms as the rest of the project.
 - **Security issue?** See **[SECURITY.md](SECURITY.md)** — report it privately, not publicly.
-- **Want to support development?** ELI is free to use under the license below; if it helps you and
-  you want to support my fridge, hardware upgrades for maintainability/upgrades.
-  **[ko-fi.com/shadowesc95](https://ko-fi.com/shadowesc95)** is optional and keeps me shipping, and to be honest, **Enjoy, use, and report!**
+- **Want to support development?** ELI is free to use under the license below. If it helps you and
+  you'd like to keep my fridge stocked and pay for the hardware ELI is tested on,
+  **[ko-fi.com/shadowesc95](https://ko-fi.com/shadowesc95)** is entirely optional and keeps me
+  shipping. Either way: **enjoy it, use it, and report what you find!**
 
 ## License
 
-ELI v2.0 is **open source** under the **[Apache License 2.0](LICENSE)** — © 2026 Jason Fitzgibbon
-Bridgeman (GitHub: [ShadowESC95](https://github.com/ShadowESC95), <jaybridgeman0095@gmail.com>); the copyright notice is in **[NOTICE](NOTICE)**. You may use, modify and distribute it,
-commercially or not, under those terms: keep the licence and the NOTICE with any copy or derived
-work you distribute, and mark the files you changed. It is provided "as is", without warranty.
+ELI v2.0 is **open source** under the **[GNU Affero General Public License, version 3 only](LICENSE)**
+(AGPL-3.0-only), with the additional terms in **[NOTICE](NOTICE)** — © 2026 Jason Fitzgibbon Bridgeman
+(GitHub: [ShadowESC95](https://github.com/ShadowESC95), <jaybridgeman0095@gmail.com>). You may use,
+study, change and share it. Anyone who gives out a copy, changed or not, or lets people use a changed
+copy over a network, must offer its complete source under the same licence. The NOTICE's terms
+(the licence's section 7): keep the NOTICE and the author's attributions; a changed version is marked
+as changed and is not presented as ELI or as the author's; the licence grants no rights to the names
+"ELI" and "ELI v2" or the ELI logo, so a changed version takes a name and icon of its own. It is
+provided "as is", without warranty.
 
 Releases **v2.5.35 and earlier** were published under the **PolyForm Noncommercial License
-1.0.0**; **v2.5.36 onwards** is Apache-2.0.
+1.0.0**, **v2.5.36 to v2.5.42** under the **Apache License 2.0** (those releases stay under it), and
+**v2.5.43 onwards** under the AGPL-3.0-only. ELI v2 is separate from the author's other ELI products
+(ELI v3 and later, ELI VR, ELI Creation Station, ELI Legal), which are proprietary and not covered by
+this licence.
 
-The Apache licence covers ELI's own code. The third-party software, models and voices it uses
+The AGPL covers ELI's own code. The third-party software, models and voices it uses
 keep their own licences — some copyleft, some non-commercial — and those still apply when you
 use or pass them on:
 

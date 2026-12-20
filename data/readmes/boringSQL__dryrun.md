@@ -35,7 +35,7 @@ Once you have the snapshot, the CLI works offline:
 
 ### MCP server - give your AI assistant a schema brain
 
-The MCP server reads the same snapshot. It exposes 9 tools over stdio or SSE: schema exploration and search, query validation, plan analysis, migration checks, linting, vacuum health, and captured `pg_stat_statements` top queries. Three more (`explain_query`, `check_drift`, `columnar_report`) join when a live database is connected. Your AI assistant understands your database while it writes SQL.
+The MCP server reads the same snapshot. It exposes 9 tools over stdio: schema exploration and search, query validation, plan analysis, migration checks, linting, vacuum health, and captured `pg_stat_statements` top queries. Your AI assistant understands your database while it writes SQL.
 
 No database connection needed. The assistant never sees credentials.
 
@@ -137,7 +137,7 @@ Then ask, from that directory: "what tables do I have, and what's wrong with the
 
 ## MCP server
 
-One command wires the server into your AI agent. `setup` detects Claude Code, Cursor, Codex, and Zed, writes the agent's MCP config, and adds a directive to `AGENTS.md`/`CLAUDE.md` so the agent checks the schema before writing SQL:
+One command wires the server into your AI agent. `setup` detects Claude Code, Cursor, OpenCode, Codex, and Zed, writes the agent's MCP config, and adds a directive to `AGENTS.md`/`CLAUDE.md` so the agent checks the schema before writing SQL:
 
 ```sh
 dryrun setup
@@ -190,7 +190,7 @@ Without a snapshot the server still starts, and its tools answer that no schema 
 
 For projects with multiple databases, run one `dryrun mcp-serve` per database and add an entry per server in your client config. Native multi-database serving inside one MCP process is tracked in [#7](https://github.com/boringSQL/dryrun/issues/7).
 
-See the [Tutorial](TUTORIAL.md) for live database setup, SSE transport, and Claude Desktop configuration.
+See the [Tutorial](TUTORIAL.md) for the capture workflow and Claude Desktop configuration.
 
 ## Quickstart
 
@@ -305,7 +305,7 @@ dryrun --profile billing snapshot diff --latest
 
 See [`docs/dryrun-toml.md`](docs/dryrun-toml.md) for all profile options.
 
-Every DB-related command (`init`, `probe`, `dump-schema`, `drift`, `stats apply`, all `snapshot` subcommands) accepts `--profile` and falls back to the resolved profile's `db_url` when `--db` is not provided. `lint` is offline: it reads `.dryrun/history.db` and only touches a live database when you pass `--db` explicitly.
+Every DB-related command (`init`, `probe`, `dump-schema`, `drift`, all `snapshot` subcommands) accepts `--profile` and falls back to the resolved profile's `db_url` when `--db` is not provided. `lint` is offline: it reads `.dryrun/history.db` and only touches a live database when you pass `--db` explicitly.
 
 > **Note:** the MCP server is currently single-database. Using the default profile. Or the option is to run one `dryrun mcp-serve` process per database. Native multi-database support inside one MCP process is tracked in [#7](https://github.com/boringSQL/dryrun/issues/7).
 

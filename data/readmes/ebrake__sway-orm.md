@@ -2,7 +2,7 @@
 
 Sway ORM is a type-safe, asynchronous ORM for PostgreSQL. It uses Pydantic models, a Rust SQL compiler, and Psycopg as its native database driver.
 
-Sway ORM began as a PostgreSQL-focused fork of [Oxyde ORM](https://github.com/mr-fatalyst/oxyde) by Nikita Ryzhenkov. Against Oxyde 0.9.0 on PostgreSQL 18, Sway delivered 40.9% higher throughput on simple joins (24.34 vs. 17.28 ops/s) and 45.1% higher throughput on filtered joins (26.78 vs. 18.45 ops/s).
+Sway ORM began as a PostgreSQL-focused fork of [Oxyde ORM](https://github.com/mr-fatalyst/oxyde) by Nikita Ryzhenkov. Across four [benchmark](https://github.com/mr-fatalyst/oxyde-benchmarks/tree/cc4abdf95a861b1a7eafb1e6ddac8511d766f545) rounds on PostgreSQL 18.7 with each ORM's default connection checks, Sway 2.0.1b1 delivered 55% higher median throughput than Oxyde 0.9.0 on prefetch (10.60 vs. 6.82 ops/s) and 184% higher on nested prefetch (8.49 vs. 2.99 ops/s).
 
 **Requires PostgreSQL 18+ and Python 3.15+.** CI tests PostgreSQL 18 and 19. Sway checks the server version when connecting. Both `postgres://` and `postgresql://` connection URLs are supported.
 
@@ -34,7 +34,7 @@ Sway ORM began as a PostgreSQL-focused fork of [Oxyde ORM](https://github.com/mr
 Install into a Python 3.15 virtual environment.
 
 ```bash
-uv pip install 'sway-orm[binary]'
+pip install 'sway-orm[binary]'
 ```
 
 `sway-orm` includes the Python ORM and its Rust extension, `sway._sway_core`, and installs Psycopg and its async pool. The `binary` extra installs Psycopg's compiled implementation with bundled libpq on supported platforms. For free-threaded Python, install `sway-orm` with system libpq. The ORM import and CLI are both `sway`.
@@ -42,9 +42,9 @@ uv pip install 'sway-orm[binary]'
 To build this checkout:
 
 ```bash
-uv venv --python 3.15
+python3.15 -m venv .venv
 source .venv/bin/activate
-uv pip install maturin
+python -m pip install maturin
 make build-core-dev
 ```
 
@@ -85,7 +85,7 @@ asyncio.run(main())
 
 For managed schema changes, run `sway init`, `sway makemigrations`, and `sway migrate`. See the [documentation](https://github.com/ebrake/sway-orm/blob/main/docs/index.md), [connection guide](https://github.com/ebrake/sway-orm/blob/main/docs/guide/connections.md), and [contributor guide](https://github.com/ebrake/sway-orm/blob/main/.github/CONTRIBUTING.md).
 
-See the [1.1 upgrade notes](https://github.com/ebrake/sway-orm/blob/main/docs/changelog.md#110) for the model query API change.
+See the [1.1 upgrade notes](https://github.com/ebrake/sway-orm/blob/main/CHANGELOG.md#110) for the model query API change.
 
 ## License
 

@@ -1,27 +1,26 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-hero-zh-light.webp" width="100%" alt="dsh-memento：跨会话记忆接缝——写入经审批门落进本地 SQLite，两轨两层各有硬字符预算（user 2000 / agent 4000），下次会话把冻结快照注入 systemPrompt，审计由审批对、审计表与快照行组成">
-</picture>
+<a href="https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-hero-real.png"><img src="https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-hero-real.png" width="100%" alt="真实截图：DeepSeek Harness Web UI 中 dsh-memento 自挂的 Memory 抽屉——五条由真实 /memory 命令写入的条目分属 user/workspace、agent/workspace、agent/user-global、user/user-global 四层，右侧是各层字符预算条与审计尾部"></a>
+
+*真实截图（2026-12-13，DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI，1440×900）：dsh-memento 自挂的 Memory 抽屉，五条条目由真实 `/memory` 命令经审批门写入（writePolicy auto 下 command 来源自动放行），右侧是真实的分层字符用量与审计尾部。采集命令、选择器与断言见 <a href="capture.json">capture.json</a>；同一 Web UI 的设置页真实截图见 [`docs/assets/dsh-memento-settings-real.png`](https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-settings-real.png)（该宿主构建下配置表单报只读，见 capture.json 的 blockedSurfaces）；此前的双主题示意 hero webp 仍保留在 `docs/assets/`，不再被 README 引用。*
 
 # dsh-memento
 
-当前版本 `0.5.34`。
+当前版本 `0.6.5`。
 
 **让模型跨会话记住该记的事，同时每一次写入都过审批门、留审计痕。**
 
 一个类型安全的 `ctx.memory` 接缝 + 本地 SQLite 提供方 + `memory` 工具 + 冻结快照注入：别的记忆插件卖仓库，这个插件卖接缝、写审批门与会话可重建的审计。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.1`（2026-11-22）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
-[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
+[安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-memento?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-memento)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-memento/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-memento/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%5E22.19%20%7C%7C%20%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-memento?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-memento/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-memento?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-memento)
@@ -38,19 +37,30 @@ dsh plugin --profile <name> add dsh-memento
 
 <sub>社区插件，与 DeepSeek 官方无关。唯一仓库：<https://github.com/PerryLink/dsh-memento>（Gitee 为镜像）。</sub>
 
+## 0.6.0 新特性（摘要）
+
+- **会话内可见记忆。** `snapshotDelivery` 可选 `system` 段或 runtime context；`snapshotRefresh` 支持 `frozen`、`live` 与 `delta`（冻结 baseline + runtime-context 增量）。`recall.taskAware` 开启 pre-step 任务感知建议（排除 baseline，受 `taskRecallLimit` / `taskRecallMaxChars` 限制）。
+- **提案总线。** 公共 `ctx.memory.propose()` 与 Cordis `memory/changed`；可选 MCP `memory_propose`（`DSH_MEMENTO_MCP_PROPOSE=1`）；提案支持 `tags`、`action`、`targetId`、`targetVersion`（schema v5）；opt-in 来源 `goal` / `teamTask` / `workflow` / `feedback`（`proposals.sources.*`）。
+- **共享与多 agent。** `sharedUserGlobals` 让 user/user-global 写入跨 preset 共享；`recall.historyScope` / `recall.historyAgents` 控制历史会话检索；快照头在可见用量与全局用量不同时同时显示。
+- **检索与 ID。** embedding/retrieval 契约支持异步；向量缓存按 id/version/text 复用；`retrieval.embeddingId` 选择真实 provider；支持 tags 过滤、`id` + `expectedVersion` 乐观并发写、version/sessionId 出处。可选真实 provider helper：`dsh-memento/embedding-openai`。
+- **可选 JSON 后端。** `storageBackend: 'json'` 以单 JSON 文档持久化、内存 SQLite 保持查询/事务语义；MCP 也可只读检索并向 JSON 排队提案。
+- **客户端与兼容性。** 面板迁入 `shell.overlay` 槽位（生命周期清理、主题 token）；设置/面板处理晚到服务与挂载前缀 URL。已在 DSH `0.3.0-rc.4` 核验。
+
 ## 它是什么
 
-![dsh-memento 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-demo.gif)
+![dsh-memento 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
-写下一条值得记住的事，它就在下一次会话开头等着模型——而那次写入过了审批门、留了审计行。、`dsh-memento` 给 DeepSeek Harness 补的是**能力接缝**，不是又一个记忆仓库：一个类型安全的 `ctx.memory` 服务、一个本地 SQLite 提供方（`node:sqlite`，WAL，权限 `0600`，默认 `$DSH_HOME/dsh-memento/memory.db`），以及它的两个消费方——`memory` 工具与注入系统提示的冻结快照。两条轨道（`user` / `agent`）× 两个层级（`user-global` / `workspace`）× 按 `agentPreset` 隔离，每轨每层都有硬字符预算；`dsh-memento-mcp` 另提供一个只读 stdio MCP 入口。
+写下一条值得记住的事，它就在下一次会话开头等着模型——而那次写入过了审批门、留了审计行。、`dsh-memento` 给 DeepSeek Harness 补的是**能力接缝**，不是又一个记忆仓库：一个类型安全的 `ctx.memory` 服务、一个本地 SQLite 提供方（`node:sqlite`，WAL，权限 `0600`，默认 `$DSH_HOME/dsh-memento/memory.db`），以及它的两个消费方——`memory` 工具与注入系统提示的冻结快照。两条轨道（`user` / `agent`）× 两个层级（`user-global` / `workspace`）× 按 `agentPreset` 隔离，每轨每层都有硬字符预算；`dsh-memento-mcp` 另提供一个默认只读、可选 propose 的 stdio MCP 入口。
 
 **参见同类。** `dsh-mnemon` 是带 mem0/Honcho 托管 provider 的 framework，锁在 0.2.1 线；`@openviking/dsh-memory-plugin` 是 Volcengine 示例，未声明 dsh engine；`dsh-plugin-memory` 是最接近的同类，无 provenance。`dsh-memento` 是本地 SQLite + 审批门 + 审计链，不是托管 provider 的 drop-in。
 
+**四项性质，一条接缝**：有界（每轨/每层硬性字符预算）、可审计（审批对 + 插件审计表）、可移植（`/memory export` / `import`、JSON 后端与协议适配器注册表）、需权限（写入经服务内审批门；零网络、零凭据）。这是社区能力接缝，不是 DeepSeek 官方记忆产品，也不是托管记忆仓库。
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-flow-v5-light.svg" width="100%" alt="dsh-memento 结构图（会话间的回环）：会话 S1 的 memory 工具、/memory 命令与适配器 seed 先做预算预检与唯一子串定位，再经服务内部的审批门（writePolicy ask/auto/off，approval/asked + approval/decided，载荷为将被改动的全文）写入 memory.db（entries / audit / proposals / meta，WAL、0600）；审计由审批对、插件审计表与快照行组成；下一次会话首次 assemble 同步读库，把冻结快照注入 systemPrompt 段（order -50）；检索走大小写不敏感子串，vector 可选；MCP 入口只读">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-memento/main/docs/assets/dsh-memento-flow-v5-light.svg" width="100%" alt="dsh-memento 结构图（会话间的回环）：会话 S1 的 memory 工具、/memory 命令与适配器 seed 先做预算预检与唯一子串定位，再经服务内部的审批门（writePolicy ask/auto/off，approval/asked + approval/decided，载荷为将被改动的全文）写入 memory.db（entries / audit / proposals / meta，WAL、0600）；审计由审批对、插件审计表与快照行组成；下一次会话首次 assemble 同步读库，把冻结快照注入 systemPrompt 段（order -50）；检索走大小写不敏感子串，vector 可选；MCP 入口默认只读、可 opt-in propose">
 </picture>
 
 ## 三步上手
@@ -116,6 +126,8 @@ dsh plugin --profile <name> add dsh-memento
 `dsh-memento` 把审批门做在**服务内部**、把证据留在**会话日志**里，并把「写满」当成错误而不是让模型随便写：
 
 - **审批门不可绕过。** 每条写路径（`add` / `replace` / `remove` / `seed`）都被强制经过服务内部的审批 waterfall，而非工具层。`writePolicy: ask | auto | off` 是模型看不见的配置；`replace` / `remove` / `consolidate` 的审批载荷携带将被改动条目的全文，被拒的写同样落一条 `*-denied` 审计行。
+- **记忆是数据，不是指令。** 冻结快照在条目前显式声明数据边界，并为每条条目/提案渲染 `[source:...] [scope:...]` 标签——模型和人都能区分「用户说的」与「网页/工具抄来的」。
+- **auto 只信任可信来源。** `writePolicy: auto` 默认只自动放行 `dsh-memento`（协议默认）、`command`（用户 `/memory` 命令）与 `proposal`（用户批准提案）；模型工具 `memory-tool`、web/tool 与外部适配器来源回退 `ask`。要显式信任某个外部来源，配置 `writePolicies: { 'source:<name>': 'auto' }`；命中明显指令注入/密钥形态时，auto 也会升级为人工审批。
 - **模型可见 ⟺ 已记录。** 注入的快照逐字进入 `system/message`；每次写都能从 `approval/asked` + `approval/decided` + 插件自有审计表重建。
 - **有界且诚实。** 每轨每层硬字符预算（默认 user 2000 / agent 4000）。写满返回结构化错误（用量 + 上限）——绝不截断、绝不自动压缩。
 - **审计缺口可见。** `/memory audit` 列出插件审计表，并在会话日志侧未落盘时附一行说明：本宿主不认识 `memory/*` 会话事件类型，而 append 未知类型会让该会话无法再加载，因此写入的审计由 `approval/asked` + `approval/decided` 与插件审计表承担。该提示随门自适应——宿主收录这些类型后自行消失。
@@ -126,9 +138,9 @@ dsh plugin --profile <name> add dsh-memento
 
 | 表面 | 类型 | 说明 |
 |---|---|---|
-| `memory` | 工具 | 带 Save/Skip 指引的 add/replace/remove/consolidate/query；写入走审批门 |
+| `memory` | 工具 | 带 Save/Skip 指引的 add/replace/remove/consolidate/query/propose；写入走审批门（propose 只排队提案，批准后才写） |
 | `memory_recall` | 工具 | 有界的记忆匹配 + 近期会话历史匹配（片段只取可见文本，不含思维链） |
-| `/memory` | 命令 | `list` · `query` · `add` · `remove` · `consolidate` · `proposals` · `budgets` · `audit` · `export` · `import <path>` · `adapters` |
+| `/memory` | 命令 | `list` · `query` · `add` · `remove` · `consolidate` · `curate` · `proposals [approve|dismiss|capture]` · `budgets` · `audit` · `export` · `import <path>` · `adapters` |
 | Web 面板 | 客户端抽屉 | 只读：浏览条目、搜索、预算条、审计尾部；悬浮入口按钮可隐藏（`panel.enabled`） |
 | 设置分区 | DSH 设置侧栏 → `dsh-memento` | 免改文件编辑除 `enabled` 外的全部配置字段（`0.1.7` 线上 namespace = `memento` profile entry，之前是 `dsh-memento` 设置 namespace）；即时/重载生效时机在页面内标注 |
 
@@ -197,14 +209,15 @@ memory_stats
 
 ### MCP 服务器
 
-`dsh-memento` 附带一个只读 stdio **MCP 服务器**（`dsh-memento-mcp`），让外部 MCP 客户端（Claude、Codex 等）无需 harness 即可检索记忆库。它通过 newline-delimited JSON（NDJSON）承载 JSON-RPC 2.0——每行一个 JSON 对象，不支持 `Content-Length` 分帧。
+`dsh-memento` 附带一个**默认只读、可选 propose** 的 stdio **MCP 服务器**（`dsh-memento-mcp`），让外部 MCP 客户端（Claude、Codex 等）无需 harness 即可检索记忆库。它通过 newline-delimited JSON（NDJSON）承载 JSON-RPC 2.0——每行一个 JSON 对象，不支持 `Content-Length` 分帧。
 
-**只读。** 数据库以 `node:sqlite` 的 `readOnly: true` 打开（不跑迁移、不写 WAL、不 bump recall-count）；库文件不存在时返回空结果而非崩溃。
+**默认只读。** SQLite 库以 `node:sqlite` 的 `readOnly: true` 打开（不跑迁移、不写 WAL、不 bump recall-count）；库文件不存在时返回空结果而非崩溃。JSON 后端（`storageBackend: 'json'` 的 `memory.json`）也可只读检索。设置 `DSH_MEMENTO_MCP_PROPOSE=1` 后才额外暴露 `memory_propose`：它只把候选写入 pending proposal 队列，不直接写记忆，批准仍由 DSH 侧审批门完成；`DSH_MEMENTO_MCP_MAX_PENDING` / `DSH_MEMENTO_MCP_MAX_CHARS` 限制队列与载荷。JSON 后端下同样可排队。
 
 | 工具 | 用途 |
 |---|---|
 | `memory_search` | `{query, limit?}` → 排序后的条目（经检索 Provider seam 的大小写不敏感子串检索） |
 | `memory_stats` | `{}` → `{total, namespaces}` 条目总数 + 按轨道/作用域概览 |
+| `memory_propose`（opt-in） | `{text, track?, scope?, workspaceKey?, agentKey?}` → pending proposal（不写记忆；需 `DSH_MEMENTO_MCP_PROPOSE=1`） |
 
 直接运行：
 
@@ -213,7 +226,7 @@ node bin/mcp-server.mjs
 # 或 npm 安装后：npx dsh-memento-mcp
 ```
 
-数据库路径取自 `$DSH_MEMENTO_DB_PATH`（绝对路径，或相对 `$DSH_HOME`）；默认为 `$DSH_HOME/dsh-memento/memory.db`。
+数据库路径取自 `$DSH_MEMENTO_DB_PATH`（绝对路径，或相对 `$DSH_HOME`）；默认为 `$DSH_HOME/dsh-memento/memory.db`。使用 JSON 后端时把它指向 `$DSH_HOME/dsh-memento/memory.json`。
 
 Claude Desktop（`claude_desktop_config.json`）配置示例：
 
@@ -299,12 +312,12 @@ Claude Desktop（`claude_desktop_config.json`）配置示例：
 | `panel.enabled` | `true` | 显示 Web 面板悬浮按钮；在设置页保存 `false` 后立即隐藏 🧠 入口，无需刷新（设置页本身不受影响） |
 | `dbPath` | `''` → `$DSH_HOME/dsh-memento/memory.db` | 绝对路径，或相对 `$DSH_HOME`（Windows 上回退到 `~/.dsh`） |
 | `budgets.user.userGlobal` | `2000` | user 轨 user-global 层的硬字符预算 |
-| `writePolicy` | `'ask'` | 默认写策略：`ask` / `auto` / `off`（模型不可见） |
+| `writePolicy` | `'ask'` | 默认写策略：`ask` / `auto` / `off`（模型不可见；`auto` 只自动放行可信来源，其它来源回退 `ask`） |
 | `language` | `'en'` | 模型可见文本与命令输出语言：`en` / `zh` |
 | `retrieval.vector` | `false` | 语义召回开关：`true` 且探测到嵌入 provider 时 `memory_recall` 走向量召回（伪嵌入），否则优雅降级回 substring |
 
 <details>
-<summary>完整配置表（25 个键）</summary>
+<summary>0.5 基线配置表（26 个键；0.6.0 新增键见上）</summary>
 
 | 键 | 默认值 | 含义 |
 |---|---|---|
@@ -315,8 +328,9 @@ Claude Desktop（`claude_desktop_config.json`）配置示例：
 | `budgets.user.workspace` | `2000` | user 轨 workspace 层的硬字符预算 |
 | `budgets.agent.userGlobal` | `4000` | agent 轨 user-global 层的硬字符预算 |
 | `budgets.agent.workspace` | `4000` | agent 轨 workspace 层的硬字符预算 |
-| `writePolicy` | `'ask'` | 默认写策略：`ask` / `auto` / `off`（模型不可见） |
-| `writePolicies` | `{}` | 按轨/作用域或按来源的覆盖（如 `user/workspace`、`source:claude`） |
+| `writePolicy` | `'ask'` | 默认写策略：`ask` / `auto` / `off`（模型不可见；`auto` 只自动放行可信来源，其它来源回退 `ask`） |
+| `writePolicies` | `{}` | 按轨/作用域或按来源的覆盖（如 `user/workspace`）；`source:<name>: auto` 是对该来源的显式信任（含外部来源），未列出的来源在 `auto` 下回退 `ask` |
+| `unattendedWrites` | `false` | 无人值守写：在插件层按 writePolicy 自决（auto→放行、off→拒绝、ask→失败封闭），不经审批 seam；面向 ApprovalPolicy=never（完全权限/无人值守）、无法弹出审批的场景 |
 | `language` | `'en'` | 模型可见文本与命令输出语言：`en` / `zh` |
 | `snapshotOrder` | `-50` | 快照段顺序（在 harness 身份之后、persona 之前） |
 | `maxEntriesPerQuery` | `20` | 每次查询默认结果上限（硬上限 1000） |
@@ -385,22 +399,25 @@ profile patch 覆盖示例：
 - **零网络、零凭据。** 本地数据库，POSIX 文件权限 `0600`。
 - **失败要大声。** 库损坏、schema 过新或非法配置在加载期抛错；写满与子串歧义返回结构化错误。
 - **一进程一库。** 多个会话共享 SQLite 库；共享同一 `$DSH_HOME` 的两个进程写同一文件（SQLite 锁下后写覆盖）。
+- **记忆投毒面。** 快照带数据边界声明与 `[source:...] [scope:...]` 标签；`auto` 默认只信任 `dsh-memento` / `command` / `proposal`，模型工具与外部来源回退 `ask`；写入路径对明显指令式内容与已知密钥形态做 best-effort 检测，`auto` 命中时升级人工审批。检测不是消毒器：不重写、不拒绝原文，真正的边界仍是来源白名单 + 审批门 + 数据边界声明。
 
 ## 权限与数据
 
 - **权限**：workshop 清单声明 `harness:tool`、`filesystem:read`、`filesystem:write`，以及 `network:none` / `subprocess:none` / `shell:none` / `python:none` / `credentials:none`。写审批走官方审批接缝。
 - **数据**：本地 SQLite 数据库（`0600`），零网络、零凭据。
 - **会话日志**：审计完整性来自审批对（`approval/asked` + `approval/decided`）加插件自有审计表；会话日志侧的缺口由 `/memory audit` 明示，宿主收录 `memory/*` 后自动消失。
+- **遥测**：无。本插件不含分析统计、没有托管账户，也不向 PerryLink 发送任何数据（见 [PRIVACY.md](PRIVACY.md)）。
 
 ## 已知限制
 
 - **会话事件已声明、尚未发出（rc.2）。** `memory/added|updated|removed|recalled|snapshot` 已合并声明，但 rc.2 没有仓库外事件类型的注册面；一旦 harness 构建收录这些类型即自动开启发出。
 - **`ask` 策略需要 answerer。** 未组合 UI/ACP answerer 时，写入失败关闭。
+- **注入检测是 best-effort。** 只覆盖高置信的指令覆盖句式、`system:` 前缀、chat template 标记与已知密钥形态；改写、翻译、拆字或语义变体都能绕过。它只决定 `auto` 是否升级为人工审批，不是安全保证。
 - **无 FTS5 索引。** 子串搜索走大小写不敏感的 `instr`（对 CJK 正确）。
 
 ## 与其他 DSH 插件的互操作性
 
-已对照 **DSH `0.2.0-rc.2`**（本 README 面向的运行时）与 2026-10-05 实测的高星插件集验证。
+已对照 **DSH `0.3.0-rc.4`**（本 README 面向的运行时）与 2026-10-05 实测的高星插件集验证。
 
 本插件**不干扰**其他插件，包括广泛安装的高星插件：
 
@@ -419,8 +436,8 @@ profile patch 覆盖示例：
 
 | 维度 | 状态 |
 |---|---|
-| Harness | DeepSeek Harness `dsh-v0.2.2-rc.4`（2026-11-18 适配；`0.2.2-rc.4` 自 2026-11-18 起）：`0.1.7` 线把整条设置注册面（`installSettingsSection` / `SettingsProvider.installSection` / `SettingsNamespace` / `SettingsScope`）换成 live config 表单——表单的 namespace 就是 profile entry id（`memento`），可编辑字段就是标了 `.volatile()` 的那些，被接受的编辑**提交进运行中的插件**而不是重挂它。浏览器半经 `ctx.configForms.get(entryId)` 读同一份表单（`ctx.settingsScope` 服务已删）。两侧都保留了 `installSection` / `settingsScope` 分支，peer 区间仍声明支持 `0.1.2-rc.1`、`0.1.5-alpha.1`、`0.1.6-0` 三条线；新增的 `>=0.1.7-0 <0.2.0 \|\| >=0.2.2-0 <0.3.0` 这一段是修 bug——旧范围按 semver 预发布规则把目标宿主本身排除在外。仍无插件事件注册面——`KNOWN_SESSION_EVENT_TYPES` 不含 `memory/*`，且 `Session.append` 第三参只承载 surface 类型的 `SurfaceIntent`，故审计门保持自适应、行为不变（会在进程内告警一次，并在 `/memory audit` 输出里明示缺口）。类型证据来自三个面：本机 checkout 的已构建类型、`node_modules` 里钉住的已发布线、以及 DOM 库下的浏览器半侧。**已按 `0.2.1-alpha.2` 复核：** 本插件触及的全部宿主面在两个 tag 之间**逐字节相同**（`packages/settings/settings/src/**`、`packages/client/ui-settings/src/**`、`packages/client/ui-slots/src/**`、`packages/client/modules/src/**`、`packages/interaction/user-approval/**`、`vendor/loader/src/**`、`vendor/schemastery/src/**`、`packages/boot/app-boot/src/config-schema/**`），会话格式仍是 v4、没有 v4→v5 迁移，`KNOWN_SESSION_EVENT_TYPES` 只增了一个官方类型——故审计门继续关闭、**代码零改动**。真正变动的是钉住的 dev/test 线（`0.2.1-alpha.2`，以及 `pnpm-workspace.yaml` 里对应的 release-age 白名单）与兼容基线；`npm test`（201 例，含真实 Loader 组合套件）、`typecheck:ci`、覆盖率、制品、一致性套件与五语门在 alpha.2 上全绿。alpha.2 确实新增了 `plugin:<name>/*` 命名空间的 `appendPluginRecord` 写入器，但宿主自己的 `packages/core/session/README.md` 禁止仓外插件调用，且强制的 `plugin:` 前缀无法表达 `memory/*`，故本包不采用。 |
-| Node | `^22.19.0 \|\| >=24.9.0` |
+| Harness | DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18 已核验；`engines.dsh` `>=0.2.2-0 <0.4.0-0`；DSH peer 范围见 [`docs/compatibility.md`](docs/compatibility.md)；最初于 2026-11-18 针对 `0.2.2-rc.4` 适配）：`0.1.7` 线把整条设置注册面（`installSettingsSection` / `SettingsProvider.installSection` / `SettingsNamespace` / `SettingsScope`）换成 live config 表单——表单的 namespace 就是 profile entry id（`memento`），可编辑字段就是标了 `.volatile()` 的那些，被接受的编辑**提交进运行中的插件**而不是重挂它。浏览器半经 `ctx.configForms.get(entryId)` 读同一份表单（`ctx.settingsScope` 服务已删）。两侧都保留了 `installSection` / `settingsScope` 分支，peer 区间仍声明支持 `0.1.2-rc.1`、`0.1.5-alpha.1`、`0.1.6-0` 三条线；针对该目标宿主新增的条款（现已被上方的当前声明取代）当时修掉了这个 bug——旧范围按 semver 预发布规则把目标宿主本身排除在外。仍无插件事件注册面——`KNOWN_SESSION_EVENT_TYPES` 不含 `memory/*`，且 `Session.append` 第三参只承载 surface 类型的 `SurfaceIntent`，故审计门保持自适应、行为不变（会在进程内告警一次，并在 `/memory audit` 输出里明示缺口）。类型证据来自三个面：本机 checkout 的已构建类型、`node_modules` 里钉住的已发布线、以及 DOM 库下的浏览器半侧。**已按 `0.2.1-alpha.2` 复核：** 本插件触及的全部宿主面在两个 tag 之间**逐字节相同**（`packages/settings/settings/src/**`、`packages/client/ui-settings/src/**`、`packages/client/ui-slots/src/**`、`packages/client/modules/src/**`、`packages/interaction/user-approval/**`、`vendor/loader/src/**`、`vendor/schemastery/src/**`、`packages/boot/app-boot/src/config-schema/**`），会话格式仍是 v4、没有 v4→v5 迁移，`KNOWN_SESSION_EVENT_TYPES` 只增了一个官方类型——故审计门继续关闭、**代码零改动**。真正变动的是钉住的 dev/test 线（`0.2.1-alpha.2`，以及 `pnpm-workspace.yaml` 里对应的 release-age 白名单）与兼容基线；`npm test`（201 例，含真实 Loader 组合套件）、`typecheck:ci`、覆盖率、制品、一致性套件与五语门在 alpha.2 上全绿。alpha.2 确实新增了 `plugin:<name>/*` 命名空间的 `appendPluginRecord` 写入器，但宿主自己的 `packages/core/session/README.md` 禁止仓外插件调用，且强制的 `plugin:` 前缀无法表达 `memory/*`，故本包不采用。 |
+| Node | `^24.22.3 \|\| >=26.13.1` |
 | 平台 | Windows / macOS / Linux（纯 host；无原生代码、无网络） |
 | 模型 | 任意 |
 
@@ -437,7 +454,7 @@ profile patch 覆盖示例：
 ## 开发
 
 ```sh
-npm install              # node ^22.19 || >=24.9
+npm install              # node ^24.22.3 || >=26.13.1
 npm test                 # node --test
 npm run lint             # oxlint
 npm run test:conformance # dsh-memory-protocol v1 conformance suite

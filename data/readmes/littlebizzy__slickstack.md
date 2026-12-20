@@ -1,4 +1,4 @@
-<img src="https://repository-images.githubusercontent.com/104382627/49a17307-d8e9-49f3-a320-b3bd9c0f5e70" />
+<img src="https://repository-images.githubusercontent.com/104382627/49a17307-d8e9-49f3-a320-b3bd9c0f5e70" alt="SlickStack" />
 
 # SlickStack
 
@@ -8,11 +8,11 @@ SlickStack is a free LEMP stack automation script written in Bash designed to en
 
 ## Thank you to our sponsors!
 
-[**Become a sponsor**](https://github.com/sponsors/jessuppi) and receive access to our **#perma-lounge** channel on Discord. Your donations and public displays of support for SlickStack are what keep this project going. Thank you very much!
+[**Become a sponsor**](https://github.com/sponsors/jessuppi) and help keep SlickStack free, open source, and actively maintained. Every donation makes a difference, regardless of the amount. Sponsors also receive access to our **#perma-lounge** channel on Discord.
 
-&nbsp;
+Past and present sponsors: [alexbohariuc](https://github.com/alexbohariuc), [backamblock](https://github.com/backamblock), [chelovek07](https://github.com/chelovek07), [damiafaw](https://github.com/damiafaw), [fmelo307](https://github.com/fmelo307), [gingibash](https://github.com/gingibash), [hamzah](https://github.com/hamzah), [hargums](https://github.com/hargums), [HDBear](https://github.com/HDBear), [konkova](https://github.com/konkova), [Kurt-Milla](https://github.com/Kurt-Milla), [liwernyap](https://github.com/liwernyap), [maxalerator](https://github.com/maxalerator), [OSO Electric Equipment](https://github.com/Oso-Electric-Equipment), [politicalite](https://github.com/politicalite), [romfeo](https://github.com/romfeo), [strxno](https://github.com/strxno), [tamerziady](https://github.com/tamerziady), [trevplaig](https://github.com/trevplaig), [vivdev](https://github.com/vivdev), [vladbejenaru](https://github.com/vladbejenaru), [volneanschi](https://github.com/volneanschi).
 
-Our sponsors: [alexbohariuc](https://github.com/alexbohariuc), [backamblock](https://github.com/backamblock), [gingibash](https://github.com/gingibash), [hamzah](https://github.com/hamzah), [liwernyap](https://github.com/liwernyap), [OSO Electric Equipment](https://github.com/Oso-Electric-Equipment), [romfeo](https://github.com/romfeo), [strxno](https://github.com/strxno), [trevplaig](https://github.com/trevplaig), [vivdev](https://github.com/vivdev), [vladbejenaru](https://github.com/vladbejenaru), [volneanschi](https://github.com/volneanschi)
+Thank you also to our sponsors who have chosen to remain anonymous!
 
 ## Installation
 
@@ -22,8 +22,8 @@ The current installer supports Ubuntu 18.04 through 24.04. Ubuntu 26.04 is not y
 
 The following installation steps assume that you've already spun up a [KVM cloud server](https://slickstack.io/hosting) on a supported Ubuntu LTS release, with at least 1GB+ RAM, and that you are logged in via SSH as `root`:
 
-```
-cd /tmp/ && wget -O ss slick.fyi/ss && bash ss
+```bash
+cd /tmp/ && wget -O ss https://slick.fyi/ss && bash ss
 ```
 
 After installation, you can manage your SlickStack server by running the bundled scripts located within the `/var/www/` directory using `sudo bash`, as needed. In most cases, however, there shouldn't be much hands-on management because SlickStack runs scheduled cron jobs that connect to this GitHub repo.
@@ -86,17 +86,17 @@ Use these guides for detailed setup, configuration, maintenance, troubleshooting
 
 The table below shows the main software used by SlickStack, which versions it currently supports, and what SlickStack configures or maintains for each component.
 
-*Last updated: Nov 26, 2026*
+*Last updated: Dec 5, 2026*
 
 | Module | Version | What SlickStack manages |
 | :------------- | :----------: | :---------- |
-| **[SlickStack](docs/architecture.md)** | `NOV2026A` | Bash control plane under `/var/www`, `ss-config`, installers, aliases, 14 fixed cron wrappers, timestamps, backups, synchronization, permissions, cache purges, service recovery, and full-stack reconciliation. |
+| **[SlickStack](docs/architecture.md)** | `DEC2026A` | Bash control plane under `/var/www`, `ss-config`, installers, aliases, 14 fixed cron wrappers, timestamps, backups, synchronization, permissions, cache purges, service recovery, and full-stack reconciliation. |
 | **[Ubuntu](docs/ubuntu.md)** | 24.04 | Ubuntu 24.04 is recommended for new servers; Ubuntu 22.04 remains supported, while 20.04 and 18.04 are legacy releases that require Ubuntu Pro or ESM for continued package maintenance. SlickStack manages package and kernel upgrades, required utilities, users, SSH, SFTP, sudoers, sysctl, swap, shell configuration, cron, and permissions. |
 | **[Nginx](docs/nginx.md)** | 1.24.x | `nginx.conf`, HTTPS redirects, production, staging, and development server blocks, WordPress routing, static-file handling, FastCGI cache, security headers, rate and connection limits, Cloudflare includes, and maintenance or error responses. |
 | **[OpenSSL](docs/ssl.md)** | 3.0.x | Default self-signed origin certificate, private key, Diffie-Hellman parameters, stable certificate paths, permissions, and Nginx activation. |
 | **[Certbot](docs/ssl.md)** | 2.9.x | Optional Let's Encrypt issuance and renewal, HTTP validation for normal sites, Cloudflare DNS validation for wildcard certificates, certificate links, permissions, and Nginx activation. |
 | **[Cloudflare](docs/cloudflare.md)** | External | Origin-side DNS and proxy guidance, visitor-IP restoration, IP range refreshes, Authenticated Origin Pulls, optional origin restrictions, cache boundaries, and wildcard-certificate credentials; SlickStack does not manage the Cloudflare account itself. |
-| **[PHP-FPM](docs/php-fpm.md)** | 8.3 | PHP 8.3 is recommended for new servers. PHP 8.1, 7.4, and 7.2 are retained for older accepted Ubuntu releases but are no longer supported by the PHP project. SlickStack manages packages, extensions, `php.ini`, `php-fpm.conf`, the shared `www` pool, OPcache, RAM-based tuning, logging, restarts, and service recovery. |
+| **[PHP-FPM](docs/php-fpm.md)** | 8.3 | PHP 8.3 is recommended for new servers. PHP 8.1, 7.4, and 7.2 are retained for compatibility with older Ubuntu releases but have reached upstream end of life. SlickStack manages packages, extensions, `php.ini`, `php-fpm.conf`, the shared `www` pool, OPcache, RAM-based tuning, logging, restarts, and service recovery. |
 | **[MySQL](docs/mysql.md)** | 8.0 | Local or remote mode, package and service setup, `my.cnf`, InnoDB and RAM-based tuning, WordPress users and databases, dumps, imports, optimization, restarts, and local service recovery. |
 | **[Memcached](docs/memcached.md)** | 1.6.x | Loopback-only service configuration, memory allocation, the production WordPress `object-cache.php` drop-in, cache purges, restarts, and permissions. |
 | **[WordPress](docs/wordpress.md)** | 7.0 | Core installation and refreshes, generated `wp-config.php`, selected constants, MU plugins, WP-Cron execution, permissions, maintenance mode, Multisite handling, and staging or development synchronization. |
@@ -109,10 +109,10 @@ The table below shows the main software used by SlickStack, which versions it cu
 
 ## Philosophy
 
-Outside of the so-called Application Layer, much of the way computers and servers now work has been pushed away from in-house teams and specialists and onto "the cloud." Terms like DevOps have become standard across companies and developers, while modern web development keeps drifting toward automation, APIs, dashboards, managed platforms, and whatever the latest cloud vendor wants to sell.
+Outside of the so-called Application Layer, much of the way computers and servers now work has shifted away from in-house teams and specialists and onto "the cloud." Terms like DevOps have become standard while modern web development increasingly revolves around automation and managed platforms.
 
-While this shift is exciting, there is now a massive and growing disconnect between these emerging technologies and the humans expected to implement or benefit from them. Typical small business owners, independent agencies, and freelancers face a steep learning curve if they want to maintain a competitive web development edge, let alone keep up with basic standards in website performance and security.
+While this shift is exciting, there is a growing disconnect between these emerging technologies and the people expected to implement or benefit from them. Typical small business owners and independent developers face a steep learning curve just to keep up with basic standards in website performance and security.
 
-Silicon Valley gurus and corporations pump out new SaaS services, cloud platforms, and complex automation tools on a daily basis, while the typical small business website is still trying to figure out how to make contact forms, caching, SSL, email, backups, and basic security work correctly. Legacy shared hosting companies also have little motivation to make things clearer, since confusion keeps customers dependent on dashboards, support tickets, and upsells.
+As new cloud platforms and automation tools continue to emerge, many small business websites are still struggling with basic tasks like caching and SSL. More complexity does not necessarily translate into better websites or a better experience for their owners.
 
-Thus, before the likes of Google, Amazon, Shopify, Wix, and other Wall Street-backed website builders take over more of the open web and pull users deeper into their private ecosystems, SlickStack hopes to bridge the knowledge gap between emerging technology and old-school web development to empower SMBs to achieve top notch website performance and security by offering a "controlled" LEMP-stack environment with limited options that is perfectly suited to the world's most popular open-source CMS: WordPress.
+SlickStack hopes to bridge the knowledge gap between emerging technology and old-school web development by offering a controlled LEMP stack with limited options designed specifically for the world's most popular open-source CMS: WordPress.

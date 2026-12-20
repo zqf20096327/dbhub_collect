@@ -16,7 +16,7 @@ tenant's rows, and keeps them in step with PostgreSQL. Filters, sorts, joins
 and counts then run in the page, over every row, with no round trip to a
 server.
 
-![An incident console loads 100,007 rows from a cold start with its load clock running, jumps to the last of 80,000 events, filters them by level, resolves an issue that PostgreSQL then confirms, and shows the rows and counts a transaction committed in psql changes, without a reload](docs/assets/calque-incidents-100k.gif)
+![An incident console loads 100,007 rows from a cold start over an emulated 100 Mbit/s link, filters 80,000 events locally with zero API calls, optimistically resolves an issue confirmed by PostgreSQL, and streams three new errors committed in psql into the browser live without a reload](docs/assets/calque-incidents-100k.gif)
 
 <sub>Recorded over the benchmark's emulated 100 Mbit/s link, with readable
 sample data. The times on screen are measured by the page during the
@@ -30,8 +30,12 @@ recording.</sub>
 | Filter and sort every row                |  **35 ms** | p95                                                       |
 
 Measured over an emulated 100 Mbit/s link with 30 ms of latency, every sample
-checked row by row against PostgreSQL. The laptop was busy at the time, so the
-numbers are directional. [How they were measured](docs/benchmark.md).
+checked row by row against PostgreSQL. The emulation leaves out connection
+setup and TCP slow start: on 2026-12-07, over a kernel-shaped link at the same
+rate and latency, the same laptop read the first visit at about 1,085 ms,
+with calque served from an origin of its own rather than under the page's.
+The laptop was busy in both runs, so the numbers are directional.
+[How they were measured](docs/benchmark.md).
 
 > [!NOTE]
 > Calque is alpha. APIs and the protocol can still change between releases.
@@ -138,8 +142,9 @@ Before you point it at your own schema:
   password hash, out of its `columns`.
 - Visibility is per tenant, not per user. Finer rules need a projection table
   your application maintains.
-- Writes are inserts, updates and deletes checked against the grant. No
-  backend code runs on a write yet.
+- A page's own writes are inserts, updates and deletes checked against the
+  grant. Any other write is a [backend command](docs/backend-commands.md), which
+  runs in your backend.
 - Table names must be lowercase ASCII, and arrays, ranges, extension types
   and partitioned tables are refused.
   [What Calque needs from PostgreSQL](docs/postgresql.md) has the full list.

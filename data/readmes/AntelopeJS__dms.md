@@ -83,7 +83,7 @@ With AntelopeJS DMS those pieces exist, and the agent picks blocks and fills in 
 
 - **A page for every table.** Search, filters, saved views, totals and export, shown as a grid, cards, a kanban board or a grouped list.
 - **14 API routes per table.** List, get, create, edit, delete, archive, counts and export, each checked against one of the table's permissions.
-- **41 building blocks.** Tables, forms, KPI cards and 13 chart types. Standard screens need no frontend code.
+- **42 building blocks.** Tables, forms, KPI cards and 13 chart types. Standard screens need no frontend code.
 - **TypeScript in your repo.** Every page is a class you read, review and change like the rest of your code.
 - **Read-only by default.** A table gets create, edit and delete only when you switch it on.
 - **Roles down to each action.** Hidden on the page and refused by the server.
@@ -111,7 +111,7 @@ cd demo && docker compose up
 **Start your own project.** Same DMS, no sample data. Connect your database from the assistant's popup, or build the tables from nothing.
 
 ```bash
-npx @antelopejs/core project init my-app --template dms-starter
+npx @antelopejs/core project init my-app --template dms
 cd my-app && docker compose up
 ```
 
@@ -147,7 +147,7 @@ A mockup is `mockups/<name>/spec.json` in your repo. See [Mock it up, then build
 
 ### Ask the assistant
 
-Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> in the dashboard and describe what you want. Chats start in Safe mode, which changes pages, tables and queries through the builder tools only, and writes nothing unless the whole project still compiles. Code mode can also edit any file and run commands.
+Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> in the dashboard and describe what you want. Chats start in MCP mode, which changes pages, tables and queries through the builder tools only, and writes nothing unless the whole project still compiles. Code mode can also edit any file and run commands.
 
 ### Use your own coding agent
 
@@ -201,9 +201,9 @@ The columns come from the data controller. The field also brings 14 API routes w
 
 <img data-illustration src="./docs/media/roles-readonly.gif" width="100%" alt="The Support role's permission tree, with dashboard blocks and the Create, Edit and Delete actions switched one by one. The dashboard is previewed as Support, and the same request returns 200 for Admin and 403 for Support.">
 
-## 41 blocks, ready to use
+## 42 blocks, ready to use
 
-<img data-illustration src="./docs/media/readme/blocks.svg" width="100%" alt="41 DMS building blocks appear one by one on a grid while a counter climbs to 41. Caption: 41 blocks. One line of TypeScript each.">
+<img data-illustration src="./docs/media/readme/blocks.svg" width="100%" alt="44 DMS building blocks appear one by one on a grid while a counter climbs to 44. Caption: 44 blocks. One line of TypeScript each.">
 
 Tables, forms, KPI cards, activity feeds and 13 chart types. Each one is a line of TypeScript.
 
@@ -237,18 +237,19 @@ The core keeps to pages, data, sign-in and roles. The rest installs into the sam
 
 <!-- antelopejs-dms-modules:start -->
 
-| Module                                                           | What it adds                                                                             |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [`dms-assistant`](https://github.com/AntelopeJS/dms-assistant)   | An assistant chat in the dashboard and its onboarding, on your own Claude Code or Codex  |
-| [`dms-database`](https://github.com/AntelopeJS/dms-database)     | Schemas, relation diagrams, a data browser and a query console                           |
-| [`dms-api`](https://github.com/AntelopeJS/dms-api)               | API health, request logs, per-route statistics and a request tester                      |
-| [`dms-automation`](https://github.com/AntelopeJS/dms-automation) | Node-graph automations on schedules, webhooks and DMS events, with a trace for every run |
-| [`dms-mailing`](https://github.com/AntelopeJS/dms-mailing)       | E-mail templates in a block editor, versions, a send log and delivery metrics            |
-| [`dms-lang`](https://github.com/AntelopeJS/dms-lang)             | Translation coverage, a translation matrix and a translation queue                       |
-| [`dms-media`](https://github.com/AntelopeJS/dms-media)           | A media library with folders, per-folder permissions, image sizes and light editing      |
-| [`dms-saas`](https://github.com/AntelopeJS/dms-saas)             | Self-service sign-up, plans that gate features, and Stripe billing                       |
-| [`dms-marketing`](https://github.com/AntelopeJS/dms-marketing)   | Traffic, conversion funnels with A/B splits and click heatmaps, without cookies          |
-| [`dms-frontend`](https://github.com/AntelopeJS/dms-frontend)     | The `ajs dms` CLI, the Vue renderer and the SDK every frontend module builds on          |
+| Module                                                                   | What it adds                                                                                                                              |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| [`dms-assistant`](https://github.com/AntelopeJS/dms-assistant)           | An assistant chat in the dashboard and its onboarding, on your own coding agent (Claude Code, Codex, Gemini CLI, Copilot CLI or OpenCode) |
+| [`dms-database`](https://github.com/AntelopeJS/dms-database)             | Schemas, relation diagrams, a data browser and a query console                                                                            |
+| [`dms-api`](https://github.com/AntelopeJS/dms-api)                       | API health, request logs, per-route statistics and a request tester                                                                       |
+| [`dms-automation`](https://github.com/AntelopeJS/dms-automation)         | Node-graph automations on schedules, webhooks and DMS events, with a trace for every run                                                  |
+| [`dms-mailing`](https://github.com/AntelopeJS/dms-mailing)               | E-mail templates in a block editor, versions, a send log and delivery metrics                                                             |
+| [`dms-lang`](https://github.com/AntelopeJS/dms-lang)                     | Translation coverage, a translation matrix and a translation queue                                                                        |
+| [`dms-media`](https://github.com/AntelopeJS/dms-media)                   | A media library with folders, per-folder permissions, image sizes and light editing                                                       |
+| [`dms-saas`](https://github.com/AntelopeJS/dms-saas)                     | Self-service sign-up, plans that gate features, and Stripe billing                                                                        |
+| [`dms-marketing`](https://github.com/AntelopeJS/dms-marketing)           | Traffic, conversion funnels with A/B splits and click heatmaps, without cookies                                                           |
+| [`dms-antelope-cloud`](https://github.com/AntelopeJS/dms-antelope-cloud) | Publishes a project to Antelope Cloud                                                                                                     |
+| [`dms-frontend`](https://github.com/AntelopeJS/dms-frontend)             | The `ajs dms` CLI, the Vue renderer and the SDK every frontend module builds on                                                           |
 
 <!-- antelopejs-dms-modules:end -->
 
@@ -320,7 +321,7 @@ Read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request, and [AG
 <details>
 <summary><b>Development</b>: commands, the demo application, compatibility and maintenance scripts</summary>
 
-One root install includes the runtime, interface, shipped Vue layer and playground, using a shared lockfile so the runtime and interface resolve the same dependencies. Use the root scripts below rather than recursive scripts, because the runtime already delegates checks to the interface and Vue layer.
+One root install covers every package of the workspace, the shipped Vue layer and the playground. They share one lockfile, so they resolve the same dependencies. Use the root scripts below rather than recursive scripts, because each root script already runs the package scripts it needs.
 
 ```bash
 pnpm install --frozen-lockfile
@@ -332,9 +333,17 @@ pnpm typecheck
 pnpm test
 ```
 
+### Windows
+
+The scripts are POSIX shell, which `cmd.exe` cannot run. Before installing, point pnpm at Git Bash, as CI does:
+
+```powershell
+pnpm config set script-shell "C:\Program Files\Git\bin\bash.exe"
+```
+
 ### Recover an outdated playground installation
 
-Use the Node.js release in `.nvmrc` and run these commands from the repository root. The playground's dependency ranges are in `packages/dms/playground/package.json`, and the lockfile installs compatible releases together. Run the CLI with `pnpm exec ajs`, not with a separately installed global `ajs`: an older global CLI can bring its own copy of `interface-core`.
+Use the Node.js release in `.nvmrc` and run these commands from the repository root. The playground's dependency ranges are in `packages/dms/playground/package.json`, and the lockfile installs compatible releases together. Run the CLI with `pnpm exec ajs`, not with a separately installed global `ajs`. An older global CLI can bring its own copy of `interface-core`.
 
 If startup reports `Incompatible interface package resolution`, stop the backend and the frontend, then reinstall the local dependencies from the current lockfile:
 
@@ -363,7 +372,7 @@ to the blocks, into `packages/dms/docs/images/blocks/<id>.dark.png`. The docs us
 these images when no live preview answers.
 
 Enable the preview with `docsPreview: true` or `DMS_DOCS_PREVIEW=1`, as the playground does.
-The default frontend URL is `http://localhost:3001`; `DMS_PREVIEW_URL` overrides it.
+The default frontend URL is `http://localhost:3001`, and `DMS_PREVIEW_URL` overrides it.
 
 ```bash
 pnpm --dir packages/dms docs:screenshots [--base-url <url>] [--only <id,...>] [--concurrency <n>]
@@ -375,28 +384,7 @@ pnpm --dir packages/dms docs:screenshots [--base-url <url>] [--only <id,...>] [-
 | `--only` | Comma-separated example IDs | All examples |
 | `--concurrency` | Captures in flight on the one browser, each in its own context | `DMS_SCREENSHOT_CONCURRENCY`, then 4 |
 
-### Check realtime connections across tabs
-
-`realtime:tabs-check` signs in and opens several tabs in one browser profile. It counts
-the long-lived streams to the dashboard's origin, then times a request from each tab.
-HTTP/1.1 browsers allow at most six connections per host; streams that hold all of
-them leave ordinary requests waiting.
-
-```bash
-pnpm --dir packages/dms realtime:tabs-check --email <email> --password <password> [--base-url <url>] [--tabs <n>] [--path </page>] [--channel <chrome|msedge>] [--max-streams <n>] [--timeout <ms>] [--legacy-streams <n>]
-```
-
-| Flag | Meaning | Default |
-| --- | --- | --- |
-| `--email` | Sign-in email | `DMS_CHECK_EMAIL`; required if unset |
-| `--password` | Sign-in password | `DMS_CHECK_PASSWORD`; required if unset |
-| `--base-url` | DMS frontend URL | `http://localhost:3001` |
-| `--tabs` | Tabs in the shared profile | `8` |
-| `--path` | Page to open in each tab | `/` |
-| `--channel` | Browser channel | `chrome` |
-| `--max-streams` | Maximum shared long-lived streams | `2`: realtime and the development reload stream |
-| `--timeout` | Per-tab request deadline in milliseconds | `5000` |
-| `--legacy-streams` | Extra connection streams per tab to demonstrate the check failing | `0` |
+The `realtime:tabs-check` script, which counts a browser's long-lived streams across tabs, is described in [TESTING.md](packages/dms/TESTING.md#check-realtime-connections-across-tabs).
 
 ### Run the demo application
 
@@ -420,7 +408,7 @@ Open the address that the backend logs after `No owner exists yet`, and create t
 
 ### Compatibility
 
-The `@antelopejs/*` ranges `@antelopejs/dms` supports are in the compatibility block of the [`dms` README](packages/dms/README.md#compatibility). Each DMS release declares the renderer releases it runs on in `engines["@antelopejs/dms-frontend"]` of its frontend module, and the frontend's [compatibility table](https://dms.antelopejs.com/docs/frontend/introduction#compatibility) lists the renderer release line of each DMS release it covers. The DMS also runs embedded in an AdonisJS application: see [Run the DMS inside AdonisJS](https://dms.antelopejs.com/docs/getting-started/adonisjs).
+The `@antelopejs/*` ranges `@antelopejs/dms` supports are in the compatibility block of the [`dms` README](packages/dms/README.md#compatibility). Each DMS release declares the renderer releases it runs on in `engines["@antelopejs/dms-frontend"]` of its frontend module. The frontend's [compatibility table](https://dms.antelopejs.com/docs/frontend/introduction#compatibility) lists the renderer release line of each DMS release it covers. To embed the DMS in an AdonisJS application, see [Run the DMS inside AdonisJS](https://dms.antelopejs.com/docs/getting-started/adonisjs).
 
 </details>
 
@@ -429,8 +417,10 @@ The `@antelopejs/*` ranges `@antelopejs/dms` supports are in the compatibility b
 
 - [`@antelopejs/dms`](https://www.npmjs.com/package/@antelopejs/dms) in [`packages/dms`](./packages/dms) is the runtime module: pages, components, auth and tenancy, files, notifications and realtime.
 - [`@antelopejs/interface-dms`](https://www.npmjs.com/package/@antelopejs/interface-dms) in [`packages/interface-dms`](./packages/interface-dms) holds the public contracts a module imports to extend the dashboard.
+- [`@antelopejs/interface-dms-builder`](https://www.npmjs.com/package/@antelopejs/interface-dms-builder) in [`packages/interface-dms-builder`](./packages/interface-dms-builder) is the contract another module calls to edit a DMS project's pages, blocks, resources and queries.
+- [`@antelopejs/dms-design`](https://www.npmjs.com/package/@antelopejs/dms-design) in [`packages/dms-design`](./packages/dms-design) reads a design system (DTCG tokens in a `theme.json` envelope) and compiles it to CSS variables, Nuxt UI colors, resolved values and agent context.
+- [`@antelopejs/dms-eslint-plugin`](https://www.npmjs.com/package/@antelopejs/dms-eslint-plugin) in [`packages/dms-eslint-plugin`](./packages/dms-eslint-plugin) is the design-system lint a frontend layer appends to its ESLint config.
 - The frontend loader and Vue renderer live in [`AntelopeJS/dms-frontend`](https://github.com/AntelopeJS/dms-frontend).
-- Supported `@antelopejs/*` ranges are in the [`dms` README](packages/dms/README.md#compatibility).
 
 </details>
 

@@ -1,128 +1,87 @@
-# hs-sql-agent
+﻿# hs-sql-agent
 
-> **Turn trusted SQL into governed MCP tools for AI agents.**
+> Give AI access to your data, not unlimited access to your database.
 
-<img width="1000" height="500" alt="coverImage" src="https://github.com/user-attachments/assets/e317cee2-7bf3-4b11-94b9-4fdeedb29689" />
+<img width="1000" height="500" alt="hs-sql-agent cover" src="https://github.com/user-attachments/assets/e317cee2-7bf3-4b11-94b9-4fdeedb29689" />
 
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-green?logo=apache)](https://github.com/tse-wei-chen/hs-sql-agent/blob/main/LICENSE) [![Docker](https://github.com/tse-wei-chen/hs-sql-agent/actions/workflows/docker-publish.yml/badge.svg?event=release)](https://github.com/tse-wei-chen/hs-sql-agent/actions/workflows/docker-publish.yml) [![NuGet](https://img.shields.io/badge/NuGet-Install-0956cc?logo=nuget)](https://www.nuget.org/packages/HsSqlAgent.Hosting) [![CodeQL Advanced](https://github.com/tse-wei-chen/hs-sql-agent/actions/workflows/codeql.yml/badge.svg?event=release)](https://github.com/tse-wei-chen/hs-sql-agent/actions/workflows/codeql.yml) [![Tests](https://github.com/tse-wei-chen/hs-sql-agent/actions/workflows/test.yml/badge.svg)](https://github.com/tse-wei-chen/hs-sql-agent/actions/workflows/test.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-green?logo=apache)](LICENSE) [![Tests](https://github.com/tse-wei-chen/hs-sql-agent/actions/workflows/test.yml/badge.svg)](https://github.com/tse-wei-chen/hs-sql-agent/actions/workflows/test.yml) [![Docker](https://github.com/tse-wei-chen/hs-sql-agent/actions/workflows/docker-publish.yml/badge.svg?event=release)](https://github.com/tse-wei-chen/hs-sql-agent/actions/workflows/docker-publish.yml) [![NuGet](https://img.shields.io/badge/NuGet-Install-0956cc?logo=nuget)](https://www.nuget.org/packages/HsSqlAgent.Hosting)
 
-`hs-sql-agent` is an open-source **SQL-to-MCP tool factory and governed SQL execution boundary**. Define parameterized SQL in the Admin UI, publish it as a typed MCP tool, and let AI agents supply only the arguments — without writing a new C# method or redeploying your MCP server for every database operation.
+hs-sql-agent is an open-source database gateway for AI applications and MCP clients. Connect a database, control which operations each client can use, and publish reviewed SQL as reusable tools.
 
-Every published tool still runs through the same fail-closed SQL compiler, per-key database/table policy, runtime limits, audit trail, and Safe DML approval controls. Raw SQL tools remain available for cases where an agent genuinely needs flexible ad-hoc querying.
+It supports **PostgreSQL, MySQL, SQL Server, Oracle, SQLite, and Firebird**. Run it as a standalone service with an Admin UI, or integrate it into an ASP.NET Core application.
 
-It supports **PostgreSQL, MySQL, SQL Server, Oracle, SQLite, and Firebird** and can run as the complete first-party server with its Admin UI or be embedded into an existing ASP.NET Core application.
+- **Explore data:** let MCP clients inspect schemas and run queries within their granted scope.
+- **Publish tools:** turn SQL templates into named MCP tools with typed inputs, testing, and revision management.
+- **Control changes:** preview and approve supported DML before it is committed.
+- **Manage access:** configure database and table access, tool grants, execution limits, and audit records.
 
-> **Upgrading from v2.x?** See the [documentation website](https://sql-agent.net/en/docs/) for breaking approval-store contracts, Redis key changes, Pending approvals and safe deployment requirements.
+## Quick start
 
-> **Secret protection breaking change:** configure three independent protection keys and re-enter existing DB passwords. Read the [documentation website](https://sql-agent.net/en/docs/) before deploying.
+For a fresh standalone installation built from this source, install Bash, OpenSSL, and Docker Compose, then run from the repository root:
+
+```bash
+bash scripts/init-env.sh
+# Linux Docker host, fresh data directory only:
+sudo install -d -m 0700 -o 1654 -g 1654 data
+docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+```
+
+Open <http://localhost:8080> and follow **Get started** to register a database, configure the MCP endpoint, and issue a scoped key. Test the database connection and run a read-only query to verify it works.
+
+The generated `appsettings.json` contains ordinary settings; `.env` contains five independent secrets. Back up the secrets and reuse them across restarts. The container runs as UID/GID 1654, so bind mounts must be accessible to that identity. For an existing installation, **do not rerun initialization or replace its configuration blindly**; see the [deployment and migration guide](deploy/README.md).
+
+For a compatible released image, set `HSSQLAGENT_IMAGE` to an explicit versioned tag and use `docker compose up -d` without the build overlay. Older images may not support this configuration contract. For network-exposed deployments, configure access controls, TLS, and protected secrets before exposing the service.
+
+### Try the sample database
+
+The local demo uses fictional sales data and does not require a database server. Install Bash, OpenSSL, the SQLite CLI (`sqlite3`), and Docker Compose, then run:
+
+```bash
+bash scripts/init-demo.sh
+sudo chown 1654:1654 .demo/data
+sudo chgrp 1654 .demo/sample .demo/sample/demo.db
+chmod 750 .demo/sample
+chmod 640 .demo/sample/demo.db
+docker compose -f docker-compose.demo.yml up -d --build
+```
+
+Open <http://localhost:8081>, create an administrator account, and select **Demo Sales** when issuing an MCP key. Keep the four default read-only tools selected, copy the client configuration, and ask your client to list the tables or summarize paid orders.
+
+The demo builds the current source, listens on loopback, and stores its own data and keys in the gitignored `.demo/` directory. It is intended for local use with sample data. Stop it with `docker compose -f docker-compose.demo.yml down`; restart it with `docker compose -f docker-compose.demo.yml up -d`. Initialization refuses to overwrite an existing demo directory.
+
+## Connect an MCP client
+
+In **Workspace → MCP Keys**, issue a key and copy the configuration from the one-time **Save and connect** dialog. It provides configurations for Claude Desktop, Cursor, Visual Studio Code, and generic Streamable HTTP clients. Set `MCP_PUBLIC_ENDPOINT` to the externally reachable URL, including `/mcp`, before issuing production keys.
+
+New API-issued keys default to four read/query tools: `get_schemas`, `get_tables`, `get_columns`, and `execute_query_sql`. DML, DDL, and Custom Tools require explicit grants. The plaintext key is shown only once. See [MCP client onboarding](https://sql-agent.net/en/docs/mcp/client-onboarding) for setup and compatibility.
 
 ## Publish SQL as an MCP tool
 
-Instead of teaching the model to regenerate the same query every time, define the SQL shape once:
+Define a query once instead of asking an agent to generate it repeatedly:
 
 ```sql
-SELECT id, total, status
+SELECT id, total_cents, status
 FROM orders
 WHERE customer_id = {{ customerId }}
-  AND status = {{ status }}
 ```
 
-Declare `customerId` and `status` in **Runtime → Custom Tools**, test the draft, then publish it. hs-sql-agent exposes the published definition to MCP clients as a named tool with a generated JSON input schema.
+In **Workspace → Custom Tools**, create a Query tool named `get_customer_orders`, bind it to the Demo Sales database, and declare an integer `customerId` parameter. Test it with `customerId = 1`, publish it, and grant the tool to your MCP key. Clients can then discover and call it with a typed input schema.
 
-The agent sees a contract conceptually like:
+Placeholders represent values, not identifiers or arbitrary SQL fragments. Custom Tools can also perform supported DML and follow the same policy and approval path as built-in execution. See the [Custom Tools guide](https://sql-agent.net/en/docs/administration/custom-tools).
 
-```text
-get_customer_orders(
-  customerId: number,
-  status: string
-)
-```
+## Security and approvals
 
-The SQL template stays engineer-defined. Placeholders are value parameters only; identifiers and arbitrary SQL fragments cannot be injected through them.
+SQL passes through a fail-closed compiler, access policies, and runtime limits. Unsupported or unproven SQL is rejected; consult the [SQL support reference](https://sql-agent.net/en/docs/sql-compiler/sql-support) for supported semantics.
 
-Published custom tools can be **Query** or **DML** tools. Query tools use the same typed compiler and access-policy path as built-in SQL execution. DML tools use the same preview → approval → revalidation → commit protocol, including atomic multi-statement transactions.
+For DML, the service creates a read-only impact preview and an approval challenge. An approved operation is revalidated before commit; a pending approval does not commit a mutation. The standard host supports MCP Elicitation or a webhook, while modular hosts can provide their own approval provider. DDL has a separate grant and approval contract.
 
-## Why hs-sql-agent?
+**Use a dedicated, least-privileged database principal.** Query-only MCP permissions are not a substitute for database-level read-only access. Restrict native routines, external I/O, elevated roles, and cross-database access as appropriate; SQLite embedding hosts must not register write-capable callbacks on Query handles.
 
-- **SQL-to-MCP Custom Tools** — Turn engineer-reviewed SQL templates into discoverable MCP tools with typed parameters, descriptions, draft/test/publish lifecycle, revisions, rollback, and database binding.
-- **Fail-closed SQL compiler** — Unsupported or unproven syntax is rejected instead of being silently rewritten with different semantics.
-- **Closed F# compiler core** — SQL enters a closed discriminated-union AST and advances through unforgeable `parsed → bound → canonical → validated → executable` compiler stages.
-- **Six database providers** — PostgreSQL, MySQL, SQL Server, Oracle, SQLite, and Firebird with provider-aware validation and lowering.
-- **Safe DML** — Read-only impact preview, one-time approval challenge, commit-time row-set revalidation, and explicit human approval through MCP Elicitation or an approval provider.
-- **Governed access** — Per-key database binding, table whitelisting, rate limits, execution limits, roles, policies, and audit records.
-- **Flexible hosting** — Run the packaged server and Admin UI, use the standard ASP.NET Core host, or compose advanced integrations from modular capabilities.
-- **Production observability** — Prometheus metrics, OpenTelemetry/OTLP, audit retention, and webhook/SIEM delivery.
+If a commit or rollback returns `outcome_unknown`, do not automatically retry. Preserve the approval request ID and reconcile database state before requesting a new approval. Distributed SQL admission has additional Redis topology limitations; see the [deployment guide](deploy/README.md) and [server contracts](backend/src/Modules/HsSqlAgent.Server/README.md).
 
-SQL support is intentionally bounded by proven semantics. See the [SQL Support Reference](https://sql-agent.net/en/docs/sql-compiler/sql-support) for the current contract.
+## Integrate with .NET
 
-## Security deployment boundaries (3.1)
-
-**Query-only MCP permissions are not equivalent to database-level read-only access.**
-Deploy each database target using a dedicated, least-privileged DB principal with
-SELECT access only to the intended relations, and deny untrusted native
-UDF/routine EXECUTE, external I/O, elevated definer/impersonation roles and
-cross-database access. The typed F# compiler and Host connection-local read-only
-fences provide additional protections but cannot sandbox arbitrary native code,
-external callbacks or separate connections. SQLite embedding hosts must not
-register write-capable callbacks on Query handles. See the
-six-provider Query security deployment contract
-for required DB identities, explicit unsupported routine effects, and physical
-security test boundaries.
-
-**Distributed SQL admission:** `MaxConcurrentSql` bounds admitted operations,
-not all physical database sessions or driver pools. Redis-backed
-`SqlConcurrency` requires `FailureMode=FailClosed`; `FailOpen` is refused
-at registration and never grants an unfenced SQL lease even via legacy direct
-construction. The current Redis TTL sorted-set lease is supported against
-a single authoritative standalone Redis primary. Redis Sentinel, Cluster,
-multi-endpoint failover, split-brain fencing and a global physical pool ceiling
-are **not supported as strong consistency guarantees**; the standard host
-rejects explicitly configured Sentinel/multi-endpoint SQL coordination.
-The real two-primary Testcontainers counterexample is recorded in the
-physical evidence matrix.
-
-**DML uncertainty:** a lost native COMMIT/ROLLBACK acknowledgement is not
-proof of success or failure. An `outcome_unknown` response is non-retryable;
-preserve the approval request ID and reconcile durable DB state before any
-new approval. Do not automatically replay.
-
-## Quick Start
-
-```bash
-cp .env.example .env
-# Set HMAC_KEY and JWT_KEY to unique secrets of at least 32 bytes.
-# Also set DB_ENCRYPTION_KEY, DML_ENCRYPTION_KEY, and DML_FINGERPRINT_KEY
-# to three independent Base64-encoded random 32-byte values.
-docker compose up -d
-```
-
-Open the Admin UI at <http://localhost:8080>.
-
-For production settings and deployment options, use the [Configuration Reference](https://sql-agent.net/en/docs/operations/configuration) and [Deployment Guide](https://sql-agent.net/en/docs/operations/deployment).
-
-## Use with an MCP client
-
-Set `MCP_PUBLIC_ENDPOINT` to the externally reachable MCP URL, including `/mcp`, before issuing production keys.
-
-Then open **Runtime → MCP Keys** in the Admin UI and issue a key. The one-time **Save and connect** dialog generates ready-to-paste configuration for **Claude Desktop, Cursor, Visual Studio Code, and generic Streamable HTTP clients**.
-
-New API-issued MCP keys default to the four read/query tools (`get_schemas`, `get_tables`, `get_columns`, `execute_query_sql`); DML, DDL and published Custom Tools must be explicitly selected. Existing legacy keys with empty tool grants can still have unrestricted Custom Tool access until an administrator edits them. Audit and restrict such keys during upgrades.
-
-The plaintext secret is shown only once. See [MCP Client Onboarding](https://sql-agent.net/en/docs/mcp/client-onboarding) for client setup, compatibility, and DML Elicitation requirements.
-
-## Automate the Admin API
-
-Integrations can issue a **Management API Key** in the Admin UI and use the existing `/api` endpoints without an interactive login:
-
-```http
-X-API-Key: hsa_mgmt_<secret>
-```
-
-Management API Keys are independent from MCP access keys (`/mcp`) and human JWT sessions. The key's explicitly granted canonical permissions determine which management actions are allowed; it is not an SQL row-level or tenant-isolation mechanism. See the [Management API Keys guide](https://sql-agent.net/en/docs/integration/management-api-keys) for lifecycle, security boundaries, and integration examples.
-
-## Use from .NET
-
-For the same batteries-included composition as the official Docker host, install `HsSqlAgent.Hosting`:
+Install the standard host package:
 
 ```bash
 dotnet add package HsSqlAgent.Hosting
@@ -140,51 +99,19 @@ app.UseHsSqlAgentStandardHost();
 await app.RunAsync();
 ```
 
-Use `HsSqlAgent.Server` directly only when you need custom authentication, middleware ordering, approval providers, UI, or capability composition.
+For embedding in an existing application, see the [Embedded Host sample](backend/samples/EmbeddedHost/README.md). Use `HsSqlAgent.Server` for modular composition or a custom approval provider. See the [ASP.NET Core integration guide](https://sql-agent.net/en/docs/integration/aspnet-core) for configuration.
 
-See the [ASP.NET Core Integration Guide](https://sql-agent.net/en/docs/integration/aspnet-core) and the [`HsSqlAgent.Hosting` package README](backend/src/Modules/HsSqlAgent.Hosting/README.md) for the full integration contract.
-
-## How SQL execution works
-
-1. Authenticate the MCP key and establish its database, table, tool, and execution-policy scope.
-2. For Custom Tools, resolve the published definition and render declared value parameters into the engineer-defined SQL template.
-3. Parse SQL into the closed compiler model and bind source semantics.
-4. Normalize and validate syntax, semantics, capabilities, and policy.
-5. Render only an executable typestate into provider-specific SQL and parameters.
-6. Execute within configured runtime limits.
-
-The compiler core is provider-driver-free: parsing, validation, normalization, capability proof, lowering, and rendering are kept separate from database drivers and runtime execution.
-
-For DML, hs-sql-agent first builds a read-only impact preview, binds approval to the validated plan and matched row set, requires explicit human approval, and revalidates inside the commit transaction before applying the mutation.
-
-Custom SQL tools pass through the same compiler, access policy, and execution limits as built-in tools.
-
-## SQL Execution Flow
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="miscellaneous/diagram-black.png">
-  <source media="(prefers-color-scheme: light)" srcset="miscellaneous/diagram-light.png">
-  <img alt="SQL Execution Flow" src="miscellaneous/diagram-light.png">
-</picture>
-
-### DML Approval Prompt
-
-<img width="1199" height="890" alt="dml-approval-prompt" src="https://github.com/user-attachments/assets/ebd40519-e0b3-43d6-9e83-24238f3c00d6" />
+To automate administration, issue a Management API Key in the Admin UI and send it as `X-API-Key: hsa_mgmt_<secret>` to the `/api` endpoints. Management keys are separate from MCP keys and user sessions; see the [Management API Keys guide](https://sql-agent.net/en/docs/integration/management-api-keys).
 
 ## Documentation
 
-The documentation site is the source of truth for detailed configuration, integration, SQL capability, security, and operations guidance:
+- [Documentation home](https://sql-agent.net/en/docs/) and [configuration reference](https://sql-agent.net/en/docs/operations/configuration)
+- [Deployment and migration](deploy/README.md) and [security overview](https://sql-agent.net/en/docs/security/overview)
+- [Architecture and execution paths](docs/architecture-map.md)
+- [HS SQL Core compiler and package migration](https://github.com/tse-wei-chen/hs-sql-core#upgrading-from-hssqlagentsqlcore)
+- [Contributing](CONTRIBUTING.md)
 
-- [Documentation Home](https://sql-agent.net/en/docs/)
-- [Quick Start](https://sql-agent.net/en/docs/getting-started/quick-start)
-- [Custom Tools](https://sql-agent.net/en/docs/administration/custom-tools)
-- [ASP.NET Core Integration](https://sql-agent.net/en/docs/integration/aspnet-core)
-- [SQL Support Reference](https://sql-agent.net/en/docs/sql-compiler/sql-support)
-- [Security Overview](https://sql-agent.net/en/docs/security/overview)
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Architecture and Contribution Flow](https://sql-agent.net/en/docs/development/architecture).
+Upgrading an existing deployment requires particular care with approval-store contracts, Redis keys, pending approvals, and secret protection. Configure the three independent protection keys and re-enter existing database passwords when migrating from the affected legacy configuration. Review the deployment documentation before upgrading, including grants on legacy keys that may have unrestricted Custom Tool access.
 
 ## License
 

@@ -54,7 +54,7 @@ claude plugin marketplace add strvmarv/total-recall-marketplace
 claude plugin install total-recall@strvmarv-total-recall-marketplace
 ```
 
-Inside a session the same two steps are `/plugin marketplace add strvmarv/total-recall-marketplace` and `/plugin install total-recall@strvmarv-total-recall-marketplace`. Details, permissions and known gaps: [Claude Code](docs/hosts/claude-code.md).
+Inside a session the same two steps are `/plugin marketplace add strvmarv/total-recall-marketplace` and `/plugin install total-recall@strvmarv-total-recall-marketplace`. On Claude Code builds with mod support (built and tested on 2.1.346) the plugin also shows [a panel](docs/panel.md) with what total-recall is doing; `/total-recall-panel off` turns it off. Details, permissions and known gaps: [Claude Code](docs/hosts/claude-code.md).
 
 ### pi
 
@@ -120,6 +120,7 @@ New memories land in the **warm** tier, where they are searched for every questi
 | [How total-recall works](docs/how-it-works.md) | Entry types, tiers, search, embeddings, session start, the pinned floor |
 | [Commands](docs/commands.md) | Every `/total-recall:commands` subcommand |
 | [Web UI](docs/web-ui.md) | The local dashboard and its sections |
+| [The panel](docs/panel.md) | The Claude Code sidebar and line bar: what they show, their buttons, turning them off |
 | [Configuration](docs/configuration.md) | `config.toml`, Postgres, remote embedders |
 | [Transcript archive](docs/transcripts.md) | The opt-in archive of conversation transcripts: enabling, archiving and embedding Claude Code and pi sessions, searching them by meaning and words, reading around a hit, listing sessions, status, forgetting |
 | [Relocating the database](docs/database-location.md) | Cloud-synced and shared databases |
@@ -137,7 +138,7 @@ New memories land in the **warm** tier, where they are searched for every questi
 
 ## Privacy
 
-Your data stays on your machine by default and no memory or usage data goes to any analytics service or third party. It leaves your machine only if you configure a Postgres backend, Cortex or a remote embedder. Two things contact GitHub on their own: a plugin install downloads the engine from GitHub Releases on first launch, and a periodic version check, about once a day, asks `api.github.com` for the newest release (it sends only the version of total-recall you run, in its User-Agent header, GitHub sees your IP address as for any request, and `updates.check = false` turns it off). The detail is in [PRIVACY.md](PRIVACY.md).
+Your data stays on your machine by default and no memory or usage data goes to any analytics service or third party. It leaves your machine only if you configure a Postgres backend, Cortex or a remote embedder. Three things contact GitHub on their own: a plugin install downloads the engine from GitHub Releases on first launch, and a periodic version check, about once a day, asks `api.github.com` for the newest release (it sends only the version of total-recall you run, in its User-Agent header, GitHub sees your IP address as for any request, and `updates.check = false` turns it off), and on Claude Code the [panel](docs/panel.md) lists the open issues and the open pull requests of the repository you work in, which names that repository to `api.github.com` about every 10 minutes for each list while the sidebar is docked (the plugin's `issues` and `pullRequests` options turn them off one by one, `TOTAL_RECALL_NO_UPDATE_CHECK` or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` turns off both, and `updates.check` does not apply to them). The detail is in [PRIVACY.md](PRIVACY.md).
 
 ## Contributing
 

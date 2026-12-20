@@ -119,7 +119,7 @@ queued for later.
 - **Tracearr:** optional read-only page for Plex / Jellyfin / Emby activity (now playing, overview stats, graphs, history, users) via Tracearr's public API. The API key stays server-side and responses are sanitised.
 - **Emby activity:** optional "Current Emby activity" dashboard widget read straight from Emby Server's Sessions API (no Tautulli-style add-on needed). Same read-only, server-side-key, sanitised-payload rules as the Plex widget.
 - **Theming:** a full instance theme chosen in `/admin/settings → Display` from a catalogue of glance-style presets (HSL colour model resolved to CSS variables server-side, light and dark). The default reproduces the previous dark look exactly.
-- **Preferences:** accent colour, UI density, timezone, date format, English / French UI, settings export / import (credentials always stripped).
+- **Preferences:** accent colour, UI density, timezone, date format, English / French / Italian UI and TMDb metadata language, settings export / import (credentials always stripped).
 - **Security:** Symfony auth with login rate-limiter, non-root container, dynamic CSP, SSRF protection on user-provided URLs, CSRF on every mutation.
 
 ---
@@ -236,7 +236,12 @@ rotate or back them up manually.
 |---|---|---|
 | `APP_ENV` | `prod` | Switch to `dev` for local development only |
 | `PRISMARR_PORT` | `7070` | Internal listening port |
-| `TRUSTED_PROXIES` | `127.0.0.1,REMOTE_ADDR` | Adjust if running behind Traefik / nginx / Caddy / Cloudflare Tunnel |
+| `TRUSTED_PROXIES` | `127.0.0.1,REMOTE_ADDR` | Peers whose `X-Forwarded-*` headers are believed. `REMOTE_ADDR` means "whichever peer connects directly", re-resolved on every request (also in worker mode), so a proxy / cloudflared on the Docker network works out of the box. It also means a client that can reach the port **directly** may forward a fake IP or scheme for itself (login throttling keys on that IP) — when the port is reachable from untrusted networks, pin the value to your proxy's address or CIDR (e.g. `172.18.0.0/16`) or `PRIVATE_SUBNETS` |
+| `DEFAULT_URI` | `http://localhost:7070` | Base URL used when a link has to be generated outside a request (CLI commands, Messenger workers) |
+| `DATABASE_URL` | `sqlite:///%kernel.project_dir%/var/data/prismarr.db` | Doctrine DSN — SQLite inside the data volume by default |
+| `MESSENGER_TRANSPORT_DSN` | `doctrine://default` | Queue transport for the background refreshes (library, Bazarr, search vocabulary) |
+| `MERCURE_URL` / `MERCURE_PUBLIC_URL` | `http://localhost:7070/.well-known/mercure` | Internal and browser-facing URLs of the embedded Mercure hub; point the public one at your external origin behind a proxy |
+| `MERCURE_JWT_SECRET` | _(generated)_ | Hub signing secret — auto-generated on first boot into `.env.local`; 32+ characters if you set it yourself |
 | `TZ` | `UTC` | Container time zone (e.g. `Europe/Paris`, `Pacific/Honolulu`). Drives both the OS clock and the PHP date helpers — see issue [#12](https://github.com/Shoshuo/Prismarr/issues/12) |
 | `PHP_MEMORY_LIMIT` | `1024M` | PHP memory ceiling per request. Bump (e.g. `2048M`, `-1` for unlimited) if you have a very large Radarr / Sonarr library — see issue [#13](https://github.com/Shoshuo/Prismarr/issues/13) |
 | `PHP_MAX_EXECUTION_TIME` | `120` | PHP wall-time ceiling per request, in seconds. Bump alongside `PHP_MEMORY_LIMIT` if the films / series page times out |
@@ -382,7 +387,11 @@ secrets, sessions, cache and avatars - everything needed to restore.
 **Can I contribute a translation in another language?**
 Yes - duplicate `symfony/translations/messages+intl-icu.en.yaml` to
 your locale (e.g. `messages+intl-icu.de.yaml`), translate, and open
-a PR. The setup wizard will pick up the new locale automatically.
+a PR. Also add the locale to `LocaleSubscriber::SUPPORTED`,
+`framework.enabled_locales` in `symfony/config/packages/translation.yaml`,
+and the interface language options in `AdminSettingsController` and
+`symfony/templates/admin/settings.html.twig`. Add its language-name keys
+to the translation catalogs. The setup wizard uses the supported locale list.
 
 ---
 

@@ -27,6 +27,14 @@ Antigravity (`agy`), from a clone of this repo:
 agy plugin install ./plugins/cortexdb
 ```
 
+Grok Build:
+
+```
+grok plugin marketplace add liliang-cn/cortexdb && grok plugin install cortexdb --trust
+```
+
+Cursor loads the same plugin from `.cursor-plugin/plugin.json`. Its hooks inject project memory at session start, add file memory after a read, and capture the session when it ends. Pi, OpenClaw and Hermes have their own adapters under `plugins/pi-cortexdb`, `plugins/openclaw-cortexdb-memory` and `plugins/hermes-cortexdb-memory`.
+
 Go:
 
 ```

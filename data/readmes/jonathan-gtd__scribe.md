@@ -99,7 +99,7 @@ docker run -d --name timescaledb -p 5432:5432 -e POSTGRES_PASSWORD=password time
 Create the database and user:
 
 ```sql
-CREATE DATABASE scribe;
+CREATE DATABASE scribe ENCODING 'UTF8' TEMPLATE template0;
 CREATE USER scribe WITH PASSWORD 'password';
 GRANT ALL PRIVILEGES ON DATABASE scribe TO scribe;
 
@@ -107,6 +107,8 @@ GRANT ALL PRIVILEGES ON DATABASE scribe TO scribe;
 CREATE EXTENSION IF NOT EXISTS timescaledb;
 GRANT ALL ON SCHEMA public TO scribe;
 ```
+
+`ENCODING 'UTF8'` matters: without it the database takes the server's default, which is `SQL_ASCII` on a server initialized with the C locale, and Scribe cannot store `°C` or any other non-ASCII character in it. Check an existing database with `SHOW server_encoding;`.
 
 </details>
 
@@ -133,6 +135,7 @@ scribe:
   # What it records
   record_states: true           # state changes
   record_events: false          # Home Assistant events (automations, scripts…)
+  record_state_context: false   # what caused each state change (user, automation…)
   include_domains: []           # empty = every domain
   include_entities: []          # empty = every entity
   include_entity_globs: []      # e.g. sensor.weather_*
@@ -197,6 +200,7 @@ scribe:
 | `retention_events` | **Deletes** event history older than this interval. Empty (default) keeps everything. See *Retention* below. |
 | `record_states` | Whether to record state changes. |
 | `record_events` | Whether to record events. |
+| `record_state_context` | Also record what caused each state change — a user, an automation, the device itself — in `states_raw`'s `context_id`, `context_user_id` and `context_parent_id`, which join the same columns of `events`. Off by default: three more columns on the largest table. Turning it off stops writing them and keeps what was recorded. See [Data structure](docs/data-structure.md#where-a-state-change-came-from). |
 | `batch_size` | Number of items to buffer before writing to the database. |
 | `flush_interval` | Seconds before an incomplete batch is written anyway (default `30`). Each flush is one transaction: a short interval writes a handful of rows at a time instead of batching them, and a long one risks only the last interval of history, and only if Home Assistant is killed. |
 | `max_queue_size` | Maximum number of items to hold in memory before dropping new ones. |

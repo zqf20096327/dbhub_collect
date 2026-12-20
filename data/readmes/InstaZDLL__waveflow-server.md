@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.4.0-10b981?style=flat-square" alt="Version 2.4.0" />
+  <img src="https://img.shields.io/badge/version-2.5.1-10b981?style=flat-square" alt="Version 2.5.1" />
   <img src="https://img.shields.io/badge/API-OpenSubsonic-6a4bd6?style=flat-square" alt="OpenSubsonic" />
   <img src="https://img.shields.io/badge/database-SQLite%20only-003b57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite only" />
   <a href="https://hub.docker.com/r/instazdll/waveflow-server"><img src="https://img.shields.io/badge/docker-amd64%20%7C%20arm64-2496ed?style=flat-square&logo=docker&logoColor=white" alt="Docker image for amd64 and arm64" /></a>
@@ -155,6 +155,7 @@
 | A server, a NAS or a Raspberry Pi that stays on | [With Docker Compose](#with-docker-compose), or [with `docker run`](#with-docker-run) |
 | Home Assistant OS | [Home Assistant](#home-assistant) |
 | Your own computer, for your own music | [On one computer, without Docker](#on-one-computer-without-docker) |
+| NixOS, or any Linux with Nix | [The flake and its service module](docs/guides/nix.md) |
 
 ### With Docker Compose
 
@@ -195,7 +196,7 @@ docker run -d --name waveflow \
   -p 4533:4533 \
   -v waveflow-data:/data \
   -v /path/to/music:/music:ro \
-  ghcr.io/instazdll/waveflow-server:2.4.0
+  ghcr.io/instazdll/waveflow-server:2.5.1
 docker exec waveflow cat /data/setup-token
 ```
 

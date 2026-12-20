@@ -64,6 +64,7 @@ const config: CapacitorConfig = {
   plugins: {
     CapacitorSQLite: {
       iosDatabaseLocation: 'Library/CapacitorDatabase',
+      iosExcludeFromBackup: false,
       iosIsEncryption: true,
       iosKeychainPrefix: 'angular-sqlite-app-starter',
       iosBiometric: {
@@ -89,7 +90,7 @@ export default config;
 
 ## More Reading:
 
- - [Updating to Capacitor 5](https://capacitorjs.com/docs/updating/5-0)
+ - [Updating to Capacitor 9](https://capacitorjs.com/docs/updating/9-0)
  - [Releases](https://github.com/capacitor-community/sqlite/blob/master/docs/info_releases.md)
  - [Changelog](https://github.com/capacitor-community/sqlite/blob/master/CHANGELOG.md)
  - [Issues](https://github.com/capacitor-community/sqlite/issues)
@@ -150,13 +151,13 @@ For easier debugging, there is a Chrome DevTools extension that allows browsing,
 
  - Check/Add the following:
     Gradle JDK version 21
-    Android Gradle Plugin Version 8.7.2
+    Android Gradle Plugin Version 9.4.1
     In variables.gradle
 
       ```
-      minSdkVersion = 23
-      compileSdkVersion = 35
-      targetSdkVersion = 35
+      minSdkVersion = 26
+      compileSdkVersion = 37
+      targetSdkVersion = 37
       ```
     In AndroidManifest.xml
       ```
@@ -215,7 +216,7 @@ npm install --save-dev electron-builder@24.6.4
   
 ## IOS Quirks
 
-- on iOS, no further steps needed.
+- The plugin does not support CocoaPods. Your app must use Swift Package Manager. See the [Capacitor documentation](https://capacitorjs.com/docs/ios/spm#using-spm-in-an-existing-capacitor-project) for how to migrate.
 
 
 ## Supported Methods by Platform

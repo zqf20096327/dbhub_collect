@@ -27,37 +27,88 @@ Everything is indexed in [`docs/`](docs/README.md).
 memini draws on three earlier projects:
 
 - A curated, deduplicated artifact rather than a pile of chunks (after Karpathy's "LLM wiki").
-- Tiered memory (working, episodic, semantic, procedural) with decay and hybrid (vector + keyword) retrieval fused with Reciprocal Rank Fusion (after `agentmemory`). See [docs/tiers.md](docs/tiers.md) for what each tier means and how memories move between them.
+- Tiered memory (working, episodic, semantic, procedural) with decay and hybrid (vector + keyword) retrieval that fuses the two legs' normalized scores. See [docs/tiers.md](docs/tiers.md) for what each tier means and how memories move between them.
 - A stateless, K8s-native HTTP service with an opt-in LLM consolidation pipeline, per-memory TTLs, per-namespace isolation, Prometheus metrics, and an `fsck` consistency checker (after `mnemory`).
 
 Hybrid results are re-ranked by a composite of relevance, access recency, and importance rather than similarity alone, and near-duplicates are collapsed at recall time.
 
 An LLM is optional. With one configured, writes are stored immediately and then deduplicated and contradiction-resolved in the background, and each fresh episodic capture is distilled into durable semantic facts at write time, so a fact stated once is durable immediately. Without one, marker heuristics run the same lifecycle, so durable knowledge still accumulates in an embedder-only deployment.
 
-| Concern    | Choice                                                                                     |
-| ---------- | ------------------------------------------------------------------------------------------ |
-| Language   | Go: single static binary, tiny image, low memory                                           |
-| Storage    | Pluggable: **sqlite-vec** (embedded, default) or **Postgres + VectorChord** (scale)        |
-| Embeddings | External OpenAI-compatible endpoint (you deploy the model)                                 |
-| LLM        | **Opt-in**: runs headless without one                                                      |
-| Ranking    | Hybrid (vector + keyword) RRF, re-ranked by relevance + recency + importance, deduplicated |
-| Interfaces | REST + MCP (stdio and Streamable HTTP) + embedded web UI, sharing one service layer        |
+| Concern    | Choice                                                                                          |
+| ---------- | ----------------------------------------------------------------------------------------------- |
+| Language   | Go: single static binary, tiny image, low memory                                                |
+| Storage    | Pluggable: **sqlite-vec** (embedded, default) or **Postgres + VectorChord** (scale)             |
+| Embeddings | External OpenAI-compatible endpoint (you deploy the model)                                      |
+| LLM        | **Opt-in**: runs headless without one                                                           |
+| Ranking    | Hybrid (vector + keyword) score fusion, re-ranked by relevance and memory quality, deduplicated |
+| Interfaces | REST + MCP (stdio and Streamable HTTP) + embedded web UI, sharing one service layer             |
 
 ## Quick start
 
-memini boots with zero configuration in its embedded SQLite mode. Vector search is the one thing it cannot invent, so point it at any OpenAI-compatible embeddings endpoint:
+The usual setup is one memini server shared by all your machines, often on a Kubernetes cluster, with the agent plugins on each laptop pointing at it. memini also runs as a single binary on one machine.
+
+### 1. Run the server
+
+Nothing else has to be running: no database, no embeddings endpoint, no LLM. That is keyword-only mode: everything works (remember, recall, the memory lifecycle, the UI), and recall matches on words rather than meaning until you add an embeddings endpoint in step 3.
+
+**On Kubernetes**, with the Helm chart (published as an OCI artifact; pick a release tag):
+
+```sh
+helm install memini \
+  oci://registry.erwanleboucher.dev/eleboucher/charts/memini \
+  --version v<version> -f my-values.yaml
+```
+
+Set `MEMINI_API_KEY` from a Secret before you expose `/v1` or `/mcp` outside the cluster, and give each person or agent its own key with a keys file ([access control](docs/guides/access-control.md)). Routes, persistence, Postgres and monitoring are covered in [Deployment](docs/operations/deployment.md#kubernetes).
+
+**On one machine**, with the prebuilt binary (Linux and macOS, amd64 and arm64). Download `memini_<version>_<os>_<arch>.tar.gz` from the [releases page](https://git.erwanleboucher.dev/eleboucher/memini/releases), then:
+
+```sh
+tar -xzf memini_<version>_<os>_<arch>.tar.gz
+./memini_<version>_<os>_<arch>/memini
+```
+
+Or with Docker, from a checkout of this repository:
+
+```sh
+docker compose -f compose.sqlite.yaml up --build
+```
+
+Either way the API, the MCP endpoint and the admin UI are on port 8080 (`curl -s localhost:8080/healthz`, then open `http://localhost:8080/`). The binary keeps its database in `~/.local/share/memini/memini.db` (see [`MEMINI_SQLITE_PATH`](docs/reference/configuration.md#memini_sqlite_path)); the container keeps it in a named volume. `memini service install` writes a launchd agent or systemd user unit that keeps it running.
+
+Signature verification, the macOS quarantine flag on the downloaded binary and the prebuilt container images are covered in [Deployment](docs/operations/deployment.md#prebuilt-artifacts). To run from source instead, `mise run run`.
+
+### 2. Point your agents at it
+
+On each machine you work from, tell the plugins where the server is and which key to use:
+
+```sh
+export MEMINI_BASE_URL=https://memini.example.com   # http://localhost:8080 for a local server
+export MEMINI_API_KEY=<your key>                      # leave unset if the server runs without keys
+```
+
+Then install the [plugin](#agent-plugin) for your agent. For a host with no plugin, `memini connect <host> --url https://memini.example.com/mcp --api-key <your key>` writes the MCP entry into its configuration ([one page per host](docs/guides/connect/README.md)); without `--url` it registers a local `memini mcp` over stdio instead.
+
+### 3. Add embeddings
+
+Point memini at any OpenAI-compatible embeddings endpoint and restart it. On Kubernetes these go in the chart's `env` values; on one machine, in the server's environment:
 
 ```sh
 export MEMINI_EMBED_BASE_URL=http://localhost:8081/v1
 export MEMINI_EMBED_MODEL=bge-m3
 export MEMINI_EMBED_DIMS=1024   # must match the model
-mise run run
-curl -s localhost:8080/healthz
 ```
 
-`MEMINI_EMBED_DIMS` has to match the model you point at. That is the most common setup mistake, and it corrupts the store rather than failing cleanly.
+Memories written in keyword-only mode get their vectors in the background once the endpoint answers. There is no command to run; `GET /healthz?verbose=1` shows the count still pending.
 
-For the full walk-through, including wiring it into an agent, see [Solo laptop](docs/guides/solo-laptop.md). For Docker, Compose and Kubernetes, see [Deployment](docs/operations/deployment.md).
+One thing to decide early. A store is created for one embedding model and one vector width, taken from `MEMINI_EMBED_MODEL` (default `text-embedding-3-small`) and `MEMINI_EMBED_DIMS` (default `1536`) the first time it starts, whether or not an endpoint is configured. If you already know which model you will use, set those two in step 1; they need no endpoint, and step 3 is then only the base URL. If you started on the defaults and then pick a different model:
+
+- same width: set the new name and run `memini reembed` (see [changing the embedding model later](docs/guides/solo-laptop.md#changing-the-embedding-model-later));
+- different width: the store cannot be converted. `memini export`, start a fresh database with the new settings, `memini import`.
+
+`MEMINI_EMBED_DIMS` has to match the model you point at. That is the most common setup mistake. It does not corrupt anything: vectors of the wrong width are rejected, so every write is stored without a vector and recall is keyword-only until the two match. The boot log and `GET /healthz?verbose=1` name the mismatch, and `MEMINI_EMBED_DIMS_STRICT=true` makes the server refuse to start instead.
+
+For the full walk-through, including wiring it into an agent, see [Solo laptop](docs/guides/solo-laptop.md). For Compose with Postgres, single containers and Kubernetes, see [Deployment](docs/operations/deployment.md).
 
 ## Agent plugin
 
@@ -120,7 +171,7 @@ memini's hybrid retrieval beats `agentmemory`'s published LongMemEval-S numbers 
 mise run bench
 ```
 
-Full tables, per-leg and per-category breakdowns, the tune and held-out split, parameter sweeps, methodology, caveats, and the LoCoMo comparison against mem0 and Letta are in [`bench/README.md`](bench/README.md).
+Full tables, per-leg and per-category breakdowns, the tune and held-out split, parameter sweeps, methodology, caveats, and the cited LoCoMo figures for mem0 and Letta (memini's own run on that benchmark is still pending) are in [`bench/README.md`](bench/README.md).
 
 ## Contributing
 

@@ -1,5 +1,7 @@
 # Database Doctor
 
+<a href="https://ko-fi.com/clahen86"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" height="64" alt="Buy me a coffee at ko-fi.com"></a>
+
 [![Validate](https://github.com/Clahen86/ha-database-doctor/actions/workflows/validate.yml/badge.svg)](https://github.com/Clahen86/ha-database-doctor/actions/workflows/validate.yml)
 
 **Keeps your Home Assistant database small and correct: see what fills it – every entity, not just energy – clean up safely, and keep it from growing back. Plus wrong numbers in the energy dashboard fixed with one tap.**
@@ -51,6 +53,29 @@ Database Doctor reads how each entity is used, not just where its name appears: 
 - **New devices** get the same automatically, and unused signal-strength (linkquality) entities can be switched off.
 - **How long details are kept**, per group: e.g. 3 days of second-by-second detail – graphs and hourly statistics always stay.
 - **Stop saving** an entity: Database Doctor never changes your YAML, so it collects the lines for `configuration.yaml` for you to copy.
+
+### Recommendations
+
+- **Days to keep, from what you look at:** a busy sensor that only graphs read keeps as many days as the longest graph shows, plus two – e.g. *"Keep 4 days of House power – saves 380 MB"*. Statistics graphs and Energy read the hourly statistics, which always stay.
+- **A forgotten "Never touch":** a sensor marked by hand whose history nothing reads any more (often for an app that is gone).
+- **Fewer days for everything:** when the recorder keeps more days than anything reads, the line for `configuration.yaml` with what it saves.
+- **Read from outside?** Programs that may read the history where it can't see what they read (a long-lived token in use, Grafana) are named, so you check before cleaning up.
+- **What makes the backup big:** the database and the biggest folders in the config folder, with what each is (log files, pictures, a cache, a code repository, old copies).
+
+### Bring history back
+
+- **A database that broke:** Home Assistant puts it aside (`home-assistant_v2.db.corrupt.…`) and starts an empty one – the graphs and the energy dashboard start from nothing. The health check says so, and **Data → Bring history back** reads what can still be read from the broken file.
+- **From a backup:** backups in `/backup` that hold the database are listed; the database is taken out of it and read (an encrypted backup: take `home-assistant_v2.db` out yourself and put it in the config folder).
+- **After a move:** the old database file, or another database by its address (`mysql://…`).
+- Only the hourly statistics (long graphs, energy) are brought in, only hours this database doesn't have, only for statistics that exist here with the same unit – through Home Assistant's own import. A meter that started again at 0 is joined with Home Assistant's own *Adjust sum*, using the meter's readings across the gap, so there's no jump. A backup is taken first.
+
+### A clean-up that is stuck
+
+When the detailed history is clearly older than the recorder should keep, its nightly clean-up doesn't finish and the database only grows. The health check says so, and **Clean up now** starts Home Assistant's own clean-up again.
+
+### Move the database
+
+Under **Settings → Move the database**: the steps from SQLite to MariaDB (and back), with the lines for `configuration.yaml` and `secrets.yaml` to copy – Database Doctor never changes your YAML. After the restart, the old database shows up under *Bring history back*.
 
 ### Safe by design
 
@@ -105,6 +130,28 @@ Spring og negative timer sættes til det normale for måleren med Home Assistant
 
 Profiler for hele huset eller niveau pr. gruppe og pr. enhed via Zigbee2MQTTs egen *throttle* – kun på enheder med rene sensorer. Lys, stik, knapper (også fjernbetjeninger med kun batteri- og signalsensorer), bevægelses- og dørsensorer sættes aldrig ned, og det, der bruges – også af en automation, selv om sensoren ikke gemmes – kommer aldrig under Normal. Nye enheder får det samme. Du vælger også, hvor længe detaljerne gemmes, mens grafer og timeværdier altid bliver.
 
+### Anbefalinger
+
+- **Antal dage ud fra det, du kigger på:** en travl sensor, som kun grafer læser, gemmer så mange dage, som den længste graf viser, plus to.
+- **Glemt "Rør aldrig":** en sensor markeret i hånden, som intet længere læser historikken for.
+- **Færre dage for det hele:** når recorderen gemmer flere dage, end noget læser – med linjen til configuration.yaml.
+- **Læst udefra?** Programmer, der måske læser historikken (et brugt token, Grafana), nævnes, så du tjekker først.
+- **Hvad gør backuppen stor:** databasen og de største mapper, med hvad de er (logfiler, billeder, cache, kode, gamle kopier).
+
+### Hent historik tilbage
+
+- **En database, der gik i stykker:** Home Assistant lægger den til side og starter en tom. Sundhedstjekket siger det, og **Data → Hent historik tilbage** læser det, der stadig kan læses.
+- **Fra en backup** eller **efter en flytning** (den gamle fil eller en anden database via adresse).
+- Kun timestatistikken (lange grafer, energi), kun timer, databasen ikke har, gennem Home Assistants egen import. En måler, der startede forfra på 0, sættes sammen uden hop. Der tages backup først.
+
+### Oprydning, der sidder fast
+
+Er den detaljerede historik tydeligt ældre, end den skal være, bliver den natlige oprydning ikke færdig. Sundhedstjekket siger det, og **Ryd op nu** starter Home Assistants egen oprydning igen.
+
+### Flyt databasen
+
+Under **Indstillinger → Flyt databasen**: trinene fra SQLite til MariaDB og tilbage, med linjerne til at kopiere. Efter genstarten står den gamle database under *Hent historik tilbage*.
+
 ### Sikker
 
 - Slettede enheder, der stadig bruges et sted (fx en gammel måler i Energi), foreslås aldrig ryddet, og statistik, Energi-dashboardet viser, slettes aldrig.
@@ -120,3 +167,4 @@ Profiler for hele huset eller niveau pr. gruppe og pr. enhed via Zigbee2MQTTs eg
 ### Hjælp og svar
 
 Tryk på **🛟 Hjælp** øverst i panelet for at skrive, hvad der er galt, og vedhæfte op til 3 billeder. Det går privat til udvikleren med en kort diagnose (ingen navne, adresser eller koder) – kun når du trykker *Send*. Når udvikleren svarer – også på en fejl, appen har sendt – står svaret under 🛟 Hjælp, og du får en besked i Home Assistant. Du kan skrive tilbage derfra. Fejl i appen sendes anonymt, så de kan blive rettet; slå det fra under 🛟 Hjælp. Med det sendes én gang om dagen også, hvordan den er sat op – databasetypen, størrelsen i grove trin, hvor længe historikken gemmes, og hvilke integrationer der skriver mest – uden navne eller entity-id'er; de fulde entity-navne kun hvis du slår *Del min opsætning* til under 🛟 Hjælp.
+

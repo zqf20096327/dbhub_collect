@@ -161,14 +161,14 @@ storage paths are resolved relative to `rpacore.toml`. `transaction list`
 returns the latest 100 transactions by default; pass `--limit N` to choose a
 different cap. Human output is intended for operators; `--json` writes parseable
 JSON to stdout with diagnostics only on stderr. Transaction inspection JSON uses
-`schema_version = 2` and embeds the canonical transaction record with
-`transaction_format_version = 3`. The record includes the caller-owned
+`schema_version = 4` and embeds the canonical transaction record with
+`transaction_format_version = 4`. The record includes the caller-owned
 `definition_identity` used to guard recovery compatibility.
 
 Transaction export writes portable machine-readable records for all persisted
-transactions. JSON export uses an envelope with `export_format_version = 2`,
+transactions. JSON export uses an envelope with `export_format_version = 3`,
 `framework_version`, `exported_at`, and `transactions`. NDJSON export writes one
-record per line with `export_format_version = 2` on each record. Export selects
+record per line with `export_format_version = 3` on each record. Export selects
 records through normalized-UTC cursor pages in `created_at DESC, id ASC` order.
 It keeps one page of summaries at a time and releases the page query before
 loading records, so slow output or partial consumption does not hold a SQLite
@@ -346,10 +346,25 @@ max_retries = 3
 # from_addr = "rpacore@example.com"
 # to_addrs = ["admin@example.com"]
 # attach_screenshots = true
+# security = "starttls"  # "starttls", "ssl" or "none"
+# auth = true            # false sends no login (required with "none")
+# username = "apikey"    # login name; defaults to from_addr
+# notify_on = "always"   # "always", "failure" or "never"
+# summary = true
+# summary_interval = 3600
+# summary_every_items = 100
 
 # [notification.webhook]
 # url = "https://hooks.example.com/rpacore"
 # include_transaction = false
+# hmac_secret = { credential = "webhook_signing_secret" }
+# notify_on = "always"   # "always", "failure" or "never"
+# summary = true
+# summary_interval = 3600
+# summary_every_items = 100
+
+# [notification.webhook.headers]
+# Authorization = { credential = "webhook_token", prefix = "Bearer " }
 ```
 
 Relative `transaction_db_path`, `queue.db_path`, and non-empty
@@ -365,7 +380,7 @@ paths declared in `rpacore.toml`, which resolve from the manifest's directory.
 |---|---|---|
 | `BusinessException` | Expected rule violation, such as invalid input data. | Step fails; remaining steps continue unless explicitly halted. |
 | `SystemException` | Technical failure, such as network or file errors. | Step fails, execution stops, retryable. |
-| Any other exception | Unhandled Python exception. | Wrapped as `SystemException`. |
+| Any other exception | Unhandled Python exception. | Wrapped as `SystemException` with the original as its `__cause__`; its traceback is logged. |
 
 Use `halts_remaining_steps=True` for a business failure that should halt downstream work:
 
@@ -434,6 +449,8 @@ RPA Core is local-first:
 - projects remain normal Python repos
 - runs persist locally
 - logs, reports, queues, transactions, and artifacts stay readable
+- transaction and queue databases belong on a fixed local disk of one machine;
+  see [Storage Location](docs/durability.md#storage-location)
 
 Remote orchestration and distributed worker protocols are outside the current
 Core runtime; see

@@ -1,10 +1,10 @@
 {
  "thedotmack/claude-mem": {
-  "commit_7d": 243,
-  "commit_90d": 2630,
-  "rel_ver": "v17.2.0",
-  "rel_pub": "2026-12-02",
-  "rel_days": 14,
+  "commit_7d": 307,
+  "commit_90d": 3164,
+  "rel_ver": "v17.16.1",
+  "rel_pub": "2026-12-20",
+  "rel_days": 0,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 143,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "TypeScript": 46,
    "JavaScript": 40,
@@ -23,106 +23,106 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
    {
-    "t": "v17.2.0",
-    "d": "2026-12-02",
-    "n": "### Automatic Review Stack\n\n- Open Review Stack in My Work to swipe through files your agent made, published deliverables and requests waiting for your decision. Claude-Mem adds cards from the work it has already recorded.\n- Open a captured file on the worker that saved it or follow a published link from either viewer. Codex sessions can contribute confirmed files. Agents connected to a remote worker send file cards with the filename and version while keeping the local file and its path on the source machin"
+    "t": "v17.16.1",
+    "d": "2026-12-20",
+    "n": "## Starting a Cloud Sync trial connects this computer in the same step\n\n- **Choosing the free Cloud Sync trial on the setup page now brings this computer along** (#7548 by @thedotmack). Since 17.3.1 the trial opened in a separate tab, and you had to come back to setup and press Connect your device afterwards; most people stopped in between. Now the installer opens the trial with this computer attached: start the trial, type the code the setup page shows when cmem.ai asks, and this computer syncs.\n  - The tr"
    },
    {
-    "t": "v17.1.3",
-    "d": "2026-12-01",
-    "n": "## Critical fix\n\n- **Images are captured again after install, repair and Setup** (#6667, thanks @Afloat16; #6685; reported by @vladasru-alt in #6657). Install and repair ran `bun install --omit=optional`, and that flag also dropped sharp's native platform packages (`@img/sharp-<os>-<cpu>` and libvips). sharp's JavaScript still resolved, so the install check passed, but every image observation was then skipped with `decoder_unavailable`. The server embedder now lives in its own `server-runtime` workspace, an"
+    "t": "v17.16.0",
+    "d": "2026-12-20",
+    "n": "## A Cloud Sync status line at the top of every session\n\n- **Every session now opens with one line about Cloud Sync** (#7516 by @thedotmack), where the free-trial pitch used to be. It shows whether sync is on, how many memories and computers you have, and when this computer last synced.\n  - **On a Cloud Sync trial**, the line shows the days left. Without a saved card it links to https://cmem.ai/add-card, where you can add one for $0 today.\n  - **When sync is behind or stuck**, the line says how many records"
    },
    {
-    "t": "v17.1.2",
-    "d": "2026-11-30",
-    "n": "- **A backup restore can no longer lose a write made during the restore** (#6609, thanks @ZedingZhang). On macOS and Linux, a commit from another process between the safety copy and the database swap was lost. The restore now holds an exclusive SQLite lock from the checkpoint until the swap is done.\n- **A restore stops when its checkpoint helper fails unexpectedly** (#6611, thanks @ZedingZhang). An unexpected exit from the checkpoint helper was reported as a successful restore, which could reuse observation"
+    "t": "v17.15.2",
+    "d": "2026-12-20",
+    "n": "## Fixes search by meaning on many Intel and AMD computers\n\n- **Search by meaning finds the right memories again on x86 processors without VNNI** (#7543 by @thedotmack, reported by @Sceletor in #7537). Since 17.5.0, these computers gave nearly every memory the same fingerprint, so the right one often did not come up. This affects AMD Ryzen up to the 5000 series and most Intel desktop processors before the 12th generation. Apple Silicon and other ARM computers were not affected.\n  - **Your search index is re"
    },
    {
-    "t": "v17.1.0",
-    "d": "2026-11-29",
-    "n": "## My Work, redesigned\n\nMy Work, Memory and setup now look and work like one app. (#6587, @thedotmack)\n\n- **One top bar everywhere:** My Work, Focus areas, Requests, Review Stack and My Rules, then Find work (Cmd K or Ctrl K), Memory and \"…\". On a phone the places sit in a bottom bar. Every page has its own address, so Back works.\n- **Home answers one question first:** how many requests are waiting on you. The first one leads with the thing to do.\n- **Requests** is its own page, with tabs for All, Needs y"
+    "t": "v17.15.1",
+    "d": "2026-12-20",
+    "n": "## Fixes temp folders that could fill a Windows drive\n\n- **Claude-mem no longer fills the Windows temp folder** (#7533 by @thedotmack, reported by @DamienLaw in #7531). Since 17.14.0, in a large Git repository with unmerged branches, reads could leave `claude-mem-merge-tree-*` folders behind. One computer collected 96 GB in 22 hours. A Git check that ran over its 5-second limit was never fully stopped, so its folder couldn't be deleted, and the next read started another one.\n  - **The leftover folders are d"
    },
    {
-    "t": "v17.1.1",
-    "d": "2026-11-29",
-    "n": "- **JSON import and export use `CLAUDE_MEM_WORKER_URL`** (#6529, thanks @ZedingZhang). Both scripts built the address from host and port even when the worker URL pointed elsewhere, so an import could land in the wrong database. An invalid URL now stops the command before the first request.\n- **Server Beta: the SQLite API-key prefix lookup is capped at 8 keys, like Postgres** (#6535, thanks @DeryFerd), so a known prefix cannot trigger unbounded key-derivation work."
+    "t": "v17.15.0",
+    "d": "2026-12-19",
+    "n": "## Cloud Sync starts the moment you connect, plus better search and about 40 fixes\n\n- **Cloud Sync starts as soon as your computer is connected** (#7514 by @thedotmack). Setup said \"connected\", but the worker only picked up the connection once every remaining setup screen was finished. If you closed the page or the terminal first, nothing synced until the worker next restarted. Now it starts within seconds.\n  - **Already connected and seeing nothing sync?** Updating restarts the worker, which picks up your "
    },
    {
-    "t": "v16.1.6",
-    "d": "2026-11-26",
-    "n": "- Cloud Sync trial links now identify whether a user followed the GitHub README, the local timeline invitation, the startup message or the installer’s terminal link."
+    "t": "v17.14.1",
+    "d": "2026-12-18",
+    "n": "## The new conversation archive works on databases from early claude-mem versions\n17.14.0 had a bug for people whose database dates back to an early claude-mem version. Such a database still has an unused table with the same name as the new archive.\n- **The conversation archive now works on those databases** (#7443 by @thedotmack). In 17.14.0 nothing was archived there, and the log repeated `Optional transcript archive write skipped`. Saved memories, summaries and search were not affected.\n- **Cloud Sync ca"
    },
    {
-    "t": "v17.0.2",
-    "d": "2026-11-26",
-    "n": "- **Restore refuses a file that isn't a claude-mem database** (#6460, thanks @ZedingZhang). A snapshot with no version stamp skipped the table check, so an unrelated SQLite file could replace your database. It now has to hold the worker tables, and your current database is left as it was."
+    "t": "v17.14.0",
+    "d": "2026-12-18",
+    "n": "> **Use [17.14.1](https://github.com/thedotmack/claude-mem/releases/tag/v17.14.1) instead.** On databases from early claude-mem versions, the new conversation archive saves nothing in 17.14.0 and a Cloud Sync session merge can fail. 17.14.1 fixes both."
    },
    {
-    "t": "v17.0.1",
-    "d": "2026-11-26",
-    "n": "- **Messages on Mac: someone leaving a group now reaches the transcript** (#6509, thanks @chuenchen309). The Mac source skipped the leave rows in chat.db. They now read \"(Ben left the group)\", the same as from the Photon source. Group photo and background changes are still skipped."
+    "t": "v17.13.0",
+    "d": "2026-12-16",
+    "n": "- **Four SQLite suites retry temp-directory removal on Windows** (#7359)."
    },
    {
-    "t": "v17.0.0",
-    "d": "2026-11-26",
-    "n": "### Review Stack in My Work\n\n- Open **Review Stack** in local My Work or in your signed-in Cloud Sync Work View to review files, images, links and other work your agents submit. Browse lets you flip through a stack. Switch to Work to mark a card Seen, save it for later or leave a follow-up.\n- Hold **Seen** for three seconds to mark a whole Focus Area seen. You can undo the group action, revisit a card and find saved items and follow-ups across paired devices.\n\n### Claude-Mem Messages for macOS\n\n- Choose Mes"
+    "t": "v17.12.0",
+    "d": "2026-12-16",
+    "n": "## Search by meaning starts again, plus 24 community fixes and features\n\n- **Search by meaning works on Bun 1.3.x again** (#7348 by @LuckVd, fixes #7342 reported by @chris-yyau). Since v17.5.0 the search runtime shipped a lockfile that only Bun 1.4 can read. On Bun 1.3.x the runtime never installed, and search quietly stayed keyword-only. The lockfile now ships in the format every supported Bun reads. If your Bun is still too old for a future lockfile, the installer now says `Run bun upgrade, then retry` in"
    },
    {
-    "t": "v16.2.1",
-    "d": "2026-11-26",
-    "n": "- **After a release ships, the childhood skill now watches it for 24 hours by default instead of 30 minutes** (#6480). A full day catches slow npm registry updates, late CI and reports from users in other time zones. Checks are close together in the first hour, every 30 minutes until hour 6, then every 2 hours, with a final sweep at the 24-hour mark. A new problem brings that surface back to close checks until it settles. Between checks the agent uses a scheduled check or wake-up instead of holding a sessio"
+    "t": "v17.11.0",
+    "d": "2026-12-15",
+    "n": "- **`GET /api/stats` no longer returns the database file path** (#7269 by @DeryFerd), which exposed your username and home folder layout."
    }
   ],
   "etag": {
-   "release": "W/\"c14ecb7ce232bcd4c6efb5057b61052e4c29d8451f406128a819fa6bae8d97b2\"",
+   "release": "W/\"09de3780738ffee2ac45aa76cc1e4c655be7c5cdad93e0b0e6d6aa8a5359dffb\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
-   "2026-12-02",
-   "2026-12-01",
-   "2026-11-30",
-   "2026-11-29",
-   "2026-11-29",
-   "2026-11-26",
-   "2026-11-26",
-   "2026-11-26",
-   "2026-11-26",
-   "2026-11-26",
-   "2026-11-26",
-   "2026-11-25",
-   "2026-11-25",
-   "2026-11-24",
-   "2026-11-24",
-   "2026-11-23",
-   "2026-11-23",
-   "2026-11-22",
-   "2026-11-21",
-   "2026-11-20",
-   "2026-11-19",
-   "2026-11-18",
-   "2026-11-17",
-   "2026-11-17",
-   "2026-11-16",
-   "2026-11-15",
-   "2026-11-15",
-   "2026-11-12",
-   "2026-11-12",
-   "2026-11-12"
+   "2026-12-20",
+   "2026-12-20",
+   "2026-12-20",
+   "2026-12-20",
+   "2026-12-19",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-15",
+   "2026-12-15",
+   "2026-12-15",
+   "2026-12-15",
+   "2026-12-15",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-13",
+   "2026-12-12",
+   "2026-12-12",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-09",
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-07",
+   "2026-12-07",
+   "2026-12-04"
   ]
  },
  "porsager/postgres": {
-  "commit_7d": 32,
-  "commit_90d": 123,
-  "rel_ver": "v3.4.10",
-  "rel_pub": "2026-11-30",
-  "rel_days": 16,
-  "rel_n90": 5,
+  "commit_7d": 17,
+  "commit_90d": 177,
+  "rel_ver": "v4.3.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 12,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -130,17 +130,27 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 77,
-  "enriched_at": "20261201",
+  "enriched_at": "20261220",
   "lang": {
    "JavaScript": 100
   },
   "dim_ts": {
    "lang": "20260929",
    "security": "20261126",
-   "commit": "20261129",
-   "release": "20261201"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "v4.3.0",
+    "d": "2026-12-08",
+    "n": "- **A query queued behind a described one resolves on Cloudflare Hyperdrive when the Worker loads the Node entry** (#1388). 4.1.1 made the next query wait for a described one only with the sockets of the `workerd` entry, so a bundle that resolves `postgres` to its Node entry, which connects with `node:net` under `nodejs_compat`, still pipelined it and hung as in #1319 once a request ran more queries than `max`. Every socket on Cloudflare Workers now waits.\n- **A connection waits for a cancel request's conne"
+   },
+   {
+    "t": "v3.4.11",
+    "d": "2026-12-08",
+    "n": "- sql() only takes an array with raw as a tagged template  9d73675\r\n\r\n---\r\n\r\nhttps://github.com/porsager/postgres/compare/v3.4.10...v3.4.11"
+   },
    {
     "t": "v3.4.10",
     "d": "2026-11-30",
@@ -173,10 +183,12 @@
    }
   ],
   "etag": {
-   "release": "W/\"2573b389b140df70051ecdf993f07277d1ebdc2c9ea5a106df5bafe7914be29c\"",
+   "release": "W/\"d499682e5fbd658a8d2deb23a072344cfc385c5f36bf03face0d1690a1e97bb6\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-08",
+   "2026-12-08",
    "2026-11-30",
    "2026-11-29",
    "2026-11-11",
@@ -211,12 +223,12 @@
   }
  },
  "ydb-platform/ydb": {
-  "commit_7d": 418,
-  "commit_90d": 5994,
+  "commit_7d": 769,
+  "commit_90d": 6293,
   "rel_ver": "26.2.1.16",
   "rel_pub": "2026-11-20",
-  "rel_days": 26,
-  "rel_n90": 3,
+  "rel_days": 30,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -224,7 +236,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 233,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "C++": 53,
    "C": 25,
@@ -234,8 +246,8 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
@@ -261,13 +273,12 @@
    }
   ],
   "etag": {
-   "release": "W/\"01cd2a4257ff728e95fb8fd57a2d47c1fffaac9af816c79c0533f5355539767f\"",
+   "release": "W/\"70bec01482e3a7649c8f997310dcfa20d9798a6dac7841c3decc8a05da682f1c\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
    "2026-11-20",
-   "2026-09-21",
-   "2026-09-17"
+   "2026-09-21"
   ]
  },
  "nucleuscloud/neosync": {
@@ -275,7 +286,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.5.41",
   "rel_pub": "2025-07-11",
-  "rel_days": 523,
+  "rel_days": 527,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -329,8 +340,8 @@
   "rel_n90": 0
  },
  "adamchainz/django-mysql": {
-  "commit_90d": 17,
-  "commit_7d": 0,
+  "commit_90d": 9,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -341,13 +352,13 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261110",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261110",
-   "release": "20261110"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "\"9fe4433d0f54e36b6f8825bfd9906602caa94771f77f4ef7f877996b51d7b70e\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -381,7 +392,7 @@
   "commit_7d": 0,
   "rel_ver": "v4.0",
   "rel_pub": "2023-09-06",
-  "rel_days": 1197,
+  "rel_days": 1201,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -426,11 +437,11 @@
   "rel_n90": 0
  },
  "surrealdb/surrealdb.js": {
-  "commit_90d": 69,
-  "commit_7d": 1,
+  "commit_90d": 67,
+  "commit_7d": 0,
   "rel_ver": "v2.2.2",
   "rel_pub": "2026-11-04",
-  "rel_days": 42,
+  "rel_days": 46,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -442,9 +453,9 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261220",
   "etag": {
-   "release": "W/\"f70dbce037b79ab0bc8115622806dd2dd5dccfa25061f0a5a02ca3f17fdcc707\""
+   "release": "W/\"59348a4c474545fed9de6eb64bc27f2c3055623bfb3fe7eb97de5903117b1f9c\""
   },
   "rel_dates": [
    "2026-11-04",
@@ -493,8 +504,8 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206"
+   "commit": "20261220",
+   "release": "20261220"
   }
  },
  "benawad/type-graphql-series": {
@@ -577,7 +588,7 @@
   ],
   "rel_n90": 1,
   "rel_pub": "2026-11-16",
-  "rel_days": 30,
+  "rel_days": 34,
   "rel_pre": true,
   "rel_notes": [
    {
@@ -654,7 +665,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.9",
   "rel_pub": "2025-03-19",
-  "rel_days": 637,
+  "rel_days": 641,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -673,7 +684,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.2",
   "rel_pub": "2017-08-05",
-  "rel_days": 3420,
+  "rel_days": 3424,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -740,7 +751,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-04-02",
-  "rel_days": 258,
+  "rel_days": 262,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -761,7 +772,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2023-10-18",
-  "rel_days": 1155,
+  "rel_days": 1159,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -779,14 +790,14 @@
    "Shell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
    "commit": "20261111",
    "release": "20261111",
-   "security": "20261205"
+   "security": "20261220"
   },
   "etag": {
-   "security": "W/\"f6f4ed890954c0c681aa33a715765de6352496978a762ac95893c998b142ed24\"",
+   "security": "W/\"3060b711e35e62157d355961864eaba3433cb4781d94cead75d40bfdb84ef05e\"",
    "release": "W/\"b089438984b9e93087d821b30f187eeae171fc03ae05a8900ef6ba6e04ab56e7\""
   },
   "rel_dates": []
@@ -796,7 +807,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.5.9",
   "rel_pub": "2023-11-08",
-  "rel_days": 1134,
+  "rel_days": 1138,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -839,7 +850,7 @@
  "simonw/markdown-to-sqlite": {
   "rel_ver": "1.0",
   "rel_pub": "2021-06-13",
-  "rel_days": 2012,
+  "rel_days": 2016,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -887,7 +898,7 @@
  "kkrisz1/staruml-reverse-db": {
   "rel_ver": "v2.1.8",
   "rel_pub": "2023-08-27",
-  "rel_days": 1207,
+  "rel_days": 1211,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -905,7 +916,7 @@
  "dan-kimani/mysql-mongo-etl": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2020-03-29",
-  "rel_days": 2453,
+  "rel_days": 2457,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -938,7 +949,7 @@
  "truenormis/savvy": {
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-09-08",
-  "rel_days": 99,
+  "rel_days": 103,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -972,7 +983,7 @@
  "daobab-projects/daobab-core": {
   "rel_ver": "Daobab",
   "rel_pub": "2023-11-29",
-  "rel_days": 1113,
+  "rel_days": 1117,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1080,7 +1091,7 @@
  "tikv/migration": {
   "rel_ver": "br-v1.0.2",
   "rel_pub": "2025-04-17",
-  "rel_days": 611,
+  "rel_days": 612,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1149,7 +1160,7 @@
  "epost/purescript-node-postgres": {
   "rel_ver": "v4.1.0",
   "rel_pub": "2017-12-16",
-  "rel_days": 3287,
+  "rel_days": 3291,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1168,7 +1179,7 @@
  "go-fries/fries": {
   "rel_ver": "v4.2.0",
   "rel_pub": "2026-09-14",
-  "rel_days": 93,
+  "rel_days": 97,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1215,7 +1226,7 @@
  "majiayu000/remem": {
   "rel_ver": "v0.6.98",
   "rel_pub": "2026-09-27",
-  "rel_days": 80,
+  "rel_days": 84,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1236,7 +1247,7 @@
  "datreant/MDSynthesis": {
   "rel_ver": "0.6.1",
   "rel_pub": "2016-05-17",
-  "rel_days": 3865,
+  "rel_days": 3869,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1440,7 +1451,7 @@
  "kowala-tech/kcoin": {
   "rel_ver": "3.0.0",
   "rel_pub": "2018-10-04",
-  "rel_days": 2995,
+  "rel_days": 2999,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1551,7 +1562,7 @@
  "elky84/light": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-01-02",
-  "rel_days": 1809,
+  "rel_days": 1813,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1584,7 +1595,7 @@
  "oracle-quickstart/oci-elastic": {
   "rel_ver": "v2.0",
   "rel_pub": "2022-02-01",
-  "rel_days": 1779,
+  "rel_days": 1783,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1602,7 +1613,7 @@
  "nativeapptemplate/nativeapptemplateapi": {
   "rel_ver": "v1.0.0-with-nfc",
   "rel_pub": "2026-04-23",
-  "rel_days": 237,
+  "rel_days": 241,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1623,7 +1634,7 @@
  "ozankasikci/global-agent-memory": {
   "rel_ver": "v0.1.7",
   "rel_pub": "2026-08-31",
-  "rel_days": 107,
+  "rel_days": 111,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1657,7 +1668,7 @@
  "Dani3lSun/apex-plugin-videoplayer": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2016-02-24",
-  "rel_days": 3948,
+  "rel_days": 3952,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1700,7 +1711,7 @@
  "claranet/ansible-role-patroni": {
   "rel_ver": "1.1.0",
   "rel_pub": "2026-07-24",
-  "rel_days": 126,
+  "rel_days": 149,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1719,7 +1730,7 @@
  "HenryJi529/OpenMorningstar": {
   "rel_ver": "v0.2.14",
   "rel_pub": "2024-03-04",
-  "rel_days": 1017,
+  "rel_days": 1021,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1784,7 +1795,7 @@
  "oceanbase/spark-connector-oceanbase": {
   "rel_ver": "v1.5",
   "rel_pub": "2026-07-22",
-  "rel_days": 150,
+  "rel_days": 151,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1808,7 +1819,7 @@
  "gz08/database": {
   "rel_ver": "v1.0-final",
   "rel_pub": "2026-06-20",
-  "rel_days": 182,
+  "rel_days": 183,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1831,7 +1842,7 @@
  "huaweicloud-samples/database-dify-gaussdb": {
   "rel_ver": "v1.16.1-gaussdb",
   "rel_pub": "2026-08-15",
-  "rel_days": 126,
+  "rel_days": 127,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1849,8 +1860,8 @@
   }
  },
  "IoTKETI/Mobius": {
-  "commit_90d": 43,
-  "commit_7d": 0,
+  "commit_90d": 52,
+  "commit_7d": 22,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1865,16 +1876,16 @@
    "CSS": 2,
    "TypeScript": 2
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20260929",
    "contrib": "20260929",
    "lang": "20260929"
   },
   "etag": {
-   "release": "\"4c13438c8d2b3df9d6cc1cfc9dc9028fb7a150accc879fc600124a8ed990767b\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -1902,7 +1913,7 @@
  "Linuxndroid/WhatsApp-Viewer": {
   "rel_ver": "v.1.0",
   "rel_pub": "2025-10-23",
-  "rel_days": 419,
+  "rel_days": 423,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1953,7 +1964,7 @@
   "commit_7d": 0,
   "rel_ver": "flink-connector-jdbc-dameng_20250331_(适用于v3.3及以上版本)",
   "rel_pub": "2025-03-31",
-  "rel_days": 628,
+  "rel_days": 629,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2870,7 +2881,7 @@
    "release": "W/\"de54dc0cc6d3b27c3ccf64f8d1f05ecb2a3df52a84adecab9b63f9029696e153\""
   },
   "rel_pub": "2026-12-15",
-  "rel_days": 4,
+  "rel_days": 5,
   "rel_n90": 24,
   "rel_pre": false,
   "rel_dates": [
@@ -3142,7 +3153,7 @@
   },
   "rel_ver": "v2.12.0",
   "rel_pub": "2026-11-10",
-  "rel_days": 36,
+  "rel_days": 40,
   "rel_n90": 17,
   "rel_pre": false,
   "rel_none": false,
@@ -3271,7 +3282,7 @@
   },
   "rel_ver": "@tidblink/server@0.6.0",
   "rel_pub": "2026-12-03",
-  "rel_days": 16,
+  "rel_days": 17,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3585,7 +3596,7 @@
   },
   "rel_ver": "v0.0.1-alpha.9",
   "rel_pub": "2026-11-19",
-  "rel_days": 27,
+  "rel_days": 31,
   "rel_n90": 8,
   "rel_pre": true,
   "rel_none": false,
@@ -3668,7 +3679,7 @@
   },
   "rel_ver": "v0.9.37",
   "rel_pub": "2026-11-19",
-  "rel_days": 27,
+  "rel_days": 31,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3734,7 +3745,7 @@
   },
   "rel_ver": "v1.6.0",
   "rel_pub": "2025-07-06",
-  "rel_days": 528,
+  "rel_days": 532,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3883,6 +3894,252 @@
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
+  }
+ },
+ "ge0rgegarcia/tornadocash-db": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "DesconCore/WoW-Armory": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "PHP": 33,
+   "XSLT": 30,
+   "JavaScript": 19,
+   "CSS": 18
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "NguyenMinhDuc163/asset-manager": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Java": 62,
+   "JavaScript": 32,
+   "TSQL": 6,
+   "HTML": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "xm2284/FinalExamHelper": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 44,
+   "Python": 38,
+   "CSS": 17,
+   "HTML": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Uyen211/TLU_TNU": {
+  "etag": {
+   "release": "W/\"864ba0501fa36e84378c06d86bbe3bbb955a719a03cf715933446ca257384358\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-06",
+  "rel_days": 14,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-06",
+   "2026-12-06"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.0.1",
+    "d": "2026-12-06",
+    "n": "## A!HOC v1.0.1 — Maintenance & Feature Update\r\n\r\nBản cập nhật bổ sung các tính năng thẩm định bài nộp, hỗ trợ AI chấm tự luận trong kỳ thi và hoàn thiện trải nghiệm chấm điểm cho giảng viên.\r\n\r\n### Các điểm mới & Cải tiến trọng tâm\r\n- **Kiểm toán Repository bài nộp tự động (`assessment`):**\r\n  - Bổ sung bộ kiểm tra cấu trúc và quy tắc repository (`repo_auditor.py`, `repo_rules_router.py`) cho cả tệp `.zip` và kho GitH"
+   },
+   {
+    "t": "v1.0.0",
+    "d": "2026-12-06",
+    "n": "- Nộp đa tệp hoặc liên kết kho Git (đóng gói qua Repomix) và phòng thi vấn đáp cô lập (Viva Sandbox: khóa dán mã, tách phiên theo từng thành viên nhóm).\n- Web Admin Console giám sát Kong Gateway, PostgreSQL 16 (`pgvector`), hàng đợi Outbox và Object Storage."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 49,
+   "TypeScript": 47,
+   "PLpgSQL": 2,
+   "CSS": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "alexandre-sarfati/supacrm": {
+  "etag": {
+   "release": "W/\"eceff81966f89d7940a0b1fbcd8eef2ade00560b7ceb321c4ada7a1c5ac44912\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 12,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-08"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.1.0",
+    "d": "2026-12-08",
+    "n": "**The CRM that fills itself. Just ask your AI.** One Postgres, one row per person, two MCP tools. Give your assistant a memory for people.\n- Self-host: Node, pnpm and one Postgres; see [Self-host in a minute](https://github.com/alexandre-sarfati/supacrm#self-host-in-a-minute)."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 72,
+   "JavaScript": 20,
+   "CSS": 6,
+   "Shell": 2,
+   "Python": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "AbdelrahmanTaymour/ShopCore": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 99,
+   "JavaScript": 1,
+   "Dockerfile": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "YouBTech01/telegram-refer-earn-bot": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 92,
+   "CSS": 5,
+   "HTML": 3
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

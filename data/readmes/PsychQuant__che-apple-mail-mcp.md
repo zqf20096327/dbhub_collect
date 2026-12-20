@@ -5,7 +5,7 @@
 [![Swift](https://img.shields.io/badge/Swift-5.9-orange.svg)](https://swift.org/)
 [![MCP](https://img.shields.io/badge/MCP-Compatible-green.svg)](https://modelcontextprotocol.io/)
 
-**The most comprehensive Apple Mail MCP server** - 61 tools with SQLite-powered millisecond search across 250K+ emails.
+**The most comprehensive Apple Mail MCP server** - 65 tools with SQLite-powered millisecond search across 250K+ emails.
 
 An MCP server for your Apple Mail: the accounts set up in Mail, the messages Mail keeps on this Mac, and the mailboxes on your mail servers. It does not always go through the Mail app:
 
@@ -13,9 +13,46 @@ An MCP server for your Apple Mail: the accounts set up in Mail, the messages Mai
 |---|---|---|
 | Mail's local store (SQLite and `.emlx`), read directly | reading, searching, exporting | Full Disk Access; data is as fresh as Mail's last sync |
 | The Mail app (AppleScript, its compose window) | most writes: compose, reply, forward, move, flag, delete | Mail running; Automation and, for compose, Accessibility |
-| The mail server directly (IMAP and SMTP) | `send_draft` ([#742](https://github.com/PsychQuant/che-apple-mail-mcp/issues/742)), `append_draft` ([#744](https://github.com/PsychQuant/che-apple-mail-mcp/issues/744)) | an entry in `direct-transport.json` and an app-specific password; Mail need not run, applies no signature, and shows the change after its next sync |
+| Path 4 over IMAP or SMTP | `append_draft`, `send_draft`, plus explicit IMAP changes and draft creation | A configured direct account and separate credential. Mail sees changes after its next sync. |
 
 [English](README.md) | [繁體中文](README_zh-TW.md)
+
+---
+
+## Local mail access
+
+The server starts without checking for new mail. Searches, message reads, attachments and exports prefer the Mac's local data (Path 0), which reflects Mail's last sync. In `auto`, call `check_for_new_mail` or `synchronize_account` to ask Mail for an update.
+
+To prevent the MCP server from controlling Mail, merge this setting into your MCP client's server entry and restart the server.
+
+```json
+{ "env": { "CHE_MAIL_APP_ACCESS": "never" } }
+```
+
+In the MCPB bundle, set **Mail application access** to `never` or keep the default `auto`. Restart the server after changing it. The bundle must pass the literal setting to the executable. An empty value or an unexpanded placeholder stops startup. This mapping has been tested locally with a simulated host. See [data access and transmission](mcpb/PRIVACY.md).
+
+| Setting | Behavior |
+| --- | --- |
+| Unset or `auto` | Prefer local data. Tools with a Mail fallback can request missing data from Mail. App-dependent tools remain available. |
+| `never` | Even when Mail is running, the server runs no AppleScript, drives no windows and opens no `mailto:` URLs. A tool that requires Mail returns `MAIL_APP_DISABLED`. |
+| Empty or any other value | Startup fails. Use the exact lowercase values above or remove the setting. |
+
+These operations remain available in `never`, subject to local data, permissions and transport configuration.
+
+- **Accounts and mailboxes** — `list_accounts`, `get_account_info`, `list_mailboxes`, `get_unread_count`, `list_vip_senders`
+- **Messages and attachments** — `list_emails`, `search_emails`, `get_email`, `get_emails_batch`, `get_email_headers`, `get_email_source`, `get_email_metadata`, `list_attachments`, `list_attachments_batch`, `save_attachment`
+- **Export** — `batch_export_emails_markdown` and its alias `export_emails_markdown`
+- **Local metadata and addresses** — `extract_address`, `extract_name_from_address`, `list_rules`, `get_rule_details`, `list_signatures`, `get_signature`, `list_smtp_servers`, `get_mail_app_info`
+- **Roles and smart mailboxes** — `list_drafts`, `get_special_mailboxes`, `list_smart_mailboxes`, `list_smart_mailbox_messages`
+- **Direct transport** — `append_draft`, `send_draft` (Path 4)
+- **With explicit IMAP transport** — `mark_read`, `flag_email`, `copy_email`, `move_email`, `delete_email`, `create_draft`
+- **Diagnostics and local settings** — `check_fda`, `check_automation`, `check_accessibility`, `get_mail_log_events`, `check_compose_length`, `get_email_classification_policy`, `configure_email_classification`
+
+A blocked read fallback returns `LOCAL_DATA_UNAVAILABLE`. A batch preserves its successful rows and original order. For a partial message with headers but no downloaded body, `get_email` reports `body_downloaded: false` and `nudge_delivered: false`. Even `download_if_missing: true` cannot ask Mail to retrieve an attachment. Classification, Mail-specific colors, training junk filters, replacing existing drafts and interactive compose operations still need Mail. An archive workflow must also have verified mailbox roles.
+
+`list_accounts` reads local directories and `AccountsMap.plist` independently of SQLite. Local rows report `account_source: "local"`, `identity_complete: false` and `enabled: null`. Unknown primary addresses use the UUID as the name. When a directory scan fails or an address is missing, `auto` tries Mail. To require configured addresses and enabled states, use `include_configured: true` in `auto`. This returns rows with `account_source: "mail"` or an error. A local `get_account_info` result has the same limits as a local listing.
+
+For direct delivery, configure the account separately, call `append_draft` and review the draft before explicitly calling `send_draft` with the returned `message_id`. Local misses never trigger a direct connection. After an `unknown` result check the server's Drafts or Sent mailbox before taking further action. A stale local index cannot establish that a write failed.
 
 ---
 
@@ -23,7 +60,7 @@ An MCP server for your Apple Mail: the accounts set up in Mail, the messages Mai
 
 | Feature | Other MCPs | che-apple-mail-mcp |
 |---------|------------|-------------------|
-| Total Tools | ~20 | **61** |
+| Total Tools | ~20 | **65** |
 | Language | Python | **Swift (Native)** |
 | Search Speed | Seconds (AppleScript) | **Milliseconds (SQLite)** |
 | Search Fields | Subject/Sender | **Subject/Sender/Recipient/Date** |
@@ -101,7 +138,7 @@ you these are missing (#353):
 
 | Shipped by the plugin | Present with MCP-only |
 |---|---|
-| All 61 MCP tools | ✅ yes |
+| All 65 MCP tools | ✅ yes |
 | `/archive-mail` + `-migrate` / `-rebuild-threads` / `-repair-synthetic-ids` / `-view` | ❌ the archiving SOP does not exist |
 | `rules/compose-wrapper-free.md` — what the cite-block was, and what a refused compose call means | ⚠️ background: since [#304](https://github.com/PsychQuant/che-apple-mail-mcp/issues/304) the known body-injection trigger has been removed; this rule explains the reported upstream regression FB11734014 and current refusal recipes |
 | `rules/confirmation-triggers.md`, `rules/false-positive-detection.md` | ❌ no confirmation discipline on destructive operations |
@@ -169,7 +206,7 @@ For full details see [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-## All 61 Tools
+## All 65 Tools
 
 ### Compose signatures
 
@@ -201,8 +238,8 @@ For full details see [CHANGELOG.md](CHANGELOG.md).
 
 | Tool | Description |
 |------|-------------|
-| `list_accounts` | List all mail accounts |
-| `get_account_info` | Get account details |
+| `list_accounts` | List local accounts first. Set `include_configured: true` in `auto` for Mail's configured aliases and enabled state. |
+| `get_account_info` | Look up one account by name or UUID. Local results have `enabled: null`. |
 
 </details>
 
@@ -214,7 +251,7 @@ For full details see [CHANGELOG.md](CHANGELOG.md).
 | `list_mailboxes` | List all mailboxes (folders) |
 | `create_mailbox` | Create a new mailbox |
 | `delete_mailbox` | Delete a mailbox |
-| `get_special_mailboxes` | Get special mailbox names (inbox, drafts, sent, trash, junk, outbox) |
+| `get_special_mailboxes` | Verify configured roles for an account or use Mail's native names in auto mode. |
 
 </details>
 
@@ -259,7 +296,7 @@ For full details see [CHANGELOG.md](CHANGELOG.md).
 | `forward_email` | Forward email. Optional `body` + `format`. Plain mode embeds RFC 3676 `> ` quoted original (since v2.5.0+ / #44). A bodyless forward assigns nothing and needs no Accessibility grant; with a body, same rules as `reply_email` ([#218](https://github.com/PsychQuant/che-apple-mail-mcp/issues/218) / [#304](https://github.com/PsychQuant/che-apple-mail-mcp/issues/304)). **Sends** unless `save_as_draft: true`, which saves the forward as a draft through the same paste path (body required for now: a bare forward with `save_as_draft` is refused, [#673](https://github.com/PsychQuant/che-apple-mail-mcp/issues/673)); read the saved draft's To recipients and body back before sending it ([#599](https://github.com/PsychQuant/che-apple-mail-mcp/issues/599)) |
 | `redirect_email` | Redirect email (keeps original sender) |
 | `send_draft` | Send one draft already in the server's drafts mailbox over SMTP, without Mail ([#742](https://github.com/PsychQuant/che-apple-mail-mcp/issues/742)). Not yet run against a real server. Only for accounts in `direct-transport.json`; see "Direct transport (send_draft)" below |
-| `append_draft` | Create a new plain-text draft in the server's drafts mailbox over IMAP, without Mail ([#744](https://github.com/PsychQuant/che-apple-mail-mcp/issues/744)). Not yet run against a real server. Only for accounts in `direct-transport.json`; bare addresses only; returns the `message_id` that `send_draft` accepts. See "Direct transport" below |
+| `append_draft` | Create a new plain-text draft in the server's drafts mailbox over IMAP, without Mail ([#744](https://github.com/PsychQuant/che-apple-mail-mcp/issues/744)). The underlying IMAP flow was tested on one iCloud account. The full MCP call still needs live verification. Only for accounts in `direct-transport.json`; bare addresses only; returns the `message_id` that `send_draft` accepts. See "Direct transport" below |
 | `open_mailto` | Open mailto URL |
 
 #### Reply-as-draft example (v2.4.0+)
@@ -285,7 +322,7 @@ reply_email(
 | Tool | Description |
 |------|-------------|
 | `list_drafts` | List draft emails — each entry carries `subject` + numeric `id` ([#276](https://github.com/PsychQuant/che-apple-mail-mcp/issues/276), additive; feeds `update_draft.draft_id` / `delete_email.id`) |
-| `create_draft` | Create a draft (supports attachments; optional `from_address` for multi-account sender selection — see [#131](https://github.com/PsychQuant/che-apple-mail-mcp/issues/131), clean path supported via the verified From popup, [#219](https://github.com/PsychQuant/che-apple-mail-mcp/issues/219)). Bodies come from Mail's own editor — see [#175](https://github.com/PsychQuant/che-apple-mail-mcp/issues/175) / `check_accessibility` — except the opt-in direct write (`CHE_MAIL_EXPERIMENTAL_DIRECT_DRAFT=1`, [#472](https://github.com/PsychQuant/che-apple-mail-mcp/issues/472)), described under Accessibility below; a call that cannot run cleanly FAILS with a named reason and creates nothing ([#304](https://github.com/PsychQuant/che-apple-mail-mcp/issues/304)). Display-name recipients (`Name <addr>`) in `to` / `cc` / `bcc` are filled through the compose window's AX-addressed fields with a token read-back before the save; a hidden Bcc field is revealed and left visible (`bcc_field_revealed: true`); cc/bcc addresses are re-read after the save (`recipients_verified: true|false` + `recipients_diff`, draft always kept) — [#277](https://github.com/PsychQuant/che-apple-mail-mcp/issues/277) / [#404](https://github.com/PsychQuant/che-apple-mail-mcp/issues/404) |
+| `create_draft` | Create a server-side MIME draft with explicit IMAP transport, or use the original Mail path (supports attachments; optional `from_address` for multi-account sender selection — see [#131](https://github.com/PsychQuant/che-apple-mail-mcp/issues/131), clean path supported via the verified From popup, [#219](https://github.com/PsychQuant/che-apple-mail-mcp/issues/219)). Bodies come from Mail's own editor — see [#175](https://github.com/PsychQuant/che-apple-mail-mcp/issues/175) / `check_accessibility` — except the opt-in direct write (`CHE_MAIL_EXPERIMENTAL_DIRECT_DRAFT=1`, [#472](https://github.com/PsychQuant/che-apple-mail-mcp/issues/472)), described under Accessibility below; a call that cannot run cleanly FAILS with a named reason and creates nothing ([#304](https://github.com/PsychQuant/che-apple-mail-mcp/issues/304)). Display-name recipients (`Name <addr>`) in `to` / `cc` / `bcc` are filled through the compose window's AX-addressed fields with a token read-back before the save; a hidden Bcc field is revealed and left visible (`bcc_field_revealed: true`); cc/bcc addresses are re-read after the save (`recipients_verified: true|false` + `recipients_diff`, draft always kept) — [#277](https://github.com/PsychQuant/che-apple-mail-mcp/issues/277) / [#404](https://github.com/PsychQuant/che-apple-mail-mcp/issues/404) |
 | `update_draft` | Replace an existing draft (upsert, [#276](https://github.com/PsychQuant/che-apple-mail-mcp/issues/276)): locate by `draft_id` or exact `subject_match` → create replacement (inherits `create_draft` eligibility + disclosure) → delete old. Deliberately create-THEN-delete with a post-create receipt (failure always leans toward keeping drafts — worst case both MAY exist, never neither); 0 or >1 matches always refuse (candidates listed). Replacement gets a NEW id. Display-name `to` / `cc` / `bcc` supported as on `create_draft` ([#404](https://github.com/PsychQuant/che-apple-mail-mcp/issues/404)) |
 
 </details>
@@ -306,6 +343,18 @@ reply_email(
 | Tool | Description |
 |------|-------------|
 | `list_vip_senders` | List VIP senders |
+
+</details>
+
+<details>
+<summary><b>Smart Mailboxes (4)</b></summary>
+
+| Tool | Description |
+|------|-------------|
+| `list_smart_mailboxes` | List smart mailboxes (including those in smart mailbox folders) from Mail's `SyncedSmartMailboxes.plist`; needs Full Disk Access. Criteria outside the supported mapping are listed raw with `editable: false` |
+| `list_smart_mailbox_messages` | List the messages in a smart mailbox by evaluating its definition against the Envelope Index (needs Full Disk Access; Automation is used only to ask Mail which mailboxes are junk, trash and sent). It never opens or selects anything in Mail. It can list more messages than Mail shows: drafts, and Gmail messages that are sent mail only by label (#802). A smart mailbox it cannot evaluate fails with a named error and returns no messages: `SMART_MAILBOX_NOT_EVALUABLE` (a criterion other than from, any_recipient, subject, date_received, date_last_viewed, flagged, read_status, has_attachment; every such criterion is named), `ENVELOPE_INDEX_UNAVAILABLE`, or `SMART_MAILBOX_EXCLUSIONS_UNRESOLVED` (Mail did not establish the junk / trash / sent mailboxes, or a matching message is in a mailbox whose role could not be established) |
+| `create_smart_mailbox` | Create a smart mailbox by filling Mail's own editor through Accessibility. Mail stays in the background when another app is in front; its editor opens and closes by itself, about 4 to 17 s for one to eight criteria. Mail does not quit, and its plist is never written directly. Needs Accessibility and Full Disk Access; Mail must be running. Nine criterion fields (closed list): `from`, `any_recipient`, `subject`, `entire_message` (contains, does_not_contain, begins_with, ends_with, is_equal_to); `date_received`, `date_last_viewed` (in_last N days or weeks); `flagged`; `read_status`; `has_attachment`. Every control is read back before the editor is confirmed, and any difference cancels it. The result's `verified` is `true` (the stored definition equals the request), `false` with a `diff` (kept, never deleted), or `"pending"` (Mail's store did not show it within 5 seconds: check `list_smart_mailboxes` before calling again). Writes run one at a time, and an explicit null counts as a value. After a create that ended without the smart mailbox showing in Mail's store, another create of that name fails with `SMART_MAILBOX_WRITE_UNCONFIRMED` until the store shows it. The new smart mailbox syncs through iCloud to your other devices. Verified on macOS 27 / Mail V10 only. There is no delete tool |
+| `update_smart_mailbox` | Replace the whole definition of an existing smart mailbox (`id` from `list_smart_mailboxes`) through the same editor: name, match, both include options and every criterion. A single criterion cannot be added or removed in place. Mail also selects the smart mailbox in its sidebar (opening a viewer window and expanding the Smart Mailboxes section when needed) and puts the window back afterwards. Refused before Mail is touched: `SMART_MAILBOX_NOT_FOUND`, `SMART_MAILBOX_NAME_AMBIGUOUS` (another smart mailbox, inside a folder or not, shares the target's name), `SMART_MAILBOX_NOT_EDITABLE` (the target holds a criterion listed with `editable: false`, which replacing would drop, or it sits inside a smart mailbox folder, `in_folder: true`). Same permissions, criteria, `verified` result, iCloud sync and verified versions as `create_smart_mailbox` |
 
 </details>
 
@@ -346,7 +395,7 @@ reply_email(
 
 | Tool | Description |
 |------|-------------|
-| `check_for_new_mail` | Check for new mail |
+| `check_for_new_mail` | Ask Mail to fetch new mail explicitly in `auto`. Startup does not fetch. |
 | `synchronize_account` | Sync IMAP account |
 
 </details>
@@ -457,6 +506,8 @@ cd che-apple-mail-mcp
 swift build -c release
 ```
 
+The package has two executables: the server, `CheAppleMailMCP`, and `LiveChecksTool`, which keeps the live-check record (`docs/live-checks.csv`). SwiftPM has no default executable, so a bare `swift run` asks which one; run the server from source with `swift run CheAppleMailMCP`.
+
 ### Step 2: Configure
 
 #### For Claude Desktop
@@ -515,15 +566,16 @@ macOS grants Full Disk Access to the **responsible process** — the app that *l
 
 - **`CheAppleMailMCP --setup`** opens a small window with **live** Full Disk Access status (re-checked on a timer, flips to "Ready ✅" the moment you grant) plus an **on-demand** Automation check, and "Open Full Disk Access settings" / "Copy binary path" buttons.
 - **`CheAppleMailMCP --check-fda`** prints the status headlessly (and opens the pane when access is **denied**) — handy from a terminal or script.
+- **`CheAppleMailMCP --print-tcc-path`** prints the path of the binary, the Full Disk Access, Automation (Mail) and Accessibility states this run sees, and which compose paths they allow (direct-write draft, GUI compose, `open_mailto`) ([#817](https://github.com/PsychQuant/che-apple-mail-mcp/issues/817)). It shows no prompt, opens no settings pane and does not launch Mail. The states are the ones macOS gives to the run that printed them: Full Disk Access and Accessibility go to the process macOS holds responsible for that run, so a server started by Claude Code or Claude Desktop can see different ones; call `check_fda`, `check_automation` and `check_accessibility` through the running server to read its own. The plugin command **`/che-apple-mail-mcp:check-tcc`** runs `~/bin/CheAppleMailMCP --version --check-installs` with stdin closed, only when the bytes of that executable contain the `--check-installs` capability marker, and presents its JSON as one table with the next step per state. `--check-installs` finds both installs (the `~/bin/CheAppleMailMCP` of Claude Code and the Claude Desktop extension), does not run a symlinked `~/bin` binary, an extension that resolves outside the extensions folder, or an installed binary that lacks the capability marker (older releases would start the server instead; a declared version is only shown), re-checks the file identity of each installed binary right before running it, and runs it as `--version --print-tcc-path` in its own process group with a time limit, killing the group when it exits, times out or is interrupted. The command does not preapprove Bash. Each grant line carries the result code of the probe (for example `[mail-not-running]`, `[no-mail-data]`, `[undetermined]`), so the command can give each its own next step; it suggests changing System Settings only after the failing server itself returns the same result from `check_*`. The case with Mail closed has not been run on a real machine yet ([#819](https://github.com/PsychQuant/che-apple-mail-mcp/issues/819)).
 - The **`check_fda` MCP tool** reports the same status to Claude on demand (call it when a SQLite-only feature errors). It also makes the running server retry opening its own index reader and reports the result ([#537](https://github.com/PsychQuant/che-apple-mail-mcp/issues/537)): a granted probe is no longer taken to mean the server can use the index. If the reader was unavailable and the retry opens it, the answer says it recovered; if the probe can read the file but the server's open still fails, it shows that error and says to reconnect the server (`/mcp` in Claude Code).
 
 None of these can remove the single manual toggle (Apple puts FDA in the manual-only bucket alongside Accessibility / Screen Recording), but they make "what do I do?" obvious and give live feedback the instant you flip it on.
 
 **Upstream evidence (#310).** [Apple Developer Forums 738842](https://developer.apple.com/forums/thread/738842) includes an October 2023 script and received MIME example; its author said FB11734014 was Open then. A March 2024 reply could not reproduce on macOS 13.3.1, while a January 2025 reply reported similar symptoms on macOS 15.2. Checked September 14, 2026: this public thread does not establish the private report's current status or universal behavior across Ventura and later versions. Apple may fix the regression; reassess architecture choices against received MIME on the target version. The project continues to avoid body injection. Normal quotations of the original message in replies/forwards are separate.
 
-**Accessibility (compose, #175/#304)** — a separate grant from Full Disk Access, needed by the GUI compose paths. The reported upstream regression **FB11734014** can wrap an AppleScript-injected outgoing-message body in `<blockquote type="cite">`, which some mobile clients render as a quotation of your own text — and which the sender cannot see locally, because the wrapper's inline style has no border. Since [#304](https://github.com/PsychQuant/che-apple-mail-mcp/issues/304) **this project has removed the known body-injection trigger**: every composing tool takes its body from Mail's own editor — a `mailto:` hand-off for `compose_email` / `create_draft`, the native reply/forward verb plus paste for `reply_email` / `forward_email` — and drives save/send/attach with keyboard shortcuts, which needs **Accessibility** (System Settings → Privacy & Security → Accessibility), granted to the same responsible process as FDA (your terminal / Claude Desktop). The **`check_accessibility` MCP tool** and the `--setup` window's **Accessibility** row report the status. **Without it these tools now FAIL rather than fall back** (`forward_email` without a body writes nothing and needs no grant) — the legacy path they used to fall back to is gone, so a call that cannot run cleanly returns a named error and creates nothing. The error points at `open_mailto`, which needs no TCC grant at all (it cannot carry attachments; you save or send the window yourself). See the [canonical refusal table](.claude/rules/compose-wrapper-free.md#呼叫失敗時怎麼辦封閉九類不得依性質相似類推第十類) for the current nine input/eligibility reasons and remedies (the ninth is temporary and applies to `reply_email` only: any `attachments` is refused until [#608](https://github.com/PsychQuant/che-apple-mail-mcp/issues/608), [#534](https://github.com/PsychQuant/che-apple-mail-mcp/issues/534)). One more refusal is not a row of that table: `forward_email` with `save_as_draft: true` and no body is refused at the tool's entry, before any Mail call, as a parameter refusal ([#599](https://github.com/PsychQuant/che-apple-mail-mcp/issues/599); a bodyless draft mode is [#673](https://github.com/PsychQuant/che-apple-mail-mcp/issues/673)). For a clean body from a **non-default account**, pass `from_address`: the GUI selects it in Mail's From popup and reads the selection back, aborting rather than risk the wrong sender ([#219](https://github.com/PsychQuant/che-apple-mail-mcp/issues/219)). **Removed with the legacy path**: `format: "markdown"` / `"html"` — no path shipped today delivers rich text without the body assignment that was deleted. This is a product integration limit, not proof of impossibility ([#310](https://github.com/PsychQuant/che-apple-mail-mcp/issues/310)): [#306's July 29 experiment](https://github.com/PsychQuant/che-apple-mail-mcp/issues/306#issuecomment-5112852813) reports four rich-paste draft variants passing and the HTML combination passing in Sent and received MIME. Those ASCII probes do not establish CJK, all OS versions, or sending with every flavor; the product still accepts only plain; [#308](https://github.com/PsychQuant/che-apple-mail-mcp/issues/308) / [#309](https://github.com/PsychQuant/che-apple-mail-mcp/issues/309) are alternatives, the `require_wrapper_free` and `sanitize_links` parameters, and the `CHE_MAIL_DISABLE_MAILTO_COMPOSE` / `CHE_MAIL_DISABLE_PASTE_REPLY` escape hatches. Two capabilities go with them, stated plainly: composing **without a visible window** (the hatches' original purpose) is no longer possible, and `compose_email` can no longer **send** to `Name <addr>` — use `create_draft` and send the draft yourself.
+**Accessibility (compose, #175/#304)** — a separate grant from Full Disk Access, needed by the GUI compose paths. The reported upstream regression **FB11734014** can wrap an AppleScript-injected outgoing-message body in `<blockquote type="cite">`, which some mobile clients render as a quotation of your own text — and which the sender cannot see locally, because the wrapper's inline style has no border. Since [#304](https://github.com/PsychQuant/che-apple-mail-mcp/issues/304) **this project has removed the known body-injection trigger**: every composing tool takes its body from Mail's own editor, except the two `create_draft` paths that compose the message themselves (`transport: "imap"` and the opt-in direct write below) — a `mailto:` hand-off for `compose_email` / `create_draft`, the native reply/forward verb plus paste for `reply_email` / `forward_email` — and drives save/send/attach with keyboard shortcuts, which needs **Accessibility** (System Settings → Privacy & Security → Accessibility), granted to the same responsible process as FDA (your terminal / Claude Desktop). The **`check_accessibility` MCP tool** and the `--setup` window's **Accessibility** row report the status. **Without it these tools now FAIL rather than fall back** (`forward_email` without a body writes nothing and needs no grant) — the legacy path they used to fall back to is gone, so a call that cannot run cleanly returns a named error and creates nothing. The error points at `open_mailto`, which needs no TCC grant at all (it cannot carry attachments; you save or send the window yourself). See the [canonical refusal table](.claude/rules/compose-wrapper-free.md#呼叫失敗時怎麼辦封閉九類不得依性質相似類推第十類) for the current nine input/eligibility reasons and remedies (the ninth is temporary and applies to `reply_email` only: any `attachments` is refused until [#608](https://github.com/PsychQuant/che-apple-mail-mcp/issues/608), [#534](https://github.com/PsychQuant/che-apple-mail-mcp/issues/534)). One more refusal is not a row of that table: `forward_email` with `save_as_draft: true` and no body is refused at the tool's entry, before any Mail call, as a parameter refusal ([#599](https://github.com/PsychQuant/che-apple-mail-mcp/issues/599); a bodyless draft mode is [#673](https://github.com/PsychQuant/che-apple-mail-mcp/issues/673)). For a clean body from a **non-default account**, pass `from_address`: the GUI selects it in Mail's From popup and reads the selection back, aborting rather than risk the wrong sender ([#219](https://github.com/PsychQuant/che-apple-mail-mcp/issues/219)). **Removed with the legacy path**: `format: "markdown"` / `"html"` on Mail's editor. `create_draft` alone still writes them, by composing the message itself: with explicit `transport: "imap"`, or with the opt-in direct write ([#477](https://github.com/PsychQuant/che-apple-mail-mcp/issues/477)), which fails instead of falling back to the editor. This is a product integration limit, not proof of impossibility ([#310](https://github.com/PsychQuant/che-apple-mail-mcp/issues/310)): [#306's July 29 experiment](https://github.com/PsychQuant/che-apple-mail-mcp/issues/306#issuecomment-5112852813) reports four rich-paste draft variants passing and the HTML combination passing in Sent and received MIME. Those ASCII probes do not establish CJK, all OS versions, or sending with every flavor; Mail's editor still gets only plain; [#308](https://github.com/PsychQuant/che-apple-mail-mcp/issues/308) / [#309](https://github.com/PsychQuant/che-apple-mail-mcp/issues/309) are alternatives, the `require_wrapper_free` and `sanitize_links` parameters, and the `CHE_MAIL_DISABLE_MAILTO_COMPOSE` / `CHE_MAIL_DISABLE_PASTE_REPLY` escape hatches. Two capabilities go with them, stated plainly: composing **without a visible window** (the hatches' original purpose) is no longer possible through Mail's editor (`transport: "imap"` and the opt-in direct write below open no window), and `compose_email` can no longer **send** to `Name <addr>` — use `create_draft` and send the draft yourself.
 
-**One exception, opt-in and experimental**: with `CHE_MAIL_EXPERIMENTAL_DIRECT_DRAFT=1`, a `create_draft` call that meets every condition of the direct-write path (the two closed lists in the `message-composition` spec, *Requirement: Direct-write draft path*) writes the draft straight into Mail's store ([#472](https://github.com/PsychQuant/che-apple-mail-mcp/issues/472) / [#475](https://github.com/PsychQuant/che-apple-mail-mcp/issues/475)). That path opens no window and needs no Accessibility; it needs Full Disk Access and Automation. Any call that fails a condition takes the GUI path above, with everything said there. It also has no `mailto:` length limit (#388): a body over the GUI path's 8000 encoded characters is written as is.
+**One exception, opt-in and experimental**: with `CHE_MAIL_EXPERIMENTAL_DIRECT_DRAFT=1`, a `create_draft` call that meets every condition of the direct-write path (the two closed lists in the `message-composition` spec, *Requirement: Direct-write draft path*) writes the draft straight into Mail's store ([#472](https://github.com/PsychQuant/che-apple-mail-mcp/issues/472) / [#475](https://github.com/PsychQuant/che-apple-mail-mcp/issues/475)). That path opens no window and needs no Accessibility; it needs Full Disk Access and Automation. A plain call that fails a condition takes the GUI path above, with everything said there; a `markdown` or `html` call that fails one returns an error naming the reason and never opens Mail's editor ([#477](https://github.com/PsychQuant/che-apple-mail-mcp/issues/477)). This has not run against a real Mail store yet ([#480](https://github.com/PsychQuant/che-apple-mail-mcp/issues/480)). It also has no `mailto:` length limit (#388): a plain body over the GUI path's 8000 encoded characters is written as is, and a `markdown` or `html` body may hold up to 5,000,000 octets.
 
 ### Automation TCC (-1743) and the zero-TCC escape hatch
 
@@ -604,7 +656,7 @@ claude
 
 ### SQLite + .emlx fast path
 
-Most read tools prefer Apple Mail's local Envelope Index (SQLite) and on-disk `.emlx` message files over AppleScript IPC, with transparent AppleScript fallback when the SQLite path can't satisfy a request:
+Path 0 reads Apple Mail's local Envelope Index (SQLite) and on-disk `.emlx` files first. This table describes Mail fallbacks in `auto`. In `never` the server returns the available local result or reports the missing data.
 
 | Tool | SQLite/.emlx path | AppleScript fallback |
 |------|------------------|----------------------|
@@ -612,10 +664,14 @@ Most read tools prefer Apple Mail's local Envelope Index (SQLite) and on-disk `.
 | `get_emails_batch` | ✓ (per item) | ✓ (per item) |
 | `get_email_headers` | ✓ | ✓ on any error |
 | `get_email_source` | ✓ | ✓ on any error |
-| `search_emails` | ✓ (with `include_message_id`: one bounded `.emlx` header read per row) | ✓ when reader unavailable (never carries `message_id`) |
-| `list_attachments` | ✓ | ✓ on any error |
+| `search_emails` | ✓ (with `include_message_id`: one bounded `.emlx` header read per row) | Full projection only, without `message_id` |
+| `list_attachments` | ✓ | On index failure. If `.emlx` validation fails, returns unvalidated index metadata. |
 | `save_attachment` | ✓ | ✓ on extraction errors; destination errors are terminal ([#402](https://github.com/PsychQuant/che-apple-mail-mcp/issues/402)) |
 | `get_email_metadata` | ✓ | ✓ on any error (since [#71](https://github.com/PsychQuant/che-apple-mail-mcp/issues/71)) |
+| `list_smart_mailboxes` | ✓ (Mail's `SyncedSmartMailboxes.plist`, not the index) | none: Mail's AppleScript has no smart mailboxes; an unreadable store is `SMART_MAILBOX_STORE_UNREADABLE` |
+| `list_smart_mailbox_messages` | ✓ (the definition as an Envelope Index query) | none: a smart mailbox that cannot be evaluated fails with a named error. Short AppleScript questions only establish which mailboxes are junk, trash and sent |
+
+`create_smart_mailbox` and `update_smart_mailbox` are writes, so they go through Mail: they fill Mail's own smart mailbox editor through Accessibility (Mail stays in the background when another app is in front; the editor is visible while it is filled) and never write the plist. In live runs an update took about 4 to 17 s for one to eight criteria on macOS 27 / Mail V10, the only versions these two tools were verified on; the change syncs through iCloud. They refuse with `MAIL_BUSY` while Mail has an open window that is not a plain viewer window (a message being written, a message window, settings, or a sheet), and they send no keyboard events. Afterwards they read the plist back directly to report `verified`.
 
 `classify_emails` uses the Envelope Index to locate each message but reads its source through AppleScript on purpose: the preview, the refresh before a move and the final native comparison must use the same representation as Mail's own `source` (a sanctioned exception in `.claude/rules/r-must-direct-db.md`, #356). A batch of up to 200 such reads has not been measured; use smaller batches for slow sources.
 
@@ -629,25 +685,22 @@ The fast path requires:
 - Apple Mail's local store at `~/Library/Mail/V10/...`
 - Message has been synced to local `.emlx` storage
 
-### EWS / Exchange accounts intentionally bypass the fast path
+### Exchange accounts and incomplete local mail
 
-Exchange (EWS) accounts in Apple Mail **do not materialize `.emlx` files** — message bodies live on the server and are fetched on demand. For these accounts, all 8 read tools (including `get_email_metadata` since [#71](https://github.com/PsychQuant/che-apple-mail-mcp/issues/71)) transparently degrade to AppleScript IPC (which is correct but slower). Symptoms:
-
-- A bulk fetch of 500 EWS messages will be noticeably slower than 500 IMAP/Gmail messages
-- This is **not a bug** — it's an Apple Mail storage architecture constraint (see [#9](https://github.com/PsychQuant/che-apple-mail-mcp/issues/9))
+Exchange (EWS) accounts can lack a usable local address or `.emlx` file ([#9](https://github.com/PsychQuant/che-apple-mail-mcp/issues/9)). In `auto` a supported Mail fallback can retrieve missing information. This can slow down batch reads. In `never` a local lookup cannot materialize a missing body. Use a configured-address listing in `auto` if the primary address is unknown.
 
 ### Diagnosing fast-path bypass
 
 When the fast path fails for a non-EWS account, the failure is logged to stderr (since [#69](https://github.com/PsychQuant/che-apple-mail-mcp/issues/69)). Run the binary in a terminal and watch stderr to distinguish:
 
-- `EnvelopeIndexReader init failed: ...` — DB unreachable when the server started (commonly: Full Disk Access missing). It is not final ([#537](https://github.com/PsychQuant/che-apple-mail-mcp/issues/537)): until the index opens, read tools use AppleScript; a read tool that runs at least 30 s after the last attempt tries to open it again, and `check_fda` retries at once.
+- `EnvelopeIndexReader init failed: ...` — DB unreachable when the server started (commonly: Full Disk Access missing). It is not final ([#537](https://github.com/PsychQuant/che-apple-mail-mcp/issues/537)): an index-dependent read retries at least 30 seconds after the last attempt. `check_fda` retries immediately.
 - `EnvelopeIndexReader retry failed: ...` — a retry did not open it. A retry that fails exactly as before is not logged again, so a setup without Mail (for example Exchange only) logs this once, not every 30 s. `... (requested by check_fda)` marks a retry you asked for; those are always logged.
 - `EnvelopeIndexReader retry recovered ...` — the index opened after an earlier failure; read tools use the SQLite fast path again from the next call.
 - `SQLite get_email fast path failed for rowId=N: ...` — per-message failure (e.g., `.partial.emlx` only, malformed MIME, file not yet synced)
 
 The first three lines end with `FDA probe: <result> (errno N)`. It is the plain `fopen` check `check_fda` uses, recorded at the moment of the SQLite failure, so the two can be compared: `denied` or `no-mail-data` means the file itself was refused or missing; `granted` next to a failed open means the probe and the SQLite open disagree (please report it with the log line). Note that retrying cannot fix an open that keeps failing for a reason outside the server, such as a grant that is still missing.
 
-Both cases transparently fall through to AppleScript with `... falling through to AppleScript` in the log line, so behavior is preserved while observability is restored.
+A diagnostic that says `falling through to AppleScript` indicates that the `auto` fallback was selected. `never` suppresses the fallback and reports a local limitation to the caller.
 
 ---
 
@@ -718,7 +771,7 @@ The surface has since expanded beyond the #104 set:
 - **[#179](https://github.com/PsychQuant/che-apple-mail-mcp/issues/179)** — `get_special_mailboxes` accepts `account_id` / `account_name` for per-account special-mailbox real names.
 - **[#191](https://github.com/PsychQuant/che-apple-mail-mcp/issues/191)** — the account-level action tools `check_for_new_mail` and `synchronize_account` gained the `account_id` escape hatch (`synchronize_account` accepts `account_id` alone).
 
-Still **not** covered by `account_id` (tracked): `get_account_info` / `list_mailboxes` ([#202](https://github.com/PsychQuant/che-apple-mail-mcp/issues/202)).
+`get_account_info` and `list_mailboxes` also accept `account_id` ([#202](https://github.com/PsychQuant/che-apple-mail-mcp/issues/202)). An explicit UUID takes precedence over the name.
 
 `compose_email` / `create_draft` do **not** exhibit the display_name-collision defect — they `make new outgoing message` rather than referencing existing mail by account, so they never emit an `account "<display_name>"` selector. Multi-account sender selection is now available via the optional `from_address` parameter ([#131](https://github.com/PsychQuant/che-apple-mail-mcp/issues/131)) — pass any one of your configured Mail.app email addresses (`"alice@example.com"` or RFC 5322 form `"Alice <alice@example.com>"`) to set the `sender` of the outgoing message; omit to use Mail.app's default account. Use `list_accounts` to discover the addresses configured on the running Mac.
 
@@ -845,9 +898,57 @@ read-time observation, not a durable message identity. Consumer adoption
 (including the archive-mail default exclusion tracked by plugins#127) remains
 explicit.
 
+## Local readers and verified server operations
+
+Both address helpers parse a single mailbox in Swift. Signature, rule and SMTP queries read recognized local Mail files first. Missing files, conflicting stores or an unsupported layout allow a Mail fallback in `auto` and produce a named error in `never`. The local app version is available independently of Mail. Dynamic activity and fetch settings are null when unavailable.
+
+### Roles and smart mailboxes
+
+To read special mailboxes and drafts while Mail is closed, put the account UUID and exact path components in `~/.claude/.mail/mailbox-roles.json`. Replace the sample identifiers with the values returned by `list_accounts` and `list_mailboxes`.
+
+```json
+{
+  "version": 1,
+  "accounts": {
+    "11111111-1111-4111-8111-111111111111": {
+      "inbox": ["INBOX"], "drafts": ["Drafts"],
+      "sent": ["Parent", "Sent"], "trash": ["Trash"], "junk": ["Junk"]
+    }
+  }
+}
+```
+
+Each role must resolve to a unique indexed path in that account. Configured results carry `source: "configured"`. This file never authorizes a write. For smart mailboxes, use the ID from `list_smart_mailboxes` with `list_smart_mailbox_messages`. The default limit is 50, with a range of 1–500. The query excludes Junk and, depending on the definition, Sent and Trash. It returns no partial results for unsupported criteria (`SMART_MAILBOX_NOT_EVALUABLE`) or unverifiable exclusions (`SMART_MAILBOX_EXCLUSIONS_UNRESOLVED`).
+
+### Explicit IMAP changes
+
+Check that the running server lists `transport` for the tool in `tools/list`. Older versions may ignore the field. Omitting it or passing `"mail"` keeps the original Mail operation. Configure direct transport below before selecting `"imap"`. Example arguments for `mark_read` follow.
+
+```json
+{
+  "transport": "imap", "account_name": "owner@example.invalid",
+  "account_id": "11111111-1111-4111-8111-111111111111",
+  "mailbox": "INBOX", "id": "42", "read": true,
+  "expected_message_id": "<one@example.invalid>"
+}
+```
+
+- Use the configured account address for `account_name`. The server resolves the local row `id` and checks the account, exact mailbox, UID, UIDVALIDITY and Message-ID. Optionally pin the expected Message-ID with `expected_message_id`. If the identity is stale, synchronize and search again.
+- For `flag_email` supply the boolean `flagged`. For either flag tool, a new server draft can be selected by passing the complete `appended` response with `uid`, `uid_validity`, `message_id` and `mailbox` as `draft_receipt`. Supply the matching `account_id`, `account_name` and `mailbox`. Omit both `id` and `expected_message_id`. The tool verifies the drafts mailbox and the stored Draft flag.
+- For `move_email` and `copy_email`, use `from_mailbox` and `to_mailbox` within one account. The tool refuses a destination already containing the same Message-ID. `delete_email` only moves the message to a uniquely server-marked Trash mailbox. Copy requires UIDPLUS. Moves also require native MOVE. No mailbox-wide expunge is used.
+- `confirmed` means the server state was read back. `unchanged` means the requested flag was already set as requested. `IMAP_REFUSED` means an identity or capability check stopped the write. An `unknown` outcome after dispatch requires independent reconciliation before any retry. Local data catches up when Mail syncs.
+
+Seen and Flagged transitions were verified on a self-addressed iCloud draft. Transfers and trash have only been tested with stand-ins. See the [local write experiment](docs/path0-write-evidence.md).
+
+### MIME drafts
+
+Use `create_draft` with `transport: "imap"`, either a configured `account_id` or a unique `from_address`, an array `to`, `subject` and `body`. Optional fields include `cc`, `bcc`, `from_name`, `attachments` and `reply_to_message_id`. The reply headers never add recipients. Omit `signature` or use `{"mode":"none"}`.
+
+The default is plain text. HTML and inline Markdown produce a plain alternative as well. Limits are 100 recipients, 50 attachments, 10 MiB per file and 15 MiB of raw attachments in total. Use absolute paths to downloaded regular files that pass the outgoing attachment policy. Symbolic and hard links are refused. Creating a draft uses IMAP only. After reviewing it, call `send_draft` separately with the returned `message_id`.
+
 ## Direct transport (send_draft, append_draft)
 
-> **Not yet run against a real mail server.** Until the result is recorded on
+> **`send_draft` has no live SMTP verification.** Until the result is recorded on
 > [#742](https://github.com/PsychQuant/che-apple-mail-mcp/issues/742), treat every outcome as unverified.
 
 `send_draft` sends one draft that already exists in the server's drafts mailbox over SMTP, without Mail
@@ -862,8 +963,9 @@ It works only for accounts listed in `~/.claude/.mail/direct-transport.json`; an
 no Mail path is used instead.
 
 `append_draft` ([#744](https://github.com/PsychQuant/che-apple-mail-mcp/issues/744)) creates a new plain-text
-draft in the same accounts' drafts mailbox over IMAP, also without Mail. It has **not yet been run against a
-real mail server** either. It takes `to`, `cc`, `bcc` (bare addresses such as `name@example.com`, at least one in all), `subject`, `body`
+draft in the same accounts' drafts mailbox over IMAP, also without Mail. A [live iCloud pilot](docs/path0-write-evidence.md)
+exercised the underlying `AppendDraftFlow` on three self-addressed drafts. The full MCP call still needs live verification.
+It takes `to`, `cc`, `bcc` (bare addresses such as `name@example.com`, at least one in all), `subject`, `body`
 and an optional `from_name`, and builds the whole message itself: one `text/plain` part in UTF-8 with a new
 Message-ID. That is not the layout Mail gives its own drafts, so `send_draft` can submit it as stored
 ([#745](https://github.com/PsychQuant/che-apple-mail-mcp/issues/745) describes what goes wrong with a draft
@@ -938,19 +1040,9 @@ This Makefile wiring does not itself add a GitHub Actions workflow.
 
 ### Export identity cache
 
-Batch export uses Mail's configured account address lists, including EWS and
-configured send-from aliases, through a memory-only 300-second cache. Concurrent
-refreshes share one metadata operation; failures back off for 60 seconds. The
-caller wait budget is five seconds, including time queued behind other Mail work.
-A late refresh can populate the cache for the next call. No per-message Apple
-Event or address-cache file is added.
+Both export names use an existing identity snapshot only while it is younger than 300 seconds. A cold or expired cache uses the local primary addresses immediately, even during another caller's refresh. With local evidence alone the manifest reports `identity_complete: false` and each written item reports `direction_inferred: true`.
 
-Set `opts.refresh_identity: true` after changing aliases to bypass the cached
-result/backoff; it joins an update already in progress. Refresh requires Mail to
-be running and an existing Automation grant. It does not request a new grant.
-Unavailable metadata preserves the SQLite-primary fallback but marks its direction
-as inferred. Partial native metadata supports known positive matches; non-matches
-need a complete snapshot and a represented account to be confident.
+To include configured aliases and Exchange addresses in `auto`, set `opts.refresh_identity: true` on a batch. This requires running Mail and an existing Automation grant. Concurrent refreshes share one request with a five-second wait budget. A late result can populate the in-memory cache. Explicit refresh bypasses the cache and failure backoff. No address list is written to disk. `never` refuses the option before creating output files.
 
 The manifest reports `identity_source` (`mail_account_cache` or
 `sqlite_primary_fallback`), `identity_complete`, and `identity_cache_age_seconds`

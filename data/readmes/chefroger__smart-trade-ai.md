@@ -8,11 +8,11 @@
 
 [中文](README.md) | [English](README.en.md)
 
-> 本地运行 · 数据不出电脑。安装需稳定访问 GitHub；AI 生成内容仅供参考，关键决策请自行核实（详见[安装前须知](#安装前须知)）。
+> 业务资料默认保存在本地电脑；使用 AI 分析时，仅将当前任务所需内容发送至 DeepSeek API 处理（如配置了 Tavily Key，联网搜索查询也会发往 Tavily）。安装需稳定访问 GitHub；AI 生成内容仅供参考，关键决策请自行核实（详见[安装前须知](#安装前须知)）。
 
 <div align="center">
   <h3>外贸业务员的 AI 助手</h3>
-  <p>在本地运行，数据留在自己电脑里</p>
+  <p>业务资料默认保存在本地电脑，AI 分析仅将当前任务所需内容发往 DeepSeek API</p>
 </div>
 
 **写开发信、查客户背景、维护 B2B 平台——这些重复劳动，这个工具帮你 10 分钟搞定。界面支持中英双语切换，也适合外籍同事或海外团队使用。**
@@ -132,12 +132,12 @@ Trade 已内置 **DeepSeek Search / Fetch** 作为默认联网搜索后端（未
 
 | 环境变量 | 作用 | 不配置时 |
 |---|---|---|
-| `TRADE_CONTACT_EMAIL` | SEC EDGAR 要求请求 UA 带真实联系邮箱 | 用项目维护者邮箱，SEC 可能拒绝请求 |
+| `TRADE_CONTACT_EMAIL` | SEC EDGAR 要求请求 UA 带真实联系邮箱 | 未配置或格式不合法时 EDGAR 层跳过（skipped） |
 | `GITHUB_TOKEN` | GitHub 公开资料查询配额 | 匿名 60 次/小时 |
 | `CERTSPOTTER_TOKEN` | 证书透明度查询配额 | 匿名严格限流，自动回退 crt.sh |
 
 配置方法：写进 Hermes 的环境文件 `~/.hermes/.env`（每行 `KEY=value`），重启 Trade 生效。
-这些变量只在本机进程内使用，不会上传到任何地方。
+Trade 是纯单机软件，没有开发者服务器，不会向开发者发送任何数据；执行背调时，上述变量仅按各公开数据源接口要求随请求直接发往对应服务商（如 SEC / GitHub / CertSpotter）。
 
 ### AI 输出仅供参考
 
@@ -398,9 +398,9 @@ $TradeHome\venv\Scripts\python.exe server.py
 
 ## 数据安全
 
-- **业务数据默认存储在本地**（`~/.trade/`），不上传任何服务器
-- 如使用 **Ollama 等本地模型**，可实现完整本地运行，数据完全不出电脑
-- 如使用 **DeepSeek 等云端 LLM**，用户输入和必要上下文会发送至所选服务商——不包含客户身份信息
+- **业务数据默认存储在本地**（`~/.trade/`）；使用 AI 分析时，仅将当前任务所需内容发送至 DeepSeek API（如配置了 Tavily Key，联网搜索查询词也会发往 Tavily）
+- 如使用 **Ollama 等本地模型**且不触发联网搜索或外部背调数据源，可实现对话与分析全程本地运行；若同时使用联网搜索（DeepSeek Search / Tavily）或外部背调数据源，对应查询仍会发往相应服务商
+- 如使用 **DeepSeek 等云端 LLM**，用户输入和当前任务所需上下文会发送至所选服务商
 - 多公司数据隔离（`X-Company-ID` header）
 - 绑定 `127.0.0.1`，仅本机浏览器可访问；即使改用 `--host 0.0.0.0`，会话凭据也只下发给本机（见下方网络暴露警告）
 - **升级前自动备份数据库**到 `~/.trade/backups/`
@@ -423,7 +423,7 @@ $TradeHome\venv\Scripts\python.exe server.py
 
 - **AI 引擎**: [Hermes Agent](https://github.com/NousResearch/hermes-agent)（MIT 开源）
 - **后端**: FastAPI + SQLite + uvicorn
-- **前端**: 原生 JavaScript SPA（`static/trade_chat.{html,css}` + `static/js/` 15 个模块化脚本，零构建工具依赖）
+- **前端**: 原生 JavaScript SPA（`static/trade_chat.{html,css}` + `static/js/` 16 个模块化脚本，零构建工具依赖）
 - **LLM**: 推荐 `deepseek-flash`；兼容 OpenAI / Anthropic / GLM / Kimi / Ollama 等
 - **文档解析**: 硬依赖 `firecrawl-anydoc` + `pypdfium2`；PyMuPDF / python-docx / openpyxl / python-pptx 为可选 `[docs]` extra
 
@@ -433,20 +433,22 @@ $TradeHome\venv\Scripts\python.exe server.py
 
 ```
 trade/                     B2B 业务层
-├── api/                   FastAPI 路由（27 个路由模块：客户/供应商/询价/采购/订单/背调/邮箱/用量/迁移/系统等）
+├── api/                   FastAPI 路由（客户/供应商/询价/采购/订单/背调/邮箱/用量/迁移/Copilot 等）
 ├── osint/                 客户背调与离线制裁/UFLPA 筛查模块（6 层检测）
 ├── company/transfer/      单公司数据打包导出/导入（跨电脑迁移）
 ├── skill_router.py        Skill 自动匹配引擎
 ├── skill_registry.py      45 个 skill 注册表（纯数据）
 ├── bootstrap.py           启动引导（Hermes 版本检查、env 加载、Skills 同步）
 ├── app.py                 FastAPI app factory
-└── ... + 61 个顶层业务模块
+├── copilot/               桌面快捷键、上下文捕获与回复草稿
+└── supplier.py / rfq.py / purchase.py   供应商、询价与采购
 
-skills/                    45 个 skill（42 个 b2b-* + 2 个 auto-* + 1 个 chat-memory）
-static/                    前端 SPA（HTML/CSS + static/js/ 15 个模块）
-tests/                     Python 测试（172 个文件，3,350+ 用例）
-tests_js/                  前端测试（49 个文件，256 用例；node:test 零依赖，CI 自动执行）
-server.py                  FastAPI 入口
+skills/                    45 个技能定义，默认安装 44 个（auto-smtp-email 已停用）
+static/                    SPA 入口 trade_chat.html，样式 trade_chat.css，逻辑在 js/ 下
+tests/                     Python 测试（194 个 test_*.py 文件）
+tests_js/                  前端测试（54 个 *.test.js 文件，使用 node:test）
+tests_e2e/                 浏览器冒烟测试（Playwright 和 Chromium）
+server.py / tradewin.py    Web 与桌面应用入口
 ```
 
 ---
@@ -457,6 +459,7 @@ server.py                  FastAPI 入口
 pip install -e ".[dev,docs]"
 python -m pytest tests/ -v                  # Python 测试
 node --test "tests_js/**/*.test.js"         # 前端工具函数测试（零依赖，需 Node）
+python -m pytest tests_e2e/ -v              # 需另装 Playwright 和 Chromium
 ruff check trade/ server.py                 # 代码检查
 ```
 

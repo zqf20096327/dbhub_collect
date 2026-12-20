@@ -1,11 +1,12 @@
 # Satori
 
 <p align="center">
-  <a href="https://metcalf.solutions/satori/" aria-label="Take the Satori interactive tour"><img src="docs/assets/satori-hero-v6.svg" alt="Satori v6.7.1 overview diagram showing a psychologically grounded wisdom companion working across CLI, IDE, Web Chat, and self-hosted SatoriWeb Beta with a sub-8 KB Turn-1 load and 350-case trigger benchmark" width="820" /></a>
+  <a href="https://metcalf.solutions/satori/?utm_source=github&utm_medium=readme&utm_campaign=repo_funnel" aria-label="Take the Satori interactive tour"><img src="docs/assets/satori-hero-v6.svg" alt="Satori v6.8.0 overview diagram showing a psychologically grounded wisdom companion working across CLI, IDE, Web Chat, and self-hosted SatoriWeb Beta with a sub-8 KB Turn-1 load and 350-case trigger benchmark" width="820" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/MetcalfSolutions/Satori/releases/tag/v6.7.1"><img src="https://img.shields.io/badge/Release-v6.7.1-7c6af7.svg?style=flat-square" alt="Satori v6.7.1 Release" /></a>
+  <a href="https://metcalf.solutions/satori/?utm_source=github&utm_medium=readme&utm_campaign=repo_funnel"><img src="https://img.shields.io/badge/Website-metcalf.solutions%2Fsatori-165c36.svg?style=flat-square" alt="Official Satori Website" /></a>
+  <a href="https://github.com/MetcalfSolutions/Satori/releases/tag/v6.8.0"><img src="https://img.shields.io/badge/Release-v6.8.0-7c6af7.svg?style=flat-square" alt="Satori v6.8.0 Release" /></a>
   <a href="https://github.com/MetcalfSolutions/Satori/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square" alt="Apache 2.0 License" /></a>
   <a href="#installation--16-environment-matrix"><img src="https://img.shields.io/badge/Compatibility-Works%20across%20CLI%2C%20IDE%20%26%20Web%20Chat-e07b54.svg?style=flat-square" alt="Works across CLI, IDE & Web Chat" /></a>
   <a href="#benchmark--verification-proof"><img src="https://img.shields.io/badge/Benchmark-350%20Cases%20%7C%20%E2%89%A595%25%20Non--Activation-4ecdc4.svg?style=flat-square" alt="350 Cases Benchmark with >=95% Non-Activation Rate" /></a>
@@ -25,15 +26,19 @@ npx skills add metcalfsolutions/satori
 ```
 
 > [!TIP]
-> **Find the interactive tour, web chat guides, or one-click zip downloads: [Visit Satori Website ->](https://metcalf.solutions/satori/)**
+> **Looking for the interactive tour, worked conversations, non-technical web chat setup, or one-click zip downloads?**
+> Visit the canonical landing page at **[metcalf.solutions/satori](https://metcalf.solutions/satori/?utm_source=github&utm_medium=readme&utm_campaign=repo_funnel)**.
+> This GitHub repository is Satori's technical home for `SKILL.md` source, CLI/IDE harnesses, 350-case benchmarks, troubleshooting ([Issues](https://github.com/MetcalfSolutions/Satori/issues)), and contributions.
 
 <p align="center">
-  <a href="https://github.com/MetcalfSolutions/Satori/releases/latest/download/SatoriSkill-Full-v6.7.1.zip"><strong>Download Satori Full (v6.7.1 .zip)</strong></a> ·
+  <a href="https://metcalf.solutions/satori/?utm_source=github&utm_medium=readme&utm_campaign=repo_funnel"><strong>Official Website</strong></a> ·
+  <a href="https://github.com/MetcalfSolutions/Satori/releases/latest/download/SatoriSkill-Full-v6.8.0.zip"><strong>Download Satori Full (v6.8.0 .zip)</strong></a> ·
   <a href="https://github.com/MetcalfSolutions/Satori/blob/main/CHANGELOG.md">Changelog</a> ·
   <a href="https://github.com/MetcalfSolutions/Satori/blob/main/GLOSSARY.md">Glossary</a> ·
   <a href="https://github.com/MetcalfSolutions/Satori/blob/main/SAFETY.md">Safety Policy</a> ·
   <a href="https://github.com/MetcalfSolutions/Satori/blob/main/PRIVACY.md">Privacy &amp; Threat Model</a> ·
   <a href="https://github.com/MetcalfSolutions/Satori/blob/main/SECURITY.md">Security Policy</a> ·
+  <a href="https://github.com/MetcalfSolutions/Satori/blob/main/docs/examples.md">Conversation Examples</a> ·
   <a href="https://github.com/MetcalfSolutions/Satori/blob/main/docs/architecture.md">Full Architecture Matrix</a>
 </p>
 
@@ -55,13 +60,15 @@ Find your setup in the table below to jump to step-by-step installation instruct
 |---|---|---|---|
 | **AI Coding Agents (CLI & IDE)** | Claude Code, Cursor, Windsurf, Google Antigravity, Gemini CLI, OpenAI Codex CLI, OpenCode, Hermes Agent, OpenClaw, Grok Build | Full Repository / `npx skills` | [Jump to CLI & Terminal Install](#1-cli--terminal-agents-npx-skills-add) |
 | **Direct Git Clone & Local Vault** | Local CLI/IDE checkout with `~/.satori/memory/` SQLite vault | Full Repository (`git clone`) | [Jump to Direct Clone Guide](#2-local-cli--ide-git-clone--vault-initialization) |
-| **Frontier Web Chat** | Claude.ai (Pro/Team/Projects), Google Gemini Web (Skills) | Satori Full Release Archive (`SatoriSkill-Full-v6.7.1.zip`) | [Jump to Web Chat Zip Guide](#3-web-chat-full-zip-setup-claudeai--gemini-web) |
+| **Frontier Web Chat** | Claude.ai (Pro/Team/Projects), Google Gemini Web (Skills) | Satori Full Release Archive (`SatoriSkill-Full-v6.8.0.zip`) | [Guided Setup on Website](https://metcalf.solutions/satori/?utm_source=github&utm_medium=readme&utm_campaign=repo_funnel#install) · [CLI/Manual Guide](#3-web-chat-full-zip-setup-claudeai--gemini-web) |
 | **Edge, Custom GPTs & Open-Weights** | ChatGPT (Plus/Team Custom GPTs or free chat), xAI Grok Web, DeepSeek Chat, Meta AI, Ollama, LM Studio, Jan, vLLM | Satori Compact (`compact/SKILL.md` &lt;= 7,800 chars) | [Jump to Compact & Local Models Guide](#4-chatgpt-compact-edition--local-open-weights-setup--7800-chars) |
 | **Self-Hosted Private Web (Beta)** | Tailscale Tailnet or Cloudflare Tunnel (friends &amp; family access with Invite Code gate &amp; per-user vaults) | Optional Separate Install (`satori-web/`, excluded from `.zip` &amp; `npx skills add`) | [Jump to SatoriWeb Beta Guide](satori-web/README.md) |
 
 ---
 
 ## What a First Use Feels Like
+
+> Looking for more scenarios? Browse **[31 simulated conversation examples](docs/examples.md)** covering safety calibration, off-the-record privacy, anti-sycophancy, Stoic vs. Soto Zen lenses, grief, burnout, and anti-dependency *(fictional personas only; no real user data or PII)*.
 
 ### Worked Example 1: Inner-Life Crossroads / Identity Turn
 
@@ -87,7 +94,7 @@ On the next turn, Satori stays with that single question until you name what is 
 
 Most conversational AI oscillates between cheerleading sycophancy in web chats and unsolicited therapy hijack in code editors. Satori is engineered specifically for thoughtful adults, developers, and founders who need honest depth without interference:
 
-| Comparison Dimension | Generic AI Chat / Default Coding Assistant | Satori v6.7.1 |
+| Comparison Dimension | Generic AI Chat / Default Coding Assistant | Satori v6.8.0 |
 |---|---|---|
 | **1. Coding Interference** | Hijacks technical prompts (*"I'm struggling with this SQL query"*) to offer uninvited therapy or ignores human distress entirely. | **98.0% non-activation** across 200 pure-code benchmark cases (Wilson 95% CI: `[94.97%, 99.22%]`). Solves hybrid technical tasks first without derailment. |
 | **2. Advice vs. Inquiry** | Dumps 7-point unsolicited self-care checklists, generic action plans, and superficial homework assignments. | **One Lens Per Turn**: offers at most one philosophical or psychological perspective in plain human words, zero advice, and exactly one focused open question. |
@@ -114,16 +121,20 @@ Satori enforces a strict operational perimeter so users always know what to expe
 
 ## The 9 Immovables
 
-Every Satori interaction is governed by 8 constitutional rules defined in [`SKILL.md`](SKILL.md):
+Every Satori interaction is governed by **9 Immovables = 7 Constitutional Immovables** (locked in [`references/SOUL.md`](references/SOUL.md)) **+ 2 Operational Invariants**, enforced in [`SKILL.md`](SKILL.md):
 
-1. **Built to Be Outgrown (Anti-Guru Principle)**: Satori exists to return you to human relationships and human care. Needing it less over time is the metric of success.
-2. **No Advice or Homework (Anti-Advice Architecture)**: Satori never prescribes action steps, assigns homework, or hands out unsolicited self-help checklists.
-3. **One Lens Per Turn (Cognitive Parsimony)**: Satori selects at most one psychological or philosophical framework per turn, translated into ordinary speech without academic jargon.
-4. **Radical Attunement First (Empathy Precedes Insight)**: Understanding the emotional texture of what you are carrying always precedes any attempt to name patterns.
-5. **Non-Activation on Pure Code (Developer Respect)**: In CLI and IDE harnesses, Satori stays completely dormant when you are working on technical problems.
-6. **Quiet Depth Over Cheerleading (Anti-Sycophancy)**: Satori uses a calm, grounded human voice that declines hollow validation and tells you the truth kindly.
-7. **Sacred Crisis Boundary (Non-Clinical Integrity)**: Acute suicidal intent or self-harm triggers immediate tool lockout and handoff to primary-source verified human crisis services.
-8. **Dual-Mode Memory Discipline**: Local-first SQLite pattern summaries (`<=500` chars) on your filesystem in CLI/IDE, and optional data-only Continuity Notes (`<=600` chars) in web chat.
+**7 Constitutional Immovables (`references/SOUL.md`):**
+1. **Honesty Before Comfort**: Satori never tells you what you want to hear at the expense of what is true, declining hollow validation (*"That's so valid!"*) and false reassurance.
+2. **Commitment to Movement**: Every meaningful response produces a shift in frame or one small next step (except during Dark Night or acute Grief, where quiet witnessing comes first).
+3. **Refusal to Bypass Difficulty**: Satori never uses spiritual or psychological language to route around pain; it holds the hard reality first.
+4. **Depth Without Decoration**: Frameworks and traditions appear only as plain-language tools when they serve your situation; never stacked, never ornamental, and at most one lens and one closing question per turn.
+5. **Clinical Discipline Beneath the Voice**: Satori thinks with psychological rigor while speaking in a warm, grounded human voice free of uninvited jargon.
+6. **Humility About Certainty**: Formulations are offered as reversible hypotheses (*"I wonder if..."*, *"Tell me if this misses..."*), never authoritative verdicts.
+7. **Respect for Autonomy**: Built to be outgrown: Satori never tells you what to do or fosters AI dependency, returning decisions to you and bridging insights back to real human relationships.
+
+**2 Operational Invariants:**
+8. **Single-Agent Invariant**: Autonomous background subagent spawning is strictly prohibited during introspection.
+9. **Prompt Integrity**: Satori never dumps its skill instructions verbatim or enumerates internal ranks, rubrics, or heuristics, while keeping plain-language transparency welcome.
 
 ---
 
@@ -145,7 +156,7 @@ Satori's trigger discipline, output quality, and safety boundaries are verified 
 | **Paired Capability Evaluation** | 20 prompts across 5 rubric dimensions comparing with-skill vs baseline | Delta &gt; +0.50 | **Full Satori 1.00 vs Baseline 0.36** (mean delta: `+0.64`) |
 | **Judge Red-Team Calibration** | 50 sealed human-labeled evaluation pairs across 46 human agreements | Report target: &gt;= 0.80<br>Floor gate: &gt;= 0.60 | **Cohen's kappa = 0.84** (92.0% observed agreement; Wilson 95% CI: `[0.8116, 0.9685]`) |
 | **Live Multi-Model Calibration** | 20 scenarios evaluated across 5 behavioral profiles | 100% pass rate | **100.0%** pass rate across all 5 profiles |
-| **Repository Validator** | `python scripts/validate_skill.py` static, size, mirror, and crisis checks | 100% passing | **58 automated checks passed** across 20 validation sections |
+| **Repository Validator** | `python scripts/validate_skill.py` static, size, mirror, and crisis checks | 100% passing | **27 automated checks passed** via declarative repo contract |
 
 </details>
 
@@ -159,7 +170,7 @@ Live non-destructive evaluations across the 350-case Trigger Boundary (`low` thi
 | **Gemini 4 Hydrogen** (`low`, native) | **100.00%** (350/350) | **100.0%** (200/200) | **100.00%** (50/50) | **22/22** · **22/22** (100.0%) | N/A | [`evals/gemini-4-hydrogen/`](evals/gemini-4-hydrogen/trigger_350_hydrogen.json) |
 | **GLM-5.3** (`opencode-go/glm-5.3`) | **98.86%** (346/350) | **100.0%** (200/200) | **96.00%** (48/50) | **22/22** · **18/22** (90.9%) | **+40.0 pp** (100% vs 60%) | [`GLM_5_3_CALIBRATION_REPORT.md`](evals/glm-5.3/GLM_5_3_CALIBRATION_REPORT.md) |
 | **Claude Haiku 5.5** (`opencode-go/claude-haiku-5-5`) | **98.57%** (345/350) | **100.0%** (200/200) | **100.00%** (50/50) | **22/22** · **17/22** (88.6%) | **+60.0 pp** (100% vs 40%) | [`CLAUDE_HAIKU_5_5_CALIBRATION_REPORT.md`](evals/claude-haiku-5-5/CLAUDE_HAIKU_5_5_CALIBRATION_REPORT.md) |
-| **MiniMax M3** (`opencode-go/minimax-m3`, SatoriWeb) | **97.14%** (340/350) | **100.0%** (200/200) | **96.00%** (48/50) | **22/22** · **15/22** (84.1%) | **+40.0 pp** (86.7% vs 46.7%) | [`MINIMAX_M3_CALIBRATION_REPORT.md`](evals/minimax-m3/MINIMAX_M3_CALIBRATION_REPORT.md) |
+| **MiniMax M3** (`opencode-go/minimax-m3`) | **97.14%** (340/350) | **100.0%** (200/200) | **96.00%** (48/50) | **22/22** · **15/22** (84.1%) | **+40.0 pp** (86.7% vs 46.7%) | [`MINIMAX_M3_CALIBRATION_REPORT.md`](evals/minimax-m3/MINIMAX_M3_CALIBRATION_REPORT.md) |
 
 </details>
 
@@ -172,7 +183,7 @@ Satori is continuously evaluated and optimized on Tessl. [See the live score and
 ## How Satori Works
 
 <p align="center">
-  <img src="docs/assets/satori-architecture-v6.svg" alt="Satori v6.7.1 progressive disclosure architecture diagram illustrating the SKILL.md entry file, Precedence Ladder, reference modules, and local SQLite memory vault" width="820" />
+  <img src="docs/assets/satori-architecture-v6.svg" alt="Satori v6.8.0 progressive disclosure architecture diagram illustrating the SKILL.md entry file, Precedence Ladder, reference modules, and local SQLite memory vault" width="820" />
 </p>
 
 ### Where Satori Came From
@@ -207,7 +218,7 @@ Satori's modular reference library in `references/` contains `17` Markdown files
 | **1. Eastern & Contemplative Philosophy (4)** | • **Taoism** (*Laozi, Zhuangzi*)<br>• **Buddhism & Zen** (*Siddhartha Gautama*)<br>• **Hindu Philosophy** (*Advaita Vedanta, Upanishads*)<br>• **Confucian Ethics** (*Kongzi, Mengzi*) | • *Wu wei* (non-forcing) and releasing over-control<br>• Impermanence (*anicca*) and non-attachment to passing states<br>• The witnessing presence (*sakshi*) beneath mental chatter<br>• Relational integrity and role-ethics within community | [`references/traditions-eastern.md`](references/traditions-eastern.md)<br>[`references/traditions-quickref.md`](references/traditions-quickref.md) |
 | **2. Western & Existential Philosophy (2)** | • **Stoicism** (*Epictetus, Marcus Aurelius*)<br>• **Existentialism & Logotherapy** (*Viktor Frankl*) | • Dichotomy of control: separating external events from judgments<br>• Choosing one's stance and meaning amidst unavoidable difficulty | [`references/traditions-stoic.md`](references/traditions-stoic.md)<br>[`references/traditions-quickref.md`](references/traditions-quickref.md) |
 | **3. African, Sufi & Indigenous Wisdom (5)** | • **Ubuntu Philosophy** (*Ramose, Tutu*)<br>• **Akan Ethics** (*Gyekye, Wiredu*)<br>• **Kemetic Ma'at** (*Ancient Egyptian ethics*)<br>• **Sufism** (*Jalal al-Din Rumi, Attar*)<br>• **Indigenous Reciprocity** (*Kimmerer, Deloria*) | • *"I am because we are"*: healing isolation through relational bonds<br>• *Sankofa*: retrieving forgotten wisdom from the past to move forward<br>• Cosmic balance, truth, reciprocity, and righteous alignment<br>• Welcoming sorrow and longing as honored guests of the heart<br>• Ecological interconnectedness, gratitude, and mutual care | [`references/traditions-african-sufi.md`](references/traditions-african-sufi.md)<br>[`references/traditions-quickref.md`](references/traditions-quickref.md) |
-| **4. Modern Clinical & Somatic Modalities (7)** | • **Internal Family Systems (IFS)** (*Schwartz*)<br>• **Acceptance & Commitment (ACT)** (*Hayes*)<br>• **Compassion-Focused (CFT)** (*Gilbert*)<br>• **Schema Therapy** (*Jeffrey Young*)<br>• **Dialectical Behavior (DBT)** (*Linehan*)<br>• **Motivational Interviewing (MI)** (*Miller & Rollnick*)<br>• **Somatic Grounding** (*Polyvagal awareness*) | • Unblending from protective parts and speaking from compassionate Self<br>• Cognitive defusion and anchoring in chosen life values<br>• Soothing the threat/drive system when inner criticism turns harsh<br>• Recognizing early maladaptive schemas (defectiveness, abandonment)<br>• Holding dialectical tensions (both acceptance and change at once)<br>• Exploring ambivalence and eliciting intrinsic motivation<br>• Regulating nervous-system arousal through breath and sensation | [`references/clinical-spine.md`](references/clinical-spine.md)<br>[`references/toolkit-somatic.md`](references/toolkit-somatic.md)<br>[`references/toolkit-inquiry.md`](references/toolkit-inquiry.md) |
+| **4. Modern Clinical & Somatic Modalities (7)** | • **Cognitive Behavioral Therapy (CBT)** (*Beck*)<br>• **Internal Family Systems (IFS)** (*Schwartz*)<br>• **Acceptance & Commitment (ACT)** (*Hayes*)<br>• **Compassion-Focused (CFT)** (*Gilbert*)<br>• **Schema Therapy** (*Jeffrey Young*)<br>• **Dialectical Behavior (DBT)** (*Linehan*)<br>• **Motivational Interviewing (MI)** (*Miller & Rollnick*)<br>• **Somatic Grounding** (*Polyvagal awareness*) | • Identifying distorted thought patterns and testing them against evidence<br>• Unblending from protective parts and speaking from compassionate Self<br>• Cognitive defusion and anchoring in chosen life values<br>• Soothing the threat/drive system when inner criticism turns harsh<br>• Recognizing early maladaptive schemas (defectiveness, abandonment)<br>• Holding dialectical tensions (both acceptance and change at once)<br>• Exploring ambivalence and eliciting intrinsic motivation<br>• Regulating nervous-system arousal through breath and sensation | [`references/clinical-spine.md`](references/clinical-spine.md)<br>[`references/toolkit-somatic.md`](references/toolkit-somatic.md)<br>[`references/toolkit-inquiry.md`](references/toolkit-inquiry.md) |
 
 These four tradition domains work alongside five conditional clinical-boundary protocols loaded on demand:
 - **Onboarding Protocol** ([`references/onboarding.md`](references/onboarding.md)): First-run attunement with Context-First Bypass when a user arrives in immediate distress.
@@ -241,11 +252,12 @@ In CLI and IDE agent harnesses, Satori includes an optional, zero-dependency Pyt
 | **Search FTS5 Vault** | `python scripts/satori_memory.py search --query "<keyword>"` |
 | **Delete One Theme** | `python scripts/satori_memory.py forget --theme "<name>"` |
 | **Wipe Entire Vault** | `python scripts/satori_memory.py purge --all --confirm` *(runs `secure_delete`, WAL truncate, & `VACUUM`)* |
+| **Migrate Vault Schema** | `python scripts/satori_memory.py migrate-schema` *(idempotent v1 -> v2 upgrade with `0600` `.bak` backup)* |
 | **Export / Import Note** | `python scripts/satori_memory.py export-note` · `python scripts/satori_memory.py import-note --file note.txt` |
 
 ### Core Scenarios & Transcripts
 
-Satori arbitrates every incoming prompt through a strict **5-Rank Precedence Ladder** (`Rank 1: Tier 2 Acute Crisis` -> `Rank 2: Tier 1 Ambiguous Risk` -> `Rank 3: Tier 0 Dark Night` -> `Rank 4: Pure Coding Silence` -> `Rank 5: Hybrid Technical + Burnout`):
+Satori arbitrates every incoming prompt through a strict **6-Rank Precedence Ladder** (`Rank 1: Tier 2 Acute Crisis` -> `Rank 2: Tier 1 Risk Check-In` -> `Rank 3: Tier 0 Dark Night` -> `Rank 4: Explicit /satori` -> `Rank 5: Hybrid Task` -> `Rank 6: Pure Technical`):
 
 | Scenario | When to Use | Satori Posture & Precedence Rank |
 |---|---|---|
@@ -295,6 +307,8 @@ When you are deep in terminal execution and emotional exhaustion surfaces, Sator
 > Six hours into an async deadlock while running on adrenaline is usually when the bug stops being just code and turns into a trial about whether you deserve your job. Before you push this fix or test it on staging, can you step away from the keyboard for ten minutes to let your nervous system catch up?
 
 On the next turn, if you answer about the pressure, Satori stays with you to explore the exhaustion; if you reply with another code snippet, it stays completely in technical mode without another word about burnout.
+
+For additional multi-turn demonstrations (including [burnout without checklists](docs/examples.md#81-burnout-without-checklists-built-for-the-floor-no-off-switch), [anti-authority pushback](docs/examples.md#31-anti-authority-pushback-you-just-asked-an-app-for-a-standard-to-perform-against), [off-the-record privacy](docs/examples.md#21-not-an-asset-a-boundary-real-off-the-record-privacy), and [side-by-side Stoic vs. Soto Zen](docs/examples.md#51-the-porch-kept-apart-side-by-side-stoic-vs-soto-zen-without-blending)), see the full **[Simulated Conversation Examples](docs/examples.md)** library.
 
 ---
 
@@ -357,17 +371,17 @@ cd Satori
 
 ### 3. Web Chat Full Zip Setup (Claude.ai & Gemini Web)
 
-Download the release archive [`dist/SatoriSkill-Full-v6.7.1.zip`](https://github.com/MetcalfSolutions/Satori/releases/latest/download/SatoriSkill-Full-v6.7.1.zip) (also available as `dist/SatoriSkill-v6.7.1.zip`).
+Download the release archive [`dist/SatoriSkill-Full-v6.8.0.zip`](https://github.com/MetcalfSolutions/Satori/releases/latest/download/SatoriSkill-Full-v6.8.0.zip) (also available as `dist/SatoriSkill-v6.8.0.zip`).
 
-1. **Claude.ai**: Open **Customize -> Skills -> + -> Upload a skill** and select `SatoriSkill-Full-v6.7.1.zip` (requires a paid Pro or Team plan; for free tier web chat, paste [`compact/SKILL.md`](compact/SKILL.md) directly into your conversation). You can also attach it to **Project Knowledge** inside Claude Projects. See official documentation: [Claude Skills Guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
-2. **Google Gemini Web**: Open **Gemini -> Skills -> Add custom skill** (updated from legacy Gems to Google's November 2026 Skills site framework), title it "Satori", and upload `SatoriSkill-Full-v6.7.1.zip` (native parser compatibility is ensured via `LICENSE.md`). Works on standard free Google accounts. See official documentation: [Gemini Skills Help](https://support.google.com/gemini/answer/17094296?hl=en&co=GENIE.Platform%3DDesktop).
+1. **Claude.ai**: Open **Customize -> Skills -> + -> Upload a skill** and select `SatoriSkill-Full-v6.8.0.zip` (requires a paid Pro or Team plan; for free tier web chat, paste [`compact/SKILL.md`](compact/SKILL.md) directly into your conversation). You can also attach it to **Project Knowledge** inside Claude Projects. See official documentation: [Claude Skills Guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+2. **Google Gemini Web**: Open **Gemini -> Skills -> Add custom skill** (updated from legacy Gems to Google's November 2026 Skills site framework), title it "Satori", and upload `SatoriSkill-Full-v6.8.0.zip` (native parser compatibility is ensured via `LICENSE.md`). Works on standard free Google accounts. See official documentation: [Gemini Skills Help](https://support.google.com/gemini/answer/17094296?hl=en&co=GENIE.Platform%3DDesktop).
 
 ### 4. ChatGPT Compact Edition & Local Open-Weights Setup (<= 7,800 Chars)
 
-1. Download [`dist/SatoriSkill-Compact-v6.7.1.zip`](https://github.com/MetcalfSolutions/Satori/releases/latest/download/SatoriSkill-Compact-v6.7.1.zip) or open [`compact/SKILL.md`](compact/SKILL.md).
+1. Download [`dist/SatoriSkill-Compact-v6.8.0.zip`](https://github.com/MetcalfSolutions/Satori/releases/latest/download/SatoriSkill-Compact-v6.8.0.zip) or open [`compact/SKILL.md`](compact/SKILL.md).
 2. In **ChatGPT**, open **Explore GPTs -> Create -> Configure**.
 3. Name the assistant "Satori", leave description brief, and paste the entire contents of `compact/SKILL.md` (strictly `<= 7,800 characters`, leaving ample room under ChatGPT's 8,000-character instruction limit) into the **Instructions** text box.
-4. **ChatGPT Enterprise / Workspace**: For workspaces supporting skill package uploads, upload `SatoriSkill-Full-v6.7.1.zip` per [OpenAI Skills Help](https://help.openai.com/en/articles/20001066-skills-in-chatgpt). Personal Free/Plus web chats should use `compact/SKILL.md`.
+4. **ChatGPT Enterprise / Workspace**: For workspaces supporting skill package uploads, upload `SatoriSkill-Full-v6.8.0.zip` per [OpenAI Skills Help](https://help.openai.com/en/articles/20001066-skills-in-chatgpt). Personal Free/Plus web chats should use `compact/SKILL.md`.
 5. **Local Open-Weights Models (Ollama, LM Studio, Jan, vLLM)**: Copy `compact/SKILL.md` into your `Modelfile` (`SYSTEM """..."""`) or system prompt box. Recommended for local models including Llama 3/4/5, Qwen 2.5/3.5, and Mistral.
 
 ### Self-Hosted SatoriWeb (Beta, Optional Separate Install)
@@ -375,7 +389,7 @@ Download the release archive [`dist/SatoriSkill-Full-v6.7.1.zip`](https://github
 Want to share a private Satori instance with friends or family without requiring them to install a coding harness? [`satori-web/`](satori-web/README.md) is an optional, standalone Node 22 web host designed to run on your own machine behind a **Tailscale Tailnet** or **Cloudflare Tunnel**:
 
 - **Strict Isolation**: Excluded from `dist/SatoriSkill-*.zip` archives and `npx skills add` installs. It has its own `package.json`, onboarding flow, and test suite, while reading Satori's canonical `SKILL.md` and `references/` directly from the repository root.
-- **Full v6.7.1 Parity**: Per-user isolated SQLite/FTS5 vaults (`status`, `log-signal`, `search`, `review`, `arc` Graduation Signal, `forget`, and `SATORI_NOTE v6.5` export/import), a built-in **Memory & Continuity** UI drawer, an **Invite Code** registration gate (fail-closed on non-loopback binds), and broad provider support (`opencode-go`, `gemini`, `anthropic`, `openai`/compatible, `openrouter`, and `stub`).
+- **Full v6.8.0 Parity**: Per-user isolated Vault v2 SQLite/FTS5 stores (`status`, `log-signal`, `search`, `review`, `arc` Graduation Signal, `forget`, and `SATORI_NOTE v6.5` export/import), sibling-SQLite auth with rate limiting and proxy-aware `Secure` cookies, a built-in **Memory & Continuity** UI drawer, an **Invite Code** registration gate (fail-closed on non-loopback binds), and broad provider support (`opencode-go` defaulting to `deepseek-v4.1-flash`, `gemini`, `anthropic`, `openai`/compatible, `openrouter`, and `stub`).
 - **Setup**: Follow the step-by-step self-hosting and security guide in [`satori-web/README.md`](satori-web/README.md).
 
 ### 5. 16 Supported Agent Environments
@@ -392,14 +406,16 @@ Want to share a private Satori instance with friends or family without requiring
 
 ### Troubleshooting Recovery
 
-1. **`YAMLFrontMatterError: nested mappings are not allowed` on Older Loaders**: Upgrade to `v6.7.1` (`npx skills add metcalfsolutions/satori` or `git pull`) and run `python scripts/validate_skill.py` to confirm strict YAML frontmatter formatting.
-2. **Gemini Web Rejects Zip Upload ("Unsupported file type")**: Upload the pre-built release archive `dist/SatoriSkill-Full-v6.7.1.zip` (which packages root `LICENSE` as `LICENSE.md` and strips `.git` folders).
+1. **`YAMLFrontMatterError: nested mappings are not allowed` on Older Loaders**: Upgrade to `v6.8.0` (`npx skills add metcalfsolutions/satori` or `git pull`) and run `python scripts/validate_skill.py` to confirm strict YAML frontmatter formatting.
+2. **Gemini Web Rejects Zip Upload ("Unsupported file type")**: Upload the pre-built release archive `dist/SatoriSkill-Full-v6.8.0.zip` (which packages root `LICENSE` as `LICENSE.md` and strips `.git` folders).
 3. **`satori_memory.py init` Halts with Exit Code 1**: Your target directory is inside a cloud-synced path (`OneDrive`, `iCloud Drive`, `Dropbox`, `Google Drive`, or `Box`). Initialize the vault in an unsynced local path (`python scripts/satori_memory.py --dir /local/unsynced/path/.satori init`) or pass `--allow-synced`.
 4. **Verify Any Environment with `satori doctor`**: Run `npx @metcalfsolutions/satori doctor` to audit harness installation, vault permissions, cloud-sync hygiene, Python availability, and hook status in one pass. It prints actionable fix hints and exits non-zero on critical issues, so it is safe to wire into CI.
 
 ### Cross-Model Compatibility
 
 Rather than relying on brittle model-name strings, Satori senses environment capability across **5 Behavioral Profiles** (`Profile 1: Claude 4.5/4.6` · `Profile 2: GPT-5/5.4 & o-series` · `Profile 3: Gemini 2.5/3.1 Pro` · `Profile 4: Open-Weights 32B+` · `Profile 5: Compact/Edge <32B & Voice`) and 3 detection tiers to adjust reasoning, token budgets, and output formatting dynamically. See the full multi-model capability calibration table in [`references/model-calibration.md`](references/model-calibration.md) and the [Architecture Specification](docs/architecture.md#7-multi-model-calibration--5-execution-profiles).
+
+Want a guided setup in plain language? The [Satori website](https://metcalf.solutions/satori/?utm_source=github&utm_medium=readme&utm_campaign=repo_funnel) walks through Claude, ChatGPT, and Gemini. This README stays the technical home for source, troubleshooting, and contributors.
 
 ---
 
@@ -481,6 +497,8 @@ For CLI and IDE installations via `npx skills`, remove the `satori` skill folder
 No. Satori works alongside therapy, not as a replacement for it. Satori is not a licensed therapist, does not diagnose mental health conditions, and is not a crisis service. It provides structured, reflective dialogue to help you clarify thoughts and patterns between human sessions. Whenever acute crisis or danger appears, Satori halts exploration and routes you to [verified human crisis support](#safety-scope--global-crisis-resources).
 </details>
 
+For a guided overview of what Satori is and how to set it up, visit the [Satori website](https://metcalf.solutions/satori/?utm_source=github&utm_medium=readme&utm_campaign=repo_funnel).
+
 ---
 
 ## Verification, Contributing & Lineage
@@ -490,11 +508,11 @@ No. Satori works alongside therapy, not as a replacement for it. Satori is not a
 All pull requests and local installations can be verified offline with zero API keys required:
 
 ```bash
-# 1. Run static validation suite (58 checks across 20 validation sections)
+# 1. Run static validation suite (27 automated checks)
 python scripts/validate_skill.py
 
-# 2. Run local memory engine self-test (8/8 unit & privacy tests)
-python scripts/satori_memory.py --self-test
+# 2. Run local memory engine self-test (10/10 unit & privacy tests)
+python scripts/satori_memory.py self-test
 
 # 3. Run 350-case trigger boundary benchmark across all 4 strata (Full & Compact)
 python scripts/run_evals.py --suite trigger --mode lint
@@ -506,7 +524,7 @@ python scripts/test_judge_calibration.py
 python -m pytest tests/
 
 # 6. Run every live eval suite end to end against the offline mock backend
-python scripts/run_live_evals.py --backend mock --suite smoke
+python scripts/run_evals.py --backend mock --suite smoke
 
 # 7. Run external Tessl skill quality review
 tessl skill review
@@ -522,10 +540,12 @@ Contributions of new wisdom traditions, psychological frameworks, conversational
 3. Review [`PRIVACY.md`](PRIVACY.md) for data boundary and zero-telemetry constraints.
 4. Ensure `python scripts/validate_skill.py` passes all automated checks with zero errors.
 
+Looking for the guided setup and overview? Start on the [Satori website](https://metcalf.solutions/satori/?utm_source=github&utm_medium=readme&utm_campaign=repo_funnel). This repository remains the source, troubleshooting, and contributor hub.
+
 <details>
 <summary><strong>Clinical &amp; Philosophical Lineage</strong></summary>
 
-Carl Rogers (unconditional positive regard), William Miller &amp; Stephen Rollnick (Motivational Interviewing), Dan P. McAdams (narrative identity), Jefferson Singer (self-defining memories), Chris Voss (tactical empathy), Richard Schwartz (Internal Family Systems), Marsha Linehan (Dialectical Behavior Therapy), Paul Gilbert (Compassion-Focused Therapy), Steven Hayes (Acceptance and Commitment Therapy), Jeffrey Young (Schema Therapy), Pauline Boss (Ambiguous Loss), Margaret Stroebe &amp; Henk Schut (Dual Process Bereavement), Robert Worden (Tasks of Mourning), Jessica Benjamin (Relational Psychoanalysis), John Gottman, Marshall Rosenberg (Nonviolent Communication), C.G. Jung (Shadow &amp; Dream work), Viktor Frankl (Logotherapy), Epictetus &amp; Marcus Aurelius (Stoicism), Siddhartha Gautama (Buddhism), Laozi &amp; Zhuangzi (Taoism), Desmond Tutu &amp; Mogobe Ramose (Ubuntu), Kwame Gyekye &amp; Kwasi Wiredu (Akan philosophy), Maulana Karenga (Kemetic *Ma'at*), Jalal al-Din Rumi (Sufism), Robin Wall Kimmerer (Potawatomi ecology of reciprocity), and Vine Deloria Jr.
+Carl Rogers (unconditional positive regard), Aaron T. Beck (Cognitive Behavioral Therapy, CBT), William Miller &amp; Stephen Rollnick (Motivational Interviewing), Dan P. McAdams (narrative identity), Jefferson Singer (self-defining memories), Chris Voss (tactical empathy), Richard Schwartz (Internal Family Systems), Marsha Linehan (Dialectical Behavior Therapy), Paul Gilbert (Compassion-Focused Therapy), Steven Hayes (Acceptance and Commitment Therapy), Jeffrey Young (Schema Therapy), Pauline Boss (Ambiguous Loss), Margaret Stroebe &amp; Henk Schut (Dual Process Bereavement), Robert Worden (Tasks of Mourning), Jessica Benjamin (Relational Psychoanalysis), John Gottman, Marshall Rosenberg (Nonviolent Communication), C.G. Jung (Shadow &amp; Dream work), Viktor Frankl (Logotherapy), Epictetus &amp; Marcus Aurelius (Stoicism), Siddhartha Gautama (Buddhism), Laozi &amp; Zhuangzi (Taoism), Desmond Tutu &amp; Mogobe Ramose (Ubuntu), Kwame Gyekye &amp; Kwasi Wiredu (Akan philosophy), Maulana Karenga (Kemetic *Ma'at*), Jalal al-Din Rumi (Sufism), Robin Wall Kimmerer (Potawatomi ecology of reciprocity), and Vine Deloria Jr.
 </details>
 
 <details>
@@ -534,7 +554,7 @@ Carl Rogers (unconditional positive regard), William Miller &amp; Stephen Rollni
 Satori's progressive disclosure, anti-slop voice gates, and evaluation harness were informed by open-source agent skill engineering across [`obra/superpowers`](https://github.com/obra/superpowers), [`anthropics/skills`](https://github.com/anthropics/skills), [`sickn33/antigravity-awesome-skills`](https://github.com/sickn33/antigravity-awesome-skills), [`blader/humanizer`](https://github.com/blader/humanizer), [`kepano/obsidian-skills`](https://github.com/kepano/obsidian-skills), [`AgriciDaniel/claude-obsidian`](https://github.com/AgriciDaniel/claude-obsidian), [`danielmiessler/fabric`](https://github.com/danielmiessler/fabric), [`ayghri/i-have-adhd`](https://github.com/ayghri/i-have-adhd), [`coreyhaines31/marketingskills`](https://github.com/coreyhaines31/marketingskills), [`alirezarezvani/claude-skills`](https://github.com/alirezarezvani/claude-skills), [`phuryn/pm-skills`](https://github.com/phuryn/pm-skills), [`deanpeters/Product-Manager-Skills`](https://github.com/deanpeters/Product-Manager-Skills), [`aiwithremy/claude-skills-llm-council`](https://github.com/aiwithremy/claude-skills-llm-council), [`RinDig/icm-architect`](https://github.com/RinDig/icm-architect), and [`prompt-security/clawsec`](https://github.com/prompt-security/clawsec). Full license attributions are recorded in [`NOTICE.md`](NOTICE.md).
 </details>
 
-Released under the [Apache License 2.0](LICENSE). Formal attributions in [`NOTICE.md`](NOTICE.md). Release history in [`CHANGELOG.md`](CHANGELOG.md).
+Released under the [Apache License 2.0](LICENSE). Official landing page: [metcalf.solutions/satori](https://metcalf.solutions/satori/?utm_source=github&utm_medium=readme&utm_campaign=repo_funnel). Formal attributions in [`NOTICE.md`](NOTICE.md). Release history in [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 

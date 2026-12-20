@@ -1,0 +1,110 @@
+# ![RattleSQL](.github/rattlesql.png)
+
+**Rebuilding SQLite in [Rattle](https://github.com/anthropics/rattle), Anthropic’s language for formal verification.**
+
+Our goal is an embedded database that reads, writes and recovers SQLite files,
+with machine-checked storage guarantees and drivers for popular languages.
+
+The first release is a read-only CLI. It walks SQLite’s B-trees and runs
+a subset of `SELECT` without calling SQLite. In [tests](docs/corpus.md) on
+13 tables and 102,197 rows, RattleSQL matched SQLite on seven query patterns per table.
+
+On `main`, the CLI, Python and Node.js match SQLite on all 36
+[queries](https://rattlesql.dev/coverage.html) across a music catalogue,
+an issue tracker and an airport directory.
+
+## Try it
+
+[Download](https://github.com/RattleSQL/RattleSQL/releases/tag/v0.1.0) v0.1.0 for Linux x86-64 with AVX2.
+Use a trusted, closed UTF-8 [snapshot](docs/cli.md#make-a-snapshot) in rollback journal mode.
+Open it by its original name. A link can hide the journal from v0.1.0.
+The released CLI doesn’t lock files, read a WAL or recover a database.
+
+To build the demo on Linux, check the [prerequisites](CONTRIBUTING.md#development-loop) and run
+
+```sh
+git clone https://github.com/RattleSQL/RattleSQL.git
+cd RattleSQL
+make demo
+```
+
+SQLite creates a temporary database and closes it. RattleSQL opens the
+file and prints one JSON array per row.
+
+```console
+$ rattlesql observatory.db 'SELECT * FROM moons WHERE id = 128'
+[128,"Titan","Saturn"]
+```
+
+[Try](https://rattlesql.dev/#demo) the raw scan in your browser. Why is Titan’s ID
+`null` in the stored record?
+
+A separate [writer](writer/README.md#create-a-table-and-insert-rows) on `main`
+builds a new SQLite file from a script. Insert, update and delete rows
+by primary key. The [indexed example](writer/README.md#create-a-unique-index)
+shows when a duplicate makes the script fail. The writer takes no filename.
+
+## Kill the writer
+
+Titan sends 40 credits to Europa. Together they have 100.
+
+* Kill RattleSQL after the debit. The file alone shows **60** credits.
+* Kill SQLite after both writes, then kill RattleSQL halfway through
+  rollback. The file alone shows **140**.
+
+Both copies pass `integrity_check`. Reopen the originals with their
+journals and either engine restores **100**.
+
+[Try](https://rattlesql.dev/#crash) one crash or [two](https://rattlesql.dev/?cut=rollback#crash).
+Run [`make crash-demo`](docs/transactions.md) or `make reverse-demo` locally
+to kill real processes on disposable files. Save the files with
+[`make crash-replay`](docs/transactions.md#replay-offline) and reopen them with your own SQLite.
+
+Kill a write between the table and its index. A scan says Titan owns rank 50.
+The index says Io. Run [`make crash-sql`](docs/transactions.md#one-query-two-answers)
+to see which answer survives.
+
+In a [longer test](docs/transactions.md#100-seeds) of the experimental
+writer, SQLite and RattleSQL recovered identical files after all
+51,200 interrupted batches.
+
+Cut the last byte of a SQLite WAL commit. A deleted row and its two overflow pages reappear.
+Run [`make wal-demo`](docs/wal.md) to compare offline replay with SQLite’s checkpoint.
+
+What if the writer forgets one page? SQLite restores the row and its index
+entry, but **4,092 bytes** of a flight log come back as zeros.
+[Try](https://rattlesql.dev/flight.html) both writers or run
+[`make crash-counterexample`](docs/transactions.md#the-missing-page).
+
+## A one-bit error
+
+SQLite can use nine bytes to store a rowid. If a decoder drops the high
+bit of the ninth byte, it reads −1 as −129. A query for a missing key
+can then return a real row.
+
+[Try](https://rattlesql.dev/#proof) the broken decoder or run `make counterexample`.
+Rattle checks the decoder’s [proof](docs/varint.md) for every input and
+starting offset. It covers the decoded value, cursor and truncated inputs.
+
+## Page reads
+
+On an 8,192-row table, a full scan read all 224 pages. A lookup by rowid
+read three, including the schema. Run [`make trace`](docs/measurements.md) to see which pages.
+
+![The scan reads all 224 pages. The lookup reads only pages 1, 2 and 116.](.github/page-map.svg)
+
+The development branch also supports [secondary indexes](docs/indexes.md),
+`WITHOUT ROWID` scans and skipping large [BLOBs](https://rattlesql.dev/#reads).
+
+## Embed the reader
+
+Query files or in-memory snapshots from [C and C++](bindings/README.md#c-and-c-kit),
+[Python](bindings/README.md#python-cursors) or [Node.js](bindings/node/README.md).
+Run `make preview` to try the development CLI and all three experimental
+drivers on the [same file](bindings/README.md#offline-preview).
+
+[Try](https://rattlesql.dev/coverage.html#artist-totals) the album ranking on Chinook.
+Iron Maiden leads with 21 albums. The [walkthrough](docs/music.md) runs the
+same four screens in Python and TypeScript and measures each query.
+
+[CLI](docs/cli.md) · [Roadmap](PLAN.md) · [Contributing](CONTRIBUTING.md) · [Turso](third_party/turso/README.md) · [MIT](LICENSE)

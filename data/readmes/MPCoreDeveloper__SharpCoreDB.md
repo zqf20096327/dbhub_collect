@@ -24,22 +24,107 @@ Use it when you need:
 - Fast embedded storage with **AES-256-GCM encryption** and ACID guarantees
 - A secure network database via **gRPC (HTTP/2 + HTTP/3)**
 - Built-in **vector search**, **advanced analytics**, and **GraphRAG/graph algorithms**
-- A production-focused stack validated by **4,968 tests across all 17 test projects (0 failed,
-  1 skipped, measured 2026-11-30)**, including the write-path regression gate and the reopen
-  round-trip matrix
+- A production-focused stack validated by the core suite (**5 551 / 0 failed / 0 errors / 1 skipped**) and the
+  server integration suite — including the write-path regression gate and the reopen round-trip matrix
 
-> **Current release: v2.2.1 (2026-11-30) — the .NET 11 / C# 15 line, on `master`.** The quality patch on top
-> of 2.2.0: four new test suites over public surfaces that had none (`PageBasedAdapter`,
-> `CorruptionDetector`, `SimdHelper`, single-file key moves), and **six defects they found, all fixed
-> red→green** — storage-provider **read-your-writes** (`WriteBlockAsync` queues, `ReadBlockAsync` read the
-> file anyway, saw zeros and then "self-healed" the registry to match, losing the block),
-> `PageBasedAdapter` persistence on dispose, single-file **UPDATE statement atomicity** on all four paths,
-> **RTRIM** and collation-aware key uniqueness (`NOCASE` keys canonicalise), `HorizontalSum` on 4–7-element
-> spans, and `DeserializeBatchDouble`'s null flags. Also includes the closing owner-decision work (D1=A
-> composite keys, D2=A `COLLATE`), 24 SonarCloud S3358 refactors, and the two central package-version
-> entries that were missing (`Search`, `HybridSearch`). Validated by **4,968 tests / 0 failed / 1 skipped
-> across all 17 test projects**, line coverage **49.00 %** (engine assembly 56.92 %) and the write-path gate
-> **PASSED** (8/8 capability metrics `ok`). Full notes:
+> **Current release: v2.3.15 (2026-12-18) — the .NET 11 / C# 15 line, on `master`.** A **milestone release:
+> SharpCoreDB is ahead of SQLite on all four CRUD axes of the fair-PK `--pk-default` chart arm for the first
+> time** — quiet box, 2×24-rep, 48 pooled reps: INSERT **1.090x** (42/48, p < 0.0001), READ **1.495x** (43/48,
+> p < 0.0001), UPDATE **1.451x** (38/48, p = 0.0001), DELETE 1.197x (25/48, p = 0.89 — ahead on the point
+> estimate, not yet significant). The append-only **record read cache** (`Storage.RecordReadCache.cs`) serves a
+> point-read record from a cached table-file page instead of one `RandomAccess.Read` per row,
+> generation-invalidated on every mutation, pooled page buffers, writable handles only,
+> `SHARPCOREDB_RECORD_READ_CACHE=0` dial; the INSERT regression it first caused
+> (`ConcurrentDictionary.IsEmpty` taking every lock on the buffered per-record append path) was root-caused and
+> fixed with one `volatile bool` guard. Ahead on every axis was never the goal and was not expected to be
+> reachable — it is a bonus on top of the parity campaign. Validated against the published 2.3.14 API on every
+> pack.
+> Full notes: [`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.3.15]` ·
+> chart: [`docs/performance/sharpcoredb-pk-default-prev-vs-curr-2026-12-18.png`](docs/performance/sharpcoredb-pk-default-prev-vs-curr-2026-12-18.png) ·
+> studio contract: [`docs/SCDMS.md`](docs/SCDMS.md).
+>
+> **What changed between the 2.3.x versions** (per-version detail in
+> [`docs/CHANGELOG.md`](docs/CHANGELOG.md) and the release history in [`ROADMAP.md`](ROADMAP.md)):
+>
+> - **2.3.15 (2026-12-18) — milestone: ahead of SQLite on all four CRUD axes.** The append-only record read
+>   cache (`Storage.RecordReadCache.cs`: cached table-file pages, generation-invalidated on every mutation,
+>   ciphertext pages, pooled buffers, writable handles only) answers point reads from a cached page instead of
+>   one pread per record, and the INSERT regression it first caused (`ConcurrentDictionary.IsEmpty` taking
+>   every lock on the buffered per-record append path) was fixed with a single `volatile` guard. On the quiet
+>   box (2×24-rep `--pk-default`, 48 pooled reps): INSERT 1.090x, READ 1.495x, UPDATE 1.451x, DELETE 1.197x
+>   — the first release ahead of SQLite on every CRUD cell of the chart arm.
+> - **2.3.14 (2026-12-18) — fair-PK CRUD parity and a DROP TABLE handle fix.** DELETE without a payload decrypt,
+>   one-lock contiguous UPDATE commit, PK point-lookup READ fast path (single pread, header-probe memo, no
+>   per-read closure), uniform-slot tombstone commit, the literal-SQL UPDATE classifier's span fast paths, the
+>   `DatabaseProbe` JSON prefix fix (#768), and the fair SQLite INSERT/READ harness arms.
+> - **2.3.13 (2026-12-17) — performance, SQLite compatibility and security.** The two published advisories are
+>   closed, the strict parser refuses what it cannot read, PostgreSQL transactions and Npgsql parity land, the tool
+>   surface (#676) and both-layout process lock (#675) are in, and INSERT/READ/parser allocations are trimmed.
+> - **2.3.12 (2026-12-12) — the password-rotation fix and the security sinks.** `DisposeAsync` releases a directory
+>   database completely (issue #663), so the folder swap behind `DatabaseFactory.ChangePassword` works in the process
+>   that opened the database; the four SonarCloud vulnerabilities are fixed at the sink — no path-existence probe, no
+>   directory enumeration.
+> - **2.3.11 (2026-12-11) — catalog completeness and backup parity.** Procedures in the metadata contract (both
+>   layouts, both SQL views, gRPC + REST + ADO.NET), `DatabaseFactory.CreateBackup` with `LogicalCopy`/`Snapshot`, and
+>   typed backup operations in `SharpCoreDB.Client`.
+> - **2.3.10 (2026-12-10) — log hygiene.** `ExecuteQuery` reports whether a result set carries data, never what it holds;
+>   the first row's column value no longer reaches the batch log (CodeQL alerts 156 / 157).
+> - **2.3.9 (2026-12-10) — catalog persistence, vector-index artifacts, honest projections.** CHECK constraints, views,
+>   stored procedures and index definitions persist; the built HNSW index is serialized with a fingerprint of the vector
+>   column, restored on open and discarded when the vectors moved; logical migration + in-place password change;
+>   single-file `UNIQUE` enforcement, user store and vector optimizer; newest-stable/never-vulnerable dependency policy; and
+>   four silent zero-row join defects fixed (empty joined side, join after a derived table, chained `FULL`/`LEFT OUTER`,
+>   `ON` literals) with the unknown-column rule tightened to qualified names.
+> - **2.3.7 (2026-12-09) — hardening and studio parity.** Tenant scope, authorization, login lockout, request
+>   limits, log hygiene; `WHERE`/`COUNT(*)`/`VACUUM`/empty-result-set fixes; the `.scdb` header crash fix;
+>   full/incremental/differential backups, the Operate surface, `EXPLAIN` and per-session transactions.
+> - **2.3.6 (2026-12-05) — the #566 client fix + engine metadata.** Graceful close ends the session; the
+>   engine assembly carries its real version; a nightly probe watches `:latest`.
+> - **2.3.5 (2026-12-05) — the #563 fix.** Abandoned sessions release their storage transaction; the
+>   expiry sweep is scheduled.
+> - **2.3.4 (2026-12-05) — toolchain, tests, CI.** C# 15 pinned as GA; server-core unit tests + Stryker
+>   coverage; the server integration suite (294 tests) wired into CI; one Windows-only test made deterministic.
+> - **2.3.3 (2026-12-04) — server-mode correctness (#553–#560).** Real gRPC transactions (#560),
+>   `sqlite_master` over gRPC (#558), zero-row projections (#554), real column types + bounded execution
+>   (#556), real `rowsAffected` (#557), client `GetSchema` (#559), the monitoring RPCs (#555) and the
+>   `ServerProbe` release gate (#553).
+> - **2.3.2 (2026-12-04) — the container release path (#550).** Default `docker run` startup fixed (duplicate
+>   `master`), gRPC `Connect` made public, the minted JWT returned in `ConnectResponse`, and the grant check
+>   aligned; the image is produced by the release itself.
+> - **2.3.1 (2026-12-04) — the transaction/ALTER patch (#546).** Five defects found by re-running #546's own
+>   cases against the **published** 2.3.0 (details in the section below).
+>
+> **Previous release — v2.3.1 (2026-12-04) — the .NET 11 / C# 15 line, on `master`.** A patch on top of 2.3.0,
+> and the reason the closing rule exists: re-running
+> [issue #546](https://github.com/MPCoreDeveloper/SharpCoreDB/issues/546)'s own cases against the **published**
+> 2.3.0 packages found five defects that "fixed in master" had not caught. A committed ADO.NET transaction made
+> **every table with a primary key unreadable on the same connection** (the index rebuild cleared the B-tree and
+> then looked positions up in that same empty index — a reopen hid it, which is what the tests did); a folded
+> constant default (`DEFAULT (2 * 3)`) crashed the insert with `InvalidCastException`; a default read back from
+> the metadata JSON arrived as a `JsonElement` and failed to convert; `ALTER TABLE … ADD/DROP COLUMN` left every
+> existing row unreadable on directory storage (the cached positional layout was stale); and a **rolled-back
+> insert reappeared after a reopen**. All five are fixed red→green — 8 of the 11 new cases failed before them.
+> Validated by the core suite **3 153 / 0 failed / 1 skipped** and the server integration suite
+> **219 / 0 / 0** (2026-12-04), canaries green. Full notes:
+> [`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.3.1]`.
+
+> **Previous release — v2.3.0 (2026-12-03) — the .NET 11 / C# 15 line.** The **schema-discovery release**: a
+> client can now find out what a table *is* before it edits it. `IMetadataProvider` gained the key identity
+> (`ColumnInfo.IsPrimaryKey`/`IsUnique`/`IsAutoIncrement`/`DefaultValue`/`DefaultExpression`,
+> `TableInfo.PrimaryKeyColumns`/`UniqueConstraints`/`RowIdColumn`), `PRAGMA table_info(name)` answers on **both**
+> storage layouts, `information_schema`'s five constraint views are populated instead of empty, and the gRPC
+> **`GetSchema`** RPC (declared but never implemented) plus REST `/api/v1/schema` return real columns, keys,
+> constraints and indexes — all three from one reader. `CREATE TABLE … DEFAULT` is parsed, enforced and
+> persisted on both layouts, a column-level `REFERENCES` is honoured, a bare `OFFSET` is rejected instead of
+> silently ignored, lower-case SQL keeps its clauses, and **single-file `ALTER TABLE` now persists**.
+> Notes: [`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.3.0]`.
+
+> **Previous release — v2.2.1 (2026-11-30) — the .NET 11 / C# 15 line.** A quality patch: four new test
+> suites over public surfaces that had none (`PageBasedAdapter`, `CorruptionDetector`, `SimdHelper`,
+> single-file key moves) and **six defects they found, all fixed red→green** — storage-provider
+> **read-your-writes**, `PageBasedAdapter` persistence on dispose, single-file **UPDATE atomicity**, **RTRIM**
+> and collation-aware key uniqueness, `HorizontalSum` on 4–7-element spans, and `DeserializeBatchDouble`'s
+> null flags — plus the closing owner-decision work (composite keys, `COLLATE` persistence). Notes:
 > [`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.2.1]`.
 
 > **Previous release — v2.2.0 (2026-11-28) — the .NET 11 / C# 15 line.** A minor release with
@@ -97,7 +182,7 @@ Use it when you need:
 > *SQLite* arm allocating a command and two parameters per row — SQLite's own PK UPDATE/DELETE
 > references rose **3,05×** (288.108 → 878.557 / 385.116 → 1.172.704) once the comparator held one
 > prepared command, so that band is superseded, not better. Full notes:
-> [`docs/2.1.0-RC.3_WHAT_CHANGED.md`](docs/2.1.0-RC.3_WHAT_CHANGED.md) — the RC.3 validation record
+> [`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.1.0-RC.3]` / `[2.1.0]` — the RC.3 validation record
 > (its own install snippets pin the RC.3 packages; the shipped line is `2.1.0`);
 > the promotion itself re-verified the core suite at **1995 / 0 failed** and is documented in
 > [`docs/net11/PROMOTION_TO_MAIN.md`](docs/net11/PROMOTION_TO_MAIN.md).
@@ -114,7 +199,7 @@ Use it when you need:
 > AES work while per-record at-rest encryption is off (`NoEncryptMode` root cause, P3d). Full
 > note: the SQLite references in this block are the pre-comparator-correction ones described above,
 > so read them as that line's history rather than as today's reference. Full report:
-> [`docs/2.0.0.2_WHAT_CHANGED.md`](docs/2.0.0.2_WHAT_CHANGED.md) and
+> [`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.0.0.2]` and
 > [`docs/benchmarks/default-config-pk.md`](docs/benchmarks/default-config-pk.md).
 
 > Full documentation: **`docs/INDEX.md`** · Manual: **`docs/manual/README.md`** · Performance: **`docs/manual/performance.md`**
@@ -127,17 +212,17 @@ Use it when you need:
 
 ## Requirements and the two release lines
 
-| | **v2.2.1 — this line (`master`)** | **v2.0.0.3 — parked line (`release/v2.0`)** |
+| | **v2.3.15 — this line (`master`)** | **v2.0.0.3 — parked line (`release/v2.0`)** |
 |---|---|---|
 | Target framework | `net11.0` only (every project under `src`) | `net10.0` |
-| Language | C# 15 (`LangVersion=preview`, always on) | C# 14 |
+| Language | C# 15 (`LangVersion=15.0`, GA) | C# 14 |
 | SDK | .NET 11 GA, pinned in `global.json` (`11.0.100`, `rollForward: latestPatch`) | .NET 10 (`10.0.x`) |
 | Pipeline | `.github/workflows/ci.yml` | `.github/workflows/ci-net10.yml` |
-| Packages | `2.2.1` — the 28 packable projects under `src` | `2.0.0.3` |
+| Packages | `2.3.15` — the 28 packable projects under `src` | `2.0.0.3` |
 | Status | current release, receives new work | servicing only |
 
 - **Pick one line per solution.** The package references are line-specific: a `net10.0` project uses the
-  `2.0.0.x` packages, a `net11.0` project the `2.2.x` ones. Do not mix them in one solution.
+  `2.0.0.x` packages, a `net11.0` project the `2.3.x` ones. Do not mix them in one solution.
 - **The .NET 11 SDK is required to build** — the `global.json` pin is deliberate and `dotnet test` is not
   this repository's runner (Microsoft.Testing.Platform is; run the built test executable, or see
   [`docs/INDEX.md`](docs/INDEX.md)).
@@ -169,7 +254,288 @@ Use it when you need:
 
 ---
 
-## What's new in v2.2.1 (current release)
+## What's new in v2.3.15 (current release)
+
+**Milestone: SharpCoreDB is ahead of SQLite on every CRUD axis of the fair-PK `--pk-default` chart arm — the
+first time all four cells read above parity in one release.** That was never the goal (the work was about
+closing the remaining parity gaps, not passing SQLite everywhere) and it is a bonus on top of the parity
+campaign. No public signature removed; the core package is validated against the published 2.3.14 API on
+every pack.
+
+- **Append-only record read cache (`Storage.RecordReadCache.cs`).** A primary-key point read used to pay one
+  `RandomAccess.Read` per record (~3.0 µs of the 4.3 µs `SELECT * ... WHERE id = @id`); the cache keeps raw
+  table-file pages (4 KiB blocks, `config.PageCacheCapacity`, ciphertext for an at-rest encrypted file — the
+  existing per-read decrypt is unchanged) and serves a record wholly inside one page from it. Every mutating
+  Storage entry bumps the file's cache generation, so a page loaded before a write is never served after it;
+  buffers are rented from `ArrayPool<byte>.Shared`; the cache is enabled only for a writable handle (a
+  read-only handle beside a writer stays on the direct pread path); `SHARPCOREDB_RECORD_READ_CACHE=0` turns it
+  off for an A/B against itself.
+- **The INSERT regression, root-caused and fixed.** The first arm read INSERT at 0.945x while READ had jumped
+  to 1.313x. The dictionary `InsertBatch` runs inside an engine transaction, so `AppendBytesMultiple` takes the
+  buffered branch and calls `AppendBytes` once per record; the invalidation hook's guard
+  `recordReadCaches.IsEmpty` (`ConcurrentDictionary.IsEmpty` acquires every lock, ~0.2 µs per call, 100,000
+  calls per rep) cost ~20 ms per rep. A plain `volatile bool recordReadCachePopulated` guard keeps a cache
+  that has not been used yet off that path completely — same-binary on/off A/B after the fix: INSERT 0.96-1.06
+  (median 1.02), READ 1.30-2.04 (median 1.44).
+- **The milestone numbers (quiet gate QUIET, 2×24-rep `--pk-default`, archives `pk_default_20261218_173237.json`,
+  `..._173305.json`, 48 pooled reps):** INSERT **1.090x** (42/48, p < 0.0001), READ **1.495x** (43/48,
+  p < 0.0001), UPDATE **1.451x** (38/48, p = 0.0001), DELETE 1.197x (25/48, p = 0.89 — ahead on the point
+  estimate, not yet significant). Interleaved A/B vs `de339746` (6 pairs): engine ops READ +50.2 % (6/6
+  pairs), INSERT equal (median pair ratio 1.02), UPDATE +19.3 %, DELETE cell 0.958x → 1.014x. Cross-session
+  absolute ops/s are not comparable (box drift); the same-session A/B and the pooled-rep rule are the claim.
+- **Verification.** Core suite **5 551 / 0 failed / 0 errors / 1 skipped** (2026-12-18, 522.0 s);
+  `RecordReadCacheTests` (9) + `PkPointReadFastPathTests` (5) + `DocumentationConsistencyTests` (9). Chart:
+  [`docs/performance/sharpcoredb-pk-default-prev-vs-curr-2026-12-18.png`](docs/performance/sharpcoredb-pk-default-prev-vs-curr-2026-12-18.png);
+  analysis in `docs/performance/SQL_UPDATE_PARITY_DEEP_DIVE.md` §0.4. Notes:
+  [`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.3.15]`.
+
+### v2.3.14 — fair-PK CRUD parity and a DROP TABLE handle fix (2026-12-18)
+
+**Fair-PK CRUD parity and a DROP TABLE handle fix; no public signature removed.** The core package is validated
+against the published 2.3.13 API on every pack.
+
+- **DELETE without a payload decrypt.** The encrypted, deferred-index contiguous DELETE resolves every key
+  through the PK B-tree and proves each record with its 4-byte length prefix (a live ciphertext size); only a
+  disagreement falls back to the decrypt-and-verify path. The commit-time tombstone batch writes only the touched
+  pages instead of reading the whole data file, and the durable delete stays byte-identical (the twins test).
+- **READ: PK point lookup straight from the PK B-tree.** A `SELECT ... WHERE pk = @p` point read no longer
+  rebuilds and re-parses a WHERE string; a small record is fetched with one pread and decrypted straight into the
+  returned array, the encrypted-header probe is memoised per path, and the per-read closure in the storage engine's
+  path lookup is gone.
+- **One lock per contiguous UPDATE batch.** The encrypted contiguous UPDATE opens each AEAD frame into the row
+  buffer it patches, seals on the workers and buffers the whole batch under a single `appendLock`.
+- **Literal-SQL UPDATE classifier.** Bare numeric SET literals parse as spans (no literal string, one parse), and
+  a per-batch shape memo resolves the table and columns once for a same-shape batch.
+- **`DROP TABLE` releases the storage handles.** The cached read/write handles and per-path memos for the table's
+  data file are dropped with the table, so a re-created table at the same path no longer serves the dropped row.
+- **`DatabaseProbe` requires a JSON object prefix (#768)** before reading a directory `meta.dat` as plaintext (a
+  brace-leading encrypted frame could flake the probe).
+- **Harness fairness.** The SQLite INSERT and READ arms hold one prepared command (and READ consumes the row's
+  columns), matching the arms UPDATE and DELETE already had.
+- **Verification.** Core suite **5 252 / 0 failed / 0 errors / 1 skipped** (2026-12-18); the quiet-box 8-rep
+  numbers are in `docs/performance/CRUD_PARITY_FEASIBILITY_REVIEW.md` §8 and the follow-up analysis in
+  `docs/performance/SQL_UPDATE_PARITY_DEEP_DIVE.md`. Notes: [`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.3.14]`.
+
+### v2.3.13 — performance, SQLite compatibility and security (2026-12-17)
+
+**Performance, SQLite compatibility and security; no public signature removed.** The core package is validated
+against the published 2.3.12 API on every pack.
+
+- **The two published security advisories are closed.** GHSA-86xv encrypts a single-file database created with a
+  password and refuses a plaintext `.scdb` when a password is supplied; GHSA-64x6 keys the ADO.NET instance pool by
+  database path and exact password.
+- **SQLite compatibility and strict parsing (#685, #709–#723).** The parser refuses SQL it cannot read instead of
+  running it truncated; `WHERE NOT`, `NOT EXISTS`, `CASE`, `group_concat`/`string_agg`, correlated scalar subqueries
+  and `SELECT *` over a derived table work; scalar functions (`ceil`, `floor`, `mod`, `pow`, `power`, `sqrt`, `char`,
+  `unicode`, `unhex`, `glob`, `like`, `total`), `min`/`max` with multiple arguments, `changes()`,
+  `total_changes()`, `last_insert_rowid()`, `CURRENT_TIMESTAMP`/`CURRENT_DATE`/`CURRENT_TIME`, arithmetic,
+  concatenation and comparison expressions answer; `UNION`/`INTERSECT`/`EXCEPT` honour their arms; `no such function`
+  is raised for unknown functions; and a database left double-encrypted by an earlier release repairs itself on open.
+- **PostgreSQL endpoint parity (#704–#708).** `BEGIN`/`COMMIT`/`ROLLBACK` take part in the database's transactions
+  with real `ReadyForQuery` status, binary `Bind` parameters and parameter description, `Describe` no longer runs
+  the query, Npgsql 6/7/8 type loading is recognised, and real `NpgsqlConnection` tests drive the endpoint end to end.
+- **A tool surface (#676).** Typed `SharpCoreDBErrorCode`, `DatabaseProbe.Identify`, `GetSchema("Indexes"|"DataTypes")`,
+  `SampleDatabase.Seed`, `docs/TOOL_AUTHORS.md`, `docs/DATABASE_FILES.md`, explicit read-only mode, the lock on both
+  layouts, and a database locked to one writer per process.
+- **Parameters no longer travel through SQL text (#674),** and the read path no longer re-scans a bound value as SQL.
+- **The .NET 11 / C# 15 performance campaign (#758–#763).** INSERT row-locate presize, inline hash-index postings,
+  binary-search buffered appends without a per-row overlay, READ skipping the hidden `_rowid` decode on point
+  lookups, and parser span DML dispatch with copy-free WHERE/logical/boolean parsing.
+- **API stability gate (#764).** `EnablePackageValidation` on the core package with baseline 2.3.12, run by the pack
+  job in CI. The pre-release core suite was **5 216 / 0 failed / 0 errors / 1 skipped** (2026-12-17); CI runs the full
+  suite on this release. Notes: [`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.3.13]`.
+
+### v2.3.12 — the password-rotation fix and the security sinks (2026-12-12)
+
+**A patch release: one behaviour fix and four security sinks closed.** No public signature changed.
+
+- **A directory database is fully released on `DisposeAsync` (issue #663).** The asynchronous teardown never closed
+  `Services.Storage`'s cached file handles, so `<table>.dat` and the overflow arena `<table>.ovf` stayed open after
+  `DisposeAsync` returned — and `DatabaseFactory.ChangePassword`, whose directory path ends in `Directory.Move` of the
+  live folder, then failed with `Access to the path '<db dir>' is denied` in any process that had opened the database
+  once. Both dispose paths now run one shared teardown, the handles are closed again after the tables are disposed (a
+  table's final flush can re-open one), and the swap reports the cause — and retries a transient Windows refusal — rather
+  than a bare "access denied". Pinned by `DirectoryDisposeReleaseTests` (6 cases, three of them red before the fix) and
+  the retry's contract by `DirectorySwapRetryTests` (6 unit cases).
+- **Four `VULNERABILITY` findings fixed at the sink.** The engine no longer asks the filesystem whether a path exists
+  before using it: `Database.ResolveDataFilePath` resolves a metadata-supplied path against the directory that was
+  opened (and rewrites absolute paths on the next save), vector-artifact cleanup writes the "nothing here" marker instead
+  of enumerating `vec_*.bin` under the configured root, `SingleFileStorageProvider.Open` attempts `CreateNew`/`OpenOrCreate`
+  instead of `File.Exists`, and the four `Storage` read members return `null` on the missing-file exceptions the probe
+  used to catch. Pinned by `DirectoryDatabaseRelocationTests` and `VectorArtifactPersistenceTests`.
+- Both suites re-run for this release: core **3 576 / 0 failed / 1 skipped**, server integration **408 / 0 / 0**
+  (2026-12-12). Notes: [`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.3.12]`.
+
+### v2.3.11 — catalog completeness and backup parity (2026-12-11)
+
+- **Stored procedures reach every metadata consumer.** The engine has persisted procedures since 2.3.9 and no client
+  could read them back: `IMetadataProvider.GetProcedures()` (an additive default member) now returns
+  `ProcedureInfo` — name, declared parameters and body — from the registry the catalogue writes, on both storage
+  layouts, so a reopened database reports them. SQL gets the same facts from `information_schema.routines` and
+  `information_schema.parameters` (both used to answer empty by design), gRPC `GetSchema(include_procedures: true)`
+  fills `SchemaResponse.procedures[]`, REST `/api/v1/schema?includeProcedures=true` answers `procedures[]`, and the
+  ADO.NET provider finally names `Views` and `Procedures` in `MetaDataCollections` with a `Parameters` column that is
+  ready-to-use `CREATE PROCEDURE` syntax.
+- **The embedded engine gets a backup API.** `DatabaseFactory.CreateBackup(...)` with two modes that name their
+  guarantee: `LogicalCopy` (the default — schema as DDL, rows as SQL, catalogue replayed; either layout, either
+  direction, a different target password) and `Snapshot` (a `.scdb` file copy under an exclusive handle). A snapshot is
+  refused with the reason while the database is open and for the directory layout — never a silently torn copy — and a
+  failed backup removes its target, so an existing database is never overwritten. `CreateBackup(IDatabase, …)` covers
+  a caller that already holds the database open.
+- **The .NET client gets typed backup operations.** `ListBackupsAsync`/`StartBackupAsync`/`RestoreBackupAsync` ride the
+  connection's own channel, TLS configuration and bearer token, with `BackupKind`/`BackupDescriptor`/`RestoreOutcome`,
+  the differential `baseId` rule enforced locally, an unknown wire kind preserved in `RawKind` instead of throwing, and
+  one documented `BackupPermissionException`. Notes: [`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.3.11]`.
+
+### v2.3.10 — log hygiene (2026-12-10)
+
+**A log-hygiene patch.** `SingleFileDatabase.ExecuteQuery` wrote the first row's column name **and its value** into the
+batch log when batch logging was enabled, so any query result could put a caller's data into a log file. It now writes
+`result set contains data` or `result set is empty` and nothing else — the same rule 2.3.7's log-forging sweep applied to
+statements. Closes CodeQL alerts **156** (clear-text storage of sensitive information) and **157** (exposure of private
+information), which both pointed at that line. Notes: [`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.3.10]`.
+
+### v2.3.9 — catalog persistence (2026-12-10)
+
+**The catalog-persistence release.** A schema object that only the creating session could see is not schema: CHECK
+constraints, views, stored procedures and index definitions now survive a reopen on both layouts, single-file storage
+enforces CHECK and `UNIQUE` for the first time, and an unknown column is refused the way SQLite refuses it.
+
+- **The built vector index is data, not just a definition.** `CREATE VECTOR INDEX` serializes the HNSW graph into an
+  artifact (`vec_<table>_<column>.bin` beside a directory database, a `sys:vec:<table>.<column>` block in a `.scdb`) with a
+  SHA-256 fingerprint of the vector column; the next open restores it instead of rebuilding, and a fingerprint that no
+  longer matches (an insert, a delete, an edited embedding) discards it. Single-file storage gets a vector optimizer here
+  for the first time — before, `CREATE VECTOR INDEX` there built nothing and every vector query scanned.
+- **Migration and passwords.** A cross-layout migration is a real logical copy — schema through the metadata contract, rows
+  through SQL — that takes both master passwords, refuses an existing target and carries the user store either way.
+  `DatabaseFactory.ChangePassword` re-wraps a `.scdb`'s data key in O(1) and rewrites a directory database atomically,
+  leaving it untouched on a wrong current password.
+- **Single-file parity.** `CREATE UNIQUE INDEX` and a column `UNIQUE` are enforced through the table's unique-key sets, the
+  user store lives in a `sys:users` block, data-file paths are stored relative, and `QueryPlan.ToJson` is AOT-safe.
+- **Honest projections and joins.** Four shapes answered with **no rows** and are fixed: an outer join whose side has no
+  rows contributed no columns, a JOIN after `FROM (SELECT …)` was dropped entirely, a chained `FULL`/`LEFT OUTER` join lost
+  its second join (the parser did not know `LEFT OUTER` at all), and a literal in an `ON` predicate never matched. A literal
+  in the select list is now projected as a value, and the unknown-column rule covers qualified names too.
+- **Dependencies.** Newest stable only, never deprecated or vulnerable: `Serilog.Sinks.PeriodicBatching` is gone in favour of
+  Serilog 4.x's own batching, `Microsoft.Bcl.Cryptography` 11.0.1 closes CVE-2026-128145 and `Microsoft.Identity.Web` 4.16.1
+  closes CVE-2026-80092.
+
+Validated by the core suite **3 516 / 0 / 1**, the server integration suite **408 / 0 / 0**, all 17 test projects
+(**5 772 tests / 0 failed / 1 skipped**) and the regression canaries (60 / 0). Notes:
+[`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.3.9]`.
+
+### v2.3.7 — hardening and studio parity
+
+**The hardening and studio-parity release.** Everything the official studio (SCDMS) needs over the network was
+verified contract by contract — see [`docs/SCDMS.md`](docs/SCDMS.md) — and what that check and CI found was fixed in
+the same pass.
+
+- **Server security.** A configured `AllowedDatabases` tenant scope no longer fails open (the binder added `*` to the
+  developer's list, so the wildcard won), `GET /api/v1/schema` and `GET /api/v1/databases` now run the same two-layer
+  authorization as a read, a per-principal login lockout answers `429` with `Retry-After`, password hashes are
+  compared in constant time, request-size limits are shared by REST and gRPC, the anonymous health payload carries an
+  error code instead of exception text, and a failed statement is logged as a class plus a length instead of its text.
+- **Log hygiene.** One resolver (`LogText.OneLine`) reduces every request-derived value that reaches a log line to a
+  single printable line; it closed **90 `cs/log-forging`** code-scanning findings across 13 server files, and a source
+  guard refuses a second copy of the strip.
+- **Engine correctness.** An unevaluable `WHERE` raises instead of returning every row, `COUNT(*)` keeps the rest of
+  the select list and honours its alias, `VACUUM;` is valid, an empty result set reports its columns, and a table name
+  can no longer escape the database directory.
+- **The `.scdb` header crash.** `ScdbFileHeader.WriteTo` copied 512 bytes out of a 432-byte struct, so the header's
+  last 80 bytes were an over-read of the stack (non-deterministic file bytes) and could abort the process with
+  `AccessViolationException`. It is now copied at its own size with deterministic zero padding.
+- **Operate surface.** Full, incremental and differential backups with scheduling and retention (issues #572 / #612),
+  live activity (`GetActivity`), `EXPLAIN` (`Explain`), the security-audit stream (`GetSecurityAudit`), a capability
+  contract (`GrpcCapabilityContract`), queryable views, constraint/DDL metadata and per-session transactions (#564).
+
+Validated by the core suite **3 353 / 0 / 1**, the server integration suite **408 / 0 / 0**, all 17 test projects
+(**5 609 tests / 0 failed**) and the regression canaries (60 / 0). Notes:
+[`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.3.7]`.
+
+### v2.3.6 — the session-close fix
+
+**The #566 fix — a graceful close ends the session.** `SharpCoreDB.Client` dropped the gRPC channel on
+`CloseAsync`/`DisposeAsync` without sending `Disconnect`, so a cleanly closed session (and the shared storage
+transaction it held) lingered until the 30-minute reaper. It now sends a best-effort `Disconnect` first
+(idempotent, short timeout, failures swallowed — a client that truly vanishes is still reclaimed by the reaper),
+so the next `BeginTransaction` works immediately. Pinned by `SharpCoreDBConnectionDisconnectTests` (6 facts, red
+before / green after) and the end-to-end `ServerProbe` check. The engine assembly also now reports its declared
+version (it shipped `FileVersion 0.0.0.0`), and a nightly workflow probes `sharpcoredb-server:latest`.
+Notes: [`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.3.6]`.
+
+### v2.3.4 — toolchain, tests and CI
+
+**The modern toolchain and the release discipline.** C# 15 pinned as GA (no longer "preview"), a full unit-test
+suite for the 2.3.3 server-core code (`SqlProjection` 92.3%, `SqliteMasterQuery` 91.5%, `SchemaCatalog` 95.3%),
+`SharpCoreDB.Server.IntegrationTests` (**294 tests**) wired into `SharpCoreDB.CI.slnf` so it runs on
+Windows/macOS/Linux, a `server-core` Stryker slice, and one Windows-only test made deterministic.
+
+### v2.3.3 — server-mode correctness
+
+**The eight defects found while moving a real client (SCDMS) onto 2.3.2.** Real gRPC transactions (#560),
+`sqlite_master` over gRPC (#558), zero-row projections (#554), real column types and bounded execution (#556),
+real `rowsAffected` (#557), client `GetSchema` (#559), the monitoring RPCs with an honest `UNIMPLEMENTED` (#555)
+and the consumer-shaped `ServerProbe` release gate (#553).
+
+### v2.3.2 — the container release path
+
+**The published image could not be used end-to-end (#550).** A default `docker run` died on a duplicate `master`
+registration, gRPC `Connect` was never public, the minted JWT was discarded, and the grant check denied every
+grant-less principal — all fixed, and the image is now produced by the release itself.
+
+### v2.3.1 — the transaction/ALTER patch
+
+**The patch that re-ran the reporter's cases against the package they would actually install.** Publishing 2.3.0
+was not the end of issue #546: executing its own snippet against the NuGet artifact found five defects that the
+green suite and "fixed in master" had not caught — each one now fixed red→green and pinned by a test that failed
+first.
+
+1. **A committed transaction made every table with a primary key unreadable on the same connection.** The commit
+   path rebuilt the primary-key B-tree by clearing it and then looking each row's storage position up in *that
+   same, now empty, index* — nothing was re-indexed, and reads resolve rows through that index, so `SELECT`
+   returned zero rows until the database was reopened (which is what the old tests did, so they passed).
+2. **A folded constant default crashed the insert**: `INTEGER DEFAULT (2 * 3)` is folded to a `long` and the
+   fixed-width writer needs the column's own `Int32`.
+3. **A default read back from the metadata JSON was a `JsonElement`**, not the declared value, and failed to
+   convert.
+4. **`ALTER TABLE … ADD/DROP COLUMN` left every existing row unreadable on directory storage** — the cached
+   positional layout was stale, so the decoder read three columns from two-column records.
+5. **A rolled-back insert reappeared after a reopen** — the record was already in the file and the reopen's index
+   rebuild resurrected it.
+
+8 of the 11 new cases failed before the fixes. Docs updated with the exact behaviours
+([`docs/CHANGELOG.md`](docs/CHANGELOG.md) › `[2.3.1]`).
+
+## What's new in v2.3.0
+
+**A client can finally describe the table it is editing — and the schema it changes survives the reopen.**
+[Issue #546](https://github.com/MPCoreDeveloper/SharpCoreDB/issues/546) reported a client that could not stage
+an edit: key-based methods (`FindByPrimaryKey`, `UpdateByPrimaryKey`, `DeleteByPrimaryKey`) required knowledge
+of the primary key, while the metadata contract exposed no key at all, `PRAGMA table_info` threw on directory
+storage, `information_schema`'s constraint views answered empty, gRPC `GetSchema` returned `UNIMPLEMENTED` and
+REST `/schema` returned every table with `Columns = []`. All five now answer from **one** reader
+(`MetadataProjection` → `SchemaCatalog` → the constraint views), so no protocol can describe one table
+differently:
+
+- `IMetadataProvider` — `ColumnInfo.IsPrimaryKey` / `IsUnique` / `IsAutoIncrement` / `DefaultValue` /
+  `DefaultExpression`, `TableInfo.PrimaryKeyColumns` / `UniqueConstraints` / `RowIdColumn`.
+- `PRAGMA table_info(name)` — SQLite's row shape (`cid, name, type, notnull, dflt_value, pk`) on **both**
+  storage layouts, quoted/bracketed/backticked and schema-qualified, so FluentMigrator's `ColumnExists` works.
+- `information_schema.table_constraints` / `key_column_usage` / `referential_constraints` /
+  `constraint_column_usage` / `check_constraints` — populated, with deterministic names.
+- gRPC `GetSchema` and REST `/api/v1/schema` — columns with `ordinal`, `row_id_column`, constraints and
+  indexes (additive proto/JSON fields, so old clients keep working).
+
+Alongside it, SQL surface that used to be silently wrong now behaves as SQLite does: `CREATE TABLE … DEFAULT`
+is parsed, enforced **and persisted** on both layouts (constants and the expressions the engine evaluates),
+a column-level `REFERENCES` produces the foreign key it names, a bare `OFFSET` is rejected instead of
+returning page 1, lower-case `select … order by … limit` keeps its clauses, and single-file `ALTER TABLE`
+(ADD / DROP / RENAME COLUMN, `RENAME TO`) is written to the file instead of being lost on the next open.
+Docs: [`docs/manual/query.md`](docs/manual/query.md) §6.7–6.8,
+[`docs/manual/server.md`](docs/manual/server.md) §9.7,
+[`docs/manual/data-modeling.md`](docs/manual/data-modeling.md) §4.1.2.
+
+## What's new in v2.2.1
 
 **Tests first, then the defects they found.** The release adds four suites over surfaces that had no test at
 all — `PageBasedAdapter` (the page engine's window onto a `.scdb` file), `CorruptionDetector`, `SimdHelper`
@@ -407,7 +773,7 @@ Headline changes, grouped by area. Everything below is in the shipped `2.1.0` pa
 ### 1) Embedded mode
 
 ```bash
-dotnet add package SharpCoreDB --version 2.2.1
+dotnet add package SharpCoreDB --version 2.3.15
 ```
 
 ```csharp
@@ -444,8 +810,8 @@ gRPC endpoint: `https://localhost:5001`
 Install client/server packages:
 
 ```bash
-dotnet add package SharpCoreDB.Server.Core --version 2.2.1
-dotnet add package SharpCoreDB.Client --version 2.2.1
+dotnet add package SharpCoreDB.Server.Core --version 2.3.15
+dotnet add package SharpCoreDB.Client --version 2.3.15
 ```
 
 > The server host is a standalone executable (`src/SharpCoreDB.Server`), distributed as the
@@ -476,50 +842,50 @@ dotnet add package SharpCoreDB.Client --version 2.2.1
 
 ## Available NuGet packages
 
-### v2.2.1 — current release (`master`, net11.0 / C# 15 preview)
+### v2.3.15 — current release (`master`, net11.0 / C# 15)
 
 ```bash
 # Core
-dotnet add package SharpCoreDB --version 2.2.1
+dotnet add package SharpCoreDB --version 2.3.15
 
 # Server/client
-dotnet add package SharpCoreDB.Server.Core --version 2.2.1
-dotnet add package SharpCoreDB.Server.Protocol --version 2.2.1
-dotnet add package SharpCoreDB.Client --version 2.2.1
-dotnet add package SharpCoreDB.Client.Protocol --version 2.2.1
-dotnet add package SharpCoreDB.Data.Provider --version 2.2.1
+dotnet add package SharpCoreDB.Server.Core --version 2.3.15
+dotnet add package SharpCoreDB.Server.Protocol --version 2.3.15
+dotnet add package SharpCoreDB.Client --version 2.3.15
+dotnet add package SharpCoreDB.Client.Protocol --version 2.3.15
+dotnet add package SharpCoreDB.Data.Provider --version 2.3.15
 
 # Engines and extensions
-dotnet add package SharpCoreDB.Analytics --version 2.2.1
-dotnet add package SharpCoreDB.VectorSearch --version 2.2.1
-dotnet add package SharpCoreDB.Search --version 2.2.1
-dotnet add package SharpCoreDB.HybridSearch --version 2.2.1
-dotnet add package SharpCoreDB.Graph --version 2.2.1
-dotnet add package SharpCoreDB.Graph.Advanced --version 2.2.1
-dotnet add package SharpCoreDB.Distributed --version 2.2.1
-dotnet add package SharpCoreDB.Provider.Sync --version 2.2.1
-dotnet add package SharpCoreDB.Provider.YesSql --version 2.2.1
-dotnet add package SharpCoreDB.EntityFrameworkCore --version 2.2.1
-dotnet add package SharpCoreDB.Extensions --version 2.2.1
-dotnet add package SharpCoreDB.Identity --version 2.2.1
-dotnet add package SharpCoreDB.Serilog.Sinks --version 2.2.1
+dotnet add package SharpCoreDB.Analytics --version 2.3.15
+dotnet add package SharpCoreDB.VectorSearch --version 2.3.15
+dotnet add package SharpCoreDB.Search --version 2.3.15
+dotnet add package SharpCoreDB.HybridSearch --version 2.3.15
+dotnet add package SharpCoreDB.Graph --version 2.3.15
+dotnet add package SharpCoreDB.Graph.Advanced --version 2.3.15
+dotnet add package SharpCoreDB.Distributed --version 2.3.15
+dotnet add package SharpCoreDB.Provider.Sync --version 2.3.15
+dotnet add package SharpCoreDB.Provider.YesSql --version 2.3.15
+dotnet add package SharpCoreDB.EntityFrameworkCore --version 2.3.15
+dotnet add package SharpCoreDB.Extensions --version 2.3.15
+dotnet add package SharpCoreDB.Identity --version 2.3.15
+dotnet add package SharpCoreDB.Serilog.Sinks --version 2.3.15
 
 # Optional architecture packages
-dotnet add package SharpCoreDB.EventSourcing --version 2.2.1
-dotnet add package SharpCoreDB.Projections --version 2.2.1
-dotnet add package SharpCoreDB.CQRS --version 2.2.1
+dotnet add package SharpCoreDB.EventSourcing --version 2.3.15
+dotnet add package SharpCoreDB.Projections --version 2.3.15
+dotnet add package SharpCoreDB.CQRS --version 2.3.15
 
 # Optional functional adapters
-dotnet add package SharpCoreDB.Functional --version 2.2.1
-dotnet add package SharpCoreDB.Functional.Dapper --version 2.2.1
-dotnet add package SharpCoreDB.Functional.EntityFrameworkCore --version 2.2.1
-dotnet add package SharpCoreDB.Functional.Linq2DB --version 2.2.1
+dotnet add package SharpCoreDB.Functional --version 2.3.15
+dotnet add package SharpCoreDB.Functional.Dapper --version 2.3.15
+dotnet add package SharpCoreDB.Functional.EntityFrameworkCore --version 2.3.15
+dotnet add package SharpCoreDB.Functional.Linq2DB --version 2.3.15
 
 # Hosting and tooling
-dotnet add package SharpCoreDB.Aspire.Hosting --version 2.2.1
+dotnet add package SharpCoreDB.Aspire.Hosting --version 2.3.15
 ```
 
-> The 28 commands above are the complete packable set of this line. **`2.2.1` is a stable release**, so
+> The 28 commands above are the complete packable set of this line. **`2.3.0` is a stable release**, so
 > NuGet selects it by default for a `net11.0` project; a `net10.0` project resolves to the `2.0.0.3` line
 > instead. Pin the version explicitly (as above) when you want to be certain, and tick *Include
 > prerelease* only if you are deliberately testing an RC build.
@@ -566,6 +932,7 @@ dotnet add package SharpCoreDB.Functional.Linq2DB --version 2.0.0.3
 ## Important documentation links
 
 - **Manual (start here):** [`docs/manual/README.md`](docs/manual/README.md) — full feature manual with index
+- **SCDMS (the studio):** [`docs/SCDMS.md`](docs/SCDMS.md) — what the official studio consumes, verified contract by contract
 - **Performance Guide:** [`docs/manual/performance.md`](docs/manual/performance.md) — when SharpCoreDB is fastest + measured v2.x numbers
 - **Roadmap:** [`ROADMAP.md`](./ROADMAP.md) — shipped features, near-term plans, long-term vision
 - Documentation hub: `docs/INDEX.md`

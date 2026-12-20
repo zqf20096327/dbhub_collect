@@ -14,7 +14,7 @@ Built-in tools in AI coding agents (Claude Code, Cursor, Codex, etc.) have known
 
 - **Tab indentation breaks**: LLMs output spaces, but your project uses tabs. The built-in Edit tool writes spaces as-is, corrupting your indentation style.
 - **Encoding corruption**: Editing EUC-KR, Shift-JIS, or GB18030 files silently converts them to UTF-8, breaking legacy projects.
-- **Too many separate tools**: Making the agent find, install, and configure Redis CLI, MySQL client, SSH client, etc. is tedious and error-prone. agent-tool bundles 40 tools into one binary and exposes them on demand through compact profiles.
+- **Too many separate tools**: Making the agent find, install, and configure Redis CLI, MySQL client, SSH client, etc. is tedious and error-prone. agent-tool bundles 43 tools into one binary and exposes them on demand through compact profiles.
 - **No reverse engineering support**: Built-in tools can't disassemble binaries, inspect PE/ELF headers, find function boundaries, or search cross-references. agent-tool includes static binary analysis (disassembly, decompilation to C with PDB/DWARF types, xref, function detection), a DAP debugger, and CheatEngine-style memory tools -- giving your agent full reverse engineering capabilities.
 - **Network censorship**: In some countries, government-level web filtering breaks plain `curl`/`wget` requests. agent-tool uses ECH (Encrypted Client Hello) and DoH (DNS over HTTPS) by default to work around these restrictions.
 
@@ -22,15 +22,13 @@ Built-in tools in AI coding agents (Claude Code, Cursor, Codex, etc.) have known
 
 ## Supported Agents
 
-Claude Code, Codex CLI, Cursor, Windsurf, Cline, Gemini CLI, and any MCP-compatible agent.
+Claude Code, Codex CLI, OpenCode, Cursor, Windsurf, Cline, Gemini CLI, and any MCP-compatible agent.
 
 ## LLM-efficient by default
 
-The default `core` profile exposes only 11 schemas (including `toolbox`) instead of
-all 40. In a protocol-level measurement this reduced the serialized tool list from
-about 74 KB (`full`) to 15 KB. For the smallest steady-state context, start with
-`--profile core-lite`; its five schemas are about 6.4 KB and expose only `read`,
-`write`, `edit`, `grep`, and `toolbox`. Use
+The default `core` profile exposes 12 tools including `calc` and `toolbox`.
+For the smallest tool list, start with `--profile core-lite` to expose only
+`read`, `write`, `edit`, `grep`, `calc`, and `toolbox`. Use
 `toolbox(operation="describe", tool="ssh", compact=true, tool_operation="execute")`
 to load only one operation's fields and required list, then invoke it through
 `toolbox(operation="call", tool="ssh", arguments={...})`. The gateway does not
@@ -49,6 +47,7 @@ Local relative paths resolve against an explicit workspace, then the MCP client 
 
 | Tool | Description | Status |
 |------|-------------|--------|
+| **Calc** | Exact integer arithmetic for addresses and offsets with hexadecimal and decimal results. See `agent_tool_help(topic="tools/calc")`. | ✅ |
 | **Edit** | String replacement with smart indentation and encoding preservation (supports dry_run) | ✅ |
 | **Read** | Encoding-aware, line-numbered reading. Defaults to 400 lines/32K chars, reports truncation and exact `next_offset`, safely handles very long lines, optional SHA-256. Flexible offset and MCP ImageContent support | ✅ |
 | **Write** | Encoding-aware file creation/overwrite | ✅ |
@@ -81,12 +80,14 @@ Local relative paths resolve against an explicit workspace, then the MCP client 
 | **Redis** | Execute Redis commands with formatted output by type. TLS support. Dangerous commands (FLUSHALL, SHUTDOWN, etc.) blocked | ✅ |
 | **SLOC** | Count source lines of code per language. 70+ language detection, per-file/language breakdown, blank line stats, max_depth control | ✅ |
 | **Debug** | Interactive debugger via DAP (Debug Adapter Protocol). Full DAP coverage with bounded values/output and paging for variables, completions, modules, and loaded sources. Tested with dlv (Go), debugpy (Python), codelldb (C/C++/Rust). Works with any DAP-compatible adapter. Stdio and TCP modes. Note: vsdbg (Microsoft) requires VS Code licensing and is not usable standalone — use codelldb or netcoredbg as open-source alternatives | ✅ |
-| **Analyze** | Static binary analysis and reverse engineering of PE/ELF/Mach-O files. Decompiles x86/x64 PE/ELF functions to C with names and types from a matching PDB, embedded DWARF or IL2CPP metadata ([details](#decompilation)); x86/x64/ARM/ARM64 disassembly; semantic instruction search that traces constants into call arguments; xrefs to addresses, strings and struct fields; function bounds and call graphs; RTTI, vtable, pointer and struct-layout inspection; header parsing, imphash, Rich header, DWARF, strings, hexdump, pattern search, entropy, overlay detection and binary diff; persistent user annotations. Only `strings`, `entropy` and `bin_diff` are bound by `max_file_size_mb` | ✅ |
+| **Analyze** | Static binary analysis and reverse engineering of PE/ELF/Mach-O files. Decompiles x86/x64 PE/ELF functions to C with names and types from a matching PDB, embedded DWARF or IL2CPP metadata ([details](#decompilation)); x86/x64/ARM/ARM64 disassembly with filtered x86 ranges (see help topic `analyze/disassemble`); instruction search that traces constants or lists selected instructions in matching functions (help topic `analyze/instruction_search`); dataflow search showing where each function's arguments and the fields read through them are written, called, passed or returned, and where a register's value came from at a crash address; search for instruction sequences ending in ret, an indirect jmp/call or a system call (including ones starting inside other instructions) with their register, memory and stack effects, and decoding of address lists such as captured return-address chains, also at a module's live load address; xrefs to addresses, strings and struct fields; function bounds and call graphs; RTTI, vtable, pointer and struct-layout inspection; header parsing, imphash, Rich header, DWARF, regex-filtered strings, versioned analysis projects with global or folder-local storage (help `analyze/project`), multilingual strings and PE resource translations, typed PE reads, metadata and CLR comparisons, bounded byte regex and row calculations, statistics, joins and optional local persistence with CSV/JSONL export (help `analyze/calculations,result_options,result_store`), hexdump, pattern search, entropy, overlay detection and binary diff; persistent user annotations. Only `strings`, `entropy` and `bin_diff` are bound by `max_file_size_mb` | ✅ |
 | **Memtool** | CheatEngine-style process memory tool — search/filter/read/write memory values, read_chain (resolve base+offset pointer chains, batched in one call), live disassembly (x86/x64/ARM/ARM64), undo, struct pattern search, pointer scan, memory diff. Disk-backed snapshots for large scans. Session management with idle timeout. Windows and Linux. Windows auto-enables SeDebugPrivilege when elevated; opt-in `force_dacl` bypasses a same-user process's self-hardened DACL (original restored after). Long scans yield a `job_id` and stop promptly on cancel (a cancelled filter is rolled back) | ✅ |
 | **Wintool** | Windows GUI automation — find/enumerate windows and child controls, capture screenshots (ImageContent PNG), read clipboard images, read/set text, click, type, send raw messages, show/hide/minimize/maximize, move/resize, close, focus. screenshot/clipboard return ImageContent by default (save_path option for file output). Enables AI agents to "see" and interact with GUI applications. Windows only | ✅ |
 | **CodeGraph** | Semantic code graph for C/C++, Python, Go, C#, Rust and Java: symbol definitions, callers/callees, call trees, class methods and inheritance, importers and unused symbols, across single projects or multi-root workspaces. Resolves overloads, virtual/interface dispatch, aliases and transitive includes. Fully embedded: no compiler, language server or external binary | ✅ |
 | **SetConfig** | Change runtime settings (encoding, file size limit, symlinks, workspace, etc.) | ✅ |
 | **Help** | Built-in usage guide for agents. The large `tools` and `analyze` references return an index and are read one section at a time (`analyze/decompile`) | ✅ |
+
+For reusable analysis rows, pass `output_format="json"` to `analyze`. See `agent_tool_help` topic `analyze/results` for paging, function selection and VA/RVA fields.
 
 ## Decompilation
 
@@ -268,7 +269,7 @@ ALWAYS use agent-tool MCP tools (mcp__agent-tool__*) instead of built-in file to
 ### Auto-install (recommended)
 
 ```bash
-# Register with all detected agents (full auto-approve — all tools)
+# Register with all detected agents
 agent-tool install
 
 # Safe mode — only auto-approve local file tools (no SSH, HTTP, DB, shell)
@@ -280,6 +281,7 @@ agent-tool install --no-auto-approve
 # Register with a specific agent
 agent-tool install claude
 agent-tool install claude --safe-approve
+agent-tool install opencode
 
 # Also install the optional agent skills (Claude Code, Codex)
 agent-tool install --skills
@@ -287,7 +289,10 @@ agent-tool install --skills
 # Uninstall (removes agent-tool entry only, preserves other settings)
 agent-tool uninstall          # from all agents
 agent-tool uninstall claude   # from specific agent
+agent-tool uninstall opencode
 ```
+
+**OpenCode 2.x** is detected by its config directory or the `opencode` command on PATH. Installation registers `mcp.servers.agent-tool` in the global `opencode.json` (or an existing `opencode.jsonc` if the JSON file is absent). Restart OpenCode and run `opencode mcp list`. Approval flags leave OpenCode permissions unchanged.
 
 **Install permission levels:**
 
@@ -346,10 +351,10 @@ agent-tool --profile core+copy+delete+ssh+wintool
 agent-tool --fallback-encoding EUC-KR
 ```
 
-Profiles are presets: `core-lite` (read/write/edit/grep/toolbox), `core` (11
+Profiles are presets: `core-lite` (read/write/edit/grep/calc/toolbox), `core` (12
 schemas), `coding` (core plus broader file/build/shell tools), `remote`, `analysis`,
 and `full`. Append `+tool` names to a preset for a custom initial inventory;
-for example, `core+copy+delete+ssh+wintool` exposes 15 tools while leaving analysis
+for example, `core+copy+delete+ssh+wintool` exposes 16 tools while leaving analysis
 and other remote tools behind the gateway. The same syntax works in
 `AGENT_TOOL_PROFILE` and toolbox `operation=profile`. Unknown tools or empty
 components reject the whole selection before any tools are registered.
@@ -633,6 +638,8 @@ agent-tool includes a `agent_tool_help` tool that agents can call for usage guid
 ```
 
 Available topics: `overview`, `encoding`, `indentation`, `tools`, `debug`, `analyze`, `memtool`, `wintool`, `codegraph`, `troubleshooting`
+
+See the `memtool` help topic for `wait_open`, which watches for new Windows processes with a configurable polling interval.
 
 The two large references, `tools` and `analyze`, return a short index (about 1k tokens) instead of the whole text. One part is requested as `topic/section`, several with commas:
 

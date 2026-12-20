@@ -42,7 +42,7 @@ AI-assisted workflows.
 | Pair 4 `main` | Unreleased | Framework development and upcoming changes |
 | Pair 3 | Maintenance | Existing applications awaiting migration |
 
-The current stable release is [Pair 4.4.4](https://github.com/viames/pair/releases/tag/4.4.4).
+The current stable release is [Pair 4.4.11](https://github.com/viames/pair/releases/tag/4.4.11).
 
 Pair 4 is used in production across the maintainer's applications. The
 [release history](https://github.com/viames/pair/releases) lists published versions;
@@ -78,7 +78,7 @@ application's own `composer.lock`; commit that lock with your application.
 For an existing application, install the framework directly:
 
 ```sh
-composer require "viames/pair:^4.4.4"
+composer require "viames/pair:^4.4.11"
 ```
 
 Then follow the [bootstrap guide](https://github.com/viames/pair/wiki/index)
@@ -121,7 +121,8 @@ and installing the plugin does not upgrade Pair.
 - [Forms](https://github.com/viames/pair/wiki/Form), validation, CSRF, authentication, ACL and sessions
 - [API and CRUD tooling](https://github.com/viames/pair/wiki/API) with explicit read models and OpenAPI contracts
 - [PairUI](https://github.com/viames/pair/wiki/PairUI.js) progressive enhancement, PWA, push and passkeys without a mandatory frontend build
-- [PairMotion](https://github.com/viames/pair/wiki/PairMotion.js) optional motion for server-rendered interfaces. Try the [live operations dashboard](https://viames.github.io/pair/docs/examples/pair-motion-dashboard.html) or the [component examples](https://viames.github.io/pair/docs/examples/pair-motion.html).
+- [PairMotion](https://github.com/viames/pair/wiki/PairMotion.js) is a standalone, build-free JavaScript and CSS library for sites and dashboards. Start with the [animation catalog and minimal HTML](https://viames.github.io/pair/docs/examples/pair-motion-recipes.html), look up a [public API call by task](https://viames.github.io/pair/docs/examples/pair-motion-recipes.html#api), or try the [composed examples](https://viames.github.io/pair/docs/examples/pair-motion.html).
+- [PairNavigation](https://github.com/viames/pair/wiki/PairNavigation.js) compact bottom navigation with optional tab-local section restoration, available since Pair 4.4.8
 - Native iOS/Android helpers and [optional integrations](https://github.com/viames/pair/wiki/Integrations)
 - Conservative upgrade tooling, logging, diagnostics and tests across supported PHP versions
 
@@ -203,7 +204,7 @@ writing changes. Tool mode defaults differ between upgrade generations.
 
 - PHP 8.4.1 or later within PHP 8.x; PHP 8.5 recommended
 - MySQL 8.0 or later for the default database driver
-- Composer 2
+- Composer 2.2 or newer for CLI support with custom vendor or bin directories
 - Apache 2.4 with `mod_rewrite` for the standard web setup
 - PHP extensions: `curl`, `intl`, `json`, `mbstring`, `pdo`, `pdo_mysql`
 
@@ -228,6 +229,7 @@ Run checks from the framework checkout:
 ```sh
 composer install
 composer test
+node --test tests/js/*.test.cjs
 composer test:install
 ```
 
@@ -259,6 +261,7 @@ Choose a guide by task:
 | Start an application | [Starter project](https://github.com/viames/pair_boilerplate), [bootstrap](https://github.com/viames/pair/wiki/index), [configuration](https://github.com/viames/pair/wiki/Configuration-file) |
 | Work on Pair with Codex | [Companion plugin and installation](#pair-plugin-for-codex), [six skills](https://github.com/viames/pair-plugin#skills) |
 | Build modules and APIs | [Wiki learning paths and class reference](https://github.com/viames/pair/wiki), [generator](https://github.com/viames/pair/wiki/Generator) |
+| Enhance server-rendered pages | [PairUI](https://github.com/viames/pair/wiki/PairUI.js), [PairMotion](https://github.com/viames/pair/wiki/PairMotion.js), [PWA and service worker](https://github.com/viames/pair/wiki/PWA) |
 | Upgrade an application | [Pair 4 upgrade guide](https://github.com/viames/pair/blob/main/UPGRADE_V4.md) |
 | Contribute to Pair | [Framework development](#development), [implementation patterns](https://github.com/viames/pair/blob/main/PAIR_PATTERNS.md) |
 

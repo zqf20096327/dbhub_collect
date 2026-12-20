@@ -155,7 +155,7 @@ also needs it, put [tasticsplitter](https://github.com/ogarcia/tasticsplitter)
 ### In a container
 
 Each release, and every push to master, builds an image, for amd64 and arm64:
-`latest` is the last release (`0.16.0`, `0.16` name them too), `master` the
+`latest` is the last release (`0.24.8`, `0.24` name them too), `master` the
 last commit. To try it on your own machine:
 
 ```sh
@@ -204,6 +204,7 @@ meshctl chats                     # the conversations, of every radio
 meshctl nodes tower               # the nodes, those named so
 meshctl messages 0                # a channel's last messages, by slot…
 meshctl messages Óscar            # …or a node's, by name or !id
+meshctl search -i 0 repeater      # messages saying so, in a channel
 meshctl -r 2 send -w 0 hello all  # send, from radio 2, and wait
 meshctl follow                    # messages as they come, every radio
 meshctl -r home trace !0badcafe   # the route to a node and back

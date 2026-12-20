@@ -4,7 +4,7 @@ A Go `database/sql` driver for OceanBase in MySQL and Oracle compatibility modes
 
 **Status: release candidate.** Direct-target acceptance is complete for OceanBase 4.4.2.2 in both compatibility modes. On 2026-12-15 a TLS-enabled direct 4.4.2.2 endpoint reached **114 pass / 0 fail / 3 skip / 27 not applicable** with the 72-scenario acceptance tool over TLS, and both-mode `ChangeUser` passed with second identities. Compression, OBProxy/multi-node, plugin/KDC, mTLS/certificate rotation and Linux-client combinations require deployments the current endpoint cannot provide and are recorded as unverified boundaries, not client gaps. See the [release-readiness assessment](docs/go-driver-completeness.md#release-readiness-assessment) and the [compatibility matrix](docs/go-driver-compatibility-matrix.md).
 
-The [live validation record](docs/live-validation.md) records passing direct MySQL/Oracle 4.4.2.2 scenarios, TLS verification, official Connector/J 2.4.14 source alignment, and deployment validation boundaries. Licensed under [MIT](LICENSE).
+The [live validation record](docs/live-validation.md) records passing direct MySQL/Oracle 4.4.2.2 scenarios, TLS verification, official Connector/J 2.4.14 source alignment, and deployment validation boundaries. See [CHANGELOG.md](CHANGELOG.md) for release history. Licensed under [MIT](LICENSE).
 
 ## Requirements
 
@@ -144,11 +144,10 @@ Performance pass/fail thresholds are intentionally not defined. Live database th
 | [Feature gaps and limitations](docs/go-driver-completeness.md) | Driver gaps separated from server, permission, environment and verification limits |
 | [Compatibility matrix](docs/go-driver-compatibility-matrix.md) | Feature support, conditions and verification status |
 | [Architecture](docs/go-driver-architecture-design.md) | Public contracts, protocol design and package boundaries |
-| [Development plan](docs/go-driver-development-plan.md) | D01–D32 scope and delivery stages |
-| [Development progress](docs/go-driver-development-progress.md) | Implementation history and verification evidence |
 | [Benchmarks](docs/go-driver-benchmarks.md) | Local protocol-peer scenarios, commands, samples and limitations |
 | [Live validation record](docs/live-validation.md) | Merged live-database evidence, current baseline and dated results |
 | [Acceptance tool](docs/go-driver-test-tool.md) | Configure and run the standalone `obtest` database suite |
+| [Changelog](CHANGELOG.md) | Release history and notable changes |
 
 ## Examples and database acceptance
 
@@ -187,4 +186,4 @@ On a `v*` tag push, CI calls the reusable [release workflow](.github/workflows/r
 
 Dedicated fuzz campaigns, Linux/386 checks, extended stability runs and live database acceptance run outside routine CI. Their tests and local commands remain available; ordinary unit tests still run fuzz seeds and the default resource checks. Live integration requires explicit database configuration and `OB_TEST_REQUIRE=1`; routine CI does not read database credentials. Race detection requires a separate cgo-enabled run.
 
-Workflow definitions and local results are not evidence of successful remote execution. Live OceanBase/OBProxy acceptance, platform coverage and race results remain subject to the evidence recorded in development progress.
+Workflow definitions and local results are not evidence of successful remote execution. Live OceanBase/OBProxy acceptance, platform coverage and race results remain subject to the evidence recorded in the [live validation record](docs/live-validation.md) and [compatibility matrix](docs/go-driver-compatibility-matrix.md).

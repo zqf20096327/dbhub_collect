@@ -123,6 +123,31 @@ COCOON_DB_NAME="/data/cocoon/cocoon.db"
 
 > **Note**: When using PostgreSQL, database backups to S3 are not handled by Cocoon. Use `pg_dump` or your database provider's backup solution instead.
 
+#### Listener Configuration
+
+`COCOON_ADDR` (or `--addr`) selects the HTTP listener. By default it is the TCP address `:8080`. To serve on a Unix domain socket instead, prefix the path with `unix:` — this replaces the TCP listener rather than adding to it, which is useful when a reverse proxy runs on the same host:
+
+```bash
+COCOON_ADDR="unix:/run/cocoon/cocoon.sock"
+```
+
+The socket's parent directory must exist and be writable, and the reverse proxy must have permission to connect to the socket. A stale socket left behind by an unclean shutdown is replaced on startup. A socket that is still in use and an existing regular file at the path are errors.
+
+> **Note**: The bundled Docker Compose files set `COCOON_ADDR` to `:8080` and proxy and health-check over TCP. To use a socket there, override `COCOON_ADDR`, share a socket directory between the Cocoon and Caddy containers, point Caddy at `unix//path/to/socket`, and change the health check.
+
+#### Handle Domains
+
+By default, handles live under the hostname (`alice.your-domain.com`). To use a separate domain for handles:
+
+```bash
+# Comma-separated, each starting with a dot (default: .<hostname>)
+COCOON_HANDLE_DOMAINS=".example.social"
+```
+
+> **Note**: The bundled Caddyfiles cover the hostname and `*.<hostname>`. For another handle domain, add it to the site address (`*.example.social`) and point a wildcard DNS record for it at the server.
+
+> **Note**: Handles are verified over HTTPS at `https://<handle>/.well-known/atproto-did`, so each handle domain needs a wildcard DNS record pointing at the server, including the default `*.<hostname>`. The bundled Docker Compose files don't pass `COCOON_HANDLE_DOMAINS` through; add it to the `cocoon` service's `environment` when you set it.
+
 #### SMTP Email Settings
 ```bash
 COCOON_SMTP_USER="your-smtp-username"
@@ -133,9 +158,101 @@ COCOON_SMTP_EMAIL="noreply@example.com"
 COCOON_SMTP_NAME="Cocoon PDS"
 ```
 
+#### Blob Upload Limit
+
+`com.atproto.repo.uploadBlob` accepts at most 300 MiB (314,572,800 bytes) per
+file by default, including requests without a Content-Length header. This
+matches the limit the official PDS installer configures, which leaves room for
+video uploads forwarded by the video service. Set `COCOON_BLOB_UPLOAD_LIMIT` or `--blob-upload-limit`
+to a positive byte count to change it; zero uses the default and negative values
+are rejected. Larger uploads return `BlobTooLarge`. This setting does not apply
+to Spaces uploads or repository imports.
+
+Uploads spool to temporary files before persistence, so allow temporary disk
+space for concurrent uploads. Database-backed blob metadata and parts commit
+together. S3 objects are not deleted on failure: a lost upload or commit
+acknowledgment could otherwise cause a successful upload to be deleted.
+Failed S3 publication can therefore leave an unreferenced object. This is not
+crash-safe cleanup, a total storage quota, or a rate limit.
+
+#### Signing Key Reservations
+
+`com.atproto.server.reserveSigningKey` accepts JSON bodies up to 150 KiB, matching
+the reference PDS's JSON limit, and validates the optional DID. There is no
+dedicated key-generation rate limit. Unlike the reference PDS, Cocoon caps stored
+reservations at 10,000 per database. At capacity, new reservations return HTTP 503;
+existing reservations for a DID remain reusable.
+
+Reservations for a DID do not expire or get evicted: a migration may already have
+published the key. Failed account creation retains the reservation; successful
+creation removes only the consumed key after an identical account copy is stored.
+This protects keys but means abandoned reservations for a DID can fill the pool and
+block new migrations. Account creation only uses reservations made for a DID, so
+reservations made without one expire after 24 hours, and at capacity the oldest of
+them is removed to make room. SQLite and PostgreSQL coordinate the capacity check across processes;
+all writers must run this version for that bound to hold. These limits do not
+apply to Spaces KEM key reservations.
+
+The reference PDS can apply a shared IP limit of 3,000 requests per five minutes.
+Cocoon does not currently have that server-wide limiter; these reservation
+controls do not provide equivalent request-rate protection.
+
+#### Public Blob Listings and Index Upgrade
+
+`com.atproto.sync.getBlob` now serves a file or redirects to it only while a
+public record in that account references it. For unattached uploads and
+Space-only files, it returns `BlobNotFound`. Clients should preview the local
+file before publishing and use `com.atproto.space.getBlob` for Space attachments.
+
+`com.atproto.sync.listBlobs` lists distinct files referenced by public records,
+including references whose payload has not arrived yet during migration. Unused
+uploads and Space-only files are excluded. Pages use ascending CID cursors,
+default to 500 entries and accept limits from 1 to 1,000. Restart an in-progress
+listing without its old timestamp cursor after upgrading. An optional `since`
+repository revision lists files referenced by records written strictly after
+that revision, including updates that keep the same file. Malformed `since`
+values return HTTP 400. Imports stamp all public references with a new revision
+after both the source and any valid destination revision. Source revisions more
+than five minutes ahead of the server clock are rejected, matching Indigo's
+relay drift tolerance. An account already carrying a far-future revision from
+an older build keeps that ordering; relays may reject its commits until the
+server clock catches up. An already exhausted destination revision cannot be
+advanced; writes and imports fail without changing the repository.
+
+References with unknown history, including those indexed during an upgrade,
+are always included rather than risking an incomplete migration. Updating their
+record or importing the repository gives them a known revision. Versions that
+maintain public references but do not stamp revisions recreate changed references
+with unknown history; returning to this version safely re-lists those files.
+Startup does not invent revisions for old references.
+
+Do not import repositories on an older build after upgrading: those imports can
+move revisions backwards and invalidate incremental listing boundaries. Plan
+rollback with matching database and blob backups before accepting new writes;
+account for later writes before restoring backups. Older builds may recreate a
+redundant blob index that this version removes on startup, so allow extra startup
+time when moving between versions on a large database.
+
+The first startup builds a persistent public-reference index before accepting
+traffic. Allow extra startup time and database space for large accounts. Progress
+commits in batches of 2,048 records; a failed upgrade resumes at the last completed
+batch. Malformed legacy records stop startup with the affected account in the
+error rather than serving an incomplete list. Stop other database writers during
+the upgrade and take a database backup before starting this version. The index
+records the repository revision it matches. Older versions do not maintain it, so
+if one runs after this version and changes an account's records, the next startup
+of this version finds the revision mismatch and rebuilds that account's index
+before serving. Normal listings do not take a repository write lock, and uploads
+no longer rescan all public records.
+
 #### S3 Storage
 
-Cocoon supports S3-compatible storage for both database backups (SQLite only) and blob storage (images, videos, etc.):
+Cocoon can use S3-compatible storage for SQLite backups, blobs, or both.
+
+> **Warning**: Keep the bucket private. When both features are enabled, SQLite
+> backups share the bucket with blobs. Backups contain account private keys and
+> password hashes. Even a CDN that only serves `blobs/` can expose Space-only
+> attachments, which share that path with public files.
 
 ```bash
 # Enable S3 backups (SQLite databases only - hourly backups)
@@ -151,21 +268,60 @@ COCOON_S3_BUCKET="your-bucket"
 COCOON_S3_ENDPOINT="https://s3.amazonaws.com"
 COCOON_S3_ACCESS_KEY="your-access-key"
 COCOON_S3_SECRET_KEY="your-secret-key"
-
-# Optional: CDN/public URL for blob redirects
-# When set, com.atproto.sync.getBlob redirects to this URL instead of proxying
-COCOON_S3_CDN_URL="https://cdn.example.com"
 ```
+
+Hourly SQLite backups stream from a private temporary file. Leave enough space
+in the system temporary directory for one database snapshot. Cocoon runs one
+backup at a time. Slow uploads can run longer than an hour. Cocoon cancels an
+upload if it makes no progress for an hour. Only a successful upload updates
+the last backup time.
+
+On shutdown, Cocoon cancels the backup and waits for SQLite to finish any
+pending disk sync before removing the temporary file. If you run Cocoon in a
+container, allow enough time for that cleanup before forcing it to stop.
 
 **Blob Storage Options:**
 - `COCOON_S3_BLOBSTORE_ENABLED=false` (default): Blobs stored in the database
 - `COCOON_S3_BLOBSTORE_ENABLED=true`: Blobs stored in S3 bucket under `blobs/{did}/{cid}`
 
-**Blob Serving Options:**
-- Without `COCOON_S3_CDN_URL`: Blobs are proxied through the PDS server
-- With `COCOON_S3_CDN_URL`: `getBlob` returns a 302 redirect to `{CDN_URL}/blobs/{did}/{cid}`
+**Blob downloads:** Leave `COCOON_S3_CDN_URL` unset to serve files through
+Cocoon. This keeps Cocoon's access checks in place. Some versions of Cocoon
+serve unattached uploads through public sync to anyone who knows the DID and
+CID. See the [Spaces documentation](docs/spaces.md) for your version.
 
-> **Tip**: For Cloudflare R2, you can use the public bucket URL as the CDN URL. For AWS S3, you can use CloudFront or the S3 bucket URL directly if public access is enabled.
+If you set `COCOON_S3_CDN_URL`, `com.atproto.sync.getBlob` returns a 302
+redirect to `{CDN_URL}/blobs/{did}/{cid}` for S3 blobs. Cocoon sets no expiry
+on this URL. A public CDN can keep serving the file directly even after Cocoon
+stops serving it.
+
+If you previously allowed public access, also disable it on the bucket and CDN,
+purge cached copies and review what was exposed. Unsetting the URL alone does
+not revoke old links or recall downloaded copies.
+
+**Cleanup:** With S3 blob storage enabled, Cocoon asks S3 to delete a file
+after a record change removes its last public or Space reference in that
+account. If a batch attaches a file and then removes the link, Cocoon keeps
+the upload. Importing a public repository also keeps existing uploads, even
+if the imported records no longer use them. Space imports check for files
+that are no longer in use.
+
+When you delete an account, Cocoon asks S3 to delete all known files for
+that account, including unattached uploads. Cocoon waits up to 30 seconds
+per batch of 500 files and continues with the next batch if one fails.
+Grant `s3:DeleteObject` only for `blobs/`, not backups.
+
+Cleanup is best effort. Failures and restarts can leave files behind. Cocoon
+does not sweep old uploads or legacy nested keys. Versioned buckets may keep
+older copies.
+
+Re-uploading the same file uses the same key. While a delete of that key is
+still in progress, `com.atproto.repo.uploadBlob` returns HTTP 503
+`BlobPendingDeletion` so the delete cannot remove the new upload. Retry the
+upload after a moment.
+
+Back up S3 files alongside the database. A database snapshot alone cannot
+restore deleted S3 files. Do not expire `blobs/` by age alone: older files
+may still be in use.
 
 #### Outbound proxy requests
 

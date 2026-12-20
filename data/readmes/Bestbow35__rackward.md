@@ -4,12 +4,15 @@
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 
 > Keeps watch over your rack, and charts every port in it.
-> Join the telegram Chat if you have any issues Questions or suggestions https://t.me/+BjS_6yiBFb45Yjhh
+
+[![Join the Rackward chat on Telegram](https://img.shields.io/badge/Telegram-join%20the%20chat-26a5e4?logo=telegram&logoColor=white)](https://t.me/+BjS_6yiBFb45Yjhh)
+&nbsp;Questions, problems and ideas are welcome.
 
 Self-hosted homelab discovery. Rackward reads your router, switches, access points, hypervisors and NAS
 through their own read-only APIs, draws the physical topology down to the switch port, records
 every change, checks every service it finds, watches disks, backups and updates, and sends one alert per
-root cause when something breaks.
+root cause when something breaks. Its **Home** page is a start page for the whole lab: every web app it found, with live
+numbers from 169 apps' widgets, arranged by dragging and set up in the browser.
 
 One Go binary with the web UI built in. It installs natively under systemd, on any Linux host or in a
 Proxmox LXC; no container image is published yet.
@@ -24,24 +27,35 @@ Proxmox LXC; no container image is published yet.
 make build && ./rackward serve --demo        # or: ./rackward --demo
 ```
 
-Then open <http://127.0.0.1:8080>. The demo runs a **built-in fake lab** (a gateway, three switches,
-two access points, a Proxmox host with eight guests, a NAS with apps, a UPS and a few clients) through the
-real pipeline. It needs no configuration and no login, and it contacts nothing on your network. A
+Then open <http://127.0.0.1:8080>. The demo runs a **built-in fake lab** (a gateway, four switches and a 10G
+aggregation switch, three Wi-Fi access points, a Proxmox host with 23 guests running a typical self-hosted stack, a
+12-disk NAS, a UPS, cameras and 25 clients) through the real pipeline. It needs no configuration and no login, and it contacts nothing on your network. A
 15-minute script repeats so there's always something to watch: a web app fails and recovers, a VM
 starts and stops, a NAS disk drops out of its pool, and a switch loses power. The database is a
 temporary one, deleted on exit (`-data DIR` keeps it, `-listen ADDR` changes the address).
 
 ## What it does
 
+**Home, your start page**
+
+| | |
+|---|---|
+| **Every app, found** | Each web app Rackward finds gets a card with its icon, status, response time and uptime, its full address and the VM or container it runs in. Groups, tabs, bookmarks and Favorites; typing anywhere searches. |
+| **Widgets** | Live numbers on the cards from [169 apps](docs/widgets.md), ported from Homepage: Pi-hole's blocked queries, Sonarr's queue, Proxmox's guests, qBittorrent's speeds… Set up in the browser, and they can reuse a source you already added. Every widget only reads. An info strip on top holds a greeting, the time, search, the host's resources and the weather. |
+| **Arrange it live** | Drag cards, groups, bookmarks and info items where you want them, with a mouse or a finger, and widen a card by its corner. Every change shows as you make it and saves by itself, with Undo; something new is added as soon as it's complete, even if you just click away. Cards can have their own colour, and a background image of your own can sit behind the whole app. |
+| **Coming from Homepage** | Import your Homepage `settings.yaml`, `services.yaml`, `bookmarks.yaml` and `widgets.yaml`, see the plan first, and export back. Docker containers' `homepage.*` labels are offered as suggestions on their cards. |
+
+![Home with a background image, frosted cards, live widgets and the info strip](docs/screenshots/home.png)
+
 **Find and map**
 
 | | |
 |---|---|
 | **Topology** | Merges what every source sees (LLDP, LACP, MAC tables) into one device per real thing and one link per cable, each with its evidence and a confidence. Bonds, LAGs, guests on hosts, clients behind unmanaged switches. |
-| **Map** | Drag devices and they snap into line; point at a cable to see both ports. Server cards list what runs on them, NAS cards their pools and drives. |
-| **Front panels** | Each switch and router drawn port by port (embedded NetBox device-type library plus verified layout hints). Click a port to see what's plugged into it. |
+| **Map** | Drag devices and they snap into line (press **Select**, or Shift-drag a box, to move or line up several at once; an access point can keep its Wi-Fi devices as a Wi-Fi group, so devices that join or roam there fall into place); point at a cable to see both ports. Server cards list what runs on them, NAS cards their pools and drives. |
+| **Front panels** | Each switch and router drawn port by port, in its real colour and shape, with link, activity and PoE lights that blink (embedded NetBox device-type library plus verified layout hints). Click a port to see what's plugged into it. |
 | **Racks and floor plans** | Draw your 19″ or 10″ racks, mount hardware and patch cables through patch panels. Place access points and wall jacks on a floor plan, trace a jack to its switch port and estimate Wi-Fi coverage. |
-| **Start page and network** | Every web app found, with domains, reverse proxies and certificates, IP addresses and VLANs, and what the internet can reach. The port map exports to PDF or CSV. |
+| **Web apps and network** | Domains, reverse proxies and certificates, IP addresses and VLANs, and what the internet can reach. The port map exports to PDF or CSV, the device list to CSV or Markdown. |
 | **Hand edits** | Add a dumb switch or a cable discovery can't see. Discovered data never overwrites what you entered. |
 
 **Watch**
@@ -49,19 +63,29 @@ temporary one, deleted on exit (`-data DIR` keeps it, `-listen ADDR` changes the
 | | |
 |---|---|
 | **Changes** | Every scan is compared with the last one: devices new or gone, guests started or stopped, links up, down or moved, IPs changed. |
-| **Service checks** | Finds HTTP(S) and TCP services on running VMs, containers and apps and checks them, with uptime and response times. |
+| **Service checks** | Finds HTTP(S) and TCP services on running VMs, containers and apps and checks them, with uptime and response times. One setting (`services.checks: false`) turns all of it off. |
 | **Health, backups, power** | Disks, pools and storage; what has no backup and what failed; UPS state and power draw. |
 | **Updates and configs** | What's outdated and known CVEs; every version of switch, router and guest configs, secrets masked, with side-by-side diffs. |
 | **Alerts and logs** | One message per root cause through ntfy, Telegram, Discord, Slack, email, webhooks and others (shoutrrr). When a host goes down you get "pve-01 unreachable", not one message for each of its 30 services. Logs from your sources and syslog in one place. |
-| **Media stack** | Optional: the Seerr → Sonarr/Radarr → download client → Plex pipeline, with each request followed through it. |
+| **Media stack** | Optional: the route from Seerr through Sonarr/Radarr, the download client and FileFlows to Plex, Emby or Jellyfin, and music through Lidarr to Navidrome, drawn live. Every request is followed through it and grouped by what it waits for, with the reason and a link to where you fix it. |
+
+![The Media page: the route a request takes, app by app, and the requests that need a hand](docs/screenshots/media.png)
 
 **Write it down**
 
 | | |
 |---|---|
-| **Notes and recovery** | Notes and runbooks per device, what goes down with it, and a printable disaster-recovery document. |
+| **Notes and recovery** | Notes and runbooks that link to each other, to devices and to services, with *linked from* lists, review dates that flag stale ones, and an export as plain Markdown files; what goes down with a device; a printable disaster-recovery document. |
 | **Assets and labels** | Purchases, warranties and where credentials are kept; QR labels for devices, cables and ports. |
 | **Showcase** | Pictures of your map or racks with names and addresses replaced, and public read-only links you can revoke. |
+
+**Connect it**
+
+| | |
+|---|---|
+| **API tokens** | Read-only keys for dashboards and scripts, each limited to what it's for, revocable. `/api/summary` gives the lab in a dozen counts, with a ready gethomepage widget. |
+| **Prometheus and Home Assistant** | `/metrics` for Prometheus (a Grafana dashboard is included), and a Home Assistant `rest:` configuration shown in Settings. |
+| **AI assistants (MCP)** | A read-only MCP server: ask Claude or another assistant what changed this week, why a service is down or where a device is plugged in. It answers from the same data the pages show, and can't change anything. |
 
 Every page also works on a phone.
 
@@ -73,8 +97,8 @@ restarts and the like are off until `config.yaml` enables them, each with its ow
 
 | | |
 |---|---|
-| **Run against real hardware** | UniFi Network, MikroTik SwitchOS, Proxmox VE, TrueNAS, OpenWrt, SNMP v1/v2c, Linux servers running `lldpd`, an APC UPS over SNMP, Nginx Proxy Manager, Cloudflare Tunnel, syslog |
-| **Written from the vendor's documentation, not yet run live** | MikroTik RouterOS, SNMP v3, Unraid, Synology, OPNsense, pfSense, Docker and Portainer, Pi-hole, AdGuard Home, Technitium, Kea, Caddy, Traefik, Proxmox Backup Server, restic and Borg status files, NUT, smart plugs, Redfish |
+| **Run against real hardware** | UniFi Network, MikroTik SwitchOS, Proxmox VE, TrueNAS, OpenWrt, SNMP v1/v2c, SNMP v3 (SHA1/AES128), VMware ESXi 6.7 and 8.0 over SNMP, Linux servers running `lldpd`, an APC UPS over SNMP, Nginx Proxy Manager, Cloudflare Tunnel, syslog |
+| **Written from the vendor's documentation, not yet run live** | MikroTik RouterOS, SNMP v3's other protocols, Unraid, Synology, UniFi NAS (UNAS), OPNsense, pfSense, Docker and Portainer, Pi-hole, AdGuard Home, Technitium, Kea, Caddy, Traefik, Proxmox Backup Server, restic and Borg status files, NUT, smart plugs, Redfish |
 
 Some features of a tested source are newer than its last live run (TrueNAS apps, for one). The exact state of
 each is in the [setup guide's verification table](docs/setup-guide.md).
@@ -83,13 +107,13 @@ each is in the [setup guide's verification table](docs/setup-guide.md).
 
 All from the built-in demo.
 
-| Device page | Services |
+| Home, editing | Device page |
 |---|---|
-| ![A switch's front panel and every port's link](docs/screenshots/device.png) | ![Discovered services, uptime and the last 24 hours](docs/screenshots/services.png) |
-| **Health** | **Alerts** |
-| ![Pools, disks, storages and backups](docs/screenshots/health.png) | ![Incidents grouped by root cause](docs/screenshots/alerts.png) |
-| **Racks** | |
-| ![A rack in cabling mode: patch panel, switches and servers with their cables](docs/screenshots/racks.png) | |
+| ![Home in edit mode: the page settings drawer, background and card settings applied as they change](docs/screenshots/home-edit.png) | ![A switch's front panel and every port's link](docs/screenshots/device.png) |
+| **Services** | **Health** |
+| ![Discovered services, uptime and the last 24 hours](docs/screenshots/services.png) | ![Pools, disks, storages and backups](docs/screenshots/health.png) |
+| **Alerts** | **Racks** |
+| ![Incidents grouped by root cause](docs/screenshots/alerts.png) | ![A rack in cabling mode: patch panel, switches and servers with their cables](docs/screenshots/racks.png) |
 
 ## Install
 
@@ -201,7 +225,19 @@ make dist         # release files in dist/: binaries for amd64 + arm64, scripts,
 
 `./rackward help` lists the commands: `serve`, `probe` (one collector's view as JSON), `links`
 (the cable table), `cycle`, `events`, `checks`, `alerts`, `media`, `dr` (the recovery document),
-`check-config`, `hash-password`, `reset-login`, `rollback`, `catalog`, `version`, `licenses`.
+`check-config`, `hash-password`, `reset-login`, `rollback`, `catalog`, `mcp` (connects an MCP client that speaks only
+stdio), `version`, `licenses`.
+
+## Join the chat
+
+[**Rackward on Telegram**](https://t.me/+BjS_6yiBFb45Yjhh) is where to ask questions, report a problem, and say what
+you'd like Rackward to do next.
+
+When you write, it helps to say:
+
+1. **What you'd like it to do**, or what's missing or annoying today.
+2. **What gear you run** (router, switches, hypervisor, NAS, UPS), so we know which sources matter most.
+3. **Your version** (the *About* page) and what you expected to happen, if something went wrong.
 
 ## Documentation
 
@@ -209,6 +245,7 @@ make dist         # release files in dist/: binaries for amd64 + arm64, scripts,
 |---|---|
 | [docs/setup-guide.md](docs/setup-guide.md) | Connecting each source: read-only access, verifying it, config, troubleshooting |
 | [config.example.yaml](config.example.yaml) | Every setting, with defaults |
+| [docs/widgets.md](docs/widgets.md) | Every Home widget: the apps, the sign-in each needs, its fields |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to work on Rackward, including how to add a collector |
 | [RACKWARD_BUILD_PLAN.md](RACKWARD_BUILD_PLAN.md) | The design and the milestone plan |
 | [docs/decisions/](docs/decisions/) | Decision records |
@@ -222,3 +259,6 @@ if you offer a modified version to others over a network, you must offer them it
 
 The software built into Rackward keeps its own licenses: see
 [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), or run `rackward licenses`.
+Home's widgets are ported from [Homepage](https://github.com/gethomepage/homepage) (GPL-3.0) and its app icons
+come from [dashboard-icons](https://github.com/homarr-labs/dashboard-icons) (Apache-2.0): see
+[THIRD_PARTY.md](THIRD_PARTY.md).

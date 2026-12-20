@@ -73,7 +73,7 @@ dbVisitor 提供了多层次的 API 抽象，允许在 **简单性** 与 **灵�
   - [通用 Mapper](https://www.hasor.net/cn/dbvisitor/docs/guides/api/mapper)，通用 Mapper 可以让您的程序在数据访问层变得更加精炼。
   - [构造器 API](https://www.hasor.net/cn/dbvisitor/docs/guides/api/lambda)，通过链式调用的方式构造查询条件，避免了手写 SQL 的繁琐。
   - [文件 Mapper](https://www.hasor.net/cn/dbvisitor/docs/guides/api/file_mapper)，通过文件的方式编写 SQL 或 DSL，使得 SQL 逻辑与代码完全分离。
-  - [JDBC 适配器](https://www.hasor.net/cn/dbvisitor/docs/drivers/about)，提供对 JDBC 的标准封装，支持各类非关系型数据库的接入。
+  - [JDBC 适配器](https://www.hasor.net/cn/dbvisitor/docs/drivers/dev)，提供对 JDBC 的标准封装，支持各类非关系型数据库的接入。
 - **对象映射**：
     - [一套 API](https://www.hasor.net/cn/dbvisitor/docs/guides/core/mapping/about) 应对不同类型数据源，学习曲线平稳，无需掌握复杂的概念。
     - 支持智能结果集映射，自动处理 [驼峰转换](https://www.hasor.net/cn/dbvisitor/docs/guides/core/mapping/camel_case) 与属性填充。
@@ -120,9 +120,9 @@ dbVisitor 提供了多层次的 API 抽象，允许在 **简单性** 与 **灵�
 - **驱动适配器**：
   - 可化身为独立的 JDBC Driver，让 MyBatis/Hibernate 也能操作 NoSQL。
   - 支持通过标准 JDBC URL 连接各类数据库。
-  - 已经适配，支持 [Redis](https://www.hasor.net/cn/dbvisitor/docs/drivers/redis/about)、
-    [MongoDB](https://www.hasor.net/cn/dbvisitor/docs/drivers/mongo/about)、
-    [ElasticSearch](https://www.hasor.net/cn/dbvisitor/docs/drivers/elastic/about) 等。
+  - 已经适配，支持 [Redis](https://www.hasor.net/cn/dbvisitor/docs/drivers/redis)、
+    [MongoDB](https://www.hasor.net/cn/dbvisitor/docs/drivers/mongo)、
+    [ElasticSearch](https://www.hasor.net/cn/dbvisitor/docs/drivers/elastic) 等。
 
 ## 💡 为何选择 dbVisitor？ | Why dbVisitor
 

@@ -6,6 +6,7 @@
 
 **Reliable, strictly-ordered event delivery from your database to Apache Kafka — no CDC, no Kafka Connect, no two-phase commit.**
 
+[![Status](https://img.shields.io/badge/status-stable-brightgreen.svg)](https://github.com/alirux/tandem-transactional-outbox-kafka/releases/latest)
 [![CI](https://github.com/alirux/tandem-transactional-outbox-kafka/actions/workflows/ci.yml/badge.svg)](https://github.com/alirux/tandem-transactional-outbox-kafka/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/github/alirux/tandem-transactional-outbox-kafka/graph/badge.svg?token=YKA7T7YCFD)](https://codecov.io/github/alirux/tandem-transactional-outbox-kafka)
 [![Docs](https://img.shields.io/readthedocs/tandem-codingful)](https://tandem-codingful.readthedocs.io/)
@@ -13,11 +14,15 @@
 [![Java](https://img.shields.io/badge/Java-17%2B-orange.svg)](#)
 [![Maven Central](https://img.shields.io/maven-central/v/com.codingful/tandem-core.svg?label=maven)](https://central.sonatype.com/artifact/com.codingful/tandem-core)
 [![javadoc](https://javadoc.io/badge2/com.codingful/tandem-core/javadoc.svg)](https://javadoc.io/doc/com.codingful/tandem-core)
-[![Status](https://img.shields.io/badge/status-release%20candidate%20%C2%B7%20API%20frozen-blue.svg)](https://github.com/alirux/tandem-transactional-outbox-kafka/releases/tag/v1.0.0-rc.3)
 
 **[tandem.codingful.com](https://tandem.codingful.com)**
 
 </div>
+
+> **This branch is the next release, 1.1.** What is marked **Since 1.1** is not on Maven Central yet.
+> For the current release, 1.0, see the
+> [`1.0.x` branch](https://github.com/alirux/tandem-transactional-outbox-kafka/tree/1.0.x) and
+> [its guide](https://tandem-codingful.readthedocs.io/1.0.x/).
 
 ## What is Tandem?
 
@@ -35,9 +40,10 @@ available at [tandem.codingful.com/how-it-works](https://tandem.codingful.com/ho
 <img src="docs/tandem-architecture.png" alt="Tandem architecture: your application writes the domain change and the outbox row in one transaction to PostgreSQL; the Tandem relay polls tandem_outbox, publishes to Apache Kafka keyed by aggregate_id, and marks the row done — no CDC, no Kafka Connect, no extra infrastructure" width="100%" />
 
 It targets the gap between a **hand-rolled outbox** (correct, but every subtle trap is yours to
-get right) and **Debezium/CDC** (powerful, but a separate distributed system to operate):
-no extra infrastructure — just your relational database and Kafka — with the correctness traps
-already handled.
+get right) and **Debezium/CDC** (powerful, but it reads the database's replication log: a
+replication privilege, a slot that retains log while its single reader is down, and on Kafka
+Connect a cluster to operate). Tandem needs no extra infrastructure and no replication log, just
+your relational database and Kafka, with the correctness traps already handled.
 
 ## Why Tandem?
 
@@ -413,7 +419,7 @@ insert happens earlier, so by default the lock is taken too late to order anythi
 row after an explicit flush, and it does its job. That still doesn't cover writers that only touch
 *children* of the aggregate, where there is no shared row to lock; `lockedWrite()` asks Tandem to take
 its own advisory lock on the aggregate id instead. Details and measurements:
-[HLD §4.2](docs/HLD.md#42-ordering-established-at-write-time), [HLD-seq.md](docs/HLD-seq.md).
+[HLD §4.2](docs/HLD.md#42-ordering-established-at-write-time), [HLD-seq §3 and §4](docs/HLD-seq.md).
 
 **If you pick `seq(...)`, that same flush timing is a second trap.** A JPA `@Version` only advances at
 flush, so a write-side tier running inside the caller's transaction reads the pre-increment value —

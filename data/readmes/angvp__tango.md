@@ -68,6 +68,16 @@ curl http://localhost:8000/greetings/World/
 - **OpenAPI 3.1** generated from your routes, with Swagger UI (`openapi.New`, or `openapi.Dev` to serve it only while developing).
 - **A CLI** (`tango run/check/makemigrations/openapi/migrate/newproject/newapp/tui/shell/admin`) that wraps ordinary `go build` and `go run` rather than replacing them.
 
+## Logging in production
+
+`slog.Default()` writes plain text to standard error, which some hosting platforms show as an error. For JSON on standard output with a `level` and a `message` key, add one line before you serve:
+
+```go
+slog.SetDefault(tango.NewLogger())
+```
+
+`TANGO_LOG_FORMAT`, `TANGO_LOG_STREAM` and `TANGO_LOG_LEVEL` change its defaults. See [logging in production](docs/guides/observability.md#logging-in-production).
+
 ## Principles
 
 > If writing normal Go is simpler than invoking tanGO, write normal Go.
@@ -89,11 +99,12 @@ curl http://localhost:8000/greetings/World/
   - [`api-with-admin`](examples/api-with-admin): a JSON API and the HTML admin over one set of models, linked by a foreign key, with a dev-only OpenAPI document and Swagger UI;
   - [`notes-starter`](examples/notes-starter): a keepable starter with generated migrations, the admin and rate limiting;
   - [`jwt-api`](examples/jwt-api): a JSON route behind stateless bearer JWTs;
-  - [`realtime-chat`](examples/realtime-chat): WebSocket rooms with JWT auth, sequenced frames and graceful shutdown;
+  - [`realtime-chat`](examples/realtime-chat): WebSocket rooms with JWT auth, sequenced frames, graceful shutdown and mail for what a member missed through durable tasks;
   - [`accounts-mail`](examples/accounts-mail): the `accounts` app's password reset and email verification, with emails printed to the terminal;
   - [`spa-accounts`](examples/spa-accounts): the backend of a single-page app: `accounts`' JSON mode with bearer tokens, a host profile written in the registration transaction, a JSON field edited in the admin, and bounded `varchar` fields;
   - [`uploads`](examples/uploads): a document locker: `storage.Upload` reads one multipart file, the host keeps the generated key in its own model, and `storage.Serve` delivers it to its owner, on the local disk;
   - [`existing-postgres`](examples/existing-postgres): adopting a PostgreSQL database that already exists: `int4`, `naive`, `notnull`, defaults and named indexes describe it exactly, a `model.Date` field, and the baseline recorded as applied instead of run;
+  - [`shop`](examples/shop): a product catalog with a `model.Decimal` price, `created` and `updated` timestamps and soft delete, with exact sums in SQL;
   - [`cache`](examples/cache): `cache.FetchJSON` over a bounded in-process cache for a recomputable read, with a versioned prefix and a fail-open hook;
   - [`reusable-greetings`](examples/reusable-greetings) and [`reusable-greetings-host`](examples/reusable-greetings-host): a reusable app with contributed migrations and static assets, and a host installing it;
   - [`board`](examples/board): the tutorial's finished application, deployable as a container.

@@ -11,7 +11,7 @@
 <a href="https://github.com/abourtnik/emojis-world/actions">
 <img src="https://github.com/abourtnik/emojis-world/actions/workflows/CI-CD.yml/badge.svg" alt="Build Status">
 </a>
-<a href="https://www.paypal.com/donate/?hosted_button_id=P4KH8VMKM6XMJ">
+<a href="https://www.paypal.com/donate?hosted_button_id=NVFWWQRU79TNW">
 <img src="https://img.shields.io/badge/Donate-blue?logo=paypal" alt="Donate Paypal">
 </a>
 
@@ -384,7 +384,7 @@ API Rate Limiting : **500 REQUESTS / DAY / IP**.
 | X-Ratelimit-Remaining | Your current number of request                                             | 100        |
 | X-Ratelimit-Reset     | Date in timestamp at which the rate limit resets                           | 1743518607 |
 
-* API is using PHP with Laravel 12 framework
+* API is using PHP with Laravel 13 framework
 * All emojis data are stored in a MySQL and Typesense databases
 
 ---

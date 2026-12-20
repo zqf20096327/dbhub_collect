@@ -5,24 +5,20 @@ digging. **Outcrop** is a **read-only** web dashboard that does the same
 for [SlateDB](https://slatedb.io): it inspects databases directly from
 object storage, layer by layer.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/demo-poster.webp" />
+    <img src="docs/demo.webp" alt="A one-minute tour of Outcrop, from discovering SlateDB databases and tracing WAL writes to inspecting the LSM tree, compactions, and checkpoint storage" width="880" />
+  </picture>
+</p>
+
 SlateDB keeps all of its state (manifests, WAL SSTs, L0 SSTs, sorted runs,
 checkpoints) in the object store, so the dashboard needs no cooperation from
 the running writer. It performs **zero writes**: only manifest reads, SST
 metadata reads, and object listings.
 
-Built against SlateDB **0.15.x**; older or newer manifest formats may not
+Built against SlateDB **0.18.x**; older or newer manifest formats may not
 decode.
-
-<p align="center">
-  <img src="docs/lsm.png" alt="LSM Tree page: levels by size and key-range coverage for a 75 GiB database" width="780" />
-</p>
-
-<details>
-<summary><strong>More screenshots</strong></summary>
-<p align="center">
-  <img src="docs/overview.png" alt="Overview page: sizes, WAL window, epochs, checkpoints, and the storage & garbage breakdown" width="780" />
-</p>
-</details>
 
 ## Features
 
@@ -33,7 +29,11 @@ decode.
 - **Understands SlateDB**: semantic manifest diffs, a narrated activity
   feed, GC-accurate garbage accounting, health alerts.
 - **Visualizes the LSM**: level sizes, key-range coverage (read amp),
-  per-SST drill-down, manifest-history scrubber.
+  per-SST drill-down, and a timeline of retained manifests by write time.
+  Taller ticks group nearby versions. Use the arrows to step through them.
+- **Tracks incremental output** in the compaction timeline and Jobs table.
+  Open a job and move across the chart or use the arrow keys to inspect
+  each worker snapshot and its subcompactions.
 - **REST API with OpenAPI**: everything the UI shows is JSON; spec and
   interactive reference at `/api/docs`.
 - **Prometheus metrics** at `/metrics`.
@@ -57,120 +57,85 @@ from source (see Development).
 
 ## Running
 
-Everything is one binary, and DBs are **auto-discovered**: the dashboard
-walks the configured object store(s) and detects a SlateDB wherever a
-prefix has a `manifest/` directory with manifest files in it. The fleet
-page lists every discovered DB; each DB gets its own URLs under `/db/{id}`.
+Point Outcrop at an object store using `CLOUD_PROVIDER` (`aws`, `gcp`,
+`azure`, `local`, or `memory`, configured with the same env vars as
+`slatedb-cli`), or pass `--config` for multiple stores. Outcrop
+auto-discovers SlateDB databases and serves the dashboard at
+`http://127.0.0.1:8333`.
 
 ```sh
-# Single store from ambient env vars (exactly like slatedb-cli); scans the
-# whole store by default, or scoped prefixes via --root (repeatable).
+# Single store via env vars (S3, GCS, Azure, local, or memory)
+CLOUD_PROVIDER=aws AWS_BUCKET=my-bucket AWS_REGION=us-east-1 outcrop
 CLOUD_PROVIDER=local LOCAL_PATH=/path/to/store outcrop
-CLOUD_PROVIDER=aws AWS_BUCKET=my-bucket ... outcrop serve --root dbs/
 
-# Multiple stores via a self-contained TOML config:
+# Multiple stores via TOML config
 outcrop serve --config stores.toml
-
-# REST API only (no UI). CORS defaults to '*' in this mode so a ui-only
-# instance can call it from the browser; restrict with --cors-allow-origin.
-outcrop serve --api-only
-
-# UI only: serves just the SPA, with the API base baked into index.html;
-# the browser calls that API directly. No object-store config needed here.
-outcrop serve --ui-only --api-url http://api-host:8333
 ```
 
-`stores.toml` carries each store's provider settings inline, keyed by the
-[documented env-var names](https://docs.rs/slatedb/latest/slatedb/admin/)
-lowercased. Values may reference ambient env vars
-with `${VAR}`: that's how multiple stores of the same provider use
-different credentials without putting secrets in the file (unset keys also
-fall through to the ambient env):
+**Outcrop has no built-in authentication.** Keep it on localhost or put
+it behind a reverse proxy that requires sign-in.
 
-```toml
-[[stores]]
-name = "local"
-provider = "local"            # local | memory | aws | azure
-local_path = "/data/store"
-roots = [""]                  # prefixes to scan (default: the store root)
-
-[[stores]]
-name = "prod"
-provider = "aws"
-aws_bucket = "prod-bucket"
-aws_region = "us-east-1"
-aws_access_key_id = "${PROD_AWS_KEY_ID}"
-aws_secret_access_key = "${PROD_AWS_SECRET}"
-roots = ["dbs/"]
-```
-
-Serve flags:
-
-- `--config FILE`: multi-store TOML, or `--root PREFIX` (repeatable) to
-  scope the ambient-env store
-- `--listen ADDR` (default `127.0.0.1:8333`)
-- `--cache-ttl-secs N` (default 5): object-store reads of mutable state
-  are cached and shared across viewers, so polling cost stays bounded
-- `--scan-depth N` (default 4), `--scan-ttl-secs N` (default 60): DB
-  discovery
-- `--api-only`, or `--ui-only --api-url URL`: split deployments
-- `--cors-allow-origin ORIGIN` (repeatable)
-
-The dashboard has **no authentication** and, while read-only, exposes DB
-metadata (key ranges, checkpoint names, store paths). It binds to
-localhost by default; to share it, put it behind a reverse proxy that
-handles auth, or at least bind only to a trusted network.
+See [Running Outcrop](docs/running.md) for cloud providers,
+`stores.toml`, discovery/caching flags, and `--api-only`/`--ui-only`
+split deployments (or browse [all docs](docs/README.md)).
 
 ## REST API
 
-Everything the UI shows comes from a JSON API you can use directly:
+Everything the UI shows is backed by a read-only JSON API under
+`/api/dbs/{store}:{path}/…`, with Prometheus metrics at `/metrics` and
+an OpenAPI 3.1 spec at `/api/openapi.json` (interactive reference at
+`/api/docs`, or run `outcrop openapi` offline).
 
-- `GET /api/dbs`: discovered databases; per-DB resources live under
-  `/api/dbs/{db}/…` where `{db}` is the id `{store}:{path}` as a single
-  path segment (percent-encode any slashes in the path).
-- `GET /api/openapi.json`: OpenAPI 3.1 document covering every endpoint
-  and schema. Generate typed clients with any OpenAPI generator, e.g.
-  `npx openapi-typescript http://127.0.0.1:8333/api/openapi.json`.
-- `GET /api/docs`: interactive API reference rendering that spec (the
-  viewer script loads from a CDN; the spec itself is self-contained).
-- `GET /metrics`: Prometheus exposition for every discovered DB (sizes,
-  SST counts, WAL window, epochs, manifest freshness), root-level by
-  convention.
+```sh
+curl -fsS http://127.0.0.1:8333/api/dbs
+curl -fsS http://127.0.0.1:8333/api/dbs/default:demo-db-1/overview
+```
 
-Errors are JSON `{"error": "..."}` with conventional status codes. List
-endpoints cap their `limit` parameters server-side because every item can
-cost an object-store request.
+See the [REST API guide](docs/api.md) for ID encoding, endpoints,
+pagination, and client upgrade notes.
 
 ## Demo
 
-```sh
-# Seed three demo DBs into ./demo-data if missing, then simulate live
-# traffic against all of them concurrently until Ctrl-C (this is the only
-# mode that writes; the dashboard itself never does). Each DB runs at a
-# different rate and phase, and randomly (but stably, by name) decides
-# whether it's segmented (RFC-0024) so the fleet shows both shapes.
-cargo run -- traffic              # --dbs, --rate, --checkpoint-secs, --segments
-# add --clean to delete ./demo-data first and start from scratch
+Seed three local demo databases under `./demo-data` and simulate live
+traffic (puts, deletes, compaction, GC, and checkpoints) until Ctrl-C:
 
-# Then watch them (the fleet page lists all three):
-CLOUD_PROVIDER=local LOCAL_PATH=$(pwd)/demo-data cargo run
+```sh
+outcrop traffic
 ```
 
-Note: `LOCAL_PATH` must be absolute; the object store canonicalizes it.
+In another terminal from the same directory, start the dashboard and
+open `http://127.0.0.1:8333`:
+
+```sh
+CLOUD_PROVIDER=local LOCAL_PATH="$PWD/demo-data" outcrop
+```
+
+See the [demo guide](docs/demo.md) for traffic options, bulk seeding
+(`--target-size`), incremental compaction, and running from source.
 
 ## Development
 
+Use stable Rust and Node.js 22.13 or newer. The generated TypeScript
+response types are checked in so the web build runs independently.
+After editing the Rust API schemas, run `npm run generate --prefix web`
+and include the updated types. CI checks that they match the API.
+
 ```sh
+npm ci --prefix web
+npm test --prefix web
 npm run dev --prefix web    # Vite dev server on :5173, proxies /api to :8333
 npx tsc --noEmit            # typecheck the frontend (run inside web/)
 cargo test                  # backend unit tests
+cargo test --no-default-features  # dashboard without the demo writer
 ./scripts/smoke.sh          # curl every endpoint against a running server
 
-# Release binary with the frontend embedded (single-file deploy);
-# needs Rust (stable) and Node 18+:
+# Release binary with the frontend embedded (single-file deploy)
 npm run build --prefix web && cargo build --release
 ```
 
 In debug builds the server reads `web/dist` from disk, so after
 `npm run build --prefix web` a running debug server picks up frontend
 changes without a cargo rebuild; release builds embed the assets.
+
+After dashboard changes, [regenerate the README tour](scripts/tour/README.md)
+from the current UI and the saved demo data.

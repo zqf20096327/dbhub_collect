@@ -31,6 +31,8 @@ A self-hosted personal finance tracker. Track monthly budgets, manage assets and
 
 Track monthly budgets with variable-income support, fixed expenses, a daily transaction log, and a spend/invest split that adapts automatically to your income history. The dashboard gives a live view of total equity, budget health, asset allocation, and a running net worth chart.
 
+Payments you make for your employer can be marked as outlays («Utlegg for arbeidsgiver»): they leave your spending and the savings rate, and wait in an «Utlegg» box on the Budget page until you mark them refunded. A refund counts in the month of your last payday, since it came with that salary. When that month's income comes from an imported payslip, the refunded total is taken out of the payslip's net, because the net includes the refund (a refund that came as its own deposit that month is not taken out twice). Income you typed yourself, or the salary estimate, is not changed.
+
 Assets covers your investment portfolio, property equity, crypto, and cash reserves with tax-aware calculations and a 15-year growth projection. The loan calculator handles first-time buyer, homeowner, and buy-and-sell scenarios with full amortization schedules and tax benefit calculations. Supports NOK, USD, or any custom currency, and ships with full Norwegian and English translations.
 
 ## How to run it
@@ -176,7 +178,7 @@ For how the wrapper works and how releases are cut, see [`desktop/README.md`](de
 
 New versions never touch your data. To move to a newer version:
 
-**The desktop app (A), installed with Homebrew:** run `brew upgrade --cask headroom-finance`.
+**The desktop app (A), installed with Homebrew:** run `brew update && brew upgrade --cask headroom-finance`.
 
 **Moving a downloaded desktop app to Homebrew:** quit Headroom, then run the command below. It replaces
 the app in Applications, and your data stays where it is in a separate folder. You will likely need to
@@ -216,7 +218,7 @@ git pull
 make build
 ```
 
-Because you re-attach the same `-v headroom_data:/data` volume, or reuse the same Docker Compose volume via `make build`, **all your budgets, transactions, and settings carry over untouched.** Only `docker-compose down -v` or deleting the volume by hand ever removes data.
+Because you re-attach the same `-v headroom_data:/data` volume, or reuse the same Docker Compose volume via `make build`, **all your budgets, transactions, and settings carry over untouched.** Only `docker compose down -v` or deleting the volume by hand ever removes data.
 
 > **Tip:** before a big update, it costs nothing to take a snapshot first — `make backup`, or **Settings → Export** in the app (see [Data persistence](#data-persistence)).
 
@@ -243,6 +245,7 @@ For iterating on the frontend you can run the API and Vite dev server directly:
 
 ```bash
 npm install
+npm run build:server          # bundle the monthly work the server runs each morning
 node server/index.js          # API on :3001 (writes to ./data)
 npm run dev                   # Vite on :5173, proxies /api → :3001
 make seed-local               # optional: seed ./data with demo data
@@ -288,7 +291,14 @@ Headroom has **no login by default** (there's an [optional password](#optional-p
 
 Only change the port binding to `0.0.0.0` (all interfaces) if you understand that this exposes unauthenticated access to everyone who can reach that network.
 
-**Optional hardening:** set `ALLOWED_HOSTS` (see [Configuration](#configuration)) to reject requests whose `Host` header isn't one you expect — a small guard against DNS-rebinding. It's off by default so the app works behind any hostname without configuration.
+**Host names (DNS rebinding guard):** a web page can point a host name it controls at `127.0.0.1` and then read the app as if it were that page. To stop this, the app checks the `Host` header of each request:
+
+- `localhost`, `127.0.0.1`, `[::1]` and any IP address are always served, on any port.
+- Any other host name is refused with status `421` while the password is off. To use one, add it to `ALLOWED_HOSTS` (see [Configuration](#configuration)), for example `ALLOWED_HOSTS=finance.example.com`.
+- While the [password](#optional-password) is on and `ALLOWED_HOSTS` is not set, every host name is served, so an instance behind a reverse proxy with a password keeps working with no new settings. Turning the password off from such a host name is refused until that name is in `ALLOWED_HOSTS`, so you can't lock yourself out.
+- **Upgrade note:** an instance reached by a host name with the password off and no `ALLOWED_HOSTS` now gets `421` until you set `ALLOWED_HOSTS` to that name and restart. The `421` answer says which name to add.
+- **Upgrade note:** `POST /api/bank/sync` now needs an `X-Headroom-Source` header (any value). A cron job that calls it with `curl` needs `-H 'X-Headroom-Source: cron'`, or it gets `403`.
+- When `ALLOWED_HOSTS` is set, only the loopback names, IP addresses and the names in the list are served, with or without the password. The desktop app sets it to `127.0.0.1`.
 
 ### Optional password
 
@@ -297,13 +307,13 @@ A single shared password can gate the app (single-user, so it's one password —
 - **In the app:** Settings → **Access** → set a password. Stored only as a `scrypt` hash.
 - **Via environment:** set `AUTH_PASSWORD` (e.g. a Kubernetes Secret). This forces auth on and takes precedence over the in-app setting, which then shows as "managed by server". Unset it to hand control back to the app.
 
-Sessions last 90 days (an httpOnly cookie). Health checks (`/healthz`) stay open. This gates the app's API — it is **not** a substitute for the reverse-proxy / VPN options above, and a password sent over plain `http://` on an untrusted network is weak, so only rely on it behind HTTPS. If you forget the password: unset `AUTH_PASSWORD`, or clear the `auth_config` row in the SQLite DB (or delete the DB to start fresh).
+Sessions last 90 days (an httpOnly cookie). The database keeps only a hash of each session token, so a backup file does not hold a working cookie. A new password (in the app, or a changed `AUTH_PASSWORD` at the next start) ends all sessions, so every device logs in again. Failed logins are limited to 10 per client IP address and 30 in all per 15 minutes; a successful login does not count. Behind a reverse proxy, set `TRUST_PROXY` so the app sees the real address, and make sure the app port is reachable only through that proxy. Health checks (`/healthz`) stay open. This gates the app's API — it is **not** a substitute for the reverse-proxy / VPN options above, and a password sent over plain `http://` on an untrusted network is weak, so only rely on it behind HTTPS. If you forget the password: unset `AUTH_PASSWORD`, or clear the `auth_config` row in the SQLite DB (or delete the DB to start fresh).
 
 ## Use it on your phone
 
 Headroom has a full mobile layout and is a **PWA (installable web app)** — you can add it to your phone's home screen and it opens fullscreen with its own icon, just like a native app. There's nothing to install from an app store.
 
-**This only works if your phone can reach the server.** That rules out the laptop-only setup (`localhost` is just the laptop) — you need the **homelab + private tunnel** option from [Security](#security): host it on a home server and connect your phone over **WireGuard** or **Tailscale** first. Then open the app's address (e.g. `http://headroom.local` or the server's IP) on the phone.
+**This only works if your phone can reach the server.** That rules out the laptop-only setup (`localhost` is just the laptop) — you need the **homelab + private tunnel** option from [Security](#security): host it on a home server and connect your phone over **WireGuard** or **Tailscale** first. Then open the app's address (e.g. `http://headroom.local` or the server's IP) on the phone. A host name such as `headroom.local` needs `ALLOWED_HOSTS=headroom.local` on the server; the server's IP works as is.
 
 **iPhone / iPad (Safari)** — iOS only installs web apps from Safari, not Chrome:
 
@@ -328,10 +338,11 @@ All optional — the defaults are sensible and nothing needs to be set.
 | `DATA_DIR` | `/data` (in Docker) | Where the SQLite database is stored. |
 | `PORT` | `3001` | Port the server listens on inside the container. |
 | `BIND_HOST` | _(unset — all interfaces)_ | Address to bind to. The desktop app sets `127.0.0.1`; in Docker the loopback restriction comes from the port mapping instead. |
-| `ALLOWED_HOSTS` | _(unset — all hosts allowed)_ | Comma-separated hostname allowlist, e.g. `finance.example.com,localhost`. When unset, no host filtering is applied. |
+| `ALLOWED_HOSTS` | _(unset)_ | Comma-separated host names to serve in addition to `localhost`, `127.0.0.1`, `[::1]` and IP addresses, e.g. `finance.example.com`. When unset, other host names get `421` while the password is off, and are served while it is on. See [Security](#security). |
 | `AUTH_PASSWORD` | _(unset — auth off)_ | When set, forces the [optional password](#optional-password) on with this password, overriding the in-app Settings toggle. |
+| `MONTHLY_WORK_DAILY` | `1` | The server runs the monthly work once a day from 05:00 local time (the image sets `TZ=Europe/Oslo`): it categorizes bank rows, posts this month's automatic transfers and saves the month's snapshots, as the app does when it opens. With automation off in Settings it posts nothing but still categorizes and saves snapshots. Missed months still wait for you. Set `0` to turn it off. |
 | `DEMO_MODE` | _(unset — off)_ | Set to `1` to run this instance as a [public read-only demo](#public-demo-mode). |
-| `TRUST_PROXY` | _(unset)_ | Demo mode only. The reverse proxy in front of the demo, preferably as its IP or CIDR (`10.0.0.0/8`, comma-separated for several), or as a hop count from `1` to `10`. Lets the per-visitor rate limit see the real client IP from `X-Forwarded-For`. Ignored outside demo mode. |
+| `TRUST_PROXY` | _(unset)_ | The reverse proxy in front of the app, preferably as its IP or CIDR (`10.0.0.0/8`, comma-separated for several), or as a hop count from `1` to `10`. Lets the per-client rate limits (failed logins, and every API call in demo mode) see the real client IP from `X-Forwarded-For`. When unset, forwarded headers are ignored. Set it only when the app port is reachable through that proxy alone: a client that can reach the port directly can send any `X-Forwarded-For`. Outside demo mode a bad value is ignored with a warning. |
 
 ## Public demo mode
 
@@ -386,7 +397,7 @@ protects the API, but pointing it at your own data volume still serves that data
 to the internet on `GET /api/data`.
 
 ```yaml
-# docker-compose snippet for a demo instance
+# Docker Compose snippet for a demo instance
 environment:
   DEMO_MODE: "1"
   ALLOWED_HOSTS: "demo.example.com"
@@ -403,7 +414,7 @@ Everything you enter lives in one SQLite database inside the named Docker volume
 - Updating to a new version (see [Updating](#updating))
 
 **Your data is only removed if you explicitly delete it:**
-- `docker-compose down -v` (the `-v` deletes the volume), or
+- `docker compose down -v` (the `-v` deletes the volume), or
 - `docker volume rm headroom_data`
 
 ### Backups
@@ -451,6 +462,7 @@ The app is a thin JSON API over the single-blob store (no per-field endpoints). 
 | `GET /api/wage-stats` | Curated national median-wage series. |
 | `GET /api/kvmpris?postnr=####&type=…` | Average m²-price + sale count for the kommune a postnummer belongs to, by dwelling type (SSB) — backs the Loan page's estimated property value. Same cache/cooldown/serve-stale shape as inflation. |
 | `GET /api/policyrate` | Norges Bank key policy rate series — backs the Loan page's compare-rate card. Same cache/cooldown/serve-stale shape as inflation. |
+| `GET /api/prices?isin=…` | Latest price per ISIN (at most 50) from Yahoo Finance, for the holdings card's estimate. Only the ISINs leave the server. The ticker is looked up once, a price is kept 1 hour, and the last price is served with `stale` when Yahoo fails. `checkedAt` is when Yahoo last answered. Unofficial endpoint: the card falls back to the imported prices. Returns no prices on a demo instance. |
 | `GET/POST/DELETE /api/bank/*` | Enable Banking transaction sync (`status`, `aspsps`, `link`, `callback`, `sync`, `config`, `key`, `connection/:id`) — see `scripts/enable-banking/`. |
 
 ## Tech stack

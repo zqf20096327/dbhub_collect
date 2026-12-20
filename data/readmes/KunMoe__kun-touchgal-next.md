@@ -30,7 +30,7 @@ https://discord.gg/e4QePvPQTB
 KUN_DATABASE_URL = "postgresql://postgres:kunloveren@localhost:5432/touchgal?schema=public"
 
 # 网站 URL, 不变即可
-KUN_VISUAL_NOVEL_SITE_URL = "https://www.touchgal.ink"
+KUN_VISUAL_NOVEL_SITE_URL = "https://www.touchgal.pro"
 
 # 开发环境 URL, 不变即可
 NEXT_PUBLIC_KUN_PATCH_ADDRESS_DEV = "http://127.0.0.1:3000"
@@ -52,7 +52,6 @@ NODE_ENV = "development"
 # 邮件服务地址
 KUN_VISUAL_NOVEL_EMAIL_FROM = "鲲 Galgame 补丁"
 KUN_VISUAL_NOVEL_EMAIL_HOST = "moyu.moe"
-KUN_VISUAL_NOVEL_EMAIL_PORT = '587'
 KUN_VISUAL_NOVEL_EMAIL_ACCOUNT = "auth@moyu.moe"
 KUN_VISUAL_NOVEL_EMAIL_PASSWORD = "莲最可爱！"
 
@@ -65,7 +64,6 @@ KUN_VISUAL_NOVEL_S3_STORAGE_REGION = "us-west-001"
 NEXT_PUBLIC_KUN_VISUAL_NOVEL_S3_STORAGE_URL = "https://touchgal-patch.moyu.moe"
 
 # 图床相关配置
-KUN_VISUAL_NOVEL_IMAGE_BED_HOST = "touchgal-image.moyu.moe"
 KUN_VISUAL_NOVEL_IMAGE_BED_URL = "https://touchgal-image.moyu.moe"
 ```
 

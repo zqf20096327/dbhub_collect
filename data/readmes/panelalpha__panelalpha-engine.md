@@ -38,7 +38,7 @@ Open source. Self-hosted. Easy for anyone, not just sysadmins.
 <p>
 <a href="#step-1-install-engine-on-your-vps"><img src="https://img.shields.io/badge/install-one--liner-2f8f46" alt="One-line install"></a>
 <a href="#step-1-install-engine-on-your-vps"><img src="https://img.shields.io/badge/Debian_12%2F13-Ubuntu_22.04%2F24.04%2F26.04-a80030" alt="Supported OS"></a>
-<a href="docs/04-connecting-your-ai/your-assistant.md"><img src="https://img.shields.io/badge/MCP-323_tools-6f42c1" alt="323 MCP tools"></a>
+<a href="docs/04-connecting-your-ai/your-assistant.md"><img src="https://img.shields.io/badge/MCP-368_tools-6f42c1" alt="368 MCP tools"></a>
 <a href="#license"><img src="https://img.shields.io/badge/license-Apache_2.0-0b7285" alt="Apache 2.0"></a>
 <a href="https://discord.gg/9twHWR7xGX"><img src="https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white" alt="Join Discord"></a>
 </p>
@@ -101,7 +101,7 @@ curl --proto '=https' -fsSL https://get.panelalpha.com/engine | sh -s -- --repo 
 
 When it finishes, it prints the address of your new site and, unless you pass `--no-password`, the password that opens it. For private repositories, your own password, or running an app on a server that already has the engine, see: [One-line app installation command](docs/02-getting-started/install.md#one-line-app-installation-command).
 
-Prefer to do the two steps separately? Use the command below to install only the engine, and deploy your application later from your assistant (see Step 2):
+Prefer to do the two steps separately? Use the command below to install only the engine, and deploy your application later from your assistant (see Step 3):
 
 ```bash
 curl --proto '=https' -fsSL https://get.panelalpha.com/engine | sh
@@ -111,7 +111,7 @@ That is it. Your server is ready. For custom name, your own TLS certificate, or 
 
 ### Step 2: Connect your AI agent
 
-At the end of the install the engine asks which assistant you use and prints the exact command to run on your own computer. To connect another one later, run this on the server:
+At the end of the install the engine prints a ready-made command for Claude Code to run on your own computer. To connect a different assistant, run this on the server:
 
 ```bash
 pae connect
@@ -151,9 +151,9 @@ deploy github.com/anna/invoicer to my server
 
 > Done. Available at `invoicer.panelalpha.online`
 
-Every project gets a free `panelalpha.online` address the moment it exists. When you are ready, ask for your own domain and the certificate comes with it.
+If your VPS has a public IPv4 address, every project gets a free `panelalpha.online` address the moment it exists, unless you have set your own base domain for sites. When you are ready, ask for your own domain and the certificate comes with it.
 
-Prefer to do it from the server yourself? [Deploy straight from git](docs/README.md#3-put-your-project-online).
+For a private repository or a zip of files: [Put your project online](docs/README.md#3-put-your-project-online).
 
 ---
 
@@ -169,12 +169,12 @@ No commands to learn, and no magic phrases either. These are examples of the lev
 | `Push it to staging first.` | A linked copy with its own address. Push it live when you are happy, in either direction. |
 | `Install WordPress here, admin user anna.` | WordPress installed and ready, with WP-CLI available for everything after that. |
 | `Create a MySQL database for this project and a user for it.` | Database, user and privileges, without you touching SQL. |
-| `Roll back to yesterday's backup.` | The backup is restored, and the current state is saved first, just in case. |
+| `Roll back to yesterday's backup.` | After you confirm, the backup replaces the live project. Anything created since that backup is gone. |
 | `Only let our office reach this internal tool.` | A firewall rule limiting that project to the addresses you name. |
 | `Set up a Cloudflare tunnel for n8n.mydomain.com.` | DNS and the tunnel configured, which is also how you serve a site from a server behind NAT. |
 | `How much traffic did we get last week?` | Usage, logs and limits for that project, and the server as a whole. |
 
-More worked examples: [what to ask](docs/04-connecting-your-ai/your-assistant.md#what-to-ask). The complete list of what your assistant can reach: [323 tools](docs/04-connecting-your-ai/your-assistant.md).
+More worked examples: [what to ask](docs/04-connecting-your-ai/your-assistant.md#what-to-ask). The complete list of what your assistant can reach: [368 tools](docs/04-connecting-your-ai/your-assistant.md).
 
 ---
 

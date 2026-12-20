@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="assets/readme/hero.svg" width="100%" alt="WireDraft: design racks, cable ports, model VLANs, and document it in one browser workspace">
+  <img src="assets/readme/hero.svg?v=2" width="100%" alt="WireDraft: design racks, cable ports, model VLANs, and document it in one browser workspace">
 </h1>
 
 <div align="center">
@@ -14,13 +14,13 @@
 [![GHCR](https://img.shields.io/badge/GHCR-ghcr.io%2Farumes31%2Fwiredraft-2496ED?logo=docker&logoColor=white)](https://github.com/arumes31/wiredraft/pkgs/container/wiredraft)
 [![License: MIT](https://img.shields.io/github/license/arumes31/wiredraft)](LICENSE)
 
-[Screenshots](#screenshots) · [Quick start](#quick-start) · [First use](#first-use) · [Workspace guide](#workspace-guide) · [GHCR](#run-the-ghcr-image) · [Configuration](#configuration) · [Entra login](#microsoft-entra-id-login) · [HTTP API](#http-api) · [Development](#development) · [Documentation](#documentation)
+[Screenshots](#screenshots) · [Stack](#technology-stack) · [Quick start](#quick-start) · [First use](#first-use) · [Features](#features) · [Workspace guide](#workspace-guide) · [Architecture](#architecture) · [GHCR](#run-the-ghcr-image) · [Configuration](#configuration) · [Entra login](#microsoft-entra-id-login) · [HTTP API](#http-api) · [MCP](#mcp-server-for-ai-assistants) · [Development](#development) · [Contributing](#contributing)
 
 </div>
 
 WireDraft is a self-hosted rack, cabling, and VLAN planning application. A single Go server embeds the browser UI and API; PostgreSQL stores complete topology documents, revision metadata, users, TOTP state, recovery codes, and organization access. Uploaded field photos live in a separate private media volume and are delivered only after map-organization authorization.
 
-![WireDraft rack workspace with physical links](e2e/__screenshots__/rack-faceplates.png)
+![WireDraft walkthrough: sign-in, a new map, two racks filled from the hardware catalog, VLANs, a FortiGate HA cluster and Aruba VSF stack, cabling through patch panels, port VLAN configuration, and a highlighted VLAN trace](assets/readme/usage.gif)
 
 <p align="center">
   <img src="assets/readme/workflow.svg" width="100%" alt="How WireDraft works: place hardware in racks, draw port-to-port links, model VLANs and link groups, validate VLAN mismatches, loops and spanning tree, then export PDF, HTML, workbook, SVG, PNG, or JSON">
@@ -28,13 +28,29 @@ WireDraft is a self-hosted rack, cabling, and VLAN planning application. A singl
 
 ## Screenshots
 
-The full workspace with the starter topology: topology navigator and map stats on the left, rack elevations with routed cables in the centre, and the minimap at the bottom right.
+Two 12U racks, front and rear: a FortiGate 100F HA pair and an Aruba CX 6300M VSF stack in rack A01, Dell PowerEdge servers and an APC Smart-UPS in rack B01, joined through Cat6 patch panels with rear permanent links.
 
-![WireDraft workspace showing the topology navigator, four devices with routed cables, and the minimap](assets/readme/screenshots/workspace.png)
+![Racks A01 and B01 front and rear with firewalls, stacked switches, patch panels, servers and a UPS, cabled through the patch panels](assets/readme/screenshots/rack.png)
+
+![VLAN 20 trace highlighting the path from the core switch through both patch panels to the server NIC](assets/readme/screenshots/trace.png)
+
+![WireDraft workspace showing the topology navigator with the rack, its devices and VLANs, the rack elevations, and the minimap](assets/readme/screenshots/workspace.png)
 
 | VLAN matrix | Hardware catalog |
 | --- | --- |
-| ![VLAN matrix dialog listing native, management, users, and guest VLANs with a form to add a network](assets/readme/screenshots/vlan-matrix.png) | ![Install device dialog searching the offline hardware catalog for Aruba switches and access points](assets/readme/screenshots/hardware-catalog.png) |
+| ![VLAN matrix dialog listing native, management, servers, and users VLANs with a form to add a network](assets/readme/screenshots/vlan-matrix.png) | ![Install device dialog placing a FortiGate 100F from the offline hardware catalog at rack unit 12](assets/readme/screenshots/hardware-catalog.png) |
+
+## Technology stack
+
+| Layer | Technology |
+| --- | --- |
+| Server | Go 1.27.5, standard-library `net/http` router, one static binary (`CGO_ENABLED=0`) |
+| Persistence | PostgreSQL 14+ (17 in the Compose files) through `pgx` v5; embedded `golang-migrate` migrations |
+| Authentication | Argon2id passwords, TOTP (`pquerna/otp`), AES-256-GCM sealed TOTP secrets, optional Microsoft Entra ID via `go-oidc` and OAuth 2 with PKCE |
+| Frontend | Native ES modules, Canvas 2D and SVG, no framework and no CDN; embedded with `go:embed`, minified by `esbuild` at release time |
+| Live updates and automation | Server-Sent Events per map; built-in MCP server (Streamable HTTP) |
+| Tests | `go test` with race and fuzz runs, Node.js 24 test runner with `c8`, Playwright (Chromium, Firefox, WebKit) with axe-core |
+| Delivery | `scratch` container image for amd64 and arm64 on GHCR, Docker Compose, SBOM and signed provenance |
 
 ## Quick start
 
@@ -53,7 +69,7 @@ cd wiredraft
 cp .env.example .env
 ```
 
-Open `.env` and replace both example passwords. The administrator password must contain at least 12 characters. Then start the services:
+Open `.env` and set `POSTGRES_PASSWORD` and `WIREDRAFT_ADMIN_PASSWORD`; both are empty in the example, and the stack refuses to start until they are set. The administrator password must contain at least 12 characters. Then start the services:
 
 ```sh
 mkdir -p data/postgres data/media
@@ -94,7 +110,7 @@ Accounts are global: a user may be granted one, several, or all organizations. T
 
 Open **Identity Control > Administration** for the dedicated user and organization management area. Search or filter the Users directory, then choose **Manage** to edit access or sign-in settings. **Add user** shows only the fields needed for local/TOTP or Microsoft Entra accounts. The Organizations directory links to everyone with effective access, including administrators and global grants. Use **Back to workspace** to return to the remembered map.
 
-Guest access is disabled by default. Set `WIREDRAFT_GUEST_ENABLED=true` before startup to let anonymous visitors open the shared Guest workspace with read/write access; existing Guest maps are kept while it is disabled. Guest sessions are limited to 10 new sessions per client address every 5 minutes, four times that many live sessions per client address, and 1024 live sessions in total (`WIREDRAFT_GUEST_SESSIONS_PER_CLIENT`, `WIREDRAFT_GUEST_SESSION_LIMIT`).
+Guest access is disabled by default. Set `WIREDRAFT_GUEST_ENABLED=true` before startup to let anonymous visitors open the shared Guest workspace with read/write access; existing Guest maps are kept while it is disabled. Guests can view photos but cannot upload them. Guest sessions are limited to 10 new sessions per client address every 5 minutes, four times that many live sessions per client address, and 1024 live sessions in total (`WIREDRAFT_GUEST_SESSIONS_PER_CLIENT`, `WIREDRAFT_GUEST_SESSION_LIMIT`).
 
 ## Run the GHCR image
 
@@ -106,13 +122,13 @@ docker pull ghcr.io/arumes31/wiredraft:latest
 
 Available tags include `latest`, `main`, `sha-<commit>`, `v<version>`, `<version>`, and `<major>.<minor>` according to the triggering branch or release tag. Use a version or digest instead of `latest` for repeatable production deployments.
 
-The repository includes a standalone [GHCR Compose stack](docker-compose.ghcr.yml) with both the application and PostgreSQL. WireDraft embeds and applies pending schema migrations before serving requests, keeps the database and protected media in separate host directories, waits for database readiness, and runs with a read-only root filesystem and dropped Linux capabilities. The accompanying [.env.example](.env.example) lists every setting accepted by this stack with runnable defaults and placeholder credentials.
+The repository includes a standalone [GHCR Compose stack](docker-compose.ghcr.yml) with both the application and PostgreSQL. WireDraft embeds and applies pending schema migrations before serving requests, keeps the database and protected media in separate host directories, waits for database readiness, and runs with a read-only root filesystem and dropped Linux capabilities. The accompanying [.env.example](.env.example) lists every setting accepted by this stack with runnable defaults; the two passwords are left empty and must be set.
 
 Start it from a WireDraft checkout:
 
 ```sh
 cp .env.example .env
-# Replace the credentials in .env before continuing.
+# Set POSTGRES_PASSWORD and WIREDRAFT_ADMIN_PASSWORD in .env before continuing.
 mkdir -p data/postgres data/media
 # Linux only: the application container runs as UID/GID 10001.
 sudo chown -R 10001:10001 data/media
@@ -186,7 +202,7 @@ To create a rack, choose **All unlocked**, then **+ Rack**. Enter its name and c
 ### Collaboration and output
 
 - Revision-aware autosave, manual save, undo/redo, optimistic conflict detection, and per-topology Server-Sent Events.
-- Anchored comment threads, HTTP(S) documentation links, and revocable tokenized read-only shares.
+- Anchored comment threads, HTTP(S) documentation links, and revocable tokenized read-only shares. A share link shows the map without its comment threads, and links into the Guest workspace stop working while Guest access is disabled.
 - Export to A3 PDF, self-contained interactive HTML, configuration workbook, PNG, SVG, and JSON; the HTML viewer embeds its CSS, source data, search, pan/zoom, hover tracing, face filters, and inspector without remote assets, while JSON can be restored as a topology backup.
 - Device inventory for hostname, management IP, serial, asset tag, owner/team, site hierarchy, rack/U position, and STP priority.
 - Persistent arrows, boxes, and text notes, plus JPEG/PNG field photos attached to selected objects with editable captions and filenames.
@@ -194,7 +210,8 @@ To create a rack, choose **All unlocked**, then **+ Rack**. Enter its name and c
 ### Runtime and security
 
 - Local password and TOTP authentication, optional single-tenant Microsoft Entra ID login, one-use recovery codes, opaque host-bound sessions, global user identities with multi-organization grants, and administrator management for users and organizations.
-- Strict JSON decoding, request size limits, same-origin and CSRF enforcement, security headers, structured logs, database transactions, and graceful shutdown.
+- Strict JSON decoding, request size limits, same-origin and CSRF enforcement, security headers (CSP, HSTS with secure cookies, frame, referrer, permissions and cross-origin isolation policies), structured logs with audit events, database transactions, and graceful shutdown.
+- Administrators can disable an account or delete it for good, which erases its sign-in data, recovery codes, Entra link and API tokens.
 - Embedded native ES-module frontend with no runtime Node.js dependency; release builds minify modules before `go:embed` compilation.
 - Responsive controls, keyboard-visible focus, reduced-motion support, adaptive graphics quality, bounded frame rates, and suspended rendering for hidden canvases.
 
@@ -237,7 +254,7 @@ Editing shortcuts require the appropriate unlocked mode and do not replace norma
 
 Use **Arrow**, **Box**, or **Note** in the canvas toolbar to add saved markup. Select an annotation to edit it in the inspector. Comments in the selected object's inspector remain part of the map and its JSON backup.
 
-Select an object and use **Field photos → Upload JPEG / PNG** to attach up to 12 images per upload, at most 10 MiB each. Open a thumbnail to view it in **Photo manager**, change its display filename or caption, or delete it. Photo access follows the map's organization. JSON backups contain photo metadata only; preserve the separate media files as described under [persistent data](#persistent-data).
+Select an object and use **Field photos → Upload JPEG / PNG** to attach up to 12 images per upload, at most 10 MiB each. Open a thumbnail to view it in **Photo manager**, change its display filename or caption, or delete it. Photo access follows the map's organization. Deleting a rack, device, cable, or annotation permanently removes its photos and comment threads; undo restores the object and its documentation links but not these attachments, and the confirmation says how many are affected. Undo/redo history is cleared when another editor's change replaces the map, so undo never overwrites their work. JSON backups contain photo metadata only; preserve the separate media files as described under [persistent data](#persistent-data).
 
 Open **Resources** to attach HTTP(S) documentation links or create a read-only share with an optional expiry. Copy a newly created share URL immediately: its secret is shown only once. Revoke shares from the same dialog. Only HTTPS documentation can be embedded, in a sandboxed frame without referrer; embeds also depend on the destination site's framing policy. Use **Open** for HTTP links or when embedding is unavailable.
 
@@ -508,6 +525,9 @@ Login and Guest throttling are keyed on the client address. Behind a reverse pro
 By default the key that encrypts TOTP secrets is stored in the `auth_state` row next to them. Set `WIREDRAFT_AUTH_SECRET_KEY_FILE` to a mounted file containing a 32-byte key (for example `openssl rand -base64 32`) to keep it out of the database: on startup WireDraft re-encrypts every TOTP secret with that key and replaces the stored key with random filler. From then on the key file is required to start. To rotate, mount the new key as `WIREDRAFT_AUTH_SECRET_KEY_FILE`, the old one as `WIREDRAFT_AUTH_PREVIOUS_SECRET_KEY_FILE`, restart once, and then remove the previous key.
 
 - Use long, unique values for the database and administrator passwords.
+- With `WIREDRAFT_COOKIE_SECURE=true` (the default) every response carries `Strict-Transport-Security: max-age=31536000`, so browsers that reached WireDraft over HTTPS refuse plain HTTP for that host for a year. Subdomains are not included.
+- API tokens do not expire. Revoke them when a person or integration leaves; disabling or deleting the account removes its tokens. An account that is only removed in Entra keeps working API tokens until it is disabled or deleted in WireDraft.
+- Delete accounts of people who left under **Administration**; comments keep the author name they were posted under.
 - Disable guest access unless it is intentionally required.
 - Terminate TLS at a trusted reverse proxy, keep `WIREDRAFT_COOKIE_SECURE=true`, and set `WIREDRAFT_TRUSTED_PROXIES` to the proxy's address.
 - Set `WIREDRAFT_AUTH_SECRET_KEY_FILE` and back up the key separately from the database.
@@ -524,10 +544,10 @@ The versioned API is rooted at `/api/v1`. Paths in the first table are relative 
 
 | Area | Routes |
 | --- | --- |
-| Health and authentication | `/health`, `/auth/*` |
-| Administration | `/admin/users`, `/admin/users/{userId}`, `/admin/organizations`, `/admin/organizations/{organizationId}` |
+| Health and authentication | `/health`, `/auth/*` (including `/auth/tokens` for API tokens) |
+| Administration | `/admin/users`, `/admin/users/{userId}` (`PUT`, `DELETE`), `/admin/organizations`, `/admin/organizations/{organizationId}` |
 | Maps | `/topologies`, `/topologies/{id}` |
-| Public read-only access | `/shared/{id}/{token}` |
+| Public read-only access | `/shared/{id}/{token}` (the map without comment threads) |
 
 All resources below are relative to `/api/v1/topologies/{id}`; for example, rack creation uses `POST /api/v1/topologies/{id}/racks`.
 
@@ -545,11 +565,27 @@ These are resource paths, not a promise that every resource supports every HTTP 
 
 Topology mutations support optimistic concurrency with `If-Match: "rev-N"`. Error responses use `{ "error": "message", "code": 400 }`.
 
+## MCP server for AI assistants
+
+WireDraft has a built-in [Model Context Protocol](https://modelcontextprotocol.io) server, so an AI assistant can read your maps and draw on them: create racks, devices, cables, VLANs and groups, run the analysis, trace paths, comment, and attach photos or documentation links. Changes made through MCP appear live in open browsers, like any other edit.
+
+1. Sign in, open the account menu and choose **API TOKENS**. Create a token and copy it; it is shown once.
+2. Point the MCP client at `https://<your-host>/mcp` (Streamable HTTP) and send the token as `Authorization: Bearer <token>`. For Claude Code:
+
+   ```sh
+   claude mcp add --transport http wiredraft https://<your-host>/mcp --header "Authorization: Bearer wd_..."
+   ```
+
+- A token acts as the account that created it, with that account's current role and organizations. Disabling the account or revoking the token stops it at once. Each account can hold up to 10 tokens; Guest sessions cannot create tokens. Only a SHA-256 digest is stored. An administrator who disables an account or resets its Entra identity also deletes its tokens. Before rolling back to a release older than this feature, revoke all tokens: older releases refuse to start on account data that contains them.
+- The tools cover every map action of the HTTP API. User, organization and token management are not available over MCP, and a token is accepted only at `/mcp`, not by the HTTP API.
+- Changing tools return the new revision and the objects they touched rather than the whole map; pass `fullResult: true` for the whole map and `revision` to reject a change based on a stale copy. Rooms and annotations are changed with `replace_topology`.
+- The endpoint is stateless and serves protocol revisions 2025-03-26 through 2026-07-28. Use HTTPS so the token is not sent in clear text.
+
 ## Development
 
 ### Toolchain
 
-- Go 1.27.1 or later
+- Go 1.27.5 or later
 - PostgreSQL 14 or later
 - Node.js 24 for tests and release-time minification only
 - Docker, PowerShell 7, and the quality tools listed in [CONTRIBUTING.md](CONTRIBUTING.md) for the full CI mirror
@@ -588,6 +624,23 @@ go build -trimpath -ldflags="-s -w" -o wiredraft ./cmd/server
 ```
 
 For the static build equivalent in PowerShell, set `$env:CGO_ENABLED = "0"` and run `go build -trimpath -ldflags="-s -w" -o wiredraft.exe ./cmd/server`.
+
+### Development workflow
+
+1. Branch from `main`; `main` is never committed to directly. Use a short prefixed branch name such as `feat/…`, `fix/…` or `chore/…`.
+2. Make the change with its tests, then run `npm run check:prepush` and `go test ./...`, and `pwsh -NoProfile -File scripts/ci-local.ps1` before asking for review.
+3. Open a pull request. Core CI, Lint, Security, Supply Chain, CodeQL, dependency review and visual regression must be green, and review findings resolved, before it is merged.
+4. Merging to `main` publishes the multi-architecture image to GHCR with its SBOM and provenance.
+
+### Coding standards
+
+- Go: `gofmt` formatting and a clean `golangci-lint` run; errors are wrapped with context and mapped to HTTP statuses in one place; SQL is always parameterized; every request body is size-limited and decoded strictly.
+- Authorization is decided on the server for every request from the live session or token, never from client state. New routes go through `protected` or `adminOnly`.
+- Frontend: native ES modules under `web/static`, no bundles, no inline scripts or styles (the CSP forbids them), and no third-party CDN. Any value placed in markup goes through `escapeHTML` or `escapeXML`; prefer `textContent`.
+- Buttons without visible text carry a tooltip and an accessible name.
+- Behavior changes come with tests; persistence-format and API changes are called out in the pull request.
+
+The route table in [internal/handler/server.go](internal/handler/server.go), the store in [internal/store/postgres.go](internal/store/postgres.go) and the API client in [web/static/js/api.js](web/static/js/api.js) are the reference examples for new code.
 
 ### Tests and quality gates
 
@@ -636,7 +689,7 @@ scripts/             CI mirror, minification, and mutation helpers
 - [Hardware faceplates](FACEPLATES.md): evidence and fidelity rules, inventory compatibility, and geometry audits (`npm run audit:faceplates`).
 - [Contributing](CONTRIBUTING.md): development conventions and the complete local CI workflow.
 - [Security](SECURITY.md): private vulnerability reporting, supported deployment practices, and access audit events.
-- [Example configuration](.env.example): deployment environment variables with placeholder credentials.
+- [Example configuration](.env.example): deployment environment variables; the two passwords are left empty.
 
 ## Contributing
 

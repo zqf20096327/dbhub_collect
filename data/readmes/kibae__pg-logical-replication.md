@@ -21,6 +21,7 @@
 | PostgreSQL 16       | [![Node.js(22, 24, 26) w/Postgres 16](https://github.com/kibae/pg-logical-replication/actions/workflows/nodejs-pgsql16.yml/badge.svg)](https://github.com/kibae/pg-logical-replication/actions/workflows/nodejs-pgsql16.yml) |
 | PostgreSQL 17       | [![Node.js(22, 24, 26) w/Postgres 17](https://github.com/kibae/pg-logical-replication/actions/workflows/nodejs-pgsql17.yml/badge.svg)](https://github.com/kibae/pg-logical-replication/actions/workflows/nodejs-pgsql17.yml) |
 | PostgreSQL 18       | [![Node.js(22, 24, 26) w/Postgres 18](https://github.com/kibae/pg-logical-replication/actions/workflows/nodejs-pgsql18.yml/badge.svg)](https://github.com/kibae/pg-logical-replication/actions/workflows/nodejs-pgsql18.yml) |
+| PostgreSQL 19       | [![Node.js(22, 24, 26) w/Postgres 19](https://github.com/kibae/pg-logical-replication/actions/workflows/nodejs-pgsql19.yml/badge.svg)](https://github.com/kibae/pg-logical-replication/actions/workflows/nodejs-pgsql19.yml) |
 
 ## 1. Install
 
@@ -135,6 +136,10 @@ const service = new LogicalReplicationService({
    * https://github.com/kibae/pg-logical-replication/blob/main/src/logical-replication-service.ts#L9
    */
   config? : Partial<{
+    beforeSubscribe?: (
+      client: Client,
+      context: { slotName: string; pluginName: string }
+    ) => BeforeSubscribeResult | Promise<BeforeSubscribeResult>;
     acknowledge?: {
       /**
        * If the value is false, acknowledge must be done manually.
@@ -168,6 +173,34 @@ const service = new LogicalReplicationService({
   via [pg_create_logical_replication_slot](https://www.postgresql.org/docs/current/logicaldecoding-walsender.html)
   function.
 - `uptoLsn` (optional) The starting point of the data to be streamed.
+
+#### Temporary slots with `beforeSubscribe` (2.7.0)
+
+On each subscription, the service awaits `beforeSubscribe` on the same connection that will stream changes.
+This PostgreSQL 15+ example creates a temporary slot for an existing publication, `my_pub`.
+See the [runnable example](examples/temporary-slot.cjs) for version-specific syntax.
+
+```typescript
+import { escapeIdentifier } from 'pg';
+import { LogicalReplicationService, PgoutputPlugin } from 'pg-logical-replication';
+
+const service = new LogicalReplicationService(dbConfig, {
+  async beforeSubscribe(client, { slotName, pluginName }) {
+    const result = await client.query(
+      `CREATE_REPLICATION_SLOT ${escapeIdentifier(slotName)} TEMPORARY
+       LOGICAL ${escapeIdentifier(pluginName)} (SNAPSHOT 'nothing')`
+    );
+    return { startLsn: result.rows[0].consistent_point };
+  },
+});
+const plugin = new PgoutputPlugin({ protoVersion: 1, publicationNames: ['my_pub'] });
+service.on('data', (lsn, message) => console.log(lsn, message));
+await service.subscribe(plugin, 'my_temp_slot');
+```
+
+- Return `{ startLsn }` to start at the new slot's `consistent_point`. Passing `uptoLsn` as well fails setup.
+- On setup failure, the service closes the connection, notifies `error` listeners once and rejects `subscribe()`. Catch the rejection even with a listener.
+- **Changes made while disconnected are lost to this stream.** PostgreSQL drops the slot when the session ends.
 
 ### 3-3. `acknowledge(lsn: string): Promise<boolean>`
 
@@ -269,6 +302,37 @@ service.on('data', async (lsn: string, log: Pgoutput.Message) => {
 ### 4-3. `ProtocolBuffersPlugin` for [decoderbufs](https://github.com/debezium/postgres-decoderbufs)
 
 ### 4-4. `TestDecodingPlugin` for [test_decoding](https://www.postgresql.org/docs/current/test-decoding.html) (Not recommended)
+
+## 5. Run the PostgreSQL 19 integration tests
+
+Use Node.js 22 or later and Docker Compose with support for `up --wait`.
+Run these commands from the repository root.
+
+```sh
+npm ci
+npm run build
+POSTGRES_PORT=54320 docker compose -f infra/docker-pg-logical-replication/docker-compose-pgsql19.yml up --build --wait
+POSTGRES_HOST=127.0.0.1 POSTGRES_PORT=54320 npm test
+docker compose -f infra/docker-pg-logical-replication/docker-compose-pgsql19.yml down --volumes
+```
+
+If port `54320` is in use, set `POSTGRES_PORT` to the same free port in the
+Compose startup and test commands. The suite exercises `pgoutput`,
+`test_decoding`, `wal2json`, and `decoderbufs`.
+
+The test image builds from the official Debian-based `postgres:19-trixie` image
+and installs `postgresql-19-wal2json` and `postgresql-19-decoderbufs` from the
+[PostgreSQL APT repository](https://apt.postgresql.org/). The PostgreSQL 19.0
+validation used wal2json 2.7 and decoderbufs 3.8.0 beta 1.
+
+For your own PostgreSQL 19 server, enable logical decoding (the test image uses
+`wal_level = logical`) and use a role with replication privileges. Install any
+third-party output plugin for the server's PostgreSQL major version and add its
+library name to [`output_plugin_libraries`](https://www.postgresql.org/docs/19/runtime-config-replication.html#GUC-OUTPUT-PLUGIN-LIBRARIES),
+keeping the entries for any other plugins you use, then reload the server
+configuration. PostgreSQL 19 allows
+`pgoutput` and `test_decoding` by default. The allowlist also applies on
+PostgreSQL 14–18 releases that provide this setting.
 
 ## Contributors
 

@@ -79,7 +79,8 @@ and the [language bindings guide](docs/language-bindings.md).
 | Task | Guides |
 | --- | --- |
 | Write and inspect SQL | [SQL examples](demos/sql/showcase.sql), [function reference](https://simonwaldherr.github.io/tinySQL/docs/reference/functions.html), [query analyzer](docs/query-analyzer.md) |
-| Import, batch, and analyze data | [File queries](cmd/query_files/README.md), [cached inserts](docs/cached-inserts.md), [analytical snapshots](docs/analytical-snapshots.md) |
+| Import, batch, and analyze data | [Supported file formats](docs/file-formats.md), [file queries](cmd/query_files/README.md), [cached inserts](docs/cached-inserts.md), [analytical snapshots](docs/analytical-snapshots.md) |
+| Store binary files and verify checksums | [BLOB storage, encoding and digest compatibility](docs/blob-vector-performance.md#images-audio-and-other-binary-files) |
 | Build a search or RAG pipeline | [BM25, vector search, and hybrid retrieval](docs/rag-guide.md) |
 | Persist and serve a database | [Storage modes and backups](docs/storage-guide.md), [HTTP/gRPC server](cmd/server/README.md) |
 | Validate scripts and operate a daemon | [SQL checks in CI](docs/cli-guide.md#run-a-script), [Admin flush and Prometheus metrics](cmd/tinysqld/README.md#http-api) |
@@ -90,7 +91,9 @@ Find more runnable examples in the [demo index](demos/README.md) and more
 tools in the [command index](cmd/README.md).
 
 SQLite, GeoPackage, and MBTiles need the `sqliteimport` build tag; Shapefile
-needs `shapefile`. The `tinysql_minimal` tag omits optional features for smaller
+needs `shapefile`. The Shapefile importer accepts `.shp` files and ZIP archives
+with an optional `.dbf` sidecar and imports XY coordinates from Z and M shapes.
+The `tinysql_minimal` tag omits optional features for smaller
 WASM builds; see the [browser build guide](cmd/wasm_browser/README.md).
 
 ## Develop

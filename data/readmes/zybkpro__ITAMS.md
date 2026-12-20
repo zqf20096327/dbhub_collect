@@ -6,12 +6,12 @@
 
 > **关键词：** IT 资产管理 · 本地优先 · 二维码盘点 · 局域网 H5 · Electron · Vue3 · SQLite
 
-把公司「家底」管成一本看得见的明白账：桌面主机 + 手机 H5 同库；V1.3 已支持资产二维码、PC 盘点任务与 H5 扫码盘点。
+把公司「家底」管成一本看得见的明白账：桌面主机 + 手机 H5 同库；最新 V1.6.1 支持资产二维码、扫码盘点、人员权限与备份还原。
 
 ## 在线演示
 
 - 官网落地页：[GitHub Pages](https://zybkpro.github.io/ITAMS/)
-- 安装包下载：[Releases](https://github.com/zybkpro/ITAMS/releases)
+- 安装包下载：[夸克网盘](https://pan.quark.cn/s/072aa80b2452)（V1.6.1 限时免费体验，截止 2027年1月31日；关注公众号「资源宝库Pro」发送「ITAMS」获取激活码）
 
 ## 预览
 
@@ -39,4 +39,4 @@
 
 ### 安装包
 
-体积较大的 `.zip` / `.dmg` 托管在 [GitHub Releases](https://github.com/zybkpro/ITAMS/releases)，不进入 git 历史。
+体积较大的 `.zip` / `.dmg` / `.exe` 不进入 git 历史，安装包通过 [夸克网盘](https://pan.quark.cn/s/072aa80b2452) 分发，历史版本见 [GitHub Releases](https://github.com/zybkpro/ITAMS/releases)。

@@ -1,0 +1,264 @@
+<p><b>한국어</b> | <a href="README.en.md">English</a></p>
+
+<p><b>연락처</b> <a href="https://sass.studio">sass.studio</a> · <a href="mailto:contact@sass.studio">contact@sass.studio</a> · <a href="tel:+82-10-6211-3163">+82-10-6211-3163</a></p>
+
+# 개발 종료 (아카이브)
+
+[안내](CANONICAL.md#문서-등급) · [PRD](PRD.md) · [문서 관계도](CANONICAL.md)
+
+## 판단은 레딧에 맡긴다
+
+나는 내 프로젝트가 어느 수준인지 잘 모르겠다. 10분이면 GTA6와 뉴욕시 전체를 60프레임 방어가 가능한 웹게임, 디오라마 페이지로 뽑아낼 수 있다고 하는 게 지금 시대니까. 그래서 난 판단을 하지 않겠다. 이 레포지토리를 공개로 풀고, 레딧에 공개했다. [이 레딧](<https://www.reddit.com/r/threejs/s/b5tFcuCAKw>)을 보고 판단을 맡기겠다.
+
+<details open>
+<summary>레딧 댓글 (2026년 12월 16일)</summary>
+
+<img src="records/reddit-20261216/who-bit-the-soap.jpg" alt="who_bit_the_soap: 실패작이라기엔 강과 건물 밀도가 멋지다는 댓글과 답글" width="520">
+
+> **who_bit_the_soap:** 실패작이라는데 강이랑 빽빽한 건물이 아주 멋지네요. 하드에서 썩히지 않고 공개한 건 고마운 일이에요. 푹 쉬시길 바랍니다.
+>
+> **Gelb8492 (작성자):** 고맙습니다, 큰 힘이 되네요. 쓸 만한 게 있으면 마음껏 가져가세요. 이제 좀 쉬려고요.
+
+<img src="records/reddit-20261216/lazd-failure.jpg" alt="lazd: 왜 실패했는지, 고가도로와 다리 때문인지 묻는 댓글과 답글" width="520">
+
+> **lazd:** 왜 실패한 거예요? 고가도로나 육교, 다리 처리가 더럽게 어려워서 그런 건가요?
+>
+> **Gelb8492 (작성자):** 다리도 골치였지만 그것 때문에 접은 건 아니에요. 어려웠던 건 많은 건물을 정확하게 만드는 일이었어요. 건물마다 모양, 높이, 입구를 실제와 맞춰야 했거든요. 남산 일대만 해도 5,103동 중 5동만 전체 검사를 통과했어요. 혼자 하기엔 너무 많았습니다.
+
+<img src="records/reddit-20261216/lazd-data.jpg" alt="lazd: 데이터 출처와 전 세계 확장 가능성을 묻는 댓글" width="520">
+
+> **lazd:** 데이터는 전부 어디서 가져왔어요? 전 세계로 넓힐 수 있는 구조였나요? 저도 미국 전체로 비슷한 걸 만들고 있는데, 분명 같은 문제를 많이 겪었을 거예요. 제 다음 숙제 하나가 미국에서 나오는 품질 그대로 전 세계로 넓히는 거예요. 손으로 만든 게 아니라 데이터로 만든 거라면, 만드신 거 정말 멋지네요!
+
+<img src="records/reddit-20261216/invalidusername.jpg" alt="_invalidusername: 건물 95%는 자동 생성하고 특이한 건물만 따로 만든다는 댓글" width="520">
+
+> **_invalidusername:** 저도 제가 사는 도시로 비슷한 걸 하고 있어요. 모든 건물을 완벽하게 맞추려고 하지는 않고, 이렇게 해요.<br><br>- 대부분의 건물은 자동으로 생성해요. 우리 도시 아파트는 일정한 스타일이 있어요. 95% 정도는 가진 정보(모양, 층수, 일부는 색)로 자동 생성해요.<br>- 특이한 건물은 OSM 건물 윤곽과 참고 사진으로 전용 모델을 만들어요. 두 단계예요. 먼저 LOD 시스템에서 쓰는 단순한 버전을 만들어요. 그다음 Claude가 제 제작 코드와 참고 사진으로 세밀한 버전을 만들어요. 제작 코드는 건물끼리 많은 부품을 같이 써서, 비슷한 문을 백 번씩 만들지 않아요.<br><br>시간은 걸리지만 4개월쯤 걸려서 5km × 5km 구역을 약 300개의 전용 모델로 꽤 정확하게 만들었어요.<br><br>계속하세요!
+
+<img src="records/reddit-20261216/invalidusername-editor.jpg" alt="_invalidusername: 편집기와 자동 생성 부분을 먼저 만들라는 댓글과 앞선 답글" width="520">
+
+> **Gelb8492 (작성자):** 95 대 5로 나누는 게 아마 더 현명한 방법 같네요. 저는 건물을 하나하나 실제와 대조하다가 거기에 파묻혔어요. 저는 2주 했는데, 5km × 5km에 전용 모델 300개로 4개월이라니 감이 오네요.
+>
+> **_invalidusername:** 100% 정확할 필요가 없으면 자동 생성 쪽에 집중하는 걸 추천해요. 건물을 하나씩 만들면 Claude가 도와줘도 몇 년은 걸려요.<br><br>저는 처음 몇 달을 편집기와 자동 생성 부분을 만드는 데 썼어요. 그래서 이제는 자동 생성한 특정 건물을 더 정확하게 하고 싶으면 편집기에서 설정만 조절해도 꽤 비슷하게 나와요. 외벽 종류(50개쯤), 장식, 창문과 문 스타일, 지붕 종류 같은 게 들어 있어요.
+
+<img src="records/reddit-20261216/johannesbonn.jpg" alt="JohannesBonn: 독일 본을 운전 게임으로 만든 경험과 건물별 검증 대신 스타일을 정하라는 조언" width="520">
+
+> **JohannesBonn:** 저희도 독일 본으로 비슷한 걸 만들고 있어요. 게임이나 스크린샷을 보세요.<br><br>OSM과 주 정부 공공데이터로 만든 오픈월드 운전 게임이에요. 건물이 약 6만 2천 동이고, 높이와 지붕 모양은 공식 3D 건물 모델에서 가져온 실제 값이에요. 트램과 버스가 노선대로 다니고, 라인강의 배, 경찰 추격전, 헬리콥터, 날씨, 낮과 밤이 있어요. 휴대폰에서도 돌아가도록 그래픽 파이프라인을 따로 뒀고요.<br><br>저희도 처음엔 사실적으로 만들려다 포기했어요. 데이터는 건물 윤곽, 높이, 지붕은 주지만 외벽이 실제로 어떻게 생겼는지는 절대 알려 주지 않아요. 건물을 하나씩 사진과 대조하는 건 규모가 커지면 감당이 안 돼요. 저희 같은 작은 프로젝트가 전부 실사처럼 만드는 건 불가능해요.<br><br>통했던 건 스타일을 하나 정해서 밀고 나간 거예요. 저희는 1986년의 본을 그 시절 콘솔 게임처럼, 신스웨이브풍 조명으로 만들었어요. 스타일이 있으면 아무도 모든 외벽이 똑같기를 기대하지 않고, 데이터의 빈틈도 문제가 안 돼요. 사람들이 실제로 알아보는 것(길 배치, 건물 높이, 지붕, 강, 명소)은 지키고, 나머지는 자동 생성하고, 유명한 건물만 손으로 만들어요. 위의 95% 자동 생성 댓글과 거의 같은 얘기예요.<br><br>어떤 렌더링 기술보다 중요했던 게 두 가지 더 있어요. 플레이어가 도시에서 할 일을 일찍 만들어 줄 것, 처음부터 실제 휴대폰으로 시험할 것.<br><br>타일 스트리밍과 강물 반사는 정말 좋아요. 다시 하신다면 저라면 지도는 살리고, 건물별 검증은 버리고, 실사를 약속하지 않는 스타일을 입히겠어요. 프로젝트에 행운을 빌어요. 저희 것도 이렇게 제약을 뒀는데 아직 만드는 중이에요.
+
+</details>
+
+댓글의 제안을 코드와 대조했다. [기술검토](records/REDDIT-REVIEW-20261216.md)
+
+## 레딧에서 받은 PR
+
+레딧에 공개한 다음 날, fifteenmania(Magpie Labs)가 이 저장소의 서울 지도로 [LQM 뷰어](https://lqm.magpielabs.co.kr/)를 만들어 [GitLab](https://gitlab.com/magpielabs-group/lqm-viewer)에 공개했다. 커밋 기록까지 옮긴 사본은 [gelb2/lqm-viewer](https://github.com/gelb2/lqm-viewer)에 있다. [기록과 분석 계획](records/LQM-VIEWER-20261218.md) · [최적화 분석](records/LQM-ANALYSIS-20261219.md) · [게임 모드 계획](records/GAME-MODE-PLAN-20261219.md)
+
+해당 깃랩 오너에게 감사드린다. 내가 내년에도 살아있으면 고도화 꼭 하겠다.
+
+**사유**
+
+> 1인 개발 리소스 한계로 인해 3D 지도 렌더링 및 기술 검증(PoC) 단계에서 개발을 종료하고 코드를 공개합니다.
+
+<div align="center">
+
+<h1>LocationQuest</h1>
+
+<p><b>지도를 보고 실제 장소를 찾아가 제한 시간 안에 사진을 찍어 제출하는 모바일 웹 게임</b></p>
+
+<p>
+  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white">
+  <img alt="React 19" src="https://img.shields.io/badge/React-19-087EA4?style=flat-square&logo=react&logoColor=white">
+  <img alt="TypeScript 6" src="https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Three.js 0.187" src="https://img.shields.io/badge/Three.js-0.187-111111?style=flat-square&logo=threedotjs&logoColor=white">
+  <img alt="PostgreSQL Neon" src="https://img.shields.io/badge/PostgreSQL-Neon-4169E1?style=flat-square&logo=postgresql&logoColor=white">
+  <img alt="Cloudflare R2" src="https://img.shields.io/badge/Cloudflare-R2-F38020?style=flat-square&logo=cloudflare&logoColor=white">
+  <img alt="Vercel hosting" src="https://img.shields.io/badge/Vercel-hosting-000000?style=flat-square&logo=vercel&logoColor=white">
+</p>
+
+<p>
+  <a href="https://locationquest-self.vercel.app/game-map/index.html?city=gwangju&view=3d"><b>광주시 3D 지도 열기</b></a> ·
+  <a href="https://locationquest-self.vercel.app/game-map/index.html?city=seoul&view=3d"><b>서울시 3D 지도 열기</b></a> ·
+  <a href="https://locationquest-self.vercel.app/">첫 화면</a>
+</p>
+
+<a href="https://locationquest-self.vercel.app/game-map/index.html?city=gwangju&view=3d"><img src="records/screens-20261216/gwangju.jpg" alt="경안천 양쪽의 도로와 건물, 송정교와 청석공원이 보이는 광주시 3D 지도" width="860"></a>
+
+<p><sub>경기도 광주시 · 경안천 수변. 2026년 12월 16일 운영 화면</sub></p>
+
+</div>
+
+2026년 12월 2일에 시작해 12월 15일에 개발을 종료했다. 지금은 로그인 없이 두 도시의 지도를 볼 수 있다. 공개 코스와 사진 미션은 멈췄고 서울에는 코스가 없다.
+
+[게임 화면](#게임-화면) · [운영 화면](#운영-화면) · [서울 지도](#서울-지도) · [웹 구조](#웹-구조) · [CMS](#cms가-움직이는-순서) · [원천자료](#원천자료-수) · [실행](#실행) · [멈춘 시점](#개발을-멈춘-시점) · [문서](#문서) · [라이선스](#라이선스)
+
+## 게임 화면
+
+시험용 기록으로 2026년 12월 6일에 찍었다. 초록색 사진은 시험 카메라가 만든 화면이다.
+
+<table>
+<tr>
+<td align="center" width="25%"><img src="evidence/demo/02-courses-phone.jpg" alt="코스 고르기" width="200"><br><sub>코스 고르기</sub></td>
+<td align="center" width="25%"><img src="evidence/demo/05-mission-phone.jpg" alt="미션과 남은 시간" width="200"><br><sub>미션과 남은 시간</sub></td>
+<td align="center" width="25%"><img src="evidence/demo/06-photo-phone.jpg" alt="사진 찍고 제출" width="200"><br><sub>사진 찍고 제출</sub></td>
+<td align="center" width="25%"><img src="evidence/demo/10-result-phone.jpg" alt="성공과 점수" width="200"><br><sub>성공과 점수</sub></td>
+</tr>
+</table>
+
+## 운영 화면
+
+<table>
+<tr>
+<td align="center" width="50%"><img src="evidence/demo/08-admin-home-desktop.jpg" alt="대시보드: 오늘 할 일과 최근 7일" width="400"><br><sub>대시보드: 오늘 할 일과 최근 7일</sub></td>
+<td align="center" width="50%"><img src="evidence/demo/09-review-desktop.jpg" alt="사진 심사: 승인 · 재촬영 · 실패" width="400"><br><sub>사진 심사: 승인 · 재촬영 · 실패</sub></td>
+</tr>
+</table>
+
+## 서울 지도
+
+<a href="https://locationquest-self.vercel.app/game-map/index.html?city=seoul&view=3d"><img src="records/screens-20261216/seoul.jpg" alt="남산 정상의 N서울타워와 숲, 주변 시가지를 내려다본 서울시 3D 지도" width="860"></a>
+
+12월 15일에 N서울타워의 전망대 외벽과 안테나 철골을 고쳤고 12월 16일에 운영 지도에 배포했다.
+
+<a href="https://locationquest-self.vercel.app/game-map/index.html?city=seoul&view=3d&spot=37.5512,126.9882&name=N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C"><img src="records/screens-20261216/tower.jpg" alt="운영 지도에서 연 N서울타워와 남산 숲" width="860"></a>
+
+아래 그림의 왼쪽이 수정 전, 오른쪽이 수정 후다.
+
+<img src="evidence/namsan-tower-1215.webp" alt="N서울타워 전망대와 안테나를 같은 각도에서 비교한 네 장면" width="860">
+
+## 웹 구조
+
+Next.js 16 App Router와 React 19, TypeScript로 화면과 API를 한 앱에 두었다. 지도는 Three.js 0.187과 Vite로 따로 빌드해 같은 주소의 `/game-map/`에 올린다. 지도만 볼 때는 로그인, DB, LLM을 쓰지 않는다.
+
+```mermaid
+flowchart LR
+  User["참가자 브라우저"] --> Web["Next.js · Vercel"]
+  Admin["운영자 · /admin"] --> Web
+  AI["참가자 AI 앱 · OAuth · MCP"] --> Web
+  Web --> DB["PostgreSQL · Neon<br/>코스 · 미션 · 판정 · 원천 판본"]
+  Web --> Blob["Vercel Blob · 비공개<br/>증빙 사진"]
+  Web --> Map["지도 번들과 광주시 조각<br/>정적 파일"]
+  Web --> R2["Cloudflare R2<br/>서울 지도 조각"]
+```
+
+| 폴더 | 맡은 일 |
+| --- | --- |
+| [src/app](src/app/) | 페이지와 API 진입점, 운영 화면 `/admin`, MCP |
+| [src/features](src/features/) | 미션 시작, 사진 제출과 심사, 원천 자료, 코스 편집 등 행동별 화면과 서버 처리 |
+| [src/entities](src/entities/) | 계정, 프로그램, 퀘스트, 증빙의 상태 규칙과 조회 |
+| [src/shared](src/shared/) | DB 연결, 인증 세션, 사진 저장소, 공통 화면 |
+| [db/migrations](db/migrations/) | PostgreSQL 스키마 변경 SQL |
+| [game-map](game-map/) | 2D·3D 지도와 원천자료 가공 코드 |
+
+참조 방향은 `app → features → entities → shared`다. 쓰기 요청은 서버에서 출처, 세션, 역할을 확인한 뒤 트랜잭션으로 처리한다. [웹 구조 정본](WEB-ARCHITECTURE-CANON.md) · [인프라 정본](INFRASTRUCTURE-MIGRATION-CANON.md)
+
+## CMS가 움직이는 순서
+
+운영자는 `/admin`에서 공공데이터를 올려 장소를 만들고 코스를 게시한다. 장소 후보를 뽑는 단계에는 LLM을 쓰지 않는다.
+
+장소를 만드는 순서:
+
+```mermaid
+flowchart LR
+  File["공공데이터 파일"] --> Snap["원천 판본"] --> Cand["장소 후보"] --> Review["관리자 검수"] --> Place["공개 장소"]
+```
+
+코스를 열고 사진을 심사하는 순서:
+
+```mermaid
+flowchart LR
+  Place["공개 장소"] --> Draft["코스 초안"] --> Publish["게시"] --> Photo["사진 접수"] --> Judge["사진 판정"]
+```
+
+1. **올리기.** 서버가 파일의 SHA-256, 바이트 수, 자료 기준일을 기록하고 정한 규칙으로 읽는다. 원본 파일은 서버와 DB에 남기지 않는다. 받는 자료는 공원, 교량, 도서관, 박물관, 정류장 등 8종이다.
+2. **검수.** 장소 관리자가 원래 행과 두 번째 자료 또는 현장 확인을 보고 후보를 승인하거나 제외한다.
+3. **코스.** 편집자가 공개 장소로 초안을 만들고 게시자가 미리보기를 확인해 게시한다.
+4. **사진 심사.** 심사자가 승인, 재촬영, 실패를 판정한다. 판정을 바꾸면 사유와 이력이 남는다.
+
+| 역할 | 하는 일 |
+| --- | --- |
+| 최고관리자 | 운영자 계정과 역할, 회원, 프로그램, 긴급 중지, 변경·접속 기록 |
+| 장소 관리자 | 원천 자료, 장소 후보와 제보 검수 |
+| 퀘스트 편집자 | 코스 초안 작성 |
+| 퀘스트 게시자 | 미리보기, 게시, 새 발급 중지 |
+| 사진 심사자 | 사진 판정과 재검사 |
+
+공개 코스와 사진 제출은 2026년 12월 12일 결정으로 멈췄다. 코드는 저장소에 남아 있다. [파이프라인 정본](SOURCE-PIPELINE-CANON.md) · [운영자 안내서](OPERATOR-GUIDE.md) · [운영 보안 정본](OPERATOR-SECURITY-CANON.md)
+
+## 원천자료 수
+
+받은 원천자료는 **156종**이다. 2026년 12월 16일에 맥에 보관한 원본과 저장소 기록을 대조해 세었다. 같은 자료를 여러 파일로 나눠 받았으면 한 종으로 셌다.
+
+<details>
+<summary>받은 곳별 종류 수</summary>
+
+| 받은 곳 | 종류 수 |
+| --- | --- |
+| 공공데이터포털 | 86 |
+| 서울 열린데이터광장 | 63 |
+| 브이월드 GIS건물통합정보(경기·서울) | 1 |
+| 국토지리정보원 연속수치지형도 | 1 |
+| OpenStreetMap | 1 |
+| 행정동 경계 | 1 |
+| Copernicus 위성 고도 | 1 |
+| ESA WorldCover 토지 피복 | 1 |
+| Overture Maps 건물·수면 | 1 |
+| **합계** | **156** |
+
+</details>
+
+포털의 자료 번호가 다르면 다른 종류로 셌다. 전국 버스정류장과 서울시 정류소처럼 번호가 달라도 내용이 같은 자료가 있다. 국가유산청과 광주시 누리집의 설명 문서 8개, 건물 사진은 이 수에 넣지 않았다. 받아 두고 지도에 쓰지 않은 자료도 들어 있다.
+
+[장소 원천자료 목록](db/places/sources.csv)의 65는 이 가운데 장소를 고르는 데 쓴 자료의 파일 수다. OpenStreetMap 구역별 추출본 35개를 각각 센다. 자료별 제공처, 이용 조건, 판본은 [지형 자료 목록](design/TERRAIN-DATA-CANON.md#원천-자료)과 [서울 수집 기록](records/SEOUL-SOURCES-20261212.md)에 있다.
+
+## 실행
+
+Node.js 22가 필요하다. 지도와 첫 화면은 DB 없이 열린다.
+
+```sh
+git clone https://github.com/gelb2/LocationQuest.git
+cd LocationQuest
+npm ci
+npm run dev
+```
+
+- 광주시 지도: `http://127.0.0.1:3000/game-map/index.html?city=gwangju&view=3d`
+- 서울시 지도: `http://127.0.0.1:3000/game-map/index.html?city=seoul&view=3d`
+
+코스, 로그인과 운영 화면에는 PostgreSQL이 필요하다. [환경 구성](INFRASTRUCTURE-MIGRATION-CANON.md#1-환경별-구성과-검증-범위) · [지도 제작 명령](game-map/README.md)
+
+## 개발을 멈춘 시점
+
+종료 시점에 남산 건물 5,103건 중 5건이 종합 검사를 통과했고 5,098건이 실패했다. 12월 16일에 프로젝트 책임자의 결정으로 이 상태의 지도를 운영에 배포했다.
+
+남산 장소 후보 523곳을 지도 자료에 등록했지만, 개별 건물의 모양과 높이, 실제 사진까지 대조하는 작업은 끝내지 못했다. [건물별 검사 결과와 미완성 범위](records/PROJECT-20261216.md#남산에서-확인한-한계)
+
+## 문서
+
+| 하려는 일 | 읽을 문서 |
+| --- | --- |
+| 지도 제작, 퀘스트, 심사 구현 보기 | [기술 구현 기록](records/PROJECT-20261216.md) |
+| 요구와 범위 확인 | [PRD](PRD.md) |
+| 규칙을 정한 정본 찾기 | [문서 관계도](CANONICAL.md) |
+| 운영 화면 사용 | [운영자 안내서](OPERATOR-GUIDE.md) |
+| 원천자료의 제공처와 판본 | [지형 자료 목록](design/TERRAIN-DATA-CANON.md#원천-자료) · [서울 수집 기록](records/SEOUL-SOURCES-20261212.md) |
+| 조사와 시험 기록 | [안내와 기록 문서](CANONICAL.md#안내와-기록-문서) · [후속 실행 기록](AUDIT-FOLLOWUP.md) |
+| 초기 요구와 시험 근거 | [SaaS 인계 자료](sass/README.md) |
+| 에이전트·개발자 작업 규칙 | [작업 진입](AGENTS.md) |
+| 다른 저장소에서 가져온 비교용 사본 | [자료 색인](SOURCE-INDEX.md) |
+
+<details>
+<summary>저장소 시작 기록</summary>
+
+2026-12-02 조사 시작 시 작업 파일은 0개였으며 `.git`만 있었다. 기존 초기 커밋은 `e16796aa`, 브랜치는 develop이었다. 자료 작업은 브랜치 `research/feasibility-inventory-20261202`에서 진행했다. 기존 GameDev 프로젝트와 연구 자료에서 지도 제작 근거를 비교했고, 2026-12-02에 받은 스크린샷과 영상으로 현실 장소 미션의 제작 방식을 검토했다. [제공 화면 검토](records/FIELD-QUEST-REVIEW-20261202.md)
+
+</details>
+
+## 라이선스
+
+직접 만든 코드와 문서는 [MIT](LICENSE)다. 가져다 쓰고, 고치고, 팔아도 된다. 아래는 원래 조건을 따른다.
+
+| 대상 | 조건 |
+| --- | --- |
+| 공공데이터와 그 자료로 만든 지도 파일 | 자료마다 다르다. [지형 자료 목록](design/TERRAIN-DATA-CANON.md#원천-자료) · [장소 원천자료](db/places/sources.csv) |
+| OpenStreetMap에서 온 자료 | ODbL 1.0 |
+| 글꼴 | [SIL Open Font License](src/app/fonts/OFL.txt) |
+| three.js 스킬 문서 | [원저작자의 MIT](.agents/skills/LICENSE.threejs-skills) |
+| `references/`의 다른 저장소 사본 | [각 저장소의 조건](SOURCE-INDEX.md) |

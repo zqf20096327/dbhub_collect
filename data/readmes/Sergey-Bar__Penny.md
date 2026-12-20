@@ -11,7 +11,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/Sergey-Bar/Penny/ci.yml?branch=main&style=flat-square&label=tests)](https://github.com/Sergey-Bar/Penny/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
-[**הורדה**](https://github.com/Sergey-Bar/Penny/releases/latest) · [לנסות בדפדפן](https://penny-finance-demo.vercel.app) · [אתר](https://sergey-bar.github.io/Penny/) · [English README](README.en.md)
+[**הורדה**](https://github.com/Sergey-Bar/Penny/releases/latest) · [לנסות בדפדפן](https://penny-demo-wdzc.onrender.com) · [אתר](https://sergey-bar.github.io/Penny/) · [English README](README.en.md)
 
 ![מסך הבית של Penny עם משק בית לדוגמה](website/demo/he/home.webp)
 
@@ -36,7 +36,7 @@ Penny היא אפליקציית ניהול כספים למשקי בית בישר
 | **מוצאת כסף שהולך לאיבוד** | דמי ניהול גבוהים, ביטוח כפול, עמלות בנק והחזר מס שאולי מגיע לכם, בסכום שנתי אחד. |
 | **מעדכנת בטלגרם** | סיכום שלוש פעמים בשבוע, הוצאות חדשות ותזכורת לפני חיובים. |
 
-בנוסף: יותר מ-25 מחשבונים (משכנתא, נקודות זיכוי, שכירות מול קנייה), פרופילים לבני הבית, גישה מהטלפון ברשת הביתית וחיבור לסוכני AI. הרשימה המלאה ב[אתר](https://sergey-bar.github.io/Penny/features.html) וב-[docs/features.md](docs/features.md).
+בנוסף: יותר מ-25 מחשבונים (משכנתא, נקודות זיכוי, שכירות מול קנייה), כרטיס הטבות עם התאמות מקומיות ושקיפות מלאה, פרופילים לבני הבית, גישה מהטלפון ברשת הביתית וחיבור לסוכני AI. הרשימה המלאה ב[אתר](https://sergey-bar.github.io/Penny/features.html) וב-[docs/features.md](docs/features.md).
 
 <div align="center">
 
@@ -50,13 +50,13 @@ Penny היא אפליקציית ניהול כספים למשקי בית בישר
 
 **הכי פשוט, אפליקציית שולחן עבודה:**
 
-1. מורידים את קובץ ההתקנה ל-Windows או ל-Mac מ[דף הגרסה האחרונה](https://github.com/Sergey-Bar/Penny/releases/latest) ומריצים אותו.
+1. מורידים את קובץ ההתקנה ל-Windows מ[דף הגרסה האחרונה](https://github.com/Sergey-Bar/Penny/releases/latest) ומריצים אותו. ב-macOS משתמשים ב-source או ב-Docker עד שה-DMG יעבור בדיקת חומרה אמיתית; ה-DMG אינו חתום ואינו מאומת.
 2. מחברים בנק או כרטיס אשראי, או גוררים קובץ שהורדתם מהבנק.
 3. זהו. מכאן התנועות מתעדכנות כל יום.
 
-ב-Windows האפליקציה מתעדכנת לבד. ההתקנה לא חתומה, ולכן Windows או macOS עשויים להזהיר בהפעלה הראשונה. ההוראות לכך ב-[docs/install.md](docs/install.md).
+ב-Windows האפליקציה מתעדכנת לבד. מתקין ה-Windows אינו חתום, ולכן Windows עשוי להזהיר בהפעלה הראשונה. ההוראות לכך ב-[docs/install.md](docs/install.md).
 
-**רוצים קודם להתרשם?** [הדמו בדפדפן](https://penny-finance-demo.vercel.app) מראה משק בית בדוי, בלי להתקין כלום. אותו דבר על המחשב שלכם: `npm run demo`.
+**רוצים קודם להתרשם?** [הדמו בדפדפן](https://penny-demo-wdzc.onrender.com) מראה משק בית בדוי, בלי להתקין כלום. אותו דבר על המחשב שלכם: `npm run demo`.
 
 <details>
 <summary><b>התקנה עם Docker (Windows, Mac, לינוקס)</b></summary>
@@ -128,8 +128,8 @@ npm run dev      # http://127.0.0.1:3000
 
 - **הנתונים אצלכם.** תנועות, יתרות ותקציבים נשמרים בקובץ אחד על המחשב.
 - **הסיסמה לבנק מוצפנת** (AES-256-GCM) ונשלחת רק לאתר הבנק עצמו, בזמן הסנכרון.
-- **חיבורים החוצה רק אם בחרתם.** AI בענן, טלגרם וגיבוי לענן כבויים עד שמפעילים אותם. עם Ollama מקומי או בלי AI, שום תנועה לא עוזבת את המחשב. כברירת מחדל פועלת רק בדיקת עדכונים מול GitHub, ואפשר לכבות אותה.
-- **האפליקציה מאזינה רק ל-`127.0.0.1`**, כלומר רק למחשב שהיא רצה עליו.
+- **חיבורים החוצה רק אם בחרתם.** AI בענן, טלגרם וגיבוי לענן כבויים עד שמפעילים אותם. עם Ollama מקומי או בלי AI, שום תנועה לא עוזבת את המחשב. כברירת מחדל נשלחות רק בדיקת עדכונים מול GitHub וקריאות לנתוני שוק ציבוריים (שערי מטבע מ-Yahoo, נתוני שוק מ-data.gov.il ומהלמ"ס) לצורכי המרה ותשואות, ואפשר לכבות את בדיקת העדכונים.
+- **האפליקציה מאזינה רק ל-`127.0.0.1`**, כלומר רק למחשב שהיא רצה עליו, אלא אם מפעילים גישה מהטלפון; אז היא מאזינה גם ברשת הביתית ודורשת נעילה.
 - **אפשר לבדוק.** הקוד כולו כאן, ואלפי בדיקות אוטומטיות רצות על כל שינוי. המספר המדויק מגיע מה־CI (התג בראש העמוד), לא מכותרת ידנית.
 
 הפירוט המלא: [docs/security.md](docs/security.md).
@@ -147,11 +147,13 @@ npm run dev      # http://127.0.0.1:3000
 
 **האם חייבים AI?** לא. הסיווג, התקציב והתחזיות עובדים גם בלי. AI (Claude, או Ollama מקומי) רק משפר את הסיווג ועונה על שאלות בשפה חופשית.
 
+**האם v3 זמינה?** v3.0.0 היא גרסת ההנדסה האחרונה ל-self-hosted/PWA, לא market GA, ו-3.0.5 הוא ה-patch הנוכחי. היא רצה על PostgreSQL 17, ואפליקציית ה-SQLite v2.2 נשארת מסלול ה-rollback. מתקין Windows כולל cluster מוטמע; macOS נשאר source/Docker עד שהבינריים יאומתו. חתימת מתקינים, סקירת אבטחה ומשפט חיצונית וראיות בטא עדיין פתוחות, כמפורט ב[הערות השחרור של v3](docs/v3/final-release.md).
+
 עוד תשובות ב[דף השאלות](https://sergey-bar.github.io/Penny/faq.html) וב[מדריכים](https://sergey-bar.github.io/Penny/guides.html).
 
 ## תיעוד
 
-התיעוד המלא נמצא בתיקיית [docs](docs/README.md) (באנגלית). הנפוצים:
+התיעוד המלא נמצא בתיקיית [docs](docs/README.md) (באנגלית, עם [מפתח בעברית](docs/README.he.md)). הנפוצים:
 
 | | |
 |---|---|
@@ -159,6 +161,7 @@ npm run dev      # http://127.0.0.1:3000
 | [ייבוא קבצים](docs/importing.md) | קבצי Excel ו-CSV מהבנק, ודוח פנסיה |
 | [כל היכולות](docs/features.md) | הרשימה המלאה |
 | [אבטחה ופרטיות](docs/security.md) | מה נשמר, מה יוצא החוצה ואיך זה מוגן |
+| [גרסת v3 ושחזור](docs/v3/final-release.md) | היקף PostgreSQL/PWA, שערים, שדרוג, rollback ופריטים חיצוניים פתוחים |
 | [חיבור סוכן AI](docs/mcp.md) | שרת MCP לקריאה בלבד |
 | [בדיקות](docs/testing.md) | איך הפרויקט נבדק |
 
@@ -185,6 +188,10 @@ npx tsc --noEmit && npm run lint && npm run format:check && npm test
 מה חסר הכי הרבה: בנקים נוספים, ספקי AI, ונתוני מס ופנסיה עם מקור רשמי. הפירוט, מפת הקוד וכל הכללים: [CONTRIBUTING.md](CONTRIBUTING.md). רעיון או תקלה: [Issues](https://github.com/Sergey-Bar/Penny/issues). על פרצת אבטחה מדווחים בפרטיות, לפי [SECURITY.md](SECURITY.md).
 
 מה השתנה בכל גרסה: [CHANGELOG.md](CHANGELOG.md).
+
+## אמון ומשפט
+
+המדיניות המלאה באתר: [מרכז האמון](https://sergey-bar.github.io/Penny/trust.html), [פרטיות](https://sergey-bar.github.io/Penny/privacy.html), [תנאים](https://sergey-bar.github.io/Penny/terms.html), [אבטחה](https://sergey-bar.github.io/Penny/security.html), [נגישות](https://sergey-bar.github.io/Penny/accessibility.html), [מה חדש](https://sergey-bar.github.io/Penny/whats-new.html) ו[מפת דרכים](https://sergey-bar.github.io/Penny/roadmap.html). English: [trust center](https://sergey-bar.github.io/Penny/en/trust.html). Penny אינה שירות פיננסי מורשה; נוסח הטענות המאושר: [docs/legal/claims.md](docs/legal/claims.md).
 
 ## רישיון ותודות
 

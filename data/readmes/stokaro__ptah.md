@@ -47,7 +47,7 @@ schemas, it compares a desired schema with a live database and either writes
 versioned migrations or applies an approved plan directly. For inference state,
 it builds a candidate generation beside the active one, calls an external
 embedding endpoint, verifies the result, and switches consumers with a rollback
-path.
+path. Ptah is pronounced **puh-TAH** (/pəˈtɑː/).
 
 The command-line interface runs without a Go toolchain, and the same planning
 components are available as Go packages.
@@ -138,6 +138,24 @@ native DuckDB library; the Ptah binary has no DuckDB dependency. MotherDuck
 and other network targets are outside this provider's scope. See the
 [DuckDB provider guide](https://docs.ptah.run/edge/extend/providers/duckdb/)
 for setup, supported operations, and limitations.
+
+## MongoDB
+
+Ptah supports MongoDB through the official
+[MongoDB plugin](https://github.com/stokaro/ptah-mongodb-plugin). Install it
+separately from Ptah:
+
+```bash
+ptah providers install mongodb
+```
+
+Use a `mongodb://` or `mongodb+srv://` URL whose path names the target
+database. The provider inspects collections, validators, indexes and views.
+You declare them in HCL, and the provider plans and applies the changes as
+native MongoDB operations, without SQL. It also runs versioned migrations. It
+is tested against MongoDB 8.0 and 9.0, standalone and as a replica set. See the
+[MongoDB provider guide](https://docs.ptah.run/edge/extend/providers/mongodb/)
+for setup and limitations.
 
 <!-- ptah:readme-example -->
 ## Try Ptah with SQLite

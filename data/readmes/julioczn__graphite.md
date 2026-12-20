@@ -42,11 +42,46 @@
 - **Generate SQL** from any table: `SELECT`, `SELECT` with `JOIN`s following the foreign keys, `INSERT`, `UPDATE`, `DELETE`.
 - **Auto-commit or manual transactions** per connection, with commit/rollback (PostgreSQL uses savepoints so one error
   doesn't abort the transaction).
+- **Reconnect in place**: when the server drops a connection, its tabs stay open and one click brings it back, on the
+  same database and commit mode.
 - **ER diagram** with automatic layout, inferred relations, search, keys-only mode and SVG/PNG export.
 - **Backup and restore** in `.sql` / `.sql.gz` without `pg_dump` or `mysqldump`, streamed, with progress and cancel.
-- **Export** tables or full query results to CSV, JSON, JSON Lines or SQL `INSERT`s, with no row limit.
+- **Export** tables or full query results to Excel (`.xlsx`), CSV, JSON, JSON Lines or SQL `INSERT`s, with no row limit.
+  Excel files keep each value's type (numbers, dates, text with its leading zeros), one sheet per table, with a frozen
+  header and filters.
+- **Query data files with SQL**: open a CSV, TSV, Excel, Parquet or JSON file, or a whole folder of them, as a
+  connection. Each file (each sheet, in a workbook) is a table you can join, filter, export or copy into a real
+  database; CSVs are read in place, so a query always sees the file as it is. Decimal comma, `;` separators and
+  Latin-1 files are recognised, and the files are never changed.
+- **Import** CSV, TSV, JSON, JSON Lines or Excel (`.xlsx`) into a table, existing or created from the file: column
+  mapping, decimal comma and day/month dates detected, empty-as-NULL, all-or-nothing or skipping bad rows.
+- **Copy between connections**: tables or a query result from one open connection to another, across engines
+  (PostgreSQL → MySQL, SQLite → SQL Server…), creating the missing tables with mapped types.
+- **Database objects** in the sidebar: views, materialized views, functions, procedures, triggers, sequences, types,
+  events and packages, with their code one click away (open, edit, run). **Find usages** of a table or function in
+  that code and in saved queries.
+- **Table designer**: create or change a table (columns, primary key, indexes, foreign keys) in a form and see the
+  `CREATE` / `ALTER` script for your engine before applying it (SQLite tables are rebuilt when it has no `ALTER` for
+  the change).
+- **Query plans**: `⌘/Ctrl+E` shows `EXPLAIN` as a tree with each step's share of the cost or, with ANALYZE, of the
+  real time; full scans and row estimates off by 10× stand out. Writes run under ANALYZE are rolled back.
+- **Schema compare** between two schemas or connections, even of different engines, with the migration script, and
+  **data compare** of two tables by key with the `INSERT` / `UPDATE` / `DELETE` script that syncs them.
+- **Charts** from any result (bars or lines, one or more numeric columns), a **SQL formatter** (`Shift+Alt+F`) and a
+  **test data generator** that fills a table with plausible values (names, e-mails, cities, dates, prices…),
+  following foreign keys.
+- **Administration**: live sessions with cancel / end, locks and who blocks whom, users and roles with their grants
+  (and `CREATE USER` / `GRANT` templates), and server health (size, cache hit rate, largest tables, unused indexes)
+  for PostgreSQL, MySQL, SQL Server, Oracle and ClickHouse (server numbers also for SQLite and DuckDB).
+- **Editor helpers**: hints while you type (`UPDATE`/`DELETE` without `WHERE`, `= NULL`, unknown tables, `JOIN`
+  without `ON`), a confirmation before running a whole-table `UPDATE`/`DELETE`, **rename** with `F2` (every use of
+  the name in the script, strings and comments left alone), **Vim mode**, optional syntax colors, and a **local
+  history** of each query tab with a diff and restore.
 - History per connection, saved queries, quick search (`⌘/Ctrl+P`), tabs, and the full list of keyboard shortcuts
   (`⌘/Ctrl+Shift+/` or the keyboard button).
+- **Shortcut profiles**: coming from **DBeaver**, **MySQL Workbench**, **DataGrip** or **SQL Server Management
+  Studio**? Pick yours at the top of the shortcuts list and keep the keys you already know. Graphite's are the default.
+  **Customize** changes any of them: click +, press the keys, and Graphite tells you which action gave it up.
 - **English, Português (Brasil) and Español**: follows the system language, switch any time from the globe icon.
 
 <details>
@@ -81,6 +116,7 @@
 | Trino / Starburst | ✅ | "Database" = `catalog` or `catalog.schema`; read-only grid |
 | Firebird 3+ | ✅ | "Database" = path or alias on the server |
 | DuckDB | ✅ | Local `.duckdb` file; AI asks for approval on every query |
+| Data files (CSV, TSV, Excel, Parquet, JSON) | ✅ | A file or a folder, read-only: each file is a table (each sheet of a workbook); queried through an in-memory DuckDB |
 | Snowflake | 🧪 beta | Programmatic Access Token; read-only grid; not yet tested against a real account |
 | BigQuery | 🧪 beta | Service account key (JSON); read-only grid; tested with the open-source emulator |
 | MongoDB | ✅ | mongosh-style commands (`db.orders.find({…})`); JSON filter; grid editing keeps BSON types |
@@ -111,7 +147,7 @@ schema summary with foreign keys, run SQL):
 
 ![MCP server settings](docs/assets/screenshots/mcp.png)
 
-**How your data stays safe** ([`electron/lib/aiquery.cjs`](electron/lib/aiquery.cjs)):
+**How your data stays safe** ([`electron/lib/aiquery.cts`](electron/lib/aiquery.cts)):
 
 - **Reads** (`SELECT`, `WITH`, `EXPLAIN`, `SHOW`…) run in a read-only mode **enforced by the database itself**
   (`BEGIN READ ONLY`, `SET SESSION TRANSACTION READ ONLY`, `PRAGMA query_only`), with a 30 s timeout and only the first
@@ -206,13 +242,17 @@ you had before is in the first one.
   minutes and shortly after a change. A query edited on two machines at once keeps both versions instead of
   overwriting one. The sync state (synced, syncing, failed, signed out) shows under the workspace picker and in the
   status bar.
+- **Your preferences on every computer**: shortcuts (profile and the keys you changed), editor options and the row
+  limit sync on their own to `.graphite/settings.yml` in the same repository, from the same dialog. Linking a workspace
+  turns this on; on a new computer, opening a workspace from that repository brings them. When two computers change
+  different things both stay; when they change the same one, the later change wins.
 - **Import from other tools**: Graphite finds the connections saved by DBeaver, DataGrip / IntelliJ, Beekeeper Studio,
   TablePlus, pgAdmin 4, MySQL Workbench, Sequel Ace / Sequel Pro, DbGate, MongoDB Compass, RedisInsight and VS Code
   SQLTools / Azure Data Studio on this machine, or reads a file you pick (also Navicat `.ncx` and HeidiSQL exported
   settings). Every DBeaver project counts, including ones kept outside its workspace folder. Pick which connections to bring, into the current workspace or a new one. Saved passwords come along
   when the tool keeps them in its own files (DBeaver, Beekeeper, DbGate, Navicat, HeidiSQL); those in the system
-  keychain stay there. DBeaver scripts and Beekeeper favorites become saved queries. SSH tunnels aren't supported yet
-  and are flagged.
+  keychain stay there. DBeaver scripts and Beekeeper favorites become saved queries. SSH tunnel settings come along;
+  when a tool only says a tunnel was used, the connection is flagged so you can fill it in.
 - **Passwords and tokens never leave your machine**: they're stripped from exports and from the repository. On
   another machine you type each password once. Public repositories are refused.
 
@@ -224,14 +264,15 @@ check for updates (can be turned off) and, if you link a workspace, to sync it.
 
 ## Build from source
 
-Requires **Node.js 22+**.
+Requires **Node.js 22.18+** (scripts run as TypeScript straight on Node).
 
 ```bash
 git clone https://github.com/julioczn/graphite.git
 cd graphite
 npm install
-npm run dev        # Vite with hot reload + Electron
-npm start          # production renderer build + Electron
+npm run dev        # tsc --watch + Vite with hot reload + Electron
+npm start          # production build + Electron
+npm run typecheck  # tsc + vue-tsc over every part
 npm run dist:mac   # release/Graphite-<version>-{arm64,x64}.dmg and .zip (on a Mac)
 npm run dist       # release/Graphite-<version>.AppImage and graphite_<version>_amd64.deb
 npm run i18n:check # translation coverage
@@ -243,30 +284,39 @@ npm run i18n:check # translation coverage
 
 ```
 electron/
-  main.cjs        windows, native dialogs, safeStorage, utility process + MessagePorts
-  preload.cjs     window.graphite: RPC over a MessagePort + whitelisted IPC
-  utility.cjs     database process: handlers for conn/*, query/*, table/*, app/*
+  main.cts        windows, native dialogs, safeStorage, utility process + MessagePorts
+  preload.cts     window.graphite: RPC over a MessagePort + whitelisted IPC
+  utility.cts     database process: handlers for conn/*, query/*, table/*, app/*
   ai/             hub (tools, agent sessions, approvals), mcp (server), assistant (chat)
-  drivers/        sqlite, postgres (pg), mysql (mysql2), libsql, mssql (tedious), oracle (oracledb),
+  drivers/        types.cts (the Driver contract), sqlite, postgres (pg), mysql (mysql2), libsql, mssql (tedious), oracle (oracledb),
                   clickhouse, trino, firebird (node-firebird), duckdb (@duckdb/node-api),
                   snowflake, bigquery, mongodb, redis (ioredis), cassandra (cassandra-driver), dynamodb, surrealdb
-  lib/            app database, demo, backup/restore/export, read-only guard for AI queries
+  lib/            app database, demo, backup/restore/export, read-only guard for AI queries,
+                  objects, admin, explain, import/transfer, test data, schema/data compare
 shared/
-  engines.mjs     database engines: family, defaults and capabilities
-  sql.mjs         statement splitter (utility and renderer)
-  i18n.mjs        translations for every process + locales/en.mjs, locales/es.mjs
+  ddl.mts         CREATE / ALTER generation and type mapping between engines
+  engines.mts     database engines: family, defaults and capabilities
+  sql.mts         statement splitter (utility and renderer)
+  i18n.mts        translations for every process + locales/en.mts, locales/es.mts
+  bridge.mts      types of window.graphite (preload ↔ renderer)
 src/              Vue 3 renderer (components/, lib/)
+site/site.ts      website script, built into docs/site.js (npm run build:site)
 docs/             website (GitHub Pages) and screenshots
 ```
 
 All database work happens in a separate utility process that talks to the window over a `MessagePort`; the window
 itself is sandboxed with context isolation and no Node.js access.
 
+Everything is TypeScript (strict). `electron/` and `shared/` are compiled file by file by `tsc` into `out/`
+(`.cts` → `.cjs`, `.mts` → `.mjs`), which is what Electron runs and packages; the renderer goes through Vite. Relative
+imports name the source file (`./x.cts`) and `tsc` rewrites them; lazy `require()` calls name the emitted file
+(`./x.cjs`).
+
 ## Translations
 
 The Portuguese text is the translation key: `t('Nova conexão')`, `t('Tabela {name}', { name })`, plurals with
 `t('{n} linha|{n} linhas', { n })`. English and Spanish live in [`shared/locales`](shared/locales). To add a language,
-copy `en.mjs`, translate the values and register it in [`shared/i18n.mjs`](shared/i18n.mjs);
+copy `en.mts`, translate the values and register it in [`shared/i18n.mts`](shared/i18n.mts);
 `npm run i18n:check` lists anything missing. Corrections from native speakers are very welcome.
 
 ## Contributing

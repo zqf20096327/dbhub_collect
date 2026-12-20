@@ -30,7 +30,7 @@ Or run with docker:
 
 ```sh
 $ docker run -it --rm \
-    -p 8080:8080 \
+    -p 127.0.0.1:8080:8080 \
     -v /path/to/your-data:/data \
     ghcr.io/coleifer/sqlite-web:latest \
     db_filename.db

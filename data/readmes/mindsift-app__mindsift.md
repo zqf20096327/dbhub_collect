@@ -6,7 +6,7 @@
 [![Self-Hosted](https://img.shields.io/badge/100%25-Self--Hosted-2563eb?style=flat-square)](#quick-start)
 [![Docker](https://img.shields.io/badge/Deployment-Single%20Container-2496ed?style=flat-square&logo=docker&logoColor=white)](#quick-start)
 [![License](https://img.shields.io/badge/License-AGPLv3-6b7280?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-v0.99.4-16a34a?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-v0.103.0-16a34a?style=flat-square)](CHANGELOG.md)
 
 **Nested notes you write together, tasks with a board and a calendar, shared lists, and an inbox for everything that has no place yet.**
 One container, one SQLite file, your server.
@@ -185,7 +185,7 @@ Open `http://localhost:8080`. Without `ADMIN_USER` and `ADMIN_PASSWORD`, a setup
 curl -fsSL https://raw.githubusercontent.com/mindsift-app/mindsift/main/install.sh | bash
 ```
 
-It generates the secrets, asks for the admin account (and removes its password from `.env` once the admin exists) and optionally adds a Whisper container for voice input and a reverse proxy network; running it again updates and keeps your settings. Details: [Doku/operations.md](Doku/operations.md#install-script).
+It generates the secrets, asks for the admin account (and removes its password from `.env` once the admin exists) and optionally adds a Whisper container for voice input, ClamAV for the virus check of attached files and a reverse proxy network; running it again updates and keeps your settings. Details: [Doku/operations.md](Doku/operations.md#install-script).
 
 All settings are explained in [`.env.example`](.env.example).
 
@@ -221,6 +221,8 @@ The most important settings (all of them are in [`.env.example`](.env.example); 
 | `MEDIA_QUOTA_MB` | admin UI decides (`0`) | Media storage per person in MB, `0` = unlimited |
 | `MEDIA_MAX_AUDIO_MB` | admin UI decides (`7`) | Largest audio file in a note in MB, recorded or uploaded (a recording ends on its own before the limit); set, it locks the admin setting |
 | `MEDIA_AUDIO_UPLOADS` | admin UI decides (`true`) | `false` refuses audio files from the device; notes then only take recordings made in the app |
+| `CLAMAV_ADDRESS` | empty | Where clamd listens (`host:port` or `unix:/path`): attached files can only be downloaded once ClamAV found them clean; a file with a virus, or one clamd could not check within 30 minutes, is deleted. See the `clamav` block in `docker-compose.yml` |
+| `MEDIA_FILES`, `MEDIA_MAX_FILE_MB` | admin UI decides (`true`, `25`) | `false` refuses new file attachments in notes (logs, archives, documents); the size limit is in MB (1–10000). Set, each locks its admin setting |
 | `UPDATE_CHECK` | `true` | `false` stops the daily look for a new MindSift release (admins get a hint); no request goes out then |
 | `HTTP_PROXY`, `HTTPS_PROXY`, `NO_PROXY` | empty | Outgoing proxy for OIDC, the update check, webhooks, push, link previews and image copies; MindSift still checks each target's addresses itself before handing it over, and needs DNS for that ([limits](Doku/security.md#nothing-reaches-into-your-network)) |
 | `BACKUP_EXCLUDE_SECRETS_KEY` | `false` | `true` keeps `secrets.key` out of the server backups (keep the key separately then); by default it is included, so a move needs no manual step |
@@ -290,6 +292,7 @@ The numbers below come from load tests against the public demo, a deliberately s
 
 * **Minimum:** 1 CPU core and 512 MB RAM, Linux on amd64 or arm64 (also a Raspberry Pi with a 64-bit system), with Docker (Docker Compose is the supported way; the single binary of the releases works, but is not supported). The server used at most about 200 MB of memory in every test, also at full load.
 * **Disk:** room for the database and your files, plus about twice the database size free for updates (backups before migrations, compaction).
+* **Optional extras** next to MindSift: your own speech recognition (Whisper) about 1–2 GB RAM depending on the model, the virus check of attached files (ClamAV) about 1 GB RAM (measured ~950 MB).
 * **More people at once:** several hundred people active at the same moment work on one core; above that the CPU is the limit, and more or faster cores help directly.
 
 **Devices**

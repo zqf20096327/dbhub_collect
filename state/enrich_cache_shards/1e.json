@@ -1,11 +1,11 @@
 {
  "timescale/pg_textsearch": {
-  "commit_7d": 2,
-  "commit_90d": 80,
-  "rel_ver": "v1.6.0",
-  "rel_pub": "2026-11-23",
-  "rel_days": 23,
-  "rel_n90": 3,
+  "commit_7d": 10,
+  "commit_90d": 84,
+  "rel_ver": "v1.6.1",
+  "rel_pub": "2026-12-05",
+  "rel_days": 15,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 9,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "C": 44,
    "Shell": 36,
@@ -23,11 +23,16 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v1.6.1",
+    "d": "2026-12-05",
+    "n": "# pg_textsearch 1.6.1\r\n\r\n- Fix BM25 score reuse for ordered scans, correlated filters, and RLS, preventing incorrect rankings and unnecessary standalone scoring.\r\n- Fix standalone scoring during concurrent VACUUM to prevent access to reclaimed segment pages.\r\n- Fix parallel builds of partial expression indexes.\r\n\r\n## Upgrade\r\n\r\nAfter installing the new library and restarting PostgreSQL, run `ALTER EXTENSION pg_textsearch UPDATE TO '1.6.1';` in each database. No `REINDEX` is required."
+   },
    {
     "t": "v1.6.0",
     "d": "2026-11-23",
@@ -50,22 +55,23 @@
    }
   ],
   "etag": {
-   "release": "W/\"f3af9ae4ab9d0b1f4cb037b4d87f01ee0a21decc6d8878480c2df85ac4e1c69c\"",
+   "release": "W/\"84419723f473e9acec2857cbef18eaba48d3d1e5b1a3e0086b5d55251ae43417\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-05",
    "2026-11-23",
    "2026-10-02",
    "2026-10-01"
   ]
  },
  "onecli/onecli": {
-  "commit_7d": 0,
-  "commit_90d": 68,
-  "rel_ver": "v2.20.0",
-  "rel_pub": "2026-11-09",
-  "rel_days": 37,
-  "rel_n90": 16,
+  "commit_7d": 8,
+  "commit_90d": 51,
+  "rel_ver": "v3.4.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 7,
+  "rel_n90": 22,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -73,7 +79,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 28,
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "lang": {
    "TypeScript": 85,
    "Rust": 12,
@@ -83,11 +89,41 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261110",
-   "release": "20261110",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v3.4.0",
+    "d": "2026-12-13",
+    "n": "* drop the recent sign-in check, refuse BETTER_AUTH_SECRETS, upgrade old databases through 3.1.0 ([#685](https://github.com/onecli/onecli/issues/685)) ([2fc68d4](https://github.com/onecli/onecli/commit/2fc68d4e251a4d42d79e22a8d56b872755edfa58))\n* sign in with AUTH_SECRET alone, and upgrade 1.x databases from before the migration history ([#688](https://github.com/onecli/onecli/issues/688)) ([cec026e](https://github.com/onecli/onecli/commit/cec026ec9070a935eb6eb25fd79659b765003e51))\n* upgrade better-auth to "
+   },
+   {
+    "t": "v3.3.1",
+    "d": "2026-12-12",
+    "n": "## [3.3.1](https://github.com/onecli/onecli/compare/v3.3.0...v3.3.1) (2026-12-12)\n\n\n### Bug Fixes\n\n* revoke unclaimed sign-ins, scope machine cursors, finish the devices rollout, update dependencies ([#678](https://github.com/onecli/onecli/issues/678)) ([7ee0b0e](https://github.com/onecli/onecli/commit/7ee0b0e5807a082b086e87d3bfae7030376817a8))"
+   },
+   {
+    "t": "v3.3.0",
+    "d": "2026-12-11",
+    "n": "## [3.3.0](https://github.com/onecli/onecli/compare/v3.2.0...v3.3.0) (2026-12-11)\n\n\n### Features\n\n* devices and machines, the vault Access page, and access requests removed ([#675](https://github.com/onecli/onecli/issues/675)) ([9aabc7b](https://github.com/onecli/onecli/commit/9aabc7b2b59f63bfbca536ae47e952fd7c19deca))"
+   },
+   {
+    "t": "v3.2.0",
+    "d": "2026-12-10",
+    "n": "## [3.2.0](https://github.com/onecli/onecli/compare/v3.1.0...v3.2.0) (2026-12-10)\n\n\n### Features\n\n* agent sessions and services replace agents and items, identities and post-quantum TLS ([#670](https://github.com/onecli/onecli/issues/670)) ([e459039](https://github.com/onecli/onecli/commit/e459039cccc6ea0615a7778ef51fe8b0d5b1f0ac))"
+   },
+   {
+    "t": "v3.1.0",
+    "d": "2026-12-04",
+    "n": "## [3.1.0](https://github.com/onecli/onecli/compare/v3.0.0...v3.1.0) (2026-12-04)\n\n\n### Features\n\n* vault images, auth.md for agents, and request details in Activity ([#663](https://github.com/onecli/onecli/issues/663)) ([f58bfdb](https://github.com/onecli/onecli/commit/f58bfdb0406e877903ff3b46fac963f9ccd05fe8))"
+   },
+   {
+    "t": "v3.0.0",
+    "d": "2026-12-02",
+    "n": "* The self-hosted agent runner is gone: the runner, ssh-terminator and channel-adapter services leave docker-compose.yml, and the chart drops runner, sandboxes, channelAdapter and slackSharedApp with their RUNNER_*, TERMINATOR_*, CHANNEL_ADAPTER_* and SLACK_SHARED_* settings.\n1. Take a database snapshot you have restored once, and save the gateway's data volume.\n* The hosted agent routes are gone from /v1: /agents runs, crons, channels, webhooks, memory, usage, evals, approval outcomes, library skills and s"
+   },
    {
     "t": "v2.20.0",
     "d": "2026-11-09",
@@ -107,43 +143,19 @@
     "t": "v2.17.0",
     "d": "2026-10-31",
     "n": "## [2.17.0](https://github.com/onecli/onecli/compare/v2.16.0...v2.17.0) (2026-10-31)\n\n\n### Features\n\n* PostgreSQL through the gateway, Zendesk and HeyReach, readable approval cards, Slack as you ([#631](https://github.com/onecli/onecli/issues/631)) ([4692e04](https://github.com/onecli/onecli/commit/4692e04a2068021d28c9073d68100b0bc96bfab8))"
-   },
-   {
-    "t": "v2.16.0",
-    "d": "2026-10-22",
-    "n": "## [2.16.0](https://github.com/onecli/onecli/compare/v2.15.0...v2.16.0) (2026-10-22)\n\n\n### Features\n\n* agents manage their webhooks, failed channel replies alert the owner, image previews in chat ([#622](https://github.com/onecli/onecli/issues/622)) ([903f2cf](https://github.com/onecli/onecli/commit/903f2cfad35000d92a470f8aa8b52d468f750b3e))"
-   },
-   {
-    "t": "v2.15.0",
-    "d": "2026-10-21",
-    "n": "## [2.15.0](https://github.com/onecli/onecli/compare/v2.14.0...v2.15.0) (2026-10-21)\n\n\n### Features\n\n* GitHub skill library, browser steps, private preview links, custom connections, multi-replica runner ([#620](https://github.com/onecli/onecli/issues/620)) ([bb78529](https://github.com/onecli/onecli/commit/bb78529a2cacbe96b22c64fc0c01a4b7de8a1b92))"
-   },
-   {
-    "t": "v2.14.0",
-    "d": "2026-10-14",
-    "n": "## [2.14.0](https://github.com/onecli/onecli/compare/v2.13.0...v2.14.0) (2026-10-14)\n\n\n### Features\n\n* missing OAuth permission warnings, Drive \"Shared with me\", Slack on Kubernetes ([#615](https://github.com/onecli/onecli/issues/615)) ([6a31200](https://github.com/onecli/onecli/commit/6a31200839dcf107303c829892333fd54a0ff8df))"
-   },
-   {
-    "t": "v2.13.0",
-    "d": "2026-10-14",
-    "n": "## [2.13.0](https://github.com/onecli/onecli/compare/v2.12.0...v2.13.0) (2026-10-14)\n\n\n### Features\n\n* Send now, live replies, workspace timezone, desktop browser, shared connections ([#613](https://github.com/onecli/onecli/issues/613)) ([6297366](https://github.com/onecli/onecli/commit/6297366dbe4b35f7176526a7399e30dd82eead43))"
-   },
-   {
-    "t": "v2.12.0",
-    "d": "2026-10-09",
-    "n": "## [2.12.0](https://github.com/onecli/onecli/compare/v2.11.2...v2.12.0) (2026-10-08)\n\n\n### Features\n\n* open tunnel lane for browsers, Runs and Network tabs in Activity ([#611](https://github.com/onecli/onecli/issues/611)) ([2174a54](https://github.com/onecli/onecli/commit/2174a54d1d48b26c0459bd612625584092a1c5c2))"
-   },
-   {
-    "t": "v2.11.2",
-    "d": "2026-10-08",
-    "n": "## [2.11.2](https://github.com/onecli/onecli/compare/v2.11.1...v2.11.2) (2026-10-08)\n\n\n### Bug Fixes\n\n* **publish:** log the chart job in through docker/login-action so cosign can sign ([#609](https://github.com/onecli/onecli/issues/609)) ([998e1fa](https://github.com/onecli/onecli/commit/998e1fa06c779ec0673680589d967c9d709990f0))"
    }
   ],
   "etag": {
-   "release": "W/\"dc6be6a53ea97ecdaa13959c77404f812e7a33c65211f25190e8693d809032ca\"",
+   "release": "W/\"322ab0a98b5678e857ca75005dba1b37f6f33246221abbd7bf35c2f81d2c96eb\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-13",
+   "2026-12-12",
+   "2026-12-11",
+   "2026-12-10",
+   "2026-12-04",
+   "2026-12-02",
    "2026-11-09",
    "2026-11-05",
    "2026-11-03",
@@ -159,19 +171,7 @@
    "2026-10-07",
    "2026-10-06",
    "2026-10-06",
-   "2026-10-03",
-   "2026-09-08",
-   "2026-09-03",
-   "2026-09-01",
-   "2026-08-29",
-   "2026-08-28",
-   "2026-08-26",
-   "2026-08-25",
-   "2026-08-24",
-   "2026-08-24",
-   "2026-08-24",
-   "2026-08-18",
-   "2026-08-18"
+   "2026-10-03"
   ]
  },
  "andpor/react-native-sqlite-storage": {
@@ -179,7 +179,7 @@
   "commit_90d": 0,
   "rel_ver": "6.0.1",
   "rel_pub": "2021-10-01",
-  "rel_days": 1902,
+  "rel_days": 1906,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -250,11 +250,11 @@
   }
  },
  "WowoEngine/SawitDB": {
-  "commit_90d": 0,
+  "commit_90d": 1,
   "commit_7d": 0,
   "rel_ver": "3.0.0",
   "rel_pub": "2026-01-29",
-  "rel_days": 321,
+  "rel_days": 325,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -266,7 +266,15 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261220",
+  "etag": {
+   "release": "W/\"8f65953df2515470c5613a7f419f8e595b3335daecc5a2c420ce8a29bd9aa2c3\""
+  },
+  "rel_dates": [],
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220"
+  }
  },
  "gvinciguerra/PGM-index": {
   "commit_90d": 0,
@@ -302,12 +310,12 @@
   "enriched_at": "20260927"
  },
  "valkey-io/valkey-glide": {
-  "commit_90d": 320,
-  "commit_7d": 41,
-  "rel_ver": "go/v2.6.1",
-  "rel_pub": "2026-11-18",
-  "rel_days": 28,
-  "rel_n90": 5,
+  "commit_90d": 375,
+  "commit_7d": 51,
+  "rel_ver": "v2.5.4",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -322,11 +330,18 @@
    "Go": 13,
    "TypeScript": 12
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261220",
   "etag": {
-   "release": "W/\"d72e657307ef97dc11af75735b307595b7659e4e6d2c73ab686e20d853f4ae0d\""
+   "release": "W/\"f300ff292bcae6ca7ec80b84c8b536d7ae151bcb196dfc6f31da56119ee19c02\""
   },
   "rel_dates": [
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
    "2026-11-18",
    "2026-11-13",
    "2026-11-10",
@@ -334,6 +349,41 @@
    "2026-09-25"
   ],
   "rel_notes": [
+   {
+    "t": "v2.5.4",
+    "d": "2026-12-18",
+    "n": "## Attention\r\n\r\nThis release contains a high-severity security fix for the **Java Jedis compatibility layer only** (`valkey-glide-jedis-compatibility`). For more information, see:\r\n\r\n- [GHSA-7xf5-rgj8-37xh](https://github.com/valkey-io/valkey-glide/security/advisories/GHSA-7xf5-rgj8-37xh)\r\n\r\nUsers of the Jedis compatibility layer should update as soon as possible.\r\n\r\n## What's Changed\r\n* fix(java): use TLS whenever the Jedis config asks for it ([GHSA-7xf5-rgj8-37xh](https://github.com/valkey-io/valkey-glide"
+   },
+   {
+    "t": "v2.4.3",
+    "d": "2026-12-18",
+    "n": "## Attention\r\n\r\nThis release contains a high-severity security fix for the **Java Jedis compatibility layer only** (`valkey-glide-jedis-compatibility`). For more information, see:\r\n\r\n- [GHSA-7xf5-rgj8-37xh](https://github.com/valkey-io/valkey-glide/security/advisories/GHSA-7xf5-rgj8-37xh)\r\n\r\nUsers of the Jedis compatibility layer should update as soon as possible.\r\n\r\n## What's Changed\r\n* fix(java): use TLS whenever the Jedis config asks for it ([GHSA-7xf5-rgj8-37xh](https://github.com/valkey-io/valkey-glide"
+   },
+   {
+    "t": "v2.7.0",
+    "d": "2026-12-18",
+    "n": "**Valkey Search 1.3 Support**: Java, Node.js, and Go support the stable valkey-search 1.3 surface, including scoring, cursors (`FT.CURSOR READ`/`FT.CURSOR DEL`), and `FT.HYBRID`. A new `search_coordinator` connection option, in every binding, routes cluster `FT.SEARCH` and `FT.AGGREGATE` to a random shard instead of always the same node. Search options and commands that valkey-search doesn't support (RediSearch-only options such as `dialect` and `scorer`, and `FT.PROFILE`, `FT.EXPLAIN`, `FT.EXPLAINCLI` and "
+   },
+   {
+    "t": "v2.3.2",
+    "d": "2026-12-18",
+    "n": "## Attention\r\n\r\nThis release contains a high-severity security fix for the **Java Jedis compatibility layer only** (`valkey-glide-jedis-compatibility`). For more information, see:\r\n\r\n- [GHSA-7xf5-rgj8-37xh](https://github.com/valkey-io/valkey-glide/security/advisories/GHSA-7xf5-rgj8-37xh)\r\n\r\nUsers of the Jedis compatibility layer should update as soon as possible.\r\n\r\n## What's Changed\r\n* fix(java): use TLS whenever the Jedis config asks for it ([GHSA-7xf5-rgj8-37xh](https://github.com/valkey-io/valkey-glide"
+   },
+   {
+    "t": "v2.1.3",
+    "d": "2026-12-18",
+    "n": "## Attention\r\n\r\nThis release contains a high-severity security fix for the **Java Jedis compatibility layer only** (`valkey-glide-jedis-compatibility`). For more information, see:\r\n\r\n- [GHSA-7xf5-rgj8-37xh](https://github.com/valkey-io/valkey-glide/security/advisories/GHSA-7xf5-rgj8-37xh)\r\n\r\nUsers of the Jedis compatibility layer should update as soon as possible.\r\n\r\n## What's Changed\r\n* fix(java): use TLS whenever the Jedis config asks for it ([GHSA-7xf5-rgj8-37xh](https://github.com/valkey-io/valkey-glide"
+   },
+   {
+    "t": "v2.6.2",
+    "d": "2026-12-18",
+    "n": "## Attention\r\n\r\nThis release contains a high-severity security fix for the **Java Jedis compatibility layers only** (`valkey-glide-jedis-compatibility` and `valkey-glide-jedis-4-compatibility`). For more information, see:\r\n\r\n- [GHSA-7xf5-rgj8-37xh](https://github.com/valkey-io/valkey-glide/security/advisories/GHSA-7xf5-rgj8-37xh)\r\n\r\nUsers of the Jedis compatibility layers should update as soon as possible.\r\n\r\n## What's Changed\r\n* fix(java): use TLS whenever the Jedis config asks for it ([GHSA-7xf5-rgj8-37xh"
+   },
+   {
+    "t": "v2.2.11",
+    "d": "2026-12-18",
+    "n": "## Attention\r\n\r\nThis release contains a high-severity security fix for the **Java Jedis compatibility layer only** (`valkey-glide-jedis-compatibility`). For more information, see:\r\n\r\n- [GHSA-7xf5-rgj8-37xh](https://github.com/valkey-io/valkey-glide/security/advisories/GHSA-7xf5-rgj8-37xh)\r\n\r\nUsers of the Jedis compatibility layer should update as soon as possible.\r\n\r\n## What's Changed\r\n* fix(java): use TLS whenever the Jedis config asks for it ([GHSA-7xf5-rgj8-37xh](https://github.com/valkey-io/valkey-glide"
+   },
    {
     "t": "go/v2.6.1",
     "d": "2026-11-18",
@@ -348,31 +398,11 @@
     "t": "v2.6.0",
     "d": "2026-11-10",
     "n": "**Connection Pooling (Preview)**: Introduced client-instance pooling (`ClientPool`) and isolated execution scopes for Java, Python, Node.js, and Go, backed by a single shared Rust implementation in glide-core. Pools eliminate multiplexer contention under high concurrency, while scopes provide dedicated connections for `WATCH`/`MULTI`/`EXEC` and `CLIENT TRACKING`. Connection state is reset when a client is returned to the pool, scopes inherit the parent client's database, credentials, and compression setting"
-   },
-   {
-    "t": "rust/v0.9.0",
-    "d": "2026-10-07",
-    "n": "[valkey-glide](https://crates.io/crates/valkey-glide) is a native Rust client that's built on the same Rust engine that powers the other GLIDE clients. It includes async and blocking clients for standalone and cluster mode, pipelines and transactions, pub/sub, AWS IAM authentication, and OpenTelemetry. The command API mirrors [redis-rs 1.7.0](https://docs.rs/crate/redis/1.7.0), so most code migrates with minimal changes.\n- **Familiar API for redis-rs users**: The command API mirrors [redis-rs 1.7.0](https:/"
-   },
-   {
-    "t": "v2.5.3",
-    "d": "2026-09-25",
-    "n": "## What's Changed\r\n* Add `AZ_AFFINITY_ALL_NODES` read strategy for Java and Python (backport #7059 + #6721) by @jamesx-improving in https://github.com/valkey-io/valkey-glide/pull/7106\r\n\r\n\r\n**Full Changelog**: https://github.com/valkey-io/valkey-glide/compare/v2.5.2...v2.5.3"
-   },
-   {
-    "t": "v2.5.2",
-    "d": "2026-09-02",
-    "n": "## What's Changed\r\n* fix(ffi): backport to release-2.5 — release response payload buffers when parking arenas in ARENA_POOL by @superbaddude in https://github.com/valkey-io/valkey-glide/pull/6741\r\n* fix(deps): bump h2 to 0.4.16 to resolve RUSTSEC-2026-0258 (backport #6784 to release-2.5) by @xShinnRyuu in https://github.com/valkey-io/valkey-glide/pull/6811\r\n* fix(core): retry empty-receivers multi-node fan-out under topology churn (backport #6768 to release-2.5) by @xShinnRyuu in https://github.com/valkey"
-   },
-   {
-    "t": "v2.5.1",
-    "d": "2026-08-11",
-    "n": "## What's Changed\r\n* Remove the repository-level SECURITY.md in favor of the organization-level SECURITY.md (#6439) by @xShinnRyuu in https://github.com/valkey-io/valkey-glide/pull/6534\r\n* Python: publish to PyPI via Trusted Publishing with PEP 740 attestations (#6478) by @xShinnRyuu in https://github.com/valkey-io/valkey-glide/pull/6535\r\n* Bump opentelemetry stack to 0.32 to fix W3C Baggage unbounded allocation advisory (#6366) by @xShinnRyuu in https://github.com/valkey-io/valkey-glide/pull/6536\r\n* Core: "
    }
   ],
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206"
+   "commit": "20261220",
+   "release": "20261220"
   }
  },
  "anthonydb/practical-sql": {
@@ -414,7 +444,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.55",
   "rel_pub": "2025-02-07",
-  "rel_days": 677,
+  "rel_days": 681,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -437,7 +467,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.5.0",
   "rel_pub": "2026-09-04",
-  "rel_days": 103,
+  "rel_days": 107,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -458,7 +488,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-10-05",
-  "rel_days": 72,
+  "rel_days": 76,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -504,7 +534,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.0.9",
   "rel_pub": "2026-12-07",
-  "rel_days": 9,
+  "rel_days": 13,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -589,12 +619,12 @@
   ]
  },
  "r2dbc/r2dbc-pool": {
-  "commit_90d": 0,
-  "commit_7d": 0,
-  "rel_ver": "v1.0.2.RELEASE",
-  "rel_pub": "2024-10-17",
-  "rel_days": 790,
-  "rel_n90": 0,
+  "commit_90d": 7,
+  "commit_7d": 7,
+  "rel_ver": "v1.0.3.RELEASE",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -606,14 +636,31 @@
    "Java": 99,
    "Shell": 1
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261220",
+  "etag": {
+   "release": "W/\"f1aa339117b40c636e65f562a8a17248e125ab042faceac9016867c26dd1e36a\""
+  },
+  "rel_dates": [
+   "2026-12-17"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.0.3.RELEASE",
+    "d": "2026-12-17",
+    "n": "## :lady_beetle: Bug Fixes\r\n- `Wrapped` in `ConnectionPool` unwrapping doesn't guard against implementations returning `this` [#220](https://github.com/r2dbc/r2dbc-pool/issues/220)"
+   }
+  ],
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220"
+  }
  },
  "cardog-ai/corgi": {
   "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v2.0.1",
   "rel_pub": "2026-03-12",
-  "rel_days": 279,
+  "rel_days": 283,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -634,7 +681,7 @@
   "commit_7d": 0,
   "rel_ver": "V2.2",
   "rel_pub": "2023-08-22",
-  "rel_days": 1212,
+  "rel_days": 1216,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -649,8 +696,8 @@
   "enriched_at": "20260927"
  },
  "tigergraph/ecosys": {
-  "commit_90d": 7,
-  "commit_7d": 0,
+  "commit_90d": 5,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -665,13 +712,13 @@
    "Shell": 4,
    "Go": 3
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "\"94eeeab27b6341769075417309712d7496ad8ab5c308f94ade8d64dd3fe54db1\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -681,7 +728,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.1",
   "rel_pub": "2025-03-31",
-  "rel_days": 625,
+  "rel_days": 629,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -699,11 +746,11 @@
   "enriched_at": "20260927"
  },
  "robmarkcole/mqtt-camera-streamer": {
-  "commit_90d": 21,
-  "commit_7d": 0,
+  "commit_90d": 35,
+  "commit_7d": 10,
   "rel_ver": "0.8",
   "rel_pub": "2021-04-18",
-  "rel_days": 2068,
+  "rel_days": 2072,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -715,14 +762,14 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "etag": {
-   "release": "W/\"7c3f63c4146a228dae67ed856396897ac0ea347078f85df2acdb9fef62dd8e3a\""
+   "release": "W/\"de583f8d2a37d38a49c9575285173718a0c9b5f8d4b7688fefa3c7b402584c0a\""
   },
   "rel_dates": [],
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205"
+   "commit": "20261220",
+   "release": "20261220"
   }
  },
  "victorsteven/Forum-App-Go-Backend": {
@@ -757,11 +804,11 @@
   "enriched_at": "20260927"
  },
  "long2ice/rearq": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": "v0.2.9",
   "rel_pub": "2024-02-20",
-  "rel_days": 1030,
+  "rel_days": 1034,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -777,14 +824,22 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261220",
+  "etag": {
+   "release": "W/\"3f5f9bc26f80e2a827131b905408a0ac172660356f95479dba18ba0d351a0808\""
+  },
+  "rel_dates": [],
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220"
+  }
  },
  "Haustle-v/Marina": {
   "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v1.0.0-beta",
   "rel_pub": "2026-04-07",
-  "rel_days": 256,
+  "rel_days": 257,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -857,7 +912,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.4.1",
   "rel_pub": "2021-02-01",
-  "rel_days": 2144,
+  "rel_days": 2148,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -911,7 +966,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.8",
   "rel_pub": "2022-11-12",
-  "rel_days": 1495,
+  "rel_days": 1499,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -928,7 +983,7 @@
   "enriched_at": "20260927"
  },
  "SpringStudent/GyJdbc": {
-  "commit_90d": 0,
+  "commit_90d": 15,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -940,12 +995,20 @@
   "lang": {
    "Java": 100
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261220",
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_dates": [],
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220"
+  }
  },
  "kesonan/sqlgen": {
   "rel_ver": "v0.0.2",
   "rel_pub": "2022-08-23",
-  "rel_days": 1576,
+  "rel_days": 1580,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1075,7 +1138,7 @@
  "codesmithtools/Templates": {
   "rel_ver": "PLINQO-NH-1.3",
   "rel_pub": "2015-08-07",
-  "rel_days": 4149,
+  "rel_days": 4153,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1127,7 +1190,7 @@
  "gajus/postloader": {
   "rel_ver": "v1.14.6",
   "rel_pub": "2020-06-15",
-  "rel_days": 2375,
+  "rel_days": 2379,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1161,7 +1224,7 @@
  "freddez/pg-dump2insert": {
   "rel_ver": "0.2.2.1",
   "rel_pub": "2022-03-07",
-  "rel_days": 1745,
+  "rel_days": 1749,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1192,7 +1255,7 @@
  "gluonfield/dgbr": {
   "rel_ver": "1.0.0",
   "rel_pub": "2020-09-22",
-  "rel_days": 2276,
+  "rel_days": 2280,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1225,7 +1288,7 @@
  "BBkjdayup/BCTK": {
   "rel_ver": "v0.1.83",
   "rel_pub": "2026-09-08",
-  "rel_days": 99,
+  "rel_days": 103,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1374,7 +1437,7 @@
  "DevZest/RDO.Net": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2019-11-28",
-  "rel_days": 2575,
+  "rel_days": 2579,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1412,7 +1475,7 @@
  "mochidev/CodableDatastore": {
   "rel_ver": "0.5.0",
   "rel_pub": "2026-07-28",
-  "rel_days": 141,
+  "rel_days": 145,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1445,7 +1508,7 @@
  "crudapi/crudapi": {
   "rel_ver": "0.0.4",
   "rel_pub": "2023-02-23",
-  "rel_days": 1392,
+  "rel_days": 1396,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1568,7 +1631,7 @@
  "alexnguyen03/zentro": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-04-28",
-  "rel_days": 232,
+  "rel_days": 236,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1602,7 +1665,7 @@
  "aplus-framework/config": {
   "rel_ver": "v4.1.1",
   "rel_pub": "2025-07-17",
-  "rel_days": 517,
+  "rel_days": 521,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1620,7 +1683,7 @@
  "Mellywins/EzyFS": {
   "rel_ver": "alpha-0.2.0",
   "rel_pub": "2022-02-18",
-  "rel_days": 1762,
+  "rel_days": 1766,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1682,7 +1745,7 @@
  "SorenHolstHansen/squeeel": {
   "rel_ver": "rust_v0.1.2",
   "rel_pub": "2025-07-17",
-  "rel_days": 517,
+  "rel_days": 521,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1729,7 +1792,7 @@
  "gor3a/vehicle-makes-models": {
   "rel_ver": "v1.0.2",
   "rel_pub": "2026-09-25",
-  "rel_days": 82,
+  "rel_days": 86,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1757,7 +1820,7 @@
  "alm494/sql_proxy": {
   "rel_ver": "1.4.5",
   "rel_pub": "2026-05-26",
-  "rel_days": 204,
+  "rel_days": 208,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1803,7 +1866,7 @@
  "garniergeorges/claude-presence": {
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-07-24",
-  "rel_days": 145,
+  "rel_days": 149,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1823,7 +1886,7 @@
  "metabrainz/messybrainz-server": {
   "rel_ver": "v-2019-06-20.1",
   "rel_pub": "2019-06-20",
-  "rel_days": 2736,
+  "rel_days": 2740,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1905,7 +1968,7 @@
  "jaakkopee/gematreeac": {
   "rel_ver": "2=0.js.0.1",
   "rel_pub": "2025-06-26",
-  "rel_days": 538,
+  "rel_days": 542,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1942,7 +2005,7 @@
  "DbSyncKit/DbSyncKit": {
   "rel_ver": "1.4",
   "rel_pub": "2024-03-05",
-  "rel_days": 1016,
+  "rel_days": 1020,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1976,7 +2039,7 @@
  "CallMeLeon167/debugphp-server": {
   "rel_ver": "v0.5.2",
   "rel_pub": "2026-04-28",
-  "rel_days": 232,
+  "rel_days": 236,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2028,7 +2091,7 @@
  "Trivadis/pgoperate": {
   "rel_ver": "4.6",
   "rel_pub": "2023-11-17",
-  "rel_days": 1125,
+  "rel_days": 1129,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2060,7 +2123,7 @@
  "PubliciaLLC/go-help-desk": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-09-17",
-  "rel_days": 90,
+  "rel_days": 94,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2106,7 +2169,7 @@
  "AstraBert/squite": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-03-15",
-  "rel_days": 276,
+  "rel_days": 280,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2180,7 +2243,7 @@
   }
  },
  "waynesutton/builder-skills": {
-  "commit_90d": 8,
+  "commit_90d": 13,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -2192,14 +2255,14 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261220",
   "etag": {
-   "release": "\"762e2c0051d46df55651d0a8007177f761482b4bae3f04f76016388eb8928fcb\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
   "rel_dates": [],
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "rel_n90": 0
  },
@@ -2268,7 +2331,7 @@
  "sun-jiao/Osmunda": {
   "rel_ver": "1.5.0",
   "rel_pub": "2020-05-13",
-  "rel_days": 2408,
+  "rel_days": 2412,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2291,7 +2354,7 @@
  "ch060619/online-shop-platform": {
   "rel_ver": "v2.0",
   "rel_pub": "2026-06-15",
-  "rel_days": 184,
+  "rel_days": 188,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2318,7 +2381,7 @@
  "yfl8910/DataPie2": {
   "rel_ver": "DataPie2026",
   "rel_pub": "2026-05-05",
-  "rel_days": 225,
+  "rel_days": 229,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2401,7 +2464,7 @@
  "avisheksingha/ai-support-system": {
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-08-01",
-  "rel_days": 137,
+  "rel_days": 141,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -2843,7 +2906,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.2",
   "rel_pub": "2025-12-09",
-  "rel_days": 375,
+  "rel_days": 376,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2924,7 +2987,7 @@
  "sichaohe/MINI_DBMS": {
   "rel_ver": "Mini-DBMS-pythonV0.2",
   "rel_pub": "2022-05-19",
-  "rel_days": 1672,
+  "rel_days": 1676,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3085,7 +3148,7 @@
    "release": "W/\"a1a5b42c96d3f4640be9f5a29e3d524c1c0fe96747e33a723ec153109fc7bc29\""
   },
   "rel_pub": "2026-10-31",
-  "rel_days": 49,
+  "rel_days": 50,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_dates": [
@@ -3225,7 +3288,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-11-15",
-  "rel_days": 31,
+  "rel_days": 35,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3294,7 +3357,7 @@
   },
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 27,
+  "rel_days": 31,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3329,6 +3392,151 @@
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128"
+  }
+ },
+ "matheusmongarde/carteirada": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 66,
+   "JavaScript": 21,
+   "CSS": 10,
+   "HTML": 3,
+   "Shell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "willcooley/lilcaddie": {
+  "etag": {
+   "release": "W/\"610c5f495e09a3c7ab0f80d830ec5b833916ce19cbac62f3821db508204ff30a\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.1.7",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-17",
+   "2026-12-14",
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-06",
+   "2026-12-06"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.1.7",
+    "d": "2026-12-17",
+    "n": "This release has no database migrations; `checkout.prepared` is a new event kind, and the `events` table is unchanged.\n**lilcaddie is the control plane for coding agents.** It keeps loop state, gates, routing and memory in SQLite, outside the agent harness, so the same work continues across Claude Code, Codex, OpenCode, Gemini CLI and Copilot CLI.\n- Changed or untrusted definitions are refused before anything is made, and `work start` undoes its claim, checkout and branch if a later step fails. None of it r"
+   },
+   {
+    "t": "v0.1.6",
+    "d": "2026-12-14",
+    "n": "This release has three database migrations: `0013_waivers`, `0014_evidence_method` and `0015_work_source`. They run when the new build first opens a store, and they are one-way. The `events` table is unchanged. A store made by 0.1.5 was migrated and read back, and 0.1.5 could still open it afterwards, showing a linked piece without its issue.\n**lilcaddie is the control plane for coding agents.** It keeps loop state, gates, routing and memory in SQLite, outside the agent harness, so the same work continues a"
+   },
+   {
+    "t": "v0.1.5",
+    "d": "2026-12-08",
+    "n": "No database migration and no change to the flows' gates in this release.\n**lilcaddie is the control plane for coding agents.** It keeps loop state, gates, routing and memory in SQLite, outside the agent harness, so the same work continues across Claude Code, Codex, OpenCode, Gemini CLI and Copilot CLI.\n- **A queue piece whose sandbox record nobody enrolled signed comes back `unproven`** instead of being marked done."
+   },
+   {
+    "t": "v0.1.4",
+    "d": "2026-12-08",
+    "n": "- **The database gains migration `0012_work_claim_holder`**, two columns on `work_items`, applied when a repository is next opened.\n**lilcaddie is the control plane for coding agents.** It keeps loop state, gates, routing and memory in SQLite, outside the agent harness, so the same work continues across Claude Code, Codex, OpenCode, Gemini CLI and Copilot CLI."
+   },
+   {
+    "t": "v0.1.3",
+    "d": "2026-12-06",
+    "n": "**lilcaddie is the control plane for coding agents.** It keeps loop state, gates, routing and memory in SQLite, outside the agent harness, so the same work continues across Claude Code, Codex, OpenCode, Gemini CLI and Copilot CLI."
+   },
+   {
+    "t": "v0.1.2",
+    "d": "2026-12-06",
+    "n": "- **Added:** `lilcaddie` published on npm. It is one bundled file with the MCP server, the flows, the grammars and the viewer; `better-sqlite3` is its only runtime dependency.\n- **The autonomous driver (`lilcaddie run`), sandbox only:**\n**lilcaddie is the control plane for coding agents.** It keeps loop state, gates, routing and memory in SQLite, outside the agent harness. The same work can then continue across Claude Code, Codex, OpenCode, Gemini CLI and Copilot CLI. An agent cannot call work done until li"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 79,
+   "JavaScript": 14,
+   "HTML": 6,
+   "CSS": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Neruvik/Neruvik-IDE": {
+  "etag": {
+   "release": "W/\"32c387f43ae6a024068e806d10ea6ebf8fd65ee33f6eb74f0fa404b9ccad3a56\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.1.3",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-14",
+   "2026-12-08"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.1.3",
+    "d": "2026-12-14",
+    "n": "* Add an Elasticsearch document preview by @ferdyrurka in https://github.com/Neruvik/Neruvik-IDE/pull/103\n* Databases: Rust drivers, paged results and CSV export by @mozarcik in https://github.com/Neruvik/Neruvik-IDE/pull/45\n* i18n: translate the Elasticsearch workspace by @wgorzawski in https://github.com/Neruvik/Neruvik-IDE/pull/83\n* i18n: translate the database and HTTP client tools by @wgorzawski in https://github.com/Neruvik/Neruvik-IDE/pull/81\n* Build the Elasticsearch index workspace from the mockup "
+   },
+   {
+    "t": "v0.1.2",
+    "d": "2026-12-08",
+    "n": "**macOS** (Apple Silicon i Intel): rozpakuj `Neruvik-*-macos-universal.zip` i przenieś `Neruvik.app` do Aplikacji. Aplikacja ma tylko podpis doraźny, więc przy pierwszym uruchomieniu wybierz *Otwórz* z menu kontekstowego albo wykonaj `xattr -dr com.apple.quarantine \"/Applications/Neruvik.app\"`.\n\n**Windows** (x64): rozpakuj `Neruvik-*-windows-x64.zip` i uruchom `neruvik.exe`. Plik nie ma podpisu cyfrowego, więc SmartScreen może poprosić o potwierdzenie.\n\nPodpowiedzi i nawigacja wymagają serwerów ję"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 8,
+  "lang": {
+   "Rust": 85,
+   "HTML": 12,
+   "Shell": 1,
+   "JavaScript": 1,
+   "CSS": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }

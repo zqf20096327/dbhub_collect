@@ -3,7 +3,7 @@
 <h1 align="center">music-website</h1>
 
 <p align="center">
-  <strong>基于 Vue 3 + Spring Boot 的全栈音乐网站 · 学习交流</strong>
+  <strong>基于 Vue + Spring Boot 的全栈音乐网站</strong>
 </p>
 
 <br/>
@@ -28,6 +28,9 @@
   <img alt="MySQL" src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white">
   <img alt="Redis" src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white">
   <img alt="Docker" src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white">
+  <img alt="AI Music" src="https://img.shields.io/badge/AI_Music-8B5CF6?style=flat-square">
+  <img alt="LLM" src="https://img.shields.io/badge/LLM-Ollama_%2F_OpenAI-000000?style=flat-square">
+  <img alt="ACE-Step" src="https://img.shields.io/badge/ACE--Step_1.5-FF6B6B?style=flat-square">
 </p>
 
 <br/>
@@ -38,15 +41,11 @@
 
 </div>
 
-<h3 align="center"><font color="red">声明</font></h3>
-
-**这项目我一直作为技术分享，不做收费（版权归我个人独有，大家拿来学习交流随时欢迎，拒绝商用）。希望大家可以尊重下我的劳动成果，谢谢。**
-
 <br/>
 
 ## 项目说明
 
-本音乐网站的客户端和管理端使用 **Vue** 框架来实现，服务端使用 **Spring Boot + MyBatis** 来实现，数据库使用了 **MySQL**。实现思路可参考 **[博客文章](https://yin-hongwei.github.io/2019/03/04/music/)**。本地启动步骤见下方 [快速开始](#快速开始)。
+本音乐网站的客户端和管理端使用 **Vue** 框架来实现，服务端使用 **Spring Boot + MyBatis** 来实现，数据库使用了 **MySQL**。项目内置 **AI 音乐创作**：前台「AI 工坊」通过多轮对话写词并调用 ACE-Step 生成歌曲。实现思路可参考 **[博客文章](https://yin-hongwei.github.io/2019/03/04/music/)**。本地启动步骤见下方 [快速开始](#快速开始)。
 
 <br/>
 
@@ -68,20 +67,14 @@ music-website/
 ## 项目预览
 
 <b>前台截图</b>
-<table>
-  <tr>
-    <td width="50%" align="center"><img src="./docs/assets/screenshot-20260721-161311.png" width="100%" alt="前台首页"/></td>
-    <td width="50%" align="center"><img src="./docs/assets/screenshot-20260721-160603.png" width="100%" alt="歌单列表"/></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="./docs/assets/screenshot-20260721-160257.png" width="100%" alt="歌手详情"/></td>
-    <td width="50%" align="center"><img src="./docs/assets/screenshot-20260721-160319.png" width="100%" alt="播放器"/></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center"><img src="./docs/assets/screenshot-20260721-160333.png" width="100%" alt="歌词页"/></td>
-    <td width="50%" align="center"><img src="./docs/assets/screenshot-20260721-160525.png" width="100%" alt="搜索页"/></td>
-  </tr>
-</table>
+
+![前台首页](./docs/assets/screenshot-20260721-161311.png)
+![歌单列表](./docs/assets/screenshot-20260721-160257.png)
+![歌手列表](./docs/assets/screenshot-20260721-160319.png)
+![歌手列表](./docs/assets/screenshot-20260721-160319.png)
+![歌手详情](./docs/assets/screenshot-20260721-160525.png)
+![歌词页](./docs/assets/screenshot-20260721-160333.png)
+![AI工坊](./docs/assets/screenshot-20261210-162311.png)
 
 <br/>
 <b>后台截图</b>
@@ -100,13 +93,15 @@ music-website/
 
 ## 项目主要功能
 
-| 模块         | 能力                                           |
-| ------------ | ---------------------------------------------- |
-| **用户**     | 登录注册、资料编辑、个人中心                   |
-| **发现**     | 歌单推荐、歌单与歌手展示、歌曲/歌单搜索        |
-| **互动**     | 歌单与歌曲评论、收藏                           |
-| **播放器**   | 播放、暂停、进度拖动、音量控制、歌词同步、下载 |
-| **管理后台** | Banner、用户、歌曲、歌手、歌单、评论管理       |
+| 模块         | 能力                                                         |
+| ------------ | ------------------------------------------------------------ |
+| **用户**     | 登录注册、资料编辑、个人中心（收藏歌曲/歌单）                |
+| **发现**     | Banner 与热门歌单、歌手展示、歌曲/歌单搜索                   |
+| **互动**     | 歌曲与歌单评论                                               |
+| **播放器**   | 播放控制、进度拖动、音量、歌词同步、下载                     |
+| **AI 工坊**  | 多轮对话作词、风格设定（时长/曲风/人声/音色）、AI 作曲、试听与下载、生成历史 |
+| **AI 广场**  | 公开作品浏览、按类型筛选、在线试听                           |
+| **管理后台** | Banner、用户、歌曲、歌手、歌单、评论、AI 作品审核            |
 
 <br/>
 
@@ -116,19 +111,22 @@ music-website/
 | -------- | -------------------------------------------------------------------------------------------- |
 | **后端** | Spring Boot · MyBatis · Redis · 本地媒体存储（`music-server/data`）                          |
 | **前端** | Vue 3 · TypeScript · Vue Router · Pinia · Axios · Element Plus（客户端）/ Naive UI（管理端） |
+| **AI**   | Ollama 或任意 OpenAI 兼容 LLM（对话/作词）· ACE-Step 1.5（音频生成，需本地自部署）           |
 | **部署** | Docker · Docker Compose                                                                      |
 
 <br/>
 
 ## 开发环境
 
-| 环境    | 版本                                                                                                   |
-| ------- | ------------------------------------------------------------------------------------------------------ |
-| JDK     | 8+（如 jdk-8u141）                                                                                     |
-| MySQL   | 8.0+                                                                                                   |
-| Redis   | 5.0.8+，或使用 [Docker 启动 Redis](<https://nanshaws.github.io/docker/docker启动redis(完美过程).html>) |
-| Node.js | 16+                                                                                                    |
-| IDE     | IntelliJ IDEA / VS Code                                                                                |
+| 环境            | 版本                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------ |
+| JDK             | 21+（如 Temurin 21）                                                                                           |
+| Maven           | 3.6+                                                                                                         |
+| MySQL           | 8.0+                                                                                                         |
+| Redis           | 5.0.8+，或使用 [Docker 启动 Redis](<https://nanshaws.github.io/docker/docker启动redis(完美过程).html>)       |
+| Node.js         | 16+                                                                                                          |
+| AI 服务（可选） | 对话：Ollama 或任意 OpenAI 兼容 LLM（可走云端 API）；音频：ACE-Step 1.5 本地部署（需 Python 3.11–3.12 + uv） |
+| IDE             | IntelliJ IDEA / VS Code                                                                                      |
 
 <br/>
 
@@ -164,30 +162,26 @@ music-server/data/song/
 ### 3. 配置数据库
 
 1. 在 MySQL 中创建数据库，并导入 `sql/yin_music.sql`
-2. 编辑 `music-server/src/main/resources/application-dev.properties`，修改 `spring.datasource.username` 与 `spring.datasource.password`（默认激活 `dev` profile，见 `application.properties`）
+2. 后端默认以 `root/123456` 连接 `localhost:3306/yin_music`（默认激活 `dev` profile，见 `application.properties`）。本机账号密码不同时，在 `music-server/.local/application-local.properties` 中覆盖 `spring.datasource.username` / `spring.datasource.password`（模板见同目录 `.example`），不要直接修改 `application-dev.properties`
 
 ### 4. 启动服务
 
 按以下顺序启动各服务（可开多个终端窗口）：
 
-| 服务           | 目录           | 命令                                                      |
-| -------------- | -------------- | --------------------------------------------------------- |
-| **后端 API**   | `music-server` | `./mvnw clean spring-boot:run`（Windows 使用 `mvnw.cmd`） |
-| **Redis**      | —              | `redis-server`                                            |
-| **前台客户端** | `music-client` | `npm install && npm run serve`                            |
-| **管理后台**   | `music-manage` | `npm install && npm run serve`                            |
+| 服务                 | 目录           | 命令                                                            |
+| -------------------- | -------------- | --------------------------------------------------------------- |
+| **Redis**            | —              | `redis-server`                                                  |
+| **后端 API**         | `music-server` | `mvn clean spring-boot:run`                                     |
+| **前台客户端**       | `music-client` | `npm install && npm run serve`                                  |
+| **管理后台**         | `music-manage` | `npm install && npm run serve`                                  |
+| **Ollama**（可选）   | —              | `ollama serve`                                                  |
+| **ACE-Step**（可选） | 仓库根目录     | `nohup scripts/start-ace-step.sh > /tmp/acestep-api.log 2>&1 &` |
 
 <details>
 <summary><b>后端启动命令详情</b></summary>
 
 ```bash
-# macOS / Linux（推荐，使用项目自带 Maven Wrapper）
-./mvnw clean spring-boot:run
-
-# Windows（推荐）
-mvnw.cmd clean spring-boot:run
-
-# 备选：本机已安装 Maven 时
+# 本仓库未内置可用的 Maven Wrapper，需先安装 Maven 3.6+
 mvn clean spring-boot:run
 ```
 
@@ -200,6 +194,53 @@ mvn clean spring-boot:run
 - Mac 安装示例：https://www.jianshu.com/p/ce27d9ab4f8c
 
 </details>
+
+启动后访问：前台 `http://localhost:8080`，管理端默认同样为 `8080`（端口被占用时 vue-cli 会自动顺延，以终端输出为准），后端 API `http://localhost:8888`。
+
+<br/>
+
+### 5. 配置 AI 音乐服务（可选）
+
+AI 工坊需要「对话/作词」与「音频生成」两个服务，不配置不影响其它功能。
+
+**对话 / 作词（二选一）**
+
+- 云端：任意 OpenAI 兼容服务（如 DeepSeek），本地无需安装，配置里填 `api-key` 即可
+- 本地：安装 [Ollama](https://ollama.com)，`ollama pull <模型名>` 后 `ollama serve`
+
+**音频生成（本项目不内置，必须自部署一个 ACE-Step 实例）**
+
+需要 Python 3.11–3.12 与 [uv](https://docs.astral.sh/uv/)（示例装在 `~/ACE-Step-1.5`，可放任意目录）：
+
+```bash
+git clone https://github.com/ACE-Music/ACE-Step-1.5.git ~/ACE-Step-1.5
+cd ~/ACE-Step-1.5 && uv sync
+```
+
+在仓库根目录启动（首次运行自动下载模型；首次生成请求需懒加载模型约 1 分钟，生成本身视时长与机器而定，10 秒音频实测约 4 分钟）：
+
+```bash
+nohup scripts/start-ace-step.sh > /tmp/acestep-api.log 2>&1 &
+```
+
+脚本默认从 `~/ACE-Step-1.5` 启动；装在其他目录时用 `ACESTEP_DIR=<安装目录>` 指定。
+
+**配置**
+
+```bash
+cp music-server/.local/application-local.properties.example music-server/.local/application-local.properties
+```
+
+```properties
+# 对话用 DeepSeek 官方 API + 本机 ACE-Step（模板默认示例）
+app.ai.llm.protocol=openai
+app.ai.llm.base-url=https://api.deepseek.com
+app.ai.llm.model=deepseek-chat
+app.ai.llm.api-key=sk-...
+app.ai.music.base-url=http://127.0.0.1:8001
+```
+
+改用本地 Ollama 时设为 `protocol=ollama`、`base-url=http://127.0.0.1:11434`、`model=<模型名>`，无需 `api-key`。`APP_AI_*` 环境变量优先级高于该文件。
 
 <br/>
 
@@ -232,6 +273,7 @@ docker compose up --build
 | API    | http://localhost:8888 |
 
 可选环境变量：`MYSQL_ROOT_PASSWORD`、`API_PUBLIC_URL`（前端构建时写入的后端地址，默认 `http://localhost:8888`）。
+AI 工坊为可选功能：在 `deploy/.env` 中提供 `APP_AI_LLM_API_KEY` 与 `APP_AI_MUSIC_BASE_URL`（模板见 `deploy/.env.example`）。
 
 <br/>
 

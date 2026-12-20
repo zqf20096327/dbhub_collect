@@ -14,7 +14,7 @@
 [![Windows](https://img.shields.io/badge/Windows-desktop-2563eb)](https://github.com/DDDYT24/lab-data-visualization-tool/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b)](LICENSE)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Changelog](CHANGELOG.md) · [V2.4 notes](V2.0/RELEASE_NOTES_V2.4.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [Changelog](CHANGELOG.md) · [V2.5 notes](V2.0/RELEASE_NOTES_V2.5.md)
 
 </div>
 
@@ -67,9 +67,10 @@ See the small print under the research charts? That's me keeping count: observat
 
 - **Read** CSV, TSV, TXT, JSON and XLSX, and show a preview before importing.
 - **Check** for missing values, duplicates, type conflicts and outliers. Every exclusion keeps its reason, and you can undo it.
-- **Draw** line, scatter, bar, histogram, box, heatmap and 3D surface charts, plus grouped raw points, paired change and violin plots for research data.
+- **Draw** line, scatter, bar, histogram, box, heatmap and 3D surface charts, plus, for research data, grouped raw points, paired change, violin, bar and box with points, XY with fits, Kaplan-Meier and count charts.
+- **Test** with the table in a grid: paste or type your data, pick the test, and read the result beside the chart. The statistics are computed per experimental unit and checked against R, and a significance bracket on the figure is tied to its stored result.
 - **Compose** figures of up to six panels in a grid or a mosaic, with log axes, manual ranges and ticks, and annotations.
-- **Export** PNG, SVG and PDF, with text that stays text and the font you choose, and freeze a figure together with each panel's source data, parameters and revision history.
+- **Export** PNG, SVG, PDF and TIFF, with text that stays text and the font you choose, a check at the final journal size, and a Source Data workbook. Freeze a figure together with each panel's source data, parameters and revision history.
 
 Everything runs locally. No account, database server or online service is needed.
 
@@ -78,12 +79,12 @@ Everything runs locally. No account, database server or online service is needed
 Download the setup file and `SHA256SUMS.txt` from [Releases](https://github.com/DDDYT24/lab-data-visualization-tool/releases) and check the hash first:
 
 ```powershell
-Get-FileHash .\LabViz-Desktop-2.4.0-Private-Setup.exe -Algorithm SHA256
+Get-FileHash .\LabViz-Desktop-2.5.0-Private-Setup.exe -Algorithm SHA256
 ```
 
 I bring my own Python, Node.js, scientific libraries and fonts, and open in my own window. Start **LabViz Desktop Preview** from the Start menu. Closing the window saves a checkpoint, and the next start returns to the same workspace. Uninstalling keeps your data.
 
-V2.4.0 upgrades your data to a format V2.3.0 cannot open. Installing over V2.3.0 keeps a snapshot from before the upgrade, and the [V2.4 notes](V2.0/RELEASE_NOTES_V2.4.md) give the steps back to V2.3.0.
+V2.5.0 upgrades your data to a format V2.4.0 cannot open. Installing over V2.4.0 keeps a snapshot from before the upgrade, and the [V2.5 notes](V2.0/RELEASE_NOTES_V2.5.md) give the steps back to V2.4.0.
 
 See [install, backup and recovery](V2.0/docs/INSTALL_V2.3.md).
 
@@ -94,7 +95,7 @@ You need Git, Python 3.12 or 3.13, and Node.js 22.22.2 or later (packaging uses 
 ```powershell
 git clone https://github.com/DDDYT24/lab-data-visualization-tool.git
 Set-Location -LiteralPath .\lab-data-visualization-tool
-git checkout v2.3.0
+git checkout v2.5.0
 .\start-labviz.cmd
 ```
 
@@ -103,7 +104,7 @@ Source mode uses ports 3001 and 8001 and keeps data in `V2.0/api/.labviz/v23-dev
 ## What I can't promise yet
 
 - Code signing. Windows will warn you; keep its protection on rather than working around it.
-- Acceptance on a clean machine, a fully disconnected workflow, and screen-reader use.
+- A fully disconnected workflow and a full screen-reader pass of every screen.
 - One open advisory in `picomatch` has no fixed release yet. It reaches only an unused part of one production package and development tools that I don't ship; see the [dependency review](V2.0/docs/DEPENDENCY_SECURITY_REVIEW.md).
 
 Whether a figure of mine is ready for a journal depends on you checking its size, fonts, statistical assumptions and caption. I don't judge whether the experiment itself is sound.

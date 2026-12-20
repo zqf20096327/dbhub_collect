@@ -1,11 +1,11 @@
 {
  "PostgREST/postgrest": {
-  "commit_7d": 20,
-  "commit_90d": 212,
-  "rel_ver": "v16.6",
-  "rel_pub": "2026-11-16",
-  "rel_days": 30,
-  "rel_n90": 3,
+  "commit_7d": 10,
+  "commit_90d": 198,
+  "rel_ver": "v16.8",
+  "rel_pub": "2026-12-10",
+  "rel_days": 10,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 228,
-  "enriched_at": "20261201",
+  "enriched_at": "20261220",
   "lang": {
    "Haskell": 70,
    "PLpgSQL": 19,
@@ -23,11 +23,21 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v16.8",
+    "d": "2026-12-10",
+    "n": "### Changes\n\n- Fix `in.(\"\")` matching no rows instead of rows with an empty string by @spydon in #5451"
+   },
+   {
+    "t": "v16.7",
+    "d": "2026-12-05",
+    "n": "### Changes\n\n- Fix leaking of table names by removing `hint` from `PGRST205` error by @taimoorzaeem in #5408\n- Fix `Retry-After` header always responding with `0` by @taimoorzaeem in #5437"
+   },
    {
     "t": "v16.6",
     "d": "2026-11-16",
@@ -70,15 +80,15 @@
    }
   ],
   "etag": {
-   "release": "W/\"3843e73e6f6308ed613254f8336a368952a59c99f3df8f298e8e28d86dfb0682\"",
+   "release": "W/\"6c3c47b8896683d4c7a49d160d33560d63b4ef4c85ec2c739b85810a10bd738b\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-10",
+   "2026-12-05",
    "2026-11-16",
    "2026-10-20",
-   "2026-09-24",
-   "2026-09-11",
-   "2026-09-10"
+   "2026-09-24"
   ]
  },
  "lotusdblabs/lotusdb": {
@@ -86,7 +96,7 @@
   "commit_90d": 0,
   "rel_ver": "v2.1.0",
   "rel_pub": "2024-05-18",
-  "rel_days": 942,
+  "rel_days": 946,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -136,7 +146,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.3.0",
   "rel_pub": "2023-12-08",
-  "rel_days": 1104,
+  "rel_days": 1108,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -161,10 +171,10 @@
  },
  "imiphp/imi": {
   "commit_90d": 1,
-  "commit_7d": 1,
+  "commit_7d": 0,
   "rel_ver": "v2.1.66",
   "rel_pub": "2026-07-31",
-  "rel_days": 138,
+  "rel_days": 142,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -197,7 +207,7 @@
   "commit_7d": 0,
   "rel_ver": "REL1_9_4",
   "rel_pub": "2026-07-29",
-  "rel_days": 140,
+  "rel_days": 144,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -241,12 +251,12 @@
   "rel_dates": []
  },
  "go-ozzo/ozzo-dbx": {
-  "commit_90d": 30,
-  "commit_7d": 0,
+  "commit_90d": 25,
+  "commit_7d": 1,
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-10-26",
-  "rel_days": 51,
-  "rel_n90": 2,
+  "rel_days": 55,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -257,11 +267,24 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20261027",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261027",
-   "release": "20261027"
-  }
+   "commit": "20261220",
+   "release": "20261220"
+  },
+  "etag": {
+   "release": "W/\"76d962730c7f8845b65519efc23f77c74968fa7f9d10156e7369819c78de459e\""
+  },
+  "rel_dates": [
+   "2026-10-26"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.7.0",
+    "d": "2026-10-26",
+    "n": "- `Upsert()` (and `ModelQuery.Upsert()`) now update the existing row from the proposed row — `col=EXCLUDED.col` on PostgreSQL and SQLite, `col=VALUES(col)` on MySQL — instead of binding every value a second time. The update stores exactly what the insert would have stored, and each value is sent once. **PostgreSQL behaviour change:** `BEFORE INSERT` triggers now apply on the update path too (before, the update stored the values as passed), and an expression value such as `nextval(...)`, `random()` or a "
+   }
+  ]
  },
  "KOBA789/relly": {
   "commit_90d": 0,
@@ -283,7 +306,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.11.0",
   "rel_pub": "2026-11-20",
-  "rel_days": 26,
+  "rel_days": 30,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -391,7 +414,7 @@
   "commit_7d": 0,
   "rel_ver": "v7.5.1",
   "rel_pub": "2021-01-21",
-  "rel_days": 2155,
+  "rel_days": 2159,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -430,7 +453,7 @@
   "commit_7d": 217,
   "rel_ver": "v0.23.1",
   "rel_pub": "2026-12-06",
-  "rel_days": 10,
+  "rel_days": 14,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -578,7 +601,7 @@
   "commit_7d": 0,
   "rel_ver": "v5.1.0",
   "rel_pub": "2026-11-06",
-  "rel_days": 40,
+  "rel_days": 44,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -673,7 +696,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0",
   "rel_pub": "2020-12-28",
-  "rel_days": 2179,
+  "rel_days": 2183,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -692,7 +715,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.1-release",
   "rel_pub": "2023-02-05",
-  "rel_days": 1410,
+  "rel_days": 1414,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -714,7 +737,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0",
   "rel_pub": "2020-04-13",
-  "rel_days": 2438,
+  "rel_days": 2442,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -766,7 +789,7 @@
  "guedes/faker_fdw": {
   "rel_ver": "v0.2.4",
   "rel_pub": "2021-05-23",
-  "rel_days": 2033,
+  "rel_days": 2037,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -798,7 +821,7 @@
  "awslabs/aws-postgresql-jdbc": {
   "rel_ver": "0.1.0",
   "rel_pub": "2021-04-27",
-  "rel_days": 2059,
+  "rel_days": 2063,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -819,7 +842,7 @@
  "nalgeon/sqlite": {
   "rel_ver": "3.49.1",
   "rel_pub": "2025-05-02",
-  "rel_days": 593,
+  "rel_days": 597,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -837,7 +860,7 @@
  "eairp/mybatis": {
   "rel_ver": "v2.0.3",
   "rel_pub": "2022-05-20",
-  "rel_days": 1671,
+  "rel_days": 1675,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -869,7 +892,7 @@
  "oracle/vecdb-python-sdk": {
   "rel_ver": "v1.0.4",
   "rel_pub": "2026-09-21",
-  "rel_days": 89,
+  "rel_days": 90,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -950,7 +973,7 @@
  "song-chaoyang/UnityAssetDB": {
   "rel_ver": "v0.1.1",
   "rel_pub": "2026-09-21",
-  "rel_days": 86,
+  "rel_days": 90,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1000,7 +1023,7 @@
  "siodb/siodb": {
   "rel_ver": "v0.9.0",
   "rel_pub": "2020-12-07",
-  "rel_days": 2200,
+  "rel_days": 2204,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1032,7 +1055,7 @@
  "herliansyah/teledrive": {
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-09-21",
-  "rel_days": 86,
+  "rel_days": 90,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -1052,7 +1075,7 @@
  "ScriptRaccoon/CatDat": {
   "rel_ver": "v1.21.0",
   "rel_pub": "2026-09-26",
-  "rel_days": 81,
+  "rel_days": 85,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -1073,7 +1096,7 @@
  "jorge-ramirez-upm/RepTate": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-06-03",
-  "rel_days": 196,
+  "rel_days": 200,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1154,7 +1177,7 @@
  "pnnl/building-energy-standards-data": {
   "rel_ver": "v0.3.1",
   "rel_pub": "2026-04-17",
-  "rel_days": 243,
+  "rel_days": 247,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1174,7 +1197,7 @@
  "MatinGhanbari/TelegramAsDatabase": {
   "rel_ver": "v3.0",
   "rel_pub": "2025-01-04",
-  "rel_days": 711,
+  "rel_days": 715,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1260,7 +1283,7 @@
  "jmcph4/blocktop": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2025-05-28",
-  "rel_days": 567,
+  "rel_days": 571,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1462,7 +1485,7 @@
  "hsynlms/sequelize-fastify": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2022-06-10",
-  "rel_days": 1650,
+  "rel_days": 1654,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1495,7 +1518,7 @@
  "wavezync/nestjs-pgboss": {
   "rel_ver": "v7.0.2",
   "rel_pub": "2026-09-07",
-  "rel_days": 100,
+  "rel_days": 104,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1618,7 +1641,7 @@
  "neikei/vagrant-debian-ansible-lemp": {
   "rel_ver": "2.0",
   "rel_pub": "2017-10-04",
-  "rel_days": 3360,
+  "rel_days": 3364,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1652,7 +1675,7 @@
  "LiteracyFanatic/kensaku": {
   "rel_ver": "v0.2.1",
   "rel_pub": "2026-06-03",
-  "rel_days": 196,
+  "rel_days": 200,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1672,7 +1695,7 @@
  "hyperbyte-cloud/hyperbytedb": {
   "rel_ver": "v0.8.5-beta",
   "rel_pub": "2026-07-16",
-  "rel_days": 153,
+  "rel_days": 157,
   "rel_n90": 3,
   "rel_pre": true,
   "rel_none": false,
@@ -1736,7 +1759,7 @@
  "mortenson/ripoff": {
   "rel_ver": "v0.0.2",
   "rel_pub": "2026-06-26",
-  "rel_days": 173,
+  "rel_days": 177,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1769,7 +1792,7 @@
  "fisxoj/postmodern-passenger-pigeon": {
   "rel_ver": "0.0.3",
   "rel_pub": "2020-08-13",
-  "rel_days": 2316,
+  "rel_days": 2320,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1878,7 +1901,7 @@
  "rongfengliang/cubejs-oceanbase-driver": {
   "rel_ver": "v0.31.65",
   "rel_pub": "2023-02-26",
-  "rel_days": 1392,
+  "rel_days": 1393,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1963,7 +1986,7 @@
  "mauriziofonte/toktoken": {
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-04-23",
-  "rel_days": 237,
+  "rel_days": 241,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1988,7 +2011,7 @@
  "zebp/diffable-objects": {
   "rel_ver": "v0.1.1",
   "rel_pub": "2024-12-28",
-  "rel_days": 718,
+  "rel_days": 722,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2049,7 +2072,7 @@
  "Ellen2018/DhcSQLite": {
   "rel_ver": "1.1.28",
   "rel_pub": "2020-12-30",
-  "rel_days": 2177,
+  "rel_days": 2181,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2624,7 +2647,7 @@
  "zc310/boltdb_viewer": {
   "rel_ver": "1.0.0",
   "rel_pub": "2020-10-09",
-  "rel_days": 2259,
+  "rel_days": 2263,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -2812,7 +2835,7 @@
  "seandavi/commonplace": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-10-03",
-  "rel_days": 39,
+  "rel_days": 78,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2864,7 +2887,7 @@
  "ShadowESC95/ELI_v2.0": {
   "rel_ver": "v2.5.10",
   "rel_pub": "2026-10-12",
-  "rel_days": 65,
+  "rel_days": 69,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -2972,7 +2995,7 @@
  "d7omdev/waraq": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-10-26",
-  "rel_days": 51,
+  "rel_days": 55,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3167,16 +3190,19 @@
  },
  "databasifylabs/databasify": {
   "etag": {
-   "release": "W/\"b6d9e4bdd1d93ce2b31ac97ed4d9bf92b40c344ae461f36da12e2c50d9bea64d\"",
+   "release": "W/\"37aab078a1854e18fc2d0ce138e7863502fcf862666b402cd41d0bb864546cf4\"",
    "security": "\"b83e5caeb0342efc6b74bf9f2411da2001cc11a6292cf669ee76e87704a48249\""
   },
-  "rel_ver": "0.4.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 22,
-  "rel_n90": 9,
+  "rel_ver": "0.4.3",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "rel_dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-11-26",
    "2026-11-24",
    "2026-11-23",
    "2026-11-19",
@@ -3188,6 +3214,21 @@
    "2026-11-12"
   ],
   "rel_notes": [
+   {
+    "t": "0.4.3",
+    "d": "2026-12-17",
+    "n": "Security maintenance — refreshes the runtime.\r\n\r\n- Bump the PHP runtime in the container image from 8.5.x to 8.5.14,\r\n  picking up the latest upstream PHP security fixes."
+   },
+   {
+    "t": "0.4.2",
+    "d": "2026-12-17",
+    "n": "Security fix — upgrade now.\n\n- Login attempts are now rate-limited per account, so rotating `X-Forwarded-For` no longer widens the login throttle.\n- The web \"forgot password\" flow is removed; it built reset links from a request header an attacker could set. Reset a password over SSH instead:\n\n```\ncd /opt/databasify && sudo docker compose exec app databasify artisan user:reset-password {email}\n```\n\nAdvisory: GHSA-6j6c-gx58-99j6"
+   },
+   {
+    "t": "0.4.1",
+    "d": "2026-11-26",
+    "n": "Fixed MySQL binlog issue\r\n\r\n**Full Changelog**: https://github.com/databasifylabs/databasify/compare/0.4.0...0.4.1"
+   },
    {
     "t": "0.4.0",
     "d": "2026-11-24",
@@ -3222,16 +3263,6 @@
     "t": "0.2.1",
     "d": "2026-11-16",
     "n": "## What's Changed\r\n* fix(mysql): allow every group member through the group replication allowlist by @rtraselbd in https://github.com/databasifylabs/databasify/pull/12\r\n\r\n\r\n**Full Changelog**: https://github.com/databasifylabs/databasify/compare/0.2.0...0.2.1"
-   },
-   {
-    "t": "0.2.0",
-    "d": "2026-11-16",
-    "n": "- Made MongoDB replica set changes safer: committed configs only, no removed or stranded primaries\n- Added community engines through plugins, see the [example database plugin](https://github.com/databasifylabs/plugin-example-database)\n- Added continuous migrations from PostgreSQL, from MySQL following the copied binlog position, and from MongoDB databases running in Databasify\n- Showed what engine task scripts print in the database's logs\n- Ran each database operation as one job, and long engine tasks off t"
-   },
-   {
-    "t": "0.1.0",
-    "d": "2026-11-12",
-    "n": "- Supported database server systems: Ubuntu 24.04 and 26.04, Debian 12 and 13, Rocky Linux 9, AlmaLinux 9\n- Plugins that add database, DNS and server providers\n- Migrations from an existing database\nThe first public release of Databasify: an open-source, self-hostable alternative to DigitalOcean Managed Databases, Amazon RDS and Aiven. Run managed databases on servers you own, from a single node to a highly available cluster.\n- PostgreSQL 15, 16, 17 and 18\n- MySQL 8.4 and 9.7\n- MariaDB 10.11, 11.4, 11.8 and"
    }
   ],
   "sec_n": 0,
@@ -3246,16 +3277,16 @@
    "Shell": 1,
    "HTML": 1
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261220",
    "security": "20261112",
    "contrib": "20261112",
    "lang": "20261112",
-   "commit": "20261205"
+   "commit": "20261220"
   },
-  "commit_90d": 262,
-  "commit_7d": 0
+  "commit_90d": 268,
+  "commit_7d": 4
  },
  "giuliodali/ha-db-storage-manager": {
   "etag": {
@@ -3264,7 +3295,7 @@
   },
   "rel_ver": "v1.0.5",
   "rel_pub": "2026-11-11",
-  "rel_days": 35,
+  "rel_days": 39,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3297,19 +3328,25 @@
  },
  "bitsinfra/gnomon": {
   "etag": {
-   "release": "W/\"6858b58a71c85ac456eb5d08d11bafb5bdde1eda4fcbdb263512f8c343161e8f\"",
+   "release": "W/\"1164f36d973b822ce7b648899a1818ab750ef592c96f476e667b721211f2ceaf\"",
    "security": "\"31dd84a8f224b53f7ee67774ca5d2e6290b988e399a90d40b744f07d6947fefd\""
   },
-  "rel_ver": "v1.0.1",
-  "rel_pub": "2026-11-13",
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-11-17",
   "rel_days": 33,
-  "rel_n90": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "rel_dates": [
+   "2026-11-17",
    "2026-11-13"
   ],
   "rel_notes": [
+   {
+    "t": "v1.0.2",
+    "d": "2026-11-17",
+    "n": "Gnomon brings branching, field-level diffs, merge and undo to PostgreSQL.\nInstall the TypeScript SDK with `npm install @bitsinfra/gnomon`, the Node binding with `npm install @bitsinfra/gnomon-postgres`, or the Python SDK with `python -m pip install gnomon-postgres`. The CLI archives cover macOS, Linux and Windows, and both Go modules are tagged at 1.0.2. The Ruby, Java, .NET, Elixir, PHP and dbt packages are attached below; each binding's page in the docs says how to install it.\nThe release includes SQL ins"
+   },
    {
     "t": "v1.0.1",
     "d": "2026-11-13",
@@ -3328,13 +3365,16 @@
    "Shell": 7,
    "Python": 6
   },
-  "enriched_at": "20261113",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261113",
+   "release": "20261220",
    "security": "20261113",
    "contrib": "20261113",
-   "lang": "20261113"
-  }
+   "lang": "20261113",
+   "commit": "20261220"
+  },
+  "commit_90d": 4,
+  "commit_7d": 0
  },
  "alvarorg14/openlicensd": {
   "etag": {
@@ -3343,7 +3383,7 @@
   },
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-09-14",
-  "rel_days": 93,
+  "rel_days": 97,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3518,7 +3558,7 @@
   },
   "rel_ver": "v1.0.2",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "rel_days": 23,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3597,7 +3637,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 14,
+  "rel_days": 18,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3655,5 +3695,438 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "lucasbabur/cutokyo": {
+  "etag": {
+   "release": "W/\"5478ad173db0f04a13788dd0c5164389351bb60b29e971498a15921982094f3e\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.4.1",
+  "rel_pub": "2026-12-20",
+  "rel_days": 0,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-20",
+   "2026-12-19",
+   "2026-12-18",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-16",
+   "2026-10-16",
+   "2026-10-13"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.4.1",
+    "d": "2026-12-20",
+    "n": "Fixes the npm install on Windows.\n\n- **`npm install --global cutokyo` on Windows** installed nothing, yet reported success, from PowerShell 7 or when your Windows user name has a space. If `cutokyo` fails with `ENOENT`, run the install again to get this version.\n\nThe desktop apps have no other changes.\n\n## Install\n\n| System | Desktop | Terminal |\n|---|---|---|\n| Windows x64 | `Cutokyo-Windows-Setup.exe` | `npm install --global cutokyo` |\n| macOS (Apple Silicon) | `Cutokyo-macOS-arm64.dmg` | `npm install --g"
+   },
+   {
+    "t": "v0.4.0",
+    "d": "2026-12-19",
+    "n": "Optional encryption for your history. It is off until you turn it on.\n\n## New\n\n- **Encrypt your history**: turn it on under **Data → Encryption**, or with `cutokyo encryption on`. A passkey opens your history for 24 hours, then Cutokyo asks again. New sessions are still recorded while it is locked.\n- **Recovery key**: shown once when you turn encryption on. It replaces a forgotten passkey, so save it in a password manager. Without both, nobody can open your history.\n- **Agent search while locked**: the ag"
+   },
+   {
+    "t": "v0.3.0",
+    "d": "2026-12-18",
+    "n": "Upgrading keeps your history and your capture setup. The database moves to version 10 on first start; older versions of Cutokyo can't open it after that."
+   },
+   {
+    "t": "v0.2.4",
+    "d": "2026-12-17",
+    "n": "Two fixes on top of [0.2.3](https://github.com/lucasbabur/cutokyo/releases/tag/v0.2.3).\n\n## Fixed\n\n- **Agent tools**: closing the window with an unsaved skill edit now asks first, the same way leaving the page does. On macOS, Cmd+Q asks too. Quit from the Dock icon still closes at once.\n- **Search for agents**: when an agent asks for a column that does not exist, the error now lists the real ones, so it can fix its own query.\n\n## Install\n\n| System | Desktop | Terminal |\n|---|---|---|\n| Windows x64 | `Cutoky"
+   },
+   {
+    "t": "v0.2.3",
+    "d": "2026-12-17",
+    "n": "Two small fixes on top of [0.2.2](https://github.com/lucasbabur/cutokyo/releases/tag/v0.2.2), where your coding agents learned when to use Cutokyo.\n\n## Fixed\n\n- **Agent tools**: the list stays still when a \"Saved\" message appears, so a quick second click lands on the right row.\n- **Windows**: typing the default data folder in other capitals (`Cutokyo\\data` for `cutokyo\\data`) no longer makes uninstall refuse.\n\n## Install\n\n| System | Desktop | Terminal |\n|---|---|---|\n| Windows x64 | `Cutokyo-Windows-Setup.e"
+   },
+   {
+    "t": "v0.2.2",
+    "d": "2026-12-17",
+    "n": "Your coding agents now know when to use Cutokyo, and get the answer right when they do.\n\n## New\n\n- **Agents reach for Cutokyo** when you ask about past sessions: \"what did we decide about…?\", \"how many prompts did I type on Monday?\", \"how long do I take to reply?\".\n- **Who wrote each prompt**: Cutokyo tells apart what you typed, what a script sent and what was automatic, for Claude Code and Codex. OpenCode and Antigravity do not record this.\n- **When Claude Code finished each turn** is recorded too, excep"
+   },
+   {
+    "t": "v0.2.1",
+    "d": "2026-12-17",
+    "n": "A small update to [0.2.0](https://github.com/lucasbabur/cutokyo/releases/tag/v0.2.0), which added Antigravity, the desktop apps, Metrics and Agent tools.\n\n## Fixed\n\n- **Unused skills and MCP servers** now count what OpenCode, Antigravity and Codex used. Before, only Claude Code's skills counted.\n- **Unsaved skill edits** are no longer lost when you open another page: Cutokyo asks first.\n- **Commands run in the same second** by OpenCode or Codex appear in the order they ran. This applies to newly recorded se"
+   },
+   {
+    "t": "v0.2.0",
+    "d": "2026-12-16",
+    "n": "Cutokyo keeps the history of your coding agents on your own computer: search it, see what it cost, and resume any session. No account, no telemetry.\n\n## New in 0.2.0\n\n- **Antigravity** joins Claude Code, Codex and OpenCode: capture, old history, resume, skills and MCP servers.\n- **Desktop apps** for Windows, macOS (Apple Silicon) and Linux.\n- **Metrics**: tool error rate, interruptions, corrections, cache use, repeat failures, and skills and MCP servers you never use.\n- **Agent tools**: see every skill, MCP"
+   },
+   {
+    "t": "v0.1.1",
+    "d": "2026-10-16",
+    "n": "Cutokyo 0.1.1 provides the terminal CLI for Linux x64 (glibc), Windows x64, and macOS Intel/Apple Silicon.\n\nThe npm installer downloads the matching native executable from this release. Desktop installers are distributed separately; this release contains the CLI only.\n\nNative archives and SHA-256 files are built and installation-tested on each supported platform by the official CLI release workflow. The npm wrapper, SBOMs, build provenance, and smoke-test receipts are retained with the workflow artifacts.\n\n"
+   },
+   {
+    "t": "v0.1.0",
+    "d": "2026-10-13",
+    "n": "First public build of the Cutokyo desktop app.\n\n| Platform | File |\n|---|---|\n| Windows (x64) | `Cutokyo-Windows-Setup.exe` |\n| macOS (Apple Silicon) | `Cutokyo-macOS-arm64.dmg` |\n| Linux (x64) | `Cutokyo-Linux.AppImage` or `Cutokyo-Linux.deb` |\n\nEvery file has a matching `.sha256` checksum.\n\n**These builds are not code-signed yet.**\n- **Windows:** if SmartScreen blocks the installer, click *More info → Run anyway*.\n- **macOS:** open Cutokyo once; when macOS says it can't verify the developer, go to *Syst"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 63,
+   "TypeScript": 18,
+   "Python": 7,
+   "HTML": 4,
+   "CSS": 3
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "anc1eeent/observerapp": {
+  "etag": {
+   "release": "W/\"064fd357237debd8144019e00da2010e2e5635628a5cc2c25e0a96b81bca5a65\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.0.0-rc.1",
+  "rel_pub": "2026-12-03",
+  "rel_days": 17,
+  "rel_n90": 4,
+  "rel_pre": true,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-03"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.0.0-rc.1",
+    "d": "2026-12-03",
+    "n": "First release candidate: the application is ready for a demo.\r\n\r\n> Demo snapshot. Development continues toward v1.0.0: code review,\r\n> server deployment with HTTPS, and monitoring.\r\n\r\n### Added\r\n- Task priority (low, medium, high) and an optional due date, shown on task cards\r\n  as \"Today\", \"Tomorrow\" or \"Overdue\".\r\n- Total focus time per task, calculated from Pomodoro sessions.\r\n- \"Focus\" button on a task that opens the Pomodoro timer with this task selected.\r\n- Search and sorting by priority, due date or "
+   },
+   {
+    "t": "v0.3.0",
+    "d": "2026-12-03",
+    "n": "### Added\r\n- Configuration is validated at startup; the application refuses to start\r\n  and names a missing or invalid variable.\r\n- Ownership checks: a task cannot be added to another user's list, and a\r\n  Pomodoro session cannot be linked to another user's task.\r\n\r\n### Fixed\r\n- Invalid input returns 422 instead of being saved: empty task title,\r\n  non-positive Pomodoro duration, invalid email.\r\n- A duplicate email returns 409 instead of 500.\r\n- An invalid or forged token returns 401 instead of 500.\r\n- Typo"
+   },
+   {
+    "t": "v0.2.0",
+    "d": "2026-12-03",
+    "n": "### Added\r\n- Task editing in a dialog window, bound to a `Task` model with validating setters.\r\n- Confirmation before deleting a task.\r\n- Toast notifications instead of browser alerts.\r\n- Design tokens in `theme.css` and a consistent dark theme; the layout adapts to small screens.\r\n\r\n### Changed\r\n- The profile opens in a dialog window.\r\n\r\n**Full Changelog**: https://github.com/anc1eeent/observerapp/compare/v0.1.0...v0.2.0"
+   },
+   {
+    "t": "v0.1.0",
+    "d": "2026-12-03",
+    "n": "- Database migrations were out of sync with the models.\n- Tests run against PostgreSQL in CI on every pull request; the Docker image"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 44,
+   "JavaScript": 29,
+   "CSS": 15,
+   "HTML": 11,
+   "Mako": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "RayforceDB/rayforce-vscode": {
+  "etag": {
+   "release": "W/\"10501debe7f608e88b53d6c3a51861160a5b8759ef9f126893f34855cb6ae47b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "0.5.0",
+  "rel_pub": "2026-07-20",
+  "rel_days": 153,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 93,
+   "JavaScript": 5,
+   "Shell": 1,
+   "CSS": 1,
+   "Makefile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "tolik518/strong-api-workout-sync": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 91,
+   "Shell": 8,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "noahnan-max/VibeBean": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 52,
+   "JavaScript": 43,
+   "Python": 5,
+   "Shell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "maile456/chatgpt-session-fetcher": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 76,
+   "JavaScript": 11,
+   "HTML": 7,
+   "CSS": 6
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "davekropec-sudo/pulse-export-worker": {
+  "etag": {
+   "release": "W/\"68e162abc717757c3e237a65f88186af0ef653d1d4da448a430b1139679ab1b5\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.4.2",
+  "rel_pub": "2026-12-03",
+  "rel_days": 17,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-03"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.4.2",
+    "d": "2026-12-03",
+    "n": "Maintenance release.\n\n- dependency bumps\n- retry handling for 429"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 89,
+   "Dockerfile": 11
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "lazy-xiaochen/knowledge-lab": {
+  "etag": {
+   "release": "W/\"43f60cfe7c8e11f94009c617b1eeec37a2d062f8d4d303c44d2a7aa95f165a54\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 5,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-15",
+   "2026-12-14",
+   "2026-12-12",
+   "2026-12-07"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.3.0",
+    "d": "2026-12-15",
+    "n": "## Knowledge Lab v0.3.0\r\n\r\nKnowledge Lab 正式引入智能知识库与 AI 学习助手，在原有知识管理能力的基础上，增加文档问答、日常交流、分析推理和联网搜索功能。\r\n\r\n### 新增功能\r\n\r\n#### 智能知识库\r\n- 支持现有文档、笔记、附件及公开网页建立检索索引\r\n- 支持 PDF、DOCX、TXT、Markdown、HTML 文档解析\r\n- 支持向量检索、关键词检索、混合检索及可选重排序\r\n- 支持引用溯源、原文查看和知识范围筛选\r\n"
+   },
+   {
+    "t": "v0.3.0-beta",
+    "d": "2026-12-14",
+    "n": "- 新增 PostgreSQL 数据库增量迁移"
+   },
+   {
+    "t": "v0.2.0",
+    "d": "2026-12-12",
+    "n": "## Knowledge Lab v0.2.0\r\n\r\n本次更新重点改善知识管理工作台的使用体验、数据可靠性与自动化测试质量。\r\n\r\n### 🎨 界面与交互\r\n\r\n- 重新设计三栏工作台及深浅色主题\r\n- 优化文档导航、搜索结果与阅读排版\r\n- 改进 Markdown 编辑器及保存状态反馈\r\n- 支持历史版本与当前正文对照\r\n- 改善移动端布局、长文本换行及键盘操作体验\r\n\r\n### 🛠️ 后端与数据可靠性\r\n\r\n- 修复文档保存事务异常导致的数据"
+   },
+   {
+    "t": "v0.1.0",
+    "d": "2026-12-07",
+    "n": "Knowledge Lab 首个公开版本。支持 Markdown 编辑、文件夹与标签、中英文搜索、文档关系图谱、历史版本、附件和备份恢复。已通过 Docker Compose 实机验收和 GitHub Actions 检查。"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 56,
+   "TypeScript": 34,
+   "CSS": 9,
+   "Dockerfile": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "krossphire/homepod-now-playing-tidbyt": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "etag": {
+   "release": "W/\"7f3c126760a5f9af1d19eb7a3f2ab132b09bfaa1fe1fabc96e524cf65cc07e49\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-16"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.0.0",
+    "d": "2026-12-16",
+    "n": "- Works with Tidbyt Gen 1 (tested on stock firmware) and Tronbyt (Tronbyt push compatibility not tested for this release).\nShow the song playing on your HomePod on your Tidbyt.\nTested with Pixlet v0.34.0 and pyatv 0.18.0 on a Tidbyt Gen 1."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 84,
+   "Starlark": 16
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "wangzhenye2019/utools-dba-toolbox": {
+  "commit_90d": 3,
+  "commit_7d": 0,
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 86,
+   "JavaScript": 7,
+   "HTML": 7
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

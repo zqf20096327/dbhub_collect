@@ -5,8 +5,59 @@
 [![CodeQL](https://github.com/openctemio/openctem/actions/workflows/codeql.yml/badge.svg?branch=develop)](https://github.com/openctemio/openctem/actions/workflows/codeql.yml)
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 
-Open-source Continuous Threat Exposure Management platform. This repository holds
-the two parts that ship together:
+**OpenCTEM is an open-source platform that shows you what attackers can reach in your
+estate, which weaknesses matter most, and whether the fixes really worked.** It
+finds your internet-facing assets, gathers findings from your scanners in one place,
+ranks them by real risk, and follows each one until it is fixed and re-tested.
+
+![The OpenCTEM dashboard: what would cut exposure most, and the flow of findings from scanners to outcomes](docs/assets/readme/dashboard-dark.png)
+
+*Demo data only: the screenshots use a made-up organization and example domains.*
+
+## What you get
+
+- **One list of findings** from many scanners and imports, de-duplicated, with
+  known-exploited and ransomware flags and due dates.
+- **A map of your attack surface**: what you expose on the internet, what is new,
+  and a grade that tells you what to fix to raise it.
+- **Exposure chains**: possible paths from an internet-facing entry point to an
+  asset with a critical or known-exploited finding, ranked by urgency.
+- **A fix plan**: open tasks ranked by the risk each one removes, with due dates.
+- **Re-tests that close the loop**: a finding closes when a re-test confirms the fix.
+- **Self-hosted**: runs on your own Linux host with Docker Compose, or on Kubernetes.
+
+| | |
+|---|---|
+| ![Findings list ranked by priority, with due dates](docs/assets/readme/findings.png) | ![Attack surface overview with a posture grade](docs/assets/readme/attack-surface.png) |
+| **Findings**: ranked by priority, with signals and due dates | **Attack surface**: what you expose, and what to fix first |
+| ![Exposure chains ranked by urgency](docs/assets/readme/exposure-chains.png) | ![Fix plan with tasks ranked by risk removed](docs/assets/readme/remediation.png) |
+| **Exposure chains**: possible paths to your riskiest assets | **Remediation**: a fix plan ranked by risk removed |
+
+## Get started
+
+On a Linux host with Docker and 4 GB of memory or more:
+
+```bash
+cd server/deploy
+./install.sh
+```
+
+The script asks a few questions (every default is one Enter), starts the stack and
+prints how to sign in. Details are in [Deploying](#deploying) below. Documentation:
+[docs.openctem.io](https://docs.openctem.io). Website: [openctem.io](https://openctem.io).
+
+## How it fits together
+
+![How OpenCTEM fits together: users and tools reach a gateway on your server, the gateway routes to the web apps and the API server, the API server uses PostgreSQL, Redis and a signer with no network, and sensors near your assets connect out, run signed jobs and scan your assets](docs/assets/readme/architecture.svg)
+
+The platform runs on one server. Sensors run near the assets you want to test and connect out
+to the platform, so the platform needs no route into your networks. Each job a sensor runs is
+signed by the signer, a separate process with no network access. More detail:
+[architecture overview](server/docs/architecture/overview.md).
+
+## What is in this repository
+
+This repository holds the parts that ship together:
 
 | Directory | What | Image |
 |---|---|---|
@@ -114,8 +165,7 @@ Installation, configuration and operations are documented at
 ## Releases
 
 One tag, `vX.Y.Z`, releases every image from the same commit: `openctem-server`,
-`openctem-web`, `openctem` (all-in-one), `openctem-gateway`, `migrations`, `seed`, all
-`openctem-web`, `openctem-console`, `openctem` (all-in-one), `openctem-gateway`, `migrations`, `seed`, `admin-cli`, all
+`openctem-web`, `openctem-console`, `openctem` (all-in-one), `openctem-gateway`, `migrations`, `seed`, all
 multi-arch (amd64, arm64), signed with cosign, with a signed SPDX SBOM
 attestation (also attached to the release) and a signed SLSA build provenance
 per image. The release notes carry

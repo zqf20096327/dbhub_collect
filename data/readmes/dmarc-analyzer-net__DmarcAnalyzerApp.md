@@ -20,7 +20,7 @@ Built with:
 
 - ASP.NET Core + Carter (`src/api`)
 - React + Vite (`src/web`)
-- PostgreSQL (for local/dev and container deployments)
+- PostgreSQL 15 or newer
 
 ## Quick Start (prebuilt image)
 
@@ -47,7 +47,7 @@ Compose v2.24 or newer:
 
 | Instead of the bundled database or the single container | |
 |---|---|
-| Use a Postgres you already run | `-f compose.yml -f compose.external-db.yml` |
+| Use a Postgres you already run (15 or newer) | `-f compose.yml -f compose.external-db.yml` |
 | Run the worker separately | `-f compose.yml -f compose.split.yml` |
 | Both | add both `-f` flags |
 
@@ -59,7 +59,7 @@ variables.
   `linux/arm64`. Mirrored to Docker Hub as `dmarcanalyzernet/dmarc-analyzer`;
   GHCR is recommended because it has no anonymous pull rate limits.
 - Tags: **`latest`** is the most recent release (what the compose file uses), or
-  pin a version such as `0.16.1`. **`edge`** tracks `main` and is unreleased —
+  pin a version such as `0.17.2`. **`edge`** tracks `main` and is unreleased —
   useful for trying a fix early, not for production.
 - Next steps: add a client, a domain, and a report source (the inbox your
   `rua=` reports arrive in) — see `docs/ops/mailbox-sync.md`.
@@ -97,7 +97,7 @@ Run API and frontend directly for fast iteration and hot reload.
 
 Prerequisites:
 
-- .NET SDK 10
+- .NET SDK 11
 - Node.js 22+
 
 Terminal 1 - API (hot reload):

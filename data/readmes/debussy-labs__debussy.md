@@ -1,258 +1,195 @@
 <div align="center">
 
-<img src="docs/images/debussy_logo.png" alt="Debussy logo" width="180" />
+<img src="https://raw.githubusercontent.com/debussy-labs/debussy/main/docs/images/debussy_logo.png" alt="Debussy logo" width="160" />
 
 # Debussy
 
-**Compose data pipelines like music — low-code, self-service, production-ready.**
+**Compose data pipelines like music: low-code, portable, production-ready.**
 
-[![PyPI version](https://img.shields.io/pypi/v/debussy?style=flat-square&logo=pypi&logoColor=white)](https://pypi.org/project/debussy/)
-[![PyPI downloads](https://img.shields.io/pypi/dm/debussy?style=flat-square&logo=pypi&logoColor=white)](https://pypi.org/project/debussy/#files)
-[![Python](https://img.shields.io/pypi/pyversions/debussy?style=flat-square&logo=python&logoColor=white)](https://pypi.org/project/debussy/)
-[![Apache Airflow](https://img.shields.io/badge/Airflow-3.4%2B-017CEE?style=flat-square)](https://airflow.apache.org/)
-[![CI](https://img.shields.io/github/actions/workflow/status/debussy-labs/debussy/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/debussy-labs/debussy/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/actions/workflow/status/debussy-labs/debussy/release.yml?style=flat-square&label=Release)](https://github.com/debussy-labs/debussy/actions/workflows/release.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](LICENSE)
-[![Issues](https://img.shields.io/github/issues/debussy-labs/debussy?style=flat-square)](https://github.com/debussy-labs/debussy/issues)
-[![Stars](https://img.shields.io/github/stars/debussy-labs/debussy?style=flat-square)](https://github.com/debussy-labs/debussy/stargazers)
-[![Forks](https://img.shields.io/github/forks/debussy-labs/debussy?style=flat-square)](https://github.com/debussy-labs/debussy/network)
-[![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/FpNX79pY)
+An open-source framework to build data pipelines (ingestion, transformation, reverse ETL)<br/>
+from YAML or Python, and run them on the orchestrator, engine and cloud of your choice.
 
-</div>
+| | |
+| --- | --- |
+| Package | [![PyPI](https://img.shields.io/pypi/v/debussy?style=flat-square&logo=pypi&logoColor=white)](https://pypi.org/project/debussy/) [![Python](https://img.shields.io/pypi/pyversions/debussy?style=flat-square&logo=python&logoColor=white)](https://pypi.org/project/debussy/) [![Airflow](https://img.shields.io/badge/Airflow-3.4%2B-017CEE?style=flat-square&logo=apacheairflow&logoColor=white)](https://airflow.apache.org/) [![Downloads](https://img.shields.io/pypi/dm/debussy?style=flat-square&logo=pypi&logoColor=white)](https://pypi.org/project/debussy/#files) [![License](https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square)](https://github.com/debussy-labs/debussy/blob/main/LICENSE) |
+| Build | [![CI](https://img.shields.io/github/actions/workflow/status/debussy-labs/debussy/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/debussy-labs/debussy/actions/workflows/ci.yml) [![Coverage](https://img.shields.io/codecov/c/github/debussy-labs/debussy/main?style=flat-square&label=Coverage)](https://app.codecov.io/gh/debussy-labs/debussy) [![Dependency audit](https://img.shields.io/github/actions/workflow/status/debussy-labs/debussy/audit.yml?branch=main&style=flat-square&label=Audit)](https://github.com/debussy-labs/debussy/actions/workflows/audit.yml) [![Release](https://img.shields.io/github/actions/workflow/status/debussy-labs/debussy/release.yml?style=flat-square&label=Release)](https://github.com/debussy-labs/debussy/actions/workflows/release.yml) |
+| Code | [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json&style=flat-square)](https://github.com/astral-sh/uv) [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json&style=flat-square)](https://github.com/astral-sh/ruff) [![ty](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ty/main/assets/badge/v0.json&style=flat-square)](https://github.com/astral-sh/ty) [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?style=flat-square&logo=pre-commit&logoColor=white)](https://github.com/debussy-labs/debussy/blob/main/.pre-commit-config.yaml) |
+| Community | [![Discord](https://img.shields.io/badge/Discord-Join%20us-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/etUmCjHMSt) [![Stars](https://img.shields.io/github/stars/debussy-labs/debussy?style=flat-square)](https://github.com/debussy-labs/debussy/stargazers) [![Issues](https://img.shields.io/github/issues/debussy-labs/debussy?style=flat-square)](https://github.com/debussy-labs/debussy/issues) [![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa?style=flat-square)](https://github.com/debussy-labs/debussy/blob/main/CODE_OF_CONDUCT.md) |
 
-<div align="center">
-
-[Description](#description) · [Key Features](#key-features) · [Key Benefits](#key-benefits) · [Quick Start](#quick-start) · [Integrations](#integrations) · [Full Documentation](#full-documentation) · [Communication](#communication) · [Contributions](#contributions) · [Changelog](#changelog) · [License](#license)
+[Quickstart](#quickstart) · [Documentation](https://github.com/debussy-labs/debussy/wiki) · [Examples](https://github.com/debussy-labs/debussy/tree/main/examples) · [Contributing](https://github.com/debussy-labs/debussy/blob/main/CONTRIBUTING.md) · [Discord](https://discord.gg/etUmCjHMSt)
 
 </div>
 
 ---
 
-## Description
+## Why Debussy?
 
-[Debussy](https://github.com/debussy-labs/debussy/wiki) is a free, open-source, opinionated data architecture and engineering framework. It helps data analysts and engineers build better data platforms through first-class, low-code, self-service pipelines.
+Data teams rebuild the same plumbing for every pipeline, and tie it to one orchestrator, one engine and one cloud. Debussy turns short pipeline definitions into runnable workflows, with data architecture and software engineering best practices built in.
 
-In data engineering, teams keep reinventing the wheel. Software engineering practices such as [DRY](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself), [KISS](https://en.wikipedia.org/wiki/KISS_principle) and [YAGNI](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it) are still rarely adopted, even though orchestration tools (e.g. [Apache Airflow](https://airflow.apache.org/), [Prefect](https://www.prefect.io/), [Dagster](https://dagster.io/)) and distributed processing engines (e.g. [Apache Spark](https://spark.apache.org/), [Apache Beam](https://beam.apache.org/)) abound. Each new pipeline still tends to become a lengthy development project — like building a web application without a framework such as [Django](https://www.djangoproject.com/) or [Flask](https://palletsprojects.com/p/flask/).
+- **Write once, run anywhere.** Ready-to-use templates for ingestion, transformation and reverse ETL: a new table is a few lines of YAML. The same pipeline runs on any supported orchestrator, engine and provider (cloud, warehouse, database).
+- **Data architecture built in.** The TRACER layers give every table a known origin and quality level. The raw vault keeps every load, so any table can be rebuilt, and reruns never duplicate data.
+- **Engineering built in.** Pipelines are validated before they run, on shared, tested code. Secrets stay out of your pipeline files, and you install only the extras you use.
 
-Worse, these tools share core concepts but use very different syntaxes and features, which makes migrations daunting. Adopting them also does not automatically produce sound data architecture (data modeling, lifecycle management, and so on). Most companies solve this with in-house frameworks, missing the opportunity for collaboration and wider adoption of data architecture and software engineering best practices.
+### Why not just...?
 
-That is why we built Debussy: a code generation engine for orchestration tools, currently supporting Airflow, with more backends on the roadmap. Its musical semantic model decouples pipeline logic from the orchestration engine and enables a low-code approach. Debussy also ships pipeline templates for ingestion, transformation and reverse ETL, with those best practices built in.
+- **...an orchestrator (Airflow, Prefect, Dagster)?** They schedule and run your code, but every pipeline is still yours to write, test and keep consistent. Debussy writes the pipelines and hands them to the orchestrator; it does not replace it.
+- **...an ELT tool or service?** Connectors move data, but the architecture around it (history, partitions, layers, the way back out) is left to you, and a hosted service sees your data and bills by volume. Debussy is open source, runs in your own cloud, and covers ingestion, transformation and reverse ETL with one model.
+- **...CDC?** Change data capture streams every change in near real time, with log access and streaming infrastructure to run. Most analytics needs batches from minutes to a day: Debussy does those with a query and a window, nothing more to operate.
+- **...an LLM writing the pipelines?** It writes code fast, but each pipeline becomes another codebase to review and maintain, with its own conventions. With Debussy an LLM (or a person) writes 30 lines of YAML that `debussy validate` checks, and the plumbing is tested code shared by every pipeline.
 
-### The semantic model in one minute
+[Why Debussy](https://github.com/debussy-labs/debussy/wiki/Why-Debussy) has the long answers, and when another tool is the better choice.
 
-Debussy borrows its vocabulary from music so that pipeline structure is easy to reason about:
-
-| Concept | Musical metaphor | What it means in Debussy |
-| --- | --- | --- |
-| **Composition** | A complete piece | A pipeline configuration: DAG parameters plus the movements to play. It builds one or more DAGs. |
-| **Movement** | A self-contained section of a piece | One extraction or transformation unit (for example, one source table), rendered as a task group. |
-| **Phrase** | A melodic line within a movement | A sequence of related steps, chained in execution order. |
-| **Motif** | A short, recurring musical idea | The smallest reusable building block: a backend-specific task such as a BigQuery load or a dbt run. |
+## How it works
 
 ```mermaid
 flowchart LR
-    A[YAML / Python Config] --> B[Debussy Engine]
-    B --> C[Airflow DAG]
-    C --> D[Spark / dbt / BigQuery]
+    pipeline["Pipeline<br/>(YAML or Python)"] --> core["Debussy Core"]
+    env["Environment (YAML)<br/>Cloud, Warehouse, Layers"] --> core
+    core --> orchestrators["Orchestrators<br/>Local, Airflow"]
+    orchestrators --> work["Engines: pandas, Spark, dbt<br/>Warehouses: BigQuery, Actian, DuckDB<br/>Storage: GCS, S3, ADLS, local"]
 ```
 
-## Key Features
+You describe **what** a pipeline does, in YAML or Python, and the environment file says **where**: the cloud, the warehouse and the data layers. Debussy builds the pipeline's tasks and hands them to an orchestrator:
 
-- Generate dynamic pipelines from YAML configuration files or directly in Python.
-- Describe pipelines with a semantic model that abstracts the orchestration backend.
-- Integrate first-class data projects such as Airflow, Spark and dbt out of the box.
-- Keep the core package independent of Airflow; install only the extras your platform needs.
+- **Airflow** gets a DAG, scheduled and monitored as any other.
+- **Local** runs the same tasks, in order, in your terminal with `debussy run`. It has no scheduler of its own: run it by hand, in CI, or on a schedule from cron, a Kubernetes CronJob or Cloud Scheduler.
 
-## Key Benefits
+A pipeline is a **composition** of **movements** (one per table), each made of **phrases** and **motifs**, the reusable steps. [Concepts](https://github.com/debussy-labs/debussy/wiki#how-does-debussy-work) explains the model.
 
-&#10004; Shorter delivery time and lower pipeline development cost, with higher ROI <br />
-&#10004; Less pipeline debt through sound software engineering design principles <br />
-&#10004; Data architecture best practices built into your platform <br />
+## Quickstart
 
-## Quick Start
+Run a real pipeline on your machine in a few minutes, with no cloud: SQLite in, Parquet files in a local raw vault, DuckDB as the warehouse. You need Python 3.11.5+.
 
-Debussy's core requires Python 3.11+. The Airflow backend requires Apache Airflow 3.4+ (`>=3.4,<4`). Since the target lakehouse integrations are currently GCP-based, we recommend deploying to [Cloud Composer](https://cloud.google.com/composer).
+```bash
+git clone https://github.com/debussy-labs/debussy.git && cd debussy
+pip install -e ".[nocloud]"
+debussy init --set platform=none --no-input        # writes environment.yaml: local folders + DuckDB
 
-To get started:
+# a sample source database
+mkdir -p .debussy/local/data/sources
+python -c "import sqlite3, sys; sqlite3.connect(sys.argv[1]).executescript(open(sys.argv[2]).read())" \
+  .debussy/local/data/sources/sakila.db examples/data_ingestion/sqlite_sakila_ingestion/sakila.sql
+export SQLITE_SAKILA_CONNECTION='{"path": ".debussy/local/data/sources/sakila.db"}'
 
-1. [Select or create a Google Cloud Platform project](https://console.cloud.google.com/cloud-resource-manager).
-2. [Enable billing for your project](https://cloud.google.com/billing/docs/how-to/modify-project#enable_billing_for_a_project).
-3. [Create a Cloud Composer 3 environment](https://cloud.google.com/composer/docs/composer-3/create-environments) running Airflow 3.
-4. Install Debussy on your Cloud Composer instance, with the extras your pipelines need (see [Installation](#installation)).
-5. Read the [User's Guide](https://github.com/debussy-labs/debussy/wiki/User's-Guide) and the [examples](https://github.com/debussy-labs/debussy/tree/main/examples) to learn how to use it!
+PIPELINE=examples/data_ingestion/sqlite_sakila_ingestion/composition.yaml
+debussy plan $PIPELINE --env environment.yaml --format tree   # or text, mermaid, dot, json
+debussy run  $PIPELINE --env environment.yaml --local \
+  --logical-date 2006-02-15 --data-interval-end 2006-02-16
+```
 
-### Installation
+```text
+sqlite_sakila_ingestion: success (8 success). Summary: .debussy/local/runs/sqlite_sakila_ingestion/<run id>.json
+```
 
-The base package (`pip install debussy`) contains only the engine-neutral core and depends on `Inject` and `yaml_env_var_parser`. Everything else is an extra:
+The rows are now in DuckDB, in `debussy_raw.sqlite_sakila_film_actor`. The [quickstart guide](https://github.com/debussy-labs/debussy/blob/main/docs/quickstart.md) explains each step and what to try next.
 
-| Extra | Adds | Use it for |
-| --- | --- | --- |
-| `airflow` | The Airflow backend (`debussy.backends.airflow`): Apache Airflow 3.4+ and the standard provider | Every pipeline that generates an Airflow DAG |
-| `gcp` | BigQuery, Dataproc and Cloud Storage motifs (the Airflow Google provider) | GCP-based ingestion and transformation |
-| `dbt` | `dbt-bigquery` | dbt transformation pipelines |
-| `mysql` | `mysqlclient` and `pandas` | Reverse ETL to MySQL |
-| `sftp` | `paramiko` | Reverse ETL to SFTP |
+## A pipeline
 
-All pipelines that ship with Debussy run on Airflow today, so a typical installation is `pip install "debussy[airflow,gcp,dbt]"`, plus `mysql` and `sftp` for the reverse ETL destinations you use.
-
-### Defining pipelines
-
-A pipeline file such as `pipelines/example.yaml` becomes a DAG when it has a top-level `composition_type` key. Here is a real, minimal example from [`examples/data_ingestion/bigquery_ingestion_full/composition.yaml`](examples/data_ingestion/bigquery_ingestion_full/composition.yaml) (the referenced `raw_table_definition` is a separate schema file):
+This is the pipeline you just ran ([`composition.yaml`](https://github.com/debussy-labs/debussy/blob/main/examples/data_ingestion/sqlite_sakila_ingestion/composition.yaml), trimmed to its essentials):
 
 ```yaml
-composition_type: bigquery_ingestion
-name: bigquery_ingestion_full
-source_name: example
-source_type: bigquery
-description: BigQuery ingestion
-dag_parameters:
-  dag_id: bigquery_ingestion_full
-  description: BigQuery full ingestion example. Fixing a partition and always overwriting it. Versioning on storage
-  catchup: false
-  schedule: "*/30 * * * *" # At every minute.
-  start_date: !!timestamp 2022-01-01 00:00:00
-  tags:
-    - framework:debussy
-    - project:example
-    - source:bigquery
-    - type:ingestion
-    - load:full
-    - tier:2
-  default_args:
-    owner: debussy
-ingestion_parameters:
-  - name: sintetico_full
-    raw_table_definition: ${DEBUSSY__DAGS_FOLDER}/examples/data_ingestion/bigquery_ingestion_full/table_def_sintetico_full.yaml
-    extraction_query: SELECT 'dado' as data, TIMESTAMP '{{ logical_date }}' as airflow_logical_date
+composition_type: rdbms_ingestion          # a ready-to-use template: database to raw vault to warehouse
+name: sqlite_sakila_ingestion
+os_env_prefix: SQLITE_SAKILA               # gives ${SQLITE_SAKILA_WINDOW_START} and _END
+source:
+  type: sqlite
+  name: sakila
+  connection: env:SQLITE_SAKILA_CONNECTION # credentials stay out of the file
+pipeline:
+  id: sqlite_sakila_ingestion
+  schedule: "@daily"
+  start_date: {year: 2006, month: 2, day: 15}
+movements:                                 # one movement per table
+  - name: film_actor
+    extraction_query: >
+      SELECT actor_id, film_id, last_update FROM film_actor
+      WHERE last_update >= '{{ ${SQLITE_SAKILA_WINDOW_START} }}'
+        AND last_update <  '{{ ${SQLITE_SAKILA_WINDOW_END} }}'
     extract_connection_id: google_cloud_debussy
+    raw_table_definition: ${DEBUSSY__PIPELINE_FOLDER}/table_schemas/sqlite_sakila_film_actor.yaml
     data_partitioning:
-      gcs_partition_schema: _load_flag=full/_ts_window_start=0001-01-01 00:00:00/_ts_window_end=9999-01-01 00:00:00/_logical_ts=1970-01-01/_ingestion_ts={{ dag_run.start_date }}
-      destination_partition: 1970
+      storage_partition_schema: >-
+        _load_flag=incr/_ts_window_start={{ ${SQLITE_SAKILA_WINDOW_START}
+        }}/_ts_window_end={{ ${SQLITE_SAKILA_WINDOW_END}
+        }}/_ts_logical={{ logical_date.strftime('%Y-%m-%d %H:%M:%S%z')
+        }}/_ts_ingestion={{ run_start.strftime('%Y-%m-%d %H:%M:%S%z') }}
+      destination_partition: "{{ data_interval_start.strftime('%Y%m%d') }}"
 ```
 
-Supported values are `bigquery_ingestion`, `rdbms_ingestion`, `dbt_transformation`, `reverse_etl_bigquery_to_mysql` and `reverse_etl_bigquery_to_storage`. Other YAML files, such as table schemas, are ignored. Add `os_env_prefix: MY_PIPELINE` if the YAML references `${MY_PIPELINE_WINDOW_START}` and `${MY_PIPELINE_WINDOW_END}` (see [`composition_daily.yaml`](examples/data_ingestion/mysql_sakila_ingestion/composition_daily.yaml)). Relative paths are resolved against Airflow's `dags_folder`.
-
-Add one loader file to the Airflow DAGs folder; it generates one DAG per pipeline. This is the exact [`examples/dags.py`](examples/dags.py) loader:
+To run it on Airflow, add one file to the DAGs folder; it builds a DAG for every pipeline YAML it finds:
 
 ```python
-from debussy.backends.airflow import load_dags
+from debussy.orchestrator.airflow import load_dags
 
 load_dags(
-    globals(),
-    pipelines_dir="examples",
-    environment_file="examples/environment.yaml",
+    globals(), pipelines_dir="pipelines", environment_file="pipelines/environment.yaml"
 )
 ```
 
-For your own pipelines, point `pipelines_dir` at your folder (for example, `"pipelines"`) and `environment_file` at your environment file.
+The [User's Guide](https://github.com/debussy-labs/debussy/wiki/User's-Guide) covers every pipeline type, its keys and pipelines written in Python.
 
-The Python API works the same way: build the config objects and pass them to `load_dags(globals(), pipelines=[config])`. Abridged from [`mysql_sakila_ingestion_yamless.py`](examples/data_ingestion/mysql_sakila_ingestion/mysql_sakila_ingestion_yamless.py):
+## What's supported
 
-```python
-import datetime as dt
-
-from debussy.backends.airflow import load_dags
-from debussy.core.config.config_dag_parameters import ConfigDagParameters
-from debussy.core.config.config_environment import ConfigEnvironment
-from debussy.pipeline.data_ingestion.config.movement_parameters.rdbms_data_ingestion import (
-    RdbmsDataIngestionMovementParameters,
-)
-from debussy.pipeline.data_ingestion.config.rdbms_data_ingestion import (
-    ConfigRdbmsDataIngestion,
-)
-
-environment = ConfigEnvironment.load_from_file("examples/environment.yaml")
-dag_parameters = ConfigDagParameters(
-    dag_id="mysql_sakila_ingestion_yamless",
-    description="MySQL ingestion example from the Sakila sample database",
-    start_date=dt.datetime(2006, 2, 15),
-    catchup=True,
-    schedule="@daily",
-)
-composition = ConfigRdbmsDataIngestion(
-    name="mysql_sakila_ingestion_yamless",
-    description="MySQL ingestion without YAML",
-    source_type="mysql",
-    source_name="sakila",
-    secret_manager_uri=f"projects/{environment.project}/secrets/debussy_mysql_dev",
-    dataproc_config={"machine_type": "n1-standard-2", "num_workers": 0},
-    environment=environment,
-    dag_parameters=dag_parameters,
-    movements_parameters=[
-        RdbmsDataIngestionMovementParameters(
-            name="category",
-            extract_connection_id="google_cloud_debussy",
-            extraction_query="SELECT category_id, name, last_update FROM sakila.category",
-            raw_table_definition={
-                "fields": [
-                    {"name": "category_id", "data_type": "INT64"},
-                    {"name": "name", "data_type": "STRING"},
-                    {"name": "last_update", "data_type": "TIMESTAMP"},
-                ]
-            },
-            data_partitioning={
-                "gcs_partition_schema": "_load_flag=incr/_logical_ts={{ logical_date }}",
-                "destination_partition": "{{ logical_date.strftime('%Y%m%d') }}",
-            },
-        )
-    ],
-)
-
-load_dags(globals(), pipelines=[composition])
-```
-
-<details>
-<summary>Migrating from debussy_concert 1.x</summary>
-
-The package is now `debussy` and Airflow is no longer a mandatory dependency. Change imports from `debussy_concert` to `debussy`. `airflow_easy_setup` is gone: delete the per-pipeline setup `.py` files, add `composition_type` (and `os_env_prefix`, if you had one) to each composition YAML, and add the `load_dags` file above. The `debussy_airflow` package is no longer needed. Airflow 2 users should stay on `debussy_concert<2`.
-
-</details>
-
-## Integrations
-
-Debussy works with the tools and systems you already use with your data. Badges below are standardized [shields.io](https://shields.io/) badges, replacing heavyweight external logo images:
-
-| Category | Integration | Notes |
+| | Supported | Planned |
 | --- | --- | --- |
-| Orchestration | ![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-supported-017CEE?style=flat-square) | An open-source orchestration engine ([airflow.apache.org](https://airflow.apache.org/)) |
-| Processing & Transformation | ![Spark](https://img.shields.io/badge/Spark-supported-E25F12?style=flat-square) | Open-source distributed processing engine, used for ingestion pipelines ([spark.apache.org](https://spark.apache.org/)) |
-| Processing & Transformation | ![dbt](https://img.shields.io/badge/dbt-supported-FF694A?style=flat-square) | Open-source transformation tool, used for transformation pipelines |
-| Storage & Data Warehouse | ![Google Cloud Storage](https://img.shields.io/badge/Google%20Cloud%20Storage-supported-4285F4?style=flat-square) | Cloud blob storage, supported as a data source or destination |
-| Storage & Data Warehouse | ![BigQuery](https://img.shields.io/badge/BigQuery-supported-4285F4?style=flat-square) | Serverless, massive-scale SQL analytics platform; the analytical environment (aka data lakehouse) |
-| Storage & Data Warehouse | ![AWS S3](https://img.shields.io/badge/AWS%20S3-supported-232F3E?style=flat-square) | Cloud blob storage, supported as a data source or destination |
-| Relational Databases | ![MySQL](https://img.shields.io/badge/MySQL-supported-00758F?style=flat-square) | Leading open-source database, supported as a data source or destination |
-| Relational Databases | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-supported-336791?style=flat-square) | Leading open-source database, supported as a data source or destination |
-| Relational Databases | ![Other SQL RDBMS](https://img.shields.io/badge/Other%20SQL%20RDBMS-JDBC-6C7680?style=flat-square) | Most RDBMS are supported as data sources via JDBC drivers through Spark |
+| **Orchestrators** | Apache Airflow 3.4+, local (`debussy run`) | Prefect, Dagster, Kestra |
+| **Engines** | pandas, Spark (local, Dataproc, Dataproc Serverless), dbt (BigQuery, on Airflow) | dbt in `debussy run`, EMR, polars |
+| **Platforms** | Google Cloud, AWS, Azure, no cloud | |
+| **File formats** | Parquet (raw vault), CSV, JSON | Iceberg, Delta Lake, Avro |
+| **Warehouses** | BigQuery, Actian Data Platform, DuckDB | Snowflake, Databricks |
+| **Sources** | MySQL, PostgreSQL, SQL Server, SQLite, Ingres / Actian, BigQuery | Oracle, Db2, Informix and more |
+| **Reverse ETL to** | MySQL, PostgreSQL, SQL Server, SQLite, Cloud Storage, S3, ADLS, Azure Blob Storage (Airflow), SFTP, a local path | |
 
-## Full Documentation
+The [roadmap](https://github.com/orgs/debussy-labs/projects/1) and the [integrations page](https://github.com/debussy-labs/debussy/wiki/Integrations) have the details.
 
-See the [Wiki](https://github.com/debussy-labs/debussy/wiki) for full documentation, examples, operational details and more.
+**Tested against real services:** BigQuery and Cloud Storage, the Actian warehouse, and MySQL, PostgreSQL and SQL Server as sources and as reverse ETL destinations. CI runs SQLite, DuckDB and local Spark end to end, locally and on Airflow, on every pull request. S3 and ADLS have run only against fake clients in CI, and Ingres not yet against a real instance ([#124](https://github.com/debussy-labs/debussy/issues/124)).
 
-## Communication
+**Not there yet:**
 
-- [GitHub Issues](https://github.com/debussy-labs/debussy/issues)
-- [Discord Server](https://discord.gg/FpNX79pY) ([community guidelines](docs/discord_guidelines.md))
+- dbt runs only on Airflow, with BigQuery; `debussy run` support is coming, and dbt on Actian is not supported.
+- Reverse ETL into a table without a primary key appends: rerunning a date inserts its rows again. Give the destination table a primary key.
+- The DuckDB warehouse reads only local paths, so it suits runs with no cloud.
+- Linux and macOS only; on Windows, use WSL 2.
 
-## Contributions
+## Installation
 
-We welcome all community contributions!
+```bash
+pip install debussy                      # the core and the debussy command
+pip install "debussy[nocloud]"           # run with no cloud: DuckDB and local folders
+pip install "debussy[airflow-gcp,dbt]"   # Airflow on Google Cloud, with dbt
+pip install "debussy[airflow-aws,actian]"  # Airflow on AWS, with the Actian warehouse
+```
 
-To keep the community open and welcoming, Debussy adheres to a [code of conduct](https://github.com/debussy-labs/debussy/wiki/Code-of-Conduct) adapted from the Contributor Covenant.
+Debussy needs Python 3.11.5+; the Airflow extras need Airflow 3.4+ (Python 3.14 or earlier). [Every extra](https://github.com/debussy-labs/debussy/wiki/User's-Guide#installation) is listed in the User's Guide.
 
-Please read the [contributing guidelines](https://github.com/debussy-labs/debussy/wiki/Contributing-Guide) before opening an issue or a pull request. They cover issue reporting, coding standards and development setup.
+## Documentation
 
-## Changelog
+| | |
+| --- | --- |
+| [Quickstart](https://github.com/debussy-labs/debussy/blob/main/docs/quickstart.md) | Your first pipeline, locally |
+| [User's Guide](https://github.com/debussy-labs/debussy/wiki/User's-Guide) | Install, define an environment and a pipeline, deploy to Airflow, the `debussy` command |
+| [Environment and data layers](https://github.com/debussy-labs/debussy/wiki/Environment-and-data-layers) | The environment file and the TRACER layers |
+| [Local runs](https://github.com/debussy-labs/debussy/blob/main/docs/local.md) | `debussy run` in depth: no cloud, Spark, credentials, partial reprocessing |
+| [Examples](https://github.com/debussy-labs/debussy/tree/main/examples) | Every pipeline type, ready to adapt |
+| [Architecture and decisions](https://github.com/debussy-labs/debussy/blob/main/docs/architecture.md) | How Debussy is built, in diagrams, and the [decision records](https://github.com/debussy-labs/debussy/tree/main/docs/adr) that explain why |
+| [Upgrading from 1.x](https://github.com/debussy-labs/debussy/blob/main/docs/migration.md) | `debussy migrate` and the breaking changes |
+| [What you can rely on](https://github.com/debussy-labs/debussy/blob/main/docs/contract.md) | The public keys, commands, exit codes and names, versioning and deprecations |
+| [Glossary](https://github.com/debussy-labs/debussy/blob/main/GLOSSARY.md) | The words Debussy uses |
+| [Changelog](https://github.com/debussy-labs/debussy/blob/main/CHANGELOG.md) | What changed in each release |
 
-Release notes are maintained in [`CHANGELOG.md`](CHANGELOG.md), in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) format. Upgrading from 1.x? Start with its **Breaking changes** section and the [migration guide](docs/migration.md).
+> **Status:** Debussy 2.0 is in release candidates; `pip install debussy` installs the latest one. The 1.x line (`debussy_concert`, Airflow 2) is frozen on the `1.x` branch.
 
-- **2.0.0 (unreleased):** package renamed from `debussy_concert` to `debussy` (import `debussy`, environment variable prefix `DEBUSSY__`), Python 3.11+ and Airflow 3.4+, Airflow code moved to `debussy.backends.airflow`, and Airflow/Google Cloud/dbt/MySQL/SFTP dependencies split into extras. `airflow_easy_setup` and per-pipeline setup files are replaced by `load_dags`.
-- **1.2.0:** packaging fixes, `airflow_easy_setup` and Dataproc Serverless support.
-- **1.1.0:** Dataproc Serverless support and a BigQuery load-with-schema fix.
-- **1.0.0:** improved folder structure and dependencies.
-- **0.1.0:** first release.
+## Community and contributing
+
+Questions and ideas are welcome on [Discord](https://discord.gg/etUmCjHMSt) and in [GitHub issues](https://github.com/debussy-labs/debussy/issues). Contributions of every size help: a bug report, a docs fix, an example, a new database, warehouse or orchestrator.
+
+- Start with [CONTRIBUTING.md](https://github.com/debussy-labs/debussy/blob/main/CONTRIBUTING.md) and the issues labeled [good first issue](https://github.com/debussy-labs/debussy/labels/good%20first%20issue) or [help wanted](https://github.com/debussy-labs/debussy/labels/help%20wanted).
+- The [Contributing Guide](https://github.com/debussy-labs/debussy/wiki/Contributing-Guide) has the dev setup, the tests and where each piece of code lives.
+- [CODING_STANDARDS.md](https://github.com/debussy-labs/debussy/blob/main/CODING_STANDARDS.md) has the rules reviews check.
+- Everyone follows the [code of conduct](https://github.com/debussy-labs/debussy/blob/main/CODE_OF_CONDUCT.md). Report vulnerabilities privately, as the [security policy](https://github.com/debussy-labs/debussy/blob/main/SECURITY.md) says.
+
+If Debussy helps you, a ⭐ helps others find it.
 
 ## License
 
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at [LICENSE](LICENSE) or at <http://www.apache.org/licenses/LICENSE-2.0>.
-
-Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+[Apache License 2.0](https://github.com/debussy-labs/debussy/blob/main/LICENSE).

@@ -5,8 +5,7 @@
 [![Integration](https://github.com/redis/mcp-redis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/redis/mcp-redis/actions/workflows/ci.yml)
 [![PyPI - Version](https://img.shields.io/pypi/v/redis-mcp-server)](https://pypi.org/project/redis-mcp-server/)
 [![Python Version](https://img.shields.io/badge/python-3.14%2B-blue&logo=redis)](https://www.python.org/downloads/)
-[![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE.txt)
-[![Verified on MseeP](https://mseep.ai/badge.svg)](https://mseep.ai/app/70102150-efe0-4705-9f7d-87980109a279)
+[![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Docker Image Version](https://img.shields.io/docker/v/mcp/redis?sort=semver&logo=docker&label=Docker)](https://hub.docker.com/r/mcp/redis)
 [![codecov](https://codecov.io/gh/redis/mcp-redis/branch/master/graph/badge.svg?token=yenl5fzxxr)](https://codecov.io/gh/redis/mcp-redis)
 
@@ -36,6 +35,7 @@ The Redis MCP Server is a **natural language interface** designed for agentic ap
   - [Development Installation](#development-installation)
   - [With Docker](#with-docker)
 - [Configuration](#configuration)
+  - [Transports](#transports)
   - [Redis ACL](#redis-acl)
   - [Restricting the exposed tools](#restricting-the-exposed-tools)
   - [Configuration via command line arguments](#configuration-via-command-line-arguments)
@@ -62,7 +62,7 @@ The Redis MCP Server is a **natural language interface** designed for agentic ap
 - **Search & Filtering**: Supports efficient data retrieval and searching in Redis.
 - **Scalable & Lightweight**: Designed for **high-performance** data operations.
 - **EntraID Authentication**: Native support for Azure Active Directory authentication with Azure Managed Redis.
-- The Redis MCP Server supports the `stdio` [transport](https://modelcontextprotocol.io/docs/concepts/transports#standard-input%2Foutput-stdio). Support to the `stremable-http` transport will be added in the future.
+- The Redis MCP Server supports the `stdio` [transport](https://modelcontextprotocol.io/docs/concepts/transports#standard-input%2Foutput-stdio) (the default) and the `streamable-http` [transport](https://modelcontextprotocol.io/docs/concepts/transports#streamable-http) for running it as a remote server ([details](#transports)).
 
 ## Tools
 
@@ -289,6 +289,86 @@ To use the official [Redis MCP Docker](https://hub.docker.com/r/mcp/redis) image
 The Redis MCP Server can be configured in two ways: via command line arguments or via environment variables.
 The precedence is: command line arguments > environment variables > default values.
 
+### Transports
+
+By default the server speaks MCP over `stdio`: the MCP client starts it as a local process. Nothing changes unless you select another transport.
+
+To run it as a standalone server that clients reach over the network, select the `streamable-http` transport:
+
+```sh
+uvx --from redis-mcp-server@latest redis-mcp-server \
+  --url redis://localhost:6379/0 \
+  --transport streamable-http
+```
+
+The server then listens on `http://127.0.0.1:8000/mcp`. Use `--http-host` and `--http-port` (or `MCP_HTTP_HOST` and `MCP_HTTP_PORT`) to change the address, for example `--http-host 0.0.0.0` to accept connections from other machines or from outside a container.
+
+Anyone who can reach the server can call every exposed tool with the Redis credentials it was started with, so on any address other than a loopback one (`127.0.0.1`, `localhost` or `::1`) clients have to send a token, and the server does not start without one. The simplest is a single shared token (to have clients sign in with your identity provider, [validate JWTs](#validating-jwts) instead). Set it with `MCP_HTTP_AUTH_TOKEN` (or `--http-auth-token`), for example to the output of `openssl rand -hex 32`:
+
+```sh
+docker run --rm -p 8000:8000 \
+  -e MCP_TRANSPORT=streamable-http \
+  -e MCP_HTTP_HOST=0.0.0.0 \
+  -e MCP_HTTP_AUTH_TOKEN=<token> \
+  -e REDIS_HOST=<redis_hostname> \
+  -e REDIS_PWD=<redis_password> \
+  mcp-redis
+```
+
+A client configuration then points at the URL instead of a command and sends the token as a bearer token, for example in VS Code:
+
+```json
+{
+  "servers": {
+    "redis": {
+      "type": "http",
+      "url": "http://localhost:8000/mcp",
+      "headers": {
+        "Authorization": "Bearer <token>"
+      }
+    }
+  }
+}
+```
+
+Requests without the token are answered with `401`. On a loopback address the token is optional, and checked when set.
+
+> [!WARNING]
+> The token is one secret shared by every client: it does not tell callers apart, and the server speaks plain HTTP, so the token crosses the network unencrypted. Where the network between clients and the server is not trusted, put the server behind a proxy or gateway that terminates TLS. Consider [restricting the exposed tools](#restricting-the-exposed-tools) and a [Redis ACL](#redis-acl) user with only the permissions the tools need.
+
+While bound to a loopback address (`127.0.0.1`, `localhost` or `::1`), the server only accepts requests whose `Host` header names a loopback address, which protects a locally running server from DNS rebinding. Bound to any other address it accepts requests under whatever name it is reached by.
+
+#### Validating JWTs
+
+Instead of the shared token, the `streamable-http` transport can require every request to carry a JWT access token (`Authorization: Bearer <token>`) from your identity provider, such as Microsoft Entra ID, Okta, Auth0 or Keycloak. Set the issuer and the audience the tokens are issued for:
+
+```sh
+uvx --from redis-mcp-server@latest redis-mcp-server \
+  --url redis://localhost:6379/0 \
+  --transport streamable-http \
+  --http-host 0.0.0.0 \
+  --http-auth-issuer https://idp.example.com/realms/main \
+  --http-auth-audience redis-mcp
+```
+
+A token is accepted when it is signed by one of the issuer's keys, names that issuer and audience, has not expired and is an access token. Requests without a valid token get `401`. With `--http-auth-required-scopes`, a valid token that lacks one of the listed scopes gets `403`.
+
+| Option / variable | Description |
+|---|---|
+| `--http-auth-issuer` / `MCP_HTTP_AUTH_ISSUER` | Issuer of the tokens (their `iss` claim). Turns JWT validation on. |
+| `--http-auth-audience` / `MCP_HTTP_AUTH_AUDIENCE` | Audience the tokens must be issued for (their `aud` claim). Required with the issuer. |
+| `--http-auth-required-scopes` / `MCP_HTTP_AUTH_REQUIRED_SCOPES` | Comma-separated scopes a token must carry (its `scope`, `scp` or `roles` claim). Optional. |
+| `--http-auth-jwks-url` / `MCP_HTTP_AUTH_JWKS_URL` | URL of the issuer's signing keys. By default it is read from the issuer's OpenID Connect discovery document (`<issuer>/.well-known/openid-configuration`). |
+| `--http-auth-resource-url` / `MCP_HTTP_AUTH_RESOURCE_URL` | Public URL of this server, for example `https://redis-mcp.example.com/mcp`. When set, the server publishes [OAuth protected resource metadata](https://datatracker.ietf.org/doc/html/rfc9728) so that MCP clients can find the issuer and sign in. Optional. |
+
+The issuer and the key URL have to be `https`, including a key URL found through discovery; plain `http` is accepted for a loopback address only, for an identity provider running on the same machine.
+
+Set the required scopes whenever you can. Without them, every access token the issuer signs for the audience is accepted, whoever it was issued to. With Microsoft Entra ID that includes any application in the tenant, so require a scope for signed-in users or an app role for services (both are checked against `--http-auth-required-scopes`).
+
+ID tokens are refused: they tell a client who signed in and are not meant for an API. Access tokens marked as such (`typ: at+jwt`) are told apart reliably. Not every issuer marks them, Microsoft Entra ID among them, and there an ID token without a `nonce` cannot be told from a service's access token. It only matters when the audience is the ID of the client users sign in to, so give this server an audience of its own, or require a scope.
+
+The server only validates tokens; it does not issue them or run a sign-in flow. The check is the same for every tool, so use the [tool allowlist](#restricting-the-exposed-tools) to decide what callers can do. Signed (asymmetric) tokens only: shared-secret algorithms such as HS256 are refused. The shared token and JWT validation cannot be combined.
+
 ### Redis ACL
 
 You can configure Redis ACL to restrict the access to the Redis database. For example, to create a read-only user:
@@ -400,6 +480,11 @@ uvx --from redis-mcp-server@latest redis-mcp-server --help
 - `--ssl-cert-reqs` - SSL certificate requirements (default: required)
 - `--ssl-ca-certs` - Path to CA certificates file
 - `--cluster-mode` - Enable Redis cluster mode
+- `--transport` - MCP transport, `stdio` or `streamable-http` (default: stdio)
+- `--http-host` - Host the `streamable-http` transport listens on (default: 127.0.0.1)
+- `--http-port` - Port the `streamable-http` transport listens on (default: 8000)
+- `--http-auth-token` - Bearer token clients of the `streamable-http` transport must send, required unless `--http-host` is a loopback address or JWTs are validated
+- `--http-auth-issuer`, `--http-auth-audience`, ... - Validate JWTs from an identity provider instead of the shared token ([details](#validating-jwts))
 
 ### Configuration via Environment Variables
 
@@ -420,6 +505,11 @@ If desired, you can use environment variables. Defaults are provided for all var
 | `REDIS_SSL_CA_CERTS` | Path to the trusted CA certificates file                  | None          |
 | `REDIS_CLUSTER_MODE` | Enable Redis Cluster mode                                 | `False`       |
 | `MCP_REDIS_ALLOWED_TOOLS` | Comma-separated names of the only tools to expose ([details](#restricting-the-exposed-tools)) | All tools |
+| `MCP_TRANSPORT`      | MCP transport, `stdio` or `streamable-http` ([details](#transports)) | `"stdio"`     |
+| `MCP_HTTP_HOST`      | Host the `streamable-http` transport listens on           | `"127.0.0.1"` |
+| `MCP_HTTP_PORT`      | Port the `streamable-http` transport listens on           | `8000`        |
+| `MCP_HTTP_AUTH_TOKEN` | Bearer token clients of the `streamable-http` transport must send, required unless `MCP_HTTP_HOST` is a loopback address or JWTs are validated | None |
+| `MCP_HTTP_AUTH_ISSUER`, `MCP_HTTP_AUTH_AUDIENCE`, ... | Validate JWTs from an identity provider instead of the shared token ([details](#validating-jwts)) | None |
 
 
 ### EntraID Authentication for Azure Managed Redis

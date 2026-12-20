@@ -7,7 +7,7 @@
 </p>
 
 [![Continuous integration](https://github.com/sediment-ai/sediment/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sediment-ai/sediment/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/sediment-cli?release=0.7.1)](https://pypi.org/project/sediment-cli/)
+[![PyPI](https://img.shields.io/pypi/v/sediment-cli?release=1.2.0&cacheSeconds=300)](https://pypi.org/project/sediment-cli/)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue)](CONTRIBUTING.md)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 [![Follow @sedimentai on X](https://img.shields.io/badge/Follow-%40sedimentai-000000?logo=x&logoColor=white)](https://x.com/sedimentai)
@@ -21,53 +21,63 @@
 
 Sediment is an open-source, self-hosted evidence store for coding agents.
 
-You can't tell which agent output developers kept, which commits it reached, or
-whether it passed CI. Sediment records model calls, code changes, developer
-decisions, and check results on your infrastructure, and links them.
+Connect model calls, code changes, developer decisions, and CI results on
+your own infrastructure. See what developers accepted, what passed CI,
+and what made it into the merged code.
 
-- [Evaluate agent work](docs/operate/measure-agent-work.md): compare models by
-  decisions, retained code, and CI.
-- [Reuse context](docs/operate/resume-with-evidence.md): give agents evidence
-  from a previous Session.
-- [Build training datasets](docs/exports/training-exports.md): export examples
-  for fine-tuning, preference training, and reinforcement learning.
+## Why Sediment?
+
+- [Compare models](docs/operate/measure-agent-work.md#compare-model-outcomes) by CI pass rate across repositories.
+- [Track edits](docs/operate/measure-agent-work.md#measure-retention-through-merge) through acceptance, review, and merge.
+- [Find rework](docs/operate/measure-agent-work.md#find-where-accepted-work-stops) in rejected, retried, and rewritten edits.
+- [Resume tasks](docs/operate/resume-with-evidence.md) with context from previous sessions.
+- [Build training datasets](docs/exports/training-data.md) from real development work.
 
 <!-- docs-home:end -->
 
 ## Example
 
-Comparing two models on synthetic data, 30 calls each:
+Compare two models on synthetic data.
 
-```text
-$ sediment report model --org acme --compare claude-sonnet-4-5 gpt-5-codex
-...
-compare: claude-sonnet-4-5 vs gpt-5-codex
-metric           prop_a   prop_b     diff       h   ci_low  ci_high       z   p_value        sig    n_a    n_b
-ci_pass_rate      87.5%    72.2%   +15.3%  +0.388    -9.3%   +39.8%    1.25    0.2121         no     24     18  small n, less reliable
-attribution_rate    80.0%    60.0%   +20.0%  +0.442    -2.6%   +42.6%    1.69    0.0910         no     30     30
+```sh
+sediment report model --org acme --compare claude-sonnet-4-5 gpt-5-codex
 ```
+
+| Metric | Claude Sonnet 4.5 | GPT-5 Codex |
+| --- | ---: | ---: |
+| Model calls | 30 | 30 |
+| Calls attributed to commits | 80% | 60% |
+| CI pass rate | 87.5% (21/24) | 72.2% (13/18) |
+
+Neither difference is statistically significant.
+[Learn how to interpret the results](docs/operate/measure-agent-work.md#compare-model-outcomes).
 
 ## Get started
 
-Install the CLI from PyPI with Python 3.12, then start the local server:
+Run the [installer](install.sh) on macOS, Debian, or Ubuntu.
 
 ```sh
-pipx install sediment-cli    # or: uv tool install sediment-cli
+curl -fsSL https://sediment.so/install.sh | sh
+```
+
+Start the local server.
+
+```sh
 sediment server
 ```
 
-`sediment server` needs host libraries: `libpq` and `openssl@3` with Homebrew,
-or `git ca-certificates libpq5 libxml2 libzstd1 liblz4-1 zlib1g` with `apt-get`
-on Debian and Ubuntu. The [installer](install.sh) adds them and the CLI for you:
-`curl -fsSL https://sediment.so/install.sh | sh`.
+[Run the five-minute demo](docs/quickstart.md) with synthetic data.
+No agent configuration required.
 
-- [Quickstart](docs/quickstart.md): connect an agent and verify capture.
-- [Integrations](docs/capture/agent-integrations.md): Claude Code, Codex,
-  Cursor, pi, and Copilot Chat.
-- Run it for a team: [EC2](docs/operate/deploy-ec2.md),
-  [your own host](docs/operate/deploy.md), then
-  [enroll your team](docs/operate/run-pilot.md).
-- Using a coding agent? Give it `sediment guide`.
+On a fresh server, `sediment demo` stores one model call and one developer
+decision. Run it again and the counts stay the same. This 30-second
+walkthrough shows selected output after local login.
+
+![Running sediment demo twice keeps one Session, one inference call and one developer decision.](.github/assets/local-demo.gif)
+
+- [Configure capture](docs/capture/local.md) for Claude Code, Codex, Cursor, pi, or Copilot Chat.
+- [Review what gets captured](docs/architecture.md#privacy-boundaries-and-ceilings).
+- [Deploy Sediment](docs/operate/deploy.md) and [enroll your team](docs/capture/team.md).
 
 ## Architecture
 
@@ -79,13 +89,13 @@ on Debian and Ubuntu. The [installer](install.sh) adds them and the CLI for you:
   </picture>
 </p>
 
-[Architecture and network boundaries](docs/explanation/architecture.md) ·
+[Architecture and network boundaries](docs/architecture.md) ·
 [Interactive architecture diagram](https://sediment.so/diagrams/architecture.html) ·
-[Captured data and privacy](docs/explanation/how-capture-works.md)
+[Captured data and privacy](docs/architecture.md#privacy-boundaries-and-ceilings)
 
 ## Development
 
-[Contributing](CONTRIBUTING.md) ·
+[Contributor guide](CONTRIBUTING.md#reading-order) ·
 [Issues](https://github.com/sediment-ai/sediment/issues) ·
 [Security](SECURITY.md)
 

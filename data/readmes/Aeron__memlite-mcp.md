@@ -45,8 +45,9 @@ So, voilà! I hope you’ll find it useful and enjoyable.
 ## Features
 
 - **Local-only**: SQLite storage and on-device ONNX embeddings
-- **Semantic search**: DiskANN retrieval plus keyword reranking; exact cosine
-  scan with metadata filters
+- **Hybrid search**: combines semantic similarity with literal text matches.
+  A trigram index can find text matches that vector search misses. With
+  metadata filters, an exact cosine scan replaces DiskANN.
 - **Knowledge graph**: directed relations, neighbors, traversal, shortest paths,
   hubs, and statistics
 - **Confidence and decay**: per-memory trust scores, optional time decay, and
@@ -136,7 +137,7 @@ submit. Read and follow the [AI usage policy](AI_POLICY.md) before contributing.
 ## Acknowledgments
 
 - **[RMCP](https://github.com/modelcontextprotocol/rust-sdk)** by [Model Context
-  Protocol](https://github.com/modelcontextprotocol): the official Rust MCP SDK
+  Protocol](https://github.com/modelcontextprotocol): the official Rust MCP SDK (`mcp-name: io.github.Aeron/memlite-mcp`)
 - **[libSQL](https://github.com/tursodatabase/libsql)** by
   [Turso](https://github.com/tursodatabase): SQLite storage with native vector
   search

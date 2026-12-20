@@ -13,7 +13,7 @@ AI Team OS is a shared operating layer for **Claude Code and Codex**. Keep tasks
 
 <!-- Keep the Codex compatibility note above across releases. For each release, replace the current-release announcement with that version's verified summary. Keep historical details in CHANGELOG.md. -->
 
-> ⚡ **v1.17.1 - Source install fixed on Homebrew and Debian/Ubuntu system Python.** On a Python marked as externally managed (PEP 668), a fresh `python3 install.py` used to report success without installing the `aiteam` package, so the MCP server could not start. The installer now retries past the refusal and checks the package the way the MCP server loads it; updates also refresh pip's record and the `aiteam` command. Nothing else changed since v1.17.0, which brought feedback straight to GitHub and opt-in multi-host sync; see the changelog.
+> ⚡ **v1.18.2 - Dashboard dependencies updated, and the dispatch model gate is gone.** The Dashboard drops the shadcn CLI and its dependency tree and moves to React Router 7.18.7 and Vite 7.3.8: npm reports 0 vulnerabilities, and none of the 142 open Dependabot alerts matches the new lock file. The Claude Code hooks no longer block an Agent or Workflow dispatch over its model field, and the read-only profile also leaves out five tools that save reports or hold a lease. A Codex sub-agent bound to a task with many memos gets its binding again once the adapter is updated: in the install checkout, on `master`, run `git pull --ff-only` until it reaches v1.18.2, then `python3 scripts/codex_adapter.py update`, and restart the API; no hook needs approving again. See the changelog.
 >
 > Full version history: [CHANGELOG.md](CHANGELOG.md)
 
@@ -24,7 +24,7 @@ AI Team OS is a shared operating layer for **Claude Code and Codex**. Keep tasks
 [![MCP](https://img.shields.io/badge/MCP-Protocol-orange)](https://modelcontextprotocol.io)
 [![Stars](https://img.shields.io/github/stars/CronusL-1141/AI-company?style=flat)](https://github.com/CronusL-1141/AI-company)
 
-**126** MCP tools · **274** REST endpoints · **25** dashboard pages · **25** agent templates · **42** ecosystem research tools · **33** machine-checked invariants
+**126** MCP tools · **275** REST endpoints · **26** dashboard pages · **8** agent templates · **42** ecosystem research tools · **38** machine-checked invariants
 
 ---
 
@@ -68,7 +68,7 @@ Shared project records and channels connect sessions while execution stays nativ
 - **Current work and history**: fresh `busy` evidence drives the current roster; waiting, closed and stale records remain available as history. Unknown source or model information stays unknown.
 - **Project and worktree visibility**: inspect current tasks, observed context and uncommitted work before handing off or continuing a session.
 - **Cross-host messages**: use `channel_send`, `channel_read` and `channel_wait` for explicit communication. A pending wait can return new messages; it does not restart an ended Codex turn.
-- **Claude Code extensions**: the existing fleet path can resume a Claude session for one turn, and installed CC hooks support compaction checkpoints, session-registry observations and background-job visibility. These execution and injection paths are not Codex features.
+- **Claude Code extensions**: the existing fleet path can resume a Claude session for one turn, and installed CC hooks re-inject the session brief after compaction and support session-registry observations and background-job visibility. These execution and injection paths are not Codex features.
 
 ### 2. Memory System v2 - Shared Direction and Task History
 
@@ -86,8 +86,8 @@ Choose the MCP surface for each client instead of loading every capability into 
 
 - **alwaysLoad dynamic rotation**: at session start a single SQL recomputes the hot-tool whitelist by **7-day real call frequency** (>=2-day span gate against bursty spikes + 20% hysteresis, hard cap <=5), and CC skips ToolSearch for them. Not additive, not hand-tuned; any stats failure silently degrades to all-defer, and every whitelist is logged for audit.
 - **`AITEAM_TOOLSETS` group switch**: 19 capability-domain toolsets; a startup env var decides which modules register. `default` core profile = task/team/memory/infra/reports/notices (30 tools, hard cap <=50), with incremental `default,ecosystem` - fits non-CC clients that cap tool counts.
-- **`AITEAM_READONLY` read-only profile**: an orthogonal overlay that strips every write tool by explicit allowlist and keeps only read tools — ideal for audit / observer sessions.
-- **6 Claude Code templates declare least privilege**: meeting-facilitator / debate advocate & critic / technical-writer / project-manager / tech-lead carry `disallowedTools` entries for destructive OS tools (delete project, delete team, restart API). Claude Code 2.1.281 enforces them for both project- and user-level definitions (verified 2026-09-25); older versions may treat them as declarations only. Codex uses its own native permission controls rather than interpreting CC template fields.
+- **`AITEAM_READONLY` read-only profile**: an orthogonal overlay that strips every write tool by explicit list and keeps only read tools - ideal for audit / observer sessions. A write tool is one that creates, changes or deletes records, holds a lease or changes configuration; housekeeping built into list reads (such as notice refresh or moving old briefings to expired) still happens.
+- **7 of the 8 agent templates declare least privilege**: builder, reviewer, researcher and architect deny the OS tools that delete a project, restart the API or set an agent's status (status follows the hook lifecycle), and researcher also loses Edit / Write / NotebookEdit; the meeting facilitator and both debate roles deny the first two. Claude Code 2.1.281 enforces them for both project- and user-level definitions (verified 2026-09-25); older versions may treat them as declarations only. Codex uses its own native permission controls rather than interpreting CC template fields.
 
 ### 4. Claude Code Workflow / ultracode Observability (v1.7.0)
 
@@ -105,8 +105,8 @@ The OS does not intercept CC's built-in **ultracode/Workflow** — it becomes it
 
 A project-isolated **knowledge base** that accumulates research findings over time. Each repo progresses through 4 stages (a progressive funnel, since v1.5.0), with token-efficient triggers and append-only history:
 
-- **Stage 0 — Auto shallow-summary on archive**: newly-archived repos automatically get a 200-400 char `ai-engineer` summary (core function / positioning / advantages). 8-class failure handling with **self-learning hooks** (3+ same-class fails surface through `self_learning_pending`; the queue exposes recorder/searcher injection points you can wire to your own lesson store)
-- **Stage 1 — On-demand architecture analysis**: user picks research direction ("memory_system") → batch-dispatch `backend-architect` agents to read architecture key files
+- **Stage 0 — Auto shallow-summary on archive**: newly-archived repos automatically get a 200-400 char `researcher` summary (core function / positioning / advantages). 8-class failure handling with **self-learning hooks** (3+ same-class fails surface through `self_learning_pending`; the queue exposes recorder/searcher injection points you can wire to your own lesson store)
+- **Stage 1 — On-demand architecture analysis**: user picks research direction ("memory_system") → batch-dispatch `researcher` agents to read architecture key files
 - **Stage 2 — Multi-perspective debate**: triggers existing `debate_start` (NOT a built-in debate engine — **reuses meeting system**)
 - **Stage 3 — Reference / Integrate marking**: `mark_as_reference` adds tag for future quick recall; `start_integration` triggers existing `task_create` for actual implementation
 - **Active vs Full dual-view**: data is **append-only forever**. Stars-falling repos kept (just `is_active=False`); stars climbing back auto-promotes + re-queues Stage 0
@@ -164,7 +164,7 @@ Surfaces: REST `/api/models/{available,default}` · MCP `model_config_get` / `mo
 
 Coordinate native agents and peer Leaders without flattening their identities:
 
-- **25 professional role templates** (23 base + 2 debate roles) with a recommendation engine for engineering, testing, research and management. Claude Code installs them as native templates; Codex keeps its own native agent setup.
+- **8 agent templates** organized by the kind of work: builder, reviewer, researcher and architect, plus the meeting facilitator, two debate roles and a general team member. A project fills the templates' slots with its own rules and `aiteam agents compose` writes its project-level versions. Claude Code installs them as native templates; the Codex adapter installs builder, reviewer, researcher and architect as Codex roles.
 - **Department grouping** — Engineering / QA / Research with cross-team coordination
 - **Channel communication**: `team:` / `project:` / `global` channels with `@mention` support
 - **Cross-host messaging**: sending, reading and acknowledging use shared channels with distinct reader identities. Prompt-time unread hints have been measured on Claude Code and on Codex CLI/Desktop; the Codex hint uses structured `additionalContext`, not plain hook stdout.
@@ -184,7 +184,7 @@ Trace the observations and records behind the Dashboard:
 OS checks complement each host's native approvals and isolation controls. Install and review the applicable host hooks rather than assuming one host's rules protect the other:
 
 - **Guardrails L1**: 7 dangerous pattern detections + PII warnings + `InputGuardrailMiddleware`
-- **Claude Code dispatch checks**: CC-specific hook and template rules validate its agent-dispatch fields; they are not Codex's native agent schema
+- **Claude Code dispatch reminders**: CC-specific hooks check the task wall when an Agent is dispatched with a name or team, and on the first Workflow call in a session remind you to put the overall task on the wall and write the run's output back to OS; they do not check dispatch fields such as the model
 - **Root and home directory deletion**: left to Claude Code's native dangerous-removal protection
 - **4-layer defense rule system**: 37 rules covering workflow, delegation, session, and safety layers
 - **Concurrent-edit warnings**: hooks flag a file two agents touched in quick succession, read straight from recent edit events (the cooperative file-lock tools were retired in v1.10.3 — the lock file was empty in every real run)
@@ -254,7 +254,7 @@ The same task wall, reports and observations used in development are available f
 | **Workflow Observability** | Swimlane timeline + per-agent telemetry + offline reconcile over CC Workflow | None | None | Graph state only | None |
 | **State Source** | Host-native metadata + persisted observations and journals | Agent self-report | Agent self-report | In-process state | Black box |
 | **Rule System** | 4-layer defense (37 rules) + behavioral enforcement | Limited | Limited | None | Limited |
-| **Agent Templates** | 25 Claude Code templates + shared role recommendations | Built-in roles | Built-in roles | None | None |
+| **Agent Templates** | 8 agent templates with project slots + shared role recommendations | Built-in roles | Built-in roles | None | None |
 | **Dashboard** | React 19 visualization | Commercial tier | None | None | Yes |
 | **Open Source** | MIT | Apache 2.0 | MIT | MIT | No |
 | **Native Coding Hosts** | Claude Code and Codex, with distinct integration paths | No | No | No | No |
@@ -276,7 +276,7 @@ The database holds project-scoped tasks, memory, reports, channels and observati
 ### Five-Layer Technical Architecture
 
 ```
-Layer 5: Web Dashboard    - React 19 + TypeScript + Shadcn UI (25 pages)
+Layer 5: Web Dashboard    - React 19 + TypeScript + Shadcn UI (26 pages)
 Layer 4: CLI + REST API   — Typer + FastAPI
 Layer 3: Team Orchestrator — LangGraph StateGraph (optional extra — CLI graph execution only)
 Layer 2: Memory Manager   — SQLite-backed store + pure-Python BM25 retrieval
@@ -287,11 +287,11 @@ Layer 1: Storage          — SQLite (WAL journaling) · PostgreSQL support on t
 
 Claude Code's plugin and Codex's adapter feed the same OS through separate installation and trust surfaces. The Codex adapter lives in `plugin/harness/codex/`; its observation entry and matching helper modules must be installed together. The following event map describes the Claude Code adapter only.
 
-### Hook System (11 scripts across 16 Lifecycle Events - Claude Code Adapter)
+### Hook System (12 scripts across 16 Lifecycle Events - Claude Code Adapter)
 
 ```
 SessionStart     → auto_install.py, session_bootstrap.py, send_event.py
-                   - Auto-install deps + inject Leader briefing / core rules / team state
+                   - Auto-install deps + inject the session brief (protocol / task-wall counts / direction memories); a resume re-sends only what changed
                  → session_bootstrap.py resume-tick (resume/fork only)
                    - A stamp that differs on every start, so Claude Code keeps the notice line
 SubagentStart    → inject_subagent_context.py, send_event.py   - Inject sub-Agent OS rules (2-Action etc.)
@@ -299,6 +299,7 @@ SubagentStop     → send_event.py                 - Record sub-Agent lifecycle 
 PreToolUse       → workflow_reminder.py, send_event.py
                    - Workflow tracking reminders + event forwarding
 PostToolUse      → deep_review_link.py, send_event.py
+                 → agent_watermark.py post-tool  - Mark a foreground sub-agent result with its context size and reuse advice; tell a sub-agent past the hand-off line to write a handoff memo
 PostToolUseFailure → send_event.py               - Close the activity of a failed or interrupted tool call (status error)
 TaskCompleted    → send_event.py                 - Record a CC task completion (observation only)
 TaskCreated      → send_event.py                 - Record a CC task creation (observation only)
@@ -306,12 +307,14 @@ TeammateIdle     → send_event.py                 - CC's own teammate-idle sign
 UserPromptSubmit → context_tracker.py            - Track context usage
                  → channel_unread.py             - Unread channel badge
                  → turn_end_guard.py             - Mark the user as present (user-prompt mode)
+                 → agent_watermark.py user-prompt - Mark a delivered sub-agent report with its context size and reuse advice
 SessionEnd       → send_event.py                 - Record session end event
 Stop             → send_event.py                 - Record stop event
                  → turn_end_guard.py             - Keep the turn going while work runs with no watcher armed
 PermissionDenied → permission_denied_recovery.py - Permission-denied self-recovery
-PreCompact       → pre_compact_save.py           - Freeze the OS-side battle state (in-flight agents / open tasks / pending decisions) into a checkpoint
-PostCompact      → send_event.py                 - Confirm the compaction actually happened (a triggered compaction can still be cancelled)
+PreCompact       → pre_compact_save.py           - Note which context is being compacted (a triggered compaction can still be cancelled)
+PostCompact      → send_event.py                 - Confirm the compaction actually happened
+                 → pre_compact_save.py PostCompact - Mark the brief as gone from the compacted context when the compact start did not run, so the next prompt brings it
 WorktreeRemove   → send_event.py                 - An isolated worktree is gone
 ```
 
@@ -340,6 +343,7 @@ Claude Code can read the install guide and walk through its plugin setup. Codex 
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) (`pip install uv`)
 - Claude Code or Codex with MCP support; hook setup is host-specific
 - Node.js >= 20 (Dashboard frontend, optional)
+- macOS, Linux or Windows. On Windows, CI checks the source install (Option B) on every release commit: a new install, an update from the previous release, a rollback, and every registered hook command run through Git Bash as Claude Code runs it. The Codex adapter (Option C) needs POSIX.
 
 ### Option A: Claude Code Plugin Install
 
@@ -384,7 +388,7 @@ python3 install.py
 
 ### Option C: Codex Adapter Lifecycle
 
-Codex uses the shared OS backend with its own adapter. The on-demand runtime is validated on macOS; it requires POSIX and has not been validated on Windows. Keep the source checkout and system Python available.
+Codex uses the shared OS backend with its own adapter. The on-demand runtime is validated on macOS and requires POSIX: on Windows `install` stops with exit code 1 and writes nothing. Keep the source checkout and system Python available.
 
 1. Clone this repository and install dependencies with your system interpreter: `python3 -m pip install -e .`. Follow the interpreter's package-management policy; do not run the Claude installer to configure Codex.
 2. Choose the existing local API address, or an available local port for a new service. Install the MCP connection, header helper and complete Hook adapter together:
@@ -407,7 +411,7 @@ Claude Code settings, startup briefings, templates and execution controls remain
 
 ```bash
 # Use the actual running API port; 8000 is the usual default.
-curl http://localhost:8000/api/health
+curl http://127.0.0.1:8000/api/health
 # Expected: {"status": "ok"}
 ```
 
@@ -466,7 +470,7 @@ The MCP server can expose the full tool inventory or a smaller set for each clie
 - a comma list of group names, mixable with `default` for incremental loading, e.g. `AITEAM_TOOLSETS=default,ecosystem`
 - unknown names are warned on stderr and ignored (a config typo never blocks server start)
 
-**`AITEAM_READONLY=1`** - orthogonal overlay that strips every write tool (create/update/delete/apply/send/... plus `os_restart_api`) after registration, keeping only read tools. Handy for audit/observer sessions.
+**`AITEAM_READONLY=1`** - orthogonal overlay that strips every write tool (create/update/delete/apply/send/... plus `os_restart_api`) after registration, keeping only read tools: a write tool creates, changes or deletes records, holds a lease or changes configuration, while housekeeping built into list reads (notice refresh, old briefings moved to expired) still happens. Handy for audit/observer sessions.
 
 The 19 groups (default groups marked *):
 
@@ -524,7 +528,7 @@ Every active team on one screen, as the hooks recorded it: Claude Code teams, a 
 ![Command Center](docs/screenshots/dashboard-home-en.png)
 
 ### Task Board
-The task wall opens with the same digest that session briefings read: open work by horizon, stale and blocked counts, recent activity, the top five and what is stuck. Below it, the short-, mid- and long-term columns list running work by latest activity and the backlog by score.
+The task wall opens with the digest that `task_list_project` also leads with: open work by horizon, stale and blocked counts, recent activity, the top five and what is stuck. Session briefs carry only its counts. Below it, the short-, mid- and long-term columns list running work by latest activity and the backlog by score.
 ![Task Board](docs/screenshots/task-board-en.png)
 
 ### Unified Search
@@ -655,12 +659,12 @@ With the updated API and SessionStart hooks installed, Codex and Claude Code can
 | Tool | Description |
 |------|-------------|
 | `task_run` | Create a team task with parent/dependency links and waiting state; does not launch execution |
-| `task_status` | Query task execution status |
+| `task_status` | Query a task's full record; its memo history comes as a count plus the latest memo |
 | `task_create` | Create a project task with parent/dependency links; `auto_start` changes status only, and the retired `task_type` remains a no-op |
 | `task_create_batch` | Atomically create 1-100 tasks with local `@key` references and an idempotency key |
 | `task_update` | Update or clear fields, reparent tasks, record waiting, and check revisions; completion validates children and unlocks dependencies |
-| `task_memo_add` | Add an execution memo to a task |
-| `task_memo_read` | Read task history memos |
+| `task_memo_add` | Add an execution memo to a task; returns a short receipt, not the content |
+| `task_memo_read` | Read task memos, newest first, filtered by type or time and paged on the server |
 | `task_list_project` | List all tasks under a project |
 
 See the [MCP argument guide](docs/task-wall-mcp-guide.md) and
@@ -893,62 +897,37 @@ events; the total limit remains five.
 
 ## Agent Template Library
 
-25 professional role templates are shipped in `plugin/agents/`, with a shared catalog and recommendation tools. Claude Code can install them as native agent definitions, including global copies in the Claude Code config folder's `agents/`. Codex can use the role guidance while keeping native dispatch, naming and permissions; CC template frontmatter is not a Codex installation format.
+8 agent templates are shipped in `plugin/agents/`. Four are organized by the kind of work, not by job title: the dispatch brief carries the task and its focus (security, performance, a class of inputs), the template carries the rules that apply every time. Each description says what the brief needs and when to use another template.
 
-### Engineering (13 templates)
+| Template | Does | The brief gives | Use another for |
+|----------|------|-----------------|-----------------|
+| `builder` | Implements a change or fixes a defect in the worktree the dispatcher names, tests it to review-ready, tidies the code it touches | What to do, facts to verify first, the write set, required checks; optionally "minimal fix only" or "you own this code's design" | Review only: `reviewer` |
+| `reviewer` | Adversarial review of a commit, branch or range: reproduces in an isolated probe, judges correctness and code health together, gives a merge verdict | What to review (a commit, or uncommitted changes in the author's worktree, plus the base), the basis, the author's notes and focus, whether to run the full suite | Changing code: `builder` |
+| `researcher` | Read-only fact-finding over code, data, runtime state or external sources; every conclusion sourced, the full report saved | The questions, scope and directions already ruled out, what the report is for | Locating code: the built-in Explore; a design: `architect` |
+| `architect` | A design document ready for a decision: current state, options and trade-offs, recommendation, migration and acceptance, open decisions | The problem in the user's words, constraints and prior decisions, inputs, where the document goes | Implementation: `builder` |
+| `support-meeting-facilitator` | Runs one multi-agent meeting end to end and puts the conclusion on the task wall | Topic and participants | |
+| `debate-advocate` / `debate-critic` | The two sides of a structured debate; the critic also serves as a standalone adversarial view on a design | The proposal under debate | |
+| `team-member` | General member for a single task; joins meetings through the `meeting-participate` skill | The task | |
 
-| Template | Role | Use Case |
-|----------|------|----------|
-| `engineering-software-architect` | Software Architect | System design, architecture review |
-| `engineering-backend-architect` | Backend Architect | API design, service architecture |
-| `engineering-frontend-developer` | Frontend Developer | UI implementation, interaction development |
-| `engineering-ai-engineer` | AI Engineer | Model integration, LLM applications |
-| `engineering-mcp-builder` | MCP Builder | MCP tool development |
-| `engineering-code-reviewer` | Code Reviewer | Code quality review, PR review |
-| `engineering-database-optimizer` | Database Optimizer | Query optimization, schema design |
-| `engineering-devops-automator` | DevOps Automation Engineer | CI/CD, infrastructure |
-| `engineering-sre` | Site Reliability Engineer | Observability, incident response |
-| `engineering-security-engineer` | Security Engineer | Security review, vulnerability analysis |
-| `engineering-rapid-prototyper` | Rapid Prototyper | MVP validation, fast iteration |
-| `engineering-mobile-developer` | Mobile Developer | iOS/Android development |
-| `engineering-git-workflow-master` | Git Workflow Master | Branch strategy, code collaboration |
+### Project slots
 
-### Testing (4 templates)
+`builder`, `reviewer`, `researcher` and `architect` are composed from sources in `plugin/agent-templates/` that mark slots: the passages every project fills differently, such as how worktrees are made, which commands verify a change, whether the agent commits and where the report goes. A project writes only those passages, in `.claude/agent-slots/<name>.md`:
 
-| Template | Role | Use Case |
-|----------|------|----------|
-| `testing-qa-engineer` | QA Engineer | Test strategy, quality assurance |
-| `testing-api-tester` | API Test Specialist | Interface testing, contract testing |
-| `testing-bug-fixer` | Bug Fix Specialist | Defect analysis, root cause investigation |
-| `testing-performance-benchmarker` | Performance Benchmarker | Performance analysis, load testing |
+```markdown
+---
+template: builder
+---
 
-### Research & Support (3 templates)
+## commit
+- Do not commit; leave the changes in the worktree for the dispatcher to merge.
 
-| Template | Role | Use Case |
-|----------|------|----------|
-| `specialized-workflow-architect` | Workflow Architect | Process design, automation orchestration |
-| `support-technical-writer` | Technical Writer | API docs, user guides |
-| `support-meeting-facilitator` | Meeting Facilitator | Structured discussion, decision facilitation |
+## verify
+- Run `make test` for the touched package, and `make lint` before handing in.
+```
 
-### Management (2 templates)
+`aiteam agents compose` (run from the project root) writes `.claude/agents/<name>.md`: the shipped fixed text with the project's slot contents in place, under the same name, so it replaces the shipped template in that project. Commit it with the fill file so every worktree gets it. `aiteam agents compose --check` compares without writing and exits non-zero on drift, for a project's own pre-commit checks; rerun compose after an OS update to pick up new template text. Compose writes only when you run it, overwrites only files it generated, and refuses rather than guesses: an unknown or empty slot, a heading below `##` in a slot, or a hand-written file at the target.
 
-| Template | Role | Use Case |
-|----------|------|----------|
-| `management-tech-lead` | Tech Lead | Technical decisions, team coordination |
-| `management-project-manager` | Project Manager | Schedule management, risk tracking |
-
-### Debate Roles (2 templates)
-
-| Template | Role | Use Case |
-|----------|------|----------|
-| `debate-advocate` | Debate Advocate | Propose and defend solutions in structured debates |
-| `debate-critic` | Debate Critic | Challenge proposals and find weaknesses |
-
-### Utility (1 template)
-
-| Template | Role | Use Case |
-|----------|------|----------|
-| `team-member` | Generic Team Member | Default role for general-purpose tasks |
+Claude Code can install the shipped templates as native agent definitions, including global copies in the Claude Code config folder's `agents/`. Install, update and uninstall only replace or remove a copy whose bytes are a version the OS shipped (the template ledger, `plugin/config/agent-template-ledger.json`); a template you edited, or your own file with a shipped name, is kept and named in the output, and `/os-doctor` reports which copies are current, behind, yours or retired leftovers. The Codex adapter installs the same four work-shape templates as Codex roles (`<codex-home>/agents/<name>.toml`, generated from the same sources), records them in its install receipt and keeps a role you edited or wrote yourself; models and permissions stay Codex's own, since CC template frontmatter is not a Codex format.
 
 ---
 
@@ -963,9 +942,9 @@ events; the total limit remains five.
 - [x] Living Team Memory (Knowledge query + Experience sharing)
 - [x] What-If Analyzer (Multi-option comparison)
 - [x] 8 structured meeting templates with keyword auto-select
-- [x] 25 professional Agent templates (23 base + 2 debate roles) with recommendation engine
+- [x] Agent template library with recommendation engine, reorganized in 2026-11 into 8 agent templates by kind of work, with project slots
 - [x] 4-layer defense rule system (37 rules) + behavioral enforcement
-- [x] Dashboard Command Center (React 19) - 25 pages including the `/workflows` swimlane, Workflow detail, the Ecosystem suite, `/usage` token attribution, `/usage/accounts` plan capacity, and Settings with model governance
+- [x] Dashboard Command Center (React 19) - 26 pages including the `/workflows` swimlane, Workflow detail, the Ecosystem suite, `/usage` token attribution, `/usage/accounts` plan capacity, and Settings with model governance
 - [x] 126 MCP tools across 20 modules
 - [x] CC Workflow observability layer (auto-tracking + /workflows dashboard + workflow_list / workflow_get / workflow_reconcile)
 - [x] Knowledge layer — zero-LLM reference graph + unified 3-arm RRF search (v1.8.0)
@@ -1018,7 +997,7 @@ events; the total limit remains five.
 ```
 ai-team-os/
 ├── src/aiteam/
-│   ├── api/           - FastAPI REST endpoints (274 routes)
+│   ├── api/           - FastAPI REST endpoints (275 routes)
 │   ├── mcp/
 │   │   ├── server.py  — MCP server entry point
 │   │   └── tools/     - 20 tool modules (126 MCP tools)
@@ -1036,10 +1015,11 @@ ai-team-os/
 │   ├── hooks/         — CC Hook scripts (16 lifecycle events)
 │   └── types.py       — Shared type definitions
 ├── plugin/
-│   ├── agents/        - 25 Claude Code Agent templates (.md)
+│   ├── agents/        - 8 Claude Code agent templates (.md); the slotted ones are generated
+│   ├── agent-templates/ - Template sources with project slots (aiteam agents compose)
 │   ├── harness/codex/ - Independent Codex adapter, hook manifest and helpers
 │   └── .claude-plugin/ - Claude Code plugin manifest
-├── dashboard/         - React 19 frontend (25 pages)
+├── dashboard/         - React 19 frontend (26 pages)
 ├── scripts/           — preflight + machine-checked invariants (incl. README number check)
 ├── docs/              — Design documents + ecosystem recipes
 ├── tests/             - Unit, integration and end-to-end checks

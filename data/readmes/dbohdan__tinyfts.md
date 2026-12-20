@@ -4,7 +4,7 @@
 
 A very small standalone full-text search HTTP/SCGI server.
 
-![A screenshot of what the unofficial tinyfts search service for the Tcler's Wiki looked like](screenshot.png)
+<img alt="A light-mode screenshot showing a tinyfts search for &quot;uuid&quot; in an offline snapshot of the Tcler's Wiki." src="screenshot-light.png" width="250"> <img alt="The same search in dark mode." src="screenshot-dark.png" width="250">
 
 
 ## Contents
@@ -21,7 +21,7 @@ A very small standalone full-text search HTTP/SCGI server.
 
 ### Server
 
-- Tcl 8.6
+- Tcl 8.6 or 9
 - tclsqlite3 with [FTS5](https://sqlite.org/fts5.html)
 
 ### Building, tools, and tests
@@ -114,14 +114,12 @@ and wiki pages from a [Wikit](https://wiki.tcl-lang.org/page/Wikit)/Nikit databa
 
 ### Example
 
-This example shows how to set up search for a backup copy of the
+This example shows how to set up search for a snapshot of the
 [Tcler's Wiki](https://wiki.tcl-lang.org/page/About+the+WIki).
 The instructions should work on most Linux distributions and FreeBSD with the dependencies and Git installed.
 
-1\. Go to <https://sourceforge.net/project/showfiles.php?group_id=211498>.
-    Download and extract the last Wikit  database snapshot of the Tcler's Wiki.
-Currently that is `wikit-20141112.zip`.
-    Let's assume you have extracted the database file to `~/Downloads/wikit.tkd`.
+1\. [Download](https://archive.org/details/tclers-wiki-2013) and extract a Wikit database snapshot of the Tcler's Wiki.
+    Let's assume you have extracted the database file as `~/Downloads/wikit-1388534400.tkd`.
 
 2\. Download, build, and test tinyfts.
     In this example we use Git to get the latest development version.
@@ -137,15 +135,15 @@ make
     Depending on your hardware, this may take up to several minutes with an input database size in the hundreds of megabytes.
 
 ```sh
-./tools/import wikit ~/Downloads/wikit.tkd /tmp/fts.sqlite3
+tools/import wikit ~/Downloads/wikit-1388534400.tkd fts.sqlite3
 ```
 
-4\. Start tinyfts on <http://localhost:8080>.
+4\. Start tinyfts on <http://localhost:8000>.
     The server URL should open automatically in your browser.
     Try searching.
 
 ```sh
-./tinyfts --db-file /tmp/fts.sqlite3 --title 'tinyfts demo' --local 8080
+./tinyfts --db-file fts.sqlite3 --title 'tinyfts demo' --local 8080
 ```
 
 
@@ -161,5 +159,4 @@ correct client IP address detection, which rate limiting depends on.
 ## License
 
 MIT.
-[Wapp](https://wapp.tcl.tk/) is copyright (c) 2017-2022 D. Richard Hipp and is distributed under the Simplified BSD License.
-[Tacit](https://github.com/yegor256/tacit) is copyright (c) 2015-2020 Yegor Bugayenko and is distributed under the MIT license.
+[Wapp](https://wapp.tcl-lang.org/) is copyright (c) 2017-2026 D. Richard Hipp and is distributed under the Simplified BSD License.

@@ -43,10 +43,10 @@ pip install django-postgres-anonymizer
 
 ```python
 # settings.py
-INSTALLED_APPS = ['django_postgres_anon']
+INSTALLED_APPS = ["django_postgres_anon"]
 POSTGRES_ANON = {
-    'ENABLED': True,
-    'MASKED_GROUPS': ['analysts', 'qa_team'],
+    "ENABLED": True,
+    "MASKED_GROUPS": ["analysts", "qa_team"],
 }
 ```
 
@@ -54,7 +54,9 @@ POSTGRES_ANON = {
 
 ```bash
 python manage.py migrate
-python manage.py anon_init
+python manage.py anon_init               # as a superuser: installs the extension, enables dynamic masking
+python manage.py anon_load_yaml django_auth
+python manage.py anon_apply
 ```
 
 **Use:**
@@ -65,26 +67,35 @@ User.objects.all()  # Automatically anonymized for analysts/qa_team
 
 # Manual (context manager)
 from django_postgres_anon.context_managers import anonymized_data
+
 with anonymized_data():
-    users = User.objects.all()  # Anonymized data
+    users = list(User.objects.all())  # Anonymized data: evaluate querysets inside the block
 
 # Decorator
 from django_postgres_anon.decorators import use_anonymized_data
+
+
 @use_anonymized_data
 def sensitive_report(request):
-    return render(request, 'report.html', {
-        'users': User.objects.all()  # Automatically anonymized
-    })
+    return render(
+        request,
+        "report.html",
+        {
+            "users": User.objects.all()  # Automatically anonymized
+        },
+    )
 ```
+
+Users in masked groups can't write, so views that save data fail for them. Logout still works: the middleware doesn't mask URLs named `logout`, such as Django's and the admin's logout views.
 
 ## 📚 Documentation
 
 **📖 [Full Documentation](https://django-postgres-anonymizer.readthedocs.io/)**
 
-- **[Installation Guide](https://django-postgres-anonymizer.readthedocs.io/en/latest/getting-started/installation.html)** - PostgreSQL setup and package installation
-- **[Quick Start](https://django-postgres-anonymizer.readthedocs.io/en/latest/getting-started/quick-start.html)** - Get running in 10 minutes
-- **[Configuration](https://django-postgres-anonymizer.readthedocs.io/en/latest/getting-started/configuration.html)** - 12-factor compliant settings
-- **[User Guides](https://django-postgres-anonymizer.readthedocs.io/en/latest/guides/middleware.html)** - Middleware, context managers, decorators
+- **[Installation Guide](https://django-postgres-anonymizer.readthedocs.io/en/latest/getting-started/index.html)** - PostgreSQL setup and package installation
+- **[Quick Start](https://django-postgres-anonymizer.readthedocs.io/en/latest/getting-started/index.html)** - Get running in 10 minutes
+- **[Configuration](https://django-postgres-anonymizer.readthedocs.io/en/latest/reference/settings.html)** - 12-factor compliant settings
+- **[User Guides](https://django-postgres-anonymizer.readthedocs.io/en/latest/guides/usage-patterns.html)** - Middleware, context managers, decorators
 - **[Examples](https://django-postgres-anonymizer.readthedocs.io/en/latest/examples/django-auth.html)** - Real-world use cases
 - **[API Reference](https://django-postgres-anonymizer.readthedocs.io/en/latest/reference/settings.html)** - Complete API documentation
 
@@ -142,7 +153,7 @@ graph LR
 
 ## 🛡️ Security Features
 
-- **SQL Injection Prevention** - Function validation and sanitization
+- **SQL Injection Prevention** - Rule fields are quoted in generated SQL and the extension validates each masking rule. Editing rules is a privileged action.
 - **Role-based Access Control** - Database-level security isolation
 - **Audit Logging** - Complete operation tracking
 - **Zero Data Leakage** - Original data never leaves the database
@@ -150,14 +161,15 @@ graph LR
 
 ## 📦 Requirements
 
-- **Python** 3.8+
-- **Django** 3.2+
-- **PostgreSQL** 12+ with [Anonymizer extension](https://postgresql-anonymizer.readthedocs.io/)
+- **Python** 3.11+
+- **Django** 5.2+
+- **PostgreSQL** 14+ (15+ with Django 6.1) with the [Anonymizer extension](https://postgresql-anonymizer.readthedocs.io/) 2.0+, loaded through `shared_preload_libraries` or `session_preload_libraries`. Use its latest release, which fixes several masking bypasses.
+- A PostgreSQL driver for Django: [psycopg](https://www.psycopg.org/psycopg3/) 3 (recommended) or psycopg2
 
 ## 🚧 Cloud Platform Support
 
 | Platform | Support | Notes |
-|----------|---------|-------|
+| ---------- | --------- | ------- |
 | **Self-hosted PostgreSQL** | ✅ Full | Recommended for production |
 | **Docker** | ✅ Full | Pre-built images available |
 | **AWS RDS** | ❌ Limited | Extension requires superuser |
@@ -172,7 +184,7 @@ graph LR
 ```bash
 git clone https://github.com/CuriousLearner/django-postgres-anonymizer.git
 cd django-postgres-anonymizer/example_project
-pip install -r requirements.txt
+pip install -e .. "psycopg[binary]"
 python manage.py migrate
 python manage.py anon_init
 python manage.py runserver

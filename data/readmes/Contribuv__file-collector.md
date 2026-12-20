@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.5.1-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-2.7.9-blue" alt="version">
   <img src="https://img.shields.io/badge/python-3.11-green" alt="python">
   <img src="https://img.shields.io/badge/flask-3.0.0-red" alt="flask">
   <img src="https://img.shields.io/badge/platform-fnOS_|_x86_|_ARM-orange" alt="platform">
@@ -81,12 +81,12 @@
 - **📋 文件记录** — 分页浏览、按链接过滤、批量删除、在线预览与下载（窄屏自动转卡片布局）
 - **👥 用户管理** — 用户列表、编辑/启停/重置密码/删除（至少保留一个管理员）、邀请码管理
 - **⚙️ 收集设置** — 账号与密码、页面与品牌、默认上传参数、上传路径、功能开关、邮件（SMTP）、数据库备份与恢复
-- **🌐 访问配置** — 展示应用内网访问地址；自行反向代理后在此回填公网地址（全站唯一入口）
+- **🌐 访问配置** — 展示应用内网访问地址；可一键启动内置反向代理（飞牛证书 + HTTPS）暴露到外网，也可自行反代后回填公网地址（全站唯一入口）
 - **📜 实时日志** — 操作日志（登录、链接、上传、下载、设置变更）
 - **ℹ️ 应用信息** — 版本、数据库路径、上传目录、监听端口、版本更新检测
 - **📖 使用说明** — 内置图文教程（跟随明暗主题）
 
-**② TCP 直连后台（`/admin`）** — 通过 `http://[NAS_IP]:端口/admin` 访问的传统多页后台，在未经飞牛统一网关时使用，功能与网关面板一致；公网地址统一在「访问配置」页维护。
+**② TCP 直连后台（`/admin`）** — 通过 `http://[NAS_IP]:端口/admin` 访问的传统多页后台，在未经飞牛统一网关时使用；上传路径等飞牛能力仅在网关面板维护，公网地址统一在「访问配置」页维护。
 
 ---
 
@@ -99,9 +99,32 @@
 3. 安装向导中填写管理员**账号、密码、昵称、邮箱**（四项均为必填）及**监听端口**（默认 5557）
 4. 安装完成后，在飞牛桌面点击「文件收集器」图标打开**统一网关管理面板**；也可访问 `http://[NAS_IP]:端口/admin` 使用传统后台
 
-> 💡 **端口可自定义**，安装时自由选择。如需外网访问，建议配合 Nginx/Caddy 反代使用。
+> 💡 **端口可自定义**，安装时自由选择。需要外网访问时，可在「访问配置」页直接启动内置反向代理（读取飞牛系统证书，HTTPS 暴露），也可配合 Nginx/Caddy 等自行反代。
 
 > 🔄 **升级说明**：在应用商店中点击升级即可，数据自动保留。升级向导会自动预填当前端口号。
+
+### 🛠️ 本地构建与签名打包
+
+正式上架的 `.fpk` 必须使用飞牛开发者证书签名（需要支持 `--key/--cert` 的 `fnpack` 1.3.4+）。
+
+1. 准备签名材料，默认放在 `D:\fnos-signing\`（`developer.key` / `developer.crt`）。
+2. 交叉编译内
+
+[...截断...]
+
+置反代二进制（Linux amd64 / arm64）：
+   ````powershell
+   cd app\rproxy\src
+   $env:CGO_ENABLED="0"; $env:GOOS="linux"
+   $env:GOARCH="amd64"; go build -ldflags="-s -w" -o ..\fc-rproxy-amd64 .
+   $env:GOARCH="arm64"; go build -ldflags="-s -w" -o ..\fc-rproxy-arm64 .
+   ````
+3. 打包并签名（默认自动读取上述证书）：
+   ````powershell
+   .\sync-package.ps1
+   ````
+
+自定义证书路径用 `.\sync-package.ps1 -Key <key> -Cert <crt>`；仅本地调试可用 `.\sync-package.ps1 -NoSign` 跳过签名（不能上架）。产物 `file-collector-<版本>.fpk` 内会包含 `META-INF/signature.json`、`checksums.json` 和 `developer.crt`。
 
 ### 🚪 首次使用
 
@@ -123,17 +146,15 @@
 
 ```
 file-collector/
-├── ap
-
-[...截断...]
-
-p/
+├── app/
 │   ├── server/
 │   │   ├── app.py                   # Flask 主应用（路由、数据库、旧后台 /admin 业务）
 │   │   ├── admin_services.py        # 网关面板业务逻辑（与请求无关的纯函数）
 │   │   ├── gateway_admin_api.py     # 网关面板 JSON API（独立 Blueprint，/gateway/admin）
-│   │   ├── gateway_api.py           # 统一网关「访问配置」页与接口（独立 Blueprint）
+│   │   ├── gateway_api.py           # 统一网关「访问配置 / 内置反代」页与接口（独立 Blueprint）
 │   │   ├── gateway_guard.py         # 网关来源判定与访问守卫
+│   │   ├── cert_manager.py          # 飞牛系统证书发现、权限诊断与路径解析
+│   │   ├── rproxy_manager.py        # 内置反代 Go 子进程管理（状态持久化 / 自动恢复）
 │   │   ├── office.py / pdf.py / txt.py   # 各预览渲染模块
 │   │   ├── templates/
 │   │   │   ├── gateway.html         # 统一网关集成面板（单页）
@@ -145,6 +166,7 @@ p/
 │   │   │       ├── gateway-admin.js # 网关面板框架（模态框 / 气泡 / API 封装）
 │   │   │       └── gateway-admin/   # 各 Tab 脚本（gw-dashboard / gw-links / gw-users…）
 │   │   └── office/                  # OnlyOffice WASM 静态资源（离线预览）
+│   ├── rproxy/                      # 内置反代 Go 源码与预编译二进制（amd64 / arm64）
 │   └── ui/                          # 桌面图标资源
 ├── cmd/
 │   ├── main                         # 生命周期管理（start/stop/status/uninstall）
@@ -220,39 +242,4 @@ p/
 开启「上传者」功能后：
 
 - 访问者需先填写昵称（中文 2-8 字 / 英文数字 3-20 字符）才能上传
-- 文件按上传者分文件夹存储：`<链接文件夹>/<上传者昵称>/`
-- 每个上传者享有**独立的上传数量配额**（不与其他上传者共享限额）
-- 分享页会将所有文件按上传者登记为折叠面板，一目了然
-
-### 📤 大文件断点续传
-
-- 超大文件自动启用 **TUS 协议分片上传**（5MB 分片，3 并发）
-- 支持断点续传：网络中断后自动恢复，无需重新上传
-- 单文件上限 0.01-64 GB，硬限制 64GB（Flask `MAX_CONTENT_LENGTH`）
-- 上传进度条平滑动画，速度 EMA 平滑显示
-
----
-
-## 🌍 环境变量
-
-| 变量 | 用途 | 默认值 |
-|------|------|--------|
-| `DATA_DIR` | 数据库存储目录 | `$TRIM_DATA_SHARE_PATHS/data` |
-| `UPLOAD_BASE` | 上传文件存储根目录 | `$TRIM_DATA_SHARE_PATHS/uploads` |
-| `PORT` | 监听端口 | `5557` |
-| `FLASK_DEBUG` | 调试模式 | `0` |
-
-> **数据库持久化：** 使用 `TRIM_DATA_SHARE_PATHS`（飞牛官方应用文件目录），安装时自动分配，更新/重装不会丢失数据。
-
----
-
-## 💡 使用场景
-
-| 场景 | 配置建议 | 操作流程 |
-|------|---------|---------|
-| 📚 **作业收集** | 开启上传者身份，每人独立配额 | 老师创建链接 → 发送到班级群 → 学生填写姓名上传 → 分享页按姓名分组查看 |
-| 📄 **资料汇总** | 大文件限制可调至 64GB | 创建收集链接 → 团队上传文档/视频 → 管理员集中下载 |
-| 🔗 **文件分发** | 开启分享页，设为公开访问 | 上传文件到链接文件夹 → 分享链接给接收方 → 对方浏览下载 |
-| 🏢 **客户交接** | 设置独立通行证 + 有效期 | 创建专用链接 → 客户凭密码上传 → 到期自动失效 |
-| 📸 **活动照片墙** | 不限文件数，分享页预览开启 | 参与者扫码上传 → 分享页实时浏览 → 支持在线预览 |
-| 🔒 **内部文件共享** | 收集页 + 分享页双通行证 | 管理员
+- 文件按上传者分文件夹存储

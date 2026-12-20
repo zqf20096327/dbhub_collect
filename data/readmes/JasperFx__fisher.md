@@ -26,8 +26,8 @@ process**. There is no server to install, nothing to provision, and nothing to k
 > database-per-tenant, with tenants that appear at runtime), `AddFisher(...)` DI registration, and the
 > `Fisher.AspNetCore` and `Fisher.EntityFrameworkCore` companion packages all work and are tested.
 >
-> Fisher passes **all 79 suites and 1063 tests** it enrolls from `JasperFx.Events.ComplianceTests`,
-> the shared cross-store suite Marten and Polecat also enroll in, alongside its own 4,371 (4,398 on net11.0).
+> Fisher passes **all 88 suites and 1143 tests** it enrolls from `JasperFx.Events.ComplianceTests`,
+> the shared cross-store suite Marten and Polecat also enroll in, alongside its own 4,730 (4,761 on net11.0).
 >
 > That suite pins **API portability, not behavioural equivalence** — code written against one store
 > compiles and runs against another. It does not pin that the three behave identically, and they do
@@ -101,7 +101,7 @@ All of it is documented rather than left to be discovered — see the
 ## Companion packages
 
 ```shell
-dotnet add package Fisher.AspNetCore          # streaming IResult types, ETags, a daemon health check
+dotnet add package Fisher.AspNetCore          # streaming IResult types, ETags, daemon health checks
 dotnet add package Fisher.EntityFrameworkCore # a DbContext inside Fisher's transaction
 dotnet add package Fisher.Aspire.Hosting      # AppHost: AddFisher(name) as a file-backed resource (Fisher 2)
 ```

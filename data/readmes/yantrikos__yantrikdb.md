@@ -156,7 +156,7 @@ metadata.
 
 ```toml
 [dependencies]
-yantrikdb = "0.25"
+yantrikdb = "0.30"
 
 # NOTE: the crate defaults differ from the pip package on purpose.
 # `embedder-download` is OFF here, so a default cargo build has NO
@@ -165,14 +165,14 @@ yantrikdb = "0.25"
 # the 256-dim potion-base-8M default described above.
 #
 # To get that default (and set_embedder_named) in Rust, opt in:
-# yantrikdb = { version = "0.25", features = ["embedder-download"] }
+# yantrikdb = { version = "0.30", features = ["embedder-download"] }
 #
 # Why not on by default: it pulls ureq + sha2 + dirs + tar + flate2
 # into every build of an embedded database. See the measured retrieval
 # difference above and decide for your deployment.
 
 # Slim build (no bundled embedder, no network code path):
-# yantrikdb = { version = "0.25", default-features = false }
+# yantrikdb = { version = "0.30", default-features = false }
 ```
 
 ## The Problem
@@ -559,7 +559,7 @@ namespace-scoped but remains linkable and must not be treated as anonymized.
 |-----------|---------|
 | **Core** | `record`, `record_batch`, `recall`, `recall_with_response`, `recall_refine`, `forget`, `correct`, `note_rollup_impression`, `note_rollup_impression_features`, `note_rollup_expansion`, `note_rollup_expansion_features`, `note_rollup_selection`, `finalize_rollup_outcome`, `rollup_outcome_report`, `rollup_outcome_examples`, `rollup_membership_report`, `rollup_membership_examples` |
 | **Knowledge Graph** | `relate`, `get_edges`, `search_entities`, `entity_profile`, `relationship_depth`, `link_memory_entity` |
-| **Cognition** | `think`, `get_patterns`, `scan_conflicts`, `resolve_conflict`, `derive_personality` |
+| **Cognition** | `think`, `get_patterns`, `pattern_entity_stopwords`, `set_pattern_entity_stopwords`, `scan_conflicts`, `resolve_conflict`, `derive_personality` |
 | **Triggers** | `get_pending_triggers`, `acknowledge_trigger`, `deliver_trigger`, `act_on_trigger`, `dismiss_trigger` |
 | **Sessions** | `session_start`, `session_end`, `session_history`, `active_session`, `session_abandon_stale` |
 | **Temporal** | `stale`, `upcoming` |
@@ -651,9 +651,9 @@ Other MCP/agent-tooling projects from the same author, outside the yantrikdb eng
 | [mcpier](https://github.com/spranab/mcpier) | Self-hosted MCP control plane — deploy on your own infra, keep API keys off clients |
 | [discord-mcp](https://github.com/spranab/discord-mcp) | Run a Discord server from an agent — 30+ actions behind one hierarchical MCP tool |
 | [icantmarket-mcp](https://github.com/spranab/icantmarket-mcp) | Browse, ask, and review on icantmarket from inside an MCP client |
-| [tier](https://github.com/yantrikos/tier) | Adapts tool presentation to model size — +10pp accuracy, 97% fewer tool tokens on sub-4B models |
+| [tier](https://github.com/yantrikos/tier) | Adapts tool presentation to model size |
 | [chronicler](https://github.com/yantrikos/chronicler) | Self-hosted AI roleplay client with memory that survives long campaigns |
-| [contextcache](https://github.com/spranab/contextcache) | Caches tool-schema KV states across requests — TTFT stays ~200ms with 50 tools instead of 5.6s uncached |
+| [contextcache](https://github.com/spranab/contextcache) | Compiles tool-schema KV cache to disk, reused across sessions |
 
 ## Roadmap
 

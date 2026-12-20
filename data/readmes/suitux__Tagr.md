@@ -7,6 +7,11 @@
 <p align="center"><strong>A self-hosted music metadata editor with a modern, intuitive web UI.</strong></p>
 
 <p align="center">
+  <a href="https://github.com/suitux/Tagr/actions/workflows/check.yml"><img src="https://github.com/suitux/Tagr/actions/workflows/check.yml/badge.svg" alt="Check" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-blue" alt="License: AGPL-3.0-only" /></a>
+</p>
+
+<p align="center">
   <a href="https://buymeacoffee.com/suitux"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me a Coffee" /></a>
 </p>
 
@@ -80,6 +85,35 @@ Tagr lets you browse, edit, and manage audio file tags from any browser — desk
   <img src="docs/columns.png" alt="Customizable columns" height="350" />
 </p>
 
+### Uploading songs
+
+- **Drag audio files from your computer** onto any folder in the folder tree, or onto the song list of the folder you
+  have open. Hovering a closed folder for a moment opens it, so you can reach a subfolder
+- **Upload songs** button in the header of every folder, for when dragging is not an option (phones, tablets)
+- One file or many at once. Each file is **scanned as soon as it arrives**, so it shows up tagged and playable without
+  a library scan
+- A single toast follows the whole batch and lets you **cancel** it. Uploads keep going while you move around the app
+- **Never overwrites**: a file whose name is already taken in that folder is skipped and reported, as is anything that
+  is not audio Tagr can read
+- Files only: folders dropped along with them are ignored, and Tagr never creates folders
+- Every uploaded song remembers **when it was uploaded and by whom**: two optional columns you can sort and filter
+  by, also available in smart playlists ("uploaded in the last 7 days")
+- Files up to 500 MB each by default (`UPLOAD_MAX_FILE_SIZE_MB`). Uploading needs the **Tagger** role
+
+> Uploading needs write access to your music folders, like editing tags and the trash. While files are on their way
+> they sit in a `__tagr_uploads__` folder at the root of the music folder, which is removed when the upload ends.
+
+### Downloading songs
+
+- **Download** any song from its right-click menu or from the toolbar of its detail panel: you get the audio file
+  itself, tags and cover included
+- **Select several songs** (or a whole folder, smart playlist or your recently played) and the download button of the
+  selection bar gives you a single **.zip**. It keeps the folders the songs are in, starting at the one they have in
+  common, so an artist comes out as `Album/track` and nothing collides
+- The zip is **built as it downloads**: nothing is prepared or stored on the server first, so even a selection of many
+  gigabytes starts at once and shows its real size and time left in the browser. Audio is not compressed again
+- Open to every role, **Listener** included. Songs in the trash cannot be downloaded
+
 ### Trash
 
 - **Delete songs** from the row menu or the bulk action bar. Nothing is removed right away: the file moves to a
@@ -101,9 +135,12 @@ Tagr lets you browse, edit, and manage audio file tags from any browser — desk
 
 - **Multiple users** — the admin account comes from `AUTH_USER` / `AUTH_PASSWORD`; every other user is created from
   the app itself, in **Settings → Users**
-- **Roles** — a **Tagger** can browse, play, edit metadata, rescan the library and move songs to the trash; a
-  **Listener** can only browse and play. The UI hides what a role cannot do, and the API enforces it on every request
+- **Roles** — a **Tagger** can browse, play, edit metadata, upload songs, rescan the library and move songs to the
+  trash; a
+  **Listener** can only browse, play and [download](#downloading-songs). The UI hides what a role cannot do, and the API enforces it on every request
 - Create, rename, change the role of, or delete users at any time. Passwords are stored bcrypt-hashed
+- **Single sign-on** — behind Authelia, Authentik, oauth2-proxy or Cloudflare Access, Tagr can take the user from the
+  header your reverse proxy sends and skip its own login. See [Single sign-on](#single-sign-on-trusted-header)
 - **Per-user data** — listen history, play counts and the ListenBrainz connection all belong to the user who made them
 
 ![User management](docs/user-management.png)
@@ -269,8 +306,11 @@ pnpm dev                 # Development mode
 | `AUTH_SECRET` | Yes | Secret for signing JWT sessions. Generate with `openssl rand -hex 32`. |
 | `AUTH_USER` | Yes | Username of the admin account. Additional users are created from **Settings → Users**. |
 | `AUTH_PASSWORD` | Yes | Password of the admin account (plain text). |
+| `AUTH_PROXY_HEADER` | No | Header in which your reverse proxy sends the signed-in user, e.g. `Remote-User`. See [Single sign-on](#single-sign-on-trusted-header). |
+| `AUTH_PROXY_ALLOWED_IPS` | No | Comma-separated IPs / CIDR ranges the proxy connects from. Required with `AUTH_PROXY_HEADER`. |
 | `MUSIC_FOLDERS` | No | Comma-separated list of paths to music directories. Defaults to `/music` if not set. |
 | `EXCLUDE_FOLDERS` | No | Comma-separated folder names, globs or regex patterns to skip, on top of the built-in ones. See [Excluding folders](#excluding-folders). |
+| `UPLOAD_MAX_FILE_SIZE_MB` | No | Largest audio file, in megabytes, that can be [uploaded](#uploading-songs) from the browser. Defaults to `500`. |
 | `PUID` | No | User ID for the container process. Defaults to `1000`. (Docker only) |
 | `PGID` | No | Group ID for the container process. Defaults to `1000`. (Docker only) |
 | `TAGR_INSIGHTS` | No | Set to `false` to stop sending [Insights](#insights). |
@@ -280,7 +320,8 @@ pnpm dev                 # Development mode
 Some folders are never shown in the folder tree nor scanned, at any depth:
 
 - Every hidden folder (name starting with `.`: `.Trash`, `.AppleDouble`, `.@__thumb`, …)
-- Tagr's own trash folder, `__tagr_trash__` (see [Trash](#trash))
+- Tagr's own trash folder, `__tagr_trash__` (see [Trash](#trash)), and `__tagr_uploads__`, where uploads are written
+  until they are complete (see [Uploading songs](#uploading-songs))
 - NAS and OS system folders: `@eaDir` (Synology thumbnails), `#recycle` (Synology), `@Recycle` (QNAP), `#snapshot`, `@Recently-Snapshot`, `$RECYCLE.BIN`, `System Volume Information`, `lost+found`
 
 Add your own with `EXCLUDE_FOLDERS`, a comma-separated list. Each entry is a plain folder name, a glob or a regular expression, and is matched case-insensitively against the **whole folder name** (not the full path):
@@ -338,6 +379,172 @@ and play counts inside Tagr are recorded regardless of whether scrobbling is con
 
 ---
 
+## Single sign-on (trusted header)
+
+If your reverse proxy already signs people in — [Authelia](https://www.authelia.com/),
+[Authentik](https://goauthentik.io/), [oauth2-proxy](https://oauth2-proxy.github.io/oauth2-proxy/), Cloudflare Access
+or anything else that does *forward auth* — Tagr can take the user from the header the proxy adds and skip its own
+login page. It is off by default.
+
+Tagr only believes that header when the connection comes from an address you list in `AUTH_PROXY_ALLOWED_IPS`. It
+checks the real address of the connection, not `X-Forwarded-For`, which any client can send.
+
+### Set it up
+
+1. **Make Tagr reachable only through the proxy.** Do not publish port 3000 on the host. Anyone who can reach Tagr
+   from an allowed address can sign in as any user.
+2. **Create the users** in **Settings → Users**, with exactly the name the proxy sends (case-sensitive). The name in
+   `AUTH_USER` is the admin and needs no account. Tagr never creates accounts on its own: an unknown name gets the
+   login page.
+3. **Set the two variables** and recreate the container:
+
+```yaml
+environment:
+  - AUTH_PROXY_HEADER=Remote-User
+  # The address (or subnet) your proxy connects from. Find it with:
+  #   docker network inspect <network> | grep Subnet
+  - AUTH_PROXY_ALLOWED_IPS=172.18.0.0/16
+```
+
+   Both are required. With `AUTH_PROXY_HEADER` alone, or with an entry that is not an IP or a CIDR range, the feature
+   stays off and the log says why.
+4. Open Tagr through the proxy: you land in the app without seeing the login page.
+
+### Recipes
+
+| Service | `AUTH_PROXY_HEADER` | Value |
+|---------|---------------------|-------|
+| Authelia | `Remote-User` | username |
+| Authentik | `X-authentik-username` | username |
+| oauth2-proxy | `X-Forwarded-Preferred-Username` (or `X-Forwarded-Email`) | username (or email) |
+| Cloudflare Access | `Cf-Access-Authenticated-User-Email` | email |
+
+**Authelia with Traefik**
+
+```yaml
+services:
+  tagr:
+    image: ghcr.io/suitux/tagr:latest
+    # No "ports:" here. Only Traefik may reach Tagr.
+    environment:
+      - AUTH_PROXY_HEADER=Remote-User
+      - AUTH_PROXY_ALLOWED_IPS=172.18.0.0/16
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.tagr.rule=Host(`tagr.example.com`)
+      - traefik.http.routers.tagr.middlewares=authelia@docker
+      - traefik.http.services.tagr.loadbalancer.server.port=3000
+
+  authelia:
+    labels:
+      - traefik.http.middlewares.authelia.forwardAuth.address=http://authelia:9091/api/authz/forward-auth
+      - traefik.http.middlewares.authelia.forwardAuth.trustForwardHeader=true
+      - traefik.http.middlewares.authelia.forwardAuth.authResponseHeaders=Remote-User,Remote-Groups,Remote-Email,Remote-Name
+```
+
+With nginx, Authelia's `auth_request` snippet already sets `Remote-User` on the proxied request.
+
+**Authentik with Traefik**
+
+```yaml
+services:
+  tagr:
+    environment:
+      - AUTH_PROXY_HEADER=X-authentik-username
+      - AUTH_PROXY_ALLOWED_IPS=172.18.0.0/16
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.tagr.rule=Host(`tagr.example.com`)
+      - traefik.http.routers.tagr.middlewares=authentik@docker
+      - traefik.http.services.tagr.loadbalancer.server.port=3000
+
+  authentik-proxy:
+    labels:
+      - traefik.enable=true
+      # The outpost needs its own path on the Tagr host for the sign-in callback
+      - traefik.http.routers.authentik-outpost.rule=Host(`tagr.example.com`) && PathPrefix(`/outpost.goauthentik.io/`)
+      - traefik.http.services.authentik-outpost.loadbalancer.server.port=9000
+      - traefik.http.middlewares.authentik.forwardauth.address=http://authentik-proxy:9000/outpost.goauthentik.io/auth/traefik
+      - traefik.http.middlewares.authentik.forwardauth.trustForwardHeader=true
+      - traefik.http.middlewares.authentik.forwardauth.authResponseHeaders=X-authentik-username,X-authentik-groups,X-authentik-email,X-authentik-name,X-authentik-uid
+```
+
+Works the same with the embedded outpost. If the outpost proxies the traffic itself instead of Traefik, its address
+is the one to allow.
+
+**oauth2-proxy**
+
+```yaml
+services:
+  oauth2-proxy:
+    image: quay.io/oauth2-proxy/oauth2-proxy:latest
+    command:
+      - --upstream=http://tagr:3000
+      - --pass-user-headers=true
+      # ...plus your provider, client id, client secret and cookie secret
+
+  tagr:
+    environment:
+      - AUTH_PROXY_HEADER=X-Forwarded-Preferred-Username
+      # The address of the oauth2-proxy container
+      - AUTH_PROXY_ALLOWED_IPS=172.18.0.0/16
+```
+
+`X-Forwarded-User` is usually an opaque ID, so do not use it. `X-Forwarded-Preferred-Username` is only sent when your
+identity provider issues a `preferred_username` claim; if Tagr keeps showing its login page, switch to
+`X-Forwarded-Email` and use the email as the Tagr username (and as `AUTH_USER` for the admin). In nginx `auth_request` mode, turn on `--set-xauthrequest` and copy
+`X-Auth-Request-Preferred-Username` onto the request.
+
+**Cloudflare Access with a tunnel**
+
+```yaml
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel run
+    environment:
+      - TUNNEL_TOKEN=your-tunnel-token
+    # Public hostname of the tunnel -> http://tagr:3000
+
+  tagr:
+    # No "ports:" here. Only the tunnel may reach Tagr.
+    environment:
+      - AUTH_PROXY_HEADER=Cf-Access-Authenticated-User-Email
+      # The address of the cloudflared container. Never a public range.
+      - AUTH_PROXY_ALLOWED_IPS=172.18.0.0/16
+```
+
+The value is an email, so the Tagr username has to be that email. Tagr does not validate the Access JWT: it trusts
+whatever the `cloudflared` container forwards, so keep Tagr off every other network.
+
+**Caddy, or any other proxy**
+
+```caddyfile
+tagr.example.com {
+  forward_auth authelia:9091 {
+    uri /api/authz/forward-auth
+    copy_headers Remote-User Remote-Groups Remote-Email Remote-Name
+  }
+  reverse_proxy tagr:3000
+}
+```
+
+Any proxy works as long as it sets the header itself and drops the one a client may send.
+
+### Good to know
+
+- **Still seeing the login page?** Check the container log. Tagr prints the address it refused, once per address:
+  `Ignoring the sign-in header from 172.18.0.5: that address is not in AUTH_PROXY_ALLOWED_IPS`. Add it, or its subnet.
+- **"Your single sign-on user has no Tagr account"** — the proxy is trusted but the name is unknown. Create the
+  user, or check the exact spelling of what the proxy sends.
+- **Sign out at your proxy, not in Tagr.** Tagr's own sign-out brings you straight back in while the proxy session
+  is alive.
+- The password form is still there for anyone the proxy lets through without a Tagr account.
+- Switch user at the proxy and Tagr switches with it.
+- Groups are not mapped to roles: the role is the one the user has in Tagr.
+
+---
+
 ## Insights
 
 Insights are Tagr's anonymous usage statistics. Once a day, Tagr sends a small anonymous report to `https://tagr-insights.xavirincon.com/collect` so we can tell
@@ -350,7 +557,7 @@ The report contains only counts and flags:
 - Tagr version, OS, CPU architecture, Node version and whether it runs in a container
 - Number of songs, music folders and songs per file format
 - Number of users, and how many played something in the last 7 days
-- Tag edits, edited songs, plays and songs moved to the trash in the last 7 days
+- Tag edits, edited songs, plays, songs moved to the trash and songs uploaded in the last 7 days
 - How many smart playlists, saved filters, active share links and scrobbling accounts exist
 
 It never includes file names, paths, tags, user names, tokens or your IP address (the server does not store it).
@@ -371,7 +578,7 @@ turn it off for good. The collector is open source: [suitux/tagr-insights](https
 | Container Path | Purpose |
 |----------------|---------|
 | `/data` | SQLite database. Persist with a named volume to avoid data loss. |
-| `/music/*` | Mount points for your music libraries. Must be writable to edit tags or use the [trash](#trash). |
+| `/music/*` | Mount points for your music libraries. Must be writable to edit tags, [upload songs](#uploading-songs) or use the [trash](#trash). |
 
 ---
 

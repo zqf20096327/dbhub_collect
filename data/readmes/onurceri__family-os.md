@@ -4,6 +4,9 @@
 chores, recipes and paperwork, on your own hardware (a Raspberry Pi is enough). An AI model of your
 choice suggests; a person in the family approves.
 
+**[Try the demo →](https://demo.family-os.site)** A sample family, running entirely in your browser:
+no account, no install, and nothing you do leaves your device.
+
 ![FamilyOS on a phone and on a display on the kitchen wall: Today shows the time, the weather, the next thing, each person's day, chores, shopping and the board](docs/images/hero-kitchen.webp)
 
 https://github.com/user-attachments/assets/c530a767-677e-4c81-8ee2-4bf47a80ccce
@@ -109,9 +112,11 @@ as its browser is Chrome 106 or newer.
 - [x] Install and remove extensions from Settings (official, signed packages); pets, vehicles, home,
       kitchen and photos & weather become optional
 - [x] AI apps sign in with OAuth instead of a pasted key, for the person who approves them
-- [x] Home Assistant: sensors, who is home and switching what you allow, the integration (from the
-      Marketplace), actions from automations and Assist; see [Home Assistant](docs/guide/home-assistant.md)
-- [ ] The Home Assistant integration in the Marketplace catalog; thermostat temperature and alarm panels from FamilyOS
+- Home Assistant ([guide](docs/guide/home-assistant.md))
+  - [x] Sensors, who is home and switching what you allow
+  - [x] The app for Home Assistant OS
+  - [x] The integration, in the Marketplace catalog, with actions from automations and Assist
+  - [x] Thermostat temperature and alarm panels from FamilyOS
 - [ ] Extensions from other authors, with your explicit consent
 - [ ] 1.0: a stable data format and API, with a backward-compatibility promise
 

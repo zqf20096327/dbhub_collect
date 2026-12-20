@@ -15,7 +15,7 @@ Clutch runs queries from ordinary editable buffers, shows results in an interact
 
 ## Quick Start
 
-The fastest way to try Clutch is with SQLite, which uses Emacs 29.1+'s built-in SQLite support and needs no extra package or Java runtime.
+The fastest way to try Clutch is with Emacs’s built-in SQLite support. No separate database driver or Java runtime is needed.
 
 ### 1. Install Clutch
 
@@ -47,7 +47,7 @@ For MySQL, PostgreSQL, MongoDB, Redis, or JDBC, see [Installation Details](#inst
 
 - **In-buffer query execution:** Run a region, statement, or script without leaving your SQL buffer. Supported backends (MySQL, PostgreSQL, JDBC) run queries asynchronously so Emacs stays responsive, with running/finished markers in the fringe or terminal margin.
 - **Interactive result grid:** Page through results or jump to the last page (`M->`), scroll horizontally by column, filter the current page (`/`), sort (`s`), open vertical record views (`RET`), and inspect JSON, XML, or BLOB values (`v`, or optional child-frame previews).
-- **Staged SQL row editing:** Stage inserts, cell edits, and deletes locally, inspect the generated SQL before sending, and submit inside a transaction or savepoint. Edits are allowed only when Clutch can identify a stable source row (see [row-editing boundaries](docs/user-guide.md#row-editing-boundaries)).
+- **Staged SQL row editing:** Stage inserts, cell edits, and deletes locally, inspect the generated SQL before sending, and submit inside a transaction or savepoint. Updates and deletes require a [stable source row](docs/user-guide.md#row-editing-boundaries).
 - **Completion and object browsing:** Complete tables, schemas, and columns (including subqueries and aliases), jump to definitions and DDL (`C-c C-j` / `C-c C-d` / `C-c C-o`), follow foreign keys, and compare table definitions across connections in Ediff ([object workflow](docs/interactive-client.md#compare-table-definitions)).
 - **ER view and manual relations:** Inspect incoming and outgoing foreign keys in an interactive table overview, and record extra relations in a Git-friendly JSON file ([ER guide](docs/interactive-client.md#er-view-clutch-er-mode-key-bindings)).
 - **Query plans:** View PostgreSQL, MySQL, and SQLite execution plans as a tree with per-step cost or `EXPLAIN ANALYZE` timing bars (`E` in `C-c ?`).
@@ -90,7 +90,7 @@ If a configured protocol package is missing, Clutch tells you when you connect.
 
 `nerd-icons` is optional; without it, Clutch falls back to plain text symbols. Availability is checked once per Emacs session, so restart Emacs after installing it.
 
-JDBC backends require Java 17+, `clutch-jdbc-agent.jar` (pinned at 0.2.37 and SHA-256 verified on startup), and the database's JDBC driver jar. Run `M-x clutch-jdbc-ensure-agent` to download the agent and `M-x clutch-jdbc-install-driver` for supported drivers. See the [JDBC backend guide](docs/jdbc-backend.md) for setup and connection examples.
+JDBC backends require Java 17+, `clutch-jdbc-agent.jar` (pinned at 0.2.38 and SHA-256 verified on startup), and the database's JDBC driver jar. Run `M-x clutch-jdbc-ensure-agent` to download the agent and `M-x clutch-jdbc-install-driver` for supported drivers. See the [JDBC backend guide](docs/jdbc-backend.md) for setup and connection examples.
 
 When installing from source checkouts, add Clutch and any native protocol checkouts you use to `load-path`:
 
@@ -107,7 +107,7 @@ Org-Babel integration lives in the separate [ob-clutch](https://github.com/Luciu
 
 ## Requirements
 
-- Emacs 29.1+
+- Emacs 29.1+ and Transient 0.7.0+ (included in Emacs 30+)
 - MySQL 5.6+ / MariaDB 10.11, PostgreSQL 12+, or SQLite for the native SQL backends (`mysql_old_password` is not supported)
 - Java 17+ for JDBC backends
 - `mongodb.el` or `redis.el` for native MongoDB or Redis

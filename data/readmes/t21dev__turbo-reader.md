@@ -6,7 +6,7 @@
 
 **A modern RSS reader that is actually fast and actually small.**
 
-<sub>An installer under 5 MB that opens in under a second and holds 20,000 articles in a 14 MB core process. Rust core, React shell, built with Tauri 2.</sub>
+<sub>A 5-6 MB installer that opens in under a second and holds 20,000 articles in a 14 MB core process. Rust core, React shell, built with Tauri 2.</sub>
 
 <br />
 
@@ -160,18 +160,19 @@ fn geolocation_cannot_survive_sanitising() {
 - Reading mode on `z`: the article alone, with the sidebar and list out of the way
 - Copy link, save as Markdown, save as PDF, QR code to a phone
 - Hide an article, or mark all as read from 1, 3 or 7 days back
-- Keyboard first, with a shortcut sheet on `?`
+- Keyboard first, with a shortcut sheet on `?` and every key changeable in Settings
 - Settings > Storage shows what the library and the webview take on disk, and frees it: compact the database, drop downloaded full articles, delete old read articles (starred and unread stay), or clear the webview cache
 - Checks for a new release at launch and shows it in the title bar (can be switched off), plus a manual check in Settings
 
 **Appearance**
-- Light, dark, paper (a warm, low-contrast page for long reading), or follow the system
+- Light, dark, paper (a warm, low-contrast page for long reading), linen (a crisp, soft light page), nord (cool blue-grey), vampire (deep purple night), or follow the system, each picked from a small preview of itself
 - Seven accent colours, or any colour you pick
-- Comfortable and compact density
+- Four densities: spacious, comfortable, compact and dense (one line per article)
 - Four interface sizes, on `Ctrl` `+` / `-` / `0`
-- Six open-source reading fonts, bundled so they work offline: Geist, [Libron](https://github.com/nicoverbruggen/libron), Literata, Source Serif 4, Merriweather and Atkinson Hyperlegible Next, plus the system serif and a mono. Other scripts and emoji fall back to the system's own fonts
+- Six open-source reading fonts, bundled so they work offline: Geist, [Libron](https://github.com/nicoverbruggen/libron), Literata, Source Serif 4, Merriweather and Atkinson Hyperlegible Next, plus the system serif, a mono, and any font installed on your computer. Other scripts and emoji fall back to the system's own fonts. Font, size, width and direction can also be set per feed
 - Article text size, line width and text direction
 - Animations you can switch off
+- The interface in 13 languages: English, العربية, বাংলা, Deutsch, Ελληνικά, Español, Français, हिन्दी, 日本語, Português (Brasil), اردو, 简体中文 and 繁體中文, following the computer's language by default. Articles stay as written. Translations are drafts that welcome a native speaker's review: see [docs/translating.md](docs/translating.md)
 
 **Feeds**
 - RSS 0.9x, 1.0 and 2.0, Atom, and JSON Feed, detected automatically
@@ -323,7 +324,7 @@ Built with [Tauri](https://tauri.app), [feed-rs](https://github.com/feed-rs/feed
 
 | | |
 | --- | --- |
-| Windows installer | **4.9 MB**, kept under 5 MB |
+| Windows installer | **5-6 MB** |
 | Installed on disk | **12 MB** |
 | Memory, 500 feeds and 20,000 articles | **14 MB** app process, **~270 MB** with the system webview |
 | Refresh 500 feeds from a local test server | **0.2 s** |
@@ -331,9 +332,9 @@ Built with [Tauri](https://tauri.app), [feed-rs](https://github.com/feed-rs/feed
 
 Measured, not estimated, on one Windows machine.
 
-**Size budget.** The Windows installer stays under 5 MB. The reading fonts are
+**Size budget.** The Windows installer stays at 5-6 MB. The reading fonts are
 cut to Latin characters only for that reason, and anything new that would push
-the installer past 5 MB has to make room first.
+the installer past 6 MB has to make room first.
 
 **Where the memory goes.** The Rust process that holds your library, the
 database and the fetcher uses about 14 MB, and that number barely moves as the
@@ -375,6 +376,15 @@ analytics and no telemetry. It connects to other systems only for these:
   computer, or on your network if you allow that, and only with a key you made.
 
 The full policy is in [PRIVACY.md](PRIVACY.md).
+
+## Why aren't the downloads signed?
+
+Code signing costs money every year: Apple charges $99 a year, and Windows certificates usually cost more. Turbo Reader is free, so the downloads on GitHub aren't signed yet. If you'd rather be careful:
+
+- **Windows:** get it from the [Microsoft Store](https://apps.microsoft.com/detail/9NLRTCM38V06). Microsoft signs the Store build and keeps it up to date.
+- **Any download:** check it against the SHA-256 checksums published with each release, or build it from source.
+
+Signed downloads on every platform are the plan. [Supporting the project](#support) helps pay for the certificates.
 
 ## Support
 

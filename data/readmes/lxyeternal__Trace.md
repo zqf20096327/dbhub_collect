@@ -17,10 +17,11 @@
   <a href="#features">Features</a> ·
   <a href="#privacy">Privacy</a> ·
   <a href="#install">Install</a> ·
+  <a href="#command-line">Command line</a> ·
   <a href="#build-from-source">Build from source</a>
 </p>
 
-![A tour of Trace: overview, lanes, timeline, projects, records, focus and reports](docs/tour.gif)
+![A tour of Trace: overview, lanes, timeline, calendar, projects, records, focus and reports](docs/tour.gif)
 
 Trace sits in the menu bar and records which app, window, file and web page is in front of you, and for how long. There are no timers to start and nothing to fill in. At the end of the day it shows where the time went, down to the single file or page.
 
@@ -84,6 +85,14 @@ A week, a month or a year at a glance: a short review in plain sentences of what
 
 Sync is optional and off by default. Turn on **Sync with iCloud** in Settings and Trace keeps its records in a `Trace` folder in iCloud Drive: there is nothing to set up, and every Mac signed in to the same iCloud account that turns it on joins in. Each Mac writes its own records and reads the others'. Any other synced folder (Dropbox, a network drive) works too. Tags and rules are shared, and you can look at all Macs together or one at a time. The files are plain text, so the folder doubles as a backup.
 
+### Your calendar beside your day
+
+Turn on **Show my calendar** and the **Calendar** page puts the plan beside what happened. By day, the 24 hours run from top to bottom: your events on the left, the recorded time on the right, in the colors of your tags. Week, month and year views show the same from further away, and a click on an event tells how the time during it was actually spent. The same events sit as lanes above the day in lanes, so a meeting lines up with what was in front during it.
+
+![The Calendar page by day: the plan on the left, what happened on the right](docs/screenshots/calendar.png)
+
+Trace reads the calendars already set up on your Mac, so iCloud, Google, Outlook or Exchange all work once the account is added in System Settings › Internet Accounts, and changes show up by themselves. You add and edit events in the Calendar app as before; Trace only reads.
+
 ### Made for the Mac
 
 Native SwiftUI, light and dark appearance, English, Simplified Chinese and Russian (switchable without restarting), and launch at login. The menu bar panel shows today's total, the app in front, and what else is going on: a call, sound, windows on screen and apps open out of sight. Closing the window leaves Trace recording in the menu bar.
@@ -99,6 +108,7 @@ Native SwiftUI, light and dark appearance, English, Simplified Chinese and Russi
 ## Privacy
 
 - **Local by default.** Everything is stored in one SQLite file at `~/Library/Application Support/Trace/trace.sqlite`. Trace makes no network connections and has no account.
+- **The calendar is read-only and off by default.** When you turn it on, Trace reads the day's events to show them, stores none of them and never changes a calendar. The accounts are synced by macOS; Trace itself still makes no network connections.
 - **Sync only if you turn it on.** With a sync folder set, your records are also written there as readable files, and whatever syncs that folder carries them. Anyone who can open the folder can read them. Turn sync off and Trace stops writing to it.
 - **No keystrokes, no screenshots.** Trace reads the name of the app in front and, through the macOS Accessibility API, the title, document path and page address of its focused window. Nothing else.
 - **URLs without the sensitive part.** Query strings, fragments and credentials are removed before a URL is stored.
@@ -114,6 +124,58 @@ Requires macOS 14 or later, on Apple silicon or Intel.
 3. Start Trace. It asks for **Accessibility** access (System Settings › Privacy & Security › Accessibility); without it Trace still records which app is in front, but not window titles, file paths or URLs.
 
 Releases are signed with a Developer ID certificate and notarized by Apple, so they open without a security warning.
+
+## Command line
+
+Trace.app contains a small tool, `trace`, that answers questions about your records in a terminal or for a script. It only reads: it cannot change or delete anything, and it works while Trace is running.
+
+Link it into a folder on your `PATH` once:
+
+```bash
+sudo mkdir -p /usr/local/bin
+```
+
+```bash
+sudo ln -sf /Applications/Trace.app/Contents/Helpers/trace /usr/local/bin/trace
+```
+
+| Command | What it prints |
+|---|---|
+| `trace report` | Total time, then time per tag, day, app, project, site and file. |
+| `trace events` | Every record, one per line. `--csv` gives the same file as the app's export. |
+| `trace sessions` | The sessions you started by hand. |
+| `trace tags` | Your tags with their rules and goals. |
+
+A command is about today unless you name a period: `yesterday`, `week`, `month`, `year`, a day such as `2026-12-03`, or `--from 2026-12-01 --to 2026-12-03`. `--tag`, `--app` and `--project` narrow a report or a list of records down. `trace help` lists everything.
+
+```bash
+trace report week
+```
+
+```bash
+trace report month --project Trace --json
+```
+
+```bash
+trace events yesterday --tag Study --csv > study.csv
+```
+
+Add `--json` for output meant for a program. Durations are whole seconds and times carry this Mac's time zone. The top-level `schema` number goes up only when the meaning of an existing field changes, so a script can rely on the fields it reads; new fields may appear at any time. Built-in tags are named in English, and each has a `key` (`dev`, `study`, …) that stays the same if you rename it.
+
+```json
+{
+  "schema" : 1,
+  "from" : "2026-12-03",
+  "to" : "2026-12-03",
+  "total_seconds" : 5400,
+  "tags" : [{ "name" : "Development", "key" : "dev", "seconds" : 3600 }],
+  "apps" : [{ "name" : "Xcode", "bundle_id" : "com.apple.dt.Xcode", "tag" : "Development", "seconds" : 3600 }],
+  "projects" : [{ "name" : "Trace", "seconds" : 3600 }],
+  "sites" : [{ "host" : "example.org", "seconds" : 1800 }],
+  "files" : [{ "path" : "/Users/me/Trace/Store.swift", "seconds" : 3600 }],
+  "days" : [{ "date" : "2026-12-03", "total_seconds" : 5400, "tags" : [] }]
+}
+```
 
 ## Build from source
 
@@ -146,6 +208,7 @@ Useful commands:
 | Tagging | `Sources/TraceCore/Tagging.swift` | Rules match on app, app category, file path, URL or window title. Tags added or removed by hand on a single record override the rules. |
 | Sync | `Sources/TraceCore/SyncEngine.swift` | Each Mac writes one file per day into its own subfolder of the sync folder and reads the other Macs' files, so two Macs never edit the same file. For tags and rules the most recent edit wins. |
 | Analysis | `Sources/TraceCore/Analyzer.swift`, `Insights.swift` | Day summary, sessions, the drill-down outline, lanes, focus, projects, reports, reviews and CSV export. |
+| Command line | `Sources/TraceCore/CommandLineTool.swift`, `Sources/TraceCLI` | The `trace` tool. It opens the database read-only and answers with the same analysis the app uses. |
 | Interface | `Sources/Trace/Views` | SwiftUI. Colours and shared controls live in `Theme.swift`. |
 
 `TraceCore` has no user interface and is covered by unit tests; the app target adds capture and the interface on top of it.

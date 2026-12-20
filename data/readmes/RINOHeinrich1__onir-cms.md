@@ -187,3 +187,14 @@ La licence MIT ne concède aucun droit sur les marques, noms commerciaux ou logo
 
 Les contenus de démonstration et les prompts fournis sont des exemples : adaptez-les à
 votre instance avant une mise en production.
+
+## Branche de challenge — données unifiées
+
+Voir [README-CHALLENGE.md](README-CHALLENGE.md) pour les correctifs de récupération,
+les décisions techniques et les validations restant à exécuter (ADR 0140–0146).
+
+### Contrat de sources conversationnelles
+
+Voir [le guide du lot de challenge](docs/runtime-unifie/SOURCES-CONVERSATIONNELLES.md)
+et [l'ADR 0148](docs/adr/0148-contrat-sources-conversationnelles.md) pour le contrat
+générique, sa configuration et ses limites avant validation.

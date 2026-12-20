@@ -45,6 +45,10 @@ The application is built around traceable findings. Each finding can retain its 
 - Manual `Run now` execution, task pause/resume controls, and scheduler activation handling.
 - Summary, digest, and alert reports with in-app notifications and optional Resend email delivery.
 - Followed entities for companies, people, and topics, with change events and trend analysis.
+- Task editing, delete confirmation, collection assignment, and in-app schedule activation.
+- Collection and entity management (rename, recolor, delete, unfollow).
+- Ask Mode conversation history: resume or delete past conversations.
+- Full-report reader with type filters and deep links from Ask Mode citations.
 - Client-side PDF and CSV export utilities, task filtering, collections, and theme preferences.
 
 ## <a name="architecture"></a>Architecture
@@ -57,7 +61,7 @@ flowchart LR
   PIPE[Research pipeline]
   SRC[Web / RSS / NewsAPI]
   LLM[Groq LLM]
-  DB[(MySQL + Drizzle ORM)]
+  DB[(Turso libSQL + Drizzle ORM)]
   EMAIL[Resend]
   CRON[Heartbeat scheduler]
 
@@ -85,7 +89,7 @@ The application entry point is `server/_core/index.ts`. It registers the Express
 | Server           | Express                                               | `4.21.2`                              |
 | API              | tRPC                                                  | `11.6.0`                              |
 | Validation       | Zod                                                   | `4.1.12`                              |
-| Database         | MySQL through `mysql2`; Drizzle ORM                   | `3.15.0`; `0.44.5`                    |
+| Database         | Turso (libSQL / SQLite) through `@libsql/client`; Drizzle ORM | `latest`; `0.44.5`            |
 | LLM provider     | Groq chat completions                                 | `llama-3.3-70b-versatile`             |
 | Sources          | Web search, RSS, NewsAPI                              | `server/intelis/sources.ts`           |
 | Email            | Resend                                                | Pipeline and notification integration |
@@ -102,7 +106,7 @@ Use Node.js 22 and pnpm. Node.js 22 is the runtime validated by the repository�
 
 | Requirement                              | Purpose                                                                                     |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------- |
-| MySQL-compatible database                | Stores users, tasks, runs, findings, reports, conversations, deliveries, and audit records. |
+| Turso (libSQL) database, provisioned from the Vercel Marketplace | Stores users, tasks, runs, findings, reports, conversations, deliveries, and audit records. |
 | `DATABASE_URL`                           | Database connection URL.                                                                    |
 | `JWT_SECRET`                             | Session signing and verification.                                                           |
 | `GROQ_API_KEY`                           | LLM-backed task analysis, finding analysis, reports, retrieval, and Ask Mode.               |
@@ -140,9 +144,11 @@ The complete template is in `.env.example`. Never commit `.env`, session tokens,
 
 | Variable                    | Required                       | Description                                                                          |
 | --------------------------- | ------------------------------ | ------------------------------------------------------------------------------------ |
-| `DATABASE_URL`              | Yes for database-backed use    | MySQL connection URL consumed by Drizzle.                                            |
+| `DATABASE_URL`              | Yes for database-backed use    | libSQL URL (`libsql://…` for Turso, `file:./local.db` locally).                                            |
 | `JWT_SECRET`                | Yes for authenticated use      | Secret used to sign HS256 session tokens.                                            |
-| `GROQ_API_KEY`              | For LLM-backed features        | Server-side Groq credential.                                                         |
+| `OPENROUTER_API_KEY`        | For LLM-backed features        | Server-side OpenRouter credential; preferred over Groq when set.                     |
+| `OPENROUTER_MODEL`          | Optional                       | OpenRouter model ID; defaults to `meta-llama/llama-3.3-70b-instruct`.                |
+| `GROQ_API_KEY`              | Fallback LLM provider          | Server-side Groq credential, used when no OpenRouter key is set.                     |
 | `NEWS_API_KEY`              | For NewsAPI source use         | NewsAPI credential.                                                                  |
 | `RESEND_API_KEY`            | For email delivery             | Resend credential.                                                                   |
 | `RESEND_FROM_EMAIL`         | For email delivery             | Verified sender address for Resend.                                                  |
@@ -204,10 +210,12 @@ The API is a tRPC router mounted at `/api/trpc`. Protected procedures require a 
 | `intelligence.tasks.activateSchedule`              | Protected mutation       | Creates or enables the production scheduler job.                      |
 | `intelligence.tasks.pause` / `resume`              | Protected mutation       | Pauses or resumes a task and its scheduler job.                       |
 | `intelligence.tasks.runNow`                        | Protected mutation       | Runs the research pipeline immediately.                               |
-| `intelligence.collections.list` / `create`         | Protected query/mutation | Lists or creates research collections.                                |
-| `intelligence.entities.list` / `create` / `toggle` | Protected query/mutation | Manages followed companies, people, and topics.                       |
+| `intelligence.collections.list` / `create` / `update` / `remove` | Protected query/mutation | Lists, creates, edits, or deletes research collections (deleting detaches its tasks and entities). |
+| `intelligence.entities.list` / `create` / `toggle` / `remove` | Protected query/mutation | Manages followed companies, people, and topics.          |
 | `intelligence.reports.list`                        | Protected query          | Lists recent reports owned by the caller.                             |
 | `intelligence.ask.query`                           | Protected mutation       | Answers a question over stored findings and returns citations.        |
+| `intelligence.ask.conversations` / `history`       | Protected query          | Lists saved Ask Mode conversations or returns one conversation's messages. |
+| `intelligence.ask.removeConversation`              | Protected mutation       | Deletes a saved Ask Mode conversation.                                |
 
 ### Scheduled research endpoint
 
@@ -231,13 +239,13 @@ Intelis-Agent/
 ├── shared/                  # Types and constants shared by client and server
 ├── drizzle/                # Drizzle schema and SQL migrations
 ├── patches/                # pnpm patched dependency sources
-├── index.ts                 # Root host entry that imports the Express bootstrap
+├── api/index.js             # Vercel Function entry (re-exports the server bundle)
 ├── package.json             # Scripts and dependency declarations
 ├── pnpm-lock.yaml           # Locked dependency graph
 ├── tsconfig.json            # TypeScript configuration
 ├── vite.config.ts           # Client build configuration
 ├── vitest.config.ts         # Test configuration
-└── vercel.json              # Static asset cache header configuration
+└── vercel.json              # Vercel build, function, rewrite, and cache configuration
 ```
 
 </details>
@@ -258,7 +266,7 @@ The main persisted entities are defined in `drizzle/schema.ts`: users, collectio
 
 ### Current limitations
 
-The repository does not contain a Dockerfile or Docker Compose configuration. The `vercel.json` file defines an asset-cache header but does not provision a database, environment variables, or a scheduler. On hosts without the Manus heartbeat service, tasks may require deployment-specific scheduler integration for autonomous execution; manual runs remain available.
+The repository does not contain a Dockerfile or Docker Compose configuration. `vercel.json` configures the build, function, and routing but does not provision a database or a scheduler. On hosts without the Manus heartbeat service, tasks may require deployment-specific scheduler integration for autonomous execution; manual runs remain available.
 
 ## <a name="testing"></a>Testing
 
@@ -270,7 +278,7 @@ pnpm test
 pnpm build
 ```
 
-The suite uses Vitest and covers client utilities, authentication logout, source collection, contracts, validators, Groq behavior, pipeline progress, email delivery, provider credentials, and intelligence task controls. The default run contains 29 tests; the live Groq, NewsAPI, and Resend checks are skipped when their credentials are not present.
+The suite uses Vitest and covers client utilities, authentication logout, source collection, contracts, validators, Groq behavior, pipeline progress, email delivery, provider credentials, schedule parsing, the scheduled endpoint, intelligence task controls, and collection/entity/conversation management with ownership checks. The default run contains 55 tests (53 run by default); the live Groq, NewsAPI, and Resend checks are skipped when their credentials are not present.
 
 Formatting is available with:
 
@@ -295,7 +303,13 @@ Set the required environment variables before starting the server. Add an extern
 
 ### Vercel
 
-The repository contains `vercel.json` with a long-cache header for `/assets/(.*)`. It does not declare builds, functions, routes, database provisioning, or cron configuration. Verify the selected Vercel runtime and scheduling model before treating a deployment as fully autonomous.
+The repository deploys to Vercel with zero extra configuration:
+
+- `vercel.json` builds the client with `vite build` into `public/` (served as static output from the CDN) and bundles the Express app from `server/_core/vercel.ts` into `server.mjs` with esbuild.
+- `api/index.js` re-exports that bundle as a Vercel Function on the Node.js runtime; `/api/*` is rewritten to it and every other path falls back to `index.html` for client-side routing.
+- Set secrets as Vercel environment variables (`vercel env add NAME production --sensitive`), never in the repository: `OPENROUTER_API_KEY` (or `GROQ_API_KEY`), `JWT_SECRET`, `DATABASE_URL`, and the OAuth variables. LLM keys are only read on the server.
+
+Authenticated features need a reachable Turso database (`DATABASE_URL` plus `TURSO_AUTH_TOKEN`) and an OAuth provider (`OAUTH_SERVER_URL`, `VITE_APP_ID`). Scheduled runs need a scheduler that can call `/api/scheduled/research-run`.
 
 ## <a name="contributing"></a>Contributing
 

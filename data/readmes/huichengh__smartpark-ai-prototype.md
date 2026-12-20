@@ -16,7 +16,7 @@
 
 ## 🔗 在线演示
 
-**<https://smartpark-prototype.app.workbuddy.host/>**
+**<https://smartpark-prototype.app.workbuddy.host/?sharecode=OZRLZ6WAJN>**
 
 打开即用，登录页有三个一键填充的演示账号（密码统一 `Park@2026`）：
 

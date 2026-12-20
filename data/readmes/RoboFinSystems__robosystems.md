@@ -1,10 +1,14 @@
 # RoboSystems
 
-**The open-source knowledge graph for finance.** RoboSystems is an open-source knowledge graph for your company's financial data: the ledger, the bank feeds and the systems around them, on one ontology your AI reads, every number traced to its source. Run it on our platform, or in your own cloud, with the AI inside it.
+![RoboSystems: the open-source knowledge graph for finance. The platform behind the RoboSystems, RoboLedger and RoboInvestor apps](.github/cover.png)
+
+**The open-source knowledge graph for finance.** RoboSystems is the knowledge layer for finance AI: on top of the ledger and documents you already have, with no need to replace your system of record. Your company's financial data, the ledger, the bank feeds and the systems around them, sits on one ontology your AI reads, every number traced to its source. Use it today for free, deploy it in your own cloud, and offer it to your own customers as a service.
+
+**Run it yourself, free:** [on one server](https://robosystems.ai/docs/technical/self-hosting-on-a-server) · [in your AWS account](https://robosystems.ai/docs/technical/bootstrap-guide) · [with open-weight models](https://robosystems.ai/docs/technical/self-hosted-ai-models). Or let us run it: [robosystems.ai](https://robosystems.ai).
 
 Three kinds of graph on one platform: a graph for your company (its books or its portfolio), shared repositories of public data to compare it against (today, 8,000+ SEC filers), and graphs you define yourself from your own schema, loaded from Parquet.
 
-- **Entity graph** (your company's graph): one reporting entity or group. Its books, kept on RoboLedger or read from the ledger it closes in, or its portfolio on RoboInvestor: positions and the reports portfolio companies send.
+- **Entity graph** (your company's graph): one reporting entity or group. Its books, read from the ledger it closes in or kept on RoboLedger, or its portfolio on RoboInvestor: positions and the reports portfolio companies send.
 - **Shared repository**: built by RoboSystems from public sources, kept current, and the same for every subscriber. Today: the SEC repository, to benchmark against public peers, research a company and compare filers.
 - **Generic graph** (your own graphs): your schema, Parquet in, Cypher out.
 
@@ -12,9 +16,9 @@ Your company's graph and the SEC repository share one ontology, labelled in XBRL
 
 [RoboLedger](https://roboledger.ai), the general ledger built on it, is in [roboledger-app](https://github.com/RoboFinSystems/roboledger-app): a full accounting system in its own right, every number traced to the entry. Our own companies' books are kept on it. [RoboInvestor](https://roboinvestor.ai) runs on it too: equity research on public companies, your fund's positions with their terms, and the reports your portfolio companies send, shared from RoboLedger or as a PDF or spreadsheet.
 
-Built by an ex-Workiva principal financial knowledge engineer and inactive CPA. Open source (Apache 2.0 here; MIT on the clients, the shared UI and xbrlkit): you keep the code and the data whatever happens to any vendor, including us.
+Built by a former Workiva principal financial knowledge engineer and inactive CPA. Open source (Apache 2.0 here; MIT on the clients, the shared UI and xbrlkit): you keep the code and the data whatever happens to any vendor, including us.
 
-**Run it yourself:** [on one server](https://robosystems.ai/docs/technical/self-hosting-on-a-server) · [in your AWS account](https://robosystems.ai/docs/technical/bootstrap-guide) · [with open-weight models](https://robosystems.ai/docs/technical/self-hosted-ai-models). Or let us run it: [robosystems.ai](https://robosystems.ai).
+**Want help?** A forward-deployed engineer for finance, from [Harbinger FinLab](https://harbinger.finance): the entry scope sets up a ledger and one other source as a knowledge graph with agent workflows, and larger scopes are scoped on a call and quoted. [What a forward-deployed engineer does](https://harbinger.finance/learn/forward-deployed-engineer-for-finance).
 
 **Every tenant gets their own graph.** A dedicated graph database on its own instance, with a dedicated OLTP schema behind it, never a row-level slice of a shared table. Your schema, your taxonomies, and your calculation structures live in it as artifacts you can read, export, and take with you.
 
@@ -26,7 +30,7 @@ What every graph gets, whichever kind it is:
 - **MCP on every graph**: the graph's URL is an MCP server, with OAuth or an API key
 - **AI Operators**: model-driven executors over the same MCP tools (analyst, author, mapping), run in the background with progress streamed back
 - **Documents and search**: upload, index and search with full-text and semantic search
-- **Subgraphs**: isolated workspaces beside a graph for agent scratch data, development and teams
+- **Subgraphs**: a graph of its own beside the main one that you or your AI client write to directly: a copy of the main graph to work on, or tables you define yourself
 - **Credits for AI only**: Operator calls consume credits by token usage; MCP calls and database operations are free
 - **A web app**: graph management, the query console, schema explorer and billing, in [`robosystems-app`](https://github.com/RoboFinSystems/robosystems-app)
 
@@ -58,11 +62,13 @@ App: [`roboledger-app`](https://github.com/RoboFinSystems/roboledger-app). Opera
 
 ### [RoboInvestor](https://roboinvestor.ai)
 
-A fund's positions with their terms, linked to the businesses that issued them.
+A fund's positions with their terms, linked to the businesses that issued them, and those businesses' reports in the fund's own terms.
 
 - **Portfolios, positions and securities**, with instrument terms (strike price, liquidation preference, vesting)
 - **Cross-graph research**: when a portfolio company on the platform shares a published report, the holding links through to that company's own reported facts
-- **Received reports**: load a report a company sent, from a holon, a compiled model, or rows read out of a PDF or workbook
+- **Received reports**: load a report a company sent, from a holon, a Tavi JSON file, or rows read out of a PDF or workbook
+- **A listed company's filing by ticker**: its published SEC report loaded whole, as filed, with each total checked and a failing one shown
+- **Your own framework**: put each company's report into statement lines, totals and ratios the fund defines, through a mapping a person reviews; record an analyst's adjustments beside it, and walk any number back to the reported figures and the page they came from
 
 App: [`roboinvestor-app`](https://github.com/RoboFinSystems/roboinvestor-app). Operations: [RoboInvestor Operations](https://robosystems.ai/docs/technical/roboinvestor-operations).
 
@@ -92,7 +98,7 @@ To deploy to your own AWS account, fork the repo and run `just bootstrap`: see t
 
 ```bash
 just demo-sec               # NVIDIA's SEC filings through the pipeline
-just demo-roboledger        # a ledger end to end: entries, schedules, a filed FY 2025 report, an AI close
+just demo-roboledger        # a ledger end to end: entries, schedules, a filed annual report, one period left open for an AI close
 just demo-roboinvestor      # from a private holding to its issuer's filed report
 just demo-custom-graph      # your own schema, loaded and queried
 just demo-coffee-roaster    # a synthetic manufacturer
@@ -112,7 +118,7 @@ The [justfile](justfile) has the rest: migrations, graph operations, administrat
 
 ## Architecture
 
-Built on open-source engines (PostgreSQL, LadybugDB, DuckDB, LanceDB, OpenSearch, Valkey): a transactional core, an analytical graph materialized from it, and vector search, with no proprietary database. The ontology, reporting taxonomies and calculation structures are artifacts you own and can take with you: [semantic sovereignty](https://robosystems.ai/blog/semantic-sovereignty).
+Built on open-source engines (PostgreSQL with pgvector, LadybugDB, DuckDB, OpenSearch, Valkey): a transactional core, an analytical graph materialized from it, and vector search, with no proprietary database. The ontology, reporting taxonomies and calculation structures are artifacts you own and can take with you: [semantic sovereignty](https://robosystems.ai/blog/semantic-sovereignty).
 
 **Every isolation primitive keys on `graph_id`, never on an organization.** Two graphs in one organization are separated by the same mechanism as two unrelated customers.
 

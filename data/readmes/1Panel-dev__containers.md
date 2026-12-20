@@ -19,7 +19,7 @@ This repository builds and publishes container images used by 1Panel, covering A
 - `1panel/deepseek-harness`: DeepSeek Harness image maintained by 1Panel with HTTPS access and persistent runtime data
 - `1panel/hermes-agent`: Hermes Agent runtime image maintained by 1Panel with bundled messaging channel dependencies
 - `1panel/openclaw`: OpenClaw runtime image built from official source with 1Panel-oriented customizations
-- `1panel/vllm`: ARM64 vLLM runtimes for two-node DeepSeek V4 Flash and four-node DeepSeek V4.1 Flash on NVIDIA GB10, plus a synced AMD64 DeepSeek 4.1 Flash variant
+- `1panel/vllm`: ARM64 vLLM runtimes for two-node DeepSeek V4 Flash and four-node DeepSeek V4.1 Flash or GLM-5.3-Flash NVFP4 on NVIDIA GB10, plus a synced AMD64 DeepSeek 4.1 Flash variant
 - `1panel/node`: Node.js runtime image
 - `1panel/php`: PHP-FPM runtime images for multiple versions
 - `1panel/java`: Java JDK runtime images based on Eclipse Temurin
@@ -33,7 +33,7 @@ This repository builds and publishes container images used by 1Panel, covering A
 | --- | --- |
 | `deepseek-harness/`, `hermes-agent/`, `openclaw/` | Agent image sources and startup configuration |
 | `node/`, `php/`, `java/` | Language runtime images and version-specific build files |
-| `vllm-gb10-dual-node/`, `comfyui/` | Model inference and generation images and deployment adaptations |
+| `vllm-gb10-dual-node/`, `vllm-gb10-glm53/`, `comfyui/` | Model inference and generation images and deployment adaptations |
 | [database-ha/](database-ha/README.md) | Database replication image sources and supported version mappings |
 | [checks/](checks/README.md) | Source, configuration, patch and container runtime checks |
 | `.github/workflows/`, `.cnb.yml`, `.cnb/` | Build, validation, publication and repository synchronization workflows |
@@ -123,9 +123,19 @@ The build prepares signed Debian archive sources for Buster and Bullseye before 
 
 Publish the image by manually running `Sync vLLM GB10 Four Node Image` with `sourceImageVersion` and `imageVersion`. Inference compatibility must be verified on the target cluster.
 
+### GLM-5.3-Flash NVFP4
+
+The [Dockerfile](vllm-gb10-glm53/Dockerfile) targets `nv-community/GLM-5.3-Flash-NVFP4` on four GB10 nodes. It pins the official `vllm/vllm-openai:v0.35.0` ARM64 image and backports [commit 282749d](https://github.com/vllm-project/vllm/commit/282749d06b53d7c7b00068972b798fc21c285b14) from [vLLM PR #72523](https://github.com/vllm-project/vllm/pull/72523). During MTP prefill, only the last token of each request goes through the layers after attention. The build checks both patched Python files against the SHA-256 hashes from `swr.cn-south-1.myhuaweicloud.com/vllm/vllm/vllm-openai:glm53-aarch`.
+
+Run `Build vLLM GB10 GLM-5.3-Flash Image` manually to publish `1panel/vllm:0.35.0-optimized-for-4-gb10-glm-5.3-flash-nvfp4` for `linux/arm64`. Verify inference on the target cluster before switching the deployment image.
+
 ## ComfyUI
 
-The ComfyUI image supports `linux/amd64` and `linux/arm64` NVIDIA hosts and includes the same pinned PyTorch 2.13.0 CUDA 13.0 stack on both architectures. GPU operation requires a compatible NVIDIA driver (Linux 580.65.06 or newer for the current CUDA stack) and NVIDIA Container Toolkit. Each upstream stable release is published as one multi-platform image under its exact release tag plus a tag without the leading `v` (for example, `1panel/comfyui:v0.33.1` and `1panel/comfyui:0.33.1`). Docker automatically selects the matching architecture.
+The ComfyUI image supports `linux/amd64` and `linux/arm64` NVIDIA hosts and includes the same pinned PyTorch 2.13.0 CUDA 13.0 stack on both architectures. GPU operation requires a compatible NVIDIA driver (Linux 580.65.06 or newer for the current CUDA stack) and NVIDIA Container Toolkit. The release workflow publishes a multi-platform image for the selected stable release, using both the upstream tag and a tag without the leading `v` (for example, `1panel/comfyui:v0.48.0` and `1panel/comfyui:0.48.0`). Docker automatically selects the matching architecture.
+
+If you use `--enable-assets`, **stop ComfyUI and back up the asset database** (default `/data/user/comfyui.db`) before upgrading from v0.33.1 to v0.48.0. The [upstream migration](https://github.com/Comfy-Org/ComfyUI/blob/v0.48.0/alembic_db/versions/0007_record_content_split.py) rebuilds the catalog from files on disk. It preserves the files, but the scan cannot recover manual tags, custom names, user metadata or preview links. The asset system is off by default.
+
+To build the example image locally before running it, use `docker build -t 1panel/comfyui:v0.48.0 comfyui` from the repository root.
 
 Start the container with Docker:
 
@@ -135,12 +145,12 @@ docker run -d \
   --gpus all \
   -p 8188:8188 \
   -v comfyui-data:/data \
-  1panel/comfyui:v0.33.1
+  1panel/comfyui:v0.48.0
 ```
 
 This example exposes port `8188`, stores persistent data in the `comfyui-data` volume, and requests all NVIDIA GPUs. Change the image tag, host port, or volume name directly in the command when needed.
 
-Models, custom nodes, inputs, outputs, user settings, and runtime-installed Python packages are stored under `/data`. ComfyUI-Manager dependencies are included; enable the manager when needed by appending `--enable-manager` to the command.
+Models, custom nodes, inputs, outputs, asset previews, user settings, and runtime-installed Python packages are stored under `/data`. ComfyUI-Manager dependencies are included; enable the manager when needed by appending `--enable-manager` to the command.
 
 For CPU-only operation, omit `--gpus all` and append `--cpu` after the image name. CPU mode works on both architectures but is significantly slower.
 

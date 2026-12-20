@@ -20,7 +20,7 @@
 ### Installation
 
 ```bash
-go get github.com/spandigital/cel2sql/v3
+go get github.com/spandigital/cel2sql/v4
 ```
 
 ### Basic Example
@@ -31,8 +31,8 @@ package main
 import (
     "fmt"
     "cel.dev/cel-go/cel"
-    "github.com/spandigital/cel2sql/v3"
-    "github.com/spandigital/cel2sql/v3/pg"
+    "github.com/spandigital/cel2sql/v4"
+    "github.com/spandigital/cel2sql/v4/pg"
 )
 
 func main() {
@@ -43,22 +43,23 @@ func main() {
         {Name: "active", Type: "boolean"},
     })
 
-    // 2. Create CEL environment
+    // 2. Create CEL environment. The variable is named usr, not user:
+    //    cel2sql rejects SQL reserved words such as user as identifiers.
     env, _ := cel.NewEnv(
         cel.CustomTypeProvider(pg.NewTypeProvider(map[string]pg.Schema{
             "User": userSchema,
         })),
-        cel.Variable("user", cel.ObjectType("User")),
+        cel.Variable("usr", cel.ObjectType("User")),
     )
 
     // 3. Write your filter expression in CEL
-    ast, _ := env.Compile(`user.age >= 18 && user.active`)
+    ast, _ := env.Compile(`usr.age >= 18 && usr.active`)
 
     // 4. Convert to SQL
     sqlWhere, _ := cel2sql.Convert(ast)
 
     fmt.Println(sqlWhere)
-    // Output: user.age >= 18 AND user.active IS TRUE
+    // Output: usr.age >= 18 AND usr.active
 
     // 5. Use in your query
     query := "SELECT * FROM users WHERE " + sqlWhere
@@ -97,7 +98,7 @@ cel2sql supports optional advanced features via functional options:
 import (
     "context"
     "log/slog"
-    "github.com/spandigital/cel2sql/v3"
+    "github.com/spandigital/cel2sql/v4"
 )
 
 // Basic conversion
@@ -139,13 +140,13 @@ cel2sql supports 7 SQL dialects. PostgreSQL is the default; select other dialect
 
 ```go
 import (
-    "github.com/spandigital/cel2sql/v3"
-    "github.com/spandigital/cel2sql/v3/dialect/mysql"
-    "github.com/spandigital/cel2sql/v3/dialect/sqlite"
-    "github.com/spandigital/cel2sql/v3/dialect/duckdb"
-    "github.com/spandigital/cel2sql/v3/dialect/bigquery"
-    "github.com/spandigital/cel2sql/v3/dialect/spark"
-    "github.com/spandigital/cel2sql/v3/dialect/opensearch"
+    "github.com/spandigital/cel2sql/v4"
+    "github.com/spandigital/cel2sql/v4/dialect/mysql"
+    "github.com/spandigital/cel2sql/v4/dialect/sqlite"
+    "github.com/spandigital/cel2sql/v4/dialect/duckdb"
+    "github.com/spandigital/cel2sql/v4/dialect/bigquery"
+    "github.com/spandigital/cel2sql/v4/dialect/spark"
+    "github.com/spandigital/cel2sql/v4/dialect/opensearch"
 )
 
 // PostgreSQL (default - no option needed)
@@ -175,15 +176,45 @@ sql, err := cel2sql.Convert(ast, cel2sql.WithDialect(opensearch.New()))
 | Feature | PostgreSQL | MySQL | SQLite | DuckDB | BigQuery | Spark | OpenSearch |
 |---------|-----------|-------|--------|--------|----------|-------|------------|
 | String concat | `\|\|` | `CONCAT()` | `\|\|` | `\|\|` | `\|\|` | `concat()` | `CONCAT()` |
-| Regex | `~ / ~*` | `REGEXP` | unsupported | `~ / ~*` | `REGEXP_CONTAINS()` | `RLIKE` | `(x REGEXP) = 1` |
-| JSON access | `->>'f'` | `->>'$.f'` | `json_extract()` | `->>'f'` | `JSON_VALUE()` | `get_json_object()` | dot path `a.b.f` |
+| Regex | `~ / ~*` | `REGEXP`; `(?i)` is `REGEXP_LIKE(x, p, 'i')` | unsupported | `regexp_matches()` | `REGEXP_CONTAINS()`, `(?i)` kept in the pattern | `RLIKE` | `(x REGEXP '[\\s\\S]*(?:p)[\\s\\S]*') = 1` (`REGEXP` matches the whole string) |
+| Regex, pattern from a column | `x ~ col` | `x REGEXP col` | unsupported | `regexp_matches(x, col)` | `REGEXP_CONTAINS(x, col)` | `x RLIKE col` | `(x REGEXP CONCAT('[\\s\\S]*(?:', col, ')[\\s\\S]*')) = 1` |
+| JSON access | `->>'f'` | `->>'$.f'`, nested `->>'$.a.f'` | `json_extract()` | `->>'f'`, nested `(x->'a'->>'f')`; parenthesized as an operand&nbsp;[^dj] | `JSON_VALUE()` | `get_json_object()` | dot path `a.b.f` |
+| List concatenation | `\|\|` | `JSON_MERGE_PRESERVE()` | unsupported (no function joins two JSON arrays) | `\|\|` | `\|\|` | `\|\|` | n/a (no list values) |
+| `split()` | `STRING_TO_ARRAY()` | unsupported | unsupported | `STRING_SPLIT()` | `SPLIT()` | `split()` | unsupported |
+| `indexOf()` | `POSITION(x IN s)` | `POSITION(x IN s)` | `INSTR(s, x)` | `POSITION(x IN s)` | `STRPOS(s, x)` | `POSITION(x IN s)` | `POSITION(x IN s)` |
+| `indexOf(x, offset)` | `CASE WHEN POSITION(x IN SUBSTRING(s, offset + 1)) > 0 THEN … + offset - 1 ELSE -1 END`; a literal offset is folded into the position (`SUBSTRING(s, 4)`), one that is not a literal is `CAST(… AS INTEGER)`; an offset at or past the end is -1; a negative literal offset is an error | same, without the cast | same, with `INSTR`, without the cast | same, without the cast | same, with `STRPOS`, without the cast | same, without the cast | same, with `CAST(… AS INT)`, in the sum as well |
+| `reverse()`, `lastIndexOf()` | `REVERSE()` | `REVERSE()` | unsupported | `REVERSE()` | `REVERSE()` | `REVERSE()` | `REVERSE()` |
+| `lastIndexOf(x, offset)` | `CASE WHEN LENGTH(s) > offset AND …` over the prefix `SUBSTRING(s, 1, offset + LENGTH(x))`; a negative literal offset is an error | same, with `CHAR_LENGTH` | unsupported | same | same, with `STRPOS` | same | unsupported (`LENGTH` counts bytes) |
+| `substring()`, `charAt()` bound that is not a literal | `CAST(x AS INTEGER)` (`SUBSTRING` takes `integer`, not `bigint`) | `x` | `x` | `x` | `x` | `x` | `CAST(x AS INT)` |
+| JSON number compared or in arithmetic | `(x->>'k')::numeric` | `(x->>'$.k') + 0` | `(json_extract(x, '$.k')) + 0` | `(x->>'k')::DOUBLE` | `CAST(JSON_VALUE(x, '$.k') AS FLOAT64)` | `(get_json_object(x, '$.k')) + 0` | `(x.k)` |
+| List membership | `= ANY(...)` | `JSON_OVERLAPS(JSON_ARRAY(x), ...)` | `IN (SELECT value FROM json_each(...))` | `= ANY(...)` | `IN UNNEST(...)` | `array_contains()` | `IN (...)` |
 | Arrays | `ARRAY[...]` | JSON arrays | JSON arrays | `[...]` | `[...]` | `array(...)` | `IN (...)` lists only |
-| Array index | 1-indexed | n/a | n/a | 1-indexed | 0-indexed (`OFFSET`) | 0-indexed | n/a |
-| UNNEST | `UNNEST(x)` | `JSON_TABLE(...)` | `json_each(x)` | `UNNEST(x)` | `UNNEST(x)` | `EXPLODE(x)` | nested `EXISTS (SELECT * FROM p.x AS v …)` |
+| Array index | 1-indexed; a literal is parenthesized, `(ARRAY[...])[1]` | n/a | n/a | 1-indexed | 0-indexed (`OFFSET`) | 0-indexed | n/a |
+| UNNEST | `UNNEST(x)` | `JSON_TABLE(... COLUMNS(value TEXT PATH '$'))`; `JSON PATH` for elements read as JSON, such as objects | `json_each(x)` | `UNNEST(x) AS _t(v)`; a JSON array `UNNEST(CAST(x AS VARCHAR[])) AS _t(v)` | `UNNEST(x)` | `EXPLODE(x)` | none: `exists()` only, as a comparison on the field (see the notes below) |
 | Param placeholder&nbsp;[^ph] | `$1, $2` | `?, ?` | `?, ?` | `$1, $2` | `@p1, @p2` | `?, ?` | `?, ?` |
 | Timestamp cast | `TIMESTAMP WITH TIME ZONE` | `DATETIME` | `datetime()` | `TIMESTAMPTZ` | `TIMESTAMP` | `TIMESTAMP` | `TIMESTAMP` |
 | Contains | `POSITION()` | `LOCATE()` | `INSTR()` | `CONTAINS()` | `STRPOS()` | `LOCATE()` | `LOCATE()` |
+| String `size()` | `LENGTH()` | `CHAR_LENGTH()` | `LENGTH()` | `LENGTH()` | `LENGTH()` | `LENGTH()` | unsupported (`LENGTH` counts bytes) |
+| Bytes `size()` | `LENGTH()` | `LENGTH()` | `LENGTH()` | `octet_length()` | `LENGTH()` | `LENGTH()` | `LENGTH()` |
+| Bytes literal in `size()`&nbsp;[^bl] | `'\x…'::bytea` | `X'…'` | `X'…'` | `'\xHH\xHH…'::BLOB` | `b"\ooo…"` | `X'…'` | unsupported |
+| `string(bool)` | `CAST` | `CASE WHEN x THEN 'true' WHEN NOT x THEN 'false' END` | same `CASE` | `CAST` | `CAST` | `CAST` | `CAST` |
+| `getDayOfWeek()` (0 = Sunday) | `EXTRACT(DOW …)` | `DAYOFWEEK(x) - 1` | `strftime('%w', x)` | `EXTRACT(DOW …)` | `EXTRACT(DAYOFWEEK …) - 1` | `dayofweek(x) - 1` | `DAYOFWEEK(x) - 1` |
+| `getSeconds()` (whole seconds) | `FLOOR(EXTRACT(SECOND …))` | `EXTRACT(SECOND …)` | `strftime('%S', x)` | `EXTRACT(SECOND …)` | `EXTRACT(SECOND …)` | `second(x)` | `EXTRACT(SECOND …)` |
+| `getMilliseconds()` (0 to 999) | `FLOOR(EXTRACT(MILLISECONDS …)) % 1000` | `EXTRACT(MICROSECOND …) DIV 1000` | `substr(strftime('%f', x), 4)` | `EXTRACT(MILLISECONDS …) % 1000` | `EXTRACT(MILLISECOND …)` | unsupported | `FLOOR(MICROSECOND(x) / 1000)` |
+| Time zone in `getHours(tz)` etc. | `AT TIME ZONE` | `CONVERT_TZ(x, '+00:00', tz)` | unsupported | `AT TIME ZONE` | `AT TIME ZONE` | `AT TIME ZONE` | unsupported |
 | Index analysis | BTREE, GIN, GIN+trgm | BTREE, FULLTEXT | BTREE | ART | CLUSTERING, SEARCH_INDEX | not supported in v1 | not supported |
+
+[^bl]: A bytes literal is typed only where nothing else gives it a type, which is the operand of
+`size()`; on PostgreSQL and DuckDB an untyped `'\x…'` is text. In a comparison with a bytes column it
+is written untyped, as `data = '\x6162'`. With `ConvertParameterized` it is a bound `[]byte`, cast as
+`$1::bytea` inside `size()` on PostgreSQL.
+
+[^dj]: Before DuckDB 2.0, `->` and `->>` bind more loosely than an operator to their left:
+`age > 30 AND page->>'title' = 'test'` fails and `'test' = page->>'title'` is read as
+`('test' = page)->>'title'`. So on DuckDB a JSON access that is an operand is written
+`(page->>'title')`, except as the left operand of a comparison that is the whole condition or the
+whole of a parenthesized group (`page->>'title' = 'test'`, `NOT (page->>'title' = 'test')`), where
+nothing can precede it.
 
 [^ph]: The default. `WithPlaceholderStyle(PlaceholderQuestion)` emits `?` for any
 dialect — see [Placeholder Style](#placeholder-style).
@@ -191,46 +222,72 @@ dialect — see [Placeholder Style](#placeholder-style).
 #### OpenSearch SQL notes
 
 OpenSearch is a search engine, so its SQL plugin has no array values, no JSON
-functions and no array-building subqueries. The dialect maps what the engine
-can express and returns `ErrUnsupportedDialectFeature` for the rest:
+functions and no array-building subqueries, and it translates the `WHERE`
+condition to a search query. The dialect writes the forms that the
+[conformance suite](https://github.com/SPANDigital/cel2sql-conformance) settled
+on OpenSearch 3.5.0 (its SPEC.md, "OpenSearch"): each runs on the plugin's
+current engine, not its legacy one, and selects the documents CEL selects.
+Anything else returns `ErrUnsupportedDialectFeature`:
 
 - `object` fields are plain dot paths: `p.dims.width > 5` → `p.dims.width > 5`;
-  `has(p.dims.height)` → `p.dims.height IS NOT NULL`.
-- `nested` fields are iterated with `exists`, which becomes the plugin's
-  PartiQL form: `p.variants.exists(v, v.sku == "A")` →
-  `EXISTS (SELECT * FROM p.variants AS v WHERE v.sku = 'A')`. The outer index
-  must be aliased to the CEL variable name (`SELECT … FROM products AS p WHERE …`).
-  The plugin's nested-query handler only accepts `=`, `<>`, `<`, `>`, `LIKE`,
-  `IS NULL`, `AND` and `OR` inside that subquery, so `!`, `!=`, `in` and
-  `matches()` on the nested variable fail at query time; `all()` is rejected at
-  conversion time because it always needs `NOT` in the subquery.
+  `has(p.dims.height)` → `p.dims.height IS NOT NULL`. `has()` on a field of a
+  JSON or map value is rejected: OpenSearch does not index a JSON null, so a
+  null value cannot be told from a missing key.
+- `NOT c` is a `must_not` query, which also selects a document whose field is
+  missing, so negation is pushed down to the leaves: `!(a && b)` →
+  `NOT a OR NOT b` (each pushed further), `!(x == 1)` → `x != 1`, `!(x < 1)` →
+  `x >= 1`, `!(x in ["a", "b"])` → `x != 'a' AND x != 'b'`, `!has(f)` →
+  `f IS NULL`, `!s.startsWith("a")` → `LOCATE('a', s) != 1`. Any other operand
+  of `!` is rejected.
+- Booleans: `b` → `b = true`, `!b` → `b = false`, `b == true` → `b = true`,
+  `b != true` → `NOT b = true` (which, like `IS NOT TRUE`, selects a missing
+  `b`). `IS TRUE` and `IS FALSE` run on the legacy engine only.
+- Of the comprehensions only `exists()` is translated, in three shapes:
+  - over a multi-valued field, one comparison of the element with a constant
+    (`==`, `<`, `<=`, `>`, `>=`) is that comparison on the field, written on the
+    left: `p.tags.exists(t, t == "sale")` → `p.tags = 'sale'`;
+    `!p.tags.exists(t, t == "sale")` → `NOT p.tags = 'sale'`;
+  - over a literal list, the OR of the predicate for each element:
+    `["a", "b"].exists(n, p.name == n)` → `(p.name = 'a' OR p.name = 'b')`;
+  - over a `nested` field or a JSON list of objects, one comparison of a field
+    of the element with a constant:
+    `p.variants.exists(v, v.sku == "A")` → `nested(p.variants.sku, p.variants) = 'A'`.
+
+  `all()`, `exists_one()`, `map()`, `filter()`, a comprehension inside another,
+  and any other predicate (`!=`, two comparisons, a column or string function in
+  the predicate) are rejected, as is `!` of an `exists()` over objects.
+- `startsWith`/`endsWith` are `LOCATE(p, s) = 1` and
+  `LOCATE(REVERSE(q), REVERSE(s)) = 1`: `LIKE` ignores case on OpenSearch.
+- `matches()` becomes `(col REGEXP '[\s\S]*(?:p)[\s\S]*') = 1`: the plugin's
+  `REGEXP` returns an integer and matches the whole string (Java's
+  `Pattern.matches`), so the pattern is wrapped to match any part of it. Java
+  regex is a superset of the safe RE2 subset, and an inline `(?i)` is kept.
+- `size()` of a string and `lastIndexOf()` are rejected: `LENGTH` counts bytes
+  and there is no `CHAR_LENGTH`. A `SUBSTRING` bound that is not a literal is
+  `CAST(x AS INT)`. `format()` is rejected.
+- Unary minus of anything but a number literal is `0 - x`. Timestamp and date
+  arithmetic uses `DATE_ADD` / `DATE_SUB`; day-of-week is 0 for Sunday, as CEL
+  defines it; time-zone arguments to `getHours()` and friends are rejected (no
+  `AT TIME ZONE`).
 - A boolean column used as a predicate is written `col = true`: the plugin
-  silently matches every document for a bare `col` and rejects `NOT col`.
-- `matches()` becomes `(col REGEXP 'p') = 1`, because the plugin's `REGEXP`
-  returns an integer.
-- String functions (`contains`, `size`, `startsWith` on a function result) need
-  a `keyword` field or `fielddata=true`; a plain `text` field raises an error.
-- `exists_one`, `filter`, `map`, `all`, list indexing, `size()` of a list,
-  `split`, `join`, bytes literals and `in` against anything but a literal list
-  are rejected at conversion time.
-- Timestamp arithmetic uses `DATE_ADD` / `DATE_SUB`; day-of-week follows the
-  Monday=0 convention of the other dialects; time-zone arguments to `getHours()`
-  and friends are rejected (no `AT TIME ZONE`).
-- Regex patterns pass through unchanged (Java regex is a superset of the safe
-  RE2 subset), including an inline `(?i)`.
+  silently matches every document for a bare `col`.
+- String functions need a `keyword` field or `fielddata=true`; a plain `text`
+  field raises an error.
+- List indexing, `size()` of a list, `split`, `join`, bytes literals and `in`
+  against anything but a literal list are rejected at conversion time.
 
 ### Per-Dialect Type Providers
 
 Each dialect has its own type provider for mapping database types to CEL types. All providers support both pre-defined schemas (`NewTypeProvider`) and dynamic schema loading (`LoadTableSchema`):
 
 ```go
-import "github.com/spandigital/cel2sql/v3/pg"       // PostgreSQL (pgxpool connection string)
-import "github.com/spandigital/cel2sql/v3/mysql"     // MySQL (*sql.DB)
-import "github.com/spandigital/cel2sql/v3/sqlite"    // SQLite (*sql.DB)
-import "github.com/spandigital/cel2sql/v3/duckdb"    // DuckDB (*sql.DB)
-import "github.com/spandigital/cel2sql/v3/bigquery"  // BigQuery (*bigquery.Client)
-import "github.com/spandigital/cel2sql/v3/spark"     // Spark SQL (*sql.DB; uses DESCRIBE TABLE)
-import "github.com/spandigital/cel2sql/v3/opensearch" // OpenSearch (*opensearchapi.Client; uses GET /<index>/_mapping)
+import "github.com/spandigital/cel2sql/v4/pg"       // PostgreSQL (pgxpool connection string)
+import "github.com/spandigital/cel2sql/v4/mysql"     // MySQL (*sql.DB)
+import "github.com/spandigital/cel2sql/v4/sqlite"    // SQLite (*sql.DB)
+import "github.com/spandigital/cel2sql/v4/duckdb"    // DuckDB (*sql.DB)
+import "github.com/spandigital/cel2sql/v4/bigquery"  // BigQuery (*bigquery.Client)
+import "github.com/spandigital/cel2sql/v4/spark"     // Spark SQL (*sql.DB; uses DESCRIBE TABLE)
+import "github.com/spandigital/cel2sql/v4/opensearch" // OpenSearch (*opensearchapi.Client; uses GET /<index>/_mapping)
 ```
 
 ## Query Analysis and Index Recommendations
@@ -342,7 +399,7 @@ if err != nil {
     log.Fatal(err)
 }
 
-fmt.Println(result.SQL)         // "user.age > $1 AND user.name = $2"
+fmt.Println(result.SQL)         // "usr.age > $1 AND usr.name = $2"
 fmt.Println(result.Parameters)  // [18 "John"]
 
 // Execute with database/sql
@@ -388,16 +445,16 @@ PostgreSQL's query planner optimizes better when it knows boolean and null value
 ### Example Comparison
 
 ```go
-celExpr := `user.age > 18 && user.active == true && user.name == "John"`
+celExpr := `usr.age > 18 && usr.active == true && usr.name == "John"`
 ast, _ := env.Compile(celExpr)
 
 // Non-parameterized (inline values)
 sql, _ := cel2sql.Convert(ast)
-// SQL: user.age > 18 AND user.active IS TRUE AND user.name = 'John'
+// SQL: usr.age > 18 AND usr.active IS TRUE AND usr.name = 'John'
 
 // Parameterized (placeholders + parameters)
 result, _ := cel2sql.ConvertParameterized(ast)
-// SQL: user.age > $1 AND user.active IS TRUE AND user.name = $2
+// SQL: usr.age > $1 AND usr.active IS TRUE AND usr.name = $2
 // Parameters: [18 "John"]
 // Note: TRUE is kept inline for query plan efficiency
 ```
@@ -427,40 +484,40 @@ See the [parameterized example](examples/parameterized/) for a complete working 
 
 ```go
 // CEL: Simple comparison
-user.age > 21 && user.country == "USA"
-// SQL: user.age > 21 AND user.country = 'USA'
+usr.age > 21 && usr.country == "USA"
+// SQL: usr.age > 21 AND usr.country = 'USA'
 ```
 
 ### 2. Text Search
 
 ```go
 // CEL: String operations
-user.email.startsWith("admin") || user.name.contains("John")
-// SQL: user.email LIKE 'admin%' OR POSITION('John' IN user.name) > 0
+usr.email.startsWith("admin") || usr.name.contains("John")
+// SQL: usr.email LIKE 'admin%' ESCAPE E'\\' OR POSITION('John' IN usr.name) > 0
 ```
 
 ### 3. Date Filters
 
 ```go
 // CEL: Date comparisons
-user.created_at > timestamp("2024-01-01T00:00:00Z")
-// SQL: user.created_at > CAST('2024-01-01T00:00:00Z' AS TIMESTAMP WITH TIME ZONE)
+usr.created_at > timestamp("2024-01-01T00:00:00Z")
+// SQL: usr.created_at > CAST('2024-01-01T00:00:00Z' AS TIMESTAMP WITH TIME ZONE)
 ```
 
 ### 4. JSON/JSONB Fields
 
 ```go
 // CEL: JSON field access
-user.preferences.theme == "dark"
-// SQL: user.preferences->>'theme' = 'dark'
+usr.preferences.theme == "dark"
+// SQL: usr.preferences->>'theme' = 'dark'
 ```
 
 ### 5. Array Operations
 
 ```go
 // CEL: Check if all items match
-user.scores.all(s, s >= 60)
-// SQL: NOT EXISTS (SELECT 1 FROM UNNEST(user.scores) AS s WHERE NOT (s >= 60))
+usr.scores.all(s, s >= 60)
+// SQL: NOT EXISTS (SELECT 1 FROM UNNEST(usr.scores) AS s WHERE NOT (s >= 60))
 ```
 
 ### 6. Multi-Dimensional Arrays
@@ -498,15 +555,16 @@ provider.LoadTableSchema(ctx, "products")  // Dimensions detected from schema
 - 🛡️ **[Security Guide](docs/security.md)** - Security features and best practices
 - 📚 **[Operators Reference](docs/operators-reference.md)** - Complete operator list
 - 💡 **[Examples](examples/)** - More code examples
+- ✅ **[Conformance suite](CONTRIBUTING.md#the-conformance-suite)** - The test cases cel2sql shares with its Java, .NET and Python ports
 
 ## Supported Features
 
 | Feature | CEL Example | PostgreSQL SQL |
 |---------|-------------|----------------|
 | Comparisons | `age > 18` | `age > 18` |
-| Logic | `active && verified` | `active IS TRUE AND verified IS TRUE` |
-| Strings | `name.startsWith("A")` | `name LIKE 'A%'` |
-| Lists | `"admin" in roles` | `'admin' IN UNNEST(roles)` |
+| Logic | `active && verified` | `active AND verified` |
+| Strings | `name.startsWith("A")` | `name LIKE 'A%' ESCAPE E'\\'` |
+| Lists | `"admin" in roles` | `'admin' = ANY(roles)` |
 | Multi-Dim Arrays | `size(matrix) > 0` | `COALESCE(ARRAY_LENGTH(matrix, 2), 0) > 0` |
 | JSON | `data.key == "value"` | `data->>'key' = 'value'` |
 | Regex | `email.matches(r".*@test\.com")` | `email ~ '.*@test\.com'` |
@@ -519,7 +577,8 @@ cel2sql automatically converts CEL's RE2 regex patterns to PostgreSQL POSIX rege
 
 **Supported:**
 - ✅ Basic patterns: `.*`, `[a-z]+`, `\d{3}`
-- ✅ Case-insensitive flag: `(?i)pattern` → Uses `~*` operator
+- ✅ Case-insensitive flag: `(?i)pattern` → Uses `~*` operator (`REGEXP_LIKE(x, 'p', 'i')` on MySQL; kept in the pattern on BigQuery and Spark)
+- ✅ A pattern held in a column, `name.matches(pattern)`: passed to the engine unchanged, with the dialect's match operator or function; it cannot be converted or checked
 - ✅ Character classes: `\d`, `\w`, `\s` (converted to POSIX)
 - ✅ Non-capturing groups: `(?:...)` (converted to regular groups)
 
@@ -559,7 +618,7 @@ Load table schemas directly from your database at runtime instead of defining th
 ### PostgreSQL
 
 ```go
-import "github.com/spandigital/cel2sql/v3/pg"
+import "github.com/spandigital/cel2sql/v4/pg"
 
 // PostgreSQL accepts a connection string and manages its own connection pool
 provider, _ := pg.NewTypeProviderWithConnection(ctx, "postgres://user:pass@localhost/db")
@@ -569,7 +628,7 @@ provider.LoadTableSchema(ctx, "users")
 
 env, _ := cel.NewEnv(
     cel.CustomTypeProvider(provider),
-    cel.Variable("user", cel.ObjectType("users")),
+    cel.Variable("usr", cel.ObjectType("users")),
 )
 ```
 
@@ -579,7 +638,7 @@ env, _ := cel.NewEnv(
 import (
     "database/sql"
     _ "github.com/go-sql-driver/mysql"
-    "github.com/spandigital/cel2sql/v3/mysql"
+    "github.com/spandigital/cel2sql/v4/mysql"
 )
 
 // MySQL accepts a *sql.DB — you own the connection
@@ -591,7 +650,7 @@ provider.LoadTableSchema(ctx, "users")
 
 env, _ := cel.NewEnv(
     cel.CustomTypeProvider(provider),
-    cel.Variable("user", cel.ObjectType("users")),
+    cel.Variable("usr", cel.ObjectType("users")),
 )
 
 sql, _ := cel2sql.Convert(ast, cel2sql.WithDialect(mysqlDialect.New()),
@@ -604,7 +663,7 @@ sql, _ := cel2sql.Convert(ast, cel2sql.WithDialect(mysqlDialect.New()),
 import (
     "database/sql"
     _ "modernc.org/sqlite"
-    "github.com/spandigital/cel2sql/v3/sqlite"
+    "github.com/spandigital/cel2sql/v4/sqlite"
 )
 
 db, _ := sql.Open("sqlite", "mydb.sqlite")
@@ -615,7 +674,7 @@ provider.LoadTableSchema(ctx, "users")
 
 env, _ := cel.NewEnv(
     cel.CustomTypeProvider(provider),
-    cel.Variable("user", cel.ObjectType("users")),
+    cel.Variable("usr", cel.ObjectType("users")),
 )
 
 sql, _ := cel2sql.Convert(ast, cel2sql.WithDialect(sqliteDialect.New()),
@@ -627,7 +686,7 @@ sql, _ := cel2sql.Convert(ast, cel2sql.WithDialect(sqliteDialect.New()),
 ```go
 import (
     "database/sql"
-    "github.com/spandigital/cel2sql/v3/duckdb"
+    "github.com/spandigital/cel2sql/v4/duckdb"
 )
 
 // DuckDB accepts *sql.DB — works with any DuckDB driver (requires CGO)
@@ -639,7 +698,7 @@ provider.LoadTableSchema(ctx, "users")
 
 env, _ := cel.NewEnv(
     cel.CustomTypeProvider(provider),
-    cel.Variable("user", cel.ObjectType("users")),
+    cel.Variable("usr", cel.ObjectType("users")),
 )
 
 sql, _ := cel2sql.Convert(ast, cel2sql.WithDialect(duckdbDialect.New()),
@@ -651,7 +710,7 @@ sql, _ := cel2sql.Convert(ast, cel2sql.WithDialect(duckdbDialect.New()),
 ```go
 import (
     "cloud.google.com/go/bigquery"
-    bqprovider "github.com/spandigital/cel2sql/v3/bigquery"
+    bqprovider "github.com/spandigital/cel2sql/v4/bigquery"
 )
 
 // BigQuery uses the BigQuery client API (not database/sql)
@@ -663,7 +722,7 @@ provider.LoadTableSchema(ctx, "users")
 
 env, _ := cel.NewEnv(
     cel.CustomTypeProvider(provider),
-    cel.Variable("user", cel.ObjectType("users")),
+    cel.Variable("usr", cel.ObjectType("users")),
 )
 
 sql, _ := cel2sql.Convert(ast, cel2sql.WithDialect(bigqueryDialect.New()),

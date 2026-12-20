@@ -1,10 +1,10 @@
 {
  "airbytehq/airbyte": {
-  "commit_7d": 39,
-  "commit_90d": 5593,
+  "commit_7d": 99,
+  "commit_90d": 4973,
   "rel_ver": "v2.0.0",
   "rel_pub": "2025-10-15",
-  "rel_days": 427,
+  "rel_days": 431,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -16,7 +16,7 @@
    "GHSA-4j3c-fgvx-xgqq(CVE-2024-38363,high)"
   ],
   "contrib_n": 378,
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "lang": {
    "Python": 47,
    "Kotlin": 43,
@@ -26,9 +26,9 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
    {
@@ -48,8 +48,8 @@
    }
   ],
   "etag": {
-   "release": "W/\"6d845a63d3b23994115b29ee8d1047f7b2377af4aad9493ca9a62d86826cec55\"",
-   "security": "W/\"aca55dc2a69e1a2509740ca277d3d8cd95102c3ac05f6bad52fe69475a990a49\""
+   "release": "W/\"758f5f0226f06524d1a85b1a5b05f797b18caf76aaa8cad5e5b78b22362a20da\"",
+   "security": "W/\"ec8e0f260292145e69de7168e3bf6cafe1c293eb895216b7408bce655364a4ea\""
   },
   "rel_dates": []
  },
@@ -58,7 +58,7 @@
   "commit_90d": 13,
   "rel_ver": "v20.0.6",
   "rel_pub": "2026-09-27",
-  "rel_days": 80,
+  "rel_days": 84,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -88,7 +88,7 @@
   "commit_90d": 0,
   "rel_ver": "latest",
   "rel_pub": "2022-08-06",
-  "rel_days": 1593,
+  "rel_days": 1597,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -118,7 +118,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.2.0-alpha.2",
   "rel_pub": "2024-06-19",
-  "rel_days": 910,
+  "rel_days": 914,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -141,12 +141,12 @@
   }
  },
  "pgdogdev/pgdog": {
-  "commit_7d": 18,
-  "commit_90d": 365,
-  "rel_ver": "v0.1.66",
-  "rel_pub": "2026-11-19",
-  "rel_days": 27,
-  "rel_n90": 8,
+  "commit_7d": 35,
+  "commit_90d": 351,
+  "rel_ver": "v0.1.69",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -154,7 +154,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 81,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "Rust": 86,
    "Python": 3,
@@ -164,11 +164,26 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v0.1.69",
+    "d": "2026-12-18",
+    "n": "- Load balancer now supports configuring fallback behavior when database label is not found in the configuration @meskill\n- **Experimental** Crash recovery for most tasks performed during database resharding, making it resumable @meskill"
+   },
+   {
+    "t": "v0.1.68",
+    "d": "2026-12-10",
+    "n": "* Cross-shard connections wouldn't catch `FATAL` errors sent by Postgres when the connection is being terminated by an admin command @meskill\n* Allow non-ASCII characters in user, database and session parameters @mdacach"
+   },
+   {
+    "t": "v0.1.67",
+    "d": "2026-12-03",
+    "n": "- PgDog will now drop idle connections immediately upon receiving the shutdown signal. This helps with rolling updates & blue/green deployments for databases that are maxed out on available connections. @levkk\n- PgDog now answers empty queries without talking to Postgres (e.g., `;`). This allows for faster application-side connection health checks, removing one network hop @levkk\n- RDS IAM passthrough now correctly validates tokens against the database they were created in multi-database configurations, e.g"
+   },
    {
     "t": "v0.1.66",
     "d": "2026-11-19",
@@ -203,38 +218,23 @@
     "t": "v0.1.60",
     "d": "2026-09-24",
     "n": "## Performance\r\n* 40% faster handling of `SELECT` in sharded queries by removing redundant AST walks @jkaczman \r\n\r\n## Bugs\r\n* 0.0 and -0.0 hashed to the same value, which broke `DISTINCT`, `count()` and other cross-shard functions @MaxFreedomPollard\r\n* `session_replication_role` should be set via `SET` command @levkk \r\n* `interval` type wasn't correctly parsed for some edge cases in cross-shard aggregates @dipeshbabu\r\n* `stddev` / `variance` failed on some `NULL` values in cross-shard aggregates @dipeshbabu"
-   },
-   {
-    "t": "v0.1.59",
-    "d": "2026-09-17",
-    "n": "- Support Postgres foreign keys during resharding by disabling Postgres triggers during replication. This also ensures that triggers on the destination shards don't run, potentially causing double data insertion. @meskill\n- Add `checkout_timeout` metric to OpenMetrics (and OTEL) and admin database (`SHOW STATS`) which shows how many times clients hit the error for a particular pool @levkk\n- Improve performance of resharding copy data phase when using multiple replicas by more fairly distributing workloads b"
-   },
-   {
-    "t": "v0.1.58",
-    "d": "2026-09-10",
-    "n": "- Database-specific TLS configuration (incl. mTLS), allowing different TLS certificates per host in `pgdog.toml` @rlittlefield"
-   },
-   {
-    "t": "v0.1.57",
-    "d": "2026-09-03",
-    "n": "- Add `banned` gauge to OpenMetrics and OTEL indicating which database is currently blocked from reads by the load balancer @ChrisJr404"
    }
   ],
   "etag": {
-   "release": "W/\"affff353528af4789314a69aaff8cbc500baf9d90ec27ccb11689848a20d4f5c\"",
+   "release": "W/\"bfc861a5bf9b9b91ab1822f401b2d5f1f6bf8d053403f6a1625a6614a8716df3\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-18",
+   "2026-12-10",
+   "2026-12-03",
    "2026-11-19",
    "2026-11-12",
    "2026-11-05",
    "2026-11-02",
    "2026-10-16",
    "2026-10-09",
-   "2026-09-24",
-   "2026-09-17",
-   "2026-09-10",
-   "2026-09-03"
+   "2026-09-24"
   ]
  },
  "mgramin/awesome-db-tools": {
@@ -283,7 +283,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.3.2",
   "rel_pub": "2025-01-25",
-  "rel_days": 690,
+  "rel_days": 694,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -305,11 +305,11 @@
   }
  },
  "hoangsonww/Claude-Code-Agent-Monitor": {
-  "commit_90d": 467,
+  "commit_90d": 390,
   "commit_7d": 0,
-  "rel_ver": "v2.5.0",
-  "rel_pub": "2026-11-21",
-  "rel_days": 25,
+  "rel_ver": "v2.5.1",
+  "rel_pub": "2026-12-07",
+  "rel_days": 13,
   "rel_n90": 15,
   "rel_pre": false,
   "rel_none": false,
@@ -325,13 +325,18 @@
    "Shell": 2,
    "CSS": 1
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261129",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v2.5.1",
+    "d": "2026-12-07",
+    "n": "## What's Changed\n* test(client): use jsdom's real Storage when Node 26 hides localStorage by @thiccolasscage in https://github.com/hoangsonww/Claude-Code-Agent-Monitor/pull/418\n* fix(import): read each subagent's tool events once instead of probing per call by @ashtonian in https://github.com/hoangsonww/Claude-Code-Agent-Monitor/pull/416\n* fix(codex): prevent false \"Interrupted\" status for hookless sessions by @tnk4on in https://github.com/hoangsonww/Claude-Code-Agent-Monitor/pull/414\n* fix: support Helm b"
+   },
    {
     "t": "v2.5.0",
     "d": "2026-11-21",
@@ -376,18 +381,14 @@
     "t": "v2.3.0",
     "d": "2026-10-10",
     "n": "## What's Changed\n* docs: add READMEs for undocumented directories by @hoangsonww in https://github.com/hoangsonww/Claude-Code-Agent-Monitor/pull/363\n* docs: make repository README mobile-friendly by @hoangsonww in https://github.com/hoangsonww/Claude-Code-Agent-Monitor/pull/364\n* chore(release): bump version to 2.3.0 by @hoangsonww in https://github.com/hoangsonww/Claude-Code-Agent-Monitor/pull/365\n\n\n**Full Changelog**: https://github.com/hoangsonww/Claude-Code-Agent-Monitor/compare/v2.2.6...v2.3.0"
-   },
-   {
-    "t": "v2.2.6",
-    "d": "2026-10-04",
-    "n": "## What's Changed\n* docs: re-enhance TSDoc + v2.2.6 by @hoangsonww in https://github.com/hoangsonww/Claude-Code-Agent-Monitor/pull/361\n\n\n**Full Changelog**: https://github.com/hoangsonww/Claude-Code-Agent-Monitor/compare/v2.2.5...v2.2.6"
    }
   ],
   "etag": {
-   "release": "W/\"0d71d9f7b3dc60708b640c6447d8f131bbd4b9bdf3c601d239671b3c24f3aeca\"",
+   "release": "W/\"0fdec6c8e570ca7b3e475d9487525e8b5133b542812624ab96414fc1335cee06\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-07",
    "2026-11-21",
    "2026-11-12",
    "2026-10-23",
@@ -401,35 +402,30 @@
    "2026-10-04",
    "2026-09-27",
    "2026-09-24",
-   "2026-09-21",
-   "2026-09-18",
-   "2026-09-13",
-   "2026-09-07",
-   "2026-09-06",
-   "2026-09-01"
+   "2026-09-21"
   ]
  },
  "thelia/thelia": {
-  "commit_90d": 1568,
-  "commit_7d": 46,
-  "rel_ver": "3.4.0",
-  "rel_pub": "2026-11-19",
-  "rel_days": 27,
-  "rel_n90": 17,
+  "commit_90d": 2178,
+  "commit_7d": 276,
+  "rel_ver": "3.4.5",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 23,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 17,
+  "sec_n": 20,
   "sec_worst": "critical",
-  "sec_last": "2026-11-02",
+  "sec_last": "2026-12-18",
   "sec_ids": [
+   "GHSA-h4hm-25x4-rwp9(-,medium)",
+   "GHSA-vjxm-v4jr-64wj(-,high)",
+   "GHSA-2gqc-8grg-8ff4(-,high)",
    "GHSA-g445-rq89-gwjx(-,medium)",
    "GHSA-g996-jgxj-cgh4(-,medium)",
    "GHSA-q679-2j8v-rh79(-,medium)",
    "GHSA-pq5m-7g9w-ppg8(-,medium)",
-   "GHSA-5524-qfxp-33v9(-,critical)",
-   "GHSA-gcgv-f8rf-w2wc(-,medium)",
-   "GHSA-7wrm-pcw6-4g9m(-,high)",
-   "GHSA-cfvv-2jvw-x2hp(-,medium)"
+   "GHSA-5524-qfxp-33v9(-,critical)"
   ],
   "contrib_n": 91,
   "lang": {
@@ -439,17 +435,23 @@
    "Twig": 0,
    "Smarty": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
-   "security": "20261205"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "etag": {
-   "security": "W/\"5092e0e19cfff6a1e9653033ed7fb8fbf92de565351f14eff2f355e0827f16cf\"",
-   "release": "W/\"dcd5d03fb3ae0a55db39a9e10cccf37a3a9d1a74c34de5e2bd116e945d24cfe2\""
+   "security": "W/\"8fca5af494b90a421d0852a1590d9b9f8f291c72f68402d8e278a76d04601f94\"",
+   "release": "W/\"d1df5cd80bd155acc080e37a2b270050ebc6b59953ce0bba338eb62a5d680c40\""
   },
   "rel_dates": [
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-17",
+   "2026-12-14",
+   "2026-12-11",
+   "2026-12-08",
    "2026-11-19",
    "2026-11-09",
    "2026-11-08",
@@ -466,11 +468,39 @@
    "2026-10-06",
    "2026-10-06",
    "2026-10-02",
-   "2026-10-01",
-   "2026-09-16",
-   "2026-08-31"
+   "2026-10-01"
   ],
   "rel_notes": [
+   {
+    "t": "3.4.5",
+    "d": "2026-12-18",
+    "n": "Patch release of the 3.4 line. It ships `setup/update/sql/3.4.5.sql`, which only records the version. Install it together with the default-twig back office 1.4.2.\n\n## Fixed\n\n- The administrator lost-password form answers every login name or e-mail address the same way: it always leads to the confirmation page, and the reset link is only created and mailed when an administrator with an e-mail address matches and the per-administrator limit (`limiter.admin_lost_password`) allows it. An unknown name, an admini"
+   },
+   {
+    "t": "3.3.4",
+    "d": "2026-12-18",
+    "n": "Patch release of the 3.3 line. It brings to 3.3 the two administrator password reset fixes of 3.4.1 and 3.4.3, and lets `bin/install` write the address of the shop. It ships `setup/update/sql/3.3.4.sql`, which sets an empty administrator password renewal token to NULL and records the version. Each statement can be replayed. Update the back-office theme to default-twig 1.3.5 with it: the page that sets a new administrator password is served by the theme.\n\n## Security\n\n- [GHSA-2gqc-8grg-8ff4](https://github.c"
+   },
+   {
+    "t": "3.4.4",
+    "d": "2026-12-17",
+    "n": "Patch release of the 3.4 line. It keeps the thumbnails working with `imagine/imagine` 1.6, stops opening a session for a visitor who only reads pages, and adds the distance of a pickup location to the front API. It ships `setup/update/sql/3.4.4.sql`, which only records the version.\n\n## Fixed\n\n- Thumbnails work again with `imagine/imagine` 1.6 (released on 15 December 2026, allowed by the `^1.3.2` constraint): Imagine now refuses the `animated` option outside GIF and WebP, and every JPEG or PNG thumbnail fai"
+   },
+   {
+    "t": "3.4.3",
+    "d": "2026-12-14",
+    "n": "Patch release of the 3.4 line. It ships `setup/update/sql/3.4.3.sql`, which adds two indexes to the administration log, sets an empty administrator password renewal token to NULL and records the version. Each statement can be replayed.\n\n## Fixed\n\n- The page that sets a new administrator password only accepts a token of the form the core mails (32 lowercase hexadecimal characters), in the core `SessionController` and in the default-twig back office (1.4.1). `setup/update/sql/3.4.3.sql` sets an empty `admin`."
+   },
+   {
+    "t": "3.4.2",
+    "d": "2026-12-11",
+    "n": "Patch release of the 3.4 line. Installs without a lock file stopped on 10 December: the core accepted API Platform 4.3 only, and Composer now refuses every 4.3 release because of security advisories that API Platform fixes in 4.4 only ([#4448](https://github.com/thelia/thelia/issues/4448)). It ships `setup/update/sql/3.4.2.sql`, which records the version.\n\n## Dependencies\n\n- `thelia/core` requires `api-platform/symfony` `^4.4.11` and no longer conflicts with the 4.4 packages. The conflict dated from 3.2: AP"
+   },
+   {
+    "t": "3.4.1",
+    "d": "2026-12-08",
+    "n": "Patch release of the 3.4 line. It stops the e-mails from building their links on a host the shop does not declare, which let a forged request send a password reset link pointing elsewhere, lets `bin/install` write the address of the shop, and seeds two back-office hooks that the combinations tab offers to modules. It ships `setup/update/sql/3.4.1.sql`, which seeds those hooks and records the version.\n\n## Security\n\n- [GHSA-2gqc-8grg-8ff4](https://github.com/thelia/thelia/security/advisories/GHSA-2gqc-8grg-8f"
+   },
    {
     "t": "3.4.0",
     "d": "2026-11-19",
@@ -490,36 +520,6 @@
     "t": "3.3.1",
     "d": "2026-11-02",
     "n": "Security release of the 3.3 line. It closes a way around the guard of the MCP endpoint, tightens the AI layer (limits of anonymous visitors, keys read from the environment, MCP tokens, media in generated HTML, private network, JSON Schema patterns) and stops an empty file field from answering a 500. It ships `setup/update/sql/3.3.1.sql`, which only records the version.\n\n## Security\n\n- [GHSA-g445-rq89-gwjx](https://github.com/thelia/thelia/security/advisories/GHSA-g445-rq89-gwjx) — the guard of the MCP end"
-   },
-   {
-    "t": "3.3.0",
-    "d": "2026-10-29",
-    "n": "- The payment is composed when the order is placed. `OrderPaymentSplitter` splits the total between the instant shares and the provider, rounded to the cent, half up, once (the total and each share), so the parts add up to the total. The cent is fixed at two decimals: currencies with 0 or 3 decimals are not handled. When a provider that is not a `BalanceChargingPaymentModuleInterface` would be left a balance, the core refuses with `PaymentCompositionRefusedException` (409). The check is made twice: first on"
-   },
-   {
-    "t": "3.2.5",
-    "d": "2026-10-28",
-    "n": "- A history line that the database refuses no longer takes the transaction of the caller with it. The line is now written by an INSERT of its own instead of `OrderHistory::save()`, whose rollback made the surrounding transaction impossible to commit, as in `OrderProcessor` when an administrator changes the status of an order through the API; the Propel model events of `order_history` (`propel.pre.save`, `pre.insert`, `post.insert`, `post.save`) are still dispatched around it, so a module listening to them i"
-   },
-   {
-    "t": "3.1.6",
-    "d": "2026-10-27",
-    "n": "Update the core and the setup package, then the database, from the root of the project, and warm the cache up. The project keeps the 3.1 line of the skeleton, so Composer keeps the core on 3.1:"
-   },
-   {
-    "t": "3.2.4",
-    "d": "2026-10-18",
-    "n": "Update the code and the database as `UPDATE.md` describes, from the root of the project, then warm the cache up:"
-   },
-   {
-    "t": "3.1.5",
-    "d": "2026-10-18",
-    "n": "Update the core and the setup package, then the database, from the root of the project, and warm the cache up. The project keeps the 3.1 line of the skeleton, so Composer keeps the core on 3.1:"
-   },
-   {
-    "t": "3.2.3",
-    "d": "2026-10-14",
-    "n": "Update the code and the database as `UPDATE.md` describes, from the root of the project, then warm the cache up:"
    }
   ]
  },
@@ -570,7 +570,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.1",
   "rel_pub": "2020-12-10",
-  "rel_days": 2197,
+  "rel_days": 2201,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -593,7 +593,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.0-beta",
   "rel_pub": "2020-04-06",
-  "rel_days": 2445,
+  "rel_days": 2449,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -614,7 +614,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.38.0",
   "rel_pub": "2026-10-18",
-  "rel_days": 59,
+  "rel_days": 63,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -634,8 +634,8 @@
   }
  },
  "apache/couchdb-docker": {
-  "commit_90d": 2,
-  "commit_7d": 0,
+  "commit_90d": 6,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -647,14 +647,14 @@
    "Dockerfile": 53,
    "Shell": 47
   },
-  "enriched_at": "20261108",
+  "enriched_at": "20261220",
   "etag": {
-   "release": "\"7fa22a6451e8957c336b717a87c2e81f3bf6c1db54faeb553e384e84161143bb\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
   "rel_dates": [],
   "dim_ts": {
-   "commit": "20261108",
-   "release": "20261108"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "rel_n90": 0
  },
@@ -672,11 +672,11 @@
   "enriched_at": "20260927"
  },
  "couchbase/couchbase-lite-core": {
-  "commit_90d": 29,
-  "commit_7d": 1,
+  "commit_90d": 28,
+  "commit_7d": 0,
   "rel_ver": "CBL2.0.0",
   "rel_pub": "2018-04-12",
-  "rel_days": 3170,
+  "rel_days": 3174,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -692,14 +692,14 @@
    "Objective-C++": 1,
    "Shell": 1
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261220",
   "etag": {
-   "release": "W/\"e2b4184c27d068af578d6476844398fb8b6743d9fa39740aa963110af7a43a64\""
+   "release": "W/\"13b40d76d6fe9d4f0e51a0620424f86dfb112a648d25ec421ffc8ea964966f30\""
   },
   "rel_dates": [],
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206"
+   "commit": "20261220",
+   "release": "20261220"
   }
  },
  "ArangoDB-Community/pyArango": {
@@ -707,7 +707,7 @@
   "commit_7d": 0,
   "rel_ver": "2.1.1",
   "rel_pub": "2024-03-25",
-  "rel_days": 996,
+  "rel_days": 1000,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -758,11 +758,11 @@
   "enriched_at": "20260927"
  },
  "bybit-exchange/kaas": {
-  "commit_90d": 49,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v0.1.0-rc.2",
   "rel_pub": "2026-08-17",
-  "rel_days": 121,
+  "rel_days": 125,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -824,12 +824,12 @@
   "enriched_at": "20260927"
  },
  "sunary/sqlize": {
-  "commit_90d": 0,
-  "commit_7d": 0,
-  "rel_ver": "v1.0.0",
-  "rel_pub": "2026-03-01",
-  "rel_days": 290,
-  "rel_n90": 0,
+  "commit_90d": 4,
+  "commit_7d": 4,
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-20",
+  "rel_days": 0,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -840,14 +840,31 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261220",
+  "etag": {
+   "release": "W/\"cbc6f8dae14796c7ef78a0129a19c80bc91d92838af260495850180d15e3ab13\""
+  },
+  "rel_dates": [
+   "2026-12-20"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.0.1",
+    "d": "2026-12-20",
+    "n": "## What's Changed\r\n* clean testcases by @sunary in https://github.com/sunary/sqlize/pull/67\r\n* support sqlserver by @sunary in https://github.com/sunary/sqlize/pull/68\r\n* support sqlize cli by @sunary in https://github.com/sunary/sqlize/pull/69\r\n* goose compatible by @sunary in https://github.com/sunary/sqlize/pull/70\r\n\r\n\r\n**Full Changelog**: https://github.com/sunary/sqlize/compare/v1.0.0...v1.0.1"
+   }
+  ],
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220"
+  }
  },
  "gqcn/gkvdb": {
   "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v2.05",
   "rel_pub": "2018-12-06",
-  "rel_days": 2932,
+  "rel_days": 2936,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -866,7 +883,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.5.1",
   "rel_pub": "2024-12-19",
-  "rel_days": 727,
+  "rel_days": 731,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -939,7 +956,7 @@
  "Uconnect-Technologies/wertik-js": {
   "rel_ver": "3.3.1",
   "rel_pub": "2022-11-11",
-  "rel_days": 1496,
+  "rel_days": 1500,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -988,7 +1005,7 @@
  "denizzzka/dpq2": {
   "rel_ver": "v1.3.0",
   "rel_pub": "2026-06-18",
-  "rel_days": 181,
+  "rel_days": 185,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1073,7 +1090,7 @@
  "Noveum/orbit": {
   "rel_ver": "2026.09.27",
   "rel_pub": "2026-09-27",
-  "rel_days": 80,
+  "rel_days": 84,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -1121,7 +1138,7 @@
  "huaweicloud/huaweicloud-sdk-python": {
   "rel_ver": "v1.0.28",
   "rel_pub": "2021-01-05",
-  "rel_days": 2174,
+  "rel_days": 2175,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1160,7 +1177,7 @@
  "hagan/claudia-statusline": {
   "rel_ver": "v3.2.0",
   "rel_pub": "2026-06-15",
-  "rel_days": 184,
+  "rel_days": 188,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1180,7 +1197,7 @@
  "Rundiz/nested-set": {
   "rel_ver": "1.0.2",
   "rel_pub": "2021-03-03",
-  "rel_days": 2114,
+  "rel_days": 2118,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1242,7 +1259,7 @@
  "Blitzapps/blitz-orm": {
   "rel_ver": "v0.11.1",
   "rel_pub": "2024-09-04",
-  "rel_days": 833,
+  "rel_days": 837,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1277,7 +1294,7 @@
  "YooUp/RS232-Monitor-Database": {
   "rel_ver": "v3",
   "rel_pub": "2021-04-01",
-  "rel_days": 2085,
+  "rel_days": 2089,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1294,7 +1311,7 @@
  "ChivukulaVirinchi/photovault": {
   "rel_ver": "v0.3.1",
   "rel_pub": "2026-07-10",
-  "rel_days": 159,
+  "rel_days": 163,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1315,7 +1332,7 @@
  "aomsir/Jewix-Blog": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2025-06-09",
-  "rel_days": 555,
+  "rel_days": 559,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1336,7 +1353,7 @@
  "LadybugDB/go-ladybug": {
   "rel_ver": "v0.13.1",
   "rel_pub": "2025-12-18",
-  "rel_days": 363,
+  "rel_days": 367,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1371,7 +1388,7 @@
  "axumrs/axum-rs-archived": {
   "rel_ver": "v0.2.3",
   "rel_pub": "2022-09-11",
-  "rel_days": 1557,
+  "rel_days": 1561,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1392,7 +1409,7 @@
  "Sohex/musefs": {
   "rel_ver": "v1.3.0",
   "rel_pub": "2026-08-19",
-  "rel_days": 119,
+  "rel_days": 123,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1424,7 +1441,7 @@
  "contributte/nextras-orm-generator": {
   "rel_ver": "v0.7.1",
   "rel_pub": "2026-01-06",
-  "rel_days": 344,
+  "rel_days": 348,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1499,7 +1516,7 @@
  "kiwicom/pg2avro": {
   "rel_ver": "0.2.2",
   "rel_pub": "2020-01-09",
-  "rel_days": 2533,
+  "rel_days": 2537,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1533,7 +1550,7 @@
  "samuel-oldra/NutriLab": {
   "rel_ver": "2022.07",
   "rel_pub": "2024-06-18",
-  "rel_days": 911,
+  "rel_days": 915,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1566,7 +1583,7 @@
  "andywer/plow": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2021-02-23",
-  "rel_days": 2122,
+  "rel_days": 2126,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1636,7 +1653,7 @@
  "ebenefuenf/quma": {
   "rel_ver": "0.1.0",
   "rel_pub": "2020-08-18",
-  "rel_days": 2311,
+  "rel_days": 2315,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1667,7 +1684,7 @@
  "rajguptaH/MauiCrudUsingApi": {
   "rel_ver": "v2.1.4",
   "rel_pub": "2023-02-05",
-  "rel_days": 1410,
+  "rel_days": 1414,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1773,7 +1790,7 @@
  "KarelWintersky/monolog-pdo-handler": {
   "rel_ver": "0.7",
   "rel_pub": "2025-03-04",
-  "rel_days": 652,
+  "rel_days": 656,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1835,7 +1852,7 @@
  "shiotomo/codecandy": {
   "rel_ver": "v5.0",
   "rel_pub": "2019-02-19",
-  "rel_days": 2857,
+  "rel_days": 2861,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1891,7 +1908,7 @@
  "superfly/litevfs": {
   "rel_ver": "v0.1.1",
   "rel_pub": "2024-04-03",
-  "rel_days": 987,
+  "rel_days": 991,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1916,7 +1933,7 @@
  "SPANDigital/cel2sql": {
   "rel_ver": "v3.10.0",
   "rel_pub": "2026-09-09",
-  "rel_days": 98,
+  "rel_days": 102,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1942,7 +1959,7 @@
  "omigeft/QTChatroom": {
   "rel_ver": "pre-release",
   "rel_pub": "2023-12-28",
-  "rel_days": 1084,
+  "rel_days": 1088,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -2048,7 +2065,7 @@
  "aosasona/migrant": {
   "rel_ver": "1.1.0",
   "rel_pub": "2026-06-14",
-  "rel_days": 185,
+  "rel_days": 189,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2090,7 +2107,7 @@
  "HiK87409/MemeOS": {
   "rel_ver": "1.0.6",
   "rel_pub": "2025-08-19",
-  "rel_days": 484,
+  "rel_days": 488,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2140,7 +2157,7 @@
  "baudsmithstudios/vigil": {
   "rel_ver": "v0.3.1",
   "rel_pub": "2026-05-15",
-  "rel_days": 215,
+  "rel_days": 219,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2165,7 +2182,7 @@
  "akkadotnet/Akka.Persistence.Sql": {
   "rel_ver": "1.5.70",
   "rel_pub": "2026-07-23",
-  "rel_days": 146,
+  "rel_days": 150,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2214,7 +2231,7 @@
  "jltsiren/gbz-base": {
   "rel_ver": "v0.6.2",
   "rel_pub": "2026-09-27",
-  "rel_days": 80,
+  "rel_days": 84,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -2418,7 +2435,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.0.9",
   "rel_pub": "2026-10-16",
-  "rel_days": 64,
+  "rel_days": 65,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3001,7 +3018,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-05-11",
-  "rel_days": 222,
+  "rel_days": 223,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3074,7 +3091,7 @@
  "NotAFlightRisk/token-usage-dashboard": {
   "rel_ver": "1.0.0",
   "rel_pub": "2026-09-09",
-  "rel_days": 98,
+  "rel_days": 102,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3146,7 +3163,7 @@
  "CoderJackZhu/Thingary": {
   "rel_ver": "v0.0.6",
   "rel_pub": "2026-10-13",
-  "rel_days": 64,
+  "rel_days": 68,
   "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
@@ -3215,7 +3232,7 @@
  "nickerhov89/opencrm": {
   "rel_ver": "v0.2.1",
   "rel_pub": "2026-10-13",
-  "rel_days": 64,
+  "rel_days": 68,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3303,7 +3320,7 @@
  "hesedcasa/sdkck": {
   "rel_ver": "v0.37.4",
   "rel_pub": "2026-10-21",
-  "rel_days": 56,
+  "rel_days": 60,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -3422,21 +3439,19 @@
   "rel_n90": 0
  },
  "ChrisVip001/Jeeves": {
-  "commit_90d": 227,
-  "commit_7d": 24,
+  "commit_90d": 6,
+  "commit_7d": 6,
   "etag": {
-   "release": "W/\"bb2a51681eeb06bd4ce98c2e47438fbbdc52783bf74876022474085997b5d400\"",
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
    "security": "\"3d7a2811ccf01dc15e3300f73eb934b5d4743e21a0d2d050c125dadf550233e6\""
   },
-  "rel_ver": "v0.17.0",
+  "rel_ver": null,
   "rel_pub": "2026-11-12",
-  "rel_days": 34,
+  "rel_days": 38,
   "rel_n90": 1,
   "rel_pre": false,
-  "rel_none": false,
-  "rel_dates": [
-   "2026-11-12"
-  ],
+  "rel_none": true,
+  "rel_dates": [],
   "rel_notes": [
    {
     "t": "v0.17.0",
@@ -3456,10 +3471,10 @@
    "Shell": 2,
    "CSS": 2
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261119",
    "contrib": "20261119",
    "lang": "20261119"
@@ -3643,7 +3658,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "rel_days": 23,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3683,8 +3698,8 @@
   },
   "rel_ver": "v5.0.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
-  "rel_n90": 23,
+  "rel_days": 23,
+  "rel_n90": 22,
   "rel_pre": false,
   "rel_none": false,
   "rel_dates": [
@@ -3976,5 +3991,236 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "TheDegenerateDev5150/nfsw_flutter_ai_chat_master": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Dart": 89,
+   "C++": 7,
+   "CMake": 4,
+   "HTML": 0,
+   "C": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "muimsd/tilefeed": {
+  "etag": {
+   "release": "W/\"642417139ebb2c95a53b1a31fd16bf8747112b2516c54b860b4b3cba227e7aa1\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.14.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 4,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-16",
+   "2026-11-11",
+   "2026-11-10",
+   "2026-11-10",
+   "2026-11-10",
+   "2026-11-06",
+   "2026-11-06"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.14.0",
+    "d": "2026-12-16",
+    "n": "## What's Changed\n* Render tiles on demand from PostGIS by @muimsd in https://github.com/muimsd/tilefeed/pull/40\n* Regenerate a source when its watched files change by @muimsd in https://github.com/muimsd/tilefeed/pull/41\n* Use the spatial index in per-tile queries (25–100× faster native generation) by @muimsd in https://github.com/muimsd/tilefeed/pull/42\n* Thin native tiles at low zooms like Tippecanoe (largest tile 2.4 MB → 53 KB) by @muimsd in https://github.com/muimsd/tilefeed/pull/43\n* Release v0."
+   },
+   {
+    "t": "v0.13.1",
+    "d": "2026-11-11",
+    "n": "## What's Changed\n* Build TileJSON tile URLs from the address the client used by @muimsd in https://github.com/muimsd/tilefeed/pull/37\n* Move the TileJSON URL entries to Unreleased by @muimsd in https://github.com/muimsd/tilefeed/pull/38\n* Release v0.13.1 by @muimsd in https://github.com/muimsd/tilefeed/pull/39\n\n\n**Full Changelog**: https://github.com/muimsd/tilefeed/compare/v0.13.0...v0.13.1"
+   },
+   {
+    "t": "v0.13.0",
+    "d": "2026-11-10",
+    "n": "## What's Changed\n* Add [updates] listen = false: serve without LISTEN by @muimsd in https://github.com/muimsd/tilefeed/pull/35\n* Release v0.13.0 by @muimsd in https://github.com/muimsd/tilefeed/pull/36\n\n\n**Full Changelog**: https://github.com/muimsd/tilefeed/compare/v0.12.0...v0.13.0"
+   },
+   {
+    "t": "v0.12.0",
+    "d": "2026-11-10",
+    "n": "## What's Changed\n* Add a map preview at / and TileJSON bounds/center by @muimsd in https://github.com/muimsd/tilefeed/pull/32\n* Look up a batch's changed features in one query per layer by @muimsd in https://github.com/muimsd/tilefeed/pull/33\n* Release v0.12.0 by @muimsd in https://github.com/muimsd/tilefeed/pull/34\n\n\n**Full Changelog**: https://github.com/muimsd/tilefeed/compare/v0.11.1...v0.12.0"
+   },
+   {
+    "t": "v0.11.1",
+    "d": "2026-11-10",
+    "n": "## What's Changed\n* Add PostGIS integration tests and a CI job that runs them by @muimsd in https://github.com/muimsd/tilefeed/pull/27\n* Bring the webhook + SSE demo up to date with tilefeed serve by @muimsd in https://github.com/muimsd/tilefeed/pull/28\n* Make `srid` work for geometries stored without an SRID by @muimsd in https://github.com/muimsd/tilefeed/pull/29\n* Lint tests, examples and dead code in CI; remove the old shell suite by @muimsd in https://github.com/muimsd/tilefeed/pull/30\n* Release v0.11."
+   },
+   {
+    "t": "v0.11.0",
+    "d": "2026-11-06",
+    "n": "## What's Changed\n* Send SSE updates only to clients whose viewport they change by @muimsd in https://github.com/muimsd/tilefeed/pull/23\n* Document the recent changes across README and docs by @muimsd in https://github.com/muimsd/tilefeed/pull/24\n* Fix layers without `properties` (SELECT * with no tables) by @muimsd in https://github.com/muimsd/tilefeed/pull/25\n* Release v0.11.0 by @muimsd in https://github.com/muimsd/tilefeed/pull/26\n\n\n**Full Changelog**: https://github.com/muimsd/tilefeed/compare/v0.10.0."
+   },
+   {
+    "t": "v0.10.0",
+    "d": "2026-11-06",
+    "n": "* Add PostgreSQL TLS, quadtree native generation, and label_point_method by @muimsd in https://github.com/muimsd/tilefeed/pull/17"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 95,
+   "HTML": 2,
+   "Shell": 2,
+   "PLpgSQL": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "mrrifat/Zinq-Mail": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 95,
+   "JavaScript": 4,
+   "Python": 1,
+   "CSS": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "arsamsarabi/homa": {
+  "etag": {
+   "release": "W/\"b2659a7a557ddc20a5d2c158b9c4da6c18d2cc10a1b3dd90345c647044900757\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.6.2",
+  "rel_pub": "2026-12-15",
+  "rel_days": 5,
+  "rel_n90": 13,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-15",
+   "2026-12-15",
+   "2026-12-14",
+   "2026-12-06",
+   "2026-12-06",
+   "2026-12-05",
+   "2026-12-05",
+   "2026-12-05",
+   "2026-12-04",
+   "2026-12-04",
+   "2026-11-27",
+   "2026-11-22",
+   "2026-11-22"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.6.2",
+    "d": "2026-12-15",
+    "n": "While the app loads, a Homa light or dark splash plays instead of a blank screen.\n\n---\n\nImage: `ghcr.io/arsamsarabi/homa:1.6.2` (`sha256:35ee4fa5ace67ab395dd4976ad09107c6d9fa0e9a2f520573afed6f158d8efa5`), for linux/amd64 and linux/arm64, signed with cosign. Upgrade steps: [Operations](https://github.com/arsamsarabi/homa/blob/v1.6.2/docs/self-hosting/operations.md#upgrades)."
+   },
+   {
+    "t": "v1.6.1",
+    "d": "2026-12-15",
+    "n": "Image: `ghcr.io/arsamsarabi/homa:1.6.1` (`sha256:29b28436768a9e003ffb857d864f9813eebdbc75e351a209f3334db9925d3840`), for linux/amd64 and linux/arm64, signed with cosign. Upgrade steps: [Operations](https://github.com/arsamsarabi/homa/blob/v1.6.1/docs/self-hosting/operations.md#upgrades)."
+   },
+   {
+    "t": "v1.6.0",
+    "d": "2026-12-14",
+    "n": "Image: `ghcr.io/arsamsarabi/homa:1.6.0` (`sha256:2874bdb2e61adfcad7b702caaedb28b9fe18438a1b5cbf5335a239fac2617db4`), for linux/amd64 and linux/arm64, signed with cosign. Upgrade steps: [Operations](https://github.com/arsamsarabi/homa/blob/v1.6.0/docs/self-hosting/operations.md#upgrades)."
+   },
+   {
+    "t": "v1.5.0",
+    "d": "2026-12-06",
+    "n": "Date fields have a calendar button that picks the date in your second calendar, such as Jalali, Hebrew, Indian or Korean, with the Gregorian day under each day (#180).\n\nThe one-click templates for TrueNAS, CasaOS, Umbrel and YunoHost install 1.4.0 (Unraid already follows `latest`).\n\n---\n\nImage: `ghcr.io/arsamsarabi/homa:1.5.0` (`sha256:0e58438eba5c29a519f08f2c9ef9378eb7b7bbff908ea51bc7f503d036bc80ad`), for linux/amd64 and linux/arm64, signed with cosign. Upgrade steps: [Operations](https://github.com/arsams"
+   },
+   {
+    "t": "v1.4.0",
+    "d": "2026-12-06",
+    "n": "Image: `ghcr.io/arsamsarabi/homa:1.4.0` (`sha256:7d009be11db238c2d4ea42b2c14d0f67db145575da389de36c6cffb7f357d9d9`), for linux/amd64 and linux/arm64, signed with cosign. Upgrade steps: [Operations](https://github.com/arsamsarabi/homa/blob/v1.4.0/docs/self-hosting/operations.md#upgrades)."
+   },
+   {
+    "t": "v1.3.0",
+    "d": "2026-12-05",
+    "n": "Image: `ghcr.io/arsamsarabi/homa:1.3.0` (`sha256:7a58e646674776d4d1208bff86a4fedea61892f40f01073db959537c98ba86c9`), for linux/amd64 and linux/arm64, signed with cosign. Upgrade steps: [Operations](https://github.com/arsamsarabi/homa/blob/v1.3.0/docs/self-hosting/operations.md#upgrades)."
+   },
+   {
+    "t": "v1.2.0",
+    "d": "2026-12-05",
+    "n": "The Admin page has a footer with the running version. When a newer Homa release is out, a badge there (**Patch**, **New features**, **Major** or **Breaking**) opens its release notes. The server checks GitHub at most every 6 hours; `HOMA_UPDATE_CHECK=false` turns it off.\n\n**Plan your tasks** moved from the calendar toolbar and the Tasks page into the account menu.\n\nThe one-click templates for TrueNAS, CasaOS, Umbrel and YunoHost install 1.1.0 (Unraid already follows `latest`).\n\n---\n\nImage: `ghcr.io/arsamsar"
+   },
+   {
+    "t": "v1.1.0",
+    "d": "2026-12-05",
+    "n": "New accounts get a short step-by-step welcome instead of one long settings page: **You** (home time zone, first day of the week and second calendar), **Sharing** (who sees when you're busy, with free/busy suggested) and **Calendars**, where you can connect the calendars you already use or choose **Skip for now**. The admin gets the same steps at the end of first-run setup, so setup and onboarding ask the same questions in the same words. Working days, the default reminder and shortcut hints keep their defau"
+   },
+   {
+    "t": "v1.0.0",
+    "d": "2026-12-04",
+    "n": "The first stable release. It includes everything in [1.0.0-rc.1](https://github.com/arsamsarabi/homa/releases/tag/v1.0.0-rc.1), plus:\n\nTasks, Routines, Polls and Booking moved from icons in the top bar into the account menu, under **Go to**. The menu now starts with your name and email, marks the page you're on, and switches the theme and the language with two toggles. Every form opens in the same side panel (full screen on phones), with an icon and title at the top and Cancel and the main action at the bot"
+   },
+   {
+    "t": "v1.0.0-rc.1",
+    "d": "2026-12-04",
+    "n": "Sharing follow-ups. Events show who added them, as \"Added by {name}\" on the event block, the read-only card and the editor, when that's someone other than you (older, synced and imported events don't say). You can pick your own color for a calendar shared with you under Settings → Calendars, and only you see it. People who sign up from your invite join your \"Invited\" circle, which is created when needed. Migration `0020_shared_calendar_followups` adds `events.created_by_user_id` and `shared_calendar_prefs"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 98,
+   "CSS": 1,
+   "PLpgSQL": 0,
+   "Shell": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

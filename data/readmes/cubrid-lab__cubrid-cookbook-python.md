@@ -15,6 +15,10 @@
 ![sqlalchemy-cubrid](https://img.shields.io/badge/sqlalchemy--cubrid-%E2%89%A51.0-blue)
 ![status](https://img.shields.io/badge/status-active%20development-yellow)
 
+[![2026 Open Source Developer Contest - Bronze Award](https://img.shields.io/badge/2026_Open_Source_Developer_Contest-Bronze_Award-93602F?style=flat)](https://www.oss.kr/pages/10/4716)
+
+Part of the CUBRID Lab Python ecosystem, recognized with the Bronze Award at Korea's 2026 Open Source Developer Contest.
+
 ---
 
 <a href="docs/demo-agent-state.gif"><img src="docs/demo-agent-state.png" alt="AI agent state management demo, last frame of the recording" width="100%"/></a>
@@ -35,6 +39,30 @@ shows `commit`, `rollback` and cleanup, before any framework.
 | **Migrate from Java** | [`migration/java-to-python/`](migration/java-to-python/) | 30 min |
 | **Move from the CUBRIDdb driver to pycubrid** | [`migration/cubriddb-to-pycubrid/`](migration/cubriddb-to-pycubrid/) | 20 min |
 | **Build a production API** | [`templates/api-service-fastapi/`](templates/api-service-fastapi/) | 15 min |
+
+### Find a recipe by task
+
+Start the shared CUBRID lab container with `make docker-up` unless a row starts
+its own stack. Most recipes ship a `requirements.txt`; install it before the run
+command (`python -m pip install -r <recipe>/requirements.txt`), or the first import
+fails. The performance recipes and `fundamentals/parameterized-queries` have none:
+follow the install step in their own README. The test commands also need pytest
+(`python -m pip install pytest`), and their
+`CUBRID_TEST_URL` must name a separate, disposable database, never the shared lab
+database that the run command writes to: those suites drop and recreate the
+recipe's tables. Run commands from the repository root or the directory shown, and see
+[the support matrix](SUPPORT_MATRIX.md#recipe-coverage) for the full validation
+scope.
+
+| Task | Run | Inspect afterward | Validation |
+|------|-----|-------------------|------------|
+| **Reserve inventory with expiry** — [Flask inventory reservation](templates/flask/11-inventory-reservation/) | `python templates/flask/11-inventory-reservation/run.py`, then call `/items`, `/reservations` and `/sweeps/expire`; tests: `CUBRID_TEST_URL=... python -m pytest templates/flask/11-inventory-reservation/tests -v` (the suite drops the recipe's tables before and after each test, so point `CUBRID_TEST_URL` at a disposable database, not the shared lab) | Inventory and reservation rows, the optimistic `version` changes, and released expired reservations | Flask recipe pytest suite (CI: 11.4 on `main`, daily and touched PRs; 11.2 + 11.4 weekly) |
+| **Build a multi-step API workflow** — [FastAPI saga](templates/api-service-fastapi/recipes/09-saga/) | `cd templates/api-service-fastapi/recipes/09-saga && uvicorn main:app --reload` (the app creates its tables at startup); seed an inventory item and a payment account (`POST /inventory-items`, `POST /payment-accounts`), create an order, then `POST /orders/{order_key}/execute` and `GET /orders/{order_key}/steps` | Order state, each step result, and compensation or recovery after a failure | FastAPI recipe pytest suite (CI: 11.4 on `main`, daily and touched PRs; 11.2 + 11.4 weekly) |
+| **Batch and report data** — [Pandas batch ETL](templates/batch-etl/) | Run `python templates/batch-etl/00_seed_data.py`, then `01_read_data.py` through `04_etl_pipeline.py` in the same directory | Console summaries plus the `cookbook_sales_cleaned` and `cookbook_sales_summary` tables | Golden-backed; `make verify` in CI on 11.2 + 11.4 |
+| **Run background work** — [Celery async worker](templates/async-worker/) | `python templates/async-worker/run_tasks.py --standalone` without Redis, or start Redis and a worker and run it normally; tests: `CUBRID_TEST_URL=... python -m pytest templates/async-worker/tests -v` (`CUBRID_TEST_URL` must name a dedicated, empty database with no `cookbook_*` tables; the suite stops if the standalone run's tables are already there) | `cookbook_jobs` states, JSON results, reports and email logs | Database tasks: live pytest (CI: 11.4 on `main`, daily and touched PRs; 11.2 + 11.4 weekly); broker/worker manual |
+| **Ask questions about documents** — [Local RAG](templates/rag/) | Stop the shared lab first (`make docker-down` from the repository root): the RAG stack publishes its CUBRID on the same `127.0.0.1:33000`. Then follow the [RAG README](templates/rag/README.md): start its own Compose stack, pull both Ollama models, run `python templates/rag/ingest.py`, then start the API and `POST /ask` | The answer and its numbered `sample://` citations resolved from CUBRID text and Qdrant vectors | Offline pytest in `make test`; the full CUBRID 11.4 + Qdrant + Ollama stack is manual, not CI, and not verified on 11.2 |
+| **Migrate to Python** — [Java to Python](migration/java-to-python/) or [CUBRIDdb to pycubrid](migration/cubriddb-to-pycubrid/) | Run the numbered scripts in either guide, for example `python migration/java-to-python/01_connection.py` | Side-by-side Java/Python code and the matching `expected/` output | Golden-backed; `make verify` in CI on 11.2 + 11.4 |
+| **Load data in bulk** — [Bulk insert](performance/bulk-insert/) | `python performance/bulk-insert/benchmark.py` after starting the lab | Per-strategy throughput and stored row counts; the benchmark drops its own `cookbook_bulk_test` table | Live benchmark in `make verify` (CI: 11.4 on `main`/daily, 11.2 + 11.4 weekly); offline ownership tests live in `tests/test_bulk_insert_benchmark.py` and run with pytest |
 
 ---
 
@@ -90,6 +118,10 @@ Copy-and-customize starting points for real applications:
 | [`rag/`](templates/rag/) | Local RAG: CUBRID source text + Qdrant vectors + Ollama embeddings/LLM (offline unit tests; manual full-stack run) |
 | [`dashboard/`](templates/dashboard/) | Interactive dashboard with Streamlit |
 
+The [AI agent loop](templates/ai-agent/README.md) probes its current database
+connection with `SELECT 1` before reporting `Connection OK`; failed probes and
+unsupported tools are recorded as failed tool calls.
+
 <a href="docs/demo-dashboard.gif"><img src="docs/demo-dashboard.png" alt="Streamlit dashboard template showing CUBRID rows after docker compose up, last frame of the recording" width="100%"/></a>
 
 <sub>▶ [Play the recording](docs/demo-dashboard.gif) (animated GIF, 12 seconds)</sub>
@@ -101,7 +133,7 @@ Benchmark-backed optimization patterns:
 | Pattern | Impact |
 |---------|--------|
 | [Fetch optimization](performance/fetch-optimization/) | `fetchall()` vs `fetchone()`, column selection and server-side pagination |
-| [Bulk insert](performance/bulk-insert/) | batch your COMMITs (~28 → ~1,279 rows/s, pycubrid 1.10.0); benchmark preserves existing tables |
+| [Bulk insert](performance/bulk-insert/) | batch your COMMITs (~28 → ~1,279 rows/s, pycubrid 1.10.0); benchmark preserves existing tables and checks stored rows |
 | [Connection pooling](performance/connection-pooling/) | reuse connections (~5.9 ms vs ~0.8 ms per query, pycubrid 1.10.0) |
 
 ### Pitfalls
@@ -121,7 +153,7 @@ Step-by-step reference for every core operation:
 | [Error handling](fundamentals/error-handling/) | Exception types, retry patterns (`05_error_handling.py` redirects to `fundamentals/pycubrid/05_error_handling.py`) |
 | [LOB handling](fundamentals/lob-handling/) | BLOB/CLOB operations (redirect to `fundamentals/pycubrid/06_lob.py`) |
 | [ORM basics](fundamentals/orm-basics/) | SQLAlchemy engine, core, ORM, relationships |
-| [pycubrid driver](fundamentals/pycubrid/) | 22 DB-API recipes: cursors and memory measurement, window functions, recursive CTEs, pagination, timezone/ENUM types |
+| [pycubrid driver](fundamentals/pycubrid/) | 22 DB-API recipes: MERGE with existing-table protection, cursors and memory measurement, window functions, recursive CTEs, pagination, timezone/ENUM types |
 | [SQLAlchemy recipes](fundamentals/sqlalchemy/) | 7 recipes including SET/MULTISET/SEQUENCE collection types |
 | [Pandas](fundamentals/pandas/) | 6 recipes: read_sql, chunked reads, to_sql load patterns |
 | [Async I/O](fundamentals/async/) | pycubrid.aio and SQLAlchemy async engine |

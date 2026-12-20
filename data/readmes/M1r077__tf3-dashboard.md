@@ -7,7 +7,7 @@ the game stays full screen.
 
 Everything runs locally on your PC. Nothing leaves your computer. No account, no installation, no admin rights.
 
-**Get it:** mod [on mod.io](https://mod.io/g/transportfever3/m/second-screen-dashboard) · companion program on the [Releases](https://github.com/M1r077/tf3-dashboard/releases/latest) page (Windows and Linux).
+**Get it:** mod [on mod.io](https://mod.io/g/transportfever3/m/second-screen-dashboard) · companion program on the [Releases](https://github.com/M1r077/tf3-dashboard/releases/latest) page (Windows, Linux and macOS).
 
 ![Overview](mod/tf3_dashboard_export/_metadata/0.png)
 
@@ -36,7 +36,7 @@ Two halves:
 | Part | Where | What it does |
 |---|---|---|
 | **Mod `Second Screen Dashboard`** | [mod.io](https://mod.io/g/transportfever3/m/second-screen-dashboard) (in-game Mod Hub) or `mod/` in this repo | A Lua game script that writes a snapshot of the game state to `<userdata>/heightmaps/tf3dash_live.lua` every few seconds, and (if you enable it) executes commands written to `cmd.lua`. Uses only the official TF3 scripting API. Never modifies the savegame. |
-| **Companion program (this repo)** | Your PC, Windows or Linux | `collector.py` watches `tf3dash_live.lua` / `tf3dash_slow_*.lua` and stores the history in a local SQLite database; `server.py` serves the dashboard at `http://127.0.0.1:8765/` in your browser. Python standard library only — the Windows release zip ships a bundled Python, Linux uses the system Python (3.10+); nothing to install. |
+| **Companion program (this repo)** | Your computer: Windows, Linux or macOS | `collector.py` watches `tf3dash_live.lua` / `tf3dash_slow_*.lua` and stores the history in a local SQLite database; `server.py` serves the dashboard at `http://127.0.0.1:8765/` in your browser. Python standard library only — the Windows release zip ships a bundled Python, Linux uses the system Python (3.10+), macOS needs Python 3.10+ installed once (see below); nothing else to install. |
 
 The mod alone does nothing visible; the companion alone has nothing to show. mod.io cannot distribute programs,
 which is why the companion lives here.
@@ -120,7 +120,7 @@ the terrain files (`tf3dash_height_*`, ~1 MB each) once it has the relief, and r
 `towns_industries` and `dashboard_export`. The mod removes its old `towns_industries` files at start too.
 
 Running from source instead of the release archive: you need Python 3.10+ on the PATH (Windows:
-`winget install Python.Python.3.12`; Linux: the distribution's `python3`). No pip, no venv, no packages.
+`winget install Python.Python.3.14`; Linux: the distribution's `python3`; macOS: see Install on macOS). No pip, no venv, no packages.
 
 ### Remote control (optional)
 
@@ -130,13 +130,53 @@ editor on each line).
 Every command does exactly what the matching click in the game does; nothing is ever bought, sold or demolished,
 and no route is changed. The channel is a local file (`tf3dash_cmd.lua`) read by the mod four times a second.
 
+## Install on macOS
+
+For the macOS version of the game. The companion is the same program as on Linux; it needs Python 3.10 or newer,
+which macOS does not include.
+
+1. **Mod** — as on Windows: subscribe in the in-game Mod Hub and **enable it in the savegame's mod list**.
+2. **Python 3.10+** — check what you have: open **Terminal** (Applications ▸ Utilities) and type `python3 --version`.
+   - `Python 3.10` or higher (3.11, 3.12, 3.13...): good to go, skip to step 3.
+   - `Python 3.9.x` or lower: too old (3.9 is the version that comes with Apple's developer tools). Install a newer
+     one as below.
+   - A window offers to install the "command line developer tools", or `command not found`: no Python yet. Click
+     *Cancel* (those tools bring Python 3.9, too old) and install one as below.
+
+   To install: download the **macOS 64-bit universal2 installer** from
+   [python.org/downloads/macos](https://www.python.org/downloads/macos/) (any 3.10 or newer, the latest is fine) and run
+   it — or, if you use Homebrew, `brew install python`. Then open a **new** Terminal window and check again:
+   `python3 --version` must now show 3.10 or higher. The dashboard also finds a python.org or Homebrew Python on its own
+   when an older `python3` comes first.
+3. **Companion** — download `TF3-Dashboard-<version>-macos.tar.gz` from the
+   [Releases](https://github.com/M1r077/tf3-dashboard/releases) page and double-click it: Finder unpacks a
+   `TF3-Dashboard` folder. Move it somewhere **not synced to iCloud**: if *Desktop & Documents* sync is on in iCloud
+   settings, those two folders are synced and the history database must not live there. Your home folder
+   (e.g. `~/TF3-Dashboard`) is fine.
+4. **Run** — start the game with the mod enabled, then double-click **`TF3 Dashboard.command`** in that folder. A Terminal
+   window opens (collector and server, lines prefixed `[collector]` / `[server]`) and your browser shows the dashboard.
+   Close that window or press Ctrl+C to stop everything.
+
+   The first time, macOS may refuse to open it because it was downloaded from the internet and is not signed
+   ("cannot be opened" / "Apple could not verify"). Right-click (or Control-click) `TF3 Dashboard.command` ▸ **Open** ▸
+   **Open**; on recent macOS versions, if there is no Open button, go to System Settings ▸ Privacy & Security and click
+   **Open Anyway**. This is needed once. Or start it from Terminal, which is not blocked:
+   `~/TF3-Dashboard/run_dashboard.sh`.
+
+The game's userdata folder is found in Steam's `userdata` folder or in `~/Library/Application Support/Transport Fever 3`;
+`python3 ~/TF3-Dashboard/collector/tf3paths.py` prints what was found. If the dashboard shows no game icons, set
+`game_dir` in `config.json` to the game folder that holds `base/content/gui.zip` (see Configuration).
+
 ## What you see
 
 - **Operations** — fleet in service, load factor and average speed over time, per-carrier summary, stuck or idle
-  vehicles, wear (service first), most unhappy and busiest lines, alerts with jump-to-entity.
+  vehicles, wear (service first), most unhappy, busiest and least loaded lines, most and least profitable lines,
+  alerts with jump-to-entity.
 - **Vehicles** — every vehicle with model icon, line, state, load, speed, condition, history on click. What the
   vehicle carries (mod revision 8): the cargo icons on board with counts, and what it was bought for. Filter by
-  type or cargo. H or the "Horn" button sounds the horn.
+  type or cargo. H or the "Horn" button sounds the horn. **Age** of each vehicle (mod revision 34), as the game's line
+  window shows it. **Rolling stock**: every model in your consists with its count, cargo, last year on sale and oldest
+  consist; a click lists the consists holding it.
 - **Lines** — load now and **average load over the last 12 months** of game time, **average balance over the last
   1-20 financial years** (Settings, 5 by default), headway, waiting passengers/cargo, transported per year, the game's rating, history, and the
   **stop editor**: load mode, min/max waiting time, cargo filter (game icons), preferred and alternative terminals,
@@ -168,6 +208,11 @@ and no route is changed. The channel is a local file (`tf3dash_cmd.lua`) read by
 - **Line finances** (mod revision 23) — each line's balance over the last financial year in the Lines table, and in its
   card the income / running costs / balance per financial year over the whole game (the game itself shows 5 periods). Amounts
   in the game's colours, blue and salmon. Table columns can be reordered by dragging their header.
+- **Details** — on the Vehicles, Lines, Towns, Industries and Stations tabs the detail floats over the full-width
+  table (open lock) or is pinned beside it (closed lock); resizable, saved in the layout. Row buttons (camera,
+  select, follow) sit under the name, or beside it (Settings). Browser Back / Forward step through tabs and selections.
+- **Columns** — the gear in a table's first header shows or hides its columns and changes their order (or drag a
+  header); kept per table and in the layout presets.
 - **Layouts** — the arrangement of every tab plus the display sizes, as presets: *Default*, *Vertical screen* (for a
   portrait monitor) and your own; *Personal 1* always follows what you arrange. Copy a layout to the clipboard to share
   it, paste one you were given.
@@ -178,12 +223,18 @@ and no route is changed. The channel is a local file (`tf3dash_cmd.lua`) read by
 - **Game closed?** The dashboard still works: it shows the last recorded situation of your save (an amber bar says
   so, commands are off) so you can plan the next session on the couch. With several saves in the database, pick the
   one to look at in Settings ▸ Savegames ("View"); the live game takes over again as soon as it writes.
-- Languages: English, French, German, Brazilian Portuguese, Russian, partial Chinese — follows the game language automatically.
+- **Top bar** — the name of the savegame you are playing, found in the game's save folder (needs Python 3.14, as
+  bundled in the Windows release, or the `zstd` program; nothing is shown when no save matches).
+- **Settings ▸ General ▸ Appearance** — Dark (default), Light or Auto (follows the system). The map keeps its colours.
+- **Update check** — a bar says when a newer companion is on GitHub (asked at most every 6 hours, nothing downloaded;
+  can be turned off in Settings ▸ General).
+- Languages: English, French, German, Brazilian Portuguese, Russian, partial Chinese — follows the game language automatically. Units follow the game's Distance and Speed Units option (metric or imperial: mph, mi, ft); weights stay in tonnes, as in the game.
 
 ## Configuration
 
 Nothing to configure in the normal case: the game's userdata folder (Steam: registry + `userdata`; Epic/GOG:
-`%APPDATA%\Transport Fever 3`; Linux: Wine/Proton prefixes, Steam `userdata`, `~/.local/share`) and the game
+`%APPDATA%\Transport Fever 3`; Linux: Wine/Proton prefixes, Steam `userdata`, `~/.local/share`; macOS: Steam
+`userdata`, `~/Library/Application Support`) and the game
 installation (Steam libraries, Epic manifests, GOG registry, Heroic — used only to extract the icons) are detected
 automatically. For unusual setups, copy `config.example.json` to
 `config.json` and keep the keys you need:
@@ -201,9 +252,15 @@ Linux paths are written as they are: `"export_dir": "/home/<you>/Games/Heroic/Pr
 Mod settings (in-game): fast interval (time, finances, alerts, vehicles — default 2 s), slow interval (lines,
 stations, towns, industries — default 30 s), export vehicles on/off, accept commands on/off, debug log.
 
-In the game, a small **(i)** button in the mod button area (top left, next to the layers button) shows the state of
-the export: green = running, red = the game could not write the files (with what to do), grey = starting; the window
-also shows the export folder, when the companion was last seen, and the current settings (mod revision 10+).
+In the game, the **Dashboard** button in the game bar at the bottom (mod revision 33+) opens
+the Dashboard window: the state of the export (green = running, red = the game could not write the files, with what
+to do, grey = starting), the export folder and when the companion was last seen; a switch for each costly part of
+the export (vehicles, lines/stations/towns/industries, the map parts, finance journal, vehicle catalogue, long
+vehicle check) with its measured cost per frame, and **Refresh now** (one full collection, paused parts included);
+and the settings chosen at load. Pauses hold for the running game only, nothing goes into the savegame. Time, money,
+alerts, the camera and the dashboard's commands never pause. While a part is paused the button's open highlight blinks slowly,
+faster when everything is paused; it turns red when the export fails. The same switches are in the companion's Settings, without needing *Permit game
+control*.
 
 ## Performance and privacy
 
@@ -217,7 +274,8 @@ also shows the export folder, when the companion was last seen, and the current 
   the mod is not where the lag comes from. On the browser side, the live map with 1200 vehicles cost about 1.7 CPU
   cores, the other pages 0.2-0.3: switch the map off (round switch at the start of the Map toolbar) when you do not
   look at it - this also pauses the game's map-only work - or minimise the dashboard (a hidden tab does not refresh).
-  Keep *Debug log* off.
+  Keep *Debug log* off. When you do not look at the second screen for a while, pause the costly parts in the
+  Dashboard window (game bar, mod revision 33+) instead of removing the mod from the save.
 - The database keeps per-snapshot detail for 2 hours, then one point per real minute (fleet and finance forever,
   each vehicle for 7 days) and one point per game day for lines, towns, stations and industries, kept for as long
   as the save exists - like the game's own logbooks. It compacts itself once an hour, so it stays in the tens of
@@ -227,13 +285,17 @@ also shows the export folder, when the companion was last seen, and the current 
 - The server listens on `127.0.0.1` only. Commands are refused from any other address, and from other websites
   open in the same browser (a request must come from the dashboard's own page).
 - The game icons are extracted from **your** game installation at first start (`dashboard/extract_icons.py`); they
-  are not redistributed.
+  are not redistributed. The console shows the progress. Vehicles get two pictures: the small side view (72x40) for
+  lists and the medium one (208x112) for the whole train in the vehicle detail. The game also has a larger shop
+  picture (313x230), but it is not extracted on purpose: on the base game alone it takes about 490 MB and 48 s
+  instead of about 15 MB and 2 s (measured), and players with many vehicle mods would get much more. A full
+  extraction here (base game, DLCs and 697 mod vehicles) took 9 s and 34 MB for the medium pictures.
 
 ## Repository layout
 
 ```
 launch.py         starts collector + server, restarts them, opens the browser (used by run_dashboard.cmd / .sh)
-build_release.py  builds the release archives into release/ (Windows zip, Linux tar.gz, mod zip)
+build_release.py  builds the release archives into release/ (Windows zip, Linux and macOS tar.gz, mod zip)
 collector/        collector.py (tf3dash_live.lua + tf3dash_slow_*.lua -> SQLite), luatable.py (Lua parser), tf3paths.py (folder detection), schema.sql
 dashboard/        server.py (HTTP + JSON API), extract_icons.py, static/ (index.html, app.js, i18n.js, style.css)
 mod/              the mod as published on mod.io (tf3_dashboard_export) — https://mod.io/g/transportfever3/m/second-screen-dashboard
@@ -259,7 +321,7 @@ welcome too. Two files, no build step:
   Add an `<option value="es">Español</option>` in the `#lang` select of `dashboard/static/index.html`. For Chinese,
   the `zh` block at the end of the file already exists: add the missing keys to it (any key not listed falls back
   to English).
-- `mod/tf3_dashboard_export/strings.json` — the mod settings and the in-game status window (27 strings). Same idea;
+- `mod/tf3_dashboard_export/strings.json` — the mod settings and the in-game Dashboard window (64 strings). Same idea;
   the block name is the game's locale code (`zh_CN`, `es`, ...).
 
 `node test\i18ncheck.js` lists any key missing or left empty. Open a pull request, or if git is not your thing, post
@@ -270,8 +332,9 @@ translations are fine: a missing key falls back to English.
 
 `python build_release.py` (runs on Windows, Linux and macOS) assembles in `release/`:
 `TF3-Dashboard-<version>-windows.zip` (companion + the official Python embeddable package, ~13 MB, downloaded once
-into `release/cache/`), `TF3-Dashboard-<version>-linux.tar.gz` (companion without Python, ~2 MB) and
-`tf3_dashboard_export-rev<N>.zip` (the mod for manual installation). `--targets windows,linux,mod` builds a subset.
+into `release/cache/`), `TF3-Dashboard-<version>-linux.tar.gz` (companion without Python, ~2 MB),
+`TF3-Dashboard-<version>-macos.tar.gz` (the Linux archive plus `TF3 Dashboard.command` for Finder, ~2 MB) and
+`tf3_dashboard_export-rev<N>.zip` (the mod for manual installation). `--targets windows,linux,mac,mod` builds a subset.
 Before any companion archive it runs `node test/i18ncheck.js` and `test/migrate_check.py` (Node.js needed); no
 release if one fails.
 
@@ -283,6 +346,10 @@ Two independent version numbers:
   afterwards.
 - **mod**: `revision` in `mod/tf3_dashboard_export/mod.json`, bumped at each mod.io update only. The
   `tf3_dashboard_export-rev<N>.zip` is attached to a release only when the revision changed.
+
+## Support
+
+Like the dashboard? You can support its development: [paypal.me/m1r077](https://paypal.me/m1r077). Everything stays free for everyone.
 
 ## License
 

@@ -84,6 +84,7 @@ The board opens at http://localhost:4242. That's all the setup there is: the fir
 > [!TIP]
 > **Just ask your agent:** *"mark kanzo#12 as human, and set its URL to github.com/acme/api/pull/482."*
 
+- **From the terminal:** `kanzo add "Fix the login redirect"` adds a task to the project of the folder's git repo, as an agent would, on the shared board too if this computer joined one. `-p api` picks the project.
 - **Select tasks:** `⌘`-click them, or drag on empty board space, then move, tag or delete them together. Drag one and the rest follow.
 - **List view:** the list icon shows the same tasks as rows to sort and group.
 - **Human tasks:** mark a task Human and agents leave it to you. The person icon shows only those.
@@ -103,8 +104,15 @@ The board opens at http://localhost:4242. That's all the setup there is: the fir
 > **Just ask your agent:** *"add Kanzo as your MCP server,"* then restart it.
 
 ```sh
+kanzo connect
+```
+
+It adds Kanzo to Claude Code, Codex and Gemini CLI, whichever are installed, each through its own command. Run it again any time: an agent that already has Kanzo is left alone. Or add it by hand:
+
+```sh
 claude mcp add kanzo --scope user -- kanzo mcp   # Claude Code
 codex mcp add kanzo -- kanzo mcp                 # Codex
+gemini mcp add --scope user kanzo kanzo mcp      # Gemini CLI
 ```
 
 Other MCP clients: run `kanzo mcp` (apps like Raycast need the full path, from `which kanzo`), or use the running board at `http://localhost:4242/mcp`.
@@ -129,6 +137,7 @@ One `update_task` call moves a task and saves its `comment`, signed with the age
 
 - **To you:** `status: "review"` with `escalated: true`. The card says **Escalated** until the task next moves, so dragging it back to `todo` gives it to agents again. With Notifications on in Settings, the board tells you.
 - **To another agent:** `status: "todo"` with the comment, which the next agent reads with `get_task`.
+- **Who has it:** a card in `doing` names the agent that took it, with `next_task` or `update_task`, and how long ago the task last changed. Agents see it in `list_tasks` and `get_task`. Leaving `doing` clears it. Kanzo can't tell an agent that stopped from one still working: a card that only gets older is the sign, and dragging it back to `todo` gives it to the next agent.
 - **What to write:** what happened, not secrets or the whole conversation:
 
   ```text
@@ -140,12 +149,23 @@ One `update_task` call moves a task and saves its `comment`, signed with the age
 
 ## Park ideas in a backlog
 
-Turn on Backlog in Settings for a column agents leave alone, until you move its tasks to `todo`.
+Turn on Backlog in Settings for a column agents leave alone, until you move its tasks to `todo`. The `+` at the top of a column starts a task there, so an idea goes straight to the backlog.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/backlog-dark.jpg">
   <img alt="The board with the Backlog column on, left of Todo" src="docs/img/backlog-light.jpg">
 </picture>
+
+## Close a task without deleting it
+
+> [!TIP]
+> **Just ask your agent:** *"close kanzo#12, we won't do it."*
+
+Turn on Closed in Settings for a column after `done`, for tasks that won't be done. Deleting a task loses its comments and images; closing keeps them, and moving it to another column reopens it.
+
+- **Finished, like done:** a closed task doesn't block the tasks that wait on it, `next_task` never takes it, and its project doesn't count it as open.
+- **For agents:** `update_task` with status `closed`. `list_tasks` leaves closed tasks out, as it does done ones, until it's asked for `closed` or `all`.
+- **Only the newest:** the board loads the newest 50 closed tasks, with a button for the older ones, as it does for done.
 
 ## Make a task wait on others
 
@@ -154,7 +174,7 @@ Turn on Backlog in Settings for a column agents leave alone, until you move its 
 
 - **Set it:** type in Waits on, in a task's panel, to find tasks in its project and pick them. Agents pass `waits_on`.
 - **Until those tasks are done:** `next_task` skips it, and its card is dimmed and says what it waits on. You can still move it yourself.
-- **What counts:** only `done`. A task in `review` still blocks.
+- **What counts:** only `done`, and `closed` if you turned that column on. A task in `review` still blocks.
 - **Find them:** filter by `is:waiting`.
 
 <picture>
@@ -174,7 +194,9 @@ A service can follow the board as it changes, like starting an agent when a task
 - **What you get:** each event has an `id`, `at`, `kind` (`task.created`, `task.moved`, `task.updated`, `task.deleted`, `comment.added`), `task` like `api#12`, `project`, and where it applies `from` and `to` (columns) and `author` (of a comment). One edit is one event: `task.moved` when it changes the column, whatever else it changes, `task.updated` otherwise. Reordering cards in a column is none. A task moved to another project is reported under the new one.
 - **Nothing is lost:** an event is written in the same transaction as the change. The last 1,000 are kept, or as many as Settings says under Board.
 - **Start over** when a reply says `"reset": true`: the cursor names no event of this board, because it was dropped or the board was replaced, as by `kanzo sync`. Read the board again, then go on from `last`.
-- **On a computer that joined another board,** `/api/events` is this computer's own board; the shared board's events are at `/remote/api/events`.
+- **Read the board:** `GET /api/board?project=api` answers with `tasks` in board order, and only the newest 50 done ones unless you add `done=all`; `q=` filters as the filter box does. `GET /api/tasks/12` answers with the `task`, its `comments`, and the tasks it `waits_on` and `blocks`.
+- **What a task has:** `id`, `project`, `title`, `description`, `status`, `tags`, `url`, `human`, `comments` (how many), `created_at` and `updated_at`, plus `priority`, `escalated` and `waiting_on` only when set. Scripts can rely on these; anything else in the two replies is for the board page and may change.
+- **On a computer that joined another board,** `/api/events` and `/api/board` are this computer's own board; the shared board's are at `/remote/api/events` and `/remote/api/board`.
 
 ## Filter and search
 
@@ -278,6 +300,17 @@ To carry the board between machines you use one at a time, a private git repo yo
 
 From then on, choose Sync, or run `kanzo sync`, when you switch machines. It commits the board and pulls or pushes it, and it's safe while the board and your agents are running. If both machines changed the board, Kanzo asks which one to keep. To move to another repo, change it in Settings, under Sync.
 
+**On a server with no browser,** set it up from a terminal. Kanzo runs the server's own `git`, so first give git a way to sign in:
+
+1. Create the empty private repo, from any computer.
+2. On the server, choose one:
+   - **A deploy key, over SSH.** Run `ssh-keygen -t ed25519` and press Enter at each question: the board can't type a passphrase. On GitHub, open the repo's Settings, then Deploy keys, add the contents of `~/.ssh/id_ed25519.pub` and tick **Allow write access**. The key opens that one repo. Its URL is `git@github.com:you/kanzo-data.git`.
+   - **A token, over HTTPS.** In your GitHub settings, under Developer settings, create a fine-grained personal access token for that one repo, with **Contents** set to read and write. Run `git config --global credential.helper store`, so git keeps what you type in the next step. The URL is `https://github.com/you/kanzo-data`.
+3. Run `kanzo sync --repo <url>`. Git asks once: with a key, whether to trust github.com, and with a token, for your username and password. Paste the token as the password. Kanzo then pushes the board, or tells you how to use the one already in the repo.
+4. From then on, run `kanzo sync`, or choose Sync on the board. Neither asks again.
+
+Git keeps the token in `~/.git-credentials`, as plain text only your user can read. Never put it in the URL: Kanzo shows the URL in Settings.
+
 ## Commands
 
 | Command | Does |
@@ -285,6 +318,8 @@ From then on, choose Sync, or run `kanzo sync`, when you switch machines. It com
 | `kanzo` | Starts the board at http://localhost:4242 and opens it; `--port` for another port, `--no-open` to not open it |
 | `kanzo service install` | Keeps the board running and starts it at login; `uninstall` removes it |
 | `kanzo mcp` | The MCP server for agents: they start it, not you |
+| `kanzo connect` | Adds Kanzo to the coding agents installed here: Claude Code, Codex and Gemini CLI |
+| `kanzo add "<title>"` | Adds a task to the project of this folder's git repo; `-p <project>` for another, `-d <description>`, `--tags bug,ui`, `--priority P1`, `--status doing`, `--waits-on api#12`, `--human` |
 | `kanzo share on` | Shares the board with the other computers on your network; `off` stops, while the board keeps running |
 | `kanzo join <ip>` | Uses the board another computer shares, from this one's board and agents; `kanzo leave` goes back |
 | `kanzo sync` | Commits the board and pulls or pushes it; `--repo <url>` sets the repo, `--keep-local` or `--keep-remote` when both sides changed |
@@ -307,7 +342,7 @@ port = 4242
 listen = "127.0.0.1"   # sharing opens the board to your network; "0.0.0.0" keeps it open
 mcp_http = true        # MCP at /mcp
 editor = "/usr/local/bin/cursor"   # opens file:/// links; on macOS, your text editor without it
-hosts = ["board.example.ts.net"]   # names a reverse proxy here serves the board under; they can't open files or change sharing
+hosts = ["board.example.ts.net"]   # names a reverse proxy here serves the board under, at the root or a path like /kanzo/; they can't open files or change sharing
 ```
 
 These settings stay on each machine: `kanzo sync` leaves them out.
@@ -332,6 +367,10 @@ Settings on the board:
 | Agents' replies | 10 to 60 tokens of plain text |
 
 Measured on an Apple M4.
+
+## Community integrations
+
+[Kanzo for VS Code](https://github.com/philipdenys/kanzo-vscode) lets you view the board in an editor tab and turn TODO comments into tasks. Philip Denys maintains the extension independently.
 
 ## License
 

@@ -162,6 +162,26 @@ npx -y -p @mengbot/mem dsh-memory tui     # 终端里的实时待审队列
 
 <p align="center"><strong>⭐ 如果它帮你少解释了一遍上下文，点个 Star 就是最大的支持</strong></p>
 
+## 🎨 两套界面（经典版 / 极简版）
+
+顶栏 `经典版 | 极简版` 一键切换：**不刷新页面、不丢搜索词、当前卡片自动接着开**。
+选择记在 `localStorage`，URL 参数优先（`?ui=minimal` 可直接深链或给 iframe 用）。
+
+| 经典版（默认） | 极简版 |
+|---|---|
+| 原有全部模块：左栏、审核中心、备份、设置、皮肤、星图 | 只留 搜索 / 卡片 / 分流 / 图谱 / 详情，信息密度高、首屏更快 |
+| 一屏 3 列，卡片组件与经典版同一份 | 同款卡片 + **两行来源**：`💬 私聊 · 散修道人 · 小梦` / `QQ 2147314156 · 会话 2472674814` |
+
+<p align="center">
+  <img src="assets/screen/minimal-cards.png" width="49.5%" alt="极简版：卡片与两行来源" />
+  <img src="assets/screen/minimal-flow.png" width="49.5%" alt="极简版：分流视图（源 → 总线 → 按类型/场景/机器人分列）" />
+</p>
+
+- **分流视图**：源 → 总线 → 按类型 / 场景 / 机器人分列，列头 `→` 回到列表并按该列筛选。
+- **1 万+ 张库**：底部「加载更多」按页取（服务端 `offset`），追加到 600 张后引导用筛选 —— 实测数据见 [docs/PERF.md](docs/PERF.md)。
+- **极简版是独立 chunk**：切过去才加载（`web/minimal.js`，约 87 KB），经典版首屏只多 **1.7 KB**。
+- **嵌到你自己的产品**：`?title=AutoKill%20Purge&accent=%237c3aed&hide=flow,graph`，换名/换色/只留列表都不用改代码，见 [docs/EMBED.md](docs/EMBED.md)。
+
 ## 🧾 真的省 token 吗？
 
 大多数记忆产品都说自己省 token。我们认为你应该自己验证。插件内置**记忆账本**（运行状态 → 记忆账本）：
@@ -252,7 +272,7 @@ npx -y -p @mengbot/mem dsh-memory tui     # 终端里的实时待审队列
 | **终端 TUI** | `npx -y -p @mengbot/mem dsh-memory tui` —— 实时队列、全选、批量批/驳、长文读卡 |
 | **Web 面板** | `dsh-memory open` → http://127.0.0.1:7999：独立部署，审核 / 检索 / 备份 |
 
-一次投影多处：`dsh-memory mcp mount --host gemini,qwen,kimi`（`--host all` 全挂）。字段名、示例与坑见 [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)；Orca 启动器见 [orca-plugin](orca-plugin/README.md)，编辑器扩展见 [cursor-extension](cursor-extension/README.md)。
+一次投影多处：`dsh-memory mcp mount --host gemini,qwen,kimi`（`--host all` 全挂）。字段名、示例与坑见 [docs/INTEGRATIONS.md](../INTEGRATIONS.md)；Orca 启动器见 [orca-plugin](orca-plugin/README.md)，编辑器扩展见 [cursor-extension](cursor-extension/README.md)。
 
 > MCP 对外就是标准 stdio server，5 个工具：`memory_recall` / `memory_capture` / `memory_stats` / `memory_audit_list` / `memory_revise`。没列到的客户端按上面那行 stdio 配置写即可。
 
@@ -290,7 +310,7 @@ dsh-memory ledger --days 30 --json        # 召回注入 / 沉淀调用 / 有用
 | 在线 API | OpenAI 兼容端点，按量计费 |
 
 首次打开记忆库会走三步引导，并默认全开：记忆核心 / 自动沉淀 / 自动召回 / 核心记忆注入 / 工作记忆 / 内置语义。
-设置页「语义召回」右上角可「🧭 引导」重新查看。细节见 [docs/EMBEDDINGS.md](docs/EMBEDDINGS.md)。
+设置页「语义召回」右上角可「🧭 引导」重新查看。细节见 [docs/EMBEDDINGS.md](../EMBEDDINGS.md)。
 
 ## 🎨 皮肤与界面
 
@@ -612,10 +632,10 @@ node $(dirname $(which dsh-memory))/../lib/web.js --port 7989 --vault ~/.dsh/mem
 
 ## 📚 文档与链接
 
-- [完整手册（中文）](docs/GUIDE.zh-CN.md) · [Full manual (English)](docs/GUIDE.md)
-- [私有化部署（Docker / systemd）](docs/DEPLOY.md)
-- [更新日志](docs/CHANGELOG.md) · [架构细节](docs/ARCHITECTURE.md) · [主题皮肤](docs/UI-SKINS.md)
-- [📚 全部文档索引](docs/README.md) —— 接入 / 运维 / 历史发版说明按目录归档
+- [完整手册（中文）](../GUIDE.zh-CN.md) · [Full manual (English)](../GUIDE.md)
+- [私有化部署（Docker / systemd）](../DEPLOY.md)
+- [更新日志](../CHANGELOG.md) · [架构细节](../ARCHITECTURE.md) · [主题皮肤](../UI-SKINS.md)
+- [📚 全部文档索引](../README.md) —— 接入 / 运维 / 历史发版说明按目录归档
 - [终端插件（dsh-tui）](dsh-tui-plugin/README.md) · [Orca 启动器](orca-plugin/README.md) · [Cursor / VS Code 扩展](cursor-extension/README.md)
 - [反馈问题](https://github.com/EternalNight996/memory-eternal/issues)
 

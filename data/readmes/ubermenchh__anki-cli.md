@@ -68,6 +68,9 @@ uv tool install anki-cli
 
 # Core CLI + the interactive REPL, card browser and review screen
 uv tool install "anki-cli[tui]"
+
+# Optional clipboard support for --copy (can be combined: "anki-cli[tui,clipboard]")
+uv tool install "anki-cli[clipboard]"
 ```
 
 With pipx: `pipx install "anki-cli[tui]"`. Check it worked:
@@ -174,7 +177,8 @@ The default is `anki-tokyo-night`; any built-in Textual theme name works. `--no-
 
 ## Configuration
 
-Settings live in `~/.config/anki-cli/config.toml`. You do not need the file to get
+Settings live in `~/.config/anki-cli/config.toml` by default (respecting `ANKI_CLI_CONFIG`,
+`XDG_CONFIG_HOME`, and `%APPDATA%\anki-cli\config.toml` on Windows). You do not need the file to get
 started; every key has a default.
 
 ```bash
@@ -198,6 +202,7 @@ Environment variables override the file, and command-line flags override both:
 
 | Variable | Overrides |
 |---|---|
+| `ANKI_CLI_CONFIG` | Config file path (default `~/.config/anki-cli/config.toml`) |
 | `ANKI_CLI_BACKEND` | `backend.prefer` / `--backend` |
 | `ANKI_CLI_COLLECTION` | `collection.path` / `--col` |
 | `ANKI_CLI_OUTPUT` | `display.default_output` / `--format` |

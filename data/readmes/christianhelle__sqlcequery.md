@@ -1,4 +1,4 @@
-![Build](https://github.com/christianhelle/sqlcequery/workflows/Build/badge.svg)
+[![Build](https://github.com/christianhelle/sqlcequery/actions/workflows/build.yml/badge.svg)](https://github.com/christianhelle/sqlcequery/actions/workflows/build.yml)
 ![GitHub All Releases](https://img.shields.io/github/downloads/christianhelle/sqlcequery/total)
 [![buymeacoffee](https://img.shields.io/badge/buy%20me%20a%20coffee-donate-yellow.svg)](https://www.buymeacoffee.com/christianhelle)
 
@@ -6,6 +6,8 @@
 A SQL Server Compact Edition Database Query Analyzer
 
 #### Download latest release [here](https://github.com/christianhelle/sqlcequery/releases/latest)
+
+For local installation of CI-built MSIX packages, see the [MSIX testing instructions](Docs/STORE_PUBLISHING.md#testing-msix-locally).
 
 
 *Features:*

@@ -24,7 +24,7 @@ You will need Golang, which you can get from here <https://golang.org/doc/instal
 All you need to download, build, and install is the following command:
 
 ```shell
-go install github.com/StirlingMarketingGroup/swoof@v1.7.1
+go install github.com/StirlingMarketingGroup/swoof@v1.10.0
 ```
 
 If you already have `$GOPATH/bin` in your path, this should be all you need! If you don't though, you can add this to to your `~/.bashrc` or `~/.zshrc` or whatever file your shell runs on login.
@@ -118,10 +118,10 @@ The `-w` flag lets you filter which rows are copied from the source. This is use
 
 ```shell
 # Only sync recent rows
-swoof prod localhost orders -w "Created > '2025-01-01'"
+swoof -w "Created > '2025-01-01'" prod localhost orders
 
 # Sync rows referenced by a local table
-swoof prod localhost pagerequests -w "PageRequestID in (select PageRequestID from quoterequests)"
+swoof -w "PageRequestID in (select PageRequestID from quoterequests)" prod localhost pagerequests
 ```
 
 The full table structure (schema, triggers, constraints) is always synced — only the row data is filtered. The progress bar count also respects the filter.
@@ -145,6 +145,8 @@ swoof -missing -drifted prod localhost
 
 ### Flags
 
+Flags go before the source. swoof stops when an argument after the source starts with `-`.
+
 - `-c` your connections file (default `~/.config/swoof/connections.yaml` on Linux, more info below)
 - `-a` your alises file (default `~/.config/swoof/aliases.yaml` on Linux, more info below)
 - `-all` grabs all tables, specified tables/aliases are ignored (default false)
@@ -162,6 +164,7 @@ swoof -missing -drifted prod localhost
     max concurrent tables at the same time (default 4)
 - `-v` writes all queries to stdout (default false)
 - `-w` optional WHERE clause to filter rows from the source (e.g. `-w "Created > '2025-01-01'"`)
+- `-mask` your mask file. For each table and column it names, swoof selects the file's SQL expression in place of the column, so the real value never leaves the source. A table written as `no rows` is copied with its definition and triggers and no rows. A source connection can name the file, and `-mask` replaces that file for the run (no default, more info below)
 - `-no-progress` disables the progress bar (default false)
 - `-skip-count` skips the count query that is used to determine the number of rows in the table. This is useful when the table is very large and the count query is slow. (default false)
 
@@ -176,6 +179,7 @@ production:
   host: my-live.db:3307
   schema: cooldb
   source_only: true
+  mask: ~/work/masks.yaml
 localhost:
   user: root
   pass: correct horse battery staple
@@ -187,6 +191,8 @@ localhost:
 ```
 
 You can also set `source_only` and `dest_only` per connection to make sure that accidental use of a source connection, like a production server, doesn't get written to by mistake.
+
+A source connection can name a mask file with `mask`. Every run that reads from that connection applies the file. A path that starts with `~/` is read from the home folder. An absolute path is used as it is. Any other path is read from the folder that holds the connections file. `-mask` replaces the connection's file for that run, and the connection's file is not read. A `mask` on an entry used as a destination is not read. A source given as a DSN has no entry, so only `-mask` gives that run a mask file. swoof stops on a key it does not know and on a name or key written twice, so a mistyped `mask` cannot go unseen. A file with more than one YAML document stops it too.
 
 This file is located using Golangs `os.UserConfigDir()`.
 
@@ -217,6 +223,37 @@ All:
 the cli works just as usual. The program checks if the key passed is one of the keys in the aliases file and then checks if its a table. So make sure that your aliases do not match your table names!
 
 Also, Aliases can use other aliases which resolve until all of the aliases become just the table names.
+
+### Masking columns
+
+Use a mask file when the destination is less trusted than the source. For each table and column the file names, swoof selects the file's SQL expression in place of the column, so the real value never leaves the source. A table written as `no rows` is copied with its definition and triggers and no rows. A source connection can name the file. `-mask` replaces that file for the run.
+
+```yaml
+users:
+  Password: "if(`Password` is null, null, '')"
+orders:
+  Key: "unhex(sha2(concat('orders.Key', hex(`OrderID`)), 256))"
+companydetails:
+  Value: "if(`Name` regexp '(?i)(secret|secretkey|token|apikey|password)$', '', `Value`)"
+secrets: no rows
+```
+
+```shell
+swoof -all -mask masks.yaml production localhost
+```
+
+- The expression runs on the source, in the row select, under the column's own name. It can read the row's other columns. It must return a value of the column's type.
+- Write each expression as a quoted YAML string. To blank a column, write `"''"`. To set it to NULL, write `"null"`. A bare `''` or `null` is an empty YAML value, and swoof stops on it. A table with nothing after it stops the run too.
+- swoof checks the whole file against the source before it opens a destination. The run stops when `-mask` is given twice or with no file name, or when the file is missing or empty, holds more than one YAML document, names a table or a column twice, names a table or a column the source does not have, names a generated column, gives a column no expression, or writes a table as anything other than a column list or `no rows`. Names must match the source exactly, letter case included.
+- An entry for a table that this run does not copy changes nothing, so one file can serve every run.
+- It works with `-w`, `-insert-ignore`, `-all` and more than one destination. `-w` filters on the real values, and is not read for a `no rows` table. `-n` and `-dry-run` copy no rows, so they run no expression.
+- `-insert-ignore` adds rows and changes none. A row the destination already holds keeps its values, so use a destination that was never filled without the mask file. Nothing is inserted into a `no rows` table, and rows the destination already holds stay.
+- A column mask changes row values only. swoof copies table definitions, triggers, views, functions and procedures as they are.
+- A mask covers the table it names. Another table that holds the same value needs its own entry.
+- `-v` prints the select with the expressions in it.
+- When a row count or a row select fails in a run with a mask file, swoof prints the MySQL error's number without its message, because the message can quote a row's real value. `-v` prints the select, so you can run it yourself.
+- A column with a unique key needs an expression that stays unique, such as one made from the row's ID.
+- The expression runs for every row, so a heavy one slows the read on the source.
 
 ### DSN (Data Source Name)
 

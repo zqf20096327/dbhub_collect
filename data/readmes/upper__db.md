@@ -15,9 +15,12 @@ that provides agnostic tools to work with different data sources, such as:
 * [MySQL](https://upper.io/v4/adapter/mysql)
 * [MSSQL](https://upper.io/v4/adapter/mssql)
 * [CockroachDB](https://upper.io/v4/adapter/cockroachdb)
-* [MongoDB](https://upper.io/v4/adapter/mongo)
+* [MongoDB](https://upper.io/v4/adapter/mongo) ([driver migration guide](adapter/mongo/driver-v2.md))
 * [QL](https://upper.io/v4/adapter/ql)
 * [SQLite](https://upper.io/v4/adapter/sqlite)
+
+upper/db requires Go 1.25 or newer. See the [changelog](CHANGELOG.md) for
+release notes and upgrade steps.
 
 See [upper.io/v4](//upper.io/v4) for documentation and code samples.
 

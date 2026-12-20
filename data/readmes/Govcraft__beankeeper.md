@@ -53,7 +53,7 @@ Agents retry. Import scripts fail mid-batch. `--reference` takes a non-empty str
 
 [...截断...]
 
-nt row hash, whatever), trims surrounding whitespace, and stores it verbatim as a key unique per company. Subsequent posts with the same reference in that company are rejected with the existing transaction ID, or skipped with `--on-conflict skip`. Retrying a referenced post does not create duplicates.
+nt row hash, whatever), trims surrounding whitespace, and stores it verbatim as a key unique per company. By default, subsequent posts with that reference are rejected with the existing transaction ID. With `--on-conflict skip`, an exact journal retry returns the existing transaction and a changed journal returns `REFERENCE_CONFLICT`.
 
 ### The agent gets structured feedback, not text to parse
 
@@ -99,4 +99,4 @@ These protections detect tampering against the stored chain; they are not signat
 an attestation. Supply it with `--agent-token` or `BK_AGENT_TOKEN` to record its
 verified `agent_uri` and `token_jti` on new postings and audit rows. `txn show`,
 `audit log --agent URI`, and JSON `meta.agent` expose attribution; `agent list`
-and `agent revoke URI_OR_JTI` manage issued tokens. Stdio
+and `agent revoke URI_O

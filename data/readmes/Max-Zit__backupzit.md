@@ -7,6 +7,7 @@
 [![CI](https://github.com/Max-Zit/backupzit/actions/workflows/ci.yml/badge.svg)](https://github.com/Max-Zit/backupzit/actions/workflows/ci.yml)
 [![Security scan](https://github.com/Max-Zit/backupzit/actions/workflows/security.yml/badge.svg)](https://github.com/Max-Zit/backupzit/actions/workflows/security.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Max-Zit/backupzit/badge)](https://scorecard.dev/viewer/?uri=github.com/Max-Zit/backupzit)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18230/badge)](https://www.bestpractices.dev/projects/18230)
 [![Go Report Card](https://goreportcard.com/badge/github.com/max-zit/backupzit)](https://goreportcard.com/report/github.com/max-zit/backupzit)
 
 **Self-hosted backup for servers, workstations, virtual machines, databases and Microsoft 365, managed from one web console.** A free, open-source alternative to commercial backup products such as Veeam Backup & Replication or NAKIVO for Windows, Linux, macOS, Proxmox VE, VMware ESXi and Hyper-V.
@@ -15,7 +16,7 @@ BackupZit backs up Windows, Linux and macOS machines (files, or whole disks and 
 
 - **Your own server, your own network.** Every organization runs its own console. There is no cloud service and nothing has to be exposed to the internet.
 - **Free and open source** under the AGPLv3. [MaxZit](https://github.com/Max-Zit) offers commercial support.
-- The console is available in 14 languages: English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Czech, Serbian, Turkish, Russian, Chinese and Japanese.
+- The console is available in 15 languages: English, German, French, Spanish, Italian, Portuguese (Brazil), European Portuguese, Dutch, Polish, Czech, Serbian, Turkish, Russian, Chinese and Japanese.
 
 **Download:** [latest release](https://github.com/Max-Zit/backupzit/releases/latest) · **Install:** [quick start](#quick-start) · **Website:** [backupzit.com](https://backupzit.com/) (14 languages) · **Step-by-step guides:** [backupzit.com/guides](https://backupzit.com/guides/) · **Questions:** [Discussions](https://github.com/Max-Zit/backupzit/discussions)
 
@@ -24,7 +25,7 @@ BackupZit backs up Windows, Linux and macOS machines (files, or whole disks and 
 | | | |
 |---|---|---|
 | [![A finished backup with restore options](.github/readme/3-backup-run.jpg)](.github/readme/3-backup-run.jpg) | [![Calendar of backup runs](.github/readme/4-calendar.jpg)](.github/readme/4-calendar.jpg) | [![The built-in guide, here for Proxmox VE](.github/readme/5-guide-proxmox.jpg)](.github/readme/5-guide-proxmox.jpg) |
-| A finished backup: what was read, what was new, restore right from here | Calendar of runs | The built-in guide in 14 languages |
+| A finished backup: what was read, what was new, restore right from here | Calendar of runs | The built-in guide in 15 languages |
 
 ## Quick start
 
@@ -36,8 +37,9 @@ The console runs on a small Linux VM (2 vCPU, 2–4 GB RAM, 20 GB disk). The fas
   curl -fsSL https://github.com/Max-Zit/backupzit/releases/latest/download/install.sh | sudo sh
   ```
 - **Docker:** see [Docker](#5-docker).
+- **TrueNAS SCALE:** see [TrueNAS SCALE](#6-truenas-scale).
 
-Then open `https://<address>:8443`, sign in as `admin`, add storage, enroll an agent and create a job — [first steps](#first-steps). All five ways are described under [Installation](#installation).
+Then open `https://<address>:8443`, sign in as `admin`, add storage, enroll an agent and create a job — [first steps](#first-steps). All six ways are described under [Installation](#installation).
 
 ---
 
@@ -69,38 +71,40 @@ Then open `https://<address>:8443`, sign in as `admin`, add storage, enroll an a
 | **Whole disks** (Windows) | disk images of one, several or all disks, changed blocks only | bare metal from the recovery ISO (graphical, also without the console), onto different hardware or a smaller or larger disk, single partitions, GPT↔MBR, boot repair; single files from the image; a restore onto a disk that already holds the same data writes only the differing blocks (delta restore); one disk cloned straight onto another, without a backup, in the recovery environment |
 | **Linux systems** | all file systems and the disk layout | bare metal from the Linux recovery ISO, or as a new Proxmox VM (P2V) |
 | **Proxmox VE** VMs and containers | agentless, changed blocks only (containers on ZFS file by file, changed files only); the node's own configuration (`/etc/pve`, `config.db`) with a files job | new VM or in place, **instant recovery** (the VM runs from the backup in seconds), replication, automatic boot tests |
-| **VMware ESXi** and **vCenter** VMs | agentless through a proxy agent (one per ESXi host under vCenter, all at once), changed block tracking, hot-add (no copy on the datastore); the console needs no route to the host when the proxy connects to it | new VM or in place, instant recovery over NFS |
+| **VMware ESXi** and **vCenter** VMs | agentless through a proxy agent (one per ESXi host under vCenter, all at once), changed block tracking, hot-add (no copy on the datastore), data disks left out per job (independent disks are left out automatically); the console needs no route to the host when the proxy connects to it | new VM or in place, instant recovery over NFS |
 | **Hyper-V** VMs, also **failover clusters** | agentless, resilient change tracking (also for VMs that are off); optionally application-consistent only (VSS in the guest, for AD and SQL Server); all VMs except chosen ones; data disks can be left out; a clustered VM keeps its history when it moves to another node, also during a backup | new VM on the same or another Hyper-V host, also onto a Cluster Shared Volume as a cluster role; restored over the existing VM, the vTPM (BitLocker) is kept |
-| **Databases** | SQL Server, PostgreSQL, MySQL/MariaDB with native tools; log backups | a single database to any point in time, under a new name or in place |
+| **Databases** | SQL Server, PostgreSQL, MySQL/MariaDB with native tools; log backups; MySQL/MariaDB tables without their data | a single database to any point in time, under a new name or in place |
 | **NAS shares** | SMB or NFS share read by any agent, nothing installed on the NAS | into a folder or back onto the share |
 | **Microsoft 365** | Exchange Online mail (.eml), calendars (.ics), contacts (.vcf), OneDrive and SharePoint through Microsoft Graph, read-only permissions | browse and download, or restore into a folder |
 
+VMs of all three hypervisors can also be restored on another one: a Hyper-V, Proxmox VE or VMware VM becomes a new VM on any of the other two, with its CPUs, memory, firmware (BIOS/UEFI, Secure Boot), disks and network adapters converted and disk controllers the guest has drivers for.
+
 Single files and folders are restored straight from the disks of VM backups of all three hypervisors, without restoring the VM: NTFS, ext2/3/4, XFS and btrfs (subvolumes and snapshots as folders, zstd/LZO/zlib compression), also inside LVM.
 
-**Storage:** SFTP, S3-compatible storage (AWS, Wasabi, Backblaze B2, MinIO, Google Cloud Storage) with a settable number of uploads at once, SMB shares, Azure Blob Storage, rotating USB disks, local disks, and the **BackupZit hardened repository** (a write-once Linux server). Backup copy jobs keep a second copy elsewhere (3-2-1), can be run by another agent than the source job's (for example the one on the BackupZit server, so a copy between two disks of the server stays there) and show their progress, speed and time left while they run. *VM backups* on a storage target lists every VM with restore points there, marks VMs that no job backs up any more (also on the dashboard), and deletes their restore points: those that hold only one VM, and those of a deleted job with all their VMs. *Backups* does the same for file, disk image, Linux system, database, NAS and Microsoft 365 backups, by computer and job (database backups of an existing job stay for its retention, so the log chain stays restorable). *Find backups* adds backups that are already on a storage target (for example after a reinstall of the console), so they can be restored. A target can be marked *reachable by agents only* (for example a NAS at a site the console cannot reach): the console then never connects to it, its connection test runs on an agent, and the files of its backups are browsed in the console through an agent that uses it (agents 0.61 and newer).
+**Storage:** SFTP, S3-compatible storage (AWS, Wasabi, Backblaze B2, MinIO, Google Cloud Storage) with a settable number of uploads at once, SMB shares, Azure Blob Storage, rotating USB disks, local disks, and the **BackupZit hardened repository** (a write-once Linux server). Backup copy jobs keep a second copy elsewhere (3-2-1), can be run by another agent than the source job's (for example the one on the BackupZit server, so a copy between two disks of the server stays there) and show their progress, speed and time left while they run; copies of file, NAS, Microsoft 365 and Linux system backups are browsed and restored like the original, from the copy's storage (whole Linux system included). *VM backups* on a storage target lists every VM with restore points there, marks VMs that no job backs up any more (also on the dashboard), and deletes their restore points: those that hold only one VM, and those of a deleted job with all their VMs. *Backups* does the same for file, disk image, Linux system, database, NAS and Microsoft 365 backups, by computer and job (database backups of an existing job stay for its retention, so the log chain stays restorable). *Find backups* adds backups that are already on a storage target (for example after a reinstall of the console), so they can be restored. A target can be marked *reachable by agents only* (for example a NAS at a site the console cannot reach): the console then never connects to it, its connection test runs on an agent, and the files of its backups are browsed in the console through an agent that uses it (agents 0.61 and newer).
 
 **Protection against ransomware and mistakes:**
 - AES-256 encryption with a recovery key.
 - Immutable backups: S3 Object Lock or the hardened repository; the data check reports backups that disappeared from them.
 - Detection of backups that look like ransomware or mass deletion; retention pauses automatically.
 - Automatic restore tests, and a check (monthly by default) that reads and verifies all stored data. Proxmox VMs can also be booted from the backup, isolated from the network, with checks inside them (a service, a file, a port or a command of your own), also for the oldest backup kept; backups that pass are marked *verified*.
-- Deleting backups, creating users, setting another user's password and turning on two-factor sign-in ask for your password (or two-factor code), so a stolen browser session is not enough.
-- Optional four-eyes approval for destructive changes.
+- Deleting backups, creating users, setting another user's password, turning on two-factor sign-in and downloading files from whole-machine backups ask for your password (or two-factor code), so a stolen browser session is not enough. A page left open goes to the sign-in page when its session ends.
+- Optional four-eyes approval for destructive changes (also for switching off or moving a Proxmox replica).
 - Tamper-evident audit log.
 
 **Management:**
-- Schedules, job chains (run B after A), backup windows, RPO and retention per job.
-- Email, Slack, Teams and webhook notifications.
+- Schedules, job chains (run B after A; a job can also be started alone, without the jobs chained after it), backup windows, RPO and retention per job.
+- Email, Slack, Teams, Discord, ntfy, Gotify, Telegram and webhook notifications.
 - Reports (PDF and CSV, emailed on a schedule) and a calendar of runs; each run shows its compression ratio and how much data was already stored.
 - The dashboard warns about computers without a backup job, agents whose clock is off, and two machines using one agent (for example a cloned VM).
-- A Windows tray icon and a macOS menu bar app with the backup status and *Back up now*.
+- A Windows tray icon (can be hidden per agent, or with `HIDETRAY=1` at installation) and a macOS menu bar app with the backup status and *Back up now*.
 - Removing an agent can also uninstall it from the computer, keeping or deleting its backups.
 - A diagnostics zip for support requests (without passwords or keys), and a light and dark theme.
 - Roles (Administrator, Backup operator, Restore operator, Viewer).
 - LDAP / Active Directory and single sign-on (SAML, OpenID Connect).
 - Two-factor sign-in and a REST API with an OpenAPI specification ([openapi.json](internal/server/openapi.json)): status, agents, jobs, runs, restores (also starting a file restore), reports, storage and Prometheus metrics; webhooks for finished runs.
 - Signed self-updates of the console and of the agents.
-- A backup of the console itself.
+- A backup of the console itself, encrypted with its own key (no agent has it).
 
 ## How it works
 
@@ -126,7 +130,7 @@ Single files and folders are restored straight from the disks of VM backups of a
 
 ## Installation
 
-Choose one of five ways. The first one is the fastest.
+Choose one of six ways. The first one is the fastest.
 
 | Way | Best for | Needs |
 |---|---|---|
@@ -135,6 +139,7 @@ Choose one of five ways. The first one is the fastest.
 | **3. Install script** | an existing Debian, Ubuntu, AlmaLinux or Rocky Linux server | root and internet access |
 | **4. Packages by hand** | your own PostgreSQL, configuration management, offline servers | the server package from the release |
 | **5. Docker** | a Docker host, NAS or homelab you already run | Docker with the compose plugin |
+| **6. TrueNAS SCALE** (app catalog) | a TrueNAS SCALE NAS you already run | TrueNAS SCALE with Apps |
 
 **Requirements:**
 - A VM or server with 2 vCPU, 2–4 GB RAM and a 16–20 GB disk.
@@ -280,6 +285,10 @@ docker compose exec backupzit backupzit-server --initial-password
 
 Open `https://<host>:8443` and sign in as `admin`. To update: `docker compose pull && docker compose up -d` — the console shows when a new version is available, and keeps a copy of itself before the new version changes the database. Tags: `latest` (official releases), `testing` (release candidates) or a version. Details are in the guide under *Installation → Docker*.
 
+### 6. TrueNAS SCALE
+
+BackupZit is in the TrueNAS community app catalog: *Apps → Discover Apps*, search for **BackupZit** and install it. Set a database password and the password of the user `admin`; the app brings its own PostgreSQL and keeps the console's data and the database in the app's storage. The console listens on port **30648**, and agents connect to the same port (changeable under *Network Configuration* of the app). Set *Public URL* to the address agents use, e.g. `https://truenas.example.com:30648`. Then open `https://<TrueNAS address>:30648` and sign in as `admin`. Updates come through TrueNAS (*Apps → Update*).
+
 ## First steps
 
 1. **Sign in** at `https://<console>:8443` as `admin` and change the password (*My account*).
@@ -312,6 +321,8 @@ apt install ./backupzit-agent_*.deb        # or: dnf install ./backupzit-agent-*
 backupzit-agent enroll --code "BZ1-..."
 systemctl enable --now backupzit-agent
 ```
+
+Without root (for example on a shared server) the Linux agent also runs as an ordinary user, as a systemd user service ("user mode": files, Microsoft 365 and copy jobs, file restores; updated by hand). The steps are in the console's guide under *Agents → Linux agent without root*.
 
 **macOS** (Macs with Apple silicon or Intel, macOS 13 and newer):
 - Download `backupzit-agent_<version>_darwin_universal.pkg` from the *Agents* page, open it and follow the installer. It installs the agent service (a LaunchDaemon, running as root from boot) and the BackupZit menu bar app, which then asks for the enrollment code.
@@ -504,7 +515,9 @@ snapshots/<id>         one JSON document per backup run
   index can always be rebuilt from the packs themselves.
 - Every object is named by its SHA-256; every read is verified against it.
 - Writes are atomic (temp file + rename). Order: packs → index → snapshot, so
-  an interrupted backup never produces a snapshot that references missing data.
+  an interrupted backup never produces a snapshot that references missing data. What it
+  finished can still be found and restored with `backupzit-agent recover`
+  (until the next prune of that repository).
 - Incremental backups skip files whose size and mtime are unchanged since the
   parent snapshot; changed files are re-read but only new chunks are uploaded.
   Every snapshot is a full, independent restore point.

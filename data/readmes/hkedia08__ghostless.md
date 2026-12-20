@@ -1,0 +1,242 @@
+# Ghostless v3 — Job search without a login, with an optional synced Workspace
+
+[![Live App](https://img.shields.io/badge/live%20index-200%2B%20ATS%20boards-0a84ff.svg)](https://ghostless.whitebeach-f6053e4d.centralindia.azurecontainerapps.io)
+[![Optional OIDC accounts](https://img.shields.io/badge/OIDC-optional%20accounts-215bd7.svg)](docs/accounts.md)
+[![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-336791.svg)](docs/accounts.md#configuration)
+[![HSTS and CSP](https://img.shields.io/badge/security-HSTS%20%2B%20CSP-23734b.svg)](docs/accounts.md#custom-domain-and-branded-entra-external-id)
+[![PyPI](https://img.shields.io/badge/PyPI-3.1.0-0a84ff.svg)](https://pypi.org/project/ghostless/)
+[![Watch 54s Launch Demo](https://img.shields.io/badge/YouTube-54s%20Launch%20Demo-ff0000.svg)](https://youtu.be/4lV5uaWrlj0)
+[![License: MIT](https://img.shields.io/badge/license-MIT-30d158.svg)](LICENSE)
+
+**[Search live openings](https://ghostless.whitebeach-f6053e4d.centralindia.azurecontainerapps.io)** · [Pricing](https://ghostless.whitebeach-f6053e4d.centralindia.azurecontainerapps.io/pricing) · [Privacy](https://ghostless.whitebeach-f6053e4d.centralindia.azurecontainerapps.io/privacy) · [Terms](https://ghostless.whitebeach-f6053e4d.centralindia.azurecontainerapps.io/terms)
+
+**Search as a guest.** No sign-in, install or résumé required. Ghostless indexes 200+ employer boards across Greenhouse, Ashby, Lever and SmartRecruiters. Check listing dates with Ghost X-Ray, match résumé keywords locally and track roles in your browser. Coverage depends on successful refreshes. Date signals are heuristics, not proof of active hiring or a ghost job. **Direct Apply** opens the employer’s listing; Ghostless never submits applications.
+
+**Sync across devices.** When [OIDC customer accounts](docs/accounts.md) are enabled, save Scouts and track roles and notes in your Workspace. If two devices edit the same role, you choose which version to keep. Opt in to background checks for new matches in your inbox, and separately to transactional email digests via Azure Communication Services (ACS), Resend or SMTP.
+
+**Run Ghostless as a standalone service.** Hosted accounts use a dedicated PostgreSQL 16 database. Ghostless serves a Content Security Policy (CSP) and sends HSTS over HTTPS. [Free and Pro tiers](docs/accounts.md#plans-and-billing) support Stripe, Razorpay or Paddle. **Billing is off unless configured.** Filtered RSS feeds and the MCP server work without an account.
+
+![Ghostless — Direct Company ATS Job Search](docs/assets/ghostless-ui.png)
+
+---
+
+## Why Ghostless v3?
+
+Browse the [company directory](https://ghostless.whitebeach-f6053e4d.centralindia.azurecontainerapps.io/companies)
+or [regional job hubs](https://ghostless.whitebeach-f6053e4d.centralindia.azurecontainerapps.io/jobs)
+without JavaScript. Open a company or region in search, subscribe via RSS, or prefill Career Scout.
+The guest Scout reviews up to 1,000 recent listings. Saved Workspace Scouts check the full visible index.
+
+---
+
+## Core v3 Features
+
+1. **Live Public Index (`JOBOS_LIVE_INDEX=1`)** — Attempts to crawl the public ATS catalog every 6 hours with bounded concurrency and a strict SSRF allowlist (`boards-api.greenhouse.io`, `api.ashbyhq.com`, `api.lever.co`, `api.smartrecruiters.com`). Saved roles, applied status, notes, and resume text stay in your browser in live-index mode. Startup registers companies but never fabricates listings. Known legacy seed URLs (`ghostless_seed` query markers and `https://example.com/demo-jobs/` URLs) remain stored, but are excluded from normal searches, feeds, exports, public counts, company inventory, Ghost Index and MCP results. Counts use visible job rows, not cached company totals. Only explicit demo mode (`JOBOS_DEMO=1` without live mode) exposes illustrative examples; live mode takes precedence if both flags are set.
+2. **Ghost X-Ray & Public Ghost Index** — Tracks `first_published_at`, `updated_at`, `first_seen_at`, `repost_count`, and `days_open`:
+   - **`FRESH`** (`<=3d` open, 0 reposts)
+   - **`ACTIVE`** (`4–21d`)
+   - **`AGING`** (`22–45d`)
+   - **`GHOST`** (older than 45 days or updated at least 21 days after publication)
+   - **`UNKNOWN`** (no usable ATS date). An update can supply an age signal, but first indexing is not a publication date. Undated roles do not contribute to fresh counts or the median. These heuristics cannot confirm hiring or prove a repost.
+   - The Ghost Index grades listing dates, not employers. Its score is `90 − 0.7 × older/flagged % + 0.9 × min(recent %, 30) − 0.35 × max(median days − 14, 0)`. Recent means up to seven days and not flagged. A+ requires 92 points and at most 5% flagged, A requires 82 and at most 15%, then B/C/D require 68/52/35. Lower scores receive F; no dated jobs yields N/A.
+   - `/ghost-index` starts at **10+ roles**. Change the minimum to see smaller feeds. The spotlights compare employers with at least 10 roles in the filtered results. Company names open their listing pages; **Fresh roles** appears only for feeds with recent openings. Use **Copy Shareable Ghost Report** to share the comparison.
+   - **Report** (`/report`) compares all active public feeds from the latest published crawl snapshot. Flagged listings fall into two non-overlapping groups: **open >45 days** (even if updated) and **refreshed at ≤45 days** (update at least 21 days after publication). Both percentages use all indexed listings in the group, including undated roles. An edit or an evergreen posting is not evidence of a fake job. The study and downloads work without JavaScript; copying a summary is optional.
+3. **100% Client-Side Resume Matcher** — Open **Tools → Resume (optional)**, then drag & drop `.pdf`, `.md`, or `.txt` (or paste text) to score & rank loaded jobs via pure-JS TF-IDF + skill overlap with **Matched Skills** and **Missing Keywords** chips — never uploaded to any server.
+4. **One-Click Referrer Finder & Custom RSS Alerts** — Non-example cards link to the employer's ATS listing; **More actions** includes a targeted LinkedIn people search for engineers/recruiters at that company & city, plus applied/hidden status. Confirm availability and compensation on the employer's page. Copy the filtered RSS feed from **Tools**, or subscribe via `/api/feed.xml?q=...&loc=india&freshness=no_ghost`.
+5. **Ghostless MCP Server (`ghostless-mcp`)** — Give your AI assistant read-only access to openings and listing date signals.
+6. **Browser-Local Saved Searches** — In Openings, enter a query and choose location, company, freshness, one-role-per-company, and sort filters, then click **Save this search**. Reopen any entry under **Saved searches** after a reload to fetch current matching jobs from page one, or remove it without affecting saved jobs or the tracker. Identical searches are not duplicated. Best Match uses your current browser-local resume, if present; it does not save a resume with the search. No account, resume upload, background alerts, or cross-device sync is required or provided. Searches stay in this browser on this site; clearing site data removes them. Storage failures are shown without claiming a successful save, and unavailable jobs can be retried without losing the restored filters.
+
+---
+
+## Career scout (live index)
+
+Select **Career scout** beside the Openings count. Write a plain-English goal, select words and add them to **required**, **preferred** or **excluded**, or enter comma-separated phrases directly. For example, require `engineer, Hyderabad`, prefer `senior, remote` and exclude `intern`. The scratchpad isn't saved. Review the three lists before choosing **Save goal & check**; that action saves the criteria locally on success.
+
+**Suggest criteria on device** is optional and works only when the browser Prompt API (`globalThis.LanguageModel`) reports `available`. It never falls back to the cloud and never downloads a model. Each click can send just the scratchpad (500 characters) to one local model session for one constrained JSON response (2,048 characters, six phrases per list, 20 seconds, cancellable). Scout rejects malformed responses, duplicate terms and phrases not present in the goal as whole words or tokens (`go` isn't taken from `Django`, while `C++`, `C#`, `.NET` and `Node.js` work). A valid proposal can still misunderstand intent. Review and edit it, then choose **Use these criteria** to copy it into the form. This does not save or run a check. If unavailable, select words or fill the fields yourself.
+
+If the browser reports `downloadable` or `downloading`, Scout shows a separate **Set up on-device AI** action and a notice before you start: the browser may download a model of several gigabytes and keep it on this device. Only that click calls `LanguageModel.create` with download-progress monitoring. Setup shows progress, can be cancelled, destroys its session afterward and never sends your goal or suggests criteria. It reports blocked, storage, network and unsupported failures, and leaving Scout cancels it. Checks wait until setup finishes or is cancelled. When ready, choose **Suggest criteria on device** separately. Browsers that report `unavailable`, or lack the API, get no setup action; enter phrases manually.
+
+**Save goal & check** ranks up to 1,000 listings from a single live-index snapshot in your browser. All required phrases and no excluded phrase may appear across title, company, location and department. Standalone work-mode terms such as `remote` count only explicit labels in the listing title or location, such as `Remote`, `Remote (US)`, `Remote US`, `Remote India` or `US-Remote`, not the scanner's inferred work mode. Other mentions, such as `Remote Sensing` or `Non-Remote`, don't count and are shown as unclear rather than not found, including for exclusions. A label isn't proof of remote eligibility. Distinct preferred hits rank matches; ties favor most recently indexed roles. Cards show matching fields and date evidence. Ranking uses text rules, not AI. Save and hide use Tracker; undo the last status change before leaving the shortlist.
+
+Choose **Prepare application** on a match to inspect the title, department and available description snippet. Recognized keywords include known aliases; the comparison with your comma-separated skills uses literal, case-insensitive terms. A mention isn't a qualification or requirement, and missing text isn't evidence that a skill isn't needed. The editable referral template uses the selected listing, not inferred experience, and contains no placeholder to forget. Guidance outside the template suggests optionally adding a true example. Skills and drafts stay in the drawer and clear when closed; only **Copy draft** writes to the clipboard. Ghostless does not contact anyone or apply for you.
+
+Return to Scout and check again for **Changes only**. The first successful check (or a changed goal) sets a baseline. **Newly indexed** means first observed by this index after the prior snapshot, not newly posted. Older matches absent last time, including those re-entering the window, are shown separately. Failed or unchecked sources and invalid source timestamps are excluded; known IDs still in the window are retained during source failures. Missing feeds can leave gaps. A failed check or storage write does not advance the baseline. Editing immediately clears the previous shortlist. One goal, check time and matching IDs live in this site's localStorage until replaced or forgotten. Scout and Tracker writes require browser Web Locks (HTTPS or localhost); stale Scout tabs must reopen Scout, and conflicting tracker status or note edits don't overwrite changes from another tab. No goal, resume or notes are sent with the Scout request. Guest Scout has no background matching, sync or notification; those are available only with optional accounts (below).
+
+Scout refreshes hidden and saved states across tabs without replacing an open note draft. Re-saving from a current listing refreshes its details while keeping notes. Tracker omits inferred work-mode labels on previously saved cards. Check the employer's listing for work arrangements. For a conflicting note, copy the unsaved draft before reopening the drawer to review the latest saved text. Without Web Locks, normal search remains available but Scout and Tracker cannot write. A first observation in the same second as the previous snapshot may be counted under other changes rather than newly indexed.
+
+### Optional server AI planner
+
+Operators can enable **Suggest with server AI** for browsers without on-device AI by setting `GHOSTLESS_AI_BASE_URL` (an OpenAI-compatible API root such as `https://api.example.com/v1`), `GHOSTLESS_AI_MODEL` and optionally `GHOSTLESS_AI_API_KEY`. Without them, `GET /api/scout/plan/status` reports `{"enabled": false}`, `POST /api/scout/plan` returns 404 and Scout doesn't show the server AI option at all (nor if the status check fails). The base URL must use HTTPS, or HTTP on loopback only; embedded credentials, queries, fragments and private or link-local IP literals are rejected, and redirects aren't followed. On every request the server resolves the provider hostname once and refuses the call if any resolved address is private, link-local (including cloud metadata), shared, reserved, multicast or loopback, or if a loopback name such as `localhost` resolves to anything other than loopback. It then connects only to an address it checked, so a changed DNS answer (DNS rebinding) can't redirect the request. TLS still verifies the certificate for the configured hostname. Environment proxy settings aren't used for this call. Each explicit click sends only the goal (1–500 characters) for one `chat/completions` call with a 15-second timeout, a 64 KB response limit and a 2,048-character content limit. Requests are limited to 5 per minute per client address (behind a proxy, all users may share one address). The server neither stores nor logs goals and returns only proposals that pass the same grounding checks as on-device suggestions; the browser checks them again. Unlike on-device AI, **the goal leaves your device to the configured provider**, whose terms apply; Scout shows the provider host and model, and the intro names the host, before you click. Proposals are never applied, saved or run until you choose **Use these criteria** and then check.
+
+### Scout RSS feed
+
+After a check, **Copy RSS link for these criteria** copies `/api/scout/feed.xml?required=...&preferred=...&excluded=...&freshness=all`, joining phrases with bare commas so any goal Scout accepts fits the feed's limits. Any RSS reader can poll it without an account: each request applies the Scout text rules to the current snapshot (up to 1,000 most recently indexed listings, verified sources only) and returns up to `limit` (1–100, default 25) matches as escaped RSS 2.0. `pubDate` is the validated first-indexed time (not a publication date) and is omitted when that time is missing, invalid or in the future. `required` is mandatory. Each list is limited to 160 characters (also after lowercasing and joining with commas), and control characters that XML can't represent are rejected with 422; such characters in listing text are removed from the feed. Nothing is stored server-side, but criteria are in the URL, so readers, proxies and server access logs can see them. It doesn't track hidden or saved roles or compare against your last check.
+
+### Optional accounts (synced workspace and Scout inbox)
+
+Guest use never needs an account. Operators can enable optional sign-in through their own OpenID Connect provider, using a Ghostless client registration, server-side host-only sessions and a dedicated account database. Signed-in users get saved scouts, an opt-in in-app inbox of new source-verified matches found by a bounded background check of the live index (off until the user turns it on), tracked roles with private notes synced across devices (with conflict handling), opt-in aggregate usage metrics, feedback, JSON export and confirmed deletion. Guest browser data (résumé, local tracker, notes, referral drafts) is never uploaded or copied. Accounts stay disabled unless `SAAS_ENABLED=1` and every `SAAS_*` setting is valid; the CLI, RSS and MCP are unaffected. See [docs/accounts.md](docs/accounts.md) for setup, security model, limits and local test instructions.
+
+Ghostless serves `/pricing`, `/privacy` and `/terms` without sign-in. Billing (Stripe, Razorpay or Paddle) and Scout email digests (Azure Communication Services, Resend or SMTP) are **off by default**. With billing on, Free includes 3 Scouts and 50 tracked roles; Pro includes 25 and 500, priority JSON export and optional digests. Billing-off installations keep 10 Scouts and 500 roles. See [operator setup](docs/accounts.md) for the custom domain, branded Entra External ID, provider keys, verified webhooks and delivery settings.
+
+## First visit: find, inspect, apply, return
+
+1. **Openings** starts with **1 per company** for variety. Use the quick filters below search to toggle grouping, location or freshness. Typing a query shows all matching roles by default; selecting a company always removes grouping. Open **Filters** for company, location, listing dates and sort. Try `engineer Hyderabad`: results update as you type, and **Search** runs the query immediately. Every whitespace-separated word must match somewhere across title, location, company, domain or department; words do not have to appear together in one field. Bangalore and Bengaluru are treated as the same city. `%` and `_` are literal search characters, not wildcards. No login or resume is needed.
+2. Inspect **Date evidence**. Recent means a 0–3 day age signal (calendar-day buckets, not an exact 72-hour guarantee). Older or update flags are reasons to investigate, not proof of stale hiring. Unknown ATS publication dates are not advertised as fresh. **Last seen in employer feed** is the UTC time Ghostless successfully observed that particular listing, not its publication date or a guarantee of hiring. Failed checks retain previous listings and flag availability as unconfirmed; HTTP errors, malformed payloads and incomplete listings are not treated as successful empty feeds or definitive closures.
+3. Use **Direct Apply** to open the employer's listing in a new tab; Ghostless does not submit an application. Only job-level ATS salary text is shown as **Posted salary**; unsupported company-wide compensation bands are omitted. No personal fit score is shown without a resume; optional resume scores describe keyword similarity only.
+4. Select **Save this search** to reopen the same criteria after a reload and fetch current matches. If there are no matches in an available index, shorten the query, keep the query and clear filters, or clear the query and retain filters. If the live index itself is empty, the UI instead shows **Indexing company listings** or **Live listings unavailable**, with **Check again** to refetch without losing your criteria or saved data. No examples substitute for unavailable listings. Empty index results do not mean there are no jobs in that city.
+
+Openings load independently of index counts and company-filter options, so slow auxiliary
+requests do not delay the first results. Use `/` to focus search, Tab to navigate, and
+Escape to close a drawer or action disclosure. Drawers retain keyboard focus and
+return it on close. Pages start in dark mode. The sun/moon button saves your theme in
+this browser across Ghostless pages. Animations respect reduced-motion preferences.
+
+## 1-Command Quickstarts
+
+### Run Locally (Python)
+
+```bash
+pip install -e ".[dev]"
+
+# Launch Live Public Index (200+ verified ATS boards, zero PII)
+ghostless live
+
+# Or launch instant offline synthetic demo
+ghostless demo
+
+# Or run full personal local radar + safe Playwright autofill
+ghostless init
+ghostless doctor
+ghostless scan
+ghostless serve --host 127.0.0.1 --port 8765
+```
+
+### Run with Docker
+
+The [image workflow](.github/workflows/docker-publish.yml) builds `Dockerfile` on pushes to `main`
+or a manual run on `main`. It publishes `ghcr.io/hkedia08/ghostless:latest` and
+`ghcr.io/hkedia08/ghostless:sha-<full-commit-sha>` with the built-in GitHub Actions token.
+After the first publish, check **Package settings → Change visibility → Public**. A public
+repository alone does not make its image public. [Public packages are free to host](https://docs.github.com/en/billing/concepts/product-billing/github-packages)
+and support anonymous pulls. Publishing an image does not deploy it.
+
+```bash
+# Live Public Index container (JOBOS_LIVE_INDEX=1, port 8765)
+docker build -f Dockerfile -t ghostless:v3 .
+docker run -p 8765:8765 ghostless:v3
+
+# Or personal local stack via Docker Compose
+docker compose up --build
+```
+
+### Claude Desktop / Cursor MCP Setup (1-Line Config)
+
+Add Ghostless to your `claude_desktop_config.json` or `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "ghostless": {
+      "command": "ghostless-mcp"
+    }
+  }
+}
+```
+
+Available MCP tools:
+- `search_fresh_jobs` — filter by query, location (`india`/`us`/`europe`/`remote`), company, freshness (`hide_ghosts`/`fresh_72h`), and min score
+- `get_ghost_index` — company leaderboard ranked by `% ghost`, `% fresh`, median open age, and health grade
+- `check_company_jobs` — full Ghost X-Ray breakdown and open roles for a single company
+- `list_supported_ats` — supported ATS APIs, SSRF allowlist, and verified board counts
+- `scout_match_jobs` — the same deterministic Scout rules as the browser: `required`, `preferred` and `excluded` comma-separated phrases, `freshness` (`no_ghost`/`fresh_72h`/`active`/`all`) and `limit` (1–50) over one snapshot of up to 1,000 verified listings, with matched fields, explicit work-mode labels, unclear mentions and date evidence
+- `prepare_application_evidence` — for one `job_hash`: listing date and source evidence, recognized skill mentions, a literal check of optional `user_skills` and an editable referral template without placeholders. It refuses listings that Scout would skip (failed source check, or missing, invalid or future check or last-seen times). It never contacts anyone, submits or infers qualifications
+
+---
+
+## Key API Endpoints
+
+| Endpoint | Description |
+|---|---|
+| `GET /api/jobs` | Search & filter live openings (`q`, `loc`, `company`, `freshness`, `one_per_company`, `sort`). Search, RSS and CSV accept at most 160 characters and 10 terms in `q`. |
+| `GET /api/ghost-index` | Public company ghost & freshness leaderboard (`sort`, `min_jobs`, `q`) |
+| `GET /report`, `GET /api/report` | Listing-age study, platform comparisons and top-ten employer lists (10+ roles and known dates). |
+| `GET /api/ghost-index.csv` | Full company-level report CSV, including both flagged counts and shares, without role-level or account data. |
+| `GET /report/card.png`, `GET /companies/{slug}/card.png` | 1200×630 share cards rendered locally, cached per snapshot and reusable by social previews. |
+| `GET /api/feed.xml` | Valid RSS 2.0 XML feed honoring active query/location/company/freshness filters |
+| `GET /api/scout/snapshot` | One consistent snapshot of up to 1,000 recently indexed listings with source health for browser Scout |
+| `GET /api/scout/feed.xml` | Stateless Scout RSS 2.0 feed (`required`, `preferred`, `excluded`, `freshness`, `limit`) |
+| `GET /api/scout/plan/status` & `POST /api/scout/plan` | Optional server AI criteria proposal; disabled unless `GHOSTLESS_AI_*` env vars are set |
+| `GET /api/stats/live` & `GET /healthz` | Indexed companies, live/fresh/ghost counts, crawl status & cookieless counters |
+| `GET /api/export/csv` | Export filtered roles to CSV. Up to 1,000 rows in live mode and 10 requests per minute per client IP per process. |
+| `GET /companies/{slug}`, `GET /jobs/{region}` | Public employer and regional pages. Regions: `india`, `us`, `europe`, `remote`. |
+| `GET /api/companies/{slug}`, `GET /api/jobs/hubs/{region}` | Read-only JSON from the same crawl snapshot. |
+| `GET /sitemap.xml` | Canonical public pages, healthy active employers and hubs with at least five eligible roles. |
+| `GET /livez`, `GET /readyz` | Database-free liveness and cached SQLite readiness. Use these for container probes. |
+| `GET /og-image.png`, `GET /og-image.svg` | 1200×630 raster preview and legacy vector image |
+| `GET /robots.txt` | Crawler rules and canonical sitemap location |
+
+The **Tools → Export matching openings** link exports the active Openings query, location, company,
+freshness, grouping and listing sort (not just the current page), capped at **500 rows**.
+Resume keyword ranking and browser-only hidden/saved/applied state are not sent to
+the server or included as export criteria. API callers can set `limit` up to 5,000;
+`X-Export-Total`, `X-Export-Limit` and `X-Export-Truncated` disclose truncation.
+Existing `status` and `min_score` parameters remain supported.
+
+Set `GHOSTLESS_WEBHOOK_URL` (HTTPS Slack, Discord, Telegram, or JSON webhook) for real-time alerts whenever fresh `HOT` roles drop.
+
+## Hosted live routing
+
+`PUBLIC_BASE_URL` sets the canonical HTTP(S) base URL for both HTML pages, social
+preview URLs, JSON-LD, and the sitemap. It defaults to
+`https://ghostless.whitebeach-f6053e4d.centralindia.azurecontainerapps.io`.
+Trailing slashes are removed; invalid URLs, non-HTTP(S) schemes, credentials,
+queries, and fragments raise a configuration error. Set this on the backend to
+the single preferred public origin, not separately to each mirror. Optional
+`GOOGLE_SITE_VERIFICATION` adds an HTML-escaped Google verification meta tag.
+The sitemap's `lastmod` is the current UTC rendering date for these dynamic pages,
+not the last successful ATS crawl or a job publication date.
+
+`vercel.json` proxies all public paths (including `/ghost-index`, APIs, RSS and CSV)
+to the fixed persistent Azure index at
+`https://ghostless.whitebeach-f6053e4d.centralindia.azurecontainerapps.io`.
+This is a rewrite, not a redirect: browser-local searches, tracker and resume remain
+on the visitor's Vercel origin. Existing Vercel browser data is not migrated to or
+deleted from another origin. An upstream failure stays a failure; no demo jobs or
+serverless cold-start crawl substitute for the live index. Deploy the backend changes
+to Azure as well as the routing configuration to Vercel.
+
+The serverless entrypoint disables its scheduler and defaults to an empty live-mode
+database if invoked directly, not a synthetic sandbox. Explicit `JOBOS_DEMO=1`
+still enables synthetic demo mode when `JOBOS_LIVE_INDEX=1` is not set; the local
+`ghostless demo` command is unchanged. The Vercel public rewrite always targets live
+Azure regardless of serverless environment flags.
+
+ATS refreshes use two bounded attempts (10s, then 30s), retrying transport failures,
+rate limits and server errors. Exhausted failures log the board and cause, flag
+availability as unconfirmed, and retain previously observed listings. A successful
+empty feed remains distinct from an unavailable feed.
+
+## Customer-journey regression checks
+
+Run `python -m pytest` for the API suite and optional browser regressions. The browser
+checks in `tests/test_saved_searches.py` require Playwright
+(`pip install -e ".[dev,apply]"` and `python -m playwright install chromium`).
+They exercise the real API against isolated synthetic data, with all browser
+requests routed in-process and no external network calls. Coverage includes
+Hyderabad filters, save/reload/reopen/remove on mobile and desktop, updated results,
+tracker preservation, duplicate saves, storage failures, and retryable job errors.
+Day-one checks also cover role-plus-city matching and a nonmatch, date evidence,
+salary provenance, a fixture employer application page (no submission), empty-result
+recovery, and direct `/ghost-index` navigation. These are isolated fixtures, not a
+verification of live employer availability. Mixed real/legacy-example, empty-index,
+and explicit-demo cases check public exclusion without deleting stored jobs or
+application notes, plus mobile/desktop retry recovery with saved criteria intact.
+Additional cases cover CSV filter/group parity and truncation, forwarded HTTPS RSS
+links, transient Lever failures, tracker/resume storage errors, corrupt tracker
+preservation, Ghost Index/company failure retries, pagination, and synthetic
+browser-local TXT/Markdown/PDF resume upload/reload/clear. Compressed PDF streams
+are bounded by their byte length or checked without delimiter newlines; unreadable
+or scanned PDFs offer paste instead. Complex PDF encodings remain best-effort.
+Vercel rewrite deployment and real employer application availability require
+post-deployment checks; the suite never submits applications.
+

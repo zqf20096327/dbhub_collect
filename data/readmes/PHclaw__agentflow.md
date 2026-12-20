@@ -5,6 +5,8 @@
 
 <br>
 
+<p align="center">▶ <a href="https://github.com/PHclaw/agentflow/releases/download/assets-2026-12-16/agentflow-promo-720p.mp4">观看 1 分钟宣传片</a>（GitHub Release，4.7 MB）</p>
+
 [![Stars](https://img.shields.io/github/stars/PHclaw/agentflow?style=flat-square&logo=github&label=Stars&color=6366F1)](https://github.com/PHclaw/agentflow/stargazers)
 [![Forks](https://img.shields.io/github/forks/PHclaw/agentflow?style=flat-square&label=Forks&color=00D9C0)](https://github.com/PHclaw/agentflow/forks)
 [![Issues](https://img.shields.io/github/issues/PHclaw/agentflow?style=flat-square&label=Issues&color=F59E0B)](https://github.com/PHclaw/agentflow/issues)
@@ -45,14 +47,25 @@
 
 ## 📖 目录
 
-- [功能演示](#-功能演示)　·　[界面一览](#️-界面一览)
+- [为什么选择 AgentFlow](#-为什么选择-agentflow)　·　[功能演示](#-功能演示)
+- [界面一览](#️-界面一览)　·　[智能体群聊](#-智能体群聊多-agent-协作)
 - [核心特性](#-核心特性)　·　[内置技能](#-内置技能)
-- [智能体群聊](#-智能体群聊多-agent-协作)　·　[核心特性](#-核心特性)
 - [快速开始](#-快速开始)　·　[关键配置](#️-关键配置)
 - [技术架构](#️-技术架构)　·　[项目结构](#-项目结构)
 - [与 Dify / Coze 的差异](#️-与-dify--coze-的差异)
 - [路线图](#️-路线图)　·　[贡献](#-贡献)
 - [免责声明](#️-免责声明)　·　[许可证](#-许可证)　·　[支持与联系](#-支持与联系)
+
+---
+
+## 🎯 为什么选择 AgentFlow
+
+| 能力 | 解决什么 | 去看演示 |
+|:--|:--|:--|
+| 💬 **多 Agent 群聊** | 一个任务自动路由给最合适的成员，接力协作、冲突汇总，像真人同事一样补位 | [群聊接力](#-功能演示) |
+| 🛠️ **工作模式** | PiAgent 真实读写工作区，交付 PPT / Excel / 图片等可下载附件，不是「假装生成」 | [一句话出 PPT](#-功能演示) |
+| 📚 **知识库 RAG** | 上传即分块入库，提问按相关度召回，命中片段在界面直接标出 | [知识库检索](#️-界面一览) |
+| 🐳 **私有化部署** | SQLite 单机就能跑，`docker compose` 一条命令；数据全部留在自己机器上 | [快速开始](#-快速开始) |
 
 ---
 
@@ -68,6 +81,39 @@
 
 <p align="center"><a href="assets/videos/demo-product-tour.mp4">▶ 完整录屏</a></p>
 
+<table>
+<tr>
+<td width="50%" valign="top">
+
+<h3 align="center">② 多 Agent 群聊接力</h3>
+
+<p align="center"><img src="assets/gifs/preview-group-chat.gif" alt="智能体群聊接力预览" width="100%"></p>
+
+<p align="center">一个任务，多个 Agent 接力；下一位看到整条链路，不是断章取义。</p>
+
+<p align="center">
+  <a href="assets/videos/demo-group-chat.mp4">▶ 功能演示</a> &nbsp;·&nbsp;
+  <a href="assets/videos/demo-group-chat-tour.mp4">▶ 完整介绍</a>
+</p>
+
+</td>
+<td width="50%" valign="top">
+
+<h3 align="center">③ 一句话生成 PPT</h3>
+
+<p align="center"><img src="assets/gifs/preview-ppt.gif" alt="对话生成 PPT 预览" width="100%"></p>
+
+<p align="center">工作模式真实读写工作区，把 PPT / 图片作为可下载附件交回来。</p>
+
+<p align="center">
+  <a href="assets/videos/demo-ppt-generation.mp4">▶ 完整对话过程</a> &nbsp;·&nbsp;
+  <a href="assets/videos/demo-ppt-result-preview.mp4">▶ 结果逐页预览</a>
+</p>
+
+</td>
+</tr>
+</table>
+
 ### 30 秒跑起来
 
 ```bash
@@ -80,20 +126,9 @@ docker compose up -d --build
 打开 `http://localhost:3000` 注册即可；进「设置 → 模型配置」填一个 OpenAI 兼容端点就能对话。详见 [快速开始](#-快速开始) 与 [部署指南](docs/DEPLOYMENT.md)。
 
 <details>
-<summary><b>展开看更多演示</b>：一句话出 PPT · 拖拽搭工作流 · 贴表出图 · 知识库检索 · 工具调用（5 段）</summary>
+<summary><b>展开看更多演示</b>：拖拽搭工作流 · 贴表出图 · 知识库检索 · 工具调用（4 段）</summary>
 
-<h3 align="center">② 一句话生成 PPT —— 端到端交付</h3>
-
-在对话框里描述需求，Agent 自己读工作区、写代码、跑脚本，最后把生成的文件作为**可下载附件**交回来。
-
-<img src="assets/gifs/demo-ppt-generation.gif" alt="对话生成 PPT 全流程" width="900">
-
-<p align="center">
-  <a href="assets/videos/demo-ppt-generation.mp4">▶ 完整对话过程</a> &nbsp;·&nbsp;
-  <a href="assets/videos/demo-ppt-result-preview.mp4">▶ 生成结果逐页预览</a>
-</p>
-
-<h3 align="center">③ 拖拽搭建工作流</h3>
+<h3 align="center">④ 拖拽搭建工作流</h3>
 
 左侧节点面板点选即入画布，右侧实时编辑参数，保存后立即生效——全程不写代码。
 
@@ -104,7 +139,7 @@ docker compose up -d --build
   <a href="assets/videos/demo-workflow-build.mp4">▶ 节点连线</a>
 </p>
 
-<h3 align="center">④ Skill 广场：贴一张表就出图</h3>
+<h3 align="center">⑤ Skill 广场：贴一张表就出图</h3>
 
 不用整理格式，带中文单位的随手记表格也能认；几十秒后图表直接显示在对话里，原始数据与脚本一并给出。
 
@@ -112,7 +147,7 @@ docker compose up -d --build
 
 <p align="center"><a href="assets/videos/demo-skill-plaza.mp4">▶ 完整录屏</a></p>
 
-<h3 align="center">⑤ 知识库上传与语义检索</h3>
+<h3 align="center">⑥ 知识库上传与语义检索</h3>
 
 上传文档 → 自动分块入库 → 提问时按相关度召回，命中片段在界面直接标出。
 
@@ -120,7 +155,7 @@ docker compose up -d --build
 
 <p align="center"><a href="assets/videos/demo-knowledge-rag.mp4">▶ 完整录屏</a></p>
 
-<h3 align="center">⑥ 对话中的工具调用</h3>
+<h3 align="center">⑦ 对话中的工具调用</h3>
 
 Agent 执行时实时显示「正在调用工具」，同屏只保留当前这一条，回复生成完毕自动隐藏。
 
@@ -219,6 +254,8 @@ cd frontend && npm install && npm run dev
 
 前端 dev 跑在 http://localhost:5173 ，后端 http://localhost:8001 。
 
+> 💡 **一键启动提示**：除了手动启动，你也可以直接使用 `scripts/dev-all.ps1` (Windows) 或 `scripts/dev-all.sh` (macOS/Linux) 脚本。它会自动检查依赖、检查端口占用，并同时拉起前后端服务。
+
 ### 方式三：SQLite 单机轻量模式
 
 只想把后端跑起来、不想装 PostgreSQL 和 Redis：
@@ -269,7 +306,7 @@ cd frontend && npm install && npm run dev
 | 前端 | React 18 · TypeScript 5.3 · Vite 5 · ReactFlow 11 · Tailwind CSS 3 · Zustand 4 · react-router 6 |
 | 后端 | Python 3.11+ · FastAPI · SQLAlchemy 2.0（async）· Alembic · pydantic-settings |
 | 存储 | SQLite（默认，`aiosqlite`）· PostgreSQL + pgvector（可选）· Redis（可选） |
-| 模型 | 任意 OpenAI 兼容端点：OpenAI · Anthropic · DeepSeek · OpenDesign Go · 通义 · Ollama … |
+| 模型 | 任意 OpenAI 兼容端点：OpenAI · Anthropic · DeepSeek · [OpenDesign Go](https://go.open-design.ai/?utm_source=affiliate&utm_medium=creator&utm_campaign=affiliate_evergreen&utm_content=aff_040&ref=be65d8d76ad44c309f12ed6a763aa59f) · 通义 · Ollama … |
 | 检索 | 向量嵌入可独立配置，与对话模型解耦 |
 | 部署 | Docker Compose（FastAPI + nginx）· 本地 venv / npm |
 | CI | GitHub Actions：ruff + pytest / tsc + vite build |
@@ -340,11 +377,7 @@ agentflow/
 把多个智能体拉进一个群，发一条任务，系统判断谁接、谁补、谁收尾。
 这是 AgentFlow 与「单 Agent 对话」最不一样的能力。
 
-路由决策 → 协作接力 → 自动汇总 → 群设置与 @ 指定成员，一段看完：
-
-<img src="assets/gifs/demo-group-chat.gif" alt="智能体群聊演示" width="900">
-
-<p align="center"><a href="assets/videos/demo-group-chat.mp4">▶ 完整录屏</a> · <a href="assets/videos/demo-group-chat-tour.mp4">▶ 完整功能介绍（宣传版）</a></p>
+演示见上方 [功能演示](#-功能演示) 的群聊卡片：<a href="assets/videos/demo-group-chat.mp4">完整录屏</a> · <a href="assets/videos/demo-group-chat-tour.mp4">完整功能介绍（宣传版）</a>
 
 ### 群聊怎么用
 
@@ -446,9 +479,14 @@ agentflow/
 | [部署指南](docs/DEPLOYMENT.md) | Docker · Nginx 反向代理 · 数据库备份 |
 | [API 文档](docs/API.md) | REST 端点 · 认证 · 错误处理 |
 | [开发指南](docs/DEVELOPMENT.md) | 测试 · 数据库迁移 · UI 诊断脚本 |
+| [Release 检查清单](docs/RELEASE_CHECKLIST.md) | CHANGELOG · 演示素材 · Social preview · 发版验证 |
 | [常见问题](docs/FAQ.md) | 模型 · RAG · 自托管 · 计费 |
 | [更新日志](docs/CHANGELOG.md) | 版本变更记录与路线图 |
 | [安全政策](SECURITY.md) | 漏洞报告流程 · 负责任披露致谢 |
+
+### 🎬 社区演示
+
+- [抖音演示：AgentFlow 多智能体平台（@橘猪十八）](https://v.douyin.com/0_Qpc1lVJdw/)
 
 启动后可直接访问在线接口文档：http://localhost:8001/docs （Swagger）· http://localhost:8001/redoc
 

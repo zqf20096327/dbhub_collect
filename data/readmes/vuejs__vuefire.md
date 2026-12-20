@@ -5,21 +5,126 @@
 </p>
 <br/>
 <p align="center">
-  <a href="https://npmjs.com/package/vuefire"><img src="https://badgen.net/npm/v/vuefire" alt="npm package"></a>
-  <a href="https://github.com/vuejs/vuefire/actions/workflows/test.yml"><img src="https://github.com/vuejs/vuefire/workflows/test/badge.svg?branch=main" alt="build status"></a>
-  <a href="https://codecov.io/gh/vuejs/vuefire"><img src="https://codecov.io/gh/vuejs/vuefire/graph/badge.svg?token=CSDk1ePUQc"/></a>
+  <a href="https://npmjs.com/package/vuefire"><img src="https://badgen.net/npm/v/vuefire?label=vuefire" alt="VueFire on npm"></a>
+  <a href="https://npmjs.com/package/nuxt-vuefire"><img src="https://badgen.net/npm/v/nuxt-vuefire?label=nuxt-vuefire" alt="Nuxt VueFire on npm"></a>
+  <a href="https://github.com/vuejs/vuefire/actions/workflows/ci.yml"><img src="https://github.com/vuejs/vuefire/actions/workflows/ci.yml/badge.svg?branch=main" alt="Tests on main"></a>
+  <a href="https://codecov.io/gh/vuejs/vuefire"><img src="https://codecov.io/gh/vuejs/vuefire/graph/badge.svg?token=CSDk1ePUQc" alt="Code coverage"></a>
 </p>
 <br/>
 
-> Firebase for Vue made easy!
+# VueFire
 
-- Works with Vue >=2.7 and Vue 3
-- Supports Composition and Options API
-- Supports Vuex, Pinia, and anything that gives you a Vue `ref()`
-- Built for Modular Firebase >=9 for optimal tree shaking
-- Automatically listen for changes in nested references
+Official Firebase bindings for Vue.js. Bind a Firestore collection or a Realtime Database list to a Vue ref. VueFire updates the ref when data changes and stops listening when your component unmounts.
 
-[**📚 Documentation**](https://vuefire.vuejs.org/)
+## Get started
+
+Choose the setup for your app. Both examples use the [web app configuration from the Firebase console](https://firebase.google.com/docs/web/setup#register-app). Replace the example values with yours. Keep Admin SDK credentials out of this configuration.
+
+### Vue 3
+
+```sh
+npm install firebase vuefire
+```
+
+Register VueFire before mounting the app. For Vue 2.7, follow the [Vue 2 setup](https://vuefire.vuejs.org/guide/getting-started.html#Vue-2).
+
+```js
+// src/firebase.js
+import { initializeApp } from 'firebase/app'
+
+export const firebaseApp = initializeApp({
+  apiKey: '...',
+  authDomain: '...',
+  projectId: '...',
+  appId: '...',
+})
+```
+
+```js
+// src/main.js
+import { createApp } from 'vue'
+import { VueFire } from 'vuefire'
+import { firebaseApp } from './firebase'
+import App from './App.vue'
+
+createApp(App).use(VueFire, { firebaseApp }).mount('#app')
+```
+
+### Nuxt
+
+Use [Nuxt 3.6.2 or newer](https://vuefire.vuejs.org/nuxt/getting-started.html#Installation) (including Nuxt 4) and Node.js 22 or newer. The module initializes Firebase and registers VueFire for you.
+
+```sh
+npm install firebase vuefire nuxt-vuefire
+```
+
+For server-side rendering, enabled by default, also install the [server dependencies](https://vuefire.vuejs.org/nuxt/ssr.html). Skip this command if you use `ssr: false`.
+
+```sh
+npm install firebase-admin firebase-functions @firebase/app-types
+```
+
+```ts
+// nuxt.config.ts
+export default defineNuxtConfig({
+  modules: ['nuxt-vuefire'],
+  vuefire: {
+    config: {
+      apiKey: '...',
+      authDomain: '...',
+      projectId: '...',
+      appId: '...',
+    },
+  },
+})
+```
+
+## Listen to a Firestore collection
+
+[Create a Firestore database](https://firebase.google.com/docs/firestore/quickstart) and add a document to the `todos` collection with a string field `text` set to `Buy milk`. Make sure your app can read the collection. To try this locally, use the [Vue](https://vuefire.vuejs.org/cookbook/prototyping.html) or [Nuxt](https://vuefire.vuejs.org/nuxt/emulators.html) emulator guide.
+
+Put this component in `src/App.vue` for Vue, `app/app.vue` for Nuxt 4, or `app.vue` for Nuxt 3.
+
+<!-- #region firestore-todos -->
+
+```vue
+<script setup>
+import { collection } from 'firebase/firestore'
+import { useCollection, useFirestore } from 'vuefire'
+
+const db = useFirestore()
+const { data: todos, pending, error } = useCollection(collection(db, 'todos'))
+</script>
+
+<template>
+  <p v-if="error">
+    Could not load todos. Check your connection and Firestore read permissions.
+  </p>
+  <p v-else-if="pending">Loading todos…</p>
+  <p v-else-if="!todos.length">No todos yet.</p>
+  <ul v-else>
+    <li v-for="todo in todos" :key="todo.id">{{ todo.text }}</li>
+  </ul>
+</template>
+```
+
+<!-- #endregion firestore-todos -->
+
+Run `npm run dev` and open the app. Change `Buy milk` to `Buy oat milk` in the Firebase console or emulator UI. The list updates without a page refresh. To write data from your app, use the [Firebase SDK](https://firebase.google.com/docs/firestore/manage-data/add-data).
+
+## Explore VueFire
+
+- [Realtime data](https://vuefire.vuejs.org/guide/realtime-data.html) covers Firestore, Realtime Database and nested document references.
+- [Authentication](https://vuefire.vuejs.org/guide/auth.html) and [Cloud Storage](https://vuefire.vuejs.org/guide/storage.html) provide reactive user and file state.
+- [Options API](https://vuefire.vuejs.org/guide/options-api-realtime-data.html) bindings are available alongside the Composition API. You can also use Vue refs with Pinia or Vuex.
+
+VueFire supports Vue 2.7 and Vue 3.2+ with the modular Firebase JS SDK (9–13). Both VueFire and Nuxt VueFire are stable. See the [VueFire Roadmap 2027](https://github.com/vuejs/vuefire/issues/1701) for future plans.
+
+## Examples
+
+- [Vite Demo](https://github.com/posva/vuefire-vite-example)
+- [Nuxt demo - Spark Plan](https://github.com/posva/nuxt--vuefire-example-spark-plan)
+- [Nuxt demo - Blaze Plan](https://github.com/posva/nuxt--vuefire-example-blaze-plan)
 
 ## Help me keep working on this project 💚
 
@@ -79,33 +184,6 @@
 </p>
 
 <!--sponsors end-->
-
----
-
-## Status
-
-- VueFire and Nuxt VueFire are both currently stable
-
-## Roadmap
-
-You can follow the progress and future plans on [the Roadmap issue](https://github.com/vuejs/vuefire/issues/1241).
-
-## Installation
-
-VueFire requires the `firebase` package to be installed as well as `vuefire`:
-
-```bash
-npm install vuefire firebase
-```
-
-Check [the documentation](https://vuefire.vuejs.org/nuxt/getting-started.html) for Nuxt instructions.
-
-## Usage
-
-- [Getting Started](https://vuefire.vuejs.org/guide/getting-started.html)
-- [Vite Demo](https://github.com/posva/vuefire-vite-example)
-- [Nuxt demo - Spark Plan](https://github.com/posva/nuxt--vuefire-example-spark-plan)
-- [Nuxt demo - Blaze Plan](https://github.com/posva/nuxt--vuefire-example-blaze-plan)
 
 ## Related
 

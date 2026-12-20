@@ -81,6 +81,9 @@ fewer diapers than yesterday, a fever).
   today's counts, contractions today, get-ready progress, low supplies, the daily
   summary), a `binary_sensor` for "currently sleeping", and a `button.*` for each
   action.
+- **Or without MQTT, through the HMS Baby Remote integration** (2026.6.0+): the
+  same entities, plus actions and events for automations, pushed as they change.
+  See [Home Assistant integration](#home-assistant-integration).
 - **One unified alerts bus**: every actionable alert (fever, supply low /
   refill-due, feed / pump reminders) fires on `baby/alert` with a `kind` field,
   so a single HA automation can notify any phone you like. Every stored event
@@ -104,6 +107,41 @@ fewer diapers than yesterday, a fever).
 </p>
 <p align="center"><em>The companion ESP32 Baby Remote: one-tap logging over MQTT, with a 0.96" OLED showing last feed, last pump and the next-pump reminder. Optional; the add-on works on its own.</em></p>
 
+## Logging contractions from a remote
+
+While the Contractions tab is shown, Home Assistant gets three buttons:
+**Contraction Mild**, **Contraction Medium** and **Contraction Intense**. Point any
+Zigbee or WiFi button at them and one press logs a contraction with its time and
+intensity, no app to open. Tap the row in the journal later to add a note or fix
+the time.
+
+A Zigbee button through an automation (replace the trigger with your button's):
+
+```yaml
+automation:
+  - alias: "Contraction button"
+    trigger:
+      - platform: device
+        domain: mqtt
+        device_id: YOUR_BUTTON_DEVICE_ID
+        type: action
+        subtype: single
+    action:
+      - service: button.press
+        target:
+          entity_id: button.baby_tracker_contraction_medium
+```
+
+Or publish straight to MQTT, from anything that can:
+
+```json
+topic:   baby/remote/event
+payload: {"event_type": "contraction", "event_subtype": "mild"}
+```
+
+`event_subtype` is `mild`, `medium` or `intense`. Optional: `"note": "..."`, and
+`"logged_at": "2026-12-04T03:12:00-05:00"` to log one you are entering late.
+
 ## Install
 
 1. **Settings → Add-ons** (shown as **Apps** on HA 2026.2+) → **Add-on Store** →
@@ -115,6 +153,20 @@ fewer diapers than yesterday, a fever).
 You'll want an MQTT broker (e.g. the Mosquitto add-on) for the remote and the
 native entities. Credentials are auto-discovered through the `mqtt` service. Full
 reference: [`baby_tracker/DOCS.md`](baby_tracker/DOCS.md).
+
+### Home Assistant integration
+
+[![Open the HMS Baby Remote integration in the Home Assistant Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=hms-homelab&repository=hms-baby-remote-homeassistant&category=integration)
+
+**[HMS Baby Remote](https://github.com/hms-homelab/hms-baby-remote-homeassistant)**
+brings the tracker into Home Assistant without an MQTT broker: the same sensors and
+buttons, actions (log an event, a note, the daily summary, reminders, supplies,
+the checklist) and the events `hms_baby_remote_event` and `hms_baby_remote_alert`
+for automations, pushed as they change. From 2026.6.1 the add-on announces itself,
+so the integration shows up under **Settings → Devices & services** as discovered.
+Once set up it takes the entities over from MQTT discovery under the same entity
+ids, so their history continues; the ESP32 remote and the `baby/*` topics keep
+working. Removing it brings MQTT discovery back.
 
 ## Run standalone (without Home Assistant)
 

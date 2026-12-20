@@ -99,33 +99,27 @@ template.delete(Product.class, "p-1");
 
 Eclipse JNoSQL provides a specialized template for each database model. `KeyValueTemplate` and `SemiStructuredTemplate` extend `Template`; all the other specializations extend `SemiStructuredTemplate`.
 
-[cols="2,3,3"]
+[cols="2,3"]
 |===
-|Template|Main capability|Availability
+|Template|Main capability
 
 |`KeyValueTemplate`
 |Key-oriented operations
-|Released
 
 |`DocumentTemplate`
 |Document filtering and queries
-|Released
 
 |`ColumnTemplate`
 |Wide-Column operations
-|Released
 
 |`GraphTemplate`
 |Graph relationships and operations, such as edges
-|Released
 
 |`TimeSeriesTemplate`
 |Time-oriented queries
-|Released
 
 |`VectorTemplate`
 |Vector similarity operations
-|Development branch only
 |===
 
 == Repositories with Jakarta Data
@@ -238,7 +232,7 @@ Each model has a mapping module and a specialized template. Whether a model can 
 |https://www.jnosql.org/docs/vector.html[Vector]
 |===
 
-The mapping modules are published under the `org.eclipse.jnosql.mapping` group, for example `jnosql-mapping-document`, `jnosql-mapping-column`, `jnosql-mapping-key-value`, `jnosql-mapping-graph` and `jnosql-mapping-timeseries`. `jnosql-mapping-vector` exists only on the development branch (`2.0.0-SNAPSHOT`).
+The mapping modules are published under the `org.eclipse.jnosql.mapping` group, for example `jnosql-mapping-document`, `jnosql-mapping-column`, `jnosql-mapping-key-value`, `jnosql-mapping-graph` and `jnosql-mapping-timeseries`. `jnosql-mapping-vector` exists only on the development branch (`2.0.0-M1`).
 
 === Provider Selection and Configuration
 
@@ -456,7 +450,7 @@ The latest stable release line (1.x.x) requires:
 * https://jakarta.ee/specifications/jsonp/2.1/[Jakarta JSON Processing 2.1]
 * https://microprofile.io/microprofile-config/[MicroProfile Config 3.1]
 
-The development branch (`2.0.0-SNAPSHOT`) and the 1.2.0 milestones require Java 21. See the https://www.jnosql.org/docs/minimum.html[minimum requirements guide] for details.
+The development branch (`2.0.0-M1`) and the 1.3.0 milestones require Java 21. See the https://www.jnosql.org/docs/minimum.html[minimum requirements guide] for details.
 
 * *Java SE:* the application provides a compatible CDI implementation and bootstraps the CDI container explicitly.
 * *Jakarta EE:* a compatible runtime manages CDI initialization and the application components.
@@ -527,12 +521,12 @@ Eclipse JNoSQL uses https://semver.org/[Semantic Versioning] (`MAJOR.MINOR.PATCH
 
 |`1.x.x`
 |11
-|Stable (latest: 1.2.0)
+|Stable (latest: 1.3.0)
 |Java 17 or higher.
 
 |`2.x.x`
 |12
-|Planned (development branch is `2.0.0-SNAPSHOT`)
+|Planned (development branch is `2.0.0-M1`)
 |Compatibility baseline for the next Jakarta EE generation; not a published-release guarantee.
 |===
 

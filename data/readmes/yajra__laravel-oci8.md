@@ -97,6 +97,9 @@ This will copy the configuration file to `config/oracle.php`.
     'expire_time'    => env('DB_EXPIRE_TIME', '0'), // 19c and above only
     'dynamic'        => [],
     'max_name_len'   => env('ORA_MAX_NAME_LEN', 30),
+    'options'        => [
+        \Yajra\Pdo\Oci8::ATTR_BLOB_AS_STREAM => env('DB_BLOB_AS_STREAM', false),
+    ],
 ],
 ```
 
@@ -217,6 +220,50 @@ To use, just update `auth.php` config and set the driver to `oracle`
     ],
 ]
 ```
+## Automatic BLOB handling
+
+To write a file to an Oracle `BLOB` column, pass a readable PHP stream to Eloquent or the query builder.
+Laravel-OCI8 automatically binds the stream as `PDO::PARAM_LOB`, regardless of file size.
+Batch `insert()` and `upsert()` calls can mix streams and `null` in the same nullable `BLOB` column.
+
+For example, given a `blob_files` table with a `filename` column and a `$table->binary('contents')` column in your migration:
+
+```php
+$stream = fopen(storage_path('app/report.pdf'), 'rb');
+
+try {
+    DB::table('blob_files')->insert([
+        'filename' => 'report.pdf',
+        'contents' => $stream,
+    ]);
+} finally {
+    fclose($stream);
+}
+```
+
+By default, the driver returns BLOBs as binary strings. Set `DB_BLOB_AS_STREAM=true` in `.env` to fetch them as PHP streams.
+If you previously published the Oracle configuration, add the `ATTR_BLOB_AS_STREAM` option shown in [Configuration](#configuration-optional).
+This setting only affects reads.
+
+With stream mode enabled, this Laravel route downloads `report.pdf` without loading the entire file into PHP memory:
+
+```php
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/download/report', function () {
+    $file = DB::table('blob_files')->where('filename', 'report.pdf')->firstOrFail();
+
+    return response()->streamDownload(function () use ($file) {
+        try {
+            fpassthru($file->contents);
+        } finally {
+            fclose($file->contents);
+        }
+    }, $file->filename, ['Content-Type' => 'application/pdf']);
+});
+```
+
 ## JSON support
 Laravel-OCI8 provides JSON query support for Oracle databases.
 
@@ -244,19 +291,21 @@ The tables below cover Laravel 13 builder operations whose behavior depends on t
 |:--|:--|:--|
 | Supported | Schema inspection: `getSchemas()`, `getCurrentSchemaListing()`, `getCurrentSchemaName()`, `hasTable()`, `hasView()`, `getTables()`, `getTableListing()`, `getViews()`, and `getTypes()` | Schema-qualified names are supported. |
 | Supported | Column, index, and foreign-key inspection: `hasColumn()`, `hasColumns()`, `getColumnType()`, `getColumnListing()`, `getColumns()`, `hasIndex()`, `getIndexes()`, `getIndexListing()`, `hasForeignKey()`, and `getForeignKeys()` | The related `whenTableHas...` and `whenTableDoesntHave...` helpers are also supported. |
-| Supported | Table operations: `create()`, `table()`, `rename()`, `drop()`, `dropIfExists()`, `dropColumns()`, `dropAllTables()`, `dropAllViews()`, and `dropAllTypes()` | `dropIfExists()` uses native syntax on Oracle 23ai and a PL/SQL fallback on older versions. |
+| Supported | Table operations: `create()`, `table()`, `rename()`, `drop()`, `dropIfExists()`, `dropColumns()`, `dropAllTables()`, `dropAllViews()`, and `dropAllTypes()` | `dropIfExists()` uses native syntax on Oracle 23ai and newer. It uses PL/SQL on older versions and when spatial metadata needs cleanup after a successful drop. |
 | Supported | `temporary()` | Creates an Oracle global temporary table with `ON COMMIT PRESERVE ROWS`. |
 | Supported | Character and text columns: `char()`, `string()`, `tinyText()`, `text()`, `mediumText()`, `longText()`, `uuid()`, `ulid()`, `ipAddress()`, `macAddress()`, and Oracle-specific `nvarchar2()` | Text types that exceed `VARCHAR2` limits are mapped to `CLOB`. |
 | Supported | Numeric columns: integer and increment variants, `float()`, `real()`, `double()`, `decimal()`, and `boolean()` | Incrementing columns use sequences and triggers before Oracle 12c; identity columns are available on Oracle 12c+. |
 | Supported | Date and time columns: `year()`, `date()`, `dateTime()`, `dateTimeTz()`, `time()`, `timestamp()`, `timestampTz()`, `timestamps()`, and their nullable/soft-delete helpers | Timestamp precision and `useCurrent()` are supported. |
 | Supported | `enum()`, `json()`, `jsonb()`, `binary()`, and `rawColumn()` | `enum()` uses a check constraint. JSON uses native `JSON` on Oracle 21c+ and a constrained `CLOB` on Oracle 12c through 19c; Oracle 11g uses an unconstrained `CLOB`. |
 | Supported | Column modifiers: `nullable()`, `default()`, `comment()`, `collation()`, `invisible()`, `virtualAs()`, `change()`, `generatedAs()`, `always()`, `onNull()`, `startingValue()`, and `from()` | Column collation requires Oracle 12cR2+; invisible and identity columns require Oracle 12c+. Changing a generated column expression is unsupported. |
-| Supported | Indexes and constraints: `primary()`, `unique()`, `index()`, `fullText()`, `foreign()`, `renameIndex()`, and all corresponding drop methods, including `dropSpatialIndex()` | `online()`, `deferrable()`, `initiallyImmediate()`, `notValid()`, and foreign-key delete actions are supported where Oracle provides matching syntax: `cascadeOnDelete()` and `nullOnDelete()` compile as such, while `restrictOnDelete()` and `noActionOnDelete()` compile to no clause, Oracle's implicit `NO ACTION`, which already refuses to delete a referenced row. Full-text indexes require Oracle Text. |
+| Supported | Indexes and constraints: `primary()`, `unique()`, `index()`, `fullText()`, `foreign()`, `renameIndex()`, and all corresponding drop methods, including `dropSpatialIndex()` and `dropVectorIndex()` | `online()`, `deferrable()`, `initiallyImmediate()`, `notValid()`, and foreign-key delete actions are supported where Oracle provides matching syntax: `cascadeOnDelete()` and `nullOnDelete()` compile as such, while `restrictOnDelete()` and `noActionOnDelete()` compile to no clause, Oracle's implicit `NO ACTION`, which already refuses to delete a referenced row. Full-text indexes require Oracle Text. |
 | Supported | `enableForeignKeyConstraints()`, `disableForeignKeyConstraints()`, and `withoutForeignKeyConstraints()` | These operations affect the current user's foreign keys. |
 | Supported | Schema dump and load | `schema:dump` uses the Oracle `exp` and `imp` command-line tools, which must be installed and available on `PATH`. |
 | Unsupported | `createDatabase()` and `dropDatabaseIfExists()` | Oracle databases cannot be created or dropped through Laravel's schema builder. |
 | Unsupported | `ensureExtensionExists()` and `ensureVectorExtensionExists()` | Laravel implements extensions only for PostgreSQL. |
-| Unsupported | `set()`, `geometry()`, `geography()`, `computed()`, `vector()`, `tsvector()`, `spatialIndex()`, and `vectorIndex()` | `dropSpatialIndex()` is supported for an existing spatial index. |
+| Supported | Spatial columns and indexes: `geometry()`, `geography()`, and `spatialIndex()` | Columns are `MDSYS.SDO_GEOMETRY`. A new spatial column registers its SRID in `MDSYS.USER_SDO_GEOM_METADATA`, replacing any stale entry. Qualifying the view keeps a same-named application table untouched. Geodetic SRIDs get longitude/latitude bounds and other columns get Cartesian bounds. `spatialIndex()` covers one column and creates a `SPATIAL_INDEX_V2` (`SPATIAL_INDEX` before 12cR2). In the column's own blueprint it writes the entry itself. In a later migration it preserves the existing SRID, bounds and tolerance, adding a Cartesian entry without an SRID only if none exists. `drop()`, `dropIfExists()`, `dropColumn()` and `dropAllTables()` remove metadata only for tables or columns actually dropped by their owner. The entry uses the bare table name even for a qualified name such as `owner.places`. For another schema selected by a qualified name, `prefix_schema`, `setSchema()` or the `schema` option, the builder skips registration and `spatialIndex()` throws. PHP's OCI8 cannot fetch an `SDO_GEOMETRY` directly. Select scalar attributes such as `location.sdo_point.x` or use `SDO_UTIL.TO_WKTGEOMETRY()`, which returns a CLOB. |
+| Supported | Vector columns and indexes: `vector()` and `vectorIndex()` | Require Oracle 23ai+. `vector()` without dimensions creates a flexible `VECTOR`. `vectorIndex()` creates an IVF index (`ORGANIZATION NEIGHBOR PARTITIONS`) on cosine distance, and `dropVectorIndex()` drops it. |
+| Unsupported | `set()`, `computed()`, and `tsvector()` | |
 | Unsupported | `timeTz()` | Oracle has no standalone `TIME WITH TIME ZONE` column mapping in this driver. |
 | Unsupported | Changing a `virtualAs()` expression | Oracle generated expressions can be created, but this driver does not modify them in place. |
 | No-op | Table options: `engine()`, `innoDb()`, `charset()`, and table-level `collation()` | These options do not affect Oracle `CREATE TABLE` SQL. Column-level `collation()` is supported. |
@@ -282,11 +331,11 @@ The tables below cover Laravel 13 builder operations whose behavior depends on t
 | Supported | `delete()` and joined deletes | Joined deletes depend on Oracle's key-preserved join-view rules. |
 | Supported | `truncate()` and `OracleGrammar::cascadeOnTruncate()` | `TRUNCATE ... CASCADE` requires Oracle 12c+; the cascade flag is ignored on older versions. |
 | Supported | Oracle-specific `insertLob()` and `updateLob()` | Handles `BLOB` / `CLOB` values through OCI8 LOB bindings. |
+| Supported | Vector helpers: `selectVectorDistance()`, `whereVectorSimilarTo()`, `whereVectorDistanceLessThan()`, and `orderByVectorDistance()` | Require Oracle 23ai+. Compiled to `VECTOR_DISTANCE(column, TO_VECTOR(?), COSINE)`, the cosine distance Laravel uses on PostgreSQL and MariaDB; the query vector is bound as JSON text. |
 | Unsupported | `insertOrIgnoreReturning()` and `insertOrIgnoreUsing()` | No Oracle compiler is provided for these Laravel operations. |
 | Unsupported | `whereJsonOverlaps()`, `whereJsonDoesntOverlap()`, and their `orWhere...` variants | JSON overlap predicates are not implemented. |
 | Unsupported | `straightJoin()`, `straightJoinWhere()`, and `straightJoinSub()` | Straight joins are a MySQL-specific query hint. |
 | Unsupported | `useIndex()`, `forceIndex()`, and `ignoreIndex()` | Laravel's portable index-hint API has no Oracle compiler. Use an Oracle hint in a raw expression when needed. |
-| Unsupported | Vector helpers: `selectVectorDistance()`, `whereVectorSimilarTo()`, `whereVectorDistanceLessThan()`, and `orderByVectorDistance()` | Laravel currently restricts these helpers to PostgreSQL connections. |
 | No-op | `timeout()` | The timeout value is stored on the builder but is not compiled into Oracle SQL. |
 | No-op | The column list passed to `distinct(...)` | Oracle SQL applies `DISTINCT` to the complete selected row; the distinct-on column list is ignored. |
 | No-op | `orderBy()`, `limit()`, and `offset()` on non-joined `update()`, on `updateFrom()`, or on `delete()` | These clauses are not included in those Oracle mutation statements. A joined `update()` applies them inside its `ROWID` subquery. |

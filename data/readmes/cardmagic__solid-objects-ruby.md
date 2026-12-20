@@ -9,7 +9,7 @@ Solid Objects is a SQL-backed virtual actor library for Ruby on Rails, with
 durable state, ordered operations, and automatic activation. Each actor has a
 stable identity, and its state lives in the SQL database that your app already
 uses. [Virtual actors in Ruby on Rails](docs/virtual-actors.md) explains the
-model and when to use it.
+model.
 
 **Status.** Version 1.0: the public API follows semantic versioning and does
 not break before 2.0. [Versioning](docs/versioning.md) gives the limits of the
@@ -48,7 +48,6 @@ And so much more.
 - [An expiring ticket hold](#an-expiring-ticket-hold)
 - [Why this exists](#why-this-exists)
 - [Good uses](#good-uses)
-- [When a transaction is better](#when-a-transaction-is-better)
 - [Guarantees and boundaries](#guarantees-and-boundaries)
 - [Guides](#guides)
 - [Read more](#read-more)
@@ -56,36 +55,82 @@ And so much more.
 
 ## Installation
 
-Solid Objects requires Ruby 3.3 or newer and Rails 7.1 or newer. Coding agents
-should follow the [agent guide](docs/agents.md), which gives each step in order.
+Solid Objects requires Ruby 3.3 or newer and Rails 7.1 or newer. This
+walkthrough also needs SQLite 3.35 or newer and the `rails` command. Coding
+agents should follow the [agent guide](docs/agents.md), which gives each step
+in order.
+
+From an empty directory:
 
 ```bash
-bundle add solid_objects
+rails new ticket_demo
+cd ticket_demo
+bundle add solid_objects --version "1.2.2"
 bin/rails generate solid_objects:install
 bin/rails db:migrate
+bin/rails generate solid_objects:ticket_demo
+bin/rails solid_objects:ticket_demo
+```
+
+`rails new` uses SQLite by default. A new Rails application from a current
+`rails` command resolves Rails 8.1.4 or newer, which works with the `json`
+gem. An older `rails` command creates an application on that older Rails
+version. If `bin/rails --version` prints a version older than 8.1.4, read
+[Installing and upgrading](docs/operations.md#installing-and-upgrading)
+before you continue.
+
+The install generator writes `config/initializers/solid_objects.rb` and copies
+the migrations. The migrations add the Solid Objects tables to the
+application's existing database. All authorization policies in that
+initializer deny by default.
+
+The `solid_objects:ticket_demo` generator adds these three demo-only
+files:
+
+- `app/actors/ticket_sale.rb` holds the `TicketSale` actor shown below.
+- `config/initializers/solid_objects_ticket_demo.rb` grants messages and
+  queries to `TicketSale` only. Every other actor type and every other policy
+  still denies.
+- `lib/tasks/solid_objects_ticket_demo.rake` defines
+  `bin/rails solid_objects:ticket_demo`.
+
+You edit no file.
+
+The task holds the one ticket of a new event for ada and then for grace. It
+checks each result and prints it:
+
+```text
+PASS ada   => {"held" => true, "available" => 0}
+PASS grace => {"held" => false, "available" => 0}
+PASS available => 0
+```
+
+Each run uses a new event, so a second run prints the same result. A result
+that does not match prints `FAIL` and the task exits with an error.
+
+Run the doctor:
+
+```bash
 bin/rails solid_objects:doctor
 ```
 
-The generator adds Solid Objects tables to the application's existing database.
-All authorization policies deny by default, a rare example of generated code
-declining to become an incident.
+The doctor still reports a warning:
 
-For the local example below, allow messages and queries in the generated
-initializer:
-
-```ruby
-SolidObjects.configure do |configuration|
-  configuration.authorize_message = ->(**) { true }
-  configuration.authorize_query = ->(**) { true }
-end
+```text
+WARN authorization: all five policies denied a neutral context; review the generated initializer before use
 ```
 
-Those callbacks are for local testing only. Production policies must bind actor
-IDs and operations to the authenticated user or tenant.
+That is expected. The doctor checks a neutral actor, not `TicketSale`, and
+the generated initializer still denies every policy. Delete
+`config/initializers/solid_objects_ticket_demo.rb` and every policy denies
+again. Production policies must bind actor IDs and operations to the
+authenticated user or tenant.
 
 ## An expiring ticket hold
 
-Put this ordinary Ruby class in `app/actors/ticket_sale.rb`:
+The demo generator wrote this ordinary Ruby class to
+`app/actors/ticket_sale.rb`. Without the demo generator, put it there
+yourself:
 
 ```ruby
 class TicketSale < SolidObjects::Actor
@@ -110,26 +155,57 @@ class TicketSale < SolidObjects::Actor
 end
 ```
 
-Call it from a controller, job, console, or anywhere else in the Rails app:
+Without the demo grants, the generated initializer denies the calls below. For
+a local test, allow messages and queries in
+`config/initializers/solid_objects.rb`:
 
 ```ruby
-result = TicketSale.ref(params.require(:event_id)).hold(
-  buyer: current_user.id.to_s
-)
-render json: result
+SolidObjects.configure do |configuration|
+  configuration.authorize_message = ->(**) { true }
+  configuration.authorize_query = ->(**) { true }
+end
 ```
 
-Concurrent requests for the same event enter the same durable mailbox and
-commit one at a time. The successful call stores the hold and its ten-minute
-reminder with the state change. The direct call needs no worker; the reminder
-does:
+Demo only. These two grants allow every call to every actor type. Replace them
+with an [actor-bound policy](docs/authorization.md) before the app accepts
+actor IDs from a caller. Do not change the other generated policies.
+
+A direct call needs no worker, but the reminder does. From the new
+application, start the runtime:
 
 ```bash
 bundle exec solid_objects start
 ```
 
-Stop that process before the deadline and restart it afterwards. The reminder
-is still in the Rails database and runs when the process returns. The reminder survived the restart.
+In a second terminal, from the new application:
+
+```bash
+bin/rails console
+```
+
+```ruby
+sale = TicketSale.ref("concert")
+sale.hold(buyer: "ada")
+# => {"held" => true, "available" => 0}
+sale.hold(buyer: "grace")
+# => {"held" => false, "available" => 0}
+sale.available
+# => 0
+```
+
+Those results are for the first run on a fresh database or a new `ticket_demo`
+app. The console calls run one after the other, so ada always gets the ticket.
+Until the reminder releases that hold, the same holds on the same database
+return `{"held" => false, "available" => 0}` for both buyers. A synchronous
+call returns the committed result as JSON data, so the keys are strings. The
+same `TicketSale.ref(...).hold(...)` call works from a controller, a job, or
+anywhere else in the Rails app.
+
+The successful call stores the hold and its ten-minute reminder with the state
+change. You do not have to wait for the reminder. To see it survive a restart,
+stop the `bundle exec solid_objects start` process before the deadline and
+restart it afterwards. The reminder is still in the Rails database and runs
+when the process returns. After the reminder runs, `sale.available` is `1`.
 
 ## Why this exists
 
@@ -145,21 +221,9 @@ PostgreSQL, or MySQL. Redis and a separate actor service are not required.
 
 ## Good uses
 
-- Multiplayer rooms, chats, and collaborative sessions with ordered changes.
-- Carts, reservations, and inventory holds with durable expiry.
-- Account, device, assessment, and approval workflows that survive deploys.
-- Reactive ERB views that must follow committed actor revisions.
-
-Different identities can run concurrently. One actor ID for the whole application is a bottleneck.
-
-## When a transaction is better
-
-Often. If the entire invariant fits inside one request, use `with_lock`, a
-database constraint, or a short transaction. A row lock is usually the clearest answer.
-
-Use Solid Objects when work must happen later, survive a restart, or stay
-ordered across several requests or jobs. A plain counter remains one line of
-SQL and should be allowed to enjoy that.
+- **Concurrency.** Separate processes hold tickets for one event at the same time. Calls on one actor run one at a time, so the holds never take more tickets than exist. Proof: the [race-conditions guide](docs/guides/race-conditions.md), step 9 of the clean-install quickstart check in [What the check proves](examples/quickstart/README.md#what-the-check-proves) (eight separate processes), which the CI `quickstart` job runs, and [`test/guides/race_conditions_test.rb`](test/guides/race_conditions_test.rb) (ten concurrent threads).
+- **Restart recovery.** A reminder that is due while the runtime is stopped runs after the runtime starts again, and it releases the hold one time. Proof: steps 10 and 11 of the clean-install quickstart check in [What the check proves](examples/quickstart/README.md#what-the-check-proves). `bundle exec rake quickstart` runs that check, and the CI `quickstart` job runs it.
+- **Fencing.** A supervisor paused past its lease resumes after a second supervisor completed its messages. Its late commit raises `SolidObjects::LostActivation`, and each message commits one time. Proof: [Observe fencing with two supervisors on SQLite](docs/correctness.md#observe-fencing-with-two-supervisors-on-sqlite), run with `bundle exec rake fencing`. SQLite only.
 
 ## Guarantees and boundaries
 
@@ -185,13 +249,15 @@ every claim in [`test/guides/`](test/guides/):
 - [Run jobs in order for each customer](docs/guides/ordered-jobs.md)
 - [Expiring reservations](docs/guides/expiring-reservations.md)
 - [Save state and queue work together](docs/guides/transactional-outbox.md)
+- [Keep turn-based room state through restarts](docs/guides/turn-based-rooms.md)
+- [One actor per chat](docs/guides/one-actor-per-chat.md)
+- [Re-dispatch stored inbox rows after a crash](docs/guides/inbox-redispatch.md)
 
 ## Read more
 
 - [Five-minute Rails guide](https://solidobjects.dev/5min/rails)
 - [Virtual actors in Ruby on Rails](docs/virtual-actors.md)
 - [Guide for coding agents](docs/agents.md)
-- [Choosing Solid Objects](docs/fit.md)
 - [Comparisons with Solid Queue and GoodJob](docs/comparisons.md)
 - [Operations and recovery](docs/operations.md)
 - [Observability and diagnostics](docs/observability.md)
@@ -199,6 +265,7 @@ every claim in [`test/guides/`](test/guides/):
 - [Reactive ERB](docs/realtime.md)
 - [Detailed architecture](docs/architecture.md)
 - [Maintenance and continuity](docs/maintenance.md)
+- [The transmit family](docs/transmission.md)
 - [Detailed documentation](docs/)
 
 The dashboard, benchmarks, migration cookbook, schema, and exhaustive API

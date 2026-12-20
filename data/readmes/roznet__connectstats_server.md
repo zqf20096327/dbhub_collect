@@ -1,6 +1,6 @@
 # Web Service to ConnectStats and Garmin Health API
 
-![Icon](https://github.com/roznet/connectstats/raw/master/ConnectStats/Media.xcassets/ConnectStatsNewAppIcon.appiconset/ConnectStatsNewAppIcon76.png) 
+![Icon](https://github.com/roznet/connectstats/raw/main/ConnectStats/Media.xcassets/ConnectStatsNewAppIcon.appiconset/ConnectStatsNewAppIcon76.png) 
 This is an implementation of a server for [ConnectStats](https://github.com/roznet/connectstats) using [php](https://www.php.net) and [mysql](https://www.mysql.com)
 
 This is intended to both provide and API to be registered from [Garmin Health API](https://developer.garmin.com/health-api/overview/) and a server that can query the resulting saved data.
@@ -34,7 +34,7 @@ Assuming a `{baseurl}` for your server, it will provide implementation for the f
 | Activity Files             | `https://{baseurl}/api/garmin/file`           |
 | Deregistration             | `https://{baseurl}/api/garmin/deregistration` |
 
-Note that this is assuming your are using apache and using the [`.htaccess`](https://github.com/roznet/connectstats_server/blob/master/.htaccess) file in the distribution that redirect url to the corresponding file with php extension
+Note that this is assuming your are using apache and using the [`.htaccess`](https://github.com/roznet/connectstats_server/blob/main/.htaccess) file in the distribution that redirect url to the corresponding file with php extension
 
 
 ## Using the api from an app

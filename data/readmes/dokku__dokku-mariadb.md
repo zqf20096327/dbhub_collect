@@ -1,6 +1,6 @@
 # dokku mariadb [![Build Status](https://img.shields.io/github/actions/workflow/status/dokku/dokku-mariadb/ci.yml?branch=master&style=flat-square "Build Status")](https://github.com/dokku/dokku-mariadb/actions/workflows/ci.yml?query=branch%3Amaster) [![IRC Network](https://img.shields.io/badge/irc-libera-blue.svg?style=flat-square "IRC Libera")](https://webchat.libera.chat/?channels=dokku)
 
-Official mariadb plugin for dokku. Currently defaults to installing [mariadb 13.0.2](https://hub.docker.com/_/mariadb/).
+Official mariadb plugin for dokku. Currently defaults to installing [mariadb 13.1.2](https://hub.docker.com/_/mariadb/).
 
 ## Requirements
 
@@ -86,6 +86,7 @@ flags:
 - `-c|--config-options <string>`: extra arguments for the process the service container runs, not docker flags; use mount for mounts
 - `-C|--custom-env <string>`: semi-colon delimited environment variables to start the service with
 - `--definition <string>`: the definition to run the service on, instead of the one its image and version resolve to
+- `--enabled-plugins <string>`: a comma-separated list of the plugins the datastore runs, or all for every plugin its image ships, for datastores that choose their plugins (default: the datastore's default list)
 - `-i|--image <string>`: the image name to start the service with
 - `-I|--image-version <string>`: the image version to start the service with
 - `-N|--initial-network <string>`: the initial network to attach the service to
@@ -113,7 +114,7 @@ dokku mariadb:create lollipop
 You can also specify the image and image version to use for the service. It *must* be compatible with the mariadb image.
 
 ```shell
-dokku mariadb:create lollipop --image "mariadb" --image-version "13.0.2"
+dokku mariadb:create lollipop --image "mariadb" --image-version "13.1.2"
 ```
 
 An image other than mariadb has no version to fall back on, because the version this plugin pins belongs to mariadb, so name one alongside it.
@@ -227,6 +228,7 @@ flags:
 - `--databases`: show the databases an app can be linked to in the service, space separated
 - `--definition`: show the definition the service was created with
 - `--dsn`: show the service DSN
+- `--enabled-plugins`: show the plugins the service runs, all when it runs every plugin its image ships
 - `--export-args`: show the extra arguments every export of the service is run with
 - `--expose-host`: show the host the exposed DSN names
 - `--expose-mode`: show whether exposed ports are published through an ambassador or directly by the service container
@@ -1333,6 +1335,7 @@ flags:
 
 - `-c|--config-options <string>`: extra arguments for the process the service container runs, not docker flags; use mount for mounts
 - `-C|--custom-env <string>`: semi-colon delimited environment variables to start the service with
+- `--enabled-plugins <string>`: a comma-separated list of the plugins the datastore runs, or all for every plugin its image ships (default: the source's)
 - `-i|--image <string>`: the image name to start the service with (default: the source's)
 - `-I|--image-version <string>`: the image version to start the service with (default: the source's)
 - `-N|--initial-network <string>`: the initial network to attach the service to

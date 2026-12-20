@@ -24,7 +24,7 @@
 
 ---
 
-> **v2.4.0.** Plekt writes watched state and playback progress to connected media
+> **v2.6.0.** Plekt writes watched state and playback progress to connected media
 > servers, so **back up first** (Settings → Backup → Local). Report
 > issues on the [issue tracker](https://github.com/Lasikiewicz/plekt/issues).
 
@@ -83,8 +83,8 @@ check is still pending. Existing Unraid installs keep their current appdata path
 None of these talk to each other - they all talk to Plekt.
 
 - **Remembers** every watch, once, locally in SQLite
-- **Syncs** watched/unwatched state across Plex, Emby, Jellyfin, and Trakt, and preserves resume progress when a watched-state notification repeats during a rewatch
-- **Monitored libraries** - Choose which Plex, Emby, and Jellyfin libraries take part in watch sync under **Settings → Media servers**. Fresh installs and upgrades start with no libraries selected (showing a banner until configured), and newly added libraries remain unselected until opted in.
+- **Syncs** watched/unwatched state across multiple owned and friend-shared Plex, Emby, and Jellyfin servers plus Trakt and Simkl under one canonical history, and preserves resume progress when a watched-state notification repeats during a rewatch
+- **Monitored libraries** - Expand a server under **Settings → Media servers** and open **Libraries** to choose which Plex, Emby, and Jellyfin libraries take part in watch sync. Fresh installs and upgrades start with no libraries selected (showing a banner until configured), and newly added libraries remain unselected until opted in. The setup wizard asks for them on its **Media servers** step before you continue.
 - **Multiple episode copies** - Watch sync looks for matching copies across selected Emby and Jellyfin libraries, including separate HD and 4K libraries. Scheduled catch-up can mark a missed copy when Plekt already has a matching watch.
 - **Enriches** with posters, cast, episodes, and ratings from TMDB, TheTVDB, Fanart.tv, and OMDb
 - **Connects** to Overseerr/Jellyseerr for requests and availability
@@ -93,26 +93,32 @@ None of these talk to each other - they all talk to Plekt.
 
 ## Key Features
 
+- **Multi-server sync** - Connect multiple owned and friend-shared Plex, Emby, and Jellyfin servers per user from **Settings → Media servers** (`+ Add Media Server`). Each row shows the platform icon, server name, address when available, and status. The main Plex server also shows how many shares are connected. Expand a server to see its connection details and settings. Each user connects one Plex account and can add its other owned and friend-shared servers by ticking their libraries under the main Plex server's **Shared Libraries**. Each server has its own sync role (**Two-way** by default, **Send only** from that server, **Receive only** to that server, or **Monitor only**), monitored libraries, local pacing, Plex historical-sync, Continue Watching / Next Up mirroring, and Seerr availability settings, with per-server targeting in Force Sync and Rating Sync
 - **Canonical sync** - Seamless two-way sync keeps watched state aligned across every connected app with intelligent auto-reconciliation
-- **Force Sync** - Flexible on-demand sync per-title (with season scoping) or library-wide with comprehensive live progress logging; Plex watched scans page every section and report failures in the preview. Confirmed plans report partially applied results with missing titles instead of counting unmatched items as done. Library replay uses four workers while keeping each item's order; cancellation also stops preview scans between pages. Title pushes finish local media servers before draining a paced, retrying Trakt queue
+- **Full Sync wizard** - A resumable, step-by-step wizard in **Settings → Sync → Sync Tools → Full Sync**: choose servers and libraries (with an optional Plekt backup), scan each selected server in parallel (one library at a time per server), pull watched items Plekt lacks into Plekt and lock in match fixes on **Pull in**, then advance to the separate **Review** step to decide conflicts and approve every write (the Review summary shows writes per server and warns that Push out writes to all media servers), then **Push out** applies only what you approved to every copy on the servers (it will not start if nothing is approved). The Summary lists what was written, what was skipped and each issue with a fix: Retry failed writes (safe repeats only), Fix in Plex/Emby/Jellyfin/Silo, or Decide on Review. Full Sync tracker delivery is off. A queued Simkl watch pauses if its local record disappears. Older pending wizard updates are checked for matching receipts without resending. Changing legacy Plex credentials requires a fresh transfer review. A Plex correction stops if the target IDs changed or the match lacks an approved ID. Full Sync and initial transfer recheck local watches after reading the destination. A new run starts from the previous scope, a stage with nothing to write needs one Continue, a run survives restarts and a left-menu indicator above Sync - Idle resumes it; items that couldn't match are listed once per title with the reason and a link to the Database repairs tool that fixes them.
+- **Legacy Force Sync** - Flexible on-demand sync per-title (with season scoping) or library-wide with per-server targeting checkboxes and comprehensive live progress logging; Plex watched scans page every section and report failures in the preview. Confirmed plans report partially applied results with missing titles instead of counting unmatched items as done. Library replay uses four workers while keeping each item's order; cancellation also stops preview scans between pages. Title pushes finish local media servers before draining a paced, retrying Trakt queue
+- **Silo watch sync** - Connect Silo with a profile-scoped key or an account key and profile selection, then select movie and TV libraries. Finalized playback recovery uses `admin:monitor:read` on the main API key or a separate monitoring key. Full Sync retries slow Silo item reads and records timestamped resumes without treating missing progress as a clear. Silo writeback requires its timestamped webhook. A confirmed watched flag does not guarantee that Silo preserved the original watch date. Queued tracker writes are checked against the source profile's monitored libraries. Seerr availability checks cover Plex, Emby and Jellyfin. See the [Silo setup and capability limits](docs/settings.md#silo-watch-sync) for watched state, resume and history import.
 - **Instant state restoration** - Automatically synchronizes watch history to newly added media and rebuilt server libraries
 - **Cross-platform resume** - Pause playback on one server and pick up right where you left off on another
+- **Watch Now** - Open a title from the server icons on its detail page, including Silo. If an app has the title on several connected servers, choose which server to open.
 - **Up Next quick settings** - The dashboard cog includes **Sync Up Next to media apps**, five queue orders, and a separate **Part watched first** toggle. **Closest to finishing** counts released, unwatched episodes in the current season. **Custom** order is saved per account.
-- **Up Next sync** - Manual pushes use the current server queue. Plex, Emby and Jellyfin receive resume or rail updates only after a successful feed read. Jellyfin rail refresh updates the predecessor's play date while preserving watched state, play count and resume position.
-- **Up Next overrides and Mirror** - Choose **Latest released** or pin a show's queue placement. Preview and opt in to Mirror per app. Plex and Emby can hide eligible items and Jellyfin is order only.
+- **Up Next sync** - Manual pushes use the current server queue, verify post-write native rail readbacks, and report episode membership separately from display order. Rail checks classify each item into one outcome (**Matched**, **Corrected**, **Protected**, **Unavailable**, **Unsupported**, **Conflict**, **Failed**, or **Unverified**), preserving genuine playback progress, explaining intentional exclusions (user dismissals, dropped titles, and later watched seasons), earlier unwatched mid-season episodes, and new-season rules, and never treating a failed fetch as an unavailable episode. Rail refreshes check duplicate episode copies for conflicting IDs, watched state and resume progress. Plex, Emby and Jellyfin receive resume or rail updates only after a successful feed read, while Silo calculates its own Continue Watching rail. The dashboard sync tooltip and the **Synced …** status button's details dialog surface these outcomes and separate display-order notes from the latest push (`GET /api/up-next/report` also provides a read-only cross-app report). Jellyfin rail refresh updates the predecessor's play date while preserving watched state, play count and resume position. Continue Watching removals sync bidirectionally across Plex, Emby, Jellyfin, Silo, and Plekt with live corroboration, durable per-connection retries, and verified newer-play revival while keeping watch history intact.
+- **Up Next overrides and Mirror** - Choose **Latest released** or pin a show's queue placement. Preview and opt in to Mirror per app to align display order (without affecting episode membership) and hide dismissed, dropped, or finished items on Plex and Emby; Jellyfin Mirror is order only, and Silo calculates its own Continue Watching rail.
 - **Theme-aware interface** - Dark mode uses Plekt's logo green for navigation and settings accents.
 
 - **Dropped titles** - Drop or un-drop a show or movie from its detail page or an Up Next card’s three-dot menu. History and resume progress stay intact. Dropped-only library/history views and a separate current-title count in Stats make intentional drops easy to find. A completed live play after the drop restores the title; historical imports and played flags leave it dropped. Drops sync both ways with Trakt (shows) and Simkl (shows and movies), with safe list restoration on un-drop. Failed writes retain their intent and retry after an hour; a new explicit action retries immediately. Overlapping event and scheduled runs cannot send the same action concurrently, including across processes.
 - **Rewatch tracking** - Full multi-watch history logging with smart deduplication that preserves authentic repeat viewings
 - **Mobile dashboard cards** - Compact lower rows with larger posters; posters-only history cards expand their details to the right.
+- **Tablet layout** - The sidebar search stays within the navigation, page controls wrap within the header, and touch-first browsers keep full-size controls in portrait and landscape.
 - **Now Playing dashboard** - Real-time playback monitoring with a panel that features part watched and Up Next items around live sessions (configurable from its cog), optional Plekt-authoritative Up Next sync that queues a coalesced provider push whenever the queue changes (to Plex/Emby Continue Watching and Jellyfin Next Up), show-level Up Next dismissals, media-type-aware Watch History, weekly watch activity trends, and recent history; desktop gives the four sections equal height and reserves matching space for their titles and card-rail sliders, while phones show taller, wider featured Up Next cards with larger posters. Clearing a part watched item on Plex, Emby or Jellyfin clears the other servers' resume positions too; Plex's per-minute check also catches cleared resume-only items and pending watched-flag reviews when their notifications are missed.
-- **Sync Activity hub** - Live grouped activity by movie/show, with all resume checkpoints and destination results preserved behind each row, clear reasons for skipped destinations, unresolved cross-platform matches with per-item Fix match actions, targeted retry for actual failed destinations (only the newest unresolved result per movie/episode is retried, individually or all at once as a background job that survives closing the tab; expected missing-library skips are excluded), show-wide Fix Match and retry-all controls for Trakt mismatches, dismiss controls for shows Trakt does not contain, compact tracker warnings with direct Simkl and Trakt history links, blocked-restore repair grouped by show with Fix Match and skip controls, and downloadable group logs
+- **Sync Activity hub** - Needs attention groups failures by connection and cause and explains what to fix before retrying. Open Details for the original response. In progress shows active jobs, scheduled retries and automatic tracker checks. Simkl holds explain which watches are awaiting confirmation and which extra copies you can clear without deleting history. History keeps searchable activity by movie/show, with all resume checkpoints and destination results preserved behind each row, clear reasons for skipped destinations, unresolved cross-platform matches with per-item Fix match actions, targeted retry for actual failed destinations (only the newest unresolved result per movie/episode is retried, individually or all at once as a background job that survives closing the tab; expected missing-library skips are excluded), show-wide Fix Match and retry-all controls for Trakt mismatches, dismissal of current sync issues while retaining history and audit logs, compact tracker warnings with direct Simkl and Trakt history links, blocked-restore repair grouped by show with Fix Match and skip controls, and downloadable group logs
 - **Sync Activity retention** - Activity rows and retry and dismissal information remain available; recognized raw request and response body fields in debug data are trimmed after 90 days.
 - **Background-friendly activity** - Sync Activity skips its periodic refresh while the browser tab is hidden and refreshes on return when the view is active and unpaused.
+- **Initial watch-state sync** - After confirming an initial sync for a new server, follow its live progress or cancel it in **Settings → Media servers**. The **Currently syncing** panel in Sync Activity links directly there.
 - **Rich analytics & stats** - In-depth all-time and period reports, top shows, and platform playback distribution; same-title shows with conflicting provider identities retain separate rankings and artwork. On desktop, the top-ten leaderboard and monthly activity chart use the available page height
 - **Server Logs controls** - Pause live updates, follow the newest entries, or filter text within a category. Scrolling up stops following; Download Logs exports every category for a range you pick (last hour, 6 hours, 24 hours, 3 days, or all kept logs).
-- **Playback detection cadence** - Set up plugins/playback webhooks for prompt updates. Plekt checks for missed activity every 5 minutes while idle to reduce background requests, then every 10 seconds once playback is detected. The dashboard refreshes separately every 10 seconds.
-- **Webhook delivery test** - A Test button beside the Emby and Jellyfin webhook options in Settings > Webhooks opens a pop-up that checks marking an item played in Emby or Jellyfin reaches Plekt, for the Plekt plugin or the built-in or Jellyfin Webhooks plugin. The test records and syncs nothing, then offers to unmark the item and explains the likely cause if nothing arrives.
+- **Playback detection cadence** - Set up plugins/playback webhooks for prompt updates. Plekt checks for missed activity every 5 minutes while idle to reduce background requests, then every 10 seconds once playback is detected. While a dashboard is open, Emby and Jellyfin servers that sent this Plekt no plugin or webhook event in the last 7 days (such as servers shared with you) are checked every 30 seconds instead. When such a server runs Plekt plugin 0.1.3 or later, Plekt pulls your own playback events from it with your sign-in, so playback shows within seconds with no setup by the server owner. Emby pause and resume events keep the Now Playing card current between session checks. Jellyfin plugin 0.1.3 relies on session polling for pause and resume. **Settings → Media servers** shows which path each such server uses: **Plugin - Connected**, **Plugin installed by owner - update needed**, **Plugin feed turned off by owner**, or **Polling** (**Checking plugin...** for a moment after Plekt starts). The dashboard refreshes separately every 10 seconds.
+- **Webhook delivery test** - Use **Test** in the setup guide inside an Emby or Jellyfin server's **Plugin & webhook** section under **Settings → Media servers** to check whether marking an item played reaches Plekt. This works with the Plekt plugin, Emby's built-in webhooks, or the Jellyfin Webhooks plugin. The test records and syncs nothing, then offers to unmark the item and explains the likely cause if nothing arrives. A mark that arrives through the plugin event feed passes too, but the result says so, because the webhook itself was not tested.
 - **Personal media organization** - Save movies, shows, and episodes to a watch list or playlists (optionally synced two ways to Plex, Emby, and Jellyfin, or filled automatically from genre, original language, year, and watched rules, with TV playlists holding the next episode of each show, and watched items removed if you choose), and rate them from their media pages; episode ratings use one canonical show/season/episode identity everywhere
 - **Cache-first media detail pages** - Reuse the latest local history snapshot on reload so known artwork, summaries, watched rows, and watch dates stay visible while provider metadata refreshes; cast profiles switch between Movies and TV Shows with boxed Year and Genre filters, and center the portrait and profile details on phones; pages without actions hide the empty action row while keeping the page title visible; on phones, the Options menu stays beside the detail title; metadata, availability, service links, and ratings share a table on every screen size
 - **Paged media libraries** - Movies and TV Shows load more cards as you scroll without rebuilding the cards already on screen, preserve separate titles when poster artwork is shared, and show a loading indicator while fetching; Posters only expands a selected card in place at the current poster size, with details beside the poster on phones; Next Airing shows the TV library as a dated list; saved TV pages revalidate after 30 minutes when reopened
@@ -120,19 +126,19 @@ None of these talk to each other - they all talk to Plekt.
 - **Per-show episode order** - Choose Aired, DVD or any other order TheTVDB lists for a show from its Episode order menu, and review, save, replace or remove DVD-to-aired episode links. Manual episode actions use the selected order, and watches retain verified aired identities in storage and tracker writes; Up Next displays the selected order with its label. The show page preserves the selected-order watched mapping when dashboard history refreshes. Review decisions refresh displayed watch state, and older unwatched snapshots cannot hide a newer confirmed watch. Detail-page Force Sync checks and translates every imported episode before saving watches. Conflicting earlier history enters Manual Watch review, where an administrator can compare episode identities and confirm a repair after a local backup. Simkl cannot confirm episodes in a non-Aired order, so those shows are not sent to it.
 - **Personal Rating Sync** - One-toggle, two-way rating sync with connected Plex, Emby, Jellyfin, Trakt, and Simkl accounts through an isolated durable queue, with Plekt as the conflict authority; Simkl uses stored library-check observations and holds unsafe rating writes. Scans missing at least two ratings and over 20% of a provider's rated baseline pause for review with approve/dismiss controls that preserve ratings until approved
 - **Plex Watchlist Sync** - One-toggle, two-way sync between Plekt and the Plex account watchlist, with safe first-run union, durable retries, a Sync now action, and a plain-language explanation of anything Plex refuses
-- **Upcoming episodes calendar** - Air date schedule for upcoming and past releases, pre-cached for instant loading; same-day episodes are grouped by show with a View more control
+- **Upcoming episodes calendar** - Air dates for upcoming and past episodes. The selected month loads from local schedule data first, then adjacent months fill in as you browse. Same-day episodes are grouped by show with a View more control.
 - **Private calendar feed** - Subscribe from a calendar app to upcoming episodes, movie release dates or both for titles in your library; both are selected by default, and the **Subscribe** button on Upcoming generates or revokes the private URL
 - **Discover hub** - Personalized recommendations from your watch history plus cached trending, now-playing, airing-today, and genre feeds paint immediately from saved data, exclude titles you have already watched, and refresh live through the update stream with direct TMDB detail navigation; cards match the width used on other media pages
 - **External tracker sync** - Trakt and Simkl use device authorization and encrypted tokens, with independent connection/import controls. Trakt preserves per-play history and translated episode mapping; show replacement preserves Trakt-only plays or refuses conflicting targets before writing
   Simkl uses explicit user/media-event checks, persisted activity cursors and baseline/delta observations, with durable watched writes confirmed by provider readback. Unsafe baseline observations stay available to explicit full-sync previews without filling Sync Attention; unsafe new deltas remain visible for review. Eligible concurrent writes share batches of up to 100 with a quota reserve. Plekt rechecks held Trakt and Simkl watches automatically every six hours and clears the hold when the tracker confirms the exact item and watch date. Unconfirmed writes stay held without automatic resend. Ratings that could create watched/list state, unresolved anime/special identity, list-destructive unwatches, paid rewatches and automatic absence reconciliation remain blocked. Plekt retains its full local history independently of provider limits.
-  **Watch updates on hold** in Sync Activity groups updates by movie or show and identifies each tracker. Both Trakt and Simkl holds are rechecked automatically every six hours, and **Check watch status** runs that check immediately and shows how many updates are still on hold. **Cancel selected updates** removes the updates for selected titles from the queue and preserves local and tracker watch history. For alternate-order episodes skipped by Simkl, **Review Simkl updates** on the show matches each skipped watch by title and air date and sends only the selected watches that match exactly one Simkl episode with the same aired numbering.
+  **Watch updates on hold** in Sync Activity groups updates by movie or show and identifies each tracker. **Check watch status** checks the trackers and shows how many updates are still on hold. Plekt clears stale unsent Trakt unwatch entries when local records confirm that the same unwatch already succeeded. **Cancel selected updates** removes the updates for selected titles from the queue and preserves local and tracker watch history. For alternate-order episodes skipped by Simkl, **Review Simkl updates** on the show matches each skipped watch by title and air date and sends only the selected watches that match exactly one Simkl episode with the same aired numbering.
   **Retry failed** on a Sync Activity item shows what failed and what Plekt will retry. The popup stays open and shows the retry result and any app errors. A Simkl update that was never sent because the watch arrived without IDs is queued again for the next Simkl batch.
   Bulk manual watched actions gather Simkl writes into chunks of up to 100, independently of LAN concurrency, and queued captured intents gather up to 100 per run with individual watch-row outcomes. Single watches remain immediate. Batch preflights respect the known quota reserve; failed or invalid preflights save a hold until quota reset, surviving restarts. Four requests apply per chunk; unrelated sequential watches can form separate chunks. Manual full sync requires a one-hour item preview with deselection, fresh-state rechecks and a verified backup. First-run selected history imports start on Continue without a separate preview approval, retaining the backup and freshness guards. Selected imports propagate to their listed media-server destinations; dates already on a destination are preserved. Simkl selected sends show request estimates and retain the quota reserve. Sends audited as missing from Simkl's current progress remain held for review and skipped by later previews. Incremental checks read a separate ratings delta only when rating activity changes, so rating-only edits and explicit clears are captured. After first-run imports finish, the add-only initial outward pass exposes per-destination progress and remaining or held items above Sync / Idle.
 - **Seerr integration** - Discover and request movies and TV shows directly from detail pages via Overseerr or Jellyseerr; opening Settings skips automatic Seerr capability requests
 - **Movie collections** - Explore related franchise entries, sequels, prequels, and spin-offs from movie detail pages and collection search results
 - **Direct server deep links** - Quick one-click links to jump directly to any title in Plex, Emby, or Jellyfin
 - **Automated backups** - Built-in daily local backups with optional scheduled remote backups to Backblaze B2, S3-compatible storage (Cloudflare R2, AWS S3, MinIO, Wasabi, and others), WebDAV, Dropbox, or an external mounted folder; full restores first save a SQLite recovery snapshot, safety watch snapshots survive at least seven days, and interrupted restore fences recover after a three-minute stale heartbeat, while failure notices remain until dismissed
-- **Guided first-run setup** - A one-time account claim replaces the old generated-password dead end, followed by a resumable `/setup` wizard that offers enabled watch trackers together, connects media servers, adds metadata, configures webhooks, and tunes watch and Up Next sync. Continue on Import & sync starts an add-only initial outward pass after selected imports finish; its progress chip shows destination counts and remaining items, with interrupted or uncertain sends kept for review
+- **Guided first-run setup** - A one-time account claim replaces the old generated-password dead end, followed by a resumable `/setup` wizard that offers enabled watch trackers together, adds metadata, connects media servers, sets up plugins and webhooks, optionally connects Seerr and Tautulli, and tunes watch and Up Next sync. Continue on Import & sync starts an add-only initial outward pass after selected imports finish; its progress chip shows destination counts and remaining items, with interrupted or uncertain sends kept for review
 - **Self-hosted & private** - Runs entirely on your own hardware with dedicated SQLite storage and full data ownership
 - **Enterprise-grade security** - Hardened with strict Content Security Policy (CSP), scrypt password hashing, rate limiting, cross-site mutation checks, HMAC session signing, and an optional 90-day Remember me sign-in; logout revokes the individual session across restarts
 - **High-performance artwork cache** - Fast local caching for high-resolution posters, backdrops, and logos from TMDB, TheTVDB, and Fanart.tv; metadata is warmed in the background as media is discovered or a TV show is rematched so the dashboard stays cache-first
@@ -463,13 +469,13 @@ once. Plekt then opens the guided `/setup` wizard. You can return to it later wi
 Select **Remember me for 90 days** on the login screen to extend that browser's sign-in
 from the usual seven days. Signing out revokes the session.
 
-The wizard has nine stages:
+The wizard has ten stages:
 
 **1. Overview.** Review what the wizard configures. Only a tested Plex, Emby, or
 Jellyfin connection is recommended, but no server is required to finish; Trakt, extra
 metadata providers, webhooks, and backups can be skipped and configured later.
 
-**2. Trakt (optional).** Select **Connect Trakt**, open the displayed activation page,
+**2. Trackers (optional).** For Trakt, select **Connect Trakt**, open the displayed activation page,
 and enter the device code. Plekt uses its built-in Trakt app credentials, so no
 personal API key or Trakt VIP subscription is required. Leave **Import watch history
 from Trakt** selected if you want existing plays imported. Connecting Trakt before the
@@ -481,51 +487,87 @@ Continue on the Trackers stage.
 [themoviedb.org](https://www.themoviedb.org/settings/api). TMDB supplies posters,
 backdrops, cast, episode details, and search. TheTVDB and Fanart.tv work immediately
 with built-in shared access; personal keys can be added for higher limits. OMDb and
-YouTube remain optional and disabled until you add their keys.
+YouTube remain optional and disabled until you add their keys. Expand a provider row to
+enter its key directly in the setup wizard.
 
-**4. Media servers.** Set up and test at least one supported server. You can connect
-more than one:
+**4. Media servers.** Set up and test a server for watch tracking, or skip this step to
+mark watches manually. You can connect multiple Plex, Emby, Jellyfin, and Silo servers
+and manage them later in **Settings → Media servers**:
 
-- **Plex** - connect your Plex account and select a server, or enter its URL, token,
-  and username manually. This step also flags disabling Plex's "Refresh library
-  metadata periodically" scheduled task (Plex → Settings → Scheduled Tasks) - it can
-  occasionally re-match library items during its own maintenance window and reset
-  their watched state.
+- **Plex** - connect your Plex account and tick the libraries to monitor on each owned or
+  shared server in the sign-in dialog, or enter a server URL, token, and username manually.
+  Each Plekt user connects one Plex account; other servers on that account can be added
+  later under the Plex server's **Shared Libraries** or by signing in again. This step also flags disabling Plex's
+  "Refresh library metadata periodically" scheduled task (Plex → Settings → Scheduled
+  Tasks) - it can occasionally re-match library items during its own maintenance window and
+  reset their watched state.
 - **Emby** - sign in with the server URL, username, and password to obtain a token, or
   enter an API key and user ID manually. The password is not stored.
 - **Jellyfin** - use Quick Connect, sign in with a username and password, or enter an
   API key and user ID manually.
+- **Silo** - enter the server URL and API key. Choose a profile if you use an account key,
+  then select the movie and TV libraries to monitor. See [Silo watch sync](docs/settings.md#silo-watch-sync)
+  for monitoring permissions and optional writeback setup.
 
-For each tested server, leave **Import watched status** selected to bring its existing
-history into Plekt. Those imports wait for the Trakt import when necessary so the
+For each tested Plex, Emby, or Jellyfin server, leave **Import watched status** selected
+to bring its existing history into Plekt. Those imports wait for the Trakt import when necessary so the
 best available watched dates are retained. Only one connection mode is active for each
 server at a time.
 
-**5. Webhooks.** Plex watch-state updates are received automatically and need no manual
+**5. Plugins.** Plex watch-state updates are received automatically and need no manual
 webhook - this step also flags disabling Plex's "Refresh library metadata periodically"
 scheduled task, which can otherwise reset watched state during its own maintenance
 window. For Emby or Jellyfin, expand its setup card, follow the provider-specific
 instructions, then confirm that the webhook is configured; cards for servers you
 haven't connected yet are shown too, so you can read what's involved before deciding.
-Scheduled polling continues as a backstop. See the [Webhook Setup](#webhook-setup)
+Scheduled polling continues as a backstop. Silo uses a monitoring key for live playback
+updates and skips plugin setup. See the [Webhook Setup](#webhook-setup)
 section for the full provider instructions.
 
-**6. Backup (optional).** To schedule encrypted local backups, choose a backup time and
+**6. Connections (optional).** Expand **Seerr** to enter and test its connection. The
+administrator can also save the **Tautulli live connection** here (Tautulli URL and API
+key), which Plekt uses to list Plex users, bring in their Plex history and check Plex watch
+reviews.
+
+**7. Backup (optional).** To schedule encrypted local backups, choose a backup time and
 retention count, enter an encryption passphrase of at least 12 characters, and select
 **Remember the passphrase for scheduled backups**. Scheduled jobs cannot run unless the
 passphrase is remembered because nobody is present to enter it.
 
 To add an off-server mirror, expand **Remote destinations** and use the **+** card to pick **Backblaze B2**, **S3-Compatible** (Cloudflare R2, AWS S3, MinIO, Wasabi, and others), **WebDAV** (Nextcloud, ownCloud, Hetzner Storage Box, NAS), **Dropbox**, or an **External / Mounted Folder**. Each destination has a setup guide and a **Test** action. The Dropbox form also includes **Connect Dropbox**. Save and test at least one destination before enabling scheduled remote uploads.
 
-**7. Import & sync.** Review the Trakt and media-server imports you selected. Imports
-continue in the background, so you do not need to wait on this page. Trakt runs first;
-selected server imports may show **Waiting** until it finishes.
+With added users, only the install administrator sets up destinations and schedules. Each user's watch-history backups go to their own folder on every destination (for example `/Plekt Backups/<username>/`). The administrator manages each user's backups and restores from that user's card in **Settings → Users**.
 
-**8. Options.** Choose how app-marked watched flags are dated or sent to Manual Watch
+Besides watch history, backups can include ratings, the watchlist, playlists and Up Next choices. The administrator picks these for everyone under **Settings → Backup → Remote → What to include** (all four to start with) and can choose differently for one user on their card in **Settings → Users**; each switch saves as soon as it changes. Restoring a backup replaces each of these with the backup's copy without pushing anything: playlists come back unlinked from media-server playlists, and a restored watchlist waits for **Publish restored watchlist**.
+
+Choose **Move from Plex** or **Keep using Plex alongside other servers** to suggest Plex
+history alone. **Combine existing histories** suggests all eligible imports and **Start fresh**
+suggests none. Edit choices individually. Roles stay unchanged. Verify Silo writeback to
+receive watches, and import a Silo profile separately only if you want its existing plays.
+
+**8. Import & sync.** Review the Trakt and media-server imports you selected. Imports
+continue in the background, so you do not need to wait on this page. Trakt runs first;
+selected server imports may show **Waiting** until it finishes. The optional one-time Tautulli
+and Netflix imports are on this step too; the Tautulli connection they use is set up under
+**Connections**.
+For Silo, open the profile's watch-history preview and commit the plays you want to import.
+Check each named recipient and fix or exclude blocked destinations. Continue starts server
+imports and then sends missing watches. Review **Initial sync results** for destination counts and next steps for held titles in Settings → Sync tools.
+When connecting another server later, choose **Preview missing watches** to check counts
+before adding watches. This leaves existing plays, dates and progress alone. Signing
+back in does not repeat the offer. Merge and overwrite options are available separately
+under **Sync tools → Advanced merge or overwrite**.
+If Plekt cannot verify an alternate episode order or the tracker account changes before
+sending, it holds the affected plays for review.
+
+**9. Options.** Choose how app-marked watched flags are dated or sent to Manual Watch
 Review, and whether to enable **Sync Up Next to media apps**. In Manual Watch Review,
 each pending movie or episode shows its metadata and proposed watch date alongside
 clickable date options, with **Dismiss (mark unwatched)** at the top right and **Confirm
-watched** at the bottom right, so you can confirm items individually or tick multiple
+watched** at the bottom right. If a review's server or monitored library is unavailable,
+use **Remove review** to clear it without changing watch history or writing to a media
+server. Select multiple blocked reviews to remove them together. Confirm and ordinary
+Dismiss still require the source to be validated. You can also tick multiple eligible
 items (including shows or seasons) and confirm or dismiss them together from the top bar
 without a second date pop-up. Up Next sync is enabled by
 default; when enabled, Plekt keeps its Up Next queue in sync with Plex and Emby's Continue
@@ -536,7 +578,7 @@ Up Next view remains available. These choices can be changed later under Setting
 Sync → **Sync Tuning**. Automatic pushes reuse the shared Up Next snapshot. Saved library
 answers survive restarts and stay in use while expired answers are rechecked in the background.
 
-**9. Review.** Confirm the connection, metadata, webhook, backup, import, and option
+**10. Review.** Confirm the connection, metadata, webhook, backup, import, and option
 statuses, then select **Open dashboard**. A media server is optional; without one, watches
 can be marked manually from search. Any skipped item can be completed later from Settings
 or the dashboard setup checklist.
@@ -550,24 +592,27 @@ already watched in Plekt can be marked watched on the server automatically; see
 
 ## Webhook Setup
 
-Playback events reach Plekt via webhooks. Each platform's setup guide under
-**Settings → Webhooks → Setup Guides** includes a ready-to-copy URL with your secret
-already in it - it looks like:
+Playback events reach Plekt via webhooks. In **Settings → Media servers**, open an Emby or
+Jellyfin server and expand its **Plugin & webhook** section. It shows that server's plugin
+status, a ready-to-copy webhook URL that already contains your secret, the webhook secret,
+and the setup guide for that server:
 
 ```
 http://<YOUR_HOST>:5056/api/webhook?token=<your-secret>
 ```
 
 > [!IMPORTANT]
-> Use the full URL with `?token=` for servers that can't set custom headers. Rotating
-> the secret means updating it everywhere it's used.
+> Use the full URL with `?token=` for servers that can't set custom headers. One secret is
+> shared by all your servers: rotating it from any server card changes every server's URL,
+> so update it everywhere it's used.
 
 When an incoming episode disagrees with the stored numbering, Plekt checks the other
 metadata source and shows confirmed issues in Manual Watch review as **Fix Match Issue**.
 Dismissal lasts until the show's TMDB or TVDB id changes. These notices never change watch
 history or media-server state on their own.
 
-**Plex** - no setup required. Plekt connects to your Plex Media Server's WebSocket
+**Plex** - no setup required (the Plex card's **Notifications** section explains this and
+the Plex task to turn off). Plekt connects to your Plex Media Server's WebSocket
 notification channel automatically to capture watched and unwatched changes in real
 time, and polls playback progress as a backstop - every 10 seconds while something's
 playing, backing off to every 5 minutes while idle.
@@ -576,7 +621,9 @@ playing, backing off to every 5 minutes while idle.
 [beta releases](https://github.com/Lasikiewicz/emby-plugin-plekt/releases): download
 `Emby.Plugin.Plekt.dll`, copy it into Emby's `plugins` folder (`/config/plugins` inside the
 linuxserver.io Docker container), then restart Emby Server. Open **Settings → Plugins → Plekt**,
-paste the complete webhook address from **Plekt → Settings → Media Servers → Webhooks**, and save.
+paste the complete webhook address from that server's **Plugin & webhook** section under
+**Plekt → Settings → Media servers**, and save. When you have multiple Emby servers, each
+server's URL includes a `server=<connectionId>` parameter that identifies the sender.
 Use a reachable LAN address or hostname in Docker, not `localhost`, and disable any built-in
 Emby webhook posting to the same Plekt server. The plugin needs no Premiere and is tested on
 Emby Server 4.10.1.0; other versions are unverified. It is not in Emby's plugin catalog.
@@ -587,11 +634,20 @@ unticked, and enable **Send All Properties**. Use only one sender.
 **Jellyfin** - Recommended: install the **Plekt** plugin from the Plekt repository (add
 `https://raw.githubusercontent.com/Lasikiewicz/jellyfin-plugin-plekt/main/manifest.json` under
 Plugins → Repositories, then install it from Plugins → Catalog) → open Dashboard → Plugins →
-Plekt → paste the complete webhook address from Plekt's Settings → Media Servers → Webhooks.
+Plekt → paste the complete webhook address from that server's **Plugin & webhook** section
+under **Plekt → Settings → Media servers**. When you have multiple Jellyfin servers, each
+server's URL includes a `server=<connectionId>` parameter that identifies the sender.
 The plugin needs no Webhooks plugin. Alternatively, install the **Webhooks** plugin → add a
 **Generic Webhook** named `plekt` (a display label; existing webhook names can stay unchanged)
 → paste the URL → enable `Playback Start/Progress/Stop` and `User Data Saved` under
 Notification Type, `Movies`/`Episodes` under Item Type → check **Send All Properties**.
+
+**Plugin updates.** Emby and Jellyfin server rows in **Settings → Media servers** show the
+installed Plekt plugin version when available. The sidebar shows an update when a connected
+server's known installed version is older than the published release. Open the server's **Plugin & webhook** section
+to see an available release for that server. Opening Media servers refreshes the loaded plugin
+versions at most once every five minutes. After installing an update and restarting the media
+server, select **Recheck** there for an immediate check. See the [Plugin Update Guide](https://plekt.net/docs/update-emby-jellyfin-plugin/).
 
 ---
 
@@ -621,13 +677,23 @@ skipped because they are not individual watches. Imported watches propagate auto
 **Settings → Sync → Sync Tools → Full Sync Watchstates** afterward to replay everything
 to a newly connected server.
 
-**From Tautulli (one-time):** open **Settings → Connections → One time imports**,
-configure the Tautulli URL/API key, select one user, preview completed
+**Tautulli live connection:** save the Tautulli URL and API key once under
+**Settings → Connections → Tautulli - Live connection**. Plekt keeps using it and only
+reads from Tautulli: it lists your Plex users at **Settings → Users → Add from server**
+and brings in their past Plex history when you add them, and it checks Plex watch
+reviews (below). The one-time Tautulli import uses the same connection.
+
+**From Tautulli (one-time):** open **Settings → Connections → One-time imports → Tautulli**,
+load the users of the saved Tautulli connection, select one user, preview completed
 history, and choose the media-server targets. Plekt creates a local watch-history
 backup before importing, keeps Tautulli unchanged, and merges same-day plays already
 represented by Trakt or another source while preserving rewatches on different days.
+With the Tautulli connection saved, a Plex watched flag waiting in Manual Watch Review closes on
+its own when Tautulli logged a completed play of that same item by your Plex account;
+the watch is recorded with Tautulli's play time and sent on once to your other servers
+and trackers (never back to Plex), like an approved review.
 
-**From Netflix (one-time):** under **Settings → Connections → One time imports**, upload
+**From Netflix (one-time):** under **Settings → Connections → One-time imports**, upload
 `ViewingActivity.csv` from the Netflix personal-information download (Account → Security &
 privacy → Download your personal information, then `CONTENT_INTERACTION/ViewingActivity.csv` in
 the ZIP). It covers every profile on the account, so tick the profiles you used before the
@@ -729,8 +795,8 @@ is in [`.env.example`](.env.example).
 | `WATCHED_PLAYED_SYNC_ENABLED` | `true` | Set `false` to disable watched/played propagation (recording still happens). |
 | `CATCHUP_SYNC_INTERVAL_MS` | `900000` (15m) | Frequency of catch-up library scans. |
 | `PLEX_UNWATCHED_POLL_INTERVAL_MS` | `60000` (1m) | Cadence of the Plex unwatched-reconciliation backstop poll. |
-| `EMBY_JELLYFIN_UNWATCHED_POLL_ENABLED` | `true` | Enables Emby's unwatched backstop poll and permits Jellyfin's fallback poll; Jellyfin also requires `JELLYFIN_UNWATCHED_POLL_ENABLED=true`. |
-| `JELLYFIN_UNWATCHED_POLL_ENABLED` | `false` | Jellyfin's ambiguous `Played=false` fallback is off by default; explicit Jellyfin unplayed webhooks remain authoritative. If enabled, the false state must repeat within the confirmation window. |
+| `EMBY_JELLYFIN_UNWATCHED_POLL_ENABLED` | `true` | Enables Emby's unwatched backstop poll and permits Jellyfin's per-connection fallback poll. Both polls ignore an unplayed item with a saved resume position. |
+| `JELLYFIN_UNWATCHED_POLL_ENABLED` | Unset (automatic) | Polls Jellyfin connections without a recent Plekt plugin webhook. Set `true` to poll every eligible Jellyfin connection or `false` to disable the Jellyfin fallback. The poll requires two `Played=false` observations within the confirmation window. |
 | `EMBY_UNWATCHED_POLL_INTERVAL_MS` / `JELLYFIN_UNWATCHED_POLL_INTERVAL_MS` | `300000` (5m) each | Cadence of each fallback poll when enabled. |
 | `JELLYFIN_UNWATCHED_CONFIRMATION_WINDOW_MS` | `1200000` (20m) | Window in which Jellyfin must report the same false state twice before the fallback propagates it. |
 | `WATCHED_THRESHOLD_PERCENT` | `90` | Playback % counted as watched (50-100). Settings takes precedence. |
@@ -755,6 +821,21 @@ For SQLite tables and persisted application data, see [`docs/sqlite-schema.md`](
 Added users receive their own scheduled sync and queued-job processing. Each user should
 connect their own Plex account; account sign-in blocks a Plex account already connected
 to another Plekt user to prevent shared watch history.
+Under **Settings → Users → Add from server**, the install administrator can expand **Show people on your servers**
+to create accounts from Emby, Jellyfin or Tautulli (the Tautulli live connection under Settings → Connections) and import each person's watched history.
+For Silo, choose a household profile and enter that member's profile API key.
+The member can select libraries and preview a history import in **Media servers**.
+If someone uses different names on different servers, select their accounts and enter the same
+**Plekt username** on each selected row to create one user.
+Set their password on their user card, where **Link Emby** or **Link Jellyfin** also links an existing user to their account and imports its history once. For new Plex plays, use **Link Plex** there to connect their own Plex account;
+Plex shows as set up only after a valid link. Plex Home managed profiles get a warning: their
+Tautulli history can be imported, but new plays need a separate Plex account that can use Link Plex.
+Unlinking Plex also disables that user's Plex sign-in, so the Plex account is free for another user.
+An Emby or Jellyfin account that another Plekt user has connected as their own cannot be linked
+to someone else, so one user's writes never come back as another user's plays.
+Added users land on their Dashboard and see Account, Media servers (where read-only
+admin-linked servers appear in the same list as their own personal or friend-shared servers),
+External trackers, Netflix import and Changelog in Settings.
 Non-owner Plex Now Playing uses a connected owner's session list on the same server,
 matched by user ID; each user's history and writes keep using their own connection.
 

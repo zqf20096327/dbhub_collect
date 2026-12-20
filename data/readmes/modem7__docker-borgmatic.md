@@ -6,11 +6,22 @@
 [![GitHub last commit](https://img.shields.io/github/last-commit/modem7/docker-borgmatic)](https://github.com/modem7/docker-borgmatic)
 [![User Guide](https://img.shields.io/badge/User_Guide-OmegaWiki-informational?style=flat&logo=bookstack)](https://www.modem7.com/books/docker-backup/page/backup-docker-using-borgmatic)
 
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/modem7)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-modem7-FFDD00?style=flat&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/modem7)
 
 Multiarch fork of [borgmatic-collective/docker-borgmatic](https://github.com/borgmatic-collective/docker-borgmatic) running on [S6 Overlay](https://github.com/just-containers/s6-overlay). Supports `linux/amd64` and `linux/arm64`.
 
 Includes [Borg](https://github.com/borgbackup/borg), [Borgmatic](https://github.com/borgmatic-collective/borgmatic), [Apprise](https://github.com/caronc/apprise), and optional Docker CLI for container stop/start hooks.
+
+---
+
+## How a backup run works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/modem7/docker-borgmatic/master/docs/diagrams/run-lifecycle-dark.svg">
+  <img src="https://raw.githubusercontent.com/modem7/docker-borgmatic/master/docs/diagrams/run-lifecycle.svg" alt="Sequence diagram of one scheduled backup run: crond starts borgmatic-start, which runs borgmatic; borgmatic pings monitoring, stops labelled containers through the Docker socket, dumps databases and creates the archive, starts the containers again, sends a finish ping or failure alerts and returns its exit code." width="960">
+</picture>
+
+Dashed parts are optional. Step-by-step evidence, the `docker stop` behaviour, secrets and restores are in [docs/](docs/README.md). There is also an [AI helper](docs/ai-helper.md).
 
 ---
 
@@ -85,7 +96,7 @@ docker exec borgmatic borgmatic config generate -d /etc/borgmatic.d/config.yaml
 
 ### Example files
 
-The image ships example configs in `/etc/borgmatic.d/` that you can use as a starting point. When you mount your own config directory, place your config there:
+The repository's [`data/borgmatic.d/`](data/borgmatic.d) directory holds example configs and hook templates to use as a starting point. They are **not** part of the image: copy what you need into the directory you mount at `/etc/borgmatic.d/`.
 
 | File | Purpose |
 | --- | --- |
@@ -93,18 +104,20 @@ The image ships example configs in `/etc/borgmatic.d/` that you can use as a sta
 | `config.yaml.example` | Remote repository with SSH and passcommand |
 | `config.full.yaml.example` | Annotated reference covering all common options |
 | `before-backup.example` | Hook script template run before each backup |
-| `after-backup.example` | Hook script template run after each successful backup |
+| `after-backup.example` | Hook script template run after each backup, successful or not |
 | `failed-backup.example` | Hook script template run on error |
 
 To use the hook scripts, make them executable and reference them in your config:
 
 ```yaml
 commands:
-  - before: everything
+  - before: configuration
+    when: [create]
     run:
         - /etc/borgmatic.d/before-backup
-  - after: everything
-    states: [finish]
+  - after: configuration
+    when: [create]
+    states: [finish, fail]
     run:
         - /etc/borgmatic.d/after-backup
   - after: everything
@@ -152,6 +165,8 @@ environment:
 
 Borgmatic will ping on start, success, and failure automatically.
 
+Other built-in monitors (Uptime Kuma, ntfy, Zabbix and more) are listed in [docs/guides.md](docs/guides.md#monitoring).
+
 ---
 
 ## Environment variables
@@ -162,12 +177,22 @@ Borgmatic will ping on start, success, and failure automatically.
 | `BORG_PASSPHRASE` | Repository encryption passphrase | — |
 | `BORG_PASSPHRASE_FILE` | Path to a file containing the passphrase (see [Secret files](#secret-files)) | — |
 | `BORG_RSH` | SSH command for remote repos, e.g. `ssh -i /root/.ssh/id_ed25519 -p 50221` | — |
-| `CRON` | Cron schedule for borgmatic (see [Scheduling](#scheduling)) | — |
+| `CRON` | Cron schedule, five fields or `@daily` etc. (see [Scheduling](#scheduling)); `false` disables | — |
 | `CRON_COMMAND` | Command cron runs | `borgmatic-start --stats -v 0 2>&1` |
 | `EXTRA_CRON` | Additional cron lines appended verbatim | — |
-| `DOCKERCLI` | Set to `true` to install Docker CLI and Compose at startup | — |
+| `DOCKERCLI` | Boolean: install Docker CLI and Compose at startup | — |
 | `EXTRA_PKGS` | Space-separated Alpine packages to install at startup | — |
-| `DEBUG_SECRETS` | Set to `true` or `1` to log secret variable values before/after expansion | — |
+| `DEBUG_SECRETS` | Boolean: log whether the passphrase variables are set, and their length (never the values) | — |
+| `STRICT_INIT` | Boolean: a failed package install, invalid `CRON`, missing secret file or failing init script stops the container with exit code 1 | — |
+| `HEALTHCHECK_MAX_AGE` | e.g. `25h`: the health check also fails if no backup succeeded within this time | — |
+| `BORGMATIC_LOCK` | Boolean: skip a scheduled run while the previous one is still running (exit 75) | — |
+| `CRON_JITTER`, `NICE`, `IONICE` | Random start delay in seconds; `nice` value; `idle` or `best-effort:N` | — |
+| `INIT_REPO`, `ENCRYPTION` | Boolean: create the repository if missing, with this mode (default `repokey-blake2`) | — |
+| `BACKUP_ON_START` | Boolean: run one backup at container start | — |
+| `SSH_HOST_KEY_CHECK` | `warn`, `fail`, `off`: [host keys](docs/ssh-host-keys.md) | `warn` |
+| `GENERATE_SSH_KEY`, `SSH_KNOWN_HOSTS`, `SSH_KEYSCAN_HOSTS`, `EXTRA_PIP`, `VALIDATE_CONFIG` | See [docs/options.md](docs/options.md) | — |
+
+Booleans accept `true`, `1`, `yes` or `on`, in any case. Failed installs are otherwise logged and cron still starts. Full reference: [docs/options.md](docs/options.md).
 
 Any Borg or borgmatic environment variable is passed through automatically — see the [borgmatic](https://torsion.org/borgmatic/) and [Borg](https://borgbackup.readthedocs.io/) documentation for the full list.
 
@@ -226,6 +251,8 @@ services:
     stop_grace_period: 10m   # adjust to suit your backup size and speed
 ```
 
+On `docker stop` the container holds shutdown until a running backup has exited, so `stop_grace_period` is the real deadline: the backup is only killed (SIGKILL from Docker) if it is still running when that period ends. With no backup running, `docker stop` returns in about 3 s. You do not need to change `S6_KILL_GRACETIME`: it only covers processes left over after the backup has exited.
+
 The container will print a warning at startup if it detects `borgmatic` being called directly (instead of `borgmatic-start`) in the active crontab.
 
 ---
@@ -243,14 +270,16 @@ secrets:
 
 If both `BORG_PASSPHRASE` and `BORG_PASSPHRASE_FILE` are set, the file value takes precedence.
 
+
+
+Borgmatic can also read secrets itself, with `{credential file /path}` or `{credential container name}` in its config. See [Provide your passwords](https://torsion.org/borgmatic/how-to/provide-your-passwords/).
+
 ### Manual commands with secrets
 
-When running borgmatic manually via `docker exec`, secrets are already available in the S6 container environment:
+When running borgmatic manually via `docker exec`, go through `with-contenv` so the container environment (including secrets set via `*_FILE` or `FILE__*`) is loaded:
 
 ```console
-docker exec borgmatic sh -c \
-  'export BORG_PASSPHRASE=$(cat /run/s6/container_environment/BORG_PASSPHRASE) \
-   && borgmatic list'
+docker exec borgmatic /command/with-contenv borgmatic list
 ```
 
 ---
@@ -298,7 +327,7 @@ commands:
             "mailtos://smtp.example.com:587?user=you@example.com&pass=secret&to=you@example.com"
 ```
 
-Or use borgmatic's native Apprise config (borgmatic 1.8.4+):
+Or use borgmatic's native Apprise config:
 
 ```yaml
 apprise:
@@ -317,7 +346,7 @@ apprise:
     title: Backup failed
 ```
 
-Borgmatic's logs are automatically appended to notification bodies from borgmatic 1.8.9+.
+Borgmatic's logs are automatically appended to notification bodies.
 
 ---
 
@@ -342,35 +371,26 @@ services:
       - backup
 ```
 
-The image ships ready-to-use `docker-stop.sh` and `docker-start.sh` scripts in `data/borgscripts/` — see [Example borgscripts](#example-borgscripts) for setup details. For quick inline use:
+The repository ships ready-to-use `docker-stop.sh` and `docker-start.sh` scripts in [`data/borgscripts/`](data/borgscripts) — see [Example borgscripts](#example-borgscripts) for setup details. For quick inline use:
 
 ```yaml
 commands:
-  - before: everything
+  - before: configuration
+    when: [create]
     run:
         - docker ps -q -f "label=backup" | xargs --no-run-if-empty docker container stop -t 60
-  - after: everything
+  - after: configuration
+    when: [create]
     states: [finish, fail]
     run:
         - docker compose --project-directory /opt/docker/mystack start
 ```
 
-Using `states: [finish, fail]` on the start command ensures containers are never left stopped, even if the backup fails.
+`when: [create]` stops containers only for backups, not for `repo-list` and the like; `states: [finish, fail]` restarts them even after a failure. See [stop and start hooks](docs/guides.md#container-stop-and-start-hooks).
 
-Without Docker CLI, you can still control containers via the socket API directly:
+To avoid mounting the raw socket, point `DOCKER_HOST` at a socket proxy ([example](docs/guides.md#docker-access-without-the-raw-socket)).
 
-```yaml
-commands:
-  - before: everything
-    run:
-        - 'echo -ne "POST /v1.41/containers/mycontainer/stop HTTP/1.1\r\nHost: localhost\r\n\r\n" | nc local:/var/run/docker.sock 80 > /dev/null'
-  - after: everything
-    states: [finish, fail]
-    run:
-        - 'echo -ne "POST /v1.41/containers/mycontainer/start HTTP/1.1\r\nHost: localhost\r\n\r\n" | nc local:/var/run/docker.sock 80 > /dev/null'
-```
-
-> Use `after: everything` with `states: [finish, fail]` to restart containers whether the backup succeeded or failed.
+Without Docker CLI you can still stop and start containers by sending `POST /containers/<name>/stop` and `/start` to the Docker socket (for example with `nc local:/var/run/docker.sock 80`).
 
 ---
 
@@ -405,7 +425,7 @@ docker compose -f docker-compose.yml -f docker-compose.restore.yml run --rm borg
   borgmatic extract --archive latest --path mnt/source/path/to/file --destination /mnt/restore
 ```
 
-Archive names include the hostname by default (`{hostname}-{now}`), so `--archive latest` only finds archives created under the same hostname. The restore service sets `hostname: borgmatic` to match the main service. If you changed `hostname` in your main compose file, change it here too, or make borgmatic independent of it by setting `archive_hostname: borgmatic` (Borg 1.4.5+) in your borgmatic config, or by using an explicit `archive_name_format` as in the example configs.
+Archive names include the hostname by default (`{hostname}-{now}`), so `--archive latest` only finds archives made under the same hostname. The restore service sets `hostname: borgmatic` to match the main service: change both together, or set `archive_hostname: borgmatic` (Borg 1.4.5+) or an explicit `archive_name_format`.
 
 Drop `--path` to extract the whole archive, or repeat it for several paths. Omit `--destination` and files are extracted into the container's working directory instead of `BORG_RESTORE`, so always set it. `--archive` takes `latest`, an archive name, or a hash; list archives with `borgmatic repo-list`.
 
@@ -528,18 +548,20 @@ volumes:
 
 ```yaml
 commands:
-  - before: everything
+  - before: configuration
+    when: [create]
     run:
         - /borgscripts/docker-stop.sh
-  - after: everything
+  - after: configuration
+    when: [create]
     states: [finish, fail]
     run:
         - /borgscripts/docker-start.sh
 ```
 
-Make sure the scripts are executable (`chmod +x`). The container ships ready-to-use example scripts in `data/borgscripts/` — copy them into your own `borgscripts/` directory and edit the configuration variables at the top of each file.
+Make sure the scripts are executable (`chmod +x`). The repository ships ready-to-use example scripts in [`data/borgscripts/`](data/borgscripts) (they are not inside the image) — copy them into your own `borgscripts/` directory and edit the configuration variables at the top of each file.
 
-The container also ships minimal hook templates in `/etc/borgmatic.d/` (`before-backup.example`, `after-backup.example`, `failed-backup.example`).
+The repository also has minimal hook templates in [`data/borgmatic.d/`](data/borgmatic.d) (`before-backup.example`, `after-backup.example`, `failed-backup.example`); copy them next to your config.
 
 ---
 
@@ -559,43 +581,21 @@ volumes:
 
 Stops any container carrying a `backup` label before borgmatic runs. Using a label rather than hardcoded names means you only need to update your other compose files, not this script, when services change.
 
-Label the services you want paused in their own compose files:
-
-```yaml
-services:
-  myapp:
-    labels:
-      - backup
-  mydb:
-    labels:
-      - backup
-```
-
-The script has two configuration variables at the top:
-
-```bash
-BACKUP_LABEL="backup"   # label key to filter containers — change if you use a different label
-STOP_TIMEOUT=60         # seconds to wait for graceful shutdown before force-kill
-```
 
 ### docker-start.sh — resume containers after backup
 
 Starts a compose stack after borgmatic finishes. Uses `docker compose start` rather than `up -d` to restart only containers that were previously running — it will not recreate services, pull new images, or start anything that was already stopped before the backup began.
 
-Edit the configuration variable at the top:
-
-```bash
-COMPOSE_DIR="/opt/docker/mystack"   # absolute path to your compose project directory
-```
-
-Wire both scripts together in your borgmatic config. Using `states: [finish, fail]` on the start command ensures containers are never left stopped, even when a backup errors:
+Wire both scripts together in your borgmatic config:
 
 ```yaml
 commands:
-  - before: everything
+  - before: configuration
+    when: [create]
     run:
         - /borgscripts/docker-stop.sh
-  - after: everything
+  - after: configuration
+    when: [create]
     states: [finish, fail]
     run:
         - /borgscripts/docker-start.sh
@@ -605,34 +605,6 @@ commands:
 
 Redis supports live backups via `BGSAVE` — the container does not need to stop. This script triggers a background save and waits for it to complete. When borgmatic runs immediately after, it backs up the resulting `dump.rdb` as a regular file.
 
-Configuration variables at the top:
-
-```bash
-REDIS_CONTAINER="redis"   # name or ID of the Redis container
-WAIT_TIMEOUT=120          # max seconds to wait for BGSAVE to finish
-```
-
-You need to mount the Redis data directory into the borgmatic container as a source, and include it in your borgmatic config:
-
-```yaml
-# docker-compose.yml (borgmatic service)
-volumes:
-  - /opt/docker/mystack/redis/data:/mnt/source/redis:ro
-```
-
-```yaml
-# borgmatic config
-source_directories:
-    - /mnt/source/redis   # directory containing dump.rdb
-```
-
-```yaml
-# borgmatic hooks
-commands:
-  - before: everything
-    run:
-        - /borgscripts/redis-backup.sh
-```
 
 > **Note:** If Redis is configured with `appendonly yes`, the AOF file is what matters, not dump.rdb. In that case, stop the container before backup and start it again after — the `docker-stop.sh` / `docker-start.sh` pair handles this if the Redis container carries the `backup` label.
 
@@ -687,7 +659,7 @@ See the [borgmatic database documentation](https://torsion.org/borgmatic/how-to/
 
 ---
 
-### Backing up Docker configuration
+## Backing up Docker configuration
 
 Mount your compose files read-only into the container as a backup source:
 
@@ -697,4 +669,10 @@ volumes:
   - /opt/docker/mystack/.env:/mnt/source/docker/.env:ro
 ```
 
-Then include `/mnt/source/docker` in your `source_directories`. This ensures your Docker stack definition is included in every backup alongside your data.
+Then include `/mnt/source/docker` in your `source_directories`.
+
+---
+
+## Licence
+
+GPL-3.0, like upstream [docker-borgmatic](https://github.com/borgmatic-collective/docker-borgmatic) and [borgmatic](https://torsion.org/borgmatic/). See [LICENSE](LICENSE).

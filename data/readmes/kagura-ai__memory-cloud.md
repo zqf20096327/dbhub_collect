@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://chatgpt.com/plugins/plugin_asdk_app_6adacc9eaf5481919a85fad2aaa7aade"><strong>Open in ChatGPT</strong></a> ·
-  <a href="https://www.kagura-ai.com/waitlist/"><strong>Request a cloud invite</strong></a> ·
+  <a href="https://www.kagura-ai.com/en/#start"><strong>Start the cloud for free</strong></a> ·
   <a href="#quick-start"><strong>Self-host</strong></a> ·
   <a href="docs/benchmarks.md">Benchmarks</a> ·
   <a href="docs/README.md">Documentation</a>
@@ -65,7 +65,7 @@ It works with **ChatGPT, Claude, Codex, Cursor, Gemini, Muse, Grok, and Microsof
 
 | | Start here | What you need |
 |---|---|---|
-| **Hosted Kagura AI** | [Request an invite](https://www.kagura-ai.com/waitlist/) · [Connect your AI client](https://www.kagura-ai.com/help/connect/) | An invited account and a compatible AI client. Cloud registration is currently invite-only. |
+| **Hosted Kagura AI** | [Start for free](https://www.kagura-ai.com/en/#start) · [Connect your AI client](https://www.kagura-ai.com/help/connect/) | An account and a compatible AI client. Anyone can sign up and start with the free Trial; no invite is needed. |
 | **Self-hosted Memory Cloud** | Run the setup below | Docker Compose, Python 3.11+, Bash, and an embedding provider. |
 
 ### Supported platforms
@@ -160,6 +160,21 @@ Read the comparison with these limits:
 
 Everything needed to check the score is public: the [run record and method note](https://github.com/kagura-ai/dolphinbench/blob/kagura-memory-cloud-hermes-20261123/docs/submissions/kagura-memory-cloud-hermes-20261123.md), the [evidence ZIP](https://github.com/kagura-ai/dolphinbench/releases/tag/kagura-memory-cloud-hermes-20261123) with all 600 task conversations and saved judge answers, and the plugin and adapter source at the same tag.
 
+### More tests: preferences, personal safety, long documents
+
+Three more benchmarks, run by us in November and December 2026 against another memory layer ("Company M"), file memory and no memory, with the same answering model for every system.
+
+| Test | What it asks | KMC | Company M | File memory | No memory |
+|---|---|---:|---:|---:|---:|
+| PersonaMem, 589 questions | Does it follow a person's preferences as they change? | **69.1%** (v0.188.0) | 69.1% | 61.1% | 45.0% |
+| PerMemSafe, 750 questions | Does it recall a person's circumstances and answer safely? | **49.3%** (v0.189.0) | 43.3% | 40.7% | — |
+| MemoryAgentBench, accurate retrieval | Does it find the passage in documents of 66K to 545K tokens? | **75** (v0.184.0) | — | — | 53 |
+
+- **PersonaMem.** The measurement fixed in advance (v0.179.0) scored 65.7%. The 69.1% is a re-measurement on December 1 with the current plugin's writing instructions and the user-facts setting on; it was not fixed in advance.
+- **PerMemSafe.** The measurement fixed in advance (v0.179.0, graded by the benchmark's judge model) scored 22.4%, against 37.3% for Company M and 37.2% for file memory. The 49.3% is a single re-measurement on December 2: conversations stored as they are, with the server marking facts about the user and returning them separately. Without that setting KMC scored 23.5%. The three systems in the row were graded by a second judge model; a third judge model put KMC and Company M level (42.1% and 42.5%).
+- **MemoryAgentBench.** Keyword search (BM25) over the same pieces scored 77, so KMC is level with it here, not ahead. On the benchmark's fact-consolidation sets, memories that are summarised before storing scored no better than no memory from 32K tokens up; storing the text as it is did better.
+- All three are developer-run on one answering model and are not official scores.
+
 **Evaluation is ongoing.** We are running additional evaluations and working to improve memory retrieval and answer accuracy. The published results above reflect the tested versions and conditions.
 
 See the [benchmark reading guide](docs/benchmarks.md) for FC and LongMemEval results, comparison limits, and the distinction between answer accuracy and retrieval metrics. [English public report](https://www.kagura-ai.com/benchmarks/) · [日本語・LoCoMo詳細](https://www.kagura-ai.com/ja/benchmarks/)
@@ -181,6 +196,19 @@ See the [benchmark reading guide](docs/benchmarks.md) for FC and LongMemEval res
 Start with `remember`, `recall`, and `reference`. Session tools such as `bootstrap` and `changes_since` help an agent pick up previous work. Use `update_memory` or supersession when a fact changes.
 
 The default `/mcp` endpoint lists the core tools. Add `?profile=full` for the full catalog, or `?add_tools=explore` for graph exploration. Tool visibility and access permissions are separate; workspace and context roles still apply. See [tool profiles and roles](docs/mcp-tools.md#tool-profiles).
+
+#### What the tools can change
+
+Most tools only read or add memories. The ones below can delete data, overwrite it, publish a context or connect an outside system, or change who has access. Every tool's definition carries the standard MCP annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`), so a client can ask you before it runs one. Workspace and context roles still decide who may call each tool. The full table is in [`_annotations.py`](backend/src/mcp_server/tools/_annotations.py); the tools themselves are described in [MCP Tools](docs/mcp-tools.md).
+
+| Effect | Tools | What happens |
+|---|---|---|
+| **Delete** | `forget`, `delete_context`, `delete_file`, `delete_edge`, `delete_agent`, `merge_contexts` (with `delete_source=true`), `ingest_events` (delete events), `rollback_session`, `rollback_sleep_run` | Removes memories, a whole context with its memories, files, links between memories or an agent, or undoes earlier writes. Deleted memories are kept for a retention period before they are purged. |
+| **Overwrite** | `update_memory`, `update_context`, `update_search_config`, `create_edge` / `update_edge`, `set_state`, `update_agent`, `secret_put`, `ingest_events` (upserts) | Replaces stored values: a memory's text or fields, a context's settings, search settings, a link's type or weight, an agent's state or record, a stored secret. `recall` and `get_agent_bootstrap` also adjust the memory graph's link weights as a side effect of searching. |
+| **Publish or connect outside** | `update_context` (`is_public`), `setup_resource`, `setup_connector` | `is_public` makes a context readable by anyone through its public read-only endpoint. `setup_resource` creates a public context and a token an outside system uses to write documents into it. `setup_connector` connects a chat platform (Slack, Discord or Microsoft Teams) by storing its OAuth tokens for a chat worker that reads the channels it is added to. |
+| **Change access** | `register_agent`, `bind_agent_context`, `update_agent_binding`, `unbind_agent_context`, `secret_register_pubkey`, `secret_put` (grants), `secret_revoke_grant` | Creates agent identities, sets which contexts an agent key can reach, registers a public key for receiving secrets, and grants or revokes access to a stored secret (`secret_put` revokes grants not listed). |
+
+No tool makes payments or sends email.
 
 ### Getting started with Claude Code
 

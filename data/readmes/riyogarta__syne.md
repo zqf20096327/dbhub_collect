@@ -64,26 +64,23 @@ cd syne
 bash install.sh
 ```
 
-**That's it.** `install.sh` is fully automated:
+**That's it.** `install.sh` installs what is missing (Python 3.11+, Docker, Ollama) and runs the setup wizard:
 
-| Step | What happens |
-|------|---|
-| ① | Choose chat provider |
-| ② | Auto-detect hardware → recommend models |
-| ③ | Enter Telegram bot token |
-| ④ | Docker + PostgreSQL + pgvector |
-| ⑤ | Ollama + embedding + evaluator models |
-| ⑥ | Database schema + systemd service |
+1. Choose the chat provider (ChatGPT/Claude/Grok sign-in or an API key)
+2. Local embedding model (Ollama), recommended from your CPU and RAM
+3. Telegram bot token (checked with Telegram), optional web search
+4. Vision and image generation: the chat model handles them itself when it can
+5. Database (PostgreSQL + pgvector in Docker) and agent name
+6. Systemd service started
 
-> When install finishes, Syne is running.
+> When install finishes, Syne is running. **Message your bot on Telegram right away: the first person to DM it becomes its owner.** Step-by-step details: [INSTALL.md](INSTALL.md).
 
 ### Server Tiers
 
-During `syne init`, the installer detects your server's CPU and RAM to recommend the best embedding and evaluator models. Higher-tier models produce better memory recall quality.
+During `syne init`, the installer detects your server's CPU and RAM to recommend the best embedding and evaluator models (always local, via Ollama). Higher-tier models produce better memory recall quality. Servers below 2 CPU cores or 2 GB RAM are refused.
 
 | Server | CPU | RAM | Embedding | Evaluator |
 |--------|-----|-----|-----------|-----------|
-| No Ollama | <2 core | <2 GB | Together AI (cloud) | - (rule checker: main LLM) |
 | Minimal | 2+ core | 2-4 GB | qwen3-embedding:0.6b (1024d) | qwen3:0.6b |
 | Moderate | 2+ core | 4-8 GB | qwen3-embedding:0.6b (1024d) | qwen3:1.7b |
 | Strong | 4+ core | 8-16 GB | qwen3-embedding:4b (2560d) | qwen3:1.7b |
@@ -368,7 +365,7 @@ syne restart
 
 - **Session storage** — whatsmeow keeps its device state in Syne's own PostgreSQL (`whatsmeow_*` tables), so `syne backup` covers the pairing too.
 - **Trigger word is mandatory** — in groups *and* DMs, including from the owner. Set it with `whatsapp.trigger_name` (falls back to `telegram.bot_trigger_name`, then the identity name). The one exception: **replying to one of Syne's messages** needs no trigger — the reply itself addresses the bot, and the quoted message is passed along as context. Syne's messages are recognised by id, and after a restart by the reply marker.
-- **Reply marker** — every message Syne sends on WhatsApp starts with 🐍 on its own line, so its replies are told apart from your own messages. Change or disable it with `syne config set whatsapp.reply_prefix ""`.
+- **Reply marker** — every message Syne sends on WhatsApp starts with the bot's own emoji (`identity.emoji`) on its own line, so its replies are told apart from your own messages. Change the identity emoji to change it.
 - **Running on your own number** — your own messages can call the bot too, in groups and in private chats with other people (trigger anywhere in the text). In a private chat the conversation stays the other person's, but your message is attributed to you, with your own access level. Syne recognises its own replies by message id and content, and a brake ignores more than 3 of your triggers per chat per minute.
 - **Members** — anyone who addresses the bot by name is registered as `public` on first contact. Manage them with `/wamembers` on Telegram: block, per-entry model override, per-member access level in groups, leave a group. **Delete** removes the entry from the allowlist, so it no longer appears in the list.
 - **Re-pairing** — WhatsApp logs linked devices out if the primary phone is unused for about 14 days, or when the device is removed from *Linked devices*. Syne tells the owner on Telegram when that happens; send `/restart` and scan the new QR it sends.
@@ -398,20 +395,14 @@ Syne can run on multiple machines. A **remote node** connects to a Syne server v
 
 ### Setup
 
-On the server (one-time):
-```bash
-# Gateway is built into Syne — no extra setup needed
-# It starts automatically with the main service
-```
+On the server: nothing to install. The gateway starts with Syne on port 8765 (`gateway.port`). No domain is required: on a private network or VPN the node uses `ws://<server-ip>:8765` (not encrypted). For an encrypted `wss://` connection over the internet, use a Cloudflare Tunnel to `http://localhost:8765` with `gateway.host` set to `127.0.0.1` (recommended), or a proxied domain with an Origin Certificate and `gateway.port` 8443 — see [INSTALL.md](INSTALL.md#remote-node).
 
 On the remote machine:
 ```bash
-git clone https://github.com/riyogarta/syne.git
-cd syne
-bash install.sh          # Same installer — select option 2 (Remote Node) during syne init
+curl -fsSL https://syne.codes/install.sh | bash   # choose 3. Remote node
 ```
 
-Pairing is done via Telegram: use `/nodes` to generate a one-time token, then enter it on the remote machine. After pairing, the node daemon starts automatically and reconnects on reboot.
+Get the node token from `/nodes` in Telegram (or `syne gateway token <name>` on the server) and enter it with the gateway address. The token works like an API key: it can be shown again and one token can be used on several machines. After setup, the node daemon starts automatically and reconnects on reboot. A new node starts as **public**; set it to owner or family in `/nodes`. Details: [INSTALL.md](INSTALL.md#remote-node).
 
 ### How It Works
 
@@ -435,11 +426,14 @@ Pairing is done via Telegram: use `/nodes` to generate a one-time token, then en
 ### Node CLI Commands
 
 ```bash
-syne node init           # Pair with server
+syne node init           # Connect with a node token
+syne node token          # Replace the token (after New token in /nodes), no reinstall
 syne node start          # Start node daemon
 syne node stop           # Stop node daemon
 syne node restart        # Restart node daemon
 syne node status         # Show connection status
+syne node unpair         # Remove this machine's setup, stop the node service
+syne update              # Update the node (restarts the node service)
 ```
 
 ---
@@ -543,13 +537,16 @@ Non-negotiable properties:
 
 ```
 /allowlist                            → show current allowlist + candidates
-/allowlist add npm                    → promote npm to ALLOW
-/allowlist remove foo                 → revoke
+/allowlist add npm                    → promote npm to ALLOW (every sub-command)
+/allowlist add syne memory kg-build   → allow only commands starting with these tokens
+/allowlist remove foo                 → revoke (give the entry exactly as listed)
 /denylist                             → show denies
 /denylist add-pattern 'gnome-keyring' → block anything matching the regex
 ```
 
 Runtime lists layer over the hardcoded floor — floor is authoritative for security; runtime is the operator's carve-outs.
+
+Prefer the narrowest entry. `/allowlist add syne` lets the agent run every `syne` command, including `restart`, `stop`, `update` and `uninstall`; `/allowlist add syne memory kg-build` lets it run only that one (with any extra arguments, e.g. `--dry-run`), and every other `syne` command stays hard-denied. An entry cannot reopen interpreters or consent-tier binaries or change the built-in rules of git, sed, awk, rg and pip (`/allowlist add` refuses such entries and says why), and danger signals still apply. A binary called with a path outside the system bin directories and Syne's venv (`./syne`, `/tmp/rg`, `~/.local/bin/ls`) is hard-denied unless it is a symlink to a program of the same name there (the `~/.local/bin/syne` symlink is fine); such a symlink is resolved when the command is checked and the command runs that file, so changing the link afterwards has no effect. Otherwise call the program by name.
 
 Shell guard is standalone: no imports from Syne internals, no DB, no I/O in `analyze()`. Pure so it can be unit-tested exhaustively. The DB-backed runtime allowlist/denylist is injected as arguments — a DB hiccup fails closed to the floor, never widens the gate.
 
@@ -843,13 +840,13 @@ Config snapshots (`syne config backup` or `/backupconf` on Telegram) live in `~/
 | `/clear` | Clear conversation history | Owner |
 | `/reasoning [on/off]` | Toggle reasoning visibility | Owner |
 | `/consent [on/off]` | Toggle consent gate for destructive tools | Owner |
-| `/allowlist` | Manage shell_guard runtime allowlist (add/remove binaries) | Owner |
+| `/allowlist` | Manage shell_guard runtime allowlist (add/remove a binary, or a binary + sub-command such as `syne memory kg-build`) | Owner |
 | `/denylist` | Manage shell_guard runtime denylist (binaries + patterns) | Owner |
 | `/models` | Manage LLM models (thinking, reasoning, context, params) | Owner |
 | `/embedding` | Manage embedding models | Owner |
 | `/evaluator` | Manage evaluator model | Owner |
-| `/vision` | Manage vision provider (for OCR / image analysis) | Owner |
-| `/imagegen` | Manage image generation provider | Owner |
+| `/vision` | Manage vision provider (for OCR / image analysis). Any /models entry (Claude, ChatGPT/Codex, Grok, Gemini, OpenAI-compatible, Ollama, ...); the chat model can stay different. A model that cannot read images shows its own API error. Picking the chat model itself sends images to it directly | Owner |
+| `/imagegen` | Manage image generation provider. Any /models entry (Together, OpenAI, Vertex/Gemini, ChatGPT/Codex, Grok, OpenAI-compatible, ...); chat-only models (Claude, Ollama, ...) draw SVG, rendered to PNG; a model that cannot make images shows its own error | Owner |
 | `/checker` | Rule checker: off, default model, evaluator, or any /models entry (incl. Ollama); `timeout <sec>` | Owner |
 | `/guard` | Memory guard: on/off and the model that judges drafts (any /models entry, incl. Ollama) | Owner |
 | `/browse` | Browse directories (share session with CLI) | Owner |
@@ -917,8 +914,7 @@ Config snapshots (`syne config backup` or `/backupconf` on Telegram) live in `~/
 |  |  memory · sessions · messages · config · abilities   |  |
 |  |  users · groups · identity · soul · capabilities     |  |
 |  |  rules · scheduled_tasks · subagent_runs             |  |
-|  |  kg_entities · kg_relations · gateway_nodes          |  |
-|  |  pairing_tokens                                      |  |
+|  |  kg_entities · kg_relations · paired_nodes           |  |
 |  +------------------------------------------------------+  |
 +------------------------------------------------------------+
 ```
@@ -945,8 +941,7 @@ Config snapshots (`syne config backup` or `/backupconf` on Telegram) live in `~/
 | `scheduled_tasks` | Cron jobs and scheduled task definitions |
 | `kg_entities` | Knowledge graph entities (name, type, aliases) |
 | `kg_relations` | Knowledge graph relationships (subject → predicate → object) |
-| `gateway_nodes` | Registered remote nodes |
-| `pairing_tokens` | One-time pairing tokens for remote nodes |
+| `paired_nodes` | Remote nodes and their tokens (API-key style) |
 
 ---
 

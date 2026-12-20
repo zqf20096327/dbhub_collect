@@ -45,7 +45,7 @@ When the process cannot load uWebSockets.js, `server.listen()` fails with code `
 
 ## Add Sirannon with a coding agent
 
-The [Sirannon skill](skills/sirannon/) tells a coding agent which driver suits the app's runtime, which packages to install alongside it, and which server settings keep the data safe. Install the skill into the coding agents on your machine with the skills CLI:
+The [Sirannon skill](skills/sirannon/) describes, for a coding agent, which driver and peer package suit the app's runtime, which API calls each capability uses, and how to configure the server so that it admits only the callers that may use each database. Install the skill into the coding agents on your machine with the skills CLI:
 
 ```bash
 npx skills add assetcorp/sirannon-db
@@ -58,9 +58,11 @@ On the [agents page](https://sirannon.sondelali.com/agents), you can copy a prom
 ## Quick start
 
 ```ts
+import { mkdir } from 'node:fs/promises'
 import { Sirannon } from '@delali/sirannon-db'
 import { betterSqlite3 } from '@delali/sirannon-db/driver/better-sqlite3'
 
+await mkdir('./data', { recursive: true })
 const sirannon = new Sirannon({ driver: betterSqlite3() })
 const db = await sirannon.open('app', './data/app.db')
 
@@ -130,6 +132,8 @@ const users = await db.query<{ id: number; name: string }>('SELECT * FROM users'
 | [Client SDK](docs/client.md) | Transports, subscriptions, topology-aware routing, and read concern |
 | [Python client](docs/python-client.md) | The sync and async Python clients, typed operation references, subscriptions, and replication groups |
 | [Go client](docs/go-client.md) | The Go client, typed operation references, subscriptions, and replication groups |
+| [Mastra storage](docs/mastra.md) | Keeping a Mastra agent's memory, threads, and workflow snapshots in a Sirannon database |
+| [LangGraph.js checkpoints](docs/langgraph.md) | Saving a LangGraph.js graph's checkpoints and pending writes in a Sirannon database, embedded or on a server |
 | [Device sync](docs/device-sync.md) | Offline-first two-way sync between a device's local database and a server |
 | [Distributed replication](docs/replication.md) | Replication, first sync, write and read concerns, coordinator failover, resolvers, and transports |
 | [Configuration reference](docs/configuration.md) | Every option table, from `SirannonOptions` to `GrpcReplicationOptions` |

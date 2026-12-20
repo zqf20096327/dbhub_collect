@@ -13,7 +13,7 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 `nodbi` is an R package that provides a single interface for several
 NoSQL databases and databases with JSON functionality, with the same
 function parameters and return values across all database backends. Last
-updated 2026-11-21.
+updated 2026-12-09.
 
 | Currently, `nodbi` supports<br/>as database backends | for an `R` object of any<br/>of these data types | for these operations on<br/>collection(s) in a database |
 |:---|:---|:---|
@@ -236,22 +236,22 @@ docdb_create(src, key, contacts)
 # get all documents, irrespective of schema
 dplyr::tibble(docdb_get(src, key))
 # # A tibble: 135 × 27
-#    `_id` isActive balance   age eyeColor name  email about registered tags   friends
-#    <chr> <lgl>    <chr>   <int> <chr>    <chr> <chr> <chr> <chr>      <list> <list>
-#  1 5cd6… TRUE     $2,412…    20 blue     Kris… kris… "Sin… 2017-07-1… <chr>  <df>
-#  2 5cd6… FALSE    $3,400…    20 brown    Rae … raec… "Nis… 2018-12-1… <chr>  <df>
-#  3 5cd6… TRUE     $1,161…    22 brown    Pace… pace… "Eiu… 2018-08-1… <chr>  <df>
-#  4 5cd6… FALSE    $2,579…    30 brown    Will… will… "Nul… 2018-02-1… <chr>  <df>
-#  5 5cd6… FALSE    $3,808…    23 green    Lacy… lacy… "Sun… 2014-08-0… <chr>  <df>
-#  6 69bc… NA       NA         NA NA       NA    NA     NA   NA         <NULL> <NULL>
-#  7 69bc… NA       NA         NA NA       NA    NA     NA   NA         <NULL> <NULL>
-#  8 69bc… NA       NA         NA NA       NA    NA     NA   NA         <NULL> <NULL>
-#  9 69bc… NA       NA         NA NA       NA    NA     NA   NA         <NULL> <NULL>
-# 10 69bc… NA       NA         NA NA       NA    NA     NA   NA         <NULL> <NULL>
+#    `_id`                      isActive balance     age eyeColor name              email                    
+#    <chr>                      <lgl>    <chr>     <int> <chr>    <chr>             <chr>                    
+#  1 5cd678530df22d3625ed8375   TRUE     $2,412.67    20 blue     Krista Baxter     kristabaxter@conjurica.c…
+#  2 5cd678531b423d5f04cfb0a1   FALSE    $3,400.50    20 brown    Rae Colon         raecolon@conjurica.com   
+#  3 5cd6785325ce3a94dfc54096   TRUE     $1,161.52    22 brown    Pace Bell         pacebell@conjurica.com   
+#  4 5cd6785335b63cb19dfa8347   FALSE    $2,579.09    30 brown    Williamson French williamsonfrench@conjuri…
+#  5 5cd67853f841025e65ce0ce2   FALSE    $3,808.45    23 green    Lacy Chen         lacychen@conjurica.com   
+#  6 a6b30eb6-f3fe-11f1-9987-6… NA       NA           NA NA       NA                NA                       
+#  7 a6b30eb7-f3fe-11f1-9987-6… NA       NA           NA NA       NA                NA                       
+#  8 a6b30ec0-f3fe-11f1-9987-6… NA       NA           NA NA       NA                NA                       
+#  9 a6b30ec1-f3fe-11f1-9987-6… NA       NA           NA NA       NA                NA                       
+# 10 a6b30ec2-f3fe-11f1-9987-6… NA       NA           NA NA       NA                NA                       
 # # ℹ 125 more rows
-# # ℹ 16 more variables: url <chr>, args <df[,0]>, headers <df[,4]>, origin <chr>,
-# #   id <int>, mpg <dbl>, cyl <int>, disp <dbl>, hp <int>, drat <dbl>, wt <dbl>,
-# #   qsec <dbl>, vs <int>, am <int>, gear <int>, carb <int>
+# # ℹ 20 more variables: about <chr>, registered <chr>, tags <list>, friends <list>, id <int>,
+# #   args <df[,0]>, headers <df[,3]>, origin <chr>, url <chr>, mpg <dbl>, cyl <int>, disp <dbl>, hp <int>,
+# #   drat <dbl>, wt <dbl>, qsec <dbl>, vs <int>, am <int>, gear <int>, carb <int>
 # # ℹ Use `print(n = ...)` to see more rows
 
 # query some documents
@@ -259,8 +259,8 @@ docdb_query(src, key, query = '{"mpg": {"$gte": 30}}')
 #              _id mpg cyl disp  hp drat  wt qsec vs am gear carb
 # 1       Fiat 128  32   4   79  66  4.1 2.2   19  1  1    4    1
 # 2    Honda Civic  30   4   76  52  4.9 1.6   19  1  1    4    2
-# 3 Toyota Corolla  34   4   71  65  4.2 1.8   20  1  1    4    1
-# 4   Lotus Europa  30   4   95 113  3.8 1.5   17  1  1    5    2
+# 3   Lotus Europa  30   4   95 113  3.8 1.5   17  1  1    5    2
+# 4 Toyota Corolla  34   4   71  65  4.2 1.8   20  1  1    4    1
 
 # query some fields from some documents; 'query' is a mandatory
 # parameter and is used here in its position in the signature
@@ -379,30 +379,30 @@ result <- rbenchmark::benchmark(
   order = "elapsed"
 )
 
-# 2026-11-21 with M3 hardware, databases via homebrew
+# 2026-12-09 with M3 hardware, databases via homebrew
 with(result, data.frame(test, elapsed / replications))
 #         test elapsed.replications
-# 1     DuckDB                 0.36
-# 2     SQLite                 0.39
-# 3 PostgreSQL                 0.73
-# 4    MariaDB                 1.05
-# 5    MongoDB                 2.44
-# 6    Elastic                 9.04
-# 7    CouchDB                16.88
+# 1     DuckDB                 0.31
+# 2     SQLite                 0.31
+# 3 PostgreSQL                 0.65
+# 4    MariaDB                 0.97
+# 5    MongoDB                 1.17
+# 6    Elastic                 9.09
+# 7    CouchDB                17.32
 
 message(R.version$version.string)
-# R version 4.6.2 (2026-10-29)
+# R version 4.6.2 Patched (2026-12-02 r91035)
 
 pkgs <- c("nodbi", "RSQLite", "duckdb", "RPostgres", "mongolite", "elastic", "sofa", "RMariaDB")
 for (pkg in pkgs) message(pkg, ": ", packageVersion(pkg))
 # nodbi: 0.15.0.9000
-# RSQLite: 3.53.3
-# duckdb: 2.0.0
+# RSQLite: 3.54.1
+# duckdb: 2.0.1
 # RPostgres: 1.4.10
 # mongolite: 4.1.0
 # elastic: 1.2.2
 # sofa: 0.4.2
-# RMariaDB: 1.3.5
+# RMariaDB: 1.4.0
 ```
 
 ## Testing
@@ -411,51 +411,50 @@ Every database backend is subject to identical tests, see
 [core-nodbi.R](https://github.com/ropensci/nodbi/blob/master/tests/testthat/core-nodbi.R).
 
 ``` r
-# 2026-11-21
+# 2026-12-09
 options(duckdb.home = "~/.duckdb")
 suppressMessages(testthat::test_local())
 # ✔ | F W  S  OK | Context
-# ✔ |      2 184 | couchdb [77.1s]
-# ✔ |      1 183 | duckdb [5.3s]
-# ✔ |      2 181 | elastic [73.7s]
-# ✔ |      2 181 | mariadb-remote [20.4s]
-# ✔ |      2 181 | mariadb [10.1s]
-# ✔ |      2 182 | mongodb [6.1s]
-# ✔ |        185 | postgres [9.6s]
-# ✔ |        186 | sqlite [7.0s]                                                                                        
-# ══ Results ════════════════════════════════════════════════════════
-# Duration: 209.3 s
+# ✔ |      2 184 | couchdb [71.5s]
+# ✔ |      1 183 | duckdb [4.0s]
+# ✔ |      2 181 | elastic [69.1s]
+# ✔ |      1 182 | mariadb-remote [16.9s]
+# ✔ |      1 182 | mariadb [7.6s]
+# ✔ |      2 182 | mongodb [5.0s]
+# ✔ |        185 | postgres [7.7s]
+# ✔ |        186 | sqlite [4.3s]
 # 
-# ── Skipped tests (11) ─────────────────────────────────────────────
-# • empty test (2): test-mariadb-remote.R:27:3, test-mariadb.R:22:3
-# • Testing for auto disconnect and shutdown not relevant (5): 
-#   test-couchdb.R:26:3, test-elastic.R:21:3,
+# ══ Results ══════════════════════════════════════
+# Duration: 186.1 s
+# 
+# ── Skipped tests (9) ────────────────────────────
+# • Testing for auto disconnect and shutdown not relevant (3): 
+#   test-couchdb.R:26:3, test-elastic.R:21:3, test-mongodb.R:24:3
+# • Testing for parallel writes not possible or implemented (6): 
+#   test-couchdb.R:26:3, test-duckdb.R:22:3, test-elastic.R:21:3, 
 #   test-mariadb-remote.R:27:3, test-mariadb.R:22:3, test-mongodb.R:24:3
-# • Testing for parallel writes not possible or implemented (4): 
-#   test-couchdb.R:26:3, test-duckdb.R:22:3,
-#   test-elastic.R:21:3, test-mongodb.R:24:3
 # 
-# [ FAIL 0 | WARN 0 | SKIP 11 | PASS 1463 ]
+# [ FAIL 0 | WARN 0 | SKIP 9 | PASS 1465 ]
 
 report <- covr::package_coverage(path = ".", type = "tests")
 # covr::report(report)
 report
-# nodbi Coverage: 94.73%
-# R/src_postgres.R: 82.43%
-# R/src_duckdb.R: 84.00%
-# R/zzz.R: 86.67%
-# R/src_mariadb.R: 92.86%
-# R/src_mongo.R: 95.00%
-# R/query.R: 95.28%
-# R/update.R: 95.37%
-# R/get.R: 96.19%
-# R/create.R: 96.68%
-# R/delete.R: 99.02%
+# nodbi Coverage: 94.54%
+# R/src_duckdb.R: 80.00%
+# R/src_postgres.R: 82.61%
+# R/zzz.R: 87.06%
+# R/src_mariadb.R: 94.12%
+# R/src_mongo.R: 94.74%
+# R/query.R: 95.03%
+# R/update.R: 95.08%
+# R/get.R: 96.15%
+# R/create.R: 96.61%
+# R/src_sqlite.R: 96.97%
+# R/delete.R: 98.98%
 # R/exists.R: 100.00%
 # R/list.R: 100.00%
 # R/src_couchdb.R: 100.00%
 # R/src_elastic.R: 100.00%
-# R/src_sqlite.R: 100.00%
 ```
 
 ## Notes

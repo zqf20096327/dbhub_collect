@@ -6,6 +6,8 @@
 [![Redis](https://img.shields.io/badge/Redis-6.0+-red.svg)](https://redis.io/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/OOMEcho/aegis)
+<a href="https://atomgit.com/OOMEcho/aegis"><img src="https://atomgit.com/OOMEcho/aegis/star/badge.svg" alt="AtomGit" height="20" /></a>
+
 ## 🍟 如果您觉得有帮助，请点右上角 "Star" 支持一下谢谢
 
 
@@ -43,7 +45,7 @@ Aegis是一个功能完整的企业级RBAC(Role-Based Access Control)权限管�
 
 ## 🌐 在线演示
 
-- 点击跳转[演示地址](https://aegis.lxsblogs.cn)
+- 点击跳转[演示地址](https://aegis.oomecho.cn)
   > **演示环境会定期重置，请勿存放重要数据。**
 
 ## 🔐 默认账号
@@ -461,6 +463,7 @@ services:
 
 - 🔥 [JetBrains](https://www.jetbrains.com/)- 世界最好的IDE
 - 🔥 [LINUX DO](https://linux.do/)- 全网最火社区
+- 🔥 [AtomGit](https://atomgit.com/OOMEcho/aegis) - 在国内托管本项目，帮助中国大陆用户更快访问项目与下载 Release
 - [Spring Boot](https://spring.io/projects/spring-boot) - 基础框架
 - [Spring Security](https://spring.io/projects/spring-security)- 安全框架
 - [MyBatis-Plus](https://baomidou.com/) - ORM增强工具

@@ -4,26 +4,26 @@
 
 Distributed In-Memory Cache & Key/Value Store
 
-Olric provides a simple way to create a **fast, scalable, and shared pool of RAM** across a cluster of machines. 
+Olric provides a simple way to create a fast, scalable, and shared pool of RAM across a cluster of machines. 
 It's a distributed, in-memory key/value store and cache, written entirely in Go and designed specifically for distributed environments.
 
 **Flexible Deployment:**
 
-* **Embedded Go Library:** Integrate Olric directly into your Go applications.
-* **Standalone Service:** Run Olric as a language-independent service.
+* Embedded Go Library: Integrate Olric directly into your Go applications.
+* Standalone Service: Run Olric as a language-independent service.
 
 **Key Features:**
 
-* **Effortless Scalability:** Designed to handle hundreds of members and thousands of clients. New nodes auto-discover the cluster and linearly increase capacity.
-* **Automatic Distribution:** Provides partitioning (sharding) and data re-balancing out-of-the-box, requiring no external coordination services. Data and backups are automatically balanced when capacity is added.
-* **Wide Client Support:** Uses the standard **Redis Serialization Protocol (RESP)**, ensuring client libraries are available in nearly all major programming languages.
-* **Common Use Cases:** Ideal for distributed caching, managing application cluster state, and implementing publish-subscribe messaging.
+* Effortless Scalability: Designed to handle hundreds of members and thousands of clients. New nodes auto-discover the cluster and linearly increase capacity.
+* Automatic Distribution: Provides partitioning (sharding) and data re-balancing out-of-the-box, requiring no external coordination services. Data and backups are automatically balanced when capacity is added.
+* Wide Client Support: Uses the standard Redis Serialization Protocol (RESP), ensuring client libraries are available in nearly all major programming languages.
+* Common Use Cases: Ideal for distributed caching, managing application cluster state, and implementing publish-subscribe messaging.
 
 See [Docker](#docker) and [Samples](#samples) sections to get started! 
 
 Join our [Discord server!](https://discord.gg/ahK7Vjr8We)
 
-The current production version is [v0.7.0](https://github.com/olric-data/olric/tree/release/v0.7)
+The current production version is [v0.8.0](https://github.com/olric-data/olric/tree/release/v0.8)
 
 ### About renaming the module
 
@@ -1112,6 +1112,10 @@ timeout and 0 for default. The default is config.DefaultReadTimeout
 ##### config.WriteTimeout
 
 Timeout for socket writes. If reached, commands will fail with a timeout instead of blocking. The default is config.DefaultWriteTimeout
+
+#### Routing during eviction and migration
+
+Routing updates can proceed while a writer holds a fragment lock. A busy partition stays in the ownership report until a later update can verify that it is empty. Other partitions on the same member are still checked. Reads and writes on the busy fragment may still have to wait.
 
 ## Architecture
 

@@ -302,6 +302,92 @@ query a value in the document.
 
     Product.objects.filter(data__price__amount=100)
 
+You can also use the embedded field name in the query.
+
+.. code:: python
+
+    Product.objects.filter(price__amount=100)
+
+
+Dataclasses
+-----------
+
+``EmbeddedField`` and ``EmbeddedListField`` also accept a standard
+``@dataclass``. The type annotations give the schema.
+
+.. code:: python
+
+    from dataclasses import dataclass, field
+
+    @dataclass
+    class Address:
+        city: str
+        postal_code: str
+        note: str | None = None
+
+    @dataclass
+    class Invoice:
+        total: Decimal
+        issued: date
+        billing: Address | None = None
+        lines: list[LineItem] = field(default_factory=list)
+
+    class Order(models.Model):
+        data = models.JSONField(default=dict)
+        shipping = jsonstore.EmbeddedField(Address, null=True, blank=True)
+        invoice = jsonstore.EmbeddedField(Invoice, null=True, blank=True)
+
+    order.shipping = Address(city="London", postal_code="SW1A 1AA")
+    order.data    # {"shipping": {"city": "London", "postal_code": "SW1A 1AA", "note": None}}
+    isinstance(order.shipping, Address)  # True
+    order.shipping.city = "Leeds"        # becomes permanent at the next save()
+    order.invoice.lines.append(LineItem(sku="a"))  # this also
+
+    Order.objects.filter(shipping__city="Leeds")
+    Order.objects.filter(invoice__billing__city="Paris")
+
+Each annotation gets a JSON Store field.
+
+========================================  ===========================================
+Annotation                                Field
+========================================  ===========================================
+``str``, ``int``, ``float``, ``bool``     ``CharField``, ``IntegerField``,
+                                          ``FloatField``, ``BooleanField``
+``Decimal``, ``date``, ``datetime``,      ``DecimalField``, ``DateField``,
+``time``, ``timedelta``, ``UUID``,        ``DateTimeField``, ``TimeField``,
+``bytes``                                 ``DurationField``, ``UUIDField``,
+                                          ``BinaryField``
+an ``Enum`` subclass                      the member value, with ``choices``
+an ``EmbeddedModel`` subclass             ``EmbeddedField``
+a dataclass, ``list[<dataclass>]``        a sub-document, a list of sub-documents
+``X | None``                              the field for ``X``, with ``null=True``
+other annotations                         ``JSONField``: the value is kept as it is
+========================================  ===========================================
+
+To change the field, put a JSON Store field in the ``metadata`` of the
+dataclass field. For example, use this to set ``json_key``.
+
+.. code:: python
+
+    currency: str = field(
+        default="USD",
+        metadata={"jsonstore": jsonstore.CharField(max_length=3, json_key="cur")},
+    )
+
+The rules that follow apply:
+
+* A read returns an instance of a subclass of your dataclass. The instance is
+  attached to the stored sub-document. It is equal to a usual instance with the
+  same values.
+* A frozen dataclass is not attached. Assign a new instance to change it.
+* A list of dataclasses inside a dataclass is a usual ``list``. Its changes go
+  into the document.
+* If the document has no key for a field, the dataclass default is used. The
+  default goes into the document. If there is no default, the value is
+  ``None``. Keys that are not fields are ignored.
+* ``copy.deepcopy``, ``pickle`` and ``dataclasses.replace`` give an instance
+  that is not attached.
+
 
 Polymorphic models
 ==================

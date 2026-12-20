@@ -115,6 +115,7 @@
 - [SQLite Query Planner](https://sqlite.org/queryplanner.html) – Deep dive into query planning.
 - [SQLite Internals](https://fly.io/blog/sqlite-internals/) – Guide to understanding SQLite’s architecture.
 - [Designing with SQLite](https://www.sqlite.org/different.html) – Best practices for when and how to use SQLite.
+- [Kit SQLite name-based CSV destination check](https://kit.chcbz.net/tools/sqlite-csv-destination-column-review/) — Interactive exercise showing when two CSV headers map to the same column in an existing SQLite table.
 
 ## Related Awesome Lists
 

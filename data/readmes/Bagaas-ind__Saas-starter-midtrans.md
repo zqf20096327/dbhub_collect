@@ -143,12 +143,13 @@ NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY=YOUR_SUPABASE_SERVICE_ROLE_KEY
 MIDTRANS_SERVER_KEY=SB-Mid-server-YOUR_SANDBOX_SERVER_KEY
+MIDTRANS_SIGNATURE_SECRET_KEY=YOUR_SANDBOX_SIGNATURE_SECRET_KEY
 NEXT_PUBLIC_MIDTRANS_CLIENT_KEY=SB-Mid-client-YOUR_SANDBOX_CLIENT_KEY
 MIDTRANS_IS_PRODUCTION=false
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-Jangan commit `.env.local`. `SUPABASE_SERVICE_ROLE_KEY` dan `MIDTRANS_SERVER_KEY` adalah secret server-side. Jangan masukkan keduanya ke kode client atau membagikannya.
+Jangan commit `.env.local`. `SUPABASE_SERVICE_ROLE_KEY`, `MIDTRANS_SERVER_KEY`, dan `MIDTRANS_SIGNATURE_SECRET_KEY` adalah secret server-side. Jangan masukkan keduanya ke kode client atau membagikannya.
 
 ### 3. Siapkan database Supabase
 
@@ -175,6 +176,29 @@ npm run dev
 ```
 
 Buka http://localhost:3000.
+
+## Troubleshooting webhook HTTP 401
+
+Jika Midtrans mengirim notifikasi tetapi endpoint membalas `401 Invalid signature`, request sudah mencapai route webhook, namun signature yang dihitung aplikasi tidak cocok dengan signature dari Midtrans. Selain perbedaan mode Sandbox/Production, penyebab penting lainnya adalah perubahan kredensial Midtrans pada 28 Oktober 2026: verifikasi notifikasi sekarang menggunakan **Signature Secret Key**, bukan selalu Server Key.
+
+Atur environment variable server-side berikut di Vercel:
+
+- `MIDTRANS_SERVER_KEY`: Server Key untuk membuat transaksi Snap / request API.
+- `MIDTRANS_SIGNATURE_SECRET_KEY`: Signature Secret Key untuk memverifikasi `signature_key` notifikasi.
+- `MIDTRANS_PREVIOUS_SIGNATURE_SECRET_KEY` (opsional): Signature Secret Key lama sementara saat rotasi agar retry notifikasi lama tetap dapat diverifikasi.
+
+Untuk integrasi lama yang belum memisahkan kedua key, aplikasi masih memakai `MIDTRANS_SERVER_KEY` sebagai fallback jika `MIDTRANS_SIGNATURE_SECRET_KEY` belum diisi. Jika kedua key sudah berbeda, isi Signature Secret Key yang benar; jangan menaruh Server Key di variabel Signature Secret Key.
+
+Langkah pemeriksaan:
+
+1. Pastikan mode Sandbox atau Production di dashboard Midtrans sesuai dengan kredensial dan `MIDTRANS_IS_PRODUCTION` pada deployment Vercel.
+2. Buka Midtrans Dashboard → Settings → Access Keys → Payment, lalu salin Signature Secret Key untuk mode yang sama ke `MIDTRANS_SIGNATURE_SECRET_KEY`. Jangan bagikan key ini.
+3. Pastikan `MIDTRANS_SERVER_KEY` tetap berisi Server Key yang punya izin membuat transaksi Snap.
+4. Jika baru merotasi Signature Secret Key, isi key lama sementara ke `MIDTRANS_PREVIOUS_SIGNATURE_SECRET_KEY`; hapus setelah retry dengan key lama tidak lagi masuk.
+5. Terapkan environment variable pada environment Vercel yang benar dan redeploy.
+6. Periksa Midtrans Dashboard → Settings → Configuration → See History untuk melihat request body, endpoint, response code, dan retry.
+
+Webhook memverifikasi SHA-512 dari `order_id + status_code + gross_amount + Signature Secret Key`. Endpoint membalas 401 jika signature tidak cocok, 500 jika konfigurasi/database gagal, dan 200 setelah notifikasi berhasil diproses. Untuk transaksi lama yang gagal diproses, cocokkan status melalui dashboard atau GET Status API; email kegagalan webhook bukan bukti bahwa entitlement sudah diperbarui.
 
 ## Menguji pembayaran Sandbox
 
@@ -232,6 +256,18 @@ npm run build
 - Paket dan fitur dashboard adalah contoh, bukan layanan SaaS lengkap yang otomatis aktif untuk setiap kebutuhan.
 - Refund otomatis, prorata, invoice pajak, usage metering, manajemen tim, dan billing portal lengkap belum tersedia.
 - Pengujian yang dicatat di repository ini adalah satu transaksi Sandbox. Pembayaran Live/Production belum diverifikasi.
+
+## Verifikasi yang sudah berhasil
+
+Berdasarkan hasil GitHub Actions dan pengujian Sandbox yang tercatat di repository:
+
+- [x] Unit test yang tersedia berhasil dijalankan melalui GitHub Actions.
+- [x] Pemeriksaan TypeScript berhasil.
+- [x] Production build berhasil dibuat.
+- [x] Pengujian webhook untuk signature tidak valid, notifikasi valid, dan notifikasi duplikat berhasil.
+- [x] Satu transaksi Midtrans Sandbox Pro Builder senilai Rp149.000 berhasil mencapai status `settlement`, mengaktifkan paket Pro, dan tercatat di riwayat transaksi.
+
+**Catatan:** tanda centang di atas hanya mencakup pengujian yang memang sudah memiliki bukti. Ini bukan bukti bahwa seluruh skenario integrasi, keamanan, atau Production sudah lulus.
 
 ## Checklist sebelum Production
 

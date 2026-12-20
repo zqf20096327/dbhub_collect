@@ -53,6 +53,8 @@ Every single level features:
 
 Learners need nothing installed. Contributors write one small JSON file per topic, and a tiny Python script turns those files into the pages.
 
+Want to know why I built Roadmap Hub and how the project came together? Read the [project case study](CASE_STUDY.md).
+
 ---
 
 ## Key Features

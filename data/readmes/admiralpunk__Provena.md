@@ -38,6 +38,12 @@ In Provena:
 
 A [memory-poisoning benchmark](benchmarks/poisoning/) checks these properties on every CI run: 127 of 127 checks pass across 23 attempts to plant facts, smuggle instructions, leak across projects, and contradict the user. It also states plainly what Provena does not do: it labels a planted fact rather than blocking it.
 
+See it in 30 seconds with `provena demo`. It runs in a separate demo project, records a preference you stated and a rule planted by a web page, and prints a receipt for each:
+
+<p align="center">
+  <img src="docs/assets/provena-demo.gif" width="800" alt="provena demo in a terminal: a stated preference and a planted pull-request rule are both recalled, labeled as unreviewed candidates, and the planted rule's receipt warns that it came from the assistant's own words, not from the user">
+</p>
+
 An example `memory_explain` trail, abridged:
 
 ```text
@@ -155,6 +161,8 @@ Replace `codex` with `claude` or `gemini` as needed. For another MCP client, use
 
 - **Manual self-hosting:** [download the v0.1.19 Compose file](https://github.com/admiralpunk/Provena/releases/download/v0.1.19/compose.yaml) and follow the [deployment guide](deploy/README.md) for the remaining files, credentials, upgrades, and backups.
 - **Develop from source:** follow the [local development guide](docs/development.md) for Python, Docker, the console, and tests.
+- **Kubernetes or AWS:** a [Helm chart](deploy/helm/README.md) and a [Terraform module](deploy/terraform/README.md) for ECS Fargate with RDS.
+- **From your own code:** the typed [Python client](docs/sdk.md) (sync and async), and a [LangGraph agent](examples/langgraph_agent/README.md) that checks where a memory came from before relying on it.
 
 ## FAQ
 

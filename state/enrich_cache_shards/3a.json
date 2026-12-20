@@ -167,11 +167,11 @@
   ]
  },
  "oceanbase/powercontext": {
-  "commit_90d": 1950,
-  "commit_7d": 90,
+  "commit_90d": 1957,
+  "commit_7d": 76,
   "rel_ver": "powercontext-v1.6.3",
   "rel_pub": "2026-12-14",
-  "rel_days": 5,
+  "rel_days": 6,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -187,10 +187,10 @@
    "HTML": 1,
    "CSS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
@@ -246,7 +246,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"0616f5fddbe4f1fadf6e51187fe4220f19edaf46471bccb8cc9e532e05221a5a\"",
+   "release": "W/\"1c099f80c6ed8efed19cb15ee7499c9e9412695eee678b5b1e9488de122fe786\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -291,11 +291,11 @@
   "rel_n90": 0
  },
  "ledgersmb/LedgerSMB": {
-  "commit_90d": 149,
-  "commit_7d": 0,
+  "commit_90d": 141,
+  "commit_7d": 8,
   "rel_ver": "1.13.9",
   "rel_pub": "2026-11-09",
-  "rel_days": 37,
+  "rel_days": 41,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -313,21 +313,20 @@
    "JavaScript": 6,
    "Gherkin": 2
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
-   "security": "20261205"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "etag": {
-   "security": "W/\"d7b1030afdb5bacaa3c075918d862ef9ca92cd887855ff0975a2a74e08b534d8\"",
-   "release": "W/\"855709b3f724ad691d58da39693db9fc5980d34fd77af85836c0f02a3fbe109d\""
+   "security": "W/\"d974870de2dd6a026f0b8dceea42e6641bb8e046d4172a169bb83e41aa4ca24b\"",
+   "release": "W/\"19a176ae186d6ac64ebba0fcea2c60630bb7b294874f1e47439466b72e1a93f7\""
   },
   "rel_dates": [
    "2026-11-09",
    "2026-11-09",
-   "2026-11-09",
-   "2026-09-11"
+   "2026-11-09"
   ],
   "rel_notes": [
    {
@@ -353,12 +352,12 @@
   ]
  },
  "level09/enferno": {
-  "commit_90d": 60,
-  "commit_7d": 0,
-  "rel_ver": "v15.0.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 24,
-  "rel_n90": 9,
+  "commit_90d": 67,
+  "commit_7d": 2,
+  "rel_ver": "v15.1.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 12,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -373,15 +372,18 @@
    "JavaScript": 3,
    "Jinja": 2
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"2dff22627f7fae9f4321d830e1de095f39d9ddb235d90455c4e55f268c453aef\""
+   "release": "W/\"f5df40ca611061712045b279c5b19e704b5e3ad12fec9f9edd64f6788fda24a1\""
   },
   "rel_dates": [
+   "2026-12-08",
+   "2026-12-07",
+   "2026-12-05",
    "2026-11-22",
    "2026-11-17",
    "2026-11-11",
@@ -393,6 +395,21 @@
    "2026-09-29"
   ],
   "rel_notes": [
+   {
+    "t": "v15.1.0",
+    "d": "2026-12-08",
+    "n": "### Added\n- Signed-in users can connect and disconnect Google and GitHub under **Connected accounts** on `/sessions/`. This is the way to add OAuth to an existing account, since OAuth sign-in never links to an account by email. Disconnecting is refused when it would leave the user without a password or another provider."
+   },
+   {
+    "t": "v15.0.2",
+    "d": "2026-12-07",
+    "n": "### Security\n- OAuth login now refuses deactivated accounts, as password login already did. Before, a deactivated user with a linked Google or GitHub identity could complete the OAuth flow, which recorded a login and created a session (GHSA-438g-w79m-x87w)."
+   },
+   {
+    "t": "v15.0.1",
+    "d": "2026-12-05",
+    "n": "### Upgrade notes for existing apps\n- Behind a reverse proxy, set `TRUSTED_PROXIES` to the number of proxies in front of the app (nginx is 1, a CDN in front of nginx makes 2). Without it, logged IP addresses are the proxy's. Docker Compose sets 1.\n- An admin can no longer delete, deactivate or remove the admin role from their own account. Another admin can.\n\n### Security\n- Flask-Security-Too 5.9.4, which fixes GHSA-xmfm-chhh-ch9j (missing identity binding in two-factor setup and WebAuthn registration) and G"
+   },
    {
     "t": "v15.0.0",
     "d": "2026-11-22",
@@ -427,16 +444,6 @@
     "t": "v13.3.1",
     "d": "2026-10-14",
     "n": "- Rerunning `setup.sh` on an existing `.env` regenerated `SECRET_KEY`, the password salt and the TOTP secrets, which broke every stored password and 2FA enrollment. With `--docker` it also rotated `DB_PASSWORD`, which Postgres only reads when its volume is first created. Setup now keeps all of these, plus `REDIS_PASSWORD`, and moves other edits to the backup."
-   },
-   {
-    "t": "v13.3.0",
-    "d": "2026-10-12",
-    "n": "- `checks.py` is replaced by `uv run pytest`. Point `TEST_DATABASE_URI` only at a disposable database; the suite drops every table.\n- pytest suite: route access for anonymous users and non-admins, login and POST-only logout, audited admin CRUD, CSRF, migration drift and `setup.sh` modes. CI runs it on PostgreSQL across Python 3.11 to 3.14."
-   },
-   {
-    "t": "v13.2.0",
-    "d": "2026-09-29",
-    "n": "- Docker Compose no longer publishes Postgres/Redis ports and requires explicit passwords.\n- Alembic migrations via Flask-Migrate; `flask create-db` stamps new databases.\n- Databases created before migrations: run `uv run flask db stamp head` once.\n- `psycopg2-binary` replaced by `psycopg` 3. Run `uv sync`; `postgresql://` URLs keep working.\n- CI on PostgreSQL across Python 3.11 to 3.14, plus a production container build.\n- Celery and Redis now installed in the production image."
    }
   ]
  },
@@ -504,7 +511,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.0.0",
   "rel_pub": "2016-07-01",
-  "rel_days": 3820,
+  "rel_days": 3824,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -538,12 +545,12 @@
   "enriched_at": "20260927"
  },
  "emilpriver/geni": {
-  "commit_90d": 0,
+  "commit_90d": 8,
   "commit_7d": 0,
-  "rel_ver": "v1.3.3",
-  "rel_pub": "2026-06-23",
-  "rel_days": 176,
-  "rel_n90": 0,
+  "rel_ver": "v1.3.4",
+  "rel_pub": "2026-12-06",
+  "rel_days": 14,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -557,14 +564,31 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20260927"
+  "enriched_at": "20261220",
+  "etag": {
+   "release": "W/\"28293777cf42da1ef5729b747241b1fe8c9adf98bdfa42ec8acc7a0a1bdcca76\""
+  },
+  "rel_dates": [
+   "2026-12-06"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.3.4",
+    "d": "2026-12-06",
+    "n": "* **Dependency updates**: Updated all dependencies to their latest stable versions (`sqlx 0.9.1` with `tls-rustls` + `mysql-rsa`, `libsql 0.10.0`, `turso 0.8.4`, `clap 4.6.10`, `tokio 1.54.1`, and more) and declared MSRV `1.94.0` ([#312](https://github.com/emilpriver/geni/pull/312))"
+   }
+  ],
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220"
+  }
  },
  "siara-cc/sqlite_micro_logger_arduino": {
   "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "1.3",
   "rel_pub": "2023-10-01",
-  "rel_days": 1172,
+  "rel_days": 1176,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -601,7 +625,7 @@
   "commit_7d": 0,
   "rel_ver": "0.9.5",
   "rel_pub": "2021-01-21",
-  "rel_days": 2155,
+  "rel_days": 2159,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -625,7 +649,7 @@
   "commit_7d": 0,
   "rel_ver": "5e5429a",
   "rel_pub": "2022-08-31",
-  "rel_days": 1568,
+  "rel_days": 1572,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -659,7 +683,7 @@
   "commit_7d": 0,
   "rel_ver": "2.2.1",
   "rel_pub": "2020-06-06",
-  "rel_days": 2384,
+  "rel_days": 2388,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -731,7 +755,7 @@
   "commit_7d": 0,
   "rel_ver": "v20250126",
   "rel_pub": "2025-01-26",
-  "rel_days": 689,
+  "rel_days": 693,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -761,7 +785,7 @@
  "Calnode/calnode": {
   "rel_ver": "v0.14.0",
   "rel_pub": "2026-11-07",
-  "rel_days": 39,
+  "rel_days": 43,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -777,11 +801,11 @@
    "JavaScript": 3,
    "CSS": 1
   },
-  "enriched_at": "20261208",
-  "commit_90d": 422,
-  "commit_7d": 5,
+  "enriched_at": "20261220",
+  "commit_90d": 405,
+  "commit_7d": 31,
   "dim_ts": {
-   "commit": "20261127",
+   "commit": "20261220",
    "release": "20261208"
   },
   "etag": {
@@ -912,7 +936,7 @@
  "itning/smp-server": {
   "rel_ver": "1.0.0.RELEASE",
   "rel_pub": "2020-05-12",
-  "rel_days": 2409,
+  "rel_days": 2413,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -930,7 +954,7 @@
  "paradedb/django-paradedb": {
   "rel_ver": "v0.13.0",
   "rel_pub": "2026-08-19",
-  "rel_days": 119,
+  "rel_days": 123,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -948,7 +972,7 @@
  "dsgoficial/DsgTools": {
   "rel_ver": "5.2.1",
   "rel_pub": "2026-09-17",
-  "rel_days": 90,
+  "rel_days": 94,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -982,7 +1006,7 @@
  "oracle/langchain-oracle": {
   "rel_ver": "libs/oci/v0.3.2",
   "rel_pub": "2026-08-07",
-  "rel_days": 134,
+  "rel_days": 135,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1044,7 +1068,7 @@
  "ti-community-infra/tichi": {
   "rel_ver": "v2026.11.19",
   "rel_pub": "2026-11-19",
-  "rel_days": 30,
+  "rel_days": 31,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1095,7 +1119,7 @@
  "tanin47/backdoor": {
   "rel_ver": "desktop-1.3.0",
   "rel_pub": "2026-01-24",
-  "rel_days": 326,
+  "rel_days": 330,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1116,7 +1140,7 @@
  "oceanbase/oblogproxy": {
   "rel_ver": "v4.2.3",
   "rel_pub": "2025-03-26",
-  "rel_days": 633,
+  "rel_days": 634,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1142,7 +1166,7 @@
  "zaber-dev/laravel-lock": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-07-20",
-  "rel_days": 149,
+  "rel_days": 153,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1305,7 +1329,7 @@
  "h4gen/postgres-graph-rag": {
   "rel_ver": "v0.1.2",
   "rel_pub": "2025-12-22",
-  "rel_days": 359,
+  "rel_days": 363,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1349,7 +1373,7 @@
  "Devminjeong-eum/backend": {
   "rel_ver": "1.0.0",
   "rel_pub": "2024-06-21",
-  "rel_days": 908,
+  "rel_days": 912,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1395,7 +1419,7 @@
  "squareops/terraform-kubernetes-redis": {
   "rel_ver": "v2.1.0",
   "rel_pub": "2024-08-20",
-  "rel_days": 848,
+  "rel_days": 852,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1429,7 +1453,7 @@
  "ilorm/core": {
   "rel_ver": "0.14.0",
   "rel_pub": "2020-10-04",
-  "rel_days": 2264,
+  "rel_days": 2268,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1446,7 +1470,7 @@
  "roberthgnz/lsdb": {
   "rel_ver": "v4.10.0",
   "rel_pub": "2025-01-05",
-  "rel_days": 710,
+  "rel_days": 714,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1479,7 +1503,7 @@
  "samuel-oldra/DevGames.API": {
   "rel_ver": "2024.10",
   "rel_pub": "2024-11-20",
-  "rel_days": 756,
+  "rel_days": 760,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1496,7 +1520,7 @@
  "aryelgois/yasql": {
   "rel_ver": "v1.1.1",
   "rel_pub": "2018-01-06",
-  "rel_days": 3266,
+  "rel_days": 3270,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1578,7 +1602,7 @@
  "ShadowSafin/NexxCloud": {
   "rel_ver": "V1.0.0.2",
   "rel_pub": "2026-06-03",
-  "rel_days": 196,
+  "rel_days": 200,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1599,7 +1623,7 @@
  "camerahub/camerahub": {
   "rel_ver": "0.38.0",
   "rel_pub": "2024-01-08",
-  "rel_days": 1073,
+  "rel_days": 1077,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1645,7 +1669,7 @@
  "thuongtruong1009/dev-master": {
   "rel_ver": "v1.9",
   "rel_pub": "2023-01-05",
-  "rel_days": 1441,
+  "rel_days": 1445,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1683,7 +1707,7 @@
  "Open-Agent-Tools/open-paper-trading-mcp": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2025-08-07",
-  "rel_days": 496,
+  "rel_days": 500,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1730,7 +1754,7 @@
  "tablelandnetwork/js-tableland-cli": {
   "rel_ver": "5.2.4",
   "rel_pub": "2023-07-20",
-  "rel_days": 1245,
+  "rel_days": 1249,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1765,7 +1789,7 @@
  "aiyou178/pg_eviltransform": {
   "rel_ver": "v0.0.5",
   "rel_pub": "2026-08-07",
-  "rel_days": 131,
+  "rel_days": 135,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1815,7 +1839,7 @@
  "aahnik/cbse-xii-cs-proj": {
   "rel_ver": "1.0.0",
   "rel_pub": "2021-03-19",
-  "rel_days": 2098,
+  "rel_days": 2102,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1987,7 +2011,7 @@
  "B7Kompirine/muto-atlas": {
   "rel_ver": "v3.0.0",
   "rel_pub": "2026-09-13",
-  "rel_days": 94,
+  "rel_days": 98,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2024,7 +2048,7 @@
  "gantaro-max/stamp-rally": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-09-05",
-  "rel_days": 105,
+  "rel_days": 106,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -2239,7 +2263,7 @@
  "alltuner/vibetuner": {
   "rel_ver": "v12.0.0",
   "rel_pub": "2026-06-30",
-  "rel_days": 169,
+  "rel_days": 173,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2330,7 +2354,7 @@
  "advancedynamic/rustlavel": {
   "rel_ver": "v0.5.3",
   "rel_pub": "2026-09-03",
-  "rel_days": 104,
+  "rel_days": 108,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -2386,7 +2410,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.5.103",
   "rel_pub": "2026-09-21",
-  "rel_days": 89,
+  "rel_days": 90,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2875,7 +2899,7 @@
  "Sid-Lais/nextjs-waitlist-double-opt-in": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-10-08",
-  "rel_days": 69,
+  "rel_days": 73,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2948,7 +2972,7 @@
  "haydenw22/DVarr": {
   "rel_ver": "v1.46.1",
   "rel_pub": "2026-10-12",
-  "rel_days": 65,
+  "rel_days": 69,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -3092,19 +3116,66 @@
  },
  "XingLingQAQ/UptimePolaris": {
   "etag": {
-   "release": "W/\"8fe674c8b6d28c862305689a3287d58c619926117f78f6bf42b0393b1e51cd4c\"",
+   "release": "W/\"fa3253e2a1fecf021754645b3d177ae70f83372008e97871c83f0a285926df8a\"",
    "security": "\"3d7a2811ccf01dc15e3300f73eb934b5d4743e21a0d2d050c125dadf550233e6\""
   },
-  "rel_ver": "v0.1.0",
-  "rel_pub": "2026-11-18",
-  "rel_days": 28,
-  "rel_n90": 1,
+  "rel_ver": "v0.3.6",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "rel_dates": [
-   "2026-11-18"
+   "2026-12-14",
+   "2026-12-10",
+   "2026-12-02",
+   "2026-12-01",
+   "2026-11-29",
+   "2026-11-28",
+   "2026-11-24",
+   "2026-11-22"
   ],
   "rel_notes": [
+   {
+    "t": "v0.3.6",
+    "d": "2026-12-14",
+    "n": "## v0.3.6 - 2026-12-14\n\n\n### Bug Fixes\n\n\n- auto-migrate agent_latency_samples, recover invalid live state, and align latency trend window\n\n- upgrade Go to 1.26.12 and golang.org/x/net to v0.64.0 for govulncheck (security)\n\n\n\n**Full changelog**: https://github.com/XingLingQAQ/UptimePolaris/compare/v0.3.5...v0.3.6"
+   },
+   {
+    "t": "v0.3.5",
+    "d": "2026-12-10",
+    "n": "- sync postgres migration inventory, preserve 5m backfill averages, and stub cloudflare:sockets in tests (ci)\n- align maintenance, sync-recovery, and postgres fixtures with runtime_settings and summary samples"
+   },
+   {
+    "t": "v0.3.1",
+    "d": "2026-12-02",
+    "n": "## v0.3.1 - 2026-12-02\n\n\n### Bug Fixes\n\n\n- fix overview OS mix clipping, recency consistency, region bar scaling, and dark-mode icon contrast (agents)\n\n- preserve saturation when lifting dark-mode brand marks (ui)\n\n- keep GPU summary tokens intact in narrow table columns (agents)\n\n- reveal inline current version badge only on row hover/focus (agents)\n\n- harden backend runtime, storage, and detail map & favicon\n\n\n### Features\n\n\n- expose GPU summary on admin fleet list (agents)\n\n- promote public page launcher"
+   },
+   {
+    "t": "v0.3.0",
+    "d": "2026-12-01",
+    "n": "## v0.3.0 - 2026-12-01\n\n\n### Bug Fixes\n\n\n- update Worker dns type assertion and add global outbound latency presets (ci)\n\n- align server/agent drawer layouts and fix management regression test (ui,test)\n\n- fix equal-second upsert, network mock commit, and leading-hyphen CLI token (agent,test)\n\n\n### Documentation\n\n\n- add live interactive demo guide and update host/agent documentation\n\n\n### Features\n\n\n- add host probe telemetry, billing/traffic quotas, outbound latency targets, and 15-protocol agent routing\n\n"
+   },
+   {
+    "t": "v0.2.4",
+    "d": "2026-11-29",
+    "n": "## v0.2.4 - 2026-11-29\n\n\n### Bug Fixes\n\n\n- gate public resources on readiness and align admin controls\n\n\n### Features\n\n\n- add alert policies, multi-node consensus, AI streaming checks, HTTP chains, status operations, and middleware probes\n\n\n\n**Full changelog**: https://github.com/XingLingQAQ/UptimePolaris/compare/v0.2.3...v0.2.4"
+   },
+   {
+    "t": "v0.2.3",
+    "d": "2026-11-28",
+    "n": "- Container fields are supported by Worker D1/PostgreSQL and Go SQLite/PostgreSQL. Omitted or null fields preserve stored readings; an empty array clears them. Container details remain private on all public machine endpoints.\nUpgrade Go with the existing updater or a platform binary; deploy Docker with `ghcr.io/XingLingQAQ/uptimepolaris:v0.2.3`. Worker installations must redeploy and apply migrations through their normal deployment process. Back up configuration and databases before upgrading.\n- Worker 的 "
+   },
+   {
+    "t": "v0.2.1",
+    "d": "2026-11-24",
+    "n": "- fix(store): share the write lock across stores on one database\n- fix(store): take the SQLite write lock at BEGIN"
+   },
+   {
+    "t": "v0.2.0",
+    "d": "2026-11-22",
+    "n": "- fix(db): complete migration inventory and scope queue test connections\n- fix(updates): preserve rollback ports and align database setup contracts"
+   },
    {
     "t": "v0.1.0",
     "d": "2026-11-18",
@@ -3123,13 +3194,16 @@
    "CSS": 2,
    "HTML": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261220",
    "security": "20261119",
    "contrib": "20261119",
-   "lang": "20261119"
-  }
+   "lang": "20261119",
+   "commit": "20261220"
+  },
+  "commit_90d": 164,
+  "commit_7d": 9
  },
  "NikolayS/pgaibench": {
   "etag": {
@@ -3138,7 +3212,7 @@
   },
   "rel_ver": "v0.1.7",
   "rel_pub": "2026-11-17",
-  "rel_days": 29,
+  "rel_days": 33,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -3306,7 +3380,7 @@
   },
   "rel_ver": "0.3.0",
   "rel_pub": "2022-03-23",
-  "rel_days": 1729,
+  "rel_days": 1733,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3335,7 +3409,7 @@
   },
   "rel_ver": "0.1.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 22,
+  "rel_days": 26,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3393,5 +3467,146 @@
    "lang": "20261128"
   },
   "rel_n90": 0
+ },
+ "esrafilelahi/mysql-docker-compose-master": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 65,
+   "Dockerfile": 19,
+   "Shell": 9,
+   "Makefile": 6
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "hojjatjh/Emberport": {
+  "etag": {
+   "release": "W/\"cc42232b34f2a8de9a92e427e164e8388c968c28dd351a662db29604405d72ad\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 13,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-07"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.1.0",
+    "d": "2026-12-07",
+    "n": "## What's new in Emberport 1.1.0\r\n\r\n**Mailpit is in the box**\r\n- Catch-all SMTP server on `127.0.0.1:1025` with a web inbox on `127.0.0.1:8025` — test email never leaves your machine\r\n- PHP's `mail()` is routed to Mailpit automatically when both are detected\r\n- SMTP and UI ports are editable in Settings; open the inbox from the page, the dashboard or the tray\r\n\r\n**API Tester**\r\n- A miniature Postman: any method with params, headers and a body\r\n- Params are appended to the URL as the query string, and the "
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C#": 94,
+   "Inno Setup": 4,
+   "HTML": 2,
+   "PHP": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "nicklaunches/youtube-advanced-suite": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 99,
+   "CSS": 1,
+   "HTML": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Heek1/pulse": {
+  "etag": {
+   "release": "W/\"b043e958db6fce3bd6a71e3969f6df40100643010230a22313be6436f9893f1d\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 12,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-08",
+   "2026-12-05"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.0.0",
+    "d": "2026-12-08",
+    "n": "Pull, then `make up`. Compose runs the database migrations before the API starts. The Python SDK's distribution is now `pulse-llm`; it is still imported as `pulse`, so code does not change.\n- The Data Protection key ring, which protects provider keys, webhook secrets and GitHub sign-in state, can be encrypted with your own X.509 certificate (`PULSE_KEY_RING_CERTIFICATE`), so a copy of the database alone opens none of the keys made from then on (#91)."
+   },
+   {
+    "t": "v0.1.0",
+    "d": "2026-12-05",
+    "n": "- On every pull request: CodeQL, gitleaks, dependency review and actionlint (#1). Integration tests run against real PostgreSQL and Redis with Testcontainers, and Playwright end-to-end tests run against the Compose stack (#36).\n- `POST /v1/spans` checks the API key (stored as an Argon2id hash), validates the batch against a strict schema, applies limits (500 spans, 1 MiB) and rate limits, queues it on a Redis Stream and answers `202` (#8, #9).\n- PostgreSQL 17 with daily partitions and a maintenance job (#7)"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C#": 53,
+   "TypeScript": 38,
+   "Python": 5,
+   "CSS": 3,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

@@ -8,6 +8,8 @@
 
 An advanced AI-powered cryptocurrency futures trading platform that leverages multi-agent debate consensus, comprehensive backtesting, and real-time portfolio management to automate trading strategies on Binance Futures.
 
+Install, paper desks, the grok desk file bridge, tests, and safety rules are in [AGENTS.md](AGENTS.md). Paper mode does not need exchange API keys. Live Binance orders stay off unless `LIVE_TRADING=true`.
+
 ## Key Features
 
 ### Core Trading
@@ -135,7 +137,7 @@ auto-trader-ahh/
 ## Tech Stack
 
 **Backend**
-*   **Language**: Go 1.23
+*   **Language**: Go 1.24 (`server/go.mod`)
 *   **Database**: SQLite
 *   **AI Integration**: OpenRouter API (DeepSeek, Anthropic Claude, OpenAI GPT-4, Llama, etc.)
 *   **Exchange**: Binance Futures API
@@ -148,56 +150,114 @@ auto-trader-ahh/
 *   **Components**: Shadcn/UI, Lucide Icons
 *   **Visualization**: Recharts, D3
 
+## Paper mode on a Linux box
+
+Binance futures REST and the spot REST API return **HTTP 451** from many cloud regions, and Bybit's public API is often blocked there too. This tree can still paper-trade and backtest without any exchange API key.
+
+Market data is tried in this order:
+
+1. Binance USDT-M futures archives on `data.binance.vision` (works from a 451 host)
+2. Binance spot archives on the same host
+3. `data-api.binance.vision` public klines
+4. OKX public swap candles and funding
+5. Bybit public linear klines (kept as a fallback; currently HTTP 403 from CloudFront in blocked regions)
+
+Paper fills charge taker fees and adverse slippage, apply funding while a perp is open, and write positions, closed trades, and equity to SQLite. Live Binance order placement stays off unless `LIVE_TRADING=true`. Do not set that flag on a box that cannot reach Binance, and do not put real keys in the repo.
+
+### One-command setup
+
+From the repository root:
+
+```bash
+./setup.sh
+```
+
+That builds `server/bin/ahh`, creates `server/data`, and copies `server/paper.example.json` to `server/paper.json` when it is missing.
+
+```bash
+cd server
+./bin/ahh status          # JSON: positions, realized PnL, unrealized PnL
+./bin/ahh paper --once    # one closed bar, no API keys, rules only
+./bin/ahh backtest        # previous 24 complete months, BTCUSDT and ETHUSDT
+./bin/ahh backtest --walk-forward
+./bin/ahh kill            # flatten on the next bar and refuse new entries
+./bin/ahh unkill
+```
+
+`status` prints JSON only. An assistant can read `equity`, `realized_pnl`, `unrealized_pnl`, `positions`, `killed`, and `halted` without scraping logs.
+
+### How a decision is made
+
+The same loop runs in paper mode and in backtests:
+
+1. A rules engine (EMA 20/50, RSI reclaim, ADX regime, ATR stop and target) decides on the closed bar.
+2. The order fills at the **next bar's open**, with fees and slippage.
+3. If the bar touches both the stop and the target, the stop is used.
+4. An LLM is called only when a rules entry fires or the regime changes, and only if today's estimated spend is under `llm_daily_budget_usd`. Quiet bars do not call a model. Responses are cached and can be replayed with `--mode replay`.
+5. `decision_mode` defaults to `rules`, which spends nothing. `llm` and `debate` are opt-in and require `OPENROUTER_API_KEY`. Debate needs two or more `models`.
+
+Risk limits in `paper.json`: `max_position_pct` (notional versus equity), `max_open_positions`, `daily_loss_pct` (stops new entries for the UTC day), `max_leverage`, and the `data/KILL` file.
+
+### Backtest
+
+```bash
+cd server
+./bin/ahh backtest --from 2024-12-01 --to 2026-11-30 --symbols BTCUSDT,ETHUSDT
+./bin/ahh backtest --from 2024-12-01 --to 2026-11-30 --walk-forward
+```
+
+The command prints JSON: net PnL, max drawdown, win rate, trade count, Sharpe, and buy-and-hold. Walk-forward chooses ADX and ATR-stop settings on a train window and locks them for the next test window. Rules mode does not call an LLM. The numbers are whatever that run produces; a losing result is still a successful run.
+
+`ahh serve` is the existing HTTP API. It does not place Binance orders unless `LIVE_TRADING=true`.
+
+### Grok desk live view
+
+`grokdesk serve` is a read-only browser view of the grok paper desk (`server/cmd/grokdesk`). It shows equity curve, PnL, fees and funding, open positions marked to live public prices, closed trades, the latest decision and results (including rejections), settings, and kill/halt state, refreshing every 3 seconds. One command builds and starts it against any desk directory:
+
+```bash
+./ops/grok-desk/ui.sh --config /path/to/grok-desk/desk.json   # or GROKDESK_DIR=/path/to/grok-desk ./ops/grok-desk/ui.sh
+# open http://127.0.0.1:8088/grokdesk
+```
+
+See [ops/grok-desk/README.md](ops/grok-desk/README.md#live-ui-read-only) for flags, the API, and dev mode.
+
 ## Getting Started
+
+Full command list, config fields, and the paper-desk workflow: [AGENTS.md](AGENTS.md).
 
 ### Prerequisites
 
-*   **Go** 1.23+
-*   **Node.js** 20+
-*   **Docker** & **Docker Compose** (recommended)
-*   **Binance Futures Account** (Testnet recommended for development)
-*   **OpenRouter API Key**
+*   **Go** 1.24 (`server/go.mod`). CI uses `1.24.x`.
+*   **Node.js** 22 for the client image (`client/Dockerfile`). `client/package.json` does not pin `engines`.
+*   **Docker** is optional. Paper mode does not need it, and it does not need a Binance or OpenRouter key.
 
-### Docker Quick Start (Recommended)
+### Paper mode
 
-1.  **Clone the repository**:
-    ```bash
-    git clone https://github.com/LynchzDEV/ai-auto-trader-ahh.git
-    cd ai-auto-trader-ahh
-    ```
-
-2.  **Configure Environment**:
-    Create a `.env` file in the `server/` directory:
-    ```bash
-    cd server
-    cp .env.example .env
-    ```
-    Edit `.env` and add your keys:
-    ```env
-    API_PORT=8080
-    ACCESS_PASSKEY=your_optional_passkey
-    ```
-
-3.  **Run with Docker Compose**:
-    ```bash
-    cd ..
-    docker compose up -d --build
-    ```
-
-4.  **Access the App**:
-    *   **Dashboard**: [http://localhost:5173](http://localhost:5173)
-    *   **API**: [http://localhost:8080](http://localhost:8080)
-
-### Manual Installation
-
-#### Backend
 ```bash
+git clone https://github.com/LynchzDEV/ai-auto-trader-ahh.git
+cd ai-auto-trader-ahh
+./setup.sh
 cd server
-go mod download
-go run main.go
+./bin/ahh status
+./bin/ahh paper --once
 ```
 
-#### Frontend
+### Docker Compose
+
+`docker-compose.yml` runs the published images `lynchz/trader-ahh-server:latest` and `lynchz/trader-ahh-client:latest`. It has no `build:` key, so `docker compose up --build` does not compile this checkout. The client is published on host port **80**. The API is only exposed inside the compose network; nginx proxies `/api` to `server:8080`. Variable substitution reads a `.env` next to `docker-compose.yml` (start from the repo-root `.env.example`). Do not set `LIVE_TRADING`.
+
+*   **Dashboard (compose)**: [http://localhost/](http://localhost/)
+*   **Dashboard (Vite dev)**: [http://localhost:5173](http://localhost:5173) after `npm run dev`, which calls `http://localhost:8080/api`
+
+### Manual API and frontend
+
+```bash
+cp .env.example server/.env
+cd server
+go build -o bin/ahh .
+./bin/ahh serve
+```
+
 ```bash
 cd client
 npm install
@@ -206,19 +266,20 @@ npm run dev
 
 ## Configuration
 
-The system is highly configurable via the Dashboard "Settings" page or `server/.env`.
+The system is highly configurable via the Dashboard "Settings" page, `server/.env` (HTTP server), or `server/paper.json` (paper desk). Paper fields are listed in [AGENTS.md](AGENTS.md).
 
 ### Environment Variables
 
 | Variable | Description | Default |
 |----------|-------------|---------|
-| `OPENROUTER_API_KEY` | OpenRouter API key for AI | Required |
+| `OPENROUTER_API_KEY` | OpenRouter API key for the HTTP server and for paper modes `llm` / `debate` | Empty. Not used by rules paper mode or grokdesk. |
 | `OPENROUTER_MODEL` | AI model to use | `deepseek/deepseek-v3.2` |
-| `BINANCE_API_KEY` | Binance Futures API key | Required |
-| `BINANCE_SECRET_KEY` | Binance Futures secret | Required |
+| `BINANCE_API_KEY` | Binance Futures API key for the HTTP server | Empty. Paper desks do not read it. |
+| `BINANCE_SECRET_KEY` | Binance Futures secret | Empty |
 | `BINANCE_TESTNET` | Use testnet (true/false) | `true` |
+| `LIVE_TRADING` | Allow Binance order, cancel, and leverage calls | Off unless the value is exactly `true` |
 | `API_PORT` | Port for the Go server | `8080` |
-| `ACCESS_PASSKEY` | Optional app password | None |
+| `ACCESS_PASSKEY` | Optional app password (32+ characters when set) | Empty. Required when `BINANCE_TESTNET=false`. |
 
 ### Strategy Configuration
 

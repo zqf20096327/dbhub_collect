@@ -54,15 +54,19 @@ coverage, 75% gate), not feature breadth.
 - **Connectors**: manifest-based registry, mock providers, **OAuth2 + PKCE**
   with a loopback callback, encrypted token storage and refresh, Google and
   Microsoft 365 Calendar/Mail adapters, Feishu/Lark Calendar and Tasks
-  adapters, read sync with retry/backoff, pagination, and incremental cursors
-  (Google `syncToken`, Microsoft `deltaLink`), and approval-gated write actions
-  (create/move events, draft/send mail, create tasks).
+  adapters, read-only GitHub and local RSS/Atom adapters, read sync with
+  retry/backoff, pagination, and incremental cursors (Google `syncToken`,
+  Microsoft `deltaLink`), and approval-gated write actions (create/move events,
+  draft/send mail, create tasks).
 - **Skills**: declarative plans with explicit capabilities, builtin skills,
   install/uninstall, and validation.
 - **Backup/restore**: checksummed versioned bundles, secret redaction, verify,
-  merge or replace restore.
+  merge or replace restore, and an isolated verified drill (`restore --drill`).
 - **Secrets**: optional AES-256-GCM + scrypt vault with a `0600` master key,
-  and `secret:` references for MCP environment variables.
+  and `secret:` references for MCP environment variables. The root key can live
+  in the OS keychain (macOS `security`, Linux `secret-tool`, Windows Credential
+  Manager) with an explicit audited fallback to `master.key`; `dt keys status`
+  reports storage and `dt keys storage --to` copies it with readback.
 - **E2EE sync**: passphrase-encrypted bundles, verify/import, plus a
   self-hosted relay (`dt relay serve`) for multi-device push/pull; secrets stay
   device-local and the relay only sees ciphertext.
@@ -96,7 +100,8 @@ coverage, 75% gate), not feature breadth.
 - **Release**: wheel build, SHA256SUMS, CycloneDX-style SBOM, HMAC/Ed25519
   manifest, and a signed DSSE/in-toto attestation covering artifacts + SBOM.
 - **Compliance evidence**: `dt compliance evidence` exports controls, settings,
-  stats, and known gaps for audits.
+  stats, and known gaps for audits; `dt compliance inventory` writes a
+  schema-derived 0600 data inventory that fails closed on registry drift.
 - **Sidecar**: `make sidecar` builds a standalone `dt` binary for Tauri.
 
 No telemetry. Network access only happens if you explicitly configure an
@@ -123,6 +128,25 @@ python3 -m pip install -e ".[crypto]"
 dt doctor
 ```
 
+For an isolated install that does not touch a project environment, use pipx or
+uv and pin a release tag:
+
+```bash
+pipx install "git+https://github.com/HugoXK/daythread.git@v0.25.0"
+uv tool install "git+https://github.com/HugoXK/daythread.git@v0.25.0"
+```
+
+Upgrade by reinstalling with the new tag, and roll back by pinning the
+previous one; both commands replace the installed version in place:
+
+```bash
+pipx install --force "git+https://github.com/HugoXK/daythread.git@<tag>"
+uv tool install --force "git+https://github.com/HugoXK/daythread.git@<tag>"
+```
+
+A Homebrew formula is not published yet; `#123` tracks it alongside a tap. Until
+then, `pipx`/`uv` above and the container below are the supported paths.
+
 Use a custom home:
 
 ```bash
@@ -133,7 +157,7 @@ dt init
 ## Command map
 
 ```text
-dt init | migrate | doctor | demo
+dt init | migrate | doctor | demo | completion bash|zsh|fish
 
 dt fact add|list|show|edit|rm|search|extract|history
 dt fact pin|unpin|archive|restore|importance|explain-score|decay|archive-stale
@@ -145,8 +169,8 @@ dt act <tool> --arg k=v [--idempotency-key K]
 dt runs | show | approve | reject | undo | resume | cancel | ledger
 dt policy show|set
 
-dt ask "<text>" [--task NAME] [--no-cache] [--stream]
-dt model list|usage
+dt ask "<text>" [--task NAME] [--no-cache] [--stream] [--sensitivity P]
+dt model list|usage|cache stats|clear
 
 dt mcp add|list|remove|tools|call|serve
 dt webhook secret set|rm | webhook sign | webhook events
@@ -169,14 +193,16 @@ dt relay devices add|list|remove [--file PATH]
 dt bench [--facts N] [--runs N]
 
 dt ui [--port 8765] [--no-browser]
-dt config show|set
+dt config show [--reveal]|set
 dt metrics | audit | export [--format md|json] [--include-sensitive]
 dt maintenance stats|prune [--older-than N] [--keep-runs N] [--vacuum]
 dt privacy export|forget|purge
 dt compliance evidence [--out FILE]
+dt compliance inventory [--out FILE]
 dt fact list|search ... [--include-sensitive]
 dt backup [--out DIR] [--passphrase-env DAYTHREAD_BACKUP_PASSPHRASE]
-dt restore <file> [--verify] [--replace] [--trust] [--passphrase-env ...]
+dt restore <file> [--verify | --drill] [--replace] [--trust] [--passphrase-env ...]
+dt update verify --manifest FILE --public-key FILE [--current VERSION --platform ID] [--json]
 dt serve [--host 127.0.0.1] [--port 8765] [--print-token] [--rotate-token]
          [--certfile cert.pem --keyfile key.pem]
 ```
@@ -224,6 +250,8 @@ dt mcp serve --allow-write
 dt webhook secret set github
 dt webhook sign github --payload '{"id":"evt-1","title":"Deploy finished"}'
 dt webhook events
+dt webhook dlq
+dt webhook replay <dlq-id> --body-file orig.json --signature '<sig>'
 
 # Scheduler and notifications.
 dt tick --job morning
@@ -238,7 +266,7 @@ dt skill run inbox.triage
 # Real Google connectors (requires the crypto extra).
 python3 -m pip install -e ".[crypto]"
 dt config set oauth.google.client_id "<client-id>"
-dt config set oauth.google.client_secret_ref "env:GOOGLE_CLIENT_SECRET"
+dt connector secret set google        # paste the secret as one stdin line
 dt connector auth google.calendar --no-browser   # open the printed URL
 dt connector auth google.gmail --no-browser
 dt connector sync google.calendar
@@ -255,16 +283,58 @@ dt approve <run-id>
 
 # Microsoft 365 OAuth.
 dt config set oauth.microsoft.client_id "<client-id>"
-dt config set oauth.microsoft.client_secret_ref "env:MS_CLIENT_SECRET"
+dt connector secret set microsoft     # paste the secret as one stdin line
 dt connector auth microsoft.calendar --no-browser
 dt connector auth microsoft.mail --no-browser
 dt connector sync microsoft.calendar
 dt connector call microsoft.mail create_draft \
   --arg to=maya@example.com --arg subject=Deck --arg body="Latest version."
 
+# GitHub notifications (read-only).
+dt config set oauth.github.client_id "<client-id>"
+dt connector secret set github        # paste the secret as one stdin line
+dt connector auth github.notifications --no-browser
+dt connector sync github.notifications
+dt connector state github.notifications
+
+# Local RSS / Atom (no OAuth, no network).
+dt config set connector.local.rss.path "/absolute/path/feed.xml"
+dt connector connect local.rss
+dt connector sync local.rss
+
+# Local notes directory (no OAuth, no network).
+dt config set connector.local.files.path "/absolute/path/notes"
+dt connector connect local.files
+dt connector sync local.files
+dt connector call local.files list_documents
+
+# Local Maildir (no OAuth, no network, no sending).
+dt config set connector.local.maildir.path "/absolute/path/Maildir"
+dt connector connect local.maildir
+dt connector sync local.maildir
+dt connector call local.maildir list_messages
+
+# Local weather cache (no OAuth, no network, no location lookup).
+dt config set connector.local.weather.path "/absolute/path/forecast.json"
+dt connector connect local.weather
+dt connector sync local.weather
+dt connector call local.weather list_forecast
+
+# Local iCalendar (no OAuth, no network; bounded 90-day recurrence window).
+dt config set connector.local.ics.path "/absolute/path/calendar.ics"
+dt connector connect local.ics
+dt connector sync local.ics
+
+# Local Git history (no OAuth, read-only, no push).
+dt config set connector.local.git.path "/absolute/path/repo"
+dt connector connect local.git
+dt connector sync local.git
+dt connector call local.git list_commits
+
+
 # Feishu / Lark.
 dt config set oauth.feishu.client_id "<app-id>"
-dt config set oauth.feishu.client_secret_ref "env:FEISHU_APP_SECRET"
+dt connector secret set feishu        # paste the secret as one stdin line
 dt connector auth feishu.calendar --no-browser
 dt connector sync feishu.tasks
 dt connector call feishu.tasks create_task --arg title="Review deck" --arg due=2026-11-27T10:00:00Z
@@ -273,6 +343,7 @@ dt connector call feishu.tasks create_task --arg title="Review deck" --arg due=2
 dt backup
 DAYTHREAD_BACKUP_PASSPHRASE=... dt backup
 dt restore ~/.daythread/backups/daythread-*.json --verify
+dt restore ~/.daythread/backups/daythread-*.json --drill   # isolated, verified drill
 dt restore ~/.daythread/backups/daythread-*.json
 dt restore ~/.daythread/backups/daythread-*.json --trust   # new device / new home
 
@@ -329,6 +400,23 @@ dt serve --certfile cert.pem --keyfile key.pem
 Register this loopback redirect URI in the Google Cloud console for the client:
 `http://127.0.0.1` (dynamic port). Tokens are AES-GCM encrypted at rest; sync
 happens only after an explicit authorization.
+
+### Container
+
+`make docker` builds `daythread:latest`. The image runs as uid `10001`, not
+root, and `/data` is the only writable path, so a read-only root with a data
+volume works:
+
+```bash
+docker volume create daythread-data
+docker run --rm --read-only --tmpfs /tmp \
+  -v daythread-data:/data daythread:latest doctor
+```
+
+No Docker socket is mounted. For a server, publish loopback only
+(`-p 127.0.0.1:8765:8765`) and use the token printed by
+`dt serve --print-token`; a public listener needs TLS and authentication in
+front of it.
 
 ## Architecture
 
@@ -441,13 +529,18 @@ The API includes request IDs (`X-Request-Id`), per-token rate limiting
 - **API**: Host allowlist, persistent rate limits, no internal error details.
 - **MCP**: executable allowlist plus a scoped child environment.
 - **Secrets**: encrypted with AES-GCM; the master key is `0600` and never
-  leaves the device. `secret:` references keep literals out of MCP configs.
+  leaves the device. It can be stored in the OS keychain; auto fallback to the
+  `0600` file is audited, and `key.storage=keychain` fails closed instead of
+  falling back. `secret:` references keep literals out of MCP configs.
 - **E2EE sync**: bundles are authenticated with AES-GCM; secrets are excluded
   from sync by design.
 - **OAuth**: authorization-code + PKCE, `state` validation, loopback-only
-  callback, encrypted tokens, and refresh-on-expiry. Client secrets come from
-  `env:` or `secret:` references, never the command line. Google, Microsoft 365,
-  Feishu, and Lark are supported.
+  callback, encrypted tokens, and refresh-on-expiry. Client secrets live in the
+  encrypted vault and are resolved only from `secret:` references; `env:` and
+  plaintext references are refused fail-closed. Store one with
+  `dt connector secret set <provider>` (one line on stdin), never on the command
+  line or in the process environment. Google, Microsoft 365, GitHub, Feishu,
+  and Lark are supported.
 - **Network egress**: calls made through `daythread.net` use one guard whose address
   policy is deny-by-default; `net.allow_private=1` / `net.allow_hosts` are the explicit
   opt-in for LAN connectors, and link-local metadata (`169.254.169.254`) and
@@ -463,7 +556,10 @@ The API includes request IDs (`X-Request-Id`), per-token rate limiting
   retries use bounded exponential backoff; streaming is opt-in.
 - **Webhooks**: generic HMAC-SHA256, Microsoft `clientState` + validation
   handshake, Google channel token, and Feishu `X-Lark-Signature`; per-source
-  encrypted secrets, rate limits, dedupe, and per-item signals.
+  encrypted secrets, rate limits, dedupe, and per-item signals. Rejected
+  deliveries land in a redacted dead-letter queue; replay requires the original
+  body and signature again, re-verifies them, and is idempotent. Subscriptions
+  expose renewal state and one reminder per expiry window.
 - **Sync cursors**: Google `syncToken` and Microsoft `deltaLink` are persisted
   per connector; `410`/resync-required clears the cursor and does a full sync.
   `dt connector reset` clears it manually.
@@ -479,8 +575,10 @@ The API includes request IDs (`X-Request-Id`), per-token rate limiting
   CSRF token derived from it instead. An operator can opt in for a process with
   `dt ui --embed-token` or persistently with
   `dt config set api.ui_embed_token 1`; the page then states that the token is
-  in the page and may remain in browser history or caches. Disable the shell with
-  `api.ui_enabled=0`, which closes both pages and the approval route.
+  in the page and may remain in browser history or caches. The Runs view lists
+  every action and recomputes each run's hash chain on open, so a tampered step
+  is visible; undo remains `dt undo <id>`. Disable the shell with
+  `api.ui_enabled=0`, which closes every dashboard page and the approval route.
 - **Release**: SHA256SUMS + SBOM; the manifest includes the SBOM SHA256 and is
   HMAC- or Ed25519-signed. The DSSE/in-toto attestation is verifiable with
   `scripts/attest.py --verify`.
@@ -545,9 +643,19 @@ Assets: `assets/icon.svg`, `assets/logo.svg`, `assets/logo-mark.svg`,
 ## Documentation
 
 - [`docs/CLI.md`](docs/CLI.md) — command reference
+- [`docs/concepts/README.md`](docs/concepts/README.md) — concepts: facts and evidence, runs, policy/approval/consent, ledger, memory lifecycle, sync, proactivity, connectors/MCP
+- [`docs/architecture.md`](docs/architecture.md) — the shipped request path and trust boundaries (B1–B8) mapped to modules
+- [`docs/RECIPES.md`](docs/RECIPES.md) — five worked examples; every runnable
+  shell block runs in CI against a throwaway home
+- [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — failures by `code:`,
+  what each one means, and the command that clears it
 - [`docs/API.md`](docs/API.md) — HTTP API, webhooks, errors, pagination
+- [`docs/ENTITIES.md`](docs/ENTITIES.md) — entity graph, aliases, write-time
+  resolution, restore of pre-v24 backups
 - [`docs/COMPLIANCE.md`](docs/COMPLIANCE.md) — data inventory, DSAR, retention,
   SOC 2-style mapping, incident response
+- [`docs/REPLAY.md`](docs/REPLAY.md) — inspect and dry-run replay, fail-closed
+  rules, side-effect diff
 - [`docs/RELEASE.md`](docs/RELEASE.md) — signing, attestation, sidecar, CI
 - [`docs/competitive/2026-11-27-auditable-reversible-execution.md`](docs/competitive/2026-11-27-auditable-reversible-execution.md)
   — capability memo v1.1 (auditable reversible execution; competitor claims

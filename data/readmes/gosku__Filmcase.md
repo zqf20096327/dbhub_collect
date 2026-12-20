@@ -14,7 +14,8 @@ Read more about it in our [documentation index](docs/index.md).
 - **Push your recipes to your camera**'s custom slots over USB, one at a time or a whole collection in slot order
 - Browse and search your recipe collection with faceted filtering by film simulation, dynamic range, grain, and more
 - **Generate shareable recipe cards** so other Fujifilm shooters can import your recipes
-- **Import recipes** from a Fujifilm JPEG or a shared recipe card (QR code)
+- **Import recipes** from a Fujifilm JPEG, a shared recipe card (QR code), or an [OFR](https://github.com/gosku/open-fuji-recipe) JSON payload
+- **Export recipes as OFR JSON** to share a selection or move them between libraries
 - **Explore relationships between recipes** through an interactive graph, compare differences side by side, and trace how your recipes evolved from one another
 - **Group recipes into named, ordered collections** and browse them with their own filters
 - View full-resolution images with their complete recipe and EXIF data
@@ -47,6 +48,7 @@ Three installation modes are available depending on your needs:
 | **Database**               | SQLite (file, no server)      | PostgreSQL                     | PostgreSQL (container)          |
 | **Broker / worker**        | None                          | RabbitMQ + Celery              | RabbitMQ + Celery (containers)  |
 | **Image processing**       | Sequential (one at a time)    | Parallel (N workers)           | Parallel (N workers)            |
+| **Automatic periodic sync**| No (manual sync only)         | Yes (Celery beat)              | Yes (Celery beat container)     |
 | **OS services to install** | None                          | PostgreSQL, RabbitMQ           | Docker only                     |
 | **Served over**            | HTTP on localhost             | HTTP on localhost              | HTTPS, self-signed certificate  |
 | **Push recipes to camera** | Yes                           | Yes                            | Yes, over WebUSB (Chromium)     |
@@ -102,6 +104,14 @@ make start    # sync library and start the Django development server
 
 The worker must be running before `make start`, because the sync checks for a reachable
 worker before enqueuing tasks and skips the sync if none is found.
+
+For the automatic periodic library sync, also run the beat scheduler in its own terminal:
+
+```bash
+make beat     # start the Celery beat scheduler for the periodic library sync
+```
+
+The interval is set on Settings > Preferences > Library (default 60 minutes; 0 turns it off).
 
 ---
 

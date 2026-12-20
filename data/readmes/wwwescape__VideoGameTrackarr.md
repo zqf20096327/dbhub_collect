@@ -29,18 +29,22 @@
 ## Features
 
 - **Library tracking** — owned games and a wishlist, per platform, region, and format
-  (physical, digital, ISO, ROM, or Abandonware), with edition, storefront, steelbook, notes,
-  and purchase or target price.
+  (physical, digital, ISO, ROM, or Abandonware), with edition, storefront, case (standard, Steelbook, or both), condition, notes,
+  and purchase or target price. Give a physical copy its own cover: ideally the full cover (back,
+  spine and front laid flat), or just the front, at least 1,000 pixels tall. Mark a copy,
+  console or accessory as loaned, sold, traded, or lost: gone copies stay as history, and
+  loaned cases show faded on the Game Shelf, and a box set's slipcase stands for the games kept
+  inside it.
 - **IGDB-powered catalog** — search IGDB, preview a game before adding it, or bulk-add several
   at once. Genres, companies, platforms, media, release dates, store links, collections, series,
   and addons (DLC, expansions, and packs) all come along.
 - **Personal tracking** — progress, play sessions and a review per platform you own a game on,
   your own 1–10 star rating per game (shown beside IGDB's member and critic ratings), notes, and
   colored tags (with a Tag Manager and bulk tagging).
-- **Guides & Cheats** — keep guides, cheat sheets, manuals and receipts with each game: upload
-  a PDF, Word (.docx), Markdown, text file or image, or save a link, optionally for one platform
-  or one of your copies. Files open in a built-in reader with find on page, and it remembers
-  where you left off. See [docs/guides.md](docs/guides.md).
+- **Guides, Cheats & more** — keep guides, cheat sheets, maps, posters, manuals and receipts
+  with each game: upload a PDF, Word (.docx), Markdown, text file or image, or save a link,
+  optionally for one platform or one of your copies. Files open in a built-in reader with find
+  on page, and it remembers where you left off. See [docs/guides.md](docs/guides.md).
 - **Manuals & Documents** — the same for devices, accessories and Toys to Life packs: manuals,
   quick-start sheets, receipts, warranty cards and repair guides, each optionally for one of your
   copies, plus a one-click link to the manufacturer's own manual or LEGO's building instructions
@@ -52,11 +56,13 @@
   multiplayer, co-op, time to beat, or IGDB rating, or, with the Screensaver lab on, whether a
   game is shown in the screensaver; sort by name or release date. Pages remember your search,
   filters, and sort.
-- **Game Shelf** (Labs) — your physical games as cases on a shelf, one per platform you own
-  each on, drawn at their real relative sizes in each platform's spine colours and logo, with
+- **Game Shelf** (Labs) — your physical games as cases on a shelf, one per copy you own,
+  drawn at their real relative sizes in each platform's spine colours and logo, with
   the usual search, filters, and sort, plus a scale slider. Cases come from a curated list of
   standard retail cases (cartridge-only systems have none); turn a platform's cases on or
-  off in **Settings → Game Cases**, where each preview opens large.
+  off in **Settings → Game Cases**, where each preview opens large. A copy with a full cover
+  shows its real spine, cut from the cover; fine-tune where the spine is from the copy's
+  **Your Library** dialog.
 - **Screensaver** (Labs) — a floating button that shows your game covers full screen, one
   after another, with the VideoGameTrackarr badge in the corner; swipe to browse, tap a cover
   to open the game. Set the time per cover in **Settings → Screensaver**, and hide a game from
@@ -79,9 +85,13 @@
   catalog, with product photos.
 - **What's New** — after an upgrade, the release notes of every version you haven't seen
   yet, shown once per account.
-- **Toys to Life** — every LEGO Dimensions pack, starter kits included, each with its own page
-  for your copies (owned or wishlisted, with a price and notes), your rating, tags, and notes;
-  the game's page lists them in place of its add-ons.
+- **Toys to Life** — every LEGO Dimensions pack, every Disney Infinity figure, Power Disc,
+  play set and retail pack across 1.0, 2.0 and 3.0, every amiibo (figures, cards, yarn, bands
+  and blocks), and every Skylanders figure, trap, vehicle, crystal and pack from Spyro's
+  Adventure to Imaginators, with its element and variant, each with its own page for your copies (owned or wishlisted, with a price
+  and notes), your rating, tags, and notes; each game's page lists its own toys in place of its
+  add-ons, and the amiibo that work with it. Each amiibo lists the games it works with and what
+  it does in each.
 - **Steam sync** — import your Steam library and wishlist with playtime, review every change
   before it's applied, and relink or unlink mismatched entries.
 - **GOG sync** — sign in to GOG to import your GOG library and wishlist the same way, and
@@ -98,8 +108,9 @@
   [docs/emulation.md](docs/emulation.md).
 - **Media viewer** — a lightbox for screenshots and artwork, and a video player for trailers.
 - **Overview & insights** — headline numbers, what you're playing, recent additions, and gaps
-  worth filling on the Overview; breakdowns by play status, platform, genre, and hardware on
-  Insights; plus release calendars, duplicate detection, missing addons, orphaned accessories,
+  worth filling on the Overview; breakdowns by play status, platform, genre, and hardware, and
+  what your games and hardware are worth (per platform too), on Insights; plus release
+  calendars, duplicate detection, missing addons, orphaned accessories,
   and side-by-side game comparison.
 - **Share links** — unlisted, read-only links to your Games, Game Shelf, or Hardware
   collection.
@@ -201,7 +212,7 @@ Optional integrations — add a key to `.env`, then run `docker compose up -d` (
 | PlatPrices     | `PLATPRICES_API_KEY` | [platprices.com/api-request](https://platprices.com/api-request) | PlayStation prices. The free tier tracks any 2 PS Store regions, chosen on your PlatPrices dashboard. `PLATPRICES_REGION` (two-letter code such as `GB` or `IN`, default `US`) must be one of them. |
 
 Other options: `ROM_MAX_UPLOAD_MB` (default `2048`) caps ROM uploads and `GUIDE_MAX_UPLOAD_MB`
-(default `50`) caps Guides & Cheats and Manuals & Documents files — raise your reverse proxy's upload limit to match. Behind a reverse proxy, set `FORWARDED_ALLOW_IPS` to the proxy's
+(default `50`) caps Guides, Cheats & more and Manuals & Documents files — raise your reverse proxy's upload limit to match; `GUIDE_MAX_IMAGE_MEGAPIXELS` (default `150`, at most `175`) caps the pixel size of images among them. Behind a reverse proxy, set `FORWARDED_ALLOW_IPS` to the proxy's
 address (or its Docker network, such as `172.16.0.0/12`) so login rate limits count each visitor
 rather than the proxy. Set `TZ` (such as `Europe/Lisbon`) so job schedules run in your
 timezone; Docker containers otherwise use UTC. `REFRESH_TOKEN_EXPIRE_DAYS` (default `90`) is how
@@ -273,6 +284,11 @@ See [docs/developer-guide.md](docs/developer-guide.md) for conventions, and
 ## License
 
 GPL-3.0 — see [LICENSE](LICENSE).
+
+LEGO and LEGO Dimensions are trademarks of the LEGO Group, Disney Infinity and its characters
+are trademarks of Disney, amiibo is a trademark of Nintendo, and Skylanders and its characters
+are trademarks of Activision Publishing, Inc. VideoGameTrackarr is not affiliated with or
+endorsed by any of them.
 
 ## Support
 

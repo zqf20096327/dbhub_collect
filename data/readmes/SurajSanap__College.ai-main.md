@@ -1,147 +1,99 @@
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/93d7b577-f653-4507-9b9e-3dcb04114c44" alt="Logo College" width="150">
-</p>
-
 # College.ai
 
-College.ai is an advanced AI-powered platform that leverages **OpenAI's ChatGPT** and **Google Gemini** to provide a comprehensive set of tools for students, job seekers, and professionals. This project offers a range of functionalities, including AI-driven resume analysis, applicant tracking, contest tracking, and AI-powered document search.
+College.ai is an open-source workspace for studying, research, interview practice, and job applications. It starts in **Porcelain**, a light theme, with **Endgame**, **Infinity War**, and **Doomsday** available in the theme picker. Press **Ctrl+K** or **⌘K** to open any tool.
 
-![College.ai Overview](https://github.com/SurajSanap/College.ai-main/assets/101057653/f5923134-c4c1-4586-975b-3247675bb475)
+[**Open College.ai on GitHub Pages**](https://surajsanap.github.io/College.ai-main/). The public app runs on-device tools in your browser without an API key. Use the FastAPI setup below for optional cloud models.
 
-[Watch College.ai Demo](https://youtu.be/K2QHmboTf8o?si=42LbPMeTPQYCDgNX)
+| Tool | What you can do |
+| --- | --- |
+| AI Lens | Chat in a scrollable conversation, save learning preferences, or attach an image with a configured cloud model. |
+| Ask your PDF | Ask questions about a text PDF, an English or Japanese scan, or pasted text. Inspect page citations and try optional hybrid search for English text. |
+| Resume Analyzer and ATS Match | Get edits tied to resume evidence and compare up to 30 recognized skills from a job posting. |
+| AI Interview | Practice in English or Japanese with streaming on-device replies, interruptible speech controls, and a downloadable coaching report. |
+| Job Tracker | Save applications and update their status in your browser. Export or import a JSON backup. |
+| Contest Calendar | See upcoming Codeforces contests and open the contest pages for LeetCode, CodeChef, and GeeksforGeeks. |
+| Project & Paper Lab | Generate project plans and search Crossref for real papers by DOI. |
+| Prompt Library | Copy a sample prompt or open it directly in AI Lens. |
 
+## Quick start
 
-## Table of Contents
-- [Introduction](#introduction)
-- [Features](#features)
-- [Dependencies](#dependencies)
-- [Installation](#installation)
-- [Getting Started](#getting-started)
-- [Folder Structure](#folder-structure)
-- [Contributing](#contributing)
-- [License](#license)
+You need Python 3.12 and Node.js 22.12 or later on a supported LTS release.
 
-  
-## Features
+If you already have a local checkout, run the setup commands from the repository root. For a fresh checkout, start here.
 
-### AI Interview (New in Version 2)
-
-The **AI Interview** feature provides a real-time, voice-based assistant that helps users practice job interviews, learn languages, and refine communication skills. It integrates **OpenAI's ChatGPT** for conversational capabilities and supports **bilingual conversations (English & Japanese)**. The assistant can process spoken input, detect language, translate, and provide text-to-speech feedback, making it a valuable tool for interview preparation and language learning.
-
-[Watch AI Interview Demo](https://youtu.be/K2QHmboTf8o?si=42LbPMeTPQYCDgNX)
-
-### Ask To PDF
-
-This feature allows users to **upload and train AI on PDFs**, enabling contextual search and Q&A on document content. It uses **Google Gemini embeddings** and **FAISS vector storage** for efficient search and retrieval.
-
-### Resume Analyzer
-
-The Resume Analyzer evaluates resumes against industry standards and job descriptions. It provides **skill recommendations, improvement suggestions, and career guidance** based on AI analysis.
-
-### Applicant Tracking System (ATS)
-
-This system helps job seekers **match their resumes with job descriptions**, highlighting missing keywords and scoring profile compatibility.
-
-### Contest Calendar
-
-A centralized dashboard that tracks **upcoming coding competitions** from platforms like **LeetCode, Codeforces, CodeChef, and GeeksforGeeks**.
-
-### Job Tracker
-
-Allows users to **track job applications**, update their statuses, and maintain an organized record of their job search progress.
-
-### Project & Research Paper Ideas
-
-Generates AI-suggested project ideas based on selected **domains** (Software Engineering, AI/ML, Electrical Engineering, etc.). Also fetches **relevant research papers** from sources like Google Scholar.
-
-### Prompt Examples
-
-Provides structured examples for **prompt engineering**, guiding users on how to frame AI queries effectively.
-
-## Technology Stack
-
-- **Natural Language Processing:** OpenAI ChatGPT-4, Google Gemini
-- **Vector Search:** FAISS for embedding-based document retrieval
-- **Web Application:** Streamlit for UI and backend integration
-- **Databases:** SQLite for user and job tracking data
-- **Text Processing:** LangChain, PyPDF2 for PDF parsing
-- **Speech Processing:** gTTS for text-to-speech, SpeechRecognition for voice input
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/ae9f4fbc-263c-4989-8a78-27290b10e231" alt="Logo College" width="200">
-</p>
-
-
-## Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/SurajSanap/College.ai.git
-cd College.ai
+```sh
+git clone https://github.com/SurajSanap/College.ai-main.git
+cd College.ai-main
 ```
 
-Install dependencies:
+### Windows PowerShell
 
-```bash
-pip install -r requirements.txt
+Run this once to install the dependencies, build the frontend, and start College.ai.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Push-Location frontend
+npm.cmd ci
+npm.cmd run build
+Pop-Location
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-Run the application:
+After setup, use just the last command from the repository root to start the app again. Press **Ctrl+C** in the terminal to stop it.
 
-```bash
-streamlit run app.py
+### macOS and Linux
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+cd frontend
+npm ci
+npm run build
+cd ..
+.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
+Open [College.ai at localhost:8000](http://127.0.0.1:8000). If port 8000 is busy, change `--port 8000` to `--port 8001` and open [localhost:8001](http://127.0.0.1:8001).
 
-## Contribution
+## AI without an API key
 
-If you'd like to contribute to College.ai, please follow these steps:
+**On-device AI** generates text with [Qwen 2.5 0.5B Instruct](https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct) in a browser worker. Your first request downloads about 520 MB of model files. You can switch tools while the download runs and return to your answer. Keep the browser tab open. The browser may warn you before closing or reloading it. Your browser can cache the model for later visits. Prompts and uploaded documents stay on the device in this mode. A small model is best for short questions and may miss details. Full image analysis uses a configured cloud model.
 
-1. Fork the repository.
-2. Create a new branch for your feature or bug fix.
-3. Make changes and commit them.
-4. Push your changes to your fork.
-5. Create a pull request.
+**Resume Analyzer** and **ATS Match** default to **Local evidence review**. The browser highlights resume evidence and suggests edits without a generative model download or API key. ATS Match recognizes common skill names and aliases, prioritizes explicit requirements, and lets you inspect resume excerpts for matched skills. The percentage is coverage of the recognized skills in the posting. If none are recognized, the tool asks you to review the requirements manually. A configured cloud model can provide additional coaching.
 
-   
-## 🏆 Featured In:
+Choose **Demo mode** in the other AI tools to use sample replies. Research paper searches send the search text to Crossref and the contest calendar fetches Codeforces data.
 
-<table>
-<tr>
-      <th>Event Logo</th>
-      <th>Event Name</th>
-      <th>Event Description</th>
-    </tr>
-    <tr>
-        <td><img src="https://user-images.githubusercontent.com/63473496/213306279-338f7ce9-9a9f-4427-8c2a-3e344874498f.png#gh-dark-mode-only" width="200" height="auto" loading="lazy" alt="GSSoC Ext 24"/></td>
-        <td>GirlScript Summer of Code Ext 2024</td>
-        <td>GSSOC Ext is a Three-month-long open-source program by the GirlScript Foundation that runs from May 2024 to Jul 2024</td> 
-    </tr>
-   <tr>
-</table>
+## Chat and memory
 
-## License
+Open **Memory** in AI Lens to add or forget a study preference or goal. You can also send a message like `Remember that I prefer worked examples`. Model-generated replies can use a small selection of your saved notes for context. Enable **Keep this chat after reload** to keep the latest 60 messages in this browser. **New chat** clears the transcript. You can remove saved notes separately in the memory menu.
 
-This project is licensed under the **MIT License**.
+Saved notes reach a configured cloud model only when you enable **Include saved notes with cloud models**. Choosing a cloud model sends the current request and selected turns from the open conversation. PDF follow-ups reuse context for the current document in the open tab.
 
-### 📄 Documentation
+## Live AI models
 
-Explore our comprehensive documentation in the [LEARN.md](https://github.com/SurajSanap/College.ai-main/blob/main/Learn.md) file, which serves as a detailed guide to understanding and contributing to College.ai.
+Cloud models are optional. The server owner can copy [`.env.example`](.env.example) to `.env` and set `GEMINI_API_KEY`, `OPENAI_API_KEY`, or both once. Restart FastAPI and the configured models appear in the picker for visitors. Gemini offers a free API tier subject to provider limits. ChatGPT and OpenAI API usage are billed separately. [Gemini pricing](https://ai.google.dev/gemini-api/docs/pricing) · [OpenAI billing](https://help.openai.com/en/articles/8156167-invoice-dates-for-chatgpt-and-api-billing)
 
-### 🌟 Join Us 
+| Provider | Default model | Override |
+| --- | --- | --- |
+| Google | [Gemini 3.8 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash) | `GEMINI_MODEL` |
+| OpenAI | [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) | `OPENAI_MODEL` |
+| OpenAI | [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) | `OPENAI_REASONING_MODEL` |
 
-<a href="https://github.com/SurajSanap/College.ai-main/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=SurajSanap/College.ai-main" />
-</a>
+Keys stay on the server. Live requests send the task inputs to the selected provider. PDF files are processed for the current request and are never written to a shared index. The app is designed for local or trusted private use with provider keys. Public hosting with paid keys requires authenticated access and provider budgets. [Cloud Workspace milestone](https://github.com/SurajSanap/College.ai-main/milestone/4)
 
-Ready to embark on a journey of collaborative learning? Join College.ai now and be a part of a community that believes in the power of collaboration!
+## Migrate from Streamlit
 
-Thank you for contributing to our open-source project! We appreciate your support.
+Job Tracker stores data per browser now. To migrate applications from a local Streamlit `jobs.db`, export your rows and import the JSON from the Job Tracker toolbar:
 
-Don't forget to leave a star ⭐
+```sh
+python scripts/export_legacy_jobs.py --database jobs.db --email you@example.com
+```
 
-Happy Coding!
+Legacy accounts do not migrate. If you need the former source or demos, see the [Streamlit snapshot](https://github.com/SurajSanap/College.ai-main/tree/5cc9b1ef1894df526b50e11f8ed7cda713ba3f01) and [original interview demo](https://youtu.be/K2QHmboTf8o).
 
-<p align="right"><a href="#top">Back to top</a></p>
+## Development and roadmap
 
+See [Learn.md](Learn.md) for local development, test commands, upload limits, and artwork credits. Track upcoming work in [GitHub milestones](https://github.com/SurajSanap/College.ai-main/milestones) and see [CONTRIBUTION.md](CONTRIBUTION.md) to contribute.
+
+College.ai participated in **GirlScript Summer of Code Ext 2024**. Thanks to the [contributors](https://github.com/SurajSanap/College.ai-main/graphs/contributors) who built it. [MIT License](LICENSE)

@@ -61,7 +61,7 @@ FTTR 子设备与网络诊断：子设备的型号、组网模式、光功率与
 从 [Releases](https://github.com/hakureiyuyuko/go-acs/releases) 下对应架构的包，解压后一条命令装成 systemd 服务：
 
 ```bash
-VERSION=1.2.5                                   # 换成你下载的那个版本
+VERSION=1.3.0                                   # 换成你下载的那个版本
 tar xzf acs-$VERSION-linux-amd64.tar.gz
 cd acs-$VERSION-linux-amd64
 sudo ./install.sh                                                # 默认 CWMP 与面板都走 :7547
@@ -85,11 +85,15 @@ go build -o acs ./cmd/acs        # Go 1.27.4+（go.mod 已钉 toolchain）；CGO
 ./acs -listen :9090 -db acs.db   # 面板 http://<IP>:9090/ ，CWMP http://<IP>:9090/acs
 ```
 
-打发布包：
+打发布包（本地调试用；**正式发版由 CI 编译**，见下）：
 
 ```bash
-scripts/build-release.sh v1.2.5   # 产物在 dist/：amd64 + arm64 的 tar.gz 与 SHA256SUMS
+scripts/build-release.sh v1.3.0   # 产物在 dist/：amd64 + arm64 的 tar.gz 与 SHA256SUMS
 ```
+
+正式发版：打完 tag 推上去，GitHub Actions 的 `Release` 工作流会自动 `go test`、
+用同一份 `build-release.sh` 编译两个架构、校验产物并发布到 Releases
+（`.github/workflows/release.yml`）—— **不再用维护者本机的编译产物**。
 
 设备侧的 ACS URL 填 `http://<IP>:9090/acs`；真机里也见过配成根路径 `/` 的，所以两者都收。
 面板挪到独立端口（`-web-listen :8080`）时，CWMP 那侧**任何路径都受理**，不用担心运营商定制设备的路径写法。
@@ -128,6 +132,10 @@ go build -o cpesim ./test/cpesim
 | `-task-wake-interval` | `ACS_TASK_WAKE_INTERVAL` | `10s` | 有任务排队就主动发 Connection Request 叫设备的检查间隔（`0` = 关闭，只等设备周期性上报）|
 | `-auto-refresh-wifi` | `ACS_AUTO_REFRESH_WIFI` | `10m` | 概览数据（无线 / 终端概况 + **以太网口** + **FTTR 子设备**）的**兜底**刷新间隔（`0` = 只在首次纳管时采一次）|
 | `-overview-refresh-min` | `ACS_OVERVIEW_REFRESH_MIN` | `30s` | 设备**主动周期上报**时顺手刷新概览的最短间隔（`0` = 不设下限）|
+| `-time-sync-interval` | `ACS_TIME_SYNC_INTERVAL` | `6h` | 定期给设备下发 NTP / 时区配置（`0` = 关闭；TR-069 的 `CurrentLocalTime` 只读，不能直接写时间）|
+| `-time-sync-ntp` | `ACS_TIME_SYNC_NTP` | 空 | 要下发的 NTP 服务器（逗号分隔，最多 5 个；留空 = 不改）|
+| `-time-sync-zone` | `ACS_TIME_SYNC_ZONE` | 空 | 要下发的时间时区（如 `+08:00`；留空 = 不改）|
+| `-time-sync-zone-name` | `ACS_TIME_SYNC_ZONE_NAME` | 空 | 时区名称（如 `Beijing, Chongqing, Hong Kong, Urumqi`）|
 | `-probe-capabilities` | `ACS_PROBE_CAPABILITIES` | `true` | 纳管时做一次能力探测（决定界面区块）|
 | `-log-level` | `ACS_LOG_LEVEL` | `info` | `debug` / `info` / `warn` / `error` |
 | `-log-soap` | `ACS_LOG_SOAP` | `false` | 打印原始 SOAP 报文（排障用）|
@@ -160,7 +168,7 @@ go build -o cpesim ./test/cpesim
 
 ```bash
 go test ./...                   # 单元测试：协议解析 / 存储 / Web
-bash scripts/verify-s1.sh       # 端到端 398 项：模拟器打真实 HTTP + SOAP，逐条断言
+bash scripts/verify-s1.sh       # 端到端 421 项：模拟器打真实 HTTP + SOAP，逐条断言
 bash scripts/verify-interop.sh  # 与 GenieACS 官方 JS 模拟器互通 8 项
 ```
 

@@ -4,7 +4,8 @@
 
 **Raft consensus for distributed PostgreSQL clusters**
 
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14%20%E2%80%93%2018-336791.svg?logo=postgresql&logoColor=white)](https://postgresql.org/)
+[![CI](https://github.com/pgElephant/pgraft/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pgElephant/pgraft/actions/workflows/ci.yml)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15%20%E2%80%93%2018-336791.svg?logo=postgresql&logoColor=white)](https://postgresql.org/)
 [![Go](https://img.shields.io/badge/Go-1.23%2B-00ADD8.svg?logo=go&logoColor=white)](https://golang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Documentation](https://img.shields.io/badge/docs-GitHub%20Pages-336791.svg)](https://pgelephant.github.io/pgraft/)
@@ -22,17 +23,17 @@
 
 **pgraft** is a PostgreSQL extension that brings the [Raft consensus
 algorithm](https://raft.github.io/) to distributed PostgreSQL clusters. It
-provides automatic leader election, crash-safe log replication, and provable
-split-brain prevention, built on the production-grade
-[etcd-io/raft](https://github.com/etcd-io/raft) library and integrated through a
-native background worker — no external agents or dependencies.
+provides automatic leader election, a replicated log and key/value store, and
+a single leader per term, built on the
+[etcd-io/raft](https://github.com/etcd-io/raft) library and run inside
+PostgreSQL by a background worker — no external agents or dependencies.
 
 | | Feature | Description |
 |---|---|---|
 | **Consensus** | Automatic leader election | Quorum-based, deterministic, fully automated |
-| **Durability** | Crash-safe replication | State changes replicated and persisted across nodes |
-| **Safety** | Split-brain prevention | Guaranteed by the Raft quorum protocol |
-| **Availability** | Automatic failover | Sub-second detection and recovery |
+| **Durability** | Replicated log | Raft state is fsynced before it is acknowledged |
+| **Safety** | Split-brain prevention | One leader per term, by Raft's quorum rules; an isolated leader steps down |
+| **Availability** | Automatic failover | A new leader within about one to three election timeouts |
 | **Integration** | Native PostgreSQL | Background-worker architecture, managed via SQL |
 | **Storage** | etcd-compatible KV store | Raft-replicated key/value storage included |
 | **Observability** | Status & metrics | Cluster status, replication stats, structured logging |
@@ -41,12 +42,12 @@ native background worker — no external agents or dependencies.
 
 | Platform | PostgreSQL | Status |
 |---|---|:---:|
-| Linux — RHEL / Rocky / AlmaLinux | 14 – 18 | Supported |
-| Linux — Ubuntu / Debian | 14 – 18 | Supported |
-| macOS | 14 – 18 | Supported |
+| Linux — RHEL / Rocky / AlmaLinux | 15 – 18 | Supported |
+| Linux — Ubuntu / Debian | 15 – 18 | Supported |
+| macOS | 15 – 18 | Supported |
 
 > [!NOTE]
-> CI builds and smoke-tests every push against PostgreSQL 14 through 18.
+> CI builds and smoke-tests every push against PostgreSQL 15 through 18.
 > Official release packages are published for 16, 17 and 18; 14 and 15 are
 > build-from-source.
 
@@ -58,7 +59,7 @@ native background worker — no external agents or dependencies.
 <summary><strong>From source</strong></summary>
 
 ```bash
-# Prerequisites: PostgreSQL 14+, Go 1.23+, json-c, pkg-config
+# Prerequisites: PostgreSQL 15+, Go 1.23+, json-c, pkg-config
 git clone https://github.com/pgelephant/pgraft.git
 cd pgraft
 make
@@ -77,16 +78,19 @@ sudo make install PG_CONFIG=/usr/pgsql-17/bin/pg_config
 <details>
 <summary><strong>Pre-built packages</strong></summary>
 
-Download the appropriate package from the
-[Releases](https://github.com/pgelephant/pgraft/releases) page.
+Each [release](https://github.com/pgElephant/pgraft/releases) has packages
+for PostgreSQL 15 to 18 from the PGDG repositories: DEBs for Ubuntu 22.04
+and 24.04, RPMs for Enterprise Linux 8 and 9, on amd64 and arm64.
 
 ```bash
-# RHEL / Rocky / AlmaLinux
-sudo dnf install pgraft_17-2.0.0-1.el9.x86_64.rpm
+# Enterprise Linux (RHEL, Rocky, AlmaLinux)
+sudo dnf install ./pgraft_18-2.0-1.el9.x86_64.rpm
 
-# Ubuntu / Debian
-sudo apt install ./postgresql-17-pgraft_2.0.0-1_amd64.deb
+# Ubuntu
+sudo apt install ./postgresql-18-pgraft_2.0-1~noble_amd64.deb
 ```
+
+See [packaging/README.md](packaging/README.md) for how they are built.
 
 </details>
 
@@ -131,11 +135,13 @@ pgraft.initial_cluster = 'node1=http://10.0.1.11:7001,node2=http://10.0.1.12:700
 pgraft.initial_cluster_state = 'new'
 pgraft.initial_cluster_token = 'pgraft-cluster-1'
 
-# Local Raft transport endpoint
-pgraft.listen_peer_urls = 'http://0.0.0.0:7001'
+# Local Raft transport endpoint: this node's own address.  The peer port
+# carries raft traffic; keep it on a trusted network (see Security below).
+pgraft.listen_peer_urls = 'http://10.0.1.11:7001'
+pgraft.initial_advertise_peer_urls = 'http://10.0.1.11:7001'
 
-# Persistent storage for logs, snapshots, and HardState
-pgraft.data_dir = '/var/lib/postgresql/pgraft'
+# Persistent storage for raft state; keep it outside the PostgreSQL data directory
+pgraft.data_dir = '/var/lib/pgraft'
 
 # Consensus timing (optional)
 pgraft.election_timeout = 1000     # milliseconds
@@ -146,7 +152,10 @@ pgraft.heartbeat_interval = 100    # milliseconds
 > - `pgraft.name` must be unique and match a member name in `pgraft.initial_cluster`.
 > - `pgraft.initial_cluster` and `pgraft.initial_cluster_token` must be **identical** on all nodes.
 > - Node IDs are assigned automatically from each member's position in `initial_cluster`.
-> - Changes to `shared_preload_libraries` require a PostgreSQL restart.
+> - `shared_preload_libraries = 'pgraft'` is mandatory: raft runs only in the
+>   background worker, and pgraft refuses to load any other way. Changing it
+>   requires a PostgreSQL restart.
+> - Every peer URL must start with `http://`.
 
 See the [configuration reference](https://pgelephant.github.io/pgraft/user-guide/configuration/)
 for the full list of parameters.
@@ -155,8 +164,12 @@ for the full list of parameters.
 
 ## Quick start
 
-Create the extension on each node — the cluster forms automatically from the
-`initial_cluster` configuration:
+Start (or restart) PostgreSQL on every node. The pgraft background worker
+starts raft from the configuration above and the nodes elect a leader; no SQL
+call is needed to initialize raft or to add the initial members.
+`pgraft.init()` is kept only for compatibility and does not start raft.
+
+Then create the extension on each node to get the SQL interface:
 
 ```sql
 CREATE EXTENSION pgraft;
@@ -180,14 +193,14 @@ Install the new files, then update the extension in each database and restart
 the server so the C and Go libraries are reloaded together:
 
 ```sql
-ALTER EXTENSION pgraft UPDATE TO '2.0.0';
+ALTER EXTENSION pgraft UPDATE TO '2.0';
 ```
 
 Two things change, and both need attention before you upgrade.
 
 **Every object moved into the `pgraft` schema and lost its `pgraft_` prefix.**
 `pgraft_get_cluster_status()` is now `pgraft.get_cluster_status()`, and so on
-for all 34 functions and 19 views. The upgrade drops the old unqualified
+for every function and view. The upgrade drops the old unqualified
 objects, so update your application first, or at least at the same time. It
 does not use `CASCADE`: if something of yours depends on an old function, the
 upgrade stops rather than dropping your object along with it.
@@ -198,6 +211,8 @@ edit a caller needs.
 **Privileges are stricter.** Functions that mutate cluster or key/value state
 are no longer executable by `PUBLIC`. Grant them explicitly to the roles that
 need them.
+
+The [changelog](CHANGELOG.md) lists every change in 2.0.
 
 ---
 
@@ -226,10 +241,17 @@ SELECT pgraft.kv_delete('app/config');                             -- leader onl
 
 ### Dynamic membership
 
+The initial members come from `pgraft.initial_cluster`. To add a member
+to a running cluster, start it with `pgraft.initial_cluster_state =
+'existing'` (its `pgraft.initial_cluster` lists the current members
+followed by itself), then run on the leader:
+
 ```sql
-SELECT pgraft.add_node(4, '10.0.1.14', 7004);   -- leader only
+SELECT pgraft.add_node(4, '10.0.1.14', 7001);   -- raft ID, host, raft peer port; leader only
 SELECT pgraft.remove_node(4);                     -- leader only
 ```
+
+Both wait until the membership change is committed. Make one change at a time.
 
 > [!WARNING]
 > Write operations — `pgraft.kv_put`, `pgraft.kv_delete`, `pgraft.add_node` and
@@ -245,14 +267,17 @@ for the complete API.
 
 ```mermaid
 flowchart TD
-    subgraph PG["PostgreSQL process"]
+    subgraph PG["PostgreSQL server"]
         direction TB
-        BW["Background worker (C)<br/>ticks every 100&nbsp;ms"]
-        API["SQL API (C)<br/>cluster · status · KV · log"]
+        BW["Background worker (C)<br/>starts raft, applies entries"]
+        SHM["Shared memory<br/>status · command queue · KV"]
+        API["SQL functions (C)<br/>in each backend"]
     end
 
-    BW -->|pgraft_go_tick| GO["Go Raft engine<br/>(etcd-io/raft)"]
-    API -.->|manage / query| GO
+    BW -->|starts| GO["Go Raft engine<br/>(etcd-io/raft)<br/>ticks every 100&nbsp;ms"]
+    GO -->|committed entries, status| BW
+    BW <--> SHM
+    API -->|read status, queue commands| SHM
 
     GO --> ELECT["Leader election"]
     GO --> REPL["Log replication"]
@@ -269,7 +294,7 @@ flowchart TD
 | **Storage** | Durable logs, snapshots, and HardState on disk |
 | **Network** | TCP transport for inter-node Raft communication |
 
-The background worker ticks the Raft state machine every 100 ms. The Go engine
+The background worker starts raft at server start; raft ticks every 100 ms in its own goroutine. The Go engine
 handles elections, log replication, and consensus; committed entries are applied
 locally on every node, and all state is persisted for crash safety. Management
 and monitoring are exposed entirely through SQL.
@@ -286,7 +311,7 @@ Further reading:
 The `pgraft_cluster.py` helper provisions a multi-node cluster for local testing:
 
 ```bash
-cd examples
+cd scripts
 
 ./pgraft_cluster.py --docker --init --nodes 3   # start a 3-node cluster
 ./pgraft_cluster.py --docker --status           # inspect status
@@ -301,11 +326,9 @@ See the [cluster script guide](https://pgelephant.github.io/pgraft/user-guide/pg
 
 | Metric | Typical value | Notes |
 |---|---|---|
-| Tick interval | 100 ms | Background-worker frequency |
+| Tick interval | 100 ms | Raft tick; timing settings are rounded down to whole ticks |
 | Election timeout | 1000 ms | Configurable (500 – 3000 ms recommended) |
-| Heartbeat interval | 100 ms | Configurable (50 – 500 ms recommended) |
-| Memory per node | ~50 MB | Go runtime and Raft state |
-| CPU (idle) | < 1 % | Background-worker overhead |
+| Heartbeat interval | 100 ms | Configurable (100 – 500 ms recommended) |
 | Failover time | 1 – 3 s | Election timeout plus detection |
 
 ---
@@ -334,6 +357,28 @@ Recommended practices:
 - **Test failover** thoroughly before going to production.
 
 See the [best-practices guide](https://pgelephant.github.io/pgraft/operations/best-practices/).
+
+---
+
+## Security and limitations
+
+- **Peer port.** Raft traffic between nodes is not encrypted. Peers prove
+  membership with a handshake keyed by `pgraft.initial_cluster_token`, so set a
+  long, secret token and keep it identical on every node. The TLS settings are
+  accepted but not yet used: keep the peer port on a trusted network and
+  firewall it from everything else.
+- **Key/value writes.** `pgraft.kv_put` and `pgraft.kv_delete` return
+  `true` after the write is committed and applied on the leader. A
+  `NULL` result means the operation was not confirmed before the wait timed
+  out; it can still be applied later. Follower reads may lag the leader.
+- **Membership.** Node IDs come from each member's position in
+  `pgraft.initial_cluster`; only append to it. Add or remove one member at a
+  time.
+- **Replication scope.** Only the key/value store is replicated through raft;
+  SQL and DDL are not.
+
+See [limits and operational behaviour](https://pgelephant.github.io/pgraft/operations/limits/)
+for the full list.
 
 ---
 
@@ -419,8 +464,13 @@ Please read the
 before opening a pull request.
 
 ```bash
-make installcheck   # regression tests
+# Runs the SQL regression tests listed in the Makefile against an
+# already running server that has pgraft installed and preloaded.
+make installcheck
 ```
+
+See the [testing guide](https://pgelephant.github.io/pgraft/development/testing/)
+for what CI checks and how to test cluster behaviour by hand.
 
 ---
 
@@ -440,7 +490,7 @@ make installcheck   # regression tests
 
 ## License
 
-Released under the [MIT License](LICENSE). Copyright &copy; 2024–2025 pgElephant.
+Released under the [MIT License](LICENSE). Copyright &copy; 2024–2026 pgElephant.
 
 ---
 

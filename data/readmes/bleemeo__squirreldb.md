@@ -212,7 +212,7 @@ becomes `SQUIRRELDB_CASSANDRA_ADDRESSES`. A few options can also be set by comma
 | `clickhouse.database`               | `default`        | Database holding the SquirrelDB tables. |
 | `clickhouse.username`, `clickhouse.password` |         | Credentials. |
 | `clickhouse.cluster_name`           |                  | Create replicated tables `ON CLUSTER` this cluster. Empty means a single node. See [docs/clickhouse-cluster.md](docs/clickhouse-cluster.md). |
-| `clickhouse.max_concurrent_queries` | `0`              | Maximum in-flight queries sent to ClickHouse. `0` derives it from the server's `max_concurrent_queries`. |
+| `clickhouse.max_concurrent_queries` | `0`              | Maximum in-flight queries sent to each ClickHouse host. `0` derives it from the server's `max_concurrent_queries` minus 4, divided by the number of SquirrelDB. |
 | `clickhouse.wal_flush_delay`        | `0` (≈5s)        | How often the buffered points are written to ClickHouse. |
 | `clickhouse.wal_soft_threshold`     | `0` (200k)       | Buffered points above which they are written early; writers are slowed down at 3× and blocked at 10×. |
 
@@ -298,7 +298,7 @@ Requests accept these headers:
 | `X-SquirrelDB-Tenant`               | Read and write only the series of this tenant. |
 | `X-SquirrelDB-TTL`                  | Retention of the points written by this request. |
 | `X-SquirrelDB-Backend`              | Backend serving the request, among the routed ones. |
-| `X-SquirrelDB-Forced-Matcher`       | Matcher added to every selector of the query, e.g. `env="prod"`. |
+| `X-SquirrelDB-Forced-Matcher`       | PromQL label matchers added to every selector of the query, e.g. `instance=~"srv1:9100\|srv2:9100"`. Same format as the [`forced_matcher`](docs/authentication.md#forced-matcher) of a user. |
 | `X-SquirrelDB-Max-Evaluated-Series`, `X-SquirrelDB-Max-Evaluated-Points` | Limits of this query. |
 | `X-SquirrelDB-ForceRaw`, `X-SquirrelDB-ForcePreAggregated` | Read the raw or the pre-aggregated points, instead of choosing by the step. |
 | `X-SquirrelDB-Query-Debug`, `X-SquirrelDB-Query-Verbose-Debug` | Log how the query is executed. |

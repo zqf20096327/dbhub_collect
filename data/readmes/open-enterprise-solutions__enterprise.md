@@ -1,4 +1,4 @@
-# Open Enterprise Solutions (OES)
+# Open Enterprise Solutions (OpenES)
 
 [![CI](https://github.com/open-enterprise-solutions/enterprise/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/open-enterprise-solutions/enterprise/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/open-enterprise-solutions/enterprise?include_prereleases&sort=semver)](https://github.com/open-enterprise-solutions/enterprise/releases)
@@ -36,16 +36,16 @@ road to beta: the database format may still change, and nothing migrates from 1.
 
 1. Download the [latest release](https://github.com/open-enterprise-solutions/enterprise/releases/latest):
    Windows x64 (`.zip`), Linux x64 (`.tar.gz`) or macOS arm64 (`.dmg`, unsigned — the
-   [installation page](https://github.com/open-enterprise-solutions/enterprise/wiki/Installation) says how to open it).
+   [installation page](https://open-es.github.io/guide/installation/) says how to open it).
 2. Unpack it and run `launcher`: **Add** a base, choose **File (local database)**, then press **Studio (GUI)**
    (**Designer** in 2.0.0-preview.1).
-3. Follow [First steps](https://github.com/open-enterprise-solutions/enterprise/wiki/First-steps): a small stock
+3. Follow [First steps](https://open-es.github.io/guide/first-steps/): a small stock
    application, built in about fifteen minutes.
 
 Building from source is under [Quick Start](#quick-start).
 
-**New here?** The [wiki](https://github.com/open-enterprise-solutions/enterprise/wiki) is the
-user's guide: installing a build, a first application step by step, the studio, the metadata
+**New here?** The [user's guide](https://open-es.github.io/guide/), in English, Russian and
+Ukrainian: installing a build, a first application step by step, the studio, the metadata
 tree, forms, the language, queries and reports, and the pitfalls.
 
 ---
@@ -92,7 +92,7 @@ var table = q.Execute().Unload();   // a value table
 ```
 
 The tables behind `Goods` and `Stock`, the form a person fills in and the list of documents come from the
-metadata — no SQL and no window code are written. [First steps](https://github.com/open-enterprise-solutions/enterprise/wiki/First-steps)
+metadata — no SQL and no window code are written. [First steps](https://open-es.github.io/guide/first-steps/)
 builds this application from an empty base.
 
 ---
@@ -378,7 +378,7 @@ for all three platforms whenever it changed.
 
 | Where | What it holds |
 |---|---|
-| [The wiki](https://github.com/open-enterprise-solutions/enterprise/wiki) | The user's guide: installing, first steps, the studio, metadata, forms, the language, queries and reports, the application server, pitfalls |
+| [The user's guide](https://open-es.github.io/guide/) | Installing, first steps, the studio, metadata, forms, the language, queries and reports, the application server, pitfalls — in English, Russian and Ukrainian |
 | [docs/public/](docs/public/README.md) | Design documents: how a subsystem works, what it guarantees and where it stops — the query language, registers, access rights, reports, jobs, record locks, numbers and dates, the client protocol, the cluster |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | The system, directory by directory |
 | [docs/BUILD.md](docs/BUILD.md) | Building on every platform, the drivers, the third-party components and their versions |
@@ -394,7 +394,7 @@ for all three platforms whenever it changed.
 
 ```
 enterprise/
-├── enterprise.sln            # MSBuild solution (24 projects, Mbed TLS, llhttp, LodePNG, lunasvg, libharu, expat, Scintilla and Lexilla among them)
+├── enterprise.sln            # MSBuild solution (30 projects, Mbed TLS, llhttp, LodePNG, lunasvg, libharu, expat, ICU, Scintilla and Lexilla among them)
 ├── CMakeLists.txt            # the cross-platform build, tests included
 ├── CMakePresets.json         # the build presets, Debug and Release, per platform
 ├── Common.props              # Shared MSBuild properties (paths, platforms)
@@ -414,7 +414,7 @@ enterprise/
 │                             # organisation only and is empty for everyone else. The build never
 │                             # needs it, so links to docs/private/… will not open for you.
 └── src/
-    ├── 3rdparty/             # Git submodules: wxWidgets 3.3.4, Mbed TLS, Asio, llhttp, expat, LodePNG, lunasvg, libharu, Lexilla, date, cpp-httplib, nlohmann/json; Scintilla in the tree
+    ├── 3rdparty/             # Git submodules: wxWidgets 3.3.4, Mbed TLS, Asio, llhttp, expat, LodePNG, lunasvg, libharu, ICU, Lexilla, date, cpp-httplib, nlohmann/json; Scintilla in the tree
     └── engine/
         ├── core/             # What the engine and its clients share: values, strings, dates, nodes, the query text, the journal
         ├── backend/          # Core engine DLL
@@ -466,6 +466,7 @@ enterprise/
 | Pictures | LodePNG and lunasvg — the core reads, scales and writes PNG and draws SVG; the server has no wx image |
 | PDF | libharu — a sheet written as the pages printing lays out, in the server's fonts (Liberation shipped) |
 | XML | expat — under the core's reader and writer, the application's files and the spreadsheet formats |
+| Language rules | ICU — a number in words in every language it knows; static in the core, its data inside it |
 | Code editor | Scintilla and Lexilla |
 | AI access | Model Context Protocol (Streamable HTTP) |
 | Build (Windows) | MSBuild / Visual Studio 2022 (toolset v143) |
@@ -515,15 +516,24 @@ what you learned. No notification, no permission, no explanation owed to anyone.
 run it to decide whether to build on it — trial applications, test data, its own people.
 Live work is not evaluation.
 
-**Needs a license from us:** earning from it. Running it in a business, providing a service
-with it, shipping it inside something you are paid for — and, said outright because it is what
-these sources are most likely to be taken for, forking it to ship a rival platform or lifting a
-piece of it (the query engine, the composition and reporting engine, the metadata layer) into a
-product of your own.
+**Until the release, commercial use too.** The 2.0 line is in pre-release — preview, then beta
+— and until version 2.0.0 is out anyone may use it commercially as well: run a business on it,
+implement it for customers, keep real records. No warranty, and no promise that a later build
+opens a base an earlier one made. In return we ask for feedback, as issues and pull requests;
+changes to the platform itself go back as pull requests. After the release there are six more
+months to move; then commercial use needs a license. In full:
+[LICENSE.md](LICENSE.md#before-the-release-commercial-use-too).
+
+**Needs a license from us:** earning from it, once the platform is released. Running it in a
+business, providing a service with it, shipping it inside something you are paid for. And,
+released or not — said outright because it is what these sources are most likely to be taken
+for — forking it to ship a rival platform or lifting a piece of it (the query engine, the
+composition and reporting engine, the metadata layer) into a product of your own.
 
 **A commercial license is for a build we release** — we answer for it, and it carries the
 license check. The platform as you build it yourself may be used for noncommercial and
-evaluation purposes: to study it, or to decide whether to use it, for example.
+evaluation purposes: to study it, or to decide whether to use it, for example. Until the
+release, for commercial ones too.
 
 **Under your own brand** — an implementer that takes the platform to its customers under its
 own name, builds it itself and licenses it to them on its own terms — the platform is licensed

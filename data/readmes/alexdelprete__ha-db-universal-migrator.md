@@ -101,14 +101,108 @@ docker compose run --rm --entrypoint python3 homeassistant /config/ha-db-univers
 # Core / venv
 source /srv/homeassistant/bin/activate
 python3 ha-db-universal-migrator.py --dry-run
-
-# Supervised
-docker exec -it homeassistant python3 /config/ha-db-universal-migrator.py --dry-run
 ```
 
 Flags: `--dry-run` runs pre-flight only and writes nothing; `--yes` skips the confirmation prompt.
 
-Recommended sequence:
+### Home Assistant OS and Supervised
+
+Here the `homeassistant` container is managed by the Supervisor, and `docker exec` is not an option: the script needs HA stopped, and a stopped container has nothing to exec into. Run a throwaway container from the same image instead.
+
+On HAOS this needs the community **Advanced SSH & Web Terminal** add-on with *Protection mode* disabled, since the official *Terminal & SSH* add-on has no access to the Docker CLI. On Supervised, use the host shell.
+
+Put the script in `/config`, then read the image name and the host path of the config mount:
+
+```bash
+docker inspect homeassistant --format '{{.Config.Image}}'
+docker inspect homeassistant --format '{{range .Mounts}}{{.Source}} {{.Destination}}{{"\n"}}{{end}}'
+```
+
+The config mount is normally `/mnt/data/supervisor/homeassistant` on HAOS and `/usr/share/hassio/homeassistant` on Supervised.
+
+Stop Home Assistant, then run the script in a temporary container built from that image:
+
+```bash
+ha core stop
+
+docker run --rm -it --network hassio \
+  -v /mnt/data/supervisor/homeassistant:/config \
+  --entrypoint python3 IMAGE_FROM_DOCKER_INSPECT \
+  /config/ha-db-universal-migrator.py --dry-run
+```
+
+`--network hassio` is only needed when the target database runs as an add-on (`core-mariadb` and friends); drop it when the target is on another host. The log is written to `/config`, so it survives the throwaway container.
+
+When the real run reports no mismatches, point `recorder.db_url` at the new database, `ha core start`, and re-enable Protection mode.
+
+### Kubernetes
+
+Run the script as a one-shot Job on the Home Assistant image, with HA's config volume mounted at `/config`. This example migrates the default SQLite file on the `hass-data` claim to a [CloudNativePG](https://cloudnative-pg.io/) cluster, taking the target credentials from its app secret. It is based on a Job shared by simbaja on the [forum thread][forum].
+
+```yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hass-db-migrator
+  namespace: hass
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: hass-db-migrator
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrator
+          image: ghcr.io/home-assistant/home-assistant:2026.9.1
+          command:
+            - /bin/bash
+            - -c
+            - |
+              set -e
+              curl -sSL -o /tmp/ha-db-universal-migrator.py https://raw.githubusercontent.com/alexdelprete/ha-db-universal-migrator/main/ha-db-universal-migrator.py
+              python3 /tmp/ha-db-universal-migrator.py --dry-run
+          env:
+            - name: DST_TYPE
+              value: "postgresql"
+            - name: DST_HOST
+              value: "home-assistant-database-rw.hass.svc"
+            - name: DST_PORT
+              value: "5432"
+            - name: DST_USER
+              valueFrom:
+                secretKeyRef:
+                  name: home-assistant-database-secret
+                  key: username
+            - name: DST_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: home-assistant-database-secret
+                  key: password
+            - name: DST_DB
+              valueFrom:
+                secretKeyRef:
+                  name: home-assistant-database-secret
+                  key: dbname
+          volumeMounts:
+            - name: config
+              mountPath: /config
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: hass-data
+```
+
+Before applying it:
+
+- Set `image` to the exact Home Assistant version that last wrote the database. The schema-version gate refuses any other.
+- Scale Home Assistant to zero (`kubectl -n hass scale deployment/home-assistant --replicas=0`, adjusted to your workload's kind and name). On a SQLite source the script aborts while another process holds a write lock on the file.
+- No source setting is needed: the script reads `configuration.yaml` from the mounted `/config` and falls back to `/config/home-assistant_v2.db` when there is no `recorder.db_url`.
+
+Follow it with `kubectl -n hass logs -f job/hass-db-migrator`. When the dry run is clean, change `--dry-run` to `--yes` (a Job has no terminal, so the confirmation prompt would read end-of-input and cancel), delete the finished Job with `kubectl -n hass delete job hass-db-migrator`, and apply it again. On "no mismatches", point `recorder.db_url` at the new database and scale Home Assistant back up.
+
+### Recommended sequence
 
 1. Stop Home Assistant.
 2. Dump the source database.

@@ -10,21 +10,17 @@
   </p>
 
   <p align="center">
-    <strong>Sponsored by <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a> and <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">Bloome</a></strong>
+    <strong>Sponsored by <a href="https://www.atlascloud.ai/?utm_source=github&utm_medium=link&utm_campaign=openagent">Atlas Cloud</a>, <a href="https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606">Bloome</a> and <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">Boxd</a></strong>
   </p>
 
   <p align="center">
     <a href="https://openllm.cloud">Visit Website</a>
     ·
     <a href="https://s.apifox.cn/c76bd530-fd50-429c-94cc-f0e41c2675d1/api-305434417">API Docs</a>
-    ·
-    <a href="README_ZH.md">中文文档</a>
-    ·
-    <a href="README_ZH_TW.md">繁體中文</a>
-    ·
-    <a href="README_PT_BR.md">Português (Brasil)</a>
-    ·
-    <a href="https://github.com/Haohao-end/openagent">GitHub</a>
+  </p>
+
+  <p align="center">
+    <strong>English</strong> · <a href="README_ZH.md">简体中文</a> · <a href="README_ZH_TW.md">繁體中文</a> · <a href="README_PT_BR.md">Português (Brasil)</a> · <a href="README_JA.md">日本語</a> · <a href="README_DE.md">Deutsch</a> · <a href="README_KO.md">한국어</a>
   </p>
 
   <p align="center">
@@ -67,6 +63,8 @@ What the current codebase already supports:
 - Manage datasets, upload documents, inspect segments, and connect retrieval to agents and workflows.
 - Browse public apps, tools, and workflows through store-style views.
 - Expose published apps over REST and SSE through `POST /api/openapi/chat`.
+
+Choose from Simplified Chinese, English, Traditional Chinese, Brazilian Portuguese, Japanese, German, and Korean in Settings → Language. The selected language is saved in the browser; Simplified Chinese remains the default.
 
 ## Architecture
 
@@ -111,6 +109,16 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
 
 - Bloome is an AI-agent IM platform where you can interact with AI agents and build collaborative communities. Official website: [Bloome](https://bloome.im/app?ref=uqIIEORd&utm_medium=github&utm_source=Haohao-end-openagent-ivor-202606)
 
+#### Boxd
+
+<p align="center">
+  <a href="https://docs.boxd.sh/use-cases/oss-integrations/openagent">
+    <img src="ui/public/boxd-x-openagent.png" alt="Boxd × OpenAgent" width="850" />
+  </a>
+</p>
+
+- [Boxd](https://docs.boxd.sh/use-cases/oss-integrations/openagent) provides cloud VM sandboxes for OpenAgent. Set `SANDBOX_PROVIDER=boxd` to use them. See the [integration guide](https://docs.boxd.sh/use-cases/oss-integrations/openagent) and [sandbox documentation](docs/sandbox.md).
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Getting Started
@@ -134,7 +142,7 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
 2. Create the runtime environment file.
 
    ```bash
-   cp api/.env.example api/.env
+   test -f api/.env || cp api/.env.example api/.env
    ```
 
 3. Review the minimum required settings in `api/.env`.
@@ -147,6 +155,8 @@ Detailed source-level guide: [Architecture documentation](docs/architecture.md).
    - At least one provider key such as `OPENAI_API_KEY`, `ATLASCLOUD_API_KEY`, `DEEPSEEK_API_KEY`, or `DASHSCOPE_API_KEY`
 
    For Docker Compose, also set the same `WEAVIATE_API_KEY` in `docker/.env`. Compose reads that file to configure Weaviate's allowed-key list; `api/.env` supplies the key to OpenAgent services.
+
+   **Upgrading an existing installation:** Back up PostgreSQL and Weaviate data and preserve existing environment files. Upgrade Weaviate one minor version at a time before starting the newer stack. See the [Docker setup guide](docker/README.md).
 
 4. Start the Docker stack.
 
@@ -175,12 +185,22 @@ docker compose ps llmops-db llmops-redis llmops-weaviate
 
 Use localhost and the published ports for PostgreSQL, Redis, and Weaviate in your local `api/.env` configuration. See [Docker setup](docker/README.md) for details. Keep full-stack `docker compose up -d --build` for containerized deployment, not this local workflow.
 
+Set `SQLALCHEMY_DATABASE_URI` in `api/.env` to match your local PostgreSQL credentials, database and published port. Run API, Celery and frontend commands in separate terminals from the repository root. Apply migrations only to the intended local database; back up existing data first.
+
 Backend:
 
 ```bash
 cd api
 pip install -r requirements.txt
-flask run --port 5001
+flask --app app.http.app:app db upgrade --directory internal/migration
+flask --app app.http.app:app run --port 5001
+```
+
+Celery worker (background tasks):
+
+```bash
+cd api
+celery -A app.http.app:celery worker --loglevel=info
 ```
 
 Frontend:

@@ -1,11 +1,11 @@
 {
  "rqlite/rqlite": {
-  "commit_7d": 53,
-  "commit_90d": 800,
-  "rel_ver": "v10.8.1",
-  "rel_pub": "2026-11-28",
-  "rel_days": 18,
-  "rel_n90": 23,
+  "commit_7d": 44,
+  "commit_90d": 859,
+  "rel_ver": "v10.10.2",
+  "rel_pub": "2026-12-15",
+  "rel_days": 5,
+  "rel_n90": 27,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 3,
@@ -17,7 +17,7 @@
    "GHSA-j62w-8865-2h7x(-,high)"
   ],
   "contrib_n": 64,
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "lang": {
    "Go": 92,
    "Python": 6,
@@ -27,11 +27,36 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "v10.10.2",
+    "d": "2026-12-15",
+    "n": "- [PR #3158](https://github.com/rqlite/rqlite/pull/3158): `db` now supports returning a list of tables needing optimization with `ANALYZE`.\n_rqlite_ is a lightweight, user-friendly, distributed relational database, which uses [SQLite](https://www.sqlite.org/) as its storage engine. rqlite provides easy-to-use, fault-tolerant and highly-available storage for your most important data. You can learn a lot more about rqlite at [rqlite.io](https://www.rqlite.io)."
+   },
+   {
+    "t": "v10.10.1",
+    "d": "2026-12-15",
+    "n": "This release addresses another possible source of data-divergence between nodes. In SQLite, if a new row ID is needed, the `INSERT` statement doesn't specify one, and the table has already used the maximum possible row ID, [SQLite will choose a row ID at random](https://www.sqlite.org/autoinc.html). This release ensures that the each node in a cluster will choose the same row ID for a given row insert.\n- [PR #3156](https://github.com/rqlite/rqlite/pull/3156): Upgrade rqlite SQLite driver to 1.63.0, bringing"
+   },
+   {
+    "t": "v10.10.0",
+    "d": "2026-12-11",
+    "n": "- [PR #3133](https://github.com/rqlite/rqlite/pull/3133): Upgrade to SQLite driver v1.60.\n_rqlite_ is a lightweight, user-friendly, distributed relational database, which uses [SQLite](https://www.sqlite.org/) as its storage engine. rqlite provides easy-to-use, fault-tolerant and highly-available storage for your most important data. You can learn a lot more about rqlite at [rqlite.io](https://www.rqlite.io).\nThis release significantly improves how rqlite handles SQL which uses [non-deterministic random fun"
+   },
+   {
+    "t": "v10.9.1",
+    "d": "2026-12-09",
+    "n": "_rqlite_ is a lightweight, user-friendly, distributed relational database, which uses [SQLite](https://www.sqlite.org/) as its storage engine. rqlite provides easy-to-use, fault-tolerant and highly-available storage for your most important data. You can learn a lot more about rqlite at [rqlite.io](https://www.rqlite.io).\nThis releases fixes the `row_affected` count in the HTTP API response when a _Data Description Statement_ e.g. `CREATE TABLE` follows a _Data Manipulation Statement_ e.g. `INSERT`. This was"
+   },
+   {
+    "t": "v10.9.0",
+    "d": "2026-12-09",
+    "n": "- [PR #3105](https://github.com/rqlite/rqlite/pull/3105): Upgrade rqlite SQLite driver to v1.58.0.\n_rqlite_ is a lightweight, user-friendly, distributed relational database, which uses [SQLite](https://www.sqlite.org/) as its storage engine. rqlite provides easy-to-use, fault-tolerant and highly-available storage for your most important data. You can learn a lot more about rqlite at [rqlite.io](https://www.rqlite.io).\nThis release significantly improves how rqlite handles SQL which uses [non-deterministic t"
+   },
    {
     "t": "v10.8.1",
     "d": "2026-11-28",
@@ -56,38 +81,18 @@
     "t": "v10.7.3",
     "d": "2026-11-17",
     "n": "_rqlite_ is a lightweight, user-friendly, distributed relational database, which uses [SQLite](https://www.sqlite.org/) as its storage engine. rqlite provides easy-to-use, fault-tolerant and highly-available storage for your most important data. You can learn a lot more about rqlite at [rqlite.io](https://www.rqlite.io).\nThis release enforces a maximum request size between nodes and fixes some SQL rewriting bugs. The request size limit defaults to 1GB, but is user-configurable at launch time via the `-node-"
-   },
-   {
-    "t": "v10.7.2",
-    "d": "2026-11-16",
-    "n": "_rqlite_ is a lightweight, user-friendly, distributed relational database, which uses [SQLite](https://www.sqlite.org/) as its storage engine. rqlite provides easy-to-use, fault-tolerant and highly-available storage for your most important data. You can learn a lot more about rqlite at [rqlite.io](https://www.rqlite.io)."
-   },
-   {
-    "t": "v10.7.1",
-    "d": "2026-11-10",
-    "n": "_rqlite_ is a lightweight, user-friendly, distributed relational database, which uses [SQLite](https://www.sqlite.org/) as its storage engine. rqlite provides easy-to-use, fault-tolerant and highly-available storage for your most important data. You can learn a lot more about rqlite at [rqlite.io](https://www.rqlite.io)."
-   },
-   {
-    "t": "v10.7.0",
-    "d": "2026-11-10",
-    "n": "_rqlite_ is a lightweight, user-friendly, distributed relational database, which uses [SQLite](https://www.sqlite.org/) as its storage engine. rqlite provides easy-to-use, fault-tolerant and highly-available storage for your most important data. You can learn a lot more about rqlite at [rqlite.io](https://www.rqlite.io).\nThis release provides more options for securing backups in the Cloud, upgrades SQLite to 3.54.1, as well as many minor bug fixes.\n- [PR #3017](https://github.com/rqlite/rqlite/pull/3017): R"
-   },
-   {
-    "t": "v10.6.6",
-    "d": "2026-10-28",
-    "n": "_rqlite_ is a lightweight, user-friendly, distributed relational database, which uses [SQLite](https://www.sqlite.org/) as its storage engine. rqlite provides easy-to-use, fault-tolerant and highly-available storage for your most important data. You can learn a lot more about rqlite at [rqlite.io](https://www.rqlite.io)."
-   },
-   {
-    "t": "v10.6.5",
-    "d": "2026-10-24",
-    "n": "_rqlite_ is a lightweight, user-friendly, distributed relational database, which uses [SQLite](https://www.sqlite.org/) as its storage engine. rqlite provides easy-to-use, fault-tolerant and highly-available storage for your most important data. You can learn a lot more about rqlite at [rqlite.io](https://www.rqlite.io)."
    }
   ],
   "etag": {
-   "release": "W/\"8c3183b86d7be3c16a2934d58af37739ad1b80b80165b2ad7b63c76b7bdba0b7\"",
-   "security": "W/\"187f67cbe1a1963c5bd66fe4117347e1d0107cc25825c4f79aff5a1fc5a63ec5\""
+   "release": "W/\"7bdc142481ab0633893a17bff852e60ea1dd5531d60742fec879f525912a1487\"",
+   "security": "W/\"fb6d7ba844ccd4827724afe7519d38917ccfba5989a38db43ee210fc8f8340c4\""
   },
   "rel_dates": [
+   "2026-12-15",
+   "2026-12-15",
+   "2026-12-11",
+   "2026-12-09",
+   "2026-12-09",
    "2026-11-28",
    "2026-11-26",
    "2026-11-24",
@@ -109,20 +114,15 @@
    "2026-10-01",
    "2026-09-29",
    "2026-09-28",
-   "2026-09-22",
-   "2026-09-18",
-   "2026-09-15",
-   "2026-09-14",
-   "2026-09-07",
-   "2026-09-04"
+   "2026-09-22"
   ]
  },
  "gristlabs/grist-core": {
-  "commit_7d": 19,
-  "commit_90d": 335,
+  "commit_7d": 18,
+  "commit_90d": 346,
   "rel_ver": "v1.7.23",
   "rel_pub": "2026-11-28",
-  "rel_days": 18,
+  "rel_days": 22,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -140,7 +140,7 @@
    "GHSA-qv69-5cj2-53r9(CVE-2024-56359,high)"
   ],
   "contrib_n": 160,
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "lang": {
    "TypeScript": 83,
    "Python": 11,
@@ -150,9 +150,9 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
    {
@@ -187,15 +187,14 @@
    }
   ],
   "etag": {
-   "release": "W/\"14a2a907ccbc98c8e594c0afc0623df71e50ead81d745bd7d06a68a7f2c8d8ac\"",
-   "security": "W/\"6810cf3796d9e77e24ea0c60a7166984a50fcfbca756c9cfb619ccb9ab49d979\""
+   "release": "W/\"e0d7eb97902b036cd7e4b4e6452e406e46d5d838e0c22b8da7785c8c589ab209\"",
+   "security": "W/\"bd87c616b1fa79284eb915155864192809e2c169c12574965480d11c4b124966\""
   },
   "rel_dates": [
    "2026-11-28",
    "2026-10-29",
    "2026-10-09",
-   "2026-09-28",
-   "2026-09-06"
+   "2026-09-28"
   ]
  },
  "gruns/ImmortalDB": {
@@ -203,7 +202,7 @@
   "commit_90d": 0,
   "rel_ver": "v1.1.1",
   "rel_pub": "2025-04-17",
-  "rel_days": 608,
+  "rel_days": 612,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -227,12 +226,12 @@
   }
  },
  "man-group/ArcticDB": {
-  "commit_7d": 6,
-  "commit_90d": 104,
-  "rel_ver": "v7.2.0+man0",
-  "rel_pub": "2026-11-30",
-  "rel_days": 16,
-  "rel_n90": 18,
+  "commit_7d": 23,
+  "commit_90d": 120,
+  "rel_ver": "v7.4.0+man0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 5,
+  "rel_n90": 24,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -240,7 +239,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 39,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "C++": 56,
    "Python": 43,
@@ -250,11 +249,41 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261202"
   },
   "rel_notes": [
+   {
+    "t": "v7.3.0",
+    "d": "2026-12-16",
+    "n": "## 🚀 Features\r\n\r\n- Add LibraryTool.batch_dedup_ratios to report per-version segment sharing (#3489)\r\n\r\n## 🐛 Fixes\r\n\r\n- Fix heap corruption on Windows in Arrow reads ending inside a later segment (#3563)\r\n\r\n\r\n---\r\n> The wheels are on [PyPI](https://pypi.org/project/arcticdb/). Below are for debugging:"
+   },
+   {
+    "t": "v7.4.0+man0",
+    "d": "2026-12-15",
+    "n": "## 🏎️  Performance\r\n\r\n- Use mimalloc for Windows builds (#3595, #3626)\r\n\r\n## 🐛 Fixes\r\n\r\n- Bound delete error messages and release the GIL in delete entry points (#3622)\r\n\r\n\r\n\r\n\r\n\r\n\r\n---\r\n> The wheels are on [PyPI](https://pypi.org/project/arcticdb/). Below are for debugging:"
+   },
+   {
+    "t": "v7.3.0+man3",
+    "d": "2026-12-10",
+    "n": "## 🚀 Features\r\n\r\n- Add LibraryTool.batch_dedup_ratios to report per-version segment sharing (#3489)\r\n\r\n## 🐛 Fixes\r\n\r\n- Fix heap corruption on Windows in Arrow reads ending inside a later segment (#3563)"
+   },
+   {
+    "t": "v7.3.0+man2",
+    "d": "2026-12-09",
+    "n": "## 🚀 Features\r\n\r\n- Add LibraryTool.batch_dedup_ratios to report per-version segment sharing (#3489)\r\n\r\n## 🐛 Fixes\r\n\r\n- Fix heap corruption on Windows in Arrow reads ending inside a later segment (#3563)\r\n\r\n\r\n---\r\n> The wheels are on [PyPI](https://pypi.org/project/arcticdb/). Below are for debugging:"
+   },
+   {
+    "t": "v7.3.0+man1",
+    "d": "2026-12-07",
+    "n": "## 🚀 Features\r\n\r\n- Add LibraryTool.batch_dedup_ratios to report per-version segment sharing (#3489)\r\n\r\n## 🐛 Fixes\r\n\r\n- Fix heap corruption on Windows in Arrow reads ending inside a later segment (#3563)"
+   },
+   {
+    "t": "v7.2.0",
+    "d": "2026-12-07",
+    "n": "## 🚀 Features\r\n\r\n- Implement pickle on failure as a kwarg override (#3593)\r\n\r\n## 🐛 Fixes\r\n\r\n- Allow disabling the all-null column log with VersionStore.LogAllNullColumns (#3596)\r\n\r\n\r\n\r\n\r\n\r\n\r\n---\r\n> The wheels are on [PyPI](https://pypi.org/project/arcticdb/). Below are for debugging:"
+   },
    {
     "t": "v7.1.1",
     "d": "2026-12-01",
@@ -274,43 +303,19 @@
     "t": "v7.0.0",
     "d": "2026-11-23",
     "n": "to an ArcticDB type at all. `except NormalizationException` no longer catches combine errors.\npandas or Arrow data, and in which shape, as the new `arcticdb.InputFormat` enum. (#3459)\nNew data can either be updated or inserted. It works similar to the merge function in SQL. First data is matched on a given subset of columns, then based on the strategy matched columns can be updated and new columns that are not matched can be inserted. Insertion preserve timeseries index sortedness but also works for rowrang"
-   },
-   {
-    "t": "v7.1.0+man1",
-    "d": "2026-11-18",
-    "n": "> The wheels are on [PyPI](https://pypi.org/project/arcticdb/). Below are for debugging:"
-   },
-   {
-    "t": "v7.1.0+man0",
-    "d": "2026-11-17",
-    "n": "## 🚀 Features\r\n\r\n- S3: retry GET requests on response checksum mismatch (#3510)\r\n- Make merge updates work with sparse data. Both sparse targets and sparse source are implemented. (#3492)\r\n\r\n## 🐛 Fixes\r\n\r\n- Refactor merge updates to use SegmentInMemory for source data (#3513)\r\n- Hash based matching for merge (#3525)\r\n- Bump aws-sdk-cpp to 1.11.920 in vcpkg build (#3550)\r\n\r\n\r\n\r\n\r\n\r\n\r\n---\r\n> The wheels are on [PyPI](https://pypi.org/project/arcticdb/). Below are for debugging:"
-   },
-   {
-    "t": "v7.0.0+man1",
-    "d": "2026-11-12",
-    "n": "## ⚠️ Breaking Changes\n\n- 7.0.0 release (#3353)\n\n## 🐛 Fixes\n\n- Retry S3 batch deletes for objects rejected with a transient error (#3500)\n- Accept update/append into symbols with an empty, unfaked stored index name (7.0.0) (#3559)\n\n\n\n\n\n\n---\n> The wheels are on [PyPI](https://pypi.org/project/arcticdb/). Below are for debugging:"
-   },
-   {
-    "t": "v7.0.0+man0",
-    "d": "2026-11-02",
-    "n": "to an ArcticDB type at all. `except NormalizationException` no longer catches combine errors.\npandas or Arrow data, and in which shape, as the new `arcticdb.InputFormat` enum. (#3459)\nNew data can either be updated or inserted. It works similar to the merge function in SQL. First data is matched on a given subset of columns, then based on the strategy matched columns can be updated and new columns that are not matched can be inserted. Insertion preserve timeseries index sortedness but also works for rowrang"
-   },
-   {
-    "t": "v6.28.3",
-    "d": "2026-11-02",
-    "n": "## 🐛 Fixes\r\n\r\n- Fix use-after-free in AsyncStore::remove_keys when a delete chunk fails (#3479)\r\n- Patch AWS SDK curl WriteData to avoid locale mutex contention on S3 GetObject (#3488)\r\n\r\n\r\n\r\n\r\n\r\n\r\n---\r\n> The wheels are on [PyPI](https://pypi.org/project/arcticdb/). Below are for debugging:"
-   },
-   {
-    "t": "v6.28.3+man0",
-    "d": "2026-10-26",
-    "n": "## 🐛 Fixes\r\n\r\n- Fix use-after-free in AsyncStore::remove_keys when a delete chunk fails (#3479)\r\n- Patch AWS SDK curl WriteData to avoid locale mutex contention on S3 GetObject (#3488)\r\n\r\n\r\n\r\n\r\n\r\n\r\n---\r\n> The wheels are on [PyPI](https://pypi.org/project/arcticdb/). Below are for debugging:"
    }
   ],
   "etag": {
-   "release": "W/\"1dd9dc18239dc350bc0828286da46838fbaff1477da2e641313da27d9eddbfb6\"",
+   "release": "W/\"ddb68547720f8e8a0391b192542097c44806bc1c53412a91414c866469451954\"",
    "security": "\"08e19fa32bd07e0e5adffe718fa34cbdd090b7dbe6c6c0ef6fbd7f87436b9bad\""
   },
   "rel_dates": [
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-10",
+   "2026-12-09",
+   "2026-12-07",
+   "2026-12-07",
    "2026-11-30",
    "2026-12-01",
    "2026-11-24",
@@ -328,11 +333,7 @@
    "2026-10-14",
    "2026-10-06",
    "2026-10-06",
-   "2026-09-29",
-   "2026-09-14",
-   "2026-09-14",
-   "2026-09-09",
-   "2026-09-09"
+   "2026-09-29"
   ]
  },
  "getdozer/dozer": {
@@ -340,7 +341,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.4.0",
   "rel_pub": "2024-02-28",
-  "rel_days": 1022,
+  "rel_days": 1026,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -369,7 +370,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.3",
   "rel_pub": "2025-01-24",
-  "rel_days": 691,
+  "rel_days": 695,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -423,7 +424,7 @@
   "commit_7d": 0,
   "rel_ver": "0.3.3",
   "rel_pub": "2022-08-01",
-  "rel_days": 1598,
+  "rel_days": 1602,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -446,7 +447,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.1",
   "rel_pub": "2019-11-21",
-  "rel_days": 2582,
+  "rel_days": 2586,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -579,11 +580,11 @@
   "enriched_at": "20260927"
  },
  "apache/hbase-connectors": {
-  "commit_90d": 22,
-  "commit_7d": 0,
+  "commit_90d": 28,
+  "commit_7d": 3,
   "rel_ver": "rel/1.0.0",
   "rel_pub": "2019-05-07",
-  "rel_days": 2780,
+  "rel_days": 2784,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -598,14 +599,14 @@
    "Shell": 5,
    "Dockerfile": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261220",
   "etag": {
-   "release": "W/\"b3174db70165142eed90063e51729f63aa781299b5ce35470f9565bd013c21c2\""
+   "release": "W/\"dcbb00b509625abe71673e982273ef9a5b0dc3eeb0d1426d63ef96f31b58292a\""
   },
   "rel_dates": [],
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206"
+   "commit": "20261220",
+   "release": "20261220"
   }
  },
  "jameshy/pgdump-aws-lambda": {
@@ -613,7 +614,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-01-01",
-  "rel_days": 349,
+  "rel_days": 353,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -633,7 +634,7 @@
   "commit_7d": 0,
   "rel_ver": "redux-resource@3.1.0",
   "rel_pub": "2019-10-16",
-  "rel_days": 2618,
+  "rel_days": 2622,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -653,7 +654,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.0.02",
   "rel_pub": "2025-05-16",
-  "rel_days": 579,
+  "rel_days": 583,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -735,7 +736,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-07-18",
-  "rel_days": 151,
+  "rel_days": 155,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -755,8 +756,8 @@
   "commit_7d": 78,
   "rel_ver": "v0.108.3",
   "rel_pub": "2026-10-06",
-  "rel_days": 71,
-  "rel_n90": 5,
+  "rel_days": 75,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -855,7 +856,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.0.69",
   "rel_pub": "2021-09-22",
-  "rel_days": 1911,
+  "rel_days": 1915,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -894,7 +895,7 @@
   "commit_7d": 0,
   "rel_ver": "0.0.1",
   "rel_pub": "2020-09-05",
-  "rel_days": 2293,
+  "rel_days": 2297,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -945,7 +946,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.8",
   "rel_pub": "2019-05-30",
-  "rel_days": 2757,
+  "rel_days": 2761,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -982,7 +983,7 @@
  "fdabench/FDAbench": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-05-27",
-  "rel_days": 203,
+  "rel_days": 207,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1121,7 +1122,7 @@
  "cgnl/plex-postgresql": {
   "rel_ver": "v1.3.18",
   "rel_pub": "2026-09-21",
-  "rel_days": 86,
+  "rel_days": 90,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1142,7 +1143,7 @@
  "ngs/middleman-blog-similar": {
   "rel_ver": "v2.0.1",
   "rel_pub": "2017-04-10",
-  "rel_days": 3537,
+  "rel_days": 3541,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1247,7 +1248,7 @@
  "gajus/slonik-utilities": {
   "rel_ver": "v2.0.2",
   "rel_pub": "2023-04-27",
-  "rel_days": 1329,
+  "rel_days": 1333,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1264,7 +1265,7 @@
  "cloudposse/terraform-aws-rds-replica": {
   "rel_ver": "0.2.0",
   "rel_pub": "2019-03-22",
-  "rel_days": 2826,
+  "rel_days": 2830,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1296,7 +1297,7 @@
  "jina-ai/executor-hnsw-postgres": {
   "rel_ver": "v0.9",
   "rel_pub": "2022-04-12",
-  "rel_days": 1709,
+  "rel_days": 1713,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1343,7 +1344,7 @@
  "KogarashiNetwork/Kogarashi": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2023-11-05",
-  "rel_days": 1137,
+  "rel_days": 1141,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1418,7 +1419,7 @@
  "hugopl/queryit": {
   "rel_ver": "v0.8.5",
   "rel_pub": "2021-10-15",
-  "rel_days": 1888,
+  "rel_days": 1892,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1470,7 +1471,7 @@
  "ApliNi/IpacWhitelist": {
   "rel_ver": "v4.3.1",
   "rel_pub": "2026-07-19",
-  "rel_days": 150,
+  "rel_days": 154,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1516,7 +1517,7 @@
  "howtocards/backend": {
   "rel_ver": "v0.4.0",
   "rel_pub": "2019-10-02",
-  "rel_days": 2632,
+  "rel_days": 2636,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1654,7 +1655,7 @@
  "warning5/quant-platform": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-07-20",
-  "rel_days": 149,
+  "rel_days": 153,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1738,7 +1739,7 @@
  "scibilo/telepage": {
   "rel_ver": "v1.1.7",
   "rel_pub": "2026-05-17",
-  "rel_days": 213,
+  "rel_days": 217,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1758,7 +1759,7 @@
  "Kicer86/photobroom": {
   "rel_ver": "v1.6.1",
   "rel_pub": "2024-01-18",
-  "rel_days": 1063,
+  "rel_days": 1067,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1860,7 +1861,7 @@
  "kuldeepkeshwar/simple-github-db": {
   "rel_ver": "1.1.0",
   "rel_pub": "2019-11-27",
-  "rel_days": 2576,
+  "rel_days": 2580,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2188,7 +2189,7 @@
   "commit_7d": 5,
   "rel_ver": "v0.14.0",
   "rel_pub": "2026-11-08",
-  "rel_days": 41,
+  "rel_days": 42,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -2888,7 +2889,7 @@
   "commit_7d": 0,
   "rel_ver": "release-1.0.0",
   "rel_pub": "2026-01-26",
-  "rel_days": 327,
+  "rel_days": 328,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2914,7 +2915,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1",
   "rel_pub": "2026-08-24",
-  "rel_days": 117,
+  "rel_days": 118,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2983,7 +2984,7 @@
   "commit_7d": 0,
   "rel_ver": "0.7.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "rel_days": 23,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -3086,7 +3087,7 @@
  "milkstrawai/good_pipeline": {
   "rel_ver": "0.5.0",
   "rel_pub": "2026-09-01",
-  "rel_days": 106,
+  "rel_days": 110,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3111,8 +3112,8 @@
   }
  },
  "ahuffmeyer-hub/wildlife-tidbits": {
-  "commit_90d": 5,
-  "commit_7d": 0,
+  "commit_90d": 7,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -3125,16 +3126,16 @@
    "HTML": 28,
    "CSS": 11
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261016",
    "contrib": "20261016",
    "lang": "20261016"
   },
   "etag": {
-   "release": "\"6611475d550223bd449a58ecce0c3896c7c144ba11f92a084fe84bbfcfd8f82c\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -3142,7 +3143,7 @@
  "Guembri01/noema": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-10-17",
-  "rel_days": 60,
+  "rel_days": 64,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3169,7 +3170,7 @@
  "modified-shop/modified-shop": {
   "rel_ver": "v3.3.0",
   "rel_pub": "2026-06-25",
-  "rel_days": 174,
+  "rel_days": 178,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3245,7 +3246,7 @@
  "alaleks/zpeek": {
   "rel_ver": "v0.0.11",
   "rel_pub": "2026-11-01",
-  "rel_days": 45,
+  "rel_days": 49,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -3358,7 +3359,7 @@
   },
   "rel_ver": "v2.5.2",
   "rel_pub": "2026-11-08",
-  "rel_days": 38,
+  "rel_days": 42,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -3715,7 +3716,7 @@
   },
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 22,
+  "rel_days": 26,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3969,5 +3970,201 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "servera-build/servera": {
+  "etag": {
+   "release": "W/\"4897d6c248c53f28a0cfd17ddb5ce37ffb29a1a751109ba6140ca3726f3c4ceb\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.1.0-rc.29",
+  "rel_pub": "2026-12-20",
+  "rel_days": 0,
+  "rel_n90": 28,
+  "rel_pre": true,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-20",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-15",
+   "2026-12-15",
+   "2026-12-14",
+   "2026-12-13",
+   "2026-12-12",
+   "2026-12-12",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-09",
+   "2026-12-09",
+   "2026-12-09",
+   "2026-12-07",
+   "2026-12-07"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.1.0-rc.29",
+    "d": "2026-12-20",
+    "n": "step: Plane on Postgres, Redis and RabbitMQ, with its files in a bucket, set up with its instance\ndatabase either skips it and goes straight to removing the project on Railway."
+   },
+   {
+    "t": "v0.1.0-rc.28",
+    "d": "2026-12-18",
+    "n": "A service can run as another user, in another directory, with more shared memory.\n\n### Added\n\n- **User, working directory and shared memory.** Settings → Deploy can run a service as another\n  user (`1000:1000`, `node`), start it in another directory, and give it more than 64 MB of shared\n  memory, which headless browsers need for large pages. A Compose file's `user`, `working_dir` and\n  `shm_size` now carry over instead of being listed as not carried. The pre-deploy command and cron\n  runs use the same se"
+   },
+   {
+    "t": "v0.1.0-rc.27",
+    "d": "2026-12-18",
+    "n": "new lines are stored instead of polling the database every second, cutting steady-state database\nand rotation, in one step: Infisical on Postgres and Redis, set up with its super admin's\nconsumables, and who has them checked out, in one step: Snipe-IT on MariaDB 11.8, set up with its\nand reputation, in one step: Apache Answer on Postgres, installed with its first admin's password\nchoose, in one step: AnythingLLM with its built-in vector database on a volume, locked with a\nan API, in one step: Langflow on Po"
+   },
+   {
+    "t": "v0.1.0-rc.26",
+    "d": "2026-12-18",
+    "n": "a rebuilt database's former clusters, and the whole archive when point-in-time recovery is turned\ndeletes up to 2000 files a round, so a large backlog goes over the next rounds. Databases with"
+   },
+   {
+    "t": "v0.1.0-rc.25",
+    "d": "2026-12-18",
+    "n": "projects and a website, in one step: Odoo 20 on Postgres, installed with its admin's password\ngenerated and its database manager off, so no setup page is ever open.\nwikis, in one step: Redmine on Postgres, with its default configuration loaded and its published\nand automatic actions, in one step: Kanboard on Postgres, with its published default login\nPlanka on Postgres, with its first admin's password generated and no sign-up page.\none step: DocuSeal on Postgres, set up with its admin's password generated, "
+   },
+   {
+    "t": "v0.1.0-rc.24",
+    "d": "2026-12-17",
+    "n": "A deploy started on the phone follows on its Lock Screen, and the phone approves `servera login`.\n\n### Added\n\n- **Approve `servera login` on your phone**: in the iPhone app, Settings → CLI Sign-in, type the\n  code the CLI shows and confirm with Face ID. The CLI's token expires no later than the phone's.\n- **A deploy started on the phone follows as a Live Activity**, on the Lock Screen and in the\n  Dynamic Island, from building to live, for phones with notifications on. Only the phase and when\n  it began p"
+   },
+   {
+    "t": "v0.1.0-rc.23",
+    "d": "2026-12-17",
+    "n": "- **A server's disk no longer fills with copies of a database that changed servers.** Each takeover\nkept the old server's copy and nothing removed them; now only the newest copy of each database\n- **Automatic takeover**: a database on the control plane's own server, after that server lost\nstandby the moment the other servers answer again. After it starts, or after losing the voters'\nmajority, the control plane now gives the database's server 15 seconds to be heard first."
+   },
+   {
+    "t": "v0.1.0-rc.22",
+    "d": "2026-12-16",
+    "n": "Pair the new iPhone and iPad app with your account.\n\n### Added\n\n- **Phones**: pair the iPhone and iPad app, in beta on TestFlight, from a QR code under Account →\n  Phones ([guide](docs/guides/phones.md), [ADR 0075](docs/adr/0075-iphone-app-and-push-relay.md)).\n  The phone gets a device token of its own, listed, unpaired and signed out with the account.\n\n### Upgrade notes\n\nNothing to do."
+   },
+   {
+    "t": "v0.1.0-rc.21",
+    "d": "2026-12-16",
+    "n": "`/opt/servera/.env` at the new registry when they named the old one, so new databases and\n- **The end of a database's support and of a certificate have the same form as every other date**,\n`ghcr.io/servera-build/servera-*`; the old ones stay where they were, so databases and functions\n- The upgrade points `SERVERA_POSTGRES_IMAGE`, `SERVERA_FUNCTION_IMAGE` and `SERVERA_EDGE_IMAGE` in\nwebhooks, and in a database's high availability; many showed the same error twice."
+   },
+   {
+    "t": "v0.1.0-rc.20",
+    "d": "2026-12-16",
+    "n": "Draining a server no longer drops a request, and repositories and branches are picked the same\nway everywhere in the dashboard.\n\n### Upgrade notes\n\n- Nothing to do.\n\n### Changed\n\n- **Repositories are picked the same way everywhere**: adding a service, a function, a new\n  project and a service's settings open one searchable list, with loading rows shaped like the\n  repositories, and a pasted address offered as it is. A branch is always picked from the\n  repository's own branches, its default one first, never"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 11,
+  "lang": {
+   "HTML": 38,
+   "Go": 33,
+   "TypeScript": 21,
+   "Shell": 6,
+   "Python": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "krupalsai/student-platform-public": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 92,
+   "JavaScript": 7,
+   "PLpgSQL": 1,
+   "Kotlin": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "bidmybl/collab-space": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 99,
+   "Makefile": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "tabishahmad17/FinTrack": {
+  "commit_90d": 25,
+  "commit_7d": 25,
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 74,
+   "JavaScript": 26,
+   "HTML": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

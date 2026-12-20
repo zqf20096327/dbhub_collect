@@ -23,6 +23,15 @@ Any static file server works — Python is just the most likely to already be in
 npx serve .
 ```
 
+## Terminal version
+
+`curl -L dameng.vercel.app` returns `curl.txt` instead of the website (see `vercel.json`).
+To change it, edit `scripts/curl-page.sh`, then run:
+
+```bash
+bash scripts/curl-page.sh > curl.txt
+```
+
 ## Project structure
 
 ```text

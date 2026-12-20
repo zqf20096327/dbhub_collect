@@ -54,7 +54,7 @@ The system runs multiple prediction engines, each taking a different approach to
 
 - **Phase 5 (Hierarchical)**: A 4-level neural architecture that models basketball from the ground up — individual player abilities (L1, Kalman filter), player synergy (L2, GATv2), team effects (L3), and game-level matchup prediction (L4). ~1.4M parameters, trained on play-by-play and box score data.
 
-- **Phase 3 (Transformer)**: A roster-conditioned temporal transformer that processes each team's full season history with player-level attention. ~27M parameters, captures game-to-game dynamics and roster interactions.
+- **Phase 3 (Transformer)**: A roster-conditioned temporal transformer that processes each team's full season history with player-level attention. ~25M parameters, captures game-to-game dynamics and roster interactions.
 
 ### Traditional ML Models
 
@@ -69,7 +69,7 @@ The system runs multiple prediction engines, each taking a different approach to
 
 ### Performance
 
-Models are scored on accuracy against Vegas on the same games: spread MAE compared with the closing line's, and win-probability Brier score compared with the no-vig closing moneyline. No model beats the closing line, so the useful question is how close each gets. Against-the-spread results are shown with a 95% range; like the closing line itself, every model sits near 50%. The dashboard shows each model's live record (predictions made before tip-off) and a 2025-26 backtest that replays the season through each model's live code with pre-game information only.
+Models are scored on accuracy against Vegas on the same games: spread MAE compared with the closing line's, and win-probability Brier score compared with the no-vig closing moneyline. No model beats the closing line, so the useful question is how close each gets. Against-the-spread results are shown with a 95% range; no model is reliably above 50%. The dashboard shows each model's live record (predictions made before tip-off) and a 2025-26 backtest that replays the season through each model's live code with pre-game information only.
 
 <!-- Regenerate with: python scripts/generate_readme_chart.py -->
 <!-- ![Prediction Engine Performance Metrics](docs/images/predictor_performance.png) -->
@@ -79,8 +79,8 @@ Models are scored on accuracy against Vegas on the same games: spread MAE compar
 ### Requirements
 
 - Python 3.11+
-- PyTorch (required for MLP predictor; optional for others)
-- ~2GB disk space (starter database expands to ~1.6GB)
+- PyTorch (needed for MLP, Phase5 and Phase3; optional otherwise)
+- ~3GB disk space (starter database expands to ~2GB; the full training database needs ~30GB)
 
 ### 1. Install
 
@@ -104,6 +104,12 @@ python -c "import gzip, shutil; shutil.copyfileobj(gzip.open('NBA_AI_starter.sql
 ```
 
 The starter database contains the current and previous seasons' games, box scores, play-by-play, betting lines, injury reports, and predictions from all models. The `.env` file is already configured to use it.
+
+To train Phase5 or Phase3, download `NBA_AI_full.sqlite.gz` from the same release instead (~1.6GB; ~28GB extracted). It holds every season since 1999-2000 plus the training-only tables. Extract it and set `DATABASE_PATH=data/NBA_AI_full.sqlite` in `.env`:
+
+```bash
+python -c "import gzip, shutil; shutil.copyfileobj(gzip.open('NBA_AI_full.sqlite.gz','rb'), open('data/NBA_AI_full.sqlite','wb'))"
+```
 
 ### 3. Run the Web App
 
@@ -150,7 +156,12 @@ The repository includes trained models for four predictors that work out of the 
 
 Linear, Tree, and MLP are combined by the **Ensemble** predictor (equal-weight average), along with Phase5 and Phase3 when their models are present.
 
-The deep learning models (**Phase5** and **Phase3**) are not included due to size. To use them, train your own using the scripts in `scripts/`. Training them needs the full historical database (every season since 2001-02 plus the training-only tables such as RAPM and lineups); the starter database has two seasons and none of those tables. To retrain the legacy models on updated data:
+The deep learning models (**Phase5** and **Phase3**) are not included due to size. To use them, train your own with the full database from step 2:
+
+- **Phase5**: the `train_phase5_*`, `extract_l1_vectors` and `build_phase5_cache` scripts in `scripts/`, then `scripts/promote_phase5.py`.
+- **Phase3**: `python scripts/train_phase2.py --config configs/transformer/phase3.yaml` (CUDA GPU; CPU is unsupported), then copy `best.pt` and `config.yaml` from its checkpoint directory to `models/phase3/model.pt` and `models/phase3/config.yaml`. Keep `data/phase3_cache/player_mapping.json` afterwards: the model's player embeddings follow it.
+
+To retrain the legacy models on updated data:
 
 ```bash
 python scripts/train_legacy_models.py --cutoff-date 2026-03-31
@@ -158,4 +169,4 @@ python scripts/train_legacy_models.py --cutoff-date 2026-03-31
 
 ---
 
-*This is a personal side project provided "as is" with no guarantees of quality, functionality, or ongoing maintenance.*
+*This is a personal side project provided "as is" with no guarantees of quality, functionality, or ongoing maintenance. Nothing here is betting advice. The MIT license covers the code only; game and betting data come from NBA.com, ESPN and Covers, belong to them, and are shared for personal, non-commercial research.*

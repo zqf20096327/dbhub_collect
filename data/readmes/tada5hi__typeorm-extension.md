@@ -41,7 +41,7 @@ different schemas, and every driver reports a duplicate key in its own way. type
 | Concern | Without it | With it |
 |---------|------------|---------|
 | **The database exists** | Connect to a server-level database and run each dialect's own `CREATE DATABASE` (postgres needs an initial database, better-sqlite3 is a file). | `createDatabase()` or `db create`. Skips an existing database, then runs the migrations or `synchronize()`. |
-| **Several replicas migrate** | Each replica runs the migrations at boot, or you hand-roll `pg_advisory_lock` / `GET_LOCK` and their different return values. | `withDatabaseLock(queryRunner, 'migrations', fn)`: one session at a time, released also when `fn` throws. |
+| **Several replicas migrate** | Each replica runs the migrations at boot, or you hand-roll `pg_advisory_lock` / `GET_LOCK` and their different return values. | `withDatabaseLock(dataSource, 'migrations', fn)`: one session at a time, released also when `fn` throws. |
 | **Migrations drift from the entities** | Noticed when the next generated migration suddenly contains unrelated changes. | `assertSchemaMatchesMetadata()` or `db drift` fails the deploy and lists the reconciling statements. |
 | **Repair migrations** | Rename statements differ per dialect, and a half-applied migration fails on the rerun. | `renameIndex`, `renameForeignKey`, `changeColumnType` check the current state first and return `false` when already applied. |
 | **Read-modify-write races** | Two requests read the same row, both pass the check, both write. | `withLockedEntity()` reads the row with a write lock (`FOR UPDATE`, `UPDLOCK` on mssql) inside a transaction. |
@@ -69,17 +69,12 @@ const dataSource = new DataSource({
 });
 await dataSource.initialize();
 
-const queryRunner = dataSource.createQueryRunner();
-try {
-    // one replica at a time, the others wait for the lock
-    await withDatabaseLock(queryRunner, 'migrations', async () => {
-        await dataSource.runMigrations();
-        await assertSchemaMatchesMetadata(dataSource);
-        await runSeeders(dataSource, { seedTracking: true });
-    });
-} finally {
-    await queryRunner.release();
-}
+// one replica at a time, the others wait for the lock
+await withDatabaseLock(dataSource, 'migrations', async () => {
+    await dataSource.runMigrations();
+    await assertSchemaMatchesMetadata(dataSource);
+    await runSeeders(dataSource, { seedTracking: true });
+});
 ```
 
 **Table of Contents**
@@ -354,6 +349,19 @@ function, check out the documentation.
 #### Check
 
 Ask whether the database exists and whether its schema is current, without changing anything.
+`hasDatabase` answers only the first question, never throws for a missing or unreachable database, reads nothing of
+the schema and creates nothing (a missing better-sqlite3 file stays missing):
+
+```typescript
+import { hasDatabase } from 'typeorm-extension';
+
+(async () => {
+    const exists = await hasDatabase({ options });
+})();
+```
+
+`checkDatabase` answers both. With migrations configured it throws the runner's `MigrationPlanError` for a database
+state the [migration runner](https://typeorm-extension.tada5hi.net/guide/migrations.html) refuses:
 
 ```typescript
 import { checkDatabase } from 'typeorm-extension';
@@ -366,8 +374,9 @@ import { checkDatabase } from 'typeorm-extension';
 ```
 
 A missing database is reported as `exists: false`, and so is any failure to connect (also wrong credentials or an
-unreachable host). On mongodb, which creates a database lazily, `exists` is `true` once the connection succeeds, and
-`schema` is `true` when no migrations are configured.
+unreachable host). A missing better-sqlite3 file is reported as `exists: false` and not created. On mongodb, which
+creates a database lazily, `exists` is `true` once the connection succeeds, and `schema` is `true` when no migrations
+are configured.
 
 A data source passed as `dataSource` takes precedence over `options`. It and a registered one follow the same rule:
 an initialized one is used as is and never destroyed, an uninitialized one is left untouched and the check runs on a
@@ -489,25 +498,22 @@ writes to the table during a repair migration there.
 
 #### Advisory Lock
 
-`withDatabaseLock(queryRunner, name, fn, { timeout })` runs `fn` while holding a named advisory lock (`postgres`,
+`withDatabaseLock(dataSource, name, fn, { timeout })` runs `fn` while holding a named advisory lock (`postgres`,
 `mysql`, `mariadb`), for example so only one replica runs the migrations (with `migrationsRun` off, since
 `initialize()` would run them before the lock is taken):
 
 ```typescript
 import { withDatabaseLock } from 'typeorm-extension';
 
-const queryRunner = dataSource.createQueryRunner();
-try {
-    await withDatabaseLock(queryRunner, 'migrations', () => dataSource.runMigrations());
-} finally {
-    await queryRunner.release();
-}
+await withDatabaseLock(dataSource, 'migrations', () => dataSource.runMigrations());
 ```
 
-The lock belongs to the session of the query runner. It is released afterwards, also when `fn` throws, and a
-transaction `fn` leaves open is rolled back first. Nested calls with the same name on the same query runner do not
-block. If the release itself fails, the session is ended instead of going back to the pool, which frees the lock; the
-query runner can not be used any further then.
+`fn` receives the query runner holding the lock: queries run on it belong to the locked session. Given a data source,
+that query runner is created for the call and released afterwards, so queries `fn` runs through the data source need a
+second connection in the pool. Pass a `QueryRunner` instead to hold the lock on a session of your own.
+The lock is released afterwards, also when `fn` throws, and a transaction `fn` leaves open is rolled back first.
+Nested calls with the same name on the same query runner do not block. If the release itself fails, the session is
+ended instead of going back to the pool, which frees the lock; the query runner can not be used any further then.
 
 | Option    | Type      | Default | Description                                                                                                   |
 |-----------|-----------|---------|---------------------------------------------------------------------------------------------------------------|
@@ -1048,14 +1054,14 @@ docs site has the signatures and option types.
 
 | Area | Exports | Reference |
 |------|---------|-----------|
-| Database | `createDatabase`, `dropDatabase`, `checkDatabase`, `synchronizeDatabaseSchema`, `generateMigration` | [Database](https://typeorm-extension.tada5hi.net/guide/database-api-reference.html) |
+| Database | `createDatabase`, `dropDatabase`, `hasDatabase`, `checkDatabase`, `synchronizeDatabaseSchema`, `generateMigration` | [Database](https://typeorm-extension.tada5hi.net/guide/database-api-reference.html) |
 | Schema | `getSchemaDrift`, `assertSchemaMatchesMetadata`, `renameIndex`, `renameForeignKey`, `changeColumnType`, `withForeignKeyChecksDisabled` | [Database](https://typeorm-extension.tada5hi.net/guide/database-api-reference.html#getschemadrift) |
 | Locks | `withDatabaseLock`, `withLockedEntity`, `isRowLockSupported` | [Database](https://typeorm-extension.tada5hi.net/guide/database-api-reference.html#withdatabaselock) |
 | Error classification | `isDatabaseUniqueViolationError`, `isDatabaseForeignKeyViolationError`, `isDatabaseLockConflictError`, `readDatabaseErrorCode` | [Database](https://typeorm-extension.tada5hi.net/guide/database-api-reference.html#isdatabaseuniqueviolationerror) |
 | Data source | `setDataSource`, `useDataSource`, `hasDataSource`, `unsetDataSource`, `setDataSourceOptions`, `useDataSourceOptions`, `buildDataSourceOptions`, `findDataSource`, `findDataSourceOptions`, `hasEnvDataSourceOptions`, `assertEnvDataSourceOptions` | [DataSource](https://typeorm-extension.tada5hi.net/guide/datasource-api-reference.html) |
 | Seeding | `runSeeder`, `runSeeders`, `Seeder`, `setSeederFactory`, `useSeederFactory`, `useSeederFactoryManager`, `resetSeederFactoryManager`, `resolveSeederConfig` | [Seeding](https://typeorm-extension.tada5hi.net/guide/seeding-api-reference.html) |
 | Environment | `useEnv`, `resetEnv` (reads the `TYPEORM_*` / `DB_*` variables) | |
-| Entity helpers (experimental) | `getEntityName`, `getEntityMetadata`, `getEntityPropertyNames`, `validateEntityJoinColumns`, `isEntityUnique` | [Entity](https://typeorm-extension.tada5hi.net/guide/entity-api-reference.html) |
+| Entity helpers (experimental) | `getEntityName`, `getEntityMetadata`, `getEntityPropertyNames`, `validateEntityJoinColumns`, `isEntityUnique`, `removeEntityDependents` | [Entity](https://typeorm-extension.tada5hi.net/guide/entity-api-reference.html) |
 | Errors | `TypeormExtensionError`, `DriverError`, `OptionsError`, `SchemaDriftError`, `SchemaAlterationError`, `DatabaseLockError`, `EntityMetadataError`, `EntityRelationLookupError` | [Database](https://typeorm-extension.tada5hi.net/guide/database-api-reference.html) |
 
 ## Notes

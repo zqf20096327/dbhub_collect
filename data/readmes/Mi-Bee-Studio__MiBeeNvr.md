@@ -32,7 +32,7 @@
 *Surveillance grid: multi-camera live view (WebCodecs / MJPEG) with health scores and AI overlay*
 
 ![Recordings timeline](docs/en/images/recordings.webp)
-*Recordings: per-camera timeline with AI event markers; list and timelapse views available*
+*Recordings: zoomable per-camera timeline with AI event markers; list and timelapse views available*
 
 ![Cameras page](docs/en/images/cameras.webp)
 *Cameras: discovery scanning, drag-and-drop groups, start/stop, and push-out relay management in one place*
@@ -55,6 +55,12 @@ docker compose --project-directory . -f deploy/docker/docker-compose.yml up -d
 
 To store recordings on an external drive, edit the volume mount and set `NVR_DATA_DIR=/data` to match (see the commented block in `docker-compose.yml`).
 
+The image lives on GHCR as `ghcr.io/mi-bee-studio/mibee-nvr` (the earlier name `mibeenvr` keeps working) and is mirrored to Docker Hub with identical tags — use the Hub path when it pulls faster:
+
+```bash
+docker run -d --name mibee-nvr --restart unless-stopped -p 9090:9090 -v ./data:/data mibeestudio/mibee-nvr:latest
+```
+
 <details>
 <summary>Other options: pre-built binary, build from source</summary>
 
@@ -76,6 +82,16 @@ cd MiBeeNvr && make build
 
 For detailed setup, see [Getting Started](docs/en/getting-started.md).
 
+## Home Assistant
+
+A bundled custom integration turns the NVR into native HA entities — install it straight from HACS:
+
+1. **HACS → ⋮ → Custom repositories** → add `Mi-Bee-Studio/MiBeeNvr` (category: *Integration*) → download **MiBee NVR**. Once accepted into the HACS default repository list, it shows up in the HACS search directly.
+2. Restart Home Assistant.
+3. **Settings → Devices & Services → Add Integration → MiBee NVR** — enter the web UI address, port (`9090` by default) and your web login; RTSP port (`8554`) and polling interval are adjustable in the integration options. NVRs advertising `_mibee-nvr._tcp` over mDNS are discovered automatically — confirm the pre-filled address and log in.
+
+What you get per camera: a **camera entity** (H.264/H.265 via the built-in RTSP output; MJPEG/JPEG via passthrough), **connectivity** and **recording** binary sensors, and a **recording** switch. See [the integration guide](docs/en/home-assistant.md) for MQTT triggers, low-latency cards and more.
+
 ## Why MiBee NVR?
 
 - **Single Binary**: Zero dependencies, embedded Svelte 5 SPA, `CGO_ENABLED=0`
@@ -84,8 +100,8 @@ For detailed setup, see [Getting Started](docs/en/getting-started.md).
 - **IP Self-Healing**: Cameras that change IP (Wi-Fi roaming across APs) are auto-relocated by serial number and reconnected
 - **Adaptive Recording**: Compressed-domain motion analysis drops calm scenes to a timelapse-grade baseline and resumes full rate on motion or loud audio — 75–98% less disk on static scenes, zero frames lost at the switch ([details](#adaptive-recording))
 - **AI Detection, Two Layers**: Browser-side ONNX Runtime Web with WebGPU acceleration — no inference server needed; optional server-side MiBeeVision companion analyzes recordings, writes events back and drives semantic triggers
-- **Modern Web UI**: Dark/light themes, Chinese / English / Russian, responsive; WebCodecs H.265 playback
-- **No Cloud Required**: Self-hosted, no subscriptions, no vendor lock-in — remote access via Tailscale / Cloudflare Tunnel / WireGuard today, with a built-in encrypted remote mode on the way
+- **Modern Web UI**: Dark/light themes, Chinese / English / Russian / Japanese, responsive; WebCodecs H.265 playback
+- **No Cloud Required**: Self-hosted, no subscriptions, no vendor lock-in — remote access via Tailscale / Cloudflare Tunnel / WireGuard, or the embedded P2P client with a compatible signaling/relay deployment ([details](docs/en/remote-access.md))
 
 ## Adaptive Recording
 

@@ -69,7 +69,7 @@ See [Query Result Cache](#query-result-cache) below.
 
 ### Native .NET
 
-CamusDB's engine is written in modern C#. It is a single .NET process, from the SQL parser down to the embedded [Kahuna](https://github.com/kahunakv/kahuna) storage node, with [RocksDB](https://rocksdb.org/) underneath for persistence. Because the engine itself is pure .NET, you extend it with ordinary C#. An extension can use your own NuGet libraries and business logic directly in the database layer. You read and debug the engine with the same .NET tools, and you can use it on any platform that .NET 10 supports. Clients talk to it over a JSON/HTTP API or a gRPC API with a .NET client library.
+CamusDB's engine is written in modern C#. It is a single .NET process, from the SQL parser down to the embedded [Kahuna](https://github.com/kahunakv/kahuna) storage node, with [RocksDB](https://rocksdb.org/) underneath for persistence. Because the engine itself is pure .NET, you extend it with ordinary C#. An extension can use your own NuGet libraries and business logic directly in the database layer. You read and debug the engine with the same .NET tools, and you can use it on any platform that .NET 10/11 supports. Clients talk to it over a JSON/HTTP API or a gRPC API with a .NET client library.
 
 ### Browser playground
 
@@ -103,7 +103,7 @@ Features
 - **Vector search**: embeddings stored in `bytes` columns, ranked with an exact distance function such as `cosine_distance` in an ordinary `ORDER BY … LIMIT`.
 - **Row-level TTL**: a table names an expiry column (`ALTER TABLE t SET (ttl_expiration_expression = 'expires_at')`) and a background sweep deletes expired rows; the parameters follow CockroachDB's row-level TTL.
 - **C# extensions**: scalar functions, row triggers (`CREATE TRIGGER … EXTERNAL NAME`) and stored procedures (`CALL`) written in C#, loaded from operator-deployed assemblies at startup and installed per database with `CREATE EXTENSION` (versioned, with `ALTER EXTENSION … UPDATE` for rolling upgrades), with a SAFE check for reviewed code.
-- **Inline C# functions and triggers**: `CREATE FUNCTION … LANGUAGE csharp AS $$ … $$` and `CREATE TRIGGER … LANGUAGE csharp AS $$ … $$` hold the C# body in the statement, and a superuser is not required to create them. Both are off by default (`inline_functions_enabled`, `inline_triggers_enabled`).
+- **Inline C# functions, triggers and procedures**: `CREATE FUNCTION`, `CREATE TRIGGER` and `CREATE PROCEDURE` with `LANGUAGE csharp AS $$ … $$` hold the C# body in the statement, and a superuser is not required to create them. All three are off by default (`inline_functions_enabled`, `inline_triggers_enabled`, `inline_procedures_enabled`).
 - **Large values**: large variable-length cells, such as `string` and `bytes`, are compressed with LZ4 and moved out of the row, with a storage strategy per column. Query results do not change.
 - **Authentication and authorization**: off by default. When it is on, users and `GRANT`/`REVOKE` privileges control access, and clients authenticate with tokens over both APIs. See [docs/sql-authentication.md](docs/sql-authentication.md).
 - **Backups and point-in-time recovery**: node-wide full and incremental backups and restore through a server-admin HTTP API, with retention and garbage collection.
@@ -115,7 +115,7 @@ Features
 - **Runtime cluster settings**: `SET CLUSTER SETTING` and `RESET CLUSTER SETTING` change a defined subset of the configuration across the cluster at runtime.
 - **Learned client routing**: servers attach advisory routing metadata to SQL responses. A client with several endpoints uses it to send repeated statements straight to the node that leads their data.
 - **Logical dump and reimport**: move data across storage revisions or machines with `camus-dump` and `camus-cli`.
-- **Multi-platform**: any platform that .NET 10 supports.
+- **Multi-platform**: any platform that .NET 10/11 supports.
 
 SQL examples
 ------------
@@ -174,8 +174,21 @@ The service's configuration is in `$(brew --prefix)/var/camusdb/config.yml`, and
 `$(brew --prefix)/var/camusdb/data`. Its log is `$(brew --prefix)/var/log/camusdb.log`. You can
 also run `camusdb` in a shell, as described below.
 
+On Windows, install with [winget](https://learn.microsoft.com/windows/package-manager/winget/).
+This package also carries its own .NET runtime:
+
+```powershell
+winget install CamusDB.CamusDB
+camusdb               # in a new terminal, so it picks up the updated PATH
+```
+
+The package is x64. On Windows on Arm, it runs under emulation. It does not install a Windows service:
+run `camusdb` in a terminal. The node reads `%APPDATA%\camusdb\config.yml`, which `camusdb init`
+writes, and stores its data in `%LOCALAPPDATA%\camusdb`.
+
 CamusDB also ships as a .NET global tool. To install it, you need the
-[.NET 10 runtime or SDK](https://dotnet.microsoft.com/download).
+[.NET runtime or SDK](https://dotnet.microsoft.com/download). If .NET 10 is not installed, the
+tool starts on the next major runtime, for example .NET 11.
 
 ```bash
 dotnet tool install -g CamusDB.Server
@@ -194,7 +207,7 @@ camusdb init          # writes ~/.camusdb/config.yml
 Running with Docker
 -------------------
 This command starts a single node from the published image. It maps the JSON/REST and gRPC
-ports and stores the data in a named volume.
+ports and stores the data in a named volume. The image runs the server on .NET 11.
 
 ```bash
 docker run --rm \
@@ -353,7 +366,8 @@ At startup, CamusDB reads the first configuration file that it finds in these lo
 If there is no file, CamusDB starts on built-in defaults. It merges CLI flags and environment variables into a single resolved configuration (precedence: CLI flag > environment variable > configuration file > built-in default). See [docs/configuration.md](docs/configuration.md) for the full reference, including the CLI ↔ YAML mapping and the validation errors.
 
 ## Requirements
-- .NET 10 SDK
+- .NET 11 SDK. The libraries also target `net11.0`, and only the .NET 11 SDK restores them.
+- .NET 10/11 runtime, to run the server and the tests, which target `net10.0`
 - Docker (optional, for cluster setup)
 
 ## Testing
@@ -372,6 +386,14 @@ The test suite is split into two assemblies that you run separately.
   ```sh
   dotnet test CamusDB.Cluster.Tests/CamusDB.Cluster.Tests.csproj
   ```
+
+The tests run on `net10.0`. To run a suite on `net11.0`, add `-p:CamusDBTestFramework=net11.0`. This
+builds the test project, the server and the engine for `net11.0`. The `net11.0` build of the engine
+compiles its async methods with runtime async: the runtime suspends and resumes them, and the compiler
+generates no state machines for them.
+```sh
+dotnet test CamusDB.Tests/CamusDB.Tests.csproj -p:CamusDBTestFramework=net11.0
+```
 
 ## License
 

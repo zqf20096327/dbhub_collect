@@ -98,8 +98,8 @@ on an ARM machine (Apple Silicon, Raspberry Pi, ARM servers) use
 HuntDeck has no login: it's published on `127.0.0.1` only. To use it from
 your phone or another computer, reach it over a private network such as
 Tailscale or WireGuard (set `HUNTDECK_PUBLISH` and add the hostname to
-`HUNTDECK_ALLOWED_HOSTS`); never expose it to the internet. See
-[Security](#security).
+`HUNTDECK_ALLOWED_HOSTS`), preferably over HTTPS; never expose it to the
+internet. See [Security](#security).
 
 Updating: `docker compose pull && docker compose up -d`. The database is
 upgraded in place, with a backup taken first.
@@ -196,6 +196,13 @@ HuntDeck has **no login** by design. It is meant to be reached only by you:
 - The compose file publishes the port on `127.0.0.1` only. From other
   devices, use a private network such as Tailscale or WireGuard, and add the
   hostname you open it by to `HUNTDECK_ALLOWED_HOSTS`.
+- **Use HTTPS from other devices.** Plain HTTP across a home or office LAN
+  can be read by anyone on that network, private programs and test
+  credentials included. With Tailscale, `tailscale serve --bg 8080` gives
+  you `https://<machine>.<tailnet>.ts.net` while HuntDeck stays on
+  `127.0.0.1` (add that name to `HUNTDECK_ALLOWED_HOSTS`); a reverse proxy
+  such as Caddy on your private network does the same. Plain HTTP over a
+  tailnet or WireGuard is encrypted by the tunnel and works too.
 - **Never expose HuntDeck to the internet.** Anyone who can reach it can read
   your private program scope and trigger polls.
 - Requests whose `Host` isn't an IP, `localhost` or an allowed hostname are
@@ -213,7 +220,10 @@ To report a vulnerability, see [SECURITY.md](SECURITY.md).
   (plus Cloudflare's API, `api.cloudflare.com`, only while HuntDeck sets
   HuntMail up or updates it), and, once, a new install's download of the
   public starter seed from GitHub (`HUNTDECK_SEED_URL=off` skips it; the
-  request carries nothing of yours).
+  request carries nothing of yours). If you have earnings in a currency
+  other than US dollars, it also reads the European Central Bank's public
+  exchange rates (`www.ecb.europa.eu`) about once a day, to show them in
+  dollars; `HUNTDECK_EXCHANGE_RATES=false` turns that off.
 - Credentials live in `.env`, or encrypted in the database when entered in
   Settings › Accounts (the key is `secret.key` in the data directory). They're
   never logged or shown again.

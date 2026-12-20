@@ -13,12 +13,21 @@
 
 **[Changelog](https://boubli.github.io/AMUD-Dashboard/docs/changelog)** · **[Blog](https://boubli.github.io/AMUD-Dashboard/blog)** · **[Theme Gallery](https://boubli.github.io/AMUD-Dashboard/themes)** · **[Roadmap](https://boubli.github.io/AMUD-Dashboard/docs/roadmap)** · **[Docs](https://boubli.github.io/AMUD-Dashboard/)** · **[FAQ](https://boubli.github.io/AMUD-Dashboard/docs/faq)**
 
-### New on `main` (next release)
+### What's new in v1.9.8
 
-- **French interface** — optional, under **Settings → Appearance → Interface language** (English stays the default)
-- **Catppuccin Frappé theme** — pastel blue-gray with mauve accents, and a Catppuccin Latte light mode
+- **Security** — `serde_json` 1.0.157 (clears RUSTSEC-2026-0649 / 0650 / 0659)
+- **CI** — removed the dedicated Security audit workflow
 
-Thanks to [@Lib-LOCALE](https://github.com/Lib-LOCALE) for both ([#18](https://github.com/boubli/AMUD-Dashboard/pull/18)).
+### What's new in v1.9.7
+
+- **Security** — `cookie` 0.18.3, `url` 2.5.9, and `pin-project-lite` 0.2.19 (clears RUSTSEC-2026-0594 / RUSTSEC-2026-0592)
+
+### What's new in v1.9.6
+
+- **French interface** — optional, under **Settings → Appearance → Interface language** (English stays the default) ([#18](https://github.com/boubli/AMUD-Dashboard/pull/18), thanks [@Lib-LOCALE](https://github.com/Lib-LOCALE))
+- **Catppuccin Frappé theme** — pastel blue-gray with mauve accents, and a Catppuccin Latte light mode ([#18](https://github.com/boubli/AMUD-Dashboard/pull/18))
+- **SiteWatcher Custom API preset** — Availability and Checks from a public status-page `/data?days=1` feed ([#21](https://github.com/boubli/AMUD-Dashboard/issues/21), thanks [@NikKurkov](https://github.com/NikKurkov))
+- **Security** — `rusqlite` 0.42 / SQLite 3.54.1 and `quinn-udp` 0.5.16
 
 ### What's new in v1.9.5
 
@@ -34,15 +43,15 @@ Thanks to [@Lib-LOCALE](https://github.com/Lib-LOCALE) for both ([#18](https://g
 
 Full history: **[Changelog](https://boubli.github.io/AMUD-Dashboard/docs/changelog)**
 
-### Release status (2026-10-04)
+### Release status (2026-12-12)
 
 Last **5** validated releases (full history: **[Changelog](https://boubli.github.io/AMUD-Dashboard/docs/changelog)**):
 
-- `v1.9.5` (current latest recommended)
+- `v1.9.8` (current latest recommended)
+- `v1.9.7`
+- `v1.9.6`
+- `v1.9.5`
 - `v1.9.4`
-- `v1.9.3`
-- `v1.9.2`
-- `v1.9.1`
 
 **Do not use:** `v1.8.6`, `v1.8.5` (layout), `v1.5.5.4`, `v1.5.6.1`, `v1.6.1` (withdrawn or broken).
 

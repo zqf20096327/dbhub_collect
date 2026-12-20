@@ -5,11 +5,19 @@
 [![GHCR](https://img.shields.io/badge/ghcr.io-ch--flow-blue?logo=github)](https://github.com/MikeAmputer/clickhouse-flow/pkgs/container/ch-flow)
 [![Wiki](https://img.shields.io/badge/wiki-docs-lightgrey?logo=github)](https://github.com/MikeAmputer/clickhouse-flow/wiki)
 
-Web service for visualizing ClickHouse data flows. Primarily designed for development environments, it helps developers quickly understand and explore data dependencies and transformation paths in their local or dev setups.
+Web service for visualizing ClickHouse data flows. It helps developers understand how data moves through their tables, views and materialized views, and how one database differs from another.
 
-- Renders a directed acyclic graph of tables, views, and materialized views.
-- Supports export to `PDF` and `SVG` formats
-- Supports multiple database configurations
+It is especially useful in local and dev environments, where the schema changes often and you want to see what a new materialized view or migration did. With secure connections and database comparison, it works for staging and production too.
+
+- **Data flow graph.** Trace where the data of a table comes from and what depends on it as a directed acyclic graph (DAG), including joins, dictionaries and `Distributed` tables.
+- **Database comparison.** See added, removed and changed tables, columns and dependencies between two databases, such as dev and prod, with a side-by-side diff of each definition. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/Database-Comparison)
+- **MCP server for AI agents.** Let an agent explore your schema, data lineage, table stats and differences between two databases. Read-only, and off by default. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/MCP-Server)
+- **Search.** Find tables and columns, fields of `Nested` columns and values of `Enum` columns with `Ctrl+F`.
+- **Nested and Enum columns.** Expand them into a row per field or value, at any depth. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/Usage#nested-and-enum-columns)
+- **Live table stats.** Check size, rows, parts and last modified on demand, or the refresh state of refreshable materialized views.
+- **Multiple environments.** Switch between several databases, on the same or different servers.
+- **Secure connections.** Connect over TLS with a public or private certificate authority, with mutual TLS, or with a client certificate login. Optional. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections)
+- **Export.** Save the whole graph or the selected tables as `PDF` or `SVG`.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/57b19456-3363-4c41-8306-2bf2ecc1e66f" alt="Example flow" width="75%"/>
@@ -22,10 +30,13 @@ Web service for visualizing ClickHouse data flows. Primarily designed for develo
 
 ## Actions
 
-- `Ctrl+F` (`Cmd+F` on macOS) searches table and column names. Matches are highlighted and other tables are faded.
+- Most actions live in the right-click context menu. Its entries differ depending on what you click (the background, a table or a stats node) and on what is selected. Among them are `Show stats`, which opens a temporary stats node next to a table (times are in UTC, hover one to see it in your browser time zone), `Export as` / `Export selected as` (PDF or SVG), `Fit view` and `Lock layout`. See the [wiki](https://github.com/MikeAmputer/clickhouse-flow/wiki/Usage#context-menu) for the full list.
+- `Ctrl+F` (`Cmd+F` on macOS) searches table and column names, fields of `Nested` columns and values of `Enum` columns. Matches are highlighted and other tables are faded.
 - `Enter` / `Shift+Enter` steps to the next or previous match, lineage by lineage.
-- `Esc` clears the table selection. With nothing selected, it closes the search.
+- To compare two databases, open one, click `Add to comparison` next to the dropdown and pick the second. Click a count such as `12 changed` to step through those tables, and `view diff` on a table to compare its definitions.
 - Hold `Shift` and click tables to select several of them, or hold `Shift` and drag over the canvas to select an area. Selected tables can be dragged together.
+- `Ctrl+A` (`Cmd+A` on macOS) selects every node on the canvas.
+- `Esc` clears the table selection. With nothing selected, it closes the search.
 
 ## Quick Setup
 
@@ -64,6 +75,8 @@ services:
 ```
 
 You can customize behavior using [environment variables](https://github.com/MikeAmputer/clickhouse-flow/wiki/Environment-Variables) or mounting a custom [config file](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File).
+
+To let AI agents connect, set `CHF_MCP_ENABLED` to `true` and point your MCP client at `http://localhost:3000/mcp`. Set `CHF_MCP_TOKEN` as well to require a token: without it, anyone who can reach ch-flow can read your table definitions.
 
 Published images on Docker Hub and GHCR are **multi-platform** (`linux/amd64`, `linux/arm64`). Docker selects the matching architecture automatically (including Apple Silicon).
 

@@ -38,7 +38,7 @@ You can add your own database structure checks [as shown in the link](doc/custom
 Using Gradle:
 
 ```kotlin
-implementation("io.github.mfvanek:pg-index-health:0.50.2")
+implementation("io.github.mfvanek:pg-index-health:0.60.0")
 ```
 
 Using Maven:
@@ -47,9 +47,43 @@ Using Maven:
 <dependency>
   <groupId>io.github.mfvanek</groupId>
   <artifactId>pg-index-health</artifactId>
-  <version>0.50.2</version>
+  <version>0.60.0</version>
 </dependency>
 ```
+
+Starting with version 0.61.0, the checks do not depend on a database driver: they work through the `PgConnection` interface.
+Add one of the connection artifacts below to connect to the database
+(see the [migration guide](doc/migration/v.0.61.0/connection-module-split.md)).
+
+### JDBC
+
+* Add the `io.github.mfvanek:pg-index-health-jdbc-connection` artifact and the JDBC driver `org.postgresql:postgresql`.
+  The Spring Boot starter brings the artifact transitively.
+* `JdbcPgConnectionFactory` creates a connection with its own single-connection pool (Apache Commons DBCP2) from a URL.
+  `JdbcPgConnection.of(...)` and `JdbcPgConnection.ofUrl(...)` wrap your own `javax.sql.DataSource`.
+* URLs to a single host (`jdbc:postgresql://host:5432/db`) and to several hosts (`jdbc:postgresql://host1:5432,host2:5432/db`) are supported.
+  The port of a host is optional and defaults to `5432`; credentials (`user:password@`) in the URL are not supported, as in the JDBC driver.
+* For a Testcontainers URL (`jdbc:tc:postgresql:...`), `JdbcPgConnection.ofUrl(...)` takes the real URL from the connection metadata.
+
+### R2DBC
+
+* Add the `io.github.mfvanek:pg-index-health-r2dbc-connection` artifact and the R2DBC driver `org.postgresql:r2dbc-postgresql`
+  (the driver is not brought transitively).
+* `R2dbcPgConnectionFactory` creates a connection with its own single-connection pool (r2dbc-pool) from a URL; a `pool:` in the URL is replaced with it.
+  The factory sets `statementTimeout` equal to its timeout unless the URL sets it, so the timeout must be from 1 millisecond to about 24.8 days
+  (`Integer.MAX_VALUE` milliseconds, the limit of `statement_timeout` in PostgreSQL). The driver sends this option as a startup parameter:
+  if a connection pooler rejects it (e.g. PgBouncer without `statement_timeout` in `ignore_startup_parameters`),
+  disable it with `new R2dbcPgConnectionFactory(timeout, false)`.
+* `R2dbcPgConnection.of(...)` wraps your own `io.r2dbc.spi.ConnectionFactory`. When a query times out, the database keeps executing it
+  unless the connection has a statement timeout, so with a pool shared with your application set its `statementTimeout`
+  not greater than the timeout of `R2dbcPgConnection` or use a separate connection factory.
+* URLs to a single host (`r2dbc:postgresql://host:5432/db`) and to several hosts (`r2dbc:postgresql:failover://host1:5432,host2:5432/db`)
+  are supported, as well as the `r2dbcs:` and `r2dbc:pool:` forms; the port defaults to 5432.
+  The legacy `r2dbc:postgres://` scheme is not supported; Testcontainers URLs (`r2dbc:tc:`) are not supported yet.
+* Checks are blocking calls: do not run them on a non-blocking thread (e.g. a Netty event loop); use `Schedulers.boundedElastic()` instead.
+* In a modular application that passes its own `ConnectionFactory`, declare `requires r2dbc.spi` in your `module-info.java`.
+
+IPv6 addresses in URLs are not supported by either connection artifact.
 
 ## How to use
 
@@ -70,7 +104,7 @@ More examples you can find in the [pg-index-health-demo](https://github.com/mfva
 Using Gradle:
 
 ```kotlin
-testImplementation("io.github.mfvanek:pg-index-health-test-starter:0.50.2")
+testImplementation("io.github.mfvanek:pg-index-health-test-starter:0.60.0")
 ```
 
 Using Maven:
@@ -79,7 +113,7 @@ Using Maven:
 <dependency>
     <groupId>io.github.mfvanek</groupId>
     <artifactId>pg-index-health-test-starter</artifactId>
-    <version>0.50.2</version>
+    <version>0.60.0</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -93,7 +127,7 @@ Add a standard test to your project [as shown in the link](doc/standard_test.md)
 | Spring Boot | Minimum JDK | pg-index-health-test-starter |
 |-------------|-------------|------------------------------|
 | 3.5.x       | 17          | 0.40.x — 0.41.x              |
-| 4.0.x       | 17          | 0.50.x                       |
+| 4.0.x       | 17          | 0.50.x — 0.60.x                       |
 
 #### Spring Boot 4 compatibility
 
@@ -145,6 +179,7 @@ So you need to have [Docker](https://www.docker.com/) installed on your machine.
 - [db_verifier](https://github.com/sdblist/db_verifier) — scripts to check the database structure for errors or non-recommended practices.
 - [SchemaCrawler Linter](https://www.schemacrawler.com/lint.html) — a free database schema linter.
 - [Squawk](https://github.com/sbdchd/squawk) — a linter for Postgres migrations.
+- [pgrubic](https://github.com/bolajiwahab/pgrubic) — a PostgreSQL linter and formatter for schema migrations and design best practices.
 - [schemalint](https://github.com/kristiandupont/schemalint) — a Postgres databases schema linter.
 - [index-digest](https://github.com/macbre/index-digest) — a database linter for MySQL and MariaDB.
 - [Azimutt](https://azimutt.app/features/analysis) — a linter for database.

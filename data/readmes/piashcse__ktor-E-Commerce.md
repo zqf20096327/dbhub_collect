@@ -4,11 +4,11 @@
   
   **A high-performance, enterprise-grade e-commerce backend built with Kotlin & Ktor.**
 
-  [![Ktor](https://img.shields.io/badge/ktor-3.6.1-blue.svg)](https://github.com/ktorio/ktor)
-  [![Exposed](https://img.shields.io/badge/Exposed-1.6.1-blue.svg)](https://github.com/JetBrains/Exposed)
-  [![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-blue.svg?style=flat&logo=kotlin)](https://kotlinlang.org)
+  [![Ktor](https://img.shields.io/badge/ktor-3.6.3-blue.svg)](https://github.com/ktorio/ktor)
+  [![Exposed](https://img.shields.io/badge/Exposed-1.6.2-blue.svg)](https://github.com/JetBrains/Exposed)
+  [![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-blue.svg?style=flat&logo=kotlin)](https://kotlinlang.org)
   ![Koin](https://img.shields.io/badge/Koin-4.2.2-29BEB0?logo=koin&logoColor=white)
-  [![PostgreSQL Version](https://img.shields.io/badge/PostgreSQL-42.7.14-336791?logo=postgresql)](https://www.postgresql.org/)
+  [![PostgreSQL Version](https://img.shields.io/badge/PostgreSQL-42.7.15-336791?logo=postgresql)](https://www.postgresql.org/)
   [![GitHub license](https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg?style=flat)](https://www.apache.org/licenses/LICENSE-2.0)
   <a href="https://github.com/piashcse"><img alt="Author" src="https://img.shields.io/static/v1?label=GitHub&message=piashcse&color=C51162"/></a>
 
@@ -31,9 +31,9 @@
 
 ### Highlights
 
-- **Secure by default**: JWT access/refresh tokens, scoped RBAC, API keys, rate limiting, account lockout and password policy.
+- **Secure by default**: JWT access/refresh tokens, scoped RBAC, bearer API keys, rate limiting, request body limits, account lockout and password policy.
 - **Commerce core**: multi-seller catalog, cart, tax/shipping quotes, coupons/promotions, wallet/loyalty, idempotent checkout and transactional outbox events.
-- **Operations ready**: Flyway migrations, health/readiness probes, Prometheus metrics, graceful shutdown, optional Redis cache/shared rate limits and worker leader election.
+- **Operations ready**: Flyway migrations with per-connection timeouts, health/readiness probes (database/Redis/workers), Prometheus metrics, request body limits/redaction, graceful shutdown, optional typed-JSON Redis cache/shared rate limits with local fallback, and runtime-reconciled worker leader election.
 - **Quality gates**: route/unit tests, PostgreSQL integration tests, JaCoCo coverage, ktlint, detekt and architecture tests.
 
 ## 🧱 Architecture
@@ -78,6 +78,7 @@ DB_NAME=ktor-ecommerce
 DB_USER=postgres
 DB_PASSWORD=change-me
 JWT_SECRET=<openssl rand -base64 48>
+APP_ENV=development
 ```
 
 See [.env.example](.env.example) for every supported setting (email, payments, shipping, uploads, Redis, rate limits).
@@ -86,21 +87,21 @@ See [.env.example](.env.example) for every supported setting (email, payments, s
 
 ```bash
 ./gradlew test                 # unit + route tests
-./gradlew jacocoTestReport     # coverage report
+./gradlew jacocoTestReport   
+
+[...截断...]
+
+  # coverage report
 ```
 
 PostgreSQL integration tests use `DB_*` when provided and otherwise reuse a Testcontainers instance. CI enforces the coverage gate.
 
 ## 📡 API conventions
 
-- S
-
-[...截断...]
-
-uccess responses return the payload directly; list endpoints use `{ "data": [...], "metadata": {...} }`.
+- Success responses return the payload directly; list endpoints use `{ "data": [...], "metadata": {...} }`.
 - Errors use the `ApiError` envelope with `message`, `code`, `errors`, `requestId` and RFC 9457 aliases.
-- Mutating endpoints accept `Idempotency-Key` where retries matter (checkout, payments, refunds, payouts).
-- Collection endpoints prefer `page`/`perPage`; `limit`/`offset` remain supported.
+- Mutating endpoints accept `Idempotency-Key` where retries matter (checkout/order placement, payment creation, seller payouts, POS sales, shipment labels).
+- Collection endpoints accept `page`/`perPage` (preferred when present) and `limit`/`offset`; malformed values return `400` and out-of-range values are clamped.
 
 See [API Contracts](docs/api-contracts.md) and [Errors](docs/errors.md).
 
@@ -165,11 +166,4 @@ Interactive API documentation is available via Swagger UI at `http://localhost:8
 > examples may still show a legacy `data`/`message` wrapper, so use the generated blocks and
 > Swagger as the canonical contract.
 
-### ROLE MANAGEMENT
-
-<details>
-<summary>Account types, roles and permissions </summary>
-
-- <b>Customer:</b> Self-service shopping, orders, refunds, reviews, addresses and API keys.
-- <b>Seller:</b> Shop owner/staff portal. Staff access is controlled by shop memberships and shop roles.
-- <b>Admin:</b> Platform consol
+### RO

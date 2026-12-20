@@ -1,0 +1,408 @@
+# NightsWatchDB
+
+A self-hosted database for OpenTelemetry data, built first for LLM and agent
+traces. One binary, written in Rust, storing data on a local disk or an object
+store.
+
+> **Status: early development.** The design has been tested with throwaway
+> experiments and the engine is being built in checkpoints. Today it runs as a
+> single process that accepts traces, logs and metrics over OTLP gRPC and OpenTelemetry
+> Arrow (the Collector's `otelarrow` exporter) and
+> answers over HTTP: open a trace, list traces, token totals and full-text
+> search of message text, attach scores and annotations to traces afterwards,
+> list and search logs, and query metrics (last, min, max, avg, sum, count,
+> increase, rate and quantile over time buckets, grouped by up to three
+> attributes) with their exemplars. Repeated text is stored once, parts are
+> merged in the background and retention removes old data. A second listener
+> speaks the PostgreSQL wire protocol, read-only, so `psql`, DBeaver and Grafana
+> can run SQL over all of it. Names that OpenTelemetry renamed find each other at
+> query time (SQL `attr()` and the metric routes), one way where the new name is
+> wider; stored data and values are not changed (see checkpoint 12). With
+> `--object-store` the manifest and the parts live in a bucket (checkpoint 13;
+> only the Azure emulator has been run). It is not ready for production: there is no
+> authentication or TLS on any listener, and no PromQL (metrics are queried
+> through SQL). See [docs/CHECKPOINTS.md](docs/CHECKPOINTS.md) for what works today.
+
+## Why another database
+
+Agent traces do not look like the traces existing stores were designed for.
+Every model call re-sends the system prompt, the tool definitions and the whole
+conversation so far. On public agent traces, 92 to 97% of the text in a call is
+an exact repeat of an earlier call in the same trace. A span is tens of
+kilobytes, a trace is megabytes, and almost all of it is repetition.
+
+NightsWatchDB is built around that shape:
+
+- **A trace's spans are stored next to each other**, in time-windowed immutable
+  segments, with a small trace index and a one-row-per-trace summary. Opening a
+  trace is one lookup and one contiguous read.
+- **Each distinct message is stored once.** Large text is kept out of the span
+  rows and split into pieces; spans hold references. Listing and aggregating
+  never touch the text.
+- **Its own text index, over distinct messages** instead of over spans, so the
+  index is small and a phrase is checked once however many spans repeat it.
+- **OTLP and OTel-Arrow at the door**, with its own receivers, on one gRPC port. An OTel-Arrow batch is translated at the door into ordinary OTLP requests, so both protocols take the same path to the log.
+- **Renamed names found by each other.** A table of the semantic-convention renames is read at query time, so `http.method` and `http.request.method`, or a metric stored under its old name, answer a request that uses the other. Stored data is not rewritten. Details and limits: [docs/CHECKPOINTS.md](docs/CHECKPOINTS.md), checkpoint 12.
+- **SQL from any PostgreSQL client.** A read-only endpoint over the wire
+  protocol, with the stored data as six tables.
+- **One process and nothing beside it.** No coordinator, queue or second
+  database to operate.
+
+## What the experiments measured
+
+Before any engine code, four experiments tested the design on 8 GB of
+agent-trace data and on 10 million small spans. Each system ran alone in a
+container with 2 CPUs and 4 GB. ClickHouse was loaded through the
+OpenTelemetry Collector with the exporter's own schema, unchanged, as the
+baseline.
+
+| | NightsWatchDB design | ClickHouse baseline |
+|---|---|---|
+| 8 GB of agent-trace text, stored | 62 MB text + 4 MB span tables | 496 MB |
+| ... with a text index | + 24 MB | + 119 MB index and a second copy of the text |
+| Open a trace (10M spans), median | 0.6 ms | 11.5 ms |
+| List newest 50 traces for a service | 7.0 ms | 4.9 ms |
+| List with a trace-level filter | 8.8 ms | 773 ms |
+| Aggregate tokens by model | 86 ms | 272 ms |
+| Word search, median | 0.004 to 0.5 ms | 1.2 to 3.0 ms with its text index |
+
+Every query returned identical results on both sides.
+
+**Read these numbers with care.** They come from Docker on a laptop with warm
+caches. The NightsWatchDB side was experiment code timed in-process with files
+already open; ClickHouse is a complete server parsing SQL. ClickHouse ran the
+exporter's schema as shipped, and a schema tuned for this workload would close
+much of the list and aggregate gap. The numbers were good enough to commit to
+the design, and they are not a product benchmark. Full results, method and
+caveats are in [docs/benchmarks](docs/benchmarks/README.md).
+
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| `crates/` | The database: storage crates, the engine, OTLP decoding, SQL, the server |
+| `scripts/` | Test, end-to-end and benchmark scripts |
+| `bench/tracegen` | Deterministic generator of agent-shaped OTLP traces, and of logs and metrics beside them |
+| `bench/corpusprep` | Fetches public agent-trajectory datasets used as text |
+| `experiments/` | The experiments that tested the design, with their specs and raw results |
+| `docs/DESIGN.md` | The design and the reasoning behind each choice |
+| `docs/CHECKPOINTS.md` | The build plan and current state |
+| `docs/benchmarks/` | Measured results |
+
+## What the server measures today
+
+At checkpoint 10, on a laptop in Docker with 2 CPUs and 4 GB. Method, caveats
+and every number: [docs/benchmarks](docs/benchmarks/README.md). The 10M-span
+rows were run twice and show both figures where they differ; the text rows
+were run once. The ClickHouse column is the earlier run.
+
+| | NightsWatchDB server | ClickHouse baseline (earlier run) |
+|---|---|---|
+| 8 GB of agent-trace text, stored with a text index | 88 MB | 496 MB + 119 MB index |
+| ... newest 50 traces with an error and one model, median | 0.9 ms | 586 ms |
+| ... token totals of chat spans by model, median | 2.3 ms | 420 ms |
+| ... search for a word, newest 20 spans, median | 0.3 ms | not measured on this run |
+| ... search for a phrase, median | 1.7 ms | not measured on this run |
+| 10M spans without text, stored | 431 MB | 469 MB |
+| ... open a trace, median | 0.6 to 0.7 ms (two runs; the checkpoint 9 code gave the same on that day, 0.5 earlier) | 11.5 ms |
+| ... newest 50 traces of one service, median | 0.8 ms | 4.9 ms |
+| ... newest 50 traces with an error and one model, median | 0.8 ms | 773 ms |
+| ... token totals of chat spans by model, median | 154 to 155 ms (two runs) | 272 ms |
+| ... write 60,000 scores over HTTP | 35,700 a second (the checkpoint 9 code gave 35,700 to 36,100 on that day, 38,900 earlier), 29 bytes each on disk | not measured |
+| ... newest 50 traces that have a score (one in ten does), median | 1.5 ms | not measured |
+| ... newest 50 traces with a rare score value (one in ten thousand), median | 230 to 237 ms (two runs) | not measured |
+| ... SQL, spans and mean length by service over all 10M spans, median | 99 ms | not measured |
+| ... SQL, the spans of one trace by `trace_id`, median | 1.9 ms | not measured |
+| ... SQL, the newest 50 traces from `traces` ordered by time, median | 161 ms (0.7 ms over HTTP) | not measured |
+
+The list and token queries and their parameters are the same on both sides.
+The runs are not: the baseline used the Collector exporter's schema as shipped
+and was measured on another day, and the server is measured over HTTP. A
+schema tuned for these queries would do much better than the baseline here.
+The SQL rows were timed by hand with `psql` (`\timing`, 20 runs after one
+discarded, one session per statement, the same 2 CPU and 4 GB limit, 1.5
+million metric points loaded beside the spans); there is no SQL harness yet.
+
+Logs, on 5.06 million generated log records (697.6 MB of OTLP requests, 30,000
+spans beside them), the same machine and profile. Two other systems were
+measured on the same data, the same machine and the same 2 CPU and 4 GB limit:
+ClickHouse, loaded through the Collector's ClickHouse exporter into the table
+the exporter creates, and an Iceberg table queried with DuckDB in one process.
+Results: [ClickHouse](experiments/expD/results/RESULTS.md) and
+[Iceberg](experiments/expD/results/RESULTS-iceberg.md). The logs are synthetic
+and repeat more than real ones do.
+
+| | NightsWatchDB server | ClickHouse | Iceberg + DuckDB |
+|---|---|---|---|
+| Load 5.06 million logs, records a second (the spans share the time) | 173,000 | 218,000, with the Collector in the path | bulk-loaded by a script, not an ingest rate |
+| ... peak memory during the load | 889 MiB | 2,214 MiB | not comparable (the script used 7,763 MiB) |
+| ... stored, bytes a record | 33.5 (4.12 times smaller than the requests) | 20.63 (11.8 data, 8.8 indexes) | 17.47 (no index) |
+| ... the same requests compressed with zstd level 3 as one stream | 22.9 bytes a record (the server's store is 1.46 times larger) | same | same |
+| ... newest 100 logs, median | 0.45 ms | 2.38 ms | 5.58 ms |
+| ... newest 100 logs of one service, median | 0.45 ms | 2.77 ms | 5.61 ms |
+| ... newest 100 errors, median | 1.6 ms | 4.75 ms | 13.5 ms |
+| ... the logs of one trace, median | 4.0 ms | 4.65 ms | 35.5 ms |
+| ... search for a word, newest 100, median | 9.7 ms | 18.4 ms with its text index, 13.1 ms with a plain `ILIKE` | 374 ms |
+| ... search for a phrase, median | 9.7 ms | 20.3 ms | 375 ms |
+| ... tenth page of 100, median | 1.2 ms | 5.04 ms | 17.2 ms |
+
+On storage the server is the largest of the three: 33.5 bytes a record against
+20.63 for ClickHouse and 17.47 for Iceberg, and 10.6 bytes a record (46%) more
+than the requests compressed as one zstd level 3 stream. On queries it has the
+lowest median of the three on all seven. The comparison has limits. The
+ClickHouse table is the exporter's as shipped, and a tuned one would differ.
+ClickHouse was loaded through the Collector, the server directly. The Iceberg
+loader and layout are this project's own, because there is no standard OTLP
+path into Iceberg. DuckDB was timed in its own process with no network hop,
+while the server and ClickHouse were timed over the network. Iceberg has no
+index, so a search is a scan that grows with the data. It is one small
+synthetic data set. The server's side was measured again at checkpoint 10: 164,667
+records a second, 887 MiB at the peak of the load, the same 33.5 bytes a record,
+and medians of 0.46, 0.46, 1.6, 3.9, 9.1, 9.3 and 1.2 ms for the seven queries, all within
+12% of the figures above (the other systems were not run again).
+
+Metrics, on 14.4 million generated points (10,024 series, 65,619 exemplars,
+1,079 MB of OTLP requests: 200 simulated hosts and the GenAI histograms of
+20,000 traces, exported every 60 s for 24 hours, cumulative), the same machine
+and profile. ClickHouse was loaded through the Collector's ClickHouse exporter
+into the tables the exporter creates. All six query kinds returned the same
+answers on ClickHouse as a reference computed from the points; its tables keep
+times in whole seconds, so 120 of 2,280 cells of the rate query differ from a
+reference that uses the true nanosecond times (they equal one that uses whole
+seconds). Its exponential-histogram quantile was checked only on a small
+separate data set. Results: [ClickHouse](experiments/expF/results/run1/RESULTS.md);
+the six queries: [METRICS_QUERIES.md](bench/querybench/METRICS_QUERIES.md). The
+metrics are synthetic and neighbouring series repeat their times exactly, which
+real data from several SDKs on one host would not.
+
+| | NightsWatchDB server | ClickHouse |
+|---|---|---|
+| Stored, bytes a point | 2.86 | 7.73 (gauge 8.06, sum 7.50, histogram 45.31) |
+| ... the same requests compressed with zstd level 3 as one stream | 6.96 bytes a point | same |
+| Load 14.4 million points, points a second | 136,000 (the spans share the time) | 246,000, with the Collector in the path |
+| ... list the streams, median | 0.16 ms | 2,400 ms |
+| ... list the series of one stream, median | 2.3 ms | 7.5 ms |
+| ... last value over one hour at 60 s, median | 6.5 ms | 21 ms |
+| ... rate by host over one hour at 60 s, median | 6.0 ms | 23 ms |
+| ... 0.99 quantile by model over one hour at 60 s, median | 1.3 ms | 8.6 ms |
+| ... exemplars of 5 minutes, median | 0.59 ms | 3.5 ms |
+
+The server's parts are smaller than both: 2.86 bytes a point, 0.37 of ClickHouse's 7.73 and 0.41 of the zstd level 3 stream (6.96), on generated data whose series repeat their times exactly. Its answers to the six queries were checked by the benchmark's own checks and the end-to-end run, not cell by cell against the reference used for ClickHouse. On queries it has the lower median on all six: 3.2 to 6.7 times lower on the five that compare, and the list of the streams is not comparable in kind, because ClickHouse scans every row for it. ClickHouse loaded faster, 246,000 points a second against 136,000, but the two rates are not the same measurement: the server answers a request only after it is in the log and synced, the generator sent one request at a time with the spans sharing the time, and the server used 11% of its two CPUs, so its rate is set by round trips and not by its CPU. The comparison has limits. The ClickHouse tables are the exporter's as shipped, and a tuned schema would differ. ClickHouse was loaded through the Collector, the server directly. It is one run each on generated data, measured separately on the same machine.
+The server's side was measured again at checkpoint 10 (two runs): 138,000 points a second, 2.86 bytes a point, and medians of 0.16, 2.4 to 2.8, 6.3, 5.9 to 6.0, 1.3 and 0.58 to 0.60 ms for the six queries, within 5% of the figures above except the series list in one run (the other systems were not run again).
+
+Not measured: Cassandra for logs. The Collector's Cassandra exporter kept
+3,004 of 26,008 records in a small test, because its table key has no time and
+records without a span id are refused ([results](experiments/expD/results/RESULTS-cassandra-logs.md)).
+MongoDB was not measured either: there is no standard OTLP path into it and no
+shipped schema for telemetry, so any number would measure a schema invented for
+the test, not MongoDB as people run it.
+
+Where it is behind: token totals over many spans run on one thread, a filter
+that almost no trace matches reads every trace in the range, opening a very
+large trace has a slow tail (55 ms at the 99th percentile), and a load peaks
+at about 1 GB of memory. For logs: the store is the largest of the three
+systems measured (33.5 bytes a record against 20.63 for ClickHouse and 17.47
+for Iceberg, and 1.46 times a plain zstd level 3 stream at 22.9), a log search
+takes about 10 ms because it collects every match of a part before taking the
+newest 100, and the logs of one trace probe every part in the range. A phrase search on traces has moved between checkpoints without its code
+changing: 1.50 ms at checkpoint 6, 1.73 at 7, 1.59 at 8, 1.71 to 1.82 at 9 and
+1.66 at 10, and the cause is still not found. At checkpoint 10 the load of 10M
+spans ran at 37,100 spans a second against the 40,700 recorded for checkpoint 9;
+the checkpoint 9 code run again on the same day gave 37,300, so that is the
+machine on the day and not the code. On the same day checkpoint 10 takes 3%
+more server CPU for each million spans, not explained. A restart takes
+2% to 17% (up to 14 ms) longer than the recorded figures. SQL reads what its filters cannot narrow in
+full: the newest 50 traces by SQL take 161 ms against 0.7 ms over HTTP.
+For metrics: there is no label index, so a filter or a `by` reads every series
+of the stream in the time range, and a query reads the whole 2-hour window of
+each part it touches. There is no PromQL, Prometheus API or remote write (metrics are
+queried through SQL), and `rate` does not extrapolate, so it is not Prometheus
+`rate()`. Summary points are stored and listed, and cannot be queried over
+HTTP; SQL reads them. A metrics request larger than
+about 5.95 MiB decompressed is refused at the default memory pool, because
+decoding costs up to 42 times the request. Open files grow with live parts (3
+for a metric part, 8 for a log part, 9 for a span part), so the server raises
+its soft file limit to the hard limit at start-up; readers that open files on
+demand are left for a later checkpoint. Data that arrives later and more slowly
+than the compaction quiet period rewrites its whole 2-hour window each time:
+316 bytes rewritten per byte of late data arriving every 90 s, against 1.5 when
+it arrives every 30 s. Cumulative increase, rate and quantile look back the
+larger of one step and 10 minutes for the previous point.
+
+## Running it
+
+```sh
+docker build -t nightswatchdb .
+docker run -d --name nwdb \
+  -v nwdb-data:/var/lib/nightswatchdb \
+  -p 127.0.0.1:4317:4317 -p 127.0.0.1:4320:4320 -p 127.0.0.1:4322:4322 \
+  nightswatchdb
+```
+
+Send traces, logs and metrics to `127.0.0.1:4317` with any OTLP gRPC exporter (all three go to the same port), then:
+
+```sh
+curl 'http://127.0.0.1:4320/api/v1/traces?limit=10'
+curl  http://127.0.0.1:4320/api/v1/traces/<trace id>
+curl  http://127.0.0.1:4320/api/v1/tokens
+curl 'http://127.0.0.1:4320/api/v1/search?q=%22rate+limit%22+-retry*'
+curl -H 'Content-Type: application/json' http://127.0.0.1:4320/api/v1/annotations \
+  -d '{"annotations":[{"trace_id":"<trace id>","name":"quality","value":0.2,"label":"bad"}]}'
+curl 'http://127.0.0.1:4320/api/v1/traces?annotation=quality&annotation_max=0.5'
+curl 'http://127.0.0.1:4320/api/v1/logs?limit=10'
+curl 'http://127.0.0.1:4320/api/v1/logs?severity_min=ERROR&trace_id=<trace id>'
+curl 'http://127.0.0.1:4320/api/v1/logs?q=timeout'
+curl  http://127.0.0.1:4320/api/v1/metrics
+curl 'http://127.0.0.1:4320/api/v1/metrics/series?name=system.cpu.time'
+curl 'http://127.0.0.1:4320/api/v1/metrics/query?name=system.cpu.time&fn=rate&by=state'
+curl 'http://127.0.0.1:4320/api/v1/metrics/query?name=gen_ai.client.operation.duration&fn=quantile&q=0.99'
+curl 'http://127.0.0.1:4320/api/v1/metrics/exemplars?name=gen_ai.client.operation.duration'
+curl 'http://127.0.0.1:4320/api/v1/metrics/query?name=db.client.connection.count&fn=last'
+```
+
+### Keeping the data in a bucket
+
+With `--object-store` the manifest and a copy of every part are kept in an
+object store, and the disk holds the write-ahead log and the most recent parts
+(`--local-bytes`, 20 GiB by default). Older parts are read from the bucket
+through a memory cache (`--store-cache-bytes`, 256 MiB by default).
+
+```sh
+docker run -d --name nwdb \
+  -e AZURE_STORAGE_ACCOUNT_NAME=<account> -e AZURE_STORAGE_ACCOUNT_KEY=<key> \
+  -v nwdb-data:/var/lib/nightswatchdb \
+  -p 127.0.0.1:4317:4317 -p 127.0.0.1:4320:4320 -p 127.0.0.1:4322:4322 \
+  nightswatchdb --object-store az://<container>/<prefix>
+```
+
+The container must exist. `s3://` and `gs://` URLs take the provider's usual
+environment variables. The limits that matter when choosing it:
+
+- **The log is local.** What was acknowledged after the last flush (every 30
+  seconds or 256 MiB by default) is only on the node's disk. Losing the disk
+  loses it.
+- **One writer.** A start from an empty disk on a bucket that another process
+  owns is refused unless `--take-over` is given; the older process then stops at
+  its next commit. A replaced node needs `--discard-local-log`.
+- **Tested on the Azure emulator only.** S3 and Google Cloud Storage compile
+  and have not been run; real Azure has not been run either.
+- A part that left the disk is read from the bucket from then on, and a window
+  with such a part is no longer merged. A start from an empty disk makes 10
+  requests for each span part.
+
+The details, the refusals and the measurements are in
+[docs/CHECKPOINTS.md](docs/CHECKPOINTS.md), checkpoint 13, and the flags in the
+[server README](crates/server/README.md).
+
+### Sending with OpenTelemetry Arrow
+
+The same port serves the OpenTelemetry Arrow streaming methods. A Collector
+with the `otelarrow` exporter sends to it with this configuration, which is the
+core of the one the comparison script uses (`scripts/compare-doors/collector-otelarrow.yaml`;
+that file also sets queue and retry options):
+
+```yaml
+exporters:
+  otelarrow:
+    endpoint: 127.0.0.1:4317
+    tls:
+      insecure: true
+    arrow:
+      disable_downgrade: true
+```
+
+`disable_downgrade` keeps the exporter from falling back to plain OTLP if the
+Arrow service is not there; leave it out if you want that fallback. Compression
+and the number of streams stay at the exporter's defaults. This is the
+Collector's `otelarrow` exporter, which sends columnar batches over long-lived
+streams; the receiver decodes each batch and writes it as OTLP again. The
+measured comparison of bytes on the wire and CPU is in
+[docs/benchmarks](docs/benchmarks/README.md). In that measurement, on text-heavy
+traces Arrow sent a small fraction of the bytes (0.06 of OTLP with gzip) and
+used less CPU at both the server (0.67) and the Collector (0.49). On small
+rows it sent 18 to 34% fewer bytes for more CPU at the Collector and, for logs
+and metric points, at the server (1.16 and 1.30 times). The Collector's encoder drops or changes some data
+before it sends (empty attributes, metric metadata, zero histogram sums, and
+resources whose identity strings collide), so data that came through it reads
+back equal to the same data sent through OTLP by the same Collector, not to the
+original. The details and the limits are in
+[docs/CHECKPOINTS.md](docs/CHECKPOINTS.md), checkpoint 11.
+
+A log listing and every metric route show the last hour unless `from` is given, and a search with `q` covers flushed logs only. A metric query names one stream: if a name has several (two kinds or units), the reply says which parameters tell them apart.
+
+The ports are published on the loopback address on purpose: there is no
+authentication yet. The API answers requests addressed to an IP address or to
+`localhost`; to reach it by another name, list the name in
+`--api-allowed-hosts`. Configuration, the API and the limits are described in
+the [server README](crates/server/README.md).
+
+The SQL library costs size: the release binary is 115.1 MiB (120,678,144 bytes)
+and the image 279.1 MiB; `cargo build --release --no-default-features -p
+nightswatchdb` builds a server without it, 14.6 MiB. A clean release build takes
+234 s with SQL and 47 s without, on 4 CPUs.
+
+## SQL
+
+The server listens for PostgreSQL clients on `127.0.0.1:4322` (`--pg-addr`;
+an empty value turns it off). Any user and database name are accepted:
+
+```sh
+psql -h 127.0.0.1 -p 4322 -U any -d nwdb -c 'select count(*) from spans'
+```
+
+Six tables hold the data:
+
+| Table | One row for |
+|---|---|
+| `spans` | a span (a span sent twice is one row) |
+| `traces` | a trace: its summary, as the trace list shows it |
+| `logs` | a log record |
+| `metric_series` | a metric series: name, kind, unit, resource, attributes |
+| `metric_points` | a metric point, joined to its series on `series_id` |
+| `annotations` | an annotation (a score, a label or a comment on a trace or span) |
+
+```sql
+-- the newest traces
+select trace_id, root_service, root_name, span_count, start_time
+from traces order by start_time desc limit 20;
+
+-- spans and their mean length by service
+select service_name, count(*) as spans, avg(end_ns - start_ns) / 1e6 as mean_ms
+from spans group by service_name order by spans desc;
+
+-- spans of one model, by an attribute
+select name, start_time from spans
+where attr(attrs, 'gen_ai.request.model') = 'gpt-4o'
+order by start_time desc limit 10;
+```
+
+DBeaver and CloudBeaver show the table tree and run statements, and Grafana's
+PostgreSQL data source works. A filter on time, and `trace_id = '...'` on
+spans, are passed to the storage, which reads only what they need; any other
+filter reads every row of the table.
+
+**There is no authentication and no TLS on this endpoint.** It is on loopback
+by default. Anyone who can reach the address can read everything stored and can
+load the server with statements, and a client that can reach the port may be
+able to end the server process. Keep it on loopback or a trusted network. The
+endpoint is read-only: nothing can be written through it. Limits, differences from the HTTP API and known gaps are in
+[the SQL README](crates/sql/README.md).
+
+## Building and testing
+
+The engine is developed and tested in Docker so results match a Linux
+deployment. See [scripts](scripts/README.md):
+
+```sh
+scripts/test.sh    # format check, lints, every test, in a Linux container
+scripts/e2e.sh     # build the image, load traces, kill -9, check the data
+scripts/bench.sh   # measure a dataset on a fixed resource profile
+```
+
+## Licence
+
+Apache License 2.0. See [LICENSE](LICENSE).
+
+The benchmark text comes from public datasets that are downloaded by
+`bench/corpusprep` and are not redistributed here; their licences and required
+attribution are listed in [bench/corpusprep/README.md](bench/corpusprep/README.md).

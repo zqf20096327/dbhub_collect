@@ -1,6 +1,6 @@
 ﻿# 🦝 RaccoonX
 
-![RaccoonX Logo](snapshot/dbcheck_logo_info.png)
+![RaccoonX Logo](assets/web/dbcheck_logo_info.png)
 
 ### Open Source Intelligent Database Inspection & Operations Platform
 
@@ -8,7 +8,7 @@
 >
 > Formerly known as **DBCheck**.
 
-[![Version](https://img.shields.io/badge/Version-v26.12.2.0-blue.svg)]()
+[![Version](https://img.shields.io/badge/Version-v26.12.20.0-blue.svg)](https://github.com/fiyo/DBCheck/releases/latest)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)]()
 [![AI](https://img.shields.io/badge/AI-Ollama%20%7C%20OpenAI-orange.svg)]()
@@ -39,6 +39,19 @@ A Star helps more database engineers discover the project and is one of the simp
 * **中文:** [README_zh.md](./README_zh.md)
 * **Issues:** https://github.com/fiyo/DBCheck/issues
 * **Discussions:** https://github.com/fiyo/DBCheck/discussions
+* **Changelog / Releases:** [CHANGELOG.md](./CHANGELOG.md) · [All releases](https://github.com/fiyo/DBCheck/releases)
+
+---
+
+# 🖼️ Screenshots
+
+**Home — real-time monitoring overview**
+
+<img src="snapshot/home-monitor.png" alt="RaccoonX Home and Real-time Monitoring" width="1000" />
+
+**Monitoring Screen — digital twin 3D campus**
+
+<img src="snapshot/digital-twin.jpg" alt="RaccoonX Monitoring Screen Digital Twin" width="1000" />
 
 ---
 
@@ -143,11 +156,12 @@ Every Single Pull
 | 💿 DM8 Offline Storage Check | Analyze DM8 data files without a running database                                            |
 | 📝 SQL Editor                | Interactive SQL editor with syntax highlighting and execution history                        |
 | 🖥️ Remote Terminal          | SSH terminal with multi-tab and fullscreen support                                           |
-| 📊 Monitoring Dashboard      | Instance status matrix and topology views; connection/slow-query/capacity drill-down adapts per DB type |
+| 📊 Monitoring Dashboard      | Three canvas modes — instance matrix, topology and Digital Twin; connection/slow-query/capacity drill-down adapts per DB type |
+| 🏙️ Digital Twin 3D Campus    | 33 DB-type parks rendered with offline Three.js, theme-aware palette, collision-free labels and hover metrics |
 | 🧠 Intelligence Center       | Multi-expert collaborative diagnosis with iterative replanning and reviewer verification      |
 | 🧩 Workflow Orchestration    | Visually orchestrate inspection actions (DAG) with one-click built-in marketplace templates   |
 | 🛡️ Xinchuang Compliance      | Compliance scoring by DB type with replacement checklist and mapping                          |
-| 🌐 Digital Twin              | Topology snapshots, configuration drift detection, capacity and health replay                 |
+| 🌐 Digital Twin Snapshots    | Topology snapshots, configuration drift detection, capacity and health replay                 |
 | 📏 Smart Baseline            | Cross-instance configuration drift detection and capacity forecasting (Fleet view)            |
 | ✍️ SQL Audit & Write Tickets | Write-SQL audit state machine with approval gate (WriteGate): auto-read, approved-write, full audit |
 | 💾 Disaster Recovery Backup  | Scheduled database/file backups with retention and health tracking                           |
@@ -194,29 +208,111 @@ RaccoonX currently supports **22 database and data systems**.
 
 ## 🐳 Docker — Recommended
 
-Docker is the easiest way to start RaccoonX.
+Docker is the easiest way to start RaccoonX. **Docker Compose is recommended**: among Docker deployment options, it is the only one that supports one-click "Auto Upgrade" in the web UI, and it configures volumes, networking, DM8 library paths and the upgrade sidecar in one step.
 
-### Docker  Images
+> Deploying from a **binary/archive package** also supports one-click upgrade in the web UI (the native upgrade path for non-Docker environments, no sidecar required); this section only covers Docker specifics.
+
+### Recommended: Docker Compose (supports online auto-upgrade)
+
+**With the source repo**: run in the repository's `deploy/` directory:
+
 ```bash
-docker pull jackge12345/dbcheck:latest
-
-docker run -d -p 5003:5003 \
-  -v dbcheck_data:/app/data \
-  -v dbcheck_reports:/app/data/reports \
-  -e LD_LIBRARY_PATH=/opt/venv/lib/python3.12/site-packages/dmssl \
-  jackge12345/dbcheck:latest
+cd deploy
+docker compose pull && docker compose up -d
 ```
 
-### GitHub Container Registry
-```bash
-docker pull ghcr.io/fiyo/dbcheck:latest
+> You can also run from the repository root: `docker compose -f deploy/docker-compose.yml pull && docker compose -f deploy/docker-compose.yml up -d`.
 
-docker run -d -p 5003:5003 \
-  -v dbcheck_data:/app/data \
-  -v dbcheck_reports:/app/data/reports \
-  -e LD_LIBRARY_PATH=/opt/venv/lib/python3.12/site-packages/dmssl \
-  ghcr.io/fiyo/dbcheck:latest
+**Without source code (image / binary package only)**: save the `docker-compose.yml` below into any empty directory, then run `docker compose pull && docker compose up -d` in that directory. This is an "image-only" version with the `build:` sections removed — it just pulls images from Docker Hub, needs no source, `Dockerfile` or `sidecar/` directory, and works identically (including the web UI "Auto Upgrade").
+
+<details>
+<summary>📄 Expand full docker-compose.yml (copy from here)</summary>
+
+```yaml
+services:
+  dbcheck:
+    image: jackge12345/dbcheck:latest
+    container_name: dbcheck
+    restart: unless-stopped
+    ports:
+      - "5003:5003"
+    volumes:
+      - dbcheck_data:/app/data
+      - dbcheck_pro_data:/app/data/pro_data
+      - dbcheck_reports:/app/data/reports
+      - dbcheck_upgrade_bridge:/bridge
+    environment:
+      - TZ=Asia/Shanghai
+      - FLASK_ENV=production
+      - PYTHONUNBUFFERED=1
+      - DBCHECK_IN_DOCKER=1
+      - DBCHECK_UPGRADE_MODE=sidecar
+      - OPENBLAS_NUM_THREADS=1
+      - OMP_NUM_THREADS=1
+      - MKL_NUM_THREADS=1
+      - NUMEXPR_NUM_THREADS=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5003/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    labels:
+      - com.raccoonx.dbcheck.target=1
+    networks:
+      - dbcheck_net
+
+  upgrader:
+    image: jackge12345/dbcheck-upgrader:latest
+    container_name: dbcheck-upgrader
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - dbcheck_upgrade_bridge:/bridge:rw
+    environment:
+      - TZ=Asia/Shanghai
+      - PYTHONUNBUFFERED=1
+      - DBCHECK_TARGET_CONTAINER=dbcheck
+      - DBCHECK_IMAGE=jackge12345/dbcheck:latest
+      - DBCHECK_UPGRADE_BRIDGE=/bridge
+      - DBCHECK_SIDECAR_PULL_TIMEOUT=1800
+      - DBCHECK_SIDECAR_BACKUP=1
+      - DBCHECK_SIDECAR_KEEP_BACKUPS=3
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m
+    depends_on:
+      - dbcheck
+    networks:
+      - dbcheck_net
+
+volumes:
+  dbcheck_data:
+  dbcheck_pro_data:
+  dbcheck_reports:
+  dbcheck_upgrade_bridge:
+
+networks:
+  dbcheck_net:
+    driver: bridge
 ```
+
+</details>
+
+> To pin a version: replace `latest` in `image:` with a `v`-prefixed tag (e.g. `v26.12.20.0`) in **both** services. Pinning means the sidecar keeps using that version and stops following `latest` — keep `latest` if you want web UI "Auto Upgrade" to keep working.
+
+> **No need to run `docker pull` first**: `docker compose pull` automatically fetches both the main image and the `dbcheck-upgrader` sidecar. The standalone `docker pull jackge12345/dbcheck:latest` (or `docker pull ghcr.io/fiyo/dbcheck:latest`) shown in the release notes is redundant — the ghcr pull in particular has no effect, since compose uses the Docker Hub image `jackge12345/dbcheck:latest`. Just run the compose command above.
+
+This single command replaces all the parameters you used to pass manually — **no need** for `-p 5003:5003`, `-v`, or `-e LD_LIBRARY_PATH=...`:
+
+| Written manually before | Configured in compose? |
+| --- | --- |
+| `-p 5003:5003` | ✅ `ports: ["5003:5003"]` |
+| `-v dbcheck_data:/app/data` | ✅ all three named volumes `dbcheck_data` / `dbcheck_pro_data` / `dbcheck_reports` persisted |
+| `-e LD_LIBRARY_PATH=...` | ✅ set automatically by the image entrypoint (both dmPython and dmssl dirs; DM8 works out of the box) |
+| stop/swap image by hand | ✅ a `dbcheck-upgrader` sidecar is started; click "Auto Upgrade" in the UI to back up, pull the new image and rebuild with the original config — data is preserved |
+
+> Image tags carry a `v` prefix (e.g. `v26.12.20.0`). The `latest` tag below is updated automatically by release CI when a tag is pushed — no manual edit needed.
 
 Open:
 
@@ -235,14 +331,20 @@ Please change the password after the first login.
 
 ---
 
-## 🐳 Docker Compose
+## 🐳 Using the image only (no compose)
+
+If you must use a standalone `docker run` (**no online auto-upgrade** in this mode — only the manual steps in the UI), mount all three data volumes and use a `v`-prefixed image tag:
 
 ```bash
-curl -o deploy/docker-compose.yml \
-  https://raw.githubusercontent.com/fiyo/DBCheck/main/deploy/docker-compose.yml
-
-docker compose -f deploy/docker-compose.yml up -d
+docker pull jackge12345/dbcheck:v26.12.20.0
+docker run -d -p 5003:5003 --name dbcheck \
+  -v dbcheck_data:/app/data \
+  -v dbcheck_pro_data:/app/data/pro_data \
+  -v dbcheck_reports:/app/data/reports \
+  jackge12345/dbcheck:v26.12.20.0
 ```
+
+> Tags without the `v` prefix (e.g. `26.12.20.0`) do not exist and will fail to pull. The GHCR image `ghcr.io/fiyo/dbcheck:v26.12.20.0` works too. DM8's `LD_LIBRARY_PATH` is baked into the image — no need to pass `-e`.
 
 > **GBase 8s**
 >
@@ -259,20 +361,18 @@ so the host only needs **kernel ≥ 4.x** — Galaxy Kylin V10 SP3 ships kernel 
 
 ```bash
 uname -m                                      # expect aarch64
-# Version list: https://github.com/fiyo/DBCheck/releases
-VERSION=26.11.13.1
-docker pull jackge12345/dbcheck:$VERSION     # pin an explicit version
-docker run -d -p 5003:5003 \
-  --memory=2g --memory-swap=2g \
-  -v dbcheck_data:/app/data \
-  -v dbcheck_reports:/app/reports \
-  --name raccoonx \
-  jackge12345/dbcheck:$VERSION
+cd deploy && docker compose pull && docker compose up -d   # recommended: multi-arch auto-selects arm64, supports auto-upgrade
 ```
 
-> **Pin an explicit version tag**
+To pin a version (tag **with a `v` prefix**; see the Releases page), edit `deploy/docker-compose.yml` and replace `latest` in `image:` with `v26.12.20.0`, then `docker compose up -d`. Or pull the image directly:
+
+```bash
+docker pull jackge12345/dbcheck:v26.12.20.0
+```
+
+> **Pin a `v`-prefixed version tag**
 >
-> `latest` may still point at an older single-architecture image. If the pull fails with
+> The image is now natively multi-arch (`linux/amd64` + `linux/arm64`), so `latest` works out of the box. If the pull fails with
 > `no matching manifest for linux/arm64`, retry with a pinned version.
 
 **Driver differences on arm64**
@@ -632,6 +732,30 @@ For database types without deep metrics support, RaccoonX can provide TCP-level 
 * Port unreachable
 * Circuit-breaker state
 * Unsupported deep-collection status
+
+---
+
+# 🖥️ Monitoring Dashboard and Digital Twin
+
+The full-screen dashboard is available at **`/monitor-screen`**. It offers three switchable canvas modes:
+
+| Mode | What it shows |
+| ---- | ------------- |
+| Instance matrix | Compact status grid whose column count and per-screen capacity adapt to the available width, with drill-down into connections, slow queries and capacity |
+| Topology | Database-logo cards on a single-bus backbone, status-coloured branches and flow particles |
+| Digital Twin | A 3D campus rendered by a bundled, offline **Three.js r128** build (MIT) — no external network access required |
+
+The selected canvas is remembered in the browser, so the dashboard reopens in the same mode next time. The default camera starts at 0.8× the full-scene radius for a closer first view; the mouse wheel can still zoom out to the whole campus.
+
+### Digital Twin 3D campus
+
+* **33 independent parks** — one per supported database type plus Redis and Redis Cluster; `halodb` and `highgo` each have their own park, and building shapes differ by database type.
+* **Campus layout** — orthogonal road network, ground-level nameplates, perimeter greenery and a central RaccoonX data core. Parks without instances keep a default ground plane and reserved base; active instances are grouped closer to the core.
+* **Readable labels** — screen-space DOM nameplates use real DOM rectangles for collision avoidance and density control, so labels no longer cover buildings. Hovering shows type, name, IP, port, status, QPS, active connections, tablespace usage and a QPS trend line.
+* **Theme aware** — campus, roads, text and nameplates follow the ten dashboard themes; light themes automatically switch to dark text.
+* **Responsive** — when both auxiliary panels on one side are collapsed, that rail shrinks to a 46 px icon strip and the matrix expands; the 3D canvas is repainted after the transition so it never stays at the intermediate width.
+
+The Digital Twin canvas honours the same data-source grouping and access control as the rest of the dashboard.
 
 ---
 
@@ -1174,6 +1298,31 @@ cd dist
 
 ---
 
+# 💾 Runtime Data Directory and Upgrades
+
+All runtime data (instance configs, users and permissions, encryption key, inspection and monitoring history, reports, scheduled jobs, user-defined thresholds, etc.) lives in a single `data/` directory, separate from the application itself, so replacing the distribution on upgrade does not reset it:
+
+| Form | Default data directory |
+| --- | --- |
+| Windows / macOS packaged build | `data/` next to the executable |
+| Docker | `/app/data` inside the image (mount a volume) |
+| Source install | `data/` at the project root |
+
+Set `DBCHECK_DATA_DIR` to pin the data location. **Both forms are accepted** (so mounting a volume directly at `/app/data` does not produce `/app/data/data`):
+
+```bash
+# Point at the data root -> data directory = <root>/data
+export DBCHECK_DATA_DIR=/srv/raccoonx
+
+# Point at the data directory itself (named data, or already containing
+# runtime data files) -> no extra /data is appended
+export DBCHECK_DATA_DIR=/srv/raccoonx/data
+```
+
+On first launch of a packaged build, data left in legacy locations is migrated idempotently: `data/` next to the executable first, then `<exe>/_internal/data` inside the distribution. When both the old and new SLA/monitor history databases exist, rows are merged with primary-key deduplication, the legacy database is kept as `*.migrated_bak`, and the `.monitor_legacy_migration.json` marker prevents double counting. WAL sidecars and threshold configs are preserved as well. Regression scripts: `scripts/verify_pr97_monitor_history_migration.py` and `scripts/verify_issue66_frozen_data_dir.py`.
+
+---
+
 # 🧩 Environment Quick Reference
 
 | Database                           | Python Driver       | Extra Dependencies         |
@@ -1191,6 +1340,68 @@ cd dist
 | OceanBase                          | pymysql             | —                          |
 | Redis / Redis Cluster              | redis-py            | —                          |
 | ClickHouse                         | JDBC                | JDK + JDBC driver          |
+
+---
+
+# 🌐 Reverse Proxy and Sub-path Deployment
+
+RaccoonX can be served under a sub-path such as `https://your.domain/raccoonx/` without changing any Flask route.
+
+**Recommended: configure it inside the app, no environment variables needed.** Open "Online Update → Offline Upgrade & Deployment Guide → Reverse Proxy Sub-path Deployment", enter the prefix (e.g. `/raccoonx`) and save. The page renders an Nginx example that matches your prefix exactly, ready to copy. It takes effect immediately without a restart, and only applies when Nginx sends a matching `X-Forwarded-Prefix` header; direct access on `http://<host>:5003` still works from the root path.
+
+To pin the prefix or override the in-app setting, use an environment variable instead (requires a restart):
+
+```bash
+export DBCHECK_CONTEXT_PATH=/raccoonx
+./dbcheck.exe
+```
+
+Environment variables take precedence over the in-app setting; `APPLICATION_ROOT` and `SCRIPT_NAME` are also accepted, and `DBCHECK_CONTEXT_PATH=/` forces the root path as an escape hatch after a misconfiguration. When no environment variable is set, `DBCHECK_TRUST_XFP=1` can be used to trust `X-Forwarded-Prefix` directly.
+
+Example Nginx configuration — the full annotated version is [`docs/nginx/raccoonx-subpath.conf`](./docs/nginx/raccoonx-subpath.conf):
+
+```nginx
+server {
+    listen 443 ssl http2;
+    server_name your.domain;
+
+    ssl_certificate     /etc/nginx/certs/fullchain.pem;
+    ssl_certificate_key /etc/nginx/certs/privkey.pem;
+    client_max_body_size 100m;
+
+    location = /raccoonx { return 301 /raccoonx/; }
+
+    # The trailing "/" strips /raccoonx before proxying, so Flask still sees /api/... and /static/...
+    location /raccoonx/ {
+        proxy_pass http://127.0.0.1:5003/;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Prefix /raccoonx;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+    }
+
+    # Socket.IO needs its own location with Upgrade headers
+    location /raccoonx/socket.io/ {
+        proxy_pass http://127.0.0.1:5003/socket.io/;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade    $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Prefix /raccoonx;
+        proxy_read_timeout 3600s;
+    }
+}
+```
+
+The trailing slash on `proxy_pass` is what removes the prefix: without it the backend receives `/raccoonx/api/...` and returns 404. On the frontend, a small bootstrap adds the prefix to root-relative `fetch`, `EventSource`, `XMLHttpRequest`, `window.open` and Socket.IO URLs. With the in-app (header-matching) setting the session cookie path stays at the default `/`; with a fixed environment-variable prefix it is set to that prefix. Direct access at `/` stays exactly as before when no context path is configured.
 
 ---
 
@@ -1471,6 +1682,7 @@ Thank you to everyone who has supported RaccoonX through donations, Stars, Issue
 | 2026-11-13 | yunlong          | No.000016 |
 | 2026-11-17 | 东西南北          | No.000017 |
 | 2026-11-18 | C*d          | No.000018 |
+| 2026-12-10 | *维          | No.000019 |
 ---
 
 # 📜 License

@@ -95,12 +95,16 @@ vations (leases) to signal editing intent. Everything is backed by Git for human
 | **16-Screen TUI** | Live operator cockpit for messages, threads, agents, search, reservations, metrics, health, analytics, attachments, archive browsing, and ATC |
 | **Web UI** | Server-rendered `/mail/` routes for human oversight, unified inbox review, search, attachments, and overseer messaging |
 | **Robot Mode** | 19 agent-optimized CLI subcommands with `toon`/`json` output (`md` for thread and message views) for non-interactive workflows |
-| **Git-Backed Archive** | Every message, reservation, and agent profile stored as files in per-project Git repos |
+| **Git-Backed Archive** | One Git repository per storage root, with a directory for each project's messages, reservations and profiles |
 | **Hybrid Search** | Portable releases default to lexical Search V3 through the local Tantivy bridge. Builds with `hybrid` and `AM_SEARCH_SEMANTIC_ENABLED=true` can add semantic candidates through FrankenSearch. |
 | **Pre-Commit Guard** | Git hook that blocks commits touching files reserved by other agents |
 | **Dual-Mode Interface** | MCP server (`mcp-agent-mail`) and operator CLI (`am`) share tools but enforce strict surface separation |
 
 ### Quick Example
+
+Before registering, use `tools/list` to [check the connected server's identity schema](#agent-identities).
+If `register_agent` lacks `return_registration_token`, keep the entire response private
+or stop. Use the returned name in subsequent calls. This example assumes BlueLake.
 
 ```bash
 # Start the server (the installer already configured your detected coding agents;
@@ -111,7 +115,7 @@ am
 
 # Agents coordinate through MCP tools:
 #   ensure_project(human_key="/abs/path")
-#   register_agent(project_key="/abs/path", program="claude-code", model="opus-4.6")
+#   register_agent(project_key="/abs/path", program="claude-code", model="opus-4.6", return_registration_token=false)
 #   file_reservation_paths(project_key="/abs/path", agent_name="BlueLake", paths=["src/**"], ttl_seconds=3600, exclusive=true)
 #   send_message(project_key="/abs/path", sender_name="BlueLake", to=["GreenCastle"], subject="Starting refactor", body_md="Taking src/**", thread_id="FEAT-123")
 #   fetch_inbox(project_key="/abs/path", agent_name="BlueLake")
@@ -135,8 +139,4 @@ Example exchange between two agents coordinating a refactor:
 │ │ GreenCastle -> BlueLake                                 2026-02-16 10:03 │ │
 │ │ Subject: Starting auth refactor                                          │ │
 │ ├──────────────────────────────────────────────────────────────────────────┤ │
-│ │ I'm reserving src/auth/** for the next hour. Can you focus on the API    │ │
-│ │ tests in tests/api/** instead?                                           │ │
-│ │ [ack_required: true]                                                     │ │
-│ └──────────────────────────────────────────────────────────────────────────┘ │
-│                                                  
+│ │ I'm reserving src/auth/** for the nex

@@ -34,7 +34,7 @@ All on **your** server: the health data of a vulnerable person should not live o
 
 | | |
 |---|---|
-| 👥 **Care circle** | One circle per cared-for person, invite by link, fine-grained roles (family, professional, neighbour, read-only). Multi-circle from day one: follow both parents, or link two into a **household** (a couple) with a combined dashboard |
+| 👥 **Care circle** | One circle per cared-for person, invite by link, fine-grained roles (family, nurse, home aide, neighbour, read-only). Multi-circle from day one: follow both parents, or link two into a **household** (a couple) with a combined dashboard |
 | 📔 **Care journal** | The digital liaison book: timestamped entries with photos, real time on every device (WebSocket). The heart of the app |
 | 💊 **Medications** | Treatments and schedules, intake confirmation written to the journal, prescription renewal alerts |
 | 📅 **Shared calendar** | Visits, medical appointments, nurse rounds, recurrences, reminders, iCal export (.ics / webcal) |
@@ -67,7 +67,7 @@ All on **your** server: the health data of a vulnerable person should not live o
 - **Offline-friendly PWA**: works in a nursing-home room with poor signal
 - **Local-first AI**: Ollama on your machine, or your own Anthropic / OpenAI-compatible key, encrypted at rest
 - **Full export** of all circle data, **AGPL-3.0** licensed
-- **French, English and Spanish** interface, keyboard reachable and screen reader friendly
+- **French, English, Spanish and German (Swiss German too)** interface, keyboard reachable and screen reader friendly
 
 ## 🚀 Quick start
 

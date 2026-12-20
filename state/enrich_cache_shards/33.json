@@ -1,11 +1,11 @@
 {
  "questdb/questdb": {
-  "commit_7d": 38,
-  "commit_90d": 189,
-  "rel_ver": "10.2.0",
-  "rel_pub": "2026-11-10",
-  "rel_days": 36,
-  "rel_n90": 2,
+  "commit_7d": 23,
+  "commit_90d": 247,
+  "rel_ver": "10.4.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 175,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "Java": 93,
    "Rust": 4,
@@ -23,11 +23,21 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "10.4.0",
+    "d": "2026-12-18",
+    "n": "You can now add or drop columns and replace a view's query in place, and the view keeps its data ([#8452](https://github.com/questdb/questdb/pull/8452)). Adding a `max_price` column to an hourly view takes two steps:\n- **`CREATE TABLE` after `DROP TABLE`:** Creating a table right after dropping one with the same name no longer fails with \"table already exists\" ([#8859](https://github.com/questdb/questdb/pull/8859)).\n- **Logging on small machines:** Heavy logging no longer stalls the server for seconds on 2-"
+   },
+   {
+    "t": "10.3.0",
+    "d": "2026-12-11",
+    "n": "- **Faster refreshes and late-row repairs:** Live view refreshes run roughly twice as fast with much lower memory usage, and large live views are no longer capped at 2 GiB checkpoints. On anchored daily views, late-arriving data repairs scan 7–16x fewer rows (a late row in a closed day drops from 6.17 s to 132 ms) ([#6939](https://github.com/questdb/questdb/pull/6939)).\n- **Surviving faults and schema changes:** Temporary I/O errors retry with backoff (1.5–60 s) instead of invalidating the view. Live vi"
+   },
    {
     "t": "10.2.0",
     "d": "2026-11-10",
@@ -50,20 +60,22 @@
    }
   ],
   "etag": {
-   "release": "W/\"9366a9ba9069fa6c1b0c78902d3c9aac93f40f026a8922124aac147ef4701705\"",
+   "release": "W/\"51e8d77988fb82dcd231be627a8adac22304f4e1925d5f64159633f390ebccda\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-18",
+   "2026-12-11",
    "2026-11-10",
    "2026-10-22"
   ]
  },
  "graphile/crystal": {
-  "commit_7d": 19,
-  "commit_90d": 401,
-  "rel_ver": "ruru@2.0.4",
-  "rel_pub": "2026-12-01",
-  "rel_days": 15,
+  "commit_7d": 120,
+  "commit_90d": 858,
+  "rel_ver": "ruru-components@2.0.4",
+  "rel_pub": "2026-12-11",
+  "rel_days": 9,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -72,7 +84,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 176,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "TypeScript": 95,
    "PLpgSQL": 3,
@@ -82,67 +94,78 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
    {
-    "t": "ruru@2.0.4",
-    "d": "2026-12-01",
-    "n": "[`49e5db2`](https://github.com/graphile/crystal/commit/49e5db291d69398ac99a6a6165e989de9be2b830)"
+    "t": "ruru-components@2.0.4",
+    "d": "2026-12-11",
+    "n": "[[`9043312`](https://github.com/graphile/crystal/commit/90433121721ae55ddbc58bc0671343b62369aa61),\n[`6290ef9`](https://github.com/graphile/crystal/commit/6290ef93dc25748c5dbc74ec35d6a79fc4f765cd),"
    },
    {
-    "t": "ruru-components@2.0.3",
-    "d": "2026-12-01",
-    "n": "[`49e5db2`](https://github.com/graphile/crystal/commit/49e5db291d69398ac99a6a6165e989de9be2b830)"
+    "t": "postgraphile@5.3.0",
+    "d": "2026-12-11",
+    "n": "smart tag to allow documentation of PostgreSQL function arguments, where N is\n[`cd04dd0`](https://github.com/graphile/crystal/commit/cd04dd095caaefe6477d2db609c421a2407cdd91)\nschema-building memory and registry size significantly in databases where many\nschemas, GRANTs used to choose what to expose, or in databases that use an\n`ltree` type installed into schemas outside the Postgres `search_path`\nThanks [@benjie](https://github.com/benjie)! - Reduces database round trips\nrequest certain database entities be"
    },
    {
-    "t": "postgraphile@5.2.2",
-    "d": "2026-12-01",
-    "n": "[`49e5db2`](https://github.com/graphile/crystal/commit/49e5db291d69398ac99a6a6165e989de9be2b830)\n`false`, `0`, and `\"\"` through to PostgreSQL settings.\n[`b9cd9fd`](https://github.com/graphile/crystal/commit/b9cd9fdc8c052adb6be48e2e25ad576fe97bd1e4)\n[[`49e5db2`](https://github.com/graphile/crystal/commit/49e5db291d69398ac99a6a6165e989de9be2b830),\n[`49e5db2`](https://github.com/graphile/crystal/commit/49e5db291d69398ac99a6a6165e989de9be2b830),\n[`b9cd9fd`](https://github.com/graphile/crystal/commit/b9cd9fdc8c0"
+    "t": "pgl@5.0.3",
+    "d": "2026-12-11",
+    "n": "[`9043312`](https://github.com/graphile/crystal/commit/90433121721ae55ddbc58bc0671343b62369aa61),\n[`6290ef9`](https://github.com/graphile/crystal/commit/6290ef93dc25748c5dbc74ec35d6a79fc4f765cd),\n[`061e748`](https://github.com/graphile/crystal/commit/061e7483703dbde46893577d247ddd38582132d2),\n[`c27629f`](https://github.com/graphile/crystal/commit/c27629ff48ed9fe7e65590f41b6db2898ce31e3e),\n[`cd04dd0`](https://github.com/graphile/crystal/commit/cd04dd095caaefe6477d2db609c421a2407cdd91),\n[`220beb3`](https://gi"
    },
    {
-    "t": "graphile-utils@5.1.1",
-    "d": "2026-12-01",
-    "n": "[`49e5db2`](https://github.com/graphile/crystal/commit/49e5db291d69398ac99a6a6165e989de9be2b830)"
+    "t": "pg-introspection@2.0.0",
+    "d": "2026-12-11",
+    "n": "introspection, whilst also allowing you to introspect more database resources!\nsupplied database query callback, rather than building the query and running\ncollections, including additional PostgreSQL collections such as settings,\ndatabase to just the parts you're interested in, significantly reducing memory\nThanks [@benjie](https://github.com/benjie)! - Reduces database round trips\nrequest certain database entities be included in the introspection results."
    },
    {
-    "t": "graphile-export@1.0.4",
-    "d": "2026-12-01",
-    "n": "[`49e5db2`](https://github.com/graphile/crystal/commit/49e5db291d69398ac99a6a6165e989de9be2b830)"
+    "t": "graphile-utils@5.2.0",
+    "d": "2026-12-11",
+    "n": "callback query builders against a PostgreSQL resource type. Callbacks\nThanks [@benjie](https://github.com/benjie)! - Reduces database round trips\nrequest certain database entities be included in the introspection results.\n[`c27629f`](https://github.com/graphile/crystal/commit/c27629ff48ed9fe7e65590f41b6db2898ce31e3e)\n[`71d38cf`](https://github.com/graphile/crystal/commit/71d38cfba66aae28afbe85192aedeedbac423e91)"
    },
    {
-    "t": "graphile-config@1.1.3",
-    "d": "2026-12-01",
-    "n": "### Patch Changes\n\n- [#3298](https://github.com/graphile/crystal/pull/3298)\n  [`830c26c`](https://github.com/graphile/crystal/commit/830c26c31655e10ed1e4a6c5f84df1d0156ae729)\n  Thanks [@benjie](https://github.com/benjie)! - Stricter handling of falsy\n  values."
+    "t": "graphile-export@1.1.0",
+    "d": "2026-12-11",
+    "n": "### Minor Changes\n\n- [#3249](https://github.com/graphile/crystal/pull/3249)\n  [`20946f9`](https://github.com/graphile/crystal/commit/20946f936f4ff38ae3ac9048159eecd07e68ba3c)\n  Thanks [@Dodobibi](https://github.com/Dodobibi),\n  [@benjie](https://github.com/benjie)! - Add\n  `dangerouslyDisableConsistencyChecks` option to `exportSchema` (default\n  `false`). Set it to `true` to skip the sanity check that runs after the file\n  is written. This check can often take longer than the export itself; however\n  disabl"
    },
    {
-    "t": "graphile-build@5.2.1",
-    "d": "2026-12-01",
-    "n": "[`49e5db2`](https://github.com/graphile/crystal/commit/49e5db291d69398ac99a6a6165e989de9be2b830)"
+    "t": "graphile-build@5.2.2",
+    "d": "2026-12-11",
+    "n": "[`220beb3`](https://github.com/graphile/crystal/commit/220beb352c94e84681b74603a0706d5db4e64609)"
    },
    {
-    "t": "graphile-build-pg@5.2.2",
-    "d": "2026-12-01",
-    "n": "[`49e5db2`](https://github.com/graphile/crystal/commit/49e5db291d69398ac99a6a6165e989de9be2b830)"
+    "t": "graphile-build-pg@5.3.0",
+    "d": "2026-12-11",
+    "n": "smart tag to allow documentation of PostgreSQL function arguments, where N is\n[`cd04dd0`](https://github.com/graphile/crystal/commit/cd04dd095caaefe6477d2db609c421a2407cdd91)\nschema-building memory and registry size significantly in databases where many\nschemas, GRANTs used to choose what to expose, or in databases that use an\n`ltree` type installed into schemas outside the Postgres `search_path`\nThanks [@benjie](https://github.com/benjie)! - Reduces database round trips\n[`061e748`](https://github.com/graph"
    },
    {
-    "t": "grafserv@1.0.4",
-    "d": "2026-12-01",
-    "n": "[[`49e5db2`](https://github.com/graphile/crystal/commit/49e5db291d69398ac99a6a6165e989de9be2b830),\n[`49e5db2`](https://github.com/graphile/crystal/commit/49e5db291d69398ac99a6a6165e989de9be2b830)]:"
+    "t": "grafast@1.3.0",
+    "d": "2026-12-11",
+    "n": "[`9043312`](https://github.com/graphile/crystal/commit/90433121721ae55ddbc58bc0671343b62369aa61)\n[`6290ef9`](https://github.com/graphile/crystal/commit/6290ef93dc25748c5dbc74ec35d6a79fc4f765cd)"
    },
    {
-    "t": "grafast@1.2.2",
-    "d": "2026-12-01",
-    "n": "### Patch Changes\n\n- [#3298](https://github.com/graphile/crystal/pull/3298)\n  [`830c26c`](https://github.com/graphile/crystal/commit/830c26c31655e10ed1e4a6c5f84df1d0156ae729)\n  Thanks [@benjie](https://github.com/benjie)! - Preserve argument defaults of\n  `0`, `false`, `\"\"`, and `null` when an argument or its variable is omitted.\n\n  Preserve explicit `null` argument defaults declared with `extendSchema`.\n\n- [#3298](https://github.com/graphile/crystal/pull/3298)\n  [`830c26c`](https://github.com/graphile/crys"
+    "t": "@dataplan/pg@1.3.0",
+    "d": "2026-12-11",
+    "n": "[`9043312`](https://github.com/graphile/crystal/commit/90433121721ae55ddbc58bc0671343b62369aa61)\nsmart tag to allow documentation of PostgreSQL function arguments, where N is\n[`c27629f`](https://github.com/graphile/crystal/commit/c27629ff48ed9fe7e65590f41b6db2898ce31e3e)\n[[`9043312`](https://github.com/graphile/crystal/commit/90433121721ae55ddbc58bc0671343b62369aa61),\n[`6290ef9`](https://github.com/graphile/crystal/commit/6290ef93dc25748c5dbc74ec35d6a79fc4f765cd),"
    }
   ],
   "etag": {
-   "release": "W/\"c687975f2761da6b20b31e45c5017031abd33d42caeaee264938cc7b09ffb802\"",
+   "release": "W/\"5b2ef2c75e8641359c168df79e332a59086a157f0acefd56e46f2936cd9bc87d\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-11",
+   "2026-12-06",
    "2026-12-01",
    "2026-12-01",
    "2026-12-01",
@@ -161,17 +184,6 @@
    "2026-11-02",
    "2026-10-30",
    "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
    "2026-10-30"
   ]
  },
@@ -180,7 +192,7 @@
   "commit_90d": 0,
   "rel_ver": "v1.0",
   "rel_pub": "2014-03-01",
-  "rel_days": 4673,
+  "rel_days": 4677,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -209,7 +221,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.4.0",
   "rel_pub": "2022-10-27",
-  "rel_days": 1511,
+  "rel_days": 1515,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -252,7 +264,7 @@
   "commit_7d": 0,
   "rel_ver": "v2026.10.100",
   "rel_pub": "2026-09-02",
-  "rel_days": 105,
+  "rel_days": 109,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -275,7 +287,7 @@
   "commit_7d": 0,
   "rel_ver": "0.12.0",
   "rel_pub": "2019-10-05",
-  "rel_days": 2629,
+  "rel_days": 2633,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -294,12 +306,12 @@
   "enriched_at": "20260927"
  },
  "nikita-volkov/hasql": {
-  "commit_90d": 2,
+  "commit_90d": 9,
   "commit_7d": 0,
-  "rel_ver": "v2.1.0.0",
-  "rel_pub": "2026-11-26",
-  "rel_days": 20,
-  "rel_n90": 1,
+  "rel_ver": "v2.2.0.0",
+  "rel_pub": "2026-12-04",
+  "rel_days": 16,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -310,18 +322,24 @@
   "lang": {
    "Haskell": 100
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"0582a31b76970d91daac69bba91ff6313ddda8ce9ca47fd3f71a6088b7a7abdf\""
+   "release": "W/\"847bbb1729e7177d77a3947233b79a122af4bbc2aafab6eadf1dcf2517c8af51\""
   },
   "rel_dates": [
+   "2026-12-04",
    "2026-11-26"
   ],
   "rel_notes": [
+   {
+    "t": "v2.2.0.0",
+    "d": "2026-12-04",
+    "n": "## Breaking\n\n- `ConnectionUseError` now carries a structured `ConnectionError` instead of a plain `Text`:\n\n  - `LocalConnectionError` - the driver observed the connection's death locally: a dropped socket, a bare EOF, a request `libpq` refused to send. Carries human-readable details; `toSqlState` reports `Nothing`.\n  - `ServerConnectionError` - the server announced the failure with a genuine error report before the connection died (e.g. a `FATAL` with SQLSTATE `57P01` in response to `pg_terminate_backend`)."
+   },
    {
     "t": "v2.1.0.0",
     "d": "2026-11-26",
@@ -334,7 +352,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.3.0",
   "rel_pub": "2024-06-21",
-  "rel_days": 908,
+  "rel_days": 912,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -346,14 +364,14 @@
   "lang": {
    "Rust": 100
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261220",
   "etag": {
-   "release": "W/\"758a277c2c7f13cd63561ad4bdaa6a1a3b83b45df828480072bce04acdbe71d6\""
+   "release": "W/\"e27a3c9c9aaa15ac894162f45d1142ac51fe514c1d8a0bce25e8b997d27c9c9e\""
   },
   "rel_dates": [],
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206"
+   "commit": "20261220",
+   "release": "20261220"
   }
  },
  "vinson-lee01/ops-engineering-roadmap": {
@@ -478,7 +496,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.1",
   "rel_pub": "2020-11-25",
-  "rel_days": 2212,
+  "rel_days": 2216,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -501,7 +519,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.4.0",
   "rel_pub": "2023-03-23",
-  "rel_days": 1364,
+  "rel_days": 1368,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -522,7 +540,7 @@
   "commit_7d": 0,
   "rel_ver": "1.4.0-stable",
   "rel_pub": "2026-05-09",
-  "rel_days": 221,
+  "rel_days": 225,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -584,7 +602,7 @@
  "oracle-actions/setup-java": {
   "rel_ver": "v1.5.0",
   "rel_pub": "2025-09-19",
-  "rel_days": 453,
+  "rel_days": 457,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -601,7 +619,7 @@
  "jayralencar/sqlite-sync.js": {
   "rel_ver": "v0.3.8",
   "rel_pub": "2018-04-18",
-  "rel_days": 3164,
+  "rel_days": 3168,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -618,7 +636,7 @@
  "fiatjaf/summadb": {
   "rel_ver": "0.0.1",
   "rel_pub": "2017-03-27",
-  "rel_days": 3551,
+  "rel_days": 3555,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -664,7 +682,7 @@
  "Fozikio/cortex-engine": {
   "rel_ver": "v1.9.1",
   "rel_pub": "2026-09-18",
-  "rel_days": 89,
+  "rel_days": 93,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -685,7 +703,7 @@
  "as247/wp-eloquent": {
   "rel_ver": "v2.1.9",
   "rel_pub": "2023-11-21",
-  "rel_days": 1121,
+  "rel_days": 1125,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -732,7 +750,7 @@
  "anaglebushka/datu-core": {
   "rel_ver": "0.0.3",
   "rel_pub": "2025-09-14",
-  "rel_days": 458,
+  "rel_days": 462,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -770,7 +788,7 @@
  "Vasiliy-Makogon/PHP-MySQL-Class": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2023-09-16",
-  "rel_days": 1187,
+  "rel_days": 1191,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -804,7 +822,7 @@
  "pinecone-io/pinecone-datasets": {
   "rel_ver": "1.0.2",
   "rel_pub": "2025-03-14",
-  "rel_days": 642,
+  "rel_days": 646,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -915,7 +933,7 @@
  "yzxingtu2026/novusai-saas": {
   "rel_ver": "v0.1.11",
   "rel_pub": "2026-06-21",
-  "rel_days": 178,
+  "rel_days": 182,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -936,7 +954,7 @@
  "The-Best-Codes/codequill": {
   "rel_ver": "v2.0.9",
   "rel_pub": "2026-02-02",
-  "rel_days": 317,
+  "rel_days": 321,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -983,7 +1001,7 @@
  "AlexWinder/address-book": {
   "rel_ver": "v1.0.6",
   "rel_pub": "2025-03-28",
-  "rel_days": 628,
+  "rel_days": 632,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1002,7 +1020,7 @@
  "theavicaster/spookify": {
   "rel_ver": "0.0.1",
   "rel_pub": "2020-11-18",
-  "rel_days": 2219,
+  "rel_days": 2223,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1131,7 +1149,7 @@
  "MohawkTSDB/mohawk": {
   "rel_ver": "0.33.3",
   "rel_pub": "2018-06-26",
-  "rel_days": 3095,
+  "rel_days": 3099,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1193,7 +1211,7 @@
  "nuuskamummu/Sqlite3_partitioner": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-08-18",
-  "rel_days": 120,
+  "rel_days": 124,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1238,7 +1256,7 @@
  "Philhil/DienstplanDLRG": {
   "rel_ver": "2026.1",
   "rel_pub": "2026-02-07",
-  "rel_days": 312,
+  "rel_days": 316,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1419,7 +1437,7 @@
  "wolffe/hound": {
   "rel_ver": "v0.8.4-beta",
   "rel_pub": "2018-07-03",
-  "rel_days": 3088,
+  "rel_days": 3092,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1439,7 +1457,7 @@
  "B1NARY-GR0UP/originium": {
   "rel_ver": "v0.2.1",
   "rel_pub": "2025-04-28",
-  "rel_days": 597,
+  "rel_days": 601,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1538,7 +1556,7 @@
  "AKlaus/DbSample": {
   "rel_ver": "v4.0",
   "rel_pub": "2024-12-29",
-  "rel_days": 717,
+  "rel_days": 721,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1576,7 +1594,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0",
   "rel_pub": "2026-08-30",
-  "rel_days": 108,
+  "rel_days": 112,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1601,7 +1619,7 @@
  "Gemma41/Onchain-Accounting": {
   "rel_ver": "Onchain-Accounting",
   "rel_pub": "2026-09-25",
-  "rel_days": 82,
+  "rel_days": 86,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1626,7 +1644,7 @@
  "sebastienrousseau/pain001": {
   "rel_ver": "v0.0.72",
   "rel_pub": "2026-09-28",
-  "rel_days": 79,
+  "rel_days": 83,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1715,7 +1733,7 @@
  "phpfui/ORM": {
   "rel_ver": "V3.0.7",
   "rel_pub": "2026-07-14",
-  "rel_days": 155,
+  "rel_days": 159,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1871,14 +1889,18 @@
    "Dockerfile": 2,
    "HTML": 2
   },
-  "enriched_at": "20260930",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20260930",
-   "release": "20260930",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20260930",
    "contrib": "20260930",
    "lang": "20260930"
-  }
+  },
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_dates": []
  },
  "ApsaraDB/PolarDB-Supabase-Skill": {
   "commit_90d": 0,
@@ -2288,7 +2310,7 @@
  "pepperonas/token-tracker": {
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-10-01",
-  "rel_days": 76,
+  "rel_days": 80,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -2545,7 +2567,7 @@
  "0xataru/dfox": {
   "rel_ver": "v0.3.3",
   "rel_pub": "2026-10-16",
-  "rel_days": 61,
+  "rel_days": 65,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -2570,7 +2592,7 @@
  "shubhesh07/db-connect": {
   "rel_ver": "v3.7.1",
   "rel_pub": "2026-10-19",
-  "rel_days": 58,
+  "rel_days": 62,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2658,7 +2680,7 @@
  "Wolfram33/winpacho": {
   "rel_ver": "v2.2.1",
   "rel_pub": "2026-11-02",
-  "rel_days": 44,
+  "rel_days": 48,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2829,7 +2851,7 @@
   },
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-11-14",
-  "rel_days": 32,
+  "rel_days": 36,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -2949,7 +2971,7 @@
   },
   "rel_ver": "v1.0",
   "rel_pub": "2026-11-18",
-  "rel_days": 28,
+  "rel_days": 32,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3111,7 +3133,7 @@
   },
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 14,
+  "rel_days": 18,
   "rel_n90": 14,
   "rel_pre": false,
   "rel_none": false,
@@ -3264,5 +3286,523 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "devot-notes/devot": {
+  "etag": {
+   "release": "W/\"f519a180e8f6e2620dfb6dd88d243a10247bbaa88d88245a792591900bbd2ee2\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.1.21",
+  "rel_pub": "2026-12-13",
+  "rel_days": 7,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-13",
+   "2026-12-08",
+   "2026-12-07",
+   "2026-12-04",
+   "2026-12-02",
+   "2026-10-18"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.1.21",
+    "d": "2026-12-13",
+    "n": "- #1307 Attach PDFs to notes, preview them in the note, search their text and export them with the note\n- #1309 Lock Devot when you leave it and unlock it with Touch ID or Face ID on Mac and iPhone; while locked, windows, save and export panels, deep links and speech stay closed\n- #1308 Connect the browser Clipper when you install it, with one confirmation in Devot\n- #1292 Long note titles wrap onto several lines on the Mac, in the main window and in separate note windows\n- #1293 A completed to-do is struck"
+   },
+   {
+    "t": "v1.1.19",
+    "d": "2026-12-08",
+    "n": "- Reading width: choose Moderate, Wide, or Full in Settings, or set a per-note width in Note Info (and YAML front matter); code blocks, wide tables, diagrams, and images expand cleanly into a wider breakout band\n- Privacy Mode and safer defaults: remote images, remote video embeds, and automatic iCloud vault join are now off by default, with a Privacy Mode preset in Settings > General and a per-note Load images banner in Preview\n- Removed remote crash reporting so Devot sends no crash reports or telemetry; "
+   },
+   {
+    "t": "v1.1.18",
+    "d": "2026-12-07",
+    "n": "- #1093 On iPhone, opening the Scan or Transcribe menu no longer raises the keyboard over it\n- #1186 Dates stay formatted correctly after a time zone change\n- #1257 Preview shows the body of a note whose front matter closes with ...\n- #1245 Preview links to headings that start with \"User Content\" scroll to the heading\n- #1246 Tasks inside indented code blocks no longer count toward a note's task progress\n- #1247 The outline shows Setext (underlined) headings\n- #1252 Backups taken in the same minute show dis"
+   },
+   {
+    "t": "v1.1.17",
+    "d": "2026-12-04",
+    "n": "- HTML documents: a note that is a whole HTML page shows as that page, in a sandbox with no network\n- Revise a selection in a note or an HTML page, and send it back to the Claude Code conversation that wrote it, to your AI provider, or copy it as a prompt\n- Devot finds the Claude Code that comes with the Claude desktop app\n- HTML pages stay readable in dark appearance"
+   },
+   {
+    "t": "v1.1.16",
+    "d": "2026-12-02",
+    "n": "- #1220 Open Devot from Grok Bot shows the consent window instead of freezing Devot, and devot://capture links open quick capture"
+   },
+   {
+    "t": "updater",
+    "d": "2026-10-18",
+    "n": "The update feed Devot reads. Do not delete."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 66,
+   "Rust": 21,
+   "Swift": 9,
+   "CSS": 2,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "comicchang/xpeng-mate": {
+  "etag": {
+   "release": "W/\"ccd4a4d798d1033d121af66680c598cef9e62478e5a46813a25df2de07f6e75f\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 7,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-13"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.4.0",
+    "d": "2026-12-13",
+    "n": "**Full Changelog**: https://github.com/comicchang/xpeng-mate/commits/v0.4.0"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Dockerfile": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "SourceAstra/mica": {
+  "etag": {
+   "release": "W/\"d884db1a1b426c8a412d9a6ee0bbfd0676e5e2c2b5813ad8cf48ece36da7c63c\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.1.11",
+  "rel_pub": "2026-12-16",
+  "rel_days": 4,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-16",
+   "2026-12-12",
+   "2026-12-11",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-09",
+   "2026-12-08",
+   "2026-12-07",
+   "2026-12-06",
+   "2026-12-05",
+   "2026-12-05"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.1.11",
+    "d": "2026-12-16",
+    "n": "# Mica v0.1.11 发布说明\n\n> 发布日期：2026-12-16　\n\n\n## 更新内容\n\n- **迈向零配置**：设置页全面化简，装好即用、默认即合理；想调的项目前置，页面直调\n- **智库专题研究**：为每个专题设立主动情报雷达——跨公开检索追索一手增量证据、核实后入库，重点追踪加权每日信号流，随时生成简报或带证据撰写报告\n- **创作台选题库两区**：备选区沉淀高价值选题、临时区随手记，精选星标置"
+   },
+   {
+    "t": "v0.1.10",
+    "d": "2026-12-12",
+    "n": "# Mica v0.1.10 发布说明\n\n> 发布日期：2026-12-12\n\n## 更新内容\n\n- **信源全面升级·精粹国内信源**：AI 工程、财经 A 股、法律实务、政策产业 4 个官方样板包，实时探针验真、开箱即用\n- **知识包一键分享**：脱敏导出（.toml 扩展包 / .json / OPML 订阅表），文件、链接、粘贴均可导入；导入前自动「试采体检」；已装包升级、卸载，锁定来源永不覆盖\n- **筛选更准更省**：财经不再误杀，各领域自"
+   },
+   {
+    "t": "v0.1.9",
+    "d": "2026-12-11",
+    "n": "# Mica v0.1.9 发布说明\n\n> 发布日期：2026-12-12　      \n\n## 更新内容\n\n- **手机连接全面升级**：新增飞书、个人微信、企业微信、钉钉扫码即连、自动绑定；手机随手投喂知识进智库，随时随地问答取用，不错过任何有价值的东西\n- **阅读工作台更顺手**：原文、伴读、笔记一屏连贯，阅读感受更好\n- **页面布局焕然一新**：外壳、收件箱、发现页重排，信号自动带封面；全局字号六档可调\n- **"
+   },
+   {
+    "t": "v0.1.8",
+    "d": "2026-12-10",
+    "n": "# Mica v0.1.8 发布说明\n\n> 发布日期：2026-12-10　|　本文件是 GitHub / Gitee Release 正文，也是 CHANGELOG 与关于页更新卡的唯一事实源（release_sync.sh 派生）\n\n## 更新内容\n\n- **手机连接 v0.2**：新增「内置大模型能力」开关——关闭后公众号文章、链接与纯文本 0 Token 直进收件箱；伴读已有结果直接返回；飞书/微信卡片更精简，公开 PDF 支持双向直传\n- **筛选长跑更稳**：大批萃取不再中途误停；每"
+   },
+   {
+    "t": "v0.1.7",
+    "d": "2026-12-10",
+    "n": "# Mica v0.1.7 发布说明\n\n> 发布日期：2026-12-10　|　本文件是 GitHub / Gitee Release 正文，也是 CHANGELOG 与关于页更新卡的唯一事实源（release_sync.sh 派生）\n\n## 更新内容\n\n- **睡梦调优上线**：品味抽屉新增「睡梦调优」页签——基于近 7/14 天反馈与拦截统计，自动产出排除词增补、检索词改写、低价值信源屏蔽三类建议，预演→应用→差量撤销，应用后自动重建简报\n- **跨域误杀修复**：归属未判"
+   },
+   {
+    "t": "v0.1.6",
+    "d": "2026-12-09",
+    "n": "# Mica v0.1.6 发布说明\n\n> 发布日期：2026-12-09\n\n## 更新内容\n\n- **方向命中更准**：词形与复合词变体、双语别名、背景从句分辨，不再因表述差异漏判方向\n- **睡梦证据从严**：只采信能逐字校验的原文引文，并列指标与对比关系逐一核验，杜绝失真证据带偏口味\n- **睡梦规则修复**：中文句切分修正、「太浅」误扣移除\n- **PDF 原件内嵌**：智库 PDF 直接在伴读页内嵌查看原件，也可新标签页打"
+   },
+   {
+    "t": "v0.1.5",
+    "d": "2026-12-08",
+    "n": "# Mica v0.1.5 发布说明\n\n> 发布日期：2026-12-08\n\n## 更新内容\n\n- **网页收藏即原件**：网页快照内嵌原文页，全文 / 摘录分级\n- **伴读提示词内置**：用户原文逐字进内置层，前端零提示词\n- **睡梦协议重写**：回执只认规则，按证据判重\n- **发现页升级**：待筛 / 精选计数、「没兴趣改」为「没用」、优先未评价、显示伴读核心观点、已收入显智库专题名\n- **验收修复一轮**：RSS 实质更新与采集"
+   },
+   {
+    "t": "v0.1.3",
+    "d": "2026-12-07",
+    "n": "# Mica v0.1.3 发布说明\n\n> 发布日期：2026-12-07　|　本文件是 GitHub / Gitee Release 正文，也是 CHANGELOG 与关于页更新卡的唯一事实源（release_sync.sh 派生）\n\n## 亮点\n\n- 排序进入「可归因、可验证」阶段：方向级排序权重 + 正负证据分离 + 全链路可注入时钟\n- 模型调度全面策略化：每个应用可选「主备 / 模型池」两种调度，睡梦复盘升格为独立应用池并具备完整故障切换\n- 模型接入零配置：思考档"
+   },
+   {
+    "t": "v0.1.2",
+    "d": "2026-12-06",
+    "n": "# Mica v0.1.2 发布说明\n\n> 发布日期：2026-12-06　|　本文件是 GitHub / Gitee Release 正文，也是 CHANGELOG 与关于页更新卡的唯一事实源（release_sync.sh 派生）\n\n## 更新说明\n\n- 安全加固：MCP 检索/证据/核验全部入口执行私有资料可见性边界，私有知识库接外部模型客户端不再越权出站\n- 首次引导改为显式授权开启自动 AI 筛选；未配置模型不隐性扣费，并明确提示待筛选原因\n- 手动筛选改异步后台执"
+   },
+   {
+    "t": "v0.1.1",
+    "d": "2026-12-05",
+    "n": "# Mica v0.1.1 发布说明\n\n> 发布日期：2026-12-05　|　本文件是 GitHub / Gitee Release 正文，也是 CHANGELOG 与关于页更新卡的唯一事实源（release_sync.sh 派生）\n\n## 更新说明\n\n- 修复「检查更新」在带代理环境下不可用：版本清单国内直连获取，不受终端代理影响，失败时给出具体原因\n- 清理安装包中的构建机路径残留（zip 条目名与内嵌依赖脚本）\n- 发布流程加固：公开线版本一致性守卫与 --dry-run 真"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 70,
+   "TypeScript": 22,
+   "CSS": 5,
+   "Shell": 1,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "sudiptacmd/kaleidb": {
+  "etag": {
+   "release": "W/\"74c676af1072c91cf0cdf3d45cea0f7e6eaddb86e339e7045768130133bae585\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 18,
+  "rel_n90": 2,
+  "rel_pre": true,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-02",
+   "2026-12-02"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.1.0",
+    "d": "2026-12-02",
+    "n": "**Windows**: `scoop bucket add kaleidb https://github.com/sudiptacmd/kaleidb` then `scoop install kaleidb`, or run the `-setup.exe`. If SmartScreen appears, choose More info, then Run anyway.\nKaleidb is a fast, lightweight database viewer with a built-in MCP server.\n**macOS**: `brew tap sudiptacmd/kaleidb https://github.com/sudiptacmd/kaleidb && brew install --cask kaleidb`, or download the `.dmg` (Apple silicon: `aarch64`, Intel: `x64`) and drag Kaleidb to Applications. On first launch right-click the app "
+   },
+   {
+    "t": "updater",
+    "d": "2026-12-02",
+    "n": "Machine-read by the in-app updater: latest.json always describes the newest Kaleidb release. There is nothing to install from this page; see the versioned releases instead."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 36,
+   "Svelte": 30,
+   "TypeScript": 24,
+   "Astro": 3,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "SEGARK-oficial/segark-edr": {
+  "etag": {
+   "release": "W/\"ea11f374268056844b9abd6c20c9283ee629c9822dc5ee0384401d3fce0088c2\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.6.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 13,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-19",
+   "2026-12-19",
+   "2026-12-18",
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-12",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-08",
+   "2026-12-05",
+   "2026-12-05",
+   "2026-12-04",
+   "2026-12-03"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.6.0",
+    "d": "2026-12-19",
+    "n": "ghcr.io/segark-oficial/segark-edr-backend:1.6.0@sha256:43122150d4f94ec6dbe83331d5bc4ad2de4f2bac90ca88f1a7ec9d2a9fe9072c"
+   },
+   {
+    "t": "v1.5.2",
+    "d": "2026-12-19",
+    "n": "### Added\n\n- Quarantine: \"Restaurar e permitir\" returns a false positive to its place and allows its SHA-256 on the device, on a\n  device group or (administrators only) on the whole organization, with an optional expiry, a reason and an audit\n  trail. The allow entry goes in the signed exclusion policy of every device in its scope and shows up on the\n  Reputação page; the agent's vault rescan releases the file, so it does not come back to quarantine (migration 0077;\n  Linux agents; the Windows agent does "
+   },
+   {
+    "t": "v1.5.1",
+    "d": "2026-12-18",
+    "n": "alert of the `disk_encryption` category; the fix (`bcdboot C:\\Windows`, then the agent arms on the next cycle) is in"
+   },
+   {
+    "t": "v1.5.0",
+    "d": "2026-12-17",
+    "n": "(proven on real kernels: Ubuntu 20.04 to 26.04, Debian 12, openSUSE 15.6, Oracle 9, Rocky 8).\nghcr.io/segark-oficial/segark-edr-backend:1.5.0@sha256:8343945aa0325c70935f7d3fee3a29118cbb47e82db4ad208c7e3b3034a211af"
+   },
+   {
+    "t": "v1.4.0",
+    "d": "2026-12-16",
+    "n": "### Added\n\n- Network blocking by IOC (agent contract `docs/contratos/bloqueio-rede.md`; `docs/features/bloqueio-de-rede.md`): new\n  policy type \"Bloqueio de rede\" (`network_block`, migration 0074) with addresses and domains to block, networks that\n  are never blocked and the limits of the blocks the detections ask for. Off by default. The signed chunk reaches only\n  agents that announce `network_block`; the signer vendors the agent's `sensor_wire` from its `main` (`c49a689`) and validates it\n  with the agen"
+   },
+   {
+    "t": "v1.3.1",
+    "d": "2026-12-12",
+    "n": "- \"Fontes de log com falha\" no longer counts the wtmpdb source on hosts that do not have it (every Ubuntu 24.04 and\n(`/var/lib/wtmpdb`); before, those hosts collected no login history.\n- Login collection per distribution: Oracle Linux, RHEL, Rocky, Alma and Fedora (`/var/log/secure` readable only by\nmount table, not its own sandboxed one. Rules over paths outside the root file system (`/run`, `/boot`, a\nghcr.io/segark-oficial/segark-edr-console:1.3.1@sha256:92ccfbcb4d05a1e617338986b6b0391d3f4b6d3b3546f99306"
+   },
+   {
+    "t": "v1.3.0",
+    "d": "2026-12-10",
+    "n": "### Added\n\n- \"USB e periféricos\" ([docs/features/politicas-de-controle.md](docs/features/politicas-de-controle.md) §3.1): the\n  peripherals the hosts saw (Windows and Linux device control events), with totals that filter the list, the events,\n  and \"Definir acesso\" (allow, read-only or block; this unit by serial or the whole model; an optional expiry), which\n  writes the exception into the device_control policy in force on the host as a new published version (the second\n  administrator's approval applies;"
+   },
+   {
+    "t": "v1.2.0",
+    "d": "2026-12-10",
+    "n": "### Fixed\n\n- Ransomware \"contido\" only with a confirmed kill ([docs/features/ransomguard.md](docs/features/ransomguard.md) §2.1):\n  `result=contain` is the agent's request; the alert's state (detected, containment failed/partial, contained, rolled\n  back, partially rolled back, irreversible) is assessed from the sensor's kill report, the on-access response and the\n  group's activity afterwards, with the reasons. Failed or partial containment and irreversible damage are critical, and\n  an active response th"
+   },
+   {
+    "t": "v1.1.0",
+    "d": "2026-12-08",
+    "n": "hour, never opening a case); every event stays searchable in the data lake (ClickHouse migration `0018`).\nghcr.io/segark-oficial/segark-edr-backend:1.1.0@sha256:be0fad4bc604352af0e2da0a095296dc3fa7b7fdb7acde2a6248c3e5c4cf22de"
+   },
+   {
+    "t": "v1.0.3",
+    "d": "2026-12-05",
+    "n": "ghcr.io/segark-oficial/segark-edr-backend:1.0.3@sha256:38e2677d3f08169a256ab5367a55ab2b80e0fcd6e58f29db94738b5371ec8a24"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 62,
+   "TypeScript": 35,
+   "CSS": 2,
+   "Shell": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "sinaVaelii/matrix": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "HTML": 62,
+   "Go": 37,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "liuhaodongliu990-cmyk/Multi-Harness": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 62,
+   "JavaScript": 24,
+   "CSS": 10,
+   "HTML": 3
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Pothireddyk07/inventory-management-system": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 62,
+   "HTML": 38
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "wublabdubdub/cndbgo": {
+  "commit_90d": 5,
+  "commit_7d": 5,
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 66,
+   "Python": 21,
+   "HTML": 10,
+   "Shell": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "entityInBlack/testimonial-saas": {
+  "commit_90d": 40,
+  "commit_7d": 1,
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "PHP": 73,
+   "Blade": 24,
+   "JavaScript": 2,
+   "HTML": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "shauryaprataps703-del/railmate": {
+  "commit_90d": 27,
+  "commit_7d": 27,
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

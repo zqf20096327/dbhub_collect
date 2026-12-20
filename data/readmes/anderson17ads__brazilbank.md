@@ -1,5 +1,7 @@
 # Brazil Bank
 
+[![CI](https://github.com/anderson17ads/brazilbank/actions/workflows/ci.yml/badge.svg)](https://github.com/anderson17ads/brazilbank/actions/workflows/ci.yml)
+
 **Brazil Bank** is a banking application built with **Java 8** and **Spring Boot**, following the **Hexagonal Architecture (Ports and Adapters)** approach.  
 The goal of this project is to provide a clean, maintainable, and scalable design where business rules are completely decoupled from frameworks and external dependencies.
 
@@ -9,6 +11,13 @@ The goal of this project is to provide a clean, maintainable, and scalable desig
 - Account domain with business rules separated in services
 - REST API built with Spring Boot
 - PostgreSQL integration using Spring Data JPA
+- Login with hashed passwords and signed tokens (JWT); each customer only reaches their own data
+- Password change confirmed by the current password, under the same attempt limit as the login
+- Asynchronous transfer notifications with RabbitMQ and the transactional outbox pattern
+- Daily savings yield paid by a Spring Batch job, in chunks, restartable from where it stopped
+- Nightly cleanup job that deletes old rows in small batches (sent outbox events, inactive login attempts, job history)
+- Alerts sent by e-mail with Alertmanager, routed by severity (critical to on-call every hour, warning to the team)
+- Distributed tracing with OpenTelemetry and Jaeger: one trace follows a transfer from the HTTP request to the notification, across the outbox and RabbitMQ
 - Domain-driven approach with `entities`, `value objects`, and `enums`
 - Decoupled infrastructure layer for persistence and external adapters
 - Lombok to reduce boilerplate code
@@ -20,8 +29,18 @@ The goal of this project is to provide a clean, maintainable, and scalable desig
 - **Spring Boot 2.7.x**
 - **Spring Data JPA**
 - **PostgreSQL**
+- **RabbitMQ**
+- **Spring Batch** (batch processing)
 - **Lombok**
+- **springdoc-openapi** (Swagger UI)
 - **Gradle**
+- **JUnit 5**, **Mockito** and **Testcontainers**
+- **Spring Boot Actuator** and **Micrometer** (health and metrics)
+- **Prometheus**, **Grafana** and **Alertmanager** (dashboards, alerts and alert e-mails)
+- **Logback** with **logstash-logback-encoder** (JSON logs)
+- **OpenTelemetry** Java agent and **Jaeger** (tracing)
+- **Docker** (image of the API)
+- **GitHub Actions** (CI)
 
 ---
 
@@ -33,14 +52,25 @@ git clone https://github.com/your-username/brazilbank.git
 cd brazilbank
 ```
 
-### 2. Run PostgreSQL with Docker
-The database is managed via **Docker Compose**.  
-All configuration values are stored in the `.env` file at the project root.
+### 2. Configure environment variables
+Copy the example file and adjust the values (the `.env` file is not versioned):
+```bash
+cp .env.example .env
+```
+`JWT_SECRET` is required: it is the key that signs the login tokens, and the application does not start without it.
+Generate your own and paste it in the `.env` file:
+```bash
+openssl rand -base64 32
+```
 
-Start the container:
+### 3. Run PostgreSQL and RabbitMQ with Docker
+Both are managed via **Docker Compose**, which reads its values from the `.env` file.
+
+Start the containers:
 ```bash
 docker-compose up -d
 ```
+The RabbitMQ management page is at <http://localhost:15672> (user and password `guest`, unless changed in `.env`).
 
 ---
 
@@ -52,9 +82,247 @@ docker-compose up -d
 
 Or using IntelliJ, just run the `BrazilbankApplication` class.
 
+### Or run everything with Docker
+The `Dockerfile` builds an image of the API, and the `app` profile of Docker Compose starts it together with PostgreSQL
+and RabbitMQ (same `.env` file, same port):
+```bash
+docker-compose --profile app up -d --build
+```
+The API waits until the database and RabbitMQ are ready before starting. To see its logs:
+`docker logs -f brazilbank-app`. Stop `./gradlew bootRun` first if it is running, since both use the same port.
+
+About the image:
+- **Two stages:** one with the JDK compiles the code; the final image has only the JRE and the jar.
+- **Layers:** libraries and our code are copied separately, so a code change rebuilds only the small last layer.
+- **No root:** the application runs as an unprivileged user.
+- **No secrets inside:** `JWT_SECRET` and the passwords come from environment variables when the container starts.
+- **Health check:** Docker asks the API whether it is ready; `docker ps` shows `healthy` or `unhealthy`.
+
+### Health and metrics
+Spring Boot Actuator answers on a separate port (`8081`, `MANAGEMENT_PORT` in `.env`), meant for monitoring tools in
+the internal network. It must never be published to the internet; the public port (`8080`) does not have these routes.
+
+| Endpoint | What it says |
+|---|---|
+| `GET /actuator/health` | Status of each part (`db`, `rabbit`, disk), without details |
+| `GET /actuator/health/liveness` | The process is alive. Depends on nothing external, so a database outage does not restart the API |
+| `GET /actuator/health/readiness` | The API can serve requests: depends on the database, but not on RabbitMQ (events wait in the outbox) |
+| `GET /actuator/prometheus` | Metrics in the Prometheus format: requests, response times, database connections, memory |
+| `POST /actuator/jobs/{name}` | Runs a job by hand: `savingsYieldJob` (body `{"date": "2026-12-10"}`, default yesterday) or `cleanupJob` (default today). See below |
+
+Endpoints that would reveal secrets or memory contents (`env`, `heapdump`, `configprops`...) are not exposed.
+
+The schedulers pay the savings yield of the last 7 days and clean up every night. For anything else (a yield day
+older than that, a cleanup after a missed night), run the job by hand:
+```bash
+curl -X POST localhost:8081/actuator/jobs/savingsYieldJob -H 'Content-Type: application/json' -d '{"date": "2026-12-10"}'
+# {"job":"savingsYieldJob","date":"2026-12-10","status":"COMPLETED"}
+```
+The answer comes when the job ends: `200` completed (now, or already before: a day is never paid twice), `500` failed
+(see the logs; running it again continues from where it stopped), `409` running in another instance, `400` for a day
+that has not ended yet. There is no admin user: what protects it is that port `8081` stays in the internal network.
+
+If the process dies in the middle of a job (`kill -9`, machine turned off), Spring Batch would keep the run as
+`STARTED` forever and refuse that day. A recovery task marks as failed any run with nothing written for 10 minutes,
+and the next attempt continues from the last committed chunk. A run that is still working writes at every chunk, so
+it is never touched.
+
+### Dashboards and alerts (Prometheus + Grafana + Alertmanager)
+```bash
+docker-compose --profile monitoring up -d                 # with the API running via ./gradlew bootRun
+docker-compose --profile app --profile monitoring up -d   # or everything in containers
+```
+- **Grafana** at <http://localhost:3000>: the *Brazil Bank* dashboard opens without login (to edit, user `admin`,
+  password `GRAFANA_PASSWORD` from `.env`). It shows whether the API is up, requests per second, response time
+  (95th percentile), transfers per minute, errors, database connections, memory, the outbox, the DLQ and the two
+  jobs (savings yield days owed, days since the last cleanup).
+- **Prometheus** at <http://localhost:9090>: collects the metrics every 15 seconds and checks the alerts at
+  [/alerts](http://localhost:9090/alerts).
+- **Alertmanager** at <http://localhost:9093>: receives the firing alerts and sends them by e-mail. Alerts with the
+  same name go in one e-mail, and a new e-mail says when the problem is gone. Silences (e.g. during a maintenance) are
+  created on this page.
+- **Mailpit** at <http://localhost:8025>: a fake mail server that keeps the alert e-mails, so nothing leaves the
+  machine. With no API running, `ApiDown` arrives there in about 2 minutes.
+
+| Alert | Fires when |
+|---|---|
+| `ApiDown` | Prometheus cannot reach the API for 1 minute |
+| `DeadLetterQueueNotEmpty` | A message failed every attempt and is waiting in a DLQ |
+| `OutboxStalled` | An event has been waiting over 60 s to be sent (usually RabbitMQ is down) |
+| `HighServerErrorRate` | More than 5% of the requests fail with `5xx` for 5 minutes |
+| `ManyLoginLockouts` | More than 20 logins refused for locked e-mails in 5 minutes (someone may be guessing passwords) |
+| `SavingsYieldLate` | The savings yield of a past day is still not paid 2 hours later (the job keeps failing or is not running) |
+| `CleanupLate` | The nightly cleanup job missed a night (failed or the API was not running at 03:15) |
+
+The `severity` label decides who is told and how often (`monitoring/alertmanager/alertmanager.yml`):
+
+| Severity | Receiver | Repeats while firing |
+|---|---|---|
+| `critical` | `on-call@brazilbank.local` (someone must act now) | Every hour |
+| `warning` | `team@brazilbank.local` (look at it today) | Every 12 hours |
+
+For real e-mails, point `smtp_smarthost` at a mail server. For Slack, add a `slack_configs` receiver with
+`api_url_file` (the webhook URL is a secret: keep it in a file outside Git, never in the YAML).
+
+All of them are bound to `127.0.0.1`, so only this machine reaches them. The DLQ size comes from RabbitMQ itself
+(its Prometheus plugin), without any code in the API. The CI checks the Prometheus and Alertmanager files
+(`promtool`, `amtool`), the routing of each severity and the alert rules against fake metric values
+(`monitoring/prometheus/alerts-test.yml`).
+
+### Logs
+Every request gets an id, returned in the `X-Request-Id` header and written in every log line of that request.
+If the caller sends its own `X-Request-Id` (letters, digits, `.`, `_`, `-`, up to 64 characters), it is kept.
+Each request also writes one access line, without the query string or the body:
+```
+2025-09-30 10:15:02.331  INFO [3e33de35-...] b.c.a.b.a.i.logging.RequestIdFilter : method=POST path=/transfers status=201 duration_ms=22
+```
+The format is chosen by `LOG_FORMAT`: `text` (default, as above) or `json`, used by the Docker image. In JSON each
+value is a field of its own, so log tools can filter by `request_id`, `status` or `level` without parsing text:
+```json
+{"@timestamp":"2025-09-30T10:15:02.331Z","level":"INFO","message":"method=POST path=/transfers status=201 duration_ms=22","request_id":"3e33de35-...","method":"POST","path":"/transfers","status":201,"duration_ms":22,"application":"brazilbank"}
+```
+The notification consumer has no HTTP request: its lines carry the `transfer_id` instead. Every line also carries
+the `trace_id` (see below), the same in the request and in the consumer that handles its event.
+
+### Tracing (OpenTelemetry + Jaeger)
+A trace shows everything one operation did, step by step, with the time of each: the HTTP request, every query, the
+message sent to RabbitMQ and what the consumer did with it. It answers "why was this transfer slow?" and "where did
+it fail?", which metrics (averages) and logs (loose lines) cannot.
+
+The traces are recorded by the [OpenTelemetry Java agent](https://opentelemetry.io/docs/zero-code/java/agent/),
+attached to the JVM (`-javaagent`) by `./gradlew bootRun` and by the Docker image: HTTP, JDBC, JPA and RabbitMQ are
+traced without any code in the application. Sending them is off by default; to see them in Jaeger:
+```bash
+docker-compose --profile monitoring up -d       # Jaeger at http://localhost:16686 (and in Grafana: Explore > Jaeger)
+OTEL_TRACES_EXPORTER=otlp ./gradlew bootRun      # PowerShell: $env:OTEL_TRACES_EXPORTER="otlp"; .\gradlew.bat bootRun
+```
+With `--profile app`, set `OTEL_TRACES_EXPORTER=otlp` in `.env`. A transfer then shows as a single trace:
+```
+POST /transfers                              0 ms
+  SELECT ... FOR UPDATE, INSERT transfers, INSERT outbox_events
+outbox transfer.completed               4 641 ms   ← the event waited ~4.5 s in the outbox
+  brazilbank.events publish
+    transfer.completed process                     ← the consumer, in another thread
+      INSERT notifications
+```
+The agent alone would show two unrelated traces: it cannot know that a row written in `outbox_events` is sent later,
+by the scheduler. So the event keeps the `traceparent` of the request that recorded it, and the sending continues
+that trace (`OutboxTracing`).
+
+### API documentation
+With the application running, open <http://localhost:8080/swagger-ui.html> to read and try every endpoint in the browser.
+The OpenAPI specification is at `/v3/api-docs`.
+
+Most endpoints require a token. To try them there: create a customer, log in, copy the `access_token` from the response,
+click **Authorize** and paste it.
+
+---
+
+## 🧪 Tests
+
+| Command | What runs | Docker |
+|---|---|---|
+| `./gradlew test` | Unit and web tests | Not needed |
+| `./gradlew integrationTest` | The whole application against real PostgreSQL and RabbitMQ | Required |
+| `./gradlew build` | Everything, as in CI | Required |
+
+Integration tests use [Testcontainers](https://testcontainers.com): they start disposable containers and never touch
+your development environment. They cover what mocks cannot prove, such as simultaneous transfers, database constraints and
+migrations over existing data.
+
+---
+
+## 📨 Transfer notifications
+
+The customer gets the transfer response right away; both sides are notified afterwards, in the background.
+
+```
+POST /transfers ──► transfer + event saved in the same database transaction (outbox_events)
+                        │
+                        ▼  scheduler, every 5 seconds
+                    RabbitMQ: exchange brazilbank.events ──► queue notification.transfer-completed
+                                                                  │
+                                                                  ▼  consumer
+                                                              notifications table
+```
+
+- **No event is lost:** if RabbitMQ is down, transfers keep working and the events wait in the database.
+- **No one is notified twice:** a message may be delivered more than once, and the consumer ignores repetitions.
+- **Bad messages do not block the queue:** after 3 attempts they go to `notification.transfer-completed.dlq`.
+- **One trace from end to end:** the event carries the trace of the request, so the transfer and its notification
+  show together in [Jaeger](#tracing-opentelemetry--jaeger).
+
+Sending is simulated: the notification is recorded in the `notifications` table and can be read with
+[`GET /customers/{id}/notifications`](#list-notifications-of-a-customer).
+
+---
+
+## 🗓 Batch jobs (Spring Batch)
+
+### Savings yield
+
+Every open savings account earns a yield for each day, about 0.5% a month (`savings.yield.daily-rate`).
+The `savingsYieldJob` pays it after the day ends:
+
+```
+scheduler, every hour ──► which days are still owed? (up to yesterday, at most 7 days back)
+                               │  one run per day, oldest first
+                               ▼
+                      reader: ids of open savings accounts, 100 at a time ("after id X")
+                               │
+                               ▼  one database transaction per chunk of 100
+                      writer: for each account, lock it and record a YIELD transaction
+```
+
+- **Fractions of a cent are dropped:** `1000.00` earns `0.16` a day; `10.00` earns nothing.
+- **Never paid twice:** a day is a job parameter, so Spring Batch refuses to run a finished day again; and each account
+  accepts one yield per day (checked after the lock and guaranteed by `UNIQUE (account_id, yield_date)`).
+- **Restarts from where it stopped:** each chunk commits the yields together with the reader's position. If the job fails
+  at account 150 000, the next run (one hour later) continues from the last committed chunk.
+- **No day is skipped:** when a day fails, the following days wait for it. Days missed while the API was down are paid
+  on the next run.
+- The yield appears in the [statement](#account-statement) as a `YIELD` transaction, with the day it refers to in
+  `yield_date`. The run history (status, accounts read, duration) is kept in the `batch_*` tables.
+
+### Cleanup
+
+Every day at 03:15 the `cleanupJob` deletes what is no longer needed, so no table grows forever:
+
+| Table | What is deleted |
+|---|---|
+| `outbox_events` | Events sent more than 7 days ago (pending events are never deleted) |
+| `login_attempts` | Rows neither locked nor counting recent failures (they change nothing) |
+| `batch_*` | Job runs finished more than 90 days ago |
+
+Rows are deleted 1000 at a time, each batch in its own short transaction, so the tables stay available while it runs.
+
 ---
 
 ## 📌 Example Endpoints
+
+Only [creating a customer](#create-a-customer) and [logging in](#log-in) are public. Every other request must send the
+token returned by the login:
+```http
+GET /accounts
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
+```
+Without a valid token, the answer is `401`:
+```json
+{
+  "timestamp": "2025-09-30T04:07:05.123Z",
+  "status": 401,
+  "message": "Missing, invalid or expired access token",
+  "errors": []
+}
+```
+Each customer only reaches their own data. The account, transfer or customer of someone else answers `404`, exactly as if
+it did not exist, so nobody can find out which ones do.
+
+A method the route does not accept (e.g. `PUT /accounts`) answers `405`, with the accepted ones in the `Allow` header,
+and a body that is not JSON answers `415`. An unexpected error answers `500` with a generic message: the details go to
+the application log, never to the response.
+
+To keep the examples below short, they leave out the `Authorization` header and the `401` error.
 
 ### Create a customer
 ```http
@@ -62,64 +330,129 @@ POST /customers
 Content-Type: application/json
 
 {
-  "name": "Anderson de Souza",
-  "email": "anderson17ads@hotmail.com",
-  "document": "123456",
-  "phone": "11994048640",
-  "birth_date": "1988-11-22"
+  "name": "João Pereira",
+  "email": "joao.pereira@example.com",
+  "document": "12345678909",
+  "phone": "11900000000",
+  "birth_date": "1985-03-10",
+  "password": "my-password-123"
 }
 ```
-### List all customers
+`email` is case-insensitive and stored in lower case: `Joao@Example.com` and `joao@example.com` are the same e-mail.
+
+`document` is a CPF, with or without punctuation, and is stored as digits only.
+
+`password` must have at least 8 characters and at most 72 bytes. Only its hash (BCrypt) is stored, and no response ever includes it.
+
+**Errors**
+| Status | When |
+|---|---|
+| `400` | A required field is missing or blank |
+| `422` | `email` is invalid or already registered, `document` is not a valid CPF or is already registered, `birth_date` is in the future, or `password` is too short or too long |
+
+### Log in
 ```http
-GET /customers
+POST /auth/login
 Content-Type: application/json
+
+{
+  "email": "joao.pereira@example.com",
+  "password": "my-password-123"
+}
 ```
-**Response Example**
+**Response Example** (`200 OK`)
 ```json
-[
-  {
-    "id": "550e8400-e29b-41d4-a716-446655440000",
-    "name": "Anderson de Souza",
-    "email": "anderson17ads@hotmail.com",
-    "document": "123456",
-    "phone": "11994048640",
-    "birth_date": "1988-11-22",
-    "created_at": "2025-30-09 01:07:05",
-    "updated_at": null,
-    "deleted_at": null
-  },
-  {
-    "id": "660e8400-e29b-41d4-a716-446655440111",
-    "name": "Maria Silva",
-    "email": "maria.silva@example.com",
-    "document": "654321",
-    "phone": "11987654321",
-    "birth_date": "1990-05-15",
-    "created_at": "2025-30-09 01:07:05",
-    "updated_at": null,
-    "deleted_at": null
-  }
-]
+{
+  "access_token": "eyJhbGciOiJIUzI1NiJ9...",
+  "token_type": "Bearer",
+  "expires_in": 3600
+}
 ```
+The token identifies the customer and expires in 1 hour: log in again to get a new one, without sending the old token.
+
+**Errors**
+| Status | When |
+|---|---|
+| `400` | `email` or `password` missing |
+| `401` | Wrong e-mail or password (the answer does not tell which) |
+| `422` | `email` has an invalid format |
+| `429` | 5 failures with this e-mail in 15 minutes: it is locked for 15 minutes, even for the right password. The `Retry-After` header says how many seconds are left. Unknown e-mails are locked the same way, so the lock reveals nothing |
+
+### Change password
+Changes the password of the logged-in customer, who confirms the current one.
+```http
+PUT /auth/password
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{
+  "current_password": "my-password-123",
+  "new_password": "my-new-password-456"
+}
+```
+**Response:** `204 No Content`.
+
+A wrong current password counts as a failed login of the customer's e-mail: a stolen token is not enough to guess
+the password without limit. Tokens issued before the change stay valid until they expire (at most 1 hour).
+
+**Errors**
+| Status | When |
+|---|---|
+| `400` | `current_password` or `new_password` missing |
+| `422` | The current password is wrong, or the new one is too short, too long or the same as the current one |
+| `429` | The e-mail is locked by too many failures, here or in the login. The `Retry-After` header says how many seconds are left |
+
 ### Find customer by Id
+Only your own data: the `id` must be the one of the logged-in customer (`404` otherwise).
 ```http
 GET /customers/5bfcd89e-d567-409c-a5b1-48bc912d42aa
-Content-Type: application/json
 ```
 **Response Example**
 ```json
 {
     "id": "5bfcd89e-d567-409c-a5b1-48bc912d42aa",
-    "name": "Anderson de Souza",
-    "email": "anderson17ads@hotmail.com",
-    "document": "123456",
-    "phone": "11994048640",
-    "birth_date": "1988-11-22", 
-    "created_at": "2025-30-09 01:07:05",
+    "name": "João Pereira",
+    "email": "joao.pereira@example.com",
+    "document": "12345678909",
+    "phone": "11900000000",
+    "birth_date": "1985-03-10", 
+    "created_at": "2025-09-30 01:07:05",
     "updated_at": null,
     "deleted_at": null
 }
 ```
+
+### List notifications of a customer
+Paginated, newest first, with the same `page` and `size` parameters as the other lists. Notifications are created in the
+background, so they may take a few seconds to appear after a transfer.
+```http
+GET /customers/5bfcd89e-d567-409c-a5b1-48bc912d42aa/notifications?page=0&size=20
+```
+**Response Example** (`200 OK`)
+```json
+{
+  "content": [
+    {
+      "id": "0d2f1c3b-7a64-4c1e-8f0e-6b1d2a9c5e77",
+      "customer_id": "5bfcd89e-d567-409c-a5b1-48bc912d42aa",
+      "type": "TRANSFER_RECEIVED",
+      "message": "You received R$ 25.00 from account 0000000001-8",
+      "transfer_id": "699a4d04-dfee-431e-9f0a-f070fa04e2fe",
+      "created_at": "2025-09-30 01:07:08"
+    }
+  ],
+  "page": 0,
+  "size": 20,
+  "total_elements": 1,
+  "total_pages": 1
+}
+```
+**Errors**
+| Status | When |
+|---|---|
+| `400` | `page` or `size` out of range or not a number |
+| `404` | The `id` is not the one of the logged-in customer |
+
 ### Create an account
 ```http
 POST /accounts
@@ -127,34 +460,248 @@ Content-Type: application/json
 
 {
   "balance": 500.00,
-  "customer_id": "550e8400-e29b-41d4-a716-446655440000",
   "type": "CHECKING"
 }
 ```
-### List all accounts
+The account belongs to the logged-in customer.
+
+`balance` is the initial balance: zero or more, with at most 2 decimal places (`422` otherwise).
+
+### List your accounts
+Paginated, newest first. Includes the closed ones (`deleted_at` filled in).
 ```http
-GET /accounts
-Content-Type: application/json
+GET /accounts?page=0&size=20
 ```
-**Response Example**
+| Parameter | Default | Rule |
+|---|---|---|
+| `page` | `0` | Zero or greater |
+| `size` | `20` | Between 1 and 100 (`400` otherwise) |
+
+**Response Example** (`200 OK`)
 ```json
-[
-  {
-    "id": "1475eb2d-2565-41a5-a289-2f03d2f6e256",
-    "number": "3332ba32-a",
-    "balance": 20.00,
-    "customerId": "c28ecd31-189f-4b51-ab55-eadf7c85e1d8",
-    "type": "CHECKING"
-  },
-  {
-    "id": "ac59e405-b53d-418e-ae0b-fb7a6102055f",
-    "number": "d3942fd2-1",
-    "balance": 20.00,
-    "customerId": "c28ecd31-189f-4b51-ab55-eadf7c85e1d8",
-    "type": "CHECKING"
-  }
-]
+{
+  "content": [
+    {
+      "id": "1475eb2d-2565-41a5-a289-2f03d2f6e256",
+      "number": "0000000001-8",
+      "balance": 20.00,
+      "customer_id": "c28ecd31-189f-4b51-ab55-eadf7c85e1d8",
+      "type": "CHECKING",
+      "created_at": "2025-09-30 01:07:05",
+      "updated_at": null,
+      "deleted_at": null
+    },
+    {
+      "id": "ac59e405-b53d-418e-ae0b-fb7a6102055f",
+      "number": "0000000002-6",
+      "balance": 20.00,
+      "customer_id": "c28ecd31-189f-4b51-ab55-eadf7c85e1d8",
+      "type": "CHECKING",
+      "created_at": "2025-09-30 01:07:05",
+      "updated_at": null,
+      "deleted_at": null
+    }
+  ],
+  "page": 0,
+  "size": 20,
+  "total_elements": 2,
+  "total_pages": 1
+}
 ```
+### Close an account
+Closes the account (soft delete: `deleted_at` is set and its statement stays available).
+Only an account with zero balance can be closed; a closed account accepts no deposits, withdrawals or transfers.
+Closed accounts do not count toward the limit of 3 open accounts per customer.
+```http
+DELETE /accounts/1475eb2d-2565-41a5-a289-2f03d2f6e256
+```
+**Response:** `204 No Content`
+
+**Errors**
+| Status | When |
+|---|---|
+| `404` | Account not found |
+| `422` | The account still has balance, or is already closed |
+
+### Deposit into an account
+Adds money to the account balance and records a `DEPOSIT` transaction (both in a single database transaction).
+The account is locked while the operation runs, so simultaneous operations on the same account wait for their turn instead of failing.
+
+The `Idempotency-Key` header is required and works as in [transfers](#transfer-between-accounts): repeating a request
+with the same key returns the original transaction, without depositing again.
+```http
+POST /accounts/1475eb2d-2565-41a5-a289-2f03d2f6e256/deposits
+Content-Type: application/json
+Idempotency-Key: 5f0c2a52-8a52-4f0e-a3b4-6f2b7c9d1e10
+
+{
+  "amount": 50.00
+}
+```
+**Response Example** (`201 Created`, with header `Location: /accounts/{id}/transactions/{transactionId}`)
+```json
+{
+  "id": "93140392-1449-4afe-9be9-ac708ee13795",
+  "account_id": "1475eb2d-2565-41a5-a289-2f03d2f6e256",
+  "type": "DEPOSIT",
+  "amount": 50.00,
+  "balance_after": 70.00,
+  "created_at": "2025-09-30 01:07:05",
+  "transfer_id": null,
+  "yield_date": null
+}
+```
+**Errors**
+| Status | When |
+|---|---|
+| `400` | `Idempotency-Key` or `amount` missing or malformed |
+| `404` | Account not found |
+| `422` | `amount` is zero, negative or has more than 2 decimal places; the account is closed; or the `Idempotency-Key` was already used for a different operation on this account |
+
+### Withdraw from an account
+Takes money from the account balance and records a `WITHDRAWAL` transaction (both in a single database transaction).
+The account is locked while the operation runs, so simultaneous operations on the same account wait for their turn instead of failing.
+The balance can never become negative.
+
+The `Idempotency-Key` header is required and works as in [transfers](#transfer-between-accounts): repeating a request
+with the same key returns the original transaction, without withdrawing again.
+```http
+POST /accounts/1475eb2d-2565-41a5-a289-2f03d2f6e256/withdrawals
+Content-Type: application/json
+Idempotency-Key: c7e4b1d9-2f36-4b8a-9a0d-1e5f3c7a8b42
+
+{
+  "amount": 30.00
+}
+```
+**Response Example** (`201 Created`, with header `Location: /accounts/{id}/transactions/{transactionId}`)
+```json
+{
+  "id": "377a8210-68e6-4d6d-b5f8-c99de4a2007b",
+  "account_id": "1475eb2d-2565-41a5-a289-2f03d2f6e256",
+  "type": "WITHDRAWAL",
+  "amount": 30.00,
+  "balance_after": 40.00,
+  "created_at": "2025-09-30 01:07:05",
+  "transfer_id": null,
+  "yield_date": null
+}
+```
+**Errors**
+| Status | When |
+|---|---|
+| `400` | `Idempotency-Key` or `amount` missing or malformed |
+| `404` | Account not found |
+| `422` | `amount` is zero, negative, has more than 2 decimal places, or is greater than the available balance; the account is closed; or the `Idempotency-Key` was already used for a different operation on this account |
+
+### Account statement
+Lists the account transactions (deposits, withdrawals, transfer legs and savings yields), newest first, one page at a time.
+```http
+GET /accounts/1475eb2d-2565-41a5-a289-2f03d2f6e256/transactions?page=0&size=20
+```
+| Parameter | Default | Rule |
+|---|---|---|
+| `page` | `0` | Zero or greater |
+| `size` | `20` | Between 1 and 100 |
+
+**Response Example** (`200 OK`)
+```json
+{
+  "content": [
+    {
+      "id": "5d6b1c0e-7a2f-4e8b-9c3d-0f1e2a3b4c5d",
+      "account_id": "1475eb2d-2565-41a5-a289-2f03d2f6e256",
+      "type": "YIELD",
+      "amount": 0.01,
+      "balance_after": 100.01,
+      "created_at": "2025-10-01 00:05:03",
+      "transfer_id": null,
+      "yield_date": "2025-09-30"
+    },
+    {
+      "id": "aa1d2a5e-6c3e-4f0b-9f57-2f3e0c4c1d10",
+      "account_id": "1475eb2d-2565-41a5-a289-2f03d2f6e256",
+      "type": "TRANSFER_OUT",
+      "amount": 30.00,
+      "balance_after": 100.00,
+      "created_at": "2025-09-30 01:09:12",
+      "transfer_id": "699a4d04-dfee-431e-9f0a-f070fa04e2fe",
+      "yield_date": null
+    },
+    {
+      "id": "377a8210-68e6-4d6d-b5f8-c99de4a2007b",
+      "account_id": "1475eb2d-2565-41a5-a289-2f03d2f6e256",
+      "type": "DEPOSIT",
+      "amount": 50.00,
+      "balance_after": 130.00,
+      "created_at": "2025-09-30 01:07:05",
+      "transfer_id": null,
+      "yield_date": null
+    }
+  ],
+  "page": 0,
+  "size": 20,
+  "total_elements": 3,
+  "total_pages": 1
+}
+```
+**Errors**
+| Status | When |
+|---|---|
+| `400` | `page` or `size` out of range or not a number |
+| `404` | Account not found |
+
+### Find a transaction of an account
+```http
+GET /accounts/1475eb2d-2565-41a5-a289-2f03d2f6e256/transactions/377a8210-68e6-4d6d-b5f8-c99de4a2007b
+```
+Returns the transaction in the same format as the statement items (`200 OK`).
+A transaction that exists but belongs to another account is reported as `404`.
+
+### Transfer between accounts
+Moves money from one of your accounts to any other in a single database transaction: debits the source, credits the target
+and records a `TRANSFER_OUT` transaction on the source and a `TRANSFER_IN` on the target, both linked by `transfer_id`.
+Both accounts are locked while the transfer runs, so simultaneous transfers on the same account wait for their turn instead of failing.
+
+The `Idempotency-Key` header is required: a UUID generated by the client for each transfer it wants to make.
+If the response is lost (e.g. network failure), send the same request again with the same key: the original transfer
+is returned and the money is not moved twice. A rejected transfer does not use up its key.
+```http
+POST /transfers
+Content-Type: application/json
+Idempotency-Key: 0b9f6c1e-5d0a-4c39-9d5e-3f1f5a8b7c21
+
+{
+  "source_account_id": "1475eb2d-2565-41a5-a289-2f03d2f6e256",
+  "target_account_id": "3355d111-f293-457a-b2f2-28d8aaa0e8cd",
+  "amount": 25.00
+}
+```
+**Response Example** (`201 Created`, with header `Location: /transfers/{id}`)
+```json
+{
+  "id": "699a4d04-dfee-431e-9f0a-f070fa04e2fe",
+  "source_account_id": "1475eb2d-2565-41a5-a289-2f03d2f6e256",
+  "target_account_id": "3355d111-f293-457a-b2f2-28d8aaa0e8cd",
+  "amount": 25.00,
+  "created_at": "2025-09-30 01:07:05"
+}
+```
+**Errors**
+| Status | When |
+|---|---|
+| `400` | `Idempotency-Key`, `source_account_id`, `target_account_id` or `amount` missing or malformed |
+| `404` | The source is not one of your accounts, or the target does not exist |
+| `422` | Same source and target account; `amount` zero, negative or with more than 2 decimal places; not enough balance in the source; one of the accounts is closed; or the `Idempotency-Key` was already used for a different transfer |
+
+---
+
+### Find a transfer
+```http
+GET /transfers/699a4d04-dfee-431e-9f0a-f070fa04e2fe
+```
+Returns the transfer in the same format as the creation response (`200 OK`). Both who sent and who received the money can
+see it; to anyone else, the answer is `404`.
 
 ---
 

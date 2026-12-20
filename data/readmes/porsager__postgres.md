@@ -720,7 +720,18 @@ const reserved = await sql.reserve().signal(AbortSignal.timeout(5000))
 
 `statement_timeout` is the better limit while the server answers, since the server enforces it and the outcome is known. `query_timeout` is the backstop for when it does not: a server or network that goes silent leaves a query waiting for as long as TCP takes to notice, which is many minutes with default keepalive settings. When a cancel request, from `.cancel()`, `.signal()` or `query_timeout`, gets no answer within `cancel_timeout` (5 seconds by default), the connection is closed and the pool connects again for the next query. As nobody knows whether the queries on that connection ran, they reject with `CONNECTION_DESTROYED`, or a timed out one with `QUERY_TIMEOUT`, whose `cause` is `CANCEL_UNANSWERED`. `cancel_timeout: 0` waits for the answer as long as it takes.
 
-PostgreSQL cancels whatever the connection is running when the request arrives. After sending a cancel request, Postgres.js sends nothing more on that connection until the server closes the cancel connection, so the cancel can't reach a query sent after it. Only a query already pipelined behind the canceled one still can be. If the server doesn't close the cancel connection within `cancel_timeout`, the connection is closed instead of reused. Postgres.js doesn't send a cancel for a query whose result has already arrived, and a query that runs out of time while it waits behind another one on its connection gets its own `query_timeout` once its turn comes before it is canceled, so a quick query just finishes. If the server sends nothing for `cancel_timeout` while such a query waits, the connection is closed.
+PostgreSQL cancels whatever the connection is running when the request arrives. After sending a cancel request, Postgres.js sends nothing more on that connection until the server closes the cancel connection, so the cancel can't reach a query sent after it. Only a query already pipelined behind the canceled one still can be. To keep other queries out of that window, run a query you may cancel on a reserved connection, where no other caller's query is pipelined behind it:
+
+```js
+const reserved = await sql.reserve()
+try {
+  await reserved`select * from report()`.signal(AbortSignal.timeout(5000))
+} finally {
+  reserved.release()
+}
+```
+
+If the server doesn't close the cancel connection within `cancel_timeout`, the connection is closed instead of reused. Postgres.js doesn't send a cancel for a query whose result has already arrived, and a query that runs out of time while it waits behind another one on its connection gets its own `query_timeout` once its turn comes before it is canceled, so a quick query just finishes. If the server sends nothing for `cancel_timeout` while such a query waits, the connection is closed.
 
 ### Execute
 
@@ -959,7 +970,7 @@ try {
 
 Inside `sql.begin` a batch is part of the transaction, and a failure aborts the transaction as any failing query does. On a reserved connection it runs on that connection.
 
-The queries are sent without waiting for each other, so none of them can use another's result, and queries from elsewhere that share the connection keep their own Sync, outside the batch. Cursors, streams, `forEach` and `describe` can not be part of a batch.
+The queries are sent without waiting for each other, so none of them can use another's result, and queries from elsewhere that share the connection keep their own Sync, outside the batch. Cursors, streams, `forEach`, `describe`, `sql.file` queries and other batches can not be part of a batch.
 
 `Promise.all` pipelines queries as well, but gives each its own Sync, so each commits, or fails, on its own; with a batch the server finishes one transaction instead of one per query.
 
@@ -2010,7 +2021,7 @@ An insert or update helper was given an empty object or an empty list of columns
 ##### BATCH_NOT_ARRAY / BATCH_NOT_QUERY / BATCH_EXECUTED / BATCH_UNSUPPORTED
 > sql.batch takes an array of queries
 
-[`sql.batch`](#batches) was given something it can not send. `BATCH_NOT_ARRAY`: the argument is not an array. `BATCH_NOT_QUERY`: an item is not a query made with `sql`, such as a string, or what `.readable()`, `.writable()` or `.cursor()` without a callback return. `BATCH_EXECUTED`: an item has already run, because it was awaited, is a `.forEach()`, which starts at once, or was in another batch. `BATCH_UNSUPPORTED`: an item is a `.describe()` or a `.cursor(fn)`. The message names the position of the item. These are thrown by the `sql.batch()` call itself, before anything is sent, so `sql.batch(queries).catch(...)` does not catch them; `await` it inside `try`.
+[`sql.batch`](#batches) was given something it can not send. `BATCH_NOT_ARRAY`: the argument is not an array. `BATCH_NOT_QUERY`: an item is not a query made with `sql`, such as a string, or what `.readable()`, `.writable()` or `.cursor()` without a callback return. `BATCH_EXECUTED`: an item has already run, because it was awaited, is a `.forEach()`, which starts at once, was in another batch, or is listed twice in the same one. `BATCH_UNSUPPORTED`: an item is a `.describe()`, a `.cursor(fn)`, a `sql.file` query or another `sql.batch`. The message names the position of the item. These are thrown by the `sql.batch()` call itself, before anything is sent, so `sql.batch(queries).catch(...)` does not catch them; `await` it inside `try`.
 
 ##### CONNECT_TIMEOUT
 > write CONNECT_TIMEOUT host:port

@@ -29,6 +29,7 @@ this library.
   - [ ] Streaming replication protocol
   - [ ] Logical streaming replication protocol message
 - [x] Backend TCP/TLS server on Tokio
+  - [x] HAProxy PROXY protocol (v1 and v2) via `ensure_proxy_protocol`
 - [ ] Frontend TCP/TLS client on Tokio
 - Frontend-Backend interaction over TCP
   - [x] SSL Request and Response
@@ -137,7 +138,7 @@ Examples are provided to demo the very basic usage of `pgwire` on server side:
   [pgwire-duckdb](https://github.com/sunng87/pgwire-duckdb)
 - `examples/gluesql.rs`: uses an in-memory
   [gluesql](https://github.com/gluesql/gluesql) at its core and serves
-  it with postgresql protocol.
+  it with postgresql protocol. `cargo run --features pg-type-chrono --example gluesql`
 - `examples/server.rs`: demos a server that always returns fixed results.
 - `examples/secure_server.rs`: demos a server with ssl support and always
   returns fixed results.

@@ -104,7 +104,7 @@ $ scherlok investigate
   Done. Profiles saved.
 ```
 
-Scherlok profiles every table: row counts, column types, NULL rates, value distributions, freshness cadence, cardinality. Stores everything locally in SQLite, as aggregates only: no value from your rows is saved ([what Scherlok stores](https://rbmuller.github.io/scherlok/getting-started/#what-scherlok-stores)).
+Scherlok profiles every table: row counts, column types, NULL rates, value distributions, freshness cadence, cardinality. When a supported load-time column is present, it also profiles aggregates for rows newer than the previous watermark, whether freshness comes from that column or metadata. Profiles stay in SQLite and contain aggregates only: no row values are saved ([what Scherlok stores](https://rbmuller.github.io/scherlok/getting-started/#what-scherlok-stores)).
 
 ### 2. `watch` — Detect anomalies
 
@@ -196,7 +196,7 @@ scherlok reconcile --source raw.orders --target mart.orders \
   --key order_id --sum amount --tolerance 0.001
 ```
 
-It reports `row_count_mismatch`, `duplicate_keys` (a key repeated in the target: join fan-out), `missing_keys`, `extra_keys` and `sum_mismatch` (totals apart by more than the absolute `--tolerance`), all CRITICAL, with `--output json` for CI. It needs no baseline and saves nothing, and it reports counts and totals only, never a key value. On BigQuery and Snowflake every run scans both tables in full. 📖 [Reconcile guide →](https://rbmuller.github.io/scherlok/reconcile/)
+It reports `row_count_mismatch`, `duplicate_keys` (a key repeated in the target: join fan-out), `missing_keys`, `extra_keys` and `sum_mismatch` (totals apart by more than the absolute `--tolerance`), all CRITICAL, with `--output json` for CI. It needs no baseline and saves nothing, and it reports counts and totals only, never a key value. On BigQuery and Snowflake every run scans both tables in full, unless `--window-column day --since 2026-12-15 --until 2026-12-16` limits it to a range of rows. `--rollup` reconciles an aggregate that holds one row per key of its source, and `--sum amount=gross_amount` compares columns the two tables name differently. 📖 [Reconcile guide →](https://rbmuller.github.io/scherlok/reconcile/)
 
 ## Accepting a change
 
@@ -271,7 +271,7 @@ Prefer staying inside dbt? Install Scherlok as a dbt package for native data qua
 # packages.yml
 packages:
   - git: https://github.com/rbmuller/scherlok.git
-    revision: v1.5.0
+    revision: v1.6.0
 ```
 
 Once the dbt Package Hub listing lands ([dbt-labs/hubcap#456](https://github.com/dbt-labs/hubcap/pull/456)), this becomes `package: rbmuller/scherlok` with `version: [">=1.0.0", "<2.0.0"]`.
@@ -418,6 +418,8 @@ scherlok connect mysql://user:pass@host:3306/dbname
 # DuckDB
 pip install scherlok[duckdb]
 scherlok connect duckdb:///path/to/file.db
+# MotherDuck: set motherduck_token in the environment first
+scherlok connect duckdb://md:my_db
 ```
 
 The connection string names the dataset or schema, and every table in it is monitored. To monitor only some, name them when you connect: `scherlok connect bigquery://project-id/dataset-name --table orders --table customers`. 📖 [Choosing the tables →](https://rbmuller.github.io/scherlok/getting-started/#choosing-the-tables)
@@ -468,18 +470,19 @@ scherlok investigate [--table T]  Profile the monitored tables (learn patterns)
 scherlok watch [--table T] [-w <url>] [-e <email>]  Detect anomalies and alert
 scherlok ci <url> [--table T] [opts]  All-in-one CI/CD command (connect + watch + exit code)
 scherlok verify [--table T] [--dbt-project DIR] [--fail-on L] [--output json] [--record PATH] [--against SCOPE] [--ignore volume]  Read-only gate: compare, keep the baseline
-scherlok reconcile --source S --target T [--key K] [--sum C] [--tolerance X] [--output json]  Check an output table against its input
+scherlok reconcile --source S --target T [--key K] [--sum C] [--tolerance X] [--rollup] [--window-column W --since A [--until B]] [--output json]  Check an output table against its input
 scherlok accept --table T --reason "..." [--yes]  Make the current state the baseline, with a recorded approval
 scherlok dbt [--project-dir .] [--output json]  Profile dbt models from manifest
 scherlok dbt-run-and-watch [--build] [--output json]  Run dbt + profile in one step
 scherlok status [--output json] Quick health dashboard
 scherlok history [--days N] [--runs | --approvals] [--output json]  Past anomalies, every run, or every approval
 scherlok report [--output json] Detailed profile summary
-scherlok dashboard [--out .html] Generate self-contained HTML report
+scherlok dashboard [--out .html] [--theme auto|dark|light]  Generate self-contained HTML report
 scherlok config --store <url>   Set remote storage
+scherlok config --theme auto|dark|light  Set the default dashboard theme
 scherlok config --baseline-locked  Only `accept` writes baselines (--no-baseline-locked to undo)
-scherlok config --output json   Is a connection configured (never printed), the store, the lock
-scherlok demo [--keep] [--output json]  Self-contained demo on a sample DuckDB (no database needed)
+scherlok config --output json   Is a connection configured (never printed), the store, the lock, the theme
+scherlok demo [--scenario NAME] [--keep] [--output json]  Self-contained demo on a sample DuckDB (no database needed)
 scherlok version                Show version
 ```
 

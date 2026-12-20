@@ -13,6 +13,7 @@
   <a href="https://urbudget.app">Website</a> ·
   <a href="#download">Download</a> ·
   <a href="https://apps.apple.com/app/id6825535486">App Store</a> ·
+  <a href="https://play.google.com/store/apps/details?id=app.urbudget">Google Play</a> ·
   <a href="https://urbudget.app/ynab/">Switch from YNAB</a> ·
   <a href="docs/README.md">Docs</a>
 </p>
@@ -36,7 +37,7 @@ $3 a month.
 | Mac | [Download (.dmg)](https://urbudget.app/download/macos), one app for Apple silicon and Intel | macOS 12 Monterey or later |
 | Linux | [AppImage](https://urbudget.app/download/linux) or [.deb for Ubuntu and Debian](https://urbudget.app/download/linux-deb) | 64-bit Intel or AMD, a distribution from 2022 or later |
 | iPhone and iPad | [App Store](https://apps.apple.com/app/id6825535486) | iOS and iPadOS 17 or later |
-| Android | [Closed test on Google Play](https://urbudget.app/android/), open to anyone | Android 8.0 or later |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=app.urbudget) | Android 8.0 or later |
 
 Every download, with checksums, install steps and what's new, is on
 [urbudget.app/download](https://urbudget.app/download/). The desktop installers are also attached
@@ -68,9 +69,10 @@ installers update themselves from inside the app; the stores update theirs.
   overspending, or drop in a receipt or a statement. Every change it proposes is a card you apply
   or discard, and an applied one can be undone. On Android it can turn your bank's text messages
   into transactions to review.
-- **Sync, if you want it.** Keep your computers, iPhone and iPad in step for $3 a month. The budget
-  is encrypted with your passphrase before it leaves your device, so urbudget.app can't read it.
-- **English and Arabic**, with any currency.
+- **Sync, if you want it.** Keep your budget up to date across Windows, macOS, Linux, iPhone,
+  iPad and Android for $3 a month. Set up sync once, save your recovery code and scan a code
+  on a device that already syncs to add another.
+- **14 languages**, including Arabic with right-to-left layouts. Use any currency.
 
 ## Private by design
 
@@ -80,8 +82,8 @@ installers update themselves from inside the app; the stores update theirs.
   versions from this site), and for what you turn on: sync, bank sync and the assistant.
 - Once a day each copy tells urbudget.app it was opened, with no identifier, so we can count
   copies in use. You can turn that off in Settings, under Privacy & data.
-- With sync, budgets are end-to-end encrypted with your passphrase, so the server stores them in a
-  form it can't read.
+- With sync, each device encrypts your budget before uploading it. Only your devices hold the
+  key, so the server can't read your budget.
 - The [privacy policy](https://urbudget.app/privacy/) lists everything urbudget.app receives.
 
 ## Pricing

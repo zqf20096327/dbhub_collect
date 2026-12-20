@@ -1,23 +1,32 @@
 # Database Migration Assessment
 
-## Features
+This repository distributes the DMA collectors, which gather database metadata for a migration assessment.
 
-Get the recommended Google Cloud configuration your current MySQL, Postgres, Oracle and Microsoft SQL Server environments.
+## Download
 
-Extensive support for many database sources and versions:
+| Engine | Linux | Windows |
+| :--- | :--- | :--- |
+| [Databricks](https://googlecloudplatform.github.io/database-assessment/collectors/databricks.html) | [dma-collector-databricks-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-databricks-linux.zip) | [dma-collector-databricks-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-databricks-windows.zip) |
+| [IBM Db2](https://googlecloudplatform.github.io/database-assessment/collectors/db2.html) | [dma-collector-db2-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-db2-linux.zip) | [dma-collector-db2-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-db2-windows.zip) |
+| [MongoDB](https://googlecloudplatform.github.io/database-assessment/collectors/mongodb.html) | [dma-collector-mongodb-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mongodb-linux.zip) | [dma-collector-mongodb-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mongodb-windows.zip) |
+| [SQL Server](https://googlecloudplatform.github.io/database-assessment/collectors/mssql.html) | [dma-collector-mssql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-linux.zip) | [dma-collector-mssql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mssql-windows.zip) |
+| [MySQL & MariaDB](https://googlecloudplatform.github.io/database-assessment/collectors/mysql.html) | [dma-collector-mysql-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-linux.zip) | [dma-collector-mysql-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-mysql-windows.zip) |
+| [Oracle](https://googlecloudplatform.github.io/database-assessment/collectors/oracle.html) | [dma-collector-oracle-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-oracle-linux.zip) | [dma-collector-oracle-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-oracle-windows.zip) |
+| [PostgreSQL](https://googlecloudplatform.github.io/database-assessment/collectors/postgres.html) | [dma-collector-postgres-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-postgres-linux.zip) | [dma-collector-postgres-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-postgres-windows.zip) |
+| [SAP ASE](https://googlecloudplatform.github.io/database-assessment/collectors/sybase.html) | [dma-collector-sybase-linux.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-linux.zip) | [dma-collector-sybase-windows.zip](https://dl.google.com/database-migration-accelerator/releases/latest/dma-collector-sybase-windows.zip) |
 
-- Oracle from 10g to 21c - Exadata, RDS, and OCI workloads included by leveraging AWR data (requires tuning and diagnostics pack for Oracle) or statspack for sizing.
-- Microsoft SQL Server for Windows Versions 2008R2 (SP2) to SQL Server 2022
-- Postgres 12-18
-- MySQL 5.6, 5.7, and 8
+## Verify a download
 
-## Getting Started
+Download [SHA256SUMS](https://dl.google.com/database-migration-accelerator/releases/latest/SHA256SUMS) into the same folder as your archive and run:
 
-Download the collection scripts from the latest release. Instructions for execution are included in the bundled README.
+```bash
+sha256sum --check --ignore-missing SHA256SUMS
+```
 
-- [Oracle](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest/download/db-migration-assessment-collection-scripts-oracle.zip)
-- [MSSQL](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest/download/db-migration-assessment-collection-scripts-sqlserver.zip)
-- [Postgres](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest/download/db-migration-assessment-collection-scripts-postgres.zip)
-- [MySQL](https://github.com/GoogleCloudPlatform/database-assessment/releases/latest/download/db-migration-assessment-collection-scripts-mysql.zip)
+## Run a collector
 
-For detailed instructions, please refer to the our [official documentation](https://googlecloudplatform.github.io/database-assessment/) for more information.
+Unzip the downloaded archive, review the bundled `REQUIRED_PRIVILEGES.md` and per-engine guide linked above, and follow `README.txt`.
+
+## Documentation
+
+For per-engine setup, privileges, cloud metrics, and custom performance format documentation, see the [DMA Collectors documentation](https://googlecloudplatform.github.io/database-assessment/).

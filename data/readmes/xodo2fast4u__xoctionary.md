@@ -1,6 +1,6 @@
 <h1 align="center">Xoctionary</h1>
 
-<p align="center">Xoctionary is a English dictionary API built with Next.js and SQLite (via Node.js's built-in node:sqlite module) that turns a rich dictionary dataset into a fast, versioned REST interface for exact word lookups, search and filtering, random entries, statistics, health checks and machine readable OpenAPI output.</p>
+<p align="center">Xoctionary is an English dictionary API built with Next.js and SQLite through Node.js's built in node:sqlite module. It provides a versioned REST interface for exact word lookups, search and filtering, random entries, statistics, health checks and machine readable OpenAPI output.</p>
 
 <p align="center">
   <a href="https://github.com/xodo2fast4u/xoctionary">
@@ -18,43 +18,43 @@
 
 ## Disclaimer
 
-Xoctionary is provided for educational, personal and non-commercial use. Please use it responsibly and in a way that respects service terms, privacy expectations and local law.
+Xoctionary is for educational, personal and non commercial use. Use it responsibly and in ways that respect service terms, privacy expectations and local law.
 
 - Do not abuse the service with excessive or disruptive traffic.
-- Respect the rights of data owners and avoid collecting or redistributing dictionary content beyond the intended API use.
-- Ensure that any deployment or integration is authorized where required.
+- Respect the rights of data owners. Do not collect or redistribute dictionary content beyond the intended API use.
+- Make sure each deployment or integration is authorized where required.
 
 ## Why Xoctionary?
 
-Xoctionary combines a lightweight API surface with a production-oriented implementation:
+Xoctionary has a small API surface and a production ready implementation:
 
-- Fast SQLite-backed lookups that keep responses snappy
-- Predictable JSON responses with consistent errors and metadata
-- Versioned API routes under a single, documented base path
-- Built-in validation, rate limiting, and security headers that make integration safer
-- A straightforward self-hosting story for local development and deployment
+- SQLite lookups with fast responses
+- Consistent JSON responses, errors and metadata
+- Versioned API routes under one documented base path
+- Validation, rate limiting and security headers
+- Straightforward setup for local development and deployment
 
 ## Features
 
 ### Technical features
 
-- **Fast and lightweight**: Optimized for simple, direct dictionary lookups
-- **Strict validation**: Input is parsed and filtered with Zod schemas
-- **Rate limiting**: Request traffic is bounded per client and route
-- **Security focused**: CORS, headers and structured server-side logging are included
-- **OpenAPI ready**: The service exposes a machine-readable contract for developers
+- Fast and lightweight: Optimized for simple, direct dictionary lookups
+- Strict validation: Zod schemas parse and filter input
+- Rate limiting: Request traffic is bounded per client and route
+- Security focused: CORS, headers and structured server logging are included
+- OpenAPI ready: The service exposes a machine readable contract
 
 ### Core capabilities
 
-- **Exact word lookup**: Fetch all definitions for a single word
-- **Search and pagination**: Search by prefix, filter by word type, sort and paginate safely
-- **Random entry endpoint**: Retrieve a single random dictionary record
-- **Statistics endpoint**: Inspect totals for entries, words and word types
-- **Health endpoint**: Verify that the service is ready to answer requests
+- Exact word lookup: Fetch all definitions for one word
+- Search and pagination: Search by prefix, filter by word type, sort and paginate
+- Random entry endpoint: Get one random dictionary record
+- Statistics endpoint: Inspect totals for entries, words and word types
+- Health endpoint: Check whether the service is ready to answer requests
 
 ## Prerequisites
 
-Install the following before running Xoctionary locally:
+Install these before running Xoctionary locally:
 
 - [Node.js](https://nodejs.org/) 20 or newer
 - [npm](https://www.npmjs.com/) or another compatible package manager
@@ -111,16 +111,14 @@ The app will be available at `http://localhost:3000`.
 
 ## API overview
 
-The public API is served under the versioned `/xpi/v1` base path.
+The public API uses the versioned `/xpi/v1` base path.
 
-| Endpoint               | Method | Description                                          |
-| ---------------------- | ------ | ---------------------------------------------------- |
-| `/xpi/v1/words/{word}` | `GET`  | Return every definition for an exact word            |
-| `/xpi/v1/words`        | `GET`  | Search, filter, sort and paginate dictionary entries |
-| `/xpi/v1/random`       | `GET`  | Return one random dictionary entry                   |
-| `/xpi/v1/stats`        | `GET`  | Return entry, word and word-type counts              |
-| `/xpi/v1/health`       | `GET`  | Return a minimal readiness response                  |
-| `/xpi/v1/openapi`      | `GET`  | Return the API contract in OpenAPI format            |
+- `/xpi/v1/words/{word}` with `GET` returns every definition for an exact word
+- `/xpi/v1/words` with `GET` searches, filters, sorts and paginates dictionary entries
+- `/xpi/v1/random` with `GET` returns one random dictionary entry
+- `/xpi/v1/stats` with `GET` returns entry, word and word type counts
+- `/xpi/v1/health` with `GET` returns a minimal readiness response
+- `/xpi/v1/openapi` with `GET` returns the API contract in OpenAPI format
 
 Example request:
 
@@ -147,15 +145,13 @@ Example response:
 
 ## Project structure
 
-The repository is organized around the Next.js app, the API routes and the shared runtime helpers:
+The repository is organized around the Next.js app, API routes and shared runtime helpers:
 
-| Path                             | Purpose                                                                   |
-| -------------------------------- | ------------------------------------------------------------------------- |
-| [src/app](src/app)               | App router pages, layouts, and API route handlers                         |
-| [src/components](src/components) | UI components for the landing page and API explorer                       |
-| [src/lib](src/lib)               | Database access, validation, HTTP helpers, logging, and env configuration |
-| [types](types)                   | Shared API and runtime type definitions                                   |
-| [public](public)                 | Static assets such as icons and manifest files                            |
+- [src/app](src/app): App router pages, layouts and API route handlers
+- [src/components](src/components): UI components for the landing page and API explorer
+- [src/lib](src/lib): Database access, validation, HTTP helpers, logging and environment configuration
+- [types](types): Shared API and runtime type definitions
+- [public](public): Static assets such as icons and the manifest
 
 ## Development
 
@@ -177,34 +173,34 @@ bun run type-check
 bun run lint
 ```
 
-The codebase uses Next.js route handlers for the API, SQLite via Node.js's built-in node:sqlite module for data access and Zod for request validation.
+The codebase uses Next.js route handlers for the API, SQLite through Node.js's built in node:sqlite module for data access and Zod for request validation.
 
 ## Security and reliability
 
-The implementation is designed with a few core safeguards:
+The implementation includes these safeguards:
 
 - Parameterized SQLite queries to avoid SQL injection
-- Strict Zod validation for request parameters
+- Zod validation for request parameters
 - Request rate limiting and request ID tracking
 
 ## Deployment
 
-Xoctionary can be deployed as a standard Next.js application. In production, make sure:
+Xoctionary can run as a standard Next.js application. In production:
 
-- The `DATABASE_PATH` points to a readable SQLite file
-- The app has access to the expected environment variables
-- The deployment platform supports Node.js and the required runtime dependencies
+- Set `DATABASE_PATH` to a readable SQLite file.
+- Give the app access to the expected environment variables.
+- Use a deployment platform that supports Node.js and the required runtime dependencies.
 
-A typical deployment target is Vercel but the project is also suitable for other Node.js-compatible hosting environments.
+Vercel is a typical deployment target. The project can also run in other Node.js compatible hosting environments.
 
 ## Contributing
 
-Contributions are welcome. If you want to improve the project:
+Contributions are welcome. To contribute:
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes and test them locally
-4. Open a pull request with context and examples
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes and test them locally.
+4. Open a pull request with context and examples.
 
 ## Support
 

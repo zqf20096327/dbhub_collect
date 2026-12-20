@@ -3,12 +3,12 @@
 <p align="center">Monorepo of the ERP/CRM for my Star Citizen organization</p>
 
 <p align="center">
-  <a href="https://github.com/simonknittel/sam/blob/main/docs/screenshot-dashboard.avif" style="display: block;">
-    <img src="https://github.com/simonknittel/sam/blob/main/docs/screenshot-dashboard.avif?raw=true" height="200" width="356">
+  <a href="https://github.com/simonknittel/sam/blob/main/pnpm-monorepo/apps/app/src/assets/screenshots/screenshot-dashboard.avif" style="display: block;">
+    <img src="https://github.com/simonknittel/sam/blob/main/pnpm-monorepo/apps/app/src/assets/screenshots/screenshot-dashboard.avif?raw=true" height="200" width="356">
   </a>
 
-  <a href="https://github.com/simonknittel/sam/blob/main/docs/screenshot-apps.avif" style="display: block;">
-    <img src="https://github.com/simonknittel/sam/blob/main/docs/screenshot-apps.avif?raw=true" height="200" width="238">
+  <a href="https://github.com/simonknittel/sam/blob/main/pnpm-monorepo/apps/app/src/assets/screenshots/screenshot-apps.avif" style="display: block;">
+    <img src="https://github.com/simonknittel/sam/blob/main/pnpm-monorepo/apps/app/src/assets/screenshots/screenshot-apps.avif?raw=true" height="200" width="238">
   </a>
 </p>
 
@@ -29,13 +29,13 @@ A selection of the features:
 - Social login with Discord
 - Dogfight Trainer: Asteroids-like mini game
 - Cornerstone Image Browser: Compare Star Citizen item skins with data from the Cornerstone database
-- More: file uploads, in-app changelog, penalty points, leaderboards, statistics, avatar creator, cargo container calculator and timezone tools
+- More: file uploads, in-app changelog, penalty points, statistics, avatar creator, cargo container calculator and timezone tools
 
 ## Core technologies
 
 Next.js, PostgreSQL, Vercel, Tailwind CSS, TypeScript, React, AWS
 
-See [docs/architecture.md](./docs/architecture.md) for the layout of the monorepo and the rules that keep the direction.
+See [docs/architecture](./docs/architecture/README.md) for the layout of the monorepo and the rules that keep the direction.
 
 ## License
 

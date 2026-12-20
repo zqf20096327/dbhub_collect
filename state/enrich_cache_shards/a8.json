@@ -1,10 +1,10 @@
 {
  "timescale/timescaledb": {
-  "commit_7d": 50,
-  "commit_90d": 382,
-  "rel_ver": "2.32.2",
-  "rel_pub": "2026-12-01",
-  "rel_days": 15,
+  "commit_7d": 0,
+  "commit_90d": 471,
+  "rel_ver": "2.32.3",
+  "rel_pub": "2026-12-10",
+  "rel_days": 10,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -18,7 +18,7 @@
    "GHSA-fh8v-663w-79w9(CVE-2022-24128,high)"
   ],
   "contrib_n": 119,
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "lang": {
    "C": 65,
    "PLpgSQL": 27,
@@ -28,11 +28,16 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "2.32.3",
+    "d": "2026-12-10",
+    "n": "* [#11222](https://github.com/timescale/timescaledb/pull/11222) Check ownership before locking and dropping chunks in `DROP TABLE`\n**Please note: When updating your database, you should connect using `psql` with the `-X` flag to prevent any `.psqlrc` commands from accidentally triggering the load of a previous TimescaleDB version.**\n* [#11225](https://github.com/timescale/timescaledb/pull/11225) Do not close an unrelated file descriptor when a telemetry connection fails\n* [#10909](https://github.com/timesca"
+   },
    {
     "t": "2.32.2",
     "d": "2026-12-01",
@@ -75,17 +80,16 @@
    }
   ],
   "etag": {
-   "release": "W/\"bf9e84a17d8e169eeeccccdd0975308149cd8522ced6afbd130ea3bb25095dc9\"",
-   "security": "W/\"0737ad2e1a4f1dcd8cb388b3a7f54b9f81ee03a3749db14fd105e5bf3b585659\""
+   "release": "W/\"13c11dae593cd44616871e365a8dda3c2b130c8185ce567b94ec6fbc29747ad6\"",
+   "security": "W/\"fb8bf9d4582da7ea582b41e0207703ff879de3462ba687361d6590851d79bf58\""
   },
   "rel_dates": [
+   "2026-12-10",
    "2026-12-01",
    "2026-11-19",
    "2026-11-12",
    "2026-10-20",
-   "2026-09-29",
-   "2026-09-17",
-   "2026-09-08"
+   "2026-09-29"
   ]
  },
  "chartdb/chartdb": {
@@ -93,7 +97,7 @@
   "commit_90d": 22,
   "rel_ver": "v1.21.0",
   "rel_pub": "2026-11-01",
-  "rel_days": 45,
+  "rel_days": 49,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -102,7 +106,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 66,
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "lang": {
    "TypeScript": 100,
    "CSS": 0,
@@ -112,8 +116,8 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261106",
-   "release": "20261106",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
@@ -134,17 +138,21 @@
    }
   ],
   "etag": {
-   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
-  }
+   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\"",
+   "release": "W/\"93ab7722bac61d9710a47068e99d988e2bef609a31fa363a422fa7f52c0802fe\""
+  },
+  "rel_dates": [
+   "2026-11-01"
+  ]
  },
  "cloudnative-pg/cloudnative-pg": {
-  "commit_7d": 43,
-  "commit_90d": 336,
-  "rel_ver": "v1.31.0-rc1",
-  "rel_pub": "2026-11-25",
-  "rel_days": 21,
-  "rel_n90": 4,
-  "rel_pre": true,
+  "commit_7d": 30,
+  "commit_90d": 370,
+  "rel_ver": "v1.31.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 10,
+  "rel_n90": 7,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 5,
   "sec_worst": "critical",
@@ -157,7 +165,7 @@
    "GHSA-423p-g724-fr39(CVE-2026-44477,critical)"
   ],
   "contrib_n": 236,
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "lang": {
    "Go": 98,
    "Shell": 2,
@@ -167,11 +175,26 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "v1.31.0",
+    "d": "2026-12-10",
+    "n": "- **`CONNECT` is revoked from `PUBLIC` on the databases created by the operator**: new clusters and new databases no longer accept connections from every role. The operator revokes `CONNECT` from `PUBLIC` on `postgres`, `template1`, and the application database of a cluster bootstrapped with `initdb`, and on every database created from a `Database` resource. The `cnpg_metrics_exporter` role keeps `CONNECT` on all of them, so monitoring continues to work. The `streaming_replica` role is granted `CONNECT` on "
+   },
+   {
+    "t": "v1.30.3",
+    "d": "2026-12-10",
+    "n": "- **`GHSA-725c-v6f3-3fwv`: password verifiers kept out of the logs**: fixed `bootstrap.initdb.import` of type `monolith` with a non-empty `roles` list, which wrote the PostgreSQL password verifiers (SCRAM-SHA-256 or md5) of all the user-created roles of the source, selected or not, to the logs of the import. The import no longer logs them and runs the statements that carry a password with PostgreSQL logging suppressed. That suppression, also used for managed roles, `DatabaseRole` resources and the passwords"
+   },
+   {
+    "t": "v1.31.0-rc2",
+    "d": "2026-12-04",
+    "n": "- **Liveness probe has a 5 second termination grace period by default**: the `postgres` container now sets the `terminationGracePeriodSeconds` of its liveness probe to the primary lease duration minus the renew deadline (5 seconds with the default timings), instead of the Pod grace period (1800 seconds by default). A stuck instance manager is now killed quickly, so it can no longer keep running while a new primary is promoted. A value set in `.spec.probes.liveness.terminationGracePeriodSeconds` takes preced"
+   },
    {
     "t": "v1.31.0-rc1",
     "d": "2026-11-25",
@@ -199,10 +222,13 @@
    }
   ],
   "etag": {
-   "release": "W/\"a8b6d8f613c7e788081aa0bec259634a95828347390aae786f3a04cee5fd068e\"",
-   "security": "W/\"539c61efb48cc2af06aa4806a7093c57aad6dce9bcd90f34db9ccdac133bfae5\""
+   "release": "W/\"5c77e39fc6669a22ed44467a0ae42a311ac1ab6d3f7733e2fd92a63025563f0c\"",
+   "security": "W/\"6ccee840ed9b10fd0ae9f9fe1f5edcd639230c2ce346a926c284033380cc79c2\""
   },
   "rel_dates": [
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-04",
    "2026-11-25",
    "2026-11-17",
    "2026-09-23",
@@ -236,12 +262,12 @@
   }
  },
  "xyproto/algernon": {
-  "commit_7d": 0,
-  "commit_90d": 81,
-  "rel_ver": "v1.18.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 24,
-  "rel_n90": 3,
+  "commit_7d": 2,
+  "commit_90d": 103,
+  "rel_ver": "v1.19.2",
+  "rel_pub": "2026-12-09",
+  "rel_days": 11,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 22,
@@ -258,7 +284,7 @@
    "GHSA-r27j-whjh-7qrq(-,critical)"
   ],
   "contrib_n": 16,
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "lang": {
    "JavaScript": 54,
    "Go": 30,
@@ -268,11 +294,31 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261125",
-   "release": "20261127",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "v1.19.2",
+    "d": "2026-12-09",
+    "n": "* security: HMR path handler fix, thanks @SWAN-HTET-NAING.\r\n* Update dependencies.\r\n* Update documentation."
+   },
+   {
+    "t": "v1.19.1",
+    "d": "2026-12-07",
+    "n": "* security: Improve path handling on Windows, thanks @2t2ot.\r\n* Update dependencies.\r\n* Update documentation."
+   },
+   {
+    "t": "v1.19.0",
+    "d": "2026-12-06",
+    "n": "Algernon 1.19.0\r\n\r\nThe new cookie hardening can mean that some webpages running Algernon may log out users and require them to log in again.\r\n\r\n* security: Use crypto/rand when generating secrets + harden cookies.\r\n* security: Validate Host header for domain directories and redirects.\r\n* Update dependencies.\r\n* Update documentation.\r\n\r\nThanks to @tikipiya and @Boring206 for security reports."
+   },
+   {
+    "t": "v1.18.1",
+    "d": "2026-12-04",
+    "n": "* Fix typos and improve documentation and comments (thanks @deining).\r\n* Security: Generate better default cookie and JWT secrets (thanks @tikipiya).\r\n* Security: Serve ACME/CertMagic through the guarded request handler (thanks @tikipya).\r\n* Update documentation.\r\n* Update dependencies."
+   },
    {
     "t": "v1.18.0",
     "d": "2026-11-22",
@@ -300,10 +346,14 @@
    }
   ],
   "etag": {
-   "release": "W/\"d8bf3aa4ea37576e13ef867684f15eb2f6934031395051b3421ca0eff7c13b12\"",
-   "security": "W/\"acb06895bba4e029849503ff1e3edaf9fde9effc093e22a7cb8d5385330dfdbb\""
+   "release": "W/\"e8cbd52969611cd6856ddee60f7cd1bc7f3a032a571732f62f16efbadc3866d5\"",
+   "security": "W/\"b882522ffed868ce21996513647730796ca2a6952e4d8b2441b02a06653af6cd\""
   },
   "rel_dates": [
+   "2026-12-09",
+   "2026-12-07",
+   "2026-12-06",
+   "2026-12-04",
    "2026-11-22",
    "2026-11-05",
    "2026-10-12"
@@ -314,7 +364,7 @@
   "commit_90d": 0,
   "rel_ver": "trieve-helm-0.2.2",
   "rel_pub": "2025-03-07",
-  "rel_days": 649,
+  "rel_days": 653,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -340,11 +390,11 @@
   }
  },
  "qicosmos/ormpp": {
-  "commit_90d": 35,
+  "commit_90d": 26,
   "commit_7d": 0,
   "rel_ver": "0.2.2",
   "rel_pub": "2026-07-29",
-  "rel_days": 140,
+  "rel_days": 144,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -358,14 +408,14 @@
    "CMake": 1,
    "C": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "etag": {
-   "release": "W/\"9bf1796741dd57c80d8bb2301b1857f21ad8112cfb0c2864b0f3a6a7c53a5739\"",
+   "release": "W/\"3915e95b14d5688528bf13b907824fd27b6ddb5ed5e84e0e346c90cb8793cb7d\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": []
@@ -397,7 +447,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.0",
   "rel_pub": "2026-03-17",
-  "rel_days": 274,
+  "rel_days": 278,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -413,24 +463,24 @@
    "Makefile": 1,
    "Shell": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "etag": {
-   "release": "W/\"cad8a395b035c40e19e63491639d6c0e5af9ca89048c41edf8cfbf7e671d5661\"",
+   "release": "W/\"5bee8a048ab8fb9a5b21cf7b83d6da5a9032b250defbbdedf719e030afae3942\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": []
  },
  "xianhc/ape-volo-admin": {
-  "commit_90d": 5,
+  "commit_90d": 6,
   "commit_7d": 0,
   "rel_ver": "V3.6.2.2",
   "rel_pub": "2026-11-08",
-  "rel_days": 38,
+  "rel_days": 42,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -445,11 +495,11 @@
    "CSS": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "dim_ts": {
    "security": "20261126",
-   "commit": "20261113",
-   "release": "20261113"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "rel_notes": [
    {
@@ -484,7 +534,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"8b515e272d1142b14b47fd66c88841a125e749d9edf2ebaf1df3f72a7dbc7c72\"",
+   "release": "W/\"3684b05c3f57ab5cf9547b6f208b077d243adde0a5516e1975630e0318ff6b01\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -495,12 +545,12 @@
   ]
  },
  "nodesocket/jsonlite": {
-  "commit_90d": 7,
-  "commit_7d": 0,
-  "rel_ver": "1.1.7",
-  "rel_pub": "2026-11-21",
-  "rel_days": 25,
-  "rel_n90": 2,
+  "commit_90d": 8,
+  "commit_7d": 1,
+  "rel_ver": "1.2.0",
+  "rel_pub": "2026-12-15",
+  "rel_days": 5,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -512,15 +562,21 @@
    "Shell": 88,
    "Makefile": 12
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261220",
   "etag": {
-   "release": "W/\"55519d340bc061fd1267d5380f0388486d4eba32653cc5ece6864c4af38f27d7\""
+   "release": "W/\"b0955860fb9a51ef709ecf56303b25ba0c8e9ff70346aeb4712563368b517009\""
   },
   "rel_dates": [
+   "2026-12-15",
    "2026-11-21",
    "2026-11-21"
   ],
   "rel_notes": [
+   {
+    "t": "1.2.0",
+    "d": "2026-12-15",
+    "n": "See [CHANGELOG.md](https://github.com/nodesocket/jsonlite/blob/master/CHANGELOG.md#120---12142026) for details."
+   },
    {
     "t": "1.1.7",
     "d": "2026-11-21",
@@ -533,17 +589,17 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121"
+   "commit": "20261220",
+   "release": "20261220"
   }
  },
  "okbob/plpgsql_check": {
-  "commit_90d": 266,
-  "commit_7d": 0,
-  "rel_ver": "v2.11.1",
-  "rel_pub": "2026-11-23",
-  "rel_days": 23,
-  "rel_n90": 8,
+  "commit_90d": 193,
+  "commit_7d": 3,
+  "rel_ver": "v2.12.1",
+  "rel_pub": "2026-12-08",
+  "rel_days": 12,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -558,15 +614,17 @@
    "Python": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"09c3cf9163ad66d7a3d6149559edd7291ca552498439a70240f7ddf59d973c64\""
+   "release": "W/\"500cda197680682c4bdba5882ba978d23dd67200c8bcc40613be9536167e7152\""
   },
   "rel_dates": [
+   "2026-12-08",
+   "2026-12-03",
    "2026-11-23",
    "2026-11-18",
    "2026-10-25",
@@ -574,13 +632,19 @@
    "2026-10-10",
    "2026-10-07",
    "2026-10-05",
-   "2026-09-27",
-   "2026-09-16",
-   "2026-09-05",
-   "2026-09-04",
-   "2026-09-04"
+   "2026-09-27"
   ],
   "rel_notes": [
+   {
+    "t": "v2.12.1",
+    "d": "2026-12-08",
+    "n": "## What's Changed\r\n* Add plpgsql_profiler_function_branches_tb by @CarlAllenn in https://github.com/okbob/plpgsql_check/pull/232\r\n\r\n## New Contributors\r\n* @CarlAllenn made their first contribution in https://github.com/okbob/plpgsql_check/pull/232\r\n\r\n**Full Changelog**: https://github.com/okbob/plpgsql_check/compare/v2.11.3...v2.12.1"
+   },
+   {
+    "t": "v2.11.3",
+    "d": "2026-12-03",
+    "n": "- fix possible crash in special case\r\n- minor enhancements\r\n\r\n**Full Changelog**: https://github.com/okbob/plpgsql_check/compare/v2.11.1...v2.11.3"
+   },
    {
     "t": "v2.11.1",
     "d": "2026-11-23",
@@ -620,16 +684,6 @@
     "t": "v2.10.11",
     "d": "2026-09-27",
     "n": "- code cleaning + fixing some false alarms\r\n\r\n**Full Changelog**: https://github.com/okbob/plpgsql_check/compare/v2.10.10...v2.10.11"
-   },
-   {
-    "t": "v2.10.10",
-    "d": "2026-09-16",
-    "n": "- code cleaning\r\n\r\n**Full Changelog**: https://github.com/okbob/plpgsql_check/compare/v2.10.9...v2.10.10"
-   },
-   {
-    "t": "v2.10.9",
-    "d": "2026-09-05",
-    "n": "- fix unstable regress test"
    }
   ]
  },
@@ -653,7 +707,7 @@
   "commit_7d": 0,
   "rel_ver": "1.23.0",
   "rel_pub": "2022-09-17",
-  "rel_days": 1551,
+  "rel_days": 1555,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -686,7 +740,7 @@
  },
  "dennisss/dacha": {
   "commit_90d": 38,
-  "commit_7d": 0,
+  "commit_7d": 6,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -701,23 +755,23 @@
    "Python": 0,
    "C": 0
   },
-  "enriched_at": "20261108",
+  "enriched_at": "20261220",
   "etag": {
-   "release": "\"7fa22a6451e8957c336b717a87c2e81f3bf6c1db54faeb553e384e84161143bb\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
   "rel_dates": [],
   "dim_ts": {
-   "commit": "20261108",
-   "release": "20261108"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "rel_n90": 0
  },
  "MySqlBackupNET/MySqlBackup.Net": {
-  "commit_90d": 2,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "v2.7",
   "rel_pub": "2026-03-21",
-  "rel_days": 270,
+  "rel_days": 274,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -732,7 +786,7 @@
    "CSS": 3,
    "JavaScript": 1
   },
-  "enriched_at": "20261103",
+  "enriched_at": "20261220",
   "rel_notes": [
    {
     "t": "v2.7",
@@ -751,9 +805,13 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261103",
-   "release": "20261103"
-  }
+   "commit": "20261220",
+   "release": "20261220"
+  },
+  "etag": {
+   "release": "W/\"dd74179316eb9cc0eeebfff814e16f4292e497f0dfb4fcd264c92e1ebe48d465\""
+  },
+  "rel_dates": []
  },
  "Imfdj/vue-beehive": {
   "commit_90d": 0,
@@ -775,11 +833,11 @@
   "enriched_at": "20260927"
  },
  "oracle/odpi": {
-  "commit_90d": 10,
-  "commit_7d": 0,
+  "commit_90d": 8,
+  "commit_7d": 1,
   "rel_ver": "v26.1.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 25,
+  "rel_days": 26,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -795,7 +853,7 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "rel_notes": [
    {
     "t": "v26.1.0",
@@ -819,15 +877,14 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"04252673eaaf8353d945577736d9fa1b3676d6047b5b5675ee06c0537eb2daba\""
+   "release": "W/\"f9c4b43ee44b3b8043e392480d96c30a988e669e43e8f9cc2957b056328270e8\""
   },
   "rel_dates": [
-   "2026-11-24",
-   "2026-09-10"
+   "2026-11-24"
   ]
  },
  "bdurand/seamless_database_pool": {
@@ -907,16 +964,17 @@
   "enriched_at": "20260927"
  },
  "nubo-db/dynoxide": {
-  "rel_ver": "v1.8.0",
-  "rel_pub": "2026-11-20",
-  "rel_days": 26,
-  "rel_n90": 7,
+  "rel_ver": "v1.9.1",
+  "rel_pub": "2026-12-09",
+  "rel_days": 11,
+  "rel_n90": 13,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 4,
+  "sec_n": 5,
   "sec_worst": "high",
-  "sec_last": "2026-12-03",
+  "sec_last": "2026-12-09",
   "sec_ids": [
+   "GHSA-6qwp-pf5q-m4x4(-,medium)",
    "GHSA-9hqg-j4p2-jj98(-,high)",
    "GHSA-3rv6-mrj3-vf9j(-,low)",
    "GHSA-gwhp-7jch-7xj6(-,high)",
@@ -930,30 +988,69 @@
    "Shell": 2,
    "HTML": 0
   },
-  "enriched_at": "20261205",
-  "commit_90d": 1184,
-  "commit_7d": 0,
+  "enriched_at": "20261220",
+  "commit_90d": 1163,
+  "commit_7d": 9,
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261125",
-   "security": "20261205"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "etag": {
-   "security": "W/\"7b4a8104ccfc1f074391ba40f5beb807bc931c625d0fda74358568ec645f6e28\"",
-   "release": "W/\"e5bcb6a89b256a13ab274c9705754d075159e3ca11e93488ff8545fe6d94051e\""
+   "security": "W/\"cbb45996fc4eeb5a61142c3f47f36ccb6ef756672b6575ba2a46c30ef68af3a9\"",
+   "release": "W/\"35c148e9744f42b79ca41685400d7a55b17279eb6c95881c9d04bc9469a25d4d\""
   },
   "rel_dates": [
+   "2026-12-09",
+   "2026-12-04",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-11-27",
    "2026-11-20",
    "2026-11-17",
    "2026-11-07",
    "2026-10-23",
    "2026-10-21",
-   "2026-10-10",
-   "2026-09-20",
-   "2026-09-14",
-   "2026-09-03"
+   "2026-10-10"
   ],
   "rel_notes": [
+   {
+    "t": "v1.9.1",
+    "d": "2026-12-09",
+    "n": "([GHSA-6qwp-pf5q-m4x4](https://github.com/nubo-db/dynoxide/security/advisories/GHSA-6qwp-pf5q-m4x4),\nDynamoDB listener, with any credentials or none, aborted the whole process."
+   },
+   {
+    "t": "v1.9.0",
+    "d": "2026-12-04",
+    "n": "DynamoDB names, and Dynoxide no longer refuses them either.\nthe database file, and a restore makes a new table holding the items as\nThe first writable open by this release moves a database to schema version\nconformance fix that cites the DynamoDB answer it matches, directly or by\ntable with items of its own, as DynamoDB does, where 1.8.1 refused it with\n`_stream_records`) in any case, and names starting `sqlite_`, are valid\n([#366](https://github.com/nubo-db/dynoxide/issues/366))\nEach table and index create"
+   },
+   {
+    "t": "v1.8.2",
+    "d": "2026-12-03",
+    "n": "database through the HTTP server**\n([GHSA-9hqg-j4p2-jj98](https://github.com/nubo-db/dynoxide/security/advisories/GHSA-9hqg-j4p2-jj98),\n`dynoxide-rs` 0.9.5 to 4.1.1), the DynamoDB listener answered a CORS\n[SECURITY.md](SECURITY.md#the-dynamodb-http-listener) lists what the check\nURL or running in a sandboxed iframe sends, so serve such a page from a\nline says that later refusals are logged at debug level only. DynamoDB\nanswers every origin, and so does DynamoDB Local by default. Dynoxide no\npage open in a b"
+   },
+   {
+    "t": "v0.13.1",
+    "d": "2026-12-03",
+    "n": "The server now answers a request that carries an `Origin` header only when the origin is `http` or `https` with the host `localhost`, `127.0.0.1` or `[::1]`, on any port. Any other origin gets `403` with a plain-text body before any operation runs, on every method and path, CORS preflights included. That covers `Origin: null`, which a page opened from a `file://` URL or running in a sandboxed iframe sends, so serve such a page from a loopback port. A request with no `Origin` header is served as before. SDKs"
+   },
+   {
+    "t": "v0.12.1",
+    "d": "2026-12-03",
+    "n": "The server now answers a request that carries an `Origin` header only when the origin is `http` or `https` with the host `localhost`, `127.0.0.1` or `[::1]`, on any port. Any other origin gets `403` with a plain-text body before any operation runs, on every method and path, CORS preflights included. That covers `Origin: null`, which a page opened from a `file://` URL or running in a sandboxed iframe sends, so serve such a page from a loopback port. A request with no `Origin` header is served as before. SDKs"
+   },
+   {
+    "t": "v0.9.14",
+    "d": "2026-12-03",
+    "n": "database through the HTTP server**\n([GHSA-9hqg-j4p2-jj98](https://github.com/nubo-db/dynoxide/security/advisories/GHSA-9hqg-j4p2-jj98),\nHigh). From 0.9.5 to 0.9.13 the DynamoDB listener answered a CORS preflight\nURL or running in a sandboxed iframe sends, so serve such a page from a\npage open in a browser on the machine can then reach the database. Windows\n`dynoxide mcp` starts no DynamoDB listener and doesn't take the flag, and"
+   },
+   {
+    "t": "v1.8.1",
+    "d": "2026-11-27",
+    "n": "and reads it from where its settings start a new shard. Database files need\nthe new table. DynamoDB accepts these names, and Dynoxide still refuses\nanswer closer to DynamoDB's, backed by a recorded AWS observation, used to\n- **DescribeStream returns a `ShardId` in DynamoDB's shape.** It's now\n8 hex digits: 37 characters whatever the table's name, as DynamoDB returned\nand which ran past the 65 characters DynamoDB's API allows when the name was\n([#361](https://github.com/nubo-db/dynoxide/issues/361))\nnot exis"
+   },
    {
     "t": "v1.8.0",
     "d": "2026-11-20",
@@ -968,41 +1065,6 @@
     "t": "v1.6.0",
     "d": "2026-11-07",
     "n": "reads, request validation and number handling closer to DynamoDB, so some\n`ExpressionAttributeNames` alias**, as DynamoDB does, in key condition,\n([#274](https://github.com/nubo-db/dynoxide/issues/274)).\n- **PartiQL reads one partition where DynamoDB does.** A `SELECT` whose OR\n([#278](https://github.com/nubo-db/dynoxide/issues/278),\n[#292](https://github.com/nubo-db/dynoxide/pull/292), thanks\n`pk = 'k' AND (NOT sk = 's0' OR x = 0)`, with DynamoDB's `Filter Expression\n2026 ([#282](https://github.com/nubo-db"
-   },
-   {
-    "t": "v1.5.0",
-    "d": "2026-10-23",
-    "n": "new image anyway ([#260](https://github.com/nubo-db/dynoxide/issues/260)).\nerrors in line with DynamoDB, so some requests answer differently: see\n`native-sqlite,http-server`. The default features, `full` and the\nDynamoDB bills a vector attribute at four bytes per dimension on reads now,\nvector by its numbers ([#264](https://github.com/nubo-db/dynoxide/issues/264)).\nprojection returns**, as `BatchGetItem` and DynamoDB already did. A read of\n([#265](https://github.com/nubo-db/dynoxide/issues/265)).\n- **A stre"
-   },
-   {
-    "t": "v1.4.0",
-    "d": "2026-10-21",
-    "n": "aborting its task, which left the connection tasks holding the database, so\nanswers in line with DynamoDB, so some requests answer differently: see\n- `Database::scan` and `Database::query` check a request built in Rust as the\n0 on either, and on `Database::scan` a `Select` or `ReturnConsumedCapacity`\nfrom `Database::scan` rather than from decoding the request, so a\n`query` tools refuse a `limit` of 0, as DynamoDB refuses a `Limit` of 0.\na file-backed database's files stayed open (and could not be deleted on"
-   },
-   {
-    "t": "v1.3.0",
-    "d": "2026-10-10",
-    "n": "DynamoDB doesn't have, such as `FOO`, or with none at all, was dropped, so\n- `Database::sweep_ttl`, and the MCP `sweep_ttl` tool that calls it, no longer\nand an interrupted step leaves the database at the version before that step. `UpdateTable` can now add one. CreateTable and UpdateTable\ngets DynamoDB's short `Nesting Levels have exceeded supported limits`.\nDELETE is refused with DynamoDB's \"Aliasing is not supported\". A SELECT used\nlevel, with DynamoDB's `Nesting Levels have exceeded supported limits` and"
-   },
-   {
-    "t": "v1.2.1",
-    "d": "2026-09-20",
-    "n": "### Security\n\n- **`rmcp` moves to 2.2.0**, clearing GHSA-9pj6-vhgr-3mwh, GHSA-33f5-2c5q-wgwj\n  and GHSA-9g45-5xwm-f3wc against the 1.x line. None of the three was reachable\n  from a Dynoxide build: two cover client transports this crate never compiles,\n  and the session-table leak sits behind rmcp's `stateful_mode`, which the MCP\n  HTTP transport sets to `false`. 1.8.0 is the end of the 1.x line, so there was\n  no backport to take. The MCP protocol version on the wire is unchanged.\n- **`rustls` moves to 0.2"
-   },
-   {
-    "t": "v1.2.0",
-    "d": "2026-09-14",
-    "n": "extension. The value is tagged with its DynamoDB type, so the string `\"123\"`\nmap, as they are one number to DynamoDB, and a duplicated set member no\n([#201](https://github.com/nubo-db/dynoxide/issues/201)).\n([#202](https://github.com/nubo-db/dynoxide/issues/202)).\n([#203](https://github.com/nubo-db/dynoxide/issues/203)).\n([#200](https://github.com/nubo-db/dynoxide/issues/200)).\n- `import --mcp` tells the agent what the import did. `get_database_info`\n- `contains` against a number set compares numerically, a"
-   },
-   {
-    "t": "v1.1.0",
-    "d": "2026-09-03",
-    "n": "### Behaviour changes\n\n- **`BatchGetItem` with an empty `RequestItems` map now answers the standard\n  validation envelope** rather than a bespoke sentence: `1 validation error\n  detected: Value at 'RequestItems' failed to satisfy constraint: Member must\n  have length greater than or equal to 1`. AWS moved the operation onto that\n  message in 32 of the 33 regions observed on 2026-09-02. `BatchWriteItem` has\n  not followed and keeps `The requestItems parameter is required for\n  BatchWriteItem`, so the two sib"
-   },
-   {
-    "t": "v1.0.0",
-    "d": "2026-08-25",
-    "n": "- **Breaking (Rust API):** `storage_backend::StorageBackend` is sealed. It stays public and can still be named and used as a bound, which is what `Database<S>` and the wasm dispatch functions need, but only Dynoxide's own backends implement it. The trait's method set tracks what the engine can do rather than a stable interface, and vector index support alone added seven methods to it. Left open, each such addition would have been a major. `docs/versioning.md` carries the reasoning; unsealing is a minor if t"
    }
   ]
  },
@@ -1055,7 +1117,7 @@
  "Altinity/altinity-dashboard": {
   "rel_ver": "v0.1.6",
   "rel_pub": "2022-11-18",
-  "rel_days": 1489,
+  "rel_days": 1493,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1093,7 +1155,7 @@
  "gocom/danpu": {
   "rel_ver": "2.7.0",
   "rel_pub": "2018-11-06",
-  "rel_days": 2962,
+  "rel_days": 2966,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1110,7 +1172,7 @@
  "orochi-network/zkDatabase": {
   "rel_ver": "v1.1.0-rc",
   "rel_pub": "2024-09-25",
-  "rel_days": 812,
+  "rel_days": 816,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1131,7 +1193,7 @@
  "jensteichert/colt": {
   "rel_ver": "v0.0.15",
   "rel_pub": "2025-01-17",
-  "rel_days": 698,
+  "rel_days": 702,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1161,7 +1223,7 @@
  "MattiLehtinen/postgrator-cli": {
   "rel_ver": "v10.0.0",
   "rel_pub": "2026-07-19",
-  "rel_days": 150,
+  "rel_days": 154,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1178,7 +1240,7 @@
  "rueian/pgbroker": {
   "rel_ver": "v0.0.18",
   "rel_pub": "2024-03-26",
-  "rel_days": 995,
+  "rel_days": 999,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1196,7 +1258,7 @@
  "MarlBurroW/kinbot": {
   "rel_ver": "v0.41.0",
   "rel_pub": "2026-05-12",
-  "rel_days": 218,
+  "rel_days": 222,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1217,7 +1279,7 @@
  "MariaDB/wordpress-mariadb-health-checks": {
   "rel_ver": "1.1.0",
   "rel_pub": "2023-06-15",
-  "rel_days": 1283,
+  "rel_days": 1284,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1263,7 +1325,7 @@
  "gargmegham/PubMedGPT": {
   "rel_ver": "v0.1.2",
   "rel_pub": "2023-05-17",
-  "rel_days": 1309,
+  "rel_days": 1313,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1281,7 +1343,7 @@
  "blackstorm/goose": {
   "rel_ver": "v0.1.2",
   "rel_pub": "2023-03-20",
-  "rel_days": 1367,
+  "rel_days": 1371,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1315,7 +1377,7 @@
  "ahmedeldamaty20/Mercora": {
   "rel_ver": "v1.0",
   "rel_pub": "2024-09-06",
-  "rel_days": 831,
+  "rel_days": 835,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1336,7 +1398,7 @@
  "jeffreykemp/mailgun-plsql-api": {
   "rel_ver": "v1.3",
   "rel_pub": "2020-09-29",
-  "rel_days": 2269,
+  "rel_days": 2273,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1355,7 +1417,7 @@
  "Velocidex/SQLiteHunter": {
   "rel_ver": "v0.1",
   "rel_pub": "2023-12-09",
-  "rel_days": 1103,
+  "rel_days": 1107,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1410,7 +1472,7 @@
  "TencentCloud/tc-ocr-sdk": {
   "rel_ver": "v1.0.9",
   "rel_pub": "2021-11-26",
-  "rel_days": 1849,
+  "rel_days": 1850,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1464,7 +1526,7 @@
  "TristanBilot/bqfetch": {
   "rel_ver": "1.1.0",
   "rel_pub": "2023-05-08",
-  "rel_days": 1318,
+  "rel_days": 1322,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1513,7 +1575,7 @@
  "bruhxax/Link-Bot": {
   "rel_ver": "2.2.5",
   "rel_pub": "2026-09-27",
-  "rel_days": 80,
+  "rel_days": 84,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1632,7 +1694,7 @@
  "deemru/w8io": {
   "rel_ver": "5.0.356",
   "rel_pub": "2025-08-10",
-  "rel_days": 493,
+  "rel_days": 497,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1652,7 +1714,7 @@
  "sqlighter/sqlighter": {
   "rel_ver": "0.29.0-alpha",
   "rel_pub": "2022-08-19",
-  "rel_days": 1580,
+  "rel_days": 1584,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1715,7 +1777,7 @@
  "XcloudFance/Verdant_Search": {
   "rel_ver": "v0.2",
   "rel_pub": "2021-08-06",
-  "rel_days": 1958,
+  "rel_days": 1962,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1766,7 +1828,7 @@
  "amosmos/laravel-cli-create-user": {
   "rel_ver": "v1.5",
   "rel_pub": "2020-09-10",
-  "rel_days": 2288,
+  "rel_days": 2292,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1798,7 +1860,7 @@
  "vojir-mikulas/red": {
   "rel_ver": "v0.23.0",
   "rel_pub": "2026-08-21",
-  "rel_days": 117,
+  "rel_days": 121,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -1898,7 +1960,7 @@
  "dmedovich/queen": {
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-07-26",
-  "rel_days": 143,
+  "rel_days": 147,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1933,7 +1995,7 @@
  "digitalstars/DataBase": {
   "rel_ver": "v1.1.1",
   "rel_pub": "2025-01-12",
-  "rel_days": 703,
+  "rel_days": 707,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1981,7 +2043,7 @@
  "braedonsaunders/openbooks": {
   "rel_ver": "v0.1.0-alpha.3",
   "rel_pub": "2026-08-05",
-  "rel_days": 133,
+  "rel_days": 137,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -2045,7 +2107,7 @@
  "terraform-do-modules/terraform-digitalocean-database": {
   "rel_ver": "v1.0.7",
   "rel_pub": "2026-05-09",
-  "rel_days": 221,
+  "rel_days": 225,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2078,7 +2140,7 @@
  "patrickschiller/openclockwork": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-09-09",
-  "rel_days": 98,
+  "rel_days": 102,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -2151,7 +2213,7 @@
  "droid-forge/database": {
   "rel_ver": "1.0.3",
   "rel_pub": "2020-09-02",
-  "rel_days": 2296,
+  "rel_days": 2300,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2183,7 +2245,7 @@
  "aakash-rajur/sqlxgen": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2023-10-09",
-  "rel_days": 1164,
+  "rel_days": 1168,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2239,7 +2301,7 @@
  "turbot/steampipe-plugin-crtsh": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2025-10-13",
-  "rel_days": 429,
+  "rel_days": 433,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2460,7 +2522,7 @@
   "commit_7d": 0,
   "rel_ver": "v2026.04.03",
   "rel_pub": "2026-04-04",
-  "rel_days": 259,
+  "rel_days": 260,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2573,7 +2635,7 @@
  "logshed/logshed": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-09-16",
-  "rel_days": 91,
+  "rel_days": 95,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -2849,7 +2911,7 @@
   "commit_7d": 3,
   "rel_ver": "8.6.1",
   "rel_pub": "2026-12-16",
-  "rel_days": 3,
+  "rel_days": 4,
   "rel_n90": 19,
   "rel_pre": false,
   "rel_none": false,
@@ -3132,7 +3194,7 @@
  "stokaro/ptah": {
   "rel_ver": "v0.13.0",
   "rel_pub": "2026-10-06",
-  "rel_days": 71,
+  "rel_days": 75,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3386,8 +3448,8 @@
   },
   "rel_ver": "quipu-ai-v0.17.0",
   "rel_pub": "2026-11-05",
-  "rel_days": 41,
-  "rel_n90": 21,
+  "rel_days": 45,
+  "rel_n90": 20,
   "rel_pre": false,
   "rel_none": false,
   "rel_dates": [
@@ -3631,5 +3693,332 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "workizon/veqsio": {
+  "etag": {
+   "release": "W/\"ea1a47207817b8a25957ce2e94853148835306c2792974c9fc28743c394fb0ca\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.6.1",
+  "rel_pub": "2026-12-15",
+  "rel_days": 5,
+  "rel_n90": 13,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-15",
+   "2026-12-14",
+   "2026-12-11",
+   "2026-12-10",
+   "2026-12-07",
+   "2026-11-24",
+   "2026-11-20",
+   "2026-11-20",
+   "2026-11-20",
+   "2026-11-20",
+   "2026-11-20",
+   "2026-11-20",
+   "2026-11-20"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.6.1",
+    "d": "2026-12-15",
+    "n": "[security]\n\n### Fixed\n\n- **Purchased licence keys were rejected on self-hosted installs.** The licence public key (`2026a`) was missing from `packages/api/src/license/public-keys.ts`, so an instance without `VEQSIO_LICENSE_PUBLIC_KEYS` treated every key as invalid and ran as the community edition. The public key is now built in (a public key is not a secret); extra keys can still be added with `VEQSIO_LICENSE_PUBLIC_KEYS`.\n\n### Security\n\nFindings of an internal security review. None needed prior access beyo"
+   },
+   {
+    "t": "v1.6.0",
+    "d": "2026-12-14",
+    "n": "- **Faster counts and lists on instances with issue security levels.** The API now turns PostgreSQL's JIT compiler off on its request connections: on 300,000 issues (30% under a security level) the count of visible issues dropped from about 590 ms to 318 ms, because JIT spent about 400 ms compiling the per-row sub-plans. `DB_JIT=on` keeps the server's setting (needed behind a connection pooler that refuses startup parameters). Measurements in `docs/performance.md`."
+   },
+   {
+    "t": "v1.5.0",
+    "d": "2026-12-11",
+    "n": "- **Upgrade from the administration** (Administration > Licence > Version): \"Back up and upgrade\" with a separate updater service that makes a verified database dump, pulls signed releases by digest, runs the migrations and starts the new version, and starts the previous images again if the new one does not become healthy. Requests to the updater are signed, and only the updater (not the API) has access to the Docker socket. Written and tested against a simulated host only, not yet on a real installation. S"
+   },
+   {
+    "t": "v1.4.1",
+    "d": "2026-12-10",
+    "n": "### Database"
+   },
+   {
+    "t": "v1.4.0",
+    "d": "2026-12-07",
+    "n": "### Changed\n- Licensed seats: service-desk customers who only use the customer portal are no longer counted as users.\n- About page: clearer wording about the open-source core and the paid modules, in every interface language."
+   },
+   {
+    "t": "v1.3.1",
+    "d": "2026-11-24",
+    "n": "- Background jobs could exhaust the database connection pool and stall every request (each job held one connection for its lock and waited for a second one). Job locks now use their own small pool (`DB_JOB_LOCK_POOL_MAX`, default 16)."
+   },
+   {
+    "t": "v1.3.0",
+    "d": "2026-11-20",
+    "n": "### Added\n- Veqsio for Open Source: open-source projects get a free licence with every paid feature (see `docs/open-source-program.md`).\n- Interface language for dates, numbers and relative times (\"5 minutes ago\", \"in 2 days\") follows the chosen language with the correct plural forms, and the page language (`<html lang>`) is set on every page.\n- About 700 more interface texts are translated into German, Spanish, Russian, French, Portuguese, Chinese and Japanese: messages built in code, board and service des"
+   },
+   {
+    "t": "v1.2.3",
+    "d": "2026-11-20",
+    "n": "### Fixed\n- About 600 interface texts (messages built in code, board and service desk screens, confirmations, tooltips) were passed through the translation function but had no\n  translation and showed in English. They are now translated into German, Spanish, Russian, French, Portuguese, Chinese and Japanese."
+   },
+   {
+    "t": "v1.2.2",
+    "d": "2026-11-20",
+    "n": "### Fixed\n- The calendar showed English weekday names; they now follow the interface language. The Administration overview and its menu now translate the section descriptions and hints.\n- Installation with a domain and automatic HTTPS (Let's Encrypt) was tested on a clean server together with the upgrade path."
+   },
+   {
+    "t": "v1.2.1",
+    "d": "2026-11-20",
+    "n": "### Fixed\n- Upgrading from 1.2.0 or earlier: Valkey 8 cannot read the data file of Redis 7.4 (RDB format 12) and stopped in a restart loop. The Compose files now use a new volume\n  (`valkey_data`), so the old file is simply ignored. Only sessions and caches are lost, so people sign in once more. The old `redis_data` volume can be removed\n  after the upgrade (`docker volume rm <project>_redis_data`)."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "TypeScript": 99,
+   "Shell": 0,
+   "CSS": 0,
+   "JavaScript": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "brianhliou/mistboard": {
+  "etag": {
+   "release": "W/\"fbdef764442f7f25bfe98fe0356b4fed8fe5b256e26d06d23d0ed562cee4c02b\"",
+   "security": "W/\"8c24f3db00bd80e497a7eee590422833b901e828f685bd28d29f601fe8ca1b29\""
+  },
+  "rel_ver": "engines-7eaae7cdaaf6",
+  "rel_pub": "2026-12-11",
+  "rel_days": 9,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-11",
+   "2026-11-28",
+   "2026-11-15",
+   "2026-11-14",
+   "2026-11-10"
+  ],
+  "rel_notes": [
+   {
+    "t": "engines-7eaae7cdaaf6",
+    "d": "2026-12-11",
+    "n": "classical260809.toml=sha256:97104e1413472c0d5e0224e729515344bdb5e4a71383117234180bef7781cc6c\nmix9svqstandard_bs15.bin.lz4=sha256:84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d\nmodel210901.bin=sha256:b3425ab5dbb73b25aad6f1c816e4700438c1fca265bf7a9c42aa3c2c006444af\nrapfi-NETWORKS-CC0.txt=sha256:5537d4d10b76b81b6e8dfd8b644480a4b1efa332fbb0cdb61126c5be781ef7b4\nkatago-go.ref=fd0723fdbc0e9d82cf269c9630af8c27c57c07c4"
+   },
+   {
+    "t": "engines-b815b7463500",
+    "d": "2026-11-28",
+    "n": "classical260809.toml=sha256:97104e1413472c0d5e0224e729515344bdb5e4a71383117234180bef7781cc6c\nmix9svqstandard_bs15.bin.lz4=sha256:84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d\nmodel210901.bin=sha256:b3425ab5dbb73b25aad6f1c816e4700438c1fca265bf7a9c42aa3c2c006444af\nrapfi-NETWORKS-CC0.txt=sha256:5537d4d10b76b81b6e8dfd8b644480a4b1efa332fbb0cdb61126c5be781ef7b4"
+   },
+   {
+    "t": "engines-337a63965498",
+    "d": "2026-11-15",
+    "n": "classical260809.toml=sha256:97104e1413472c0d5e0224e729515344bdb5e4a71383117234180bef7781cc6c\nmix9svqstandard_bs15.bin.lz4=sha256:84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d\nmodel210901.bin=sha256:b3425ab5dbb73b25aad6f1c816e4700438c1fca265bf7a9c42aa3c2c006444af\nrapfi-NETWORKS-CC0.txt=sha256:5537d4d10b76b81b6e8dfd8b644480a4b1efa332fbb0cdb61126c5be781ef7b4"
+   },
+   {
+    "t": "engines-07239aa44ccf",
+    "d": "2026-11-14",
+    "n": "classical260809.toml=sha256:97104e1413472c0d5e0224e729515344bdb5e4a71383117234180bef7781cc6c\nmix9svqstandard_bs15.bin.lz4=sha256:84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d\nmodel210901.bin=sha256:b3425ab5dbb73b25aad6f1c816e4700438c1fca265bf7a9c42aa3c2c006444af\nrapfi-NETWORKS-CC0.txt=sha256:5537d4d10b76b81b6e8dfd8b644480a4b1efa332fbb0cdb61126c5be781ef7b4"
+   },
+   {
+    "t": "engines-1368b5391618",
+    "d": "2026-11-10",
+    "n": "classical260809.toml=sha256:97104e1413472c0d5e0224e729515344bdb5e4a71383117234180bef7781cc6c\nmix9svqstandard_bs15.bin.lz4=sha256:84334f5db96f45b3e36ebdde06d2259d878ae1eb347b7cf74574ac908b8d9e7d\nmodel210901.bin=sha256:b3425ab5dbb73b25aad6f1c816e4700438c1fca265bf7a9c42aa3c2c006444af\nrapfi-NETWORKS-CC0.txt=sha256:5537d4d10b76b81b6e8dfd8b644480a4b1efa332fbb0cdb61126c5be781ef7b4"
+   }
+  ],
+  "sec_n": 2,
+  "sec_worst": "high",
+  "sec_last": "2026-06-01",
+  "sec_ids": [
+   "GHSA-3fx7-qqvq-hx9q(-,medium)",
+   "GHSA-gfmx-mr6h-gfj3(-,high)"
+  ],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 88,
+   "JavaScript": 7,
+   "CSS": 4,
+   "HTML": 1,
+   "Python": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Bormotoon/BormoStats": {
+  "etag": {
+   "release": "W/\"1bce0192d74ab0797c1b14c7bfdf010d8a52b09d39ef005e446ce8bd08f497b6\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.8.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 0,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-20",
+   "2026-12-15",
+   "2026-12-12",
+   "2026-12-11",
+   "2026-12-07",
+   "2026-11-04",
+   "2026-10-18"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.8.0",
+    "d": "2026-12-20",
+    "n": "- **Детерминированное алгоритмическое ядро (`common/bidder_engine.py`, `bidder_forecast.py`, `bidder_clusters.py`):** адаптивные окна `(7, 14, 30, 60, 90)` + байесовское сглаживание CTR/CR, иерархический контроллер `DRR → CPO` от фактического среднего чека и юнит-экономики, связка с РНП-планом (`resolve CPO`), расписание `7×24`, дежурная "
+   },
+   {
+    "t": "v1.7.5",
+    "d": "2026-12-15",
+    "n": "- **Сквозной разрез и фильтр `fulfillment_model` (`FBO/FBW/FBY` | `FBS` | `DBS/rFBS`)** для всех трёх площадок (WB, Ozon, ЯМ) — миграция ClickHouse `0067`, единый контракт `common/fulfillment.py`, изоляция `QueryCache`, строгий закон сохранения (`FBO + FBS + DBS + unattributed == All`) без двойного счёта общих расходов и общий UI-компонент `FulfillmentModelFilter` на "
+   },
+   {
+    "t": "v1.7.0",
+    "d": "2026-12-12",
+    "n": "- **UI/UX Polish & Quick Warehouse Link:** Independent scrolling for sidebar settings, container-responsive `BormoSkladBridgeCard`, **Open warehouse** header shortcut when BormoBridge is connected, translated History datasets (`sales`/`stocks`), viewport-contained Pricing table scroll, inset rounded table scrollbars, `6px` P&L scrollbar gap, and unified `<select>` styling with progressive `appearance: base-select`.\n- **Security & Reliability:** Disabled HTTP caching on API responses (`Cache-Control: no-stor"
+   },
+   {
+    "t": "v1.6.0",
+    "d": "2026-12-11",
+    "n": "- **Reliability & UX:** Isolated per-org and per-stream errors in `sync_now` / Celery, bidirectional `options` and `disconnect` sync, `BORMO_BRIDGE_SELF_URL`, and fixed keystroke refetch bug in `BormoSkladBridgeCard`."
+   },
+   {
+    "t": "v1.4.0",
+    "d": "2026-12-07",
+    "n": "- **Security, Finance & UI Hardening (Phases 0–4)**: tightened CSP, Celery queue isolation, Redis lock TTLs & `auth_epoch` cross-worker cache invalidation, dynamic `Retry-After` rate limiting, tenant cost isolation, LLM `<review>` prompt isolation, 1% tax rate & unit economics fixes, Ozon batching, WB Moscow TZ alignment, and UI fixes.\n- **Supply-Chain & Dependency Refresh**: updated Python, Frontend, Docker images (`nginx:1.31.9-alpine`, `clickhouse/clickhouse-server:26.3.70.5`, `redis:8.12.0`), and CI a"
+   },
+   {
+    "t": "v1.3.0",
+    "d": "2026-11-04",
+    "n": "- `pytest` unit, worker, and ClickHouse/Redis integration suites;\n- 11 `raw_ym_*` ClickHouse tables, staging transforms, and marts (`mrt_finance_daily_ym.sql`, `mrt_pnl_monthly.sql` with double-counting guard for Sales Boost), plus historical delivery tracking (`raw_ym_delivered_snapshots`) and return reconciliation.\n- $O(N + S)$ streaming analytics engine (`common/article_economics.py`) with composite `(account_id, sku)` keys across Wildberries, Ozon, Yandex Market, and \"All marketplaces\".\n- Marketplace pi"
+   },
+   {
+    "t": "v1.2.0",
+    "d": "2026-10-18",
+    "n": "- **clickhouse-connect 1.x is not adopted yet.** Closing a client no longer frees its own pool.\n- `pytest` with ClickHouse 26.3 and Redis 8.10 integration tests;\n- ClickHouse **26.2 → 26.3.55.2 LTS**;\n- Redis **7.4 → 8.10**;\n**ClickHouse and the CPU.** ClickHouse builds after 26.3 need AVX2 (x86-64-v3) and die with \"Illegal instruction\" on older CPUs. That is why the release pins 26.3 LTS, and Dependabot ignores ClickHouse ≥ 26.4.\n- `WB_TOKEN_FEEDBACKS`: a WB token with the \"Вопросы и отзы"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 76,
+   "JavaScript": 23,
+   "CSS": 1,
+   "Shell": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "shevchuk/clooq": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Clojure": 100,
+   "Nix": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "everhush/vm_interface": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 94,
+   "Shell": 3,
+   "PowerShell": 1,
+   "Java": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "MikoYeah/Wepollo": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Java": 72,
+   "JavaScript": 13,
+   "HTML": 13,
+   "Shell": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

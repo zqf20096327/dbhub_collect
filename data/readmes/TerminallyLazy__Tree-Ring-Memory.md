@@ -106,7 +106,27 @@ tree-ring init
 tree-ring integrations status
 ```
 
-If memory seems silent, run `tree-ring integrations status --verbose`. The last
+With CLI 0.15.14, run `tree-ring doctor` from the checkout you want to
+inspect. It leaves uninitialized checkouts alone. The report shows the store,
+managed files, recent recall, current capture count and legacy records that may
+have missed the project. It never rewrites those records.
+
+If `init` preserved an existing `AGENTS.md` and Codex has no activation
+record, the installed Codex plugin can supply the hooks. Preview and enable
+that binding in this checkout only.
+
+```bash
+tree-ring integrations enable-plugin --harness codex --dry-run
+tree-ring integrations enable-plugin --harness codex
+```
+
+Review hook trust in the host, start a new session and run `tree-ring doctor`
+again. A receipt confirms that recall ran. To verify use, save a harmless
+project decision and ask a fresh session to apply it without repeating the answer.
+A later correction can replace the old decision with
+`tree-ring supersede OLD_ID REPLACEMENT_ID` after both records are saved.
+
+On earlier versions run `tree-ring integrations status --verbose`. The last
 recall result count distinguishes a successful empty recall from a hook that
 has never run. CLI 0.15.6 repairs cross-session startup recall and generated
 hooks for project-local installs; see the
@@ -166,6 +186,24 @@ to install a verified project-local runtime when setup is already authorized.
 See the
 [plugin README](plugins/tree-ring-memory/README.md) for the platform manifests,
 commands, DOX contract flow, and certification boundary.
+
+### A0 Lite (Agent Zero Lite)
+
+The [native A0 Lite plugin](docs/integrations/a0lite.md) supports receipt-backed
+startup recall and focused search. The bundled build uses a private A0 Lite
+store for explicitly entered global preferences and overlays trusted project
+memory. Agent capture stays project-local. Build a ZIP with its Rust CLI:
+
+```sh
+python3 scripts/package-a0lite.py
+```
+
+Install the verified ZIP under A0 Lite's `plugins/` folder, then `/reload`.
+Trusted projects automatically get separate private A0 Lite memory. To use
+an initialized checkout store instead, run `/tree-ring enable` in that project.
+Send a message in a new chat, then check `/tree-ring status`. Installation by
+itself does not bind a checkout or prove recall. Daily maintenance requires
+CLI 0.15.16 or newer. Reversible startup pruning requires 0.15.17.
 
 ### Agent Zero uses its separate plugin
 
@@ -360,6 +398,7 @@ tree-ring import memories.jsonl --dry-run
 tree-ring import memories.jsonl
 tree-ring audit --audit-type sensitive
 tree-ring consolidate --period-type manual --dry-run
+tree-ring lifecycle
 tree-ring maintain
 tree-ring maintain --apply-expired --repair-fts
 tree-ring policy status
@@ -644,6 +683,77 @@ report, including on a missing root. It can apply eligible temporary-memory
 expiry, redact secret-like memories, and rebuild SQLite FTS only when explicitly
 asked through `--apply-expired`, `--apply-secret-redactions`, or `--repair-fts`.
 
+## Daily lifecycle
+
+Since 0.15.16, successful harness startups and CLI/console memory
+writes check the active store once per UTC day per partition. The first active
+use after downtime catches up; no daemon, remote service or extra LLM call is
+required. `TREE_RING_AUTO_MAINTAIN=0` pauses automatic passes. Ordinary recall,
+status, export and dry runs do not trigger them. [A0 Lite](docs/integrations/a0lite.md)
+checks its own layers on active turns, independently of startup recall.
+
+| Record | Automatic action |
+| --- | --- |
+| Live, normal cambium | Move to outer at seven days. |
+| Repeated decisions, lessons and preferences (0.15.17+) | Keep one representative in startup recall and retain the source records. |
+| Eligible cambium or outer after four full UTC weeks following the creation week | Move to inner and build deterministic weekly, source-linked indexes using the existing consolidation filters. |
+| Explicit temporary retention with a valid past expiry | Delete eligible `ephemeral` or `forget_after_date` records and their search entries. |
+| Scars, seeds, heartwood, warnings, pinned, durable, sensitive, superseded, redacted or review-required records | Leave alone. No automatic promotion to heartwood or inference of durability from age. |
+
+Without an explicit ring, `warning` defaults to scar and `seed` to seed.
+Normal retention never expires from age. `remember --event-type temporary`
+(or strict `capture` with that event type) sets seven-day ephemeral retention
+on a new cambium note. Retries do not reset the deadline. Ring movement keeps
+source IDs and provenance. Indexes are not recalled as facts. Runs save only
+the latest date and counters per hashed partition in `lifecycle_runs`, in the
+same SQLite transaction as the changes. A failed pass rolls back and retries
+on a later use without failing the original operation.
+
+Automatic passes cover the matching project and agent, or shared project,
+global and manual records in the corresponding project partition. They do not
+sweep other agents, workflows or sessions. Coordinated stores skip automatic
+writes. For an operator preview of **all partitions in the selected store**,
+including inactive ones, use:
+
+```sh
+tree-ring --json lifecycle                     # read-only counts
+tree-ring lifecycle --project orchard          # optional exact project filter
+tree-ring lifecycle --project orchard --apply  # re-evaluate and apply now
+```
+
+Explicit apply bypasses the daily schedule, not the safety checks. It requires
+coordinator authorization in coordinated stores. Run it from a scheduler only
+if maintenance while the host is idle is desired. Existing `maintain` and
+`consolidate` flags keep their independent semantics.
+
+### How pruning works
+
+Repeated notes can fill a startup brief and crowd out unrelated decisions.
+The daily pass ranks eligible records by salience, confidence and recency,
+then builds an ID-only SQLite index for startup. Editing or deleting either
+record clears the pairing. Focused searches can still find unique wording.
+Export keeps every source, and ordinary `tree-ring recall` retains its existing
+filters. Pruning never grants permission to delete a source or resolve a conflict.
+
+Only short, normal-retention summaries within the same project, scope, owner,
+event type, source type and tags can pair. Records with details, quotes,
+corrections or explicit expiry stay separate. Exact repeats need no model.
+For close wording, the planner first checks ordered terms, including negations,
+values and conditions. It recognizes a small set of English wording variants.
+For example, “Run the full test suite before deployment” can match “Run the
+complete test suite before deployment.” Changing “before” to “after” blocks
+the match regardless of the embedding score.
+
+On macOS the planner uses the installed English sentence embedding from
+Natural Language for up to 32 comparisons per pass. If unavailable or over
+budget it uses sparse word vectors. Both require cosine similarity of at least
+0.85. No text or vectors go to a service or persist in the index. Session
+briefs also check the top 64 candidates for repeats between passes.
+`tree-ring --json lifecycle` previews the number of redundant startup rows
+(`pruned`), separately from expired deletions (`deleted`), with comparison
+counts for each method. `TREE_RING_AUTO_MAINTAIN=0` pauses automatic writes.
+Read-only session ranking still operates.
+
 ## Terminal Console Preview
 
 The Rust CLI includes a framework-agnostic Ratatui console for humans and agent
@@ -663,16 +773,11 @@ cargo run -p tree-ring-memory-cli -- --root .tree-ring remember "Try the TUI wit
 cargo run -p tree-ring-memory-cli -- --root .tree-ring tui
 ```
 
-The console keeps an animated straight-on tree-ring face visible at all times.
-The visual layer generates a backend-independent ring frame first, then rasterizes
-that frame into high-resolution terminal cells for the ambient HUD. Individual
-rings carry clockwise or counter-clockwise highlights, pulse with matching memory
-activity, and shimmer through scar marks on each tick. That keeps the always-on
-animation cheap and portable while leaving room for richer Kitty/iTerm2
-image-protocol rendering in welcome or expanded views later.
-Store-watch polling updates persisted counts from SQLite, while the optional
-event stream lights rings in real time without treating stream events as durable
-truth.
+The dashboard shows each ring's count and share of the store. The live
+ring graphic adapts to terminal size. Search, memory detail and integration
+checks use the available space for text. SQLite changes and expiry refresh
+the browser independently of animation. The optional event stream lights
+rings without writing new memories.
 
 The dashboard counts memories saved in the selected project's store. A successful
 harness recall can return zero results from an empty store; its activation receipt
@@ -714,10 +819,18 @@ environment when the TUI starts; preview remains available without it.
 
 Useful keys and commands:
 
-- `s` focuses search, `/` opens the slash command palette, `r` opens exploded
-  ring view, `q` quits.
-- `i` toggles sensitive-memory visibility, `u` toggles superseded-memory
-  visibility.
+- `?` shows keyboard help and slash commands. `/` opens the command line.
+- `s` starts a live search. Type freely, use the arrows to select a result,
+  press Enter to keep the filter or Escape to clear it. Search returns up
+  to 100 ranked results. The browser scrolls through the full visible list.
+- `j` and `k` move the selection outside text entry. Enter opens full detail
+  with project, scope, source, dates and correction links. Page Up and Page
+  Down scroll. Escape returns to the browser.
+- `d` or `/doctor` opens the integration check. Select a harness to inspect
+  its receipt and next step. Enter refreshes the scan.
+- Tab selects a ring, `r` expands ring statistics and `q` quits.
+- `i` toggles sensitive records. `u` toggles history, including superseded
+  and expired records and consolidation indexes. Sensitivity stays separate.
 - In the `/sync` preview, `j`/`k` select candidates, Left/Right or Page Up/Down
   scroll the preview, `y` saves, and `n` or Escape cancels.
 - Slash commands include `/rings`, `/search <query>`, `/remember <summary>`,
@@ -726,9 +839,9 @@ Useful keys and commands:
   `/watch`.
 
 `--agent-profile` (or `TREE_RING_AGENT_PROFILE`) makes TUI `/remember` create
-agent-scoped memory for that profile. Without a profile, `/remember` keeps its
-Open-mode global default and is therefore rejected for an unprivileged
-Coordinated-mode worker. TUI lifecycle operations such as promote, scar, seed,
+agent-scoped memory for that profile. Without a profile, `/remember` uses
+project scope in a verified checkout and global scope otherwise. An unprivileged
+Coordinated-mode worker cannot perform either unprofiled write. TUI lifecycle operations such as promote, scar, seed,
 supersede, forget/redact, and persisted consolidation require
 `TREE_RING_COORDINATOR_TOKEN` in Coordinated mode.
 

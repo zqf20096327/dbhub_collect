@@ -8,7 +8,8 @@ pistachio is a declarative schema management tool for PostgreSQL with a Terrafor
 `pista plan` prints that DDL. `pista apply` runs it. `pista dump` writes the files from an existing database.
 
 > [!NOTE]
-> Since 1.81.0, pistachio supports Amazon Aurora DSQL with `--engine dsql`. See the [Aurora DSQL guide](https://winebarrel.github.io/pistachio/guides/aurora-dsql/). This should not change how pistachio works with PostgreSQL. If you find a problem, please [open an issue](https://github.com/winebarrel/pistachio/issues).
+> - Since 1.81.0, pistachio supports Amazon Aurora DSQL with `--engine dsql`. See the [Aurora DSQL guide](https://winebarrel.github.io/pistachio/guides/aurora-dsql/).
+> - Since 1.91.0, pistachio parses SQL with the PostgreSQL 18 grammar (pg_query_go v18). See [PG18.md](https://github.com/winebarrel/pistachio/blob/main/PG18.md).
 
 > [!TIP]
 > The [playground](https://pistachio-demo.winebarrel.workers.dev) runs `pista diff` on two schemas that you edit in the page. There is nothing to install.
@@ -32,7 +33,7 @@ brew install winebarrel/pistachio/pistachio     # Homebrew
 mise use github:winebarrel/pistachio            # mise
 ```
 
-Alternatively, download a binary from [Releases](https://github.com/winebarrel/pistachio/releases/latest). Binaries exist for macOS and Linux on amd64 and arm64, and for Windows on amd64.
+Alternatively, download a binary from [Releases](https://github.com/winebarrel/pistachio/releases/latest). Binaries exist for macOS and Linux on amd64 and arm64, and for Windows on amd64. The Linux binaries need glibc 2.34 or later; the `_musl` archives hold statically linked ones that need no libc.
 
 The demo image bundles PostgreSQL and a sample schema:
 
@@ -70,6 +71,7 @@ A second `plan` prints `-- No changes`. From then on, edit the file, run `plan`,
 - `plan --out` writes a plan file. `apply-from` runs it later, and refuses to run if the database changed in between. See [Plan files](https://winebarrel.github.io/pistachio/guides/plan-files/).
 - `pista diff --git origin/main...HEAD schema.sql` prints the DDL that a branch would apply. It needs no database. See [Diffing schema files](https://winebarrel.github.io/pistachio/guides/diffing/).
 - `dump --split` writes one file per object, and `pista fmt` formats the files. See [Formatting schema files](https://winebarrel.github.io/pistachio/guides/formatting/).
+- `pista parse` prints the objects that the SQL files declare as JSON. It needs no database. See [Parsing schema files](https://winebarrel.github.io/pistachio/guides/parsing/).
 - pistachio manages tables, columns, constraints, indexes, views, enums, domains, composite types, sequences, triggers, policies and comments. Routines are managed with `--manage-routine`. See [Supported objects](https://winebarrel.github.io/pistachio/reference/objects/).
 
 `CREATE EXTENSION`, `CREATE ROLE` and `GRANT` are out of scope. See [Design and scope](https://winebarrel.github.io/pistachio/about/design/) and [Known limitations](https://winebarrel.github.io/pistachio/about/limitations/).

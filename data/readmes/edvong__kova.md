@@ -11,14 +11,25 @@ PostgreSQL is natively `async`; SQLite is natively synchronous. Queries are type
 Kova enables the asynchronous `postgres` engine by default. To use the synchronous `sqlite` engine, disable default features and enable `sqlite`:
 
 ```toml
-# PostgreSQL engine (enable rustls or native-tls as needed)
+# PostgreSQL engine (default)
 [dependencies]
-kova = { version = "0.1", features = ["rustls"] }
+kova = "0.2"
 
 # SQLite engine
 [dependencies]
-kova = { version = "0.1", default-features = false, features = ["sqlite"] }
+kova = { version = "0.2", default-features = false, features = ["sqlite"] }
+
+# Standalone models crate (zero database driver dependencies)
+[dependencies]
+kova = { version = "0.2", default-features = false }
 ```
+
+Optional engine features can be enabled as needed:
+
+* **PostgreSQL TLS**: Add `features = ["rustls"]` or `features = ["native-tls"]` when connecting to PostgreSQL over TLS.
+* **SQLite bundled build**: Add `features = ["sqlite", "bundled"]` to compile SQLite from bundled C source code without linking against a system `libsqlite3`.
+* **Checked narrowing casts**: Add `features = ["narrow-cast"]` to enable runtime-checked `Decode` into narrow integer/float types (`i8`, `u8`, `u16`, `u32`, plus `i16` and `f32` on SQLite) and `Encode`/`Decode` for `u64`, `usize`, and `isize`.
+
 
 ### 1.2 Models & Basic Queries
 
@@ -116,7 +127,7 @@ client.select::<User>().filter(User::id.eq(100_i64));
 
 Suppose you need to fetch blog posts (`Post`), each embedding its `Author` and a full list of comments (`Vec<CommentDto>`), where each comment also embeds its commenter (`Author`).
 
-Instead of firing multiple queries or folding cartesian products in application memory, define your physical tables alongside read-only view structs. Deriving `FromRow` generates read-only column identifiers like `PostView::author` for `.alias()` binding:
+Define your physical tables alongside read-only view structs. Deriving `FromRow` generates read-only column identifiers like `PostView::author` for `.alias()` binding:
 
 ```rust
 use kova::{FromRow, Model};
@@ -163,7 +174,7 @@ pub struct Author {
 }
 ```
 
-Once JSON decoding is wired up (see Chapter 11), invoke the database's native JSON/JSONB aggregation functions to pull the entire tree in **one SQL query and one network round-trip**:
+Once JSON decoding is wired up (see Chapter 12), invoke the database's native JSON/JSONB aggregation functions to pull the entire tree in **one SQL query and one network round-trip**:
 
 ```rust
 // PostgreSQL: JsonbBuildObject & JsonbAgg
@@ -196,7 +207,7 @@ let views = pg_client
 
 ```rust
 // SQLite: Binary JsonbObject, JsonbGroupArray & Json
-use kova::dsl::func::{Json, JsonObject, JsonbGroupArray, JsonbObject};
+use kova::dsl::func::{Json, JsonbGroupArray, JsonbObject};
 use kova::query::Select;
 
 let views = sqlite_client
@@ -210,7 +221,7 @@ let views = sqlite_client
             .columns(Json(JsonbGroupArray(JsonbObject((
                 Comment::id,
                 Comment::content,
-                JsonObject((User::id, User::name)).alias(CommentDto::commenter),
+                JsonbObject((User::id, User::name)).alias(CommentDto::commenter),
             )))))
             .inner_join::<User>(Comment::user_id.eq(User::id))
             .filter(Comment::post_id.eq(Post::id))
@@ -228,15 +239,15 @@ For multi-step workflows like balance deductions and order creation, run a closu
 async fn place_order(buyer: &User, order_amount: f64) -> Result<(i32, f64)> {
     let (new_order_id, remaining_balance) = client
         .transaction(async |tx| {
-            // 1. Upsert buyer and retrieve (user_id, current_balance)
-            let mut user_rows = tx
+            // 1. Upsert buyer and retrieve the first row as (user_id, current_balance)
+            let (uid, current_balance) = tx
                 .insert(buyer)
-                .on_conflict(User::id)
-                .update((User::name.excluded(), User::balance.increment(500.0)))
+                .on_conflict(User::name)
+                .update((User::bio.excluded(), User::balance.increment(500.0)))
                 .returning((User::id, User::balance))
-                .execute_in::<(i32, f64)>()
-                .await?;
-            let (uid, current_balance) = user_rows.pop().unwrap();
+                .one_in::<(i32, f64)>()
+                .await?
+                .unwrap();
 
             // 2. Create order and retrieve generated order_id
             let new_order = Order {
@@ -245,15 +256,15 @@ async fn place_order(buyer: &User, order_amount: f64) -> Result<(i32, f64)> {
                 amount: order_amount,
                 is_active: true,
             };
-            let mut order_ids = tx
+            let order_id = tx
                 .insert(&new_order)
                 .returning(Order::id)
-                .execute_in::<i32>()
-                .await?;
-            let order_id = order_ids.pop().unwrap();
+                .one_in::<i32>()
+                .await?
+                .unwrap();
 
             // 3. Deduct balance and retrieve updated balance
-            let mut balances = tx
+            let final_balance = tx
                 .update::<User>()
                 .set((
                     User::balance.decrement(order_amount),
@@ -261,9 +272,9 @@ async fn place_order(buyer: &User, order_amount: f64) -> Result<(i32, f64)> {
                 ))
                 .filter(User::id.eq(uid) & User::balance.ge(order_amount))
                 .returning(User::balance)
-                .execute_in::<f64>()
-                .await?;
-            let final_balance = balances.pop().unwrap_or(current_balance);
+                .one_in::<f64>()
+                .await?
+                .unwrap_or(current_balance);
 
             Ok((order_id, final_balance))
         })
@@ -277,7 +288,7 @@ async fn place_order(buyer: &User, order_amount: f64) -> Result<(i32, f64)> {
 
 In a multi-crate workspace, a standalone `models` crate often holds types like `Uuid`, `Url`, `DateTime<Utc>`, or domain-specific types like `Decimal` and `ProductSpec`.
 
-With Kova, your `models` crate needs zero database driver dependencies and zero NewType wrappers. Define a local marker `pub struct AppCodec;` in your downstream service crate, and a few lines of trait declarations give your custom types full SQL operator support and cross-type parameter compatibility (see Chapter 11 for the full setup):
+With Kova, your `models` crate needs zero database driver dependencies and zero NewType wrappers. Define a local marker `pub struct AppCodec;` in your downstream service crate, and a few declarations give your custom types full SQL operator support and cross-type parameter compatibility (see Chapter 12 for the full setup):
 
 ```rust
 // In standalone `models` crate: zero database driver dependencies
@@ -292,12 +303,14 @@ pub struct Product {
 
 // In downstream service crate: grant SQL capabilities & compatibility rules
 impl CanMath<AppCodec> for Decimal {}
-impl Compatible<Static<Decimal>, AppCodec> for Static<i64> {}
-
 impl CanString<AppCodec> for Url {}
-impl<'a> Compatible<Static<Url>, AppCodec> for Static<&'a str> {}
-
 impl CanPgJsonb<AppCodec> for ProductSpec {}
+
+kova::compatible!(
+    AppCodec,
+    i64 => Decimal;
+    str => Url;
+);
 
 // Switch client codec context (zero runtime cost); custom types now act like built-ins:
 let client = base_client.codec::<AppCodec>();
@@ -318,58 +331,55 @@ client
     .await?;
 ```
 
-## Why Kova Exists
+## 2. Why Kova Exists
 
-Mapping flat database rows to native Rust structs has zero inherent friction. Yet in production, database layers often become the hardest part of a Rust codebase to maintain. The problem usually comes down to three common design approaches and where they hit a wall:
+Mapping database rows to Rust structs is straightforward on paper, yet database layers often become difficult to maintain as a project grows. Most friction comes from three common design approaches:
 
-**1. Heavy Runtime Wrappers (`ActiveModel` & Dialect Unification)**
-Classic ORMs try to hide the relational database behind an in-memory object graph. In Rust, that approach often shows up as wrapping plain structs in heavy `ActiveModel` state trackers and putting multiple database engines behind a single runtime interface. In practice, chasing relations in application memory invites `N+1` queries and borrow-checker friction, while runtime "database agnosticism" drags your queries down to the lowest common denominator of every engine.
+**1. Runtime State Wrappers (`ActiveModel` & Dialect Unification)**
+Traditional ORMs model tables as an in-memory object graph, wrapping structs in `ActiveModel` state trackers and putting multiple databases behind a single runtime trait. Traversing relations in application memory leads to `N+1` queries and borrow-checker friction, while a unified runtime interface limits queries to the common subset of all supported engines.
 
-**2. Return-Type Gymnastics**
-To verify SQL at compile time, another approach encodes every selected column, every `JOIN`, and every `WHERE` clause directly into the query builder's generic return type. A routine query with five joins and a few filters quickly expands into pages of nested tuple types and trait bounds. Compile times suffer, a single type mismatch dumps a wall of compiler errors, and you cannot pass a query builder to a helper function or conditionally add a filter in an `if/else` branch without boxing the type.
+**2. Return-Type Encoding**
+Some compile-time ORMs encode every selected column, `JOIN`, and `WHERE` clause into the query builder's generic return type. A query with several joins and filters expands into deeply nested tuple types and trait bounds. Compile times grow, type mismatches produce long compiler errors, and builders cannot be passed to helper functions or mutated inside `if/else` branches without boxing.
 
 **3. Procedural Macros and Raw SQL Strings**
-A third approach drops back to raw SQL strings inside procedural macros, requiring a live database connection or offline schema files just to pass `cargo check`. That works well for fixed queries, but as soon as you need to compose filters dynamically, join the same table twice, or reuse query logic across modules, the macro cannot help you. You end up stitching SQL strings together by hand, counting `$1, $2` parameter positions, and catching schema changes at runtime.
+Another approach checks raw SQL strings inside procedural macros against a live database or offline schema file during `cargo check`. This works for static queries, but dynamic filters, self-joins, and shared query fragments still require manual SQL string concatenation and manual `$1, $2` parameter numbering.
 
-Kova takes a different path: strip away the runtime state trackers and compiler bloat, and align the data layer with how relational databases and the Rust compiler actually work.
+Kova is designed around four engineering choices:
 
-**If you know SQL, you already know Kova.**
+1. **Direct SQL mapping.** Kova represents SQL ASTs directly as Rust expressions. For nested views, Kova uses native database JSON/JSONB aggregation (`jsonb_agg` / `jsonb_build_object` on PostgreSQL; `jsonb_group_array` / `jsonb_object` on SQLite) to assemble the hierarchy inside the database engine and decode it in a single query.
 
-1. **Map relational algebra directly; never hide it.** SQL is already the clearest language for relational data. Kova mirrors SQL ASTs in Rust expressions. When you need deeply nested views, Kova uses native database JSON/JSONB aggregation (`jsonb_agg` / `jsonb_build_object` on PostgreSQL; `jsonb_group_array` / `jsonb_object` on SQLite) to build the entire tree inside the database engine and deserialize it into structs in a single query and a single network round-trip.
+2. **Engine-native execution modes.** PostgreSQL runs over a network socket, so Kova's PostgreSQL client is `async`. SQLite runs in-process against local memory pages and files, so Kova's SQLite client is synchronous and avoids `spawn_blocking` thread-switching overhead. Each engine exposes its own native feature set, including PostgreSQL JSONB operators, 1D arrays, row locks, and set-returning functions, alongside SQLite binary JSONB and FTS5 full-text search.
 
-2. **Match the physical engine instead of faking a unified runtime.** PostgreSQL is a networked client/server protocol, so Kova's PG client is natively `async`. SQLite is an in-process C library that reads memory pages and local files in microseconds; wrapping it in `async` only adds `spawn_blocking` thread-switching overhead, so Kova's SQLite client is natively synchronous. Both share the same core syntax, while exposing each engine's native strengths (PG's JSONB operator chains, 1D arrays, row-level locks, and set-returning functions; SQLite's binary JSONB, FTS5 full-text search, and BM25 scoring), backed by prepared statement caches and zero-copy slice borrowing.
+3. **No query macros, no trait imports, and flat builder types.** Beyond `#[derive(Model)]` (or `FromRow`, `Cte`) on structs, queries use normal inherent methods on structs and columns with no `use xxx::prelude::*` imports. Type and capability checks run at the method call boundary, and phantom type markers are erased on entry. Builder types keep a constant width regardless of how many clauses are chained.
 
-3. **Zero query macros, zero trait imports, and flat builder types.** Beyond `#[derive(Model)]` (or `FromRow`, `Cte`) on your structs, writing queries, mutations, and transactions requires **zero macros and zero trait imports (no `use xxx::prelude::*`)**. Every operator lives on normal methods of structs and columns, so IDE autocomplete works out of the box. Type and capability checks happen at the method call boundary, and phantom type markers are erased immediately afterward. Builder types never grow as you chain clauses, compile times stay fast, and every boundary is guarded by clear `#[diagnostic::on_unimplemented]` compiler messages.
-
-4. **Standalone `models` crates without Orphan Rule pain.** Kova's encoding, decoding, and SQL capability traits carry a generic context parameter (`Codec<X>`). You can keep pure domain models (`Uuid`, `Url`, `DateTime`, custom structs) in a standalone `models` crate with zero database driver dependencies and zero NewType wrappers, then wire up zero-copy codecs, cross-type compatibility rules, and SQL operators for any third-party type in your downstream service crates.
+4. **Standalone `models` crates.** Kova's encoding, decoding, and capability traits take a generic context parameter (`Codec<X>`). Domain structs (`Uuid`, `Url`, `DateTime`, custom types) can live in a standalone `models` crate with zero database driver dependencies and zero NewType wrappers, while service crates attach codecs and SQL operator capabilities to third-party types locally.
 
 ## Table of Contents
 
 1. [Get Started](#1-get-started)
-2. [Client & Connection Pool](#2-client--connection-pool)
-3. [Data Modeling & the Three Relational Roles](#3-data-modeling--the-three-relational-roles)
-4. [CRUD & the Typestate Machine](#4-crud--the-typestate-machine)
-5. [Expressions, Boolean Algebra & Type Compatibility](#5-expressions-boolean-algebra--type-compatibility)
-6. [Joins, Lexical Tag Scopes & Subqueries](#6-joins-lexical-tag-scopes--subqueries)
-7. [Standard Functions, Aggregate Modifiers & Window Analytics](#7-standard-functions-aggregate-modifiers--window-analytics)
-8. [PostgreSQL Native Features & Higher-Order Functions](#8-postgresql-native-features--higher-order-functions)
-9. [SQLite Native Features & Full-Text Search](#9-sqlite-native-features--full-text-search)
-10. [Transactions & the Raw SQL Escape Hatch](#10-transactions--the-raw-sql-escape-hatch)
-11. [Workspace Architecture & Design Trade-offs](#11-workspace-architecture--design-trade-offs)
+2. [Why Kova Exists](#2-why-kova-exists)
+3. [Client & Connection Pool](#3-client--connection-pool)
+4. [Data Modeling & the Three Relational Roles](#4-data-modeling--the-three-relational-roles)
+5. [CRUD & the Typestate Machine](#5-crud--the-typestate-machine)
+6. [Expressions, Boolean Algebra & Type Compatibility](#6-expressions-boolean-algebra--type-compatibility)
+7. [Joins, Lexical Tag Scopes & Subqueries](#7-joins-lexical-tag-scopes--subqueries)
+8. [Standard Functions, Aggregate Modifiers & Window Analytics](#8-standard-functions-aggregate-modifiers--window-analytics)
+9. [PostgreSQL Native Features & Higher-Order Functions](#9-postgresql-native-features--higher-order-functions)
+10. [SQLite Native Features & Full-Text Search](#10-sqlite-native-features--full-text-search)
+11. [Transactions & the Raw SQL Escape Hatch](#11-transactions--the-raw-sql-escape-hatch)
+12. [Workspace Architecture & Design Trade-offs](#12-workspace-architecture--design-trade-offs)
 
-## 2. Client & Connection Pool
+## 3. Client & Connection Pool
 
-### 2.1 Why is PostgreSQL Async while SQLite is Sync?
+### 3.1 Execution Modes: Async PostgreSQL and Sync SQLite
 
-Plenty of database libraries pitch "one unified async interface for all databases" as a selling point. Papering over physical differences in underlying I/O models almost always results in severe performance regressions.
+PostgreSQL uses a networked client/server protocol. After sending a query over TCP, the process waits on network I/O. Asynchronous execution (`async`/`await`) lets worker threads yield while waiting on the socket and handle concurrent requests.
 
-PostgreSQL is a networked client/server architecture. Once your process sends a packet over TCP, it spends most of its time waiting on network I/O. Non-blocking `async`/`await` allows worker threads to yield the CPU while waiting on the wire and service thousands of concurrent requests.
+SQLite is an in-process C library compiled into the application binary. Queries read and write memory pages or local files directly on the calling thread, often completing in microseconds. Putting an `async` wrapper around SQLite forces each call to allocate a closure, send it across threads to a blocking thread pool (`spawn_blocking`), and wait on a channel wakeup. That cross-thread scheduling overhead often exceeds the execution time of the SQLite query itself.
 
-SQLite is the exact opposite. There is no remote server; it is an in-process C library compiled directly into your binary's address space. Every query reads and writes memory pages or local disk files directly on the calling thread, often returning in a few microseconds. Wrapping SQLite in an `async` facade for superficial "API uniformity" forces every microsecond memory read to be boxed into a closure, shipped across threads to a background blocking pool (`spawn_blocking`), and sent back over a channel to wake the async executor. The cross-thread synchronization and context-switching overhead is routinely several times slower than the SQLite query itself.
+Kova's PostgreSQL client is asynchronous (using `.await` on terminal methods), and Kova's SQLite client is synchronous (running directly on the calling thread). Aside from `.await`, both clients share the same API structure.
 
-**Kova's PostgreSQL client is natively asynchronous (requiring `.await` on terminal methods), whereas Kova's SQLite client is natively synchronous (executing directly on the calling thread).** Aside from `.await`, their APIs are identical.
-
-### 2.2 Configuring the PostgreSQL Client
+### 3.2 Configuring the PostgreSQL Client
 
 The PostgreSQL client is built on `tokio-postgres` and `deadpool-postgres`. Every query execution automatically invokes `prepare_typed_cached` to cache prepared statement handles per connection, with no manual statement management required:
 
@@ -404,15 +414,15 @@ let client = Options::from("host=db.example.com user=postgres dbname=app sslmode
     .build()?;
 ```
 
-### 2.3 Configuring the SQLite Client & Connection Initialization
+### 3.3 Configuring the SQLite Client & Connection Initialization
 
 The SQLite client is built on `rusqlite` and ships with a lightweight native connection pool (`SqlitePool`) that caches prepared statements via `prepare_cached`.
 
-Rather than pulling in third-party pooling crates, `SqlitePool` uses standard library `Mutex` and `Condvar` primitives to maintain a LIFO stack of warm connections. Checkouts pop the most recently returned connection whose page cache is still hot. When the pool is below capacity and needs to open a new physical connection, the thread drops the `Mutex` lock before performing disk I/O and running initialization SQL, never blocking other threads returning connections to the pool. Calling `.build()` eagerly opens the first physical connection to validate the file path and initialization SQL at startup.
+`SqlitePool` uses standard library `Mutex` and `Condvar` primitives to maintain a LIFO stack of warm connections. Checkouts pop the most recently returned connection whose page cache is still hot. When the pool is below capacity and needs to open a new physical connection, the thread drops the `Mutex` lock before performing disk I/O and running initialization SQL, never blocking other threads returning connections to the pool. Calling `.build()` eagerly opens the first physical connection to validate the file path and initialization SQL at startup.
 
 Connect to a file on disk via `Options::from(path)`, or create an in-memory database via `Options::in_memory()`, which pins the pool size to `1` so multiple connections don't spawn isolated in-memory databases.
 
-One crucial SQLite detail: `WAL` journal mode, `synchronous` fsync levels, `foreign_keys` enforcement, and custom scalar functions are per-connection states bound to **each individual physical connection**. `Options` provides an `.init(...)` hook that runs on every new physical connection opened by the pool:
+In SQLite, settings such as `WAL` journal mode, `synchronous` fsync levels, `foreign_keys` enforcement, and custom scalar functions apply per physical connection. `Options` provides an `.init(...)` hook that runs on every new connection opened by the pool:
 
 ```rust
 use kova::Options;
@@ -440,7 +450,7 @@ let client = Options::from("data/app.db")
     .build()?;
 ```
 
-### 2.4 Organizing `Client` in Your Application
+### 3.4 Organizing `Client` in Your Application
 
 `Client` wraps the underlying connection pool in an `Arc`. Cloning a `Client` is a cheap reference-count bump, and every query method takes `&self`. Two patterns work best in practice:
 
@@ -482,17 +492,17 @@ impl UserRepo {
         Self { client }
     }
 
-    pub async fn find_active_by_id(&self, uid: i32) -> kova::Result<Vec<User>> {
+    pub async fn find_active_by_id(&self, uid: i32) -> kova::Result<Option<User>> {
         self.client
             .select::<User>()
             .filter(User::id.eq(uid) & User::is_active.eq(true))
-            .load()
+            .one()
             .await
     }
 }
 ```
 
-## 3. Data Modeling & the Three Relational Roles
+## 4. Data Modeling & the Three Relational Roles
 
 In a database-backed application, Rust structs play three distinct roles:
 
@@ -504,7 +514,7 @@ In a database-backed application, Rust structs play three distinct roles:
 
 Conflating these roles makes it impossible for the type system to stop someone from calling `delete` on a read-only aggregation view or `insert` on a CTE virtual table. Kova provides three mutually exclusive derive macros that lock down role boundaries at definition time.
 
-### 3.1 `#[derive(Model)]`: Physical Tables
+### 4.1 `#[derive(Model)]`: Physical Tables
 
 Derive `Model` for structs that map to physical database tables (or queryable FTS5 virtual tables):
 
@@ -524,13 +534,13 @@ pub struct User {
 
 `#[derive(Model)]` generates three things at compile time:
 
-1. **Table and column name mapping**: The struct identifier is converted to `snake_case` for the table name (`User` → `"user"`), and field names map directly to column names. If a field name is a Rust keyword like `pub r#type: String`, the macro strips the `r#` prefix and maps it to `"type"`.
+1. **Table and column name mapping**: The struct identifier is converted to `snake_case` for the table name (`User` -> `"user"`), and field names map directly to column names. If a field name is a Rust keyword like `pub r#type: String`, the macro strips the `r#` prefix and maps it to `"type"`.
 
 2. **Zero-cost static column and table constants**: Generates associated column constants of the same name (`User::id` of type `Column<i32, ColumnMeta>`) along with a static table constant `pub const User: Table<User>` for whole-table references like `RowToJson(User)`. These constants hold only compile-time string slices and phantom markers, occupying zero runtime memory.
 
 3. **`#[kova(auto)]` column handling**: Auto-incrementing primary keys (`SERIAL` / `AUTOINCREMENT`) or columns with server-side defaults must be read back during `SELECT` and `RETURNING`, but omitted during `INSERT` so the database can populate them. Fields marked `#[kova(auto)]` are automatically skipped in generated `INSERT` statements and aren't even required to implement `Encode`. When constructing an instance for insertion, supply a placeholder like `id: 0`. Marking every field on a struct with `#[kova(auto)]` is rejected at compile time to prevent invalid zero-column `INSERT` statements.
 
-### 3.2 `#[derive(FromRow)]`: Read-Only Query Views
+### 4.2 `#[derive(FromRow)]`: Read-Only Query Views
 
 When a query involves multi-table joins, aggregations, or nested JSON assembly, define a target struct and derive `FromRow`:
 
@@ -545,17 +555,16 @@ pub struct OrderSummary {
 }
 ```
 
-`FromRow` also generates column constants like `OrderSummary::total_spent` so you can write `Sum(Order::amount).alias(OrderSummary::total_spent)` in projections. However, its internal metadata is read-only `IdentifierMeta` rather than physical `ColumnMeta`:
+`FromRow` also generates column constants like `OrderSummary::total_spent` so you can write `Sum(Order::amount).alias(OrderSummary::total_spent)` in projections. Its columns carry `IdentifierMeta` and the struct implements only `FromRow`:
 
-* It implements `FromRow`, but neither `Model` nor `Relation`. You can only pass it to `.load_as::<OrderSummary>()` at the end of a query; the compiler forbids initiating `select`, `insert`, `update`, `delete`, or `join` on it.
+* You can only pass it to `.load_as::<OrderSummary>()` at the end of a query; the compiler forbids initiating `select`, `insert`, `update`, `delete`, or `join` on it.
 
 * Its column constants lack `CanAssignment` and `CanConflict`; methods like `.set()`, `.increment()`, and `.excluded()` do not exist on `OrderSummary::total_spent`.
 
-**Adaptive Fast/Slow Path Row Decoding**
-When decoding a database row into a struct, looking up columns by name is safe against reordering but incurs string-matching overhead; reading by positional index is fastest but breaks if columns are reordered in `.columns(...)`.
-Kova's `Row::get_column` combines both: when reading the `idx`-th struct field, it first checks whether the `idx`-th column name in the result set matches the target field name. On a match (which covers virtually all standard queries), it extracts the value in `O(1)` by physical index. Only if the projection order was scrambled does it fall back to name lookup.
+**Index-Hinted Row Decoding**
+When reading the `idx`-th struct field, `Row::get_column` first checks whether the `idx`-th column name in the result set matches the field name. When the projection order matches the struct definition, values are extracted in `O(1)` by column index. If columns were reordered in `.columns(...)`, it falls back to lookup by column name.
 
-### 3.3 `#[derive(Cte)]`: Common Table Expressions (Virtual Tables)
+### 4.3 `#[derive(Cte)]`: Common Table Expressions (Virtual Tables)
 
 When writing `WITH cte_name AS (SELECT ...)`, you need a symbol representing the temporary virtual table and its columns. Derive `Cte`:
 
@@ -574,7 +583,7 @@ pub struct VipStats {
 
 `Model`, `FromRow`, and `Cte` are strictly mutually exclusive; deriving any two on the same struct is a compile error.
 
-## 4. CRUD & the Typestate Machine
+## 5. CRUD & the Typestate Machine
 
 SQL clauses have strict ordering and contextual dependencies:
 
@@ -584,11 +593,11 @@ SQL clauses have strict ordering and contextual dependencies:
 
 * Only `DO UPDATE` can be followed by `WHERE`; attaching `WHERE` to `DO NOTHING` is invalid;
 
-* Once a mutation adds `RETURNING`, it must read the returned rows rather than calling an interface that only returns an affected row count.
+* Mutations with a `RETURNING` clause must decode the returned rows.
 
 To catch these errors at compile time without bloating type signatures, Kova uses a **fixed-width typestate machine**. Each builder tracks its phase using one or two zero-sized type markers (ZSTs). State transitions swap out a single marker parameter: methods invalid in the current phase simply do not exist on that type, while the builder's type signature width remains constant.
 
-### 4.1 Inserting Data (`INSERT`) & Automatic Batch Splitting
+### 5.1 Inserting Data (`INSERT`) & Automatic Batch Splitting
 
 `client.insert(...)` is polymorphic over its input: it accepts an owned entity `User`, a borrow `&User`, a `Vec<User>` (or `&Vec<User>`), or a slice `&[User]`:
 
@@ -615,11 +624,11 @@ client.insert(&alice).execute().await?;
 client.insert(&[alice, bob][..]).execute().await?;
 ```
 
-During bulk inserts, Kova automatically handles two edge cases that routinely cause production incidents:
+Bulk inserts handle two edge cases automatically:
 
-1. **Empty slice short-circuiting**: A dynamically filtered `Vec<User>` might be empty at runtime. When Kova detects zero rows, it short-circuits and returns `Ok(0)` (or an empty `Vec`) immediately without emitting invalid empty `VALUES` SQL.
+1. **Empty slices**: An empty `Vec<User>` or `&[User]` returns `Ok(0)` (or an empty `Vec`) immediately without executing a query.
 
-2. **Automatic batch splitting**: Database wire protocols enforce hard limits on bind parameters per statement: `65,535` for PostgreSQL and `32,766` for SQLite. For `User` (which has 4 insertable columns), a single PostgreSQL `INSERT` can hold at most `65535 / 4 = 16,383` rows. Pass 20,000 rows at once and Kova automatically splits them into two `INSERT` statements (16,383 rows in batch one, 3,617 rows in batch two, resetting placeholders to `$1` for the second batch), executing them sequentially and summing the affected rows. To guarantee all-or-nothing atomicity across multiple split batches, wrap the `INSERT` call inside `client.transaction(...)`.
+2. **Parameter limit batching**: Database wire protocols cap bind parameters per statement at `65,535` for PostgreSQL and `32,766` for SQLite. For `User` (4 insertable columns), a single PostgreSQL `INSERT` holds up to `65535 / 4 = 16,383` rows. Passing 20,000 rows splits the operation into two `INSERT` statements (16,383 rows and 3,617 rows, resetting placeholders to `$1` in the second batch) and sums the affected row counts. Wrap the call in `client.transaction(...)` if all batches must commit atomically.
 
 `client.insert::<T>(...)` also accepts a `Select::from::<M>()` subquery directly to emit `INSERT INTO ... SELECT ...`:
 
@@ -636,20 +645,20 @@ client
     .await?;
 ```
 
-### 4.2 Conflict Handling State Machine (`ON CONFLICT` / Upsert)
+### 5.2 Conflict Handling State Machine (`ON CONFLICT` / Upsert)
 
 The conflict state parameter on the `Insert` builder transitions through three steps:
 
 1. **Initial state `NoConflict`**: `.execute()` is available immediately. Neither `.do_nothing()`, `.update(...)`, nor `.filter(...)` exists on the builder.
 
 2. **Intermediate state `ConflictTarget`**: Calling `.on_conflict(...)` with a target (a single column `User::id`, a tuple including scalar functions `(User::id, Lower(User::name))`, or a PostgreSQL constraint name `Constraint("uk_user_name")`) transitions the builder to `ConflictTarget`.
-   Because `ConflictTarget` does not implement the internal `CanExecute` trait, `.execute()` vanishes from the type. You must specify a conflict resolution action before executing.
+   `ConflictTarget` does not implement the internal `CanExecute` trait, so `.execute()` is unavailable until a conflict resolution action is chosen.
 
 3. **Terminal states `ConflictNothing` and `ConflictUpdate`**:
 
     * Calling `.do_nothing()` transitions to `ConflictNothing`, restoring `.execute()`, still without `.filter(...)`.
 
-    * Calling `.update(...)` transitions to `ConflictUpdate`, restoring `.execute()` and **exclusively unlocking `.filter(...)`** to express `DO UPDATE SET ... WHERE ...`.
+    * Calling `.update(...)` transitions to `ConflictUpdate`, restoring `.execute()` and exclusively unlocking `.filter(...)` to express `DO UPDATE SET ... WHERE ...`.
 
 ```rust
 use kova::dsl::func::Lower;
@@ -666,7 +675,7 @@ client
 // 2. Update on conflict (`.excluded()` renders as `excluded."bio"`)
 client
     .insert(&alice)
-    .on_conflict((User::id, Lower(User::name)))
+    .on_conflict((User::is_active, Lower(User::name)))
     .update((
         User::bio.excluded(),
         User::balance.increment(100.0),
@@ -678,7 +687,7 @@ client
 
 > **Rendering detail**: SQL syntax requires column names inside `ON CONFLICT ("id", lower("name"))` to be unqualified, whereas columns in the subsequent `DO UPDATE SET` and `WHERE` clauses must be table-qualified (`"user"."balance"`) to prevent ambiguity against `excluded`. Kova's renderer automatically sets `unqualify_columns = true` upon entering the `ON CONFLICT` target list and restores qualification immediately after the closing parenthesis.
 
-### 4.3 Updating Data (`UPDATE`) & the `Unset` Guard
+### 5.3 Updating Data (`UPDATE`) & the `Unset` Guard
 
 A fresh builder created via `client.update::<User>()` starts in the `Unset` state, where neither `.execute()` nor `.returning(...)` exists, making it impossible to forget `SET`.
 
@@ -707,20 +716,20 @@ client
     .await?;
 ```
 
-### 4.4 Deleting Data (`DELETE`) & `RETURNING` Dispatch
+### 5.4 Deleting Data (`DELETE`) & `RETURNING` Dispatch
 
 `Insert`, `Update`, and `Delete` share the same return-mode typestate (`NoReturn` vs. `Returning`):
 
 * By default, builders are in `NoReturn` and expose only `.execute()`, returning the affected row count `Result<u64>`.
 
-* Calling `.returning(...)` transitions the builder to `Returning`. `.execute()` disappears and is replaced by two row-extraction methods:
+* Calling `.returning(...)` transitions the builder to `Returning`. `.execute()` disappears and is replaced by row-extraction methods:
 
-    1. `.execute_in::<U>()`: Extracts columns positionally into a scalar (`i32`) or a tuple (`(i32, String)`).
+    1. `.execute_in::<U>()` and `.one_in::<U>()`: Extract columns positionally into a scalar (`i32`) or a tuple (`(i32, String)`), returning all rows as `Result<Vec<U>>` or the first row as `Result<Option<U>>`.
 
-    2. `.execute_as::<M>()`: Maps columns by field name into a struct implementing `FromRow` (including `Model`).
+    2. `.execute_as::<M>()` and `.one_as::<M>()`: Map columns by field name into a struct implementing `FromRow` (including `Model`), returning `Result<Vec<M>>` or `Result<Option<M>>`.
 
 ```rust
-// 1. Delete and positionally extract deleted IDs
+// 1. Delete and positionally extract all deleted IDs
 let deleted_ids = client
     .delete::<User>()
     .filter(User::is_active.eq(false))
@@ -728,30 +737,32 @@ let deleted_ids = client
     .execute_in::<i32>()
     .await?;
 
-// 2. Update and map the modified rows back into `User` structs
-let updated_users = client
+// 2. Update a single row and map it back into `Option<User>`
+let updated_user = client
     .update::<User>()
     .set(User::balance.set(0.0))
-    .filter(User::balance.lt(0.0))
+    .filter(User::id.eq(1))
     .returning((User::id, User::name, User::bio, User::balance, User::is_active))
-    .execute_as::<User>()
+    .one_as::<User>()
     .await?;
 ```
 
-### 4.5 Querying Data (`SELECT`) & Clause Mutation Semantics
+### 5.5 Querying Data (`SELECT`) & Clause Mutation Semantics
 
-`client.select::<T>()` provides three terminal extraction methods:
+`client.select::<T>()` provides two families of terminal extraction methods:
 
-* `.load()`: Maps rows directly into the primary table model `Vec<T>` without type annotations.
+* **Multi-row extraction (`Result<Vec<...>>`)**:
+    * `.load()`: Maps rows directly into the primary table model `Vec<T>`.
+    * `.load_as::<U>()`: Maps rows into any `FromRow` view struct, or into a tuple of joined models such as `(User, Option<Order>)`.
+    * `.load_in::<U>()`: Extracts projected columns positionally into a scalar or a tuple of up to 32 elements (e.g., `(i32, String, Option<f64>)`).
 
-* `.load_as::<U>()`: Maps rows into any `FromRow` view struct, or into a tuple of joined models such as `(User, Option<Order>)`.
+* **Single-row extraction (`Result<Option<...>>`)**:
+    * `.one()`, `.one_as::<U>()`, and `.one_in::<U>()`: Counterparts to the `load*` methods that decode only the first row from the result cursor without allocating a `Vec`. They return `Ok(None)` when zero rows match and `Ok(Some(...))` when one or more rows match.
 
-* `.load_in::<U>()`: When projecting specific columns or aggregates, extracts values positionally into a scalar or a tuple of up to 32 elements (e.g., `(i32, String, Option<f64>)`).
-
-For `.load_in`, `.load_as`, `.execute_in`, and `.execute_as`, Rust's bidirectional type inference lets you specify the target type either via turbofish `::<U>` on the method call or via variable annotation `let rows: Vec<U> = ...`:
+For `load_in`, `load_as`, `one_in`, `one_as`, `execute_in`, and `execute_as`, Rust's bidirectional type inference lets you specify the target type either via turbofish `::<U>` on the method call or via variable annotation:
 
 ```rust
-// 1. load(): Returns Vec<User> directly
+// 1. load(): Returns Vec<User>
 let users = client
     .select::<User>()
     .filter(User::is_active.eq(true))
@@ -766,7 +777,14 @@ let users = client
     .load()
     .await?;
 
-// 2. load_in(): Extract a single scalar column (annotating `Vec<String>` is identical to `.load_in::<String>()`)
+// 2. one(): Returns Option<User> for a primary key lookup
+let user = client
+    .select::<User>()
+    .filter(User::id.eq(42))
+    .one()
+    .await?;
+
+// 3. load_in() / one_in(): Positional scalar or tuple extraction
 let distinct_names: Vec<String> = client
     .select::<User>()
     .distinct()
@@ -775,17 +793,13 @@ let distinct_names: Vec<String> = client
     .await?;
 ```
 
-Because builders are plain structs with flat types, you can pass them across functions or mutate them across `if`/`else` branches. When mutating a builder in place, single-slot clauses (such as `.columns(...)`, `.filter(...)`, `.group_by(...)`, `.having(...)`, `.order_by(...)`, `.limit(...)`, `.offset(...)`, and `Update`'s `.set(...)` / `.from(...)`) **overwrite** their previous state cleanly, dropping any old bind parameters so nothing leaks into the final SQL (under SQLite, calling `.offset(n)` without `.limit(...)` automatically emits `limit -1 offset n`). Multi-item clauses (`.with::<C>(...)`, joins, `.lock(...)`, and set operations like `.union(...)`) **append** nodes in the order they are called.
+Because builders are plain structs with flat types, you can pass them across functions or mutate them across `if`/`else` branches. When mutating a builder in place, single-slot clauses (such as `.columns(...)`, `.filter(...)`, `.group_by(...)`, `.having(...)`, `.order_by(...)`, `.limit(...)`, `.offset(...)`, and `Update`'s `.set(...)` / `.from(...)`) overwrite their previous state cleanly, dropping any old bind parameters so nothing leaks into the final SQL (under SQLite, calling `.offset(n)` without `.limit(...)` automatically emits `limit -1 offset n`). Multi-item clauses (`.with::<C>(...)`, joins, `.lock(...)`, and set operations like `.union(...)`) append nodes in the order they are called.
 
-## 5. Expressions, Boolean Algebra & Type Compatibility
+## 6. Expressions, Boolean Algebra & Type Compatibility
 
-Most statically typed ORMs turn "type safety" into pedantic ceremony: if `bio` is `Option<String>`, you aren't allowed to write `User::bio.eq("architect")`, and instead you are forced to write `User::bio.eq(Some(String::from("architect")))`; if a column is `f64`, you can't pass an `f32` or `i16` variable; and if `discount` is `Option<f64>`, you aren't even allowed to call `Order::discount.add(10.0)`.
+### 6.1 Comparison Methods & the Boolean Algebra Tree (`&`, `|`, `!`)
 
-Kova's rule is simple: **the type system should eliminate tedious boilerplate conversions for you, stepping in only where precision loss, sign overflow, or null pollution would actually occur.**
-
-### 5.1 Comparison Methods & the Boolean Algebra Tree (`&`, `|`, `!`)
-
-Every column and expression node (wrapped in `Node<T>`) exposes SQL comparison methods directly: standard comparisons (`.eq`, `.ne`, `.gt`, `.ge`, `.lt`, `.le`), null checks (`.is_null`, `.is_not_null`), range and set predicates (`.between`, `.not_between`, `.in_list`, `.not_in_list`, `.in_select`, `.not_in_select`), and pattern matching (`.like`, `.not_like`).
+Every column and expression node (wrapped in `Node<T>`) exposes SQL comparison methods directly: standard comparisons (`.eq`, `.ne`, `.gt`, `.ge`, `.lt`, `.le`), null checks (`.is_null`, `.is_not_null`), range and set predicates (`.between`, `.not_between`, `.in_list`, `.not_in_list`, `.in_select`, `.not_in_select`), and pattern matching (`.like`, `.not_like`). For subquery existence checks, `kova::dsl::func` provides `Exists(subquery)` and `NotExists(subquery)`.
 
 The right-hand operand is dispatched through Kova's internal `Open` (any encodable Rust value) and `Close` (AST node) dual-track mechanism: pass a literal or variable (`Order::amount.gt(100.0)`) or another column or function expression (`Order::amount.between(0.0, User::balance)`).
 
@@ -802,17 +816,17 @@ let cond = User::is_active.eq(true)
 
 2. **Safe fallback for empty `in_list`**: If the iterator passed to `User::id.in_list(ids)` is empty at runtime, emitting `IN ()` would trigger a SQL syntax error. Kova renders an empty `InList` as `false` and an empty `NotInList` as `true`.
 
-### 5.2 Chained Arithmetic (`.add` / `.sub` / `.mul` / `.div`)
+### 6.2 Chained Arithmetic (`.add` / `.sub` / `.mul` / `.div` / `.rem`)
 
-Any column or expression whose output satisfies `CanMath<X>` can call `.add(v)`, `.sub(v)`, `.mul(v)`, and `.div(v)`. The resulting `Math` node preserves the left-hand operand's output type `T::Output`, allowing arbitrary chaining followed by comparisons, ordering, grouping, or `.alias(...)`:
+Any column or expression whose output satisfies `CanMath<X>` can call `.add(v)`, `.sub(v)`, `.mul(v)`, `.div(v)`, and `.rem(v)`. The resulting `Math` node preserves the left-hand operand's output type `T::Output`, allowing arbitrary chaining followed by comparisons, ordering, grouping, or `.alias(...)`:
 
 ```rust
 let rows = client
     .select::<User>()
     .inner_join::<Order>(Order::user_id.eq(User::id))
     .columns((
-        User::id,
-        // Renders: ((("user"."balance" - "order"."amount") + $1) * $2) as "balance"
+        User::id.rem(10),
+        // Renders: ((("user"."balance" - "order"."amount") + $2) * $3) as "balance"
         User::balance.sub(Order::amount).add(10.0).mul(0.95).alias(User::balance),
     ))
     .filter(User::balance.sub(Order::amount).ge(0.0))
@@ -820,36 +834,34 @@ let rows = client
     .await?;
 ```
 
-### 5.3 Null Penetration, Reference Penetration & Lossless Widening
+### 6.3 Nullability, References & Numeric Widening
 
 Kova's operand compatibility matrix (`Compatible<Target, X>`) enforces three compile-time rules:
 
 **1. Capability penetration for nullable columns (`Column<Option<T>>`)**
-In SQL, nullable columns naturally participate in arithmetic, aggregation, and string matching. Kova implements transparent `TypedNode` and capability penetration for `Option<T>` (`impl<T: CanMath<X>, X> CanMath<X> for Option<T>`). Even when `Order::discount` is `Column<Option<f64>>` and `User::bio` is `Column<Option<String>>`, you can write `Order::discount.add(0.1)`, `Sum(Order::discount)`, or `Lower(User::bio)` directly.
+Nullable columns participate in arithmetic, aggregation, and string operations in SQL. Kova implements `TypedNode` and capability penetration for `Option<T>` (`impl<T: CanMath<X>, X> CanMath<X> for Option<T>`). When `Order::discount` is `Column<Option<f64>>` and `User::bio` is `Column<Option<String>>`, expressions like `Order::discount.add(0.1)`, `Sum(Order::discount)`, and `Lower(User::bio)` work directly.
 
-**2. One-way null boundary and zero-copy reference penetration**
-When targeting a nullable `Column<Option<T>>`, you can pass `Option<T>`, `&Option<T>`, `Option<&T>`, or unwrapped values `T`, `&T`, `&&T`, and `Box<T>` directly; writing `User::bio.eq("developer")` works without ceremony.
+**2. One-way null boundary and reference borrowing**
+A nullable `Column<Option<T>>` accepts `Option<T>`, `&Option<T>`, `Option<&T>`, and unwrapped values `T`, `&T`, `&&T`, or `Box<T>`, so `User::bio.eq("developer")` requires no `Some(String::from(...))` wrapper.
 
-For a non-nullable `Column<T>`, references (`&T`, `&&T`), `Box<T>`, and borrowed slices (`&str` and `char` for `String`; `&[u8]` and `&[u8; N]` for `Vec<u8>`; `&[&str]` for `Vec<String>`) all pass straight through via `Cow::Borrowed` with zero heap allocation. **What will not pass is an `Option<T>` or a nullable column**: writing `User::name.eq(Some("alice"))` or `Order::amount.add(Order::discount)` is rejected at compile time to block reverse null pollution.
+A non-nullable `Column<T>` accepts references (`&T`, `&&T`), `Box<T>`, and borrowed slices (`&str` and `char` for `String`; `&[u8]` and `&[u8; N]` for `Vec<u8>`; `&[&str]` for `Vec<String>`) via `Cow::Borrowed` without heap allocation. Passing an `Option<T>` or a nullable column to a non-nullable column (such as `User::name.eq(Some("alice"))` or `Order::amount.add(Order::discount)`) is rejected at compile time; wrap the nullable expression in `Coalesce(Order::discount, 0.0)` to unwrap `Option<T>` to `T` first.
 
-**3. Permitting lossless widening, blocking lossy conversions**
-Narrow integers widen into wider integers or higher-precision floats without losing a single bit: pass `i8`, `i16`, `u8`, or `u16` directly into `Column<i32>`, `Column<i64>`, or `Column<f64>`; pass `i32` or `u32` into `Column<i64>` or `Column<f64>`; and pass `f32` into `Column<f64>`.
+**3. Lossless numeric widening**
+Smaller integers widen into larger integers or higher-precision floats: `i8`, `i16`, `u8`, and `u16` can be passed to `Column<i32>`, `Column<i64>`, or `Column<f64>`; `i32` and `u32` can be passed to `Column<i64>` or `Column<f64>`; and `f32` can be passed to `Column<f64>`.
 
-Conversely, any conversion that could truncate or overflow is rejected at compile time:
+Conversions that can truncate or overflow are rejected at compile time:
 
-* **No narrowing**: `i64` → `Column<i32>` and `f64` → `Column<f32>` are forbidden;
-
-* **No same-width unsigned-to-signed**: `u32` → `Column<i32>` and `u64` → `Column<i64>` are forbidden because the high bit would wrap into a negative number;
-
-* **No lossy integer-to-float**: `i64` into `Column<f64>` and `i32` into `Column<f32>` are forbidden. Because IEEE 754 `f64` has only 53 bits of significand precision (`f32` has 24), converting an `i64` larger than 2<sup>53</sup> into `f64` silently drops low-order bits. Kova shuts that door at compile time.
+* **Narrowing**: `i64` -> `Column<i32>` and `f64` -> `Column<f32>` are rejected;
+* **Same-width unsigned-to-signed**: `u32` -> `Column<i32>` and `u64` -> `Column<i64>` are rejected to prevent sign-bit overflow;
+* **Lossy integer-to-float**: `i64` -> `Column<f64>` and `i32` -> `Column<f32>` are rejected because IEEE 754 `f64` has 53 bits of significand precision (`f32` has 24) and cannot represent all 64-bit or 32-bit integers exactly.
 
 > **Opt-in narrow decoding (`narrow-cast` feature)**
-> PostgreSQL and SQLite wire protocols natively transmit signed `i16`, `i32`, `i64`, and `f64`. By default, Kova implements lossless upward `Encode` for `i8`, `u8`, `i16`, `u16`, `u32`, and `f32`, without exposing direct `Decode` into those narrow types or `u64`/`usize`/`isize` (`i16` and `f32` are decode-enabled by default on PostgreSQL, and require `narrow-cast` on SQLite).
-> If your application needs to decode database columns into these types, enable `features = ["narrow-cast"]` in `Cargo.toml`. Kova performs checked runtime conversions via `try_from`, returning `Error::ParseError` or `Error::ConversionError` on out-of-range values and never silently truncating.
+> PostgreSQL and SQLite transmit signed `i16`, `i32`, `i64`, and `f64` on the wire. By default, Kova provides lossless upward `Encode` for `i8`, `u8`, `i16`, `u16`, `u32`, and `f32`, without exposing `Decode` into those narrow types or `u64`/`usize`/`isize` (`i16` and `f32` are decode-enabled by default on PostgreSQL, and require `narrow-cast` on SQLite).
+> Enable `features = ["narrow-cast"]` in `Cargo.toml` to decode columns into these types. Kova checks bounds at runtime via `try_from` and returns `Error::ParseError` or `Error::ConversionError` on overflow.
 
-## 6. Joins, Lexical Tag Scopes & Subqueries
+## 7. Joins, Lexical Tag Scopes & Subqueries
 
-### 6.1 Polymorphic Joins & `LEFT JOIN` Nullable Row Unpacking
+### 7.1 Polymorphic Joins & `LEFT JOIN` Nullable Row Unpacking
 
 `Select` provides five join methods: `.inner_join::<R>(...)`, `.left_join::<R>(...)`, `.right_join::<R>(...)`, `.full_join::<R>(...)`, and parameterless `.cross_join::<R>()`.
 
@@ -860,10 +872,10 @@ Join constraints implement the `IntoJoinConstraint` protocol, supporting two for
 2. **Shared column or column tuple (emits `USING`)**: When joining on identically named columns, pass a single column `.left_join::<Post>(Post::id)` or a column tuple `.right_join::<Comment>((Comment::id, Comment::user_id))`, which renders as `USING ("id", "user_id")`.
 
 **Unpacking Null Right-Hand Rows in `LEFT JOIN`**
-In a `LEFT JOIN`, an unmatched right-hand table returns `NULL` across all of its columns. In Kova, for any type `T` implementing `FromRow` (including `Model`), `Option<T>` automatically implements `FromRow`. When decoding `Option<Order>` hits `UnexpectedNull` on a non-nullable field, the decoder advances the column cursor forward by `Order::COLUMN_COUNT` columns and returns `Ok(None)`:
+In a `LEFT JOIN`, an unmatched right-hand table returns `NULL` across all of its columns. For any type `T` implementing `FromRow` (including `Model`), `Option<T>` also implements `FromRow`. When decoding `Option<Order>` encounters `UnexpectedNull` on a non-nullable field (such as `Order::id`), the decoder advances the column cursor by `Order::COLUMN_COUNT` columns and returns `Ok(None)`:
 
 ```rust
-// If a User has no Orders, the second tuple element decodes cleanly as `None` without misaligning the cursor
+// If a User has no Orders, the second tuple element decodes as `None` without misaligning the cursor
 let pairs = client
     .select::<User>()
     .left_join::<Order>(Order::user_id.eq(User::id))
@@ -871,7 +883,11 @@ let pairs = client
     .await?;
 ```
 
-### 6.2 Source Disambiguation: `.tag::<M>()` vs. `.alias(...)`
+> **Note on tuple model unpacking**: Unpacking multiple models from a single row relies on two conventions:
+> 1. The right-hand struct wrapped in `Option<T>` must contain at least one non-nullable field (typically its primary key) so an all-`NULL` joined row triggers `UnexpectedNull` and collapses to `None`.
+> 2. Keep the projected columns in struct field order (such as the default `SELECT *`). When two joined tables share column names like `id`, `Row::get_column` uses its positional index hint to read each table's slice in `O(1)` without colliding on duplicate column names.
+
+### 7.2 Source Disambiguation: `.tag::<M>()` vs. `.alias(...)`
 
 In rendered SQL, both `.tag::<M>()` and `.alias(...)` emit `AS "..."`, but in the type system they govern opposite directions:
 
@@ -890,7 +906,7 @@ let expr = JsonbBuildObject((User::id, Lower(User::name).alias(LOWER_NAME)));
 **`.tag::<M>()` disambiguates input table sources (`FROM "user" AS "user_0"`)**
 When the same `User` table is self-joined as both buyer and seller, or the same set-returning function is called twice, the static constant `User::id` becomes ambiguous.
 
-Traditional query builders retreat to stringly-typed aliases like `table.alias("u1")` and `col("u1.id")`, which invite typos and collide inside nested subqueries. Kova replaces string aliases with compile-time type identity (`TypeId`): just declare zero-sized marker structs (`struct Buyer; struct Seller;`) as tags:
+Kova represents table aliases as compile-time types (`TypeId`) using zero-sized marker structs (`struct Buyer; struct Seller;`):
 
 ```rust
 struct Buyer;
@@ -925,23 +941,24 @@ This tagging system is backed by four guarantees:
 
 2. **Deterministic numbering independent of reference order**: Even if you reference `Seller` before `Buyer` in `.columns(...)`, the renderer pre-registers tags strictly in `FROM -> JOIN` declaration order (`Buyer -> 0, Seller -> 1`).
 
-3. **Lexical subquery scope isolation and outer correlation capture**: Entering a subquery pushes a new lexical scope (`enter_scope`) onto `TagRegistry`. If the subquery also tags a table with `.tag::<Buyer>()`, it receives a fresh local index `"user_2"` without shadowing the outer `"user_0"`. If the subquery references `.tag::<Seller>()` (which was only declared in the outer query), the registry walks up the enclosing scopes like a closure capturing an outer variable and resolves it to `"user_1"`, making correlated subqueries effortless and safe.
+3. **Lexical subquery scope isolation and outer correlation capture**: Entering a subquery pushes a new lexical scope (`enter_scope`) onto `TagRegistry`. If the subquery also tags a table with `.tag::<Buyer>()`, it receives a fresh local index `"user_2"` without shadowing the outer `"user_0"`. If the subquery references `.tag::<Seller>()` (which was only declared in the outer query), the registry resolves it from the enclosing scope to `"user_1"` for correlated subqueries.
 
 4. **Stack-first allocation**: `TagRegistry` inlines 8 slots directly on the stack (`[TypeId; 8]`). Standard queries resolve tags with zero heap allocations, spilling over to a `Vec` only when a query exceeds 8 distinct tags.
 
-### 6.3 Subquery Isolation (`OuterQuery` vs. `InnerQuery`) & Set Operations
+### 7.3 Subquery Isolation (`OuterQuery` vs. `InnerQuery`) & Set Operations
 
 The `Select` builder uses a dispatch type parameter `D` to strictly separate top-level executable queries from embedded subqueries:
 
-* **Top-level query (`OuterQuery<'c, E>`)**: Created via `client.select::<User>()`, holds a database connection reference, and exposes execution methods like `.load()`, but **does not** implement `IntoSelectStatement` or `IntoProjection`, so it cannot be embedded inside another query.
+* **Top-level query (`OuterQuery<'c, E>`)**: Created via `client.select::<User>()`, holds a database connection reference and exposes execution methods like `.load()`. Because it omits `IntoSelectStatement` and `IntoProjection`, it cannot be nested inside another query.
 
-* **Inner subquery (`InnerQuery`)**: Created via the static method `Select::from::<User>()`, holds no database connection, exposes **zero** execution methods, and exists purely as an AST node to be embedded into an outer query.
+* **Inner subquery (`InnerQuery`)**: Created via the static method `Select::from::<User>()`, holds no database connection, exposes zero execution methods, and exists purely as an AST node to be embedded into an outer query.
 
 ```rust
 use kova::query::Select;
-use kova::dsl::func::{Count, Wildcard};
+use kova::dsl::func::{Count, Exists, NotExists, Wildcard};
 
-// 1. WHERE IN / NOT IN subquery (uses `render_bare` internally to avoid redundant double parentheses)
+// 1. WHERE IN / NOT IN and EXISTS / NOT EXISTS subqueries
+// Subquery operators use `render_bare` internally to avoid redundant double parentheses.
 let active_buyers = client
     .select::<User>()
     .filter(
@@ -949,6 +966,12 @@ let active_buyers = client
             Select::from::<Order>()
                 .columns(Order::user_id)
                 .filter(Order::amount.gt(1000.0)),
+        ) & Exists(
+            Select::from::<Order>()
+                .filter(Order::user_id.eq(User::id) & Order::is_active.eq(true)),
+        ) & NotExists(
+            Select::from::<Comment>()
+                .filter(Comment::user_id.eq(User::id)),
         )
     )
     .load()
@@ -985,33 +1008,59 @@ let combined = client
     .await?;
 ```
 
-## 7. Standard Functions, Aggregate Modifiers & Window Analytics
+## 8. Standard Functions, Aggregate Modifiers & Window Analytics
 
 Every SQL function constructor in `kova::dsl::func` is a typed algebraic node that enforces input capabilities and computes its own output type.
 
-### 7.1 Standard Scalar Functions & Capability Transitions
+### 8.1 Standard Scalar Functions & Capability Transitions
 
-Scalar functions transform both values and capabilities as you nest them. `Lower(expr)` and `Upper(expr)` demand `CanString<X>` and yield `Static<String>`, keeping string operators active. `Abs(expr)` demands `CanMath<X>` and preserves the exact numeric type `expr::Output`.
+Scalar functions and conditional expressions transform both values and capabilities as you nest them:
 
-`Length(expr)` goes a step further: it takes a `CanString<X>` expression and **transitions the output type to `Static<i64>`**. Wrap a string column in `Length(...)` and `.like()` vanishes from the node, while integer arithmetic like `.add(10_i64)` unlocks automatically:
+* `Lower(expr)`, `Upper(expr)`, and `Trim(expr)` require `CanString<X>` and output `Static<String>`, keeping string operators active.
+* `Concat(args)` accepts a single item or a heterogeneous tuple of 1 to 32 elements mixing `CanString<X>` AST nodes (columns, functions) and encodable string values (`&str`, `String`, custom textual types), outputting `Static<String>`.
+* `Abs(expr)` requires `CanMath<X>` and preserves the numeric type `expr::Output`.
+* `Length(expr)` takes a `CanString<X>` expression and transitions the output type to `Static<i64>`. Wrapping a string column in `Length(...)` removes `.like()` from the node and unlocks integer arithmetic like `.add(10_i64)`.
+* `Coalesce(expr, fallback)` takes a nullable expression (`Static<Option<T>>` or `Dynamic`) and a non-nullable fallback operand, transitioning the output type from `Static<Option<T>>` to `Static<T>`. The unwrapped node retains all domain capabilities of `T` and can be passed directly into operations on non-nullable `Column<T>` columns.
+* `Case()` builds `CASE WHEN ... THEN ... ELSE ... END` expressions through a four-state grammar machine (`Init -> When -> Then -> Else`):
+    1. `Case()` starts in `Init` (where only `.when(cond)` exists) and transitions to `When` (where only `.then(val)` exists). Incomplete `Init` and `When` nodes do not implement `CaseComplete` and cannot be used as SQL expressions.
+    2. Each `.then(val)` and `.else_(val)` unifies its branch type with previous branches through bidirectional least-upper-bound inference (`UnifyBranch`): mixing `i8`, `i32`, and `f64` widens the output to `Static<f64>`, mixing `&str` and `Column<String>` unifies to `Static<String>`, and mixing `T` with `Option<T>` propagates nullability to `Static<Option<T>>`.
+    3. A `Case` node in the `Then` state (without `.else_()`) outputs `Static<Option<T>>` because unmatched rows evaluate to SQL `NULL`. Calling `.else_(val)` transitions the node to the terminal `Else` state (closing off further `.when()` or `.else_()` calls) and unwraps the output to non-nullable `Static<T>` when all branches are non-nullable.
 
 ```rust
-use kova::dsl::func::{Abs, Length, Lower, Upper};
+use kova::dsl::func::{Abs, Case, Coalesce, Concat, Length, Lower, Trim, Upper};
 
 let rows = client
     .select::<User>()
+    .inner_join::<Order>(Order::user_id.eq(User::id))
     .columns((
-        Lower(Upper(User::name)),       // Upper outputs String, feeding directly into Lower
-        Length(User::name).add(10_i64), // Length outputs i64, unlocking .add()
+        // 1. Concat mixing columns, scalar functions, and string literals
+        Concat((Trim(User::name), " - ", Coalesce(User::bio, "N/A"))),
+        // 2. Length transitions String -> i64, unlocking .add()
+        Length(Lower(User::name)).add(10_i64),
+        // 3. Coalesce unwraps Option<f64> -> f64 for non-null arithmetic
+        Order::amount.sub(Coalesce(Order::discount, 0.0_f64)),
+        // 4. Case with .else_() unifies &str and Column<String> to non-nullable Static<String>
+        Case()
+            .when(User::balance.ge(1000.0))
+            .then("VIP")
+            .when(User::balance.ge(100.0))
+            .then(User::name)
+            .else_("Basic"),
+        // 5. Case without .else_() outputs Static<Option<i32>> (unifying i8 and Column<i32>)
+        Case()
+            .when(Order::is_active.eq(true))
+            .then(1_i8)
+            .when(Order::amount.gt(0.0))
+            .then(Order::id),
     ))
     .filter(Length(Lower(User::name)).gt(5_i64))
-    .load_in::<(String, i64)>()
+    .load_in::<(String, i64, f64, String, Option<i32>)>()
     .await?;
 ```
 
 Structural capabilities like `CanGroup` and `CanConflict` also penetrate scalar wrappers recursively (`impl<M: CanConflict, E: CanConflict> CanConflict for Scalar<M, E>`). `Lower(User::name)` is accepted as an `ON CONFLICT` expression index target because `User::name` is a physical column; `Lower(VipStats::user_id)` (wrapping a read-only view column) or `Abs(Sum(Order::amount))` (wrapping an aggregate) is rejected recursively by the compiler.
 
-### 7.2 Aggregate Functions & Chained Modifiers (`distinct` / `order_by` / `filter`)
+### 8.2 Aggregate Functions & Chained Modifiers (`distinct` / `order_by` / `filter`)
 
 Kova provides five cross-engine standard aggregates: `Count(expr)` (which also accepts `Wildcard` for `count(*)` and always outputs `Static<i64>`), `Sum(expr)` and `Avg(expr)` (requiring `CanMath<X>` and preserving the numeric type), plus polymorphic `Min(expr)` and `Max(expr)`.
 
@@ -1042,7 +1091,7 @@ let stats = client
 
 > **Nested modifier isolation**: When an aggregate wraps another function (e.g., `Count(Lower(User::name)).distinct().order_by(...)`), `RenderContext` consumes `distinct` and `order_by` via `ctx.agg_modifiers.take()` the instant it enters the outer `count(`, before recursively rendering the inner `lower(...)`. Outer modifiers never leak into inner sub-expressions.
 
-### 7.3 Window Functions (`OVER`) & Frame Bounds (`FrameBound`)
+### 8.3 Window Functions (`OVER`) & Frame Bounds (`FrameBound`)
 
 Every aggregate function and dedicated window function implements `CanWindow`, unlocking `.over(Window()...)`. `Window()` lets you specify `.partition_by(...)` (guarded by `CanGroup` to prevent aggregates inside partition clauses), window-local `.order_by(...)`, and three window frame modes (`.rows(start, end)`, `.range(start, end)`, `.groups(start, end)`):
 
@@ -1074,9 +1123,9 @@ let running_totals = client
     .await?;
 ```
 
-### 7.4 Common Table Expressions (`WITH` / CTE)
+### 8.4 Common Table Expressions (`WITH` / CTE)
 
-Combine `#[derive(Cte)]` from Section 3.3 with `.with::<C>(subquery)` to flatten multi-stage aggregations into readable pipelines:
+Combine `#[derive(Cte)]` from Section 4.3 with `.with::<C>(subquery)` to flatten multi-stage aggregations into readable pipelines:
 
 ```rust
 use kova::Cte;
@@ -1109,11 +1158,11 @@ let vips = client
     .await?;
 ```
 
-## 8. PostgreSQL Native Features & Higher-Order Functions
+## 9. PostgreSQL Native Features & Higher-Order Functions
 
-Under the `postgres` feature, Kova wires PostgreSQL's analytical window functions, JSONB operator chains, 1D arrays, and Set-Returning Functions (SRFs) directly into the core AST via `PostgresExtension`. For the examples below, `Post` has a `tags: Vec<String>` array column and `Product` has a `specs: ProductSpec` JSONB column.
+Under the `postgres` feature, Kova wires PostgreSQL's analytical window functions, JSONB operator chains, 1D arrays, and Set-Returning Functions (SRFs) directly into the core AST. For the examples below, `Post` has a `tags: Vec<String>` array column and `Product` has a `specs: ProductSpec` JSONB column.
 
-### 8.1 Dedicated Window Functions (Ranking, Bucketing & Cross-Row Offsets)
+### 9.1 Dedicated Window Functions (Ranking, Bucketing & Cross-Row Offsets)
 
 Beyond attaching `.over(...)` to standard aggregates, the PostgreSQL engine provides dedicated window constructors. These nodes implement `CanWindow` but omit `CanDistinct` and `CanFilter`, making invalid syntax like `row_number() filter (...)` impossible to express.
 
@@ -1146,7 +1195,7 @@ let metrics = client
     .await?;
 ```
 
-### 8.2 JSONB Construction, Aggregation & Path Navigation Chains
+### 9.2 JSONB Construction, Aggregation & Path Navigation Chains
 
 PostgreSQL JSONB operations are guarded by the `CanPgJsonb<X>` trait; plain `Column<String>` does not implement it, preventing accidental JSONB operator calls on text columns.
 
@@ -1154,7 +1203,7 @@ PostgreSQL JSONB operations are guarded by the `CanPgJsonb<X>` trait; plain `Col
 
 * `JsonbBuildObject(projections)`: Assembles columns or `.alias()`-bound expressions into `jsonb_build_object('key', val, ...)`. Single quotes in keys are automatically escaped (`'k''ey'`); passing an unaliased computed expression like a bare `Lower(User::name)` returns `Error::QueryError` at build time rather than emitting broken SQL.
 
-* `JsonbAgg(expr)`: Aggregates rows into a JSONB array. In raw PostgreSQL, `jsonb_agg` over an empty set returns `NULL` instead of `'[]'::jsonb`, which routinely crashes application-layer `Vec<T>` deserialization. When rendering `JsonbAgg`, **Kova automatically wraps the outermost expression (even after `DISTINCT`, `ORDER BY`, `FILTER`, or `OVER`) in `coalesce(jsonb_agg(...), '[]'::jsonb)`**, guaranteeing a valid empty array on zero rows.
+* `JsonbAgg(expr)`: Aggregates rows into a JSONB array. In PostgreSQL, `jsonb_agg` over zero rows returns `NULL`, which fails when deserializing into `Vec<T>`. Kova renders `JsonbAgg` (including modifiers like `DISTINCT`, `ORDER BY`, `FILTER`, or `OVER`) wrapped in `coalesce(jsonb_agg(...), '[]'::jsonb)` so empty sets decode as `vec![]`.
 
 * `JsonbObject(keys_arr, vals_arr)` and `JsonbObjectSingle(kv_arr)`: Require inputs satisfying `CanPgArray<X>`, mapping to two-array zip construction and single-array key-value pair construction respectively.
 
@@ -1163,10 +1212,10 @@ PostgreSQL JSONB operations are guarded by the `CanPgJsonb<X>` trait; plain `Col
 **2. Path Navigation & Predicates (State Transitions and Operator Precedence)**
 On any node satisfying `CanPgJsonb<X>` (such as `Product::specs`), navigation methods are typed according to what they return:
 
-* **JSONB-preserving chains (`JsonbChain` → `Dynamic` with `CanPgJsonb`)**: `.json_path(key)` (`->`), `.json_path_array(keys)` (`#>`), `.json_concat(val)` (`||`), `.json_delete(key)` (`-`), and `.json_delete_path(keys)` (`#-`) all return a JSONB node that can be chained further.
+* **JSONB-preserving chains (`JsonbChain` -> `Dynamic` with `CanPgJsonb`)**: `.json_path(key)` (`->`), `.json_path_array(keys)` (`#>`), `.json_concat(val)` (`||`), `.json_delete(key)` (`-`), and `.json_delete_path(keys)` (`#-`) all return a JSONB node that can be chained further.
   *Precedence protection*: In PostgreSQL's grammar, deletion `-` binds tighter than path extraction `->`. Left unparenthesized, `specs -> 'hardware' - 'serial_no'` is parsed as `specs -> ('hardware' - 'serial_no')`. Kova's renderer inspects the left operand: a plain column renders as `"specs" - $1`, whereas a composite `->` base is automatically parenthesized as `("specs" -> $1) - $2`.
 
-* **Text-extracting terminators (`JsonbText` → `Static<String>`)**: `.json_path_text(key)` (`->>`) and `.json_path_text_array(keys)` (`#>>`) transition the node's output to `Static<String>`. String methods like `.like()`, `.ilike()`, and `.matches()` unlock immediately, while all JSONB methods are stripped, statically preventing invalid SQL like `specs ->> 'a' -> 'b'`.
+* **Text-extracting terminators (`JsonbText` -> `Static<String>`)**: `.json_path_text(key)` (`->>`) and `.json_path_text_array(keys)` (`#>>`) transition the node's output to `Static<String>`. String methods like `.like()`, `.ilike()`, and `.matches()` unlock immediately, while all JSONB methods are stripped, statically preventing invalid SQL like `specs ->> 'a' -> 'b'`.
 
 * **Boolean filter predicates**: Structural containment via `.json_contains(val)` (`@>`) and `.json_contained_by(val)` (`<@`); key existence via `.json_has_key(k)` (`?`), `.json_has_any_keys(ks)` (`?|`, rendering the RHS as `array[$1, $2]`), and `.json_has_all_keys(ks)` (`?&`); plus SQL/JSON Path predicates `.json_path_exists(path)` (`@?`) and `.json_path_predicate(path)` (`@@`).
 
@@ -1185,7 +1234,7 @@ let products = client
     .await?;
 ```
 
-### 8.3 1D Arrays, `Any`/`All` Quantifiers & POSIX Regular Expressions
+### 9.3 1D Arrays, `Any`/`All` Quantifiers & POSIX Regular Expressions
 
 Array columns (`Column<Vec<T>>`) and `ArrayAgg(expr)` nodes (whose output type is automatically lifted to `Static<Vec<T>>` via `IntoArrayOutput`) satisfy `CanPgArray<X>`, unlocking `.array_contains(rhs)` (`@>`), `.array_contained_by(rhs)` (`<@`), and `.array_overlap(rhs)` (`&&`). Pass borrowed slices like `&[&str]` or `[&str; N]` directly to `Column<Vec<String>>` without allocating a `Vec<String>` on the heap.
 
@@ -1215,7 +1264,7 @@ let posts = client
     .await?;
 ```
 
-### 8.4 Set-Returning Functions (SRF: `Unnest`, `GenerateSeries`, `JsonbEach`)
+### 9.4 Set-Returning Functions (SRF: `Unnest`, `GenerateSeries`, `JsonbEach`)
 
 PostgreSQL allows calling Set-Returning Functions inside the `FROM` clause. Kova provides five strongly-typed SRF nodes:
 
@@ -1267,11 +1316,11 @@ let spec_kv = client
     .await?;
 ```
 
-## 9. SQLite Native Features & Full-Text Search
+## 10. SQLite Native Features & Full-Text Search
 
 Under the `sqlite` feature, Kova provides static type support for SQLite 3.45+ binary `JSONB` payloads, string aggregation, recursive JSON tree expansion, and the FTS5 full-text search engine.
 
-### 9.1 `GroupConcat` & JSON / Binary JSONB
+### 10.1 `GroupConcat` & JSON / Binary JSONB
 
 `GroupConcat(expr)` provides SQLite's string aggregation, supporting `.separator(" | ")` (with automatic single-quote escaping) alongside `.distinct()`, `.order_by(...)`, `.filter(...)`, and `.over(...)`.
 
@@ -1301,7 +1350,7 @@ let rows = client
     .load_in::<(Option<String>, String, String, String)>()?;
 ```
 
-### 9.2 Set-Returning Functions (SRF: `JsonEach` & `JsonTree`)
+### 10.2 Set-Returning Functions (SRF: `JsonEach` & `JsonTree`)
 
 SQLite's `JsonEach` (shallow expansion) and `JsonTree` (recursive tree walk) accept three argument forms via `IntoSrfFunction`:
 
@@ -1337,7 +1386,7 @@ let tree_nodes = client
     .load_in::<(String, String, String, String)>()?;
 ```
 
-### 9.3 FTS5 Full-Text Search (`matches`, `bm25`, `highlight`, `snippet`)
+### 10.3 FTS5 Full-Text Search (`matches`, `bm25`, `highlight`, `snippet`)
 
 After creating an FTS5 virtual table in SQLite via `CREATE VIRTUAL TABLE "post" USING fts5("title", "content")`, derive `#[derive(Model)]` on your struct as usual.
 
@@ -1358,11 +1407,11 @@ let hits = client
     .load_in::<(String, String, String)>()?;
 ```
 
-## 10. Transactions & the Raw SQL Escape Hatch
+## 11. Transactions & the Raw SQL Escape Hatch
 
-### 10.1 Closure-Driven Transactions & Compile-Time Escape Prevention
+### 11.1 Closure-Driven Transactions & Compile-Time Escape Prevention
 
-Calling `begin()` and `commit()` manually is a recipe for leaked connections and dangling row locks whenever an early `return` or `?` fires mid-function. Kova enforces closure-scoped transaction lifetimes:
+Kova binds transaction lifetimes to a closure scope so early returns or `?` operators always roll back cleanly:
 
 * PostgreSQL: `client.transaction(async |tx| { ... }).await`
 
@@ -1381,9 +1430,9 @@ pub fn transaction<F, R>(&self, f: F) -> Result<R>
         F: FnOnce(Transaction<'_, '_, DB, X>) -> Result<R>
 ```
 
-`FnOnce(Transaction<'_, '_, DB, X>)` desugars to a Higher-Rank Trait Bound (`for<'b, 't> FnOnce(Transaction<'b, 't, DB, X>)`). Because the return type `R` is declared on the outer function, it cannot reference the universally quantified borrow lifetime `'b` or transaction lifetime `'t`. If anyone tries to smuggle the transaction handle out via `Ok(tx)` or return an unexecuted query builder borrowing `tx` via `Ok(tx.select::<User>())`, Rust's borrow checker stops it cold at compile time.
+`FnOnce(Transaction<'_, '_, DB, X>)` desugars to a Higher-Rank Trait Bound (`for<'b, 't> FnOnce(Transaction<'b, 't, DB, X>)`). Because the return type `R` is declared on the outer function, it cannot reference the universally quantified borrow lifetime `'b` or transaction lifetime `'t`. Returning `Ok(tx)` or an unexecuted query builder borrowing `tx` (`Ok(tx.select::<User>())`) out of the closure is rejected by Rust's borrow checker at compile time.
 
-### 10.2 PostgreSQL Pessimistic Row-Level Locks (`FOR UPDATE` / `SKIP LOCKED`)
+### 11.2 PostgreSQL Pessimistic Row-Level Locks (`FOR UPDATE` / `SKIP LOCKED`)
 
 For high-contention transactions, such as balance updates or multi-worker job queues backed by database tables, PostgreSQL's `Select` builder provides two additive row-locking methods:
 
@@ -1405,11 +1454,11 @@ let rows = client
 // Renders: select * from "user" inner join "order" on "order"."user_id" = "user"."id" where "user"."id" = $1 for update of "user" nowait for no key update of "order" skip locked
 ```
 
-### 10.3 The Raw SQL Escape Hatch (`statement`)
+### 11.3 The Raw SQL Escape Hatch (`statement`)
 
 When executing DDL (`CREATE TABLE` / `CREATE INDEX`), administrative commands (`VACUUM` / `PRAGMA`), or custom native queries, call `client.statement(sql)` (or `tx.statement(sql)`).
 
-`Statement` plugs directly into Kova's `IntoArg<Bind<'a, DB, X>, M>` parameter binding pipeline and row decoder: bind a single value or a heterogeneous tuple of up to 32 elements via `.bind(...)` (with full support for `Codec<X>` custom types and zero-copy slices), and finish with `.execute()`, `.load_as::<M>()`, or `.load_in::<U>()`:
+`Statement` plugs directly into Kova's `IntoArg<Bind<'a, DB, X>, M>` parameter binding pipeline and row decoder: bind a single value or a heterogeneous tuple of up to 32 elements via `.bind(...)` (with full support for `Codec<X>` custom types and zero-copy slices), and finish with `.execute()`, `.load_as::<M>()`, `.load_in::<U>()`, `.one_as::<M>()`, or `.one_in::<U>()`:
 
 ```rust
 // 1. Execute DDL
@@ -1418,36 +1467,28 @@ client
     .execute()
     .await?;
 
-// 2. Bind a heterogeneous tuple and extract results positionally (checked against Encode and DecodeColumn at compile time)
+// 2. Bind a heterogeneous tuple and extract a single row positionally
 let raw_bytes: [u8; 4] = [0xCA, 0xFE, 0xBA, 0xBE];
-let rows = client
+let row = client
     .statement("SELECT $1::int2, $2::int4, $3::bytea")
     .bind((12_i8, 1000_u16, &raw_bytes))
-    .load_in::<(i16, i32, [u8; 4])>()
+    .one_in::<(i16, i32, [u8; 4])>()
     .await?;
 ```
 
-## 11. Workspace Architecture & Design Trade-offs
+## 12. Workspace Architecture & Design Trade-offs
 
 As a project grows into a multi-crate Cargo workspace, the most fundamental architectural requirement is **extracting domain models into a standalone `models` crate** shared across API gateways, domain services, and background workers.
 
-In most Rust ORMs, this is where the architecture hits a wall.
+### 12.1 The Orphan Rule in Multi-Crate Workspaces
 
-### 11.1 Why Traditional Rust ORMs Cannot Isolate `models` into a Standalone Crate
+Under Rust's Orphan Rule (`E0117`), implementing `Trait` for `T` requires at least one of `Trait` or `T` to be defined in the current crate.
 
-The culprit is Rust's **Orphan Rules**: to implement `Trait` for `T`, at least one of `Trait` or `T` must be defined in the current crate.
+A typical domain model contains third-party types (`uuid::Uuid`, `url::Url`, `chrono::DateTime`, `jiff::Timestamp`), standard library collections (`HashMap<String, String>`), and custom structs (`Decimal`, `ProductSpec`, `TagList`). When an ORM defines context-free `Encode` and `Decode` traits, downstream service crates cannot implement those traits for third-party types like `uuid::Uuid` or `HashMap`.
 
-In a real system, a `Product` table doesn't just hold `i32` and `String`. It holds third-party types (`uuid::Uuid`, `url::Url`, `chrono::DateTime`, `jiff::Timestamp`), standard library collections (`HashMap<String, String>`), and custom domain types (`Decimal`, `ProductSpec`, `TagList`). To persist the struct, every field type must implement the ORM's `Encode` and `Decode` traits.
+Libraries typically work around this by adding optional Cargo feature flags for a fixed list of external crates inside the ORM crate, or by requiring NewType wrappers (`pub struct DbUuid(pub Uuid)`) inside the `models` crate. Feature flags lock the project to the ORM's hardcoded representations and dependency versions, while NewType wrappers pull database dependencies into the `models` crate.
 
-In traditional ORMs, `Encode` and `Decode` are rigid, context-free traits:
-
-* You **cannot** implement the ORM's `Encode` for `uuid::Uuid` or `HashMap` in your service crate, because both the trait and the type are foreign, triggering `E0117` immediately;
-
-* To work around the orphan rules, traditional ORMs either hardcode dozens of Cargo feature flags inside their core crate to bless a fixed list of third-party libraries (if you use an unblessed crate, or want `DateTime<Utc>` stored as a millisecond `BIGINT` instead of the ORM's hardcoded representation, you hit a brick wall); or they force you to wrap every field in an ugly Newtype (`pub struct DbUuid(pub Uuid)`) inside your `models` crate, dragging heavy database driver dependencies and serialization logic into what should have been a pure domain model crate.
-
-Both workarounds blur the boundary between domain models and database infrastructure.
-
-### 11.2 Kova's Solution: Parameterized Codec Contexts (`Codec<X>`)
+### 12.2 Kova's Solution: Parameterized Codec Contexts (`Codec<X>`)
 
 Kova introduces a **context type parameter `X`** (defaulting to `()`) across all codec and domain capability traits, bypassing the Orphan Rule cleanly.
 
@@ -1489,25 +1530,25 @@ pub struct ProductSpec {
 
 pub struct TagList(pub Vec<String>);
 ```
-
-This compiles cleanly on its own because `kova-derive` emits a **generic contract open over any context `X`**, automatically deduplicating repeated field types in the `where` clause:
+By disabling default features on `kova` (`default-features = false`) in `models/Cargo.toml`, the `models` crate compiles without pulling in `tokio-postgres` or `rusqlite`. `kova-derive` emits an engine-agnostic contract generic over both database `DB` and codec context `X`, deduplicating repeated field types in the `where` clause:
 
 ```rust
-impl<X> ::kova::types::Model<::kova::types::Engine, X> for Product
+impl<DB, X> ::kova::types::Model<DB, X> for Product
     where
-        Self: ::kova::types::FromRow<::kova::types::Engine, X>,
-        for<'a> &'a Uuid: ::kova::codec::Encode<'a, X>,
-        for<'a> &'a String: ::kova::codec::Encode<'a, X>,
+        DB: ::kova::types::Database,
+        Self: ::kova::types::FromRow<DB, X>,
+        DB: ::kova::types::EncodeRef<Uuid, X>,
+        DB: ::kova::types::EncodeRef<String, X>,
         // ... deduplicated bounds for remaining non-#[kova(auto)] field types
 ```
 
-As soon as a downstream context `X` supplies `Encode<'a, X>` and `Decode<X>` for those field types, `Product` automatically becomes a valid `Model` under `X`. Physical serialization bindings are deferred entirely to downstream service crates.
+Because `Postgres` and `Sqlite` implement `EncodeRef<T, X>` for any `T: Encode<X>`, `Product` automatically becomes a valid `Model` as soon as a downstream crate supplies `Encode<X>` and `Decode<X>` for its field types.
 
 #### Step 2: Define `AppCodec` & Implement Zero-Copy Codecs in Your Service Crate
 
 In your downstream service crate, define a local zero-sized struct `pub struct AppCodec;`.
 
-Because **`AppCodec` is a local type to the service crate**, Rust's uncovered type parameter rule allows you to implement `Encode<'a, AppCodec>` and `Decode<AppCodec>` for `Uuid`, `Url`, `DateTime`, `HashMap`, and any type from `models`:
+Because `AppCodec` is a local type to the service crate, Rust's uncovered type parameter rule allows you to implement `Encode<AppCodec>` and `Decode<AppCodec>` directly on `Uuid`, `Url`, `DateTime`, `HashMap`, and any type from `models`:
 
 ```rust
 // crate: app-service (src/codec.rs)
@@ -1523,22 +1564,17 @@ use uuid::Uuid;
 
 pub struct AppCodec;
 
-impl<'a> Encode<'a, AppCodec> for Uuid {
-    fn encode(self) -> Result<Value<'a>> {
-        Ok(Value::Blob(Cow::Owned(self.into_bytes().to_vec())))
-    }
-}
-impl<'a, 'b: 'a> Encode<'a, AppCodec> for &'b Uuid {
-    fn encode(self) -> Result<Value<'a>> {
-        // Zero-copy encoding: borrows the 16-byte array slice directly from Uuid into Value::Blob with zero heap allocation
+impl Encode<AppCodec> for Uuid {
+    fn encode(&self) -> Result<Value<'_>> {
+        // Zero-copy encoding: borrows the 16-byte array slice directly from &self into Value::Blob
         Ok(Value::Blob(Cow::Borrowed(self.as_bytes())))
     }
 }
 impl Decode<AppCodec> for Uuid {
     fn decode(value: Value<'_>) -> Result<Self> {
         match value {
-            // Zero-copy decoding: under engines like SQLite, Value::Blob(b) and Value::Text(t) borrow directly
-            // from the underlying C buffer. Uuid::from_slice(&b) and serde_json::from_str(&t) allocate zero intermediate Strings or Vecs.
+            // Zero-copy decoding: Value::Blob(b) and Value::Text(t) borrow directly from the driver buffer.
+            // Uuid::from_slice(&b) and serde_json::from_str(&t) allocate zero intermediate Strings or Vecs.
             Value::Blob(b) => Uuid::from_slice(&b).map_err(|e| Error::ParseError(e.to_string())),
             Value::Text(t) => Uuid::parse_str(&t).map_err(|e| Error::ParseError(e.to_string())),
             _ => Err(Error::TypeMismatch("Expected Blob or Text for Uuid".into())),
@@ -1546,10 +1582,49 @@ impl Decode<AppCodec> for Uuid {
     }
 }
 
-// ... Implement Url, DateTime<Utc>, Timestamp, HashMap, Decimal, ProductSpec, TagList the same way ...
+impl Encode<AppCodec> for Url {
+    fn encode(&self) -> Result<Value<'_>> {
+        Ok(Value::Text(Cow::Borrowed(self.as_str())))
+    }
 
-// Finally, register positional column extraction for all custom types in a single macro call (enables .load_in::<Uuid>(), etc.):
-decode_column!(
+    // Optional: when an owned Url is passed by value into a filter, move its inner String buffer directly
+    fn encode_owned<'a>(self) -> Result<Value<'a>> {
+        Ok(Value::Text(Cow::Owned(String::from(self))))
+    }
+}
+impl Decode<AppCodec> for Url {
+    fn decode(value: Value<'_>) -> Result<Self> {
+        match value {
+            Value::Text(t) => Url::parse(&t).map_err(|e| Error::ParseError(e.to_string())),
+            _ => Err(Error::TypeMismatch("Expected Text for Url".into())),
+        }
+    }
+}
+
+impl Encode<AppCodec> for ProductSpec {
+    fn encode(&self) -> Result<Value<'_>> {
+        // On PostgreSQL, Value::Text automatically prepends the \x01 JSONB wire header
+        // when bound to a JSONB parameter.
+        let json = serde_json::to_string(self).map_err(|e| Error::ConversionError(e.to_string()))?;
+        Ok(Value::Text(Cow::Owned(json)))
+    }
+}
+impl Decode<AppCodec> for ProductSpec {
+    fn decode(value: Value<'_>) -> Result<Self> {
+        match value {
+            // Zero-copy JSON/JSONB decoding: Value::Text borrows the raw UTF-8 slice
+            // directly from the driver buffer (with the \x01 JSONB header already stripped).
+            Value::Text(t) => serde_json::from_str(&t).map_err(|e| Error::ParseError(e.to_string())),
+            _ => Err(Error::TypeMismatch("Expected Text or JSONB for ProductSpec".into())),
+        }
+    }
+}
+
+// ... Implement DateTime<Utc>, Timestamp, HashMap, Decimal, TagList the same way ...
+
+// Register parameter binding (EncodeParam) and positional column extraction (DecodeColumn) for custom types.
+// For one-way types (such as read-only view fields), use `codec!(ViewCodec, decode: Author)` or `encode: Type`.
+codec!(
     AppCodec,
     Uuid,
     Url,
@@ -1568,28 +1643,30 @@ The exact same `models` crate can be bound to completely different physical repr
 
 In most ORMs, even after you implement serialization for a custom type, it still feels second-class in queries: you cannot call `.add()` or `Sum()` on a custom `Decimal` column, or pass a `&str` literal directly into `Column<Url>`.
 
-In Kova, every domain capability trait (`CanMath<X>`, `CanString<X>`, `CanPgJsonb<X>`, `CanPgArray<X>`, `CanSqliteJson<X>`) and the type compatibility matrix (`Compatible<Target, X>`) are parameterized by `X`. Add a few trait impls in `codec.rs` and your custom types gain first-class SQL operators under `AppCodec`, automatically penetrating into `Option<CustomType>` columns as well:
+In Kova, every domain capability trait (`CanMath<X>`, `CanString<X>`, `CanPgJsonb<X>`, `CanPgArray<X>`, `CanSqliteJson<X>`) and the type compatibility matrix (`Compatible<Target, X>`) are parameterized by `X`. Implement the capability traits on your types, and use `compatible!` to expand cross-type compatibility rules across value, reference, and `Option<T>` column permutations:
 
 ```rust
-// 1. Grant arithmetic capability to Decimal, and allow mixing i64 with Decimal (and Option<Decimal>)
+// 1. Grant domain capabilities (automatically penetrates into Option<T> columns)
 impl CanMath<AppCodec> for Decimal {}
-impl Compatible<Static<Decimal>, AppCodec> for Static<i64> {}
-impl Compatible<Static<Option<Decimal>>, AppCodec> for Static<i64> {}
-
-// 2. Grant textual capability to Url (automatically unlocking PG ilike/matches and SQLite regexp/FTS5),
-//    and allow passing &str or String directly to Column<Url> without manual Url::parse() calls
 impl CanString<AppCodec> for Url {}
-impl<'a> Compatible<Static<Url>, AppCodec> for Static<&'a str> {}
-impl Compatible<Static<Url>, AppCodec> for Static<String> {}
-
-// 3. Grant JSONB navigation to ProductSpec, and PG array operators to TagList
 impl CanPgJsonb<AppCodec> for ProductSpec {}
 impl CanPgArray<AppCodec> for TagList {}
-impl<'a> Compatible<Static<TagList>, AppCodec> for Static<&'a [&'a str]> {}
-impl<'a> Compatible<Static<Option<TagList>>, AppCodec> for Static<&'a [&'a str]> {}
+
+// 2. Expand cross-type compatibility rules across T, Option<T>, &From, and Option<&From>
+compatible!(
+    AppCodec,
+    i64 => Decimal;
+    str => Url;
+    String => Url;
+);
+
+// 3. For composite types with nested lifetimes or custom generic bounds (like &[&str]),
+//    write the Compatible trait implementation directly:
+impl<'a, 'b> Compatible<Static<TagList>, AppCodec> for Static<&'b [&'a str]> {}
+impl<'a, 'b> Compatible<Static<Option<TagList>>, AppCodec> for Static<&'b [&'a str]> {}
 ```
 
-Call `.codec::<AppCodec>()` once after building your client (zero runtime cost; it only swaps a `PhantomData` marker), and your entire custom type system is live:
+Call `.codec::<AppCodec>()` once after building your client (zero runtime cost; it only swaps a `PhantomData` marker), and your custom type system is live:
 
 ```rust
 let client = Options::from(conn_str).build()?.codec::<AppCodec>();
@@ -1614,48 +1691,32 @@ client
 
 If different modules in the same binary need different decoding strategies (e.g., `AppCodec` for transactional writes and `ViewCodec` for reporting views), call `client.clone().codec::<ViewCodec>()` (`Client` implements `Clone` manually without requiring `AppCodec: Clone`). Codecs are strictly isolated at compile time: querying `Product` with an unconfigured default `Client`, or calling `.add()` on `Decimal` under `OtherCodec`, is rejected immediately by the compiler.
 
-### 11.3 Design Trade-offs
+### 12.3 Design Trade-offs
 
-Kova's internal architecture rests on five non-negotiable engineering rules:
+#### 1. Boundary Type Erasure (`EraseX`)
 
-#### 1. Boundary Validation & In-Tree Type Erasure (`EraseX`): Eliminating Monomorphization Bloat
+Encoding the full type of every expression node into a query builder's generic parameters causes monomorphization bloat: each combination of filter conditions or codec markers forces LLVM to compile a separate copy of the AST rendering pipeline.
 
-Heavily generic query builders encode the full type of every expression node into the builder's type parameters. While marketed as zero-cost, this triggers severe **monomorphization bloat** in the compiler backend: every permutation of filter conditions or `Codec` markers forces LLVM to duplicate and compile a fresh copy of the entire AST rendering pipeline.
+In Kova, type and capability bounds are checked on method signatures. Once an argument enters the AST, `EraseX` resets the context marker to `()`, storing homogeneous `Condition<'a, DB, ()>` and `Operand<'a, DB>` nodes (any encoding error is stored in `OperandNode::Error` and returned when building the query). Builder types remain flat so they can be stored in structs or passed between functions, and the SQL rendering engine (`kova_kernel::render`) is compiled once per binary.
 
-In Kova, **100% of static type and capability checking happens at the method call boundary; the instant an expression crosses into the AST, `EraseX` strips the phantom type markers**, collapsing nodes into homogeneous algebraic structures `Condition<'a, DB, ()>` and `Operand<'a, DB>` (any runtime error during parameter encoding is lazily sealed inside `OperandNode::Error` and surfaced when the query is built).
-Builder types stay flat so they can be stored in structs or returned from functions effortlessly, and the core SQL rendering engine (`kova_kernel::render`) is compiled into machine code exactly once per binary.
+#### 2. Tuple Polymorphism (`.columns((a, b))`) and `SingleArg`
 
-#### 2. Tuple Polymorphism (`.columns((a, b))`) & the `SingleArg` Guard
+Rust does not yet have variadic generics. Kova's `IntoArg<A, M>` accepts either a single item `T` or a heterogeneous tuple of 1 to 32 elements `(T1, ..., T32)` under the same method signature, matching the 32-element tuple limit used by `FromRow`, `DecodeColumn`, `USING` join columns, and `UPDATE ... FROM` table lists. Tuple implementations start at 1-tuples (excluding empty unit `()`), and the `SingleArg` marker trait rejects nested tuples like `((a, b), c)`.
 
-Until Rust stabilizes variadic generics, accepting a variable number of heterogeneous arguments under a single method name leaves only three options:
+#### 3. Type-Only Registration Macros (`codec!` and `compatible!`)
 
-1. Fall back to declarative macros (`.columns!(a, b)`), breaking method chaining and killing IDE autocomplete;
+Kova does not use macros for queries or business logic. The two helper macros in `kova::codec`, `codec!` and `compatible!`, take only type names and expand repetitive trait implementations that Rust's coherence rules prevent writing as blanket implementations:
 
-2. Split into single-argument chains (`.column(a).column(b)`), breaking the visual structure of SQL projection lists;
+1. **Parameter binding and column extraction (`codec!`)**: Query methods accept owned values `T` and references `&T` / `&&T` through `EncodeParam<'a, X>`, while `.load_in::<U>()` and `.execute_in::<U>()` extract columns through `DecodeColumn<DB, X>`. Because `EncodeParam` and `DecodeColumn` are already implemented for references, `Option<T>`, `Box<T>`, `[u8; N]`, and tuples `(T1, ..., T32)`, Rust's coherence checker rejects a blanket implementation for all bare types `T`. Adding a phantom type parameter `M` to `DecodeColumn` would leak into call sites whenever type inference requires a turbofish hint (`.load_in::<Uuid, _>()`). Calling `codec!(AppCodec, Uuid, ...)` generates the concrete `EncodeParam` and `DecodeColumn` implementations where the codec is defined and keeps `.load_in::<Uuid>()` call sites clean.
 
-3. **Heterogeneous tuple polymorphism**. Kova's `IntoArg<A, M>` unifies a single item `T` and heterogeneous tuples of 1 to 32 elements `(T1, ..., T32)` behind a single method signature, aligned to the same 32-element tuple limit across `FromRow`, `DecodeColumn`, `USING` join columns, and `UPDATE ... FROM` table lists. Meanwhile, the `SingleArg` guard statically forbids nonsensical nested tuples like `((a, b), c)` and empty unit `()`, emitting clear compiler diagnostics.
+2. **Cross-type compatibility permutations (`compatible!`)**: A blanket penetration rule from `Compatible<Static<T>, X>` to `Compatible<Static<Option<T>>, X>` conflicts with the identity implementation on `Option<T>`. Allowing a source type like `i64` or `&str` to work with both `Column<T>` and `Column<Option<T>>` across values, references, and `Option` wrappers requires up to 10 empty `Compatible` blocks per pair. `compatible!(AppCodec, i64 => Decimal; str => Url)` generates those blocks in one declaration.
 
-#### 3. Why Custom Scalar Extraction Uses One Line of `decode_column!`
+Both macros are optional shorthands. When a type requires custom generic bounds or explicit implementations, you can write the `EncodeParam`, `DecodeColumn`, and `Compatible` blocks directly.
 
-`.load_in::<U>()` and `.execute_in::<U>()` rely on the positional extraction trait `DecodeColumn<DB, X>`. It must support bare scalars like `Uuid`, generic containers like `Option<T>`, `Box<T>`, and `[u8; N]`, and heterogeneous tuples `(T1, T2, ...)` up to 32 elements. Due to Rust's trait coherence rules, once `DecodeColumn` is implemented for `Option<T>` and tuples, the compiler forbids a blanket implementation covering all bare types `T` (`impl<DB, T, X> DecodeColumn<DB, X> for T where DB: Decode<T, X>`).
-Bypassing coherence with a dummy phantom parameter `M` on `DecodeColumn` would pollute every call site in user code whenever type inference ambiguities force you to write `.load_in::<Uuid, _>()`.
-**Kova will never pollute ten thousand call sites just to save one line of registration where a type is defined.** Invoking `decode_column!(AppCodec, Uuid, ...)` once alongside your codec impls (expanding to 8 lines of standard trait code with zero black magic) keeps every `.load_in::<Uuid>()`, `.load_in::<Option<Uuid>>()`, and `.load_in::<(Uuid, Url, i64)>()` call across your entire codebase crystal clean.
+#### 4. Direct Identifier Mapping
 
-#### 4. Why Struct and Field Rename Attributes Are Forbidden
+`#[derive(Model)]` supports a single attribute (`#[kova(auto)]`) and rejects `#[kova(table_name = "...")]` or column-renaming attributes. Keeping Rust struct names (in `snake_case`) and field names identical to database table and column names avoids mental translation when reading queries or debugging production SQL. For legacy databases with irregular naming, expose a SQL `VIEW` with clean column names.
 
-Kova's `#[derive(Model)]` supports a single attribute (`#[kova(auto)]`) and explicitly rejects `#[kova(table_name = "...")]` or field-renaming attributes in the macro parser.
-Allowing Rust identifiers and physical database schemas to drift apart is a breeding ground for technical debt. When `AccountProfile` in Rust maps to `tbl_usr_info_v2` in the database and `created_time` maps to `c_ts`, every engineer reading code or debugging a slow production query is forced to perform mental symbol translation. If a legacy database has a mangled schema, fix the schema or put a clean SQL `VIEW` in front of it. Do not paper over it by plastering macro rename attributes across your Rust codebase. Maintain a single source of truth: the struct name (in `snake_case`) is the table name, and the field name is the column name. 
+#### 5. Compile-Time Engine Selection (`postgres` vs. `sqlite`)
 
-#### 5. Why `postgres` and `sqlite` Features Are Mutually Exclusive
-
-Enabling both `postgres` and `sqlite` on the top-level `kova` crate triggers a `compile_error!`.
-To cater to the vanishingly rare edge case of mixing multiple database drivers inside the same binary, many frameworks either box connections, rows, and values behind `dyn Trait` dynamic dispatch at runtime, or infect every model and query function signature in user code with a `<DB: Database>` generic parameter.
-While Kova's internal engine (`kova-kernel`) is a fully parameterized polymorphic algebra, the user-facing `kova` facade locks the active engine at compile time via `types::Engine`. This allows `#[derive(Model)]` and `decode_column!` to emit static, zero-vtable code tailored to the exact physical engine, and frees your `Client`, `Transaction`, and repository structs from carrying `<DB>` generic noise. We refuse to tax 99.9% of real-world engineering projects with syntax noise and runtime overhead for an edge case almost nobody runs in production.
-
-## Where Kova Stands
-
-Kova is not built for everyone.
-
-If you want to touch a database without learning SQL, if you want mutating a struct field in memory to silently trigger implicit `UPDATE` queries behind your back, or if you want an all-in-one framework with built-in migration runners and runtime cross-database dialect translation, the ecosystem already has plenty of traditional ORMs for that.
-
-Kova is built for engineers who **respect relational algebra, care about memory layout and compile times, and want full control over every SQL statement hitting production**. It will never hide the database from you.
+Enabling both `postgres` and `sqlite` on the `kova` crate produces a `compile_error!`. Supporting multiple database drivers at runtime inside a single binary requires either `dyn Trait` dynamic dispatch on connections, rows, and values, or a `<DB: Database>` generic parameter on every client and query function. While `kova-kernel` and `#[derive(Model)]` are generic over `DB: Database` (allowing a standalone `models` crate to compile with `default-features = false`), enabling an engine feature in an application crate binds `types::Engine` and upgrades `dsl::Column` to the target engine's `Node` wrapper via Cargo feature unification. This keeps `<DB>` parameters off `Client`, `Transaction`, and application functions.

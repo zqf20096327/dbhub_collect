@@ -8,7 +8,7 @@ TeknoParrot Manager is made for beginners and is also useful if you already know
 
 Canonical links: [GitHub repository](https://github.com/Jumpstile/teknoparrot-manager) | [Releases](https://github.com/Jumpstile/teknoparrot-manager/releases) | [Issue tracker](https://github.com/Jumpstile/teknoparrot-manager/issues)
 
-This guide is for v1.0 RC9.5.
+This guide is for v1.0 RC9.7.
 
 **Jump to:** [Quick Start](QUICKSTART.md) | [Full user guide](docs/USER-GUIDE.md) | [Changelog](TeknoParrot-Manager-CHANGELOG.txt) | [Troubleshooting](docs/TROUBLESHOOTING.md) | [Start Here (first game in 10 minutes)](docs/START-HERE.md)
 
@@ -18,7 +18,7 @@ New players get plain screens and one clear next step. If you already know Tekno
 
 ## Download
 
-Latest published release: [v1.0 RC9.5](https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC9.5).
+Latest published release: [v1.0 RC9.6](https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC9.6).
 
 1. Download the ZIP file from the release page.
 2. Extract the whole package to a short folder outside Program Files, for example `C:\TPM`. Keep all the folders.
@@ -56,9 +56,9 @@ oodoo2 setup (menu 7).** Fixes older games that crash or show a black screen on 
 
 **Check, protect and update**
 
-- **Library health check (menu 14).** Reports what is registered, broken or missing, without changing anything. It knows the TeknoDOS game type.
+- **Library health check (menu 14).** Reports what is registered, broken or missing, without changing anything.
 - **Restore backup (menu 15).** Puts profiles, LaunchBox library files or Postgres databases back from an earlier copy.
-- **Check for Updates (menu 16).** Downloads a new release, checks it, installs it, and puts everything back if something goes wrong. Available from RC8.1.
+- **Check for Updates (menu 16).** Downloads a new release, checks it, installs it after you type Y, starts the new version, and puts everything back if something goes wrong. Available from RC8.1.
 - **Create Support Package (menu 17).** Gathers safe logs and reports into one ZIP to attach to a bug report.
 
 **For beginners**
@@ -99,4 +99,4 @@ The normal backup protects UserProfiles (TeknoParrot's saved game settings) only
 | 8 | **GPU fix setup** | Apply the AMD / NVIDIA / Intel fix to registered games |
 | 9 | **Force feedback (FFB) setup** | Native FFB Blaster (membership) or a free third-party plugin |
 | 10 | **BepInEx setup** | Install or update after you approve, using stable x64/x86 releases |
-| 11 | **Region setup** | Pic
+| 11 | **Region setup

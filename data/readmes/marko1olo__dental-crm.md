@@ -1,302 +1,240 @@
 <div align="center">
 
-<img src="apps/web/public/icon.svg" width="96" height="96" alt="DENTE Logo" />
+<a href="https://marko1olo.github.io/dental-crm/">
+  <img src="assets/banner.svg" alt="DENTE Dental CRM — Local-First Clinical MIS &amp; 3D CBCT Platform" width="100%" />
+</a>
 
-# DENTE — Dental CRM & Clinical MIS
-### Высокопроизводительная медицинская информационная система и CRM для современной стоматологии
+<br /><br />
 
-[![Live Showcase](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-0284c7?style=for-the-badge&logo=github)](https://marko1olo.github.io/dental-crm/)
-[![React 19](https://img.shields.io/badge/React-19.x-61dafb?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![Fastify 5](https://img.shields.io/badge/Fastify-5.x-000000?style=for-the-badge&logo=fastify&logoColor=white)](https://fastify.dev/)
-[![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18.4-4169e1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Касса 54-ФЗ](https://img.shields.io/badge/Касса-54--ФЗ-059669?style=for-the-badge)](#касса-54-фз-и-сплит-оплата-без-бюрократии)
-[![Минздрав 804н](https://img.shields.io/badge/Минздрав-804н-0284c7?style=for-the-badge)](#зубная-формула-fdi-и-рабочее-место-врача-форма-043у)
-[![Cross-Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20PWA-7c3aed?style=for-the-badge)](#кроссплатформенный-запуск-и-развертывание)
+# DENTE Dental CRM
 
-<p align="center">
-  <b>Создано для соло-врачей (аренда кресла, ИП, самозанятые), компактных клиник (1–3 кресла) и растущих стоматологических сетей.</b><br/>
-  <i>Ноль бюрократического трения. Мгновенная зубная формула. Встроенный 3D DICOM/КЛКТ. Копеечно-точная касса 54-ФЗ. Автономная локальная сеть без облака.</i>
-</p>
+**Local-First Clinical MIS, 3D CBCT Workstation &amp; Practice Operating System**  
+*Локально-первичная МИС и CRM для частных стоматологических кабинетов (1–3 кресла) и сетевых клиник*
 
-[Онлайн Демо](https://marko1olo.github.io/dental-crm/) &nbsp;·&nbsp; [Галерея интерфейсов](#галерея-ключевых-интерфейсов) &nbsp;·&nbsp; [Автономия врача](#клинические-преимущества-для-врачей-doctor-autonomy) &nbsp;·&nbsp; [Кроссплатформенный запуск](#кроссплатформенный-запуск-и-развертывание) &nbsp;·&nbsp; [Универсальный CLI](#универсальный-кроссплатформенный-cli) &nbsp;·&nbsp; [Архитектура](docs/ARCHITECTURE.md) &nbsp;·&nbsp; [Руководство по развертыванию](docs/DEPLOYMENT_GUIDE.md)
+[![GitHub Pages](https://img.shields.io/badge/Live%20Showcase-GitHub%20Pages-0d9488?style=for-the-badge&logo=github)](https://marko1olo.github.io/dental-crm/)
+[![React 19](https://img.shields.io/badge/React-19-61dafb?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Fastify 5](https://img.shields.io/badge/Fastify-5.3-000000?style=for-the-badge&logo=fastify&logoColor=white)](https://fastify.dev/)
+[![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-4169e1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![TypeScript 5.8](https://img.shields.io/badge/TypeScript-5.8-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Drizzle ORM](https://img.shields.io/badge/Drizzle-0.45-c5f74f?style=for-the-badge&logo=drizzle&logoColor=black)](https://orm.drizzle.team/)
+[![Electron 35](https://img.shields.io/badge/Electron-35-47848f?style=for-the-badge&logo=electron&logoColor=white)](electron/package.json)
+[![Capacitor 8](https://img.shields.io/badge/Capacitor-8-119eff?style=for-the-badge&logo=capacitor&logoColor=white)](capacitor.config.ts)
+[![License](https://img.shields.io/badge/License-Source--Available-334155?style=for-the-badge)](LICENSE.md)
+
+[Interactive Showcase](https://marko1olo.github.io/dental-crm/) · [Screenshots](#screenshots) · [Metrics](#architecture-at-a-glance) · [Quickstart](#quickstart) · [Repository Map](#repository-map) · [Roadmap](#status--roadmap) · [Documentation](#documentation-map) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
 ---
 
-## О проекте DENTE
+## Overview / О проекте
 
-**DENTE** — это специализированная медицинская информационная система (МИС) и CRM для частной амбулаторной стоматологии, созданная на замену устаревшим тяжеловесным монолитам прошлого поколения.
+**DENTE** is a TypeScript monorepo implementing a full-stack clinical workspace and practice management platform for outpatient dentistry — designed first for **solo practitioners and 1–3 chair clinics** (`solo_doctor` capabilities without mandatory assistants or payer INN friction at the chair), while scaling to multi-chair and multi-branch clinics.
 
-В отличие от традиционных медицинских программ, перегруженных стационарной бюрократией и процедурными симуляторами, DENTE построена вокруг принципа **«Убийцы трения (Friction-Killer Law)»**:
-- **Программа помогает врачу лечить пациентов**, а не заставляет заполнять сотни ненужных полей.
-- **Никаких серых заблокированных кнопок** без объяснения причин (Мандат 8e).
-- **Физиологическая норма осмотра выставляется в 1 клик** («Соматически здоров / полость санирована»).
-- **Касса 54-ФЗ принимает комбинированную оплату за 3 секунды** без принудительного ввода ИНН с физических лиц.
-- **3D КЛКТ / DICOM исследования открываются прямо в браузере** с мультипланарной реконструкцией (MPR) и окнами плотности Хаунсфилда.
-- **100% автономная локальная сеть клиники**: сервер работает локально на Mac mini или ПК с Windows, планшеты врачей и ассистентов подключаются по Wi-Fi по mDNS-имени `http://dente-clinic.local:4000` без необходимости выхода в интернет.
+1. **Local-First Data Sovereignty:** Runs directly on clinic hardware (Windows, macOS, Linux, or Docker) backed by native **PostgreSQL 18** with `FORCE ROW LEVEL SECURITY` (`5` tenant-safe `routeFactories`), plus a client-side IndexedDB outbox, `sync_tombstones` (`DDL 0345`), and LAN warm-standby fencing (`dente.local` TLS) for unstable internet links.
+2. **Doctor Autonomy at the Chair:** Primary clinical CTAs (*Save*, *Print*, *Complete Visit*, *Checkout*) never lock behind secondary form fields. Physiological norms populate immediately, clinical notes autosave continuously, and physicians can apply warranty discounts up to 100% without admin PIN roadblocks.
+3. **Integer-Exact Financial Ledger:** Invoices, split payments (cash, acquiring terminal, SBP QR, family deposit, installments), refunds ledger (`refunded`), Hamilton-apportioned mixed VAT receipts, and doctor payroll run in integer minor units (`BIGINT` kopecks — no floating-point rounding drift).
+4. **Cross-Platform Runtime:** Ships as a React 19 Web/PWA client, standalone Windows Desktop app (`electron/`), Android Capacitor wrapper (`android/`), and 24/7 VPS cloud relay + public booking stack (`deploy/`, `apps/cloud-relay/`).
 
----
-
-## Главный фокус: Соло-доктор и малая клиника (1–3 кресла)
-
-В соответствии с **Мандатом 8n**, ключевой приоритет DENTE — практикующий соло-врач (аренда кресла, частный кабинет, ИП) и малая клиника (1–3 установки):
-1. **0-клик сценарии**: приём пациента открывается моментально, анамнез и статус зубов по умолчанию находятся в норме, врач фиксирует исключительно обнаруженные патологии.
-2. **Запись за 5 секунд**: создание визита в расписании не требует выбора ассистента или заполнения 20 обязательных полей.
-3. **Касса без палок в колёса**: регистратор или сам врач принимает оплату наличными, картой, через СБП QR или семейный депозит в один клик. При гарантийных переделках со 100% скидкой (0.00 ₽) система формирует гарантийный акт без ошибки ККТ ФФД 1.2.
-4. **Склад без бюрократии**: медсестра списывает пустые карпулы анестетика в 1 клик без создания комиссий из трех человек; задержка оприходования накладной допускает мягкий овердрафт материалов с предупреждением, не срывая приём пациента.
-5. **Масштабирование без переписывания (Zero Dead-Ends)**: архитектура изолированных филиалов (RLS), роли и интеграция с ЕГИСЗ РЭМД заложены на уровне ядра, но скрыты и не создают шума для одиночного кабинета.
+<div align="center">
+  <img src="assets/readme-care-path.svg" alt="DENTE Connected Clinic Workflow" width="100%" />
+</div>
 
 ---
 
-## Галерея ключевых интерфейсов
+## Architecture at a Glance
 
-### Зубная формула FDI и рабочее место врача (Форма 043/у)
+Verified directly against repository gates (`2026-12-14`, `main` @ `5f1efba0e4`):
 
-Интерактивная одонтограмма взрослого (FDI 11..48) и сменного/молочного прикуса (51..85) с 5-поверхностным анатомическим трекингом (MODVL). Мгновенная фиксация патологий (кариес, пульпит, периодонтит, пломба, коронка, имплантат, удаление).
-
-![Зубная формула DENTE](docs/screenshots/04_odontogram_psr_pc_light.png)
-
-Рабочее место врача у кресла: структурированный дневник приёма по Приказу Минздрава СССР № 1030 (Форма 043/у), голосовая диктовка (STT) с распознаванием стоматологической терминологии, готовые клинические пресеты жалоб, анамнеза и диагнозов МКБ-10.
-
-![Рабочее место врача DENTE](docs/screenshots/visual_redteam_audit/02_visit_emk_desktop_light.png)
-
----
-
-### Плотное клиническое расписание приёмов (Schedule Grid)
-
-Многокабинетная профессиональная сетка расписания со строгой высотой строк 36px (h-9) по стандартам Studio Clinical HIG. Клиническая плотность информации (панель пилота), 1 строка тулбара 32–36px. Мгновенная запись на приём за 5 секунд без принудительного выбора ассистента. Цветовая дифференциация статусов («В кресле», «Подтвержден», «Ожидание»), буферы экстренного приёма, расчет загрузки кресел и дневной выручки в реальном времени.
-
-![Расписание приёмов DENTE](docs/screenshots/01_schedule_grid_emergency_buffer_pc_light.png)
+| Layer | Verified Scale on `main` | Key Guarantees |
+| :--- | :--- | :--- |
+| **PostgreSQL 18 & Drizzle ORM** | **`323`** Drizzle / **`324`** PG18 tables, **`5 081`** columns, **`49`** enums (`105` schema files), **`29`** active SQL migrations (`0000`..`0346`) | `check:migration-drift = 0`, `FORCE ROW LEVEL SECURITY`, `RESTRICT` FK on finance/clinical tables (`DDL 0341`, `0346`), native `DATE`/`TIMESTAMPTZ` (`DDL 0342`), all schema `bigint` columns on `mode: "bigint"` (`H-53` A..D) |
+| **Fastify 5 API & OpenAPI 3.1** | **`1 661`** API operations across **`1 423`** unique paths (`1 182` route files, `3 503` TS files) | `check:backend-rot = 0` (`3 899` files, 24 AST rules), `check:doors = 0`, `check:route-factories = 0`, `openapi:generate -- --check = 0` |
+| **React 19 Web & PWA** | **`10 008`** TypeScript / TSX modules, shared `@dental/shared` domain contracts (`1 486` TS files) | Desktop HIG (`h-9`) + Mobile HIG (`<=768px`, `>=44×44px` touch targets, `0px` horizontal overflow), Zustand v5 + React Query v5 |
+| **Imaging, Sync & DR** | Cornerstone3D + Three.js + DICOM WebWorkers + `DENTETB2` encrypted archive | Low-spec 4 GB / Intel UHD darkroom mode, zero-copy MPR/OPG slicing, 2-pass FK-DAG backup/restore, 12 sync upcasters |
 
 ---
 
-### Касса 54-ФЗ и Сплит-оплата без бюрократии
+## Screenshots
 
-Полная поддержка Федерального закона № 54-ФЗ. Мгновенный приём оплаты: наличные, банковская карта (POS-терминалы), СБП QR, списание депозитов и семейного баланса в любых пропорциях в один клик.
+All captures below are real screenshots from the React 19 + Fastify 5 application (`1440×900` desktop & `390×844` mobile) stored in [`docs/screenshots/showcase/`](docs/screenshots/showcase/) (`15` curated frames):
 
-![Касса 54-ФЗ DENTE](docs/screenshots/visual_redteam_audit/03B_payment_modal_54fz_desktop_light.png)
+### 1. Chairside Visit & 3D-Hybrid Wheeler Odontogram (Light & Dark)
+Interactive permanent (`11–48`) and pediatric (`51–85`) dental chart with translucent gingiva, occlusal curves, `M/O/D/V/L` surface tracking, keyboard shorthand entry, live fee estimates, and light/dark UI parity.
 
-* **Автономия врача и кассира**: поле ИНН для физических лиц является строго необязательным (согласно ст. 4.7 54-ФЗ ИНН обязателен только для расчетов между организациями и ИП).
-* **Свободные скидки врача**: скидки до 100% на гарантийные переделки и лечение персонала без вызова администратора с мастер-паролем.
-* **Копеечная точность**: все финансовые расчеты ведутся в целочисленных копейках (`BIGINT`), исключая ошибки округления с плавающей точкой.
+| Light Mode (`1440×900`) | Dark Mode (`1440×900`) |
+| :---: | :---: |
+| ![Chairside 3D Odontogram Light](docs/screenshots/showcase/chairside-odontogram.png) | ![Chairside 3D Odontogram Dark](docs/screenshots/showcase/chairside-odontogram-dark.png) |
 
----
+### 2. 3D CBCT / DICOM Darkroom Workstation
+In-browser CBCT workstation with synchronized Axial, Coronal, Sagittal MPR slices, 3D volume rendering, curved OPG panoramic reconstruction with cross-sections, Hounsfield bone presets, and implant placement tools.
 
-### Встроенная 3D КЛКТ / DICOM студия (Multi-Planar Reconstruction)
+| 3D MPR & Volume View (`600×600×312`) | Panoramic OPG & Ridge Cross-Sections |
+| :---: | :---: |
+| ![3D CBCT MPR Studio](docs/screenshots/showcase/cbct-mpr-studio.png) | ![CBCT Panoramic OPG](docs/screenshots/showcase/cbct-panoramic.png) |
 
-Профессиональный просмотр конусно-лучевой компьютерной томографии (КЛКТ/CBCT) непосредственно в браузере. Одновременная синхронизированная реконструкция в четырех проекциях:
-1. **Аксиальный** (горизонтальный) срез;
-2. **Корональный** (фронтальный) срез;
-3. **Сагиттальный** (профиль) срез;
-4. **Развернутая панорама (ОПТГ)** вдоль кривой зубной дуги с регулируемой толщиной сляба (Slab Thickness).
+### 3. Schedule, Multi-Variant Treatment Plans & Integer-Exact Cashbox
 
-![3D КЛКТ Студия DENTE](docs/screenshots/01_cbct_clean_diagnostic_collapsed_panel_pc_light_1440_v4.png)
+| Day Grid by Chair (`1440×900` Light) | Weekly Agenda Timeline (`1440×900` Dark) |
+| :---: | :---: |
+| ![Schedule Day Grid Light](docs/screenshots/showcase/schedule-grid.png) | ![Schedule Agenda Week Dark](docs/screenshots/showcase/schedule-week-dark.png) |
 
-* **Пресеты плотности Хаунсфилда (HU)**: моментальное переключение окон («Эмаль и дентин», «Альвеолярная кость», «Мягкие ткани и нервные каналы», «Гайморовы пазухи»).
-* **Измерения и планирование**: калиброванная линейка, угол наклона срезов, разметка нижнечелюстного канала для безопасной имплантации.
+| Tiered Plans (Economy / ★ Optimum / Premium) | Split Cashbox, Discounts & Family Deposit |
+| :---: | :---: |
+| ![Treatment Plans Comparison](docs/screenshots/showcase/treatment-plans.png) | ![Cashbox Split Checkout](docs/screenshots/showcase/cashbox-checkout.png) |
 
----
+### 4. Clinical Documents, Quick Booking & Patient Portal (PWA)
 
-## Клинические преимущества для врачей (Doctor Autonomy)
+| 17 Clinical & Legal Templates Registry | Hydrated A4 Informed Consent Preview |
+| :---: | :---: |
+| ![Documents Catalog Light](docs/screenshots/showcase/documents-catalog.png) | ![Hydrated A4 Consent Form](docs/screenshots/showcase/documents-consent-a4.png) |
 
-DENTE создана по принципу **«Софт для врача, а не врач для софта»**:
+| Zero-Friction Quick Booking (Dark Mode) | Patient Portal PWA (Dark Mode) |
+| :---: | :---: |
+| ![Quick Booking Dark](docs/screenshots/showcase/schedule-quick-booking-dark.png) | ![Patient Portal Dark](docs/screenshots/showcase/patient-portal-dark.png) |
 
-| Принцип | Реализация в DENTE | Обычные CRM |
-|:---|:---|:---|
-| **Норма в 1 клик** | Все поля осмотра и анамнеза заполняются физиологической нормой по одной кнопке («Соматически здоров / полость санирована»). Врач описывает только патологию. | Врач обязан вручную прокликать 40+ пунктов или печатать текст с нуля. |
-| **0 заблокированных кнопок** | Кнопки «Завершить приём», «Сохранить», «Печать» активны всегда. Никаких искусственных `disabled` из-за незаполненного пульса или влажности. | Кнопки серые и заблокированы до заполнения всех второстепенных полей. |
-| **Ноль бюрократии начмедов** | Полная ликвидация очередей согласований и 24-часовых замков. Врач вправе редактировать свои дневники со штампом «Исправленному верить» и версионным аудитом; добровольный аудит качества главврача (ВКК по Приказам 785н и 834н) без блокировки врача у кресла. | Черновики блокируются через 24 часа, любые исправления требуют письменного заявления начмеду. |
-| **Пародонтология ВОЗ без Florida Probe** | Канонический экспресс-скрининг пародонта ВОЗ PSR (CPITN) по 6 секстантам и стандартные 6 точек зондирования Формы 043/у Минздрава РФ. Полное искоренение маркетинговых брендов и процедурных симуляторов Florida Probe. | Сложные 192-точечные симуляторы, требующие десятков минут ручного ввода у кресла. |
-| **Автосохранение (Autosave)** | Debounced autosave в локальное хранилище и фоновый снапшот на сервер каждые 200–300 мс. Входящий звонок или сбой питания никогда не уничтожат черновик визита. | При случайном закрытии вкладки или смене вкладки весь набранный текст теряется. |
-| **Свобода скидок врача** | Врач вправе применить скидку (вплоть до 100% на гарантийные переделки) без мастер-паролей и согласований. | Требуется звонить управляющему или вводить пароль администратора. |
-| **Оптимизация под HDD 5400 RPM** | Исключение тяжелых чанков (3D DICOM, PDF, графики) из HTML modulepreload, in-memory кэш справочников и фоновый дебаунс диска 400мс: мгновенный холодный старт и 60 FPS на слабых ПК и ноутбуках с 4GB RAM. | Тяжелый холодный старт, микрофризы интерфейса при дисковом вводе-выводе. |
-| **Быстрый снимок визиографа** | Рентгеновский снимок открывается менее чем за 50 мс в оригинальном разрешении датчика. | Интерфейс зависает на десятки секунд в ожидании обработки облачным ИИ. |
-| **Печать в любой момент** | Карта 043/у, согласия ИДС и сметы печатаются в любой момент: до завершения приёма — со штампом «ЧЕРНОВИК», после — «ПОДПИСАНО». | Печать заблокирована до прохождения 5 этапов согласования. |
+### 5. Apple Mobile HIG (`390×844` Thumb-Zone First)
 
----
-
-## Кроссплатформенный запуск и развертывание
-
-DENTE поддерживает 1-клик установку и запуск на обеих ключевых десктопных операционных системах:
-
-### 1. macOS (Apple Silicon M1–M4 & Intel x86_64)
-- **1-клик установщик**: скрипт `installer/macos/install-macos.sh` выполняет автоматическую проверку зависимостей (Node.js LTS, PostgreSQL 16–18), инициализацию базы данных и регистрацию нативной службы.
-- **Фоновая служба `launchd`**: регистрация системного LaunchAgent `com.dente.crm.plist` с автозапуском при входе в систему (`RunAtLoad`) и автоперезапуском при сбоях (`KeepAlive`).
-- **Ярлык на Рабочем столе**: исполняемый файл `Dente.command` открывает браузер Safari/Chrome на `http://localhost:4000` и запускает сервер при необходимости.
-- **Консоль управления**: `installer/macos/manage-macos.sh` с командами `status`, `start`, `stop`, `restart`, `logs`, `doctor`.
-- **Защита данных при удалении**: `uninstall-macos.sh` автоматически сохраняет полный архив данных и карт пациентов на Рабочем столе перед очисткой.
-- Подробности: [installer/macos/README.md](installer/macos/README.md).
-
-### 2. Windows 10 / 11 / Server (x64)
-- **Готовый инсталлятор**: `DenteSetup.exe` (собираемый через Inno Setup 6 `installer/windows/build-installer.ps1`).
-- **Системная служба Windows Service**: служба `DenteService` на базе WinSW v3 запускается в **Session 0** под учетной записью `LocalSystem` до входа пользователя в Windows и продолжает работать при блокировке экрана (`Win+L`) или смене пользователя.
-- **Настройка локальной сети**: скрипт `Setup-DenteLanNetwork.ps1` переключает адаптер в профиль `Private` и открывает порты 4000, 4100, 5353 и 4101 в Windows Defender Firewall.
-- **Индикатор системного трея**: скрипт `DenteTray.ps1` (запускаемый без окна через `DenteTray.vbs`) отслеживает статус сервера, показывает всплывающие уведомления и предоставляет меню быстрого доступа.
-- Подробности: [installer/windows/README.md](installer/windows/README.md).
+| Dental Chart (`390×844`) | CBCT Axial Slice (`390×844`) | Mobile Schedule (`390×844`) |
+| :---: | :---: | :---: |
+| ![Mobile Odontogram 390px](docs/screenshots/showcase/chairside-odontogram-mobile.png) | ![Mobile CBCT Darkroom 390px](docs/screenshots/showcase/cbct-mobile-darkroom.png) | ![Mobile Schedule 390px](docs/screenshots/showcase/schedule-mobile.png) |
 
 ---
 
-## Универсальный кроссплатформенный CLI
+## Core Capabilities
 
-Платформа включает встроенную кроссплатформенную консольную утилиту `scripts/dente-cli.mjs` на чистом Node.js (без внешних бинарных зависимостей):
+- **Scheduling & Front Desk:** Multi-chair day grid & weekly agenda views, quick booking without mandatory assistant selection, waitlist matching, emergency slots, and Zero-PHI waiting lounge display.
+- **Clinical EMR & Odontogram:** Structured visit diary (Complaints / Status / ICD-10 / Treatment) with debounced autosave, clinical templates, voice dictation pipeline (Gemini Live BiDi + offline STT fallback), periodontal PSR charting, and passive allergy banners.
+- **Diagnostics & 3D CBCT:** 2D RVG sensor viewer and 3D CBCT/DICOM MPR studio (`@cornerstonejs/core`, `three`, `dicom-parser`, WebWorkers) with curved OPG panoramic reconstruction and bone density presets.
+- **Treatment Plans & Finance:** Side-by-side Economy / ★ Optimum / Premium plan presenter, installment schedules, split checkout (`BIGINT` kopecks), refunds ledger (`refunded` status, non-cash bypasses drawer), doctor payroll (3 discount models, advances, chair rental, prior-debt carry-over), Hamilton-apportioned mixed VAT receipts, and tax-deduction XML (`КНД 1151156` codes 1 / 2).
+- **Back-Office & Operations:** Quiet background BOM consumable write-offs (soft negative stock so clinical work never stalls), dental lab tracking + guest lab portal, sterilization autoclave logs, omnichannel messaging, and dry-run migration reconciliation with rollback.
+- **Integrations (RF / CIS / Global):** Acquiring (T-Bank, YooKassa, Alfa, Tochka, Stripe, Kaspi, Payme, Click), cloud VPBX telephony, messenger bridges, cloud KKT + 1C EnterpriseData + EDO, aggregator booking (2-phase slot lock), Zero-PHI CalDAV, HL7 FHIR R4, and `n8n` nodes (`packages/n8n-nodes-dente`).
+- **Offline & Sync:** IndexedDB outbox with UUIDv7 `Idempotency-Key`, 12 schema upcasters, `sync_tombstones`, temp-ID chain resolver, storage quota guard, LAN `dente.local` TLS & warm standby fencing.
+- **Patient Facing:** Public online booking page, one-tap confirmation links, and installable PWA patient portal.
+
+---
+
+## Quickstart
+
+### Prerequisites
+- **Node.js** `>= 22.0.0` (CI runs Node 24)
+- **npm** `>= 10.0.0`
+- **PostgreSQL 18** on `127.0.0.1:5432` (or fallback `5438`, or Docker Compose)
+
+### 1. Local Development (Web + API)
 
 ```bash
-# 1. Полная диагностика окружения, портов, базы и сети
-npm run dente:doctor
-
-# 2. Предстартовый аудит блокировок, выбор порта БД и миграций
-npm run dente:preflight
-
-# 3. Генерация ссылок локальной сети и терминального QR-кода для планшетов
-npm run dente:info
-```
-
-### Команды CLI:
-* **`dente doctor`**: проводит 8-точечную инструментальную диагностику: операционная система и архитектура, версия Node.js (>= 20), доступность портов 4000 (Web/API), 4100 (WS Broker), 5432/5438 (PostgreSQL), обнаружение LAN IP клиники, проверка свободного места на диске (>= 2 ГБ) и прямое подключение к PostgreSQL.
-* **`dente preflight`**: предстартовый аудит:
-  - **Crash Recovery**: проверяет `postmaster.pid` после аварийного отключения питания, верифицирует активность процесса (защита от recycled PID) и безопасно удаляет мертвые блокировки;
-  - **Port Collision Switch**: проверяет занятость порта 5432 (например, службой 1С:Предприятие) и при конфликте автоматически переключает DENTE на резервный порт **5438** (`D-E-N-T-E`);
-  - **Schema Migrations**: валидирует наличие SQL-файлов и журнала миграций Drizzle ORM.
-* **`dente info`**: формирует адреса доступа к системе и рисует в терминале высококонтрастный псевдографический QR-код по стандарту ISO/IEC 18004. Ассистент или врач наводит камеру iPad на экран терминала и мгновенно открывает рабочее место без ручного ввода IP-адресов.
-
-Полная документация: [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md).
-
----
-
-## Автономная локальная сеть клиники без облака
-
-DENTE не зависит от внешних облачных провайдеров и сохраняет полную функциональность при обрыве интернет-кабеля:
-* **mDNS / Bonjour Discovery**: рабочие станции и мобильные планшеты в локальной сети обращаются к серверу по фиксированному имени **`http://dente-clinic.local:4000`** (порт UDP 5353).
-* **Интеллектуальная фильтрация интерфейсов**: алгоритм автоопределения LAN IP отфильтровывает виртуальные адаптеры (AirDrop, Hyper-V vEthernet, Docker, WSL, Tailscale, VPN-туннели) и выбирает реальный адрес в клинической подсети (`192.168.x.x`, `10.x.x.x`).
-* **Мобильные планшеты у кресла**: интерфейс React 19 оптимизирован под iPad и планшеты Android. На тач-устройствах (`@media (pointer: coarse)`) интерактивные области автоматически расширяются до $\ge 44\times 44\text{ px}$, обеспечивая 100% точность клика в медицинских перчатках.
-
----
-
-## Защита от блэкаутов и сбоев питания
-
-Стоматологические клиники часто сталкиваются со скачками напряжения, отключением электроэнергии или аварийным выключением компьютеров:
-1. **L1 RAM Cache & 0-Seek**: критические классификаторы (номенклатура Минздрава 804н, диагнозы МКБ-10, шаблоны 043/у) закэшированы в оперативной памяти с нулевым обращением к диску на чтение.
-2. **Автоочистка зависших блокировок**: при аварийном падении PostgreSQL оставляет lock-файл `postmaster.pid`. Модуль `auditPostmasterPid` (в macOS `db-preflight.sh` и Windows `db-preflight.ps1`) автоматически анализирует PID, очищает мертвые файлы и гарантирует беспрепятственный подъем базы при включении питания.
-3. **Debounced Autosave**: все изменения дневника приёма сохраняются в локальное хранилище браузера каждые 200 мс и синхронизируются с сервером каждые 400 мс. Врач никогда не потеряет текст клинического осмотра.
-
----
-
-## Сравнительный анализ: DENTE vs Аналоги
-
-| Параметр / Возможность | DENTE | IDENT | StomX | Open Dental |
-|:---|:---:|:---:|:---:|:---:|
-| **Технологический стек** | **Современный Web / React 19 / Fastify** | Устаревший C# .NET Desktop | Web (PHP/Vue) | Устаревший .NET WinForms |
-| **Встроенный 3D DICOM / КЛКТ MPR** | **Есть (в браузере, WebWorker)** | Только через сторонние вьюеры | Нет | Плагин / внешний |
-| **Поддержка 54-ФЗ (Сплит, СБП, Нал, Карты)** | **Есть (в 1 клик, без ИНН физлиц)** | Есть | Есть | Только США/ADA |
-| **Номенклатура Минздрава РФ 804н** | **Встроена из коробки** | Есть | Частично | Нет |
-| **Форма 043/у и ИДС (Приказ 1051н)** | **Генерация за 1 клик** | Есть | Есть | Нет (Американские формы) |
-| **Справка для налоговой (КНД 1151156 + XML)** | **Есть (автоматический расчет 13%)** | Ручной ввод | Частично | Нет |
-| **Автономия врача (0 disabled кнопок, без начмедов)** | **100% гарантия (Мандат 8e)** | Блокировки и проверки | Замки начмеда и очереди | Настраиваемо |
-| **Плотная десктопная сетка (36px строки)** | **Есть (Studio Clinical HIG)** | Только Windows | Нет | Нет |
-| **Пародонтология ВОЗ PSR (без Florida Probe блоата)** | **Канонический 043/у** | Базовый ввод | Симулятор Florida Probe | Нет |
-| **Оптимизация под слабые ПК (HDD 5400 RPM / 4GB RAM)** | **Интегрирована (60 FPS)** | Тяжелый клиент | Медленный web | Медленный WinForms |
-| **Работа в автономной локальной сети (mDNS, QR)** | **Есть (100% без интернета)** | Локальный сервер | Только облако | Локальная сеть |
-| **Лицензирование и владение** | **Открытый код / Без скрытых платежей** | Дорогая аренда за кресло | Подписка | Проприетарная лицензия |
-
----
-
-## Архитектура системы
-
-Экосистема DENTE разделена на три функциональных уровня (3-Tier Interaction Doctrine):
-- **Tier 1 (Hot Path / Основная рабочая зона):** Одонтограмма FDI, статус зубов, вызов экстренных аллергических плашек, мгновенная оплата — 0 кликов, всегда на экране.
-- **Tier 2 (Warm Context / Контекстная панель):** Детализация поверхностей (MOD), калькулятор анестезии по весу, привязка крафт-пакетов стерилизации по СанПиН — 1 клик в боковой панели.
-- **Tier 3 (Cold Backoffice / Специализированные кабинеты):** 3D КЛКТ студия, выгрузка реестров РЭМД ЕГИСЗ, расчет зарплат Т-51, налоговые справки КНД 1151156 — изолированные полноэкранные рабочие пространства.
-
-```mermaid
-graph TD
-    subgraph Frontend_Clients ["Клиентские приложения"]
-        A[React 19 SPA / Tailwind]
-        B[Desktop App / Electron / Tauri]
-        C[iPad & Android Tablet View]
-        D[Progressive Web App]
-    end
-
-    subgraph API_Gateway ["Fastify 5 API Gateway"]
-        E[REST API Маршруты]
-        F[WebSocket Шлюз Событий]
-        G[Zod Валидация Контрактов]
-        H[Аутентификация & RBAC]
-    end
-
-    subgraph Core_Services ["Специализированные сервисы"]
-        I[Движок Одонтограммы FDI]
-        J[3D DICOM / CBCT MPR Парсер]
-        K[Копеечный Биллинг 54-ФЗ]
-        L[Генератор Формы 043/у & ИДС]
-        M[Telegram Bot Zero-Leakage]
-    end
-
-    subgraph Database_Layer ["База данных"]
-        N[(PostgreSQL 18.4 Native)]
-        O[Drizzle ORM Схема / 216 таблиц]
-        P[Row Level Security / RLS]
-    end
-
-    Frontend_Clients --> API_Gateway
-    API_Gateway --> Core_Services
-    Core_Services --> Database_Layer
-```
-
-Подробный архитектурный манифест: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
----
-
-## Быстрый запуск для разработчиков (Quick Start)
-
-### Онлайн-демонстрация
-Ознакомиться с живым интерфейсом DENTE можно без установки:  
-👉 **[https://marko1olo.github.io/dental-crm/](https://marko1olo.github.io/dental-crm/)**
-
-### Локальный запуск из исходного кода
-
-#### Требования:
-- Node.js >= 20.x
-- npm >= 10.x
-- PostgreSQL 18.x
-
-```bash
-# 1. Клонирование репозитория
+# 1. Clone repository
 git clone https://github.com/marko1olo/dental-crm.git
 cd dental-crm
 
-# 2. Установка зависимостей монорепозитория
+# 2. Install workspace dependencies
 npm install
 
-# 3. Настройка переменных окружения
+# 3. Create environment configuration
 cp .env.example .env
+# Edit .env: set POSTGRES_PASSWORD and DATABASE_URL (and dev secrets if needed)
 
-# 4. Проверка окружения встроенным CLI
+# 4. Build shared domain package (@dental/shared)
+npm run build -w @dental/shared
+
+# 5. Apply PostgreSQL migrations
+npm run db:migrate
+
+# 6. Run environment & port diagnostics
 npm run dente:doctor
 
-# 5. Запуск сервисов в режиме разработки (Web + API)
+# 7. Start API + Web concurrently
 npm run dev
 ```
 
-После запуска:
-- **Веб-клиент**: `http://localhost:5173`
-- **Fastify API**: `http://localhost:4100` (или `http://localhost:4000` в прод-сборке)
-- **Справочник локальной сети и QR**: `npm run dente:info`
+After startup:
+- **Web Client (`@dental/web`):** `http://127.0.0.1:5173` (Vite proxies `/api` to `127.0.0.1:4100`)
+- **Fastify API (`@dental/api`):** `http://127.0.0.1:4100`
+- **Public Website (`@dental/website`):** `npm run dev -w @dental/website` -> `http://127.0.0.1:4321`
+
+### 2. Docker Compose & On-Premises Installers
+
+```bash
+# Configure mandatory variables in .env:
+# POSTGRES_USER, POSTGRES_PASSWORD, AUTH_TOKEN_SECRET, DENTE_CLINICAL_ADMIN_SECRET, WEB_ORIGIN
+docker compose up -d --build
+```
+
+Services in `docker-compose.yml`: `postgres` (internal `5432`), `api` (`npm run db:migrate && node dist/server.js`, internal `4100`), `web` (Nginx on port `80`).  
+- **24/7 Cloud VPS Relay (`Caddy` + `Redis` + `cloud-relay`):** [`deploy/README.md`](deploy/README.md)
+- **CLI Diagnostics (`doctor` / `preflight` / `info`):** `npm run dente:doctor`, `npm run dente:preflight`, `npm run dente:info`
+- **macOS (`launchd`) & Windows (`WinSW` + Inno Setup):** [`installer/macos/README.md`](installer/macos/README.md) · [`installer/windows/README.md`](installer/windows/README.md)
+- **Desktop / Android / PWA builds:** `npm run build:desktop`, `npm run build:mobile`, `npm run build:pwa`
 
 ---
 
-## Навигация по документации
+## Repository Map
 
-- **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — Архитектурный манифест, стек технологий, 3-Tier доктрина, работа со слабым железом и нормативно-правовая база РФ.
-- **[docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md)** — Исчерпывающее производственное руководство по развертыванию сервера, бэкапам, восстановлению после блэкаутов и настройке Wi-Fi.
-- **[docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md)** — Руководство по консольным утилитам `dente doctor`, `preflight` и `info`.
-- **[installer/README.md](installer/README.md)** — Корневое руководство по установке для системных администраторов (macOS & Windows).
-- **[docs/README.md](docs/README.md)** — Центральный реестр базы знаний и клинических стандартов.
+| Directory | Package / Purpose | Details |
+| :--- | :--- | :--- |
+| [`apps/web`](apps/web/README.md) | `@dental/web` | React 19 + Vite 6 + Tailwind v4 + Zustand 5 + Cornerstone3D SPA (`10 008` files) |
+| [`apps/api`](apps/api/README.md) | `@dental/api` | Fastify 5 + Drizzle ORM 0.45 (`323` Drizzle / `324` PG18 tables, `105` schema files, `29` SQL migrations `0000..0346`) |
+| [`apps/website`](apps/website/README.md) | `@dental/website` | Public product landing & SSG site |
+| [`apps/cloud-relay`](apps/cloud-relay/README.md) | `@dental/cloud-relay` | WebSocket relay tunnel connecting on-prem clinic servers with cloud portals |
+| [`packages/shared`](packages/shared/README.md) | `@dental/shared` | Shared Zod contracts, `BIGINT` money math (`money.ts`), FDI/perio/treatment/CBCT engines, generated OpenAPI 3.1 client |
+| `packages/n8n-nodes-dente` | `n8n-nodes-dente` | Community `n8n` nodes for Open Platform webhooks/API |
+| [`electron`](electron/package.json) | `@dental/desktop` | Windows Electron 35 standalone runtime |
+| `android/` | Capacitor 8 | Native Android build target (`ru.dente.crm`) |
+| [`deploy`](deploy/README.md) | Cloud VPS pack | Production Caddy v2 + Redis + `booking-server` + `cloud-relay` Compose stack |
+| [`installer`](installer/README.md) | On-Premises installers | macOS LaunchAgent and Windows Service (`WinSW` / Inno Setup) scripts |
+| [`docs`](docs/README.md) | Knowledge Hub & Pages | Technical specs, deployment/CLI guides, curated showcase PNGs, and GitHub Pages (`docs/index.html`) |
+| `scripts/` | Tooling & Gates | Typecheck guard, encoding checks, AST backend/UI purity checks, route-topology analyzer, OpenAPI generator, `dente-cli.mjs` |
+| `.agents/` | Engineering governance | Canonical specs, domain bibles, release plans (`architecture/v2-horizon/`) — see [Documentation map](#documentation-map) |
 
 ---
 
-## Лицензия
+## Verification & Quality Checks
 
-Проект распространяется под открытой лицензией **True People's License v2.0** / Open Source.  
-Разработано для врачей, пациентов и сообщества разработчиков медицинского ПО.
+```bash
+npm run typecheck -w @dental/shared  # Shared domain TypeScript check (0 errors)
+npm run typecheck -w @dental/api     # Backend Fastify + Drizzle TypeScript check (0 errors)
+npm run openapi:generate -- --check  # OpenAPI 3.1.0 & typed client parity (0 warnings)
+npm run check:migration-drift        # Drizzle schema <-> SQL migrations parity (0 drift)
+npm run check:backend-rot            # 24-rule backend AST check (PG18, TX, FORCE RLS, money)
+npm run check:doors                  # Single-door UI & API schema guard
+npm run check:route-factories        # Tenant route factory & permission enforcement
+npm run check:encoding               # Strict UTF-8 without BOM across 20,100+ files
+npm run check:diff                   # Staged-diff safety (no `any`, silent catch, secrets, leaks)
+npm run check:ratchet -- --no-tighten # Monotonic quality ratchet (casts, `!`, empty catch, test quality)
+npm run audit:dice -- --strict       # Randomized architectural audit (200/200 sample)
+```
+
+> **Typecheck note:** `@dental/shared` and `@dental/api` build cleanly at `0` TypeScript errors on `main` (`5f1efba0e4`). Repo-wide `npm run typecheck:raw` and `tsconfig.tests.json` alignment are still closing; see `SYSTEMIC_ROT_RATCHET.md` for the live state and the remaining web UI Kit 2.0 wave (`W12C`). See [`GEMINI.md`](GEMINI.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full 15-gate Definition of Done.
+
+---
+
+## Status & Roadmap
+
+Snapshot as of **2026-12-14** (`main` @ `5f1efba0e4`, top SQL migration = `0346`); live tracking in [`00_MASTER_EXECUTION_ORDER.md`](.agents/architecture/v2-horizon/00_MASTER_EXECUTION_ORDER.md) and [`SYSTEMIC_ROT_RATCHET.md`](SYSTEMIC_ROT_RATCHET.md).
+
+| Track | Honest State |
+| :--- | :--- |
+| **Shipped in `main`** | PostgreSQL 18 core with `FORCE ROW LEVEL SECURITY` (`DENTE_STRICT_TENANT_DB_TRAP=1`), 5 tenant route factories, PgBouncer-safe RLS; `RESTRICT` FKs (`DDL 0341`, `0346`), `DATE`/`TIMESTAMPTZ` normalization (`DDL 0342`), CIS multi-currency + IKPU (`DDL 0343`), `PaymentFiscalSaga` + 3-branch clearing + acquiring reconciliation (`DDL 0344`, `W18`), `sync_tombstones` + `PgOfflineReconcilerStore` + 12 upcasters (`DDL 0345`, `W21`); `H-53` complete — all schema `bigint` columns use `mode: "bigint"` (Batches A..D, 0 DDL); `W12B2` shell/header/endo UI Kit; `H-49P2 + H-42` multi-layer odontogram; `H-58B` ratchet burn; backend monolith split batches `W23-A/B` (`H-17`); route-topology AST wrapper tracing (`H-57AB`); `DENTETB2` encrypted DR (`W20`); Zustand v5 split; Wheeler 2.5D + hybrid 3D odontogram (`W57A–C`); CBCT darkroom for 4 GB (`W11`); UI Kit 2.0 in schedule (`W07`/`W07R`), patients (`W10`), documents (`W09`/`W12B`), clinical core (`W12A`), copilot (`P0`); RF/CIS/global integration buses (`W49–W52`); CSV injection guard + A4 finance PDFs (`H-33 P1`); hybrid LAN TLS + warm standby (`W29`). |
+| **In Progress** | Web UI Kit 2.0 `W12C` (EGISZ/comms/marketing/portal; currently paused), continued quality-ratchet burn (`check:ratchet --list`), open Hydrogen slots tracked in `00_MASTER_EXECUTION_ORDER.md`. |
+| **Next Queue** | Settings UI Kit (`W08`) & `H-33 P2`, dead-route & client-duplicate cleanup (`H-57B–D`, `MINE-44`), remaining backend monolith splits (`W23-C/D`), Zero-PHI Control Plane & research offload (`H-55`/`H-56`), 70-screen E2E + `check:ui-xray` certification (`W30–W31`), desktop/mobile offline hardening (`08N` `H-59..62`), Schedule 2.0 + warehouse-to-chair + dentist-pain backlog (`W62–W67`, `H-34..48`). |
+| **Horizon v4 (2027–2028)** | AI care coordinator (`SlotGapFiller`), longitudinal perio/endo tracking, quality control QMS (`785н`), open platform `@dente/sdk`, and CFO `Zero-PHI` Data Room. |
+
+---
+
+## Documentation Map
+
+| Need | Read |
+| :--- | :--- |
+| Product & architecture overview | [`README_ARCHITECTURE.md`](README_ARCHITECTURE.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`PROJECT.md`](PROJECT.md) |
+| Run, deploy, operate | [`docs/DEPLOYMENT_GUIDE.md`](docs/DEPLOYMENT_GUIDE.md), [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md), [`deploy/README.md`](deploy/README.md), [`installer/README.md`](installer/README.md) |
+| Clinical end-user workflows | [`docs/CLINICAL_USER_MANUAL.md`](docs/CLINICAL_USER_MANUAL.md) |
+| Engineering rules (46 mandates, 15 gates) | [`GEMINI.md`](GEMINI.md), [`AGENTS.md`](AGENTS.md), [`.agents/AGENTS.md`](.agents/AGENTS.md), [`.agents/INDEX.md`](.agents/INDEX.md) |
+| Domain specs | [`.agents/DATABASE.md`](.agents/DATABASE.md), [`.agents/BILLING_AND_FINANCE.md`](.agents/BILLING_AND_FINANCE.md), [`.agents/ODONTOGRAM_CLINICAL_ARTISTRY_BIBLE.md`](.agents/ODONTOGRAM_CLINICAL_ARTISTRY_BIBLE.md), [`.agents/WAREHOUSE_AND_SUPPLY.md`](.agents/WAREHOUSE_AND_SUPPLY.md), [`.agents/DOCUMENTS_LIFECYCLE.md`](.agents/DOCUMENTS_LIFECYCLE.md), [`.agents/MOBILE_DESIGN_APPLE_HIG.md`](.agents/MOBILE_DESIGN_APPLE_HIG.md), [`.agents/AI_ASSISTANT_RULES.md`](.agents/AI_ASSISTANT_RULES.md) |
+| Release plan & execution order | [`00_MASTER_EXECUTION_ORDER.md`](.agents/architecture/v2-horizon/00_MASTER_EXECUTION_ORDER.md) → [`08_RELEASE_MASTERPLAN_42_WAVES.md`](.agents/architecture/v2-horizon/08_RELEASE_MASTERPLAN_42_WAVES.md) (67 waves, `08A..08P`) → [`07_HYDROGEN_READY_TASK_CARDS.md`](.agents/architecture/v2-horizon/07_HYDROGEN_READY_TASK_CARDS.md) (`H-1..H-68`) |
+| Live debt, active claims & mines | [`SYSTEMIC_ROT_RATCHET.md`](SYSTEMIC_ROT_RATCHET.md), [`GLOBAL_ARCHITECTURAL_MINES_AND_FAILURE_MODES_AUDIT.md`](.agents/architecture/v2-horizon/GLOBAL_ARCHITECTURAL_MINES_AND_FAILURE_MODES_AUDIT.md) |
+
+## Community & License
+
+- **Contributing Guide:** [`CONTRIBUTING.md`](CONTRIBUTING.md) · **Security Policy:** [`SECURITY.md`](SECURITY.md) · **Accessibility:** [`ACCESSIBILITY.md`](ACCESSIBILITY.md) · **Code of Conduct:** [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)
+- **License:** Governed by [`LICENSE.md`](LICENSE.md) (**Source-Available Commercial License** — free to inspect, study, audit, and contribute; commercial clinical redistribution requires agreement with the author). *(Workspace `package.json` files point to `LICENSE.md`; `packages/n8n-nodes-dente` keeps `MIT` for the community-node registry.)*

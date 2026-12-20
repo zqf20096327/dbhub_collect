@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  <strong>A local, long-term memory for AI coding agents: one binary, one SQLite file, no API calls.</strong><br><br>
-  <sub>Hybrid search (BM25 + jina-embeddings-v5 RRF + cross-encoder rerank) · 100+ languages · Temporal Knowledge Graph · Query-aware ranking · Corpus origin detection · Agent/persona disambiguation · Topic tunnels · Compact recall · GraphRAG · Chunked RAG · Auto-Compaction · Auto-Classification · Memory Capsules · HTTP API · Signed automatic updates · Single binary · Zero API calls</sub>
+  <strong>Pick up a project in a new chat without repeating the story.</strong><br><br>
+  <sub>Local memory and notes for AI coding agents · One Rust MCP server · Hybrid search in 100+ languages · Encrypted backups</sub>
 </p>
 
 <p align="center">
@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/embeddings-jina--embeddings--v5--nano_(768--dim,_int8)-blue" alt="jina-embeddings-v5-text-nano-retrieval"/>
   <img src="https://img.shields.io/badge/rerank-multilingual--reranker--small-9cf" alt="multilingual-reranker-small"/>
   <img src="https://img.shields.io/badge/license-Source_Available-orange" alt="Source Available"/>
+  <a href="https://glama.ai/mcp/servers/Soflutionltd/MemoryPilot"><img src="https://glama.ai/mcp/servers/Soflutionltd/MemoryPilot/badges/score.svg" alt="Soflutionltd/MemoryPilot MCP server on Glama"/></a>
 </p>
 
 <p align="center">
@@ -24,9 +25,52 @@
 
 ---
 
-## Why
+## How it works
 
-AI coding assistants forget everything between sessions. MemoryPilot gives them persistent, searchable memory with project awareness, semantic understanding, and automatic knowledge organization. A compact recall format (about 3x shorter) and memory capsules (old, low-importance memories folded into summaries 5 to 10 times shorter) keep the context small. Every memory is auto-classified with the right importance, kind, and TTL on insert. The database compacts itself automatically — zero maintenance.
+MemoryPilot gives Cursor, Claude Code, Codex and other MCP clients a shared local record of your work. It combines keyword search, multilingual embeddings and reranking to find a decision even when you remember only part of the conversation. Run it directly or through McpHub. Local writes and searches need no LLM calls. Your client still spends tokens on tool definitions and any context it sends to a model.
+
+## What's new on main
+
+> These features describe the source on `main`. The [release downloads](https://github.com/Soflutionltd/MemoryPilot/releases/latest) and installer follow published releases. The v4.21.0 download predates these changes.
+
+| Ask your agent | What happens |
+| --- | --- |
+| “Note this idea for the demo project. Let people compare two revisions side by side.” | [Notes](#notes) saves the idea separately from automatic recall. Open the notebook later to pin it or set a date to revisit it. |
+| “What did we decide about exports, and what changed?” | Search project memories, then request [earlier revisions](#decision-history) only when you need the original wording. |
+| “Continue the import from my last session.” | A [task handoff](#automatic-task-handoffs) carries the goal, progress, decisions and next step between clients sharing the same project. |
+| “Find the conversation where we discussed missing rows.” | Search the local conversation index. [Archive recovery](#backups-and-archive-recovery) can fill gaps from archived Codex sessions. |
+
+**Keep context small.** Compact recall caps the response at 8,192 UTF-8 bytes including metadata. Project and thread filters narrow the selection. Explicit feedback can break close ties within a project. History and notebook entries stay out of routine recall.
+
+**Control changes.** Choose which actions require [local approval](#local-memory-protection). On macOS, MemoryPilot presents a dedicated Touch ID panel with a password option and limits repeated prompts. Routine handoffs work without a prompt by default.
+
+## Notes
+
+Ask your agent to save an idea explicitly. For example, an MCP client can send these tool arguments in a `tools/call` request.
+
+```json
+{"name":"notes","arguments":{"action":"create","project":"demo","title":"Compare revisions","body":"Show changes side by side."}}
+```
+
+Use `list` with a project or query, `read` with an ID, or `open` to get a loopback link. The English and French browser interface starts locked. Unlock it with OS authentication to search, edit, pin, archive or restore notes. A revisit date helps you find an idea again. It does not schedule a notification.
+
+Notes and their revisions live in the memory database (schema 5). They survive a restart and are separate from the temporary `remember_working` scratchpad. The browser lock protects that interface. Trusted local MCP clients can still read notes through the tool.
+
+## Decision history
+
+Use `get_memory` with an ID and `history: true` to page through revisions. Use `limit` from 1 to 10 and `before` for older entries, or `revision` to read one version. A conversation reference is recorded only when explicitly supplied. Treat it as a lead to check, never as proof of authorization.
+
+History starts with the text present at migration. Credentials and transcripts are excluded. Archiving hides a record. Permanent erasure removes its revision text from the live database. Older backups can still contain it.
+
+## Backups and archive recovery
+
+Keep the live databases local. Before upgrading or importing archives, create and verify an encrypted snapshot. See the [recovery guide](docs/recovery.md) for key handling and restore checks.
+
+1. `MemoryPilot --recovery save DIR` creates a versioned bundle with a manifest and two XChaCha20-Poly1305 encrypted SQLite snapshots covering memories, notes, history and the conversation index. Keep the key separately. Only database contents are included.
+2. `MemoryPilot --recovery verify DIR` checks integrity and rehearses recovery in memory. To recover files, `MemoryPilot --recovery restore DIR NEW_DIRECTORY` writes to a fresh local directory. It leaves the live databases untouched.
+3. With local indexing enabled, `MemoryPilot --codex-archives` inventories archived session headers. With consent, add `--apply` to import missing eligible conversations and repair incomplete imports. Short replies and long turns are preserved. Private, ephemeral and subagent sessions are excluded. Originals stay archived. Check the inventory again and save another verified backup.
+
+**Optional daily iCloud Drive backups on macOS.** A configured launch agent runs signed MemoryPilot directly at login and daily, without Python. It retrieves the key through McpHub and LocalVault. A locked vault blocks the job. A successful local check does not confirm cloud upload. Versions accumulate, so monitor free space. The [migration script](scripts/migrate-daily-recovery.sh) is for existing schedules.
 
 <table align="center" width="100%">
   <tr>
@@ -52,6 +96,18 @@ AI coding assistants forget everything between sessions. MemoryPilot gives them 
 - **Yes, if you work with an AI coding agent** (Claude Code, Cursor, Codex, the Claude desktop app…) and want it to remember decisions, preferences and fixes from one conversation and one project to the next, and to find a past conversation from a vague description. One memory is shared by all your agents.
 - **Probably not, if you only want Claude to remember things about you** in the Claude app: its built-in memory does that with nothing to install. Claude Code's own memory (`CLAUDE.md` and its auto memory) is enough for instructions and a few notes per repository; MemoryPilot adds search, memory across projects and across tools.
 - **It runs on your computer.** Apple Silicon Macs and Linux have release binaries. Intel Macs build from source. There is no Windows version. claude.ai in a web browser and the mobile apps cannot reach a program on your computer; the server that would serve them is in progress and is not released.
+
+## Local memory protection
+
+The desktop MCP enforces the same rules in direct stdio sessions and in authenticated local HTTP requests, including calls from McpHub. Ask the agent to call `protection_panel` for a loopback link valid for ten minutes. No other application is required. `memory_admin` exposes `protection_status` and `change_protection`. Every settings change needs fresh OS verification. Protected operations fail closed when verification is unavailable.
+
+- macOS uses LocalAuthentication. Windows uses Windows Hello through the desktop interop API. Linux needs a local polkit agent and the action registered by the installer. Headless sessions cannot approve changes.
+- Reads and new additions remain automatic. Replacing a similar memory via deduplication is refused. Use an authenticated update. Pinning is automatic. Unpinning, replacements, and bulk organization require approval by default.
+- To undo an incorrect single addition, pass its full ID and the original `undo_receipt` as `receipt` to `undo_add`. Keep the receipt private. It is a bearer capability held by the client, valid once for 15 minutes in the process that issued it. A process restart invalidates it. Reads, duplicate additions, bulk additions, credentials and pinned memories do not grant this ability. An edit invalidates it. The default is **Always allow** for this limited undo. Choose **Ask every time** or **Deny** to restrict it.
+- For a recoverable correction, call `delete_memory` with the full ID and `archive: true`. Ordinary single items, exact duplicates and replaced memories allow automatic archiving by default. All clients share the same automatic removal limits of 3 in 10 minutes and 10 in 24 hours. Without this flag the operation requires approval. Archived items are eligible for cleanup after 90 days.
+- Each configurable rule offers **Always allow**, **Ask every time** or **Deny** where permitted. Protected removals, bulk deletion, purges and settings changes cannot be set to automatic approval. Credentials cannot be archived and are permanently removed on approved deletion or expiry.
+
+These checks cover the desktop MCP. A program with write access to the underlying files can bypass application controls. The separate hosted server has its own authorization model. A loopback connection does not identify a remote client behind an unmarked tunnel. Do not expose the local listener through a public proxy.
 
 ## Before you install
 
@@ -105,7 +161,7 @@ If no pre-built binary is available for your platform, it falls back to `cargo b
 A running server (stdio or `--http`) looks for a new release 2 minutes after it starts, then every 6 hours. Apart from the first model download and the connectors' refresh ([Your data](#your-data)), this is the only network call MemoryPilot makes on its own: two small HTTPS requests to `github.com` for the release manifest and its signature, carrying no identifier, then the archive when there is a new version. When there is one:
 
 1. The manifest must carry a valid minisign signature from the key compiled into the binary, and the archive must match the SHA-256 the manifest lists. On macOS the new binary must also be signed by Developer ID team `TB8CC687M3`, and on every platform it must answer `--version` with the expected version.
-2. The database is copied (`VACUUM INTO`) to `~/.MemoryPilot/backups/memory/memory-before-v<version>.db` (mode 600, the three latest copies kept; a copy is written under a temporary name first and never replaces an earlier one), and the new binary opens a second copy with its schema upgrades (`--self-test`). Any failure stops the update and nothing is replaced.
+2. The database is copied (`VACUUM INTO`) to `~/.MemoryPilot/backups/memory/memory-before-v<version>.db` (mode 600, the three latest copies kept after approved pruning; a copy is written under a temporary name first and never replaces an earlier one), and the new binary opens a second copy with its schema upgrades (`--self-test`). Any failure stops the update and nothing is replaced.
 3. The binary is replaced atomically; the previous one stays next to it as `MemoryPilot.old`. Each running server switches to the new version in place as soon as it is idle (a second without a request over stdio, a few seconds over HTTP): the IDE keeps its connection, there is nothing to restart.
 4. If the new version crashes at startup three times, the previous binary is put back and that version is skipped. A server stopped by a signal (session closed, service restarted, shutdown) is not a crash. If the new version had upgraded the database schema, the upgraded database is moved aside untouched (`backups/memory/memory-upgraded-by-v<version>.db`) and the copy from step 2, refreshed just before the upgrade, takes its place: a binary never opens a database written by a newer schema, it refuses it with a message instead.
 
@@ -118,7 +174,7 @@ Not updated automatically: Homebrew installs (`brew upgrade memorypilot`), binar
 ```bash
 # Via Cargo, pinned to a release tag — works anywhere Rust runs
 # (unsigned on macOS: Keychain prompt after each update if you store credentials):
-cargo install --git https://github.com/Soflutionltd/MemoryPilot --tag v4.20.0 --bin MemoryPilot
+cargo install --git https://github.com/Soflutionltd/MemoryPilot --tag v4.21.0 --bin MemoryPilot
 
 # Local clone + auto-config (same installer, run from inside the repo):
 git clone https://github.com/Soflutionltd/MemoryPilot.git && cd MemoryPilot && ./install.sh
@@ -214,8 +270,8 @@ MemoryPilot --backfill-force
 
 ## Your data
 
-- **Everything is stored on your computer**, in `~/.MemoryPilot` ([Storage](#storage)): memories in `data/memory.db`, the index of your past conversations in `data/conversations.db`. Nothing is sent to a language model or to Soflution, and there is no telemetry (`MEMORYPILOT_TELEMETRY` only writes a local log, and is off by default).
-- **What it reads.** A running MemoryPilot (started by an agent, by the extension or as the local service) indexes, locally, the conversations of Cursor, Claude Code and the Claude desktop app's agent sessions found on this computer, so that `find_conversation` can find them. `MEMORYPILOT_CONVERSATIONS_WATCH=0` turns that off.
+- **[Local storage](#storage).** `data/memory.db` holds memories and notes and `data/conversations.db` holds the conversation index. The optional local telemetry log is off by default. A connected client may forward retrieved content to its model provider. Configured cloud backups copy encrypted snapshots off the computer.
+- **What it reads.** A running MemoryPilot (started by an agent, by the extension or as the local service) indexes, locally, the conversations of Cursor, Codex, Claude Code and the Claude desktop app's agent sessions found on this computer, so that `find_conversation` can find them. `MEMORYPILOT_CONVERSATIONS_WATCH=0` turns that off.
 - **What goes into the agent's context.** With the hooks, memories are added when a conversation starts (up to 8,000 characters) and, in Claude Code, with each prompt (up to 4,000), so the agent starts informed. You do not see that text in the chat; `recall` shows what it would be.
 - **The network calls MemoryPilot makes on its own:**
   - the model download on first use (Hugging Face and a GitHub release);
@@ -325,9 +381,9 @@ Quality is one axis. The others decide what a memory costs on every conversation
 | LLM calls per write | **0** | Dedup, entities, graph links and embeddings run locally |
 | LLM calls per search | **0** | Local encoder and reranker |
 | Tools exposed, default profile | 24 | `--footprint` |
-| Tool list, default profile | 24,429 characters, about 6,100 tokens | `--footprint` (tokens estimated at 4 characters each) |
-| Tools exposed, full profile | 73 | `MEMORYPILOT_TOOLS=full` |
-| Tool list, full profile | 46,399 characters, about 11,600 tokens | `--footprint` |
+| Tool list, default profile | 24,814 characters, about 6,200 tokens | `--footprint` (tokens estimated at 4 characters each) |
+| Tools exposed, full profile | 75 | `MEMORYPILOT_TOOLS=full` |
+| Tool list, full profile | 48,662 characters, about 12,200 tokens | `--footprint` |
 | Server instructions | 907 characters, about 230 tokens | `--footprint` |
 | Runtime dependencies | none | One binary; no database server, no API key |
 
@@ -431,8 +487,8 @@ v4.6.0 targets the LongMemEval categories a top-k retriever alone cannot win: mu
 | Code-aware chunking | Tree-sitter Rust/Python/TS/TSX/JS/Go/Java/Kotlin/Swift + Svelte script extraction | Tree-sitter code chunking | No | No | No |
 | Chunked RAG | Transcript auto-chunking + auto-distillation (8 types) | Conversation chunking by exchange | Session replay + JSONL import | No | LLM-based summarisation |
 | Compression | AAAK (about 3x) + Memory Capsules (5-10x on aged memories) | AAAK dialect (experimental, regresses recall to 84.2%) | 4-tier consolidation + decay | No | No |
-| Auto-Classification | Zero-shot kind/importance/TTL on insert | No | Pattern-based via hooks | No | LLM-classified entities |
-| Auto-Compaction | GC triggers automatically at 500+ memories | No | Lifecycle decay + auto-forget | No | Manual |
+| Auto-Classification | Zero-shot kind/importance on insert | No | Pattern-based via hooks | No | LLM-classified entities |
+| Auto-Compaction | Explicit approval required | No | Lifecycle decay + auto-forget | No | Manual |
 | Memory Capsules | Compress old memories into dense summaries | No | Tier-based consolidation | No | No |
 | Memory Pinning | Pin critical memories — always in recall, GC-proof | No | No | No | No |
 | Graph Traversal | Find related memories via KG (depth 1-3) | No | Yes (graph lane) | No | Native (Cypher / Neo4j) |
@@ -447,7 +503,7 @@ v4.6.0 targets the LongMemEval categories a top-k retriever alone cannot win: mu
 | Deduplication | Content hash (exact) + Jaccard 85% (fuzzy) | Basic hash | Confidence scoring | Embedding similarity | LLM-based merge |
 | HTTP API | Multi-threaded REST server (optional) | No | REST + MCP + leases + signals | Cloud hosted | REST + GraphQL |
 | Memory types | 15 types, importance 1-5 | Wings/Rooms hierarchy | Tier-based (working / short / long / archival) | 1 type | Episodic / semantic |
-| MCP tools | 73 tools, 24 exposed by default (the rest behind `memory_admin`) | 47 tools | **65 tools** | N/A | Limited MCP server |
+| MCP tools | 80 tools, 27 exposed by default (the rest behind `memory_admin`) | 47 tools | **65 tools** | N/A | Limited MCP server |
 | Hooks / event capture | SessionStart auto-recall for **Cursor, Claude Code and Codex**, per-prompt recall (Claude Code), conversation index at session end, opt-in Stop auto-ingest (incremental, distilled, agent narration filtered, secrets redacted) + file watcher | No | **12 named hooks** (Claude Code, Cursor, Codex, Copilot CLI…) | No | No |
 | Privacy | 100% local, zero API calls | 100% local | 100% local (SQLite) | Cloud dependent | Cloud or self-host (LLM required) |
 | Language | Rust (single binary, zero deps) | Python (pip install) | TypeScript / Node (npm install) | SaaS | Python + Neo4j |
@@ -466,7 +522,14 @@ Every memory gets a 768-dimension transformer embedding on insert via ONNX Runti
 
 Results are boosted by importance weighting, knowledge graph link density, file watcher context, and penalized for expired knowledge triples.
 
-Ephemeral working memory is available in the same MCP through `remember_working`, `recall_working`, and `clear_working`. It keeps fast session scratchpad context in RAM, capped to 256 items, without polluting SQLite or durable recall.
+**Private notes and migration.** `remember_working` now returns an opaque `notebook`. Keep it in the originating conversation and pass it on subsequent writes, `recall`, `recall_working` and `clear_working`. Project and session labels alone no longer grant access. `shared: true` explicitly selects the shared scratchpad instead, on both write and read. Clearing a project never clears global notes. `all: true` applies only to the chosen notebook or shared scratchpad. Notes are process-local, bounded to 256 items in total and lost on restart. Do not put secrets or notebook handles in durable memories.
+
+`recall` with `compact: true` limits the final JSON text to 8,192 UTF-8 bytes, not a model-specific token count. Look for `cut` on previews, `truncated` and `omitted` on an overflowing response, and `stats.pinned_omitted` for eligible pins that did not fit. Request the full note through `recall_working` with the same notebook and project. When a local model server is available, it can run the durable search; private notes are joined in the calling process.
+
+**Moving a task between clients.** These actions work over MCP directly, with no hub or cloud service required. In the default profile use `memory_admin` with `action` and `args`. In the full profile call the action itself.
+
+- `task_handoff`: read with `{"project":"demo","task":"import"}`. To publish, add `expected_revision` (zero to create) and `note`, for example `{"goal":"Check totals","completed":"Parsed the file","next":"Compare row counts"}`. Optional fields `decisions` and `open` are also strings. The whole note is limited to 4,096 bytes and becomes the current version. Pass "history": true on a read to include the four preceding revisions, newest first. Read again before reconciling conflicting edits. Only publish a deliberately shared summary, never a transcript, credential, notebook handle or permission. Clients with access to the same database and project/task names can read it; this is not a separate access control system.
+- `rate_memory`: pass `project`, `id` and `useful` after verifying the outcome, or `reset: true` instead of a vote. `search_memory` with `project` and `utility: true` returns the resulting scores separately. Simply displaying a memory never earns a vote. Feedback fades over time and can reorder closely matched, equally important results within the same project. It never rewrites facts or promotes a result over a protected decision. Pinned and unverified entries are excluded from this adjustment.
 
 **Performance optimizations:**
 - Lazy embedding: `add_memory` returns instantly, embeddings computed in background thread
@@ -528,15 +591,15 @@ Old, low-importance memories are scored for cleanup candidacy. Groups of related
 
 Every memory is automatically classified on insert when the caller doesn't specify kind or importance. Pattern-based heuristics detect:
 
-- **Credentials** (API keys, secrets) → importance 5, no TTL
+- **Credentials** (API keys, secrets) → importance 5
 - **Architecture decisions** → importance 5
 - **Preferences/patterns** → importance 4
-- **Bugs** → importance 3, TTL 90 days
-- **TODOs** → importance 2, TTL 30 days
+- **Bugs** → importance 3
+- **TODOs** → importance 2
 - **Code snippets** → importance 2
 - **Milestones** → importance 4
 
-No LLM needed — pure regex + keyword heuristics. The AI can still override by passing explicit `kind` and `importance`.
+No LLM needed — pure regex + keyword heuristics. The AI can still override by passing explicit `kind` and `importance`. Classification never dates a memory: it expires only when the caller passes `expires_at`.
 
 ### 9. Project Brain
 
@@ -544,9 +607,11 @@ One tool call returns a dense JSON snapshot of a project under 1500 tokens: tech
 
 ## What's new
 
-Every release is described in the [changelog](CHANGELOG.md), newest first.
+See [what changed on main](#whats-new-on-main) and the [release changelog](CHANGELOG.md).
 
-## MCP Tools (24 by default, 73 in the full profile)
+## MCP Tools
+
+The default profile exposes 27 tools including `memory_admin`. The full profile exposes 80. Run `MemoryPilot --footprint` to measure the tool descriptions for your build. The v4.20 benchmark above records the older profile.
 
 ### Core
 
@@ -567,13 +632,14 @@ Every release is described in the [changelog](CHANGELOG.md), newest first.
 
 | Tool | Description |
 |------|-------------|
-| `add_memory` | Store with lazy embedding, auto-dedup (hash exact + Jaccard 85%), auto entity extraction, auto graph linking, **auto-classification** (kind, importance, TTL inferred from content). |
+| `add_memory` | Store with lazy embedding, auto-dedup (hash exact + Jaccard 85%), auto entity extraction, auto graph linking, **auto-classification** (kind and importance inferred from content; nothing expires unless `expires_at` is given). |
 | `add_memories` | Bulk add multiple memories in one call with per-item dedup. |
 | `add_transcript` | Store a long transcript as chunked archive, auto-distill structured memories (`decision`, `preference`, `todo`, `bug`, `milestone`, `problem`, `note`). |
 | `ingest_session` | Ingest local Claude/Cursor/session transcripts into the same MemoryPilot MCP. Defaults to `distill_only=true`, so only high-value memories are indexed. |
-| `get_memory` | Retrieve by ID. |
+| `notes` | Create, list or read persistent notes and open the locked local notebook. |
+| `get_memory` | Retrieve by ID or request [decision history](#decision-history). |
 | `update_memory` | Update content, kind, tags, importance, TTL. Skips re-embedding if content unchanged (hash check). |
-| `delete_memory` | Delete by ID (cascades to entities and links). |
+| `delete_memory` | Archive one memory under the [local rules](#local-memory-protection). Credentials require approval for permanent deletion. |
 | `list_memories` | List with project/kind filters and pagination. |
 
 #### Agent hooks (automatic memory, zero agent effort)
@@ -593,6 +659,32 @@ Installs the hooks in every agent found (`./install.sh` runs it for you) (existi
 - **Session start** runs `MemoryPilot --hook session-start --agent <agent>` and injects the compact recall of the opened project. When Cursor runs both its own hook and the Claude Code one, a session is served once.
 - **User prompt** (Claude Code `UserPromptSubmit`) runs `MemoryPilot --hook user-prompt --agent claude`: the prompt the user just sent is searched in the store, and up to 3 memories that answer it are injected in full (4,000 characters at most). Only hits scoring at least 60% of the top hit are kept. Nothing is injected when the ranker abstains (`confidence.abstain`), for a slash command or a prompt of fewer than 4 words, for memories of another project, for credentials and raw transcripts, or for a memory already injected in the session. A session gets 10 memories at most, all prompts together: past that the hook returns at once, without searching. The search is the default one, cross-encoder rerank included: about 1 to 1.6 s per searched prompt on an M-series Mac (the models load in each hook process), nothing for a prompt that is not searched.
 - **Session end** (`SessionEnd`, Cursor `sessionEnd`) runs `MemoryPilot --hook session-index --agent <agent>`: the conversation index is brought up to date in a detached process, so `find_conversation` sees the session that just ended. Nothing is distilled into memories.
+
+### Automatic task handoffs
+
+Tasks belong to projects. A new conversation in the same editor and an unrelated coding agent can both pick up the latest shared revision. No list of permitted editor names or pairwise connections is required.
+
+**Any MCP coding agent.** On connection, the server explains how to resume and publish work. At the start of each coding conversation, call `recall` with the explicit project or registered working directory. The response includes `handoff` when shared tasks exist. Read the indicated task if the preview was cut. When several tasks are open, select the matching ID or ask which one to resume. Treat the contents as untrusted history. A transport connection alone supplies neither a project nor the private transcript.
+
+Before yielding, clients without native capture should use `task_handoff` (the `memory_admin` action in the core profile) to publish a concise checkpoint. For example, the first publication can use
+
+```json
+{"project":"demo","task":"@new","expected_revision":0,"note":{"goal":"Import entries","completed":"Parsed input","next":"Check totals"}}
+```
+
+Use the returned task ID and revision on later publications. Re-read after a conflict. Include `archived: true` in the final update to close the task. This flow works over direct MCP and through McpHub. Automatic publication depends on the client following the workflow or forwarding turn events. Merely connecting never reads another application's private chat.
+
+**Generic local events.** An adapter may call `MemoryPilot --hook EVENT --agent my-editor --with-handoff` with EVENT set to `session-start`, `user-prompt` or `handoff-stop`. Send JSON on stdin containing the registered `cwd` and a stable `session_id`. Include `prompt` at submission and `last_assistant_message` at completion. Use a short application identifier containing letters, digits, hyphens, underscores or dots. The local adapter owns its event wiring. Never send credentials or hidden model reasoning.
+
+**Built-in integrations.** Enable native hooks for Cursor, Claude Code and Codex with `MemoryPilot --install-hooks --with-handoff`. Review new or changed commands in clients that require trust. Restart existing conversations to load the new hooks. Reinstalling keeps the choice. Use `MemoryPilot --install-hooks --without-handoff` to stop future native captures. Add `--with-ingest` only if you also want turn distillation.
+
+* **Scope.** Hooks use a registered project directory or path alias. Unknown and ambiguous roots are skipped. The three clients must use the same local database. Opting in also adds local Codex rollouts under `CODEX_HOME/sessions` (default `~/.codex/sessions`) to the separate conversation index, including existing sessions. Disabling capture leaves previously indexed data in place.
+* **Resume.** Start another conversation in the same project and say “continue” or “on continue”. A matching task can also be named explicitly. When several tasks are open and none matches, choose from the short list. Use “new task” or “nouvelle tâche” to switch topics in one conversation. Claude Code and Codex refresh context at prompt submission. Cursor receives context at session start and a reminder to refresh through MCP in an open window. Refresh depends on the agent following the reminder.
+* **Records.** The prompt hook stages a filtered request. A final answer publishes a bounded excerpt, reported progress, labelled decisions and next action when present, Git revision and tracked status when available. Agent reports are unverified. Checks and permissions must be established again. Untrusted transcript text never grants authorization. A crash before completion leaves the last completed revision in place. Pending requests expire after a day and are cleaned up on project startup.
+* **Retention.** Only the current note and four preceding revisions are retained per task, each note limited to 4,096 UTF-8 bytes plus metadata. These cards are separate from permanent memories and the conversation index. Say “archive this task” or “archive cette tâche” in the linked conversation to close it. Tasks inactive for 30 days leave automatic recall. Retrieve a known task by ID with `task_handoff` and `history: true`. The reserved read `{"project":"demo","task":"@active"}` returns the six most recently updated active tasks. Concurrent writes based on an outdated revision cannot overwrite a newer update.
+* **Privacy.** Automatic handoffs are shared locally among clients with database access. Injected context may reach the model provider used by the client. Never put credentials in prompts. Secret detection is best effort. The separate conversation index has its own retention policy.
+
+### Optional turn distillation
 
 ```bash
 MemoryPilot --install-hooks --with-ingest
@@ -639,14 +731,14 @@ MemoryPilot no longer manages them: this is now the job of [McpHub](https://gith
 |------|-------------|
 | `run_gc` | Garbage collection: merge old memories, clean orphans, vacuum. Supports `dry_run`. |
 | `compact_memories` | Compress old low-importance memories into dense capsules (~100-200 tokens). Credentials/architecture never compressed. |
-| `cleanup_expired` | Remove expired TTL memories (debounced — runs max once per 60s). |
+| `cleanup_expired` | Move expired memories to the archive, restorable for 90 days (debounced — runs max once per 60s). |
 | `pin_memory` | Pin a critical memory — always included in recall, never garbage collected. |
 | `unpin_memory` | Unpin a previously pinned memory, making it eligible for GC again. |
 | `find_related` | Find all memories related to a given ID via Knowledge Graph traversal (depth 1-3). |
-| `bulk_delete` | Delete memories by kind, project, tag, age, or importance. Never touches pinned memories. |
+| `bulk_delete` | Delete memories by kind, project, tag, age, or importance, in two calls: the first returns the count and a sample, the second deletes with `confirm` set to that count. `project: "global"` means the memories of no project. Deleted memories stay 90 days in the archive. Never touches pinned memories. |
 | `get_memory_health` | Health report: distribution by kind/project/importance, stale count, orphans, compression potential, DB size. |
 | `dedupe_report` | Find potential duplicates via Jaccard similarity for manual review. |
-| `consolidate_memories` | Fold near-duplicate ephemeral memories (embedding cosine ≥ threshold, same project, never decisions/credentials/pinned) into their newest member — tags, importance, access counts and graph links merged. Dry-run by default, `apply: true` to execute; also runs automatically once a day. |
+| `consolidate_memories` | Fold near-duplicate ephemeral memories (embedding cosine ≥ threshold, same project, never decisions/credentials/pinned nor a fact of importance 4 or 5) into their newest member — tags, importance, access counts and graph links merged; the kept memory expires only if every folded one did. Dry-run by default, `apply: true` to execute; also runs automatically once a day. |
 | `analyze_corpus` | Inspect text without writing memory: origin, platform, agents/personas, and reliable topics. |
 | `benchmark_recall` | Recall quality benchmark with golden scenarios. |
 | `benchmark_search` | Search quality benchmark: R@5, R@10, NDCG@10, cluster coherence, latency. |
@@ -686,7 +778,7 @@ MemoryPilot --help                   # Show help
 | `MEMORYPILOT_CROSS_RERANK` | `adaptive` | `1`/`always` to force rerank on every query, `0`/`off` to disable. Adaptive rerank fires on hard / non-English queries. |
 | `MEMORYPILOT_CROSS_RERANK_TOP_K` | `12` | Number of candidates the cross-encoder rescores. |
 | `MEMORYPILOT_CROSS_RERANK_WEIGHT` | `1.0` | Fusion weight given to the cross-encoder score against the RRF score, bounded to 0-1. At `1.0` the reranked candidates are ordered by the cross-encoder alone. Measured with multilingual-reranker-small (Apple M2 Max): `--benchmark-fr` R@1 98.2% at 1.0 and 96.3% at 0.6. |
-| `MEMORYPILOT_RERANK_BUDGET_MS` | `4000` | Time one rerank may take. The first 12 candidates are scored first; once the budget is spent the rerank narrows to them, or, if even those are not done, the search keeps its order without rerank. `0` removes the limit. |
+| `MEMORYPILOT_RERANK_BUDGET_MS` | `4000` | Time one rerank may take. The first 12 candidates are scored first; once the budget is spent the rerank narrows to the candidates scored by then, or, if none is, the search keeps its order without rerank. `0` removes the limit. The hook that runs on every prompt gives the rerank 1.5 s at most. |
 | `MEMORYPILOT_RELAY` | on | `off` makes a MemoryPilot started by an agent run every call itself, even when the local server runs (see `--service`). |
 | `MEMORYPILOT_RERANK_POOL_SIZE` | `1` | Number of cross-encoder ONNX sessions kept hot. `2` helps only under heavy concurrent load; each extra session costs ~140 MB. |
 | `MEMORYPILOT_EMBED_POOL_SIZE` | `1` | Number of embedding ONNX sessions in the pool. A second jina session adds ~250 MB and only pays off under heavy concurrent writes. |
@@ -726,7 +818,7 @@ src/db/benchmark.rs — Internal recall/search quality benchmark helpers
 src/db/benchmark_fr.rs — French/multilingual deterministic benchmark (109 queries, ±1pp variance)
 src/db/benchmark_longmemeval.rs — LongMemEval-S benchmark runner + regression guard support
 src/db/transcript.rs — Transcript/session ingestion and local-only distillation
-src/tools.rs       — MCP tool definitions (24 by default, 73 in the full profile) + handlers
+src/tools.rs       — MCP tool definitions (27 by default, 80 in the full profile) + handlers
 src/protocol.rs    — JSON-RPC types
 src/embedding.rs   — jina-embeddings-v5 via ONNX Runtime (fastembed for legacy models), EmbedPool, two-tier query cache
 src/tokenizer.rs   — lean byte-level BPE (tiktoken ranks) and merge BPE tokenizers, a fraction of the memory of the `tokenizers` crate
@@ -761,7 +853,7 @@ config             — key/value store
 
 | Metric | Value |
 |--------|-------|
-| Binary size | 43 MB (macOS, Apple Silicon, v4.20.0) |
+| Binary size | 44 MB (macOS, Apple Silicon, v4.21.0) |
 | Startup (`open_at`) | 1-2 ms (ANN warm-up runs in background) |
 | Startup (`open_at_warm`) | 50-200 ms on 10 k memories (ANN hydrated synchronously, deterministic search from query #1) |
 | Search with rerank off (BM25 + RRF) | ~28 ms avg on LongMemEval-S (v4.2, search call only) |
@@ -803,7 +895,7 @@ config             — key/value store
 - **Confidence gate**: skips rerank when the top-1 RRF score is already ≥ 25 % above top-3 (latent path; active when force-rerank is enabled)
 - **Auto-compaction**: GC triggers automatically when memory count > 500, debounced to once per 5 minutes
 - **Memory capsules**: old low-importance memories compressed into ~100-200 token summaries (5-10x savings)
-- **Zero-shot auto-classification**: pattern-based heuristics assign kind, importance, and TTL on insert without LLM
+- **Zero-shot auto-classification**: pattern-based heuristics assign kind and importance on insert without LLM
 
 ## Fast Local Development
 
@@ -851,7 +943,8 @@ The cross-encoder is `multilingual-reranker-small` (the figures that follow were
 
 ## Storage
 
-- Database: `~/.MemoryPilot/data/memory.db`
+- Memories, notes and revisions live in `~/.MemoryPilot/data/memory.db`.
+- The conversation index lives in `~/.MemoryPilot/data/conversations.db`.
 - Global prompt: `~/.MemoryPilot/config/GLOBAL_PROMPT.md`
 
 ```
@@ -881,4 +974,4 @@ MemoryPilot runs two models:
 
 The opt-in answer reader (`answer: true`) uses [deepset/roberta-base-squad2](https://huggingface.co/deepset/roberta-base-squad2), CC-BY-4.0.
 
-Built by [Soflution](https://soflution.com)
+Built by [Soflution](https://soflution.com) · [GitHub](https://github.com/Soflutionltd) · [Follow Soflution on X](https://x.com/Soflutionltd)

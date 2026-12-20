@@ -395,8 +395,8 @@ jabali admin             backfill-usernames|purge-orphan-identities|
                          rebuild-kratos|relabel-identifiers|slice-cutover
 jabali aide              check|rebuild|status
 jabali app               cache|cache-doctor|cache-doctor-run|clone|delete|e2e|
-                         get|install|list|magic-link|refresh-cache-plugin|
-                         registry|scan
+                         get|install|integrity-check|list|magic-link|
+                         refresh-cache-plugin|registry|scan
 jabali apparmor          flip-mature|status
 jabali appsec            exclusion|explain|flarum-sync|host-mode|render-config
 jabali audit             prune|query|verify
@@ -416,13 +416,13 @@ jabali docker            disable|enable|enable-tenant|status
 jabali docker-app        backup-create|backups|catalog|delete|edit|env|exec|
                          install|list|logs|maintenance|patch|rebuild|restart|
                          restore|start|status|stop|update
-jabali domain            bandwidth|bot-exclusion|browse|catchall|chown|create|
-                         delete|dir-privacy|disable|disclaimer|email-disable|
-                         email-dkim-rotate|email-enable|enable|fix-perms|
-                         htaccess-preview|ip-acl|list|mta-sts|ownership|
-                         php-dedicated|php-limits|php-settings|php-version|
-                         proxy-port|prune-orphans|set|show|skip-auto-san|whois|
-                         xmlrpc
+jabali domain            bandwidth|bot-exclusion|browse|cache|catchall|chown|
+                         create|delete|dir-privacy|disable|disclaimer|
+                         email-disable|email-dkim-rotate|email-enable|enable|
+                         fix-perms|htaccess-preview|ip-acl|list|mta-sts|
+                         ownership|php-dedicated|php-limits|php-settings|
+                         php-version|proxy-port|prune-orphans|set|show|
+                         skip-auto-san|whois|xmlrpc
 jabali dr                feed|pair|promote|status|unfeed|unpair
 jabali files             archive|chmod|copy|delete|download|extract|list|mkdir|
                          move|read|rename|stat|upload|write
@@ -442,6 +442,7 @@ jabali malware           events|quarantine|scan|scan-status|settings|status|
 jabali malware-purge     # Hard-delete terminated malware quarantine rows past retention
 jabali migrate           force|imap|import|import-wp|pull-source|reap-secrets|
                          refresh|restore|status|up
+jabali node              version
 jabali notification      broadcast|channels|dlq|events|inbox
 jabali nspawn            build|list|prune
 jabali package           create|delete|edit|list
@@ -453,10 +454,11 @@ jabali per-user-egress   approve|deny|flip-mature|get|requests|set-policy|
                          summary
 jabali php               ext|pool|version
 jabali php-defense       incidents|incidents-clear|mode|rule-toggle|rules|status
-jabali python-app        create|delete|env|frameworks|list|logs|rebuild|restart|
-                         start|stop
+jabali python-app        create|delete|env|frameworks|list|logs|node-version|
+                         rebuild|restart|start|stop
 jabali release           promote
 jabali repair            # Detect and fix known deployment-host issues
+jabali reseller          attach|detach|list|make|packages|quota|show|unmake
 jabali retention-sweep   # Prune expired rows from unbounded log/report tables
 jabali secrets           rotate
 jabali security          feed-check
@@ -474,8 +476,9 @@ jabali system            diagnostic|info|process|resolver|restore|services|
                          ssh-keys
 jabali ufw               default|disable|enable|migrate-ip-bans|rule|status
 jabali update            apt-refresh
-jabali user              2fa-reset|create|delete|list|password|rename|
-                         reprovision|ssh-forwarding|suspend|unsuspend
+jabali user              2fa-reset|check-os-accounts|create|delete|list|
+                         password|rename|reprovision|ssh-forwarding|suspend|
+                         unsuspend
 jabali user-token        list|mint|revoke
 jabali version           # Print Jabali version, commit, and runtime info
 ```

@@ -190,7 +190,7 @@ Set these by hand with `gh secret set` / `gh variable set` when you need them.
 Sysdig API token used to sync the PROD email-alert set on every merge. Sourced from the in-cluster Secret materialized by your `SysdigTeam` CR (BC Gov platform-services provisions this in your `*-tools` namespace). Optional — if unset, the `monitor-prod` step no-ops with a warning, so the deploy still succeeds.
 
 * Reference: `${{ secrets.SYSDIG_API_TOKEN }}`
-* Alert templates live in [`monitoring/alerts/`](./monitoring/alerts/). Add or remove files to customize the alert set per app — see [`bcgov/action-sysdig-monitor`](https://github.com/bcgov/action-sysdig-monitor) for the template schema and placeholder vocabulary.
+* Alert templates live in [`monitoring/alerts/`](./monitoring/alerts/). Add or remove files to customize the alert set per app — see [`bcgov/actions-openshift/sysdig-monitor`](https://github.com/bcgov/actions-openshift/tree/main/sysdig-monitor) for the template schema and placeholder vocabulary.
 
 **`ROUTE_HOST` (vanity URL certificate)**
 
@@ -264,7 +264,7 @@ A configuration file (`renovate.json`) is included with this template that sourc
 > [!TIP]
 > Once Renovate is set up, you can enable **Maintenance Mode Automation** by following the checklist in the [Maintenance Mode Automation](#maintenance-mode-automation) section of this README. This will let Renovate auto‑merge safe updates after all CI checks pass.
 
-BC Government employees can request having the Renovate and Renovate Approve GitHub Apps installed on their repository through the [CITZ Service Desk](https://citz-do.atlassian.net/servicedesk/customer/portal/2/group/9/create/10). Most others can add their repositories directly from the [Renovate](https://github.com/apps/renovate) and [Renovate Approve](https://github.com/apps/renovate-approve) GitHub Apps.
+BC Government employees can request having the Renovate and Renovate Approve GitHub Apps installed on their repository through the [CITZ Service Desk](https://citz-do.atlassian.net/servicedesk/customer/portal/2/). Most others can add their repositories directly from the [Renovate](https://github.com/apps/renovate) and [Renovate Approve](https://github.com/apps/renovate-approve) GitHub Apps.
 
 ### Dependabot
 
@@ -274,7 +274,7 @@ Dependabot is no longer recommended as an alternative to Renovate for generating
 
 SonarCloud performs static code analysis, test coverage tracking, and quality gate checks via the `bcgov/actions/test-and-analyse` action in [`.github/workflows/analysis.yml`](./.github/workflows/analysis.yml). SonarCloud integration is optional—the test suites and CI pipeline run successfully without it.
 
-BC Government employees can request SonarCloud projects via [devops-requests](https://github.com/bcgov/devops-requests/issues/new/choose) (select **Request for import GitHub repository on SonarCloud**) or directly through the [CITZ Service Desk](https://citz-do.atlassian.net/servicedesk/customer/portal/2/group/9/create/594).
+BC Government employees can request SonarCloud projects via the [CITZ Service Desk](https://citz-do.atlassian.net/servicedesk/customer/portal/2/).
 
 ### Onboarding Steps
 
@@ -552,7 +552,7 @@ Runs on pull request close or merge.
 Runs on merge to main branch. It does not run code scanning or penetration tests on TEST.
 
 * Zero-downtime* TEST deployment
-* Playwright end-to-end and integration tests against TEST (`.github/workflows/reusable-tests.yml`)
+* Playwright end-to-end (Chromium only; Chrome is the only supported browser) and integration tests against TEST (`.github/workflows/reusable-tests.yml`)
 * Zero-downtime* PROD deployment (the `prod` environment has no required reviewers, so a merge to `main` deploys PROD)
 * Labels successful deployment images as PROD
 * Sysdig email alerts synced to PROD (no-op if `SYSDIG_API_TOKEN` is unset)
@@ -566,7 +566,7 @@ Runs on merge to main branch. It does not run code scanning or penetration tests
 Runs on scheduled job (cronjob) or workflow dispatch.
 
 * Clean up stale PR deployments on OpenShift
-* Generate SchemaSpy documentation
+* Generate SchemaSpy documentation and publish to the `gh-pages` branch, served at `https://<owner>.github.io/<repo>/` when GitHub Pages is enabled (this repo: https://bcgov.github.io/quickstart-openshift/)
 * OWASP ZAP scan against TEST (Nuclei opt-in), with SARIF uploaded to the GitHub Security tab
 * k6 load tests against TEST
 

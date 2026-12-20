@@ -4,9 +4,9 @@
 
 <p align="center">
   English · <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="docs/benchmarks.md">Benchmarks</a> ·
-  <a href="docs/architecture.md">How it works</a> ·
-  <a href="docs/principles.md">Principles</a>
+  <a href="docs/performance/benchmarks.md">Benchmarks</a> ·
+  <a href="docs/how-it-works/architecture.md">How it works</a> ·
+  <a href="docs/start/principles.md">Principles</a>
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/users-unknown-lightgrey?style=flat-square" alt="Users unknown">
 </p>
 
-It is for Go programs that keep their data in SQLite and want to stay plain Go: one static binary, cross-compiled from any machine, no C compiler in the build or in the container. Until now that meant giving up speed. Here the cgo driver is the one that falls behind.
+It is for Go programs that keep their data in SQLite and want to stay pure Go: one static binary, cross-compiled from any machine, no C compiler in the build or in the container. Until now that meant giving up speed. Here the cgo driver is the one that falls behind.
 
 > liustack/sqlite is at v0.3. The APIs may still change before v1.
 
@@ -27,11 +27,12 @@ It is for Go programs that keep their data in SQLite and want to stay plain Go: 
 
 | The worry | Measured |
 | :-- | :-- |
-| `database is locked` | 256 goroutines writing for 30 s: 0 locked, mattn 295 ([how](docs/database-is-locked.md)) |
-| One writer at a time | 64 goroutines, `synchronous=FULL`: 54,149 writes/s, mattn 804 ([group commit](docs/group-commit.md)) |
-| Data on one machine | Every commit is in R2 about a second later. A new machine goes on where the old one stopped, and a bad deploy rewinds to the second before it ([replication](docs/replication.md)) |
-| Background jobs need Redis or RabbitMQ | Every message on the disk before the call returns: 64 goroutines publish 33,578 a second, a RabbitMQ quorum queue 16,370, and take about as many as it ([queue](docs/queue-compared.md)) |
-| cgo | No cgo, no C compiler, and reading one row by key takes 3.87 µs, mattn (cgo) 7.53 µs ([benchmarks](#benchmarks)) |
+| `database is locked` | 256 goroutines writing for 30 s: 0 locked, mattn 269 ([how](docs/guides/database-is-locked.md)) |
+| One writer at a time | 64 goroutines, `synchronous=FULL`: 54,149 writes/s, mattn 804 ([group commit](docs/how-it-works/group-commit.md)) |
+| Data on one machine | Every commit is in R2 about a second later. A new machine goes on where the old one stopped, and if a deploy deletes the wrong rows, a copy from just before it is one call away ([replication](docs/backup/replication.md)) |
+| Background jobs need Redis or RabbitMQ | Every message on the disk before the call returns: 64 goroutines publish 31,785 a second, a RabbitMQ quorum queue 17,809, and take 15,458 against its 18,976 ([queue](docs/performance/queue-compared.md)) |
+| PostgreSQL is faster | Reading one row by key: 3.8 µs, PostgreSQL through pgx 51 µs. Writes on the disk before the call returns are about even, 48,700 a second against 29,500 with 64 goroutines ([compared](docs/performance/postgres.md)) |
+| cgo | No cgo, no C compiler, and reading one row by key takes 3.83 µs, mattn (cgo) 7.36 µs ([benchmarks](#benchmarks)) |
 
 Measured on linux/amd64, AMD EPYC 7B13, 4 cores. What is left is your app.
 
@@ -46,62 +47,62 @@ The pure Go drivers paid for that in speed. modernc translates SQLite's C into G
 Time per operation, lower is better, the median of 6 runs. The best of a row is in bold when its 95% confidence interval overlaps no other driver's. WAL, `synchronous=NORMAL`, the same settings checked on every driver.
 
 <!-- bench:readme-linux-amd64 -->
-**linux/amd64** (AMD EPYC 7B13, Go 1.27.4, commit `a3d6bc1`):
+**linux/amd64** (AMD EPYC 7B13, Go 1.27.4, commit `1a16efb`):
 
 | Workload | liustack/sqlite | [mattn](https://github.com/mattn/go-sqlite3) (cgo) | [modernc](https://gitlab.com/cznic/sqlite) | [ncruces](https://github.com/ncruces/go-sqlite3) |
 | :-- | --: | --: | --: | --: |
-| Insert one row | **22.9 µs** | 23.8 µs | 27.6 µs | 25.0 µs |
-| Insert 1000 rows in a transaction | **1.49 ms** | 1.70 ms | 2.27 ms | 1.91 ms |
-| Read one row by key | **3.87 µs** | 7.53 µs | 9.58 µs | 7.29 µs |
-| Read 100k rows | **37.3 ms** | 82.8 ms | 76.0 ms | 54.8 ms |
-| Join and group | 2.87 ms | 2.90 ms | 4.95 ms | 4.91 ms |
-| Find a user with 400 comments | **493 µs** | 908 µs | 1.13 ms | 833 µs |
-| Read 100 rows of 200 KB text | 9.23 ms | **8.42 ms** | 9.59 ms | 9.52 ms |
-| Read by key, 4 threads | **1.49 µs** | 2.82 µs | 3.87 µs | 2.89 µs |
-| Insert, 8 goroutines at once | **10.9 µs** | 22.3 µs | 26.3 µs | 24.1 µs |
-| Insert, 64 goroutines at once | **3.61 µs** | 22.3 µs | 30.4 µs | 29.0 µs |
-| Insert, 64 goroutines, `synchronous=FULL` | **32.3 µs** | 5.37 ms | 9.23 ms | 1.50 ms |
+| Insert one row | 23.0 µs | 22.7 µs | 25.7 µs | 23.6 µs |
+| Insert 1000 rows in a transaction | **1.44 ms** | 1.60 ms | 2.13 ms | 1.81 ms |
+| Read one row by key | **3.86 µs** | 7.34 µs | 9.24 µs | 7.02 µs |
+| Read 100k rows | **34.5 ms** | 82.4 ms | 76.4 ms | 54.0 ms |
+| Join and group | 2.84 ms | 2.83 ms | 4.77 ms | 4.75 ms |
+| Find a user with 400 comments | **471 µs** | 859 µs | 1.10 ms | 821 µs |
+| Read 100 rows of 200 KB text | 8.93 ms | 8.15 ms | 9.09 ms | 9.11 ms |
+| Read by key, 4 threads | **1.33 µs** | 2.03 µs | 3.44 µs | 2.05 µs |
+| Insert, 8 goroutines at once | **9.80 µs** | 21.8 µs | 25.6 µs | 23.1 µs |
+| Insert, 64 goroutines at once | **3.25 µs** | 22.2 µs | 28.6 µs | 27.4 µs |
+| Insert, 64 goroutines, `synchronous=FULL` | **28.3 µs** | 3.87 ms | 9.18 ms | 1.34 ms |
 <!-- /bench:readme-linux-amd64 -->
 
 <!-- bench:readme-darwin-arm64 -->
-**darwin/arm64** (Apple M4, Go 1.27.2, commit `a3d6bc1`):
+**darwin/arm64** (Apple M4, Go 1.27.5, commit `3c2a8c7`):
 
 | Workload | liustack/sqlite | [mattn](https://github.com/mattn/go-sqlite3) (cgo) | [modernc](https://gitlab.com/cznic/sqlite) | [ncruces](https://github.com/ncruces/go-sqlite3) |
 | :-- | --: | --: | --: | --: |
-| Insert one row | 6.22 µs | 6.07 µs | 7.71 µs | 7.16 µs |
-| Insert 1000 rows in a transaction | 514 µs | 565 µs | 794 µs | 623 µs |
-| Read one row by key | **1.09 µs** | 1.94 µs | 2.83 µs | 2.05 µs |
-| Read 100k rows | **13.8 ms** | 29.4 ms | 30.5 ms | 20.6 ms |
-| Join and group | 1.29 ms | **1.13 ms** | 2.71 ms | 1.88 ms |
-| Find a user with 400 comments | **205 µs** | 375 µs | 560 µs | 344 µs |
-| Read 100 rows of 200 KB text | 3.52 ms | 3.44 ms | 3.76 ms | 3.60 ms |
-| Read by key, 10 threads | **1.17 µs** | 1.51 µs | 1.82 µs | 2.37 µs |
-| Insert, 8 goroutines at once | **3.17 µs** | 6.78 µs | 8.12 µs | 46.6 µs |
-| Insert, 64 goroutines at once | **1.22 µs** | 8.84 µs | 90.1 µs | 88.3 µs |
+| Insert one row | 6.11 µs | 5.89 µs | 7.22 µs | 6.94 µs |
+| Insert 1000 rows in a transaction | **473 µs** | 546 µs | 731 µs | 560 µs |
+| Read one row by key | **1.10 µs** | 1.94 µs | 2.78 µs | 2.04 µs |
+| Read 100k rows | **13.8 ms** | 29.5 ms | 29.7 ms | 20.4 ms |
+| Join and group | 1.26 ms | **1.12 ms** | 2.61 ms | 1.84 ms |
+| Find a user with 400 comments | **203 µs** | 366 µs | 556 µs | 340 µs |
+| Read 100 rows of 200 KB text | 3.54 ms | **3.34 ms** | 3.76 ms | 3.61 ms |
+| Read by key, 10 threads | **1.10 µs** | 1.47 µs | 1.70 µs | 2.32 µs |
+| Insert, 8 goroutines at once | **3.07 µs** | 6.67 µs | 7.85 µs | 40.5 µs |
+| Insert, 64 goroutines at once | **1.16 µs** | 9.48 µs | 4.83 ms | 80.7 µs |
 <!-- /bench:readme-darwin-arm64 -->
 
 Against SQLite in C on the same machine: SQLite(C) is a C program calling SQLite itself, liustack/sqlite(direct) calls the driver without `database/sql`, and the two `database/sql` columns read and write as a program would. Many writers at once go faster because the driver merges their commits into one.
 
 <!-- bench:readme-through-linux-amd64 -->
-**linux/amd64** (AMD EPYC 7B13, Go 1.27.4, commit `d75c3b2`):
+**linux/amd64** (AMD EPYC 7B13, Go 1.27.4, commit `e6b1daf`):
 
 **Throughput.** Reads or writes done per second by all threads together, on a file of 100k rows in WAL mode, higher is better:
 
 | Benchmark | SQLite(C) | liustack/sqlite(direct) | liustack/sqlite(database/sql) | mattn(database/sql) |
 | :-- | --: | --: | --: | --: |
-| 1 thread, each reads one row by key | 188k reads/s ±2% | **363k reads/s** ±2% | 277k reads/s ±2% | 101k reads/s ±1% |
-| 8 threads, each reads one row by key | 1154k reads/s ±4% | **1284k reads/s** ±9% | 1001k reads/s ±4% | 431k reads/s ±6% |
-| 64 threads, each reads one row by key | 1123k reads/s ±9% | **1337k reads/s** ±5% | 954k reads/s ±6% | 429k reads/s ±7% |
-| 1 thread, each reads one row by key, whole file in cache | 234k reads/s ±1% | **677k reads/s** ±3% | 455k reads/s ±3% | 115k reads/s ±1% |
-| 8 threads, each reads one row by key, whole file in cache | 1434k reads/s ±9% | **2409k reads/s** ±7% | 1530k reads/s ±4% | 467k reads/s ±4% |
-| 64 threads, each reads one row by key, whole file in cache | 1384k reads/s ±10% | **2098k reads/s** ±6% | 1319k reads/s ±8% | 327k reads/s ±4% |
-| 8 threads read as above while 8 others write | 1066k reads/s ±10% | 1045k reads/s ±9% | 660k reads/s ±5% | 161k reads/s ±3% |
-| 8 threads, each inserts one row, while 8 others read | 1811 writes/s ±63% | 18325 writes/s ±17% | **27410 writes/s** ±7% | 14624 writes/s ±6% |
-| 64 threads, each inserts one row, `synchronous=FULL` | 782 writes/s ±3% | 54145 writes/s ±1% | 54149 writes/s ±4% | 804 writes/s ±11% |
+| 1 thread, each reads one row by key | 194k reads/s ±1% | **389k reads/s** ±1% | 298k reads/s ±1% | 107k reads/s ±1% |
+| 8 threads, each reads one row by key | 1294k reads/s ±11% | 1341k reads/s ±5% | 1060k reads/s ±10% | 492k reads/s ±8% |
+| 64 threads, each reads one row by key | 1117k reads/s ±10% | **1368k reads/s** ±6% | 980k reads/s ±4% | 495k reads/s ±7% |
+| 1 thread, each reads one row by key, whole file in cache | 246k reads/s ±2% | **828k reads/s** ±4% | 523k reads/s ±3% | 122k reads/s ±1% |
+| 8 threads, each reads one row by key, whole file in cache | 1776k reads/s ±1% | **2536k reads/s** ±6% | 1463k reads/s ±15% | 530k reads/s ±7% |
+| 64 threads, each reads one row by key, whole file in cache | 1496k reads/s ±10% | **2239k reads/s** ±8% | 1431k reads/s ±12% | 370k reads/s ±5% |
+| 8 threads read as above while 8 others write | 1243k reads/s ±11% | 1135k reads/s ±8% | 714k reads/s ±10% | 176k reads/s ±4% |
+| 8 threads, each inserts one row, while 8 others read | 2290 writes/s ±23% | 16661 writes/s ±10% | **29007 writes/s** ±10% | 16224 writes/s ±6% |
+| 64 threads, each inserts one row, `synchronous=FULL` | 886 writes/s ±6% | 59754 writes/s ±2% | 59569 writes/s ±3% | 905 writes/s ±8% |
 
 <!-- /bench:readme-through-linux-amd64 -->
 
-Where another driver still wins: work that stays inside SQLite (the join), where this driver runs the same C but as Go assembly, and reading large text values. Why reads and many writers are faster, the versions of each driver, and how to run it all again are in [docs/benchmarks.md](docs/benchmarks.md).
+Where another driver still wins: work that stays inside SQLite (the join), where this driver runs the same C but as Go assembly, and reading large text values. Why reads and many writers are faster, the versions of each driver, and how to run it all again are in [docs/performance/benchmarks.md](docs/performance/benchmarks.md).
 
 ## Concurrent writes without `database is locked`
 
@@ -142,57 +143,54 @@ The driver puts the file in WAL mode, where readers and the writer do not wait f
   SQLite on its own starts a transaction as a reader, and its first write fails at once with `database is locked` when another connection holds the write lock or has committed since it read. A longer timeout does not help. `_txlock=deferred` in the name of the database gives that back.
 - **Tip: mark a transaction that only reads.** `db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})` takes no write lock and waits for no writer. Reads outside a transaction (`db.Query`) need nothing. A plain `db.Begin()` takes the write lock at `BEGIN`, even if it then only reads: until it ends, every writer waits for it, and so does every other transaction started that way. A long one, as a report, makes them fail with `database is locked` once they have waited `busy_timeout` (5 s by default).
 
-When it can still come, and what to do then: [database is locked](docs/database-is-locked.md).
+When it can still come, and what to do then: [database is locked](docs/guides/database-is-locked.md).
 
 <!-- bench:readme-contention-linux-amd64 -->
-**linux/amd64** (AMD EPYC 7B13, Go 1.27.4, commit `a3d6bc1`):
+**linux/amd64** (AMD EPYC 7B13, Go 1.27.4, commit `1a16efb`):
 
 **The slowest write** (a transaction, or an autocommit statement), and how many writes got `database is locked`, in 30 s of each:
 
 | Workload | liustack/sqlite | [mattn](https://github.com/mattn/go-sqlite3) (cgo) | [modernc](https://gitlab.com/cznic/sqlite) | [ncruces](https://github.com/ncruces/go-sqlite3) |
 | :-- | --: | --: | --: | --: |
-| Insert one row, 64 goroutines at once | 15.0 ms | 6.18 s | 3.13 s | 70.6 ms |
-| Transactions, 64 goroutines, `_txlock=immediate` | 18.6 ms | 4.83 s, 1 locked | 4.73 s | 163 ms |
-| Transactions, 64 goroutines, immediate, 2 ms of work in each | 162 ms | 5.01 s, 57 locked | 5.01 s, 75 locked | 1.88 s |
-| Transactions, 64 goroutines, immediate, `synchronous=FULL` | 101 ms | 5.01 s, 266 locked | 5.01 s, 237 locked | 2.93 s |
-| Transactions, 256 goroutines, immediate, 1 ms of work in each | 325 ms | 5.01 s, 268 locked | 5.07 s, 228 locked | 3.74 s |
+| Insert one row, 64 goroutines at once | 19.3 ms | 4.77 s | 4.23 s | 81.1 ms |
+| Transactions, 64 goroutines, `_txlock=immediate` | 20.8 ms | 4.73 s | 3.23 s | 174 ms |
+| Transactions, 64 goroutines, immediate, 2 ms of work in each | 159 ms | 5.01 s, 42 locked | 5.01 s, 91 locked | 1.74 s |
+| Transactions, 64 goroutines, immediate, `synchronous=FULL` | 90.3 ms | 5.01 s, 272 locked | 5.01 s, 258 locked | 4.24 s |
+| Transactions, 256 goroutines, immediate, 1 ms of work in each | 316 ms | 5.01 s, 254 locked | 5.07 s, 207 locked | 4.54 s, 1 locked |
 
 <!-- /bench:readme-contention-linux-amd64 -->
 
-A transaction here reads two rows and updates them, and the work inside it holds the write lock. The cases, the median and the writes per second are in [docs/benchmarks.md](docs/benchmarks.md#many-writers-at-once).
+A transaction here reads two rows and updates them, and the work inside it holds the write lock. The cases, the median and the writes per second are in [docs/performance/benchmarks.md](docs/performance/benchmarks.md#many-writers-at-once).
 
 ## Real-time backup to S3
 
-Your data outlives the machine. Every commit is in R2 about a second later, so if the VPS disappears, a new one is back where it stopped, and if a deploy deletes the wrong rows, you rewind to the second before it. On R2 it usually stays in the free tier.
+Your data outlives the machine. Every commit is in R2 about a second later, so if the VPS disappears, a new one is back where it stopped, and if a deploy deletes the wrong rows, a copy from just before it is one call away. On R2 it usually stays in the free tier.
 
-Start the replicator before you open the database, and every commit goes to S3, Cloudflare R2 or MinIO about a second later:
+Open the database, start replication on it, and every commit goes to S3, Cloudflare R2 or MinIO about a second later:
 
 ```go
-cfg := replica.Config{
-	URL: "s3://my-bucket/app.db?endpoint=https://<account>.r2.cloudflarestorage.com&region=auto",
-}
-r, err := replica.New(ctx, "app.db", cfg)
+db, err := sqlite.Open("app.db")
 if err != nil {
 	return err
 }
-defer r.Close()
-
-db, err := sqlite.Open("app.db")
+defer db.Close()
+err = replica.Start(ctx, db, replica.Store{
+	URL: "s3://my-bucket/app.db?endpoint=https://<account>.r2.cloudflarestorage.com&region=auto",
+})
 ```
 
-On a new machine one call brings the database back, as it is now or as it was at an earlier time, at least a day back by default:
+A database opened with `sql.Open("sqlite", "app.db")` is replicated the same way. Call `Start` before anything writes to the database, and `db.Close()` ends replication. On a new machine the same lines bring the database back: `Start` finds it empty and restores the replica into it. After a bad deploy, one call copies the database as it was at an earlier time into a file of its own, at least a day back by default, to take back what you need with new writes:
 
 ```go
-txid, err := replica.Restore(ctx, "app.db", cfg, replica.RestoreOptions{})
+p, err := replica.RestoreFile(ctx, "before.db", replica.Store{URL: url}, replica.At(t))
 ```
 
 - **Writes never wait for the upload.** A slow or unreachable store never slows a write or makes it fail. Changes wait on disk next to the database and go up once the store answers.
-- **Nothing else to deploy.** It is a package in your program, so the deploy stays one binary, with no Litestream process beside it.
+- **Nothing else to deploy.** It is a package in your program, so the deploy stays one binary, with no other process beside it.
 - **Every file is checked on restore**, then `PRAGMA integrity_check` runs, and a database already there is never written over.
-- **Litestream reads the same copy.** It is laid out as Litestream lays it out, and the tests have `litestream restore` rebuild it at every point and check it gives the same bytes.
-- **`r.Sync(ctx)` waits until what you committed is in the store**, for the writes that must be safe before you go on.
+- **`replica.SyncCommit()` makes each write wait until it is in the store**, for programs whose writes must be safe before they answer.
 
-Settings, how far behind the copy is, and its limits: [Replication](docs/replication.md).
+Settings, earlier states, moving to another machine, how far behind the copy is, and its limits: [Replication](docs/backup/replication.md).
 
 ## Background jobs in your SQLite file
 
@@ -217,10 +215,10 @@ err = q.Consume(ctx, func(ctx context.Context, m *queue.Message) error {
 
 - **Published with your own write.** `q.PublishTx(ctx, tx, body)` commits the message in your transaction: the order and its email are both there, or neither is. A broker cannot do that.
 - **A crash loses nothing.** A published message is as durable as any commit. A handler that fails or panics runs again later, and after 20 tries the message is kept as dead, for `Dead` to list and `Requeue` to give back. When a process dies, the next one picks up its messages within 30 seconds.
-- **RabbitMQ's speed at the same safety, not faster everywhere.** More single publishes, about as many takes, and RabbitMQ empties a backlog five times as fast when each consumer holds 100 messages ([compared](docs/queue-compared.md)).
+- **RabbitMQ's speed at the same safety, not faster everywhere.** More single publishes, and about as many takes with few consumers. With 100 messages held per consumer on both sides, RabbitMQ empties a backlog 1.4 to 4 times as fast, and this queue moves a steady flow 1.4 to 2.2 times as fast ([compared](docs/performance/queue-compared.md)).
 - **One machine.** The queue is a table in one file. Programs on many machines need a broker.
 
-Subscriptions, dead messages, what the queue keeps and its limits: [A queue in the database](docs/queue.md).
+Subscriptions, dead messages, what the queue keeps and its limits: [A queue in the database](docs/queue-and-changes/queue.md).
 
 ## Install
 
@@ -228,7 +226,12 @@ Subscriptions, dead messages, what the queue keeps and its limits: [A queue in t
 go get github.com/liustack/sqlite
 ```
 
-Go 1.26.6 to 1.27 (see [Moving to a new Go](docs/upstream.md#moving-to-a-new-go)). linux, darwin and windows, on amd64 and arm64.
+Works with Go 1.26.6 and every Go 1.27 patch release. No cgo and no C compiler: it builds with `CGO_ENABLED=0` and cross-compiles like ordinary Go code.
+
+A patch release of Go works the day it comes out, and it is tested that day. Only a new minor release (Go 1.28 next, Go ships one in February and one in August) stops the build until it is checked. Checking starts at its first release candidate, and a patch release of the driver lets it build within 1 to 2 days of Go's release. To build before then, `-tags sqlite_anygo` builds anyway, at your own risk. See [Go versions](docs/reference/upstream.md#go-versions) for why.
+
+linux, darwin and windows, on amd64 and arm64. A build for any other target stops at compile time with an error that names them.
+
 
 ## Use
 
@@ -246,7 +249,23 @@ db, err := sqlite.Open("app.db")
 - **`synchronous=FULL`**, SQLite's own setting: a commit is synced to the disk before the call returns. On macOS a sync does not make the drive write out its cache, which `_pragma=fullfsync(1)` does.
 - **A pool of up to 128 connections**, kept when idle and closed after 5 idle minutes. `database/sql` on its own keeps 2 and has no limit, so with more goroutines it closes and opens connections all the time, and a burst of requests opens a connection each, with a page cache of up to 2 MB each.
 
-`sql.Open("sqlite", "app.db")` opens the same database with the pool of `database/sql`. When a library opens the `*sql.DB` for you, `sqlite.OptimizePool(db)` gives it the pool of `Open`.
+The usual `database/sql` way opens the same database with the same settings:
+
+```go
+import (
+	"database/sql"
+
+	"github.com/liustack/sqlite"
+)
+
+db, err := sql.Open("sqlite", "app.db")
+if err != nil {
+	return err
+}
+err = sqlite.OptimizePool(db) // the pool above
+```
+
+Without `OptimizePool`, the pool is the one of `database/sql`. `OptimizePool` also connects once, so a name that cannot be opened fails there, as it does in `sqlite.Open`, which is these lines in one. When a library opens the `*sql.DB` for you, `sqlite.OptimizePool(db)` gives it the same pool.
 
 The name is a file, `:memory:` or a [SQLite URI](https://sqlite.org/uri.html). To choose otherwise, say so in the name: `_pragma=name(value)` runs a PRAGMA on every new connection (`file:app.db?_pragma=synchronous(NORMAL)`, or `_pragma=journal_mode(delete)` for a rollback journal), and `_txlock=deferred` starts transactions as SQLite does. What you set on `db` afterwards holds too: writes that come at the same time are committed together only when each has a connection, so a program with more than 128 goroutines writing at once writes more with a larger pool (`db.SetMaxOpenConns(256)` and `db.SetMaxIdleConns(256)`), at 2 MB more for each connection that reads. The rest is on [pkg.go.dev](https://pkg.go.dev/github.com/liustack/sqlite).
 
@@ -276,10 +295,14 @@ Full-text search ([FTS5](https://sqlite.org/fts5.html)), the spatial index ([R*T
 
 The driver registers as `sqlite`, as modernc.org/sqlite and glebarez/go-sqlite do, so a program that imports one of them as well panics at start.
 
+### Rules for the SQL a connection runs
+
+For SQL your program did not write, from an LLM, an agent or a user, open the file a second time with SQLite's own controls as options: `sqlite.WithLimit` (no `ATTACH`, for one), `sqlite.WithAuthorizer`, `sqlite.WithDefensive`, and `sqlite.WithInit` for your setup before they hold. They are SQLite's interfaces, and the driver promises nothing about security with them. [Running SQL from an LLM or a user](docs/guides/untrusted-sql.md) shows the setup, what each option does and costs, what SQLite leaves open, and what to put around it.
+
 ## What changes for you
 
 - **No C anywhere.** `CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build` from a Mac works, and the binary runs in a `scratch` image.
-- **Many writers stop waiting on each other.** When goroutines write at the same time, the driver runs their autocommit `INSERT`, `UPDATE` and `DELETE` statements as one transaction and commits once. Each call still gets its own error, `LastInsertId` and `RowsAffected`, and returns only after the commit, so nothing is less durable. When one statement fails so badly that SQLite rolls back the whole transaction (an IO error, `ON CONFLICT ROLLBACK`, a context that ends while it runs), the statements merged before it fail with `ABORT_ROLLBACK`, and none runs twice. Transactions you open yourself are never merged. [The rules](docs/group-commit.md)
+- **Many writers stop waiting on each other.** When goroutines write at the same time, the driver runs their autocommit `INSERT`, `UPDATE` and `DELETE` statements as one transaction and commits once. Each call still gets its own error, `LastInsertId` and `RowsAffected`, and returns only after the commit, so nothing is less durable. When one statement fails so badly that SQLite rolls back the whole transaction (an IO error, `ON CONFLICT ROLLBACK`, a context that ends while it runs), the statements merged before it fail with `ABORT_ROLLBACK`, and none runs twice. Transactions you open yourself are never merged. [The rules](docs/how-it-works/group-commit.md)
 - **Writers queue instead of failing with `database is locked`.** Inside the driver one connection of your program writes a file at a time, and the others queue for it, up to `busy_timeout`, instead of sleeping in SQLite's busy handler. A transaction that reads first and writes later can still fail when another wrote in between, which is why the driver starts a transaction with `BEGIN IMMEDIATE` unless `_txlock=deferred` says otherwise. Other processes still meet SQLite's own locks.
 - **Reads cost less.** A call into SQLite is a plain Go call, and on Go 1.27 scanning a number into your variable allocates nothing (a string costs one allocation, its own).
 - **Real-time backup is built in.** Every commit reaches S3, R2 or MinIO about a second later, from inside your program. See [Real-time backup to S3](#real-time-backup-to-s3).
@@ -290,7 +313,7 @@ The driver registers as `sqlite`, as modernc.org/sqlite and glebarez/go-sqlite d
 - **Safety comes first, speed second, memory third.** A change that is faster but could lose a write, return a wrong result or weaken a commit is not taken. Group commit keeps a SAVEPOINT around every merged statement for this reason, though it costs speed.
 - **The C is SQLite's, unchanged.** `engine/` holds the 3.54.1 amalgamation as released, checked against its hash (`engine/vendor.sh --verify`). The compile options sit in one file, each with its reason.
 - **The Go assembly is made, never written.** LLVM compiles the C, and a generator turns what LLVM writes into Go assembly. It stops on anything it has no rule for, and checks the linked binary. `make check-gen` fails when the checked-in assembly is not what the generator makes from `engine/` today.
-- **The numbers show where it loses.** The tables above keep the rows where another driver is faster, and [docs/benchmarks.md](docs/benchmarks.md) says how each run was taken and what else ran on the machine.
+- **The numbers show where it loses.** The tables above keep the rows where another driver is faster, and [docs/performance/benchmarks.md](docs/performance/benchmarks.md) says how each run was taken and what else ran on the machine.
 - **Every push is tested** on linux/amd64, linux/arm64, darwin/arm64, windows/amd64 and windows/arm64 (with the race detector, except on windows), with the sqlite3 shell writing the same database at the same time, and with processes killed while they write.
 
 ## Left out on purpose
@@ -304,23 +327,31 @@ The driver registers as `sqlite`, as modernc.org/sqlite and glebarez/go-sqlite d
 
 | Doc | Read it when |
 | :-- | :-- |
-| [Principles](docs/principles.md) | You want to know what the driver promises, what it cannot, and what it will not trade for speed |
-| [Benchmarks](docs/benchmarks.md) | You want the full numbers, or to run them on your machine |
-| [Architecture](docs/architecture.md) | You want to know how C becomes Go assembly, or how group commit works |
-| [database is locked](docs/database-is-locked.md) | A write got `database is locked`, or you want to know how to write transactions so that none does |
-| [Migrations without locked errors](docs/migrations.md) | You are about to change the schema or backfill data of a database a server is using, and want to know what holds the write lock and for how long |
-| [When one SQLite file can't keep up with your writes](docs/scaling.md) | Your writes are getting close to what one file takes, and you want to know what limits them and whether more files would help |
-| [A WAL that grows](docs/wal-growth.md) | The `-wal` file is large or keeps growing, or your program holds reads open for long |
-| [Group commit](docs/group-commit.md) | You want to know which concurrent writes merge, and what error each gets when one fails |
-| [Statement cache](docs/query-cache.md) | You want to know which statements the driver keeps for you, and why a kept one never reads something stale |
-| [Replication](docs/replication.md) | You want a copy of the database in S3, R2 or MinIO, or to restore one |
-| [A queue in the database](docs/queue.md) | You want emails and webhooks sent in the background, tried again when they fail, and none lost when the process dies |
-| [The queue beside RabbitMQ, BullMQ and honker](docs/queue-compared.md) | You want to know whether one table in the database is enough, with no RabbitMQ and no Redis |
-| [When every core is busy](docs/busy-cores.md) | A read or a write waits tens of milliseconds or more now and then, or you run on one core or two |
-| [The numbers of the driver](docs/stats.md) | You want a status page or metrics that show how the database is doing: commits, waits, errors, the WAL, memory, queues and the replica |
-| [Upstream](docs/upstream.md) | You want to know which SQLite it is, or how it moves to a new one |
+| [Overview](docs/start/overview.md) | You are new to the driver and want to know what it is, how to open a database and which doc to read first |
+| [Running SQLite in production: what this driver promises](docs/start/principles.md) | You want to know what the driver promises, what it cannot, and what it will not trade for speed |
+| [Go SQLite driver benchmarks: mattn, modernc, ncruces](docs/performance/benchmarks.md) | You want the full numbers, or to run them on your machine |
+| [SQLite vs PostgreSQL performance, measured from Go](docs/performance/postgres.md) | You are choosing between SQLite and PostgreSQL for a Go program and want to know which is faster for your workload |
+| [Pure Go SQLite without cgo: how this driver is built](docs/how-it-works/architecture.md) | You want to know how C becomes Go assembly, or how group commit works |
+| [database is locked](docs/guides/database-is-locked.md) | A write got `database is locked`, or you want to know how to write transactions so that none does |
+| [Migrations without locked errors](docs/guides/migrations.md) | You are about to change the schema or backfill data of a database a server is using, and want to know what holds the write lock and for how long |
+| [Open a SQLite database from the command line](docs/guides/shell.md) | You want to look at or fix the database of a running server, with sqlite3's commands, no "database is locked" and the replica kept |
+| [When one SQLite file can't keep up with your writes](docs/guides/scaling.md) | Your writes are getting close to what one file takes, and you want to know what limits them and whether more files would help |
+| [SQLite -wal file keeps growing: why, and how to keep it small](docs/guides/wal-growth.md) | The `-wal` file is large or keeps growing, or your program holds reads open for long |
+| [Concurrent writes to SQLite in Go: group commit](docs/how-it-works/group-commit.md) | You want to know which concurrent writes merge, and what error each gets when one fails |
+| [Statement cache](docs/how-it-works/query-cache.md) | You want to know which statements the driver keeps for you, and why a kept one never reads something stale |
+| [Back up SQLite to S3 or Cloudflare R2 from a Go program, and restore it](docs/backup/replication.md) | You want a copy of the database in S3, R2 or MinIO, or to restore one |
+| [A job queue in SQLite for Go: background jobs without Redis](docs/queue-and-changes/queue.md) | You want emails and webhooks sent in the background, tried again when they fail, and none lost when the process dies |
+| [The queue beside RabbitMQ, BullMQ and honker](docs/performance/queue-compared.md) | You want to know whether a queue in the database is enough, with no RabbitMQ and no Redis |
+| [Realtime updates and change notifications with SQLite](docs/queue-and-changes/realtime.md) | A page, a dashboard or a cache should change the moment a row is committed, also when another process or the sqlite3 shell wrote it |
+| [Keep a search index or cache in step with a table](docs/queue-and-changes/cdc.md) | Each committed change reaches your code, also from other processes and the sqlite3 shell, and none is lost while your program is down |
+| [Laravel for Go](docs/guides/laravel-go.md) | You build a Laravel for Go app on SQLite and want this driver and its queue in it |
+| [When every core is busy](docs/performance/busy-cores.md) | A read or a write waits tens of milliseconds or more now and then, or you run on one core or two |
+| [Running SQL from an LLM or a user](docs/guides/untrusted-sql.md) | Your program runs SQL that an LLM, an agent or a user wrote, or opens a file a user uploaded |
+| [Monitor SQLite in a Go program](docs/reference/stats.md) | You want a status page or metrics that show how the database is doing: commits, waits, errors, the WAL, memory, queues and the replica |
+| [Find the slow SQL queries in a Go SQLite program](docs/reference/sql-stats.md) | Your program is slow and you want to know which SQL makes it slow, and whether that SQL works or waits |
+| [Upstream](docs/reference/upstream.md) | You want to know which SQLite it is, or how it moves to a new one |
 | [Changelog](CHANGELOG.md) | You want to know what a release changed before you upgrade |
-| [Testing](docs/testing.md), [Commits](docs/commit.md) | You are about to change the code |
+| [Testing](docs/internals/testing.md), [Commits](docs/internals/commit.md) | You are about to change the code |
 
 ## Talk to us
 

@@ -2,6 +2,10 @@
 
 [English](./README.en-US.md) | **中文**
 
+
+[![Last Commit](https://img.shields.io/github/last-commit/tx7do/go-wind-toolkit?style=flat-square)](https://github.com/tx7do/go-wind-toolkit/commits/main)
+[![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](https://makeapullrequest.com)
+
 一个为 Go-Kratos 微服务生态打造的**一站式全能工具集**，包含脚手架、自动化代码生成、开发辅助、运维工具、命令行与可视化桌面客户端。
 
 ## 项目结构
@@ -152,27 +156,6 @@ watch 模式说明：
 - 只重建重启**受影响的服务**：变更位于某服务目录内只重启该服务；模块级共享代码变更重启全部
 - 500ms 防抖合并连续保存；**编译失败保持旧进程运行**，修复后下次保存自动重试
 - 停止时先 SIGTERM 优雅退出（5s 宽限后强杀）；`.proto` 变更只触发重启，需先 `gow api` 重新生成
-
-### 编译服务
-
-```shell
-# 编译全部服务到各服务 bin/ 目录
-gow build
-
-# 编译指定服务
-gow build admin user
-
-# 交叉编译(GOOS×GOARCH 全组合,产物带 _<goos>_<goarch> 后缀)
-gow build --os linux,windows --arch amd64,arm64
-
-# 注入版本号并产出精简二进制
-gow build --version v1.2.3 --strip --trimpath
-
-# 自定义 ldflags 与输出目录
-gow build -o ./dist --ldflags "-X main.commit=$(git rev-parse --short HEAD)"
-```
-
-`--version` 通过 `-ldflags "-X main.version=..."` 注入到各服务 `main` 包的 `version` 变量（脚手架模板默认生成该变量）。
 
 ### 查看版本
 
@@ -375,7 +358,7 @@ gow extract admin user -o role --yes
 
 - 一键创建 Kratos 标准项目
 - 一键添加多协议微服务（gRPC + REST）
-- 服务热重载运行与交叉编译（`gow run --watch` / `gow build`）
+- 服务热重载运行（`gow run --watch`）
 - 数据库驱动 CRUD 代码生成（proto、ORM、service、server、wire、config）
 - 自动生成 Ent / GORM 模型
 - ent schema 逆向导出 DDL（`gow migrate`，离线、免连库）

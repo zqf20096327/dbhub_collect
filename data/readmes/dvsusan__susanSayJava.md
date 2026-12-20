@@ -1,4 +1,4 @@
-# Java 面试八股文与企业级项目实战（持续更新）
+# Java面试八股文与企业级项目实战（持续更新）
 
 Java 后端面试题与项目实战合集：覆盖 Java 基础、JVM、并发编程、Spring、
 Spring Boot、Spring Cloud、MySQL、Redis、消息队列、分库分表、高并发、
@@ -8,6 +8,8 @@ Spring Boot、Spring Cloud、MySQL、Redis、消息队列、分库分表、高�
 
 - 📖 完整网站（题库 + 场景设计 + 项目源码）：https://www.susan.net.cn
 - 🚀 项目实战（14 个可写进简历的企业级Java+AI项目）：https://www.susan.net.cn/project/
+<img width="1258" height="895" alt="截屏2026-12-11 10 33 27" src="https://github.com/user-attachments/assets/5b313de0-e225-42f4-b0e6-68dc597d171e" />
+  
 - 🔥 企业智能知识库项目开源地址：https://github.com/dv-susan/knowledge-base-backend
 
 这里有面试八股文，面试真题，工作经验分享，踩坑日记，学习路线，还有个人成长经历等。
@@ -37,6 +39,9 @@ Spring Boot、Spring Cloud、MySQL、Redis、消息队列、分库分表、高�
 ![](https://pic.imgdb.cn/item/62c82558f54cd3f93756e811.png)
 
 ## AI相关
+- [为什么越来越多人用Orca？](https://mp.weixin.qq.com/s/zGpEqFR1DzDzEIrEbQC5xg)
+- [RAG准确率的常见优化方案有哪些?](https://mp.weixin.qq.com/s/OSYX7Ncug2aPFERLo3zCzw)
+- [RAG的10道高频面试题](https://mp.weixin.qq.com/s/dGU9ZTaynbdb4LzJYZlJTw)
 - [为什么越来越多人用Apache Tika？](https://mp.weixin.qq.com/s/fD4qlBFzOK6YJj1ONIPn6w)
 - [Claude Code 配上 DeepSeek V4，性价比炸了（附保姆级教程）](https://mp.weixin.qq.com/s/8BP540tiw42aEC6HBi1FsA)
 - [Claude Code 35个实用技巧，yyds](https://mp.weixin.qq.com/s/kdzzTL3yillDWHL3XlJP1w)
@@ -110,6 +115,7 @@ Spring Boot、Spring Cloud、MySQL、Redis、消息队列、分库分表、高�
 - [excel百万数据如何导入导出？](https://mp.weixin.qq.com/s/Jt7s-A0TGTtsYC9LvXR4cg)
 - [微信为什么使用SQLite保存聊天记录？](https://mp.weixin.qq.com/s/F1escFQHY6h2_3Z_6iwx7Q)
 - [为什么越来越多人用JD-hotkey？](https://mp.weixin.qq.com/s/Fez_OBpTqJYNnuu6EwQXiw)
+- [为什么越来越多人用Kong？](https://mp.weixin.qq.com/s/ObcXNEN-iNNIWN-r3FzlqQ)
 
 ## 分布式系列
 - [聊聊分布式锁](https://mp.weixin.qq.com/s/IDO6RPiOEXQBVIodZG_x3A)
@@ -127,7 +133,8 @@ Spring Boot、Spring Cloud、MySQL、Redis、消息队列、分库分表、高�
 - [实现web实时消息推送的7种方案](https://mp.weixin.qq.com/s/WaUreDLtRP1M5jlpFOtemg)   
 - [聊聊分布式ID](https://mp.weixin.qq.com/s/RAwEUeTA3xorYLt7EpjGhg)   
 - [学会这10种定时任务，我有点飘了](https://mp.weixin.qq.com/s/D98xFBCS5CSwSXQ22itQqA) 
-- [分库分表后，如何保证数据一致性？](https://mp.weixin.qq.com/s/7RdOJjRkOLK5VXkEsZJqQQ) 
+- [分库分表后，如何保证数据一致性？](https://mp.weixin.qq.com/s/7RdOJjRkOLK5VXkEsZJqQQ)
+- [微服务Token鉴权的7种方案](https://mp.weixin.qq.com/s/oPkgnz4xpinytPQyU6WCnw)
 
 ## 高可用系列
 - [搞懂异地多活，看这篇就够了](https://mp.weixin.qq.com/s/nAK1iv6w4gZaYaQlvL2kKw)
@@ -333,7 +340,8 @@ Spring Boot、Spring Cloud、MySQL、Redis、消息队列、分库分表、高�
 - [java中那些让你傻傻分不清楚的小细节](./docs/基础/java中那些让你傻傻分不清楚的小细节.md)   
 - [迷茫了，我们到底该不该用lombok？](./docs/基础/迷茫了，我们到底该不该用lombok？.md)   
 - [为什么网络 I/O 会被阻塞？](https://mp.weixin.qq.com/s/nUR6Xsg1SDRT2l1Iy4Mk-w)   
-- [聊聊Java中代码优化的30个小技巧](https://mp.weixin.qq.com/s/ZKY_9MZTs5Gav0vHphRZdg)   
+- [聊聊Java中代码优化的30个小技巧](https://mp.weixin.qq.com/s/ZKY_9MZTs5Gav0vHphRZdg)
+- [JDK8、JDK11、JDK17、JDK21、JDK25，到底该选哪个？](https://mp.weixin.qq.com/s/DzlK3RtoIFLWbXypBrldLQ)
 
 ## 网络
 - [断网了，还能ping通 127.0.0.1 吗？](https://mp.weixin.qq.com/s/xkJYc9rHRD5B7a5Js_0_xg)   

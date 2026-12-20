@@ -6,6 +6,8 @@
 
 **Local memory for AI coding agents. One binary, one SQLite file, and the agent doesn't have to remember to look things up.**
 
+On the public LongMemEval and LoCoMo benchmarks it ties or beats mnem and MemPalace, with the same model for all three ([the numbers](#measured)).
+
 <p align="center"><img src="assets/demo.gif" alt="Omoikane recalling a saved gotcha on a new session, and staying quiet when nothing is related" width="100%"></p>
 
 [Español](README.es.md)
@@ -22,6 +24,7 @@ Your agent learns things every session: a bug that only shows up on Windows, why
 - **From you alone to a whole company.** The same memory on all your computers and with teammates, through a git repository of yours, encrypted. Spaces keep each client's memories apart, and trades share what one stack teaches (Android, web, WordPress…) with every project of that stack.
 - **15 agents, one memory.** Claude Code, Codex, Gemini CLI, Cursor, Copilot, OpenCode and the rest; `omoi setup <agent>` gets each one ready. Two are tested by hand, the rest going by their documentation.
 - **From memory to team skill.** `omoi skill` turns a memory into a skill in the repository (`.agents/skills` and `.claude/skills`) that every agent loads, and tells when it fell behind the memory. In the web view it is one button, **Make skill**.
+- **Your second brain.** `omoi brain` opens it in the browser: the graph of everything with a memory beside it to read, follow its `[[links]]` and edit, its history kept. No Obsidian or other tool needed.
 - **See it as a graph.** The web view draws the whole memory on one map, like Obsidian: memories, projects, trades, tags, files and sites, filtered by kind or project and back in time. The files and sites come from what each memory says; no model guesses them.
 - **One binary, no server.** 10 MCP tools, SQLite built in, no Python, Node or Docker. It works offline, and on Windows just like on Linux and macOS.
 
@@ -36,7 +39,9 @@ In Claude Code (2.1.310 or newer), two commands and nothing else:
 
 Automatic updates come off. `omoi setup claude` and the one-line installers ask whether you want them (no answer leaves them off) and, if you say yes, turn on the plugin's update too; `omoi upgrade --on` turns them on any time. For the plugin's, if you only ran the two commands above: `/plugin` → **Marketplaces** → **drac** → **Enable auto-update** (Claude Code leaves it off for third-party marketplaces).
 
-On the first session the plugin downloads the `omoi` binary for your system from this repo's Releases (checking its SHA-256) into `~/.omoikane/bin`, then, in the background and once, the light embedding model (~150 MB); until it arrives, search works by words. The meaning model (EmbeddingGemma, ~450 MB) only comes when the memory passes 1,000 memories: Omoikane downloads it by itself then and says so. `omoi model semantic --on` brings it earlier, `--off` never. When the plugin updates, it fetches the matching binary. Prebuilt binaries: Windows x64, Linux x64/ARM64 (glibc 2.35 or newer), macOS Apple Silicon and Intel; anywhere else, `cargo install omoikane` and the plugin uses the `omoi` on your PATH (or set `OMOIKANE_BIN`). If you'd rather not run a binary you didn't build, do the same: `cargo install omoikane` builds it from the source published on crates.io.
+On the first session the plugin downloads the `omoi` binary for your system from this repo's Releases (checking its Ed25519 release signature and its SHA-256; nothing is installed if they don't match) into `~/.omoikane/bin`, then, in the background and once, the light embedding model (~150 MB); until it arrives, search works by words. The meaning model (EmbeddingGemma, ~450 MB) only comes when the memory passes 1,000 memories: Omoikane downloads it by itself then and says so. `omoi model semantic --on` brings it earlier, `--off` never. When the plugin updates, it fetches the matching binary. Prebuilt binaries: Windows x64, Linux x64/ARM64 (glibc 2.35 or newer), macOS Apple Silicon and Intel; anywhere else, `cargo install omoikane` and the plugin uses the `omoi` on your PATH (or set `OMOIKANE_BIN`). If you'd rather not run a binary you didn't build, do the same: `cargo install omoikane` builds it from the source published on crates.io.
+
+With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall), `cargo binstall omoikane` puts the Release binary in `~/.cargo/bin` in a few seconds, without compiling.
 
 **Without Claude Code**, or to use `omoi` from the terminal or another MCP client, install the binary with one line:
 
@@ -50,13 +55,13 @@ irm https://raw.githubusercontent.com/marcmayol/omoikane/master/install.ps1 | ie
 curl -fsSL https://raw.githubusercontent.com/marcmayol/omoikane/master/install.sh | sh
 ```
 
-Or `cargo install omoikane`. The installers also add the Claude Code plugin if Claude Code is there (`OMOIKANE_NO_SETUP=1` to skip it, `OMOIKANE_NO_MODEL=1` to skip the model).
+Or `cargo install omoikane`. The installers also add the Claude Code plugin if Claude Code is there (`OMOIKANE_NO_SETUP=1` to skip it, `OMOIKANE_NO_MODEL=1` to skip the model). They check the release's Ed25519 signature with OpenSSL 3 or Node and refuse to install if neither is available; `OMOIKANE_INSECURE_SKIP_SIGNATURE=1` installs anyway with the checksum alone, and says so.
 
 ## Stable since 1.0
 
 Throughout 1.x, the database, the sync line and the `omoi export` format don't change in any way that breaks things: a 1.3 and a 1.0 sync with each other, and a computer on 1.0 keeps and passes on what it doesn't understand from a newer version. The MCP tools and their parameters don't break either; things only get added. If something ever has to break, that will be 2.0, with a migration and a warning.
 
-Version 1.10.0, on crates.io and in the Releases, with CI on Windows, Linux and macOS. Used every day on Windows, Linux and macOS (Apple Silicon). How it works is in [docs/](docs/), what changes in each version in the [CHANGELOG](CHANGELOG.md), and where it's going in the [ROADMAP](ROADMAP.md).
+Version 1.22.1, on crates.io and in the Releases, with CI on Windows, Linux and macOS. Used every day on Windows, Linux and macOS (Apple Silicon). How it works is in [docs/](docs/), what changes in each version in the [CHANGELOG](CHANGELOG.md), and where it's going in the [ROADMAP](ROADMAP.md).
 
 ## Measured
 
@@ -71,6 +76,16 @@ With 137 real notes and questions written blind by another agent, never used for
 | embedding model ([potion-multilingual-128M](https://huggingface.co/minishlab/potion-multilingual-128M), int8) | opens in 2.7 ms; 13 MB per process |
 
 Full method and every number: [BENCHMARK.md](BENCHMARK.md). The public, reproducible benchmark (3,000 notes from open projects, 250 questions written blind) lives in [omoikane-bench](https://github.com/marcmayol/omoikane-bench).
+
+On public memory benchmarks, retrieval only (R@1 / R@5), next to mnem and MemPalace run on the same PC with the same model, EmbeddingGemma 300M:
+
+| | Omoikane, meaning model on | mnem / MemPalace |
+|---|---|---|
+| LongMemEval, 500 questions | 0.916 / 0.984 | 0.896 / 0.986 |
+| LoCoMo, 1,986, by turn | 0.716 / 0.925 | 0.672 / 0.915 |
+| LoCoMo, 1,986, by whole session | 0.582 / 0.850 | 0.425 / 0.754 |
+
+A tie on LongMemEval, ahead on LoCoMo (MemPalace's figures; mnem's differ by 0.001 at most). How it was measured, and their published numbers with MiniLM: [BENCHMARK.md](BENCHMARK.md).
 
 ## Documentation
 

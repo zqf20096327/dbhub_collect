@@ -4,7 +4,7 @@
   "commit_90d": 0,
   "rel_ver": "5.4",
   "rel_pub": "2023-09-29",
-  "rel_days": 1174,
+  "rel_days": 1178,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -30,11 +30,11 @@
   }
  },
  "synctv-org/synctv": {
-  "commit_7d": 14,
-  "commit_90d": 86,
+  "commit_7d": 40,
+  "commit_90d": 130,
   "rel_ver": "v1.0.19",
   "rel_pub": "2026-11-27",
-  "rel_days": 19,
+  "rel_days": 23,
   "rel_n90": 15,
   "rel_pre": false,
   "rel_none": false,
@@ -43,7 +43,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 7,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "Rust": 100,
    "Shell": 0,
@@ -53,8 +53,8 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
@@ -110,7 +110,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"4ca56ddb7b89b5c5af4d3f5f1592ef0b5fef6bf3c713efd147def4e27710ad79\"",
+   "release": "W/\"b34039e000eb8c2826e827052f36faf78ebbc2b936e4aa40c3c0fb27b626e27b\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -136,7 +136,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.13.0",
   "rel_pub": "2023-10-07",
-  "rel_days": 1169,
+  "rel_days": 1170,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -162,13 +162,13 @@
   "rel_dates": []
  },
  "feigeCode/navop": {
-  "commit_90d": 2328,
-  "commit_7d": 219,
-  "rel_ver": "v0.26.1",
-  "rel_pub": "2026-12-02",
-  "rel_days": 14,
+  "commit_90d": 1581,
+  "commit_7d": 73,
+  "rel_ver": "v0.29.0-beta.1",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
   "rel_n90": 30,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -182,13 +182,53 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v0.29.0-beta.1",
+    "d": "2026-12-19",
+    "n": "- The Home page gains a \"Columns\" connection layout (Miller columns): a fourth layout option in the toolbar, with Card still the default. It supports multi-level grouping, filtering and sorting, plus handling for ungrouped connections, empty groups and cyclic references. Clicking a connection shows a safe preview (credentials in MongoDB URIs are filtered); double-click or the preview button opens it; the chosen layout persists (#712).\n- New standalone headless MCP server `navop-server`: runs without GPUI or"
+   },
+   {
+    "t": "v0.28.2",
+    "d": "2026-12-17",
+    "n": "- Database views now offer \"View Definition\" and \"Copy DDL\": load the view SQL from the object tree context menu or object details, then inspect it in a read-only SQL tab or copy it directly. Built-in databases and external IPC drivers are supported."
+   },
+   {
+    "t": "v0.28.1",
+    "d": "2026-12-15",
+    "n": "- \"Truncate then import\" now runs inside the same import session, so a cancel or failure can undo the truncate; drivers that cannot truncate atomically (such as MySQL) refuse before executing anything unless partial commit is explicitly allowed, so you no longer end up with an emptied table and a failed import.\n- Fixed a false \"truncated\" report when an empty-data import failed to truncate the table in MySQL, and added regression coverage for import abort, cancellation and transaction rollback on real SQLit"
+   },
+   {
+    "t": "v0.28.1-beta.1",
+    "d": "2026-12-14",
+    "n": "- \"Truncate then import\" now runs inside the same import session, so a cancel or failure can undo the truncate; drivers that cannot truncate atomically (such as MySQL) refuse before executing anything unless partial commit is explicitly allowed, so you no longer end up with an emptied table and a failed import.\n- Fixed a false \"truncated\" report when an empty-data import failed to truncate the table in MySQL, and added regression coverage for import abort, cancellation and transaction rollback on real SQLit"
+   },
+   {
+    "t": "v0.28.0",
+    "d": "2026-12-09",
+    "n": "- The Run SQL File window now shows a read-only target row (connection / database / schema) and logs the target database as the first line; running from a schema node uses that node's metadata and no longer falls back to the connection default database.\n- Fixed Run SQL File from a schema node (e.g. `public`) executing against the connection default database: the target database and schema are now derived from node metadata, matching the SQL dump entry point."
+   },
+   {
+    "t": "v0.27.0",
+    "d": "2026-12-08",
+    "n": "- SQL schema export gains \"Overwrite existing tables\": each table is preceded by `DROP TABLE IF EXISTS ... CASCADE` so the schema script can be re-imported into a database that already has the objects.\n- Fixed closing a database leaving Navop's sessions open, which made DROP DATABASE fail with SQLSTATE 55006; closing a database now detaches and closes connections concurrently by database name.\n- Fixed shortcut rebinding breaking global shortcuts on the same key, buttons in the shortcuts settings firing as o"
+   },
+   {
+    "t": "v0.26.3",
+    "d": "2026-12-05",
+    "n": "### 更新内容\n\n- 终端交互与钥匙串：SSH 登录提示新增钥匙串自动填写，自动匹配失败时弹出 WindTerm 风格钥匙串选择浮窗；终端支持 Shift+方向键透传、鼠标报告模式下 Ctrl+Click 打开链接、多行粘贴框滚动。\n- 终端分屏：把终端标签页拖到另一个标签页即可合并为分屏，新增左右 / 上下分屏默认比例设置，以及 8 项可自定义的分屏快捷键。\n- 快捷键扩展：历史搜索（Ctrl+Alt+R）、逐词接受"
+   },
+   {
+    "t": "v0.26.2",
+    "d": "2026-12-04",
+    "n": "- Added foreign-key metadata for SQLite, SQL Server and Oracle, so dump ordering applies to those engines too; MySQL and PostgreSQL reuse their existing queries, and SQL Server now shares one SQL statement between DDL export and dependency lookup.\n- Fixed database tab restore failing after the startup lock is released: restore now waits for the lock before reconnecting tabs.\n- 修复 PostgreSQL 整库 / schema 转储后导入失败（`relation ... does not exist`，SQLSTATE 42P01）的问题：SQL 格式导"
+   },
    {
     "t": "v0.26.1",
     "d": "2026-12-02",
@@ -198,53 +238,21 @@
     "t": "v0.26.0",
     "d": "2026-12-01",
     "n": "- 修复表头列宽拖动时列宽在指针两侧来回抖动的问题（一次 40px 拖动会变成 80px），改为按拖动起点锚定宽度；Redis 值表同步修复。\n- Fixed table header column widths jittering back and forth around the pointer while dragging (a 40px drag used to move the column by 80px); the width is now anchored to the drag start, and the same fix is applied to Redis value tables."
-   },
-   {
-    "t": "v0.24.5",
-    "d": "2026-11-29",
-    "n": "### 更新内容\n\n- 远程文件协议新增 SCP 支持：连接可选 SCP（复用同一 SSH 连接，无需额外配置），远端不支持 scp 命令时整体退回该连接上的 SFTP 子系统并说明原因。\n- 终端快捷指令横条恢复为仅常驻展示置顶指令：v0.24.4 引入的「有分组就把全部指令平铺到底部」已回退，快捷指令弹层里的搜索、分组、编辑与全量管理保持不变。\n\n### 修复与优化\n\n- 修复终端命令栏折叠行在存在分组时"
-   },
-   {
-    "t": "v0.24.4",
-    "d": "2026-11-29",
-    "n": "- PostgreSQL routine lists no longer fetch each definition, so opening the \"Functions\" node on a large schema no longer hangs; schema comparison still pulls full definitions on demand (issue #33).\n- Fixed disabling image upload in an SSH terminal giving no feedback, so clipboard images no longer vanish silently (issue #529).\n- Connection forms can mark an environment, so production databases show a persistent hint in the SQL toolbar; \"ask for credentials on connect\" collects the username and password when t"
-   },
-   {
-    "t": "v0.24.3",
-    "d": "2026-11-27",
-    "n": "- The built-in Agent and MCP tool surfaces now follow each product's domain: Navop Shell lists only terminal, file and connection tools, Navop Data only database, cache and connection tools, while the full Navop keeps every tool.\n- The database \"current statement\" outline is off by default and can be enabled in settings."
-   },
-   {
-    "t": "v0.24.2",
-    "d": "2026-11-26",
-    "n": "- Database: single records can be viewed as JSON, with new F5 refresh and Ctrl+S save shortcuts.\n- Extension panels can now declare a dock placement in their manifest (left / right / bottom, right by default). The terminal and database sidebars follow it on first open, and manual drags take precedence afterwards. The database bottom panel spans the content width and its height can be dragged.\n- Sidebar expand state is now remembered per resource (terminal, database, notes, ...) and restored when you switch "
-   },
-   {
-    "t": "v0.24.1",
-    "d": "2026-11-25",
-    "n": "### 更新内容\n\n- 新增「监控」页：为已保存的 SSH 主机建立长连接采样，集中查看 CPU、内存、磁盘分区与网络实时状态，提供资源卡片、趋势图与 5 / 15 / 30 秒刷新间隔；支持搜索主机、重新连接并刷新全部监控，需要时自动应答 keyboard-interactive / TOTP 多轮认证。\n- 终端支持 OSC 9 / OSC 777 通知：CLI 的「需要审批」「已完成」提醒会以标签页提示点呈现，可选择系统通知时机（窗口未聚焦或"
-   },
-   {
-    "t": "v0.24.0",
-    "d": "2026-11-22",
-    "n": "- Jump host support now covers MFA / OTP: jump SFTP supports keyboard-interactive second-factor authentication, and the main SFTP connection, endpoints and transfer pool all prompt for it. Shared terminal sessions and database, Redis and MongoDB tunnels inherit jump host and proxy settings.\n- 跳板机体系补齐 MFA / OTP：跳板 SFTP 支持 keyboard-interactive 二次认证，SFTP 主连接、端点与传输连接池都会弹出交互认证；终端共享会话与数据库、Redis、MongoDB 隧道会继"
-   },
-   {
-    "t": "v0.23.4",
-    "d": "2026-11-18",
-    "n": "- The full product can read `one-hub.db` directly with the source master key, so migrating no longer needs a manual JSON export first.\n- 全量产品的 `one-hub.db` 支持用源环境主密钥解密直读，迁移前不必手动导出成 JSON。\n- 修复发消息后侧栏 AI 面板自动收起：数据库 / Redis / MongoDB 侧栏此前把所有面板事件都当成关闭处理，现在只认 Close 事件。\n- Fixed the sidebar AI panel collapsing right after you sent a message: the database / Redis / Mongo"
-   },
-   {
-    "t": "v0.23.3",
-    "d": "2026-11-16",
-    "n": "- Extensions can now appear in more than a tab: `contributes.panels` adds panels to the terminal or database sidebar (`terminal-sidebar` / `db-sidebar`, with `order` and `when`), and `commands[].handler.kind: \"nsh\"` opens an extension page straight from the database tree context menu — inside the database tab's own tab bar.\n- New `nativeModule(\"navop\")` host API: `App.open`, `Ui.notify`, `Terminal.{list,read,write,wait,exec,sshExec}` and `Db.{listConnections,openSession,execute,listDatabases,listSchemas,l"
    }
   ],
   "etag": {
-   "release": "W/\"9979ecc8c9346873d922a3dce99232ae11d988f9d6a3f974b092f462c964b1ff\"",
+   "release": "W/\"06444b1be42f51e48bd29a539c5551f977361b1920028def49b3d21cd4f57b53\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-19",
+   "2026-12-17",
+   "2026-12-15",
+   "2026-12-14",
+   "2026-12-09",
+   "2026-12-08",
+   "2026-12-05",
+   "2026-12-04",
    "2026-12-02",
    "2026-12-01",
    "2026-11-29",
@@ -266,15 +274,7 @@
    "2026-10-28",
    "2026-10-26",
    "2026-10-22",
-   "2026-10-22",
-   "2026-10-20",
-   "2026-10-19",
-   "2026-10-13",
-   "2026-10-13",
-   "2026-10-10",
-   "2026-10-06",
-   "2026-09-28",
-   "2026-09-28"
+   "2026-10-22"
   ]
  },
  "mymarilyn/clickhouse-driver": {
@@ -282,7 +282,7 @@
   "commit_7d": 0,
   "rel_ver": "0.2.11",
   "rel_pub": "2026-07-17",
-  "rel_days": 152,
+  "rel_days": 156,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -308,7 +308,7 @@
   "commit_7d": 0,
   "rel_ver": "2.10.3",
   "rel_pub": "2026-10-19",
-  "rel_days": 58,
+  "rel_days": 62,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -348,12 +348,12 @@
   }
  },
  "Cockpit-HQ/Cockpit": {
-  "commit_90d": 13,
+  "commit_90d": 10,
   "commit_7d": 0,
-  "rel_ver": "2.14.1",
-  "rel_pub": "2026-08-26",
-  "rel_days": 112,
-  "rel_n90": 0,
+  "rel_ver": "v2.14.2",
+  "rel_pub": "2026-12-08",
+  "rel_days": 12,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -369,20 +369,25 @@
    "CSS": 6,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
-   "security": "20261205"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "etag": {
-   "security": "W/\"622f43c9d5ac3b4c00dd73411ffffa62d31c07417ad06453fea56655e04d083b\"",
-   "release": "W/\"92101d2d7d168887cb37cf4d57b253d82c85c4c071c8cce04d534c277f056df4\""
+   "security": "W/\"fb6789ed3346c501d2401c10f0b376160b00eabbe00c63952e43379457c886e5\"",
+   "release": "W/\"22a360d5554cba9864d08fee44b6f9ca1bf8e67ef8fa470828d3d1b2edcf11a7\""
   },
   "rel_dates": [
-   "2026-08-26"
+   "2026-12-08"
   ],
   "rel_notes": [
+   {
+    "t": "v2.14.2",
+    "d": "2026-12-08",
+    "n": "- Spaces: remove `DotEnv` expansion from DB connection tests, require `mongodb://` URIs, and fix the `datastorage` pre-check\n- `.htaccess` & Docker: block PHP under `storage/`, SQLite WAL/SHM/journal and `.idx` files, trailing-path PHP execution, enable `mod_headers` (also in the Apache image), and add SVG/XML sandbox CSP, also for any other XML/HTML content type served from `storage/` (Apache & FrankenPHP)"
+   },
    {
     "t": "2.14.1",
     "d": "2026-08-26",
@@ -395,7 +400,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.0",
   "rel_pub": "2020-09-10",
-  "rel_days": 2288,
+  "rel_days": 2292,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -415,7 +420,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.3.0",
   "rel_pub": "2025-03-13",
-  "rel_days": 643,
+  "rel_days": 647,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -466,7 +471,7 @@
   "commit_7d": 0,
   "rel_ver": "3.1.8",
   "rel_pub": "2021-07-01",
-  "rel_days": 1994,
+  "rel_days": 1998,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -509,7 +514,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.0.1",
   "rel_pub": "2024-12-11",
-  "rel_days": 735,
+  "rel_days": 739,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -546,8 +551,8 @@
   "commit_7d": 102,
   "rel_ver": "v0.16.2",
   "rel_pub": "2026-12-06",
-  "rel_days": 10,
-  "rel_n90": 9,
+  "rel_days": 14,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -667,12 +672,12 @@
   "enriched_at": "20260927"
  },
  "ilbertt/bun-sqlgen": {
-  "commit_90d": 26,
-  "commit_7d": 0,
-  "rel_ver": "v0.7.0",
-  "rel_pub": "2026-10-14",
-  "rel_days": 63,
-  "rel_n90": 7,
+  "commit_90d": 12,
+  "commit_7d": 4,
+  "rel_ver": "v0.7.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -683,18 +688,43 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261027",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261027",
-   "release": "20261027"
-  }
+   "commit": "20261220",
+   "release": "20261220"
+  },
+  "etag": {
+   "release": "W/\"f1955302280781bed2de09c1dbdddc30a3f1af4aeb00b0572fc4d28ba6db0e24\""
+  },
+  "rel_dates": [
+   "2026-12-17",
+   "2026-10-14",
+   "2026-10-01"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.7.1",
+    "d": "2026-12-17",
+    "n": "## [0.7.1] - 2026-12-17\n\n### 🐛 Bug Fixes\n\n- _(release)_ Reject a non-increasing version (#55)"
+   },
+   {
+    "t": "v0.7.0",
+    "d": "2026-10-14",
+    "n": "## [0.7.0] - 2026-10-14\n\n### 🚀 Features\n\n- [**breaking**] Allow filtering generated PostgreSQL schema exports (#50)\n\n### 📚 Documentation\n\n- *(examples)* Demonstrate all check flags (#47)\n\n### ⚙️ Miscellaneous Tasks\n\n- Read Bun version from package.json (#46)"
+   },
+   {
+    "t": "v0.6.3",
+    "d": "2026-10-01",
+    "n": "## [0.6.3] - 2026-10-01\n\n### 🚜 Refactor\n\n- *(examples)* Pass a literal connection string to new SQL (#41)\n- *(examples)* Keep basic minimal, move the rest to advanced (#40)\n- *(examples)* Rename simple to basic (#42)\n\n### 📦 Build & Dependencies\n\n- Upgrade to bun 1.4.2 (#38)\n\n### ⚙️ Miscellaneous Tasks\n\n- Remove CLAUDE.md symlink and clarify PR guidance (#43)"
+   }
+  ]
  },
  "babashka/babashka-sql-pods": {
   "commit_90d": 1,
   "commit_7d": 0,
   "rel_ver": "v0.1.6",
   "rel_pub": "2026-04-02",
-  "rel_days": 258,
+  "rel_days": 262,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -797,7 +827,7 @@
  "macbre/index-digest": {
   "rel_ver": "v1.7.0",
   "rel_pub": "2025-05-23",
-  "rel_days": 572,
+  "rel_days": 576,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -817,7 +847,7 @@
  "interference-project/interference": {
   "rel_ver": "2020.1.1",
   "rel_pub": "2020-03-05",
-  "rel_days": 2477,
+  "rel_days": 2481,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -864,7 +894,7 @@
  "fabianfiorotto/quick-query": {
   "rel_ver": "v1.3.3",
   "rel_pub": "2024-09-30",
-  "rel_days": 807,
+  "rel_days": 811,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -882,7 +912,7 @@
  "mujib77/cosmo": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-06-15",
-  "rel_days": 184,
+  "rel_days": 188,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -899,7 +929,7 @@
  "clarisma/geodesk-py": {
   "rel_ver": "v2.2.5",
   "rel_pub": "2026-09-16",
-  "rel_days": 91,
+  "rel_days": 95,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -963,7 +993,7 @@
  "zorantica/plsql-word": {
   "rel_ver": "v2.4",
   "rel_pub": "2024-12-13",
-  "rel_days": 733,
+  "rel_days": 737,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1006,7 +1036,7 @@
  "dux-web/DuxCMS3": {
   "rel_ver": "3.1.3",
   "rel_pub": "2019-04-12",
-  "rel_days": 2805,
+  "rel_days": 2809,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1101,7 +1131,7 @@
  "leapfrogtechnology/sync-db": {
   "rel_ver": "v2.3.1",
   "rel_pub": "2026-06-26",
-  "rel_days": 173,
+  "rel_days": 177,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1268,7 +1298,7 @@
  "nicolay-r/bulk-chain": {
   "rel_ver": "1.3.0",
   "rel_pub": "2026-08-30",
-  "rel_days": 108,
+  "rel_days": 112,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1401,7 +1431,7 @@
  "XilinJia/Life-Dots": {
   "rel_ver": "2.2.3",
   "rel_pub": "2023-07-30",
-  "rel_days": 1235,
+  "rel_days": 1239,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1433,7 +1463,7 @@
  "mehmetdemircs/RepoSpend": {
   "rel_ver": "v0.1.4",
   "rel_pub": "2026-09-24",
-  "rel_days": 83,
+  "rel_days": 87,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1468,7 +1498,7 @@
  "Dabji/Veterinaria": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-04-04",
-  "rel_days": 256,
+  "rel_days": 260,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1528,7 +1558,7 @@
  "matei-tm/f-orm-m8-sqlite": {
   "rel_ver": "v0.7.1",
   "rel_pub": "2020-04-17",
-  "rel_days": 2434,
+  "rel_days": 2438,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1564,7 +1594,7 @@
  "kylemclaren/jevql": {
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-09-18",
-  "rel_days": 89,
+  "rel_days": 93,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1657,7 +1687,7 @@
  "mfscpayload-690/lintd": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-04-24",
-  "rel_days": 236,
+  "rel_days": 240,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1845,7 +1875,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.5",
   "rel_pub": "2026-01-31",
-  "rel_days": 319,
+  "rel_days": 323,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1869,7 +1899,7 @@
  "jrhy/s3db": {
   "rel_ver": "v0.1.66",
   "rel_pub": "2025-04-22",
-  "rel_days": 603,
+  "rel_days": 607,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1934,7 +1964,7 @@
  "gkdr/axc": {
   "rel_ver": "v0.3.7",
   "rel_pub": "2022-01-29",
-  "rel_days": 1782,
+  "rel_days": 1786,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2259,7 +2289,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.3",
   "rel_pub": "2021-07-27",
-  "rel_days": 1971,
+  "rel_days": 1972,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2392,7 +2422,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.6",
   "rel_pub": "2026-05-08",
-  "rel_days": 225,
+  "rel_days": 226,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2891,7 +2921,7 @@
  "hsuanshao/TeamAgentMemory": {
   "rel_ver": "v0.5.1",
   "rel_pub": "2026-10-28",
-  "rel_days": 49,
+  "rel_days": 53,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2947,7 +2977,7 @@
  "itsgoharrehman/learnza": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-11-03",
-  "rel_days": 43,
+  "rel_days": 47,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3090,7 +3120,7 @@
   },
   "rel_ver": "v1786263223926",
   "rel_pub": "2026-08-09",
-  "rel_days": 129,
+  "rel_days": 133,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3121,7 +3151,7 @@
   },
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 3,
+  "rel_days": 26,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3168,7 +3198,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-12-03",
-  "rel_days": 16,
+  "rel_days": 17,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3232,5 +3262,266 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "bruno-gelb/pylibsql-community": {
+  "etag": {
+   "release": "W/\"717a6edabcc554edd9b693905e5062fd4310187eeaf5cbe95fc49c75036c90b3\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 8,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-12",
+   "2026-12-12",
+   "2026-12-12",
+   "2026-12-11",
+   "2026-12-11"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.4.0",
+    "d": "2026-12-12",
+    "n": "- An async SQLAlchemy dialect: `create_async_engine(\"sqlite+aiolibsql://...\")`, on `aconnect()`, for `AsyncSession`, SQLModel and Alembic's `async` template. Local files work through `aiosqlite`, if it is installed."
+   },
+   {
+    "t": "v0.3.0",
+    "d": "2026-12-12",
+    "n": "Python 3.12 and 3.13, not only 3.14 and newer.\n\n### Added\n\n- Python 3.12 and 3.13 are supported. A sequence for named placeholders works there with a `DeprecationWarning`, as in their `sqlite3`; since 3.14 it is a `ProgrammingError`.\n\n**Full changelog:** https://github.com/bruno-gelb/pylibsql-community/compare/v0.2.1...v0.3.0"
+   },
+   {
+    "t": "v0.2.1",
+    "d": "2026-12-12",
+    "n": "SQLAlchemy connects with a read-only token.\n\n### Fixed\n\n- The SQLAlchemy dialect connects with a read-only token when the URL has `mode=ro`: on such a connection it no longer runs `PRAGMA foreign_keys = OFF`, which the server refuses to the token. Without `mode=ro`, a read-only token is still refused on connect.\n- The dialect no longer asks a server for `PRAGMA read_uncommitted`: the isolation level there is always `SERIALIZABLE`.\n\n**Full changelog:** https://github.com/bruno-gelb/pylibsql-community/compare"
+   },
+   {
+    "t": "v0.2.0",
+    "d": "2026-12-11",
+    "n": "- `sqlite_version` and `sqlite_version_info`, `sqlite3`'s, for code that reads them from the driver module.\nThe SQLAlchemy dialect: SQLAlchemy, SQLModel and Alembic apps move to a libSQL server by changing the URL.\n- A SQLAlchemy dialect, `sqlite+libsql://` (the `sqlalchemy` extra): `secure` and `authToken` from the URL, a `QueuePool`, the server's SQLite version, no Python `regexp` and `floor` on a server.\n- The dialect turns foreign keys off, as SQLite has them (the server turns them on), so Alembic's bat"
+   },
+   {
+    "t": "v0.1.0",
+    "d": "2026-12-11",
+    "n": "- `connect()`: a libSQL server URL (`libsql://`, `https://`, `http://`, `wss://`, `ws://`) talks Hrana 3 over HTTP; anything else opens stdlib `sqlite3` with the same arguments.\n- A `sqlite3`-compatible connection and cursor: `execute`, `executemany` (one round trip), `executescript`, `fetch*`, iteration, `description`, `rowcount`, `lastrowid`, `arraysize`; qmark, numbered and named parameters, `sqlite3` adapters and `__conform__`, `text_factory`, `row_factory` and `Row`.\n- The transaction modes of `sqlite3"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "adi839/resonance": {
+  "etag": {
+   "release": "W/\"a17a2d4b862feb6768b98dde7384d255d69aa35d6fa1eb4de626014f4c5a45e8\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.10.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
+  "rel_n90": 15,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-19",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-14",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-11",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-10"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.10.0",
+    "d": "2026-12-19",
+    "n": "## Download and install\nDownload **Resonance-Setup-1.10.0.exe** below and run it. Resonance 1.6.0 and newer update themselves from GitHub; older versions need this installer once.\n\n## New\n- **Headphone buttons.** Play/pause, next and previous on your headphones control Resonance (Windows sends them on its own). Settings → Desktop now shows the **last button received**, so you can check a press arrived.\n- **Headset with one button** (off by default). Headsets that send only play/pause for every press: pres"
+   },
+   {
+    "t": "v1.9.2",
+    "d": "2026-12-16",
+    "n": "- Checked by hand on the build machine's real devices at -60 dB with three outputs: removing one left the other streams running (same stream, no restart), bringing it back opened only that one, and sound reached every stream."
+   },
+   {
+    "t": "v1.9.1",
+    "d": "2026-12-16",
+    "n": "- Checked by hand on the real devices of the build machine at -60 dB: sound arrives on both streams.\nSHA-256 of `Resonance-Setup-1.9.1.exe`: `37f3c66e4f4e27c81fe6a365aa3adbeb2d8f1c3fef57d9327ca912757472409a`"
+   },
+   {
+    "t": "v1.9.0",
+    "d": "2026-12-16",
+    "n": "- Checked by hand on the real devices of the build machine at -60 dB: sound arrives on both streams."
+   },
+   {
+    "t": "v1.8.0",
+    "d": "2026-12-14",
+    "n": "Resonance 1.8.0 adds **YouTube** to Listen online, next to YouTube Music and Spotify: just the videos, free with their ads, and full screen.\r\n\r\n## Download and install\r\nOn 1.6.0 or 1.7.0, Resonance updates itself: it downloads 1.8.0 in the background and installs it when you close the app (or right away with **Restart now** in Settings → Updates).\r\nOn an earlier version, download **Resonance-Setup-1.8.0.exe** below and run it (Windows 10 or 11, 64-bit; installs for your user, no admin rights needed). Your"
+   },
+   {
+    "t": "v1.7.0",
+    "d": "2026-12-13",
+    "n": "Resonance 1.7.0 adds **Get this song** to Listen online: keep a song you heard in a playlist, then find a free download or a store that sells it.\n\n## Download and install\nOn 1.6.0, Resonance updates itself: it downloads 1.7.0 in the background and installs it when you close the app (or right away with **Restart now** in Settings → Updates).\nOn an earlier version, download **Resonance-Setup-1.7.0.exe** below and run it (Windows 10 or 11, 64-bit; installs for your user, no admin rights needed). Your library"
+   },
+   {
+    "t": "v1.6.0",
+    "d": "2026-12-13",
+    "n": "Resonance 1.6.0 **updates itself**: new versions come from this page, download in the background and install when you close the app.\n\n## Download and install\nDownload **Resonance-Setup-1.6.0.exe** below and run it (Windows 10 or 11, 64-bit; installs for your user, no admin rights needed).\nThe installer isn't code-signed, so Windows SmartScreen may say *\"Windows protected your PC\"*: click **More info → Run anyway**.\nAlready on an earlier version? Just run it: your library, history, likes, playlists and set"
+   },
+   {
+    "t": "v1.5.0",
+    "d": "2026-12-13",
+    "n": "Resonance 1.5.0 trims **Listen online** to **just the songs**: no more full web page in the panel.\n\n## Download and install\nDownload **Resonance-Setup-1.5.0.exe** below and run it (Windows 10 or 11, 64-bit; installs for your user, no admin rights needed).\nThe installer isn't code-signed, so Windows SmartScreen may say *\"Windows protected your PC\"*: click **More info → Run anyway**.\nAlready on an earlier version? Just run it: your library, history, likes, playlists and settings are kept.\n\n## New in 1.5\n###"
+   },
+   {
+    "t": "v1.4.0",
+    "d": "2026-12-13",
+    "n": "Resonance 1.4.0 adds a **YouTube Music / Spotify switch** to Listen online: search either service from the same panel.\n\n## Download and install\nDownload **Resonance-Setup-1.4.0.exe** below and run it (Windows 10 or 11, 64-bit; installs for your user, no admin rights needed).\nThe installer isn't code-signed, so Windows SmartScreen may say *\"Windows protected your PC\"*: click **More info → Run anyway**.\nAlready on an earlier version? Just run it: your library, history, likes, playlists and settings are kept"
+   },
+   {
+    "t": "v1.3.0",
+    "d": "2026-12-13",
+    "n": "Resonance 1.3.0 adds **Listen online**, to find and play any song from YouTube Music's own pages in a panel beside your library, and **playlists that follow a folder**.\n\n## Download and install\nDownload **Resonance-Setup-1.3.0.exe** below and run it (Windows 10 or 11, 64-bit; installs for your user, no admin rights needed).\nThe installer isn't code-signed, so Windows SmartScreen may say *\"Windows protected your PC\"*: click **More info → Run anyway**.\nAlready on an earlier version? Just run it: your librar"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "TypeScript": 87,
+   "JavaScript": 12,
+   "CSS": 1,
+   "PowerShell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "hkedia08/tradegate": {
+  "etag": {
+   "release": "W/\"5ce3a28f356c0125ff5fbcca9680257fd799c613a8c1ff507fcf78ed2c24d382\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 4,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-16",
+   "2026-12-13",
+   "2026-12-05"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.3.0",
+    "d": "2026-12-16",
+    "n": "### Highlights\r\n- **Multi-Agent Governance (`policy.yaml` + `DefaultRiskEngine`):** Per-agent roles (`allowed_sides`, `max_session_notional`, `max_order_notional`, `human_review_notional`, symbol allow/block lists) with exact Decimal file loading, durable `RiskState` accounting, `agent_id` SHA-256 audit attribution, and `get_agent_status` MCP tool.\r\n- **In-Browser Order Risk Preflight & Agent Simulator:** Local rules + optional on-device/server AI goal drafting, exact decimal precision, and session budget m"
+   },
+   {
+    "t": "v0.2.0",
+    "d": "2026-12-13",
+    "n": "## What's New in tradegate-firewall 0.2.0 (v3.2)\r\n\r\n- Universal 1-line MCP safety proxy (`tradegate.proxy`) with YAML risk presets (`tradegate.presets`)\r\n- Human-in-the-loop (HITL) approval gate & Chaos Agent Arena\r\n- Focused 2-CTA hero UI & 1-click `pip install` copy pill\r\n- Always-warm Azure Container Apps demo: https://tradegate.whitebeach-f6053e4d.centralindia.azurecontainerapps.io"
+   },
+   {
+    "t": "v0.1.0",
+    "d": "2026-12-05",
+    "n": "Initial public release of **TradeGate** (`tradegate-firewall`) — a deterministic pre-trade execution firewall, latching kill switch, and SHA-256 hash-chained audit log for AI trading agents (paper & sandbox only).\n- Local SQLite & Alpaca Paper adapters + HTTPS Slack/Discord/Telegram webhook alerts"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 71,
+   "JavaScript": 19,
+   "CSS": 6,
+   "HTML": 4,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Wujiamu/PlainFolio": {
+  "etag": {
+   "release": "W/\"17e8b1bec13c92c9b3835d41bd05c94bd3afbfecd8b5d45c87e0c9c7f957bc33\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.1.1",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-14",
+   "2026-11-30"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.1.1",
+    "d": "2026-12-14",
+    "n": "## PlainFolio（素章）v0.1.1\n\n面向中国执业律师的本地离线案件材料工作台。本次 `v0.1.1` 在 `v0.1.0` 基础上推出核心阅卷核对、统一待复核收件箱、二期横向可视化与多项办案效率及稳定性提升。\n\n### 核心新增与演进\n\n- **统一 Agent 待复核收件箱**（#2）：聚合标注、分析、办案进度、主体关系图、证据目录、诉请金额 6 类待确认提案，采用紧凑列表 + 右侧原文对照预览与真分页，支持跨案防"
+   },
+   {
+    "t": "v0.1.0",
+    "d": "2026-11-30",
+    "n": "**Full Changelog**: https://github.com/Wujiamu/PlainFolio/commits/v0.1.0"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 62,
+   "TypeScript": 36,
+   "CSS": 1,
+   "Shell": 1,
+   "Inno Setup": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

@@ -22,7 +22,7 @@ Dark theme, the phone layout, and a public page.
 
 - **Single user, no external services.** SQLite in WAL mode, a static musl binary and a distroless image. Each budget is enforced in CI:
   - image ≤ 12 MiB compressed;
-  - ≤ 25 MiB idle memory;
+  - ≤ 30 MiB peak memory while fetching 120 feeds, extracting full text and signing in;
   - ≤ 300 ms cold start.
 - **Safe fetching.** Every outbound request goes through one HTTP client, `safehttp`:
   - each connection's IP is checked against SSRF and DNS rebinding;
@@ -32,6 +32,7 @@ Dark theme, the phone layout, and a public page.
   Feed HTML is sanitised with an allowlist, and the app runs under a strict CSP.
 - **Named proxies.** HTTP, HTTPS, SOCKS5 and SOCKS5h. Set one global default and override it per feed. If a proxy is down, the fetch fails; it **never falls back to a direct connection**.
 - **GitHub repositories as feeds.** Type `owner/repo` to follow its Releases, Commits or Tags. An optional read-only token backfills history and tracks renames.
+- **Full-text extraction.** Many feeds only carry a summary. Fetch the full article from its own page with one click, or turn on automatic extraction per feed. The text is sanitised like any feed HTML and kept next to the feed's own content. It goes through `safehttp` and the feed's own network route.
 - **Public page.** Pick feeds or folders and publish them at `/p/<slug>`:
   - a read-only web page with no JavaScript, where each article opens on a page of its own with previous / next links;
   - RSS, Atom and JSON Feed, plus optional OPML.
@@ -240,13 +241,13 @@ Environment variables (all prefixed `NANORSS_`):
 | `DATA_DIR` | `/data` | Data directory |
 | `KEK_FILE` | `/run/secrets/nanorss_kek` | 32-byte KEK (raw bytes or base64) |
 | `TRUSTED_PROXIES` | empty | Reverse-proxy CIDRs whose `X-Forwarded-For` is trusted, comma separated |
-| `PASSWORD_HASH` | `standard` | Password hashing cost (Argon2id): `standard` needs 19 MiB for a moment at each login, `strong` 64 MiB and more CPU time. A change applies at the next login |
-| `FETCH_CONCURRENCY` / `FETCH_PER_HOST` | `8` / `2` | Global / per-host fetch concurrency |
+| `PASSWORD_HASH` | `standard` | Password hashing cost (Argon2id): `standard` needs 7 MiB for a moment at each login (OWASP's m=7 MiB, t=5), `strong` 64 MiB and more CPU time. A change applies at the next login |
+| `FETCH_CONCURRENCY` / `FETCH_PER_HOST` | `4` / `2` | Global / per-host fetch concurrency |
 | `FETCH_TIMEOUT` | `20s` | Per-request timeout |
 | `FETCH_MAX_BODY` | `15MiB` | Maximum decompressed body |
 | `FETCH_ALLOW_CIDRS` | empty | Private ranges you allow fetching from (all private targets are refused by default) |
 | `FETCH_ALLOW_PORTS` | empty | Target ports allowed in addition to 80/443 |
-| `LOG` / `LOG_FORMAT` | `info` / `text` | Log filter and format (`text` / `json`) |
+| `LOG` / `LOG_FORMAT` | `info` / `text` | Log filter and format (`text` / `json`); `html5ever=error` is appended unless the filter names `html5ever` |
 
 Everything else lives in the web UI under **Settings → General**: default proxy, polling interval, retention, shortcuts, theme and language.
 
@@ -340,7 +341,7 @@ flowchart LR
   gate -- "tag vX.Y.Z" --> ghrel["GitHub Release: binaries, checksums, bilingual notes"]
 ```
 
-Pull requests build with a faster link profile. `master` and tags build the fully optimised release binary. A separate workflow runs CodeQL code scanning on pull requests, `master` and weekly.
+A separate workflow runs CodeQL code scanning on pull requests, `master` and weekly.
 
 Stack: Rust (axum · rusqlite · reqwest · ammonia · feed-rs) and a Svelte 5 SPA (Vite · TypeScript). Read [`CONTRIBUTING.md`](CONTRIBUTING.md) (workflow, tests, releases) and [`AGENTS.md`](AGENTS.md) before contributing; the test strategy is in [`docs/testing.md`](docs/testing.md). Report vulnerabilities privately as described in [`SECURITY.md`](SECURITY.md). Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
 

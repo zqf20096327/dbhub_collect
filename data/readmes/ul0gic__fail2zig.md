@@ -21,12 +21,17 @@ runtime; journal and legacy firewall backends still use their documented host to
 
 ## Quick start
 
-```bash
-# Inspect the installer before running it as root.
-curl -fsSL https://github.com/ul0gic/fail2zig/raw/main/scripts/install.sh | less
+For an existing installation, follow the [upgrade guide](docs/guides/upgrading.md).
+From v0.4.7 through v0.4.13, upgrade to v0.4.14 and start it before
+installing the latest release. Versions before v0.4.7 require a fresh state.
 
-# Install the latest release. The installer verifies downloaded assets and does not start the service.
-curl -fsSL https://github.com/ul0gic/fail2zig/raw/main/scripts/install.sh | sudo bash
+```bash
+# Download the installer once and read it.
+curl -fsSLO https://github.com/ul0gic/fail2zig/raw/main/scripts/install.sh
+less install.sh
+
+# Run the copy you read. It installs the latest release, verifies downloaded assets and does not start the service.
+sudo bash install.sh
 
 # Review /etc/fail2zig/config.toml, then validate and start protection.
 sudo fail2zig --validate-config --config /etc/fail2zig/config.toml
@@ -35,12 +40,9 @@ sudo fail2zig status
 ```
 
 The installer creates a dedicated `fail2zig` service account, preserves existing
-configuration and installs the unit, man pages and example config. For a dry run,
-manual installation, source build or upgrade, see
-[installation and upgrades](docs/operations/installation.md). The latest release
-is recommended; **v0.4.7 is the minimum supported upgrade source**. States last
-written by older releases are not an upgrade path; upgrade them through v0.4.7 first,
-or start them from a fresh state.
+configuration and installs the unit, man pages and example config. See the
+[installation guide](docs/operations/installation.md) for dry runs, manual
+installation and source builds.
 
 ## Why fail2zig
 
@@ -56,7 +58,7 @@ or start them from a fresh state.
   explicitly chooses `on_no_backend = "log-only"`.
 - **Operator visibility.** `status`, `stats`, `jails`, `list`, `history` and the read-only
   `firewall show` command expose protection and its last sampled firewall
-  observation. Optional loopback HTTP serves metrics, health and events.
+  observation. Optional loopback HTTP serves Prometheus metrics, redacted status and health; it has no event stream.
 - **Controlled migration.** The fail2ban importer reports unsupported settings;
   the supported migration workflow plans and validates an offline state projection
   before journaled cutover. Exact fail2ban compatibility is not promised.
@@ -79,7 +81,6 @@ remain accessible under that service identity.
 firewall = "auto"
 
 [defaults]
-bantime = "10m"
 findtime = "10m"
 maxretry = 5
 
@@ -97,8 +98,30 @@ duration after the address; its period starts when the entry is first applied, i
 stored in the state file, and runs out once, across reloads and restarts. `ignoretime`
 gives undated exclusions a default life. `ignoreself` (on by default) excludes the
 host's own addresses, re-read at start and at every reload.
-`bantime_increment_decay` (default 30 days) resets a returning offender's escalation
-after a long quiet, and `log_format = "json"` writes one JSON object per log line.
+
+fail2zig holds two kinds of ban. An **active ban** is temporary and lasts at
+most seven days. A **standing ban** is permanent: it has no end and stays until
+you release it.
+
+Strikes count across jails for each address. The first three detection bans
+last 1 hour, 1 day and 7 days. A new detection advances the strike count
+if it qualifies within 30 days after the previous ban ends. The fourth
+strike triggers a standing ban if there is room. If standing protection
+is full or unavailable, fail2zig applies another 7-day active ban and
+reports why. These durations are fixed.
+
+The daemon holds up to 16,384 active bans and, separately, 1,048,576 standing
+entries by default (`standing_ceiling`). See the
+[strike ladder](docs/reference/cli-fail2zig-client.md#active-bans-standing-bans-and-strikes).
+Use `sudo fail2zig ban 203.0.113.7 --permanent` to add a standing ban
+manually and `sudo fail2zig release 203.0.113.7` to end it. To see which active
+and standing bans cover an IP, use [`fail2zig lookup`](docs/reference/cli-fail2zig-client.md#look-up-an-ip-address).
+
+`sudo fail2zig blocklist load <file> --name <name>` loads a file of addresses
+and networks as a [standing list](docs/reference/cli-fail2zig-client.md#blocklists).
+`sudo fail2zig activity` shows the bans placed over the last hour, day, week and
+30 days, by jail, and how long they took to reach the kernel; see
+[ban activity](docs/reference/cli-fail2zig-client.md#ban-activity-and-export).
 
 `firewall = "auto"` selects a usable backend on first installation and retains
 the recorded backend thereafter. Changing the backend or its network namespace
@@ -114,14 +137,13 @@ intent. `jails` reports that configured mode separately from observed protection
 per-jail kernel verification. The older `banaction` setting remains accepted as a
 deprecated compatibility input.
 
-Every ban shows its origin, `detection`, `manual` or `config`, in `list`, `history`
-and `firewall show`; `list --origin manual` shows one origin only. `reload` adds and
-removes jails live: a removed jail's bans are lifted at once and its history is kept.
+`reload` can add and remove jails while the daemon runs. When you remove
+a jail, the reload can succeed before fail2zig finishes
+[retiring its bans](docs/architecture.md#reload-and-jail-retirement).
+The daemon removes the jail's active bans and configured standing bans.
+Standing bans from detections and the jail's history survive. Another ban
+can keep the same address blocked.
 
-`list --sort` orders returned rows by numeric IP address (IPv4 before IPv6), then
-prefix length, host before an explicit equal-width network, jail name and original
-row position. IPv4-mapped IPv6 stays IPv6; duplicate rows are retained. Without the
-flag the existing order is retained.
 `stats` reports one retained worker snapshot. Its ages and knowledge state make
 staleness visible; it does not trigger a firewall readback. Use `status` for the
 current protection and health decision. Snapshot counters start at zero when the
@@ -139,6 +161,23 @@ sudo fail2zig list --origin config         # bans that come from banip
 sudo fail2zig ignore add 192.0.2.30 --jail sshd --for 2h   # exclusion that lapses
 sudo fail2zig rule-test --file /var/log/auth.log --service sshd --output table
 ```
+
+Use `list` for active bans and `standing` for permanent bans and blocklists.
+[Ban origins](docs/reference/cli-fail2zig-client.md#ban-origins) include
+`detection`, `manual`, `config`, `import` and `list`.
+
+By default, `list` shows imports without a jail first, then groups bans by
+jail name. Within each jail, live bans appear in address scope order, with
+ties broken by ban ID. Expired entries follow in configuration order.
+Use `list --sort` for numeric address order across jails, IPv4 before IPv6.
+Both views keep separate bans on the same address.
+
+If a firewall read fails, `status` marks the last known kernel count as
+stale. An enforcing jail shows `-` in `jails` until a fresh read succeeds.
+In JSON, `jails`, `list` and `ignore add` use `null` for unknown ban counts
+or confirmations.
+Check [JSON compatibility](docs/reference/api.md#what-may-change-between-releases)
+before upgrading.
 
 `firewall show` is a bounded, read-only snapshot from the daemon's last complete
 readback; it does not refresh the kernel on demand or prove end-to-end packet
@@ -166,13 +205,13 @@ file without a backup.
 The [migration guide](https://fail2zig.com/docs/guides/migration-from-fail2ban/)
 covers the inspect, snapshot, plan, validate, cutover and rollback workflow.
 Unsupported enabled protection, custom executable actions and unsafe continuity
-block activation before mutation. The fail2ban converter does not convert released
-v0.3.0 fail2zig binary state.
+block activation before mutation. The fail2ban converter does not convert a
+fail2zig legacy binary state file.
 
 ## Filters and integrations
 
-The 16 built-in filters cover SSH, nginx, Apache, mail, DNS, FTP, MySQL,
-PortSentry and repeat offenders (`recidive`). See the
+The built-in filters cover SSH, nginx, Apache, mail, DNS, FTP, MySQL,
+PortSentry. See the
 [filter reference](https://fail2zig.com/docs/reference/filters/) for exact names
 and matching behavior. Native custom rules are bounded; arbitrary runtime regexes
 and shell-script ban actions are not supported.
@@ -187,8 +226,9 @@ enabling a jail.
 ## Platform and support
 
 Releases ship static musl executables for x86_64 and AArch64. Debian 13 x86_64
-has selected live qualification. AArch64 has cross-build and emulated checks;
-these do not qualify live kernel enforcement. Isolated Ubuntu 24.04 SSH log-source checks do not establish
+has selected live qualification. The AArch64 executable is cross-built and checked
+to be a static, stripped AArch64 binary; nothing runs it, so it has no runtime or
+live kernel enforcement qualification. Isolated Ubuntu 24.04 SSH log-source checks do not establish
 full Ubuntu platform support. See [installation and upgrades](docs/operations/installation.md)
 for the release targets and validation limits.
 
@@ -199,6 +239,40 @@ netlink without an `nft` executable. The [security policy](SECURITY.md) and
 [architecture](docs/architecture.md) describe the privilege and dependency
 boundaries.
 
+## Testing
+
+fail2zig is tested from the outside, against what its documentation says. Every
+behaviour test is a Ruby script that drives the real executable through its real
+interfaces: commands, the admin socket, configuration files, logs and the kernel
+firewall. Expected results come from the docs, never from the code. The
+[test layout](tests/README.md) lists every suite and where it runs.
+
+- [Contract tests](tests/contract/) check configuration diagnostics, commands,
+  exit classes, status fields, signals and saved state. Run them without root
+  with `zig build test -Doptimize=ReleaseSafe`.
+- [Control proofs](tests/proofs/) exercise an installed fail2zig on a
+  disposable Debian 13 host. The [control register](docs/security/control-register.md)
+  distinguishes repeatable proofs, release workflow checks and one-time
+  observations. It also records what each check leaves unverified.
+- [Pull request checks](docs/operations/releases.md#pull-request-checks)
+  always cover formatting, the installer and workflow files. The full checks
+  verify static linking on both release targets and run the contract tests on
+  x86_64. Changes confined to the website or designated documentation files
+  skip the builds and contract tests.
+
+### Why Ruby
+
+- **A different runtime.** The tests share no code with the Zig they test, so they
+  can only reach fail2zig the way an operator or an attacker does. A bug in shared
+  code cannot hide in the test meant to find it.
+- **Readable.** A proof reads close to the behaviour it checks (`accepts`, then
+  `refuses ... with:` the refusal text), so it can be held against the docs line by
+  line.
+- **Familiar to security researchers.** Ruby is the language of Metasploit, so many
+  people who review or extend the proofs already know it.
+- **Standard library only.** No gems: `apt install ruby` on Debian is all a proof
+  host needs, and GitHub's runners already ship Ruby.
+
 ## Documentation and contributing
 
 - [Documentation index](docs/README.md): guides, reference and architecture
@@ -206,7 +280,7 @@ boundaries.
 - [Configuration reference](docs/reference/config.md) and [command reference](docs/reference/cli-fail2zig-client.md); the manuals are [fail2zig.toml(5)](docs/man/fail2zig.toml.5) and [fail2zig(1)](docs/man/fail2zig.1)
 - [Runtime architecture](docs/architecture.md), [threat model](docs/security/threat-model.md) and [operations guides](docs/operations/)
 - [Changelog](CHANGELOG.md) and [release notes](RELEASE_NOTES.md)
-- [Online documentation](https://fail2zig.com/docs/) and [test layout](tests/README.md)
+- [Online documentation](https://fail2zig.com/docs/)
 - [Contributing](CONTRIBUTING.md), [issues](https://github.com/ul0gic/fail2zig/issues) and [discussions](https://github.com/ul0gic/fail2zig/discussions)
 
 Contributions to filters, tests, documentation and core code are welcome. Include
@@ -216,22 +290,8 @@ for vulnerabilities.
 
 ## License
 
-fail2zig is available under [AGPL-3.0-or-later](LICENSE). Individuals and
-enterprises may use, contribute to and fork it under those terms.
+fail2zig is free and open source software licensed under the
+[GNU Affero General Public License v3.0 or later](LICENSE).
 
-## Trademark
-
-"fail2zig", the fail2zig wordmark, and the fail2zig logo are trademarks of
-the project maintainer. Trademark rights are asserted immediately (™) and
-registration is planned.
-
-You may fork and modify the code under the AGPL-3.0-or-later. You may **not**:
-
-- use the "fail2zig" name, wordmark, or logo for a derived, modified, or
-  repackaged distribution;
-- imply your fork is the official project, endorsed by the maintainer, or
-  affiliated with fail2zig;
-- use the name or branding for a commercial hosted service offering.
-
-If you ship a fork, give it a different name. Contact the maintainer for any
-trademark licensing question.
+Everyone is welcome to use, modify and contribute to fail2zig, including
+individuals, businesses and enterprises, under the terms of the license.

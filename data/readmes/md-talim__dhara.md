@@ -1,4 +1,9 @@
-# dhara
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/dhara-dark.svg">
+    <img src="assets/logo/dhara.svg" alt="Dhara" width="240">
+  </picture>
+</p>
 
 [![CI](https://github.com/md-talim/dhara/actions/workflows/ci.yml/badge.svg)](https://github.com/md-talim/dhara/actions/workflows/ci.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/md-talim/dhara.svg)](https://pkg.go.dev/github.com/md-talim/dhara)
@@ -19,7 +24,7 @@ Use it two ways:
 Dhara uses PostgreSQL as the single source of truth for task state and execution logs.
 
 <p align="center">
-  <img src="assets/architecture.png" alt="Dhara architecture diagram" style="max-width: 100%; width: 800px;" />
+  <img src="assets/architecture.svg" width="850" alt="Dhara architecture. The embeddable library, API server, worker pool, and reaper use a shared PostgreSQL task store. The worker pool dispatches tasks to registered handlers." />
 </p>
 
 ### The Task Lifecycle Flow

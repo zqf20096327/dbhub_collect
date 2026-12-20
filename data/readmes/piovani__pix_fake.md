@@ -22,7 +22,7 @@ The wallet talks to them as it would to the real thing: going live is a config c
 |------|------|------|
 | `mock/dict` | DICT API v2.13.0: keys, reconciliation, MED (reports, refunds, funds recovery), HTTP + XML | [README](mock/dict/README.md) |
 | `mock/spi` | SPI: ISO 20022 payments, returns, reports; tells the DICT what settled | [README](mock/spi/README.md) |
-| `wallet` | The wallet: Go + gRPC, its own database, independent of the mocks | [README](wallet/README.md) |
+| `wallet` | The wallet: Go + gRPC, its own database, independent of the mocks; keys, MED, QR codes, Pix Agendado, Cobrança, Saque/Troco and Automático (as payer's and receiver's PSP) | [README](wallet/README.md) |
 | `simulator` | A web page to drive every situation and watch it happen | [below](#simulator) |
 
 ```mermaid
@@ -60,7 +60,7 @@ make down
 | `make lint`, `make staticcheck`, `make vuln` | gofmt + go vet, staticcheck, govulncheck |
 | `make tidy`, `make proto-check` | go.mod and the generated gRPC code are up to date |
 
-Ports: 8080 DICT · 8081 SPI · 5432/5433 mocks' PostgreSQL · 5434 wallet's PostgreSQL · 9090 wallet API · 8090
+Ports: 8080 DICT (9080 admin) · 8081 SPI (9081 admin) · 5432/5433 mocks' PostgreSQL · 5434 wallet's PostgreSQL · 9090 wallet API · 8090
 simulator · 3000 Grafana · 4318 OTLP.
 
 ## Simulator
@@ -71,10 +71,13 @@ links to its trace and logs in Grafana:
 - a wallet customer pays a key, with presets for every answer of the SPI's test accounts (settled, `AC07`, `AC06`,
   timeout, `FRAD`...) and book transfers;
 - a simulated bank pays a wallet account (`BE01`, `AC14`, blocked, above the limit);
+- QR codes: a static one (`CreateStaticQRCode`), a charge through the wallet's API Pix (`/api/v2/cob`), and paying any
+  "Pix Copia e Cola" (`ResolveQRCode`, then `CreatePayment`);
 - returns both ways, keys, account status and limits, refused reports, faults (`429`, `503`, slow answers), and the ISO
   20022 messages the SPI exchanged.
 
-It is its own module (`simulator/`) and uses the wallet only through gRPC and the mocks only through HTTP.
+It is its own module (`simulator/`) and uses the wallet only through gRPC and its API Pix (`SIM_WALLET_PIX_URL`, default
+`http://localhost:9091`), and the mocks only through HTTP.
 
 ## Monitoring
 
@@ -91,7 +94,8 @@ the SPI's outcomes and the warnings and errors with their traces.
 
 ## What is simplified
 
-No mTLS, ICP-Brasil certificates or XML signatures: the caller is `X-Participant-ISPB` (DICT) or the `{ispb}` in the
+No ICP-Brasil certificates or XML signatures, and no mTLS unless `PKI_MODE=on make setup` (the DICT and SPI mocks then
+require a simulated client certificate, see their READMEs; the default stays `off` until the wallet's client side, phase 32.9): the caller is `X-Participant-ISPB` (DICT) or the `{ispb}` in the
 path (SPI). No real settlement or liquidity. Each mock lists its own simplifications.
 
 ## Layout

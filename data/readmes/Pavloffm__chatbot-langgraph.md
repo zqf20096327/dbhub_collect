@@ -4,6 +4,8 @@
 optional web search with source links.** React handles the chat interface;
 FastAPI, LangGraph, Ollama, and PostgreSQL handle the backend and message state.
 
+I built [AI Knowledge Assistant](https://mykhailo-pavlov.vercel.app/en/projects/ai-knowledge-assistant) to keep local AI conversations and web sources in one place.
+
 ![A looping preview of a chat response showing web search progress and source links](docs/images/chat-demo.gif)
 
 *Search progress and source links in action.*

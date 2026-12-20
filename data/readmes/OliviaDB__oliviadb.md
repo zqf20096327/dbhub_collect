@@ -1,0 +1,154 @@
+<p align="center">
+  <a href="https://olivia-db.com/"><img width="100%" src="docs/assets/readme/hero.svg" alt="OliviaDB: a customer is a tree, stored as one ordered run of keys and read in one call"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/OliviaDB/oliviadb/releases"><img alt="Version" src="https://img.shields.io/github/v/release/OliviaDB/oliviadb?sort=semver&label=version&color=2f7d57&style=flat-square"></a>
+  &nbsp;
+  <a href="https://github.com/OliviaDB/oliviadb/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/OliviaDB/oliviadb/ci.yml?branch=main&label=CI&style=flat-square"></a>
+  &nbsp;
+  <a href="https://www.rust-lang.org/"><img alt="Built with Rust" src="https://img.shields.io/badge/built_with-Rust-dca282?style=flat-square"></a>
+  &nbsp;
+  <a href="LICENSE"><img alt="Licence: Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-00bfff?style=flat-square"></a>
+  &nbsp;
+  <a href="https://slsa.dev/spec/v1.0/levels#build-l3"><img alt="SLSA 3" src="https://slsa.dev/images/gh-badge-level3.svg"></a>
+  &nbsp;
+  <a href="https://api.reuse.software/info/github.com/OliviaDB/oliviadb"><img alt="REUSE status" src="https://api.reuse.software/badge/github.com/OliviaDB/oliviadb"></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/company/oliviadb"><img alt="LinkedIn" src="https://img.shields.io/badge/linkedin-follow_us-0a66c2?style=flat-square"></a>
+  &nbsp;
+  <a href="https://www.bestpractices.dev/projects/18404"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/18404/badge"></a>
+  &nbsp;
+  <a href="https://scorecard.dev/viewer/?uri=github.com/OliviaDB/oliviadb"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/OliviaDB/oliviadb/badge?style=flat-square"></a>
+  &nbsp;
+  <a href="https://github.com/OliviaDB/oliviadb/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/OliviaDB/oliviadb?color=eef7a8&style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://hub.docker.com/r/oliviadb/oliviadb"><img alt="Docker pulls" src="https://img.shields.io/docker/pulls/oliviadb/oliviadb?label=docker%20pulls&color=1d63ed&style=flat-square"></a>
+  &nbsp;
+  <a href="https://pypi.org/project/oliviadb/"><img alt="Python downloads" src="https://img.shields.io/pepy/dt/oliviadb?label=python&color=426c99&style=flat-square"></a>
+  &nbsp;
+  <a href="https://www.npmjs.com/package/@olivia-db/client"><img alt="JavaScript downloads" src="https://img.shields.io/npm/d18m/%40olivia-db%2Fclient?label=javascript&color=f7df1e&style=flat-square"></a>
+  &nbsp;
+  <a href="https://pypi.org/project/oliviadb-langgraph/"><img alt="LangGraph adapter downloads" src="https://img.shields.io/pepy/dt/oliviadb-langgraph?label=langgraph&color=1c3c3c&style=flat-square"></a>
+  &nbsp;
+  <a href="https://central.sonatype.com/artifact/com.olivia-db/oliviadb-client"><img alt="Maven Central" src="https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2Fcom%2Folivia-db%2Foliviadb-client%2Fmaven-metadata.xml&label=maven%20central&color=c71a36&style=flat-square"></a>
+  &nbsp;
+  <a href="https://crates.io/crates/oliviadb"><img alt="crates.io" src="https://img.shields.io/crates/v/oliviadb?label=crates.io&color=dca282&style=flat-square"></a>
+  &nbsp;
+  <a href="https://github.com/OliviaDB/oliviadb/releases"><img alt="GitHub downloads" src="https://img.shields.io/github/downloads/OliviaDB/oliviadb/total?label=github%20downloads&color=8259dd&style=flat-square"></a>
+</p>
+
+<p align="center"><b><a href="https://olivia-db.com/">Website</a> &nbsp;·&nbsp; <a href="https://docs.olivia-db.com/">Docs</a> &nbsp;·&nbsp; <a href="https://olivia-db.com/blog/">Blog</a> &nbsp;·&nbsp; <a href="https://olivia-db.com/editions">Editions</a> &nbsp;·&nbsp; <a href="CHANGELOG.md">Changelog</a> &nbsp;·&nbsp; <a href="https://glama.ai/mcp/servers/OliviaDB/oliviadb">MCP on Glama</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/company/oliviadb">LinkedIn</a></b></p>
+
+OliviaDB keeps each customer, order or policy on disk as one tree: the record, then its children,
+then theirs. Your service reads a whole customer in one call and changes it in serializable
+transactions; your AI agents use the same data under field-level grants; programs written for
+IMS DL/I run against it unchanged.
+
+<h2><img height="24" align="absmiddle" src="docs/assets/readme/icon-why.svg" alt="">&nbsp;&nbsp;Why OliviaDB</h2>
+
+* **One read per aggregate.** A customer with its accounts, cards and latest transactions is one
+  key range. Over the native protocol that is 1.78 times PostgreSQL's throughput on the same
+  workload ([method and raw records](docs/performance.md)).
+* **ACID by default.** Every write is a serializable transaction; several writes commit all or
+  none, across aggregates.
+* **The schema is the model.** Aggregates, indexes and access profiles live in one `.olv` file;
+  the clients for Rust, Java, TypeScript and Python read and write typed trees
+  ([typed clients](docs/typed-clients.md)).
+* **Safe for AI agents.** Access profiles give each agent the fields and rows it may see, with
+  masks, enforced by the server. Agent memory and an MCP server are built in
+  ([MCP](docs/mcp.md), [agent memory](docs/agent-memory.md)).
+* **Bring the mainframe along.** The aggregate is the DBD, the profile is the PSB: COBOL and PL/I
+  programs calling `CBLTDLI` run in process or through one server, 13 to 28 times as fast as a
+  DL/I-to-JDBC adapter on PostgreSQL ([DL/I quick start](docs/dli-quickstart.md),
+  [numbers](docs/performance.md)).
+* **SQL too.** Reports and BI tools read the same data over the PostgreSQL protocol
+  ([SQL projection](docs/sql.md)).
+
+<h2><img height="24" align="absmiddle" src="docs/assets/readme/icon-start.svg" alt="">&nbsp;&nbsp;Quick start</h2>
+
+```sh
+docker run -d --name oliviadb -p 8443:8443 -p 7655:7655 \
+  -e OLIVIADB_NATIVE=1 -e OLIVIADB_PRINCIPAL=app -e OLIVIADB_TENANT=acme \
+  -v oliviadb-data:/data ghcr.io/oliviadb/oliviadb:0.6
+docker exec oliviadb cat /data/api-key > api-key        # the generated API key
+docker cp oliviadb:/data/tls/server.pem server.pem       # its certificate, to trust it
+```
+
+Without Docker, on macOS or Linux:
+
+```sh
+brew tap oliviadb/tap && brew install oliviadb
+```
+
+Then [Get started](https://docs.olivia-db.com/latest/get-started/) takes you from the first call
+to a schema and an application in your language.
+
+<h2><img height="24" align="absmiddle" src="docs/assets/readme/icon-clients.svg" alt="">&nbsp;&nbsp;Clients</h2>
+
+| Language | Install | |
+| --- | --- | --- |
+| Rust | `cargo add oliviadb` | [oliviadb-rust](https://github.com/OliviaDB/oliviadb-rust) |
+| Java | `com.olivia-db:oliviadb-client` (Maven Central), Spring Boot starter included | [oliviadb-java](https://github.com/OliviaDB/oliviadb-java) |
+| TypeScript | `npm install @olivia-db/client` | [oliviadb-js](https://github.com/OliviaDB/oliviadb-js) |
+| Python | `pip install oliviadb` | [oliviadb-python](https://github.com/OliviaDB/oliviadb-python) |
+
+Adapters for LangChain, LangGraph, LlamaIndex, CrewAI, the OpenAI Agents SDK, Google ADK, the
+Vercel AI SDK, Mastra and Spring AI live in the same repositories; Kafka Connect in
+`oliviadb-java` ([Kafka](docs/kafka.md)). For tests, the embedded engine runs in your process
+([embedded aggregates](docs/embedded-aggregates.md)).
+
+**With a coding agent.** The OliviaDB skills teach Claude Code (and any agent that reads
+`AGENTS.md`) to build, migrate and operate ([skills](https://docs.olivia-db.com/latest/skills/)):
+
+```sh
+mkdir -p ~/.claude/skills && curl -fsSL https://github.com/OliviaDB/oliviadb/archive/refs/heads/main.tar.gz | tar -xz -C ~/.claude/skills --strip-components=2 oliviadb-main/skills
+```
+
+<h2><img height="24" align="absmiddle" src="docs/assets/readme/icon-ways.svg" alt="">&nbsp;&nbsp;Ways in</h2>
+
+The **native protocol** through the typed clients, for services, and **MCP**, for AI agents, are
+the recommended ways in; then **DL/I** for IMS programs, **SQL** (the PostgreSQL protocol) and the
+**HTTP API**; a Redis facade and Mem0-compatible routes for drop-in use
+([protocols](https://docs.olivia-db.com/latest/protocols/)).
+
+<h2><img height="24" align="absmiddle" src="docs/assets/readme/icon-editions.svg" alt="">&nbsp;&nbsp;Free and Enterprise</h2>
+
+The single-node server, the clients and the adapters are open source under Apache-2.0. OliviaDB
+Enterprise adds high availability (a standby and a witness), IMS Fast Path and HALDB, IMS log
+capture and unload migration, and the IMS agent replica; a distributed engine is in development
+for it. Feature by feature: [editions](https://olivia-db.com/editions); price on request,
+sales@olivia-db.com.
+
+<h2><img height="24" align="absmiddle" src="docs/assets/readme/icon-docs.svg" alt="">&nbsp;&nbsp;Documentation</h2>
+
+* [docs.olivia-db.com](https://docs.olivia-db.com/): get started, concepts, every feature with
+  its switches, operations.
+* [Status](docs/status.md): what works, measured numbers, what is open; [limits](docs/limits.md).
+* [Platforms](https://docs.olivia-db.com/latest/platforms/) and [CHANGELOG](CHANGELOG.md).
+
+<h2><img height="24" align="absmiddle" src="docs/assets/readme/icon-build.svg" alt="">&nbsp;&nbsp;Build from source</h2>
+
+```sh
+cargo build --release          # oliviadb, oliviadb-server, liboliviadb_dli
+cargo test --workspace         # unit, integration, simulator seeds, C ABI
+```
+
+The project's repositories: [oliviadb](https://github.com/OliviaDB/oliviadb) (engine, server,
+DL/I, SQL, tools, docs), [oliviadb-spec](https://github.com/OliviaDB/oliviadb-spec) (formats and
+protocols), [oliviadb-rust](https://github.com/OliviaDB/oliviadb-rust),
+[oliviadb-java](https://github.com/OliviaDB/oliviadb-java),
+[oliviadb-js](https://github.com/OliviaDB/oliviadb-js),
+[oliviadb-python](https://github.com/OliviaDB/oliviadb-python) (clients and adapters) and
+[homebrew-tap](https://github.com/OliviaDB/homebrew-tap).
+
+Contributions: [CONTRIBUTING.md](CONTRIBUTING.md) and [CLA.md](CLA.md). Security reports:
+[SECURITY.md](SECURITY.md).
+
+<h2><img height="24" align="absmiddle" src="docs/assets/readme/icon-licence.svg" alt="">&nbsp;&nbsp;Licence</h2>
+
+Apache License 2.0 ([`LICENSE`](LICENSE), [`NOTICE`](NOTICE)); OliviaDB Enterprise is a separate
+commercial product ([licensing](docs/licensing.md)). The name is covered by
+[`TRADEMARKS.md`](TRADEMARKS.md).

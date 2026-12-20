@@ -8,7 +8,7 @@
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install "fluctlightdb[native]>=0.5.22"   # Linux / macOS / Windows (x64 + arm64); abi3 wheel for Python 3.9–3.13
+pip install "fluctlightdb[native]>=0.5.24"   # Linux / macOS / Windows (x64 + arm64); abi3 wheel for Python 3.9–3.13
 ```
 
 **Stability:** [docs/STABILITY.md](docs/STABILITY.md) · **Production / embedded:** [docs/PRODUCTION.md](docs/PRODUCTION.md) · [docs/EMBEDDED.md](docs/EMBEDDED.md) · **Embeddings / offline:** [docs/EMBEDDINGS.md](docs/EMBEDDINGS.md)
@@ -36,6 +36,8 @@ brain.checkpoint()
 | Persist | `checkpoint()` | Survive restart |
 
 **Modes:** `connect_embedded()` (production single-agent) · `connect_agent()` · `connect_chorus()` (bulk IR/LoCoMo) · `connect_index()` (vector-fast baseline) · `connect_project()` (multi-tool monorepo).
+
+**Built-in semantic recall (pure Rust, no API key):** `connect_embedded(path, embedder="builtin")` embeds every write and cue in-process with the `fluctlight-embed` crate (static neural projection + identifier-preserving resonance subspace, ~5 µs/text; or `embedder="neural"` for a pure-Rust MiniLM transformer). Weights are fetched once and SHA-256 verified, never bundled. See [docs/BUILTIN_EMBEDDER.md](docs/BUILTIN_EMBEDDER.md).
 
 **Integrations:** [INTEGRATIONS.md](docs/INTEGRATIONS.md) · MCP: `pip install "fluctlightdb[mcp]"`
 
@@ -94,7 +96,7 @@ None of them give you a **database engine whose native operations are memory ope
 ## What makes it different
 
 1. **`experience()` / `activate()` / `checkpoint()`** — memory-native contract, not `INSERT` + ANN glue.
-2. **Hybrid recall** — FTS5 + vectors + graph spread in one `activate(cue)`.
+2. **Hybrid recall** — FTS5 + vectors + graph spread in one `activate(cue)`. A cue that carries a vector is ranked by **CALM** by default: z-scored vector similarity + a gated BM25 lane + a speaker boost + the best neighbouring turn ([`retrieval_calm_2026-12-13.md`](benchmarks/results/retrieval_calm_2026-12-13.md)). Per store: `embedding_metric` (`cosine` | `dot`), `recall_mode` (`calm` | `legacy`).
 3. **Two production lanes** — `connect_embedded()` for shipped agents; `connect_chorus()` + **PRISM** (RaBitQ + QJL + SPECTRUM + float rerank) for IR.
 
 ---
@@ -140,12 +142,14 @@ fluctlight-project init
 
 Claude + Codex share `.fluctlight/project/` brains, handoffs, MCP. See [MULTI_AGENT.md](docs/MULTI_AGENT.md).
 
+**Swarm Bus v2** — parallel agents on one machine coordinate over a local Unix-socket bus (Rust daemon, 12–30 µs median round trips with a persistent client) while every message is persisted into a FluctlightDB brain in the background. Linux/macOS over a Unix socket; Windows over loopback TCP. See [SWARM_BUS.md](docs/SWARM_BUS.md).
+
 ---
 
 ## Choose your path
 
 ```
-One agent (start here)     → pip install "fluctlightdb[native]==0.5.22" ; connect_embedded()
+One agent (start here)     → pip install "fluctlightdb[native]==0.5.24" ; connect_embedded()
 Monorepo multi-tool        → fluctlight-project init ; connect_project()
 HTTP server                → Docker ghcr.io/voxmastery/fluctlightdb
 Engine development         → clone + cargo (CONTRIBUTING.md)
@@ -176,6 +180,7 @@ docker run -p 8792:8792 \
 | [LEADERBOARD.md](docs/LEADERBOARD.md) | Public results policy (no third-party agent-memory registry) |
 | [INTEGRATIONS.md](docs/INTEGRATIONS.md) | LangChain, LlamaIndex, OpenAI Agents |
 | [MULTI_AGENT.md](docs/MULTI_AGENT.md) | Hub + spoke, MCP, handoffs |
+| [SWARM_BUS.md](docs/SWARM_BUS.md) | Swarm Bus v2: microsecond local coordination bus for parallel agents, persisted to a brain |
 | [Manifesto.md](docs/Manifesto.md) | Brain-native design (vision) |
 | [PUBLISHING.md](docs/PUBLISHING.md) | PyPI release (maintainers) |
 | [MAINTAINER.md](MAINTAINER.md) | Bus factor, co-maintainer path |

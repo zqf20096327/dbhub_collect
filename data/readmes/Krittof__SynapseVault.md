@@ -1,7 +1,8 @@
 # SynapseVault
 
-**English** | [简体中文](README.zh-CN.md) | [Beginner Quick-Start Guide](docs/BEGINNER_GUIDE.md) | [新手保姆级引导](docs/BEGINNER_GUIDE.zh-CN.md)
+**English** | [简体中文](README.zh-CN.md) | [Changelog (v2.5.0)](CHANGELOG.md) | [Beginner Quick-Start Guide](docs/BEGINNER_GUIDE.md) | [Full User Manual](docs/USER_MANUAL.md) | [完整操作手册 (中文)](docs/USER_MANUAL.zh-CN.md)
 
+[![Release: v2.5.0](https://img.shields.io/badge/release-v2.5.0-0ea5e9)](https://github.com/Krittof/SynapseVault/releases/tag/v2.5.0)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Dependencies: Zero](https://img.shields.io/badge/core%20deps-0%20(stdlib%20only)-10b981)](#design-philosophy--architecture)
 [![OS: Windows | Linux | macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-38bdf8)](#cross-platform-compatibility)
@@ -10,7 +11,41 @@
 
 **SynapseVault** (`llm-memory-local`) is a **beyond-naive-vector-DB**, local-first, **zero-dependency Python 3.11+ standard-library** structured long-term memory hub for multi-Agent AI workflows.
 
-Stop repeating your preferences, architecture decisions, and debugging lessons every time you switch between **Cursor**, **Claude Code**, **OpenAI Codex**, **Antigravity**, **DeepSeek Harness (`dsh`)**, or any MCP-compatible AI assistant.
+Stop repeating your preferences, architecture decisions, and debugging lessons every time you switch between **Cursor**, **Claude Code**, **OpenAI Codex**, **Antigravity**, **DeepSeek Harness (`dsh`)**, **WorkBuddy (Tencent)**, **Doubao Desktop**, or any MCP-compatible AI assistant.
+
+If SynapseVault helps you, you can [support its development and maintenance on Afdian (爱发电)](https://afdian.com/a/synapsevault).
+
+> [!IMPORTANT]
+> **Daemon Autostart & Direct-DB Offline Fallback (`v2.2.0`)**: Starting in `v2.2.0`, MCP (`mcp_stdio`) and Hook (`hook_inject`) automatically fall back to direct local SQLite when the daemon is stopped (if `LLM_MEMORY_DATA_DIR` / `--data-dir` or default path is present). Enabling **Background Autostart on Login** (no admin required, headless, `~17–25 MB` RAM, `0 MB` VRAM) in the Web Console login modal or **Settings -> Startup & Background Daemon** is still strongly recommended for the Web Console, scheduled LLM Auto-Curator, and sub-10ms warm recall.
+
+### Supported Agents & Automatic Recall Matrix (`v2.3.3`)
+
+| Agent | Automatic First-Turn & Per-Turn Injection | Active MCP Tools (21) | Read-Only History Capture | Setup Summary (see [Manual §3.6](docs/USER_MANUAL.md#36-per-agent-configuration-guide-all-7-supported-clients)) |
+| :--- | :--- | :---: | :---: | :--- |
+| **Antigravity** | **Yes** — bundled plugin [`plugins/antigravity/synapsevault`](plugins/antigravity/synapsevault) (`PreInvocation` hook + same-turn dedup) | Yes | Yes | Copy plugin to `~/.gemini/config/plugins/synapsevault` and **enable** once in Customizations -> Plugins |
+| **Claude Code** | **Yes** — `UserPromptSubmit` hook (`hook-inject --format claude-json`) | Yes | Yes | 1-click write MCP (CLI + Desktop) & Hook, then restart once |
+| **Cursor** | **Yes** — `beforeSubmitPrompt` hook (`hook-inject --format cursor-json`) | Yes | Yes | 1-click write `~/.cursor/mcp.json` + `hooks.json` (`Mode A+B`), then restart once |
+| **DeepSeek Harness (`dsh`)** | **Yes** — native `dsh-memory-recall` host bridge (`/api/host-recall/query`) | Yes | Yes | 1-click write `cordis.patch.yml` (syncs `web` + `desktop` profiles), then restart Host once |
+| **OpenAI Codex** | **Rule-driven** *(no native per-turn prompt hook yet)* — hard-trigger `AGENTS.md` template (`memory_index` ~15 tokens/item) | Yes | Yes *(Auto-Watch fallback)* | 1-click write `~/.codex/config.toml` + copy `AGENTS.md` rule |
+| **WorkBuddy (Tencent)** | **On-demand MCP** | Yes | Yes | 1-click write `~/.workbuddy/mcp.json`, then click **Trust** once in WorkBuddy Custom Connectors (`21/21` tools) |
+| **Doubao Desktop** | **On-demand MCP** | Yes | In-chat `memory_capture` | Add Custom Connector (`STDIO`) under Work Mode -> Plugins -> `+ Add` |
+| **Any Other MCP Client** *(Trae, Qoder, MiniMax-Code, DuMate, Qwen Office, Windsurf, Kiro…)* | **Hook / Rule-driven** via Cloud-Safe AI Self-Configure Prompt | Yes | `memory_capture` + optional `extra_scan_roots` | Web Console -> **`+ Add Other MCP Client`** -> paste Block 1 JSON (or send Block 1 **AI 1-Line Deploy** to your coding AI) & restart once |
+
+> [!NOTE]
+> **One-Time Per-Client Enablement & Always-On Persistence**: SynapseVault is an independent local daemon, not an invasive injector — each client must be connected **once** (write/paste MCP config + restart; for **Antigravity**, toggle **Enable** once in Customizations -> Plugins; for **WorkBuddy**, click **Trust** once in Custom Connectors). Once enabled alongside SynapseVault's background autostart (`python -m llm_memory.clients.cli autostart enable`), it stays active permanently across reboots and auto-handshakes to **`● Live`** on client startup (`v2.3.2+`) with zero manual chat trigger.
+
+- **Antigravity 1-Bundle Setup**: Run `pip install --no-deps -e .`, copy `plugins/antigravity/synapsevault` to `~/.gemini/config/plugins/synapsevault`, and enable **SynapseVault** in Customizations.
+- **0-Token Reflection Hygiene, Rolling Handoffs & Single-Source Playbooks (`v2.3.0`)**:
+  - Inline **🌙 Reflection Hygiene Scan (0-Token)** card in Inbox & Curation (and `synapsevault reflect` CLI): polarity + exact-identifier gated dedup/conflict split, recall-trace-gated stale `transient` pruning, and 1-click atomic `reflect_apply` rollback; Conflict Resolution modal adds **Reject Both** and **Reject All**.
+  - **Fair project/global guaranteed quota** (`balanced`: `limit=5, max_guaranteed=2, max_chars=1650` with slot borrowing), **3-gate Turn-1 rolling `handoff` continuity** (`synapsevault handoff` / `POST /v1/handoff`), and **automatic `memory_get(#id)` expand cues** for long Playbooks.
+- **Web Console Sidebar Polish (`v2.2.0`)**: Live count badges for Memories and Inbox (amber highlight when pending > 0), collapsible 64px icon-rail toggle (`« Collapse` / `»`, persisted in `localStorage`), and version + `Offline-Ready` footer.
+- **Auto-Update Checker (`v2.1+`)**: Opt-out anonymous GitHub Release check on startup & every 24h (`SYNAPSEVAULT_DISABLE_UPDATE_CHECK=1` to disable) with backup-first 1-click upgrade and automatic rollback on failure.
+- **Optional local vector model (Tier 1B — download links + one-sentence AI deploy; no binary attachment in standard releases)**:
+  - Recommended model: `Qwen3-Embedding-0.6B-Q8_0.gguf` (~610 MiB, Apache-2.0, SHA-256 `06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439`) for 100% offline zero-overlap cross-lingual rescue (default Tier 0 needs zero models).
+  - Direct links: [HuggingFace Official](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/main/Qwen3-Embedding-0.6B-Q8_0.gguf) | [HF-Mirror (China)](https://hf-mirror.com/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/main/Qwen3-Embedding-0.6B-Q8_0.gguf) | [Dedicated GitHub Model Release](https://github.com/Krittof/SynapseVault/releases/tag/models-qwen3-embedding-0.6b), or run `python deploy/fetch_local_model.py` (`--source hf|hf-mirror|github`, resumable, honors `HTTPS_PROXY`).
+  - **One-Sentence AI Deploy** (paste into any coding agent):
+    > `Please set up Tier 1B local offline vector search for my SynapseVault installation: run python deploy/fetch_local_model.py (use --source hf-mirror if slow) to download and SHA-256-verify Qwen3-Embedding-0.6B-Q8_0.gguf, install or locate llama.cpp's llama-server, configure both paths in SynapseVault Tier 1B settings, and run one backfill pass to verify.`
+  - *Note: Embedding model only — cannot be used for LLM Auto-Curation (use a `>= 7B` chat model or cloud API).*
 
 ---
 
@@ -136,14 +171,72 @@ Tested on compound queries containing 3× near-duplicate paraphrases + distinct 
 | **Bilingual Stress Recall** *(44 queries + 1,000 memories)* | `63.6%` R@1 / `68.2%` R@5 naive search | **`97.73%` R@1 / `100.0%` R@5** (`0` leaks) | **+34.1 pp R@1 / +31.8 pp R@5** |
 | **Idle Footprint** | Heavy resident embedding / vector DB containers | **`~17–25 MB` RAM · `0 MB` VRAM** | Pure stdlib SQLite WAL + FTS5 |
 
+### 3. Multi-Seed Head-to-Head Battle & Scale Curve (`python -m eval.battle.run_battle` · 3 Seeds · 180 Queries)
+
+Full protocol, honest caveats (including zero-overlap cross-lingual Tier 0 ceiling vs optional Tier 1 `--embed-url`), and `100 → 5,000` memory scale curve live in **[`eval/battle/README.md`](eval/battle/README.md)** (reproducible locally in ~2s with zero dependencies):
+
+| Competitor | Overall (6-Cat) | Core (5-Cat) | Correction | Guardrail+MMR | Privacy (0-Leak) | Abstention | Misled | Leaks | Recall P50 | Avg Tokens |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **SynapseVault Tier 0 (0-Model)** | **`85.0%`** | **`94.4%`** | **`91.7%`** | **`90.0%`** | **`100.0%`** | **`87.5%`** | **`0`** | **`0`** | `10.29 ms` | **`55`** |
+| **BM25 Bigram (Standard Lexical)** | `31.7%` | `35.2%` | `0.0%` | `50.0%` | `0.0%` | `0.0%` | `36` | `30` | `0.34 ms` | `78` |
+| **Bare RAG (Cosine Top-K)** | `31.7%` | `35.2%` | `0.0%` | `50.0%` | `0.0%` | `0.0%` | `36` | `30` | `0.53 ms` | `78` |
+| **Naive Recency Window (Last-K)** | `16.7%` | `18.5%` | `0.0%` | `0.0%` | `100.0%` | `0.0%` | `0` | `0` | `0.00 ms` | `105` |
+
+- **Scale Curve (`python -m eval.battle.scale_bench`)**: At `100 / 500 / 2,000 / 5,000` memories, Tier 0 maintains **`100.0%` Recall@5**, `8.5 / 12.5 / 56.8 / 211.7 ms` P50 latency, `0.27 → 4.6 MB` SQLite disk size, and `12.6 → 27.4 MB` RSS (`0 MB` VRAM).
+
+### 4. Official `LongMemEval-S` Zero-Leakage Benchmark (`v2.5.0` · 150 Stratified Questions · `$0` Local GPU)
+
+Evaluated on a deterministic 150-question stratified slice of the official ICLR 2025 **`LongMemEval-S`** dataset (`xiaowu0162/longmemeval-cleaned`, ~115k tokens / ~245 turn-pairs per question, physically blind Stage-A ingestion into isolated SHA-256-frozen SQLite DBs, `$0` cloud API cost using local `Qwen3-Embedding-0.6B-Q8_0` + optional `bge-reranker-v2-m3-Q8_0`):
+
+| Baseline (`K=5`, `n=150` Official Stratified) | Overall **Recall@5** | Overall **Hit@5** | Overall **NDCG@5** | `knowledge-update` R@5 | `single-session-preference` NDCG@5 | `temporal-reasoning` NDCG@5 | **`_abs` Abstention** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `naive_bm25` | `86.82%` | `94.33%` | `0.8270` | `95.45%` | `0.5479` | `0.7590` | `0.0%` (0/9) |
+| `naive_dense` (`Qwen3-Embedding-0.6B`) | `87.70%` | `96.45%` | `0.8578` | `95.45%` | `0.7846` | `0.7277` | `0.0%` (0/9) |
+| **SynapseVault `Tier 0` (0-Model CPU)** | **`88.50%`** | `96.45%` | `0.8537` | **`97.73%`** | `0.5291` | `0.7811` | `0.0%` (0/9) |
+| **SynapseVault v2.5 (`Hybrid + Local Rerank + Fidelity Gate`)** | **`89.95%`** | **`98.58%`** | **`0.9022`** | **`97.73%`** | **`0.8889`** | **`0.8210`** | **`66.67%`** (6/9) |
+
+- **Key Takeaway**: Even zero-model CPU **Tier 0 (`88.50%` Recall@5)** outperforms both `naive_bm25` (`86.82%`) and `naive_dense` (`87.70%`). Enabling v2.5.0's adaptive dense RRF blend + optional local Cross-Encoder (`reranker_local.py`) + calibrated abstention (`fidelity_gate.py`) pushes **Recall@5 to `89.95%`**, **Hit@5 to `98.58%`**, **NDCG@5 to `0.9022` (`+0.0444` over dense)**, and **`_abs` abstention accuracy to `66.67%`** (vs `0.0%` on naive baselines) at `$0` API cost.
+- **LoCoMo-10 Full-Dialog Benchmark (5,882 raw turns, 1,536 pos + 446 adversarial QAs)**: Adding v2.5.0 temporal intent routing (`temporal_ops.py`) + session diversity (`apply_session_diversity`) + speaker-attributed calibrated abstention (`fidelity_gate.py`) lifts full-dialog Hit@10 from `76.89%` → **`81.64%`** (`+4.75 pp`) and cuts Cat 5 adversarial false-injection rate by **`-39.01 pp`** (`95.29%` → `56.28%`, `0.99` avg false items).
+
+---
+
+## What's New in `v2.5.0` (Retrieval Accuracy & Cross-Platform Hardening)
+
+- **Temporal Query Intent Routing (`core/temporal_ops.py`, `core/rerank.py`)**: Deterministically parses EN/ZH absolute & relative dates and detects historical/temporal queries (`"when"`, `"2023"`, `"before/after"`, `"how long"`), automatically bypassing recency-decay penalties so older ground-truth facts stay top-ranked.
+- **Score-Aware Adaptive Dense RRF & Proper-Noun Anchors (`core/retrieval.py`, `core/lexical_norm.py`)**: Automatically shifts hybrid RRF weight toward dense vectors on conceptual/preference queries with low lexical overlap (`single-session-preference` NDCG@5 `0.7846` → **`0.8889`**), plus proper-noun subject anchor & dialogue speaker attribution (`extract_dialogue_speaker`).
+- **Optional Local Cross-Encoder Reranker & Calibrated Abstention (`core/reranker_local.py`, `core/fidelity_gate.py`)**: Opt-in loopback `llama-server` Cross-Encoder reranking (`tier2_hybrid_rerank`, `$0` cloud) and post-expansion protected-literal / speaker-predicate / rerank-floor abstention gate (0 dynamic bytes on ungrounded/adversarial queries).
+- **Session Diversity Cap & Fast-Path Optimizations (`core/rerank.py`, `core/vector_cache.py`, `clients/mcp_stdio.py`)**: `apply_session_diversity()` prevents same-session turns from crowding Top-K; zero per-read SHA-256 in `VectorCacheStore`; deferred `clause_maxsim_score()` after BM25 shortlisting; and full Windows GBK/cp936 UTF-8 hardening across MCP stdio, CLI, and daemon.
+
+---
+
+## What's New in `v2.0.0` (Major Milestone · 100% Backward-Compatible with v1.x)
+
+> Upgrading from `v1.x` is completely automatic and lossless (`SQLite schema v2 -> v5`, zero breaking API/MCP changes). Full notes in [CHANGELOG.md](CHANGELOG.md).
+
+- **Unified Conflict & Machine-Env Review Modal (with Smart Defaults)**: Unresolved `contradicts` pairs and machine-bound configs (`env:<machine>`) surface together in a 1-by-1 decision popup with deterministic **`★ Default Pick`** recommendations (`human_verified > code_observed > doc_extracted > agent_inferred` > `pinned` > newer), **`Prev` / `Next`** navigation with draft preservation, **`Keep Both`**, and **1-click Resolve All Defaults** / **Rollbackable Approve All**.
+- **Safe Backup-First 1-Click Agent Auto-Write & Honest Connection Status**: Auto-detects config files for **Antigravity**, **Cursor**, **Claude**, **Codex**, and **DeepSeek Harness (`dsh`)**; previews exact merged changes (`dry_run`), creates unique `.bak-synapsevault-*` backups before atomic writes, enforces strict directory/filename/symlink guardrails, distinguishes **`● Live`** vs **`✓ Written · Restart App`** vs **`⏳ Awaiting Config`**, and offers **1-click Cancel / Disconnect & Revoke** (never deletes imported memories).
+- **Per-Session Import Badges & Anti-Echo Filtering**: Displays **`✓ Imported X/N`** and per-session **`✓ Imported`** / **`🔄 +K new`** badges with 3-layer idempotent deduplication across reconnects, and automatically strips injected `<long_term_memory_context>` / `[记忆 #N | Top-K]` blocks so recalled memory never echoes back into chat imports. *(Note: Staging Inbox intentionally buffers raw chats for noise-free distillation by the opt-in LLM Auto-Curator / Curator Agent and holds machine-local configs for human review.)*
+- **Next-Gen Web Console (Light & Dark Themes · Smooth Accordions · Spotlight Tour)**: One-click **Light / Dark theme** toggle (including Light-adapted 2D/3D Canvas Graph), zero-flash CSS Grid accordions across all collapsible panels, **Memories Module Filter dropdown**, streamlined **`⋯`** row menus with 1-click **`🔒 Make Decay-Immune` (`user_profile`)**, clickable **`Active` / `Inbox`** shortcut pills, and a **9-step Interactive Spotlight Walkthrough Tour**.
+- **Hardened & ARM64-Verified**: Passed **2 rounds of independent adversarial security & UX audits** (`0` P0 remaining), **63/63** unit & architecture-guard tests (`<= 550` lines/module, `0` third-party Python deps, `0` CDN), and native **ARM64 Linux CI** (`ubuntu-24.04-arm`).
+
 ---
 
 ## Key Features
 
 - **3 Connection Modes for Every Agent (User-Selectable)**:
-  - **Mode A (Automatic Per-Turn Injection)**: Native host bridge for `dsh`; fail-closed `hook-inject` CLI for Claude Code (`UserPromptSubmit`), Cursor (`beforeSubmitPrompt`), and generic hooks — now emitting `trace_id`, guaranteed `[PINNED #id vN ...]` guardrails, and `[#id vN @machine/client]` provenance.
-  - **Mode B (Standard MCP Tools — 16 Tools)**: Zero-dependency MCP stdio server covering standard CRUD/search/curation/relations/vectors plus **3-Layer Progressive Disclosure** (`memory_index`, `memory_timeline`, `memory_get`) and **`memory_traces`** audit inspection.
+  - **Mode A (Automatic Per-Turn Injection)**: Native host bridge for `dsh`; fail-closed `hook-inject` CLI for Claude Code (`UserPromptSubmit`), Cursor (`beforeSubmitPrompt`), and generic hooks — emitting `trace_id`, guaranteed `[PINNED #id vN ...]` guardrails, `auth=<source_authority>` provenance, and `[CONFLICT with=...]` cues.
+  - **Mode B (Standard MCP Tools — 21 Tools)**: Zero-dependency MCP stdio server covering standard CRUD/search/curation/relations/vectors plus **3-Layer Progressive Disclosure** (`memory_index`, `memory_timeline`, `memory_get`), **`memory_traces`**, **`memory_pin`**, **`memory_module`**, **`memory_reclassify`**, **`memory_batch`**, and **`memory_reviews`**.
   - **Mode A + B Together**: Automatic per-turn recall + full MCP read/write/progressive-disclosure/audit tools.
+- **Machine-Environment Scope (`env:<machine>`), One-by-One Review Modal & 2D/3D Module-Aware Graph (`v1.4.0`)**:
+  - **3-Layer Scope Isolation (`personal` / `env:<machine>` / `project:<slug>`)**: Keeps machine-local proxies, toolchains, and LAN hosts in `env:<machine>` (auto-joined for local recall, strictly isolated across machines via `bound_machine` RBAC, and unmount-capable in Modular Packs).
+  - **One-by-One Human Review Modal + Rollbackable Approve All**: Machine-bound configs detected during curation are staged for explicit per-item decisions (`Allow -> env:<machine>` / `Keep in project` / `Promote -> personal` / `Discard`) with inline editing, plus a **One-Click Approve All** logged to `batch_audit_log` for 1-click atomic rollback (restoring both memories and pending reviews).
+  - **Pure-Canvas 2D / 3D Dual-Mode Relation Graph (Zero CDN, Zero WebGL)**: Hover any node to highlight all memories in the same module (`Scope` / `Topic` / `Kind`), render 2D Convex Hull outlines & viewport-clamped tooltips, lock focus via Module Capsules, inspect clickable neighbors, or orbit the 3D Star Map across 4 projection presets.
+- **Full-Auto Global Promotion, Bulk Remediation & Adaptive Injection (`v1.3.0`)**:
+  - **Auto-Curator Scope Routing + Leak Guardrail**: Automatically promotes generic cross-project lessons & daily-chat habits into `personal` (`pinned=False`) while deterministically demoting any leaked project slugs, local absolute paths, or private IPs/internal hosts back to `project:<slug>` (supports `auto` and `confirm` modes, with `batch_id` rollback).
+  - **Single-Item Reclassify/Promote & Two-Phase Bulk Remediation**: In-place `scope`/`kind` reclassification, one-click scrubbed promotion to global `personal`, plus filtered bulk `move_scope`/`reclassify`/`replace`/`supersede`/`suppress`/`restore`/`forget` protected by mandatory `dry_run` → `confirm_token` preview and atomic 1-click `rollback_batch`.
+  - **Adaptive Dynamic Injection Cutoff**: Dual-gate relevance cutoff (`min_score` + `min_ratio_to_top`) dynamically injects `0` items on irrelevant queries, `1` item on simple queries, or expands up to `limit` on rich multi-fact queries (exempting `pinned` guardrails and `contradicts` conflict pairs).
+- **4-Tier Truth Authority & Conflict-Safe Recall (`v1.2.0`)**: Ranks conflicting multi-source facts by `human_verified > code_observed > doc_extracted > agent_inferred`, automatically folds active bi-temporal `supersedes` chains out of default recall (recoverable via `as_of` or `include_superseded`), and **protects confirmed `contradicts` pairs from MMR duplicate suppression** with explicit `[CONFLICT]` cues so the LLM surfaces disagreements and asks the user rather than guessing.
+- **Modular Memory Packs — Core vs Project/Client Isolation (`v1.2.0`)**: Cleanly separates evergreen **Core Memory (`personal`)** from project/client modules (`project:<slug>` scopes & `#topic` packs). When a client task finishes, **Unmount** it in 1 click (WebUI / `synapsevault module unmount` / MCP `memory_module`) to stop all future recall injections with zero data loss, or batch **Archive** / **Forget** (with a hard guardrail protecting whole-`personal` core).
 - **Customizable Recall Injection Budget (`lean` / `balanced` / `deep` / `custom`)**: Tune injection depth vs token spend (`1–15` items, `0–5` pinned guardrail slots, `240–8000` chars, MMR `λ`) globally or per Agent client right from the WebUI Settings panel, HTTP `/v1/config/recall-budget`, or CLI (`synapsevault budget set --preset deep --client claude-code`) — takes effect immediately across hooks with zero client restarts.
 - **Strictly Read-Only Multi-Agent Session Scanner**: Auto-discovers local logs from Antigravity, Codex, DeepSeek Harness (`.jsonl.zstd` & `projcache`), Cursor (`agent-transcripts/*.jsonl` & read-only `state.vscdb`), Claude Code, plus persistent custom scan folders (`.jsonl`, `.json`, `.md`, `.txt`).
 - **Auditable Governance & Markdown Mirror**: Full `memory_revisions` version history, anti-resurrection tombstones, 4-tier RBAC `scoped_tokens`, persisted `recall_traces` (`synapsevault traces`), `pin` guardrails (`synapsevault pin <id>`), and deterministic read-only Markdown export (`synapsevault export-md --out ./mirror`).
@@ -154,19 +247,22 @@ Tested on compound queries containing 3× near-duplicate paraphrases + distinct 
 
 ## Quick Start (3 Steps)
 
-> First time setting up MCP or local AI memory? Follow the step-by-step **[Beginner Quick-Start Guide](docs/BEGINNER_GUIDE.md)** ([中文版](docs/BEGINNER_GUIDE.zh-CN.md)).
+> First time setting up MCP or local AI memory? Follow the step-by-step **[Beginner Quick-Start Guide](docs/BEGINNER_GUIDE.md)** ([中文版](docs/BEGINNER_GUIDE.zh-CN.md)). For daily operations, all 7 WebUI tabs, CLI flags, and 16 MCP tools, see the **[Full User Manual](docs/USER_MANUAL.md)** ([完整操作手册](docs/USER_MANUAL.zh-CN.md)).
 
 ```bash
-# 1. Clone and start loopback daemon (Python 3.11+, zero pip install required)
+# 1. Clone and launch as a full Desktop App (Python 3.11+, zero pip install required)
 git clone https://github.com/Krittof/SynapseVault.git
 cd SynapseVault
-python -m llm_memory.clients.cli daemon --port 8775
+python -m llm_memory.clients.cli app shortcut install   # creates Desktop shortcut with custom icon
+python -m llm_memory.clients.cli app launch             # starts daemon + system tray + isolated app window
 
-# 2. In a second terminal, fetch your local admin token
+# 2. Fetch your local admin token (paste once into the console)
 python -m llm_memory.clients.cli token bootstrap
 ```
 
-3. Open **`http://127.0.0.1:8775/`**, paste the `lm2_...` token, open **Agent Mounts**, choose **Mode A / Mode B / Mode A+B**, click **Connect**, and paste the auto-filled snippet into your Agent.
+3. Sign in with the `lm2_...` token, open **Agent Mounts**, choose **Mode A / Mode B / Mode A+B**, click **Connect**, and paste the auto-filled snippet into your Agent.
+
+> **Desktop App & Isolated Window (`v2.4+`)**: Clicking the **SynapseVault** Desktop shortcut (or system tray icon on Windows) auto-starts the daemon if stopped, keeps a zero-dependency system tray guard running (right-click -> **Quit Completely** cleanly stops both daemon and tray), and opens the Web Console (`http://127.0.0.1:8775/`) in an **isolated standalone app window** (auto-detecting Edge / Chrome / Brave / Vivaldi / Chromium with a separate `webui-profile-<browser>` directory — zero personal browser accounts, bookmarks, or extensions; falls back to your default browser if none are installed). You can also toggle the Desktop shortcut anytime in **Settings -> Startup, Desktop Shortcut & Background Daemon**. An optional standalone 3D Star Map viewer lives in [`ui/desktop-3d/`](ui/desktop-3d/) (`cd ui/desktop-3d && npm install && npm start`). See [USER_MANUAL.md](docs/USER_MANUAL.md#1-management-ui-locations--how-to-open-them).
 
 ---
 
@@ -208,7 +304,7 @@ Help me deploy and mount SynapseVault (https://github.com/Krittof/SynapseVault) 
 
 1. **Environment check**: Verify Python >= 3.11 (`python --version` or `python3 --version`) and capture the absolute path of the Python executable.
 2. **Clone & verify**: Clone `https://github.com/Krittof/SynapseVault.git` into a dedicated folder (do not scatter files into system directories), then run `python -m unittest discover -s tests/v2 -v` to confirm all tests pass.
-3. **Start loopback daemon**: Check if `http://127.0.0.1:8775/v1/health` is already live. If not, start the loopback daemon (`python -m llm_memory.clients.cli daemon --port 8775`, or register auto-start via `deploy/install.ps1` on Windows / `deploy/install.sh` on Linux/macOS after asking me).
+3. **Start loopback daemon & create Desktop shortcut**: Check if `http://127.0.0.1:8775/v1/health` is already live. If not, start the loopback daemon (`python -m llm_memory.clients.cli daemon --port 8775`, or `python -m llm_memory.clients.cli app launch --no-browser` on Windows to also start the system tray guard). Install the **Desktop shortcut** (`python -m llm_memory.clients.cli app shortcut install` — custom icon, zero console flash, opens in an isolated Edge/Chrome/Brave/Vivaldi/Chromium app window with no personal browser account data, plus system tray guard with clean quit), and ask me whether to enable login autostart (`python -m llm_memory.clients.cli autostart enable`).
 4. **Issue least-privilege token**: Issue a scoped token for THIS client (`python -m llm_memory.clients.cli token issue --role contributor --client <client-name> --machine local --scopes "*"`; add `--allow-dsh-host` if mounting `dsh`). Never echo raw tokens back in chat logs unnecessarily.
 5. **Non-destructive mount**: Back up my existing client config before editing, then **merge** (never overwrite other MCP servers or settings!) the SynapseVault config using absolute paths for both `python` and `PYTHONPATH`:
    - Choose my preferred mode (ask me first if unclear): **Mode A** (Auto-Inject hook via `hook-inject` / `dsh` host bridge), **Mode B** (Standard MCP `llm_memory.clients.mcp_stdio`), or **Mode A + B** (recommended).
@@ -253,28 +349,6 @@ python -m eval.benchmark_v2
 # Structured ablation benchmark (Top-10 vs Top-3 No-MMR vs SynapseVault v1.1 MMR + Guardrail + Trace)
 python -m eval.benchmark_ablation
 ```
-
----
-
-## Free Local (Track 1) vs. Self-Hosted Hub Pro (Track 2)
-
-`SynapseVault` (this repository) is **100% free, MIT-licensed, and fully functional** for single-machine multi-agent memory on `127.0.0.1` (`~17–25 MB` RAM, zero third-party dependencies, 16-tool progressive MCP, customizable recall budgets, MMR diversity, and recall traces).
-
-If you work across **multiple machines** (e.g., Windows/Mac workstation + Linux VPS nodes) or want a **private team memory hub** without running Postgres/Qdrant/Docker stacks — or risking SQLite corruption on Google Drive/Dropbox — there is an optional commercial self-hosted Pro Kit (`llm-memory-hub Pro`, one-time license, no recurring subscription):
-
-| Capability | SynapseVault Local (Free · MIT) | `llm-memory-hub` Pro ($49 one-time · Self-Hosted) |
-| :--- | :---: | :---: |
-| Single-machine loopback daemon (`127.0.0.1`, ~21–32 MB bare-metal RAM) | Schema v3 (Included) | **Schema v4 (FTS5 + Profiles)** |
-| Tier 0 BM25 + MaxSim + MMR + pinned guardrails + custom Token budgets | Included | Included |
-| 16-tool Progressive MCP stdio + 4-tier Scoped Tokens + Recall Traces + `export-md` | Included | Included |
-| Authoritative Hub sync (`/v1/sync/delta`, batch capture, hot encrypted backup export) | — | **Included** |
-| Streamable HTTP `/mcp` (16 tools) + per-token rate limiting + server `machine` stamping | — | **Included** |
-| PC `edge-sync` mirror (`< 15 ms` offline reads + `SIGKILL`-safe Outbox + tombstone purge + synced budgets) | — | **Included** |
-| Built-in standalone Mode B scheduled LLM curator (`curator-run`) + Mode A draft fallback | — | **Included** |
-| Tailscale zero-domain HTTPS, 2-minute Docker + Caddy stack, 4-client `setup` / `doctor` / `archive` / `import-md` CLI | — | **Included** |
-
-- **Self-Hosted Pro Kit ($49 one-time license)**: https://krittof.gumroad.com/l/llm-memory-hub-pro
-- **Custom team deployment**: Details and inquiry options are listed on the Pro Kit page.
 
 ---
 

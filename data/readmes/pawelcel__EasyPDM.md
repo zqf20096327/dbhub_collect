@@ -1,4 +1,4 @@
-<p align="center"><img src="EasyPDM.Web/public/favicon.svg" alt="EasyPDM logo" width="110"></p>
+<a href="https://easypdm.celmer.info/"><img src="site/images/banner-readme.png" alt="EasyPDM — a free PDM for small engineering teams: numbers, revisions, BOMs and title blocks straight from your CAD. SolidWorks, FreeCAD, SolidCraft. Free, open source." width="100%"></a>
 
 # EasyPDM — PDM System for CAD Files
 
@@ -13,7 +13,8 @@ drive and "which version is the current one?".
 
 **[⬇ Download the latest release](https://github.com/pawelcel/EasyPDM/releases/latest)** ·
 **[Try the live demo](https://easypdmdemo.celmer.info/)** (log in as `admin` / `admin`, reset daily) ·
-**[Watch the videos](https://www.youtube.com/playlist?list=PLe2vSF7-ieUA)**
+**[Watch the videos](https://www.youtube.com/playlist?list=PLe2vSF7-ieUA)** ·
+**[Website](https://easypdm.celmer.info/)**
 
 ## Why EasyPDM
 
@@ -31,11 +32,17 @@ drive and "which version is the current one?".
 
 ## Works with your CAD
 
+<p>
+<a href="https://github.com/pawelcel/EasyPDM-SolidWorks-Addon"><img src="https://raw.githubusercontent.com/pawelcel/EasyPDM-SolidWorks-Addon/main/docs/images/banner.png" alt="EasyPDM for SolidWorks" width="32%"></a>
+<a href="https://github.com/pawelcel/EasyPDM-FreeCAD-Addon"><img src="https://raw.githubusercontent.com/pawelcel/EasyPDM-FreeCAD-Addon/main/docs/images/banner.png" alt="EasyPDM for FreeCAD" width="32%"></a>
+<a href="https://github.com/pawelcel/EasyPDM-SolidCraft-Addon"><img src="https://raw.githubusercontent.com/pawelcel/EasyPDM-SolidCraft-Addon/main/docs/images/banner.png" alt="EasyPDM for SolidCraft" width="32%"></a>
+</p>
+
 | CAD program | What you get |
 |---|---|
 | **SolidWorks** | Add-in with an EasyPDM tab and document panel, drawing sheets — [repository](https://github.com/pawelcel/EasyPDM-SolidWorks-Addon) · [wiki](https://github.com/pawelcel/EasyPDM-SolidWorks-Addon/wiki) |
 | **FreeCAD** | EasyPDM workbench with a document panel, drawing sheets — [repository](https://github.com/pawelcel/EasyPDM-FreeCAD-Addon) · [wiki](https://github.com/pawelcel/EasyPDM-FreeCAD-Addon/wiki) |
-| **SolidCraft** | Plugin and companion app — [repository](https://github.com/pawelcel/EasyPDM-SolidCraft-Addon) · [wiki](https://github.com/pawelcel/EasyPDM-SolidCraft-Addon/wiki) |
+| **SolidCraft** | Plugin and companion app, drawing sheets — [repository](https://github.com/pawelcel/EasyPDM-SolidCraft-Addon) · [wiki](https://github.com/pawelcel/EasyPDM-SolidCraft-Addon/wiki) |
 | Autodesk Inventor | Upload and Download macros, no longer developed — [details](EasyPDM.Inventor/README.md) |
 
 Everything else — the browser app, catalogs, BOM — is the same whatever you design in.
@@ -43,9 +50,10 @@ Everything else — the browser app, catalogs, BOM — is the same whatever you 
 ## Quick start
 
 1. **Install the server once**, on any computer in the company that stays on:
-   - **Windows** — run `EasyPDM_Windows_v<version>.exe` from the
-     [latest release](https://github.com/pawelcel/EasyPDM/releases/latest); the wizard does
-     the rest.
+   - **Windows** — install [PostgreSQL](https://www.postgresql.org/download/windows/)
+     first (version 18 recommended), then run `EasyPDM_Windows_v<version>.exe` from the
+     [latest release](https://github.com/pawelcel/EasyPDM/releases/latest); the wizard asks
+     once for the `postgres` password and creates EasyPDM's own database.
    - **Docker** —
      ```bash
      git clone https://github.com/pawelcel/EasyPDM.git && cd EasyPDM && ./install-easypdm-docker.sh
@@ -84,6 +92,7 @@ On YouTube, in English — [the whole playlist](https://www.youtube.com/playlist
 - 🛠 **Administrators and developers** — architecture, API and server details in
   [`TECHNICAL.md`](TECHNICAL.md)
 - 📝 **What's new** — [`CHANGELOG.md`](CHANGELOG.md)
+- 🔒 **Security problems** — report them privately, see [`SECURITY.md`](SECURITY.md)
 
 ## About
 

@@ -15,7 +15,7 @@
 <a href="https://ko-fi.com/mattguenther"><img alt="Support on Ko-fi" src="https://img.shields.io/badge/support-Ko--fi-2e3b54?labelColor=131a28&logo=kofi&logoColor=FF5E5B"></a>
 </p>
 
-<p><strong><a href="https://linger.im">Website</a></strong> · <a href="https://github.com/itsMattGuenther/Linger/releases/latest">Download</a> · <a href="docs/user-guide.md">User guide</a> · <a href="docs/host-guide.md">Host guide</a></p>
+<p><strong><a href="https://linger.im">Website</a></strong> · <a href="https://linger.im/#try">Try it</a> · <a href="https://github.com/itsMattGuenther/Linger/releases/latest">Download</a> · <a href="docs/user-guide.md">User guide</a> · <a href="docs/host-guide.md">Host guide</a></p>
 </div>
 
 # Linger
@@ -34,9 +34,12 @@ people who already know each other, not a stadium of fifty thousand strangers.
 <img src="docs/screenshots/buddy-list.webp" width="800px" alt="The buddy list with a conversation open beside it, in one window">
 </div>
 
-**Status: 0.5.5, testing with friends.** It works day to day; voice across
+**Status: 0.5.6, testing with friends.** It works day to day; voice across
 different networks and some desktop setups still need checks on real
 computers. [SPEC.md](SPEC.md) is the full product description.
+
+**Try it before anybody hosts:** the Linger community server is open to
+anyone 13 or older. Its invite is on [linger.im](https://linger.im/#try).
 
 ## 🏠 The case for running your own
 
@@ -121,8 +124,16 @@ This is not an attempt to build a better platform. It's an attempt to not need o
 - **A message of the day** for each room, beside its topic: the host or a
   co-host types `/motd` and it sits whole under the room's header until you
   fold it away. It never pings anybody.
+- **Boards**, for what's worth keeping: guides, builds, recipes. Each post
+  has a title and its own replies, newest activity first, pinned ones on
+  top, and a post with something new is bold until you open it. Never a
+  count. On computers and in the phone apps.
 - **Search** through what people said and the files they shared.
 - **Several servers at once**, each a folding section of the list.
+- **Where you're signed in**: every device of yours on a server, in Settings,
+  with Sign out on each, so a lost phone is signed out without a new password.
+- **Add another device** with no password to type: the one you're on shows a
+  code, the new one scans or types it, and yours asks before it lets it in.
 - **A co-host** for when the host is away: one switch the host gives
   somebody, so they can look after rooms, reports and people. It isn't a
   role system; there is nothing else to set.
@@ -133,10 +144,10 @@ This is not an attempt to build a better platform. It's an attempt to not need o
   iPhone app is in the App Store, and macOS builds from source.
 
 **What it will never have:** XP, streaks or engagement metrics. Federation,
-bots, roles, threads, `@everyone`, algorithmic ordering, unread badges.
-Telemetry or analytics of any kind. A paid tier or a store. Anything that
-watches which applications you have open. The scope discipline is the
-product.
+bots, roles, threads off chat messages, `@everyone`, algorithmic ordering,
+unread badges. Telemetry or analytics of any kind. A paid tier or a store.
+Anything that watches which applications you have open. The scope discipline
+is the product.
 
 ## 🔐 Privacy
 

@@ -226,8 +226,8 @@ Open <http://localhost:3000> and sign in as your `admin.email` with that passwor
 
 The platform is live but empty. A quick tour that takes ~10 minutes:
 
-1. **Connect a cloud account or a Kubernetes cluster** — _Settings → Integrations_. Onboarding a real cluster lets the K8s collector populate the knowledge graph; an AWS / GCP / Azure account lights up the spend + recommendations surfaces. Without at least one of these, most of the dashboard is intentionally empty.
-2. **Wire up a notification channel** — _Settings → Integrations → Slack / Teams / Email_. Without one, you can still try the product, but notifications + ChatOps flows won't reach you.
+1. **Connect a cloud account or a Kubernetes cluster** — _Admin → Integrations_. Onboarding a real cluster lets the K8s collector populate the knowledge graph; an AWS / GCP / Azure account lights up the spend + recommendations surfaces. Without at least one of these, most of the dashboard is intentionally empty.
+2. **Wire up a notification channel** — _Admin → Integrations → Slack / Teams / Email_. Without one, you can still try the product, but notifications + ChatOps flows won't reach you.
 3. **Run a sample runbook** — _Runbooks → Library_. The bundled library has runnable examples (health-check loops, K8s investigation, cost spotlights). Run one manually to see end-to-end orchestration.
 4. **Ask the AI assistant something** — bottom-right corner of the dashboard. It can answer questions about your connected clusters, walk you through a recommendation, or kick off an investigation.
 
@@ -327,6 +327,25 @@ The repo ships a `docker-compose.yaml` that wires every service against the publ
 | Service         | Min upstream deps     | Why                                                                                                                                                                                                                                    |
 | --------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `app` (Next.js) | `api-server-services` | Client calls are served by the in-process RPC gateway in the Next.js server (`/api/graphql`), which fans out to **six** upstreams — `api-server-services`, `llm-server`, `workflow-server`, `llm-gateway`, `ticket-server`, `notifications-server` — plus a direct proxy to `relay-server`. Only `api-server-services` is needed to boot and sign in; the rest gate individual tabs (see the next section). RabbitMQ/Redis come in transitively via api-server-services' own deps. |
+
+### Run several services with one command
+
+From the repo root, `make run` starts `api-server/services` and `app` side by side, each as its own process with its own `.env` sourced and colour-prefixed output. Ctrl-C stops everything.
+
+```bash
+make run                                      # services-server + app
+make run SERVICES=llm-server,code-analysis    # those, plus the two defaults
+make run NO_AIR=1                             # force plain `make run` per service
+scripts/dev-run.sh --list                     # service names you can pass
+```
+
+- GNU make rejects unknown `--flags`, so extras are passed as `SERVICES=a,b` (calling `scripts/dev-run.sh --services=a,b` directly also works).
+- Go services run under [`air`](https://github.com/air-verse/air) using the `.air.toml` in each service directory, so they rebuild on every save (`BUILD_TAGS` is forwarded as `-tags`; edit the toml to change what is built, watched or passed as args). If `air` is missing and Go is present, `make run` installs it for you (`go install github.com/air-verse/air@latest`); set `INSTALL_AIR=0` to skip that. If the install fails or `NO_AIR=1` is set, they fall back to `make run` with a warning. `app` and the Python services use their own `make run` (Next.js and uvicorn already hot-reload).
+- A preflight runs first and **errors** (starting nothing) on a missing toolchain (`go`, `node`/`npm`, `uv`, `uvicorn`, `python`, `make`) or a missing `app/node_modules`, and **warns** on a missing `.env` or missing `air`. `scripts/dev-run.sh --check` runs only the preflight.
+- **Fail-fast:** these are long-running servers, so if any one exits the script logs `server <name> failed to run, stopping all services`, stops the rest, and exits 1.
+- `code-analysis` is started as `go run cmd/main.go --server` (or under air) with `NB_WORKSPACE_TOKEN` taken from `LLM_SERVER_WORKSPACE_LOCAL_TOKEN` in `llm/llm-server/.env`, and `SERVER_PORT` defaulting to 8080 (set it in `llm/code-analysis/.env` or your shell to change it). Export `NB_WORKSPACE_TOKEN` yourself to override the token. Start `llm-server` with it: `make run SERVICES=llm-server,code-analysis`.
+- Needs bash ≥ 4 (macOS ships 3.2: `brew install bash`) and `setsid` or `perl` (perl is preinstalled on macOS).
+- This starts the processes only; bring up Postgres/RabbitMQ/etc. first (steps 2–3 above).
 
 ### Which services does each tab need?
 

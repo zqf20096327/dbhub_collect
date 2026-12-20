@@ -38,7 +38,7 @@ A lightweight flat-file CMS with a PHP/SQLite admin panel and a fully static HTM
 - **Google Analytics** — optional GA4 integration; add a measurement ID in Settings to inject the tracking script
 - **Built-in analytics** — first-party page-view tracking via `navigator.sendBeacon`; no cookies or third-party services; IP addresses stored as HMAC-SHA256 hashes; data retained 90 days; dashboard shows views/day, top pages, device breakdown, referrers, and 404 errors; visit `/?ti=exclude` to opt out your own browser
 - **Custom CSS** — paste override styles directly in Settings; injected as a `<style>` block on every public page after the main stylesheet
-- **Dark / light mode** — system-preference aware with manual toggle; no flash on load
+- **Coastline palette, day or night** — dark by default, light when the reader's system asks for it, a mixed-size card grid, and article titles sized by their length
 - **Search** — client-side full-text search of posts at `/search/`; no server-side PHP required
 - **404 page** — themed Not Found page that queries the [Wayback Machine](https://archive.org/web/) availability API for the requested URL and reveals a link to the closest archived snapshot when one exists
 - **Favicon** — SVG favicon matching the site theme color
@@ -173,7 +173,7 @@ Runtime settings are stored in the SQLite `settings` table and edited through **
 | Tags | `/admin/tags.php` | Create, edit, bulk-add, and delete post tags |
 | Media | `/admin/media.php` | Upload (drag-and-drop), library, copy URL to clipboard |
 | Tools | `/admin/tools.php` | Tabbed page consolidating data movement: **Import** (WordPress XML / WXR upload — titleless items can land as asides; categories/tags auto-created; syndication suppressed; re-imports deduped by `<guid>`), **Import media** (scan every post for external `<img>` URLs, download to local media library, rewrite post HTML to `/media/` paths; idempotent), **Export** (download all posts and pages as WXR) |
-| Settings | `/admin/settings.php` | Tabbed page: **General** (site identity, content options, social/analytics credentials, custom CSS), **Micropub** (generate / revoke the bearer token for the public Micropub endpoint at `/micropub.php`), **Account** (change admin password; set up, manage, or disable TOTP 2FA; manage passkeys), **Logs** (login attempt history and admin activity log) |
+| Settings | `/admin/settings.php` | Tabbed page: **General** (site identity, content options, social/analytics credentials, custom CSS), **Micropub** (generate / revoke the bearer token for the public Micropub endpoint at `/micropub.php`), **Account** (change admin password; create the app password for MarsEdit and the REST API; turn the REST API on or off; set up, manage, or disable TOTP 2FA; manage passkeys), **Logs** (login attempt history and admin activity log) |
 | Analytics | `/admin/analytics.php` | Views/day, top pages, devices, referrers, 404 errors; 7/30/90-day range |
 | Post preview | `/admin/post-preview.php?id={id}` | Renders any saved post through the full public theme without publishing; auth-gated, search-engine blocked |
 | XML-RPC API | `/admin/xmlrpc.php` | WordPress-compatible API for MarsEdit and similar clients |
@@ -183,9 +183,12 @@ Runtime settings are stored in the SQLite `settings` table and edited through **
 
 - CSRF token on every form POST
 - Passwords hashed with bcrypt cost 12
-- IP-based and username-based login rate limiting: 5 attempts → 15-minute lockout (applies to TOTP verification and XML-RPC auth too)
+- Login rate limiting by IP address (by /64 network on IPv6): 5 attempts → 15-minute lockout, counted separately for each way of signing in
+- Separate app password for XML-RPC and the REST API, which cannot ask for a 2FA code and so refuse the account password
+- Changing the password or the 2FA settings signs out every other browser
+- Location, time and device details removed from photos and videos on upload, without re-encoding them
 - Sessions: `HttpOnly`, `Secure`, `SameSite=Strict`
-- Optional TOTP two-factor authentication (RFC 6238); pending state expires after 5 minutes; backup codes generated on setup; rate-limited independently from the password step
+- Optional TOTP two-factor authentication (RFC 6238); pending state expires after 5 minutes; backup codes generated on setup; each code works once; rate-limited independently from the password step
 - Nginx blocks direct access to `src/`, `templates/`, `data/`, `content/`, `vendor/`, `bin/`, and `config.php`
 - Separate Content-Security-Policy headers for admin (allows `unsafe-inline` for EasyMDE) and public pages (strict)
 
@@ -350,7 +353,7 @@ TOTP-based 2FA can be enabled per account from **Admin → Account**.
 - Regenerate backup codes at any time from the Account page (requires password confirmation)
 - Disable 2FA from the Account page (requires password confirmation)
 
-TOTP verification attempts are rate-limited separately from the password step using the same thresholds (5 failures → 15-minute lockout per IP).
+TOTP verification attempts are rate-limited separately from the password step using the same thresholds (5 failures → 15-minute lockout per IP), with a further limit of 20 failures from all addresses together.
 
 ---
 
@@ -486,7 +489,7 @@ The CMS exposes a WordPress-compatible XML-RPC API at `/admin/xmlrpc.php`. In Ma
 
 1. **Add Blog** → choose **WordPress**
 2. **Endpoint URL:** `https://example.com/admin/xmlrpc.php`
-3. **Username / Password:** your admin credentials
+3. **Username / Password:** your admin username and the app password from **Settings → Account**
 
 MarsEdit will show both a **Posts** and a **Pages** section. All post and page CRUD operations, media uploads, and the media library work from MarsEdit. The endpoint also supports the MetaWeblog API (for clients that prefer it) at the same URL.
 
@@ -585,7 +588,7 @@ Pre-create your categories in **Admin → Categories** to have matching client-s
 
 ## REST API
 
-The CMS exposes a lightweight REST API at `/admin/api/`. Authentication is HTTP Basic with the same admin credentials used for the panel. Rate-limiting reuses the same `login_attempts` table and lockout rules as the web login.
+The CMS exposes a lightweight REST API at `/admin/api/`. Authentication is HTTP Basic with your admin username and the app password from **Settings → Account**; the account password is refused. If nothing of yours uses it, turn it off in **Settings → Account** and every request gets a `403`. Rate-limiting reuses the same `login_attempts` table and lockout rules as the web login.
 
 **Base URL:** `/admin/api/{resource}/{id}`
 
@@ -659,18 +662,29 @@ Stale pagination pages and unpublished post/page files are removed automatically
 
 ## Theme & Styling
 
-The public theme is a single file, `theme.css`, edited directly — there is no preprocessor. It uses CSS custom properties for all colors:
+The public theme is a single file, `theme.css`, edited directly — there is no preprocessor. It uses CSS custom properties for all colors, declared in a `:root` block with `color-scheme: dark`. A `prefers-color-scheme: light` block right after it overrides the colors for readers whose system is set to light; a browser with no preference gets dark. There is no toggle:
 
-| Variable | Light | Dark |
-|----------|-------|------|
-| `--color-text` | `#1a1a1a` | `#e5e7eb` |
-| `--color-muted` | `#6b7280` | `#9ca3af` |
-| `--color-border` | `#e5e7eb` | `#374151` |
-| `--color-bg` | `#ffffff` | `#181818` |
-| `--color-code-bg` | `#f3f4f6` | `#2a2a2a` |
-| `--color-link` | `#2563eb` | `#60a5fa` |
+| Variable | Dark | Light | Used for |
+|----------|------|-------|----------|
+| `--color-bg` | `#081A2B` | `#F0F6F1` | the page |
+| `--color-surface` | `#123458` | `#FFFFFF` | note cards and panels |
+| `--color-slab` | `#286473` | `#1B4F6B` | article blocks, in the grid and as a post's header |
+| `--color-slab-ink` | `#F2E2BC` | same | text on the slab |
+| `--color-photo` | `#286473` | same | the caption strip on a photo card |
+| `--color-context` | `#85C79A` | same | what a reply, like, repost or bookmark is about, on its own page |
+| `--color-text` | `#EEF5EA` | `#0C2540` | headings and strong text |
+| `--color-text-soft` | `#C9DADB` | `#2F4A60` | running copy |
+| `--color-muted` | `#93B6C6` | `#54707C` | mono labels |
+| `--color-border` | `#1F4A6E` | `#CBDDD8` | frames and rules |
+| `--color-link` | `#85C79A` | `#1F6A7C` | links |
+| `--color-accent` | `#F2E2BC` | `#2C7A53` | focus ring, the intro's rule |
+| `--color-cursor` | `#85C79A` | `#2C7A53` | the blinking cursor after the site name |
 
-Dark mode activates automatically when the system preference is `dark`. The toggle button in the header overrides this and persists the choice in `localStorage`. An inline script in `<head>` applies the stored preference before the stylesheet loads, preventing any flash of the wrong color scheme.
+The photo strip and reply block are the same in both schemes, and highlighted code blocks stay dark in both (`--color-syntax-bg`).
+
+`OgImage`'s three colors are the *dark* `--color-bg`, `--color-text` and `--color-muted`, pinned by a test, so change them together. The card does not follow the light scheme.
+
+Dates, post kinds, nav and other small labels are set in the system monospace face (`--font-mono`). Two sizes are computed at build time because CSS cannot measure them: an article's `data-title-size` (`Post::titleSize()`, four steps by character count) and a short note's `data-note-size` (`Post::noteSize()`, ≤160 characters sets as a pull quote). Photo rows get each picture's `--ar` from `ImageTag::aspectRatio()`, so a row shares one height and nothing is cropped.
 
 The site is set in **DM Sans**, self-hosted from `fonts/` as two variable `.woff2` files — roman and italic, subset to latin + latin-ext with the weight axis clamped to 200–800 — and named once as `--font-sans` in `theme.css`. Self-hosted rather than served from Google's CDN because every CSP here is `font-src 'self'`. `templates/base.php` preloads the roman only; the italic loads when something italic is first encountered. To add custom styles without editing `theme.css`, use **Settings → Custom CSS**.
 
@@ -690,7 +704,7 @@ After editing the theme, rebuild the stylesheets alone rather than the whole sit
 php bin/build.php --css
 ```
 
-This regenerates both files and, when the critical subset changed, patches the inlined block in every already-generated page — a sub-second operation. The admin panel does the same automatically when it notices `theme.css` is newer than `theme.min.css`, though it does not patch existing pages.
+This regenerates the stylesheets and patches every already-generated page: the inlined block, and the `?v=` stamp on the stylesheet link, which is what makes a returning browser fetch the new file. It takes seconds at most. A release that also changes a template or a script needs the full build. The admin panel does the same automatically when it notices `theme.css` is newer than `theme.min.css`, though it does not patch existing pages.
 
 ---
 

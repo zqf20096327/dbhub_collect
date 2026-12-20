@@ -17,11 +17,14 @@ source with evidence levels each time.
 
 ## [What the model sees](https://t-macabee.github.io/lurp/MODEL_VIEW.html)
 
-A point-in-time map of one Lurp 4.2.0 index (extractor 1.16.0) of
-[eNoteV2](https://github.com/t-macabee/eNoteV2) (`eNote/eNote.sln` at `0c47454`, 7 projects):
-the evidence level of every edge, the DI, routing and EF Core surfaces, and the
-full edge ledgers behind them. [`scripts/model-view/`](scripts/model-view/)
-regenerates it.
+Point-in-time maps of Lurp indexes of three solutions. Each page shows the evidence
+level of every edge, the DI, routing, MediatR and EF Core surfaces that the solution
+has, and the full edge ledgers behind them. A switcher at the top of each page opens
+the other pages. [`scripts/model-view/`](scripts/model-view/) regenerates them.
+
+- [eNoteV2](https://t-macabee.github.io/lurp/MODEL_VIEW.html): a Lurp 4.4.0 index (extractor 1.16.0) of [eNoteV2](https://github.com/t-macabee/eNoteV2) (`eNote/eNote.sln` at `4ba9901`, 7 projects). MVC controller routes, a DI composition root and EF Core mappings.
+- [CleanArchitecture](https://t-macabee.github.io/lurp/MODEL_VIEW_CLEAN_ARCHITECTURE.html): a Lurp 4.4.0 index (extractor 1.16.0) of [CleanArchitecture](https://github.com/jasontaylordev/CleanArchitecture) (`CleanArchitecture.slnx` at `cee5565`, 13 projects). MediatR request handlers, an Aspire AppHost, Minimal API endpoint groups that the app maps by reflection, and NUnit tests that start the app in a `SetUpFixture`.
+- [Lurp](https://t-macabee.github.io/lurp/MODEL_VIEW_LURP.html): a Lurp 4.4.0 index (extractor 1.16.0) of [Lurp](https://github.com/t-macabee/lurp) itself (`Lurp.slnx` at `42a434d`, 9 projects). A CLI tool has few framework surfaces, so the survey shows only the MCP host registrations; the ledgers carry the full graph.
 
 ## Why this exists
 
@@ -43,6 +46,7 @@ separately.
 |---|---|
 | `context` | Assemble a bounded capsule of relevant code from a symbol or source location. |
 | `impact` | Follow typed relationships outward and list the affected symbols with a witness path. |
+| `query` | List an anchor's neighborhood: its spans, counts and rows by direction, relation, route and node filter, without fetching source. |
 | `diff` | Show semantic changes between two snapshots. |
 | `search` | Full-text search over source and symbols. |
 | `grep` | Literal/exact-text search over source content with line numbers. |
@@ -57,14 +61,14 @@ separately.
 | `timings` | Per-step performance data for a snapshot. |
 | `outline` | List declarations in a document with line spans. |
 | `diagnostics` | List compiler diagnostics captured at index time. |
-| `dead-candidates` | List dead-code candidates: no incoming LIVE edge (one-hop liveness), after a suppression ladder. Public surface (effective accessibility for every symbol, intersected with its containing types, plus internals of projects granting `InternalsVisibleTo` outside the snapshot), EF, serialization, framework and record conventions, process entry points and generated/test code are never reported as `proved_dead`. |
+| `dead-candidates` | List dead-code candidates; public API, conventions, entry points, generated and test code are never `proved_dead`. |
 
 ## Worked example
 
-Index a solution, then build a context capsule from a source location:
+Index a solution, then build a context capsule from a source location. This example uses [eNoteV2](https://github.com/t-macabee/eNoteV2) at `4ba9901` and a Release build of Lurp 4.4.1 (from `a6859c9` with the 4.4.1 release changes), run from the root of the eNoteV2 clone:
 
 ```bash
-lurp --mode=index --solution=MySolution.slnx --output-dir=./out
+lurp --mode=index --solution=eNote/eNote.sln --output-dir=./out
 lurp --mode=context --file=eNote.Application/Features/Academic/Courses/Services/CourseService.cs --line=11 --output-dir=./out --output=summary
 ```
 
@@ -72,18 +76,18 @@ lurp --mode=context --file=eNote.Application/Features/Academic/Courses/Services/
 
 ```
 capsule global::eNote.Application.Features.Academic.Courses.Services.CourseService.GetByIdForInstructorAsync (Method)
-  snapshot: 5ba62832c49646ef4c2dc8aa6b85c7a1  intent: inspect  maxHops: 3
-  content tokens:  7729/8000  (estimated_tokens: the budget basis)
-  delivery tokens: ~23294  (estimated_artifact_tokens: whole emitted file; size the context window from this)
+  snapshot: 2c67b79f357b4f489be0d5b6bb0c77af  intent: inspect  maxHops: 3
+  content tokens:  7658/8000  (estimated_tokens: the budget basis)
+  delivery tokens: ~17292  (estimated_artifact_tokens: whole emitted file; size the context window from this)
   truncated: True
   contracts                    1
-  direct_callees               25
+  direct_callees               11
   direct_callers               1
   registered_implementations   0
   relevant_tests               5
   second_degree_context        2
   surrounding_source           7
-  incoming_witness_paths: 3  outgoing_witness_paths: 3  uncertainties: 6
+  incoming_witness_paths: 3  outgoing_witness_paths: 3  uncertainties: 1
   omitted: registered_implementations (unmodeled_construct)
   omitted: outgoing_paths (summarized)
   omitted: surrounding_source (summarized) : fetch with --tier=surrounding_source
@@ -108,7 +112,7 @@ older runtime does not. Indexing and solution-backed status
 solution should be restored (an unrestored project still indexes, with a warning and missing edges; see "Restore first" below).
 
 ```bash
-dotnet tool install --global lurp --version 4.2.0
+dotnet tool install --global lurp --version 4.4.1
 lurp --mode=index --solution=path/to/Your.slnx
 ```
 
@@ -116,11 +120,8 @@ Without `--output-dir`, the database and the capsule files go to
 `%LOCALAPPDATA%\lurp\<sha256-12 of the solution path>\` on Windows and to
 `~/.local/share/lurp/<sha256-12 of the solution path>/` on Linux (under
 `$XDG_DATA_HOME` when it is set). Pass `--output-dir=./out` to put them
-elsewhere. The MSBuild design-time intermediates go to that cache folder,
-unless the project moves its own intermediate path or assigns
-`CustomBeforeMicrosoftCommonTargets` in its project file; then the design-time
-files stay in the project's own `obj/` and the run reports
-`intermediate_redirect_not_applied`.
+elsewhere. All other write locations, including the MSBuild design-time
+intermediates, are in [SECURITY.md](SECURITY.md#what-lurp-writes).
 
 <details>
 <summary>Build from source & environment variables</summary>
@@ -132,21 +133,13 @@ dotnet run --project src -- --mode=index --solution=path/to/Your.slnx --output-d
 
 Environment variables `LURP_SOLUTION_PATH` and `LURP_OUTPUT_DIR` are equivalent to
 `--solution=` and `--output-dir=`. Requires .NET 10 SDK (the root `global.json`
-pins one exact version, see CONTRIBUTING; Roslyn 5.6 requires `net10.0`).
+pins one exact version, see CONTRIBUTING; Lurp hosts Roslyn 5.12 and targets `net10.0`).
 
-**Installing a local build as the global tool:** if you pack a local build and its
-version number matches the version already on nuget.org, `dotnet tool install
---global --add-source <path> lurp` can silently
-install the nuget.org copy instead of yours. `--add-source` only appends a source;
-it does not remove nuget.org, and when two sources offer the same version, NuGet is
-free to pick either one. Use `--source <path>` instead — it replaces every other
-source, so only your local build is visible. Confirm afterward with
-`lurp --version`, which prints the schema/extractor/CLI-MCP-contract versions the
-installed binary was built with — compare that against the docs you're reading; a
-mismatch means `dotnet tool install` pulled an older published build than the repo
-this doc came from. This will bite again on every future local build that reuses
-an already-published version number; bump the local package version before packing, or
-always install with `--source`, never `--add-source`.
+**Installing a local build as the global tool:** `dotnet tool install --global
+--add-source <path> lurp` can install the nuget.org copy when your local package
+has the same version, because `--add-source` keeps nuget.org. Install with
+`--source <path>` instead, and bump the local package version before you pack.
+Run `lurp --version` afterward to confirm that the installed build is yours.
 
 </details>
 
@@ -163,6 +156,7 @@ Task-first lookup for things you already know Lurp can do but not which mode doe
 | See what changed between two indexing runs | `lurp --mode=diff --from-snapshot=<id> --to-snapshot=<id> --output-dir=./out` |
 | Pull just the code relevant to a change | `lurp --mode=context --file=<path> --line=<n> --output-dir=./out` |
 | Find what depends on a symbol | `lurp --mode=impact --symbol=<id> --direction=upstream --output-dir=./out` |
+| Count a symbol's neighborhood without fetching its neighbors | `lurp --mode=query --symbol=<id> --output-dir=./out` |
 | Find direct callers of a symbol | `lurp --mode=context --symbol=<id> --tier=direct_callers --output-dir=./out` |
 
 ## Framework adapters
@@ -174,56 +168,62 @@ the evidence ladder is in [§4.2](docs/ARCHITECTURE.md#42-evidence-ladder).
 
 ## Limitations
 
-- **ASP.NET Core endpoints.** Lurp models Minimal API routes and uses `?` for a route part it cannot read. It does not model SignalR, gRPC, health checks, Razor Pages or conventional controller routes.
+- **ASP.NET Core endpoints.** Lurp models attribute-routed controller actions and Minimal API routes, and uses `?` for a route part it cannot read. It does not model SignalR, gRPC, health checks, Razor Pages or conventional controller routes.
 - **Windows and Linux only**: macOS is not tested.
-- **Multi-target projects are indexed as a union**: one snapshot per index run holds every target framework the solution declares. The declared TFM list is recorded per project and the per-symbol TFM set is recorded per snapshot, but CLI/MCP reads do not surface the per-symbol set, so a member present in only one target framework cannot be told apart by a consumer from one present in all of them.
-- **Source generators.** Lurp indexes C# output from source generators as generated documents. Use `--include-generated` to include them in reads that hide generated code by default. Lurp omits generator diagnostics and does not map generated code back to its inputs. Lurp indexes gitignored compile items. It excludes compile items under `bin/` and `obj/` and counts them in `excluded_document` completeness rows.
+- **Multi-target projects are indexed as a union**: one snapshot per index run holds every target framework the solution declares. The declared TFM list is recorded per project, and declarations and symbols from all target frameworks are stored together in one snapshot. The index does not record which target framework a declaration came from, so a member present in only one target framework cannot be told apart by a consumer from one present in all of them.
+- **Source generators.** Lurp indexes C# output from source generators as generated documents; `--include-generated` shows them in reads that hide generated code by default. Lurp indexes gitignored compile items. The generator, analyzer and Razor gaps are in [Declared boundaries](docs/ARCHITECTURE.md#61-declared-boundaries).
 - **Additional files.** A change to a project's additional files changes the configuration identity and forces a full rebuild.
 - **Reflection string-literal candidates are `name_candidate`**, not `compiler_proved`.
 - **3-snapshot retention**: the 3 newest complete snapshots and their document versions are retained; older ones are pruned automatically, except a snapshot pinned via `pin-snapshot`, which is kept in addition and does not take a slot.
-- **Restore first**: an unrestored project still indexes, with a warning, but `MSBuildWorkspace` cannot resolve its references, so edges are missing and diagnostics are wrong. Run `dotnet restore` before `--mode=index`.
-- **NuGet audit warnings look like load failures**: `MSBuildWorkspace` reports a NuGet vulnerability warning as a failure-level workspace diagnostic, so the index run prints `WARNING: workspace load reported N failure-level diagnostic(s)` with the package message. Such a warning does not stop the index.
+- **Restore first.** Run `dotnet restore` before `--mode=index`. Lurp checks the evaluated `ProjectAssetsFile` for each project file (under `obj/` by default, under `artifacts/obj/<project>/` with the artifacts layout). If the file is missing, Lurp warns and continues. Missing references can cause missing edges and incorrect diagnostics.
+- **MSBuild warnings show in the workspace load list**: Roslyn reports each MSBuild error and each MSBuild warning of the workspace load (for example a NuGet audit warning) with the same kind, with the text "Msbuild failed when processing the file" and without its MSBuild code. So the index run prints all of them under `WARNING: the workspace load reported N error(s) or warning(s):`, one `  - <message>` line each, and does not say which are errors. A warning does not stop the index.
 
 ## Performance
 
 | Measurement | Value |
 |---|---|
-| eNoteV2 (402 docs at `4ba9901`) full index | 18.5 s |
+| eNoteV2 (425 docs at `4ba9901`) full index | 19.7 s |
 | eNoteV2 incremental (no changes) | 0.2 s |
 | Capsule token estimates | `estimated_tokens` (content) vs `estimated_artifact_tokens` (delivery) |
 
-Measured on 2026-11-21 with Lurp 4.0.0 (Release build from `f683ccf` with the P2-S23 changes) and eNoteV2 at `4ba9901`. The performance harness (`--protocol=gate`) reports the median wall time of five runs after three warm-up runs. The machine used an Intel Core i5-12500H and 16 GB of RAM. It ran Fedora Linux 45 (KDE Plasma Desktop Edition) on AC power with the TuneD Balanced profile. A no-change run hashes every document. The first run after the machine has been idle for hours can be much slower, because the source files are read cold.
+Measured on 2026-12-08 with Lurp 4.4.1 (Release build from `a6859c9` with the 4.4.1 release changes) and eNoteV2 at `4ba9901`. The performance harness (`--protocol=gate`) reports the median wall time of five runs after three warm-up runs. The machine used an Intel Core i5-12500H and 16 GB of RAM. It ran Fedora Linux 45 (KDE Plasma Desktop Edition) on AC power with the TuneD Balanced profile. A no-change run hashes every document. The first run after the machine has been idle for hours can be much slower, because the source files are read cold.
 
 ## Status & roadmap
 
-Shipped as a global tool (`dotnet tool install lurp`). This source tree is <!-- generated:versions -->tool 4.2.0, schema v58, extractor 1.16.0, CLI/MCP contract v9, output schema v8<!-- /generated:versions -->. Each release, and whether it needs an index run, is listed under
-[Documentation & license](#documentation--license). `windows-latest`
+Shipped as a global tool (`dotnet tool install lurp`). This source tree is <!-- generated:versions -->tool 4.4.1, schema v61, extractor 1.17.0, CLI/MCP contract v11, output schema v9<!-- /generated:versions -->. Each release, and whether it needs an index run, is listed under
+[Documentation & license](#documentation--license). The draft 5.0.0 release advances the extractor to 1.17.0; the next index run re-extracts once, an existing snapshot stays readable and a pin stays until advanced or cleared. `windows-latest`
 and `ubuntu-latest` CI plus a manual real-parity gate on eNoteV2 that runs on Windows and Linux
 GitHub-hosted runners (`workflow_dispatch`); a release publishes only the CI-built package of a commit
-that passed that gate, unless the release run is started with an `override_reason` (see [CONTRIBUTING.md](CONTRIBUTING.md#releasing)). Roadmap: surfacing the
-per-symbol TFM set in reads and richer DI parameter-type matching are postponed
-by design (see
-[DeclaredBoundaries](notes/TRUST_KERNEL.md#declared-boundaries-registry-capsule-audit-task-7)).
+that passed that gate, unless the release run is started with an `override_reason` (see [CONTRIBUTING.md](CONTRIBUTING.md#releasing)).
+Postponed work is tracked in [Explicitly postponed](notes/TRUST_KERNEL.md#explicitly-postponed).
+
+## MCP server
+
+`--mode=serve` exposes <!-- generated:mcp-tools:read -->17 read tools (`lurp_context`, `lurp_get_source`, `lurp_outline`, `lurp_navigate`, `lurp_find_symbol`, `lurp_search`, `lurp_impact`, `lurp_diff`, `lurp_get_symbol`, `lurp_get_annotations`, `lurp_diagnostics`, `lurp_grep`, `lurp_status`, `lurp_timings`, `lurp_refresh`, `lurp_dead_candidates`, `lurp_query`)<!-- /generated:mcp-tools:read --> over stdio; `--enable-write-tools` additionally registers <!-- generated:mcp-tools:write -->`lurp_index` and `lurp_retract_annotation`<!-- /generated:mcp-tools:write --> (background re-index and annotation retraction). Index first via CLI, then serve. See [CLI_REFERENCE.md#mcp-server---modeserve](docs/CLI_REFERENCE.md#mcp-server---modeserve).
 
 ## Documentation & license
 
 - [ARCHITECTURE.md](docs/ARCHITECTURE.md): product model, storage, pipeline, rules.
 - [CLI_REFERENCE.md](docs/CLI_REFERENCE.md): commands, options, output shapes, snapshot lifecycle, MCP.
-- [RELEASE_NOTES_4.3.0.md](docs/RELEASE_NOTES_4.3.0.md) (draft)
-- [RELEASE_NOTES_4.2.0.md](docs/RELEASE_NOTES_4.2.0.md): updated declaration spans, symbol search ranking, impact and context traversal, and expanded framework coverage, and user annotations stored per workspace. Run one full index after the upgrade.
-- [RELEASE_NOTES_4.1.0.md](docs/RELEASE_NOTES_4.1.0.md): the 4.1.0 changes to EF Core mapping and the MCP tool results (CLI/MCP contract 8). Run one full index after the upgrade.
-- [RELEASE_NOTES_4.0.0.md](docs/RELEASE_NOTES_4.0.0.md): the 4.0.0 changes to extraction, storage, indexing and the CLI/MCP contract. Run one full index after the upgrade.
-- [RELEASE_NOTES_3.6.1.md](docs/RELEASE_NOTES_3.6.1.md): the 3.6.1 changes (release workflow waits up to 60 minutes for nuget.org to index); no index run is needed.
-- [RELEASE_NOTES_3.6.0.md](docs/RELEASE_NOTES_3.6.0.md): the 3.6.0 changes (Linux support, Windows-built manifests read on Linux, lock files kept after a run, and a clear error for a manifest without `git_root`/`solution_path`); no index run is needed.
-- [RELEASE_NOTES_3.5.2.md](docs/RELEASE_NOTES_3.5.2.md): the 3.5.2 changes (the dead-candidate `generated_excluded` text, the `lurp_dead_candidates` description, MCP `lurp_index` failure reporting, and the MSBuild/SDK failure cause); no index run is needed.
-- [RELEASE_NOTES_3.5.1.md](docs/RELEASE_NOTES_3.5.1.md): the 3.5.1 changes (the `--context-lines=` rule for every `get-symbol` view, the annotations path description, and the 3.5.0 documentation corrections); no index run is needed.
-- [RELEASE_NOTES_3.5.0.md](docs/RELEASE_NOTES_3.5.0.md): the 3.5.0 changes (CLI/MCP contract 6, primary-constructor and `nameof` facts, new input errors) and the one index run it needs.
-- [RELEASE_NOTES_3.0.2.md](docs/RELEASE_NOTES_3.0.2.md): the 3.0.2 changes (partial-type edge locations, errors that 3.0.1 hid) and the one index run it needs.
-- [RELEASE_NOTES_3.0.1.md](docs/RELEASE_NOTES_3.0.1.md): the 3.0.1 fix (an index run that failed after a re-pin).
-- [RELEASE_NOTES_3.0.0.md](docs/RELEASE_NOTES_3.0.0.md): changes from 2.0.0 and how to upgrade.
-- [RELEASE_NOTES_2.0.0.md](docs/RELEASE_NOTES_2.0.0.md): breaking changes from 1.x and how to migrate.
 - [SECURITY.md](SECURITY.md): how to report a vulnerability, trust boundaries, MCP tool access and limits, what Lurp writes.
 - [VERSIONING.md](VERSIONING.md): what counts as a breaking CLI/MCP change.
 - MIT license, see [LICENSE](LICENSE).
 
-Also MCP: `--mode=serve` exposes <!-- generated:mcp-tools:read -->16 read tools (`lurp_context`, `lurp_get_source`, `lurp_outline`, `lurp_navigate`, `lurp_find_symbol`, `lurp_search`, `lurp_impact`, `lurp_diff`, `lurp_get_symbol`, `lurp_get_annotations`, `lurp_diagnostics`, `lurp_grep`, `lurp_status`, `lurp_timings`, `lurp_refresh`, `lurp_dead_candidates`)<!-- /generated:mcp-tools:read --> over stdio; `--enable-write-tools` additionally registers <!-- generated:mcp-tools:write -->`lurp_index` and `lurp_retract_annotation`<!-- /generated:mcp-tools:write --> (background re-index and annotation retraction). Index first via CLI, then serve. See [CLI_REFERENCE.md#mcp-server---modeserve](docs/CLI_REFERENCE.md#mcp-server---modeserve).
+### Release notes
+
+- [RELEASE_NOTES_5.0.0.md](docs/RELEASE_NOTES_5.0.0.md) (draft)
+- [RELEASE_NOTES_4.4.1.md](docs/RELEASE_NOTES_4.4.1.md): a capsule tier cut to a prefix stays `budget_exhausted` when its item source is also cut, the per-item source cap includes the truncation marker, and the CLI reference states the order of each capsule tier; no index run is needed.
+- [RELEASE_NOTES_4.4.0.md](docs/RELEASE_NOTES_4.4.0.md): bounded pages for impact and context tiers, an impact hop table, capsule source shown once, compact MCP tool text, no orphan edges after a full index, new query indexes, faster incremental indexes and a smaller package (CLI/MCP contract 11). Run an index after the upgrade: an incremental index is enough.
+- [RELEASE_NOTES_4.3.0.md](docs/RELEASE_NOTES_4.3.0.md): Razor and MSBuild-written generated code indexed, serializer-bound members and declared constructor activation in dead-candidates, Minimal API group prefixes from extension blocks, MVC action scope, `TestedBy` through `WebApplicationFactory` and shared test setup, and a null `navigate` target in the CLI (CLI/MCP contract 10). Run one full index after the upgrade.
+- [RELEASE_NOTES_4.2.0.md](docs/RELEASE_NOTES_4.2.0.md): updated declaration spans, symbol search ranking, impact and context traversal, and expanded framework coverage, and user annotations stored per workspace. Run one full index after the upgrade.
+- [RELEASE_NOTES_4.1.0.md](docs/RELEASE_NOTES_4.1.0.md): the 4.1.0 changes to EF Core mapping and the MCP tool results (CLI/MCP contract 8). Run one full index after the upgrade.
+- [RELEASE_NOTES_4.0.0.md](docs/RELEASE_NOTES_4.0.0.md): the 4.0.0 changes to extraction, storage, indexing and the CLI/MCP contract. Run one full index after the upgrade.
+- [RELEASE_NOTES_3.6.1.md](docs/RELEASE_NOTES_3.6.1.md): the release workflow waits up to 60 minutes for nuget.org to index; no index run is needed.
+- [RELEASE_NOTES_3.6.0.md](docs/RELEASE_NOTES_3.6.0.md): Linux support and Windows-built manifests read on Linux; no index run is needed.
+- [RELEASE_NOTES_3.5.2.md](docs/RELEASE_NOTES_3.5.2.md): dead-candidate text, MCP `lurp_index` failure reporting and the MSBuild/SDK failure cause; no index run is needed.
+- [RELEASE_NOTES_3.5.1.md](docs/RELEASE_NOTES_3.5.1.md): the `--context-lines=` rule for every `get-symbol` view and 3.5.0 documentation corrections; no index run is needed.
+- [RELEASE_NOTES_3.5.0.md](docs/RELEASE_NOTES_3.5.0.md): CLI/MCP contract 6, primary-constructor and `nameof` facts, and new input errors; needs one index run.
+- [RELEASE_NOTES_3.0.2.md](docs/RELEASE_NOTES_3.0.2.md): partial-type edge locations and errors that 3.0.1 hid; needs one index run.
+- [RELEASE_NOTES_3.0.1.md](docs/RELEASE_NOTES_3.0.1.md): a fix for an index run that failed after a re-pin.
+- [RELEASE_NOTES_3.0.0.md](docs/RELEASE_NOTES_3.0.0.md): changes from 2.0.0 and how to upgrade.
+- [RELEASE_NOTES_2.0.0.md](docs/RELEASE_NOTES_2.0.0.md): breaking changes from 1.x and how to migrate.

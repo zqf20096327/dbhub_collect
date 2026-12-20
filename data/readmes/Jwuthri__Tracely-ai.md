@@ -220,6 +220,11 @@ per component with its own logs, metrics and CPU/RAM limits:
 [`deploy/coolify/README.md`](deploy/coolify/README.md), which also covers the single-bundle
 [`docker-compose.coolify.yml`](docker-compose.coolify.yml).
 
+**Deploying with your agent on [Floo](https://getfloo.com)?** Floo runs the backend, worker and
+frontend apps and provides the managed Postgres database; ClickHouse, Redis and MinIO stay on a
+host you control. See [`deploy/floo/README.md`](deploy/floo/README.md) (every variable pre-written
+in [`.env.floo.example`](deploy/floo/.env.floo.example)).
+
 Prefer to wire it yourself, or deploying somewhere else? The manual walkthrough is
 [`deploy/railway/README.md`](deploy/railway/README.md) (every variable pre-written in
 [`.env.railway.example`](deploy/railway/.env.railway.example)). On AWS EKS or any other Kubernetes cluster,
@@ -332,7 +337,9 @@ if any of them fails — a new agent is covered the day someone writes its first
 <summary><b>Option B — gate the traces your CI already emits</b></summary>
 
 If your pipeline already runs your agent instrumented with `tracely.env=ci`, the gate matches those
-traces to your promoted cases (by input) and returns PASS/FAIL.
+traces to your promoted cases (by input) and returns PASS/FAIL. The action only accepts traces from
+*this* workflow run, so the step that runs your agent must export the same `TRACELY_RUN_ID` (the SDK
+stamps it on every span); without it every case is INCOMPLETE and the job fails.
 
 ```yaml
 # .github/workflows/tracely.yml
@@ -347,7 +354,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # → your existing step(s) that run the agent and emit env=ci traces go here ←
+      # → your existing step(s) that run the agent and emit env=ci traces go here, with: ←
+      #     env:
+      #       TRACELY_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
       - uses: Jwuthri/Tracely-ai/.github/actions/tracely-gate@master
         with:
           mode:  gate                          # grade the ci traces this workflow emitted

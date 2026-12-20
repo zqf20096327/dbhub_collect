@@ -2,9 +2,37 @@
 
 面向本机开发与学习的编程评测工作台。支持 Java、C 和 C++，可编辑题目、配置执行规则和用例、运行自测、提交评测并查看历史。
 
+## 功能截图
+
+自测和提交结果来自本地评测服务，使用内置的“山径灯笼”示例题。
+
+### 练习与自测
+
+在题面旁编辑 Java 代码，填入自测输入，查看程序输出和用时。
+
+![练习工作台展示山径灯笼的题面、Java 编辑器、自测输入和输出 3](docs/screenshots/practice-trial.png)
+
+### 评测结果与提交历史
+
+从提交历史打开记录，可查看各用例的判定和用时，并展开当时提交的源代码。
+
+![提交历史中的 Java 记录显示通过，详情列出两个示例用例和两个隐藏用例](docs/screenshots/submission-history.png)
+
+### 题目管理
+
+配置题面、运行限制和输出比较方式，并为用例填写标准输入与期望输出。
+
+![题目管理中的两数之和草稿，包含评测规则、公开示例和保存按钮](docs/screenshots/problem-authoring.png)
+
+## 近期更新
+
+- 查看提交历史时保留最近选中的记录，避免较早发出的请求覆盖当前选择。 [PR #1](https://github.com/doudou0308/MultiLang-OJ-LLM/pull/1)
+- 本地冒烟脚本规范化 `OJ_TEST_URL`，可按下文的自定义端口示例运行。 [PR #7](https://github.com/doudou0308/MultiLang-OJ-LLM/pull/7) · [PR #5](https://github.com/doudou0308/MultiLang-OJ-LLM/pull/5)
+- 增加进程超时、输出上限与子进程占用输出流的回归测试。 [PR #2](https://github.com/doudou0308/MultiLang-OJ-LLM/pull/2) · [PR #4](https://github.com/doudou0308/MultiLang-OJ-LLM/pull/4)
+
 ## 本地启动
 
-需要 JDK 17、Maven 3.6+、MySQL 8，以及 PATH 上的 GCC 和 G++。MySQL 中先建库：
+需要 JDK 17、Maven 3.6+、MySQL 8，以及 PATH 上的 GCC 和 G++。Linux 还需要 PATH 上的 `mkfifo`（通常由 coreutils 提供）。MySQL 中先建库：
 
 ```sql
 CREATE DATABASE local_judge CHARACTER SET utf8mb4;
@@ -17,7 +45,7 @@ $env:OJ_DB_USER = 'local_judge'
 # MySQL 账号有密码时，在当前终端输入：
 $env:OJ_DB_PASSWORD = Read-Host -MaskInput 'MySQL 密码'
 mvn verify
-java -jar target/local-judge-2.0.0-SNAPSHOT.jar
+java -jar target/local-judge-2.0.0.jar
 ```
 
 浏览器打开 <http://127.0.0.1:8080>。使用 `OJ_PORT` 可更换端口。程序会自动建表并在空库安装一道练习题。设置 `OJ_SEED_SAMPLE=false` 可从空题库启动。

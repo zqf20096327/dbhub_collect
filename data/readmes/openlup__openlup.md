@@ -1,44 +1,210 @@
-# OpenLup
+<h1 align="center">OpenLup</h1>
 
-**Subscription-first, open-source commerce for physical products.**
+<p align="center"><strong>The AI commerce engine.</strong><br>
+Your coding agent builds the store. Buying agents get honest terms. Subscriptions run themselves.</p>
 
-OpenLup gives your TypeScript application the commerce engines a
-recurring-order store needs: renewals, dunning and payment recovery, checkout,
-fulfilment, invoicing and customer self-service, as npm packages for Node.js and
-PostgreSQL. Your application owns its brand, catalogue, policies and
-integrations; OpenLup supplies reusable engines and contracts, on code you own.
+<p align="center">
+<a href="https://www.npmjs.com/package/@openlup/core"><img alt="npm" src="https://img.shields.io/npm/v/@openlup/core?label=npm"></a>
+<a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
+<a href="https://github.com/openlup/openlup/actions/workflows/published-tree-ci.yml"><img alt="Published Tree CI" src="https://github.com/openlup/openlup/actions/workflows/published-tree-ci.yml/badge.svg?branch=main"></a>
+<a href="packages/core/docs/guide/reference/stability.md#public-api"><img alt="Stable 1.x" src="https://img.shields.io/badge/API-stable%201.x-brightgreen"></a>
+<a href="https://nodejs.org"><img alt="Node 24" src="https://img.shields.io/badge/node-24.x-339933"></a>
+</p>
+
+<p align="center">
+<a href="https://openlup.com">Website</a> ·
+<a href="packages/core/docs/guide/README.md">Docs</a> ·
+<a href="#quickstart">Quickstart</a> ·
+<a href="ROADMAP.md">Roadmap</a> ·
+<a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+OpenLup is a free, open-source (Apache-2.0) AI commerce engine: TypeScript
+packages for Node.js and PostgreSQL that your coding agent builds a store on, in
+your own code. Checkout, catalogue and one-time orders are in the box, and so are
+subscriptions, renewals, dunning and payment recovery. Your application owns its
+brand, catalogue, policies and integrations; OpenLup supplies the engine and its
+contracts, and takes no share of your revenue.
 
 Shaped by real subscription-commerce work at [Velipet](https://velipet.com/)
 and designed for development with AI agents, OpenLup combines explicit domain
 boundaries, typed ports and executable contract checks.
 
-[Reader guide](packages/core/docs/guide/README.md) ·
-[Start here](packages/core/docs/guide/start/README.md) ·
-[Apache-2.0](LICENSE)
+**Who it is for.** Teams that build with an AI coding agent and run a physical-goods
+business where subscriptions are the lever: consumables, refills, boxes. The code, the
+data and the hosting stay yours. A one-product store
+that a template already serves well does not need OpenLup.
 
-<a id="status-development-preview"></a>
+## Why OpenLup
+
+**Your coding agent builds the store.** The agent works in your repository, on
+your code. `openlup-context` tells it what is installed and which guide matches
+that version, and the installed guide ships offline with the packages. When it
+gets something wrong, runtime refusals carry stable codes, and the `openlup`
+verify and upgrade checks name each finding with its cause, fix and recheck. The
+engine's money and delivery rules are proven by database tests, so a fast agent
+cannot quietly break them. Providers reach your repository as code you
+read and review, from [provider recipes](https://github.com/openlup/recipes).
+
+**Buying agents get honest terms.** The engine gives a customer, or the AI agent
+buying for them, one total from the server, and a renewal charges the agreed, frozen terms. A change applies
+only at the price it was shown, a retry never becomes a second order, nothing
+is charged without consent on record, and cancel, pause, skip and resume are
+commands rather than phone calls. Guest checkout has no account wall, and every
+refusal is a stable, machine-readable code. Protocol adapters for buying agents
+are planned, not shipped; see the [roadmap](ROADMAP.md).
+
+**Subscriptions run themselves.** Renewals charge frozen terms. Failed payments
+climb a retry ladder with dunning and recovery links. A late delivery extends
+the next cycle instead of stacking parcels. Customers pause, skip, swap and
+cancel on their own, and invoices and fulfilment follow the same cycle.
+
+## What is in the box
+
+- **Subscriptions:** activation, cadence, automatic renewal from frozen terms,
+  payment retries, dunning and recovery links, pause, skip, resume and save
+  offers, and delivery alignment.
+- **Checkout and payments:** server-authoritative quotes, guest checkout,
+  prepared payment attempts, verified provider evidence and reconciliation.
+- **Fulfilment and invoicing:** paid handoff, fenced dispatch, tracking, stock
+  reservations, and invoice issue, correction and reversal.
+- **Catalogue, pricing and tax:** governed catalogue publication on native
+  PostgreSQL, bundles, promotions, and opt-in tax-inclusive and tax-exclusive paths.
+- **Customer self-service:** order and invoice history, and subscription, date,
+  item, address and payment-method changes.
+- **Agent surfaces:** the `openlup-context` tool (search, upgrade impact,
+  doctor, agent-rules sync and an MCP server), `openlup settings` discovery by
+  goal, and `openlup recipe` for provider recipes, with experimental read-only
+  MCP servers for settings and recipes.
+- **Runtime:** transactional outbox, lease-aware scheduled jobs, HTTP and BFF
+  dispatch, and the packaged PostgreSQL migration catalogue.
+
+Nothing activates on import: your application selects services and supplies
+ports, credentials and policy. The [source map](docs/platform/SOURCE_MAP.md)
+lists every domain with its owner and code paths, and the
+[maturity reference](packages/core/docs/guide/reference/maturity.md) classifies
+each subpath.
+
+## Quickstart
+
+Requires Node 24 and npm 11.19.0.
+
+**Try the demo store.** The [demo store](https://github.com/openlup/demo-store) is a
+first-party store built only from the published npm packages. It pins its own
+package set, which can trail the latest release. With Docker Compose
+available:
+
+```sh
+git clone https://github.com/openlup/demo-store.git
+cd demo-store
+npm ci
+./lifecycle up
+```
+
+It serves a local, passwordless demonstration at `http://127.0.0.1:4319`, with
+subscription and one-time purchases. `./lifecycle down` stops it and keeps the data.
+
+**Add OpenLup to your application.** From your application's root, look up the
+published version, then install it at that exact version:
+
+```sh
+npm view @openlup/core version
+npm install --save-exact @openlup/core@<version>
+```
+
+Use the same exact version for every `@openlup/*` package you install. Then
+read the installed guide and ask your agent's context tool what is available:
+
+```sh
+./node_modules/.bin/openlup-context search "subscription renewal"
+```
+
+Continue with [Adopt OpenLup from npm](packages/core/docs/guide/start/adopt-from-npm.md),
+the [tutorial](packages/core/docs/guide/start/tutorial.md) and the
+[evaluation boundaries](packages/core/docs/guide/reference/limits.md#evaluation-boundaries).
+A source checkout is not a supported installation: see the
+[install policy](.github/INSTALL_SUPPORT_POLICY.md).
+
+A small taste of the engine, calculating renewal-payment retry times with an
+application-supplied policy:
+
+```ts
+import { nextRetryAttemptAt } from "@openlup/core/subscription";
+
+const failedAt = "2026-01-10T09:00:00.000Z";
+const cadence = { backoffHours: [24, 72] };
+
+nextRetryAttemptAt(failedAt, 1, cadence); // "2026-01-11T09:00:00.000Z"
+nextRetryAttemptAt(failedAt, 2, cadence); // "2026-01-13T09:00:00.000Z"
+nextRetryAttemptAt(failedAt, 3, cadence); // null: the retry budget is exhausted
+```
+
+This calculates a time; it does not schedule work, persist state or charge.
+See the [example explanation](packages/core/docs/guide/start/tutorial.md#calculate-a-retry-time).
+
+## How it works
+
+```mermaid
+flowchart TB
+  agent["Your coding agent"] -->|"changes, checked by openlup-context and refusals"| app
+  subgraph app["Your store, in your repository"]
+    ui["Offer, bundles, checkout UI, pricing rules"]
+    adapters["Provider adapters from recipes"]
+  end
+  app -->|"stable 1.x API"| engine
+  subgraph engine["OpenLup engine, npm packages"]
+    core["@openlup/core: contracts and pure engines"]
+    platform["@openlup/platform: runtime, services, migrations"]
+    outbox["@openlup/outbox: transactional events and jobs"]
+  end
+  engine --> pg[("PostgreSQL")]
+  buyer["Customer or buying agent"] --> app
+```
+
+Your code sits on a stable API, and an engine upgrade replaces only the layer
+underneath. Browser-shareable contracts stay separate from server execution, and
+provider SDKs, environment readers and payload translation stay behind adapters.
+Each deployment serves one store. Portable PostgreSQL works without Supabase; the
+managed Supabase installation has its own migration history. The reference UI uses
+React, Vite and Tailwind CSS, but Core does not require that frontend stack. Read
+[architecture and ownership](packages/core/docs/guide/concepts/architecture-and-ownership.md).
+
+## Packages
+
+| Package | Responsibility | Export maturity |
+| --- | --- | --- |
+| [`@openlup/core`](packages/core/README.md) | Commerce contracts, pure engines and the `openlup-context` agent tool | [Core table](packages/core/docs/guide/start/README.md#openlupcore) |
+| [`@openlup/outbox`](packages/outbox/README.md) | Transactional enqueue, at-least-once dispatch and scheduled jobs | [Outbox table](packages/core/docs/guide/start/README.md#openlupoutbox) |
+| [`@openlup/platform`](packages/platform/README.md) | Server runtime, optional commerce services and the `openlup` CLI | [Platform table](packages/core/docs/guide/start/README.md#openlupplatform) |
+
+Install every package you use at the same exact version, and upgrade them together.
 
 ## Status: stable 1.x
 
-OpenLup 1.0.0 began the stable 1.x line; the current npm package set is 1.5.1, a documentation patch on top of 1.5.0.
+OpenLup 1.0.0 began the stable 1.x line; the current npm package set is 1.15.0
+([upgrade notes](packages/core/docs/guide/upgrade/v1-15-0.md),
+[all releases](https://github.com/openlup/openlup/releases)). Earlier notes are in the
+[upgrade index](packages/core/docs/guide/upgrade/README.md).
+
 The [stability reference](packages/core/docs/guide/reference/stability.md#public-api)
-owns the compatibility commitment and links to the generated subpath classifications.
-The [support window](.github/VERSIONING_AND_EOL.md#support-window) and
-[supported installation](.github/INSTALL_SUPPORT_POLICY.md) define what to rely on.
-Source availability and a successful build do not establish production readiness.
+owns the compatibility commitment and links to the generated subpath
+classifications. The [support window](.github/VERSIONING_AND_EOL.md#support-window)
+and [supported installation](.github/INSTALL_SUPPORT_POLICY.md) define what to
+rely on: install the published npm packages at one exact version. A source
+checkout is for contributors, not a supported installation, and
+[nothing in this project carries a service-level agreement](.github/SUPPORT.md).
 
-New in 1.5.0 ([upgrade notes](packages/core/docs/guide/upgrade/v1-5-0.md)):
+**Current limits.** Selling live in the United States waits on a legal, tax and
+operational pilot gate, and OpenLup makes no legal or tax compliance claim; the
+[storefront capability list](packages/core/docs/guide/reference/storefront-capabilities.md)
+states what a selling store may need and whether this version supports it. Read
+[current limits](packages/core/docs/guide/reference/limits.md) and the
+[release evidence boundary](packages/core/docs/guide/reference/stability.md#release-evidence).
 
-- Opt-in, experimental tax-exclusive commerce for native PostgreSQL stores:
-  net price lists, destination tax through a tax calculation port, and
-  `net_fixed` subscriptions whose renewals recalculate tax. `storefrontCapabilities`
-  still reports end-to-end destination tax at checkout as not yet supported.
-- Opt-in tax-inclusive baskets with several VAT rates in one store.
-- Stable storefront continuation contracts: your own UI resumes one purchase
-  across reloads and lost responses.
-- Offline upgrade tooling: `openlup-context impact`, `doctor` and `agents-sync`.
-- A renewal billing fix that refuses a stale renewal snapshot instead of
-  charging a pre-edit amount.
+**Roadmap.** U.S. market readiness is the current priority, with provider
+recipes in active development alongside it. Hostability and agent commerce
+(purchases by buyers' AI agents) follow. The [roadmap](ROADMAP.md) carries status
+and order, which are plans rather than release commitments.
 
 ## Shaped by a real business
 
@@ -64,132 +230,18 @@ its own brand, catalog, policies and provider composition.
 *Velipet's English storefront. Application-specific branding and content;
 not the generic OpenLup reference profile.*
 
-## Is OpenLup for you?
+## Documentation
 
-Read the [overview](packages/core/docs/guide/start/README.md) for application ownership, package choices and next steps.
+- [Reader guide](packages/core/docs/guide/README.md), [glossary](packages/core/docs/guide/glossary.md) and [upgrades](packages/core/docs/guide/upgrade/README.md).
+- [Provider recipes catalog](https://github.com/openlup/recipes) and [provider recipe guide](packages/core/docs/guide/how-to/extend/provider-recipes.md).
+- [Platform documentation](docs/platform/README.md) and [source map](docs/platform/SOURCE_MAP.md) for maintainers.
+- For agents: start with your application's instructions and the [installed-version guide](packages/core/docs/guide/README.md#instructions-for-agents); platform contributors start with [AGENTS.md](AGENTS.md).
 
-## Why OpenLup
-Moved to [Subscription delivery alignment](packages/core/docs/guide/concepts/subscriptions.md#subscription-delivery-alignment).
+## Community, contributing and security
 
-## Choose an evaluation path
-
-Compare the [evaluation boundaries](packages/core/docs/guide/reference/limits.md#evaluation-boundaries) before selecting packages, the starter or a source reference.
-
-### Use OpenLup in your application
-
-From your application's root, using Node 24 and npm 11.19.0, look up the published package-set version:
-
-```sh
-npm view @openlup/core version
-```
-
-Replace `<version>` with that exact value:
-
-```sh
-npm install --save-exact @openlup/core@<version>
-```
-
-Use the same exact version for every `@openlup/*` package you install. See
-[installation and application instructions](packages/core/docs/guide/start/README.md#install-the-packages).
-
-### Run the starter store
-
-Start from the [demo store](https://github.com/openlup/demo-store), a
-first-party store built only from published npm packages (its `package.json`
-names the set it pins, which can trail the latest release), or use the
-[release-matched starter inputs](docs/platform/DISTRIBUTION_EVIDENCE.md#released-starter-inputs).
-The local demonstration supports both subscriptions and one-time purchases.
-Select the supported artifact set under the [install policy](.github/INSTALL_SUPPORT_POLICY.md).
-
-### A small example
-
-Calculate renewal-payment retry times with an application-supplied policy:
-
-```ts
-import { nextRetryAttemptAt } from "@openlup/core/subscription";
-
-const failedAt = "2026-01-10T09:00:00.000Z";
-const cadence = { backoffHours: [24, 72] };
-
-nextRetryAttemptAt(failedAt, 1, cadence); // "2026-01-11T09:00:00.000Z"
-nextRetryAttemptAt(failedAt, 2, cadence); // "2026-01-13T09:00:00.000Z"
-nextRetryAttemptAt(failedAt, 3, cadence); // null: the retry budget is exhausted
-```
-
-This calculates a time; it does not schedule work, persist state or charge.
-Continue with the [example explanation](packages/core/docs/guide/start/tutorial.md#calculate-a-retry-time)
-and the [database tutorial](packages/core/docs/guide/start/tutorial.md).
-
-## Packages and architecture
-
-| Package | Responsibility | Export maturity |
-| --- | --- | --- |
-| [`@openlup/core`](packages/core/README.md) | Commerce contracts and pure engines | [Core table](packages/core/docs/guide/start/README.md#openlupcore) |
-| [`@openlup/outbox`](packages/outbox/README.md) | Transactional enqueue and dispatch | [Outbox table](packages/core/docs/guide/start/README.md#openlupoutbox) |
-| [`@openlup/platform`](packages/platform/README.md) | Server infrastructure and optional commerce services | [Platform table](packages/core/docs/guide/start/README.md#openlupplatform) |
-
-Read [architecture and ownership](packages/core/docs/guide/concepts/architecture-and-ownership.md)
-for package composition and application boundaries.
-
-The reference UI uses React, Vite and Tailwind CSS; Core does not require that
-frontend stack. Browser-shareable contracts stay separate from server execution.
-Provider SDKs, environment readers and payload translation belong behind adapters.
-Each deployment serves one store. Portable PostgreSQL works without Supabase.
-The managed Supabase installation has its own migration history.
-
-## What is already in the repository
-
-- **Subscriptions:** activation, cadence, automatic renewal from frozen terms,
-  payment retries, dunning and recovery links, and delivery alignment.
-- **Checkout and payments:** server-authoritative quotes, guest checkout,
-  prepared payment attempts, verified provider evidence and reconciliation.
-- **Fulfilment and invoicing:** paid handoff, fenced dispatch, tracking, stock
-  reservations, and invoice issue, correction and reversal.
-- **Catalogue, pricing and tax:** governed catalogue publication on native
-  PostgreSQL, promotions, tax-inclusive pricing, and the opt-in tax-exclusive
-  and mixed-VAT paths above.
-- **Customer self-service:** order and invoice history; pause, skip, resume and
-  cancel; date, item, address and payment-method changes.
-- **Runtime:** transactional outbox, lease-aware scheduled jobs, HTTP and BFF
-  dispatch, and the packaged PostgreSQL migration catalogue.
-
-The [platform source map](docs/platform/SOURCE_MAP.md) lists every domain with
-its owner and code paths; the [maturity reference](packages/core/docs/guide/reference/maturity.md)
-classifies each subpath.
-
-## Current limits and direction
-
-Use the [release evidence boundary](packages/core/docs/guide/reference/stability.md#release-evidence)
-for first-party consumer evidence and the [database upgrade policy](packages/core/docs/guide/upgrade/database-migrations.md#check-application-compatibility)
-for schema and code-rollback limits.
-
-Native account snapshot composition requires explicit saved-address, billing,
-preference, event and private-profile sources. Missing sections and newsletter
-grants without evaluator evidence refuse `host_binding_required`. Historical
-order detail without captured money refuses `native_account_order_money_unavailable`;
-summary and line readers retain recorded money. Paid activation gaps are keyed
-by order, without inventing a subscription association.
-
-Root `ui-*` neutrality counts remain shrink-only reference-source debt; copying
-root pages takes on that debt. Neutral starter and deployment examples are
-constrained to system fonts only.
-
-U.S. tax-exclusive commerce ships opt-in and experimental in 1.5.0, switched off
-by default. Selling live in the United States waits on a legal, tax and
-operational pilot gate, and OpenLup makes no legal or tax compliance claim. The
-[storefront capability list](packages/core/docs/guide/reference/storefront-capabilities.md)
-states what a selling store may need and whether this version supports it.
-
-U.S. market readiness is the current priority. The settings configurator,
-provider recipes, storefront rails and hostability (hosted runs and provider
-portability) follow; the [roadmap](ROADMAP.md) carries status and order, which
-are plans rather than release commitments.
-
-Read [current limits](packages/core/docs/guide/reference/limits.md) and [versioning and stability](packages/core/docs/guide/reference/stability.md).
-
-## Designed for development with AI agents
-
-Start with your application's instructions and the [installed-version guide](packages/core/docs/guide/README.md#instructions-for-agents); platform contributors start with [AGENTS.md](AGENTS.md).
+- [Contributing](CONTRIBUTING.md), [governance](.github/GOVERNANCE.md), [AI contribution policy](.github/AI_CONTRIBUTION_POLICY.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
+- [Issue reports](https://github.com/openlup/openlup/issues) and [support](.github/SUPPORT.md).
+- [Security reporting](SECURITY.md).
 
 ## Source checkout verification
 
@@ -217,7 +269,7 @@ requires the Supabase CLI. Follow [test scope and diagnostics](CONTRIBUTING.md#t
 for execution and interpretation, and the [guide's evaluation boundaries](packages/core/docs/guide/reference/limits.md#evaluation-boundaries)
 for reader setup.
 
-## Source preview integrity
+## Machine-readable policy inputs
 
 The public tree exposes its [policy registry](config/openlup-policy-registry.json),
 [publication catalogue](config/openlup-publication-catalog.json) and
@@ -229,16 +281,6 @@ explains their evidence boundary; the source checks above validate the selected
 revision without copying moving gap counts into this page.
 
 
-## Documentation and contribution
-
-- [Reader guide](packages/core/docs/guide/README.md), [glossary](packages/core/docs/guide/glossary.md) and [upgrades](packages/core/docs/guide/upgrade/README.md).
-- [Contributing](CONTRIBUTING.md), [maintainer documentation](docs/platform/README.md) and [source map](docs/platform/SOURCE_MAP.md).
-- [Releases](https://github.com/openlup/openlup/releases) and [issue reports](https://github.com/openlup/openlup/issues).
-- [Security reporting](SECURITY.md), [governance](.github/GOVERNANCE.md) and [Code of Conduct](CODE_OF_CONDUCT.md).
-
-## Follow OpenLup
-Moved to [Documentation and contribution](README.md#documentation-and-contribution).
-
 ## License and openness
 
-OpenLup is licensed under [Apache License 2.0](LICENSE). See the [tier policy](.github/TIER_POLICY.md) for the open-core commitment.
+OpenLup is licensed under [Apache License 2.0](LICENSE). Everything the project publishes is open: see the [tier policy](.github/TIER_POLICY.md) for the open-core commitment.

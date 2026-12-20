@@ -140,6 +140,14 @@ To reset your local database to the initial default site content (asks for confi
 pnpm data:reset
 ```
 
+New sites start with the content in `src/app/default_site`, one EDF file per document: `banner.edf`, `nav.edf`, and `footer.edf` are shared by every page, and each other file is a page named by its URL, with `index.edf` the home page. To make them your own, for example for a starter kit, edit your local site and export it:
+
+```sh
+pnpm content export-default
+```
+
+The export leaves out ids and values equal to their defaults, so `git diff` shows only what you changed. Uploaded images and videos are not included, so the default content can't use them yet.
+
 ## Primitives
 
 Make Svelte components editable by composing a small set of primitives.
@@ -476,11 +484,11 @@ supporting_media {
 
 ```ts
 gallery { layout: mixed | alternating | portraits | squares-2-columns | squares-3-columns |
-                  squares | landscapes | compact-landscapes,
+                  squares | landscapes | compact-landscapes | carousel-1-column,
           gallery_items: [gallery_item] }
 gallery_item { href, target, media: image | video }
 
-titled_gallery { layout: cards-3-columns | outlined-3-columns | cards-2-columns | outlined-2-columns | compact |
+titled_gallery { layout: cards-3-columns | outlined-3-columns | cards-2-columns | outlined-2-columns | boxed-3-columns | boxed-2-columns | compact |
                          carousel-3-columns | carousel-2-columns | carousel-compact,
                  items: [titled_gallery_item] }
 titled_gallery_item {
@@ -489,8 +497,9 @@ titled_gallery_item {
 	title: text          // single line; marks: emphasis, highlight
 }
 
-descriptive_gallery { layout: cards-3-columns | outlined-3-columns | cards-2-columns | outlined-2-columns | compact |
-                              carousel-3-columns | carousel-2-columns | carousel-compact,
+descriptive_gallery { layout: cards-3-columns | outlined-3-columns | cards-2-columns | outlined-2-columns | boxed-3-columns | boxed-2-columns |
+                              natural-3-columns | staggered | compact | carousel-3-columns | carousel-2-columns |
+                              carousel-compact,
                       items: [descriptive_gallery_item] }
 descriptive_gallery_item {
 	href, target
@@ -529,8 +538,8 @@ accordion_item {
 	body: [rich content without headings or eyebrows]
 }
 
-feature { layout: image-right | image-left | outlined-image-right | outlined-image-left, href, target, media: image | video, body: [rich content] }
-double_feature { layout: plain | outlined, start: double_feature_item, end: double_feature_item }
+feature { layout: image-right | image-left | outlined-image-right | outlined-image-left | boxed-image-right | boxed-image-left, href, target, media: image | video, body: [rich content] }
+double_feature { layout: plain | outlined | boxed, start: double_feature_item, end: double_feature_item }
 double_feature_item { href, target, media: image | video, body: [rich content] }
 
 button_group { layout: tight | regular | loose, buttons: [button | media_button] }
@@ -577,7 +586,9 @@ Annotation nodes must not have registered rendering components. For node arrays,
 
 ## Media uploads
 
-Pasted or dropped media appears immediately from a local preview while processing runs in the browser. Compression uses background workers, with no server-side encoding or external service. Files are uploaded only when you save; temporary references become content-addressed asset ids (`{sha256}.{ext}`), and identical stored files are deduplicated.
+Add images and videos by pasting or dropping them.
+
+They appear immediately from a local preview while processing runs in the browser. Compression uses background workers, with no server-side encoding or external service. Files are uploaded only when you save; temporary references become content-addressed asset ids (`{sha256}.{ext}`), and identical stored files are deduplicated.
 
 ### Images
 
@@ -755,9 +766,18 @@ From here it's just iteration: add calls to action, give editors control over th
 
 ## Deploy
 
-Deploy your local site to a public URL in a few steps.
+Deploy your local site to a public URL in a few steps. Pick where it runs:
 
-Editable runs on any VPS — all you need is Node.js, and the included `Dockerfile` works with any platform that supports Docker (see [Deploy to a VPS](#deploy-to-a-vps-experimental)). The repository ships ready-made for [Fly.io](https://fly.io), which remains the recommended default: a machine can suspend when idle (`auto_stop_machines = "suspend"` in `fly.toml`) and wakes in well under a second, so a personal site costs next to nothing to run. Install [flyctl](https://fly.io/docs/flyctl/install/), then sign in (opens your browser; creates a free account if you don't have one):
+- [Fly.io](#deploy-to-flyio) is the recommended default, and the repository ships ready-made for it. A machine can suspend when idle (`auto_stop_machines = "suspend"` in `fly.toml`) and wakes in well under a second, so a personal site costs next to nothing to run. TLS, anycast routing, and volume snapshots are included.
+- [A VPS](#deploy-to-a-vps-experimental) has a fixed monthly price and no platform dependency, but runs, and bills, around the clock. One command sets up the server, including TLS.
+
+Any other platform that supports Docker works with the included `Dockerfile`; without Docker, all you need is Node.js.
+
+Visitors see your changes as soon as you save them. To decide yourself when changes go live, [publish as a static site](#publish-as-a-static-site-optional) afterwards.
+
+### Deploy to Fly.io
+
+For [Fly.io](https://fly.io), install [flyctl](https://fly.io/docs/flyctl/install/), then sign in (opens your browser; creates a free account if you don't have one):
 
 ```sh
 fly auth login
@@ -817,7 +837,7 @@ fly open
 
 Because each checkout manages exactly one app (see [Your site is your repo](#your-site-is-your-repo)), the target always comes from `fly.toml` — there's no app name to get wrong. If you ever do need to address a different app (say, a staging copy), every `fly` command and data script accepts `-a <app>` as an explicit override.
 
-### Add a custom domain
+#### Add a custom domain
 
 First find the app's IP addresses:
 
@@ -853,29 +873,6 @@ fly deploy
 ```
 
 Without this step, the site may redirect to its `fly.dev` address and generate the wrong canonical and social metadata.
-
-### Add your license key
-
-Editable is free for non-commercial websites. A commercial website needs a [license](https://editable.website/#pricing) for its domain. Until a license key is set, editors see a short hint about licensing in edit mode. Set the key as a secret, or in `.env` to hide the hint locally:
-
-```sh
-fly secrets set LICENSE_KEY="EDITABLE_V2_…"
-```
-
-Editable does not check the key itself. To see whether a key is valid, paste it into [editable.website/verify-license](https://editable.website/verify-license).
-
-### Cache assets with Cloudflare
-
-Cloudflare provides a free CDN and reduces bandwidth and file-serving work on your web server. Delegate your domain's nameservers to Cloudflare, and enable the proxy (orange cloud) for the DNS records that point to your site. Then add a **Cache Rule** for `/assets/`:
-
-- **Match:** `URI` starts with `/assets/`
-- **Action:** `Eligible for cache`
-- **Browser TTL:** `Respect origin TTL`
-- **Edge TTL:** `Use cache-control header if present, cache request with Cloudflare's default TTL for the response status if not`
-
-Editable's content-addressed assets send `Cache-Control: public, max-age=31536000, immutable`, so long-lived caching is safe. Do not cache pages or API routes. Turn off **Email Address Obfuscation** under **Security > Settings**, and be wary of any optimization that rewrites HTML or JavaScript, since changing SvelteKit's server-rendered output can break [hydration](https://svelte.dev/docs/kit/glossary#Hydration).
-
-Check response headers: the first asset request may show `CF-Cache-Status: MISS`; later requests should show `HIT`.
 
 ### Deploy to a VPS (experimental)
 
@@ -954,13 +951,138 @@ Caddy then terminates TLS for all of them and the app redirects each to `ORIGIN`
 
 **Doing it by hand instead:** the script is optional — `docker-compose.yml` runs on any docker host. Clone your site on the server, `cp .env.example .env` and set `ADMIN_PASSWORD`, `ORIGIN="https://my-site.example.com"`, and `LANGUAGES`, then `docker compose up -d --build`. The app listens on `127.0.0.1:3000`; put a reverse proxy with TLS in front (with Caddy that's the whole config: `my-site.example.com { reverse_proxy 127.0.0.1:3000 }`). Ship updates with `git pull && docker compose up -d --build`. For the data commands, a hand-managed setup has nothing to auto-discover, so set the explicit keys alongside `DEPLOY_HOST` in your local `.env`: `RESTART_CMD="docker restart editable"`, `REMOTE_EXEC="docker exec editable"`, and `HOST_DATA_DIR` pointing at the `./data` bind mount as an absolute path (without the script, the container keeps the default name `editable`).
 
-What Fly.io still does for you that a VPS doesn't: scale-to-zero with sub-second wake-ups (a VPS runs — and bills — around the clock), TLS and anycast routing without a reverse proxy, and volume snapshots. The VPS path trades that for a fixed monthly price and no platform dependency.
+### Add your license key
+
+Editable is free for non-commercial websites. A commercial website needs a [license](https://editable.website/#pricing) for its domain. Until a license key is set, editors see a short hint about licensing in edit mode. Set the key as a secret, on a VPS with `pnpm vps:env set`, or in `.env` to hide the hint locally:
+
+```sh
+fly secrets set LICENSE_KEY="EDITABLE_V2_…"
+```
+
+Editable does not check the key itself. To see whether a key is valid, paste it into [editable.website/verify-license](https://editable.website/verify-license).
+
+### Cache assets with Cloudflare
+
+Cloudflare provides a free CDN and reduces bandwidth and file-serving work on your web server. Delegate your domain's nameservers to Cloudflare, and enable the proxy (orange cloud) for the DNS records that point to your site. Then add a **Cache Rule** for `/assets/`:
+
+- **Match:** `URI` starts with `/assets/`
+- **Action:** `Eligible for cache`
+- **Browser TTL:** `Respect origin TTL`
+- **Edge TTL:** `Use cache-control header if present, cache request with Cloudflare's default TTL for the response status if not`
+
+Editable's content-addressed assets send `Cache-Control: public, max-age=31536000, immutable`, so long-lived caching is safe. Do not cache pages or API routes. Turn off **Email Address Obfuscation** under **Security > Settings**, and be wary of any optimization that rewrites HTML or JavaScript, since changing SvelteKit's server-rendered output can break [hydration](https://svelte.dev/docs/kit/glossary#Hydration).
+
+Check response headers: the first asset request may show `CF-Cache-Status: MISS`; later requests should show `HIT`.
+
+## Publish as a static site (optional)
+
+Serve visitors a fast static copy of your site.
+
+Without publishing, visitors see your changes as soon as you save them. With it, you choose when they go live, and your site has two URLs:
+
+- **The site you edit**, such as `edit.example.com`, is the one you [deployed](#deploy). Only editors use it.
+- **The public site**, such as `www.example.com`, is a static copy for visitors. It loads even faster because its pages are already rendered, need no database, and leave out the editor.
+
+After a one-time setup, publishing is a click on a button and needs no technical knowledge, so you can hand the site over to a client.
+
+### How publishing works
+
+Saved changes stay on the site you edit until someone clicks **Publish** in the toolbar. The toolbar shows how many changes are waiting, and links to the live version of the page you are on.
+
+The Publish dialog lists the changed pages, so you can check each before it goes live. Publishing always covers the whole site: everything saved so far goes live, including unlisted pages, which anyone with the link can open. You can close the dialog and keep working meanwhile. If publishing is interrupted, publish again: it picks up whatever was left undone. A publish that takes longer than an hour is stopped.
+
+Once the site is published, visitors who open the URL you edit at are sent to the same page on the public site. Only its home page asks them to log in, which is how editors start.
+
+### Set up publishing with Cloudflare
+
+[Deploy](#deploy) your site first, and give it a domain for editing, such as `edit.example.com`. If it already uses `www.example.com`, move it to the new domain first, since the public site takes over the old one: [on Fly.io](#add-a-custom-domain) with a certificate and a new `ORIGIN`, on a VPS with a new `ORIGIN`.
+
+The public site is kept in an S3 bucket. [Cloudflare R2](https://developers.cloudflare.com/r2/) brings the bucket, CDN, and domain in one place. Your domain has to be on Cloudflare, in the same account:
+
+1. **Create a bucket** under **R2 object storage**, without a jurisdiction.
+2. **Connect the public domain**, such as `www.example.com`, in the bucket under **Settings → Custom Domains → Add**, with TLS 1.2 as the minimum. Open it only once it is **Active**, or your network may remember for a while that it doesn't exist.
+3. **Show the home page** at `/`. Open the domain in Cloudflare, then **Rules → Overview → Create rule → URL Rewrite Rule**. Choose **Custom filter expression** and enter `http.host eq "www.example.com" and http.request.uri.path eq "/"`. Set **Path** to **Rewrite to → Static**, `/index.html`, and deploy the rule.
+4. **Create an access key** under **R2 object storage → Manage API Tokens**, with the permission **Object Read & Write** for this bucket only. Keep the page open, since the secret is shown once.
+
+Then add these secrets to the site you edit. `ORIGIN` stays the URL you edit at, and the endpoint is listed as **S3 API** next to the API tokens. On a VPS, set them with `pnpm vps:env set`:
+
+```sh
+fly secrets set \
+	PUBLISH_ORIGIN="https://www.example.com" \
+	PUBLISH_BUCKET_NAME="my-bucket" \
+	PUBLISH_ENDPOINT_URL_S3="https://<account-id>.r2.cloudflarestorage.com" \
+	PUBLISH_REGION="auto" \
+	PUBLISH_ACCESS_KEY_ID="..." \
+	PUBLISH_SECRET_ACCESS_KEY="..."
+```
+
+Sign in, click **Publish**, and open your public domain.
+
+Use one bucket per site, and never the one for [backups](#automated-backups-optional), because its files are public. A server with 256 MB of memory publishes sites of up to a few hundred pages; give it 512 MB if publishing fails on a larger one.
+
+### Cache pages and show your own 404 page
+
+Both are optional. By default, Cloudflare caches scripts and media but not pages, so a publish shows up right away.
+
+**To cache everything, pages included,** turn on **Smart Tiered Cache** under **Caching → Tiered Cache**, then add a rule under **Caching → Cache Rules**:
+
+- **Custom filter expression:** `http.host eq "www.example.com"`
+- **Cache eligibility:** `Eligible for cache`
+- **Edge TTL:** `Use cache-control header if present, bypass cache if not`
+- **Status code TTL:** `404` with `No cache`, so a new page isn't reported missing because someone opened it too early
+- **Browser TTL:** `Respect origin TTL`
+
+Cloudflare then checks for changed and deleted pages once a minute, so a publish takes about that long to show up.
+
+**To show your own page for unknown URLs** instead of Cloudflare's, you need a paid Cloudflare plan. Yours is published as `404.html`. Under **Rules**, create a [custom error asset](https://developers.cloudflare.com/rules/custom-errors/) from `https://www.example.com/404.html`, then a custom error rule with the expression `http.host eq "www.example.com" and http.response.code eq 404` that responds with this asset and the code 404. The asset is a copy, so update it when your navigation or footer changes.
+
+### What to know as a developer
+
+- **Components need no changes.** They render as they do for visitors of the site you edit, where `svedit.editable` is `false`, and stay interactive in the browser. Only what needs a server is missing, such as logging in.
+- **What is published:** every page in every language, redirects from earlier page URLs, the Markdown versions, `sitemap.xml`, `robots.txt`, `llms.txt`, and the media your pages use. Pages of your own routes are included when another page links to them.
+- **After you deploy changed code, publish once more** to bring it to the public site. The toolbar counts only changed content, so it doesn't remind you.
+- **Delete pages in Editable, then publish.** A file you remove from the bucket by hand is not uploaded again until it changes.
+- **Unused media** is deleted by the first publish after `ASSET_GRACE_PERIOD_DAYS` (default 7), and CDNs drop it within another day. To take a file down at once, delete it from the bucket and clear it from the CDN.
+- **To try publishing locally,** run `pnpm build:renderer` first, and again after you change code.
+
+### Use another host
+
+Other S3-compatible storage works too, if it or the CDN in front of it serves `index.html` at `/`, and ideally `404.html` for unknown URLs. Pages are stored under their URL, `about` for `/about`. On AWS, leave out the endpoint and set the index and error documents of static website hosting, with CloudFront in front for HTTPS. The access key has to be allowed to list, read, write, and delete objects.
+
+Without a bucket, a command writes the same site to a folder, which you can upload to any static host:
+
+```sh
+ORIGIN="https://www.example.com" pnpm build:static
+```
+
+The site is written to `build-static`, with `ORIGIN` as its public URL. It reads the content in `data`, so run it where that content is, or after `pnpm data:pull`.
+
+The page at `/about` is the file `about.html`, so the host has to serve it at that URL, and `404.html` for unknown ones. Cloudflare Pages, Netlify, and GitHub Pages do so by themselves. The site has to be at the root of a domain.
+
+On your own nginx, add this to the `server` block:
+
+```nginx
+error_page 404 /404.html;
+location / {
+	try_files $uri $uri.html $uri/index.html =404;
+}
+```
+
+On Apache, put this in an `.htaccess` file next to `index.html`:
+
+```apache
+DirectorySlash Off
+ErrorDocument 404 /404.html
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+```
 
 ## Backup, sync & recovery
 
-Your whole site lives in one folder — pull it, push it, snapshot it, roll it back.
+Copy your site between computer and server, and restore backups.
 
-That folder is `data/`: an SQLite database (`db.sqlite3`) and uploaded assets (`assets/`). Locally it defaults to `./data`; on Fly.io it's a persistent volume at `/data`; on a VPS it's `/data` on the host, bind-mounted into the container at the same path. The data commands move that folder between your machine, your deployment, and — optionally — a backup bucket. The complete toolbox:
+Your whole site is in one folder, `data/`: an SQLite database (`db.sqlite3`) and uploaded assets (`assets/`). Locally it defaults to `./data`; on Fly.io it's a persistent volume at `/data`; on a VPS it's `/data` on the host, bind-mounted into the container at the same path. The data commands move that folder between your machine, your deployment, and — optionally — a backup bucket. The complete toolbox:
 
 - **pnpm data:pull** — Copy the live site's data to your machine
 - **pnpm data:push [--yes]** — Replace the live site's data with your local state — guarded, undoable
@@ -1194,7 +1316,7 @@ A migration that must run before another is placed right after the one preceding
 
 Editable's own migrations use the `editable` namespace; `custom` migrations belong to your project. The timestamp-first filenames keep both namespaces in one chronological list without a central registry or sequence-number conflicts. Because order across versions follows timestamps rather than when a migration arrived, prefer tolerant migrations, "create if missing" rather than "create", which safely do nothing when their source shape is absent.
 
-## Translations (experimental)
+## Translations
 
 Publish your website in multiple languages.
 
@@ -1212,19 +1334,13 @@ On backend deployments, language versions are included automatically in the site
 
 Removing a language from the list hides its translations without deleting them. A list of one, such as `LANGUAGES="de"`, is a single-language site.
 
-This feature is experimental: its behavior and storage format may change. Back up your database before upgrading.
-
-## Pages for AI agents
-
-Every page is also served as Markdown, for AI agents and LLMs that read your site: at its URL with `.md` added, such as `/about.md` or `/index.md` for the home page, and at its own URL when a request asks for `text/markdown` in its `Accept` header. The Markdown is made from the stored page, without the banner, navigation, and footer, and pages link it in their head as an alternate. `/llms.txt` lists the pages of the sitemap with their descriptions, linking their Markdown versions, and `robots.txt` points to it.
-
-## Edit with AI agents (experimental)
+## Edit with AI agents
 
 Let Claude and other AI agents write and update your pages for you.
 
 Editable is a remote [MCP](https://modelcontextprotocol.io) server at `https://your-site.example.com/mcp`. Agents can list, read, create, and edit pages and the shared banner, navigation, and footer.
 
-This feature is experimental, so back up your site before an agent edits it: `pnpm data:backup` for your local site, `pnpm data:backup --remote` for the live one (see [Backup, sync & recovery](#backup-sync--recovery)).
+Back up your site before an agent edits it: `pnpm data:backup` for your local site, `pnpm data:backup --remote` for the live one (see [Backup, sync & recovery](#backup-sync--recovery)).
 
 ### Connect a client
 
@@ -1247,6 +1363,8 @@ pnpm content pages
 pnpm content read / home.xml          # prints the version write needs
 pnpm content write home.xml --version <version>
 pnpm content create about.xml --slug about
+pnpm content url /about about-us        # the old URL redirects
+pnpm content delete /about-us
 pnpm content image house.webp house-w*.webp --alt "The house in spring"
 ```
 
@@ -1259,6 +1377,8 @@ pnpm content image house.webp house-w*.webp --alt "The house in spring"
 - `read_document` returns a document as EDF together with the `version` that `write_document` requires. It takes a page path such as `/about`, a full URL, a language-prefixed path, or a document id such as `nav_1`.
 - `write_document` writes the complete document as EDF with the version it was read at. Nodes left out are deleted, and new elements get ids.
 - `create_page` creates a page from EDF. It gets the shared banner, navigation, and footer, and its URL comes from `slug` or the title.
+- `set_page_url` changes a page's URL as the Page URL dialog does: the old URL redirects, and links to the page across the site follow.
+- `delete_page` deletes a page and lists the documents that still link to it. It can't be undone, so clients usually ask you first.
 - `prepare_image_upload` returns a 30-minute upload token and the steps for adding images over HTTP.
 
 Every write is checked before anything is stored: the document must be valid against the schema and the single-owner rule, and its version must still be current. A write fails when the document changed in between, for example because you saved it in the editor. The reverse is handled too: saving in the editor after an agent changed the page asks which version to keep.
@@ -1293,11 +1413,11 @@ Image bytes do not travel through tool calls. `prepare_image_upload` returns a t
 
 ### Translations
 
-With [translations](#translations-experimental) enabled, a language-prefixed path such as `/de/about` or the `language` argument reads the translation, and `write_document` with `language` writes it. The banner, navigation, and footer are translated on their own, like every document. As in the editor, translations change text, inline formatting, and media only; structure and layout are edited in the main language.
+With [translations](#translations) enabled, a language-prefixed path such as `/de/about` or the `language` argument reads the translation, and `write_document` with `language` writes it. The banner, navigation, and footer are translated on their own, like every document. As in the editor, translations change text, inline formatting, and media only; structure and layout are edited in the main language.
 
 ## Markdown pages (experimental)
 
-Publish docs and long-form pages straight from markdown files in your repo.
+Publish markdown files from your repo as pages.
 
 A deployment can expose selected repository markdown files as read-only pages rendered through the regular page components. Markdown stays the source of truth — nothing is written to the database, and the pages cannot be edited through any UI path (not even as admin). This very README is served as `/manual` on the Editable website.
 

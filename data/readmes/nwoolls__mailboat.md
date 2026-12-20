@@ -6,7 +6,7 @@
 
 **All your Gmail accounts, in one calm inbox.**
 
-A fast, keyboard-first Gmail client for macOS and Windows. Free and open source.
+A fast, keyboard-first Gmail client for macOS, Windows and Linux. Free and open source.
 
 ▶ [Watch the 28-second trailer](https://getmailboat.app/video/trailer.mp4)
 
@@ -14,7 +14,7 @@ A fast, keyboard-first Gmail client for macOS and Windows. Free and open source.
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/nwoolls/mailboat/badge)](https://scorecard.dev/viewer/?uri=github.com/nwoolls/mailboat)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16828/badge)](https://www.bestpractices.dev/projects/16828)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
-![Platforms: macOS and Windows](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows-blue)
+![Platforms: macOS, Windows and Linux](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-blue)
 ![Built with Tauri, Rust and React](https://img.shields.io/badge/built%20with-Tauri%20%C2%B7%20Rust%20%C2%B7%20React-orange)
 
 [Website](https://getmailboat.app) · [Get started](#get-started) · [Features](#why-mailboat) · [Privacy](#your-mail-stays-yours) · [Build from source](#build-from-source) · [Roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md)
@@ -26,7 +26,7 @@ A fast, keyboard-first Gmail client for macOS and Windows. Free and open source.
 
 </div>
 
-> Version 0.4.0 is out, with signed downloads for Mac (Apple silicon) and
+> Version 0.6.0 is out, with signed downloads for Mac (Intel and Apple silicon) and
 > Windows on the [releases page](https://github.com/nwoolls/mailboat/releases/latest),
 > and it offers updates that you install when you choose. You bring your own
 > Google credentials, and the app walks you through it (about ten minutes, once).
@@ -44,6 +44,7 @@ which has since shut down.
   `r`…), and a command palette on <kbd>⌘K</kbd> for everything else.
 - **Instant search.** Local full-text search across all accounts, with Gmail's
   own search (`from:`, `has:attachment`…) merged in as it arrives.
+  Keep a search in the sidebar as a saved search, a folder that updates itself.
 - **Read mail safely.** Email is cleaned in Rust and shown in a sandboxed view
   with no scripts. Known tracking pixels, and known tracking codes in
   links, are removed, and dark mode recolors email instead of inverting it.
@@ -51,6 +52,9 @@ which has since shut down.
   on the row; invitations get Yes, Maybe and No right in the email, answered through Google Calendar.
 - **Rules, signatures, vacation reply.** Your Gmail filters and signatures,
   edited in the app.
+- **Your own domain's address.** Send from it through its own mail server,
+  and Gmail still keeps the copy in Sent, now that Gmail is ending "Send mail
+  as" for other providers.
 - **Undo send.** Five seconds to take it back by default, up to thirty.
 - **Templates.** Start an email from one you saved, or put one into what
   you're writing, with fields you fill in each time: a date in the format you
@@ -131,8 +135,9 @@ More pictures of more features, in [docs/FEATURES.md](docs/FEATURES.md).
   you install an update, GitHub also learns your kind of computer. Nothing is
   installed without your click, and an update must carry the project's
   signature, made for the version it announces, or it is refused.
-- **Tokens in the keychain.** Sign-ins live in the macOS Keychain or Windows
-  Credential Manager. Never in a file, never in the database.
+- **Tokens in the keychain.** Sign-ins live in the macOS Keychain, Windows
+  Credential Manager or your Linux desktop's keyring, and so do the passwords
+  of mail servers you add. Never in a file, never in the database.
 - **An encrypted cache.** The mail database and the attachments and images
   Mailboat keeps are encrypted, with a key kept in the keychain. An
   attachment you open in another app gets an unencrypted copy, deleted when
@@ -141,8 +146,9 @@ More pictures of more features, in [docs/FEATURES.md](docs/FEATURES.md).
 - **Mail goes to an AI only when you chose that provider.** Apple Intelligence
   runs on your Mac. Claude and ChatGPT are used through their own command-line
   tools, signed in as you. Claude runs with no tools at all; ChatGPT's tool
-  can't promise that, so it is fenced in (every setting turned off, a sandbox,
-  and a check that stops it if anything unreviewed stays on; see
+  can't promise that, so it is fenced in (every setting turned off, a sandbox
+  on the Mac and on Linux with bubblewrap, and a check that stops it if
+  anything unreviewed stays on; see
   [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)). Prompts and answers are never
   logged. Summaries you ask for are kept in your local cache so they aren't
   generated twice.
@@ -160,7 +166,7 @@ More pictures of more features, in [docs/FEATURES.md](docs/FEATURES.md).
 | | Mailboat | Gmail on the web | Mimestream |
 |---|---|---|---|
 | Price | Free, open source (GPL-3.0) | Free | Paid subscription |
-| Platforms | macOS, Windows | Any browser | macOS (iOS and iPadOS in beta) |
+| Platforms | macOS, Windows, Linux | Any browser | macOS (iOS and iPadOS in beta) |
 | Several accounts in one inbox | Yes, unified | Switch between accounts | Yes |
 | Local cache and search | Yes | Only with Chrome's optional offline mode | Yes |
 | AI summaries of conversations | Yes: Apple Intelligence on your Mac, or your own Claude or ChatGPT | Google's Gemini features, where offered | Not documented |
@@ -180,8 +186,12 @@ be done. Check each product's site for today's details.*
 
 1. **Download it** from the
    [releases page](https://github.com/nwoolls/mailboat/releases/latest): the
-   `.dmg` for a Mac with Apple silicon, or the `x64-setup.exe` (most PCs) or
-   `arm64-setup.exe` (Windows on Arm) for Windows. macOS asks once whether you
+   `universal.dmg` for a Mac (Intel or Apple silicon; Intel Macs are supported
+   until Apple stops their security updates), or the `x64-setup.exe` (most PCs) or
+   `arm64-setup.exe` (Windows on Arm) for Windows, or for Linux a `.deb`, an
+   `.rpm` or an AppImage (`amd64` or `x86_64` for most PCs, `arm64` or
+   `aarch64` for Arm). On a Mac you can also install it with Homebrew:
+   `brew install nwoolls/tap/mailboat`. macOS asks once whether you
    want to open an app from the internet, as it does for any app that isn't from
    the App Store. Rather build it yourself? See
    [Build from source](#build-from-source).
@@ -216,7 +226,7 @@ app full of made-up mail, with no Google connection.
 | <kbd>⌘↩</kbd> | Send |
 | `?` | Every shortcut |
 
-On Windows, <kbd>Ctrl</kbd> takes the place of <kbd>⌘</kbd>.
+On Windows and Linux, <kbd>Ctrl</kbd> takes the place of <kbd>⌘</kbd>.
 
 ## How it's built
 
@@ -269,19 +279,23 @@ credentials are set up, Google ends each sign-in after seven days. Signing in
 again takes one click.
 
 **Is it safe?**
-The code is public and has been reviewed several times by AI code-review
-agents (not by an outside security firm); mail is sanitized and sandboxed,
+The code is public. It passed the security assessment Google requires of
+Gmail apps (CASA at level AL1: answers, evidence and scans, reviewed by an
+authorized lab) in December 2026, and AI code-review agents have reviewed it
+several times. Mail is sanitized and sandboxed,
 tokens stay in your keychain, and the AI features are fenced. See
 [Your mail stays yours](#your-mail-stays-yours) and
 [SECURITY.md](SECURITY.md).
 
 **Windows? Linux?**
-Mailboat runs on Windows: the releases page has a signed installer for x64 and
-one for Arm. Linux will follow.
+Both. The releases page has a signed Windows installer for x64 and one for
+Arm, and for Linux a `.deb`, an `.rpm` and an AppImage, each for x86-64 and
+Arm. All of them update themselves.
 
 **What's next?**
-Version 0.3.0 brought printing, label colors, a reworked Toybox, sending a
-sent email again, and a warning about recipients outside your organization.
+Version 0.6.0 brought Linux, sending from your own domain through its own mail
+server, Mute, a search form like Gmail's, and a writing style for each
+account.
 What may come next is in the [roadmap](docs/ROADMAP.md).
 
 ## Contributing and license

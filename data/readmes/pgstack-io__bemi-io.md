@@ -1,22 +1,18 @@
+> [!IMPORTANT]
+> **Bemi is now [PgStack](https://pgstack.io/).**
+> This repository is archived and is no longer maintained. The code and documentation below are preserved for historical reference.
+
 <div align="center">
-  <a href="https://bemi.io">
-    <img width="1201" alt="bemi-banner" src="https://docs.bemi.io/img/bemi-banner.png">
+  <a href="https://pgstack.io/">
+    <img width="1201" alt="Bemi — now PgStack" src="docs/static/img/bemi-banner.png">
   </a>
 
   <p align="center">
-    <a href="https://bemi.io">Website</a>
+    <a href="https://pgstack.io/">Website</a>
     ·
-    <a href="https://docs.bemi.io">Docs</a>
+    <a href="https://pgstack.io/docs">Docs</a>
     ·
-    <a href="https://github.com/BemiHQ/bemi-io/issues/new">Report Bug</a>
-    ·
-    <a href="https://github.com/BemiHQ/bemi-io/issues/new">Request Feature</a>
-    ·
-    <a href="https://discord.gg/mXeZ6w2tGf">Discord</a>
-    ·
-    <a href="https://twitter.com/BemiHQ">Twitter</a>
-    ·
-    <a href="https://www.linkedin.com/company/bemihq/about">LinkedIn</a>
+    <a href="https://github.com/pgstack-io">GitHub</a>
   </p>
 </div>
 

@@ -185,8 +185,9 @@ curl -fsSL --retry 3 -o /tmp/netpulse-install.sh https://raw.githubusercontent.c
 
 The installer is plain, readable shell ([inspect it first](install.sh)): it
 detects distro and arch, downloads the release verified against
-`checksums.txt`, sets up a sandboxed `netpulse` systemd service and prints
-the initial admin password once. Re-running the same line updates;
+`checksums.txt`, sets up a sandboxed `netpulse` systemd service, allows that
+one group to open ICMP sockets so reachability can be measured rather than
+guessed, and prints the initial admin password once. Re-running the same line updates;
 `sh install.sh --uninstall` removes.
 
 **2. Open the app** at `http://<server-ip>:3000`, log in with the printed
@@ -280,6 +281,12 @@ curl -fsSL --retry 3 -o /tmp/netpulse-install-collector.sh https://raw.githubuse
 
 Each probe is a TCP connection to the router that is closed without authenticating, so a router with dropbear logs it as `Child connection` followed by `Exit before auth: Exited normally`. That is the probe, not a failed login. `PROBE_PORT` (default `22`) points it at a listener that does not log every connection, for example the router's web UI on `80`, and `PROBE_INTERVAL` (default `5s`) sets how often it runs.
 
+The server reads the collector's series from the path in `COLLECTOR_DB`, and the installer writes it for you as a systemd drop-in when the server runs on the same host. When it does not, set it yourself on the server host, otherwise the collector samples into a database nobody reads:
+
+```bash
+systemctl edit netpulse-go   # [Service] Environment=COLLECTOR_DB=/var/lib/netpulse-collector/data/metrics.db
+```
+
 **Docker.** If you prefer containers over systemd, a server image with the
 embedded UI and agent binaries is published on every release:
 
@@ -313,6 +320,9 @@ is in [docs/ROADMAP.md](docs/ROADMAP.md).
 - **[User manual](docs/manual.en.md)** (also in
   [Spanish](docs/manual.es.md)): every screen explained, menu by menu, with
   step-by-step procedures.
+- **[Security and access](docs/SECURITY.md)**: what NetPulse can access over
+  each channel (SSH, agent, SNMP, pushers), where credentials live, and how to
+  run a unit without root SSH.
 - **[Docker](docs/docker.md)**: optional container install path for the
   server, with compose and GHCR images.
 - **[Website](https://netpulse.cloudless.club)**: the project in five

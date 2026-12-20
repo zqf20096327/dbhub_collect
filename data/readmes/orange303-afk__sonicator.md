@@ -43,6 +43,10 @@ https://boosty.to/ilyaorange
   phrases, `-term` exclusions, `kick|snare` alternatives, numeric ranges (`bpm:120-130`, `dur:<2`,
   `size:>10mb`, `rate:44.1khz`, `ch:2`) and a ten-item search history. Rest the pointer on the
   magnifier for the reference card.
+- **Speaks sound design when asked.** The Sound Design module (off by default, Settings → Plugins)
+  adds Universal Category System categories — FOLEY, FOOTSTEPS, WEAPONS, AMB and the rest — as a
+  `CATEGORY` column, a category filter and `category:` search. Assign one from the row menu or read it
+  from a UCS file name such as `FEETHmn_Footsteps-Concrete_01.wav`.
 - **Finds by sound.** *Find similar...* ranks the whole catalog by acoustic closeness and shows the
   results in the main table behind a `Similar: <file>` chip; a file dropped on the window works as a
   reference without being catalogued. *Describe library for similar search...* prepares the whole
@@ -61,6 +65,9 @@ https://boosty.to/ilyaorange
   naming, dither and conflict policies, a preview and a per-output report.
 - **Follows you into the DAW.** The SONICATOR VST3/AU plug-in shares the same catalog and settings,
   stores its selection and size in the project, and adds Match BPM / Match Scale for loops.
+- **Plays the library over MIDI.** [SONICATOR Play](docs/PLAY.md) is a sampler instrument with
+  Oneshot, Loop, Slice and Instrument modes. Select it in the Windows or macOS installer.
+  [ReaSonicator](docs/REASONICATOR.md) can load a library sample into Play from REAPER.
 - **Reads the awkward formats.** REX2 slices, SoundFont 2, EXS24/NKI/SFZ instruments, MOD/XM/S3M
   and XI trackers, E-mu EBL, Kurzweil banks, Akai volumes, VOC and ISO/BIN/CUE disc images — with
   honest limits stated where they apply.
@@ -113,9 +120,8 @@ tracked in `docs/LINUX_ACCEPTANCE.md`. Releases are an AppImage and a `.deb` for
 `ubuntu:22.04` because an AppImage carries no glibc and the build host's glibc becomes every user's
 floor.
 
-**Linux is a preview.** The 0.1.1 assets are published as in development and may be unstable: the
-application builds, starts and passes the suite on Linux, but no owner acceptance has been run, so
-audio devices, drag and drop into DAWs, HiDPI and Wayland are unverified.
+**Linux is a preview.** The standalone application builds, starts and passes the suite on Linux.
+Wayland has been tested. Audio devices, drag and drop into DAWs, and HiDPI still need owner acceptance.
 
 ```sh
 sudo apt install build-essential cmake ninja-build git \

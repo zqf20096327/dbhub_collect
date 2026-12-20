@@ -168,7 +168,7 @@ DeepSeek Harness 跨会话长期记忆插件 —— 把记忆宫殿的**信息�
 - **历史会话回填**（v0.7.3+）：把 dsh 已持久化的历史会话逐轮提炼进宫殿——默认按**每个会话自己的 cwd** 写进对应项目库（不串库），同样逐条判作用域（跨项目通用的个人偏好落私人库），复用实时摄取的节流/脱敏/防回声，靠 (会话, 轮次) 幂等键支持中断续跑（键固定在私人库，与实时路径共用）；回填条目不进今日复习队列（避免一次性回填淹没「今日待回忆」）。**导入规则由你选**（时间窗 / 单会话轮数 / 总轮数上限 / 辅助模型 / 是否含子代理·种子·无 cwd 会话），先估算（零成本、不调 LLM）再执行；设置页有独立的**「回填」tab**，可看进度（含**跳过原因分布**）与暂停续做。辅助调用默认**复用你当前在用的模型**（历史日志里记的是当年的 provider/model，在当前环境可能已不可用），也可在面板「辅助模型」下拉里从宿主已注册的 provider/model 中直接指定。
 - **知识飞轮**：摄取/保存 → 矛盾候选（写入时高相似近邻建 `contradicts` 边并报告，模型/用户裁决）→ 命中强化（confidence +0.05）→ 蒸馏（同主题簇合并为高层规律、supersedes 取代链、置信度继承）→ 衰减（低重要性且长期未访问归档，可恢复）。
 - **自动信念巩固**（v0.7.14+，默认关闭，yml `reflect: suggest|auto`）：会话结束后把「尚未成为任何信念证据」的原始记忆交辅助 LLM 巩固为一句话**信念（observation）**——与蒸馏的关键区别是原始记忆全部保留，信念是**叠加的抽象层**：每条信念带证据 id 列表与证据数（proof count），同主题经向量近邻（余弦 ≥0.9）自动归并、**持续细化同一条**而非反复新增。新证据与既有信念近邻（≥0.86）时信念先转 `stale`，下次巩固把原始证据一并喂给模型复核，结果四选一——`form` 新建、`refine` 细化、`still` 维持、`refute` 否定（保留证据链供审计）。`auto` 档会话结束后台巩固（5 秒超时、异常不影响对话）；`suggest` 档只登记待巩固任务，由 `engram_reflect` 工具一键执行（任何档位都可手动调）。active 信念按证据数取前 3 条随画像包注入会话，stale/refuted 不注入。schema 升级到 v12（observations 表，增量迁移、存量数据零搬运）。
-- **Jev 系统一裁决**（v0.7.12+，默认关闭，yml `jev` 子配置）：DEFER 模糊带的三路判定（并入 / 放行 / 搁置）与矛盾边确认可交外部 Jev 模型判决；Jev 不可用（网络失败 / 超时 / 未解析出提供商或模型）时静默回落纯规则四态，**不阻断写入**。裁决通道双协议（`protocol`，默认 `systemone`）：`systemone` 走私有的 System One 端点（端点推导 `{baseURL}/systemone`，仅 Jev 系模型应答）；`chat` 走任何 OpenAI 兼容 chat completions 端点（端点推导 `{baseURL}/chat/completions`，裁决问题作为普通 prompt 发出、按 JSON 契约解析概率，任意模型可用、无需 jev 前缀）；endpoint 覆写与同源守卫（宿主凭据只发往提供商 baseURL 同源）对两协议一致。每次裁决旁路留观测（判定结果、Jev 是否参与、耗时、回落原因，进程内最多 50 条、重启清空），面板「裁决」视图一眼排查「为什么这条被搁置」。yml 的开关 / 提供商 / 模型 / 端点 / 协议 / 超时六项可在面板覆盖（存 `<dbDir>/jev-config.json`，0600 文件 + 0700 目录），保存即时生效无需重启；「测试连接」按钮用当前输入即时验证（未保存也按当前值测、不落覆盖文件）；令牌不是插件设置，调用时从所选提供商的密钥库解析，因此插件手里没有第二份可掩码、可同步、可轮换的副本。三阈值保持 yml 高级配置，面板只读展示。
+- **Jev 系统一裁决**（v0.7.12+，默认关闭，yml `jev` 子配置）：DEFER 模糊带的三路判定（并入 / 放行 / 搁置）与矛盾边确认可交外部 Jev 模型判决；Jev 不可用（网络失败 / 超时 / 未解析出提供商或模型）时静默回落纯规则四态，**不阻断写入**。裁决通道双协议（`protocol`，默认 `systemone`）：`systemone` 走私有的 System One 端点（端点推导 `{baseURL}/systemone`，仅 Jev 系模型与目录标为 `decision` 的决策模型应答；OpenCode Go 插件 `dsh-opencode-go` 不在提供商目录里，自 #79 起单独识别——读它插件设置里的账号与网关，决策模型在网关另一个根上，端点推导为 `…/go/systemone/v1/systemone`）；`chat` 走任何 OpenAI 兼容 chat completions 端点（端点推导 `{baseURL}/chat/completions`，裁决问题作为普通 prompt 发出、按 JSON 契约解析概率，任意模型可用、无需 jev 前缀）；endpoint 覆写与同源守卫（宿主凭据只发往提供商 baseURL 同源）对两协议一致。每次裁决旁路留观测（判定结果、Jev 是否参与、耗时、回落原因，进程内最多 50 条、重启清空），面板「裁决」视图一眼排查「为什么这条被搁置」。yml 的开关 / 提供商 / 模型 / 端点 / 协议 / 超时六项可在面板覆盖（存 `<dbDir>/jev-config.json`，0600 文件 + 0700 目录），保存即时生效无需重启；「测试连接」按钮用当前输入即时验证（未保存也按当前值测、不落覆盖文件）；令牌不是插件设置，调用时从所选提供商的密钥库解析，因此插件手里没有第二份可掩码、可同步、可轮换的副本。三阈值保持 yml 高级配置，面板只读展示。
 - **实体词典**（v0.7.10+）：自动摄取与 `engram_save` 的辅助 LLM 输出同时抽取实体提及（人物/项目/工具/概念，可带别名），按归一化名与既有实体的 name/aliases 精确匹配消解——命中复用并刷新「最近提及」，未命中新建；记忆与实体多对多关联，随来源记忆所在 scope 分库。`engram_search` 命中行附关联实体标签；实体消解故障只静默跳过关联，不影响记忆落库。面板「实体」视图按类别筛选、按名称/别名搜索，点开单实体看它牵出的所有记忆。
 - **自动摄取**（`ingest` 配置开启时）：新一轮第一步从会话日志提取上一轮的候选事实，会话结束时补摄取最后一轮（失败留 pending 键，下次会话自动补做，幂等不重复），低 confidence 写入，嵌入可用时按四态处置近邻（复述并入强化 / 疑似矛盾建边待裁决 / 全新写入）——不说"记住"也能攒记忆。**逐条判宫殿**：提炼时同步判定作用域，只跟当前项目/仓库有关的（技术选型、项目约定、架构决策）进当前会话 cwd 对应的项目库，跨项目通用的（个人偏好、习惯、本人经历）进私人库——偏好跟人走、约定跟仓库走。
 - **来源审计**：每条记忆记录来源会话、轮次与事件 seq，`engram_review` 完整回查来源链、取代链、矛盾与操作日志；全部写入/修改/遗忘/蒸馏/衰减入操作日志表。
@@ -259,6 +259,7 @@ DeepSeek Harness 跨会话长期记忆插件 —— 把记忆宫殿的**信息�
     autoSlot: true                  # 写入期自动排桩（按 kind 分房、钉「房间#桩位」坐标、登记巡游路线）
     reviewScheduling: true          # 写入期自动排入复习调度（1 天后首次到期；关则新条目不进 SM-2 队列）
     panelAccess: 'loopback'         # 面板 API 访问面：loopback 仅本机回环（默认）| lan 放行私网（见下方说明）
+    # trustedHosts: ['dsh.example.com']  # 反向代理场景额外信任的精确主机名（见下方说明）
     # 工具白名单（工具 schema 是常驻成本：注册了 23 个，每轮上下文都背着它们的说明）
     # tools:                          # 不写 = 全 23 个；[] = 一个都不注册；列表 = 只注册列出的
     #   - engram_save
@@ -280,12 +281,12 @@ DeepSeek Harness 跨会话长期记忆插件 —— 把记忆宫殿的**信息�
     # defer 落库前矛盾边先经 Jev 确认（概率≥contradictMinProbability 才建 contradicts 边）。
     jev:
       enabled: false                        # 开关
-      # provider: ''                        # Jev 取自哪个 DSH 提供商（用它的 baseURL 与密钥库）；留空 = 本会话正在用的那个
-      # protocol: 'systemone'               # 通道协议：systemone = 私有 System One 端点（仅 Jev 模型应答，模型筛选带 /jev/i）；
+      # provider: ''                        # Jev 取自哪个 DSH 提供商（用它的 baseURL 与密钥库）；留空 = 本会话正在用的那个；OpenCode Go 插件写作 dsh-opencode-go（#79，读它插件设置里的账号与网关）
+      # protocol: 'systemone'               # 通道协议：systemone = 私有 System One 端点（Jev 模型与目录标为 decision 的决策模型应答，模型筛选 = 名字带 jev 或目录标 decision）；
                                             #   chat = 任何 OpenAI 兼容 chat completions（端点推导 {baseURL}/chat/completions，
                                             #   裁决问题作为普通 prompt 发出、按 JSON 契约解析概率，模型无需 jev 前缀）
-      # model: 'jev-latest'                 # 判决模型名；留空 = 该提供商的第一台合适模型（systemone 取第一台 Jev 模型，chat 取第一台）
-      # endpoint: ''                        # 完整端点；留空 = 按提供商与协议推导（systemone → {baseURL}/systemone，chat → {baseURL}/chat/completions）；
+      # model: 'jev-latest'                 # 判决模型名；留空 = 该提供商的第一台合适模型（systemone 取第一台 Jev 模型，chat 取第一台；OpenCode Go 的设置里没有模型表，须手填或从面板获取）
+      # endpoint: ''                        # 完整端点；留空 = 按提供商与协议推导（systemone → {baseURL}/systemone，OpenCode Go 插件例外 → …/go/systemone/v1/systemone；chat → {baseURL}/chat/completions）；
                                             #   覆写值对两协议都要求与提供商 baseURL 同源（宿主凭据不外发）
       # timeoutMs: 3000                     # 单次请求超时（毫秒，1000-60000）
       # deferMergeAbove: 0.85               # 模糊带概率≥此值判同一条（merge）
@@ -294,7 +295,9 @@ DeepSeek Harness 跨会话长期记忆插件 —— 把记忆宫殿的**信息�
     # 以上 enabled/provider/model/endpoint/protocol/timeoutMs 六项可在管理面板「裁决」tab 覆盖（存 <dbDir>/jev-config.json，字段级覆盖，保存即时生效；旧版覆盖文件没有 protocol 键时跟随本处）；三阈值仅此处可配。令牌不是插件设置：调用时从所选提供商的密钥库解析，插件手里没有可掩码、可同步、可轮换的副本。此处或覆盖文件中遗留的 apiKey/baseUrl 会被忽略，并给出一次性告警，指明字段与密钥的去处
 ```
 
-**面板访问面（`panelAccess`，#49）**：面板 API 默认只接受本机回环（peer socket + Host 头双校验，写操作再校验 Origin 与 Content-Type）。手机或局域网其他设备要看记忆宫殿时，把 `panelAccess: 'lan'` 与宿主 webServer 的 `host: 0.0.0.0` 一起打开：私网 peer（RFC1918 / IPv6 ULA / 链路本地）即可访问，Host/Origin 接受字面 IP、localhost、单标签名与 `*.local`（多标签域名仍拒，防 DNS rebinding）。公网 IP 任何档位都拒绝——公网暴露请走反向代理到回环上游（此时无需改任何配置）。API 没有鉴权，`lan` 档等于把记忆库的读写向整个局域网公开，只应在信任的家庭/办公网开启。
+**面板访问面（`panelAccess`，#49）**：面板 API 默认只接受本机回环（peer socket + Host 头双校验，写操作再校验 Origin 与 Content-Type）。手机或局域网其他设备要看记忆宫殿时，把 `panelAccess: 'lan'` 与宿主 webServer 的 `host: 0.0.0.0` 一起打开：私网 peer（RFC1918 / IPv6 ULA / 链路本地）即可访问，Host/Origin 接受字面 IP、localhost、单标签名与 `*.local`（多标签域名仍拒，防 DNS rebinding）。公网 IP 任何档位都拒绝——公网暴露请走反向代理到回环上游，并在代理原样保留浏览器 `Host` 时把该域名加进 `trustedHosts`（见下一段）。API 没有鉴权，`lan` 档等于把记忆库的读写向整个局域网公开，只应在信任的家庭/办公网开启。
+
+**反向代理访问面（`trustedHosts`）**：把 DSH 放在 Caddy / Nginx 之后、代理原样转发浏览器 `Host`（如 `dsh.example.com`）时，peer socket 已经是回环，但 Host 是公网域名——守卫会因「Host 不是回环」把 `/api/engram/*` 整片 403，面板看起来像一片空白。把该域名写进 `trustedHosts` 即可：匹配是**精确主机名**（忽略大小写与端口，无通配/后缀语义），Host 与写操作的 Origin 共用同一份名单，因此面板能打开、保存/整理/答题也都可用。peer socket 校验是强制的，不受本字段影响——公网直连后端仍被拒，名单只放宽「纵深防御」的 Host/Origin 那一层。注意面板 API 自身没有鉴权：反代层必须保留登录校验（如 Caddy `forward_auth`），否则任何能访问该域名的人都能读写记忆库。
 
 ### 推荐组合（按使用方式抄一行）
 
@@ -326,7 +329,7 @@ DeepSeek Harness 跨会话长期记忆插件 —— 把记忆宫殿的**信息�
 ```
 
 - **三层分库**：`user.db` 跨项目全局（私人宫殿）；`project-<hash>.db` 按 git origin URL 归一化哈希命名（`git@github.com:a/b.git` 与 `https://github.com/a/b` 同库；worktree 沿指针解析到主仓库 origin）；无 git 或无 origin 时按 **cwd 全量 sha256** 命名（v0.7.6 起；旧的「cwd 前 12 字符」截断命名会同前缀撞库，启动时自动 rename 迁移，新旧并存则不动并告警）。第三库 `shared.db` 是共享暂存区（定位见特性列表「共享 scope」条）。
-- **项目宫殿路由**：`GET /api/engram/workspaces` 给出可选项目宫殿清单（来源 = 宿主 `workspaceRegistry` 工作区 → 会话 header 里出现过的 cwd → 插件进程目录兜底，按分库名去重；同仓库的多个 worktree 共用一个宫殿）；所有项目 scope 的接口与工具读写接受选择器（HTTP `?project=<dbName>` / POST body `project`，工具用当前会话 `session.header.cwd`），未知选择器 HTTP 回 404、工具回退进程目录。面板「项目」scope 默认跟随 GUI 当前工作区并可固定到某个工作区。
+- **项目宫殿路由**：`GET /api/engram/workspaces` 给出可选项目宫殿清单（来源 = 宿主 `workspaceRegistry` 工作区 → 会话 header 里出现过的 cwd → 插件进程目录兜底，按分库名去重；同仓库的多个 worktree 共用一个宫殿）；所有项目 scope 的接口与工具读写接受选择器（HTTP `?project=<dbName>`，0.13.20 起也接受宫殿路径或不重名的标题 / POST body `project`，工具用当前会话 `session.header.cwd`），未知选择器 HTTP 回 404、工具回退进程目录。面板「项目」scope 默认跟随 GUI 当前工作区并可固定到某个工作区；下拉里会写明实际在看的宫殿（判定不出当前会话时也直说，#74）。
 - **宫殿结构（目录即房间，路径即路线）**：**主厅** = 每轮注入的常驻核心画像（少而稳，每次都在场）；**走廊** = 画像里附的房间目录 + `engram_search room` 参数（先定房间，再检索）；**房间** = 按 kind 分房（事实厅 / 偏好阁 / 决策堂 / 往事廊 / 技法坊），容量 9，满员开「房名-2」；**门牌** = 每条记忆的 `placard` 铭牌，受唯一·差异化·带日期纪律评分。存量库首次打开时自动补排桩（幂等，开新房会告警提醒人工命名）。
 - **自动摄取**（`ingest` 开启时）：新一轮第一步从会话日志提取上一轮的候选事实；会话结束（session/disposed）补摄取最后一轮，5 秒超时，失败/超时把 pending 键写入操作日志，下次会话首步自动重放补做；已摄取的 (会话, 轮次) 幂等去重（键固定在私人库，实时与历史回填共用一份，跨路径不重复）。读取源是会话日志；辅助调用的请求审计走插件自身操作日志，不向会话日志 append 未知事件。候选以低 confidence 写入并按**目标分库内**的嵌入近邻去重。**作用域逐条判**：提炼输出带 `scope`，`project` 落当前会话 cwd 的项目库、`user` 落私人库；无 cwd 的会话只能进私人库（此类会话不做逐条判定，避免标记与实际分库不符）。历史回填沿用同一判定，默认按各会话自己的 cwd 落项目库。
 - **来源链**：每条记忆记录来源会话、轮次与事件 seq，`engram_review` 可完整回查；操作日志表记录全部写入/修改/遗忘/蒸馏/衰减。
@@ -407,7 +410,8 @@ pnpm test
 
 感谢社区贡献者让这个项目更好：
 
-- **[@dsv180](https://github.com/dsv180)** —— 最高产的社区贡献者。[PR #13](https://github.com/kenz1117/dsh-engram/pull/13)：宿主消息目录双语化（zh/en）+ 语言模式验收脚本（`check-patterns` 的骨架）。[PR #22](https://github.com/kenz1117/dsh-engram/pull/22)：CI 门禁，让两道不依赖私有 peer 的检查在托管 runner 上真实执行。[PR #23](https://github.com/kenz1117/dsh-engram/pull/23)：`peerDependenciesMeta` 全 peer optional——修复了 0.8.0–0.8.14 十五个版本在干净环境装不上的打包事故。另有 [PR #20](https://github.com/kenz1117/dsh-engram/pull/20)（Jev 凭据上收宿主、插件不再存密钥）与 [PR #21](https://github.com/kenz1117/dsh-engram/pull/21)（嵌入器成为部署属性 + 维度硬守卫）在评审中。每个 PR 都附双语说明、逐项验证证据与诚实的限制清单——协作范本。
+- **[@dsv180](https://github.com/dsv180)** —— 最高产的社区贡献者。[PR #13](https://github.com/kenz1117/dsh-engram/pull/13)：宿主消息目录双语化（zh/en）+ 语言模式验收脚本（`check-patterns` 的骨架）。[PR #22](https://github.com/kenz1117/dsh-engram/pull/22)：CI 门禁，让两道不依赖私有 peer 的检查在托管 runner 上真实执行。[PR #23](https://github.com/kenz1117/dsh-engram/pull/23)：`peerDependenciesMeta` 全 peer optional——修复了 0.8.0–0.8.14 十五个版本在干净环境装不上的打包事故。另有 [PR #20](https://github.com/kenz1117/dsh-engram/pull/20)（Jev 凭据上收宿主、插件不再存密钥）与 [PR #21](https://github.com/kenz1117/dsh-engram/pull/21)（嵌入器成为部署属性 + 维度硬守卫），均已合并。每个 PR 都附双语说明、逐项验证证据与诚实的限制清单——协作范本。
+- **[@skyc10](https://github.com/skyc10)** —— [PR #73](https://github.com/kenz1117/dsh-engram/pull/73)：面板 API 反代可信主机名 `trustedHosts`（0.13.19 发布）——Caddy / Nginx 原样转发浏览器 `Host` 时面板整片 403 的解法：精确主机名匹配（无通配/后缀）、peer socket 校验不放宽、配置 loud 失败，附 10 个测试与 README/配置速查表文档。
 - **[@FeiLZX3Km](https://github.com/FeiLZX3Km)** —— [Issue #19](https://github.com/kenz1117/dsh-engram/issues/19)：三轮高质量 UI 反馈（侧栏图标回归单色、翻新清单满宽铺开 + 弹窗可读性），每轮都附自己的代码排查，v0.8.15 / v0.9.1 的界面修复直接源于此。
 - **[@lujfsd](https://github.com/lujfsd)（路杰锋）** —— [PR #2](https://github.com/kenz1117/dsh-engram/pull/2)：适配新版 dsh 的 `sessionPersistence` 只读句柄（新版已移除 `load()`）、摄取逐条判宫殿（提炼输出新增 `scope`）、项目宫殿随工作区切换（`GET /api/engram/workspaces` + 面板工作区选择器），并把无 git 时的分库命名从「cwd 前 12 字符」改为 cwd 全量 sha256（修掉同前缀目录撞库）。随 PR 附 17 条测试与两份设计文档。
 - **[@f0909172434](https://github.com/f0909172434)** —— [PR #4](https://github.com/kenz1117/dsh-engram/pull/4)：遗留项目库迁移的归属治理——eager 迁移改名时补写 JSON 墓碑 sidecar（`<旧库名>.migrated-to`，独占创建 + 0o600，记录 `migratedTo` / `claimedByCwd` / `claimedAt`），后续工作区撞上同一旧命名时收到指向先前归属的告警；新增 `legacyMigration` 配置（`eager` 默认自动迁移 / `conservative` 不动旧库只告警），迁移结果细化为 `renamed` / `kept-both` / `deferred` / `already-migrated` 等状态。随 PR 附测试。

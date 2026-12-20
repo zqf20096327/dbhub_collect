@@ -1,0 +1,103 @@
+# TiBridge CE
+
+[简体中文](README.zh.md) · English
+
+TiBridge CE is the open-source edition of TiBridge DTS. Use the web console to copy database tables once or keep them in sync with log-based change data capture (CDC). Compare source and target rows before cutover.
+
+[Docker Compose](#docker-compose) · [Linux installer](#linux-installer) · [Releases](https://github.com/motease/tibridge-ce/releases) · [Tested database pairs (Chinese)](engine/COMPATIBILITY.md)
+
+## Try a migration to TiDB
+
+**[MySQL → TiDB: replicate two orders](#replicate-orders-from-mysql-to-tidb).** Copy the first order, insert a second one on MySQL, then query TiDB to verify that CDC picked it up.
+
+For other sources, follow the step-by-step guides in Chinese: [PostgreSQL → TiDB](docs/migrate-postgresql-to-tidb.zh.md) · [SQL Server → TiDB](docs/migrate-sqlserver-to-tidb.zh.md) · [Oracle → TiDB](docs/migrate-oracle-to-tidb.zh.md).
+
+Migrating **from** TiDB? See the [TiDB source examples](engine/tests/ce/tidb-source/README.md). Supported types and setup requirements vary by database pair.
+
+## Features
+
+- **Schema migration and mapping.** Use existing target tables or have TiBridge create them from the mapping. You can rename tables and columns. Support for column types, primary keys, indexes, and defaults depends on the database pair.
+- **Full copy and ongoing replication.** Run a one-time copy or choose log-based CDC to replicate inserts, updates, and deletes after the initial copy. Full-copy speed and reader concurrency are configurable.
+- **Monitoring and recovery.** View schema preparation, full copy, and ongoing replication by table. Resume an interrupted task when its checkpoint and the corresponding source logs are available.
+- **Data comparison and repair.** Compare selected tables or rows using filters. Once you confirm the source is authoritative, repair target differences within the same scope.
+
+## Quick start
+
+Choose either deployment option. The host must be able to reach both databases. With Docker, check connectivity from the container as well.
+
+### Linux installer
+
+On a Linux host running systemd, download the full installer and its matching `.sha256` file from the [release page](https://github.com/motease/tibridge-ce/releases). This example uses v1.1.0 for amd64. On arm64, substitute the corresponding filename.
+
+```sh
+pkg=tibridge-v1.1.0-linux-amd64.tar.gz
+sha256sum -c "$pkg.sha256" &&
+  tar -xzf "$pkg" &&
+  cd "${pkg%.tar.gz}"
+```
+
+Set `INITIAL_ADMIN_USERNAME` and `INITIAL_ADMIN_PASSWORD` in `tibridge.conf`, then run the installer. See the [installation and upgrade guide (Chinese)](deploy/package/README.md) for external metadata databases, upgrades, and service logs.
+
+```sh
+chmod 600 tibridge.conf
+sudo ./install.sh
+```
+
+### Docker Compose
+
+On a Linux host with Docker Compose, save the [Compose template for v1.1.0](https://raw.githubusercontent.com/motease/tibridge-ce/890846fdc5735d2de3b5ee91c423b7382636440a/deploy/docker/docker-compose.yaml) as `docker-compose.yaml`. In the same directory, create `.env` and replace the password placeholder. Use at least eight characters with uppercase and lowercase letters and a digit, and keep the username out of the password. The template defaults to the amd64 image.
+
+```dotenv
+INITIAL_ADMIN_USERNAME=admin
+INITIAL_ADMIN_PASSWORD='replace-with-your-password'
+# Uncomment on arm64:
+# TIBRIDGE_IMAGE=registry.cn-hangzhou.aliyuncs.com/tibridge/tibridge-ce:v1.1.0-arm64
+```
+
+```sh
+chmod 600 .env
+docker compose config -q &&
+  docker compose up -d &&
+  docker compose ps
+```
+
+By default, SQLite metadata and task state persist in `./data`. Use `DATA_DIR` in `.env` to set a different storage path, and `WEB_HOST` and `WEB_PORT` to change the listen address and port.
+
+### Check readiness and sign in
+
+On the host, run `curl -fsS http://127.0.0.1:8080/api/ready`. When `status` and `ticdc` both report `ready`, open [http://127.0.0.1:8080](http://127.0.0.1:8080) and sign in with the administrator account you configured.
+
+## Replicate orders from MySQL to TiDB
+
+Use MySQL 8.4 and TiDB test instances. On MySQL, enable binary logging, set `binlog_format=ROW`, `binlog_row_image=FULL`, and `binlog_row_metadata=FULL`, and leave `binlog_row_value_options` empty. Create the `sales_demo` database on TiDB. In your MySQL test database, create an InnoDB table with a primary key and insert a row.
+
+```sql
+CREATE TABLE orders (id INT PRIMARY KEY, note VARCHAR(32)) ENGINE=InnoDB;
+INSERT INTO orders (id, note) VALUES (1, 'initial order');
+```
+
+1. Add MySQL and TiDB connections under **连接管理 (Connection management)**. The MySQL account needs global replication privileges and permission to read and lock source tables. The TiDB account needs to create, read, and write tables in the target database and in `tidb_cdc`, the default checkpoint database.
+2. Open **数据同步 → 同步任务 → 新建同步任务 (Data synchronization → Replication tasks → New task)**. Select MySQL and **日志 CDC (Log CDC)**. Select TiDB as the target and choose **TiCDC 自动建表 (Automatic table creation)**.
+3. Under **对象与确认 (Objects and review)**, select `orders` and map it to `sales_demo.orders`. Create the task and start it manually.
+4. When the task details show that the full copy is complete, run `SELECT id, note FROM sales_demo.orders ORDER BY id;` on TiDB. It should return `id = 1`. Then run `INSERT INTO orders (id, note) VALUES (2, 'new order');` on MySQL. Once replication catches up, repeat the TiDB query. It should return both rows.
+
+![Task details with schema, full copy, and incremental replication progress](docs/images/sync-img-4.png)
+
+## Build from source
+
+Use the Go toolchain specified in [engine/go.mod](engine/go.mod), GNU Make, Node.js 20, and npm. From the repository root, run `make build` to build the engine and web console or `make test` to run tests. On a Linux host of the target architecture, `make package` writes the installer and checksum to `dist/`.
+
+## Documentation
+
+- [Database compatibility and source requirements](engine/COMPATIBILITY.md)
+- [Replication, comparison, and repair examples](engine/tests/ce/ordinary-tables/README.md)
+
+## Community and license
+
+TiBridge CE is maintained by TenSafe and its engine is based on PingCAP TiCDC. [Apache License 2.0](LICENSE) · [Trademark policy](TRADEMARK.md) · [Engine NOTICE](engine/NOTICE) · [Web NOTICE](web/NOTICE)
+
+[Report a security issue privately (Chinese)](SECURITY.md)
+
+TiBridge QQ group **163978436**
+
+![QR code for TiBridge QQ group 163978436](docs/images/qq-group-qrcode.svg)

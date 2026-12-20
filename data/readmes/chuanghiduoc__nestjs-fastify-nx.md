@@ -1,11 +1,11 @@
 <div align="center">
-  <img src=".github/assets/banner.png" alt="nestjs-fastify-nx — Production-grade NestJS + Fastify + Nx 23 monorepo boilerplate" width="100%" />
+  <img src=".github/assets/banner.webp" alt="nestjs-fastify-nx — Production-grade NestJS monorepo" width="100%" />
 </div>
 
 <h1 align="center">nestjs-fastify-nx</h1>
 
 <p align="center">
-  <strong>Production-grade NestJS 12 + Fastify 5 + Nx 23 monorepo boilerplate.</strong><br/>
+  <strong>Production-grade NestJS 12 + Fastify 5 + Nx 24 monorepo boilerplate.</strong><br/>
   DDD · CQRS · Better Auth · GraphQL · Socket.io · BullMQ · OpenTelemetry · Sentry — wired and tested.
 </p>
 
@@ -22,7 +22,7 @@
 <p align="center">
   <img alt="NestJS" src="https://img.shields.io/badge/NestJS-12-E0234E?logo=nestjs&logoColor=white&style=flat-square" />
   <img alt="Fastify" src="https://img.shields.io/badge/Fastify-5-000000?logo=fastify&logoColor=white&style=flat-square" />
-  <img alt="Nx" src="https://img.shields.io/badge/Nx-23-143055?logo=nx&logoColor=white&style=flat-square" />
+  <img alt="Nx" src="https://img.shields.io/badge/Nx-24-143055?logo=nx&logoColor=white&style=flat-square" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white&style=flat-square" />
   <img alt="Node" src="https://img.shields.io/badge/Node.js-24-339933?logo=node.js&logoColor=white&style=flat-square" />
   <img alt="pnpm" src="https://img.shields.io/badge/pnpm-11.14-F69220?logo=pnpm&logoColor=white&style=flat-square" />
@@ -39,7 +39,6 @@
   <a href="#why-this-boilerplate">Why this boilerplate?</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="docs/getting-started.md">Documentation</a> ·
-  <a href="docs/fork-guide.md">Fork guide</a> ·
   <a href="#contributing">Contributing</a>
 </p>
 
@@ -85,7 +84,7 @@ If you've ever shipped a Node service to production, you've written this code al
 - **DDD + CQRS layout** with bounded contexts as folders in the `libs/modules` group project, infrastructure adapters as folders in the `libs/infra` group project, cross-cutting plumbing under `libs/core/*`.
 - **Better Auth (cookie sessions, scrypt hashing)** with WebSocket session reuse via a custom Socket.io adapter.
 - **Tenant self-service out of the box** — custom roles, teams, invitations, in-app notifications, feature flags with deterministic rollout, legal-terms acceptance, and session/device revocation, all behind the same permission model.
-- **API keys for machine-to-machine access** — SHA-256 digest at rest, scopes that can never exceed the issuer's own permissions, and routes that opt in explicitly ([ADR-0007](docs/adr/0007-api-key-authentication.md)).
+- **API keys for machine-to-machine access** — SHA-256 digest at rest, scopes that can never exceed the issuer's own permissions, and routes that opt in explicitly.
 - **REST (OpenAPI/Swagger) + GraphQL (Mercurius) + Socket.io** all running on the same Fastify instance, with Redis pub/sub for cross-pod broadcast.
 - **BullMQ + Bull Board** UI mounted behind admin auth; transactional outbox pattern wires domain events to durable jobs.
 - **OpenTelemetry + Sentry + Prometheus `/metrics`** — traces, errors, and Prometheus-scrapeable metrics out of the box.
@@ -104,7 +103,7 @@ If you've ever shipped a Node service to production, you've written this code al
 | Database       | PostgreSQL 18 (native `uuidv7()`, async I/O via io_uring)                |
 | Cache          | Redis 8 (rate-limit, idempotency, Socket.io pub/sub)                     |
 | Queues         | BullMQ + `@nestjs/bullmq`, Bull Board UI                                 |
-| Authentication | Better Auth 1.6 (cookie sessions, scrypt password hashing)               |
+| Authentication | Better Auth 1.7 (cookie sessions, scrypt password hashing)               |
 | API surfaces   | REST (`@nestjs/swagger`), GraphQL (`@nestjs/mercurius`), Socket.io       |
 | Realtime       | Socket.io 4 + `@socket.io/redis-adapter`                                 |
 | Object storage | AWS S3 SDK v3 + presigned URLs (Garage in dev)                           |
@@ -113,7 +112,7 @@ If you've ever shipped a Node service to production, you've written this code al
 | Observability  | OpenTelemetry SDK + Sentry NestJS + Prometheus (`@prometheus-io/client`) |
 | Logging        | nestjs-pino (structured JSON, pino-http)                                 |
 | Scheduling     | `@nestjs/schedule` + cron in the dedicated `scheduler` app               |
-| Monorepo       | Nx 23 (`@nx/nest`, `@nx/webpack`, `@nx/vite`, `@nx/vitest`)              |
+| Monorepo       | Nx 24 (`@nx/nest`, `@nx/webpack`, `@nx/vite`, `@nx/vitest`)              |
 | Bundler        | Webpack 5 (NestJS-correct decorator metadata via `tsc` compiler)         |
 | Test runner    | Vitest 5 + Testcontainers + Supertest                                    |
 | API codegen    | Orval 8 → `libs/api-client`                                              |
@@ -262,7 +261,7 @@ pnpm codegen:full                   # export OpenAPI → orval → libs/api-clie
 ├── scripts/
 │   ├── build-dev.sh          # build + start dev stack (--with-obs flag)
 │   ├── dev.sh                # hot reload: infra in Docker + app on host (nx watch + serve)
-│   ├── build-prod.sh         # build production images + boot stack (scan/sign in CI)
+│   ├── build-prod.sh         # build production images; opt in to a fresh local smoke stack
 │   ├── doctor.sh             # preflight: Docker, Node, pnpm, ports, .env
 │   ├── teardown.sh           # stop stack + optional volume removal
 │   └── security/             # gitleaks / osv / semgrep / trivy / cosign
@@ -343,8 +342,7 @@ Full flow: [docs/deployment.md](docs/deployment.md).
 
 ## Documentation
 
-- [Fork guide](docs/fork-guide.md) — env separation, endpoint examples, and code map
-- [Getting Started](docs/getting-started.md) — local setup, tooling, common gotchas
+- [Getting Started](docs/getting-started.md) — local setup, production env files, endpoint map, and code map
 - [Architecture](docs/architecture.md) — module map, boundaries, dataflow
 - [Domain Module Anatomy](docs/domain-module-anatomy.md) — every file in a module explained file-by-file (beginner-friendly)
 - [Creating a Module](docs/creating-a-module.md) — DDD/CQRS scaffold walkthrough
@@ -356,7 +354,6 @@ Full flow: [docs/deployment.md](docs/deployment.md).
 - [Runbook](docs/runbook.md) — ops runbook: outbox, DLQ, leaked API keys, missing notifications, backups
 - [Code Standards](docs/code-standards.md) — logging, error handling, DTOs, boundary rules
 - [Scaling to services](docs/scaling-to-services.md) — what is ready to split out, and in what order
-- [Architecture Decisions](docs/adr/README.md) — the decisions that are expensive to reverse
 - [API Reference](http://localhost:3000/docs) (Scalar, dev only)
 
 ## Contributing

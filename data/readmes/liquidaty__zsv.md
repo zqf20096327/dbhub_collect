@@ -15,7 +15,7 @@ npm:
 [npm-url]: https://npmjs.org/package/zsv-lib
 [npm-version-image]: https://badgen.net/npm/v/zsv-lib
 
-Playground (without `sheet` viewer command): https://liquidaty.github.io/zsv
+Playground: https://liquidaty.github.io/zsv
 
 zsv+lib is [the world's fastest CSV parser](./app/benchmark/README.md) library and extensible command-line utility. It
 achieves high performance using SIMD operations, [efficient memory
@@ -65,8 +65,8 @@ Binding [contributions](#contribute) are welcome!
 
 ## Playground
 
-An [online playground](https://liquidaty.github.io/zsv) is available as well
-(without the `sheet` feature due to browser limitations)
+An [online playground](https://liquidaty.github.io/zsv) is available as well, including the
+`sheet` viewer (`zsv sheet <file>`).
 
 If you like zsv+lib, do not forget to give it a star! 🌟
 
@@ -106,10 +106,19 @@ wasm (compiled via emscripten) support will be added next.
 
 The fast parser is only designed for input that uses quoting as defined in RFC 4180
 (but does not require other limitations of RFC 4180 such as CRLF line ends).
-Like `polars` and `xan`, it does not correctly handle non-standard quoting
-such as unescaped quotes in unquoted fields (e.g. `12" monitor` or `say "hello" world`).
-For such data, use the default compat parser which handles all real-world CSV the same way
-spreadsheet programs do.
+When it meets non-standard quoting such as an unescaped quote in an unquoted field
+(e.g. `12" monitor` or `say "hello" world`), it parses the rest of the input with the compat
+parser, at compat speed. For such data, use the default compat parser, which handles all
+real-world CSV the same way spreadsheet programs do.
+
+The fast parser keeps the quotes of a quoted cell (it does not copy the cell to unquote it).
+`count`, `check`, `select`, `echo` and `2tsv` handle such cells (`select` and `echo` write them in
+their quoted form, `select` trimming the value inside the quotes; `2tsv` unquotes them), so only
+they use it; other commands, including extension commands, parse with the compat parser (`-v`
+notes this when `--parser fast` is given). `select`, `echo`
+and `2tsv` also use the compat parser with `-u '"'`; `select` and `echo` also with a delimiter
+other than a comma (`-t`, `-O`), `select` with `-s`, `--regex-search`, `-e`, `-w`, `--unescape` or
+`--merge`, and `echo` with `--trim`, `--trim-columns`, `--contiguous` or `--skip-until`.
 
 ## Parallel parsing
 Either the fast or compat parser can be combined with `--parallel` for multi-threaded parsing:

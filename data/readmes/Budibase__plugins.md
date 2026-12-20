@@ -57,6 +57,7 @@ Title | Description | Type | Author | Tags |
 | [NocoDB](https://github.com/nocodb/budibase-datasource-nocodb-table) | Connect to NocoDB tables | Datasource | [Fendy Heryanto](https://github.com/fendy3002) | `Tables` `NocoDB` `Spreadsheet`  |
 | [OneLogin - Users](https://github.com/mp-strachan/bb-ds-onelogin-user) | Interface with the OneLogin User API | Datasource | [Matt Strachan](https://github.com/mp-strachan) | `api` `users` `directory` `onelogin`  |
 | [SOAP](https://github.com/melohagan/budibase-datasource-soap) | Connect to SOAP Web Services | API | [Mel O'Hagan](https://github.com/melohagan/) | `xml` `soap` |
+| [SeaTable](https://github.com/seatable/budibase-connector) | Connector for SeaTable collaborative database platform | Datasource | [SeaTable](https://github.com/seatable) | `database` `spreadsheet` `API` |
 | [Stripe](https://github.com/melohagan/budibase-datasource-stripe) | A collection of datasources for different Stripe domains | API | [Mel O'Hagan](https://github.com/melohagan/) | `payments` |
 | [Supabase](https://github.com/melohagan/budibase-datasource-supabase) | Connector for Supabase | Relational | [Mel O'Hagan](https://github.com/melohagan/) | `postgres` |
 | [SurrealDB](https://github.com/melohagan/budibase-datasource-surrealdb) | Connector for SurrealDB | Relational | [Mel O'Hagan](https://github.com/melohagan/) | `NoSQL` `SurrealQL` |
@@ -79,6 +80,7 @@ Title | Description | Type | Author | Tags |
 | [Budibase File Repeater](https://github.com/chungchunwang/Budibase-File-Repeater)| A repeater for file entries generated with Budibase File Upload. | Component | [Chungchun Wang](https://github.com/chungchunwang) | `files` `DB` `form` |
 | [Button+](https://github.com/mp-strachan/bb-buttonplus) | An advanced button component that allows nesting of children components to enhance the UI | Component  | [Matt Strachan](https://github.com/mp-strachan) | `button` `ui` `input` |
 | [Calendar](https://github.com/marblekirby/budibase-calendar-plugin) | Budibase Calendar Component | Component | [Daniel Loudon](https://github.com/marblekirby) | `calendar` |
+| [ClassicTable](https://github.com/Sagestum/budibase-classic-table) | The classic Budibase table for data providers, with a search field across several columns | Component | [Christian Echterling](https://github.com/Sagestum) | `table` `search` `data provider` |
 | [Code Block](https://github.com/rosnerdev/bb-code-block) | Display your code in budibase no matter what language your code is written in | Component | [Yahav Rosner](https://github.com/rosnerdev) | `code` `highlightjs` `dark mode` |
 | [Colour Picker](https://github.com/andz-bb/budibase-component-colour-picker) | A Budibase form field component that lets you pick hex colours | Form Input | [Andrew Thompson](https://github.com/andz-bb) | `form` `input` `colour` |
 | [Comment Box](https://github.com/aptkingston/budibase-comment-box) | Quickly add comments to your data | Component | [Andrew Kingston](https://github.com/aptkingston) | `comment` `chat` |
@@ -101,7 +103,7 @@ Title | Description | Type | Author | Tags |
 | [Icon Stats Card](https://github.com/FCMHUB/budibase-icon-stat-card) | A multipurpose stats card | Component | [Fabrício Mereniuk](https://github.com/FCMHUB) | `layout` `card` |
 | [Inline alert](https://github.com/melohagan/budibase-component-inline-alert) | In-line alerts display a non-modal message associated with objects in a view. | Component | [Mel O'Hagan](https://github.com/melohagan/) | `container` `alert` |
 | [Input Mask](https://github.com/melohagan/budibase-component-nikita-input-mask) | A custom text field plugin for Budibase that allows you to provide an input mask | Form Input | [Nikita Mostovoy](https://github.com/xnimorz) | `form` `input` `mask` `text` |
-| [Interval](https://github.com/MartinPicc/budibase-interval-plugin) | Set time interval to run actions | Component | [Martin Piccolin](https://github.com/MartinPicc) | `event` `action` `interval` |
+| [Interval](https://github.com/ConorWebb96/budibase-interval-plugin) | Set time interval to run actions | Component | [Martin Piccolin](https://github.com/MartinPicc) | `event` `action` `interval` |
 | [JSON Editor](https://github.com/CSLTech/budibase-json-editor) | Better JSON Editor | Component | [Michaël St-Georges](https://github.com/CSLTech) | `form` `input` `json` |
 | [Kanban Board](https://github.com/ConorWebb96/bb-kanban-draggable) | A Budibase component which creates a kanban board for moving cards between statues quickly. | Component | [Conor Webb](https://github.com/ConorWebb96) | `board` `pipeline` `container` |
 | [Type Ahead](https://github.com/ConorWebb96/bb-type-ahead) | A component used for querying tables, searching through results, selecting and then saving selected items back to the db. | Form Input | [Conor Webb](https://github.com/ConorWebb96) | `filtering` `querying` `form` `input` `select` |

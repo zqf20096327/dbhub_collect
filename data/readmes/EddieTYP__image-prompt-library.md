@@ -17,7 +17,9 @@ Your library uses local SQLite and local image files. You do not need an account
 
 ## Release status
 
-`v0.11.4` is the current stable release, available from [GitHub Latest](https://github.com/EddieTYP/image-prompt-library/releases/latest). It simplifies image review, makes saving and retrying safer, and lets Library load more results. See the [v0.11.4 release notes](docs/releases/v0.11.4.md). **Back up before upgrading: application rollback does not undo migration 012, and v0.11.2 cannot handle upgraded backups.** The [v0.11.3 rollback limits](docs/releases/v0.11.3.md) still apply when upgrading from older releases. Direct Images generation from [v0.11.2](docs/releases/v0.11.2.md) and Grok, multi-image cards and batch organization from [v0.11.0](docs/releases/v0.11.0.md) remain available.
+`v0.12.0` is the current stable release, available from [GitHub Latest](https://github.com/EddieTYP/image-prompt-library/releases/latest). Edit a library image or a newly generated result, try different versions, and save the ones you want without replacing the original. See the [v0.12.0 release notes](docs/releases/v0.12.0.md) and [editing guide](docs/GENERATION.md#edit-a-result-before-saving).
+
+**Back up before upgrading: application rollback does not undo migration 012, and v0.11.2 cannot handle upgraded backups.** The [v0.11.3 rollback limits](docs/releases/v0.11.3.md) still apply when upgrading from older releases. Direct Images generation from [v0.11.2](docs/releases/v0.11.2.md) and Grok, multi-image cards and batch organization from [v0.11.0](docs/releases/v0.11.0.md) remain available.
 
 ## Quick start
 
@@ -74,9 +76,9 @@ image-prompt-library sample-data zh_hant awesome-gpt-image-2
 
 *Explore is for browsing collections; Library is for managing individual cards.*
 
-![Reference detail with an image, prompt variants, tags, and source](docs/assets/screenshots/local-app-detail.jpg)
+![Library image detail with the Edit image icon in the actions above the title](docs/assets/screenshots/local-app-detail.jpg)
 
-*A card keeps its images, prompt variants, and source together. New generated images also retain their provider and model details.*
+*Use the image-and-pencil icon above the title to edit the picture. The action beside the prompt starts a new generation from its text instead. The sailboat is an original illustration shown with sample records, not a live AI generation.*
 
 ## Generate images with ChatGPT or Grok
 
@@ -86,7 +88,11 @@ Generation is optional and requires a local install and an eligible provider acc
 2. Choose a **Default AI provider**. This is saved in the current browser. You can override it for a generation session without changing the default.
 3. Open **Generate**, enter a prompt, and optionally add reference images. Reusable prompts can include `{{variables}}`, such as `{{subject}}`; fill them before generating.
 4. Choose the available ratio, quality, and other controls. Generate one image or a set of 3, 5, or 10, then review completed results from the **Work queue**.
-5. Use **Save as new item**, or attach a result to its unchanged source card. When reviewing a set, later results can join the card created from the first saved result, so the images stay together.
+5. Choose **Save to library** to keep the generated result, or **Edit image** to try changes first. You can also attach a result to its unchanged source card. When reviewing a set, later results can join the card created from the first saved result.
+
+![Editor with Version 1 selected, Version 2 still available and Save as new enabled](docs/assets/screenshots/image-editor-versions.png)
+
+*Prefer the first edit? Select Version 1, then **Save as new**. Only that version is added to the library; the original stays unchanged.*
 
 Grok uses `grok-imagine-image-2.0`, with Low/Medium quality, 1K/2K resolution, and up to three reference images. ChatGPT supports up to four references and quality requests, without a chat-model selector. Switching provider updates the available controls.
 

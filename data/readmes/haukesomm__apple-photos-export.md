@@ -37,6 +37,7 @@ Compatibility has briefly been tested on the following versions of macOS:
 
 | Generation | Version | Compatibility |
 |------------|---------|---------------|
+| Golden Gate      | 27.2    | ✅            |
 | Tahoe      | 26.6    | ✅            |
 | Tahoe      | 26.5    | ❓            |
 | Tahoe      | 26.4    | ✅            |
@@ -102,7 +103,7 @@ cargo build
 ### Listing albums
 
 ```shell
-$ apple-photos-export list-albums <LIBRARY_PATH>
+$ apple-photos-export <LIBRARY_PATH> list-albums
 ```
 
 ### Exporting assets

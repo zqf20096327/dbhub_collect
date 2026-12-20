@@ -1,7 +1,7 @@
 <!-- METRICS-BADGES:START -->
 
 [![CI](https://github.com/hugr-lab/mssql-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/hugr-lab/mssql-extension/actions/workflows/ci.yml)
-[![DuckDB](https://img.shields.io/static/v1?label=duckdb&message=v1.4.1%2B&color=blue)](https://github.com/duckdb/duckdb/releases)
+[![DuckDB](https://img.shields.io/static/v1?label=duckdb&message=v2.0&color=blue)](https://github.com/duckdb/duckdb/releases)
 [![Latest release](https://img.shields.io/github/v/release/hugr-lab/mssql-extension?label=release&color=blue)](https://github.com/hugr-lab/mssql-extension/releases/latest)
 [![Community downloads per week](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fcommunity-extensions.duckdb.org%2Fdownloads-last-week.json&query=%24.mssql&label=downloads%2Fweek&color=brightgreen)](https://duckdb.org/community_extensions/download_metrics)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -63,7 +63,8 @@ architecture), [docs/](docs/) (internals), [docs/TESTING.md](docs/TESTING.md),
 - Row-count estimates reported to the DuckDB optimizer, so join order around an MSSQL scan is planned rather than guessed
 - Row identity (`rowid`) for tables with a primary key or a usable unique index, which is what `UPDATE`/`DELETE` target rows by
 - Connection pooling with configurable limits and automatic session reset
-- TLS with the server certificate verified by default; `Encrypt`, `TrustServerCertificate` and `HostNameInCertificate` mean what they mean in the Microsoft drivers
+- TLS with the server certificate verified by default; `Encrypt`, `TrustServerCertificate` and `HostNameInCertificate` follow the Microsoft drivers, with three refusals where the drivers would connect: `Encrypt=Optional`, an unknown `Encrypt` word, and `TrustServerCertificate=true` beside `Encrypt=Strict`. One difference goes the other way: `Encrypt=false` means no TLS at all, the login included, where the drivers' `false` still encrypts the login
+- TDS 8.0 strict encryption (`Encrypt=Strict`, SQL Server 2022+), pinning the server's certificate (`ServerCertificate`), and a post-quantum key exchange policy (`TlsKeyExchange=pq`, which needs a server whose TLS library has ML-KEM; no SQL Server image ships one yet); `mssql_pool_stats()` shows what each connection negotiated ([TLS](https://hugr-lab.github.io/mssql-extension/connection/#tlsssl-configuration))
 - Full DML support: INSERT (with RETURNING), UPDATE, DELETE — every statement atomic; an INSERT above 1000 rows loads through the BCP protocol
 - CREATE TABLE AS SELECT (CTAS) with streaming and type mapping
 - High-performance COPY TO via TDS BulkLoadBCP protocol
@@ -84,8 +85,8 @@ architecture), [docs/](docs/) (internals), [docs/TESTING.md](docs/TESTING.md),
 > the same holds for **`GROUP BY`, `DISTINCT`, `count(DISTINCT …)`, join keys,
 > `PARTITION BY` and a nested `UNION`'s deduplication**, which used to run in DuckDB:
 > on `SQL_Latin1_General_CP1_CI_AS`, SQL Server's installation default, `'a'`
-> and `'A'` are one group. `SET mssql_remote_pushdown = false;` before
-> `ATTACH`, or the ATTACH option `remote_pushdown false`, keeps DuckDB's
+> and `'A'` are one group. `SET mssql_remote_pushdown = false;` (for the
+> session), or the ATTACH option `remote_pushdown false`, keeps DuckDB's
 > equality for those. The predicate rule applies to
 > `UPDATE` and `DELETE` too, where it changes which rows are *modified*. It
 > also means a predicate that pushes and the same predicate evaluated locally can disagree
@@ -98,8 +99,10 @@ architecture), [docs/](docs/) (internals), [docs/TESTING.md](docs/TESTING.md),
 
 ### Prerequisites
 
-- DuckDB v1.4.1 or later (minimum supported version)
-- SQL Server 2019 or later accessible on network
+- DuckDB 2.0 (DuckDB 1.5.x: the extension's 0.2.x releases; DuckDB 1.4.x: 0.1.17)
+- SQL Server 2019 or later accessible on network (tested in CI on 2022 and 2025). Older versions back to SQL Server
+  2012 speak the same protocol (TDS 7.4) and may work, but they are not tested or supported; SQL Server 2012 to 2016
+  are past the end of Microsoft's support as well.
 
 ### Step 1: Install Extension
 

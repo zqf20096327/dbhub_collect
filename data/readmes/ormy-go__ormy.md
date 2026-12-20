@@ -1,0 +1,79 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/ormy-horizontal-dark.svg">
+    <img alt="ormy" src="assets/logo/ormy-horizontal.svg" width="360">
+  </picture>
+</p>
+
+ormy is a maintained fork of [gorm](https://github.com/go-gorm/gorm), the ORM library for Go. Code written for gorm works with ormy after you change the import paths, unless it uses a gorm plugin (see [Moving from gorm](#moving-from-gorm)).
+
+[![ci](https://github.com/ormy-go/ormy/actions/workflows/ci.yml/badge.svg)](https://github.com/ormy-go/ormy/actions/workflows/ci.yml)
+[![Go reference](https://pkg.go.dev/badge/github.com/ormy-go/ormy.svg)](https://pkg.go.dev/github.com/ormy-go/ormy)
+[![MIT license](https://img.shields.io/badge/license-MIT-brightgreen.svg)](LICENSE)
+
+## Status
+
+ormy is new. The first release is v0.1.0, and before 1.0 a minor release may still change the API. It needs Go 1.25 or newer.
+
+```sh
+go get github.com/ormy-go/ormy github.com/ormy-go/postgres
+```
+
+Drivers: [postgres](https://github.com/ormy-go/postgres), [mysql](https://github.com/ormy-go/mysql), [sqlite](https://github.com/ormy-go/sqlite) and [sqlserver](https://github.com/ormy-go/sqlserver). CI runs every change against all four databases, and each driver's CI runs ormy's test suite too.
+
+## Why a fork
+
+As of December 1, 2026, gorm had [128 open pull requests](https://github.com/go-gorm/gorm/pulls), and no change to library code had been merged since June 22. Many of those pull requests fix real bugs and come with tests. ormy merges fixes like these and keeps CI green on every database. The bugs it inherited are listed in [#41](https://github.com/ormy-go/ormy/issues/41), worst first.
+
+## Moving from gorm
+
+ormy keeps gorm's API, `gorm:"..."` struct tags, interfaces and setting keys. Import the root package under the name `gorm` and the rest of your code compiles unchanged:
+
+```sh
+find . -name '*.go' -exec sed -i '' \
+  -e 's#"gorm.io/gorm"#gorm "github.com/ormy-go/ormy"#' \
+  -e 's#"gorm.io/gorm/#"github.com/ormy-go/ormy/#' \
+  -e 's#"gorm.io/driver/#"github.com/ormy-go/#' {} +
+gofmt -w .
+go mod tidy
+```
+
+On Linux, drop the `''` after `-i`. Run your tests before you deploy: a few fixes change behavior that code might rely on.
+
+gorm's plugins, such as gorm.io/gen and gorm.io/plugin/dbresolver, import gorm.io/gorm themselves, so they don't work with ormy yet. If your code uses one, stay on gorm for now; [#54](https://github.com/ormy-go/ormy/issues/54) tracks ormy versions of them.
+
+## Features
+
+* Full-featured ORM
+* Associations (has one, has many, belongs to, many to many, polymorphism, single-table inheritance)
+* Hooks (before/after create/save/update/delete/find)
+* Eager loading with `Preload` and `Joins`
+* Transactions, nested transactions, save points, rollback to a save point
+* Context, prepared statement mode, dry run mode
+* Batch insert, `FindInBatches`, find to map
+* SQL builder, upsert, locking, optimizer/index/comment hints, named arguments, SQL expressions in search, update and create
+* Composite primary keys
+* Auto migrations
+* Logger
+* Extendable plugin API
+* Every feature comes with tests
+
+## Documentation
+
+The API is gorm's, so the guides at [gorm.io](https://gorm.io) apply once you change the import paths.
+
+For development or tests, pass `ormy.WithQueryCounter(ctx)` to `db.WithContext`.
+The logger warns once when the same query shape runs for the eleventh time
+within that context. Different values for SQL placeholders share a count.
+Use `ormy.WithQueryCounterConfig` to set a different threshold or record warnings
+in a test.
+
+## Contributing
+
+Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to run the tests and open a pull request, and [SECURITY.md](SECURITY.md) how to report a vulnerability privately. Issues labeled [good first issue](https://github.com/ormy-go/ormy/labels/good%20first%20issue) are a good place to start.
+
+## License
+
+Released under the [MIT License](LICENSE). The original gorm code is © Jinzhu, 2013 onward.
+
+The ormy gopher is based on the Go gopher by Renee French, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see [assets/logo](assets/logo).

@@ -27,19 +27,20 @@
     - [sp_QuickieStore](#quickie-store): The fastest and most configurable way to navigate Query Store data
     - [sp_QuickieCache](#quickie-cache): High-impact query detection from the plan cache using Pareto analysis
     - [sp_QueryReproBuilder](#query-repro-builder): Generate executable reproduction scripts from Query Store data
+    - [sp_CompareQueryVariants](#compare-query-variants): Compare a query and its rewrites for identical results and for speed
     - [sp_HealthParser](#health-parser): Pull all the performance-related data from the system health Extended Event
     - [sp_LogHunter](#log-hunter): Get all of the worst stuff out of your error log
     - [sp_IndexCleanup](#index-cleanup): Identify unused and duplicate indexes
     - [sp_QueryStoreCleanup](#query-store-cleanup): Remove duplicate and noisy queries from Query Store
 
 ## Installing
-To install every procedure in the list above except sp_QueryStoreCleanup, run [Install-All/DarlingData.sql](Install-All/DarlingData.sql). To install one procedure, run the .sql file in its folder. sp_QueryStoreCleanup is not in the bundle because it removes queries from Query Store. Install it from its own folder.
-
-The [monthly releases](https://github.com/erikdarlingdata
+To install every procedure in the list above except sp_QueryStoreCleanup, run [Install-All/DarlingData.sql](Install-All/DarlingData.sql). To install one procedure, run the .sql file in its folder. sp_QueryStoreCleanup is not in the bundle because 
 
 [...截断...]
 
-/DarlingData/releases) are the stable way to install. To try a fix before the next release, download DarlingData.sql from the [dev-latest pre-release](https://github.com/erikdarlingdata/DarlingData/releases/tag/dev-latest).
+it removes queries from Query Store. Install it from its own folder.
+
+The [monthly releases](https://github.com/erikdarlingdata/DarlingData/releases) are the stable way to install. To try a fix before the next release, download DarlingData.sql from the [dev-latest pre-release](https://github.com/erikdarlingdata/DarlingData/releases/tag/dev-latest).
 
 ## Utility scripts
 These folders each have their own README:
@@ -89,8 +90,3 @@ If you have questions about performance tuning, or SQL Server in general, you'll
 Is your client/server relationship on the rocks? Are queries timing out, dragging along, or causing CPU fans to spin out of control?
 
 All you need to do is hit F5 to get information about:
- * Wait stats since startup
- * Database file size, stall, and activity
- * tempdb configuration details
- * Memory consumers
- * 

@@ -8,7 +8,7 @@
 
 Open.Database.Extensions handles the ADO.NET code around your own SQL: the connection, the parameters, the read loop, the mapping and the disposal, done the way ADO.NET best practice says. It works with any ADO.NET provider and holds a connection open only while a query needs it.
 
-**[Documentation](https://open-net-libraries.github.io/Open.Database.Extensions/)** · [Getting started](https://open-net-libraries.github.io/Open.Database.Extensions/articles/getting-started.html) · [API reference](https://open-net-libraries.github.io/Open.Database.Extensions/api/index.html) · [Benchmarks](https://github.com/Open-NET-Libraries/Open.Database.Extensions/blob/master/Benchmarks/RESULTS.md) · [Presentation](https://open-net-libraries.github.io/Open.Database.Extensions/presentation/)
+**[Documentation](https://open-net-libraries.github.io/Open.Database.Extensions/)** · [Getting started](https://open-net-libraries.github.io/Open.Database.Extensions/articles/getting-started.html) · [Moving from ADO.NET](https://open-net-libraries.github.io/Open.Database.Extensions/articles/moving-from-ado.html) · [API reference](https://open-net-libraries.github.io/Open.Database.Extensions/api/index.html) · [Benchmarks](https://github.com/Open-NET-Libraries/Open.Database.Extensions/blob/master/Benchmarks/RESULTS.md) · [Presentation](https://open-net-libraries.github.io/Open.Database.Extensions/presentation/)
 
 ## Before and after
 
@@ -81,20 +81,22 @@ Post[] posts = await connectionFactory
 ## Install
 
 ```sh
-dotnet add package Open.Database.Extensions.Core --prerelease
+dotnet add package Open.Database.Extensions.Core
 dotnet add package Microsoft.Data.Sqlite
 ```
 
-`Microsoft.Data.Sqlite` is the provider the examples use; Core works with any ADO.NET provider. `connectionString` is yours (for example `Data Source=blog.db`), and the examples use a `posts` table (`id`, `author`, `title`, `body`, `views`).
+`dotnet add package Open.Database.Extensions` installs the same library (it installs Core and nothing else). `Microsoft.Data.Sqlite` is the provider the examples use; Core works with any ADO.NET provider. `connectionString` is yours (for example `Data Source=blog.db`), and the examples use a `posts` table (`id`, `author`, `title`, `body`, `views`).
 
 | Package | What it is |
 |---|---|
-| `Open.Database.Extensions.Core` | The foundation, expressive commands and `Map<T>()`. Provider-agnostic: start here. |
+| `Open.Database.Extensions.Core` | Expressive commands, `DbQuery` and `Map<T>()`, for any ADO.NET provider. Provider-agnostic: start here. |
+| `Open.Database.Extensions` | Installs Core and nothing else: the same library under the shorter name. |
 | `Open.Database.Extensions.Channel` | Rows into `System.Threading.Channels`. |
 | `Open.Database.Extensions.Dataflow` | Rows into TPL Dataflow blocks. |
+| `Open.Database.Extensions.Unions` | A result you `switch` on: the value, or the exception, after `.Try()`; `First`, `Single` and `Scalar` can also give no row. Needs .NET 11. |
 | `Open.Database.Extensions.MSSqlClient` | `SqlConnectionFactory` and SQL Server specializations on `Microsoft.Data.SqlClient`. |
 
-Targets: `netstandard2.0`, `netstandard2.1`, `net10.0` and `net11.0` (`MSSqlClient`: `net472`, `net10.0` and `net11.0`). Version 11 is a release candidate.
+Targets: `netstandard2.0`, `netstandard2.1`, `net10.0` and `net11.0` (`MSSqlClient`: `net472`, `net10.0` and `net11.0`).
 
 ## Performance
 
@@ -105,14 +107,15 @@ The timing ratios are indicative. Sources, conditions and error margins: [Perfor
 
 ## Where next
 
-- [The foundation](https://open-net-libraries.github.io/Open.Database.Extensions/articles/foundation.html): extension methods on the ADO.NET types you already use; transactions that roll back unless you commit.
+- [Reader and command helpers](https://open-net-libraries.github.io/Open.Database.Extensions/articles/reader-and-command-helpers.html): extension methods on the ADO.NET types you already use.
+- [Transactions](https://open-net-libraries.github.io/Open.Database.Extensions/articles/transactions.html): transactions that roll back unless you commit.
 - [Expressive commands](https://open-net-libraries.github.io/Open.Database.Extensions/articles/expressive-commands.html): commands from a factory or a connection, stored procedures, and the calls that run them.
 - [Mapping rows to objects](https://open-net-libraries.github.io/Open.Database.Extensions/articles/mapping.html): records, constructors, and columns named differently.
 - [Channels and Dataflow](https://open-net-libraries.github.io/Open.Database.Extensions/articles/channels-and-dataflow.html): rows into a `Channel<T>` or a dataflow block.
 - [SQL Server](https://open-net-libraries.github.io/Open.Database.Extensions/articles/getting-started.html#with-sql-server): `SqlConnectionFactory` and stored procedures on `Microsoft.Data.SqlClient`.
 - [Coming from Dapper](https://open-net-libraries.github.io/Open.Database.Extensions/articles/coming-from-dapper.html): the same jobs side by side.
 - [How little code](https://open-net-libraries.github.io/Open.Database.Extensions/articles/how-little-code.html): four tasks in ODX, Dapper, EF Core and plain ADO.NET.
-- [Trimming and native AOT](https://github.com/Open-NET-Libraries/Open.Database.Extensions/blob/master/Source/Core/README.md#trimming-and-native-aot).
+- [Trimming and native AOT](https://open-net-libraries.github.io/Open.Database.Extensions/articles/mapping.html#trimming-and-native-aot).
 
 Upgrading from an earlier version? See [Coming from earlier versions](https://open-net-libraries.github.io/Open.Database.Extensions/articles/whats-new-11.html).
 

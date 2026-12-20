@@ -56,7 +56,7 @@ What Concilium gives you is **the right context**, not a smaller bill. In our ow
 **🤖 Agent registry with memory**
 - Agent profiles with system prompts, scopes and the collections each agent may access
 - Persistent memories, session summaries and tasks: `load_agent` restores everything in a new chat
-- Human-in-the-loop governance: agents **propose** profile changes, people approve them, and autonomy is opt-in per agent
+- Human-in-the-loop governance: agents **propose** profile changes, people approve them, and opt-in autonomy only covers simple number/yes-no setting tweaks (instructions and descriptions always need a human)
 
 **🕸️ Knowledge graph**
 - Interactive graph of explicit links and semantic-similarity edges
@@ -96,6 +96,28 @@ What Concilium gives you is **the right context**, not a smaller bill. In our ow
 **Pick Concilium** if your team wants an **open-source Obsidian or Notion alternative** that is built for **AI agents and RAG** from day one: one place where people write and agents read, search and learn.
 
 ## Quick start
+
+### One command (Docker)
+
+On any Linux server with Docker:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/concilium-mcp/web-server/main/deploy/install.sh | sh
+```
+
+It downloads the compose file into `~/concilium`, generates the database password, starts the app and a Postgres with pgvector, and prints a `/setup` link. Open it in the browser: you create the admin account, pick the embeddings provider (Hugging Face, your own server, Voyage or OpenAI; the key is tested before it's saved) and pick the AI to connect: Claude, ChatGPT, Codex, Cursor, VS Code, Gemini CLI, Cline, Roo, Zed, LM Studio, Le Chat, n8n, Goose, opencode or any other that speaks MCP. No `.env` to edit, no CLI. Run the same command again to update.
+
+You can change the provider later in **user menu → Settings**, with a progress bar for reindexing.
+
+**Free embeddings on your own machine.** With 5 GB of free RAM (8 GB in total with Concilium and the database), 2 cores and about 6 GB of disk on an x86_64 CPU, run:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/concilium-mcp/web-server/main/deploy/install-embeddings.sh | sh
+```
+
+It checks RAM and disk, starts [text-embeddings-inference](https://github.com/huggingface/text-embeddings-inference) with the same bge-m3 model as Hugging Face, and prints the address. On the same machine as Concilium it stays on the internal network: choose **Your server** and use `http://embeddings`. On another machine it generates a key and opens port 8080 (protect it with a firewall or VPN). Since the model is the same, switching between Hugging Face and your server needs no reindexing.
+
+### From source
 
 **Requirements:** Python 3.11+, [uv](https://docs.astral.sh/uv/), and PostgreSQL 16 with the [pgvector](https://github.com/pgvector/pgvector) extension.
 
@@ -160,6 +182,8 @@ claude mcp add --transport http concilium https://your-domain/mcp
 claude mcp add --transport http concilium http://localhost:8000/mcp \
   --header "Authorization: Bearer kb_sk_YOUR_KEY"
 ```
+
+**One connection, one agent per project.** An admin's own connection ("Myself" on the Authorize screen) can act as any agent by passing `agent_slug` on each call (`load_agent`, `remember`, `save_session`, tasks, cards, documents). It then writes as that agent (`agent:<slug>`), sees that agent's folders and keeps only the permissions the agent and the connection have in common; the audit log records who was behind it. To limit it, pick the agents under "Agents it can act as" when authorizing. Put the slug in each project's `CLAUDE.md`, e.g. *"Call load_agent with agent_slug=support-bot at the start"*.
 
 **Claude Desktop** and other local clients can run the server over stdio: `uv run mcp-rag-api stdio` (the key is read from `KB_API_KEY`).
 
@@ -252,6 +276,10 @@ Concilium is self-hosted: notes, vectors and agent memories live in your own Pos
 
 **Which embedding models are supported?**
 Voyage AI (`voyage-3.5`), OpenAI (`text-embedding-3-small`), Hugging Face Inference (`BAAI/bge-m3`) and local `BAAI/bge-m3` via sentence-transformers. All of them use 1024 dimensions.
+
+## Security
+
+Found a vulnerability? Please report it privately — see [SECURITY.md](SECURITY.md).
 
 ## License
 

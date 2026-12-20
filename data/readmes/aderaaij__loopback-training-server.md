@@ -30,14 +30,19 @@ Built with FastAPI, PostgreSQL, SQLAlchemy, and React. The MCP (Model Context Pr
 - **Workout actions** — Edit or delete workouts already synced to Apple Watch via pending action queue
 - **Workout storage** — CRUD API for workouts with activity type, distance, duration, heart rate, splits, and arbitrary JSONB data
 - **Analytics** — Summary endpoints with aggregation by week, month, or year
+- **Best efforts** — Your fastest 1 km, 5 km, 10 km, half marathon and marathon, all-time and over the last 90 days, worked out from the kilometre splits of the runs the server already holds. Shown on the dashboard's Workouts screen and given to the coach, so paces are set from a performance that happened. Exact to the kilometre splits; runs without a GPS route are not counted
+- **Training load** — How hard the weeks actually were, worked out from the workouts already stored: effort (1–10) times minutes, per day and per week over every activity, and the last seven days against the athlete's usual week. On the dashboard's overview and for the coach (`get_training_load`). It describes what was done; it is not a risk score, and workouts without an effort score are counted beside it instead of guessed
 - **Device inventory** — Track what workouts are currently on the user's Apple Watch
 - **Missed workout feedback** — Record and query feedback when users miss scheduled workouts, with pattern detection for coaching
-- **Training plans** — Create and manage training plans with goals, guardrails, phases, and athlete context stored as flexible JSONB metadata, plus an explicit completion flow (rating + feedback fed back to the coaching context)
+- **Training plans** — Create and manage training plans with goals, guardrails, phases, and athlete context stored as flexible JSONB metadata, plus an explicit completion flow (rating + feedback fed back to the coaching context); a block built ahead of time starts by itself on its start date
+- **Looking back on a plan** — A summary of any plan, worked out from what was recorded: each week's distance, the first week against the best and the last, the longest run, VO2 max and resting heart rate over the plan, and its goals with what was measured for them (`GET /api/plans/{id}/summary`). The coach reads the same figures (`get_plan_summary`) and saves its review of the block on the plan (`save_plan_review`), where the phone app shows it on the finished plan
 - **Scheduling & calendar** — Attach a recurring weekly cadence to a plan and query a unified calendar that merges queued runs with scheduled strength sessions, flagging conflicts
+- **Strength app** — Each athlete can say which app they log strength training in (Hevy for now), or that they use none. The coach is then told that the sets, reps and weights are in that app, to read them through the app's own connector in the same assistant, and how to find each session there; a strength workout's context names the planned strength sessions it counts for. Loopback never calls the app
 - **Plan validation** — A deterministic "linter" for upcoming schedules: weekly-ramp and taper checks, missing down weeks, back-to-back hard days, guardrail breaches, strength-day collisions — warnings, never blocks (`POST /api/plans/{id}/validate`, also returned when queueing)
 - **Health metrics** — Bulk upsert daily HealthKit metrics (sleep, HR, HRV, weight, VO2Max, steps, body composition) with date-based upsert
 - **Nutrition** — Daily dietary totals from HealthKit (energy, macros, fiber, sodium, water, caffeine + open-ended micronutrients), and a summary endpoint that aligns intake with body weight and training load per week or month, including protein g/kg — so diet can be read against performance in one query. Only energy and the macros are true daily totals; the rest are lower bounds, because food databases record them on a fraction of entries — the MCP tells the coach so it can't read a sparse sum as a deficiency
 - **Plan-workout linking** — Link queued workouts to plans (`plan_id`) and recorded workouts to their planned counterpart (`plan_workout_id`) for planned-vs-actual analysis
+- **Run analysis** — When you talk a run through with your assistant, it saves what it concluded on that run: a short analysis written to you, shown on the run in the dashboard and the phone app, and handed back to the assistant in a later conversation
 - **Multi-user** — Username/password accounts with per-device API tokens (`POST /api/auth/login`); all data is scoped per user. The admin invites people with a link, and each picks their own username and password. The phone app connects by scanning a QR code in the dashboard, with nothing to type
 - **Web dashboard** — Authenticated React SPA served same-origin by the API: overview, calendar, workouts, plans, health charts, and queue for athletes; user management and system monitoring for admins
 - **Admin & monitoring** — Per-user token inspection/revoke (cut off one stolen device), sync-freshness per athlete, an auth audit trail (logins, password/token/user changes), and a system screen reporting DB size and backup freshness
@@ -252,7 +257,7 @@ docker compose pull && docker compose up -d
 
 Database migrations run automatically on startup, and an upgrade with pending migrations dumps the database first (see [Backups](#backups)). The running version is reported by `GET /api/health` and on the admin **System** screen. Versioning is semantic, with the usual 0.x caveat: **breaking changes bump the minor version** until 1.0, so `0.1 → 0.2` deserves a changelog read while `0.1.x → 0.1.y` is always safe.
 
-Going back is not the same as upgrading in reverse. After a release that changed the database, an older version refuses to start on it (the log says it cannot locate a revision), so setting `IMAGE_TAG` back is not enough: the backup from before the upgrade has to go back as well. Set `IMAGE_TAG` to the older version, then follow the restore steps under [Backups](#backups) with the dump the upgrade made, the `…-premigrate.sql.gz` file with the time of the upgrade in its name. Their last line starts the server on the version you set. Do not leave an older version running on the newer database in the meantime: it restarts over and over, and every restart writes another `-premigrate` dump, of the newer database, which pushes your older dumps out once there are more than `BACKUP_KEEP`.
+Going back is not the same as upgrading in reverse. After a release that changed the database, an older version refuses to start on it (the log says it cannot locate a revision), so setting `IMAGE_TAG` back is not enough: the backup from before the upgrade has to go back as well. Set `IMAGE_TAG` to the older version, then follow the restore steps under [Backups](#backups) with the dump the upgrade made, the `…-premigrate.sql.gz` file with the time of the upgrade in its name. Their last line starts the server on the version you set. Do not leave an older version running on the newer database in the meantime: it cannot start, and restarts over and over. Versions up to 0.1.38 also write another `-premigrate` dump at every one of those restarts, of the newer database, which pushes your older dumps out once there are more than `BACKUP_KEEP`; later versions say in the log what is wrong and take no dump.
 
 ## Configuration
 
@@ -323,6 +328,8 @@ All `/api` endpoints except `/api/health`, `/api/auth/login`, `/api/auth/pairing
 | `POST` | `/api/auth/invite/check` | Whether the code of an invitation link is still good, and who it is from: `{displayName, invitedBy, expiresAt}` (`{code}` in the body; unauthenticated, 10/min/IP; 404 for a code that is used, withdrawn, expired or unknown) |
 | `POST` | `/api/auth/invite/accept` | Make the account an invitation is for and sign in to it (`{code, username, password, displayName?}`; unauthenticated, 10/min/IP; answers like a login). The username is 1 to 32 lower-case letters, digits, dots, hyphens or underscores; the password at least 8 characters. 404 for a code that is no longer good, 409 for a taken username, 400 for a username or password that cannot be used; after a 409 or 400 the invitation is still good |
 | `GET` | `/api/coach/claude-desktop.mcpb` | The Claude Desktop extension for the coach, as a file (optional `serverUrl` fills in the server address; never contains a token) |
+| `GET` | `/api/me/strength-app` | The app you log strength training in: `{strengthApp, updatedAt}`, `strengthApp` being `hevy` or null (none of the listed apps). `updatedAt` null means never chosen. The coach reads it in the plan context instead (403 for a coach token) |
+| `PUT` | `/api/me/strength-app` | Choose it (`{"strengthApp": "hevy"}`) or say you use none (`{"strengthApp": null}`); anything else is a 422 |
 
 Signing in from an assistant (OAuth 2.1 with PKCE; see [MCP Server](#signing-in-from-an-assistant)). The first four take no token; the last three are the dashboard's approval page acting as the signed-in athlete.
 
@@ -360,15 +367,22 @@ Signing in from an assistant (OAuth 2.1 with PKCE; see [MCP Server](#signing-in-
 | `POST` | `/api/workouts` | Create or upsert a workout |
 | `GET` | `/api/workouts` | List workouts (filters: `activity_type`, `start_after`, `start_before`, `plan_workout_id`, `limit`, `offset`) |
 | `GET` | `/api/workouts/summary` | Aggregated stats by period (`week`/`month`/`year`) and activity type |
+| `GET` | `/api/workouts/best-efforts` | The fastest 1 km, 5 km, 10 km, half marathon and marathon inside the athlete's runs, all-time and over a recent window (`days`, default 90, or `start_after` and `start_before`; `activity_type`, default `running`). Each with its time, pace, the run it came from and where in that run it started. Read from the runs' kilometre splits, timed on the clock |
+| `GET` | `/api/workouts/load` | Training load (effort × minutes) per day and per week, by activity, and the last 7 days against the average week of the 28 days before (`weeks`, `start_date`, `end_date`, `timezone`, `daily`) |
 | `GET` | `/api/workouts/{id}` | Get workout detail |
 | `GET` | `/api/workouts/{id}/splits` | Get per-split breakdown |
 | `GET` | `/api/workouts/{id}/heartrate` | Get heart rate samples |
 | `PUT` | `/api/workouts/{id}/shoe` | Assign a pair of shoes to a workout (`{"shoeId": null}` takes it off) |
+| `PUT` | `/api/workouts/{id}/plan-deviation` | Record how a workout differed from its planned session (`kind`, `measure`, `planned`, `actual`) and the athlete's `reason` and `note`; sent by the phone app |
+| `DELETE` | `/api/workouts/{id}/plan-deviation` | Forget that record (the workout matches its session after all) |
+| `GET` | `/api/workouts/{id}/context` | What the server holds about a workout besides its data: the planned session and plan behind it, missed-run feedback, the plan deviation, and the coach's `analysis`. For a strength workout also the planned strength sessions it counts for (`strength_sessions`), and, when it came from the athlete's strength app, that app's id and title for it (`strength_app_workout`) |
+| `PUT` | `/api/workouts/{id}/analysis` | Save the coach's analysis of a workout (`summary`, optional `headline`; plain text or light Markdown). One per workout: a second save replaces the first |
+| `DELETE` | `/api/workouts/{id}/analysis` | Remove that analysis (the athlete's to do; refused for a coach token) |
 | `DELETE` | `/api/workouts/{id}` | Delete a workout |
 | `GET` | `/api/shoes` | List pairs of shoes with their mileage (meters), in use first |
 | `POST` | `/api/shoes` | Add a pair (`name`, `startDistance`, `targetDistance`, `isDefault`) |
-| `PATCH` | `/api/shoes/{id}` | Change a pair: rename, set distances, make it the default, retire it |
-| `DELETE` | `/api/shoes/{id}` | Delete a pair (its workouts stay, without a pair) |
+| `PATCH` | `/api/shoes/{id}` | Change a pair: rename, set distances, make it the default, retire it (which also takes it off the sessions it was planned on) |
+| `DELETE` | `/api/shoes/{id}` | Delete a pair (its workouts stay, without a pair, and so do the sessions it was planned on) |
 
 ### Training Queue
 
@@ -385,6 +399,8 @@ Signing in from an assistant (OAuth 2.1 with PKCE; see [MCP Server](#signing-in-
 | `GET` | `/api/workouts/queue/scheduled?from=` | App-facing: delivered, still-due workouts as compositions; the app restores missing ones onto a new or reinstalled phone's watch |
 | `PATCH` | `/api/workouts/queue/{id}` | App-facing: confirm install → `synced` (never downgrades completed/skipped) |
 | `DELETE` | `/api/workouts/queue/{id}` | App-facing: mark item as synced (persists the record) |
+| `GET` | `/api/workouts/queue/{id}/shoe` | The pair of shoes planned on a session: `{sessionId, plannedShoeId}`, `null` when none is |
+| `PUT` | `/api/workouts/queue/{id}/shoe` | Plan a pair on a session ahead of the run (`{"shoeId": null}` takes it off). The workout that comes to count for the session takes the pair in place of the default one. 409 for a retired pair |
 
 ### Workout Actions
 
@@ -437,7 +453,7 @@ Signing in from an assistant (OAuth 2.1 with PKCE; see [MCP Server](#signing-in-
 |--------|----------|-------------|
 | `POST` | `/api/plan-notes` | Add a cross-conversation coaching note |
 | `GET` | `/api/plan-notes` | List notes (filters: `plan_id`, `kind`, `conversation_id`, `since_days`, `limit`) |
-| `GET` | `/api/plan-notes/context` | Condensed coaching context (plans + notes) for LLM consumption |
+| `GET` | `/api/plan-notes/context` | Condensed coaching context (plans + notes) for LLM consumption, with what the coach should know about the athlete's units, time zone, setbacks and strength app |
 | `GET` | `/api/plan-notes/{id}` | Get a note |
 | `PATCH` | `/api/plan-notes/{id}` | Update a note |
 | `DELETE` | `/api/plan-notes/{id}` | Delete a note |
@@ -639,7 +655,7 @@ need an address that works from the internet, over HTTPS on port 443.
 
 A token an assistant gets by signing in, and one the **Connect** dialog makes, is a **coach token**. The server accepts it for the requests the coach's tools make and answers 403 to everything else. So whoever holds one, whether that is Anthropic's or OpenAI's servers or a config file on a laptop:
 
-- **can** read your workouts, plans and notes and the health data you share with the coach, and create or change plans, watch workouts, notes, shoes, fuelling and illness or injury entries. That includes deleting a recorded workout.
+- **can** read your workouts, plans and notes and the health data you share with the coach, and create or change plans, watch workouts, notes, shoes, fuelling and illness or injury entries. That includes deleting a recorded workout. It can also save its analysis of a run on that run, and replace it. It has no tool for removing one, though an analysis goes with its workout when that is deleted.
 - **cannot** change your password, create or revoke tokens, change what you share with the coach, approve another assistant, or upload data as if it were your phone.
 - **cannot read what you chose not to share**, also not by calling the API directly. For a coach token the sharing setting in the app is enforced by the server on every request.
 
@@ -739,6 +755,17 @@ node --test backend/tests/desktop_extension/relay.test.js
         ├── tools/              # MCP tool definitions
         └── services/           # API client
 ```
+
+## Thanks
+
+To the people who have made the server better:
+
+- [@johnzanussi](https://github.com/johnzanussi) added to the dashboard's calendar: entries marked as completed, missed or skipped ([#28](https://github.com/aderaaij/loopback-training-server/pull/28)), an icon for days with a conflict ([#29](https://github.com/aderaaij/loopback-training-server/pull/29)), the setting for the first day of the week ([#30](https://github.com/aderaaij/loopback-training-server/pull/30)) and a click on an entry to see its details ([#34](https://github.com/aderaaij/loopback-training-server/pull/34)). Also metric and imperial units on the dashboard ([#9](https://github.com/aderaaij/loopback-training-server/pull/9)) and the CARTO API key in the Docker configuration ([#8](https://github.com/aderaaij/loopback-training-server/pull/8)).
+- [@chrisheckey](https://github.com/chrisheckey) reported that plan validation read a distance goal in miles as meters, traced it to the line, and proposed the fix that shipped in 0.1.41 ([#74](https://github.com/aderaaij/loopback-training-server/issues/74)).
+
+The [app](https://github.com/aderaaij/loopback-training-app#thanks) has its own list.
+
+A bug report or an idea is as welcome as code: [open an issue](https://github.com/aderaaij/loopback-training-server/issues), or see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

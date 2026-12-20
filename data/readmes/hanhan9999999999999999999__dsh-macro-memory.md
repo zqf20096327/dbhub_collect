@@ -1,278 +1,286 @@
 # 宏记忆 · Macro Memory
 
-**给 agent 用的本地记忆层。**
+[简体中文](https://github.com/hanhan9999999999999999999/dsh-macro-memory/blob/main/README.md) · [English](https://github.com/hanhan9999999999999999999/dsh-macro-memory/blob/main/README.en.md)
 
-一套引擎管住一个 agent 的全部记忆：8 个工具、常驻注入 1,280 字符、检索 2.9 毫秒。它负责记住，也负责说清为什么记、为什么没记。
+**让 coding agent 记得住，也说得清为什么记。**
 
-可接 DSH、Codex、Claude Code、Cursor 以及任何支持 MCP 的宿主。库只有一份，谁接进来读的都是它。
+宏记忆是给 coding agent 的本地优先长期记忆层：把值得留下的偏好、事实、决定和教训写进本地 SQLite，下一轮按需召回，再把每一次「为什么进来、为什么落选、花了多少字符、被谁改过」写进可查的账。
 
-![version](https://img.shields.io/npm/v/macro-memory?color=3BAEF0) ![license](https://img.shields.io/npm/l/macro-memory?color=2BD9C3) ![node](https://img.shields.io/badge/node-%E2%89%A524-0B1B2B) ![mcp](https://img.shields.io/badge/MCP-2025--06--18-3BAEF0) ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2BD9C3)
+**10 个统一 `memory_*` 工具 · 1,280 字符常驻手册 · 检索 p50 2.9 ms · 每个工作区一份本地库 · DSH / MCP / CLI 共用一套内核。**
 
-当前版本 **0.28.0**。每一版的改动、读数与回滚记在 [CHANGELOG](docs/CHANGELOG.md)。
+![version](https://img.shields.io/npm/v/dsh-macro-memory?color=3BAEF0) ![downloads](https://img.shields.io/npm/dm/dsh-macro-memory?color=3BAEF0) ![license](https://img.shields.io/npm/l/dsh-macro-memory?color=2BD9C3) ![node](https://img.shields.io/badge/node-%E2%89%A524-0B1B2B) ![mcp](https://img.shields.io/badge/MCP-2025--06--18-3BAEF0) ![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2BD9C3) [![awesome-dsh-plugin](https://img.shields.io/badge/awesome--dsh--plugin-listed-2BD9C3)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
 
-![宏记忆](docs/images/hero.png)
+当前版本 **0.78.0** · [变更记录](docs/CHANGELOG.md) · [评测口径](docs/EVAL-CLAIMS.md) · 一条命令试：`npx -y dsh-macro-memory mcp`
 
-## 目录
-
-- [为什么需要它](#为什么需要它)
-- [工作方式](#工作方式)
-- [八个工具](#八个工具)
-- [三张对外面](#三张对外面)
-- [接入任意 agent](#接入任意-agent)
-- [安装](#安装)
-- [性能与评测](#性能与评测)
-- [可靠性](#可靠性)
-- [边界与口径](#边界与口径)
-- [常见问题](#常见问题)
-- [技术规格](#技术规格)
-- [参与开发](#参与开发)
-
----
-
-## 为什么需要它
-
-| 症状 | 处理方式 |
+| 版本 | 0.78.0 |
 | --- | --- |
-| 聊到第三轮，忘了第一轮说好的端口和路径 | 七层库按关键词 × 重要度 × 时间打分，够格的进上下文；久未命中的条目会被重新召回 |
-| 装了记忆插件，每轮先烧上万 token 讲「怎么用记忆」 | 常驻手册压到 1,280 字符；命中条目按额度挤压，长句截断后接回 |
-| 这次没提那条，不知道为什么 | 每轮落账：进了哪几条、各多少字、被哪道闸挡下、最近分数多少 |
-| 库一坏，几万条记忆变成 4 KB 空壳 | 自动快照；复原前先做只读比对，说清会丢几条、能找回几条 |
-| 装了两三个记忆插件，指令互相打架 | 8 个统一工具、一份手册；旧工具名不再进入宿主 |
+| 运行时 | Node.js ≥ 24（DSH 插件或独立 CLI / MCP） |
+| 许可 | MIT |
 
-## 工作方式
+![宏记忆：记得住，也说得清为什么记](docs/images/hero.png)
 
-![一轮四步](docs/images/memory-flow.png)
+> **如果它替你省下过一次「再讲一遍」，点个 ⭐ 让下一个人也能找到它。** 哪里不顺手，直接开 issue 说场景；好的记忆系统是在真实使用里长出来的。
 
-**① 取候选**　本地检索（无 LLM 参与）+ 星图邻域 + 共现扩词。1,200 条库 p50 为 2.9 ms，重复问句不重拼索引。
+## 三分钟看懂
 
-**② 过闸**　四道闸各管一段，挡下即记原因：
+不想先读长文？下面五张图依次回答：**它给我什么入口、一轮里做什么、东西放在哪、秘密怎么守住、凭什么说没白花上下文。**
 
-| 闸 | 管什么 | 挡下时的账 |
+### 1. 十个工具，一张清晰的工具箱
+
+![十个 memory_* 工具按写入、查读、组织、运维分组](docs/images/tools.png)
+
+模型不需要记十几个插件名，只认识一组 `memory_*`：
+
+- **写入**：`remember` 记住，`update` 修订；写正文、状态、范围、关键词和证据都走这两个入口。
+- **查与读**：`search` 按关键词、重要度与时间召回；`read` 看全文、来源和版本；`graph` 沿星图找邻居与证据链；`project` 一屏读项目决策、待办和进度。
+- **组织**：`link` 连边、断错边、解释路径；`dream` 在你掌握的节奏里巩固、去重、封存。
+- **运维**：`admin` 查注入账、预算、体检、快照与恢复；`audit` 只读排查过期、可疑连接与隐私风险。
+
+### 2. 一轮对话，记忆只做四件事
+
+![取候选、过闸、注入、落账四步流程](docs/images/memory-flow.png)
+
+1. **取候选**：按关键词、重要度和时间打分，再补星图邻居；共现扩词只学你自己的 `keywords`。
+2. **过闸**：`literal` 给原文命中加分，`floor` 挡掉分数不够的，同话题和 `margin` 再防噪声。
+3. **注入**：一段 1,280 字符常驻手册，加上按字符预算挑出的本轮条目；预算固定，不随库变大。
+4. **落账**：哪几条进来、各占多少字、谁被挡下、为什么——用 `memory_admin(action="inject")` 就能回查。
+
+本地检索不调用额外模型；召回快，也不把整座记忆库倒进上下文。
+
+### 3. 一份真库，三个入口
+
+![DSH、MCP、CLI 共用 createMacroEngine 与 SQLite 记忆主库，星图和账本是旁证](docs/images/architecture.png)
+
+主库是工作区里的 SQLite，七层按用途分工；DSH 插件、MCP 宿主和 CLI 复用同一套 `createMacroEngine`、10 个工具与权限契约。**换宿主不换记忆，也不换另一套规则。**
+
+星图是可重建的索引，版本、注入账、快照和体检是解释「发生了什么」的旁证。主库始终是正文与状态的唯一真相；星图空只说明还没连线，不等于记忆丢了。
+
+### 4. 可以共享工作区，不必共享私密
+
+![共享工作区事实可协作读取，个人 private 只给原主人；显式私密写入、版本继承与协作边界](docs/images/privacy.png)
+
+- **写入有边界**：显式 `private` 只并入调用者自己的条目；别人已有同文，也另存自己的私密副本。
+- **更新不丢归属**：版本号变化另存新行时，原归属与可见范围随之继承，`last_editor` 记实际写入人。
+- **共享不等于交出所有权**：其他执行者可以补充公开事实，但不能借合并收窄或放宽原主人的范围；他人的 `private` 不进你的候选、正文、画像或检索结果。
+
+这些规则落在存储与工具层的判断里，不靠提示词自觉。
+
+### 5. 每次进上下文，都能对账
+
+![注入账示意：最近多少轮注入、挡下多少、每轮多少字与落选原因](docs/images/token-budget.png)
+
+*面板示意，实际数字来自你自己的工作区。*
+
+「它到底记住了吗、为什么没召回、是不是白烧上下文？」不必猜。三本账分别回答：
+
+| 你想知道 | 入口 | 能看到什么 |
 | --- | --- | --- |
-| 字面兜底 | 只对上单个虚词（「的」「了」）不算命中 | 整轮不注入，记 `literal` |
-| 分数线 | 换说法的问题自动降档（真问句走 0.21 的线） | `floor` + 最近分数，提示补 keywords |
-| 同话题 | 不在本轮话题内不占名额 | 不记落选，不是被分数挡的 |
-| 陪跑线 | 不到第一名 ×0.2 的不进入 | `margin`，说明与第一名的差距 |
+| **存了什么** | `memory_search(mode="list")` · `memory_admin(action="stats")` | 七层条目、项目分布、状态与体量 |
+| **这轮用了什么** | `memory_admin(action="inject")` · `action="why"` | 注入与落选流水、每条进入原因、来源和版本 |
+| **成本花在哪** | `memory_admin(action="cost")` · `action="budget"` | 每轮字符额度、截断与收紧情况、历史成本 |
 
-**③ 注入**　常驻手册 + 命中条目，按字数挤压而非按条数堆叠；单条上限与会话预算双层保险，每轮总额可调。
+三本账来自实际落库和运行时记录，不是模型事后编的总结。
 
-**④ 落账**　`picks=` 记录每条真实字数，`drops=` 记录五种落选原因，面板据此给出对策。
+## 它擅长什么，边界在哪
 
-![注入账](docs/images/token-budget.png)
+**值得用**：长期项目里反复交代的约定、跨会话踩过的坑、多人格的 agent 协作、需要解释「这条结论从哪来」的本地知识，以及不愿把记忆交给外部托管服务的场景。
 
-## 八个工具
+**边界也明确**：
 
-| 工具 | 用途 |
-| --- | --- |
-| `memory_remember` | 记一条：内容、层级、项目、关键词、重要度。逐字重复自动合并；同一件事的旧版被新版整段包含时就地换代（旧正文留底），被包含则保留更全的那条 |
-| `memory_search` | 检索：本地打分 + 星图扩散。`mode=graph` 只看关联，`bridge` 找强相关未读，`similar` 找相似条目 |
-| `memory_read` | 读全文并带出邻居（`neighbors=0` 可关）；给预算时只砍邻居，正文不截断 |
-| `memory_update` | 改内容 / 状态 / 关键词。`patch` 改一句，`append` 补一段，`restore` 退回上一版 |
-| `memory_link` | 手工连线、解释两条记忆的连接路径、静音自动连错的边 |
-| `memory_project` | 项目全景：overview / structure / decisions / quotes / ops / todo |
-| `memory_dream` | 整理本窗口：把这一轮建立与提取的记忆封存为跨会话记忆 |
-| `memory_admin` | 运维面板：库位置、星图体检、记忆体检（含「同题旧账」）、来源、成本、注入账、额度、错边、快照与占地、待补连线 |
+- 只记 **agent 或你写入的记忆条目**，不索引整个代码库；它不是代码 RAG，也不替代仓库文档。
+- 是**本地单写者**：同一份库由当前宿主写入，不做多机器实时同步或云端多人协作。「共享」指同机、同库内按所有者隔离的可见范围。
+- **不替用户决定什么值得记**：写入由 agent 或你发起；它负责规范化、合并、隔离、召回和解释，不把普通聊天自动录成完整会话备份。
+- 语义向量与重排是**可选增强**；装不上会退回词法检索并说明原因，核心记忆不依赖额外模型服务。
+
+## 60 秒上手
+
+**DSH 用户**：在插件市场安装 `dsh-macro-memory`，或执行 `npm i dsh-macro-memory`，重启 DSH。无需配置，插件即开始记录、检索和落账。
+
+**MCP 宿主**：
+
+```bash
+npx -y dsh-macro-memory mcp
+```
+
+把 Codex、Claude Code、Cursor 等支持 MCP 的宿主指向它即可；没有 MCP 的 agent 也可以通过 CLI 或核心库调用。第一次写入、检索和读取：
 
 ```js
-// 记一条：层级 + 归属 + 关键词 + 重要度
 memory_remember({
   content: '发版前先清空 http_proxy，否则 git push 会十分钟零输出',
-  level: 'lesson', corrected: true, project: 'my-plugins',
+  level: 'lesson',
+  corrected: true,
+  project: 'my-plugins',
   keywords: ['git push', '代理', '假死', '发版'],
   importance: 4,
 })
 
-// 问回来：默认本地打分，预算允许时沿星图扩散一层
 memory_search({ query: 'push 卡住怎么办', budget: 800 })
-
-// 顺着邻居读：预算只砍邻居
+memory_search({ mode: 'list', project: 'my-plugins', status: 'active', sort: 'recent', k: 20 })
 memory_read({ id: '0mww…', neighbors: 6, budget: 1200 })
-
-// 改一句而不是重写整条
-memory_update({ id: '0mww…', patch: [{ find: '十分钟', replace: '600 秒' }] })
 ```
 
-参数写错不会静默变成「库里没有」：枚举不识别、数字越界、id 冲突都会当场说明。
-
-支撑它的三层结构与边界：
-
-- **七层主库是唯一真源**：`soul` / `rules` / `user` / `project` / `topic` / `fact` / `lesson`。分层决定读取顺序：先准则、再用户、最后细节。
-- **星图只是索引**：邻居、共现、实体提及都在这里；损坏可删掉重算，主库不受影响。
-- **快照是兜底**：开工前存一致副本（每小时最多一份，保留 7 份）；复原前先比对。
-
-## 三张对外面
-
-| 面 | 名字 | 用途 |
-| --- | --- | --- |
-| 工具 | `memory_*` 八个 | 模型侧唯一的记忆入口 |
-| 命令 | `/dream`、`/meow-trust` | 立刻整理本窗口 / 查看改写信任名单 |
-| 面板 | 「宏记忆」、「宏记忆 · 星图」 | 体检、来源、成本、注入账、快照、待补连线；星图可视化与证据链 |
-
-面板是静态 iframe：不进请求前缀、不进工具 schema、不进常驻注入。
-
-## 接入任意 agent
-
-引擎装配从宿主中剥离，同一套工具、同一段注入、同一张星图可给任意 agent 使用，库位置不变。
-
-| 接法 | 命令 | 适合 |
-| --- | --- | --- |
-| DSH 插件 | 市场安装 `macro-memory`，重启生效 | DSH 用户，面板与命令齐全 |
-| MCP 服务器 | `npx -y macro-memory mcp` | Codex / Claude Code / Cursor 等支持 MCP 的宿主 |
-| CLI | `npx -y macro-memory search "…"` | 脚本、CI、临时查询 |
-| Homebrew | `brew install hanhan9999999999999999999/tap/macro-memory` | macOS / Linux，不希望记忆层依赖 Node |
-| 单文件二进制 | 从 [Releases](https://github.com/hanhan9999999999999999999/dsh-macro-memory/releases) 下载 `macro-memory-<平台>` | 无 Node、无网络的机器 |
-
-每条接法的降级路径见下表：
-
-| 宿主 | 8 个工具 | 常驻注入 | 面板 / 命令 | 证据 |
-| --- | --- | --- | --- | --- |
-| DSH 插件 | 全部 | L0 常驻 | 两块面板 + `/dream`、`/meow-trust` | `probe-share` 23 / `probe-ui` 12 |
-| DSH 走 MCP | 全部 | `instructions` | 浏览器 `macro-memory ui` | `probe-mcp` 11 |
-| Codex / Claude Code / Cursor | 全部 | 围栏写入 `AGENTS.md` / `CLAUDE.md` / `.cursorrules` | `macro-memory ui` | `probe-fence` 11 + `probe-mcp` |
-| 任意 MCP 宿主 | 全部 | `instructions` | `macro-memory ui` | `probe-mcp` 11（真起子进程发 JSON-RPC） |
-| CLI / CI | 子命令 | — | — | `probe-core` 30 |
-
-工具面不降级：MCP 与 DSH 走同一份 `lib/core`，schema 与四道闸只有一套实现。非 DSH 宿主的面板降级为本地 `macro-memory ui`（只听 `127.0.0.1`，一次性令牌放在 URL，不写发现文件、不构成第二个写者）。hooks 属于宿主能力：MCP 侧没有会话开始 / 结束回调，整理与快照只能手动触发（`memory_dream`）或依赖定时任务。
-
-信任目录两边共用一份名单，任一侧信任过，另一侧立即认可：
+也可以直接用命令行：
 
 ```bash
-npx -y macro-memory trust "/你的/项目目录"
+npx -y dsh-macro-memory search "push 卡住怎么办"
+npx -y dsh-macro-memory read <id>
+npx -y dsh-macro-memory ui        # 本地管理界面，只监听 127.0.0.1
 ```
 
-## 安装
+### 新工作区不自动启用？先看信任门
 
-1. 在 DSH 市场安装 `macro-memory`（或 `npm i dsh-macro-memory`），重启 DSH 生效。
-2. 无需配置：默认即会记录、检索、落账。
-3. 如需调整注入量，可分别设置每轮总额、单条上限与会话预算。
+记忆写入工作区里的 `.dsh-meow/`。第一次遇到带记忆的陌生项目时，插件会先暂停该工作区的自动注入和后台巩固；确认这是你信任的目录后，在 DSH 对话框发：
 
-| 平台 | 数据目录 |
+```text
+/meow-trust
+```
+
+也可以提前信任目录，DSH 与 CLI/MCP 共用这份名单：
+
+```bash
+npx -y dsh-macro-memory trust "/你的/项目目录"
+```
+
+信任后如果仍没注入，依次核对工作区路径、`/meow-trust` 的状态和 [操作手册](docs/OPERATIONS.md)；不要先删库。其他宿主不会自动收到 DSH 的会话钩子，需要手动调用 `memory_dream` 或用自己的定时任务安排整理。
+
+## 七个记忆层，怎么分工
+
+七层不是七套库。它们只是一张 SQLite 表里的分类与默认范围，合起来一套检索和治理：
+
+| 层 | 记什么 | 默认范围 |
+| --- | --- | --- |
+| `soul` · `user` | AI 的长期做事方式、关于用户的稳定信息 | `private` |
+| `rules` | 明确要求、约束、红线 | `workspace` |
+| `project` · `fact` · `topic` | 项目脉络、具体事实、来龙去脉 | `workspace` |
+| `lesson` | 踩过的坑、可复用做法与纠正 | `workspace` |
+
+默认范围只是默认值，显式范围与所有者隔离优先。`remember` 会把相似信息合并、关键词和重要度取并集；`update` 有版本留底、可按 `as_of` 回看、可 `restore`。状态分 `active / stale / archived`：作废与取代都不等于删除，旧结论仍是史证。
+
+## 十个工具，各管一段
+
+| 工具 | 你什么时候用 |
 | --- | --- |
-| Windows | `%DSH_HOME%\macro-memory`（常见为 `D:\dsh-home\macro-memory`） |
-| macOS | `~/.dsh/macro-memory` |
-| Linux | `~/.dsh/macro-memory` |
+| `memory_remember` | 新事实、偏好、教训、项目背景；支持纠正标记、文档来源、显式到期、项目与主题归属。 |
+| `memory_update` | 修订正文、追加、整段替换、改重要性或关键词、调整范围、设 `stale/archived/active`、回退旧版。 |
+| `memory_search` | 日常召回入口；支持列表浏览、时间切片 `as_of`、邻居上下文、预算和解释开关。 |
+| `memory_read` | 拿 id 读全文、相邻记忆、来源、版本沿革、取代链和蓝图位置。 |
+| `memory_graph` | 看焦点、树、邻居和证据链；给出可打开的星图深链。 |
+| `memory_project` | 一屏看项目画像、结构、决策、待办、进度与操作记录。 |
+| `memory_link` | 固化、断开、静音错误边，查两点的最短证据路径。 |
+| `memory_dream` | 预览或执行巩固、去重、封存与整理；后台运行可由用户插话暂停并续做。 |
+| `memory_admin` | 只读看账 + 显式运维：`stats`、`why`、`inject`、`cost`、`budget`、体检、快照与恢复。 |
+| `memory_audit` | 只读诊断：重复、同题旧账、超重、孤立、过期、可疑连线、隐私与项目别名。 |
 
-- 记忆库位于 `<DSH_HOME>/storages/meow-memory/.dsh-meow/memory.db`；单独使用 CLI / MCP 时落在平台数据目录（Windows `%APPDATA%\macro-memory`，macOS `~/Library/Application Support/macro-memory`，Linux `$XDG_DATA_HOME/macro-memory`），可用 `MACRO_MEMORY_HOME` 覆盖。
-- 宿主 Node ≥ 24（`node:sqlite` 依赖）。没有原生依赖，也没有 install 脚本。
-- macOS 上 DSH 的 `app.asar` 带完整性校验（`ElectronAsarIntegrity`），插件不改宿主，走 `profiles` 安装面。
-- 复原库：先 `node tools/restore-live-db.mjs --dry-run` 核对，再去掉 `--dry-run`（先退出 DSH）。
-- Homebrew formula 的版本与四个平台 `sha256` 由 `node tools/gen-formula.mjs --apply --sums <产物目录>` 从 `SHA256SUMS.txt` 写入，不手工抄写。
+完整参数以运行时工具 schema 为准；DSH、MCP 和 CLI 走同一套实现。
+
+### 写进去的记忆，改得动也退得回
+
+- **规范化与合并**：正文先规范空白；相似内容可补充关键词和重要度。仅元数据变化，不重算槽位、不刷新内容指纹时间，也不重新生成用户已清除的到期提醒。
+- **版本可回退**：`memory_update({ id, restore: 1 })` 回到上一版；重复回退同一有效正文是空操作，不虚报「已更新」。版本号变化另存新行时，归属与可见范围跟着新行走。
+- **显式到期**：`expires_hint` 可写日期或「已不适用，请在到期后复核」之类的说明；显式设置优先于从正文推断。到期提醒是帮助你复核，不会偷偷删掉旧记忆。
+- **证据可核对**：支持 `verified` / `disputed` 与 `ref`；自动证据随真实正文变化重新评估，显式证据可独立补充。敏感内容入库时记入旁路账，不把密钥抄进回执。
+- **出口可脱敏**：`redactMode` 提供 `off`（默认）、`mark`（标记命中）与 `mask`（遮蔽）三档，覆盖全部统一工具的最终文本和返回值；库内原文不改，规则命中仍可能有误报或漏报，密钥不应作为普通记忆主动写入。
+- **工具面有预算**：10 个统一工具经宿主投影后的 schema 合计 **21,020 B**，并有探针持续核对文档、市场说明与实测一致。
+
+## 项目脉络、星图与蓝图
+
+### 项目不是文件夹名那么简单
+
+`project` 把跨会话的项目决策、待办、进度与操作记录聚成一个视图；`memory_search` 仍能按项目、层级、状态、天数精确过滤。星图是辅助索引：它让关联可见，但不会替代主库对正文、权限与状态的判断。
+
+### 把结构画出来，再显式发布
+
+星图里的「蓝图」是一棵可编辑的树：先写草稿、排父子、从现有记忆里选挂载节点，再点「发布到星图」。**草稿只在旁路，不参与召回；发布要确认，发布后的节点才是普通记忆。**发布预览会说明将新建、更新、挂载多少条；发布历史支持回滚，更新冲突的条目会跳过，不静默覆盖你在发布后继续改的内容。
+
+星图的展示、交互与蓝图属于 `dsh-memory-nebula`；正文与状态仍由 `meow-memory` 主库管理。两块面板是同源静态页面，不占模型上下文，也不进工具 schema。
+
+## 三种入口，同一套能力
+
+| 入口 | 怎么用 | 得到什么 |
+| --- | --- | --- |
+| **DSH 插件** | 市场安装或 `npm i dsh-macro-memory` | 10 个 native 工具、常驻注入、后台 dream/reflect、面板、`/dream` 与 `/meow-trust` |
+| **MCP** | `npx -y dsh-macro-memory mcp` | 10 个工具与 `instructions` 注入；支持 stdio JSON-RPC 2025-06-18 等版本 |
+| **CLI / 单文件二进制** | `macro-memory search/update/read/ui…`；或从 Releases 下载对应平台 | 脚本、CI、本地查询和没有 Node 的机器 |
+
+Homebrew 用户可 `brew install hanhan9999999999999999999/tap/macro-memory`；Release 提供 Windows、macOS、Linux 单文件二进制与校验和。各宿主的接入方式与限制见 [文档地图](docs/README.md) 与 [操作手册](docs/OPERATIONS.md)。
+
+### 人也能直接维护
+
+```bash
+macro-memory injection                              # 看模型本轮实际收到的常驻手册
+macro-memory ambient --chars 600                    # 预览消息尾部的现状快照
+macro-memory update <id> --append "补充一句"       # 追加内容
+macro-memory update <id> --restore 1                # 回退上一版
+macro-memory forget <id> --stale                    # 标为做完；不是删除
+macro-memory stats --json                           # 库与星图分开统计，脚本可读
+```
+
+`forget` 默认作废而非物理删除，需要时能 `update --status active` 恢复；恢复旧库前先遵循 [运维手册](docs/OPERATIONS.md) 的停写、备份、只读比对流程。
+
+## 安装与数据放在哪
+
+Node.js ≥ 24（使用内置 `node:sqlite`）；无强制原生插件，无 install 脚本。
+
+| 场景 | 位置 |
+| --- | --- |
+| DSH 记忆库 | `<DSH_HOME>/storages/meow-memory/.dsh-meow/memory.db`，每个工作区一份 |
+| DSH 插件数据 | Windows `%DSH_HOME%\macro-memory`；macOS / Linux `~/.dsh/macro-memory` |
+| 独立 CLI / MCP | Windows `%APPDATA%\macro-memory`；macOS `~/Library/Application Support/macro-memory`；Linux `$XDG_DATA_HOME/macro-memory` |
+| 覆盖独立使用目录 | 环境变量 `MACRO_MEMORY_HOME` |
+
+Windows、macOS 与 Linux 使用同一套安装法：作为 DSH 插件装入 `profiles/<配置名>/node_modules`，由宿主加载；macOS 上 DSH 的 `app.asar` 带完整性校验，宏记忆不改宿主安装包，走 profile 插件安装面。需要独立使用时再装 npm 包或单文件 CLI，不需要管理员权限，也不依赖某个平台的 shell。数据默认只在本机，删工作区前先确认库在哪里、是否需要导出或备份。
 
 ## 性能与评测
 
-同一台机器、同一份冻结语料，只替换被测对象。所有数字都可用仓库脚本复算，完整口径见 [EVAL-CLAIMS](docs/EVAL-CLAIMS.md)。
+同一台机器、同一份冻结语料，只替换被测对象；完整定义、限制和复算办法见 [评测口径](docs/EVAL-CLAIMS.md)。
 
-| 项 | 数值 | 说明 |
+| 项 | 实测读数 | 条件 |
 | --- | --- | --- |
-| 常驻注入 | **1,280 字符** | 模型每轮看到的全部手册（0.2.x 为 4,085 字符） |
-| 8 个工具 schema | **15,471 B** | 序列化后计字节（0.2.x 为 56,759 B） |
-| 每轮固定开销 | **约 0.4K token** | 按字符数折算 |
-| 检索延迟 | **2.9 ms**（p50） | 1,200 条库，Windows 11 本机 |
-| 冷启动首问 | **3.2 s** | 真库 2,660 条，含建表 0.4 s |
-| 批量写入 | **29 ms / 2,000 条** | 事务包裹（逐条写入为 64 s） |
-| 自检规模 | **108 支 / 5,639 条断言** | `node tools/check-all.mjs` |
+| 常驻注入 | **1,280 字符** | 每轮固定手册，不含按需召回条目 |
+| 检索延迟 | **2.9 ms（p50）** | 1,200 条库，Windows 11 本机 |
+| 冷启动首问 | **3.2 s** | 真库 2,660 条，含建表约 0.4 s |
+| 批量写入 | **29 ms / 2,000 条** | 单事务；不适用于声称真实模型的端到端响应时延 |
+| 召回质量 | 见评测口径 | LoCoMo 免费检索 bench；不把检索命中率包装成端到端任务成功率 |
 
-LoCoMo 免费部分，k=20：
+| 自证项 | 当前读数 | 入口 |
+| --- | --- | --- |
+| 自证规模 | **227 支自检 / 10,356 条可执行断言** | `node tools/check-all.mjs` |
 
-| 语言 | 配置 | hit@1 | hit@20 | MRR |
-| --- | --- | --- | --- | --- |
-| 中文 | 纯词法 | 0.3605 | 0.8191 | 0.4876 |
-| 中文 | + 语义召回（稠密，无重排） | **0.4233** | **0.8498** | **0.5448** |
-| 中文 | + cross-encoder（k=20 打 80 条） | **0.4886** | **0.8687** | **0.6025** |
-| 英文 | + cross-encoder（k=20 打 80 条） | **0.5317** | **0.9033** | **0.6534** |
+当前源码自检为 **227 支探针脚本、10,356 条可执行断言**（含根验证自身 1 条）。日常只跑受影响探针；全量入口留给里程碑，发版前按 [发布手册](docs/RELEASE.md) 验构建和发布面。
 
-- 重排默认开：`k=10` 打 40 条候选分（中文约 440 ms、英文约 220 ms），`k=20` 自动加深到 80 条（中文约 880 ms、英文约 440 ms），`k≥25` 打满 100 条。自己在设置里写过 `rerankPool` / `rerankCjkPool` 就按你的值来，不再自动加深。`rerank: false` 可整体关闭；缺模型或缺依赖时自动退回纯词法，并在回执中说明。
-- 语义召回（稠密向量）随模型就位自动生效：中文向量模型在 `memoryHome/models/bge-small-zh-v1.5`（约 48 MB）时，中文问句会把稠密结果并进候选池。全量 1,531 题、只跑检索的口径下 hit@1 **0.3605 → 0.4233**、hit@20 0.8191 → 0.8498，代价 p50 5.5 → 13.1 ms。没装模型或缺 `@huggingface/transformers` 时静默退回词法，回执会说是哪一环没就绪；`MEOW_DENSE=0` 可整体关掉。
-- 查询分解（`multiQuery`）0.26.0 起默认 `conservative`：双焦点问句切开后各查一遍，只在原榜之后追加，20 题样本命中率 0.900 → 1.000，p50 增加 0.78 ms；`multiQuery: "off"` 可回退。
-- 自建 gold 146 条（含 106 条干扰）：照抄 1.000 / 换说法 1.000 / 时间锚 0.889 / 误伤 0。
+生成客户端 `lib/client.js` 当前为 **266,522 字节**，SHA-256 `7114ecb3460700da448247f3254ce0b5483bbf112f9a9a9b95b594e8b129f3e2`；由 vendor 源经 `node build.mjs` 生成，发布包包含同一份产物。
 
-历史逐版读数（0.22.4–0.26.0 的完整表格与实验记录）见 [docs/READINGS.md](docs/READINGS.md)。
+## 可靠性从哪来
 
-## 可靠性
-
-- **快照**：开工前存一致副本，每小时最多一份，保留 3 份；复原前只读比对，4 KB 空壳快照单独警告。
-- **占地**：会话账（`.dsh-meow/sessions/`）能算能收——面板先列清单，显式 `apply=true` 才把超出「14 天或最近 500 个」的旧账**挪进** `sessions-archive/<时间戳>/`，24 小时内一律不动，移动不是删除。
-- **体检**：面板检查重复、同题旧账、该更新、凑数、超重、没人读、孤立、自证、召回没读、写多收少、泛词十一类，另把「同一份记忆被复制进另一个工作区」单列一类，不混进重复。
-- **账本口径**：只有真走到「要不要带」那一步的轮次才算一次尝试——没有消息的回合不记行、不进分母、不进明细，面板另起一行单列（0.28.0 起）。
-- **降级**：模型缺失、依赖缺失、图损坏、库损坏都退回词法并说明原因，不抛错、不留半截状态。
-- **隐私**：其他 agent 的 `private` 条目不会进入检索候选池，`memory_read` 也读不到，回执会说明这是他人的 private 记忆。
-- **自证**：108 支探针、5,639 条可执行断言；每条判据都验证过「能被打红」，断言数下降即判红。
-
-## 边界与口径
-
-- **gold 为自建**：146 条宽池由作者维护，证明「同一把尺子上在变好」，不证明优于其他产品；未跑公开榜单。
-- **端到端判分为历史读数**：LoCoMo 1,540 题、deepseek-chat 判分的 71.95% 由 0.2.x 代码产生，与当前版本不同口径，不作并排比较。
-- **延迟为单机 p50**，非集群基准；1,200 条库不等于十万条库的承诺。
-- **换说法有边界**：桥词必须在库中出现过（`df > 0`）；从未被写下过的说法学不到。
-- **`private` 不是权限系统**：它挡住检索与直读，`memory_project` 面板、星图扩散与 `memory_dream` 整理账尚未全部过这道滤。
-
-完整清单见 [EVAL-CLAIMS](docs/EVAL-CLAIMS.md)。
+- **一套真相**：SQLite 主库管正文与状态；星图与蓝图草稿在旁路，可以重建或按预览显式发布。
+- **隔离与归属**：按 `private / workspace / global` 管读取与合并；新版本、同文合并和内部升级都保留原所有者的边界，实际编辑者另记。
+- **不悄悄丢历史**：版本、取代链、作废与归档保留可追溯路径；体检查重复、旧账、孤岛、超重、过期与可疑连接，建议先审后改。
+- **后台任务可恢复**：会话被打断时保留持久任务与原始报文，续做走同一条受控队列；排队后的委派钩子失败不会误释放已入队任务的租约。
+- **记忆非安全保险柜**：敏感字段有脱敏与旁路记录，但这是本地 agent 工具，不应把密码、令牌或私钥当作普通知识主动写入。
 
 ## 常见问题
 
-**开销多大？** 每轮固定约 0.4K token，检索 2.9 ms。开启重排（默认）时，每次 `memory_search` 另对候选打分：`k=10` 约 40 条（英文约 220 ms、中文约 440 ms），`k=20` 自动加深到 80 条，`k≥25` 打满 100 条（约 1.1 s）。中文模型一对约 11 ms、英文约 5.5 ms。`rerank: false` 可关闭。`onnxruntime-node` 为可选依赖，装不上则少一层精排，检索与写入照常。
+**它和代码 RAG 有什么区别？** 代码 RAG 找文件片段；宏记忆记的是跨会话仍有效的事实、偏好、决定、教训，以及它们为什么被召回或修改。
 
-**中文搜得动吗？** 词法层采用二元组分词，能接住同词复现，接不住完全换说法。换说法有两层补足：**语义召回**（`bge-small-zh-v1.5`，48 MB，放在 `memoryHome/models/bge-small-zh-v1.5` 即自动生效）把中文 LoCoMo hit@1 从 0.3605 抬到 0.4233；**cross-encoder**（`bge-reranker-base`，量化 279 MB，不自动下载，放到 `memoryHome/models/bge-reranker-base` 或设 `DSH_RERANK_CJK_MODEL_DIR`）再抬到 0.4886。两层互相独立，缺哪层就少哪层，回执会说明原因；两层都不在时按纯词法排序，检索与写入照常。
+**记忆会越写越乱吗？** 有相似合并、同题冲突提示、版本取代、作废归档、体检建议和可回查看；所有权不同的共享条目不会被随意吞并或改边界。
 
-**会不会记脏？** 写入有层级与项目约束；逐字重复合并，同一件事的旧版被新版整段包含时不再另存一条（旧正文进留底表，被取代的标 stale 但不删除）；更早写下的同类旧账由体检的「同题旧账」列出（标明可合并 / 版本不同 / 跨项目三档，不会替你合并）；体检面板覆盖上述十一类问题。
+**换到另一个编辑器还记得吗？** 同一套 core 可经 MCP/CLI 读取你的记忆目录，所以宿主能换；它是本机单写者，不是多机同步服务。
 
-**会不会与其他记忆插件冲突？** 它接管记忆面：旧工具名与旧插件名不进入宿主，8 个工具的单行说明均 ≤200 字。
+**要额外模型或向量库吗？** 不要。关键词、重要度、时间与星图邻居是核心召回；向量与重排为可选增强，失败会降级说明。
 
-**稠密检索和重排能一起开吗？** 能。两者各自带一份 ONNX Runtime，此前同时打开会因加载顺序不同而报 `requested API version [31]`；现在插件启动时先点亮自己要用的那份，两个通道可以共存。英文侧仍建议只开重排：同一批 600 题，稠密与重排同开 hit@1 是 0.5250、只开重排是 0.5333。中文侧相反——稠密单独就把 hit@1 从 0.3605 抬到 0.4233（全量 1,531 题、无重排），所以装好中文向量模型就让它开着；重排模型（中文要 `bge-reranker-base`）再叠上去才有额外收益。
-
-**数据在哪？** 本地 SQLite，不上传、不联网，位置见[安装](#安装)。
-
-**库坏了怎么办？** 面板只报「读不出来」并指向快照；复原前先只读比对，空壳快照会被标记。
-
-**能看到它怎么判断的吗？** 能。注入账记录每轮进入的条目、字数与被挡原因；星图面板可查看一条记忆的连接与路径。
-
-## 技术规格
-
-| 项 | 当前 |
-| --- | --- |
-| 版本 | 0.28.0 |
-| 自证规模 | **108 支自检 / 5,639 条可执行断言** |
-| 手册 | 1,280 字符 |
-| 工具 schema | 8 个，合计 15,471 B |
-| 检索 | 2.9 ms（p50，1,200 条库） |
-| 冷启动 | 3.2 s（真库 2,660 条）；建表 0.4 s；落盘索引默认关（`MEOW_INDEX_DISK=on` 开启） |
-| 每轮固定开销 | 约 0.4K token |
-| 对外检索口径 | 中文 hit@1 0.4886 / 英文 0.5317（LoCoMo 免费部分，k=20） |
-| lib/client.js | 190,368 B，sha256 `CBDE145F…` |
-| 存储 | 本地 SQLite（每工作区一份）+ 可重建星图索引 + 自动快照 |
-| 许可 | MIT |
+**出了问题先做什么？** 先别删库、别重启整个 DSH。查 [操作手册](docs/OPERATIONS.md) 的日志、状态与恢复清单；库里是历史，先备份与只读检查。
 
 ## 参与开发
 
 ```bash
-node tools/check-all.mjs      # 107 支自检，全绿才算改完
-node tools/doctor.mjs         # 交付物体检：版本、字节数、图、市场索引
-node tools/check-market.mjs   # 市场索引能否被宿主接受
+node verify.mjs                    # 入口、工具面、文档与结构不变量
+node tools/check-all.mjs           # 仅里程碑：全部探针与基线对账
+node tools/check-release.mjs       # 仅发版：发布面检查
+node tools/skeleton.mjs --check    # 生成骨架是否与源码同步
 ```
 
-三条约定：
+改动前读 [AGENTS.md](AGENTS.md) 与 [加入开发](docs/CONTRIBUTING.md)；了解 [架构](docs/ARCHITECTURE.md)、[安全边界](docs/SECURITY.md)、[测试方法](docs/TESTING.md)、[发布流程](docs/RELEASE.md)。完整文档地图在 [docs/README.md](docs/README.md)。遇到 bug，请附版本、宿主、可复现步骤与脱敏后的回执。
 
-1. 任何检查项只写一份实现，并且必须被证明「能被打红」。
-2. 中文文件只用编辑器或 node 脚本修改，不用 `Get-Content | Set-Content`（会变乱码且难以检出）。
-3. 断言数下降是「有人删了东西」的唯一信号，出现即判红。
+## 许可与致谢
 
-## 文档
-
-- [版本历史](docs/CHANGELOG.md)：每一版改了什么、读数多少、判据为何如此。
-- [评测口径](docs/EVAL-CLAIMS.md)：对外可引用的数字及其测量方法。
-- [读数档案](docs/READINGS.md)：0.22.4–0.26.0 的逐版读数原文。
-- [内部日志](docs/INTERNAL.md)：逐轮开发记录。
-- [设计](DESIGN.md)：分层、注入、星图、快照的取舍。
-- [跨平台](docs/MAC.md)：macOS / Linux 的安装、路径规则、复原办法与真机清单。
-- [0.9.0 发布介绍](docs/INTRO.md)：全 agent 适配的来龙去脉。
-
-## 许可与第三方
-
-本包为 **MIT**（见 [LICENSE](LICENSE)）。内置两套 MIT 组件，改动逐条说明见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)：
-
-| 组件 | 来源 | 用途 |
-| --- | --- | --- |
-| `meow-memory@0.32.8` | [Phant0Meow/dsh-meow-memory](https://github.com/Phant0Meow/dsh-meow-memory) | 检索与记忆内核 |
-| `dsh-memory-nebula@1.11.74` | 本仓库作者 | 星图内核 |
-
-Bundled third-party code is MIT: `meow-memory` © 2026 Phant0Meow, `dsh-memory-nebula` © 2026 主人 & 小代码酱.
+宏记忆把 `meow-memory` 的本地记忆引擎与 `dsh-memory-nebula` 的星图/面板融合成一套体验。第三方组件、版本与许可见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) 和 [vendor/VENDOR.json](vendor/VENDOR.json)；项目许可见 [LICENSE](LICENSE)。

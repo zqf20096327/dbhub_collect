@@ -112,6 +112,36 @@ imported 4 turns across 2 sessions
 {"session_id": "s1", "role": "assistant", "content": "根因在 keywords.py 第 443 行"}
 ```
 
+Forgetting is by evidence, not by age, and it is a dry run until you say
+otherwise:
+
+```bash
+$ brain4agent decay                      # one pass; rows a search returned are skipped
+$ brain4agent prune-by-weight            # reports the count, deletes nothing
+would remove 12 memories below weight 0.05
+(dry run -- pass --apply to delete)
+$ brain4agent prune-by-weight --apply    # actually delete
+removed 12 memories below weight 0.05
+```
+
+`prune-by-weight` exits non-zero instead of deleting when one call would take
+more than half the store -- that combination means the floor is wrong, not that
+half the memories are worthless. `--force` is the acknowledgement.
+
+What the store repeats, without a model in the loop:
+
+```bash
+$ brain4agent duplicates
+45 groups, 1013 memories duplicated
+   140 copies  the deploy step is documented in docs/deploy.md
+           140 sessions
+    12 copies  retries need a backoff, not a fixed sleep
+            12 sessions
+```
+
+It only reports. Two memories can say the same thing and still belong to
+different projects, so merging them is your call, not the tool's (D-028).
+
 ### MCP server
 
 ```json
@@ -122,7 +152,7 @@ imported 4 turns across 2 sessions
 }}}
 ```
 
-Seven tools:
+Thirteen tools:
 
 | Tool | Purpose |
 |---|---|
@@ -133,6 +163,18 @@ Seven tools:
 | `b4a_ask` | Retrieve and answer in one step; needs a model, and says so when none is configured |
 | `b4a_session` | Read a whole session in order |
 | `b4a_stats` | Counts |
+| `b4a_reinforce` | Raise one memory's weight; retrieval does this itself when `BRAIN4AGENT_REINFORCE=1` |
+| `b4a_forget_decayed` | Decay, then count or delete rows below a floor; **dry run unless `apply` is true** |
+| `b4a_duplicates` | Groups of memories saying the same thing; reports, never merges |
+| `b4a_grave` | What has been deleted, newest first, with why and when |
+| `b4a_restore` | Put deleted memories back; undoes any delete, keeping id and history |
+| `b4a_compact` | Reclaim disk space left behind by deletions; **dry run unless `apply` is true** |
+
+`b4a_forget_decayed` refuses to delete more than half the store in one call, and
+`decay` skips any memory a search has returned -- both guards exist because
+uniform decay at the shipped defaults used to delete every row at 45 passes and
+none at 44 (D-055, D-056). Pass `apply: true` to delete; the default reports
+what would go.
 
 To correct a fact, store its replacement with `b4a_remember`, then call
 `b4a_supersede` with `old_id` and `new_id`. Memory IDs are returned by
@@ -479,10 +521,10 @@ unambiguous.
 | Structured memory (typed facts, preferences, entities) | **Partial.** `kind` is a free-form label, `tags` are scopes, `refs` are links. No schema, no validation. |
 | Temporal / graph memory (validity windows, relation evolution) | **Partial.** Facts are bitemporal: a half-open `[valid_from, valid_to)` axis for when something was true and a half-open `[known_from, known_to)` axis for when this store believed it, queried by `as_of` and `known_as_of` and composable (D-047, D-054); `supersede` closes the validity window at the replacement's start and the belief at the replacement's `known_from`. What is missing is the graph: one-hop `refs` (4/4 on PrecisionMemBench), no relation evolution across hops and no query-time traversal (D-024). |
 | Conflict resolution | **Built.** `supersede(old, new)`; the replaced memory stops surfacing. PrecisionMemBench supersession category: 3/3. |
-| Write-path deduplication / pattern extraction | **Not built.** Extraction exists (`remember()`) and is **off by default** (D-023). Near-duplicates are reported by `duplicates_of`, never merged (D-028). |
+| Write-path deduplication / pattern extraction | **Not built.** Extraction exists (`remember()`) and is **off by default** (D-023). Repetition is reported by `duplicates_of` (one memory) and `duplicate_groups` (whole store, on CLI `duplicates` and MCP `b4a_duplicates`); nothing is ever merged (D-028, D-057). |
 | Multi-retriever fusion | **Not built.** One retriever: BM25. |
-| Forgetting / consolidation | **Crude.** `prune(keep_sessions=N)` is recency-based size control; `decay` and `prune_by_weight` add a weight signal. Recovering a noisy corpus needs deleting 95% of it (D-022). |
-| Cross-session aggregation | **Not built.** |
+| Forgetting / consolidation | **Partial.** `prune(keep_sessions=N)` is recency-based size control. `decay` and `prune_by_weight` are on the CLI (`decay`, `prune-by-weight`) and in MCP (`b4a_forget_decayed`), both guarded: `decay` skips memories a search has returned, and pruning refuses to delete more than half the store unless told to, so the 45-pass wipe D-055 measured cannot happen. **Dry run by default** -- `--apply`/`apply: true` is required to delete. **Every delete is reversible.** All three delete paths archive the row first, so `grave` / `b4a_grave` shows what went and `restore` / `b4a_restore` puts it back with its original id, weight, access count and tags. Consolidation is still absent: nothing merges or summarises. |
+| Cross-session aggregation | **Partial.** `duplicates` / `b4a_duplicates` groups memories that say the same thing, across sessions, with no model in the loop: 1013 of 2999 rows (33.8%) on the real store fall into 45 groups, the largest holding 140 copies. Reports only; nothing is merged. Topic-level aggregation is still absent -- a SimHash similarity pass adds 36 rows to that 1013, so grouping on exact text is the whole of what the repetition supports (D-057). |
 | Proactive recall | **Partial.** `recall-context` for client-side hooks; no scheduler. |
 | Multimodal | **Not built.** |
 | Hallucination defence | **Partial.** Evidence/verdict separation, `corpus_missing`, three-state judge. Nothing detects a wrong answer produced from a correct retrieval. |
@@ -490,11 +532,61 @@ unambiguous.
 
 ## Status
 
-Library, CLI and MCP server are complete.
+Library, CLI and MCP server are complete for add, search, supersede, and
+forget-by-weight.
+
+**Now on the product surface:** `reinforce`, `decay` and `prune_by_weight` are
+reachable as CLI `reinforce` / `decay` / `prune-by-weight` and as MCP
+`b4a_reinforce` / `b4a_forget_decayed`. The destructive step is a dry run unless
+`--apply` is passed, pruning refuses to delete more than half the store in one
+call, and decay skips memories a search has returned -- the guards that keep
+the measured 45-pass wipe from happening (D-055, D-056).
+
+**Also on the product surface:** repetition, which was the one part of
+cross-session aggregation that needs no model. CLI `duplicates` and MCP
+`b4a_duplicates` print the groups of memories saying the same thing, with a
+count and a session count per group. They report and never merge: telling two
+memories are one statement is the caller's call (D-028), and a run against the
+real store puts 1013 of 2999 rows (33.8%) into 45 groups (D-057).
+
+**Deletion has an undo.** `grave` and `restore` on the CLI, `b4a_grave` and
+`b4a_restore` over MCP. All three delete paths -- `prune`, `prune_by_weight`,
+`forget_session` -- archive the row into a `graveyard` table in the same
+transaction as the delete, so nothing the store removes is beyond recall and a
+restored memory keeps its id, weight, access count and tags rather than coming
+back as a blank 0.5 (D-060). Forgetting still frees the index; that was always
+the point, and durability was the thing missing.
+
+The archive is capped at 1000 tombstones and expires the oldest first, so a
+store that prunes in a loop stops growing instead of keeping a second copy of
+everything it ever dropped. `stats` reports the archived count next to the live
+ones, because a store that only counts live rows looks empty after a prune while
+the bytes are still there (D-061).
+
+`compact` gives the bytes back. Deleting rows never shrinks the SQLite file and
+in WAL mode the deletes sit in the log, so a pruned store can be *larger* than
+before -- measured, 300 rows pruned to 5 left 4.4 MB on disk of which 4.1 MB was
+WAL. `compact` / `b4a_compact` runs VACUUM then `wal_checkpoint(TRUNCATE)`; on
+that store it took the total to 401 KB, a 90.9% reduction. Either statement alone
+changed nothing. Dry run by default (D-063).
+
+**The store tells you when it is worth running.** `stats` and `recall` return a
+`compaction` key when the file is carrying enough free pages to be worth a
+rewrite -- at least 30% free *and* at least 256 KB. The signal is SQLite's
+freelist, not the WAL: a store that has never deleted anything reaches 4.1 MB of
+WAL from ordinary writes, because `wal_autocheckpoint` bounds it there, so a
+hint keyed on WAL size would fire on every healthy store. A store that only ever
+writes sits at freelist 0. Nothing runs automatically; the hint is evidence and
+the call is yours (D-064).
+
+**Still library-only:** `duplicates_of` has **zero** occurrences in `cli.py`
+and `mcp_server.py`. It answers "what looks like this one memory" and is not on
+the search path; the store-wide question goes through `duplicate_groups`.
 
 **New:** near-duplicate detection (`duplicates_of`, SimHash; reports, does not
-merge, and is not on the search path) and weight (`reinforce`, `decay`,
-`prune_by_weight`). Retrieval drops question words from the query side, folds a
+merge, and is not on the search path) and a guarded weight signal (`reinforce`,
+`decay`, `prune_by_weight`, now on both CLI and MCP). Retrieval drops question
+words from the query side, folds a
 session's best three turns into one score, and matches an unknown English word
 one edit away from a corpus word (D-037, D-038). English queries also drop
 stopwords, fold inflections, and reward word adjacency (D-041) — LoCoMo hit@1
@@ -517,16 +609,19 @@ not true then, or not yet believed — the same split D-018 spent 27 false
 refusals separating.
 
 **Not built:** cross-session synthesis, multimodal, schema on `kind`,
-multi-retriever fusion, a recall scheduler, time-decayed forgetting,
-query-time traversal across `refs`.
+multi-retriever fusion, a recall scheduler, query-time traversal across `refs`.
+Repetition is reported (`duplicates`) but not merged (D-057). The graveyard
+keeps at most 1000 tombstones; past that the oldest deletions are gone for good,
+so `restore` only reaches back that far (D-061). `compact` is the only thing
+that shrinks the files -- deleting rows never does (D-063).
 
 **Measured and rejected:** query-time graph traversal (D-024), write-time
-extraction (D-023), chunking LoCoMo sessions for retrieval, running LongMemEval
-on the store's own tokenisers (D-037), chunking LoCoMo sessions (D-037),
-minimum-span and early-position re-ranks (D-042).
+extraction (D-023), chunking LoCoMo sessions for retrieval (D-037), running
+LongMemEval on the store's own tokenisers (D-037), minimum-span and
+early-position re-ranks (D-042).
 
 Release history is in [CHANGELOG.md](CHANGELOG.md). The
-[decision log](docs/decisions.md) records 54 entries; the
+[decision log](docs/decisions.md) records 57 entries; the
 [research notes](docs/research.md) and [landscape analysis](docs/landscape.md)
 cover the field.
 

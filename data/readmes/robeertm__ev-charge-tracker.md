@@ -64,8 +64,10 @@ one screenful, so what you see is what you get when you open the page.
 
 ### Dashboard
 ![Dashboard](docs/screenshots/dashboard.png)
-*Range estimate, highlights, cost and CO2 headline figures, consumption against
-outside temperature, and the monthly cost chart across the whole history.*
+*Only the cards the car's data source can fill: here the daily energy report of
+the car (newest day, 30-day chart), range estimate, highlights, cost and CO2
+headline figures and the monthly cost chart across the whole history. A car
+without an energy report shows consumption against outside temperature instead.*
 
 ### Dark mode
 ![Dark mode](docs/screenshots/dashboard-dark.png)
@@ -94,9 +96,26 @@ for you; start/stop asks the car directly.*
 ![Report](docs/screenshots/report.png)
 *Any period as a printable summary — cost, energy, CO2, price per kilometre.*
 
+### Energy per day
+![Energy per day](docs/screenshots/report-energy.png)
+*The second tab of the report, for cars that deliver the manufacturer's daily
+energy report: driving vs. parked energy per day with the consumption line,
+consumption against outside temperature, where the energy went, the comparison
+with the period before, a month-by-month table, the daily log and CSV export.*
+
 ### Maintenance log
 ![Maintenance](docs/screenshots/maintenance.png)
 *Inspections, tyres, parts — with cost and a reminder by date or by odometer.*
+
+### Car data: next service, tyres, software
+![Next service, tyre pressure, charge limit and software of the car](docs/screenshots/vehicle-extras.png)
+*For cars whose data source delivers more than charge and range (for example a car read through Home Assistant): when the next service is due, in days and kilometres with a progress bar; tyre pressure per wheel; charge limit, estimated end of charge, 12 V voltage and battery temperature where the car reports them; software version and update state; how fresh the data is and whether it matches the last odometer entered by hand. The cards appear only for the readings a car actually delivers, a reminder shows in the app when a service is due or close (nothing is sent anywhere), and tyre pressure, 12 V voltage, the service target and the software version are kept as a sparse history.*
+
+### Discounts
+![Discounts](docs/screenshots/discounts.png)
+*Vouchers, credit, free kWh, percentage coupons and points of your charging
+providers. A charge redeems one in its dialog; the cost figures then count at
+the net price and the saving is shown per month, per year and per provider.*
 
 ### OBD
 ![OBD](docs/screenshots/obd.png)
@@ -119,6 +138,12 @@ invalid before anything is saved — and the last import can be undone.*
 derives trips and charges from the raw signals and shows what is new before anything is
 saved; the same export imported twice adds nothing.*
 
+### Add XPENG: the manufacturer's daily energy report
+![The "Add XPENG" assistant with the sign-in window](docs/screenshots/xpeng-connect.png)
+*Sign in once on XPENG's own page inside the tracker — you type and solve the slider puzzle
+yourself — and the tracker fetches the daily energy report by itself from then on. Read-only;
+the password is never stored and the phone app stays signed in.*
+
 ### Leapmotor via Leapmotor Mate (experimental)
 ![Setting up a Leapmotor read from Leapmotor Mate](docs/screenshots/leapmotor-mate.png)
 *Pick "Leapmotor (Mate)" in the car wizard, enter the address of your Leapmotor Mate, and the
@@ -134,6 +159,13 @@ config file to edit.*
 The layout is not a shrunken desktop: cards stack, the table becomes a list,
 and the charts keep their labels.
 
+It also installs as an app. On Android (Chrome, Edge, Samsung Internet) and on
+desktop Chromium the footer shows "Install as app", one tap. On iPhone and iPad
+Apple offers no install call, so the same link opens a three-step guide (Share,
+Add to Home Screen, Add). The link stays hidden once the page runs as an app, and
+can be dismissed. The service worker caches nothing: live data always comes from
+the server.
+
 <table>
 <tr><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/dashboard.png" width="150" alt="Dashboard on a phone"><br><sub><b>Dashboard</b></sub></td><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/dashboard-dark.png" width="150" alt="Dark mode on a phone"><br><sub><b>Dark mode</b></sub></td></tr>
 <tr><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/input.png" width="150" alt="New charge on a phone"><br><sub><b>New charge</b></sub></td><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/history.png" width="150" alt="History on a phone"><br><sub><b>History</b></sub></td></tr>
@@ -141,12 +173,13 @@ and the charts keep their labels.
 </table>
 
 <details>
-<summary>6 more pictures</summary>
+<summary>8 more pictures</summary>
 
 <table>
-<tr><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/report.png" width="150" alt="Report on a phone"><br><sub><b>Report</b></sub></td><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/maintenance.png" width="150" alt="Maintenance on a phone"><br><sub><b>Maintenance</b></sub></td></tr>
-<tr><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/settings.png" width="150" alt="Settings on a phone"><br><sub><b>Settings</b></sub></td><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/vehicle-dark.png" width="150" alt="Vehicle dark on a phone"><br><sub><b>Vehicle, dark</b></sub></td></tr>
-<tr><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/obd.png" width="150" alt="OBD on a phone"><br><sub><b>OBD</b></sub></td><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/logs.png" width="150" alt="Logs on a phone"><br><sub><b>Logs</b></sub></td></tr>
+<tr><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/report.png" width="150" alt="Report on a phone"><br><sub><b>Report</b></sub></td><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/report-energy.png" width="150" alt="Energy per day on a phone"><br><sub><b>Energy per day</b></sub></td></tr>
+<tr><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/maintenance.png" width="150" alt="Maintenance on a phone"><br><sub><b>Maintenance</b></sub></td><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/settings.png" width="150" alt="Settings on a phone"><br><sub><b>Settings</b></sub></td></tr>
+<tr><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/vehicle-dark.png" width="150" alt="Vehicle dark on a phone"><br><sub><b>Vehicle, dark</b></sub></td><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/obd.png" width="150" alt="OBD on a phone"><br><sub><b>OBD</b></sub></td></tr>
+<tr><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/logs.png" width="150" alt="Logs on a phone"><br><sub><b>Logs</b></sub></td><td width="50%" align="center" valign="top"><img src="docs/screenshots/mobile/discounts.png" width="150" alt="Discounts on a phone"><br><sub><b>Discounts</b></sub></td></tr>
 </table>
 
 </details>
@@ -183,7 +216,7 @@ never mix with a real history.
 ### Multi-vehicle / fleet (v3.0+)
 - **Track any number of cars in one install** — every charge, sync, parking event, trip and maintenance record is anchored to one specific vehicle for life. Sold a car? Archive it; its lifetime kWh / km / cost stays in fleet aggregates
 - **Navbar fleet picker** — flip between "whole fleet" view and a single vehicle from any page; dashboards, history, trips, maintenance, report and the new-charge form all respect the selection
-- **Per-vehicle hardware** — battery kWh, SoH baseline, battery production CO₂, max-AC kW, recuperation rate, fossil-CO₂/km, color, icon
+- **Per-vehicle hardware** — battery kWh, SoH baseline, battery production CO₂, max-AC kW, power and curb weight, recuperation rate, comparison fuel car (CO₂/km), color, icon
 - **Per-vehicle API credentials** — every car has its own brand / user / password / pin / region / VIN; the daily API quota counter (200/day for Kia/Hyundai), smart-sync window, force-refresh queue and SDK trip-info reconcile are all per-vehicle so a 5-car fleet doesn't share a single quota
 - **Per-vehicle THG-Quote** — German EV emissions certificate payouts are bound to the right car; the year-end reminder warns only when a non-archived vehicle is missing the previous year's payout
 - **Setup wizard step 3** — first-install flow lets you register multiple vehicles in one shot before the app opens
@@ -201,6 +234,7 @@ never mix with a real history.
 
 ### Driving log / Fahrtenbuch
 - **Auto-detected parking events** — every vehicle sync hooks into a parking-event log; >100 m means "moved", new event opened, previous closed with arrival/departure odometer + SoC
+- **The odometer decides, not a frozen position** — while the odometer keeps climbing the car is driving, whatever position the source reports; a position older than the car's latest movement (some sources only fix GPS while parked) never names a stop, and the first fresh fix after the car stopped becomes the destination
 - **Home / Work / Favorites** — pick locations on a Leaflet/OpenStreetMap card in Settings; events are auto-classified (home / work / favorite / other) within a 200 m radius. Favorites are inline-editable (rename, reposition via map, delete) with per-row action buttons
 - **Trips page** at `/trips` — KPI cards (count, km, drive time, commute km), marker-cluster map, full table with from/to/km/duration/avg-speed/SoC
 - **Full trip editor** — click the pencil on any trip row to open a two-column modal (Start / End) with every `ParkingEvent` field: label, favorite name, address, arrival/departure times, odometer and SoC at arrival/departure, coordinates. A shared Leaflet map below has draggable markers (blue = start, red = end) plus a "pick on map" button per side. Derived values (trip km, SoC used, recuperation) recompute automatically from the stored fields
@@ -209,12 +243,27 @@ never mix with a real history.
 - **Smart sync mode** — runs cached by default but auto-upgrades to a force-refresh when GPS is older than 6 h and the car is not charging, so the Fahrtenbuch stays current without burning the daily API quota
 - **Backfill** — replays existing vehicle syncs through the parking hook to retroactively rebuild the driving log
 
+### Tariffs
+- **Price per kWh by period** — per provider a price with a first and an optional last day. A charge that waits for review, has a known provider and no price yet gets the price valid on its day, tagged "Price from tariff". Typed-in and confirmed prices are never changed, earlier charges are not re-priced; a switch in Settings turns it off.
+
+### Base fees
+- **Monthly base fee per provider, with periods** — a start day, an optional last day, an amount per month; end or pause a fee when the plan is cancelled and resume it later. The fee counts in the cost total, price per kWh, cost per 100 km, the monthly and yearly figures, the report and the PDF (part months by days). A flat fee entered before is carried over once as "please check" and counts only after you confirm it
+
+### Discounts
+- **`/discounts` page** — vouchers or credit in money, free kWh, percentage coupons (with an optional cap per use) and points with a value per point, each with a provider, a note and a "valid until" date. The balance is the sum of a ledger of grants, credits and redemptions, so it always adds up
+- **Redeem on a charge** — the charge form lists the open discounts of its provider (an expired one is not offered, the date of the charge counts); exactly one fit is preselected, and nothing is booked before the charge is saved with a choice. The charge keeps its gross price, the discount and its net price; a remainder stays on the voucher or points account; deleting the charge gives the discount back
+- **Everything counts net** — cost per 100 km, price per kWh, monthly cost, the report and the PDF use the net price; the saving is its own figure (month, year, total, per provider). Charges without a discount are unchanged
+- **Export and import** — the accounts and their ledger as CSV (importing the same file twice changes nothing); the discount of a charge is a column of the charge CSV; the backup carries everything. A discount that ends within two weeks is shown on the page and in a line on the dashboard — no push message
+
 ### Maintenance log / Wartungs-Logbuch
 - **`/maintenance` page** — track inspections, tires, brakes, wipers, 12V battery, cabin filter, MOT/TUEV with date, odometer, cost and notes
+- **The car's own service date** — when the car's data source reports when the next service is due (days, kilometres, the car's own pre-warning), the maintenance page and the dashboard show it with a progress bar and a reminder in the app; the sparse history of the service target tells when a service was done
 - **Smart reminders** — entries can have a `next_due_km` and/or `next_due_date`; due-soon / overdue banner with sensible defaults per item type (e.g. inspection = 12 months / 30 000 km)
 
 ### Analytics
-- **Dashboard** with KPI cards, Chart.js visualizations, and 7 vehicle-history mini time-series (SoC, range, odometer, 12V, SoH, recuperation, consumption)
+- **Dashboard** with KPI cards, Chart.js visualizations, and up to 7 vehicle-history mini time-series (SoC, range, odometer, 12V, SoH, recuperation, consumption)
+- **Cards by capability** — tiles, history plots and cards are chosen per car from what its data source can deliver and has delivered (a car read through Home Assistant shows no 12 V or tyre tiles it never had); plots and map always fill their rows
+- **Energy per day** — for cars with the manufacturer's daily energy report (XPENG via `tools/xpeng_energy_fetch.py`): an energy card on the dashboard (newest day, 30-day chart) and an "Energy per day" tab in the report with temperature trend, energy split, period and month comparison, daily log and CSV export
 - **Click-to-fullscreen on every plot** — each mini-chart is its own framed card with a fullscreen icon; click opens a Bootstrap `modal-fullscreen` with a larger version (thicker line, more axis ticks, grid, data-point circles). Time-range selector in the card header: 24h / 7d / 30d / 90d / 1y / all. Chosen range persists per-user in `AppConfig`
 - **Last-known GPS** — the dashboard location card walks the vehicle-history series backwards to find the most recent GPS-bearing sync, so the map still renders under Kia/Hyundai cached mode where the latest sync typically has no coordinates
 - **Range calculator** card — uses live SoC + battery capacity + 30-day consumption + outdoor temperature (Open-Meteo at home location), with a temperature penalty curve
@@ -222,6 +271,8 @@ never mix with a real history.
 - **Highlights / fun facts** — cheapest/most expensive charge, biggest single charge, longest trip, fastest trip, longest park
 - **PDF Report** — multi-page report with 10 charts, KPI overview, monthly/yearly/AC-DC-PV tables, vehicle-history time-series, Fahrtenbuch (last 80 trips with home<->work km for the German Pendlerpauschale), Wartungs-Logbuch, highlights page
 - **CO2 break-even chart** — cumulative savings vs. battery production CO2 (well-to-wheel)
+- **Comparison fuel car, suggested** — the CO₂ saving is measured against a fuel car of similar power and size instead of a flat EU mean. The car wizard and the vehicle form suggest three cars from a fuel-car catalogue (power band around the car's own power, mass corrected for the battery, wheelbase; one per make), each with the reason ("similar power, similar weight") and its WLTP g/km; a search finds any other one, and an own value can still be typed. Own power, weight and size come from the bundled EV spec table (or what you enter; several versions → the dialog asks which). A car still on the EU mean picks its comparison car by itself (safe matches only, no confirmation needed; "change" under the CO₂ chart opens the choice, the search and "back to the EU mean"); a value you set yourself stays until you pick another. A small table ships with the app, so the choice also works offline. The line under the CO₂ chart names the comparison car
+- **Fuel-car catalogue with its own updater** — not part of the image: the app fetches it from the European Environment Agency's public data on new passenger cars (CO₂ monitoring under Regulation (EU) 2019/631, licence CC BY 4.0), grouped on the server to one small row per make, model, fuel and power (plug-in hybrids and electric cars left out). Checked monthly, downloaded only when the source lists newer registration years, checked before the swap (row and make counts, plausible figures, not suddenly much smaller), the previous table kept as a backup and restorable in Settings. Offline it keeps the last table and tries again a day later. While those services are down and there is no table yet, it falls back to the French environment agency's open "Car Labelling" table of new cars on offer (ADEME, Licence Ouverte / Open Licence: same WLTP figures, plus body style, no registration counts); a fallback table never replaces an EEA table and is swapped for one as soon as the EEA answers again (checked weekly while on the fallback). A first-run dialog that finds no table starts the fetch at once and says so, the own value stays possible. Switch off in Settings or with `EV_ICE_CATALOG=off`; `EV_ICE_CATALOG_URL` points it at a mirror, `EV_ICE_CATALOG_FALLBACK=off` / `EV_ICE_CATALOG_FALLBACK_URL` control the fallback
 - **Recuperation stats** — total energy recovered, extra km, recuperation charge cycles
 - **Cost & consumption per 100km** — net of GHG quota payouts
 - **THG quota reminder** — banner Jan 1 - Mar 31 if no quota is logged for the previous year
@@ -244,6 +295,8 @@ never mix with a real history.
 - **Nominatim reverse geocoding** — for street addresses on parking events and charge locations, with permanent DB cache and ToS-compliant rate limiter
 - **Spreadsheet round trip for charges** — Settings > Database exports every charge (optionally one vehicle or a date range) as CSV (UTF-8 with BOM, `;` separator, the decimal mark of your language) or XLSX, each row with its stable `id`. Edit the file anywhere and import it back: rows are matched by `id`, rows without one become new charges, and a charge is deleted only when its `delete` column says yes — rows missing from the file are kept. The preview shows new / changed (field: old → new) / unchanged / invalid (row + reason) before you confirm. Checks: required fields, numbers and ranges (kWh and costs ≥ 0, start SoC ≤ end SoC, hours 0–23), date formats, duplicate IDs and duplicate charges. Cost, loss and CO₂ are recalculated the way the edit form does. Every import first copies the database and writes a journal, and **Undo last import** puts every touched charge back. Text cells starting with `=`, `+`, `-` or `@` are prefixed with `'` on export so a spreadsheet does not run them as formulas
 - **XPENG Data Act import (v3.0.193)** — Settings > Database links to a page that takes the export requested at the manufacturer's data portal (ZIP or the three CSV streams, 7/14/30 days, large files are streamed and the upload is deleted after analysis). The export holds raw signals once a second and no GPS, so trips (distance, SoC, consumption, regeneration) and charges (kWh as the integral of charging power, SoC from/to, peak power, AC/DC) are derived from them. Overlapping exports and live data are never counted twice: a charge or trip that overlaps one already there is skipped, completed (only empty fields are filled) or extended, nothing is overwritten. Preview first, database copy before applying, undo for the last import. A file in a layout the importer does not know is refused with a clear message and a short head of it (VIN masked) is kept in the data folder so the importer can be improved
+- **XPENG live values (experimental, unofficial)** — brand *XPENG (live)*: state of charge, range, odometer, charging and charging power and the position with the age of its last valid fix, from the XPENG app's cloud with a second account, strictly read-only, filed like every other brand; set up in *Add XPENG* by choosing an existing xpengtoolkit folder, one tick and one button (see footnote ⁷ under *Vehicle APIs*)
+- **XPENG energy report, fetched by the tracker (v3.0.221)** — Settings > Manufacturer's energy report > *Add XPENG* opens an assistant: pick the vehicle, press *Open sign-in window* and sign in on XPENG's own page, shown inside the tracker by the sign-in helper (a small browser container that comes with the Docker stack, see *Install with Docker*). You type e-mail and password and solve XPENG's slider puzzle yourself; there is no captcha solver and the password is never stored. The tracker keeps only the resulting web session, encrypted (key file outside the database), and reads the daily figures several times a day — km, driving and parked energy, recovered energy, average speed and outside temperature. XPENG cuts its days at midnight China time (17:00 / 18:00 in Central Europe); the tracker splits each of them at local midnight by the odometer, marks a day *provisional* until the second half is in, and every average is total kWh ÷ km of the same days (Report > *Energy per day* and the energy card on the dashboard). Only the vehicle owner's account receives these figures from XPENG. When the sign-in expires the page says so with a button back to the assistant. Without the helper (native install, or removed on purpose) the page explains the case in plain words and offers, folded away as a fallback, to take over a sign-in saved on another computer. Live values (charge level, odometer, charging) keep coming from the vehicle connection
 - **Leapmotor via Leapmotor Mate (v3.0.195, experimental)** — reads a self-hosted Leapmotor Mate directly over the home network (no Home Assistant, no MQTT broker): SoC, odometer, charging state, and every finished charge filed automatically from Mate's own detection, never twice; since v3.0.197 Mate's finished trips fill the trip log too (start and end time, duration, distance, SoC used and Mate's place names — Mate's trips have no GPS position)
 - **CSV import with live preview** — upload your Google Sheet or exported CSV in Settings, get a dry-run preview showing detected delimiter, column mapping (per-column dropdown to correct misdetections), per-row action badges (`new` / `update` / `duplicate` / `empty` / `error`), and an error list with line numbers. Only when you hit "Import" does the data actually land in the DB. Automatic dedup by (date, hour, kWh) with 0.1 kWh tolerance
 - **OBD/ELM327 via the browser** — Web Serial / Web Bluetooth transport with a data-driven PID table per vehicle family: `kia_hyundai_ext` (7E4, Kona/e-Niro/Soul), `xpeng`, `jaguar_ipace`, `mg_saic` (ZS EV/MG5) + `mg_mulan` (MG4), `byd_atto` (Atto 3/Dolphin, little-endian), `nissan_leaf` (LBC, KWP service 21), `renault_zoe_ph1` + `renault_zoe_ph2` (ZE50, 29-bit), `vw_meb` (ID.3/4/5, Enyaq, Born, Q4 — 29-bit), plus a generic `generic_ev` fallback on standard PID 015B. ISO-TP frame reassembly, service 0x21/0x22 + 11-bit/29-bit addressing, raw frames persisted for re-decoding. (Tesla omitted — no standard UDS battery PIDs; needs raw-CAN sniffing)
@@ -272,6 +325,9 @@ never mix with a real history.
   - `new` prints a new token on stdout and nothing else, so it can be piped straight into a file; the previous token stops working
   - `off` switches the endpoint off, `status` says `on` / `off` and never shows the token
 - Only a SHA-256 hash of the token is stored. Protection is the token alone: behind a container bridge every request comes from the same address, so the source address is not used as a safeguard
+
+### Charging invoices in
+- **`POST /api/import/charging-invoice`** takes a provider's invoice as JSON (versioned schema), gives matching charges the billed price, creates the missing ones, lists unclear lines to confirm and ignores an invoice it has seen before; `dry_run` writes nothing. Its own token, created, renewed and deleted under *Settings → Invoice import*, stored only as a hash. Details: [Import from charging invoices](#import-from-charging-invoices-with-postwache)
 
 ### First-run Setup Wizard (VM deployments)
 - **Browser-based wizard** that appears on first access to a freshly provisioned VM (triggered by a `/srv/ev-data/.setup_pending` marker)
@@ -368,6 +424,25 @@ your compose file: the update card then shows the command above instead, and
 nothing else changes. Installations created before this existed gain the
 sibling by re-running the same one-line installer.
 
+**The sign-in window for "Add XPENG".** The compose file also runs a small
+browser container that the "Add XPENG" assistant shows as its sign-in window, so
+signing in is one tap and no command. Between sign-ins it is a small idle web
+server (a few tens of megabytes of memory, no CPU): the virtual screen and the
+browser start only for a sign-in and are closed right after it. The image takes a
+few hundred megabytes on disk. It publishes no port, runs as an unprivileged user
+on a read-only file system, its browser may only load XPENG's sign-in and report
+pages and the slider-puzzle provider, and its screen reaches you only through the
+tracker, with a short-lived token per sign-in. The in-app update button updates
+it together with the app.
+
+The in-app update replaces the app image, not your compose file. An installation
+set up with 3.0.221 or later already starts the window by itself when it is
+needed; an older one gains it by re-running the one-line installer once (data and
+`.env` are kept), and the "Add XPENG" page says so in plain words when that is
+the case. Don't want the window? Delete the `ev-signin-helper` service from the
+compose file: the assistant then offers to take over a sign-in from another
+computer instead, and re-running the installer brings the service back.
+
 **Options** — put them in `.env` next to the compose file:
 
 | Variable | Default | What it does |
@@ -441,6 +516,7 @@ needed.
 | **XPENG** | *(none — built-in)* | Enode Client ID / Secret |
 | **Home Assistant** (any car HA knows) | none — reads HA's REST API | HA address + long-lived token + entity prefix ⁵ |
 | **Leapmotor (Mate)** — experimental | none — reads a self-hosted Leapmotor Mate | Mate address + Mate password if one is set ⁶ |
+| **XPENG (live)** — experimental, unofficial | `paho-mqtt` (in the image) — reads the XPENG app's cloud | a second XPENG account; set up by *Add XPENG* or an import, never typed in ⁷ |
 
 After installing, configure credentials in Settings > Vehicle API. Optional background sync polls your vehicle at a configurable interval (1-12h).
 
@@ -518,6 +594,61 @@ No range (not in Mate's exports), no remote control. If you already run Home Ass
 MQTT discovery, the **Home Assistant** brand (footnote ⁵) works too; vehicle-to-load power is
 never mistaken for charging power there.
 
+**⁷ XPENG (live), experimental and unofficial:** live values of an XPENG car without Home
+Assistant: state of charge, range, odometer, plugged in / charging and charging power, and the
+position together with the time of its last valid GPS fix (a car parked where GPS cannot reach
+keeps its last position and says how old it is). They are filed like every other brand, so the
+dashboard, the charge watcher, parking events and the trip log work as usual.
+
+*Please read this first.* XPENG offers no public interface for private owners. This brand talks to
+the cloud of XPENG's own phone app, the way the open-source Home Assistant integration
+[xpengtoolkit](https://github.com/xpengtoolkit/xpengtoolkit) (MIT) does, from which the protocol
+was learned. It is unofficial: XPENG can change or close it at any time, and it is meant for
+reading **your own car's data** only.
+
+- **Strictly read-only.** The tracker listens to the car's live feed and reads the cloud's last
+  known state. It never sends the car a command and never wakes it: there is no command and no
+  wake-up in this connector at all.
+- **A second XPENG account.** XPENG allows one active app session per account, so the phone keeps
+  your main account and the tracker uses a second one that you share the car with in the XPENG
+  app. Sign in with that second account anywhere else and XPENG ends the tracker's session: the
+  XPENG card in Settings then says *Please sign in again* once, with a button, and the last values
+  stay. The session renews itself silently as long as XPENG allows it.
+- **Nothing of XPENG's in this project.** The app's identity (its client certificate and signing
+  key) is not part of this repository or the container image. An install brings it in itself, from
+  a source its owner provides, and keeps it encrypted in the data volume. The sign-in of the second
+  account is stored encrypted as well (key file outside the database) and never written to a log.
+
+The live access is set up from an existing xpengtoolkit installation, in *Add XPENG* under *Live
+values*: choose xpengtoolkit's folder (or its files, or a zip or tar of them), tick that the Home
+Assistant integration is stopped, press *Take over*. The browser sends only files the tracker knows,
+and the tracker takes them by name: the three certificate files and `xpeng_api.py` (the app
+identity, needed once), and either `xpeng_tokens.json` + `xpeng_tenant.json` (+ `device_id.txt`) or
+Home Assistant's `core.config_entries` (the sign-in; with several XPENG entries the one matching the
+car's VIN). It checks the whole set before it stores anything, names a missing file in plain words,
+and switches the car to the live access. Nothing is written to disk unsealed and nothing is executed.
+
+The same without a browser, with the container named `ev-charge-tracker` (files are read from
+standard input, never from the command line):
+
+```bash
+# 1. the app's identity: xpengtoolkit's certificate folder and its xpeng_api.py
+#    (the file is parsed, never executed)
+tar -C <xpengtoolkit-certs> -cf - ca-chain.crt client-cert-0.pem client-key.pem \
+    -C <xpengtoolkit-integration> xpeng_api.py \
+  | docker exec -i ev-charge-tracker python3 -m services.xpeng_app_profile import-xpengtoolkit
+
+# 2. the second account's sign-in, here from Home Assistant's config entries.
+#    Stop the xpengtoolkit integration first: one session cannot serve two clients.
+docker exec -i ev-charge-tracker python3 -m services.xpeng_app_accounts import-ha \
+    --vehicle-id 1 --move --use-for-car < core.config_entries
+```
+
+`import-xpengtoolkit` on the accounts module takes `xpeng_tokens.json`, `xpeng_tenant.json` and
+`device_id.txt` as a tar instead. Without `--use-for-car` the car keeps its current source until
+you switch; `switch-back --vehicle-id 1` returns a switched car to the source it had before, and
+`remove --vehicle-id 1` deletes the stored sign-in.
+
 **Škoda note:** Škoda is retiring the unofficial app API in October 2026. The app now
 speaks the official [MyŠkoda Public API](https://public.api.connect.skoda-auto.cz/docs):
 create an API key in the MyŠkoda app (under *API keys*), bound to the vehicles you pick,
@@ -557,6 +688,26 @@ python import_gsheet.py downloaded_file.csv
 ```
 
 The importer handles German number format (comma as decimal separator) and various date formats. Missing CO2 values are automatically fetched from ENTSO-E in the background after import.
+
+## Import from charging invoices (with Postwache)
+
+Charging providers bill by email. The tracker can take those invoices in and put the billed price where it belongs:
+
+- a session on the invoice that matches a charge gives that charge the **billed price** (shown as *Price from invoice* in the history),
+- a session the tracker never saw becomes a **new charge** (*From invoice*),
+- a session that fits more than one charge, or only half fits, waits in *Settings → Invoice import* for you to confirm — nothing is guessed,
+- the **same invoice sent twice changes nothing**, and a base fee on the invoice is offered as a fee period of that provider for review.
+
+**Set up:** *Settings → Invoice import → Create token*, then copy the token and the address shown there into the sending program. The token is shown once and stored only as a SHA-256 hash; *Renew* replaces it, *Delete* switches the import off.
+
+**The interface** is one request: `POST /api/import/charging-invoice` with `Authorization: Bearer <token>` and a JSON body that follows a versioned schema — provider, a hash of the invoice number, billing period, and per session start, end, kWh and price (optional location, charging point id, fees). `dry_run` shows what would happen without writing. The answer lists every line as `accepted`, `changed`, `duplicate` or `unmatched`.
+
+- Schema: [`docs/charging-invoice.schema.json`](docs/charging-invoice.schema.json)
+- Guide with matching rules, answers, error codes and a curl example: [`docs/charging-invoice-import.md`](docs/charging-invoice-import.md)
+
+**Postwache and the tracker on the same Docker host.** Give them a network of their own instead of a published port or a tunnel. Create it once (`docker network create ev-link`), then add the overlay [`docker-compose.postwache.yml`](docker-compose.postwache.yml) to this compose file and the matching one of Postwache's repository to its own. Both name the network in the compose file — that is what keeps it: a container joined by hand (`docker network connect`) is outside again the next time it is recreated by an update or `docker compose up`. Make it permanent with `COMPOSE_FILE=docker-compose.yml:docker-compose.postwache.yml` in `.env`. In Postwache the address is then `http://ev-tracker:7654`; *Check connection* turns green and stays green after every update. Nothing is published, and only the containers you put on `ev-link` can reach the tracker.
+
+**With [Postwache](https://github.com/robeertm/Postwache)**, our self-hosted mail assistant, the invoices of your charging providers arrive here automatically. Anything else that can send JSON works just as well — a script, a home automation, a spreadsheet macro.
 
 ---
 
@@ -650,6 +801,7 @@ The pages, scripts, styles, fonts and icons of the web interface are served by t
 | Update check on GitHub (`api.github.com`) | the server | when the dashboard or the settings page is opened (the browser caches the answer for 30 minutes per tab); installing an update downloads the release from GitHub | an ordinary HTTPS request for the latest release of this project; your IP address is visible to GitHub |
 | Notifications through ntfy (default server `ntfy.sh`, changeable) or a Telegram bot | the server | only when you enable that channel | the notification text and your topic, or bot token and chat |
 | Vehicle connector | the server | only for the brand you configure | your login or token for that carmaker's cloud service (for XPENG, the Enode aggregator) and the vehicle queries |
+| XPENG app cloud (`apps-global.xiaopeng.com`, live feed `iot-app-global.xiaopeng.com`) | the server | only for a car set up as *XPENG (live)* | the second account's sign-in, the device identity the install made up for it and read requests for that account's cars; nothing is sent to the car |
 
 Connections to a Shelly Energy Analyzer, Home Assistant or Leapmotor Mate on your own network stay on that network.
 

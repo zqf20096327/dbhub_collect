@@ -9,7 +9,8 @@ A dashboard runs the same `GROUP BY` over the same tables all day, and
 PostgreSQL reads every row again each time. Straum reads them once,
 keeps each group in memory, and follows every insert, update and delete
 from PostgreSQL's replication stream. Apps ask over HTTP and never
-touch the database.
+touch the database. Where the server gives no replication stream,
+Straum reads every table again on an interval instead.
 
 It takes the place of a materialized view refreshed on a schedule or a
 rollup table kept by triggers, and needs no extension or superuser.
@@ -33,7 +34,7 @@ the same rollup answers in 903 µs to 68.3 ms, but only as of its last
 refresh, which reads every trip again and took 6,934.4 to 10,819.7 ms
 here, and it has no answer for the median, percentile, mode and
 distinct asks ([against a materialized
-view](https://janbjorge.github.io/straum/performance.html#against-a-materialized-view)).
+view](https://janbjorge.github.io/straum/performance.html#keeping-the-answers-current)).
 
 One run on an Apple M2 Pro with 16 GB, on 2026-11-19. Straum held
 305 MiB, and 202 MiB on 2026-11-20 once the distinct fares read the
@@ -136,27 +137,31 @@ can join lookup tables and keep hourly, daily and weekly buckets side
 by side. One view answers many asks: any range, by any of its keys.
 
 Straum is a sidecar to your database. It keeps the aggregates current
-from the replication stream and answers the asks itself, so no trigger,
-refresh or dashboard query runs in PostgreSQL for them. It adds no
-extension, table, trigger or index, and your tables keep their columns
-and keys.
+from the replication stream, or by a new load on an interval, and
+answers the asks itself, so no trigger, refresh or dashboard query
+runs in PostgreSQL for them. It adds no extension, table, trigger or
+index, and your tables keep their columns and keys.
 [pg_ivm](https://github.com/sraoss/pg_ivm) and TimescaleDB's continuous
 aggregates keep such a summary inside the database instead; the
 [introduction](https://janbjorge.github.io/straum/index.html#what-you-gain)
 says when one of them fits better.
 
 Straum runs against PostgreSQL 17 or newer as shipped. It needs a role
-with `SELECT` and a publication, so managed services work. `--wal
-physical` reads the write-ahead log (WAL) a server you run already
-writes; RDS, Aurora and Cloud SQL do not hand out that stream
+with `SELECT` and a publication, so managed services work. The [reload
+mode](https://janbjorge.github.io/straum/postgresql.html#reload-mode)
+needs only `SELECT`
 ([setup](https://janbjorge.github.io/straum/postgresql.html)).
 
-Straum keeps nothing on disk: every start loads the tables again, and a
-crash leaves no slot behind holding WAL. It is not a SQL engine, a
-replica or a cache, and answers only what its spec declares.
+Straum keeps no table rows on disk. Each start loads the tables again,
+unless `--save-dir` lets the reload mode serve the store from a save
+file. A crash leaves no slot behind
+that holds WAL. Straum is not a SQL engine,
+a replica or a cache, and answers only what its spec declares.
 
 > [!WARNING]
 > Straum is not stable yet. The spec, the asks and the flags may change.
+> Each release lists its
+> [breaking changes](https://janbjorge.github.io/straum/deploy.html#get-straum).
 
 ## Documentation
 
@@ -169,14 +174,14 @@ Research: [Straum and PostgreSQL](research/POSTGRESQL.md),
 [Alternatives](research/ALTERNATIVES.md). What is not built yet is in
 [ROADMAP.md](ROADMAP.md).
 
+To report a vulnerability, read [SECURITY.md](SECURITY.md). To
+contribute, read [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Development
 
 Every tool runs through [just](https://just.systems): `just` lists the
 recipes. [AGENTS.md](AGENTS.md) has the rules. PostgreSQL tests need
-Docker. `just demo` loads January's trips on your machine, times trips
-by pickup borough, then inserts a trip, deletes it, and moves two zones
-into a borough of their own. It needs Docker and
-[uv](https://docs.astral.sh/uv/).
+Docker.
 
 Run `just doctor` before you start. It prints a line for each tool
 that the recipes need: `ok`, `missing`, or `differs` from the version

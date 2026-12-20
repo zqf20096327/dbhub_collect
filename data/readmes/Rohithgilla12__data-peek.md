@@ -24,10 +24,6 @@
 </p>
 
 <p align="center">
-  <b>Black Friday:</b> <a href="https://www.datapeek.dev/#pricing">Pro is 40% off</a> from 26 Nov to 1 Dec, applied at checkout.
-</p>
-
-<p align="center">
   <a href="https://www.datapeek.dev">
     <img src="apps/web/public/motion/hero.webp" alt="A SQL query types itself in data-peek and returns 8 rows in 38 ms, then the view pulls back through the schema's tables into the data-peek logo" width="100%" />
   </a>
@@ -42,11 +38,11 @@
 
 ## Install
 
-| Platform             | Command                                                        |
-| -------------------- | -------------------------------------------------------------- |
-| macOS, Linux         | `curl -fsSL https://install.cat/Rohithgilla12/data-peek \| sh` |
-| Windows (PowerShell) | `irm https://install.cat/Rohithgilla12/data-peek \| iex`       |
-| macOS (Homebrew)     | `brew install --cask Rohithgilla12/tap/data-peek`              |
+| Platform             | Command                                                                                      |
+| -------------------- | -------------------------------------------------------------------------------------------- |
+| macOS, Linux         | `curl -fsSL https://raw.githubusercontent.com/Rohithgilla12/data-peek/main/install.sh \| sh` |
+| Windows (PowerShell) | `irm https://raw.githubusercontent.com/Rohithgilla12/data-peek/main/install.ps1 \| iex`      |
+| macOS (Homebrew)     | `brew install --cask Rohithgilla12/tap/data-peek`                                            |
 
 Or grab a build from [Releases](https://github.com/Rohithgilla12/data-peek/releases/latest): `.dmg` for macOS (signed and notarised), `.exe` for Windows, and `.AppImage`, `.deb`, or `.tar.gz` for Linux.
 
@@ -157,6 +153,8 @@ More clips (command palette, ER diagrams, the AI assistant, inline editing) are 
 - A built-in [MCP server](https://docs.datapeek.dev/docs/features/mcp-server) (off by default) that exposes your connections to AI agents. Reads are capped and run read-only, and every write needs your approval in the app.
 
 ### Connections and security
+
+<a href="https://www.datapeek.dev/databases/clickhouse"><img src="apps/web/public/motion/clickhouse.webp" alt="A ClickHouse query types itself in data-peek, returns typed columns with exact 64-bit values, and opens Performance Analysis with 7-day query_log stats" width="100%" /></a>
 
 - PostgreSQL, MySQL, Microsoft SQL Server, SQLite, and ClickHouse. ClickHouse support is in beta and covers querying and browsing, so inline editing and the table designer stay off for ClickHouse connections.
 - SSH tunnels through bastion hosts, using a password or a key

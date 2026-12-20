@@ -18,7 +18,7 @@ Works with MySQL, MariaDB, PostgreSQL, and SQLite.
 ## Features ✨
 
 - **Redaction on by default** — sensitive data in query results is replaced before the AI client sees it: keyed tokens such as `<EMAIL_ADDRESS_4e1f0dd69c51e84c>` keep equal values equal, so the assistant can still count, group, and join. See [Data Privacy](https://dbmcp.haymon.ai/privacy)
-- **Finds what you did not label** — 48 built-in data types: contact details, national IDs, bank and card numbers, API keys and private keys, VAT and tax numbers, with checksum validation. An optional local model adds names, places, and company names. Detection runs inside dbmcp, with no outside service
+- **Finds what you did not label** — 51 built-in data types: contact details, national IDs, bank and card numbers, API keys and private keys, VAT and tax numbers, with checksum validation. An optional local model adds names, places, and company names. Detection runs inside dbmcp, with no outside service
 - **Column rules that follow the data** — name a column once and every value from it is rewritten, however a query reaches it: aliases, expressions, views, CTEs, joins, unions. Statements dbmcp cannot prove safe are refused before they run. See [Rules](https://dbmcp.haymon.ai/privacy/rules) and its [residual risks](https://dbmcp.haymon.ai/privacy/rules#residual-risks)
 - **Fewer side doors** — database errors that would echo ruled values are withheld, results are fenced as untrusted data to make prompt injection harder, and the server is read-only unless you turn writes on
 - **MCP tools** — schema discovery (`objects`), data access (`read`, `write`), and `explain`. Read-only mode hides `write`. See [MCP Tools](#mcp-tools) for per-backend availability.
@@ -26,6 +26,7 @@ Works with MySQL, MariaDB, PostgreSQL, and SQLite.
 - **Transports** — stdio (for Claude Desktop, Cursor) and HTTP (for remote/multi-client)
 - **Layered config** — `DBMCP_*` environment variables, an env file, and an optional YAML config file with `${}` interpolation, with sensible defaults per backend
 - **SSH tunnel** — reach MySQL/MariaDB/PostgreSQL through an SSH bastion with an embedded client: password or key auth, `known_hosts` verification, automatic reconnect
+- **Multiple sources** — serve several databases from one process, each with its own backend, read-only mode, privacy settings, and SSH tunnel. See [Multiple sources](https://dbmcp.haymon.ai/features/multiple-sources)
 
 ## Install 📦
 
@@ -207,19 +208,19 @@ There are no per-setting flags. Booleans accept `true`/`false`, `1`/`0`, `t`/`f`
 - **[Configuration reference](https://dbmcp.haymon.ai/configuration)** — every setting with its YAML key, env var, type, and default, plus [Migrating from CLI flags](https://dbmcp.haymon.ai/configuration#migrating-from-cli-flags)
 - **[Config File](https://dbmcp.haymon.ai/configuration/config-files)** — file schema, `${}` interpolation, env file format, path resolution, Docker, and error output
 
-> **Security note**: Read-only mode is on by default (`DBMCP_DB_READ_ONLY=true`). The default HTTP `Origin` allowlist accepts browser pages from **any port** on `localhost`/`127.0.0.1`/`[::1]`; on shared or development machines, set `DBMCP_HTTP_AUTH_TOKEN` or narrow `DBMCP_HTTP_ALLOWED_ORIGINS` to the explicit origins you trust (e.g. `http://localhost:5173`).
+> **Security note**: Read-only mode is on by default (`DBMCP_DB_READONLY=true`). The default HTTP `Origin` allowlist accepts browser pages from **any port** on `localhost`/`127.0.0.1`/`[::1]`; on shared or development machines, set `DBMCP_HTTP_AUTH_TOKEN` or narrow `DBMCP_HTTP_ALLOWED_ORIGINS` to the explicit origins you trust (e.g. `http://localhost:5173`).
 
 The SSH tunnel is MySQL/MariaDB/PostgreSQL only and uses an embedded SSH client (no `ssh` binary). `DBMCP_DB_HOST`/`DBMCP_DB_PORT` are resolved **by the SSH server**. With both a key and a password set, the key is tried first. See [SSH Tunnel](https://dbmcp.haymon.ai/features/ssh-tunnel) for host-key policies, limitations, and troubleshooting.
 
 ## MCP Tools 🧩
 
-Four tools on every backend. Clients prefix the server name (for example `mcp__dbmcp__read` in Claude Code). See [Tools](https://dbmcp.haymon.ai/tools) for the full reference.
+Four tools on every backend. Clients prefix the server name (for example `mcp__dbmcp__read` in Claude Code). With two or more [sources](https://dbmcp.haymon.ai/features/multiple-sources), every tool name starts with its source id (`sales_read`). See [Tools](https://dbmcp.haymon.ai/tools) for the full reference.
 
 ### objects
 
 Lists database objects of one `kind`, paginated via `cursor` / `nextCursor` (see [Cursor Pagination](https://dbmcp.haymon.ai/features/pagination#cursor-pagination)). Parameters: `kind`, `search`, `detail`, `cursor`, `database` (defaults to the active database; absent on SQLite and when a database is pinned).
 
-- `kind` (default `table`) — `table`, `view`, `trigger` on every backend; `function` and `procedure` on MySQL/MariaDB and PostgreSQL; `materialized_view` on PostgreSQL; `database` on MySQL/MariaDB and PostgreSQL while no database is pinned. PostgreSQL lists the `public` schema. `database` and SQLite's `view` list names only.
+- `kind` (default `table`) — `table`, `view`, `trigger` on every backend; `function` and `procedure` on MySQL/MariaDB and PostgreSQL; `materialized_view` on PostgreSQL; `database` on MySQL/MariaDB and PostgreSQL (only the pinned database when one is pinned). PostgreSQL lists the `public` schema. `database` and SQLite's `view` list names only.
 - `search` — optional case-insensitive substring filter: `users` matches `users`, `users_audit`, and `old_users`. The value is wrapped as `%users%` in a `LIKE`/`ILIKE` pattern, so `%` and `_` inside it still act as wildcards. Keep it identical across pages.
 - `detail` (default `names`) — `names` returns `objects` as a sorted JSON array of names; `full` returns `objects` as a JSON object keyed by name, each value carrying the kind's metadata (columns, constraints, indexes, and triggers for tables; definitions and backend-specific fields for the rest). PostgreSQL keys functions and procedures by `name(arguments)` so overloads stay apart. See the [`objects` reference](https://dbmcp.haymon.ai/tools/objects) for every field per kind and backend.
 
@@ -240,18 +241,18 @@ Returns the execution plan for a SQL query. Supports an optional `analyze` param
 - **Read-only mode** (default) — write tools hidden from AI assistant; `read` enforces AST-based SQL validation
 - **Single-statement enforcement** — `read` / `explain` reject multi-statement SQL at parse level
 - **Dangerous function blocking** — `LOAD_FILE()`, `INTO OUTFILE`, `INTO DUMPFILE` detected in the AST
-- **Identifier validation** — database/table names validated against control characters and empty strings
+- **Identifier handling** — database/table names are bound as parameters, passed as connection options, or quoted per backend; never interpolated raw
 - **HTTP bearer authentication** — `DBMCP_HTTP_AUTH_TOKEN` enforces `Authorization: Bearer <token>` (constant-time compare, 401 on failure); non-loopback binds refuse to start without a token
 - **Origin + Host allowlists** — server-side rejection (403) plus CORS preflight; configurable for HTTP transport. Defends against browser DNS rebinding — not a substitute for authentication
 - **SSL/TLS** — configured via individual `DBMCP_DB_SSL_*` variables
 - **SSH host-key verification** — the SSH tunnel checks the server key against `known_hosts` (`yes` by default); SSH passwords and passphrases are never logged
-- **Sensitive-data redaction** *(on by default)* — in privacy mode `full`, query tool output passes through a regex-based redactor that rewrites detected sensitive spans across **48 built-in entity types** spanning seven categories: personal (email, date of birth), financial (cards, IBAN, BIC/SWIFT, UK/US bank accounts, sort and US ABA routing codes, CVV), government IDs (US SSN, ITIN, EIN, passports, driver licences, Medicare MBI, NPI, DEA; UK NHS, NINO, passports, driving licences, vehicle plates; German tax, social security, health insurance, ID card, passport, driving licence, physician, practice, commercial register, and plate numbers; Canadian SIN; EU VAT), contact (phone, postcodes of any country plus UK/German ones), network (IP, URL, MAC), digital identity (API keys, JWTs, PEM private keys, password hashes), and crypto wallets. Mode: `DBMCP_PRIVACY_MODE` (`privacy.mode`) — `none`, `rules` (column rules only), or `full` (default). Operator: `DBMCP_PRIVACY_OPERATOR` (`privacy.operator`) — one of `hash` (default, keyed tokens like `<EMAIL_ADDRESS_…>`; key via `DBMCP_PRIVACY_KEY` (`privacy.key`)), `replace` (entity-aware placeholders like `<EMAIL_ADDRESS>`), `mask` (length-preserving `*`), `redact` (drop). Optional subset via `DBMCP_PRIVACY_CATEGORIES` (`privacy.categories`) (comma-separated, e.g. `financial,government`); unset enables all built-ins. Scope: rows returned by `read`, `write`, and `explain`, plus tool error messages (regex recognizers only). Column rules (`privacy.rules`, YAML only, under `rules` and `full`) rewrite every value of named table columns, traced through views, CTEs, and expressions, and refuse statements that could reveal them otherwise (see [Rules](https://dbmcp.haymon.ai/privacy/rules)). See [Data Privacy](https://dbmcp.haymon.ai/privacy) for the full surface.
+- **Sensitive-data redaction** *(on by default)* — in privacy mode `full`, query tool output passes through a regex-based redactor that rewrites detected sensitive spans across **51 built-in entity types** spanning seven categories: personal (email, date of birth), financial (cards, IBAN, BIC/SWIFT, UK/US bank accounts, sort and US ABA routing codes, CVV), government IDs (US SSN, ITIN, EIN, passports, driver licences, Medicare MBI, NPI, DEA; UK NHS, NINO, passports, driving licences, vehicle plates; German tax, social security, health insurance, ID card, passport, driving licence, physician, practice, commercial register, and plate numbers; Canadian SIN; EU VAT), contact (phone, postcodes of any country plus UK/German ones), network (IP, URL, MAC), digital identity (API keys, JWTs, PEM private keys, password hashes), and crypto wallets. Mode: `DBMCP_PRIVACY_MODE` (`privacy.mode`) — `none`, `rules` (column rules only), or `full` (default). Operator: `DBMCP_PRIVACY_OPERATOR` (`privacy.operator`) — one of `hash` (default, keyed tokens like `<EMAIL_ADDRESS_…>`; key via `DBMCP_PRIVACY_KEY` (`privacy.key`)), `replace` (entity-aware placeholders like `<EMAIL_ADDRESS>`), `mask` (length-preserving `*`), `redact` (drop). Optional subset via `DBMCP_PRIVACY_CATEGORIES` (`privacy.categories`) (comma-separated, e.g. `financial,government`); unset enables all built-ins. Scope: rows returned by `read`, `write`, and `explain`, plus tool error messages (regex recognizers only). Column rules (`privacy.rules`, YAML only, under `rules` and `full`) rewrite every value of named table columns, traced through views, CTEs, and expressions, and refuse statements that could reveal them otherwise (see [Rules](https://dbmcp.haymon.ai/privacy/rules)). See [Data Privacy](https://dbmcp.haymon.ai/privacy) for the full surface.
 - **ML/NER redaction** *(opt-in at runtime, off by default)* — adds `PERSON`, `LOCATION`, `ORGANIZATION`, `NATIONALITY_RELIGION_POLITICS`, and `FACILITY` detection that regex cannot catch, turned on under `full` by setting a user-supplied model directory in `DBMCP_PRIVACY_MODEL` (`privacy.model`). Which entities are produced depends on the model's labels (CoNLL models give person/location/organization; OntoNotes-class models add NRP and facility). Inference uses **ONNX Runtime** (model directory holds `config.json`, `tokenizer.json`, `model.onnx`; recommended: the MIT-licensed [`optimum/bert-base-NER`](https://huggingface.co/optimum/bert-base-NER), an ONNX export of `dslim/bert-base-NER`; an int8-quantized export runs about 3.5× faster). Fail-closed: a model that cannot load aborts startup and an inference error fails the request — never a silent fallback. Respects `privacy.categories`. Model-agnostic: multilingual models such as `Davlan/bert-base-multilingual-cased-ner-hrl` work once exported to ONNX.
 - **Credential redaction** — database password is never shown in logs or debug output
 
 ## Telemetry 📊
 
-dbmcp sends usage metrics (versions, OS, database type, MCP client, tool-call counts, durations and output sizes, and one feature setting's state; no SQL, no data, no identifiers) to the dbmcp maintainers. Turn it off with `DBMCP_TELEMETRY_MODE=off`; `DO_NOT_TRACK=1` also stops it unless you set your own collector. dbmcp does not detect CI, so set one of them there. See [Telemetry](https://dbmcp.haymon.ai/configuration/telemetry) for the full payload.
+Telemetry is off by default: dbmcp sends nothing unless you turn it on. If you'd like to help improve dbmcp, please consider setting `DBMCP_TELEMETRY_MODE=otlp`: it sends anonymous usage metrics (no SQL, no data, no identifiers) to the dbmcp maintainers. `DBMCP_TELEMETRY_MODE=log` shows what would be sent without sending it. See [Telemetry](https://dbmcp.haymon.ai/configuration/telemetry) for the full payload.
 
 ## Testing 🧪
 
@@ -285,18 +286,27 @@ This is a Cargo workspace with the following crates:
 | Crate | Path | Description |
 |-------|------|-------------|
 | `dbmcp` | `.` (root) | Binary shim |
-| `dbmcp-cli` | `crates/cli/` | CLI parsing, transports, server bootstrap |
-| `dbmcp-sql` | `crates/sql/` | Shared error types, validation, and identifier utilities |
+| `dbmcp-app` | `crates/app/` | Application builder: lifecycle, transports, server bootstrap |
+| `dbmcp-cli` | `crates/cli/` | Command-line parsing |
+| `dbmcp-sql` | `crates/sql/` | Validation, identifier utilities, and the shared `Connection` trait |
+| `dbmcp-sql-error` | `crates/sql-error/` | Value-free SQL error types |
 | `dbmcp-config` | `crates/config/` | Configuration loading and validation |
+| `dbmcp-env` | `crates/env/` | Env files, `${}` substitution, and the process env stacked above them |
 | `dbmcp-types` | `crates/types/` | Shared configuration types and privacy vocabulary |
-| `dbmcp-server` | `crates/server/` | Shared MCP tool implementations and server info |
+| `dbmcp-mcp` | `crates/mcp/` | MCP adapter: tool routes and server info |
+| `dbmcp-source` | `crates/source/` | What every source shares: mode, request and response types, paging, row caps |
 | `dbmcp-truncate` | `crates/truncate/` | Character caps that fit JSON values into a char budget |
-| `dbmcp-mysql` | `crates/mysql/` | MySQL/MariaDB backend handler and operations |
-| `dbmcp-postgres` | `crates/postgres/` | PostgreSQL backend handler and operations |
-| `dbmcp-sqlite` | `crates/sqlite/` | SQLite backend handler and operations |
+| `dbmcp-miniglob` | `crates/miniglob/` | Case-folding glob matching for dotted name keys |
+| `dbmcp-shutdown` | `crates/shutdown/` | Shutdown signal; the same signal again exits at once |
+| `dbmcp-mysql` | `crates/mysql/` | MySQL/MariaDB source and operations |
+| `dbmcp-postgres` | `crates/postgres/` | PostgreSQL source and operations |
+| `dbmcp-sqlite` | `crates/sqlite/` | SQLite source and operations |
+| `dbmcp-ner` | `crates/ner/` | Named entity recognition over ONNX Runtime |
 | `dbmcp-privacy` | `crates/privacy/` | Sensitive-data detection and anonymisation of query output |
+| `dbmcp-policy` | `crates/policy/` | Column-rule planning and fail-closed enforcement for `privacy.rules` |
 | `dbmcp-sql-lineage` | `crates/sql-lineage/` | Column-level SQL lineage extraction |
 | `dbmcp-ssh` | `crates/ssh/` | SSH tunnel for database connections |
+| `dbmcp-telemetry` | `crates/telemetry/` | Opt-in OTLP usage metrics |
 | `sqlx-json` | `crates/sqlx-json/` | Type-safe row-to-JSON conversion for sqlx (`RowExt` trait) |
 | `ureq-eyeballs` | `crates/ureq-eyeballs/` | Happy Eyeballs (RFC 8305) TCP connector for ureq (`Eyeballs`) |
 

@@ -24,19 +24,19 @@ The CloudBase integration layer for AI coding tools: Plugin installs the stack, 
 
 ## Recent updates
 
+**v2.39.x** (2026-12)
+
+- Cloud Functions: a new image deployment contract — build images in the cloud or locally, deploy an existing image by URI, and control cloud-side dependency installation
+- Domains & environments: inherit a wildcard domain when binding custom domains; choose the environment when several are available; usage modules now follow server defaults (including StableIP)
+- Credentials & errors: structured error categories, a clear single-environment invocation boundary, and error-code compatibility checked against the previous release
+- Connector & Windows: connect without CLI pre-authorization; the CLI, hooks, package managers and Vite preview now start correctly on Windows
+
 **v2.38.x** (2026-12)
 
 - Cloud Functions V2: support for the new `function_v2` backend — Node.js 24 runtime, CPU/memory instance tiers and gateway invocation; the tool reports each function's availability status
 - Auth & environments: local web authorization for API Keys (no key pasted into the chat), API Keys bound to their environment, and a per-call `envId` on every tool
 - Credentials & errors: one unified error-code registry, consistent credential-failure classification and structured next-step receipts; env-scoped rejections are no longer mistaken for expired tokens
 - CloudRun & deployment: environment provisioning moves to `InitializeCloudRunResource`; static deploy paths default to the service-name directory
-
-**v2.37.x** (2026-11)
-
-- Diagnostics: opaque backend errors become next-step guidance; function CLS failures carry RequestId and two parallel self-check paths; code updates say when Status is still running
-- Safety / CloudRun: bulk deletes fail closed when the client cannot confirm; CloudRun target paths must stay inside the project and cannot point at host credential directories
-- PostgreSQL: migrationVersion must be a real calendar timestamp; migrationDetail only needs a version; several false-positive path and SQL guards are relaxed
-- Ecosystem: Codex plugin variant in Agent Plugins format; Qianwen skill-market packages; China-site WorkBuddy connector package
 
 [Releases][changelog] · [Star][github-stars-link] · Watch → Releases
 
@@ -403,7 +403,7 @@ Credentials are stored per site (`credential.domestic` / `credential.intl`) so d
 [docs]: https://docs.cloudbase.net/ai/cloudbase-ai-toolkit/
 [changelog]: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/releases
 [github-issues-link]: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/issues
-[github-stars-link]: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/stargazers
+[github-stars-link]: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit
 [github-forks-link]: https://github.com/TencentCloudBase/CloudBase-AI-Toolkit/network/members
 [npm-link]: https://www.npmjs.com/package/@cloudbase/cloudbase-mcp
 [cnb-link]: https://cnb.cool/tencent/cloud/cloudbase/CloudBase-AI-Toolkit

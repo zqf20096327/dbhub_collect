@@ -22,7 +22,7 @@ ddbc's drivers are compiled in by dub configurations. An application picks one w
 `dub.json`:
 
 ```json
-"dependencies": { "ddbc": "~>0.16.1" },
+"dependencies": { "ddbc": "~>0.17.1" },
 "subConfigurations": { "ddbc": "PGNATIVE" }
 ```
 
@@ -122,6 +122,24 @@ A NULL reads as the getter type's default (`0`, a null string or array, `Decimal
 value. Before ddbc 0.15, `getSysTime` and `getDateTime` returned the current time for a NULL in the MySQL, libpq,
 ODBC and SQLite drivers (#86, #226).
 
+`setBytes` and `setUbytes` bind a `null` array as NULL and an empty one as an empty value. In D, `[]`
+and `new ubyte[0]` are null arrays; an empty array that isn't null is a zero-length slice, e.g. `buffer[0 .. 0]`.
+`getBytes` and `getUbytes` return an empty value as such a non-null empty array, so a value read and bound again
+stays empty.
+Before ddbc 0.17, ClickHouse and ODBC bound a `null` byte array as an empty value, libpq bound an empty one as NULL
+and reported an empty string or `bytea` as NULL, and MySQL and ODBC couldn't read binary columns with `getUbytes`
+(#239).
+
+`getVariant` reads a NULL as an empty `Variant` (`hasValue` false) in every driver, and `setVariant` binds both an
+empty `Variant` and `Variant(null)` as NULL, so a value read with `getVariant` can be bound again; an empty string or
+array is a value. Don't test a Variant with `v == null`: with recent compilers that is also true for an empty string
+or array. On SQL Server (native and ODBC), the NULL of `setVariant` is a string NULL, which a `varbinary` column
+refuses: bind those with `setNull(index, SqlType.VARBINARY)`. Before
+ddbc 0.17, MySQL, PostgreSQL via libpq and SQLite read a NULL as `Variant(null)`, MySQL and SQLite bound an empty
+string or array as NULL, and every driver but PostgreSQL (native) refused an empty `Variant`, `Variant(null)`, or
+both (ODBC) in `setVariant` (#229). `getString` and `getVariant` give empty text as a non-null empty string, which
+binds as a value again (before, MySQL, SQLite and ClickHouse could give `null`, which binds as NULL).
+
 ### Exact decimals
 
 `getDecimal` and `setDecimal` read and write `DECIMAL`/`NUMERIC` values exactly, as a `Decimal`
@@ -196,7 +214,25 @@ writeln("reading all user table rows, but fetching only id and name (you will se
 foreach(ref e; stmt.select!(User, "id", "name")) {
     writeln("id:", e.id, " name:", e.name, " flags:", e.flags);
 }
+
+writeln("reading one row by id: throws SQLException if there is none");
+User u = stmt.get!User(3);
 ```
+
+`get!T(stmt, id)` and `get!T(stmt, filter)` throw an `SQLException` when no row matches; before ddbc 0.17 they
+returned an entity read from no row (a default one on SQLite). A range's `empty` can be called more than once
+without skipping a row, and closing a result set twice does nothing in every driver (#220).
+
+`insert(stmt, o)` and `update(stmt, o)` bind the members as parameters of a prepared statement on the statement's
+connection (with its query timeout), using each member type's setter, so the database stores what `setDateTime`,
+`setDate`, `setSysTime`, ... write; a null `Nullable` binds NULL, and a null `string` an empty string, as before.
+`remove(stmt, o)` binds the id too. `stmt.cancel()` doesn't reach these statements (the query timeout applies), and a
+result still open on `stmt` stays open: with drivers that allow one active result per connection (ODBC without
+MARS), close it first. For this, `Statement` got `getConnection()`, as in JDBC: a class outside ddbc that
+implements `Statement` (a wrapper, a test double) must add it.
+Before ddbc 0.17 they built SQL literals: dates and times in Phobos' text forms (`2019-Sep-15 15:18:51` for
+`Nullable!DateTime` and `SysTime`, which MySQL and Oracle refuse; a `T` between date and time for `DateTime`, which
+SQLite then stored differently from `setDateTime`), booleans as `'true'`/`'false'` (#224).
 
 ### Errors
 
@@ -222,10 +258,16 @@ not be worth a retry (e.g. a duplicate key), already had its class.
 | PGNATIVE, PGSQL | the server's | 0 | 40P01, 40001 | 55P03, the query timeout (HYT00) | FATAL errors, 57P01–57P03 |
 | MySQL | the server's | the server's | 1213 | 1205, 3024, 1969 | class 08, 1927, network failures |
 | MSSQL | 40001, HYT00, 08006 for the classified errors | error number | 1205, 3960 | 1222, `command_timeout` | severity 20 or more (e.g. 596) |
-| ORACLE | 40001, HYT00, 08006, 57014 for the classified errors | ORA number | 60, 8177 | 54, 2049, 30006, `call_timeout` | ORA-00028, ORA-03113, ... |
+| ORACLE | 40001, HYT00, 08006, 57014 for the classified errors, also under ORA-00604 or ORA-12801 (see below) | ORA number | 60, 8177 | 54, 2049, 30006, `call_timeout` | ORA-00028, ORA-03113, ... |
 | ClickHouse | HYT00, 57014 for the classified errors | exception code | – | 159 (`max_execution_time`) | network failures |
 | SQLite | 40001, HYT00, 57014 for the classified errors | extended result code | `SQLITE_BUSY_SNAPSHOT` | `SQLITE_BUSY` | – |
 | ODBC | the driver's (HY008, operation canceled, becomes 57014) | native code | class 40 | HYT00, HYT01 (SQL Server's lock timeout 1222 arrives as 42000) | class 08 |
+
+Oracle reports an error that stopped recursive SQL (the server's own statements for a call, such as dictionary
+lookups) as ORA-00604, with the error itself on the next line; ORA-12801 does the same for a parallel query server.
+The driver classifies such an error by the error behind it (a cancel under ORA-00604 gets 57014, a deadlock 40001),
+and `getErrorCode()` stays the server's 604 or 12801 (#297). So check the SQLSTATE or the class, not the error code;
+the number of the error behind it is `causeCode` of the chained oracle-native `ServerException` (`next`).
 
 Network failures and failed connects are `SQLNonTransientConnectionException` in every driver (08006, 08001).
 An `Error` from a client library (a failed assert, a range error) is not turned into an `SQLException`: it reaches
@@ -264,7 +306,7 @@ thread; MSSQL and ORACLE ignore one from another thread.
 | PGSQL | `PQcancel` | the server's `statement_timeout`, set before a statement when it changes (one more round trip; a `ROLLBACK TO SAVEPOINT` undoes it unnoticed); it stays on the session until then, so `commit()` and metadata queries run under the last statement's timeout; a statement that names `statement_timeout` takes it over, and the pool resets it |
 | MySQL | not supported: `SQLFeatureNotSupportedException` | the session's `max_statement_time` (MariaDB, every statement) or `max_execution_time` (MySQL, read-only SELECTs only), set when it changes and kept on the session until then (on MariaDB `commit()` runs under it too; a statement that names the variable takes it over, and the pool resets it); mysql-native drops the session after the timeout's error, so an open transaction is lost |
 | MSSQL | an attention request | mssql-native's `commandTimeout`: the time a request waits for the server, rows included |
-| ORACLE | a break (the server can't interrupt `DBMS_SESSION.SLEEP`, nor a row-lock wait on 21c and later) | oracle-native's `callTimeout`, for the execution and for each fetch |
+| ORACLE | a break, which the server notices when it polls for one (about 2 s in a row-lock wait, 5 s in `DBMS_SESSION.SLEEP`; much less often with a high `BREAK_POLL_SKIP` in its `sqlnet.ora`); with `oob=true` in the URL, out-of-band: within milliseconds, where the server and the network allow (see below) | oracle-native's `callTimeout`, for the execution and for each fetch |
 | ClickHouse | a Cancel packet (an INSERT with data can't be cancelled: nothing happens; a cancelled `executeUpdate` returns normally, since the server ends it like a finished one and whether it took effect is unknown) | the server's `max_execution_time` for the whole query |
 | SQLite | `sqlite3_interrupt` (it stops every statement running on the connection, and an interrupted write rolls the transaction back; between two fetches nothing runs, so a cancel then does nothing) | a progress handler that interrupts the statement at the deadline |
 | ODBC | `SQLCancel` | the statement's `SQL_ATTR_QUERY_TIMEOUT`, as the ODBC driver applies it |
@@ -274,6 +316,13 @@ thread; MSSQL and ORACLE ignore one from another thread.
 Connection strings should start with `ddbc:` followed by the driver type, eg: `ddbc:mysql://localhost`. However, the _ddbc_ prefix is optional.
 
 The overall format is typically `[ddbc:]<DRIVER:>//[ HOSTNAME [ ,PORT ]] [ ? <PARAMS> }]` except for SQLite
+
+`PARAMS`, after the first `?`, is a comma-separated list of `key=value` items. A value runs to the next comma: it
+may contain `=` and `?`, but not a comma, so pass such values (e.g. passwords) as connection properties. An item
+without `=` is an error; before ddbc 0.17 it was silently ignored.
+The native drivers (ClickHouse, SQL Server, Oracle, PostgreSQL) merge the connection properties and the URL's
+parameters, and the URL wins, also when the two name an option differently (`uid` against `user`, `pwd`
+against `password`); Oracle's keys ignore case (#215).
 
 ### SQLite
 
@@ -295,6 +344,14 @@ ddbc:sqlite::memory:
 ```
 ddbc:sqlite:ddbc-test.sqlite?busy_timeout=5000
 ```
+
+SQLite has no unsigned 64-bit type. `setUlong` (also through `setVariant` and a `ulong` member of a POD struct) stores
+a value above `long.max` as the signed 64-bit integer with the same bits: `ulong.max` is stored as -1. In a column
+that keeps integers (INTEGER or NUMERIC affinity, or none) `getUlong` reads it back unchanged, but SQL (comparisons,
+`ORDER BY`, `SUM`), `getLong`, `getVariant`, `getString` and other clients see the negative number; a REAL column
+turns it into a double, which loses the low bits (#295). When the database itself must compare or sort such values,
+store them as text, and read them with `getString` and `to!ulong`: `getUlong` gets SQLite's conversion of the text,
+which stops at `long.max`.
 
 With auto-commit off, SQLite may roll the transaction back by itself after some errors (`SQLITE_FULL`,
 `SQLITE_IOERR`, `SQLITE_NOMEM`, `SQLITE_INTERRUPT`). The driver then refuses to start further statements, `commit()` and
@@ -326,10 +383,13 @@ UPDATE t SET tm = substr(printf('%06d', tm), 1, 2) || ':' || substr(printf('%06d
     OR (typeof(tm) = 'text' AND tm GLOB '[0-9][0-9][0-9][0-9][0-9][0-9]');
 ```
 
-`setSysTime` and the SQL literals that `ddbc.pods` builds still write a `T` between the date and the time, and
-`setVariant` with a `SysTime` writes its `toString` form (`2019-Sep-15 15:18:51Z` in UTC, with an offset for other
-zones, no zone for local time; fractions when there are any). So don't mix them with `setDateTime` in one column
-(#224 for pods, #225 for `setSysTime` and `setVariant`).
+`setSysTime` (and `setVariant` with a `SysTime`) writes the point in time in UTC: `YYYY-MM-DD HH:MM:SS.fffffffZ`,
+`setDateTime`'s form with a 7-digit fraction and `Z`. The same instant reads back, and values written this way
+compare and sort as text among themselves (not with `setDateTime`'s, because of the `Z`). The value's own offset
+isn't kept: `getDateTime`, `getDate` and `getTime` read the UTC clock time (#225). Before ddbc 0.17, `setSysTime`
+wrote a `T` and the value's offset (none for local time, which read back as UTC), and `setVariant` its `toString`
+form (`2019-Sep-15 15:18:51Z`; without a zone for local time, which still reads as local time). The getters read
+all of these, any number of fraction digits, a space before an offset, and years outside 0000-9999.
 
 ### MySQL
 
@@ -351,6 +411,17 @@ The PostgreSQL driver loads the client library (libpq) at run time. On Linux and
 package (e.g. `libpq-dev` or `postgresql-libs`). On Windows, install PostgreSQL (or just its command line tools) and add
 its `bin` directory, e.g. `C:\Program Files\PostgreSQL\17\bin`, to `PATH`: `libpq.dll` needs the other DLLs in that
 directory (OpenSSL, libintl, ...). ddbc no longer ships its own `libpq.dll`.
+
+Timestamps are read as by the native driver: `getSysTime` reads a `timestamp` as UTC (with its fraction) and a `date`
+as midnight UTC; `getDateTime`, `getDate` and `getTime` read a `timestamptz` in UTC, whatever the session's time zone.
+Before ddbc 0.17 these conversions threw (#228). A value outside what the driver parses (`infinity`, BC dates, years
+beyond 9999) is kept as text: its timestamp getters throw an `SQLException`, the rest of the result reads.
+
+Prepared statements take `?` placeholders, turned into `$1`, `$2`, ... outside string literals, quoted identifiers,
+comments and dollar quotes. `??` stands for a literal `?`, for the JSONB operators `?`, `?|` and `?&`:
+`SELECT data ?? 'key' FROM t WHERE id = ?`. The native driver does the same. Up to ddbc 0.17.0, `??` in the libpq
+driver's prepared statements was two placeholders (#281). A plain `Statement` sends its SQL unchanged, so there the
+operators are written as they are.
 
 ### PostgreSQL (native)
 
@@ -374,14 +445,14 @@ auto-commit off. `postgresql://` and `postgres://` URLs use the native driver wh
 compiled in; `pgnative://` URLs always do.
 
 Values arrive in binary and are read exactly: `numeric` with `getDecimal` (with its scale), integers, `float4`/`float8`,
-text types, `bytea`, `bool`, `date`, `time`, `timestamp` (as UTC through `getSysTime`), `timestamptz`; `getString`
-gives the server's text for every type (arrays, `json`, `uuid`, intervals, ...). Prepared statements take `?` (or `$1`)
-placeholders, values are sent for the types the server infers, and statements are parsed once (statement cache).
-`executeUpdate(sql, insertId)` gives the first value a statement returns (`INSERT ... RETURNING id`); `executeUpdate(sql)`
-without parameters may run several statements. With auto-commit off a transaction starts with the next statement;
-`setTransactionIsolation` applies to the following transactions; the catalog is the database. Result sets are
-forward-only and streamed. For COPY, LISTEN/NOTIFY, arrays and the other postgresql-native features, use
-`getNativeConnection()`.
+text types, `bytea`, `bool`, `date`, `time`, `timestamp` (as UTC through `getSysTime`), `timestamptz`; `getString` gives
+the server's text for every type (arrays, `json`, `uuid`, intervals, ...). Prepared statements take `?` (or `$1`)
+placeholders (`??` is a literal `?`, as for the libpq driver), values are sent for the types the server infers, and
+statements are parsed once (statement cache). `executeUpdate(sql, insertId)` gives the first value a statement returns
+(`INSERT ... RETURNING id`); `executeUpdate(sql)` without parameters may run several statements. With auto-commit off a
+transaction starts with the next statement; `setTransactionIsolation` applies to the following transactions; the catalog
+is the database. Result sets are forward-only and streamed. For COPY, LISTEN/NOTIFY, arrays and the other
+postgresql-native features, use `getNativeConnection()`.
 
 ### ClickHouse
 
@@ -428,6 +499,12 @@ Prepared statements use `sp_prepexec`/`sp_execute`; `executeUpdate(sql, insertId
 auto-commit off is `SET IMPLICIT_TRANSACTIONS ON`. Result sets are forward-only and streamed. For bulk inserts and
 other features, use `getNativeConnection()`.
 
+`executeQuery` of a batch (`SELECT ...; INSERT ...`) gives the first result set; the errors of the batch come when its
+response ends: at the end of `next()`, or from `ResultSet.close()`, which reads the rest of the response (the rest of
+the batch runs, and an early close costs the time to read the unread rows). Since ddbc 0.17 `close()` throws such an
+error (#213); when the statement runs another query, or the statement or connection is closed, the rest is read as
+well, but the error is ignored.
+
 ### Microsoft SQL Server (via ODBC)
 
 ```
@@ -437,6 +514,32 @@ or
 
 ddbc:odbc://localhost,1433?user=sa,password=bbk4k77JKH88g54,driver=FreeTDS
 ```
+
+`getString` gives dates and timestamps as SQL Server writes them, as the native driver does: `2026-11-23`,
+`2026-11-23 12:34:56.1234567` (with the column's fraction digits, at most 7), `2026-11-23 12:34:56.1234567 +01:00`
+for DATETIMEOFFSET. This form applies to every ODBC data source, not only SQL Server; a driver that doesn't report
+a column's scale gets the fraction without trailing zeros, and years outside 0001-9999 come in ISO's extended form
+(`-0043-03-15`). Before ddbc 0.17 it gave Phobos' form (`2026-Nov-23 12:34:56`) without the fraction (#208).
+`getVariant` still gives a `DateTime` (without the fraction) or, for DATETIMEOFFSET, a `SysTime`. A `time` keeps its
+fraction only with drivers that send it as text (SQL Server's ODBC Driver 17/18); FreeTDS and the legacy driver
+report it as `SQL_TYPE_TIME`, without one.
+
+`executeUpdate(sql, insertId)` and `PreparedStatement.executeUpdate(insertId)` give `SCOPE_IDENTITY()` of the
+statement as a `long`, or an empty Variant when it inserted no identity value, as the native driver does. They need
+SQL Server; with other data sources they throw `SQLFeatureNotSupportedException` before running anything. They are
+meant for INSERT, UPDATE, DELETE and MERGE: the statement runs in a scope of its own (`sp_executesql`, or the prepared
+statement's `sp_prepexec`/`sp_execute`) together with the select of the id, so temp tables it creates are dropped and
+its SET options end with it, and statements that must be alone in a batch (CREATE VIEW, ...) fail. A prepared
+statement is prepared again, on the server, whenever it switches between `executeUpdate(insertId)` and the other
+execute methods. Before ddbc 0.17 the id was empty, text, or the id of an earlier insert, and a prepared statement
+failed when executed again (#210).
+
+`executeQuery` of a batch (`SELECT ...; INSERT ...`) gives the first result set; the errors of the later statements
+are thrown at the end of `next()`, or by `ResultSet.close()` before the end. Both read the rest of the batch, as the
+native driver does, so the batch runs to its end and an early close costs the time to read the unread rows; when the
+statement runs another query, or the statement or connection is closed, the rest is read too, but errors are only
+logged. An error of the first statement is thrown by `executeQuery`; with SQL Server's driver, after the rest of the
+batch ran. Before ddbc 0.17 the remaining results were discarded, with their errors (#213).
 
 ### Oracle (native)
 
@@ -454,6 +557,14 @@ library, loaded at run time) or `wallet_location` for a wallet, `server=pooled` 
 Pooling (DRCP; `pool_connection_class`, `pool_purity`), `proxy_client` for proxy authentication, `fetch_size`,
 `statement_cache_size`, `time_zone`, `connect_timeout`, ...; `auto_commit=false` starts with auto-commit off. With
 this configuration `oracle://` URLs use the native driver; without it, ODBC.
+
+`oob=true` turns on out-of-band breaks (oracle-native 0.7): `Statement.cancel()` and the query timeout then stop
+even a row-lock wait or `DBMS_SESSION.SLEEP` within milliseconds, where the server accepts them (not with
+`DISABLE_OOB=ON` in its `sqlnet.ora`) and the connection can send TCP urgent data (not over TLS, not on Windows).
+They are off by default: a network that drops urgent data, such as Docker's proxy for published ports, makes
+connecting fail after `connect_timeout` (with `connect_timeout=0`, it hangs). The `gvenzl` container images that the
+tests use set `DISABLE_OOB=ON` and `BREAK_POLL_SKIP=1000` in `sqlnet.ora` for 21c and later: there `oob=true` has no
+effect, and an in-band cancel of a waiting call takes far longer than the few seconds above.
 
 All common column types are read exactly: `NUMBER` with `getDecimal` (keeping the column's scale),
 `BINARY_FLOAT`/`BINARY_DOUBLE`, `VARCHAR2`/`NVARCHAR2`/`CHAR`, `RAW`, `DATE` and `TIMESTAMP` (as UTC through

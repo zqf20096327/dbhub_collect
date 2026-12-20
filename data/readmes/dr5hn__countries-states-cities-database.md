@@ -17,11 +17,12 @@ A comprehensive, community-maintained dataset of **countries, states, counties, 
 Total Regions : 6 <br>
 Total Sub Regions : 22 <br>
 Total Countries : 250 <br>
-Total States/Regions/Municipalities : 5,299 <br>
-Total Cities/Towns/Districts : 153,765 <br>
-Total Postcodes : 728556 (117 countries) <br>
+Total States/Regions/Municipalities : 5,327 <br>
+Total Counties : 14,120 <br>
+Total Cities/Towns/Districts : 172,355 <br>
+Total Postcodes : 728,556 (117 countries) <br>
 Total Timezones : 427 (100% IANA coverage) <br>
-Last Updated On: November 25, 2026
+Last Updated On: December 07, 2026
 
 ---
 
@@ -135,7 +136,7 @@ Smaller reference files (countries, states, counties, schema) live in the repo. 
 - [Database browser](https://demo.countrystatecity.in/) — query and explore live data
 - [Encyclopedia](https://countrystatecity.org/) — country profiles and insights
 - [Community Manager](https://manager.countrystatecity.in/) — submit corrections via web UI
-- [CLI](https://cli.countrystatecity.in/) — terminal access
+- [CLI](https://github.com/dr5hn/countrystatecity-npm/tree/main/packages/cli) — terminal access (`npx @countrystatecity/cli`)
 - [Kaggle](https://www.kaggle.com/datasets/darshangada/countries-states-cities-database/data) · [Data.world](https://data.world/dr5hn/country-state-city)
 
 </details>
@@ -144,7 +145,7 @@ Smaller reference files (countries, states, counties, schema) live in the repo. 
 
 ## What's in the data
 
-- **250** countries · **5,329** states / regions · **14,058** counties · **153,513** cities · **840k+** postcodes across 125 countries
+- **250** countries · **5,327** states / regions · **14,120** counties · **172,355** cities · **728,556** postcodes across 117 countries
 - **19 languages** of country and state names plus native script
 - **100% IANA timezone coverage** for cities
 - **Validated foreign keys** on every contribution

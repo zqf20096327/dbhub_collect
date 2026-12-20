@@ -108,7 +108,7 @@ What you'll notice afterwards:
 - **Keys and tags are never pickled.** They can be `str`, `bytes`, `int`, `float`, `bool`, `None` or tuples of those, compared by exact type, so `1`, `1.0` and `True` are three keys.
 - **Some arguments are keyword-only:** `retry=` and `tag=` everywhere, and `FanoutCache`'s `shards=`, so `FanoutCache(path, 4)` is a 4-second timeout here, not 4 shards. `directory` is required, and `size_limit` must be at least 1 MiB.
 - **`Timeout` is a `TimeoutError`**, and `bool(cache)` is always True.
-- **Some of diskcache isn't here.** `Deque` and `Index` wait until someone asks for them, and reading a large value as a file (`read=`) is folded into a later large-file cache. Least-recently-used and least-frequently-used eviction aren't coming: diskcache implements them by writing to the database on every `get`, and reads that never write are what let many processes read at once. Custom `disk=` classes aren't coming either, because `serializer=` and `register_type()` cover what they were for.
+- **Some of diskcache isn't here.** `Deque` and `Index` wait until someone asks for them, and a value file's path is never handed out (large values stream in and out through `read=True` and `read()`). Least-recently-used and least-frequently-used eviction aren't coming: diskcache implements them by writing to the database on every `get`, and reads that never write are what let many processes read at once. Custom `disk=` classes aren't coming either, because `serializer=` and `register_type()` cover what they were for.
 
 [Switching from python-diskcache](https://mkennedy.codes/docs/diskcache-oxide/user-guide/switching-from-diskcache.html) has the full comparison table, and [Divergences](https://mkennedy.codes/docs/diskcache-oxide/user-guide/divergences.html) gives the reason for each difference.
 
@@ -133,7 +133,7 @@ diskcache-oxide runs in production at [Talk Python](https://talkpython.fm), [Pyt
 It's being built in three stages:
 
 1. **A better diskcache:** done. diskcache's `Cache` and `FanoutCache`, safe across processes and forks, faster, and fixed where diskcache goes wrong.
-2. **The complete local caching toolkit:** mostly done. Keys of every native type, `memoize`, tags, `transact()`, work queues, `retry=`, `stats()`, `check()`, and the coordination recipes (`Lock`, `RLock`, `BoundedSemaphore`, `throttle`, `barrier`, `Averager` and `memoize_stampede`) are all in, and so is a [Django cache backend](https://mkennedy.codes/docs/diskcache-oxide/user-guide/django.html) (`'BACKEND': 'diskcache_oxide.DjangoCache'`). Next come free-threaded scaling and `AsyncCache`.
+2. **The complete local caching toolkit:** mostly done. Keys of every native type, `memoize`, tags, `transact()`, work queues, `retry=`, `stats()`, `check()`, and the coordination recipes (`Lock`, `RLock`, `BoundedSemaphore`, `throttle`, `barrier`, `Averager` and `memoize_stampede`) are all in, and so is a [Django cache backend](https://mkennedy.codes/docs/diskcache-oxide/user-guide/django.html) (`'BACKEND': 'diskcache_oxide.DjangoCache'`) and [large values](https://mkennedy.codes/docs/diskcache-oxide/user-guide/large-values.html) that stream in and out, compressed. Still open is `AsyncCache`, an experiment that ships only if it earns its place.
 3. **A cache server:** the same Rust engine served over the network, a Redis-style central cache with SQLite underneath.
 
 [Vision and roadmap](https://mkennedy.codes/docs/diskcache-oxide/user-guide/roadmap.html) has the detail.

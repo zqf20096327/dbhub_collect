@@ -1,8 +1,8 @@
 # LionSQL
 
-Single-binary, high-concurrency OLTP database server supporting T-SQL and stored procedures
+LionSQL delivers native Microsoft SQL Server T-SQL (including stored procedures), PostgreSQL compatibility, dual storage engines, and sub-microsecond query execution — all in a single static binary with zero sidecars.
 
-[![Version](https://img.shields.io/badge/version-v0.95.0-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-v0.97.0-blue.svg)](CHANGELOG.md)
 [![Go Version](https://img.shields.io/badge/Go-1.26%2B-00ADD8.svg?logo=go&logoColor=white)](go.mod)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg)](README.md)
@@ -85,10 +85,20 @@ LionSQL's core capabilities are organized across five foundational architectural
   - **Microsoft SQL Server TDS Protocol (Port 1433)**: Instantly compatible with SSMS, `sqlcmd`, and MSSQL drivers, supporting RPC prepared execution.
 - **Built-in Goroutine Connection Pooler**:
   Handles 10,000+ simultaneous connections over lightweight Go goroutines, eliminating connection bottlenecks without external poolers.
+- **Superset SQL Dialect Model (PG ∪ T-SQL)**:
+  LionSQL's SQL engine implements a **unified superset of PostgreSQL and Microsoft SQL Server T-SQL**. Features, functions, and syntax valid in only one dialect (e.g., `LIMIT`/`OFFSET`, `ILIKE`, `||`, `TOP`, `ISNULL()`, `EXEC`, `TRY...CATCH`) work seamlessly regardless of which wire protocol (`:5433` or `:1433`) is used. Execution behavior branches by wire protocol **only when both dialects define mutually incompatible valid semantics for the exact same syntax**, such as:
+  - `^` operator: exponentiation in PGWire (`:5433`) vs. bitwise XOR in TDS (`:1433`)
+  - String collation & padding: case-sensitive (`CS` / `NO PAD`) in PGWire vs. case-insensitive (`CI` / `PAD SPACE`) in TDS
+  - Default `NULL` sort ordering in `ORDER BY`: `NULLS LAST` (`ASC`) in PGWire vs. `NULLS FIRST` (`ASC`) in TDS
+  - Integer overflow & transaction error abort policy (`25P02` aborted transaction block in PGWire vs. statement-level / `XACT_ABORT` semantics in TDS)
 
 > [!TIP]
-> **Recommended Application Protocol: PostgreSQL Wire (`:5433`)**
-> While LionSQL faithfully serves both protocols, **PGWire (`:5433`) is strongly recommended as the default application protocol**, even when executing T-SQL stored procedures (`EXEC sp_name @p1=$1;`). PGWire's lightweight framing and single-packet pipelining (`Parse` + `Bind` + `Execute` + `Sync`) deliver higher raw network throughput (376,000+ tpmC / 13,900+ TPS) with lower serialization latency than Microsoft TDS RPC streams, while offering universal, zero-quirk driver support across Go (`pgx`, `lib/pq`), Node.js, Python, Java, and Rust. TDS (`:1433`) is primarily intended for legacy Microsoft tooling (SSMS, legacy .NET `SqlClient`).
+> **Choosing a Protocol: pick by the SQL semantics your application needs**
+> Both protocols run on the same engine and the same VDBE bytecode runtime, and both can execute T-SQL stored procedures (`EXEC sp_name @p1=$1;`). Because the semantics listed above differ per protocol, choose the one that matches your application's SQL dialect rather than raw speed:
+> - **PGWire (`:5433`)**: PostgreSQL semantics. Mature drivers across Go (`pgx`, `lib/pq`), Node.js, Python, Java, and Rust, plus `psql`, DBeaver, and DbGate.
+> - **TDS (`:1433`)**: T-SQL / SQL Server semantics. SSMS, Azure Data Studio, and .NET `SqlClient`.
+>
+> In the network TPC-C benchmark (`tpcc-client`), the two protocols are within roughly 2-17% of each other, and TDS can be faster in some configurations (see [doc/BENCHMARK.md](doc/BENCHMARK.md)).
 
 ### 2. Enterprise T-SQL Procedural Runtime
 - **Stored Procedures, Functions & Triggers**:
@@ -113,8 +123,8 @@ LionSQL's core capabilities are organized across five foundational architectural
 
 ### 4. High-Performance Storage & ACID Concurrency
 - **Dual Storage Backends**:
-  - **In-Memory OCC Engine**: Delivers 218,000+ TPS (and up to 1,066k tpmC in kernel TPC-C, 759k tpmC in T-SQL VDBE runtime, and 376k tpmC over network wire with an ultra-low 0.00%~3.4% abort rate) based on concurrent SkipList indexes and Optimistic Concurrency Control.
-  - **WiredTiger MVCC Disk Engine**: Delivers 141,000+ TPS (and up to 1,184k tpmC in kernel TPC-C, 863k tpmC in T-SQL VDBE runtime, and 352k tpmC over network wire) with full ACID durability backed by lock-free B+Trees.
+  - **In-Memory OCC Engine**: Delivers **285,000+ TPS** (TransferFunds SP) and up to **2,048k tpmC** in kernel TPC-C, **905k–981k tpmC** in T-SQL VDBE runtime, and **185k–203k tpmC** over network wire (`PGWire`/`TDS`) with an ultra-low 0.00%–0.16% abort rate based on concurrent SkipList indexes and Optimistic Concurrency Control.
+  - **WiredTiger MVCC Disk Engine**: Delivers **98,700+ TPS** (TransferFunds SP) and up to **1,850k tpmC** in kernel TPC-C, **869k–925k tpmC** in T-SQL VDBE runtime, and **253k–296k tpmC** over network wire (`TDS`/`PGWire`) with full ACID durability backed by lock-free B+Trees.
 - **Bloat-Free MVCC without Vacuum**:
   Multi-version update chains are maintained in memory and only latest committed versions are written to disk, completely eliminating table bloat and Autovacuum I/O storms.
 - **Non-Blocking Snapshot Isolation**:
@@ -150,6 +160,21 @@ LionSQL overcomes the traditional database test oracle problem by coupling indep
 ---
 
 ## Quick Start Guide
+
+### 0. Installing Pre-built Packages (Debian/Ubuntu `.deb` & macOS Homebrew)
+
+- **Debian / Ubuntu (`.deb` from GitHub Releases)**:
+  ```bash
+  curl -LO https://github.com/MaroShim/LionSQL/releases/download/v0.97.0/lionsql_0.97.0_amd64.deb
+  sudo dpkg -i lionsql_0.97.0_amd64.deb
+  sudo systemctl enable --now lionsql
+  ```
+- **macOS / Linux (Homebrew Tap)**:
+  ```bash
+  brew install MaroShim/tap/lionsql
+  brew services start lionsql
+  ```
+  *(Or install directly from this repository's [`Formula/lionsql.rb`](Formula/lionsql.rb): `brew install --formula ./Formula/lionsql.rb`.)*
 
 ### 1. Building from Source
 
@@ -256,7 +281,7 @@ psql "postgres://admin@127.0.0.1:5433/postgres?sslmode=disable"
 ```
 
 > [!TIP]
-> **Unified SQL Superset**: LionSQL executes queries within a single unified dialect superset. Inside your `psql` session, you can freely mix PostgreSQL syntax (`LIMIT`, `ILIKE`, `::type`, `->>`) and SQL Server syntax (`TOP`, `ISNULL()`, `@variables`, stored procedures). See the [Unified SQL Superset Guide](doc/UNIFIED_SQL_SUPERSET_GUIDE.ko.md) for full details.
+> **Unified SQL Superset**: LionSQL executes queries within a single unified dialect superset. Inside your `psql` session, you can freely mix PostgreSQL syntax (`LIMIT`, `ILIKE`, `::type`, `->>`) and SQL Server syntax (`TOP`, `ISNULL()`, `@variables`, stored procedures). See the [Unified SQL Superset Guide](doc/UNIFIED_SQL_SUPERSET_GUIDE.md) for full details.
 
 ```sql
 -- 1. Inspect tables and schema with native psql meta-commands
@@ -442,11 +467,9 @@ LionSQL provides a modern, unified CLI with first-class lifecycle commands:
 ./bin/lionsql                   # Start immediately using ./data
 ./bin/lionsql serve -dir=./data # Explicit serve subcommand
 
-# Interactive SQL Terminal Shell & CLI (Dual Entrypoints)
-./bin/lionsql -i                # Interactive T-SQL prompt (short flag)
-./bin/lionsql cli               # Interactive T-SQL prompt (subcommand)
-./bin/lionsql -i -e "SELECT 1;" # Headless one-off query execution
-./bin/lionsql cli -f script.sql # Headless batch script execution
+# Offline single-shot / batch SQL execution (when daemon is stopped)
+./bin/lionsql sql "SELECT 1;"      # Headless one-off SQL execution
+./bin/lionsql sql -f script.sql    # Headless batch script execution
 
 # Background daemon management
 ./bin/lionsql start -dev        # Start daemon in background (creates lionsql.pid & lionsql.log)
@@ -458,37 +481,31 @@ LionSQL provides a modern, unified CLI with first-class lifecycle commands:
 ./bin/lionsql version           # Display engine version and build tags
 ./bin/lionsql doctor            # Verify environment, ports, and permissions
 ./bin/lionsql init-config       # Generate default lionsql.json configuration file
-./bin/lionsql sql "SELECT 1"    # Quick interactive query execution
+./bin/lionsql sql "SELECT 1"    # Offline one-off query execution (daemon stopped)
 ./bin/lionsql get [key]         # Query runtime configuration parameter(s) from running instance
 ./bin/lionsql set <key> <val>   # Dynamically update configuration (sudo-style password verification)
 ```
 
-### Interactive SQL REPL Shell & Headless CLI (`lionsql cli`)
+### Offline SQL Runner (`lionsql sql`)
 
-Execute interactive REPL sessions, inline SQL queries (`-e`), and batch script files (`-f`) directly against the local database using the single binary without external client tools (`psql`, `sqlcmd`). OS-level directory locking (`dirlock`) automatically prevents concurrent process conflicts with running daemons.
+Execute inline SQL statements or batch script files (`-f`) directly against a local data directory when the daemon is stopped. If a running daemon (`lionsql.pid`) is detected, access is blocked to prevent data corruption; connect to a running server via `psql -h 127.0.0.1 -p 5433 -U admin -d lionsql`, `sqlcmd`, or Web Studio (`http://127.0.0.1:8090/_/`).
 
 | Option / Flag | Aliases | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `cli` / `-i` | `--interactive`, `-shell` | `false` | Start interactive SQL/T-SQL REPL shell (`exit`, `quit`, `.exit` to quit) |
-| `-e "<sql>"` | `--execute`, `sql "<sql>"` | `""` | Execute inline SQL/T-SQL statement headlessly and format tabular output |
-| `-f <path>` | `--file` | `""` | Read and execute a `.sql` batch script file sequentially (`GO` batch separator supported) |
+| `"<sql>"` | - | `""` | Execute inline SQL/T-SQL statement headlessly and format tabular output |
+| `-f <path>` | `--file` | `""` | Read and execute a `.sql` batch script file |
 | `-dir <path>` | `-data`, `-data-dir` | `data` | Target database data directory path |
 | `-engine <type>` | `--engine` | `wiredtiger` | Storage engine backend (`wiredtiger` or `memory`) |
 | `-disk <type>` | `--disk` | Platform default | Low-level disk persistence backend (`wiredtiger` or `compact`) |
 | `-memory <mode>` | `--memory` | `compact` | In-memory tuple layout mode (`compact` recommended) |
 
 ```bash
-# 1. Interactive REPL Shell (multi-line input, execute with semicolon (;) or GO)
-./bin/lionsql cli -dir=./data
-./bin/lionsql -i -engine=memory -dir=./data
+# 1. Offline Inline Query Execution
+./bin/lionsql sql "SELECT 1 + 1 AS result, @@VERSION AS version;"
+./bin/lionsql sql -dir=./data "CREATE TABLE items (id INT PRIMARY KEY, name VARCHAR(50)); INSERT INTO items VALUES (1, 'LionSQL'); SELECT * FROM items;"
 
-# 2. Headless Inline Query Execution (CI/CD and script automation)
-./bin/lionsql -e "SELECT 1 + 1 AS result, @@VERSION AS version;"
-./bin/lionsql cli -dir=./data -e "CREATE TABLE items (id INT PRIMARY KEY, name VARCHAR(50)); INSERT INTO items VALUES (1, 'LionSQL'); SELECT * FROM items;"
-
-# 3. Batch SQL Script File Execution
-./bin/lionsql -f ./scripts/demo_seed.sql
-./bin/lionsql cli -dir=./data -f ./migrations/init_schema.sql
+# 2. Batch SQL Script File Execution
+./bin/lionsql sql -dir=./data -f ./migrations/init_schema.sql
 ```
 
 ### Declarative Schema Migrations CLI (`lionsql migrate`)
@@ -518,6 +535,10 @@ Execute interactive REPL sessions, inline SQL queries (`-e`), and batch script f
 
 # Online live backup download via curl while server is running
 curl -OJ http://127.0.0.1:8090/api/backup
+
+# Export full database schema as SQL DDL (offline CLI / online HTTP API)
+./bin/lionsql schema schema.sql -dir=data
+curl -s http://127.0.0.1:8090/api/schema -o schema.sql
 
 # Online restore via HTTP POST multipart upload
 curl -X POST -F "backup=@/backups/lionsql-snapshot.tar.gz" http://127.0.0.1:8090/api/restore
@@ -567,7 +588,7 @@ Step-by-step zero-modification deployment and integration guides for 10 producti
 
 ### Backend-as-a-Service (BaaS) & Developer APIs
 - **[Official Web SDK & HTML Embedding Guide](doc/WEB_SDK.md)**: Universal zero-dependency client library and HTML embedding patterns for Web, Node.js, Bun, and Deno.
-- **[Auto-Generated RESTful CRUD API](doc/REST_API_RECORDS_GUIDE.md)**: Zero-code `/api/records/:table` endpoints with rich boolean filter expressions.
+- **[Auto-Generated RESTful CRUD API](doc/REST_API_RECORDS_GUIDE.md)**: Zero-code `/api/tables/:table/records` endpoints with rich boolean filter expressions.
 - **[Webhooks & Row-Level Security (RLS)](doc/WEBHOOKS_AND_RLS.md)**: Non-blocking mutation webhooks with HMAC signatures and declarative `@auth` access rules.
 - **[Cron Jobs Scheduler & SMTP Mailer](doc/CRON_AND_MAILER.md)**: Embedded 5-field cron automation and transactional HTML email dispatching.
 - **[HTTP REST API & Realtime SSE Specification](doc/REST_API_REFERENCE.md)**: OpenAPI-style endpoint documentation and JavaScript EventSource examples.

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/logshed/logshed"><img src="https://img.shields.io/badge/version-1.4.1-blue?style=flat-square" alt="Version 1.4.1"></a>
+  <a href="https://github.com/logshed/logshed"><img src="https://img.shields.io/badge/version-1.5.1-blue?style=flat-square" alt="Version 1.5.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square" alt="MIT License"></a>
   <a href="https://github.com/logshed/logshed/pkgs/container/logshed"><img src="https://img.shields.io/badge/container-ghcr.io-blue?logo=docker&logoColor=white&style=flat-square" alt="GHCR Container"></a>
   <a href="#system-requirements"><img src="https://img.shields.io/badge/arch-amd64%20%7C%20arm64-blueviolet?style=flat-square" alt="Multi-Arch Support"></a>
@@ -29,7 +29,7 @@
 
 - [Overview](#overview)
 - [What LogShed Solves](#what-logshed-solves)
-- [New in 1.4.0](#new-in-140)
+- [New in 1.5.0](#new-in-150)
 - [Quick Start](#quick-start)
   - [Docker Compose (Recommended)](#docker-compose-recommended)
   - [Docker Run](#docker-run)
@@ -51,7 +51,7 @@
 
 Most logging stacks (Grafana Loki, Graylog, or ELK) are built for large production clusters. Running them means deploying and maintaining separate collectors, indexers, databases, and dashboards - a lot of overhead just to read logs from a router, a NAS, a couple of virtual machines, and your Docker containers.
 
-LogShed gives you a central place for your homelab logs in a **single container** using about 240 MB of RAM. Start it with Docker Compose, set an admin password, and your local container logs start streaming right away. Point your router or NAS at port `1514` for syslog, and everything lands in one searchable web console backed by local SQLite storage.
+LogShed gives you a central place for your homelab logs in a **single container** using about 300 MB of RAM. Start it with Docker Compose, set an admin password, and your local container logs start streaming right away. Point your router or NAS at port `1514` for syslog, and everything lands in one searchable web console backed by local SQLite storage.
 
 > [!NOTE]
 > LogShed is built for home networks and personal servers, not multi-tenant businesses or high-volume enterprise infrastructure.
@@ -60,27 +60,30 @@ LogShed gives you a central place for your homelab logs in a **single container*
 
 ## What LogShed Solves
 
-- **All your homelab logs in one place**: A built-in syslog server (UDP and TCP on port `1514`) receives logs from firewalls, routers, NAS appliances, and hypervisors (OPNsense, pfSense, UniFi, Synology, TrueNAS, Proxmox). LogShed also tails Docker containers on the local machine and on remote Docker hosts, and accepts logs over HTTP (`POST /api/v1/ingest`) from scripts, Vector, or Fluent Bit.
+- **All your homelab logs in one place**: A built-in syslog server (UDP and TCP on port `1514`, over IPv4 and IPv6) receives logs from firewalls, routers, NAS appliances, and hypervisors (OPNsense, pfSense, UniFi, Synology, TrueNAS, Proxmox). LogShed also tails Docker containers on the local machine and on remote Docker hosts, and accepts logs over HTTP (`POST /api/v1/ingest`) from scripts, Vector, or Fluent Bit.
 - **Readable device and app names**: Map syslog IP addresses to friendly names and notes in the Sources hub. Container names automatically use their `logshed.alias` or `logshed.name` label, or their Docker Compose service name.
 - **Live streaming and fast search**: Watch logs arrive in real time or search across hundreds of thousands of stored records in milliseconds. Filter by host, application, severity, and relative time (`15m`, `24h`, `today`), pin saved views to the toolbar, and inspect the lines immediately before and after any log entry.
 - **Drop repetitive noise before it hits disk**: Homelab services produce plenty of cron chatter, health checks, and debug spam. Ingestion drop rules discard matching lines in memory before they are stored. Create a drop rule in one click from any log line or enable a built-in preset.
-- **Alerts, rate-spike detection, and daily digests**: Trigger alerts on error thresholds, specific patterns, or sudden log storms (identifying which service, host, and message caused the spike). Jump straight from an alert to the surrounding logs in the console, and send notifications to 100+ services via Apprise (Discord, Telegram, Pushover, Gotify, ntfy, Slack, email, and webhooks). An optional daily digest sends a 24-hour summary of errors, noisy services, and storage use.
-- **Planned maintenance without alert fatigue**: Silence notifications - or drop incoming error logs altogether - during backups and server upgrades. Start maintenance windows on demand, on a recurring schedule, or automatically from Home Assistant, the REST API, or MCP.
-- **Optional AI error explanations**: Off by default until you add a provider. Connect Google Gemini, OpenAI, Anthropic Claude, OpenRouter (each model's price and context size shown in a searchable list), or any OpenAI-compatible endpoint (including Ollama, LM Studio, or Groq). Select a stack trace or failure to get a plain-English explanation and suggested fix commands, then ask follow-up questions on the same logs. Common secrets (passwords, API keys, tokens, private keys) are masked before prompts leave your server, and on-demand checks show you the exact prompt before sending.
+- **Alerts, rate-spike detection, quiet sources and daily digests**: Trigger alerts on error thresholds, specific patterns, or sudden log storms (identifying which service, host, and message caused the spike), and when a host or app stops sending logs. Jump straight from an alert to the surrounding logs in the console, and send notifications to 100+ services via Apprise (Discord, Telegram, Pushover, Gotify, ntfy, Slack, email, and webhooks). An optional daily digest sends a 24-hour summary of errors, noisy services, and storage use.
+- **Planned maintenance without alert fatigue**: Silence notifications during backups and server upgrades. Start maintenance windows on demand, on a recurring schedule, or automatically from Home Assistant, the REST API, or MCP.
+- **Optional AI error explanations**: Off by default until you add a provider. Connect Google Gemini, OpenAI, Anthropic Claude, OpenRouter, or any OpenAI-compatible endpoint (including Ollama, LM Studio, or Groq). Select a stack trace or failure to get a plain-English explanation and suggested fix commands, then ask follow-up questions on the same logs. Common secrets (passwords, API keys, tokens, private keys) are masked before prompts leave your server, and on-demand checks show you the exact prompt before sending.
 - **Predictable disk use and privacy**: Retention is 14 days by default, with a preview of what will be deleted before you lower it, and targeted deletion for noisy apps; retention deletes each expired day's file, so its disk space comes back at once. LogShed sends no telemetry; its only built-in outbound request is an optional release check against ghcr.io that you can turn off in Settings.
 
 ---
 
-## New in 1.4.0
+## New in 1.5.0
 
-- **Logs in one file per day**: Logs take a little over half the disk space they did, retention deletes a whole day's file so the space comes back at once (no Compact needed), and searches and counts over many days are much faster.
-- **Safer upgrades**: Every upgrade that changes the database backs it up first and shows its progress in the web interface. If it cannot finish, LogShed waits in recovery mode instead of exiting. Make, download and delete backups on the Storage page, and put one back with the `restore` command. (The backup made before the 1.4.0 upgrade leaves out the stored logs: to go back to 1.3.x with your logs, copy `/data` yourself first.)
-- **A Console for busy networks**: A log volume chart you can click to zoom in, logs downloaded as CSV or NDJSON, JSON logs shown as a tree, resizable columns, and a live view that keeps up during a log flood.
-- **Sharper alert rules and maintenance**: Limit an alert rule to some hosts, choose regex or plain text, check a rule against the last 24 hours before saving it, and start targeted or error-dropping maintenance from the web interface.
-- **Sources at a glance**: When each host alias and Docker host last sent a log, the five busiest hosts and apps on the Storage page, and devices that name themselves marked as self-reported.
-- **Settings and AI**: Export and import the whole configuration (secrets under a password you choose), Settings saves only what you changed, and OpenRouter joins the AI providers, with a searchable model list showing each model's price.
-- **Security**: Signing out ends every session, cookies and stored secrets use separate keys, a proxy on loopback is trusted only when listed, and LogShed refuses to run as root.
-- **Home Assistant**: Integration 1.1.0 adds the longest silent source, the last backup and the server's status.
+- **Alerts when a source goes quiet**: A Quiet Source rule tells you when a host alias, Docker host, address or app sends no logs for a window you choose, from 5 minutes to 7 days.
+- **Sharper alert rules**: Count matches together, per host, per app, or per host and app, each with its own window and cooldown; send a rule's firings to History only, with no notification; and retry a failed AI analysis from History with another provider or model.
+- **Syslog over IPv6**: The listener takes UDP and TCP over IPv6 as well as IPv4, on the same port.
+- **Scheduled backups**: Back up the database daily or weekly and keep the last 1 to 30 (stored logs only if you tick **Include stored logs**). The upgrade to 1.5.0 backs up your settings, rules and history first.
+- **One model per AI provider**: Fallback models and the thinking level are gone, so each analysis uses the model you chose for its provider.
+- **Maintenance and Storage, simplified**: Maintenance no longer drops error logs (it silences alerts), and the Purge Now and Compact Database buttons are gone because retention and compaction run by themselves.
+- **Console and keyboard**: A Skip to log list link, `/` to focus the search, a note when a query is searched as plain words, and the alias of the local Docker host shows when a container last logged.
+- **Security**: Outbound addresses are checked when you save them, notifications do not follow redirects, and regular expressions are no longer refused for complexity (they time out instead).
+- **Home Assistant**: Integration 1.2.0 adds a Quiet Sources sensor (it needs LogShed 1.5.0).
+
+Moving up from 1.3.x? The 1.4.0 changes (logs in one file per day, the log volume chart, downloads, Sources at a glance, export and import of the configuration) are in the [changelog](CHANGELOG.md#140---2026-11-30).
 
 See the [changelog](CHANGELOG.md) for the full list of changes and [upgrade notes](CHANGELOG.md#upgrade-notes).
 
@@ -89,7 +92,7 @@ See the [changelog](CHANGELOG.md) for the full list of changes and [upgrade note
 ## Quick Start
 
 > [!IMPORTANT]
-> **Updating from 1.3.x?** The first start of 1.4.0 backs up the database (without the stored logs), then upgrades its schema and stores new logs in one file per day, and every browser signs in again once. If you back up `/data` with your own script, copy every file in it. See the [upgrade notes](CHANGELOG.md#upgrade-notes) before updating, in particular going back to 1.3.x, `PUID`/`PGID` of `0`, and proxies on loopback.
+> **Updating from 1.3.x?** The first start of 1.4.0 backs up the database (without the stored logs), then upgrades its schema and stores new logs in one file per day, and every browser signs in again once. If you back up `/data` with your own script, copy every file in it. See the [upgrade notes](CHANGELOG.md#upgrade-notes-1) before updating, in particular going back to 1.3.x, `PUID`/`PGID` of `0`, and proxies on loopback.
 
 ### Docker Compose (Recommended)
 
@@ -124,7 +127,7 @@ Start the container:
 docker compose up -d
 ```
 
-To pin a specific release instead of following `latest`, use a version tag such as `ghcr.io/logshed/logshed:1.4.1`.
+To pin a specific release instead of following `latest`, use a version tag such as `ghcr.io/logshed/logshed:1.5.1`.
 
 If you prefer not to mount `/var/run/docker.sock` directly, you can point `DOCKER_HOST` at a socket proxy such as `tecnativa/docker-socket-proxy` (with `CONTAINERS=1`). See [Docker Log Tailing](docs/CONFIGURATION.md#docker-log-tailing) for details. Additional Docker hosts can be added in the web UI under **Settings > Sources**.
 
@@ -178,7 +181,7 @@ The [LogShed integration for Home Assistant](https://github.com/logshed/homeassi
 - **Sensors** for ingestion rate, error counts (1h, 24h, and by severity), database size, disk usage, alert state, and active maintenance.
 - **Source and server health** (integration 1.1.0 with LogShed 1.4.0): when the longest-silent configured source last sent a log, the newest backup, and whether LogShed is running, upgrading its database or waiting in recovery.
 - **Maintenance switch and actions** (`logshed.enable_maintenance` and `logshed.disable_maintenance`) so backup or update automations can silence alerts automatically.
-- **Database maintenance buttons** (Prune and Vacuum) and an **update entity** for new LogShed releases.
+- An **update entity** for new LogShed releases, and the **Prune** and **Vacuum** buttons (deprecated in integration 1.2.0 and off for new installs: LogShed 1.5.0 prunes and compacts on its own).
 
 Create a token using the **Home Assistant** preset in **Settings > API & MCP Access** to connect. Requires Home Assistant 2024.12.0+ and LogShed 1.3.0+.
 
@@ -197,14 +200,14 @@ Create a token using the **Home Assistant** preset in **Settings > API & MCP Acc
 | <a href="assets/logshed-ai-redaction.png"><img src="assets/logshed-ai-redaction.png" width="450" alt="AI prompt preview with a password and a token shown as REDACTED"/></a> | <a href="assets/logshed-ai-analysis.png"><img src="assets/logshed-ai-analysis.png" width="450" alt="AI diagnosis with fix commands and a follow-up question"/></a> |
 | *Check the exact prompt before it is sent: passwords and tokens already read `[REDACTED]`* | *Root cause and fix commands from the model you choose, then follow-up questions on the same logs* |
 | **Alert Rules** | **Maintenance Windows** |
-| <a href="assets/logshed-alert-rules.png"><img src="assets/logshed-alert-rules.png" width="450" alt="Alert rules list with threshold and pattern rules"/></a> | <a href="assets/logshed-maintenance.png"><img src="assets/logshed-maintenance.png" width="450" alt="Two active maintenance sessions, one limited to a single host, and the recurring schedules"/></a> |
-| *Threshold and pattern rules with AI enrichment, firing counts and drag-and-drop ordering* | *Overlapping sessions from the web console, Home Assistant, the API or MCP, for every source or one host or app, plus recurring schedules* |
+| <a href="assets/logshed-alert-rules.png"><img src="assets/logshed-alert-rules.png" width="450" alt="Alert rules list with threshold, pattern and rate rules"/></a> | <a href="assets/logshed-maintenance.png"><img src="assets/logshed-maintenance.png" width="450" alt="Two active maintenance sessions, one limited to a single host, and the recurring schedules"/></a> |
+| *Threshold, pattern and rate rules with AI enrichment, firing counts and drag-and-drop ordering* | *Overlapping sessions from the web console, Home Assistant, the API or MCP, for every source or one host or app, plus recurring schedules* |
 | **Home Assistant** | **Mobile Console** |
 | <a href="assets/logshed-ha-dashboard.png"><img src="assets/logshed-ha-dashboard.png" height="467" alt="Home Assistant dashboard with LogShed sensors"/></a> | <a href="assets/logshed-mobile.png"><img src="assets/logshed-mobile.png" height="467" alt="Mobile console"/></a> |
 | *Error counts, alert state and a maintenance switch with the [LogShed Home Assistant integration](https://github.com/logshed/homeassistant-logshed)* | *Touch-friendly console for checking on things from a phone* |
 | **Storage & Retention** | **Drop Rules** |
-| <a href="assets/logshed-storage.png"><img src="assets/logshed-storage.png" width="450" alt="Storage page with the daily log files and their expiry dates, and two database backups"/></a> | <a href="assets/logshed-drop-rules.png"><img src="assets/logshed-drop-rules.png" width="450" alt="Drop rules with the number of logs each one has dropped"/></a> |
-| *One file per day of logs, deleted whole when it expires, and database backups before upgrades or on demand* | *Drop noisy lines before they are stored, with a count for each rule* |
+| <a href="assets/logshed-storage.png"><img src="assets/logshed-storage.png" width="450" alt="Storage page with the busiest sources, the retention policy, and two database backups"/></a> | <a href="assets/logshed-drop-rules.png"><img src="assets/logshed-drop-rules.png" width="450" alt="Drop rules with the number of logs each one has dropped"/></a> |
+| *The busiest sources, how long logs are kept, and database backups before upgrades, on demand or on a schedule* | *Drop noisy lines before they are stored, with a count for each rule* |
 
 ---
 
@@ -216,7 +219,7 @@ Step-by-step setup guides and references live in [`docs/`](docs/):
 |---|---|
 | [Forwarding Logs Guide](docs/SENDING_LOGS.md) | Syslog setup for OPNsense, Proxmox VE, Synology DSM, UniFi, pfSense, Home Assistant, Linux, and Docker, plus the [HTTP ingest API](docs/SENDING_LOGS.md#http-ingest-api) and [what the navbar health figures mean](docs/SENDING_LOGS.md#reading-the-navbar-health-figures) |
 | [Configuration Reference](docs/CONFIGURATION.md) | Environment variables, Docker socket proxy setup, and storage paths |
-| [Rules Guide](docs/RULES_GUIDE.md) | Threshold, pattern, and rate-spike alert rules, plus ingestion drop rules |
+| [Rules Guide](docs/RULES_GUIDE.md) | Threshold, pattern, rate-spike and quiet-source alert rules, plus ingestion drop rules |
 | [Model Context Protocol (MCP) Guide](docs/MCP_GUIDE.md) | Connect Claude Desktop, Cursor, Windsurf, or Antigravity to query logs and manage maintenance |
 | [API Token Scopes Guide](docs/API_SCOPES.md) | Token presets, scopes, and permissions for the `/api/v1` REST API |
 | [Home Assistant Integration](https://github.com/logshed/homeassistant-logshed) | Marketplace (or HACS) installation, entities, actions, and automation examples |
@@ -246,7 +249,7 @@ Measured on LogShed 1.4.0 development builds, running on one core (two threads) 
 | **Retention** | A day of 1.7 million logs deleted in 0.35 s, with its disk space back at once |
 | **Upgrade to 1.4.0** | A 50-million-log database upgraded in about 8 s |
 | **Disk** | About 52 MB per 100,000 real homelab logs, full-text search index included |
-| **Memory** | About 240 MB |
+| **Memory** | About 300 MB, as Unraid shows it for LogShed 1.5.0 on a homelab's real logs (file cache included) |
 
 The load tests sent from another machine on the same network. The 50-million-log figures use generated logs; the disk figure comes from a copy of a real homelab's logs. Searches over 50 million logs are the median of three warm runs. 10,000 logs per second is close to the most one core stores, so it is the rate that was tested, not a limit with room to spare.
 

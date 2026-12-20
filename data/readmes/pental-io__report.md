@@ -52,7 +52,7 @@ irm https://pental.io/report/install.ps1 | iex
 
 On Windows 10 version 22H2 or Windows 11 version 23H2 or later, 64-bit, with virtualisation turned on in the computer's firmware (the installer says so, and how, if it is off). Docker Desktop does not run on Windows Server: use a Linux server there.
 
-The installer checks Docker, downloads the latest release, makes your settings with new secrets, and starts Pental Report beside its own PostgreSQL. Then it opens your browser on the first-run page with the setup code already filled in: you name your firm and make the first administrator account, and you are in. Your logo, colours and theme are in Settings, Branding. It finishes like this:
+The installer checks Docker, downloads the latest release, makes your settings with new secrets, and starts Pental Report beside its own PostgreSQL (where another program has its port, a new install moves to the next free one, and where it cannot start it says why, with the last of what Docker said). Then it opens your browser on the first-run page with the setup code already filled in: you name your firm and make the first administrator account, and you are in. Your logo, colours and theme are in Settings, Branding. It finishes like this:
 
 ```text
   ╭────────────────────────────────────────────────────────────
@@ -383,7 +383,7 @@ Pental counts installs and running copies of Pental Report, to know how many use
 [Pental](https://pental.io) is all of Pental Report, and what it takes to sell pentesting as a service, under your brand:
 
 - **Pentest as a service.** Clients sign in to a portal on your own domain to read their findings, ask for retests and comment on the engagement, during it and long after it.
-- **Live reporting.** Show a finding to the client the day you confirm it, marked as a draft until it is written up, and nothing unfinished goes into the report.
+- **Live reporting.** Show a finding to the client the day you confirm it, marked as a draft until it is written up, and nothing unfinished goes into the report your client is given.
 - **QA before anything goes out.** One review queue, your own checklist, comments and suggested edits on the words themselves, and an optional AI reviewer.
 - **Credentials.** Clients send their test credentials encrypted, for your lead tester to view once, and are reminded by email before an authenticated test starts while theirs are still outstanding.
 - **And the rest.** Attestation letters, findings pushed to your clients' Jira, ServiceNow and other trackers with their state read back, and scanner output imported as findings.

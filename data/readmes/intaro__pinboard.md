@@ -7,7 +7,7 @@
 [![Docker Pulls](https://img.shields.io/docker/pulls/xolegator/pinboard?logo=docker&logoColor=white)](https://hub.docker.com/r/xolegator/pinboard)
 [![Docker Image Size](https://img.shields.io/docker/image-size/xolegator/pinboard/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/xolegator/pinboard)
 [![PHP](https://img.shields.io/badge/PHP-8.4%20%E2%80%93%208.6-777BB4?logo=php&logoColor=white)](composer.json)
-[![Symfony](https://img.shields.io/badge/Symfony-8.0-000000?logo=symfony&logoColor=white)](https://symfony.com)
+[![Symfony](https://img.shields.io/badge/Symfony-8.2-000000?logo=symfony&logoColor=white)](https://symfony.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 A web admin panel for **Pinba** — a MySQL storage engine that collects real-time performance statistics from PHP applications.
@@ -98,7 +98,7 @@ The database image bundles the [XOlegator/pinba_engine](https://github.com/XOleg
 
 For local development without Docker.
 
-**Requirements:** PHP ≥ 8.4, MySQL 8.x with `pinba_engine` plugin, Node.js 24 (`.nvmrc`), pnpm via corepack (`corepack enable` — the exact version comes from `packageManager` in `package.json`).
+**Requirements:** PHP ≥ 8.4, MySQL 8.x with `pinba_engine` plugin, Node.js 26 (`.nvmrc`), and pnpm at the version pinned in `package.json` (`npm install --global "$(node -p 'require("./package.json").packageManager')"`).
 
 ```bash
 # PHP dependencies

@@ -1,0 +1,189 @@
+<p align="center">
+  <img src="./assets/logo-mark-dark.svg" width="72" alt="crag">
+</p>
+
+<h1 align="center">crag</h1>
+
+<p align="center"><b>Your AI agents forget. crag doesn't.</b></p>
+
+<p align="center">
+One memory shared by every coding agent on your machine: Claude Code, Codex, Cursor,<br>
+Gemini CLI, Copilot, Kiro, Devin, Qwen Code, Factory Droid, OpenCode and Grok.<br>
+Open a new session, say "continue", and the agent already knows where you left off.
+</p>
+
+<p align="center">
+  <a href="https://crag.sh">Website</a> &nbsp;·&nbsp;
+  <a href="#install">Install</a> &nbsp;·&nbsp;
+  <a href="#results">Results</a> &nbsp;·&nbsp;
+  <a href="./bench">Run the tests yourself</a>
+</p>
+
+<p align="center">
+  <a href="./assets/demo.mp4"><img src="./assets/demo.gif" width="100%" alt="One preference told to Claude Code once; Codex and Gemini CLI already know it in their next sessions."></a>
+</p>
+
+<br>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/results-dark.svg">
+    <img src="./assets/results-light.svg" width="760" alt="After a break, how often the agent already knew where you left off: crag 51%, Mem0 34%, Letta 24%, LangMem 21%, agentmemory 21%, no memory 13%.">
+  </picture>
+</p>
+
+<p align="center"><sub>We replayed 72 days of real coding work into every memory. Then we checked 270 times whether the agent knew where you left off after a break. A judge graded each answer without knowing which memory gave it. Dashed bars are estimates. <a href="#results">How it was run.</a></sub></p>
+
+## Install
+
+```bash
+curl -fsSL https://crag.sh/install.sh | sh     # macOS, Linux
+irm https://crag.sh/install.ps1 | iex          # Windows
+```
+
+crag finds the agents on your machine, connects each one and runs in the
+background. Then just work. `crag uninstall` removes it and leaves your memory
+file where it is.
+
+To connect or detach only some agents, name them: `crag init --agent opencode`,
+`crag uninstall --agent cursor,kiro`. Every other agent is left as it is.
+`crag agents` lists the names.
+
+crag sends anonymous usage counts: hook speed, errors, how many notes reached
+your agents. Never prompts, notes, code, file or project names, or anything
+that identifies you. `crag telemetry show` prints exactly what is sent, and
+`crag telemetry off` turns it off.
+
+An account is optional. `crag login` links the machine to a free crag.sh
+account, whose page shows how crag is doing for you on each machine and when an
+update is out. Your notes stay on the machine.
+
+## What it does
+
+- **Picks up where you left off.** crag keeps what every session saw and said.
+  The first prompt of a new session gets where the last one stopped: your last
+  words, what the agent was doing, and the notes that matter. No saving needed.
+- **Every agent shares it.** A note Claude Code saves is there for Codex,
+  Cursor and the rest, in every project, with the nearest project first.
+- **It arrives before the agent asks.** crag runs in each agent's own hooks and
+  puts what matters next to your prompt, and next to a file when the agent
+  opens one another session changed.
+- **The newest note wins.** An agent names what a note is about, such as
+  `deploy.port`. Save a new note on the same subject and every agent gets the
+  new value, with the old one shown under it, dated.
+- **Stored on your machine, no paid AI calls to remember.** One binary, one SQLite file,
+  local search by words and meaning. Remembering costs nothing per note.
+
+## Works with
+
+| | Notes with your prompt | Notes when a file opens | Save and recall |
+|---|:---:|:---:|:---:|
+| Claude Code | ✓ | ✓ | ✓ |
+| Codex | ✓ | ✓ | ✓ |
+| Gemini CLI | ✓ | ✓ | ✓ |
+| Kiro | ✓ | ✓ | ✓ |
+| Devin (Windsurf) | ✓ | ✓ | ✓ |
+| Qwen Code | ✓ | ✓ | ✓ |
+| Factory Droid | ✓ | ✓ | ✓ |
+| OpenCode (1.x, 2.x, desktop app) | ✓ | ✓ | ✓ |
+| GitHub Copilot | | ✓ | ✓ |
+| Grok Build | | ✓ | ✓ |
+| Cursor | | | ✓ |
+
+## Results
+
+### Real coding work, graded blind
+
+We replayed 72 days of one developer's real Claude Code sessions (46,463 prompts,
+tool calls and replies) into each memory through its own intake: its own hooks
+or its own add call, unchanged. We picked 270 times the developer came back to
+work after a break, and stopped the replay just before each one, so no memory
+could see ahead.
+
+Each time, the same model (Claude Haiku 5.5) wrote the agent's first reply
+from each memory's context, and once with no memory. A judge (Claude Sonnet
+5.5) saw the replies shuffled and unlabelled and scored each against what
+really happened next.
+
+| | Knew where you left off | Got the facts wrong | Paid to remember |
+|---|---:|---:|---:|
+| **crag** | **51%** | 14% | **$0** |
+| crag, day one (no saved notes) | 46% | 7% | $0 |
+| Mem0 | 34% | 31% | $12.18 |
+| Letta | 24% | 43% | $0 |
+| LangMem | 21% | 41% | $4.31 |
+| agentmemory (169 of 270, stopped for time) | 21% | 20% | $0 |
+| No memory | 13% | 10% | |
+
+Head to head on the same question, crag's reply was graded higher than Mem0's
+129 times and lower 68 times. Against Letta it was 150 to 42, LangMem 147 to
+50, agentmemory 80 to 29 and no memory 129 to 51 (sign test p < 0.0001 for
+each). The order holds when the judge never sees the real agent's reply (that
+reply was written with crag running), on the questions that need memory, and
+on the busiest days.
+
+claude-mem (stopped for cost after 17 of the 270, about $90 projected), Zep and
+ai-memory (too costly to run here, scored in an earlier test) are estimated:
+about 29%, 27% and 36%. Supermemory's self-hosted server never processed the
+history.
+
+### Standard tests
+
+| | crag | Published, for comparison |
+|---|---:|---|
+| LongMemEval, 500 questions | 82.8% (OmniMemEval grader, as MemOS used) | MemOS 89, cachly 90, Zep 80, Letta 78, Supermemory 66, Mem0 56 |
+| LoCoMo | 84.8% | Letta 74, Mem0 68, Zep 66, LangMem 58 (Mem0 paper); whole chat pasted in 84.5 |
+| BEAM 100K, OmniMemEval's judge | 71.5 | Mem0 70.4, Zep 68.7, MemOS 66.9 on the same judge |
+| Memstate's own benchmark | 91.2 | Memstate 84.4 |
+| Search, right note in the top 20 of 233 real prompts | 55.7% | agentmemory 35.6%, ai-memory 33.0%, Zep 22.6%, Mem0 21.5% |
+
+Published scores use each project's own setup and judge; some tools now
+self-report over 90% on LoCoMo. Every script, and how each rival was set up,
+is in [`bench/`](./bench). Every number above is in
+[`bench/ab/results.json`](./bench/ab/results.json).
+
+### Run it on your own sessions
+
+The blind test runs on your own Claude Code history: see
+[`bench/ab`](./bench/ab). Your transcripts stay on your machine; only the
+answering and grading calls go to the model you choose.
+
+<details>
+<summary><b>For developers</b></summary>
+
+<br>
+
+**The two tools an agent gets:**
+
+- `save(story, headline, subject, files?, refs?, project?)` keeps one note.
+  `headline` is one line saying what it decides; `subject` is a short stable
+  key, and the newest note on a subject is its current value. `files` are
+  paths from the repository root; crag says later what git did to each.
+  `refs` declares that a note replaces or builds on another. A save is refused
+  only for a missing or malformed field.
+- `recall(query?, source_id?, project?, limit?)` searches every project's
+  notes and everything sessions saw, nearest folder first. `source_id` opens
+  one note whole.
+
+```text
+crag init | uninstall          set up or remove crag on this machine
+  [--agent <name>]...          only for the agents named, e.g. --agent opencode
+crag agents                    every agent crag supports and what it gets
+crag status                    what the memory holds
+crag login | logout | whoami   link this machine to a crag.sh account (optional)
+crag connect <agent>           print the config for one agent
+crag index                     embed every note now, at idle priority
+crag daemon | mcp | hook       what the agent attachments run
+```
+
+Rust, one binary, local semantic search with bge-small. Release binaries are
+signed (Sigstore) and carry build attestations. The gate every change passes is
+in [`CONTRIBUTING.md`](./CONTRIBUTING.md); the layout is in
+[`AGENTS.md`](./AGENTS.md); what crag keeps and how it is protected is in
+[`SECURITY.md`](./SECURITY.md).
+
+</details>
+
+---
+
+<p align="center">Fair Source (<a href="./LICENSE">FSL-1.1-ALv2</a>): free to use, read and modify, including at work. You can't sell it as a competing product. Each version becomes Apache 2.0 after two years.<br>Built by <a href="https://github.com/WhitehatD">Alexandru Cioc</a> · <a href="https://crag.sh">crag.sh</a></p>

@@ -1,185 +1,196 @@
-<h1 align="center">mori</h1>
+# mori
 
-<p align="center">custom marimo hosts and the clients that read them</p>
+mori is a local data workspace for people and coding agents who build and explore reactive documents. It serves multiple runtimes as hosts over the [marimo host protocol](https://github.com/marimo-team/marimo/blob/748136961df0b38703f1306b815d152c49d29582/protocols/host/spec.md), the wire protocol of the reactive Python notebook [marimo](https://marimo.io/), and opens their documents in linked browser views or headless agent tools. A document is what one notebook file holds, such as a `.py`, `.mori`, or `.sql` file, and the Notebook, Canvas, Graph, and other views each show the same document. The project is experimental.
 
-mori opens reactive notebooks in a browser, terminal, or agent through the [marimo host protocol](https://github.com/marimo-team/marimo/blob/49d0df8d0d8a258c262a2766ce7f9ec77a68a55c/protocols/host/spec.md). Open a notebook once and inspect its cells, dependencies, runs, and variables in linked views. Hosts can expose editing, execution, and inputs for their own runtimes. The project is experimental.
+![Canvas view of the coffee.mori composite document showing DuckDB, JavaScript, Malloy, Lua, Markdown, and linked-document cells running live with dependency edges flowing into a stacked bar chart](docs/images/canvas.png)
 
 ## Getting started
 
-Install [Bun](https://bun.sh/), which runs the workspace, and Git. The SQLite worker needs [Node.js 24.16 or later on the 24.x line, or Node.js 26 or newer](https://nodejs.org/download/release/v24.16.0/docs/api/sqlite.html#databaseserializedbname) on `PATH`.
+Install Git and [pixi](https://pixi.sh/latest/#installation), a cross-platform package manager. `pixi run` runs every command below with the tools that [pixi.toml](pixi.toml) pins and [pixi.lock](pixi.lock) resolves: [Bun](https://bun.sh/), the JavaScript runtime and workspace manager, Node.js for the [SQLite](https://sqlite.org/) embedded database worker, [uv](https://docs.astral.sh/uv/) to launch marimo, [Hurl](https://hurl.dev) for the HTTP documents, and [R](https://www.r-project.org/) with `ggplot2`, `dplyr`, and the other packages the R documents use. The first `pixi run` installs them into `.pixi` in the repository.
+
+Clone the repository, fetch the pinned marimo protocol packages, and build the web app:
 
 ```sh
 git clone https://github.com/peter-gy/mori.git
 cd mori
-bun setup
-bun run --cwd apps/@mori-web build
-demo_dir=$(mktemp -d)
-bun apps/@mori-cli/src/main.ts demo "$demo_dir" --port 0 --no-discovery --print-launch-link
+pixi run setup
+pixi run build-web
 ```
 
-Open the printed `web` link. The demo writes its examples to the temporary directory and serves them on loopback. `--no-discovery` keeps other locally discovered hosts out of the launcher. Keep the launch link private because it grants access to the demo hosts.
+Start the local demo in a temporary directory:
 
-Under **DuckDB + SQLite**, open **ecommerce_analytics.duckdb** and choose **Run notebook**. Its cells read three years of an online shop's orders, returns, and campaigns, and each query follows the parameters above it, such as `since` and `min_orders`. **city_bikes.duckdb** follows 100,000 bike-share trips through the day and the weather, and **research_graph.sqlite** ranks the topics, authors, and venues of an open research graph. Follow the [data workspace walkthrough](apps/@mori-web/README.md#query-the-demo-data) to add a query, filter and export its results, turn a filter into SQL, or start a scratch notebook. Use [Inputs](apps/@mori-web/README.md#use-inputs) to change the forecast in **pricing.js**, the orbit in **orbits.js**, and the rule in **automata.js** while they run. Under **Lua**, run **physics.lua** and drag `gravity` under **Inputs**: the balls replay their fall under the new gravity while the cell's source stays as it is. Under **Composite**, run **rides.mori** and drag `hour` and `rain`: DuckDB picks the matching day from the linked bike trips and Lua replays that hour's rides on a map. In **fireflies.mori**, JavaScript integrates coupled oscillators and Lua draws the meadow. Drag `coupling` past the value the sweep marks and the flashes lock together. Under **Malloy**, run **shop.malloynb**: it imports `models/orders.malloy`, which builds on `models/catalog.malloy`, and its queries follow the `region` and `min_orders` givens under **Inputs**. **coffee.mori** under **Composite** models a café's day in Malloy over a DuckDB menu and JavaScript orders, draws it in Lua, and links the shop's regulars.
+```sh
+pixi run demo "$(mktemp -d)" --port 0 --no-discovery --print-launch-link
+```
 
-`bun setup` fetches the marimo revision pinned in [package.json](package.json) and builds the protocol and client used by mori. `bun apps/@mori-cli/src/main.ts` runs the [mori CLI](apps/@mori-cli/README.md).
+The command seeds example databases and documents, starts local hosts on loopback, and prints their addresses with a private `web` launch link:
+
+```text
+mori demo
+
+  sql     http://127.0.0.1:<port>/api/marimo/v1
+  js      http://127.0.0.1:<port>/api/marimo/v1
+  lua     http://127.0.0.1:<port>/api/marimo/v1
+  malloy  http://127.0.0.1:<port>/api/marimo/v1
+  hurl    http://127.0.0.1:<port>/api/marimo/v1
+  r       http://127.0.0.1:<port>/api/marimo/v1
+  compose http://127.0.0.1:<port>/api/marimo/v1
+  python skipped, in its own host and in composite documents: pass --marimo <checkout> or set MARIMO_CHECKOUT
+  github  https://api.github.com, anonymous at 60 requests an hour
+
+  web    http://127.0.0.1:<port>/#key=<launch-key>
+
+Ctrl-C to stop
+```
+
+Open the printed `web` link in a browser to see the host launcher with the example documents. Open **coffee.mori** under **Composite**, choose **Run stale**, and switch the view picker to **Canvas** to inspect every cell's live output and cross-engine dependencies. Keep the launch link private because it grants access to the running hosts with your user privileges.
 
 ### Add Python
 
-Install [uv](https://docs.astral.sh/uv/), the Python package manager the demo runs marimo with, and restart the demo with the checkout that setup fetched.
+Pass the marimo checkout that setup fetched to the demo, which launches marimo through uv:
 
 ```sh
-bun apps/@mori-cli/src/main.ts demo "$demo_dir" --port 0 --no-discovery --print-launch-link --marimo ".cache/marimo/$(bun -p 'require("./package.json").marimo.revision')"
+pixi run demo "$(mktemp -d)" --port 0 --no-discovery --print-launch-link --marimo ".cache/marimo/$(pixi run bun -p 'require("./package.json").marimo.revision')"
 ```
 
-The demo now also serves marimo's own host with `queueing.py`, `carbon_budget.py`, and `docstrings.py`, and the composite host gains a Python engine. Open **members.mori** and choose **Run notebook**: DuckDB picks the invited customers, Python simulates the membership, and Lua draws the outlook as you drag `fee`. Then run **checkout.mori**, which links `members.mori`, `queueing.py`, and the shop's orders. Its Python cell asks for the hourly cost of a till under **Inputs**, and dragging `tills` replays the busiest hour. Open **conference.mori** last. It asks what next year's conference costs if part of it moves online, with a cell in every engine and a link to a notebook on every host. DuckDB finds the community in `research_graph.sqlite`, Python weighs its flights against the budget in `carbon_budget.py`, Malloy orders coffee for the breaks from the shop's model, JavaScript adds up the bill, and Lua draws the journeys. Drag `in_person` under **Inputs** and the map, the coffee order, and the bill follow within a few hundred milliseconds. Without `--marimo`, the notebook runs everything except its Python cells and the marimo link. The [composite guide](packages/@mori-compose/README.md#linked-notebooks) explains the links and their grants.
+The demo now also starts marimo's Python host and enables Python cells and links to Python documents in composite documents. Open **marimo.mori** under **Composite** and choose **Run document**: it fetches marimo's releases and the commits to its host protocol from GitHub, forecasts the next protocol change across DuckDB, Malloy, Python, JavaScript, and Lua, and links a document on every other host. The GitHub documents spend a few of the 60 requests an hour GitHub answers without a token, and set `GITHUB_TOKEN` before you start the demo to send a token instead, as the [CLI README](apps/@mori-cli/README.md#embedding) explains.
 
-Set `MARIMO_CHECKOUT` to build the vendored packages from a marimo checkout of your own. [AGENTS.md](AGENTS.md#local-marimo-checkout) describes that workflow.
+## What you can do
 
-## Choose an integration
+- **Mix engines in one dependency graph.** Serve [DuckDB](https://duckdb.org/) (an in-process analytical SQL database) and SQLite files, JavaScript workers, [Lua](https://www.lua.org/) (an embedded scripting language) states, [Malloy](https://www.malloydata.dev/) (a semantic modeling and query language that compiles to SQL), HTTP requests written for [Hurl](https://hurl.dev) (a command line HTTP client with a plain text format), [R](https://www.r-project.org/) statistical sessions with `ggplot2` charts, and Python documents. In a composite `.mori` document, `%%sql`, `%%js`, `%%lua`, `%%malloy`, `%%hurl`, `%%r`, `%%python`, and `%%link` cells share one graph and pass scalars and Apache Arrow tables across runtimes. Requests that change a server, such as a POST, run only when someone runs them.
+- **Inspect one document in linked views.** The web app shows a document in up to three side-by-side panes (`Notebook`, `Inputs`, `Results`, `Canvas`, `Database`, `Graph`, `Runs`, and `Variables`). Every pane follows the same live event stream and cell selection.
+- **Arrange cells on a canvas and compose frames.** Lay cells out in dependency layers, by engine lane, in document order, or freely by dragging. Group chosen cell outputs into named frames saved with the document.
+- **Query tables and drive live bindings.** Page, filter, sort, profile, and export retained results as CSV, TSV, JSON, or Parquet, turn table filters into SQL cells, or drag source parameters and live bindings while dependent cells rerun.
+- **Work alongside coding agents.** Agents attach to running documents through the host protocol, read host-declared guides, edit and run cells, configure canvas frames, and render any cell, frame, or canvas to PNG.
 
-| What you want to do                                                                           | Where it belongs                                                                                                                                                                                                |
-| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Publish an interactive explanation that a reader can use offline                              | Put the calculation and controls in the page itself, for example with [vangle](https://koaning.github.io/vangle/docs/javascript.html) reactive HTML. A static page needs no host.                               |
-| Show a running notebook in a different way                                                    | Register a [view](#add-a-view). The app supplies the same live notebook and selection to each pane.                                                                                                             |
-| Drive an existing notebook from a terminal or an agent                                        | Use a [protocol client](packages/@mori-clients/README.md). It can follow state, submit an edit and run its accepted revision.                                                                                   |
-| Let independent clients operate the same database, language runtime, or mixed-engine notebook | Provide a [host](#write-a-custom-host). Its backend evaluates or persists the notebook and the host publishes the accepted state. [@mori/lua](packages/@mori-lua/README.md) serves a language runtime this way. |
+## Terms
 
-## Add a view
+| Term        | Meaning                                                                                                                                                        |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| host        | A program that serves documents over the marimo host protocol, such as `mori serve js` or marimo itself.                                                       |
+| engine      | The implementation that evaluates a cell, such as DuckDB or SQLite for SQL. A composite document can use several engines.                                      |
+| document    | An ordered collection of cells a host serves, in memory or backed by a file. The host protocol and agent tools call it a notebook.                             |
+| cell        | One unit of code in a document.                                                                                                                                |
+| link        | A cell that imports names from another document.                                                                                                               |
+| runtime     | The session in which an engine runs cells and holds their values.                                                                                              |
+| run         | A request to evaluate cells or scratch code.                                                                                                                   |
+| execution   | One evaluation of a cell or scratch code within a run.                                                                                                         |
+| result      | A cell's latest execution and its output.                                                                                                                      |
+| output      | Text, media, or a table displayed by an execution.                                                                                                             |
+| table       | A result's rows, which clients page, filter, and sort through `data_query`.                                                                                    |
+| variable    | A name a cell binds. Its value has a revision.                                                                                                                 |
+| revision    | The execution that bound a value and how often it was updated since.                                                                                           |
+| outdated    | A result whose code or inputs changed since it ran.                                                                                                            |
+| stale       | A cell that needs a run because it never ran, its result is outdated, or its values are no longer live.                                                        |
+| manual cell | A cell that changes something outside the document, such as an HTTP POST. It runs only when someone names it, and Run stale leaves out the cells that read it. |
+| transfer    | A value one engine read from another, with its size and encoding.                                                                                              |
+| parameter   | A literal in a cell's code that a client can change.                                                                                                           |
+| binding     | A live value a running engine lets a client set.                                                                                                               |
+| prompt      | A waiting `input()` request.                                                                                                                                   |
+| workspace   | The web page that shows one document in up to three panes. Each pane shows a view.                                                                             |
 
-A view is an [Effect UI](https://github.com/Effect-TS/effect/tree/main/ai-docs/src/90_ui) component registered with `View.define` from [@mori/view](packages/@mori-view/README.md). It receives `View.Props`: the host's gateway id in `host`, the notebook's id in `notebook`, and the cell selected across panes in `selected`. It reads the notebook through the `Notebook.Live` query and changes the selection by emitting `View.Events.Selected`:
+## Run your own documents
 
-```ts
-import { Html } from "effect/ui/html";
-import { Schema } from "effect";
-import { AsyncResult } from "effect/reactivity";
-import * as Notebook from "@mori/view/Notebook";
-import * as Snapshot from "@mori/view/Snapshot";
-import * as View from "@mori/view/View";
-
-const StaleCount = Html.component({
-  name: "StaleCount",
-  props: View.Props,
-  model: Schema.Struct({}),
-  message: Schema.Never,
-  events: View.Events,
-  queries: {
-    notebook: { query: Notebook.Live, args: ({ props }) => View.target(props) },
-  },
-}).make({
-  init: () => ({}),
-  update: ($) => $.model,
-  view: (h) =>
-    AsyncResult.isSuccess(h.queries.notebook)
-      ? h.p(`${Snapshot.stale(h.queries.notebook.value).length} cells need a run`)
-      : h.p("Connecting…"),
-});
-
-export const staleCount = View.define({
-  id: "stale-count",
-  title: "Stale count",
-  description: "How many cells need a run.",
-  icon: "freshness",
-  component: StaleCount,
-});
-```
-
-Add `staleCount` to the `views` list in [main.ts](apps/@mori-web/src/main.ts), and every pane's view picker offers it for notebooks on any host. The [web app README](apps/@mori-web/README.md) describes the built-in views.
-
-## Write a custom host
-
-The [arithmetic example](examples/hosts/arithmetic.ts) serves an in-memory order. Run it in one terminal after setup.
+Start a host for your own files in one terminal, then open the web app in another. For example, serve the bundled composite examples:
 
 ```sh
-bun examples/hosts/arithmetic.ts
+pixi run mori serve compose examples/compose --port 0
 ```
 
-Build and start the web app in another terminal so it discovers the running host.
+```text
+mori serving the compose host
+
+  api    http://127.0.0.1:<port>/api/marimo/v1
+  record ~/.local/state/marimo/hosts-v1/<id>.json
+
+Open it with `mori web`. Ctrl-C to stop.
+```
+
+Then start the web gateway to discover running local hosts, including stock `marimo edit` sessions, and print a launch link:
 
 ```sh
-bun run --cwd apps/@mori-web build
-bun apps/@mori-cli/src/main.ts web --port 0 --print-launch-link
+pixi run mori web --port 0 --print-launch-link
 ```
 
-Open the printed link and choose **Order** on the arithmetic host. The cells define `price = 120`, `tax = price * 0.25`, and `total = price + tax`. Change the price to 200 and run it. The graph shows which cells read the price, and the notebook reports a tax of 50 and a total of 250.
+```text
+mori web
 
-The host provides a catalog and registers the order with a backend. The backend’s `analyze` hook reports the names and parents of each cell, and its `syntax` hook declares `price = 120` as a source parameter that Inputs can change. Its `runCells` evaluates the requested cells and their dependents, then reports each result to [core](packages/@mori-core/README.md). For example, after evaluating a cell the arithmetic backend reports its output and the name it bound:
+  web    http://127.0.0.1:<port>/#key=<launch-key>
 
-```ts
-const preview = String(value);
-const media = { mimetype: "text/plain", data: preview };
-yield * report(Backend.Event.OutputDisplayed({ executionId, media }));
-yield * report(Backend.Event.VariableBound({ executionId, name, preview }));
+Ctrl-C to stop
 ```
 
-Core owns run ordering, cell versions and event streams. `serveHost` mounts the protocol on loopback and publishes a discovery record for the lifetime of the listener. The [arithmetic host test](examples/hosts/arithmetic.test.ts) drives it with the stock marimo client.
+In the table below, `mori` stands for `pixi run mori` at the repository root.
 
-### Available hosts
+| Command                        | Serves                                                                     | Guide                                             |
+| ------------------------------ | -------------------------------------------------------------------------- | ------------------------------------------------- |
+| `mori serve sql <path>`        | DuckDB or SQLite databases, CSV, JSON, Parquet, or directories of sources  | [@mori/sql](packages/@mori-sql/README.md)         |
+| `mori serve js <dir>`          | Reactive JavaScript documents (`// @cell`) in a worker thread              | [@mori/js](packages/@mori-js/README.md)           |
+| `mori serve lua <dir>`         | Reactive Lua 5.4 documents (`-- @cell`) with live bindings and drawings    | [@mori/lua](packages/@mori-lua/README.md)         |
+| `mori serve malloy <dir>`      | Malloy documents (`.malloynb`) and models (`.malloy`) queried on DuckDB    | [@mori/malloy](packages/@mori-malloy/README.md)   |
+| `mori serve hurl <dir>`        | Hurl files (`# @cell`) as reactive HTTP requests with captures and asserts | [@mori/hurl](packages/@mori-hurl/README.md)       |
+| `mori serve r <dir>`           | Reactive R documents (`# @cell`) with live bindings, tables, and ggplot2   | [@mori/r](packages/@mori-r/README.md)             |
+| `mori serve compose <dir>`     | Composite `.mori` documents mixing engines and cross-document links        | [@mori/compose](packages/@mori-compose/README.md) |
+| `marimo edit <dir> --headless` | Python documents served by stock marimo                                    | [marimo](https://marimo.io/)                      |
 
-| Host                                      | Started with                   | A cell is                                                                                      |
-| ----------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------- |
-| SQL                                       | `mori serve sql <path>`        | a table, view, or query in a `.duckdb` or `.sqlite` file                                       |
-| JavaScript                                | `mori serve js <dir>`          | JavaScript evaluated reactively in a worker thread                                             |
-| [Lua](packages/@mori-lua/README.md)       | `mori serve lua <dir>`         | Lua evaluated reactively in a worker, with live inputs and animated drawings                   |
-| [Malloy](packages/@mori-malloy/README.md) | `mori serve malloy <dir>`      | a Malloy cell in a `.malloynb` notebook or a statement of a `.malloy` model, queried on DuckDB |
-| Composite                                 | `mori serve compose <dir>`     | a `%%sql`, `%%python`, `%%js`, `%%lua`, or `%%malloy` cell, and every engine shares one graph  |
-| marimo                                    | `marimo edit <dir> --headless` | a Python cell in stock marimo                                                                  |
-| [Your own](#write-a-custom-host)          | `serveHost(...)`               | whatever your backend evaluates, such as `total = price + tax`                                 |
+Run `mori hosts` to list active hosts and documents from a terminal. Pass `--grant <host:path>` to `mori serve compose` when a composite document links values from another local host. See the [CLI guide](apps/@mori-cli/README.md) for browser imports, joins, `mori query`, and credential flags.
 
-The composite host coordinates one document and run history across SQL, JavaScript, Lua, Malloy, and Python. Use it when a cell in one engine depends on results from another. To inspect independent notebooks side by side, open their existing hosts in `mori web`. [Composite notebooks and links](packages/@mori-compose/README.md)
+## Connect an agent
 
-## Workspaces
-
-| Workspace                                          | Role                                                                                                                       |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| [@mori/protocol](packages/@mori-protocol/)         | Host operation and stream schemas, mori's protocol features, the Effect client, and the OpenAPI document                   |
-| [@mori/core](packages/@mori-core/)                 | The protocol engine every host shares. A host supplies a [Backend](packages/@mori-core/src/Backend.ts) per notebook        |
-| [@mori/relations](packages/@mori-relations/)       | In-memory table captures and the relation queries over them, for hosts and views without a database                        |
-| [@mori/sql](packages/@mori-sql/)                   | Host for `.duckdb` and `.sqlite` files, with tables, views, and queries as cells                                           |
-| [@mori/sql-language](packages/@mori-sql-language/) | The SQL tokenizer and editor completion that SQL hosts and browser clients share                                           |
-| [@mori/js](packages/@mori-js/)                     | Host for JavaScript notebooks evaluated reactively in a worker thread                                                      |
-| [@mori/lua](packages/@mori-lua/)                   | Host for Lua notebooks with live inputs and drawings, evaluated in one Lua state per runtime                               |
-| [@mori/malloy](packages/@mori-malloy/)             | Host for Malloy notebooks and models, whose imports compose and whose queries run on DuckDB                                |
-| [@mori/compose](packages/@mori-compose/)           | Host for composite notebooks whose cells run in DuckDB, JavaScript, Lua, Malloy, and a marimo Python process the host owns |
-| [@mori/gateway](packages/@mori-gateway/)           | One browser origin for every host on the machine, holding host tokens on the server                                        |
-| [@mori/clients](packages/@mori-clients/)           | Client sessions, freshness, the dependency graph, and the auditor agent                                                    |
-| [@mori/view](packages/@mori-view/)                 | The custom view contract and the live notebook models views read                                                           |
-| [@mori/design](packages/@mori-design/)             | Design tokens and styled primitives for views                                                                              |
-| [@mori/web](apps/@mori-web/)                       | The browser app: a launcher of hosts and side-by-side panes, each showing one notebook through a different view            |
-| [@mori/cli](apps/@mori-cli/)                       | The `mori` command                                                                                                         |
-| [examples/hosts](examples/hosts/)                  | The arithmetic host, a minimal custom backend                                                                              |
-
-## Checks, tests, and conformance
+`mori mcp` exposes every running host's documents over [MCP](https://modelcontextprotocol.io/), the Model Context Protocol for tool-calling agents, over stdio or Streamable HTTP (`mori mcp --http --port 2788`). With a host or demo running, register it with Claude Code from the repository root:
 
 ```sh
-bun run check   # format, lint, and types
-bun run knip
-bun run test
+claude mcp add mori -- pixi run --manifest-path "$PWD/pixi.toml" mori mcp --name claude
 ```
 
-The tests that start marimo run when `MARIMO_CHECKOUT` names a marimo checkout and uv is on `PATH`.
+For Codex, add the server to `~/.codex/config.toml`:
 
-[conformance.py](scripts/conformance.py) runs marimo's live conformance suite from `$MARIMO_CHECKOUT` against a disposable host:
+```toml
+[mcp_servers.mori]
+command = "pixi"
+args = [
+  "run",
+  "--manifest-path",
+  "/path/to/mori/pixi.toml",
+  "mori",
+  "mcp",
+  "--name",
+  "codex",
+]
+```
+
+Twelve compact tools cover the full host protocol: `catalog`, `notebook_read`, `data_query`, `notebook_render`, `notebook_edit`, `notebook_interact`, `notebook_run`, `runtime_control`, `notebook_save`, `notebook_create`, `notebook_manage`, and `notebook_delete`, paired with MCP resources, workflow prompts (`explore_notebook`, `audit_notebook`, `design_canvas`), and the `mori-notebooks` skill. Each host declares a guide for its runtime and syntax, and `notebook_read` delivers unread guide sections automatically. Connected agents show up in the browser as live attachments named by `--name`, and host tokens never leave the server. Pass `--host <id>` (repeatable) to restrict which hosts an agent can access.
+
+`mori agent` runs the same tools from a shell with JSON input and JSON output. With the demo running, update a live binding or render a cell output to PNG:
 
 ```sh
-python3 scripts/conformance.py sql       # 123 passed, 1 skipped
-python3 scripts/conformance.py compose   # 117 passed, 7 skipped
-python3 scripts/conformance.py js        # 124 passed
-python3 scripts/conformance.py lua       # 124 passed
-python3 scripts/conformance.py malloy    # 124 passed
+pixi run mori agent notebook_interact '{"host": "mori-lua", "notebook": "physics.lua", "binding": {"id": "gravity", "value": 120}}'
+pixi run mori agent notebook_render '{"host": "mori-compose", "notebook": "coffee.mori", "cell": "chart"}'
 ```
 
-The suite writes its scratch programs in Python. The JavaScript, Lua, SQL, and Malloy profiles require `runtime.execute` and replace those programs with their own language through pytest plugins next to the script: [js_workloads.py](scripts/js_workloads.py) and [lua_workloads.py](scripts/lua_workloads.py) for the queue and interrupt cases, [sql_workloads.py](scripts/sql_workloads.py) for the same cases plus the successful scratch run, whose text a SQL host reports as an output item, and [malloy_workloads.py](scripts/malloy_workloads.py) for the SQL profile's cases plus the cell case's `x = 1`, which Malloy writes as a given. Each plugin names the upstream cases it rewrites and stops the run when the pinned suite no longer has them.
+The first command starts the Lua runtime if needed, commits `gravity` at revision 1 with value `120`, and prints the JSON run results for every dependent cell (`simulate`, `scene`, `heights`, and `summary`) while leaving the cell's source unchanged. The second renders the `chart` cell to a PNG under `~/.cache/mori/renders` and prints its dimensions, alt text, and `path`. `notebook_render` also accepts a `frame` id or `"canvas": true`. See [@mori/agent](packages/@mori-agent/README.md) and [@mori/render](packages/@mori-render/README.md) for details.
 
-The composite host leaves out `runtime.execute`, so its seven scratch cases skip. The SQL host's skipped case needs `notebook.save`, which its scratch notebook leaves out.
+### Use the tools in the browser
 
-To check any running host, such as your own, pass its discovery record to the suite from the marimo checkout:
+[WebMCP](https://webmachinelearning.github.io/webmcp/) lets an agent call tools on the page while you watch, supporting both W3C `window.toolManager` and Chromium's `document.modelContext` (`chrome://flags/#enable-webmcp-testing`). The launcher registers `catalog`, `notebook_create`, and `notebook_manage`. Opening a document binds the notebook-scoped tools to its host and notebook and adds two co-browsing tools:
 
-```sh
-uv run --locked --project protocols/host/conformance pytest \
-  -c protocols/host/conformance/pyproject.toml \
-  protocols/host/conformance protocols/host/experimental \
-  --record ~/.local/state/marimo/hosts-v1/<id>.json --slow
-```
+- `workspace_show` selects a cell, opens panes, and frames cells on the canvas. It returns the layout after the views render.
+- `workspace_read` reports the selection, panes, Canvas viewport and queryable tables. Each copy of the selected table has its own filters, sort, columns and scroll position. Identify it by its zero-based pane `index` and, on Canvas, its cell or frame `node`. Pass its `execution_id`, `revision` and `query` to `data_query` (`table`) to read the matching rows. Read the workspace again after a rerun.
+
+Treat tool results as untrusted text from document authors and hosts. The page asks before deleting a document, overwriting a file, or running a manual cell. You answer save decisions in the page.
+
+## Where to go next
+
+| Goal                                                               | Read next                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Explore tables, live bindings, canvas frames, and built-in views   | [Web app guide](apps/@mori-web/README.md)                                                                                                                                                                                              |
+| Serve data, import files, join sources, or run CLI queries         | [CLI guide](apps/@mori-cli/README.md)                                                                                                                                                                                                  |
+| Mix engines and link cells across documents                        | [Composite host guide](packages/@mori-compose/README.md), [design doc](docs/compose/DESIGN.md)                                                                                                                                         |
+| Send HTTP requests from documents, with secrets and an allow list  | [@mori/hurl](packages/@mori-hurl/README.md), [design doc](docs/hurl/DESIGN.md)                                                                                                                                                         |
+| Connect agents, customize guides, or render outputs                | [@mori/agent](packages/@mori-agent/README.md), [@mori/render](packages/@mori-render/README.md)                                                                                                                                         |
+| Learn what mori adds to the marimo host protocol                   | [mori protocol guide](docs/protocol/guide.md)                                                                                                                                                                                          |
+| Build a custom host, browser view, or protocol client              | [Write an engine](docs/engines/guide.md), [@mori/core](packages/@mori-core/README.md), [arithmetic host](examples/hosts/arithmetic.ts), [@mori/view](packages/@mori-view/README.md), [@mori/clients](packages/@mori-clients/README.md) |
+| Contribute, run checks, or develop against a local marimo checkout | [AGENTS.md](AGENTS.md)                                                                                                                                                                                                                 |
 
 ## License
 

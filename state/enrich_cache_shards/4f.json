@@ -1,11 +1,11 @@
 {
  "xo/dbtpl": {
-  "commit_7d": 0,
-  "commit_90d": 0,
-  "rel_ver": "v1.0.2",
-  "rel_pub": "2024-05-24",
-  "rel_days": 936,
-  "rel_n90": 0,
+  "commit_7d": 5,
+  "commit_90d": 22,
+  "rel_ver": "v1.4.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 26,
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "lang": {
    "Go": 77,
    "Shell": 15,
@@ -23,15 +23,46 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "security": "20261126"
+   "security": "20261126",
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
-  }
+   "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\"",
+   "release": "W/\"8b9707466a539709e0ff1aa74226fc11780ab7d1663986520e5b407dc76b8efa\""
+  },
+  "rel_dates": [
+   "2026-12-18",
+   "2026-12-15",
+   "2026-12-13",
+   "2026-12-12"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.4.1",
+    "d": "2026-12-18",
+    "n": "- dbtpl opens every SQLite URL with `modernc.org/sqlite`, its one SQLite driver. `sqlite:app.db`, `sqlite:///abs/path/app.db`, `file:app.db`, `file:///abs/path/app.db` and the path of the file all work. `file://app.db` does not, because a URL reads `app.db` there as a host name.\n- In your own program, `dburl` gives the scheme `sqlite` to `github.com/mattn/go-sqlite3`. To open it with `modernc.org/sqlite`, point the scheme at that driver once, before the first open:\nThe examples and the README now open SQLit"
+   },
+   {
+    "t": "v1.4.0",
+    "d": "2026-12-15",
+    "n": "This release changes the generated Go code. A call of a func that returned a slice of rows no longer builds. Wrap it in `Collect` to keep the old behavior. [D030](https://github.com/xo/dbtpl/blob/v1.4.0/docs/decisions/D030-a-func-that-reads-many-rows-returns-an-iterator.md) gives the reasons.\nAn iterator holds its connection until the loop ends. Do not run another query on the same `db` inside the loop, such as a foreign key method. On a pool of one connection, or on a transaction, that query can block or f"
+   },
+   {
+    "t": "v1.3.1",
+    "d": "2026-12-13",
+    "n": "**Full Changelog**: https://github.com/xo/dbtpl/compare/v1.3.0...v1.3.1"
+   },
+   {
+    "t": "v1.3.0",
+    "d": "2026-12-12",
+    "n": "- dbtpl holds no query against a catalog. The `models` package is removed. Each dialect has a profile in `dialect/dialect.go`, and the templates ask the profile for their SQL.\ndbtpl reads every fact about a schema through [dbmeta](https://github.com/xo/dbmeta), and reaches every database that dbmeta reads and [usql](https://github.com/xo/usql) links: 47 drivers. [docs/DATABASES.md](https://github.com/xo/dbtpl/blob/v1.3.0/docs/DATABASES.md) lists them, and [docs/decisions](https://github.com/xo/dbtpl/blob/v1"
+   }
+  ]
  },
  "EvgSkv/logica": {
   "commit_7d": 0,
-  "commit_90d": 13,
+  "commit_90d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -39,7 +70,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 21,
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "lang": {
    "Jupyter Notebook": 85,
    "Python": 11,
@@ -49,12 +80,12 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261120",
-   "release": "20261120",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "etag": {
-   "release": "\"7a33920d2530592992c402861467081e4f66544720ee98521c0fd1920cd6eb4c\"",
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [],
@@ -113,7 +144,7 @@
   "commit_7d": 0,
   "rel_ver": "v9.9.1.1008",
   "rel_pub": "2026-10-06",
-  "rel_days": 71,
+  "rel_days": 75,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -150,7 +181,7 @@
   "commit_7d": 0,
   "rel_ver": "4.8.0",
   "rel_pub": "2025-06-06",
-  "rel_days": 558,
+  "rel_days": 562,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -172,7 +203,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 22,
+  "rel_days": 26,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -222,7 +253,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.8.2",
   "rel_pub": "2020-06-05",
-  "rel_days": 2385,
+  "rel_days": 2389,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -245,7 +276,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.14",
   "rel_pub": "2020-10-13",
-  "rel_days": 2255,
+  "rel_days": 2259,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -264,7 +295,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.2",
   "rel_pub": "2025-01-21",
-  "rel_days": 694,
+  "rel_days": 698,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -313,8 +344,8 @@
   "commit_7d": 5,
   "rel_ver": "v8.5.9-f11b831d",
   "rel_pub": "2026-11-13",
-  "rel_days": 36,
-  "rel_n90": 13,
+  "rel_days": 37,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -405,7 +436,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.3.0",
   "rel_pub": "2019-09-23",
-  "rel_days": 2641,
+  "rel_days": 2645,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -476,8 +507,8 @@
   "commit_7d": 0,
   "rel_ver": "v1.15.0",
   "rel_pub": "2026-11-01",
-  "rel_days": 45,
-  "rel_n90": 6,
+  "rel_days": 49,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -579,7 +610,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.0.1",
   "rel_pub": "2026-07-21",
-  "rel_days": 148,
+  "rel_days": 152,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -671,7 +702,7 @@
  "anitnilay20/thoth": {
   "rel_ver": "v0.4.7",
   "rel_pub": "2026-08-18",
-  "rel_days": 120,
+  "rel_days": 124,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -692,7 +723,7 @@
  "vertica/vertica-sql-go": {
   "rel_ver": "v1.3.8",
   "rel_pub": "2026-07-22",
-  "rel_days": 147,
+  "rel_days": 151,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -723,7 +754,7 @@
  "luisaveiro/localhost-databases": {
   "rel_ver": "v0.8.0",
   "rel_pub": "2023-12-04",
-  "rel_days": 1108,
+  "rel_days": 1112,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -796,7 +827,7 @@
  "RiiConnect24/Mail-Go": {
   "rel_ver": "v1.2",
   "rel_pub": "2018-08-21",
-  "rel_days": 3039,
+  "rel_days": 3043,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -843,7 +874,7 @@
  "DvdGiessen/DBSR": {
   "rel_ver": "2.2.0",
   "rel_pub": "2020-06-22",
-  "rel_days": 2368,
+  "rel_days": 2372,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -863,7 +894,7 @@
  "oracle/oci-ruby-sdk": {
   "rel_ver": "v2.24.0",
   "rel_pub": "2026-07-28",
-  "rel_days": 144,
+  "rel_days": 145,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -880,7 +911,7 @@
  "mhmdomer/laravel-database-backup": {
   "rel_ver": "1.1.0",
   "rel_pub": "2024-10-15",
-  "rel_days": 792,
+  "rel_days": 796,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -942,7 +973,7 @@
  "nning/moeil": {
   "rel_ver": "0.6.7",
   "rel_pub": "2014-08-18",
-  "rel_days": 4503,
+  "rel_days": 4507,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -977,7 +1008,7 @@
  "bravo1goingdark/mailgrid": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-04-28",
-  "rel_days": 232,
+  "rel_days": 236,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1060,7 +1091,7 @@
  "Infranite/go-dblog": {
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-07-02",
-  "rel_days": 167,
+  "rel_days": 171,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1097,7 +1128,7 @@
  "liujingtech/IntelliJ-MySQL-Table-to-JPA-Entity": {
   "rel_ver": "v1.0.3",
   "rel_pub": "2018-12-03",
-  "rel_days": 2935,
+  "rel_days": 2939,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1131,7 +1162,7 @@
  "tomaztk/SQLServer-Data-Lineage": {
   "rel_ver": "sql-server",
   "rel_pub": "2022-09-15",
-  "rel_days": 1553,
+  "rel_days": 1557,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1221,7 +1252,7 @@
  "behrad-kzm/QuickDB": {
   "rel_ver": "2.3.1",
   "rel_pub": "2023-06-22",
-  "rel_days": 1273,
+  "rel_days": 1277,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1241,7 +1272,7 @@
  "FISCO-BCOS/amdb-proxy": {
   "rel_ver": "v2.3.1",
   "rel_pub": "2020-12-08",
-  "rel_days": 2199,
+  "rel_days": 2203,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1260,7 +1291,7 @@
  "y0f/asura": {
   "rel_ver": "v1.3.0",
   "rel_pub": "2026-06-23",
-  "rel_days": 176,
+  "rel_days": 180,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1352,7 +1383,7 @@
  "sudomango/1C-Infobase-Radchenko": {
   "rel_ver": "release-1.0.13",
   "rel_pub": "2024-02-01",
-  "rel_days": 1049,
+  "rel_days": 1053,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1383,7 +1414,7 @@
  "yjdwbj/gst-webrtc-camera": {
   "rel_ver": "Latest",
   "rel_pub": "2024-08-22",
-  "rel_days": 846,
+  "rel_days": 850,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1482,7 +1513,7 @@
  "pgEdge/pgedge-docloader": {
   "rel_ver": "v1.0.0-test1",
   "rel_pub": "2026-07-10",
-  "rel_days": 159,
+  "rel_days": 163,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -1604,7 +1635,7 @@
  "Adiakys/OtlpDashboard": {
   "rel_ver": "26.06",
   "rel_pub": "2026-06-19",
-  "rel_days": 180,
+  "rel_days": 184,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1692,7 +1723,7 @@
  "uditmahato/django_project": {
   "rel_ver": "v1.0",
   "rel_pub": "2023-10-29",
-  "rel_days": 1144,
+  "rel_days": 1148,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2403,7 +2434,7 @@
  "SoheilGtex/methane-gas-detection": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-10-07",
-  "rel_days": 70,
+  "rel_days": 74,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2528,7 +2559,7 @@
    "release": "W/\"94544c96d914842028c3d7bc64f2c52e43ee0d6cbbcde32a924406fa8310141f\""
   },
   "rel_pub": "2026-10-26",
-  "rel_days": 51,
+  "rel_days": 55,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_dates": [
@@ -2891,7 +2922,7 @@
   },
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 23,
+  "rel_days": 27,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2932,7 +2963,7 @@
   },
   "rel_ver": "v1.5.1",
   "rel_pub": "2026-11-24",
-  "rel_days": 22,
+  "rel_days": 26,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -3047,7 +3078,7 @@
   },
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-10-26",
-  "rel_days": 51,
+  "rel_days": 55,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3094,7 +3125,7 @@
   },
   "rel_ver": "v1.2.1",
   "rel_pub": "2026-11-10",
-  "rel_days": 36,
+  "rel_days": 40,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3135,7 +3166,7 @@
   },
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-11-09",
-  "rel_days": 37,
+  "rel_days": 41,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3176,7 +3207,7 @@
   },
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-11-22",
-  "rel_days": 24,
+  "rel_days": 28,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3233,5 +3264,55 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "vicentereig/quaid": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 81,
+   "TypeScript": 19
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "pinecone-io/pg-pinecone-examples": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 67,
+   "HTML": 33
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

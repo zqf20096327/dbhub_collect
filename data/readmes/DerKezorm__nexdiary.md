@@ -75,9 +75,10 @@ More, in light and dark and on the phone, are in [docs/screenshots](docs/screens
   and a year can be set as a print-ready PDF book.
 - **A family question.** One question a day for those who join; the others' answers open once you have answered,
   and stay readable on that day later. An answer is final.
-- **Sharing a day.** With chosen people of the family. They read the page, the photos and the attachments; values and raw notes only if
-  you tick them. A shared day is read-only and cannot be passed on; you take it back at any time. The only reaction is a
-  heart.
+- **Sharing a day.** With chosen people of the family, picked by their profile pictures as in every nex app. They read
+  the page, the photos and the attachments; values and raw notes only if you tick them, per person. A shared day is
+  read-only and cannot be passed on; you take it back at any time. A mail tells the person, naming only the date. The
+  only reaction is a heart.
 - **Photos.** Upload them, or take them from your own [Immich](https://immich.app) (see below). Place and camera data
   are removed; every photo is drawn anew from its pixels and stored sealed. Older days take photos too.
 - **Attachments.** Videos, voice recordings, PDFs and links go with a day, beside its photos. Videos and recordings are
@@ -89,11 +90,19 @@ More, in light and dark and on the phone, are in [docs/screenshots](docs/screens
   and up to 10 photos shared from other apps, each photo as a note of its own (the iPhone does not offer sharing to web
   apps).
 - **Reminders** by Web Push, daily at your time or after a pause of a few days, not if you already wrote today.
-- **Safe by default.** A second factor is required from the start, passkeys, a list of signed-in devices, a notice when
-  somebody signs in from a new device, a brake against guessing, and everything you write is encrypted in the database.
-- **Around it, as in the other nex apps.** Accounts by invitation, sign-in through OpenID Connect providers (several at
-  once, a button each; a one-step setup for authentik), a log in four levels, German and English plus languages the operator adds as JSON
-  files, backups with a check before going back, a page "About" that says when a new version is out.
+- **Safe by default.** A second factor for everybody at the operator's switch, passkeys, a list of signed-in devices, a
+  notice when somebody signs in from a new device, a brake against guessing, and everything you write is encrypted in
+  the database.
+- **Your other nex apps.** Connect nextasks in one click, and while you write a day up nexdiary shows the tasks done
+  that day beside your notes. Nothing of it is kept (see below).
+- **AI tools (MCP).** An AI program such as a chat assistant can add notes and, if you allow it, read and search your
+  own days; for every tool you decide whether it may, asks first, or may not. Off until the operator opens it.
+- **Around it, as in the other nex apps.** Accounts by invitation, several operators, blocking, deleting with 30 days to
+  bring an account back, a storage limit per account; sign-in with username or email and through OpenID Connect
+  providers (several at once, a button each; a one-step setup for authentik); system mail in each account's language;
+  a log in four levels; German, English and French plus languages the operator adds as JSON files (a template to download);
+  backups at a time of day, with a check before going back; a page "About" that tells the operator when a new
+  version is out.
 
 ## Start
 
@@ -128,8 +137,10 @@ It needs the **setup code** from the log, so that nobody who reaches a fresh ins
 docker logs nexdiary
 ```
 
-shows the code, new at every start until nexdiary is set up. To choose it yourself, set `NEXDIARY_SETUP_TOKEN`. Right
-after the password the account sets up its second factor; then the operator invites the others by link. Everything personal (colours, layouts, values, questions, reminders, Immich, tokens) is under "My account" for everybody; "Settings" is the operator's and holds the server.
+shows the code, new at every start until nexdiary is set up. To choose it yourself, set `NEXDIARY_SETUP_TOKEN` (at
+least 16 characters; a shorter one is passed over and the log shows a code). The first account gets a display name,
+a username, an address if you like, and a password; then the operator invites the others by link. Everybody signs in
+with their username or their email address. Everything personal (colours, layouts, values, questions, reminders, Immich, API keys) is under "My account" in the settings for everybody; "Server" is the operator's.
 
 ## nexdiary on the internet
 
@@ -144,18 +155,22 @@ Many people will put nexdiary on the internet; it is made for that. Before you o
    `NEXDIARY_TRUSTED_PROXIES` is the setting for trusted proxies the authentik card means when it warns that the
    server receives a request as `http`: from a proxy named there, nexdiary takes the rightmost value of
    `X-Forwarded-Proto` (the one the proxy wrote, `http` or `https`), from anybody else none.
-4. **A second factor** is required from the start: right after the password every account sets one up (a code from an
-   app, or a passkey) and keeps the recovery codes. The operator may switch the requirement off; do not.
-5. **Look at "Ready for the internet?"** (Settings, Sign-in). It checks the points above for itself: https, the
+4. **A second factor for everybody**: switch "Require a second factor of everybody" on (Server › Sign-in; an
+   installation from before 0.13 keeps it on). Right after the password every account then sets one up (a code from
+   an app, or a passkey) and keeps the recovery codes; an account without a password sets up a passkey. Should the operator lose the phone,
+   `NEXDIARY_SECOND_FACTOR_OFF=true` switches the second factor off for everybody until it is taken away again; the
+   pages say so plainly while it is set.
+5. **Look at "Ready for the internet?"** (Server › Sign-in). It checks the points above for itself: https, the
    second factor, your own account with one, the brake, the encryption, the cookies and the proxy.
-6. **Save the master key** (Settings, Backups, Encryption) and keep it apart from the backups. See below.
+6. **Save the master key** (Server › Storage and backups › Encryption) and keep it apart from the backups. See below.
 7. **Backups somewhere else**, as carefully as the data folder. A backup holds every account and the server's secrets
    (`secret.key`); try a restore with "Check" now and then.
-8. **Leave the switches closed that you do not need**: API tokens, Immich and the AI are off until the operator opens
+8. **Leave the switches closed that you do not need**: API keys, Immich and the AI are off until the operator opens
    them. Pin a version instead of `latest`, update on purpose, back up before.
 9. Nobody, the operator included, sets a password for somebody else. Whoever forgot theirs gets a link to set a new
-   one: the operator sends it (Settings, Accounts), or, where a mail server and the public address are set, the
-   person asks for it on the sign-in page. The link works once and for 24 hours.
+   one: the operator sends it (Server › Accounts), or, where a mail server and the public address are set, the
+   person asks for it on the sign-in page. The operator's link works once and for 1, 7 or 30 days (one by default),
+   the one by mail once and for an hour.
 10. Passkeys work under the public https address, or on localhost.
 
 Optionally keep the operator's settings at home: `NEXDIARY_OPERATOR_NETWORKS: "192.168.0.0/16"` refuses them from
@@ -163,19 +178,23 @@ anywhere else (behind a proxy only together with `NEXDIARY_TRUSTED_PROXIES`).
 
 ## Sign-in through a provider
 
-Settings, Sign-in has three cards: password sign-in, the public address and the second factor; the list of sign-in
+Server › Sign-in has three cards: password sign-in, the public address and the second factor; the list of sign-in
 providers; and authentik in one step. Any provider that speaks OpenID Connect can go in the list (authentik, Microsoft
 Entra ID, Keycloak, Authelia, Pocket ID), each gets its own button on the sign-in page and its own redirect address,
 `https://<public address>/api/oidc/<short name>/callback`. The provider of nexdiary 0.6 and earlier became the entry
 `oidc` and keeps the address it had, `/api/oidc/callback`.
 
 - Somebody is found only by the link of their account to their identity at that provider, never by a mail address.
-  An account links itself under My account, Security (with its password); new people come by invitation, or, where the
+  An account links itself under My account › Security (with its password); new people come by invitation, or, where the
   operator switches on "New people get an account", as members.
 - "The provider checks the second factor itself" (per provider, on for a new one): then a sign-in through it asks for
-  no code of nexdiary's own and sets none up. Off, whoever has a second factor here gives its code after the provider.
-  An account that signs in through providers only is never made to set one up; an account with a password is, when it
-  signs in with the password. The provider of 0.6 kept what 0.6 did: the code is asked unless its switch was on.
+  no second factor of nexdiary's own and sets none up. Off, whoever has a second factor here gives it after the
+  provider, as after the password: the code, or the passkey (a recovery code while some are left). Where a second
+  factor is required of everybody, an account that signs in through providers only needs one too, a passkey, unless
+  every provider it is linked to checks the second factor itself or no passkey can be added here (passkeys off, or no
+  public https address); until it has one, its paired devices, API and MCP keys and connections wait. An account with
+  a password sets one up when it signs in with the password. The provider of 0.6 kept what 0.6 did: the code is asked
+  unless its switch was on.
 - The operator can always sign in with the password, also when password sign-in is off for the others.
 - Each diary stays sealed with its own key; signing in through a provider opens the account it is linked to, like its
   password does, and nothing else.
@@ -203,32 +222,33 @@ has a data key of their own, wrapped with the master key. That keeps a copy of t
 its own. The master key lies on the same machine, so this is no protection against somebody who owns the whole server;
 it is meant for the copies that leave it.
 
-**A backup cannot be read without the master key**, and the master key is never part of a backup. Settings, Backups,
+**A backup cannot be read without the master key**, and the master key is never part of a backup. Server › Storage and backups ›
 Encryption downloads it (it asks for your password). Keep that file somewhere else than the backups, as
 carefully as a password. Lose it and every backup is only ciphertext; so is the live database if the key file is gone.
 
 A backup is one ZIP file with the database and the media files, made while nexdiary runs. Moving to a new server:
 download a backup and the master key, set up nexdiary there with the key in `keys/master.key`, upload the backup under
-Settings, Backups, check it and restore it.
+Server › Storage and backups, check it and restore it.
 
 ## Updating
 
 With an image: `docker compose pull && docker compose up -d`. Built from source: pull the new code and run
 `docker compose up -d --build`. nexdiary adds what the database lacks at the start and makes a backup first; nothing
-needs doing by hand. The way back is under Settings, Backups.
+needs doing by hand. The way back is under Server › Storage and backups.
 
 ## Forgot your password?
 
-Ask the operator for a link (Settings, Accounts), or use "Forgot your password?" on the sign-in page where a mail server
-is set up. If you are the operator yourself, make the link on the server:
+Ask the operator for a link (Server › Accounts), or use "Forgot your password?" on the sign-in page where a mail server
+is set up (the link by mail holds an hour). If you are the operator yourself, make the link on the server:
 
 ```bash
-docker exec -it -u nexdiary nexdiary python -m app.reset_link <your name>
+docker exec -it -u nexdiary nexdiary python -m app.reset_link <your username or email>
 ```
 
-On Unraid, open the container's console instead and run `gosu nexdiary python -m app.reset_link <your name>`. Without a
-name it lists the accounts. It prints a link (or a path, when no public address is set: open it at the address you
-use for nexdiary). The link works once and for 24 hours and also ends the wait after too many attempts. Your second
+On Unraid, open the container's console instead and run `gosu nexdiary python -m app.reset_link <your username>`.
+Without a name it lists the accounts. It prints a link (or a path, when no public address is set: open it at the
+address you use for nexdiary). The link works once and for 24 hours (`--days 7` or `--days 30` for longer) and also
+ends the wait after too many attempts. Your second
 factor stays: after the new password, enter the code from your app or one of your recovery codes. Your diary stays as
 it is; it is not sealed with your password.
 
@@ -243,7 +263,8 @@ it is; it is not sealed with your password.
 | `NEXDIARY_SECRET_KEY` | made on first start | Protects server-side secrets; when set, it wins over `secret.key` |
 | `NEXDIARY_PUBLIC_URL` | from the request | The address people use, for invitation links and the redirect address of the sign-in providers. The setting in the interface wins |
 | `NEXDIARY_TRUSTED_PROXIES` | none | Addresses or networks of reverse proxies whose `X-Forwarded-For` and `X-Forwarded-Proto` (its rightmost value) are believed, comma separated |
-| `NEXDIARY_SETUP_TOKEN` | made at start | The code the first account needs |
+| `NEXDIARY_SETUP_TOKEN` | made at start | The code the first account needs; at least 16 characters |
+| `NEXDIARY_SECOND_FACTOR_OFF` | `false` | Emergency only: no second factor is asked of anybody while it is `true` |
 | `NEXDIARY_OPERATOR_NETWORKS` | none | Networks the operator's settings may be changed from, comma separated |
 | `NEXDIARY_SESSION_DAYS` | `30` | A session of "stay signed in on this device" ends after this many days without use |
 | `NEXDIARY_COOKIE_SECURE` | `auto` | `on`, `off` or `auto` (from the request, or `X-Forwarded-Proto` of a trusted proxy) |
@@ -253,23 +274,29 @@ it is; it is not sealed with your password.
 | `NEXDIARY_DECODE_SLOTS` | `1` | How many pictures are unpacked at the same moment (each takes some 150 MB while open) |
 | `NEXDIARY_FFMPEG`, `NEXDIARY_FFPROBE` | from the `PATH` | Where ffmpeg and ffprobe are, for videos and sounds attached to a day (the image has both) |
 | `NEXDIARY_UPDATE_URL` | GitHub | Where the update check asks for the newest release |
+| `NEXDIARY_PUSH_RELAY` | `https://push.nexapps.dev` | The relay that hands notifications to Apple for the iPhone and iPad app. It sees only what is encrypted for the device. Empty: nothing goes out |
 | `NEXDIARY_ARGON2_TIME`, `NEXDIARY_ARGON2_MEMORY_KIB`, `NEXDIARY_ARGON2_PARALLELISM` | `3`, `65536`, `2` | Cost of the password hash; only the tests lower it |
 | `NEXDIARY_FRONTEND_DIST` | `/app/static` | Where the built interface lies (set by the image) |
-| `NEXDIARY_DISABLE_BACKGROUND` | `false` | Switches off the background jobs (reminders, backups, update check); for tests |
+| `NEXDIARY_DISABLE_BACKGROUND` | `false` | Switches off the background jobs (reminders, backups, mail); for tests |
 | `NEXDIARY_PORT` | `8000` | The port inside the container; only for host networking |
 | `PUID`, `PGID` | `1000` | Owner of the files in the data directory |
 | `TZ` | | The time zone of the container's log. People's own time zones come from their browsers |
 
 ## AI
 
-The AI is off until the operator chooses a service, for everybody (Settings, AI): none, a **local model** in
+The AI is off until the operator chooses a service, for everybody (Server › AI provider): none, a **local model** in
 your own network (Ollama or anything that speaks `/v1/chat/completions`), a service on the internet that speaks the same,
 or one that speaks the Messages API. Every person can switch it off for their account.
 
+- The operator sets up one service for everybody, or lets every account enter its own (Server › AI provider, "Who sets
+  the service up"); the AI can be allowed or not per account (Server › Accounts › Manage). A main switch turns all
+  of it off without losing what is set up.
+- My account › AI lists what nexdiary sent to the AI in the last 14 days, for the person alone, sealed with their key.
+
 - Nothing is sent without a press of a button ("Write it up with AI", "Ask me first", "Sum it up"), and nothing on a
   schedule.
-- What goes out when a day is written up, or when the AI asks first, are the notes of that one day, with their times and
-  the questions they answer. No name, no date, no photos, no values.
+- What goes out when a day is written up, or when the AI asks first, are the notes of that one day, with their times,
+  the questions they answer and the feelings named for them and for the day. No name, no date, no photos, no values.
 - What goes out when a week or a month is summed up are its pages: weekday, day of the month, title and text. No
   photos, values, tags or notes.
 - Before the button it says where the notes go: they stay at home, or the provider is named.
@@ -277,8 +304,8 @@ or one that speaks the Messages API. Every person can switch it off for their ac
   suggestion in the editor; the notes are never changed.
 - With a **template** the headings and questions of the template go along as material, read from the database by their
   id; the AI writes under exactly those headings and leaves a section empty where the notes say nothing.
-- **Writing up on its own** is a second, deliberate step: the operator opens it (Settings, AI, off from the start), and
-  each person switches it on for themselves (My account, AI, off from the start, with a confirmation that says where
+- **Writing up on its own** is a second, deliberate step: the operator opens it (Server › AI provider, off from the start), and
+  each person switches it on for themselves (My account › AI, off from the start, with a confirmation that says where
   the notes go). Then, each morning at the chosen time, yesterday's notes become a draft that waits for you: it is no
   page, in no streak and no statistics and cannot be shared until you accept it. Each day is tried once.
 - A local model is asked not to think (`reasoning_effort: "none"`): a thinking model such as Qwen3 or DeepSeek-R1
@@ -289,7 +316,7 @@ or one that speaks the Messages API. Every person can switch it off for their ac
 
 ## Immich
 
-Photos can come from your own Immich. The operator opens this first (Settings, Immich, closed from the start)
+Photos can come from your own Immich. The operator opens this first (Server › Immich, closed from the start)
 and names the hosts that may be reached. Each person then connects their own: the address and an API key with the
 permissions `asset.read`, `asset.view` and `asset.download` (and, if you want to browse albums, `album.read`).
 "Today" suggests what was uploaded to Immich lately (it often receives a phone's photos hours late), and "All photos"
@@ -300,20 +327,43 @@ never talks to Immich: the small pictures come through nexdiary. Videos are left
 ## Push
 
 Reminders and the notice of a new sign-in arrive by Web Push, to every device a person signs up
-(My account, Reminders). It needs https (or localhost). On an iPhone it works only for the app added to the home
+(My account › Notifications). It needs https (or localhost). On an iPhone it works only for the app added to the home
 screen (Share, Add to Home Screen) and only from iOS 16.4. The server makes its own keys; the operator can add a contact
 and further push services. A push never carries anything written in the diary.
 
 ## For programs
 
-Dashboards and scripts can read the version and the name of a token's account with an API token. Off until the
-operator switches it on; every account then makes its own tokens. Reading only. The routes are in
+Dashboards and scripts can read the version and the name of a key's account with an API key. Off until the
+operator switches it on (Server › Connections › Interfaces); every account then makes its own keys under My account ›
+Connections › API keys. Reading only. The routes are in
 [docs/api.md](docs/api.md).
+
+## AI tools (MCP)
+
+AI programs reach nexdiary at `/api/mcp`, once the operator switches MCP access on (Server › Connections › Interfaces; off
+from the start). Each person connects a program under My account › Connections › AI tools (MCP): in one click (the
+program registers itself and the person agrees on nexdiary's page), or with a key made by hand. The tools see the
+person's own diary and nothing else: numbers of the diary, notes to add, and with "Read entries" the days, the search
+and the values. Days shared by others, the others' family answers, time capsules, photos and attachments are never
+handed out, and no tool changes or deletes a page. For every key and program each tool is allowed, asks first or is
+denied; a request that asks waits for the person's yes, and their browsers get a notification naming the key or
+program and the tool, never what it sends. Entries are opened only for the one call, with the key of that person.
+
+## Other nex apps
+
+nexdiary connects with nextasks in one click. The operator enters its address once under Server › Connections › Other
+nex apps (and allows "Connections into the local network" there when nextasks runs at a local address); then every
+account clicks "Connect with nextasks" under My account › Connections, agrees once in nextasks, and is back. nexdiary
+may only read that person's tasks there. While writing a day up, the card "From your other apps" beside the notes
+lists the tasks done that day, with their time. Nothing of it is stored in nexdiary or written to the log, and
+nexdiary gives the other app nothing of the diary. "Disconnect" ends the connection on both sides.
 
 ## Security in short
 
-- Passwords are hashed with Argon2id. Five failed sign-ins lock an account and an address for 15 minutes; with a second
-  factor, the password alone opens nothing. A session ends after 30 days without use, or after 12 hours when "stay signed
+- Passwords are hashed with Argon2id. Failed sign-ins are slowed down: after five for one account, or thirty from
+  one sender, every further try waits, from five seconds up to 15 minutes. Ten wrong passwords lock an account for 15
+  minutes, though never in a browser that signed in as it before. With a second factor, the password alone opens
+  nothing. A session ends after 30 days without use, or after 12 hours when "stay signed
   in" was not ticked, and every device can be signed out on its own.
 - Rights are checked on the server for every request: a person's days, notes, values and photos are theirs alone, and a
   day of somebody else opens only when it was shared with you. The operator manages accounts and never gets to entries.
@@ -322,7 +372,7 @@ operator switches it on; every account then makes its own tokens. Reading only. 
   refused before they are decoded; the storage per person is limited.
 - Every changing request needs a header a page on another site cannot send. Cookies are `HttpOnly` and `SameSite`; the
   Content Security Policy only allows the app's own files.
-- Addresses the server reaches out to (the AI, Immich, push services) are checked against the internet and the home
+- Addresses the server reaches out to (the AI, Immich, push services, other nex apps) are checked against the internet and the home
   network: resolved once, connected to exactly as checked, no redirect followed, never a metadata address.
 - The log never contains a word of a page or a note, passwords, keys or tokens.
 

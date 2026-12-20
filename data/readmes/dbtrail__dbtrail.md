@@ -5,13 +5,14 @@
   <img src="docs/img/dbtrailheader-light.png" alt="Heavy reports, from minutes to seconds. Your reports run on a columnar copy that DBTrail keeps up to date, not on your server. Connect with the client you already use. For PostgreSQL 15 to 18, RDS and Aurora; for MySQL 8.0+, RDS, Aurora, Percona and MariaDB." width="100%">
 </picture>
 
-**Transactions stay on your server. Heavy reports come back in seconds from a near real time columnar copy, routed on the same connection, with no ETL and nothing installed on your server.**
+**DBTrail is an open source replica built for reports: heavy PostgreSQL and MySQL queries come back in seconds, without touching production.**
 
 **[PostgreSQL →](#postgresql)** &nbsp;&nbsp; **[MySQL and MariaDB →](#mysql-and-mariadb)**
 
 [![Release](https://img.shields.io/github/v/release/dbtrail/dbtrail)](https://github.com/dbtrail/dbtrail/releases/latest)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![CI](https://github.com/dbtrail/dbtrail/actions/workflows/ci.yml/badge.svg)](https://github.com/dbtrail/dbtrail/actions)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/dbtrail/dbtrail)
 
 [Website](https://dbtrail.com) · [Quick Start](https://www.dbtrail.com/docs/quickstart/) · [Docs](https://www.dbtrail.com/docs/) · [Blog](https://blog.dbtrail.com)
 
@@ -40,7 +41,7 @@ curl -fsSL https://raw.githubusercontent.com/dbtrail/dbtrail/main/install-server
 ```
 
 ```sh
-psql "host=<dbtrail host> port=5433 dbname=shop user=app sslmode=require"
+psql "host=<dbtrail host> port=5433 dbname=shop user=dbtrail_connect sslmode=require"
 ```
 
 [dbtrail.com/postgresql](https://www.dbtrail.com/postgresql/) · [Get started with PostgreSQL](https://www.dbtrail.com/docs/postgresql/quickstart/)
@@ -166,6 +167,7 @@ All of them: [Limitations](https://www.dbtrail.com/docs/limitations/).
 |---|---|---|
 | MySQL 8.0, 8.4, 9.7 | Yes | Yes |
 | Percona Server for MySQL 8.0, 8.4, 9.7 | Yes | Yes |
+| VillageSQL 0.0.8 (tables with MySQL's own types) | Yes. See [VillageSQL source](docs/villagesql.md) | Yes |
 | Amazon RDS for MySQL | Yes (verified) | Yes (verified) |
 | Amazon Aurora MySQL | Yes (verified) | Yes (verified) |
 | Google Cloud SQL for MySQL | Should work, please report issues | Should work |

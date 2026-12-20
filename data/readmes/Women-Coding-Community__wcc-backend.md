@@ -349,8 +349,8 @@ You can generate a Postman collection from the application’s OpenAPI specifica
 
 * [Resource API Documentation](docs/resource_api.md) - API for uploading, retrieving, and managing
   resources and mentor profile pictures
-* [Google Drive API Setup](docs/google_drive_setup.md) - Instructions for setting up Google Drive
-  API credentials
+* [Google Drive Setup](docs/google_drive_setup.md) - Instructions and script for configuring Google Drive
+  storage with a service account for local and cloud environments
 
 ## Quality Checks
 
@@ -412,6 +412,15 @@ No GitHub CLI or open PR is required — it works entirely on your local diff.
 ## Deploy
 
 * [Deployment Guideline](docs/deployment.md)
+
+## Database Backups
+
+The production Postgres database is backed up on demand by the `DB Backup`
+GitHub Actions workflow (`.github/workflows/db-backup.yml`), which encrypts
+each backup with an age public key and stores it as a 30-day-retention
+workflow artifact. To run a backup (e.g. before a risky migration), decrypt
+and restore one, or troubleshoot a failed run, see
+[Production Database Backup Workflow](docs/db_backup_setup.md).
 
 ## Frontend (Administration Platform)
 

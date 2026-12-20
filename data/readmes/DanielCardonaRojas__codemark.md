@@ -98,6 +98,29 @@ next agent session:
 
 📘 Walkthrough: [**Agent Workflow Guide**](./dev-docs/guides/agent-workflow-walkthrough.md) · [**Agent Skill source**](./extras/skills/codemark/SKILL.md)
 
+### Ask your running agents about the code (experimental)
+
+Comment threads double as a conversation with the agents working in your repo.
+Mention one in a comment (`@claude is this safe?`) or press `a` on a thread in
+the dashboard to pick a running session, and the comment is sent straight into
+that agent's session. The agent reads the code and answers in the thread, and
+the dashboard shows the answer as it lands. Several agents can join the same
+thread: a mention goes to the agents it names, and a plain reply goes to the
+agent that owns the thread. Typing `@` lists the agents a mention can reach.
+
+| Agent | Setup | How comments reach it |
+|---|---|---|
+| Claude Code (v2.1.224+) | none: running sessions in the repo are found automatically | pushed into the session's cross-session inbox |
+| pi | `codemark agent setup pi` | pushed through codemark's pi extension |
+| opencode | `codemark agent setup opencode` | pushed through codemark's opencode plugin |
+| Codex | `codemark agent setup codex` | the agent fetches them on its next turn (MCP) |
+| Gemini CLI | `codemark agent setup gemini` | the agent fetches them on its next turn (MCP) |
+
+`codemark agent sessions` lists the sessions a comment can go to, and
+`codemark agent send <comment> --to <name>` sends one from the CLI.
+
+📘 Guide: [**Live Agent Threads**](./docs/guide/live-agent-threads.md)
+
 ---
 
 ## 🖥️ Native Dashboard (TUI)
@@ -150,6 +173,32 @@ codemark tui
       </a>
     </td>
   </tr>
+  <tr>
+    <td align="center" width="240">
+      <a href="./dev-docs/guides/demo-gallery.md#comments-beside-the-code">
+        <img src="./screenshots/images/codemark_tui_side_comments_thumb.png" width="220" alt="Comment threads beside the code demo">
+        <br><sub><b>Comments beside the code</b></sub>
+      </a>
+    </td>
+    <td align="center" width="240">
+      <a href="./dev-docs/guides/demo-gallery.md#single-column-layout">
+        <img src="./screenshots/images/codemark_tui_single_column_thumb.png" width="220" alt="Single-column layout demo">
+        <br><sub><b>Single-column layout</b></sub>
+      </a>
+    </td>
+    <td align="center" width="240">
+      <a href="./dev-docs/guides/demo-gallery.md#moving-a-collection-to-another-branch">
+        <img src="./screenshots/images/codemark_tui_move_collection_thumb.png" width="220" alt="Move a collection to another branch demo">
+        <br><sub><b>Move to another branch</b></sub>
+      </a>
+    </td>
+    <td align="center" width="240">
+      <a href="./dev-docs/guides/demo-gallery.md#find-in-the-preview">
+        <img src="./screenshots/images/codemark_tui_preview_find_thumb.png" width="220" alt="Find in the preview demo">
+        <br><sub><b>Find in the preview</b></sub>
+      </a>
+    </td>
+  </tr>
 </table>
 
 See the [**Demo Gallery**](./dev-docs/guides/demo-gallery.md) for the full-size animated walkthroughs.
@@ -178,7 +227,37 @@ variable; run `codemark-tui --list-schemes` to see what's available.
   the preview). Agents comment too, from the CLI
   (`codemark comment add <bookmark> --range 24-25 --created-by claude --body "..."`),
   and their comments land in the same threads. Each comment is anchored with its
-  own structural query, so it follows its code as the file changes.
+  own structural query, so it follows its code as the file changes. Comment
+  bodies render as markdown.
+- **🤖 Comments to running agents** `a` on a thread sends it to a running
+  agent session (Claude Code, pi, opencode, ...), picked from a list, and the
+  agent's answer appears in the thread. Typing `@` in a comment completes the
+  names of the agents a mention can reach. See
+  [Ask your running agents](#ask-your-running-agents-about-the-code-experimental).
+- **🗂️ Comments beside the code** The side-by-side layout puts threads in a
+  rail to the right of the code, each lined up with the lines it points at. The
+  code stays in one piece, and code and rail scroll together. Press `+` on the
+  preview to switch to it and `-` to go back to inline threads.
+- **📱 Single-column layout for narrow splits** In a narrow, tall terminal
+  (fewer than 100 columns, at least 24 rows), the dashboard stacks the lists
+  above the preview and folds the sections you're not using to a one-line title
+  bar. Force it either way with `[tui].layout = "portrait"` or `"landscape"`.
+- **🌿 Move or copy a collection to another branch** On the Collections tab,
+  `m` moves the selected collection to another branch and `c` copies it. Both
+  open a filterable branch picker. Codemark checks the collection against the
+  branch's latest commit, then shows how many steps match before it writes
+  anything. CLI: `codemark tour move` / `codemark tour copy`.
+- **🌳 Worktree aware** A collection whose branch is checked out in another
+  linked worktree is read from that worktree's files, so its health and previews
+  match the code on that branch. These collections are marked with lazygit's
+  worktree icon. See [Repository Registry & Worktrees](./docs/guide/repository-registry.md#git-worktrees).
+- **⚡ Live refresh** When the CLI or an agent writes to the database, the
+  dashboard rebuilds its lists within about a second, so you don't need to
+  reload.
+- **🖱️ Mouse & clipboard** Click to focus and select, and scroll to move
+  around. A horizontal swipe scrolls the code preview sideways. Drag across text
+  to select it, and it's copied when you release the button. Copying uses the
+  system clipboard, with an OSC 52 fallback that works over SSH and in tmux.
 - **🔄 Push / pull syncing** Publish collections and tours to a remote
   [codetours](./crates/codetours-server) server with `P` (push), and pull shared
   tours back down with `p`. Share curated walkthroughs across a team.
@@ -210,6 +289,7 @@ variable; run `codemark-tui --list-schemes` to see what's available.
 - 📑 **Rich Metadata**: Captures AST structure, git context, content hashes, and append-only notes/tags.
 - 🔍 **Semantic Search**: Find code by intent (e.g., *"where is authentication handled?"*) with local embeddings, no API key.
 - 💬 **Anchored Comments**: Comment threads pinned to lines inside a bookmark, from you or your agent, that follow the code as it moves.
+- 🤖 **Live Agent Threads**: Send a comment to a running Claude Code, pi or opencode session (or let Codex and Gemini fetch it) and get the answer back in the thread.
 - 🗃️ **Collections**: Group bookmarks into logical sets for specific tasks.
 - 📦 **Git Integrated**: Track bookmarks across commits and branches.
 - 🧩 **Agent Skills**: An installable skill that teaches AI coding agents to bookmark for you. Works with Claude Code, GitHub Copilot, Gemini CLI, and any agent that loads `.agents/skills`.

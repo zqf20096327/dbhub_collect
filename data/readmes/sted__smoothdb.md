@@ -438,6 +438,28 @@ Selecting or ordering by `__path` on a `via` walk is different: to carry a path 
 
 Embedding is not supported together with `via` traversal.
 
+### Read markers
+
+> [!NOTE]
+> This is a SmoothDB extension to PostgREST syntax.
+
+With `Prefer: read-marker`, a GET of a table or a view answers where the next incremental read starts:
+
+```http
+GET /api/shop/orders?stamp=gte.100000731&order=id HTTP/1.1
+Prefer: read-marker
+```
+
+```http
+HTTP/1.1 200 OK
+Preference-Applied: read-marker
+Read-Marker: 060159fe-ba00-45be-9be3-54ed82f120b4.100000802
+```
+
+The marker is `<generation>.<bound>`. The next visit filters with `stamp=gte.<bound>`: it returns every row written since this read, and it can return a row again. A marker of another generation, for example after a restore, means that the client must read everything again. The stamps do not show a deleted row.
+
+The feature is off by default. Name in `Database.ReadMarkerFunction` the function that answers the marker, with its schema. [misc/read_marker.sql](misc/read_marker.sql) installs one in each database, `read_marker()`, on a clock of PostgreSQL's transaction ids. The script shows the grants, a stamped table and the reset after a restore.
+
 ### jq Support
 
 > [!NOTE]
@@ -790,14 +812,17 @@ The configuration file *config.jsonc* (JSON with Comments) is created automatica
 | VerboseErrors | Alias of `ErrorVerbosity` `verbose`, kept for old configurations | false |
 | RequestMaxBytes | Max bytes allowed in requests, to limit the size of incoming request bodies (0 for unlimited) | 1048576 (1MB) |
 | Database.URL | Database URL as postgresql://user:pwd@host:port/database | "" |
-| Database.MinPoolConnections | Minimum connections per pool | 10 |
-| Database.MaxPoolConnections | Maximum connections per pool | 100 |
+| Database.MinPoolConnections | Minimum connections per pool, which stay open while the server runs | 0 |
+| Database.MaxPoolConnections | Maximum connections per pool, one pool for each database in use | 10 |
+| Database.PoolMaxIdleTime | Seconds after which a pool closes an idle connection, 0 for the pgx default of 30 minutes | 30 |
+| Database.PoolMaxLifetime | Seconds after which a pool closes a connection, 0 for the pgx default of 1 hour | 1800 |
 | Database.AnonRole | Role for anonymous requests, and for tokens without a role claim, when AllowAnon is true; empty refuses anonymous access (like PostgREST's unset db-anon-role). Set it to an explicit non-superuser role, never the connecting role | "" |
 | Database.AllowedDatabases | Allowed databases | [] for all |
 | Database.SchemaSearchPath | Schema search path of the connections (name resolution of unqualified types, functions and views) | [] for Postgres search path |
 | Database.ExposedSchemas | Schemas a request may select with `Accept-Profile`/`Content-Profile`, the first being the default (PostgREST's `db-schemas`); a header naming another schema answers 406; `pg_catalog` and `information_schema` are not allowed, as in PostgREST | [] for every schema except the system schemas (`pg_*`, `information_schema`), with the first of the search path as default |
 | Database.TransactionMode | General transaction mode for operations: "none", "commit", "rollback" (also "commit-allow-override", "rollback-allow-override", overridable per request with `Prefer: tx=commit` / `tx=rollback`). Whatever the mode, GET and HEAD requests (and POST calls to STABLE or IMMUTABLE functions) run read-only, see [Functions](#functions) | "none" |
 | Database.MaxRows | Maximum rows a read answers, at the top level and in each embed (PostgREST's `db-max-rows`); 0 for no limit | 0 |
+| Database.ReadMarkerFunction | Function that answers `Prefer: read-marker`, with its schema, for example `clock.read_marker`, see [Read markers](#read-markers) | "" for no read marker |
 | Database.AggregatesEnabled | Enable aggregate functions | true |
 | Database.MaxRecursiveDepth | Maximum recursive query depth; 0 disables recursive queries | 100 |
 | Database.PoolAcquisitionTimeout | Seconds a request waits for a pool connection before answering 504 `PGRST003` (PostgREST's `db-pool-acquisition-timeout`); 0 to wait without a bound | 10 |
@@ -868,6 +893,8 @@ CREATE ROLE auth LOGIN NOINHERIT
 ```
 
 A request runs as its role, but its connection stays logged in as the authenticator. SQL that runs in a request can therefore switch to any role granted to the authenticator, with `SET ROLE` or `set_config('role', ...)`. This is the same in PostgREST. Grant to the authenticator only the roles that requests use, and do not expose functions that run SQL text from their arguments.
+
+SmoothDB trusts the role claim of a verified token, as PostgREST does. A token whose role is `none`, or the name of the authenticator, runs its request as the authenticator: PostgreSQL reads `none` as RESET ROLE. So the token issuer must not let a user choose the role claim, and the authenticator must hold no privilege of its own.
 
 PostgreSQL checks the `CONNECT` privilege of a database only for the authenticator, which opens the connections. SmoothDB checks it for the request role: a request on `/api/<db>` or `/admin/databases/<db>/...` whose role has no `CONNECT` on `<db>` answers 403 (42501), or 401 when it is anonymous. SmoothDB caches the answer per role, so a `GRANT` or `REVOKE CONNECT` takes effect at the next schema cache reload. Template databases are not served.
 
@@ -1003,7 +1030,7 @@ This will automatically reload the schema cache whenever DDL operations (CREATE,
 
 ### Notes
 
-- The listener automatically reconnects if the connection is lost
+- The listener automatically reconnects if the connection is lost, and reloads the schema cache of all databases after a reconnect
 - Schema reloads are performed asynchronously and do not block other operations
 - If a specific database is not found or not active, the reload request for that database is ignored
 - Every reload also reads the [role settings](#role-settings) again

@@ -21,7 +21,7 @@ Cost estimates come from current published API rates.
 
 The dashboard shows:
 
-- a calendar heatmap of the past year
+- a calendar heatmap of the past year; Tab to it and use the arrow keys to read each day
 - daily totals, stacked by tool or model
 - the split between fresh input, output, cache reads and cache writes
 - which projects, AI providers and models your tokens went to
@@ -48,12 +48,19 @@ turn off in settings.
 | `--db <path>`          | Where to keep the history                        |
 | `--open` / `--no-open` | Whether to open a browser                        |
 
+Long options accept both `--port 8080` and `--port=8080`. Use `--help` for usage, since
+`-h` sets the host. Only a port already in use triggers a retry on another port.
+
 ---
 
 ## Configuration
 
 Most of it lives behind the gear icon: theme, default range, how often to rescan, whether to ask
 Anthropic for your plan windows, and price overrides for any model we've got wrong or don't know.
+
+Enter prices in dollars per million tokens, e.g. `1.50`, `1,50` or `$1.50`. Overrides keep the
+model's built-in cache rates relative to the input price. For unknown models, cache reads cost 10%
+of the input price and writes cost 125%.
 
 Paths are environment variables, since they're needed before the app starts. See
 [`.env.example`](https://github.com/NotAFlightRisk/token-usage-dashboard/blob/main/.env.example) for the full list. The ones you'll actually want are
@@ -67,7 +74,7 @@ Paths are environment variables, since they're needed before the app starts. See
 | ----------- | -------------------------------------------------------------- |
 | Claude Code | `~/.claude/projects/**/*.jsonl`, subagent transcripts included |
 | Codex       | `~/.codex/sessions/**/*.jsonl`                                 |
-| OpenCode    | `~/.local/share/opencode/storage/message`                      |
+| OpenCode    | `~/.local/share/opencode/opencode.db`                          |
 
 Adding another is one file in `src/lib/server/sources/`. If a tool writes token counts somewhere
 we can read, it can go in - open an issue with a sample and we'll have a look.
@@ -79,12 +86,15 @@ we can read, it can go in - open an issue with a sample and we'll have a look.
 ### Option 1: Docker
 
 The image is on DockerHub ([`notaflightrisk/token-usage-dashboard`](https://hub.docker.com/r/notaflightrisk/token-usage-dashboard))
-and GHCR. Mount the directories you want read, plus somewhere to keep the database:
+and GHCR. Mount the directories you want read, plus somewhere to keep the database, and set `TZ`
+or days and hours come out in UTC:
 
 ```shell
 docker run -p 127.0.0.1:8080:8080 \
+  -e TZ=Europe/London \
   -v ~/.claude:/home/node/.claude:ro \
   -v ~/.codex:/home/node/.codex:ro \
+  -v ~/.local/share/opencode:/home/node/.local/share/opencode:ro \
   -v token-usage:/data \
   notaflightrisk/token-usage-dashboard
 ```

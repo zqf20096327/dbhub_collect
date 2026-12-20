@@ -11,7 +11,7 @@
   <a href="https://packagist.org/packages/albertoarena/laravel-truss"><img alt="Total downloads" src="https://img.shields.io/packagist/dt/albertoarena/laravel-truss.svg?style=flat"></a>
   <a href="https://github.com/albertoarena/laravel-truss/actions/workflows/run-tests.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/albertoarena/laravel-truss/run-tests.yml?branch=main&amp;label=tests&amp;style=flat"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/packagist/l/albertoarena/laravel-truss.svg?style=flat"></a>
-  <a href="https://whyphp.dev"><img alt="Why PHP in 2026" src="https://img.shields.io/badge/Why_PHP-in_2026-7A86E8?style=flat&amp;labelColor=18181b"></a>
+  <a href="https://phplives.dev/entries/laravel-truss/"><img alt="Featured on phplives.dev" src="https://phplives.dev/badge.svg"></a>
 </p>
 
 Laravel Truss is a live database structure viewer. It scans your live schema and renders it as a scrollable, zoomable ER diagram right inside your app, so you can see how the tables actually connect without opening a DB client. It reads **structure only** (tables, columns, keys, indexes); row data is never queried or exposed.
@@ -23,7 +23,7 @@ Laravel Truss is a live database structure viewer. It scans your live schema and
 ## Features
 
 - Live ER diagram of your database, rendered with Mermaid.
-- Focus mode: a table and its foreign-key neighbours, centred and highlighted. The picker is searchable, matching anywhere in the table name, so it stays usable on a schema with hundreds of tables.
+- Focus mode: a table and its foreign-key neighbours, centred and highlighted. The picker is searchable, matching anywhere in the table name, so it stays usable on a schema with hundreds of tables. Press Cmd-K (Ctrl-K on Windows and Linux) to jump to it from anywhere on the page.
 - Filter by table name, and toggle native types against Laravel-style labels.
 - Map-style pan and zoom, with auto-fit and a Fit button.
 - Export the diagram as PNG or SVG, or its structure as JSON, CSV, a Markdown data dictionary, DBML, or a token-trimmed `llm` format, from the browser or, for CI and tooling, from the command line with `php artisan truss:export`. Structure-only and deterministic. `--format=html` writes the whole diagram as one self-contained file that opens with no server and no install.

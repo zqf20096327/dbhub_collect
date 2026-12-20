@@ -36,6 +36,7 @@ Pipedrive.
 - [Tech stack](#tech-stack)
 - [Quickstart (local development)](#quickstart-local-development)
 - [Self-hosting](#self-hosting)
+- [Integrations](#integrations)
 - [Tests](#tests)
 - [Project status](#project-status)
 - [Contributing](#contributing)
@@ -138,6 +139,17 @@ The app runs at `http://localhost:3000`. Sign-in needs a provider: Google (see
 [`docs/deploy.md`](docs/deploy.md)) or any OIDC IdP. For local exploration you can sign in without
 either, using the dev-login route or the bundled Authelia provider.
 
+To exercise email without a Google tenant, set `IMAP_ENABLED=true` in `.env` and bring up the
+bundled mail services:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d dovecot mailpit ca-bundle-init
+```
+
+Then connect a mailbox over IMAP and SMTP from settings. [`docs/email-dev.md`](docs/email-dev.md) has the
+development credentials, the walkthrough for sending, receiving and trashing against the real
+servers, and what the IMAP provider deliberately does not do.
+
 To exercise single sign-on without a Google tenant, bring up the bundled Authelia provider and sign
 in with **Sign in with SSO**:
 
@@ -164,6 +176,13 @@ docker compose up -d --build
 Caddy provisions TLS for your domain automatically; Postgres and Garage stay on the internal
 network. See [`docs/deploy.md`](docs/deploy.md) for the full guide, including Google OAuth
 setup, the `s3.` subdomain for file uploads, and every required environment variable.
+
+## Integrations
+
+Scripts and website form handlers call the HTTP API under `/api/v1` with API tokens; the endpoints,
+errors, token management and OpenAPI export are documented in [`docs/api.md`](docs/api.md).
+
+AI clients connect through the OAuth-authenticated MCP server described in [`docs/mcp-server.md`](docs/mcp-server.md).
 
 ## Tests
 

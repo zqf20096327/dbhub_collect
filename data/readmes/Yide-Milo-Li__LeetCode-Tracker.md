@@ -16,7 +16,7 @@ A local-first desktop workbench for algorithm practice: bring your own JSONL cat
 
 LeetCode Tracker packages the React interface, Fastify API, SQLite engine (schema v12), and a private Node.js 26.13.0 runtime into native Tauri desktop apps for **Windows 11 x64** and **Apple Silicon macOS 14+** (`aarch64-apple-darwin`) with aligned behavior and a single-file cross-device migration bundle. **End users do not need to install Node.js, npm, Git, or Rust.**
 
-Version 1.6.0 adds an AI chat that can read your tracker and propose changes for you to confirm, an embedded LeetCode practice view with a chat and note panel in the desktop app, and Sign in with ChatGPT for the OpenAI provider. Chat conversations stay in the profile database on this device. Use App updates on official desktop builds from 1.4.0 onward. Upgrading from 1.3.1 or earlier requires one manual install. [1.6.0 release notes](docs/releases/1.6.0.md)
+Version 1.7.0 adds chat commands, question editing and history search. Simple tracker lookups can run locally. Gemini now uses Gemini 4 Helium. Use App updates on official desktop builds from 1.4.0 onward. Upgrading from 1.3.1 or earlier requires one manual install. [1.7.0 release notes](docs/releases/1.7.0.md)
 
 ## Download and start
 
@@ -24,8 +24,8 @@ Download the installer for your OS from the [latest release](https://github.com/
 
 | Platform | Download | How to install & open |
 | --- | --- | --- |
-| **Windows 11 x64** | `LeetCode-Tracker_1.6.0_x64-setup.exe` | 1. Run the per-user installer (no administrator rights needed).<br>2. If Windows SmartScreen warns that the installer is unsigned, click **More info → Run anyway**.<br>3. Launch **LeetCode Tracker** from the Start Menu or Desktop shortcut. |
-| **macOS 14+ (Apple Silicon)** | `LeetCode-Tracker_1.6.0_aarch64.dmg` | 1. Open the `.dmg` and drag **LeetCode Tracker.app** into **Applications**.<br>2. Because the bundle is ad-hoc signed and unnotarized, if Gatekeeper warns on first open, go to **System Settings → Privacy & Security → Open Anyway** (or right-click **LeetCode Tracker.app → Open**). If needed, verify checksum and run `xattr -cr "/Applications/LeetCode Tracker.app"`.<br>3. Closing the red window button hides the window while keeping the sidecar ready in the Dock; click the Dock icon to reopen or press `Cmd+Q` to quit cleanly. |
+| **Windows 11 x64** | `LeetCode-Tracker_1.7.0_x64-setup.exe` | 1. Run the per-user installer (no administrator rights needed).<br>2. If Windows SmartScreen warns that the installer is unsigned, click **More info → Run anyway**.<br>3. Launch **LeetCode Tracker** from the Start Menu or Desktop shortcut. |
+| **macOS 14+ (Apple Silicon)** | `LeetCode-Tracker_1.7.0_aarch64.dmg` | 1. Open the `.dmg` and drag **LeetCode Tracker.app** into **Applications**.<br>2. Because the bundle is ad-hoc signed and unnotarized, if Gatekeeper warns on first open, go to **System Settings → Privacy & Security → Open Anyway** (or right-click **LeetCode Tracker.app → Open**). If needed, verify checksum and run `xattr -cr "/Applications/LeetCode Tracker.app"`.<br>3. Closing the red window button hides the window while keeping the sidecar ready in the Dock; click the Dock icon to reopen or press `Cmd+Q` to quit cleanly. |
 
 > [!TIP]
 > **Running from a source checkout instead?** Run `npm run desktop` (works on both Windows and macOS), `start.bat` on Windows, or `npm run desktop:mac` / `./scripts/start-desktop.sh` on macOS (pass `--port 3001` or `PORT=3001` to customize the port). Source mode requires **Node.js >=26.13.0 <27**.
@@ -45,7 +45,7 @@ Download the installer for your OS from the [latest release](https://github.com/
 3. **Review progress & Topic Insights (`Progress`)**: View outcome KPIs, the 365-day activity heatmap, difficulty mastery, topics worth attention, and the searchable, recency-ordered **Topic Insights** table (expand any topic row for 30-day evidence).
 4. **Write notes, export, or switch computers (`Notes` & `Settings`)**: Edit Markdown notes with Split/Edit/Preview modes, local format-on-save (with undo), optional AI formatting, and Notion card copying or Markdown, ZIP, and CSV export. Moving between Windows and macOS? Export one **Snapshot Bundle v5** under **Settings → Data → Export migration file** and import it on the other computer (**Settings → Data → Import migration file**).
 
-The Windows installer is **unsigned** and uses the Evergreen WebView2 runtime (downloading its bootstrapper if missing, which requires internet access). Windows 11 x64 is the primary Windows target; clean-machine installation, Windows 10 compatibility, Apple Developer ID notarization, and non-developer Mac Gatekeeper UX remain outside automated checks. See [installation, data paths, and troubleshooting](docs/desktop.md) and [1.6.0 release notes](docs/releases/1.6.0.md).
+The Windows installer is **unsigned** and uses the Evergreen WebView2 runtime (downloading its bootstrapper if missing, which requires internet access). Windows 11 x64 is the primary Windows target; clean-machine installation, Windows 10 compatibility, Apple Developer ID notarization, and non-developer Mac Gatekeeper UX remain outside automated checks. See [installation, data paths, and troubleshooting](docs/desktop.md) and [1.7.0 release notes](docs/releases/1.7.0.md).
 
 ### Bring your own catalog
 
@@ -90,7 +90,7 @@ Browse a filterable problem list alongside a Markdown editor and CommonMark/GFM 
 
 ### Appearance and keyboard access
 
-Ten palettes, English/Chinese text, and light/dark/system appearance support desktop work, and selecting a palette dynamically tints the window/Dock icon to match. The nine screenshots show 1.6.0 in English with the default light palette and synthetic catalog, practice, and chat data.
+Ten palettes, English/Chinese text, and light/dark/system appearance support desktop work, and selecting a palette dynamically tints the window/Dock icon to match. The nine screenshots show 1.7.0 in English with the default light palette and synthetic catalog, practice, and chat data.
 
 | Shortcut | Action |
 | --- | --- |
@@ -123,7 +123,7 @@ See the [workflow guide](docs/desktop-workflow.md) for input guards and context-
 - The installed desktop profile stores SQLite and backups under `%LOCALAPPDATA%\com.leetcodetracker.desktop\` on Windows or `~/Library/Application Support/com.leetcodetracker.desktop/` on macOS. It does not automatically adopt a source checkout's `.local` database.
 - API keys are stored in local SQLite settings without operating-system credential encryption. Raw database backups can contain keys; keep them private.
 - AI features send task-relevant inputs to the selected provider or configured gateway. These can include candidate problem metadata, strategy/override text, pasted progress text, or explicitly selected note text for AI formatting. Existing code blocks, inline code, formulas, links and other protected blocks are not sent as provider text. AI-assisted progress import and AI note formatting require a working provider; local note formatting does not.
-- Supported models and per-model reasoning effort controls in Settings: **Google Gemini** (`models/gemini-4-hydrogen` via `thinkingConfig.thinkingLevel`), **OpenAI** (`gpt-6-luna`, `gpt-6.1-terra` via `reasoning_effort`), and **DeepSeek** (`deepseek-flash` via `reasoning_effort` and `thinking`). OpenAI can also run on a ChatGPT plan through **Sign in with ChatGPT**, which lists the models your account offers. Sign-in state stays on the device.
+- Supported models and per-model reasoning effort controls in Settings: **Google Gemini** (`models/gemini-4-helium` via `thinkingConfig.thinkingLevel`), **OpenAI** (`gpt-6-luna`, `gpt-6.1-terra` via `reasoning_effort`), and **DeepSeek** (`deepseek-flash` via `reasoning_effort` and `thinking`). OpenAI can also run on a ChatGPT plan through **Sign in with ChatGPT**, which lists the models your account offers. Sign-in state stays on the device.
 - AI chat sends the conversation, the attached problem's practice summary and saved note, and any lookup results to the selected provider. Conversations, ChatGPT tokens, and API keys are stored unencrypted in local SQLite and appear in raw backups.
 - Portable **Snapshot Bundle v5** (SQLite schema v12) is the complete one-time Windows ↔ macOS migration path for the catalog, saved practice progress, history, notes, plans, review state, and non-sensitive settings (`Settings → Data → Export migration file` / `Import migration file`). It excludes provider keys, ChatGPT sign-in state and AI chat conversations, preserves keys already configured on the target, validates references before writing, and replaces the target business profile only after confirmation. Legacy v1 bundles remain partial restore files; v2/v3 imports remain supported (v2 maps missing outcomes to unknown). Incompatible legacy exports fail explicitly rather than dropping newer policy/feedback semantics.
 
@@ -165,7 +165,7 @@ CI checks TypeScript, automated tests, the production frontend, documentation, n
 
 ## Documentation
 
-- [Documentation index](docs/README.md) · [Desktop installation](docs/desktop.md) · [1.6.0 release notes](docs/releases/1.6.0.md) · [MCP setup](apps/mcp/README.md)
+- [Documentation index](docs/README.md) · [Desktop installation](docs/desktop.md) · [1.7.0 release notes](docs/releases/1.7.0.md) · [MCP setup](apps/mcp/README.md)
 - [Data format](docs/data-format.md) · [Device sync](docs/sync.md) · [AI providers](docs/llm-providers.md) · [Topic insights](docs/topic-practice-insights.md)
 - [Architecture](docs/architecture.md) · [Applications](apps/README.md) · [Shared packages](packages/README.md)
 - [Tests](tests/README.md) · [Scripts](scripts/README.md) · [Roadmap](docs/roadmap.md)

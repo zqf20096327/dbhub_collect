@@ -4,7 +4,7 @@
 
 Bundle trusted MCP servers, agent skills, and project rules into one shareable install command. Apply across 30 AI IDEs and CLI tools with a single link.
 
-[![Version](https://img.shields.io/badge/version-0.9.8-blue)](apps/cli/package.json)
+[![Version](https://img.shields.io/badge/version-0.9.9-blue)](apps/cli/package.json)
 [![npm](https://img.shields.io/npm/v/vibebasket)](https://www.npmjs.com/package/vibebasket)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue)](tsconfig.base.json)
 [![CI](https://img.shields.io/badge/ci-github_actions-green)](https://github.com/mhmtayberk/VibeBasket/actions/workflows/ci.yml)
@@ -68,20 +68,20 @@ Start here:
 | Visual Studio Code | ✅ | — | — |
 | Claude Code | ✅ | ✅ | — |
 | GitHub Copilot | ✅ | ✅ | ✅ |
-| Continue | ✅ | ✅ | — |
+| Continue | ✅ | ✅ | ✅ |
 | Roo Code | ✅ | ✅ | ✅ |
-| Codex CLI | ✅ | — | — |
-| Gemini CLI | ✅ | ✅ | — |
-| Antigravity | ✅ | — | — |
-| JetBrains Junie | ✅ | — | — |
-| Kiro | ✅ | ✅ | — |
-| Cline CLI | ✅ | — | — |
-| Zed | ✅ | ✅ | — |
+| Codex CLI | ✅ | ✅ | ✅ |
+| Gemini CLI | ✅ | ✅ | ✅ |
+| Antigravity | ✅ | ✅ | ✅ |
+| JetBrains Junie | ✅ | ✅ | ✅ |
+| Kiro | ✅ | ✅ | ✅ |
+| Cline CLI | ✅ | ✅ | ✅ |
+| Zed | ✅ | ✅ | ✅ |
 | Hermes | ✅ | ✅ | — |
 | OpenClaw | ✅ | ✅ | — |
 | Void Editor | ✅ | — | — |
 | Aider | — | ✅ | ✅ |
-| DeepSeek-TUI | ✅ | — | — |
+| DeepSeek-TUI (Community) | ✅ | ✅ | — |
 | Cortex Code | ✅ | ✅ | — |
 | Goose | ✅ | — | — |
 | IBM Bob | ✅ | ✅ | — |
@@ -94,7 +94,7 @@ Start here:
 | Autohand Code | ✅ | ✅ | — |
 | Crush | ✅ | ✅ | — |
 
-22 supported targets auto-install Skills. 9 supported targets auto-install Rules. All MCP-capable targets auto-install MCP servers.
+27 supported targets auto-install Skills. 17 supported targets auto-install Rules. All MCP-capable targets auto-install MCP servers.
 
 ## Core Capabilities
 

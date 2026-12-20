@@ -66,6 +66,12 @@ Ouvrir :
 
 💡 Le démarrage du serveur lance automatiquement les migrations du schéma de base de données avec [**db-migrate**](https://db-migrate.readthedocs.io/en/latest/). Se réferrer à sa documentation pour en savoir plus sur les commandes et les API de migration.
 
+Avec plusieurs instances de l'API, désactiver les migrations au démarrage (`MIGRATIONS_ON_START=false`) et les jouer une seule fois avant de déployer le code :
+
+```sh
+npm run migrate
+```
+
 ### Données de tests dans la base
 
 ```sh
@@ -90,16 +96,7 @@ npm test
 
 ### Environnement de préproduction et production
 
-Le workflow [Docker Image CI](https://github.com/AgenceBio/cartobio-api/blob/main/.github/workflows/docker.yml) dispose de trois jobs :
-
-- `build`
-    - construit les images docker [agencebio/cartobio-api](https://hub.docker.com/r/agencebio/cartobio-api/tags)
-- `deploy-staging`
-    - déclenché par un nouveau commit dans la branche `main`
-    - déploie l'API de préproduction
-- `deploy-production`
-    - déclenché par un nouvrau tag
-    - déploie l'API de production
+Les GitHub Actions ne construisent plus d'images docker et ne déploient plus l'API.
 
 Pour créer un tag :
 
@@ -160,8 +157,17 @@ L'application lit les variables définies dans un fichier `.env`.
 | `NOTIFICATIONS_AB_SSO_CLIENT_SECRET`        | ``                                                                    | Secret du client OAuth pour le SSO de l'Agence Bio.                                                                                 |
 | `NOTIFICATIONS_AB_SSO_AUTHORIZATION_METHOD` | `header`                                                              | Méthode d'envoi des identifiants OAuth (`header` ou `body`).                                                                        |
 | `NOTIFICATIONS_AB_SSO_CALLBACK_URI`         | `https://cartobio.agencebio.org/api/auth-provider/agencebio/callback` | URI de redirection après authentification auprès du SSO de l'Agence Bio.                                                            |
+| `ATTESTATIONS_PRODUCTIONS_STORAGE`          | `local`                                                               | Stockage des attestations : `local` (répertoire ci-dessous) ou `s3` (bucket partagé, requis dès 2 instances de l'API).              |
 | `ATTESTATIONS_PRODUCTIONS_DIRECTORY`        | `.`                                                                   | Répertoire dans lequel sont stockées les attestations de production.                                                                |
+| `ATTESTATIONS_PRODUCTIONS_S3_ENDPOINT`      | ``                                                                    | Endpoint S3 si hors AWS (ex. MinIO). Vide = AWS.                                                                                    |
+| `ATTESTATIONS_PRODUCTIONS_S3_REGION`        | `us-east-1`                                                           | Région S3.                                                                                                                          |
+| `ATTESTATIONS_PRODUCTIONS_S3_BUCKET`        | ``                                                                    | Bucket des attestations (obligatoire en `s3`, vérifié au démarrage).                                                                                      |
+| `ATTESTATIONS_PRODUCTIONS_S3_PREFIX`        | `attestations/`                                                       | Préfixe des clés dans le bucket, non vide et terminé par `/` (vérifié au démarrage).                                                                                                    |
+| `ATTESTATIONS_PRODUCTIONS_S3_FORCE_PATH_STYLE`| `true`                                                                | Adressage par chemin (MinIO et la plupart des S3 hors AWS).                                                                         |
+| `ATTESTATIONS_PRODUCTIONS_S3_ACCESS_KEY_ID` | ``                                                                    | Clé d'accès S3. Les deux clés ou aucune ; aucune = chaîne d'identifiants par défaut du SDK AWS.                                                                 |
+| `ATTESTATIONS_PRODUCTIONS_S3_SECRET_ACCESS_KEY`| ``                                                                    | Clé secrète S3.                                                                                                                     |
 | `MAIL_URL`                                  | `smtp://localhost:1025`                                               | URL de connexion au serveur SMTP utilisé pour l'envoi des e-mails.                                                                  |
+| `MIGRATIONS_ON_START`                       | `true`                                                                | Joue `db-migrate up` au démarrage (`true` ou `false` seulement, autre valeur = refus). `false` dès 2 instances : migrations via `npm run migrate`, avant le déploiement.                |
 
 ## Brancher au Webservice des Douanes
 

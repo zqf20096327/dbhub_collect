@@ -156,13 +156,19 @@ them:
 | Guide | For |
 | --- | --- |
 | [What fpdb does while you play](docs/fair-play.md) | what runs at the table, what only runs afterwards, and what rooms say about it |
+| [Hand review](docs/hand-review.md) | mark a hand from the HUD, find it, replay and annotate it, review it; what is certified and what is not |
+| [Hand-review annotations](docs/hand-review-annotations.md) | local favorites, notes, review status, tags, and portable backup archives |
 | [Moving from PokerTracker 4 or Holdem Manager 3](docs/migrate-from-pt4-hm3.md) | bring your hand history over: where the files are, the import wizard, what comes next |
 | [Study Explorer quick start](docs/study-explorer-quick-start.md) | spot → compare → visualize → hands, in five minutes |
 | [Reading differences responsibly](docs/reading-differences.md) | what a Hero-vs-Field gap is, and is not |
 | [Reading the visualizations](docs/study-visualizations.md) | sizing, matrices, heatmaps, range grid, strength, EV |
 | [Research for Omaha](docs/research-omaha.md) | the PLO study pack and what four cards change |
+| [PLO river population studies](docs/plo-river-studies.md) | river studies by exact action line, with the blockers of the bettor |
 | [Research for tournaments](docs/research-tournaments.md) | the MTT pack, stack-depth bands, what fpdb cannot know |
 | [Research Browser in five minutes](docs/research-quick-start.md) | the power-user path: building a query by hand |
+| [Research export](docs/research-export.md) | opt-in, privacy-preserving, versioned aggregate exports for offline research |
+| [Preflop opportunities export](docs/research-preflop-opportunities.md) | exact observed preflop decisions of a filtered population, with coverage counts, under the pinned v1 review contract -- opt-in, local, anonymized by default |
+| [Longitudinal windows](docs/research-longitudinal.md) | descriptive performance over fixed windows and along the series: bb/100, EV coverage, stake exposure, uncertainty, dated stake transitions, session quotes, versioned privacy-preserving export, consented paired comparison, read-only Study Explorer panel -- no causal claims |
 | [Analytics concepts](docs/analytics-concepts.md) | opportunity, sample, SPR, pot type, realized vs EV |
 | [Advanced HUD guide](docs/hud-advanced-guide.md) | the reference packages and popups |
 | [Dynamic HUD guide](docs/hud-dynamic-guide.md) | panels, thresholds, what is truly live |
@@ -172,7 +178,7 @@ them:
 | [research-browser.md](docs/research-browser.md), [query-engine.md](docs/query-engine.md), [dynamic-panels.md](docs/dynamic-panels.md), [stat-definitions.md](docs/stat-definitions.md), [icm.md](docs/icm.md) | implementation reference |
 
 Every screenshot above is generated from a **deterministic demo workspace** of
-invented players — no private hand history is ever needed:
+invented players — no private hand history is ever needed (see [Demo mode](#demo-mode)):
 
 ```sh
 python tools/make_demo_workspace.py
@@ -258,7 +264,9 @@ amounts in big blinds, its action history and its decision metrics (SPR, bet
 sizing, MDF, fold equity), the results calendar, and the Hand Viewer's bounded
 cache, hand-number search and faster profit curves. The decision metrics
 module is contributed as written in the fork; the others were rewritten on
-fpdb-3 from that work.
+fpdb-3 from that work. The TheCrawler Dark and TheCrawler Light themes follow
+the colour system Gabriel designed and documented there
+([`docs/COLOR_SYSTEM.md`](https://github.com/thecrawler1/fpdb-3/blob/personal/docs/COLOR_SYSTEM.md)).
 
 ### Existing clones after a history rewrite
 
@@ -294,7 +302,7 @@ The available packagers depend on the platform:
 
 ## 🔧 Requirements
 
-- Source installation: Python 3.11+ (3.13 recommended).
+- Source installation: Python 3.11.5+ (3.13 recommended).
 - PyOxidizer binaries: no system Python is required; they embed CPython
   3.11.10, the newest PyOxidizer 0.24 can link (see `pyoxidizer.bzl`).
 - OS: Linux, Windows, macOS
@@ -345,6 +353,42 @@ python fpdb_3_legacy/fpdb.pyw
 # HUD process
 python fpdb_3_legacy/HUD_main.pyw
 ```
+
+### Demo mode
+
+Want to see what fpdb does without importing a single real hand? One command
+builds a **demo workspace** of invented players, hands and statistics in
+`~/fpdb-demo`, with its own database and its own `HUD_config.xml`:
+
+```bash
+python tools/make_demo_workspace.py                  # build ~/fpdb-demo (about a minute)
+python fpdb_3_legacy/fpdb.pyw -c ~/fpdb-demo/HUD_config.xml
+```
+
+Your own configuration and your own database are never read or written. The
+build is deterministic (same seed, same hands, same statistics), so it is also
+what the screenshots in this README are taken from. It covers:
+
+| Corpus | What it contains |
+| --- | --- |
+| Hold'em cash | 6-max No Limit ring games, twelve invented playing styles, 120 days of sessions |
+| Tournaments | PokerStars sit-and-gos and multi-table tournaments, with summaries, places and prizes |
+| Lottery sit-and-gos | Winamax Expresso (3-max, prize pool a multiple of the buy-in) |
+| Omaha and mixed games | Omaha, Omaha Hi/Lo, `Mixed NLH/PLO` and `Mixed Omaha H/L` rotations, cash and tournaments |
+| HORSE, HOSE and 8-Game | Stud, Razz, Stud Hi/Lo, 2-7 Triple Draw and the flop games, rotating: cash, sit-and-gos and tournaments |
+
+Useful options:
+
+```bash
+python tools/make_demo_workspace.py --hands 8000 --out /tmp/fpdb-demo   # more hands, other folder
+python tools/make_demo_workspace.py --seed 7                            # another, equally reproducible, set
+python tools/make_demo_workspace.py --generate-only                     # write the hand files, skip the import
+```
+
+Three reference HUD configurations are generated next to it
+(`HUD_config.xml` Basic, `HUD_config.advanced.xml`, `HUD_config.dynamic.xml`);
+launch with the one you want to look at. The workspace's own `README.md` lists
+what to open first.
 
 ### macOS prebuilt builds
 

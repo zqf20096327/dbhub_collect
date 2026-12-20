@@ -1,10 +1,10 @@
 {
  "timgit/pg-boss": {
-  "commit_7d": 20,
-  "commit_90d": 529,
-  "rel_ver": "12.40.1",
-  "rel_pub": "2026-12-01",
-  "rel_days": 15,
+  "commit_7d": 62,
+  "commit_90d": 509,
+  "rel_ver": "12.43.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 94,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "TypeScript": 97,
    "JavaScript": 2,
@@ -22,67 +22,77 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
    {
-    "t": "12.40.1",
-    "d": "2026-12-01",
-    "n": "* Security: `createQueue()` wrote its options object into SQL without escaping single quotes. A string value in the options, such as `name` or a key that isn't a documented option, could end the literal and run SQL with the database role pg-boss connects as. An application is affected when it passes input it doesn't control into `createQueue()` options. The queue name argument, `policy` and `deadLetter` are validated and were not affected. pg-boss now escapes quotes and backslashes in every value it writes "
+    "t": "proxy-1.16.0",
+    "d": "2026-12-18",
+    "n": "Requires pg-boss 12.43.0 or later.\r\n\r\nGET /api/findJobs takes state, and orderByField with orderByDirection, as findJobs() takes where and orderBy. orderByField is createdOn, startedOn or completedOn. orderByDirection is asc or desc, and it's required with orderByField. Ordering by completedOn returns only finished jobs. state can't be combined with queued. Thanks to [@Liz-Lian](https://github.com/Liz-Lian) for the change in [#1029](https://github.com/timgit/pg-boss/pull/1029).\r\n\r\nSecurity: bodyLimit counts"
    },
    {
-    "t": "dashboard-1.15.1",
-    "d": "2026-12-01",
-    "n": "* Security: the jobs pages wrote each segment of a custom column path, such as `data.tenant.id`, into SQL with only its single quotes doubled. When the dashboard's database session has `standard_conforming_strings` set to `off`, a path in the page's URL could end the literal and run a subquery with the dashboard's database role. The setting has been `on` by default since PostgreSQL 9.1. PostgreSQL 19 and later refuse `off`. With it on, the dashboard was not affected. Each segment is now an escape string lit"
+    "t": "dashboard-2.1.1",
+    "d": "2026-12-18",
+    "n": "* Security: a link from dashboard 1.x with `?db=` is redirected to the same path with `?schema=`. A path that started with `//` made that redirect point at another host. The redirect now collapses leading slashes to one. Thanks @qedix. See [GHSA-p8h8-62hc-h2v8](https://github.com/timgit/pg-boss/security/advisories/GHSA-p8h8-62hc-h2v8)."
    },
    {
-    "t": "12.40.0",
-    "d": "2026-11-25",
-    "n": "* A worker whose `complete()` or `fail()` loses its database connection runs it again, up to two more times, before it fails the batch. Each run is limited to the attempt the worker fetched. A statement that landed before the drop therefore doesn't settle the job twice. A transactional worker's completion is not run again, since the handler's writes were on the connection that dropped.\n* A worker retries a completion or failure that loses its database connection.\n* Fix: a second instance started with the sa"
+    "t": "12.43.0",
+    "d": "2026-12-17",
+    "n": "Schema version: **49**, unchanged since 12.42.0.\r\n\r\n* `findJobs()` added `where` and `orderBy` options. `where` filters on `id`, `singletonKey`, `data` and `state`.  `orderBy` sorts by `createdOn`, `startedOn` or `completedOn`. The existing `after` option pages through any of them. The top-level `id`, `key`, `data` and `queued` options still work, but not together with `where`. The [`findJobs()` docs](https://pgboss.io/api/jobs#findjobs-name-options) have a table of what each filter and order reads. Thanks "
    },
    {
-    "t": "proxy-1.15.0",
-    "d": "2026-11-25",
-    "n": "Requires pg-boss **12.40.0** or later.\r\n\r\n* `GET /api/getSubscriptions` lists event subscriptions, as `getSubscriptions()` does. It takes an optional `event`, a `limit`, and `afterEvent` with `afterName` to read the next page. The OpenAPI spec lists it with the other event routes.\r\n* `GET /api/getWarnings` lists persisted warnings, newest first, as `getWarnings()` does. It takes an optional `type`, a `limit`, and `after` with the last warning's `id` to read the next page. The OpenAPI spec lists it with the "
+    "t": "12.42.2",
+    "d": "2026-12-17",
+    "n": "* Fix: `stop()` could close its connections while a crash recount was still running. The recount then failed with \"Database not opened\", an unhandled rejection when nothing listened for `error`."
    },
    {
-    "t": "dashboard-1.15.0",
-    "d": "2026-11-25",
-    "n": "* Built with pg-boss 12.40.0. Move to 1.15.0 when the application moves to 12.40. Against a 12.39 database (schema 47), opening, cancelling, resuming or deleting a job, sending a job, creating a queue, and adding or removing a schedule fail with `pg-boss database requires migrations`. Stay on 1.14.x until the application upgrades. See [Matching pg-boss versions](https://pgboss.io/dashboard#matching-pg-boss-versions)."
+    "t": "dashboard-2.1.0",
+    "d": "2026-12-16",
+    "n": "Pause and resume a queue from its page, and the queue page's controls in an Actions menu.\r\n\r\n* **Pause queue** in the new **Actions** menu on a queue's page calls `pauseQueue()` after a confirmation. Active jobs finish. Workers fetch no new jobs from the queue until it resumes. Pausing needs pg-boss 12.40 or later on the instances working the queue. An instance on an earlier release doesn't read the pause and keeps fetching. Thanks @blue2cat (#1048).\r\n* A **Backlog** chart under the counts shows the last ho"
    },
    {
-    "t": "12.39.0",
-    "d": "2026-11-21",
-    "n": "* Docs: `fromKysely()` and `fromPrisma()` can't be the constructor `db` while `migrate` or `supervise` is on. Thanks to [@AsyncNigam](https://github.com/AsyncNigam) for [#1014](https://github.com/timgit/pg-boss/pull/1014).\nDashboard users need dashboard 1.14.0, which is built for schema 47. Dashboard 1.13.x is built for schema 46. Against a database on 47, its lists still load. Opening, cancelling, resuming or deleting a job, sending a job, creating a queue, and adding or removing a schedule fail with `pg-b"
+    "t": "12.42.1",
+    "d": "2026-12-15",
+    "n": "Schema version: **49**, unchanged since 12.42.0.\r\n\r\n* Fix: since 12.42.0, a dead letter queue with a `short`, `stately` or `exclusive` policy didn't create a failed job's copy when another job held the copy's `singletonKey`. The failed job stayed in its own queue. Every failed job now gets its copy. A copy in a `short`, `stately` or `exclusive` dead letter queue keeps a null policy and runs as a standard job. Copies with the same key can then be active at the same time. `singleton` and `key_strict_fifo` dea"
    },
    {
-    "t": "proxy-1.14.0",
-    "d": "2026-11-21",
-    "n": "Requires pg-boss **12.39.0** or later.\r\n\r\n* `schedule` takes `precision` in its options, `minute` (the default) or `second`. With `second`, a cron expression with a seconds field sends a job for every occurrence. See [Schedules with second precision](https://pgboss.io/api/scheduling#schedules-with-second-precision).\r\n* Dependency updates, including hono 4.13.19 and @hono/node-server 2.1.11."
+    "t": "12.42.0",
+    "d": "2026-12-13",
+    "n": "* Fix: a worker that returned a `Date`, or a `complete()` or `fail()` given one as `data`, failed the job. Postgres rejected the bare string a `Date` serializes to. A `Date` or a `URL` is now stored as `{ value }`, as a string is. A `perJobResults` handler that returned one as `output` stored a bare JSON string, and now stores `{ value }` too. Thanks to [@Naman-Gururani](https://github.com/Naman-Gururani) for the fix in [#1032](https://github.com/timgit/pg-boss/pull/1032)."
    },
    {
-    "t": "dashboard-1.14.0",
-    "d": "2026-11-21",
-    "n": "* Built with pg-boss 12.39.0. Move to 1.14.0 when the application moves to 12.39. Against a 12.38 database (schema 46), opening, cancelling, resuming or deleting a job, sending a job, creating a queue, and adding or removing a schedule fail with `pg-boss database requires migrations`. Stay on 1.13.x until the application upgrades. See [Matching pg-boss versions](https://pgboss.io/dashboard#matching-pg-boss-versions)."
+    "t": "dashboard-2.0.0",
+    "d": "2026-12-09",
+    "n": "- **Instances** lists the pg-boss instances registered in the database, live, quiet or stopped, with their versions, hosts and connections. An instance's page shows its pool, CPU, memory, event loop, workers and options. The registry needs pg-boss 12.36.\n* Each entry in `DATABASE_URL` can name its pg-boss schema with `?schema=`, and a menu in the top bar switches between schemas. See [Schemas](#schemas).\n* The dashboard reads any database on pg-boss schema version **32** or later (pg-boss 12.21 or later). C"
    },
    {
-    "t": "12.38.2",
-    "d": "2026-11-10",
-    "n": "* Fix: `publish()` with `{ db }` looked up the subscribed queues on pg-boss's own pool instead of the `db` passed in. Inside a transaction, the lookup took a second pool connection while the transaction held its own. After `stop()`, `publish()` rejected even with a valid `db`. The lookup now runs on the `db` passed in, like the `send()` calls that follow it. Thanks to [@Kalos-S](https://github.com/Kalos-S) for the fix in [#1001](https://github.com/timgit/pg-boss/pull/1001).\n* fix(pubsub): publish() looks up"
+    "t": "12.41.0",
+    "d": "2026-12-04",
+    "n": "* Security: an instance with `migrate: true` ran the commands stored in the `bam` table, such as index builds and data migrations, as written and with its own database role. In a deployment where the application connects as a second role with write access to `bam`, that role could store SQL for the migrating instance to run. A deployment that runs every instance as one role was not affected. pg-boss now runs a stored command only when it matches one that a migration of the installed release queued, under th"
    },
    {
-    "t": "dashboard-1.13.1",
-    "d": "2026-11-10",
-    "n": "* `PGBOSS_DASHBOARD_QUERY_TIMEOUT=0` leaves the query timeout to the database. With `0`, the dashboard sends no `SET statement_timeout` and sets no client-side timeout. Behind a transaction pooler, that `SET` would stay on the server connection for the next client. A timeout on a role only the dashboard connects as bounds its queries instead. See [Connection poolers](https://pgboss.io/dashboard#connection-poolers)."
+    "t": "dashboard-1.16.0",
+    "d": "2026-12-04",
+    "n": "* Built with pg-boss 12.41.0. The dashboard runs against a database on a newer schema too, which lets the application upgrade first. What the newer schema adds doesn't show in it. See [Matching pg-boss versions](https://pgboss.io/dashboard#matching-pg-boss-versions)."
    }
   ],
   "etag": {
-   "release": "W/\"e90ea509eceec23896134b0706149b1198ef96b9d452495368ea0a55ff656476\"",
+   "release": "W/\"acbc66ad3807ca7e79733ad35bb3eb79e81917bc4c7356e9ac8c78df85ec21a8\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-16",
+   "2026-12-15",
+   "2026-12-13",
+   "2026-12-09",
+   "2026-12-04",
+   "2026-12-04",
    "2026-12-01",
    "2026-12-01",
    "2026-11-25",
@@ -102,27 +112,17 @@
    "2026-10-14",
    "2026-10-09",
    "2026-10-09",
-   "2026-10-08",
-   "2026-10-05",
-   "2026-10-02",
-   "2026-09-30",
-   "2026-09-26",
-   "2026-09-26",
-   "2026-09-26",
-   "2026-09-23",
-   "2026-09-23",
-   "2026-09-23",
-   "2026-09-22"
+   "2026-10-08"
   ]
  },
  "JasperFx/marten": {
-  "commit_7d": 78,
-  "commit_90d": 955,
-  "rel_ver": "V10.0.0-rc.4",
-  "rel_pub": "2026-11-30",
-  "rel_days": 16,
+  "commit_7d": 88,
+  "commit_90d": 1046,
+  "rel_ver": "V10.4.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 3,
   "rel_n90": 30,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
   "sec_worst": "critical",
@@ -132,7 +132,7 @@
    "GHSA-vmw2-qwm8-x84c(CVE-2026-45288,critical)"
   ],
   "contrib_n": 257,
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "lang": {
    "C#": 99,
    "HTML": 0,
@@ -142,67 +142,77 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261129",
-   "release": "20261201",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
    {
-    "t": "V10.0.0-rc.4",
-    "d": "2026-11-30",
-    "n": "Under `AutoCreate.None`, apply the migration before deploying. The [migration guide](https://martendb.io/migration-guide) has the details, including the changed `DcbConcurrencyException` message.\n- #6213 `IEventDatabase.FetchTagValuesAsync` lists a tag's values, paged by value, with their event counts and sequence span.\n- #6208 `IDocumentStoreDiagnostics.DescribeIndexUsageAsync` reports each index on a document type's table, with its size, scans and writes from PostgreSQL's statistics."
+    "t": "V10.4.0",
+    "d": "2026-12-17",
+    "n": "process-wide Postgres type mapping, so a second store in the same process (an ancillary store, say) cast the type to a"
    },
    {
-    "t": "V9.64.0",
-    "d": "2026-11-29",
-    "n": "- **`TryCorrectProgressInDatabaseAsync()` no longer moves a lagging shard forward** (#6185, backported in #6203). When the high water mark was above the highest assigned sequence, the correction (and `marten --correct`) set *every* progression to that sequence, so a projection or subscription that was behind it skipped the events in between. It now only pulls back the mark and the progressions above that sequence."
+    "t": "V10.3.1",
+    "d": "2026-12-16",
+    "n": "Marten 10.3.1 is a patch release with one fix, needed by Wolverine 7.2.\n\n## Fix\n\n- **Under `UseMandatoryStreamTypeDeclaration`, an append that declares its aggregate type now starts a missing stream** (#6325, PR #6326).\n  - **The problem:** Marten 10.3.0 refused any non-`StartStream` action that would create a stream, even when the `StreamAction` carried an `AggregateType`. In that case the stream type is declared.\n  - **Who hit it:** Wolverine 7.2's `Storage.AppendEvents<T>(id, events)` does a plain `Appen"
    },
    {
-    "t": "V10.0.0-rc.3",
-    "d": "2026-11-24",
-    "n": "- **`TryCorrectProgressInDatabaseAsync()` and `marten --correct` no longer move a lagging shard forward** (#6185, #6197). Only progressions above the highest assigned sequence are pulled back. A shard behind that sequence keeps its position and still processes the events in between."
+    "t": "V10.3.0",
+    "d": "2026-12-15",
+    "n": "deletion, which `DeletedSince`, `DeletedBefore` and retention sweeps rely on. `Delete(document)` also leaves an\n`ON CONFLICT` branch and in the update path now binds the tenant as a parameter, so PostgreSQL prunes to one partition."
    },
    {
-    "t": "V9.63.0",
-    "d": "2026-11-23",
-    "n": "Marten 9.63.0 is a bug-fix release from the 9.0 branch. Most of these fixes are for bugs reported by people outside the core team, and they're backported from the Marten 10 work.\n\n## Fixes\n\n### Aggregates read back in the same session\n- **`ProjectLatest` on an Async aggregate no longer stores a snapshot for the daemon to fold again** (#6145, #6157). The stored snapshot ended up counting the session's events twice once the daemon caught up. `FetchLatest` still returns the current state right after the commit"
+    "t": "V10.2.0",
+    "d": "2026-12-14",
+    "n": "- **The late event probe no longer scans all of `mt_events` under tenant-partitioned events** (#6306, PR #6307 by @erdtsieck). Adding `offset 0` stops PostgreSQL from flattening the lateral subquery into a hash or merge join over every partition. On production-sized data the probe went from a full index scan to a handful of buffer reads.\n- a cheap pre-check means idle databases cost almost nothing;\n- only the node that owns a database's lead shard runs it;\n- it is jittered across databases.\n- each shard get"
    },
    {
-    "t": "V10.0.0-rc.2",
-    "d": "2026-11-23",
-    "n": "- **`IEventStore.RegisteredAggregateTypes()` and `IEventDatabase.FetchAggregateStreamStatsAsync()`** (#6152, #6161). These give stream counts and lengths by aggregate type, in one round trip over `mt_streams`, for CritterWatch's aggregate health view."
+    "t": "V9.64.1",
+    "d": "2026-12-13",
+    "n": "- `IsTenantStoredInCurrentDatabase` and `ForTenant` no longer provision databases.\n- `TryFindDatabase` finds a tenant mapped with `InDatabaseNamed` through its database without running `CREATE DATABASE`.\n- `TenantIds` is filled on every database."
    },
    {
-    "t": "V9.62.0",
-    "d": "2026-11-16",
-    "n": "- **Single instance tenancy no longer starves the thread pool on a tenant's first synchronous session** (#5985). `GetTenant()` for an uncached tenant now checks for the tenant's database, and runs `CREATE DATABASE` when it's missing, with synchronous I/O on the calling thread. It used to block on the async path. The exception is a `Multiplexing` master connection, which Npgsql only supports asynchronously. Together with 9.61.0, all three per-tenant database tenancies (master table, single instance, sharded)"
+    "t": "V10.1.0",
+    "d": "2026-12-13",
+    "n": "- **Behaviour change:** a commit that holds *only* queued SQL no longer creates the store's schema on a brand-new database. Any document or event operation in the same commit still does.\n- **ReadyToRun smoke lane for runtime-async** (#6246, PR #6278). `src/Marten.ReadyToRunSmoke` is published with `PublishReadyToRun=true` and run against Postgres in CI (`./build.sh test-ready-to-run`). With runtime-async on, crossgen2 in SDK 11.0.100 still crashes, so **runtime-async stays off** in Marten and #6246 stays op"
    },
    {
-    "t": "V9.61.0",
-    "d": "2026-11-16",
-    "n": "- **Sharded tenancy never reassigns a tenant that already has a shard** (#5995). A store that hadn't loaded the database pool could re-run the assignment strategy for an already-assigned tenant. It then overwrote the assignment, moving the tenant to another shard while its data stayed on the old one. Two processes racing to assign the same new tenant could also end up on different shards. An existing assignment is now final. If the assigned shard is missing from the pool, Marten throws the new `Marten.Excep"
+    "t": "V10.0.1",
+    "d": "2026-12-11",
+    "n": "Marten 10.0.1 is a patch release on JasperFx 3.24.1.\n\n## Fixes\n\n- **Inline multi-stream projections folded a save in the wrong order under Quick append** (#6265, jasperfx#1399). Under `Quick` and `QuickWithServerTimestamps`, the default append mode in Marten 10, an inline multi-stream projection folded a save's events grouped by identity rule (`a1, a2, a3, b1, b2`) instead of stream order (`a1, b1, a2, b2, a3`). So it could build a different document than the same projection running async. Thanks to @Noblix"
    },
    {
-    "t": "V9.60.0",
-    "d": "2026-11-15",
-    "n": "- The async daemon loads events from the primary under `ReadSessionPreference`, so a lagging standby can no longer make it skip events (#5888).\n## Behaviour changes (see the [migration guide](https://martendb.io/migration-guide.html), \"Key Changes in 9.60.0\")"
+    "t": "V10.0.0",
+    "d": "2026-12-10",
+    "n": "- **The read-only commands never create a database.** `db-assert`, `db-list`, `db-patch`, `db-dump`, `resources check` and `resources statistics` report a missing tenant database instead of creating it. This applies under `CreateDatabasesForTenants()` and single-server tenancy. Only `db-apply`, `resources setup`, `AddResourceSetupOnStartup()` and host start create databases, and only host start drops one (#6229).\n- **`VectorIndex<T>()` no longer drops and rebuilds its HNSW index on every migration,** and `d"
    },
    {
-    "t": "V10.0.0-alpha.1",
-    "d": "2026-11-11",
-    "n": "- **Recompile against Marten 10** (#5733, #5857, #5766, #5853): `Marten.ITransactionParticipant` is now `Weasel.Storage.ITransactionParticipant<NpgsqlConnection, NpgsqlTransaction>` (same method signatures); `OpenTelemetryOptions` derives from JasperFx's `OpenTelemetryOptions<IChangeSet>` and Marten emits on the one process-wide `Marten` `ActivitySource`; `MartenActivator` derives from JasperFx's `StoreActivator` (a database that failed to migrate under `ContinueOnFailures` skips its seeders and rolling-par"
+    "t": "V10.0.0-rc.6",
+    "d": "2026-12-07",
+    "n": "- **Single-server tenancy no longer leaks across tenants.** `MultiTenantedWithSingleServer` refuses a session opened without a tenant instead of falling back to a default database, `SingleServerMultiTenancy.Default` throws, and a mapped tenant is found without provisioning a new database (#6244, #6245, #6241).\n- **The command line never drops a database.** Only host start applies `DropExisting` (#6229 follow-up, #6250).\n- **New `ISingleServerMultiTenancy.TenantsByDatabase()`** lists the tenants mapped to ea"
    },
    {
-    "t": "V9.59.0",
-    "d": "2026-11-09",
-    "n": "- **Pending event ages:** Marten implements JasperFx 2.102.0's `IEventDatabase.FetchFirstEventTimestampsAfterAsync`. It returns the timestamp of the oldest event a shard hasn't processed yet, in one round trip. CritterWatch uses it to report projection lag as time instead of a count of events (#5844).\n- **The command line under Native AOT:** JasperFx 2.101.0 runs the command line from a Native AOT binary, and with Weasel 9.50.0 the `db-*` commands (`db-apply`, `db-assert`, `db-patch`, `db-dump`, `db-list`) "
+    "t": "V10.0.0-rc.5",
+    "d": "2026-12-06",
+    "n": "- **Databases are created before resource setup,** so `CreateDatabasesForTenants` works with `AddResourceSetupOnStartup()`, `resources setup` and `db-apply` (#6229)."
    }
   ],
   "etag": {
-   "release": "W/\"f90bdc2cbe48c0728c9d13721ce42362abdc5cb9aad182e9270dad222e827515\"",
-   "security": "W/\"44b05fa30ffeb470a401a480463bd9ef30cbd9a6a8d0f3b9bf13d354f2692a81\""
+   "release": "W/\"20f371132dd51dcabc488d264f6eaaa40cd93a8de6da4ba38f296fd5518ec847\"",
+   "security": "W/\"6a97a13b9e0e99b5dfb0c435a29542f776b65d5e5c88d0d539064110f26c138b\""
   },
   "rel_dates": [
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-15",
+   "2026-12-14",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-11",
+   "2026-12-10",
+   "2026-12-07",
+   "2026-12-06",
    "2026-11-30",
    "2026-11-29",
    "2026-11-24",
@@ -222,25 +232,15 @@
    "2026-10-24",
    "2026-10-23",
    "2026-10-23",
-   "2026-10-19",
-   "2026-10-15",
-   "2026-10-14",
-   "2026-10-14",
-   "2026-10-13",
-   "2026-10-11",
-   "2026-10-11",
-   "2026-10-07",
-   "2026-10-04",
-   "2026-10-02",
-   "2026-10-01"
+   "2026-10-19"
   ]
  },
  "oschwald/geoip2-golang": {
   "commit_7d": 0,
-  "commit_90d": 64,
+  "commit_90d": 56,
   "rel_ver": "v2.5.0",
   "rel_pub": "2026-10-12",
-  "rel_days": 65,
+  "rel_days": 69,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -249,15 +249,15 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 18,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "Go": 94,
    "Shell": 6
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261202"
   },
   "rel_notes": [
@@ -278,21 +278,20 @@
    }
   ],
   "etag": {
-   "release": "W/\"2dc1b2f5cc7ea826c981408c8c0c5b1aad97f118443546468b419e3c4c0c1807\"",
+   "release": "W/\"34c948773929f65c4e75296f0593af2dc185b7b9ac248301ccb00285ae09eb15\"",
    "security": "\"08e19fa32bd07e0e5adffe718fa34cbdd090b7dbe6c6c0ef6fbd7f87436b9bad\""
   },
   "rel_dates": [
-   "2026-10-12",
-   "2026-09-07"
+   "2026-10-12"
   ]
  },
  "simonw/sqlite-utils": {
-  "commit_7d": 0,
-  "commit_90d": 26,
-  "rel_ver": "4.2.2",
-  "rel_pub": "2026-11-29",
-  "rel_days": 17,
-  "rel_n90": 1,
+  "commit_7d": 17,
+  "commit_90d": 76,
+  "rel_ver": "4.4",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -300,7 +299,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 54,
-  "enriched_at": "20261201",
+  "enriched_at": "20261220",
   "lang": {
    "Python": 100,
    "C": 0,
@@ -308,18 +307,30 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261129",
-   "release": "20261201",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "etag": {
-   "release": "W/\"f3c5835db2fbe66b6b4193f3c1a485fd4a8d673765cd53c19a80b1e13c47c7fe\"",
+   "release": "W/\"ed47de3389bbc265e6d85a8fa2c28406d442f8ab8d0cf634f16a19512f71bcde\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-14",
+   "2026-12-10",
    "2026-11-29"
   ],
   "rel_notes": [
+   {
+    "t": "4.4",
+    "d": "2026-12-14",
+    "n": "- `sqlite-utils memory` no longer combines rows from different files when a generated table name matches another input filename. Thanks, [biefan](https://github.com/biefan). ([#1005](https://github.com/simonw/datasette/issues/1005), [#1006](https://github.com/simonw/sqlite-utils/pull/1006))\n- `sqlite-utils migrate` now checks `--stop-before` against all migration sets before applying any migrations. Thanks, [Samran Asif](https://github.com/webdevsamran). ([#870](https://github.com/simonw/datasette/issues/87"
+   },
+   {
+    "t": "4.3",
+    "d": "2026-12-10",
+    "n": "- The `create-table`, `add-column`, `transform`, `create-index` and `drop-table` commands have a new `--record` option, or `-R` for short. Instead of changing the database, the command adds the equivalent Python API call to `migrations.py` as a new migration, after checking it against the database in a dry run. `--record-to` writes to a specific file, and `--append` adds a step to the most recent migration instead of creating a new one. See [Recording commands as migrations](https://sqlite-utils.datasette.i"
+   },
    {
     "t": "4.2.2",
     "d": "2026-11-29",
@@ -328,12 +339,12 @@
   ]
  },
  "ts-safeql/safeql": {
-  "commit_90d": 18,
-  "commit_7d": 0,
-  "rel_ver": "@ts-safeql/zod-annotator@5.0.5",
-  "rel_pub": "2026-10-18",
-  "rel_days": 59,
-  "rel_n90": 5,
+  "commit_90d": 32,
+  "commit_7d": 9,
+  "rel_ver": "v6.0.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -345,17 +356,18 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "etag": {
-   "release": "W/\"945cd9992bf5c39077d87ad71cd739177887097630ab58cd82b78437bbf48449\"",
+   "release": "W/\"398b1bf9f0b2caecbd1b6ce7d0c69d8a6b585e53a5a2f637b1fa78a4423cfafb\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-18",
    "2026-10-18",
    "2026-10-18",
    "2026-10-18",
@@ -363,6 +375,11 @@
    "2026-10-18"
   ],
   "rel_notes": [
+   {
+    "t": "v6.0.0",
+    "d": "2026-12-18",
+    "n": "Also in @ts-safeql/plugin-auth-aws, @ts-safeql/plugin-kysely, @ts-safeql/plugin-postgres-js, @ts-safeql/plugin-slonik, @ts-safeql/plugin-utils, @ts-safeql/sql-tag, @ts-safeql/zod-annotator.\nPublished to npm: `@ts-safeql/eslint-plugin@6.0.0`, `@ts-safeql/plugin-auth-aws@6.0.0`, `@ts-safeql/plugin-kysely@6.0.0`, `@ts-safeql/plugin-postgres-js@6.0.0`, `@ts-safeql/plugin-slonik@6.0.0`, `@ts-safeql/plugin-utils@6.0.0`, `@ts-safeql/sql-tag@6.0.0`, `@ts-safeql/zod-annotator@6.0.0`."
+   },
    {
     "t": "@ts-safeql/zod-annotator@5.0.5",
     "d": "2026-10-18",
@@ -386,7 +403,7 @@
   ]
  },
  "taozhi1010/nest-admin": {
-  "commit_90d": 6,
+  "commit_90d": 10,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -402,13 +419,13 @@
    "PLpgSQL": 2,
    "HTML": 1
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "\"4c13438c8d2b3df9d6cc1cfc9dc9028fb7a150accc879fc600124a8ed990767b\""
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -418,7 +435,7 @@
   "commit_7d": 0,
   "rel_ver": "3.5.0",
   "rel_pub": "2025-10-23",
-  "rel_days": 419,
+  "rel_days": 423,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -441,7 +458,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-09-19",
-  "rel_days": 88,
+  "rel_days": 92,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -468,7 +485,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.6.0",
   "rel_pub": "2026-02-21",
-  "rel_days": 298,
+  "rel_days": 302,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -485,12 +502,12 @@
   "enriched_at": "20260927"
  },
  "naw103/foremerge": {
-  "commit_90d": 102,
-  "commit_7d": 0,
-  "rel_ver": "v0.7.0",
-  "rel_pub": "2026-11-12",
-  "rel_days": 34,
-  "rel_n90": 6,
+  "commit_90d": 130,
+  "commit_7d": 76,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-14",
+  "rel_days": 6,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -503,25 +520,27 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"97e9d1d3303a3f7b69a11de972722de56d31b5487ff1c4267d424f3317d5c15e\""
+   "release": "W/\"4744de8470871a871d54d8b6dd429cfa4909bc0752b9151fd6e3864fa97d7f8e\""
   },
   "rel_dates": [
+   "2026-12-14",
    "2026-11-12",
    "2026-10-25",
    "2026-10-03",
-   "2026-09-23",
-   "2026-09-18",
-   "2026-09-17",
-   "2026-09-16",
-   "2026-08-26"
+   "2026-09-23"
   ],
   "rel_notes": [
+   {
+    "t": "v1.0.0",
+    "d": "2026-12-14",
+    "n": "## What's Changed\n* Drop the root anyOf from check_conflicts so Claude Code can call it by @naw103 in https://github.com/naw103/foremerge/pull/66\n* Release 1.0.0 by @naw103 in https://github.com/naw103/foremerge/pull/67\n\n\n**Full Changelog**: https://github.com/naw103/foremerge/compare/v0.7.0...v1.0.0"
+   },
    {
     "t": "v0.7.0",
     "d": "2026-11-12",
@@ -566,11 +585,6 @@
     "t": "v0.3.1",
     "d": "2026-08-25",
     "n": "## What's Changed\n* Fix four HIGH findings from the v0.3.0 review by @naw103 in https://github.com/naw103/foremerge/pull/1\n* Protect the acceptance gate table and define what authoritative asserts by @naw103 in https://github.com/naw103/foremerge/pull/2\n* Close the event replace gap, widen duplicate repair, and cut 0.3.1 by @naw103 in https://github.com/naw103/foremerge/pull/3\n\n## New Contributors\n* @naw103 made their first contribution in https://github.com/naw103/foremerge/pull/1\n\n**Full Changelog**: http"
-   },
-   {
-    "t": "v0.3.0",
-    "d": "2026-08-24",
-    "n": "> ## Known defect: use 0.3.1 instead\n>\n> Every time this version opens a coordination store it writes a duplicate\n> \"detection\" row for any conflict that already recorded one, so a single\n> detection shows two observations while the event log records one. The\n> duplicate cannot be deleted afterwards, because the append-only trigger that\n> protects those rows blocks removal.\n>\n> This version also has three further defects fixed in 0.3.1: a validation could\n> pass using an excluded generated file that is not "
    }
   ]
  },
@@ -623,7 +637,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.0",
   "rel_pub": "2018-07-30",
-  "rel_days": 3061,
+  "rel_days": 3065,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -646,7 +660,7 @@
   "commit_7d": 0,
   "rel_ver": "1.6.1",
   "rel_pub": "2023-05-24",
-  "rel_days": 1302,
+  "rel_days": 1306,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -703,7 +717,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.8",
   "rel_pub": "2024-03-20",
-  "rel_days": 1001,
+  "rel_days": 1005,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -723,7 +737,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.15",
   "rel_pub": "2026-04-06",
-  "rel_days": 254,
+  "rel_days": 258,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -845,7 +859,7 @@
   "commit_7d": 0,
   "rel_ver": "main-latest",
   "rel_pub": "2026-08-01",
-  "rel_days": 137,
+  "rel_days": 141,
   "rel_n90": 3,
   "rel_pre": true,
   "rel_none": false,
@@ -913,7 +927,7 @@
  "Pure-Peace/peace": {
   "rel_ver": "v0.12.0",
   "rel_pub": "2021-06-16",
-  "rel_days": 2009,
+  "rel_days": 2013,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -932,7 +946,7 @@
  "thijsmie/pocketbase": {
   "rel_ver": "0.12.0",
   "rel_pub": "2025-02-02",
-  "rel_days": 682,
+  "rel_days": 686,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -992,7 +1006,7 @@
  "depyronick/clickhouse-client": {
   "rel_ver": "2.1.0",
   "rel_pub": "2026-01-21",
-  "rel_days": 329,
+  "rel_days": 333,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1010,7 +1024,7 @@
  "EddieHubCommunity/CreatorsRegistry": {
   "rel_ver": "v0.26.3",
   "rel_pub": "2024-08-12",
-  "rel_days": 856,
+  "rel_days": 860,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1084,11 +1098,11 @@
    "Shell": 2,
    "Yacc": 1
   },
-  "enriched_at": "20261216",
-  "commit_90d": 18,
-  "commit_7d": 0,
+  "enriched_at": "20261220",
+  "commit_90d": 86,
+  "commit_7d": 33,
   "dim_ts": {
-   "commit": "20261205",
+   "commit": "20261220",
    "release": "20261216"
   },
   "etag": {
@@ -1100,7 +1114,7 @@
   ],
   "rel_n90": 2,
   "rel_pub": "2026-12-10",
-  "rel_days": 9,
+  "rel_days": 10,
   "rel_pre": false,
   "rel_notes": [
    {
@@ -1162,7 +1176,7 @@
  "antifailure/antifailure": {
   "rel_ver": "v1.8.1",
   "rel_pub": "2026-09-27",
-  "rel_days": 80,
+  "rel_days": 84,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1183,7 +1197,7 @@
  "hxlog/balanced-portfolio": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-07-17",
-  "rel_days": 152,
+  "rel_days": 156,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1204,7 +1218,7 @@
  "bilaschandra/laravel-coreui": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2024-09-27",
-  "rel_days": 810,
+  "rel_days": 814,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1224,7 +1238,7 @@
  "rapidloop/rapidrows": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-09-29",
-  "rel_days": 1539,
+  "rel_days": 1543,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1257,7 +1271,7 @@
  "CEDStandards/CEDS-Data-Warehouse": {
   "rel_ver": "v14.1.0.0",
   "rel_pub": "2026-06-18",
-  "rel_days": 181,
+  "rel_days": 185,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1287,7 +1301,7 @@
  "agis/pglockanalyze": {
   "rel_ver": "v0.0.4",
   "rel_pub": "2025-09-26",
-  "rel_days": 446,
+  "rel_days": 450,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1305,7 +1319,7 @@
  "basxsoftwareassociation/basxconnect": {
   "rel_ver": "v0.4.62",
   "rel_pub": "2024-04-24",
-  "rel_days": 966,
+  "rel_days": 970,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1372,7 +1386,7 @@
  "bnomei/kirby3-pageviewcounter": {
   "rel_ver": "v5.4.0",
   "rel_pub": "2026-05-13",
-  "rel_days": 217,
+  "rel_days": 221,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1390,7 +1404,7 @@
  "Point72/polars-io-tools": {
   "rel_ver": "v0.2.4",
   "rel_pub": "2026-09-26",
-  "rel_days": 81,
+  "rel_days": 85,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -1452,7 +1466,7 @@
  "dzwvip/oracle": {
   "rel_ver": "v1.3.2",
   "rel_pub": "2024-12-31",
-  "rel_days": 715,
+  "rel_days": 719,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1469,7 +1483,7 @@
  "kungfux/business-accounting-desktop": {
   "rel_ver": "1.4.1",
   "rel_pub": "2019-10-11",
-  "rel_days": 2623,
+  "rel_days": 2627,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1516,7 +1530,7 @@
  "radkawar/screenlogger": {
   "rel_ver": "v0.1.15",
   "rel_pub": "2026-08-21",
-  "rel_days": 117,
+  "rel_days": 121,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1582,7 +1596,7 @@
  "chanukyasds/pg_math": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2025-10-16",
-  "rel_days": 426,
+  "rel_days": 430,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1615,7 +1629,7 @@
  "r2hu1/cavio": {
   "rel_ver": "v2.2",
   "rel_pub": "2026-02-14",
-  "rel_days": 305,
+  "rel_days": 309,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1634,7 +1648,7 @@
  "banghuazhao/longevity-master": {
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-09-24",
-  "rel_days": 83,
+  "rel_days": 87,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1668,7 +1682,7 @@
  "kingrishabdugar/Green-Leaf-Gourmet": {
   "rel_ver": "v2.5.1",
   "rel_pub": "2023-02-14",
-  "rel_days": 1401,
+  "rel_days": 1405,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1713,7 +1727,7 @@
  "CNVioletTech/image2-ai": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-07-11",
-  "rel_days": 158,
+  "rel_days": 162,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1747,7 +1761,7 @@
  "gewebe/TecdocBundle": {
   "rel_ver": "v0.9.1",
   "rel_pub": "2019-05-19",
-  "rel_days": 2768,
+  "rel_days": 2772,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1764,7 +1778,7 @@
  "DavLagoHern/LakeDB": {
   "rel_ver": "v1.0.0-beta.6.3",
   "rel_pub": "2026-09-22",
-  "rel_days": 85,
+  "rel_days": 89,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1797,7 +1811,7 @@
  "frerich/pg_large_objects": {
   "rel_ver": "v0.2.7",
   "rel_pub": "2026-05-17",
-  "rel_days": 213,
+  "rel_days": 217,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1828,7 +1842,7 @@
  "KillerAery/ForAlive": {
   "rel_ver": "v0.213",
   "rel_pub": "2018-05-15",
-  "rel_days": 3137,
+  "rel_days": 3141,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1952,7 +1966,7 @@
  "IITDBGroup/gprom": {
   "rel_ver": "v1.0.5",
   "rel_pub": "2026-04-03",
-  "rel_days": 257,
+  "rel_days": 261,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2034,7 +2048,7 @@
  "deadislove/nestJS-modular-monolith-cqrs-event-sourcing-architecture-template": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2025-05-11",
-  "rel_days": 584,
+  "rel_days": 588,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2115,7 +2129,7 @@
  "SaberSz/College-System-2-Attendance-Management-Systems": {
   "rel_ver": "v1.0",
   "rel_pub": "2017-11-15",
-  "rel_days": 3318,
+  "rel_days": 3322,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -2151,7 +2165,7 @@
  "Holo795/CBMCoolifyBackup": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-07-03",
-  "rel_days": 166,
+  "rel_days": 170,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2184,7 +2198,7 @@
  "jince-boy/php-ccenote-blog-api": {
   "rel_ver": "laravel",
   "rel_pub": "2023-02-28",
-  "rel_days": 1387,
+  "rel_days": 1391,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2225,7 +2239,7 @@
  "hieutdo/policyfs": {
   "rel_ver": "v1.0.8",
   "rel_pub": "2026-08-28",
-  "rel_days": 110,
+  "rel_days": 114,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2293,7 +2307,7 @@
  "bbkane/enventory": {
   "rel_ver": "v0.0.28",
   "rel_pub": "2026-06-20",
-  "rel_days": 179,
+  "rel_days": 183,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2318,7 +2332,7 @@
  "Salve-Software/react-native-salve-db": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-09-04",
-  "rel_days": 103,
+  "rel_days": 107,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -2364,7 +2378,7 @@
  "budiadiono/sqlite-ts": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2019-02-10",
-  "rel_days": 2866,
+  "rel_days": 2870,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2808,7 +2822,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-09-01",
-  "rel_days": 109,
+  "rel_days": 110,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -3097,7 +3111,7 @@
  "sucraft-hub/homeledger": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-09-24",
-  "rel_days": 83,
+  "rel_days": 87,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3124,7 +3138,7 @@
  "paperkite-hq/stork": {
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-04-06",
-  "rel_days": 254,
+  "rel_days": 258,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3216,7 +3230,7 @@
  "DavidBelicza/semantic-search": {
   "rel_ver": "v1.9.0",
   "rel_pub": "2026-08-18",
-  "rel_days": 120,
+  "rel_days": 124,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3255,15 +3269,20 @@
   }
  },
  "Riley-Coyote/mnemos-mcp": {
-  "commit_90d": 395,
+  "commit_90d": 484,
   "commit_7d": 0,
-  "rel_ver": "v0.7.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 22,
-  "rel_n90": 10,
+  "rel_ver": "v0.8.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 8,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "rel_notes": [
+   {
+    "t": "v0.8.0",
+    "d": "2026-12-12",
+    "n": "## What's Changed\n* fix(onboarding): ask about an unanswered hour once a session, and count an older no in a first session by @Riley-Coyote in https://github.com/Riley-Coyote/mnemos-mcp/pull/22\n* Any model, named minds, and the silent things: fixes from the first week's reports by @Riley-Coyote in https://github.com/Riley-Coyote/mnemos-mcp/pull/27\n* fix(hermes): Reuse warm Mnemos stores across Hermes sessions by @stigrunar in https://github.com/Riley-Coyote/mnemos-mcp/pull/29\n* build(deps): bump pypa/gh-act"
+   },
    {
     "t": "v0.7.0",
     "d": "2026-11-24",
@@ -3308,11 +3327,6 @@
     "t": "v0.6.0",
     "d": "2026-11-04",
     "n": "**Full Changelog**: https://github.com/Riley-Coyote/mnemos-mcp/compare/v0.5.0...v0.6.0"
-   },
-   {
-    "t": "v0.5.0",
-    "d": "2026-10-29",
-    "n": "## What's Changed\n* fix(ci): the first checks on GitHub pass: CodeQL's versions, and the page's schedule in tests by @Riley-Coyote in https://github.com/Riley-Coyote/mnemos-mcp/pull/6\n\n## New Contributors\n* @Riley-Coyote made their first contribution in https://github.com/Riley-Coyote/mnemos-mcp/pull/6\n\n**Full Changelog**: https://github.com/Riley-Coyote/mnemos-mcp/compare/v0.4.0...v0.5.0"
    }
   ],
   "sec_n": 0,
@@ -3327,18 +3341,19 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261106",
    "contrib": "20261106",
    "lang": "20261106"
   },
   "etag": {
-   "release": "W/\"09fce4fc92766cfb2cffca88d3221209be629002e8bb5a1b0e28772f6d466891\""
+   "release": "W/\"23c3a4ed89f498225e8f44736a574a632fe002672b28d3692c53c5cdf22aead0\""
   },
   "rel_dates": [
+   "2026-12-12",
    "2026-11-24",
    "2026-11-11",
    "2026-11-08",
@@ -3358,7 +3373,7 @@
   },
   "rel_ver": "v1.3.2",
   "rel_pub": "2026-10-29",
-  "rel_days": 48,
+  "rel_days": 52,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3405,7 +3420,7 @@
   },
   "rel_ver": "v0.1.0-pilot.5",
   "rel_pub": "2026-11-24",
-  "rel_days": 22,
+  "rel_days": 26,
   "rel_n90": 5,
   "rel_pre": true,
   "rel_none": false,
@@ -3497,7 +3512,7 @@
   },
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-11-18",
-  "rel_days": 28,
+  "rel_days": 32,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3538,7 +3553,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-11-29",
-  "rel_days": 17,
+  "rel_days": 21,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3603,5 +3618,58 @@
    "lang": "20261216"
   },
   "rel_n90": 0
+ },
+ "lyimoexiao/shorturl": {
+  "etag": {
+   "release": "W/\"11d04c44894938df0f73129f10f842ce1aa7a3eb54313faea0910e0965436f03\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v0.0.3",
+  "rel_pub": "2026-12-18",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-18"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.0.3",
+    "d": "2026-12-18",
+    "n": "**Full Changelog**: https://github.com/lyimoexiao/shorturl/compare/v0.0.2...v0.0.3"
+   },
+   {
+    "t": "v0.0.2",
+    "d": "2026-12-18",
+    "n": "**Full Changelog**: https://github.com/lyimoexiao/shorturl/compare/v0.0.1...v0.0.2"
+   },
+   {
+    "t": "v0.0.1",
+    "d": "2026-12-18",
+    "n": "**Full Changelog**: https://github.com/lyimoexiao/shorturl/commits/v0.0.1"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 66,
+   "Vue": 26,
+   "TypeScript": 5,
+   "CSS": 2,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
  }
 }

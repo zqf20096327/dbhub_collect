@@ -25,14 +25,13 @@
 
 * [Extremely fast](https://github.com/lmdbjava/benchmarks) across a broad range of benchmarks, data sizes and access patterns
 * Modern, idiomatic Java API (including iterators, key ranges, enums, exceptions etc)
-* Nothing to install (the JAR embeds the latest LMDB libraries for Linux, OS X and Windows)
+* Nothing to install (the JAR embeds LMDB for every [platform](docs/deployment.md#platforms))
 * Buffer agnostic (Java `ByteBuffer`, Agrona `DirectBuffer`, Netty `ByteBuf`, your own buffer)
 * 100% stock-standard, officially-released, widely-tested LMDB C code (no extra C/JNI code)
 * Low latency design (allocation-free; buffer pools; optional checks can be easily disabled in production etc)
 * Mature code (commenced in 2016) and used for heavy production workloads (eg > 500 TB of HFT data)
 * Actively maintained and with a "Zero Bug Policy" before every release (see [issues](https://github.com/lmdbjava/lmdbjava/issues))
-* Available from [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.lmdbjava%22%20AND%20a%3A%22lmdbjava%22) and [Central Portal Snapshots](https://central.sonatype.com/repository/maven-snapshots/org/lmdbjava/lmdbjava)
-* [Continuous integration](https://github.com/lmdbjava/lmdbjava/actions) testing on Linux, Windows and macOS with Java 8, 11, 17, 21 and 25
+* Available from [Maven Central](http://search.maven.org/#search%7Cga%7C1%7Cg%3A%22org.lmdbjava%22%20AND%20a%3A%22lmdbjava%22) and [Central Portal Snapshots](https://central.sonatype.com/repository/maven-snapshots/org/lmdbjava/lmdbjava/)
 
 ### Performance
 
@@ -44,10 +43,30 @@ Full details are in the [latest benchmark report](https://github.com/lmdbjava/be
 
 ### Documentation
 
-* [Wiki](https://github.com/lmdbjava/lmdbjava/wiki/)
+* [Documentation](docs/README.md)
 * [Tutorial](https://github.com/lmdbjava/lmdbjava/tree/master/src/test/java/org/lmdbjava/TutorialTest.java)
 * [JavaDocs](http://www.javadoc.io/doc/org.lmdbjava/lmdbjava)
-* [Change Log](https://github.com/lmdbjava/lmdbjava/wiki/Change-Log)
+* [Change Log](docs/changelog.md)
+
+### Versions
+
+Each LmdbJava release embeds the LMDB version shown below. Where the table shows LMDB
+1.x support, select it with a 1.x release of
+[`org.lmdbjava:native`](https://central.sonatype.com/artifact/org.lmdbjava/native/versions)
+or by setting the `lmdbjava.native.lib` system property to an LMDB 1.x library. LMDB 1.x
+uses a [new file format](http://www.lmdb.tech/doc/upgrading.html) and cannot open LMDB
+0.9 databases, so migrate them first with LMDB's own
+[command line tools](https://github.com/lmdbjava/native#command-line-tools).
+
+| LmdbJava | Embedded LMDB | Runs on LMDB 0.9 | Runs on LMDB 1.x | Minimum Java |
+|----------|---------------|------------------|------------------|--------------|
+| 0.10.0   | 0.9.38        | Yes              | Yes              | 8            |
+| 0.9.4    | 0.9.38        | Yes              | No               | 8            |
+| 0.9.3    | 0.9.33        | Yes              | No               | 8            |
+| 0.9.2    | 0.9.33        | Yes              | No               | 8            |
+| 0.9.1    | 0.9.31        | Yes              | No               | 8            |
+| 0.9.0    | 0.9.29        | Yes              | No               | 8            |
+| 0.8.3    | 0.9.29        | Yes              | No               | 8            |
 
 ### Support
 

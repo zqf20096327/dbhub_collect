@@ -61,7 +61,7 @@ Blobasaur is a high-performance, sharded blob storage server written in Rust. It
 - **🗜️ Storage Compression**: Configurable compression with multiple algorithms (Gzip, Zstd, Lz4, Brotli)
 - **📊 Namespacing**: Hash-based namespacing using `HGET`/`HSET` commands for logical data organization
 - **🏷️ Metadata Tracking**: Automatic tracking of creation time, update time, expiration, and version numbers
-- **⏰ TTL Support**: Redis-compatible key expiration with `SET EX/PX`, `TTL`, and `EXPIRE` commands plus automatic background cleanup
+- **⏰ TTL Support**: Redis-compatible key expiration with `SET EX/PX/EXAT/KEEPTTL`, `TTL`, and `EXPIRE` commands plus automatic background cleanup
 - **🌐 Redis Cluster Support**: Full cluster protocol support with automatic node discovery and client redirection
 - **⚙️ Highly Configurable**: Flexible configuration for shards, compression, batching, and performance tuning
 
@@ -73,9 +73,9 @@ You can download pre-compiled binaries for Linux from the [GitHub Releases page]
 
 1.  **Download the latest release:**
 
-    For example, to download version `v0.10.0`:
+    For example, to download version `v0.10.1`:
     ```bash
-    wget https://github.com/iamd3vil/blobasaur/releases/download/v0.10.0/blobasaur-Linux-musl-x86_64.tar.gz
+    wget https://github.com/iamd3vil/blobasaur/releases/download/v0.10.1/blobasaur-Linux-musl-x86_64.tar.gz
     ```
 
 2.  **Extract the archive:**
@@ -110,7 +110,7 @@ docker run -d \
 
 Available tags:
 - `latest` - Latest stable release
-- `x.y.z` - Specific version (e.g., `0.10.0`)
+- `x.y.z` - Specific version (e.g., `0.10.1`)
 - `x.y` - Latest patch for minor version (e.g., `0.10`)
 
 ### Prerequisites
@@ -307,7 +307,7 @@ level = 1
 
 Blobasaur implements core Redis commands for blob operations:
 
-- **`SET key value [EX seconds] [PX milliseconds]`**: Store or replace a blob with optional TTL
+- **`SET key value [EX seconds | PX milliseconds | EXAT unix-time-seconds | KEEPTTL]`**: Store or replace a blob with optional TTL. Without an option, SET clears any TTL the key had; `KEEPTTL` keeps it instead.
   ```bash
   # Basic SET
   redis-cli SET mykey "Hello, World!"
@@ -317,6 +317,12 @@ Blobasaur implements core Redis commands for blob operations:
 
   # SET with TTL in milliseconds
   redis-cli SET mykey "Hello, World!" PX 30000
+
+  # Expire at a Unix time
+  redis-cli SET mykey "Hello, World!" EXAT 1767225600
+
+  # Replace the value but keep the current TTL
+  redis-cli SET mykey "Updated" KEEPTTL
   ```
 
 - **`GET key`**: Retrieve a blob (excludes expired keys)
@@ -404,12 +410,16 @@ Use namespaces to organize data into logical groups.
 
 ### Using Redis Clients
 
-Any Redis client works with Blobasaur:
+Blobasaur speaks RESP2. Use `protocol=2` with redis-py to skip RESP3 negotiation.
+
+`HELLO 2`, `CLIENT ID` and `CLIENT INFO` report the same connection ID. Clients can set a connection name with `HELLO 2 SETNAME` or `CLIENT SETNAME` and register library metadata with `CLIENT SETINFO LIB-NAME` and `LIB-VER`. Unsupported subcommands such as `CLIENT TRACKING` return an error.
+
+`INFO` supports `server`, `stats`, `replication`, `cluster`, `keyspace` and `blobasaur`. The numeric `redis_version` matches Blobasaur’s own version. Use `COMMAND INFO` to check which commands are available.
 
 ```python
 # Python example
 import redis
-r = redis.Redis(host='localhost', port=6379)
+r = redis.Redis(host='localhost', port=6379, protocol=2)
 r.set('mykey', 'myvalue')
 value = r.get('mykey')
 
@@ -612,7 +622,7 @@ CREATE TABLE blobs (
 ### TTL and Key Expiration
 
 **Features:**
-- **Redis-Compatible TTL**: Full support for `SET EX/PX`, `TTL`, and `EXPIRE` commands
+- **Redis-Compatible TTL**: Full support for `SET EX/PX/EXAT/KEEPTTL`, `TTL`, and `EXPIRE` commands
 - **Automatic Expiry**: Expired keys and hash fields count as missing for reads (`GET`, `EXISTS`, `TTL`, `HGET`, `HEXISTS`) and for writes (`EXPIRE`, `DEL`, `HSET`, `HSETEX`, `HDEL`, `HEXPIRE`), even before cleanup removes them
 - **Background Cleanup**: Per-shard cleanup tasks run every 60 seconds (`cleanup_interval_secs`) to remove expired keys
 - **Efficient Storage**: Uses indexed `expires_at` timestamps for fast expiry queries
@@ -674,6 +684,7 @@ src/
 ├── http_server.rs       # HTTP metrics endpoint
 ├── cluster.rs           # Redis cluster protocol
 └── redis/               # Redis protocol implementation
+    ├── command.rs       # COMMAND metadata and routing keys
     ├── protocol.rs      # RESP parser
     └── integration_tests.rs
 ```
@@ -692,6 +703,9 @@ cargo test
 
 # Run with output
 cargo test -- --nocapture
+
+# Test redis-py 8.2.0 against three local cluster nodes (requires uv)
+cargo test --test cluster_routing_test redis_py -- --ignored
 ```
 
 The go-redis suite needs Go (version in `tests/goredis/go.mod`); the first run downloads the pinned go-redis module. Without Go, `cargo test` fails with a message explaining this. Set `BLOBASAUR_SKIP_GO_TESTS=1` to skip that suite.

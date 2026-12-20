@@ -39,6 +39,7 @@ Rust (`crates/`, `Dockerfile.rs`, binary `engine`) is the forward path. Go (`cmd
 - [Quickstart Guide](#quickstart-guide)
   - [Prerequisites](#prerequisites)
   - [Docker Compose Deployment](#docker-compose-deployment)
+  - [Production Docker, Podman & Kubernetes Deployment](#production-docker-podman--kubernetes-deployment)
   - [Local Source Compilation](#local-source-compilation)
   - [Systemd Production Service](#systemd-production-service)
   - [Verification and Benchmarking](#verification-and-benchmarking)
@@ -67,6 +68,9 @@ Rust (`crates/`, `Dockerfile.rs`, binary `engine`) is the forward path. Go (`cmd
   - [Graceful Two-Phase Shutdown](#graceful-two-phase-shutdown)
   - [Automated Database Migrations](#automated-database-migrations)
 - [Performance Benchmarks](#performance-benchmarks)
+  - [Rust Engine (`engine-rs`) — 20,000 Concurrent Students](#rust-engine-engine-rs--20000-concurrent-students)
+  - [Live Production Cluster Benchmark (k3s — December 2026)](#live-production-cluster-benchmark-k3s--december-2026)
+  - [Go Engine Historical Baseline (Round 3)](#go-engine-historical-baseline-round-3)
 - [Release and Deployment Pipeline](#release-and-deployment-pipeline)
 - [Performance Tuning](#performance-tuning)
 - [Repository layout](#repository-layout)
@@ -130,6 +134,33 @@ until curl -fsS http://127.0.0.1:5101/readyz; do sleep 1; done
 ```
 
 > **Security Note:** In the local development compose file, the sandbox container runs with `privileged: true` solely to mount cgroups and configure nested namespaces on dev kernels. For bare-metal or cloud production deployments, run go-judge directly as a dedicated unprivileged system daemon or Kubernetes pod with configured cgroups v2 controllers.
+
+### Production Docker, Podman & Kubernetes Deployment
+
+- **Docker Compose (Rust `engine-rs` split gateway + scalable workers):**
+
+```bash
+cp .env.example .env   # set POSTGRES_PASSWORD and AC_JUDGE_TOKEN
+docker compose -f docker-compose.rs.yml up -d --build --scale engine-rs-worker=3
+```
+
+- **Podman (`podman-compose` or single-Pod `podman kube play`):**
+
+```bash
+# Option 1: podman-compose (with :Z SELinux volume labels)
+podman-compose -f deploy/podman/podman-compose.yml up -d --build
+
+# Option 2: native Podman Pod
+podman build -t localhost/aethercode-exec-rs:latest -f Dockerfile.rs .
+podman build -t localhost/aethercode-go-judge:latest ./docker/go-judge
+podman kube play deploy/podman/aethercode-exec-pod.yaml
+```
+
+- **Kubernetes (`rust-production` Kustomize overlay + Prometheus `ServiceMonitor`):**
+
+```bash
+kubectl apply -k deploy/k8s-overlays/rust-production/
+```
 
 ### Local Source Compilation
 
@@ -560,7 +591,11 @@ Cancels an active or queued submission. Marks the submission record as `failed` 
 | `kotlin` | `kotlinc` and OpenJDK 21 | Yes | 2.0 s | 512 MB (Min 256 MB) |
 | `typescript` | Bun | No | 2.0 s | 512 MB |
 
-The bundled sandbox image (`docker/go-judge`) installs every language above except `typescript` (Bun has no Debian package). Kotlin ships as a pinned JetBrains `kotlinc` (`KOTLIN_VERSION` in the Dockerfile). At startup, and every five minutes, the engine checks that each language's compiler and runtime exist in the sandbox: `GET /api/v1/languages` reports `available`, and `POST /api/v1/execute` answers `400` for a language that is not installed. Install `bun` in your own sandbox image to enable TypeScript.
+The bundled sandbox image (`docker/go-judge`) installs every language above except `typescript` (Bun has no Debian package). Kotlin ships as a pinned JetBrains `kotlinc` (`KOTLIN_VERSION` in the Dockerfile). At startup, and every five minutes, the engine checks that each language's compiler and runtime exist in the sandbox: `GET /api/v1/languages` reports `available`, and `POST /api/v1/execute` answers `400` for a language that is not installed.
+
+- **Live k3s Verification (12/16 `accepted` out-of-the-box):** `c`, `cpp`, `java`, `go`, `python`, `javascript`, `sqlite`, `bash`, `rust`, `php`, `ruby`, and `kotlin` all pass end-to-end execution (`accepted`).
+- **`csharp` (`mcs`/`mono`):** `crates/ae-sandbox/src/languages.toml` sets `HOME=/tmp` so Mono's startup probe succeeds inside read-only/sandboxed environments (rebuild `engine-rs` to pick up if running an older image).
+- **`postgres`, `mysql`, `typescript`:** Require `ae-pg-run`, `ae-mysql-run` (`mariadbd`), and `bun` to be bundled in the `go-judge` sandbox image; otherwise `GET /api/v1/languages` safely reports `available: false`.
 
 Compilation phase limits: C and C++ allow 10 s CPU and 256 MB RAM; Java allows 15 s CPU and 512 MB RAM; Go allows 30 s CPU and 1 GB RAM.
 
@@ -653,6 +688,38 @@ Conducted on a 256-core x86_64 Linux host (499 GiB RAM) with `engine-rs` (`mimal
 **SIMD / Zero-Allocation Judge Micro-Benchmarks:**
 - `judge_exact`: **33.19 ns**
 - `judge_token`: **116.96 ns**
+
+### Live Production Cluster Benchmark (k3s — December 2026)
+
+Measured directly against the live k3s production service (`aethercode-exec-rs-svc`, 2 `engine-rs` gateways, 3 `engine-rs` workers, `go-judge` v1.13.0, and Redis 7):
+
+**HTTP Endpoint Throughput (`hey`, `n=5,000`, `c=64`):**
+
+| Endpoint | Throughput | p50 | p95 | p99 |
+|---|---|---|---|---|
+| `GET /api/v1/languages` | **41,477 req/s** | **0.6 ms** | 3.3 ms | 31.4 ms |
+| `GET /api/v1/health` (DB + Redis + Sandbox) | **1,533 req/s** | **2.0 ms** | 3.1 ms | 139.7 ms |
+
+**Per-Language Warm End-to-End Verdict Latency (Submit + Poll to `accepted`):**
+
+| Language | Cold E2E | Warm p50 E2E | Warm Min |
+|---|---|---|---|
+| `go` | 28.6 ms | **29.1 ms** | 28.4 ms |
+| `python` | 30.6 ms | **31.1 ms** | 30.4 ms |
+| `cpp` | 33.4 ms | **32.3 ms** | 32.1 ms |
+| `java` | 61.5 ms | **57.3 ms** | 28.9 ms |
+| `javascript` | 109.1 ms | **111.8 ms** | 85.7 ms |
+
+**Concurrent Mixed-Language Load Test (`c=32`, `n=200` across `cpp`, `python`, `go`, `javascript`):**
+- **Throughput:** **317.15 jobs/sec** (`200/200` `accepted`, `0` errors, `0.63 s` wall time)
+- **Ingest Latency:** **2.19 ms** p50 / **14.82 ms** p95 / **19.49 ms** p99
+- **End-to-End Verdict Latency:** **82.6 ms** p50 / **163.4 ms** p95 / **173.4 ms** p99
+
+**Core Stress Test (`c=256` Read & `c=128`, `n=1,000` Multi-Testcase Jobs / `3,000` Testcases):**
+- **`GET /api/v1/languages` (`n=25,000`, `c=256`):** **44,447 req/s** (`0.56 s` total), **2.1 ms** p50 / **18.3 ms** p95 / **39.9 ms** p99
+- **1,000-Job Multi-Testcase Stress (`c=128`, polling `GET /api/v1/submissions/{id}` every 25 ms):**
+  - **Ingest Latency (`POST /api/v1/execute`):** **1.99 ms** p50 / **8.38 ms** p95 / **16.99 ms** p99
+  - **Completed:** `938/1,000` jobs (`26.12 jobs/s`, `78.36 testcases/s`, `35.91 s` wall time; `62` client timeouts at `30s` due to PostgreSQL pool contention on aggressive `25ms` polling — use SSE `GET /api/v1/stream` under heavy concurrency to bypass DB polling)
 
 ### Go Engine Historical Baseline (Round 3)
 

@@ -28,7 +28,7 @@ roles to navigate and get their work done quicker.
 - CSV ticket import
 - Markdown editor with rich content support
 - Light and dark mode
-- Captcha support, including for forgot-password flows
+- Captcha support
 - Session inactivity handling
 - Transport Layer Security v1.3 (TLS) support
 
@@ -58,6 +58,21 @@ for downloads and release notes.
 
 ## Getting started
 
+### Requirements
+
+- [Java](https://openjdk.org/) 25
+- [Maven](https://maven.apache.org/)
+- [Node.js](https://nodejs.org/) 24 and npm
+- [Python](https://www.python.org/) 3
+- make
+- [Git](https://git-scm.com/)
+- [Podman](https://podman.io/) or [Docker](https://www.docker.com/), with compose
+  (`podman-compose`, `podman compose` or `docker compose`)
+- [pandoc](https://pandoc.org/) with the [Eisvogel](https://github.com/Wandmalfarbe/pandoc-latex-template)
+  template and xelatex, to build the manual
+
+### Start
+
 Clone the repository:
 
 ```sh
@@ -65,52 +80,40 @@ git clone https://github.com/mnemosyne-systems/billetsys.git
 cd billetsys
 ```
 
-Set up [PostgreSQL](https://www.postgresql.org/):
-
-```sh
-createuser -P ticketdb
-createdb -E UTF8 -O ticketdb ticketdb
-```
-
-where the password is `ticketdb`. Enable access in `pg_hba.conf` and reload.
-
-The configuration is defined in `src/backend/main/resources/application.properties`.
-
-Copy the example environment file and fill in the secrets:
+Copy the example environment file:
 
 ```sh
 cp .env.example .env
 ```
 
-Set up Keycloak environment and generate the realm file:
-```sh
-cd contrib/keycloak
-cp .env-keycloak.example .env-keycloak
-python generate_realm.py
-cd ../..
-```
+In development `.env` is optional: without it outgoing email is mocked and CAPTCHA is off. Fill it
+in to test CAPTCHA or real SMTP delivery.
 
-Start the support services (CAP + Valkey + keycloak) with compose:
+Start everything:
 
 ```sh
-make platform
+make full
 ```
 
-This detects whether you have Podman Compose or Docker Compose and starts the
-containers defined in `docker-compose.yml`. If neither is installed, the command
-is skipped with a warning.
+This starts PostgreSQL 19, Keycloak, CAP and Valkey with `podman-compose`, `podman compose` or
+`docker compose`, runs the checks and tests, builds the manual when pandoc is installed, and starts
+billetsys at <http://localhost:5173>.
 
-Start billetsys in development mode:
+Keycloak runs at <http://localhost:8180> with the `billetsys` realm, which is generated from
+`contrib/keycloak/keycloak-realm.template.json` and `contrib/keycloak/.env-keycloak`.
 
-```sh
-make
-```
+PostgreSQL listens on `127.0.0.1:5432` with database, user and password `ticketdb`. Only `DB_HOST`
+and `DB_PORT` can be changed, through environment variables.
 
-The application is available at <http://localhost:8080>.
+Run `make platform-stop` to stop the containers and keep their data, or `make reset` to stop them
+and delete the PostgreSQL and Valkey data after asking for confirmation.
 
 ### Test accounts
 
-The users defined for testing are
+In development mode (`billetsys.seed.sample-data=true`, the default for `%dev` and `%test`) the
+following accounts are created. The Keycloak realm template
+(`contrib/keycloak/keycloak-realm.template.json`) imports the same accounts with their roles, so it
+is for development only; a production realm must not import these users.
 
 - User: `user1` / `user1`
 - User: `user2` / `user2`

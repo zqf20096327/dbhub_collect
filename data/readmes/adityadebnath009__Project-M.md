@@ -11,7 +11,7 @@ Deterministic 4-tier context compilation. Sub-2ms latency. Zero cloud dependenci
 
 <br/>
 
-[![Tests](https://img.shields.io/badge/tests-183%20passed-10B981?style=for-the-badge&logo=pytest&logoColor=white)](https://github.com/adityadebnath009/Project-M)
+[![Tests](https://img.shields.io/badge/tests-210%20passed-10B981?style=for-the-badge&logo=pytest&logoColor=white)](https://github.com/adityadebnath009/Project-M)
 [![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-F59E0B?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Protocol](https://img.shields.io/badge/MCP-Model%20Context%20Protocol-EA580C?style=for-the-badge&logo=anthropic&logoColor=white)](https://modelcontextprotocol.io/)
 [![Storage](https://img.shields.io/badge/storage-SQLite%20WAL%20(Local)-3B82F6?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
@@ -24,16 +24,55 @@ Deterministic 4-tier context compilation. Sub-2ms latency. Zero cloud dependenci
 
 <br/>
 
+<a href="https://www.producthunt.com/products/project-m?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-project-m" target="_blank" rel="noopener noreferrer"><img alt="Project-M - Local-first context engine &amp; blackboard for AI agents | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1369559&amp;theme=neutral&amp;t=1797596567680"></a>
+
+<br/>
+
+[Quick Start](#-quick-start) •
 [Overview](#-overview) •
 [Architecture](#-architecture) •
 [Interactive REPL & CLI](#-developer-cli--interactive-repl) •
 [FastMCP Tools](#-fastmcp-tools-reference) •
-[Quickstart](#-quickstart) •
+[Full Setup](#-full-setup) •
 [Verification](#-verification--tests)
 
 ---
 
 </div>
+
+## ⚡ Quick Start (Install & Use in 60 Seconds)
+
+### 1. Install
+```bash
+pip install mcp-project-m        # Standard Python install
+# or: uv tool install mcp-project-m
+# or zero-install: uvx --from mcp-project-m project-m
+```
+
+### 2. Connect Your AI Tools (One-Time Setup)
+```bash
+project-m setup                  # Auto-configures Claude Desktop, Antigravity & Codex
+```
+Restart your AI apps (Claude Desktop / Antigravity / Codex) once so they pick up the Project-M MCP server.
+
+### 3. Use It in Any Repo
+```bash
+cd /path/to/your-project
+project-m                        # Open the interactive REPL shell
+project-m board                  # Print your <450-token Living State Card
+# → ◆ PROJECT-M v0.2.0 • Living State Card ● TIER 1 ACTIVE [49/450 tokens]
+```
+
+Once connected, your AI agents automatically read `get_project_board()`, pin key rules with `record_decision(..., pinned=True)`, prevent task overwrites with `update_task()` (CAS version lock), and auto-export `.project-m/DECISIONS.md` for Git PR reviews. See [Full Setup](#-full-setup) for source builds and manual JSON configs.
+
+### 🎬 See It In Action
+> **`@claude`** claims a task (`v1`), **`@codex`** gets blocked by the atomic **CAS Baton Guard** (`CONFLICT`) instead of overwriting it, and **`@claude`** safely hands off to **`@antigravity`** (`v2`) — rendered into a `< 450`-token Living State Card.
+
+<div align="center">
+  <img src="assets/demo.gif" alt="Project-M Baton Handoff & CAS Conflict Demo" width="800" />
+</div>
+
+---
 
 ## 📌 Overview
 
@@ -127,21 +166,34 @@ Project-M features a Claude-Code-inspired terminal interface with the official *
 project-m ❯ 
 ```
 
-### REPL Slash Commands
+### CLI Commands & Interactive REPL
 
-Launch the interactive shell anytime with `uv run project-m` or `uv run project-m shell`:
+Use CLI subcommands directly from your shell, or run `project-m` (or `uv run project-m`) with no arguments to enter the interactive REPL:
+
+| CLI Command | Description |
+| :--- | :--- |
+| `project-m` | Launch the interactive REPL shell. |
+| `project-m board [--target-tokens 450]` | Compile and render the Tier 1 Living State Card. |
+| `project-m status` | Show project goal, metrics, active task batons, and health warnings. |
+| `project-m fetch` | Render the Neofetch-style system & database summary. |
+| `project-m setup [-c all\|claude\|antigravity\|codex]` | Auto-configure local AI clients and install agent skills. |
+| `project-m export [-o PROJECT_STATE.md]` | Export the state card to a Markdown file. |
+| `project-m run` | Start the FastMCP server over stdio (used by AI clients). |
+
+#### REPL Slash Commands
 
 | Command | Arguments | Description |
 | :--- | :--- | :--- |
-| `/board` | `[--target-tokens 450]` | Renders the compiled Tier 1 State Card in real time. |
-| `/status` | — | Displays database size, WAL status, schema integrity, and active warnings. |
-| `/tasks` | — | Displays the live task backlog with owner badges. |
-| `/task` | `<id> <status> <@owner> <notes>` | Adds or updates a task baton (e.g. `/task auth-1 in_progress @claude "OAuth2"`). |
-| `/decisions` | — | Lists all accepted Architectural Decision Records (ADRs). |
-| `/decide` | `<id> <title> <rationale>` | Records a binding ADR (e.g. `/decide ADR-004 "Use SQLite WAL" "Zero locks"`). |
+| `/board` | `[target_tokens]` | Renders the compiled Tier 1 State Card (e.g. `/board 450`). |
+| `/status` | — | Displays project health status, goal, and active warnings. |
+| `/tasks` | — | Displays the live task graph with version (`[vN]`) and owner badges. |
+| `/task` | `<id> <status> [@owner] [notes]` | Adds or updates a task baton (e.g. `/task auth-1 in_progress @claude "OAuth2"`). |
+| `/decisions` | — | Lists Architectural Decision Records (ADRs) with `★` pin indicators. |
+| `/decide` | `<id> "<title>" "<rationale>" [status] [--pin]` | Records an ADR and auto-exports `.project-m/DECISIONS.md` (add `--pin` to lock on Tier 1). |
+| `/pin` / `/unpin` | `<decision_id>` | Pins or unpins an ADR on Tier 1 and updates `.project-m/DECISIONS.md`. |
 | `/fetch` | — | Displays the signature Neofetch-style system and compiler specifications. |
-| `/export` | `[filename.md]` | Exports the living project state card to a portable Markdown document. |
-| `/setup` | `[all \| claude \| codex]` | Runs the automated one-click client installer. |
+| `/export` | `[filename.md]` | Exports the living project state card to a Markdown file. |
+| `/setup` | `[all \| claude \| antigravity \| codex]` | Runs the automated one-click client installer. |
 | `/clear` | — | Clears the terminal screen. |
 | `/exit` | — | Exits the shell cleanly. |
 
@@ -149,22 +201,24 @@ Launch the interactive shell anytime with `uv run project-m` or `uv run project-
 
 ## ⚡ FastMCP Tools Reference
 
-Project-M exposes 8 standard tools over Model Context Protocol:
+Project-M exposes 10 standard tools over the Model Context Protocol:
 
 | Tool | Parameters | Description |
 | :--- | :--- | :--- |
-| `get_project_board` | `target_tokens: int = 450` | Returns the deterministic Tier 1 Living State Card (< 450 tokens) containing current goal, tech stack, active tasks, and recent ADRs. |
-| `record_decision` | `id, title, rationale, decided_by, status` | Posts a new Architectural Decision Record (ADR) to Tier 2. Prevents conflicting implementation paths. |
-| `update_task` | `task_id, status, assigned_to, notes` | Updates or creates a task baton in Tier 3 (`pending`, `in_progress`, `completed`). |
-| `publish_context` | `key, value, updated_by` | Updates blackboard key-values (`current_goal`, `active_stack`, `milestone`). |
-| `get_recent_context` | `limit: int = 10` | Returns recent conversation turns across all clients (Tier 4 summary). |
-| `get_turn` | `turn_id: int` | Fetches the full uncompressed raw prompt and completion payload for a specific turn. |
-| `get_project_summary` | — | Returns diagnostic telemetry: database size, decision count, task counts, and turns. |
-| `search_context` | `query: str, limit: int = 5, role: str, source: str` | Performs sub-3ms lexical search using SQLite FTS5 with Porter stemming and BM25 ranking across all historical turns. |
+| `get_project_board` | `target_tokens: int = 450` | Syncs local transcripts and returns the Tier 1 Living State Card (`< 450` tokens) with pinned ADRs, tasks, and drift warnings. |
+| `record_decision` | `decision_id, title, rationale, decided_by, status, pinned` | Records or updates an ADR in Tier 2 and auto-exports `.project-m/DECISIONS.md`. Set `pinned=True` to keep core rules on Tier 1. |
+| `list_decisions` | `status: str \| None = "accepted", limit: int = 20` | Retrieves full Tier 2 ADRs on demand when Tier 1 shows an overflow pointer. |
+| `publish_context` | `key, value` | Updates project board key-values (`goal`, `current_milestone`, `constraints`, `target_tokens`). |
+| `update_task` | `task_id, status, title, assigned_to, notes, expected_version, updated_by` | Claims, hands off, or completes a task baton in Tier 3 with atomic CAS version conflict protection. |
+| `get_task_history` | `task_id, limit: int = 20` | Returns the chronological audit trail of task events (claims, handoffs, notes, completions). |
+| `get_recent_context` | `limit: int = 10, source` | Returns recent conversation turns across local AI clients (Tier 4 summary). |
+| `get_turn` | `turn_id: str` | Fetches the full uncompressed raw turn payload for a specific turn ID. |
+| `get_project_summary` | — | Returns structured health diagnostics: decision count, task counts, turn count, and warnings. |
+| `search_historical_context` | `query: str, limit: int = 5, role, source` | Performs sub-3ms lexical search using SQLite FTS5 with Porter stemming and BM25 ranking across all historical turns. |
 
 ---
 
-## 🚀 Quickstart
+## 🛠️ Full Setup
 
 ### Prerequisites
 * **macOS / Linux / Windows**
@@ -187,7 +241,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 You don’t even need to clone the repository. Run this single command inside **any project directory**:
 
 ```bash
-uvx --from git+https://github.com/adityadebnath009/Project-M.git project-m
+uvx --from mcp-project-m project-m
 ```
 
 `uvx` fetches Project-M into an isolated environment, renders the **copper Brutalist Chevron logo**, displays live project telemetry, and immediately drops you into the interactive shell:
@@ -209,16 +263,16 @@ cd Project-M
 uv sync
 
 # 2. Run the 1-Click Auto-Installer
-uv run project-m setup all
+uv run project-m setup
 ```
 
-**What `project-m setup all` automatically does:**
+**What `project-m setup` automatically does:**
 1. Detects **Claude Desktop** (`claude_desktop_config.json`), **Google Antigravity** (`mcp_config.json`), and **Codex** (`config.toml`).
 2. Creates timestamped safety backups (`.bak`) of your existing configs.
 3. Injects the **Project-M FastMCP Server** over stdio.
 4. Automatically installs the **Project-M Agent Skill** (`SKILL.md`) into your global agent directories (`~/.claude/skills`, `~/.gemini/antigravity/skills`, `~/.codex/skills`).
 
-*Restart Claude Desktop or Antigravity and check the tools (🔨) menu—Project-M with all 8 tools will be active!*
+*Restart Claude Desktop or Antigravity and check the tools menu—Project-M with all 10 tools will be active!*
 
 You can also target a specific client:
 ```bash
@@ -234,7 +288,7 @@ uv run project-m setup -c codex
 If you want `project-m` permanently available in your shell like `git` or `docker`:
 
 ```bash
-uv tool install git+https://github.com/adityadebnath009/Project-M.git
+uv tool install mcp-project-m   # or: pip install mcp-project-m
 ```
 
 Now navigate to **any repository** on your computer and simply run:

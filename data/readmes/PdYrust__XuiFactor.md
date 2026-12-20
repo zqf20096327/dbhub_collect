@@ -18,11 +18,11 @@
 
 XuiFactor applies temporary traffic factors to 3x-ui client counters as a sidecar. It does not modify 3x-ui source code. Rule metadata is stored in the same database using `xui_factor_*` metadata tables, whether the panel runs on its SQLite file or a PostgreSQL database.
 
-**Requires 3x-ui 3.x** (tested against 3.10.2). Upgrade 3x-ui first and let the panel finish its boot migration before upgrading XuiFactor. On 3.x a client is identified by email and can be attached to several inbounds; inbound scoped commands resolve that membership through the panel's `clients` and `client_inbounds` tables.
+**Requires 3x-ui 3.x** (tested against 3.12.0). Upgrade 3x-ui first and let the panel finish its boot migration before upgrading XuiFactor. On 3.x a client is identified by email and can be attached to several inbounds; inbound scoped commands resolve that membership through the panel's `clients` and `client_inbounds` tables.
 
 Disabling a rule keeps previously factored traffic results. Future traffic after disabling is counted normally.
 
-With 3x-ui master and node panels, install XuiFactor on the master only. The master already adds node traffic to its counters, so it factors local and node traffic once; on a panel managed by a master, ticks are refused to prevent double factoring.
+With 3x-ui master and node panels, install XuiFactor on the master only. The master already adds node traffic to its counters, so XuiFactor separates local traffic and each node's `node_client_traffics` deltas to apply per-node inbound factors independently without cross-node leakage. On a single host where one client belongs to multiple inbounds with different factors, XuiFactor protects the client under `multi_inbound_policy` (`skip` by default, or `min`/`max`), or you can enable the optional Xray gRPC shim (`sudo factor shim enable`) for exact per-inbound factoring on a single server without editing `3x-ui` or `config.json`. On a panel managed by a master, ticks are refused to prevent double factoring.
 
 For server operation workflows, see [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
@@ -31,8 +31,8 @@ For server operation workflows, see [docs/OPERATIONS.md](docs/OPERATIONS.md).
 Install from a release package:
 
 ```sh
-tar -xzf xui-factor_v0.6.0_linux_amd64.tar.gz
-cd xui-factor_v0.6.0_linux_amd64
+tar -xzf xui-factor_v0.7.0_linux_amd64.tar.gz
+cd xui-factor_v0.7.0_linux_amd64
 sudo ./scripts/install.sh
 ```
 
@@ -57,7 +57,7 @@ database: /etc/x-ui/x-ui.db (SQLite) or the panel PostgreSQL DSN
 service: xui-factor.service
 ```
 
-Point XuiFactor at a PostgreSQL panel with `database_backend` and `database_dsn` in the config file, or leave the defaults: like the panel itself, XuiFactor uses PostgreSQL when `XUI_DB_TYPE` selects it and connects with `XUI_DB_DSN`, read from the environment or the panel service environment file (`/etc/default/x-ui`, `/etc/conf.d/x-ui`, or `/etc/sysconfig/x-ui`). See [docs/OPERATIONS.md](docs/OPERATIONS.md) for backend configuration and upgrade order.
+Point XuiFactor at a PostgreSQL panel with `database_backend` and `database_dsn` in the config file, or leave the defaults: like the panel itself, XuiFactor uses PostgreSQL when `XUI_DB_TYPE` selects it (connecting with `XUI_DB_DSN`), and on SQLite follows `XUI_DB_FOLDER` when relocated, reading these values from the environment or the panel service environment file (`/etc/default/x-ui`, `/etc/conf.d/x-ui`, or `/etc/sysconfig/x-ui`). See [docs/OPERATIONS.md](docs/OPERATIONS.md) for backend configuration and upgrade order.
 
 ## Common Commands
 
@@ -88,6 +88,9 @@ factor cleanup --dry-run
 factor status
 factor audit --email User --inbound-id 1
 factor tick
+factor shim enable
+factor shim status
+factor shim disable
 sudo systemctl enable --now xui-factor.service
 sudo systemctl status xui-factor.service --no-pager
 ```

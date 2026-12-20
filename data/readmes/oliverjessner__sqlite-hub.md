@@ -141,6 +141,8 @@ Write queries in a syntax-highlighted editor, execute them with the Run button o
 
 Query drafts survive reloads, query history can be searched and saved, and direct single-table `SELECT` results can be edited or deleted from the result grid when a stable row identity is available.
 
+You can navigate to another view while a query runs. Leaving the editor does not cancel the query. The server runs SQL, chart queries, and exports in submission order on a background worker. The editor keeps its transaction and temporary tables across runs until you switch or close the database. The data browser uses a separate connection and sees committed changes.
+
 [![SQLite Hub query export](./frontend/assets/mockups/sql_editor_3_query_export_modal.webp)](./frontend/assets/mockups/sql_editor_3_query_export_modal.webp)
 
 Result column menus include copy actions for a full column, a column with header, or the first 10 values. The same modal can preview the output, copy it, export it as TXT, or turn a column into Markdown todo items.
@@ -154,6 +156,22 @@ The bottom panel keeps separate tabs for:
 Potentially destructive statements are tracked in query history, and SQLite Hub keeps the active result tab instead of forcing you back to Results after every execution.
 
 Multi-statement SQL is reported statement by statement, including returned rows, affected rows, truncation warnings, executed SQL, errors, timing, and serialized result size.
+
+### Transactions and rollback
+
+- The SQL editor, CLI and HTTP API group ordinary writes in a single submission into one transaction. If a statement or the final commit fails, SQLite Hub rolls back the group, including schema changes and trigger effects.
+- Explicit transaction commands define your own boundaries. Earlier commits stand. If a run opens a transaction and then fails, SQLite Hub rolls it back. Within an existing editor transaction, ordinary writes use a savepoint so a failed run preserves earlier work. SQLite's own `OR ROLLBACK` conflict policy can end the entire transaction.
+- Only the editor keeps a connection across runs. Close explicit transactions and savepoints within the same CLI command or external API call. An unfinished transaction is rolled back and reported as `SQL_TRANSACTION_OPEN`.
+- Charts and query exports require read-only results. Use the editor to run writes with `RETURNING`.
+- Run connection settings and maintenance commands such as `VACUUM` separately. File operations and connection settings generally cannot be rolled back with table changes.
+- SQL file imports treat the entire dump as one operation. Even completed `BEGIN` and `COMMIT` blocks within the file roll back if a later statement fails. The dump must close its own savepoints. If it temporarily disables foreign key enforcement, SQLite Hub checks for new violations before committing.
+- Query history lives in a separate database. A history warning after successful SQL execution means the SQL already ran. Retrying a write could duplicate it.
+
+### Error diagnostics
+
+On failure, HTTP clients can use `error.code` for branching and `error.message` for display. The optional `error.sqliteCode` identifies the SQLite driver error. The `error.diagnostics` object includes the category, HTTP status, retry guidance and a hint when available. Use its `requestId` (also in `X-Request-Id`) to correlate an error with server diagnostics.
+
+The editor shows which statement failed when SQLite can identify it. For example, `statementIndex: 2` and `statementCount: 3` indicate the second statement in a three-statement batch. Check for earlier explicit commits before retrying a write. CLI commands with JSON output report failures on stderr. MCP tool errors preserve the JSON-RPC error code and include diagnostics in the error data.
 
 ### Query history
 
@@ -314,6 +332,14 @@ SQLite Hub also provides a local JSON API for app info, database metadata, table
 ## MCP
 
 SQLite Hub includes a local MCP server for agents such as Codex. Clients launch it directly with `sqlite-hub mcp` over STDIO. No HTTP server, port, or tunnel is required. It exposes the shared API/CLI service layer as guarded tools for adding or creating database connections, schema inspection, Table Advisor analysis, read-only queries, inserting JSON rows, updating rows by primary key, query-plan explanation, backups, type generation, documents, and chart creation. MCP can insert new rows and update selected existing rows, while deleting rows and dropping tables remain blocked. See the [MCP documentation](./docs/MCP.md) for setup, tool names, and security boundaries.
+
+## Running the tests
+
+Use Node.js 26 and run `npm ci` and `npm run build` in the checkout. CI runs all the suites below on pull requests and pushes to `main`.
+
+- `npm test` runs the Node suite, including app-state migrations. Use `npm run test:migrations` to run just the upgrade scenarios.
+- `npm run test:browser` exercises the app in headless Chromium against a temporary database. Install the browser once with `npx playwright install --only-shell chromium`. On Linux, add `--with-deps` if system libraries are missing.
+- `npm run test:install` builds an npm tarball and installs it into a temporary prefix with its own cache. The test needs npm registry access and leaves the global SQLite Hub installation untouched.
 
 ## Changelog
 

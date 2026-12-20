@@ -1,8 +1,8 @@
 # TIL
 
 ```
-files            : 863
-derectories      : 193
+files            : 1290
+derectories      : 240
 ```
 
 1. 학습한 지식을 md 파일로 정리합니다. 
@@ -12,16 +12,27 @@ derectories      : 193
 .
 ┗━　[**AI**](<./AI>)</br>
 ┃　　　┗━　[**LLM**](<./AI/LLM>)</br>
+┃　　　┃　　　┗━　[Bradley━Terry](<./AI/LLM/Bradley━Terry.md>)</br>
 ┃　　　┃　　　┗━　[CTM](<./AI/LLM/CTM.md>)</br>
+┃　　　┃　　　┗━　[Checkpoint Shard](<./AI/LLM/Checkpoint Shard.md>)</br>
+┃　　　┃　　　┗━　[Compression as Prediction](<./AI/LLM/Compression as Prediction.md>)</br>
 ┃　　　┃　　　┗━　[Curcuit Tracing](<./AI/LLM/Curcuit Tracing.md>)</br>
+┃　　　┃　　　┗━　[GGUF](<./AI/LLM/GGUF.md>)</br>
+┃　　　┃　　　┗━　[GPTQ와 Marlin](<./AI/LLM/GPTQ와 Marlin.md>)</br>
 ┃　　　┃　　　┗━　[Prompt Engineering](<./AI/LLM/Prompt Engineering.md>)</br>
+┃　　　┃　　　┗━　[Qwen3](<./AI/LLM/Qwen3.md>)</br>
+┃　　　┃　　　┗━　[Sandbagging](<./AI/LLM/Sandbagging.md>)</br>
+┃　　　┃　　　┗━　[vLLM](<./AI/LLM/vLLM.md>)</br>
 ┃　　　┗━　[**Vector Search**](<./AI/Vector Search>)</br>
+┃　　　┃　　　┗━　[Approximate Nearest Neighbor](<./AI/Vector Search/Approximate Nearest Neighbor.md>)</br>
 ┃　　　┃　　　┗━　[Distance Metrics](<./AI/Vector Search/Distance Metrics.md>)</br>
-┃　　　┃　　　┗━　[Index━realated chians](<./AI/Vector Search/Index━realated chians.md>)</br>
+┃　　　┃　　　┗━　[Index realated chains](<./AI/Vector Search/Index realated chains.md>)</br>
 ┃　　　┃　　　┗━　[Vector Search](<./AI/Vector Search/Vector Search.md>)</br>
 ┃　　　┗━　[**embedding**](<./AI/embedding>)</br>
 ┃　　　┃　　　┗━　[embedding and chunking](<./AI/embedding/embedding and chunking.md>)</br>
 ┃　　　┃　　　┗━　[임베딩](<./AI/embedding/임베딩.md>)</br>
+┃　　　┗━　[**논문 리뷰**](<./AI/논문 리뷰>)</br>
+┃　　　┃　　　┗━　[GoMatching](<./AI/논문 리뷰/GoMatching.md>)</br>
 ┃　　　┗━　[**실습**](<./AI/실습>)</br>
 ┃　　　┃　　　┗━　[CNN, RNN](<./AI/실습/CNN, RNN.md>)</br>
 ┃　　　┃　　　┗━　[MNIST 숫자 판별](<./AI/실습/MNIST 숫자 판별.md>)</br>
@@ -30,17 +41,24 @@ derectories      : 193
 ┃　　　┃　　　┗━　[BERT](<./AI/자연어 처리/BERT.md>)</br>
 ┃　　　┃　　　┗━　[LSA와 LDA](<./AI/자연어 처리/LSA와 LDA.md>)</br>
 ┃　　　┗━　[AnthropicBlogs](<./AI/AnthropicBlogs.md>)</br>
+┃　　　┗━　[Attention](<./AI/Attention.md>)</br>
 ┃　　　┗━　[CNN](<./AI/CNN.md>)</br>
 ┃　　　┗━　[DropOut](<./AI/DropOut.md>)</br>
+┃　　　┗━　[Flash Attention](<./AI/Flash Attention.md>)</br>
+┃　　　┗━　[Frozen과 Trainable](<./AI/Frozen과 Trainable.md>)</br>
 ┃　　　┗━　[HNSW](<./AI/HNSW.md>)</br>
+┃　　　┗━　[IoU](<./AI/IoU.md>)</br>
+┃　　　┗━　[K━means](<./AI/K━means.md>)</br>
 ┃　　　┗━　[Keras](<./AI/Keras.md>)</br>
 ┃　　　┗━　[LangchainOptions](<./AI/LangchainOptions.md>)</br>
 ┃　　　┗━　[OpenCV Inpainting](<./AI/OpenCV Inpainting.md>)</br>
 ┃　　　┗━　[Optimizer](<./AI/Optimizer.md>)</br>
 ┃　　　┗━　[PaddleOCR](<./AI/PaddleOCR.md>)</br>
+┃　　　┗━　[Qwen3━TTS](<./AI/Qwen3━TTS.md>)</br>
 ┃　　　┗━　[RAG](<./AI/RAG.md>)</br>
 ┃　　　┗━　[RNN](<./AI/RNN.md>)</br>
 ┃　　　┗━　[Whisper](<./AI/Whisper.md>)</br>
+┃　　　┗━　[데이터사이언스개론](<./AI/데이터사이언스개론.md>)</br>
 ┃　　　┗━　[선형회귀](<./AI/선형회귀.md>)</br>
 ┃　　　┗━　[퍼셉트론](<./AI/퍼셉트론.md>)</br>
 ┃　　　┗━　[활성화함수](<./AI/활성화함수.md>)</br>
@@ -53,14 +71,18 @@ derectories      : 193
 ┃　　　┃　　　┃　　　┗━　[ASG Lifecycle Hook](<./DevOps/AWS/Computing/ASG Lifecycle Hook.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[ECS](<./DevOps/AWS/Computing/ECS.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[Instance Store](<./DevOps/AWS/Computing/Instance Store.md>)</br>
+┃　　　┃　　　┃　　　┗━　[Lambda](<./DevOps/AWS/Computing/Lambda.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[RI와 Saving plan](<./DevOps/AWS/Computing/RI와 Saving plan.md>)</br>
 ┃　　　┃　　　┗━　[**Database**](<./DevOps/AWS/Database>)</br>
 ┃　　　┃　　　┃　　　┗━　[Aurora PostgreSQL CDC with DMS](<./DevOps/AWS/Database/Aurora PostgreSQL CDC with DMS.md>)</br>
-┃　　　┃　　　┃　　　┗━　[DMS CDC Sink 연동의 한계](<./DevOps/AWS/Database/DMS CDC Sink 연동의 한계.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[Debezium PostgreSQL Connector](<./DevOps/AWS/Database/Debezium PostgreSQL Connector.md>)</br>
 ┃　　　┃　　　┗━　[**Networking**](<./DevOps/AWS/Networking>)</br>
 ┃　　　┃　　　┃　　　┗━　[NAT gateway & NAT instance](<./DevOps/AWS/Networking/NAT gateway & NAT instance.md>)</br>
-┃　　　┃　　　┃　　　┗━　[VPC Mapping Service](<./DevOps/AWS/Networking/VPC Mapping Service.md>)</br>
+┃　　　┃　　　┃　　　┗━　[VPC Mapping Servi
+
+[...截断...]
+
+ce](<./DevOps/AWS/Networking/VPC Mapping Service.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[VPC](<./DevOps/AWS/Networking/VPC.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[VPN Options](<./DevOps/AWS/Networking/VPN Options.md>)</br>
 ┃　　　┃　　　┗━　[**Security**](<./DevOps/AWS/Security>)</br>
@@ -74,11 +96,7 @@ derectories      : 193
 ┃　　　┃　　　┗━　[Region과 Zone](<./DevOps/AWS/Region과 Zone.md>)</br>
 ┃　　　┃　　　┗━　[SAA 오답노트](<./DevOps/AWS/SAA 오답노트.md>)</br>
 ┃　　　┃　　　┗━　[SAA 요약](<./DevOps/AWS/SAA 요약.md>)</br>
-┃　　　┃　　　┗━　[Well Architected
-
-[...截断...]
-
-](<./DevOps/AWS/Well Architected.md>)</br>
+┃　　　┃　　　┗━　[Well Architected](<./DevOps/AWS/Well Architected.md>)</br>
 ┃　　　┗━　[**Container**](<./DevOps/Container>)</br>
 ┃　　　┃　　　┗━　[**CNI**](<./DevOps/Container/CNI>)</br>
 ┃　　　┃　　　┃　　　┗━　[CNI](<./DevOps/Container/CNI/CNI.md>)</br>
@@ -99,6 +117,7 @@ derectories      : 193
 ┃　　　┃　　　┃　　　┗━　[도커 스토리지](<./DevOps/Container/Docker/도커 스토리지.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[도커 아키텍처](<./DevOps/Container/Docker/도커 아키텍처.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[도커 안에서 도커 사용하기](<./DevOps/Container/Docker/도커 안에서 도커 사용하기.md>)</br>
+┃　　　┃　　　┗━　[CDI](<./DevOps/Container/CDI.md>)</br>
 ┃　　　┃　　　┗━　[Container Orchestration](<./DevOps/Container/Container Orchestration.md>)</br>
 ┃　　　┃　　　┗━　[ContainerRuntime](<./DevOps/Container/ContainerRuntime.md>)</br>
 ┃　　　┃　　　┗━　[Docker와 PID1](<./DevOps/Container/Docker와 PID1.md>)</br>
@@ -109,6 +128,8 @@ derectories      : 193
 ┃　　　┃　　　┗━　[Fail over와 서버 이중화](<./DevOps/DR/Fail over와 서버 이중화.md>)</br>
 ┃　　　┗━　[**IaC**](<./DevOps/IaC>)</br>
 ┃　　　┃　　　┗━　[**Terraform**](<./DevOps/IaC/Terraform>)</br>
+┃　　　┃　　　┃　　　┗━　[Atlantis](<./DevOps/IaC/Terraform/Atlantis.md>)</br>
+┃　　　┃　　　┃　　　┗━　[OpenTofu](<./DevOps/IaC/Terraform/OpenTofu.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[Terraform import와 Terraforming](<./DevOps/IaC/Terraform/Terraform import와 Terraforming.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[Terraform taint](<./DevOps/IaC/Terraform/Terraform taint.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[Terraform with AWS](<./DevOps/IaC/Terraform/Terraform with AWS.md>)</br>
@@ -117,18 +138,4 @@ derectories      : 193
 ┃　　　┃　　　┃　　　┗━　[Terratest](<./DevOps/IaC/Terraform/Terratest.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[aws 서버 네트워크 구축](<./DevOps/IaC/Terraform/aws 서버 네트워크 구축.md>)</br>
 ┃　　　┃　　　┗━　[Ansible](<./DevOps/IaC/Ansible.md>)</br>
-┃　　　┃　　　┗━　[Cobbler](<./DevOps/IaC/Cobbler.md>)</br>
-┃　　　┃　　　┗━　[Configuration Drift](<./DevOps/IaC/Configuration Drift.md>)</br>
-┃　　　┃　　　┗━　[Phoenix Server](<./DevOps/IaC/Phoenix Server.md>)</br>
-┃　　　┃　　　┗━　[Understanding Ansible, Terraform, Puppet, Chef, and Salt](<./DevOps/IaC/Understanding Ansible, Terraform, Puppet, Chef, and Salt.md>)</br>
-┃　　　┗━　[**Kubernetes**](<./DevOps/Kubernetes>)</br>
-┃　　　┃　　　┗━　[**EKS**](<./DevOps/Kubernetes/EKS>)</br>
-┃　　　┃　　　┃　　　┗━　[AWS Load Balancer Controller](<./DevOps/Kubernetes/EKS/AWS Load Balancer Controller.md>)</br>
-┃　　　┃　　　┃　　　┗━　[Add IAM to RBAC](<./DevOps/Kubernetes/EKS/Add IAM to RBAC.md>)</br>
-┃　　　┃　　　┃　　　┗━　[Amazon VPC CNI](<./DevOps/Kubernetes/EKS/Amazon VPC CNI.md>)</br>
-┃　　　┃　　　┃　　　┗━　[EBS CSI driver](<./DevOps/Kubernetes/EKS/EBS CSI driver.md>)</br>
-┃　　　┃　　　┃　　　┗━　[EKS ALB](<./DevOps/Kubernetes/EKS/EKS ALB.md>)</br>
-┃　　　┃　　　┃　　　┗━　[EKS Control Plane](<./DevOps/Kubernetes/EKS/EKS Control Plane.md>)</br>
-┃　　　┃　　　┃　　　┗━　[EKS Network BestPractice](<./DevOps/Kubernetes/EKS/EKS Network BestPractice.md>)</br>
-┃　　　┃　　　┃　　　┗━　[EKS kubecofig](<./DevOps/Kubernetes/EKS/EKS kubecofig.md>)</br>
-┃　　　┃　　　┃　　　┗━　[EKS 인
+┃　　　┃　　　┗━　[Cobbler](<

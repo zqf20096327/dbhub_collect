@@ -1,28 +1,155 @@
-# Nymph.js
+<div align="center"><img src="https://nymph.io/images/logo.png" width="400" alt="Nymph.js" /></div>
 
 Application Data and Access Framework for Node.js and the browser.
 
 https://nymph.io/
 
-Nymph.js includes an object relational mapper (Nymph) with nested, atomic transactions, a powerful query language, a user and group manager (Tilmeld) with granular access controls, a REST server, a publish/subscribe server (PubSub) for real time collaboration, and a client for Node.js and the browser. It allows rapid prototyping and production ready speed and features.
+Nymph.js is
 
-Nymph.js can use SQLite3, MySQL, or PostgreSQL as its database backend. You can use SQLite in development, and MySQL or Postgres in production. You can even use Nymph.js with SQLite in an Electron app.
+- An _Object Graph_ Persistence Layer (Nymph)
+  - on **MySQL**
+  - **PostgreSQL**
+  - or **SQLite3**
+  - with an **API** Server
+  - a **PubSub** Server
+  - and a **front end client library**
+- An _Identity_ Management System (Tilmeld)
+  - with granular **access controls**
+  - ability based **permissions**
+  - two factor **authentication**
+  - and **LDAP** integration
+- A _Querying_ System (NymphQL)
+  - with a powerful, programmatic **query language**
+  - atomic, nested **transactions**
+  - and **full text** search
+  - that can be used **from the browser**
+  - with a client-safe **query parser**
 
 Nymph.js is the framework that powers the [Port87](https://port87.com) email service. It also powers [Nephele](https://forge.sciactive.com/sciactive/nephele)'s deduplication adapter.
+
+# Features
+
+Write search queries in code, with automatic access control built right in, and get updated on the client automatically with any changes. You work with the data the same way on both the server and the client.
+
+- Secure
+
+  Nymph.js provides an optional user and group manager called Tilmeld that secures your app based on granular permission controls.
+
+- Reactive
+
+  Nymph.js' publish/subscribe server makes it easy to build collaborative apps. Subscribe to queries from the client and be updated when the data changes.
+
+- Consistent
+
+  Nymph.js supports atomic, nested transactions to ensure data integrity. Either the whole transaction is written to the database, or none of it is.
+
+- Modular
+
+  Nymph.js comes with as little or as much as you need. Whether you just want the object graph layer, or you want a whole setup with the API/PubSub servers, access controls, and client.
+
+# The Object Graph
+
+Data in Nymph.js applications are stored in objects called _entities_. Entities can contain any data representable in JSON _and_ other entities. _Connecting entities_ by storing them inside the data of other entities creates the **object graph**. Nymph is the application **layer** that **persists** this object graph to the underlying database.
+
+The object graph for a team's task manager app might look something like this:
+
+```mermaid
+flowchart TB
+    subgraph projectGraph["Project"]
+      Project1@{ shape: rect, label: "<b>Project Entity #1</b><br />name: 'Website Redesign'<br />status: 'active'<br />tags: ['q4']" }
+    end
+
+    subgraph taskGraph["Task"]
+      Task1@{ shape: rect, label: "<b>Task Entity #1</b><br />title: 'Wireframe home'<br />done: true" }
+      Task2@{ shape: rect, label: "<b>Task Entity #2</b><br />title: 'Build API'<br />done: false" }
+      Task3@{ shape: rect, label: "<b>Task Entity #3</b><br />title: 'QA & launch'<br />done: false" }
+    end
+
+    projectGraph ~~~ taskGraph
+
+    subgraph attachGraph["Attachment"]
+      Attach1@{ shape: rect, label: "<b>Attachment Entity #1</b><br />file: 'home-wireframe.fig'<br />sizeKB: 420<br />s3Key: '...'" }
+      Attach2@{ shape: rect, label: "<b>Attachment Entity #2</b><br />file: 'api-contract.docx'<br />sizeKB: 1307<br />s3Key: '...'" }
+    end
+
+    taskGraph ~~~ attachGraph
+
+    subgraph commentGraph["Comment"]
+      Comment1@{ shape: rect, label: "<b>Comment Entity #1</b><br />text: 'Looks great!'" }
+      Comment2@{ shape: rect, label: "<b>Comment Entity #2</b><br />text: 'API Contract is ready, Matt.'" }
+      Comment3@{ shape: rect, label: "<b>Comment Entity #3</b><br />text: 'Thanks, Ryan.'" }
+      Comment2 ~~~ Comment3
+    end
+
+    attachGraph ~~~ commentGraph
+
+    subgraph userGraph["User"]
+      UserRyan@{ shape: rect, label: "<b>User Entity</b><br />username: 'ryan'<br />role: 'project-lead'" }
+      UserJenna@{ shape: rect, label: "<b>User Entity</b><br />username: 'jenna'<br />role: 'designer'" }
+      UserMatt@{ shape: rect, label: "<b>User Entity</b><br />username: 'matt'<br />role: 'backend'" }
+    end
+
+    commentGraph ~~~ userGraph
+
+    tasksSplit@{ shape: fork }
+
+    Project1 -->|"lead: ryan"| UserRyan
+
+    Project1 -->|"tasks: [task1, task2, task3]"| tasksSplit
+    tasksSplit --> Task1
+    tasksSplit --> Task3
+    tasksSplit --> Task2
+
+    Task1 -->|"attachments: [attach1]"| Attach1
+    Task2 -->|"attachments: [attach2]"| Attach2
+
+    Comment1 -->|"commenter: ryan"| UserRyan
+    Comment2 -->|"commenter: ryan"| UserRyan
+    Comment3 -->|"commenter: matt"| UserMatt
+
+    Comment1 -->|"target: attach1"| Attach1
+    Comment2 -->|"target: task2"| Task2
+    Comment3 -->|"target: comment2"| Comment2
+
+    Task1 -->|"assignee: jenna"| UserJenna
+    Task3 -->|"assignee: jenna"| UserJenna
+    Task2 -->|"assignee: matt"| UserMatt
+
+    Attach1 -->|"uploader: jenna"| UserJenna
+    Attach2 -->|"uploader: ryan"| UserRyan
+```
+
+**NymphQL** is the query language that Nymph.js applications use to select entities from the object graph. With NymphQL, nearly any application that could use a relational database to store its data could just as easily use an object graph.
+
+NymphQL features a **Full-Text-Search engine**, that works consistently across all of its database drivers, with a simple, intuitive syntax.
+
+Nymph is [ACID compliant](https://en.wikipedia.org/wiki/ACID). It supports nested, atomic transactions, ensuring your object graph stays consistent.
+
+Nymph uses the entity-attribute-value model to map the object graph into relational data without requiring strict schemas and can use SQLite3, MySQL, or PostgreSQL as its database backend. Nymph works anywhere Node.js does, from highly-available data center hosted apps to using SQLite in an Electron app.
+
+# Framework Agnostic
+
+## Integrate with React, Svelte, Angular, Vue, and more.
+
+Querying on the server _and_ client makes it perfect for building complex apps with any frontend framework. The HTTP API server integrates anywhere in your app, because it's simply an Express middleware.
+
+The PubSub server makes synchronizing your client with changes on the server fast and reliable. With a reactive framework on the frontend, your UI updates immediately.
 
 # Getting Started
 
 You can start using Nymph.js with just the `@nymphjs/nymph` package and one of the drivers, `@nymphjs/driver-mysql`, `@nymphjs/driver-postgresql`, or `@nymphjs/driver-sqlite3`. Check out the [readme for the Nymph package](packages/nymph/README.md).
 
-You can also set up a [REST Server](packages/server/README.md) to use Nymph remotely, a [PubSub Server](packages/pubsub/README.md) to receive updates for queries, and a [user and group management system](packages/tilmeld/README.md) to provide registration and access control.
+You can also set up an [API Server](packages/server/README.md) to use Nymph on the client, a [PubSub Server](packages/pubsub/README.md) to receive updates for queries, and an [identity management system](packages/tilmeld/README.md) to provide user registration and access controls.
 
-Check out the [user guide](https://nymph.io/user-guide/introduction) for information about how to use Nymph.js.
+## User Guide
+
+Check out the user guide, available both [here](user-guide/README.md) and [online](https://nymph.io/user-guide/introduction), for information about how to use Nymph.js.
 
 # Nymph.js Packages
 
 - [Nymph](packages/nymph)
 
-  The Nymph ORM provides the base level classes and utilities to query the database, save data to it, and define different data types.
+  The Nymph package provides the base level classes and utilities to query the database, save data to it, and define different data types.
 
   - Drivers
 
@@ -40,25 +167,25 @@ Check out the [user guide](https://nymph.io/user-guide/introduction) for informa
 
   - Servers
 
-    - [REST Server](packages/server)
+    - [HTTP API Server](packages/server)
 
-      The REST server lets you configure an endpoint for the Nymph client to query and push data to. The server provides this endpoint as an Express middleware, which can be used in a new or existing Express (or compatible) server.
+      The API server lets you configure an endpoint for the Nymph.js Client to query and push data to. The server provides this endpoint as an Express middleware, which can be used in a new or existing Express (or compatible) server.
 
     - [PubSub Server](packages/pubsub)
 
-      The PubSub server provides a WebSocket server that allows Nymph to publish changes and the Nymph Client to subscribe to those changes. You can subscribe to individual entities, entity queries, or UIDs.
+      The PubSub server provides a WebSocket server that allows Nymph to publish changes and the Nymph.js Client to subscribe to those changes. You can subscribe to individual entities, entity queries, or UIDs.
 
   - [Client](packages/client)
 
-    The Nymph Client allows you to query and push data to a Nymph REST server from the browser or Node.js. You can also subscribe to entities and queries on a Nymph PubSub server and be notified of changes.
+    The Nymph.js Client allows you to query and push data to a Nymph API server from the browser or Node.js. You can also subscribe to entities and queries on a Nymph PubSub server and be notified of changes.
 
 - [Tilmeld](packages/tilmeld)
 
-  Tilmeld (the d is silent) is a user and group management, access control, and authentication system for Nymph. It allows creation and management of users and groups, including the ability to manage multiple domains. It provides strict access controls to protect entities from unauthorized access/modification. It allows for granting and revoking ad hoc abilities to users and groups, then checking for those abilities. It provides authentication services and features protection against XSRF attacks.
+  Tilmeld (the d is silent) is an identity management, access control, and authentication system for Nymph. It allows creation and management of users and groups, including the ability to manage multiple domains. It provides strict access controls to protect entities from unauthorized access/modification. It allows for granting and revoking ad hoc abilities to users and groups, then checking for those abilities. It provides authentication services, with support for two factor auth and LDAP, and features protection against XSRF attacks.
 
   - [Tilmeld Client](packages/tilmeld-client)
 
-    The Tilmeld Client lets you register, login, and perform user account related functions remotely on a Nymph server.
+    The Tilmeld Client lets you register, login, and perform user account related functions remotely on a Nymph.js API server.
 
   - [Tilmeld Components](packages/tilmeld-components)
 
@@ -70,96 +197,23 @@ Check out the [user guide](https://nymph.io/user-guide/introduction) for informa
 
 - [Entity Sorter](packages/sorter)
 
-  The Nymph Entity Sorter lets you sort entities by their properties, including hierarchically.
+  The Entity Sorter lets you sort entities by their properties, including hierarchically.
 
 - [Query Parser](packages/query-parser)
 
-  The Query Parser is a utility for creating complex Nymph entity queries from a simple text input. Essentially, it turns a string into a Nymph query.
+  The Query Parser is a utility for creating complex NymphQL queries from a simple text input. Essentially, it turns a string into a NymphQL query.
 
 - [GUID / Unique Code Generator](packages/guid)
 
-  The GUID and unique code generators are used to generate new GUIDs for Nymph objects and various random unique strings.
+  The GUID and unique code generators are used to generate new GUIDs for entities and various random unique strings.
 
-# Breaking Changes
+# Made by People
 
-In version 1.0.0-beta.145, Nymph.js migrated from Joi to Valibot. The Joi props exports were replaced with Valibot props exports. This allows automatic typing based on entity schemas.
+Nymph was [started in 2009](https://github.com/sciactive/pines-components/blob/144ce877e1ec9af7fa34c8eb8b11aeb7ae0efb5e/com_entity/common.php) as part of a framework called [Pines](https://sourceforge.net/projects/pines/). In 2012, it was spun off into its own project, and in 2021, it was migrated to Node.js and renamed Nymph.js. As part of Pines, it powered TECHsmart's entire ERP system for over a decade.
 
-In version 1.0.0-beta.141, the way state transfer works in client enabled methods changed dramatically. Methods no longer accept state from the client by default or send their state back by default. You must use the acceptStateFromClient and sendStateToClient decorators on the method on the server, and the pushState and pullState `$serverCall` options on the method on the client.
+Nymph.js now powers the [Port87](https://port87.com/) email service, and is maintained by SciActive Inc.
 
-Not really a breaking change, but in 1.0.0-beta.133, the TypeScript defintions changed, and now you can (and should) define and use an entity without the ".$data." part inside entity functions. Using that still works, so this change only causes TS to complain.
-
-In version 1.0.0-beta.122, the "$save()", "$patch()", and "$delete()" entity methods stopped returning a boolean, and instead throw an error on failure. The "$refresh()" method stopped returning 0 and instead throws an error on failure.
-
-In version 1.0.0-beta.110, the access control lists "acRead", "acWrite", and "acFull" became arrays of GUIDs (strings) instead of arrays of Users and Groups. The data migration from 1.0.0-beta.109 will handle this for you.
-
-In version 1.0.0-beta.109, the access control system has been rewritten to store all of its data in the "entities" tables instead of the "data" and "references" tables. This involves a migration, as reported by `needsMigration()`. You should update to version 1.0.0-beta.109 specifically, do the migration, and only once that is completed, should you update beyond version 1.0.0-beta.109.
-
-Here is the relavent portion of the docblock from `needsMigration()`:
-
-```
-'tilmeldColumns' means the entity columns for "user", "group", and access
-controls are missing, and you can get away with a live migration with
-`liveMigration('tilmeldColumns')` and doing
-`importEntityTilmeldAC(entity)` for each entity. DO NOT update to any
-version later than 1.0.0-beta.109 before this is done, or access controls
-WILL NOT work, and everyone will have access to every entity!
-```
-
-In version 1.0.0-beta.87, the Node Client package has been deprecated. It is no longer needed since Node.js 22, and you should instead use the regular client package.
-
-In version 1.0.0-beta.78, the database schema changed significantly, and data will need to be exported with an older version, then imported into a fresh database with this version. The meaning of the `contain` clause also changed to only check if the given value exists in an array.
-
-In version 1.0.0-beta.41, the server side API was rewritten to match the client side API. All synchronous database calls were removed. This is to prevent a very rare potential bug, because synchronous database calls were made outside of transactions. Here is a list of some things that changed that could break your code:
-
-- `$gatekeeper` is now async
-- no guid on `constructor` or `factorySync`
-- `checkClientUIDPermissions` is now async
-- `authenticate` is now async
-- `fillSession` is now async
-- `login` is now async
-- `loginSwitch` is now async
-- `logout` is now async
-- `logoutSwitch` is now async
-- `$addGroup` is now async
-- `$delGroup` is now async
-- `$inGroup` is now async
-- `$getLevel` is now async
-- `$ready` changed to `$wake`
-- `$readyAll` changed to `$wakeAll`
-
-You will also now need to call `$wake` on sleeping references before you access their data or they will throw and error.
-
-# Development
-
-To develop Nymph.js, checkout the repo and run:
-
-```sh
-npm i
-```
-
-Once you make changes in one package, you can either build that package directly or build all packages with `npm run build` in the root directory, then the other packages will be aware of the changes.
-
-## Testing
-
-When you're ready to run all the tests, in a separate shell, bring up the test DBs.
-
-```sh
-npm run test:db:start
-```
-
-Now in your main terminal, you can run the tests.
-
-```sh
-npm run test
-```
-
-Once you're all done, in your main terminal, you can bring down the test DBs (don't use Ctrl-C where the tests are running).
-
-```sh
-npm run test:db:stop
-```
-
-# Human Authorship
+Nymph.js adheres to the [SciActive Human Contribution Policy](https://sciactive.com/human-contribution-policy/version-2-ne/).
 
 [![Seal of Human Authorship](https://sciactive.com/wp-content/uploads/2026/03/Seal-of-Human-Authorship-300.png)](https://sciactive.com/human-contribution-policy/)
 

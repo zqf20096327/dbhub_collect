@@ -1,7 +1,7 @@
 # APA
 
 [![CI](https://github.com/xiaohei-info/awesome-personal-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaohei-info/awesome-personal-agent/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.2.3-blue)](https://github.com/xiaohei-info/awesome-personal-agent/releases)
+[![Version](https://img.shields.io/badge/version-0.4.5-blue)](https://github.com/xiaohei-info/awesome-personal-agent/releases)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [Website](https://xiaohei-info.github.io/awesome-personal-agent/) | [Quickstart](#quickstart) | [Guides](https://xiaohei-info.github.io/awesome-personal-agent/#guides)
@@ -42,13 +42,13 @@ The [install guide for Agents](docs/user/install-for-agents.md) downloads and ve
 
 ### Manual installation
 
-Download `apa-0.2.3-<os>-<arch>.tar.gz` and `SHA256SUMS` from
+Download `apa-0.4.5-<os>-<arch>.tar.gz` and `SHA256SUMS` from
 [Releases](https://github.com/xiaohei-info/awesome-personal-agent/releases) (Linux/macOS, `amd64`/`arm64`). Each archive
 contains `bin/apa`, source programs, the Telegram ext, Hermes and Alma plugins, deployment samples, and user docs:
 
 ```bash
-grep " apa-0.2.3-darwin-arm64.tar.gz\$" SHA256SUMS | shasum -a 256 -c -   # verify archive (Linux: sha256sum -c)
-tar -xzf apa-0.2.3-darwin-arm64.tar.gz && cd apa-0.2.3-darwin-arm64
+grep " apa-0.4.5-darwin-arm64.tar.gz\$" SHA256SUMS | shasum -a 256 -c -   # verify archive (Linux: sha256sum -c)
+tar -xzf apa-0.4.5-darwin-arm64.tar.gz && cd apa-0.4.5-darwin-arm64
 shasum -a 256 -c SHA256SUMS                                               # verify unpacked files
 export PATH="$PWD/bin:$PATH"                                              # or copy bin/apa onto your PATH
 apa version
@@ -224,10 +224,10 @@ items, projects and materials, and it is the single source of truth.
 Beyond what the table above lists, three parts shape how APA is used day to day:
 
 - **Sources and layered screening.** Source programs poll mail, calendars, reminders, GitHub, RSS/Atom and generic HTTP
-  JSON and watch local folders; outside systems can also push through webhooks, and things that come up in a chat can
-  be captured. Cheap rules screen first; what rules cannot decide goes to a judgment model, then to the background
-  Agent in batches. Each source can be handled *As usual* (becomes a proposal first), *Mention only*, or *Create items*
-  directly.
+  JSON and watch local folders; outside systems can also push through webhooks, and each Agent's conversations come in
+  through its exporter. Cheap rules screen first; what rules cannot decide goes to a judgment model, then to the
+  background Agent in batches. Each source can be handled *As usual* (becomes a proposal first), *Mention only*,
+  *Create items* directly, or *Daily review* (looked over once a day against the ledger).
 - **Calendar and time slots.** Items carry a deadline, a planned date and an optional time slot. Calendar entries from
   sources arrive as timed items. *Today* and the *Calendar* (day, week and month) show plans, slots, deadlines and
   pending decisions together, so clashes are easy to spot.
@@ -254,8 +254,8 @@ Once an Agent is connected, `apa guide` and the overview at the start of a sessi
   limit and gives the query command for the rest; after that, only items that changed are sent.
 - **Keeping records.** The workbench conventions are generated from the permission card: when to create an item, write
   progress, hand out work and close an item. Every write carries the session identity, which is used for attribution and
-  never for authorization. Things a conversation forgot to record are filled in by capture; what the same turn already
-  recorded is only supplemented, not duplicated. With a source's handling set to *Create items* (the Agent handling it
+  never for authorization. Things a conversation forgot to record are found by the daily review the next morning; what
+  was already recorded is only supplemented, not duplicated. With a source's handling set to *Create items* (the Agent handling it
   needs *Decide for me*), proposals become items directly.
 - **Registering executors.** One declaration can register several executors and list the models and thinking levels to
   choose from. A declaration takes effect after you confirm it on the Web; you can set defaults per executor, and a

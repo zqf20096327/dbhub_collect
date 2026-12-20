@@ -22,7 +22,7 @@
   <img src="docs/images/objectifs-mobile-dark.webp" alt="Objectifs sur mobile, sombre" width="23%">
 </p>
 
-<sub>Captures réalisées avec des données fictives (Alex et Sam). Interface « Perle », clair, sombre ou automatique, adaptée au mobile.</sub>
+<sub>Captures réalisées avec des données fictives (prénoms inventés). Interface « Perle », clair, sombre ou automatique, adaptée au mobile.</sub>
 
 ## Aperçu
 
@@ -46,7 +46,7 @@ Le projet est **ouvert et en construction**. Il est utilisé en production par s
 
 | | |
 |---|---|
-| **Comptes** | Agrégation des banques par les API DSP2 officielles via [Enable Banking](https://enablebanking.com/) (lecture seule, accès restreint gratuit à ses propres comptes). |
+| **Comptes** | Agrégation des banques par les API DSP2 officielles via [Enable Banking](https://enablebanking.com/) (lecture seule, accès restreint gratuit à ses propres comptes). Livrets, PEL, PER, assurance-vie, PEA et comptes-titres lus sur le site de la banque, en option (`docker compose --profile sites up -d`), par les connecteurs du projet [Picsou](https://github.com/Cloeille/picsou-finance) : Caisse d'Epargne, Banque Populaire, BNP Paribas, Hello bank!, La Banque Postale, Crédit Mutuel, CIC, BoursoBank, Fortuneo, Bourse Direct. |
 | **Budget** | Catégorisation automatique par règles, budget par cycle de paie, montant épargnable. |
 | **Objectifs** | Suivi de chaque objectif d'épargne (précaution, retraite, projet…). |
 | **Placements** | Positions, prix de revient, allocation réelle contre cible, filtre fiscal, coût des frais. |
@@ -70,11 +70,11 @@ git clone https://github.com/ECG-Rudy-Glt/PATRIMOINE.git && cd PATRIMOINE
 
 `setup.sh` est un assistant : il génère les mots de passe et pose quelques questions facultatives (conseiller IA, e-mail, notifications, banques). Sous Windows : `powershell -ExecutionPolicy Bypass -File .\scripts\setup.ps1`.
 
-Ouvrez <http://localhost:8080>. L'application démarre avec deux personnes d'exemple, *Alex* et *Sam* (à renommer), et des données de référence génériques.
+Ouvrez <http://localhost:8080>. L'application démarre vide, avec des données de référence génériques : la page **Personnes & comptes** s'ouvre pour saisir le foyer et ses comptes.
 
 - Premiers pas après l'installation (vos données, IA, banques, sauvegarde) : [docs/demarrage.md](docs/demarrage.md) ([English](docs/getting-started.md))
 - Guide pas à pas (première connexion, mise à jour, sauvegarde, dépannage) : [docs/installation.md](docs/installation.md) ([English](docs/installation.en.md))
-- Application de bureau Windows et Linux : [docs/application-bureau.md](docs/application-bureau.md)
+- Application de bureau Windows, macOS et Linux : [docs/application-bureau.md](docs/application-bureau.md)
 - Configuration complète (banques, planification, reverse proxy) : [docs/deploiement.md](docs/deploiement.md)
 
 ## Architecture

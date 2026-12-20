@@ -5,7 +5,7 @@
 <img src="images/header.png" alt="Header Image">
 
 <!-- SHORT SUMMARY  -->
-Implemented an ETL pipeline for YouTube channel analytics using the YouTube API, enriched with sentiment analysis via Hugging Face. Orchestrated workflows with Airflow and Docker on AWS, storing data in MySQL. Visualized key metrics and comparative insights in an interactive Power BI dashboard.
+Implemented an ETL pipeline that extracts video and comment data for three YouTube channels via the YouTube API and classifies comment sentiment with a self-deployed RoBERTa model on Hugging Face Spaces. Orchestrated with Airflow and Docker on AWS EC2, storing data in MySQL on AWS RDS. Built an interactive Power BI dashboard that compares the channels' engagement, uploads, and comment sentiment.
  
 ---
 
@@ -14,9 +14,6 @@ Implemented an ETL pipeline for YouTube channel analytics using the YouTube API,
 <ol>
   <li>
     <a href="#-summary">Summary</a>
-    <ul>
-      <li><a href="#️-built-with">Built With</a></li>
-    </ul>
   </li>
   <li>
     <a href="#-motivation">Motivation</a>
@@ -52,46 +49,44 @@ Implemented an ETL pipeline for YouTube channel analytics using the YouTube API,
 
 <!-- SUMMARY -->
 ## 🎯 Summary
-To empower YouTube content creators and marketers with actionable insights into their channel's performance, especially in comparison to related channels, I developed a comprehensive **ETL pipeline** and designed an interactive **Power BI report**. This project involved:
+Built an **ETL pipeline** and an interactive **Power BI dashboard** that compare the performance of three YouTube channels, including the sentiment of their comments.
 
-- **Data Extraction**: Utilized the YouTube API to gather extensive data from three selected channels, including videos and comments.
-- **Data Transformation**: Performed sentiment analysis on video comments via API requests to a RoBERTa sentiment analysis model, which I deployed using Gradio on a private Hugging Face Space.
-- **Data Loading**: Stored the transformed data in a MySQL database hosted on AWS.
-- **Automation**: Managed the ETL workflow using Apache Airflow, Docker, and AWS.
-- **Data Visualization**: Designed an interactive Power BI report to deliver insights into channel performance, featuring key metrics and comparative analysis. 
+- **Data Extraction**: Used the YouTube API to collect video and comment data from three channels.
+- **Data Transformation**: Classified comment sentiment via API requests to a RoBERTa model, which I deployed with Gradio on a private Hugging Face Space.
+- **Data Loading**: Stored the transformed data in a MySQL database on AWS RDS.
+- **Automation**: Orchestrated the ETL workflow with Apache Airflow and Docker on AWS EC2.
+- **Data Visualization**: Built an interactive Power BI dashboard that compares the channels' engagement, uploads, and comment sentiment.
 
-This project enables YouTube content creators to easily monitor and evaluate their channel's performance relative to their peers, allowing for more informed decision-making and strategic planning.
+<br>
 
-### 🛠️ Built With
-- [![Python][Python-badge]][Python-url]
-- [![Pandas][Pandas-badge]][Pandas-url]
-- [![MySQL][MySQL-badge]][MySQL-url]
-- [![Airflow][Airflow-badge]][Airflow-url]
-- [![Docker][Docker-badge]][Docker-url]
-- [![AWS][AWS-badge]][AWS-url]
-- [![Hugging Face][HuggingFace-badge]][HuggingFace-url]
-- [![Gradio][Gradio-badge]][Gradio-url]
-- [![Power BI][PowerBI-badge]][PowerBI-url]
-- [![Visual Studio Code][VisualStudioCode-badge]][VisualStudioCode-url]
-- [![Jupyter Notebook][JupyterNotebook-badge]][JupyterNotebook-url]
+🛠️ **Built With**  
+[![Python][Python-badge]][Python-url]
+[![Pandas][Pandas-badge]][Pandas-url]
+[![MySQL][MySQL-badge]][MySQL-url]
+[![Airflow][Airflow-badge]][Airflow-url]
+[![Docker][Docker-badge]][Docker-url]<br>
+[![AWS][AWS-badge]][AWS-url]
+[![Hugging Face][HuggingFace-badge]][HuggingFace-url]
+[![Gradio][Gradio-badge]][Gradio-url]
+[![Power BI][PowerBI-badge]][PowerBI-url]
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
 <!-- MOTIVATION -->
 ## 💡 Motivation
-- **Problem**:  Analyzing and comparing the performance of multiple YouTube channels is crucial for content creators and marketers. Most available tools focus on single-channel analytics, making it difficult to perform comparisons with similar YouTube channels. Additionally, understanding audience sentiment towards content is often overlooked, despite its significant impact on channel growth and engagement.
-- **Project Goal**: Empower content creators and marketers with insights into a YouTube channel's performance and audience sentiment to enable informed decision-making and content optimization strategies. This is achieved by developing an automated ETL pipeline and by providing insightful visualizations.
+- **Problem**: YouTube Studio shows detailed analytics only for one's own channel. Comparing a channel with similar channels relies on public data, such as views, likes, and comments, available through the YouTube API.
+- **Project Goal**: Build an automated ETL pipeline and a Power BI dashboard that compare three YouTube channels by engagement, uploads, and comment sentiment.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 
 <!-- ETL PIPELINE -->
 ## 🔄 ETL Pipeline
-Built using Apache Airflow to automate the extraction, transformation, and loading of data from multiple YouTube channels.
-- **Data Extraction**: Utilized the YouTube API to gather comprehensive data from three selected channels, including video metadata, view counts, likes, comments, and more.
+Built using Apache Airflow to automate the extraction, transformation, and loading of data from three YouTube channels.
+- **Data Extraction**: Used the YouTube API to collect data from three channels: video metadata, view counts, likes, and comments.
 - **Data Transformation**: Performed sentiment analysis on video comments using a [RoBERTa model](https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest), featuring 125 million parameters, trained on ~124 million tweets and fine-tuned using the TweetEval benchmark. Deployed the model on a private Hugging Face Space using Gradio and integrated it into the ETL pipeline via API requests.
-- **Data Loading**: Stored the transformed data in a MySQL database hosted on an AWS RDS instance, ensuring persistent storage and facilitating easy access for comparative analysis.
+- **Data Loading**: Stored the transformed data in a MySQL database hosted on an AWS RDS instance.
 - **Automation**: Orchestrated the ETL workflow using Apache Airflow with Docker, hosted on an AWS EC2 t2.micro instance.
 
 <img src="images/etl_pipeline.svg" alt="ETL pipeline">  
@@ -101,21 +96,21 @@ Built using Apache Airflow to automate the extraction, transformation, and loadi
 
 <!-- DATA VISUALIZATION -->
 ## 📊 Data Visualization
-Created an interactive Power BI report offering in-depth insights into channel performance and audience engagement. The report queries data directly from the MySQL database hosted on AWS RDS, ensuring that the visualizations are always based on the most up-to-date information.
+Created an interactive Power BI report on channel performance and audience engagement. The report loads its data directly from the MySQL database on AWS RDS.
 
-**Home Page**: Provides a comprehensive overview, including total subscribers, views, likes, and averages per video and per 1000 views. Users can easily compare multiple channels side-by-side to understand channel performance across key metrics relative to their peers. Users can also filter data by specific time periods.
+**Home Page**: Shows total subscribers, views, likes, and averages per video and per 1000 views, with channels side by side. Filterable by time period.
 
 <img src="images/powerbi_home.PNG" alt="Power BI Home" style="margin-bottom: 20px;">  
 
-**Comments Page**: Shows total comments, per-video and per-1000-view averages, monthly trends, and sentiment analysis. Users can select time periods for granular analysis.
+**Comments Page**: Shows total comments, per-video and per-1000-view averages, monthly trends, and comment sentiment. Filterable by time period.
 
 <img src="images/powerbi_comments.PNG" alt="Power BI Comments" style="margin-bottom: 20px;">  
 
-**Videos Page**: Displays total video counts, average videos uploaded per month, average video length, and monthly upload trends over time. Like other pages, time period filtering is available, facilitating a deeper understanding of content production. 
+**Videos Page**: Displays total video counts, average videos uploaded per month, average video length, and monthly upload trends over time. Filterable by time period.
 
 <img src="images/powerbi_videos.PNG" alt="Power BI Videos" style="margin-bottom: 20px;">  
 
-**Top 5 Videos Page**: Ranks each channel's top 5 videos based on views, likes, or comments with clickable video links, enabling a tailored exploration of high-performing content. 
+**Top 5 Videos Page**: Ranks each channel's top 5 videos based on views, likes, or comments with clickable video links.
 
 <img src="images/powerbi_top5.PNG" alt="Power BI Top 5 Videos"  style="margin-bottom: 20px;">  
 
@@ -331,7 +326,3 @@ This project was made possible with the help of the following resources and tuto
 [Gradio-url]: https://gradio.app
 [PowerBI-badge]: https://img.shields.io/badge/power_bi-F2C811?style=for-the-badge&logo=powerbi&logoColor=black
 [PowerBI-url]: https://www.microsoft.com/en-us/power-platform/products/power-bi
-[VisualStudioCode-badge]: https://img.shields.io/badge/Visual%20Studio%20Code-0078d7.svg?style=for-the-badge&logo=visual-studio-code&logoColor=white
-[VisualStudioCode-url]: https://code.visualstudio.com/
-[JupyterNotebook-badge]: https://img.shields.io/badge/Jupyter-F37626.svg?style=for-the-badge&logo=Jupyter&logoColor=white
-[JupyterNotebook-url]: https://jupyter.org/

@@ -60,6 +60,8 @@ Options:
 
 NOTE: If `--cors` is left at its default (or explicitly set to `*`), cookie-based credentials (used for auth) are disabled on cross-origin requests, since browsers reject the combination of a wildcard origin with credentials. Pass an explicit comma-separated origin list via `--cors` to allow authenticated cross-origin requests.
 
+NOTE: Realtime subscriptions are served only at `ws://localhost:8000/ws/tables/<table>`. Browser WebSocket connections whose `Origin` is not in the CORS whitelist are rejected. Limits are set with environment variables: `WS_MAX_PAYLOAD_BYTES` (max incoming message size, default `65536`) and `WS_MAX_CONNECTIONS_PER_IP` (default `0`, unlimited; counted per socket address, so clients behind a reverse proxy share one limit).
+
 Then to test Soul is working run the following command
 
 ```bash
@@ -168,6 +170,13 @@ vim .env # Update the environment variables
 npm install # Install dependencies
 npm run dev # Start the dev server
 ```
+
+## Request Limits
+
+- `MAX_PAGE_LIMIT` (default `1000`): maximum `_limit` accepted when listing rows.
+- `MAX_BATCH_OPERATIONS` (default `100`): maximum operations in one `/api/batch` request.
+
+Requests above these limits are rejected with `400`.
 
 ## Testing
 

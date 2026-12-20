@@ -1,0 +1,138 @@
+<div align="center">
+
+<img src="src-tauri/icons/128x128@2x.png" alt="ClipLeaf" width="112" />
+
+# ClipLeaf
+
+**Offline, lightweight clipboard manager for macOS, Windows, and Linux.**
+
+Paste clean text into Word & slides · Search thousands of clips instantly · CJK IME friendly · Free & open source
+
+[![Latest release](https://img.shields.io/github/v/release/RustyPiano/ClipLeaf)](https://github.com/RustyPiano/ClipLeaf/releases/latest)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[Website](https://clipleaf.app/en/) · [Releases](https://github.com/RustyPiano/ClipLeaf/releases/latest) · **[简体中文](README_ZH.md)**
+
+<br />
+
+<a href="https://clipleaf.app/en/#demo"><img src="docs/images/quickbar-en.png" alt="ClipLeaf QuickBar: search clipboard history and preview the selected item" width="820" /></a>
+
+[Watch the demo](https://clipleaf.app/en/#demo)
+
+</div>
+
+## Why ClipLeaf?
+
+- **Clean plain-text paste for Word & slides** — Stop pasting messy web fonts, backgrounds, and links. Choose between keeping original formatting, stripping formatting when pasting from ClipLeaf, or converting copied rich text to plain text globally. Press `⌥Enter` anytime to flip the mode for a single paste, or rejoin lines broken by PDFs and web pages before copying.
+- **Instant search, zero IME misfires** — Search thousands of text, image, file, and link entries with keyword highlighting and category filters. Pressing `Enter` to confirm Pinyin/CJK input candidates on macOS never triggers an accidental paste.
+- **Favorites and one-time edits** — Save prompts, commands, and replies as templates. Edit a copy in the preview and choose “Paste once” to keep the original intact.
+- **Paste multiple clips** — Select clips to merge them, or choose “Paste in order” and press `⌘V` or `Ctrl+V` in each field. A floating panel shows the next clip and your progress.
+- **Rich preview at a glance** — Auto-detects colors with one-click `HEX` / `RGB` / `HSL` copy, shows transparent PNGs on a clear checkerboard, opens links or shows them as QR codes, reads QR codes in images, reveals files in Finder/Explorer, and displays source-app icons on macOS—click one to see only what that app copied.
+- **Three crafted themes & tray access** — Paper (light), Ink (dark), and Petal themes that follow your system, compact single-column or split preview layouts, plus a menu bar / tray menu for quick copy-only access. You can also set a click on the icon to open QuickBar.
+- **Offline by design, private by default** — No account, no tracking. Your clipboard history stays on your computer. ClipLeaf skips clips marked as sensitive and filters common private keys and API tokens. Photos can be copied without their location, and copied links can have tracking parameters removed.
+
+<details>
+<summary>More built-in conveniences</summary>
+
+- Copy sample text on first launch. On macOS, choose Copy only if you prefer to enable auto-paste later.
+- Missed tips can appear again until you use the feature or choose **Got it**, up to three times each. After an upgrade, open **What’s new** in QuickBar or About to see what changed since your previous version.
+- Right-click a clip to edit its label or text. Depending on the clip, you can also copy paths, show a QR code, or clean links.
+- Hide recent clips in the tray. The labels-only option hides unlabeled favorites and image thumbnails.
+- Background update checks with download progress (you decide when to restart)
+- Undo a single deletion within five seconds. New installations keep 500 non-favorites by default. Upgrades preserve your limit. Optionally expire non-favorites after 24 hours, 7 days, or 30 days.
+- Custom storage directory, disk usage view, favorites export/import, and old backup cleanup
+- Launch at startup and instant auto-saved settings
+- English and Chinese UI (auto-detects system language)
+- Diagnostics and logs without clipboard contents for bug reports
+
+</details>
+
+## Installation
+
+### macOS (Apple Silicon & Intel, macOS 13.3+)
+
+Install via Homebrew:
+
+```bash
+brew install --cask rustypiano/tap/clipleaf
+```
+
+Or download `ClipLeaf_2.10.1_aarch64.dmg` (Apple silicon) or `ClipLeaf_2.10.1_x64.dmg` (Intel) from [clipleaf.app](https://clipleaf.app/en/) or [GitHub Releases](https://github.com/RustyPiano/ClipLeaf/releases/latest).
+
+> **macOS first launch & Accessibility permission**
+> - **First launch:** The Mac build is self-signed and has not been notarized by Apple. If macOS blocks it, choose **Open Anyway** in **System Settings → Privacy & Security**.
+> - **Auto-paste:** Enable ClipLeaf under **System Settings → Privacy & Security → Accessibility** to paste straight back into your app, or copy from QuickBar and press `Cmd+V` yourself.
+
+### Windows (Windows 10 / 11, 64-bit)
+
+- Download `ClipLeaf_2.10.1_x64_en-US.msi` from [clipleaf.app](https://clipleaf.app/en/) or [GitHub Releases](https://github.com/RustyPiano/ClipLeaf/releases/latest).
+- **WinGet:** [Submission under review](https://github.com/microsoft/winget-pkgs/pull/495870).
+
+### Linux (x86_64, X11 / XWayland)
+
+- Download the `ClipLeaf_2.10.1_amd64.AppImage` from [clipleaf.app](https://clipleaf.app/en/) or [GitHub Releases](https://github.com/RustyPiano/ClipLeaf/releases/latest).
+
+> *Upgrading from ClipMan?* ClipLeaf automatically migrates your history, favorites, and settings (and resumes if interrupted).
+
+## Quick Usage
+
+| Action | Shortcut / Trigger |
+| :--- | :--- |
+| Open / toggle QuickBar | `Cmd+Shift+V` (macOS) / `Ctrl+Shift+V` (Windows & Linux) |
+| Paste selected item | `Enter` or click (copies only if auto-paste is disabled) |
+| Flip plain-text paste once | `Option+Enter` on Mac / `Alt+Enter` on Windows & Linux |
+| Multi-select & merge paste | `⇧↑/↓`, `⇧`-click, or Cmd/Ctrl-click, then `Enter` |
+| Paste in order | Select multiple clips, choose **Paste in order**, then press `⌘V` or `Ctrl+V` for each clip. Normal paste resumes after the last clip or when you press `Esc`. |
+| Open the clip menu | Right-click a clip or press `Shift+F10` in QuickBar |
+| Pause or resume recording | In QuickBar, press `Cmd+Shift+P` (Mac) or `Ctrl+Shift+P` (Windows & Linux) |
+| Show or hide the preview | In QuickBar, press `Cmd+Shift+I` (Mac) or `Ctrl+Shift+I` (Windows & Linux) |
+| Copy-only quick access | Choose a clip from the menu bar or system tray |
+
+## FAQ
+
+**Does ClipLeaf support cross-device sync?**
+Each computer keeps its own history. To take your favorite snippets with you, export them and import them on the other computer.
+
+**How lightweight is it?**
+ClipLeaf uses the system webview. The Mac installer is about 6 MB, the Windows MSI about 4 MB, and the Linux AppImage about 83 MB.
+
+## Development
+
+<details>
+<summary>Tech stack & build from source</summary>
+
+- **Stack:** Rust, Tauri 2.13, SQLite (FTS5), Svelte 5, Tailwind CSS 4, Vite 8
+- **Requirements:** Bun 1.3+, Rust 1.96.0 (pinned in `rust-toolchain.toml`), Windows 10+ (WebView2 111+) / macOS 13.3+ / Linux (WebKitGTK 4.1)
+
+```bash
+git clone https://github.com/RustyPiano/ClipLeaf.git
+cd ClipLeaf
+bun install
+bun tauri dev    # development
+bun tauri build  # production build
+```
+
+See [AGENTS.md](AGENTS.md) and [docs/adr/](docs/adr/) for development conventions and design decisions.
+
+</details>
+
+## Roadmap
+
+- [ ] Configurable image compression (AVIF / WebP / MozJPEG)
+- [ ] Custom filter rules
+- [ ] Plugin system
+- [ ] CLI tool
+
+## Contributing & License
+
+Send feedback or report a bug in [Issues](https://github.com/RustyPiano/ClipLeaf/issues). Pull requests are welcome.
+
+Released under the [MIT License](LICENSE). Built with [Tauri](https://tauri.app/), [Svelte](https://svelte.dev/), [rusqlite](https://github.com/rusqlite/rusqlite), and [arboard](https://github.com/1Password/arboard).
+
+<div align="center">
+
+**If ClipLeaf helps your daily workflow, consider giving it a Star!**
+
+Made by [RustyPiano](https://github.com/RustyPiano)
+
+</div>

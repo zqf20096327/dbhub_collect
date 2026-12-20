@@ -8,7 +8,7 @@ or run a server that stores logs on disk. Both modes use
 
 [Documentation](https://docs.lynxdb.org/) ·
 [Releases](https://github.com/lynxbase/lynxdb/releases) ·
-[Benchmarks](BENCHMARKS.md) ·
+[Benchmarks](https://benchmark.lynxdb.org/systems) ·
 [Discord](https://discord.gg/RgggCFdgWK)
 
 > LynxDB is in active development. APIs, the storage format, and query behavior
@@ -33,7 +33,7 @@ the benchmarks kept in this repository.
 
 ## Install
 
-Build the CLI from this checkout with Go 1.26 or later.
+Build the CLI from this checkout with Go 1.27 or later.
 
 ```bash
 go build -o lynxdb ./cmd/lynxdb

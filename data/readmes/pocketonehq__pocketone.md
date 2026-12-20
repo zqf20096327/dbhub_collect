@@ -64,6 +64,7 @@ no runtime overhead.
 | **[Key-Value Store](ext/kv/README.md)** | Named JSON values for your app's settings and state (`$kv` in page code), with no collection or migration. | On |
 | **[Pages](ext/pages/README.md)** (formerly PocketPages) | Server-rendered pages from a `pb_pages` folder. | On when `pb_pages` exists |
 | **[MCP](ext/mcp/README.md)** | An MCP endpoint at `/mcp` so agents can manage your app and call its tools. | On |
+| **[llms.txt](ext/llms-txt/README.md)** | A generated `/llms.txt` telling AI agents what your app is and how to reach it (MCP adds its section). | On; your own `llms.txt` replaces it |
 | **[API Tokens](ext/api-tokens/README.md)** | Long-lived API tokens (`pbt_…`) with scopes, and an [OAuth server](ext/api-tokens/OAUTH.md) for `pocketone login` and MCP sign-in. | On |
 | **[Deploy](ext/deploy/README.md)** | `pocketone deploy \| dev \| pull \| logs` and the deploy API. | On |
 | **[Remotes](ext/remotes/README.md)** | Named remotes and saved logins for the `pocketone` command. | On |
@@ -92,7 +93,7 @@ no runtime overhead.
 ### Many instances on one server
 
 `pocketone serve` runs a single app unless `pocketone.yaml` has a `multisite` section. With one, it hosts many
-instances, routed by hostname ([PocketBase isolates](https://pocketone.dev/docs/features/isolates)).
+instances, routed by hostname ([PocketBase isolates](https://pocketone.dev/docs/isolates)).
 
 | Extension | What it does | Default |
 |---|---|---|
@@ -150,7 +151,7 @@ minimum hook your extension needs, and include a small `example/main.go` that bu
 ## Changes we made to PocketBase
 
 We change PocketBase's own code as little as possible: only the hooks our extensions need, and fixes for bugs we hit in
-production. The [`core-changes` branch](https://github.com/pocketonehq/pocketone/compare/928fa9bcfc4744c5c3dc057d3766dd28984c2e99...core-changes) is current
+production. The [`core-changes` branch](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-changes) is current
 upstream `master` (PocketBase's release line) plus every one of those changes and nothing else, so you can audit them in one diff. It is rebuilt
 after each upstream pull.
 
@@ -160,7 +161,7 @@ Each hook has its own branch, stacked in this order; its diff shows just that ho
 
 | Hook | What it lets extensions do | Used by | Diff |
 |---|---|---|---|
-| `filesystem.New` / `Driver()` | Wrap a filesystem's blob driver (a key prefix, a fallback). | s3-fallback, s3redirect, sandbox | [diff](https://github.com/pocketonehq/pocketone/compare/928fa9bcfc4744c5c3dc057d3766dd28984c2e99...core-hook/filesystem-driver) |
+| `filesystem.New` / `Driver()` | Wrap a filesystem's blob driver (a key prefix, a fallback). | s3-fallback, s3redirect, sandbox | [diff](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-hook/filesystem-driver) |
 | `OnFilesystemCreate` | Supply or wrap the storage and backups filesystems. | s3-fallback, pitr, s3redirect | [diff](https://github.com/pocketonehq/pocketone/compare/core-hook/filesystem-driver...core-hook/on-filesystem-create) |
 | `BaseAppConfig.AppMigrations` | Give an app its own migrations list, so several apps can share one process. | pocker, sandbox | [diff](https://github.com/pocketonehq/pocketone/compare/core-hook/on-filesystem-create...core-hook/app-migrations) |
 | `BaseAppConfig.OnLog` | Receive every log entry the app writes, e.g. for per-instance logs. | pocker | [diff](https://github.com/pocketonehq/pocketone/compare/core-hook/app-migrations...core-hook/on-log) |
@@ -171,13 +172,12 @@ Each hook has its own branch, stacked in this order; its diff shows just that ho
 
 | Bug | Description | Fix |
 |---|---|---|
-| Request log shows status 0 | A request that fails with a plain (non-`ApiError`) error is logged with status 0 instead of the status the client got. | [diff](https://github.com/pocketonehq/pocketone/compare/928fa9bcfc4744c5c3dc057d3766dd28984c2e99...core-bugfix/request-log-status) |
-| Superuser realtime filter drops events | A superuser's realtime subscription filter can't use hidden fields or superuser-only relations, though the same filter works in the list API, so matching events are silently dropped. | [diff](https://github.com/pocketonehq/pocketone/compare/928fa9bcfc4744c5c3dc057d3766dd28984c2e99...core-bugfix/realtime-superuser-filter) |
-| macOS misses changes from other processes | On macOS, settings and collection changes made by another process aren't picked up: the notify file is written and removed at once, so kqueue never reports it. | [diff](https://github.com/pocketonehq/pocketone/compare/928fa9bcfc4744c5c3dc057d3766dd28984c2e99...core-bugfix/notify-watcher-macos) |
-| Notify watcher races ClearBootstrap | The notify-dir watcher keeps running after it's closed, so it reads the app's database handles (and can reload settings) while `ClearBootstrap` sets them to nil: a data race, caught by `go test -race`. | [diff](https://github.com/pocketonehq/pocketone/compare/928fa9bcfc4744c5c3dc057d3766dd28984c2e99...core-bugfix/notify-watcher-race) |
-| Cron stop races its ticker | Since PocketBase v0.42, stopping the cron scheduler (every app shutdown or `ClearBootstrap`) doesn't wait for its ticker goroutine, which reads the ticker as `Stop` sets it to nil: a data race, and a nil-pointer panic when `Stop` wins. Caught by `go test -race`. | [diff](https://github.com/pocketonehq/pocketone/compare/928fa9bcfc4744c5c3dc057d3766dd28984c2e99...core-bugfix/cron-stop-race) |
-| Realtime messages arrive out of order | Each realtime message is sent to a client on its own goroutine, so two quick changes to the same record can reach a subscriber in either order and the stale one can arrive last. | [diff](https://github.com/pocketonehq/pocketone/compare/928fa9bcfc4744c5c3dc057d3766dd28984c2e99...core-bugfix/realtime-send-order) |
-| Realtime client discard races its sends | Discarding a realtime client (every disconnect) closes its channel while messages may still be sent to it, a data race caught by `go test -race` that PocketBase hides by recovering the send's panic. | [diff](https://github.com/pocketonehq/pocketone/compare/928fa9bcfc4744c5c3dc057d3766dd28984c2e99...core-bugfix/subscriptions-discard-race) |
+| Request log shows status 0 | A request that fails with a plain (non-`ApiError`) error is logged with status 0 instead of the status the client got. | [diff](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-bugfix/request-log-status) |
+| macOS misses changes from other processes | On macOS, settings and collection changes made by another process aren't picked up: the notify file is written and removed at once, so kqueue never reports it. | [diff](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-bugfix/notify-watcher-macos) |
+| Notify watcher races ClearBootstrap | The notify-dir watcher keeps running after it's closed, so it reads the app's database handles (and can reload settings) while `ClearBootstrap` sets them to nil: a data race, caught by `go test -race`. | [diff](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-bugfix/notify-watcher-race) |
+| Cron stop races its ticker | Since PocketBase v0.42, stopping the cron scheduler (every app shutdown or `ClearBootstrap`) doesn't wait for its ticker goroutine, which reads the ticker as `Stop` sets it to nil: a data race, and a nil-pointer panic when `Stop` wins. Caught by `go test -race`. | [diff](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-bugfix/cron-stop-race) |
+| Realtime messages arrive out of order | Each realtime message is sent to a client on its own goroutine, so two quick changes to the same record can reach a subscriber in either order and the stale one can arrive last. | [diff](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-bugfix/realtime-send-order) |
+| Realtime client discard races its sends | Discarding a realtime client (every disconnect) closes its channel while messages may still be sent to it, a data race caught by `go test -race` that PocketBase hides by recovering the send's panic. | [diff](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-bugfix/subscriptions-discard-race) |
 
 MIT, like PocketBase.
 

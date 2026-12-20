@@ -1,10 +1,10 @@
 # Telegram E-Commerce Store with Flask Admin Panel
 
-[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
-[![Aiogram](https://img.shields.io/badge/aiogram-3.x-green.svg)](https://aiogram.dev/)
-[![Flask](https://img.shields.io/badge/Flask-3.x-black.svg)](https://flask.palletsprojects.com/)
-[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.x-red.svg)](https://www.sqlalchemy.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python](https://img.shields.io/badge/Python-3.10+-blue.svg?style=flat-square)](https://www.python.org/)
+[![Aiogram](https://img.shields.io/badge/aiogram-3.x-green.svg?style=flat-square)](https://aiogram.dev/)
+[![Flask](https://img.shields.io/badge/Flask-3.x-black.svg?style=flat-square)](https://flask.palletsprojects.com/)
+[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.x-red.svg?style=flat-square)](https://www.sqlalchemy.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-18181B?style=flat-square)](https://opensource.org/licenses/MIT)
 
 A complete e-commerce solution integrating a customer-facing Telegram store bot with an administrative Flask web dashboard for inventory, order processing, and sales analytics.
 

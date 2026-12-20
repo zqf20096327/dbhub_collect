@@ -20,7 +20,7 @@
 Write workflows as plain Go structs. Every state transition is persisted to a database you already run — Postgres, MySQL or SQLite — so workflows survive restarts, crashes and deploys, and resume from where they stopped. The engine, the REST API and the web console are a library you import into your own binary: no control-plane cluster, no broker, no sidecar, no separate worker fleet to operate.
 
 ```
-go get github.com/RealZimboGuy/gopherflow@v1.13.0
+go get github.com/RealZimboGuy/gopherflow@v1.15.3
 ```
 
 ## Why GopherFlow
@@ -50,6 +50,7 @@ Choose **Temporal** if you need signals and queries, workers in several language
 - each function is idempotent and can be retried
 - Persistent storage (Postgres, SQLite, Mysql supported) with action history
 - Concurrent execution with executor registration, heartbeats, and stuck-workflow repair
+- Low-priority backlogs: work through thousands of workflows on a capped share of the workers without slowing online work
 - Web console (dashboard, search, definitions with diagrams, live executor load and throughput graphs, details)
 - Built-in maintenance workflow that archives old finished workflows, deletes old archived ones and trims long action histories; archived workflows stay searchable and can be restored
 - Mermaid-like flow visualization generated from workflow definitions
@@ -76,7 +77,7 @@ This starts the demo application with a SQLite database, there are two workflows
         -e GFLOW_DATABASE_TYPE=SQLLITE \
         -e GFLOW_DATABASE_SQLLITE_FILE_NAME=/data/gflow.db \
         -v gflow-data:/data \
-        juliangpurse/gopherflow:1.13.0
+        juliangpurse/gopherflow:1.15.3
 
 Access the web console at http://localhost:8080/
 
@@ -104,7 +105,7 @@ your account is not writable by the container unless you say who to run as:
         -e GFLOW_DATABASE_SQLLITE_FILE_NAME=/data/gflow.db \
         -v "$(pwd):/data" \
         --user $(id -u):$(id -g) \
-        juliangpurse/gopherflow:1.13.0
+        juliangpurse/gopherflow:1.15.3
 
 ### Postgres quickstart (docker compose)
 
@@ -179,7 +180,7 @@ does not know the type.
 ### Search
 
 Search filters by ID, external ID or business key, status, workflow type,
-state and executor group. The State filter lists the states of the selected
+state, executor group and priority. The State filter lists the states of the selected
 workflow type, so it is enabled once a type is chosen. The Status, Workflow
 type, State and limit filters are type-to-search dropdowns.
 
@@ -372,6 +373,24 @@ A node skips workflows whose type it has not registered and leaves them for a
 node that has, so nodes running different versions can share a database during
 a rolling deploy.
 
+**Upgrading from 1.15.0.** There is no migration. A `SIGNAL` history entry now
+lists the payload's keys (`Signal received: keys approved, approver`) instead of
+the whole payload; the values are still merged into the state variables. Entries
+written before the upgrade are left as they are.
+
+**Upgrading to 1.15.** Migration `000009` adds a `priority` column to the
+`workflow` and `workflow_archive` tables, and an index for claiming by priority
+(on Postgres and SQLite it covers only claimable rows). Existing rows become normal priority. On a large
+Postgres or MySQL table the index build can take a while, so run the upgrade in
+a quiet window, and upgrade every node together. One behaviour changes: a child
+workflow now takes its parent's executor group, not the group of the node that
+ran the parent. With one group per node these were always the same.
+
+**Upgrading to 1.14.** There is no migration. Two behaviours change: a signal
+to a `FINISHED` or `FAILED` workflow now reopens it instead of answering `409`
+(only `ERROR` still does; see "Signalling a workflow that has ended"); and a
+manual state change answers `400` for a state the workflow type does not have.
+
 **Upgrading to 1.13.** Migrations `000007` and `000008` run on start-up.
 `000007` makes `external_id` unique: where two live workflows already share an
 external id, every one but the oldest is renamed `<id>#dup-<workflow id>`
@@ -400,10 +419,10 @@ GopherFlow provides a REST API for programmatic interaction with workflows. A Po
 ### Available Endpoints:
 
 1. **Get Workflow Definitions** - `GET /api/definitions`
-2. **Create Workflow** - `POST /api/workflows`
+2. **Create Workflow** - `POST /api/workflows` - add `"priority": "low"` for backlog work (see [Low-priority work](#low-priority-work))
 3. **Get Workflow Details** - `GET /api/workflows/{id}`
-4. **Get Workflow by External ID** - `GET /api/workflowByExternalId/{externalId}`
-5. **Search Workflows** - `POST /api/workflows/search` - add `"archived": true` to search the archive
+4. **Get Workflow by External ID** - `GET /api/workflowByExternalId/{externalId}` - falls back to the archive, like the by-ID request
+5. **Search Workflows** - `POST /api/workflows/search` - add `"archived": true` to search the archive, `"priority": "low"` or `"normal"` to filter by priority
 6. **Create and Wait** - `POST /api/createAndWait` - Create a workflow and wait for it to reach specific states
 7. **Update State and Wait** - `POST /api/workflows/{id}/stateAndWait` - Update a workflow's state and wait for it to reach specific states (`{id}` may be the numeric ID or the external ID)
 8. **Get Executors** - `GET /api/executors` - The 20 most recently active nodes with their group, worker count, queue capacity, version and the busy workers and queue depth from their last heartbeat
@@ -476,13 +495,61 @@ a queue. GopherFlow is for workflows whose rate is set by the APIs and humans
 they wait on, where what you actually want is persistence, retry and a console
 to see what happened.
 
+### Low-priority work
+
+To push a backlog through without slowing online work (a bulk re-run,
+a migration, a few thousand catch-up jobs), create it as low priority:
+
+```json
+POST /api/workflows
+{ "externalId": "rerun-42", "executorGroup": "default", "workflowType": "BillingWorkflow",
+  "businessKey": "acct-42", "priority": "low" }
+```
+
+From Go, set `Priority: "low"` on `models.CreateWorkflowRequest` and call
+`app.StartWorkflow`. The console's create form has a Priority choice too.
+Priority is `"normal"` (the default) or `"low"`; anything else is a `400`.
+
+Each node claims normal work first. Low-priority work gets only the queue space
+left over, and may hold at most `GFLOW_ENGINE_LOW_PRIORITY_MAX_PERCENT` of the
+node's workers, counting both queued and running workflows:
+
+| `GFLOW_ENGINE_LOW_PRIORITY_MAX_PERCENT` | With 4 workers |
+| --- | --- |
+| `50` (default) | at most 2 low-priority workflows at a time; normal work always has the other 2, and all 4 when there is no backlog |
+| `1` to `99` | the share, rounded down, but at least 1 |
+| `0` | low-priority work is paused and stays where it is |
+| `100` | no cap: low-priority work just goes after normal work |
+
+So a backlog whose states are slow, or stuck waiting on a downstream system, can
+never take more than its share of the workers. Priority is fixed for a
+workflow's life: children inherit it, and a signal, retry or restore keeps it.
+The Executors page lists due low-priority work on its own line ("N low-priority
+workflows waiting"), so a backlog does not show as overdue. Search can filter by
+priority, and low-priority rows carry a "Low" badge.
+
+Know the limits. The cap is on concurrency, not rate: two low-priority workers
+still call a downstream system as fast as their states finish. It is per node,
+so `50` on three 4-worker nodes allows 6. And the backlog shares the node's CPU,
+memory and database connections. A backlog heavy enough to strain those belongs
+on its own nodes: run a second deployment with a different
+`GFLOW_ENGINE_EXECUTOR_GROUP` (registering the same workflow types) and create
+the backlog in that group.
+
 ## Building your own Workflow and running it
 
 refer to the example application:  https://github.com/RealZimboGuy/gopherflow-examples
 
+The package documentation (`go doc github.com/RealZimboGuy/gopherflow/pkg/gopherflow`,
+or [pkg.go.dev](https://pkg.go.dev/github.com/RealZimboGuy/gopherflow/pkg/gopherflow))
+starts with a "Which tool for which job" list and has compiled examples of the
+common patterns: waiting for a signal, reopening a finished workflow, fan-out and
+fan-in, and repairs. `go doc github.com/RealZimboGuy/gopherflow/pkg/gopherflow/core`
+lists the rules a state method must follow.
+
 ### Specific details
 
-    go get github.com/RealZimboGuy/gopherflow@v1.13.0
+    go get github.com/RealZimboGuy/gopherflow@v1.15.3
 
 a struct that extends the base 
 ```go
@@ -675,15 +742,75 @@ id, err := app.StartWorkflow(ctx, models.CreateWorkflowRequest{
 	BusinessKey:   "order-1234",
 	StateVars:     map[string]string{"customer": "42"},
 	// Optional: NextActivation (a time) or NextActivationOffset ("2 hours", "1 day").
+	// Optional: Priority "low" for backlog work (see "Low-priority work").
 })
 var invalid *gopherflow.InvalidCreateError
 if errors.As(err, &invalid) {
-	// a missing field, an unknown workflow type or an unreadable offset
+	// a missing field, an unknown workflow type, an unreadable offset or an unknown priority
 }
 ```
 
 Call it any time after `gopherflow.Setup`; the workflow runs once `app.Run` is
 running.
+
+### Reading a workflow from Go
+
+`app.GetWorkflow(ctx, id)` and `app.GetWorkflowByExternalID(ctx, externalID)`
+return what `GET /api/workflows/{id}` returns: status, current state, state
+variables (as a map) and timestamps. An archived workflow is still found, with
+`Archived` set; by external id, a live workflow wins over an archived one.
+
+```go
+wf, err := app.GetWorkflowByExternalID(ctx, "order-1234")
+if errors.Is(err, gopherflow.ErrWorkflowNotFound) {
+	// no such workflow
+}
+fmt.Println(wf.Status, wf.State, wf.StateVars["customer"])
+```
+
+### Managing workflows from Go
+
+Everything the REST API does to a workflow is also a method on the `App`; both
+run the same code, so the rules, the action log entries and the errors match.
+
+| REST | Go |
+|---|---|
+| `POST /api/workflows` | `app.StartWorkflow(ctx, req)` |
+| `GET /api/workflows/{id}`, `GET /api/workflowByExternalId/{id}` | `app.GetWorkflow(ctx, id)`, `app.GetWorkflowByExternalID(ctx, ext)` |
+| `POST /api/workflows/{id}/state` | `app.ChangeState(ctx, id, req)`, `app.ChangeStateByExternalID(ctx, ext, req)` |
+| `POST /api/workflows/{id}/statevars` | `app.SetStateVariables(ctx, id, vars)` |
+| `POST /api/workflows/{id}/signal` | `app.Signal(ctx, id, req)`, `app.SignalByExternalID(ctx, ext, req)` |
+| `POST /api/workflows/{id}/restore` | `app.Restore(ctx, id)` |
+| `createAndWait`, `stateAndWait` | the call above, then `app.WaitForState(ctx, id, states, poll)` |
+| `POST /api/workflows/search` | `app.SearchWorkflows(ctx, req)` |
+| `GET /api/actions/byWorkflowId/{id}` | `app.GetActions(ctx, id)` |
+| `GET /api/definitions`, `/api/definitions/{name}` | `app.ListDefinitions(ctx)`, `app.GetDefinition(ctx, name)` |
+| `GET /api/executors` | `app.ListExecutors(ctx)` |
+
+```go
+// Move a workflow on by hand, only if it is still waiting for approval.
+wf, err := app.ChangeState(ctx, id, models.ChangeStateRequest{
+	State:      "Ship",
+	FromStates: []string{"AwaitApproval"},
+	StateVars:  map[string]string{"approvedBy": "ops"},
+})
+switch {
+case errors.Is(err, gopherflow.ErrWorkflowRunning): // SCHEDULED or EXECUTING: try again
+case errors.Is(err, gopherflow.ErrWorkflowBusy):    // changed while locking: try again
+case errors.As(err, new(*gopherflow.InvalidRequestError)): // unknown state, FromStates mismatch
+}
+
+// Wait up to 30 seconds for it to finish.
+wctx, cancel := context.WithTimeout(ctx, 30*time.Second)
+defer cancel()
+wf, err = app.WaitForState(wctx, id, []string{"Done"}, time.Second)
+```
+
+A state change works on a workflow in any status except running, so it also
+reopens a `FINISHED`, `FAILED` or `ERROR` workflow. The target state must be a
+state of the workflow's type (the API answers 400 otherwise, which it did not
+before 1.14). The action log names the user in the context
+(`core.CtxKeyUsername`), or `system`.
 
 ### Signals
 
@@ -693,6 +820,7 @@ from outside: an approval, a webhook, a payment confirmation. Send one with
 external id) or from Go:
 
 ```go
+// or app.SignalByExternalID(ctx, "order-1234", ...)
 signalID, err := app.Signal(ctx, workflowID, models.SignalRequest{
 	Name:    "approve",
 	Payload: map[string]string{"approved": "yes", "approver": "dana"},
@@ -706,7 +834,8 @@ At the start of the workflow's next run the engine:
   first, so a later signal wins over an earlier one;
 - sets the state variable `lastSignal` to the last signal's name;
 - moves the workflow to the last non-empty `state` given;
-- writes a `SIGNAL` entry per signal to the workflow's history.
+- writes a `SIGNAL` entry per signal to the workflow's history, naming the
+  payload's keys but not its values (those are in the state variables).
 
 A waiting workflow is made due at once. A signal sent while the workflow is
 running is not lost: it is delivered as soon as that run ends, even if the
@@ -722,11 +851,32 @@ func (w *OrderWorkflow) AwaitApproval(ctx context.Context) (*models.NextState, e
 }
 ```
 
+#### Signalling a workflow that has ended
+
+A signal to a `FINISHED` or `FAILED` workflow reopens it: it runs again with a
+fresh retry count. What happens next is up to the workflow's own states, which
+suits a payment that succeeded and later gets a chargeback:
+
+```go
+// Paid is an end state; Reverse is reached only by a signal.
+_, err := app.SignalByExternalID(ctx, "payment-42", models.SignalRequest{
+	Name:    "reversal",
+	State:   "Reverse",
+	Payload: map[string]string{"reason": "chargeback"},
+})
+```
+
+Without a `State`, the payload is merged and the workflow carries on from where
+it stopped: a `FINISHED` one ends again in its end state, a `FAILED` one retries
+the state that failed. A signal that arrives while the final run is still going
+reopens the workflow as soon as that run ends. An `ERROR` workflow (a panic or
+a bad transition) is not reopened; fix it with a manual state change. An
+archived workflow must be restored first.
+
 The API answers 400 for a signal without a name or with a state the workflow
-does not have, 404 for an unknown workflow and 409 for one that has ended
-(`FINISHED`, `FAILED` or `ERROR`). From Go these are an
-`*gopherflow.InvalidSignalError`, `gopherflow.ErrWorkflowNotFound` and
-`gopherflow.ErrWorkflowEnded`.
+does not have, 404 for an unknown workflow and 409 for one in `ERROR`. From Go
+these are an `*gopherflow.InvalidSignalError`, `gopherflow.ErrWorkflowNotFound`
+and `gopherflow.ErrWorkflowEnded`.
 
 ### Example: Spawning Children
 
@@ -752,6 +902,9 @@ func (w *MyParentWorkflow) SpawnChildren(ctx context.Context) (*models.NextState
     }, nil
 }
 ```
+
+A child is created in its parent's executor group and with its parent's
+priority.
 
 ### Example: Waiting for Children
 

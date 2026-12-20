@@ -1,0 +1,100 @@
+# Book Brain — Microservices Backend
+
+Backend for [Book Brain](https://github.com/NguyenMinhDuc163/Book-Brain), a Flutter reading application. The system provides book discovery, chapter reading, account-based reading features, rankings and personalized book recommendations through a single API gateway.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Client[Book Brain Flutter App] --> Gateway[API Gateway :8080]
+    Gateway --> Book[Book Brain Service :3000]
+    Gateway --> Recommend[Recommendation Service :5000]
+    Book --> DB[(External PostgreSQL)]
+    Recommend --> DB
+    Book --> SMTP[SMTP email service]
+```
+
+The root Docker Compose configuration publishes only the gateway, on host ports `4000` and `3000` by default. Port `3000` preserves compatibility with the existing mobile client. Downstream services communicate over the `app-network` Docker bridge network.
+
+| Component | Stack | Container port | Responsibility |
+|---|---|---:|---|
+| [Gateway](gateway/README.md) | Node.js, Express, HTTP Proxy Middleware | 8080 | Request routing and proxying |
+| [Book Brain Service](book_brain_service/README.md) | Node.js, Express, PostgreSQL | 3000 | Books, chapters, accounts and reading features |
+| [Recommendation Service](recommend_service/readme.md) | Python, Flask, pandas, scikit-learn | 5000 | Hybrid book recommendations |
+
+## Features
+
+- Public book catalog, search, trending books, chapter reading, rankings and review browsing without mandatory sign-in.
+- JWT-protected account management, favorites, reading history, notes, subscriptions and notifications.
+- Hybrid recommendations combining content-based and collaborative filtering.
+- Publication visibility checks to prevent unpublished books and their chapters from being exposed by client APIs.
+- IP-based rate limiting for public content and authentication endpoints.
+
+## Repository structure
+
+```text
+Book_brain_microservce/
+├── gateway/                 # HTTP entry point
+├── book_brain_service/      # Core business APIs and SQL resources
+├── recommend_service/       # Recommendation API and scoring models
+├── docker-compose.yml      # Deployment using published images
+├── .env.example            # Shared deployment configuration
+├── AGENTS.md               # Contributor / agent guidance
+└── spec_be.md              # Backend specification
+```
+
+## Quick start with Docker
+
+### Prerequisites
+
+- Docker and Docker Compose v2.
+- A reachable external PostgreSQL database with the application's schema, views and appropriate data.
+- A JWT secret and SMTP configuration if password-reset email is used.
+
+```bash
+git clone https://github.com/NguyenMinhDuc163/Book_brain_microservce.git
+cd Book_brain_microservce
+cp .env.example .env
+```
+
+Fill in `.env` before starting. Keep real credentials outside version control.
+
+| Variables | Purpose |
+|---|---|
+| `GATEWAY_PORT`, `MOBILE_GATEWAY_PORT` | Published gateway ports (4000 and 3000 by default) |
+| `DB_TYPE`, `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | External database; use `DB_TYPE=postgres` for the full stack |
+| `JWT_SECRET` | Shared JWT signing and verification secret |
+| `FRONTEND_URL`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_USER`, `EMAIL_PASS` | Account and password-reset configuration |
+| `BOOK_BRAIN_URL`, `RECOMMEND_URL` | Internal URLs: `http://book_brain:3000`, `http://recommend:5000` |
+| `PUBLIC_RATE_LIMIT_WINDOW_MS`, `PUBLIC_RATE_LIMIT_MAX` | Public request limit (600 per 60 seconds by default) |
+| `AUTH_RATE_LIMIT_WINDOW_MS`, `AUTH_RATE_LIMIT_MAX` | Authentication limit (20 per 60 seconds by default) |
+| `RECOMMENDATION_CACHE_TTL` | Recommendation cache duration (120 seconds by default) |
+| `LOGGING_ENVIRONMENT` | Optional container logging label |
+
+The SQL resources under `book_brain_service/database/` are not a verified complete fresh-install schema. Restore or prepare the full application database, then review applicable migrations under `book_brain_service/src/configs/migrations/`. Do not run destructive SQL scripts against production data.
+
+```bash
+docker compose up -d
+docker compose ps
+curl http://localhost:4000/health
+curl 'http://localhost:4000/api/v1/books?limit=10'
+docker compose logs --tail=100 gateway book_brain recommend
+```
+
+The root Compose file pulls published Docker Hub images. Editing local source does not change those images. For local source development, follow the individual service READMEs. For publishing images, see each service's `build.md`.
+
+To stop containers: `docker compose down`. The external database is managed separately.
+
+## Local development
+
+Run each service in a separate terminal. Configure each service using its own `.env.example`. For the Python service, export environment variables into the process environment; it does not automatically load `.env`. Use `BOOK_BRAIN_URL=http://localhost:3000` and `RECOMMEND_URL=http://localhost:5000` in the local gateway configuration. The local gateway listens on `8080` by default; unlike Docker deployment, it does not automatically publish compatibility ports.
+
+See the service READMEs for commands and API details.
+
+## API conventions
+
+All client business routes use `/api/v1`. Send `Authorization: Bearer <token>` for protected routes. Public routes accept guest requests and treat invalid tokens as guest sessions. Check HTTP status as well as the response envelope (`code`, `status`, `message`, `data`, `error`); status values and error envelopes can differ between services.
+
+## Verification and operational notes
+
+Run `npm test` in `book_brain_service` for guest and publication visibility contract tests. Gateway `/health` checks gateway process health only; it does not verify downstream services or database readiness. Keep downstream ports private, protect credentials and use HTTPS at the public ingress. The full stack uses PostgreSQL; the Node database adapter also contains a MySQL branch, but end-to-end MySQL compatibility is not established.

@@ -47,6 +47,13 @@
 
 AI 功能需要自行配置 DeepSeek 密钥并承担相应 API 费用。不配置密钥时，题库与考试等基础功能仍可使用，AI 请求会提示未配置。
 
+## 近期更新
+
+- 考试管理页通过认证请求下载 Excel 成绩表，下载失败时会就地提示原因并恢复下载按钮。
+- 后台路由统一校验管理员角色。CI 覆盖权限回归、MySQL 集成测试和前端构建。 [PR #9](https://github.com/doudou0308/ExamMind_Studio/pull/9) · [PR #10](https://github.com/doudou0308/ExamMind_Studio/pull/10)
+- 学生端显示配置的考试时长并校准倒计时。交卷时核对题号，提交失败后仍可重试。 [PR #8](https://github.com/doudou0308/ExamMind_Studio/pull/8) · [PR #7](https://github.com/doudou0308/ExamMind_Studio/pull/7)
+- 最近五次成绩按时间顺序绘图。新增 MySQL 集成测试验证交卷后可读取持久化的成绩。 [PR #6](https://github.com/doudou0308/ExamMind_Studio/pull/6) · [PR #5](https://github.com/doudou0308/ExamMind_Studio/pull/5)
+
 ## 技术栈与结构
 
 后端使用 Java 17、Spring Boot 2.7.18、JDBC、Druid 和 Apache POI；前端使用 Vue 3、TypeScript 和 Vite 5；数据库使用 MySQL 8。
@@ -189,3 +196,7 @@ CI 分别运行公开文件扫描、后端验证与前端构建。前端当前 `
 ## 许可证
 
 采用 [MIT License](LICENSE)。欢迎通过 Issue 反馈问题或提交 Pull Request。
+
+## 学生交卷回归测试
+
+后端 CI 使用一次性 MySQL 8 空库，自动建表并载入两道各 5 分的虚构单选题，验证学生登录、取题、一次交卷、重复交卷保护和成绩查询。无需 DeepSeek 密钥。如需在本地复现，仅在临时 MySQL 实例中创建空库 `exam_flow_test`，给 `exam_test` 授予该库权限。在后端目录设置 `RUN_EXAM_FLOW=true`、`EXAM_FLOW_PASSWORD` 及可选的 `EXAM_FLOW_PORT`（默认 3306），执行 `mvn verify`。每次使用新的测试库，演示数据不自动删除。

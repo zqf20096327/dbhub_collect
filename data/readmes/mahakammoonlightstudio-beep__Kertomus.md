@@ -32,6 +32,17 @@ three acts, write chapters, and watch the book grow — in one desktop window.
 
 ---
 
+## Watch it work
+
+[![Kertomus Writing mode: the AI editor rephrased the chapter, now 268 words](docs/kertomus-demo-poster.jpg)](docs/kertomus-demo-720.mp4)
+
+31 seconds, no voice-over, three modes in one window: **Chat** with any model,
+**Agent** reads your Story Bible with tools, and **Writing** lets the AI editor
+rephrase a paragraph — one click puts it in the chapter, now 268 words.
+Watch it on [YouTube](https://youtu.be/AeQfeNm-aYg), or use the 1080p file
+[`video/kertomus-demo.mp4`](video/kertomus-demo.mp4). The film runs at the top of
+the [website](https://mahakammoonlightstudio-beep.github.io/Kertomus/).
+
 ## Start here
 
 | If you want to… | Go to |
@@ -59,44 +70,35 @@ your actual story — and gives you the room to shape it.
 | **The model you already pay for** | OpenAI, Anthropic, OpenRouter, Groq, Ollama, LM Studio, or any OpenAI-compatible `/v1` endpoint. One provider card per service, any model per chat. |
 | **Local by default** | SQLite on your disk, keys in the OS credential vault, no account, no cloud sync, no telemetry. The renderer cannot even open a socket. |
 
-## New in 1.3.1
+## New in 1.3.6
 
-**The Kertomus edition — a new name, three real desks, and one shelf that is not
-in the catalogue.**
+**The local-reasoning edition — thinking off now reaches Ollama, and local
+models get a prompt built for their budget.**
 
-- **OpenPlot AI is now Kertomus.** New mark, wordmark, window and menu titles,
-  installer identity (`studio.kertomus.app`) and About plate. Your existing
-  studio is copied into the new profile on first launch; the original is left
-  untouched.
-- **The rooms edition.** Settings now remembers whether you came from Chat,
-  Agent or Writing and returns you there. Writing’s sidebar grew a novel tree
-  (chapters and project chats together), Writing opens on a shelf of books, and
-  Agent opens on a workbench with tools, skills, MCP status and recent sessions.
-- **Scriptorium & Parchment.** The default `system` theme is a lamp-lit ink room
-  at night and warm paper by day, with bookbinding gold as the accent. Sixteen
-  themes and eleven accents remain; **Settings → Appearance** has a one-click
-  studio palette preset.
-- **More voices.** Japanese (beta) and Pirate English (beta) join the studio,
-  English 1700s (beta) is derived from the whole English dictionary, and Spanish
-  and Hindi grew from 429 to 601 strings.
-- **Writing sprints.** Pick 10, 15, 25 or 50 minutes on the manuscript desk and
-  watch the words you add. No lock-in, no streak pressure.
-- **The Seventh Shelf.** A hidden short story with no catalogue number. Type the
-  studio’s name when no field has focus, or look at the very bottom of About.
-  It touches no data and unlocks nothing.
-- **Signed Linux builds.** Every AppImage and tarball gets a detached `.asc`
-  signature, and each architecture gets a signed `SHA256SUMS-linux-x64` or
-  `SHA256SUMS-linux-arm64`. See [Verify a Linux download](#verify-a-linux-download).
-- **Under the hood.** Profile and database migration, version drift in the
-  MCP/HTTP user agent, EPUB language tags for Japanese, derived accent ink for
-  readable labels, localized chapter names, and the last hard-coded English
-  dialogs are fixed.
+- **Thinking off actually turns thinking off.** Ollama, LM Studio, llama.cpp and
+  other OpenAI-compatible local servers receive `reasoning_effort: "none"`
+  when the composer says Off. Low/Medium/High/Max map to the matching effort,
+  Auto leaves the model default alone, and a server that rejects the field is
+  retried once without it.
+- **A lean Local AI prompt.** Settings → agent.md now has API AI and Local AI
+  lanes. Loopback/LAN providers use the Local AI file automatically; a remote
+  Ollama or tunnel can be marked **Local model host** and get the same lean
+  prompt and reasoning controls.
+- **Local at a glance.** Chat shows a **Local** badge with the active prompt lane
+  in its tooltip, provider cards name the lane they send, and the model picker
+  marks local providers in their group header.
+- **A notice when a server ignores Thinking off.** If a local server still
+  streams reasoning, the chat explains that it may predate reasoning control and
+  suggests an update or a non-reasoning model.
+- **agent.md API v3.** The cloud lane gains evidence-before-assertion, context
+  economy, canon tools, memory policy, research citations and the rating
+  contract. Only an exact shipped v1/v2 default is upgraded; custom text is left
+  byte-for-byte untouched.
+- **Schema 19 and a quieter narrow window.** Providers gain a `local` flag.
+  Below 980px, Settings moves its navigation above the content so provider names
+  and Base URLs stay readable.
 
-Everything from 1.3.0 is still here: separate libraries with Time Machine
-snapshots, portable `.db` export, `Ctrl/Cmd+P` quick switch, the Revision
-Timeline, Skill Lab, MCP, automations and the full appearance system.
-
-[The complete release notes, including every fix and documentation change →](CHANGELOG.md#131--2026-11-16)
+[The complete release notes, including every fix and documentation change →](CHANGELOG.md#136--2026-12-08)
 
 ## What the studio does
 
@@ -107,9 +109,10 @@ Timeline, Skill Lab, MCP, automations and the full appearance system.
   strip.
 - **Reply styles.** Builtin personas (Default, Concise, Explanatory, Editorial,
   Empathetic, Formal) or your own, injected as a system fragment.
-- **Agent tools.** The model can read the whole Story Bible in one call, search
-  entries, create or update canon, write and append chapters, and save
-  memories — with write actions refreshing the Bible immediately.
+- **Chat's own tools.** Chat can read and save planning notes, plus search and
+  fetch the web when Web research is on. Story tools stay in Agent, where the
+  model can read the whole Story Bible in one call, create or update canon,
+  write and append chapters, and save memories — refreshing the Bible as it goes.
 - **A prompt library.** `/` templates with `{placeholders}`, `@`-mentions that
   expand entries and chapters into context, edit-and-resend, regenerate,
   delete, and Markdown export.
@@ -163,16 +166,16 @@ hosted gateways that reject probe models work too.
 
 ## Install
 
-Prebuilt binaries for **v1.3.1** are attached to the
+Prebuilt binaries for **v1.3.6** are attached to the
 [GitHub releases](https://github.com/mahakammoonlightstudio-beep/Kertomus/releases).
 Each platform has a full installer/app and a portable folder build.
 
 | Platform | Full app | Folder |
 | --- | --- | --- |
-| Windows | `Kertomus-1.3.1-win-x64.exe` (NSIS installer) | `Kertomus-1.3.1-win-x64.zip` |
-| macOS | `Kertomus-1.3.1-mac-universal.dmg` (universal) | `Kertomus-1.3.1-mac-universal.zip` / `Kertomus-1.3.1-mac-arm64.zip` |
-| Linux (x64) | `Kertomus-1.3.1-linux-x86_64.AppImage` | `Kertomus-1.3.1-linux-x64.tar.gz` |
-| Linux (arm64) | `Kertomus-1.3.1-linux-arm64.AppImage` | `Kertomus-1.3.1-linux-arm64.tar.gz` |
+| Windows | `Kertomus-1.3.6-win-x64.exe` (NSIS installer) | `Kertomus-1.3.6-win-x64.zip` |
+| macOS | `Kertomus-1.3.6-mac-universal.dmg` (universal) | `Kertomus-1.3.6-mac-universal.zip` / `Kertomus-1.3.6-mac-arm64.zip` |
+| Linux (x64) | `Kertomus-1.3.6-linux-x86_64.AppImage` | `Kertomus-1.3.6-linux-x64.tar.gz` |
+| Linux (arm64) | `Kertomus-1.3.6-linux-arm64.AppImage` | `Kertomus-1.3.6-linux-arm64.tar.gz` |
 
 The macOS disk image and the main macOS zip are universal (Intel + Apple
 silicon); the `mac-arm64` zip is smaller and Apple-silicon only.
@@ -200,8 +203,8 @@ Each AppImage and tarball also has a detached `.asc` signature, so a single
 file can be checked without the manifest:
 
 ```bash
-gpg --verify Kertomus-1.3.1-linux-x86_64.AppImage.asc \
-  Kertomus-1.3.1-linux-x86_64.AppImage
+gpg --verify Kertomus-1.3.6-linux-x86_64.AppImage.asc \
+  Kertomus-1.3.6-linux-x86_64.AppImage
 ```
 
 Release key fingerprint:

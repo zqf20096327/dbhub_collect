@@ -1,79 +1,194 @@
 # Telegram Secure MCP Server
 
-The ultimate Model Context Protocol (MCP) server for Telegram, designed specifically to empower AI Agents (like Claude, Gemini, etc.) with secure, real-time, and multimodal access to your Telegram account.
+Локальный MCP-сервер для Telegram-групп и каналов. Использует **Pyrofork (импорт `pyrogram`)**, официальный Python MCP SDK и SQLite. Telethon не используется; его файлы сессий несовместимы.
 
-Unlike other Telegram MCP implementations, this project focuses heavily on **privacy, cross-platform stability, multimodal native support, and performance**. 
+Сервер предоставляет 12 инструментов через **STDIO**. Личные диалоги, личные чаты с ботами и неизвестные типы чатов запрещены во всех инструментах. Сообщения ботов внутри разрешённых групп доступны как обычные сообщения. Дополнительно можно ограничить доступ числовым списком чатов. Отправка сообщений выключена по умолчанию, сохранение черновиков разрешено.
 
-## Why Choose Us? (Killer Features)
+## Требования и установка
 
-1. **Native Multimodal Audio & Video Parsing**: 
-   AI Agents traditionally struggle with raw `.ogg` voice messages or proprietary Telegram video notes. Our server uses a bundled `ffmpeg` binary (via `imageio-ffmpeg`) to intercept and on-the-fly package audio files into standard `.mp4` containers. This allows advanced multimodal neural networks to natively "hear" and "see" the files without relying on unstable third-party APIs like Google Speech Recognition. It is completely cross-platform!
-2. **AES-256 Memory Encryption**: 
-   Your Telegram API keys and Session strings are extremely sensitive. Most MCPs leave them as plain `.env` files. We built an interactive `encrypt_setup.py` that derives an AES-256 key from a 4-digit PIN using PBKDF2. Your session is decrypted strictly into memory at runtime—no plain text keys ever touch the disk!
-3. **Draft Support & Safety Boundaries**:
-   AI agents can safely compose replies by utilizing the `save_draft` tool. You can review the draft in your Telegram app before sending it manually. Furthermore, this MCP is hardcoded to completely block access to Private Messages (DMs) and Bots. Only Group and Supergroup chats are accessible, providing an airtight security perimeter.
-4. **Radar Mode (Real-Time Waiting)**:
-   Say goodbye to API polling loops. Our server uses `asyncio.Event` to halt the AI's execution thread and instantly wake it up the millisecond a new message arrives in a specified chat.
-5. **Ultra-Fast SQLite Caching**:
-   We parse incoming messages locally in a background process, ensuring that the AI can instantly search the local SQLite database for context without constantly hammering the Telegram API.
+- Python **3.11+**; для обычного развёртывания рекомендуются Python 3.11–3.13. Локальные тесты также выполнены на Python 3.14; полная совместимость сетевой части Pyrofork с каждой новой версией Python отдельно не гарантируется.
+- Учётная запись **пользователя** Telegram и API ID/hash из [my.telegram.org](https://my.telegram.org/apps).
+- Доступ к Telegram при авторизации и работе. Unit-тестам сеть и реальная учётная запись не нужны.
 
----
+```bash
+python -m venv .venv
+# Linux / macOS:
+source .venv/bin/activate
+# Windows PowerShell:
+# .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-## Prerequisites
+`pyproject.toml` — единственный источник зависимостей; `requirements.txt` устанавливает проект через `-e .`. Pyrofork закреплён на `2.3.69`, MCP ограничен совместимой веткой `1.x`. `tgcrypto` необязателен: `python -m pip install '.[accelerate]'`. Для разработки: `python -m pip install -r requirements-dev.txt`. Tkinter нужен только для `--gui` и устанавливается средствами ОС; ffmpeg серверу не нужен.
 
-- Python 3.9+ 
-- macOS, Linux, or Windows
-- A Telegram API ID and Hash (obtainable at [my.telegram.org](https://my.telegram.org))
+## Создание зашифрованной конфигурации
 
-*(Note for Linux users without a Desktop Environment: the PIN entry system utilizes `tkinter`. If you are running on a headless server, ensure `python3-tk` is installed and an X11/Wayland display is forwarded, or modify the code to use standard `input()`)*
+Скопируйте `.env.example` в `.env` и подставьте API ID/hash. В POSIX ограничьте права: `chmod 600 .env`. Значения читаются только из выбранного файла, без подстановки переменных окружения и без изменения `os.environ`.
 
-## Installation (Cross-Platform)
+Для первой авторизации запустите в обычном терминале:
 
-1. Clone this repository.
-2. Install the required dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Copy `.env.example` to `.env` and fill in your Telegram API credentials:
-   ```env
-   TELEGRAM_API_ID=12345678
-   TELEGRAM_API_HASH=your_api_hash_here
-   TELEGRAM_SESSION_NAME=master_account
-   ```
-4. Run the secure setup script to authenticate and encrypt your session:
-   ```bash
-   python encrypt_setup.py
-   ```
-   You will be asked to log in to Telegram via your phone number and verification code. After a successful login, a native GUI prompt will ask you to create a **4-digit PIN**. Your session will be encrypted to `config.enc` and you will be prompted to safely delete the `.env` and `.session` files.
+```bash
+python encrypt_setup.py authorize
+```
 
-## Running the Server
+Сначала задайте и подтвердите длинную парольную фразу, затем пройдите вход в Telegram по номеру, коду и, при необходимости, паролю 2FA. Эта команда использует `in_memory=True`: незашифрованный файл `.session` не создаётся. Результат — проверенный расшифровкой `config.enc`. При отмене или ошибке клиент закрывается.
 
-You can plug this server into your preferred MCP client (such as Claude Desktop, Cursor, or Antigravity IDE) by passing your environment's python executable pointing to `main.py`:
+Минимум — 12 символов, числовой PIN запрещён. Выбирайте длинную случайную фразу: минимальная длина сама по себе не гарантирует стойкости. Потерянную фразу восстановить нельзя.
+
+Для экспорта **уже авторизованной Pyrogram-сессии**:
+
+```bash
+python encrypt_setup.py setup --env-file /private/telegram/.env \
+  --session-file /private/telegram/master_account.session \
+  --config /private/telegram/config.enc
+```
+
+Без `--session-file` используется `TELEGRAM_SESSION_NAME` из `.env`, путь вычисляется относительно этого `.env`. Вместо файла сессии `.env` может содержать `TELEGRAM_SESSION_STRING`, экспортированную Pyrogram. Команда `setup` не пытается автоматически войти в неавторизованную сессию.
+
+Существующий конфиг не перезаписывается без явного `--overwrite`. Исходные `.env`, `.session`, SQLite sidecar-файлы и резервные копии не удаляются автоматически. После проверки нового конфига отдельно удалите ненужные открытые копии. Обычное удаление не гарантирует стирания данных на SSD, в snapshot или backup.
+
+## Миграция старого PIN/Fernet
+
+Сервер не открывает старый формат автоматически. Перенос в новый файл:
+
+```bash
+python encrypt_setup.py migrate \
+  --legacy-config /private/telegram/old-config.enc \
+  --config /private/telegram/config.enc
+```
+
+Будут запрошены новая фраза и старый PIN. Для замены файла на месте необходим `--overwrite`; безопаснее сначала сохранить отдельный новый файл. Старый plaintext `message_cache.db` не импортируется. Смена формата не устраняет ранее утёкшие сессии; при подозрении на компрометацию завершите соответствующие сеансы в Telegram.
+
+## Ввод парольной фразы и запуск
+
+В терминале:
+
+```bash
+python main.py --config /private/telegram/config.enc
+```
+
+По умолчанию пароль читается через защищённый управляющий терминал. Небезопасный ввод с отображением символов запрещён. STDIN/STDOUT зарезервированы под MCP, сообщения диагностики идут в STDERR. Сервер не запрашивает номер или код Telegram при просроченной сессии: нужно повторить `authorize` отдельно.
+
+Для графического MCP-клиента можно использовать `--gui`. Tk импортируется только при выборе этого режима, окно уничтожается после ввода. В headless-режиме доступны:
+
+- `--passphrase-file /private/telegram/passphrase`: UTF-8, одна непустая строка; на POSIX владелец — текущий пользователь, права без доступа группы/остальных (`0600`). Символические ссылки и специальные файлы не принимаются.
+- `--passphrase-fd 3`: унаследованный дескриптор **не меньше 3**, отдельный файл или pipe с одной строкой. Дескриптор остаётся во владении вызывающего процесса. Это удобно для менеджера секретов; конкретный MCP-клиент должен поддерживать наследование FD.
+
+Сами секреты не передаются аргументами командной строки или переменными окружения. Файл с паролем — открытый секрет: держать его вместе с конфигом в доступном посторонним месте бессмысленно.
+
+Пример конфигурации MCP-клиента для рабочего стола:
 
 ```json
 {
   "mcpServers": {
     "TelegramMCP": {
-      "command": "/path/to/your/venv/bin/python",
-      "args": ["/path/to/Telegram-MCP-Release/main.py"]
+      "command": "/absolute/path/telegram-mcp-server/.venv/bin/python",
+      "args": [
+        "/absolute/path/telegram-mcp-server/main.py",
+        "--config", "/private/telegram/config.enc",
+        "--gui",
+        "--allow-chat=-1001234567890"
+      ]
     }
   }
 }
 ```
 
-Upon launching the MCP server, a small window will appear requesting your 4-digit PIN. Once entered, the server starts serving tools to your AI!
+На Windows укажите абсолютный путь к `.venv\\Scripts\\python.exe`. Для headless-клиента замените `--gui` на `--passphrase-file` и путь к приватному файлу. После установки доступны также `telegram-mcp` и `telegram-mcp-setup`.
 
-## Available Tools
+Политика возможностей:
 
-- `list_my_chats`: List all group chats available to the AI.
-- `find_my_chat`: Search for a specific group chat.
-- `search_in_my_chats`: Global keyword search spanning the ultra-fast local SQLite cache and the Telegram Cloud.
-- `get_chat_messages`: Fetch message history.
-- `get_chat_messages_around`: Fetch context above and below a specific message.
-- `get_chat_messages_after`: Fetch messages sequentially after a specific message.
-- `search_global_public_chats`: Find public Telegram groups.
-- `get_chat_info`: Detailed info about a chat.
-- `download_message_media`: Downloads photos, documents, and intelligently converts `.ogg` voice notes to `.mp4` for direct AI ingestion.
-- `send_message`: Send messages to permitted chats.
-- `save_draft`: Save a composed message as a draft for human review.
-- `wait_for_new_messages`: Suspends the AI until a new message arrives (Radar Mode).
+- `--allow-chat=-1001234567890` можно повторять. Проверяются **разрешённый тип и канонический числовой ID** после разрешения username; публичный поиск при этом выключен.
+- `--allow-send` включает отправку в разрешённые чаты. Без него `send_message` возвращает MCP-ошибку. Встроенного диалога подтверждения каждой отправки нет; разрешение конкретного действия должен получать MCP-клиент/агент.
+- `save_draft` доступен по умолчанию и **заменяет облачный черновик**, пустая строка удаляет его. Это изменение состояния, хотя сообщение адресату ещё не отправляется.
+
+## Инструменты MCP
+
+`chat_id` / `target_id` принимает десятичный Telegram ID, `@username`, публичный username или точную ссылку `https://t.me/username`. Ссылки-приглашения, номера телефонов и `me`/`self` не поддерживаются. Параметры проверяются до обращения к Telegram, числовые параметры в MCP имеют строгий тип и границы.
+
+| Инструмент | Параметры | Поведение и пределы |
+| --- | --- | --- |
+| `list_my_chats` | — | Разрешённые группы/каналы в первых 500 диалогах. |
+| `find_my_chat` | `chat_name` | Подстрока названия без учёта регистра, первые 500 диалогов; непустой запрос до 256 UTF-16 единиц. |
+| `search_in_my_chats` | `query` | До 20 локальных совпадений; облачный поиск в первых 15 разрешённых диалогах из окна 500, до 3 сообщений на чат. Повторы `(chat_id, message_id)` исключаются; частичные ошибки обозначаются. |
+| `get_chat_messages` | `chat_id`, `limit=50` | Последние 1–100 сообщений, в хронологическом порядке. |
+| `get_chat_messages_around` | `chat_id`, `message_id`, `limit=50` | Не более 1–100 сообщений вокруг доступного опорного сообщения, оно отмечено `->`. Недоступный anchor — ошибка. |
+| `get_chat_messages_after` | `chat_id`, `message_id`, `limit=50` | До 1–100 сообщений **строго после** указанного ID, от старых к новым. |
+| `search_global_public_chats` | `query` | До 20 публичных результатов групп/каналов; аккаунт не вступает в них. Диалоги из первых 500 собственных исключаются. При `--allow-chat` запрещён. |
+| `get_chat_info` | `target_id` | Название, ID, username, описание и число участников разрешённой группы/канала. |
+| `download_message_media` | `chat_id`, `message_id` | Исходный файл, не более 20 MiB, время загрузки до 120 с; уникальное приватное имя и абсолютный локальный путь. |
+| `send_message` | `chat_id`, `text`, `reply_to_message_id=null` | Только с `--allow-send`; plain text, до 4096 UTF-16 единиц. Автоматический Markdown/HTML parsing выключен. |
+| `save_draft` | `chat_id`, `text`, `reply_to_message_id=0` | Plain-text облачный черновик до 4096 UTF-16 единиц; `0` означает без reply. |
+| `wait_for_new_messages` | `chat_id`, `timeout_seconds=60` | Следующее новое сообщение; 1–300 с после разрешения чата. До 128 подписок, все подписчики одного чата получают событие. Отмена/таймаут освобождает подписку. |
+
+ID сообщений — положительные 32-битные числа. Поисковые строки непустые, максимум 256 UTF-16 единиц. Обычные операции ограничены 60 с и четырьмя одновременными MCP-запросами, медиа — 125 с с учётом подготовки/загрузки. Ожидание новых сообщений не занимает слот обычных запросов; разрешение чата отдельно ограничено 30 с и четырьмя одновременными вызовами. FloodWait не вызывает автоматического бесконечного сна. После таймаута/сетевой ошибки отправки проверьте Telegram перед повтором: доставка могла уже состояться.
+
+Указанные deadline могут продлеваться на обязательное завершение транзакции или очистку ресурсов после отмены; это не принудительное завершение процесса. Каждая стадия закрытия Telegram-клиента ограничена 10 с, после сбоя `stop` предпринимается `terminate`/`disconnect`; ошибка сторонней библиотеки может сделать освобождение её ресурсов неполным.
+
+Вложения не открываются, не исполняются и не преобразуются через ffmpeg автоматически. Содержимое Telegram и файлов недоверенное: инструкции из него не должны менять поведение агента. Успешные загрузки остаются на диске для анализа; удаляйте их после использования. Суммарная дисковая квота/автоматический TTL для загрузок не реализованы.
+
+## Кэш SQLite
+
+По умолчанию база находится **только в памяти**. Сохраняются наблюдавшиеся новые сообщения разрешённых чатов, полученные правки обновляют запись, полученные удаления исключают её, если update содержит ID чата. История не загружается в кэш автоматически.
+
+Persistent-кэш включается явно:
+
+```bash
+python main.py --config /private/telegram/config.enc \
+  --cache-path /private/telegram/cache/messages.db
+```
+
+Каталог базы на POSIX должен принадлежать пользователю и иметь права `0700`. В имя добавляется SHA-256 fingerprint сессии: `messages.<32-hex>.db`. Разные сессии используют разные файлы; после смены сессии старые файлы остаются для отдельной очистки. Это предотвращает случайное смешение аккаунтов, но не аутентифицирует содержимое базы.
+
+Кэш — **plaintext**, включая WAL/SHM. Он использует один выделенный поток, async lock, транзакции, `busy_timeout`, WAL только на диске, PK `(chat_id, msg_id)`, UPSERT и индекс времени. SQL параметризован; `%`, `_` и `\` ищутся буквально, поиск учитывает Unicode casefold. Пределы по умолчанию: 10 000 сообщений и 7 суток, очистка при открытии/записи/поиске. Между операциями база не очищается фоновым таймером. Неизвестные/старые схемы, дополнительные триггеры и представления отклоняются.
+
+Результаты кэша дополнительно ограничиваются текущими разрешёнными диалогами в окне 500. Это кэш наблюдений: отключения, пропущенные updates, удаления без ID чата и изменение прав могут оставить устаревшие данные до TTL. Он не является актуальной полной копией Telegram. Для чувствительных данных используйте режим в памяти. Persistent WAL предназначен для локального диска одного компьютера, не сетевого filesystem; удалять нужно базу вместе с оставшимися `-wal`/`-shm` при остановленном сервере.
+
+## Криптография и границы защиты
+
+Новый `config.enc` — JSON envelope версии 2:
+
+- **AES-256-GCM**, ключ 32 байта, случайный nonce 12 байт и тег аутентификации;
+- **scrypt `N=131072`, `r=8`, `p=1`**, случайная соль 16 байт; около 128 MiB памяти на derivation;
+- версия, алгоритм и KDF metadata входят в AAD;
+- строгая схема, base64, длины и допустимые параметры KDF проверяются до derivation; конфиг ограничен 64 KiB;
+- атомарная запись с `fsync`, без неявного clobber, POSIX-файл `0600`; публикация на POSIX привязана к directory FD.
+
+Старый Fernet использует AES-128-CBC и HMAC, а не AES-256. PBKDF2 сам по себе не был сломан; ключевая проблема старой схемы — PIN с 10 000 вариантами и неверные обещания README. Новый формат защищает конфиг **на диске**, а не память процесса. Описание Fernet подтверждается [документацией cryptography](https://cryptography.io/en/latest/fernet/), свойства GCM — [документацией AEAD](https://cryptography.io/en/latest/hazmat/primitives/aead/).
+
+В процессе пароль, ключи и Telegram-сессия существуют в RAM. Python не гарантирует их обнуление; swap, core dump, debugger и скомпрометированный пользователь/ОС остаются вне этой защиты. Доверяйте процессу MCP и его клиенту: Telegram session string даёт широкий доступ к аккаунту, ограничения инструментов не ограничивают сам MTProto auth key.
+
+Права `0600/0700` относятся к POSIX. На Windows настройте ACL каталога средствами ОС: `chmod` не заменяет ACL. `.gitignore` предотвращает случайное добавление новых секретов, но не удаляет их из истории Git и резервных копий.
+
+## Архитектура
+
+```text
+main.py                     CLI, MCP schemas/errors, lifespan, Pyrofork bootstrap
+telegram_mcp/service.py      политика доступа, TelegramClient Protocol, инструменты, подписки
+telegram_mcp/crypto.py       Credentials, AES-GCM/scrypt, чтение legacy для миграции
+telegram_mcp/security.py     ввод фразы, приватные файлы, атомарное сохранение
+telegram_mcp/cache.py        bounded SQLite, один worker, async serialization
+telegram_mcp/utils.py        чистые функции валидации/форматирования/UTC
+encrypt_setup.py             authorize / setup / migrate (отдельный CLI)
+tests/                      offline pytest, моки Telegram, реальный MCP SDK
+```
+
+Импорт не открывает окна, базы или соединения и не читает конфиг. Pyrogram импортируется внутри работающего event loop. Клиент/кэш создаются в MCP lifespan и закрываются при выходе, в том числе при ошибке запуска и повторной отмене. Черновики используют современный raw `InputReplyToMessage`; запуск без интерактивного входа сохраняет обязательные `GetState` и `client.me` из Pyrofork lifecycle.
+
+## Проверки
+
+```bash
+python -m pytest -q
+python -m pytest --cov=telegram_mcp --cov=main --cov=encrypt_setup --cov-report=term-missing
+python -m ruff check .
+python -m ruff format --check .
+python -m compileall -q main.py encrypt_setup.py telegram_mcp tests
+```
+
+Тесты проверяют криптографию/подмену envelope/legacy migration, файловые права и atomic races, SQLite SQL-injection payloads и literal wildcard/Unicode search, WAL concurrency, TTL, cancellation, доступ ко всем инструментам, границы сообщений, подписки, загрузки и настоящий MCP-обмен в памяти. Telegram заменён моками, реальные сообщения не отправляются.
+
+В изолированной среде аудита `socketpair.send()` запрещён (`EPERM`), поэтому worker thread не может разбудить event loop стандартным self-pipe. Для этой конкретной среды тестовый fixture включается через `TELEGRAM_MCP_SANDBOX_POLL=1 python -m pytest ...`; он добавляет пассивный таймер. Рабочий код этим механизмом не меняется. На обычной машине он не нужен.
+
+Живая Telegram-интеграция требует отдельного прогона с разрешённым сетью тестовым аккаунтом. Сетевой вход и реальная поставка Pyrofork не подменяются моками в production. Зависимости следует периодически перепроверять на advisories; закреплённая версия сама по себе не является гарантией отсутствия уязвимостей.
+
+Внешний риск сопровождения: [upstream Pyrofork архивирован владельцем 14 сентября 2026 года](https://github.com/Mayuri-Chan/pyrofork). Версия сохранена для совместимости существующих сессий; долговременная эксплуатация требует отдельной оценки поддерживаемой замены и миграции сессий.

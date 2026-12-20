@@ -135,8 +135,13 @@ WorkBuddy 账号迁移向导
 
   序号   user_id                                  Sessions     Memory   Connectors
   ------------------------------------------------------------------------
-  1      abc12345-6789-...                              18     13.0KB  17mcp/6conn
+  1      abc12345-6789-...                              18     13.0KB  17mcp/6conn  ← 客户端登录态（面板按它过滤）  「张三」
   2      def67890-1234-...                               7      5.1KB  17mcp/4conn
+
+  ℹ️  客户端登录态 = abc12345-6789-...  「张三」
+     左侧会话列表按它过滤，**目标账号通常就选带这个标记的那个**；
+     选成别的 uid，迁完重启后面板依旧看不到数据。
+     其余账号本地没有昵称缓存（account-snapshot.json 只记录 primary 账号），只能显示 uid。
 
 请选择【目标账号】（接收数据的账号，输入序号）: 1
 ```
@@ -218,10 +223,4 @@ python3 scripts/migrate.py --source <USER_ID> --yes --restart
 ### 退出码
 
 下表三个脚本共用。`3`（未做任何改动）由 `migrate.py` 与 `migrate_project.py` 产生；
-`migrate_session.py` 遇到源/目标版本目录里根本没有库时返回 `1`（版本选错）。
-
-| 退出码 | 含义 |
-|:---:|:---|
-| `0` | 确实迁移 / 回滚了东西 |
-| `1` | 出错或未完成（含：`migrate_session.py` 的源/目标版本目录里根本没有库 = 版本选错；`migrate_project.py` 部分会话导入失败；用户在确认提示里选择取消） |
-| `2` |
+`migrate_session.p

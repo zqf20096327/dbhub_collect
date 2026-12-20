@@ -6,7 +6,7 @@
 [![Go Version](https://img.shields.io/github/go-mod/go-version/eshaffer321/itemize)](https://github.com/eshaffer321/itemize/blob/main/go.mod)
 [![License: MIT](https://img.shields.io/github/license/eshaffer321/itemize)](LICENSE)
 
-`itemize` is a local CLI tool that fetches **Walmart, Costco, Amazon, and Target** orders, categorizes line items into your [Monarch](https://www.monarch.com) (formerly Monarch Money) budget categories using local rules, a SQLite cache, and OpenAI or Anthropic Claude, and splits matching transactions with proportional tax. Unlike Monarch's Retail Sync browser extension (which covers Amazon and Target inside an open browser), `itemize` runs from a terminal or cron job across all four retailers, including Costco warehouse and Target Circle in-store receipts.
+`itemize` is a local CLI tool that fetches **Walmart, Costco, Amazon, Target, and Home Depot** orders, categorizes line items into your [Monarch](https://www.monarch.com) (formerly Monarch Money) budget categories using local rules, a SQLite cache, and OpenAI or Anthropic Claude, and splits matching transactions with proportional tax. Unlike Monarch's Retail Sync browser extension (which covers Amazon and Target inside an open browser), `itemize` runs from a terminal or cron job across all five retailers, including Costco warehouse and Target Circle in-store receipts.
 
 ```text
 $ itemize costco -dry-run
@@ -33,8 +33,9 @@ Fetched 2 orders · 38/41 Monarch categories eligible
 | **Costco** | Warehouse in-store receipts (incl. fuel and instant rebates) and online orders | Single receipt/order match | Single login | [Setup guide](docs/providers.md#costco) |
 | **Amazon** | Online orders | Consolidates multi-shipment charges; matches returns and refunds | Multiple named accounts | [Setup guide](docs/providers.md#amazon) |
 | **Target** | Online orders and Target Circle in-store receipts | Matches multi-shipment charges per invoice (`<order>`, `<order>-2`) | Multiple named accounts | [Setup guide](docs/providers.md#target) |
+| **Home Depot** | Online orders and in-store receipts | Single order/receipt match; matches refunds | Single login | [Setup guide](docs/providers.md#home-depot) |
 
-All four providers also support assigning Monarch household transaction owners per provider or per account via [`itemize owners`](docs/configuration.md#transaction-owners).
+All five providers also support assigning Monarch household transaction owners per provider or per account via [`itemize owners`](docs/configuration.md#transaction-owners).
 
 ## How it works
 
@@ -64,28 +65,67 @@ go install github.com/eshaffer321/itemize/cmd/itemize@latest
 
 Go 1.21+ downloads the Go toolchain version pinned in `go.mod` automatically when `GOTOOLCHAIN=auto` (the default). To build from a local checkout or contribute changes, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+### Verifying releases
+
+Every [GitHub Release](https://github.com/eshaffer321/itemize/releases) includes SHA-256 checksums (`checksums.txt`), a keyless Sigstore Cosign bundle (`checksums.txt.sigstore.json`), SLSA build provenance attestations, and per-archive SPDX SBOMs (`*.tar.gz.sbom.json`).
+
+1. **Verify SLSA build provenance** (with [GitHub CLI](https://cli.github.com/)):
+
+   ```bash
+   gh attestation verify itemize_0.17.0_darwin_arm64.tar.gz -R eshaffer321/itemize
+   ```
+
+2. **Verify the keyless Cosign signature** on `checksums.txt` (replace `v0.17.0` with the release tag you downloaded):
+
+   ```bash
+   cosign verify-blob \
+     --certificate-identity "https://github.com/eshaffer321/itemize/.github/workflows/release.yml@refs/tags/v0.17.0" \
+     --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+     --bundle checksums.txt.sigstore.json \
+     checksums.txt
+   ```
+
+3. **Verify SHA-256 checksums** for your downloaded archive:
+
+   ```bash
+   shasum -a 256 --check --ignore-missing checksums.txt
+   ```
+
+4. **Inspect dependencies:** Each release tarball has a matching `<archive>.tar.gz.sbom.json` SPDX file listing all compiled Go modules.
+
+5. **Verify macOS code signature and notarization** (macOS only):
+
+   ```bash
+   codesign --verify --deep --strict -v "$(command -v itemize)"
+   codesign --verify --strict -R="notarized" --check-notarization -v "$(command -v itemize)"
+   ```
+
+> If any check above fails or a release is missing its provenance attestation, signature, or checksums, treat verification as failed and do not run the downloaded binary.
+
 ## Quickstart
 
-### 1. Set Monarch and LLM credentials
+### 1. Connect Monarch and set up an LLM backend
 
-Sign in at `https://app.monarch.com`, open **DevTools -> Network**, select any request to `api.monarch.com/graphql`, and copy the full `Cookie` request header (`sessionid=...; csrftoken=...`):
+Sign in to Monarch in your local Chrome, Brave, Edge, or Chromium browser (no manual DevTools copying or Playwright required) — `itemize` validates the session live and stores it in your OS keyring (or `0600` file fallback on headless Linux):
 
 ```bash
-export MONARCH_COOKIE="sessionid=...; csrftoken=..."
+# Guided Monarch browser sign-in (or pipe a DevTools Cookie/cURL via `pbpaste | itemize connect monarch -paste`):
+itemize connect monarch
 
-# Configure one LLM backend (auto-detected from whichever key is set):
-export OPENAI_API_KEY="sk-..."
-# or
-export ANTHROPIC_API_KEY="sk-ant-..."
+# Guided AI setup (local Ollama / LM Studio, ChatGPT sign-in, OpenRouter free tier, or API keys):
+itemize init
 ```
+
+Prefer env vars or non-interactive setup? Export `MONARCH_COOKIE="session_id=...; csrftoken=..."` (precedence: `MONARCH_COOKIE` env > `monarch.cookie` in `config.yaml` > credential store), and run `itemize auth login chatgpt`, `itemize auth login openrouter`, or export an API key / local endpoint directly (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, or `OPENAI_BASE_URL` + `OPENAI_MODEL`).
+
+> **Note:** `OPENAI_API_KEY` ([platform.openai.com](https://platform.openai.com)) and `ANTHROPIC_API_KEY` ([console.anthropic.com](https://console.anthropic.com)) use pay-as-you-go developer API billing, which is separate from consumer ChatGPT Plus or Claude Pro web subscriptions. If you prefer not to configure a paid developer API key, run `itemize init` to connect a local Ollama / LM Studio model, sign in with ChatGPT (`itemize auth login chatgpt`), use OpenRouter's free tier (`itemize auth login openrouter`), or use a Google AI Studio key (`GEMINI_API_KEY`). Because `itemize` evaluates local rules first and caches recurring items in `monarch_sync.db`, typical household usage on paid APIs costs only a few cents per month.
 
 ### 2. Connect at least one retailer
 
 Configure whichever stores you shop at (full walkthroughs in [docs/providers.md](docs/providers.md)):
 
+- **Amazon, Walmart & Costco** (zero Playwright/Node or external CLIs required; uses your installed Chrome/Brave/Edge/Chromium): run `itemize connect amazon -account default`, `itemize connect walmart`, or `itemize connect costco` (Walmart and Costco also support `-paste` on `stdin`; [Amazon setup](docs/providers.md#amazon) · [Walmart setup](docs/providers.md#walmart) · [Costco setup](docs/providers.md#costco)).
 - **Target** (no extra dependencies): sign in inside an Incognito window, copy the `history` request on `target.com/orders` as cURL, and run `pbpaste | itemize target set-session -account default` ([details](docs/providers.md#target)).
-- **Amazon** (requires Node + Playwright Chromium once): run `npm install playwright && npx playwright install chromium`, then `itemize amazon setup -account default` ([details](docs/providers.md#amazon)).
-- **Costco & Walmart**: save local session credentials under `~/.costco/` or `~/.walmart-api/cookies.json` ([Costco setup](docs/providers.md#costco) · [Walmart setup](docs/providers.md#walmart)).
 
 ### 3. Verify, preview, and sync
 
@@ -113,7 +153,7 @@ itemize target -account default -days 14
 itemize sync -providers costco,amazon:wife -dry-run
 itemize sync -exclude walmart
 
-# Review splits interactively before writing (or only when LLM confidence < 0.75)
+# Review splits interactively before writing (or only when flagged/low-confidence)
 itemize costco -interactive -days 7
 itemize walmart -review-low -days 14
 
@@ -121,14 +161,26 @@ itemize walmart -review-low -days 14
 itemize learn -dry-run
 itemize learn -days 14
 
-# Inspect or prune the local SQLite item -> category cache
+# Inspect or prune the local SQLite item -> category cache, or promote corrections to rules
 itemize cache list
 itemize cache list milk
 itemize cache delete "dog food"
+itemize cache suggest-rules
 
 # Assign Monarch household transaction owners per provider or account
 itemize owners
 itemize owners set amazon:wife "Jane"
+
+# Inspect or dismiss unmatched orders awaiting Monarch charges
+itemize unmatched
+itemize unmatched list -stale
+itemize unmatched dismiss 114-3920192 -reason "Apple Card"
+
+# Machine-readable JSON output for cron jobs and AI agents (exit 0=ok, 1=error, 2=usage, 3=auth)
+itemize sync -json
+itemize status -json
+itemize unmatched -json
+itemize learn -yes -json
 ```
 
 Create an optional `./config.yaml` in your working directory to add deterministic item rules (`exact`, `contains`, `regex`), LLM prompt hints, excluded categories, or a Monarch `sync_tag` — see [Configuration & CLI Reference](docs/configuration.md).
@@ -140,12 +192,12 @@ Create an optional `./config.yaml` in your working directory to add deterministi
 | [Retailer Setup](docs/providers.md) | Step-by-step login setup for Amazon, Target, Costco, and Walmart, multi-account usage, and credential paths |
 | [Configuration & CLI Reference](docs/configuration.md) | `config.yaml` schema, [CLI flags](docs/configuration.md#cli-reference), [environment variables](docs/configuration.md#environment-variables), [transaction owners](docs/configuration.md#transaction-owners), and [API server](docs/configuration.md#api-server) |
 | [Categorization Feedback & Cache](docs/categorization-feedback.md) | Managing `itemize cache`, interactive review (`-interactive` / `-review-low`), and `itemize learn` |
-| [Troubleshooting](docs/troubleshooting.md) | `itemize doctor`, matching tolerances (`±$0.01` / `±5 days`), `-force` deduplication, and cron setup |
+| [Troubleshooting](docs/troubleshooting.md) | `itemize doctor`, `itemize unmatched` queue & retry commands, matching tolerances (`±$0.01` / `±5 days`), `-force` deduplication, and cron setup |
 | [Docs Index](docs/README.md) & [Contributing](CONTRIBUTING.md) | Architecture overview, adding providers, local hooks, and test suite |
 
 ## Telemetry
 
-`itemize` collects anonymous usage and error data via Sentry (release version, build environment, commands run, provider, LLM backend, boolean feature flags, outcome/categorization-source counts, classified redacted errors, and OS/Go version) to understand feature usage and surface regressions. Credentials, machine hostnames, email addresses, account/owner/tag/rule/item names, file paths, order/transaction IDs, and dollar amounts are never sent, and offline/local utility and credential setup commands emit nothing. See [full telemetry details](docs/configuration.md#telemetry).
+On tagged release builds, `itemize` collects anonymous usage analytics via PostHog (random install ID in `~/.itemize/telemetry_id` for DAU/WAU, release version, commands run including `init` with allowlisted `provider` and `outcome` only, provider, LLM backend, boolean feature flags, outcome/categorization-source counts, low-cardinality error kinds, OS/arch, and coarse country-level GeoIP with raw IPs discarded) and unexpected crash/error reports via Sentry (redacted unexpected errors only — expected auth/config/cancellation failures and `init` errors are never sent to Sentry). Credentials, machine hostnames, email addresses, account/owner/tag/rule/item names, local file paths, order/transaction IDs, GraphQL payloads, and dollar amounts are never sent, local `dev` builds are disabled by default (`ITEMIZE_TELEMETRY_DEV=1` to opt in), and offline/local utility and credential commands (`auth`, `doctor -offline`, `cache`, `owners`, `undo`) emit nothing. See [full telemetry details](docs/configuration.md#telemetry).
 
 Opt out at any time:
 

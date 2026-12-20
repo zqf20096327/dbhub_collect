@@ -1,12 +1,12 @@
 {
  "coollabsio/coolify": {
-  "commit_7d": 70,
-  "commit_90d": 2172,
-  "rel_ver": "v4.8.0-rc.1",
-  "rel_pub": "2026-11-29",
-  "rel_days": 17,
+  "commit_7d": 89,
+  "commit_90d": 2114,
+  "rel_ver": "v4.7.13",
+  "rel_pub": "2026-12-19",
+  "rel_days": 1,
   "rel_n90": 30,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 30,
   "sec_worst": "critical",
@@ -22,7 +22,7 @@
    "GHSA-2hq9-8vx3-6vxv(CVE-2026-53775,medium)"
   ],
   "contrib_n": 409,
-  "enriched_at": "20261212",
+  "enriched_at": "20261220",
   "lang": {
    "PHP": 81,
    "Blade": 16,
@@ -32,11 +32,31 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
-   "security": "20261212"
+   "commit": "20261220",
+   "release": "20261220",
+   "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "v4.7.13",
+    "d": "2026-12-19",
+    "n": "- Long wait without feedback when you deleted an unreachable server with `Remove the public key` selected\n- Missing warning when Coolify could not remove the containers of a deleted application or database from its server\n- Extended the Docker image name check of applications to databases, services, and Docker Compose applications that the user cannot change\n- Restricted the chunks and the staged files of database backup uploads\n- Check of the free disk space on the database server before a database import\n"
+   },
+   {
+    "t": "v4.8.0-rc.2",
+    "d": "2026-12-17",
+    "n": "- Long wait without feedback when you deleted an unreachable server with `Remove the public key` selected\n- Updated the image of new SQLite databases from `peakimages/sqlite:3.54.1-v0.3.0` to `peakimages/sqlite:3.55.0-v0.4.0`\n- The default image of new PostgreSQL databases to PostgreSQL 19\n- PostgreSQL 19 is also a new option on the new resource page. Existing databases keep their image\n- Label `coolify.proxy.connect=false` that keeps `coolify-proxy` out of a Docker network, for example an internal network "
+   },
+   {
+    "t": "v4.7.12",
+    "d": "2026-12-17",
+    "n": "> [!IMPORTANT]\r\n> This release fixes multiple critical CVEs in dependencies that Coolify uses. Update immediately.\r\n\r\n> [!NOTE]\r\n> These vulnerabilities are in PHP, nginx, Node.js and other upstream dependencies, not in Coolify itself.\r\n\r\n## Security\r\n\r\n- Updated the bundled DOMPurify to 3.5.1\r\n  - DOMPurify cleans the HTML of toast notifications and of the resource descriptions on the `Choose a resource` page\r\n- Updated the dependencies of the Coolify image\r\n  - `serversideup/php` from `v5.2.2` to `v5.2.8`"
+   },
+   {
+    "t": "v4.7.11",
+    "d": "2026-12-14",
+    "n": "- Too many nginx workers in database proxies and static sites on large servers ([#12824](https://github.com/coollabsio/coolify/issues/12824))"
+   },
    {
     "t": "v4.8.0-rc.1",
     "d": "2026-11-29",
@@ -66,33 +86,17 @@
     "t": "v4.7.6",
     "d": "2026-11-19",
     "n": "> [!IMPORTANT]\r\n> This release fixes multiple critical CVEs in dependencies that Coolify uses. Update immediately.\r\n\r\n> [!NOTE]\r\n> These vulnerabilities are in **[PHP](https://www.php.net/ChangeLog-8.php#8.4.28)**, **[nginx](https://nginx.org/en/CHANGES)** and **[Node.js](https://github.com/nodejs/node/releases/tag/v24.22.3)** upstream, not in Coolify itself.\r\n\r\n## Security\r\n\r\n- Bound PHP-FPM in the `coolify` container to the loopback interface\r\n- Updated the dependencies of the Coolify image\r\n  - `serversi"
-   },
-   {
-    "t": "v4.7.5",
-    "d": "2026-11-10",
-    "n": "## Fixed\n\n- Crashed the `Keys & Tokens` > `API Tokens` page with a 500 error for a token with scopes stored in an unexpected format\n- Failed connection to SFTP backup storages on an IPv6 address, and a connection error without the network reason\n  - The error now shows the network reason, for example `Connection refused` or `Connection timed out`"
-   },
-   {
-    "t": "v4.7.4",
-    "d": "2026-11-10",
-    "n": "## Fixed\n\n- Kept the records of failed database backups forever\n  - The daily database cleanup deletes failed database backups that are older than 60 days\n- Missing production runtime variables in preview deployments when the variable has no preview variable\n  - A preview gets these production runtime variables again, except when `PR deployment access` is public. The deployment log lists each variable that a preview does not get"
-   },
-   {
-    "t": "v4.7.3",
-    "d": "2026-11-09",
-    "n": "- Broken links in backup notifications of the instance database and of service databases"
-   },
-   {
-    "t": "v4.7.2",
-    "d": "2026-11-09",
-    "n": "## Security\n\n- Restricted the `Redeploy` and `Stop` actions of an application destination to the servers that the application runs on\n\n## Changed\n\n- Names in the top breadcrumb, which now link to their page\n  - The section name, such as `Servers`, opens the list page of the section\n  - The project, environment, resource, server, storage, source, destination, and tag names open their own page\n  - The arrow next to a name still opens the switch list\n\n## Fixed\n\n- Closed root account setup window right after a "
    }
   ],
   "etag": {
-   "release": "W/\"bd613ad5a92f751e138749a534e8cba95fd798ca1308b8ba4c1ddae03a6106bf\"",
-   "security": "W/\"6443f39466dd9cd9f53c2fd05aa0390eb0fb70806f106067b5398699d54eee47\""
+   "release": "W/\"fb33f1b79cff3634701f4dc210530ee6ad2de59b538fc9181b496ae6d2797186\"",
+   "security": "W/\"ca75dfd1294f724a729de4c8a2a032d37b6765da641da581016b6205ba511953\""
   },
   "rel_dates": [
+   "2026-12-19",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-14",
    "2026-11-29",
    "2026-11-28",
    "2026-11-26",
@@ -118,20 +122,16 @@
    "2026-10-09",
    "2026-10-09",
    "2026-10-09",
-   "2026-10-08",
-   "2026-10-07",
-   "2026-10-07",
-   "2026-10-06",
-   "2026-09-18"
+   "2026-10-08"
   ]
  },
  "citusdata/citus": {
-  "commit_7d": 6,
-  "commit_90d": 78,
-  "rel_ver": "v14.3.0",
-  "rel_pub": "2026-10-23",
-  "rel_days": 54,
-  "rel_n90": 2,
+  "commit_7d": 1,
+  "commit_90d": 71,
+  "rel_ver": "v15.0.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 4,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -139,7 +139,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 122,
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "lang": {
    "C": 57,
    "PLpgSQL": 35,
@@ -149,11 +149,26 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v15.0.0",
+    "d": "2026-12-16",
+    "n": "Citus 15.0 brings PostgreSQL 19.0 support, and more!\n\nDig into all the new Citus 15 capabilities in the Release Notes on the \"Updates\" page:\nhttps://www.citusdata.com/updates/v15-0/\nRead the blogpost about the release at:\nhttps://www.citusdata.com/blog/2026/12/15/distribute-postgresql-19-with-citus-15/"
+   },
+   {
+    "t": "v14.4.1",
+    "d": "2026-12-04",
+    "n": "* Fixes compatibility with PostgreSQL minor-release changes to outer-join\n* Fixes backend process-slot identification on PostgreSQL 17 and later\n* Avoids conflicts with PostgreSQL's libcurl feature macro (#9022)"
+   },
+   {
+    "t": "v13.6.0",
+    "d": "2026-12-04",
+    "n": "* Fixes planning of distributed queries when PostgreSQL removes outer\n* Adds support for PostgreSQL 15.20, 16.16 and 17.12 (#8977)\n* Fixes CDC tuple cleanup after schema changes on PostgreSQL 15 and 16"
+   },
    {
     "t": "v14.3.0",
     "d": "2026-10-23",
@@ -171,21 +186,24 @@
    }
   ],
   "etag": {
-   "release": "W/\"3c106240b087a3a0edf507b246d73bb094dde4f07b72281e08b270b1ab3da1c7\"",
+   "release": "W/\"ae9d477dd5ef22199faf59181e2031c6f57af7805c0b6ed12d91e5cf44aa50b8\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-16",
+   "2026-12-04",
+   "2026-12-04",
    "2026-10-23",
    "2026-10-23"
   ]
  },
  "Snouzy/workout-cool": {
   "commit_7d": 0,
-  "commit_90d": 2,
-  "rel_ver": "v1.3.2",
-  "rel_pub": "2025-12-07",
-  "rel_days": 374,
-  "rel_n90": 0,
+  "commit_90d": 26,
+  "rel_ver": "v1.3.3",
+  "rel_pub": "2026-12-10",
+  "rel_days": 10,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -193,7 +211,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 14,
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "lang": {
    "TypeScript": 95,
    "MDX": 4,
@@ -204,10 +222,15 @@
   "dim_ts": {
    "lang": "20260929",
    "security": "20261126",
-   "commit": "20261125",
-   "release": "20261125"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "v1.3.3",
+    "d": "2026-12-10",
+    "n": "- Christmas theme until January 6: snowflakes, Santa hat and a festive logo"
+   },
    {
     "t": "v1.3.2",
     "d": "2025-12-07",
@@ -225,10 +248,12 @@
    }
   ],
   "etag": {
-   "release": "W/\"3169c0f009c08f531e9b83b90f4e0e7a55b2ef7fffef488b5536052e46569c5e\"",
+   "release": "W/\"8f463eff9741efcfc6fda7c289bb01d0f6014a596c192f77bf80e9c18c63d871\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
-  "rel_dates": []
+  "rel_dates": [
+   "2026-12-10"
+  ]
  },
  "ptyadana/SQL-Data-Analysis-and-Visualization-Projects": {
   "commit_90d": 0,
@@ -253,12 +278,12 @@
   }
  },
  "openfoodfacts/openfoodfacts-server": {
-  "commit_90d": 839,
-  "commit_7d": 65,
-  "rel_ver": "v2.128.0",
-  "rel_pub": "2026-12-01",
-  "rel_days": 15,
-  "rel_n90": 28,
+  "commit_90d": 873,
+  "commit_7d": 42,
+  "rel_ver": "v2.132.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 9,
+  "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -273,13 +298,43 @@
    "JavaScript": 2,
    "SCSS": 1
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261220",
+   "release": "20261220",
    "security": "20261202"
   },
   "rel_notes": [
+   {
+    "t": "v2.132.0",
+    "d": "2026-12-11",
+    "n": "* **ingredients:** Add alcohol and ethanol names ([#15832](https://github.com/openfoodfacts/openfoodfacts-server/issues/15832)) ([f08d01f](https://github.com/openfoodfacts/openfoodfacts-server/commit/f08d01f6a1d0b4a770dab6db3b86cb9e0b5018e4))\n* **categories:** FoodEx2 L1 codes for broad categories ([#15831](https://github.com/openfoodfacts/openfoodfacts-server/issues/15831)) ([4dbd357](https://github.com/openfoodfacts/openfoodfacts-server/commit/4dbd35767cf4272976d471c922c53c7d85d5e934))"
+   },
+   {
+    "t": "v2.131.1",
+    "d": "2026-12-10",
+    "n": "## [2.131.1](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.131.0...v2.131.1) (2026-12-10)\n\n\n### Taxonomy\n\n* flavour and colour declarations on Indian labels ([#15814](https://github.com/openfoodfacts/openfoodfacts-server/issues/15814)) ([8d6cac6](https://github.com/openfoodfacts/openfoodfacts-server/commit/8d6cac6eea3822c4744ddd6836a1ce48446aade0))"
+   },
+   {
+    "t": "v2.131.0",
+    "d": "2026-12-10",
+    "n": "* use only CIQUAL 2025 (codes, names, nutrients), remove CIQUAL 2020 and CALNUT ([#15785](https://github.com/openfoodfacts/openfoodfacts-server/issues/15785)) ([207f746](https://github.com/openfoodfacts/openfoodfacts-server/commit/207f746d0e8094495654bd0f939d272a51d19dbf))\n* donate page keeps v2 only, live meter, preselection test ([#15768](https://github.com/openfoodfacts/openfoodfacts-server/issues/15768)) ([3203b59](https://github.com/openfoodfacts/openfoodfacts-server/commit/3203b5933c2351239928fd24c509"
+   },
+   {
+    "t": "v2.130.0",
+    "d": "2026-12-08",
+    "n": "* **foodture:** HVL partner for Norway ([#15778](https://github.com/openfoodfacts/openfoodfacts-server/issues/15778)) ([e9f5798](https://github.com/openfoodfacts/openfoodfacts-server/commit/e9f57981bdb334b2c03d670f350e1491c5cd5e8c))\n* **ecobalyse:** better packaging entry selection (shapes, overrides, caps, quantity) ([#15701](https://github.com/openfoodfacts/openfoodfacts-server/issues/15701)) ([b89ef8c](https://github.com/openfoodfacts/openfoodfacts-server/commit/b89ef8c2c5a14cad21edb2a90004df97065f3710))"
+   },
+   {
+    "t": "v2.129.1",
+    "d": "2026-12-03",
+    "n": "## [2.129.1](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.129.0...v2.129.1) (2026-12-03)\n\n\n### Bug Fixes\n\n* **ingredients:** Czech \"may contain\" allergens no longer recorded as contained ([#15692](https://github.com/openfoodfacts/openfoodfacts-server/issues/15692)) ([2a13a03](https://github.com/openfoodfacts/openfoodfacts-server/commit/2a13a03f88f668d6c64ffce881fa5400f6418c14))\n* **ingredients:** Serbian \"may contain\" phrase, \"and\" word and gluten form ([#15691](https://github.com/openfo"
+   },
+   {
+    "t": "v2.129.0",
+    "d": "2026-12-03",
+    "n": "## [2.129.0](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.128.0...v2.129.0) (2026-12-02)\n\n\n### Features\n\n* develop compound words abbreviated with a dash (rogge- en tarwebloem, tarwekiemen en -zemelen) ([#15666](https://github.com/openfoodfacts/openfoodfacts-server/issues/15666)) ([68c5a2c](https://github.com/openfoodfacts/openfoodfacts-server/commit/68c5a2cb2a5c679894147f716310aea6d4af70e9))\n\n\n### Bug Fixes\n\n* don't canonicalize unloaded taxonomies in additives extraction ([#15614](http"
+   },
    {
     "t": "v2.128.0",
     "d": "2026-12-01",
@@ -299,43 +354,19 @@
     "t": "v2.125.0",
     "d": "2026-11-20",
     "n": "* **mail:** set reply-to header to user email for pro user signup notifications ([#15447](https://github.com/openfoodfacts/openfoodfacts-server/issues/15447)) ([#15467](https://github.com/openfoodfacts/openfoodfacts-server/issues/15467)) ([c1c5836](https://github.com/openfoodfacts/openfoodfacts-server/commit/c1c5836e9725f829be3dbfae6593be0829db707d))"
-   },
-   {
-    "t": "v2.124.1",
-    "d": "2026-11-19",
-    "n": "## [2.124.1](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.124.0...v2.124.1) (2026-11-19)\n\n\n### Bug Fixes\n\n* **producers:** export photos from the producers platform to the public platform again ([#15445](https://github.com/openfoodfacts/openfoodfacts-server/issues/15445)) ([941451f](https://github.com/openfoodfacts/openfoodfacts-server/commit/941451f78a52de369eaee6b05c941ffaf9a8c057))"
-   },
-   {
-    "t": "v2.124.0",
-    "d": "2026-11-18",
-    "n": "* **knowledge-panels:** use packaging icon instead of question mark for unclassified recycling elements ([#14077](https://github.com/openfoodfacts/openfoodfacts-server/issues/14077)) ([#15288](https://github.com/openfoodfacts/openfoodfacts-server/issues/15288)) ([e58d046](https://github.com/openfoodfacts/openfoodfacts-server/commit/e58d046dd2e750db3656266100c57cf80acef454))\n* **taxonomy:** restore en:sourdough and warn when same-file entries are merged by a shared synonym ([#15408](https://github.com/openfo"
-   },
-   {
-    "t": "v2.123.0",
-    "d": "2026-11-17",
-    "n": "## [2.123.0](https://github.com/openfoodfacts/openfoodfacts-server/compare/v2.122.0...v2.123.0) (2026-11-17)\n\n\n### Features\n\n* Add parsing of oil and protein in danish ([#15404](https://github.com/openfoodfacts/openfoodfacts-server/issues/15404)) ([3ac721c](https://github.com/openfoodfacts/openfoodfacts-server/commit/3ac721cf7315e2ab554c24c4a5ff75eae158cfa1))\n\n\n### Bug Fixes\n\n* improve mobile menu and country search accessibility ([#15361](https://github.com/openfoodfacts/openfoodfacts-server/issues/15361))"
-   },
-   {
-    "t": "v2.122.0",
-    "d": "2026-11-16",
-    "n": "* **display:** do not compare products to categories that are not taxonomized ([#6853](https://github.com/openfoodfacts/openfoodfacts-server/issues/6853)) ([#15330](https://github.com/openfoodfacts/openfoodfacts-server/issues/15330)) ([dc76dd6](https://github.com/openfoodfacts/openfoodfacts-server/commit/dc76dd63d6889b4a2a430051b7f687db812e4e60))"
-   },
-   {
-    "t": "v2.121.0",
-    "d": "2026-11-10",
-    "n": "* **foodture:** select representative products from the JSONL dump and 2026 scans ([#15168](https://github.com/openfoodfacts/openfoodfacts-server/issues/15168)) ([d060c67](https://github.com/openfoodfacts/openfoodfacts-server/commit/d060c67427393db47c1a93406abef90f2b15ffe0))\n* parse \"Lait : origine France\" after the ingredients list as an origin ([#15289](https://github.com/openfoodfacts/openfoodfacts-server/issues/15289)) ([91e4b9e](https://github.com/openfoodfacts/openfoodfacts-server/commit/91e4b9e247f23"
-   },
-   {
-    "t": "v2.120.0",
-    "d": "2026-11-06",
-    "n": "* Keep JSON facet requests on their requested taxonomy IDs ([#15095](https://github.com/openfoodfacts/openfoodfacts-server/issues/15095)) ([fbb311d](https://github.com/openfoodfacts/openfoodfacts-server/commit/fbb311dd399bdc6a4d0013b764f7fd39d1941db0))\n* keep taxonomy suggestions closed after blur ([#15136](https://github.com/openfoodfacts/openfoodfacts-server/issues/15136)) ([921a2bd](https://github.com/openfoodfacts/openfoodfacts-server/commit/921a2bdbc83458bcc34c926458d869e6258f84ee))\n* mongodb_dump.sh, "
    }
   ],
   "etag": {
-   "release": "W/\"df1623e2d6de3717252a4cc2e28a4f61f304abc6c5085755d32d78a91012a419\"",
+   "release": "W/\"4ea67000424e2f562633849507901d427e89c2af470544130af49494bf925b5a\"",
    "security": "\"08e19fa32bd07e0e5adffe718fa34cbdd090b7dbe6c6c0ef6fbd7f87436b9bad\""
   },
   "rel_dates": [
+   "2026-12-11",
+   "2026-12-10",
+   "2026-12-10",
+   "2026-12-08",
+   "2026-12-03",
+   "2026-12-03",
    "2026-12-01",
    "2026-11-25",
    "2026-11-23",
@@ -359,16 +390,11 @@
    "2026-09-28",
    "2026-09-25",
    "2026-09-24",
-   "2026-09-23",
-   "2026-09-22",
-   "2026-09-22",
-   "2026-09-18",
-   "2026-09-17",
-   "2026-09-08"
+   "2026-09-23"
   ]
  },
  "nickjj/docker-rails-example": {
-  "commit_90d": 10,
+  "commit_90d": 8,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -384,14 +410,14 @@
    "Dockerfile": 5,
    "JavaScript": 1
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261220",
   "dim_ts": {
    "security": "20261126",
-   "commit": "20261121",
-   "release": "20261121"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "\"3a2c4e67f6c88377ddb7c3d10c1d941576cbc17f443d165c8d08f7860856e80f\"",
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [],
@@ -423,7 +449,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.0",
   "rel_pub": "2021-10-08",
-  "rel_days": 1895,
+  "rel_days": 1899,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -446,7 +472,7 @@
   "commit_7d": 0,
   "rel_ver": "2.0.0-rc.9",
   "rel_pub": "2026-06-18",
-  "rel_days": 181,
+  "rel_days": 185,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -470,12 +496,12 @@
   }
  },
  "jeremiaa/magic-frame": {
-  "commit_90d": 142,
+  "commit_90d": 130,
   "commit_7d": 0,
-  "rel_ver": "v1.5.15",
-  "rel_pub": "2026-11-22",
-  "rel_days": 24,
-  "rel_n90": 11,
+  "rel_ver": "v1.5.16",
+  "rel_pub": "2026-12-10",
+  "rel_days": 10,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -490,15 +516,16 @@
    "Python": 1,
    "CSS": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"d021524a68d17cc3163393201fde8aae54800da8e39c62f0f0d6d2ffa5af4e7e\""
+   "release": "W/\"bd4f682a4a0daf7c50d6aab2d2c67b3b1de1b22419ce69dfda97bf4d6575e54f\""
   },
   "rel_dates": [
+   "2026-12-10",
    "2026-11-22",
    "2026-11-22",
    "2026-11-12",
@@ -509,11 +536,14 @@
    "2026-10-23",
    "2026-10-20",
    "2026-10-20",
-   "2026-09-24",
-   "2026-09-08",
-   "2026-08-30"
+   "2026-09-24"
   ],
   "rel_notes": [
+   {
+    "t": "v1.5.16",
+    "d": "2026-12-10",
+    "n": "Christmas and New Year for your displays, plus three fixes: one you reported and two you sent in. Nothing on a view changes until you switch the new decoration on.\n\n### New: Christmas and New Year\n\nA view can wear a little festive decoration: falling snow, a border around the screen, and fireworks on New Year's Eve. It is per view and off until you switch it on, under **View-Einstellungen → Weihnachten und Silvester** (View settings → Christmas and New Year).\n\n- **Snow:** gentle round flakes or slowly t"
+   },
    {
     "t": "v1.5.15",
     "d": "2026-11-22",
@@ -558,11 +588,6 @@
     "t": "v1.5.7",
     "d": "2026-10-20",
     "n": "Magic Frame has had an MCP server since 1.5.0 — and nothing in the app said so. This release makes it visible, and gives agents the everyday things to do.\n\n### Agents can keep the household\n\nThirteen new tools cover what the [companion API](https://github.com/jeremiaa/magic-frame/blob/main/wiki/companion-api.md) has always done: notes on the wall (`post_message`, optionally with a picture and an expiry), the shopping list (add, tick off, clear), to-dos (add, finish) and timers (start, stop) — each with "
-   },
-   {
-    "t": "v1.5.6",
-    "d": "2026-10-20",
-    "n": "Five community pull requests and one add-on fix. Thank you @ghveem, @leodabague, @NiviJah and @justinreeves00.\n\n### Brazilian Portuguese — by @leodabague ([#119](https://github.com/jeremiaa/magic-frame/pull/119))\n\n**Português (Brasil)** is a new language under Settings → General → Language. It covers what a display shows — dates, weekdays, months, times, the weather and the calendar — and falls back to English for the rest of the editor. Times use the 24-hour clock, the calendar week starts on Su"
    }
   ]
  },
@@ -571,7 +596,7 @@
   "commit_7d": 9,
   "rel_ver": "v0.60.6",
   "rel_pub": "2026-12-02",
-  "rel_days": 14,
+  "rel_days": 18,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -660,11 +685,11 @@
   ]
  },
  "joyfullservice/msaccess-vcs-addin": {
-  "commit_90d": 101,
+  "commit_90d": 60,
   "commit_7d": 0,
   "rel_ver": "v5.1.0",
   "rel_pub": "2026-10-28",
-  "rel_days": 49,
+  "rel_days": 53,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -677,7 +702,7 @@
    "VBA": 100,
    "TSQL": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261220",
   "rel_notes": [
    {
     "t": "v5.1.0",
@@ -696,11 +721,11 @@
    }
   ],
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203"
+   "commit": "20261220",
+   "release": "20261220"
   },
   "etag": {
-   "release": "W/\"5d4eff55120cc1819c7525f1b2d912a4e49af163b0b4ac2c84729ecf0ff4d358\""
+   "release": "W/\"b12f962655952ce6ee41dca5924395ef2e2ddcf38d31f2920d344ae1d5332bce\""
   },
   "rel_dates": [
    "2026-10-28"
@@ -711,7 +736,7 @@
   "commit_7d": 0,
   "rel_ver": "4.1.0",
   "rel_pub": "2023-04-19",
-  "rel_days": 1337,
+  "rel_days": 1341,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -765,12 +790,12 @@
   "enriched_at": "20260927"
  },
  "S2thend/cursor-history": {
-  "commit_90d": 137,
-  "commit_7d": 0,
+  "commit_90d": 15,
+  "commit_7d": 3,
   "rel_ver": "v0.18.0",
   "rel_pub": "2026-08-16",
-  "rel_days": 122,
-  "rel_n90": 2,
+  "rel_days": 126,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -783,11 +808,15 @@
    "JavaScript": 3,
    "Shell": 1
   },
-  "enriched_at": "20261027",
+  "enriched_at": "20261220",
   "dim_ts": {
-   "commit": "20261027",
-   "release": "20261027"
-  }
+   "commit": "20261220",
+   "release": "20261220"
+  },
+  "etag": {
+   "release": "W/\"4e046bf24467482315a3541588617aaa49d4d515859d4927dadc89a618f378a1\""
+  },
+  "rel_dates": []
  },
  "ghidinelli/fred-jehle-spanish-verbs": {
   "commit_90d": 0,
@@ -827,7 +856,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.0",
   "rel_pub": "2025-05-19",
-  "rel_days": 576,
+  "rel_days": 580,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -862,7 +891,7 @@
   },
   "enriched_at": "20261208",
   "rel_pub": "2026-12-01",
-  "rel_days": 18,
+  "rel_days": 19,
   "rel_n90": 2,
   "rel_pre": false,
   "dim_ts": {
@@ -925,7 +954,7 @@
  "FgForrest/evitaDB": {
   "rel_ver": "v2026.2.17",
   "rel_pub": "2026-09-25",
-  "rel_days": 82,
+  "rel_days": 86,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -946,7 +975,7 @@
  "nhaarman/SQLiteBuilder": {
   "rel_ver": "0.1.0",
   "rel_pub": "2015-05-17",
-  "rel_days": 4231,
+  "rel_days": 4235,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -963,7 +992,7 @@
  "oceanbase/ocp-express": {
   "rel_ver": "v4.2.2-release-20240117173031",
   "rel_pub": "2024-07-23",
-  "rel_days": 879,
+  "rel_days": 880,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1006,7 +1035,7 @@
  "INotfound/Magic": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2021-01-19",
-  "rel_days": 2157,
+  "rel_days": 2161,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1042,7 +1071,7 @@
  "beiju-dev/beiju": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-09-02",
-  "rel_days": 105,
+  "rel_days": 109,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1074,7 +1103,7 @@
  "greencapk8s/greencap-k8s": {
   "rel_ver": "v0.7.9",
   "rel_pub": "2026-08-05",
-  "rel_days": 133,
+  "rel_days": 137,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -1122,7 +1151,7 @@
  "iamsauravsharma/sqlx_migrator": {
   "rel_ver": "v0.19.0",
   "rel_pub": "2026-06-02",
-  "rel_days": 197,
+  "rel_days": 201,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1168,7 +1197,7 @@
  "nellavio/nellavio-backend": {
   "rel_ver": "2.0.1",
   "rel_pub": "2026-04-12",
-  "rel_days": 248,
+  "rel_days": 252,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1188,7 +1217,7 @@
  "nickatnight/tag-youre-it-backend": {
   "rel_ver": "0.1.1",
   "rel_pub": "2023-03-11",
-  "rel_days": 1376,
+  "rel_days": 1380,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1347,7 +1376,7 @@
  "si3nloong/sqlgen": {
   "rel_ver": "v1.0.0-beta.0",
   "rel_pub": "2025-10-06",
-  "rel_days": 436,
+  "rel_days": 440,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1394,7 +1423,7 @@
  "marklogic/marklogic-docker": {
   "rel_ver": "2.3.0",
   "rel_pub": "2026-09-10",
-  "rel_days": 97,
+  "rel_days": 101,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1431,7 +1460,7 @@
  "Dani3lSun/apex-plugin-clockpicker": {
   "rel_ver": "v1.7.0",
   "rel_pub": "2016-12-22",
-  "rel_days": 3646,
+  "rel_days": 3650,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1475,7 +1504,7 @@
  "vitingr/spotify-guess": {
   "rel_ver": "alpha",
   "rel_pub": "2024-06-15",
-  "rel_days": 914,
+  "rel_days": 918,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1495,7 +1524,7 @@
  "iguntur/administratif-indonesia": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2018-03-21",
-  "rel_days": 3192,
+  "rel_days": 3196,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1528,7 +1557,7 @@
  "RhetTbull/apple-news-to-sqlite": {
   "rel_ver": "v0.5.2",
   "rel_pub": "2023-03-16",
-  "rel_days": 1371,
+  "rel_days": 1375,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1545,7 +1574,7 @@
  "jalalmostafa/SciTS": {
   "rel_ver": "v2.0-rc1",
   "rel_pub": "2024-01-29",
-  "rel_days": 1052,
+  "rel_days": 1056,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1592,7 +1621,7 @@
  "uchebnick/unch": {
   "rel_ver": "v0.4.4",
   "rel_pub": "2026-04-26",
-  "rel_days": 234,
+  "rel_days": 238,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1613,7 +1642,7 @@
  "txthinking/denolib": {
   "rel_ver": "v20221108",
   "rel_pub": "2022-11-08",
-  "rel_days": 1499,
+  "rel_days": 1503,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1643,7 +1672,7 @@
  "romzes13/WorkOrderCMS": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2018-06-08",
-  "rel_days": 3113,
+  "rel_days": 3117,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1677,7 +1706,7 @@
  "turbot/steampipe-plugin-googledirectory": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2025-10-13",
-  "rel_days": 429,
+  "rel_days": 433,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1723,7 +1752,7 @@
  "FinnPL/Forum": {
   "rel_ver": "v0.0.1-alpha",
   "rel_pub": "2023-02-25",
-  "rel_days": 1390,
+  "rel_days": 1394,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1770,7 +1799,7 @@
  "DanielFGray/pg-sourcerer": {
   "rel_ver": "v0.5.2",
   "rel_pub": "2026-02-25",
-  "rel_days": 294,
+  "rel_days": 298,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1804,7 +1833,7 @@
  "OpenGovMail/raven": {
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-08-12",
-  "rel_days": 126,
+  "rel_days": 130,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1887,7 +1916,7 @@
  "Sharaal/sql-pg": {
   "rel_ver": "v10.4.1",
   "rel_pub": "2021-09-14",
-  "rel_days": 1919,
+  "rel_days": 1923,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1918,7 +1947,7 @@
  "AI3I/pyCluster": {
   "rel_ver": "v1.0.22",
   "rel_pub": "2026-09-07",
-  "rel_days": 100,
+  "rel_days": 104,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -2037,7 +2066,7 @@
  "wusterbuilds/habitat-cli": {
   "rel_ver": "v0.4.7",
   "rel_pub": "2026-08-28",
-  "rel_days": 110,
+  "rel_days": 114,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2137,7 +2166,7 @@
  "windily-cloud/obsidian-sqlite3": {
   "rel_ver": "0.0.1",
   "rel_pub": "2022-09-21",
-  "rel_days": 1547,
+  "rel_days": 1551,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -2884,7 +2913,7 @@
   "commit_7d": 13,
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-11-11",
-  "rel_days": 38,
+  "rel_days": 39,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -3145,7 +3174,7 @@
   },
   "rel_ver": "2.2.10",
   "rel_pub": "2024-09-19",
-  "rel_days": 818,
+  "rel_days": 822,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3199,7 +3228,7 @@
   },
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 27,
+  "rel_days": 31,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3247,7 +3276,7 @@
   },
   "rel_ver": "v1.5.1",
   "rel_pub": "2026-12-08",
-  "rel_days": 8,
+  "rel_days": 12,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -3377,7 +3406,7 @@
   },
   "rel_ver": "v0.9.0",
   "rel_pub": "2026-12-12",
-  "rel_days": 7,
+  "rel_days": 8,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -3457,6 +3486,231 @@
    "security": "20261216",
    "contrib": "20261216",
    "lang": "20261216"
+  }
+ },
+ "Ajimati/Vitest-Environment-Prisma-Postgres": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 85,
+   "JavaScript": 15
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "guanxi660-crypto/SubPilot": {
+  "etag": {
+   "release": "W/\"b73074b1e1c687c30d218616ec67a563d9228f9bd064b63ec6da1165417cc28a\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-10-26",
+  "rel_days": 55,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-10-26",
+   "2026-10-12",
+   "2026-10-11",
+   "2026-10-11"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.0.1",
+    "d": "2026-10-26",
+    "n": "## 混源订阅支持(URI + Clash YAML 统一输出)\n\n- **混源不再丢节点**:订阅同时含 URI 链接与 Clash YAML 片段(如 mieru)时,统一输出 Clash YAML,URI 节点自动转换为 mihomo 对象(字段映射经真实 mihomo 内核逐节点验证),响应头 `X-SubPilot-Converted` / `X-SubPilot-Dropped` 可观测\n- **混贴解析**:订阅编辑框里 URI 链接与 YAML 片段混在一段也能正确拆分解析\n- **TUIC userinfo 归一化**:分隔冒号被写成 `%3A` 的非标 URI 输出时自"
+   },
+   {
+    "t": "v0.1.17",
+    "d": "2026-10-12",
+    "n": "- convertedBackendLink 改为返回 /download/converted/<name>?code=<c> 直出链接"
+   },
+   {
+    "t": "v0.1.16",
+    "d": "2026-10-11",
+    "n": "- **分支分离**：main = Worker 版（KV 存储），dev = Docker/Node 版（SQLite 存储）；README 互相跳转"
+   },
+   {
+    "t": "v0.1.15",
+    "d": "2026-10-11",
+    "n": "## 变更\n\n### 界面\n\n- **模板管理改为大工作台**：左列模板列表（内置只读 / 自定义）+ 右侧整块编辑区，选中即编辑，不再套第二层弹窗；修复弹窗被嵌入卡片限制、撑不开的问题\n- **转换页保存区「成品」改叫「快照」**：列表 / 保存按钮 / 弹窗 / 提示全部改名；产出面板的「成品链接（转换后端格式）」是活链，保留原名\n- **移除「默认目标格式」设置**：进转换页时「目标格式」初"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 54,
+   "Vue": 41,
+   "CSS": 4,
+   "Python": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "Parsa-Emami/backend-failure-atlas": {
+  "etag": {
+   "release": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 82,
+   "CSS": 15,
+   "JavaScript": 3
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
+  }
+ },
+ "websanya/slovobot-pro": {
+  "etag": {
+   "release": "W/\"4933b5c0c579b968aaad3857fcc08f57aa8bb32c6aa3d55c69d64753e665d5c8\"",
+   "security": "\"d46a55f26315b0d34fb428262a7973bb23358ea755f0a6bbc878e896d81acb2b\""
+  },
+  "rel_ver": "v1.11.1",
+  "rel_pub": "2026-12-20",
+  "rel_days": 0,
+  "rel_n90": 30,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-20",
+   "2026-12-19",
+   "2026-12-19",
+   "2026-12-19",
+   "2026-12-19",
+   "2026-12-19",
+   "2026-12-19",
+   "2026-12-18",
+   "2026-12-18",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-15",
+   "2026-12-15",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-13",
+   "2026-12-13"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.11.1",
+    "d": "2026-12-20",
+    "n": "<!-- shadow -->\n\n### Технические изменения\n\n- Добавлен адаптивный выбор модели и `reasoning_effort` для Stage 1 AI-саммари по числу сообщений за день (`SUMMARY_BUSY_MODEL`, `SUMMARY_BUSY_MIN_MESSAGES`, `SUMMARY_BUSY_EFFORT`), увеличен лимит `max_tokens` для `medium`/`high` (`16384`/`24576`), подняты значения по умолчанию `SUMMARY_MAX_INPUT_CHARS=120000` и `SUMMARY_TIMEOUT_SECS=120`, "
+   },
+   {
+    "t": "v1.11.0",
+    "d": "2026-12-19",
+    "n": "- Безопасный откат в `deploy.yml` (без удаления строк из `_sqlx_migrations`, проверка по `/readyz`), единый дайджест `postgres:19-alpine` во всех Compose и CI-файлах с проверкой в `make compose-check`, тест парсинга `config.example.toml`, новые E2E-тесты на `0030`/`0031`/Bot API 10.5 и [UPGRADING.md](UPGRADING.md).\n- Новые perf-метрики Prometheus (`slovobot_ai_request_duration_ms`, `slovobo"
+   },
+   {
+    "t": "v1.10.0",
+    "d": "2026-12-19",
+    "n": "- Вынесен общий переиспользуемый крейт `tg-raw` (`websanya/tg-raw@v0.1.0`) с модулями `buttons` (`ButtonStyle`, `ButtonRole`, `ButtonStylePreset`, `DisabledButton`, `ButtonTheme`, `strip_leading_emoji`) и адаптером `StyledBot` (`Throttle<StyledBot>`, перехват 8 методов с кнопками, 1-запросная отправка JSON для `file_id`-медиа, типизированная десериализация `teloxide::ApiError` и "
+   },
+   {
+    "t": "v1.9.11",
+    "d": "2026-12-19",
+    "n": "<!-- shadow -->\n\n### Технические изменения\n\n- Добавлен механизм тихих (shadow) релизов в `src/bot/releases.rs`: записи с маркером `<!-- shadow -->` не рассылаются отдельным постом в чаты, а в `/changelog` сворачиваются в компактный блок технических обновлений с `<blockquote expandable>` над двумя последними открытыми релизами."
+   },
+   {
+    "t": "v1.9.9",
+    "d": "2026-12-19",
+    "n": "- Добавлена миграция `migrations/0028_chat_daily_summaries.sql` (`public.chat_daily_summaries`, вне схемы `analytics` для изоляции роли `grafana_ro`), сохранение итогового HTML после отправки вечерней сводки в `src/bot/schedulers.rs`, команда `BotCommand::Summary` (`/summary`) с приватным выводом (`send_user_only_html` + «Показать в чат») в `src/bot/handlers/commands.rs`, перен"
+   },
+   {
+    "t": "v1.9.8",
+    "d": "2026-12-19",
+    "n": "- Добавлена миграция `migrations/0027_daily_badge_retention.sql` (`badge_message_id`, `badge_file_id`, `combo_badge_message_id`, `combo_badge_file_id` в `daily_game_rolls`), атомарная замена вчерашних стикеров при новом розыгрыше в `src/db/daily_games.rs` и `src/bot/handlers/daily_games.rs`, кнопка «🏅 Бейджи дня» (`dg:badges` / `dg:badges:<date>`) с 7-минутным антифлуд-кулдауном и автооч"
+   },
+   {
+    "t": "v1.9.6",
+    "d": "2026-12-19",
+    "n": "### Для пользователей\n\n- Вечерние ИИ-саммари дня теперь умеют работать напрямую через Google Gemini (gemini-4-helium) и другие OpenAI-совместимые API.\n- Команда /ia и резервная модель саммари по умолчанию переведены на флагманскую Z.AI GLM-5.3 (#46, @imorte).\n\n### Технические изменения\n\n- Добавлена поддержка OpenAI-сов"
+   },
+   {
+    "t": "v1.9.4",
+    "d": "2026-12-18",
+    "n": "- В `src/db/archive.rs` (`migrate_chat_id`) доперенесены колонки `chats` из миграций `0022`/`0023` (`tag_votes_*`, `taboo_admin_only`, `daily_summary_*`), добавлена миграция `analytics.ai_summary_runs`, `analytics.ai_joke_runs` и агрегация `analytics.feature_events_daily`, устранены конфликты частичных уникальных индексов `tag_votes` и `taboo_rounds` чистым DML без DDL-блокировок, а у"
+   },
+   {
+    "t": "v1.9.3",
+    "d": "2026-12-18",
+    "n": "### Для пользователей\n\n- Тихие ответы бота в группах теперь стабильно работают через прокси и не вываливаются в общий чат при сбоях.\n- Кнопки голосований за теги (/tag, /untag) и «Показать в чат» получили нативные цвета Telegram, а ошибки команд видны только вызвавшему.\n- После нажатия «Показа"
+   },
+   {
+    "t": "v1.9.2",
+    "d": "2026-12-17",
+    "n": "### Для пользователей\n\n- Исправлены таймауты команды /ia в средах с IPv4-only Docker-сетью за счет поддержки прокси для LLM-запросов.\n\n### Технические изменения\n\n- В `src/config.rs` (`LlmConfig::proxy` / `LLM_PROXY`), `src/main.rs` (`llm_http`) и `compose.prod.yml` добавлена поддержка опционального HTTP/SOCKS-прокси для `/ia` и увеличен `connect_timeout"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Rust": 88,
+   "HTML": 4,
+   "Python": 4,
+   "JavaScript": 2,
+   "CSS": 1
+  },
+  "enriched_at": "20261220",
+  "dim_ts": {
+   "release": "20261220",
+   "security": "20261220",
+   "contrib": "20261220",
+   "lang": "20261220"
   }
  }
 }
