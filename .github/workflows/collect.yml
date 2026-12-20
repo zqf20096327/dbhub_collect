@@ -53,7 +53,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python collect/collect_intl.py --max-calls 800
+          # 12-20 实测全扫 827 调/80 分钟；12-03~15 断更根因=800 上限差 27 调
+          # 且进度不过夜死锁。1200 = 实测 +45% 余量。
+          python collect/collect_intl.py --max-calls 1200
 
       - name: 池采集·国产（无星线，超1000按创建期拆分，断点续采）
         if: ${{ (github.event.inputs.limit || '0') == '0' }}
