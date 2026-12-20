@@ -5750,15 +5750,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-17T03:03:33Z",
+  "collected_at": "2026-12-20T13:48:26Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-14",
+  "pushed_at": "2026-12-17",
   "stars": 0,
   "tree": {
-   "sha": "0cf07974d429e9fc72d8f71278c6230c36905b1e",
-   "etag": "W/\"3f12110b8f9cdcd63bef4e4a9bdd63904370f78c48d0029a9a2b30c9c460e04f\"",
+   "sha": "46afe9bfcf55ea63694fdd21ff075e3bd26fe12a",
+   "etag": "W/\"18b0c765f41f04a405667ca6ea96654073f5bbef048ee8d980b1aa95397b1918\"",
    "truncated": false,
-   "path_count": 3385,
+   "path_count": 7337,
    "matched": [
     "agent/requirements.txt",
     "docker/Dockerfile",
@@ -5768,7 +5768,9 @@
     "docker/Dockerfile.kbstd",
     "docker/Dockerfile.release",
     "eval/harbor/env/Dockerfile",
+    "eval/harbor/env/Dockerfile.ws161",
     "eval/harbor/env/db/Dockerfile",
+    "eval/harbor/env/grmp-replay-image/Dockerfile",
     "eval/harbor/env/grmp/Dockerfile"
    ]
   },
@@ -5789,11 +5791,12 @@
    {
     "path": "docker/Dockerfile",
     "kind": "image",
-    "blob_sha": "44828bc1307805596c16775545c6b5ce1a85625b",
-    "bytes": 11749,
+    "blob_sha": "f13cc45a89d5e8551dddf2fc18f6497886f7446e",
+    "bytes": 14908,
     "images": [
      "python:3.12-slim-bookworm",
-     "base"
+     "base",
+     "runtime"
     ]
    },
    {
@@ -5848,11 +5851,20 @@
    {
     "path": "eval/harbor/env/Dockerfile",
     "kind": "image",
-    "blob_sha": "715e1e8668e90714309f16ebc4df27313c87fc47",
-    "bytes": 4867,
+    "blob_sha": "383d3d6046e261f11f5ca82b89d05c587c51e56a",
+    "bytes": 5542,
     "images": [
      "${BASE_IMAGE}",
      "${RK_SOURCE}"
+    ]
+   },
+   {
+    "path": "eval/harbor/env/Dockerfile.ws161",
+    "kind": "image",
+    "blob_sha": "aad8e39519655fdbe45e738b2876b84aef46cd5d",
+    "bytes": 1504,
+    "images": [
+     "${BASE_IMAGE}"
     ]
    },
    {
@@ -5865,10 +5877,20 @@
     ]
    },
    {
+    "path": "eval/harbor/env/grmp-replay-image/Dockerfile",
+    "kind": "image",
+    "blob_sha": "1ed422e4306b35279dcb6f5ad6cea398de366056",
+    "bytes": 2565,
+    "images": [
+     "${PY_BASE}",
+     "base"
+    ]
+   },
+   {
     "path": "eval/harbor/env/grmp/Dockerfile",
     "kind": "image",
-    "blob_sha": "8146be0ced71a2687cc68da7076256ae946abe86",
-    "bytes": 1541,
+    "blob_sha": "43e1dcd5b6e1d30d8b0209a78a1397d58c417617",
+    "bytes": 2731,
     "images": [
      "${MOCK_BASE}"
     ]
@@ -5881,14 +5903,19 @@
     "docs/plans/2026-11-23-v1.5.1-m-compat-plan.md"
    ],
    "paths": [
+    "agent/scripts/registry/api/gaussdb/plugin.extensions.yaml",
+    "agent/scripts/registry/api/gaussdb/plugin.installed.yaml",
     "docker/plugincheck.mjs",
+    "agent/tests/test_wl_integ_plugin_units.py",
     "docker/opencode-plugins/denial-digest.js",
     "docker/opencode-plugins/diagnosis-submission.js",
     "docker/opencode-plugins/diagnosis-turn.js",
+    "docker/opencode-plugins/inspect-turn.js",
     "docker/opencode-plugins/no-autocontinue.js",
     "docker/opencode-plugins/skill-trim.js",
     "docker/opencode-plugins/tool-scope.js",
     "docker/opencode-plugins/turn-closing.js",
+    "docker/opencode-plugins/wl-exit.js",
     "docker/opencode-plugins/writing-response.js",
     "docker/tests/test_plugin_load_check_units.py",
     "docker/tests/test_toolscope_plugin_refusal_units.py"
