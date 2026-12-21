@@ -2224,15 +2224,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:42:00Z",
+  "collected_at": "2026-12-21T01:32:54Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-01",
+  "pushed_at": "2026-12-18",
   "stars": 57,
   "tree": {
-   "sha": "da6cc858a7c6c3a874e6a761a41df1e8eca52da3",
-   "etag": "W/\"17a078c7665de8f2bc7d46f65a12980fb80f7a9729118f815ff9386d9d19953e\"",
+   "sha": "523445a0e8611f7d05ee7f7955d082e44a276084",
+   "etag": "W/\"8d2ea097c3e79865c1ed702af1ad97c919c8f2bc73e8ee67f9d46333fd6a8f26\"",
    "truncated": false,
-   "path_count": 4905,
+   "path_count": 4692,
    "matched": [
     "Cargo.toml",
     "backend/Cargo.toml",
@@ -2244,6 +2244,7 @@
     "benchv2/kalam-vs-pg/Cargo.toml",
     "benchv2/pg18/Cargo.toml",
     "benchv2/pgwire-speed/Cargo.toml",
+    "benchv2/shared-tier-speed/Cargo.toml",
     "cli/kalam-cli-e2e/Cargo.toml",
     "examples/chat-with-ai/package.json",
     "examples/live-okf-context-sync/package.json",
@@ -2255,7 +2256,6 @@
     "link/kalam-link-dart/Cargo.toml",
     "link/kalam-link-wasm/Cargo.toml",
     "link/link-common/Cargo.toml",
-    "third_party/datafusion-functions-json/Cargo.toml",
     "backend/crates/kalamdb-api/Cargo.toml",
     "backend/crates/kalamdb-auth/Cargo.toml",
     "backend/crates/kalamdb-backend/Cargo.toml",
@@ -2315,6 +2315,7 @@
     ".github/workflows/rust-coverage.yml",
     ".github/workflows/rust-sdk.yml",
     ".github/workflows/security-audit.yml",
+    ".github/workflows/sync-reliability.yml",
     ".github/workflows/typescript-sdk.yml",
     ".github/workflows/upgrade-compatibility.yml",
     ".github/workflows/versions.yml"
@@ -2324,16 +2325,16 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "16b25db2b147c163edf0520a538517ee06a7affd",
+    "blob_sha": "050334e75fd015787c3c687ffdba7f4d985de0b5",
     "ecosystem": "cargo",
-    "bytes": 14296
+    "bytes": 15007
    },
    {
     "path": "backend/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "7636c1929099cb7e4d38cb25eac58f278dff3adc",
+    "blob_sha": "e1d0260c50d58f2c7d5763af2c3c8e699a168052",
     "ecosystem": "cargo",
-    "bytes": 5449,
+    "bytes": 5677,
     "names": [
      "mimalloc",
      "testcontainers-modules",
@@ -2354,6 +2355,8 @@
      "kalamdb-postgres-wire",
      "kalamdb-functions",
      "bcrypt",
+     "rustls",
+     "ctor",
      "tokio",
      "actix-web",
      "actix-cors",
@@ -2372,7 +2375,9 @@
      "chrono",
      "serde_json",
      "anyhow",
-     "num_cpus"
+     "num_cpus",
+     "base64",
+     "rand"
     ],
     "dev": [
      "chrono",
@@ -2398,13 +2403,11 @@
      "futures-util",
      "jsonwebtoken",
      "uuid",
-     "base64",
      "bcrypt",
      "datafusion",
      "libc",
      "serde",
      "hex",
-     "rand",
      "once_cell",
      "serial_test",
      "ntest",
@@ -2414,9 +2417,9 @@
    {
     "path": "benchv2/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "809727dae6d607461bba62bdfce2ea38f2caff19",
+    "blob_sha": "68b8e76de79ddcbb6fbc320f00ddc73209acd656",
     "ecosystem": "cargo",
-    "bytes": 992,
+    "bytes": 993,
     "names": [
      "kalam-client",
      "kalamdb-serialization",
@@ -2434,9 +2437,9 @@
    {
     "path": "cli/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "2677480b9e2c294bcdeb1742ae26ff7806f90530",
+    "blob_sha": "5e2f2add5b9e9aba4c4ad293247fe25ed05b9c89",
     "ecosystem": "cargo",
-    "bytes": 2436,
+    "bytes": 2604,
     "names": [
      "kalam-client",
      "kalamdb-commons",
@@ -2454,6 +2457,8 @@
      "url",
      "reqwest",
      "openidconnect",
+     "rustls",
+     "ctor",
      "rpassword",
      "tokio",
      "libc",
@@ -2463,7 +2468,7 @@
      "anyhow",
      "thiserror",
      "dirs",
-     "term_size",
+     "terminal_size",
      "crossterm",
      "chrono",
      "rand.workspace",
@@ -2487,9 +2492,9 @@
    {
     "path": "pg/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "8c3107d1d6794c02545067caecb9d02b935677c7",
+    "blob_sha": "8379ac0043c9ac3a4ed6bae88b5ec6d61e32ff84",
     "ecosystem": "cargo",
-    "bytes": 2370,
+    "bytes": 2384,
     "names": [
      "async-trait",
      "arrow",
@@ -2517,6 +2522,7 @@
      "kalamdb-pg",
      "ntest",
      "reqwest",
+     "rustls",
      "kalam-pg-api",
      "kalam-pg-client",
      "kalam-pg-common",
@@ -2532,7 +2538,7 @@
    {
     "path": "ui/package.json",
     "kind": "dep",
-    "blob_sha": "1ac0f723f667ffa58905740cf5dc4e4bf9bce858",
+    "blob_sha": "cf062e5d0dbe4100bc0b9131bb56c360b32e9553",
     "ecosystem": "npm",
     "bytes": 3625,
     "names": [
@@ -2630,11 +2636,25 @@
     ]
    },
    {
+    "path": "benchv2/shared-tier-speed/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "ab503ad0a25cbeccdffaa0a3b38591f14edb2800",
+    "ecosystem": "cargo",
+    "bytes": 506,
+    "names": [
+     "anyhow",
+     "serde",
+     "serde_json",
+     "tokio",
+     "tokio-postgres"
+    ]
+   },
+   {
     "path": "cli/kalam-cli-e2e/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "1b31a953a58aaacd78bc81f6eb37d0dc1ab92d41",
+    "blob_sha": "aa55575c1682be01604c3d096bb174532ba70e77",
     "ecosystem": "cargo",
-    "bytes": 2117,
+    "bytes": 2118,
     "names": [
      "object_store",
      "testcontainers-modules"
@@ -2646,7 +2666,7 @@
      "assert_cmd",
      "predicates",
      "tempfile",
-     "dotenv",
+     "dotenvy",
      "reqwest",
      "base64",
      "tokio",
@@ -2841,9 +2861,9 @@
    {
     "path": "link/kalam-link-wasm/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "efd99783fd3c59cc385e2e524cfb480459b2edc3",
+    "blob_sha": "7c73687bcb0e6c242518d78a43f63ccc139db8f7",
     "ecosystem": "cargo",
-    "bytes": 1427,
+    "bytes": 1439,
     "names": [
      "link-common",
      "serde",
@@ -2866,9 +2886,9 @@
    {
     "path": "link/link-common/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "30464d55ef30c084416f252c40d9e41d24dfd538",
+    "blob_sha": "65c8711e24f4dabd5667d8016b21944af4e67eba",
     "ecosystem": "cargo",
-    "bytes": 2001,
+    "bytes": 2068,
     "names": [
      "kalamdb-commons",
      "kalamdb-serialization",
@@ -2884,28 +2904,17 @@
      "futures-util",
      "log",
      "miniz_oxide"
-    ]
-   },
-   {
-    "path": "third_party/datafusion-functions-json/Cargo.toml",
-    "kind": "dep",
-    "blob_sha": "a781024c76f1353002b266908cc78577cf59e20e",
-    "ecosystem": "cargo",
-    "bytes": 799,
-    "names": [
-     "datafusion",
-     "jiter",
-     "log",
-     "paste",
-     "serde_json"
+    ],
+    "dev": [
+     "ctor"
     ]
    },
    {
     "path": "backend/crates/kalamdb-api/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "96779d18ff8c7119505c9ba6c744cafa23b9c81e",
+    "blob_sha": "e930b70e94eb0054a7e381d44fefbdac50c99316",
     "ecosystem": "cargo",
-    "bytes": 2452,
+    "bytes": 2508,
     "names": [
      "kalamdb-commons",
      "kalamdb-configs",
@@ -2941,6 +2950,7 @@
      "futures-util",
      "reqwest",
      "openidconnect",
+     "rustls",
      "base64",
      "flate2",
      "rust-embed",
@@ -2959,9 +2969,9 @@
    {
     "path": "backend/crates/kalamdb-auth/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "b85b2ffd29e73853ab2a958bf46c2c79e3b82a99",
+    "blob_sha": "4fe4b177c0b4e073e17389fa0c9b73dbc2c5b00d",
     "ecosystem": "cargo",
-    "bytes": 1842,
+    "bytes": 2007,
     "names": [
      "bcrypt",
      "base64",
@@ -2981,6 +2991,8 @@
      "tracing",
      "tokio",
      "reqwest",
+     "rustls",
+     "ctor",
      "ipnet",
      "moka",
      "chrono",
@@ -3153,9 +3165,9 @@
    {
     "path": "backend/crates/kalamdb-dba/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "c1890b351f6af46cac457ef496a86d08e23eab35",
+    "blob_sha": "6d66000e71bc515e9e5ab4c863221703bfa5d565",
     "ecosystem": "cargo",
-    "bytes": 868,
+    "bytes": 901,
     "names": [
      "kalamdb-commons",
      "kalamdb-core",
@@ -3197,7 +3209,7 @@
    {
     "path": "backend/crates/kalamdb-filestore/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "c5df848cae75b038164117866aba9ef93ed21fab",
+    "blob_sha": "ce2eb7202dac1ab6d1e5ebfe54176609206910ae",
     "ecosystem": "cargo",
     "bytes": 2151,
     "names": [
@@ -3220,6 +3232,7 @@
      "object_store",
      "parquet",
      "bytes",
+     "tempfile",
      "sha2",
      "hex",
      "dashmap",
@@ -3227,8 +3240,7 @@
      "kalamdb-store"
     ],
     "dev": [
-     "once_cell",
-     "tempfile"
+     "once_cell"
     ]
    },
    {
@@ -3595,13 +3607,14 @@
    {
     "path": "backend/crates/kalamdb-raft/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "f6f13dea5ee379c86902365a852b6170724fee2c",
+    "blob_sha": "00d75b749d9135df091399d5fd1ece63235236b8",
     "ecosystem": "cargo",
-    "bytes": 1941,
+    "bytes": 2004,
     "names": [
      "kalamdb-commons",
      "kalamdb-configs",
      "kalamdb-observability",
+     "kalamdb-server-auth",
      "kalamdb-system",
      "kalamdb-store",
      "kalamdb-serialization",
@@ -3743,9 +3756,9 @@
    {
     "path": "backend/crates/kalamdb-store/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "c31749b4ca295ba00ffdce3267f225690f94c03a",
+    "blob_sha": "7c82f6bd26566ee99fce8af79c00d5425ab05c4e",
     "ecosystem": "cargo",
-    "bytes": 1525,
+    "bytes": 1558,
     "names": [
      "kalamdb-commons",
      "kalamdb-serialization",
@@ -3774,9 +3787,9 @@
    {
     "path": "backend/crates/kalamdb-streams/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "26d39b8d5b12ae123f83690baf9cb4340e7fef4f",
+    "blob_sha": "3f47f949fdde4cc43e9b9acbe1e255a39e0558cc",
     "ecosystem": "cargo",
-    "bytes": 853,
+    "bytes": 886,
     "names": [
      "kalamdb-commons",
      "kalamdb-serialization",
@@ -3793,9 +3806,9 @@
    {
     "path": "backend/crates/kalamdb-system/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "3c6a9d83f1c187f2f33f96703aa63354a3616678",
+    "blob_sha": "af65dc27eb86e87f2a2c1ae03a48cd53c4361b96",
     "ecosystem": "cargo",
-    "bytes": 1426,
+    "bytes": 1459,
     "names": [
      "kalamdb-commons",
      "kalamdb-macros",
@@ -3821,9 +3834,9 @@
    {
     "path": "backend/crates/kalamdb-tables/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "9177e61dfdc60c1af8d7e79164297dbf545bbf41",
+    "blob_sha": "c52daf4eae8e1796561240a751fbbb1282294888",
     "ecosystem": "cargo",
-    "bytes": 1992,
+    "bytes": 2025,
     "names": [
      "kalamdb-commons",
      "kalamdb-macros",
@@ -3908,9 +3921,9 @@
    {
     "path": "backend/crates/kalamdb-vector/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "0fb6c0a84eda4f1d161e1ede9c9588aeaa4653ee",
+    "blob_sha": "7a68c1279459177b7178d0a0969195b770f2caf1",
     "ecosystem": "cargo",
-    "bytes": 1196,
+    "bytes": 1229,
     "names": [
      "kalamdb-commons",
      "kalamdb-filestore",
@@ -3972,10 +3985,10 @@
    {
     "path": "tools/Dockerfile.release-manylinux228",
     "kind": "image",
-    "blob_sha": "7e9f2db7f7b819d2fb4b5dd03576932da83b4f09",
-    "bytes": 1603,
+    "blob_sha": "dd04dc2ccc73896333e5e54544b5d29a0c8e6f47",
+    "bytes": 1758,
     "images": [
-     "quay.io/pypa/manylinux_2_28_x86_64"
+     "quay.io/pypa/manylinux_2_28_x86_64@sha256:d325f4e0a9735c2dd2f37e20ebd5e3c062ad21de0f33cdb8b932d094662f0c05"
     ]
    },
    {
@@ -4040,55 +4053,55 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "56f1e2872ea443d52206cdcc3ff385defd691016",
-    "bytes": 22286
+    "blob_sha": "f9ec26b2f21b32d762f1e7c947482b67f3d0b51f",
+    "bytes": 22766
    },
    {
     "path": ".github/workflows/cli-cluster-e2e.yml",
     "kind": "ci",
-    "blob_sha": "55c361c9a7ed125357349643105b91bc89b0f48e",
-    "bytes": 6563
+    "blob_sha": "337cd7ead8fe5a53e7ec9b94dc7c07b93dbc7abb",
+    "bytes": 5513
    },
    {
     "path": ".github/workflows/codeql.yml",
     "kind": "ci",
-    "blob_sha": "dc6b51042b0fc5cf21c00a9c8275a5d3c6c65fe0",
-    "bytes": 4729
+    "blob_sha": "b45670d393ec098375b413dee674f557f87d7e27",
+    "bytes": 4766
    },
    {
     "path": ".github/workflows/dart-sdk.yml",
     "kind": "ci",
-    "blob_sha": "70389c2cd7521da15111b5d8ff33990de741b406",
+    "blob_sha": "d06315f5f6564e7b0ca3fade75d8ac9091848b86",
     "bytes": 15634
    },
    {
     "path": ".github/workflows/python-sdk.yml",
     "kind": "ci",
-    "blob_sha": "d3782d18562c97311810528f0ba1149d13340b5c",
-    "bytes": 5566
+    "blob_sha": "4f94db59946d3b66b63d423a092df42f57aab920",
+    "bytes": 7494
    },
    {
     "path": ".github/workflows/react-e2e.yml",
     "kind": "ci",
-    "blob_sha": "ea8adadddc07a88668eb4860fcf5aff99aaa63c7",
+    "blob_sha": "d835aad047eace788da0d43e54c4c7a4f9df4443",
     "bytes": 4793
    },
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "c88fe11826343b74f846ee463bc2b1cb885437e2",
+    "blob_sha": "e7c5614de9eb2c5f04791c11ffa2b3a11481776e",
     "bytes": 125273
    },
    {
     "path": ".github/workflows/rust-coverage.yml",
     "kind": "ci",
-    "blob_sha": "0e90b9f373b47b7cb5ae532e62509ead4c924ca2",
-    "bytes": 4852
+    "blob_sha": "5f8cc9d70fbdd2e93b10686e958cb5b24db23e35",
+    "bytes": 4664
    },
    {
     "path": ".github/workflows/rust-sdk.yml",
     "kind": "ci",
-    "blob_sha": "e1cf5c4c35c58b41c233f03c2500c39ba2b51220",
+    "blob_sha": "1d81d4b636fdc99ea5226279c70662f47ac32fbb",
     "bytes": 12101
    },
    {
@@ -4098,9 +4111,15 @@
     "bytes": 668
    },
    {
+    "path": ".github/workflows/sync-reliability.yml",
+    "kind": "ci",
+    "blob_sha": "41d46557f566fc6cc15500226b811b1ecee40e81",
+    "bytes": 5137
+   },
+   {
     "path": ".github/workflows/typescript-sdk.yml",
     "kind": "ci",
-    "blob_sha": "46a15baf522e5c6e03f507d2834ceb445a44a25b",
+    "blob_sha": "c5ffa028766a0890ca57e811f2cbab34443dc380",
     "bytes": 23098
    },
    {
@@ -4112,14 +4131,14 @@
    {
     "path": ".github/workflows/versions.yml",
     "kind": "ci",
-    "blob_sha": "ded3dae0497fad44708bcb78e67f59975491d5ab",
+    "blob_sha": "981b5af98a8bde72fc693be75ca60c3d1e68a765",
     "bytes": 1211
    }
   ],
   "clues": {
    "changelog": [
-    ".agents/skills/rust-skills/CHANGELOG.md",
-    "link/sdks/dart/generator/CHANGELOG.md"
+    "link/sdks/dart/generator/CHANGELOG.md",
+    "link/sdks/dart/link/CHANGELOG.md"
    ],
    "readme_i18n": [
     "benchv2/README.realtime-chat.md"
@@ -4278,7 +4297,8 @@
     "benchv2/comparison/drivers/spacetimedb/src/module_bindings/message_type.rs",
     "benchv2/comparison/drivers/spacetimedb/src/module_bindings/mod.rs",
     "link/sdks/dart/link/ios/Classes/KalamLinkPlugin.swift",
-    "link/sdks/dart/link/macos/Classes/KalamLinkPlugin.swift"
+    "link/sdks/dart/link/macos/Classes/KalamLinkPlugin.swift",
+    "link/sdks/dart/sync/test/reliability/adapter_checkpoint_test.dart"
    ],
    "matrix_urls": [
     "https://github.com/kalamdb/KalamDB/releases"
@@ -4292,15 +4312,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:21:16Z",
+  "collected_at": "2026-12-21T01:39:12Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-02",
-  "stars": 44,
+  "pushed_at": "2026-12-20",
+  "stars": 46,
   "tree": {
-   "sha": "1cf759da4304aeeba2bfd6e24ee04779753ca084",
-   "etag": "W/\"a69ada4dbf704f5baea9886b4d7d6be6c1a518675a8cbc7bd462f027e0e7e397\"",
+   "sha": "fd6de74417dea972dff891c374e7b135f3a84288",
+   "etag": "W/\"da73c2e02e2552aca4ba1f87c2b46f10d6af52fad381f5150425fe34c6f2154f\"",
    "truncated": false,
-   "path_count": 4683,
+   "path_count": 5216,
    "matched": [
     "Examples/EFDebugTest/EFDebugTest.csproj",
     "Examples/SharpCoreDB.EFCoreCrudDemo/SharpCoreDB.EFCoreCrudDemo.csproj",
@@ -4336,6 +4356,7 @@
     "src/SharpCoreDB/SharpCoreDB.csproj",
     "tests/DiagTest/DiagTest.csproj",
     "tests/SharpCoreDB.Analytics.Tests/SharpCoreDB.Analytics.Tests.csproj",
+    "tests/SharpCoreDB.AotProbe/SharpCoreDB.AotProbe.csproj",
     "tests/SharpCoreDB.Benchmarks/SharpCoreDB.Benchmarks.csproj",
     "tests/SharpCoreDB.CQRS.Tests/SharpCoreDB.CQRS.Tests.csproj",
     "tests/SharpCoreDB.DemoJoinsSubQ/SharpCoreDB.DemoJoinsSubQ.csproj",
@@ -4358,10 +4379,9 @@
     "tools/SharpCoreDB.AotSmoke/SharpCoreDB.AotSmoke.csproj",
     "tools/SharpCoreDB.DebugBenchmark/SharpCoreDB.DebugBenchmark.csproj",
     "tools/SharpCoreDB.Demo/SharpCoreDB.Demo.csproj",
+    "tools/SharpCoreDB.ServerProbe/SharpCoreDB.ServerProbe.csproj",
     "Examples/CQRS/OrderManagement.CqrsDemo/OrderManagement.CqrsDemo.csproj",
     "Examples/Desktop/SharpCoreDB.Examples.TimeSeries/SharpCoreDB.Examples.TimeSeries.csproj",
-    "Examples/EventSourcing/OrderManagement.PersistentDemo/OrderManagement.PersistentDemo.csproj",
-    "Examples/EventSourcing/OrderManagement.Tests/OrderManagement.Tests.csproj",
     "src/SharpCoreDB.Server/Dockerfile",
     ".github/workflows/benchmarks.yml",
     ".github/workflows/ci-net10.yml",
@@ -4370,7 +4390,8 @@
     ".github/workflows/dependency-submission.yml",
     ".github/workflows/docker-publish.yml",
     ".github/workflows/mutation.yml",
-    ".github/workflows/publish.yml"
+    ".github/workflows/publish.yml",
+    ".github/workflows/server-probe-nightly.yml"
    ]
   },
   "files": [
@@ -4394,9 +4415,9 @@
    {
     "path": "Examples/SharpCoreDB.GraphRAG.AIAssistant/SharpCoreDB.GraphRAG.AIAssistant.csproj",
     "kind": "dep",
-    "blob_sha": "c871e2f9d55275d7f766052b376bc0a185e5a9ac",
+    "blob_sha": "e49bd0d1e735ab0a2fbdf6d7eb2abbfdcbc14967",
     "ecosystem": "csproj",
-    "bytes": 1505,
+    "bytes": 1502,
     "names": [
      "Microsoft.Extensions.Configuration",
      "Microsoft.Extensions.Configuration.Json",
@@ -4410,9 +4431,9 @@
    {
     "path": "src/SharpCoreDB.Analytics/SharpCoreDB.Analytics.csproj",
     "kind": "dep",
-    "blob_sha": "2a822aac9fc9095202c5caaf18c4869b9c5a257b",
+    "blob_sha": "cd8e7a02349c9637a189f7f80bedcb541051eee0",
     "ecosystem": "csproj",
-    "bytes": 3733,
+    "bytes": 3726,
     "names": [
      "SharpCoreDB"
     ]
@@ -4420,9 +4441,9 @@
    {
     "path": "src/SharpCoreDB.AppHost/SharpCoreDB.AppHost.csproj",
     "kind": "dep",
-    "blob_sha": "43a1e4d1f455c92591c5658d8adc2989654f0e4e",
+    "blob_sha": "83c849787f71e66dd8c33884c8cd07042556c086",
     "ecosystem": "csproj",
-    "bytes": 1875,
+    "bytes": 1871,
     "names": [
      "Aspire.Hosting.AppHost",
      "KubernetesClient",
@@ -4433,11 +4454,12 @@
    {
     "path": "src/SharpCoreDB.Aspire.Hosting/SharpCoreDB.Aspire.Hosting.csproj",
     "kind": "dep",
-    "blob_sha": "921e065f7f520bfcbcf1f1b5548ecd286087c64d",
+    "blob_sha": "1f70c2c975cfa98fd34927c1b87f27710761b4ea",
     "ecosystem": "csproj",
-    "bytes": 4065,
+    "bytes": 4133,
     "names": [
      "Aspire.Hosting",
+     "Grpc.Tools",
      "MessagePack",
      "Microsoft.SourceLink.GitHub"
     ]
@@ -4445,9 +4467,9 @@
    {
     "path": "src/SharpCoreDB.CQRS/SharpCoreDB.CQRS.csproj",
     "kind": "dep",
-    "blob_sha": "4f5cfa4d77d139c1187b5e63c344fc1a56ff3761",
+    "blob_sha": "389f0840e30a7c58acd78eb3b0b1b4935cbb39b4",
     "ecosystem": "csproj",
-    "bytes": 4336,
+    "bytes": 4326,
     "names": [
      "SharpCoreDB.EventSourcing",
      "Microsoft.Extensions.Hosting.Abstractions",
@@ -4458,9 +4480,9 @@
    {
     "path": "src/SharpCoreDB.Client.Protocol/SharpCoreDB.Client.Protocol.csproj",
     "kind": "dep",
-    "blob_sha": "3bc796de734d7fb651872b916a8db1f8309b640f",
+    "blob_sha": "c1e5b0c57d569a0278377f1c6e43a466e8bb52dd",
     "ecosystem": "csproj",
-    "bytes": 4094,
+    "bytes": 4084,
     "names": [
      "Grpc.Net.Client",
      "Google.Protobuf",
@@ -4472,9 +4494,9 @@
    {
     "path": "src/SharpCoreDB.Client/SharpCoreDB.Client.csproj",
     "kind": "dep",
-    "blob_sha": "9923b726b7cd70d0a5a196e8c05b5baaf52e05cb",
+    "blob_sha": "74c6978423e7e62e0d8fe2fd42de24ab0aaef4e6",
     "ecosystem": "csproj",
-    "bytes": 2232,
+    "bytes": 2230,
     "names": [
      "Grpc.Net.Client",
      "Google.Protobuf",
@@ -4485,9 +4507,9 @@
    {
     "path": "src/SharpCoreDB.Data.Provider/SharpCoreDB.Data.Provider.csproj",
     "kind": "dep",
-    "blob_sha": "856de6162a7625696c8b5aeda3005e163edb6216",
+    "blob_sha": "908a4c17cfbf179dd737ae4d4e8e4a38a8724122",
     "ecosystem": "csproj",
-    "bytes": 5578,
+    "bytes": 5571,
     "names": [
      "SharpCoreDB",
      "SharpCoreDB.Functional"
@@ -4496,9 +4518,9 @@
    {
     "path": "src/SharpCoreDB.Distributed/SharpCoreDB.Distributed.csproj",
     "kind": "dep",
-    "blob_sha": "d675be7f33e83beec4ffaf19b8f413053d24fdbd",
+    "blob_sha": "a6f5b28709cf1555b7074e2cbd1fab94d3bcf9a1",
     "ecosystem": "csproj",
-    "bytes": 4246,
+    "bytes": 4236,
     "names": [
      "SharpCoreDB"
     ]
@@ -4506,9 +4528,9 @@
    {
     "path": "src/SharpCoreDB.EntityFrameworkCore/SharpCoreDB.EntityFrameworkCore.csproj",
     "kind": "dep",
-    "blob_sha": "0a47e32fa4c12e650c999492f4a33525f6134f8d",
+    "blob_sha": "7803bbf586ef037a10b17fee0638d6a77f92cdec",
     "ecosystem": "csproj",
-    "bytes": 5109,
+    "bytes": 5099,
     "names": [
      "Microsoft.EntityFrameworkCore",
      "Microsoft.EntityFrameworkCore.Relational",
@@ -4519,9 +4541,9 @@
    {
     "path": "src/SharpCoreDB.EventSourcing/SharpCoreDB.EventSourcing.csproj",
     "kind": "dep",
-    "blob_sha": "ebd908a884e0374d3ab97c09286e1828bd95b772",
+    "blob_sha": "e7c1b2dcf183751d6f5d51cc263fd68f165e9a0e",
     "ecosystem": "csproj",
-    "bytes": 4177,
+    "bytes": 4159,
     "names": [
      "SharpCoreDB"
     ]
@@ -4529,9 +4551,9 @@
    {
     "path": "src/SharpCoreDB.Extensions/SharpCoreDB.Extensions.csproj",
     "kind": "dep",
-    "blob_sha": "70c8c2deb24889ddb49c67d65a63457f9cdbfab4",
+    "blob_sha": "c9cfba0aab7d581409239340dbb8ea05ea268534",
     "ecosystem": "csproj",
-    "bytes": 9260,
+    "bytes": 9250,
     "names": [
      "Dapper",
      "Microsoft.Extensions.Diagnostics.HealthChecks",
@@ -4552,9 +4574,9 @@
    {
     "path": "src/SharpCoreDB.Functional.Dapper/SharpCoreDB.Functional.Dapper.csproj",
     "kind": "dep",
-    "blob_sha": "6a02b2b13e8c9b2bddac4217f146d4c658139955",
+    "blob_sha": "9198210bab18f9e75cb663b13b5ba86ce63693ff",
     "ecosystem": "csproj",
-    "bytes": 4091,
+    "bytes": 4081,
     "names": [
      "Dapper",
      "SharpCoreDB.Functional",
@@ -4564,9 +4586,9 @@
    {
     "path": "src/SharpCoreDB.Functional.EntityFrameworkCore/SharpCoreDB.Functional.EntityFrameworkCore.csproj",
     "kind": "dep",
-    "blob_sha": "e0d155cb37568fd78395f4e294fd49e0b2cc2302",
+    "blob_sha": "304e9fc1f306d899c1890094d330c9d130bf1b10",
     "ecosystem": "csproj",
-    "bytes": 4202,
+    "bytes": 4192,
     "names": [
      "Microsoft.EntityFrameworkCore",
      "SharpCoreDB.Functional",
@@ -4576,9 +4598,9 @@
    {
     "path": "src/SharpCoreDB.Functional.Linq2DB/SharpCoreDB.Functional.Linq2DB.csproj",
     "kind": "dep",
-    "blob_sha": "66a3a201a6df17152627c6661baa69a82a785441",
+    "blob_sha": "c52484b73d46c12464f6c0b3c5bb4729c2873ef0",
     "ecosystem": "csproj",
-    "bytes": 4945,
+    "bytes": 4935,
     "names": [
      "linq2db",
      "Microsoft.Data.Sqlite.Core",
@@ -4589,9 +4611,9 @@
    {
     "path": "src/SharpCoreDB.Functional/SharpCoreDB.Functional.csproj",
     "kind": "dep",
-    "blob_sha": "6ef921b23236d2f5b23a3fe119088c121972e580",
+    "blob_sha": "1663ee1fb11c422480af00e88917c4f190eb08ba",
     "ecosystem": "csproj",
-    "bytes": 3891,
+    "bytes": 3881,
     "names": [
      "SharpCoreDB"
     ]
@@ -4599,9 +4621,9 @@
    {
     "path": "src/SharpCoreDB.Graph.Advanced/SharpCoreDB.Graph.Advanced.csproj",
     "kind": "dep",
-    "blob_sha": "2443416fddd26a1d72fd6e77046944b57633f70b",
+    "blob_sha": "d9299f65a2781e6d14bacaebea5c16dc8083ef51",
     "ecosystem": "csproj",
-    "bytes": 2888,
+    "bytes": 2886,
     "names": [
      "SharpCoreDB",
      "SharpCoreDB.Graph",
@@ -4611,9 +4633,9 @@
    {
     "path": "src/SharpCoreDB.Graph/SharpCoreDB.Graph.csproj",
     "kind": "dep",
-    "blob_sha": "2297f8c08bf0480edf841ff18aefb05c7c5d47bf",
+    "blob_sha": "eb2e299305a332f9e9629379e630c3e6074312b8",
     "ecosystem": "csproj",
-    "bytes": 4113,
+    "bytes": 4103,
     "names": [
      "SharpCoreDB"
     ]
@@ -4621,16 +4643,16 @@
    {
     "path": "src/SharpCoreDB.HybridSearch/SharpCoreDB.HybridSearch.csproj",
     "kind": "dep",
-    "blob_sha": "16f472a55ebe7dfe7b82e4aedc0d0a5f28de04e6",
+    "blob_sha": "fb64c0ce14c550bcedd47a732418120bdeb3f5e3",
     "ecosystem": "csproj",
-    "bytes": 3460
+    "bytes": 3450
    },
    {
     "path": "src/SharpCoreDB.Identity/SharpCoreDB.Identity.csproj",
     "kind": "dep",
-    "blob_sha": "5bbbc17b84ea21f41ad5fd85421535b8956585b4",
+    "blob_sha": "ba47d35ff62cf372acff865b720e3588e475a8d2",
     "ecosystem": "csproj",
-    "bytes": 1726,
+    "bytes": 1724,
     "names": [
      "Microsoft.Extensions.Logging.Abstractions",
      "SharpCoreDB"
@@ -4639,9 +4661,9 @@
    {
     "path": "src/SharpCoreDB.Projections/SharpCoreDB.Projections.csproj",
     "kind": "dep",
-    "blob_sha": "5425ceff6da88d14d3eedd77a0f7a26d814519d1",
+    "blob_sha": "44a24fa54f948f51730a39eb16194f1246a37e4d",
     "ecosystem": "csproj",
-    "bytes": 4251,
+    "bytes": 4241,
     "names": [
      "SharpCoreDB.EventSourcing",
      "Microsoft.Extensions.DependencyInjection.Abstractions",
@@ -4651,9 +4673,9 @@
    {
     "path": "src/SharpCoreDB.Provider.Sync/SharpCoreDB.Provider.Sync.csproj",
     "kind": "dep",
-    "blob_sha": "bb1c2f3b3ed267f3cbaada214cfd38a8dcc52ee8",
+    "blob_sha": "eb0425759fa07d5253f65ed1420d24980dddd8d2",
     "ecosystem": "csproj",
-    "bytes": 3484,
+    "bytes": 3482,
     "names": [
      "Dotmim.Sync.Core",
      "SharpCoreDB",
@@ -4667,9 +4689,9 @@
    {
     "path": "src/SharpCoreDB.Provider.YesSql/SharpCoreDB.Provider.YesSql.csproj",
     "kind": "dep",
-    "blob_sha": "6adc2af352c3f74bee3920848a2e4c832aef6245",
+    "blob_sha": "0d9c5c1a4f80028cff911a8c073117414c7cb867",
     "ecosystem": "csproj",
-    "bytes": 10763,
+    "bytes": 10756,
     "names": [
      "YesSql.Core",
      "YesSql.Provider.Sqlite",
@@ -4683,19 +4705,18 @@
    {
     "path": "src/SharpCoreDB.Search/SharpCoreDB.Search.csproj",
     "kind": "dep",
-    "blob_sha": "c1259b8756f531899d3753c9390e23bfa8b03d79",
+    "blob_sha": "b677c114c162f0049c3f4503d3af7a998fe4cb66",
     "ecosystem": "csproj",
-    "bytes": 3380
+    "bytes": 3370
    },
    {
     "path": "src/SharpCoreDB.Serilog.Sinks/SharpCoreDB.Serilog.Sinks.csproj",
     "kind": "dep",
-    "blob_sha": "602697d3faf1d9b5fc33a4d932f8a5c3dbe00d27",
+    "blob_sha": "7a82691b8f9d162b7ec0e11c63b821c7114f2cb1",
     "ecosystem": "csproj",
-    "bytes": 4408,
+    "bytes": 4335,
     "names": [
      "Serilog",
-     "Serilog.Sinks.PeriodicBatching",
      "Microsoft.Extensions.DependencyInjection",
      "SharpCoreDB"
     ]
@@ -4703,9 +4724,9 @@
    {
     "path": "src/SharpCoreDB.Server.Core/SharpCoreDB.Server.Core.csproj",
     "kind": "dep",
-    "blob_sha": "560449dbd2954775e7704d4ec81dded39f23fd33",
+    "blob_sha": "be79d38367fdde311ab36cd97e227d8b582579cf",
     "ecosystem": "csproj",
-    "bytes": 4218,
+    "bytes": 4311,
     "names": [
      "Grpc.Core.Api",
      "Microsoft.IdentityModel.Tokens",
@@ -4715,9 +4736,9 @@
    {
     "path": "src/SharpCoreDB.Server.Protocol/SharpCoreDB.Server.Protocol.csproj",
     "kind": "dep",
-    "blob_sha": "0689f4137d95baf6c5fa8f27261cd5344e86de52",
+    "blob_sha": "b7012ec29c85d8eb06183eeb777bde41300f36db",
     "ecosystem": "csproj",
-    "bytes": 3977,
+    "bytes": 3967,
     "names": [
      "Grpc.Core.Api",
      "Grpc.Tools",
@@ -4727,9 +4748,9 @@
    {
     "path": "src/SharpCoreDB.Server/SharpCoreDB.Server.csproj",
     "kind": "dep",
-    "blob_sha": "64ea737f3cbe40ee2526a5d7fa26f0d3e8603bbf",
+    "blob_sha": "2adf2cbba67aef4834bc0fb9aabee53102245396",
     "ecosystem": "csproj",
-    "bytes": 2491,
+    "bytes": 2489,
     "names": [
      "Grpc.AspNetCore",
      "Grpc.AspNetCore.Server.Reflection",
@@ -4745,9 +4766,9 @@
    {
     "path": "src/SharpCoreDB.VectorSearch/SharpCoreDB.VectorSearch.csproj",
     "kind": "dep",
-    "blob_sha": "31f694948914e861678207905daa9aa051533862",
+    "blob_sha": "2a3324c74c701fe4903aa69fd8a140829c149c6f",
     "ecosystem": "csproj",
-    "bytes": 4159,
+    "bytes": 4157,
     "names": [
      "SharpCoreDB"
     ]
@@ -4755,9 +4776,9 @@
    {
     "path": "src/SharpCoreDB/SharpCoreDB.csproj",
     "kind": "dep",
-    "blob_sha": "c3ffe7a5549d04b16fd2b3e612cacce97795d4d9",
+    "blob_sha": "f502889618e79711fd6516c2eeaf08034f655b44",
     "ecosystem": "csproj",
-    "bytes": 11402,
+    "bytes": 12931,
     "names": [
      "Microsoft.Extensions.DependencyInjection",
      "Microsoft.Extensions.ObjectPool",
@@ -4789,11 +4810,18 @@
     ]
    },
    {
+    "path": "tests/SharpCoreDB.AotProbe/SharpCoreDB.AotProbe.csproj",
+    "kind": "dep",
+    "blob_sha": "5e641ebd3a633f9a68386bb1e31fffba4745b820",
+    "ecosystem": "csproj",
+    "bytes": 1035
+   },
+   {
     "path": "tests/SharpCoreDB.Benchmarks/SharpCoreDB.Benchmarks.csproj",
     "kind": "dep",
-    "blob_sha": "8a39d9cc8d8c3bd5f302dea5934b018771bb757a",
+    "blob_sha": "173532180a18474fc60a555e70e1446f2d4e81b1",
     "ecosystem": "csproj",
-    "bytes": 2538,
+    "bytes": 2535,
     "names": [
      "BenchmarkDotNet",
      "BenchmarkDotNet.Diagnostics.Windows",
@@ -4810,9 +4838,9 @@
    {
     "path": "tests/SharpCoreDB.CQRS.Tests/SharpCoreDB.CQRS.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "6724e2db4711c7eea9f4293532c4a66f93d54092",
+    "blob_sha": "c1915323d0d3e31fc211254521cfc405e65a7a57",
     "ecosystem": "csproj",
-    "bytes": 1094,
+    "bytes": 1091,
     "names": [
      "Microsoft.NET.Test.Sdk",
      "xunit.v3",
@@ -4831,9 +4859,9 @@
    {
     "path": "tests/SharpCoreDB.EntityFrameworkCore.Tests/SharpCoreDB.EntityFrameworkCore.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "c40dded6a63c5950d8a9793795dfe24167ae9a95",
+    "blob_sha": "a3a7d1fc9a7ac9b7beb1bf3cbae8f576b416d1cf",
     "ecosystem": "csproj",
-    "bytes": 1848,
+    "bytes": 1845,
     "names": [
      "coverlet.collector",
      "Microsoft.Extensions.DependencyInjection",
@@ -4847,9 +4875,9 @@
    {
     "path": "tests/SharpCoreDB.EventSourcing.Tests/SharpCoreDB.EventSourcing.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "9438e77080bf90d11f2b4b0cfcaf2ff8007787b9",
+    "blob_sha": "8ecda35e1931387ee782958e8d134f1f323906b0",
     "ecosystem": "csproj",
-    "bytes": 1167,
+    "bytes": 1164,
     "names": [
      "Microsoft.NET.Test.Sdk",
      "xunit.v3",
@@ -4859,9 +4887,9 @@
    {
     "path": "tests/SharpCoreDB.Functional.Dapper.Tests/SharpCoreDB.Functional.Dapper.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "d8f4f956bc6fbce784fdd22c9bd603d98a102761",
+    "blob_sha": "f7afdc7e3014ac047af321aecd8fa7202ae8a576",
     "ecosystem": "csproj",
-    "bytes": 1132,
+    "bytes": 1129,
     "names": [
      "Microsoft.Extensions.DependencyInjection",
      "Microsoft.NET.Test.Sdk",
@@ -4872,9 +4900,9 @@
    {
     "path": "tests/SharpCoreDB.Functional.EntityFrameworkCore.Tests/SharpCoreDB.Functional.EntityFrameworkCore.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "bfbd42ec8fa1aedf31cc3ec1b9ee796a1e2abe5f",
+    "blob_sha": "d0744195a04479720b122ac315c22e364dd911c5",
     "ecosystem": "csproj",
-    "bytes": 982,
+    "bytes": 979,
     "names": [
      "Microsoft.EntityFrameworkCore.InMemory",
      "Microsoft.NET.Test.Sdk",
@@ -4885,9 +4913,9 @@
    {
     "path": "tests/SharpCoreDB.Functional.Linq2DB.Tests/SharpCoreDB.Functional.Linq2DB.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "7b2df7632f1382345d2aa47ded129e6635bc9f5e",
+    "blob_sha": "be1936847cac12444489ddbb3070d4d64454af32",
     "ecosystem": "csproj",
-    "bytes": 1233,
+    "bytes": 1230,
     "names": [
      "coverlet.collector",
      "FluentAssertions",
@@ -4902,9 +4930,9 @@
    {
     "path": "tests/SharpCoreDB.Functional.Tests/SharpCoreDB.Functional.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "48858e6d7814377635381d93c5c981a20e7a070a",
+    "blob_sha": "5b39a0aff1ece0cc2167edff066f7bee5c7bba91",
     "ecosystem": "csproj",
-    "bytes": 1055,
+    "bytes": 1052,
     "names": [
      "Microsoft.Extensions.DependencyInjection",
      "Microsoft.NET.Test.Sdk",
@@ -4915,9 +4943,9 @@
    {
     "path": "tests/SharpCoreDB.Graph.Advanced.Tests/SharpCoreDB.Graph.Advanced.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "4c6d1a0e75d76a6ec64efddd10567f0cd10c8725",
+    "blob_sha": "20d230e3de23c4bb4bc2281741aca2f471cb5d5e",
     "ecosystem": "csproj",
-    "bytes": 1226,
+    "bytes": 1223,
     "names": [
      "Microsoft.NET.Test.Sdk",
      "xunit.v3",
@@ -4928,9 +4956,9 @@
    {
     "path": "tests/SharpCoreDB.HybridSearch.Tests/SharpCoreDB.HybridSearch.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "118d07482ca120e8d0326c5e18ed9f3a9cde3ba3",
+    "blob_sha": "58a3ec6fb5aed1c0aea2754b6d0d2e970d320e28",
     "ecosystem": "csproj",
-    "bytes": 871,
+    "bytes": 868,
     "names": [
      "Microsoft.NET.Test.Sdk",
      "xunit.v3",
@@ -4940,9 +4968,9 @@
    {
     "path": "tests/SharpCoreDB.Identity.Tests/SharpCoreDB.Identity.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "191478edfefb9a4be2854347965dcb832a5d09ec",
+    "blob_sha": "019052ece6a84b71395f1ea0c548a18d650df5e5",
     "ecosystem": "csproj",
-    "bytes": 1496,
+    "bytes": 1493,
     "names": [
      "coverlet.collector",
      "Microsoft.Extensions.DependencyInjection",
@@ -4954,9 +4982,9 @@
    {
     "path": "tests/SharpCoreDB.Profiling/SharpCoreDB.Profiling.csproj",
     "kind": "dep",
-    "blob_sha": "90c984dc2ce60d9c4c5b794130fcfd03e85419f2",
+    "blob_sha": "769b8fe4a09eed0a54ac856b4853583fdf4b1a35",
     "ecosystem": "csproj",
-    "bytes": 1520,
+    "bytes": 1517,
     "names": [
      "Microsoft.Extensions.DependencyInjection"
     ]
@@ -4964,9 +4992,9 @@
    {
     "path": "tests/SharpCoreDB.Projections.Tests/SharpCoreDB.Projections.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "c50908560170b0952f750869348f1f7e249c5110",
+    "blob_sha": "3d2f86395f0430cb15c5e8e472d625b314dbbbcc",
     "ecosystem": "csproj",
-    "bytes": 1108,
+    "bytes": 1105,
     "names": [
      "Microsoft.NET.Test.Sdk",
      "xunit.v3",
@@ -4978,9 +5006,9 @@
    {
     "path": "tests/SharpCoreDB.Provider.Sync.Tests/SharpCoreDB.Provider.Sync.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "1ea878af9253fb25e9a0c9cb81d635cb78679aaf",
+    "blob_sha": "dacf714321113188f95f1fb80fd5ad063549b8ec",
     "ecosystem": "csproj",
-    "bytes": 2862,
+    "bytes": 2859,
     "names": [
      "Microsoft.NET.Test.Sdk",
      "xunit.v3",
@@ -4999,9 +5027,9 @@
    {
     "path": "tests/SharpCoreDB.Search.Tests/SharpCoreDB.Search.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "8f6499b48330fbabd6a714186b8500b775b6a416",
+    "blob_sha": "36e5a9f33aa36424be0b14b82a05a60533934f81",
     "ecosystem": "csproj",
-    "bytes": 1155,
+    "bytes": 1152,
     "names": [
      "coverlet.collector",
      "Microsoft.NET.Test.Sdk",
@@ -5013,23 +5041,25 @@
    {
     "path": "tests/SharpCoreDB.Server.IntegrationTests/SharpCoreDB.Server.IntegrationTests.csproj",
     "kind": "dep",
-    "blob_sha": "1f83ea3a573a270dbf528d6f594a4e7b8943df7b",
+    "blob_sha": "61775b88c38d5c6b21dc025ca4a503ed5e2e5909",
     "ecosystem": "csproj",
-    "bytes": 1381,
+    "bytes": 2180,
     "names": [
      "Microsoft.NET.Test.Sdk",
      "xunit.v3",
      "xunit.runner.visualstudio",
      "coverlet.collector",
-     "Grpc.AspNetCore"
+     "Grpc.AspNetCore",
+     "MessagePack",
+     "Npgsql"
     ]
    },
    {
     "path": "tests/SharpCoreDB.Tests/SharpCoreDB.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "f916ff65b812c61bcccbce63181c591f2bd005dd",
+    "blob_sha": "26ebf9fd564f5c15963756fa972f8a212f3e14e0",
     "ecosystem": "csproj",
-    "bytes": 3448,
+    "bytes": 3547,
     "names": [
      "coverlet.collector",
      "FluentMigrator",
@@ -5047,9 +5077,9 @@
    {
     "path": "tests/SharpCoreDB.VectorSearch.Tests/SharpCoreDB.VectorSearch.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "790fa5397c7c1b3cfbebd8e1e5b097f0186ae9c5",
+    "blob_sha": "0b887f97f1e13345adb49b0c0f7df5110b15ae6e",
     "ecosystem": "csproj",
-    "bytes": 1502,
+    "bytes": 1499,
     "names": [
      "coverlet.collector",
      "Microsoft.NET.Test.Sdk",
@@ -5061,16 +5091,16 @@
    {
     "path": "tools/SharpCoreDB.AotSmoke/SharpCoreDB.AotSmoke.csproj",
     "kind": "dep",
-    "blob_sha": "c6dc3f21e9ec50f0f346593f32243761ed4249a8",
+    "blob_sha": "5de61ecb817fc45d89c5ba778244411f33685026",
     "ecosystem": "csproj",
-    "bytes": 553
+    "bytes": 550
    },
    {
     "path": "tools/SharpCoreDB.DebugBenchmark/SharpCoreDB.DebugBenchmark.csproj",
     "kind": "dep",
-    "blob_sha": "e7b0bb98bfa8a85c9b375a1bacf56e67354f7d26",
+    "blob_sha": "d02d50acb77caace534ff58749b85475d5d2d492",
     "ecosystem": "csproj",
-    "bytes": 1764,
+    "bytes": 1761,
     "names": [
      "Microsoft.Data.Sqlite",
      "LiteDB",
@@ -5081,9 +5111,9 @@
    {
     "path": "tools/SharpCoreDB.Demo/SharpCoreDB.Demo.csproj",
     "kind": "dep",
-    "blob_sha": "7ad2f2fae09222304dc6c5a4b9d7c29dd0b43944",
+    "blob_sha": "0b0c83262d938e604710168eff9960967365aa1d",
     "ecosystem": "csproj",
-    "bytes": 1507,
+    "bytes": 1504,
     "names": [
      "Serilog",
      "Serilog.Sinks.Console",
@@ -5091,11 +5121,18 @@
     ]
    },
    {
+    "path": "tools/SharpCoreDB.ServerProbe/SharpCoreDB.ServerProbe.csproj",
+    "kind": "dep",
+    "blob_sha": "4cd1c7cb8acde5dbcee7720eb8991017b77d2389",
+    "ecosystem": "csproj",
+    "bytes": 547
+   },
+   {
     "path": "Examples/CQRS/OrderManagement.CqrsDemo/OrderManagement.CqrsDemo.csproj",
     "kind": "dep",
-    "blob_sha": "9d8f4a8532ca10bc4a5c2f8bd79b30dbc198b7f1",
+    "blob_sha": "c82c3c151ceb27f6773bc439662fc8ee5735eff2",
     "ecosystem": "csproj",
-    "bytes": 1069,
+    "bytes": 1066,
     "names": [
      "SharpCoreDB.CQRS",
      "SharpDispatch"
@@ -5104,9 +5141,9 @@
    {
     "path": "Examples/Desktop/SharpCoreDB.Examples.TimeSeries/SharpCoreDB.Examples.TimeSeries.csproj",
     "kind": "dep",
-    "blob_sha": "8b43f3fd46d44c55bf3954bedc0ea66607b84af6",
+    "blob_sha": "3361b202c33bd40863552ac6c472a3977da4e9ea",
     "ecosystem": "csproj",
-    "bytes": 1290,
+    "bytes": 1287,
     "names": [
      "SharpCoreDB",
      "SharpCoreDB.Serilog.Sinks",
@@ -5116,34 +5153,10 @@
     ]
    },
    {
-    "path": "Examples/EventSourcing/OrderManagement.PersistentDemo/OrderManagement.PersistentDemo.csproj",
-    "kind": "dep",
-    "blob_sha": "8f698119d24db57cb06cce379990b9d98def4297",
-    "ecosystem": "csproj",
-    "bytes": 1333,
-    "names": [
-     "SharpCoreDB.EventSourcing",
-     "SharpCoreDB"
-    ]
-   },
-   {
-    "path": "Examples/EventSourcing/OrderManagement.Tests/OrderManagement.Tests.csproj",
-    "kind": "dep",
-    "blob_sha": "eb985e4b13de5f44be07ccfb2aacc2f3fa21d74e",
-    "ecosystem": "csproj",
-    "bytes": 1627,
-    "names": [
-     "Microsoft.NET.Test.Sdk",
-     "xunit.v3",
-     "xunit.runner.visualstudio",
-     "SharpCoreDB.EventSourcing"
-    ]
-   },
-   {
     "path": "src/SharpCoreDB.Server/Dockerfile",
     "kind": "image",
-    "blob_sha": "381a39173cbff2b019159e16a0a9457f87c954e4",
-    "bytes": 3977,
+    "blob_sha": "ad9c939e6a43b06dd841902cca87c74d899931a1",
+    "bytes": 6440,
     "images": [
      "mcr.microsoft.com/dotnet/sdk:11.0",
      "mcr.microsoft.com/dotnet/aspnet:11.0"
@@ -5152,8 +5165,8 @@
    {
     "path": ".github/workflows/benchmarks.yml",
     "kind": "ci",
-    "blob_sha": "fd8488989739af37bbc0303fac71f1a128a0e3a7",
-    "bytes": 3123
+    "blob_sha": "2f2920d4cf202a00f69313405ca91790f532c2db",
+    "bytes": 3115
    },
    {
     "path": ".github/workflows/ci-net10.yml",
@@ -5164,8 +5177,8 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "3fbb46395f3976a3a075f6a6909bbd64c0606331",
-    "bytes": 13367
+    "blob_sha": "5638351399f38425888ceadecdfb8a94ceec1c45",
+    "bytes": 14828
    },
    {
     "path": ".github/workflows/compatibility-smoke.yml",
@@ -5182,8 +5195,11 @@
    {
     "path": ".github/workflows/docker-publish.yml",
     "kind": "ci",
-    "blob_sha": "05fddd3120d64dfec8c5ed9f39f405cec43c0412",
-    "bytes": 2558
+    "blob_sha": "a9635ec5668ef15ed6bbddb3bafa18dec857f33e",
+    "bytes": 12877,
+    "images": [
+     "${{"
+    ]
    },
    {
     "path": ".github/workflows/mutation.yml",
@@ -5196,6 +5212,15 @@
     "kind": "ci",
     "blob_sha": "a8ee7020b687a858d78b714a0e63b0fd7d110a48",
     "bytes": 11663
+   },
+   {
+    "path": ".github/workflows/server-probe-nightly.yml",
+    "kind": "ci",
+    "blob_sha": "3b54b8879122d080ca79cf2a64791c3ae1a40b71",
+    "bytes": 4331,
+    "images": [
+     "description:"
+    ]
    }
   ],
   "clues": {
@@ -5207,22 +5232,23 @@
     "docs/scdb/README_INDEX.md"
    ],
    "docs_matrix": [
+    "docs/DATABASE_FILES.md",
     "docs/FEATURE_MATRIX.md",
     "docs/efcore-provider/Guid-Navigation-Support.md",
     "docs/manual/database.md",
-    "docs/server/SYSTEM_DATABASES_SECURITY.md"
+    "docs/server/GRPC_CAPABILITY_MATRIX.md"
    ],
    "paths": [
     "src/SharpCoreDB.Data.Provider/SharpCoreDBDataAdapter.cs",
     "tests/SharpCoreDB.Tests/PageBasedAdapterTests.cs",
     "tests/SharpCoreDB.Tests/SqlDialectTests.cs",
-    ".github/issue-drafts/admin-console-v1.7.0/09-odbc-jdbc-driver-strategy-feasibility.md",
     "src/SharpCoreDB.EntityFrameworkCore/Query/SharpCoreDBEvaluatableExpressionFilterPlugin.cs",
     "src/SharpCoreDB.EntityFrameworkCore/Query/SharpCoreDBMemberTranslatorPlugin.cs",
     "src/SharpCoreDB.EntityFrameworkCore/Query/SharpCoreDBMethodCallTranslatorPlugin.cs",
     "src/SharpCoreDB.Provider.Sync/Adapters/SharpCoreDBObjectNames.cs",
     "src/SharpCoreDB.Provider.Sync/Adapters/SharpCoreDBSyncAdapter.cs",
     "src/SharpCoreDB/Services/SqlDialect.cs",
+    "tests/SharpCoreDB.Tests/Security/CryptoAgilityAeadAdapterTests.cs",
     "src/SharpCoreDB/Storage/Scdb/ColumnarAdapter.cs",
     "src/SharpCoreDB/Storage/Scdb/PageBasedAdapter.cs"
    ]
@@ -6143,13 +6169,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-22T00:53:50Z",
+  "collected_at": "2026-12-21T02:39:36Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-21",
+  "pushed_at": "2026-12-19",
   "stars": 10,
   "tree": {
    "sha": "d62e2ebee325fef00e97785c790f9bbee5b255a0",
-   "etag": "W/\"2815cc2ad20e2386d31fbb009d5b28f5b5e85223ed0e43468a31ea2397d5d88d\"",
+   "etag": "W/\"b12c9e5d6907ea9ebe44ebdedff59ce98499ae28ae0e93bef8c78cab3143c3f7\"",
    "truncated": false,
    "path_count": 187,
    "matched": [
@@ -9926,19 +9952,28 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:44:52Z",
+  "collected_at": "2026-12-21T01:39:36Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-30",
+  "pushed_at": "2026-12-10",
   "stars": 45,
   "tree": {
-   "sha": "172fff9ab2ca211f995517ce09ec7ce3517df4f8",
-   "etag": "W/\"d77f2afa1040ea06c8f2657a2896488bb1ae0234d30ca87d3c7364d201c923d3\"",
+   "sha": "e00b4f65748a1f05aa8d2e3c9d5229c344a57de0",
+   "etag": "W/\"bb297ac02edaac57ecaf83176355f93e38e03bcc645e8a8b7bd033b0c8066ba2\"",
    "truncated": false,
-   "path_count": 923,
+   "path_count": 1333,
    "matched": [
     "KillerNotes.csproj",
+    "Android/KillerNotes.Android.csproj",
+    "Engine/KillerNotes.Engine.csproj",
     "KillerNotes.Cli/KillerNotes.Cli.csproj",
+    "KillerNotes.Engine.Tests/KillerNotes.Engine.Tests.csproj",
+    "KillerNotes.Linux.Tests/KillerNotes.Linux.Tests.csproj",
+    "KillerNotes.Screens.Tests/KillerNotes.Screens.Tests.csproj",
+    "KillerNotes.Surface.Tests/KillerNotes.Surface.Tests.csproj",
     "KillerNotes.Tests/KillerNotes.Tests.csproj",
+    "Linux/KillerNotes.Linux.csproj",
+    "Screens/KillerNotes.Screens.csproj",
+    "Surface/KillerNotes.Surface.csproj",
     ".github/workflows/chocolatey-release.yml",
     ".github/workflows/pr-build-test.yml",
     ".github/workflows/release-sync.yml",
@@ -9949,9 +9984,9 @@
    {
     "path": "KillerNotes.csproj",
     "kind": "dep",
-    "blob_sha": "a05eb6d42237d6d5315a69223c22a487a6a30c05",
+    "blob_sha": "3b30b3bf51f7d9a50018a267ac8bcf6f9d857335",
     "ecosystem": "csproj",
-    "bytes": 10130,
+    "bytes": 11999,
     "names": [
      "Costura.Fody",
      "Fody",
@@ -9965,6 +10000,32 @@
     ]
    },
    {
+    "path": "Android/KillerNotes.Android.csproj",
+    "kind": "dep",
+    "blob_sha": "ee9ccfe1cbf6db6dc930ede818e9f86517c86f2b",
+    "ecosystem": "csproj",
+    "bytes": 5492,
+    "names": [
+     "Avalonia",
+     "Avalonia.Android",
+     "Avalonia.Themes.Simple",
+     "SQLitePCLRaw.lib.e_sqlcipher.android"
+    ]
+   },
+   {
+    "path": "Engine/KillerNotes.Engine.csproj",
+    "kind": "dep",
+    "blob_sha": "81bab67df1ea227fc7bbc099cc4782ec00adab88",
+    "ecosystem": "csproj",
+    "bytes": 3337,
+    "names": [
+     "Microsoft.Data.Sqlite.Core",
+     "SQLitePCLRaw.provider.e_sqlcipher",
+     "PolySharp",
+     "Microsoft.NETFramework.ReferenceAssemblies"
+    ]
+   },
+   {
     "path": "KillerNotes.Cli/KillerNotes.Cli.csproj",
     "kind": "dep",
     "blob_sha": "eee8b8d446b7f2ed5f8df9f9eff4f627b7f9ad41",
@@ -9972,15 +10033,110 @@
     "bytes": 494
    },
    {
+    "path": "KillerNotes.Engine.Tests/KillerNotes.Engine.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "34610f7f8bcf1f02c559d012f60100a87c579262",
+    "ecosystem": "csproj",
+    "bytes": 2020,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "xunit",
+     "xunit.runner.visualstudio",
+     "Microsoft.NETFramework.ReferenceAssemblies"
+    ]
+   },
+   {
+    "path": "KillerNotes.Linux.Tests/KillerNotes.Linux.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "db7f3c4f003c281f363dce4b7efa68e0c940b3d8",
+    "ecosystem": "csproj",
+    "bytes": 1566,
+    "names": [
+     "Avalonia.Headless",
+     "Microsoft.NET.Test.Sdk",
+     "xunit",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "KillerNotes.Screens.Tests/KillerNotes.Screens.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "287a043c09920f8c31828189ac10c2d508cd84e1",
+    "ecosystem": "csproj",
+    "bytes": 2422,
+    "names": [
+     "Avalonia.Fonts.Inter",
+     "Avalonia.Headless",
+     "Avalonia.Skia",
+     "Microsoft.NET.Test.Sdk",
+     "xunit",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "KillerNotes.Surface.Tests/KillerNotes.Surface.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "76d1d2b632f795f5a3e06199200bf29a9e3b2a9e",
+    "ecosystem": "csproj",
+    "bytes": 1451,
+    "names": [
+     "Avalonia.Fonts.Inter",
+     "Avalonia.Headless",
+     "Avalonia.Skia",
+     "Avalonia.Themes.Simple",
+     "Microsoft.NET.Test.Sdk",
+     "xunit",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
     "path": "KillerNotes.Tests/KillerNotes.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "d41f55ad973f65aca9bbad8dd312b7dfeb39e94c",
+    "blob_sha": "e16706df826ea56fb70ef8e6ed412ef1dfb15c11",
     "ecosystem": "csproj",
-    "bytes": 937,
+    "bytes": 987,
     "names": [
      "Microsoft.NET.Test.Sdk",
      "xunit",
      "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Linux/KillerNotes.Linux.csproj",
+    "kind": "dep",
+    "blob_sha": "0f05e97f1b119745eaf19abe812ac36dc39d7875",
+    "ecosystem": "csproj",
+    "bytes": 8944,
+    "names": [
+     "Avalonia",
+     "Avalonia.Desktop",
+     "Avalonia.X11",
+     "Avalonia.Wayland",
+     "Avalonia.Themes.Simple",
+     "Avalonia.Controls.DataGrid",
+     "Markdig"
+    ]
+   },
+   {
+    "path": "Screens/KillerNotes.Screens.csproj",
+    "kind": "dep",
+    "blob_sha": "a2355c6c5e01876ba551b3118f0e3a30f933c965",
+    "ecosystem": "csproj",
+    "bytes": 3607,
+    "names": [
+     "Avalonia",
+     "Avalonia.Themes.Simple",
+     "Markdig"
+    ]
+   },
+   {
+    "path": "Surface/KillerNotes.Surface.csproj",
+    "kind": "dep",
+    "blob_sha": "76fb0a58e541a7ce415f0ffa74168621c59a88ad",
+    "ecosystem": "csproj",
+    "bytes": 1241,
+    "names": [
+     "Avalonia"
     ]
    },
    {
@@ -10225,15 +10381,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-19T04:51:58Z",
+  "collected_at": "2026-12-21T01:53:51Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-17",
-  "stars": 31,
+  "pushed_at": "2026-12-20",
+  "stars": 30,
   "tree": {
-   "sha": "1493dc2f92e96d6a8442b2304edabcd62b0865b5",
-   "etag": "W/\"efb72ceec67444118495fe40d19b2b827c3831ad66d112dd13ceb78d60e1ac7f\"",
+   "sha": "9f6f6588ec59883dd45db9031be4387d1d5f2cf6",
+   "etag": "W/\"c180519748d9463474bfb3ddc03b322c34a3db53c3352502e4fba2c0bc48f8d2\"",
    "truncated": false,
-   "path_count": 932,
+   "path_count": 934,
    "matched": [
     "Cargo.toml",
     "crates/cli/Cargo.toml",
@@ -10254,8 +10410,8 @@
     ".github/workflows/cargo-test.yaml",
     ".github/workflows/check-format.yaml",
     ".github/workflows/create-release.yaml",
-    ".github/workflows/e2e-tests.yaml",
     ".github/workflows/nix-check.yaml",
+    ".github/workflows/public-postgres-smoke.yaml",
     ".github/workflows/schema-definitions.yaml",
     ".github/workflows/ship.yaml",
     ".github/workflows/tag-release.yaml",
@@ -10266,9 +10422,9 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "fa3daaa435ddeb57400ef90615a4d9b8781270cf",
+    "blob_sha": "da47fd05b39e86123de6a465bd79c1520bd37005",
     "ecosystem": "cargo",
-    "bytes": 1662
+    "bytes": 1764
    },
    {
     "path": "crates/cli/Cargo.toml",
@@ -10293,9 +10449,9 @@
    {
     "path": "crates/configuration/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "791734bdfba5f3ae815e54e0d62deff0bd006d7d",
+    "blob_sha": "55ba48c1b4e2b7097c329ce0a81df16571fe0f79",
     "ecosystem": "cargo",
-    "bytes": 917,
+    "bytes": 938,
     "names": [
      "ndc-models",
      "query-engine-metadata",
@@ -10319,9 +10475,9 @@
    {
     "path": "crates/connectors/ndc-postgres/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "5790c205ba82c0aa79ff57433f68a03a18605c3a",
+    "blob_sha": "e093fde2db80894780fb8c251e7597f0b6508bbd",
     "ecosystem": "cargo",
-    "bytes": 1090,
+    "bytes": 1109,
     "names": [
      "ndc-postgres-configuration",
      "query-engine-execution",
@@ -10356,9 +10512,9 @@
    {
     "path": "crates/query-engine/execution/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "fe1bbaabc924413a987c8eadbcca0f800ddcd624",
+    "blob_sha": "c932e047dd92eab3d834250e595f9c66804867af",
     "ecosystem": "cargo",
-    "bytes": 520,
+    "bytes": 539,
     "names": [
      "query-engine-sql",
      "ndc-models",
@@ -10385,9 +10541,9 @@
    {
     "path": "crates/query-engine/sql/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "7abc9e84eb734cc8a553840cb464a57e7d4b2ecf",
+    "blob_sha": "21772bc2b0622a465395dd3e0654e68561133803",
     "ecosystem": "cargo",
-    "bytes": 326,
+    "bytes": 328,
     "names": [
      "ndc-models",
      "schemars",
@@ -10444,9 +10600,9 @@
    {
     "path": "crates/tests/tests-common/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "8e12ec15abb4b97732fa5b74568f20fcfdccc0a4",
+    "blob_sha": "de58e94e41d1877b27f21fa968db3822558fc30f",
     "ecosystem": "cargo",
-    "bytes": 965,
+    "bytes": 988,
     "names": [
      "ndc-postgres",
      "ndc-postgres-configuration",
@@ -10526,16 +10682,16 @@
     "bytes": 736
    },
    {
-    "path": ".github/workflows/e2e-tests.yaml",
-    "kind": "ci",
-    "blob_sha": "c62b85ed6444ad597ad41657805ccd6c4d233a8c",
-    "bytes": 2620
-   },
-   {
     "path": ".github/workflows/nix-check.yaml",
     "kind": "ci",
     "blob_sha": "18aaea3356ed27dadeb5d7456ff6ed5fc07db433",
     "bytes": 1452
+   },
+   {
+    "path": ".github/workflows/public-postgres-smoke.yaml",
+    "kind": "ci",
+    "blob_sha": "a59985f73115fb32f3981c221b87e1ed0ac2843d",
+    "bytes": 864
    },
    {
     "path": ".github/workflows/schema-definitions.yaml",
@@ -11583,13 +11739,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:16:29Z",
+  "collected_at": "2026-12-21T01:55:12Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
-  "stars": 27,
+  "pushed_at": "2026-12-08",
+  "stars": 29,
   "tree": {
    "sha": "33f8b3859b424a35acfb1cd2d8aabfa55774576f",
-   "etag": "W/\"2b8fe62b699de3864d5a4c946ed8a75f332d967d308137a39bbb5a7a0339b54c\"",
+   "etag": "W/\"a69b6a6a815977207a86d1ccc20e1ad6e1ecbbf59251b3f666b8f7f1b77c8493\"",
    "truncated": false,
    "path_count": 1949,
    "matched": [
@@ -12549,15 +12705,16 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T08:40:00Z",
+  "caps_v": 2,
+  "collected_at": "2026-12-21T02:07:45Z",
   "default_branch": "master",
-  "pushed_at": "2026-09-02",
-  "stars": 19,
+  "pushed_at": "2026-12-17",
+  "stars": 20,
   "tree": {
-   "sha": "5f368e65b82d832f7090e2af07e5277a4be249cb",
-   "etag": "W/\"a1636a77d2def3e7d4846bedbf7d7df0376fe02b41c1e059174cabe2930552b5\"",
+   "sha": "451dc060cd2ce2fa30f68d740af8f13062f9f505",
+   "etag": "W/\"682c691b0c50ff30bf260510c8142c6eeaba3a234e272b84be8dad572daf0715\"",
    "truncated": false,
-   "path_count": 291,
+   "path_count": 313,
    "matched": [
     "pom.xml",
     "Dockerfile"
@@ -12567,9 +12724,9 @@
    {
     "path": "pom.xml",
     "kind": "dep",
-    "blob_sha": "b5eefbe223394065085fd63fddc048fd1e828401",
+    "blob_sha": "64004cfa2ab39abc85d88ec78827d635994a2671",
     "ecosystem": "maven",
-    "bytes": 9961,
+    "bytes": 10122,
     "names": [
      "org.springframework.boot:spring-boot-starter-web",
      "org.springframework.boot:spring-boot-starter-security",
@@ -12595,7 +12752,8 @@
      "org.projectlombok:lombok",
      "org.springframework.boot:spring-boot-starter-test",
      "org.springframework.security:spring-security-test",
-     "com.baomidou:mybatis-plus-boot-starter-test"
+     "com.baomidou:mybatis-plus-boot-starter-test",
+     "com.h2database:h2"
     ]
    },
    {
@@ -12612,7 +12770,9 @@
    "changelog": [],
    "readme_i18n": [],
    "docs_matrix": [],
-   "paths": []
+   "paths": [
+    "src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker"
+   ]
   },
   "fail_count": 0
  },
@@ -13145,15 +13305,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-17T05:54:55Z",
+  "collected_at": "2026-12-21T02:18:03Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-16",
+  "pushed_at": "2026-12-19",
   "stars": 16,
   "tree": {
-   "sha": "72f4640f19d7b43ddc3cdcc5b8da3d66429a7a7f",
-   "etag": "W/\"8fb00443a30c2d94e6f7fa080bc5b03575c3fe78a7347eb98602d9b9a7ce97a4\"",
+   "sha": "e1e92a9676a871462653b792960e56d7d503f088",
+   "etag": "W/\"143500472f7c7b19a2b1c36274abe83d69acdabb7b05c1c3feb66a1765a6b261\"",
    "truncated": false,
-   "path_count": 175,
+   "path_count": 177,
    "matched": [
     "package.json",
     "Dockerfile",
@@ -13165,9 +13325,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "2a9fe289f2ad9107baa824d4dc0b3e47d82ef49f",
+    "blob_sha": "c210e1305caba1f9440dff94361478b10f653baa",
     "ecosystem": "npm",
-    "bytes": 3625,
+    "bytes": 3735,
     "names": [
      "@babel/parser",
      "@modelcontextprotocol/sdk",
@@ -13224,15 +13384,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:39:15Z",
+  "collected_at": "2026-12-21T02:21:57Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
+  "pushed_at": "2026-12-17",
   "stars": 14,
   "tree": {
-   "sha": "a9590f7ee2d89cbd860382b59a671d42374a4d44",
-   "etag": "W/\"512efc0d54acdcc5fe559d921090544972330c6bc8c24a471e5fb536b9c28dae\"",
+   "sha": "d964fb6b6659f7fb94646ed7a908d46af0fc4f17",
+   "etag": "W/\"cae82285fda19e09ddf37904cfc1e9be163dcb17a72eaaf0ccf881225708549a\"",
    "truncated": false,
-   "path_count": 1756,
+   "path_count": 1765,
    "matched": [
     "composer.json",
     "package.json",
@@ -13244,7 +13404,9 @@
     ".github/workflows/deploy-clevercloud.yml",
     ".github/workflows/lyon-production-deploy.yml",
     ".github/workflows/playwright.yml",
-    ".github/workflows/tests.yaml"
+    ".github/workflows/relance-coderabbit.yml",
+    ".github/workflows/tests.yaml",
+    ".github/workflows/ticket-clickup.yml"
    ]
   },
   "files": [
@@ -13413,14 +13575,14 @@
    {
     "path": ".github/workflows/chambery-production-deploy.yml",
     "kind": "ci",
-    "blob_sha": "b8ba512f6f318bbe16baffc1acf9bcc912088f9c",
-    "bytes": 904
+    "blob_sha": "b50798a02dfe53e800c86ba324d2bf9c19fd8694",
+    "bytes": 847
    },
    {
     "path": ".github/workflows/clermont-production-deploy.yml",
     "kind": "ci",
-    "blob_sha": "e67a8ffc9cbaa709e8668d439c8e259fb55e8df2",
-    "bytes": 918
+    "blob_sha": "08c186d9ac871878e886c09d3d672f10aa6e723b",
+    "bytes": 861
    },
    {
     "path": ".github/workflows/code-quality.yaml",
@@ -13431,14 +13593,14 @@
    {
     "path": ".github/workflows/deploy-clevercloud.yml",
     "kind": "ci",
-    "blob_sha": "0b4229c544a84e8469df0433683c13ac805a5fed",
-    "bytes": 8412
+    "blob_sha": "419567dc0499f3d828db330745e7fc5faa235911",
+    "bytes": 7167
    },
    {
     "path": ".github/workflows/lyon-production-deploy.yml",
     "kind": "ci",
-    "blob_sha": "9e5b4b7e9ccf216d3deeb18aa05178562a835367",
-    "bytes": 923
+    "blob_sha": "3a64fe232a8e1b33ba497381eb1e0bc77a212a8e",
+    "bytes": 870
    },
    {
     "path": ".github/workflows/playwright.yml",
@@ -13447,10 +13609,22 @@
     "bytes": 1760
    },
    {
+    "path": ".github/workflows/relance-coderabbit.yml",
+    "kind": "ci",
+    "blob_sha": "b78e6ca843ab2a5a7657591f8c725c4b44a5e060",
+    "bytes": 1515
+   },
+   {
     "path": ".github/workflows/tests.yaml",
     "kind": "ci",
     "blob_sha": "7ba2294e54fa11fb3373819243b82db57f2dbfaa",
     "bytes": 383
+   },
+   {
+    "path": ".github/workflows/ticket-clickup.yml",
+    "kind": "ci",
+    "blob_sha": "86a7b1ee2d50c5590ac0722ad440fa9703b21a6e",
+    "bytes": 1430
    }
   ],
   "clues": {
@@ -14617,13 +14791,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T02:00:51Z",
+  "collected_at": "2026-12-21T02:34:58Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-27",
+  "pushed_at": "2026-12-18",
   "stars": 11,
   "tree": {
    "sha": "68877069481c400092db4acf24b40097481dd1d2",
-   "etag": "W/\"9a6c3131e0f351bb05b60aa1b928b272d447a3401da3fdc38ac7dec8a2e97cd9\"",
+   "etag": "W/\"0381b02b146b70041f521884e367521820bab2b518c112fe90697b406999c92f\"",
    "truncated": false,
    "path_count": 146,
    "matched": [
@@ -15276,15 +15450,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T06:04:24Z",
+  "collected_at": "2026-12-21T02:31:48Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-30",
+  "pushed_at": "2026-12-17",
   "stars": 12,
   "tree": {
-   "sha": "18981e7ffd07551b14f3e378022ea4383b35b06f",
-   "etag": "W/\"d0736ad96663cc514505e1a0039bcfd159f9abddb61d40b9253b8a78f56ac4e1\"",
+   "sha": "3b8b59fa6d2baf3d8b117361b1a2163ceb4a412a",
+   "etag": "W/\"1f00c571c2eb97583a017b9a559b54aec1ef65bd6583bd50741bf4e1893c4664\"",
    "truncated": false,
-   "path_count": 1534,
+   "path_count": 1591,
    "matched": [
     "go.mod",
     "scripts/regress/Dockerfile",
@@ -15450,7 +15624,7 @@
     "docs/architecture/05-connectors-imessage.md",
     "docs/architecture/12-connectors-applecal.md",
     "docs/architecture/23-connectors-whatsapp.md",
-    "docs/architecture/24-connectors-eywa.md",
+    "docs/architecture/24-connectors-company-memory.md",
     "internal/mora/appupdate_adapter_test.go",
     "internal/mora/connector_body_budget_test.go",
     "internal/mora/connectors.go",
@@ -15469,6 +15643,7 @@
     "plugins/mora/README.md",
     "plugins/mora/mcp.json",
     "plugins/mora/plugin.json",
+    "docs/architecture/reference/company-memory-connector.md",
     "plugins/mora/.claude-plugin/plugin.json",
     "internal/mora/testdata/connectors/observability-fixtures.json",
     "plugins/mora/skills/daily-brief-loop/SKILL.md",
@@ -16390,13 +16565,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:18:20Z",
+  "collected_at": "2026-12-21T01:51:58Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-12-14",
   "stars": 31,
   "tree": {
-   "sha": "37e8c858a1a0d5f73aa9bbca292aeb7cb9b769b9",
-   "etag": "W/\"41dfbfb0ecaea7df8f734be980ce057019c18a5da0f653913cfe65d5ed844d15\"",
+   "sha": "fd50434373063180f1e75d85132bcc20ffe41395",
+   "etag": "W/\"6aae8a3144b9987e4eac63fdae45ae7705a505a4e1be1ca993079f02286cd17d\"",
    "truncated": false,
    "path_count": 278,
    "matched": [
@@ -16450,7 +16625,7 @@
    {
     "path": "frontend/package.json",
     "kind": "dep",
-    "blob_sha": "234ad7407bb60962cf4fdf336d344d84d89e3a47",
+    "blob_sha": "2874b45346fb87236cda3506cf171a1c81d98e3b",
     "ecosystem": "npm",
     "bytes": 1616,
     "names": [
@@ -17261,15 +17436,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:49:29Z",
+  "collected_at": "2026-12-21T02:43:19Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
+  "pushed_at": "2026-12-19",
   "stars": 5,
   "tree": {
-   "sha": "b0bf1ea3d67e8ddfd9830bf5d43c44fa6ee80d88",
-   "etag": "W/\"034a566d72995982b5a76b05a750348562d45dd3b30b2830f088fd606c6f67c7\"",
+   "sha": "09bbd9c6a29dd23a6b7ab4c0d1437e3a3a7e2a40",
+   "etag": "W/\"87fbf7216c8e04d4c16d728e0c2f0309c116b0548cad97746078f8857b4f42e2\"",
    "truncated": false,
-   "path_count": 102,
+   "path_count": 126,
    "matched": [
     "go.mod"
    ]
@@ -17278,11 +17453,10 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "c90d5310bcad86e62ead83773e263fccb92a76c1",
+    "blob_sha": "e36c7e5adc9d7f8c1f14ced8bddabc5173877b54",
     "ecosystem": "go",
-    "bytes": 2624,
+    "bytes": 1779,
     "names": [
-     "github.com/anthropics/anthropic-sdk-go/v2",
      "github.com/mdp/qrterminal/v3",
      "github.com/modelcontextprotocol/go-sdk",
      "go.mau.fi/whatsmeow",
@@ -17291,40 +17465,24 @@
     ],
     "dev": [
      "filippo.io/edwards25519",
-     "github.com/bahlo/generic-list-go",
      "github.com/beeper/argo-go",
-     "github.com/buger/jsonparser",
      "github.com/coder/websocket",
      "github.com/dustin/go-humanize",
      "github.com/elliotchance/orderedmap/v3",
-     "github.com/go-logr/logr",
-     "github.com/go-logr/stdr",
      "github.com/google/jsonschema-go",
      "github.com/google/uuid",
-     "github.com/invopop/jsonschema",
      "github.com/mattn/go-colorable",
      "github.com/mattn/go-isatty",
      "github.com/ncruces/go-strftime",
-     "github.com/pb33f/ordered-map/v2",
      "github.com/petermattis/goid",
      "github.com/remyoudompheng/bigfft",
      "github.com/rs/zerolog",
      "github.com/segmentio/asm",
      "github.com/segmentio/encoding",
-     "github.com/standard-webhooks/standard-webhooks/libraries",
-     "github.com/tidwall/gjson",
-     "github.com/tidwall/match",
-     "github.com/tidwall/pretty",
-     "github.com/tidwall/sjson",
      "github.com/vektah/gqlparser/v2",
      "github.com/yosida95/uritemplate/v3",
      "go.mau.fi/libsignal",
      "go.mau.fi/util",
-     "go.opentelemetry.io/auto/sdk",
-     "go.opentelemetry.io/otel",
-     "go.opentelemetry.io/otel/metric",
-     "go.opentelemetry.io/otel/trace",
-     "go.yaml.in/yaml/v4",
      "golang.org/x/crypto",
      "golang.org/x/exp",
      "golang.org/x/net",
@@ -17649,13 +17807,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T02:01:12Z",
+  "collected_at": "2026-12-21T02:36:35Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-27",
+  "pushed_at": "2026-12-10",
   "stars": 11,
   "tree": {
    "sha": "292beb87e47fafbe856857b21712968e7e4b5237",
-   "etag": "W/\"3f8af34dddc85a3733c485562edb36a2100ed998a3e9fa04276f313de2b8d1aa\"",
+   "etag": "W/\"64a6d01419acfa2e18db950c66d6f2c7a3297acb49f7f44c9b83c79fad707e5c\"",
    "truncated": false,
    "path_count": 128,
    "matched": [
@@ -17725,15 +17883,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:40:47Z",
+  "collected_at": "2026-12-21T01:43:47Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-27",
-  "stars": 39,
+  "pushed_at": "2026-12-19",
+  "stars": 40,
   "tree": {
-   "sha": "a2e719e8eac836dbde1e4dcc336ed52482ec4c21",
-   "etag": "W/\"44867fde511023be356582cada9783156de4a4a361ee5dad82d54a67b7d2157c\"",
+   "sha": "569ecf1f4c04f8adb8833b70249158bfc38336c6",
+   "etag": "W/\"e39eba1372d58875b33394b50947371e3cc7e33d10a8b3f7c56bac5561e27d7f\"",
    "truncated": false,
-   "path_count": 511,
+   "path_count": 580,
    "matched": [
     "go.mod",
     ".github/workflows/ci.yml",
@@ -17746,11 +17904,10 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "b284814bfa9788cb2f404fc6d1feccc5f90f2202",
+    "blob_sha": "20826e500e1779a764d20629dfb8df973cfcf88a",
     "ecosystem": "go",
-    "bytes": 806,
+    "bytes": 780,
     "names": [
-     "aead.dev/minisign",
      "github.com/diskfs/go-diskfs",
      "github.com/spf13/cobra",
      "go.yaml.in/yaml/v4",
@@ -17776,25 +17933,25 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "26baa8966035fed142b94f03bb5545dcc27b9110",
+    "blob_sha": "6aa122e18b0bc79ee0c06d25cc453fc30961842a",
     "bytes": 2525
    },
    {
     "path": ".github/workflows/mac.yml",
     "kind": "ci",
-    "blob_sha": "5c83410524788ee8b5171acf5ae3f34c99607a02",
+    "blob_sha": "66ca6689ff9d4e2620a6d7a86fa30f91b2f08784",
     "bytes": 5140
    },
    {
     "path": ".github/workflows/packaging.yml",
     "kind": "ci",
-    "blob_sha": "01f216f9904a306865aaf95fe585ce08454fb5b7",
+    "blob_sha": "d388880270beee770e6f3924e8fa66ac749151f6",
     "bytes": 5025
    },
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "a2018b142c9bb9fb94785dc258e40c7a34578428",
+    "blob_sha": "3e10ef55ad15f9a314d4f671969302f75b7e4651",
     "bytes": 7588
    }
   ],

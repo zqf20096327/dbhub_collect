@@ -3641,15 +3641,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:26:38Z",
+  "collected_at": "2026-12-21T01:51:33Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-01",
+  "pushed_at": "2026-12-17",
   "stars": 32,
   "tree": {
-   "sha": "b0851a0527c131273b5f821c2d3d67b4193b8cc0",
-   "etag": "W/\"f2eac10bb447826a77d6754ef4832d8dc60ef03aaeaa15c63acf79add2ba0be5\"",
+   "sha": "6b158895650b78ebb5ba3939c4efbc644340c002",
+   "etag": "W/\"eb6e34d982633f19e2dbfaef8f1342f40eff2a40cb2b2f16b148021e5f4f2f15\"",
    "truncated": false,
-   "path_count": 172,
+   "path_count": 175,
    "matched": [
     "pyproject.toml",
     "client/pyproject.toml",
@@ -3673,9 +3673,9 @@
    {
     "path": "pyproject.toml",
     "kind": "dep",
-    "blob_sha": "14c5f7912cd192dab80ef2a6fcf6c569388075a6",
+    "blob_sha": "583dbb069f49cbfdf37808e9452348a5e8104dcd",
     "ecosystem": "pyproject",
-    "bytes": 6192
+    "bytes": 6179
    },
    {
     "path": "client/pyproject.toml",
@@ -3809,19 +3809,21 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:52:27Z",
+  "collected_at": "2026-12-21T01:57:56Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-01",
+  "pushed_at": "2026-12-20",
   "stars": 27,
   "tree": {
-   "sha": "369d8837e4a0d700540d54eaa3c13d51f869e2ab",
-   "etag": "W/\"5ab502aa0a9aeeaf77dd7bfe256b5d9d7dd61c068fb3a75e9c25e7013d3295d5\"",
+   "sha": "3998b793a852e917c78342cc4d3ff7af73f918b1",
+   "etag": "W/\"34384a23110e6aa92545bd161682acd8c510dec52af92fbf06d483713d6832b2\"",
    "truncated": false,
-   "path_count": 209,
+   "path_count": 514,
    "matched": [
     "composer.json",
+    "docs/package.json",
     "docker-compose.yml",
     "resources/docker/develop/Dockerfile",
+    ".github/workflows/docs.yml",
     ".github/workflows/main.yml",
     ".github/workflows/release-phar.yml"
    ]
@@ -3830,9 +3832,9 @@
    {
     "path": "composer.json",
     "kind": "dep",
-    "blob_sha": "8759bc4d25e4bab166598b6f7b5574d76f62b673",
+    "blob_sha": "3a295ee5c73726856e7ad9b681d6b8f14e2d0a2f",
     "ecosystem": "composer",
-    "bytes": 3426,
+    "bytes": 3761,
     "names": [
      "php",
      "phalcon/cli-options-parser",
@@ -3850,42 +3852,59 @@
      "vlucas/phpdotenv",
      "phpstan/phpstan",
      "vimeo/psalm",
-     "infection/infection"
+     "infection/infection",
+     "symfony/polyfill-intl-normalizer"
+    ]
+   },
+   {
+    "path": "docs/package.json",
+    "kind": "dep",
+    "blob_sha": "e71242aa2f5f7ab861c25f162e03f6fb76df8452",
+    "ecosystem": "npm",
+    "bytes": 645,
+    "names": [
+     "@phalcon/docs-kit"
     ]
    },
    {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "07325a8142267da4c6af4df18145d80f7346fb14",
+    "blob_sha": "1751af43ec76c95d41fb0f37f38b068e291db812",
     "bytes": 2629,
     "images": [
-     "mysql:8.0",
+     "mysql:8.4",
      "postgres:18-alpine"
     ]
    },
    {
     "path": "resources/docker/develop/Dockerfile",
     "kind": "image",
-    "blob_sha": "5d8dd33da481bdc28b6785deb6de274f7fedcbf2",
-    "bytes": 2620,
+    "blob_sha": "2a951511f17b189446e9a2a45578dd4acba7eca6",
+    "bytes": 2867,
     "images": [
      "php:${PHP_VERSION}-fpm"
     ]
    },
    {
+    "path": ".github/workflows/docs.yml",
+    "kind": "ci",
+    "blob_sha": "e6b83c2ad7411fbae37a998966a89dbed1a92d18",
+    "bytes": 764
+   },
+   {
     "path": ".github/workflows/main.yml",
     "kind": "ci",
-    "blob_sha": "72b0e808998edd79e353a59e573e48594e1b468f",
-    "bytes": 8331,
+    "blob_sha": "e4edaf348457c2a0828e09f61faa0fd870e9f7cd",
+    "bytes": 8349,
     "images": [
-     "mysql:8.0",
-     "postgres:14-alpine"
+     "mysql:8.4",
+     "postgres:18-alpine"
     ]
    },
    {
     "path": ".github/workflows/release-phar.yml",
     "kind": "ci",
-    "blob_sha": "ce3640755b28f36453ccf456d01a84124108ab6d",
+    "blob_sha": "09b5258247beddd75cea492a2a05c9ce7a007ec6",
     "bytes": 724
    }
   ],
@@ -3902,9 +3921,24 @@
     "tests/unit/Mysql/AdapterTest.php",
     "tests/unit/Postgresql/AdapterTest.php",
     "tests/unit/Sqlite/AdapterTest.php",
+    "src/Exception/DatabaseAdapterNotSet.php",
+    "src/Exception/UnsupportedDatabaseAdapter.php",
+    "src/Exception/UnsupportedDatabaseDriver.php",
     "src/Db/Adapter/AbstractAdapter.php",
     "src/Db/Adapter/AdapterFactory.php",
-    "src/Db/Adapter/AdapterInterface.php"
+    "src/Db/Adapter/AdapterInterface.php",
+    "src/Db/Dialect/AbstractDialect.php",
+    "src/Db/Dialect/DialectFactory.php",
+    "src/Db/Dialect/DialectInterface.php",
+    "src/Db/Dialect/MysqlDialect.php",
+    "src/Db/Dialect/PostgresqlDialect.php",
+    "src/Db/Dialect/SqliteDialect.php",
+    "tests/unit/Db/Dialect/AbstractDialectTest.php",
+    "tests/unit/Db/Dialect/AbstractDialectTestCase.php",
+    "tests/unit/Db/Dialect/DialectFactoryTest.php",
+    "tests/unit/Db/Dialect/MysqlDialectTest.php",
+    "tests/unit/Db/Dialect/PostgresqlDialectTest.php",
+    "tests/unit/Db/Dialect/SqliteDialectTest.php"
    ]
   },
   "fail_count": 0
@@ -4568,15 +4602,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-20T19:59:13Z",
+  "collected_at": "2026-12-21T02:11:32Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-19",
+  "pushed_at": "2026-12-15",
   "stars": 18,
   "tree": {
-   "sha": "386b8fc3809ebfaebffaba1e4db15e70ca1419ef",
-   "etag": "W/\"ae937d6be78029fba58930ab8b7dfcc2e9da1788f7334f758871311e476a61e4\"",
+   "sha": "a24993aaa36e2438d17025d94c7956ae8ce17247",
+   "etag": "W/\"c2de968049e613ddeac5cc65ec5febca36619fa0f1d802e90926f664831d9161\"",
    "truncated": false,
-   "path_count": 3207,
+   "path_count": 3122,
    "matched": [
     "TildaGradleDependencies/build.gradle",
     ".github/workflows/codeql-manual.yml"
@@ -4586,9 +4620,9 @@
    {
     "path": "TildaGradleDependencies/build.gradle",
     "kind": "dep",
-    "blob_sha": "55ab0d3a5743413456af91272762ba3f8c0c299a",
+    "blob_sha": "50fa5bc70bd22221cd5e9417a459b3c1cf0ac0dc",
     "ecosystem": "gradle",
-    "bytes": 7233,
+    "bytes": 12231,
     "names": [
      "commons-codec:commons-codec",
      "org.apache.commons:commons-csv",
@@ -4613,7 +4647,9 @@
      "jakarta.transaction:jakarta.transaction-api",
      "org.eclipse.angus:jakarta.mail",
      "com.google.cloud:google-cloud-storage",
+     "com.google.cloud:google-cloud-storage-control",
      "com.google.cloud:google-cloud-bigquery",
+     "com.google.cloud:google-cloud-bigquery-jdbc",
      "com.google.cloud:google-cloud-compute",
      "com.google.cloud:google-cloud-pubsub",
      "com.google.cloud:google-cloud-aiplatform",
@@ -15524,46 +15560,91 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T06:36:31Z",
+  "caps_v": 2,
+  "collected_at": "2026-12-21T01:41:21Z",
   "default_branch": "master",
-  "pushed_at": "2025-10-12",
-  "stars": 41,
+  "pushed_at": "2026-12-19",
+  "stars": 43,
   "tree": {
-   "sha": "4c8648845fc310ecafee80b5a3ff4d469fe1e610",
-   "etag": "W/\"3f30b50a5a004b3b63ee54691b7b36a4ee8ac1105ae1d9de5340e2fa63852ecf\"",
+   "sha": "f16b489c46973d0e496f91d1fb1af9655750a7cc",
+   "etag": "W/\"799e32c6e47719701b8d4890fcbcf2b5283da4f9f13066560433774a93d6c0b4\"",
    "truncated": false,
-   "path_count": 71,
+   "path_count": 425,
    "matched": [
     "build.gradle",
-    "docker-compose.yml"
+    "Dockerfile",
+    "docker-compose.yml",
+    ".github/workflows/ci.yml"
    ]
   },
   "files": [
    {
     "path": "build.gradle",
     "kind": "dep",
-    "blob_sha": "1123ea07c98c18da5dcfec360e34549ffe954dbf",
+    "blob_sha": "b663c1af5f4d5fca465736f3f81bf4ee27fe6cb2",
     "ecosystem": "gradle",
-    "bytes": 1071,
+    "bytes": 6038,
     "names": [
      "org.springframework.boot:spring-boot-starter-web",
      "org.springframework.boot:spring-boot-starter-data-jpa",
      "org.postgresql:postgresql",
+     "org.flywaydb:flyway-core",
+     "org.springframework.boot:spring-boot-starter-amqp",
+     "org.springframework.boot:spring-boot-starter-oauth2-resource-server",
+     "org.springframework.boot:spring-boot-starter-actuator",
+     "io.micrometer:micrometer-registry-prometheus",
+     "net.logstash.logback:logstash-logback-encoder",
+     "io.opentelemetry:opentelemetry-api",
+     "org.springframework.boot:spring-boot-starter-cache",
+     "org.springframework.boot:spring-boot-starter-data-redis",
+     "org.springframework.boot:spring-boot-starter-batch",
      "org.springframework.boot:spring-boot-starter-validation",
-     "org.projectlombok:lombok"
+     "org.springdoc:springdoc-openapi-ui",
+     "org.projectlombok:lombok",
+     "com.google.code.findbugs:jsr305"
     ],
     "dev": [
-     "org.springframework.boot:spring-boot-starter-test"
+     "org.springframework.boot:spring-boot-starter-test",
+     "org.springframework.batch:spring-batch-test",
+     "org.testcontainers:postgresql",
+     "org.testcontainers:rabbitmq",
+     "org.apache.httpcomponents:httpclient",
+     "org.awaitility:awaitility",
+     "io.opentelemetry:opentelemetry-sdk-testing"
+    ]
+   },
+   {
+    "path": "Dockerfile",
+    "kind": "image",
+    "blob_sha": "b54df1f16bca10f9b3b0bd62c557c9b3467a1a58",
+    "bytes": 3383,
+    "images": [
+     "eclipse-temurin:8-jdk-jammy",
+     "eclipse-temurin:8-jre-jammy"
     ]
    },
    {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "d54a4d19e2b94301ae9184463cdd084f7c0c518f",
-    "bytes": 331,
+    "blob_sha": "f8eebd0de0bd96378c63a3e1638bf14c5e7e3607",
+    "bytes": 6918,
     "images": [
-     "postgres:14"
+     "postgres:14",
+     "rabbitmq:4.0-management",
+     "redis:7.4-alpine",
+     "brazilbank",
+     "prom/prometheus:v3.5.0",
+     "grafana/grafana:12.1.0",
+     "prom/alertmanager:v0.35.1",
+     "axllent/mailpit:v1.35.1",
+     "jaegertracing/jaeger:2.23.0"
     ]
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "99810cb51e0f55598d8913f3864bb050f564fad0",
+    "bytes": 3020
    }
   ],
   "clues": {
@@ -15571,29 +15652,173 @@
    "readme_i18n": [],
    "docs_matrix": [],
    "paths": [
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/BatchHistoryCleaner.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/CleanupJobLauncher.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/InterruptedJobRecovery.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/JobHistory.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/JobStarter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/PurgeTasklet.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/SavingsYieldAccountReader.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/SavingsYieldJobLauncher.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/SavingsYieldWriter.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/controllers/AccountController.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/controllers/AuthController.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/controllers/CustomerController.java",
-    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/mapper/AccountMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/controllers/TransferController.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/CursorPageResponse.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/JsonDateFormats.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/PageDefaults.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/PageResponse.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/listeners/TransferNotificationListener.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/logging/RequestIdFilter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/management/JobsEndpoint.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/mapper/InboundAccountMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/mapper/InboundAuthMapper.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/mapper/InboundCustomerMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/mapper/InboundNotificationMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/mapper/InboundPageMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/mapper/InboundTransactionMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/mapper/InboundTransferMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/mapper/InvalidCursorException.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/mapper/TransactionCursorCodec.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/messages/TransferCompletedMessage.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/metrics/CleanupMetrics.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/metrics/OutboxMetrics.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/metrics/SavingsYieldMetrics.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/paths/ApiHeaders.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/paths/ApiPaths.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/schedulers/CleanupScheduler.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/schedulers/InterruptedJobScheduler.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/schedulers/OutboxScheduler.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/schedulers/SavingsYieldScheduler.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/security/LoggedInCustomerId.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/cache/CachedCustomer.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/cache/CachingCustomerRepository.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/entities/JpaAccountEntity.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/entities/JpaCredentialEntity.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/entities/JpaCustomerEntity.java",
-    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/mapper/AccountMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/entities/JpaLoginAttemptsEntity.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/entities/JpaNotificationEntity.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/entities/JpaOutboxEventEntity.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/entities/JpaTransactionEntity.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/entities/JpaTransferEntity.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/mapper/OutboundAccountMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/mapper/OutboundCredentialMapper.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/mapper/OutboundCustomerMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/mapper/OutboundNotificationMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/mapper/OutboundTransactionMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/mapper/OutboundTransferEventMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/mapper/OutboundTransferMapper.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/messages/EventTypes.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/messages/TransferCompletedMessage.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/messaging/RabbitMessagePublisherAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/security/JwtAccessTokenIssuerAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/security/SpringPasswordHasherAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/tracing/OutboxTracing.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/CleanupJobLauncherTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/InterruptedJobRecoveryTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/JobStarterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/PurgeTaskletTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/SavingsYieldAccountReaderTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/SavingsYieldJobLauncherTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/batch/SavingsYieldWriterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/controllers/AccountControllerTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/controllers/AuthControllerTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/controllers/CustomerControllerTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/controllers/LoggedInCustomer.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/controllers/TransferControllerTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/listeners/TransferNotificationListenerTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/logging/RequestIdFilterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/management/JobsEndpointTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/mapper/InboundAccountMapperTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/mapper/TransactionCursorCodecTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/metrics/CleanupMetricsTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/metrics/OutboxMetricsTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/metrics/SavingsYieldMetricsTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/schedulers/CleanupSchedulerTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/schedulers/OutboxSchedulerTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/schedulers/SavingsYieldSchedulerTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/outbound/cache/CachingCustomerRepositoryTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/outbound/mapper/OutboundAccountMapperTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/outbound/tracing/OutboxTracingTest.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/account/AccountRequest.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/account/AccountResponse.java",
-    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/customer/CustomerIdRequest.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/account/DepositRequest.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/account/WithdrawalRequest.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/auth/ChangePasswordRequest.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/auth/LoginRequest.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/auth/LoginResponse.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/customer/CustomerRequest.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/customer/CustomerResponse.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/job/JobRunResponse.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/notification/NotificationResponse.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/transaction/TransactionResponse.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/transfer/TransferRequest.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/transfer/TransferResponse.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/account/JpaAccountRepository.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/account/JpaAccountRepositoryAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/credential/JpaCredentialRepository.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/credential/JpaCredentialRepositoryAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/credential/JpaLoginAttemptsRepository.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/credential/JpaLoginAttemptsRepositoryAdapter.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/customer/JpaCustomerRepository.java",
     "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/customer/JpaCustomerRepositoryAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/notification/JpaNotificationRepository.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/notification/JpaNotificationRepositoryAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/outbox/JpaOutboxEventRepository.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/outbox/JpaOutboxMessageRepositoryAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/outbox/JpaTransferEventOutboxAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/transaction/JpaTransactionRepository.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/transaction/JpaTransactionRepositoryAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/transfer/JpaTransferRepository.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/transfer/JpaTransferRepositoryAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/account/close/CloseAccountUseCaseAdapter.java",
     "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/account/create/CreateAccountUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/account/deposit/DepositAccountUseCaseAdapter.java",
     "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/account/list/ListAccountUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/account/listYieldEligible/ListYieldEligibleAccountsUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/account/payYield/PayDailyYieldUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/account/withdraw/WithdrawAccountUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/auth/changePassword/ChangePasswordUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/auth/login/LoginUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/auth/purgeLoginAttempts/PurgeInactiveLoginAttemptsUseCaseAdapter.java",
     "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/customer/create/CreateCustomerUseCaseAdapter.java",
     "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/customer/findById/FindByIdCustomerUseCaseAdapter.java",
-    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/customer/list/ListCustomerUseCaseAdapter.java"
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/notification/list/ListNotificationUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/notification/notifyTransfer/NotifyTransferUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/outbox/backlog/GetOutboxBacklogUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/outbox/publish/PublishOutboxMessagesUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/outbox/purge/PurgePublishedOutboxEventsUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/transaction/findById/FindByIdTransactionUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/transaction/list/ListTransactionUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/transfer/create/CreateTransferUseCaseAdapter.java",
+    "src/main/java/br/com/anderson17ads/brazilbank/application/usecase/transfer/findById/FindByIdTransferUseCaseAdapter.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/inbound/dto/customer/CustomerResponseTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/account/JpaAccountRepositoryAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/credential/JpaLoginAttemptsRepositoryAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/customer/JpaCustomerRepositoryAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/adapters/outbound/repositories/transaction/JpaTransactionRepositoryAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/account/close/CloseAccountUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/account/create/CreateAccountUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/account/deposit/DepositAccountUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/account/list/ListAccountUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/account/listYieldEligible/ListYieldEligibleAccountsUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/account/payYield/PayDailyYieldUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/account/withdraw/WithdrawAccountUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/auth/changePassword/ChangePasswordUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/auth/login/LoginUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/auth/purgeLoginAttempts/PurgeInactiveLoginAttemptsUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/customer/create/CreateCustomerUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/customer/findById/FindByIdCustomerUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/notification/list/ListNotificationUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/notification/notifyTransfer/NotifyTransferUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/outbox/backlog/GetOutboxBacklogUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/outbox/publish/PublishOutboxMessagesUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/outbox/purge/PurgePublishedOutboxEventsUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/transaction/findById/FindByIdTransactionUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/transaction/list/ListTransactionUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/transfer/create/CreateTransferUseCaseAdapterTest.java",
+    "src/test/java/br/com/anderson17ads/brazilbank/application/usecase/transfer/findById/FindByIdTransferUseCaseAdapterTest.java"
    ]
   },
   "fail_count": 0
@@ -15604,19 +15829,22 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:46:19Z",
+  "collected_at": "2026-12-21T01:42:49Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-01",
+  "pushed_at": "2026-12-20",
   "stars": 41,
   "tree": {
-   "sha": "b6f0db495a007bdb6190ede18612f8d52da42717",
-   "etag": "W/\"58ebed39648d771e703ff6b56bd5cefab35395595234e6af0ec0b42279f4d6d9\"",
+   "sha": "63e324062228f4a1e61188103512084cf5cb5b73",
+   "etag": "W/\"f2ca3c0efe17558f074765c465f50b08a99120fab98a5c505fcf815224d72f62\"",
    "truncated": false,
-   "path_count": 2758,
+   "path_count": 3051,
    "matched": [
     "build.gradle.kts",
+    "aws-common/build.gradle.kts",
+    "build-logic/build.gradle.kts",
     "compactor-lease/build.gradle.kts",
-    "core/build.gradle.kts",
+    "target-api/build.gradle.kts",
+    "target-aws/build.gradle.kts",
     "docker-compose.yml",
     "packer/Dockerfile",
     ".github/cassandra-image/Dockerfile",
@@ -15639,23 +15867,44 @@
    {
     "path": "build.gradle.kts",
     "kind": "dep",
-    "blob_sha": "68ac70dd2d59c7b287f9b2a573a06cc233eaf9c0",
+    "blob_sha": "1af983cf0ef15ca09a519ed694d0f8be251edbcc",
     "ecosystem": "gradle",
-    "bytes": 55232
+    "bytes": 50447
+   },
+   {
+    "path": "aws-common/build.gradle.kts",
+    "kind": "dep",
+    "blob_sha": "4bba245b503de01ba0fdfade7b087050328089a9",
+    "ecosystem": "gradle",
+    "bytes": 3338
+   },
+   {
+    "path": "build-logic/build.gradle.kts",
+    "kind": "dep",
+    "blob_sha": "7d100c74145cea599b0a9a6e6d29422483e35487",
+    "ecosystem": "gradle",
+    "bytes": 1749
    },
    {
     "path": "compactor-lease/build.gradle.kts",
     "kind": "dep",
-    "blob_sha": "22e5a1890377024b512afd2c283c02136ac7d5ea",
+    "blob_sha": "b750b2893a693f3553fb482333545a7a7e5174b2",
     "ecosystem": "gradle",
-    "bytes": 1777
+    "bytes": 1824
    },
    {
-    "path": "core/build.gradle.kts",
+    "path": "target-api/build.gradle.kts",
     "kind": "dep",
-    "blob_sha": "2aafa643467772356e60ce382634e8f647019198",
+    "blob_sha": "08b2dd55ffafc57cd80167ddfd18f76611b31265",
     "ecosystem": "gradle",
-    "bytes": 312
+    "bytes": 2391
+   },
+   {
+    "path": "target-aws/build.gradle.kts",
+    "kind": "dep",
+    "blob_sha": "1ac8e930261c16c8d606756365fb8a23e2ce7d7d",
+    "ecosystem": "gradle",
+    "bytes": 4044
    },
    {
     "path": "docker-compose.yml",
@@ -15745,14 +15994,14 @@
    {
     "path": ".github/workflows/packer-test.yml",
     "kind": "ci",
-    "blob_sha": "7d6821b7495241555e8e98d089bf85ffe10e4298",
-    "bytes": 7591
+    "blob_sha": "c31f3c2d5c243b51a4b802217c5561958ec37119",
+    "bytes": 8658
    },
    {
     "path": ".github/workflows/pr-checks.yml",
     "kind": "ci",
-    "blob_sha": "970d7991386792f3b01ef3ddfa1671c3474ccdef",
-    "bytes": 9558
+    "blob_sha": "17582d2107a461533c0db27aa9e7a696d22b7dfe",
+    "bytes": 10290
    },
    {
     "path": ".github/workflows/publish-container.yml",
@@ -15782,17 +16031,29 @@
     "src/test/python/trino-loadtest/test_driver.py",
     "openspec/changes/archive/2026-05-20-presto-connector-ownership/specs/workload-lifecycle-hooks/spec.md",
     "openspec/changes/archive/2026-05-20-presto-connector-ownership/specs/workload-running-state/spec.md",
+    "target-aws/src/main/resources/META-INF/services/com.rustyrazorblade.easydblab.configuration.TargetPlugin",
     "src/integrationTest/kotlin/com/rustyrazorblade/easydblab/driver/CqlSessionFactoryIntegrationTest.kt",
+    "src/main/kotlin/com/rustyrazorblade/easydblab/di/TargetPluginsModule.kt",
     "src/main/kotlin/com/rustyrazorblade/easydblab/driver/CqlSessionFactory.kt",
     "src/main/kotlin/com/rustyrazorblade/easydblab/driver/SocksProxyDriverContext.kt",
     "src/main/kotlin/com/rustyrazorblade/easydblab/driver/SocksProxyNettyOptions.kt",
     "src/main/kotlin/com/rustyrazorblade/easydblab/driver/SocksProxySessionBuilder.kt",
     "src/test/kotlin/com/rustyrazorblade/easydblab/driver/CqlSessionFactoryTest.kt",
-    "src/test/kotlin/com/rustyrazorblade/easydblab/providers/AwsAdaptersTest.kt",
     "src/main/resources/com/rustyrazorblade/easydblab/kits/trino-loadtest/driver.py",
     "src/test/kotlin/com/rustyrazorblade/easydblab/architecture/fixtures/AwsRetryOutsideAdapter.kt",
+    "src/test/kotlin/com/rustyrazorblade/easydblab/architecture/fixtures/LeaseS3OutsideAdapter.kt",
+    "src/test/kotlin/com/rustyrazorblade/easydblab/architecture/fixtures/NamesConcretePlugin.kt",
+    "src/test/kotlin/com/rustyrazorblade/easydblab/architecture/fixtures/S3UriOutsideAdapter.kt",
+    "src/test/kotlin/com/rustyrazorblade/easydblab/commands/profile/SetupPluginLoadTest.kt",
     "src/test/kotlin/com/rustyrazorblade/easydblab/events/fixtures/EventsUseAdapter.kt",
-    "src/test/kotlin/com/rustyrazorblade/easydblab/services/bringup/k3s/Fabric8ControlPlaneConnectorTest.kt"
+    "target-api/src/main/kotlin/com/rustyrazorblade/easydblab/configuration/TargetPlugin.kt",
+    "target-api/src/main/kotlin/com/rustyrazorblade/easydblab/configuration/TargetPlugins.kt",
+    "target-api/src/test/kotlin/com/rustyrazorblade/easydblab/configuration/TargetPluginsTest.kt",
+    "target-api/src/testFixtures/kotlin/com/rustyrazorblade/easydblab/configuration/FixtureTargetPlugin.kt",
+    "target-aws/src/test/kotlin/com/rustyrazorblade/easydblab/providers/AwsAdaptersTest.kt",
+    "src/test/kotlin/com/rustyrazorblade/easydblab/services/bringup/k3s/Fabric8ControlPlaneConnectorTest.kt",
+    "target-api/src/test/kotlin/com/rustyrazorblade/easydblab/configuration/setuprules/SetupRulePlugins.kt",
+    "target-aws/src/main/kotlin/com/rustyrazorblade/easydblab/configuration/aws/AwsTargetPlugin.kt"
    ]
   },
   "fail_count": 0
@@ -16180,15 +16441,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-01T19:04:59Z",
+  "collected_at": "2026-12-21T01:51:04Z",
   "default_branch": "main",
-  "pushed_at": "2026-09-13",
+  "pushed_at": "2026-12-20",
   "stars": 32,
   "tree": {
-   "sha": "6ca22d753e63da7dbdf9db4235517de38b7b9053",
-   "etag": "W/\"3b1cc656413285c05cbee98cce9e19b6d7f453c2b39b1e9be7080816a3eb70a4\"",
+   "sha": "a12c6714c6ca70bc4d55160289fcf4c79318a185",
+   "etag": "W/\"376319e2b3c145a6d4cc06937191515ab9b34d9b68b109f7fc0aff1aff40a3b8\"",
    "truncated": false,
-   "path_count": 436,
+   "path_count": 459,
    "matched": [
     "package.json",
     "python-package/pyproject.toml",
@@ -16202,6 +16463,7 @@
     "vpa/values.yaml",
     "charts/ch-ui/values.yaml",
     "charts/falkordb/values.yaml",
+    "charts/helixdb/values.yaml",
     "dagster/image/Dockerfile",
     "mlflow/image/Dockerfile",
     "coder/images/coder-datastack/Dockerfile",
@@ -16323,6 +16585,15 @@
     "kind": "image",
     "blob_sha": "ee18774bef6e2ce7574b530d95dceaacb4f55855",
     "bytes": 1297,
+    "images": [
+     "repository:"
+    ]
+   },
+   {
+    "path": "charts/helixdb/values.yaml",
+    "kind": "image",
+    "blob_sha": "412efd2ae667d7fb4a34efe7b9c9aa493a44239f",
+    "bytes": 2688,
     "images": [
      "repository:"
     ]
@@ -16461,13 +16732,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-20T19:54:15Z",
+  "collected_at": "2026-12-21T01:59:07Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-19",
+  "pushed_at": "2026-12-03",
   "stars": 26,
   "tree": {
-   "sha": "81e151ff79f9a97e693484c9dfc7aea81cc1208c",
-   "etag": "W/\"01bfd9107bfa4362b3aa90814cb86a217f50d42ace0130ff337a62fea013524c\"",
+   "sha": "d813a4ba8376a864e713a96416b5006c0dad8c03",
+   "etag": "W/\"91a11da5840ccc8b660ce91458918191af1cfb87bb4052cfd11b419e1a71fac9\"",
    "truncated": false,
    "path_count": 11,
    "matched": [
@@ -16478,7 +16749,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "2090f3364d93baad4101cdac51e939ff4851d1c7",
+    "blob_sha": "209a45ffa674ff819a24ee0b38273d03909d94dd",
     "ecosystem": "npm",
     "bytes": 844,
     "names": [
@@ -16554,21 +16825,22 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:33:13Z",
+  "collected_at": "2026-12-21T02:08:00Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
+  "pushed_at": "2026-12-18",
   "stars": 20,
   "tree": {
-   "sha": "946b1b15bce7c58c8bbe690b18fe2e78009a1b9a",
-   "etag": "W/\"89b939c4cd01226d09bd01fa4beefa3372dbf664c5103979bf416e4873d264bd\"",
+   "sha": "5a0272e87a754be592745ca159318586c1834e81",
+   "etag": "W/\"711d6a759a4292eca9892af1f500bef818f159dec98212b50170cd9689467550\"",
    "truncated": false,
-   "path_count": 1117,
+   "path_count": 1281,
    "matched": [
     "pyproject.toml",
     "Dockerfile",
     ".github/workflows/build-image.yml",
     ".github/workflows/ci.yml",
     ".github/workflows/create-release.yml",
+    ".github/workflows/docs-drift.yml",
     ".github/workflows/pii-scan.yml",
     ".github/workflows/retag-latest.yml"
    ]
@@ -16577,9 +16849,9 @@
    {
     "path": "pyproject.toml",
     "kind": "dep",
-    "blob_sha": "0ff2749243478592fb7b0c9494b9ec299f7763f7",
+    "blob_sha": "30bdbe06226e687e7b693d3d273e87444ef4b4f4",
     "ecosystem": "pyproject",
-    "bytes": 3220,
+    "bytes": 3408,
     "names": [
      "requests",
      "jsonschema",
@@ -16622,6 +16894,12 @@
     "kind": "ci",
     "blob_sha": "65c8f65ed4da10ac42058ffcb185b45ed158e389",
     "bytes": 2832
+   },
+   {
+    "path": ".github/workflows/docs-drift.yml",
+    "kind": "ci",
+    "blob_sha": "2f58015d4c1d99f8025c35f9433f4d8271e18dc8",
+    "bytes": 2232
    },
    {
     "path": ".github/workflows/pii-scan.yml",
@@ -16944,13 +17222,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:35:20Z",
+  "collected_at": "2026-12-21T02:14:01Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
+  "pushed_at": "2026-12-16",
   "stars": 17,
   "tree": {
-   "sha": "6375a69b34f3b8833fb28a138891d19274359f13",
-   "etag": "W/\"03e2a666e705d36866b34b700f83bd177fc354e6ce70976a9098793f3ea642cd\"",
+   "sha": "236bd8de97b1a708a950fc1256ce586ec30ca040",
+   "etag": "W/\"5315b41e56a4b92799b2abdebbf653efb94b1a662caa36970a0b41df4b6dd9f9\"",
    "truncated": false,
    "path_count": 124,
    "matched": [
@@ -16962,9 +17240,9 @@
    {
     "path": "build.gradle",
     "kind": "dep",
-    "blob_sha": "96b54783020caa99d0d415629139588735877af7",
+    "blob_sha": "206b86925f10a542c50a6efcd19942dc3d44d8e5",
     "ecosystem": "gradle",
-    "bytes": 1774,
+    "bytes": 1634,
     "names": [
      "io.papermc.paper:paper-api",
      "me.clip:placeholderapi",
@@ -16973,8 +17251,7 @@
      "dev.despical:inventory-framework",
      "dev.despical:file-items",
      "com.github.Despical:ParticleLib",
-     "org.bstats:bstats-bukkit",
-     "fr.skytasul:glowingentities"
+     "org.bstats:bstats-bukkit"
     ]
    },
    {
@@ -17845,13 +18122,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T06:01:20Z",
+  "collected_at": "2026-12-21T02:23:08Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-30",
+  "pushed_at": "2026-12-04",
   "stars": 14,
   "tree": {
    "sha": "400705dd6ce7444d89ca4e97244b39e46ca44819",
-   "etag": "W/\"13279f7fec5b48c0ce97e3145fb835b546a49656659a019779a68d27337df515\"",
+   "etag": "W/\"dd7ed7e9875a18bc17e68ee96c51c159019fba2e747d06d77f1e4d9e2e11ea46\"",
    "truncated": false,
    "path_count": 67,
    "matched": [
@@ -20115,15 +20392,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-19T05:10:22Z",
+  "collected_at": "2026-12-21T02:38:36Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-18",
+  "pushed_at": "2026-12-17",
   "stars": 10,
   "tree": {
-   "sha": "dfdaad6165a724d1419bc567222486ac116350f8",
-   "etag": "W/\"a70ef481a7cbd5d4c69c4b0375010fa4b0a2ddbf4005a566176713b154e12f4c\"",
+   "sha": "3c70131f8c8db184314b467056db3ff1c0585d4c",
+   "etag": "W/\"7028170998fcf3568ed18df1e25490868d1b114f77cc3e06e4aa4d78c09cc6b5\"",
    "truncated": false,
-   "path_count": 388,
+   "path_count": 389,
    "matched": [
     "src/requirements.txt",
     "etl/qr_codes/requirements.txt",
@@ -20252,8 +20529,8 @@
    {
     "path": "Dockerfile",
     "kind": "image",
-    "blob_sha": "4c9f184c0ca2338799fc18bc7e40739a3e1beeb2",
-    "bytes": 2937,
+    "blob_sha": "fee5b4725ffac20bbc9abe075800244ca5619628",
+    "bytes": 3499,
     "images": [
      "ubuntu:noble"
     ]
@@ -20261,10 +20538,10 @@
    {
     "path": "LOCAL_POSTGIS/Dockerfile",
     "kind": "image",
-    "blob_sha": "ae91348ff580b42b27807b1b180cda1f732bd2eb",
+    "blob_sha": "4ccfd011c450c5177aa5fe55b2e2b15d977749cd",
     "bytes": 301,
     "images": [
-     "postgis/postgis:13-3.4"
+     "postgis/postgis:17-3.7"
     ]
    }
   ],
@@ -21384,15 +21661,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:35:24Z",
+  "collected_at": "2026-12-21T02:14:16Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
+  "pushed_at": "2026-12-05",
   "stars": 17,
   "tree": {
-   "sha": "ab2d1c04f3c3b72a31825fd88e73f5880ff9b4b9",
-   "etag": "W/\"9789f608cb8df24de259c608efc3f6401ad89c4cbe03097490f344af818f1b09\"",
+   "sha": "a2a50938bc458b61328e7b51f00c5388628e3863",
+   "etag": "W/\"7c1c552f899a3d4513c60f2c5a46f1951c667d8df94af4f425315637b0f686bd\"",
    "truncated": false,
-   "path_count": 401,
+   "path_count": 519,
    "matched": [
     "go.mod",
     "bench/csrbench/go.mod",
@@ -21454,8 +21731,8 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "465ff1ff8b39daeb73868f7348c4f9691eec5a5d",
-    "bytes": 6561,
+    "blob_sha": "8db7913d2ff2f22ceba1d20613e8072a98b36e24",
+    "bytes": 8413,
     "images": [
      "postgres:18"
     ]
@@ -21463,20 +21740,20 @@
    {
     "path": ".github/workflows/e2e.yml",
     "kind": "ci",
-    "blob_sha": "e6d0a78f5feb33c01f1d6100f2a923981d2a5aa2",
-    "bytes": 3042
+    "blob_sha": "a867ac0734270703e203a1f3da0bb34657acbdd9",
+    "bytes": 3714
    },
    {
     "path": ".github/workflows/image.yml",
     "kind": "ci",
-    "blob_sha": "69bd8cb7666d048f16e14fbea8aa1923b6547041",
-    "bytes": 3521
+    "blob_sha": "4007732215ecc2ad6f4b2a021642f67268576bc9",
+    "bytes": 4558
    },
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "cca805e1c1048cc415fb17abd8712900ee02abec",
-    "bytes": 3358
+    "blob_sha": "81b51bc2e2ed57d16503878e47965fbb4fa8e4cf",
+    "bytes": 4136
    }
   ],
   "clues": {
@@ -21485,13 +21762,25 @@
    "docs_matrix": [],
    "paths": [
     "driver.go",
+    "driver_dialect_integration_test.go",
+    "driver_lazy_read_integration_test.go",
+    "driver_lazy_read_test.go",
     "driver_test.go",
     "driver_write_path_panic_integration_test.go",
     "driver_write_path_test.go",
+    "build/e2e-dialect.sh",
     "integration/driver_integration_test.go",
     "integration/driver_write_path_integration_test.go",
     "patches/bloodhound-driver.patch",
+    "internal/engine/dialect_check.go",
+    "internal/engine/dialect_check_integration_test.go",
+    "internal/engine/dialect_check_test.go",
+    "internal/engine/dialect_serving_test.go",
     "internal/engine/regex_dialect_parity_integration_test.go",
+    "internal/graphtest/dialect.go",
+    "internal/engine/dialect/dialect.go",
+    "internal/engine/dialect/dialect_test.go",
+    "internal/engine/interpret/dialect_test.go",
     "internal/engine/interpret/regex_dialect_test.go"
    ]
   },
@@ -21503,15 +21792,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-17T04:45:44Z",
+  "collected_at": "2026-12-21T02:36:33Z",
   "default_branch": "main",
-  "pushed_at": "2026-10-17",
+  "pushed_at": "2026-12-19",
   "stars": 11,
   "tree": {
-   "sha": "2ca41de1138e7d190faa097696b635334757a73a",
-   "etag": "W/\"bd17a02e0843d74ad47ef4ad1a7fcd11ffc51e0d29ba8f683aaa4af44471d5df\"",
+   "sha": "4a61b47900037a09c25420c6457be727e56a7fba",
+   "etag": "W/\"cc47b80069a225d223c4d43765d43252a12e4195dcfb6429d22a86f3a44c59d9\"",
    "truncated": false,
-   "path_count": 1240,
+   "path_count": 1246,
    "matched": [
     "package.json",
     "docs/package.json",
@@ -21738,13 +22027,14 @@
    {
     "path": "server/mozhno-web-api/build.gradle",
     "kind": "dep",
-    "blob_sha": "09301ce7b1d695019bcb7130dd920bf5d79a9111",
+    "blob_sha": "f28e2063c14685834c0ac70a32f21be276fb50ef",
     "ecosystem": "gradle",
-    "bytes": 1445,
+    "bytes": 1496,
     "names": [
      "org.springframework.boot:spring-boot-starter-web",
      "org.springframework.boot:spring-boot-starter-security",
      "org.springframework.boot:spring-boot-starter-validation",
+     "org.springframework:spring-tx",
      "org.springdoc:springdoc-openapi-starter-webmvc-ui",
      "io.micrometer:micrometer-core",
      "org.projectlombok:lombok"
