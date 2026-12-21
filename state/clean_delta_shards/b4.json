@@ -36750,5 +36750,984 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "d713f8c5efed+2": {
+  "fn": "ashvvvvv/prism-mail",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "PrismMail"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    1,
+    6
+   ],
+   [
+    "replace",
+    8,
+    13,
+    6,
+    11,
+    [
+     "CI",
+     "Python",
+     "FastAPI",
+     "Vue",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    15,
+    12,
+    13,
+    [
+     "简介 · 界面预览 · 功能特性 · 快速开始 · 配置说明 · Agent API · 开发与测试"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    13,
+    14
+   ],
+   [
+    "replace",
+    16,
+    21,
+    14,
+    15,
+    [
+     " PrismMail Workstation Overview"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    36,
+    15,
+    30
+   ],
+   [
+    "replace",
+    36,
+    39,
+    30,
+    33,
+    [
+     "|日间模式（Paper）|夜间模式（Espresso）|",
+     "|:---:|:---:|",
+     "|Editorial Light|Editorial Dark|"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    42,
+    33,
+    36
+   ],
+   [
+    "replace",
+    42,
+    45,
+    36,
+    39,
+    [
+     "|日间模式（Light）|夜间模式（Dark）|",
+     "|:---:|:---:|",
+     "|Cupertino Light|Cupertino Dark|"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    39,
+    42
+   ],
+   [
+    "replace",
+    48,
+    51,
+    42,
+    45,
+    [
+     "|日间模式（Porcelain）|夜间模式（Obsidian）|",
+     "|:---:|:---:|",
+     "|Obsidian Light|Obsidian Dark|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    54,
+    45,
+    48
+   ],
+   [
+    "replace",
+    54,
+    57,
+    48,
+    51,
+    [
+     "|自有域名 DNS 记录生成（MX / SPF / DKIM / DMARC）|第三方 IMAP / SMTP 账户接入|",
+     "|:---:|:---:|",
+     "|Domain DNS Records|External Mailbox Bridge|"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    83,
+    51,
+    77
+   ],
+   [
+    "replace",
+    83,
+    103,
+    77,
+    78,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    119,
+    78,
+    94
+   ],
+   [
+    "replace",
+    119,
+    136,
+    94,
+    95,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    143,
+    95,
+    102
+   ],
+   [
+    "replace",
+    143,
+    144,
+    102,
+    103,
+    [
+     "2. 参考根目录 .env.example 配置环境变量，确保运行用户对 `/var/vmail`、`/etc/postfix/vmailbox`、`/etc/postfix/virtual` 与 `/etc/dovecot/users` 具备读写权限。"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    157,
+    103,
+    116
+   ],
+   [
+    "replace",
+    157,
+    158,
+    116,
+    117,
+    [
+     "可通过环境变量配置运行参数（参考 .env.example）："
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    117,
+    118
+   ],
+   [
+    "replace",
+    159,
+    173,
+    118,
+    132,
+    [
+     "|变量名|默认值|说明|",
+     "|:---|:---|:---|",
+     "|`PRISM_INIT_PASSWORD`|随机生成|首次初始化数据库时设置的 `admin` 初始密码|",
+     "|`PRISM_ADMIN_EMAIL`|`admin@example.com`|管理员默认显示邮箱|",
+     "|`PRISM_DATA_DIR`|`backend/`|SQLite 数据库、`.master_key` 及会话吊销库目录|",
+     "|`PRISM_DATABASE_URL`|`sqlite:///<DATA_DIR>/prism_mail.db`|SQLAlchemy 数据库连接串|",
+     "|`PRISM_MASTER_KEY`|自动生成并持久化|加密外部邮箱凭据的主密钥种子|",
+     "|`PRISM_VMAIL_DIR`|`/var/vmail`|本地虚拟邮箱 Maildir 根目录|",
+     "|`PRISM_POSTFIX_VMAILBOX`|`/etc/postfix/vmailbox`|Postfix 虚拟邮箱表文件路径|",
+     "|`PRISM_POSTFIX_VIRTUAL`|`/etc/postfix/virtual`|Postfix 虚拟别名表文件路径（自动维护 `postmaster@` / `abuse@` 转发）|",
+     "|`PRISM_DOVECOT_USERS`|`/etc/dovecot/users`|Dovecot 用户文件路径|",
+     "|`PRISM_TRUSTED_PROXIES`|`127.0.0.1,::1`|受信任反向代理 IP 列表（逗号分隔）|",
+     "|`PRISM_ALLOWED_MAIL_PORTS`|`143,993,465,587,2525`|允许连接的外部 IMAP/SMTP 端口列表|",
+     "|`PRISM_DEV_ALLOW_NO_VMAIL`|`0`|设为 `1` 时允许在无 `/var/vmail` 环境下创建记录|"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    176,
+    132,
+    135
+   ],
+   [
+    "replace",
+    176,
+    177,
+    135,
+    136,
+    [
+     "使用 Gemini 网页版等需要 OAuth 的 MCP 客户端时，管理员可启用只读 OAuth 授权。用户在邮局确认后即可列出邮箱、搜索和阅读邮件，无需将长期 API 密钥交给客户端。默认关闭，原有 API Key 配置继续有效。"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    136,
+    137
+   ],
+   [
+    "replace",
+    178,
+    179,
+    137,
+    138,
+    [
+     "REST 自动化接口使用 `Authorization: Bearer <API_KEY>`（或 `X-API-Key`）鉴权，密钥可在工作台「设置 → API 密钥」或 `/account` 页面查看与轮换。完整参数与返回结构请参阅 AGENT_API.md，运行实例亦提供 `/docs`（OpenAPI）与 `GET /api/agent/spec`。"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    182,
+    138,
+    141
+   ],
+   [
+    "replace",
+    182,
+    191,
+    141,
+    150,
+    [
+     "|方法与路径|说明|",
+     "|:---|:---|",
+     "|`GET /api/agent/code`|按邮箱地址、发件人或时间范围提取最新验证码或验证链接|",
+     "|`GET /api/agent/mails/latest`|获取符合过滤条件的最新一封邮件|",
+     "|`GET /api/agent/mails`|多条件检索邮件列表（默认返回清洗后的纯文本正文与提取结果）|",
+     "|`GET /api/agent/mails/{id}/attachments`|获取附件列表，支持 `?extract_text=true` 提取 PDF/文本内容|",
+     "|`GET /api/agent/mails/{id}/attachments/{index}`|按索引流式下载原始附件文件|",
+     "|`POST /api/agent/mailboxes`|在指定自有域名下开通新邮箱|",
+     "|`POST /api/agent/send` / `POST /api/agent/reply`|发送新邮件或回复指定邮件（支持自有域名与已接入外部邮箱）|"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    198,
+    150,
+    157
+   ],
+   [
+    "replace",
+    198,
+    202,
+    157,
+    158,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    210,
+    158,
+    166
+   ],
+   [
+    "replace",
+    210,
+    223,
+    166,
+    167,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    242,
+    167,
+    186
+   ],
+   [
+    "replace",
+    242,
+    244,
+    186,
+    187,
+    [
+     "本项目基于 MIT License 开源。"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "fe08a3373e01+2": {
+  "fn": "shubhesh07/db-connect",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "macOS Windows License Downloads"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "DB Connect — PostgreSQL query with results, sidebar grouped by engine"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    12,
+    10,
+    12,
+    [
+     "**Guides:** MySQL · PostgreSQL · Redshift · DynamoDB · Redis · MongoDB · Elasticsearch / OpenSearch · ClickHouse · Case study: MySQL CPU 90% → 30%",
+     "**Compared with:** DataGrip · DBeaver · TablePlus · MySQL Workbench · Sequel Ace · pgAdmin · RedisInsight · NoSQL Workbench · Dynobase · MongoDB Compass · Studio 3T"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    15,
+    12,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    20,
+    17,
+    20,
+    [
+     "|**macOS** (recommended: Homebrew)|`brew install --cask shubhesh07/db-connect/db-connect`|",
+     "|**macOS** (no Homebrew)|`curl -fsSL https://github.com/shubhesh07/db-connect/releases/latest/download/install.sh \\|bash`|",
+     "|**Windows**|Download DBConnect-Windows-Setup.exe|"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "Full manual-download links (DMG, portable ZIPs) are in Manual downloads below."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    34,
+    22,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     "||MySQL|Redshift|DynamoDB|Elasticsearch / OpenSearch|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    35,
+    36
+   ],
+   [
+    "replace",
+    36,
+    52,
+    36,
+    52,
+    [
+     "|SQL query editor|✅|✅|—|✅ (`_sql` / `_plugins/_sql`) + Kibana-style console|",
+     "|PartiQL query editor|—|—|✅|—|",
+     "|Visual Scan/Query/GetItem builder|—|—|✅|—|",
+     "|Schema/table browser|✅|✅|✅|✅ (indices, aliases, mapping fields)|",
+     "|Context-aware autocomplete|✅|✅|✅ (keywords, tables, per-table attributes)|✅ (endpoints, query DSL, mapped fields)|",
+     "|EXPLAIN visualization|✅|✅|—|✅ (Profile and Explain trees)|",
+     "|Inline row editing|✅|✅|✅ (item editor)|✅ (grid + document editor)|",
+     "|Table designer (CREATE/ALTER)|✅|—|—|—|",
+     "|Index manager|✅|—|—|✅ (new/delete index, aliases, reindex)|",
+     "|Transactions|✅|—|—|—|",
+     "|SSH tunnel|✅|—|—|✅|",
+     "|GSI-aware querying|—|—|✅|—|",
+     "|Multiple AWS auth modes (access key, SSO profile, IAM role)|—|—|✅|—|",
+     "|Real backup/restore (`mysqldump`)|✅|✅|—|—|",
+     "|Native performance monitoring|✅|✅|✅ (your session’s scans, queries and table snapshots)|✅ (health, rates, tasks, shards, hot threads)|",
+     "|Export (CSV, JSON, Excel)|✅|✅|✅|✅ (streams through cursor or scroll)|"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    55,
+    52,
+    55
+   ],
+   [
+    "replace",
+    55,
+    56,
+    55,
+    56,
+    [
+     "New in v3.7.0, the seventh engine. Full guide."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    68,
+    56,
+    68
+   ],
+   [
+    "replace",
+    68,
+    69,
+    68,
+    69,
+    [
+     "New in v3.8.0, the eighth engine. Full guide."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    80,
+    69,
+    80
+   ],
+   [
+    "replace",
+    80,
+    81,
+    80,
+    81,
+    [
+     "|Feature|DB Connect|DBeaver (Community)|DataGrip|TablePlus|Beekeeper Studio (Community)|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    81,
+    82
+   ],
+   [
+    "replace",
+    82,
+    91,
+    82,
+    91,
+    [
+     "|Price|Free|Free|Free (non-commercial) / paid¹ (commercial)|$99+ one-time²|Free|",
+     "|MySQL|✅|✅|✅|✅|✅|",
+     "|Redshift|✅|✅|✅|✅|✅|",
+     "|DynamoDB|✅ (PartiQL + visual builder)|— (paid tiers only)|✅|✅|— (paid tiers only)³|",
+     "|Native app (not JVM/Electron)|✅|—|—|✅|—|",
+     "|Download size (macOS)⁴|35 MB|125 MB|1,270 MB|165 MB|378 MB|",
+     "|SSH tunnel|✅|✅|✅|✅|✅|",
+     "|macOS|✅|✅|✅|✅|✅|",
+     "|Windows|✅|✅|✅|✅|✅|"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    103,
+    91,
+    103
+   ],
+   [
+    "replace",
+    103,
+    104,
+    103,
+    104,
+    [
+     "|Feature|DB Connect|MySQL Workbench|Sequel Ace|"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    104,
+    105
+   ],
+   [
+    "replace",
+    105,
+    115,
+    105,
+    115,
+    [
+     "|Price|Free|Free (Community)|Free (open source, MIT)|",
+     "|MySQL|✅|✅|✅|",
+     "|Redshift|✅|—|—|",
+     "|DynamoDB|✅|—|—|",
+     "|Native app|✅|✅|✅|",
+     "|Platforms|macOS, Windows|macOS, Windows, Linux|macOS only|",
+     "|SSH tunnel|✅|✅|✅|",
+     "|Query history|✅|✅ (persists across restarts)|✅|",
+     "|EXPLAIN|✅ Visual|✅ Visual|✅ (text output)|",
+     "|Backup/restore|✅|✅|✅ (SQL dump-based)|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    144,
+    115,
+    144
+   ],
+   [
+    "replace",
+    144,
+    145,
+    144,
+    145,
+    [
+     "|Shortcut|Action|"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    145,
+    146
+   ],
+   [
+    "replace",
+    146,
+    153,
+    146,
+    153,
+    [
+     "|`Cmd+Enter`|Execute query|",
+     "|`Cmd+D`|Duplicate line or selection (editor), duplicate row (results)|",
+     "|`Cmd+K`|Command palette|",
+     "|`Cmd+T` / `Cmd+W`|New tab / close tab|",
+     "|`Cmd+S`|Save query|",
+     "|`Cmd+Shift+F`|Format SQL|",
+     "|`Cmd+E`|EXPLAIN current query|"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    171,
+    153,
+    171
+   ],
+   [
+    "replace",
+    171,
+    172,
+    171,
+    172,
+    [
+     "MySQL Performance Overview showing health findings for row locks and full table scans alongside tiles for queries per second, threads running, buffer pool hit rate, slow queries, table scans, rows read, temp tables on disk, row lock waits, network and uptime"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    174,
+    172,
+    174
+   ],
+   [
+    "replace",
+    174,
+    175,
+    174,
+    175,
+    [
+     "Redis key browser"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    177,
+    175,
+    177
+   ],
+   [
+    "replace",
+    177,
+    178,
+    177,
+    178,
+    [
+     "Redis analysis"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    180,
+    178,
+    180
+   ],
+   [
+    "replace",
+    180,
+    181,
+    180,
+    181,
+    [
+     "Redis console"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    183,
+    181,
+    183
+   ],
+   [
+    "replace",
+    183,
+    184,
+    183,
+    184,
+    [
+     "Explain Analyze"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    186,
+    184,
+    186
+   ],
+   [
+    "replace",
+    186,
+    199,
+    186,
+    187,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    202,
+    187,
+    190
+   ],
+   [
+    "replace",
+    202,
+    203,
+    190,
+    191,
+    [
+     "Free for personal and commercial use, no subscription, no feature paywall, no account required. Source code is not open source (see License)."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    220,
+    191,
+    208
+   ],
+   [
+    "replace",
+    220,
+    223,
+    208,
+    209,
+    [
+     "Open an issue on GitHub — see Author below."
+    ]
+   ],
+   [
+    "equal",
+    223,
+    228,
+    209,
+    214
+   ],
+   [
+    "replace",
+    228,
+    229,
+    214,
+    215,
+    [
+     "|File|Description|"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    230,
+    215,
+    216
+   ],
+   [
+    "replace",
+    230,
+    232,
+    216,
+    218,
+    [
+     "|DBConnect-macOS.dmg|macOS installer (DMG)|",
+     "|DBConnect-mac.zip|macOS portable (ZIP)|"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    243,
+    218,
+    229
+   ],
+   [
+    "replace",
+    243,
+    244,
+    229,
+    230,
+    [
+     "|File|Description|"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    245,
+    230,
+    231
+   ],
+   [
+    "replace",
+    245,
+    247,
+    231,
+    233,
+    [
+     "|DBConnect-Windows-Setup.exe|Windows installer (NSIS)|",
+     "|DBConnect-Windows.zip|Windows portable (ZIP)|"
+    ]
+   ],
+   [
+    "equal",
+    247,
+    252,
+    233,
+    238
+   ],
+   [
+    "replace",
+    252,
+    253,
+    238,
+    239,
+    [
+     "|File|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    254,
+    239,
+    240
+   ],
+   [
+    "replace",
+    254,
+    257,
+    240,
+    243,
+    [
+     "|`connections.enc`|Encrypted connection profiles|",
+     "|`history.db`|Query execution history|",
+     "|`saved_queries.db`|Named saved queries|"
+    ]
+   ],
+   [
+    "equal",
+    257,
+    265,
+    243,
+    251
+   ],
+   [
+    "replace",
+    265,
+    266,
+    251,
+    252,
+    [
+     "- DB Connect: a database IDE that lets your AI assistant actually query your database — the v2.2.0 launch post, on the MCP integration and why it's built with Go + Wails instead of Electron."
+    ]
+   ],
+   [
+    "equal",
+    266,
+    270,
+    252,
+    256
+   ],
+   [
+    "replace",
+    270,
+    272,
+    256,
+    258,
+    [
+     "- LinkedIn",
+     "- GitHub"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    274,
+    258,
+    260
+   ],
+   [
+    "replace",
+    274,
+    277,
+    260,
+    261,
+    [
+     "DB Connect is freeware: free for personal and commercial use, and closed source. See LICENSE. This repository holds the downloads, changelog and documentation, not the source code."
+    ]
+   ],
+   [
+    "equal",
+    277,
+    280,
+    261,
+    264
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

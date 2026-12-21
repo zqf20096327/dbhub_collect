@@ -46253,5 +46253,1246 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "e491e2120395+2": {
+  "fn": "guanxi660-crypto/SubPilot",
+  "clean_ver": "2",
+  "raw_lines": 10,
+  "ops": [
+   [
+    "equal",
+    0,
+    10,
+    0,
+    10
+   ],
+   [
+    "replace",
+    10,
+    23,
+    10,
+    11,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    27,
+    11,
+    15
+   ],
+   [
+    "replace",
+    27,
+    36,
+    15,
+    24,
+    [
+     "|模块|能做什么|",
+     "|---|---|",
+     "|**订阅**|新增 / 编辑 / 克隆 / 删除；URI 与 Clash YAML 混输；节点级算子链；一个节点一个行号；可拖拽调高编辑区|",
+     "|**组合**|把多条订阅按顺序拼成一条，统一输出、单独分发|",
+     "|**文件**|规则集、模板、片段等文本资产，可生成分发链接与带时效的分享码|",
+     "|**转换**|调外部后端（默认公益 SCE）或内置通道，输出 Clash / sing-box / Shadowrocket 等；参数快照可保存复用|",
+     "|**同步**|GitHub Gist、WebDAV 备份与恢复；Telegram Bot 推送与菜单交互|",
+     "|**MCP**|内置 MCP 服务端，PAT 分读写两档，12 个工具，模型可直接管理订阅|",
+     "|**设置**|站点对外地址、分发密钥、主题（亮 / 暗 / 玻璃）|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    39,
+    24,
+    27
+   ],
+   [
+    "replace",
+    39,
+    44,
+    27,
+    32,
+    [
+     "|||",
+     "|---|---|",
+     "|概览|订阅|",
+     "|订阅编辑|转换|",
+     "|文件|MCP|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    32,
+    33
+   ],
+   [
+    "replace",
+    45,
+    46,
+    33,
+    34,
+    [
+     "更多页面与亮色 / 暗色 / 玻璃三种主题见 shots/。"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    51,
+    34,
+    39
+   ],
+   [
+    "replace",
+    51,
+    52,
+    39,
+    40,
+    [
+     "Deploy to Cloudflare Workers"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    55,
+    40,
+    43
+   ],
+   [
+    "replace",
+    55,
+    61,
+    43,
+    49,
+    [
+     "|表单项|怎么填|",
+     "|---|---|",
+     "|项目名称|默认 `subpilot`，可改|",
+     "|`SUBPILOT_TOKEN`|**唯一必填**。随机串（`openssl rand -hex 24`）或 UUID，这就是登录令牌|",
+     "|`SUB_BACKEND`|已预填公益后端，不用动|",
+     "|启用预构建|保持开启（部署时自动构建前端）|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    104,
+    49,
+    92
+   ],
+   [
+    "replace",
+    104,
+    110,
+    92,
+    98,
+    [
+     "|凭据|用途|",
+     "|---|---|",
+     "|`SUBPILOT_TOKEN`|登录面板、调用 `/api/*`。为空时受保护接口全部 401（fail-closed）|",
+     "|分发密钥|`/feed/*`、`/download/*` 的只读访问，由服务端用 HMAC 派生，无需暴露主令牌|",
+     "|分享码|`/share/*`，可设时效，适合临时给第三方|",
+     "|PAT（`spp_…`）|仅用于 `/mcp`，分 `read` / `write`，明文只显示一次，库里存 SHA-256|"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    127,
+    98,
+    115
+   ],
+   [
+    "replace",
+    127,
+    133,
+    115,
+    116,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    137,
+    116,
+    120
+   ],
+   [
+    "replace",
+    137,
+    148,
+    120,
+    131,
+    [
+     "|工具|scope|说明|",
+     "|---|---|---|",
+     "|`meta.whoami`|read|当前 Token 的身份与站点信息|",
+     "|`subs.list` / `subs.get`|read|列出 / 读取订阅|",
+     "|`subs.preview`|read|预览解析结果，不落库|",
+     "|`subs.create` / `subs.update` / `subs.delete`|write|增删改订阅|",
+     "|`collections.list`|read|列出组合|",
+     "|`files.list`|read|列出文件资产|",
+     "|`convert.link`|read|生成订阅的转换 / 分发链接|",
+     "|`settings.get`|read|读取站点设置（敏感字段已脱敏）|",
+     "|`stats.get`|read|读取访问统计|"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    155,
+    131,
+    138
+   ],
+   [
+    "replace",
+    155,
+    167,
+    138,
+    150,
+    [
+     "|协议|覆盖范围|",
+     "|---|---|",
+     "|`vless://`|TLS / Reality（pbk、sid）/ ws / grpc / xhttp / ECH|",
+     "|`vmess://`|标准 base64 JSON|",
+     "|`trojan://`|TLS / Reality / ws / grpc|",
+     "|`ss://`|含 SS2022、`plugin=obfs-local` / `v2ray-plugin`|",
+     "|`hysteria://` / `hysteria2://` / `hy2://`|含带宽、混淆、`pinSHA256`|",
+     "|`tuic://`|v5|",
+     "|`anytls://`|含 uTLS 指纹|",
+     "|`snell://`|Potatso 社区格式：`snell://PSK@host:port?version=1-6`；`mode` / `userkey` 仅 v6，`obfs` 仅 v3–5|",
+     "|`socks://` / `socks5://` / `http://` / `https://`|明写 `:80` / `:443` 也能识别|",
+     "|`mierus://`|一个链接含 TCP+UDP 双绑定时自动拆成两个节点|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    173,
+    150,
+    156
+   ],
+   [
+    "replace",
+    173,
+    181,
+    156,
+    164,
+    [
+     "|协议|输入方式|",
+     "|---|---|",
+     "|`mieru`|Clash YAML，或 `mierus://` 链接（mieru-lite 的输出格式）|",
+     "|`wireguard`|Clash YAML|",
+     "|`ssh`|Clash YAML|",
+     "|`ssr` / `ssd`|Clash YAML|",
+     "|`trojan-go`|Clash YAML（或改用标准 `trojan://`）|",
+     "|其他 mihomo 支持的协议|Clash YAML 原样透传|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    187,
+    164,
+    170
+   ],
+   [
+    "replace",
+    187,
+    192,
+    170,
+    175,
+    [
+     "|来源构成|输出格式|说明|",
+     "|---|---|---|",
+     "|纯 URI 节点|base64 URI 列表|原样透传，参数零损耗，兼容所有客户端|",
+     "|纯 Clash YAML 节点|Clash YAML|节点对象原样保留|",
+     "|**URI + YAML 混源**|**Clash YAML**|URI 节点转成 mihomo 对象，不再丢弃 YAML 源节点|"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    198,
+    175,
+    181
+   ],
+   [
+    "replace",
+    198,
+    204,
+    181,
+    187,
+    [
+     "|客户端|混源输出（Clash YAML）|",
+     "|---|---|",
+     "|OpenClash / mihomo / Clash Verge Rev|✅ 全部节点可用|",
+     "|v2rayN / v2rayNG（新版，支持 YAML）|⚠️ 仅 vless / vmess / trojan / ss 可用；hysteria2 / tuic / anytls 需切 sing-box 内核|",
+     "|仅支持 base64 订阅的旧客户端|❌ 无法识别|",
+     "|**mieru** / **snell**|❌ mihomo / Surge 系专属，v2ray / sing-box 内核都不支持|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    226,
+    187,
+    209
+   ],
+   [
+    "replace",
+    226,
+    231,
+    209,
+    214,
+    [
+     "|方式|用法|",
+     "|---|---|",
+     "|转换页参数|勾「跳过证书验证」（`scv=true`），走外部后端时对全部 TLS 节点生效；内置通道不认这个全局开关|",
+     "|节点 URI 自带|`insecure=1` / `allow_insecure=1`（hy2 / tuic 常见）→ 该节点自动带 `skip-cert-verify: true`|",
+     "|节点算子|Quick Settings 填 `{\"skip-cert-verify\": true}`（仅 Clash YAML 形态的节点可用）|"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    236,
+    214,
+    219
+   ],
+   [
+    "replace",
+    236,
+    242,
+    219,
+    225,
+    [
+     "|变量|默认|说明|",
+     "|---|---|---|",
+     "|`SUBPILOT_TOKEN`|空|**访问令牌，为空时受保护接口全部 401**。必填|",
+     "|`SUB_BACKEND`|`https://subpilot.57995799.xyz`|转换后端（SCE）地址；留空用公益默认值，也可登录后在「转换」页改|",
+     "|`PORT`|`8795`|Node 运行时监听端口|",
+     "|`DB_FILE`|`apps/server/data/subpilot.db`|Node 运行时的 SQLite 文件路径|"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    246,
+    225,
+    229
+   ],
+   [
+    "replace",
+    246,
+    247,
+    229,
+    230,
+    [
+     "有稳定性要求请自建 SubConverter-Extended，"
+    ]
+   ],
+   [
+    "equal",
+    247,
+    257,
+    230,
+    240
+   ],
+   [
+    "replace",
+    257,
+    268,
+    240,
+    241,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    303,
+    241,
+    276
+   ],
+   [
+    "replace",
+    303,
+    304,
+    276,
+    277,
+    [
+     "AGPL-3.0-only，见 LICENSE。第三方组件与出处见 NOTICE。"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    305,
+    277,
+    278
+   ],
+   [
+    "replace",
+    305,
+    307,
+    278,
+    280,
+    [
+     "算子链 DSL 与 Sub-Store 部分兼容；",
+     "转换能力基于 SubConverter-Extended。"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "8820964ce403+2": {
+  "fn": "marcelnishihara/instagram-followers-list",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "**Language:** 🇺🇸 English | 🇧🇷 Português (BR)"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    4,
+    1,
+    4
+   ],
+   [
+    "replace",
+    4,
+    13,
+    4,
+    11,
+    [
+     "Project Status: Active",
+     "Release",
+     "Antigravity Plugin",
+     "Python Version",
+     "SQLite",
+     "SDD",
+     "Antigravity Skills"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    16,
+    11,
+    14
+   ],
+   [
+    "replace",
+    16,
+    22,
+    14,
+    18,
+    [
+     "Features •",
+     "Antigravity Skills •",
+     "Quick Start •",
+     "Architecture"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    25,
+    18,
+    21
+   ],
+   [
+    "delete",
+    25,
+    27,
+    21,
+    21
+   ],
+   [
+    "equal",
+    27,
+    32,
+    21,
+    26
+   ],
+   [
+    "replace",
+    32,
+    35,
+    26,
+    27,
+    [
+     "You drop your `.zip` files into `data/` and get instant answers: who unfollowed you, who changed their `@username`, how your account evolved over time, and a safe cleanup workflow."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    44,
+    27,
+    36
+   ],
+   [
+    "delete",
+    44,
+    46,
+    36,
+    36
+   ],
+   [
+    "equal",
+    46,
+    50,
+    36,
+    40
+   ],
+   [
+    "replace",
+    50,
+    59,
+    40,
+    47,
+    [
+     "|Skill|What it does|Example prompt|",
+     "|:---|:---|:---|",
+     "|**`/analyse`**|Detects and ingests any new `.zip` files in `data/` and summarizes your database health|`/analyse`|",
+     "|**`/instagram-analytics`**|Generates formatted tables (`non-mutuals`, `evolution`, `renames`), runs interactive `unknown` triage forms, and manages `account_type`s|`/instagram-analytics Show non-mutuals excluding influencers`|",
+     "|**`/timeline`**|Displays a 2-column chronological timeline with filters (`--clean`, `--export`, `--posts`, `--feed`, `--stories`, `--follow-request`, `--unfollow`, `--follow-back`, `--help`)|`/timeline --follow-back --limit 10`|",
+     "|**`/instagram-cleanup`**|Executes your approved `to_unfollow` queue safely via `/browser` (supporting standard unfollow or **soft-block** `Block → Unblock` for mutuals)|`/instagram-cleanup`|",
+     "|**`/validate-browser-env`**|Audits WSL2 ↔ Windows Chrome DevTools connectivity before running `/browser`|`/validate-browser-env`|"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    62,
+    47,
+    50
+   ],
+   [
+    "replace",
+    62,
+    63,
+    50,
+    51,
+    [
+     "1. **Export your Instagram data in JSON format** and place the `.zip` archive(s) in `data/`."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    76,
+    51,
+    64
+   ],
+   [
+    "replace",
+    76,
+    78,
+    64,
+    65,
+    [
+     " Optional: Install as Antigravity Plugin & Global CLI, CSV Export, and Tests "
+    ]
+   ],
+   [
+    "equal",
+    78,
+    83,
+    65,
+    70
+   ],
+   [
+    "replace",
+    83,
+    96,
+    70,
+    71,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    71,
+    72
+   ],
+   [
+    "delete",
+    97,
+    101,
+    72,
+    72
+   ],
+   [
+    "equal",
+    101,
+    104,
+    72,
+    75
+   ],
+   [
+    "replace",
+    104,
+    108,
+    75,
+    79,
+    [
+     "- **Architecture & Database Schema** — Mermaid diagrams (`flowchart` & `erDiagram`), pipeline internals, and legacy `v0.x` context (Issues #1 and #2).",
+     "- **Database Backup & Restore Guide** — How to safely back up and restore `data/instagram.db`.",
+     "- **SDD Specifications** — Formal contracts for the data model (`001`), ingestion (`002`), workflows (`003`), timeline (`004`), and plugin packaging (`005`).",
+     "- **Workspace Rules** — Agent safety, privacy, and communication guidelines."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "7c20012f32db+2": {
+  "fn": "vicentereig/quaid",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Quaid — Remember why. Shared project memory for BB and Codex."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    17,
+    3,
+    17
+   ],
+   [
+    "replace",
+    17,
+    24,
+    17,
+    24,
+    [
+     "|Command|What it does|",
+     "|---|---|",
+     "|`quaid`|Show a brief with up to three recent commits.|",
+     "|`quaid recall \"search terms\"`|Rank matches from commit messages and changed paths. Omit the query for the brief.|",
+     "|`quaid status`|Check whether this worktree is registered.|",
+     "|`quaid uninstall`|Remove Quaid’s hooks and registration here. Local data stays on disk.|",
+     "|`quaid --version`|Print the installed version (`quaid 0.2.0` for this release).|"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    24,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     "The optional BB plugin adds `quaid_recall` to local Codex threads. Build it from a writable copy of `$(brew --prefix quaid)/libexec/bb-plugin-quaid`."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    29,
+    26,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     "Read what Quaid remembers for scope and retention or how recall works for implementation details."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    32,
+    30,
+    32
+   ],
+   [
+    "delete",
+    32,
+    33,
+    32,
+    32
+   ],
+   [
+    "equal",
+    33,
+    34,
+    32,
+    33
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "71a11c298974+2": {
+  "fn": "MULLANGIROVAN/AI-Ecommerce-Microservices-Platform",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "equal",
+    0,
+    7,
+    0,
+    7
+   ],
+   [
+    "delete",
+    7,
+    9,
+    7,
+    7
+   ],
+   [
+    "equal",
+    9,
+    20,
+    7,
+    18
+   ],
+   [
+    "replace",
+    20,
+    41,
+    18,
+    19,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    45,
+    19,
+    23
+   ],
+   [
+    "replace",
+    45,
+    46,
+    23,
+    24,
+    [
+     "|Category|Technologies|"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    24,
+    25
+   ],
+   [
+    "replace",
+    47,
+    61,
+    25,
+    39,
+    [
+     "|Backend|Java, Spring Boot, Node.js, Express.js, Python, FastAPI|",
+     "|API Gateway|Spring Cloud Gateway|",
+     "|Service Discovery|Netflix Eureka|",
+     "|Security|Spring Security, JWT|",
+     "|Databases|MySQL, PostgreSQL|",
+     "|ORM|Spring Data JPA, Prisma|",
+     "|Messaging|Apache Kafka|",
+     "|Caching|Redis|",
+     "|Search|Elasticsearch|",
+     "|AI/ML|Python, FastAPI, Machine Learning, Generative AI|",
+     "|Containerization|Docker|",
+     "|Cloud|AWS|",
+     "|CI/CD|GitHub Actions|",
+     "|Version Control|Git, GitHub|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    146,
+    39,
+    124
+   ],
+   [
+    "delete",
+    146,
+    148,
+    124,
+    124
+   ],
+   [
+    "equal",
+    148,
+    169,
+    124,
+    145
+   ],
+   [
+    "replace",
+    169,
+    183,
+    145,
+    146,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    189,
+    146,
+    152
+   ],
+   [
+    "replace",
+    189,
+    190,
+    152,
+    153,
+    [
+     "|Component|Status|"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    191,
+    153,
+    154
+   ],
+   [
+    "replace",
+    191,
+    204,
+    154,
+    167,
+    [
+     "|Eureka Server|Completed|",
+     "|API Gateway|Completed|",
+     "|Authentication Service|Completed|",
+     "|Product Service|Completed|",
+     "|User Service|In development|",
+     "|Order Service|Planned|",
+     "|Payment Service|Planned|",
+     "|Notification Service|Planned|",
+     "|Search Service|Planned|",
+     "|AI Recommendation Service|Planned|",
+     "|Docker Deployment|Pending|",
+     "|AWS Deployment|Pending|",
+     "|CI/CD Pipeline|Pending|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    241,
+    167,
+    204
+   ],
+   [
+    "replace",
+    241,
+    242,
+    204,
+    205,
+    [
+     "|Service|Port|"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    243,
+    205,
+    206
+   ],
+   [
+    "replace",
+    243,
+    248,
+    206,
+    211,
+    [
+     "|API Gateway|8080|",
+     "|Eureka Server|8761|",
+     "|Auth Service|8081|",
+     "|Product Service|Configured in service application properties|",
+     "|User Service|8083 (planned configuration)|"
+    ]
+   ],
+   [
+    "equal",
+    248,
+    285,
+    211,
+    248
+   ],
+   [
+    "replace",
+    285,
+    288,
+    248,
+    249,
+    [
+     "GitHub | LinkedIn"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    290,
+    249,
+    251
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "47b5e5e6060c+2": {
+  "fn": "cozystack/keycloak-kms-proxy",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "ci",
+     "license"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    9,
+    4,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "The point of a wire-protocol proxy (rather than storage encryption or in-DB triggers) is **where the key lives**: in the proxy process and the KMS, *outside* PostgreSQL. That defends against a DB administrator with a live-DB shell or a SQL dump on a running database, and against a Keycloak pod that bypasses the application and reads the DB directly. It does not protect against an attacker who has compromised the proxy process itself, or Keycloak itself (Keycloak legitimately sees plaintext). The structured analysis is in docs/threat-model.md."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    15,
+    10,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "Every encrypted value carries a self-describing `$KKP$<fmt>.<scheme>.<keyver>.<base64url-ciphertext>` marker. A markerless value is treated as plaintext that has not been migrated yet, so the proxy can run against a partially-encrypted database while backfill catches up."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    19,
+    16,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     "|Column|Scheme|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    25,
+    21,
+    25,
+    [
+     "|`USER_ENTITY.USERNAME` / `USER_ENTITY.EMAIL`|deterministic (AES-SIV) + lower-case|login by username/email keeps working|",
+     "|`USER_ENTITY.FIRST_NAME` / `USER_ENTITY.LAST_NAME`|non-deterministic (AES-GCM)|not searched|",
+     "|`USER_ATTRIBUTE.VALUE` / `USER_ATTRIBUTE.LONG_VALUE` (when `NAME LIKE 'pii-%'`)|non-deterministic|`LONG_VALUE_HASH` is left untouched so Keycloak's blind-index search keeps working|",
+     "|`CREDENTIAL.SECRET_DATA` / `CREDENTIAL.CREDENTIAL_DATA`|non-deterministic|defence-in-depth on top of password hashing|"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    30,
+    25,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     "The proxy binary lives in `cmd/proxy`; `pg_query_go` links against the embedded PostgreSQL parser via cgo, so the multi-stage `Dockerfile` builds with `CGO_ENABLED=1` on `golang:1.26.2-bookworm` and ships on `gcr.io/distroless/base-debian12:nonroot`. `make image` builds the container image; `make build`, `make test`, and `make lint` cover the Go toolchain."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    36,
+    31,
+    36
+   ],
+   [
+    "replace",
+    36,
+    37,
+    36,
+    37,
+    [
+     "|Variable|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    37,
+    38
+   ],
+   [
+    "replace",
+    38,
+    52,
+    38,
+    52,
+    [
+     "|`KKP_LISTEN_ADDR`|listen address (e.g. `:5432`)|",
+     "|`KKP_BACKEND_ADDR`|CNPG read-write address|",
+     "|`KKP_UPSTREAM_USER` / `KKP_UPSTREAM_PASSWORD`|credential the proxy verifies on the upstream (Keycloak) SCRAM leg|",
+     "|`KKP_BACKEND_USER` / `KKP_BACKEND_PASSWORD`|credential the proxy uses on the downstream (CNPG) SCRAM leg|",
+     "|`KKP_KEK`|base64 32-byte KEK for the static KMS (mutually exclusive with the Vault settings below)|",
+     "|`KKP_VAULT_ADDR` / `KKP_VAULT_KEY_NAME` / `KKP_VAULT_MOUNT`|Vault Transit KMS settings|",
+     "|`KKP_VAULT_KUBERNETES_ROLE` / `KKP_VAULT_KUBERNETES_MOUNT` / `KKP_VAULT_KUBERNETES_JWT_FILE`|Vault Kubernetes auth (**recommended**): the proxy logs in with its projected ServiceAccount token (mount defaults to `kubernetes`, JWT file to the standard in-pod path)|",
+     "|`KKP_VAULT_ROLE_ID` / `KKP_VAULT_SECRET_ID` / `KKP_VAULT_APPROLE_MOUNT`|Vault AppRole auth: the proxy logs in and re-authenticates on demand (mount defaults to `approle`)|",
+     "|`KKP_VAULT_TOKEN`|static Vault token auth (mutually exclusive with the AppRole / Kubernetes options)|",
+     "|`KKP_DEKSET_FILE`|path to a JSON-encoded wrapped DEK set (lets the proxy and the backfill tool share a key)|",
+     "|`KKP_FIELDS`|`disabled`, `email-only`, or empty for the full default set|",
+     "|`KKP_LENIENT`|`true` downgrades fail-loud rules to passthrough — needed only to migrate a database created before Keycloak 8 (fresh installs pass the Liquibase bootstrap in strict mode, see runbook §7), must be off in steady state|",
+     "|`KKP_TLS_CERT_FILE` / `KKP_TLS_KEY_FILE`|PEM cert + key for TLS termination on the listener|",
+     "|`KKP_METRICS_ADDR`|optional Prometheus `/metrics` address (e.g. `:9090`)|"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    57,
+    52,
+    57
+   ],
+   [
+    "replace",
+    57,
+    58,
+    57,
+    58,
+    [
+     "On Cozystack the proxy is integrated into the `keycloak` system package as an optional, flag-gated feature — enabling encryption in the Keycloak chart deploys the proxy and repoints Keycloak at it automatically. See the Cozystack `keycloak` package for the values flag."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    58,
+    59
+   ],
+   [
+    "replace",
+    59,
+    60,
+    59,
+    60,
+    [
+     "The operator-facing guides live under `docs/`: operator-guide, runbook, migration of an existing Keycloak, and compliance mapping."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    63,
+    60,
+    63
+   ],
+   [
+    "replace",
+    63,
+    64,
+    63,
+    64,
+    [
+     "`cmd/backfill` (generate-dekset, encrypt-rows) is the offline-migration tool for an existing Keycloak. With Keycloak stopped it (a) mints a wrapped DEK set, and (b) walks every configured PII column and converts plaintext rows to ciphertext idempotently — the `$KKP$` marker means a re-run is a no-op on already-encrypted rows. Mount the resulting `dekset.json` into the proxy as a `Secret` (`KKP_DEKSET_FILE`) and switch `KKP_FIELDS` to encrypt; Keycloak comes back online with the same data. The end-to-end procedure is in docs/migration-existing-keycloak.md."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    70,
+    64,
+    70
+   ],
+   [
+    "replace",
+    70,
+    73,
+    70,
+    73,
+    [
+     " - **Kubernetes** (`KKP_VAULT_KUBERNETES_ROLE`; mount via `KKP_VAULT_KUBERNETES_MOUNT`, default `kubernetes`; JWT via `KKP_VAULT_KUBERNETES_JWT_FILE`, default the standard in-pod ServiceAccount token path) — **recommended**. The proxy logs in with its projected ServiceAccount token, re-read from disk each login so the kubelet's rotation is picked up. No long-lived credential is stored.",
+     " - **AppRole** (`KKP_VAULT_ROLE_ID` + `KKP_VAULT_SECRET_ID`, mount via `KKP_VAULT_APPROLE_MOUNT`). The `secret_id` must stay reusable — provision the role without `secret_id_num_uses=1` and with a `secret_id_ttl` no shorter than the token TTL, otherwise the on-demand re-login fails once the secret id is consumed or expires.",
+     " - **Static token** (`KKP_VAULT_TOKEN`) — simplest; a long-lived token in a Secret."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    73,
+    74
+   ],
+   [
+    "replace",
+    74,
+    75,
+    74,
+    75,
+    [
+     " For all methods give a `token_ttl` comfortably above the 30s renew skew, and point `KKP_VAULT_ADDR` at an HTTPS endpoint — credentials travel on every login."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    84,
+    75,
+    84
+   ],
+   [
+    "replace",
+    84,
+    85,
+    84,
+    85,
+    [
+     "`cmd/gen-keycloak-tests` parses a pinned Keycloak `model/jpa` source tree and emits a deterministic golden corpus (`testdata/keycloak/<version>/corpus.json`) describing entities, columns and `@NamedQuery` declarations. `internal/keycloakmodel` cross-checks the hand-derived `Keycloak260()` model against that corpus, so schema/query drift on a Keycloak upgrade surfaces as a reviewable diff *before* the upgrade lands in the cluster:"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    98,
+    85,
+    98
+   ],
+   [
+    "replace",
+    98,
+    110,
+    98,
+    99,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    113,
+    99,
+    102
+   ],
+   [
+    "replace",
+    113,
+    115,
+    102,
+    103,
+    [
+     "Apache License 2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

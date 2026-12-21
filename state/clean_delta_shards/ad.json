@@ -35803,5 +35803,2720 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "9746b1a8dad7+2": {
+  "fn": "Sealjay/mcp-whatsapp",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    10,
+    2,
+    10,
+    [
+     "License: MIT",
+     "CI",
+     "Go 1.26+",
+     "MCP",
+     "45 tools",
+     "whatsmeow",
+     "Sealjay/mcp-whatsapp MCP server",
+     "GitHub issues"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    10,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "Use this MCP server to search cached conversations, send messages and manage groups through your WhatsApp account. The Go binary uses whatsmeow to connect to WhatsApp. One daemon maintains the local SQLite cache and serves multiple MCP clients."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "Start `whatsapp-mcp serve` to use the default loopback address, `127.0.0.1:8765`. Pair your phone at `/pair` and connect your MCP client to `/mcp`. See tool availability by mode before choosing which tools a client can use."
+    ]
+   ],
+   [
+    "equal",
+    14,
+    17,
+    14,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     "> **Unaffiliated.** This is an independent open-source project. It is not affiliated with, endorsed by, or otherwise associated with Meta Platforms, Inc., WhatsApp, or whatsmeow. \"WhatsApp\" is a trademark of Meta Platforms, Inc., used here nominatively to describe interoperability."
+    ]
+   ],
+   [
+    "equal",
+    18,
+    23,
+    18,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     "- Go 1.26+ to build from source. Use a patched toolchain (at least 1.26.12 or 1.27.5 on those release lines) for the IDNA fix."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    24,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     "- Make and Bash to use `make build`. On Windows, or without Make, build directly with Go: see docs/windows.md."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    81,
+    26,
+    81
+   ],
+   [
+    "replace",
+    81,
+    82,
+    81,
+    82,
+    [
+     "**Cursor** (docs): add this to `.cursor/mcp.json` in a project or `~/.cursor/mcp.json` globally."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    87,
+    82,
+    87
+   ],
+   [
+    "replace",
+    87,
+    88,
+    87,
+    88,
+    [
+     "**Claude Desktop** can use a local stdio-to-HTTP bridge (connecting local servers). Add this to `~/Library/Application Support/Claude/claude_desktop_config.json` (needs Node.js for `npx`):"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    125,
+    88,
+    125
+   ],
+   [
+    "replace",
+    125,
+    139,
+    125,
+    126,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    163,
+    126,
+    150
+   ],
+   [
+    "replace",
+    163,
+    164,
+    150,
+    151,
+    [
+     "|Mode|Labels off|Labels on|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    165,
+    151,
+    152
+   ],
+   [
+    "replace",
+    165,
+    167,
+    152,
+    154,
+    [
+     "|Full access (`serve`)|45 tools|49 tools|",
+     "|Read-only (`serve -read-only`)|16 tools|20 tools|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    173,
+    154,
+    160
+   ],
+   [
+    "replace",
+    173,
+    174,
+    160,
+    161,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    161,
+    162
+   ],
+   [
+    "replace",
+    175,
+    185,
+    162,
+    172,
+    [
+     "|`search_contacts`|Substring search across cached contact names and phone numbers|",
+     "|`list_messages`|Search or page through messages as text with current reaction counts. If `get_message_context` reports an ambiguous ID, search within the right `chat_jid` and check the IDs in the results|",
+     "|`list_chats`|List chats with last-message preview and a separate `last_incoming_reacted_by_me` flag; sort by activity or name|",
+     "|`get_chat`|Chat metadata by JID|",
+     "|`get_message_context`|Look up a known message ID. Returns JSON with surrounding messages and the original it quotes, if available|",
+     "|`get_poll_results`|Return the tally for a poll we have cached (includes 0-vote options)|",
+     "|`list_events`|List cached WhatsApp events by start time (unfinished ones by default), including edits and marked cancellations received from the organiser; if two updates share a timestamp, cancellation takes priority, otherwise the first update wins. Deleted events and RSVPs are not included|",
+     "|`download_media`|Download persisted media to a local path|",
+     "|`request_sync`|Ask WhatsApp to backfill history for a chat that already has at least one cached message|",
+     "|`transcribe_audio`|Download an audio message, upload it to the configured speech-to-text service, and cache the transcript (opt-in; excluded from read-only mode)|"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    190,
+    172,
+    177
+   ],
+   [
+    "replace",
+    190,
+    191,
+    177,
+    178,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    192,
+    178,
+    179
+   ],
+   [
+    "replace",
+    192,
+    199,
+    179,
+    186,
+    [
+     "|`send_message`|Send a text message to a phone number or JID, with optional group mentions; `link_preview: bool` (default true) applies only when the daemon has link previews enabled (off by default)|",
+     "|`send_file`|Send image/video/document/raw audio, or send a static WebP sticker with `as_sticker: true`. `view_once: true` applies to image/video/audio|",
+     "|`send_audio_message`|Send a voice note (auto-converts via ffmpeg if not `.ogg` Opus); supports `view_once: bool`|",
+     "|`send_poll`|Send a poll with a question and 2+ options; `selectable_count` controls how many options a voter may pick. Generates the 32-byte `MessageSecret` required for votes to decrypt|",
+     "|`send_poll_vote`|Cast a vote on a previously-seen poll; `options` must match option names exactly|",
+     "|`create_event`|Send an event with a name, start time and optional end time, description and location that people can RSVP to; times need an explicit UTC offset and are sent to whole-second precision|",
+     "|`send_contact_card`|Send a contact card; synthesises a vCard 3.0 from `name` + `phone`, or pass a raw `vcard` to skip synthesis. Incoming contact cards are stored as text (`[Contact] Name: +phone`)|"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    214,
+    186,
+    201
+   ],
+   [
+    "replace",
+    214,
+    220,
+    201,
+    207,
+    [
+     "|`Outcome`|What to do|",
+     "|---|---|",
+     "|`confirmed`|WhatsApp acknowledged the message. `ID` is its WhatsApp message ID, not proof of delivery.|",
+     "|`unknown`|The call may still be running or WhatsApp may have received the message. Retry with the same ID to check. Check the chat before using a new ID.|",
+     "|`conflict`|You changed a reserved request. Use the original arguments to check its outcome.|",
+     "|`refused`|This call did not send a message. Resolve the reported problem. A reserved refusal is final for that ID.|"
+    ]
+   ],
+   [
+    "equal",
+    220,
+    227,
+    207,
+    214
+   ],
+   [
+    "replace",
+    227,
+    228,
+    214,
+    215,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    229,
+    215,
+    216
+   ],
+   [
+    "replace",
+    229,
+    233,
+    216,
+    220,
+    [
+     "|`list_labels`|List cached labels with colour and chat counts|",
+     "|`list_chats_by_label`|List chats carrying a label by id or name|",
+     "|`get_chat_labels`|List labels attached to a chat|",
+     "|`resync_labels`|Re-fetch app state to refresh cached labels|"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    236,
+    220,
+    223
+   ],
+   [
+    "replace",
+    236,
+    237,
+    223,
+    224,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    238,
+    224,
+    225
+   ],
+   [
+    "replace",
+    238,
+    245,
+    225,
+    232,
+    [
+     "|`mark_read`|Mark specific incoming message IDs as read. In groups, send one request per sender|",
+     "|`mark_chat_read`|Mark recent incoming messages across senders as read (default 50). Earlier receipts can reach senders even if a later batch fails|",
+     "|`send_reaction`|React to a message (empty emoji clears an existing reaction)|",
+     "|`send_reply`|Text reply that quotes a prior message|",
+     "|`edit_message`|Edit a previously-sent message|",
+     "|`delete_message`|Delete a message for everyone (revoke), or only for this account with `scope: for_me`|",
+     "|`send_typing`|Set per-chat composing / recording presence|"
+    ]
+   ],
+   [
+    "equal",
+    245,
+    248,
+    232,
+    235
+   ],
+   [
+    "replace",
+    248,
+    249,
+    235,
+    236,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    250,
+    236,
+    237
+   ],
+   [
+    "replace",
+    250,
+    261,
+    237,
+    248,
+    [
+     "|`create_group`|Create a group with a name and initial participants; only admins may share group history|",
+     "|`leave_group`|Leave a group|",
+     "|`list_groups`|List all groups the user is a member of|",
+     "|`get_group_info`|Check the participants and current group settings before making changes|",
+     "|`update_group_participants`|Add / remove / promote / demote participants (`action: add\\|remove\\|promote\\|demote`). Checks first that you are an admin; people whose privacy settings block a direct add get a group-invite card in their 1:1 chat (`send_invite`, default true; optional `invite_message` caption)|",
+     "|`set_group_name`|Change the group subject|",
+     "|`set_group_topic`|Change the group description. You must supply `topic`; use `\"\"` to clear it|",
+     "|`set_group_announce`|Admins can choose who can post. Set `announce_only` to `true` for admins only or `false` for everyone|",
+     "|`set_group_locked`|Admins can choose who can edit group details. Set `locked` to `true` for admins only or `false` for everyone|",
+     "|`get_group_invite_link`|Get the invite link; `reset: true` revokes the previous link first|",
+     "|`join_group_with_link`|Join a group via a `chat.whatsapp.com` URL or bare invite code|"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    264,
+    248,
+    251
+   ],
+   [
+    "replace",
+    264,
+    265,
+    251,
+    252,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    265,
+    266,
+    252,
+    253
+   ],
+   [
+    "replace",
+    266,
+    269,
+    253,
+    256,
+    [
+     "|`get_blocklist`|Return the current blocklist (JIDs, usually `@lid`, plus phone numbers where known)|",
+     "|`block_contact`|Block a contact by phone number or JID|",
+     "|`unblock_contact`|Unblock a contact|"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    272,
+    256,
+    259
+   ],
+   [
+    "replace",
+    272,
+    273,
+    259,
+    260,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    260,
+    261
+   ],
+   [
+    "replace",
+    274,
+    278,
+    261,
+    265,
+    [
+     "|`send_presence`|Set own availability (`available` or `unavailable`) — distinct from per-chat `send_typing`|",
+     "|`get_privacy_settings`|Current privacy settings as JSON|",
+     "|`set_privacy_setting`|Change one privacy setting by `name` + `value` (strict enum validation; invalid combinations are rejected)|",
+     "|`set_status_message`|Update the profile \"About\" text; empty string clears it|"
+    ]
+   ],
+   [
+    "equal",
+    278,
+    281,
+    265,
+    268
+   ],
+   [
+    "replace",
+    281,
+    282,
+    268,
+    269,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    283,
+    269,
+    270
+   ],
+   [
+    "replace",
+    283,
+    286,
+    270,
+    273,
+    [
+     "|`is_on_whatsapp`|Batch-check which phone numbers are registered on WhatsApp|",
+     "|`get_status`|Diagnose connection problems without retrieving a linking QR|",
+     "|`pairing_status`|Check `setup_state` during authorised pairing only. Keep the linking QR secret|"
+    ]
+   ],
+   [
+    "equal",
+    286,
+    306,
+    273,
+    293
+   ],
+   [
+    "replace",
+    306,
+    307,
+    293,
+    294,
+    [
+     "- `-debug` (env `WHATSAPP_MCP_DEBUG=1`): verbose logs (see Debug logging)."
+    ]
+   ],
+   [
+    "equal",
+    307,
+    312,
+    294,
+    299
+   ],
+   [
+    "replace",
+    312,
+    314,
+    299,
+    301,
+    [
+     "- `-read-only` (env `WHATSAPP_MCP_READ_ONLY=1`): see Tool availability by mode. `get_status` reports `read_only`, and MCP instructions report the mode. `-read-only=false` overrides an enabled environment setting; invalid environment values stop startup rather than silently enabling mutation tools.",
+     "- `-allowed-chats` (env `WHATSAPP_MCP_ALLOWED_CHATS`): restrict tool calls and media reads to the permitted chats."
+    ]
+   ],
+   [
+    "equal",
+    314,
+    315,
+    301,
+    302
+   ],
+   [
+    "replace",
+    315,
+    318,
+    302,
+    305,
+    [
+     "- `-full-history` (env `WHATSAPP_MCP_FULL_HISTORY`): ask for a full history sync when pairing through `/pair`. Also accepted by `login` (see Full history at pairing).",
+     "- `-recover-chats` (env `WHATSAPP_MCP_RECOVER_CHATS`): opt in to unavailable-message recovery for specific chats. Leave both unset to keep the existing behaviour: the daemon does not ask the phone to resend unavailable messages, and normal sender retries and history sync continue. Recovery cannot be combined with `-read-only`; if you use `-allowed-chats`, every recovery chat must also be allowed.",
+     "- `-enable-link-previews` (env `WHATSAPP_MCP_LINK_PREVIEWS=1`, default off): attach link preview cards to `send_message` text; see Link previews."
+    ]
+   ],
+   [
+    "equal",
+    318,
+    322,
+    305,
+    309
+   ],
+   [
+    "replace",
+    322,
+    323,
+    309,
+    310,
+    [
+     "- `WHATSAPP_MCP_MEDIA_ROOT`: the allowlist root for user-supplied file paths (see Sending and receiving files)."
+    ]
+   ],
+   [
+    "equal",
+    323,
+    324,
+    310,
+    311
+   ],
+   [
+    "replace",
+    324,
+    325,
+    311,
+    312,
+    [
+     " Optional: `WHATSAPP_MCP_TRANSCRIBE_MODEL`, `WHATSAPP_MCP_TRANSCRIBE_LANGUAGE` (ISO 639-1; empty = autodetect), `WHATSAPP_MCP_TRANSCRIBE_TOKEN` (bearer token for the service), `WHATSAPP_MCP_TRANSCRIBE_MAX_SECONDS` (default 600). Ogg/Opus duration is checked before upload; malformed streams are rejected. Other formats rely on the service's duration limit. Transcripts are third-party content and are cached in `messages.db`. The first transcript is reused; changing the model or language affects only messages without a cached transcript."
+    ]
+   ],
+   [
+    "equal",
+    325,
+    447,
+    312,
+    434
+   ],
+   [
+    "replace",
+    447,
+    450,
+    434,
+    437,
+    [
+     "- **macOS:** follow the launchd agent setup steps.",
+     "- **Linux:** follow the systemd user service setup steps.",
+     "- **Claude Code:** set the binary and store paths in a copy of the startup hook. Register it as a `SessionStart` hook. Leave the shared daemon running when the editor closes."
+    ]
+   ],
+   [
+    "equal",
+    450,
+    469,
+    437,
+    456
+   ],
+   [
+    "replace",
+    469,
+    471,
+    456,
+    458,
+    [
+     "- **Untrusted messages:** an incoming message can contain instructions intended for your assistant. Treat message text as data, not permission to send messages or disclose private information. See how private data, untrusted content and network access interact.",
+     "- **Log redaction is obfuscation:** see Debug logging."
+    ]
+   ],
+   [
+    "equal",
+    471,
+    472,
+    458,
+    459
+   ],
+   [
+    "replace",
+    472,
+    473,
+    459,
+    460,
+    [
+     "- **Message gaps:** the cache holds only what WhatsApp delivered while `serve` was running or during a sync. It is not a complete archive. See Running the daemon."
+    ]
+   ],
+   [
+    "equal",
+    473,
+    475,
+    460,
+    462
+   ],
+   [
+    "replace",
+    475,
+    477,
+    462,
+    464,
+    [
+     "- **Windows:** requires CGO and a C compiler. See docs/windows.md.",
+     "- **Upstream bounds:** message fetch and send are bounded by what whatsmeow supports against the WhatsApp web multidevice API."
+    ]
+   ],
+   [
+    "equal",
+    477,
+    520,
+    464,
+    507
+   ],
+   [
+    "replace",
+    520,
+    521,
+    507,
+    508,
+    [
+     "For Claude Desktop integration issues, see the MCP troubleshooting guide."
+    ]
+   ],
+   [
+    "equal",
+    521,
+    524,
+    508,
+    511
+   ],
+   [
+    "replace",
+    524,
+    525,
+    511,
+    512,
+    [
+     "The daemon owns the WhatsApp session and caches events in `messages.db`. The optional transfer adapter runs separately: it calls the daemon’s private loopback backend, not WhatsApp or SQLite directly. See the package and feature map for implementation details."
+    ]
+   ],
+   [
+    "equal",
+    525,
+    528,
+    512,
+    515
+   ],
+   [
+    "replace",
+    528,
+    529,
+    515,
+    516,
+    [
+     "Run `make check` for the review suite. See how to build and test for individual checks, fixture guidance and intentional whatsmeow upgrades."
+    ]
+   ],
+   [
+    "equal",
+    529,
+    532,
+    516,
+    519
+   ],
+   [
+    "replace",
+    532,
+    533,
+    519,
+    520,
+    [
+     "This project started as a fork of lharries/whatsapp-mcp and has since been rewritten as a single Go binary on top of whatsmeow."
+    ]
+   ],
+   [
+    "equal",
+    533,
+    535,
+    520,
+    522
+   ],
+   [
+    "replace",
+    535,
+    537,
+    522,
+    523,
+    [
+     "MIT Licence — see LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "a8d3e659b66b+2": {
+  "fn": "robertjbass/spindb",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    7,
+    2,
+    5,
+    [
+     " <a href=\"https://layerbase.com/docs/cli\">",
+     " SpinDB: 22 database engines, one CLI, no Docker",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    5,
+    6
+   ],
+   [
+    "replace",
+    8,
+    12,
+    6,
+    10,
+    [
+     "npm version",
+     "npm downloads",
+     "License: PolyForm Noncommercial",
+     "Platform: macOS | Linux | Windows"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    24,
+    10,
+    22
+   ],
+   [
+    "replace",
+    24,
+    25,
+    22,
+    23,
+    [
+     "Quick start | Engines | Branching | Why SpinDB? | All commands | License"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    32,
+    23,
+    30
+   ],
+   [
+    "replace",
+    32,
+    37,
+    30,
+    31,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    41,
+    31,
+    35
+   ],
+   [
+    "replace",
+    41,
+    44,
+    35,
+    36,
+    [
+     "SpinDB is free for noncommercial use; commercial use requires a license. It is built and sponsored by Layerbase."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    49,
+    36,
+    41
+   ],
+   [
+    "replace",
+    49,
+    50,
+    41,
+    42,
+    [
+     "|Engine|Type|macOS ARM|macOS Intel|Linux x64|Linux ARM|Windows|"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    42,
+    43
+   ],
+   [
+    "replace",
+    51,
+    73,
+    43,
+    65,
+    [
+     "|🐘 **PostgreSQL**|Relational SQL|✅|✅|✅|✅|✅|",
+     "|🐬 **MySQL**|Relational SQL|✅|✅|✅|✅|✅|",
+     "|🦭 **MariaDB**|Relational SQL|✅|✅|✅|✅|✅|",
+     "|🪶 **SQLite**|Embedded SQL|✅|✅|✅|✅|✅|",
+     "|🦆 **DuckDB**|Embedded OLAP|✅|✅|✅|✅|✅|",
+     "|🍃 **MongoDB**|Document Store|✅|✅|✅|✅|✅|",
+     "|📄 **DocumentDB**|Document Store|✅|❌|✅|✅|❌|",
+     "|🦔 **FerretDB**|Document Store|✅|✅|✅|✅|⚠️|",
+     "|🔴 **Redis**|Key-Value|✅|✅|✅|✅|✅|",
+     "|🔷 **Valkey**|Key-Value|✅|✅|✅|✅|✅|",
+     "|🏠 **ClickHouse**|Columnar OLAP|✅|✅|✅|✅|❌|",
+     "|🧭 **Qdrant**|Vector Search|✅|✅|✅|✅|✅|",
+     "|🔍 **Meilisearch**|Full-Text Search|✅|✅|✅|✅|✅|",
+     "|🛋️ **CouchDB**|Document Store|✅|✅|✅|✅|✅|",
+     "|🪳 **CockroachDB**|Distributed SQL|✅|✅|✅|✅|✅|",
+     "|🌀 **SurrealDB**|Multi-Model|✅|✅|✅|✅|✅|",
+     "|⏱️ **QuestDB**|Time-Series|✅|✅|✅|✅|✅|",
+     "|🤖 **TypeDB**|Knowledge Graph|✅|✅|✅|✅|✅|",
+     "|📈 **InfluxDB**|Time-Series|✅|✅|✅|✅|✅|",
+     "|🔮 **Weaviate**|Vector Database|✅|✅|✅|✅|✅|",
+     "|🐯 **TigerBeetle**|Financial Ledger|✅|✅|✅|✅|✅|",
+     "|📚 **LibSQL**|Embedded SQL Server|✅|✅|✅|✅|❌|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    65,
+    66
+   ],
+   [
+    "replace",
+    74,
+    75,
+    66,
+    67,
+    [
+     "> DocumentDB supports Linux x64/ARM64 and macOS 14+ ARM64, with an authenticated loopback listener by default. Explicit external binding is available for trusted networks behind a TLS terminator. See its engine notes for connection and platform details."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    77,
+    67,
+    69
+   ],
+   [
+    "delete",
+    77,
+    79,
+    69,
+    69
+   ],
+   [
+    "equal",
+    79,
+    88,
+    69,
+    78
+   ],
+   [
+    "replace",
+    88,
+    94,
+    78,
+    79,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    96,
+    79,
+    81
+   ],
+   [
+    "replace",
+    96,
+    98,
+    81,
+    82,
+    [
+     " Scheduled jobs with pg_cron "
+    ]
+   ],
+   [
+    "equal",
+    98,
+    135,
+    82,
+    119
+   ],
+   [
+    "delete",
+    135,
+    137,
+    119,
+    119
+   ],
+   [
+    "equal",
+    137,
+    214,
+    119,
+    196
+   ],
+   [
+    "replace",
+    214,
+    224,
+    196,
+    197,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    228,
+    197,
+    201
+   ],
+   [
+    "replace",
+    228,
+    229,
+    201,
+    202,
+    [
+     "> See CHEATSHEET.md for the complete command reference, connection strings, backup formats, scripting patterns, and more."
+    ]
+   ],
+   [
+    "equal",
+    229,
+    243,
+    202,
+    216
+   ],
+   [
+    "replace",
+    243,
+    244,
+    216,
+    217,
+    [
+     "A running source keeps serving reads and writes while it is branched on PostgreSQL (all platforms) and on Redis and Valkey (Linux and macOS); a live branch is a full copy rather than shared blocks. Other engines briefly stop a running source, copy it and restart it. `--offline` forces that stop path on any engine. See docs/BRANCHING.md."
+    ]
+   ],
+   [
+    "equal",
+    244,
+    271,
+    217,
+    244
+   ],
+   [
+    "replace",
+    271,
+    272,
+    244,
+    245,
+    [
+     "layerbase-cli offers the same setup as a walkthrough with `lbase repo init`. See docs/BRANCHING.md."
+    ]
+   ],
+   [
+    "equal",
+    272,
+    283,
+    245,
+    256
+   ],
+   [
+    "replace",
+    283,
+    286,
+    256,
+    257,
+    [
+     "All three commands support `--json`. Use `spindb start --was-running --dry-run` to preview the list. SpinDB installs nothing that runs at login. See CHEATSHEET.md for a recipe to add it to yours."
+    ]
+   ],
+   [
+    "equal",
+    286,
+    308,
+    257,
+    279
+   ],
+   [
+    "replace",
+    308,
+    310,
+    279,
+    280,
+    [
+     " Compare SpinDB with GUI tools, Docker and package managers "
+    ]
+   ],
+   [
+    "equal",
+    310,
+    315,
+    280,
+    285
+   ],
+   [
+    "replace",
+    315,
+    316,
+    285,
+    286,
+    [
+     "|Feature|SpinDB|DBngin|Postgres.app|Laragon|"
+    ]
+   ],
+   [
+    "equal",
+    316,
+    317,
+    286,
+    287
+   ],
+   [
+    "replace",
+    317,
+    326,
+    287,
+    296,
+    [
+     "|**Engines supported**|22|3 (PG/MySQL/Redis)|1 (PostgreSQL)|4 (PG/MySQL/MariaDB/MongoDB)|",
+     "|CLI-first|✅|❌ GUI-only|❌ GUI-only|⚠️ Limited CLI|",
+     "|Multi-version support|✅|✅|✅|✅|",
+     "|Built-in backup/restore|✅|✅|❌|⚠️ Manual|",
+     "|Clone databases|✅|✅|❌|❌|",
+     "|macOS|✅|✅|✅|❌|",
+     "|Linux|✅|❌|❌|❌|",
+     "|Windows|✅|❌|❌|✅|",
+     "|Free for commercial use|❌|✅|✅|✅|"
+    ]
+   ],
+   [
+    "equal",
+    326,
+    331,
+    296,
+    301
+   ],
+   [
+    "replace",
+    331,
+    332,
+    301,
+    302,
+    [
+     "|Feature|SpinDB|Docker Desktop|Podman|OrbStack|"
+    ]
+   ],
+   [
+    "equal",
+    332,
+    333,
+    302,
+    303
+   ],
+   [
+    "replace",
+    333,
+    342,
+    303,
+    312,
+    [
+     "|**Engines supported**|22 unified|Any (manual setup)|Any (manual setup)|Any (manual setup)|",
+     "|Daemon required|❌|✅|❌ (rootless)|✅|",
+     "|Resource overhead|Native|VM + containers|VM + containers|VM + containers|",
+     "|Built-in backup/restore|✅|❌ Manual|❌ Manual|❌ Manual|",
+     "|Connection strings|✅ Auto-generated|❌ Manual|❌ Manual|❌ Manual|",
+     "|Version switching|✅ Instant|⚠️ Pull images|⚠️ Pull images|⚠️ Pull images|",
+     "|Database-specific CLI|✅ Included|❌ Exec into container|❌ Exec into container|❌ Exec into container|",
+     "|Prod parity|⚠️ Native binaries|✅ Exact images|✅ Exact images|✅ Exact images|",
+     "|Free for commercial use|❌|⚠️ Paid for orgs|✅|⚠️ Paid tiers|"
+    ]
+   ],
+   [
+    "equal",
+    342,
+    347,
+    312,
+    317
+   ],
+   [
+    "replace",
+    347,
+    348,
+    317,
+    318,
+    [
+     "|Feature|SpinDB|Homebrew|apt/winget|asdf-vm|"
+    ]
+   ],
+   [
+    "equal",
+    348,
+    349,
+    318,
+    319
+   ],
+   [
+    "replace",
+    349,
+    359,
+    319,
+    329,
+    [
+     "|**Engines supported**|22 unified|Many (separate formulas)|Many (separate packages)|Many (plugins)|",
+     "|Multi-version side-by-side|✅|⚠️ Complex|❌|✅|",
+     "|Isolated data directories|✅|❌ System-wide|❌ System-wide|❌|",
+     "|Built-in backup/restore|✅|❌|❌|❌|",
+     "|Unified CLI across engines|✅|❌|❌|❌|",
+     "|No root/sudo required|✅|✅|❌|✅|",
+     "|macOS|✅|✅|❌|✅|",
+     "|Linux|✅|✅|✅|✅|",
+     "|Windows|✅|❌|✅ (winget)|⚠️ WSL|",
+     "|Free for commercial use|❌|✅|✅|✅|"
+    ]
+   ],
+   [
+    "equal",
+    359,
+    360,
+    329,
+    330
+   ],
+   [
+    "replace",
+    360,
+    365,
+    330,
+    331,
+    [
+     "> **Note on licensing:** SpinDB requires a commercial license for business use. For personal projects, education, research, nonprofits, and government use, SpinDB is free. See License for details."
+    ]
+   ],
+   [
+    "equal",
+    365,
+    370,
+    331,
+    336
+   ],
+   [
+    "replace",
+    370,
+    372,
+    336,
+    338,
+    [
+     "1. **Resolves the version** via the `hostdb` npm package, which is pinned as a SpinDB dependency. `hostdb` bundles a registry snapshot (`databases.json` + `releases.json`) at publish time, so the resolution is offline and deterministic: `spindb create postgresql 18` always picks the exact same patch for a given SpinDB release.",
+     "2. **Downloads database binaries** from `registry.layerbase.host` (Cloudflare R2 mirror of hostdb). When a new database version is published to hostdb, SpinDB picks it up on the next release (we bump the `hostdb` dep and republish SpinDB)."
+    ]
+   ],
+   [
+    "equal",
+    372,
+    383,
+    338,
+    349
+   ],
+   [
+    "replace",
+    383,
+    400,
+    349,
+    350,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    400,
+    415,
+    350,
+    365
+   ],
+   [
+    "replace",
+    415,
+    418,
+    365,
+    366,
+    [
+     "See DEPLOY.md for comprehensive deployment documentation."
+    ]
+   ],
+   [
+    "equal",
+    418,
+    427,
+    366,
+    375
+   ],
+   [
+    "delete",
+    427,
+    429,
+    375,
+    375
+   ],
+   [
+    "equal",
+    429,
+    466,
+    375,
+    412
+   ],
+   [
+    "delete",
+    466,
+    468,
+    412,
+    412
+   ],
+   [
+    "equal",
+    468,
+    469,
+    412,
+    413
+   ],
+   [
+    "replace",
+    469,
+    474,
+    413,
+    414,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    474,
+    521,
+    414,
+    461
+   ],
+   [
+    "delete",
+    521,
+    523,
+    461,
+    461
+   ],
+   [
+    "equal",
+    523,
+    524,
+    461,
+    462
+   ],
+   [
+    "replace",
+    524,
+    543,
+    462,
+    463,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    543,
+    544,
+    463,
+    464
+   ],
+   [
+    "replace",
+    544,
+    551,
+    464,
+    465,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    551,
+    552,
+    465,
+    466
+   ],
+   [
+    "replace",
+    552,
+    566,
+    466,
+    467,
+    [
+     "PolyForm Noncommercial 1.0.0"
+    ]
+   ],
+   [
+    "equal",
+    566,
+    568,
+    467,
+    469
+   ],
+   [
+    "replace",
+    568,
+    574,
+    469,
+    473,
+    [
+     "- **GitHub:** github.com/robertjbass/spindb",
+     "- **npm:** npmjs.com/package/spindb",
+     "- **hostdb:** github.com/robertjbass/hostdb",
+     "- **Issues:** github.com/robertjbass/spindb/issues"
+    ]
+   ],
+   [
+    "equal",
+    574,
+    577,
+    473,
+    476
+   ],
+   [
+    "replace",
+    577,
+    578,
+    476,
+    477,
+    [
+     "Open an issue: github.com/robertjbass/spindb/issues"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "634e6c032626+2": {
+  "fn": "soyenriquerocha/claude-db",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "claude-db — multi-paradigm database design, audit, and migration toolkit for Claude Code, with the Claude pixel mascot (an orange blocky creature) inspecting a stack of tables"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " claude-db "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    6,
+    [
+     " The multi-paradigm database expert for Claude Code. ",
+     " Design a new schema, audit an existing one on two independent axes — Design &amp; Integrity and Performance &amp; Scale — and optionally plan the safe migration for you."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    18,
+    7,
+    12,
+    [
+     " MIT License",
+     " Claude Code plugin",
+     " Vercel Skills",
+     " Multi-paradigm",
+     " Works offline"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    21,
+    12,
+    15
+   ],
+   [
+    "replace",
+    21,
+    24,
+    15,
+    16,
+    [
+     "🇪🇸 *Resumen en español al final · README completo en `README.es.md` · guías en `docs/es/`.*"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    43,
+    16,
+    35
+   ],
+   [
+    "replace",
+    43,
+    44,
+    35,
+    36,
+    [
+     "**Cross-agent** (Cursor, Codex, Gemini CLI, Windsurf…) via Vercel Skills:"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    49,
+    36,
+    41
+   ],
+   [
+    "replace",
+    49,
+    50,
+    41,
+    42,
+    [
+     "The plugin works **fully offline** (Tier 0, no keys) against your schema/migration/ORM files or a plain-language description. See Data tiers for opt-in live introspection."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    57,
+    42,
+    49
+   ],
+   [
+    "replace",
+    57,
+    64,
+    49,
+    50,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    70,
+    50,
+    56
+   ],
+   [
+    "replace",
+    70,
+    73,
+    56,
+    57,
+    [
+     " Two pixel-art scoreboards — DESIGN & INTEGRITY and PERFORMANCE & SCALE — with the Claude mascot between them"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    57,
+    58
+   ],
+   [
+    "replace",
+    74,
+    75,
+    58,
+    59,
+    [
+     "Every audit reports two **0–100** scores with letter bands (A–F) and a one-line interpretation (details):"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    87,
+    59,
+    71
+   ],
+   [
+    "replace",
+    87,
+    88,
+    71,
+    72,
+    [
+     "3. **Execution** — focused `db-*` modules (M0–M22) each emit findings conforming to `schema/finding.schema.json` — with observed evidence and a runnable `verification.reproduce`. See `docs/en/architecture.md`."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    93,
+    72,
+    77
+   ],
+   [
+    "replace",
+    93,
+    94,
+    77,
+    78,
+    [
+     "|Module|M|Axis|Checks|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    78,
+    79
+   ],
+   [
+    "replace",
+    95,
+    118,
+    79,
+    102,
+    [
+     "|`db-engine-selection`|M0|—|engine/paradigm recommendation for a new project (advisory, not scored)|",
+     "|`db-normalization`|M1|design|1NF–3NF, deliberate denormalization|",
+     "|`db-keys`|M2|both|PK strategy (UUIDv7/ULID/bigint), no-PK (sev5), int4 exhaustion|",
+     "|`db-referential-integrity`|M3|both|FKs, `ON DELETE`, cycles (sev4), composite FKs|",
+     "|`db-types-precision`|M4|design|money=numeric/Decimal (float=sev5), timestamptz/UTC, jsonb-as-schema-evasion, enum vs lookup, utf8mb4|",
+     "|`db-constraints`|M5|design|`NOT NULL`, `CHECK`, `UNIQUE` (incl. over-nullable trap)|",
+     "|`db-defaults-generated`|M6|design|defaults, generated/computed columns|",
+     "|`db-naming`|M7|design|naming consistency & conventions|",
+     "|`db-temporal-history`|M8|design|soft-delete, audit trail, retention / GDPR erasure|",
+     "|`db-multitenancy`|M9|both|tenant isolation, `tenant_id`-leading index|",
+     "|`db-security-access`|M10|design|RLS off (sev5), PII, encryption at-rest/TLS (`sslmode=disable` sev4), injection|",
+     "|`db-indexing`|M11|perf|composite ESR, covering/partial, GIN/GiST/BRIN, FK-no-index, FTS/geo/JSONB|",
+     "|`db-index-hygiene`|M12|perf|duplicate / redundant / unused indexes|",
+     "|`db-query-patterns`|M13|perf|`SELECT *`, structural N+1, OFFSET vs keyset, non-SARGable|",
+     "|`db-concurrency`|M14|perf|isolation, lost-update, `SKIP LOCKED`, idempotency|",
+     "|`db-connection-pooling`|M15|perf|serverless + direct-PG, transaction-mode pooler|",
+     "|`db-partitioning-sharding`|M16|perf|declarative partitioning, hot-partition, premature sharding|",
+     "|`db-replicas-views`|M17|perf|read-your-writes, materialized-view refresh|",
+     "|`db-storage-bloat`|M18|perf|VACUUM, TXID wraparound (sev5), tombstones|",
+     "|`db-antipatterns`|M19|both|unified anti-pattern catalog (inherits the natural module's category)|",
+     "|`db-specialized-fit`|M20|both|vector (dims/metric/HNSW), time-series/OLAP, graph, search|",
+     "|`db-platform-fit`|M21|both|version currency (no fabricated EOL), pricing/lock-in honesty, per-platform FK support|",
+     "|`db-migration-safety`|M22|perf|reversibility, lock level, table rewrite, destructive ops, enum mutation, schema drift|"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    121,
+    102,
+    105
+   ],
+   [
+    "replace",
+    121,
+    122,
+    105,
+    106,
+    [
+     "`claude-db` detects the paradigm from your stack and swaps the scoring profile so each axis still sums to 100 with only the categories that apply (weights):"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    135,
+    106,
+    119
+   ],
+   [
+    "replace",
+    135,
+    136,
+    119,
+    120,
+    [
+     "|Tier|Needs|Adds|"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    137,
+    120,
+    121
+   ],
+   [
+    "replace",
+    137,
+    140,
+    121,
+    124,
+    [
+     "|**0** (default)|nothing|full offline audit of schema/migration/ORM files or a plain-language description|",
+     "|**1**|a read-only `$DATABASE_URL` or a database MCP|live catalog introspection — real index inventory, FK-without-index, RLS state, engine version|",
+     "|**2**|runtime stats (`pg_stat_statements`, `pg_stat_user_*`, `EXPLAIN ANALYZE`)|real plans, genuinely unused indexes, dead tuples, wraparound age, hot partitions|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    124,
+    125
+   ],
+   [
+    "replace",
+    141,
+    142,
+    125,
+    126,
+    [
+     "Tier 0 produces `established`/`directional` findings from generated artifacts and best-effort findings (capped at `directional`) from program source. Higher tiers upgrade affected findings to `established`. The Tier-1 connection is **read-only by contract** (`default_transaction_read_only=on`, `statement_timeout`, only `SELECT`/`EXPLAIN`/catalog reads), backed by a `PreToolUse` hook. See `references/data-tiers.md`."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    155,
+    126,
+    139
+   ],
+   [
+    "replace",
+    155,
+    156,
+    139,
+    140,
+    [
+     "The fixer (`skills/fix`) is `disable-model-invocation: true` — Claude can **never** trigger writes on its own. Only `/claude-db:fix` does, and only `db-migration-writer` has Write/Edit. It generates **reversible, lock-aware** migration files (concurrent index builds, `NOT VALID` + `VALIDATE` constraint splits, expand/contract column changes), previews a unified diff, refuses a dirty git tree, and never writes to `.git`, secrets, or lockfiles. Destructive operations (drops, type rewrites, enum mutations) are surfaced as advisory and never auto-applied."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    163,
+    140,
+    147
+   ],
+   [
+    "replace",
+    163,
+    170,
+    147,
+    148,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    174,
+    148,
+    152
+   ],
+   [
+    "replace",
+    174,
+    175,
+    152,
+    153,
+    [
+     "The skills work as pure Markdown; the zero-dependency helpers in `scripts/` sharpen accuracy and make `verification.reproduce` runnable (Node ≥ 18, Python 3.10+, no install step):"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    186,
+    153,
+    164
+   ],
+   [
+    "replace",
+    186,
+    187,
+    164,
+    165,
+    [
+     "Built by **Enrique Rocha** — I help teams ship data infrastructure and AI: consulting, automations, and agents. This is a community, MIT-licensed project: use it, fork it, open issues and PRs (see `CONTRIBUTING.md`)."
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    165,
+    166
+   ],
+   [
+    "replace",
+    188,
+    190,
+    166,
+    168,
+    [
+     "- 🌐 **tododeia.com**",
+     "- 📸 Instagram **@soyenriquerocha**"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    192,
+    168,
+    170
+   ],
+   [
+    "replace",
+    192,
+    197,
+    170,
+    171,
+    [
+     "MIT · *Claude mascot artwork generated for this project in pixel-art style.*"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    207,
+    171,
+    181
+   ],
+   [
+    "replace",
+    207,
+    208,
+    181,
+    182,
+    [
+     "README completo en español: `README.es.md` · guías en `docs/es/` · hecho con cariño por tododeia.com."
+    ]
+   ],
+   [
+    "equal",
+    208,
+    209,
+    182,
+    183
+   ],
+   [
+    "replace",
+    209,
+    215,
+    183,
+    184,
+    [
+     " Hecho por **Enrique Rocha (@soyenriquerocha)** · tododeia.com⁠​‌‌​​‌​‌​‌‌‌​​‌​​​‌​‌‌​‌​‌‌​​‌‌​​​‌‌​​‌‌​​‌‌​‌‌‌​‌‌​​​‌​​​‌‌​‌‌‌​​‌‌​​​‌​​‌‌​​‌​​​‌‌​​​‌⁠"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "ab97379e6443+2": {
+  "fn": "mahakammoonlightstudio-beep/Kertomus",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Kertomus — Your Story Studio"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    15,
+    1,
+    13
+   ],
+   [
+    "replace",
+    15,
+    21,
+    13,
+    19,
+    [
+     "**Download** ·",
+     "Website ·",
+     "Handbook ·",
+     "Panduan (ID) ·",
+     "Changelog ·",
+     "Security"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    19,
+    20
+   ],
+   [
+    "replace",
+    22,
+    33,
+    20,
+    27,
+    [
+     "Release",
+     "CI",
+     "License",
+     "Downloads",
+     "Platform",
+     "Electron",
+     "Local-first"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    36,
+    27,
+    30
+   ],
+   [
+    "replace",
+    36,
+    37,
+    30,
+    31,
+    [
+     "Kertomus Writing mode: the AI editor rephrased the chapter, now 268 words"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    41,
+    31,
+    35
+   ],
+   [
+    "replace",
+    41,
+    44,
+    35,
+    38,
+    [
+     "Watch it on YouTube, or use the 1080p file",
+     "`video/kertomus-demo.mp4`. The film runs at the top of",
+     "the website."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    47,
+    38,
+    41
+   ],
+   [
+    "replace",
+    47,
+    55,
+    41,
+    49,
+    [
+     "|If you want to…|Go to|",
+     "|---|---|",
+     "|Install it and write something tonight|Install|",
+     "|Learn the whole studio, properly|Handbook · Panduan|",
+     "|Bring your own model|Bring your own model|",
+     "|Check a Linux download|Verify a Linux download|",
+     "|Build from source or run the tests|Build from source|",
+     "|See every change in this release|CHANGELOG.md|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    65,
+    49,
+    59
+   ],
+   [
+    "replace",
+    65,
+    71,
+    59,
+    65,
+    [
+     "|||",
+     "|---|---|",
+     "|**One window, one project**|Chat, Story Bible, outline board, chapters and statistics share the same project. No copy-pasting canon between tabs, no “which doc has the latest version?”|",
+     "|**Canon that is data, not a prompt**|Worlds, locations, characters, items and lore are real records with tags, links and reference files. The agent reads all of it with native tools.|",
+     "|**The model you already pay for**|OpenAI, Anthropic, OpenRouter, Groq, Ollama, LM Studio, or any OpenAI-compatible `/v1` endpoint. One provider card per service, any model per chat.|",
+     "|**Local by default**|SQLite on your disk, keys in the OS credential vault, no account, no cloud sync, no telemetry. The renderer cannot even open a socket.|"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    78,
+    65,
+    72
+   ],
+   [
+    "replace",
+    78,
+    82,
+    72,
+    76,
+    [
+     " other OpenAI-compatible local servers receive `reasoning_effort: \"none\"`",
+     " when the composer says Off. Low/Medium/High/Max map to the matching effort,",
+     " Auto leaves the model default alone, and a server that rejects the field is",
+     " retried once without it."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    76,
+    77
+   ],
+   [
+    "replace",
+    83,
+    86,
+    77,
+    80,
+    [
+     " lanes. Loopback/LAN providers use the Local AI file automatically; a remote",
+     " Ollama or tunnel can be marked **Local model host** and get the same lean",
+     " prompt and reasoning controls."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    80,
+    81
+   ],
+   [
+    "replace",
+    87,
+    89,
+    81,
+    83,
+    [
+     " in its tooltip, provider cards name the lane they send, and the model picker",
+     " marks local providers in their group header."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    83,
+    84
+   ],
+   [
+    "replace",
+    90,
+    92,
+    84,
+    86,
+    [
+     " streams reasoning, the chat explains that it may predate reasoning control and",
+     " suggests an update or a non-reasoning model."
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    86,
+    87
+   ],
+   [
+    "replace",
+    93,
+    96,
+    87,
+    90,
+    [
+     " economy, canon tools, memory policy, research citations and the rating",
+     " contract. Only an exact shipped v1/v2 default is upgraded; custom text is left",
+     " byte-for-byte untouched."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    90,
+    91
+   ],
+   [
+    "replace",
+    97,
+    99,
+    91,
+    93,
+    [
+     " Below 980px, Settings moves its navigation above the content so provider names",
+     " and Base URLs stay readable."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    93,
+    94
+   ],
+   [
+    "replace",
+    100,
+    101,
+    94,
+    95,
+    [
+     "The complete release notes, including every fix and documentation change →"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    107,
+    95,
+    101
+   ],
+   [
+    "replace",
+    107,
+    109,
+    101,
+    103,
+    [
+     " streaming replies, reasoning traces, per-message tokens and a model-health",
+     " strip."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    110,
+    103,
+    104
+   ],
+   [
+    "replace",
+    110,
+    111,
+    104,
+    105,
+    [
+     " Empathetic, Formal) or your own, injected as a system fragment."
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    105,
+    106
+   ],
+   [
+    "replace",
+    112,
+    115,
+    106,
+    109,
+    [
+     " fetch the web when Web research is on. Story tools stay in Agent, where the",
+     " model can read the whole Story Bible in one call, create or update canon,",
+     " write and append chapters, and save memories — refreshing the Bible as it goes."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    109,
+    110
+   ],
+   [
+    "replace",
+    116,
+    118,
+    110,
+    112,
+    [
+     " expand entries and chapters into context, edit-and-resend, regenerate,",
+     " delete, and Markdown export."
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    112,
+    113
+   ],
+   [
+    "replace",
+    119,
+    121,
+    113,
+    115,
+    [
+     " you can read before sending, stay in the transcript, and open in a popup",
+     " after a restart."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    115,
+    116
+   ],
+   [
+    "replace",
+    122,
+    123,
+    116,
+    117,
+    [
+     " the model’s window; nothing is deleted from the transcript."
+    ]
+   ],
+   [
+    "equal",
+    123,
+    127,
+    117,
+    121
+   ],
+   [
+    "replace",
+    127,
+    129,
+    121,
+    123,
+    [
+     " cross-links, full-text search, per-category counts, reference files and bulk",
+     " import from Markdown, JSON or CSV."
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    123,
+    124
+   ],
+   [
+    "replace",
+    130,
+    132,
+    124,
+    126,
+    [
+     " a scene board, and version history (snapshots on save, before an AI append",
+     " and before a restore; the last 30 are kept)."
+    ]
+   ],
+   [
+    "equal",
+    132,
+    134,
+    126,
+    128
+   ],
+   [
+    "replace",
+    134,
+    135,
+    128,
+    129,
+    [
+     " world → three-act outline) that can create the whole project in one click."
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    129,
+    130
+   ],
+   [
+    "replace",
+    136,
+    137,
+    130,
+    131,
+    [
+     " 90-day heatmap, per-project stakes and an AI arc analysis."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    141,
+    131,
+    135
+   ],
+   [
+    "replace",
+    141,
+    142,
+    135,
+    136,
+    [
+     " A new skill starts disabled; switch any skill off per chat."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    136,
+    137
+   ],
+   [
+    "replace",
+    143,
+    144,
+    137,
+    138,
+    [
+     " access. They run only after you approve that exact code."
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    138,
+    139
+   ],
+   [
+    "replace",
+    145,
+    147,
+    139,
+    141,
+    [
+     " callable as `mcp__{server}__{tool}`, with status, restart and logs. An MCP",
+     " definition is an arbitrary local command — it runs only after approval."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    141,
+    142
+   ],
+   [
+    "replace",
+    148,
+    149,
+    142,
+    143,
+    [
+     " history and loop guards."
+    ]
+   ],
+   [
+    "equal",
+    149,
+    152,
+    143,
+    146
+   ],
+   [
+    "replace",
+    152,
+    160,
+    146,
+    154,
+    [
+     "|Provider|Base URL|",
+     "|---|---|",
+     "|OpenAI|`https://api.openai.com/v1`|",
+     "|Anthropic|`https://api.anthropic.com/v1`|",
+     "|OpenRouter|`https://openrouter.ai/api/v1`|",
+     "|Groq|`https://api.groq.com/openai/v1`|",
+     "|Ollama|`http://localhost:11434/v1`|",
+     "|LM Studio|`http://localhost:1234/v1`|"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    169,
+    154,
+    163
+   ],
+   [
+    "replace",
+    169,
+    170,
+    163,
+    164,
+    [
+     "GitHub releases."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    172,
+    164,
+    166
+   ],
+   [
+    "replace",
+    172,
+    178,
+    166,
+    172,
+    [
+     "|Platform|Full app|Folder|",
+     "|---|---|---|",
+     "|Windows|`Kertomus-1.3.6-win-x64.exe` (NSIS installer)|`Kertomus-1.3.6-win-x64.zip`|",
+     "|macOS|`Kertomus-1.3.6-mac-universal.dmg` (universal)|`Kertomus-1.3.6-mac-universal.zip` / `Kertomus-1.3.6-mac-arm64.zip`|",
+     "|Linux (x64)|`Kertomus-1.3.6-linux-x86_64.AppImage`|`Kertomus-1.3.6-linux-x64.tar.gz`|",
+     "|Linux (arm64)|`Kertomus-1.3.6-linux-arm64.AppImage`|`Kertomus-1.3.6-linux-arm64.tar.gz`|"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    183,
+    172,
+    177
+   ],
+   [
+    "replace",
+    183,
+    184,
+    177,
+    178,
+    [
+     "AppImageUpdate delta"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    195,
+    178,
+    189
+   ],
+   [
+    "replace",
+    195,
+    199,
+    189,
+    190,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    218,
+    190,
+    209
+   ],
+   [
+    "replace",
+    218,
+    219,
+    209,
+    210,
+    [
+     "rotation is documented in docs/keys/README.md. Without"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    230,
+    210,
+    221
+   ],
+   [
+    "replace",
+    230,
+    238,
+    221,
+    222,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    238,
+    263,
+    222,
+    247
+   ],
+   [
+    "replace",
+    263,
+    269,
+    247,
+    253,
+    [
+     "|Group|What it covers|",
+     "|---|---|",
+     "|`headless`|DB and migrations, engine and parsers, tools, prompt assembly, guide, MCP, security, approvals, perf and bundle budgets, fuzz|",
+     "|`e2e-local`|boots its own Vite + Electron in an isolated profile: chat/tools/prompts, keyboard focus, studio UX, hostile-markdown XSS|",
+     "|`e2e-attach`|drives an already-running dev app over CDP (skipped when it is not running)|",
+     "|`manual`|real installed app / real profile / packaged build; only with an explicit flag|"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    276,
+    253,
+    260
+   ],
+   [
+    "replace",
+    276,
+    282,
+    260,
+    261,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    285,
+    261,
+    264
+   ],
+   [
+    "replace",
+    285,
+    286,
+    264,
+    265,
+    [
+     "CONTRIBUTING.md. Read that before renaming or moving"
+    ]
+   ],
+   [
+    "equal",
+    286,
+    307,
+    265,
+    286
+   ],
+   [
+    "replace",
+    307,
+    308,
+    286,
+    287,
+    [
+     "SECURITY.md for the full boundary."
+    ]
+   ],
+   [
+    "equal",
+    308,
+    310,
+    287,
+    289
+   ],
+   [
+    "replace",
+    310,
+    312,
+    289,
+    291,
+    [
+     "**SECURITY.md**. To report a vulnerability, email",
+     "mr.fauzan121314@gmail.com — please do not"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    316,
+    291,
+    295
+   ],
+   [
+    "replace",
+    316,
+    323,
+    295,
+    302,
+    [
+     "- Handbook · Panduan (ID)",
+     "- Security policy",
+     "- Contributing and file map",
+     "- Changelog",
+     "- Plugin API",
+     "- Linux release key",
+     "- Stress test notes"
+    ]
+   ],
+   [
+    "equal",
+    323,
+    331,
+    302,
+    310
+   ],
+   [
+    "replace",
+    331,
+    334,
+    310,
+    311,
+    [
+     "MIT — Mahakam Moonlight Studio."
+    ]
+   ],
+   [
+    "equal",
+    334,
+    335,
+    311,
+    312
+   ],
+   [
+    "replace",
+    335,
+    341,
+    312,
+    313,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

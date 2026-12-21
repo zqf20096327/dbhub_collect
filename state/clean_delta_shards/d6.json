@@ -35439,5 +35439,4513 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "09074e1dfa19+2": {
+  "fn": "eshaffer321/itemize",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    7,
+    2,
+    7,
+    [
+     "CI",
+     "codecov",
+     "Release",
+     "Go Version",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "`itemize` is a local CLI tool that fetches **Walmart, Costco, Amazon, Target, and Home Depot** orders, categorizes line items into your Monarch (formerly Monarch Money) budget categories using local rules, a SQLite cache, and OpenAI or Anthropic Claude, and splits matching transactions with proportional tax. Unlike Monarch's Retail Sync browser extension (which covers Amazon and Target inside an open browser), `itemize` runs from a terminal or cron job across all five retailers, including Costco warehouse and Target Circle in-store receipts."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    14,
+    9,
+    14
+   ],
+   [
+    "replace",
+    14,
+    25,
+    14,
+    15,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    29,
+    15,
+    19
+   ],
+   [
+    "replace",
+    29,
+    36,
+    19,
+    26,
+    [
+     "|Retailer|Purchases synced|Multi-charge & refunds|Multi-account (`-account`)|Setup|",
+     "|:---|:---|:---|:---|:---|",
+     "|**Walmart**|Online, pickup/delivery (incl. driver tips), and linked in-store purchases|Consolidates multi-delivery charges; matches refunds|Single login|Setup guide|",
+     "|**Costco**|Warehouse in-store receipts (incl. fuel and instant rebates) and online orders|Single receipt/order match|Single login|Setup guide|",
+     "|**Amazon**|Online orders|Consolidates multi-shipment charges; matches returns and refunds|Multiple named accounts|Setup guide|",
+     "|**Target**|Online orders and Target Circle in-store receipts|Matches multi-shipment charges per invoice (`<order>`, `<order>-2`)|Multiple named accounts|Setup guide|",
+     "|**Home Depot**|Online orders and in-store receipts|Single order/receipt match; matches refunds|Single login|Setup guide|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    26,
+    27
+   ],
+   [
+    "replace",
+    37,
+    38,
+    27,
+    28,
+    [
+     "All five providers also support assigning Monarch household transaction owners per provider or per account via `itemize owners`."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    57,
+    28,
+    47
+   ],
+   [
+    "replace",
+    57,
+    58,
+    47,
+    48,
+    [
+     "Download the latest `darwin` or `linux` (`amd64` / `arm64`) archive from GitHub Releases, extract the `itemize` binary onto your `PATH`, and verify with `itemize version`. No Go toolchain is required."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    65,
+    48,
+    55
+   ],
+   [
+    "replace",
+    65,
+    66,
+    55,
+    56,
+    [
+     "Go 1.21+ downloads the Go toolchain version pinned in `go.mod` automatically when `GOTOOLCHAIN=auto` (the default). To build from a local checkout or contribute changes, see CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    69,
+    56,
+    59
+   ],
+   [
+    "replace",
+    69,
+    70,
+    59,
+    60,
+    [
+     "Every GitHub Release includes SHA-256 checksums (`checksums.txt`), a keyless Sigstore Cosign bundle (`checksums.txt.sigstore.json`), SLSA build provenance attestations, and per-archive SPDX SBOMs (`*.tar.gz.sbom.json`)."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    60,
+    61
+   ],
+   [
+    "replace",
+    71,
+    72,
+    61,
+    62,
+    [
+     "1. **Verify SLSA build provenance** (with GitHub CLI):"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    120,
+    62,
+    110
+   ],
+   [
+    "replace",
+    120,
+    121,
+    110,
+    111,
+    [
+     "> **Note:** `OPENAI_API_KEY` (platform.openai.com) and `ANTHROPIC_API_KEY` (console.anthropic.com) use pay-as-you-go developer API billing, which is separate from consumer ChatGPT Plus or Claude Pro web subscriptions. If you prefer not to configure a paid developer API key, run `itemize init` to connect a local Ollama / LM Studio model, sign in with ChatGPT (`itemize auth login chatgpt`), use OpenRouter's free tier (`itemize auth login openrouter`), or use a Google AI Studio key (`GEMINI_API_KEY`). Because `itemize` evaluates local rules first and caches recurring items in `monarch_sync.db`, typical household usage on paid APIs costs only a few cents per month."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    124,
+    111,
+    114
+   ],
+   [
+    "replace",
+    124,
+    125,
+    114,
+    115,
+    [
+     "Configure whichever stores you shop at (full walkthroughs in docs/providers.md):"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    115,
+    116
+   ],
+   [
+    "replace",
+    126,
+    128,
+    116,
+    118,
+    [
+     "- **Amazon, Walmart & Costco** (zero Playwright/Node or external CLIs required; uses your installed Chrome/Brave/Edge/Chromium): run `itemize connect amazon -account default`, `itemize connect walmart`, or `itemize connect costco` (Walmart and Costco also support `-paste` on `stdin`; Amazon setup · Walmart setup · Costco setup).",
+     "- **Target** (no extra dependencies): sign in inside an Incognito window, copy the `history` request on `target.com/orders` as cURL, and run `pbpaste | itemize target set-session -account default` (details)."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    135,
+    118,
+    125
+   ],
+   [
+    "replace",
+    135,
+    140,
+    125,
+    126,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    148,
+    126,
+    134
+   ],
+   [
+    "replace",
+    148,
+    183,
+    134,
+    135,
+    [
+     "…（35 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    185,
+    135,
+    137
+   ],
+   [
+    "replace",
+    185,
+    186,
+    137,
+    138,
+    [
+     "Create an optional `./config.yaml` in your working directory to add deterministic item rules (`exact`, `contains`, `regex`), LLM prompt hints, excluded categories, or a Monarch `sync_tag` — see Configuration & CLI Reference."
+    ]
+   ],
+   [
+    "equal",
+    186,
+    189,
+    138,
+    141
+   ],
+   [
+    "replace",
+    189,
+    196,
+    141,
+    148,
+    [
+     "|Guide|Contents|",
+     "|:---|:---|",
+     "|Retailer Setup|Step-by-step login setup for Amazon, Target, Costco, and Walmart, multi-account usage, and credential paths|",
+     "|Configuration & CLI Reference|`config.yaml` schema, CLI flags, environment variables, transaction owners, and API server|",
+     "|Categorization Feedback & Cache|Managing `itemize cache`, interactive review (`-interactive` / `-review-low`), and `itemize learn`|",
+     "|Troubleshooting|`itemize doctor`, `itemize unmatched` queue & retry commands, matching tolerances (`±$0.01` / `±5 days`), `-force` deduplication, and cron setup|",
+     "|Docs Index & Contributing|Architecture overview, adding providers, local hooks, and test suite|"
+    ]
+   ],
+   [
+    "equal",
+    196,
+    199,
+    148,
+    151
+   ],
+   [
+    "replace",
+    199,
+    200,
+    151,
+    152,
+    [
+     "On tagged release builds, `itemize` collects anonymous usage analytics via PostHog (random install ID in `~/.itemize/telemetry_id` for DAU/WAU, release version, commands run including `init` with allowlisted `provider` and `outcome` only, provider, LLM backend, boolean feature flags, outcome/categorization-source counts, low-cardinality error kinds, OS/arch, and coarse country-level GeoIP with raw IPs discarded) and unexpected crash/error reports via Sentry (redacted unexpected errors only — expected auth/config/cancellation failures and `init` errors are never sent to Sentry). Credentials, machine hostnames, email addresses, account/owner/tag/rule/item names, local file paths, order/transaction IDs, GraphQL payloads, and dollar amounts are never sent, local `dev` builds are disabled by default (`ITEMIZE_TELEMETRY_DEV=1` to opt in), and offline/local utility and credential commands (`auth`, `doctor -offline`, `cache`, `owners`, `undo`) emit nothing. See full telemetry details."
+    ]
+   ],
+   [
+    "equal",
+    200,
+    210,
+    152,
+    162
+   ],
+   [
+    "replace",
+    210,
+    212,
+    162,
+    163,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "5e461954d43e+2": {
+  "fn": "Antoine-Thomas/UH-Universal-Harness",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    4,
+    [
+     "PyPI version",
+     "CI",
+     "License: MIT",
+     "Python 3.10+"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    11,
+    4,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "The UH cockpit: sessions on the left, a real turn in the middle with its tool card, the context gauge and model selector on top, the configuration column on the right"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    18,
+    12,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     "||What it is|Needs|"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    19,
+    20
+   ],
+   [
+    "replace",
+    20,
+    22,
+    20,
+    22,
+    [
+     "|**UH** — `uh-harness`|The harness: agent loop, tools, memory, sessions, cockpit, CLI|Python ≥ 3.10|",
+     "|**UHB** — `uhb-harness`|The backend: model routing, tool catalogue, approval gate, local brain (RAG, SiYuan)|Python ≥ 3.10|"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    25,
+    22,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     "refuses a call it cannot account for — see Permissions."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    28,
+    26,
+    28
+   ],
+   [
+    "replace",
+    28,
+    29,
+    28,
+    29,
+    [
+     " feeds the results back, and stops at a hard `max_iterations` budget."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    29,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     " return errors the model can read; the dangerous toolset is off unless you enable it."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    31,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     " router — and every switch is printed, never silent."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    33,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     " `127.0.0.1` behind a per-process token."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    62,
+    35,
+    62
+   ],
+   [
+    "replace",
+    62,
+    63,
+    62,
+    63,
+    [
+     "docs/INSTALL_POWERSHELL.md. It covers the failure nobody"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    63,
+    66
+   ],
+   [
+    "replace",
+    66,
+    67,
+    66,
+    67,
+    [
+     "docs/INSTALL.md."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    103,
+    67,
+    103
+   ],
+   [
+    "replace",
+    103,
+    105,
+    103,
+    105,
+    [
+     "docs/INSTALL.md. To uninstall, remove `uh-harness`",
+     "with that same interpreter (docs/INSTALL.md); your data in `~/.uh`"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    125,
+    105,
+    125
+   ],
+   [
+    "replace",
+    125,
+    128,
+    125,
+    128,
+    [
+     " models, second brain, memory graph, decision trace, telemetry, data hub — plus a command",
+     " palette, light/dark themes, and a stop button that stops the stream. `uh web --app` opens it",
+     " chromeless with its own profile; `uh install-shortcut` puts it on the Desktop (Windows)."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    128,
+    129
+   ],
+   [
+    "replace",
+    129,
+    130,
+    129,
+    130,
+    [
+     " loop: `mcp__<server>__<tool>`, with a per-server allowlist and every failure returned as a"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    131,
+    130,
+    131
+   ],
+   [
+    "replace",
+    131,
+    132,
+    131,
+    132,
+    [
+     "The Connexions panel: sub-tabs (tools, MCP, UHB, infra, tasks, extensions), the cloud storage template on top, the MCP servers section below"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    133,
+    132,
+    133
+   ],
+   [
+    "replace",
+    133,
+    135,
+    133,
+    135,
+    [
+     " tool result instead of a crashed turn (docs/MCP.md). Cloud connections (AWS S3,",
+     " Google Drive) are written from the same panel, secrets kept out of `config.toml`."
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    135,
+    136
+   ],
+   [
+    "replace",
+    136,
+    138,
+    136,
+    138,
+    [
+     " profile and offers the largest catalogue entry that fits with a 0.8 GB margin. Nothing",
+     " downloads without a click on a button that names the size."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    139,
+    138,
+    139
+   ],
+   [
+    "replace",
+    139,
+    140,
+    139,
+    140,
+    [
+     "The Machine panel: the measured profile (RTX 3070 Ti, 5.6 GB of VRAM free out of 8), the recommended model with its download button, and an alternative with its « à vérifier » badge"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    142,
+    140,
+    142
+   ],
+   [
+    "replace",
+    142,
+    145,
+    142,
+    145,
+    [
+     " the installed skills and the configured MCP servers, then proposes ideas *and* workflows that",
+     " name real tools. It never calls one: a 03:00 job that can write through somebody else's server",
+     " with nobody awake is a data-loss story with a cron entry."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    145,
+    146
+   ],
+   [
+    "replace",
+    146,
+    148,
+    146,
+    148,
+    [
+     " `git apply --check`, applies it on `fix/auto-<stamp>`, runs your `--check` commands and",
+     " **reverts** if one fails. It never commits and never pushes."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    148,
+    149
+   ],
+   [
+    "replace",
+    149,
+    150,
+    149,
+    150,
+    [
+     "The diff modal: « Le patch s'applique (git apply --check) », the unified diff, and two buttons"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    153,
+    150,
+    153
+   ],
+   [
+    "replace",
+    153,
+    154,
+    153,
+    154,
+    [
+     "UH and UHB: the cockpit on the left, the backend and what leaves the machine on the right"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    160,
+    154,
+    160
+   ],
+   [
+    "replace",
+    160,
+    161,
+    160,
+    161,
+    [
+     "The whole picture, modules and data flow: docs/ARCHITECTURE.md."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    185,
+    161,
+    185
+   ],
+   [
+    "replace",
+    185,
+    186,
+    185,
+    186,
+    [
+     "checked; `UNVERIFIED` ones stay out of the automatic chain (docs/ROUTER.md)."
+    ]
+   ],
+   [
+    "equal",
+    186,
+    195,
+    186,
+    195
+   ],
+   [
+    "replace",
+    195,
+    203,
+    195,
+    203,
+    [
+     "|Toolset|Tools|Notes|",
+     "|---|---|---|",
+     "|`file`|`read_file`, `write_file`, `patch`, `search_files`, `read_pdf`|confined to the workspace. `read_pdf` appears only when `pypdf` is installed|",
+     "|`terminal`|`run_command`|blacklist plus timeout, **not** a sandbox; off in the cockpit unless `--allow-terminal`|",
+     "|`memory`|`memory_read`, `memory_write`|one flat file, sections|",
+     "|`web_search`|`web_search(query, max_results)`|DuckDuckGo HTML, no key, up to 5 results|",
+     "|`uhb`|`uhb_status`, `uhb_modes`, `uhb_route`|control plane, loopback only; none of them spends a token (`uhb_route` returns the plan without running it)|",
+     "|`mcp:<server>`|whatever that server publishes|one toolset per entry, built only after the stdio handshake (docs/MCP.md)|"
+    ]
+   ],
+   [
+    "equal",
+    203,
+    219,
+    203,
+    219
+   ],
+   [
+    "replace",
+    219,
+    220,
+    219,
+    220,
+    [
+     "docs/ARCHITECTURE.md and `uh map`."
+    ]
+   ],
+   [
+    "equal",
+    220,
+    227,
+    220,
+    227
+   ],
+   [
+    "replace",
+    227,
+    237,
+    227,
+    228,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    245,
+    228,
+    236
+   ],
+   [
+    "replace",
+    245,
+    258,
+    236,
+    249,
+    [
+     "|Document|What it answers|",
+     "|---|---|",
+     "|docs/INSTALL.md|every install path, the Windows traps, clean manual upgrade|",
+     "|docs/ARCHITECTURE.md|modules, data flow, where state lives|",
+     "|docs/API.md|the HTTP surface, guarded by a drift test|",
+     "|docs/MODELS.md|local models, what fits in your VRAM, and their licences|",
+     "|docs/MCP.md|connecting an MCP server, cloud storage|",
+     "|docs/ROUTER.md|the free-provider router, what is verified and what is not|",
+     "|docs/PROVIDERS.md|transport, endpoints, fallback order, Hugging Face, remote access|",
+     "|docs/ROUTER_SERVE.md|`uh router serve`, from another app|",
+     "|docs/SLASH_COMMANDS.md|the console inventory|",
+     "|docs/RELEASING.md|how a version is cut, tested and published|",
+     "|docs/ROADMAP_UH_V2.md|what is planned, and what is deliberately not|"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    267,
+    249,
+    258
+   ],
+   [
+    "replace",
+    267,
+    268,
+    258,
+    259,
+    [
+     "(docs/RELEASING.md), so PyPI can lag `main` and the two are not"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    277,
+    259,
+    268
+   ],
+   [
+    "replace",
+    277,
+    278,
+    268,
+    269,
+    [
+     "memory footprint and their licences are in docs/MODELS.md — one of them is not"
+    ]
+   ],
+   [
+    "equal",
+    278,
+    281,
+    269,
+    272
+   ],
+   [
+    "replace",
+    281,
+    286,
+    272,
+    273,
+    [
+     "MIT — see LICENSE. `uh-harness` is **not** the `universal-harness` package on PyPI"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "0761d288e7d3+2": {
+  "fn": "essmos/nonodb",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "replace",
+    0,
+    7,
+    0,
+    1,
+    [
+     "NonoDB"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    1,
+    4
+   ],
+   [
+    "replace",
+    10,
+    12,
+    4,
+    6,
+    [
+     "CI",
+     "Release"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    26,
+    6,
+    20
+   ],
+   [
+    "replace",
+    26,
+    27,
+    20,
+    21,
+    [
+     "|Everyday role|Usually a separate tool|Coverage in NonoDB|Not a drop-in replacement for|"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    21,
+    22
+   ],
+   [
+    "replace",
+    28,
+    35,
+    22,
+    29,
+    [
+     "|Documents|MongoDB Community|CRUD, indexes, aggregation, TTL, watch, MongoDB wire subset|the full MongoDB ecosystem and every wire-protocol feature|",
+     "|SQL|PostgreSQL|`SELECT`, `INSERT`, `UPDATE`, `DELETE` over one collection|joins, cross-collection transactions, and PostgreSQL extensions|",
+     "|Search|Elasticsearch / OpenSearch|BM25 full-text, fuzzy, filters|cluster features, every analyzer, and search-time aggregation|",
+     "|Vectors|Qdrant / Milvus|exact/ANN vector search, metrics, hybrid ranking|advanced quantization and large-scale sharding|",
+     "|Graph|Neo4j Community|adjacency traversal, shortest paths, analytics, read-only Cypher|write Cypher, APOC, and the full Neo4j ecosystem|",
+     "|Time-series|TimescaleDB / InfluxDB|time-series profile, columnar buckets, retention, rollups|the maturity and scale of dedicated time-series databases|",
+     "|Event streams / queues|Redis Streams / Kafka|durable event log on a collection, `_seq` offsets, consumer groups, range leases, redelivery, dead letters, group-bounded retention|topics and partitions, per-partition parallelism, Kafka Connect / Schema Registry, exactly-once processing|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    42,
+    29,
+    36
+   ],
+   [
+    "replace",
+    42,
+    45,
+    36,
+    39,
+    [
+     "exactly-once processing. See Streams and consumer groups,",
+     "Replacing Redis Streams, and",
+     "Replacing Kafka for the mapping and when"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    52,
+    39,
+    46
+   ],
+   [
+    "replace",
+    52,
+    57,
+    46,
+    49,
+    [
+     " <a href=\"docs/gui.md\">",
+     " NoNoDB GUI browsing one million documents",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    58,
+    49,
+    50
+   ],
+   [
+    "replace",
+    58,
+    60,
+    50,
+    52,
+    [
+     " The embedded GUI browsing a 1,000,000-document database.",
+     "See the GUI guide. "
+    ]
+   ],
+   [
+    "equal",
+    60,
+    73,
+    52,
+    65
+   ],
+   [
+    "replace",
+    73,
+    88,
+    65,
+    80,
+    [
+     "- **Document versioning** — per-collection revision history with global revision IDs and configurable retention; revision IDs are global on a single store and per shard when a collection is sharded.",
+     "- **Tenant encryption** — vault collections with per-field encryption, a clear tenant field, blind equality indexes, and per-tenant keys through the native client/HTTP path.",
+     "- **Extremely low RAM usage** — about 5 MB idle with a 1M-document database and three indexes, plus small and tiny profiles for 512 MB–2 GB VMs.",
+     "- **Automatic indexes** — opt-in creation of indexes for frequent query shapes, with cleanup of unused automatic indexes. Single-store collections are wired today; sharded automatic indexing is still being completed (check `capabilities.auto_index`).",
+     "- **Embedded GUI in the box** — a local browser console for documents, a SQL + JSON playground, indexes, backups, credentials, cluster state, and metrics, with no separate frontend service.",
+     "- **Search built in** — BM25 full-text search, fuzzy trigram/Levenshtein search, and exact vector search in the same database.",
+     "- **Graph traversal and analytics** — native graph queries",
+     " with adjacency indexes, BFS/DFS traversal, shortest paths, pattern matching,",
+     " hybrid vector+graph ranking, graph algorithms, background analytics jobs,",
+     " and read-only Cypher.",
+     "- **Asynchronous webhooks** — filtered HTTP delivery with count/sum/avg thresholds, retries, HMAC signing, dead-letter queuing, CLI/API management, and a GUI for deliveries.",
+     "- **SQL when you need it** — SQL queries and writes alongside the document API, plus a SQL + JSON playground in the GUI, without a separate SQL database.",
+     "- **TTL at both levels** — collection defaults, date-field MongoDB TTL, and per-document overrides, with immediate read-time hiding.",
+     "- **Time-series collections** — `profile: \"timeseries\"` buckets samples per series and window, encodes every column with the cheapest of delta, delta-of-delta, Gorilla XOR, dictionary, bit-packing, or byte-shuffle+deflate, aggregates/downsamples with normal pipelines, deletes rows with tombstones, retains by cutoff without decoding old buckets, and reclaims space with `nonodb-cli compact`. The bundled benchmark stores 50k IoT samples in 4.21 bytes/row (43.6x smaller than JSON), inserts at ~25k rows/s, reads a one-hour slice ~10x faster than a document-per-row collection, and takes ~10.7 bytes/row on disk versus ~436 bytes/row for the same 100k-document workload (compacted).",
+     "- **Columnar shared collections** — every new ordinary collection (not vault or time-series) is columnar **sharded** by default with exactly **one shard**, and the daemon grows it automatically one shard at a time when it exceeds the configured threshold (default: 70% of an 8 GiB target, at most 16 shards, at most one grow per hour). The one-shard start keeps atomic `write_batch`, upsert and unique non-`_id` indexes; once a collection is spread over more than one shard, only `_id` is globally unique and cross-shard writes are per shard. On the 1M fixture the same data takes **2.06 GB in the legacy standard profile versus 466 MB columnar — about 4.4x less disk**. `standard` remains readable and writable as a legacy profile but is no longer selectable for new collections; `nonodb-cli migrate-collection` copies one offline."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    80,
+    81
+   ],
+   [
+    "replace",
+    89,
+    97,
+    81,
+    89,
+    [
+     "- **Simple encrypted backups** — native or restic backups, gzip/age encryption, local/S3/R2 destinations, verification, and restore drills.",
+     "- **Instant CI database branches** — clone a stopped database or data-only snapshot into an independent, writable database with `nonodb-cli branch`; CoW reflink/clonefile keeps it cheap, sidecars are copied or rebuilt, and the source is never modified.",
+     "- **Simple backup scheduling** — durable backup jobs configured through the CLI, API, or GUI.",
+     "- **Simple credential management** — principals, database-qualified scopes, hashed tokens, client certificates, lockout, and reloads.",
+     "- **Durable streams and consumer groups** — writer-assigned `_seq` offsets, shared consumer groups, contiguous range leases, automatic redelivery, persistent dead letters, and offset-driven retention; watch/SSE/NDJSON also work over the TCP/TLS listener.",
+     "- **Schedulers and background jobs** — durable jobs, workers, leases, retries, and scheduler-friendly CLI commands.",
+     "- **Replication and failover** — asynchronous primary/replica/standby replication with durable ordered operations, snapshot bootstrap, lease-gated writes, quorum promotion, automatic election, partition rejoin, and a cluster-wide GUI.",
+     "- **MongoDB-compatible access** — an optional wire endpoint for official PyMongo, Node.js, and Go drivers, without making MongoDB a deployment dependency."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    105,
+    89,
+    97
+   ],
+   [
+    "replace",
+    105,
+    108,
+    97,
+    100,
+    [
+     " process opens the data files. This removes multi-process mmap, `fork()`, and",
+     " stale-reader problems. Databases are isolated from each other while sharing",
+     " one daemon and port."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    100,
+    101
+   ],
+   [
+    "replace",
+    109,
+    110,
+    101,
+    102,
+    [
+     " A Python client wraps this in a small, familiar API."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    102,
+    103
+   ],
+   [
+    "replace",
+    111,
+    115,
+    103,
+    107,
+    [
+     " has one writer, and each group commits with one `fsync`. Sharded collections",
+     " use per-shard writers coordinated by the daemon; this is why a failure after",
+     " one shard commits is reported as `partial_commit`, not one atomic write.",
+     " Reads are concurrent MVCC snapshots."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    107,
+    108
+   ],
+   [
+    "replace",
+    116,
+    119,
+    108,
+    111,
+    [
+     " indexes, update operators, and upserts follow MongoDB conventions where it",
+     " makes sense. Operations that cannot be served safely on a sharded collection",
+     " are refused with a typed error."
+    ]
+   ],
+   [
+    "equal",
+    119,
+    120,
+    111,
+    112
+   ],
+   [
+    "replace",
+    120,
+    122,
+    112,
+    114,
+    [
+     " memory-mapped, and crash-safe; columnar buckets are immutable segment files.",
+     " A `kill -9` does not corrupt the database."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    123,
+    114,
+    115
+   ],
+   [
+    "replace",
+    123,
+    125,
+    115,
+    117,
+    [
+     " **Columnar shared collections** by default. `standard` remains readable and writable as",
+     " a legacy profile, but it is no longer selectable for new collections."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    137,
+    117,
+    129
+   ],
+   [
+    "replace",
+    137,
+    138,
+    129,
+    130,
+    [
+     "Multiple databases."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    144,
+    130,
+    136
+   ],
+   [
+    "replace",
+    144,
+    145,
+    136,
+    137,
+    [
+     " columnar segments and returned as JSON."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    147,
+    137,
+    139
+   ],
+   [
+    "replace",
+    147,
+    150,
+    139,
+    142,
+    [
+     " `$in`, `$nin`, `$all`, `$size`, `$elemMatch`, `$exists`, `$regex`/`$options`,",
+     " `$type`, `$mod`, `$bitsAllClear`/`$bitsAllSet`/`$bitsAnyClear`/`$bitsAnySet`,",
+     " `$expr`, `$jsonSchema`, `$not`, `$and`, `$or`, `$nor`."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    151,
+    142,
+    143
+   ],
+   [
+    "replace",
+    151,
+    153,
+    143,
+    145,
+    [
+     " consistent, exact numeric comparison (`30 == 30.0`; large integers stay",
+     " distinct)."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    145,
+    146
+   ],
+   [
+    "replace",
+    154,
+    155,
+    146,
+    147,
+    [
+     " plus multi-field sort, `skip`, and `limit`."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    147,
+    148
+   ],
+   [
+    "replace",
+    156,
+    158,
+    148,
+    150,
+    [
+     " prefilter for simple string/boolean equalities, and `count({})`",
+     " in O(1)."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    150,
+    151
+   ],
+   [
+    "replace",
+    159,
+    162,
+    151,
+    154,
+    [
+     " collection, a unique single-field or compound index, with covering",
+     " projections, `_id` exclusion, internal key deduplication, a 64 MiB response",
+     " cap, and `null` for missing keys."
+    ]
+   ],
+   [
+    "equal",
+    162,
+    163,
+    154,
+    155
+   ],
+   [
+    "replace",
+    163,
+    171,
+    155,
+    163,
+    [
+     " supports `DISTINCT`, `WHERE`, `GROUP BY`, `HAVING`, aggregates including",
+     " `COUNT`/`SUM`/`AVG`/`MIN`/`MAX(DISTINCT ...)`, `CASE`, scalar functions,",
+     " `ORDER BY`, `LIMIT`/`OFFSET`, positional parameters, and `explain_sql`; simple",
+     " field-only queries use the normal indexed `find` path. Writes use the writer",
+     " for the target environment (per shard for a sharded collection) and are atomic",
+     " per statement within that environment, including document expressions in",
+     " `UPDATE SET` and `RETURNING` on writes; there are no joins and no cross-shard",
+     " statement atomicity."
+    ]
+   ],
+   [
+    "equal",
+    171,
+    176,
+    163,
+    168
+   ],
+   [
+    "replace",
+    176,
+    178,
+    168,
+    170,
+    [
+     " `$rename`, `$currentDate`, `$bit`, `$pop`, `$push`, `$pull`, `$pullAll`,",
+     " `$addToSet`, `$setOnInsert`."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    180,
+    170,
+    172
+   ],
+   [
+    "replace",
+    180,
+    181,
+    172,
+    173,
+    [
+     " `$replaceRoot`, and `$replaceWith`."
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    173,
+    174
+   ],
+   [
+    "replace",
+    182,
+    183,
+    174,
+    175,
+    [
+     " `$setOnInsert`."
+    ]
+   ],
+   [
+    "equal",
+    183,
+    184,
+    175,
+    176
+   ],
+   [
+    "replace",
+    184,
+    185,
+    176,
+    177,
+    [
+     " old or new document in one transaction."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    177,
+    178
+   ],
+   [
+    "replace",
+    186,
+    191,
+    178,
+    183,
+    [
+     " actual matched/returned counts. `find`, `find_one`, cursor pages, `explain`,",
+     " `count`, and `aggregate` accept `comment` and `max_time_ms`; find-shaped",
+     " queries also accept `hint`, `$natural` selects natural order, and expired",
+     " budgets return the `timeout` error code. Both find and aggregation cursors",
+     " carry `comment`/`max_time_ms` across their pages."
+    ]
+   ],
+   [
+    "equal",
+    191,
+    193,
+    183,
+    185
+   ],
+   [
+    "replace",
+    193,
+    197,
+    185,
+    189,
+    [
+     " whole batch rolls back. A one-shard sharded catalog accepts a multi-operation",
+     " batch against that collection; once a catalog has more than one shard, only a",
+     " single `insert`/`insert_many` confined to one shard is accepted. Multi-op and",
+     " cross-shard shapes are refused before any write."
+    ]
+   ],
+   [
+    "equal",
+    197,
+    198,
+    189,
+    190
+   ],
+   [
+    "replace",
+    198,
+    200,
+    190,
+    192,
+    [
+     " share one LMDB snapshot; sharded entries keep their per-shard semantics and do",
+     " not share one snapshot across shards."
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    192,
+    193
+   ],
+   [
+    "replace",
+    201,
+    202,
+    193,
+    194,
+    [
+     " `get_more` and `close_cursor` for large result sets."
+    ]
+   ],
+   [
+    "equal",
+    202,
+    207,
+    194,
+    199
+   ],
+   [
+    "replace",
+    207,
+    208,
+    199,
+    200,
+    [
+     " paths such as `items.price`; compound indexes reject parallel arrays."
+    ]
+   ],
+   [
+    "equal",
+    208,
+    209,
+    200,
+    201
+   ],
+   [
+    "replace",
+    209,
+    210,
+    201,
+    202,
+    [
+     " indexes in one transaction; a sharded collection fans the build out per shard."
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    202,
+    203
+   ],
+   [
+    "replace",
+    211,
+    214,
+    203,
+    206,
+    [
+     " environment. A unique multikey index allows duplicate elements inside one",
+     " document but not across documents. A sharded collection supports a global",
+     " unique index only on `_id`; other unique fields are refused."
+    ]
+   ],
+   [
+    "equal",
+    214,
+    216,
+    206,
+    208
+   ],
+   [
+    "replace",
+    216,
+    218,
+    208,
+    210,
+    [
+     " sort-only queries with no filter. Multikey sorts use the lowest array element",
+     " ascending and the highest descending."
+    ]
+   ],
+   [
+    "equal",
+    218,
+    219,
+    210,
+    211
+   ],
+   [
+    "replace",
+    219,
+    220,
+    211,
+    212,
+    [
+     " indexed `$all`, and `$elemMatch` on dotted array paths."
+    ]
+   ],
+   [
+    "equal",
+    220,
+    221,
+    212,
+    213
+   ],
+   [
+    "replace",
+    221,
+    222,
+    213,
+    214,
+    [
+     " document."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    224,
+    214,
+    216
+   ],
+   [
+    "replace",
+    224,
+    226,
+    216,
+    218,
+    [
+     " `$geoIntersects`; queries use hierarchical grid ranges plus exact residual",
+     " checks."
+    ]
+   ],
+   [
+    "equal",
+    226,
+    227,
+    218,
+    219
+   ],
+   [
+    "replace",
+    227,
+    228,
+    219,
+    220,
+    [
+     " memory does not grow with collection size."
+    ]
+   ],
+   [
+    "equal",
+    228,
+    229,
+    220,
+    221
+   ],
+   [
+    "replace",
+    229,
+    230,
+    221,
+    222,
+    [
+     " rebuilding existing definitions transactionally after an upgrade."
+    ]
+   ],
+   [
+    "equal",
+    230,
+    235,
+    222,
+    227
+   ],
+   [
+    "replace",
+    235,
+    236,
+    227,
+    228,
+    [
+     " (`zażółć` → `zazolc`)."
+    ]
+   ],
+   [
+    "equal",
+    236,
+    239,
+    228,
+    231
+   ],
+   [
+    "replace",
+    239,
+    242,
+    231,
+    234,
+    [
+     " LMDB and queried with an exact top-K scan by default; an optional internal IVF",
+     " sidecar accelerates unfiltered queries. No external vector service is",
+     " required. Results include `_distance`, lowest first."
+    ]
+   ],
+   [
+    "equal",
+    242,
+    247,
+    234,
+    239
+   ],
+   [
+    "replace",
+    247,
+    248,
+    239,
+    240,
+    [
+     " collection and endpoint/label/weight fields."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    249,
+    240,
+    241
+   ],
+   [
+    "replace",
+    249,
+    250,
+    241,
+    242,
+    [
+     " every edge insert, update, delete, TTL expiry, and replication apply."
+    ]
+   ],
+   [
+    "equal",
+    250,
+    251,
+    242,
+    243
+   ],
+   [
+    "replace",
+    251,
+    253,
+    243,
+    245,
+    [
+     " `as_of` windows, projection, cycle markers, tree or flat output, hard",
+     " node/edge/byte budgets, and vector-search seeds."
+    ]
+   ],
+   [
+    "equal",
+    253,
+    255,
+    245,
+    247
+   ],
+   [
+    "replace",
+    255,
+    256,
+    247,
+    248,
+    [
+     " `all_shortest_paths` returns every shortest path with bounded path/node budgets."
+    ]
+   ],
+   [
+    "equal",
+    256,
+    257,
+    248,
+    249
+   ],
+   [
+    "replace",
+    257,
+    258,
+    249,
+    250,
+    [
+     " labels, node/edge filters, and relationship uniqueness."
+    ]
+   ],
+   [
+    "equal",
+    258,
+    259,
+    250,
+    251
+   ],
+   [
+    "replace",
+    259,
+    260,
+    251,
+    252,
+    [
+     " connected components, label propagation, k-core, and degree distribution."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    252,
+    253
+   ],
+   [
+    "replace",
+    261,
+    262,
+    253,
+    254,
+    [
+     " progress, cancellation, result retrieval, and atomic collection export."
+    ]
+   ],
+   [
+    "equal",
+    262,
+    263,
+    254,
+    255
+   ],
+   [
+    "replace",
+    263,
+    264,
+    255,
+    256,
+    [
+     " deterministic `vector_weight`/`graph_weight` scoring."
+    ]
+   ],
+   [
+    "equal",
+    264,
+    265,
+    256,
+    257
+   ],
+   [
+    "replace",
+    265,
+    266,
+    257,
+    258,
+    [
+     " configured graph, with a safe fallback."
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    258,
+    259
+   ],
+   [
+    "replace",
+    267,
+    269,
+    259,
+    261,
+    [
+     " and atomically swaps it after a complete scan; reads keep using the old",
+     " generation and edge writes are mirrored meanwhile."
+    ]
+   ],
+   [
+    "equal",
+    269,
+    270,
+    261,
+    262
+   ],
+   [
+    "replace",
+    270,
+    271,
+    262,
+    263,
+    [
+     " client, and the GUI Graph tab. See Graph traversal."
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    263,
+    264
+   ],
+   [
+    "replace",
+    272,
+    275,
+    264,
+    267,
+    [
+     " `MATCH`/`WHERE`/`WITH`/`UNWIND`, variable-length paths, shortest paths, and",
+     " GDS-style PageRank/degree/components/similarity/label-propagation/k-core/",
+     " degree-distribution procedures. See Read-only Cypher."
+    ]
+   ],
+   [
+    "equal",
+    275,
+    279,
+    267,
+    271
+   ],
+   [
+    "replace",
+    279,
+    281,
+    271,
+    273,
+    [
+     " `$out` or `$merge` stage writes through the writer for the target environment;",
+     " sharded writes are per shard and not atomic across shards."
+    ]
+   ],
+   [
+    "equal",
+    281,
+    282,
+    273,
+    274
+   ],
+   [
+    "replace",
+    282,
+    286,
+    274,
+    278,
+    [
+     " `$group`, `$bucket`, `$bucketAuto`, `$sortByCount`, `$replaceRoot`/",
+     " `$replaceWith`, `$sample`, `$facet`, `$lookup`, `$unionWith`, `$graphLookup`,",
+     " `$setWindowFields`, `$densify`, `$fill`, `$sort`, `$skip`, `$limit`,",
+     " `$count`, `$out`, and `$merge`."
+    ]
+   ],
+   [
+    "equal",
+    286,
+    287,
+    278,
+    279
+   ],
+   [
+    "replace",
+    287,
+    288,
+    279,
+    280,
+    [
+     " `$derivative`, and `$integral`."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    289,
+    280,
+    281
+   ],
+   [
+    "replace",
+    289,
+    290,
+    281,
+    282,
+    [
+     " `$addToSet`, and `$count`."
+    ]
+   ],
+   [
+    "equal",
+    290,
+    291,
+    282,
+    283
+   ],
+   [
+    "replace",
+    291,
+    292,
+    283,
+    284,
+    [
+     " cardinality-preserving stages and unnecessary document materialization."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    293,
+    284,
+    285
+   ],
+   [
+    "replace",
+    293,
+    296,
+    285,
+    288,
+    [
+     " bounded top-K heap, and a leading `$group` streams documents directly into",
+     " its accumulators. Order-independent groups use the query index when",
+     " available and fall back to a parallel scan."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    297,
+    288,
+    289
+   ],
+   [
+    "replace",
+    297,
+    299,
+    289,
+    291,
+    [
+     " and `_id` ranges. `$sort`+`$limit`, `$skip`, `$limit`, simple `$project`, and",
+     " a lone `$count` are also pushed into the query path where semantics allow."
+    ]
+   ],
+   [
+    "equal",
+    299,
+    300,
+    291,
+    292
+   ],
+   [
+    "replace",
+    300,
+    301,
+    292,
+    293,
+    [
+     " `$ifNull`, arithmetic, `$concat`, `$cond`, and comparison operators."
+    ]
+   ],
+   [
+    "equal",
+    301,
+    306,
+    293,
+    298
+   ],
+   [
+    "replace",
+    306,
+    312,
+    298,
+    299,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    317,
+    299,
+    304
+   ],
+   [
+    "replace",
+    317,
+    318,
+    304,
+    305,
+    [
+     "Aggregation for the full stage list and semantics."
+    ]
+   ],
+   [
+    "equal",
+    318,
+    323,
+    305,
+    310
+   ],
+   [
+    "replace",
+    323,
+    324,
+    310,
+    311,
+    [
+     " revisions to retain per document. `0` disables new history writes."
+    ]
+   ],
+   [
+    "equal",
+    324,
+    325,
+    311,
+    312
+   ],
+   [
+    "replace",
+    325,
+    327,
+    312,
+    314,
+    [
+     " collection keeps per-shard sequences and does not claim one global sequence.",
+     " There is no per-document counter lookup on writes."
+    ]
+   ],
+   [
+    "equal",
+    327,
+    328,
+    314,
+    315
+   ],
+   [
+    "replace",
+    328,
+    329,
+    315,
+    316,
+    [
+     " results."
+    ]
+   ],
+   [
+    "equal",
+    329,
+    330,
+    316,
+    317
+   ],
+   [
+    "replace",
+    330,
+    331,
+    317,
+    318,
+    [
+     " document (per shard for a sharded collection)."
+    ]
+   ],
+   [
+    "equal",
+    331,
+    332,
+    318,
+    319
+   ],
+   [
+    "replace",
+    332,
+    333,
+    319,
+    320,
+    [
+     " `history`/`get_version` helpers in the official clients."
+    ]
+   ],
+   [
+    "equal",
+    333,
+    352,
+    320,
+    339
+   ],
+   [
+    "replace",
+    352,
+    358,
+    339,
+    340,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    358,
+    360,
+    340,
+    342
+   ],
+   [
+    "replace",
+    360,
+    361,
+    342,
+    343,
+    [
+     "See Document history for the full request and"
+    ]
+   ],
+   [
+    "equal",
+    361,
+    367,
+    343,
+    349
+   ],
+   [
+    "replace",
+    367,
+    368,
+    349,
+    350,
+    [
+     " canonical `$numberLong`, and numeric milliseconds."
+    ]
+   ],
+   [
+    "equal",
+    368,
+    369,
+    350,
+    351
+   ],
+   [
+    "replace",
+    369,
+    370,
+    351,
+    352,
+    [
+     " compare equal."
+    ]
+   ],
+   [
+    "equal",
+    370,
+    371,
+    352,
+    353
+   ],
+   [
+    "replace",
+    371,
+    372,
+    353,
+    354,
+    [
+     " indexes work on dates."
+    ]
+   ],
+   [
+    "equal",
+    372,
+    373,
+    354,
+    355
+   ],
+   [
+    "replace",
+    373,
+    377,
+    355,
+    359,
+    [
+     " `$dateTrunc`, `$dateToString`, `$dateFromString`, `$dateFromParts`, and",
+     " `$dateToParts`.",
+     " Time zones use UTC, fixed `+HH:MM` offsets, or IANA zone names with",
+     " daylight-saving rules."
+    ]
+   ],
+   [
+    "equal",
+    377,
+    386,
+    359,
+    368
+   ],
+   [
+    "replace",
+    386,
+    388,
+    368,
+    369,
+    [
+     "See Dates and time zones for formats, indexes, and limitations."
+    ]
+   ],
+   [
+    "equal",
+    388,
+    392,
+    369,
+    373
+   ],
+   [
+    "replace",
+    392,
+    393,
+    373,
+    374,
+    [
+     " type bracket."
+    ]
+   ],
+   [
+    "equal",
+    393,
+    394,
+    374,
+    375
+   ],
+   [
+    "replace",
+    394,
+    395,
+    375,
+    376,
+    [
+     " through `f64`."
+    ]
+   ],
+   [
+    "equal",
+    395,
+    397,
+    376,
+    378
+   ],
+   [
+    "replace",
+    397,
+    398,
+    378,
+    379,
+    [
+     " `$subtract`, `$multiply`, and `$divide`."
+    ]
+   ],
+   [
+    "equal",
+    398,
+    399,
+    379,
+    380
+   ],
+   [
+    "replace",
+    399,
+    400,
+    380,
+    381,
+    [
+     " `{\"$numberDouble\": \"Infinity\"}`."
+    ]
+   ],
+   [
+    "equal",
+    400,
+    401,
+    381,
+    382
+   ],
+   [
+    "replace",
+    401,
+    402,
+    382,
+    383,
+    [
+     " preserve their BSON type."
+    ]
+   ],
+   [
+    "equal",
+    402,
+    403,
+    383,
+    384
+   ],
+   [
+    "replace",
+    403,
+    404,
+    384,
+    385,
+    [
+     " ObjectId can also be used as `_id`."
+    ]
+   ],
+   [
+    "equal",
+    404,
+    405,
+    385,
+    386
+   ],
+   [
+    "replace",
+    405,
+    406,
+    386,
+    387,
+    [
+     " including Timestamp, MinKey, and MaxKey."
+    ]
+   ],
+   [
+    "equal",
+    406,
+    408,
+    387,
+    389
+   ],
+   [
+    "replace",
+    408,
+    409,
+    389,
+    390,
+    [
+     "See Numbers and decimals for storage forms, arithmetic,"
+    ]
+   ],
+   [
+    "equal",
+    409,
+    414,
+    390,
+    395
+   ],
+   [
+    "replace",
+    414,
+    415,
+    395,
+    396,
+    [
+     " `_ttl` override."
+    ]
+   ],
+   [
+    "equal",
+    415,
+    416,
+    396,
+    397
+   ],
+   [
+    "replace",
+    416,
+    417,
+    397,
+    398,
+    [
+     " backfill and a MongoDB migration mapping."
+    ]
+   ],
+   [
+    "equal",
+    417,
+    418,
+    398,
+    399
+   ],
+   [
+    "replace",
+    418,
+    419,
+    399,
+    400,
+    [
+     " reads."
+    ]
+   ],
+   [
+    "equal",
+    419,
+    420,
+    400,
+    401
+   ],
+   [
+    "replace",
+    420,
+    421,
+    401,
+    402,
+    [
+     " is explicitly set. Date-field TTL recalculates from the current date value."
+    ]
+   ],
+   [
+    "equal",
+    421,
+    422,
+    402,
+    403
+   ],
+   [
+    "replace",
+    422,
+    423,
+    403,
+    404,
+    [
+     " a sharded collection sweeps every shard."
+    ]
+   ],
+   [
+    "equal",
+    423,
+    424,
+    404,
+    405
+   ],
+   [
+    "replace",
+    424,
+    425,
+    405,
+    406,
+    [
+     " is enabled; collections can opt into purging stored revisions instead."
+    ]
+   ],
+   [
+    "equal",
+    425,
+    426,
+    406,
+    407
+   ],
+   [
+    "replace",
+    426,
+    428,
+    407,
+    409,
+    [
+     " collections. Date-field TTL works for standard and columnar shared",
+     " collections; it is not supported for vault collections."
+    ]
+   ],
+   [
+    "equal",
+    428,
+    433,
+    409,
+    414
+   ],
+   [
+    "replace",
+    433,
+    439,
+    414,
+    415,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    439,
+    442,
+    415,
+    418
+   ],
+   [
+    "replace",
+    442,
+    443,
+    418,
+    419,
+    [
+     "Document TTL for date-field TTL, update semantics, maintenance,"
+    ]
+   ],
+   [
+    "equal",
+    443,
+    448,
+    419,
+    424
+   ],
+   [
+    "replace",
+    448,
+    450,
+    424,
+    426,
+    [
+     " standard and time-series collections are unchanged. Vault is a separate",
+     " feature profile; non-vault new collections are columnar sharded by default."
+    ]
+   ],
+   [
+    "equal",
+    450,
+    451,
+    426,
+    427
+   ],
+   [
+    "replace",
+    451,
+    452,
+    427,
+    428,
+    [
+     " automatic tenant injection into writes and filters."
+    ]
+   ],
+   [
+    "equal",
+    452,
+    453,
+    428,
+    429
+   ],
+   [
+    "replace",
+    453,
+    455,
+    429,
+    431,
+    [
+     " field and purpose. Fields declared `encrypted: false` stay clear; every other",
+     " field is encrypted."
+    ]
+   ],
+   [
+    "equal",
+    455,
+    456,
+    431,
+    432
+   ],
+   [
+    "replace",
+    456,
+    457,
+    432,
+    433,
+    [
+     " `X-NonoDB-Key-Id`, `X-NonoDB-Key`."
+    ]
+   ],
+   [
+    "equal",
+    457,
+    458,
+    433,
+    434
+   ],
+   [
+    "replace",
+    458,
+    460,
+    434,
+    436,
+    [
+     " policy version; the clear tenant field is verified against the header and a",
+     " disagreement is a typed `tenant_mismatch`."
+    ]
+   ],
+   [
+    "equal",
+    460,
+    461,
+    436,
+    437
+   ],
+   [
+    "replace",
+    461,
+    464,
+    437,
+    440,
+    [
+     " support equality only through the optional `bidx` blind index; range, sort,",
+     " `$exists`, regex, full-text, fuzzy, and vector queries on encrypted values are",
+     " rejected with a typed error."
+    ]
+   ],
+   [
+    "equal",
+    464,
+    465,
+    440,
+    441
+   ],
+   [
+    "replace",
+    465,
+    467,
+    441,
+    443,
+    [
+     " refused. History stores ciphertext and decrypts revisions only for an",
+     " authenticated key."
+    ]
+   ],
+   [
+    "equal",
+    467,
+    468,
+    443,
+    444
+   ],
+   [
+    "replace",
+    468,
+    469,
+    444,
+    445,
+    [
+     " encrypted field only its `bidx` equality index."
+    ]
+   ],
+   [
+    "equal",
+    469,
+    470,
+    445,
+    446
+   ],
+   [
+    "replace",
+    470,
+    471,
+    446,
+    447,
+    [
+     " `_enc.fields`."
+    ]
+   ],
+   [
+    "equal",
+    471,
+    472,
+    447,
+    448
+   ],
+   [
+    "replace",
+    472,
+    474,
+    448,
+    450,
+    [
+     " the wire are refused (`vault_key_required`); use the native client/HTTP API.",
+     " See tenant encryption."
+    ]
+   ],
+   [
+    "equal",
+    474,
+    481,
+    450,
+    457
+   ],
+   [
+    "replace",
+    481,
+    495,
+    457,
+    458,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    495,
+    500,
+    458,
+    463
+   ],
+   [
+    "replace",
+    500,
+    501,
+    463,
+    464,
+    [
+     "Vault collections for the policy reference, tenant isolation,"
+    ]
+   ],
+   [
+    "equal",
+    501,
+    507,
+    464,
+    470
+   ],
+   [
+    "replace",
+    507,
+    508,
+    470,
+    471,
+    [
+     " peer uid/gid allow-lists, and configurable per-IP failed-login lockout."
+    ]
+   ],
+   [
+    "equal",
+    508,
+    509,
+    471,
+    472
+   ],
+   [
+    "replace",
+    509,
+    510,
+    472,
+    473,
+    [
+     " principals."
+    ]
+   ],
+   [
+    "equal",
+    510,
+    513,
+    473,
+    476
+   ],
+   [
+    "replace",
+    513,
+    514,
+    476,
+    477,
+    [
+     " dedicated nftables firewall table."
+    ]
+   ],
+   [
+    "equal",
+    514,
+    515,
+    477,
+    478
+   ],
+   [
+    "replace",
+    515,
+    516,
+    478,
+    479,
+    [
+     " multi-daemon shells."
+    ]
+   ],
+   [
+    "equal",
+    516,
+    519,
+    479,
+    482
+   ],
+   [
+    "replace",
+    519,
+    520,
+    482,
+    483,
+    [
+     " flush the writer queue, and remove the Unix socket."
+    ]
+   ],
+   [
+    "equal",
+    520,
+    522,
+    483,
+    485
+   ],
+   [
+    "replace",
+    522,
+    523,
+    485,
+    486,
+    [
+     " timeouts."
+    ]
+   ],
+   [
+    "equal",
+    523,
+    524,
+    486,
+    487
+   ],
+   [
+    "replace",
+    524,
+    525,
+    487,
+    488,
+    [
+     " read-replica write routing."
+    ]
+   ],
+   [
+    "equal",
+    525,
+    526,
+    488,
+    489
+   ],
+   [
+    "replace",
+    526,
+    528,
+    489,
+    491,
+    [
+     " `_events`, both handled by external workers; no stored procedures or daemon",
+     " plugins."
+    ]
+   ],
+   [
+    "equal",
+    528,
+    529,
+    491,
+    492
+   ],
+   [
+    "replace",
+    529,
+    530,
+    492,
+    493,
+    [
+     " optional field-change filtering and atomic outbox writes."
+    ]
+   ],
+   [
+    "equal",
+    530,
+    531,
+    493,
+    494
+   ],
+   [
+    "replace",
+    531,
+    534,
+    494,
+    497,
+    [
+     " read-only aggregation conditions, client-renewed leases, and evaluation by an",
+     " external worker; the writer only stores the rule and appends the normal",
+     " change event."
+    ]
+   ],
+   [
+    "equal",
+    534,
+    535,
+    497,
+    498
+   ],
+   [
+    "replace",
+    535,
+    537,
+    498,
+    500,
+    [
+     " outbox events, with server-side topics/filters, projections, count thresholds,",
+     " resume tokens, truncation detection, heartbeats, and reconnect helpers."
+    ]
+   ],
+   [
+    "equal",
+    537,
+    538,
+    500,
+    501
+   ],
+   [
+    "replace",
+    538,
+    539,
+    501,
+    502,
+    [
+     " by the writer and pushed directly to the stream without writing to `_events`."
+    ]
+   ],
+   [
+    "equal",
+    539,
+    559,
+    502,
+    522
+   ],
+   [
+    "replace",
+    559,
+    569,
+    522,
+    523,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    569,
+    584,
+    523,
+    538
+   ],
+   [
+    "replace",
+    584,
+    589,
+    538,
+    539,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    589,
+    609,
+    539,
+    559
+   ],
+   [
+    "replace",
+    609,
+    611,
+    559,
+    561,
+    [
+     "backups, and troubleshooting: Docker Compose. The",
+     "legacy `deploy/docker-compose.yml` variant uses a"
+    ]
+   ],
+   [
+    "equal",
+    611,
+    617,
+    561,
+    567
+   ],
+   [
+    "replace",
+    617,
+    618,
+    567,
+    568,
+    [
+     "More deployment details: Operations — Docker."
+    ]
+   ],
+   [
+    "equal",
+    618,
+    621,
+    568,
+    571
+   ],
+   [
+    "replace",
+    621,
+    622,
+    571,
+    572,
+    [
+     "Volume compression."
+    ]
+   ],
+   [
+    "equal",
+    622,
+    624,
+    572,
+    574
+   ],
+   [
+    "replace",
+    624,
+    625,
+    574,
+    575,
+    [
+     "Free-tier and low-cost VM deployment. It includes"
+    ]
+   ],
+   [
+    "equal",
+    625,
+    633,
+    575,
+    583
+   ],
+   [
+    "replace",
+    633,
+    639,
+    583,
+    589,
+    [
+     "|Platform|Release asset|",
+     "|---|---|",
+     "|Linux x86_64|`nonodb-vX.Y.Z-linux-x86_64.tar.gz`|",
+     "|macOS Apple Silicon|`nonodb-vX.Y.Z-macos-arm64.tar.gz`|",
+     "|macOS Intel|`nonodb-vX.Y.Z-macos-x86_64.tar.gz`|",
+     "|Windows x86_64|`nonodb-vX.Y.Z-windows-x86_64.zip`|"
+    ]
+   ],
+   [
+    "equal",
+    639,
+    642,
+    589,
+    592
+   ],
+   [
+    "replace",
+    642,
+    643,
+    592,
+    593,
+    [
+     "releases page."
+    ]
+   ],
+   [
+    "equal",
+    643,
+    684,
+    593,
+    634
+   ],
+   [
+    "replace",
+    684,
+    688,
+    634,
+    635,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    688,
+    697,
+    635,
+    644
+   ],
+   [
+    "replace",
+    697,
+    704,
+    644,
+    645,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    704,
+    714,
+    645,
+    655
+   ],
+   [
+    "replace",
+    714,
+    715,
+    655,
+    656,
+    [
+     "unit and installation steps in Operations."
+    ]
+   ],
+   [
+    "equal",
+    715,
+    733,
+    656,
+    674
+   ],
+   [
+    "replace",
+    733,
+    734,
+    674,
+    675,
+    [
+     "Clients: routing writes to the primary."
+    ]
+   ],
+   [
+    "equal",
+    734,
+    743,
+    675,
+    684
+   ],
+   [
+    "replace",
+    743,
+    747,
+    684,
+    685,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    747,
+    781,
+    685,
+    719
+   ],
+   [
+    "replace",
+    781,
+    785,
+    719,
+    720,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    785,
+    807,
+    720,
+    742
+   ],
+   [
+    "replace",
+    807,
+    808,
+    742,
+    743,
+    [
+     " compiler for LMDB."
+    ]
+   ],
+   [
+    "equal",
+    808,
+    810,
+    743,
+    745
+   ],
+   [
+    "replace",
+    810,
+    811,
+    745,
+    746,
+    [
+     " is an optional speedup)."
+    ]
+   ],
+   [
+    "equal",
+    811,
+    850,
+    746,
+    785
+   ],
+   [
+    "replace",
+    850,
+    854,
+    785,
+    787,
+    [
+     " NonoDB GUI overview with database selector",
+     " NonoDB GUI text search over one million documents"
+    ]
+   ],
+   [
+    "equal",
+    854,
+    857,
+    787,
+    790
+   ],
+   [
+    "replace",
+    857,
+    858,
+    790,
+    791,
+    [
+     "and a short walkthrough video are in the GUI console"
+    ]
+   ],
+   [
+    "equal",
+    858,
+    860,
+    791,
+    793
+   ],
+   [
+    "replace",
+    860,
+    861,
+    793,
+    794,
+    [
+     "Watch the 16-second GUI walkthrough."
+    ]
+   ],
+   [
+    "equal",
+    861,
+    864,
+    794,
+    797
+   ],
+   [
+    "replace",
+    864,
+    865,
+    797,
+    798,
+    [
+     "|Document|What it covers|"
+    ]
+   ],
+   [
+    "equal",
+    865,
+    866,
+    798,
+    799
+   ],
+   [
+    "replace",
+    866,
+    905,
+    799,
+    838,
+    [
+     "|Architecture|Daemon model, LMDB and columnar layout, write path, indexes, search, concurrency, crash safety|",
+     "|Columnar shared collections|The default storage for new collections, internally sharded: bucket-column layout, one-shard start, compression settings, legacy `standard`, migration and limits|",
+     "|HTTP API|Every operation, request/response shapes, filters, updates, indexes, search, errors|",
+     "|MongoDB compatibility|Feature comparison, practical coverage, and migration caveats|",
+     "|MongoDB wire shadow mode|Prototype dual-write to MongoDB with a JSONL diff report|",
+     "|SQL queries|`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `DISTINCT`, `HAVING`, `CASE`, functions, aggregates, `explain_sql`, parameters, limits, client examples|",
+     "|Clients|Python, Rust, Node.js and Go clients: install, CRUD, batches, indexes, search, TCP/TLS, read-replica write routing, async Python watch/streams|",
+     "|Migration and import|MongoDB, PostgreSQL, SQLite and CSV migration, NDJSON format, import manifest, cutover|",
+     "|Authentication and permissions|Principals, scopes, tokens, certificates, CLI/API/GUI management, lockout, reloads, audit log|",
+     "|Security checks|Local security regression checks, LiveAPISec audit method, results, hardening gaps, production checklist|",
+     "|Mutual TLS|Client certificate setup, private CA, fingerprint mapping, revocation, rotation|",
+     "|Python client|`NonoDB`/`Collection` API, `AsyncNonoDB` watch/streams, caching, retries, TCP/TLS, FastAPI usage|",
+     "|Background jobs|Durable `_jobs`, workers, leases, retries, cron/systemd, language-independent contract|",
+     "|Search and Atlas compatibility|Unified lexical/fuzzy/vector/hybrid search, RRF, and the `$search`/`$searchMeta`/`$vectorSearch` subset|",
+     "|Outbox events|Atomic data + event writes, automatic collection events, source-side filters, polling consumers, checkpoints, event worker CLI, TTL, systemd|",
+     "|Conditional subscriptions|Logical rules evaluated by the external worker: document filters, count and aggregate conditions, cooldown, edge-triggered delivery, global count across shards|",
+     "|Streaming outbox events|Long-poll `watch`, NDJSON/SSE streams, server-side filters, count thresholds, resume tokens, truncation, client examples|",
+     "|Vault collections|Optional encrypted tenant data, headers, restrictions, key rotation|",
+     "|Document TTL|Collection defaults, date-field MongoDB TTL, per-document expiry, strict read visibility, update semantics, limits|",
+     "|Dates and time zones|BSON-compatible dates, RFC 3339 input, filtering, indexes, sorting|",
+     "|Numbers and decimals|Exact numeric comparison, Decimal128, arithmetic, NaN/Infinity, index compatibility, long text limits|",
+     "|BSON scalar types|`$numberInt`/`$numberLong`, `$type`, binary/UUID, ObjectId, Timestamp, MinKey/MaxKey, index compatibility|",
+     "|GUI console|Embedded local React console, data editing, collection settings, SQL, map/metrics, authorization|",
+     "|Replication and cluster guide|Primary/replica setup, TLS, CLI, GUI Cluster view, quorum failover, monitoring, troubleshooting|",
+     "|CLI|`ping`, `gui`, `find`, `count`, `map`, `resize`, auth management, backup/verify/restore, `exec`|",
+     "|Operations|Configuration, deployment, security, snapshots, monitoring, capacity, troubleshooting|",
+     "|Docker Compose quick start|Self-contained Compose stack, auth initialization, GUI, updates, backups, troubleshooting|",
+     "|Volume compression|ZFS/Btrfs setup, Docker bind mounts, verification, benchmarks, migration|",
+     "|Encryption at rest|LUKS, ZFS and cloud volume encryption, key separation, backup keys, vault boundaries|",
+     "|Free-tier and low-cost VM deployment|Oracle Cloud, GCP, AWS, DigitalOcean, small profile, Cloud Run read replicas, Spaces backups|",
+     "|Backup and restore|Online backup, snapshots, verification, restore drills, retention, Docker, vault keys, authorization state|",
+     "|Branching a database|Offline CoW clone for CI, snapshot sources, verification, limits|",
+     "|Benchmarks|Test environment, throughput, latency, large data sets, RAM, reproducibility|",
+     "|Graph benchmark|NonoDB vs Neo4j Community graph ingest/traversal methodology and results|",
+     "|Graph analytics benchmark|Reproducible 100k/500k/1M-node analytics timings, memory, and method|",
+     "|Development|Repository layout, tests, linting, benchmark scripts, contribution notes|",
+     "|Contributing|Setup, required checks, code guidelines, pull requests|",
+     "|Security policy|Supported versions, private vulnerability reporting, scope|",
+     "|Roadmap and limits|Deliberate limitations, current non-goals, future work|"
+    ]
+   ],
+   [
+    "equal",
+    905,
+    909,
+    838,
+    842
+   ],
+   [
+    "replace",
+    909,
+    910,
+    842,
+    843,
+    [
+     "See Benchmarks for methodology and full tables."
+    ]
+   ],
+   [
+    "equal",
+    910,
+    911,
+    843,
+    844
+   ],
+   [
+    "replace",
+    911,
+    912,
+    844,
+    845,
+    [
+     "|Workload|Result|"
+    ]
+   ],
+   [
+    "equal",
+    912,
+    913,
+    845,
+    846
+   ],
+   [
+    "replace",
+    913,
+    923,
+    846,
+    856,
+    [
+     "|Concurrent inserts, 12 clients|~3.3k ops/s, p50 3.2 ms|",
+     "|`find_one` by `_id`, 12 clients|~6.8k ops/s, p50 1.3 ms|",
+     "|Indexed lookup at 1M / 2M / 4M / 8M docs|0.5–1.5 ms p50|",
+     "|`count({})` at 8M docs|~0.6 ms|",
+     "|1,000 `find_one` calls in read batches|~20 ms (~50k ops/s)|",
+     "|Index-only sort at 1M docs|1–2 ms|",
+     "|Full sort at 1M docs (no index)|250–420 ms|",
+     "|Idle daemon RSS at 1M docs, 3 indexes|~5 MB|",
+     "|Process RSS in the 206M-row benchmark|~26 MiB|",
+     "|Live backup of 8M docs + 1M text docs|5.1 GB in ~10 s|"
+    ]
+   ],
+   [
+    "equal",
+    923,
+    925,
+    856,
+    858
+   ],
+   [
+    "replace",
+    925,
+    938,
+    858,
+    859,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    938,
+    946,
+    859,
+    867
+   ],
+   [
+    "replace",
+    946,
+    948,
+    867,
+    868,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "5a59ffd3cf93+2": {
+  "fn": "yixunwl/zeekr-checkin-panel",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "equal",
+    0,
+    5,
+    0,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     " 第二天重新随机；跑完自动补领延迟入账的奖励"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    20,
+    6,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "> 使用前请完整阅读 免责声明与使用须知。"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    21,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "概览"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    23,
+    24
+   ],
+   [
+    "replace",
+    24,
+    26,
+    24,
+    25,
+    [
+     " 更多截图（账号独立日志 / 访问密钥） "
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    25,
+    26
+   ],
+   [
+    "replace",
+    27,
+    28,
+    26,
+    27,
+    [
+     "账号独立日志"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    27,
+    28
+   ],
+   [
+    "replace",
+    29,
+    34,
+    28,
+    29,
+    [
+     "访问密钥"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    37,
+    29,
+    32
+   ],
+   [
+    "replace",
+    37,
+    48,
+    32,
+    43,
+    [
+     "|模块|说明|",
+     "|---|---|",
+     "|账号管理|粘贴 `Bearer` Token 自动清洗（引号 / 空格 / 零宽字符 / 缺前缀），实时解析账号 ID、签发平台、剩余有效期；同账号自动去重|",
+     "|执行控制|三种模式：**全流程** / **只签到** / **只领取**；步数支持随机 15000-25000、固定值、自定义区间、跳过；可开「领取轮询」等延迟入账的奖励、「强制点赞」补点帖子|",
+     "|自动任务|按顺序执行 签到 → 步数上报 → 阅读文章 → 每周点赞帖子 → 领取奖励；点赞会自动跳过自己和已赞过的帖子，失败换帖重试并复查任务是否达标|",
+     "|实时日志|按等级着色（成功 / 警告 / 失败 / 明细），逐账号标注，跑完自动落库|",
+     "|图表|近 14 天碎片 / 能量球 / 极值 / 步数趋势，70 天签到热力图，累计统计卡片|",
+     "|执行记录|每次执行的结构化结果 + 完整日志，可回看任意一条|",
+     "|账号日志|侧栏账号右侧 ☰ → 该账号的独立执行记录与累计数据；批量执行时日志可按账号筛选|",
+     "|定时任务|每天在指定时间段内**随机挑一个时刻**执行（如 07:00–09:00），第二天重新随机；跑完后 N 分钟自动补领|",
+     "|主题|浅色 / 深色，跟随本地记忆|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    106,
+    43,
+    101
+   ],
+   [
+    "replace",
+    106,
+    107,
+    101,
+    102,
+    [
+     "按 WxPusher 极简推送文档 获取 SPT。在「定时与设置」中填入 SPT，点「测试推送」并确认手机收到消息。打开「WxPusher 结果通知」并保存后，手动执行、定时签到和自动补领各自在结束时发送一条汇总，包含模式、账号显示名和执行结果。已跳过的账号不计入汇总。"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    128,
+    102,
+    123
+   ],
+   [
+    "replace",
+    128,
+    133,
+    123,
+    128,
+    [
+     "|变量|作用|",
+     "|---|---|",
+     "|`HOST=0.0.0.0`|监听所有网卡（默认 `127.0.0.1`，只允许本机）|",
+     "|`PORT`|端口，默认 `8000`|",
+     "|`COOKIE_SECURE=1`|会话 Cookie 只在 HTTPS 下发送，**配好反代后再开**，否则登录会失败|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    140,
+    128,
+    135
+   ],
+   [
+    "replace",
+    140,
+    154,
+    135,
+    136,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    184,
+    136,
+    166
+   ],
+   [
+    "replace",
+    184,
+    197,
+    166,
+    167,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    203,
+    167,
+    173
+   ],
+   [
+    "replace",
+    203,
+    214,
+    173,
+    184,
+    [
+     "|动作|接口|",
+     "|---|---|",
+     "|签到|`POST /zeekrlife-mp-val/toc/v1/zgreen/center`|",
+     "|步数|`POST /zeekrlife-mp-val/v1/walkData/initDayWalkData`|",
+     "|任务列表|`POST /zeekrlife-mp-mkt/open/v1/taskProgress/taskMsg`|",
+     "|阅读文章|`GET /zeekrlife-bbs-theme/v1/invitation/pub/detail?id=`|",
+     "|广场列表 / 点赞|`GET /zeekrlife-bbs-theme/v1/invitation/pub/list`、`POST .../clicks/fabulous`|",
+     "|可领取查询|`POST /zeekrlife-mp-val/v1/carEnergy/getUncollectedBallsPageNew`|",
+     "|碎片批量领取|`POST /zeekrlife-mp-mkt/toc/v1/apply/batchApply`|",
+     "|七日奖励|`POST /zeekrlife-mp-mkt/toc/v1/applyV2/apply`|",
+     "|能量球 / 极值|`POST .../carEnergy/collectedAllEnergy`、`.../collectIntegralZeekrBalls`|"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    227,
+    184,
+    197
+   ],
+   [
+    "replace",
+    227,
+    232,
+    197,
+    202,
+    [
+     "|步骤|接口|关键点|",
+     "|---|---|---|",
+     "|公钥|`GET /zeekrlife-app-user/v1/user/pub/secretConfig`|公开接口，返回 RSA-1024 公钥（DER/base64）|",
+     "|发码|`POST /zeekrlife-app-user/v1/user/pub/sms/authCode`|body 只有 `{\"mobile\": <RSA 密文>}`|",
+     "|登录|`POST /zeekrlife-app-user/v1/user/pub/login/mobile`|`mobile` 是**明文**，且必须带 `businessType` / `paramId` / `channel: 1`|"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    245,
+    202,
+    215
+   ],
+   [
+    "replace",
+    245,
+    246,
+    215,
+    216,
+    [
+     " **\"未授权此应用登录\"** —— 很容易误判成签名或权限问题；"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    251,
+    216,
+    221
+   ],
+   [
+    "replace",
+    251,
+    258,
+    221,
+    228,
+    [
+     "||小程序（登录采用）|H5（签到采用）|Android App|",
+     "|---|---|---|---|",
+     "|`app_code`|`toc_mini_zeekrlife`|`toc_h5_green_zeekrapp`|`toc_android_zeekrapp`|",
+     "|`app_type` / `platform`|`mini` / `MINI`|`h5` / —|`android` / `ANDROID`|",
+     "|发码|POST + RSA 密文|GET + 明文|GET + 明文|",
+     "|登录|✅ 放行|❌ 未授权此应用登录|✅ 但可能顶掉手机 App|",
+     "|签名 key|`H5-SIGN-SECRET-KEY`|`H5-SIGN-SECRET-KEY`|`APP-SIGN-SECRET-KEY`|"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    267,
+    228,
+    237
+   ],
+   [
+    "replace",
+    267,
+    271,
+    237,
+    241,
+    [
+     "|服务|接口|H5 头|小程序头|App 头|",
+     "|---|---|---|---|---|",
+     "|`zeekrlife-mp-mkt`|任务列表|✅ 000000|✅ 000000|✅ 000000|",
+     "|`zeekrlife-mp-val`|签到 / 可领取|❌ 000009 登录已失效|✅ 000000|❌ 000009|"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    302,
+    241,
+    272
+   ],
+   [
+    "replace",
+    302,
+    312,
+    272,
+    282,
+    [
+     "|项目|做法|",
+     "|---|---|",
+     "|访问密钥|首次打开设置；PBKDF2-SHA256（12 万次迭代）+ 随机盐存储，明文不落盘、不回显|",
+     "|防爆破|失败计数**落库**（重启不清零），第 5 次起 60s → 300s → 900s → 1800s → 1h 递增锁定；每次校验固定 350ms 延迟|",
+     "|CSRF|所有写接口要求 `X-Requested-With: fetch`，且 `Origin`/`Referer` 必须与当前 Host 一致；跨站表单无法伪造自定义头|",
+     "|注入|SQL 全部参数化；所有输入按类型收敛并截断（名称 40 字、Token 4096、手机号纯数字…）|",
+     "|大包|请求体上限 512KB，超出直接 413|",
+     "|响应头|CSP（禁止内联脚本/样式）、`X-Frame-Options: DENY`、`nosniff`、`no-referrer`、`Permissions-Policy`|",
+     "|会话|Cookie HttpOnly + SameSite=Lax，30 天绝对有效期；登录时清空会话防固定|",
+     "|Token|**只在服务端**：接口只返回「是否有效 + 到期时间」，不下发任何 Token 片段，日志里也不会出现|"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    314,
+    282,
+    284
+   ],
+   [
+    "replace",
+    314,
+    315,
+    284,
+    285,
+    [
+     "见 公网 / 局域网部署。"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    319,
+    285,
+    289
+   ],
+   [
+    "replace",
+    319,
+    320,
+    289,
+    290,
+    [
+     "安全设计细节与漏洞报告方式见 SECURITY.md。**不要在公开 Issue 里贴 Token 或日志原文。**"
+    ]
+   ],
+   [
+    "equal",
+    320,
+    329,
+    290,
+    299
+   ],
+   [
+    "replace",
+    329,
+    330,
+    299,
+    300,
+    [
+     " 详见 账号风险与封号；"
+    ]
+   ],
+   [
+    "equal",
+    330,
+    334,
+    300,
+    304
+   ],
+   [
+    "replace",
+    334,
+    335,
+    304,
+    305,
+    [
+     "完整条款见 DISCLAIMER.md。"
+    ]
+   ],
+   [
+    "equal",
+    335,
+    337,
+    305,
+    307
+   ],
+   [
+    "replace",
+    337,
+    350,
+    307,
+    308,
+    [
+     "本项目采用 MIT License 开源协议。"
+    ]
+   ],
+   [
+    "equal",
+    350,
+    357,
+    308,
+    315
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "b5ff7912d228+2": {
+  "fn": "avisheksingha/ai-support-system",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    8,
+    2,
+    7,
+    [
+     "GitHub release",
+     "GitHub Repo stars",
+     "CI/CD",
+     "CodeQL",
+     "Dependabot Updates"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    7,
+    8
+   ],
+   [
+    "replace",
+    9,
+    18,
+    8,
+    16,
+    [
+     "Java 21",
+     "Spring Boot 4",
+     "Spring Cloud",
+     "Kafka",
+     "Spring AI",
+     "PostgreSQL",
+     "Docker",
+     "React"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    16,
+    17
+   ],
+   [
+    "replace",
+    19,
+    22,
+    17,
+    19,
+    [
+     "Architecture",
+     "GitHub Copilot"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    24,
+    19,
+    21
+   ],
+   [
+    "replace",
+    24,
+    44,
+    21,
+    22,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    89,
+    22,
+    67
+   ],
+   [
+    "replace",
+    89,
+    102,
+    67,
+    80,
+    [
+     "|Capability|Description|",
+     "|----------------------|----------------------------------------------------------------------------|",
+     "|Ticket Management|Role-aware ticket lifecycle, assignment, priority, and messaging|",
+     "|AI Sentiment Analysis|Google GenAI-powered sentiment classification|",
+     "|Intelligent Routing|Rule-based routing using AI insights|",
+     "|Workflow Orchestration|Event-driven AI workflow runtime that composes analysis, routing, and RAG|",
+     "|Knowledge Base|Article management, embedding synchronization, and contextual retrieval|",
+     "|Support Dashboard|Role-specific customer, agent, and administrator workspaces|",
+     "|Event Processing|Kafka-based asynchronous workflows|",
+     "|Observability|Correlation ID tracing, workflow timelines, operations, and governance views|",
+     "|Reliability|Outbox Pattern and Resilience4j|",
+     "|Deployment|Docker Compose infrastructure|",
+     "|CI/CD|Automated GitHub Actions pipeline|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    107,
+    80,
+    85
+   ],
+   [
+    "replace",
+    107,
+    110,
+    85,
+    88,
+    [
+     "> For a comprehensive mapping of the system flow, module interactions, and diagrams, please refer to the **System Overview** document.",
+     "> For a detailed explanation of design decisions, technology stack rationale, and scalability considerations, see the **Architecture** document.",
+     "> For test execution commands (including controller/service test pack), see **Testing Guide**."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    115,
+    88,
+    93
+   ],
+   [
+    "replace",
+    115,
+    116,
+    93,
+    94,
+    [
+     "AI Support System Architecture"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    119,
+    94,
+    97
+   ],
+   [
+    "replace",
+    119,
+    120,
+    97,
+    98,
+    [
+     "Platform Walkthrough"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    125,
+    98,
+    103
+   ],
+   [
+    "replace",
+    125,
+    126,
+    103,
+    104,
+    [
+     "> Detailed screenshots of all workspaces (Customer, Agent, Admin) and infrastructure are available in docs/screenshots."
+    ]
+   ],
+   [
+    "equal",
+    126,
+    129,
+    104,
+    107
+   ],
+   [
+    "replace",
+    129,
+    144,
+    107,
+    122,
+    [
+     "|Category|Technology|",
+     "|:----------------|:-----------------------------------------------|",
+     "|Language|**Java 21**|",
+     "|Framework|**Spring Boot** 4.2.0|",
+     "|Cloud|**Spring Cloud** 2026.0.0|",
+     "|AI|**Spring AI** 2.1.0 + **Google GenAI**|",
+     "|Frontend|**React 19.3** + **Vite 8.3** + **TypeScript 7**|",
+     "|CSS|**Tailwind CSS** 4.3 + **PostCSS** 8.5|",
+     "|Messaging|**Apache Kafka**|",
+     "|Database|**PostgreSQL** + **pgvector**|",
+     "|Security|**JWT** + **Spring Security**|",
+     "|Build|**Maven** (Java) / **npm** (Frontend)|",
+     "|Containers|**Docker Compose**|",
+     "|CI/CD|**GitHub Actions**|",
+     "|API Documentation|**SpringDoc OpenAPI** 3.2.1|"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    147,
+    122,
+    125
+   ],
+   [
+    "replace",
+    147,
+    157,
+    125,
+    135,
+    [
+     "- **discovery-service**: Eureka Service Discovery Server.",
+     "- **api-gateway**: Centralized entry point and request routing.",
+     "- **auth-service**: Authentication, authorization, and JWT management.",
+     "- **ticket-service**: Core ticket management and lifecycle operations.",
+     "- **ai-orchestration-service**: Central workflow runtime that coordinates AI executions by composing domain capabilities.",
+     "- **ai-analysis-service**: Domain capability service for AI-powered analysis (sentiment and urgency).",
+     "- **routing-service**: Domain capability service for deterministic ticket routing decisions.",
+     "- **rag-service**: Domain capability service providing vector embedding and contextual knowledge retrieval.",
+     "- **ai-support-dashboard**: React dashboard for customer, agent, and administrator workflows.",
+     "- **common-library**: Shared models, DTOs, events, and utilities."
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    135,
+    136
+   ],
+   [
+    "replace",
+    158,
+    160,
+    136,
+    138,
+    [
+     "- **aisupport-parent**: Central Maven POM for uniform dependency management.",
+     "- **infra**: Docker Compose setup for infrastructure (PostgreSQL, Kafka, pgvector, Redpanda Console)."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    233,
+    138,
+    211
+   ],
+   [
+    "delete",
+    233,
+    235,
+    211,
+    211
+   ],
+   [
+    "equal",
+    235,
+    255,
+    211,
+    231
+   ],
+   [
+    "delete",
+    255,
+    257,
+    231,
+    231
+   ],
+   [
+    "equal",
+    257,
+    264,
+    231,
+    238
+   ],
+   [
+    "delete",
+    264,
+    266,
+    238,
+    238
+   ],
+   [
+    "equal",
+    266,
+    277,
+    238,
+    249
+   ],
+   [
+    "delete",
+    277,
+    279,
+    249,
+    249
+   ],
+   [
+    "equal",
+    279,
+    314,
+    249,
+    284
+   ],
+   [
+    "replace",
+    314,
+    315,
+    284,
+    285,
+    [
+     "Open the URL printed by Vite (normally `http://localhost:5173`). See the dashboard README for environment variables, roles, and available workspaces."
+    ]
+   ],
+   [
+    "equal",
+    315,
+    320,
+    285,
+    290
+   ],
+   [
+    "replace",
+    320,
+    332,
+    290,
+    302,
+    [
+     "|Service|Port|Swagger / UI|",
+     "|-----------------|---:|------------------------------------------|",
+     "|Auth|8081|`/swagger-ui/index.html`|",
+     "|Ticket|8082|`/swagger-ui/index.html`|",
+     "|AI Analysis|8083|`/swagger-ui/index.html`|",
+     "|Routing|8084|`/swagger-ui/index.html`|",
+     "|RAG|8085|`/swagger-ui/index.html`|",
+     "|AI Orchestration|8086|`/swagger-ui/index.html`|",
+     "|Gateway|8080|`/swagger-ui/index.html` (aggregated docs)|",
+     "|Eureka|8761|`/` (dashboard)|",
+     "|Redpanda|9090|`/overview` (Kafka UI)|",
+     "|Support Dashboard|5173|Vite development server|"
+    ]
+   ],
+   [
+    "equal",
+    332,
+    339,
+    302,
+    309
+   ],
+   [
+    "replace",
+    339,
+    345,
+    309,
+    315,
+    [
+     "|Component|Responsibility|",
+     "|----------------|---------------------------------------------------------------------------------|",
+     "|Frontend|Stores tokens securely and refreshes access tokens when required|",
+     "|API Gateway|Validates JWTs, removes spoofed identity headers, propagates trusted user context|",
+     "|Auth Service|Handles registration, login, logout, token refresh, and user management|",
+     "|Backend Services|Trust the gateway and focus exclusively on business logic|"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    348,
+    315,
+    318
+   ],
+   [
+    "replace",
+    348,
+    352,
+    318,
+    322,
+    [
+     "|Token|Lifetime|Purpose|",
+     "|-------------|---------:|--------------------------------------------------------------|",
+     "|Access Token|15 minutes|Authenticate API requests|",
+     "|Refresh Token|7 days|Obtain new access and refresh tokens without re-authentication|"
+    ]
+   ],
+   [
+    "equal",
+    352,
+    355,
+    322,
+    325
+   ],
+   [
+    "replace",
+    355,
+    363,
+    325,
+    333,
+    [
+     "|Endpoint|Authentication|Authorization|",
+     "|---------------|----------------------|------------------|",
+     "|Register|Public|—|",
+     "|Login|Public|—|",
+     "|Refresh|Public (Refresh Token)|—|",
+     "|Logout|Required|Authenticated User|",
+     "|`/me`|Required|Authenticated User|",
+     "|User Management|Required|`ADMIN`|"
+    ]
+   ],
+   [
+    "equal",
+    363,
+    370,
+    333,
+    340
+   ],
+   [
+    "replace",
+    370,
+    390,
+    340,
+    341,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    390,
+    411,
+    341,
+    362
+   ],
+   [
+    "replace",
+    411,
+    415,
+    362,
+    363,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    415,
+    459,
+    363,
+    407
+   ],
+   [
+    "replace",
+    459,
+    472,
+    407,
+    408,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    472,
+    482,
+    408,
+    418
+   ],
+   [
+    "replace",
+    482,
+    500,
+    418,
+    419,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    500,
+    507,
+    419,
+    426
+   ],
+   [
+    "replace",
+    507,
+    508,
+    426,
+    427,
+    [
+     "2. **Orchestrator** (`ai-orchestration-service`): Uses hexagonal-inspired layering (`config`, `application`, `domain`, `infrastructure`) with ArchUnit boundary enforcement in progress (see docs/reviews/) due to its role in coordinating complex multi-agent AI workflows."
+    ]
+   ],
+   [
+    "equal",
+    508,
+    509,
+    427,
+    428
+   ],
+   [
+    "replace",
+    509,
+    510,
+    428,
+    429,
+    [
+     "> **Note:** The backend package structure is structurally frozen for V1. Please see 12. Package and Naming Convention for detailed guidelines."
+    ]
+   ],
+   [
+    "equal",
+    510,
+    512,
+    429,
+    431
+   ],
+   [
+    "replace",
+    512,
+    515,
+    431,
+    432,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    515,
+    517,
+    432,
+    434
+   ],
+   [
+    "replace",
+    517,
+    518,
+    434,
+    435,
+    [
+     "Please see SECURITY.md for vulnerability reporting and security response policy."
+    ]
+   ],
+   [
+    "equal",
+    518,
+    521,
+    435,
+    438
+   ],
+   [
+    "replace",
+    521,
+    523,
+    438,
+    440,
+    [
+     "- Contribution guide: CONTRIBUTING.md",
+     "- Security policy: SECURITY.md"
+    ]
+   ],
+   [
+    "equal",
+    523,
+    527,
+    440,
+    444
+   ],
+   [
+    "replace",
+    527,
+    529,
+    444,
+    445,
+    [
+     "MIT License — see LICENSE for details."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

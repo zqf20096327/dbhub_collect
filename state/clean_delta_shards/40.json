@@ -37398,5 +37398,394 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "6ea536343a7f+2": {
+  "fn": "alvintnw/news-intelligence-digest",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    8,
+    4,
+    8,
+    [
+     "n8n",
+     "PostgreSQL",
+     "Claude",
+     "Telegram"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    10,
+    8,
+    10
+   ],
+   [
+    "replace",
+    10,
+    24,
+    10,
+    11,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    26,
+    11,
+    13
+   ],
+   [
+    "replace",
+    26,
+    27,
+    13,
+    14,
+    [
+     "|Stage|Behavior|"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    14,
+    15
+   ],
+   [
+    "replace",
+    28,
+    37,
+    15,
+    24,
+    [
+     "|**Fetch**|Every 2 hours, all enabled feeds are fetched (3 at a time, 1 s apart, 2 tries each). One broken feed never stops the others.|",
+     "|**Parse**|RSS 2.0 and Atom are parsed in code: CDATA, HTML, entities, relative links, guid-only items, bad dates.|",
+     "|**Dedupe**|URLs are canonicalized (tracking parameters and fragments removed, query sorted). A canonical URL is stored once.|",
+     "|**Cluster**|Titles are compared as word sets. The same story from different sources shares one `cluster_key`, matched across the last 72 hours and across runs.|",
+     "|**Score**|Each article is scored against your topics (keywords and weights). Title hits count 3x.|",
+     "|**Summarize**|Only the first article of each relevant cluster is summarized by a small Claude model: at most 15 per run, 3 attempts per article.|",
+     "|**Digest**|Daily at 07:30: top 12 stories of the last 24 hours, grouped by topic, with \"N sources\" lines. Long digests are split across messages.|",
+     "|**Health**|A feed that fails 5 runs in a row triggers one Telegram alert. A recovered feed resets silently.|",
+     "|**Manage**|`/addfeed`, `/feeds` and `/follow` let you change feeds and topics from Telegram.|"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    44,
+    24,
+    31
+   ],
+   [
+    "replace",
+    44,
+    58,
+    31,
+    32,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    70,
+    32,
+    44
+   ],
+   [
+    "replace",
+    70,
+    71,
+    44,
+    45,
+    [
+     "The first article becomes the cluster founder. Later matches only add a source. This is a cheap lexical method; it does not understand synonyms (see Limitations)."
+    ]
+   ],
+   [
+    "equal",
+    71,
+    107,
+    45,
+    81
+   ],
+   [
+    "replace",
+    107,
+    108,
+    81,
+    82,
+    [
+     "1. **Create the tables.** Run `sql/schema.sql`. It seeds 4 example feeds and 3 topics. Safe to run twice."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    111,
+    82,
+    85
+   ],
+   [
+    "replace",
+    111,
+    116,
+    85,
+    90,
+    [
+     "|Credential|Type|Notes|",
+     "|---|---|---|",
+     "|Postgres account|Postgres||",
+     "|Telegram account|Telegram API|Bot token|",
+     "|Anthropic API key|Header Auth|Name `x-api-key`|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    119,
+    90,
+    93
+   ],
+   [
+    "replace",
+    119,
+    124,
+    93,
+    98,
+    [
+     "|Placeholder|Where|",
+     "|---|---|",
+     "|`REPLACE_WITH_DIGEST_CHAT_ID`|*Send Digest*, *Send Feed Alert*, *Send Error Alert*|",
+     "|`REPLACE_WITH_ALLOWED_CHAT_ID`|Code node *Parse Command* (chat IDs allowed to manage feeds and topics)|",
+     "|`REPLACE_ID`|Credential slots in all Postgres, Telegram and HTTP nodes|"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    134,
+    98,
+    108
+   ],
+   [
+    "replace",
+    134,
+    135,
+    108,
+    109,
+    [
+     "|Command|Effect|"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    109,
+    110
+   ],
+   [
+    "replace",
+    136,
+    139,
+    110,
+    113,
+    [
+     "|`/addfeed <url> [name]`|Add a feed. Only public `http(s)` URLs are accepted.|",
+     "|`/feeds`|List feeds with health: ✅ ok, ⚠️ 3+ failures, ⏸ disabled|",
+     "|`/follow Topic: kw1, kw2`|Create or replace a topic. Keywords are lower-cased, de-duplicated, max 20.|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    144,
+    113,
+    118
+   ],
+   [
+    "replace",
+    144,
+    145,
+    118,
+    119,
+    [
+     "|Setting|Where|Default|"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    119,
+    120
+   ],
+   [
+    "replace",
+    146,
+    155,
+    120,
+    129,
+    [
+     "|Fetch schedule|*Every 2 Hours*|`0 */2 * * *`|",
+     "|Digest schedule|*Daily Digest Schedule*|`30 7 * * *`|",
+     "|Minimum relevance|*Pick For Summary* and *Digest Query* parameters|3|",
+     "|Summaries per run|*Pick For Summary* parameters|15|",
+     "|Digest size|*Digest Query* parameters|12|",
+     "|Title similarity|`SIM` and `MIN_SHARED` in *Cluster & Score*|0.6 and 3|",
+     "|Max article age|`MAX_AGE_HOURS` in *Cluster & Score*|72|",
+     "|Feed alert after|*Store Articles* parameters|5 failures|",
+     "|Model|`MODEL` in *Build Summary Request*|`claude-haiku-5-5`|"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    158,
+    129,
+    132
+   ],
+   [
+    "replace",
+    158,
+    159,
+    132,
+    133,
+    [
+     "|Table|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    133,
+    134
+   ],
+   [
+    "replace",
+    160,
+    163,
+    134,
+    137,
+    [
+     "|`feeds`|Feed URL, enabled flag, failure counter, last success and last error|",
+     "|`topics`|Topic name, keyword array, weight 1-5|",
+     "|`articles`|Canonical URL (unique), title, cluster key, relevance, AI summary, attempts|"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    170,
+    137,
+    144
+   ],
+   [
+    "replace",
+    170,
+    174,
+    144,
+    145,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    195,
+    145,
+    166
+   ],
+   [
+    "replace",
+    195,
+    196,
+    166,
+    167,
+    [
+     "|Problem|Fix|"
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    167,
+    168
+   ],
+   [
+    "replace",
+    197,
+    204,
+    168,
+    175,
+    [
+     "|Feed shows ⚠️ and \"not an RSS or Atom feed\"|The URL returns HTML (a landing page). Find the real feed URL in the page source (`<link rel=\"alternate\">`).|",
+     "|Feed fails with HTTP 403|Some sites block automated clients. Try another feed or contact the publisher.|",
+     "|Digest is empty|No article reached relevance 3. Add topics with `/follow` or lower the threshold in *Pick For Summary* and *Digest Query*.|",
+     "|Summaries missing|Check the Anthropic credential, model name and credit. Each article is tried 3 times, then left without a summary (the digest still shows it).|",
+     "|Same story appears twice|Titles differ too much for the lexical match. Lower `SIM` slightly (for example 0.5).|",
+     "|Different stories merged|Raise `SIM` or `MIN_SHARED`.|",
+     "|Telegram rejects a message|Messages are split under 4096 characters. A very long topic list can still hit the limit; reduce the digest size.|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    214,
+    175,
+    185
+   ],
+   [
+    "replace",
+    214,
+    221,
+    185,
+    186,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    222,
+    186,
+    187
+   ],
+   [
+    "delete",
+    222,
+    223,
+    187,
+    187
+   ],
+   [
+    "equal",
+    223,
+    224,
+    187,
+    188
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

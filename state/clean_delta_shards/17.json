@@ -38625,5 +38625,3341 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "a0f3d3e0bd0a+2": {
+  "fn": "lukaszbudnik/migrator",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# migrator Docker Build codecov License"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    10,
+    1,
+    10
+   ],
+   [
+    "replace",
+    10,
+    22,
+    10,
+    11,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    36,
+    11,
+    25
+   ],
+   [
+    "replace",
+    36,
+    37,
+    25,
+    26,
+    [
+     "- **🚀 Fast and lightweight**: a single Go binary in a 30MB image. Applies 10k migrations in ~3s and 100 tenants × 10 migrations in ~0.2s on PostgreSQL 17, see PERFORMANCE.md."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    41,
+    26,
+    30
+   ],
+   [
+    "replace",
+    41,
+    52,
+    30,
+    41,
+    [
+     "||migrator|Flyway|Liquibase|Atlas|golang-migrate / goose|",
+     "|---------------------------------|--------------------------|--------------------------|---------------------------------|-----------------------|----------------------|",
+     "|Native multi-tenant (per schema)|✅ built in|❌ loop per schema yourself|❌ loop per schema yourself|⚠️ via dynamic targets|❌ loop yourself|",
+     "|Tenant provisioning API|✅|❌|❌|❌|❌|",
+     "|Runs as a service (HTTP API)|✅ GraphQL|❌|❌|❌|❌|",
+     "|Runtime|Go|JVM|JVM|Go|Go|",
+     "|Migration format|SQL, MongoDB JS|SQL, Java|SQL, XML / YAML / JSON|SQL, HCL (declarative)|SQL (goose: also Go)|",
+     "|Undo / down migrations|❌ (forward only)|💲 paid editions|✅|✅|✅|",
+     "|CLI / one-shot mode|🗺️ roadmap|✅|✅|✅|✅|",
+     "|Embeddable Go library|🗺️ roadmap|n/a|n/a|✅|✅|",
+     "|Licence|Apache 2.0|Apache 2.0 (Community)|FSL (since 5.0), Apache 2.0 ≤ 4.x|Apache 2.0 core + paid|MIT|"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    41,
+    42
+   ],
+   [
+    "replace",
+    53,
+    54,
+    42,
+    43,
+    [
+     "Choose migrator if you run a multi-tenant product and want tenant fan-out, onboarding, and auditing handled for you. If you have a single schema and need features like declarative schema diffing or rollbacks, the other tools may suit you better today. See the roadmap for what's coming."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    62,
+    43,
+    51
+   ],
+   [
+    "replace",
+    62,
+    63,
+    51,
+    52,
+    [
+     "See Supported databases for driver details."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    52,
+    55
+   ],
+   [
+    "replace",
+    66,
+    79,
+    55,
+    56,
+    [
+     "（目录 13 行略）"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    114,
+    56,
+    91
+   ],
+   [
+    "replace",
+    114,
+    188,
+    91,
+    92,
+    [
+     "…（74 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    190,
+    92,
+    94
+   ],
+   [
+    "replace",
+    190,
+    191,
+    94,
+    95,
+    [
+     "> **💡 Tip**: For the complete GraphQL schema and production deployment guides, see the 📡 API and 📚 Tutorials sections below."
+    ]
+   ],
+   [
+    "equal",
+    191,
+    196,
+    95,
+    100
+   ],
+   [
+    "replace",
+    196,
+    202,
+    100,
+    106,
+    [
+     "|Type|Config key|Applied to|Applied when|",
+     "|--------------------|------------------|--------------------------------------------------|--------------------------------|",
+     "|**Single migration**|`singleMigrations`|one schema, named after the directory (e.g. `ref`)|once|",
+     "|**Tenant migration**|`tenantMigrations`|every tenant schema|once per tenant|",
+     "|**Single script**|`singleScripts`|one schema, named after the directory|on every run (after migrations)|",
+     "|**Tenant script**|`tenantScripts`|every tenant schema|on every run (after migrations)|"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    209,
+    106,
+    113
+   ],
+   [
+    "replace",
+    209,
+    215,
+    113,
+    114,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    215,
+    219,
+    114,
+    118
+   ],
+   [
+    "replace",
+    219,
+    220,
+    118,
+    119,
+    [
+     "- **Tenants**: by default, tenants are stored in `migrator.migrator_tenants`. You can point migrator at your own table (see Custom tenants support). Applied migrations are tracked per `(file, schema)` pair, so lagging or externally added tenants automatically catch up on the next `createVersion` (see Managing external and lagging tenants)."
+    ]
+   ],
+   [
+    "equal",
+    220,
+    221,
+    119,
+    120
+   ],
+   [
+    "replace",
+    221,
+    222,
+    120,
+    121,
+    [
+     "- **Transaction modes & partial-failure safety**: choose `transactionMode: version | tenant | migration`, failure policy `onTenantFailure: stop | continue`, and parallel tenant workers `tenantConcurrency: N`. MySQL and MongoDB default to `migration` mode so metadata always matches reality across implicit/non-transactional DDL; PostgreSQL and MS SQL Server default to `version` and support `tenant` mode for per-tenant isolation. See Transaction modes, partial-failure safety, and status queries."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    224,
+    121,
+    123
+   ],
+   [
+    "replace",
+    224,
+    225,
+    123,
+    124,
+    [
+     "- **Checksum validation**: a SHA-256 checksum is stored for every applied migration and verified before `createVersion` and `createTenant` run (scripts are exempt). If an already-applied migration was modified, the run is blocked until reconciled via `Repair` (or disabled with `validateCheckSums: false`). See Checksum validation and Repair."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    231,
+    124,
+    130
+   ],
+   [
+    "replace",
+    231,
+    233,
+    130,
+    132,
+    [
+     "- Docker Hub: lukasz/migrator",
+     "- GitHub Container Registry: ghcr.io/lukaszbudnik/migrator"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    250,
+    132,
+    149
+   ],
+   [
+    "replace",
+    250,
+    315,
+    149,
+    150,
+    [
+     "…（65 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    368,
+    150,
+    203
+   ],
+   [
+    "replace",
+    368,
+    369,
+    203,
+    204,
+    [
+     "migrator uses the official AWS SDK for Go v2 and its Auth schema resolution workflow."
+    ]
+   ],
+   [
+    "equal",
+    369,
+    381,
+    204,
+    216
+   ],
+   [
+    "replace",
+    381,
+    382,
+    216,
+    217,
+    [
+     "migrator uses the official Azure SDK for Go and the Azure Identity library."
+    ]
+   ],
+   [
+    "equal",
+    382,
+    444,
+    217,
+    279
+   ],
+   [
+    "replace",
+    444,
+    453,
+    279,
+    280,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    453,
+    489,
+    280,
+    316
+   ],
+   [
+    "replace",
+    489,
+    493,
+    316,
+    317,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    493,
+    538,
+    317,
+    362
+   ],
+   [
+    "replace",
+    538,
+    550,
+    362,
+    363,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    550,
+    560,
+    363,
+    373
+   ],
+   [
+    "replace",
+    560,
+    589,
+    373,
+    374,
+    [
+     "…（29 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    589,
+    614,
+    374,
+    399
+   ],
+   [
+    "replace",
+    614,
+    616,
+    399,
+    401,
+    [
+     " - If your initial tenant migration begins with `CREATE SCHEMA IF NOT EXISTS {schema};` (or you use MongoDB, where databases are created implicitly), no manual step is required — the next `createVersion(action: Apply)` creates the schema and applies all tenant migrations.",
+     " - Otherwise, have your DBA or external provisioning service create the empty schema with the required owner/grants (e.g. `CREATE SCHEMA acme;`), then run `createVersion(action: Apply)`. migrator does not implicitly execute `CREATE SCHEMA` during `createVersion`, preserving least-privilege migration roles."
+    ]
+   ],
+   [
+    "equal",
+    616,
+    617,
+    401,
+    402
+   ],
+   [
+    "replace",
+    617,
+    619,
+    402,
+    404,
+    [
+     " - *(Optional)* Preview the exact plan with `createVersion(action: Apply, dryRun: true)` and inspect `version.dbMigrations { file schema }`.",
+     " - Run `createVersion(action: Apply)`. migrator applies all tenant migrations to the new tenant only."
+    ]
+   ],
+   [
+    "equal",
+    619,
+    620,
+    404,
+    405
+   ],
+   [
+    "replace",
+    620,
+    622,
+    405,
+    407,
+    [
+     " - Preview with `createVersion(action: Sync, dryRun: true)` to confirm only the missing `(file, schema)` rows for that tenant will be recorded.",
+     " - Run `createVersion(action: Sync)` to mark those migrations as applied without executing any statements, then resume normal `Apply` runs."
+    ]
+   ],
+   [
+    "equal",
+    622,
+    623,
+    407,
+    408
+   ],
+   [
+    "replace",
+    623,
+    625,
+    408,
+    410,
+    [
+     " - **Tracked in `migrator_migrations`** (e.g. migrations `001`–`002` were recorded by migrator, `003`–`004` were missed): no manual step needed — `createVersion(action: Apply)` applies only `003`–`004` to that tenant (previewable with `dryRun: true`).",
+     " - **Applied manually outside migrator (untracked in `migrator_migrations`):** if your migrations are idempotent (`IF NOT EXISTS`), run `createVersion(action: Apply)`. Otherwise, either run `createVersion(action: Sync)` against the release containing only the manually applied files (`001`–`002`) before deploying latest (`001`–`004`) with `Apply`, or finish applying the remaining files manually and run `createVersion(action: Sync)` once."
+    ]
+   ],
+   [
+    "equal",
+    625,
+    630,
+    410,
+    415
+   ],
+   [
+    "replace",
+    630,
+    635,
+    415,
+    420,
+    [
+     "|Mode|Transaction scope|Best for|Default on|",
+     "|----|-----------------|--------|----------|",
+     "|`version`|One transaction for the entire `createVersion` run|All-or-nothing deployments on databases with transactional DDL|PostgreSQL, MS SQL Server|",
+     "|`tenant`|One transaction per schema/tenant|Large multi-tenant fleets — isolates a bad tenant, reduces lock/WAL bloat, enables `tenantConcurrency`|*(opt-in)*|",
+     "|`migration`|One transaction per migration file per schema|Databases without transactional DDL — metadata row commits immediately with each migration so reruns resume at the exact failing file|MySQL, MongoDB|"
+    ]
+   ],
+   [
+    "equal",
+    635,
+    653,
+    420,
+    438
+   ],
+   [
+    "replace",
+    653,
+    656,
+    438,
+    441,
+    [
+     "> - **PostgreSQL:** `ALTER TABLE migrator.migrator_versions ADD COLUMN IF NOT EXISTS status varchar(20) NOT NULL DEFAULT 'completed'; ALTER TABLE migrator.migrator_migrations ADD COLUMN IF NOT EXISTS status varchar(20) NOT NULL DEFAULT 'applied'; ALTER TABLE migrator.migrator_migrations ADD COLUMN IF NOT EXISTS error text;`",
+     "> - **MySQL:** `ALTER TABLE migrator.migrator_versions ADD COLUMN status varchar(20) NOT NULL DEFAULT 'completed'; ALTER TABLE migrator.migrator_migrations ADD COLUMN status varchar(20) NOT NULL DEFAULT 'applied'; ALTER TABLE migrator.migrator_migrations ADD COLUMN error text;`",
+     "> - **MS SQL Server:** `ALTER TABLE [migrator].migrator_versions ADD status varchar(20) NOT NULL DEFAULT 'completed'; ALTER TABLE [migrator].migrator_migrations ADD status varchar(20) NOT NULL DEFAULT 'applied'; ALTER TABLE [migrator].migrator_migrations ADD error nvarchar(max) NULL;`"
+    ]
+   ],
+   [
+    "equal",
+    656,
+    665,
+    441,
+    450
+   ],
+   [
+    "replace",
+    665,
+    716,
+    450,
+    451,
+    [
+     "…（51 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    716,
+    725,
+    451,
+    460
+   ],
+   [
+    "replace",
+    725,
+    726,
+    460,
+    461,
+    [
+     "- if you're not using Custom tenants support migrator creates `migrator_tenants` table automatically"
+    ]
+   ],
+   [
+    "equal",
+    726,
+    770,
+    461,
+    505
+   ],
+   [
+    "replace",
+    770,
+    776,
+    505,
+    506,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    776,
+    796,
+    506,
+    526
+   ],
+   [
+    "replace",
+    796,
+    1004,
+    526,
+    527,
+    [
+     "…（208 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1004,
+    1010,
+    527,
+    533
+   ],
+   [
+    "replace",
+    1010,
+    1011,
+    533,
+    534,
+    [
+     "See Quick Start Guide for a few curl examples to get you started."
+    ]
+   ],
+   [
+    "equal",
+    1011,
+    1041,
+    534,
+    564
+   ],
+   [
+    "replace",
+    1041,
+    1042,
+    564,
+    565,
+    [
+     "Health checks are available at the `/health` endpoint. migrator implements the Eclipse MicroProfile Health 3.0 RC4 spec."
+    ]
+   ],
+   [
+    "equal",
+    1042,
+    1049,
+    565,
+    572
+   ],
+   [
+    "replace",
+    1049,
+    1059,
+    572,
+    573,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1059,
+    1067,
+    573,
+    581
+   ],
+   [
+    "replace",
+    1067,
+    1083,
+    581,
+    582,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1083,
+    1089,
+    582,
+    588
+   ],
+   [
+    "replace",
+    1089,
+    1096,
+    588,
+    595,
+    [
+     "|Tutorial|What you'll learn|",
+     "|--------|-----------------|",
+     "|Deploying migrator to AWS ECS|Deploy to ECS, load migrations from S3, apply them to RDS, with secrets in AWS Secrets Manager (IAM, ECS, ECR, Secrets Manager, RDS, S3).|",
+     "|Deploying migrator to AWS EKS|Deploy to EKS, load migrations from S3, apply them to RDS (IAM, EKS, ECR, RDS, S3).|",
+     "|Deploying migrator to Azure AKS|Publish to ACR, deploy to AKS, load migrations from Blob Storage, apply them to Azure Database for PostgreSQL.|",
+     "|Securing migrator with OAuth2|Put oauth2-proxy in front of migrator to handle authorization.|",
+     "|Securing migrator with OIDC|Combine oauth2-proxy (authorization) and haproxy with a custom Lua script (authentication).|"
+    ]
+   ],
+   [
+    "equal",
+    1096,
+    1099,
+    595,
+    598
+   ],
+   [
+    "replace",
+    1099,
+    1100,
+    598,
+    599,
+    [
+     "migrator is a single Go binary with a small memory footprint. In reproducible Docker benchmarks (PostgreSQL 17.12, Apple M4, 2026), it applied 10k single-schema migrations in **3.1s** (3–71× faster than golang-migrate, Liquibase 5, Atlas, and Flyway 13), rolled out 100 tenants × 10 migrations in **0.21s** (13–500× faster than looping single-schema CLIs), and sustained ~5,000 migrations/second across 250k multi-tenant migrations. See PERFORMANCE.md for full methodology, caveats, and one-command Docker reproduction scripts."
+    ]
+   ],
+   [
+    "equal",
+    1100,
+    1103,
+    599,
+    602
+   ],
+   [
+    "replace",
+    1103,
+    1104,
+    602,
+    603,
+    [
+     "Planned work (concurrency locking, checksum enforcement, per-tenant status, CLI one-shot mode, Go library, and more) is tracked in ROADMAP.md. Feedback and contributions are welcome."
+    ]
+   ],
+   [
+    "equal",
+    1104,
+    1106,
+    603,
+    605
+   ],
+   [
+    "replace",
+    1106,
+    1109,
+    605,
+    606,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1109,
+    1110,
+    606,
+    607
+   ],
+   [
+    "replace",
+    1110,
+    1115,
+    607,
+    608,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1115,
+    1116,
+    608,
+    609
+   ],
+   [
+    "replace",
+    1116,
+    1118,
+    609,
+    610,
+    [
+     "Apache 2.0 License - see LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "1d7f465e94ea+2": {
+  "fn": "dmitriy-iliyov/spring-idempotency",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    18,
+    4,
+    14,
+    [
+     "CI",
+     "codecov",
+     "Java",
+     "Spring Boot",
+     "PostgreSQL",
+     "Redis",
+     "Kafka",
+     "Built on idempify",
+     "Built on oncebox",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    30,
+    14,
+    26
+   ],
+   [
+    "replace",
+    30,
+    31,
+    26,
+    27,
+    [
+     "> 🧩 **Built on idempify `0.1.0`** - idempify is a Spring Boot Idempotency Starter that claims a key"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    34,
+    27,
+    30
+   ],
+   [
+    "replace",
+    34,
+    36,
+    30,
+    32,
+    [
+     "> reference: idempify documentation. Receipts travel through",
+     "> the oncebox `2.0.0` - Spring Boot Outbox and Inbox Starter."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    39,
+    32,
+    35
+   ],
+   [
+    "replace",
+    39,
+    51,
+    35,
+    36,
+    [
+     "（目录 12 行略）"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    55,
+    36,
+    40
+   ],
+   [
+    "replace",
+    55,
+    56,
+    40,
+    41,
+    [
+     " retries after a lost answer and repeats after a crash in the middle of a charge."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    41,
+    42
+   ],
+   [
+    "replace",
+    57,
+    58,
+    42,
+    43,
+    [
+     " from Redis in front of the record when it is there and from PostgreSQL when it is not."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    60,
+    43,
+    45
+   ],
+   [
+    "replace",
+    60,
+    61,
+    45,
+    46,
+    [
+     " ride is found by its key on a repeat, and Stripe receives the same key, so neither side does its work twice."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    46,
+    47
+   ],
+   [
+    "replace",
+    62,
+    63,
+    47,
+    48,
+    [
+     " frees the key for a retry; a failure Stripe would repeat to every retry is final as well."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    48,
+    49
+   ],
+   [
+    "replace",
+    64,
+    66,
+    49,
+    51,
+    [
+     " transactional outbox of oncebox and consumed through its",
+     " inbox, so a redelivered job never sends a second receipt."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    68,
+    51,
+    53
+   ],
+   [
+    "replace",
+    68,
+    69,
+    53,
+    54,
+    [
+     " idempotent outcome and of the response cache, Grafana dashboards."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    76,
+    54,
+    61
+   ],
+   [
+    "replace",
+    76,
+    77,
+    61,
+    62,
+    [
+     "|Approach|✅ Pros|⚠️ Cons|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    62,
+    63
+   ],
+   [
+    "replace",
+    78,
+    82,
+    63,
+    67,
+    [
+     "|**No retries**|✅ Nothing is ever done twice|❌ A lost answer is a lost booking; the client has to ask a human what happened|",
+     "|**Retries without a key**|✅ The client recovers from lost answers|❌ Every retry of a request that did go through books and charges again|",
+     "|**A unique constraint on the business data**|✅ No duplicate rows|❌ Needs a natural key the request may not have; a repeat gets an error instead of its answer; does nothing for the charge already made|",
+     "|**Idempotency-Key with a recorded answer** *(this project)*|✅ Retries are safe by construction ✅ A repeat gets the original answer ✅ A reused key with another body is caught|⚠️ A store of keys and answers to keep and clean up; the client has to send a new key per operation and the same key per retry|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    89,
+    67,
+    74
+   ],
+   [
+    "replace",
+    89,
+    90,
+    74,
+    75,
+    [
+     "Architecture: ride-service charges through Stripe once per key and stages receipt jobs; receipt-service consumes them once"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    91,
+    75,
+    76
+   ],
+   [
+    "replace",
+    91,
+    92,
+    76,
+    77,
+    [
+     "|Service|Listens to|Does|Built on|"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    77,
+    78
+   ],
+   [
+    "replace",
+    93,
+    96,
+    78,
+    81,
+    [
+     "|`ride-service`|HTTP `POST /api/v1/rides` and `POST /api/v1/rides/{id}/cancel`|Books a ride, charges it through Stripe, stages the receipt job and handles cancellations|idempify (`@Idempotent`, PostgreSQL store, Redis cache, metrics), oncebox outbox|",
+     "|`receipt-service`|Kafka `ride-receipts`|Keeps and sends the receipt of a charged ride, once per ride|oncebox inbox|",
+     "|`ride-simulator`|-|Books rides the way a mobile client on a bad network does|-|"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    98,
+    81,
+    83
+   ],
+   [
+    "replace",
+    98,
+    99,
+    83,
+    84,
+    [
+     "stripe-mock stands in for Stripe locally and in tests."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    135,
+    84,
+    120
+   ],
+   [
+    "replace",
+    135,
+    137,
+    120,
+    122,
+    [
+     "These paths are relative to `idempify` in application.yml.",
+     "See the idempify 0.1.0 configuration reference for the other options."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    122,
+    123
+   ],
+   [
+    "replace",
+    138,
+    147,
+    123,
+    132,
+    [
+     "|Property|Value|Why|",
+     "|---|---|---|",
+     "|`schema.mode`|`FLYWAY`|Flyway migrates the idempotency table alongside the application's schema.|",
+     "|`cache.enabled`|`true`|Replays check the cache first and read the operation row on a miss.|",
+     "|`cache.type`|`DISTRIBUTED`|Service instances share recorded responses through Redis.|",
+     "|`cache.name`|`ride-service`|The cache name keeps this service's keys separate in Redis.|",
+     "|`metrics.enabled`|`true`|Register the idempotency meters used by the dashboard.|",
+     "|`response.excluded-headers`|`X-Correlation-Id`|A retry gets the correlation ID in its own logs.|",
+     "|`fingerprint.canonicalizer.excluded-fields`|`client.appVersion`|An app update between a lost response and its retry leaves the ride fingerprint unchanged.|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    150,
+    132,
+    135
+   ],
+   [
+    "replace",
+    150,
+    151,
+    135,
+    136,
+    [
+     "|Hop|Guarantee|How|"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    152,
+    136,
+    137
+   ],
+   [
+    "replace",
+    152,
+    158,
+    137,
+    143,
+    [
+     "|Client → `ride-service`|**effectively-once** per key|The booking may run again after a lost lease; its effects do not: ride found by key, Stripe idempotency key, charge recorded once|",
+     "|Repeat → answer|**the first answer, replayed** for 24 h|The answer is recorded on the claim's row, cached in Redis until the row expires|",
+     "|`ride-service` → Stripe|**at most one charge** per key|Stripe deduplicates by the forwarded Idempotency-Key; an uncharged ride older than 23 h is never charged again|",
+     "|Charge → receipt job|**atomic**|The job is staged in the transaction that records the charge|",
+     "|Outbox → Kafka|**at-least-once**|oncebox polls the outbox and marks a job sent only after Kafka acknowledged it from every in-sync replica|",
+     "|Kafka → `receipt-service`|**effectively-once**|The inbox records the event id in the transaction of the receipt, and a ride has at most one receipt|"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    163,
+    143,
+    148
+   ],
+   [
+    "replace",
+    163,
+    164,
+    148,
+    149,
+    [
+     "|What happened|Answer|What a repeat under the same key gets|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    165,
+    149,
+    150
+   ],
+   [
+    "replace",
+    165,
+    174,
+    150,
+    159,
+    [
+     "|Missing or malformed `Idempotency-Key`|`400` `invalid-idempotency-key`|Nothing was claimed; send a valid key|",
+     "|Body that is not JSON, or fails validation|`400`, with the invalid fields|The key stays free; fix the body and send it again|",
+     "|Unknown rider|`401` `unauthorized`|The same, before any replay|",
+     "|Another request under the key is still running|`409` `operation-in-process`|Retry after a moment; it gets the first request's answer|",
+     "|Same key, different body|`422` `idempotency-key-reuse`|The same refusal; a new operation needs a new key|",
+     "|Card declined|`402` `payment-declined`|The same `402`, replayed; no second charge attempt|",
+     "|Stripe failed the charge for good|`502` `payment-failed`|The same `502`, replayed|",
+     "|Stripe unreachable, rate limited or still busy with the key|`503` `payment-provider-unavailable`|A new attempt, charged under the same Stripe key|",
+     "|A ride left uncharged for more than 23 hours|`409` `booking-expired`|The same; book again under a new key|"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    177,
+    159,
+    162
+   ],
+   [
+    "replace",
+    177,
+    178,
+    162,
+    163,
+    [
+     "|What happened|Answer|"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    163,
+    164
+   ],
+   [
+    "replace",
+    179,
+    181,
+    164,
+    166,
+    [
+     "|The ride does not exist or belongs to another rider|`404` `ride-not-found`|",
+     "|The ride was already cancelled under a different key|`409` `ride-already-cancelled`|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    189,
+    166,
+    174
+   ],
+   [
+    "replace",
+    189,
+    190,
+    174,
+    175,
+    [
+     "|Table|Service|Kept for|Cleaned by|"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    191,
+    175,
+    176
+   ],
+   [
+    "replace",
+    191,
+    194,
+    176,
+    179,
+    [
+     "|`idempotent_operations`|`ride-service`|24 h after the operation completed|The reaper, configurable schedule and batch size (defaults: every 5 minutes, 1000 rows a batch)|",
+     "|`outbox_events`|`ride-service`|24 h after the job was sent|oncebox|",
+     "|`inbox_events`|`receipt-service`|24 h after the job was consumed|oncebox|"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    221,
+    179,
+    206
+   ],
+   [
+    "replace",
+    221,
+    222,
+    206,
+    207,
+    [
+     "||URL|"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    223,
+    207,
+    208
+   ],
+   [
+    "replace",
+    223,
+    228,
+    208,
+    213,
+    [
+     "|`ride-service`|http://localhost:8080|",
+     "|`receipt-service`|http://localhost:8081|",
+     "|Health|http://localhost:8080/actuator/health|",
+     "|Swagger UI|http://localhost:8080/swagger-ui/index.html|",
+     "|OpenAPI document|http://localhost:8080/v3/api-docs|"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    238,
+    213,
+    223
+   ],
+   [
+    "replace",
+    238,
+    242,
+    223,
+    224,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    266,
+    224,
+    248
+   ],
+   [
+    "replace",
+    266,
+    272,
+    248,
+    249,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    280,
+    249,
+    257
+   ],
+   [
+    "replace",
+    280,
+    281,
+    257,
+    258,
+    [
+     "`requests.http` holds the same requests for the IntelliJ HTTP client and VS Code's REST Client."
+    ]
+   ],
+   [
+    "equal",
+    281,
+    351,
+    258,
+    328
+   ],
+   [
+    "replace",
+    351,
+    352,
+    328,
+    329,
+    [
+     "|Module|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    352,
+    353,
+    329,
+    330
+   ],
+   [
+    "replace",
+    353,
+    360,
+    330,
+    337,
+    [
+     "|`rides-contract`|The receipt job event and the shared log field names|",
+     "|`ride-service`|The booking API, Stripe, the idempotency store, the outbox, the reaper|",
+     "|`tests/ride-service-e2e-tests`|End-to-end tests of ride-service|",
+     "|`receipt-service`|Receipts, consumed through the inbox|",
+     "|`tests/receipt-service-e2e-tests`|End-to-end tests of a booking through to its receipt|",
+     "|`ride-simulator`|Bookings with lost answers and retries under the same key|",
+     "|`tests/load-tests`|Gatling simulation of bookings with repeated keys|"
+    ]
+   ],
+   [
+    "equal",
+    360,
+    364,
+    337,
+    341
+   ],
+   [
+    "replace",
+    364,
+    366,
+    341,
+    343,
+    [
+     "`good first issue`",
+     "are self-contained and come with a clear definition of done. Start with CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    366,
+    369,
+    343,
+    346
+   ],
+   [
+    "replace",
+    369,
+    376,
+    346,
+    353,
+    [
+     "- idempify - idempotency keys for Spring Boot: atomic claims,",
+     " recorded answers, fingerprints, conflict handling",
+     "- oncebox - transactional outbox and inbox for Spring Boot",
+     "- spring-transactional-outbox - orders and",
+     " notifications delivered once through oncebox",
+     "- Implementing Stripe-like Idempotency Keys in Postgres - the design",
+     " this kind of service descends from"
+    ]
+   ],
+   [
+    "equal",
+    376,
+    380,
+    353,
+    357
+   ],
+   [
+    "replace",
+    380,
+    381,
+    357,
+    358,
+    [
+     "idempify and keeps the project growing."
+    ]
+   ],
+   [
+    "equal",
+    381,
+    384,
+    358,
+    361
+   ],
+   [
+    "replace",
+    384,
+    385,
+    361,
+    362,
+    [
+     "Apache License 2.0"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "cb235005556b+2": {
+  "fn": "1Panel-dev/containers",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "English | 中文"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    8,
+    1,
+    8
+   ],
+   [
+    "replace",
+    8,
+    14,
+    8,
+    14,
+    [
+     "|Category|Images|",
+     "|---|---|",
+     "|AI agents|`1panel/deepseek-harness`, `1panel/hermes-agent`, `1panel/openclaw`|",
+     "|Language runtimes|`1panel/node`, `1panel/php`, `1panel/java`|",
+     "|Model inference and generation|`1panel/vllm`, `1panel/comfyui`|",
+     "|Database replication|`1panel/mysql-cluster`, `1panel/postgresql-cluster`, `1panel/redis-cluster`|"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    31,
+    14,
+    31
+   ],
+   [
+    "replace",
+    31,
+    39,
+    31,
+    39,
+    [
+     "|Path|Purpose|",
+     "|---|---|",
+     "|`deepseek-harness/`, `hermes-agent/`, `openclaw/`|Agent image sources and startup configuration|",
+     "|`node/`, `php/`, `java/`|Language runtime images and version-specific build files|",
+     "|`vllm-gb10-dual-node/`, `vllm-gb10-glm53/`, `comfyui/`|Model inference and generation images and deployment adaptations|",
+     "|database-ha/|Database replication image sources and supported version mappings|",
+     "|checks/|Source, configuration, patch and container runtime checks|",
+     "|`.github/workflows/`, `.cnb.yml`, `.cnb/`|Build, validation, publication and repository synchronization workflows|"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    42,
+    39,
+    42
+   ],
+   [
+    "replace",
+    42,
+    43,
+    42,
+    43,
+    [
+     "Database image sources and supported version mappings are grouped under database-ha/. Their runtime checks are maintained in the shared checks/ directory."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    43,
+    44
+   ],
+   [
+    "replace",
+    44,
+    49,
+    44,
+    49,
+    [
+     "|Image|Full version tags|Series aliases|",
+     "|---|---|---|",
+     "|`1panel/mysql-cluster`|`8.4.13`|`8.4`|",
+     "|`1panel/postgresql-cluster`|`15.20`, `16.16`, `17.12`, `18.7`|`15`, `16`, `17`, `18`|",
+     "|`1panel/redis-cluster`|`6.2.24`, `7.4.12`, `8.10.3`|`6.2`, `7.4`, `8.10`|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    49,
+    50
+   ],
+   [
+    "replace",
+    50,
+    51,
+    50,
+    51,
+    [
+     "Full version tags use the upstream database patch versions pinned in versions.json, without an `r` revision suffix. Rebuilding the same database version reuses its full version tag and may change the digest; use a digest to pin a specific build. Series aliases follow the existing version rules: MySQL and Redis use major.minor; PostgreSQL uses the major version. Each alias points to its latest published patch. Primary and replica nodes use the same image with different replication environment variables."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    56,
+    51,
+    56
+   ],
+   [
+    "replace",
+    56,
+    57,
+    56,
+    57,
+    [
+     "The supported list includes the existing 1Panel HA series still maintained upstream and adds PostgreSQL 18 and Redis 8.10. MySQL 5.7/8.0 and PostgreSQL 13/14 have reached EOL; Redis 8.0 is marked unsupported in the upstream security policy. See support decisions and upstream sources."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    62,
+    57,
+    62
+   ],
+   [
+    "replace",
+    62,
+    63,
+    62,
+    63,
+    [
+     "checks/ provides a shared validation entry point for maintainers and CI. Its nine scripts comprise four offline checks and five container checks:"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    63,
+    64
+   ],
+   [
+    "replace",
+    64,
+    69,
+    64,
+    69,
+    [
+     "|Check type|Scope|",
+     "|---|---|",
+     "|Source and configuration|Dockerfiles, entrypoints, version constraints, image tags and release workflow consistency|",
+     "|Source patches|Checksums, patch application and rejection of repeated application or tampered inputs|",
+     "|Container behavior|PHP extensions and CLI/FPM behavior, database client connections, backup and restore, replication and restart persistence|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    76,
+    69,
+    76
+   ],
+   [
+    "replace",
+    76,
+    77,
+    76,
+    77,
+    [
+     "`Build PHP 8 Security Images` builds PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 from pinned upstream Dockerfiles, without waiting for official base image tags. See source provenance and build instructions."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    80,
+    77,
+    80
+   ],
+   [
+    "replace",
+    80,
+    81,
+    80,
+    81,
+    [
+     "The PHP 5.6, PHP 7 and PHP 8 images install checksum-pinned PEAR 1.10.18 after compiling PHP. The separate 5.6/7.0–7.2 contexts first upgrade checksum-pinned Archive_Tar 1.4.14 to satisfy its dependency. PHP 5.6 uses the system CA bundle through `SSL_CERT_FILE`, with certificate verification enabled. This includes the upstream HTTP chunked response fix, which prevents PECL metadata from failing with `does not have REST info xml available`. The bootstrap uses curl and a local, offline upgrade because the older PEAR downloader cannot fetch the update reliably."
+    ]
+   ],
+   [
+    "equal",
+    81,
+    88,
+    81,
+    88
+   ],
+   [
+    "replace",
+    88,
+    94,
+    88,
+    94,
+    [
+     "|Action|Inputs|Published `1panel/php` tags|",
+     "|---|---|---|",
+     "|Build PHP 5 Image|`php56Version=5.6.41`|`5.6.41-fpm` (amd64)|",
+     "|Build PHP 7 Legacy Images|No inputs; builds all three versions|`7.0.34-fpm`, `7.1.34-fpm`, `7.2.35-fpm`|",
+     "|Build PHP 7 Image|`buildPhp74=true`, `php74Version=7.4.33`, `php74ImageVersion=7.4.34`, `buildPhp73=true`, `php73Version=7.3.33`, `php73ImageVersion=7.3.34`|`7.4.34-fpm`, `7.3.34-fpm`|",
+     "|Build PHP 8 Image|Run twice: `phpVersion=8.0.30`, then `8.1.34`|`8.0.31-fpm`, `8.1.35-fpm`|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    103,
+    94,
+    103
+   ],
+   [
+    "replace",
+    103,
+    104,
+    103,
+    104,
+    [
+     "PHP 7.4.33, 8.0.30 and 8.1.34 builds apply the official minimal source backports for CVE-2026-109618 / CVE-2026-109619 and rebuild PHP. These branches remain EOL; older patch levels in these series now fail explicitly. `1panel/php:7.4.34-fpm`, `8.0.31-fpm` and `8.1.35-fpm` are 1Panel maintenance image tags based on official PHP 7.4.33, 8.0.30 and 8.1.34 respectively; their internal PHP versions remain unchanged. See implementation, compatibility changes and validation."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    127,
+    104,
+    127
+   ],
+   [
+    "replace",
+    127,
+    128,
+    127,
+    128,
+    [
+     "The Dockerfile targets `nv-community/GLM-5.3-Flash-NVFP4` on four GB10 nodes. It pins the official `vllm/vllm-openai:v0.35.0` ARM64 image and backports commit 282749d from vLLM PR #72523. During MTP prefill, only the last token of each request goes through the layers after attention. The build checks both patched Python files against the SHA-256 hashes from `swr.cn-south-1.myhuaweicloud.com/vllm/vllm/vllm-openai:glm53-aarch`."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    135,
+    128,
+    135
+   ],
+   [
+    "replace",
+    135,
+    136,
+    135,
+    136,
+    [
+     "If you use `--enable-assets`, **stop ComfyUI and back up the asset database** (default `/data/user/comfyui.db`) before upgrading from v0.33.1 to v0.48.0. The upstream migration rebuilds the catalog from files on disk. It preserves the files, but the scan cannot recover manual tags, custom names, user metadata or preview links. The asset system is off by default."
+    ]
+   ],
+   [
+    "equal",
+    136,
+    157,
+    136,
+    157
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "fe9c264a5384+2": {
+  "fn": "MultihogAurelius/MultihogDnDFramework-Standalone",
+  "clean_ver": "2",
+  "raw_lines": 12,
+  "ops": [
+   [
+    "equal",
+    0,
+    12,
+    0,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     " A basic character sheet"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    21,
+    14,
+    15,
+    [
+     " The main UI. Player character and one party member. "
+    ]
+   ],
+   [
+    "equal",
+    21,
+    28,
+    15,
+    22
+   ],
+   [
+    "replace",
+    28,
+    29,
+    22,
+    23,
+    [
+     "- 🧠 **Summaryception:** a great summarizer integrated into the framework to keep token budgets under control (thanks to the author Lodactio for the great work.) Works together with Lorebook Agent as a rough narrative spine for Lorebook Agent's granular entries."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    34,
+    23,
+    28
+   ],
+   [
+    "replace",
+    34,
+    35,
+    28,
+    29,
+    [
+     " Combat in progress"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    29,
+    30
+   ],
+   [
+    "replace",
+    36,
+    41,
+    30,
+    31,
+    [
+     " All the various agents "
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    31,
+    32
+   ],
+   [
+    "insert",
+    42,
+    42,
+    32,
+    33,
+    [
+     " Combat in progress"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    33,
+    34
+   ],
+   [
+    "replace",
+    43,
+    44,
+    34,
+    35,
+    [
+     " Non-combat scene; the node graph map is on the right "
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    35,
+    36
+   ],
+   [
+    "replace",
+    45,
+    50,
+    36,
+    37,
+    [
+     " Combat in progress"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    37,
+    38
+   ],
+   [
+    "replace",
+    51,
+    58,
+    38,
+    39,
+    [
+     " Some combat in progress "
+    ]
+   ],
+   [
+    "equal",
+    58,
+    82,
+    39,
+    63
+   ],
+   [
+    "replace",
+    82,
+    83,
+    63,
+    64,
+    [
+     " Map Evolution in progress"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    64,
+    65
+   ],
+   [
+    "replace",
+    84,
+    91,
+    65,
+    66,
+    [
+     " What is even Map Evolution? Well, this screenshot illustrates it quite well! "
+    ]
+   ],
+   [
+    "equal",
+    91,
+    126,
+    66,
+    101
+   ],
+   [
+    "replace",
+    126,
+    127,
+    101,
+    102,
+    [
+     " Combat in progress"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    128,
+    102,
+    103
+   ],
+   [
+    "replace",
+    128,
+    133,
+    103,
+    104,
+    [
+     " Area maps are detailed and dynamic "
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    104,
+    105
+   ],
+   [
+    "replace",
+    134,
+    135,
+    105,
+    109,
+    [
+     " <figure>",
+     " Screenshot 2026-06-18 195917",
+     " Some pre-dungeon recruitment in a World of Warcraft scenario ",
+     " </figure>"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    109,
+    110
+   ],
+   [
+    "replace",
+    136,
+    142,
+    110,
+    114,
+    [
+     " <figure>",
+     " Screenshot 2026-06-18 195917",
+     " A rough-looking situation in the same run ",
+     " </figure>"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    114,
+    115
+   ],
+   [
+    "replace",
+    143,
+    158,
+    115,
+    119,
+    [
+     " <figure>",
+     " Screenshot 2026-06-18 195917",
+     " A pyrrhic victory — the novice mage saves the day ",
+     " </figure>"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    160,
+    119,
+    121
+   ],
+   [
+    "delete",
+    160,
+    161,
+    121,
+    121
+   ],
+   [
+    "equal",
+    161,
+    162,
+    121,
+    122
+   ],
+   [
+    "delete",
+    162,
+    168,
+    122,
+    122
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "fd47fd3da02a+2": {
+  "fn": "moqui/mr-moqui",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    8,
+    6,
+    8,
+    [
+     "> where files are kept) are not stable. They change without migrations, and a database from an earlier build may",
+     "> need to be emptied and loaded again (`./moq clean-db`, `./moq load`)."
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    8,
+    9
+   ],
+   [
+    "replace",
+    9,
+    16,
+    9,
+    16,
+    [
+     "> it to the internet. The first security review is finished (every finding fixed, accepted, refuted or carried to",
+     "> plans/Remaining-Work.md, 2026-11-27); its register",
+     "> is plans/archive/Security-Review.md and its map",
+     "> docs/security/. Until 0.1.0 findings, open vulnerabilities included, are recorded",
+     "> openly in this repository: with no production systems to protect, the repository is the project's internal",
+     "> disclosure. From 0.1.0 the project follows Moqui Java's policy: a vulnerability is reported",
+     "> privately to the board (SECURITY.md) and kept in the board's private repository until it is fixed."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    27,
+    16,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     "under Applications."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    28,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     "The app list after signing in, with the IronStone BOSS apps, Marble ERP and the framework's own apps."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    34,
+    30,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     "are in Downloads. To build from source:"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    40,
+    35,
+    40
+   ],
+   [
+    "replace",
+    40,
+    44,
+    40,
+    41,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    48,
+    41,
+    45
+   ],
+   [
+    "replace",
+    48,
+    49,
+    45,
+    46,
+    [
+     "It needs the pinned Rust toolchain, Node 22 or 24 LTS (22.13 or later) with npm, git and bash, on Linux, macOS, or Windows (Build). On"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    46,
+    47
+   ],
+   [
+    "replace",
+    50,
+    51,
+    47,
+    48,
+    [
+     "(Windows). The first build takes a few minutes and downloads the embedded Postgres"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    48,
+    49
+   ],
+   [
+    "replace",
+    52,
+    54,
+    49,
+    51,
+    [
+     "package: every feature, embedded Postgres and the dev tools), which `./moq` then uses",
+     "to load data and run. To deploy to a server, a container or a cluster, see Run and Deploy."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    56,
+    51,
+    53
+   ],
+   [
+    "replace",
+    56,
+    57,
+    53,
+    54,
+    [
+     "audio previews need FFmpeg's build tools (The GPL helper); without them the"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    66,
+    54,
+    63
+   ],
+   [
+    "replace",
+    66,
+    71,
+    63,
+    68,
+    [
+     " files, with JavaScript where a script is needed",
+     " (application practices, the JavaScript API).",
+     "- **One screen, several renderings.** The Vue and Quasar client at `/qapps` (Qvt-Client),",
+     " plain HTML at `/apps`, a terminal UI that also runs over SSH (TUI), print HTML sent as PDF, and",
+     " CSV and XLSX (render modes)."
+    ]
+   ],
+   [
+    "equal",
+    71,
+    72,
+    68,
+    69
+   ],
+   [
+    "replace",
+    72,
+    74,
+    69,
+    71,
+    [
+     " is; search on Postgres full text and JSON, with OpenSearch optional",
+     " (Database and search)."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    71,
+    72
+   ],
+   [
+    "replace",
+    75,
+    77,
+    72,
+    74,
+    [
+     " monitoring and reports (Database, Monitoring,",
+     " Component-Deploy)."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    74,
+    75
+   ],
+   [
+    "replace",
+    78,
+    82,
+    75,
+    79,
+    [
+     " voicemail, SMS and XMPP (Comms, docs/interfaces).",
+     " Chat has end-to-end encrypted devices (Chat-Keys), call recording, and bridges to",
+     " RCS, GroupMe, iMessage, a phone's SIM texts and mesh radios, several not yet tried against the live service",
+     " (Chat-Bridges)."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    79,
+    80
+   ],
+   [
+    "replace",
+    83,
+    86,
+    80,
+    83,
+    [
+     " spreadsheets whose data sheets read from the database, and forms kept in the database with dated fields",
+     " (Whiteboards, Db-Forms,",
+     " CalcGrid)."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    83,
+    84
+   ],
+   [
+    "replace",
+    87,
+    89,
+    84,
+    86,
+    [
+     " for places, buildings and address matching (Maps).",
+     "- **Files and sync.** CalDAV, CardDAV, WebDAV and SFTP for phones and desktop apps (Sync)."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    86,
+    87
+   ],
+   [
+    "replace",
+    90,
+    91,
+    87,
+    88,
+    [
+     " runners (Git-Hosting, Pipelines)."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    88,
+    89
+   ],
+   [
+    "replace",
+    92,
+    98,
+    89,
+    95,
+    [
+     " A2A server and client, and an OpenAI-compatible gateway (Assist, MCP,",
+     " A2A, Gateway); coding agents on conversations",
+     " (Agent-Code); and a built-in engine that runs local models on the CPU or a GPU for speech to",
+     " text, text to speech, embeddings and reranking, behind Ctrl+F by meaning and the `ec.ml` script API",
+     " (Built-In-Models, Semantic-Find,",
+     " JS-ML)."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    95,
+    96
+   ],
+   [
+    "replace",
+    99,
+    100,
+    96,
+    97,
+    [
+     " (Desktop-Client, Mobile-Client)."
+    ]
+   ],
+   [
+    "equal",
+    100,
+    101,
+    97,
+    98
+   ],
+   [
+    "replace",
+    101,
+    104,
+    98,
+    101,
+    [
+     " in front of a server with no public port (Run and Deploy); certificates by",
+     " ACME; and managed instances, a server that provisions and runs MR Moqui, Postgres, MySQL and OpenSearch on Docker and",
+     " Podman hosts, with deploys and monitoring (Managed instances)."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    101,
+    102
+   ],
+   [
+    "replace",
+    105,
+    108,
+    102,
+    105,
+    [
+     " certifier runs against a deployment, and the apps against MASVS (proofs); a map",
+     " of the attack surface (Attack-Surface); secrets sealed at rest, and vaults for",
+     " secrets under keys the server does not hold (Vaults)."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    105,
+    106
+   ],
+   [
+    "replace",
+    109,
+    116,
+    106,
+    113,
+    [
+     " (README), with HEMP for analysis and design",
+     " (the HEMP book) and a terminal in the browser",
+     " (Terminal); type declarations, `check`, `lint` and a language server",
+     " (JS-Types-Tooling); server and browser specs and load scripts in JavaScript",
+     " (JS-Testkit, JS-Test-Client,",
+     " Load-Runner); Markdown docs of the artifacts (Autodoc); and the",
+     " release audit and release test (Before a release)."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    113,
+    114
+   ],
+   [
+    "replace",
+    117,
+    120,
+    114,
+    117,
+    [
+     " renderers in a `Cargo.toml` and `src/` next to its `component.xml`, which `./moq build` links into the binary",
+     " (Native-Components; `runtime/components/dev/example` has one of each, and the",
+     " screen archetype gallery at `/qapps/gallery`)."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    121,
+    117,
+    118
+   ],
+   [
+    "replace",
+    121,
+    122,
+    118,
+    119,
+    [
+     "Dev AIDE, the IDE in the browser, with a file of this repository open."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    125,
+    119,
+    122
+   ],
+   [
+    "replace",
+    125,
+    126,
+    122,
+    123,
+    [
+     "Each application is a component in its own repository in the moqui organization, checked"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    128,
+    123,
+    125
+   ],
+   [
+    "replace",
+    128,
+    129,
+    125,
+    126,
+    [
+     "|Repository|What it is|State|"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    126,
+    127
+   ],
+   [
+    "replace",
+    130,
+    137,
+    127,
+    134,
+    [
+     "|mr-mantle|Mantle Business Artifacts: the business data model and the service library the applications share|Built|",
+     "|mr-boss|IronStone BOSS, the Business OS Suite: sixteen apps in one shell, from Commons and Comms (groupware and communication) through Sales, Warehouse, Accounting and People|Built|",
+     "|mr-pass|IronStone PASS, the Public Application Software Suite: Forum, Shop, Smithy (git hosting), and the customer and supplier pages of the BOSS apps|Built|",
+     "|mr-marble|Marble ERP and the Simple Screens library it is built from, ported from Moqui Java|Ported|",
+     "|mr-l10n|Language packs: Spanish and Simplified Chinese|Covers the framework, Mantle, Marble, the BOSS apps, and PASS|",
+     "|mr-home|IronStone HOME: BOSS's capabilities for a household|In design, not in the 0.1 releases|",
+     "|mr-three|IronStone THREE: 3D in business screens, and a town to walk through to reach them|In design, not in the 0.1 releases|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    145,
+    134,
+    142
+   ],
+   [
+    "replace",
+    145,
+    146,
+    142,
+    143,
+    [
+     "`./moq build` also clones mr-gpl-helper (GPL-3.0, the program that drives a"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    149,
+    143,
+    146
+   ],
+   [
+    "replace",
+    149,
+    150,
+    146,
+    147,
+    [
+     "(Build-Test)."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    156,
+    147,
+    153
+   ],
+   [
+    "replace",
+    156,
+    158,
+    153,
+    155,
+    [
+     "the phase after that. What is open is in plans/Remaining-Work.md, the testing still needed in",
+     "plans/Testing-Needed.md, and what follows 0.1.0 in plans/Future-Plans.md."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    161,
+    155,
+    158
+   ],
+   [
+    "replace",
+    161,
+    163,
+    158,
+    160,
+    [
+     "MR Moqui is a rebuild of Moqui Java (moqui-framework and",
+     "moqui-runtime). Most of it follows the Java framework as it was when the"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    165,
+    160,
+    162
+   ],
+   [
+    "replace",
+    165,
+    166,
+    162,
+    163,
+    [
+     "component, start with the Moqui Java migration notes, which also have the"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    168,
+    163,
+    165
+   ],
+   [
+    "replace",
+    168,
+    169,
+    165,
+    166,
+    [
+     "|Repository|Where it came from|"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    170,
+    166,
+    167
+   ],
+   [
+    "replace",
+    170,
+    174,
+    167,
+    171,
+    [
+     "|mr-moqui|moqui-framework and moqui-runtime|",
+     "|mr-mantle|mantle-udm and mantle-usl, converted from Groovy to JavaScript and merged with the history of both|",
+     "|mr-marble|SimpleScreens and MarbleERP, merged with the history of both|",
+     "|mr-boss, mr-pass, mr-home, mr-three, mr-l10n|New for MR Moqui|"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    182,
+    171,
+    179
+   ],
+   [
+    "replace",
+    182,
+    183,
+    179,
+    180,
+    [
+     "- Use one language (JavaScript) for scripts and templates on the server, and for inline expressions on the client, so that XML Screens can become client-renderable. The engine is quickjs-oxide, a QuickJS-compatible engine in safe Rust."
+    ]
+   ],
+   [
+    "equal",
+    183,
+    191,
+    180,
+    188
+   ],
+   [
+    "replace",
+    191,
+    199,
+    188,
+    196,
+    [
+     "1. **JavaScript for scripts and templates.** Scripts, XML actions, screen macros and text templates are JavaScript on quickjs-oxide; `ec.resource.expand()` is a template literal, and a small `if`/`list`/`assign` renderer (with a locked-down sandbox variant) handles structured text. Plan: Architecture-Proposal (Templating).",
+     "2. **SearchFacade replaces ElasticFacade.** Postgres full-text and JSON are the default backend; OpenSearch is optional. Plan: SearchFacade.",
+     "3. **qvt can be server-static.** With `server-static` set for `qvt`, the server sends a data-free compiled template and the client merges the data. Opt-in. Plan: QvtServerStatic.",
+     "4. **Print HTML is its own render mode.** `html-print` (print CSS and `@page`, also selected by the old `xsl-fo` name) is printed to PDF by one long-lived external Chromium; `/fop/<path>` sends a screen as PDF. Plan: Architecture-Proposal (Tool components and print).",
+     "5. **Cluster coordination uses the shared database.** Members find each other in a table; cache invalidation and notifications fan out over gRPC on client-certificate TLS (HTTP/1.1 POST as the alternative); no Hazelcast or Redis. Plan: Cluster.",
+     "6. **Sessions live in the database** (`moqui.server.HttpSession`, through the entity cache), with an optional guarantee mode so a load balancer without stickiness can fail over. Plan: Architecture-Proposal (Sessions and login).",
+     "7. **Keys are configuration, and unset secrets are generated.** Secrets are conf attributes, set by conf file or environment, never database rows; one still at its `CHANGEME` default is generated and saved to `runtime/.env`, which is loaded at startup like environment variables. Plan: MimoReview (Decisions 1–3).",
+     "8. **Feed registration commits with the entity change.** Search document keys are registered in the entity transaction; assembly and indexing run after commit, and an index failure does not roll back the change. Plan: SearchFacade."
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    196,
+    197
+   ],
+   [
+    "replace",
+    200,
+    205,
+    197,
+    202,
+    [
+     " Java's `default-property` entries and the `${name}` references to them are gone. Any attribute is set from the",
+     " environment by a name built from its XML path (`moqui_conf__webapp_list__webapp__WEBROOT__http_port`), and named",
+     " elsewhere by the same path as a selector (`webapp-list/webapp[webroot]@http-port`); a component declares a",
+     " top-level element of its own. Guide: Run-Deploy; plan:",
+     " Conf-Paths."
+    ]
+   ],
+   [
+    "equal",
+    205,
+    208,
+    202,
+    205
+   ],
+   [
+    "replace",
+    208,
+    210,
+    205,
+    207,
+    [
+     "Reference guides for built features are in `docs/`, by tier and area with an index in",
+     "`docs/README.md`. The two most people start with:"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    207,
+    208
+   ],
+   [
+    "replace",
+    211,
+    216,
+    208,
+    213,
+    [
+     "- Build and Test: building from source, the build packages and their features, the `./moq`",
+     " tasks, the Rust tests and component specs, and the checks to run before a commit and before a release",
+     " (Validation).",
+     "- Run and Deploy: the runtime directory and conf, HTTPS certificates and ports, production",
+     " archives, clusters, and PASS and team topologies; Podman and systemd are in `podman/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    217,
+    213,
+    214
+   ],
+   [
+    "replace",
+    217,
+    220,
+    214,
+    217,
+    [
+     "The practices for application development and Rust",
+     "are in `docs/dev/`. The security policy links to the attack-surface map and the HTTP proof tests.",
+     "Design, status and review documents are in `plans/`, indexed by `plans/README.md`: what"
+    ]
+   ],
+   [
+    "equal",
+    220,
+    233,
+    217,
+    230
+   ],
+   [
+    "replace",
+    233,
+    237,
+    230,
+    231,
+    [
+     "CC0 1.0 Universal with a Grant of Patent License."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "375b278df15a+2": {
+  "fn": "Francis1998/multi-bot-agentic",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    6,
+    [
+     "ci",
+     "python",
+     "license: MIT",
+     "MCP 2026-07-28 + legacy"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    37,
+    6,
+    37
+   ],
+   [
+    "replace",
+    37,
+    43,
+    37,
+    43,
+    [
+     "|File|What to check|",
+     "|---|---|",
+     "|`plan.json`|The first step is **“Define scope for the previous billing portal version”**: the tool used the *edited* arguments. This is a draft, not a deployment.|",
+     "|`report.json`|`rollback` succeeded after the gate; one `checklist` call, two output attempts, and a verified inherited prefix from `launch`.|",
+     "|`trace.mmd`|A Mermaid sequence diagram of the planner, the local approval, the tool, and the correction round.|",
+     "|`runs.sqlite`|The source for all three views. `replay --format json` includes each decision's observation IDs, explanation, and rejected alternatives.|"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    43,
+    46
+   ],
+   [
+    "replace",
+    46,
+    47,
+    46,
+    47,
+    [
+     "checkpoints, and event log run locally. Drive the gate yourself and follow the evidence into the code."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    51,
+    47,
+    51
+   ],
+   [
+    "replace",
+    51,
+    53,
+    51,
+    53,
+    [
+     " engine picks the next action and records a `RationaleTrace`: the rule, the observations it used, and the",
+     " actions it rejected."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    53,
+    54
+   ],
+   [
+    "replace",
+    54,
+    56,
+    54,
+    56,
+    [
+     " persisted per run. `replay`, `report`, and `trace` never call a provider, so postmortems are safe and",
+     " deterministic."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    56,
+    57
+   ],
+   [
+    "replace",
+    57,
+    58,
+    57,
+    58,
+    [
+     " Jaeger, Grafana Tempo, or Langfuse, or as a Mermaid sequence diagram of who handed off to whom."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    58,
+    59
+   ],
+   [
+    "replace",
+    59,
+    61,
+    59,
+    61,
+    [
+     " calls also get per-call timeouts and result byte caps. Built-in tools run offline and in-process with",
+     " size-limited inputs. A model can only request a tool; the engine decides whether it runs."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    61,
+    62
+   ],
+   [
+    "replace",
+    62,
+    63,
+    62,
+    63,
+    [
+     " Gemini, Kimi/Moonshot, or the fake. The offline demo doesn't make a claim about live model quality."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    63,
+    64
+   ],
+   [
+    "replace",
+    64,
+    65,
+    64,
+    65,
+    [
+     " offline evaluation need no API keys."
+    ]
+   ],
+   [
+    "equal",
+    65,
+    72,
+    65,
+    72
+   ],
+   [
+    "replace",
+    72,
+    85,
+    72,
+    73,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    87,
+    73,
+    75
+   ],
+   [
+    "replace",
+    87,
+    90,
+    75,
+    78,
+    [
+     "The model only ever returns text: `TOOL:<name>:<payload>`, `HANDOFF:<bot>: `, or `DONE:<answer>`. It",
+     "never executes anything itself. Optional guardrails check the goal, every tool call",
+     "and tool result, and the final answer on the way. See Architecture and Safety."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    91,
+    78,
+    79
+   ],
+   [
+    "replace",
+    91,
+    92,
+    79,
+    80,
+    [
+     "Observe → Decide → Act → Replay animation"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    96,
+    80,
+    84
+   ],
+   [
+    "replace",
+    96,
+    97,
+    84,
+    85,
+    [
+     "(Long-term memory guide)."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    98,
+    85,
+    86
+   ],
+   [
+    "replace",
+    98,
+    99,
+    86,
+    87,
+    [
+     "Long-term memory demo: run 1 stores a preference, run 2 recalls it, memory search shows its provenance, replay shows the recorded read, a human changes the memory, a fork of run 2 reuses the recorded read, and memory show lists the version history"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    102,
+    87,
+    90
+   ],
+   [
+    "replace",
+    102,
+    125,
+    90,
+    113,
+    [
+     "|Capability|What you get|Code|Docs|",
+     "|---|---|---|---|",
+     "|Deterministic ODA loop|Rule-based decisions with rationale traces and an explicit run state machine|`runner.py`, `decision.py`, `lifecycle.py`|Architecture|",
+     "|Durable event log|Append-only SQLite log per run. `replay` and `report` never call providers|`event_log.py`, `cli.py`|Replay diff|",
+     "|**OpenTelemetry trace export**|`trace` turns any recorded run into OTLP/JSON with GenAI semantic conventions (`invoke_agent`, `chat`, `execute_tool` spans with rationale attributes), pushes it to Jaeger, Tempo, or Langfuse, or draws a Mermaid sequence diagram. Deterministic ids, content off by default|`tracing/`|Trace export|",
+     "|Checkpoint & resume|Resume an interrupted run; the active bot's tool scope is restored|`checkpoint.py`|Checkpoint resume|",
+     "|**Time-travel forks**|`fork` branches any recorded run after any step into a new run, with a new goal, provider, bot, or budget. The state is rebuilt from the log, and bot scopes are re-checked. `history` lists the forkable steps. Lineage shows up in `report`, and `trace` adds a span link to the parent run|`fork.py`, `cli.py`|Run fork|",
+     "|**Compare recorded runs**|`compare` shows where two decision paths first diverge, with rules, actions and outcomes side by side. Read-only, with JSON and an optional CI exit code|`compare.py`, `cli.py`|Compare two forks offline|",
+     "|Multi-bot handoffs|`HANDOFF:<bot>: ` with per-bot tool allowlists|`bots.py`|Bot handoff|",
+     "|**MCP tool bridge**|Tools from configured stdio servers, with a dual-era (2026-07-28 + legacy) client and no dependencies|`mcp/`|MCP tools|",
+     "|Provider adapters|GPT-6.2, Claude Code CLI, Gemini 4, Kimi K3.1, and a fake provider, all sending reasoning-safe parameters|`llm/`|Configuration|",
+     "|Safety controls|Step budgets, provider timeouts, cancellation file, tool allowlists, goal-size bounds, usage limits, guardrails|`safety.py`|Safety|",
+     "|**Human-in-the-loop interrupts**|`--require-approval TOOL[,TOOL]` pauses a run durably before matching tool calls (`awaiting_approval` state, exit 3). `approvals list/show`, `approve [--args JSON]`, and `reject --reason` record who decided what and when; `resume` runs an approved call exactly once or feeds a rejection back so the model re-plans. Shown in `replay`, `report`, `history`, and `trace`. The file-backed gate remains for caller-driven flows|`approval.py`, `runner.py`, `cli.py`|HITL interrupts, HITL gate|",
+     "|**Structured output**|`--output-schema schema.json` requires a final answer that is a JSON document validating against a JSON Schema (a dependency-free subset with exact error paths; unsupported keywords are refused, never ignored). Invalid answers get correction rounds (`--output-retries`, default 2), then the run stops in `output_invalid` (exit 4). The contract is recorded, so `resume` and `fork` enforce it; `--output-file` writes the output atomically. Shown in `replay`, `report`, `history`, `trace`, and asserted by `eval` (`expected_output`, `output_schema`)|`structured_output.py`, `runner.py`, `cli.py`|Structured output|",
+     "|**Usage & cost limits**|Every model call records normalized provider usage (input, output, cached, reasoning tokens) and its cost from a dated price table (or the provider's own cost) as an `llm_usage` event. `--max-requests`, `--max-*-tokens`, and `--max-cost-usd` are checked before and after each call; a breach stops the run in `usage_limit_exceeded` (exit 5), and `resume` with a higher limit continues. `report` per run/bot/model, `gen_ai.usage.*` in `trace`, eval budgets|`usage.py`, `pricing.py`, `runner.py`|Usage limits|",
+     "|**Long-term memory**|`--memory-db` opens a namespaced SQLite memory store shared across runs: `memory_search` (FTS5/BM25, deterministic ties), `memory_get`, `memory_put`, and `memory_delete` tools under the allowlist, approval gates, and `{bot}`/`{run}` namespace scopes; versions and history, TTLs, provenance (run, step, bot, event), redaction on write. Reads are recorded (`memory_read`), so `replay` shows them and forks reuse them; `memory list/search/show/put/delete/export/import/prune` for humans; `report` and `trace` show memory use|`memory/`, `runner.py`|Long-term memory|",
+     "|**Guardrails**|`--guardrails FILE` checks the goal, every tool call (before approval and execution), every tool result (before the model sees it), and the final answer with deterministic built-ins (`deny_patterns`, `max_chars`, `pii`, `secrets`, `tool_args` path/URL allowlists, `json_schema`) and `custom` `module:function` checks. `block` stops the run in `guardrail_tripped` (exit 6, a blocked tool result is withheld), `reject_call` makes the model re-plan, `warn` records. Fail-closed on errors; every check is a `guardrail_result` event; recorded in the run for `resume` and `fork`; in `replay`, `report`, `history`, `trace`, and `eval` (`expected_guardrails`)|`guardrails.py`, `runner.py`, `cli.py`|Guardrails (demo GIF)|",
+     "|**Sub-agent delegation**|Agents-as-Tools (`SubagentDelegationTool`, `TOOL:delegate:<specialist>::<goal>`): a manager delegates focused subtasks to isolated specialist `AgentRunner`s with scoped `allowed_tools`, per-specialist providers and `UsageLimits`, `max_depth` caps, cycle detection before any child LLM call, shared SQLite parent-child lineage (`subagent_delegated`/`subagent_completed`), and offline ASCII / Mermaid tree export|`delegation.py`, `models.py`|Sub-agent delegation (demo GIF)|",
+     "|Parallel fan-out|Capped, order-preserving task batches|`fanout.py`|Fan-out|",
+     "|Tool-call hygiene|Rate limits, PII redaction, result truncation, per-bot permissions|`tool_runner.py`, `observation_redactor.py`, `tool_result_truncator.py`, `tool_permission.py`|Rate limiter|",
+     "|Offline evaluation|Golden-path fixtures scored on tool sequence, answer, and structured output|`eval/`|Eval harness|",
+     "|122 built-in tools|Offline, in-process tools for text, JSON, CSV, HTML, MIME, and encodings|`tools/`|Tools catalog|",
+     "|Advisors & guards|150+ offline HITL guards for multi-bot failure modes|`*_band.py` and friends|Advisor catalog|"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    128,
+    113,
+    116
+   ],
+   [
+    "replace",
+    128,
+    135,
+    116,
+    123,
+    [
+     "|`--provider`|Adapter|Default here|What it needs|",
+     "|---|---|---|---|",
+     "|`fake`|`FakeLLMAdapter`|deterministic text directives; synthetic usage priced at $0|Nothing|",
+     "|`openai` (GPT)|`OpenAIAdapter`|`gpt-6.2-sol`|Chat Completions endpoint and `OPENAI_API_KEY`|",
+     "|`claude_code`|`ClaudeCodeCLIAdapter`|`claude -p`, using the local CLI's model setting|Installed, configured Claude Code CLI (not an Anthropic HTTP adapter)|",
+     "|`gemini`|`GeminiAdapter`|`gemini-3.8-flash`|Gemini `generateContent` API and `GEMINI_API_KEY`|",
+     "|`kimi`|`KimiAdapter`|`kimi-k3.1-pro`|Moonshot Chat Completions endpoint and `KIMI_API_KEY`|"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    123,
+    124
+   ],
+   [
+    "replace",
+    136,
+    137,
+    124,
+    125,
+    [
+     "These are the adapter constructors and defaults, not a live availability"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    125,
+    126
+   ],
+   [
+    "replace",
+    138,
+    140,
+    126,
+    128,
+    [
+     "no vendor accounts. See Configuration and",
+     "`.env.example` for model overrides, parameter choices, and optional live setup."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    145,
+    128,
+    133
+   ],
+   [
+    "replace",
+    145,
+    146,
+    133,
+    134,
+    [
+     "> Configuration › Model lifecycle."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    149,
+    134,
+    137
+   ],
+   [
+    "replace",
+    149,
+    174,
+    137,
+    162,
+    [
+     "- **Start:** Gated rollback: commands, artifacts, and reviewer guide,",
+     " Quickstart, Configuration, and the",
+     " local MCP release-readiness walkthrough",
+     "- **Concepts:** Architecture, Safety",
+     "- **Core guides:** MCP tools,",
+     " OpenTelemetry trace export,",
+     " Bot handoff,",
+     " Checkpoint resume,",
+     " Run fork (time travel),",
+     " Human-in-the-loop interrupts,",
+     " Usage & cost limits,",
+     " Long-term memory,",
+     " Guardrails,",
+     " Sub-agent delegation,",
+     " HITL approval gate,",
+     " Structured output,",
+     " Parallel fan-out,",
+     " Eval harness,",
+     " Rate-limited tool runner,",
+     " Observation redactor",
+     "- **Catalogs:** Built-in tools, Advisor & guard catalog,",
+     " All guides, Use cases",
+     "- **Project:** CHANGELOG and demo assets (`assets/demo/`; `docs/demo.gif` is",
+     " rendered by `scripts/render_demo_gif.py`, tool-guide demos by `scripts/render_guide_demos.py`, and",
+     " `docs/demo.svg` is a static architecture card)"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    177,
+    162,
+    165
+   ],
+   [
+    "replace",
+    177,
+    188,
+    165,
+    176,
+    [
+     "- **Sign off on a draft, then explain it.** Run the gated rollback review;",
+     " inspect who approved the tool call and how that edit reached the JSON plan.",
+     "- **Look up a release note without trusting a model to execute tools.** Use the bundled stdio MCP server;",
+     " compare an allowed lookup with a refused request.",
+     "- **Remember a user's preference across runs, and see where it came from.** Store, recall, and fork with long-term memory;",
+     " `memory show` names the run, step, and event that wrote each version.",
+     "- **Rehearse a budget stop without a bill.** Cap deterministic fake usage and resume.",
+     "- **Keep a model out of files, secrets, and personal data.** Add guardrails:",
+     " a read outside `docs/` is rejected and the model re-plans, and a final answer that carries an email address stops",
+     " the run (exit 6). The guardrails guide shows it in a demo GIF.",
+     " More problems this solves and regression stories."
+    ]
+   ],
+   [
+    "equal",
+    188,
+    195,
+    176,
+    183
+   ],
+   [
+    "replace",
+    195,
+    204,
+    183,
+    184,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    208,
+    184,
+    188
+   ],
+   [
+    "replace",
+    208,
+    211,
+    188,
+    191,
+    [
+     "For development, install the dev extra, then run `bash scripts/check.sh`.",
+     "The CI matrix runs it on Python 3.10, 3.11, and 3.12: Ruff lint/format, strict mypy,",
+     "pytest (including the actual demo script), and fake-provider CLI"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    215,
+    191,
+    195
+   ],
+   [
+    "replace",
+    215,
+    230,
+    195,
+    196,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    231,
+    196,
+    197
+   ],
+   [
+    "replace",
+    231,
+    233,
+    197,
+    198,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

@@ -45845,5 +45845,2134 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "bdb6aa0e27b0+2": {
+  "fn": "DuongNAD/Lyra",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Lyra"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    8,
+    2,
+    3,
+    [
+     " *A local-first desktop assistant for Windows*"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    3,
+    4
+   ],
+   [
+    "replace",
+    9,
+    16,
+    4,
+    5,
+    [
+     " License"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    25,
+    5,
+    14
+   ],
+   [
+    "replace",
+    25,
+    26,
+    14,
+    15,
+    [
+     "Status: under development. No release has been published; the only git tag is `demo-2026-07`. See CHANGELOG.md."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    15,
+    16
+   ],
+   [
+    "replace",
+    27,
+    30,
+    16,
+    17,
+    [
+     "LLM, speech and embedding models run on the local machine by default. The network is used for the cases listed in Privacy and network access."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    35,
+    17,
+    22
+   ],
+   [
+    "replace",
+    35,
+    36,
+    22,
+    23,
+    [
+     "|Feature|Status|Switch|Model files (profile)|Code|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    23,
+    24
+   ],
+   [
+    "replace",
+    37,
+    60,
+    24,
+    47,
+    [
+     "|Chat with a local GGUF model (llama.cpp, in-process)|Default, needs model download|`ai.localModelsDir` + `ai.routerModel` in `data/liva-config.json`|`gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf` (minimal)|`paths.rs#configured_router_model_path`, `lib.rs#handle_chat_completion_scoped`|",
+     "|Prioritized LLM queue (High / Normal / Low, cancellable generation)|Started at boot but not on the chat path: chat and voice lock the shared engine directly, so requests run in lock order, not by priority|—|—|`crates/liva-llm/src/actor.rs#LlmActor`, `boot.rs#build_app_state`, `llm/service.rs#LlmService::require_router`|",
+     "|Streaming speech-to-text (Nemotron)|Default, needs model download|`LIVA_STT_MODEL_DIR` (default `models/nemotron-asr`)|minimal|`boot.rs`, `stt/mod.rs`|",
+     "|Vietnamese whole-utterance STT (Parakeet CTC)|Default when the model is present|`LIVA_STT_VI_ENGINE=nemotron` opts out|full|`stt/mod.rs#prefers_parakeet_vi`|",
+     "|Text-to-speech, Piper (Vietnamese; English)|Default, needs model download|`LIVA_TTS_PIPER_DIR`|Vietnamese: minimal; English: full|`tts/piper.rs`|",
+     "|Text-to-speech, VieNeu|Opt-in|`LIVA_TTS_VIENEU=1` (or `vieneuEnabled` in the config)|full|`tts/mod.rs#vieneu_settings`|",
+     "|Voice activity detection (Silero)|Default|`LIVA_VAD_ENABLED=0` disables|minimal|`webrtc/session.rs#VoiceRuntimeConfig::from_env`|",
+     "|Denoising before VAD (GTCRN)|Default; runs without denoising if the file is missing|`LIVA_DENOISE_ENABLED=0` disables|minimal|`webrtc/session.rs#VoiceRuntimeConfig::from_env`|",
+     "|Echo cancellation (Sonora AEC3)|Default on Windows, off on other platforms|`LIVA_AEC_ENABLED`|—|`webrtc/session.rs#VoiceRuntimeConfig::from_env`|",
+     "|End-of-turn gate (Smart Turn v3.2)|Default when the model is present|`LIVA_TURN_GATE_ENABLED=0` disables|full|`webrtc/session.rs#VoiceRuntimeConfig::from_env`, `webrtc/turn_shadow.rs`|",
+     "|Wake word (\"Hey Liva\")|Off by default|`LIVA_WAKE_MODE`|`trained_model` / `hybrid` need the wake classifier, which has no download URL in the manifest|`wake.rs#WakeGate::from_env`|",
+     "|Long-term memory (sqlite-vec + FTS5 + graph retrieval)|Default when the embedding model is present; otherwise off, with a `WARN` at startup|`LIVA_EMBEDDING_MODEL_DIR`, `LIVA_RAG_TOP_K`|minimal|`llm/embedder.rs#resolve_model_dir`, `agent/graph/memory_scope.rs#recall_context_scoped`|",
+     "|Active recall (quiz on stored facts before calling the LLM)|Opt-in|`LIVA_ENABLE_ACTIVE_RECALL=1`|—|`active_recall.rs#ActiveRecallConfig::from_env`|",
+     "|Screen capture and changed-region detection|Default|—|—|`commands/vision.rs#handle`|",
+     "|Visual questions (`vision:ask`)|Needs model download; works only in a release build|—|vision projector (full)|`commands/vision.rs#ask`|",
+     "|LLM tool calling (built-in MCP tools + external MCP servers)|Opt-in|`LIVA_TOOL_CALLING=1`, `LIVA_TOOL_CALLING_SERVERS`|—|`llm/tool_calling.rs#enabled`, `mcp/server.rs`|",
+     "|Desktop automation (computer use)|Default, in `Bounded` mode with the Escape kill switch on|`LIVA_CUA_PERMISSION_MODE`, `LIVA_CUA_KILL_SWITCH`|—|`boot.rs` (`cua_config`), `crates/liva-cua`|",
+     "|Process priority drop while a game or GPU-heavy app runs|Default (`auto`)|`LIVA_GAME_MODE`, `LIVA_BUSY_CPU_PERCENT`, `LIVA_BUSY_GPU_PERCENT`|—|`governor.rs#Governor::from_env`|",
+     "|OpenAI-compatible HTTP API|Opt-in|`LIVA_OPENAI_PORT` plus `LIVA_OPENAI_TOKEN` (at least 32 characters, sent as `Authorization: Bearer`); host `LIVA_SERVER_HOST`, default `127.0.0.1`|—|`openai_api.rs#configured_addr`|",
+     "|Telegram bot|Opt-in|`TELEGRAM_BOT_TOKEN`|—|`telegram.rs`, `boot.rs`|",
+     "|Coarse location from the public IP (`ipwho.is`), for tools that need a place|Opt-in|`LIVA_GEOLOCATION_ENABLED=1` or `system.geolocationEnabled`|—|`integrations/geolocation.rs`|",
+     "|Messenger integration|Opt-in at build time|Cargo feature `messenger`|—|`integrations/messenger.rs`|",
+     "|Self-correction sandbox, passive keyboard/mouse hooks, swarm dispatcher|Experimental, excluded from the default build|Cargo feature `experimental`|—|`lib.rs`, `agent/mod.rs`, `liva-native-core/Cargo.toml`|"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    62,
+    47,
+    49
+   ],
+   [
+    "delete",
+    62,
+    64,
+    49,
+    49
+   ],
+   [
+    "equal",
+    64,
+    71,
+    49,
+    56
+   ],
+   [
+    "replace",
+    71,
+    72,
+    56,
+    57,
+    [
+     "|Member|Edition|Responsibility|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    57,
+    58
+   ],
+   [
+    "replace",
+    73,
+    83,
+    58,
+    68,
+    [
+     "|`liva-desktop/src-tauri`|2021|Tauri v2 shell. Creates the transparent `widget` window, the `dashboard` window and a first-run `setup` window. Click-through for the widget is done by polling the cursor position and calling `set_ignore_cursor_events`. Holds the Stronghold secret store and the IPC commands `native_ipc_call`, `native_ipc_call_stream` and `voice_interrupt`.|",
+     "|`liva-native-core`|2024|The engine: command routing (`handle_command_as`), chat pipeline, voice pipeline (`webrtc/`, `stt/`, `tts/`, `wake.rs`), memory and SQLite (`db.rs`, `db_actor.rs`, `db/csr_graph.rs`), encryption (`crypto.rs`, `keystore.rs`), vision (`vision/`, `commands/vision.rs`), MCP tools (`mcp/`), governors (`governor.rs`). Builds the standalone binary `liva-native-core`.|",
+     "|`crates/liva-core-types`|2021|Shared types: `CommandPrincipal`, security and session errors, tool descriptors with `schemars` JSON schemas.|",
+     "|`crates/liva-storage`|2024|SQLite connection PRAGMAs (`pragmas.rs`), static `sqlite-vec` registration (`sqlite_vec.rs`), and the in-memory `FactTrie` used by active recall.|",
+     "|`crates/liva-llm`|2021|`LlmActor`: a bounded Tokio channel with three priority levels and cancellation through an atomic flag.|",
+     "|`crates/liva-tools`|2021|Diagnostic CLI `liva-tools` with the subcommands `probe`, `bench`, `doctor` and `eval`.|",
+     "|`crates/liva-cua`|2021|Desktop automation: Win32 input injection, DPI-aware coordinates, UIPI and policy checks, a polling thread for the Escape kill switch, and an audit table in SQLite.|",
+     "|`crates/liva-body-link`|2024|Body Link v1 protocol for the cup: frame codec, messages, TLS 1.3 and SPAKE2 pairing. No `unsafe`.|",
+     "|`crates/liva-body-sim`|2024|Cup simulator binary `liva-sim`, built on `liva-body-link`.|",
+     "|`crates/liva-cup-bridge`|2024|Bridge daemon on the Raspberry Pi cup: pinned mTLS link to the core, SPAKE2 pairing, and the loopback web bundle and WebSocket on port 9444.|"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    98,
+    68,
+    83
+   ],
+   [
+    "replace",
+    98,
+    114,
+    83,
+    84,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    117,
+    84,
+    87
+   ],
+   [
+    "delete",
+    117,
+    119,
+    87,
+    87
+   ],
+   [
+    "equal",
+    119,
+    129,
+    87,
+    97
+   ],
+   [
+    "delete",
+    129,
+    131,
+    97,
+    97
+   ],
+   [
+    "equal",
+    131,
+    143,
+    97,
+    109
+   ],
+   [
+    "delete",
+    143,
+    145,
+    109,
+    109
+   ],
+   [
+    "equal",
+    145,
+    151,
+    109,
+    115
+   ],
+   [
+    "replace",
+    151,
+    161,
+    115,
+    116,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    163,
+    116,
+    118
+   ],
+   [
+    "replace",
+    163,
+    164,
+    118,
+    119,
+    [
+     "`data/liva-config.json` ships with `ai.localModelsDir` set to `E:\\AI_Models`. If you downloaded the chat model elsewhere (`npm run setup:models -- --llm-dir <path>`), set `ai.localModelsDir` to the same directory; the core reads the chat model location from that file. Details: models/README.md."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    174,
+    119,
+    129
+   ],
+   [
+    "delete",
+    174,
+    176,
+    129,
+    129
+   ],
+   [
+    "equal",
+    176,
+    184,
+    129,
+    137
+   ],
+   [
+    "replace",
+    184,
+    193,
+    137,
+    138,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    197,
+    138,
+    142
+   ],
+   [
+    "replace",
+    197,
+    198,
+    142,
+    143,
+    [
+     "|Variable|Effect|"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    199,
+    143,
+    144
+   ],
+   [
+    "replace",
+    199,
+    204,
+    144,
+    149,
+    [
+     "|`LIVA_LLM_THREADS`|CPU threads for llama.cpp. Default: half the logical CPUs, clamped to 4–8.|",
+     "|`LIVA_LLM_WARMUP=0`|Skip prefilling the persona prompt after a model load.|",
+     "|`LIVA_DB_PATH`|Location of the SQLite database.|",
+     "|`LIVA_ENCRYPTION_KEY`|Recovery or override key. Required on platforms without the DPAPI keystore.|",
+     "|`LIVA_OPENAI_PORT`|Enables the OpenAI-compatible HTTP API on this port. The API starts only if `LIVA_OPENAI_TOKEN` is also set to at least 32 characters.|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    205,
+    149,
+    150
+   ],
+   [
+    "replace",
+    205,
+    208,
+    150,
+    151,
+    [
+     "The full list is in docs/03-phat-trien-van-hanh/01-cau-hinh-va-bien-moi-truong.md. When a document and the code disagree, the code is correct."
+    ]
+   ],
+   [
+    "equal",
+    208,
+    217,
+    151,
+    160
+   ],
+   [
+    "replace",
+    217,
+    227,
+    160,
+    161,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    240,
+    161,
+    174
+   ],
+   [
+    "delete",
+    240,
+    242,
+    174,
+    174
+   ],
+   [
+    "equal",
+    242,
+    251,
+    174,
+    183
+   ],
+   [
+    "delete",
+    251,
+    253,
+    183,
+    183
+   ],
+   [
+    "equal",
+    253,
+    261,
+    183,
+    191
+   ],
+   [
+    "delete",
+    261,
+    263,
+    191,
+    191
+   ],
+   [
+    "equal",
+    263,
+    265,
+    191,
+    193
+   ],
+   [
+    "replace",
+    265,
+    266,
+    193,
+    194,
+    [
+     "|Area|Location|"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    194,
+    195
+   ],
+   [
+    "replace",
+    267,
+    282,
+    195,
+    208,
+    [
+     "|Documentation index|`docs/README.md`|",
+     "|Architecture|`docs/01-kien-truc/`|",
+     "|Components (crates, `liva-ui`)|`docs/02-thanh-phan/`|",
+     "|Configuration and environment variables|`docs/03-phat-trien-van-hanh/01-cau-hinh-va-bien-moi-truong.md`|",
+     "|Models and resources|`docs/03-phat-trien-van-hanh/02-mo-hinh-ai-va-tai-nguyen.md`|",
+     "|Development and debugging|`docs/03-phat-trien-van-hanh/03-huong-dan-phat-trien-va-debug.md`|",
+     "|Testing and CI|`docs/03-phat-trien-van-hanh/04-kiem-thu-va-ci.md`|",
+     "|Backup and recovery|`docs/03-phat-trien-van-hanh/05-sao-luu-va-xu-ly-su-co.md`|",
+     "|Roadmap and open work|`docs/04-ke-hoach/01-lo-trinh.md`|",
+     "|Historical archive (frozen, not maintained)|`docs/99-luu-tru/README.md`|",
+     "|Obsidian vault (working notes; check against the code)|`teamwork_projects/obsidian_llm_wiki/vault/`|",
+     "|Security policy|`SECURITY.md`|",
+     "|Contributing|`CONTRIBUTING.md`|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    285,
+    208,
+    211
+   ],
+   [
+    "replace",
+    285,
+    289,
+    211,
+    213,
+    [
+     "- `tools/wakeword/` — wake-word training configuration and research probes.",
+     "- `models/` — where model files go and where each one comes from."
+    ]
+   ],
+   [
+    "equal",
+    289,
+    292,
+    213,
+    216
+   ],
+   [
+    "replace",
+    292,
+    304,
+    216,
+    224,
+    [
+     " Widget window",
+     " 3D avatar",
+     "",
+     " Memory view in the dashboard",
+     " Avatar gallery",
+     "",
+     " Skills view",
+     " Task view"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    307,
+    224,
+    227
+   ],
+   [
+    "delete",
+    307,
+    309,
+    227,
+    227
+   ],
+   [
+    "equal",
+    309,
+    311,
+    227,
+    229
+   ],
+   [
+    "replace",
+    311,
+    313,
+    229,
+    231,
+    [
+     "**Nguyen Anh Duong** ",
+     "Software Engineering Student, **FPT University Hanoi** "
+    ]
+   ],
+   [
+    "equal",
+    313,
+    317,
+    231,
+    235
+   ],
+   [
+    "replace",
+    317,
+    318,
+    235,
+    236,
+    [
+     "- **Source code and documentation**: All original source code and documentation in this repository are dual-licensed under the MIT License or the Apache License, Version 2.0, at your option (see summary in `LICENSE`). You may use, modify, and redistribute the source code and documentation under either license."
+    ]
+   ],
+   [
+    "equal",
+    318,
+    319,
+    236,
+    237
+   ],
+   [
+    "replace",
+    319,
+    324,
+    237,
+    240,
+    [
+     " - **Third-party models and assets**: Model weights, voices, avatars, runtimes, and datasets (GGUF, ONNX, VRM, Piper, VieNeu-TTS, etc.) are **not** covered by LIVA's MIT or Apache-2.0 licenses and remain under the license terms of their respective publishers. Weights are downloaded separately (see `models/README.md`). Third-party assets stored in this repository — such as the Live2D runtime (`liva-ui/public/assets/live2d.min.js`), the `pio` Live2D model (`liva-ui/public/assets/models/pio/`), and MediaPipe face landmarker assets — keep the terms of their publishers.",
+     " - **Models trained on Non-Commercial (NC) data**: Wake-word models trained using Non-Commercial datasets — specifically ACAV100M features (`CC-BY-NC-SA`), including `wake_liva_en_v3` and C28 wake-word models — are **excluded** from the MIT and Apache-2.0 licenses and **must not be redistributed publicly** (personal, non-commercial local use only; `url: null` — see the `manual` notes of the wake-word entries in `data/models-manifest.json`).",
+     "- **Contributions**: Forks and Pull Requests are welcome. See `CONTRIBUTING.md`."
+    ]
+   ],
+   [
+    "equal",
+    324,
+    326,
+    240,
+    242
+   ],
+   [
+    "replace",
+    326,
+    336,
+    242,
+    243,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "90f69beb64d3+2": {
+  "fn": "nickname21kmr/emaki",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "图片默认不上传，识别模型在本机跑。实验性的 AI 助手默认关闭；开启后，对话和助手查看的图片会发给你选的模型服务，查出处时经你同意可能上传到搜图网站，见 AI 助手。"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "> **English**: Emaki is a local-first anime illustration organizer for Windows. It recognizes characters with a local tagging model (PixAI / WD14, GPU via DirectML), groups your images by character and series, separates comics, screenshots and photos, and finds duplicate or visually similar images. Nothing is uploaded unless you turn on the experimental AI assistant. The UI is in Chinese; a portable build is available on the Releases page."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "角色页"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    16,
+    10,
+    16,
+    [
+     "|||",
+     "|---|---|",
+     "|首页 首页，导入进度和统计|角色页 单个角色|",
+     "|作品 按作品看|Fate 系列 一部作品下的全部角色|",
+     "|图库 图库|未识别 没认出来的图，按数字键归类|",
+     "|合集 本子、画集按页读|设置 识别设置|"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     " 以上是一个 8.4 万张图的真实图库。想先看看界面、又不想导入自己的图，可以用 `npm run dev:demo` 打开演示数据：跑的是同一套程序，数据是生成的约 9,000 张示例（图片是色块占位），放在 `data/demo/`，每次启动重建，不会读写你电脑上的图片文件夹。 "
+    ]
+   ],
+   [
+    "equal",
+    18,
+    37,
+    18,
+    37
+   ],
+   [
+    "replace",
+    37,
+    38,
+    37,
+    38,
+    [
+     "- **AI 助手**（实验，默认关）：在「设置 → AI 助手」打开，用 Codex、Pi 或 DSH 帮你找图、查角色和来源、整理图库。开启后，对话、查询结果（文件路径、标签、分级等）和助手查看的图片会发给你选的模型服务；查出处时，经你同意可能把图片上传到 Yandex、SauceNAO 等搜图网站。助手只改 Emaki 里的整理信息，移动和删除图片仍由你在页面上操作；选「完全访问」时它运行命令不再逐次询问。详见 docs/ai-assistant.md。"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    41,
+    38,
+    41
+   ],
+   [
+    "replace",
+    41,
+    47,
+    41,
+    47,
+    [
+     "||要求|说明|",
+     "|---|---|---|",
+     "|系统|Windows 10 / 11|目前只在 Windows 11 上测过|",
+     "|Node.js|22 或更新，推荐 24||",
+     "|显卡|推荐有独立显卡|实测 RTX 3070 Laptop（8 GB 显存）：默认模型约 **0.5 秒一张**，1 万张大约 1.5 小时。N 卡、A 卡、Intel 显卡都走 DirectML，不用装 CUDA。DirectML 用不了时会自动改用 WebGPU（慢一倍多），再不行才用 CPU，能跑但很慢，大约十几秒一张|",
+     "|硬盘|模型约 2.2 GB，另加缩略图和数据库|参考：8.4 万张图的缩略图 4.4 GB、数据库 240 MB。都放在项目目录的 `data/` 里，建议装在非系统盘|"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    54,
+    47,
+    54
+   ],
+   [
+    "replace",
+    54,
+    55,
+    54,
+    55,
+    [
+     "1. 到 Releases 下载 `Emaki-x.x.x-win-x64.zip`（约 100 MB）。"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    81,
+    55,
+    81
+   ],
+   [
+    "replace",
+    81,
+    82,
+    81,
+    82,
+    [
+     "从装 Node.js 开始的详细步骤（带截图）见 docs/DEPLOY.md。"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    91,
+    82,
+    91
+   ],
+   [
+    "replace",
+    91,
+    97,
+    91,
+    92,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    101,
+    92,
+    96
+   ],
+   [
+    "replace",
+    101,
+    105,
+    96,
+    100,
+    [
+     "|模型|大小|用在哪|",
+     "|---|---|---|",
+     "|PixAI Tagger v1.0 fp16|0.98 GB|默认。能认 8,300 多个角色，数据到 2026 年 5 月，鸣潮、绝区零、星铁 3.x 这些新角色都认得|",
+     "|WD EVA02-Large v3|1.26 GB|2024 年 3 月以前的旧图用它，对老图更稳|"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    133,
+    100,
+    128
+   ],
+   [
+    "replace",
+    133,
+    134,
+    128,
+    129,
+    [
+     "下载的是 0.1.0 免安装版、里面没有 `tools` 的话，到 Releases 下载 `Emaki-gpu-fix.zip`，解压到 Emaki 文件夹里（解压后是 `Emaki\\tools\\...`）再双击。"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    141,
+    129,
+    136
+   ],
+   [
+    "replace",
+    141,
+    148,
+    136,
+    143,
+    [
+     "|内容|位置|",
+     "|---|---|",
+     "|数据库（你做的所有整理）|`data/emaki.sqlite`|",
+     "|缩略图|`data/thumbs/`|",
+     "|模型|`data/models/`|",
+     "|姿势封面（自己放的，可选）|`pose-covers/`|",
+     "|你的图片|原来在哪还在哪。只有你自己点「移动到文件夹」时才会移动|"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    143,
+    144
+   ],
+   [
+    "replace",
+    149,
+    150,
+    144,
+    145,
+    [
+     "`data/` 不会被提交到 Git。备份的话复制 `data/emaki.sqlite` 就行，缩略图和模型都能重新生成、重新下载。想换位置可以在 `.env` 里改 `EMAKI_DATA_DIR`，其他配置见 .env.example。"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    153,
+    145,
+    148
+   ],
+   [
+    "replace",
+    153,
+    154,
+    148,
+    149,
+    [
+     "手机、平板（安卓 10 以上）用 Emaki App 看电脑上的图库，图片、数据库和识别都留在电脑上，手机只是另一个窗口。设计和细节见 docs/mobile.md。"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    156,
+    149,
+    151
+   ],
+   [
+    "replace",
+    156,
+    157,
+    151,
+    152,
+    [
+     "2. 手机上装 App：到 Releases 下载 `emaki-<版本>.apk`，点开安装（要允许「安装未知应用」）。"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    152,
+    153
+   ],
+   [
+    "replace",
+    158,
+    159,
+    153,
+    154,
+    [
+     " 搜不到电脑时（访客 Wi-Fi、路由器隔离）用电脑上的「用二维码添加」扫一下。"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    154,
+    155
+   ],
+   [
+    "replace",
+    160,
+    161,
+    155,
+    156,
+    [
+     " 电脑上在「手机访问」里能看到每台设备、改权限、看传上来的批次、撤销一批，也能改同步的相册和放到哪。"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    177,
+    156,
+    172
+   ],
+   [
+    "replace",
+    177,
+    178,
+    172,
+    173,
+    [
+     "仓库里带了一个给 Claude Code 用的技能（`.claude/skills/taste-profile/`）。在仓库目录里打开 Claude Code，说「分析我的收图喜好」，它会读你的图库，生成一份报告：喜欢的发色、角色性格、镜头、口味怎么变，以及和 Danbooru 同时期、中文圈画师、同几部作品比起来多了什么少了什么。"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    183,
+    173,
+    178
+   ],
+   [
+    "replace",
+    183,
+    184,
+    178,
+    179,
+    [
+     "做法和每一步的命令见 SKILL.md。"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    206,
+    179,
+    201
+   ],
+   [
+    "replace",
+    206,
+    207,
+    201,
+    202,
+    [
+     "前端是 React + Vite + Tailwind，后端是 Node.js + Fastify + SQLite，识别用 onnxruntime-node。架构和各页面的设计说明在 docs/ARCHITECTURE.md 和 docs/FRONTEND.md，开发任务清单在 docs/TASKS.md。开发约定（先看哪里、怎么写、怎么提交）见 CONTRIBUTING.md。"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "4e7908dc6f85+2": {
+  "fn": "Subham-Maity/chronobase",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "ChronoBase Logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    7,
+    1,
+    5
+   ],
+   [
+    "replace",
+    7,
+    8,
+    5,
+    6,
+    [
+     "## Guide with Steps"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    6,
+    7
+   ],
+   [
+    "replace",
+    9,
+    11,
+    7,
+    8,
+    [
+     "ChronoBase Architecture"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    14,
+    8,
+    11
+   ],
+   [
+    "replace",
+    14,
+    18,
+    11,
+    12,
+    [
+     "**ChronoBase** is the pure-Rust native desktop successor to **ChronoBase v1 (Original Node.js Version)**. "
+    ]
+   ],
+   [
+    "equal",
+    18,
+    20,
+    12,
+    14
+   ],
+   [
+    "replace",
+    20,
+    26,
+    14,
+    20,
+    [
+     "Release",
+     "CI",
+     "License: MIT",
+     "Built with Rust",
+     "Platforms",
+     "100% Local"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    20,
+    21
+   ],
+   [
+    "replace",
+    27,
+    35,
+    21,
+    29,
+    [
+     "**Download** ·",
+     "**Step-by-Step Guide** ·",
+     "**All Features** ·",
+     "**Features & Security** ·",
+     "**VPS Pull & Migration** ·",
+     "**Installation** ·",
+     "**Headless, Agent & CLI** ·",
+     "**Roadmap**"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    29,
+    30
+   ],
+   [
+    "replace",
+    36,
+    43,
+    30,
+    31,
+    [
+     "**Created by Subham-Maity · ChronoBase v1 (d695de05) · Instagram**"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    31,
+    34
+   ],
+   [
+    "replace",
+    46,
+    47,
+    34,
+    35,
+    [
+     "|#|Feature|What It Is|Why Use It|"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    35,
+    36
+   ],
+   [
+    "replace",
+    48,
+    78,
+    36,
+    66,
+    [
+     "|1|**5 Database Engines**|Backs up **PostgreSQL, MongoDB, MySQL/MariaDB, SQLite, and Redis**.|Protect all your app databases and caches from one simple desktop app.|",
+     "|2|**One-Click & Group Backups**|Click **Back up all**, **Back up group**, or back up one DB at a time.|Take instant safety copies before updates, deployments, or risky changes.|",
+     "|3|**Organized History & Folder Reveal**|Groups every backup by **Project Group** and **Date** with a **Folder** button.|Never hunt through folders; click one icon to open the exact backup file.|",
+     "|4|**Safe One-Click Restore**|Restores a backup back into the **Same DB** (with automatic safety backup + typed name confirmation) or a **Different DB**.|Recover from accidental deletes without risking a blind overwrite.|",
+     "|5|**Partial Table / Collection Restore**|Restore only specific tables or collections instead of the entire database.|Fix one broken table in minutes without wiping the rest of your data.|",
+     "|6|**DB-to-DB One-Click Migration**|Copy any database directly into another (e.g., server → local laptop) with version checks.|Clone production data to your laptop or move between servers effortlessly.|",
+     "|7|**Encrypted VPS Pull Bridge**|Runs a tiny agent on your VPS (`--agent`) so your laptop can pull backups securely without opening database ports.|Back up private server databases safely; the temporary VPS file is auto-deleted after download.|",
+     "|8|**Automatic Cron Schedules & Run Now**|Set daily/hourly/weekly/monthly schedules with an instant **Run** button and missed-run catch-up.|Set it once and never forget a backup again, even if your PC was asleep.|",
+     "|9|**System Tray & Auto-Start**|Toggle **Run in background** and **Run on OS startup** from the sidebar, or install as a native OS service.|Keeps your scheduled backups running silently even when you close the window.|",
+     "|10|**Automatic Retention & GFS Rules**|Automatically cleans up old backups by count, age, or calendar buckets (hourly/daily/weekly/monthly/yearly).|Saves disk space automatically while **always keeping your newest healthy backup**.|",
+     "|11|**Legal Hold (Pinning)**|Click **Pin** on any important backup (tax year, audit, pre-launch).|Guarantees auto-cleanup and accidental deletes can never erase that snapshot.|",
+     "|12|**Forensic Freeze (\"I'm Hacked\")**|One-click emergency button in **Danger Zone** (`chronobase freeze`).|Immediately snapshots all databases, locks all deletions, and preserves evidence.|",
+     "|13|**Encryption at Rest (`CBENC1`)**|Encrypts your backup files using strong `XChaCha20-Poly1305` encryption + optional gzip compression.|Even if someone steals your hard drive or cloud bucket, they cannot read your data.|",
+     "|14|**OS Keyring & Split Recovery Key**|Stores your master key in Windows Credential Manager / macOS Keychain / Linux secret-tool, with 2-of-2 split recovery key support.|No plain-text master keys lying around, and you can split emergency recovery across two people.|",
+     "|15|**Tamper-Proof Manifests & Bit-Rot Scrubber**|Saves a SHA-256 fingerprint for every backup and checks all files on demand (**Scrub Checksums** / `chronobase scrub`).|Proves your backup files haven't silently corrupted on disk over time.|",
+     "|16|**PostgreSQL Formats & Cluster Globals**|Supports Plain SQL, Custom (`-Fc`), and Directory (`-Fd`) formats plus `pg_dumpall --globals-only` and `pg_basebackup`.|Faster parallel backups/restores and automatic verification with `pg_restore --list`.|",
+     "|17|**Offsite S3 Storage & Object Lock**|Automatically uploads backups to **AWS S3, Cloudflare R2, Backblaze B2, or MinIO** with optional Object Lock.|Protects against laptop theft, fire, or ransomware (even keys cannot delete locked objects).|",
+     "|18|**Failure Alerts & Heartbeat Switch**|Sends instant failure alerts to **Slack, Discord, Telegram, or Webhooks**, plus dead-man's switch pings and quiet hours.|Know immediately if a backup fails, or if your backup machine went silent.|",
+     "|19|**Anomaly & Schema Drift Detection**|Warns and pauses pruning if a backup suddenly shrinks by >50%, and detects added/removed tables between runs.|Catches accidental mass deletes or unexpected database changes before old backups are pruned.|",
+     "|20|**Automated Restore Drills**|`chronobase drill` restores a backup into a scratch DB, runs your sanity checks, and measures recovery time (RTO).|Proves your backups actually restore cleanly instead of assuming they work.|",
+     "|21|**Test Connection, Pooler & TLS Checks**|**Test connection** button checks reachability, warns about PgBouncer/Supavisor poolers, and supports strict TLS CA certs.|Catches wrong passwords or misconfigured poolers before you rely on a schedule.|",
+     "|22|**Least-Privilege User Generator**|One-click **Least-privilege SQL** script generator inside the Connection modal.|Creates a safe read-only backup user instead of using your root/admin password.|",
+     "|23|**SSH Bastion Tunnels & Read Replicas**|Route dumps through an SSH jump host or a read-replica URL while keeping primary URLs for restores.|Safely back up private cloud databases with zero load on your live primary server.|",
+     "|24|**PII Masking for Staging Clones**|Deterministic masking helpers for emails, phones, and sensitive IDs.|Share realistic staging data with developers without leaking real customer info.|",
+     "|25|**Masked Credentials Everywhere**|All connection URLs, IPs, endpoints, pairing keys, and tokens are hidden (`••••••`) in tables and forms.|Safe to share screenshots or screen-share without leaking database passwords or server IPs.|",
+     "|26|**Per-Run Logs & `chronobase doctor`**|Saves full run logs per backup (**Log** button) and runs full system health checks (`chronobase doctor`).|Quickly diagnose missing tools, low disk space, or permission issues.|",
+     "|27|**In-App Releases & One-Click Updater**|Dedicated **Releases** tab + bottom update banner that downloads, verifies SHA-256, and launches the installer cleanly.|Stay on the latest version in one click without hunting through GitHub.|",
+     "|28|**Config Export & `.env` Importer**|Export password-free setup JSON (`config export`) or auto-import URLs from `.env` (`config import-env`).|Onboard new projects in seconds and share setups safely with your team.|",
+     "|29|**Tamper-Evident Audit Log & Compliance**|Hash-chained `logs/audit.jsonl` (`audit-verify`) and one-click JSON/CSV compliance reports (`chronobase compliance`).|Gives auditors cryptographic proof of backups, encryption, and retention.|",
+     "|30|**Headless Web Console, REST API & `/metrics`**|`chronobase --web` serves a lightweight dark status UI, Bearer-token RBAC REST API, and Prometheus `/metrics`.|Monitor and trigger backups on headless Linux/Docker servers with zero Node.js overhead.|"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    66,
+    67
+   ],
+   [
+    "replace",
+    79,
+    80,
+    67,
+    68,
+    [
+     "## At a Glance"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    81,
+    68,
+    69
+   ],
+   [
+    "replace",
+    81,
+    82,
+    69,
+    78,
+    [
+     "|||",
+     "|---|---|",
+     "|**Zero Cloud, Zero Telemetry**|All connection URLs, `.sql` dumps, MongoDB BSON directories, VPS peer keys, and schedules stay 100% under your control.|",
+     "|**Strata Stone-Glass Native UI**|Built with **Slint 1.19** (`Geist` & `Geist Mono`), expandable **Dashboard Breakdown**, virtualized `Group · Date` history with **Folder Reveal**, in-app **Releases & One-Click Updater**, and per-tab **`(i)` Setup Guides**.|",
+     "|**Hardened Against Leaks & Traversal**|Passwords never enter `argv` or logs; optional `XChaCha20-Poly1305` encryption-at-rest (`CBENC1`) + OS keyring + SHA-256 `.manifest.json` verification; VPS transfers use mutual HMAC-SHA256 + `ChaCha20-Poly1305` + SHA-256 checksums.|",
+     "|**Unified Connections, Formats & Migration**|Group Direct DBs & VPS Peers together; choose PostgreSQL `Plain SQL`, `Custom (-Fc)`, or `Directory (-Fd)` + cluster globals; test URLs & generate least-privilege SQL; migrate **`VPS -> Local DB`** or **`DB -> DB`** in one click.|",
+     "|**Offsite S3, Alerts, Retention & Service**|Upload snapshots to S3-compatible buckets (AWS/R2/B2/MinIO), send Webhook/Slack/Discord/Telegram failure alerts + heartbeat pings, run **Automatic Retention**, and install the native OS headless service.|",
+     "|**Drop-In `v1` Migration**|Existing ChronoBase v1 (`d695de05`) `chronobase-data.json` files load directly and re-base stale paths.|",
+     "|**GUI, Headless, Agent & CLI**|Run the desktop app interactively, `--headless` scheduler daemon, `--agent` VPS listener, or scriptable `backup`, `list`, `pull` commands.|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    78,
+    79
+   ],
+   [
+    "replace",
+    83,
+    96,
+    79,
+    80,
+    [
+     "## Architecture"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    101,
+    80,
+    85
+   ],
+   [
+    "replace",
+    101,
+    132,
+    85,
+    86,
+    [
+     "…（31 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    136,
+    86,
+    90
+   ],
+   [
+    "replace",
+    136,
+    137,
+    90,
+    91,
+    [
+     "|Crate|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    91,
+    92
+   ],
+   [
+    "replace",
+    138,
+    140,
+    92,
+    94,
+    [
+     "|`crates/core`|Pure, UI-free domain crate (`chronobase-core`): typed `thiserror` errors, `Secret` redaction & URL masking, safe slugification, atomic `JsonStore` with `fs4` lock & `v1` path re-basing, cached OS tool discovery, `CommandRunner` trait (mocked via `mockall` in unit tests), backup/restore/wipe engine, `bridge` (VPS Pull Agent/Client, mutual HMAC + `ChaCha20-Poly1305` + SHA-256 verification + one-click DB-to-DB migration), single-task `ScheduleRunner`, and Danger Zone verification.|",
+     "|`crates/app`|Native composition root (`chronobase`): hand-parsed CLI, `--headless` scheduler & `--agent` VPS server signal handlers, `AppState` wiring, dedicated background Tokio thread, Slint `MainWindow` callbacks & per-tab `(i)` setup guides, bundled `Geist` / `Geist Mono` fonts, and Windows `.ico` embedding.|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    94,
+    95
+   ],
+   [
+    "replace",
+    141,
+    144,
+    95,
+    96,
+    [
+     "## Features and Security Engine"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    147,
+    96,
+    99
+   ],
+   [
+    "replace",
+    147,
+    151,
+    99,
+    103,
+    [
+     " - Splits credentials using `url::Url`: passes password via `PGPASSWORD` env var and password-free URI in `argv`.",
+     " - Dumps with `--clean --if-exists --no-owner -f <GroupSlug>/<NameSlug>_YYYYMMDD_HHMMSS.sql`.",
+     " - Restores with `psql -v ON_ERROR_STOP=1 --single-transaction -f <file>` to either the original database or a different target URL.",
+     " - Wipes `public` schema safely on confirmation (`60s` timeout)."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    152,
+    103,
+    104
+   ],
+   [
+    "replace",
+    152,
+    155,
+    104,
+    107,
+    [
+     " - Writes a temporary `0600` YAML config (`--config=<tmp.yaml>`) for `mongodump` / `mongorestore` (falling back to `--uri` only if the installed binary rejects `--config`) and a `0600` temporary JS script (`--file`) for `mongosh` wipe, deleted immediately via RAII `Drop` guard.",
+     " - Same-database restores pass `--drop` so collections cleanly match the snapshot.",
+     " - Supports `mongodb://` and MongoDB Atlas `mongodb+srv://` URIs natively."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    107,
+    108
+   ],
+   [
+    "replace",
+    156,
+    159,
+    108,
+    111,
+    [
+     " - Subprocess stderr is capped at 8 KB; timeouts are enforced (`600s` backup/restore, `60s` wipe, `5s` probe).",
+     " - Failed backups record `error_msg` in `chronobase-data.json` and surface it in a dedicated detail strip on the **Backups** page.",
+     " - Failed history entries are pruned first past 500 entries; successful snapshots are never silently evicted (only removed manually or by retention)."
+    ]
+   ],
+   [
+    "equal",
+    159,
+    162,
+    111,
+    114
+   ],
+   [
+    "replace",
+    162,
+    163,
+    114,
+    115,
+    [
+     "|Renderer Feature|Release Binary Size|Window Visible (Startup)|Idle RSS|Verification|"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    164,
+    115,
+    116
+   ],
+   [
+    "replace",
+    164,
+    166,
+    116,
+    118,
+    [
+     "|`default` (`renderer-femtovg`)|**10.75 MB** (`11,270,656` B)|**139 ms**|**144.97 MB** *(includes OpenGL driver working set)*|Measured locally|",
+     "|`software` (`--no-default-features --features software`)|**10.71 MB** (`11,230,720` B)|**438 ms**|**42.16 MB**|Measured locally|"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    167,
+    118,
+    119
+   ],
+   [
+    "replace",
+    167,
+    170,
+    119,
+    120,
+    [
+     "## VPS Pull Bridge and DB-to-DB Migration"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    178,
+    120,
+    128
+   ],
+   [
+    "replace",
+    178,
+    181,
+    128,
+    131,
+    [
+     " - Server sends `ServerHello(server_nonce)`.",
+     " - Client replies with `ClientAuth(client_nonce, timestamp, HMAC(master_key, \"CBV1-CLIENT-AUTH\" || server_nonce || client_nonce || ts))`.",
+     " - Server validates timestamp skew (`+/-60s`), rejects replayed nonces (`ReplayGuard`), verifies HMAC in constant time, and proves identity back with `ServerAuth(HMAC(master_key, \"CBV1-SERVER-AUTH\" || client_nonce || server_nonce))`."
+    ]
+   ],
+   [
+    "equal",
+    181,
+    184,
+    131,
+    134
+   ],
+   [
+    "replace",
+    184,
+    187,
+    134,
+    137,
+    [
+     " - The VPS dumps into an isolated temporary `.cb_vps_stage_*` directory, hashes all payload bytes (`SHA-256`), and streams chunks.",
+     " - Only after the client verifies the exact `SHA-256` digest does it send `AckDelete`; the VPS agent wipes `.cb_vps_stage_*` immediately AND via an **RAII `Drop` guard** even on disconnects or timeouts.",
+     " - Client validates every streamed path through `safe_rel_path` (blocking `..` traversal or absolute paths)."
+    ]
+   ],
+   [
+    "equal",
+    187,
+    213,
+    137,
+    163
+   ],
+   [
+    "replace",
+    213,
+    214,
+    163,
+    164,
+    [
+     "## Installation"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    164,
+    165
+   ],
+   [
+    "replace",
+    215,
+    218,
+    165,
+    166,
+    [
+     "Download prebuilt installers and portable archives from the Releases page. Every release ships `SHA256SUMS.txt`."
+    ]
+   ],
+   [
+    "equal",
+    218,
+    221,
+    166,
+    169
+   ],
+   [
+    "replace",
+    221,
+    222,
+    169,
+    170,
+    [
+     "|Platform|Target|Release Installers & Archives|Status & Notes|"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    223,
+    170,
+    171
+   ],
+   [
+    "replace",
+    223,
+    227,
+    171,
+    175,
+    [
+     "|**Windows 10 / 11 (x64)**|`x86_64-pc-windows-msvc`|`ChronoBase-windows-x64-setup.exe` (NSIS), `ChronoBase-windows-x64.msi` (MSI), `ChronoBase-windows-x64-portable.zip`|Built & verified in CI; Start Menu + Desktop shortcuts in `.exe` / `.msi`|",
+     "|**Linux (x86_64, X11 & Wayland)**|`x86_64-unknown-linux-gnu`|`ChronoBase-linux-x86_64.tar.gz`, `ChronoBase-linux-x86_64.deb`|Tested in CI; `software` feature runs without GPU|",
+     "|**macOS (Apple Silicon)**|`aarch64-apple-darwin`|`ChronoBase-macos-arm64.dmg`, `ChronoBase-macos-arm64.app.tar.gz`|Native `arm64` build tested in CI|",
+     "|**macOS (Intel)**|`x86_64-apple-darwin`|`ChronoBase-macos-x64.dmg`, `ChronoBase-macos-x64.app.tar.gz`|Cross-compiled in release CI (build-only, not tested on Intel hardware)|"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    232,
+    175,
+    180
+   ],
+   [
+    "replace",
+    232,
+    234,
+    180,
+    181,
+    [
+     " PostgreSQL (<code>pg_dump</code> &amp; <code>psql</code>) "
+    ]
+   ],
+   [
+    "equal",
+    234,
+    235,
+    181,
+    182
+   ],
+   [
+    "replace",
+    235,
+    236,
+    182,
+    183,
+    [
+     "- **Windows:** Install from postgresql.org/download/windows (Command Line Tools). ChronoBase scans `PATH` and `C:\\Program Files\\PostgreSQL\\*\\bin`."
+    ]
+   ],
+   [
+    "equal",
+    236,
+    239,
+    183,
+    186
+   ],
+   [
+    "replace",
+    239,
+    240,
+    186,
+    187,
+    [
+     " MongoDB (<code>mongodump</code>, <code>mongorestore</code>, <code>mongosh</code>) "
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    187,
+    188
+   ],
+   [
+    "replace",
+    241,
+    245,
+    188,
+    189,
+    [
+     "- **Windows:** Install Database Tools MSI from mongodb.com/try/download/database-tools. ChronoBase scans `PATH` and `C:\\Program Files\\MongoDB\\Tools\\*\\bin`."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    248,
+    189,
+    192
+   ],
+   [
+    "replace",
+    248,
+    253,
+    192,
+    193,
+    [
+     "## Headless Daemon and CLI Reference"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    260,
+    193,
+    200
+   ],
+   [
+    "replace",
+    260,
+    291,
+    200,
+    201,
+    [
+     "…（31 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    295,
+    201,
+    205
+   ],
+   [
+    "replace",
+    295,
+    297,
+    205,
+    206,
+    [
+     " Windows: Startup folder or Task Scheduler "
+    ]
+   ],
+   [
+    "equal",
+    297,
+    301,
+    206,
+    210
+   ],
+   [
+    "replace",
+    301,
+    305,
+    210,
+    211,
+    [
+     " macOS: <code>launchd</code> "
+    ]
+   ],
+   [
+    "equal",
+    305,
+    312,
+    211,
+    218
+   ],
+   [
+    "replace",
+    312,
+    324,
+    218,
+    219,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    324,
+    328,
+    219,
+    223
+   ],
+   [
+    "replace",
+    328,
+    332,
+    223,
+    224,
+    [
+     " Linux: <code>systemd</code> user service "
+    ]
+   ],
+   [
+    "equal",
+    332,
+    339,
+    224,
+    231
+   ],
+   [
+    "replace",
+    339,
+    348,
+    231,
+    232,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    348,
+    352,
+    232,
+    236
+   ],
+   [
+    "replace",
+    352,
+    357,
+    236,
+    237,
+    [
+     "## Data Location & Project Structure"
+    ]
+   ],
+   [
+    "equal",
+    357,
+    367,
+    237,
+    247
+   ],
+   [
+    "replace",
+    367,
+    373,
+    247,
+    248,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    373,
+    381,
+    248,
+    256
+   ],
+   [
+    "replace",
+    381,
+    391,
+    256,
+    257,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    391,
+    393,
+    257,
+    259
+   ],
+   [
+    "replace",
+    393,
+    396,
+    259,
+    260,
+    [
+     "## Building from Source"
+    ]
+   ],
+   [
+    "equal",
+    396,
+    412,
+    260,
+    276
+   ],
+   [
+    "replace",
+    412,
+    419,
+    276,
+    277,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    419,
+    421,
+    277,
+    279
+   ],
+   [
+    "replace",
+    421,
+    422,
+    279,
+    280,
+    [
+     "## CI and Automated Releases"
+    ]
+   ],
+   [
+    "equal",
+    422,
+    423,
+    280,
+    281
+   ],
+   [
+    "replace",
+    423,
+    424,
+    281,
+    283,
+    [
+     "- **Continuous Integration (`.github/workflows/ci.yml`):** Runs `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, and `cargo test --workspace` on every push and PR across **Windows (`windows-latest`)**, **Linux (`ubuntu-22.04`)**, and **macOS (`macos-latest`)**, plus a dedicated Linux job checking the `--no-default-features --features software` build.",
+     "- **Automated Releases (`.github/workflows/release.yml`):** Triggered by pushing a `v*` tag (`git tag v0.1.0 && git push origin v0.1.0`) or manually via `workflow_dispatch`. Builds all 4 targets via `scripts/`, generates `SHA256SUMS.txt`, extracts release notes from `CHANGELOG.md`, and publishes the GitHub Release."
+    ]
+   ],
+   [
+    "equal",
+    424,
+    425,
+    283,
+    284
+   ],
+   [
+    "replace",
+    425,
+    431,
+    284,
+    285,
+    [
+     "## Troubleshooting"
+    ]
+   ],
+   [
+    "equal",
+    431,
+    436,
+    285,
+    290
+   ],
+   [
+    "replace",
+    436,
+    438,
+    290,
+    292,
+    [
+     " - PostgreSQL: `postgresql://username:password@host:5432/database_name`",
+     " - MongoDB: `mongodb://username:password@host:27017/database_name` or `mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/database_name`"
+    ]
+   ],
+   [
+    "equal",
+    438,
+    439,
+    292,
+    293
+   ],
+   [
+    "replace",
+    439,
+    442,
+    293,
+    294,
+    [
+     "## Author & Contributing"
+    ]
+   ],
+   [
+    "equal",
+    442,
+    444,
+    294,
+    296
+   ],
+   [
+    "replace",
+    444,
+    447,
+    296,
+    299,
+    [
+     "- **GitHub:** github.com/Subham-Maity",
+     "- **Instagram:** @subham_xam",
+     "- **Original v1:** ChronoBase v1 (Original Node.js Version, `d695de05d8e5966a39b9e0b37e612e182ab9eb48`)"
+    ]
+   ],
+   [
+    "equal",
+    447,
+    448,
+    299,
+    300
+   ],
+   [
+    "replace",
+    448,
+    449,
+    300,
+    301,
+    [
+     "Contributions, bug reports, and PRs are welcome (see CONTRIBUTING.md, SECURITY.md, SPEC.md, and RUNBOOKS.md)."
+    ]
+   ],
+   [
+    "equal",
+    449,
+    450,
+    301,
+    302
+   ],
+   [
+    "replace",
+    450,
+    451,
+    302,
+    303,
+    [
+     "## License & Attribution"
+    ]
+   ],
+   [
+    "equal",
+    451,
+    452,
+    303,
+    304
+   ],
+   [
+    "replace",
+    452,
+    457,
+    304,
+    307,
+    [
+     "- ChronoBase is released under the MIT License.",
+     "- Built with **Slint** (triple-licensed under **Slint Royalty-Free Desktop, Mobile, and Web Applications License v2.0**, **GNU GPLv3**, and **Commercial License**).",
+     "- Bundled UI fonts: **Geist** and **Geist Mono** (SIL Open Font License 1.1)."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "913b6d2d5d78+2": {
+  "fn": "simtlix/simfinity.js",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Simfinity.js — Define once. Build beyond. GraphQL, MongoDB, PostgreSQL, and optional MCP."
+    ]
+   ],
+   [
+    "equal",
+    1,
+    6,
+    1,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Read the documentation website: start with the quick start, explore the guides, or consult the API reference. The website source is in `docs/`."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "With original schema families, trusted server code can add typed virtual outputs after startup. Each revision has its own executable schema and client descriptor while sharing the prepared models. Existing requests can finish on their original schema."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "For a complete application, run the Barber examples: independent MongoDB and PostgreSQL backends with one shared Next.js frontend, synthetic demo data, Docker setup, and a dedicated CI workflow. Both backends consume the released Simfinity packages from npm. Their shared HTTP matrix verifies filters, aggregates, scopes and nested mutations; see the API test commands and reference-integrity boundary."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    19,
+    11,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     "For builds and hosting, see the website maintainer guide. The website documents the current source; some older examples later in this README retain historical conventions."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "> **Documentation for both databases:** The public website now covers MongoDB and PostgreSQL, including shared APIs, relationships, generated FKs, scopes, and MCP. Both adapters are available on npm and released together. Follow the quick starts for installation, or download the runnable starters and verified release archives."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    25,
+    22,
+    25
+   ],
+   [
+    "replace",
+    25,
+    60,
+    25,
+    27,
+    [
+     "（目录 34 行略）",
+     " - [Scope for A"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    64,
+    27,
+    31
+   ],
+   [
+    "replace",
+    64,
+    102,
+    31,
+    32,
+    [
+     "（目录 38 行略）"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    110,
+    32,
+    40
+   ],
+   [
+    "replace",
+    110,
+    111,
+    40,
+    41,
+    [
+     "- **Automatic Index Creation**: Generates MongoDB indexes for ObjectId fields and single references, including leaves inside embedded objects and embedded arrays. The top-level `id` index is unused, since the record key is `_id`; `onModelCreated: (model) => model.schema.removeIndex({ id: 1 })` removes it from a `connect()` type. See the index reference"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    129,
+    41,
+    59
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

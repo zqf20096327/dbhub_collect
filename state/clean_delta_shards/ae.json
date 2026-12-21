@@ -44795,5 +44795,1564 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "03b9569787eb+2": {
+  "fn": "tsuru0805/chat-history-jump",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "English"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "更新记录"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    14,
+    5,
+    14
+   ],
+   [
+    "replace",
+    14,
+    21,
+    14,
+    15,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    25,
+    15,
+    19
+   ],
+   [
+    "replace",
+    25,
+    26,
+    19,
+    20,
+    [
+     "|目录|内容|"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    20,
+    21
+   ],
+   [
+    "replace",
+    27,
+    35,
+    21,
+    29,
+    [
+     "|`server/`|Python 参考后端(FastAPI + SQLite,零业务依赖)。最小 schema、读口(会话内 + 跨会话)、`visible_text` 可插拔钩子、演示库种子;测试覆盖坑单每一条 + 把契约文档里的示例值逐个钉死|",
+     "|`docs/api.md`|读口契约,逐字段|",
+     "|`docs/client-algorithm.md`|**客户端算法**,平台中立伪码:世代、安静期落位、跳转替换/翻页合并、防重入、保视口、日头。给没提供客户端的平台(Flutter / Compose / macOS…)照着落|",
+     "|`docs/pitfalls.md`|**坑单 23 条**:服务端 8 + 客户端 6 + 多会话 4 + 审查抓的 2 + 写参考客户端时抓的 3。借鉴前必读|",
+     "|`clients/web/`|Vite + React + TypeScript,PWA(可加主屏,壳离线)|",
+     "|`clients/expo/`|Expo / React Native,`FlatList`|",
+     "|`clients/swiftui/`|SwiftUI,iOS 17+,`ScrollViewReader` + `LazyVStack`|",
+     "|`docs/screenshots/`|三端真跑截图(同一份演示库)|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    46,
+    29,
+    40
+   ],
+   [
+    "replace",
+    46,
+    50,
+    40,
+    41,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    60,
+    41,
+    51
+   ],
+   [
+    "replace",
+    60,
+    61,
+    51,
+    52,
+    [
+     "跑一遍验收动作(三端一致,见 算法文档 §9):打开落在最底 → 搜 `lighthouse 🌊` → 点第二条命中,那行居中高亮 → 往上翻过归档界,不重不跳 → 日历点亮有记录的天,点一天落到当天第一句 → 请求在途时换关键词,不闪旧结果 → 切会话,旧锚点不拽新流。"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    52,
+    53
+   ],
+   [
+    "replace",
+    62,
+    63,
+    53,
+    54,
+    [
+     "## 接口(详见 docs/api.md)"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    54,
+    55
+   ],
+   [
+    "replace",
+    64,
+    65,
+    55,
+    56,
+    [
+     "|接口|干什么|关键约定|"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    66,
+    56,
+    57
+   ],
+   [
+    "replace",
+    66,
+    71,
+    57,
+    62,
+    [
+     "|`GET /conversations/{cid}/search?q=&limit=&before_seq=`|会话内关键词命中,新→旧,游标翻页|命中文本按**三段** `snippet_before / snippet_match / snippet_after` 返回,**不返偏移**;`has_more` 按真命中数;`q` 空/超 100 字 → 400|",
+     "|`GET /conversations/{cid}/days`|会话内日历数据|`[{day, count, first_seq}]`;`day` 由服务端按 `tz` + `day_start_hour` 算好;`first_seq` 按 seq 不按时间|",
+     "|`GET /conversations/{cid}/context?anchor_seq=&before=&after=`|锚点前后一窗|省略锚点=最新;锚点缺失→就近吸附(等距取旧);**无视归档界**;双向 `has_more_*`|",
+     "|`GET /search?q=&limit=&cursor=`|**跨会话**命中|按 `(created_at, id)` 新→旧;游标是不透明串;每条命中带 `conversation_id`|",
+     "|`GET /days`|**跨会话**日历|每天列出当天有话的会话与各自 `first_seq`|"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    86,
+    62,
+    77
+   ],
+   [
+    "replace",
+    86,
+    87,
+    77,
+    78,
+    [
+     "完整版 docs/pitfalls.md;挑最疼的几条:"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    106,
+    78,
+    97
+   ],
+   [
+    "replace",
+    106,
+    110,
+    97,
+    101,
+    [
+     "- claude-code-chat-explorer — SQLite + FTS5 的 Claude Code 会话浏览器,搜索强、无锚点上下文/日历跳日。你要的是「翻库」而不是「跳回原位」时它更合适。",
+     "- shadcn/ui MessageScroller — web 端「锚点行=视口起点」的滚动容器,概念相通,无后端契约。",
+     "- Stream:RN 双向无限滚动 — RN prepend 保视口的手艺来源之一,绑定其 SDK。",
+     "- react-native-gifted-chat #938 — 「搜索命中滚到那条」在最流行的 RN 聊天组件里是多年未解的 issue,是本仓存在的旁证。"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    113,
+    101,
+    104
+   ],
+   [
+    "replace",
+    113,
+    114,
+    104,
+    105,
+    [
+     "- **晚晚**(@tsuru0805)——设计、拍板、真场验收"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    116,
+    105,
+    107
+   ],
+   [
+    "replace",
+    116,
+    117,
+    107,
+    108,
+    [
+     "出自我们的家用系统 tilldusk。设计与踩坑来自那套系统;本仓所有代码按 `docs/` 里的规格重写,不含它的任何代码或数据。"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    119,
+    108,
+    110
+   ],
+   [
+    "delete",
+    119,
+    120,
+    110,
+    110
+   ],
+   [
+    "equal",
+    120,
+    121,
+    110,
+    111
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "19008907a692+2": {
+  "fn": "amenyxia/Sarracenia",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Sarracenia&nbsp; Sarracenia "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    7,
+    [
+     "MIT License",
+     "Go Version",
+     "GitHub release (latest by date)",
+     "Docker Image",
+     "Repo size"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    7,
+    8
+   ],
+   [
+    "replace",
+    4,
+    14,
+    8,
+    10,
+    [
+     "Sarracenia Test / Build / Release",
+     "CodeQL"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    30,
+    10,
+    26
+   ],
+   [
+    "delete",
+    30,
+    32,
+    26,
+    26
+   ],
+   [
+    "equal",
+    32,
+    35,
+    26,
+    29
+   ],
+   [
+    "replace",
+    35,
+    37,
+    29,
+    31,
+    [
+     " advanced sampling techniques.",
+     " * Documentation"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    31,
+    32
+   ],
+   [
+    "replace",
+    38,
+    42,
+    32,
+    34,
+    [
+     " executing logic-heavy templates.",
+     " * Documentation"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    48,
+    34,
+    40
+   ],
+   [
+    "replace",
+    48,
+    49,
+    40,
+    41,
+    [
+     " the Releases Page."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    58,
+    41,
+    50
+   ],
+   [
+    "replace",
+    58,
+    60,
+    50,
+    52,
+    [
+     " * Linux/macOS: `./sarracenia`",
+     " * Windows: `.\\sarracenia.exe`"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    69,
+    52,
+    61
+   ],
+   [
+    "replace",
+    69,
+    76,
+    61,
+    62,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    97,
+    62,
+    83
+   ],
+   [
+    "delete",
+    97,
+    99,
+    83,
+    83
+   ],
+   [
+    "equal",
+    99,
+    105,
+    83,
+    89
+   ],
+   [
+    "replace",
+    105,
+    111,
+    89,
+    90,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    90,
+    91
+   ],
+   [
+    "delete",
+    112,
+    114,
+    91,
+    91
+   ],
+   [
+    "equal",
+    114,
+    118,
+    91,
+    95
+   ],
+   [
+    "replace",
+    118,
+    121,
+    95,
+    98,
+    [
+     " By default, the dashboard runs on port `:7278`. Open a browser and navigate to `http://localhost:7278`.",
+     " * Note: The port for the dashboard does not implement rate-limiting. If you are not behind a service to circumvent",
+     " that such as Cloudflare, do not expose the API to the internet."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    123,
+    98,
+    100
+   ],
+   [
+    "replace",
+    123,
+    131,
+    100,
+    106,
+    [
+     " On first launch, the server creates the master key automatically at startup. It gets the master key from one of two",
+     " sources.",
+     " * If the `sarr-master-key` environment variable is set, that value becomes the master key.",
+     " * Otherwise, a key is generated and logged at warn level:",
+     " `level=WARN msg=\"No API keys existed, generated master API key:\" key=sarr_...`",
+     " * You can then use this key to access the dashboard."
+    ]
+   ],
+   [
+    "equal",
+    131,
+    140,
+    106,
+    115
+   ],
+   [
+    "replace",
+    140,
+    141,
+    115,
+    116,
+    [
+     "|Key|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    142,
+    116,
+    117
+   ],
+   [
+    "replace",
+    142,
+    153,
+    117,
+    128,
+    [
+     "|`server_addr`|Tarpit server listener address.|`:7277`|",
+     "|`api_addr`|API/Dashboard server listener address.|`:7278`|",
+     "|`log_level`|Logging verbosity (`debug`, `info`, `warn`, `error`).|`info`|",
+     "|`trusted_proxies`|List of CIDRs or IPs to trust for `CF-Connecting-IP`, `X-Real-IP`, and `X-Forwarded-For` headers.|`[]`|",
+     "|`data_dir`|Base directory for data files.|`./data`|",
+     "|`markov_database_path`|Path to the Markov chain database.|`./data/sarracenia_markov.db?_journal_mode=WAL&_busy_timeout=5000`|",
+     "|`auth_database_path`|Path to the Auth, Whitelist, and Blacklist database.|`./data/sarracenia_auth.db?_journal_mode=WAL&_busy_timeout=5000`|",
+     "|`stats_database_path`|Path to the Statistics database.|`./data/sarracenia_stats.db?_journal_mode=WAL&_busy_timeout=5000`|",
+     "|`dashboard_path`|Path to the dashboard directory. Serves statically if `index.html` exists; otherwise parses `*.gohtml`.|`./data/dashboard/`|",
+     "|`blacklist_status_code`|HTTP status code returned immediately to blacklisted clients (`100`–`599`).|`404`|",
+     "|`enabled_templates`|List of templates enabled for random selection.|`[\"page.tmpl.html\"]`|"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    158,
+    128,
+    133
+   ],
+   [
+    "replace",
+    158,
+    159,
+    133,
+    134,
+    [
+     "|Key|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    134,
+    135
+   ],
+   [
+    "replace",
+    160,
+    168,
+    135,
+    143,
+    [
+     "|`enable_drip_feed`|If true, responses are sent in slow chunks to hold connections open.|`false`|",
+     "|`min_initial_delay_ms`|Minimum delay before sending the first byte.|`0`|",
+     "|`max_initial_delay_ms`|Maximum delay before sending the first byte.|`15000`|",
+     "|`min_drip_feed_delay_ms`|Minimum delay between subsequent chunks.|`500`|",
+     "|`max_drip_feed_delay_ms`|Maximum delay between subsequent chunks.|`1000`|",
+     "|`min_drip_feed_chunks`|Minimum total chunks to split the response into.|`1`|",
+     "|`max_drip_feed_chunks`|Maximum total chunks to split the response into.|`20`|",
+     "|`headers`|HTTP headers that the tarpit replies to each request with.|`{\"Cache-Control\":\"no-store, no-cache\",\"Pragma\":\"no-cache\",\"Expires\":\"0\",\"Content-Security-Policy\": \"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';\",\"Content-Type\":\"text/html; charset=utf-8\",}`|"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    171,
+    143,
+    146
+   ],
+   [
+    "replace",
+    171,
+    172,
+    146,
+    147,
+    [
+     "|Key|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    173,
+    147,
+    148
+   ],
+   [
+    "replace",
+    173,
+    179,
+    148,
+    154,
+    [
+     "|`sync_interval_sec`|Frequency of flushing modified stats from memory to disk. Also flushed on shutdown/restart.|`30`|",
+     "|`forget_threshold`|Minimum hits required to retain an IP or user-agent record past `forget_delay_hours`. `0` disables.|`10`|",
+     "|`forget_delay_hours`|Time without activity before a record below `forget_threshold` is pruned.|`24`|",
+     "|`max_unique_ips`|Keeps at most this many distinct IPs; oldest by `last_seen` are dropped on each sync. `0` disables.|`10000`|",
+     "|`max_user_agent_bytes`|Truncates user-agent strings to this many bytes. `0` disables.|`512`|",
+     "|`max_unique_user_agents`|Keeps at most this many distinct user agents; oldest by `last_seen` are dropped on each sync. `0` disables.|`1000`|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    182,
+    154,
+    157
+   ],
+   [
+    "replace",
+    182,
+    183,
+    157,
+    158,
+    [
+     "|Key|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    184,
+    158,
+    159
+   ],
+   [
+    "replace",
+    184,
+    196,
+    159,
+    171,
+    [
+     "|`filename`|File to write the log to; rotated backups are kept in the same directory.|`./logs`|",
+     "|`max_size`|Maximum log file size in megabytes before rotation. `0` means 100.|`500`|",
+     "|`max_age`|Days to retain rotated log files. `0` retains them all.|`28`|",
+     "|`max_backups`|Number of rotated log files to retain. `0` retains them all.|`3`|",
+     "|`local_time`|Use local time in backup timestamps.|`true`|",
+     "|`compression`|Backup compression: `none`, `gzip`, or `zstd`.|`gzip`|",
+     "|`rotation_interval`|Maximum duration between rotations, in hours. `0` disables time rotation.|`24`|",
+     "|`rotate_at_minutes`|Minutes within the hour (e.g. `[0, 30]`) at which to rotate.|`[]`|",
+     "|`rotate_at`|Clock times (e.g. `[\"00:00\", \"12:00\"]`) at which to rotate.|`[]`|",
+     "|`backup_time_format`|Time layout used in backup file names.|`2006-01-02-15-04-05`|",
+     "|`append_time_after_ext`|Place the timestamp after the file extension.|`true`|",
+     "|`file_mode`|File mode for new log files (decimal; `420` = `0644`). `0` means `0640`.|`420` (0644)|"
+    ]
+   ],
+   [
+    "equal",
+    196,
+    199,
+    171,
+    174
+   ],
+   [
+    "replace",
+    199,
+    200,
+    174,
+    175,
+    [
+     "|Key|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    175,
+    176
+   ],
+   [
+    "replace",
+    201,
+    221,
+    176,
+    196,
+    [
+     "|`markov_enabled`|Controls whether `markov` functions use the generator. Falls back to `random` if false.|`true`|",
+     "|`markov_separator`|Separator used by the markov tokenizer.|`\"\"`|",
+     "|`markov_eoc`|End-of-chain marker used by the markov tokenizer.|`\"\"`|",
+     "|`markov_split_regex`|Regex for splitting tokens in the markov tokenizer.|`\"\"`|",
+     "|`markov_eoc_regex`|Regex for detecting EOC tokens.|`\"\"`|",
+     "|`markov_separator_exc_regex`|Regex for tokens that should not have a separator prefix.|`\"\"`|",
+     "|`markov_eoc_exc_regex`|Regex for tokens that should not have an EOC suffix.|`\"\"`|",
+     "|`path_whitelist`|URL paths considered safe; excluded from random link generation.|`[]`|",
+     "|`min_subpaths`|Minimum number of segments in generated URL paths.|`1`|",
+     "|`max_subpaths`|Maximum number of segments in generated URL paths.|`5`|",
+     "|`max_json_depth`|Hard limit on recursion depth for `randomJSON`.|`8`|",
+     "|`max_nest_divs`|Hard limit on recursion depth for `nestDivs`.|`50`|",
+     "|`max_table_rows`|Maximum rows for `randomComplexTable`.|`100`|",
+     "|`max_table_cols`|Maximum columns for `randomComplexTable`.|`50`|",
+     "|`max_form_fields`|Maximum fields for `randomForm`.|`75`|",
+     "|`max_style_rules`|Maximum complex CSS rules for `randomStyleBlock`.|`200`|",
+     "|`max_css_vars`|Maximum interdependent CSS variables for `randomCSSVars`.|`100`|",
+     "|`max_svg_elements`|Complexity limit for `randomSVG`.|`7`|",
+     "|`max_js_content_size`|Maximum content size (bytes) for `jsInteractiveContent`.|`1048576` (1MB)|",
+     "|`max_js_waste_cycles`|Maximum waste loop iterations for `jsInteractiveContent`.|`1,000,000`|"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    226,
+    196,
+    201
+   ],
+   [
+    "replace",
+    226,
+    227,
+    201,
+    202,
+    [
+     "|Key|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    228,
+    202,
+    203
+   ],
+   [
+    "replace",
+    228,
+    235,
+    203,
+    210,
+    [
+     "|`base_threat`|Initial score for any request.|`0`|",
+     "|`ip_hit_factor`|Score added per IP hit.|`1.0`|",
+     "|`ua_hit_factor`|Score added per User Agent hit.|`0.5`|",
+     "|`ip_hit_rate_factor`|Multiplier for IP hit rate (hits/min).|`10.0`|",
+     "|`ua_hit_rate_factor`|Multiplier for UA hit rate (hits/min).|`5.0`|",
+     "|`max_threat`|Maximum possible threat score.|`1000`|",
+     "|`fallback_level`|Default threat stage index if no threshold is met.|`0`|"
+    ]
+   ],
+   [
+    "equal",
+    235,
+    242,
+    210,
+    217
+   ],
+   [
+    "replace",
+    242,
+    243,
+    217,
+    218,
+    [
+     "|Field|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    218,
+    219
+   ],
+   [
+    "replace",
+    244,
+    250,
+    219,
+    223,
+    [
+     "|`enabled`|Whether this stage is active during evaluation.|`false`|",
+     "|`threshold`|Minimum threat score required to trigger this stage.|`0`|",
+     "|`auto_blacklist_ip`|Automatically add the client's IP to the blacklist when this stage triggers.|`false`|",
+     "|`auto_blacklist_ua`|Automatically add the client's User-Agent to the blacklist on trigger.|`false`|"
+    ]
+   ],
+   [
+    "equal",
+    250,
+    254,
+    223,
+    227
+   ],
+   [
+    "replace",
+    254,
+    255,
+    227,
+    228,
+    [
+     "by a threat stage. Example Fail2Ban filter and jail definitions are provided in `example/fail2ban/`:"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    261,
+    228,
+    234
+   ],
+   [
+    "delete",
+    261,
+    263,
+    234,
+    234
+   ],
+   [
+    "equal",
+    263,
+    273,
+    234,
+    244
+   ],
+   [
+    "replace",
+    273,
+    274,
+    244,
+    245,
+    [
+     "|Method|Endpoint|Scope|Description|"
+    ]
+   ],
+   [
+    "equal",
+    274,
+    275,
+    245,
+    246
+   ],
+   [
+    "replace",
+    275,
+    279,
+    246,
+    250,
+    [
+     "|`GET`|`/api/auth/me`|*Any*|Validates current session.|",
+     "|`GET`|`/api/auth/keys`|`auth:manage`|Lists API keys.|",
+     "|`POST`|`/api/auth/keys`|`auth:manage`|Creates a new key.|",
+     "|`DELETE`|`/api/auth/keys/{id}`|`auth:manage`|Deletes a key.|"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    285,
+    250,
+    256
+   ],
+   [
+    "replace",
+    285,
+    286,
+    256,
+    257,
+    [
+     "|Method|Endpoint|Scope|Description|"
+    ]
+   ],
+   [
+    "equal",
+    286,
+    287,
+    257,
+    258
+   ],
+   [
+    "replace",
+    287,
+    297,
+    258,
+    268,
+    [
+     "|`GET`|`/api/markov/models`|`markov:read`|Lists available models.|",
+     "|`POST`|`/api/markov/models`|`markov:write`|Creates a new model.|",
+     "|`DELETE`|`/api/markov/models/{name}`|`markov:write`|Deletes a model.|",
+     "|`POST`|`/api/markov/models/{name}/train`|`markov:write`|Trains a model (Text/Plain body).|",
+     "|`POST`|`/api/markov/models/{name}/prune`|`markov:write`|Prunes model data.|",
+     "|`GET`|`/api/markov/models/{name}/export`|`markov:read`|Exports model as JSON.|",
+     "|`POST`|`/api/markov/models/{name}/generate`|`markov:read`|Generates text.|",
+     "|`POST`|`/api/markov/import`|`markov:write`|Imports a model from JSON.|",
+     "|`POST`|`/api/markov/vocabulary/prune`|`markov:write`|Global vocabulary pruning.|",
+     "|`GET`|`/api/markov/training/status`|`markov:read`|Checks training status.|"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    300,
+    268,
+    271
+   ],
+   [
+    "replace",
+    300,
+    301,
+    271,
+    272,
+    [
+     "|Method|Endpoint|Scope|Description|"
+    ]
+   ],
+   [
+    "equal",
+    301,
+    302,
+    272,
+    273
+   ],
+   [
+    "replace",
+    302,
+    308,
+    273,
+    279,
+    [
+     "|`GET`|`/api/health`|*None*|Health check.|",
+     "|`GET`|`/api/server/version`|`stats:read`|Server version info.|",
+     "|`GET`|`/api/server/config`|`server:config`|Get current config.|",
+     "|`PUT`|`/api/server/config`|`server:config`|Update config.|",
+     "|`POST`|`/api/server/restart`|`server:control`|Restart server.|",
+     "|`POST`|`/api/server/shutdown`|`server:control`|Shutdown server.|"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    311,
+    279,
+    282
+   ],
+   [
+    "replace",
+    311,
+    312,
+    282,
+    283,
+    [
+     "|Method|Endpoint|Scope|Description|"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    313,
+    283,
+    284
+   ],
+   [
+    "replace",
+    313,
+    317,
+    284,
+    288,
+    [
+     "|`GET`|`/api/stats/summary`|`stats:read`|Global request summary and active client counts (supports `?active_within=<sec>`, default `600`).|",
+     "|`GET`|`/api/stats/top_ips`|`stats:read`|IP stats list (supports `sort`, `dir`, `q`, `active_within`, `limit`, `offset`; returns total count in `X-Total-Count`).|",
+     "|`GET`|`/api/stats/top_user_agents`|`stats:read`|User Agent stats list (supports `sort`, `dir`, `q`, `active_within`, `limit`, `offset`; returns `X-Total-Count`).|",
+     "|`DELETE`|`/api/stats/all`|`server:control`|**Reset all statistics.**|"
+    ]
+   ],
+   [
+    "equal",
+    317,
+    320,
+    288,
+    291
+   ],
+   [
+    "replace",
+    320,
+    321,
+    291,
+    292,
+    [
+     "|Method|Endpoint|Scope|Description|"
+    ]
+   ],
+   [
+    "equal",
+    321,
+    322,
+    292,
+    293
+   ],
+   [
+    "replace",
+    322,
+    329,
+    293,
+    300,
+    [
+     "|`GET`|`/api/templates`|`templates:read`|List all templates.|",
+     "|`GET`|`/api/templates/{name}`|`templates:read`|Get template content.|",
+     "|`PUT`|`/api/templates/{name}`|`templates:write`|Create/Update template.|",
+     "|`DELETE`|`/api/templates/{name}`|`templates:write`|Delete template.|",
+     "|`POST`|`/api/templates/refresh`|`templates:write`|Reload templates from disk.|",
+     "|`POST`|`/api/templates/test`|`templates:read`|Test template syntax.|",
+     "|`GET`|`/api/templates/preview`|`templates:read`|Render template preview.|"
+    ]
+   ],
+   [
+    "equal",
+    329,
+    336,
+    300,
+    307
+   ],
+   [
+    "replace",
+    336,
+    337,
+    307,
+    308,
+    [
+     "|Method|Endpoint|Scope|Description|"
+    ]
+   ],
+   [
+    "equal",
+    337,
+    338,
+    308,
+    309
+   ],
+   [
+    "replace",
+    338,
+    350,
+    309,
+    321,
+    [
+     "|`GET`|`/api/whitelist/ip`|`access:read`|List whitelisted IPs.|",
+     "|`POST`|`/api/whitelist/ip`|`access:write`|Add IP to whitelist.|",
+     "|`DELETE`|`/api/whitelist/ip`|`access:write`|Remove IP from whitelist.|",
+     "|`GET`|`/api/whitelist/useragent`|`access:read`|List whitelisted User Agents.|",
+     "|`POST`|`/api/whitelist/useragent`|`access:write`|Add User Agent to whitelist.|",
+     "|`DELETE`|`/api/whitelist/useragent`|`access:write`|Remove User Agent from whitelist.|",
+     "|`GET`|`/api/blacklist/ip`|`access:read`|List blacklisted IPs.|",
+     "|`POST`|`/api/blacklist/ip`|`access:write`|Add IP to blacklist.|",
+     "|`DELETE`|`/api/blacklist/ip`|`access:write`|Remove IP from blacklist.|",
+     "|`GET`|`/api/blacklist/useragent`|`access:read`|List blacklisted User Agents.|",
+     "|`POST`|`/api/blacklist/useragent`|`access:write`|Add User Agent to blacklist.|",
+     "|`DELETE`|`/api/blacklist/useragent`|`access:write`|Remove User Agent from blacklist.|"
+    ]
+   ],
+   [
+    "equal",
+    350,
+    351,
+    321,
+    322
+   ],
+   [
+    "replace",
+    351,
+    356,
+    322,
+    323,
+    [
+     "A special thank you to Nepenthes for the inspiration."
+    ]
+   ],
+   [
+    "equal",
+    356,
+    358,
+    323,
+    325
+   ],
+   [
+    "replace",
+    358,
+    359,
+    325,
+    326,
+    [
+     "Chunchunmaru, which I majorly contributed to before the fork there"
+    ]
+   ],
+   [
+    "equal",
+    359,
+    364,
+    326,
+    331
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "d45cdd215309+2": {
+  "fn": "GabR36/QEstoqueLoja",
+  "clean_ver": "2",
+  "raw_lines": 9,
+  "ops": [
+   [
+    "equal",
+    0,
+    9,
+    0,
+    9
+   ],
+   [
+    "delete",
+    9,
+    11,
+    9,
+    9
+   ],
+   [
+    "equal",
+    11,
+    30,
+    9,
+    28
+   ],
+   [
+    "delete",
+    30,
+    32,
+    28,
+    28
+   ],
+   [
+    "equal",
+    32,
+    41,
+    28,
+    37
+   ],
+   [
+    "delete",
+    41,
+    43,
+    37,
+    37
+   ],
+   [
+    "equal",
+    43,
+    51,
+    37,
+    45
+   ],
+   [
+    "delete",
+    51,
+    52,
+    45,
+    45
+   ],
+   [
+    "equal",
+    52,
+    61,
+    45,
+    54
+   ],
+   [
+    "replace",
+    61,
+    62,
+    54,
+    55,
+    [
+     "QEstoqueConversorPG"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    64,
+    55,
+    57
+   ],
+   [
+    "delete",
+    64,
+    67,
+    57,
+    57
+   ],
+   [
+    "equal",
+    67,
+    73,
+    57,
+    63
+   ],
+   [
+    "replace",
+    73,
+    77,
+    63,
+    67,
+    [
+     "- cmake ",
+     "- qt6-base-dev ",
+     "- qt6-declarative-dev ",
+     "- qt6-charts-dev "
+    ]
+   ],
+   [
+    "equal",
+    77,
+    79,
+    67,
+    69
+   ],
+   [
+    "replace",
+    79,
+    80,
+    69,
+    70,
+    [
+     "- libquazip1-qt6-dev "
+    ]
+   ],
+   [
+    "equal",
+    80,
+    81,
+    70,
+    71
+   ],
+   [
+    "replace",
+    81,
+    82,
+    71,
+    72,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    72,
+    73
+   ],
+   [
+    "replace",
+    83,
+    91,
+    73,
+    79,
+    [
+     "- QtRpt *(versão biblioteca, sem suporte a barcode)* ",
+     " https://qtrpt.sourceforge.io/ ",
+     "- ACBrNFe *(compilada com Qt)* ",
+     "- ACBrConsultaCNPJConsoleMT ",
+     "- ACBrMailConsoleMT ",
+     " https://svn.code.sf.net/p/acbr/code/trunk2/"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    99,
+    79,
+    87
+   ],
+   [
+    "delete",
+    99,
+    101,
+    87,
+    87
+   ],
+   [
+    "equal",
+    101,
+    116,
+    87,
+    102
+   ],
+   [
+    "replace",
+    116,
+    117,
+    102,
+    103,
+    [
+     "Tela Principal"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    118,
+    103,
+    104
+   ],
+   [
+    "replace",
+    118,
+    119,
+    104,
+    105,
+    [
+     "Tela Vendas"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    120,
+    105,
+    106
+   ],
+   [
+    "replace",
+    120,
+    121,
+    106,
+    107,
+    [
+     "Tela Venda"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    107,
+    108
+   ],
+   [
+    "replace",
+    122,
+    123,
+    108,
+    109,
+    [
+     "Tela Venda"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    124,
+    109,
+    110
+   ],
+   [
+    "replace",
+    124,
+    125,
+    110,
+    111,
+    [
+     "Tela Relatórios"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    111,
+    112
+   ],
+   [
+    "replace",
+    126,
+    127,
+    112,
+    113,
+    [
+     "Tela Monitor Fiscal"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "aab49e83e318+2": {
+  "fn": "llaville/php-compatinfo-db",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "delete",
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    "equal",
+    1,
+    3,
+    0,
+    2
+   ],
+   [
+    "replace",
+    3,
+    4,
+    2,
+    3,
+    [
+     "|Releases|Branch|PHP|Packagist|License|Documentation|"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    3,
+    4
+   ],
+   [
+    "replace",
+    5,
+    77,
+    4,
+    10,
+    [
+     "|Stable v5.14.x|[![Branch 5.14][Branch_514x-img]][Branch_514x]|[![Minimum PHP Version)][PHPVersion_514x-img]][PHPVersion_514x]|[![Stable Version 5.14][Packagist_514x-img]][Packagist_514x]|[![License 5.14][License_514x-img]][License_514x]|[![Documentation 5.14][Documentation_514x-img]][Documentation_514x]|",
+     "|Stable v6.31.x|[![Branch 6.31][Branch_631x-img]][Branch_631x]|[![Minimum PHP Version)][PHPVersion_631x-img]][PHPVersion_631x]|[![Stable Version 6.31][Packagist_631x-img]][Packagist_631x]|[![License 6.31][License_631x-img]][License_631x]|[![Documentation 6.31][Documentation_631x-img]][Documentation_631x]|",
+     "|Stable v6.32.x|[![Branch 6.32][Branch_632x-img]][Branch_632x]|[![Minimum PHP Version)][PHPVersion_632x-img]][PHPVersion_632x]|[![Stable Version 6.32][Packagist_632x-img]][Packagist_632x]|[![License 6.32][License_632x-img]][License_632x]|[![Documentation 6.32][Documentation_632x-img]][Documentation_632x]|",
+     "|Stable v6.33.x|[![Branch 6.33][Branch_633x-img]][Branch_633x]|[![Minimum PHP Version)][PHPVersion_633x-img]][PHPVersion_633x]|[![Stable Version 6.33][Packagist_633x-img]][Packagist_633x]|[![License 6.33][License_633x-img]][License_633x]|[![Documentation 6.33][Documentation_633x-img]][Documentation_633x]|",
+     "|Stable v6.34.x|[![Branch 6.34][Branch_634x-img]][Branch_634x]|[![Minimum PHP Version)][PHPVersion_634x-img]][PHPVersion_634x]|[![Stable Version 6.34][Packagist_634x-img]][Packagist_634x]|[![License 6.34][License_634x-img]][License_634x]|[![Documentation 6.34][Documentation_634x-img]][Documentation_634x]|",
+     "|Stable v6.35.x|[![Branch 6.35][Branch_635x-img]][Branch_635x]|[![Minimum PHP Version)][PHPVersion_635x-img]][PHPVersion_635x]|[![Stable Version 6.35][Packagist_635x-img]][Packagist_635x]|[![License 6.35][License_635x-img]][License_635x]|[![Documentation 6.35][Documentation_635x-img]][Documentation_635x]|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    81,
+    10,
+    14
+   ],
+   [
+    "replace",
+    81,
+    82,
+    14,
+    15,
+    [
+     "This database is currently only support by its initial project php-compatinfo"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    85,
+    15,
+    18
+   ],
+   [
+    "replace",
+    85,
+    97,
+    18,
+    30,
+    [
+     "|CompatInfoDB|PHP|CompatInfo|",
+     "|----------------------|----------------------|---------------------|",
+     "|`3.6.x` to `3.16.x`|`>= 7.2`|`5.5`|",
+     "|`3.6.x` to `3.16.x`|`>= 7.4`|`6.0`|",
+     "|`3.17.x` to `3.18.x`|`>= 7.4`|`6.1`|",
+     "|`4.0.x` to `4.1.x`|`>= 7.4`|`6.2`, `6.3`|",
+     "|`4.2.x` to `4.5.x`|`>= 7.4`|`6.4`|",
+     "|`4.6.x` to `4.11.x`|`>= 7.4`|`6.5`|",
+     "|`5.0.x` to `5.14.x`|`>= 8.0` and `< 8.3`|`7.0`|",
+     "|`6.0.x` to `6.31.x`|`>= 8.1` and `< 8.6`|`7.0`, `7.1`, `7.2`|",
+     "|`6.32.x` to `6.33.x`|`>= 8.2` and `< 8.6`|`7.0`, `7.1`, `7.2`|",
+     "|`6.34.x` to `6.35.x`|`>= 8.3` and `< 8.7`|`7.2`|"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    100,
+    30,
+    33
+   ],
+   [
+    "replace",
+    100,
+    102,
+    33,
+    35,
+    [
+     "All the documentation is available on website,",
+     "generated from the docs folder."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    104,
+    35,
+    37
+   ],
+   [
+    "replace",
+    104,
+    107,
+    37,
+    38,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

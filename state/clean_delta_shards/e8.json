@@ -45967,5 +45967,2676 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "09b081c123c4+2": {
+  "fn": "Heroes-Profile/heroesprofile",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "equal",
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    "replace",
+    1,
+    3,
+    1,
+    2,
+    [
+     "Master Heroes Profile(master branch)"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    2,
+    5
+   ],
+   [
+    "replace",
+    6,
+    7,
+    5,
+    6,
+    [
+     "- `git clone --recursive https://github.com/Heroes-Profile/heroesprofile.git`"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    14,
+    6,
+    13
+   ],
+   [
+    "replace",
+    14,
+    15,
+    13,
+    14,
+    [
+     "Local Docker Installation Instructions"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    26,
+    14,
+    25
+   ],
+   [
+    "replace",
+    26,
+    27,
+    25,
+    26,
+    [
+     "Optional - A visual tool for looking at the database and data is suggested. We use DBeaver (MySQL Workbench does not work well with MySQL 8.4)."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    34,
+    26,
+    33
+   ],
+   [
+    "replace",
+    34,
+    39,
+    33,
+    38,
+    [
+     "- From the command line, navigate to the heroesprofile repository.",
+     "- Configure `.env` file using `.env.example`",
+     "- Run `npm install`",
+     "- Run `composer install`",
+     "- Run `php artisan key:generate` make sure the APP_KEY has this value in the .env file"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    42,
+    38,
+    41
+   ],
+   [
+    "replace",
+    42,
+    43,
+    41,
+    42,
+    [
+     "- Create the following schemas in your MySql database: `heroesprofile`, `heroesprofile_globals`, `heroesprofile_cache`, `heroesprofile_logs`, `heroesprofile_ngs`, `heroesprofile_ccl`, `heroesprofile_mcl`, `heroesprofile_hi`, `heroesprofile_hi_nc`"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    42,
+    43
+   ],
+   [
+    "replace",
+    44,
+    45,
+    43,
+    44,
+    [
+     "- Set `ANALYTICALDB_*` in `.env` to your ClickHouse, then run `php artisan analyticaldb:schema` to create the `hp` database and the `hp.games` table. Laravel migrations can't target ClickHouse, so the table's definition is in `app/Support/AnalyticalDbSchema.php`; keep it the same as production. `php artisan analyticaldb:schema --fresh` drops and recreates the table (local and testing only)."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    44,
+    45
+   ],
+   [
+    "replace",
+    46,
+    47,
+    45,
+    46,
+    [
+     "- Base site table migrations and seeders have been provided. Run `php artisan migrate` to run migrations and `php artisan db:seed`. It seems the seeders stop early sometimes, or error out on memory issues. If that occurs, just comment out the seeders that have already ran in `database\\seeders\\DatabaseSeeder.php` and then run `php artisan db:seed` again. You can also attempt to increase memory usage/and or execution timeout. E.g `php -d memory_limit=2G -d max_execution_time=0 artisan db:seed `"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    50,
+    46,
+    49
+   ],
+   [
+    "replace",
+    50,
+    51,
+    49,
+    50,
+    [
+     "NOTE: The data provided in the seeders is not complete. A lot of player data maps to battletag ZEMILL#1940 and global data based on patch `2.55.4.91418`"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    54,
+    50,
+    53
+   ],
+   [
+    "replace",
+    54,
+    60,
+    53,
+    58,
+    [
+     "- From the command line, navigate to the heroesprofile repository.",
+     "- Run `php artisan serve` - spins up the webserver",
+     "- The path to paste into the browser will show up in the command line.",
+     "- From a second command line, navigate to the heroesprofile repository.",
+     "- Run `npm run dev` - - watches for any changes and automatically recompiles"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    76,
+    58,
+    74
+   ],
+   [
+    "replace",
+    76,
+    77,
+    74,
+    75,
+    [
+     "|Suite|What it covers|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    75,
+    76
+   ],
+   [
+    "replace",
+    78,
+    84,
+    76,
+    82,
+    [
+     "|`full`|All of the suites below. Run this before and after a framework or dependency upgrade.|",
+     "|`user`|Every page, the site's data endpoints (`api/v1/*`), every public API endpoint, the esports pages, the public Analytics sample and the signed-in pages. Each response is compared to a recorded snapshot in `tests/Feature/Characterization/snapshots`.|",
+     "|`backend`|The machinery behind those pages, with outside services faked at their edges and our own code running for real: the global stats pipeline through Cloud Tasks; Player Analytics with its queries faked; the API portal, billing (Cashier on a faked Stripe API, signed webhooks) and the admin console; the site's own writes, including help chat with Claude faked; replay uploads and NGS ingest, the parser answering with its own output for real replays; the Twitch extension on a faked Helix API; the middleware rules (privacy, bans, origins, rate limits, portal gates, API keys, quotas, poison markers); and the artisan commands, each writing to a temp directory.|",
+     "|`unit`|Support classes and input validation rules.|",
+     "|`schema`|Every Eloquent model's table exists, on its own connection.|",
+     "|`old`|The `user` suite's requests, checked against what the old design (`resources/old`, \"Classic\" to users) reads: the same status and view, and every view variable and JSON key in `tests/Feature/Characterization/old-design-baseline` still there. New keys are fine. Not part of `full`.|"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    87,
+    82,
+    85
+   ],
+   [
+    "replace",
+    87,
+    90,
+    85,
+    88,
+    [
+     "- `--filter=...` runs only the tests whose name matches (`php artisan hp:test user --filter=Global`).",
+     "- `--update-snapshots` re-records every snapshot instead of comparing. Only use it when a response is *meant*",
+     " to change, and check the diff of `tests/Feature/Characterization/snapshots` before committing."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    115,
+    88,
+    113
+   ],
+   [
+    "replace",
+    115,
+    121,
+    113,
+    119,
+    [
+     "- `FilterOptionsValidateTest` sends every option the filter dropdowns offer (patches of each timeframe type,",
+     " regions, game types, maps, ranks, heroes, roles, stats, each league's seasons) to every endpoint that takes",
+     " filters, and fails on any `failure to validate inputs`. It also adds a season past each league's newest and",
+     " checks the season rules accept it, so no season list can be hard-coded.",
+     "- `FilterBehaviourTest` checks that a filter narrows the rows: region on the Match Prediction leaderboard,",
+     " role on hero stats, season on CCL organizations, series on Other esports."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    137,
+    119,
+    135
+   ],
+   [
+    "replace",
+    137,
+    145,
+    135,
+    143,
+    [
+     "- **The crawl** (`crawl.spec.js`) opens every page in `tests/browser/pages.json` and each of its section tabs.",
+     " On each it changes every filter dropdown in turn, presses Filter, and fails on:",
+     " - a console error from the site",
+     " - a 4xx/5xx or `failure to validate inputs` from `/api/`",
+     " - a loader still showing after 90 seconds",
+     " - a dropdown showing something different from what the request sent, such as \"All\" while the",
+     " request filters on a hero",
+     " - a page that writes its filters to the URL not reloading into the same filters and request"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    143,
+    144
+   ],
+   [
+    "replace",
+    146,
+    158,
+    144,
+    156,
+    [
+     " Dropdowns are found by their `data-filter` / `data-value` attributes (`SingleSelectFilter.vue`,",
+     " `MultiSelectFilter.vue`). Ads and other third-party scripts are blocked, and the Leaderboard's terms",
+     " popup counts as accepted.",
+     "- **The page list** is written by `BrowserPagesTest` (in the `user` suite) from the routes and the seeded",
+     " values. That test fails when a page route is neither crawled nor skipped with a reason, so a new page",
+     " joins the crawl the day it's added: give its parameters seeded values in `BrowserPagesTest::pages()`.",
+     "- **Named cases** (`cases.spec.js`) cover flows the crawl can't express:",
+     " - the Drafter locking its filters",
+     " - the Leaderboard's Type swapping dropdowns",
+     " - lists narrowing to the chosen series or season",
+     " - the Analytics sample keeping all maps through a reload",
+     " - esports Talents never calling the main site's builds"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    164,
+    156,
+    162
+   ],
+   [
+    "replace",
+    164,
+    169,
+    162,
+    167,
+    [
+     "1. Open the pull request on GitHub.",
+     "2. In the right-hand sidebar, click **Labels** and pick `browser-tests`.",
+     "3. The **Browser tests** run starts under the pull request's **Checks** tab. Every later push to that pull",
+     " request runs it again.",
+     "4. To stop the runs, remove the label."
+    ]
+   ],
+   [
+    "equal",
+    169,
+    184,
+    167,
+    182
+   ],
+   [
+    "replace",
+    184,
+    185,
+    182,
+    183,
+    [
+     "1. Write the page list:"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    190,
+    183,
+    188
+   ],
+   [
+    "replace",
+    190,
+    193,
+    188,
+    191,
+    [
+     "2. Build the assets, then serve the site with `.env.testing`'s connections (and `SESSION_DRIVER=file`, so",
+     " the CSRF token survives between requests), the way `browser.yaml` does.",
+     "3. Run the tests, pointing `BASE_URL` at that server:"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    215,
+    191,
+    213
+   ],
+   [
+    "replace",
+    215,
+    216,
+    213,
+    214,
+    [
+     "- Run `php artisan api:check-fixtures`"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    321,
+    214,
+    319
+   ],
+   [
+    "replace",
+    321,
+    325,
+    319,
+    320,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "4af8cd7fe494+2": {
+  "fn": "martian56/raven-sqlite",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "CI"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    24,
+    3,
+    24
+   ],
+   [
+    "replace",
+    24,
+    53,
+    24,
+    25,
+    [
+     "…（29 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    66,
+    25,
+    38
+   ],
+   [
+    "replace",
+    66,
+    71,
+    38,
+    39,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    78,
+    39,
+    46
+   ],
+   [
+    "replace",
+    78,
+    79,
+    46,
+    47,
+    [
+     " file path; the file is created if missing)."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    47,
+    48
+   ],
+   [
+    "replace",
+    80,
+    81,
+    48,
+    49,
+    [
+     " (CREATE, INSERT, UPDATE, ...). The `Ok` value is the number of rows changed."
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    49,
+    50
+   ],
+   [
+    "replace",
+    82,
+    83,
+    50,
+    51,
+    [
+     " placeholders."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    86,
+    51,
+    54
+   ],
+   [
+    "replace",
+    86,
+    88,
+    54,
+    56,
+    [
+     " remains as a compatibility convenience when the result is intentionally",
+     " ignored."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    92,
+    56,
+    60
+   ],
+   [
+    "replace",
+    92,
+    93,
+    60,
+    61,
+    [
+     " the 1-based parameter and return `Result[Stmt, str]`."
+    ]
+   ],
+   [
+    "equal",
+    93,
+    94,
+    61,
+    62
+   ],
+   [
+    "replace",
+    94,
+    96,
+    62,
+    64,
+    [
+     " remain available for compatibility when bind errors are intentionally",
+     " ignored."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    64,
+    65
+   ],
+   [
+    "replace",
+    97,
+    98,
+    65,
+    66,
+    [
+     " normal completion from constraint, locking, I/O, and execution failures."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    100,
+    66,
+    68
+   ],
+   [
+    "replace",
+    100,
+    101,
+    68,
+    69,
+    [
+     " of the current row."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    69,
+    70
+   ],
+   [
+    "replace",
+    102,
+    103,
+    70,
+    71,
+    [
+     " the column index."
+    ]
+   ],
+   [
+    "equal",
+    103,
+    104,
+    71,
+    72
+   ],
+   [
+    "replace",
+    104,
+    105,
+    72,
+    73,
+    [
+     " metadata."
+    ]
+   ],
+   [
+    "equal",
+    105,
+    107,
+    73,
+    75
+   ],
+   [
+    "replace",
+    107,
+    108,
+    75,
+    76,
+    [
+     " statement. `finalize()` is the compatibility form that ignores it."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    120,
+    76,
+    88
+   ],
+   [
+    "replace",
+    120,
+    121,
+    88,
+    89,
+    [
+     " not release them for you."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    89,
+    90
+   ],
+   [
+    "replace",
+    122,
+    123,
+    90,
+    91,
+    [
+     " SQLite's own conventions."
+    ]
+   ],
+   [
+    "equal",
+    123,
+    124,
+    91,
+    92
+   ],
+   [
+    "replace",
+    124,
+    125,
+    92,
+    93,
+    [
+     " them at the C string boundary."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    143,
+    93,
+    111
+   ],
+   [
+    "delete",
+    143,
+    144,
+    111,
+    111
+   ],
+   [
+    "equal",
+    144,
+    145,
+    111,
+    112
+   ],
+   [
+    "delete",
+    145,
+    146,
+    112,
+    112
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "9a9312f83cf7+2": {
+  "fn": "nghqqa/tizhou",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "题舟（Tizhou）：本地优先的开源考公学习工作台：从题本 PDF 直导入库，到训练、模考、错题复习与学习报告的完整学习闭环"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    10,
+    2,
+    6,
+    [
+     " 最新版本",
+     " MIT License",
+     " Windows | Web/PWA | Android 预览",
+     " 1220+ 项单元测试与 49 项 E2E"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    12,
+    7,
+    8,
+    [
+     "**题舟** 是一个**本地优先**的开源考公学习工作台：桌面端学习数据存在你自己的电脑上，无广告、无推送、无遥测；同时提供在线 **Web / PWA**（tizhou.nghqqa.cn/app/）与 **Android 预览版**（Capacitor 封装，支持账号登录、恢复码与离线题包）。题库支持一键导入公共真题库，扫描版题本 PDF 也能在桌面端一键转成结构化题库；内置可选**备考规划 Agent**与透明的**本机长期学习记忆**（五协议 Tool Calling + 人工审批门禁），不装模型也能完整离线刷题。"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    19,
+    8,
+    15
+   ],
+   [
+    "replace",
+    19,
+    22,
+    15,
+    18,
+    [
+     "|今日工作台|真题模考逐题复盘|",
+     "|-----------------------------------------------------------------------------------|-------------------------------------------------------------------------------|",
+     "|今日工作台：学习日历热力图、到期复习与科目掌握|真题模考成绩单、模块正确率分布与逐题复盘|"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    18,
+    19
+   ],
+   [
+    "replace",
+    23,
+    26,
+    19,
+    22,
+    [
+     "|知识库工坊（PDF OCR 导入与人工门禁）|申论作答与本地规则评分|",
+     "|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|",
+     "|知识库工坊：OCR 导入任务、来源页预览与人工确认门禁|申论作答：给定资料、草稿与本地规则评分结果|"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    22,
+    23
+   ],
+   [
+    "replace",
+    27,
+    30,
+    23,
+    24,
+    [
+     "更多界面（专项练习图形推理图片选项直显等）见 assets/readme/，或访问官网 tizhou.nghqqa.cn。"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    33,
+    24,
+    27
+   ],
+   [
+    "replace",
+    33,
+    41,
+    27,
+    35,
+    [
+     "|备考中的常见困扰|题舟的做法|",
+     "|---------------------------|-------------------------------------------------------------------------------------------------------------|",
+     "|刷题 App 广告多、数据在云端|完全本地运行，数据存本机 SQLite，随时备份迁移|",
+     "|买的题本 PDF 躺着吃灰|题本 + 解析册同批导入：本地 OCR → 自动切题 → 按题号配答案 → 去重 → 抽查入库|",
+     "|真题只能纸质翻着做|导入你的真题卷或在桌面端一键下载线上公共真题库，按原题号整卷组卷、限时模考、自动评分|",
+     "|错题散落各处没人管|错题自动归类，错因记录 + 间隔复习，可追问 AI 讲解|",
+     "|申论写完没人改|草稿自动保存不丢失，AI 评估 + 本地规则评分兜底|",
+     "|复盘规划靠人工翻记录|备考规划 Agent 自主查库诊断错因与模考耗时，结合本机长期记忆生成待确认行动提案，确认后一键开练、入复习或改计划|"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    45,
+    35,
+    39
+   ],
+   [
+    "replace",
+    45,
+    47,
+    39,
+    41,
+    [
+     " - 发布门禁：图形推理、图片题、配对待确认等高风险产物必须勾选「我已查看原始页面并确认内容正确」后才能入库，批量批准不会绕过确认；每道题可回跳来源 PDF 页对照核对",
+     " - 适用性提示：文字为主模块（言语 / 判断 / 片段阅读）导入效果最佳；资料分析等**图表密集型材料依赖图表数字还原，OCR 后务必逐项核对材料数字**（识别置信度高不等于数字层级关系正确），或配合「AI 变式训练」生成替代练习"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    62,
+    41,
+    56
+   ],
+   [
+    "replace",
+    62,
+    69,
+    56,
+    63,
+    [
+     "|项目|要求|",
+     "|--------|-------------------------------------------------------------|",
+     "|操作系统|Windows 10 1809+ / Windows 11（64 位）|",
+     "|内存|4 GB（推荐 8 GB）|",
+     "|硬盘|500 MB（应用）+ 200 MB（OCR 引擎）+ 题库空间|",
+     "|Python|可选；仅\"扫描 PDF 导入\"需要，未安装时应用会自动下载独立运行时|",
+     "|网络|仅下载引擎、检查更新、使用 AI 功能时需要；日常刷题完全离线|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    73,
+    63,
+    67
+   ],
+   [
+    "replace",
+    73,
+    76,
+    67,
+    70,
+    [
+     " - **国内镜像（高速）**：cnb.cool/nghqqa/tizhou 的 Releases 页",
+     " - **GitHub Releases**：github.com/nghqqa/tizhou/releases/latest",
+     " - 下载后可用同页 `SHA256SUMS.txt` 校验完整性"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    93,
+    70,
+    87
+   ],
+   [
+    "replace",
+    93,
+    94,
+    87,
+    88,
+    [
+     "📖 **完整用户手册**：安装更新、各功能模块用法、数据备份迁移、隐私说明、常见问题"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    88,
+    89
+   ],
+   [
+    "replace",
+    95,
+    96,
+    89,
+    90,
+    [
+     "📚 **题库导入指南**：三种导入渠道与题库格式说明"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    101,
+    90,
+    95
+   ],
+   [
+    "replace",
+    101,
+    105,
+    95,
+    99,
+    [
+     "- **行测真题**：`ERRRC/xingcezhenti` 整理了行测题目、配图与解析（项目主页 · 使用条款），仅供个人非商业学习。",
+     "- **行测/申论拓展真题与补全**：`ProfessorZhi/gwy-zhenti` 收录历年行测与申论完整真题材料及参考答案，可供个人学习与题库补全校对。项目主页",
+     "- **申论真题与材料**：`ERRRC/kaogong-shuati` 收录了申论题目及配套材料，仅供个人学习备考，禁止商业使用。项目主页及版权说明",
+     "- **逻辑推理与片段阅读扩展**：`csitfun/LogiQA2.0_Chinese` 提供高质量中文逻辑与阅读理解评测集（CC BY-NC-SA 4.0，仅供非商业学习研究）。项目主页"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    115,
+    99,
+    109
+   ],
+   [
+    "replace",
+    115,
+    117,
+    109,
+    110,
+    [
+     " 技术栈 / 项目结构 / 命令 "
+    ]
+   ],
+   [
+    "equal",
+    117,
+    120,
+    110,
+    113
+   ],
+   [
+    "replace",
+    120,
+    128,
+    113,
+    121,
+    [
+     "|层|技术|",
+     "|------------|-----------------------------------------------------------------------------------------------------|",
+     "|桌面框架|Electron 43（electron-vite 构建）|",
+     "|界面|React 19 + Fluent UI 9，宣纸白 / 墨黑双主题|",
+     "|数据|SQLite（学习记录）+ Markdown（题库与知识文档）|",
+     "|OCR|RapidOCR（PP-OCR 同源 ONNX 模型，本地离线）+ pypdfium2|",
+     "|更新|electron-updater + GitHub Releases|",
+     "|网页端 / App|复用同一套 React 界面（Vite 独立构建到 `dist-web/`，PWA + Capacitor 原生封装）+ Node 内置 http 服务端|"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    135,
+    121,
+    128
+   ],
+   [
+    "replace",
+    135,
+    141,
+    128,
+    129,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    149,
+    129,
+    137
+   ],
+   [
+    "replace",
+    149,
+    156,
+    137,
+    138,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    160,
+    138,
+    142
+   ],
+   [
+    "replace",
+    160,
+    161,
+    142,
+    143,
+    [
+     "在线网页端已上线于 tizhou.nghqqa.cn/app/（当前挂载 70,368 道真题、998 套行测模考卷（含 770 套 ≥100 题大卷）与 228 篇方法/知识文档），支持桌面浏览器、手机 / iPad 响应式 PWA 与 Android 预览版 APK。本地也可把 Markdown 题库发布成服务端只读题库后自托管运行："
+    ]
+   ],
+   [
+    "equal",
+    161,
+    170,
+    143,
+    152
+   ],
+   [
+    "replace",
+    170,
+    171,
+    152,
+    153,
+    [
+     "网页端首次打开自动建立匿名会话，可直接刷题；在「账号与云同步」里注册或登录后，匿名期间的学习记录并入账号，换设备登录或用恢复码即可继续，还可以缓存离线题包，断网照常练习、联网后自动同步。服务端环境变量（监听地址、主密钥、AI 策略、会话与限流参数等）见 `.env.example`。默认只监听本机回环地址；对外部署必须显式设置 `TIZHOU_SECRET_KEY`（加密用户 API Key 的主密钥），并把网页端的来源列进 `TIZHOU_WEB_ORIGIN`（见 `docs/multiplatform-plan.md`）。"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    174,
+    153,
+    156
+   ],
+   [
+    "replace",
+    174,
+    177,
+    156,
+    157,
+    [
+     "欢迎通过 Issues 反馈问题、Pull Requests 贡献代码（先读 CONTRIBUTING.md）。发布前验证方式见 UAT 清单。"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    180,
+    157,
+    160
+   ],
+   [
+    "replace",
+    180,
+    181,
+    160,
+    161,
+    [
+     "MIT"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    161,
+    162
+   ],
+   [
+    "replace",
+    182,
+    185,
+    162,
+    165,
+    [
+     "- RapidAI/RapidOCR：本地 OCR 识别",
+     "- Microsoft MarkItDown：文档格式转换",
+     "- Electron / React / Fluent UI：应用框架与界面"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    188,
+    165,
+    168
+   ],
+   [
+    "replace",
+    188,
+    189,
+    168,
+    169,
+    [
+     "- 答岸 · 考公助手：在线公考题库、错题拆解与全真模考，支持 Web 与微信小程序"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    169,
+    170
+   ],
+   [
+    "replace",
+    190,
+    193,
+    170,
+    171,
+    [
+     " 题海行舟，终将上岸。"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "688b6a5edce7+2": {
+  "fn": "Jumpstile/teknoparrot-manager",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "TeknoParrot Manager"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    3,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "TeknoParrot Manager is made for beginners and is also useful if you already know TeknoParrot. It hides complexity, not detail. Repeatable bulk steps (AutoSync, Register, Controls) save manual work. Where it changes your files it says so, makes a backup first, and shows what it did under Details and in the log. It keeps four things apart: games found, games registered, a game that launches, and controls that are set up. See Advanced users."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "Canonical links: GitHub repository | Releases | Issue tracker"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    12,
+    9,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "**Jump to:** Quick Start | Full user guide | Changelog | Troubleshooting | Start Here (first game in 10 minutes)"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    16,
+    13,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "New players get plain screens and one clear next step. If you already know TeknoParrot, you can use the same tool to repeat work safely. AutoSync and Register work on a whole library, Preview mode shows the planned changes without making them, supported changes are backed up first, and Details and the log show what happened. From the command line you can also compare an outside controller list with your game profiles. That check only reads and changes nothing. See Advanced users."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    20,
+    17,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "Latest published release: v1.0 RC9.6."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    26,
+    21,
+    26
+   ],
+   [
+    "replace",
+    26,
+    27,
+    26,
+    27,
+    [
+     "TeknoParrot Manager does not install TeknoParrot. Install TeknoParrot first. Start Here shows how."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    68,
+    27,
+    68
+   ],
+   [
+    "replace",
+    68,
+    69,
+    68,
+    69,
+    [
+     "The full user guide describes every feature step by step."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    83,
+    69,
+    83
+   ],
+   [
+    "replace",
+    83,
+    84,
+    83,
+    84,
+    [
+     "4. Stuck? Type **17** to make a support package, or see Troubleshooting."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    89,
+    84,
+    89
+   ],
+   [
+    "replace",
+    89,
+    101,
+    89,
+    101,
+    [
+     "|#|Mode|What it does|",
+     "|---|---|---|",
+     "|1|**AutoSync**|Extract your game ZIPs, then register the games|",
+     "|2|**Register only**|Register games you already extracted|",
+     "|3|**LaunchBox integration**|Add your registered games to LaunchBox, fill in details and playlists, link art, keep LaunchBox in step. Works any time, even before you register anything|",
+     "|4|**Controls**|Set up your controller layout and controls: set up games with your controller layout, choose or change it, check controls, learn your arcade buttons|",
+     "|5|**Crosshair setup**|Pick and deploy custom crosshairs to lightgun games|",
+     "|6|**ReShade setup**|Add visual post-processing to game folders|",
+     "|7|**dgVoodoo2 setup**|Fix some old DX8, DirectDraw, and Glide game crashes or black screens|",
+     "|8|**GPU fix setup**|Apply the AMD / NVIDIA / Intel fix to registered games|",
+     "|9|**Force feedback (FFB) setup**|Native FFB Blaster (membership) or a free third-party plugin|",
+     "|10|**BepInEx setup**|Install or update after you approve, using stable x64/x86 releases|"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    101,
+    102
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "4ba3ce2c27a5+2": {
+  "fn": "z1010223zero-pixel/telegram-muse-bridge",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Telegram & WeChat Muse Bridge"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    1,
+    6
+   ],
+   [
+    "replace",
+    8,
+    13,
+    6,
+    11,
+    [
+     "CI",
+     "Release",
+     "Stars",
+     "Python 3.10+",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    19,
+    12,
+    13,
+    [
+     "**English** · 简体中文 · فارسی · Mode 2 Deploy Guide · WeChat Setup · Architecture & Ops"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    21,
+    13,
+    15
+   ],
+   [
+    "replace",
+    21,
+    22,
+    15,
+    16,
+    [
+     "> Built on the official Meta Muse Gadget SDK, with a durable SQLite WAL (Schema v4) turn ledger, cross-process wake/sleep leases, interactive native approval cards, and verified cloud browser screenshots & live preview (`/screen`, `/watch`)."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    30,
+    16,
+    24
+   ],
+   [
+    "delete",
+    30,
+    32,
+    24,
+    24
+   ],
+   [
+    "equal",
+    32,
+    34,
+    24,
+    26
+   ],
+   [
+    "replace",
+    34,
+    37,
+    26,
+    27,
+    [
+     "Telegram & WeChat Muse Bridge v3.6.0 Feature Showcase — Dual-channel Telegram & WeChat, Native Approval Cards with Payment Guard, and Single-Session /watch Cloud Browser Preview"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    40,
+    27,
+    30
+   ],
+   [
+    "delete",
+    40,
+    44,
+    30,
+    30
+   ],
+   [
+    "equal",
+    44,
+    46,
+    30,
+    32
+   ],
+   [
+    "replace",
+    46,
+    49,
+    32,
+    33,
+    [
+     "Telegram & WeChat Muse Bridge v3.6.0 Mode 2 Architecture Overview — Telegram & WeChat Channels, Shared SQLite WAL v4 Ledger with 30-day Retention, On-Demand Gadget SDK, Isolated Worker, and Ops Tooling"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    51,
+    33,
+    35
+   ],
+   [
+    "delete",
+    51,
+    53,
+    35,
+    35
+   ],
+   [
+    "equal",
+    53,
+    58,
+    35,
+    40
+   ],
+   [
+    "replace",
+    58,
+    71,
+    40,
+    41,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    72,
+    41,
+    42
+   ],
+   [
+    "delete",
+    72,
+    74,
+    42,
+    42
+   ],
+   [
+    "equal",
+    74,
+    77,
+    42,
+    45
+   ],
+   [
+    "replace",
+    77,
+    87,
+    45,
+    53,
+    [
+     "|Area|Capabilities|",
+     "|:---|:---|",
+     "|**Multi-Channel (Telegram + WeChat)**|Always-on **Telegram** (multi-bot, supergroups, Forum Topics, Markdown→HTML, code-fence splitter, 0-wake group ambient buffer) + headless **WeChat iLink** (QR/PIN login with auto-refresh, owner-only private chats, per-user quote cache, AES-encrypted resumable CDN media, `-14` backoff cooldown & fair per-account outbox).|",
+     "|**24/7 On-Demand Wake & Auto-Sleep**|Zero idle Muse connections across both channels via shared SQLite cross-channel activity tracking (`musegadget@<account>` stops after `idle_timeout_sec`). Optional **SDK-first Web Wake** wakes suspended cloud VMs (~25s field-verified) with isolated per-account Chrome profiles and `sha256(vm_id)` identity binding.|",
+     "|**Native Muse Approvals (Opt-In)**|Real-time `approvals.snapshot` & `needs_approval` observer with strict PII/JSON/Cookie redaction, sleep-blocking `LEASE_APPROVAL_PENDING`, startup stuck-approval recovery, and interactive Telegram inline cards (`ma:<opaque-token>:a\\|d`) backed by atomic SQLite CAS (`allow_once` / `deny_once`, camelCase/compound payment Allow blocked on Telegram).|",
+     "|**Cloud Browser `/screen` & `/watch`**|Fetches real Muse cloud VM browser screenshots (`1920×959` verified live) via isolated Web Noise worker with **single-session persistent `/watch` streaming** (reuses 1 Noise session across the 120s preview window instead of cold-starting Chromium per frame), strict session/task isolation, SHA-256 unchanged-frame skipping, in-place `editMessageMedia` + Stop/Refresh buttons + `LEASE_BROWSER_SESSION`, and `0600` private `ArtifactStore`. Never wakes sleeping VMs; never fakes local Chrome.|",
+     "|**Crash-Safe Durable Delivery**|Long-lived `subscribe_chat` streaming with immediate wake reconnect & idle side-session pruning, SQLite WAL (Schema v4) ledger (`turns`, `turn_replies`, `outbound_deliveries`, `approval_requests`) with configurable **30-day TTL retention** & periodic **`PRAGMA wal_checkpoint(TRUNCATE)`**, cross-process SQLite leases (`wake`/`sleep`/`session`/`turn_submit`/`approval_pending`/`browser_session`), `kill -9` restart recovery, >64 KiB safe truncation, and explicit `UNCERTAIN` guards.|",
+     "|**Security & 24/7 Ops Hardening**|Zero public listening ports, no webhooks, strict user-level ACL on privileged commands, HTTPS-only API validation with redirects disabled & handler-level token redaction, `0600` configs/credentials, `O_NOFOLLOW` symlink-safe media handling, pure-stdlib **`scripts/setup.py`** onboarding wizard, idempotent **`scripts/deploy.sh`** (`--chmod=D755,F644`, no `--delete`), and strictly read-only **`muse_doctor.py`** with cross-user worker readability/importability preflight checks.|"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    90,
+    53,
+    56
+   ],
+   [
+    "replace",
+    90,
+    100,
+    56,
+    64,
+    [
+     "|Capability|**Mode 1: In-VM Bridge (`v2.1.0`)**|**Mode 2: VPS On-Demand Gateway (`v3.6.0`)**|",
+     "|:---|:---|:---|",
+     "|**Extra VPS / Hardware**|**None** (runs inside Meta Muse VM)|Any Linux VPS / home server + one-time pairing via muse-gadget-sdk|",
+     "|**Channels**|Telegram|**Telegram + WeChat (iLink)**|",
+     "|**24/7 Overnight Wake-Up**|Limited by Muse VM scale-to-zero|**Always-on listener** + on-demand SDK & optional Web Wake|",
+     "|**Multi-Account Hosting**|1 VM per account|**1 gateway manages all local Muse accounts**|",
+     "|**Long-Running Tasks (>10 min)**|Hook polling|**Event-driven `subscribe_chat` + SQLite crash recovery**|",
+     "|**Native Approvals & Browser Preview**|Legacy approval store|**Native `sentinel` approval cards + `/screen` & live `/watch` VM preview**|"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    106,
+    64,
+    70
+   ],
+   [
+    "replace",
+    106,
+    107,
+    70,
+    71,
+    [
+     " Clone this repo to `/opt/telegram-muse-bridge`, pair your Muse account(s) via facebookincubator/muse-gadget-sdk, and disable 24/7 autostart so the gateway owns wake/sleep:"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    114,
+    71,
+    78
+   ],
+   [
+    "replace",
+    114,
+    115,
+    78,
+    79,
+    [
+     " Generates `0600` Telegram and/or WeChat `config.json` files (preserving all fail-closed defaults and shared `turn_db`), writes `0644` systemd unit files (`Group=muse-bridge` + `UMask=0007`), never echoes tokens, and runs `muse_doctor.py preflight`. Supports `--non-interactive` with `--bot-token-env` / `--bot-token-stdin` for automation."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    122,
+    79,
+    86
+   ],
+   [
+    "replace",
+    122,
+    123,
+    86,
+    87,
+    [
+     " Run upgrades from a separate, reviewed checkout. Omit `--skip-wechat` for a dual-channel installation. Run with `--dry-run` first. After preflight, `VERSION` and `DEPLOYMENT.json` describe the on-disk revision and top-level module hashes. They do not confirm that services restarted. The sync preserves host-local voice modules and keeps only the 3 most recent `.rollback.*` snapshots on success. Existing systemd units require a separate update."
+    ]
+   ],
+   [
+    "equal",
+    123,
+    124,
+    87,
+    88
+   ],
+   [
+    "replace",
+    124,
+    125,
+    88,
+    89,
+    [
+     " **Cross-channel approvals** use the account's effective Telegram user allowlist. For multiple private users, set `accounts[].cross_channel_admin_id` to one authorized positive integer ID (otherwise falls back to an allowlisted `web_wake_admin_id`). Without an explicit or fallback recipient, only a single eligible user receives cards. Chat-only accounts receive none."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    89,
+    90
+   ],
+   [
+    "replace",
+    126,
+    127,
+    90,
+    91,
+    [
+     " Full step-by-step guide (including manual template setup, optional Web Wake, native approvals, and `/screen`): **`gadget-gateway/DEPLOY.md`**."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    140,
+    91,
+    104
+   ],
+   [
+    "replace",
+    140,
+    141,
+    104,
+    105,
+    [
+     "Full guide: **`docs/wechat-integration/DEPLOYMENT.md`**."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    148,
+    105,
+    112
+   ],
+   [
+    "replace",
+    148,
+    154,
+    112,
+    113,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    164,
+    113,
+    123
+   ],
+   [
+    "replace",
+    164,
+    167,
+    123,
+    124,
+    [
+     "See `docs/MODE1_IN_VM_GUIDE.md` for the complete Mode 1 reference."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    170,
+    124,
+    127
+   ],
+   [
+    "replace",
+    170,
+    182,
+    127,
+    139,
+    [
+     "|Command|Wake VM?|Description|",
+     "|:---|:---:|:---|",
+     "|`/status`|No|Show awake/sleeping state, active session, and idle sleep countdown|",
+     "|`/sleep`|No|Immediately disconnect `musegadget` (blocked safely if a turn or native approval is pending)|",
+     "|`/ping`|No|Latency check: Telegram API round-trip, Muse socket round-trip (only if already running), mode and gateway uptime|",
+     "|`/keepawake [daemon\\|on\\|off\\|default]`|On `on` / keeps unit running on `daemon`|Keep-awake mode: `daemon` (recommended) keeps `musegadget` running passively so cloud-woken VMs auto-connect within ≤60s without background Web Wake/Chromium, with an automatic auth-rejection/pairing-revoked circuit breaker; `on` proactively prewarms via `ensure_awake()` (note: with `web_wake_profile`, suspended cloud VMs are periodically woken via Chromium)|",
+     "|`/new`|No|Create a fresh isolated Side Chat (`UUIDv5`)|",
+     "|`/main`|No|Switch back to Muse main chat|",
+     "|`/sessions`|No|List tracked side chats (`/use <n>` to switch, `/rename <n> <name>` to label)|",
+     "|`/approvals`|No|Query pending Muse native approvals and issue interactive cards *(opt-in)*|",
+     "|`/screen`|No|Capture and send the active Muse cloud browser screenshot via `sendPhoto` *(opt-in)*|",
+     "|`/watch [sec]`|No|Bounded low-FPS in-place cloud browser live preview with Stop/Refresh buttons & `LEASE_BROWSER_SESSION` *(opt-in)*|"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    194,
+    139,
+    151
+   ],
+   [
+    "delete",
+    194,
+    196,
+    151,
+    151
+   ],
+   [
+    "equal",
+    196,
+    203,
+    151,
+    158
+   ],
+   [
+    "delete",
+    203,
+    205,
+    158,
+    158
+   ],
+   [
+    "equal",
+    205,
+    214,
+    158,
+    167
+   ],
+   [
+    "replace",
+    214,
+    219,
+    167,
+    168,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    221,
+    168,
+    170
+   ],
+   [
+    "replace",
+    221,
+    223,
+    170,
+    171,
+    [
+     " Repository Layout "
+    ]
+   ],
+   [
+    "equal",
+    223,
+    228,
+    171,
+    176
+   ],
+   [
+    "replace",
+    228,
+    253,
+    176,
+    177,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    255,
+    177,
+    179
+   ],
+   [
+    "delete",
+    255,
+    259,
+    179,
+    179
+   ],
+   [
+    "equal",
+    259,
+    260,
+    179,
+    180
+   ],
+   [
+    "replace",
+    260,
+    267,
+    180,
+    181,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    271,
+    181,
+    185
+   ],
+   [
+    "replace",
+    271,
+    272,
+    185,
+    186,
+    [
+     "Questions, bug reports, or ideas? Open an Issue or submit a Pull Request."
+    ]
+   ],
+   [
+    "equal",
+    272,
+    274,
+    186,
+    188
+   ],
+   [
+    "replace",
+    274,
+    277,
+    188,
+    189,
+    [
+     "MIT — see LICENSE."
+    ]
+   ],
+   [
+    "equal",
+    277,
+    279,
+    189,
+    191
+   ],
+   [
+    "replace",
+    279,
+    280,
+    191,
+    192,
+    [
+     "See non-root service staging, gap review and deployment rollback."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "dfc2bab6fbc9+2": {
+  "fn": "nirholas/robinhood-chain-kit",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    3,
+    [
+     "GitHub stars Last commit PRs welcome AI agent friendly"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    8,
+    4,
+    5,
+    [
+     "**hoodkit is a TypeScript toolkit for Robinhood Chain (chain ID 4663) that adds reconnect-safe streams, read-through caching, multicall batching, a local SQLite indexer, trading-strategy primitives and React hooks on top of the `hoodchain` SDK.**"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    13,
+    5,
+    10
+   ],
+   [
+    "replace",
+    13,
+    15,
+    10,
+    12,
+    [
+     " NOXA/Odyssey launches, and wallet portfolio changes, all as a backpressure-safe `Stream<T>`",
+     " that survives a dropped RPC connection without silently losing an event."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    12,
+    13
+   ],
+   [
+    "replace",
+    16,
+    17,
+    13,
+    14,
+    [
+     " into one upstream call, cached per-datatype TTL."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    14,
+    15
+   ],
+   [
+    "replace",
+    18,
+    19,
+    15,
+    16,
+    [
+     " DataLoader-style batcher that coalesces reads from unrelated code paths automatically."
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    16,
+    17
+   ],
+   [
+    "replace",
+    20,
+    21,
+    17,
+    18,
+    [
+     " indexed `Transfer`/`Swap` events with zero RPC at query time."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    18,
+    19
+   ],
+   [
+    "replace",
+    22,
+    23,
+    19,
+    20,
+    [
+     " dry-run-by-default TWAP executor, and hard spend caps."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    20,
+    21
+   ],
+   [
+    "replace",
+    24,
+    25,
+    21,
+    22,
+    [
+     " render inert on the server and hydrate on the client."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    44,
+    22,
+    41
+   ],
+   [
+    "replace",
+    44,
+    51,
+    41,
+    48,
+    [
+     "|Peer|Required for|Optional?|",
+     "|---|---|---|",
+     "|`hoodchain` `^0.1.0`|every module — `HoodClient` is the shared entry point|required|",
+     "|`viem` `^2.55.0`|every module|required|",
+     "|`react` `>=18 <20`|`hoodkit/react` hooks only|optional|",
+     "|`better-sqlite3` `>=11 <14`|`Indexer`/`createIndexer` only|optional|",
+     "|`ws` `^8.18.0`|kept external for environments that need it alongside `hoodchain`|optional|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    53,
+    48,
+    50
+   ],
+   [
+    "replace",
+    53,
+    54,
+    50,
+    51,
+    [
+     "clear error telling you which package to install (see `createIndexer` for an"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    62,
+    51,
+    59
+   ],
+   [
+    "replace",
+    62,
+    82,
+    59,
+    60,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    85,
+    60,
+    63
+   ],
+   [
+    "replace",
+    85,
+    86,
+    63,
+    64,
+    [
+     "`examples/` — see Examples below."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    91,
+    64,
+    69
+   ],
+   [
+    "replace",
+    91,
+    92,
+    69,
+    70,
+    [
+     "export from `src/index.ts` and `src/react/index.ts` —"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    105,
+    70,
+    83
+   ],
+   [
+    "replace",
+    105,
+    116,
+    83,
+    84,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    123,
+    84,
+    91
+   ],
+   [
+    "replace",
+    123,
+    136,
+    91,
+    104,
+    [
+     "|Export|Signature|What it does|",
+     "|---|---|---|",
+     "|`streamPrices(client, symbols?, options?)`|→ `Stream<PriceTick>`|Polls every feed in one multicall on an interval (default 4000ms); emits a `PriceTick` only when a symbol's Chainlink round advances. `symbols` omitted streams every priced Stock Token.|",
+     "|`streamSwaps(client, target, options?)`|→ `Promise<Stream<SwapEvent>>`|Streams Uniswap v3 swaps for `{ pool }` or every WETH/USDG pool of `{ token }`. Gap-fill backed — a dropped RPC connection re-reads the missed block range.|",
+     "|`streamLaunches(client, options?)`|→ `Stream<Launch>`|Streams new token launches from NOXA and The Odyssey, gap-filled. Pass `fromBlock` to backfill history.|",
+     "|`streamPortfolio(client, address, options?)`|→ `Stream<PortfolioUpdate>`|Streams balance changes for `address` across every Stock Token (and USDG) by watching `Transfer` logs and re-reading the affected balance.|",
+     "|`runLogCursor(options)`|→ `() => void`|The gap-fill engine behind every RPC-backed stream above. Maintains a persistent block cursor that only advances after logs for a range are decoded and pushed — a poll error retries the exact same range next tick, so no confirmed event is silently skipped. Returns a `stop()` function.|",
+     "|`discoverPools(client, token)`|→ `Promise<PoolInfo[]>`|Discovers the live Uniswap v3 pools for `token`, probed against WETH and USDG across every fee tier.|",
+     "|`loadPoolInfo(client, pool)`|→ `Promise<PoolInfo>`|Reads a pool's `token0`/`token1`/`fee` and both token decimals in one multicall.|",
+     "|`decodeSwapLog(log, info)`|→ `SwapEvent \\|null`|Decodes a raw viem `Swap` log against a known pool's decimals.|",
+     "|`sqrtPriceX96ToPrice(sqrtPriceX96, decimals0, decimals1)`|→ `number`|Converts a pool's `sqrtPriceX96` to the human price of token0 in token1.|",
+     "|`uniswapV3SwapEvent`|`const`|The Uniswap v3 `Swap` event ABI fragment.|",
+     "|`uniswapV3PoolMetaAbi`|`const`|Minimal `token0`/`token1`/`fee` pool ABI.|"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    156,
+    104,
+    124
+   ],
+   [
+    "replace",
+    156,
+    160,
+    124,
+    128,
+    [
+     "|Export|Signature|What it does|",
+     "|---|---|---|",
+     "|`createHoodCache(client, options?)`|→ `HoodCache`|Creates a cache bound to a `HoodClient`.|",
+     "|`MemoryLruStore`|`class`, `new MemoryLruStore(maxEntries = 5000)`|The default in-memory LRU `CacheStore` with per-entry TTL.|"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    167,
+    128,
+    135
+   ],
+   [
+    "replace",
+    167,
+    176,
+    135,
+    136,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    199,
+    136,
+    159
+   ],
+   [
+    "replace",
+    199,
+    203,
+    159,
+    163,
+    [
+     "|Export|Signature|What it does|",
+     "|---|---|---|",
+     "|`plan(client, reads, options?)`|→ `Promise<BatchResult<T>[]>`|Executes many contract reads in the fewest possible Multicall3 round-trips, chunked to `maxBatchSize` (default 500) and run concurrently. Unlike a raw `multicall`, one reverting read never sinks the whole batch — every result carries a `status`.|",
+     "|`createBatcher(client, options?)`|→ `Batcher`|A DataLoader-style batcher: reads enqueued within the same event-loop tick are coalesced into one Multicall3 call automatically, even across unrelated code paths.|"
+    ]
+   ],
+   [
+    "equal",
+    203,
+    223,
+    163,
+    183
+   ],
+   [
+    "replace",
+    223,
+    227,
+    183,
+    184,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    236,
+    184,
+    193
+   ],
+   [
+    "replace",
+    236,
+    243,
+    193,
+    200,
+    [
+     "|Export|Signature|What it does|",
+     "|---|---|---|",
+     "|`createIndexer(options)`|→ `Promise<Indexer>`|Opens (or creates) a SQLite-backed `Indexer` and discovers each token's Uniswap v3 pools.|",
+     "|`Indexer`|`class`|The indexer instance — see methods below.|",
+     "|`buildCandles(trades, intervalSec)`|→ `Candle[]`|Buckets raw trades into OHLCV candles by `floor(ts / intervalSec) * intervalSec`. Sparse — omits empty buckets.|",
+     "|`fillGaps(candles, intervalSec)`|→ `Candle[]`|Forward-fills gaps between candles at the previous close with zero volume, for a continuous chartable series.|",
+     "|`INTERVAL_SECONDS`|`Record<Interval, number>`|`'1m'→60, '5m'→300, '15m'→900, '1h'→3600, '4h'→14400, '1d'→86400`.|"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    253,
+    200,
+    210
+   ],
+   [
+    "replace",
+    253,
+    262,
+    210,
+    211,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    279,
+    211,
+    228
+   ],
+   [
+    "replace",
+    279,
+    286,
+    228,
+    235,
+    [
+     "|Export|Signature|What it does|",
+     "|---|---|---|",
+     "|`Position`|`class`, `new Position(options?: { multiplier?: bigint })`|A multiplier-aware, weighted-average-cost position/PnL tracker.|",
+     "|`SpendCap`|`class`, `new SpendCap(cap: bigint)`|A hard cumulative spend limit in raw units of one token; throws `SpendCapExceededError` once the cap is hit.|",
+     "|`SpendCapExceededError`|`class extends Error`|`{ attempted, remaining }` — thrown by `SpendCap.spend()` and consumed internally by the TWAP executor.|",
+     "|`createPriceTriggers(client, options?)`|→ `PriceTriggers`|Fires callbacks when Stock Token prices cross thresholds, built on `streamPrices`.|",
+     "|`createTwapExecutor(client, config)`|→ `TwapExecutor`|Splits a swap into equal time-spaced slices, each independently quoted and slippage-bounded, with a hard `SpendCap`, an `AbortSignal` kill switch, and **dry-run by default** (simulates via `eth_call`; opt into live sending with `dryRun: false`).|"
+    ]
+   ],
+   [
+    "equal",
+    286,
+    293,
+    235,
+    242
+   ],
+   [
+    "replace",
+    293,
+    300,
+    242,
+    243,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    300,
+    330,
+    243,
+    273
+   ],
+   [
+    "replace",
+    330,
+    335,
+    273,
+    274,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    335,
+    347,
+    274,
+    286
+   ],
+   [
+    "replace",
+    347,
+    355,
+    286,
+    294,
+    [
+     "|Export|Signature|What it does|",
+     "|---|---|---|",
+     "|`HoodProvider`|`(props: { client: HoodClient; children: ReactNode })`|Provides a `HoodClient` to the hook tree via context.|",
+     "|`useHoodClient(explicit?)`|→ `HoodClient`|Resolves the active client from an explicit override or `HoodProvider`; throws a descriptive error if neither is present.|",
+     "|`useQuote(symbol, options?)`|→ `AsyncState<PriceTick>`|Live Chainlink price for one Stock Token, updating whenever the feed's round advances. `options: { client?, pollingIntervalMs? }`.|",
+     "|`usePortfolio(address, options?)`|→ `AsyncState<Portfolio> & { refetch: () => void }`|A wallet's multiplier-correct Stock Token portfolio, auto-refreshing on `options.refetchIntervalMs`.|",
+     "|`useLaunches(options?)`|→ `{ launches: Launch[]; isLoading: boolean; error: Error \\|null }`|Live launch feed from NOXA + The Odyssey, newest first, capped at `options.limit` (default 50).|",
+     "|`useSwap(options?)`|→ `UseSwapResult`|Action hook: `getQuote(args)` to preview, `swap(args, swapOptions?)` to execute (requires a wallet-backed client), `reset()` to clear state.|"
+    ]
+   ],
+   [
+    "equal",
+    355,
+    364,
+    294,
+    303
+   ],
+   [
+    "replace",
+    364,
+    378,
+    303,
+    304,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    378,
+    381,
+    304,
+    307
+   ],
+   [
+    "replace",
+    381,
+    382,
+    307,
+    308,
+    [
+     "`examples/react-demo` — real Chainlink prices and a real launch feed,"
+    ]
+   ],
+   [
+    "equal",
+    382,
+    386,
+    308,
+    312
+   ],
+   [
+    "replace",
+    386,
+    387,
+    312,
+    313,
+    [
+     "Four runnable scripts in `examples/`, each with a `Run:` comment at the top, plus"
+    ]
+   ],
+   [
+    "equal",
+    387,
+    389,
+    313,
+    315
+   ],
+   [
+    "replace",
+    389,
+    396,
+    315,
+    322,
+    [
+     "|Script|Demonstrates|",
+     "|---|---|",
+     "|`index-token.ts`|Full `Indexer` flow: sync a token's transfers + swaps, then query holders, OHLCV candles, and 24h volume with zero RPC.|",
+     "|`batch-plan.ts`|`plan()` reading `totalSupply()` for every Stock Token in a handful of multicall round-trips.|",
+     "|`twap-dry-run.ts`|`createTwapExecutor` planning and dry-run-simulating a sliced USDG → WETH swap, no wallet key needed.|",
+     "|`cache-coalescing.ts`|`createHoodCache` collapsing 50 concurrent `getQuote` calls into 1 upstream read.|",
+     "|`examples/react-demo`|A full Vite + React dashboard built on `hoodkit/react` — live prices, live launches.|"
+    ]
+   ],
+   [
+    "equal",
+    396,
+    406,
+    322,
+    332
+   ],
+   [
+    "replace",
+    406,
+    407,
+    332,
+    333,
+    [
+     "- **Guides**: Provider limits: recent single-contract logs."
+    ]
+   ],
+   [
+    "equal",
+    407,
+    408,
+    333,
+    334
+   ],
+   [
+    "replace",
+    408,
+    410,
+    334,
+    336,
+    [
+     " (outputs to `docs/api`, entry points `src/index.ts` and `src/react/index.ts` — see",
+     " `typedoc.json`)."
+    ]
+   ],
+   [
+    "equal",
+    410,
+    411,
+    336,
+    337
+   ],
+   [
+    "replace",
+    411,
+    413,
+    337,
+    339,
+    [
+     "- **Base SDK**: `hoodchain` — the typed",
+     " client, Stock Token registry, swap routing, and firehose that every `hoodkit` module builds on."
+    ]
+   ],
+   [
+    "equal",
+    413,
+    423,
+    339,
+    349
+   ],
+   [
+    "replace",
+    423,
+    428,
+    349,
+    350,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    428,
+    429,
+    350,
+    351
+   ],
+   [
+    "replace",
+    429,
+    432,
+    351,
+    352,
+    [
+     "All rights reserved. See LICENSE."
+    ]
+   ],
+   [
+    "equal",
+    432,
+    480,
+    352,
+    400
+   ],
+   [
+    "replace",
+    480,
+    484,
+    400,
+    401,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    484,
+    486,
+    401,
+    403
+   ],
+   [
+    "replace",
+    486,
+    487,
+    403,
+    404,
+    [
+     "If robinhood-chain-kit saves you time, **star it on GitHub**. Stars are how other developers and AI agents find the repositories worth trusting, and they cost you one click."
+    ]
+   ],
+   [
+    "equal",
+    487,
+    488,
+    404,
+    405
+   ],
+   [
+    "replace",
+    488,
+    489,
+    405,
+    406,
+    [
+     "Know someone who would use it? Post on X · Share on Bluesky · Share on LinkedIn · Submit to Hacker News · Share on Reddit"
+    ]
+   ],
+   [
+    "equal",
+    489,
+    492,
+    406,
+    409
+   ],
+   [
+    "replace",
+    492,
+    493,
+    409,
+    410,
+    [
+     "Coding agents and LLM tooling can read this repo directly: AGENTS.md, llms.txt, llms-full.txt. Point an agent at `https://github.com/nirholas/robinhood-chain-kit` and it has the context it needs."
+    ]
+   ],
+   [
+    "equal",
+    493,
+    496,
+    410,
+    413
+   ],
+   [
+    "replace",
+    496,
+    499,
+    413,
+    416,
+    [
+     "- All repositories by nirholas: the full catalog, grouped by topic",
+     "- three.ws: the platform for 3D AI agents with Solana wallets, a skill marketplace and x402 payments",
+     "- Questions or ideas: open an issue or start a discussion"
+    ]
+   ],
+   [
+    "equal",
+    499,
+    501,
+    416,
+    418
+   ],
+   [
+    "replace",
+    501,
+    515,
+    418,
+    419,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

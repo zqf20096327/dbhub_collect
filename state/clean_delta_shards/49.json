@@ -43257,5 +43257,2737 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "67c38bc9d640+2": {
+  "fn": "bcgov/quickstart-openshift",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    4,
+    [
+     "MIT License",
+     "Merge",
+     "Analysis",
+     "Scheduled"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    9,
+    4,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "A plain-language guide for directors, product owners and Ministry Information Security Officers (MISOs) on how this template supports a Security Threat and Risk Assessment (STRA) and a Statement of Acceptable Risks (SoAR) is in docs/stra-soar-devops.md."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    13,
+    10,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "This repository provides a template to rapidly deploy a modern web application stack to OpenShift using GitHub Actions, incorporating best practices for CI/CD, security, and observability. By hitting the ground running we can save weeks‑to‑months of development time, receive regular updates, and built‑in **Maintenance Mode Automation**, which allows an app to go on autopilot for security and dependency updates. This limits developer involvement to critical issues only, drastically reducing labor costs and freeing up resources for higher priority work."
+    ]
+   ],
+   [
+    "equal",
+    14,
+    20,
+    14,
+    20
+   ],
+   [
+    "replace",
+    20,
+    22,
+    20,
+    22,
+    [
+     "* A subset of **OWASP ASVS** Level 1 and 2 controls at the platform and pipeline layer (see SECURITY.md)",
+     "* Automatic dependency patching via bcgov/renovate-config"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    33,
+    22,
+    33
+   ],
+   [
+    "replace",
+    33,
+    37,
+    33,
+    36,
+    [
+     " * Database: Postgres, Flyway",
+     " * Frontend: TypeScript, React, Caddy Server with Coraza WAF (prefers native `fetch` over Axios)",
+     " * Backend: TypeScript, Nest.js"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    40,
+    36,
+    39
+   ],
+   [
+    "replace",
+    40,
+    41,
+    39,
+    40,
+    [
+     "Setup takes an hour or less. Scripts in `scripts/` do the GitHub and OpenShift parts. Each one previews its changes by default, makes them only with `--apply`, and is safe to re-run: it changes only what differs and leaves everything else alone. Running any of them without `--apply` verifies the setup: it ends with `All set: nothing to change.`, or exits non-zero with the number of things to change. It confirms secrets exist but can't verify their values. Run them yourself, with your own logins."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    44,
+    40,
+    43
+   ],
+   [
+    "replace",
+    44,
+    46,
+    43,
+    45,
+    [
+     "1. **Accounts** (by hand): GitHub accounts for the team. For BC Government, also IDIR accounts and membership in the bcgov GitHub organization (instructions).",
+     "2. **OpenShift namespaces** (by hand): request a project set (DEV, TEST and PROD) from Platform Services at the registry. You get a licence plate, e.g. `abc123`, and namespaces `abc123-dev`, `abc123-test` and `abc123-prod`."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    48,
+    45,
+    47
+   ],
+   [
+    "replace",
+    48,
+    52,
+    47,
+    49,
+    [
+     "4. **Log in** (by hand): `gh auth login`, then in the OpenShift console select your name (top right) > `Copy login command` and paste it into a shell (`oc login --token=... --server=...`). You need admin rights on the repo and edit rights in all three namespaces.",
+     " Then run steps 5 to 7 with one command, which previews by default and exits non-zero if anything needs changing; add `--apply` to make the changes:"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    55,
+    49,
+    52
+   ],
+   [
+    "replace",
+    55,
+    56,
+    52,
+    53,
+    [
+     "5. **OpenShift deploy account** (optional helper; see by hand): creates the `github-actions` service account, `edit` role binding and token Secret in each namespace."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    59,
+    53,
+    56
+   ],
+   [
+    "replace",
+    59,
+    60,
+    56,
+    57,
+    [
+     "6. **GitHub environments, secrets and variables** (optional helper; see by hand): creates the `test` and `prod` environments, and sets the `OC_NAMESPACE` variable and `OC_TOKEN` and `DB_PASSWORD` secrets for pull requests (repository level), TEST and PROD, plus the `OC_SERVER` variable. Without `--plate` it reads the plate from existing `OC_NAMESPACE` variables. It won't generate a `DB_PASSWORD` for a namespace that already has a database, since a new password would lock the app out. Secrets that are already set are never overwritten. Secret values are piped from `oc` or `openssl` straight into `gh secret set`; they're never printed or written to disk, and previews show only the secret's name."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    63,
+    57,
+    60
+   ],
+   [
+    "replace",
+    63,
+    64,
+    60,
+    61,
+    [
+     "7. **GitHub repository settings**: the `main` ruleset, pull request settings and private vulnerability reporting (see Repository Configuration)."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    67,
+    61,
+    64
+   ],
+   [
+    "replace",
+    67,
+    69,
+    64,
+    66,
+    [
+     "8. **First pull request**: open one to run the pipeline, then make the packages public (see Packages).",
+     "9. **Optional** (by hand): SonarCloud, Renovate, Sysdig, a vanity URL with TLS, PROD deployment rules and team members, all described below."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    72,
+    66,
+    69
+   ],
+   [
+    "replace",
+    72,
+    73,
+    69,
+    70,
+    [
+     "Workflows read these values. Repository-level values are used by pull request deploys; `test` and `prod` environment values override them for those deploys. Steps 5 and 6 set the required ones."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    70,
+    71
+   ],
+   [
+    "replace",
+    74,
+    75,
+    71,
+    72,
+    [
+     "|Environment|Name|Description|"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    72,
+    73
+   ],
+   [
+    "replace",
+    76,
+    93,
+    73,
+    90,
+    [
+     "|none|`vars.OC_SERVER`|OpenShift API server URL (repository-level)|",
+     "|none|`vars.OC_NAMESPACE`|PR namespace, `<plate>-dev`|",
+     "|none|`secrets.OC_TOKEN`|PR service token|",
+     "|none|`secrets.DB_PASSWORD`|PR database password|",
+     "|test|`vars.OC_NAMESPACE`|TEST namespace, `<plate>-test`|",
+     "|test|`secrets.OC_TOKEN`|TEST service token|",
+     "|test|`secrets.DB_PASSWORD`|TEST database password|",
+     "|prod|`vars.OC_NAMESPACE`|PROD namespace, `<plate>-prod`|",
+     "|prod|`secrets.OC_TOKEN`|PROD service token|",
+     "|prod|`secrets.DB_PASSWORD`|PROD database password|",
+     "|none (opt)|`vars.ROUTE_HOST`|Vanity URL hostname (repository-level)|",
+     "|prod (opt)|`vars.S3_BUCKET`|S3 bucket name for offsite database backups|",
+     "|prod (opt)|`vars.S3_ENDPOINT`|S3 endpoint URL (e.g. `https://nrs.objectstore.gov.bc.ca`)|",
+     "|prod (opt)|`secrets.S3_USER`|S3 access key ID for offsite database backups|",
+     "|prod (opt)|`secrets.S3_PASSWORD`|S3 secret access key for offsite database backups|",
+     "|none (opt)|`secrets.SONAR_TOKEN_BACKEND`, `secrets.SONAR_TOKEN_FRONTEND`|See SonarCloud|",
+     "|none (opt)|`secrets.SYSDIG_API_TOKEN`|PROD alert sync|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    94,
+    90,
+    91
+   ],
+   [
+    "replace",
+    94,
+    95,
+    91,
+    92,
+    [
+     "`DB_PASSWORD` is generated separately for each environment. Don't change it after the first deploy: PostgreSQL keeps its first password."
+    ]
+   ],
+   [
+    "equal",
+    95,
+    96,
+    92,
+    93
+   ],
+   [
+    "replace",
+    96,
+    97,
+    93,
+    94,
+    [
+     "**Copied the template before `OC_NAMESPACE` became a variable?** Move it: `gh variable set OC_NAMESPACE --body <plate>-dev`, and the same with `--env test` / `--env prod` (or run `scripts/setup-environments.sh --apply`). The old secret is unused and can be deleted."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    100,
+    94,
+    97
+   ],
+   [
+    "replace",
+    100,
+    101,
+    97,
+    98,
+    [
+     "Steps 5 and 6 above are an optional helper. Everything they do can be done by hand, as below."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    98,
+    99
+   ],
+   [
+    "replace",
+    102,
+    103,
+    99,
+    100,
+    [
+     "Variables and secrets are consumed by workflows. Variables are visible in workflows and logs, while secrets are hidden/redacted."
+    ]
+   ],
+   [
+    "equal",
+    103,
+    121,
+    100,
+    118
+   ],
+   [
+    "replace",
+    121,
+    122,
+    118,
+    119,
+    [
+     "1. Login to your OpenShift console, e.g. Silver or Gold."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    145,
+    119,
+    142
+   ],
+   [
+    "replace",
+    145,
+    146,
+    142,
+    143,
+    [
+     "1. Create and copy a token. It cannot be retrieved again:"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    149,
+    143,
+    146
+   ],
+   [
+    "replace",
+    149,
+    150,
+    146,
+    147,
+    [
+     "1. Save it as the `OC_TOKEN` secret: repository level for `<plate>-dev` (pull requests), or in the `test` / `prod` environment for those namespaces. To pipe it straight in without printing it:"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    154,
+    147,
+    151
+   ],
+   [
+    "replace",
+    154,
+    155,
+    151,
+    152,
+    [
+     "* Alternate steps using an inline template can be found here. `scripts/setup-openshift.sh` uses the same approach: a `github-actions-token` Secret of type `kubernetes.io/service-account-token`, which doesn't expire."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    160,
+    152,
+    157
+   ],
+   [
+    "replace",
+    160,
+    161,
+    157,
+    158,
+    [
+     "Teams will receive a set of project namespaces, usually DEV (for PRs), TEST and PROD. TOOLS namespaces (e.g. Jenkins, shared Oracle resources) are not used here. Provided by your OpenShift platform team."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    168,
+    158,
+    165
+   ],
+   [
+    "replace",
+    168,
+    169,
+    165,
+    166,
+    [
+     "OpenShift API server URL for your cluster. One repository-level variable, shared by pull requests, TEST and PROD (not set per environment)."
+    ]
+   ],
+   [
+    "equal",
+    169,
+    192,
+    166,
+    189
+   ],
+   [
+    "replace",
+    192,
+    193,
+    189,
+    190,
+    [
+     "* Alert templates live in `monitoring/alerts/`. Add or remove files to customize the alert set per app — see `bcgov/actions-openshift/sysdig-monitor` for the template schema and placeholder vocabulary."
+    ]
+   ],
+   [
+    "equal",
+    193,
+    196,
+    190,
+    193
+   ],
+   [
+    "replace",
+    196,
+    197,
+    193,
+    194,
+    [
+     "Vanity URL hostname for the application (e.g., `myapp.gov.bc.ca`, hostname only, no scheme). Optional repository variable. While it is unset, the standalone `Cert Keeper` workflow (`cert-keeper.yml`) does nothing."
+    ]
+   ],
+   [
+    "equal",
+    197,
+    200,
+    194,
+    197
+   ],
+   [
+    "replace",
+    200,
+    201,
+    197,
+    198,
+    [
+     "* Once `ROUTE_HOST` is set, `Cert Keeper` runs daily and by hand. It reads the certificate the host serves. If the host has no valid certificate, or a third or less of its life is left, it gets a free Let's Encrypt certificate and installs it on the PROD vanity Route (`<repository>-vanity-url`). Otherwise it stops. If a run fails, it opens an issue and notifies CODEOWNERS (ensure `.github/codeowners` has at least one uncommented `@user` handle)."
+    ]
+   ],
+   [
+    "equal",
+    201,
+    202,
+    198,
+    199
+   ],
+   [
+    "replace",
+    202,
+    203,
+    199,
+    200,
+    [
+     "* Before you set `ROUTE_HOST`: the hostname's DNS must already point at the cluster router, and port 80 must reach it, because Let's Encrypt checks ownership over plain HTTP. Let's Encrypt limits a hostname to 5 certificates a week, so avoid repeated forced runs. See the cert-keeper README for limits, staging rehearsals and common fixes."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    229,
+    200,
+    226
+   ],
+   [
+    "replace",
+    229,
+    231,
+    226,
+    228,
+    [
+     " * To gate by branch: select **Branch** and enter `main` (or your protected release branch).",
+     " * To gate by release tag: select **Tag** and enter a pattern like `v*.*.*` or `v*` so only release tags can trigger deployment."
+    ]
+   ],
+   [
+    "equal",
+    231,
+    237,
+    228,
+    234
+   ],
+   [
+    "replace",
+    237,
+    238,
+    234,
+    235,
+    [
+     "* `release.yml` deploys a published GitHub release to PROD. It finds the PR that the release's commit came from and deploys that PR's images, the same ones `merge.yml` deployed. Nothing is rebuilt."
+    ]
+   ],
+   [
+    "equal",
+    238,
+    250,
+    235,
+    247
+   ],
+   [
+    "replace",
+    250,
+    254,
+    247,
+    251,
+    [
+     "* **PROD gets the tested images.** PROD runs the same images TEST ran, and `release.yml` logs their digests; nothing is rebuilt. Google's SRE book describes builds that are reproducible and releases cut from the last revision that passed all tests (Release Engineering).",
+     "* **Review on the PR, automation after.** Changes are reviewed on the PR and checked by automated tests, and publishing a release is the decision to ship. DORA's research finds that peer review during development, supported by automated tests and monitoring that catch bad changes early, works best (DORA capability guide).",
+     "* **The `prod` environment holds PROD secrets and deploy rules.** Only jobs that reference the environment can read its secrets, and its deployment branch and tag rules choose what may deploy (Deployments and environments).",
+     "* **Smoke check, then roll back fast.** Add a smoke check against PROD after deploys to catch what TEST can't. If a release misbehaves, re-run the `Release` workflow for the previous release; it redeploys that release's images without a rebuild. GitHub allows re-runs up to 30 days after the initial run; for an older release, publish a new release whose tag targets the previous release's commit, which deploys that commit's PR images."
+    ]
+   ],
+   [
+    "equal",
+    254,
+    257,
+    251,
+    254
+   ],
+   [
+    "replace",
+    257,
+    258,
+    254,
+    255,
+    [
+     "Dependabot and Mend Renovate can both provide dependency updates using pull requests. Dependabot is simpler to configure, while Renovate is much more configurable and lighter on resources."
+    ]
+   ],
+   [
+    "equal",
+    258,
+    261,
+    255,
+    258
+   ],
+   [
+    "replace",
+    261,
+    262,
+    258,
+    259,
+    [
+     "A configuration file (`renovate.json`) is included with this template that sources configuration from our renovate repository."
+    ]
+   ],
+   [
+    "equal",
+    262,
+    264,
+    259,
+    261
+   ],
+   [
+    "replace",
+    264,
+    265,
+    261,
+    262,
+    [
+     "> Once Renovate is set up, you can enable **Maintenance Mode Automation** by following the checklist in the Maintenance Mode Automation section of this README. This will let Renovate auto‑merge safe updates after all CI checks pass."
+    ]
+   ],
+   [
+    "equal",
+    265,
+    266,
+    262,
+    263
+   ],
+   [
+    "replace",
+    266,
+    267,
+    263,
+    264,
+    [
+     "BC Government employees can request having the Renovate and Renovate Approve GitHub Apps installed on their repository through the CITZ Service Desk. Most others can add their repositories directly from the Renovate and Renovate Approve GitHub Apps."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    270,
+    264,
+    267
+   ],
+   [
+    "replace",
+    270,
+    271,
+    267,
+    268,
+    [
+     "Dependabot is no longer recommended as an alternative to Renovate for generating security, vulnerability and dependency pull requests. It can still be used to generate warnings under the GitHub Security tab, which is only viewable by repository administrators."
+    ]
+   ],
+   [
+    "equal",
+    271,
+    274,
+    268,
+    271
+   ],
+   [
+    "replace",
+    274,
+    275,
+    271,
+    272,
+    [
+     "SonarCloud performs static code analysis, test coverage tracking, and quality gate checks via the `bcgov/actions/test-and-analyse` action in `.github/workflows/analysis.yml`. SonarCloud integration is optional—the test suites and CI pipeline run successfully without it."
+    ]
+   ],
+   [
+    "equal",
+    275,
+    276,
+    272,
+    273
+   ],
+   [
+    "replace",
+    276,
+    277,
+    273,
+    274,
+    [
+     "BC Government employees can request SonarCloud projects via the CITZ Service Desk."
+    ]
+   ],
+   [
+    "equal",
+    277,
+    280,
+    274,
+    277
+   ],
+   [
+    "replace",
+    280,
+    281,
+    277,
+    278,
+    [
+     "Before submitting the request, ensure the designated project administrator has logged in to the SonarCloud console under bcgov-sonarcloud using their GitHub account."
+    ]
+   ],
+   [
+    "equal",
+    281,
+    284,
+    278,
+    281
+   ],
+   [
+    "replace",
+    284,
+    291,
+    281,
+    288,
+    [
+     "|Field|Selection|Notes|",
+     "|---|---|---|",
+     "|**GitHub username**|`<admin-username>`|Must be the user who logged into SonarCloud above; will be assigned project administrator.|",
+     "|**GitHub Repo URL**|`https://github.com/bcgov/<repo>`|Full repository URL.|",
+     "|**New Code Definition**|**Previous version**|Quality gates evaluate changes relative to previous releases rather than a rolling day count.|",
+     "|**Setup as a monorepo**|**Yes**|Quickstart repositories contain both `backend` and `frontend`.|",
+     "|**Additional Comments**|`backend, frontend`|Explicitly list component names so separate SonarCloud sub-projects are created.|"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    296,
+    288,
+    293
+   ],
+   [
+    "replace",
+    296,
+    297,
+    293,
+    294,
+    [
+     "2. Update `-Dsonar.projectKey` in `.github/workflows/analysis.yml` for both jobs to match your repository (e.g. `<repo>_backend` and `<repo>_frontend` instead of `quickstart-openshift_*`)."
+    ]
+   ],
+   [
+    "equal",
+    297,
+    300,
+    294,
+    297
+   ],
+   [
+    "replace",
+    300,
+    301,
+    297,
+    298,
+    [
+     "This repository uses Knip for dependency scanning to identify unused dependencies and exports. Knip runs automatically as part of the Analysis workflow via the `bcgov/actions/test-and-analyse` action."
+    ]
+   ],
+   [
+    "equal",
+    301,
+    318,
+    298,
+    315
+   ],
+   [
+    "replace",
+    318,
+    322,
+    315,
+    319,
+    [
+     " - Is it exported from a utility file (e.g., `test-utils.tsx`)?",
+     " - Is it used via dynamic imports?",
+     " - Is it required by build tools or other dependencies?",
+     " - Is it used in configuration files that Knip doesn't analyze?"
+    ]
+   ],
+   [
+    "equal",
+    322,
+    324,
+    319,
+    321
+   ],
+   [
+    "replace",
+    324,
+    327,
+    321,
+    324,
+    [
+     " - Repository: `bcgov/actions`",
+     " - File: `test-and-analyse/.knip.json`",
+     " - Add the dependency to the `ignoreDependencies` array"
+    ]
+   ],
+   [
+    "equal",
+    327,
+    329,
+    324,
+    326
+   ],
+   [
+    "replace",
+    329,
+    332,
+    326,
+    329,
+    [
+     " - Why it's a false positive",
+     " - How the dependency is used",
+     " - Example: \"Exported from test-utils files for use in tests but may not be directly imported yet. Common pattern in testing utilities.\""
+    ]
+   ],
+   [
+    "equal",
+    332,
+    342,
+    329,
+    339
+   ],
+   [
+    "replace",
+    342,
+    352,
+    339,
+    340,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    352,
+    372,
+    340,
+    360
+   ],
+   [
+    "replace",
+    372,
+    375,
+    360,
+    363,
+    [
+     " * `PR Results` (PR workflow)",
+     " * `Analysis Results` (Analysis workflow)",
+     " * `Validate Results` (PR Validate workflow)"
+    ]
+   ],
+   [
+    "equal",
+    375,
+    376,
+    363,
+    364
+   ],
+   [
+    "replace",
+    376,
+    377,
+    364,
+    365,
+    [
+     " Each is the summary job of a workflow that runs on every pull request. The jobs they summarize (builds, deploys, tests, scans) are left out because they're skipped when their paths don't change, which would block merges. Repository admins may bypass the ruleset only by merging a pull request. Trivy results are still reported to the Security tab, but Trivy is deliberately not a merge gate because it fails often. Other rules already in the ruleset (e.g. Copilot code review) are kept."
+    ]
+   ],
+   [
+    "equal",
+    377,
+    378,
+    365,
+    366
+   ],
+   [
+    "replace",
+    378,
+    379,
+    366,
+    367,
+    [
+     "* **Private vulnerability reporting**, which SECURITY.md points reporters to."
+    ]
+   ],
+   [
+    "equal",
+    379,
+    382,
+    367,
+    370
+   ],
+   [
+    "replace",
+    382,
+    383,
+    370,
+    371,
+    [
+     "Packages are available from your repository (link on right). All should have visibility set to public for the workflows to run successfully."
+    ]
+   ],
+   [
+    "equal",
+    383,
+    388,
+    371,
+    376
+   ],
+   [
+    "replace",
+    388,
+    389,
+    376,
+    377,
+    [
+     "Don't forget to add your team members! "
+    ]
+   ],
+   [
+    "equal",
+    389,
+    390,
+    377,
+    378
+   ],
+   [
+    "replace",
+    390,
+    395,
+    378,
+    383,
+    [
+     "1. Select Settings (gear, top right) *> Collaborators and teams (under `Access`)",
+     "2. Click `Add people` or `Add teams`",
+     "3. Use the search box to find people or teams",
+     "4. Choose a role (read, triage, write, maintain, admin)",
+     "5. Click Add"
+    ]
+   ],
+   [
+    "equal",
+    395,
+    398,
+    383,
+    386
+   ],
+   [
+    "replace",
+    398,
+    399,
+    386,
+    387,
+    [
+     "This repository implements a subset of Level 1 and Level 2 controls from the **OWASP Application Security Verification Standard (ASVS) v4.0.3** at the platform and pipeline layer. It does not claim full L1 or L2 coverage. The mapping is in SECURITY.md:"
+    ]
+   ],
+   [
+    "equal",
+    399,
+    400,
+    387,
+    388
+   ],
+   [
+    "replace",
+    400,
+    401,
+    388,
+    389,
+    [
+     " * Tune one rule without editing the shipped ones: `SecRuleRemoveById` disables it, `SecRuleUpdateActionById <id> \"pass\"` makes it log only, and a phase 1 rule with `ctl:ruleRemoveById` skips it for one path. Examples are in the comments of frontend/coraza.conf."
+    ]
+   ],
+   [
+    "equal",
+    401,
+    420,
+    389,
+    408
+   ],
+   [
+    "replace",
+    420,
+    425,
+    408,
+    409,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    425,
+    435,
+    409,
+    419
+   ],
+   [
+    "replace",
+    435,
+    453,
+    419,
+    420,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    453,
+    461,
+    420,
+    428
+   ],
+   [
+    "replace",
+    461,
+    504,
+    428,
+    429,
+    [
+     "…（43 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    504,
+    519,
+    429,
+    444
+   ],
+   [
+    "delete",
+    519,
+    521,
+    444,
+    444
+   ],
+   [
+    "equal",
+    521,
+    526,
+    444,
+    449
+   ],
+   [
+    "delete",
+    526,
+    529,
+    449,
+    449
+   ],
+   [
+    "equal",
+    529,
+    538,
+    449,
+    458
+   ],
+   [
+    "delete",
+    538,
+    540,
+    458,
+    458
+   ],
+   [
+    "equal",
+    540,
+    546,
+    458,
+    464
+   ],
+   [
+    "delete",
+    546,
+    548,
+    464,
+    464
+   ],
+   [
+    "equal",
+    548,
+    561,
+    464,
+    477
+   ],
+   [
+    "delete",
+    561,
+    563,
+    477,
+    477
+   ],
+   [
+    "equal",
+    563,
+    572,
+    477,
+    486
+   ],
+   [
+    "delete",
+    572,
+    574,
+    486,
+    486
+   ],
+   [
+    "equal",
+    574,
+    580,
+    486,
+    492
+   ],
+   [
+    "replace",
+    580,
+    581,
+    492,
+    493,
+    [
+     "1. **Automated Dependency Updates**: The repository includes a `renovate.json` file configured to extend `bcgov/renovate-config`. This allows Mend Renovate to scan for updates, group related package updates together, and prepare automated Pull Requests."
+    ]
+   ],
+   [
+    "equal",
+    581,
+    611,
+    493,
+    523
+   ],
+   [
+    "replace",
+    611,
+    614,
+    523,
+    526,
+    [
+     " - Linting and unit tests complete.",
+     " - Preview environment successfully deploys to OpenShift.",
+     " - Automated smoke tests verify the preview environment is fully functional."
+    ]
+   ],
+   [
+    "equal",
+    614,
+    620,
+    526,
+    532
+   ],
+   [
+    "delete",
+    620,
+    622,
+    532,
+    532
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "4b3efce1c02c+2": {
+  "fn": "oasisprotocol/oasis-web3-gateway",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    5,
+    [
+     "ci-lint",
+     "ci-test",
+     "codecov"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    13,
+    5,
+    12
+   ],
+   [
+    "replace",
+    13,
+    15,
+    12,
+    14,
+    [
+     "- Go (at least version 1.27.3).",
+     "- PostgreSQL (at least version 13.3)."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    17,
+    14,
+    16
+   ],
+   [
+    "replace",
+    17,
+    20,
+    16,
+    19,
+    [
+     "- Oasis Core at least version 26.6.x.",
+     "- Emerald Paratime at least version 11.x.x.",
+     "- (or) Sapphire Paratime at least version 0.7.3."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    57,
+    19,
+    56
+   ],
+   [
+    "delete",
+    57,
+    59,
+    56,
+    56
+   ],
+   [
+    "equal",
+    59,
+    71,
+    56,
+    68
+   ],
+   [
+    "delete",
+    71,
+    73,
+    68,
+    68
+   ],
+   [
+    "equal",
+    73,
+    84,
+    68,
+    79
+   ],
+   [
+    "replace",
+    84,
+    96,
+    79,
+    80,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    104,
+    80,
+    88
+   ],
+   [
+    "replace",
+    104,
+    135,
+    88,
+    89,
+    [
+     "…（31 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    151,
+    89,
+    105
+   ],
+   [
+    "delete",
+    151,
+    153,
+    105,
+    105
+   ],
+   [
+    "equal",
+    153,
+    165,
+    105,
+    117
+   ],
+   [
+    "replace",
+    165,
+    168,
+    117,
+    118,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    171,
+    118,
+    121
+   ],
+   [
+    "delete",
+    171,
+    173,
+    121,
+    121
+   ],
+   [
+    "equal",
+    173,
+    178,
+    121,
+    126
+   ],
+   [
+    "delete",
+    178,
+    180,
+    126,
+    126
+   ],
+   [
+    "equal",
+    180,
+    182,
+    126,
+    128
+   ],
+   [
+    "replace",
+    182,
+    183,
+    128,
+    129,
+    [
+     "Parts of the code heavily based on go-ethereum."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "b87da317fe94+2": {
+  "fn": "stoolap/stoolap-node",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "High-performance JavaScript driver for Stoolap, a modern embedded SQL database with MVCC, time-travel queries, and full ACID compliance."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    3,
+    6
+   ],
+   [
+    "replace",
+    6,
+    10,
+    6,
+    10,
+    [
+     "License",
+     "Node",
+     "Bun",
+     "Deno"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    25,
+    10,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     "- **Windows**: Visual Studio Build Tools with \"Desktop development with C++\""
+    ]
+   ],
+   [
+    "equal",
+    26,
+    45,
+    26,
+    45
+   ],
+   [
+    "replace",
+    45,
+    77,
+    45,
+    46,
+    [
+     "…（32 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    87,
+    46,
+    56
+   ],
+   [
+    "replace",
+    87,
+    92,
+    56,
+    57,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    96,
+    57,
+    61
+   ],
+   [
+    "replace",
+    96,
+    97,
+    61,
+    62,
+    [
+     "|Method|Returns|Description|"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    98,
+    62,
+    63
+   ],
+   [
+    "replace",
+    98,
+    110,
+    63,
+    75,
+    [
+     "|`Database.open(path)`|`Promise<Database>`|Open a database|",
+     "|`execute(sql, params?)`|`Promise<RunResult>`|Execute DML statement|",
+     "|`exec(sql)`|`Promise<void>`|Execute a DDL statement|",
+     "|`query(sql, params?)`|`Promise<Object[]>`|Query rows as objects|",
+     "|`queryOne(sql, params?)`|`Promise<Object \\|null>`|Query single row|",
+     "|`queryRaw(sql, params?)`|`Promise<{columns, rows}>`|Query as arrays of values|",
+     "|`iterate(sql, params?)`|`RowCursor`|Cursor over rows, `for await` or `for...of`|",
+     "|`iterateRaw(sql, params?)`|`RowCursor`|Cursor over rows as arrays, with `columns`|",
+     "|`iterateAsync(sql, params?)`|`Promise<RowCursor>`|Cursor opened on the threadpool|",
+     "|`iterateRawAsync(sql, params?)`|`Promise<RowCursor>`|Raw cursor opened on the threadpool|",
+     "|`begin()`|`Promise<Transaction>`|Begin a transaction|",
+     "|`close()`|`Promise<void>`|Close the database|"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    115,
+    75,
+    80
+   ],
+   [
+    "replace",
+    115,
+    116,
+    80,
+    81,
+    [
+     "|Method|Returns|Description|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    81,
+    82
+   ],
+   [
+    "replace",
+    117,
+    130,
+    82,
+    95,
+    [
+     "|`Database.openSync(path)`|`Database`|Open a database|",
+     "|`clone()`|`Database`|Clone handle (shared engine, own state)|",
+     "|`executeSync(sql, params?)`|`RunResult`|Execute DML statement|",
+     "|`execSync(sql)`|`void`|Execute a DDL statement|",
+     "|`querySync(sql, params?)`|`Object[]`|Query rows as objects|",
+     "|`queryOneSync(sql, params?)`|`Object \\|null`|Query single row|",
+     "|`queryRawSync(sql, params?)`|`{columns, rows}`|Query as arrays of values|",
+     "|`iterate(sql, params?)`|`RowCursor`|Cursor over rows, fetched in chunks|",
+     "|`iterateRaw(sql, params?)`|`RowCursor`|Cursor over rows as arrays, with `columns`|",
+     "|`executeBatchSync(sql, paramsArray)`|`RunResult`|Execute with multiple param sets|",
+     "|`beginSync()`|`Transaction`|Begin a transaction|",
+     "|`prepare(sql)`|`PreparedStatement`|Create a prepared statement|",
+     "|`closeSync()`|`void`|Close the database|"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    145,
+    95,
+    110
+   ],
+   [
+    "replace",
+    145,
+    153,
+    110,
+    111,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    163,
+    111,
+    121
+   ],
+   [
+    "replace",
+    163,
+    173,
+    121,
+    122,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    179,
+    122,
+    128
+   ],
+   [
+    "replace",
+    179,
+    180,
+    128,
+    129,
+    [
+     "|Mode|Value|Description|"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    181,
+    129,
+    130
+   ],
+   [
+    "replace",
+    181,
+    184,
+    130,
+    133,
+    [
+     "|`none`|`sync_mode=none`|No fsync. Data durable only after checkpoint|",
+     "|`normal`|`sync_mode=normal`|Fsync every 1 second (batched). DDL fsyncs immediately (default)|",
+     "|`full`|`sync_mode=full`|Fsync on every write. Maximum durability|"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    187,
+    133,
+    136
+   ],
+   [
+    "replace",
+    187,
+    188,
+    136,
+    137,
+    [
+     "|Parameter|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    189,
+    137,
+    138
+   ],
+   [
+    "replace",
+    189,
+    200,
+    138,
+    149,
+    [
+     "|`sync_mode`|`normal`|Sync mode: `none`, `normal`, or `full`|",
+     "|`checkpoint_interval`|`60`|Seconds between checkpoint cycles (seal + compact + WAL truncate)|",
+     "|`compact_threshold`|`4`|Sub-target volumes per table before merging|",
+     "|`target_volume_rows`|`1048576`|Target rows per cold volume. Controls compaction split boundary|",
+     "|`checkpoint_on_close`|`on`|Seal all hot rows on clean shutdown for fast startup|",
+     "|`wal_compression`|`on`|LZ4 compression for WAL entries|",
+     "|`volume_compression`|`on`|LZ4 compression for cold volume files|",
+     "|`compression`|`on`|Shorthand: set both `wal_compression` and `volume_compression`|",
+     "|`keep_snapshots`|`3`|Number of backup snapshot files to retain|",
+     "|`hot_max_rows`|`262144`|Committed hot rows per table that trigger an early seal (`0` = off)|",
+     "|`hot_max_bytes`|`0`|Hot row bytes per table above which commits wait for a seal (`0` = off)|"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    209,
+    149,
+    158
+   ],
+   [
+    "replace",
+    209,
+    217,
+    158,
+    159,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    237,
+    159,
+    179
+   ],
+   [
+    "replace",
+    237,
+    244,
+    179,
+    180,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    271,
+    180,
+    207
+   ],
+   [
+    "replace",
+    271,
+    277,
+    207,
+    208,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    287,
+    208,
+    218
+   ],
+   [
+    "replace",
+    287,
+    291,
+    218,
+    219,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    297,
+    219,
+    225
+   ],
+   [
+    "replace",
+    297,
+    298,
+    225,
+    226,
+    [
+     "|Async|Sync|Description|"
+    ]
+   ],
+   [
+    "equal",
+    298,
+    299,
+    226,
+    227
+   ],
+   [
+    "replace",
+    299,
+    309,
+    227,
+    237,
+    [
+     "|`execute(params?)`|`executeSync(params?)`|Execute DML statement|",
+     "|`query(params?)`|`querySync(params?)`|Query rows as objects|",
+     "|`queryOne(params?)`|`queryOneSync(params?)`|Query single row|",
+     "|`queryRaw(params?)`|`queryRawSync(params?)`|Query as arrays of values|",
+     "|`iterate(params?)`|—|Cursor over rows, `for await` or `for...of`|",
+     "|`iterateRaw(params?)`|—|Cursor over rows as arrays, with `columns`|",
+     "|`iterateAsync(params?)`|—|Cursor opened on the threadpool|",
+     "|`iterateRawAsync(params?)`|—|Raw cursor opened on the threadpool|",
+     "||`executeBatchSync(paramsArray)`|Execute with multiple param sets|",
+     "||`finalize()`|Release the prepared statement|"
+    ]
+   ],
+   [
+    "equal",
+    309,
+    342,
+    237,
+    270
+   ],
+   [
+    "replace",
+    342,
+    346,
+    270,
+    271,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    352,
+    271,
+    277
+   ],
+   [
+    "replace",
+    352,
+    353,
+    277,
+    278,
+    [
+     "|Async|Sync|Description|"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    354,
+    278,
+    279
+   ],
+   [
+    "replace",
+    354,
+    365,
+    279,
+    290,
+    [
+     "|`execute(sql, params?)`|`executeSync(sql, params?)`|Execute DML statement|",
+     "|`query(sql, params?)`|`querySync(sql, params?)`|Query rows as objects|",
+     "|`queryOne(sql, params?)`|`queryOneSync(sql, params?)`|Query single row|",
+     "|`queryRaw(sql, params?)`|`queryRawSync(sql, params?)`|Query as arrays of values|",
+     "|`iterate(sql, params?)`|—|Cursor over rows, closed by commit/rollback|",
+     "|`iterateRaw(sql, params?)`|—|Cursor over rows as arrays, with `columns`|",
+     "|`iterateAsync(sql, params?)`|—|Cursor opened on the threadpool|",
+     "|`iterateRawAsync(sql, params?)`|—|Raw cursor opened on the threadpool|",
+     "|`commit()`|`commitSync()`|Commit the transaction|",
+     "|`rollback()`|`rollbackSync()`|Rollback the transaction|",
+     "||`executeBatchSync(sql, paramsArray)`|Execute with multiple param sets|"
+    ]
+   ],
+   [
+    "equal",
+    365,
+    372,
+    290,
+    297
+   ],
+   [
+    "replace",
+    372,
+    384,
+    297,
+    298,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    384,
+    392,
+    298,
+    306
+   ],
+   [
+    "replace",
+    392,
+    403,
+    306,
+    307,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    403,
+    411,
+    307,
+    315
+   ],
+   [
+    "replace",
+    411,
+    418,
+    315,
+    316,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    418,
+    428,
+    316,
+    326
+   ],
+   [
+    "replace",
+    428,
+    433,
+    326,
+    327,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    433,
+    447,
+    327,
+    341
+   ],
+   [
+    "replace",
+    447,
+    457,
+    341,
+    342,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    457,
+    463,
+    342,
+    348
+   ],
+   [
+    "replace",
+    463,
+    464,
+    348,
+    349,
+    [
+     "|JavaScript|Stoolap|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    464,
+    465,
+    349,
+    350
+   ],
+   [
+    "replace",
+    465,
+    475,
+    350,
+    360,
+    [
+     "|`number` (integer)|`INTEGER`|Returned as `number` while it fits 2^53, else as `bigint`|",
+     "|`number` (float)|`FLOAT`||",
+     "|`string`|`TEXT`||",
+     "|`boolean`|`BOOLEAN`||",
+     "|`null` / `undefined`|`NULL`||",
+     "|`BigInt`|`INTEGER`|Exact over the full 64-bit range|",
+     "|`Date`|`TIMESTAMP`|Milliseconds; the engine's microseconds are floored. See the note below for years before 1677 or after 2262|",
+     "|`Float32Array`|`VECTOR(N)`|Returned as `Float32Array`|",
+     "|`Buffer`|`TEXT` (UTF-8)||",
+     "|`Object` / `Array`|`JSON` (stringified)||"
+    ]
+   ],
+   [
+    "equal",
+    475,
+    486,
+    360,
+    371
+   ],
+   [
+    "replace",
+    486,
+    502,
+    371,
+    372,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    502,
+    506,
+    372,
+    376
+   ],
+   [
+    "replace",
+    506,
+    507,
+    376,
+    377,
+    [
+     "See the Stoolap Vector Search docs for full details on HNSW indexes, distance metrics, and configuration."
+    ]
+   ],
+   [
+    "equal",
+    507,
+    511,
+    377,
+    381
+   ],
+   [
+    "replace",
+    511,
+    512,
+    381,
+    382,
+    [
+     "- Node.js >= 18"
+    ]
+   ],
+   [
+    "equal",
+    512,
+    513,
+    382,
+    383
+   ],
+   [
+    "replace",
+    513,
+    514,
+    383,
+    384,
+    [
+     "- node-gyp and its prerequisites"
+    ]
+   ],
+   [
+    "equal",
+    514,
+    515,
+    384,
+    385
+   ],
+   [
+    "replace",
+    515,
+    516,
+    385,
+    386,
+    [
+     "The stoolap shared library (`libstoolap.dylib` / `libstoolap.so` / `stoolap.dll`) must be available, either via a platform package or built from the Stoolap repository."
+    ]
+   ],
+   [
+    "equal",
+    516,
+    525,
+    386,
+    395
+   ],
+   [
+    "replace",
+    525,
+    527,
+    395,
+    396,
+    [
+     "Apache 2.0 - see LICENSE for details."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "feb1b189285f+2": {
+  "fn": "FurinaLuna/YOLO-AI-agriture",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    13,
+    4,
+    11,
+    [
+     "License: MIT",
+     "Spring Boot",
+     "Vue 3",
+     "YOLO11",
+     "Python",
+     "软著",
+     "GitHub stars"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    19,
+    12,
+    13,
+    [
+     "快速开始 · 核心功能 · 系统架构 · 模型说明 · API 文档 · 部署指南"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    33,
+    13,
+    27
+   ],
+   [
+    "replace",
+    33,
+    36,
+    27,
+    28,
+    [
+     "登录页"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    39,
+    28,
+    31
+   ],
+   [
+    "replace",
+    39,
+    50,
+    31,
+    42,
+    [
+     "|模块|说明|",
+     "|:---|:---|",
+     "|🔍 病虫害识别|图片 / 视频 / 摄像头三种方式；YOLO11 多类别检测，可调置信度阈值|",
+     "|🧠 智能诊断|识别结果交给大语言模型，输出病因分析与防治建议（支持流式）|",
+     "|🌡 环境监测|温度、湿度、光照、CO₂、土壤 PH / 湿度等实时数据曲线|",
+     "|🏠 智能温室|补光灯、风扇、水泵、遮阳等设备开关与自动策略|",
+     "|🌾 农事管理|作物档案、种植计划、施肥 / 打药 / 灌溉记录|",
+     "|📦 物资管理|采购、入库、库存预警与出入库流水|",
+     "|📚 病虫害库|9 种作物 56 类病虫害图文档案，支持检索|",
+     "|📈 数据大屏|ECharts 可视化大屏，汇总识别量、环境与产量数据|",
+     "|👤 系统管理|用户、角色、菜单、图片 / 视频识别记录|"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    57,
+    42,
+    49
+   ],
+   [
+    "replace",
+    57,
+    67,
+    49,
+    50,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    78,
+    50,
+    61
+   ],
+   [
+    "replace",
+    78,
+    86,
+    61,
+    69,
+    [
+     "|依赖|版本|说明|",
+     "|:---|:---|:---|",
+     "|JDK|8 / 11 / 17|推荐 8 或 11|",
+     "|Maven|3.6+|构建后端|",
+     "|Node.js|16+|构建前端|",
+     "|Python|3.8 ~ 3.11|AI 服务（3.12+ 依赖兼容性未验证）|",
+     "|MySQL|5.7 / 8.0|业务数据库|",
+     "|ffmpeg|任意|视频与摄像头识别需要，可选|"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    142,
+    69,
+    125
+   ],
+   [
+    "replace",
+    142,
+    146,
+    125,
+    129,
+    [
+     "|账号|密码|角色|",
+     "|:---|:---|:---|",
+     "|`admin`|`admin`|管理员|",
+     "|`user`|`user`|普通用户|"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    155,
+    129,
+    138
+   ],
+   [
+    "replace",
+    155,
+    160,
+    138,
+    139,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    164,
+    139,
+    143
+   ],
+   [
+    "replace",
+    164,
+    175,
+    143,
+    154,
+    [
+     "|权重文件|作物|`kind`|类别数|",
+     "|:---|:---|:---|:---:|",
+     "|`corn_best.pt`|玉米|`corn`|7|",
+     "|`rice_best.pt`|水稻|`rice`|8|",
+     "|`wheat_best.pt`|小麦|`wheat`|8|",
+     "|`potato_best.pt`|马铃薯|`potato`|3|",
+     "|`tomato_best.pt`|番茄|`tomato`|9|",
+     "|`cotton_best.pt`|棉花|`cotton`|5|",
+     "|`apple_best.pt`|苹果|`apple`|4|",
+     "|`grape_best.pt`|葡萄|`grape`|5|",
+     "|`strawberry_best.pt`|草莓|`strawberry`|7|"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    178,
+    154,
+    157
+   ],
+   [
+    "replace",
+    178,
+    179,
+    157,
+    158,
+    [
+     "- 模型基于 Ultralytics YOLO11，遵循 **AGPL-3.0**，商用请自行评估合规性"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    182,
+    158,
+    161
+   ],
+   [
+    "replace",
+    182,
+    184,
+    161,
+    162,
+    [
+     " 后端 （backend/src/main/resources/application.properties） "
+    ]
+   ],
+   [
+    "equal",
+    184,
+    185,
+    162,
+    163
+   ],
+   [
+    "replace",
+    185,
+    196,
+    163,
+    173,
+    [
+     "|配置|环境变量|默认值|",
+     "|:---|:---|:---|",
+     "|数据库地址|`DB_URL`|`jdbc:mysql://localhost:3306/cropdisease`|",
+     "|数据库账号|`DB_USERNAME`|`root`|",
+     "|数据库密码|`DB_PASSWORD`|—|",
+     "|服务端口|`SERVER_PORT`|`9999`|",
+     "|AI 服务地址|`AI_SERVICE_URL`|`http://localhost:5000`|",
+     "|天气 Key|`WEATHER_API_KEY`|空（未配置时天气接口返回 503）|",
+     "|上传目录|`FILE_UPLOAD_DIR`|`files`|",
+     "|文件访问主机|`FILE_HOST`|`localhost`|"
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    173,
+    174
+   ],
+   [
+    "replace",
+    197,
+    199,
+    174,
+    175,
+    [
+     " AI 服务 "
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    175,
+    176
+   ],
+   [
+    "replace",
+    200,
+    207,
+    176,
+    182,
+    [
+     "|环境变量|说明|默认值|",
+     "|:---|:---|:---|",
+     "|`BACKEND_URL`|回传结果的后端地址|`http://localhost:9999`|",
+     "|`AI_HOST`|监听地址|`0.0.0.0`|",
+     "|`AI_PORT`|监听端口|`5000`|",
+     "|`LOG_LEVEL`|日志级别|`INFO`|"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    182,
+    183
+   ],
+   [
+    "replace",
+    208,
+    210,
+    183,
+    184,
+    [
+     " 前端 （frontend/.env.example） "
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    184,
+    185
+   ],
+   [
+    "replace",
+    211,
+    219,
+    185,
+    192,
+    [
+     "|变量|说明|默认|",
+     "|:---|:---|:---|",
+     "|`VITE_PORT`|开发端口|`8100`|",
+     "|`VITE_API_DOMAIN`|后端地址，留空走同源 `/api`|空|",
+     "|`VITE_AI_DOMAIN`|AI 地址，留空走同源 `/flask`|空|",
+     "|`VITE_AI_WS_URL`|Socket.IO 地址，留空自动推断|空|",
+     "|`VITE_GLM_API_KEY`|智能问答大模型 Key（建议生产改为后端代理）|空|"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    222,
+    192,
+    195
+   ],
+   [
+    "replace",
+    222,
+    231,
+    195,
+    204,
+    [
+     "|服务|接口|说明|",
+     "|:---|:---|:---|",
+     "|后端|`POST /user/login`|登录|",
+     "|后端|`POST /flask/predict`|图片识别（转发 AI 并落库）|",
+     "|后端|`GET /file_names` 等|各业务模块 CRUD|",
+     "|后端|`GET /files/{flag}`|文件访问 / 预览|",
+     "|AI|`POST /predictImg`|图片识别|",
+     "|AI|`GET /predictVideo` / `GET /predictCamera`|视频 / 摄像头流式识别|",
+     "|AI|`GET /file_names` / `GET /stopCamera`|权重列表 / 停止摄像头|"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    232,
+    204,
+    205
+   ],
+   [
+    "replace",
+    232,
+    233,
+    205,
+    206,
+    [
+     "完整参数与响应示例见 **docs/api.md**。"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    239,
+    206,
+    212
+   ],
+   [
+    "replace",
+    239,
+    242,
+    212,
+    215,
+    [
+     "- 完整 Nginx 配置、systemd 托管、环境变量与检查清单：docs/deployment.md",
+     "- 架构与数据流转：docs/architecture.md",
+     "- UI 设计规范：docs/ui-design.md"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    245,
+    215,
+    218
+   ],
+   [
+    "replace",
+    245,
+    247,
+    218,
+    219,
+    [
+     " 识别提示「置信度低于阈值」？ "
+    ]
+   ],
+   [
+    "equal",
+    247,
+    249,
+    219,
+    221
+   ],
+   [
+    "delete",
+    249,
+    250,
+    221,
+    221
+   ],
+   [
+    "equal",
+    250,
+    251,
+    221,
+    222
+   ],
+   [
+    "replace",
+    251,
+    253,
+    222,
+    223,
+    [
+     " 视频识别没有输出？ "
+    ]
+   ],
+   [
+    "equal",
+    253,
+    255,
+    223,
+    225
+   ],
+   [
+    "delete",
+    255,
+    256,
+    225,
+    225
+   ],
+   [
+    "equal",
+    256,
+    257,
+    225,
+    226
+   ],
+   [
+    "replace",
+    257,
+    259,
+    226,
+    227,
+    [
+     " 摄像头页面打不开？ "
+    ]
+   ],
+   [
+    "equal",
+    259,
+    261,
+    227,
+    229
+   ],
+   [
+    "delete",
+    261,
+    262,
+    229,
+    229
+   ],
+   [
+    "equal",
+    262,
+    263,
+    229,
+    230
+   ],
+   [
+    "replace",
+    263,
+    265,
+    230,
+    231,
+    [
+     " 天气接口 503？ "
+    ]
+   ],
+   [
+    "equal",
+    265,
+    266,
+    231,
+    232
+   ],
+   [
+    "replace",
+    266,
+    268,
+    232,
+    233,
+    [
+     "未配置 `WEATHER_API_KEY`。到 和风天气控制台 申请后写入环境变量。"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    269,
+    233,
+    234
+   ],
+   [
+    "replace",
+    269,
+    271,
+    234,
+    235,
+    [
+     " 上传大文件失败？ "
+    ]
+   ],
+   [
+    "equal",
+    271,
+    273,
+    235,
+    237
+   ],
+   [
+    "delete",
+    273,
+    274,
+    237,
+    237
+   ],
+   [
+    "equal",
+    274,
+    278,
+    237,
+    241
+   ],
+   [
+    "replace",
+    278,
+    279,
+    241,
+    242,
+    [
+     "详见 CONTRIBUTING.md。如果这个项目对你有帮助，点一个 ⭐ 是最好的支持。"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    286,
+    242,
+    249
+   ],
+   [
+    "replace",
+    286,
+    287,
+    249,
+    250,
+    [
+     "- 证书文件：docs/assets/software-copyright.pdf"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    288,
+    250,
+    251
+   ],
+   [
+    "replace",
+    288,
+    291,
+    251,
+    252,
+    [
+     "计算机软件著作权登记证书"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    294,
+    252,
+    255
+   ],
+   [
+    "replace",
+    294,
+    295,
+    255,
+    256,
+    [
+     "MIT © 2026 FurinaLuna"
+    ]
+   ],
+   [
+    "equal",
+    295,
+    298,
+    256,
+    259
+   ],
+   [
+    "delete",
+    298,
+    300,
+    259,
+    259
+   ],
+   [
+    "equal",
+    300,
+    301,
+    259,
+    260
+   ],
+   [
+    "delete",
+    301,
+    303,
+    260,
+    260
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

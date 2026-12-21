@@ -51800,5 +51800,1857 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "f689c700bbec+2": {
+  "fn": "Muzzammil242/pgrecon",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# pgrecon"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    5,
+    [
+     "CI",
+     "PyPI",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    24,
+    5,
+    24
+   ],
+   [
+    "replace",
+    24,
+    25,
+    24,
+    25,
+    [
+     "Discussions."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    30,
+    25,
+    30
+   ],
+   [
+    "replace",
+    30,
+    34,
+    30,
+    34,
+    [
+     " pgrecon script -> extraction script, reviewed and run by the DBA",
+     " dump folder -> pgrecon load -> local SQLite inventory",
+     " inventory -> pgrecon report -> findings by severity",
+     " inventory -> pgrecon convert -> PostgreSQL DDL + residue"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    44,
+    34,
+    44
+   ],
+   [
+    "replace",
+    44,
+    45,
+    44,
+    45,
+    [
+     "schema (see examples/dump_oracle21c):"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    45,
+    46
+   ],
+   [
+    "replace",
+    46,
+    51,
+    46,
+    51,
+    [
+     " git clone https://github.com/Muzzammil242/pgrecon",
+     " cd pgrecon",
+     " uv sync",
+     " uv run pgrecon load examples/dump_oracle21c --db sample.db",
+     " uv run pgrecon report --db sample.db"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    54,
+    51,
+    54
+   ],
+   [
+    "replace",
+    54,
+    66,
+    54,
+    66,
+    [
+     " high R-OBJ-01 LOOPBACK to //localhost:1521/XEPDB1 as RECON_TEST",
+     " high R-PART-01 SALES INTERVAL NUMTOYMINTERVAL(1, 'MONTH')",
+     " high R-PERF-02 SALES_AMOUNT_GIX GLOBAL partitioned index on SALES",
+     " high R-PKG-01 PKG_LEDGER 2 package-level declaration(s), first at line 2",
+     " high R-PKG-01 PKG_LEDGER (body) 1 package-level declaration(s), first at line 2",
+     " high R-SYS-01 ARCHIVE_NOTES UTL_FILE (first at line 16)",
+     " high R-TRG-01 TRG_EMP_SAL_GUARD on EMP",
+     " high R-TRG-02 TRG_EMP_AUDIT PRAGMA AUTONOMOUS_TRANSACTION (first at line 5)",
+     " high R-TYPE-01 LEGACY_NOTES.BODY LONG",
+     " high R-TYPE-07 LEGACY_REFS.SCAN_DOC BFILE",
+     " medium R-OBJ-02 NIGHTLY_ROLLUP scheduler job",
+     " ..."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    66,
+    67
+   ],
+   [
+    "replace",
+    67,
+    68,
+    67,
+    68,
+    [
+     " 58 findings (10 high, 18 medium, 16 low, 14 info); effort points 77.7"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    76,
+    68,
+    76
+   ],
+   [
+    "replace",
+    76,
+    77,
+    76,
+    77,
+    [
+     " pgrecon script --source-version 19"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    79,
+    77,
+    79
+   ],
+   [
+    "replace",
+    79,
+    81,
+    79,
+    81,
+    [
+     " only, against dictionary views; it is meant to be read before it is",
+     " run:"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    81,
+    82
+   ],
+   [
+    "replace",
+    82,
+    83,
+    82,
+    83,
+    [
+     " sqlplus readonly_user@service @pgrecon_extract.sql SCHEMA_NAME"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    86,
+    83,
+    86
+   ],
+   [
+    "replace",
+    86,
+    89,
+    86,
+    89,
+    [
+     " pgrecon load dump_dir --db inventory.db",
+     " pgrecon report --db inventory.db",
+     " pgrecon report --db inventory.db --format json > findings.json"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    89,
+    90
+   ],
+   [
+    "replace",
+    90,
+    92,
+    90,
+    92,
+    [
+     " Pass -v to watch progress on stderr; loading parses every stored",
+     " PL/SQL unit, which takes a few minutes on a large schema."
+    ]
+   ],
+   [
+    "equal",
+    92,
+    102,
+    92,
+    102
+   ],
+   [
+    "replace",
+    102,
+    103,
+    102,
+    103,
+    [
+     " pgrecon load dump_dir --encoding cp949"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    109,
+    103,
+    109
+   ],
+   [
+    "replace",
+    109,
+    113,
+    109,
+    113,
+    [
+     "|Source version|Script|Status|",
+     "|------------------|-------------------------|------|",
+     "|11.2 and later|`pgrecon script`|Verified nightly in CI against Oracle XE 21c and Oracle Free 23ai|",
+     "|9.2 through 11.1|`pgrecon script --legacy`|Script verified nightly in CI against Oracle XE 11g; 9.2 to 11.1 servers by design, no containers exist|"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    126,
+    113,
+    126
+   ],
+   [
+    "replace",
+    126,
+    137,
+    126,
+    137,
+    [
+     "|Category|Rules|Among them|",
+     "|---------------|-----|----------|",
+     "|Environment|2|character-set encoding decision, object grants to migrate|",
+     "|Data types|9|LONG, XMLTYPE, ROWID and BFILE, SDO_GEOMETRY, BYTE-semantics strings, TIMESTAMP WITH LOCAL TIME ZONE|",
+     "|Storage|12|interval partitioning, global temporary tables, IOTs, read-only tables, bitmap and function-based indexes|",
+     "|PL/SQL code|18|autonomous transactions, dynamic SQL, FORALL, collection types, the empty-string NULL trap|",
+     "|SQL constructs|13|CONNECT BY, (+) outer joins, ROWNUM, MERGE, SYS_CONTEXT, the MODEL clause, PIVOT, flashback queries|",
+     "|Packages|2|package-level state, initialization blocks|",
+     "|System packages|5|UTL_FILE, UTL_HTTP/SMTP/TCP, DBMS_SQL, DBMS_LOB, DBMS_OUTPUT|",
+     "|Schema objects|14|database links and remote calls over them, scheduler jobs, materialized view logs, queues, evolved types, unparseable DDL|",
+     "|Performance|5|optimizer hints, global indexes on partitioned tables, plan baselines, query-rewrite MVs|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    155,
+    137,
+    155
+   ],
+   [
+    "replace",
+    155,
+    156,
+    155,
+    156,
+    [
+     " uv run pgrecon estimate --db sample.db"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    157,
+    156,
+    157
+   ],
+   [
+    "replace",
+    157,
+    158,
+    157,
+    158,
+    [
+     " Migration effort estimate (person-days)"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    158,
+    159
+   ],
+   [
+    "replace",
+    159,
+    165,
+    159,
+    165,
+    [
+     " baseline and environment 5.0",
+     " schema conversion 1.7",
+     " finding remediation 74.3",
+     " PL/SQL porting by volume 0.8",
+     " data movement 0.0",
+     " development subtotal 81.7"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    165,
+    166
+   ],
+   [
+    "replace",
+    166,
+    168,
+    166,
+    168,
+    [
+     " With testing and stabilization:",
+     " low 106, expected 131, high 180 person-days (5.1 to 8.6 person-months)"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    180,
+    168,
+    180
+   ],
+   [
+    "replace",
+    180,
+    181,
+    180,
+    181,
+    [
+     " uv run pgrecon convert --db sample.db"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    232,
+    181,
+    232
+   ],
+   [
+    "replace",
+    232,
+    236,
+    232,
+    236,
+    [
+     " uv sync",
+     " uv run pytest",
+     " uv run ruff check .",
+     " uv run mypy src"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    237,
+    236,
+    237
+   ],
+   [
+    "replace",
+    237,
+    238,
+    237,
+    238,
+    [
+     "See CONTRIBUTING.md for the commit conventions and"
+    ]
+   ],
+   [
+    "equal",
+    238,
+    251,
+    238,
+    251
+   ],
+   [
+    "replace",
+    251,
+    252,
+    251,
+    252,
+    [
+     " uv run python tools/fuzz_run.py --seeds 10"
+    ]
+   ],
+   [
+    "equal",
+    252,
+    255,
+    252,
+    255
+   ],
+   [
+    "replace",
+    255,
+    256,
+    255,
+    256,
+    [
+     "pgrecon is one of the Paritas tools."
+    ]
+   ],
+   [
+    "equal",
+    256,
+    257,
+    256,
+    257
+   ],
+   [
+    "replace",
+    257,
+    258,
+    257,
+    258,
+    [
+     "available through Tech Style: narrative"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    260,
+    258,
+    260
+   ],
+   [
+    "replace",
+    260,
+    261,
+    260,
+    261,
+    [
+     "Apache-2.0. See SUPPORT.md for the full support and"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    266,
+    261,
+    266
+   ],
+   [
+    "replace",
+    266,
+    267,
+    266,
+    267,
+    [
+     "grammars-v4 by Alexandre"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    268,
+    267,
+    268
+   ],
+   [
+    "replace",
+    268,
+    271,
+    268,
+    271,
+    [
+     "ANTLR; Oracle-dialect SQL parsing by",
+     "sqlglot; the CLI by",
+     "Typer; and test infrastructure on"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    271,
+    272
+   ],
+   [
+    "replace",
+    272,
+    274,
+    272,
+    274,
+    [
+     "Oracle XE container images.",
+     "Attributions are in NOTICE."
+    ]
+   ],
+   [
+    "equal",
+    274,
+    276,
+    274,
+    276
+   ],
+   [
+    "replace",
+    276,
+    278,
+    276,
+    277,
+    [
+     "Apache-2.0. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "eada4f7c2f54+2": {
+  "fn": "ribato22/nexcal",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "🗓️ NexCal "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    4,
+    [
+     " Reservasi dan pencatatan pembayaran untuk klinik, di server sendiri. ",
+     " Pasien memilih jadwal, kasir mencatat pelunasan, dan pemilik klinik melihat penerimaan dalam rupiah."
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    4,
+    5
+   ],
+   [
+    "replace",
+    7,
+    12,
+    5,
+    8,
+    [
+     " Coba demo di browser ·",
+     " Coba dengan data contoh ·",
+     " Pasang untuk klinik"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    8,
+    9
+   ],
+   [
+    "replace",
+    13,
+    24,
+    9,
+    16,
+    [
+     " Next.js 16",
+     " TypeScript",
+     " Prisma 7",
+     " PostgreSQL",
+     " Tailwind CSS 4",
+     " Docker",
+     " MIT License"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    33,
+    16,
+    25
+   ],
+   [
+    "replace",
+    33,
+    34,
+    25,
+    26,
+    [
+     "Di demo interaktif, pilih jadwal sebagai pasien, catat pelunasan sebagai kasir, lalu cocokkan kedua penerimaan di laporan. Demo berjalan di browser HP atau desktop dengan data fiktif, tanpa akun atau transaksi nyata. Mulai demo · Lihat rekaman pemilihan jadwal · Lihat rincian biaya di HP"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    26,
+    27
+   ],
+   [
+    "replace",
+    35,
+    36,
+    27,
+    28,
+    [
+     "|Tahap|Yang terlihat di NexCal|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    28,
+    29
+   ],
+   [
+    "replace",
+    37,
+    41,
+    29,
+    33,
+    [
+     "|Pasien memilih jadwal|Halaman reservasi menampilkan harga layanan, DP 50%, dan sisa yang dibayar di klinik.|",
+     "|DP melalui Midtrans Sandbox|Setelah Midtrans mengonfirmasi pembayaran, NexCal mencatat Rp175.000. Sisa tagihan Rp175.000.|",
+     "|Pelunasan di kasir|Staf membuka reservasi yang sama di **Reservasi** dan memilih **Catat pelunasan kasir**. Sisa tagihan menjadi Rp0.|",
+     "|Laporan penerimaan|Filter reservasi menampilkan dua penerimaan masing-masing Rp175.000 dengan total **Rp350.000**.|"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    33,
+    34
+   ],
+   [
+    "replace",
+    42,
+    43,
+    34,
+    35,
+    [
+     "Dashboard dan laporan di HP. Laporan reservasi Sandbox berisi dua penerimaan Rp175.000."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    35,
+    36
+   ],
+   [
+    "replace",
+    44,
+    47,
+    36,
+    37,
+    [
+     "Dashboard contoh menampilkan Rp450.000 untuk seluruh reservasi bulan itu. Di laporan, reservasi yang dipilih menyumbang Rp350.000. Lihat dashboard dan laporan di desktop · Unduh contoh CSV penutupan kas dengan dua penerimaan"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    54,
+    37,
+    44
+   ],
+   [
+    "replace",
+    54,
+    55,
+    44,
+    45,
+    [
+     "|Feature|Detail|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    56,
+    45,
+    46
+   ],
+   [
+    "replace",
+    56,
+    62,
+    46,
+    52,
+    [
+     "|**Clinic settings**|The owner configures Midtrans keys and environment under **Admin → Settings**.|",
+     "|**Gateway**|Midtrans Snap checkout with server-side verification|",
+     "|**DP (Down Payment) Support**|Set a deposit percentage per service. A verified deposit confirms the appointment and leaves the balance due.|",
+     "|**Cashier**|Record the outstanding balance once, including after the appointment. The portal and admin show how much has been received.|",
+     "|**Graceful Degradation**|No payment keys configured = payments disabled, booking works normally|",
+     "|**Patient Portal Payment**|\"💳 Bayar Sekarang\" button in patient self-service portal|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    52,
+    53
+   ],
+   [
+    "replace",
+    63,
+    64,
+    53,
+    54,
+    [
+     "In **Admin → Settings**, select Sandbox or Production. From **Settings → Access Keys** in the same Midtrans environment, copy the **Server Key** and **Signature Secret Key** into their matching fields. The Server Key needs **Snap Checkout** write access to create a checkout and access to read transaction status. The Client Key can be left empty for redirect checkout. Older integrations can leave the signing secret unset if Midtrans still uses their original Server Key to sign notifications. Midtrans access keys and permissions"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    67,
+    54,
+    57
+   ],
+   [
+    "replace",
+    67,
+    68,
+    57,
+    58,
+    [
+     "Set the **Payment Notification URL** in Midtrans to `https://YOUR-DOMAIN/api/payment/callback`. NexCal checks the notification signature with the signing secret, then uses the Server Key to confirm the order, IDR amount and payment state with the Get Status API. Replacing the stored signing secret takes effect immediately, so retries signed with the previous key will fail verification. The browser return page directs the patient to their private booking link. Midtrans access keys · Midtrans notification setup · Get transaction status"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    70,
+    58,
+    60
+   ],
+   [
+    "delete",
+    70,
+    72,
+    60,
+    60
+   ],
+   [
+    "equal",
+    72,
+    89,
+    60,
+    77
+   ],
+   [
+    "replace",
+    89,
+    90,
+    77,
+    78,
+    [
+     "**Hari ini.** Owners and receptionists can open the daily agenda to see the current or next appointment, outstanding WhatsApp cases, pending deposits and openings with people waiting. The practitioner filter changes the agenda. Follow-ups always cover the clinic. Before changing shifts, open **Serah terima** to check unresolved WhatsApp cases across past, current and future visits. Check who is handling each case and how much time remains. Select **Tinjau** to open that case even if the queue has moved."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    101,
+    78,
+    89
+   ],
+   [
+    "replace",
+    101,
+    102,
+    89,
+    90,
+    [
+     "- To change an existing series, open a future follow-up under **Reservasi → Kelola seri**. The default affects one visit. **Kunjungan ini dan berikutnya** shifts the selected dates together. Resolve conflicts by keeping the old time or choosing an alternative. **Batalkan sisa kunjungan** requires a reason. Both series actions require a fresh review with the patient. Paid visits and exceptions stay separate. Receptionist guide"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    119,
+    90,
+    107
+   ],
+   [
+    "replace",
+    119,
+    120,
+    107,
+    108,
+    [
+     "For cases carried over from versions before v2.20.0, the clinic owner must first use **Cek status Midtrans** to verify the deposit. Once the recorded refunds equal the excess, the owner can enter a **Catatan peninjauan** in the reservation details and select **Tutup peninjauan**. The payment changes to **Lunas**. The owner’s name, time and note stay in the reservation history. A repeated settlement notification keeps the review closed. A separate dispute or reversal from Midtrans requires a fresh investigation."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    125,
+    108,
+    113
+   ],
+   [
+    "replace",
+    125,
+    126,
+    113,
+    114,
+    [
+     "**Connect a practitioner's calendar.** Enable the Google Calendar API for the clinic’s Google Cloud project and create an OAuth client of type **Web application**. Register the exact redirect URI `https://YOUR-DOMAIN/api/gcal/callback`, using the same public origin as `NEXT_PUBLIC_APP_URL`. The clinic owner saves the client ID and secret under **Pengaturan → Integrasi organisasi**. Each practitioner then signs into their own NexCal account and selects **Hubungkan Google Calendar**. Google’s web-server OAuth guide"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    129,
+    114,
+    117
+   ],
+   [
+    "replace",
+    129,
+    130,
+    117,
+    118,
+    [
+     "|Feature|Detail|"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    131,
+    118,
+    119
+   ],
+   [
+    "replace",
+    131,
+    136,
+    119,
+    124,
+    [
+     "|**Per-Service Toggle**|Mark services as \"Konsultasi Online\" from the service editor|",
+     "|**Auto-Generated Meet Links**|Google Meet link created automatically when admin confirms booking|",
+     "|**Confirmation Guard**|A virtual appointment remains pending until its Meet link is ready. A verified deposit is recorded immediately.|",
+     "|**Patient Portal**|Meet link displayed in patient's self-service portal after confirmation|",
+     "|**Fallback UX**|Before confirmation, patients see \"Tautan sedang diproses\" placeholder|"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    153,
+    124,
+    141
+   ],
+   [
+    "replace",
+    153,
+    154,
+    141,
+    142,
+    [
+     "|Component|What It Shows|"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    155,
+    142,
+    143
+   ],
+   [
+    "replace",
+    155,
+    160,
+    143,
+    148,
+    [
+     "|💰 **Cash received**|Dated gross receipts in rupiah for this month, with growth versus last month|",
+     "|📈 **30-Day Trend**|Pure CSS bar chart — hover for daily breakdown, zero external libraries|",
+     "|🏆 **Top Services**|Ranked with visual progress bars + revenue per service|",
+     "|👥 **Staff Performance**|Bookings, completions, revenue per practitioner (Owner-only)|",
+     "|⏳ **Operational Metrics**|Pending count, total completed, cancellation rate %|"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    198,
+    148,
+    186
+   ],
+   [
+    "replace",
+    198,
+    199,
+    186,
+    187,
+    [
+     "- **Reminder follow-up** — In **Reservasi**, select **Hari ini dan besok** and **Pengingat perlu diperiksa** to find failed WhatsApp reminders. Check the MultiWA history when delivery is uncertain. Reminder guide"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    209,
+    187,
+    197
+   ],
+   [
+    "replace",
+    209,
+    210,
+    197,
+    198,
+    [
+     "|Integration|Configuration|"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    198,
+    199
+   ],
+   [
+    "replace",
+    211,
+    216,
+    199,
+    204,
+    [
+     "|💬 **WhatsApp**|MultiWA API URL, API Key, Session ID|",
+     "|📆 **Google Calendar**|OAuth Client ID & Secret|",
+     "|💳 **Midtrans**|Server Key, Signature Secret Key, optional Client Key, Production/Sandbox toggle|",
+     "|**Calendar subscriptions**|Each practitioner can publish a private, read-only schedule for Outlook or Apple Calendar|",
+     "|**Booking webhooks**|Each organization can configure an HTTPS receiver and signing key for booking events|"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    218,
+    204,
+    206
+   ],
+   [
+    "replace",
+    218,
+    219,
+    206,
+    207,
+    [
+     "- **WhatsApp notifications** follow booking creation, confirmation, rescheduling and cancellation. Google and WhatsApp jobs survive restarts. In **Reservasi**, staff can retry a failed job. If WhatsApp may already have accepted a message, check its delivery history before contacting the patient. MultiWA"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    207,
+    208
+   ],
+   [
+    "replace",
+    220,
+    221,
+    208,
+    209,
+    [
+     "- **Online payment deadlines** default to 30 minutes. Owners can change the window for new bookings under **Pengaturan → Midtrans**. The patient portal shows the deadline in the practice time zone. When it passes, the slot becomes available again. A verified payment received after release is recorded once and appears in **Reservasi → Pembayaran perlu ditinjau**. The clinic can contact the patient to arrange another appointment or resolve the payment. Existing bookings retain their previous terms. Midtrans Snap expiry"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    228,
+    209,
+    216
+   ],
+   [
+    "replace",
+    228,
+    229,
+    216,
+    217,
+    [
+     "|Layer|Mechanism|Where|"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    230,
+    217,
+    218
+   ],
+   [
+    "replace",
+    230,
+    232,
+    218,
+    220,
+    [
+     "|**Layer 1**|Zod schema validation — rejects invalid time ranges|Server Action|",
+     "|**Layer 2**|Real-time slot availability re-check with status filter `['PENDING', 'CONFIRMED']`|Server Action|"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    235,
+    220,
+    223
+   ],
+   [
+    "delete",
+    235,
+    237,
+    223,
+    223
+   ],
+   [
+    "equal",
+    237,
+    239,
+    223,
+    225
+   ],
+   [
+    "replace",
+    239,
+    240,
+    225,
+    226,
+    [
+     "|Category|Technology|"
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    226,
+    227
+   ],
+   [
+    "replace",
+    241,
+    254,
+    227,
+    238,
+    [
+     "|Framework|Next.js 16 (App Router, React Server Components)|",
+     "|Language|TypeScript 5 (Strict mode)|",
+     "|Database|PostgreSQL 16|",
+     "|ORM|Prisma 7 (with `@prisma/adapter-pg`)|",
+     "|Auth|Auth.js v5 (NextAuth)|",
+     "|Styling|Tailwind CSS v4|",
+     "|Payments|Gateway-agnostic factory (Midtrans plugin included)|",
+     "|Video|Google Meet (via Calendar API)|",
+     "|Charts|Pure CSS (zero chart library dependencies)|",
+     "|Notifications|WhatsApp via MultiWA, Google Calendar sync|",
+     "|Containerization|Docker (multi-stage Alpine build, standalone output)|"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    257,
+    238,
+    241
+   ],
+   [
+    "delete",
+    257,
+    259,
+    241,
+    241
+   ],
+   [
+    "equal",
+    259,
+    261,
+    241,
+    243
+   ],
+   [
+    "replace",
+    261,
+    262,
+    243,
+    244,
+    [
+     "Jika aplikasi belum siap setelah upgrade atau pemulihan, periksa status PostgreSQL dan NexCal sebelum mencoba lagi. Pertahankan volume data klinik."
+    ]
+   ],
+   [
+    "equal",
+    262,
+    263,
+    244,
+    245
+   ],
+   [
+    "replace",
+    263,
+    264,
+    245,
+    246,
+    [
+     "Siapkan server Linux dengan Git, Docker Compose v2, dan OpenSSL. Di Windows, jalankan perintah di direktori home WSL dengan integrasi Docker Desktop. Langkah berikut memasang rilis stabil, membuat basis data kosong untuk klinik, lalu membuat akun pemilik. Setelah masuk, buka **Layanan** untuk menambah layanan pertama dan **Jadwal** untuk mengatur jam praktik. Panduan instalasi Docker Compose"
+    ]
+   ],
+   [
+    "equal",
+    264,
+    275,
+    246,
+    257
+   ],
+   [
+    "replace",
+    275,
+    276,
+    257,
+    258,
+    [
+     "Once the clinic is running, use the HTTPS checker from another network to verify database readiness and see the exact Google Calendar and Midtrans callback URLs. The v2.35.0 Docker image includes the checker. Set up and verify public HTTPS"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    283,
+    258,
+    265
+   ],
+   [
+    "replace",
+    283,
+    288,
+    265,
+    266,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    290,
+    266,
+    268
+   ],
+   [
+    "replace",
+    290,
+    291,
+    268,
+    269,
+    [
+     "To build locally, including on ARM64 hosts, run `docker compose -f docker-compose.prod.yml up -d --build --wait` in the tagged checkout. On a new installation, run `docker compose -f docker-compose.prod.yml exec app node prisma/first-owner.mjs` once the application is healthy. Release notes · Upgrades and rollback"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    269,
+    270
+   ],
+   [
+    "replace",
+    292,
+    293,
+    270,
+    271,
+    [
+     "Hosts with registry access can use `nexcal pull app` to fetch `ghcr.io/ribato22/nexcal:2.35.0`. The release archive works without a registry account. Release downloads"
+    ]
+   ],
+   [
+    "equal",
+    293,
+    294,
+    271,
+    272
+   ],
+   [
+    "replace",
+    294,
+    295,
+    272,
+    273,
+    [
+     "The app applies its database migrations on startup. The setup command prompts for the organization name, your name, email and password. Sign in at localhost:3000/login, create your first service under **Layanan** and set your hours under **Jadwal**. The public booking page will then offer your available times."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    296,
+    273,
+    274
+   ],
+   [
+    "replace",
+    296,
+    297,
+    274,
+    275,
+    [
+     "If an existing owner loses access, the host operator can run `nexcal exec app node prisma/recover-owner.mjs` and follow the prompts. Recover an owner account"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    298,
+    275,
+    276
+   ],
+   [
+    "replace",
+    298,
+    299,
+    276,
+    277,
+    [
+     "For a first check, book a free test service from the public page in a private browser window. Open the patient’s management link and compare the appointment time with **Admin → Reservasi**. Before accepting real bookings, practice restoring the database on a separate instance. Backup and restore guide"
+    ]
+   ],
+   [
+    "equal",
+    299,
+    310,
+    277,
+    288
+   ],
+   [
+    "delete",
+    310,
+    312,
+    288,
+    288
+   ],
+   [
+    "equal",
+    312,
+    314,
+    288,
+    290
+   ],
+   [
+    "replace",
+    314,
+    315,
+    290,
+    291,
+    [
+     "Untuk melatih resepsionis menangani pasien yang ingin kembali saat jam pilihannya sudah penuh, gunakan klinik latihan resepsionis."
+    ]
+   ],
+   [
+    "equal",
+    315,
+    330,
+    291,
+    306
+   ],
+   [
+    "replace",
+    330,
+    334,
+    306,
+    307,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    334,
+    336,
+    307,
+    309
+   ],
+   [
+    "replace",
+    336,
+    337,
+    309,
+    310,
+    [
+     "Jika registry aplikasi tidak dapat dijangkau, unduh dan muat arsip image rilis dari panduan instalasi, lalu ulangi `demo up -d --wait`. Setelah aplikasi siap, muat data contoh sekali pada instalasi demo kosong. Ketik kata sandi pilihanmu saat diminta. Ketikan disembunyikan. Menjalankan seed lagi mengatur ulang jadwal praktisi contoh."
+    ]
+   ],
+   [
+    "equal",
+    337,
+    347,
+    310,
+    320
+   ],
+   [
+    "replace",
+    347,
+    350,
+    320,
+    323,
+    [
+     "1. Buka halaman masuk staf. Masuk sebagai `admin@kliniku.com` dengan kata sandi yang baru kamu tentukan.",
+     "2. Buka **Reservasi** dan cari **Ahmad Fauzi**. Pada instalasi baru, pasien contoh ini memiliki janji **Konsultasi Umum** dengan **Dr. Budi Santoso** pukul **09.00 WIB**, sehari setelah data contoh dimuat. Buka reservasi contoh",
+     "3. Untuk mencoba dari sisi pasien, pilih praktisi, layanan dan jam di halaman pasien. Jika kamu mengganti port, gunakan port pilihanmu untuk semua tautan lokal."
+    ]
+   ],
+   [
+    "equal",
+    350,
+    369,
+    323,
+    342
+   ],
+   [
+    "replace",
+    369,
+    370,
+    342,
+    343,
+    [
+     "Terminal menampilkan alamat lokal, akun resepsionis, tanggal latihan, perintah membuka sesi Chrome, dan perintah menghapus klinik peserta setelah selesai. Panduan fasilitator dan lembar hasil"
+    ]
+   ],
+   [
+    "equal",
+    370,
+    379,
+    343,
+    352
+   ],
+   [
+    "replace",
+    379,
+    388,
+    352,
+    353,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    388,
+    406,
+    353,
+    371
+   ],
+   [
+    "replace",
+    406,
+    407,
+    371,
+    372,
+    [
+     "Under **Pengaturan → Kalender pribadi**, activate the subscription and copy the private URL. In Outlook, choose **Add calendar → Subscribe from web**. On a Mac, choose **File → New Calendar Subscription**. Set `NEXT_PUBLIC_APP_URL` to the clinic's HTTPS address so the calendar service can reach it. Outlook subscriptions · Apple Calendar subscriptions"
+    ]
+   ],
+   [
+    "equal",
+    407,
+    412,
+    372,
+    377
+   ],
+   [
+    "replace",
+    412,
+    413,
+    377,
+    378,
+    [
+     "1. Configure a receiver that accepts HTTPS POST requests. For n8n, choose the **Webhook** trigger, enable **Raw Body**, publish the workflow and copy its production URL. n8n Webhook trigger"
+    ]
+   ],
+   [
+    "equal",
+    413,
+    426,
+    378,
+    391
+   ],
+   [
+    "delete",
+    426,
+    428,
+    391,
+    391
+   ],
+   [
+    "equal",
+    428,
+    434,
+    391,
+    397
+   ],
+   [
+    "replace",
+    434,
+    460,
+    397,
+    398,
+    [
+     "…（26 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    460,
+    461,
+    398,
+    399
+   ],
+   [
+    "delete",
+    461,
+    463,
+    399,
+    399
+   ],
+   [
+    "equal",
+    463,
+    472,
+    399,
+    408
+   ],
+   [
+    "replace",
+    472,
+    473,
+    408,
+    409,
+    [
+     "|Variable|Required|Description|"
+    ]
+   ],
+   [
+    "equal",
+    473,
+    474,
+    409,
+    410
+   ],
+   [
+    "replace",
+    474,
+    480,
+    410,
+    416,
+    [
+     "|`POSTGRES_PASSWORD`|✅|Generated password for the bundled database. Compose builds the app’s connection string from the PostgreSQL settings.|",
+     "|`AUTH_SECRET`|✅|Generated session secret. Preserve it across upgrades.|",
+     "|`NEXCAL_TIMEZONE`|❌|Practice’s IANA time zone for scheduling and receipt reporting.|",
+     "|`NEXT_PUBLIC_APP_URL`|✅|Public URL (e.g., `https://booking.yourdomain.com`)|",
+     "|`NEXT_PUBLIC_APP_NAME`|❌|Display name (default: \"NexCal\")|",
+     "|`SEED_PASSWORD`|❌|Custom password required when running the demo seed|"
+    ]
+   ],
+   [
+    "equal",
+    480,
+    483,
+    416,
+    419
+   ],
+   [
+    "replace",
+    483,
+    484,
+    419,
+    420,
+    [
+     "|Integration|Fields|"
+    ]
+   ],
+   [
+    "equal",
+    484,
+    485,
+    420,
+    421
+   ],
+   [
+    "replace",
+    485,
+    488,
+    421,
+    424,
+    [
+     "|💳 Midtrans|Server Key, Signature Secret Key, optional Client Key, Production/Sandbox mode|",
+     "|📆 Google Calendar|OAuth Client ID, Client Secret|",
+     "|💬 WhatsApp|MultiWA URL, API Key, Session ID|"
+    ]
+   ],
+   [
+    "equal",
+    488,
+    489,
+    424,
+    425
+   ],
+   [
+    "replace",
+    489,
+    492,
+    425,
+    426,
+    [
+     "> See `.env.production.example` for the full server template."
+    ]
+   ],
+   [
+    "equal",
+    492,
+    497,
+    426,
+    431
+   ],
+   [
+    "replace",
+    497,
+    498,
+    431,
+    432,
+    [
+     "Agree who maintains HTTPS, installs updates, monitors backups and performs a recovery drill. The clinic owner manages practitioners, schedules and payment review in NexCal. Keep the domain and a recoverable copy of the database accessible to the clinic if its operator changes. Backup and restore guide"
+    ]
+   ],
+   [
+    "equal",
+    498,
+    501,
+    432,
+    435
+   ],
+   [
+    "replace",
+    501,
+    502,
+    435,
+    436,
+    [
+     "Set up the optional local backup report and recovery host report to monitor three separate checks. A successful restore today can still use a three-day-old copy. Missing reports show **Belum dipantau**."
+    ]
+   ],
+   [
+    "equal",
+    502,
+    503,
+    436,
+    437
+   ],
+   [
+    "replace",
+    503,
+    508,
+    437,
+    442,
+    [
+     "|Check|When the owner should follow up|",
+     "|---|---|",
+     "|**Cadangan lokal**|The clinic's backup fails verification or is over 26 hours old.|",
+     "|**Salinan di server pemulihan**|The recovery copy fails verification, or the copy or report is over 26 hours old.|",
+     "|**Uji pemulihan mingguan**|The latest drill failed, is over eight days old or could not verify deposit reviews and WhatsApp handoffs against the source.|"
+    ]
+   ],
+   [
+    "equal",
+    508,
+    509,
+    442,
+    443
+   ],
+   [
+    "replace",
+    509,
+    510,
+    443,
+    444,
+    [
+     "Use the matching `scripts/backup.sh` on the backup host. NexCal holds old WhatsApp deliveries after restoring these backups. For older archives and manual copies, prepare the recovery database before starting the app."
+    ]
+   ],
+   [
+    "equal",
+    510,
+    511,
+    444,
+    445
+   ],
+   [
+    "replace",
+    511,
+    512,
+    445,
+    446,
+    [
+     "Owners and receptionists can open **Notifikasi** to review WhatsApp issues. Recording a decision never sends a message. Check **Riwayat** before contacting the patient during a later shift. Review WhatsApp deliveries"
+    ]
+   ],
+   [
+    "equal",
+    512,
+    513,
+    446,
+    447
+   ],
+   [
+    "replace",
+    513,
+    514,
+    447,
+    448,
+    [
+     "The recovery host can pull completed backups over SSH on a schedule. Operators can receive an email if its latest backup is over 26 hours old or fails its checksum, and another when a valid copy arrives. Schedule backup transfers · Set up backup alerts"
+    ]
+   ],
+   [
+    "equal",
+    514,
+    517,
+    448,
+    451
+   ],
+   [
+    "replace",
+    517,
+    518,
+    451,
+    452,
+    [
+     "Update the recovery host first, then the clinic’s backup scripts. Install `series-history.sql` and `operations-history.sql` alongside the scripts on both hosts. Once new backups include `operations-history.v1`, add `--require-operations-history` to the weekly restore command to reject backups missing that file."
+    ]
+   ],
+   [
+    "equal",
+    518,
+    519,
+    452,
+    453
+   ],
+   [
+    "replace",
+    519,
+    522,
+    453,
+    454,
+    [
+     "The recovery host can email the operator when free space runs low on the backup disk or on a separate disk used for PostgreSQL restore drills. Set up disk space alerts"
+    ]
+   ],
+   [
+    "equal",
+    522,
+    525,
+    454,
+    457
+   ],
+   [
+    "replace",
+    525,
+    528,
+    457,
+    458,
+    [
+     "This project is licensed under the MIT License."
+    ]
+   ],
+   [
+    "equal",
+    528,
+    531,
+    458,
+    461
+   ],
+   [
+    "replace",
+    531,
+    532,
+    461,
+    462,
+    [
+     "Menemukan masalah? Sertakan versi dan langkah untuk mengulanginya. Untuk ide fitur, ceritakan pekerjaan klinik yang ingin dipermudah, cara staf melakukannya sekarang, dan contoh hasil yang diharapkan. Gunakan data fiktif. Laporkan masalah · Usulkan alur klinik"
+    ]
+   ],
+   [
+    "equal",
+    532,
+    538,
+    462,
+    468
+   ],
+   [
+    "delete",
+    538,
+    540,
+    468,
+    468
+   ],
+   [
+    "equal",
+    540,
+    591,
+    468,
+    519
+   ],
+   [
+    "replace",
+    591,
+    592,
+    519,
+    520,
+    [
+     "- [x] Ask the owner to check a missing Midtrans deposit once per booking and clear the task automatically when paid on time (v2.31.0)"
+    ]
+   ],
+   [
+    "equal",
+    592,
+    598,
+    520,
+    526
+   ],
+   [
+    "replace",
+    598,
+    599,
+    526,
+    527,
+    [
+     "The roadmap lists workflows under consideration and the questions clinics can help answer."
+    ]
+   ],
+   [
+    "equal",
+    599,
+    600,
+    527,
+    528
+   ],
+   [
+    "replace",
+    600,
+    606,
+    528,
+    530,
+    [
+     " Made with ❤️ in Indonesia ",
+     " NexCal — Your schedule, your data, your rules."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

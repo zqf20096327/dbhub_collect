@@ -44828,5 +44828,2407 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "030a8f8cb59e+2": {
+  "fn": "taiyomoe/taiyo",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Taiyō's banner"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    21,
+    3,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "Monorepo powered by Turborepo and pnpm workspaces."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    29,
+    22,
+    29
+   ],
+   [
+    "replace",
+    29,
+    54,
+    29,
+    30,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    60,
+    30,
+    36
+   ],
+   [
+    "replace",
+    60,
+    67,
+    36,
+    43,
+    [
+     "- Hono + hono-openapi for routes and a Scalar-rendered `/docs` UI",
+     "- Kysely (typed SQL query builder) on PostgreSQL",
+     "- BullMQ queues background jobs (chapter processing, MangaDex sync, outboxes, rankings) for `apps/worker`",
+     "- Better Auth (email/password + magic link + OAuth, with permission checks in `@taiyomoe/permissions`, built on permix)",
+     "- Zod 4 for input validation",
+     "- sharp + magic-bytes.js for upload validation",
+     "- evlog → HyperDX (OpenTelemetry) for structured logs"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    70,
+    43,
+    46
+   ],
+   [
+    "replace",
+    70,
+    73,
+    46,
+    49,
+    [
+     "- React 19",
+     "- StyleX — compile-time atomic CSS; the only styling layer in the repo",
+     "- Base UI for accessible primitives"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    77,
+    49,
+    53
+   ],
+   [
+    "replace",
+    77,
+    81,
+    53,
+    57,
+    [
+     "- TanStack Start (React) — SSR + file-based routing on TanStack Router",
+     "- Vite 8 with the `tanstackStart()` plugin",
+     "- StyleX via `@stylexjs/unplugin`",
+     "- Scaffolded with the TanStack CLI; per-app context (including TanStack Intent skill mappings) lives in `apps/web/AGENTS.md`"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    84,
+    57,
+    60
+   ],
+   [
+    "replace",
+    84,
+    90,
+    60,
+    66,
+    [
+     "- PostgreSQL 18 — primary database",
+     "- Meilisearch — search index",
+     "- Dragonfly — Redis-compatible cache (Better Auth secondary storage, rate limits)",
+     "- RustFS — S3-compatible object store for cover/banner/staff images",
+     "- HyperDX — observability stack",
+     "- Umami — cookieless audience measurement"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    150,
+    66,
+    126
+   ],
+   [
+    "replace",
+    150,
+    151,
+    126,
+    127,
+    [
+     "**Public URLs.** `pnpm dev:tunnel` opens two cloudflared"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    178,
+    127,
+    154
+   ],
+   [
+    "replace",
+    178,
+    189,
+    154,
+    155,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    197,
+    155,
+    163
+   ],
+   [
+    "replace",
+    197,
+    201,
+    163,
+    164,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    212,
+    164,
+    175
+   ],
+   [
+    "replace",
+    212,
+    217,
+    175,
+    180,
+    [
+     "- **Linting + typecheck**: oxlint with `typeAware: true` + `typeCheck: true` — this is the type gate; there's no separate `tsc --noEmit` step",
+     "- **Formatting**: oxfmt",
+     "- **Workspace deps**: sherif",
+     "- **Dead code**: knip",
+     "- **Pre-commit**: lefthook runs `format` + `lint` on staged files"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    246,
+    180,
+    209
+   ],
+   [
+    "replace",
+    246,
+    255,
+    209,
+    218,
+    [
+     "|Workflow|Runs|",
+     "|--------------------------------------|---------------------------------------------------------------------------------|",
+     "|`.github/workflows/ci-static.yml`|`lint`, `format`, `lint:ws`, `knip`, `knip --production`, `lint:messages`|",
+     "|`.github/workflows/ci-unit.yml`|`test:unit`|",
+     "|`.github/workflows/ci-integration.yml`|`test:integration`, against service containers|",
+     "|`.github/workflows/ci-e2e.yml`|`test:e2e`: Playwright against a production build of the web app|",
+     "|`.github/workflows/build-images.yml`|Docker images of the API, worker and web app, smoke-tested on every run|",
+     "|`.github/workflows/release.yml`|release-please on `develop`, then merges the release into `main`|",
+     "|`.github/workflows/discord-draft.yml`|drafts the Discord announcement on a release pull request labeled `discord-draft`|"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    267,
+    218,
+    230
+   ],
+   [
+    "replace",
+    267,
+    273,
+    230,
+    236,
+    [
+     "|File|Owns|Loaded by|",
+     "|------------------|----------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`.env`|Every local port and credential (`WEB_PORT`, `DATABASE_USERNAME`, `RUSTFS_*`, `MEILISEARCH_MASTER_KEY`, …)|`docker compose`, `pnpm bootstrap`|",
+     "|`apps/api/.env`|All server-side vars — DB / cache / S3 / search / auth / email|`apps/api`, the backend tooling in `packages/db` & `tooling/scripts` (`--env-file=../../apps/api/.env`), and `pnpm test:integration`|",
+     "|`apps/web/.env`|`VITE_*` client vars, plus the dev server's `PORT` and `API_PORT`|Vite (`apps/web` is its own `envDir`)|",
+     "|`apps/worker/.env`|DB / cache / S3 plus `CHAPTER_PROCESSING_CONCURRENCY` — a subset of `apps/api/.env`|`apps/worker` (`--env-file=.env`)|"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    236,
+    237
+   ],
+   [
+    "replace",
+    274,
+    275,
+    237,
+    238,
+    [
+     "Each `.env.example` documents its own file's variables, with local-development defaults. Validation is centralized via `@t3-oss/env-core` in each package's `env.ts`, which is where a variable's shape and whether it is required are defined."
+    ]
+   ],
+   [
+    "equal",
+    275,
+    296,
+    238,
+    259
+   ],
+   [
+    "replace",
+    296,
+    297,
+    259,
+    260,
+    [
+     "The repo expects deployment via Coolify onto S3-compatible storage (RustFS for `taiyo-ci`, Garage for production), with Cloudflare in front. Production secrets are not committed; `.env.prod` is gitignored."
+    ]
+   ],
+   [
+    "equal",
+    297,
+    315,
+    260,
+    278
+   ],
+   [
+    "replace",
+    315,
+    316,
+    278,
+    279,
+    [
+     "MIT — see LICENSE."
+    ]
+   ],
+   [
+    "equal",
+    316,
+    319,
+    279,
+    282
+   ],
+   [
+    "replace",
+    319,
+    320,
+    282,
+    283,
+    [
+     "- MangaDex for UI inspiration and manga data"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "95225874853d+2": {
+  "fn": "intigraph/quipu",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Quipu logo: knotted strings forming a knowledge graph"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    18,
+    2,
+    14,
+    [
+     " Quipu ",
+     " Governed knowledge your agents can read, reuse and share ",
+     "",
+     " License: Apache-2.0",
+     " CI",
+     " crates.io: quipu-ai",
+     " Docs: the Quipu book",
+     " DOI: 10.5281/zenodo.21878428",
+     " arXiv: 2608.16813",
+     " Part of the Tambo stack",
+     "",
+     " Read the book → "
+    ]
+   ],
+   [
+    "equal",
+    18,
+    24,
+    14,
+    20
+   ],
+   [
+    "replace",
+    24,
+    26,
+    20,
+    22,
+    [
+     "It is also the **central graph and base for many tools**: see the stack.",
+     "The full case is in Why Quipu."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    29,
+    22,
+    25
+   ],
+   [
+    "replace",
+    29,
+    30,
+    25,
+    26,
+    [
+     "|Capability|What you get|"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    26,
+    27
+   ],
+   [
+    "replace",
+    31,
+    42,
+    27,
+    38,
+    [
+     "|**A history of every fact**|Facts are appended, never overwritten. Each one carries when it was true and when it was recorded, so you can query the graph as it stood at any transaction. The temporal model|",
+     "|**Standard graph data and queries**|RDF data, SPARQL 1.1 queries, stored queries and typed query builders. SPARQL from zero, conformance results|",
+     "|**Governed writes**|SHACL shapes and policies are checked at the write gate. A write that breaks your vocabulary is refused with a reason. Persistently loaded shapes are enforced on every write in the default build (`[shacl] validate_on_write`, on unless the build lacks the `shacl` feature or a deployment turns it off); a store with no shapes loaded has nothing to enforce. A scoped machine credential can conditionally replace or clear one ROOT predicate. Governance|",
+     "|**Provenance on ingestion**|Episodes record a batch of entities and relationships together with their source, and entity resolution matches new mentions to the nodes you already have. Episode ingestion|",
+     "|**Named graphs with trust labels**|Separate bodies of knowledge, composed into overlays and datasets, labelled by trust and frozen when they must not change. Named graphs|",
+     "|**Reasoning**|An OWL layer and a rule engine that says when an answer is unknown instead of guessing. The reasoner|",
+     "|**Search**|Keyword search with no model to download on fresh stores (existing stores opt in with `[quipu.search] keyword = true` and a keyword backfill). Semantic search needs an embedding provider and embedded facts; hybrid ranking over both is chosen automatically when both are ready. Embeddings and search|",
+     "|**Verified sharing**|Export a signed share, verify it in quarantine, then promote what you admit. Conflicts found by `quipu merge` come back as decisions, not silent merges; nothing is decided until you resolve and apply them. Sharing and federation|",
+     "|**A change stream**|Committed changes are published in order, over SSE or one WebSocket, so other tools react to the graph without polling. A subscriber can narrow it by graph, predicate, subject or one membership condition (for example, items assigned to one person). Committed feed streams|",
+     "|**Files from the graph**|Render graph data into files such as agent instructions and configuration. Render|",
+     "|**Runs where you are**|One store behind a CLI, an HTTP server with a graph explorer, an MCP server, a Rust library, a Python client and WebAssembly. It works offline.|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    46,
+    38,
+    42
+   ],
+   [
+    "replace",
+    46,
+    47,
+    42,
+    43,
+    [
+     "Intigraph roadmap."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    43,
+    44
+   ],
+   [
+    "replace",
+    48,
+    49,
+    44,
+    45,
+    [
+     "|When|Planned|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    45,
+    46
+   ],
+   [
+    "replace",
+    50,
+    59,
+    46,
+    55,
+    [
+     "|**Now** (December 2026)|**Faster reads:** the slow tail of board-shaped queries, anti-joins and aggregates under one second.|",
+     "||**A store per graph:** each named graph gets its own store file and writer, composed into one read view. Design|",
+     "||**Fluents:** frequently changing values kept as append-only observations with a derived current value, so they merge without conflict. The native writer, the `POST /fluent/observations` and `GET /fluent/current` routes and the `quipu fluent` CLI and fluent-value subscriptions over `GET /feed/ws` are in the source; served valid-time reads, retention and activation are still open. Contract, adapter|",
+     "|**Next** (January and February 2027)|**Read standby:** a follower of the change stream that takes reads if the primary stops.|",
+     "||**Local sync:** a scoped copy that stays fresh from the stream, works offline and reports how stale it is. Design|",
+     "||**Search v2:** further keyword and semantic ranking work. The configurable balance already ships as an option; see Before you start.|",
+     "||**Pendants that write files:** a pendant, the cut of the graph handed to one job, declares the files an agent needs, and the client writes them with a receipt.|",
+     "|**Later** (March to May 2027)|**Merge-back:** a signed changeset from a local copy, merged three-way, with a conflict returned as a decision for a person.|",
+     "||**A data map:** Quipu as the catalog of where data lives, with a read-only tool that joins those locations and keeps provenance.|"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    60,
+    55,
+    56
+   ],
+   [
+    "replace",
+    60,
+    63,
+    56,
+    57,
+    [
+     " Animated: one Quipu store connects the CLI, MCP clients, HTTP server, Rust library, offline use and WebAssembly"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    72,
+    57,
+    66
+   ],
+   [
+    "replace",
+    72,
+    74,
+    66,
+    68,
+    [
+     "Then run `quipu --version`. Install, upgrade or remove Quipu.",
+     "For the whole stack, use Tambo's guided onboarding."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    94,
+    68,
+    88
+   ],
+   [
+    "replace",
+    94,
+    95,
+    88,
+    89,
+    [
+     "Animated terminal: two plain facts are inserted and queried, then the earlier version is read back"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    96,
+    89,
+    90
+   ],
+   [
+    "replace",
+    96,
+    103,
+    90,
+    91,
+    [
+     " After the first fact After the second fact "
+    ]
+   ],
+   [
+    "equal",
+    103,
+    104,
+    91,
+    92
+   ],
+   [
+    "replace",
+    104,
+    105,
+    92,
+    96,
+    [
+     " Graph before: Ada studies Engine ",
+     " Graph after: Ada studies Engine, and Babbage designed Engine ",
+     "",
+     "Transcript, tool version and reproducible capture."
+    ]
+   ],
+   [
+    "equal",
+    105,
+    110,
+    96,
+    101
+   ],
+   [
+    "replace",
+    110,
+    111,
+    101,
+    102,
+    [
+     "|You want to|Start here|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    102,
+    103
+   ],
+   [
+    "replace",
+    112,
+    116,
+    103,
+    107,
+    [
+     "|Load facts and apply your vocabulary|Quick Start|",
+     "|Ask about current or historical knowledge|SPARQL and time|",
+     "|Share a governed knowledge bundle|Verified sharing|",
+     "|Prepare domain knowledge and shapes|Camayoc|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    107,
+    108
+   ],
+   [
+    "replace",
+    117,
+    120,
+    108,
+    109,
+    [
+     " Animated: export a share, verify it in quarantine, then explicitly promote admitted knowledge; conflicts are not silently merged"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    122,
+    109,
+    111
+   ],
+   [
+    "replace",
+    122,
+    123,
+    111,
+    112,
+    [
+     "release also carries a repository pendant,"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    126,
+    112,
+    115
+   ],
+   [
+    "replace",
+    126,
+    127,
+    115,
+    116,
+    [
+     "import stages knowledge and leaves ROOT unchanged. Follow the verified import workflow."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    137,
+    116,
+    126
+   ],
+   [
+    "replace",
+    137,
+    140,
+    126,
+    129,
+    [
+     "Other clients, HTTP MCP and credential configuration: Agent Setup.",
+     "For VS Code and GitHub Copilot agent mode, copy `examples/vscode/mcp.json` to `.vscode/mcp.json` (setup).",
+     "Use Tambo to configure and verify the tools together."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    146,
+    129,
+    135
+   ],
+   [
+    "replace",
+    146,
+    147,
+    135,
+    136,
+    [
+     "- Configuration covers storage and server settings."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    150,
+    136,
+    139
+   ],
+   [
+    "replace",
+    150,
+    155,
+    139,
+    144,
+    [
+     "- The Quipu book: tutorials, concepts and references.",
+     "- Quick Start: governed local examples.",
+     "- Domain shapes: producer-owned vocabulary.",
+     "- Intigraph roadmap: what is planned across the stack.",
+     "- Stack README format."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    161,
+    144,
+    150
+   ],
+   [
+    "delete",
+    161,
+    163,
+    150,
+    150
+   ],
+   [
+    "equal",
+    163,
+    168,
+    150,
+    155
+   ],
+   [
+    "replace",
+    168,
+    169,
+    155,
+    156,
+    [
+     "|tool|what it gives your agents|"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    170,
+    156,
+    157
+   ],
+   [
+    "replace",
+    170,
+    184,
+    157,
+    169,
+    [
+     "|tambo|🧰 Agent Platform Toolkit - installs and configures the quipu stack|",
+     "|quipu|stores shared facts with provenance and history; can check writes against your rules|",
+     "|camayoc|prepares knowledge and vocabulary for Quipu, with checks before it is admitted|",
+     "|quechua|shared vocabulary and shapes for interoperable knowledge|",
+     "|chaski|reacts to graph changes and delivers governed notifications|",
+     "|bobbin|indexes your codebase and injects context from that index and Quipu knowledge|",
+     "|yupana|shows code impact and can read policies from Quipu to govern agent actions|",
+     "|desire-path|turns agent mistakes into feature requests; works on its own without Quipu|",
+     "|seeds|a work item tracker backed by the Quipu knowledge base|",
+     "|shantytown|runs crews of AI agents on work items, triggered by hand, on a schedule or by events; can share work and memory through Quipu|",
+     "|rikuy|live brief: status, graphs, watches and signed decisions over Quipu|",
+     "|shuttle|runs signed agent workflows and keeps their records in Quipu|"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    186,
+    169,
+    171
+   ],
+   [
+    "replace",
+    186,
+    194,
+    171,
+    172,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    196,
+    172,
+    174
+   ],
+   [
+    "replace",
+    196,
+    197,
+    174,
+    175,
+    [
+     "Apache-2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "be754d03a667+2": {
+  "fn": "rocicorp/zero-sqlite3",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "This is a fork of better-sqlite3 with changes needed by Zero."
+    ]
+   ],
+   [
+    "equal",
+    1,
+    4,
+    1,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "* Build the bedrock branch of SQLite to enable `begin concurrent`."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    9,
+    5,
+    9
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "933326fdba62+2": {
+  "fn": "mehmetdemircs/RepoSpend",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "**▶ Try the interactive demo** · Seven days of fictional activity. No installation or login."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    10,
+    5,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "Requires **Node.js 22.12+** on macOS, Linux or Windows. No RepoSpend account, API key or global installation required. Your browser opens a local dashboard, usually at localhost:2005."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    11,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "Explore agent usage, simulated limits or Cost lab in the browser. Run `npx repospend demo` for the same sample workspace on your machine."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "Website · Walk through a repo · Token cost calculator · npm · Release notes"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    15,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "RepoSpend showing token usage, estimated cost and top Git repositories in a fictional workspace"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    27,
+    17,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     "Three fictional sessions in one-ring-infra with their share of the repository estimate"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    34,
+    28,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     "4. Open **Cost lab → Value Index**. Explore the 13 December 2026 benchmark snapshot, filter by effort and try a model with a matching rate card. This reuses the simulator's source selection, replacing its targets. A rate replay keeps recorded token counts. It cannot predict how another effort would change output, quality, latency or your bill."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    38,
+    35,
+    38
+   ],
+   [
+    "replace",
+    38,
+    39,
+    38,
+    39,
+    [
+     "Share feedback on your first week. Issues are public. Leave out logs, screenshots, identifiable numbers and private project details."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    42,
+    39,
+    42
+   ],
+   [
+    "replace",
+    42,
+    50,
+    42,
+    50,
+    [
+     "|Question|Where to start|",
+     "|---|---|",
+     "|Which client used the most tokens?|Agents ranks coding clients by tokens, sessions or estimated cost. Inspect recorded effort and top projects.|",
+     "|Which model changed my usage?|Models compares three models and shows trends across up to 30 active UTC days.|",
+     "|Did the same work repeat?|Efficiency highlights repeated reads, large tool outputs, possible cache gaps and distinct Antigravity retries.|",
+     "|How much quota is left?|Capacity shows account-wide readings and reset times when available. Its subscription-only check is advisory.|",
+     "|Would another model cost less?|Cost lab reprices the same token counts. Actual output, quality and retry rates can change.|",
+     "|Did RTK reduce command output?|Diagnostics separates oversized outputs and recoveries from eligible savings. Agent attribution is inferred.|"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    50,
+    51
+   ],
+   [
+    "replace",
+    51,
+    52,
+    51,
+    52,
+    [
+     "See the same seven days split by coding agent. Press `/` to search filtered results. Saved views keep filters, including selected repository paths, in the local browser. Remove views in the same panel."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    52,
+    53
+   ],
+   [
+    "replace",
+    53,
+    54,
+    53,
+    54,
+    [
+     "Repositories · Sessions · Session detail · Command failures · Animated tour"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    57,
+    54,
+    57
+   ],
+   [
+    "replace",
+    57,
+    58,
+    57,
+    58,
+    [
+     "|Tool|Status|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    58,
+    59
+   ],
+   [
+    "replace",
+    59,
+    67,
+    59,
+    67,
+    [
+     "|Codex|Most complete support|Tokens, models, sessions, repo grouping, command friction|",
+     "|Claude Code|Initial support|Sessions, projects, models, timestamps, tokens when available|",
+     "|GitHub Copilot|Initial support|Copilot CLI OTEL exports, Copilot CLI session state, and VS Code Copilot Chat transcripts; costs only when local data includes full token splits|",
+     "|Gemini CLI|Automatic|Local chat JSON/JSONL files; tokens, cached input, thoughts, and models per reply|",
+     "|Antigravity|Automatic|Antigravity CLI conversation databases; per-generation tokens and models, repo from workspace URIs|",
+     "|OpenCode|Automatic|Local `opencode.db`; per-message tokens, cache reads/writes, and models, repo from the session directory|",
+     "|Cursor|Experimental opt-in|Local JSONL and SQLite/vscdb discovery; tokens/cost only when local data includes them|",
+     "|RTK|Token reduction workflow|Not an AI model or coding assistant; shown by default as workflow context for reducing token waste|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    70,
+    67,
+    70
+   ],
+   [
+    "replace",
+    70,
+    71,
+    70,
+    71,
+    [
+     "Source files and limitations · Capacity, Efficiency and RTK methodology"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    74,
+    71,
+    74
+   ],
+   [
+    "replace",
+    74,
+    75,
+    74,
+    75,
+    [
+     "Use ccusage for terminal usage reports and Claude project summaries. Tokscale covers many clients and offers a terminal UI and optional sharing. Use RepoSpend to investigate multiple clients together by Git root, inspect a session and compare model prices against the same requests."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    78,
+    75,
+    78
+   ],
+   [
+    "replace",
+    78,
+    79,
+    78,
+    79,
+    [
+     "Side-by-side comparison · Token accounting · Rates and local overrides"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    82,
+    79,
+    82
+   ],
+   [
+    "replace",
+    82,
+    83,
+    82,
+    83,
+    [
+     "**▶ Try the interactive demo** · Seven days of fictional activity. No installation or login."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    88,
+    83,
+    88
+   ],
+   [
+    "replace",
+    88,
+    94,
+    88,
+    89,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    101,
+    89,
+    96
+   ],
+   [
+    "replace",
+    101,
+    102,
+    96,
+    97,
+    [
+     "- Capacity checks only your limits, using your signed-in Codex, Claude Code and Antigravity tools: when you open it, every minute while it stays open and when you press **Refresh provider usage**. Those tools may contact their providers and update their own local data. RepoSpend sends no prompts or code and requests no AI generation. See the exact commands and Codex fallback."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    115,
+    97,
+    110
+   ],
+   [
+    "replace",
+    115,
+    120,
+    110,
+    115,
+    [
+     "- Codex usage and Claude Code usage",
+     "- Codex limits and resets and Claude Code limits and resets",
+     "- Reduce Claude Code and Codex usage · Compare API costs",
+     "- GPT-6.3 Astra pricing · Astra vs Fable · Astra vs Sol",
+     "- GPT-6.1 Sol rates · Gemini cache pricing · All guides"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    145,
+    115,
+    140
+   ],
+   [
+    "replace",
+    145,
+    147,
+    140,
+    142,
+    [
+     "http://127.0.0.1:4318 and the dashboard on",
+     "http://127.0.0.1:2005, with `/api` proxied locally."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    150,
+    142,
+    145
+   ],
+   [
+    "replace",
+    150,
+    151,
+    145,
+    146,
+    [
+     "Publishing notes are in docs/PUBLISHING.md."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    154,
+    146,
+    149
+   ],
+   [
+    "replace",
+    154,
+    155,
+    149,
+    150,
+    [
+     "Please see SECURITY.md for reporting security issues."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    157,
+    150,
+    152
+   ],
+   [
+    "replace",
+    157,
+    160,
+    152,
+    153,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    161,
+    153,
+    154
+   ],
+   [
+    "replace",
+    161,
+    163,
+    154,
+    155,
+    [
+     "Apache-2.0"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "e0f9310c424e+2": {
+  "fn": "bloomsynth/latte-books",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Latte Books: a latte with leaf foam art beside an open ledger with a rising bar chart, coins and a pencil, next to the app"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    10,
+    2,
+    6,
+    [
+     " Latest release",
+     " CI",
+     " License: AGPL-3.0",
+     " Windows, macOS and Linux"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    16,
+    7,
+    10,
+    [
+     " Accounting software for the AI era. ",
+     " Fast, free and open source, on your own desktop. Track your invoices, expenses and",
+     " profit yourself, or let your AI assistant help."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    10,
+    11
+   ],
+   [
+    "replace",
+    17,
+    22,
+    11,
+    14,
+    [
+     " Download for Windows",
+     " Download for macOS",
+     " Download for Linux"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    14,
+    15
+   ],
+   [
+    "replace",
+    23,
+    28,
+    15,
+    18,
+    [
+     " Windows 10 or 11 (x64) · macOS on Apple silicon · Linux x86_64 as an AppImage or a",
+     " .deb ·",
+     " installers aren't signed yet, so see the release notes on first launch "
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    18,
+    19
+   ],
+   [
+    "replace",
+    29,
+    32,
+    19,
+    20,
+    [
+     " Starts in under a second &nbsp;·&nbsp; Uses less memory than a browser tab &nbsp;·&nbsp; A 25 MB download "
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    20,
+    21
+   ],
+   [
+    "replace",
+    33,
+    36,
+    21,
+    22,
+    [
+     " The Latte Books dashboard for a made-up coffee roaster: a year of cash in and out, paid and unpaid invoices, monthly profit and loss, with a loss over a January campaign, and a donut of the top expenses"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    22,
+    23
+   ],
+   [
+    "replace",
+    37,
+    40,
+    23,
+    24,
+    [
+     " A sales invoice in the Retro theme, made from the keyboard: F8, the customer typed and picked with Enter, and two item rows filled with Enter between fields"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    24,
+    25
+   ],
+   [
+    "replace",
+    41,
+    45,
+    25,
+    27,
+    [
+     " ⭐ Like Latte Books? Give it a star with the Star button at the",
+     " top of this page. It helps more people find Latte Books, and keeps new features coming."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    49,
+    27,
+    31
+   ],
+   [
+    "replace",
+    49,
+    50,
+    31,
+    32,
+    [
+     " Written from scratch in Rust, Latte Books opens in under a second."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    32,
+    33
+   ],
+   [
+    "replace",
+    51,
+    53,
+    33,
+    35,
+    [
+     " Enter moves from field to field and row to row, and Ctrl+S saves. Every page, list and",
+     " report has its keys, and Ctrl+/ shows them all."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    35,
+    36
+   ],
+   [
+    "replace",
+    54,
+    59,
+    36,
+    41,
+    [
+     " in plain words, from the AI assistant you already use. It asks you before anything is",
+     " posted to your accounts. Connect one in a click:",
+     " - Claude",
+     " - ChatGPT Codex",
+     " - Cursor"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    60,
+    41,
+    42
+   ],
+   [
+    "replace",
+    60,
+    61,
+    42,
+    43,
+    [
+     " the reports your accountant asks for, in one app."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    43,
+    44
+   ],
+   [
+    "replace",
+    62,
+    63,
+    44,
+    45,
+    [
+     " account and no cloud, unless you connect an AI assistant."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    45,
+    48
+   ],
+   [
+    "replace",
+    66,
+    67,
+    48,
+    49,
+    [
+     " itself in a click: see the changelog."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    79,
+    49,
+    61
+   ],
+   [
+    "replace",
+    79,
+    82,
+    61,
+    64,
+    [
+     " warm up.",
+     "- **Drawn on the GPU** by GPUI, the framework behind the Zed",
+     " editor. Long lists and reports draw only the rows on screen, so they scroll smoothly."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    84,
+    64,
+    66
+   ],
+   [
+    "replace",
+    84,
+    85,
+    66,
+    67,
+    [
+     " an invoice takes about as long with thousands of invoices as with a few."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    67,
+    68
+   ],
+   [
+    "replace",
+    86,
+    87,
+    68,
+    69,
+    [
+     " internet needed, and your data never leaves it."
+    ]
+   ],
+   [
+    "equal",
+    87,
+    93,
+    69,
+    75
+   ],
+   [
+    "replace",
+    93,
+    104,
+    75,
+    86,
+    [
+     "|Key|What it does|",
+     "|---|---|",
+     "|**Ctrl+K**|Quick Search: go to any entry, list, report or page by typing its name|",
+     "|**F4 to F9**|Start a new entry: F8 a sales invoice, F9 a purchase invoice, F5 and F6 payments, F7 a journal entry, F4 a contra entry|",
+     "|**Shift+H**|Hide or show the sidebar; Alt+S moves through it with the arrows|",
+     "|**Ctrl+R**|Repeat the narration of your last entry|",
+     "|**Alt+F2**|Set the dates every report opens with|",
+     "|**Enter**|Go to the next field, and in a table, fill a row and start the next. Past the last field, Enter saves|",
+     "|**Ctrl+S**|Save, or submit a saved entry|",
+     "|**PageUp / PageDown**|Step to the newer or older entry, without going back to the list|",
+     "|**Esc**|Back, asking first about unsaved changes|"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    110,
+    86,
+    92
+   ],
+   [
+    "replace",
+    110,
+    113,
+    92,
+    93,
+    [
+     " The Keyboard Shortcuts page: a search box, the eight keys to learn first in tiles, the everyday entry keys in one line, and every shortcut grouped by where it works"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    93,
+    94
+   ],
+   [
+    "replace",
+    114,
+    115,
+    94,
+    95,
+    [
+     "Every key, and how they fit together, is in the keyboard guide."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    121,
+    95,
+    101
+   ],
+   [
+    "replace",
+    121,
+    125,
+    101,
+    105,
+    [
+     "- Claude Desktop",
+     "- Claude Code",
+     "- ChatGPT Codex",
+     "- Cursor"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    150,
+    105,
+    130
+   ],
+   [
+    "replace",
+    150,
+    153,
+    130,
+    131,
+    [
+     " The same dashboard in four themes, side by side in slanted bands: Default in white and gray, Retro in teal and cream, Geek in neon on black and Ledger on cream paper with green and red ink"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    131,
+    132
+   ],
+   [
+    "replace",
+    154,
+    180,
+    132,
+    147,
+    [
+     " Sales Invoices in the Retro theme: a deep teal sidebar and title bar, cream pages and a yellow bar on the current row ",
+     " Retro. Classic desktop accounting: a deep teal sidebar and title bar,",
+     " cream pages, square corners and a yellow bar on the current row.",
+     "",
+     " The dashboard in the Geek theme: neon cyan and magenta charts on near-black, in a coding font ",
+     " Geek. Neon green, cyan and magenta on near-black, all in JetBrains",
+     " Mono, a coding font.",
+     "",
+     " The Profit and Loss report in the Ledger theme: cream paper, a serif face, ink-green headings and a red margin rule ",
+     " Ledger. A paper account book: cream pages ruled in pale green, a red",
+     " margin rule, a serif face, and green and red ink.",
+     "",
+     " The dashboard in the Default theme with Dark Mode on ",
+     " Default, light or dark. Clean and simple, in Inter. Turn on Dark",
+     " Mode beside the themes to draw it dark."
+    ]
+   ],
+   [
+    "equal",
+    180,
+    184,
+    147,
+    151
+   ],
+   [
+    "replace",
+    184,
+    185,
+    151,
+    152,
+    [
+     " in any currency"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    188,
+    152,
+    155
+   ],
+   [
+    "replace",
+    188,
+    189,
+    155,
+    156,
+    [
+     " Ledger and Stock Balance, to print or save as CSV"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    156,
+    157
+   ],
+   [
+    "replace",
+    190,
+    194,
+    157,
+    161,
+    [
+     " files them, with their due dates. GSTR-1 exports the whole return for the GST portal,",
+     " HSN summary and documents issued included. Purchases under the **reverse charge**, such",
+     " as services bought from abroad, post the GST you owe and the credit you claim, and",
+     " print a self-invoice"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    161,
+    162
+   ],
+   [
+    "replace",
+    195,
+    197,
+    162,
+    164,
+    [
+     " was before, for India's audit trail rule. Submitted journal entries can be altered, as",
+     " in Tally"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    198,
+    164,
+    165
+   ],
+   [
+    "replace",
+    198,
+    199,
+    165,
+    166,
+    [
+     "- **Print to PDF** with templates you can edit, rendered by Typst"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    166,
+    167
+   ],
+   [
+    "replace",
+    200,
+    202,
+    167,
+    169,
+    [
+     " and the vouchers since, checked against Tally's balances (how); or parties, items and",
+     " documents from CSV files"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    205,
+    169,
+    172
+   ],
+   [
+    "replace",
+    205,
+    206,
+    172,
+    173,
+    [
+     " every list, report and dialog, and a keyboard guide"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    213,
+    173,
+    180
+   ],
+   [
+    "replace",
+    213,
+    215,
+    180,
+    182,
+    [
+     " break inside a word; and a GPU is required (virtual machines and Remote Desktop are",
+     " untested)."
+    ]
+   ],
+   [
+    "equal",
+    215,
+    216,
+    182,
+    183
+   ],
+   [
+    "replace",
+    216,
+    217,
+    183,
+    184,
+    [
+     "What's next is in docs/PLAN.md."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    220,
+    184,
+    187
+   ],
+   [
+    "replace",
+    220,
+    221,
+    187,
+    188,
+    [
+     "Latte Books began as a rebuild of the Frappe Books"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    222,
+    188,
+    189
+   ],
+   [
+    "replace",
+    222,
+    223,
+    189,
+    190,
+    [
+     "retired for a version that runs in the"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    227,
+    190,
+    194
+   ],
+   [
+    "replace",
+    227,
+    229,
+    194,
+    196,
+    [
+     " carry on, with no export or import, and Frappe Books can still open it afterwards. A",
+     " file last opened by an older version needs opening once in v0.36.0 first."
+    ]
+   ],
+   [
+    "equal",
+    229,
+    230,
+    196,
+    197
+   ],
+   [
+    "replace",
+    230,
+    232,
+    197,
+    199,
+    [
+     " 89 of its bugs are fixed. Every difference is in",
+     " docs/DEVIATIONS.md."
+    ]
+   ],
+   [
+    "equal",
+    232,
+    237,
+    199,
+    204
+   ],
+   [
+    "replace",
+    237,
+    240,
+    204,
+    205,
+    [
+     " Opening a company until the window is ready, played back in real time: Latte Books is ready in 0.8 seconds, Frappe Books in 7.1 seconds, 9 times faster. Memory with a company open: Latte Books 18 MB, Frappe Books 150 MB, 8 times less. Windows installer: Latte Books 25 MB, Frappe Books 76 MB, 3 times smaller."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    205,
+    206
+   ],
+   [
+    "replace",
+    241,
+    244,
+    206,
+    207,
+    [
+     " Every measurement "
+    ]
+   ],
+   [
+    "equal",
+    244,
+    245,
+    207,
+    208
+   ],
+   [
+    "replace",
+    245,
+    246,
+    208,
+    209,
+    [
+     "||Latte Books|Frappe Books||"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    247,
+    209,
+    210
+   ],
+   [
+    "replace",
+    247,
+    256,
+    210,
+    217,
+    [
+     "|Open a company, until ready|**0.8 s**|7.1 s|9× faster|",
+     "|Window on screen|**0.5 s**|4.1 s|8× faster|",
+     "|Memory, as Task Manager shows it|**18 MB**|150 MB|8× less|",
+     "|Memory committed|**112 MB**|292 MB|2.6× less|",
+     "|Processes|**1**|5||",
+     "|Windows installer|**25 MB**|76 MB|3× smaller|",
+     "|Installed on disk|**87 MB**|249 MB|2.9× smaller|"
+    ]
+   ],
+   [
+    "equal",
+    256,
+    258,
+    217,
+    219
+   ],
+   [
+    "replace",
+    258,
+    259,
+    219,
+    220,
+    [
+     "docs/BENCHMARKS.md."
+    ]
+   ],
+   [
+    "equal",
+    259,
+    262,
+    220,
+    223
+   ],
+   [
+    "replace",
+    262,
+    263,
+    223,
+    224,
+    [
+     "You need rustup and a GPU."
+    ]
+   ],
+   [
+    "equal",
+    263,
+    271,
+    224,
+    232
+   ],
+   [
+    "replace",
+    271,
+    272,
+    232,
+    233,
+    [
+     "layout are in CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    272,
+    274,
+    233,
+    235
+   ],
+   [
+    "replace",
+    274,
+    279,
+    235,
+    236,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    236,
+    237
+   ],
+   [
+    "replace",
+    280,
+    284,
+    237,
+    238,
+    [
+     "AGPL-3.0. Latte Books grew out of Frappe Books by Frappe Technologies and its"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "6f37fe20c692+2": {
+  "fn": "lazy1104/Remotrix",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "> **中文 | English**"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "基于 Rust 的原生桌面下载管理器，灵感来自 Motrix-next，采用 `iced` GUI 框架，并通过 WebSocket JSON-RPC 驱动 `aria2-next` 侧车引擎（`aria2-ws`）。"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    21,
+    5,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "- **剪贴板与浏览器接管** —— 自动检测复制到剪贴板的 http/ftp/magnet/ed2k/bt 链接；本地 Salvo HTTP 服务（默认 `127.0.0.1:29110`，支持热重启）兼容上游 motrix-next-extension（MIT，零改动复用）一键接管浏览器下载。"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    37,
+    22,
+    37
+   ],
+   [
+    "replace",
+    37,
+    39,
+    37,
+    39,
+    [
+     " - GUI → 引擎：通过 `mpsc::Sender` 发送 `EngineCmd`",
+     " - 引擎 → GUI：由 `iced::Subscription` 轮询 `EngineEvent`"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    46,
+    39,
+    46
+   ],
+   [
+    "replace",
+    46,
+    52,
+    46,
+    47,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    68,
+    47,
+    63
+   ],
+   [
+    "replace",
+    68,
+    167,
+    63,
+    64,
+    [
+     "…（99 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    181,
+    64,
+    78
+   ],
+   [
+    "replace",
+    181,
+    182,
+    78,
+    79,
+    [
+     "安装包由 cargo-packager（`cargo install cargo-packager --locked`）生成，由 `packager.toml` 配置。发布二进制在 GitHub Actions（`.github/workflows/release.yml`）上按平台构建——Linux `.deb` / `.AppImage`、Windows NSIS `.exe`——并作为构建产物上传（打 tag 时附加到 GitHub Release）。"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    227,
+    79,
+    124
+   ],
+   [
+    "replace",
+    227,
+    228,
+    124,
+    125,
+    [
+     "Remotrix 在本地暴露一个 HTTP 服务（默认端口 `29110`，仅监听回环地址），实现与上游 motrix-next-extension（MIT 许可，零改动复用）开箱即用的整套协议："
+    ]
+   ],
+   [
+    "equal",
+    228,
+    250,
+    125,
+    147
+   ],
+   [
+    "replace",
+    250,
+    251,
+    147,
+    148,
+    [
+     "|组件|选型|理由|"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    252,
+    148,
+    149
+   ],
+   [
+    "replace",
+    252,
+    276,
+    149,
+    173,
+    [
+     "|GUI|`iced 0.14`（+tokio、advanced、canvas、svg、markdown）|纯 Rust、基于控件、支持深色主题|",
+     "|引擎|`aria2-next` 侧车 + `aria2-ws 0.5`|C++ aria2 分支，WebSocket 上的 JSON-RPC，以子进程方式派生|",
+     "|异步|`tokio 1.x`（full）|引擎 + UI 共享运行时|",
+     "|持久化|`rusqlite 0.40`（bundled + fallible_uint）|内嵌 SQLite，存储任务元数据 / 进度|",
+     "|主题|iced `Theme::custom` + `palette 0.7`|强调色 → 调色板生成；HCT 感知色彩空间派生浅 / 深色主题|",
+     "|系统偏好|`mundy 0.2`（color-scheme + accent-color + async-io）|统一系统深色 / 浅色 + OS 强调色读取（取代 dark-light）|",
+     "|i18n|`fluent-templates 0.15`|Fluent 翻译（zh / en）|",
+     "|字体|`fontdb 0.24` + `system-fonts 0.1`|locale-aware 系统字体枚举；平台默认字体走 OS-native API|",
+     "|文件对话框|`rfd 0.17`|原生文件选择器|",
+     "|系统托盘|`ldtray 0.1`（固定 `=0.1.2`）|托盘图标 + 菜单；Windows 看门狗自动恢复 Explorer 重启后的图标|",
+     "|通知|`notify-rust 4.17`（tokio）|跨平台原生通知；Windows 额外走 `win_toast`（AUMID + Locate / Reveal）|",
+     "|单实例|`app-single-instance 0.1`|单实例运行并聚焦已有窗口|",
+     "|HTTP 客户端|`reqwest 0.13`（rustls、json、socks）|GitHub Releases 获取 / 更新器 / 代理|",
+     "|HTTP 服务|`salvo 0.95`（cors + http1 + server-handle）|浏览器扩展本地回环 API，支持热重启|",
+     "|哈希|`sha2 0.11`|aria2-next / 应用更新二进制校验和验证|",
+     "|图标|`iced_lucide 0.1`、`iced_aw 0.14`|图标字体 + 时间选择器|",
+     "|动画|`iced_anim =0.3.1`|7 个统一时长 token 的过渡动画|",
+     "|图像|`image 0.25`（png）|应用图标加载|",
+     "|日志|`tracing` + `tracing-appender 0.2` + `tracing-subscriber 0.3`|滚动文件日志 + env-filter|",
+     "|配置目录|`directories 6`|XDG / 用户数据路径|",
+     "|进程|`libc 0.2`|对残留 aria2-next 进程发送 SIGTERM/SIGKILL|",
+     "|时间|`chrono 0.4`（clock）|时间戳格式化|",
+     "|文件 / 目录|`open 5`|打开文件 / 目录 / URL|",
+     "|Windows|`windows 0.62`、`libloading 0.9`|任务栏看门狗、AUMID、原生 Toast、阻止休眠|"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    278,
+    173,
+    175
+   ],
+   [
+    "replace",
+    278,
+    299,
+    175,
+    176,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    299,
+    300,
+    176,
+    177
+   ],
+   [
+    "replace",
+    300,
+    304,
+    177,
+    178,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    307,
+    178,
+    181
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

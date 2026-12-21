@@ -34467,5 +34467,771 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "99c87b9bc62b+2": {
+  "fn": "prabhavalabs/lanka-data-layer",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "The current API is **v2** (the Rust engine in `engine/` and the site in `web-v2/`). **v1** (the Node API in `api/`, the foundry and the first web app) is frozen and deprecated, with a sunset date of **31 December 2027**. See API below."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    9,
+    6,
+    7,
+    [
+     " Sri Lanka rendered as a population density heatmap — Colombo, Kandy, Jaffna and Galle glow warm against a dark island, with district boundaries and a legend"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    22,
+    7,
+    20
+   ],
+   [
+    "replace",
+    22,
+    23,
+    20,
+    21,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    21,
+    22
+   ],
+   [
+    "replace",
+    24,
+    33,
+    22,
+    31,
+    [
+     "|Base URL|`https://lanka-data-layer.prabhavalabs.com/v2`|",
+     "|Developer guide|`/developers` (the endpoint table is generated from the OpenAPI document)|",
+     "|Interactive reference|`/v2/docs`|",
+     "|OpenAPI 3.1|`/v2/openapi.json`, committed as `spec/openapi/v2.json`|",
+     "|For language models|`/v2/llms.txt`|",
+     "|Error codes|`/developers/errors`|",
+     "|MCP server|`https://lanka-data-layer.prabhavalabs.com/mcp` (Streamable HTTP, anonymous, read-only); `lanka mcp` runs it over stdio against your own database|",
+     "|Bulk files|`https://lanka-data-layer.prabhavalabs.com/dl/` — per dataset version `data.parquet`, `data.csv.gz` (`features.geojson.gz` for features), `README.md`, `LICENSE.txt`, `datapackage.json`; per release `manifest.json` (SHA-256 of every file) and `CHANGELOG.md`|",
+     "|Rate limits (per IP)|REST: 20 requests a second, burst of 60 (`/v2/data`: 5 a second, burst of 20). MCP: 60 calls a minute, burst of 20|"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    38,
+    31,
+    36
+   ],
+   [
+    "replace",
+    38,
+    39,
+    36,
+    37,
+    [
+     "The response contract (ADR 0030) is the same for every endpoint and every future major version:"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    57,
+    37,
+    55
+   ],
+   [
+    "replace",
+    57,
+    58,
+    55,
+    56,
+    [
+     "`/v1` is frozen: no new endpoints, and its behaviour does not change for existing clients. It is deprecated, with a sunset date of 31 December 2027; Every `/v1` response carries `Deprecation`, `Sunset` and a `Link` to its successor (`/v2`), as ADR 0030 §9 defines. New work should use v2."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    63,
+    56,
+    61
+   ],
+   [
+    "replace",
+    63,
+    74,
+    61,
+    62,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    80,
+    62,
+    68
+   ],
+   [
+    "replace",
+    80,
+    81,
+    68,
+    69,
+    [
+     "The screenshots and pages below are the v1 web app in `web/`. The v2 site in `web-v2/` has the map workspace (`/explore`), area profiles (`/area/LK11`), the data catalogue (`/data`), the government record (`/government`, `/gazettes`), the developer guide (`/developers`) and the service status (`/status`)."
+    ]
+   ],
+   [
+    "equal",
+    81,
+    86,
+    69,
+    74
+   ],
+   [
+    "replace",
+    86,
+    89,
+    74,
+    75,
+    [
+     " Lanka Data Layer docs home page: hero copy, a live population-grid minimap of Sri Lanka, and a quickstart curl example"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    92,
+    75,
+    78
+   ],
+   [
+    "replace",
+    92,
+    95,
+    78,
+    79,
+    [
+     " The reverse-geocode endpoint doc page: parameter inputs, a 200 OK JSON response, a curl line, and a minimap pinned on the resolved GN division"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    100,
+    79,
+    84
+   ],
+   [
+    "replace",
+    100,
+    103,
+    84,
+    85,
+    [
+     " Map explorer with Kandy District highlighted over the density heatmap, its detail card expanded with population, area, hierarchy, age and sex structure, dependency ratio, and ethnicity and religion breakdowns from Census 2024"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    112,
+    85,
+    94
+   ],
+   [
+    "replace",
+    112,
+    113,
+    94,
+    95,
+    [
+     "The v2 engine (Rust, Postgres) has its own guide in `engine/README.md`; the v2 site runs with `pnpm --filter @lanka-data-layer/web-v2 run dev` (Vite on :5183, proxying `/v2`, `/app`, `/dl` and `/mcp` to the engine on `127.0.0.1:8601`). The steps below run the frozen v1 stack."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    118,
+    95,
+    100
+   ],
+   [
+    "replace",
+    118,
+    119,
+    100,
+    101,
+    [
+     "- tippecanoe on `PATH`, for the foundry's vector-tile step (`brew install tippecanoe` on macOS; built against v2.79.0)"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    137,
+    101,
+    119
+   ],
+   [
+    "replace",
+    137,
+    138,
+    119,
+    120,
+    [
+     "Honestly: the `seed` step still copies a handful of source files — geoBoundaries-derived admin levels 0-2, POIs, election results, roads/waterways/protected areas — from a local clone of the predecessor project, `prabhavalabs/ceylon-hub`; `FOUNDRY_SEED_SOURCE` must point at that checkout the first time you build. Everything else — the GeoNames postal-code dump, the WorldPop population raster, OCHA COD-AB's admin boundaries — is fetched live over the network. Once `foundry/data/raw/` is populated, `FOUNDRY_SEED_SOURCE` isn't needed again; re-running `build` only fetches what's still missing, so it's cheap and safe to repeat."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    145,
+    120,
+    127
+   ],
+   [
+    "replace",
+    145,
+    146,
+    127,
+    128,
+    [
+     "See `foundry/README.md` for the full pipeline (every step, `--only` filtering, what each one produces)."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    153,
+    128,
+    135
+   ],
+   [
+    "replace",
+    153,
+    154,
+    135,
+    136,
+    [
+     "Reads `foundry/data/artifacts/lanka.sqlite` by default (override with `LANKA_DB`). See `api/README.md` for the full environment variable table, endpoint reference, and Docker instructions."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    163,
+    136,
+    145
+   ],
+   [
+    "replace",
+    163,
+    164,
+    145,
+    146,
+    [
+     "The explorer and postal-code demo use OpenFreeMap's public OpenStreetMap vector tiles, with light/dark styles defined in the app. No map API key, registration, or paid plan is required. The basemap needs internet access; the public service has no uptime SLA and can also be self-hosted. OpenMapTiles and OpenStreetMap attribution stays visible in the map control."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    169,
+    146,
+    151
+   ],
+   [
+    "replace",
+    169,
+    175,
+    151,
+    157,
+    [
+     "|Package|What you get|Packed|",
+     "|---|---|---|",
+     "|`@lanka-data-layer/admin` npm|14,417 admin units (province → GN division), trilingual names, hierarchy walking, name search|~830 kB|",
+     "|`@lanka-data-layer/postal` npm|1,833 postal codes: lookup, office search, per-division codes, nearest-code by coordinates|~320 kB|",
+     "|`@lanka-data-layer/electoral` npm|Elections, electoral divisions, and full per-division results with turnout and party shares|~86 kB|",
+     "|`@lanka-data-layer/census` npm|2024 census demographics per unit — age/sex structure, ethnicity, religion, 2012 comparisons|~73 kB|"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    188,
+    157,
+    170
+   ],
+   [
+    "replace",
+    188,
+    189,
+    170,
+    171,
+    [
+     "|Package|Name|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    171,
+    172
+   ],
+   [
+    "replace",
+    190,
+    199,
+    172,
+    181,
+    [
+     "|`foundry/`|`@lanka-data-layer/foundry`|v1: offline ETL pipeline: fetches every source, normalizes into a canonical p-code-keyed schema, emits build artifacts (SQLite database, lookup tables, vector tiles, downloads)|",
+     "|`engine/`|(Rust workspace)|v2: ingestion, the Postgres store, the REST v2 server, the MCP server and the `lanka` CLI|",
+     "|`web-v2/`|`@lanka-data-layer/web-v2`|v2: the website (map workspace, area profiles, catalogue, government record, developer guide)|",
+     "|`spec/`|—|The committed v2 OpenAPI document and the map and analysis schemas|",
+     "|`api/`|`@lanka-data-layer/api`|v1 (frozen): HTTP service serving the foundry's artifacts|",
+     "|`web/`|`@lanka-data-layer/web`|v1 (frozen): visualization platform and interactive v1 API docs|",
+     "|`shared/`|`@lanka-data-layer/shared`|Shared TypeScript types: API contracts, p-code and grid conventions|",
+     "|`infra/`|—|Docker Compose, reverse-proxy config, deployment scripts|",
+     "|`docs/`|—|Architecture, data contract, source catalog|"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    181,
+    182
+   ],
+   [
+    "replace",
+    200,
+    201,
+    182,
+    183,
+    [
+     "Package-level documentation: `foundry/README.md` covers the ETL pipeline and how to add a new source; `api/README.md` covers endpoints, environment variables, and Docker."
+    ]
+   ],
+   [
+    "equal",
+    201,
+    204,
+    183,
+    186
+   ],
+   [
+    "replace",
+    204,
+    205,
+    186,
+    187,
+    [
+     "Everything this project serves originates from open data. This table is the honest, current list of what we use and under what terms. It's kept in sync with the dataset catalog served at `GET /v1/datasets` and the machine-readable source list in every build's `manifest.json` (see Transparency & data lineage below)."
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    187,
+    188
+   ],
+   [
+    "replace",
+    206,
+    207,
+    188,
+    189,
+    [
+     "|Source|What we use|License|"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    189,
+    190
+   ],
+   [
+    "replace",
+    208,
+    217,
+    190,
+    199,
+    [
+     "|geoBoundaries|Administrative boundaries: country, 9 provinces, 25 districts (ADM0-ADM2)|CC BY 3.0 IGO|",
+     "|OCHA / HDX — cod-ab-lka|DS divisions (339, ADM3) and GN divisions (~14,000, ADM4) with official p-codes|CC BY-IGO|",
+     "|OCHA / HDX — cod-ps-lka|Population projections by admin unit, age bucket, and sex|CC BY-IGO|",
+     "|OpenStreetMap contributors, via the Overpass API|Places, points of interest — hospitals, schools, stations, airports|ODbL — share-alike, see note below|",
+     "|GeoNames|Sri Lanka postal-code dump today; the place-name gazetteer with Sinhala and Tamil alternates is planned|CC BY 4.0|",
+     "|Survey Department of Sri Lanka, via nuuuwan/sl-topojson|Electoral district and polling division boundaries|Open|",
+     "|Election Commission of Sri Lanka, via nuuuwan/lk_elections|Presidential and parliamentary election results, 2015–2024|Open|",
+     "|Department of Census and Statistics|2012 census (ethnicity, religion); 2024 Census of Population and Housing final report, DS-division tables A5–A7 (population by sex and age group, ethnicity, religion)|2012: Open; 2024: not stated — no license terms on the source pages (see note below)|",
+     "|WorldPop|~1 km UN-adjusted gridded population (2025), distributed onto the canonical grid|CC BY 4.0|"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    218,
+    199,
+    200
+   ],
+   [
+    "replace",
+    218,
+    219,
+    200,
+    201,
+    [
+     "**A note on OpenStreetMap and ODbL.** OSM data is licensed under the Open Database License, which is share-alike: if you produce and redistribute a derivative database built from the OSM-sourced tables in this project (places, points of interest, and related layers), that derivative must also be released under ODbL, with attribution to OpenStreetMap contributors preserved. Querying the data through the API, or displaying it on a map, doesn't by itself trigger that obligation — redistributing the underlying data does. See the ODbL summary if you're unsure."
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    201,
+    202
+   ],
+   [
+    "replace",
+    220,
+    221,
+    202,
+    203,
+    [
+     "**Acknowledgements.** This project leans heavily on two communities in particular. The **OpenStreetMap Sri Lanka** contributor community has spent years mapping the country's places, roads, and infrastructure by hand — that patient, ongoing work is the backbone of our places and points-of-interest data. And the open-data projects maintained by **nuuuwan** — `sl-topojson` and `lk_elections` — did the hard, thankless work of turning Sri Lankan electoral geometry and Election Commission results into clean, usable open data. Without that curation, sourcing this project's electoral boundaries and results directly would have been far harder. Thank you."
+    ]
+   ],
+   [
+    "equal",
+    221,
+    244,
+    203,
+    226
+   ],
+   [
+    "replace",
+    244,
+    245,
+    226,
+    227,
+    [
+     "The full binding contract — canonical grid formula, SQLite schema, artifact manifest, API envelope — lives in `docs/architecture.md`. Read it before touching any package; changes to it are breaking and need a `data_version` bump."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    253,
+    227,
+    235
+   ],
+   [
+    "replace",
+    253,
+    264,
+    235,
+    236,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    264,
+    265,
+    236,
+    237
+   ],
+   [
+    "replace",
+    265,
+    270,
+    237,
+    238,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    270,
+    271,
+    238,
+    239
+   ],
+   [
+    "replace",
+    271,
+    275,
+    239,
+    240,
+    [
+     "Code in this repository is MIT-licensed — see LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "8c052390aec0+2": {
+  "fn": "cityofaustin/vision-zero",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Vision Zero Viewer"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "The Vision Zero Crash Data System is a suite of tools which support the City of Austin's Vision Zero program, which seeks to reduce people hurt or killed by traffic crashes in Austin, TX."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    11,
+    8,
+    11,
+    [
+     "- Vision Zero Database (VZD): A postgresql database which stores crash and crash-related records",
+     "- Vision Zero Editor (VZE): A web application which enables City staff to browse and edit crash data",
+     "- Vision Zero Viewer (VZV): A public-facing dashboard which provides key metrics and insights about crash injuries and fatalities"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    15,
+    11,
+    15
+   ],
+   [
+    "replace",
+    15,
+    20,
+    15,
+    16,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    24,
+    16,
+    20
+   ],
+   [
+    "replace",
+    24,
+    25,
+    20,
+    21,
+    [
+     "The helper script, `vision-zero`, makes it easy to spin up the database and API. See the local development docs for more details."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    21,
+    22
+   ],
+   [
+    "replace",
+    26,
+    27,
+    22,
+    23,
+    [
+     "1. Create a new Python environment and install the packages in requirements.txt."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    35,
+    23,
+    31
+   ],
+   [
+    "replace",
+    35,
+    36,
+    31,
+    32,
+    [
+     "2. Save a copy of the environment template (`env_template`) as `.env`, and populate your database read replica credentials."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    59,
+    32,
+    55
+   ],
+   [
+    "replace",
+    59,
+    60,
+    55,
+    56,
+    [
+     "See here for in-depth documentation about the `vision-zero` helper."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    63,
+    56,
+    59
+   ],
+   [
+    "replace",
+    63,
+    64,
+    59,
+    60,
+    [
+     "5. Activate your Node environment - requires `nvm`."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    75,
+    60,
+    71
+   ],
+   [
+    "replace",
+    75,
+    76,
+    71,
+    72,
+    [
+     "7. Finally, start the app - visit http://localhost:3002 with your browser to see the result"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    85,
+    72,
+    81
+   ],
+   [
+    "replace",
+    85,
+    91,
+    81,
+    87,
+    [
+     "- Vision Zero Database (VZD) - the database that powers the Vision Zero suite",
+     "- Vision Zero Editor (VZE) - web application which enables City staff to browse and edit crash data",
+     "- Vision Zero Viewer (VZV) - public dashboard which provides key metrics and insights about",
+     "- api - our API that securely downloads a private file from S3",
+     "- etl - integration scripts for bringing data in the Vision Zero Database",
+     "- toolbox - collection of utilities and scripts designed for ad-hoc maintenance tasks"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    93,
+    87,
+    89
+   ],
+   [
+    "replace",
+    93,
+    97,
+    89,
+    90,
+    [
+     "As a work of the City of Austin, this project is in the public domain within the United States. Additionally, we waive copyright and related rights of the work worldwide through the CC0 1.0 Universal public domain dedication."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

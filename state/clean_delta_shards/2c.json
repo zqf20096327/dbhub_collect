@@ -33904,5 +33904,1376 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "aaa235412465+2": {
+  "fn": "orlyatomics/orly",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Orly"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    11,
+    2,
+    7,
+    [
+     " CI",
+     " &nbsp;",
+     " C++",
+     " &nbsp;",
+     " License"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    7,
+    8
+   ],
+   [
+    "replace",
+    12,
+    16,
+    8,
+    10,
+    [
+     " Orly — a database where concurrent writers never conflict . ",
+     " Many writers, one shared graph, no locks and no merge code."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    33,
+    10,
+    27
+   ],
+   [
+    "replace",
+    33,
+    37,
+    27,
+    28,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    45,
+    28,
+    36
+   ],
+   [
+    "replace",
+    45,
+    46,
+    36,
+    37,
+    [
+     "**`examples/agent-swarm/`** runs 8 agents extracting"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    52,
+    37,
+    43
+   ],
+   [
+    "replace",
+    52,
+    53,
+    43,
+    44,
+    [
+     "`orly-mcp` is an MCP server, so an agent"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    59,
+    44,
+    50
+   ],
+   [
+    "replace",
+    59,
+    66,
+    50,
+    51,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    69,
+    51,
+    54
+   ],
+   [
+    "replace",
+    69,
+    70,
+    54,
+    55,
+    [
+     "that topology is **`examples/mcp-agent-duet/`**,"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    79,
+    55,
+    64
+   ],
+   [
+    "replace",
+    79,
+    80,
+    64,
+    65,
+    [
+     "**parimutuel prediction market** (\"Polymarket"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    82,
+    65,
+    67
+   ],
+   [
+    "replace",
+    82,
+    85,
+    67,
+    70,
+    [
+     "the price history is time-travel. Build on it from **Python**,",
+     "**Go**, **Zig**, or **TypeScript** (browser + Node), all",
+     "speaking the same WebSocket + JSON protocol."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    88,
+    70,
+    73
+   ],
+   [
+    "replace",
+    88,
+    89,
+    73,
+    74,
+    [
+     "> The concurrency model behind the first two features — POVs, the Tetris merge, sequence-number ordering, and commutative field-call folding — is documented in depth in `docs/architecture.md`."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    91,
+    74,
+    76
+   ],
+   [
+    "replace",
+    91,
+    92,
+    76,
+    77,
+    [
+     "- **Reviewing a POV before it lands.** A paused POV holds its writes back from its parent, and a review workflow can see and manage them: `diff_pov` lists what the POV changed (added, changed and removed keys, and for `+=`/`|=` the accumulated delta), by key range and keyset-paged; `discard_pov` throws the changes away and frees them; a POV made with `<{.conflicts: \"report\"}>` (or `\"refuse\"`) reports (or refuses) a promotion that overwrites a key its parent changed after the fork, while commutative updates never conflict. Over WebSocket, the binary protocol and the Python, Go and TypeScript clients; see `docs/pov-review.md` and the GRC-20 walkthrough in `examples/grc20-pov` (#746)."
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    77,
+    78
+   ],
+   [
+    "replace",
+    93,
+    94,
+    78,
+    79,
+    [
+     "- **Causal ordering.** Merge-conflict resolution defines its \"time line\" by update causality (per-repo sequence order) rather than clock time. (The 2014 pitch called this the _Flux Capacitor_; that standalone subsystem was retired in #262 and the ordering now lives in the indy engine.) Internal mechanism; the original pitch also implied a built-in user-facing \"time travel\" query operator which the engine never grew — but the *capability* falls out in user-space by encoding a version axis in the key and folding on read, with no engine changes. See the bitcoin, GRC-20, and prediction-market examples."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    79,
+    80
+   ],
+   [
+    "replace",
+    95,
+    96,
+    80,
+    81,
+    [
+     "- **Orlyscript.** A high-level, compiled, type-safe, functional query and programming language. Sources are compiled to `.so` packages that `orlyi` loads at runtime. Supports inline tests, native compilation, and most of the niceties of a real language rather than just a query DSL. Key ranges page by keyset (`keys (T) @ <[...]> after last take n`), so a deep page costs what the first one does; see paging through keys. Record fields may use keywords (`.id`, `.to`, `.start`) in literals, access and types; see field naming."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    81,
+    82
+   ],
+   [
+    "replace",
+    97,
+    98,
+    82,
+    83,
+    [
+     "- **Stored records.** Create records with `new` and replace an existing record with whole-value assignment (`*<[key]>::(record_type) <- value;`), or update individual fields. Deleting and re-creating the same key in one effect block is a conflicting update; use assignment instead. See the record replacement example."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    83,
+    84
+   ],
+   [
+    "replace",
+    99,
+    100,
+    84,
+    85,
+    [
+     "- **Sum types (tagged unions).** Typed heterogeneous values — `<| Text(str) | Number(int) | Deleted |>` — that construct, store (including *sets* of differently-tagged variants), and read back like any other value, with exhaustive compile-time-checked `when` matching and payload binders (`Number(n): n + 1`). This lets a heterogeneous event log be folded into its current state *in the engine* — latest-write-wins, tombstones, formatting — rather than in the driver; see the GRC-20 example. Variants may also be **recursive** (#103): `tree is <| Leaf(int) | Branch(<{.l: tree, .r: tree}>) |>;` declares a binary tree, constructed through the type's name (`tree.Leaf(1)`, `tree.Branch(<{...}>)`) and folded with ordinary recursive functions plus `when`. Recursive values are fully first-class: they compute, compare, live in sets, **store and read back** (`<-` / `*`), and travel to clients over the wire — including mutually-recursive variant groups (#115, #116) — and can be **widened** to a superset variant with `as` (#104)."
+    ]
+   ],
+   [
+    "equal",
+    100,
+    101,
+    85,
+    86
+   ],
+   [
+    "replace",
+    101,
+    102,
+    86,
+    87,
+    [
+     "- **Single-node first.** Fail-over / replication / hundreds of thousands of transactions per second on one node. Sharding was designed for but never built; that part of the original pitch is currently aspirational. The primary/replica pair (attach, join-time sync, live replication, failover promotion, bulk-import hand-off) is exercised end-to-end in CI (#367/#501); note that bulk imports are a solo-server operation — a replicating primary refuses them (#498)."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    87,
+    88
+   ],
+   [
+    "replace",
+    103,
+    108,
+    88,
+    93,
+    [
+     "- **Restart durability.** A disk-backed `orlyi` gives everything durable back after a graceful stop/restart (#435, gated in CI by `tests/restart_test.sh`): global data, sessions (`resume session` works across restarts), index-id mappings, and the installed-package registry (packages auto-reinstall; an uninstall stays uninstalled). Graceful shutdown refuses new writes, waits for Tetris to promote every POV's backlog for as long as it keeps promoting (up to `--stop_promote_budget_s`, default 300 s, logging progress every 5 s), and then flushes dirty memory layers, so it loses no acknowledged write unless that wait runs out (paused POVs aren't waited for), and then it logs exactly how many acknowledged updates it will lose (#769); give `docker stop --time` at least that budget. It finishes under write load (#440, #744), drains live client connections (#460), and completes even against an unresponsive replication peer (#461). One deliberate caveat: **POVs are ephemeral** — un-promoted pov-local updates do not survive a restart, and a pre-restart pov id is refused with a clean error rather than silently resurrected empty (#439); see `docs/PROTOCOL.md`.",
+     "- **Crash durability.** An `ok` is not a durability promise on any POV, safe or fast: the write has committed in memory, and it is on disk once Tetris has promoted it to the global POV and the global POV's memory merge has written it. A crash can lose the newest acknowledged writes, never older ones: per POV, what survives is a prefix of the commit order, batches survive whole or not at all, `+=` is applied once, and the loss is at most the Update pool's worth of transactions. `tests/kill_campaign.sh` checks this by SIGKILLing `orlyi` under write load 40 times; see `docs/durability.md` (#730).",
+     "- **Exactly-once writes.** A write that carries an operation id (`try ... <{.op_id: \"<uuidv7>\"}>;`) is applied at most once however often it is sent, so a client that lost its connection can send it again; on a safe POV that holds across a SIGKILL and restart. Opt-in per call: a write with no id is byte for byte what it was. The Python, TypeScript, Go and MCP clients take an id per call and resend only when they have one. See `docs/PROTOCOL.md` (#733).",
+     "- **Pipelined statements on one WebSocket connection.** A client can wrap a statement as `{\"id\": 17, \"stmt\": \"...\", \"read\": true}` and keep several in flight on one connection: reads run alongside each other and are answered as they finish, tagged with their `id`; a write waits for the statements before it and holds back the ones after, so a client reads its own writes. Bare statements behave as before. `--ws_pipeline_depth` (default 16) bounds how far ahead a connection may get. The clients do not take it yet. See `docs/PROTOCOL.md` (#1033).",
+     "- **Reads at a version.** `try {<global-pov>} ... <{.at: V}>;` (or `try {<global-pov>} at V ...;`) reads the store as it was at version V, the number a write receipt carries, back to the oldest version the disk merges have kept; anything older or not yet committed is refused with the readable range. `try ... at time \"<RFC 3339>\"` and `at save \"<name>\"` read at the version a time (with `--retention_seconds`) or a save point names, and `version of`, `save point`, `drop save point`, `hold version` and `release` complete the surface (#889). Global POV and read-only calls only, over WebSocket; the clients do not take it yet. See `docs/PROTOCOL.md` (#745)."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    93,
+    94
+   ],
+   [
+    "replace",
+    109,
+    110,
+    94,
+    95,
+    [
+     "- **A reopened store is checked before it serves.** At open, `orlyi` checks that every block on disk belongs to exactly one file, base image or append log, and that each repo's files cover disjoint sequence ranges. A leaked block or an overlapping range is logged loudly; a block a live file owns that the allocator thinks is free refuses the open, because the next file written could overwrite it (`--open_check=false` skips the check, for recovery) (#700). `orlyi --create=false --check_only` runs the same check on a stopped store, prints what it found and exits without serving: status 0 if clean, 1 for problems that would not stop it opening, 2 if unsafe (#748)."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    95,
+    96
+   ],
+   [
+    "replace",
+    111,
+    112,
+    96,
+    97,
+    [
+     "- **A full disk refuses writes, not the server.** When free space falls below a reserve (`--disk_reserve_pct`, default 10%; or `--disk_reserve_mb`) plus what running merges still need, `orlyi` refuses writes with `\"status\": \"insufficient_storage\"` and keeps serving reads, new sessions and new POVs. The last part of the reserve is kept for session state and the file map, so they keep working on a disk that data has filled. Writes resume by themselves when space comes back. The reporting port's `Write Admission` line shows the state (#590). A safe POV's write-ahead log is refused the same way when its ring (`--wal_mb`) is full of records that no data file holds yet: the write is refused with `insufficient_storage` before anything is applied, and accepted again once a flush and checkpoint free room. Client writes leave an eighth of the ring for the server's own promotion writes (and for `pause`/`unpause`), so a full ring drains rather than hangs; a single safe write whose log record is more than half that eighth is refused with `\"status\": \"write_too_large\"`, and a replica waits for room rather than refusing a replicated write (#891). The ring also keeps room for the promotions of updates still waiting in POVs, so it can't fill to the point where none of them can move (#959)."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    97,
+    98
+   ],
+   [
+    "replace",
+    113,
+    114,
+    98,
+    99,
+    [
+     "- **Full memory pools refuse writes, not the server.** Writes wait in fixed-size memory pools until merges flush them, and the merges need room in those pools to work. `orlyi` keeps a quarter of each pool for them (`--memory_reserve_pct`, default 25) and refuses writes that would use it with `\"status\": \"insufficient_memory\"`, while reads, new sessions and new POVs carry on. A write that would use it first waits, first come first served, up to `--admission_wait_ms` (default 500) for the merges to free room, so a burst is paced rather than refused (#765). Writes are accepted again once the merges catch up, usually within seconds. The reporting port's `Memory Admission` line shows the state (#607). A single write too big ever to fit through a merge, one with more entries than half the Update Entry pool's reserve, is refused with `\"status\": \"write_too_large\"` instead. That one is not retryable: split the batch. The limit is `--update_entry_pool_size` × `--memory_reserve_pct` / 100 / 2 (25,000 entries at the defaults), and the pool shrinks with the memory budget (`--memory_budget_mb` or the container limit), so small containers hit it sooner; see `docs/PROTOCOL.md` (#687)."
+    ]
+   ],
+   [
+    "equal",
+    114,
+    115,
+    99,
+    100
+   ],
+   [
+    "replace",
+    115,
+    118,
+    100,
+    103,
+    [
+     "- **A read too big for memory is refused, not run.** Each method call has a budget of rows it may walk and result memory it may build, derived from the memory budget (a sixteenth of it, at least 16 MiB, and one row per 256 bytes of that: 1,048,576 rows and 256 MiB at 4 GiB). A call that passes either is stopped where it is and refused with `\"status\": \"read_too_large\"`, instead of running on until `orlyi` runs out of memory. Set them with `--read_budget_rows` and `--read_budget_mb`; `--read_budget_mb=0` turns the budget off (#694). Values a call computes without reading rows, such as `[0..n] as [int]`, are charged as they are built, and the elements its sequences yield count as steps (`--read_budget_steps`), so a runaway computation is refused within its budget too (#729).",
+     "- **A long read doesn't hold up short ones.** Statements run as fibers on a few fast runners, and a fiber doesn't give way while it computes. So a method call that has run for 50 µs without a break (`--read_yield_us`) yields to another statement that is ready to run on its runner, and a point read waits about that long behind a scan rather than for all of it. It checks the clock every 8 rows it walks (`--read_yield_rows`), and it counts toward its runner's load as it goes, so new statements go elsewhere (#1015).",
+     "- **Writes can commit off the fast runners.** A write's commit, the work after its method has run, can take a share of the fast cores the reads need under a heavy ingest. `--edit_runner=slow` commits each write on a slow runner (`--slow_cores`) and brings the statement back after; `--edit_runner=spill` does so only while a slow runner has fewer than `--edit_spill_load` commits on it. The default, `fast`, commits where the statement ran. `slow` trades some ingest latency for read throughput (#1038)."
+    ]
+   ],
+   [
+    "equal",
+    118,
+    129,
+    103,
+    114
+   ],
+   [
+    "replace",
+    129,
+    132,
+    114,
+    117,
+    [
+     "speaking the WebSocket + JSON protocol on",
+     "`ws://127.0.0.1:8082/`. Point any client or the",
+     "MCP server at it. `orlyc` is in the image, so it compiles your"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    133,
+    117,
+    118
+   ],
+   [
+    "replace",
+    133,
+    135,
+    118,
+    120,
+    [
+     "has no authentication (see Security).",
+     "`docs/docker.md` covers memory limits, sizing and flags."
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    120,
+    121
+   ],
+   [
+    "replace",
+    136,
+    137,
+    121,
+    122,
+    [
+     "**From source** on Ubuntu 24.04 (on macOS, use `./dev`):"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    147,
+    122,
+    132
+   ],
+   [
+    "replace",
+    147,
+    148,
+    132,
+    133,
+    [
+     "`docs/building.md` has the apt packages, the sanitizer"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    155,
+    133,
+    140
+   ],
+   [
+    "replace",
+    155,
+    156,
+    140,
+    141,
+    [
+     "available. Read `SECURITY.md` before exposing it to a network."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    159,
+    141,
+    144
+   ],
+   [
+    "replace",
+    159,
+    171,
+    144,
+    156,
+    [
+     "|Example|What it shows|",
+     "|--|--|",
+     "|`agent-swarm`|8 agents build one knowledge graph concurrently, colliding on hot keys, with provenance and zero lost writes|",
+     "|`mcp-agent-duet`|Two MCP agents share one graph through one POV id; includes a two-Claude-Code-session recipe|",
+     "|`prediction-market`|A parimutuel market: concurrent bets, prices folded on read, price history by time travel|",
+     "|`wikipedia-pageviews`|8 writers `+=` the same hot counters; every increment lands|",
+     "|`bitcoin-time-travel`|Balance at a block height and on a fork, by putting the version and branch in the key|",
+     "|`wikipedia-categories`|The same time-travel trick with set union instead of addition|",
+     "|`grc20-pov`|A GRC-20 knowledge graph: typed event log, concurrent editors, replay in the engine, sourced claims|",
+     "|`crdt-text`|Collaborative text editing where the storage merge is the CRDT|",
+     "|`recursive-variants`|Storing recursive sum types and reading them back over the wire|",
+     "|`playground`|A browser playground for writing and running Orlyscript|"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    176,
+    156,
+    161
+   ],
+   [
+    "replace",
+    176,
+    183,
+    161,
+    168,
+    [
+     "- `docs/tour.md`: an engineering tour, how it is tested, and where to start reading the source.",
+     "- `docs/walkthrough.md`: compile a package, load it into `orlyi`, call a method.",
+     "- `docs/architecture.md`: POVs, the Tetris merge and commutative folding.",
+     "- `docs/PROTOCOL.md`: the WebSocket + JSON protocol.",
+     "- `docs/durability.md`: what an `ok` promises, and what survives a crash.",
+     "- `docs/tuning.md` and `docs/benchmarks.md`: performance tuning and benchmark results.",
+     "- **Clients:** Python, Go, Zig, TypeScript (`@orlyatomics/orly`), the MCP server (`orly-mcp`) and the REPL (`orly-repl`)."
+    ]
+   ],
+   [
+    "equal",
+    183,
+    186,
+    168,
+    171
+   ],
+   [
+    "replace",
+    186,
+    187,
+    171,
+    172,
+    [
+     "Dormant from 2019 until early 2026. A modernization pass brought the codebase back to building and testing cleanly on a current toolchain — `make debug`, `make test`, `make release`, and the Orlyscript `lang_test.py` harness all pass on Ubuntu 24.04 + gcc 13 — and a substantial language arc followed: sum types / tagged unions, recursive and mutually-recursive variants (storable and client-transmissible), variant widening, and recursive-return type verification. On the engine side, the LSM merge / disk-compaction subsystem — dormant since the original codebase because of an inverted scheduler deadline — was reactivated and its latent correctness and stability bugs fixed, making writes O(N) instead of O(N²) (#227). See `CHANGELOG.md` for what's landed and #10 for the original revival status; the open issues track an engine-integrity and test-hardening backlog (latent revival defects plus sanitizer / coverage gaps). Contributions welcome."
+    ]
+   ],
+   [
+    "equal",
+    187,
+    189,
+    172,
+    174
+   ],
+   [
+    "replace",
+    189,
+    192,
+    174,
+    175,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    193,
+    175,
+    176
+   ],
+   [
+    "replace",
+    193,
+    199,
+    176,
+    177,
+    [
+     "Source code is licensed under the Apache License 2.0. Documentation, web and other content is licensed under Creative Commons Attribution-ShareAlike 4.0 International."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "06986bc37746+2": {
+  "fn": "typednotes/lean-pq",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "lean-pq"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    7,
+    2,
+    3,
+    [
+     " Type-safe PostgreSQL bindings for Lean 4 via libpq FFI."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    3,
+    4
+   ],
+   [
+    "replace",
+    8,
+    15,
+    4,
+    9,
+    [
+     " CI",
+     " GitHub Stars",
+     " License",
+     " Last Commit",
+     " Lean 4"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    9,
+    10
+   ],
+   [
+    "replace",
+    16,
+    21,
+    10,
+    11,
+    [
+     " Compile-time column verification &middot; Permission-tracked queries &middot; Structural injection prevention "
+    ]
+   ],
+   [
+    "equal",
+    21,
+    32,
+    11,
+    22
+   ],
+   [
+    "replace",
+    32,
+    43,
+    22,
+    23,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    47,
+    23,
+    27
+   ],
+   [
+    "replace",
+    47,
+    48,
+    27,
+    28,
+    [
+     "**Try it live** — uncomment the `bad` definition to see the compile error."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    57,
+    28,
+    37
+   ],
+   [
+    "replace",
+    57,
+    63,
+    37,
+    38,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    67,
+    38,
+    42
+   ],
+   [
+    "replace",
+    67,
+    68,
+    42,
+    43,
+    [
+     "**Try it live** — uncomment `unsafeOp` to see the permission violation."
+    ]
+   ],
+   [
+    "equal",
+    68,
+    82,
+    43,
+    57
+   ],
+   [
+    "replace",
+    82,
+    83,
+    57,
+    58,
+    [
+     "**Try it live** — run it to see the injection attempt safely contained."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    92,
+    58,
+    67
+   ],
+   [
+    "replace",
+    92,
+    116,
+    67,
+    68,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    126,
+    68,
+    78
+   ],
+   [
+    "replace",
+    126,
+    150,
+    78,
+    79,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    160,
+    79,
+    89
+   ],
+   [
+    "replace",
+    160,
+    175,
+    89,
+    90,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    181,
+    90,
+    96
+   ],
+   [
+    "replace",
+    181,
+    182,
+    96,
+    97,
+    [
+     "- Lean 4 (v4.24.0+)"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    196,
+    97,
+    111
+   ],
+   [
+    "replace",
+    196,
+    197,
+    111,
+    112,
+    [
+     "from `run.toml`. The tests and CRUD example need a local database."
+    ]
+   ],
+   [
+    "equal",
+    197,
+    210,
+    112,
+    125
+   ],
+   [
+    "replace",
+    210,
+    217,
+    125,
+    126,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    220,
+    126,
+    129
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "762bca59724a+2": {
+  "fn": "durable-workflow/server",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    7,
+    2,
+    7,
+    [
+     "Quality Gate",
+     "Tests",
+     "Release",
+     "Docker Pulls",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    7,
+    10
+   ],
+   [
+    "replace",
+    10,
+    12,
+    10,
+    12,
+    [
+     "self-host the Server in minutes and write a",
+     "protocol-compliant worker"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    23,
+    12,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     "Documentation | Sample App | CLI | Waterline"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    39,
+    24,
+    39
+   ],
+   [
+    "replace",
+    39,
+    45,
+    39,
+    40,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    54,
+    40,
+    49
+   ],
+   [
+    "replace",
+    54,
+    55,
+    49,
+    50,
+    [
+     "self-hosting reference for SQLite, production"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    57,
+    50,
+    52
+   ],
+   [
+    "replace",
+    57,
+    58,
+    52,
+    53,
+    [
+     "self-hosted backup and restore procedure."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    53,
+    54
+   ],
+   [
+    "replace",
+    59,
+    60,
+    54,
+    55,
+    [
+     "verify database write capacity. See database storage recovery"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    83,
+    55,
+    78
+   ],
+   [
+    "replace",
+    83,
+    84,
+    78,
+    79,
+    [
+     "Operator UI (Waterline) for"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    88,
+    79,
+    83
+   ],
+   [
+    "replace",
+    88,
+    89,
+    83,
+    84,
+    [
+     "Moving to the Server's built-in Waterline."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    92,
+    84,
+    87
+   ],
+   [
+    "replace",
+    92,
+    94,
+    87,
+    89,
+    [
+     "Deploy to Render",
+     "Deploy to DigitalOcean"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    96,
+    89,
+    91
+   ],
+   [
+    "replace",
+    96,
+    97,
+    91,
+    92,
+    [
+     "in `Dockerfile.deploy`. The provider terminates HTTPS and"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    103,
+    92,
+    98
+   ],
+   [
+    "replace",
+    103,
+    104,
+    98,
+    99,
+    [
+     " Read the generated `DW_AUTH_TOKEN` in the web service's **Environment** tab."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    99,
+    100
+   ],
+   [
+    "replace",
+    105,
+    110,
+    100,
+    105,
+    [
+     " dev database for evaluation. Set `DW_AUTH_TOKEN` under **Environment",
+     " Variables** before deploying, using a random value such as the output of",
+     " `openssl rand -hex 32`. Dev databases have no built-in backup feature.",
+     " Before using it for production, convert it to managed PostgreSQL",
+     " and confirm your app is a trusted source for the database."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    105,
+    106
+   ],
+   [
+    "replace",
+    111,
+    119,
+    106,
+    114,
+    [
+     "|Variable|Requirement|Purpose|",
+     "|---|---|---|",
+     "|`DW_AUTH_TOKEN`|Required secret|Shared bearer token with access to all API roles.|",
+     "|`DB_CONNECTION`|Set by template|`pgsql` selects PostgreSQL.|",
+     "|`DB_URL`|Bound by provider|PostgreSQL connection URL. For a new install, use an empty database and grant the Server user permission to create tables in `public`.|",
+     "|`DB_SSLMODE`|Set by template|`require` enforces TLS for database connections.|",
+     "|`DW_BIND_ADDRESS`|Image default|`0.0.0.0:8080`. On Render the template also sets the platform's `PORT` to `8080`.|",
+     "|`DW_WORKER_TOKEN`, `DW_OPERATOR_TOKEN`, `DW_ADMIN_TOKEN`|Optional secrets|Role-scoped bearer tokens. Use the worker token in SDK workers when configured.|"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    122,
+    114,
+    117
+   ],
+   [
+    "replace",
+    122,
+    125,
+    117,
+    120,
+    [
+     "SQLite and `/app/storage`",
+     "if you enable native local external payload storage.",
+     "For a single-host MySQL deployment, use the published Compose stack."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    120,
+    121
+   ],
+   [
+    "replace",
+    126,
+    127,
+    121,
+    122,
+    [
+     "Before upgrading, check the release notes"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    131,
+    122,
+    126
+   ],
+   [
+    "replace",
+    131,
+    133,
+    126,
+    128,
+    [
+     "- **Render** has a Deploy a specific commit",
+     " action under **Manual Deploy**. Select the verified commit there."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    128,
+    129
+   ],
+   [
+    "replace",
+    134,
+    136,
+    129,
+    131,
+    [
+     " choose Actions → Deploy.",
+     " Check that branch’s current revision before deploying."
+    ]
+   ],
+   [
+    "equal",
+    136,
+    142,
+    131,
+    137
+   ],
+   [
+    "replace",
+    142,
+    149,
+    137,
+    144,
+    [
+     "|Language|Guide and API reference|Package|",
+     "|---|---|---|",
+     "|Go|go.durable-workflow.com|`go.durable-workflow.com/sdk`|",
+     "|PHP|php.durable-workflow.com|`durable-workflow/sdk`|",
+     "|Python|python.durable-workflow.com|`durable-workflow`|",
+     "|Rust|rust.durable-workflow.com|`durable-workflow`|",
+     "|TypeScript|typescript.durable-workflow.com|`@durable-workflow/sdk`|"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    157,
+    144,
+    152
+   ],
+   [
+    "replace",
+    157,
+    164,
+    152,
+    159,
+    [
+     "|Deployment|Use it for|Guide|",
+     "|---|---|---|",
+     "|SQLite containers|Local evaluation with minimal infrastructure|Official image and SQLite|",
+     "|Compose with MySQL|Development and single-host production|Compose deployment|",
+     "|Small cluster|Multiple API nodes with external persistence|Small-cluster contract|",
+     "|Kubernetes|Native API replicas on Kubernetes|Helm chart|",
+     "|Active/passive regions|Operator-controlled regional failover|Multi-region contract|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    172,
+    159,
+    167
+   ],
+   [
+    "replace",
+    172,
+    173,
+    167,
+    168,
+    [
+     "shared directory"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    187,
+    168,
+    182
+   ],
+   [
+    "replace",
+    187,
+    188,
+    182,
+    183,
+    [
+     "Published throughput uses DW Standard Workflow v1,"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    197,
+    183,
+    192
+   ],
+   [
+    "replace",
+    197,
+    208,
+    192,
+    203,
+    [
+     "- Self-hosting, HTTP API, authentication, and configuration",
+     "- Control-plane OpenAPI contract",
+     "- Worker protocol OpenAPI contract",
+     "- Worker command declarations and durable snapshots",
+     "- Worker stream AsyncAPI contract",
+     "- Capacity definitions and benchmark suite",
+     "- Bounded-growth policy",
+     "- Storage-pressure admission",
+     "- External payload storage contract",
+     "- Formal verification: what is machine-checked",
+     "- Helm upgrade guide"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    211,
+    203,
+    206
+   ],
+   [
+    "replace",
+    211,
+    212,
+    206,
+    207,
+    [
+     "Use the published native Compose stack for local SDK and"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    213,
+    207,
+    208
+   ],
+   [
+    "replace",
+    213,
+    214,
+    208,
+    209,
+    [
+     "or the pinned Rust toolchain."
+    ]
+   ],
+   [
+    "equal",
+    214,
+    216,
+    209,
+    211
+   ],
+   [
+    "replace",
+    216,
+    219,
+    211,
+    214,
+    [
+     "CONTRIBUTING.md. Bugs and feature requests belong in",
+     "GitHub Issues. The",
+     "native publication and alias-promotion runbook"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    231,
+    214,
+    226
+   ],
+   [
+    "delete",
+    231,
+    232,
+    226,
+    226
+   ],
+   [
+    "equal",
+    232,
+    233,
+    226,
+    227
+   ],
+   [
+    "replace",
+    233,
+    235,
+    227,
+    228,
+    [
+     "Durable Workflow Server is released under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

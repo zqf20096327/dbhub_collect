@@ -46935,5 +46935,3507 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "cddc084f3de6+2": {
+  "fn": "cubrid-lab/cubrid-cookbook-python",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "replace",
+    0,
+    5,
+    0,
+    1,
+    [
+     "cubrid-cookbook-python icon (CUBRID Lab brand repository)"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    10,
+    1,
+    6
+   ],
+   [
+    "replace",
+    10,
+    16,
+    6,
+    12,
+    [
+     "License: MIT",
+     "CUBRID 11.2 | 11.4",
+     "Python 3.11+",
+     "pycubrid",
+     "sqlalchemy-cubrid",
+     "status"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    12,
+    13
+   ],
+   [
+    "replace",
+    17,
+    18,
+    13,
+    14,
+    [
+     "2026 Open Source Developer Contest - Bronze Award"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    21,
+    14,
+    17
+   ],
+   [
+    "replace",
+    21,
+    22,
+    17,
+    18,
+    [
+     "AI agent state management demo, last frame of the recording"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    18,
+    19
+   ],
+   [
+    "replace",
+    23,
+    26,
+    19,
+    20,
+    [
+     " ▶ Play the recording (animated GIF, 9 seconds). The images on this page are still frames of real recordings of the examples against CUBRID; select one to play it. How they were made: `demos/`. "
+    ]
+   ],
+   [
+    "equal",
+    26,
+    29,
+    20,
+    23
+   ],
+   [
+    "replace",
+    29,
+    30,
+    23,
+    24,
+    [
+     "**New to CUBRID? Start here:** your first CUBRID database from Python"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    33,
+    24,
+    27
+   ],
+   [
+    "replace",
+    33,
+    34,
+    27,
+    28,
+    [
+     "|Your Goal|Go Here|Time|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    28,
+    29
+   ],
+   [
+    "replace",
+    35,
+    41,
+    29,
+    35,
+    [
+     "|**New to CUBRID**|`quickstart/first-cubrid/`|about 15 min once Docker and Python are installed|",
+     "|**Start in 5 minutes**|`quickstart/5min-fastapi/`|about 5 min once Docker is installed|",
+     "|**Start with SQLAlchemy**|`quickstart/5min-sqlalchemy/`|about 5 min once Docker and Python are installed|",
+     "|**Migrate from Java**|`migration/java-to-python/`|30 min|",
+     "|**Move from the CUBRIDdb driver to pycubrid**|`migration/cubriddb-to-pycubrid/`|20 min|",
+     "|**Build a production API**|`templates/api-service-fastapi/`|15 min|"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    53,
+    35,
+    47
+   ],
+   [
+    "replace",
+    53,
+    54,
+    47,
+    48,
+    [
+     "the support matrix for the full validation"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    56,
+    48,
+    50
+   ],
+   [
+    "replace",
+    56,
+    57,
+    50,
+    51,
+    [
+     "|Task|Run|Inspect afterward|Validation|"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    58,
+    51,
+    52
+   ],
+   [
+    "replace",
+    58,
+    67,
+    52,
+    59,
+    [
+     "|**Reserve inventory with expiry** — Flask inventory reservation|`python templates/flask/11-inventory-reservation/run.py`, then call `/items`, `/reservations` and `/sweeps/expire`; tests: `CUBRID_TEST_URL=... python -m pytest templates/flask/11-inventory-reservation/tests -v` (the suite drops the recipe's tables before and after each test, so point `CUBRID_TEST_URL` at a disposable database, not the shared lab)|Inventory and reservation rows, the optimistic `version` changes, and released expired reservations|Flask recipe pytest suite (CI: 11.4 on `main`, daily and touched PRs; 11.2 + 11.4 weekly)|",
+     "|**Build a multi-step API workflow** — FastAPI saga|`cd templates/api-service-fastapi/recipes/09-saga && uvicorn main:app --reload` (the app creates its tables at startup); seed an inventory item and a payment account (`POST /inventory-items`, `POST /payment-accounts`), create an order, then `POST /orders/{order_key}/execute` and `GET /orders/{order_key}/steps`|Order state, each step result, and compensation or recovery after a failure|FastAPI recipe pytest suite (CI: 11.4 on `main`, daily and touched PRs; 11.2 + 11.4 weekly)|",
+     "|**Batch and report data** — Pandas batch ETL|Run `python templates/batch-etl/00_seed_data.py`, then `01_read_data.py` through `04_etl_pipeline.py` in the same directory|Console summaries plus the `cookbook_sales_cleaned` and `cookbook_sales_summary` tables|Golden-backed; `make verify` in CI on 11.2 + 11.4|",
+     "|**Run background work** — Celery async worker|`python templates/async-worker/run_tasks.py --standalone` without Redis, or start Redis and a worker and run it normally; tests: `CUBRID_TEST_URL=... python -m pytest templates/async-worker/tests -v` (`CUBRID_TEST_URL` must name a dedicated, empty database with no `cookbook_*` tables; the suite stops if the standalone run's tables are already there)|`cookbook_jobs` states, JSON results, reports and email logs|Database tasks: live pytest (CI: 11.4 on `main`, daily and touched PRs; 11.2 + 11.4 weekly); broker/worker manual|",
+     "|**Ask questions about documents** — Local RAG|Stop the shared lab first (`make docker-down` from the repository root): the RAG stack publishes its CUBRID on the same `127.0.0.1:33000`. Then follow the RAG README: start its own Compose stack, pull both Ollama models, run `python templates/rag/ingest.py`, then start the API and `POST /ask`|The answer and its numbered `sample://` citations resolved from CUBRID text and Qdrant vectors|Offline pytest in `make test`; the full CUBRID 11.4 + Qdrant + Ollama stack is manual, not CI, and not verified on 11.2|",
+     "|**Migrate to Python** — Java to Python or CUBRIDdb to pycubrid|Run the numbered scripts in either guide, for example `python migration/java-to-python/01_connection.py`|Side-by-side Java/Python code and the matching `expected/` output|Golden-backed; `make verify` in CI on 11.2 + 11.4|",
+     "|**Load data in bulk** — Bulk insert|`python performance/bulk-insert/benchmark.py` after starting the lab|Per-strategy throughput and stored row counts; the benchmark drops its own `cookbook_bulk_test` table|Live benchmark in `make verify` (CI: 11.4 on `main`/daily, 11.2 + 11.4 weekly); offline ownership tests live in `tests/test_bulk_insert_benchmark.py` and run with pytest|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    84,
+    59,
+    76
+   ],
+   [
+    "replace",
+    84,
+    85,
+    76,
+    77,
+    [
+     "The FastAPI quickstart explains each step,"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    77,
+    78
+   ],
+   [
+    "replace",
+    86,
+    87,
+    78,
+    79,
+    [
+     "up. The SQLAlchemy quickstart does the"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    89,
+    79,
+    81
+   ],
+   [
+    "replace",
+    89,
+    90,
+    81,
+    82,
+    [
+     "FastAPI quickstart: GET /items in Swagger UI returning the item created with POST /items against CUBRID, last frame of the recording"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    91,
+    82,
+    83
+   ],
+   [
+    "replace",
+    91,
+    92,
+    83,
+    84,
+    [
+     " ▶ Play the recording (animated GIF, 12 seconds) "
+    ]
+   ],
+   [
+    "equal",
+    92,
+    100,
+    84,
+    92
+   ],
+   [
+    "replace",
+    100,
+    101,
+    92,
+    93,
+    [
+     "CUBRIDdb → pycubrid guide is a driver-to-driver"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    109,
+    93,
+    101
+   ],
+   [
+    "replace",
+    109,
+    110,
+    101,
+    102,
+    [
+     "|Template|Use Case|"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    102,
+    103
+   ],
+   [
+    "replace",
+    111,
+    119,
+    103,
+    111,
+    [
+     "|`api-service-fastapi/`|REST API with FastAPI, SQLAlchemy, Docker (12 recipes)|",
+     "|`flask/`|Flask + Flask-SQLAlchemy patterns (11 recipes)|",
+     "|`django/`|Django request handling with a live-tested SQLAlchemy/CUBRID bridge (not native Django ORM)|",
+     "|`async-worker/`|Background task processing with Celery|",
+     "|`batch-etl/`|Data pipeline with Pandas|",
+     "|`ai-agent/`|AI agent state store + MCP toolchain + RAG metadata (5 live-tested scripts)|",
+     "|`rag/`|Local RAG: CUBRID source text + Qdrant vectors + Ollama embeddings/LLM (offline unit tests; manual full-stack run)|",
+     "|`dashboard/`|Interactive dashboard with Streamlit|"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    120,
+    111,
+    112
+   ],
+   [
+    "replace",
+    120,
+    121,
+    112,
+    113,
+    [
+     "The AI agent loop probes its current database"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    124,
+    113,
+    116
+   ],
+   [
+    "replace",
+    124,
+    125,
+    116,
+    117,
+    [
+     "Streamlit dashboard template showing CUBRID rows after docker compose up, last frame of the recording"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    117,
+    118
+   ],
+   [
+    "replace",
+    126,
+    127,
+    118,
+    119,
+    [
+     " ▶ Play the recording (animated GIF, 12 seconds) "
+    ]
+   ],
+   [
+    "equal",
+    127,
+    132,
+    119,
+    124
+   ],
+   [
+    "replace",
+    132,
+    133,
+    124,
+    125,
+    [
+     "|Pattern|Impact|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    125,
+    126
+   ],
+   [
+    "replace",
+    134,
+    137,
+    126,
+    129,
+    [
+     "|Fetch optimization|`fetchall()` vs `fetchone()`, column selection and server-side pagination|",
+     "|Bulk insert|batch your COMMITs (~28 → ~1,279 rows/s, pycubrid 1.10.0); benchmark preserves existing tables and checks stored rows|",
+     "|Connection pooling|reuse connections (~5.9 ms vs ~0.8 ms per query, pycubrid 1.10.0)|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    140,
+    129,
+    132
+   ],
+   [
+    "replace",
+    140,
+    141,
+    132,
+    133,
+    [
+     "7 common anti-patterns that cause real production issues — reserved words, auto-commit differences, connection leaks, and more. See `pitfalls/`. The reserved-word advice is checked against a live server by `pitfalls/reserved-words/`."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    146,
+    133,
+    138
+   ],
+   [
+    "replace",
+    146,
+    147,
+    138,
+    139,
+    [
+     "|Topic|File|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    139,
+    140
+   ],
+   [
+    "replace",
+    148,
+    164,
+    140,
+    154,
+    [
+     "|Connecting|Basic connection, metadata, context managers (redirect to `fundamentals/pycubrid/01_connect.py`)|",
+     "|CRUD|INSERT, SELECT, UPDATE, DELETE with parameters (redirect to `fundamentals/pycubrid/02_crud.py`)|",
+     "|Transactions|Commit, rollback, savepoints, auto-commit (redirect to `fundamentals/pycubrid/03_transactions.py`)|",
+     "|Parameterized queries|Safe parameter binding (client-side, not server-side prepare)|",
+     "|Error handling|Exception types, retry patterns (`05_error_handling.py` redirects to `fundamentals/pycubrid/05_error_handling.py`)|",
+     "|LOB handling|BLOB/CLOB operations (redirect to `fundamentals/pycubrid/06_lob.py`)|",
+     "|ORM basics|SQLAlchemy engine, core, ORM, relationships|",
+     "|pycubrid driver|22 DB-API recipes: MERGE with existing-table protection, cursors and memory measurement, window functions, recursive CTEs, pagination, timezone/ENUM types|",
+     "|SQLAlchemy recipes|7 recipes including SET/MULTISET/SEQUENCE collection types|",
+     "|Pandas|6 recipes: read_sql, chunked reads, to_sql load patterns|",
+     "|Async I/O|pycubrid.aio and SQLAlchemy async engine|",
+     "|Alembic migrations|Programmatic migration setup with CubridImpl|",
+     "|JSON type CRUD|Native JSON columns, JSON_EXTRACT/UNQUOTE patterns|",
+     "|Isolation levels|3 MVCC levels, no-dirty-read demonstration|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    171,
+    154,
+    161
+   ],
+   [
+    "replace",
+    171,
+    178,
+    161,
+    162,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    184,
+    162,
+    168
+   ],
+   [
+    "replace",
+    184,
+    185,
+    168,
+    169,
+    [
+     "|Setting|Value|"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    169,
+    170
+   ],
+   [
+    "replace",
+    186,
+    191,
+    170,
+    175,
+    [
+     "|Host|`localhost`|",
+     "|Port|`33000`|",
+     "|Database|`testdb`|",
+     "|User|`dba`|",
+     "|Password|*(empty)*|"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    196,
+    175,
+    180
+   ],
+   [
+    "replace",
+    196,
+    202,
+    180,
+    181,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    211,
+    181,
+    190
+   ],
+   [
+    "replace",
+    211,
+    212,
+    190,
+    191,
+    [
+     "Validate a checkout with the standard sequence, `make test` (offline, results in `test-results/test/`) and then `make verify` (the complete live validation, see CONTRIBUTING.md). The focused `verify-*` lanes are for debugging, print `PARTIAL`, and are listed under Advanced debugging lanes."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    223,
+    191,
+    202
+   ],
+   [
+    "replace",
+    223,
+    258,
+    202,
+    203,
+    [
+     "…（35 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    262,
+    203,
+    207
+   ],
+   [
+    "replace",
+    262,
+    265,
+    207,
+    210,
+    [
+     "- pycubrid — Pure Python DB-API 2.0 driver for CUBRID",
+     "- sqlalchemy-cubrid — SQLAlchemy 2.0/2.1 dialect for CUBRID",
+     "- CUBRID — The CUBRID database"
+    ]
+   ],
+   [
+    "equal",
+    265,
+    267,
+    210,
+    212
+   ],
+   [
+    "replace",
+    267,
+    271,
+    212,
+    213,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    213,
+    214
+   ],
+   [
+    "replace",
+    272,
+    275,
+    214,
+    215,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    279,
+    215,
+    219
+   ],
+   [
+    "replace",
+    279,
+    282,
+    219,
+    222,
+    [
+     "- Documentation and runnable examples: cubrid-cookbook-python",
+     "- Pure-Python driver fixes: pycubrid",
+     "- SQLAlchemy dialect fixes: sqlalchemy-cubrid"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    285,
+    222,
+    225
+   ],
+   [
+    "replace",
+    285,
+    286,
+    225,
+    226,
+    [
+     "Browse open `good first issue` tasks."
+    ]
+   ],
+   [
+    "equal",
+    286,
+    289,
+    226,
+    229
+   ],
+   [
+    "replace",
+    289,
+    290,
+    229,
+    230,
+    [
+     "This project is part of CUBRID Lab, an independent open-source initiative for CUBRID developer tooling, and is not affiliated with, sponsored by, or endorsed by CUBRID Corporation or the official CUBRID project."
+    ]
+   ],
+   [
+    "equal",
+    290,
+    292,
+    230,
+    232
+   ],
+   [
+    "replace",
+    292,
+    294,
+    232,
+    233,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "6a2487e94009+2": {
+  "fn": "Zylioth/ScanLu",
+  "clean_ver": "2",
+  "raw_lines": 8,
+  "ops": [
+   [
+    "equal",
+    0,
+    8,
+    0,
+    8
+   ],
+   [
+    "replace",
+    8,
+    14,
+    8,
+    10,
+    [
+     " The guest menu on a phone",
+     " Choosing sugar, milk and an extra shot"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    20,
+    10,
+    16
+   ],
+   [
+    "replace",
+    20,
+    21,
+    16,
+    17,
+    [
+     " place the order with their name. No app, no account, no sign up."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    17,
+    18
+   ],
+   [
+    "replace",
+    22,
+    23,
+    18,
+    19,
+    [
+     " and the ticket tears in half."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    19,
+    20
+   ],
+   [
+    "replace",
+    24,
+    25,
+    20,
+    21,
+    [
+     " order along, and every guest phone updates on its own."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    41,
+    21,
+    37
+   ],
+   [
+    "replace",
+    41,
+    42,
+    37,
+    38,
+    [
+     "The host board"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    38,
+    39
+   ],
+   [
+    "replace",
+    43,
+    44,
+    39,
+    40,
+    [
+     "Insights for one day"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    50,
+    40,
+    46
+   ],
+   [
+    "replace",
+    50,
+    51,
+    46,
+    47,
+    [
+     " live wait estimate."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    54,
+    47,
+    50
+   ],
+   [
+    "replace",
+    54,
+    55,
+    50,
+    51,
+    [
+     " and a screen wake lock so the ticket stays lit while they wait."
+    ]
+   ],
+   [
+    "equal",
+    55,
+    60,
+    51,
+    56
+   ],
+   [
+    "replace",
+    60,
+    61,
+    56,
+    57,
+    [
+     " 10 second undo after every move."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    63,
+    57,
+    59
+   ],
+   [
+    "replace",
+    63,
+    64,
+    59,
+    60,
+    [
+     " hour."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    66,
+    60,
+    62
+   ],
+   [
+    "replace",
+    66,
+    67,
+    62,
+    63,
+    [
+     " counted as 150 g, 250 g or 500 g."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    95,
+    63,
+    91
+   ],
+   [
+    "replace",
+    95,
+    96,
+    91,
+    92,
+    [
+     " `supabase/seed.sql`."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    92,
+    93
+   ],
+   [
+    "replace",
+    97,
+    101,
+    93,
+    97,
+    [
+     " button, `0003_ingredient_packs.sql` for counting stock in bags and boxes, and",
+     " `0004_per_person_limit_daily.sql` so each guest's drink allowance restarts every",
+     " day. Without 0004 the allowance counts the whole event, so a guest who used it",
+     " on day one cannot order on day two. Everything else works without them."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    97,
+    98
+   ],
+   [
+    "replace",
+    102,
+    103,
+    98,
+    99,
+    [
+     " Guests cannot order without it."
+    ]
+   ],
+   [
+    "equal",
+    103,
+    111,
+    99,
+    107
+   ],
+   [
+    "replace",
+    111,
+    113,
+    107,
+    109,
+    [
+     " Anyone in that table can sign in. Add a second host the same way, which is how",
+     " you cover shifts."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    132,
+    109,
+    128
+   ],
+   [
+    "replace",
+    132,
+    134,
+    128,
+    130,
+    [
+     " subpath, then copies `index.html` to `404.html`, because Pages has no rewrite",
+     " rules and a deep link needs the app shell back."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    135,
+    130,
+    131
+   ],
+   [
+    "replace",
+    135,
+    136,
+    131,
+    132,
+    [
+     " Source to **GitHub Actions** and re-run the job."
+    ]
+   ],
+   [
+    "equal",
+    136,
+    137,
+    132,
+    133
+   ],
+   [
+    "replace",
+    137,
+    138,
+    133,
+    134,
+    [
+     " baked into the JavaScript every guest downloads anyway."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    166,
+    134,
+    162
+   ],
+   [
+    "replace",
+    166,
+    172,
+    162,
+    163,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    177,
+    163,
+    168
+   ],
+   [
+    "replace",
+    177,
+    178,
+    168,
+    169,
+    [
+     " guest phone downloads, and on its own it opens nothing."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    169,
+    170
+   ],
+   [
+    "replace",
+    179,
+    181,
+    170,
+    172,
+    [
+     " the menu, nothing else. Admins, events, stock and inventory movements come back",
+     " empty."
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    172,
+    173
+   ],
+   [
+    "replace",
+    182,
+    184,
+    173,
+    175,
+    [
+     " caller. No client has INSERT, UPDATE or DELETE on orders, so a stray API call",
+     " cannot change a status or a line item."
+    ]
+   ],
+   [
+    "equal",
+    184,
+    187,
+    175,
+    178
+   ],
+   [
+    "replace",
+    187,
+    188,
+    178,
+    179,
+    [
+     " events."
+    ]
+   ],
+   [
+    "equal",
+    188,
+    193,
+    179,
+    184
+   ],
+   [
+    "replace",
+    193,
+    194,
+    184,
+    185,
+    [
+     "|Command|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    185,
+    186
+   ],
+   [
+    "replace",
+    195,
+    204,
+    186,
+    195,
+    [
+     "|`npm run typecheck`|TypeScript, no emit|",
+     "|`npm run lint`|oxlint|",
+     "|`npm run build`|Typecheck, then a production build|",
+     "|`node scripts/smoke.mjs`|Real Chrome walk through the guest and host flows|",
+     "|`node scripts/features.mjs`|Regressions: options surviving a refetch, a manual order reaching the board, Insights for another day, sign out|",
+     "|`node scripts/realtime.mjs`|Two tabs, one browser, no reload: orders and status changes sync|",
+     "|`node scripts/checks.mjs`|Dark theme, Malay, a 320 px phone, keyboard focus, print sizes|",
+     "|`node scripts/a11y-check.mjs`|Contrast for every colour pair the UI renders|",
+     "|`node scripts/readme-shots.mjs`|Regenerates the four images above|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    221,
+    195,
+    212
+   ],
+   [
+    "replace",
+    221,
+    233,
+    212,
+    213,
+    [
+     "MIT, see `LICENSE`. Take it, change it, run your own open house with"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "dbec769f7440+2": {
+  "fn": "coregx/relica",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    9,
+    2,
+    9,
+    [
+     "CI",
+     "codecov",
+     "Go Version",
+     "Go Report Card",
+     "License",
+     "Release",
+     "Go Reference"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    12,
+    9,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "> **🤖 AI Agents**: Before generating code, read **AGENTS.md** for correct API patterns. Use `Model()` API for CRUD, `Expression API` for WHERE conditions. Avoid `map[string]interface{}`."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "> **Agent skill**: `skills/relica/` (Agent Skills format) — version-exact docs, an audit"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    50,
+    15,
+    50
+   ],
+   [
+    "replace",
+    50,
+    51,
+    50,
+    51,
+    [
+     "> **Latest Release:** See CHANGELOG.md for version history and GitHub Releases for release notes."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    54,
+    51,
+    54
+   ],
+   [
+    "replace",
+    54,
+    55,
+    54,
+    55,
+    [
+     "|Priority|API|When to Use|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    56,
+    55,
+    56
+   ],
+   [
+    "replace",
+    56,
+    62,
+    56,
+    62,
+    [
+     "|**PREFERRED**|`db.Model(&struct).Insert/Update/Delete/Upsert()`|All CRUD operations with structs|",
+     "|**PREFERRED**|`relica.Eq()`, `relica.And()`, `relica.In()`, etc.|WHERE conditions|",
+     "|**PREFERRED**|`relica.HashExp{\"col\": val}`|Simple equality conditions|",
+     "|**ACCEPTABLE**|`Where(\"col = {:col}\", relica.Params{\"col\": val})`|Named placeholders|",
+     "|**ACCEPTABLE**|`Where(\"col = ?\", val)`|Positional placeholders|",
+     "|**AVOID**|`map[string]interface{}`|Only for dynamic/unknown schemas|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    62,
+    63
+   ],
+   [
+    "replace",
+    63,
+    64,
+    63,
+    64,
+    [
+     "> **For AI Agents**: See AGENTS.md for complete patterns and examples."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    81,
+    64,
+    81
+   ],
+   [
+    "replace",
+    81,
+    161,
+    81,
+    82,
+    [
+     "…（80 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    175,
+    82,
+    96
+   ],
+   [
+    "replace",
+    175,
+    189,
+    96,
+    97,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    197,
+    97,
+    105
+   ],
+   [
+    "replace",
+    197,
+    211,
+    105,
+    106,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    221,
+    106,
+    116
+   ],
+   [
+    "replace",
+    221,
+    226,
+    116,
+    117,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    226,
+    250,
+    117,
+    141
+   ],
+   [
+    "replace",
+    250,
+    282,
+    141,
+    142,
+    [
+     "…（32 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    290,
+    142,
+    150
+   ],
+   [
+    "replace",
+    290,
+    298,
+    150,
+    151,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    298,
+    306,
+    151,
+    159
+   ],
+   [
+    "replace",
+    306,
+    311,
+    159,
+    160,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    319,
+    160,
+    168
+   ],
+   [
+    "replace",
+    319,
+    330,
+    168,
+    169,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    330,
+    338,
+    169,
+    177
+   ],
+   [
+    "replace",
+    338,
+    363,
+    177,
+    178,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    363,
+    371,
+    178,
+    186
+   ],
+   [
+    "replace",
+    371,
+    401,
+    186,
+    187,
+    [
+     "…（30 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    401,
+    411,
+    187,
+    197
+   ],
+   [
+    "replace",
+    411,
+    425,
+    197,
+    198,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    425,
+    429,
+    198,
+    202
+   ],
+   [
+    "replace",
+    429,
+    430,
+    202,
+    203,
+    [
+     "> **Why `{:name}` and not `:name` or `@name`?** Curly braces are not part of SQL syntax, so `{:name}` never conflicts with PostgreSQL type casts (`::`), MySQL user variables (`@var`), or JSONB operators (`?`). This syntax is inherited from ozzo-dbx, Relica's predecessor."
+    ]
+   ],
+   [
+    "equal",
+    430,
+    439,
+    203,
+    212
+   ],
+   [
+    "replace",
+    439,
+    445,
+    212,
+    213,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    445,
+    457,
+    213,
+    225
+   ],
+   [
+    "replace",
+    457,
+    479,
+    225,
+    226,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    479,
+    489,
+    226,
+    236
+   ],
+   [
+    "replace",
+    489,
+    493,
+    236,
+    237,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    493,
+    503,
+    237,
+    247
+   ],
+   [
+    "replace",
+    503,
+    516,
+    247,
+    248,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    516,
+    530,
+    248,
+    262
+   ],
+   [
+    "replace",
+    530,
+    535,
+    262,
+    263,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    535,
+    547,
+    263,
+    275
+   ],
+   [
+    "replace",
+    547,
+    548,
+    275,
+    276,
+    [
+     "`relica.Executor`) — see Transactions in AGENTS.md for the rules."
+    ]
+   ],
+   [
+    "equal",
+    548,
+    555,
+    276,
+    283
+   ],
+   [
+    "replace",
+    555,
+    561,
+    283,
+    284,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    561,
+    594,
+    284,
+    317
+   ],
+   [
+    "replace",
+    594,
+    605,
+    317,
+    318,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    605,
+    615,
+    318,
+    328
+   ],
+   [
+    "replace",
+    615,
+    649,
+    328,
+    329,
+    [
+     "…（34 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    649,
+    653,
+    329,
+    333
+   ],
+   [
+    "replace",
+    653,
+    654,
+    333,
+    334,
+    [
+     "See the Advanced Patterns Guide for comprehensive JOIN examples and best practices."
+    ]
+   ],
+   [
+    "equal",
+    654,
+    663,
+    334,
+    343
+   ],
+   [
+    "replace",
+    663,
+    684,
+    343,
+    344,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    684,
+    706,
+    344,
+    366
+   ],
+   [
+    "replace",
+    706,
+    727,
+    366,
+    367,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    727,
+    737,
+    367,
+    377
+   ],
+   [
+    "replace",
+    737,
+    767,
+    377,
+    378,
+    [
+     "…（30 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    767,
+    771,
+    378,
+    382
+   ],
+   [
+    "replace",
+    771,
+    772,
+    382,
+    383,
+    [
+     "See the Advanced Patterns Guide for comprehensive aggregate examples and patterns."
+    ]
+   ],
+   [
+    "equal",
+    772,
+    799,
+    383,
+    410
+   ],
+   [
+    "replace",
+    799,
+    808,
+    410,
+    411,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    808,
+    820,
+    411,
+    423
+   ],
+   [
+    "replace",
+    820,
+    828,
+    423,
+    424,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    828,
+    842,
+    424,
+    438
+   ],
+   [
+    "replace",
+    842,
+    857,
+    438,
+    439,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    857,
+    859,
+    439,
+    441
+   ],
+   [
+    "replace",
+    859,
+    860,
+    441,
+    442,
+    [
+     "A complete retry helper is in AGENTS.md."
+    ]
+   ],
+   [
+    "equal",
+    860,
+    872,
+    442,
+    454
+   ],
+   [
+    "replace",
+    872,
+    876,
+    454,
+    455,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    876,
+    883,
+    455,
+    462
+   ],
+   [
+    "replace",
+    883,
+    889,
+    462,
+    463,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    889,
+    901,
+    463,
+    475
+   ],
+   [
+    "replace",
+    901,
+    902,
+    475,
+    476,
+    [
+     "See Subquery Guide for complete examples and performance tips."
+    ]
+   ],
+   [
+    "equal",
+    902,
+    910,
+    476,
+    484
+   ],
+   [
+    "replace",
+    910,
+    914,
+    484,
+    485,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    914,
+    921,
+    485,
+    492
+   ],
+   [
+    "replace",
+    921,
+    925,
+    492,
+    493,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    925,
+    927,
+    493,
+    495
+   ],
+   [
+    "replace",
+    927,
+    928,
+    495,
+    496,
+    [
+     "See Set Operations Guide for database compatibility and workarounds."
+    ]
+   ],
+   [
+    "equal",
+    928,
+    936,
+    496,
+    504
+   ],
+   [
+    "replace",
+    936,
+    944,
+    504,
+    505,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    944,
+    951,
+    505,
+    512
+   ],
+   [
+    "replace",
+    951,
+    964,
+    512,
+    513,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    964,
+    966,
+    513,
+    515
+   ],
+   [
+    "replace",
+    966,
+    967,
+    515,
+    516,
+    [
+     "See CTE Guide for hierarchical data examples (org charts, bill of materials, category trees)."
+    ]
+   ],
+   [
+    "equal",
+    967,
+    976,
+    516,
+    525
+   ],
+   [
+    "replace",
+    976,
+    985,
+    525,
+    526,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    985,
+    987,
+    526,
+    528
+   ],
+   [
+    "replace",
+    987,
+    988,
+    528,
+    529,
+    [
+     "See Window Functions Guide for complete reference with RANK(), ROW_NUMBER(), LAG(), LEAD(), and frame specifications."
+    ]
+   ],
+   [
+    "equal",
+    988,
+    995,
+    529,
+    536
+   ],
+   [
+    "replace",
+    995,
+    1017,
+    536,
+    537,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1017,
+    1027,
+    537,
+    547
+   ],
+   [
+    "replace",
+    1027,
+    1031,
+    547,
+    548,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1031,
+    1063,
+    548,
+    580
+   ],
+   [
+    "replace",
+    1063,
+    1084,
+    580,
+    581,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1084,
+    1101,
+    581,
+    598
+   ],
+   [
+    "replace",
+    1101,
+    1106,
+    598,
+    599,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1106,
+    1108,
+    599,
+    601
+   ],
+   [
+    "replace",
+    1108,
+    1109,
+    601,
+    602,
+    [
+     "See Primary Key Strategy for when to use autoincrement vs UUID v7 vs dual-key pattern."
+    ]
+   ],
+   [
+    "equal",
+    1109,
+    1118,
+    602,
+    611
+   ],
+   [
+    "replace",
+    1118,
+    1139,
+    611,
+    612,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1139,
+    1144,
+    612,
+    617
+   ],
+   [
+    "replace",
+    1144,
+    1145,
+    617,
+    618,
+    [
+     "(AGENTS.md › Batch Operations)."
+    ]
+   ],
+   [
+    "equal",
+    1145,
+    1162,
+    618,
+    635
+   ],
+   [
+    "replace",
+    1162,
+    1179,
+    635,
+    636,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1179,
+    1183,
+    636,
+    640
+   ],
+   [
+    "replace",
+    1183,
+    1184,
+    640,
+    641,
+    [
+     "|Database|Status|Placeholders|Identifiers|UPSERT|"
+    ]
+   ],
+   [
+    "equal",
+    1184,
+    1185,
+    641,
+    642
+   ],
+   [
+    "replace",
+    1185,
+    1188,
+    642,
+    645,
+    [
+     "|**PostgreSQL**|✅ Full|`$1, $2, $3`|`\"users\"`|`ON CONFLICT`|",
+     "|**MySQL**|✅ Full|`?, ?, ?`|`` `users` ``|`ON DUPLICATE KEY`|",
+     "|**SQLite**|✅ Full|`?, ?, ?`|`` `users` ``|`ON CONFLICT`|"
+    ]
+   ],
+   [
+    "equal",
+    1188,
+    1202,
+    645,
+    659
+   ],
+   [
+    "replace",
+    1202,
+    1210,
+    659,
+    660,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1210,
+    1214,
+    660,
+    664
+   ],
+   [
+    "replace",
+    1214,
+    1215,
+    664,
+    665,
+    [
+     "|Operation|Rows|Time|vs Single|Memory|"
+    ]
+   ],
+   [
+    "equal",
+    1215,
+    1216,
+    665,
+    666
+   ],
+   [
+    "replace",
+    1216,
+    1219,
+    666,
+    669,
+    [
+     "|Batch INSERT|100|327ms|**3.3x faster**|-15%|",
+     "|Single INSERT|100|1094ms|Baseline|Baseline|",
+     "|Batch UPDATE|100|1370ms|**2.5x faster**|-55% allocs|"
+    ]
+   ],
+   [
+    "equal",
+    1219,
+    1226,
+    669,
+    676
+   ],
+   [
+    "replace",
+    1226,
+    1231,
+    676,
+    677,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1231,
+    1270,
+    677,
+    716
+   ],
+   [
+    "replace",
+    1270,
+    1299,
+    716,
+    717,
+    [
+     "…（29 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1299,
+    1331,
+    717,
+    749
+   ],
+   [
+    "replace",
+    1331,
+    1339,
+    749,
+    750,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1339,
+    1349,
+    750,
+    760
+   ],
+   [
+    "replace",
+    1349,
+    1354,
+    760,
+    761,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1354,
+    1356,
+    761,
+    763
+   ],
+   [
+    "replace",
+    1356,
+    1357,
+    763,
+    764,
+    [
+     "See Security Guide for more details."
+    ]
+   ],
+   [
+    "equal",
+    1357,
+    1364,
+    764,
+    771
+   ],
+   [
+    "replace",
+    1364,
+    1369,
+    771,
+    776,
+    [
+     "- **Migration from GORM** - Complete guide for GORM users",
+     " - ORM vs Query Builder philosophy",
+     " - Side-by-side API comparisons",
+     " - Association handling (Preload → JOIN)",
+     " - Gradual migration strategies"
+    ]
+   ],
+   [
+    "equal",
+    1369,
+    1370,
+    776,
+    777
+   ],
+   [
+    "replace",
+    1370,
+    1375,
+    777,
+    782,
+    [
+     "- **Migration from sqlx** - Complete guide for sqlx users",
+     " - Drop-in replacement patterns",
+     " - Query builder advantages",
+     " - Statement caching benefits",
+     " - Using both together"
+    ]
+   ],
+   [
+    "equal",
+    1375,
+    1379,
+    782,
+    786
+   ],
+   [
+    "replace",
+    1379,
+    1381,
+    786,
+    788,
+    [
+     "- **Getting Started Guide** - Installation, first query, CRUD operations, common patterns",
+     "- **Best Practices Guide** - Repository pattern, error handling, testing strategies"
+    ]
+   ],
+   [
+    "equal",
+    1381,
+    1383,
+    788,
+    790
+   ],
+   [
+    "replace",
+    1383,
+    1386,
+    790,
+    793,
+    [
+     "- **Production Deployment Guide** - Configuration, health checks, Docker/Kubernetes, monitoring",
+     "- **Performance Tuning Guide** - Query optimization, connection pooling, caching strategies",
+     "- **Troubleshooting Guide** - Common errors and solutions"
+    ]
+   ],
+   [
+    "equal",
+    1386,
+    1388,
+    793,
+    795
+   ],
+   [
+    "replace",
+    1388,
+    1389,
+    795,
+    796,
+    [
+     "- **Advanced Patterns Guide** - Complex queries, CTEs, window functions, UPSERT"
+    ]
+   ],
+   [
+    "equal",
+    1389,
+    1392,
+    796,
+    799
+   ],
+   [
+    "replace",
+    1392,
+    1396,
+    799,
+    803,
+    [
+     "- **Subquery Guide** - IN, EXISTS, FROM, scalar subqueries with performance tips",
+     "- **Set Operations Guide** - UNION, INTERSECT, EXCEPT with database compatibility",
+     "- **CTE Guide** - WITH clauses, recursive CTEs for hierarchical data",
+     "- **Window Functions Guide** - Analytics with RANK(), ROW_NUMBER(), LAG(), LEAD()"
+    ]
+   ],
+   [
+    "equal",
+    1396,
+    1399,
+    803,
+    806
+   ],
+   [
+    "replace",
+    1399,
+    1401,
+    806,
+    808,
+    [
+     "- **Performance Comparison** - Benchmarks vs GORM, sqlx, sqlc, database/sql",
+     "- API Reference"
+    ]
+   ],
+   [
+    "equal",
+    1401,
+    1408,
+    808,
+    815
+   ],
+   [
+    "replace",
+    1408,
+    1416,
+    815,
+    816,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1416,
+    1437,
+    816,
+    837
+   ],
+   [
+    "replace",
+    1437,
+    1438,
+    837,
+    838,
+    [
+     "Contributions are welcome! Please read our Contributing Guide first."
+    ]
+   ],
+   [
+    "equal",
+    1438,
+    1441,
+    838,
+    841
+   ],
+   [
+    "replace",
+    1441,
+    1442,
+    841,
+    842,
+    [
+     "Relica is released under the MIT License."
+    ]
+   ],
+   [
+    "equal",
+    1442,
+    1445,
+    842,
+    845
+   ],
+   [
+    "replace",
+    1445,
+    1446,
+    845,
+    846,
+    [
+     "- Successor to ozzo-dbx by Qiang Xue (Yii framework). Andrey Kolkov maintains both go-ozzo and coregx organizations"
+    ]
+   ],
+   [
+    "equal",
+    1446,
+    1451,
+    846,
+    851
+   ],
+   [
+    "replace",
+    1451,
+    1453,
+    851,
+    853,
+    [
+     "- **Issues**: GitHub Issues",
+     "- **Discussions**: GitHub Discussions"
+    ]
+   ],
+   [
+    "equal",
+    1453,
+    1459,
+    853,
+    859
+   ],
+   [
+    "delete",
+    1459,
+    1461,
+    859,
+    859
+   ],
+   [
+    "equal",
+    1461,
+    1465,
+    859,
+    863
+   ],
+   [
+    "delete",
+    1465,
+    1466,
+    863,
+    863
+   ],
+   [
+    "equal",
+    1466,
+    1467,
+    863,
+    864
+   ],
+   [
+    "replace",
+    1467,
+    1475,
+    864,
+    865,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "415993bdaeab+2": {
+  "fn": "nikrou/phyxo",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# logo Phyxo"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    4,
+    1,
+    4
+   ],
+   [
+    "replace",
+    4,
+    8,
+    4,
+    8,
+    [
+     "Phyxo",
+     "PHP >= 8.4",
+     "PHPStan level",
+     "License GPL-2.0"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    10,
+    8,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "what. It is built on Symfony and Doctrine."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    11,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "Phyxo screenshot"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "Try it on the demo."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    30,
+    15,
+    30
+   ],
+   [
+    "replace",
+    30,
+    32,
+    30,
+    32,
+    [
+     "- A database supported by Doctrine DBAL:",
+     " MySQL/MariaDB, PostgreSQL or SQLite"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    38,
+    32,
+    38
+   ],
+   [
+    "replace",
+    38,
+    39,
+    38,
+    39,
+    [
+     "1. Download the latest stable version and unpack it."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    41,
+    39,
+    41
+   ],
+   [
+    "replace",
+    41,
+    42,
+    41,
+    42,
+    [
+     " creates the database schema and the first user."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    42,
+    43
+   ],
+   [
+    "replace",
+    43,
+    44,
+    43,
+    44,
+    [
+     "More details on the wiki."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    47,
+    44,
+    47
+   ],
+   [
+    "replace",
+    47,
+    48,
+    47,
+    48,
+    [
+     "You need Composer and, to build the assets of the themes, Node.js"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    73,
+    48,
+    73
+   ],
+   [
+    "replace",
+    73,
+    74,
+    73,
+    74,
+    [
+     "installation older than Phyxo 5.0 must be upgraded to 5.0 first. See CHANGELOG.md for what changed."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    77,
+    74,
+    77
+   ],
+   [
+    "replace",
+    77,
+    79,
+    77,
+    79,
+    [
+     "- Writing a theme: `treflez`, the default theme, is the reference.",
+     "- Writing a plugin: `LanguageSwitcher` is a small example."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    82,
+    79,
+    82
+   ],
+   [
+    "replace",
+    82,
+    83,
+    82,
+    83,
+    [
+     "- Wiki (work in progress)"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    86,
+    83,
+    86
+   ],
+   [
+    "replace",
+    86,
+    90,
+    86,
+    87,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    91,
+    87,
+    88
+   ],
+   [
+    "replace",
+    91,
+    93,
+    88,
+    89,
+    [
+     "Phyxo is free software released under the GNU General Public License v2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "a079a2f21cb7+2": {
+  "fn": "Youssef-joe/SoldierDB",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "SoldierDB badge"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " SoldierDB "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    8,
+    4,
+    6,
+    [
+     " Holds the line on your data. ",
+     "Website · Roadmap · Issues "
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    6,
+    7
+   ],
+   [
+    "replace",
+    9,
+    14,
+    7,
+    10,
+    [
+     " MIT license",
+     " Good first issues",
+     " PRs welcome"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    19,
+    10,
+    15
+   ],
+   [
+    "replace",
+    19,
+    20,
+    15,
+    16,
+    [
+     "SoldierDB follows Build Your Own Database From Scratch in Go"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    25,
+    16,
+    21
+   ],
+   [
+    "replace",
+    25,
+    27,
+    21,
+    23,
+    [
+     "`docs/ENGINE_PLAN.md` for the milestone breakdown and",
+     "`docs/roadmap.md` for the chapter-by-chapter study notes."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    56,
+    23,
+    52
+   ],
+   [
+    "replace",
+    56,
+    64,
+    52,
+    53,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    72,
+    53,
+    61
+   ],
+   [
+    "replace",
+    72,
+    77,
+    61,
+    62,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    81,
+    62,
+    66
+   ],
+   [
+    "replace",
+    81,
+    82,
+    66,
+    67,
+    [
+     "The static landing page lives in `site/`. Preview it with:"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    92,
+    67,
+    77
+   ],
+   [
+    "replace",
+    92,
+    93,
+    77,
+    78,
+    [
+     "search. See `docs/VECTOR.md` for the full syntax. A minimal"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    106,
+    78,
+    91
+   ],
+   [
+    "replace",
+    106,
+    107,
+    91,
+    92,
+    [
+     " visibility of a new tree root."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    92,
+    93
+   ],
+   [
+    "replace",
+    108,
+    111,
+    93,
+    96,
+    [
+     " the first meta pages are written, and `kv.SaveData2` does the same after its",
+     " temp-file rename, so the directory entry is durable too and the file cannot",
+     " come back nameless after a power cut."
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    96,
+    97
+   ],
+   [
+    "replace",
+    112,
+    113,
+    97,
+    98,
+    [
+     " (copy-on-write), and freed pages are recycled through a persistent free list."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    116,
+    98,
+    101
+   ],
+   [
+    "replace",
+    116,
+    127,
+    101,
+    102,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    128,
+    102,
+    103
+   ],
+   [
+    "replace",
+    128,
+    130,
+    103,
+    104,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "3628cfbba15e+2": {
+  "fn": "invadelol/core",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "equal",
+    0,
+    5,
+    0,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "built one. The live version runs at invade.lol - feel"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    36,
+    6,
+    36
+   ],
+   [
+    "replace",
+    36,
+    37,
+    36,
+    37,
+    [
+     "See Riot's routing documentation."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    87,
+    37,
+    87
+   ],
+   [
+    "delete",
+    87,
+    89,
+    87,
+    87
+   ],
+   [
+    "equal",
+    89,
+    91,
+    87,
+    89
+   ],
+   [
+    "replace",
+    91,
+    102,
+    89,
+    100,
+    [
+     "|Command|Description|",
+     "|---|---|",
+     "|`make dev`|Full onboarding + dev server (use this)|",
+     "|`make up`|Start Docker services only|",
+     "|`make down`|Stop Docker services|",
+     "|`make migrate`|Run all migrations|",
+     "|`make build`|Build for production|",
+     "|`make start`|Start production server|",
+     "|`make test`|Run test suite|",
+     "|`make lint`|Run ESLint|",
+     "|`make typecheck`|TypeScript check|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    109,
+    100,
+    107
+   ],
+   [
+    "replace",
+    109,
+    113,
+    107,
+    108,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    108,
+    109
+   ],
+   [
+    "delete",
+    114,
+    116,
+    109,
+    109
+   ],
+   [
+    "equal",
+    116,
+    121,
+    109,
+    114
+   ],
+   [
+    "replace",
+    121,
+    127,
+    114,
+    120,
+    [
+     "|Method|Endpoint|Description|",
+     "|---|---|---|",
+     "|`GET`|`/`|The website's home page|",
+     "|`GET`|`/api/health`|Health check|",
+     "|`GET`|`/docs`|Swagger UI|",
+     "|`GET`|`/swagger`|OpenAPI spec|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    132,
+    120,
+    125
+   ],
+   [
+    "replace",
+    132,
+    137,
+    125,
+    130,
+    [
+     "|Method|Endpoint|Description|",
+     "|---|---|---|",
+     "|`GET`|`/summoners/search?q=`|Search by name|",
+     "|`POST`|`/summoners/sync`|Sync from Riot API|",
+     "|`GET`|`/summoners/:platform/:summoner`|Get by GameName-TagLine|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    142,
+    130,
+    135
+   ],
+   [
+    "replace",
+    142,
+    152,
+    135,
+    145,
+    [
+     "|Method|Endpoint|Description|",
+     "|---|---|---|",
+     "|`GET`|`/summoners/puuid/:puuid/activity`|Match activity|",
+     "|`GET`|`/summoners/puuid/:puuid/friends`|Frequent teammates|",
+     "|`GET`|`/summoners/puuid/:puuid/ranks`|Current and historical ranks|",
+     "|`GET`|`/summoners/puuid/:puuid/stats`|Overall stats|",
+     "|`GET`|`/summoners/puuid/:puuid/champions`|Per-champion stats|",
+     "|`GET`|`/summoners/puuid/:puuid/matches`|Recent matches (`count`, `offset`, filters); `before=<epoch ms>` pages older games, stored pages are free; a short unfiltered page is filled from Riot at most 3 times right away, then 1 per 2 min per player and IP (12, then 1 per 30 s per IP). Over that (or under Riot's own limit), 200 with the stored games only, possibly none, and `Retry-After`: the list ends quietly for now|",
+     "|`GET`|`/matches/:id`|One match in full, with its timeline. Not stored yet (a game that just ended): `202 { status: \"pending\", retryAfter }` with `Retry-After` while it is fetched from Riot in the background (at once, then 1, 3, 6 and 15 min later; 12 new games per 10 min per IP), `404` once Riot did not give it. Neither is cached|",
+     "|`PUT`|`/summoners/puuid/:puuid/increment`|Increment profile view count|"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    158,
+    145,
+    151
+   ],
+   [
+    "replace",
+    158,
+    159,
+    151,
+    152,
+    [
+     "app, is docs/desktop-sync.md. Contract v1.3 (games the app only"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    152,
+    153
+   ],
+   [
+    "replace",
+    160,
+    161,
+    153,
+    154,
+    [
+     "is in invadelol/core#20."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    162,
+    154,
+    155
+   ],
+   [
+    "replace",
+    162,
+    172,
+    155,
+    165,
+    [
+     "|Method|Endpoint|Auth|Description|",
+     "|---|---|---|---|",
+     "|`GET`|`/api/desktop/config`|-|Kill switches and the 2 MB upload limit|",
+     "|`POST`|`/api/desktop/devices`|-|Register a device; returns its `inv_dev_` token and signing secret once (10/h per IP)|",
+     "|`DELETE`|`/api/desktop/devices/me`|signed|Revoke this device|",
+     "|`POST`|`/api/desktop/link`|signed|Make an account one of the device's uploaders (20/h)|",
+     "|`DELETE`|`/api/desktop/link/:puuid`|signed|Unlink an account|",
+     "|`GET`|`/api/desktop/resolve?gameName=&tagLine=`|optional|Onboard by Riot ID from stored data (30/h per device, 20/h per IP)|",
+     "|`POST`|`/api/desktop/matches`|signed|Upload a finished game (30/h per device, 120/h per IP, 2 MB)|",
+     "|`POST`|`/api/desktop/players`|signed|Report up to 25 players the client showed (60 requests and 1500 players/h per device, 240/h per IP, 256 KB)|"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    215,
+    165,
+    208
+   ],
+   [
+    "replace",
+    215,
+    216,
+    208,
+    209,
+    [
+     "Kinds, upstream mapping, caching and limits: docs/cdn.md."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    217,
+    209,
+    210
+   ],
+   [
+    "replace",
+    217,
+    224,
+    210,
+    215,
+    [
+     "|Method|Endpoint|Description|",
+     "|---|---|---|",
+     "|`GET`|`/cdn/:patch/:kind/:id`|An asset pinned to a patch (`/cdn/16.20/champion/266.png`), immutable|",
+     "|`GET`|`/cdn/:kind/:id`|The same on the live patch, cached for a day|",
+     "|`GET`|`/cdn/names/:kind`|Id → display name for champions, items, spells, runes, augments|"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    232,
+    215,
+    223
+   ],
+   [
+    "replace",
+    232,
+    233,
+    223,
+    224,
+    [
+     "Matches and profiles are drawn by `@invadelol/ui`, the"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    241,
+    224,
+    232
+   ],
+   [
+    "replace",
+    241,
+    245,
+    232,
+    234,
+    [
+     "See docs/design.md for the tokens, themes and primitives, and",
+     "docs/player-profile.md for what each page shows."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    248,
+    234,
+    237
+   ],
+   [
+    "replace",
+    248,
+    278,
+    237,
+    267,
+    [
+     "|Variable|Required|Description|",
+     "|---|---|---|",
+     "|`APP_KEY`|yes|AdonisJS signing key - run `node ace generate:key`|",
+     "|`RIOT_API_KEY`|yes|Riot developer API key|",
+     "|`DB_HOST`|yes|PostgreSQL host|",
+     "|`DB_PORT`|yes|PostgreSQL port|",
+     "|`DB_USER`|yes|PostgreSQL user|",
+     "|`DB_PASSWORD`|no|PostgreSQL password|",
+     "|`DB_DATABASE`|yes|PostgreSQL database name|",
+     "|`CLICKHOUSE_URL`|yes|ClickHouse HTTP endpoint|",
+     "|`CLICKHOUSE_USER`|yes|ClickHouse user|",
+     "|`CLICKHOUSE_PASSWORD`|no|ClickHouse password|",
+     "|`CLICKHOUSE_DB`|yes|ClickHouse database name|",
+     "|`DRIVE_DISK`|yes|Storage driver - only `r2` is supported|",
+     "|`R2_KEY`|yes|S3/R2 access key|",
+     "|`R2_SECRET`|yes|S3/R2 secret|",
+     "|`R2_BUCKET`|yes|S3/R2 bucket name|",
+     "|`R2_ENDPOINT`|yes|S3/R2 endpoint URL|",
+     "|`REDIS_HOST`|yes|Redis host|",
+     "|`REDIS_PORT`|yes|Redis port|",
+     "|`REDIS_PASSWORD`|no|Redis password|",
+     "|`REDIS_DB`|no|Redis logical database (default 0)|",
+     "|`DESKTOP_UPLOADS_ENABLED`|no|Desktop uploads of the app's own games on/off (default false)|",
+     "|`DESKTOP_OBSERVED_ENABLED`|no|Desktop observed games on/off, needs uploads on (default false)|",
+     "|`DESKTOP_PLAYERS_ENABLED`|no|Desktop player reports on/off, needs uploads on (default false)|",
+     "|`DESKTOP_RESOLVE_ENABLED`|no|Desktop Riot ID onboarding on/off (default true)|",
+     "|`DESKTOP_MIN_APP_VERSION`|no|Oldest desktop app version told to upload (default none)|",
+     "|`BETA_UPLOAD_SECRET`|no|Secret the build workflow sends to upload beta installers; unset, uploads answer 401|",
+     "|`DISCORD_BOT_TOKEN`|no|Discord bot that posts the app's bug reports; unset, reports are kept but not posted|",
+     "|`DISCORD_BUGS_FORUM`|no|Forum channel id for those posts (default: the server's bug forum)|"
+    ]
+   ],
+   [
+    "equal",
+    278,
+    281,
+    267,
+    270
+   ],
+   [
+    "delete",
+    281,
+    283,
+    270,
+    270
+   ],
+   [
+    "equal",
+    283,
+    284,
+    270,
+    271
+   ],
+   [
+    "replace",
+    284,
+    287,
+    271,
+    272,
+    [
+     "Polyform Noncommercial 1.0.0 - free for personal and open source"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

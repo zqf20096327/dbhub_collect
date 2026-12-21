@@ -36710,5 +36710,1480 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "3eaa3c2f0453+2": {
+  "fn": "yesid-dev/transit",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "web"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    5,
+    3,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "agency declared in apps/db/config/providers. It keeps"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    11,
+    6,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "Live at transit.yesid.dev."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    19,
+    12,
+    19
+   ],
+   [
+    "replace",
+    19,
+    29,
+    19,
+    20,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    34,
+    20,
+    25
+   ],
+   [
+    "replace",
+    34,
+    40,
+    25,
+    31,
+    [
+     "|Path|What it does|Built with|",
+     "|---|---|---|",
+     "|`apps/db`|Captures feeds to `transit-raw`; publishes live fleet, trip and alert snapshots; builds the daily clean tables, their side files, the feed audit and the open-data catalog in `transit-clean`|Python, DuckDB, uv|",
+     "|`apps/engine`|Answers historical Record questions over the clean tables, from a Linux VM mirror with a Cloudflare Container fallback that reads R2|Python, DuckDB, Uvicorn, Cloudflare Containers|",
+     "|`apps/data-proxy`|Serves `/v2/*`: live, Record answers, open data, downloads and basemaps; caches settled answers in R2|Cloudflare Workers, R2, KV|",
+     "|`apps/web`|The bilingual public website. It asks `apps/data-proxy` for everything and never reads storage itself|SvelteKit, Svelte 5, Tailwind CSS 4, MapLibre GL, DuckDB-WASM, Cloudflare Workers|"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    31,
+    32
+   ],
+   [
+    "replace",
+    41,
+    42,
+    32,
+    33,
+    [
+     "contracts/v2.ts holds the `/v2/*` answer shapes that the data"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    44,
+    33,
+    35
+   ],
+   [
+    "replace",
+    44,
+    45,
+    35,
+    36,
+    [
+     "yesid.design release pinned in"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    49,
+    36,
+    40
+   ],
+   [
+    "replace",
+    49,
+    53,
+    40,
+    44,
+    [
+     "||Website|Public data|Changes when|",
+     "|---|---|---|---|",
+     "|Staging|transit1.yesid.dev|`data1.yesid.dev`|a change merges to `main`|",
+     "|Production|transit.yesid.dev|`data.yesid.dev`|a maintainer promotes a commit staging has served|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    60,
+    44,
+    51
+   ],
+   [
+    "replace",
+    60,
+    64,
+    51,
+    55,
+    [
+     " apps/db/config/providers: its feeds and capture",
+     " cadence, map framing and basemap, lines without live data, source lag, French",
+     " place name, vehicle label and licence. A provider at `stage: capturing` is not",
+     " shown to visitors."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    55,
+    56
+   ],
+   [
+    "replace",
+    65,
+    67,
+    56,
+    58,
+    [
+     " publishers join new captures with the dated schedule and write `live/v2`",
+     " snapshots to a local origin and to `transit-clean`."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    58,
+    59
+   ],
+   [
+    "replace",
+    68,
+    72,
+    59,
+    63,
+    [
+     " process, so one failing city does not stop the others. The Engine answers",
+     " measures, rankings, schedule changes, fleet supply, vehicle blocks, missing",
+     " data and GPS position checks from them, and says when a day was only partly",
+     " covered."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    63,
+    64
+   ],
+   [
+    "replace",
+    73,
+    77,
+    64,
+    68,
+    [
+     " DuckLake catalog lets DuckDB query them over HTTPS.",
+     " The website's `/download` page also runs SQL in the browser with DuckDB-WASM.",
+     "- **Map.** MapLibre draws per-city Protomaps basemaps,",
+     " live vehicles, and Record layers in 2D and 3D."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    68,
+    69
+   ],
+   [
+    "replace",
+    78,
+    79,
+    69,
+    70,
+    [
+     "GLOSSARY.md defines the words used in code and on screen, such as"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    83,
+    70,
+    74
+   ],
+   [
+    "replace",
+    83,
+    84,
+    74,
+    75,
+    [
+     "Install Node from .nvmrc and Bun from .bun-version, then:"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    98,
+    75,
+    89
+   ],
+   [
+    "replace",
+    98,
+    104,
+    89,
+    95,
+    [
+     "- CONTRIBUTING.md: setup, checks, Python pipelines and deploys.",
+     "- apps/data-proxy/README.md: the `/v2/*` routes.",
+     "- apps/engine/README.md: the Engine's routes, local run",
+     " and release.",
+     "- Architecture wiki:",
+     " measure methods, runbooks and architecture records."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    114,
+    95,
+    105
+   ],
+   [
+    "replace",
+    114,
+    118,
+    105,
+    106,
+    [
+     "Source code is licensed under the MIT License. Agency data, map"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "766745b92311+2": {
+  "fn": "maquina-app/recuerd0",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Hosted version available at recuerd0.ai."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    24,
+    5,
+    24
+   ],
+   [
+    "replace",
+    24,
+    25,
+    24,
+    25,
+    [
+     "|Component|Technology|"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    25,
+    26
+   ],
+   [
+    "replace",
+    26,
+    33,
+    26,
+    33,
+    [
+     "|Language|Ruby 4.0|",
+     "|Framework|Rails 8.1|",
+     "|Database|SQLite (all four: primary, cache, queue, cable)|",
+     "|Frontend|Hotwire (Turbo + Stimulus)|",
+     "|CSS|Tailwind CSS|",
+     "|JS bundling|Importmaps|",
+     "|Deployment|Docker + Kamal|"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    44,
+    33,
+    44
+   ],
+   [
+    "replace",
+    44,
+    49,
+    44,
+    45,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    53,
+    45,
+    49
+   ],
+   [
+    "replace",
+    53,
+    54,
+    49,
+    50,
+    [
+     "For full configuration -- SSL, SMTP, multi-tenant mode, Docker Compose, and environment variables -- see docs/docker-deployment.md."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    79,
+    50,
+    75
+   ],
+   [
+    "replace",
+    79,
+    81,
+    75,
+    77,
+    [
+     "- recuerd0-cli -- command-line client for managing workspaces and memories",
+     "- rails-claude-code -- Claude Code agent skill for recuerd0 integration"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    84,
+    77,
+    80
+   ],
+   [
+    "replace",
+    84,
+    85,
+    80,
+    81,
+    [
+     "- Docker Deployment -- self-hosting configuration and Docker Compose"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    87,
+    81,
+    83
+   ],
+   [
+    "replace",
+    87,
+    92,
+    83,
+    84,
+    [
+     "recuerd0 is released under the OSaaS License (MIT + No Competing SaaS)."
+    ]
+   ],
+   [
+    "equal",
+    92,
+    96,
+    84,
+    88
+   ],
+   [
+    "replace",
+    96,
+    97,
+    88,
+    89,
+    [
+     "Designed and built with Maquina."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "b76063638eae+2": {
+  "fn": "cnmsql/cnmsql",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "CNMSQL - CloudNative for MySQL"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    15,
+    2,
+    11,
+    [
+     " Unit Tests",
+     " Code Coverage",
+     " Lint",
+     " Nightly E2E Tests",
+     " Nightly Fuzz Hunt",
+     " License",
+     " CodeQL",
+     " OpenSSF Scorecard",
+     " Documentation"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    18,
+    11,
+    14
+   ],
+   [
+    "replace",
+    18,
+    19,
+    14,
+    15,
+    [
+     "A Kubernetes operator for Percona Server for MySQL and MariaDB. Declare a `Cluster` and the operator runs it: replication with automatic failover, role-routed Services, physical backups to S3-compatible storage, and point-in-time recovery. Its design borrows from CloudNativePG, adapted for MySQL: the operator manages Pods and PVCs directly, without StatefulSets or an external orchestrator."
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    15,
+    16
+   ],
+   [
+    "replace",
+    20,
+    21,
+    16,
+    17,
+    [
+     "> CNMSQL - CloudNative for MySQL is an independent project. It is not affiliated with, endorsed by, or associated with Oracle, MySQL, MariaDB, the CNCF, or the CloudNativePG project and its maintainers."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    17,
+    18
+   ],
+   [
+    "replace",
+    22,
+    23,
+    18,
+    19,
+    [
+     "Full documentation at **cnmsql.co**."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    26,
+    19,
+    22
+   ],
+   [
+    "replace",
+    26,
+    27,
+    22,
+    23,
+    [
+     "You need a Kubernetes cluster (Kind works), `kubectl`, `helm`, and cert-manager:"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    49,
+    23,
+    45
+   ],
+   [
+    "replace",
+    49,
+    64,
+    45,
+    46,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    73,
+    46,
+    55
+   ],
+   [
+    "replace",
+    73,
+    74,
+    55,
+    56,
+    [
+     "Want MariaDB instead? Add `flavor: mariadb` and use `ghcr.io/cnmsql/cnmsql-mariadb-instance:11.4`. The full quickstart goes on to scaling and backups."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    77,
+    56,
+    59
+   ],
+   [
+    "replace",
+    77,
+    78,
+    59,
+    60,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    60,
+    61
+   ],
+   [
+    "replace",
+    79,
+    88,
+    61,
+    70,
+    [
+     "|**Engines**|Percona Server for MySQL 8.0, 8.4 and 9.7, or MariaDB 10.11, 11.4 and 12.3, chosen per cluster with `spec.flavor`|",
+     "|**Replication**|GTID async or semi-sync replication with planned switchover, automatic failover and former-primary rejoin, or MySQL Group Replication|",
+     "|**Routing**|`-rw`, `-ro` and `-r` Services that follow the primary through failover, plus an optional ProxySQL `Pooler` with read/write splitting|",
+     "|**Backups**|XtraBackup to S3-compatible storage, CSI volume snapshots, or logical SQL dumps for partial restores; cron schedules and retention|",
+     "|**Recovery**|Continuous binlog archiving and point-in-time recovery to a timestamp|",
+     "|**Day 2**|Rolling minor and major version upgrades, online parameter changes, volume expansion, HPA/VPA support, fencing|",
+     "|**Accounts**|Declarative `Database` and `DatabaseUser` resources for schemas, owners, grants and password rotation|",
+     "|**Security**|mTLS between the operator and instances, MySQL TLS, per-instance identity, rootless slim images|",
+     "|**Observability**|Prometheus metrics with PodMonitor support and the `kubectl cnmsql` plugin for status, promotion, restarts and backups|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    70,
+    71
+   ],
+   [
+    "replace",
+    89,
+    90,
+    71,
+    72,
+    [
+     "All resources live under `mysql.cnmsql.co/v1alpha1`. The API reference lists every field."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    93,
+    72,
+    75
+   ],
+   [
+    "replace",
+    93,
+    94,
+    75,
+    76,
+    [
+     "cnmsql covers MySQL and MariaDB behind one API, runs async failover itself without an orchestrator sidecar, and backs up through XtraBackup, CSI volume snapshots or logical dumps, with point-in-time recovery from the first two. It has no Galera support and no sharding, and its API is still `v1alpha1`, although breaking changes only ship with an easy migration path. Comparison with other operators sets it side by side with the Percona Operator for MySQL, Oracle's MySQL Operator, mariadb-operator and MOCO, and says when one of those is the better fit."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    97,
+    76,
+    79
+   ],
+   [
+    "replace",
+    97,
+    112,
+    79,
+    94,
+    [
+     "- Cluster lifecycle",
+     "- MariaDB flavor",
+     "- Replication and failover",
+     "- Group Replication",
+     "- Pooler (ProxySQL)",
+     "- Physical backup and recovery",
+     "- Point-in-time recovery",
+     "- Volume snapshot backups",
+     "- Logical backups",
+     "- Scheduled backups",
+     "- Object store configuration",
+     "- Multi-tenancy",
+     "- Security model",
+     "- Operations runbooks",
+     "- Troubleshooting"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    114,
+    94,
+    96
+   ],
+   [
+    "replace",
+    114,
+    117,
+    96,
+    97,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    119,
+    97,
+    99
+   ],
+   [
+    "replace",
+    119,
+    120,
+    99,
+    100,
+    [
+     "Built with Kubebuilder. To run a locally built operator in Kind, build and load the image, then deploy it with `make deploy IMG=<image>`. Common targets:"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    128,
+    100,
+    108
+   ],
+   [
+    "replace",
+    128,
+    129,
+    108,
+    109,
+    [
+     "Run `make help` for the full list. CONTRIBUTING.md covers the contribution workflow."
+    ]
+   ],
+   [
+    "equal",
+    129,
+    131,
+    109,
+    111
+   ],
+   [
+    "replace",
+    131,
+    133,
+    111,
+    112,
+    [
+     "Apache License 2.0. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "54d028263c33+2": {
+  "fn": "Maikelek/CatchTheFlag-MERN",
+  "clean_ver": "2",
+  "raw_lines": 8,
+  "ops": [
+   [
+    "equal",
+    0,
+    8,
+    0,
+    8
+   ],
+   [
+    "delete",
+    8,
+    9,
+    8,
+    8
+   ],
+   [
+    "equal",
+    9,
+    13,
+    8,
+    12
+   ],
+   [
+    "delete",
+    13,
+    14,
+    12,
+    12
+   ],
+   [
+    "equal",
+    14,
+    18,
+    12,
+    16
+   ],
+   [
+    "delete",
+    18,
+    19,
+    16,
+    16
+   ],
+   [
+    "equal",
+    19,
+    23,
+    16,
+    20
+   ],
+   [
+    "delete",
+    23,
+    24,
+    20,
+    20
+   ],
+   [
+    "equal",
+    24,
+    29,
+    20,
+    25
+   ],
+   [
+    "delete",
+    29,
+    30,
+    25,
+    25
+   ],
+   [
+    "equal",
+    30,
+    51,
+    25,
+    46
+   ],
+   [
+    "replace",
+    51,
+    68,
+    46,
+    47,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    86,
+    47,
+    65
+   ],
+   [
+    "delete",
+    86,
+    87,
+    65,
+    65
+   ],
+   [
+    "equal",
+    87,
+    110,
+    65,
+    88
+   ],
+   [
+    "replace",
+    110,
+    128,
+    88,
+    89,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    133,
+    89,
+    94
+   ],
+   [
+    "delete",
+    133,
+    134,
+    94,
+    94
+   ],
+   [
+    "equal",
+    134,
+    136,
+    94,
+    96
+   ],
+   [
+    "delete",
+    136,
+    138,
+    96,
+    96
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "771ecdf9a175+2": {
+  "fn": "OliviaDB/oliviadb",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "OliviaDB: a customer is a tree, stored as one ordered run of keys and read in one call"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    25,
+    2,
+    21,
+    [
+     " Version",
+     " &nbsp;",
+     " CI",
+     " &nbsp;",
+     " Built with Rust",
+     " &nbsp;",
+     " Licence: Apache-2.0",
+     " &nbsp;",
+     " SLSA 3",
+     " &nbsp;",
+     " REUSE status",
+     " &nbsp;",
+     " LinkedIn",
+     " &nbsp;",
+     " OpenSSF Best Practices",
+     " &nbsp;",
+     " OpenSSF Scorecard",
+     " &nbsp;",
+     " Stars"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    21,
+    22
+   ],
+   [
+    "replace",
+    26,
+    41,
+    22,
+    35,
+    [
+     " Docker pulls",
+     " &nbsp;",
+     " Python downloads",
+     " &nbsp;",
+     " JavaScript downloads",
+     " &nbsp;",
+     " LangGraph adapter downloads",
+     " &nbsp;",
+     " Maven Central",
+     " &nbsp;",
+     " crates.io",
+     " &nbsp;",
+     " GitHub downloads"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    35,
+    36
+   ],
+   [
+    "replace",
+    42,
+    43,
+    36,
+    37,
+    [
+     " Website &nbsp;·&nbsp; Docs &nbsp;·&nbsp; Blog &nbsp;·&nbsp; Editions &nbsp;·&nbsp; Changelog &nbsp;·&nbsp; MCP on Glama &nbsp;·&nbsp; LinkedIn "
+    ]
+   ],
+   [
+    "equal",
+    43,
+    49,
+    37,
+    43
+   ],
+   [
+    "replace",
+    49,
+    50,
+    43,
+    44,
+    [
+     " &nbsp;&nbsp;Why OliviaDB "
+    ]
+   ],
+   [
+    "equal",
+    50,
+    52,
+    44,
+    46
+   ],
+   [
+    "replace",
+    52,
+    54,
+    46,
+    48,
+    [
+     " key range. Over the native protocol that is 1.78 times PostgreSQL's throughput on the same",
+     " workload (method and raw records)."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    48,
+    49
+   ],
+   [
+    "replace",
+    55,
+    56,
+    49,
+    50,
+    [
+     " none, across aggregates."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    50,
+    51
+   ],
+   [
+    "replace",
+    57,
+    59,
+    51,
+    53,
+    [
+     " the clients for Rust, Java, TypeScript and Python read and write typed trees",
+     " (typed clients)."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    60,
+    53,
+    54
+   ],
+   [
+    "replace",
+    60,
+    62,
+    54,
+    56,
+    [
+     " masks, enforced by the server. Agent memory and an MCP server are built in",
+     " (MCP, agent memory)."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    56,
+    57
+   ],
+   [
+    "replace",
+    63,
+    66,
+    57,
+    60,
+    [
+     " programs calling `CBLTDLI` run in process or through one server, 13 to 28 times as fast as a",
+     " DL/I-to-JDBC adapter on PostgreSQL (DL/I quick start,",
+     " numbers)."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    60,
+    61
+   ],
+   [
+    "replace",
+    67,
+    68,
+    61,
+    62,
+    [
+     " (SQL projection)."
+    ]
+   ],
+   [
+    "equal",
+    68,
+    69,
+    62,
+    63
+   ],
+   [
+    "replace",
+    69,
+    70,
+    63,
+    64,
+    [
+     " &nbsp;&nbsp;Quick start "
+    ]
+   ],
+   [
+    "equal",
+    70,
+    85,
+    64,
+    79
+   ],
+   [
+    "replace",
+    85,
+    86,
+    79,
+    80,
+    [
+     "Then Get started takes you from the first call"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    88,
+    80,
+    82
+   ],
+   [
+    "replace",
+    88,
+    89,
+    82,
+    83,
+    [
+     " &nbsp;&nbsp;Clients "
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    83,
+    84
+   ],
+   [
+    "replace",
+    90,
+    96,
+    84,
+    90,
+    [
+     "|Language|Install||",
+     "|---|---|---|",
+     "|Rust|`cargo add oliviadb`|oliviadb-rust|",
+     "|Java|`com.olivia-db:oliviadb-client` (Maven Central), Spring Boot starter included|oliviadb-java|",
+     "|TypeScript|`npm install @olivia-db/client`|oliviadb-js|",
+     "|Python|`pip install oliviadb`|oliviadb-python|"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    99,
+    90,
+    93
+   ],
+   [
+    "replace",
+    99,
+    101,
+    93,
+    95,
+    [
+     "`oliviadb-java` (Kafka). For tests, the embedded engine runs in your process",
+     "(embedded aggregates)."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    103,
+    95,
+    97
+   ],
+   [
+    "replace",
+    103,
+    104,
+    97,
+    98,
+    [
+     "`AGENTS.md`) to build, migrate and operate (skills):"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    109,
+    98,
+    103
+   ],
+   [
+    "replace",
+    109,
+    110,
+    103,
+    104,
+    [
+     " &nbsp;&nbsp;Ways in "
+    ]
+   ],
+   [
+    "equal",
+    110,
+    114,
+    104,
+    108
+   ],
+   [
+    "replace",
+    114,
+    115,
+    108,
+    109,
+    [
+     "(protocols)."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    109,
+    110
+   ],
+   [
+    "replace",
+    116,
+    117,
+    110,
+    111,
+    [
+     " &nbsp;&nbsp;Free and Enterprise "
+    ]
+   ],
+   [
+    "equal",
+    117,
+    121,
+    111,
+    115
+   ],
+   [
+    "replace",
+    121,
+    122,
+    115,
+    116,
+    [
+     "for it. Feature by feature: editions; price on request,"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    124,
+    116,
+    118
+   ],
+   [
+    "replace",
+    124,
+    125,
+    118,
+    119,
+    [
+     " &nbsp;&nbsp;Documentation "
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    119,
+    120
+   ],
+   [
+    "replace",
+    126,
+    130,
+    120,
+    124,
+    [
+     "* docs.olivia-db.com: get started, concepts, every feature with",
+     " its switches, operations.",
+     "* Status: what works, measured numbers, what is open; limits.",
+     "* Platforms and CHANGELOG."
+    ]
+   ],
+   [
+    "equal",
+    130,
+    131,
+    124,
+    125
+   ],
+   [
+    "replace",
+    131,
+    132,
+    125,
+    126,
+    [
+     " &nbsp;&nbsp;Build from source "
+    ]
+   ],
+   [
+    "equal",
+    132,
+    138,
+    126,
+    132
+   ],
+   [
+    "replace",
+    138,
+    145,
+    132,
+    139,
+    [
+     "The project's repositories: oliviadb (engine, server,",
+     "DL/I, SQL, tools, docs), oliviadb-spec (formats and",
+     "protocols), oliviadb-rust,",
+     "oliviadb-java,",
+     "oliviadb-js,",
+     "oliviadb-python (clients and adapters) and",
+     "homebrew-tap."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    139,
+    140
+   ],
+   [
+    "replace",
+    146,
+    148,
+    140,
+    142,
+    [
+     "Contributions: CONTRIBUTING.md and CLA.md. Security reports:",
+     "SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    142,
+    143
+   ],
+   [
+    "replace",
+    149,
+    150,
+    143,
+    144,
+    [
+     " &nbsp;&nbsp;Licence "
+    ]
+   ],
+   [
+    "equal",
+    150,
+    151,
+    144,
+    145
+   ],
+   [
+    "replace",
+    151,
+    154,
+    145,
+    148,
+    [
+     "Apache License 2.0 (`LICENSE`, `NOTICE`); OliviaDB Enterprise is a separate",
+     "commercial product (licensing). The name is covered by",
+     "`TRADEMARKS.md`."
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }

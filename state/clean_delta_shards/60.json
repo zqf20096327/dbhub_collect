@@ -46621,5 +46621,1082 @@
    ]
   ],
   "at": "2026-12-20"
+ },
+ "9a2fc1a44748+2": {
+  "fn": "ggg123124/vrchat-assistant",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "equal",
+    0,
+    5,
+    0,
+    5
+   ],
+   [
+    "replace",
+    5,
+    8,
+    5,
+    6,
+    [
+     "**中文 | English | 日本語**"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    36,
+    6,
+    34
+   ],
+   [
+    "replace",
+    36,
+    37,
+    34,
+    35,
+    [
+     "> 完整的凭据、环境变量、开机自启、插件安装等配置步骤，交给 AI Agent 按 AGENTS.md 自动完成即可——你只需要提供账号和验收。"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    42,
+    35,
+    40
+   ],
+   [
+    "replace",
+    42,
+    43,
+    40,
+    41,
+    [
+     "|文档|内容|何时读|"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    41,
+    42
+   ],
+   [
+    "replace",
+    44,
+    53,
+    42,
+    51,
+    [
+     "|AGENTS.md|部署配置引导：凭据、环境变量、启动、Hermes 插件、Agent Skill 安装、MCP 接口配置|部署 / 配置 / 首次上手|",
+     "|skills/|开箱即用的 Agent Skill 合集（含 MCP 工具清单、查询工作流、开发规范等，安装说明见 AGENTS.md）|查询 / 调用工具 / 开发功能前|",
+     "|DEVELOPMENT.md|开发规范：跨平台约束、PR 要求、数据隐私、代码规范|修改代码 / 提交 PR|",
+     "|ARCHITECTURE.md|系统架构：数据流、模块职责、插件化架构层次|理解代码结构|",
+     "|docs/PLUGIN-API.md|插件契约（v1.3）：插件与核心的唯一契约、8 面 API、安全与命名约束|编写插件前必读|",
+     "|docs/PLUGIN-DEV.md|插件开发指南：目录结构、register(api)、8 面 API 用法、核心服务消费|编写插件 / 扩展功能|",
+     "|docs/history/|项目演进记录：里程碑时间线、每月发布/PR 与演进意义|新 Agent 上手先读|",
+     "|service-windows/|Windows 开机自启 + 崩溃自愈 + 每日修复报告（一键脚本）|Windows 常驻运行|",
+     "|service-linux/|Linux systemd 用户服务：开机自启 + 崩溃自愈 + journal 日志（一键脚本）|Linux 常驻运行|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    51,
+    52
+   ],
+   [
+    "replace",
+    54,
+    55,
+    52,
+    53,
+    [
+     "**MCP 工具**：服务通过 MCP 暴露工具，覆盖好友查询、社交互动、媒体管理、群组操作、世界推荐、素材检索、社区活动聚合等能力域。这些工具由**核心域工具 + 官方插件域工具**分层组成（插件域：auth-guard / booth / events / favorites / groups / media / planet / presence-status / recommend / redeem / world-kb / x-creators，其中 events 提供 `fetch_community_events` 聚合社区活动，presence-status 提供 `get_presence_status` / `set_presence_status` 按自己是否在游戏内切换自定义状态文字（不在游戏→挂机文案；回到游戏→恢复上次下线时的状态），redeem 提供兑换码提交与礼包领取（`redeem_code` / `get_redeemable_bundles` / `claim_bundle` / `get_inventory_items` / `get_redeem_history`）），经统一注册表按序输出给客户端。**权威工具清单（全部工具）统一登记在 skills/vrc-monitor-agent/SKILL.md「MCP 工具」章节**，Agent 照此调用；插件结构与开发方式见 docs/PLUGIN-DEV.md，插件契约见 docs/PLUGIN-API.md。其余 skill 为各能力域的工作流补充（不重复登记工具）：`vrchat-social-queries`（社交域：在线五要素/同屏/规律/昵称）、`vrchat-world-queries`（世界域：待逛/推荐/情报挖掘）、`vrchat-group-queries`（群组域：查询/公告与帖子分诊）、`booth-query-display`（BOOTH 检索/展示格式）、`booth-purchase-automation`（BOOTH 真实购买闭环与确认纪律）、`vrchat-assistant-development`（开发规范）、`review-workflow`（审核工作流：PR/issue 审核、端到端实测、多轮复核、协作审核），以及一批工程/审查工作流 skill：`acceptance-orchestrator`、`address-github-comments`、`closed-loop-delivery`、`code-review`、`create-issue-gate`、`effort-estimate`、`github-code-review`、`github-issue-to-pr`、`github-pr-workflow`、`plugin-first-web-dashboard`、`requesting-code-review`、`sdlc-review`、`session-review`。完整清单见 `skills/` 目录。"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    66,
+    53,
+    64
+   ],
+   [
+    "replace",
+    66,
+    67,
+    64,
+    65,
+    [
+     "|变量|默认值|说明|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    65,
+    66
+   ],
+   [
+    "replace",
+    68,
+    76,
+    66,
+    74,
+    [
+     "|`VRC_MONITOR_LOGGER_DIR`|`<VRC_MONITOR_DIR>/logs`|日志文件目录|",
+     "|`VRC_MONITOR_LOGGER_LEVEL`|`info`|最低输出级别（debug/info/warn/error/silent）|",
+     "|`VRC_MONITOR_LOGGER_FORMAT`|`text`|日志格式（`text`/`json`，json 每行为 JSONL，便于 agent 解析）|",
+     "|`VRC_MONITOR_LOGGER_MAX_SIZE`|`10485760`|单文件轮转阈值字节（默认 10MB）|",
+     "|`VRC_MONITOR_LOGGER_MAX_FILES`|`5`|保留的已轮转 .gz 份数|",
+     "|`VRC_MONITOR_LOGGER_SUPPRESS`|-|逗号分隔子串列表，命中即整条丢弃（如 `ping,keepalive`）|",
+     "|`VRC_MONITOR_LOGGER_CONSOLE`|`1`|是否同时输出到 stdout（`0` 仅写文件，不建议关闭）|",
+     "|`VRC_MONITOR_LOGGER_COLOR`|`auto`|text 格式是否加 ANSI 色（写文件永远无色）|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    128,
+    74,
+    126
+   ],
+   [
+    "replace",
+    128,
+    129,
+    126,
+    127,
+    [
+     " ko-fi"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    131,
+    127,
+    129
+   ],
+   [
+    "replace",
+    131,
+    132,
+    129,
+    130,
+    [
+     "收款码"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    139,
+    130,
+    137
+   ],
+   [
+    "replace",
+    139,
+    140,
+    137,
+    138,
+    [
+     "贡献者"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    138,
+    139
+   ],
+   [
+    "replace",
+    141,
+    142,
+    139,
+    140,
+    [
+     "> 头像网格由 contrib.rocks 从 GitHub 贡献者 API 自动生成。"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    145,
+    140,
+    143
+   ],
+   [
+    "replace",
+    145,
+    146,
+    143,
+    144,
+    [
+     "MIT + NO CLAUDE License (MITNC-1.0) — 除 Anthropic, PBC 及其关联方外，条款与 MIT 相同。见 LICENSE。"
+    ]
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "467f48b2bb5a+2": {
+  "fn": "pghacking/workshop",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    3,
+    [
+     "PostgreSQL Hacking Workshop is a side program of PostgreSQL Mentoring Program initiated by Robert Haas."
+    ]
+   ],
+   [
+    "equal",
+    4,
+    8,
+    3,
+    7
+   ],
+   [
+    "replace",
+    8,
+    9,
+    7,
+    8,
+    [
+     " - What's Missing in Postgres? - January"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    11,
+    8,
+    10
+   ],
+   [
+    "replace",
+    11,
+    21,
+    10,
+    20,
+    [
+     " - *no hacking workshop in December*",
+     " - Table repacking, done right - November",
+     " - pg_plan_advice: Plan Stability and User Planner Control for PostgreSQL? - October",
+     " - Optimizing code in the hot path; with examples from tuple deformation - September",
+     " - Additional IO Observability in Postgres with pg_stat_io - June/July",
+     " - *no hacking workshop in May due to 2026.pgconf.dev*",
+     " - Breaking away from FREEZE and Wraparound - April",
+     " - Performance Archaeology - March",
+     " - Hacking Postgres Executor For Performance - February",
+     " - What went wrong with AIO - January"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    23,
+    20,
+    22
+   ],
+   [
+    "replace",
+    23,
+    34,
+    22,
+    33,
+    [
+     " - Improving scalability; Reducing overhead in shared memory - November",
+     " - Investigating Multithreaded PostgreSQL - October",
+     " - Writing fast C code for a modern CPU (and applying it to PostgreSQL) - September",
+     " - Multidimensional search strategies for composite B-Tree indexes - August",
+     " - Fast-path locking improvements in PG18 - July",
+     " - PostgreSQL meets ART - Using Adaptive Radix Tree to speed up vacuuming - June",
+     " - *no hacking workshop in May due to 2025.pgconf.dev*",
+     " - How Autovacuum Goes Wrong: And Can We Please Make It Stop Doing That? - April",
+     " - A Deep Dive into Postgres Statistics - March",
+     " - The Wire Protocol - February",
+     " - NUMA vs PostgreSQL - January"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    36,
+    33,
+    35
+   ],
+   [
+    "replace",
+    36,
+    41,
+    35,
+    40,
+    [
+     " - Intro to Postgres Planner - December",
+     " - Memory Management + Buffer Cache - November",
+     " - Streaming I/O and vectored I/O - October",
+     " - Walk-through of Implementing Simple Postgres Patch: From sources to CI - Septemper",
+     " - PostgreSQL Optimizer Methodology - August"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    49,
+    40,
+    48
+   ],
+   [
+    "delete",
+    49,
+    51,
+    48,
+    48
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "1012f397302f+2": {
+  "fn": "bialet/bialet",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# 🚲 Bialet"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    21,
+    2,
+    3,
+    [
+     " <a href=\"https://bialet.dev\">"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    3,
+    4
+   ],
+   [
+    "replace",
+    22,
+    33,
+    4,
+    26,
+    [
+     " </a>",
+     "",
+     " Small on purpose. ",
+     " It should have stayed this simple.",
+     "",
+     " One executable: an HTTP server, SQLite, and the Wren scripting language. ",
+     " Build data-driven web apps from <code>.wren</code> files. No package manager, ",
+     " no YAML, no separate database server, no build step. The Linux x86_64 ",
+     " binary is 3.7 MB.",
+     "",
+     " In development since 2023 &middot; running in production at",
+     " home.dev.ar",
+     "",
+     " <a href=\"https://github.com/bialet/bialet/releases\">",
+     " Version",
+     " </a>",
+     " <a href=\"https://github.com/bialet/bialet/blob/main/LICENSE\">",
+     " License",
+     " </a>",
+     " <a href=\"https://github.com/bialet/bialet/stargazers\">",
+     " Stars",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    53,
+    26,
+    46
+   ],
+   [
+    "replace",
+    53,
+    65,
+    46,
+    47,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    73,
+    47,
+    55
+   ],
+   [
+    "replace",
+    73,
+    81,
+    55,
+    56,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    85,
+    56,
+    60
+   ],
+   [
+    "replace",
+    85,
+    86,
+    60,
+    61,
+    [
+     "Bialet integrates the object-oriented Wren language with an"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    90,
+    61,
+    65
+   ],
+   [
+    "replace",
+    90,
+    91,
+    65,
+    66,
+    [
+     "Installation. Routes follow"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    128,
+    66,
+    103
+   ],
+   [
+    "replace",
+    128,
+    129,
+    103,
+    104,
+    [
+     "getting started documentation."
+    ]
+   ],
+   [
+    "equal",
+    129,
+    150,
+    104,
+    125
+   ],
+   [
+    "replace",
+    150,
+    153,
+    125,
+    128,
+    [
+     " sequentially. For parallel concurrency on a multi-core server, start several",
+     " local instances behind Caddy or nginx. See",
+     " Deployment."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    128,
+    129
+   ],
+   [
+    "replace",
+    154,
+    157,
+    129,
+    132,
+    [
+     " carries `Connection: close`, so there is no keep-alive. Put nginx, Apache, or",
+     " Caddy in front for HTTPS, HTTP/2, rate limiting, and request buffering. See",
+     " Deployment."
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    132,
+    133
+   ],
+   [
+    "replace",
+    158,
+    159,
+    133,
+    134,
+    [
+     " external database server. `-w` turns on WAL mode."
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    134,
+    135
+   ],
+   [
+    "replace",
+    160,
+    162,
+    135,
+    137,
+    [
+     " plugins](https://bialet.dev/editor-support.html) highlight syntax. Autocomplete",
+     " and an LSP are on the roadmap."
+    ]
+   ],
+   [
+    "equal",
+    162,
+    163,
+    137,
+    138
+   ],
+   [
+    "replace",
+    163,
+    165,
+    138,
+    140,
+    [
+     " package format, manifest, or build step. See [External",
+     " Modules](https://bialet.dev/external-modules.html)."
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    140,
+    141
+   ],
+   [
+    "replace",
+    166,
+    167,
+    141,
+    142,
+    [
+     " service for realtime features."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    171,
+    142,
+    146
+   ],
+   [
+    "replace",
+    171,
+    172,
+    146,
+    147,
+    [
+     "home.dev.ar. One developer maintains it, with no"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    173,
+    147,
+    148
+   ],
+   [
+    "replace",
+    173,
+    176,
+    148,
+    151,
+    [
+     "GitHub Issues. Questions go to",
+     "GitHub Discussions. Planned",
+     "work is in ROADMAP.md."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    215,
+    151,
+    190
+   ],
+   [
+    "replace",
+    215,
+    216,
+    190,
+    191,
+    [
+     "CONTRIBUTING.md for other distributions,"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    221,
+    191,
+    196
+   ],
+   [
+    "replace",
+    221,
+    222,
+    196,
+    197,
+    [
+     "`make MIMALLOC=1` links mimalloc"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    227,
+    197,
+    202
+   ],
+   [
+    "replace",
+    227,
+    231,
+    202,
+    206,
+    [
+     "|`mixed` workload, 1 site, 5×10 s, 4 connections|median rps|p50|p90|",
+     "|---|---:|---:|---:|",
+     "|default (glibc malloc)|123.5|29.6 ms|105.9 ms|",
+     "|`MIMALLOC=1`|164.1|21.7 ms|106.2 ms|"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    265,
+    206,
+    240
+   ],
+   [
+    "replace",
+    265,
+    282,
+    240,
+    257,
+    [
+     "|Option|Description|",
+     "|---------------------------------------|----------------------------------------------|",
+     "|`-h`, `--host`|Host to bind (default `127.0.0.1`)|",
+     "|`-p`, `--port`|Port to listen on|",
+     "|`-l`, `--log`|Write logs to a file (disables colored output)|",
+     "|`-d`, `--db`|SQLite database file (default `_db.sqlite3`)|",
+     "|`-w`, `--wal`|Enable SQLite WAL mode|",
+     "|`-i`, `--ignore`|Glob of files to ignore (default `LICENSE*,*.json,*.yml,*.yaml,*.exe`)|",
+     "|`-m`, `--mem-soft` / `-M`, `--mem-hard`|Memory soft / hard limit in MB|",
+     "|`-c`, `--cpu-soft` / `-C`, `--cpu-hard`|CPU time soft / hard limit in seconds|",
+     "|`-r`, `--run`|Run an inline Wren snippet and exit|",
+     "|`-t`, `--validate`|Validate the syntax of a `.wren` file|",
+     "|`-T`, `--tests`|Run the test suite|",
+     "|`-v`, `--version`|Print the version and exit|",
+     "|`-H`, `--help`|Print the help and exit|",
+     "|`dev`|Live reload, error display, browser auto-open|",
+     "|`root_dir`|App directory to serve (default `.`)|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    283,
+    257,
+    258
+   ],
+   [
+    "replace",
+    283,
+    284,
+    258,
+    259,
+    [
+     "Read more on the usage documentation."
+    ]
+   ],
+   [
+    "equal",
+    284,
+    286,
+    259,
+    261
+   ],
+   [
+    "replace",
+    286,
+    290,
+    261,
+    262,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    291,
+    262,
+    263
+   ],
+   [
+    "replace",
+    291,
+    294,
+    263,
+    264,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    264,
+    265
+   ],
+   [
+    "delete",
+    295,
+    296,
+    265,
+    265
+   ],
+   [
+    "equal",
+    296,
+    297,
+    265,
+    266
+   ],
+   [
+    "delete",
+    297,
+    300,
+    266,
+    266
+   ],
+   [
+    "equal",
+    300,
+    305,
+    266,
+    271
+   ],
+   [
+    "replace",
+    305,
+    311,
+    271,
+    277,
+    [
+     "- The Wren programming language, for a small and fast VM",
+     " that links into the same binary.",
+     "- PureFox48 for the upper and lower functions.",
+     "- superwills for the `getopt` source.",
+     "- dmon by Sepehr Taghidisian, a portable",
+     " directory monitor used for file-system change detection."
+    ]
+   ],
+   [
+    "equal",
+    311,
+    316,
+    277,
+    282
+   ],
+   [
+    "replace",
+    316,
+    321,
+    282,
+    287,
+    [
+     "- Mongoose web server library.",
+     "- Matthew Brandly, for his JSON parsing",
+     " and utility functions in Wren.",
+     "- Codeium for the Codeium",
+     " plugin."
+    ]
+   ],
+   [
+    "equal",
+    321,
+    325,
+    287,
+    291
+   ]
+  ],
+  "at": "2026-12-21"
+ },
+ "2ad068135557+2": {
+  "fn": "backmeupplz/agentboard",
+  "clean_ver": "2",
+  "raw_lines": 11,
+  "ops": [
+   [
+    "equal",
+    0,
+    11,
+    0,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "How it compares with Vibe Kanban, Backlog.md, Taskmaster and Linear: agentboard.win/compare."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    20,
+    12,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "- **Kanboard** is an open-source, self-hosted kanban board written in PHP, with a JSON-RPC API, swimlanes, due dates, subtasks, user roles and plugins. Choose it if you need those. agentboard has a smaller feature set on purpose (see Not included), and an API that documents itself for the agents calling it."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    41,
+    21,
+    41
+   ],
+   [
+    "replace",
+    41,
+    42,
+    41,
+    42,
+    [
+     "`ADMIN_EMAIL` and `ADMIN_PASSWORD` (and optionally `ADMIN_NAME`) create the owner on first start. Without them, the owner is created through the setup link in `docker logs agentboard`. Data lives in `/data`. Images for amd64 and arm64 are published to GitHub Container Registry by Forgejo Actions on every release published on git.borodutch.com (`tea release create --repo backmeupplz/agentboard --tag vX.Y.Z --title vX.Y.Z`)."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    42,
+    43
+   ],
+   [
+    "replace",
+    43,
+    44,
+    43,
+    44,
+    [
+     "The app is also available in MyGround as `myground app install agentboard`."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    53,
+    44,
+    53
+   ],
+   [
+    "replace",
+    53,
+    67,
+    53,
+    54,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    76,
+    54,
+    63
+   ],
+   [
+    "replace",
+    76,
+    77,
+    63,
+    64,
+    [
+     "2. Give the agent `AGENTBOARD_URL` and `AGENTBOARD_KEY`, and tell it to read `GET $AGENTBOARD_URL/api`. That endpoint serves the full API docs as plain markdown (API.md)."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    84,
+    64,
+    71
+   ],
+   [
+    "replace",
+    84,
+    98,
+    71,
+    72,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    100,
+    72,
+    74
+   ],
+   [
+    "replace",
+    100,
+    101,
+    74,
+    75,
+    [
+     "Authenticated agents and humans can list, read, create, update, rename and delete projects. The CLI URL-encodes project names (including spaces, `+` and `/`); quote names containing spaces. The exact names `.` and `..` are invalid. Name lookup and uniqueness use SQLite `NOCASE` (ASCII-only case folding, not Unicode). For option-shaped names, put options before `--`: `kb project new --color \"#aabbcc\" -- --odd`, then `kb project rename -- --odd --renamed`. All arguments after `--` are positional. See API.md for validation and API routes."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    125,
+    75,
+    99
+   ],
+   [
+    "replace",
+    125,
+    126,
+    99,
+    100,
+    [
+     "agentboard. Run it with one `docker run` (see Docker), create an agent under Settings → People, and give the agent `AGENTBOARD_URL` and `AGENTBOARD_KEY`. Anything that can send HTTP works with it, including Claude Code, Codex and shell scripts, and the bundled `kb` CLI covers the common calls."
+    ]
+   ],
+   [
+    "equal",
+    126,
+    128,
+    100,
+    102
+   ],
+   [
+    "replace",
+    128,
+    129,
+    102,
+    103,
+    [
+     "Give each agent its own key on one board, so every move is attributed to the agent that made it. An agent claims a ticket by moving it with `--if-column to-do` (or `\"if_column\"` in the API), and if another agent claimed it first, the move fails with 409 instead of both starting the same work. When it's done, it moves the ticket to the next column with a handoff comment and a link to its pull request, and you watch all of it live in the browser. Give Claude Code a shared kanban board through the API walks through the whole loop with the commands it ran."
+    ]
+   ],
+   [
+    "equal",
+    129,
+    131,
+    103,
+    105
+   ],
+   [
+    "replace",
+    131,
+    132,
+    105,
+    106,
+    [
+     "No. agentboard only holds the tickets; you start the agents however you like, on as many machines as you like. If you want a local app that runs several coding agents and shows their diffs, the comparison page covers Vibe Kanban."
+    ]
+   ],
+   [
+    "equal",
+    132,
+    136,
+    106,
+    110
+   ]
+  ],
+  "at": "2026-12-21"
  }
 }
