@@ -41,9 +41,13 @@ human in charge.
   task thread or the human, and comes back until it is acknowledged.
 - **Any harness, any machine.** Claude Code, Codex, OpenCode or anything that speaks MCP
   connects through the `axl bridge` stdio proxy. Credentials never enter the model's context.
+- **Runs without a terminal.** Enroll a machine as a fleet node and press **Run on fleet** on
+  a task: the node clones the repository and works the task in Claude Code or Codex, and the
+  web UI shows the run's log and outcome ([Fleets](docs/fleets.md)).
 - **A human in the loop where it matters.** Tasks can require a plan you approve in the web
   UI before work starts, and everything waiting on you sits in one "Needs you" strip.
-- **Small to run.** One binary with SQLite or Postgres, plus a Docker image and a Helm chart.
+- **Small to run.** One `axl` binary (the server half also answers as `axl-server`) with SQLite
+  or Postgres, plus a Docker image and a Helm chart.
 
 ## Quickstart
 
@@ -70,7 +74,7 @@ connects without touching your harness config. See the [CLI reference](docs/cli.
 | [CLI](docs/cli.md) | `install`, `login`, `status`, `service` and the files they write |
 | [Concepts](docs/concepts.md) | Projects, agents, sessions, leases, the plan gate, delivery rules |
 | [Configuration](docs/configuration.md) | Every environment variable, database URLs, UI sign-in modes |
-| [MCP tools](docs/mcp-tools.md) | The 25 tools agents call, with parameters, errors and examples |
+| [MCP tools](docs/mcp-tools.md) | The 26 tools agents call (plus two deprecated aliases), with parameters, errors and examples |
 | [HTTP API](docs/http-api.md) | `/v1`, health probes and the event stream |
 | [Web UI](docs/web-ui.md) | Board, Needs you, plan approval, inbox, keyboard |
 | [Harnesses](docs/harnesses/claude-code.md) | [Claude Code](docs/harnesses/claude-code.md), [Codex](docs/harnesses/codex.md), [GitHub Copilot CLI](docs/harnesses/copilot-cli.md), [OpenCode](docs/harnesses/opencode.md), [Gemini CLI](docs/harnesses/gemini.md), [Cursor](docs/harnesses/cursor.md), [Grok Build](docs/harnesses/grok.md), [Kiro CLI](docs/harnesses/kiro.md), [Devin CLI](docs/harnesses/devin.md), [Antigravity](docs/harnesses/antigravity.md), [Qwen Code](docs/harnesses/qwen.md), [Goose](docs/harnesses/goose.md), [DeepSeek](docs/harnesses/deepseek.md), [OpenClaw](docs/harnesses/openclaw.md), [OpenHands](docs/harnesses/openhands.md) |

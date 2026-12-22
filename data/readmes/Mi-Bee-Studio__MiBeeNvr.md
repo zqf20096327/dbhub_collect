@@ -1,4 +1,4 @@
-# MiBee NVR
+# MiBee NVR（蜂录）
 
 <p align="center">
   <img src="docs/brand/logo-package.svg" width="140" alt="MiBee NVR logo" />
@@ -59,6 +59,14 @@ The image lives on GHCR as `ghcr.io/mi-bee-studio/mibee-nvr` (the earlier name `
 
 ```bash
 docker run -d --name mibee-nvr --restart unless-stopped -p 9090:9090 -v ./data:/data mibeestudio/mibee-nvr:latest
+```
+
+### Homebrew (macOS / Linux)
+
+```bash
+brew tap Mi-Bee-Studio/tap
+brew install mibee-nvr          # CLI / server binary
+brew install --cask mibee-nvr   # macOS desktop app
 ```
 
 <details>

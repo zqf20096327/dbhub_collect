@@ -7,7 +7,7 @@ It is designed to create databases that are optimized for rendering (i.e. genera
 
 The development of Imposm is sponsored by [Omniscale](https://omniscale.com/).
 
-*Imposm is in production use by the authors. It is actively maintained, with a focus on resolving future incompatibilities with dependencies such as PostGIS. However, there is no capacity for end-user support, and no new features will be developed beyond its existing scope.*
+*Imposm is in maintenance mode. We use it in production and keep it up to date with changes to OpenStreetMap, PostgreSQL/PostGIS and other dependencies. We do not add new features or accept pull requests.*
 
 
 Features
@@ -44,7 +44,7 @@ Features
   Limit imported geometries to polygons from GeoJSON, for city/state/country imports.
 
 - Easy deployment:
-  Single binary with only runtime dependencies to common libs (GEOS and LevelDB).
+  The Linux release includes the Imposm binary and its GEOS, LevelDB, and Snappy libraries.
 
 - Automatic OSM updates:
   Includes background service (`imposm run`) that automatically downloads and imports the latest OSM changes.
@@ -90,9 +90,7 @@ Building from source requires [Go](https://go.dev/) 1.26.11 or newer.
 
 #### C/C++ libraries
 
-Other dependencies are [libleveldb][] and [libgeos][].
-Imposm was tested with recent versions of these libraries, but you might succeed with older versions.
-GEOS >=3.2 is recommended, since it became much more robust when handling invalid geometries.
+Building from source requires [libleveldb][] and [libgeos][] 3.10 or newer.
 
 
 [libleveldb]: https://github.com/google/leveldb/
@@ -124,6 +122,8 @@ See also `Dockerfile` for instructions on how to build standalone binary package
 #### LevelDB
 
 For better performance you should use LevelDB >1.21. You can still build with support for 1.21 with ``go build -tags="ldbpre121"`` or ``LEVELDB_PRE_121=1 make build``.
+
+The Linux release bundles Snappy for optional cache compression (`-cache-snappy`). For source builds, link against a LevelDB library built with Snappy support. LevelDB builds without Snappy write uncompressed blocks even when compression is requested and cannot read Snappy-compressed blocks.
 
 
 Usage
@@ -178,14 +178,14 @@ The latest documentation can be found here: <http://imposm.org/docs/imposm3/late
 Support
 -------
 
-There is a [mailing list at Google Groups](http://groups.google.com/group/imposm) for all questions. You can subscribe by sending an email to: `imposm+subscribe@googlegroups.com`
+We cannot provide end-user support. You can ask other Imposm users on the [mailing list at Google Groups](https://groups.google.com/g/imposm). To subscribe, send an email to `imposm+subscribe@googlegroups.com`.
 
 Development
 -----------
 
 The source code is available at: <https://github.com/omniscale/imposm3/>
 
-You can report any issues at: <https://github.com/omniscale/imposm3/issues>
+If you find a bug, please report it on [GitHub](https://github.com/omniscale/imposm3/issues) and describe how we can reproduce it.
 
 License
 -------
@@ -195,7 +195,7 @@ Imposm is released as open source under the Apache License 2.0. See LICENSE.
 All dependencies included as source code are released under a BSD-ish license. See LICENSE.dep.
 
 All dependencies included in binary releases are released under a BSD-ish license except the GEOS package.
-The GEOS package is released as LGPL3 and is linked dynamically. See LICENSE.bin.
+The GEOS package is released as LGPL 2.1 and is linked dynamically. See LICENSE.bin.
 
 
 ### Test ###

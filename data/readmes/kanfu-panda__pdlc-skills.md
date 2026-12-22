@@ -178,6 +178,19 @@ claude plugin marketplace add kanfu-panda/pdlc-skills
 claude plugin install pdlc@pdlc-skills
 ```
 
+### Windows
+
+Claude Code on Windows runs commands through the Git Bash that ships with [Git for Windows](https://git-scm.com/download/win), so that is what pdlc needs — plus `jq`:
+
+```bash
+winget install jqlang.jq     # then reopen Git Bash; without jq, pdlc-advance.sh / pdlc-loop.sh exit with an error and the guard hooks / statusline do nothing
+```
+
+- The repo ships a `.gitattributes` that pins `.sh` / `.json` / `.yml` / `.md` / `.py` to LF, so `core.autocrlf=true` cannot turn the scripts into CRLF (bash would fail on every `\r`).
+- The scripts also cope with a `jq.exe` that prints CRLF (they call it with `-b`), with backslash script paths, and with a Git Bash whose `ln -s` copies instead of linking (the statusline install then writes a small wrapper script).
+- `install.sh --target agents|codex` picks a Python that actually runs (`python3`, then `python`) and warns when `jq` is missing.
+- **Verification status:** these fixes were checked on macOS/Linux by simulating the Windows behaviour (CRLF `jq` shim, backslash paths, a copying `ln`). **Not yet run on a real Windows machine** — please report anything that still breaks.
+
 ### For contributors / template customization
 
 ```bash
@@ -196,7 +209,7 @@ bash install.sh --global   # installs from your local clone
 
 ```bash
 claude plugin list | grep pdlc
-# expected: pdlc@pdlc-skills  Version: 1.7.37 (or newer)  Status: ✔ enabled
+# expected: pdlc@pdlc-skills  Version: 1.7.41 (or newer)  Status: ✔ enabled
 ```
 
 In Claude Code (after restarting the session), type `/` and start typing `pdlc-` — you should see all 39 sub-commands (`/pdlc-feature`, `/pdlc-prd`, `/pdlc-tdd`, ...) in autocomplete.
@@ -272,7 +285,7 @@ Recent Claude Code versions ship their own `/code-review` and `/ship`. They don'
 | | Built-in | PDLC |
 |---|---|---|
 | Review | `/code-review` hunts correctness bugs in a diff, branch or PR | `/pdlc-review` checks the code against the feature's design and tests, runs the project's checks, writes a review record and advances the state machine. Running `/code-review` first is a cheap extra pass |
-| Release | `/ship` commits, pushes, opens the PR and watches it until merged (it never merges) | `/pdlc-ship` collects reviewed features, bumps `VERSION`, writes the CHANGELOG and release notes, and tags after the merge |
+| Release | `/ship` commits, pushes, opens the PR and watches it until merged (it never merges) | `/pdlc-ship` collects reviewed features, bumps the version (`VERSION`, or the one already in `package.json` / `Cargo.toml` / `pom.xml`), writes the CHANGELOG and release notes, and tags after the merge |
 
 A typical order: `/pdlc-review` → `/pdlc-ship` prepares the release commit → `/ship` (or your usual flow) opens and watches the PR → a human merges → `/pdlc-ship` tags.
 
@@ -306,7 +319,7 @@ codex plugin marketplace add kanfu-panda/pdlc-skills && codex plugin add pdlc@pd
 copilot plugin marketplace add kanfu-panda/pdlc-skills && copilot plugin install pdlc@pdlc-skills  # Copilot CLI 1.0.95
 ```
 
-Both install the skills as they are in the repo (all of them, including the 2 Claude Code-only ones), not the projection. What we measured in an isolated home (v1.7.19): both load all 38 skills of that release. On Codex, `honest-checks` passed 2/2, but in `feature-lite` the agent never called the bundled state script and hand-wrote the state file in both rounds (0 calls; the `--target codex` projection called it 8 times in the same scenario). **For Codex, keep using `--target codex`.** Copilot's native install was only checked for loading, not run through the gate (the Copilot pass in the table below is for the `npx skills add` / `--target agents` installs).
+Both install the skills as they are in the repo (all of them, including the 2 Claude Code-only ones), not the projection. What we measured in an isolated home (v1.7.19): both load all 38 skills of that release. On Codex, `honest-checks` passed 2/2, but in `feature-lite` the agent never called the bundled state script and hand-wrote the state file in both rounds (0 calls; the `--target codex` projection called it 8 times in the same scenario). Rerun on v1.7.38 (2 rounds): one round called the script at all four stages and failed only on a missing report line, the other called it 0 times and hand-wrote the state again — still not reliable. **For Codex, keep using `--target codex`.** Copilot's native install was only checked for loading, not run through the gate (the Copilot pass in the table below is for the `npx skills add` / `--target agents` installs).
 
 Skills trigger by description: drive PDLC in natural language (`用 pdlc 写个 PRD：<一句话需求>`, "run the pdlc review stage for F…").
 

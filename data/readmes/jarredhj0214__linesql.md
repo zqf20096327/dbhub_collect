@@ -1,6 +1,6 @@
 # LineSQL
 
-Turn messy production SQL into table and column lineage.
+Parse SQL and trace table and column lineage across nine dialects.
 
 [![Maven](https://github.com/jarredhj0214/linesql/actions/workflows/maven.yml/badge.svg)](https://github.com/jarredhj0214/linesql/actions/workflows/maven.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.jarredhj0214/linesql-all.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/io.github.jarredhj0214/linesql-all)
@@ -10,7 +10,7 @@ Turn messy production SQL into table and column lineage.
 
 LineSQL is a JVM-native, ANTLR4-based SQL lineage parser for real-world data platform SQL.
 
-It parses SQL from engines such as Spark, Hive, Flink, StarRocks, MySQL, Oracle, SQL Server, PostgreSQL, and OceanBase, then returns a unified model for table lineage, column lineage, clause-level column usage, and parser diagnostics.
+LineSQL 2.0 lets you inspect a SQL syntax tree and its diagnostics, analyze lineage from that tree, or run both steps in one call. All three workflows support Spark, Hive, Flink, StarRocks, MySQL, Oracle, SQL Server, PostgreSQL, and OceanBase.
 
 LineSQL is not a SQL execution engine, optimizer, or query planner. It is built for metadata platforms, data catalogs, governance systems, quality platforms, impact analysis, and lineage services that need practical SQL understanding inside JVM applications.
 
@@ -88,7 +88,7 @@ System.out.println(result.getColumnLineage());    // ods.users.id -> ads.user_su
 <dependency>
     <groupId>io.github.jarredhj0214</groupId>
     <artifactId>linesql-all</artifactId>
-    <version>1.4.1</version>
+    <version>2.0.1</version>
 </dependency>
 ```
 
@@ -142,7 +142,7 @@ The core contract is simple:
 
 LineSQL 1.0 is the first stable release line for the public API and lineage result model. Dialect coverage is still expanded case by case, and every user-visible claim is backed by SQL case files and manifest assertions.
 
-Current version: [1.4.1](docs/releases/1.4.1.md)
+Current version: [2.0.1](docs/releases/2.0.1.md)
 
 Java compatibility:
 
@@ -197,7 +197,7 @@ Most applications can depend on `linesql-all`. It brings in the public API and a
 <dependency>
     <groupId>io.github.jarredhj0214</groupId>
     <artifactId>linesql-all</artifactId>
-    <version>1.4.1</version>
+    <version>2.0.1</version>
 </dependency>
 ```
 
@@ -207,17 +207,44 @@ For smaller deployments, use `linesql-core` plus only the dialect modules you ne
 <dependency>
     <groupId>io.github.jarredhj0214</groupId>
     <artifactId>linesql-core</artifactId>
-    <version>1.4.1</version>
+    <version>2.0.1</version>
 </dependency>
 
 <dependency>
     <groupId>io.github.jarredhj0214</groupId>
     <artifactId>linesql-dialect-spark</artifactId>
-    <version>1.4.1</version>
+    <version>2.0.1</version>
 </dependency>
 ```
 
 ## Quick Start
+
+### Parse SQL and analyze lineage separately
+
+Use `parseSyntax` with an explicit dialect to get a syntax tree and diagnostics. Pass the parsed statement to `analyze` when you need table and column lineage. You can reuse the same syntax tree with different `ParseContext` instances. Treat the tree as read-only.
+
+```java
+import io.github.linesql.core.LineSql;
+import io.github.linesql.core.model.LineageResult;
+import io.github.linesql.core.model.ParsedSql;
+import io.github.linesql.core.model.SqlDialect;
+
+ParsedSql parsed = LineSql.parseSyntax(
+    "insert into ads.user_ids (user_id) select id from ods.users",
+    SqlDialect.STARROCKS
+);
+
+if (parsed.isSuccess()) {
+    LineageResult lineage = LineSql.analyze(parsed);
+    System.out.println(lineage.getColumnLineage()); // ods.users.id -> ads.user_ids.user_id
+} else {
+    parsed.getDiagnostics().forEach(diagnostic -> System.err.println(diagnostic.getMessage()));
+}
+```
+
+For scripts, `parseScriptSyntax(script, dialect)` returns the parsed statements. Pass them to `analyzeScript(statements, context)` to analyze them in order, sharing temporary views and other session state.
+
+### Parse and analyze in one call
 
 Automatic dialect detection:
 
@@ -374,7 +401,13 @@ Example JSON:
 
 ## CLI
 
-Build the CLI:
+[Download the LineSQL 2.0.1 CLI JAR](https://github.com/jarredhj0214/linesql/releases/download/v2.0.1/linesql-cli-2.0.1.jar) and run it with Java 8 or later.
+
+```bash
+java -jar linesql-cli-2.0.1.jar --dialect STARROCKS "select id from ods.users"
+```
+
+To build the CLI from source:
 
 ```bash
 ./scripts/mvn-jdk11 -q -pl linesql-cli -am package
@@ -383,14 +416,14 @@ Build the CLI:
 Run with auto detection:
 
 ```bash
-java -jar linesql-cli/target/linesql-cli-1.4.1.jar \
+java -jar linesql-cli/target/linesql-cli-2.0.1.jar \
   "insert overwrite table ads.user_summary select id from ods.users"
 ```
 
 Run with explicit dialect:
 
 ```bash
-java -jar linesql-cli/target/linesql-cli-1.4.1.jar \
+java -jar linesql-cli/target/linesql-cli-2.0.1.jar \
   --dialect HIVE \
   "select id from ods.users"
 ```

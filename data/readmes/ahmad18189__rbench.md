@@ -18,7 +18,7 @@ It is a preview for test machines. Read [Status](#status) before trusting it wit
 ![rbench --help](docs/images/banner.svg)
 
 [Install](#install) · [Start](#five-minute-start) · [Commands](#everyday-commands) ·
-[Differences from Bench](#what-is-different-from-bench) · [Status](#status) ·
+[Differences from Bench](#what-is-different-from-bench) · [Progress](#progress) · [Status](#status) ·
 [Manual](docs/manual.md)
 
 ## Install
@@ -113,6 +113,34 @@ The Bench column comes from reading the Bench 5.31.1 source. Every difference, w
 in [docs/cli-differences.md](docs/cli-differences.md). Colours, banner and tagline can be changed:
 see [Change how it looks](docs/manual.md#change-how-it-looks) in the manual.
 
+## Progress
+
+Updated 2026-12-21, at the end of BOT-03 batch 5b (desk: assignments, notification log,
+comments, tags and likes).
+
+```text
+Milestones to v1   ████████░░░░░░░░░░░░   40%   4 of 10 done (M1, M3, M4, M5)
+G1 gate            ██████████████████░░   91%   21 of 23 requirements passed
+BOT-03 imports     ████████████░░░░░░░░   63%   511 of 805 framework names
+BOT-03 routes      ██████░░░░░░░░░░░░░░   30%   20 of 65 routes the apps call
+```
+
+```mermaid
+flowchart LR
+    M0["M0 Baseline<br/>arm64 only"]:::part --> M1["M1 CLI complete"]:::done --> M2["M2 CLI preview"]:::part
+    M3["M3 Size known"]:::done --> M4["M4 Empty site"]:::done --> M5["M5 One DocType"]:::done
+    M5 --> M6["M6 ERPNext installs<br/>BOT-03 under way"]:::now --> M7["M7 Three apps"]:::todo
+    M7 --> M8["M8 Business use"]:::todo --> M9["M9 First release"]:::todo
+    classDef done fill:#2da44e,stroke:#1a7f37,color:#fff
+    classDef now fill:#d4a72c,stroke:#9a6700,color:#000
+    classDef part fill:#8fd19e,stroke:#2da44e,color:#000
+    classDef todo fill:#eaeef2,stroke:#8c959f,color:#57606a
+```
+
+Green is done, light green partly done, amber in progress, grey not started. The bars count
+names and requirements, not effort: the remaining BOT-03 areas (the rest of core, desk, the
+routes, DuckDB) sit on top of what is built so far.
+
 ## Status
 
 **A preview for test machines. Do not put it near production.** The results below are single
@@ -120,15 +148,14 @@ runs on Linux arm64 in Docker. The ones marked passed were compared with stock B
 with every input and output, and signed off by the project owner; nobody outside the project has
 reviewed them yet.
 
-**The G1 gate** (the first of the SRS's release gates) is not closed. 17 of its 23 requirements
+**The G1 gate** (the first of the SRS's release gates) is not closed. 21 of its 23 requirements
 have passed:
 
 | | Requirements |
 | --- | --- |
-| Passed | CLI-01 to CLI-06 (the command line), ENV-01 to ENV-06 (benches, apps, packages, assets, config), BOT-01, BOT-02, BOT-04, BOT-06 (creating a site, in RFrappe), ARC-02 (package identity) |
-| Recorded, not yet signed off | BOT-05 (site context; patch execution not covered), ARC-01 (core ownership), ARC-04 (re-entry) |
-| Half done | ARC-05 (failure mapping: duplicate insert done, worker crash needs ARC-03) |
-| Needs the new framework's runtime | BOT-03, ARC-03, ARC-06 |
+| Passed | CLI-01 to CLI-06 (the command line), ENV-01 to ENV-06 (benches, apps, packages, assets, config), BOT-01, BOT-02, BOT-04, BOT-06 (creating a site, in RFrappe), ARC-01 to ARC-05 (core ownership, package identity, process model, re-entry, failure mapping) |
+| Recorded, not yet signed off | BOT-05 (site context; patch execution not covered) |
+| Needs the new framework's runtime | BOT-03, ARC-06 |
 
 Each result, with its run record, is in [requirements/g1-results.md](requirements/g1-results.md)
 and [evidence/qa](evidence/qa/README.md).

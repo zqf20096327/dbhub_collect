@@ -26,7 +26,7 @@ Roundcube is webmail bolted onto one mailbox. Thunderbird does not run in a
 browser. Commercial clients want to pull your mail onto their servers. nexmail
 is the third option — and if you can use Outlook, you should feel at home.
 
-> **Version 0.40.3.** It reads, writes, searches, sorts, labels, sends,
+> **Version 0.41.1.** It reads, writes, searches, sorts, labels, sends,
 > schedules, prints, answers for you while you are away, keeps a calendar and
 > your address books in sync with iCloud or Google, invites people to your own
 > appointments, rephrases a draft with an AI service of your choice, connects
@@ -39,6 +39,15 @@ is the third option — and if you can use Outlook, you should feel at home.
 > than 190 that drive a real browser against a real mailbox. It is still young: try
 > it on a mailbox you can afford to have trouble with before you point it at
 > the one that matters.
+
+**New in 0.41.0.** This release is a going-over of the whole app: security fixes
+(sending over port 465 now checks the mail server's certificate), many fixes
+around mail, sending, calendar and contacts, quicker everyday actions, and three
+additions (whole folder trees move in from a ZIP, the provider lookup recognises
+more domains, the storage card says what the database is made of). The first
+start rebuilds the database once; the release notes say what to know before
+updating. A lot changed under the hood, so if something fails or feels slower
+than before, please [open an issue](https://github.com/DerKezorm/nexmail/issues).
 
 The screenshots below show a throwaway instance filled with invented mail.
 Every address in them is under `example.com`, `example.org` or
@@ -281,7 +290,11 @@ operator's service may lie in your own network; an account's own access reaches
 a computer there only when the operator lists it (one already in use before 0.35
 is listed by itself), never a link-local or cloud metadata address, and no
 redirect is followed. Limits per person and minute, per person and day and for
-the whole server keep the bill in check. A
+the whole server keep the bill in check, and each account may make at most
+`NEXMAIL_KI_JE_STUNDE` AI requests an hour (default 120). Calls to services
+outside nexmail on a person's behalf (testing or saving a webhook, nextasks or nextime,
+one-click unsubscribe) have their own hourly limit, `NEXMAIL_FREMDAUFRUFE_JE_STUNDE`
+(default 60). A
 service in your own network is asked not to think (`reasoning_effort: "none"`),
 so a thinking model such as Qwen3 or DeepSeek-R1 does not spend a short answer
 on its thoughts; a server that does not know the field is asked once more
@@ -332,6 +345,15 @@ own archive, and undo brings them all back.
 `mbox` or as a ZIP of `.eml` files. What is already there is skipped by
 `Message-ID`, so an interrupted import can simply be repeated. Read and
 flagged state travels both ways.
+
+Whole folder trees come in as a ZIP: a zipped Thunderbird profile folder
+(`Inbox`, `Inbox.sbd/…`), `Name.mbox` files in folders, or an Apple Mail export
+(`Name.mbox/mbox`). The tree is created below the folder you import into;
+missing folders are made, existing ones of the same name are used, and a second
+run creates nothing twice. The archive is never unpacked to disk. It may hold up
+to 2,000 entries, 500 folders and 10 levels, at most 4 GB unpacked, and one run
+appends at most 20,000 messages (run it again to continue). Encrypted archives
+and archives whose entries grow suspiciously when unpacked are refused.
 
 **HTML mail, defused.** Server-side sanitising with an allow-list, images
 unhooked until you ask for them, and an iframe sandbox without scripts. The same
@@ -403,6 +425,56 @@ It prints a link that sets a new password, once, valid for a day.
 The full compose file with every option and the reasoning behind each one is
 [`docker-compose.yml`](docker-compose.yml) in this repository.
 
+### Environment
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PUID`, `PGID` | `1000` | Who owns the files in the data directory; the container fixes the permissions at start |
+| `NEXMAIL_DATA_DIR` | `/data` in the container | Database, attachments, logs, backups. A local disk, never a network share |
+| `NEXMAIL_SECRET_KEY` | `secret.key`, made at the first start | The key that encrypts the stored mailbox passwords. Set here, it lives outside the data directory, and you back it up yourself |
+| `NEXMAIL_SETUP_TOKEN` | made at every start while there is no account | The code the first account needs, at least 16 characters |
+| `NEXMAIL_ZWEI_FAKTOR_AUS`, `NEXMAIL_SECOND_FACTOR_OFF` | none | Emergency only: `true` asks nobody for a second factor until it is removed. The log warns at every start while it is set. Either name is enough |
+| `NEXMAIL_SITZUNG_TAGE` | `30` | A sign-in lasts this many days without use |
+| `NEXMAIL_ZWEI_FAKTOR_MINUTEN` | `5` | Minutes between the password and the code of the second factor; after that the sign-in starts over |
+| `NEXMAIL_TAKT_SEKUNDEN` | `120` | How often nexmail checks for new mail by itself, in seconds. `0` turns it off (mail then comes on click); less than 30 counts as 30 |
+| `NEXMAIL_KI_JE_STUNDE` | `120` | AI requests per account and hour, each kind counted on its own; at least 1 |
+| `NEXMAIL_FREMDAUFRUFE_JE_STUNDE` | `60` | Calls to other services per account and hour (testing or saving a webhook, connecting nextasks or nextime, one-click unsubscribe), each kind counted on its own; at least 1 |
+| `NEXMAIL_IMAP_WARM_SEKUNDEN` | `60` | Seconds a mailbox keeps its one connection signed in after your last action, at most 600 since it was made; `0` signs in and out for every action. Background sync never extends it |
+| `NEXMAIL_KENNUNGEN_UMBAUEN` | none | `true` for one start rebuilds the tables for unique ids even where a start left them out (see *Updating from 0.40 or earlier*); remove it afterwards |
+| `NEXMAIL_ZEITZONE` | the browser's zone | Display time zone, such as `Europe/Berlin`. The setting in the interface wins when set |
+| `NEXMAIL_LOG_STUFE` | stored setting | `leise`, `normal`, `ausfuehrlich` or `alles`. Overrides the setting in the interface, which can then not be changed there |
+| `NEXMAIL_URL_BASE` | none | Sub path behind a reverse proxy, such as `/nexmail` (see *Behind a reverse proxy*) |
+| `NEXMAIL_COOKIE_SECURE` | `auto` | `auto`, `on` or `off` (see *Behind a reverse proxy*) |
+| `NEXMAIL_CLIENT_IP` | none | Where the client address comes from: empty, `direct`, `proxy` or `proxy:2` (see *Behind a reverse proxy*) |
+| `NEXMAIL_PUSH_RELAY` | `https://push.nexapps.dev` | Where notifications for the iPhone app go, encrypted for the device. Empty: nothing goes out |
+| `NEXMAIL_UPDATE_URL` | GitHub's latest release | Where nexmail asks whether a newer version is out, only when the operator allowed it on the About page |
+| `NEXMAIL_CORS_ORIGINS` | `[]` in the image | Other origins whose pages may call the API with the sign-in cookie, as a JSON list. `[]` allows none; run from source, the default is the development server (`["http://localhost:5175", "http://127.0.0.1:5175"]`) |
+| `NEXMAIL_PORT` | `8000` | The port nexmail listens on inside the container |
+
+### Updating from 0.40 or earlier
+
+The first start after this update rebuilds the database once, so that a new
+message, folder or contact never gets the id of a deleted one. Every row,
+index and the search index stay as they are. An automatic backup is taken
+first, and nothing is rebuilt without it; a restore point of your own before
+the update is still a good idea. How long it takes depends on the size and the
+disk: about 5 seconds for 50,000 messages, about a minute for 500,000 on a fast
+disk and about eight minutes on one that writes 20 MB/s. It needs free space of
+about three times the database for the backup, the copy and SQLite's journal;
+afterwards the file stays about the size of the message table larger, space
+nexmail reuses for new mail.
+
+A start gives the rebuild at most five minutes. The small tables are always
+rebuilt; a large one that would not fit, such as the messages of a big
+mailbox on a slow disk, waits, and so does everything that would not fit in the
+free space. nexmail starts normally and names each table left out in its log,
+once per start, without timing it again. To rebuild it, set
+`NEXMAIL_KENNUNGEN_UMBAUEN=true` for one start, give that start the time (past
+ten minutes Docker shows it as unhealthy until it is done, so pause anything
+that restarts unhealthy containers), and remove the variable again. The same
+goes for a table whose rebuild failed or was interrupted twice: nexmail never
+fails to start over it and leaves it to the variable or the next version.
+
 ### Your mailbox credentials
 
 nexmail asks for them **in its own interface and nowhere else**. You add
@@ -416,6 +488,20 @@ normal Apple password is refused, and iCloud reports that with the same message
 it uses for a typo. nexmail says so in the connection test, so you do not spend
 ten minutes doubting your password.
 
+nexmail checks the certificate of every mail server, for IMAP and for SMTP on
+both ports 587 and 465. If your own server uses a certificate from your own
+certificate authority, mount a file into the container that holds it together
+with the usual authorities (such as a copy of `/etc/ssl/certs/ca-certificates.crt`
+with yours appended) and point `SSL_CERT_FILE` at that file.
+
+**One connection per mailbox, kept warm while you work.** After a click that
+talks to your mail server (open, move, delete, mark), nexmail keeps that one
+connection signed in for `NEXMAIL_IMAP_WARM_SEKUNDEN` (default 60), so the next
+click skips connecting and signing in again. The background sync uses such a
+connection when it finds one but never extends it; a minute after your last
+action it is signed out, and at rest nexmail keeps no connection open. Set it
+to `0` to sign in and out for every action, as earlier versions did.
+
 ### What to back up
 
 Everything is under `/data`:
@@ -428,11 +514,18 @@ Everything is under `/data`:
 
 > ⚠️ **`secret.key` and the database belong together.** Without the key the
 > database is unreadable. With both, whoever holds them holds your mailboxes.
+>
+> If `nexmail.db` is from an earlier start and `secret.key` is missing or empty
+> (and `NEXMAIL_SECRET_KEY` is not set), nexmail does not start and writes no
+> new key, because a new one cannot open the stored passwords. The log names the
+> path: put `secret.key` from your backup back there, next to `nexmail.db`, or
+> set `NEXMAIL_SECRET_KEY` to its content, then start nexmail again.
 
 ### Backup and restore
 
 Under *Settings › Server › Storage and backups*. At the top you see how much
-space nexmail takes; below is one list of backups.
+space nexmail takes (the database with its search index and stored message
+texts, attachments, backups); below is one list of backups.
 
 **Backups in the list** are complete copies next to the database: on a schedule
 (every night, week or month at a time you pick), by hand whenever you want, before
@@ -865,10 +958,32 @@ worthless.
 **One question goes out by itself: whether a newer version is out.** Once a day,
 when an operator opens *Settings › About nexmail*, nexmail asks GitHub for the
 newest release, without names, contents, settings or its own version, and never
-through a proxy from the environment. The setup asks once whether to do this;
-the operator switches it on the About page, where *Check now* works either way.
-Members see their version and nothing of the check. `NEXMAIL_UPDATE_URL` points
+through a proxy from the environment. While the check is on, the same question
+also goes out in the background, at most once a day (an hour later again after
+a failed one), but only as long as a paired device of an operator has asked to
+hear about new versions; such a device is told once per version. The setup
+asks once whether to do this; the operator switches it on the About page, where
+*Check now* works either way. Members see their version and nothing of the check. `NEXMAIL_UPDATE_URL` points
 the question elsewhere.
+
+**And one goes out when you type a mail address.** To fill in the server
+settings of a mailbox, nexmail's server looks them up the way Thunderbird does,
+in this order and stopping at the first answer: `autoconfig.<domain>` and
+`<domain>/.well-known/autoconfig/`, both asked with the **whole mail address**
+(`?emailaddress=`), then Mozilla's directory at `autoconfig.thunderbird.net`
+with the domain alone. If none of the three knows the domain, nexmail asks the
+system's DNS resolver for its MX and Mozilla's directory once more, with the
+domain of that mail server and without the address. No password goes with it.
+An operator's lookup also reaches addresses on the local network; other members' lookups do so only once
+the operator allows the local network under *Settings › Server › General ›
+Features for every account* (the same switch as for calendar servers), and
+until then a domain there looks like one without settings. Such a domain or an
+IP address is never sent to Mozilla nor asked for its MX. It runs half a second after a
+complete address stands in the form for a new mailbox, and when you edit a
+mailbox only once you change its address; testing the connection and saving
+ask nothing more. Where nothing answers, a small built-in table (iCloud, Gmail,
+GMX, WEB.DE, mailbox.org) or your own entries fill the fields. There is no
+switch for the lookup.
 
 ## Development
 

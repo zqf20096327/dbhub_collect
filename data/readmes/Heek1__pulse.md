@@ -112,6 +112,13 @@ The body, the other headers and a Node.js version are in the
   shows as JSON Lines, with or without prompts and outputs, and the audit log
   records who took it. Owners can **Replay** a model call on another model or
   with an edited prompt, using the project's own provider key.
+- **Sessions** puts the traces of one chat back together: how many there were,
+  how long the chat took, what it cost and whether any of them failed. A
+  session opens as a conversation, with what was asked and answered in each
+  trace. Give the traces of a conversation the same `session_ref`
+  (`sessionRef` in TypeScript, `SessionRef` in .NET); traces sent over OTLP are
+  grouped by their `session.id`.
+  [Try it in the demo](https://heek1.github.io/pulse/projects/demo/sessions/).
 - **Models** shows what each model costs, how fast it answers (median and p95)
   and how often it fails, over the last hour, day, week or month.
 - **Prompts** sets the versions of a prompt template side by side: calls,
@@ -226,7 +233,7 @@ Pulse ([how](docs/OBSERVING-PULSE.md)).
 The design is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), and the
 reasoning behind each choice is in [`docs/decisions/`](docs/decisions/). The
 [docs site](https://heek1.github.io/pulse/docs/) has both, with the SDK and
-API references, built from these same files.
+API references, built from these same files; press `/` there to search them.
 
 ```
 src/        .NET services: Pulse.Api, Pulse.Worker, Pulse.Core, Pulse.Data
@@ -282,8 +289,9 @@ status. To report a vulnerability, see [`SECURITY.md`](SECURITY.md).
   itself with OpenTelemetry (done), Replay (done), and a published
   [load test](docs/LOAD-TEST.md) (done).
 - **After 1.0:** Evals with rules and model judges, the .NET SDK (on NuGet once
-  the maintainer's account is set up), a docs site built from this repository,
-  and prompt versions compared side by side.
+  the maintainer's account is set up), a docs site built from this repository
+  and searched in the browser, prompt versions compared side by side, and
+  sessions read as conversations.
 
 ## Contributing
 

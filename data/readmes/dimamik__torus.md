@@ -38,6 +38,8 @@ Post
 
 See [`full_text/5`](https://hexdocs.pm/torus/Torus.html#full_text/5) for more details.
 
+Search terms and runtime options can be passed as plain values or pinned with `^`, as in any Ecto query: `Torus.full_text([p], [p.title], term)` and `Torus.full_text([p], [p.title], ^term)` do the same.
+
 ## 7 types of search:
 
 1. **Pattern matching**: Searches for a specific pattern in a string.
@@ -46,6 +48,7 @@ See [`full_text/5`](https://hexdocs.pm/torus/Torus.html#full_text/5) for more de
    iex> insert_posts!(["Wand", "Magic wand", "Owl"])
    ...> Post
    ...> |> Torus.similar_to([p], [p.title], "(Wan|Ow)%")
+   ...> |> order_by(:id)
    ...> |> select([p], p.title)
    ...> |> Repo.all()
    ["Wand", "Owl"]

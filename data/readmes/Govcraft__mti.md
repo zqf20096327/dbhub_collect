@@ -1,238 +1,163 @@
-# TypeID for Rust: Human-Readable, Type-Safe, Globally Unique Identifiers
+# TypeID for Rust
 
 [![Crates.io](https://img.shields.io/crates/v/mti.svg)](https://crates.io/crates/mti)
 [![Documentation](https://docs.rs/mti/badge.svg)](https://docs.rs/mti)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blue.svg)](https://github.com/Govcraft/mti#license)
 
-Transform opaque UUIDs like `f47ac10b-58cc-4372-a567-0e02b2c3d479` into readable identifiers like `user_01h455vb4pex5vsknk084sn02q` that indicate type and remain globally unique.
+A TypeID such as `user_01h455vb4pex5vsknk084sn02q` combines an optional
+prefix with a UUID encoded in 26 lowercase base32 characters. The prefix
+tells you what the ID refers to. You can recover all 128 UUID bits from the
+suffix.
 
-## Overview
+**Version 2.0.0** brings `no_std` support to all three crates. The default
+build still uses `std`. The [migration guide](docs/v2/README.md) covers
+feature selection, changes from 1.x and generating IDs on bare metal.
 
-UUIDs provide global uniqueness but obscure entity types. Debugging production issues requires determining whether `f47ac10b-58cc-4372-a567-0e02b2c3d479` represents a user, order, or payment, impossible without database queries or code searches. TypeIDs solve this by prefixing UUIDs with human-readable type information, transforming opaque identifiers into self-documenting ones like `user_01h455vb4pex5vsknk084sn02q` while maintaining global uniqueness and adding time-sortability through UUIDv7.
+| Crate | Use it to | API |
+| --- | --- | --- |
+| [`mti`](crates/mti) | Create, parse and compare complete TypeIDs | [docs.rs](https://docs.rs/mti) |
+| [`typeid_prefix`](crates/typeid-prefix) | Validate or sanitize entity names | [docs.rs](https://docs.rs/typeid_prefix) |
+| [`typeid_suffix`](crates/typeid-suffix) | Generate UUIDs and convert them to and from TypeID suffixes | [docs.rs](https://docs.rs/typeid_suffix) |
 
-This workspace provides three complementary Rust crates for working with TypeIDs:
+## Quick start
 
-- **Start in two lines of code** with the high-level `mti` crate
-- **Production-ready**: implements [TypeID Specification v0.3.0](https://github.com/jetify-com/typeid), zero unsafe code, extensively tested
-- **Time-sortable with UUIDv7**: Select `V7` explicitly for chronological ordering by timestamp
-- **Modular architecture**: use the full API or just prefix validation or suffix encoding
-
-## Crates
-
-| Crate | Version | Purpose | Use When |
-|-------|---------|---------|----------|
-| [mti](crates/mti) | [![Crates.io](https://img.shields.io/crates/v/mti.svg)](https://crates.io/crates/mti) | High-level TypeID API with ergonomic creation, parsing, and manipulation | You need complete TypeID functionality (most developers start here) |
-| [typeid-prefix](crates/typeid-prefix) | [![Crates.io](https://img.shields.io/crates/v/typeid_prefix.svg)](https://crates.io/crates/typeid_prefix) | Validation and sanitization of TypeID prefixes | You need standalone prefix validation or custom TypeID implementations |
-| [typeid-suffix](crates/typeid-suffix) | [![Crates.io](https://img.shields.io/crates/v/typeid_suffix.svg)](https://crates.io/crates/typeid_suffix) | Base32 encoding/decoding of UUID suffixes (26 URL-safe characters) | You need standalone suffix handling or custom encoding schemes |
-
-## Quick Start
-
-Add the main crate to your project:
+Most applications need only `mti`. Its prelude re-exports both component APIs.
 
 ```toml
 [dependencies]
-mti = "1.1"
+mti = "2"
 ```
-
-Create and parse TypeIDs:
 
 ```rust
 use mti::prelude::*;
 
-// Choose UUIDv7 explicitly for time-sortable IDs
-let user_id = "user".create_type_id::<V7>();
-println!("{}", user_id); // user_01h455vb4pex5vsknk084sn02q
+let id = "user".create_type_id::<V7>();
+let parsed: MagicTypeId = id.as_str().parse().unwrap();
 
-// Parse existing TypeIDs
-let order_id = MagicTypeId::from_str("order_01h455vb4pex5vsknk084sn02q")?;
-assert_eq!(order_id.prefix().as_str(), "order");
-
-# Ok::<(), Box<dyn std::error::Error>>(())
+assert_eq!(parsed, id);
+assert_eq!(parsed.prefix().as_str(), "user");
+let uuid = parsed.suffix().to_uuid();
+assert_eq!(parsed.suffix(), &TypeIdSuffix::from(uuid));
 ```
 
-## Why TypeIDs
-
-TypeIDs address four common problems with traditional UUID-based identifiers:
-
-**Debuggability**: Raw UUIDs provide no context. In a production log showing `Failed to process f47ac10b-58cc-4372-a567-0e02b2c3d479`, you cannot determine the entity type without querying databases or searching code. TypeIDs make this immediate: `Failed to process user_01h455vb4pex5vsknk084sn02q` shows a user identifier at a glance.
-
-**Type Safety**: Accepting all identifiers as raw UUIDs or strings allows passing a `product_id` where a `user_id` is expected. These errors surface only at runtime. TypeIDs embed type information in the identifier, enabling runtime validation of prefix correctness. Combined with Rust newtypes wrapping `MagicTypeId`, you can prevent mixing different ID types (like `UserId` vs `OrderId`) at compile time.
-
-**Sortability**: Traditional UUIDv4 identifiers are random, causing poor database index locality and making chronological ordering impossible without separate timestamp columns. UUIDv7 encodes creation time in the first 48 bits. Choosing `V7` groups IDs by timestamp when sorted, which can improve index locality. This does not guarantee insertion order across machines with different clocks.
-
-**Consistency**: Without a standard, teams invent ad-hoc schemes: prefixed strings, composite keys, or UUID columns with separate type fields. TypeIDs provide a specification-backed format that works across services, languages, and systems. The format `prefix_suffix` is simple, unambiguous, and increasingly adopted.
-
-## Architecture
-
-The three crates compose cleanly:
-
-```text
-┌─────────────────────────────────────────────┐
-│             mti (High-Level API)            │
-│  ┌───────────────────────────────────────┐  │
-│  │         MagicTypeId                   │  │
-│  │  - create_type_id::<V7>()             │  │
-│  │  - parse from strings                 │  │
-│  │  - string-like operations             │  │
-│  └────────────┬──────────────┬───────────┘  │
-└───────────────┼──────────────┼──────────────┘
-                │              │
-      ┌─────────▼────┐    ┌────▼─────────┐
-      │ typeid-prefix│    │ typeid-suffix│
-      ├──────────────┤    ├──────────────┤
-      │ TypeIdPrefix │    │ TypeIdSuffix │
-      │              │    │              │
-      │ • Validates  │    │ • Base32     │
-      │   prefixes   │    │   encoding   │
-      │ • Sanitizes  │    │ • UUID       │
-      │   input      │    │   versions   │
-      │ • Max 63     │    │ • 26 chars   │
-      │   chars      │    │   (128 bits) │
-      └──────────────┘    └──────────────┘
-```
-
-This separation allows using `typeid-prefix` for input validation without UUID generation, or `typeid-suffix` for base32 encoding in non-TypeID contexts. Most developers need only `mti`.
-
-## Key Features
-
-**Specification Compliance**: Implements TypeID v0.3.0 from Jetify, ensuring format compatibility with other TypeID implementations across languages and platforms, your Rust services can exchange TypeIDs with TypeScript, Go, or Python services.
-
-**UUID Version Support**: Handles UUIDv1, v3, v4, v5, v6, v7, and Nil. Select the version explicitly with `create_type_id::<V7>()` or `create_type_id::<V4>()`. Use v5 for deterministic IDs (same input always produces same ID) and v4 for simple random identifiers. Built-in `NamespaceId` with RFC 4122 constants (DNS, URL, OID, X500) makes creating deterministic IDs ergonomic, no need to add `uuid` as a direct dependency.
-
-**Zero Unsafe Code**: All three crates inherit the workspace `unsafe_code = "deny"` lint. This applies to these crates, not to their dependencies.
-
-**Optional Serde Support**: Enable the `serde` feature to serialize and deserialize TypeIDs as JSON, YAML, TOML, or any format Serde supports. TypeIDs serialize as their string representation for human-readable output.
-
-**Optional Tracing**: Enable the `instrument` feature to emit trace events for creation, parsing, and validation, making production debugging easier when you need to understand ID generation patterns.
-
-**Comprehensive Testing**: The workspace includes unit tests, property-based tests with `proptest`, specification test vectors, and fuzz targets for prefix and suffix handling. The test suites verify prefix rules, suffix encoding, roundtrip conversions, and edge cases.
-
-## Usage Examples
-
-### Creating TypeIDs with Different UUID Versions
+Use `try_create_type_id` to reject an invalid prefix. The infallible
+`create_type_id` sanitizes the input and can produce a prefixless ID.
+Parse a complete ID as `MagicTypeId` to validate both parts together.
 
 ```rust
 use mti::prelude::*;
 
-// UUIDv7 (time-sortable, recommended for most use cases)
-let product_id = "product".create_type_id::<V7>(); // Choose v7 explicitly
-println!("{}", product_id); // product_01h455vb4pex5vsknk084sn02q
-
-// UUIDv4 (random, no timestamp - use when creation time shouldn't be inferable)
-let session_id = "session".create_type_id::<V4>();
-
-// UUIDv5 (deterministic - same namespace+name always produces same ID)
-// Use for content-addressable storage or idempotent operations
-let domain_id = "domain".create_type_id_v5(NamespaceId::DNS, b"example.com");
-println!("{}", domain_id); // Always the same for this namespace+name
-
-// Well-known namespaces: DNS, URL, OID, X500 (RFC 4122)
-let url_id = "page".create_type_id_v5(NamespaceId::URL, b"https://example.com/about");
-
-// Custom namespace from UUID string
-let custom_ns = NamespaceId::from_str("6ba7b810-9dad-11d1-80b4-00c04fd430c8")?;
-let resource_id = "resource".create_type_id_v5(custom_ns, b"unique_resource_name");
-
-# Ok::<(), Box<dyn std::error::Error>>(())
+assert!("User Name".try_create_type_id::<V7>().is_err());
+let id = "User Name".create_type_id::<V7>();
+assert_eq!(id.prefix().as_str(), "username");
+assert!("user_invalid".parse::<MagicTypeId>().is_err());
 ```
 
-### Parsing and Extracting Components
+## Using `no_std`
+
+All three crates enable `std` by default. To run without a heap, clock or
+operating system, disable default features on every direct dependency.
+
+```toml
+[dependencies]
+mti = { version = "2", default-features = false }
+```
 
 ```rust
 use mti::prelude::*;
 
-let id_str = "order_01h455vb4pex5vsknk084sn02q";
-let order_id = MagicTypeId::from_str(id_str)?;
-
-assert_eq!(order_id.prefix().as_str(), "order");
-assert_eq!(order_id.suffix().as_ref(), "01h455vb4pex5vsknk084sn02q");
-
-// Extract the underlying UUID
-let uuid = order_id.uuid()?;
-println!("UUID: {}", uuid);
-
-# Ok::<(), Box<dyn std::error::Error>>(())
+// Fixed inputs keep the example reproducible. Supply fresh values in production.
+let suffix = TypeIdSuffix::try_new_v7(1_645_557_742_000, &[0x42; 10]).unwrap();
+let id = "device".try_create_type_id_with_suffix::<V7>(suffix).unwrap();
+let parsed: MagicTypeId = id.as_str().parse().unwrap();
+assert_eq!(parsed, id);
+assert_eq!(parsed.prefix().as_str(), "device");
 ```
 
-### Building Type Safety with Newtypes
+| Configuration | Available APIs |
+| --- | --- |
+| No default features | Parsing, validation, sanitization, borrowed text, formatting, UUID conversion, Nil, V3, V5 and caller-supplied V1, V4, V6 and V7 |
+| `alloc` | Adds owned strings, including `prefix_str()`, `suffix_str()` and `uuid_str()` |
+| `std` (default) | Includes `alloc` and automatic V1, V4, V6 and V7 generation, including V7 defaults |
+| `serde` | Adds validated string serialization and deserialization in any configuration |
+| `instrument` | Enables `alloc` and tracing on targets with pointer-width atomics |
 
-Wrap `MagicTypeId` in domain-specific types to prevent mixing different ID types at compile time:
+Without `alloc`, each ID stores its prefix, suffix and up to 90 bytes of
+encoded text inline. Use `id.as_str()`, `id.prefix().as_str()` and
+`id.suffix().as_str()` for borrowed access. A Serde format can have its own
+allocator requirements. Cargo combines features across dependencies, so
+check your target with `cargo tree -e features` if another crate enables `std`.
+
+For V4, supply 16 fresh random bytes. For V7, supply a 48-bit Unix timestamp
+in milliseconds and ten bytes of entropy or managed sequence data. The caller
+controls uniqueness and ordering within each millisecond. For V1 and V6, supply
+60-bit Gregorian ticks, a 14-bit clock sequence and a six-byte node ID.
+Out-of-range fields return `GenerationError`.
+
+## Migrating from 1.x
+
+Update direct dependencies on `mti`, `typeid_prefix` and `typeid_suffix` together
+to version 2 so they share the same types. The TypeID text and Serde string
+formats are unchanged. Applications that previously disabled default features
+can enable `std` to retain the full API. The `typeid_prefix` fuzzing feature
+`arbitrary` also enables `std`.
+
+- `MagicTypeId::default()` now exposes the generated V7 suffix as its text.
+- `TypeIdSuffix` hashes like its borrowed `str` for consistent map lookups.
+- Implementors of `MagicTypeIdExt` should drop the `Default` bound on the two
+  methods that take an existing suffix. Calls with a supplied suffix are unchanged.
+- Match `DecodeError::InvalidNamespace(_)` across configurations. Its payload is
+  the original input with `alloc` and the UUID parser error without it.
+
+See the [v2.0.0 release and migration guide](docs/v2/README.md) for feature
+combinations, input limits and a checklist for upgrading downstream crates.
+
+## Converting an existing UUID
+
+If your database stores UUIDs, you can expose prefixed TypeIDs in a public
+API and recover the original keys when handling requests.
 
 ```rust
 use mti::prelude::*;
-use std::{error::Error, fmt};
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-struct UserId(MagicTypeId);
+let key: Uuid = "01890a5d-ac96-774b-bcce-b302099a8057".parse().unwrap();
+let id = MagicTypeId::new("user".try_create_prefix().unwrap(), TypeIdSuffix::from(key));
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-enum UserIdError {
-    InvalidTypeId(MagicTypeIdError),
-    UnexpectedPrefix { actual: String },
-}
-
-impl fmt::Display for UserIdError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            Self::InvalidTypeId(error) => write!(f, "Invalid TypeID: {error}"),
-            Self::UnexpectedPrefix { actual } => {
-                write!(f, "Expected '{}' prefix, got '{actual}'", UserId::PREFIX)
-            }
-        }
-    }
-}
-
-impl Error for UserIdError {
-    fn source(&self) -> Option<&(dyn Error + 'static)> {
-        match self {
-            Self::InvalidTypeId(error) => Some(error),
-            Self::UnexpectedPrefix { .. } => None,
-        }
-    }
-}
-
-impl UserId {
-    const PREFIX: &str = "user";
-
-    fn new() -> Self {
-        Self(Self::PREFIX.create_type_id::<V7>())
-    }
-
-    fn parse(s: &str) -> Result<Self, UserIdError> {
-        let id = MagicTypeId::from_str(s).map_err(UserIdError::InvalidTypeId)?;
-        if id.prefix().as_str() != Self::PREFIX {
-            return Err(UserIdError::UnexpectedPrefix {
-                actual: id.prefix().as_str().to_owned(),
-            });
-        }
-        Ok(Self(id))
-    }
-}
-
-let user_id = UserId::new();
-assert_eq!(UserId::parse(user_id.0.as_str()).unwrap(), user_id);
-assert!(matches!(
-    UserId::parse("order_01h455vb4pex5vsknk084sn02q"),
-    Err(UserIdError::UnexpectedPrefix { actual }) if actual == "order"
-));
-assert!(matches!(
-    UserId::parse("01h455vb4pex5vsknk084sn02q"),
-    Err(UserIdError::UnexpectedPrefix { actual }) if actual.is_empty()
-));
-assert!(matches!(
-    UserId::parse("user_invalid"),
-    Err(UserIdError::InvalidTypeId(_))
-));
-
-# Ok::<(), Box<dyn std::error::Error>>(())
+assert_eq!(id.as_str(), "user_01h455vb4pex5vsknk084sn02q");
+assert_eq!(id.suffix().to_uuid(), key);
 ```
 
-`MagicTypeIdError` describes format errors. A valid `order` prefix is an
-application-level mismatch for `UserId`, so the wrapper uses its own error type.
-Keep the wrapped field private and validate every construction path, including
-any custom deserializer you add.
+## Choosing a UUID
 
-Different wrapper types also prevent accidental mixing at compile time:
+V7 sorts by Unix millisecond. Use V4 for a random UUID or V3 and V5 for a
+repeatable ID based on a namespace and a name. Choose your own namespace by
+parsing a UUID as `NamespaceId`.
+
+```rust
+use mti::prelude::*;
+
+let event = "event".create_type_id::<V7>();
+let session = "session".create_type_id::<V4>();
+let domain = "domain".create_type_id_v5(NamespaceId::DNS, b"example.org");
+let namespace: NamespaceId = "47c1fd74-0693-4f03-8d63-18bdb055efaf".parse().unwrap();
+let customer = "customer".create_type_id_v5(namespace, b"1234");
+
+assert_eq!(event.suffix().to_uuid().get_version(), Some(Version::SortRand));
+assert_eq!(session.suffix().to_uuid().get_version(), Some(Version::Random));
+assert_eq!(domain, "domain".create_type_id_v5(NamespaceId::DNS, b"example.org"));
+assert_ne!(domain.suffix(), customer.suffix());
+```
+
+`MagicTypeId` sorts by the full suffix, then by prefix on a tie. Sorting
+the text of prefixed IDs compares prefixes first. Within one millisecond,
+the remaining V7 bits determine the suffix order.
+
+## Keeping IDs distinct
+
+Wrap `MagicTypeId` in a separate Rust type per entity
+to let the compiler catch a mix-up. Check the expected prefix when parsing
+an external ID. The [`mti` README](crates/mti/README.md#keeping-ids-distinct)
+shows how to distinguish malformed IDs from valid IDs for another entity.
 
 ```compile_fail,E0308
 use mti::prelude::*;
@@ -242,90 +167,83 @@ struct OrderId(MagicTypeId);
 
 fn process_user(id: UserId) {}
 
-let order = OrderId("order".create_type_id::<V7>());
+let order = OrderId("order".create_type_id::<Nil>());
 process_user(order); // Expected UserId, found OrderId.
 ```
 
-## When to Use Each Crate
-
-| Scenario | Use Crate | Reason |
-|----------|-----------|---------|
-| Building application with TypeID identifiers | `mti` | Complete API handles all common operations |
-| Validating user input for prefix-only fields | `typeid-prefix` | Lightweight validation without UUID dependencies |
-| Custom identifier format using base32 encoding | `typeid-suffix` | Reuse encoding logic in different contexts |
-| Implementing custom TypeID variant | `typeid-prefix` + `typeid-suffix` | Build on validated components with custom logic |
-| Adding TypeIDs to existing UUID-based system | `mti` | Drop-in replacement with migration path |
-
 ## Development
 
-Build all crates:
+Use stable Rust and [cargo-nextest](https://nexte.st/). Check formatting,
+lint all targets and run the unit, integration, property and documentation
+tests. The workspace README has its own test runner.
 
 ```bash
-cargo build --workspace
-```
-
-Run tests:
-
-```bash
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets --all-features -- -D warnings
 cargo nextest run --workspace --all-features
 cargo test --workspace --doc --all-features
 python3 scripts/check-workspace-readme.py
 ```
 
-Check with clippy:
+Verify the heap-free configuration on the host, then link the standalone
+[downstream binary](tests/no-std) for a bare-metal target. The explicit entry
+point lets the linker check the binary without board-specific startup code.
 
 ```bash
-cargo clippy --workspace --all-targets --all-features -- -D warnings
+cargo nextest run --workspace --no-default-features --features serde
+cargo test --workspace --doc --no-default-features --features serde
+rustup target add thumbv6m-none-eabi
+cargo rustc --manifest-path tests/no-std/Cargo.toml --target thumbv6m-none-eabi --features serde -- -C link-arg=--entry=0 -C link-arg=--fatal-warnings
 ```
 
-Format code:
+### Mutation and fuzz testing
+
+Run each mutation configuration on the same source revision. Cargo Mutants
+also edits code that a particular feature set disables. Review each surviving
+change in a build that enables the affected code. The standard build exercises
+the default string methods, tracing adds overrides, and the heap-free build
+uses inline storage.
 
 ```bash
-cargo fmt --all
+cargo mutants --workspace --test-tool nextest --output target/mutants-default
+cargo mutants --workspace --test-tool nextest --all-features --output target/mutants-all
+cargo mutants --workspace --test-tool nextest --no-default-features --features serde --output target/mutants-core
 ```
 
-## Workspace Structure
+Run the parser fuzz targets on nightly with `cargo-fuzz`. Drop
+`--no-default-features` to exercise the standard library implementations.
 
-```text
-mti/
-├── Cargo.toml              # Workspace configuration
-├── README.md               # This file
-└── crates/
-    ├── mti/                # High-level TypeID API
-    │   ├── Cargo.toml
-    │   ├── README.md
-    │   ├── src/
-    │   └── tests/
-    ├── typeid-prefix/      # Prefix validation and sanitization
-    │   ├── Cargo.toml
-    │   ├── README.md
-    │   ├── src/
-    │   ├── tests/
-    │   └── fuzz/
-    └── typeid-suffix/      # Suffix encoding and decoding
-        ├── Cargo.toml
-        ├── README.md
-        ├── src/
-        ├── tests/
-        └── fuzz/
+```bash
+cargo +nightly fuzz run --fuzz-dir crates/typeid-prefix/fuzz --no-default-features fuzz_typeid_prefix -- -runs=100000
+cargo +nightly fuzz run --fuzz-dir crates/typeid-suffix/fuzz --no-default-features fuzz_target_1 -- -runs=100000
 ```
+
+## Publishing
+
+[The publishing workflow](.github/workflows/publish.yml) publishes one crate
+per tag. Each tag must match the version in that crate's manifest. For version 2.0.0,
+use `typeid_prefix-v2.0.0`, `typeid_suffix-v2.0.0` and
+`mti-v2.0.0`. The component tags can run in parallel.
+The `mti` workflow waits up to 20 minutes for both component versions on
+crates.io. If that times out, finish the component releases and rerun the
+`mti` workflow.
+
+CI and a package dry run must pass before the publish job requests a
+short-lived token through [crates.io Trusted Publishing](https://crates.io/docs/trusted-publishing).
+The three trusted publisher entries use this repository and the file name
+`publish.yml`, with the environment left blank. To verify all packages
+together before tagging, run `cargo publish --workspace --dry-run` from
+a clean checkout.
 
 ## Contributing
 
-Contributions are welcome. This project follows these standards:
-
-- **Conventional Commits**: All commit messages must follow the [Conventional Commits](https://www.conventionalcommits.org/) specification.
-- **No Unsafe Code**: The workspace denies unsafe code. Submit safe implementations.
-- **Linting**: Code must pass `cargo clippy` with no warnings. Fix underlying issues rather than suppressing lints.
-- **Testing**: Add tests for new features. Maintain or improve code coverage.
-- **Documentation**: Public APIs require documentation. Add examples for complex features.
-
-Submit pull requests to the `main` branch. The CI pipeline checks formatting, linting, tests, and documentation builds.
+Send pull requests to `main`. Sign commits and use
+[Conventional Commits](https://www.conventionalcommits.org/). Keep the code safe, fix
+warnings, test new behavior and document public APIs.
 
 ## License
 
-Licensed under either of Apache License, Version 2.0 or MIT license at your option.
+Choose either [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT).
 
-## Acknowledgments
-
-This implementation follows the TypeID Specification v0.3.0 created and maintained by [Jetify](https://www.jetify.com/). The specification defines the format, validation rules, and encoding schemes implemented in these crates.
+These crates implement the [TypeID specification](https://github.com/jetify-com/typeid)
+from [Jetify](https://www.jetify.com/).

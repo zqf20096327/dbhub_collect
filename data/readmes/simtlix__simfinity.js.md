@@ -6,7 +6,7 @@ A Node.js framework that turns GraphQL object types into generated queries, muta
 
 Read the [documentation website](https://simtlix.github.io/simfinity.js/): start with the [quick start](https://simtlix.github.io/simfinity.js/guide/getting-started.html), explore the [guides](https://simtlix.github.io/simfinity.js/guide/schema.html), or consult the [API reference](https://simtlix.github.io/simfinity.js/reference/api.html). The website source is in [`docs/`](docs/).
 
-With [original schema families](https://simtlix.github.io/simfinity.js/guide/schema.html#original-schema-families), trusted server code can add typed virtual outputs after startup. Each revision has its own executable schema and client descriptor while sharing the prepared models. Existing requests can finish on their original schema.
+With [original schema families](https://simtlix.github.io/simfinity.js/guide/schema.html#original-schema-families), trusted server code can add typed virtual outputs after startup. Each revision has its own executable schema and client descriptor while sharing the prepared models. Validated scalars keep their input rules and filters across revisions. Existing requests can finish on their original schema.
 
 For a complete application, run the [Barber examples](examples/barber/README.md): independent MongoDB and PostgreSQL backends with one shared Next.js frontend, synthetic demo data, Docker setup, and a dedicated CI workflow. Both backends consume the released Simfinity packages from npm. Their shared HTTP matrix verifies filters, aggregates, scopes and nested mutations; see the [API test commands and reference-integrity boundary](examples/barber/README.md#validate-changes).
 
@@ -56,12 +56,12 @@ For builds and hosting, see the [website maintainer guide](docs/.vitepress/READM
 - [Query Scope](#-query-scope)
   - [Overview](#overview)
   - [Defining Scope](#defining-scope)
-  - [Scope for Find Operations](#scope-for-find-operations)
-  - [Scope for A
+  - [
 
 [...截断...]
 
-ggregate Operations](#scope-for-aggregate-operations)
+Scope for Find Operations](#scope-for-find-operations)
+  - [Scope for Aggregate Operations](#scope-for-aggregate-operations)
   - [Scope for Get By ID Operations](#scope-for-get-by-id-operations)
   - [Scope Function Parameters](#scope-function-parameters)
 - [Authorization](#-authorization)
@@ -122,8 +122,4 @@ ggregate Operations](#scope-for-aggregate-operations)
 npm install @simtlix/simfinity-js graphql@^16.11.0 mongoose@^9.13.4
 ```
 
-**Prerequisites**: Simfinity.js requires `mongoose` and `graphql` as peer dependencies. Keep them within the ranges above so your application and Simfinity share a single Mongoose and GraphQL instance; npm reports an out-of-range version as a peer conflict. The MCP transports need the optional peer `@modelcontextprotocol/sdk@^1.31.0`, which is not installed automatically, and `graphql-middleware` is not a Simfinity dependency.
-
-## PostgreSQL support
-
-Simfinity releases `@s
+**Prerequisites**: Simfinity.js requires `mongoose` and `graphql` as peer dependencies. Keep them within the ranges above so your application and Simfinity share a single Mongoose and GraphQL instance; npm reports an out-of-range version as a peer conflict. The MCP transports need the optional peer `@modelcontextprotocol/sdk@^1.31.0`, which is not installed automatically, and `graphql-middleware` is not

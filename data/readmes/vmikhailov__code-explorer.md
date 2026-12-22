@@ -109,7 +109,7 @@ CodeExplorer exposes the same 19 tools across the terminal CLI (`ce <command> [-
 | `ce context "<task>"` | `get_task_context` | One-shot task subgraph with focal symbols, call chains, SQL table owners, active gates, and file read plan. |
 | `ce taxonomy` | `get_taxonomy` | Active graph ontology schema, node/edge specs (`--kind`), or index status (`--status`). |
 | `ce map [project]` | `get_architecture_map` | Workspace overview, zoomed C1 to C3 / tier topologies, and Mermaid or C4 export. |
-| `ce clusters` | `get_workspace_clusters` | Leiden topological domain clustering and coarsened workspace subgraphs (`ce slice`). |
+| `ce clusters` | `get_workspace_clusters` | Deterministic role & business-domain clustering and coarsened workspace subgraphs (`ce slice`). |
 | `ce deps [project]` | `get_project_dependencies` | Directed project-to-project and package dependencies (`all`, `runtime`, `build`). |
 | `ce contracts <service>` | `get_service_contracts` | Service ingress/egress contracts, handler coordinates, and cross-service flows. |
 | `ce symbol <name>` / `ce search` | `find_symbol` | Substring AST lookup and hybrid trigram + vector search across symbols, routes, and tables. |
@@ -172,7 +172,15 @@ When legacy violations are removed, re-running `ce gate ratchet --update` tighte
   <img src="https://raw.githubusercontent.com/vmikhailov/code-explorer/main/media/selected_services.png" alt="Focused Sub-Graph and Inspector in VS Code" width="100%" />
 </p>
 
-The VS Code webview renders concentric service orbits, architectural tiers, upstream/downstream **Project Flow** graphs, **Cloud Deployment & Infrastructure Maps** (nested AWS, Google Cloud, Azure, Cloudflare, Kubernetes, Pulumi, Serverless, Reverse Proxies, and Docker Compose zones), **CI/CD Pipeline Maps** (GitHub Actions, GitLab CI, Azure Pipelines, CircleCI, Google Cloud Build, Jenkins, Bitbucket Pipelines, Argo Workflows & ArgoCD), **Mermaid** diagrams (with Dagre and ELK layouts), dependency matrices, and an interactive **Ontology Explorer**. Intermediate pass-through services or message brokers (Kafka, RabbitMQ, SQS, Pub/Sub) can be collapsed while keeping dashed producer-to-consumer links intact. A shared **Contextual Inspector** sidebar adapts automatically to the active view (Architecture, CI/CD & Deployment flows, or Ontology) with direct jumps to source lines, and the gate runner separates `[NEW]` violations from `[TOL]` baselined items.
+The VS Code webview renders concentric service orbits with automatic viewport-aware icon, orbit, and font sizing, architectural tiers, upstream/downstream **Project Flow** graphs, **Cloud Deployment & Infrastructure Maps** (nested AWS, Google Cloud, Azure, Cloudflare, Kubernetes, Pulumi, Serverless, Reverse Proxies, and Docker Compose zones), **CI/CD Pipeline Maps** (GitHub Actions, GitLab CI, Azure Pipelines, CircleCI, Google Cloud Build, Jenkins, Bitbucket Pipelines, Argo Workflows & ArgoCD), **Mermaid** diagrams (with Dagre and ELK layouts), dependency matrices, and an interactive **Ontology Explorer**. Intermediate pass-through services or message brokers (Kafka, RabbitMQ, SQS, Pub/Sub) can be collapsed while keeping dashed producer-to-consumer links intact. A shared **Contextual Inspector** sidebar adapts automatically to the active view (Architecture, CI/CD & Deployment flows, or Ontology) with direct jumps to source lines, and the gate runner separates `[NEW]` violations from `[TOL]` baselined items.
+
+### Business Domain Identification & 3-Mode Clustering
+
+Static heuristics can group projects by technical role, but business boundaries require domain context. CodeExplorer includes an interactive **Identify Domains** studio right inside VS Code:
+
+- **Zero-upload AI domain discovery**: Runs through the AI model you already use in your IDE (Copilot, Antigravity, Claude Code, Codex CLI, or your own OpenAI-compatible / Ollama endpoint) connected to CodeExplorer's local read-only MCP server (`ce mcp`). The model explores the architecture graph without reading source code and proposes a domain breakdown.
+- **Interactive Domain Studio**: Review and refine domains before saving to `.ce/domains.json` — switch between flat **List** and folder **Tree** views, sort by name, path, language, or role, and reorganize modules or entire folders with `Ctrl`/`Shift` multi-select and drag-and-drop.
+- **`Off | By Role | By Domain` clustering**: Switch cleanly on the Architecture Map between flat projects, deterministic role grouping (no naming heuristics), and your committed business domains. In domain view, private databases and topics stay encapsulated inside their owning domain while cross-domain calls, messaging flows, and shared infrastructure remain visible.
 
 ---
 
@@ -192,24 +200,24 @@ Every entity in `.ce/graph.db` belongs to a 5-layer schema (interactive referenc
   </a>
 </p>
 
-Pre-resolved `u16` Tree-sitter CST grammars, SQL/Cypher/HCL/YAML/config parsers, and declarative framework & cloud SDK catalogs extract architectural semantics across **90 registered file parsers and 46 project manifest parsers** organized into 26 modular platform crates (full registry in [`docs/supported-languages.md`](./docs/supported-languages.md) and [code-explorer.app/architectures](https://code-explorer.app/architectures)):
+Pre-resolved `u16` Tree-sitter CST grammars, SQL/Cypher/HCL/YAML/config parsers, and declarative framework & cloud SDK catalogs extract architectural semantics across **91 registered file parsers and 46 project manifest parsers** organized into 26 modular platform crates (full registry in [`docs/supported-languages.md`](./docs/supported-languages.md) and [code-explorer.app/architectures](https://code-explorer.app/architectures)):
 
 | Language | Maturity | Files & Manifests | Representative Frameworks & Semantics |
 | :--- | :--- | :--- | :--- |
-| **C# / .NET** | Stable | `.cs`, `.razor`, `.asmx`, `.asax`, `.tt`, `.csproj`, `.dcproj`, `.shproj`, `.sln`, `.slnx` | ASP.NET Core, Minimal APIs, WebForms/SOAP (`.asmx`/`.asax`), T4, gRPC, HttpClient, EF Core, Dapper, MassTransit, Wolverine, Hangfire, MediatR, AWS/GCP/Azure SDKs |
+| **C# / .NET** | Stable | `.cs`, `.razor`, `.asmx`, `.asax`, `.tt`, `.csproj`, `.sqlproj`, `.proj`, `.dcproj`, `.shproj`, `.sln`, `.slnx` | ASP.NET Core, Minimal APIs, WebForms/SOAP (`.asmx`/`.asax`), T4, gRPC, HttpClient, EF Core, Dapper, MassTransit, Wolverine, Hangfire, MediatR, AWS/GCP/Azure SDKs |
 | **TypeScript / JS** | Stable | `.ts`, `.tsx`, `.js`, `.jsx`, `package.json`, `tsconfig.json`, `wrangler.*`, `deno.json*`, `rush.json` | NestJS (REST, GraphQL, DI, `@Module` cycles), Next.js, Express, Fastify, Hono, tRPC, Prisma, TypeORM, Kysely, BullMQ, Cloudflare/GCP/AWS/Azure SDKs |
 | **Go** | Stable | `.go`, `.gohtml`, `go.mod` | Gin, Fiber, Echo, `net/http`, gRPC, Watermill, Asynq, Kafka-Go, GORM, `sqlx`, `sqlc`, Ent, Go Templates, GCP/AWS/Azure/Cloudflare SDKs |
 | **Java & Groovy** | Stable | `.java`, `.groovy`, `.xhtml`, `.imports`, `.factories`, `pom.xml`, `build.gradle` | Spring Boot/Cloud (+ SPI `AutoConfiguration.imports` & `spring.factories`), Quarkus, Micronaut, JBoss Seam 2, JSF/Facelets, GWT/UiBinder, JPA/Hibernate, Liquibase, MyBatis, jOOQ, Kafka, OpenFeign, GCP/AWS/Azure SDKs |
-| **Kotlin & Android** | Stable | `.kt`, `.kts`, `AndroidManifest.xml` | Spring, Ktor, Exposed, Room, SQLDelight, Coroutines, Retrofit/OkHttp, Hilt/Koin, Jetpack Compose, GCP/AWS/Azure SDKs |
-| **Python** | Stable | `.py`, `.ipynb`, `.j2`, `pyproject.toml`, `requirements.txt`, `environment.yml` | FastAPI, Litestar, Django, Flask, Jinja2, Jupyter notebooks (Python/SQL cells), Conda, SQLAlchemy, Celery, Dramatiq, FastStream, Temporal, GCP/AWS/Azure & AI/Vertex SDKs |
+| **Kotlin & Android** | Stable | `.kt`, `.kts`, `.aidl`, `.sqm`, `AndroidManifest.xml` | Spring, Ktor, Exposed, Room, SQLDelight, Android AIDL IPC, Coroutines, Retrofit/OkHttp, Hilt/Koin, Jetpack Compose, GCP/AWS/Azure SDKs |
+| **Python** | Stable | `.py`, `.ipynb`, `.j2`, `.mako`, `pyproject.toml`, `requirements.txt`, `environment.yml` | FastAPI, Litestar, Django, Flask, Jinja2/Mako, Jupyter notebooks (Python/SQL cells), Conda, SQLAlchemy, Celery, Dramatiq, FastStream, Temporal, GCP/AWS/Azure & AI/Vertex SDKs |
 | **Rust** | Stable | `.rs`, `Cargo.toml` | Axum, Actix Web, Tonic gRPC, Reqwest, SQLx, SeaORM, Diesel, Tokio, GCP/AWS/Azure SDKs |
 | **PHP** | Stable | `.php`, `.blade.php`, `.twig`, `.phtml`, `.inc`, `composer.json` | Symfony, Laravel, Blade/Twig templates, Zend Framework 1 (PSR-0 & PSR-4), Kirby CMS, Doctrine ORM/DBAL, Nette Database, PDO, GCP/AWS/Azure PHP SDKs |
 | **Perl** | Stable | `.pl`, `.pm`, `.t`, `cpanfile`, `Makefile.PL` | Packages, cron/CLI entrypoints, `DBI` SQL & heredoc lineage, `Switch`, `LWP::UserAgent`, `Mail::Sendmail` |
-| **SQL, Cypher & KQL** | Stable | `.sql`, `.pks`, `.pkb`, `.pls`, `.plsql`, `.cypher`, `.kql` & embedded SQL | PostgreSQL/PL/pgSQL, Oracle PL/SQL packages/procedures/triggers, T-SQL, MySQL, SQLite, ClickHouse, BigQuery, OpenCypher (Neo4j/Memgraph), Azure KQL DDL & `READS_FROM` / `WRITES_TO` lineage |
+| **SQL, Cypher & KQL** | Stable | `.sql`, `.psql`, `.pks`, `.pkb`, `.tps`, `.tpb`, `.pls`, `.plsql`, `.sqm`, `.surql`, `.cypher`, `.kql` & embedded SQL | PostgreSQL/PL/pgSQL, Oracle PL/SQL packages/types/procedures/triggers, T-SQL, MySQL, SQLite/SQLDelight, SurrealQL, ClickHouse, BigQuery, OpenCypher (Neo4j/Memgraph), Azure KQL DDL & `READS_FROM` / `WRITES_TO` lineage |
 | **Terraform / IaC / Proxies** | Stable | `.tf`, `.tofu`, `.bicep`, ARM `deploymentTemplate.json`, CloudFormation/SAM, AWS CDK, `Pulumi.yaml`, `serverless.yml`, `.service`/`.timer`, `.tpl`, `.jsonnet`, `nginx.conf`, `haproxy.cfg`, `envoy*.yaml`, `traefik.*` | Full AWS, Google Cloud, Azure, Cloudflare, Kubernetes/Helm, Systemd units, Jsonnet, Pulumi, Serverless Framework, and reverse-proxy ingress routing (`Ingress` -> upstream `ServiceCall`) |
 | **CI/CD & Containers** | Stable | `.github/workflows/*`, `.gitlab-ci.yml`, `azure-pipelines.yml`, `.circleci/config.yml`, `cloudbuild*.yml`, `Jenkinsfile*`, `bitbucket-pipelines.yml`, Argo, `Dockerfile*`, `docker-compose*` | Job/step execution DAGs (`needs` / `waitFor`), GitOps workflows, container workloads, image classification, deploy targets |
 | **ColdFusion** | Stable | `.cfc`, `.cfm`, `box.json` | Components, functions, `cfquery` SQL lineage, outbound HTTP calls |
-| **+ 73 Additional Parsers** | Stable | C, C++ (`vcxproj`/Meson/vcpkg/Conan), COBOL, ABAP, Salesforce Apex, Delphi, R/Rmd, Julia, Fortran, Solidity, Move, SystemVerilog/Verilog, VHDL, Ruby/ERB, Handlebars/EJS, Swift, Dart, Scala, Elixir, Erlang, F#, Clojure, Haskell, OCaml, Zig, Lua, VB.NET, ObjC, Razor/Blazor/ASP, XAML/Avalonia, T4, JSF/JSP, Vue/Svelte/Astro, WSDL/XSD, Proto, GraphQL, Thrift, Avro, OpenAPI, Prisma, Gherkin (`.feature`), HTTP (`.http`/`.rest`), Bicep, CloudFormation, K8s/Helm, Systemd, Jsonnet, Ansible, Nix, CMake, Make, Bazel/Starlark, Rego, Shell, Android XML, Markdown, DotEnv, Properties/INI, JSON/Webmanifest, TOML, YAML, XML, dbt | Full 90-file / 46-project parser registry in [`docs/supported-languages.md`](./docs/supported-languages.md) |
+| **+ 74 Additional Parsers** | Stable | C, C++ (`vcxproj`/Meson/vcpkg/Conan), COBOL, ABAP, Salesforce Apex, Delphi, R/Rmd, Julia, Fortran, Solidity, Move, SystemVerilog/Verilog, VHDL, Ruby/ERB, Elixir EEx/HEEx, Liquid/Tera/Mako, Handlebars/EJS/Eta, Swift, Dart, Scala (`*.sbt`), Elixir, Erlang, F#, Clojure, Haskell, OCaml, Zig, Lua, VB.NET, ObjC, Razor/Blazor/ASP, XAML/Avalonia, T4, JSF/JSP, Vue/Svelte/Astro, Android AIDL, WSDL/XSD, Proto, GraphQL, Thrift, Avro, OpenAPI, Prisma, Gherkin (`.feature`), HTTP (`.http`/`.rest`), Bicep, CloudFormation, K8s/Helm, Systemd, Jsonnet, Ansible, Nix, CMake, Make, Bazel/Starlark (`.bzlmod`), Rego, Shell (Bash/Fish/PowerShell/Batch), Android XML, Markdown, DotEnv, Properties/INI, JSON/Webmanifest, TOML, YAML, XML, dbt | Full 91-file / 46-project parser registry in [`docs/supported-languages.md`](./docs/supported-languages.md) |
 
 ### Pluggable YAML Detectors & Coverage Diagnostics (`ce doctor` & `ce detector`)
 
@@ -237,18 +245,12 @@ Run `ce detector schema --template` to scaffold a detector, `ce detector validat
 
 ## Benchmarks
 
-Reproducible benchmarks across brownfield feature tasks, multi-hop architectural audits, and deterministic ground-truth recall (`371` verified items). Full methodology, raw agent transcripts, and scripts: [code-explorer.app/benchmarks](https://code-explorer.app/benchmarks) and [`benchmarks/README.md`](./benchmarks/README.md).
+- **Up to `68.8×` faster indexing & `216×` faster incremental updates** vs `code-review-graph` (`laravel`: `3.88 s` / `63 MB` vs `4m 27s` / `858 MB`; `fastapi`: `0.72 s` vs `40.44 s`) — [Case 11](./benchmarks/11-code-explorer-vs-code-review-graph/README.md).
+- **`25×` fewer tokens & `7×` faster** on a 324-service enterprise audit vs `ripgrep` (`100%` vs `82%` recall, `0` missed services) — [Case 02](./benchmarks/02-enterprise-microservices-deep-audit/README.md).
+- **`2.24×` fewer tokens & `1.43×` faster** on zero-spoiler feature coding in `twentyhq/twenty` (`36.5k` files), passing `15/15` specs & `21/21` architectural gates — [Case 09](./benchmarks/09-zero-spoiler-context-pack-vs-bare-agent/README.md).
+- **`100%` code recall & `97.5%` DB/queue recall** across `371` ground-truth items (`19×` faster than `Graphify`, `2.5–3.3×` faster than `codebase-memory-mcp`) — [Cases 03](./benchmarks/03-code-explorer-vs-codebase-memory-mcp/README.md) & [04](./benchmarks/04-code-explorer-vs-graphify/README.md).
 
-<!-- BEGIN:md.root_summary_table -->
-| Case Study | Codebase | Baseline | Speed & Tokens | Recall & Governance |
-| :--- | :--- | :--- | :--- | :--- |
-| **[Case 09: Zero-Spoiler Coding Suite](./benchmarks/09-zero-spoiler-context-pack-vs-bare-agent/README.md)** | `twentyhq/twenty` (`36.5k` files, TS/NestJS) | `ripgrep` + `read_file` | **`1.43×` faster** (`19m 38s` vs `28m 02s`) · **`2.24×` fewer tokens** (`3.08M` vs `6.90M`) | **`15/15` Jest specs & `21/21` SIG gates** (`55` vs `104` file reads; `20` vs `41` cmds) |
-| **[Case 08: 4-Task Feature Suite](./benchmarks/08-multi-task-architecture-suite-on-twenty/README.md)** | `twentyhq/twenty` (`24.5k` files, TS/NestJS) | `CBM` | **`1.29×` faster** (`34m 14s` vs `44m 6s`) · `9.75M` vs `10.03M` tokens | **`0/4` vs `4/4` violated tasks** (`14/14` unit tests pass; gates caught & fixed `4/4` copied legacy leaks) |
-| **[Case 01: Monorepo Deep Audit](./benchmarks/01-agent-audit-ce-vs-cbm-on-twenty/README.md)** | `twentyhq/twenty` (`24.5k` files, TS/NestJS) | `CBM` | **`6.0×` faster** (`1m 33s` vs `9m 15s`) · **`7.0×` fewer tokens** (`242K` vs `1.68M`) | **`100%` vs `3.4%` native graph recall** (`381/381` from `graph.db`, `0` file reads) |
-| **[Case 02: 324-Service Audit](./benchmarks/02-enterprise-microservices-deep-audit/README.md)** | Multi-Repo (`324` services, `13.8k` files) | `ripgrep` + Python | **`7.00×` faster** (`4m 16s` vs `29m 52s`) · **`25.07×` fewer tokens** (`686K` vs `17.19M`) | **`100%` vs `82%` recall** (`18` vs `285` turns; `rg` missed `9` services) |
-| **[Case 05: .NET Monolith Audit](./benchmarks/05-polyglot-architecture-and-blast-radius/README.md)** | `OrchardCore` (`334` projects, `7.8k` files) | `ripgrep` | **`2.51×` faster** (`4m 25s` vs `11m 04s`) · **`4.12×` fewer tokens** (`3.91M` vs `16.10M`) | **`100%` vs `92.7%` recall** (`331/331` vs `307/331`; `3.25×` fewer file reads) |
-| **[Cases 03](./benchmarks/03-code-explorer-vs-codebase-memory-mcp/README.md) & [04](./benchmarks/04-code-explorer-vs-graphify/README.md): Graph Engine Recall** | `immich` & `twenty` (`371` ground-truth items) | `CBM` & `graphify` | `4.8s` (`immich`) / `36.4s` (`twenty`) cold index · `1.9–2.1 ms` Cypher | **Code (`L1–L3`): `100%`** vs `50%` (`CBM`) / `37%` (`graphify`) · **DB & Queues (`L4–L5`): `97.5%`** |
-<!-- END:md.root_summary_table -->
+Full methodology, raw transcripts, and all 11 reproducible case studies: **[`benchmarks/README.md`](./benchmarks/README.md)** · **[code-explorer.app/benchmarks](https://code-explorer.app/benchmarks)**.
 
 ---
 

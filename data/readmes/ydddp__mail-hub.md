@@ -23,7 +23,7 @@
 
 ## 快速开始
 
-### Docker Compose（推荐）
+### Docker Compose（基础功能）
 
 ```bash
 git clone https://github.com/ydddp/mail-hub.git
@@ -33,6 +33,21 @@ docker compose up -d
 ```
 
 浏览器打开 `http://localhost:3100`，用 `.env` 中设置的 `API_SECRET` 登录。
+
+上面的命令只启动主 Mail Hub。**如果要启用子域名收信，完整部署必须再启动独立 SMTP 网关**；推荐在首次启动时就先在 `.env` 中加入独立密钥和 DNS-only 的公网 MX 主机名：
+
+```dotenv
+SMTP_GATEWAY_SECRET=用 openssl rand -hex 32 生成的值
+SMTP_MX=mx.example.com
+```
+
+然后同时启动 Mail Hub 和独立 SMTP 容器：
+
+```bash
+docker compose --profile smtp up -d
+```
+
+这会使用同一个 Mail Hub 镜像启动两个容器：主服务监听 `3100`，SMTP 网关监听容器内的 `2525` 并映射到宿主机 `25`。**不需要 systemd**，但宿主机仍必须允许 TCP25，且需要自己把 `SMTP_MX` 的 A/AAAA 记录指向这台机器；管理台向导只负责域名级通配 MX、探针和验收，不会替你开云防火墙或创建这条基础 DNS 记录。
 
 ### Docker
 
@@ -133,6 +148,8 @@ pm2 start ecosystem.config.cjs
 - **用 Token 自动接入**：按向导申请限账户、限域名的 API Token。先预览，确认后再创建或复用 `mail-hub-inbound` 并设置 Catch-all。不会保存 Token，操作完成后可以撤销。已有其他收信服务的 MX 时先确认迁移方案，不要删除记录。
 
 从其他邮箱给向导提供的测试地址发信，检查送达，再确认接入。多个域名可共用同一 Worker；**批量导入域名只改 Mail Hub，不部署 Worker，也不检查实际送达**。发号开关不影响收件。恢复 IMAP 前先把 Cloudflare 路由切回原邮箱。详见 [管理 API](docs/API.md#imap-domain-email-admin)。
+
+如需子域名，在 **域名邮箱 → 子域名收信** 按域接入[独立 SMTP 网关](docs/API.md#smtp-subdomains)，建箱时即可指定标签、从词典选取、随机生成或按比例混用根域与词典子域，原有根域收信不变。
 
 ## 自定义渠道
 

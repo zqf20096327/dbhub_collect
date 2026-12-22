@@ -17,6 +17,14 @@
 
 ---
 
+## What's new in 0.3.2
+
+Interactions transcripts separate your requests, the agents' work and the answer. Agent activity runs on a thin timeline with groups such as **4 commands**, tool errors you can see at a glance and the original data one click away. Assistant answers render as Markdown, safely and offline. Token counts read 12k, 1,27m or 2,35M across Interactions and Dashboard, with the exact number on hover. [Interaction details](#interaction-details) · [Changelog](docs/CHANGELOG.md#032--2026-12-21)
+
+## What's new in 0.3.1
+
+Standalone servers listen on loopback by default. This patch also adds macOS LaunchAgents for the dashboard and scheduled parser and puts new databases in the home data directory. [Changelog](docs/CHANGELOG.md#031--2026-12-21)
+
 ## What's new in 0.3.0
 
 How much agent work happens in parallel? Two independent agents running together for ten minutes add **20 minutes of work** in **10 minutes of elapsed time**. Use the two dashboard views together to see when that happens.
@@ -60,7 +68,7 @@ You talk to AI agents every day. You solve bugs, design systems, refactor codeba
 - **Visualize** tokens, costs, tools, files, and activity patterns in a real-time dashboard
 - **Distribute** across machines — each device parses locally, a central collector unifies everything
 
-No cloud. No accounts. No external dependencies. Just `pip install` and go.
+No cloud. No accounts. The core uses only the Python standard library.
 
 ## Supported Agents
 
@@ -102,10 +110,14 @@ No cloud. No accounts. No external dependencies. Just `pip install` and go.
 
 ### 1. Clone and install
 
+Use Python 3.12 or newer. This example installs LAV in a dedicated virtual environment.
+
 ```bash
 git clone https://github.com/maxturazzini/local-agent-viewer.git
 cd local-agent-viewer
-pip install -e .
+python3 -m venv "$HOME/.local/lav-venv"
+source "$HOME/.local/lav-venv/bin/activate"
+python3 -m pip install -e .
 ```
 
 This installs the core package (zero external dependencies — stdlib only). All CLI commands become available immediately.
@@ -113,11 +125,11 @@ This installs the core package (zero external dependencies — stdlib only). All
 ### 2. (Optional) Install extras
 
 ```bash
-pip install -e ".[classifiers]"   # AI classification (openai)
-pip install -e ".[qdrant]"        # Semantic search (qdrant-client, openai, anthropic)
-pip install -e ".[mcp]"           # MCP server (fastmcp)
-pip install -e ".[codex]"         # Read compressed Codex history (zstandard)
-pip install -e ".[all]"           # Everything
+python3 -m pip install -e ".[classifiers]"   # AI classification (openai)
+python3 -m pip install -e ".[qdrant]"        # Semantic search (qdrant-client, openai, anthropic)
+python3 -m pip install -e ".[mcp]"           # MCP server (fastmcp)
+python3 -m pip install -e ".[codex]"         # Read compressed Codex history (zstandard)
+python3 -m pip install -e ".[all]"           # Everything
 ```
 
 ### 3. (Optional) Configure environment
@@ -150,11 +162,13 @@ CLAUDE_AI_EXPORT_PATH=           # Folder of Anthropic claude.ai export (data-*-
 
 1. Use **Python 3.12 or newer** on each machine. If your virtual environment uses an older Python, create a new one and update any service paths.
 2. From the updated checkout, run `python -m pip install -e .` in the environment that runs LAV. Include the same extras you use, for example `python -m pip install -e ".[all]"`. In a multi-machine setup, upgrade agents before the collector.
-3. Restart the LAV services you run. Check **Settings → About** or `GET /api/health` for version `0.3.0`.
+3. Restart the LAV services you run. Check **Settings → About** or `GET /api/health` for version `0.3.2`.
 
 Existing databases work without a full reparse. For more precise historical timing, see [Reading Day View](#reading-day-view). Earlier Codex token totals can still be inflated. The per-request fix applies to newly parsed usage. See [LAV-99 in the changelog](docs/CHANGELOG.md) for details.
 
 ## Quick Start
+
+Claude Code and Codex write their session logs locally. `lav-parse` reads those logs and imports them into the SQLite database that the dashboard uses.
 
 ```bash
 # Parse interactions from this machine
@@ -164,9 +178,13 @@ lav-parse
 lav-server
 ```
 
-Open **http://localhost:8764** — that's it.
+Open **http://127.0.0.1:8764**.
 
-The database is created automatically at `~/.local/share/local-agent-viewer/local_agent_viewer.db`. No configuration required for core functionality.
+New databases are created at `~/.local/share/local-agent-viewer/local_agent_viewer.db`. If that file is absent and your checkout already has `data/local_agent_viewer.db`, LAV uses the existing database.
+
+Run `lav-parse` regularly to import sessions before the source logs expire. Claude Code deletes older local transcripts after 30 days by default, with the window set by `cleanupPeriodDays`. On macOS, the [parser LaunchAgent](#running-as-a-service-macos) runs the import every 15 minutes. [Claude Code retention documentation](https://code.claude.com/docs/en/claude-directory#removed-by-the-retention-sweep)
+
+> **Network access.** A standalone `lav-server` listens on `127.0.0.1` by default. The dashboard and its HTTP API have no authentication. To allow remote access on a trusted LAN or VPN, set `"listen_on_network": true` in the runtime config and set `allowed_clients` to the IP addresses or CIDRs that may connect. [Runtime configuration](#configuration) · [Tailscale setup](#access-over-tailscale)
 
 ### CLI Commands
 
@@ -284,7 +302,7 @@ instructions) are stored as type `developer`: they stay in the transcript, colla
 titles, counts by role, classification, the entity graph and vector search.
 
 Codex compresses rollouts older than about a week (`.jsonl.zst`). `--since`, `--full` and
-`lav backfill codex-roles` read them with the `zstandard` module (`pip install -e ".[codex]"`)
+`lav backfill codex-roles` read them with the `zstandard` module (`python3 -m pip install -e ".[codex]"`)
 or the `zstd` command; without either they are skipped and counted.
 
 **`--since <ISO>` — bounded re-read.** An incremental parse only reads what arrived after the
@@ -433,6 +451,12 @@ Dashboard, Interactions and Tags share one date menu. Choose **Today**, **Last 7
 
 Select the bold summary in the blue panel above **Transcript** and **Cost** to expand the classification, tags and search-index snapshot. Press Enter or Space when the summary has focus. The panel starts collapsed to one line. The browser remembers its state across interactions, reloads and switches between the dock and the popup. **Compact** controls the transcript separately.
 
+The transcript shows your requests on the right, in grey. The agents' work runs on a thin line below each request. A grey dot marks a progress note. A group such as **4 commands** or **2 tool calls** collects consecutive operations, and its dot turns green when every call in it has a recorded result; that does not mean the calls succeeded. Tool errors appear as their own entries, even while the group around them is closed. Select a group, or press Enter or Space, to list its calls, results and technical details, then open any of them to read the original data. The final answer follows the line, without a dot. **Compact** shortens requests, notes and answers to one line.
+
+Your requests and the assistant's text are shown as Markdown. Commands and tool results stay literal. Only http and https links open, in a new tab. Images are never loaded and raw HTML is shown as text. Long sessions render 200 messages at a time: **Show more messages** adds the next block. A link with `message_id`, for example from Day View, loads what is needed and opens the group that holds the message.
+
+Token counts use k for thousands, m for millions and M for billions, for example 12k, 1,27m and 2,35M, with your browser's decimal separator. Hover over a count for the exact number. A dash means the count is not available. Sorting and filters always use exact values.
+
 ### Tags & Classification
 
 Open `/tags.html` to explore existing SQL classifications. Start with **All time** or choose a preset or custom date range. Project, user, host, source, origin, session scope and message search filter the whole page. Use **Apply** after entering a full-text query. **Clear** restores the all-time view.
@@ -477,7 +501,7 @@ The `--model` CLI flag overrides `LAV_CLASSIFY_MODEL` for a single run.
 Expose your analytics to AI tools via the [Model Context Protocol](https://modelcontextprotocol.io). This lets Claude Code, Claude Desktop, or any MCP-compatible client query your interaction history, search the knowledge base, and trigger syncs — all through natural language.
 
 ```bash
-# Requires: pip install fastmcp
+python3 -m pip install -e ".[mcp]"
 lav-mcp
 ```
 
@@ -567,20 +591,24 @@ LocalAgentViewer supports a distributed agent/collector model. Each machine pars
 
 ### Roles
 
-| Role | Bind | Function |
-|------|------|----------|
-| **agent** | `0.0.0.0:8764` | Parses local interactions, exposes `/api/export` |
-| **both** (default) | `0.0.0.0:8764` | Full server: local parse + pull from agents + dashboard |
+| Role | Function |
+|------|----------|
+| **agent** | Parses local interactions and exposes `/api/export` |
+| **both** (default) | Parses locally, pulls from agents, and serves the dashboard |
 
 ### Configuration
 
-Each machine has a **local** config at `~/.local/share/local-agent-viewer/config.json` (not synced via git):
+Each machine has its own config at `~/.local/share/local-agent-viewer/config.json`.
+
+Set `listen_on_network` to `true` for `0.0.0.0` or `false` for `127.0.0.1`. The default port is `8764`. Legacy configs without the setting keep network access in `agent` mode and in `both` mode with a nonempty `agents` list. Set `allowed_clients` to trusted peer IPs or CIDRs before allowing network access. An empty list permits any client that can reach the listener.
 
 **Collector** (the machine with the dashboard) — see [`config.collector.example.json`](config.collector.example.json):
 ```json
 {
   "role": "both",
   "port": 8764,
+  "listen_on_network": true,
+  "allowed_clients": ["192.0.2.10"],
   "agents": [
     {
       "name": "laptop",
@@ -597,12 +625,26 @@ Each machine has a **local** config at `~/.local/share/local-agent-viewer/config
 {
   "role": "agent",
   "port": 8764,
+  "listen_on_network": true,
+  "allowed_clients": ["192.0.2.20"],
   "collector_url": "http://collector.local:8764",
   "collector_url_fallback": "http://192.0.2.1:8764"
 }
 ```
 
 `collector_url_fallback` (optional) is tried when `collector_url` cannot be reached — e.g. an mDNS `.local` name while the agent is off the LAN and only on a VPN.
+
+### Access over Tailscale
+
+**Dashboard on a standalone host.** Keep LAV on loopback with `"listen_on_network": false` and run Tailscale Serve on the LAV host.
+
+```bash
+tailscale serve --bg http://127.0.0.1:8764
+```
+
+Open the HTTPS URL printed by Serve. Enable HTTPS in your tailnet if prompted. Serve reaches LAV from loopback, so use the tailnet policy to allow the intended users or devices to reach TCP `443` on that host. Review existing grants as their permissions are additive. [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve) · [Tailscale grants](https://tailscale.com/docs/features/access-control/grants/grants-explained)
+
+**Direct agent/collector sync.** Set `"listen_on_network": true` on the participating hosts. On the collector, add each agent's Tailscale IPv4 address to `allowed_clients`. On each agent, add the collector's address. Get the addresses with `tailscale ip -4` and use them or MagicDNS names in `collector_url` and `agents[].url`. Tailnet rules must allow TCP `8764` from agent to collector for notifications and from collector to agent for pulls. [Tailscale CLI](https://tailscale.com/docs/reference/tailscale-cli#ip) · [MagicDNS](https://tailscale.com/docs/features/magicdns)
 
 ### Data flow
 
@@ -624,7 +666,7 @@ The pull keeps the collector fresh during the day but can miss rows, because it 
 ```bash
 mkdir -p ~/.local/share/local-agent-viewer
 cp config.agent.example.json ~/.local/share/local-agent-viewer/config.json
-# Edit collector_url to point to your collector machine
+# Edit collector_url and allowed_clients for your collector machine
 
 lav-parse
 lav-server  # or install as a service (see below)
@@ -635,7 +677,7 @@ curl http://localhost:8764/api/health
 ```bash
 mkdir -p ~/.local/share/local-agent-viewer
 cp config.collector.example.json ~/.local/share/local-agent-viewer/config.json
-# Edit agents list with your remote machines
+# Edit agents and allowed_clients for your remote machines
 
 lav-parse
 lav-server
@@ -648,7 +690,7 @@ curl -X POST http://localhost:8764/api/sync -H "Content-Type: application/json" 
 |------|------|---------|
 | Code | `local-agent-viewer/` | Yes (git) |
 | Runtime config | `~/.local/share/local-agent-viewer/config.json` | No (per-machine) |
-| Database | `~/.local/share/local-agent-viewer/local_agent_viewer.db` | No (per-machine) |
+| Database | `~/.local/share/local-agent-viewer/local_agent_viewer.db` or an existing checkout DB | No (per-machine) |
 | Qdrant data | `~/.local/share/local-agent-viewer/qdrant_data/` | No (per-machine) |
 
 </details>
@@ -658,31 +700,32 @@ curl -X POST http://localhost:8764/api/sync -H "Content-Type: application/json" 
 <details>
 <summary><strong>Expand for LaunchAgent setup</strong></summary>
 
-Run the server and parser automatically on login with auto-restart:
+Install LAV first, then run the installer from the checkout with the LAV environment active. You can also pass `LAV_VENV=/path/to/venv` to select an environment explicitly. The installer records absolute executable and checkout paths in the LaunchAgents.
 
 ```bash
-# Install services
 bash utils/services/install.sh
 
-# Activate
-launchctl load ~/Library/LaunchAgents/com.aimax.lav-server.plist
-launchctl load ~/Library/LaunchAgents/com.aimax.lav-parser.plist
+# Stop any manually started lav-server before activating the LaunchAgents.
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.aimax.lav-server.plist"
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.aimax.lav-parser.plist"
 
 # Verify
 launchctl list | grep com.aimax.lav
-curl http://localhost:8764/api/health
+curl http://127.0.0.1:8764/api/health
 ```
 
-The parser LaunchAgent runs incremental parsing every 15 minutes.
+The server starts at login and restarts if it exits. The parser runs incrementally at login and every 15 minutes, including Cowork logs where available.
 
-**After code changes:**
+Restart the server after changing the code or runtime config.
 ```bash
-bash utils/services/install.sh
-launchctl unload ~/Library/LaunchAgents/com.aimax.lav-server.plist
-launchctl load ~/Library/LaunchAgents/com.aimax.lav-server.plist
+launchctl kickstart -k "gui/$(id -u)/com.aimax.lav-server"
 ```
 
-**Logs:** `~/.local/logs/lav-server.log` and `lav-server-err.log`
+If the checkout or Python environment moves, run the installer again. Unload the existing jobs with `launchctl bootout "gui/$(id -u)/com.aimax.lav-server"` and the corresponding command for `com.aimax.lav-parser`, then repeat the `bootstrap` commands above.
+
+In `~/.local/logs/`, see `lav-server.log`, `lav-server-err.log`, `lav-parser.log`, and `lav-parser-err.log`.
+
+The installer also provides the optional MCP LaunchAgent. See the [service templates](utils/services/README.md) for its setup.
 
 </details>
 
@@ -812,6 +855,9 @@ local-agent-viewer/
 │   │   └── kb_indexer.py           # CLI indexer (reuses SQL metadata)
 │   └── static/                    # Frontend
 │       ├── dashboard.html         # Analytics dashboard (Chart.js)
+│       ├── format.js              # Token scale shared by every page
+│       ├── markdown.js            # Safe Markdown for requests and answers
+│       ├── vendor/marked.min.js   # Markdown lexer (MIT, served locally)
 │       ├── day-view.js            # Daily timeline and concurrency
 │       ├── time-intelligence.js   # Period analysis and navigation to Day View
 │       ├── interactions.html      # Interaction browser

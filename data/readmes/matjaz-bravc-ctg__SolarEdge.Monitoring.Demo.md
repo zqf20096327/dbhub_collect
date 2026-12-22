@@ -13,9 +13,23 @@ An API key can be generated to enable access to specific sites (via Site API key
 # Running in Docker
 
 ## Docker-Compose Files
-**Docker-compose.yml** file with setup for all the containers looks like this:
+**docker-compose.yml** file with setup for all the containers looks like this:
 ```yml
 services:
+  solaredge.monitoring.demo:
+    container_name: solaredge_openapi
+    image: solaredgemonitoringdemo:latest
+    restart: on-failure
+    hostname: solaredge.monitoring.demo.openapi
+    build:
+      context: .
+      dockerfile: src/SolarEdge.Monitoring.Demo/Dockerfile
+    networks:
+      - common_network
+    depends_on:
+      mysql:
+        condition: service_healthy
+
   grafana:
     image: grafana/grafana-enterprise
     container_name: solaredge_grafana
@@ -28,8 +42,9 @@ services:
       org.label-schema.group: "Monitoring"    
     networks:
       - common_network
-    depends_on: 
-      - mysql
+    depends_on:
+      mysql:
+        condition: service_healthy
 
   mysql:
     image: mysql
@@ -43,23 +58,11 @@ services:
     networks:
       - common_network
     healthcheck:
-      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      # 127.0.0.1 (TCP), not localhost (socket): during its first start MySQL runs a temporary server on the socket only
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "127.0.0.1"]
+      interval: 5s
       timeout: 20s
-      retries: 10
-
-  solaredge.monitoring.demo:
-    container_name: solaredge_openapi
-    image: solaredgemonitoringdemo:latest
-    restart: on-failure
-    hostname: solaredge.monitoring.demo.openapi
-    build:
-      context: .
-      dockerfile: src/SolarEdge.Monitoring.Demo/Dockerfile
-    networks:
-      - common_network
-    depends_on: 
-      mysql:
-        condition: service_healthy
+      retries: 20
 
 volumes:
     mysql_data:
@@ -69,19 +72,24 @@ networks:
     common_network:
         driver: bridge
 ```
-All you have to do is set your SolarEdge **Site Id** (MY_SITE_ID) and **API key** (MY_API_KEY) in the **docker-compose.override.yml** file.
+The settings are in the **docker-compose.override.yml** file:
 ```yml
 services:
   solaredge.monitoring.demo:
     environment:
-      - ASPNETCORE_ENVIRONMENT=Development
-      - ServiceConfig__SolarEdgeSiteId=MY_SITE_ID
-      - ServiceConfig__SolarEdgeApiKey=MY_API_KEY
+      - ASPNETCORE_ENVIRONMENT=Production
+      # The image runs as a non-root user, so the app listens on 8080 (not 80)
+      - ASPNETCORE_HTTP_PORTS=8080
+      # Set SOLAREDGE_SITE_ID and SOLAREDGE_API_KEY in your shell (not in this file) before docker-compose up
+      - ServiceConfig__SolarEdgeSiteId=${SOLAREDGE_SITE_ID:-MY_SITE_ID}
+      - ServiceConfig__SolarEdgeApiKey=${SOLAREDGE_API_KEY:-MY_API_KEY}
       - ServiceConfig__MySqlConnectionString=server=mysql;user=solar;password=solar;port=3306;database=SolarEdge;
       - ServiceConfig__OverviewJobCronSchedule=0 0/10 8-18 ? * * *
       - ServiceConfig__EnergyDetailsJobCronSchedule=0 0/5 8-18 ? * * *
+      # The container runs in UTC: schedules and "today" use the time zone of the site
+      - ServiceConfig__TimeZone=${SOLAREDGE_TIME_ZONE:-Europe/Ljubljana}
     ports:
-      - 9900:80
+      - 9900:8080
 
   grafana:
     environment:
@@ -107,14 +115,27 @@ services:
     ports:
       - 3306:3306
 ```
+Your SolarEdge **Site Id** and **API key** are read from the environment variables `SOLAREDGE_SITE_ID` and `SOLAREDGE_API_KEY`, so they never have to be written into a file of the repository. Set them in the shell before starting the containers, for example in PowerShell:
+```powershell
+$env:SOLAREDGE_SITE_ID = "<your-site-id>"
+$env:SOLAREDGE_API_KEY = "<your-api-key>"
+```
+The containers run in UTC, so the time zone of your site is set too (`SOLAREDGE_TIME_ZONE`, default `Europe/Ljubljana`): the job schedules and what "today" and "this week" mean follow it.
+
 # Setup the Containers
-To execute compose file, open Powershell, and navigate to the compose file in the root folder. Then execute the following command: **docker-compose up -d --build --remove-orphans**. To check all running Containers use **docker ps**.
+To execute compose file, open Powershell, and navigate to the compose file in the root folder. Then execute the following command: **docker-compose up -d --build --remove-orphans** (with Podman: **podman compose up -d --build**). To check all running Containers use **docker ps**.
 
 ![](res/docker.png)
 
 # Update Energy details/overview data
 You can update your energy details/overview data for custom or predefined date ranges with help of **[SolarEdge monitoring OpenAPI service](http://localhost:9900/swagger/index.html)** which is available locally on **http://localhost:9900/swagger/index.html** address:
 ![](res/swagger.png)
+
+## How the data is updated
+- At startup the service creates the database (when it does not exist yet) and, while it has no data, loads the overview and this week's energy details. This runs in the background: the API starts even when SolarEdge cannot be reached.
+- Quartz jobs update the overview and today's energy details on the schedules `ServiceConfig:OverviewJobCronSchedule` and `ServiceConfig:EnergyDetailsJobCronSchedule` (Quartz cron expressions, checked at startup).
+- The update endpoints load a whole date range with one SolarEdge request per year of data, so even a yearly update stays well within the API limit of 300 requests per day and site. They return the number of updated days, and **502 Bad Gateway** when SolarEdge rejects the request (for example 401 for a wrong API key).
+- Weeks start on Monday, and days follow the time zone of the site (`ServiceConfig:TimeZone`, an IANA id such as `Europe/Ljubljana`; empty means the time zone of the server).
 
 # Monitoring dashboard
 
@@ -126,17 +147,40 @@ You can also change the time range and the graphs will be updated accordingly.
 
 Enjoy!
 
+# Running locally
+Start MySQL in a container (or use your own) and keep the API key out of `appsettings.json` with user secrets:
+```bash
+docker-compose up -d mysql
+```
+```bash
+dotnet user-secrets set ServiceConfig:SolarEdgeSiteId <your-site-id> --project src/SolarEdge.Monitoring.Demo
+```
+```bash
+dotnet user-secrets set ServiceConfig:SolarEdgeApiKey <your-api-key> --project src/SolarEdge.Monitoring.Demo
+```
+```bash
+dotnet run --project src/SolarEdge.Monitoring.Demo
+```
+The service checks its settings at startup and stops with a clear message when the Site Id or API key is missing.
+
+# Tests
+```bash
+dotnet test --solution SolarEdge.Monitoring.Demo.sln
+```
+The tests (xUnit v3) need no containers and no SolarEdge account: they use SQLite instead of MySQL, a stub instead of the SolarEdge API and a fixed clock. They cover the mapping of the API responses, the requests (one per year of data, weeks from Monday), storing and updating days, the API endpoints and their errors, and the settings check.
+
 ## Prerequisites
-- [Visual Studio](https://www.visualstudio.com/vs/community) 2022 17.2.6 or greater
-- [.NET SDK 8.0](https://dotnet.microsoft.com/download/dotnet/8.0)
-- [Docker](https://www.docker.com/resources/what-container)
+- [Visual Studio](https://visualstudio.microsoft.com/vs/) 2026 or greater (or any editor with the .NET SDK)
+- [.NET SDK 10.0](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [Docker](https://www.docker.com/resources/what-container) or [Podman](https://podman.io/)
 
 ## Tags & Technologies
-- [.NET 8](https://github.com/dotnet/core/blob/main/release-notes/8.0)
+- [.NET 10](https://github.com/dotnet/core/blob/main/release-notes/10.0)
 - [Docker](https://www.docker.com/resources/what-container)  
 - [SolarEdge Monitoring Server API](https://www.solaredge.com/sites/default/files//se_monitoring_api.pdf)
 - [MySQL](https://www.mysql.com/)
 - [Grafana](https://grafana.com/)
+- [Quartz.NET](https://www.quartz-scheduler.net/)
 
 ## Licence
 Licenced under [MIT](http://opensource.org/licenses/mit-license.php).

@@ -36,6 +36,8 @@
 
 ## Quick Start (Docker Compose)
 
+> **Upgrading an existing 0.1.0 installation?** Follow the [offline catalog update](docs/operations/catalog-update.md) before starting the new images. The schema version remains v1 and its signature has changed.
+
 > For complete production setup, domains, TLS, and upload origin configuration, see [deploy/README.md](deploy/README.md).
 
 1. Copy the example environment file and fill in your credentials and secrets (including the required `https://` `NANIKA_UPLOAD_ORIGIN`):
@@ -70,6 +72,7 @@ To spin up the isolated development environment with hot-reload, see [deploy/dev
 
 The full technical documentation portal is at [docs/README.md](docs/README.md):
 
+- [Nanika 0.1.0 performance and reliability report (Português)](docs/quality/antes-e-depois-0.1.0.md)
 - [Architecture overview](docs/architecture/overview.md) · [Backend](docs/architecture/backend.md) · [Frontend](docs/architecture/frontend.md) · [Deployment](docs/architecture/deployment.md)
 - [Security and Zero-Knowledge model](docs/security/README.md) · [Encryption format (`NANI`)](docs/architecture/my-drive-format.md)
 - [API documentation](docs/api/README.md) and [OpenAPI specification (`swagger.yaml`)](docs/swagger.yaml)

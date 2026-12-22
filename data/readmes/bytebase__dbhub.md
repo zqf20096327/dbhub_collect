@@ -1,6 +1,3 @@
-> [!NOTE]  
-> If you need an enterprise-level database MCP server with built-in guardrails like approval flow, access control, data masking, and audit logging beyond what DBHub offers, check out [Bytebase](https://www.bytebase.com/).
-
 <p align="center">
 <a href="https://code.claude.com/docs/en/mcp#example-query-your-postgresql-database"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/featured-by-claude-code-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="docs/images/featured-by-claude-code-light.svg" /><img alt="Featured in the official Claude Code docs — read the DBHub example" src="docs/images/featured-by-claude-code-light.svg" width="280" height="64" /></picture></a>
 </p>
@@ -13,10 +10,6 @@
   <img src="https://raw.githubusercontent.com/bytebase/dbhub/main/docs/images/logo/full-light.svg" width="75%" alt="DBHub Logo">
 </picture>
 </a>
-</p>
-
-<p align="center">
-<a href="https://glama.ai/mcp/servers/bytebase/dbhub"><img src="https://glama.ai/mcp/servers/bytebase/dbhub/badges/score.svg" alt="bytebase/dbhub MCP server on Glama" /></a>
 </p>
 
 ```bash
@@ -36,6 +29,8 @@
             |                  |    |              |    |                  |
             |                  |    |              +--->+    ClickHouse    |
             |                  |    |              |    |                  |
+            |                  |    |              +--->+    DuckDB        |
+            |                  |    |              |    |                  |
             +------------------+    +--------------+    +------------------+
                  MCP Clients           MCP Server             Databases
 ```
@@ -43,7 +38,7 @@
 DBHub is a minimal MCP server: token-efficient, zero-dependency, and just two tools by default with opt-in extras. This lightweight gateway allows MCP-compatible clients to connect to and explore different databases:
 
 - **Minimal**: Zero dependency, token efficient with a minimal set of MCP tools to maximize context window
-- **Multi-Database**: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, ClickHouse, and SQLite through a single interface
+- **Multi-Database**: PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, ClickHouse, SQLite, and DuckDB (local files, Quack servers, object storage, and more) through a single interface
 - **Multi-Connection**: Connect to multiple databases simultaneously with TOML configuration
 - **Guardrails**: Read-only mode, row limiting, and query timeout to prevent runaway operations
 - **Secure Access**: SSH tunneling and SSL/TLS encryption
@@ -71,25 +66,25 @@ Full tool definitions, not session usage. See the [November 2026 benchmark](http
 - **Multi-Database Consolidation**: Replace separate MCP servers for each database with a single DBHub process
 - **Production Troubleshooting**: Read-only diagnostics with guardrails against runaway queries
 
-> Read-only mode is a guardrail, not a permission boundary. Always connect with a least-privilege, read-only database user. See [Read-Only Mode](https://dbhub.ai/config/read-only-mode).
+> Read-only mode is a guardrail, not a permission boundary. Always connect with a least-privilege, read-only database user. See [Read-Only Mode](https://dbhub.ai/docs/config/read-only-mode).
 
 ## Supported Databases
 
-PostgreSQL, MySQL, SQL Server, MariaDB, Oracle, ClickHouse, and SQLite.
+PostgreSQL, MySQL, SQL Server, MariaDB, Oracle, ClickHouse, SQLite, and DuckDB.
 
 ## MCP Tools
 
 DBHub implements MCP tools for database operations:
 
-- **[execute_sql](https://dbhub.ai/tools/execute-sql)**: Execute SQL queries with transaction support and safety controls
-- **[search_objects](https://dbhub.ai/tools/search-objects)**: Search and explore database schemas, tables, columns, indexes, and procedures with progressive disclosure
-- **[explain_sql](https://dbhub.ai/tools/explain-sql)** (opt-in): Show a query's execution plan without running it
-- **[health_check](https://dbhub.ai/tools/health-check)** (opt-in): Report connection pool state and buffer cache hit ratio
-- **[Custom Tools](https://dbhub.ai/tools/custom-tools)**: Define reusable, parameterized SQL operations in your `dbhub.toml` configuration file
+- **[execute_sql](https://dbhub.ai/docs/tools/execute-sql)**: Execute SQL queries with transaction support and safety controls
+- **[search_objects](https://dbhub.ai/docs/tools/search-objects)**: Search and explore database schemas, tables, columns, indexes, and procedures with progressive disclosure
+- **[explain_sql](https://dbhub.ai/docs/tools/explain-sql)** (opt-in): Show a query's execution plan without running it
+- **[health_check](https://dbhub.ai/docs/tools/health-check)** (opt-in): Report connection pool state and buffer cache hit ratio
+- **[Custom Tools](https://dbhub.ai/docs/tools/custom-tools)**: Define reusable, parameterized SQL operations in your `dbhub.toml` configuration file
 
 ## Workbench
 
-DBHub includes a [built-in web interface](https://dbhub.ai/workbench/overview) for interacting with your database tools. It provides a visual way to execute queries, run custom tools, and view request traces without requiring an MCP client.
+DBHub includes a [built-in web interface](https://dbhub.ai/docs/workbench/overview) for interacting with your database tools. It provides a visual way to execute queries, run custom tools, and view request traces without requiring an MCP client.
 
 <table>
   <tr>
@@ -112,18 +107,23 @@ DBHub includes a [built-in web interface](https://dbhub.ai/workbench/overview) f
 
 ## Installation
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/employee-demo.png">
+  <img src="docs/images/employee-demo.gif" width="100%" alt="Scripted DBHub demo showing how filtering salary history by to_date = '9999-01-01' returns 802 current salaries.">
+</picture>
+
 ```bash
 npx @bytebase/dbhub@latest --transport http --port 8080 --dsn "postgres://user:password@localhost:5432/dbname?sslmode=disable"
 ```
 
-For Claude Code, install the [plugin](https://dbhub.ai/claude-code-plugin):
+For Claude Code, install the [plugin](https://dbhub.ai/docs/claude-code-plugin):
 
 ```
 /plugin marketplace add bytebase/dbhub
 /plugin install dbhub@dbhub
 ```
 
-For Codex, install the [plugin](https://dbhub.ai/codex-plugin) (reads the connection string from `DBHUB_DSN`):
+For Codex, install the [plugin](https://dbhub.ai/docs/codex-plugin) (reads the connection string from `DBHUB_DSN`):
 
 ```bash
 codex plugin marketplace add bytebase/dbhub
@@ -132,10 +132,10 @@ codex plugin add dbhub@dbhub
 
 Also available as:
 
-- [Docker image](https://dbhub.ai/installation#docker)
-- [MCP Bundle](https://dbhub.ai/mcpb) (one-click install, read-only)
+- [Docker image](https://dbhub.ai/docs/installation#docker)
+- [MCP Bundle](https://dbhub.ai/docs/mcpb) (one-click install, read-only)
 
-See the [Installation Guide](https://dbhub.ai/installation) for all options, [Command-Line Options](https://dbhub.ai/config/command-line) for parameters, and [Multi-Database Configuration](https://dbhub.ai/config/toml) for connecting several databases at once.
+See the [Installation Guide](https://dbhub.ai/docs/installation) for all options, [Command-Line Options](https://dbhub.ai/docs/config/command-line) for parameters, and [Multi-Database Configuration](https://dbhub.ai/docs/config/toml) for connecting several databases at once.
 
 ## Replacing `@modelcontextprotocol/server-postgres`
 
@@ -184,7 +184,7 @@ pnpm dev
 pnpm build && pnpm start --transport stdio --dsn "postgres://user:password@localhost:5432/dbname"
 ```
 
-See [Testing](.claude/skills/testing/SKILL.md) and [Debug](https://dbhub.ai/config/debug).
+See [Testing](.claude/skills/testing/SKILL.md) and [Debug](https://dbhub.ai/docs/config/debug).
 
 See the [branding guide](BRANDING.md) for logo assets, the Zinc color theme, and the asset sync workflow.
 
@@ -193,6 +193,10 @@ See the [branding guide](BRANDING.md) for logo assets, the Zinc color theme, and
 <a href="https://github.com/bytebase/dbhub/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=bytebase/dbhub" />
 </a>
+
+<p align="left">
+<a href="https://glama.ai/mcp/servers/bytebase/dbhub"><img src="https://glama.ai/mcp/servers/bytebase/dbhub/badges/score.svg" alt="bytebase/dbhub MCP server on Glama" /></a>
+</p>
 
 ## Star History
 

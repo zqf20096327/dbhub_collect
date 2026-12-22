@@ -2,7 +2,9 @@
 
 LMC-5 gives AI agents long-term memory across conversations. Open a new chat and your agent can pick up where you left off.
 
-[简体中文](README.zh-CN.md) · [Quickstart](#retrieve-your-first-memory) · [Kelin’s account (中文)](README.zh-CN.md#克霖的部署自述) · [Two-hop recall](#follow-a-rollback-query-two-hops) · [Evaluation](#what-you-can-reproduce) · [Documentation](docs/README.md)
+**English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+[Interactive demo](https://wuxuyun0606-collab.github.io/lmc-5/) · [Quickstart](#retrieve-your-first-memory) · [Kelin’s account (中文)](README.zh-CN.md#克霖的部署自述) · [Two-hop recall](#follow-a-rollback-query-two-hops) · [Evaluation](#what-you-can-reproduce) · [Documentation](docs/README.md)
 
 You used to drink Americanos. Last week you switched to lattes. The next time coffee comes up, your agent should remember the latte. But if you ask what you drank when you first met, the Americano still matters. LMC-5 keeps the earlier record when it marks the new preference as current.
 
@@ -108,6 +110,18 @@ As the project hypotheses put it, “A memory architecture that cannot be falsif
 <summary>Inspect the archived AML service and deployment records</summary>
 
 The registration snapshot is `v0.3.0-aml.1`. See the code Full reconciliation, text-track status and deployment instructions in the [AML version table](extras/aml/README.md#version-and-source-correspondence).
+
+</details>
+
+<details>
+<summary>Community architecture study by 木叶 (diagram in Chinese)</summary>
+
+木叶 traced how LMC-5 captures, consolidates and recalls memories. This independent
+study is reproduced with permission. The right-hand panel “Our local engineering
+layer” describes the illustrator’s private extensions, which are outside the
+scope of the upstream project.
+
+[![木叶’s diagram of the LMC-5 memory lifecycle and local extensions](docs/assets/community/muye-lmc5-architecture.png)](docs/assets/community/muye-lmc5-architecture.png)
 
 </details>
 

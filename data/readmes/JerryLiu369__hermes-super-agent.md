@@ -5,7 +5,7 @@
 <a href="https://github.com/JerryLiu369/hermes-super-agent/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/JerryLiu369/hermes-super-agent/ci.yml?style=flat-square&labelColor=17171B&label=CI"></a>
 <a href="https://hermes-agent.nousresearch.com/marketplace/super-agent"><img alt="Hermes plugin" src="https://img.shields.io/badge/Hermes-plugin-2F5DA8?style=flat-square&labelColor=17171B"></a>
 <a href="https://www.python.org/"><img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-2F5DA8?style=flat-square&labelColor=17171B"></a>
-<a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-2E7D4F?style=flat-square&labelColor=17171B"></a>
+<a href="LICENSE"><img alt="MITNC-1.0 license" src="https://img.shields.io/badge/license-MITNC--1.0-2E7D4F?style=flat-square&labelColor=17171B"></a>
 </p>
 
 <p align="center">English · <a href="README_zh.md">简体中文</a></p>
@@ -280,4 +280,4 @@ assets/               README and catalog images; src/make.sh rebuilds them
 
 ## License
 
-[MIT](LICENSE)
+[MITNC-1.0](LICENSE) (MIT + NO CLAUDE)

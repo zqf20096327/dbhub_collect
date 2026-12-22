@@ -8,6 +8,7 @@
   <a href="https://github.com/002love/bside/actions/workflows/ci.yml"><img src="https://github.com/002love/bside/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/002love/bside/releases/latest"><img src="https://img.shields.io/github/v/release/002love/bside?sort=semver&label=release" alt="Latest release" /></a>
   <a href="https://github.com/002love/bside/pkgs/container/bside"><img src="https://img.shields.io/badge/ghcr.io-002love%2Fbside-2496ED?logo=docker&logoColor=white" alt="Docker image: ghcr.io/002love/bside" /></a>
+  <a href="https://github.com/002love/bside/discussions"><img src="https://img.shields.io/github/discussions/002love/bside?label=discussions" alt="GitHub Discussions" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT" /></a>
 </p>
 
@@ -20,14 +21,14 @@
 - **Listen Along**: follow a friend and your Spotify jumps to their track and position, then stays in sync through track changes, pauses and drift.
 - **Hidden Playlist Rebuild**: reconstruct friends' Liked Songs and private playlists from observed plays, then export them as Spotify links, M3U8, CSV or JSON.
 - **Zero `sp_dc` cookies**: sign in with Spotify's OAuth flow through [`librespot`](https://github.com/librespot-org/librespot). No cookie scraping, no headless browser, no developer app to register.
-- **Local-first**: one binary with embedded SQLite and an embedded web UI. Your data never leaves your machine.
+- **Local-first**: one binary with embedded SQLite and an embedded web UI. Your data stays on your machine unless you turn on [cards through a relay](#cards-without-a-public-server).
 
 https://github.com/user-attachments/assets/5847103a-a3b8-4106-99fd-20f26e454562
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/assets/screenshots/on-air.png" width="100%" alt="Live view listing friends who are playing right now, with Listen Along controls" />
+      <img src="docs/assets/screenshots/on-air.png" width="100%" alt="Friends who are playing right now, with Listen Along controls" />
       <p align="center"><b>Live feed + Listen Along</b><br /><sub>Who is playing right now, one click to sync to them</sub></p>
     </td>
     <td width="50%" valign="top">
@@ -55,7 +56,8 @@ https://github.com/user-attachments/assets/5847103a-a3b8-4106-99fd-20f26e454562
   <a href="#features">Features</a> ·
   <a href="#commands">Commands</a> ·
   <a href="#data--privacy">Privacy</a> ·
-  <a href="#how-it-works">How it works</a>
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#contributing--community">Contributing</a>
 </p>
 
 ---
@@ -212,7 +214,7 @@ Follow a friend from the live feed, or enter a username, `spotify:user:` URI or 
 - Follows track changes in real time and pauses when they pause (optional). It re-seeks automatically when drift exceeds a threshold (default 5 s, adjustable from 1.5 to 60 s, with a 15 s cooldown).
 - If you skip to something else, the session is marked diverged until the host's next track. Enable **Stop on manual skip** to end the session instead.
 - You choose which Spotify Connect device plays. Listen Along waits for the host to press play and recovers when no device is active.
-- It is available from the Listen along tab, the player bar's quick-follow popover and the live feed (follow and manual resync).
+- Start it from a friend's card on the Now page, from their own page, or from the player bar's quick-follow popover. The Listen along page has the full controls.
 
 ### Hidden playlist rebuild and exports
 
@@ -225,16 +227,17 @@ Follow a friend from the live feed, or enter a username, `spotify:user:` URI or 
 A per-listener state machine turns raw "now playing" presence into clean plays:
 
 - **One row per real listen.** After a restart or reconnect, in-progress plays are rehydrated from the database instead of being counted twice. Resuming the same track within 12 hours continues the same play, and listened time accumulates across pause/resume segments.
-- **Skipped**: a track of 30 s or longer that stopped before its halfway point. **Completed**: at least 80% listened.
+- **Skipped**: a track of 30 s or longer that stopped before its halfway point. **Completed**: at least 80% listened. Skips stay in the history and in rebuilt playlists, but they are not plays: totals, top lists, charts and taste overlap leave them out.
 - **Repeats**: a genuine back-to-back replay counts as a second play once it has run for about half the track (at least 30 s), which rules out end-of-track heartbeats. Timer-inferred loops are off by default (`--max-inferred-repeats`).
 - **Stuck presence**: a feed stuck on "playing" is closed once, after the track length plus 5 minutes (15 minutes minimum). It never produces extra plays.
 - **Sessions**: one continuous listening stretch per person, ended by a pause or by going offline.
-- `bside repair` merges duplicate listens and clears false-positive skip flags left by older versions.
+- `bside repair` merges duplicate listens, removes DJ voice clips logged as tracks, and corrects skip flags left by older versions.
 
 ### Stats, heatmap and taste overlap
 
-- **Stats** (`bside stats` and the Overview view): plays, listening time, unique tracks and artists, active days, current and longest streak, sessions and average session length, skip rate, average popularity with the most obscure and most mainstream track, top tracks and artists, most-skipped tracks, listening sources, release decades, weekday and hour charts, and a **7×24 weekday-by-hour heatmap** in local time.
-- **Genre taste map** (`bside genres` and the Overlap view): artist genres are fetched in the background and cached, giving a friends × genres map. Genre similarity is blended into the match score, so two friends who play different artists from the same scene still match.
+- **Stats** (`bside stats` and the You view): plays, listening time, unique tracks and artists, active days, current and longest streak, sessions and average session length, skip rate, average popularity with the most obscure and most mainstream track, top tracks and artists, most-skipped tracks, listening sources, release decades, weekday and hour charts, and a **7×24 weekday-by-hour heatmap** in local time.
+- **Genre taste map** (`bside genres` and Taste match in the You view): artist genres are fetched in the background and cached, giving a friends × genres map. Genre similarity is blended into the match score, so two friends who play different artists from the same scene still match.
+- **Versions**: a single and its album version have different Spotify links but the same ISRC, so top tracks, unique tracks and taste overlap count them as one track. History and rebuilt playlists keep the version that was played.
 - **Compatibility**: artist and track similarity (`0.75 × artists + 0.25 × tracks`), with genre similarity blended in once enough of both friends' plays are tagged. Each similarity is a **weighted cosine similarity** over play counts, with each count weighted by `ln(1 + plays)`. Heavy rotation counts for more, but a single looped song can't dominate.
 - **Taste bridges**: for each pair, in each direction, up to 4 tracks by artists you already share that the other person plays and you haven't heard (at most 2 per artist), plus up to 4 of their core artists you have never played, each with a starter track.
 - **Trendsetters**: for every track that two or more people played, bside records who played it first and ranks people by first plays.
@@ -247,19 +250,73 @@ A per-listener state machine turns raw "now playing" presence into clean plays:
 
 ### Web dashboard
 
-`bside ui` serves a React dashboard that is compiled into the binary. Every view has its own URL (`/live`, `/listen-along`, `/overview`, `/history`, `/playlists?context=…`, `/overlap`, `/friends?friend=…`).
+`bside ui` serves a React dashboard that is compiled into the binary. Every view has its own URL (`/live`, `/listen-along`, `/party`, `/overview`, `/history`, `/playlists?context=…`, `/overlap`, `/friends?friend=…`).
 
 | View | What's there |
 | --- | --- |
-| **Live** | Everyone playing right now, with track, context (private and Liked Songs included), progress, and play, follow and open-in-Spotify actions. Updates arrive over SSE. |
-| **Listen along** | Follow a host, live sync status, drift and latency controls, device choice |
-| **Overview** | Summary tiles, activity charts and heatmap, top tracks with cover art, top artists, listening sources, release decades |
-| **History** | Infinite-scroll log with search across tracks, artists and albums, a completed/skipped/repeats filter, and CSV export |
-| **Playlists** | Every discovered playlist, album, Liked Songs and private context, as a library or cover gallery, with rebuilt tracklists and exports |
-| **Overlap** | Ranked friend pairs with match score, top shared artists, taste bridges, trendsetters |
-| **Friends** | Profiles, public playlists, recent artists, changelog, and a followers, following and mutuals explorer |
+| **Now** | A card for every friend playing right now, with track, context (private and Liked Songs included), progress and Listen along. Below: streaks, repeats, new favorites and shared tracks, and what the others played last. Updates arrive over SSE. |
+| **Friends** | A page per friend: what they play now, top tracks and artists, usual hours, playlists, your match, changelog, and a followers, following and mutuals explorer |
+| **Library: Playlists** | Every discovered playlist, album, Liked Songs and private context, as a list or cover gallery, with rebuilt tracklists and exports |
+| **Library: History** | Infinite-scroll log with search across tracks, artists and albums, a completed/skipped/repeats filter, and CSV export |
+| **You: Stats** | Your plays compared with the period before, summary tiles, activity charts and heatmap, top tracks and artists, listening sources, release decades. Can show everyone together. |
+| **You: Taste match** | Your matches ranked by score, or every pair, with top shared artists, taste bridges and trendsetters |
 
-Across all views: a Spotify Connect **player bar** (play/pause, previous/next, seek, volume, shuffle, repeat, queue, device switching), a **control center** with a global friend filter and a 7d/30d/90d/All timeframe that apply everywhere, a track context menu (play, add to queue, open in Spotify, copy link, filter by listener), and sign-in/sign-out.
+Two more pages open from what they act on: **Listen along** (sync status, drift and latency controls, device choice) and **Party queue** (from Now or the player's queue).
+
+Across all views: a Spotify Connect **player bar** (play/pause, previous/next, seek, volume, shuffle, repeat, queue, device switching), a 7/30/90 days/all time period, a friend filter in the Library, a track context menu (play, add to queue, open in Spotify, copy link, open the listener's page), and sign-in/sign-out.
+
+### README cards and OBS overlay
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/embeds/stats-dark.svg">
+  <img alt="Card with 2,917 plays in the last 90 days: a calendar coloured by the most played artist of each day" src="docs/assets/embeds/stats-light.svg">
+</picture>
+
+Show your own listening on your GitHub profile or on stream. Turn it on under **Settings → Embeds & Badges**, pick a card and a style and copy the snippet.
+
+| Path | What it shows | Options |
+| --- | --- | --- |
+| `/embed/now-playing.svg` | The track you are playing, or the last one you played | `style=native\|scarf`, `theme=dark\|light`, `compact=1` |
+| `/embed/now-playing` | Opens the track on that card in Spotify | |
+| `/embed/stats.svg` | Your top artists and how much you listened each day | `style`, `theme`, `compact=1`, `days=7\|30\|90`, `metric=plays\|time\|tracks`, `layout=calendar\|bars` |
+| `/embed/overlay` | A live now-playing browser source for OBS, 420 × 120 | `theme`, `align=right`, `hide_idle=1` |
+
+The default style, `native`, looks like a part of GitHub. With `style=scarf` the track is a scarf that is knitted while it plays, cover and title included, and the stats are a striped scarf in which every stitch stands for something you heard. A scarf has one size and shape, so `compact` and `layout` do not change it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/embeds/scarf-dark.svg">
+  <img alt="Now playing as a knitted scarf: the cover, the title and the artist are made of stitches, and a needle marks the position in the track" src="docs/assets/embeds/scarf-light.svg">
+</picture>
+
+The cards in the snippet are links. A click on the now-playing card opens the track it shows, on Spotify; the address in your README stays the same while the tracks change. If there is nothing to open, for example for a local file, it leads to this page, and so does the stats card. A snippet you copied from an older bside has no link, so copy it again.
+
+Embeds are off by default. GitHub loads images over the public internet, so there are two ways to get a card into a README:
+
+- **Your bside is reachable from the internet**: publish `/embed/*` (and only that path) through a reverse proxy or a tunnel, then enter the public URL in the settings.
+- **It runs on an ordinary PC**: send the cards through a relay.
+
+#### Cards without a public server
+
+A relay is a small public server that draws the cards for you. Under **Settings → Embeds & Badges**, enter the address of a relay and turn on **Share cards through a relay**. The snippet builder then produces addresses on the relay, with the same options.
+
+- bside sends an update when the track changes, at most every 15 seconds, and your listening totals every 15 minutes. Only the dashboard (`bside ui`) and the desktop app do this; the background service does not.
+- When your computer is off, the relay keeps showing the last state. A track that would be over by now is shown as last played, so a closed laptop does not look like it is still playing. A stats card that has not been updated today names the day its numbers go up to.
+- There is no account and no name to choose. Your card address contains a random id, and only your bside has the key to change it.
+- The overlay for OBS is not part of this. It is served by your own computer.
+
+Exactly what is sent, and how to delete it, is under [Data & privacy](#data--privacy).
+
+#### Run your own relay
+
+```bash
+bside relay --client-ip-header CF-Connecting-IP   # behind Cloudflare
+```
+
+The relay listens on `127.0.0.1:8790` and speaks plain HTTP, so put a proxy with HTTPS in front of it. It needs no Spotify account, serves nothing but the cards, and keeps one row per bside in `relay.db`.
+
+- `--client-ip-header` names the header in which your proxy passes on the visitor's address: `CF-Connecting-IP` for Cloudflare, `X-Forwarded-For` for most others. New slots are limited to 3 per hour and address. Without this option everyone behind the proxy counts as one visitor. Set it only if the relay cannot be reached without the proxy, because anyone could forge the header otherwise.
+- Cards ask GitHub's image proxy not to cache them, and let Cloudflare keep them for 20 seconds. In Cloudflare, set **Caching → Configuration → Browser Cache TTL** to **Respect Existing Headers**, or it replaces the first part.
+- `bside relay block <ID>` takes a card down for good, `unblock` allows it again. The id is the part after `/cards/` in the address. Pass the same `--db` as the running relay, if you set one.
 
 ### Desktop app (Tauri)
 
@@ -286,8 +343,9 @@ Global options work with every command: `--db <PATH>` (SQLite file) and `--cache
 | `bside login` | Browser OAuth via librespot. Credentials are cached for future runs. | `--no-browser` (print the URL only), `--redirect-uri <URI>` (`http://127.0.0.1:8898/login`) |
 | `bside friends` | One-shot snapshot of everyone visible in Friend Activity | `-f, --friend <NAME\|URI>` (repeatable), `--raw` (raw spclient JSON) |
 | `bside watch` | Foreground logger: realtime feed, plays, skips, repeats, sessions, profile sync | `-f, --friend` (repeatable), `-i, --interval <SECS>` (15, min 10), `--profile-interval <SECS>` (1800, `0` disables), `--max-inferred-repeats <N>` (0 = off), `--transport <auto\|dealer\|mercury\|poll>` (auto), `--debug-push` |
-| `bside ui` | Local web dashboard with live feed, player and Listen Along. Logs to SQLite unless told not to. | `--host <IP>` (127.0.0.1), `--port <PORT>` (8787), `--no-open`, `--poll-interval <SECS>` (15), `--offline` (archive only), `--no-log`, `--transport`, `--debug-push`, `--allow-host <HOST>` (repeatable; env `BSIDE_ALLOWED_HOSTS`) |
-| `bside demo` | Full dashboard over a made-up friend circle and real albums, with a simulated live feed, player and Listen Along. No Spotify account needed. | `--host <IP>` (127.0.0.1), `--port <PORT>` (8787), `--no-open`, `--seed <N>` (1), `--data-dir <DIR>` (keep the generated archive instead of a temp dir), `--live-pace <X>` (1.0; higher means more track changes and friends tuning in), `--allow-host <HOST>` |
+| `bside ui` | Local web dashboard with live feed, player and Listen Along. Logs to SQLite unless told not to. | `--host <IP>` (127.0.0.1), `--port <PORT>` (8787), `--no-open`, `--poll-interval <SECS>` (15), `--offline` (archive only), `--no-log`, `--transport`, `--debug-push`, `--allow-host <HOST>` (repeatable; env `BSIDE_ALLOWED_HOSTS`), `--api-token <TOKEN>` (env `BSIDE_API_TOKEN`) |
+| `bside demo` | Full dashboard over a made-up friend circle and real albums, with a simulated live feed, player and Listen Along. No Spotify account needed. | `--host <IP>` (127.0.0.1), `--port <PORT>` (8787), `--no-open`, `--seed <N>` (1), `--data-dir <DIR>` (keep the generated archive instead of a temp dir), `--live-pace <X>` (1.0; higher means more track changes and friends tuning in), `--allow-host <HOST>`, `--api-token <TOKEN>` |
+| `bside relay` | Public server that draws README cards for people whose bside GitHub cannot reach. See [Run your own relay](#run-your-own-relay). | `--host <IP>` (127.0.0.1), `--port <PORT>` (8790), `--client-ip-header <NAME>` (env `BSIDE_RELAY_CLIENT_IP_HEADER`), `--max-slots <N>` (10000), `block <ID>`, `unblock <ID>` |
 | `bside service` | Background logger (launchd, systemd `--user`, Task Scheduler) | `install` (`-f`, `-i`, `--profile-interval`, `--max-inferred-repeats`), `uninstall`, `start`, `stop`, `status`, `logs` (`-n, --lines <N>`, 50) |
 | `bside profiles` | Stored profiles: followers, public playlists, recently played artists | `-f, --friend`, `--refresh` (fetch fresh snapshots first) |
 | `bside changes` | Changelog of profile, follower and playlist changes | `-f, --friend`, `-d, --days <N>`, `-l, --limit <N>` (30) |
@@ -363,12 +421,21 @@ Everything bside records lives in one directory on your machine:
 | `cache/credentials.json` | Reusable Spotify credentials from `bside login`. Treat this file like a password. |
 | `history.db` (+ `-wal`, `-shm`) | SQLite database: listens, sessions, contexts, profiles, changelog, social graph |
 | `bside.log` | Output of the background service |
+| `relay.db` | Only if you run `bside relay`: the latest state of every card on it |
 
 - Override the locations with `--cache-dir <DIR>` and `--db <PATH>`. `bside service install` writes them into the service definition. The desktop app always uses the defaults, so it shares data with the CLI.
 - To sign out, use the dashboard's account menu (it deletes `credentials.json`) or delete the file yourself. To erase your history, delete `history.db`.
-- bside talks only to Spotify: OAuth, the access point, spclient, Dealer and Mercury. There is no telemetry, no analytics and no bside server. In the browser, the dashboard also loads cover art from Spotify's CDN and its fonts from Google Fonts.
+- By default bside talks only to Spotify: OAuth, the access point, spclient, Dealer and Mercury. There is no telemetry and no analytics. In the browser, the dashboard also loads cover art from Spotify's CDN and its fonts from Google Fonts.
+- **Cards through a relay** are the one feature that sends your listening to another server. They are off by default. While they are on:
+  - **What is sent**: the track you are playing or played last (title, artists, its Spotify link unless it is a local file, cover address and colours, length, position, whether it is paused), and for the last 7, 30 and 90 days your totals per day or week for plays, minutes and different tracks, with the names and cover colours of the artists your cards show. Never your Spotify name or credentials, single plays from your history, or anything about your friends. Like any server, the relay also sees your IP address; it uses it to limit new registrations and does not save it.
+  - **When**: when the track changes, is paused or skipped to another position, at most every 15 seconds; at least every 5 minutes while music plays; totals every 15 minutes if they changed. If you turn off the now-playing or the stats card in the settings, that part is not sent.
+  - **Who sees it**: anyone who has the card address. The relay keeps only the latest state, no history.
+  - **Your readers**: GitHub loads the cards for them, so the relay does not see who looks at your README. A click on the now-playing card goes through the relay, which then sees the reader's IP address. It does not save it.
+  - **How to delete it**: turn the switch off. bside asks the relay to delete your slot at once, and the settings tell you if the relay did not answer; bside then tries again until it does. A card can stay in caches for about 20 seconds more. A slot that hears nothing for 30 days is deleted by itself. If you turn the switch on again, you get the same address back.
 - The dashboard binds to `127.0.0.1` by default and has **no authentication**. Anyone who can reach the port can read your history and control your playback. Only use `--host 0.0.0.0` on a trusted network or behind an authenticating proxy.
 - Against DNS rebinding and cross-site requests, the dashboard only answers requests whose `Host` is `localhost` or an IP address, and rejects state-changing requests from other origins. To open it under a host name through a reverse proxy, allow that name: `bside ui --allow-host my-pc.tailnet.ts.net` (repeatable or comma-separated, or `BSIDE_ALLOWED_HOSTS`). The proxy must keep the browser's `Host` and, when it terminates TLS, send `X-Forwarded-Proto: https`. Tailscale Serve (`tailscale serve --bg 8787`) and Caddy do both by default; nginx needs `proxy_set_header Host $host;` and `proxy_set_header X-Forwarded-Proto $scheme;`. Tailscale Funnel would put the dashboard on the public internet, so stick to Serve.
+- Public embeds are the exception to the host check. Once you enable them, anyone who can reach the port can load `/embed/*` under any host name. Those pages are read-only and show only your own listening, never your friends'.
+- An API token (`--api-token`, `BSIDE_API_TOKEN` or **Settings → Embeds & Badges**) lets a native client call `/api/*` under any host name with `Authorization: Bearer <TOKEN>`. It grants full access, including playback, so treat it like a password. The dashboard itself does not ask for it.
 
 ## How it works
 
@@ -436,8 +503,8 @@ cd web && npm ci && npm run dev
 ```bash
 cargo test --all-targets
 cargo clippy --all-targets -- -D warnings
-(cd web && npm run build)                          # type-check and bundle into web/dist
-cargo check --manifest-path src-tauri/Cargo.toml   # desktop crate
+(cd web && npm run build && npm run lint && npm test) # type-check, bundle, lint and test
+cargo check --manifest-path src-tauri/Cargo.toml      # desktop crate
 ```
 
 - The binary embeds `web/dist` at compile time. Build the web UI before `cargo build --release`, or the dashboard won't load.
@@ -446,6 +513,17 @@ cargo check --manifest-path src-tauri/Cargo.toml   # desktop crate
 - README screenshots and the demo GIF are generated from `bside demo`, so they never contain real listening data: build the web UI and binary, then run `cd scripts/media && npm install && npm run capture` (needs Chrome or Chromium and `ffmpeg`). The demo's music catalog (`src/demo/catalog.json`) is rebuilt from Deezer's public API with `node scripts/media/catalog.mjs`. It also writes a full-quality `scripts/media/out/demo.mp4`.
 - Feature branches start from `dev` and pull requests target `dev`. Merging `dev` into `main` cuts a release automatically (binaries, desktop installers and the `ghcr.io/002love/bside` image). The version bump follows Conventional Commits: `feat:` bumps the minor version, `BREAKING CHANGE` the major, anything else the patch.
 
+## Contributing & community
+
+Contributions, bug reports, and ideas are all welcome.
+
+- **Questions, ideas & show-and-tell**: join [GitHub Discussions](https://github.com/002love/bside/discussions).
+- **Bugs & feature requests**: open an [Issue](https://github.com/002love/bside/issues/new/choose).
+- **Pull requests**: read [CONTRIBUTING.md](CONTRIBUTING.md) for setup, checks, Conventional Commits, and the `dev` → `main` branch workflow.
+- **Community & security**: participation is governed by our [Code of Conduct](CODE_OF_CONDUCT.md). For security issues, see [SECURITY.md](SECURITY.md).
+
 ## License
 
 [MIT](LICENSE)
+
+The knitted letters of the scarf cards are drawn after [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P) and [Tiny5](https://github.com/Gissio/font_tiny5). Their bitmaps in [`knit_font.txt`](src/web/embed/knit_font.txt) stay under the [SIL Open Font License 1.1](https://openfontlicense.org), which is part of that file and of the binary.

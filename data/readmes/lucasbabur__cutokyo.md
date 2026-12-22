@@ -77,7 +77,8 @@ One inventory of every MCP server, skill, hook, plugin and instruction file
 across all four harnesses. Read the real source, edit or remove it with a recovery copy kept,
 or copy a skill into another harness with a preview first. `cutokyo sync` copies every
 MCP server, skill and instruction file each harness is missing in one command, and
-**Copy skills** moves all your skills from one agent to the others.
+**Copy skills** moves all your skills from one agent to the others. **Check MCP
+servers** connects to each one and says which are up, down or want a login.
 
 </td>
 <td valign="top">
@@ -218,6 +219,7 @@ cutokyo capture-setup --harness claude_code --uninstall
 cutokyo retention preview --days 30 --write-plan retention-plan.json
 cutokyo retention apply --plan retention-plan.json --confirm-digest DIGEST
 cutokyo sessions delete SESSION_ID --confirm-session SESSION_ID
+cutokyo sessions delete SESSION_ID --everywhere  # preview, with the agent's own copy
 cutokyo sessions delete-all --confirm 'DELETE ALL LOCAL HISTORY'
 
 cutokyo config list --show-origin
@@ -233,6 +235,7 @@ cutokyo restore ./cutokyo-history-backup      # verified preview only
 cutokyo restore ./cutokyo-history-backup --confirm
 
 cutokyo inventory list --json
+cutokyo inventory check                   # connect to your MCP servers once
 cutokyo inventory show ITEM_ID --json
 cutokyo inventory edit ITEM_ID --revision REVISION --content-file edited-source.json
 cutokyo inventory install ITEM_ID --revision REVISION --harness opencode

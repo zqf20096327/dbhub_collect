@@ -9,10 +9,10 @@ locally with the Encore CLI, then choose whether to [deploy to AWS or Google Clo
 
 - For a **new app**, start with a [Next.js guestbook with Postgres](apps/nextjs-postgres)
   or a [Hello World app](#app-templates) in your language.
-- For an **existing backend**, [find your framework](#use-your-web-framework) or
-  [try a background job locally](#test-a-background-job-locally)
-  in a separate app. To run your own code, [add one service at a time](https://encore.dev/docs/platform/migration/migrate-to-encore)
-  and keep your framework, database connections and deployment pipeline.
+- For an **existing backend**, the Encore Cloud SDK works with [your API framework](#use-your-web-framework).
+  You can [add one service at a time](https://encore.dev/docs/platform/migration/migrate-to-encore)
+  without rewriting your routes or middleware. To try it in a separate app first,
+  [run a background job locally](#test-a-background-job-locally).
 - In an **existing Encore app**, add a [service template](#templates) with `encore service new`.
   These templates use the Cloud SDK (`encore.app.json`). For `encore.app`, see the
   [Encore v1 examples](https://github.com/encoredev/examples/tree/main).
@@ -36,7 +36,7 @@ infrastructure to routes you already have.
 | AdonisJS | [Sign up users and issue access tokens](services/typescript-adonisjs) | [Connect Lucid to Postgres and keep your migrations](services/typescript-adonisjs/config/database.ts) |
 | Hono | [Keep short-lived drafts in Redis](services/typescript-hono) | [Serve a Hono app on Node.js](https://encore.dev/docs/frameworks) |
 | ElysiaJS | [Claim tickets without overselling on Bun](services/typescript-elysia) | [Pass a Fetch handler to Encore](services/typescript-elysia/server.ts) |
-| FastAPI | [Store notes in Postgres](services/python-fastapi) or [process alerts from Pub/Sub](apps/uptime-monitor/notify/main.py) | [Add background jobs to FastAPI](https://encore.dev/docs/guides/fastapi-background-jobs) |
+| FastAPI | [Store notes in Postgres](services/python-fastapi) or [queue a receipt and save it in Postgres](apps/fastapi-postgres-queue) | [Add background jobs to FastAPI](https://encore.dev/docs/guides/fastapi-background-jobs) |
 | Django | [Manage notes with the Django ORM and admin](services/python-django) | [Use Django's migrations with Postgres](https://encore.dev/docs/py/primitives/databases#using-django) |
 | Flask | [Save notes from async views](services/python-flask) | [Serve a WSGI app with an ASGI adapter](https://encore.dev/docs/frameworks) |
 | Starlette | [Queue a CSV export and download it when ready](services/python-starlette) | [Add a Pub/Sub subscriber in Python](https://encore.dev/docs/py/primitives/pubsub) |
@@ -101,9 +101,11 @@ Use `encore run stop` in the app directory to stop the session.
 
 ## Deploy to AWS or Google Cloud
 
-The optional Encore Platform can provision the resources declared in
-[`events.ts`](services/typescript-webhook-processor/events.ts) and deploy the service
-in your AWS account or Google Cloud project. The exact resources depend on the environment.
+When you connect your AWS account or Google Cloud project, the Encore Platform
+can set up the compute, networking and permissions needed to run your service.
+For the webhook example, it also provisions the database, topic and subscriptions
+declared in [`events.ts`](services/typescript-webhook-processor/events.ts).
+You can start with an empty cloud account and no Terraform configuration.
 
 | Component | [AWS](https://encore.dev/docs/platform/infrastructure/aws) | [Google Cloud](https://encore.dev/docs/platform/infrastructure/gcp) |
 | --- | --- | --- |
@@ -115,7 +117,13 @@ This requires a [paid plan](https://encore.dev/pricing) plus your cloud bill.
 Follow the deployment guide for [your AWS account](https://encore.dev/docs/platform/deploy/aws)
 or [your Google Cloud project](https://encore.dev/docs/platform/deploy/gcp) and check the
 [target environment, region and branch](https://encore.dev/docs/platform/deploy/deploying).
-The example declares a new database and topic. It doesn't import an existing database or queue.
+
+If you already manage your API and database with Terraform, you can
+[deploy the webhook processor alongside them](https://encore.dev/docs/platform/migration/from-iac).
+Terraform keeps managing those resources. Encore creates a separate database
+and topic for the processor. You don't need to import your existing resources
+or move them out of Terraform state.
+
 If your team manages all infrastructure, you can [use your own CI/CD pipeline](https://encore.dev/docs/self-host/ci-cd)
 and supply the resource configuration yourself.
 
@@ -210,11 +218,16 @@ empty app:
 
 | Template | Languages | Description |
 | -- | -- | -- |
+| [`fastapi-postgres-queue`](apps/fastapi-postgres-queue) | Python | FastAPI with Postgres and background jobs |
 | [`hello-world-go`](apps/hello-world-go) | Go | Hello World |
 | [`hello-world-python`](apps/hello-world-python) | Python | Hello World |
 | [`hello-world-rust`](apps/hello-world-rust) | Rust | Hello World |
 | [`hello-world-typescript`](apps/hello-world-typescript) | TypeScript | Hello World |
 | [`nextjs-postgres`](apps/nextjs-postgres) | TypeScript | Next.js with Postgres |
+| [`polar-checkout`](apps/polar-checkout) | TypeScript | Polar checkout and signed webhooks with Express |
+| [`resend-go`](apps/resend-go) | Go | Send a test email with Resend and `net/http` |
+| [`resend-typescript`](apps/resend-typescript) | TypeScript | Send email with Resend, Express and Pub/Sub |
+| [`temporal-orders`](apps/temporal-orders) | TypeScript | Process orders and retry shipments with Temporal and Postgres |
 | [`uptime-monitor`](apps/uptime-monitor) | TypeScript, Go, Python | Uptime Monitor |
 
 [`apps/README.md`](apps/README.md) describes how to write one.

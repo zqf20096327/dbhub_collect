@@ -5,7 +5,7 @@
 <h1 align="center">Redix</h1>
 
 <p align="center">
-  <strong>A blazing-fast, Redis-compatible server written in Rust for mission-critical distributed systems. Up to 2.66× the throughput of Redis, with shard-per-core execution, bounded-uncertainty time, and strict durability.</strong>
+  <strong>A blazing-fast, Redis-compatible server written in Rust for mission-critical distributed systems. Up to 7.73× the throughput of Redis in the measured SET workload, with shard-per-core execution, bounded-uncertainty time, and strict durability.</strong>
 </p>
 
 <p align="center">
@@ -23,7 +23,7 @@
 <p align="center">
   <a href="https://www.rust-lang.org/"><img alt="Rust 2024" src="https://img.shields.io/badge/Rust-2024-orange?style=flat-square&logo=rust&logoColor=white"></a>
   <a href="https://github.com/DrHazemAli/redix/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/badge/Checks-PASS-brightgreen?logo=github&logoColor=white"></a>
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+  <a href="LICENSE"><img alt="Redix Sustainable Use License 1.0" src="https://img.shields.io/badge/license-RSU%201.0-blue?style=flat-square"></a>
   <img alt="Redis-compatible" src="https://img.shields.io/badge/Redis--compatible-RESP2%20%7C%20RESP3-ff2bd6?style=flat-square">
   <img alt="TrueTime" src="https://img.shields.io/badge/Clock-Bounded%20uncertainty-9dff00?style=flat-square">
 </p>
@@ -40,7 +40,7 @@
 <p align="center"><strong>A Redis-compatible in-memory data server, written in Rust,<br>for workloads where every write and every millisecond counts.</strong></p>
 
 <p align="center">
-  <img src="docs/assets/repo/pillars.svg" alt="Drop-in: your Redis clients and redis-cli work unchanged. Faster: up to 2.66x Redis GET throughput. Safer: no lost writes, no early expiry, fenced locks. One binary: server, replica, cluster node, or Sentinel." width="100%">
+  <img src="docs/assets/repo/pillars.svg" alt="Drop-in: your Redis clients and redis-cli work unchanged. Faster: up to 7.73x Redis SET throughput and up to 2.04x faster 1 MiB reads. Safer: no lost writes, no early expiry, fenced locks. One binary: server, replica, cluster node, or Sentinel." width="100%">
 </p>
 
 <h3 align="center" style="padding: 12px">What only Redix gives you</h3>
@@ -114,15 +114,22 @@ Add Redix next to your current servers, compare it under real traffic, and move 
   <img src="docs/assets/repo/benchmarks-live.svg" alt="Animated benchmark illustration with requests flowing into Redix and throughput bars rising" width="100%">
 </p>
 
-Benchmarks conducted on 17 December 2026 on a 16-core Intel workstation under sustained background load, using `redis-benchmark` with 16 clients, pipeline depth 16, and 64-byte values over loopback TCP, with release builds and Redix at `--shards 16`. Figures are median requests per second.
+Benchmarks conducted on **20 December 2026** under sustained background load on an Intel Core i9-9880H workstation (8 physical cores / 16 threads, 16 GB RAM, macOS 15.7.5) using a validated C pipeline client, 64-byte values over loopback TCP, with release builds (`lto = "fat"`, `codegen-units = 1`) and Redix at `--shards 16`. Figures are median requests per second across 5 alternating paired trials of 3,000,000 timed operations per configuration and workload; host load at start was `5.86 6.41 5.69`.
 
-| Concurrent pipelined workload | Redis | Redix 1.0.0 |
-|---|---:|---:|
-| GET | 704,172 | 1,875,257 |
-| SET | 543,166 | 1,164,010 |
-| 80/20 mixed | 632,422 | 1,676,650 |
+| Configuration | Workload | Redis 7.4.7 | Redix 1.0.1 | Ratio |
+|---|---|---:|---:|---:|
+| 1c-P256 | GET | 1,201,932 | 6,176,614 | **5.14×** |
+| 1c-P256 | SET | 840,045 | 6,489,405 | **7.73×** |
+| 1c-P256 | 80/20 mixed | 871,841 | 4,694,740 | **5.38×** |
+| 16c-P16 | GET | 687,126 | 2,478,180 | **3.61×** |
+| 16c-P16 | SET | 565,433 | 2,639,778 | **4.67×** |
+| 16c-P16 | 80/20 mixed | 640,039 | 2,448,692 | **3.83×** |
 
-The final benchmark run completed 168 trials across 5,505,024 timed operations with zero response validation failures.
+Every benchmark reply was validated by the client with **zero validation failures**. Server user CPU per operation was **0.047 µs GET / 0.050 µs SET** for Redix at 1c-P256 versus **0.700 µs / 1.053 µs** for Redis; at 16c-P16 it was **0.193 µs GET / 0.207 µs SET** for Redix versus **0.990 µs / 1.347 µs** for Redis. On this host, a no-op loopback responder measured roughly 2.45–2.55M req/s under the 16c-P16 protocol and roughly 4.9–6.8M req/s under the 1c-P256 protocol. The 16c-P16 Redix results are at the local loopback ceiling, and the 1c-P256 results approach their separate single-connection ceiling.
+
+For large reads, values ≥16 KiB use a zero-copy vectored write path: 1 MiB GET measured **3.38–5.84 GB/s** for Redix versus **2.24–3.08 GB/s** for Redis (**1.46–2.04×**).
+
+Benchmark data: revised Redis comparison [JSON](docs/benchmarks/2026-12-20-redis-vs-redix.json) · [CSV](docs/benchmarks/2026-12-20-redis-vs-redix.csv) · [TXT](docs/benchmarks/2026-12-20-redis-vs-redix.txt); canary-vs-current fast-path pair [JSON](docs/benchmarks/2026-12-20-fastpath.json) · [CSV](docs/benchmarks/2026-12-20-fastpath.csv) · [TXT](docs/benchmarks/2026-12-20-fastpath.txt); original saved run [JSON](docs/benchmarks/2026-12-20.json) · [64-byte CSV](docs/benchmarks/2026-12-20.csv) · [large-read CSV](docs/benchmarks/2026-12-20-large-read.csv). Benchmark client sources: [benchmark_client.c](tools/benchmark_client.c), [bulk_read_client.c](tools/bulk_read_client.c).
 
 Open the [interactive benchmark visualization](docs/assets/repo/concurrency.svg) for neon line-chart views, or read the [full benchmark details](docs/deep-dives/14-benchmarks.md#results).
 
@@ -152,7 +159,7 @@ The checks cover formatting, clippy, workspace tests, crate boundaries, protocol
 
 Contributions are welcome. Good places to start are command coverage against Redis, client library compatibility tests, and the docs. If Redix is useful to you, [star the repository](https://github.com/DrHazemAli/redix) so more engineers find it, and share it with the people who run Redis in production.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [LICENSE](LICENSE). Redix is MIT licensed. Copyright (c) 2026 DrHazem Ali.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [LICENSE](LICENSE). Redix is licensed under the Redix Sustainable Use License 1.0 (`LicenseRef-Redix-Sustainable-Use-1.0`). Copyright © 2026 DrHazem Ali.
 
 ---
 

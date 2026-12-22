@@ -3,11 +3,11 @@
   <p><strong>Enterprise-grade, production-ready NestJS boilerplate with modern architecture patterns</strong></p>
 
 [![Node.js Version][node-image]][node-url]
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-blue.svg?style=flat-square)](https://www.typescriptlang.org/)
-[![NestJS](https://img.shields.io/badge/NestJS-12.x-E0234E.svg?style=flat-square&logo=nestjs)](https://nestjs.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.1.2-blue.svg?style=flat-square)](https://www.typescriptlang.org/)
+[![NestJS](https://img.shields.io/badge/NestJS-12.x.x-red.svg?style=flat-square&logo=nestjs)](https://nestjs.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
-[node-image]: https://img.shields.io/badge/node.js-%3E=_24.0.0-green.svg?style=flat-square
+[node-image]: https://img.shields.io/badge/node.js-%3E=_26.x-green.svg?style=flat-square
 [node-url]: https://nodejs.org/en/download
 
   <h3>Code Coverage</h3>
@@ -839,7 +839,7 @@ new RolePermissionValueObject({ action: 'read', resource: 'cat' }).equals(
 3. **Equality by value** — `equals(other)` returns `true` when both instances are of the same class and have deeply equal data
 4. **Immutability** — `freeze()` calls `Object.freeze(this)`. Call it at the end of the constructor.
 
-> **Important:** declare Value Object properties with `declare readonly prop: Type`, never `prop!: Type`. Since ES2022, class fields are part of JavaScript and SWC compiles them with these standard semantics by default (`useDefineForClassFields`, regardless of `target`), so a `prop!:` field is re-initialized to `undefined` after `super()` returns, wiping the values that `BaseValueObject` just assigned. Entities don't have this problem because they call `this.validate()` after `super()`.
+> **Important:** declare Value Object properties with `declare readonly prop: Type`, never `prop!: Type`. Since es2024, class fields are part of JavaScript and SWC compiles them with these standard semantics by default (`useDefineForClassFields`, regardless of `target`), so a `prop!:` field is re-initialized to `undefined` after `super()` returns, wiping the values that `BaseValueObject` just assigned. Entities don't have this problem because they call `this.validate()` after `super()`.
 
 **Constructor pattern:**
 

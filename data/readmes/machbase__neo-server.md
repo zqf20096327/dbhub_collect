@@ -104,16 +104,24 @@ The build automatically installs the versions specified in
 `magefiles/neo-web-version.txt` and `magefiles/neo-engine-version.txt`. Release
 archives are cached by version and platform under `tmp/release-cache`, so
 switching branches can reuse previously downloaded versions. The web UI and
-engine library are restored from the cache if they differ from the selected
+engine files are restored from the cache if they differ from the selected
 release. `go run mage.go test`, `testN`, and `testAll` also ensure that the
-selected engine is installed before running tests. The checked-in engine
-header is not replaced.
+selected engine is installed before running tests. Engine installation requires
+both the static library (`.a`) and `machEngine.h` from the same archive. It
+replaces the checked-in header in `spi/mach/native` if it differs.
 
 Run `go run mage.go install-neo-web` or `go run mage.go install-neo-engine` to
 download the selected release again and refresh its cache. A build replaces
 locally modified embedded UI files; use the server's `--ui` option to test a
 local web build instead. If replacing the UI fails and its backup cannot be
 restored, the error reports where the previous UI was retained.
+
+For integration tests that start Neo with `serve -d`, pass `--mach-port`
+with the same native port the test client uses, and pass `--bootlog` with a
+writable log path. The default SQL pool is checked before the daemon reports
+readiness. Neo briefly retries bad connections during that check, but startup
+still fails if the pool is unavailable. On failure, compare the boot log
+with `trc/machbase.trc` under the configured data directory.
 
 ## Web User Interface
 

@@ -110,6 +110,24 @@ The server does not start without a `JWTSecret` when `LoginMode` is not `"none"`
 
 In `"db"` mode a connection proves the password only when PostgreSQL asks for one (password, md5 or scram-sha-256 in `pg_hba.conf`). Under `trust`, `peer`, `ident` or certificate authentication `/token` refuses every login, unless `LoginAllowTrust` is set, for development only (`SMOOTHDB_DEBUG` sets it). An empty password and the name of the authenticator are always refused.
 
+#### Request variables
+
+As in PostgREST, every request publishes itself to the database in transaction-local settings, so that policies, triggers and functions can read it with `current_setting`:
+
+* `request.jwt.claims`: the claims of the token, a JSON object with `role`.
+* `request.method`: the HTTP method, for example `POST`.
+* `request.path`: the path after the API root (after `/api/<database>`, or after `/api` with `ShortAPIURL`), for example `/rpc/my_function`.
+* `request.headers`: a JSON object of the headers, with lower-case names. The `Cookie` header is not in it.
+* `request.cookies`: a JSON object of the cookies.
+
+```sql
+SELECT current_setting('request.headers', true)::json->>'x-tenant';
+```
+
+As in PostgREST 16.4, there is no `request.jwt.claim.<name>` setting per claim: read the claims from `request.jwt.claims`.
+
+With `TransactionMode: "none"` the variables can be session settings; the connection resets them before it goes back to the pool.
+
 We will omit the Authorization header in the following examples.
 
 ### Create a database
@@ -171,6 +189,14 @@ POST /api/testdb/test HTTP/1.1
 ]
 ```
 
+With `?columns=` an insert or an update writes only the listed columns, and a listed key that a record lacks is NULL. With `Prefer: missing=default` such a key takes the column default instead, as in PostgREST. `?columns=` applies to a JSON body only: a CSV header or the fields of a form give the columns.
+
+#### Write preferences
+
+`Prefer: max-affected=n` limits the rows that an update, a delete or a function call can affect. It applies only together with `Prefer: handling=strict`. A write of more rows fails with 400 (PGRST124) and rolls back. A call of a function that does not return SETOF or TABLE fails with 400 (PGRST128). An insert has no limit.
+
+`Prefer: handling=strict` refuses a preference that smoothdb does not know with 400 (PGRST122). `handling=lenient`, the default, ignores it. smoothdb knows `timezone=` but does not apply it. `Preference-Applied` lists the preferences that the request applied.
+
 > [!IMPORTANT]
 > In these example we use the default configuration for SmoothDB.
 > To have fully PostgREST API compliancy, you should have a configuration similar to:
@@ -203,6 +229,8 @@ More conditions can be combined with the **and**, **or**, **not** operators ('an
 ```http
 GET /api/testdb/people?grade=gte.90&student=is.true&or=(age.eq.14,not.and(age.gte.11,age.lte.17)) HTTP/1.1
 ```
+
+The `any` and `all` modifiers compare a column with a list of values: `age=eq(any).{11,14,17}`, `name=like(all).{A*,*n}`. They apply to `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `like`, `ilike`, `match` and `imatch`. SmoothDB sends the list as one array parameter, `age = ANY($1)`, so PostgreSQL uses one index scan with all the values as keys. An `or=()` group with one of these operators on one column gets the same form: `or=(age.eq.11,age.eq.14)` becomes `age = ANY($1)`, and `and=(age.neq.11,age.neq.14)` becomes `age <> ALL($1)`. In a list, an unquoted `null` is a SQL NULL element and `"null"` is the string.
 
 Use the **select** parameter to specify which column to show:
 
@@ -240,6 +268,12 @@ Content-Range: 30-44/*
 
 If both limit or offset parameters and range are present, the latter has precedence.
 
+An embedded resource takes its own limit and offset. Prefix the parameter with the embed path, as for `order`. The page applies to the rows of each parent:
+
+```http
+GET /api/testdb/clients?select=id,projects(id,tasks(id))&projects.limit=2&projects.tasks.offset=1 HTTP/1.1
+```
+
 With `Prefer: count=exact` the total replaces the `*`. On a table, and on a STABLE or IMMUTABLE function, a ranged request reads the page and the total with two statements, so under READ COMMITTED a write committed between them can make the total differ from the page by that write (PostgREST reads both in one statement); a VOLATILE function is read once for both.
 
 ### Relationships
@@ -275,10 +309,29 @@ GET /projects?select=id,...clients(client_name:name) HTTP/1.1
 ]
 ```
 
+A spread on a one-to-many or many-to-many relationship gives one array per column, in the order of the embedded rows:
+
+```http
+GET /clients?select=name,...projects(project:name) HTTP/1.1
+```
+```json
+[
+	{"name":"Microsoft","project":["Windows 7","Windows 10"]},
+	{"name":"Apple","project":["IOS","OSX"]}
+]
+```
+
 You can nest relationships on multiple levels.
 
 ```http
 GET /api/testdb/clients?select=id,projects(id,tasks(id,name))&projects.tasks.name=like.Design* HTTP/1.1
+```
+
+A null filter on an embed name keeps the rows by the existence of related rows. The filters of the embed apply. The filter can go inside `or` and `and`:
+
+```http
+GET /api/testdb/projects?select=name,clients()&clients=is.null HTTP/1.1
+GET /api/testdb/client?select=*,clientinfo(),contact()&clientinfo.other=ilike.*main*&contact.name=ilike.*tabby*&or=(clientinfo.not.is.null,contact.not.is.null) HTTP/1.1
 ```
 
 ### Functions
@@ -375,6 +428,24 @@ GET /customers?select=name,orders(amount.sum()) HTTP/1.1
 ]
 ```
 
+An embed beside an aggregate is part of the group: the rows group by the columns and the embeds that the select lists.
+
+#### Aggregates with Spreads
+
+An aggregate groups by the columns of a to-one spread, at any depth:
+
+```http
+GET /orders?select=total:amount.sum(),...customers(name) HTTP/1.1
+```
+```json
+[
+  {"total":15000,"name":"Alice"},
+  {"total":22000,"name":"Bob"}
+]
+```
+
+An aggregate written inside a to-one spread moves up to the level that contains the spread. `select=order_date,...customers(signup:subscription_date.max())` gives the latest subscription date for each order date. An aggregate in a one-to-many or many-to-many spread answers `400` with the code `PGRST127`, as in PostgREST.
+
 #### Configuration
 
 Aggregate functions are enabled by default. To disable them, set `Database.AggregatesEnabled` to `false` in your configuration:
@@ -425,6 +496,8 @@ GET /api/testdb/employees?id=start.1&manager_id=recurse.all&select=id,name,__dep
 GET /api/testdb/employees?id=start.1&manager_id=recurse.all&select=id,name,__path&order=__path HTTP/1.1
 ```
 
+`order=__path` gives a depth-first (pre-order) walk: each node comes before its descendants, and siblings come in the order of their keys. `order=__depth,<key>` gives a breadth-first walk: level by level, and in each level in the order of the key (`order=__depth,id`).
+
 **Edge tables (`via`).** Traverse a graph through a separate edge table with source/target columns. The edge table is a name in the schema of the request, without a dot. Add the `!both` hint to follow edges in either direction; filter which edges to follow with the standard `table.column` syntax (`eq`, `in`, `or`, …):
 
 ```http
@@ -437,6 +510,27 @@ A node reachable along several paths is returned once, at its shortest depth. Th
 Selecting or ordering by `__path` on a `via` walk is different: to carry a path the traversal has to enumerate every simple path of the graph, whose number grows exponentially with the depth (on a layered DAG of 650 nodes and 1800 edges: 797,161 paths for 490 reachable nodes, a walk of 1.2 s against 1 ms without `__path`). Ask for it on small graphs or with a small `recurse.N`. In single-table walks each node has one path, so `__path` costs nothing there.
 
 Embedding is not supported together with `via` traversal.
+
+### ltree Hierarchies
+
+The PostgreSQL [ltree](https://www.postgresql.org/docs/current/ltree.html) extension stores a hierarchy as a materialized path in one column, such as `Top.Science.Astronomy`. The standard operators query it:
+
+| Operator | SQL | Meaning |
+|----------|-----|---------|
+| `cd` | `<@` | the row is the given path or one of its descendants |
+| `cs` | `@>` | the row is the given path or one of its ancestors |
+| `match` | `~` | the row matches an lquery pattern |
+
+```http
+GET /api/testdb/tree?path=cd.Top.Science HTTP/1.1            # the subtree of Top.Science
+GET /api/testdb/tree?path=cs.Top.Science.Astronomy HTTP/1.1  # Top.Science.Astronomy and its ancestors
+GET /api/testdb/tree?path=match.*.Astronomy.* HTTP/1.1       # every path with an Astronomy label
+GET /api/testdb/tree?path=match.Top.*{1} HTTP/1.1            # the children of Top
+```
+
+`eq`, `gt`, `lt` and `order=path` use the ltree order, which lists a node before its descendants. The `any` and `all` modifiers and `or=()` groups combine several paths: `path=cd(any).{Top.Hobbies,Top.Science}`. An lquery that contains a comma, such as `*{2,}`, must be quoted inside `or=()` and `and=()`.
+
+Use ltree for a tree that changes rarely and is read often: a GiST index on the path column serves these operators, and a read does not walk the tree. Use a recursive query when the tree is a foreign key that changes often, or when you need the depth limits, the traversal filters or the edge tables described above.
 
 ### Read markers
 
@@ -860,7 +954,7 @@ The configuration file *config.jsonc* (JSON with Comments) is created automatica
 | SMOOTHDB_ADMIN_ROLES | AdminRoles (comma-separated list) |
 | SMOOTHDB_CORS_ALLOWED_ORIGINS | CORSAllowedOrigins (comma-separated list) |
 | SMOOTHDB_CORS_ALLOW_CREDENTIALS | CORSAllowCredentials (true/false) |
-| SMOOTHDB_DEBUG | true forces: AllowAnon: true, LoginMode: "db", LoginAllowTrust: true, EnableAdminRoute: true, AdminRoles: ["*"] when empty, EnableAdminUI: "true", Logging.Level: "trace", Logging.StdOut: true, EnableDebugRoute: true; it also accepts a JWTSecret passphrase shorter than 32 characters |
+| SMOOTHDB_DEBUG | true forces: AllowAnon: true, LoginMode: "db", LoginAllowTrust: true, EnableAdminRoute: true, AdminRoles: ["*"] when empty, EnableAdminUI: "true", Logging.Level: "trace", Logging.StdOut: true, EnableDebugRoute: true, Database.PlanEnabled: true, a random JWTSecret when empty; it also accepts a JWTSecret passphrase shorter than 32 characters. At startup the server logs one WARN line that lists the settings that stay relaxed. Do not use it in production |
 	
 ### Command line parameters
 
@@ -916,6 +1010,8 @@ ALTER ROLE reporting SET default_transaction_isolation = 'repeatable read';
 ```
 
 Only settings a role may change (`user` context, or granted with `GRANT SET ON PARAMETER` to the authenticator) are applied; `default_transaction_isolation` sets the isolation of the request's transaction. The settings are read at startup and on every schema cache reload (`NOTIFY smoothdb, 'reload schema'`). With `TransactionMode: "none"` a session keeps its connection, and the settings it was prepared with, until the connection goes back to the pool. A role's `DateStyle` keeps its field order (`DMY`, `MDY`, `YMD`) but the output stays ISO, so dates inside ranges and `date::text` in SQL come out ISO where PostgREST would print them in the role's style.
+
+A `timestamptz` value is written as PostgREST writes it: in the session `TimeZone`, with a numeric offset (`2026-12-21T11:00:00+01:00`, `+00:00` for UTC). The zone comes from the database or authenticator default, from the role's `timezone` setting, or from a function that runs `SET LOCAL timezone`. CSV carries PostgreSQL's text for the value (`2026-12-21 11:00:00+01`).
 
 ## Health Check Endpoints
 
@@ -1032,6 +1128,7 @@ This will automatically reload the schema cache whenever DDL operations (CREATE,
 
 - The listener automatically reconnects if the connection is lost, and reloads the schema cache of all databases after a reconnect
 - Schema reloads are performed asynchronously and do not block other operations
+- One reload runs at a time. The notifications that arrive during a reload collapse into one more reload, which starts when the running one ends. A migration that notifies once per statement thus costs a few reloads, not one per statement
 - If a specific database is not found or not active, the reload request for that database is ignored
 - Every reload also reads the [role settings](#role-settings) again
 

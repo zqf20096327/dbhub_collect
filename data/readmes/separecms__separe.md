@@ -10,7 +10,7 @@
 <p align="center">Structured content, a polished editing Studio, automations and a built-in MCP server, in one self-hosted Node process.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/release-0.206.0-2B3FD8" alt="Release 0.206.0">
+  <img src="https://img.shields.io/badge/release-0.212.0-2B3FD8" alt="Release 0.212.0">
   <img src="https://img.shields.io/badge/node-%E2%89%A524-141E6B?logo=node.js&logoColor=white" alt="Node.js 24+">
   <img src="https://img.shields.io/badge/storage-SQLite%20%C2%B7%20Postgres-0D1026" alt="SQLite or Postgres">
   <img src="https://img.shields.io/badge/license-AGPL--3.0%20%C2%B7%20MIT%20client-545A70" alt="AGPL-3.0 server, MIT client">
@@ -146,7 +146,7 @@ Or connect Claude Code, claude.ai or any MCP client to `/mcp` yourself:
 claude mcp add --transport http separe http://localhost:4400/mcp --header "Authorization: Bearer $AGENT_TOKEN"
 ```
 
-Then ask, for example, *"draft a post about our new office with a photo from this link"*. The agent gets about 30 core tools, `call_api` for any HTTP route, toolsets for more, and the project's schema in its context. Tokens carry Sanity's roles; a `contributor` agent writes drafts that wait in **Tasks** for a person ([Connect an agent](docs/getting-started/connect-an-agent.md)).
+Then ask, for example, *"draft a post about our new office with a photo from this link"*. The agent gets about 30 core tools, `call_api` for any HTTP route, toolsets for more, and the project's schema in its context. Tokens carry Sanity's roles; a `contributor` agent writes drafts that wait in **All tasks** for a person ([Connect an agent](docs/getting-started/connect-an-agent.md)).
 
 Coding agents in a website or plugin repository get **client skills** instead, with no MCP connection needed: `npx separe agents skills` (from the installed package), `npx skills add separecms/separe-skills`, or the plugin for Claude Code, Cursor and Codex (`/plugin marketplace add separecms/separe-skills`). `separe-best-practices` covers the schema as code, GROQ, typegen, every framework, images, Portable Text, visual editing, forms, languages, SEO and plugins; `separe-content-modeling` and `separe-migration` cover the rest.
 
@@ -180,7 +180,7 @@ Building a website: client skills. Editing content or administering: connect ove
 - A **Schema** screen that shows every type in words, and **Add document type**, a step-by-step builder that writes the same `defineType` code ([Schema](docs/guides/studio.md#schema))
 - **Writing mode** for long articles: Portable Text full screen (`⌘↵`) with article typography, a `/` menu, Markdown shortcuts, an outline, word count and a preview; blocks look like what they are while you edit, and plugins can preview their own blocks ([writing mode](docs/guides/studio/editor.md#writing-mode), [custom blocks](docs/guides/content-modeling/rich-text.md#custom-blocks))
 - **Visual editing**: the live site beside the editor, with click-to-edit ([visual editing](docs/guides/visual-editing.md))
-- Query playground with a visual query builder, Tasks, Submissions for form submissions, a Trash, and the full documentation under **Help**
+- Query playground with a visual query builder, an Inbox with every task, Submissions for form submissions, a Trash, and the full documentation under **Help**
 
 **Delivery**
 - GROQ-lite with projections, `->` dereferences, ordering, slicing, `match`, `references()` and helper functions ([GROQ-lite](docs/reference/groq-lite.md))

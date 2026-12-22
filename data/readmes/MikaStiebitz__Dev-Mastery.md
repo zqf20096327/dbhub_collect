@@ -2,7 +2,7 @@
   <h1>Dev Mastery</h1>
 
   <p><b>Learn the tools developers use by playing with them.</b><br/>
-  Two browser games so far: <a href="https://gitmastery.me">Git Mastery</a> and <a href="https://sqlmastery.app">SQL Mastery</a>. Free, no ads, nothing to install.</p>
+  Two browser games so far: <a href="https://gitmastery.me">Git Mastery</a> and <a href="https://sqlmastery.app">SQL Mastery</a>. Both free, no ads, nothing to install.</p>
 
   <p>
     <a href="https://gitmastery.me"><b>Play Git Mastery</b></a> ·
@@ -173,8 +173,9 @@ seven.
 
 ## ⭐ Support this project
 
-Dev Mastery is free, has no ads and needs no account. Sponsors pay for the domains, the hosting and
-the time that goes into new levels, and keep the whole thing open source.
+Dev Mastery has no ads and needs no account. Git and SQL Mastery are completely free, the other apps
+mostly are; their hardest course comes with Pro, a small one-time purchase. Sponsors pay for the
+domains, the hosting and the time that goes into new levels, and keep the code readable here on GitHub.
 
 <p align="center">
   <a href="https://github.com/sponsors/MikaStiebitz">
@@ -206,10 +207,10 @@ fighting their first merge conflict or their first `JOIN` helps even more.
 
 ## 📜 License
 
-Restricted Use License, see [LICENSE](./LICENSE).
+Restricted Use License, see [LICENSE](./LICENSE). © Mikkon Studios. Legal notice and privacy: [devmastery.org/impressum](https://devmastery.org/impressum/), [devmastery.org/datenschutz](https://devmastery.org/datenschutz/).
 
 ---
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/MikaStiebitz">Mika Stiebitz</a>
+  Made with ❤️ by <a href="https://github.com/MikaStiebitz">Mika Stiebitz</a> · Mikkon Studios
 </p>

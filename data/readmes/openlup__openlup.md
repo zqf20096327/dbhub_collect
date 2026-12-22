@@ -181,8 +181,8 @@ Install every package you use at the same exact version, and upgrade them togeth
 
 ## Status: stable 1.x
 
-OpenLup 1.0.0 began the stable 1.x line; the current npm package set is 1.15.0
-([upgrade notes](packages/core/docs/guide/upgrade/v1-15-0.md),
+OpenLup 1.0.0 began the stable 1.x line; the current npm package set is 1.16.0
+([upgrade notes](packages/core/docs/guide/upgrade/v1-16-0.md),
 [all releases](https://github.com/openlup/openlup/releases)). Earlier notes are in the
 [upgrade index](packages/core/docs/guide/upgrade/README.md).
 
@@ -253,9 +253,13 @@ npm run pretest
 npm run oss:published-tree -- --policy
 npm run oss:published-tree -- --inventory
 npm run oss:published-tree -- --typecheck
+npm run test:unit
 npm test
 npm run build
 ```
+
+For iterative verification of a local branch against `origin/main`, run
+`npm run preflight -- --affected` (or `npm run test:unit` for the Docker-free unit suite).
 
 These commands build the default static reference. The default source reference admits GET/HEAD catalogue/item and health reads;
 checkout, subscriptions, admin, API/BFF, cron and mutations refuse. The opt-in

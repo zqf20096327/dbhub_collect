@@ -21,7 +21,7 @@ Kontrolled Kaos coordinates AI-assisted development across specialists for archi
 
 Kontrolled Kaos is **not an AI model**. It works around compatible coding hosts and does not replace engineering judgment.
 
-**Current published release:** immutable [GitHub release `v1.13.0`](https://github.com/Baelfyre/Kaos/releases/tag/v1.13.0) (release ID `489887567`) targets `6708b67be5d4170af535c4c2ab1a5c5421306eab`. It adds read-only access to the verified Registry v0.5.0 catalog and Cloak’s optional pinned UI/UX reference shelf. These references remain advisory. No authenticated production runtime evidence provider exists yet (missing or unverified evidence fails closed), and experimental host-native Scribe and Dagger remain disabled.
+**Current published release:** immutable GitHub release v1.13.0 (release ID 489887567) targets 6708b67be5d4170af535c4c2ab1a5c5421306eab. Package version 1.14.0 is an owner-authorized source candidate for the advisory 3D Asset Engineering workflow. Exact-candidate qualification and publication are pending.
 
 The [v1.13.0 release record](docs/releases/v1.13.0-technology-stack-catalog-release-candidate.md) covers the trusted read-only Registry catalog and Cloak’s pinned UI/UX reference shelf. The [v1.12.4 release record](docs/releases/v1.12.4-adaptive-specialist-routing-release-candidate.md) covers routing recovery and adaptive specialist concurrency. Saver, Standard, and Extreme are resource preferences, not fixed specialist-count tiers; the explicit concurrency cap is a ceiling sized against independent work and eligible roles. Live provider capacity and automatic 429 backpressure remain unqualified. The [read-only public GitHub API data-handling addendum](docs/legal/V1_12_1_UTM_PUBLIC_GITHUB_API_ADDENDUM.md) describes the metadata requests and local-report boundaries; it does not enable that option automatically.
 
@@ -50,6 +50,7 @@ Conductor chooses the smallest useful specialist route. [Compatibility](docs/set
 | **Specialist coordination** | Focused roles, bounded execution, and handoffs | Tool access never creates permission |
 | **Assurance and governance** | Evidence-based validation and human-controlled boundaries | Passing tests never authorizes a merge |
 | **Technology stack fit** | `/compliance-registry catalog` reads the 12-matrix, 81-row catalog from trusted Registry release `registry-v0.5.0` | Reference-only guidance; Clockwork owns feasibility and final selection |
+| **3D asset workflows** | [3D Asset Engineering](skills/3d-asset-engineering/SKILL.md) guides stack selection, P0-P7 asset delivery, standards, and target checks | Advisory workflow; project contracts set acceptance, and Clockwork validates technical stack choices |
 | **Security and adversarial review** | [Cipher](skills/cipher/SKILL.md) provides scoped, evidence-based source review; [Dagger](skills/dagger/SKILL.md) supports authorized adversarial validation planning | Cipher runtime and live penetration testing remain unqualified; Dagger execution requires exact target-owner authorization, Conductor routing, a non-production target, and a passing guardrail |
 | **Optional visual refinement** | [Cloak](skills/cloak/SKILL.md) offers optional [8-point spacing and visual refinement](skills/cloak/VISUAL_REFINEMENT_8PT_GUIDE.md) | Advisory under project tokens, accessibility, and responsive behavior; rendered effectiveness needs rendered evidence |
 | **Supplemental UI/UX references** | The `/uiux-reference` command lets Cloak consult a pinned, category-routed reference shelf | Optional reference material; not a design gate, compliance rule, or dependency source |
@@ -90,7 +91,7 @@ Release governance uses a proportional [evidence-first relevance, validation, an
 
 ## Latest release
 
-**[Kontrolled Kaos v1.13.0](https://github.com/Baelfyre/Kaos/releases/tag/v1.13.0)** is the latest published GitHub source/plugin release (immutable release ID `489887567`, exact commit `6708b67be5d4170af535c4c2ab1a5c5421306eab`). It adds reference-only technology stack catalog access from Registry v0.5.0 and Cloak’s optional pinned UI/UX references. Live provider capacity and automatic 429 backpressure remain unqualified. See the [v1.13.0 release record](docs/releases/v1.13.0-technology-stack-catalog-release-candidate.md), [release history](docs/reference/releases/README.md), and [changelog](CHANGELOG.md).
+**[Kontrolled Kaos v1.13.0](https://github.com/Baelfyre/Kaos/releases/tag/v1.13.0)** remains the latest published GitHub source/plugin release. The v1.14.0 candidate adds the advisory 3D Asset Engineering workflow and is not published yet. The Compliance Registry 3D catalog remains outside trusted Registry v0.5.0, and Kaos's pinned UI/UX reference snapshot still has 19 entries. See the [v1.14.0 release candidate](docs/releases/v1.14.0-3d-asset-engineering-workflow-release-candidate.md), [release history](docs/reference/releases/README.md), and [changelog](CHANGELOG.md).
 
 ## Support
 

@@ -258,7 +258,7 @@ $db->query(
 ```
 SQL query after template conversion:
 ```sql
-SELECT * FROM `test` WHERE `id` IN ("123", "456")
+SELECT * FROM `test` WHERE `id` IN (123, 456)
 ```
 
 

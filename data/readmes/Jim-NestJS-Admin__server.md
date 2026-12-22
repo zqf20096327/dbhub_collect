@@ -1,5 +1,65 @@
 # jim-nestjs-admin-server
 
+**Jim NestJS Admin v1.0.0** · [四仓配套版本](https://jim-nestjs-admin.github.io/doc/changelog/releases.html) · [Compatible versions](https://jim-nestjs-admin.github.io/doc/en/changelog/releases.html)
+
+## 从最小项目开始 / Start small
+
+在开发库预览和写入时可加 `--lang en`。完整开发 MCP 的 `preview_spec`、`write_spec` 接收相同的 `lang`。生成内容和指纹不随语言改变。
+
+Use `--lang en` for English steps in codegen previews and writes. For the development MCP, pass `"lang": "en"`. With both source repositories clean, build the server and run `pnpm test:export` to verify the three export modes offline.
+
+在并排的干净源码仓中构建 server，确认本机开发环境，在 server 运行 `pnpm jim init ../base --setup`。核对 `selected` 仅含 `file`、`withExamples` 为 false，再追加 `--apply`。在新项目安装并构建后运行 `pnpm jim plan .agents/skills/jim-crud/references/resource.json`。按[创建指南](https://jim-nestjs-admin.github.io/doc/cli/create.html)生成、登记和验证权限。选会员会带上 CMS。未选的 CMS 和会员不会在空库建表，已有库保留历史和数据。
+
+Use `--modules` to select modules and `--with-examples` to copy removable scripts. The latter activates no modules. Read the [setup guide](https://jim-nestjs-admin.github.io/doc/en/cli/create.html) for CLI and MCP steps. Inspect `written`, keep manual edits and preview again before retrying `skipped` or `failed`. Never remove migration history to force an upgrade.
+
+## 可选演示 / Optional exercises
+
+演示脚本需用源仓或在创建时加 `--with-examples`。
+
+在独立工程按[采购示例](https://github.com/Jim-NestJS-Admin/server/blob/main/examples/delivery/README.md)核对两级审批和入库。Node 22.13+ 可运行 `node examples/delivery/check.mjs`，只使用临时账本和本机通知接收器。[会员帮助页](https://github.com/Jim-NestJS-Admin/server/blob/main/examples/nuxt-member/README.md)逐次检查会话和附件。工单转派与超时见 `test/stage6-smoke.e2e-spec.ts`，仅在独立测试库运行。
+
+Use the [local replay](https://github.com/Jim-NestJS-Admin/server/blob/main/examples/delivery/README.md) for purchase receipts and notification recovery. The [private help example](https://github.com/Jim-NestJS-Admin/server/blob/main/examples/nuxt-member/README.md) keeps site credentials on the server. These examples add no services to single-node deployments.
+
+## 设备台账与客户端撤权 / Device register and client revocation
+
+[手写](https://jim-nestjs-admin.github.io/doc/quick/manual.html)或[生成](https://jim-nestjs-admin.github.io/doc/quick/generate.html)同一个模块，先预览 `pnpm jim sync`，再迁移、同步菜单、更新套餐和角色。启用 OAuth 后，使用发现文档的 `revocation_endpoint` 撤销刷新令牌，并用旧访问令牌复测业务 MCP。仅有 JWT 的用户在个人中心撤销授权。
+
+Follow the [device tutorial](https://jim-nestjs-admin.github.io/doc/en/quick/manual.html) to register modules, migrate and grant access. With OAuth enabled, submit the refresh token to the advertised revocation endpoint, then check that MCP denies the old access token. JWT-only users can revoke the grant in their profile.
+
+[快速开始](https://jim-nestjs-admin.github.io/doc/guide/start.html) · [Jim CLI](https://jim-nestjs-admin.github.io/doc/cli/create.html) · [Docker](https://jim-nestjs-admin.github.io/doc/deployment/docker.html) · [1Panel](https://jim-nestjs-admin.github.io/doc/deployment/panel.html)
+
+## Docker 部署与回退 / Deploy and recover
+
+[1Panel 升级](https://jim-nestjs-admin.github.io/doc/deployment/panel.html)后运行 `node deploy/stack/panel.mjs --status`，再与发布记录逐项比较镜像 ID。离线 CLI 和开发 MCP 的 `imageIdentityVerified`、`recoveryReconciled` 始终为 false。[回切前](https://jim-nestjs-admin.github.io/doc/deployment/failover.html)核对实际业务记录与附件，超时写入先查结果。
+
+After a [1Panel upgrade](https://jim-nestjs-admin.github.io/doc/en/deployment/panel.html), compare image IDs from `node deploy/stack/panel.mjs --status` with the release record. CLI and development MCP leave both verification flags false. [Before failback](https://jim-nestjs-admin.github.io/doc/en/deployment/failover.html), reconcile confirmed writes, attachments and timed-out operations.
+
+启动时明确设置 `NODE_ENV`，发布镜像只接受 `production`。Linux 部署预检若提示 `RUNTIME_ACCOUNT_PERMISSIONS`，核对非敏感初始化脚本的 0644 权限，保持私钥和环境文件受限。跨机部署设置 `SHARED_VOLUME_ID` 并核对 [共享卷与主备切换](https://jim-nestjs-admin.github.io/doc/deployment/scale.html)。
+
+Set `NODE_ENV` explicitly. The release image requires `production`. Keep the MySQL init script readable by the container user and restrict secrets. For shared volumes configure `SHARED_VOLUME_ID` and follow the [cross-host drill](https://jim-nestjs-admin.github.io/doc/en/deployment/scale.html).
+
+空库自动创建 `jim_runtime`，API 与 Worker 仅有业务库的查询、插入、更新和删除权限。迁移沿用 `jim_app`。已有卷升级前先按[升级指南](https://jim-nestjs-admin.github.io/doc/deployment/rollback.html)配置独立的 `RUNTIME_DB_PASSWORD` 并建立账号。生产环境保留历史迁移，隐藏订单示例。1Panel 新装在 `deploy/stack/.env` 中设置唯一的 `JIM_PANEL_PROJECT`（例如 `jim_demo`）。目标 Linux 主机用本地 Docker socket，构建后执行 `node deploy/stack/panel.mjs`，启动前加 `--check`，启动后加 `--status`。旧卷没有归属标签时保留原编排并先做隔离恢复验证，禁止重建空卷冒充升级。
+
+The stack uses a separate DML account for API and Worker processes. Existing volumes need a one-time [account upgrade](https://jim-nestjs-admin.github.io/doc/en/deployment/rollback.html). For a new 1Panel install set a unique `JIM_PANEL_PROJECT` in `deploy/stack/.env`. Run `node deploy/stack/panel.mjs` on the Linux host, then repeat with `--check` before starting and `--status` afterwards. Keep legacy volumes on their original stack until an isolated restore has been verified.
+
+保留原单机 Node 入口和开发依赖 `deploy/docker-compose.yml`。完整栈位于 `deploy/stack/`，要求相邻的 admin 仓库。使用空库首次安装时，在 server 执行以下步骤。替换 HTTPS 地址，准备 `deploy/stack/tls/fullchain.pem`、`privkey.pem`，并保护生成的部署配置。初始端口只绑定到本机。
+
+```bash
+node deploy/stack/configure.mjs https://admin.example.org:8443 release-1
+# Install TLS files before continuing.
+pnpm build
+pnpm jim deployment
+cd deploy/stack
+docker compose config --quiet
+docker compose build api web
+docker compose up --no-build -d --wait --wait-timeout 240
+docker compose ps -a
+```
+
+首次使用 `JIM_MODE=init`。两个租户的 admin 分别改密后移除 BOOTSTRAP_PASSWORD、PLATFORM_PASSWORD，改为 `JIM_MODE=upgrade`。只由一次性任务执行迁移，默认 `all`，可选 [API 与 Worker 分离](https://jim-nestjs-admin.github.io/doc/deployment/scale.html)。保留已知可用镜像、数据库、队列、文件与密钥的一致备份。新版本不能读取旧结构时停止升级。
+
+Use [the handbook](https://jim-nestjs-admin.github.io/doc/en/deployment/docker.html) for first boot and [rollback](https://jim-nestjs-admin.github.io/doc/en/deployment/rollback.html) for existing data. The CLI and development MCP tool `inspect_deployment` read local inputs only. Run `JIM_STACK_TEST=1 bash test/compose-stack.sh` only in a clean disposable Linux checkout with a local Docker engine and a matching admin checkout. It creates temporary credentials, runs a separate stack and removes its own test volumes. Never run it on a production host.
+
 基于 **NestJS + TypeORM + MySQL** 的通用后台管理框架（后端）。写一次实体和配置，就能得到完整的增删改查接口、权限码、字段清单和页面描述；内置多租户、多级组织、数据权限、字段权限和代码生成器，适合作为企业后台项目的起点。
 
 > 前端项目：[Jim-NestJS-Admin/admin](https://github.com/Jim-NestJS-Admin/admin)（Vue 3 + Element Plus，基于 Pure Admin）
@@ -88,6 +148,10 @@ pnpm start:dev          # 开发模式启动，默认端口 3000
 > ⚠️ 完整初始化没有固定密码回退。`bootstrap:local` 只允许在 development 环境、本机地址和 `jim_admin_local` 库上运行，**请勿用于生产环境**；生产部署前务必修改密码和所有密钥。
 
 ## 常用命令
+
+生产启动禁止开启 `SWAGGER_ENABLED`、`CODEGEN_ENABLED` 或 `OPENAPI_EXPORT`。升级前移除旧的显式开关。开发 CLI、开发 MCP、OpenAPI 导出和 E2E 在独立副本使用。进程或项目 `.env` 标为生产时拒绝开发命令，仅保留 Jim 帮助、`pnpm jim deployment` 及不带 `--live` 的 `pnpm jim runtime`。写入、压测及现场检查前显式声明开发或测试环境，另行核实目标、凭据和清理授权。
+
+Production startup rejects Swagger, code generation and OpenAPI export flags. Remove these overrides before upgrading. Use a separate development or test checkout for tooling. When the process or project declares production, Jim only allows help, offline deployment checks and offline runtime checks.
 
 | 命令 | 作用 |
 | --- | --- |
@@ -474,3 +538,41 @@ node dist/scripts/jim.js upgrade v2.json v3.json --history history.json --audit 
 1. 在 server 以开发模式引导临时 `jim_admin_local`，保留本次临时引导凭据。设置 `DB_HOST` 和 `REDIS_HOST` 为 `127.0.0.1`，使用非默认端口。仅向验收进程传入 `JIM_CLUSTER_TEST=1`、独占的 `REDIS_KEY_PREFIX=cluster-local1:` 和已创建的私有 `SHARED_FILE_ROOT`。先停止同库其他消费者。
 2. 构建后运行 `node test/runtime-cluster.mjs`。脚本会在临时库启用实时通信、创建合成文件和健康任务。它先测单机，再启动两个 API 与两个 Worker，检查跨节点票据与注销、文件、重复任务、节点退出和 Redis 短时断连。40 次请求的本地采样仅供比较。清理本次临时环境，切勿保留验证码、凭据或原始日志。
 3. 单独进行浏览器验收时，可给本地测试代理的成功响应加 `X-Jim-Test-Node: a` 或 `b`。按真实菜单验收说明运行 admin 的 `node test/live-menu.mjs`，另传 `JIM_LIVE_NODES=2` 要求每个租户和宽度都访问到两台节点。仅验收代理添加标记，生产服务无需暴露拓扑。
+
+### 摘流与消费者诊断
+
+单机仍用 `APP_ROLE=all`。可选设置 `SHARED_VOLUME_ID`，并在共享目录根部预先放置内容相同的普通文件 `.jim-volume`。标识限 8–80 位英文字母、数字、下划线或短横线，不能使用凭据。缺失、符号链接或不匹配会阻止启动。相同标识只用于防止挂错卷，跨机共享还需在不同主机间上传、回读并核对文件字节和权限。
+
+滚动升级前核对迁移是否向后兼容、会话密钥、队列载荷和文件路径。先从代理移除该节点，再发送 SIGTERM。HTTP 入口拒绝新请求并返回 503，停止接入新的实时连接，给已进入应用的 HTTP 请求最多 30 秒的等待时间，随后进入 Nest 关闭流程。Worker 沿用队列关闭机制，编排器还需为在途作业留出时间。新节点的 `/health` 恢复后才接流。旧版本无法读取新数据时停止混跑，先在隔离环境验证快照恢复。
+
+在本机执行 `pnpm jim runtime --live` 或在非离线模式调用开发 MCP `inspect_runtime` 并传入 `{"live":true}`。两个入口只读本机 Redis 的聚合数据，不接受目标地址。无参数时仍离线。Worker 每 5 秒采样，心跳有效期 20 秒。
+
+| worker.state | 可以确认的情况 |
+| --- | --- |
+| recent | 近期至少一个消费者采样成功。waiting 和 active 为队列计数，oldestMs 为队首等待作业自创建以来的毫秒数，failures 为该 Redis 前缀累计记录的处理失败事件数，重试可能产生多次事件 |
+| missing | 可以读取 Redis，但心跳不存在。核对前缀、启动时间与消费者状态 |
+| unknown | 配置无效、非回环地址、Redis 无法读取或样本格式错误，不能推断队列为空 |
+
+心跳无法证明所有进程健康，也不覆盖尚未进入队列的数据库记录。检查业务表、发件箱和回执后再判断是否完成。外部结果未知时保留人工核对。
+
+### 故障演练命令
+
+沿用上方隔离验收条件，每条命令均在 server 运行。先构建一次，整个演练期间不要重建运行中的 dist。可使用现有 Compose 为每套环境指定独立项目名、端口和数据卷。真实菜单与混合负载使用全量示例模板，首次引导前开启开发代码生成。不要给已有租户自动增加菜单权限。
+
+| 命令 | 验收要点 |
+| --- | --- |
+| `node test/runtime-cluster.mjs browser` | 设置 `JIM_LIVE_MENU=1`、`CODEGEN_ENABLED=true`、两个生成根目录及可选的独占端口 `JIM_LIVE_PORT`。同级 admin 需安装依赖并能使用 Playwright 和 Chrome。脚本启动双 API、双 Worker 与仅监听回环地址的 Vite 代理，自动检查两种语言、宽度和节点 |
+| `node test/runtime-cluster.mjs recover` | 需要 supplier 示例。并发提交同一工作簿，分别在写入前、首行提交后和队列确认前终止执行者。验证剩余消费者接管、任务游标、行数、心跳过期与恢复、WebSocket 重新鉴权。先运行默认集群脚本启用实时通信 |
+| `node test/runtime-cluster.mjs upgrade` | 将可信的旧版构建、package.json 和旧版 test/runtime-node.mjs 按原目录放入 node_modules/.jim-previous。仅用于两版共用依赖且数据兼容的场景。核对混跑、回退单机与积压导入 |
+| `node test/runtime-cluster.mjs outage` | 阻断两个 API 和 Worker 到同一 MySQL 或 Redis 的连接，再恢复并回读业务结果 |
+| `node test/runtime-cluster.mjs handover` | 仅在另有一次性本机副本时设置 `JIM_NEXT_DB_PORT` 和 `JIM_NEXT_REDIS_PORT`，两端使用相同测试凭据。看到 READY_FOR_HANDOVER 后核对复制位置、隔离原主并提升测试副本，180 秒内输入 PROMOTED。脚本只验证应用，不代做切换 |
+| `node test/runtime-cluster.mjs load` | 只使用含 supplier 的全量合成快照，恢复到独立测试实例。DB_NAME 和 DB_USER 必须同名，例如 jimload123_test。账号只授权该测试库。使用独立 Redis、REDIS_KEY_PREFIX=cluster-jimload123: 和私有临时目录。长测命令拒绝开发库。默认每种模式 3 轮，每轮 1800 秒，可用 `JIM_SAMPLE_ROUNDS`、`JIM_SAMPLE_SECONDS` 缩短。测试令牌寿命应覆盖一轮，独立环境每分钟 IP 限额应容纳约 1200 次请求。ms 数组依次为 P50、P95、P99。请求按固定间隔发出，吞吐仅用于同负载对照，资源合计含消费者 |
+
+构建后设置 `JIM_RECOVERY_E2E=1` 运行 `pnpm test:e2e` 可跨进程竞争审批认领。带已生成巡检模块的独立项目在同一开关下运行巡检专项，还可复验计时器竞争。常规安装无需上述测试开关。结束后停止专用服务，清理本轮临时凭据、旧版构建和隔离数据。
+
+### 双节点专项验收
+
+沿用 `.github/workflows/check.yml` 的 cluster 隔离配置。仅在一次性本机开发专库、非默认端口、专用 Redis 前缀和独立共享目录中运行。先构建、初始化并确认无其他写入方。
+
+- 上传故障实验需要空附件表和空目录。设置 `JIM_UPLOAD_LAB=1`，执行 `node test/runtime-cluster.mjs uploads`。子进程会被强制中断，等待幂等锁自然过期，预期六条记录和两个故意留下的孤立对象。仅在销毁实验环境时一并清理。
+- 送审竞争需要独立导出项目，先按设备示例登记 `asset/access`、同步菜单、授予默认租户套餐并发布流程，审批人为默认租户管理员。设置 `JIM_ACCESS_LAB=1`，执行 `node test/runtime-cluster.mjs access`。会创建临时申请人、角色和单据，交换两个 API 验证撤权与重试顺序。

@@ -10,7 +10,18 @@ Verluma 是一套 TypeScript 全栈模板，包含 React 管理台和 Fastify �
 
 ## 快速开始
 
-准备 Node.js `>=26` 和 pnpm `12.29.0`。在仓库根目录选择一种启动方式。第一次看项目，先试轻量模式就够了。要跑后台任务或验证数据库并发，直接用 Docker。
+准备 Node.js `>=26` 和 pnpm `12.30.1`。在仓库根目录选择一种启动方式。第一次看项目，先试轻量模式就够了。要分开运行 API 和 Worker 或验证数据库并发，直接用 Docker。
+
+<!-- module:printing -->
+
+保留打印模块时，安装依赖后运行 `pnpm build:printing` 准备固定版本的 Typst 和中文字体。进入「系统管理 → 字典管理」，选择字典后点击「预览 PDF」，即可下载或打印完整清单。查看[打印样例](apps/api/src/features/printing/examples/README.md)。打印可以独立于导入导出使用。
+
+<!-- endmodule -->
+
+<!-- module:exports -->
+
+保留导入导出模块时，先安装 Go 1.27.5 和 Rust 1.92.0，运行 `rustup target add wasm32-unknown-unknown --toolchain 1.92.0`。每次首次安装依赖或更新文件引擎后，运行 `pnpm build:transfers`，再启动 API。API 与 Worker 使用同一份 `VERLUMA_TRANSFER_BUDGET`，本地示例在 `.env.example`。未配置预算时不受理新文件任务。上线前须在目标硬件上核实[容量与恢复](docs/testing.md#本地导出-smoke已安装导出模块)。
+<!-- endmodule -->
 
 ### 免 Docker 快速体验
 
@@ -23,7 +34,7 @@ pnpm dev:lite
 
 轻量模式用 PGlite 保存数据，用内存做缓存，上传的文件留在本机。首次启动会自动迁移并向空库写入演示数据。重启会保留数据。**只有想清空轻量数据库和上传文件时**才运行 `pnpm dev:lite --reset`，默认目录为 `.cache/dev-lite/`。
 
-如果任务一直显示待处理，先确认启动方式。轻量模式只记录待投递任务，Hatchet 替身不会执行它们。切到下面的完整环境后，需要在新环境里重新发起任务。
+轻量模式使用 Hatchet Embedded 和同进程 Worker 执行任务。首次启动需要下载并校验引擎及其独立 PostgreSQL 运行文件，也可先运行 `pnpm hatchet:assets`。预置完成后用 `VERLUMA_HATCHET_OFFLINE=1 pnpm dev:lite` 禁止下载。仅在可信开发网络使用，详情见[工作流说明](scripts/deploy/workflow/README.md)。
 
 ### 完整本地环境（Docker）
 
@@ -35,17 +46,34 @@ pnpm run setup --workflows
 pnpm dev:all
 ```
 
-`setup` 会在缺少 `.env` 时创建它，启动 PostgreSQL 18、Valkey、S3 兼容存储和 Hatchet Lite，执行迁移并写入演示数据。默认配置下，API 进程也会启动 Worker。打开[管理台](http://localhost:5173)登录，接口文档的实际地址见启动日志中的「API 文档」。
+`setup` 会在缺少 `.env` 时创建它，启动 PostgreSQL 18、Valkey、VersityGW 和 Hatchet Lite，执行迁移并写入演示数据。默认配置下，API 进程也会启动 Worker。打开[管理台](http://localhost:5173)登录，接口文档的实际地址见启动日志中的「API 文档」。
 
 启动失败时先运行 `pnpm run doctor`，查看哪项配置或连接有问题。需要检查数据库时，再运行 `pnpm run doctor --db --json`。它使用 `DATABASE_URL` 的应用账号，在只读事务中运行 9 条 [Splinter](docs/third-party-notices.md#supabase-splinter) 规则，检查主键、索引、行级安全策略、函数搜索路径、升级兼容性和自动清理。
 
 日志写入标准错误，标准输出为 JSON。`ok` 表示体检是否成功，即使为 `true` 也要看 `findings` 中的建议。`findings: null` 表示诊断未完成。查询出错或超时（10 秒）时，命令会以非零状态退出。
 
+省略 `--workflows` 时开发入口使用 Embedded。使用新开发库并设置 `STATE_PROVIDER=postgres` 后，setup 跳过 Valkey。原有本地 Silo 配置仍然连接旧卷。不要把历史卷挂给 VersityGW。旧 Silo 占用 9000 时，为新网关设置 `VGW_DEV_PORT=19000` 和 `S3_ENDPOINT=http://localhost:19000`。
+
+### 生产与内网部署
+
+在项目外初始化独立配置目录。生产默认 PostgreSQL 18、Redis / Valkey、外部 S3 和 Hatchet Lite。下面的命令选择 PostgreSQL 共享状态与本机对象存储。
+
+```bash
+pnpm deployment init ../erp-config --state postgres --storage versitygw
+pnpm deployment plan ../erp-config
+```
+
+`--state redis|postgres` 和 `--storage external|versitygw` 可独立选择。加 `--split` 分开运行 API 和 Worker，`--cluster` 连接已有 Hatchet。内网交付用 `pack`、`load` 和 `init --offline`。按[部署手册](scripts/deploy/README.md)填写域名、证书、密钥与模型配置，准备镜像和快照后再执行安装。存量部署请先在副本演练，切换状态后端需重新登录并对账额度和限流窗口。
+
 ### 开发终端
 
-日常开发用 `pnpm dev`。在交互终端中，它先启动 API，等 API 就绪再启动工作区 `apps/*` 下带 `dev` 脚本的客户端。非交互环境默认只启动 API，要同时启动客户端用 `pnpm dev:all`。
+日常开发用 `pnpm dev`。在交互终端中，它并行启动 API 和工作区 `apps/*` 下带 `dev` 脚本的客户端。管理台代理等待本次启动的 API 就绪后再转发请求。非交互环境默认只启动 API，要同时启动客户端用 `pnpm dev:all`。
 
-- 用 ← → 切换应用，↑ ↓ 选日志，Enter 看详情，Esc 回到最新日志。按 `e` 筛选异常，`q` 停止本次启动的服务。终端保留最近 500 条日志，更早的宽事件用 `pnpm logs` 查。
+- `pnpm setup` 会尝试安装当前平台的预编译终端，也可以单独运行 `pnpm dev install`。安装时校验 SHA-256 和协议。离线时设置 `VERLUMA_DEV_CONSOLE_OFFLINE=1`，将本机二进制及同名 `.sha256` 放入 `dist/dev-console/0.1.0/<平台>-<架构>/`。尚无发布包时，源码仓库可运行 `cargo build --manifest-path tools/dev-console/Cargo.toml --locked --release`。日常启动不下载，缺包时显示普通日志。
+- 按 `h` 仅看 HTTP，`e` 查看错误和告警。按 `/` 后输入普通文本或组合条件，如 `service:api method:post status:5xx duration:>500`、`path:/exports db:>10`。↑ ↓ 选中记录，Enter 打开详情，Tab 查看概览、请求、响应和调用链。`c` 复制查询命令，End 跟随最新，`?` 查看帮助。
+- ← → 选择服务，`r` 重启、`x` 停止、`s` 启动，`R` 重启全部。选中客户端按 `i` 转发键盘输入，Esc 返回。原生终端快捷键需要 macOS 或 Linux 和 Python 3.9+，其他环境转发标准输入。单个服务失败时保留会话。
+- `d` 转入后台，`pnpm dev attach` 重新连接。也可用 `pnpm dev up` 或 `pnpm dev up lite` 直接启动后台会话。每个工作区一个会话，`q`、Ctrl+C 或 `pnpm dev down` 关闭整个会话，包括其他已连接终端。
+- 用 `pnpm dev status --json` 查看服务，`pnpm dev restart admin` 单独重启管理台。`pnpm dev inspect <requestId>` 和 `pnpm dev trace <traceId>` 查询会话内允许展示的详情。正文只留在内存，最多保留 10 分钟，缓存满时提前淘汰。终端列表显示最近 500 条，历史摘要可用 `pnpm logs --trace <业务或 OTel ID>` 查询。
 - 单独启动某个应用用 `pnpm dev:api`、`pnpm dev:admin` 或 `pnpm dev <应用目录名>`。设置 `VERLUMA_DEV_PLAIN=1` 可切换为普通文本输出。
 
 <!-- template:start -->
@@ -62,7 +90,7 @@ pnpm install --frozen-lockfile
 pnpm context
 ```
 
-最后一条命令列出新工程的业务领域。默认保留全部模块。要先看将生成哪些内容，可在 `template create` 命令后加 `--dry-run`。只想保留核心功能时加 `--without ai,external,approvals,departments,exports,imports,ops`，也可以只列出要移除的几项。导入和导出共用页面，必须同时保留或移除。
+最后一条命令列出新工程的业务领域。默认保留全部模块。要先看将生成哪些内容，可在 `template create` 命令后加 `--dry-run`。只想保留核心功能时加 `--without ai,external,approvals,departments,exports,imports,ops,printing`，也可以只列出要移除的几项。导入和导出共用页面，必须同时保留或移除。
 
 生成器会根据所选模块重建注册表、路由树、Cedar Schema 和初始迁移。`my-app` 是目录名。要一起更换包名和数据库角色名，建议在首次初始化数据库前按[模板定制指南](https://zheqi.mom/docs/create-project)运行 `pnpm rename`。随后按上文启动新工程。
 

@@ -3,6 +3,11 @@
 [![Go Report Card](https://goreportcard.com/badge/github.com/makiuchi-d/migy)](https://goreportcard.com/report/github.com/makiuchi-d/migy)
 [![LICENSE](https://img.shields.io/github/license/makiuchi-d/migy)](https://github.com/makiuchi-d/migy/blob/main/LICENSE)
 
+> [!IMPORTANT]
+> **This repository has been archived.**
+> `migy` and `pigy` have been merged into [migsql](https://github.com/makiuchi-d/migsql).
+> Please use [github.com/makiuchi-d/migsql](https://github.com/makiuchi-d/migsql) instead.
+
 ![migy](migy.png)
 
 `migy` is a simple, standalone tool for managing SQL migrations on MySQL.

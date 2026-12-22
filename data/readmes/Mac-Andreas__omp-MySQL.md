@@ -8,7 +8,7 @@ Clean-room. Mandatory TLS. Prepared statements. Argon2id password hashing.
 Tested live on MySQL 5.7 → 9.2.
 
 [![release](https://img.shields.io/github/v/release/Mac-Andreas/omp-MySQL?label=release)](https://github.com/Mac-Andreas/omp-MySQL/releases/latest)
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20Raspberry%20Pi%20%7C%20macOS-informational)](#install)
 [![MySQL](https://img.shields.io/badge/MySQL-5.7%20%E2%86%92%209.x-orange)](#mysql-server-support)
 [![wiki](https://img.shields.io/badge/docs-wiki-success)](https://github.com/Mac-Andreas/omp-MySQL/wiki)
@@ -55,7 +55,7 @@ plugin, rebuilt for modern MySQL and the open.mp Component SDK with an
 industry-standard (JDBC / DB-API style) API.
 
 - **Author:** Xyranaut · **Org:** Mac Andreas
-- **License:** [MIT](LICENSE) — use it anywhere, including closed-source gamemodes.
+- **License:** [MITNC-1.0](LICENSE) (MIT + NO CLAUDE) — use it anywhere, including closed-source gamemodes.
 - **Ships:** Windows `.dll` + Linux `.so` (32-bit, the open.mp server arch) + Raspberry Pi `.so` (arm64) + macOS `.dylib` (arm64).
 
 ### Highlights

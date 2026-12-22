@@ -21,7 +21,7 @@ Antares is still under active development and new features arrive with every rel
 🗳️ Polls:
 
 - **[Which is the main OS you use Antares on?](https://github.com/antares-sql/antares/discussions/379)**
-- **[Which database do you use the most?](https://github.com/antares-sql/antares/discussions/594)**
+- **[Which database engine would you like to see next in Antares?](https://github.com/orgs/antares-sql/discussions/1096)**
 
 ## Key features
 
@@ -216,6 +216,8 @@ Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/d
       <td align="center"><a href="https://hit53.fr"><img src="https://avatars.githubusercontent.com/u/18170201?v=4?s=100" width="100px;" alt="Kova53"/><br /><sub><b>Kova53</b></sub></a><br /><a href="https://github.com/antares-sql/antares/commits?author=Kovania" title="Code">💻</a></td>
       <td align="center"><a href="https://github.com/devag-al"><img src="https://avatars.githubusercontent.com/u/125698684?v=4?s=100" width="100px;" alt="devag-al"/><br /><sub><b>devag-al</b></sub></a><br /><a href="https://github.com/antares-sql/antares/commits?author=devag-al" title="Code">💻</a></td>
       <td align="center"><a href="https://github.com/carlos-mora"><img src="https://avatars.githubusercontent.com/u/3001367?v=4?s=100" width="100px;" alt="Carlos Mora"/><br /><sub><b>Carlos Mora</b></sub></a><br /><a href="https://github.com/antares-sql/antares/commits?author=carlos-mora" title="Code">💻</a></td>
+      <td align="center"><a href="https://github.com/mountaa"><img src="https://avatars.githubusercontent.com/u/125566357?v=4?s=100" width="100px;" alt="mountaa"/><br /><sub><b>mountaa</b></sub></a><br /><a href="#translation-mountaa" title="Translation">🌍</a></td>
+      <td align="center"><a href="https://github.com/hatch01"><img src="https://avatars.githubusercontent.com/u/42416805?v=4?s=100" width="100px;" alt="hatch01"/><br /><sub><b>hatch01</b></sub></a><br /><a href="#platform-hatch01" title="Packaging/porting to new platform">📦</a></td>
     </tr>
   </tbody>
 </table>

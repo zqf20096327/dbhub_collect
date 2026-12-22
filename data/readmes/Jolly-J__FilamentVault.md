@@ -1,170 +1,226 @@
 <div align="center">
 
-<img src="frontend/public/logo.png" width="88" alt="耗材库 Logo" />
-
 # 耗材库 · FilamentVault
 
-实用主义 3D 打印耗材管理库 —— 桌面客户端 + 局域网广播 H5 移动端 + Docker / NAS 一套源码双形态。
-
-简体中文 · [English](README.en.md)
-
-![License](https://img.shields.io/badge/license-MIT-orange.svg)
-![Platform](https://img.shields.io/badge/platform-macOS%20DMG%20%7C%20Windows%20ZIP%20%7C%20Mobile%20H5%20%7C%20Docker-lightgrey.svg)
-![Stack](https://img.shields.io/badge/stack-React%2019%20%2B%20Go%20%2B%20SQLite-informational.svg)
-
-<br />
-
-<img src="assets/screenshots/01-overview.png" width="96%" alt="耗材库总览工作台" />
+**3D 打印耗材与配件管理 App**
 
 </div>
 
----
+<picture>
+  <source media="(max-width: 640px)" srcset="assets/screenshots/hero-zh-mobile.webp">
+  <img src="assets/screenshots/hero-zh.webp" width="100%" alt="打印 8 小时，等一颗螺丝 3 天。装配需要 4 颗 M3×30 螺丝，手边只有 3 颗。开打前，先查耗材库。">
+</picture>
 
-## 为什么做这个？
+<div align="center">
 
-入坑 3D 打印之后，耗材很容易越囤越多。抽屉和防潮箱里塞了二三十卷料，每次切片前最烦的几件事基本都一样：
+按颜色找线材，按规格找配件，补货前查价。<br>
+数据保存在本机，无需注册或连接打印机。
 
-- 这个颜色的 PLA / PETG 到底还有没有，还是只剩一卷刚拆封的；
-- 看起来很像的红、蓝、灰，到底是哪家买的、色号是多少；
-- 上次是在拼多多、抖音还是淘宝买的，单价多少、划不划算。
+[macOS ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-mac-arm64.dmg) · [Windows ↓](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-win-x64.zip) · [Docker](#docker) · [English](README.en.md)
 
-我也看过不少通过 **MQTT 读取打印机任务**来自动扣减耗材克数的开源方案，但在日常实际打印里用下来**并不准确**：换料冲刷、擦料塔、中途打废、手动换卷、或者同一台机器临时切了非台账里的料，都会让克数台账越漂越远，用久了反而要花更多精力去手工校对重量。
+</div>
 
-所以这个项目现阶段选择了一条**更实用、零心智负担、尽量降低使用门槛**的路线：
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/screenshots/wall-zh-dark-mobile.webp">
+  <source media="(max-width: 640px)" srcset="assets/screenshots/wall-zh-light-mobile.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/wall-zh-dark.webp">
+  <img src="assets/screenshots/wall-zh-light.webp" width="100%" alt="耗材库按颜色和拆封状态管理线材，配件库按规格和位置管理零件。支持低库存提醒、历史价格查询、手机访问、本地存储和可选的 AI 截图录入。">
+</picture>
 
-1. **先把「整卷库存」和「颜色本身」管明白**：按 **未拆封 / 已拆封 / 已耗尽** 管整卷流转，点一下就能拆封或耗尽一卷；用不透明的高保真色卡直接看清手头有哪些颜色（包括丝绸光泽、透明棋盘格预览），再配上购买渠道和单价流水，切片前扫一眼就知道用哪卷、要不要补货。
-2. **关于自动消耗的后续思考**：目前确实在继续研究怎么把消耗记录做得更准、尽量朝全自动演进，但前提是不把误差带进台账、不给用户添乱。如果你有好的思路，欢迎直接来提 Issue 聊聊。
-3. **不只局限拓竹，也不只做 Docker 版**：
-   - **多品牌色库覆盖**：内置 **6 大主流品牌 2,728 色官方色库**（Bambu Lab、Polymaker、eSUN、SUNLU、R3D、TINMORRY），同时支持自定义耗材；**如果你常用的品牌（如 Prusament、Overture、Elegoo、Creality、Anycubic、Hatchbox 等）暂时没有，欢迎直接提 Issue，我会持续适配并支持应用内一键同步**。
-   - **桌面端 + 移动端 H5 广播 + Docker**：为了让大家拿来就能用，不要求必须提前准备一台 24 小时开着的 NAS，项目用**同一套前后端源码**提供了 **macOS DMG / Windows 便携 ZIP 桌面客户端**，并在设置里内置**一键局域网广播 + 二维码**——电脑开着时用手机浏览器扫码就能看 H5 响应式界面，在打印机旁随手点拆封/耗尽（目前移动端通过客户端局域网 H5 方式支持，后续也可以配合 Docker 版随时访问）；有 NAS 的玩家同样可以用 **Docker Compose** 部署。
+<h2 align="center">上次那抹蓝，还剩 2 卷。</h2>
 
----
+![按颜色浏览 32 卷示例库存，右侧可见最近采购和只剩一卷的规格](assets/screenshots/zh-library.webp)
 
-## 写在前面（使用前必看）
+<details>
+<summary>从 2,728 色里找同款，按卷记库存</summary>
 
-- **关于作者环境与发布形态**：这个项目是围绕我自己日常打印折腾出来的实用工具，**力求拿来即用、简单便捷**，也欢迎提 Issue 或 PR 一起完善（特别是补充各家官方耗材色库）。
-- **关于 Windows 版本**：作者本人目前只有 Mac，没有 Windows 电脑，因此 Windows 便携 ZIP 版由 GitHub Actions 自动构建打包，**尚未在 Windows 实机上做过完整测试**。如果遇到安装、界面或防火墙授权问题，欢迎提 Issue 反馈。
-- **关于软件语言与 Docker 验收进度**：软件现已支持**按系统语言自动识别中/英文（中文系统加载简体中文，其余环境默认英文）**，并可在「设置 → 语言与货币符号」中手动切换语言及货币符号（`CNY ¥ / USD $ / EUR € / GBP £ / JPY ¥`）；Docker 前后端分离版本也已在极空间 Z4 NAS（`linux/amd64`）上完成实机全链路部署与持久化验收。
-- **关于系统拦截提示（首次打开必看）**：个人开源项目没有购买付费的 Apple 公证和微软代码签名证书，首次打开时系统会默认拦截。**macOS 的 DMG 与 Windows 的 ZIP 包内部均已直接附带中/英文两份离线《首次打开说明》（`首次打开说明.pdf` / `First-Open-Guide.pdf`）**，照着放行一次即可：
-  - **macOS（DMG）**：打开 DMG 将「耗材库.app」拖入「应用程序」→ 尝试双击打开一次（提示后点 **完成**，别移到废纸篓）→ **系统设置 → 隐私与安全性 → 安全性 → 仍要打开**；也可对照 DMG 里的说明 PDF 操作。
-  - **Windows（ZIP）**：右键将整个 ZIP **全部解压缩**到普通目录后再双击运行（别在压缩包预览里直接打开），出现 SmartScreen 蓝屏提示时点击 **更多信息 → 仍要运行**。
+要补打一个蓝色盖子？按色系筛选，再核对品牌和色号。图里的宝石蓝还剩 2 卷，其中 1 卷已经拆封。拆封或用完时记一次，不用每次打印后称重。
 
----
+内置 Bambu Lab、Polymaker、eSUN、SUNLU、R3D 和 TINMORRY 共 **2,728 色**。可自定义色卡，预览透明与丝绸效果。同步前能查看差异，自己修改过的条目会保留。
 
-## 实际界面预览
+</details>
 
-### 1. 多维筛选项与工作台细节
+<h2 align="center">差的那颗螺丝，就在 A1 盒。</h2>
 
-打开就是常用统计、多维筛选和颜色直观大色卡，右侧能直接看到最近采购和只剩 1 卷的低库存提醒。
+![配件库中的 M3 螺丝规格矩阵、收纳位置、待补货和最近领用](assets/screenshots/zh-parts.webp)
 
-<p align="center">
-  <img src="assets/screenshots/10-filters.png" width="88%" alt="搜索排序与五维筛选项" />
-</p>
+<details>
+<summary>整盒入库，按颗领用</summary>
 
-### 2. 内置 6 品牌 2,728 色官方色库 & 耗材详情
+装盖子要用 4 颗螺丝，手边只有 3 颗。打开配件库搜 `M3×30`，之前记下的 A1 盒里还有 12 颗。选中这个规格，领用 4 颗，确认前就能看到还剩 8 颗。
 
-新增耗材时可以直接从内置官方色库点选（自动带出品牌、材质、系列、色号、Hex 色值和透明标识），也支持自定义耗材和后续补充同款采购批次。
+十种长度的螺丝可以整盒录入，按规格记数量，整盒实付只记一次。螺母、轴承、磁铁和热端也可以记录位置、设置补货提醒。
 
-| 新增耗材（官方色库点选） | 耗材详情与批次流转 |
-| :---: | :---: |
-| <img src="assets/screenshots/03-add-filament.png" width="100%" alt="新增耗材官方色库弹窗" /> | <img src="assets/screenshots/04-detail-modal.png" width="100%" alt="耗材详情弹窗" /> |
+</details>
 
-### 3. 耗材库列表、分组视图与统计分析
+<h2 align="center">1,927 元，都买了什么？</h2>
 
-列表页固定列宽与超长文本滚动，支持在「列表 / 网格 / 采购流水」之间切换；总览还提供按 **色系、材质系列、品牌** 自动分组的视角，以及消费与库存结构统计。
+![打印总支出、在库卷数、颜色与材质分布](assets/screenshots/zh-stats.webp)
 
-| 耗材库列表与快捷操作 | 统计分析页面 |
-| :---: | :---: |
-| <img src="assets/screenshots/02-library-table.png" width="100%" alt="耗材库列表页面" /> | <img src="assets/screenshots/08-stats.png" width="100%" alt="统计分析页面" /> |
+<details>
+<summary>查历史单价，看耗材和配件各花多少</summary>
 
-| 按色系分组 | 按材质/系列分组 | 按品牌分组 |
-| :---: | :---: | :---: |
-| <img src="assets/screenshots/05-color-groups.png" width="100%" alt="色系分类视图" /> | <img src="assets/screenshots/06-series-groups.png" width="100%" alt="材质分类视图" /> | <img src="assets/screenshots/07-brand-groups.png" width="100%" alt="品牌分类视图" /> |
+采购流水记下日期、渠道、数量和价格。补货前可以查同一规格上次的成交价。
 
-### 4. 移动端 H5 局域网访问与色库同步设置
+图中线材花了 1,727 元，配件花了 200 元，合计 **1,927 元**。没填价格的采购单独提示，零元订单照常记录。
 
-桌面版默认仅监听本机回环地址，在设置页打开「局域网访问」开关后会开启局域网广播并生成二维码，**同一 Wi-Fi 下手机扫码直接打开响应式 H5 界面**，无需安装手机 App；下方也可以一键从 GitHub / jsDelivr 镜像无损同步最新官方色库。
+</details>
+
+<h2 align="center">换卷料，何必跑回电脑前？</h2>
 
 <p align="center">
-  <img src="assets/screenshots/09-settings.png" width="96%" alt="设置页面：局域网访问、主题切换与官方色库同步" />
+  <img src="assets/screenshots/zh-phone.webp" width="35%" alt="手机上的耗材搜索与双列色卡" />
+  &nbsp;&nbsp;
+  <img src="assets/screenshots/zh-hardware.webp" width="35%" alt="手机上的配件矩阵和领用余量预览" />
 </p>
 
----
+<details>
+<summary>同一局域网，手机扫码就能用</summary>
 
-## 核心功能
+电脑上打开「设置 → 局域网访问」，用同一网络下的手机扫码。浏览器直接打开同一份库存，电脑端要保持运行。
 
-- **多品牌官方色库（持续扩充）**：目前已内置 Bambu Lab、Polymaker、eSUN、SUNLU、R3D、TINMORRY 共 2,728 色官方数据，支持自定义新增与 GitHub / jsDelivr 远程无损合并更新；其他品牌欢迎提 Issue 适配。
-- **零负担整卷流转**：围绕 **未拆封 / 已拆封 / 已耗尽** 三个状态快捷流转，记录操作历史并保留库存下限与边界校验；不强行按克估算余量。
-- **采购批次与渠道追溯**：同一款耗材支持多批次补货入库，记录购买渠道、单价、总价与采购日期；统计金额自动兼容无价格的历史录入批次。
-- **多维度直观检索**：支持按色系、材质（PLA / PETG / ABS 等）、官方系列（如 PLA Matte / PLA Silk+）、品牌、状态、透明属性快速过滤，并提供色卡、色系、材质、种类、品牌和采购流水视图。
-- **桌面端 + 移动端 H5 + Docker 全覆盖**：
-  - **macOS DMG / Windows 便携 ZIP**：Electron 薄壳内嵌 Go + SQLite WAL 单二进制，解压/拖入即可用，安装包自带双语《首次打开说明》；
-  - **移动端 H5 支持**：桌面端一键开启局域网广播与二维码，手机浏览器扫码即用；
-  - **Docker / NAS 部署**：前后端分离编排（Nginx + Go 静态二进制），支持全量 JSON 备份导入导出与迁移。
+拿出一卷料就能标记拆封，装配时选中螺丝规格就能扣减数量。
 
----
+</details>
 
-## 快速使用与部署
+<h2 align="center">12 条明细，让 AI 先填。</h2>
 
-### 方式一：直接使用桌面客户端（推荐，零门槛）
+<p align="center">
+  <img src="assets/screenshots/zh-order.webp" width="380" alt="模拟订单中的耗材明细，共 12 卷，实付 537 元" />
+  <img src="assets/screenshots/zh-items.webp" width="380" alt="模拟订单中的配件明细，共 400 件，实付 76 元" />
+</p>
 
-1. 前往仓库右侧 **[Releases](../../releases)** 页面下载对应压缩包/镜像：
-   - macOS（Apple Silicon）：`FilamentVault-*-mac-arm64.dmg`（内附中/英文《首次打开说明.pdf》）
-   - Windows（x64 绿色便携版）：`FilamentVault-*-win-x64.zip`（解压后同目录附带中/英文《首次打开说明.pdf》）
-2. 首次运行请按包内附带的 PDF 说明放行一次。
-3. 需要用手机在打印机旁看库存或点拆封时，进入软件左侧 **设置 → 局域网访问** 打开开关，用手机扫二维码打开 H5 界面即可。
+<details>
+<summary>可选 · 外部助手整理，核对后入库</summary>
 
-### 方式二：Docker / NAS 部署（适合 24 小时在线）
+在桌面版接入支持看图的外部 AI 助手，把两张订单截图和这句话一起发给它。
 
-适用于群晖、极空间、威联通或任意 Linux 服务器。默认对外端口为 `18080`，SQLite 数据持久化在 `filament-data` 卷中：
+> 帮我把这批订单分类入库，按实付算，先给我核对一下。
 
-```bash
+示例中，京东一单有 4 种耗材、12 卷，实付 537 元。淘宝一单有 8 种配件、400 件，实付 76 元。核对下单时间、规格、数量和 **613 元** 的总金额，补齐缺失信息后，再让助手分别入库。
+
+开打前也可以把模型的零件清单发给助手，问一句「还缺哪些零件，各差多少？」
+
+</details>
+
+## 下载与开始使用
+
+[最新版与全部更新日志](https://github.com/Jolly-J/FilamentVault/releases) · [反馈问题或建议新品牌](https://github.com/Jolly-J/FilamentVault/issues)
+
+<details>
+<summary>下载与安装说明</summary>
+
+| 平台 | 安装方式 |
+| --- | --- |
+| [macOS · Apple Silicon](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-mac-arm64.dmg) | 打开 DMG，将「耗材库」拖入「应用程序」。 |
+| [Windows · x64](https://github.com/Jolly-J/FilamentVault/releases/download/v0.3.0/FilamentVault-0.3.0-win-x64.zip) | 完整解压 ZIP，再运行目录里的 `耗材库.exe`。 |
+| [Docker / NAS](#docker) | 用 Docker Compose 部署，支持电脑和手机浏览器访问。 |
+
+桌面安装包附中英文首次打开说明。macOS 版使用本地签名，未经 Apple 公证。Windows 版未使用商业代码签名，尚未在 Windows 实机上完整验证。
+
+</details>
+
+<details>
+<summary>第一次用？先记一卷料、一盒螺丝</summary>
+
+1. **从打印机上那卷料开始**。在「耗材库」点「新增耗材」，选好颜色，填 1 卷，状态选「已拆封」。
+2. **挑一盒常用螺丝**。在「配件库」点「整盒入库」，选尺寸、填数量，顺手记下盒号。
+3. **搜一次刚录入的规格**。看看余量和位置。下一次开打前，就从这里查起。
+
+</details>
+
+## 常见问题
+
+<details>
+<summary><strong>要给每卷耗材称重吗？</strong></summary>
+
+不用。耗材库按整卷计数，未拆封和已拆封的卷数相加就是当前库存。已耗尽的卷仍保留采购记录，应用不会估算每次打印后剩下多少克。
+
+</details>
+
+<details>
+<summary><strong>手机能在电脑关机后继续使用吗？</strong></summary>
+
+桌面版需要电脑保持开机并运行耗材库。手机与电脑连接同一局域网后，在「设置 → 局域网访问」扫码即可。如果希望随时访问，可以把服务部署到常开的 NAS。
+
+</details>
+
+<details>
+<summary><strong>数据存在哪里？怎么备份？</strong></summary>
+
+桌面版保存在本机，自己部署时保存在服务器上。可在「设置 → 数据管理与备份」导出 JSON。升级时请保留原数据目录，应用会在数据库结构变更前自动备份。
+
+</details>
+
+<details>
+<summary><strong>可以切换语言、外观和币种吗？</strong></summary>
+
+设置页支持简体中文与英文，可选浅色、深色或自动跟随系统。五种货币符号只改变显示，不换算金额。
+
+</details>
+
+## 技术与部署
+
+<a name="docker"></a>
+<details>
+<summary><strong>Docker Compose 与 NAS</strong></summary>
+
+在已安装 Docker Compose 的主机上运行以下命令。
+
+```sh
 git clone https://github.com/Jolly-J/FilamentVault.git
 cd FilamentVault/deploy
 docker compose up -d --build
 ```
 
-启动后在浏览器或手机访问 `http://<你的NAS或服务器IP>:18080` 即可。
+打开 `http://<主机局域网地址>:18080`。默认使用 `filament-data` 卷持久化数据。网页和常规 API 免登录，请仅向可信网络开放。
 
-> **说明**：已完成在极空间 Z4 NAS（`linux/amd64` Docker 26）上的双容器实机部署验收（健康检查、2,728 色库同步、SQLite WAL 宿主机持久化、容器重启及桌面端/移动端 H5 跨机访问全部通过）。仓库 `deploy/` 目录同时附带了脱敏可配的 `docker-compose.zspace.yml` 与 `build-zspace.sh`，方便极空间或离线环境本地交叉编译后直接挂载部署。
+[标准编排](deploy/docker-compose.yml) · [极空间 Z4 模板](deploy/docker-compose.zspace.yml) · [极空间构建脚本](deploy/build-zspace.sh)
 
-### 方式三：本地源码运行与自行打包
+</details>
 
-环境要求：Node.js 20+、`pnpm` 9/10+、Go 1.24+（本仓库使用 Go 1.26）。
+<details>
+<summary><strong>给桌面版接入 AI 助手</strong></summary>
 
-```bash
-# 1. 安装前端与桌面端依赖
-pnpm --dir frontend install
-pnpm --dir desktop install
+1. 在运行耗材库的电脑上打开「设置 → AI 接入」。首次启用默认只读。录入订单选「录入与补货」，领用或盘点选「库存管理」。
+2. 将「复制接入指令」得到的内容发给同机、能运行本地命令的助手。保持耗材库运行，在系统弹窗里核对权限后授权，无需手填密钥。
+3. 订单截图发给支持看图的助手，建议先遮住收件信息。助手写入后刷新已打开的库存页面，即可看到变更。
 
-# 2. 本地同时启动前端 (Vite) 与后端 (Go + SQLite)
+专用通道仅在本机开放。局域网页面可以看示例，Docker / NAS 版不支持远程配对。三个权限等级都不允许通过 AI 专用接口删除数据。切换权限、撤销授权或关闭接入会使原密钥失效。
+
+同一系统账号下可访问密钥文件的程序能复用授权。AI 权限仅约束专用接口，网页与常规 API 仍免登录。[查看命令、预览和提交示例](skills/filament-vault/SKILL.md)
+
+</details>
+
+<details>
+<summary><strong>从源码运行与打包</strong></summary>
+
+项目使用 Node.js 22、pnpm 10 和 Go 1.26 构建。在仓库根目录执行以下命令。
+
+```sh
+pnpm --dir frontend install --frozen-lockfile
+pnpm --dir desktop install --frozen-lockfile
 npm run dev
-
-# 3. 自行打包桌面端安装包（产物输出至 desktop/release/）
-npm run desktop:build:mac    # macOS arm64 DMG
-npm run desktop:build:win    # Windows x64 便携 ZIP
 ```
 
-> 本地桌面版数据默认保存在系统应用数据目录（macOS：`~/Library/Application Support/耗材库/data/`；Windows：`%APPDATA%\耗材库\data\`），覆盖升级不丢数据。
+开发页面位于 `http://localhost:5173`，后端默认端口为 `8080`。在对应平台运行 `npm run desktop:build:mac` 或 `npm run desktop:build:win`，安装包输出到 `desktop/release/`。
 
----
+</details>
 
-## 项目结构
+<details>
+<summary><strong>项目结构与数据位置</strong></summary>
 
-```text
-FilamentVault/
-├── frontend/          # React 19 + TypeScript + Tailwind CSS 前端应用（适配桌面与移动端 H5）
-├── backend/           # Go + Gin + 纯 Go SQLite (modernc.org/sqlite WAL) 后端服务
-├── desktop/           # Electron 桌面端薄壳、双语首次打开说明 (guides/) 与打包脚本
-├── catalog/           # 内置 6 品牌 2,728 色官方色库清单与分品牌 JSON 数据
-├── deploy/            # Docker Compose（通用 & 极空间版）、Dockerfile、Nginx 与便携打包脚本
-├── scripts/           # 本地联调一键启动脚本 (dev.mjs)
-├── assets/            # README 展示截图资源
-└── .github/workflows/ # CI 检查与双端自动发布工作流
-```
+| 目录 | 内容 |
+| --- | --- |
+| [frontend](frontend/) | React 19、TypeScript、Tailwind CSS 和 shadcn/ui |
+| [backend](backend/) | Go、Gin、SQLite，含本机命令行工具 `fv` |
+| [desktop](desktop/) | Electron 桌面客户端、打包脚本和首次打开说明 |
+| [catalog](catalog/) | 色库清单与各品牌颜色数据 |
+| [deploy](deploy/) | 容器编排、反向代理与便携版构建 |
+| [skills](skills/) | AI 助手操作说明 |
 
----
+桌面版默认数据库目录为 macOS 的 `~/Library/Application Support/耗材库/data/` 或 Windows 的 `%APPDATA%\耗材库\data\`。开发环境使用 `backend/data/`。
 
-## License
+</details>
 
-本项目基于 [MIT License](LICENSE) 开源。
+[MIT License](LICENSE) · [English](README.en.md)

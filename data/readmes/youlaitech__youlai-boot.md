@@ -157,7 +157,7 @@
 
 ```
 youlai-boot/
-├── docs/                      # 项目文档与图片资源
+├── docs/                      # README 图片资源
 ├── sql/                       # 数据库初始化脚本
 ├── src/                       # 源码目录
 │   ├── auth/                  # 认证模块

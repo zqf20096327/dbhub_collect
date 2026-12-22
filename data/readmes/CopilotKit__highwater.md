@@ -23,6 +23,7 @@ Using an AI agent? Point it at [AGENTS.md](AGENTS.md).
 - **Accrued and cash.** Accrued is what was used, on the day it was used. Cash is what was paid, on the day the charge or invoice posted. The dashboard shows both on one scale; they differ mostly by billing lag and prepaid credits.
 - **Checks and alerts.** Spike, week over week, month running over, budget, new spender, payment problem, card near limit, stale source, and paying an account you cannot see (below). Slack posts when an alert opens and when its level rises; a new or raised CRITICAL alert mentions people. A morning digest, one message: open alerts, source health, what opened on the slower checks (week over week, new spender) and what closed since the last digest, and the AI keys at WARN or above; with `outputs.digest.chart` on, that text is the comment of the daily spend chart. An optional Notion tracker and a heartbeat URL.
 - **Dashboard.** `npm run highwater -- web` serves a services-first dashboard behind OpenID Connect sign-in, with an allow-list of users and a separate admin list.
+- **Month-end for finance.** The Month-end page (`/month-end`) lists each service's unbilled accrual for a closed month: usage in the month, minus the card charges and invoices that pay it so far (including those charged after month-end), biggest first, with each row's basis (provider-reported, estimate, or card charges). A service page's "Reconcile with another figure" walks from highwater's number to a figure from the books, line by line, to the cent or to an unexplained remainder. The overview, service and month-end tables download as .xlsx (or CSV), exactly as shown. Every signed-in user can use them. An export never carries a person or a card for a non-admin: the server cuts it (`src/dashboard/export.ts`).
 - **Card ledgers.** Card charges become line items of the services they pay for, are excluded with a reason (rent, travel, meals), or are held for review. Charges that look personal are listed for admins only.
 
 ![dashboard](docs/images/dashboard.png)
@@ -110,7 +111,7 @@ With `web.auth`, every other route is behind one login gate:
 
 - **Sign-in:** OpenID Connect (authorization code with PKCE). Provider today: Google. The ID token is verified, `email_verified` must be true, and the hosted domain must be in `allowed_domains`.
 - **Authorized users:** `web.auth.authorized_users` decides who gets in. A signed-in account that is not on the list gets a 403 page. The list is checked on every request, so removing someone ends their session at their next request.
-- **Admins:** `web.auth.authorized_admins` (each also an authorized user) see the admin-only parts: the Excluded row, personal-looking charges, and charge review. Everyone else never sees them. Admin does not imply access.
+- **Admins:** `web.auth.authorized_admins` (each also an authorized user) see the admin-only parts: the Excluded row, personal-looking charges, charge review, and each card-paid service's By person card (cardholder, card, line item). Everyone else never sees them. Admin does not imply access.
 - **Session:** an encrypted, HttpOnly, Secure, host-only cookie, 12 hours by default.
 
 **Local mode** (`HIGHWATER_LOCAL=1`, exactly `1`) replaces the sign-in for one person on their own machine: every request is `local@localhost`, an admin, and every page says so in a banner. It serves only requests whose socket peer is loopback, whose `Host` names this machine and that carry no proxy header (`src/auth/local.ts`), binds 127.0.0.1, and refuses to start under `NODE_ENV=production`, on a hosting platform, or with a `web.public_url` that is not localhost. Docker Compose uses it by default ("Run with Docker Compose" below).
@@ -161,7 +162,7 @@ The dashboard runs in **local mode**: no sign-in, for you on this machine only. 
 
 - Not included: the AI key runway monitor. Run it once with `docker compose run --rm --no-deps web runway`, and schedule that line with cron if you use it.
 - Compose points `DATABASE_URL` at its own Postgres; the `DATABASE_URL` in `.env` is not used. To change the local database password, set `POSTGRES_PASSWORD` in `.env` before the first start. It goes into a URL, so use only letters, digits and `- . _ ~` (`openssl rand -hex 24`).
-- The image is `ghcr.io/copilotkit/highwater:0.11.11`, the release this checkout belongs to (`HIGHWATER_VERSION` picks another tag; local mode needs 0.9.2 or later). To build it from your checkout: `docker compose -f compose.yaml -f compose.build.yaml up -d --build`.
+- The image is `ghcr.io/copilotkit/highwater:0.11.13`, the release this checkout belongs to (`HIGHWATER_VERSION` picks another tag; local mode needs 0.9.2 or later). To build it from your checkout: `docker compose -f compose.yaml -f compose.build.yaml up -d --build`.
 - `/healthz` answers 503 until each enabled source has had a good read. The container health check uses `/livez`.
 - Logs: `docker compose logs -f collector web`. Run any other command in the image: `docker compose run --rm --no-deps web config check`.
 - Stop: `docker compose down`. Stop and delete the database: `docker compose down -v`.

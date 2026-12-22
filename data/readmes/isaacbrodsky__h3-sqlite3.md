@@ -1,11 +1,19 @@
 # h3-sqlite3
 
-[![test-linux](https://github.com/isaacbrodsky/h3-sqlite3/workflows/test-linux/badge.svg)](https://github.com/isaacbrodsky/h3-sqlite3/actions)
+[![test-linux](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-linux.yml/badge.svg)](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-linux.yml)
+[![test-macos](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-macos.yml/badge.svg)](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-macos.yml)
+[![test-windows](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-windows.yml/badge.svg)](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-windows.yml)
+[![test-asan](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-asan.yml/badge.svg)](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-asan.yml)
+[![test-ubsan](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-ubsan.yml/badge.svg)](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-ubsan.yml)
+[![test-valgrind](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-valgrind.yml/badge.svg)](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-valgrind.yml)
+[![test-fuzzers](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-fuzzers.yml/badge.svg)](https://github.com/isaacbrodsky/h3-sqlite3/actions/workflows/test-fuzzers.yml)
 [![codecov](https://codecov.io/gh/isaacbrodsky/h3-sqlite3/branch/master/graph/badge.svg)](https://codecov.io/gh/isaacbrodsky/h3-sqlite3)
 [![H3 Version](https://img.shields.io/static/v1?label=h3&message=v4.6.0&color=blue)](https://github.com/uber/h3/releases/tag/v4.6.0)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/isaacbrodsky/h3-sqlite3/blob/master/LICENSE)
 
 [h3-sqlite3](https://github.com/isaacbrodsky/h3-sqlite3) provides bindings for the [H3](https://github.com/uber/h3) library to [SQLite3](https://sqlite.org/).
+
+Documentation: <https://isaacbrodsky.github.io/h3-sqlite3/>
 
 # Compile
 
@@ -314,32 +322,9 @@ select cell from h3_polygon_wkt_to_cells('POLYGON((-122.52 37.70,-122.35 37.70,-
 
 `containment` is `'center'` for cells whose center is in the polygon, which is the default, `'full'` for cells that are entirely in it, `'overlapping'` for cells that overlap it at all, or `'overlapping_bbox'` for cells whose bounding box overlaps it.
 
-# Test
+# Development
 
-Install `sqlite3` on Debian like systems, then in the build directory run:
-
-```bash
-ctest --output-on-failure
-```
-
-Tests are in [test](https://github.com/isaacbrodsky/h3-sqlite3/tree/master/test). The examples in the function reference in `docs/api` are also run as a test, and have to print the output that follows them.
-
-The tests of the binary geometries against SpatiaLite are run only if `sqlite3` can load `mod_spatialite` (`libsqlite3-mod-spatialite` on Debian like systems). Add `-DREQUIRE_SPATIALITE=ON` to the `cmake` command to fail instead of leaving them out.
-
-For a coverage report, which needs `gcc` and `lcov`:
-
-```bash
-cmake -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=ON ..
-make coverage
-```
-
-To run the tests under a memory or undefined behavior checker, add one of these to the `cmake` command, then build and run `ctest` as usual:
-
-* `-DENABLE_UBSAN=ON` builds the extension and H3 with UBSan.
-* `-DENABLE_ASAN=ON` builds the extension and H3 with ASan. This needs `gcc` on Linux.
-* `-DENABLE_VALGRIND=ON` runs the tests under Valgrind, which also checks for leaks.
-
-The source should be formatted with `clang-format` 23.
+Testing, fuzzing, coverage and formatting are covered in [development](docs/development.md).
 
 # License
 

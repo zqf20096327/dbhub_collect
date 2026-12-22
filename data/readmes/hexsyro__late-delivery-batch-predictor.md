@@ -51,6 +51,25 @@ flowchart TD
 
 ---
 
+## 🤗 Pretrained Model
+ 
+Experimental late-order classifier. Available on Hugging Face: [hexsyro/late-delivery-model](https://huggingface.co/hexsyro/late-delivery-model)
+ 
+```bash
+pip install huggingface_hub
+```
+ 
+```python
+from huggingface_hub import snapshot_download
+ 
+model_dir = snapshot_download("hexsyro/late-delivery-model")
+print(model_dir)
+```
+ 
+> ROC-AUC 0.7023, but recall is 0 at the 0.50 threshold. Not ready for operational use.
+ 
+See the model card for inputs and usage. Only load `.joblib` files you trust.
+
 ## 📁 Repository Structure
 
 ```

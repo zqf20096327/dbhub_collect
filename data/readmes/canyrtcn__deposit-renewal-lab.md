@@ -25,7 +25,7 @@ Choose your operating system and processor. The launchers use your installed Pyt
 | macOS Apple silicon / Intel | [lab-macos-arm64.zip](https://github.com/canyrtcn/deposit-renewal-lab/releases/download/v1.3.3/lab-macos-arm64.zip) / [lab-macos-x86_64.zip](https://github.com/canyrtcn/deposit-renewal-lab/releases/download/v1.3.3/lab-macos-x86_64.zip) | Open `Deposit Renewal Lab.app` |
 | Linux x64 / ARM64 | [lab-linux-x86_64.zip](https://github.com/canyrtcn/deposit-renewal-lab/releases/download/v1.3.3/lab-linux-x86_64.zip) / [lab-linux-arm64.zip](https://github.com/canyrtcn/deposit-renewal-lab/releases/download/v1.3.3/lab-linux-arm64.zip) | Run `./run.sh` or install the menu entry with `./install-menu.sh` |
 
-Compare the ZIP hash to `SHA256SUMS` from a trusted source **before** opening it. Each archive has a matching Ed25519-signed JSON manifest. The Windows launcher opens a local Control Center. macOS and Linux require executable permissions on the launcher scripts.
+Compare the ZIP hash to [`SHA256SUMS`](https://github.com/canyrtcn/deposit-renewal-lab/releases/download/v1.3.3/SHA256SUMS) from a trusted source **before** opening it. Each archive has a matching Ed25519-signed JSON manifest. The Windows launcher opens a local Control Center. macOS and Linux require executable permissions on the launcher scripts.
 
 ## Quick start
 

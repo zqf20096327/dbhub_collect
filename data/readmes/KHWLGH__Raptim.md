@@ -22,7 +22,7 @@
 <p>
   <a href="https://github.com/KHWLGH/Raptim/releases"><img src="https://img.shields.io/github/v/release/KHWLGH/Raptim?style=flat-square&labelColor=1E293B&color=006EC8" alt="Release" /></a>
   <a href="#快速开始"><img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20x64-0078D4?style=flat-square&labelColor=1E293B&logo=windows11&logoColor=white" alt="Platform" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-334155?style=flat-square&labelColor=1E293B" alt="License" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-334155?style=flat-square&labelColor=1E293B" alt="License" /></a>
   <a href="https://github.com/KHWLGH/Raptim/stargazers"><img src="https://img.shields.io/github/stars/KHWLGH/Raptim?style=flat-square&labelColor=1E293B&color=0284C7" alt="Stars" /></a>
   <a href="https://github.com/KHWLGH/Raptim/releases"><img src="https://img.shields.io/github/downloads/KHWLGH/Raptim/total?style=flat-square&labelColor=1E293B&color=006EC8" alt="Downloads" /></a>
   <a href="https://github.com/KHWLGH/Raptim/issues"><img src="https://img.shields.io/github/issues/KHWLGH/Raptim?style=flat-square&labelColor=1E293B&color=0284C7" alt="Issues" /></a>
@@ -46,7 +46,7 @@ Raptim 可以集中管理常用的程序、文件、文件夹、网址和系统�
 
 每项系统功能都有独立的内置图标，可以为单个项目自定义图标或恢复默认。设置快捷键项目时，点选 `Win` 再输入 `D` 即可设置 `Win+D`，无需实际按下系统组合键。只选 `Win` 并留空主键即可打开开始菜单。
 
-程序使用 **Rust**、**Slint** 和内置 **SQLite** 原生构建，不依赖 WebView 或外部运行库，也不做后台全盘扫描。配置、分组和图标都保存在本地。添加或刷新网址图标以及手动检查更新时会联网。
+程序使用 **Rust**、随仓 vendored 的 **CPUI 0.4.0（纯 CPU 软件渲染）** 和内置 **SQLite** 原生构建，不依赖 WebView 或外部运行库，也不做后台全盘扫描。配置、分组和图标都保存在本地。添加或刷新网址图标以及手动检查更新时会联网。
 
 > [!NOTE]
 > 支持 **简体中文** 与 **English** 双语界面及文档（首次启动自动匹配系统语言，可在「设置 → 常规」中实时切换），并提供 `80%–150%` 精细**界面大小缩放**（`5%` 步进，主窗口与设置窗口均支持 `Ctrl+=` / `Ctrl+-` / `Ctrl+0` 快捷调节）。
@@ -58,7 +58,7 @@ Raptim 可以集中管理常用的程序、文件、文件夹、网址和系统�
     <td width="50%" valign="top">
       <strong>🗂️ 分组组织、关联目录与多视图浏览</strong><br />
       <sub><code>GRID · LIST · LINKED FOLDER</code></sub><br /><br />
-      支持一级分组与二级分类、拖拽排序和跨组移动，并可将子分类关联到本地文件夹作为只读镜像（事件驱动差异同步，自动加载子文件夹与文件）。提供三档图标网格（支持隐藏图标名称）、常规列表、紧凑列表与可折叠瀑布流。
+      支持一级分组与二级分类、拖拽排序和跨组移动，并可将子分类关联到本地文件夹作为只读镜像（事件驱动差异同步，自动加载子文件夹与文件）。提供三档图标网格（支持隐藏图标名称）、多列平铺卡片、常规列表、紧凑列表与可折叠瀑布流。
     </td>
     <td width="50%" valign="top">
       <strong>🔍 即时检索与全键盘流</strong><br />
@@ -70,7 +70,7 @@ Raptim 可以集中管理常用的程序、文件、文件夹、网址和系统�
     <td width="50%" valign="top">
       <strong>📥 批量导入与维护整理</strong><br />
       <sub><code>DRAG-DROP · BATCH</code></sub><br /><br />
-      拖入文件和网址或扫描导入应用。用 Ctrl 或 Shift 配合单击跨分类多选，查看隐藏的已选项目，移除后 8 秒内可撤销。支持失效检查、重定位和路径转换。
+      拖入文件和网址、扫描导入应用，或从外部启动器（如 **Rolan 1.x**）一键导入分组与项目。用 Ctrl 或 Shift 配合单击跨分类多选，查看隐藏的已选项目，移除后 8 秒内可撤销。支持失效检查、重定位和路径转换。
     </td>
     <td width="50%" valign="top">
       <strong>📌 贴边自动收纳与随时呼出</strong><br />
@@ -138,7 +138,7 @@ Raptim 可以集中管理常用的程序、文件、文件夹、网址和系统�
 </table>
 
 <details>
-<summary>查看更多界面截图（系统功能、快捷键、批量整理与呼出设置）</summary>
+<summary>查看更多界面截图（系统功能、快捷键、批量整理、呼出与贴边延迟滑块及外部数据导入）</summary>
 
 <table>
   <tr>
@@ -181,45 +181,87 @@ Raptim 可以集中管理常用的程序、文件、文件夹、网址和系统�
       </picture>
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>平铺卡片 · 多列视图</strong><br />
+      <sub>左图右文自适应多列卡片，宽窗下展示更多名称与更大点击热区</sub><br /><br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/main-tiles.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/previews/light/main-tiles.png" />
+        <img src="docs/previews/light/main-tiles.png" alt="平铺卡片视图" width="420" />
+      </picture>
+    </td>
+    <td width="50%" align="center">
+      <strong>宽窗居中搜索</strong><br />
+      <sub>宽窗下居中弹出限宽搜索框与结果卡片，保留添加与临时固定按钮</sub><br /><br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/main-search-wide.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/previews/light/main-search-wide.png" />
+        <img src="docs/previews/light/main-search-wide.png" alt="宽窗居中搜索" width="420" />
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <strong>导入外部数据 · Rolan 1.x</strong><br />
+      <sub>纯文字卡片浮层，后台单事务导入同名分组并离线回填本地图标</sub><br /><br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/main-import.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/previews/light/main-import.png" />
+        <img src="docs/previews/light/main-import.png" alt="导入外部数据浮层" width="320" />
+      </picture>
+    </td>
+    <td width="50%" align="center">
+      <strong>设置 · 贴边收纳与延迟滑块</strong><br />
+      <sub>独立悬停边缘呼出开关，配合滑块、微调与点击重置延迟数值</sub><br /><br />
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/previews/dark/settings-edge.png" />
+        <source media="(prefers-color-scheme: light)" srcset="docs/previews/light/settings-edge.png" />
+        <img src="docs/previews/light/settings-edge.png" alt="贴边收纳与延迟滑块设置页" width="420" />
+      </picture>
+    </td>
+  </tr>
 </table>
 
 </details>
 
 > [!TIP]
-> 运行 `powershell -File scripts/preview.ps1 -Preset all` 可在本地生成全部 29 个离屏预览场景（含纯图标网格、列表视图、扫描导入、失效检查与全部设置页）。详见[界面预览生成工具](docs/DEVELOPMENT.md#界面预览生成工具)。
+> 运行 `powershell -File scripts/preview.ps1 -Preset all` 可在本地生成全部 32 个离屏预览场景（含外部数据导入、平铺卡片、宽窗搜索、纯图标网格、列表视图、扫描导入、失效检查与全部设置页）。详见[界面预览生成工具](docs/DEVELOPMENT.md#界面预览生成工具)。
 
 ## 性能与轻量化实测
 
-单文件体积来自 `0.2.3` Windows x64 发布构建。启动、内存与搜索数据沿用此前 **300 条项目** 的实测基准，本次发版未重新测量。
+单文件体积与依赖精简数据来自当前 CPUI 工作区 `x86_64-pc-windows-gnu`（Zig CC）发布构建实测，启动、运行期内存与热路径数据来自同机 **300 条项目** 夹具基准（`scripts/perf-baseline.ps1`，完整前后对照见 [性能基准与边界](docs/PERFORMANCE.md)）。个人真实大库长期驻留及浏览器拖放、混合 DPI、游戏勿扰等交互仍需人工真机验收。
 
 <table width="100%">
   <tr>
     <td width="25%" align="center">
-      <h3>12.77 MiB</h3>
-      <sub>单文件发布体积 · 无 WebView</sub>
+      <h3>4.70 MiB</h3>
+      <sub>单文件发布体积 · 7z 约 1.75 MiB</sub>
     </td>
     <td width="25%" align="center">
-      <h3>138.8 ms</h3>
-      <sub>冷启动到首帧呈现</sub>
+      <h3>300 包</h3>
+      <sub>Cargo.lock 依赖数（原 562，↓ 46.6%）</sub>
     </td>
     <td width="25%" align="center">
-      <h3>17.2 MB</h3>
-      <sub>空闲 Private 内存 · 静默约 5.8 MiB</sub>
+      <h3>2.92 MiB</h3>
+      <sub>--silent 夹具私有内存（可见 6.54 MiB）</sub>
     </td>
     <td width="25%" align="center">
       <h3>0.015 ms</h3>
-      <sub>300 条拼音多词检索</sub>
+      <sub>300 条拼音多词检索（14.7 µs/次）</sub>
     </td>
   </tr>
 </table>
 
 | 指标 | 实测基线 | 关键机制 |
 | --- | ---: | --- |
-| Release 单文件体积 | **12.77 MiB** | `opt-level = "z"` + `lto = "fat"` + `strip = true` + Slint 组件去重与 SQLite 模块裁剪 |
-| 冷启动到首帧呈现 | **138.8 ms** | 元数据懒加载，仅读取视口可见图标（300 条 / 2.98 MB 真实图标样本） |
-| 空闲状态 Private 内存 | **17.2 MB** | CPU 软件渲染器（无 GPU 显存常驻）+ 隐藏态缓存收缩（300 项 `--silent` 约 5.8 MiB） |
-| 刷新全部 300 条元数据 | **0.27 ms** | `PRAGMA data_version` 覆盖索引快路径，不加载图标 BLOB，比对差异后再更新 Slint 模型 |
-| 300 条拼音多词检索 | **0.015 ms** | 单次分配 NUL 字符区懒建无声调索引，`u64` 指纹增量复用（6 组查询均值 15.3 µs） |
+| Release 单文件体积（CPUI · GNU/Zig） | **4.70 MiB**（4,923,392 B） | `opt-level = "z"` + `lto = true` + `strip = true` + vendored CPUI 0.4.0 / `cpui-render 0.4.0`（`&mut dyn` 去单态化）+ Windows WIC + 编译期矢量路径（零 `resvg`）+ 内嵌 56 KiB 拼音表 + 零外部依赖 URL 规范化 + SQLite 裁剪；较 GNU Slint 基线（13.37 MiB）↓ **64.9%**，较 `0.2.3` MSVC Slint（12.77 MiB）↓ **63.2%** |
+| 7z（`-mx=9`）分发压缩体积 | **1.75 MiB**（1,838,339 B） | `.text` 3.66 MiB / `.rdata` 862.5 KiB / `.rsrc` 66.0 KiB，较迁移前 ~4.71 MiB ↓ **62.8%** |
+| `Cargo.lock` 依赖包总数 | **300**（原 562） | ↓ **46.6%**（-262 包；Windows x64 第三方依赖 90 个），零 `slint` / `parley` / `resvg` / `image` / `png` / `flate2` / `url` / `idna` / `pinyin` / `cpui-icons` / `icu_segmenter*` / `miniz_oxide` / `adler2` |
+| 启动至首次输入空闲（300 条夹具） | **39.6 ms**（`--silent` **35.0 ms**） | 较 Slint 基线（50.0 / 41.5 ms）↓ **20.8%** / **15.7%**；直连 `%SystemRoot%\Fonts` 与 `msyh.ttc` 索引（零字体目录扫描）+ 托盘与钩子延后初始化 |
+| 静置私有内存（300 条夹具） | **2.92 MiB**（可见 **6.54 MiB**） | `--silent` 2,988 KiB（↓ **34.6%** vs. 4,570 KiB，8 线程，10 s 空闲 CPU **0 ms**）；可见启动稳定后 6,702 KiB（↓ **42.6%** vs. 11,668 KiB，空闲自动释放 DIB 缓冲） |
+| 36 图标视口解码（48 / 64 px）与元数据刷新 | **1.26 / 1.29 ms** · **0.244 ms** | WIC + SSE2 预乘重采样较 Slint 基线（6.13 / 8.57 ms）↓ **79.5%** / **85.0%**；`entries_meta` 走 `PRAGMA data_version` 覆盖索引快路径 |
+| 300 条拼音多词检索 | **0.015 ms**（6 组共 88.2 µs） | 内嵌约 56 KiB 静态拼音查表 + 单次分配 NUL 字符区懒索引（均值 14.7 µs/次） |
 | 隐藏态轮询 / 置顶滑帧改框 | **0 次 / 0 笔** | 隐藏态零轮询等待系统唤醒；「始终置顶」贴边滑动全程无改框写入 |
 
 ```mermaid
@@ -237,7 +279,7 @@ xychart-beta
 <div align="center">
 
 [![Rust](https://img.shields.io/badge/Rust-1.92%2B%20%7C%20Ed.%202024-CE422B?style=for-the-badge&labelColor=1E293B&logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![Slint](https://img.shields.io/badge/UI-Slint%201.18%20Fluent-2379F4?style=for-the-badge&labelColor=1E293B)](https://slint.dev/)
+[![CPUI](https://img.shields.io/badge/UI-CPUI%200.4%20Fluent-2379F4?style=for-the-badge&labelColor=1E293B)](https://cpui.io/)
 [![SQLite](https://img.shields.io/badge/Storage-SQLite%20WAL-005EB0?style=for-the-badge&labelColor=1E293B&logo=sqlite&logoColor=white)](docs/ARCHITECTURE.md#数据存储与兼容边界)
 [![Native](https://img.shields.io/badge/Native-Win32%20No%20WebView-334155?style=for-the-badge&labelColor=1E293B)](docs/ARCHITECTURE.md)
 [![Portable](https://img.shields.io/badge/Mode-Offline--First-0D9488?style=for-the-badge&labelColor=1E293B)](docs/USAGE.md#开始使用与启动参数)
@@ -247,7 +289,7 @@ xychart-beta
 ```mermaid
 flowchart LR
   TRIG["全局热键 · 鼠标贴边 · 托盘点击"] -->|"NativeSignal + ticket"| GATE{"DisplayPolicy<br/>游戏勿扰闸门"}
-  GATE -->|"非保护态 / 临时旁路"| UI["Slint 1.18 软件渲染界面<br/>分组网格 · 拼音检索"]
+  GATE -->|"非保护态 / 临时旁路"| UI["CPUI 0.4.0 软件渲染界面<br/>Fluent 主题 · 分组网格 · 拼音检索"]
   GATE -.->|"全屏 / 严格保护拦截"| LOG["protection-log.csv<br/>（路径脱敏记录）"]
   UI -->|"目标执行 / OLE 拖入"| WIN["Win32 Shell 启动与提取<br/>（后台工作线程）"]
   UI <-->|"元数据懒加载 / 视口图标"| DB[("raptim.db<br/>SQLite WAL 本地单库")]
@@ -255,11 +297,12 @@ flowchart LR
 
 | 技术层 | 选型 | 选型原因 |
 | --- | --- | --- |
-| 核心语言与构建 | Rust 1.92+（Edition 2024） | 原生编译，发布构建启用 `opt-level = "z"`、`lto = "fat"` 与 `strip = true`，生成体积紧凑的单文件 `.exe` |
-| 界面与渲染 | Slint 1.18.0（Fluent 样式、winit 后端与软件渲染器） | `.slint` 界面在编译期直接转为原生代码，避开 WebView / Electron 的浏览器进程开销；CPU 软件渲染不会常驻显存和着色器缓存，更适合长期挂在后台 |
+| 核心语言与工作区 | Rust 1.92+（Edition 2024）多 crate 工作区 | 拆分为薄根二进制 `raptim`、零 UI 核心 `raptim-core`、编译期矢量图标 `raptim-icons-vec` 与前端 `raptim-cpui`；发布构建启用 `opt-level = "z"`、`lto = true` 与 `strip = true`，生成 4.75 MiB 单文件 `.exe` |
+| 界面与渲染 | Vendored CPUI 0.4.0 & `cpui-render 0.4.0`（Apache-2.0、CPU 软件渲染、`winit` 0.30、`softbuffer`、`AccessKit`、自定义 Fluent 主题） | 纯 Rust 即时模式 CPU 软件渲染，避开 WebView / Electron 的浏览器进程开销与 GPU 显存常驻；`vendor/cpui` 与 `vendor/cpui-render` 包含 Windows 集成补丁、零扫描字体直连、空闲 DIB 释放与 `&mut dyn` 去单态化优化 |
+| 图像与矢量图标 | Windows 原生 WIC + 纯 Rust 重采样器 + `raptim-icons-vec` | 直接调用系统 WIC 编解码 PNG/JPEG/ICO 并配合预乘 Alpha 重采样器，无需 `image` 依赖；42 项 Lucide 系统动作 SVG 在编译期降为静态矢量路径（约 22.1 KiB `.rodata`，零 `resvg`） |
 | 本地存储 | `rusqlite`（内嵌 SQLite，WAL 模式） | 内置单文件数据库即可存下全部配置、分组和图标，不依赖外部服务；通过 `.cargo/config.toml` 裁掉 FTS、RTree、JSON1 等未用模块控制体积 |
-| Windows 系统集成 | `windows` 0.62 | 直接调用 Win32 Shell、DWM、OLE 拖放、全局热键、系统托盘、原生对话框、剪贴板与 WinHTTP |
-| 精简依赖策略 | `image`、`pinyin` 等 | 第三方库只开启实际用到的特性（例如 `image` 仅保留 PNG/JPEG/ICO，`pinyin` 仅保留无声调词表），耗时任务放入后台线程处理 |
+| Windows 系统集成 | `windows` 0.62 | 直接调用 Win32 Shell、DWM、WIC、OLE 拖放、全局热键、系统托盘、原生对话框、剪贴板与 WinHTTP |
+| 精简依赖策略 | `serde` / `serde_json`、`base64`、`thiserror` + 内嵌拼音表与 Win32 IDN URL 规范化 | 内嵌约 56 KiB `mozillazg/pinyin-data` 静态查表并以 Win32 IDN 替代 `url`/`idna`/`pinyin`，`Cargo.lock` 收敛至 300 个包（Windows x64 第三方依赖 90 个），耗时任务全部在后台线程处理 |
 
 更多模块分工、线程模型与 Win32 窗口边界见[技术架构](docs/ARCHITECTURE.md)。
 
@@ -267,13 +310,13 @@ flowchart LR
 
 ### 下载使用
 
-前往 [GitHub Releases](https://github.com/KHWLGH/Raptim/releases) 下载 `Raptim-0.2.3-windows-x64.zip` 和同版本的 `SHA256SUMS.txt`。在下载目录运行 `Get-FileHash .\Raptim-0.2.3-windows-x64.zip -Algorithm SHA256`，将结果与清单中同名文件的哈希对照（忽略大小写）。一致后解压并运行 `raptim.exe`。数据默认保存在同级目录的 `raptim.db` 中。
+前往 [GitHub Releases](https://github.com/KHWLGH/Raptim/releases) 下载 `Raptim-0.3.3-windows-x64.zip` 和同版本的 `SHA256SUMS.txt`。在下载目录运行 `Get-FileHash .\Raptim-0.3.3-windows-x64.zip -Algorithm SHA256`，将结果与清单中同名文件的哈希对照（忽略大小写）。一致后解压并运行 `raptim.exe`。数据默认保存在同级目录的 `raptim.db` 中。
 
 从 0.1.6 升级前，请先备份数据库，退出程序后再替换 `raptim.exe`。旧版不识别新增的项目类型和设置字段，回退时请使用升级前的备份。
 
 ### 从源码构建
 
-**环境要求：** Windows 10 / 11 (x64) · Rust 1.92+（Edition 2024）· Visual Studio C++ Build Tools 与 Windows SDK（含 `rc.exe`）
+**环境要求：** Windows 10 / 11 (x64) · Rust 1.92+（Edition 2024）· C 工具链二选一：Zig 0.17+（`x86_64-pc-windows-gnu`，`zig cc` 链接 + `zig rc`）或 Visual Studio C++ Build Tools 与 Windows SDK（`x86_64-pc-windows-msvc`，含 `rc.exe`）
 
 ```powershell
 cargo run --release --locked
@@ -303,8 +346,8 @@ cargo run --release --locked
 | [技术架构](docs/ARCHITECTURE.md) | 模块划分、事件模型、SQLite 存储结构、防打扰状态机与窗口边界 |
 | [开发与构建](docs/DEVELOPMENT.md) | 环境要求、编译配置、无头验证脚本、测试边界与更新日志流程 |
 | [性能基准与边界](docs/PERFORMANCE.md) | 存储与启动实测数据、图标缓存策略及 DWM 合成器已知边界 |
-| [更新日志](CHANGELOG.md) | 版本发布索引与各版本变更记录（最新 [0.2.3](changelog/0.2.3/zh-CN.md) · [English](changelog/0.2.3/en-US.md)） |
-| [许可证 (GPL-3.0-only)](LICENSE) · [第三方组件](THIRD_PARTY_NOTICES.md) | GNU GPLv3 协议全文、直接依赖许可核查与内置资产归属 |
+| [更新日志](CHANGELOG.md) | 版本发布索引与各版本变更记录（最新 [0.3.3](changelog/0.3.3/zh-CN.md) · [English](changelog/0.3.3/en-US.md)） |
+| [许可证 (Apache-2.0)](LICENSE) · [第三方组件](THIRD_PARTY_NOTICES.md) | Apache License 2.0 协议全文、直接依赖许可核查与内置资产归属 |
 
 <details>
 <summary>开发与本地无头验证命令</summary>
@@ -324,9 +367,9 @@ powershell -File scripts/verify.ps1 -Release  # 在 release 模式下执行完�
 
 Copyright (C) 2026 KHWLGH
 
-本软件基于 **GNU General Public License v3.0（`GPL-3.0-only`）** 开源发布，完整协议见 [LICENSE](LICENSE)，按现状提供且不附带任何担保。
+本软件自 **0.3.0** 起基于 **Apache License 2.0（`Apache-2.0`）** 开源发布（`v0.2.3` 及更早历史版本仍保持 `GPL-3.0-only`），完整协议见 [LICENSE](LICENSE)，按现状提供且不附带任何担保。
 
-Slint 1.18.0 同步采用 `GPL-3.0-only` 许可路径（「设置 → 数据与关于」界面保留官方 `AboutSlint` 组件作为归属展示），其余依赖均使用与 GPL-3.0-only 兼容的宽松开源许可。内置 `ui/icons/rust.svg` 遵循 CC BY 4.0 协议，完整依赖与资产清单见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+随仓 vendored 的 **CPUI 0.4.0**（`cpui` / `cpui-render`）同样采用 `Apache-2.0` 协议（保留 `vendor/cpui/NOTICE` 与 `vendor/cpui-render/NOTICE` 归属），其余依赖均使用与 `Apache-2.0` 兼容的宽松开源许可。内嵌静态拼音表源自 `mozillazg/pinyin-data` v0.13.0（`MIT`），系统功能图标改编自 Lucide 0.468.0（`ISC`），「设置 → 数据与关于」展示的 Rust 官方标志（`ui/icons/rust.svg`）遵循 CC BY 4.0 协议，CPUI 官方标志仅作「Built with CPUI」指称性技术归属（受上游 `TRADEMARKS.md` 保护）。完整依赖与资产清单见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ### Star History
 

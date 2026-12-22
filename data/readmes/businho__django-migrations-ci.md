@@ -69,7 +69,8 @@ Also check [database names for parallel tests](#database-names-for-parallel-test
 
 ##### `MIGRATECI_STORAGE="django.core.files.storage.FileSystemStorage"`
 
-File storage class. The [django-storages](https://pypi.org/project/django-storages/) package has many backends implemented.
+File storage: a key of the Django [`STORAGES`](https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-STORAGES)
+setting, or the path of a storage class. The [django-storages](https://pypi.org/project/django-storages/) package has many backends implemented.
 
 Saving cache files to an external storage allow the lib to reuse partial migrations.
 When you write a new migration, it will try to get a cache without this
@@ -78,10 +79,31 @@ last migration and load from it, running only the new migrations.
 An S3 example, but it works with any custom backend:
 
 ```python
-from storages.backends.s3boto3 import S3Boto3Storage
+STORAGES = {
+    # ... "default" and "staticfiles"
+    "migrateci": {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": "mybucket-migrateci-cache",
+            "region_name": "us-east-1",
+            "object_parameters": {
+                "StorageClass": "REDUCED_REDUNDANCY",
+            },
+        },
+    },
+}
+
+MIGRATECI_STORAGE = "migrateci"
+```
+
+A storage class works too, like `MIGRATECI_STORAGE = "myproject.storages.MigrateCIStorage"`
+for this one:
+
+```python
+from storages.backends.s3 import S3Storage
 
 
-class MigrateCIStorage(S3Boto3Storage):
+class MigrateCIStorage(S3Storage):
     bucket_name = "mybucket-migrateci-cache"
     region_name = "us-east-1"
     object_parameters = {
@@ -94,6 +116,9 @@ class MigrateCIStorage(S3Boto3Storage):
 [File storage API](https://docs.djangoproject.com/en/stable/ref/files/storage/#the-filesystemstorage-class) has a location arg that all backend use in some way.
 
 If no storage is defined, it defaults to `~/.migrateci` to make it easy to work local.
+
+`migrateci` never deletes cache files: a dump per migration state accumulates
+there. Delete old files whenever you want, the next run dumps what it misses.
 
 ##### `MIGRATECI_PYTEST=False`
 
@@ -162,10 +187,12 @@ In the past, I tried to optimize that on Django core, but learnt it's a [running
 * postgresql
 * sqlite3
 
-PostgreSQL, MySQL and sqlite3 dumps run their client tools, `pg_dump`,
-`mysqldump` and `sqlite3`, so they must be installed. They connect with the
-same settings as `manage.py dbshell`, including a Unix socket when `HOST` is
-empty.
+PostgreSQL and MySQL dumps run their client tools, `pg_dump` and
+`mysqldump`, so they must be installed. They connect with the same settings as
+`manage.py dbshell`, including a Unix socket when `HOST` is empty.
+
+sqlite3 needs no tool: its cache is a copy of the database file, made by SQLite
+itself. A cache that an older version of `migrateci` made, as SQL, still loads.
 
 Django default run sqlite3 tests as in memory database and does not work because
 `migrateci` runs in a different process. Add a test database name to settings,
@@ -176,6 +203,18 @@ user schema with `DBMS_METADATA` and its data with queries. It dumps tables,
 sequences, indexes, constraints, views, triggers, PL/SQL code, synonyms and
 comments, and fails with other objects, like materialized views. Django can't
 clone Oracle test databases, so parallel tests are not supported.
+
+Oracle only tells the next value of an identity column by giving it. So the
+dump takes the next value of each identity column that was used and restarts
+the column at that value. The dumped database gives the same ids as before, and
+the databases restored from the cache continue at the same ids.
+
+A database restored from the cache has the same rows as the one the migrations
+create, with one known exception. On MySQL, a number inside a JSON value can
+change in its last digits if it has a fraction or doesn't fit in 64 bits:
+`mysqldump` writes the text MySQL makes of the number, and MySQL can read
+another number from that text. It was seen with numbers smaller than 0.000001
+or larger than 1e30, and with integers that don't fit in 64 bits.
 
 ## Database names for parallel tests
 

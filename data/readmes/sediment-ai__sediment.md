@@ -7,7 +7,7 @@
 </p>
 
 [![Continuous integration](https://github.com/sediment-ai/sediment/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sediment-ai/sediment/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/sediment-cli?release=1.2.0&cacheSeconds=300)](https://pypi.org/project/sediment-cli/)
+[![PyPI](https://img.shields.io/pypi/v/sediment-cli?release=1.2.1&cacheSeconds=300)](https://pypi.org/project/sediment-cli/)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue)](CONTRIBUTING.md)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 [![Follow @sedimentai on X](https://img.shields.io/badge/Follow-%40sedimentai-000000?logo=x&logoColor=white)](https://x.com/sedimentai)
@@ -68,12 +68,6 @@ sediment server
 
 [Run the five-minute demo](docs/quickstart.md) with synthetic data.
 No agent configuration required.
-
-On a fresh server, `sediment demo` stores one model call and one developer
-decision. Run it again and the counts stay the same. This 30-second
-walkthrough shows selected output after local login.
-
-![Running sediment demo twice keeps one Session, one inference call and one developer decision.](.github/assets/local-demo.gif)
 
 - [Configure capture](docs/capture/local.md) for Claude Code, Codex, Cursor, pi, or Copilot Chat.
 - [Review what gets captured](docs/architecture.md#privacy-boundaries-and-ceilings).

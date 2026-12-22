@@ -1,0 +1,77 @@
+# governed-ontology
+
+<!-- mcp-name: io.github.workdd/governed-ontology -->
+
+**English** | [한국어](https://github.com/workdd/governed-ontology/blob/main/README.ko.md) | [简体中文](https://github.com/workdd/governed-ontology/blob/main/README.zh-CN.md)
+
+[![test](https://github.com/workdd/governed-ontology/actions/workflows/test.yml/badge.svg)](https://github.com/workdd/governed-ontology/actions/workflows/test.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/workdd/governed-ontology/blob/main/LICENSE)
+![Python](https://img.shields.io/badge/python-3.11%2B-blue)
+![Apache AGE](https://img.shields.io/badge/Apache%20AGE-1.6%20on%20PG16-336791)
+![Status](https://img.shields.io/badge/status-alpha-orange)
+[![governed-ontology MCP server](https://glama.ai/mcp/servers/workdd/governed-ontology/badges/score.svg)](https://glama.ai/mcp/servers/workdd/governed-ontology)
+
+**Connect AI agents to your PostgreSQL through MCP, and they see only what their database role may read.** One command turns a schema into a governed graph: who may see each node, what it looked like on any date, and who approved each change.
+
+## Quick start
+
+```bash
+pip install governed-ontology
+export ANTHROPIC_API_KEY=...   # Claude drafts the descriptions; no key: add --no-llm-describe below
+governed-ontology quickstart --dsn postgresql://user:password@host/db --schema public --graph mygraph
+# quickstart prints the next line filled in
+claude mcp add mygraph -e ONTOLOGY_DSN='postgresql://...' -- governed-ontology mcp --graph mygraph
+```
+
+Plain PostgreSQL is enough, with no extension to install. The login must be able to create a role (or pass `--approver`), and the roles that hold `SELECT` on your tables become the graph's readers.
+
+**[Live demo](https://workdd.github.io/governed-ontology/)**: the same query under different roles and dates. No database at hand? [Run the demo with one Docker command](https://github.com/workdd/governed-ontology/tree/main/demos).
+
+<p align="center"><img src="https://raw.githubusercontent.com/workdd/governed-ontology/main/docs/img/hero.svg" alt="The same Cypher query returns different rows for sales_north, is denied for support, and returns January's names with as_of" width="100%"></p>
+
+## Pick by goal
+
+`quickstart` is enough to try it. Open a row only when you need it.
+
+| Goal | What to do | Details |
+| --- | --- | --- |
+| PostgreSQL only | Nothing to choose. With the Apache AGE extension you query in Cypher, without it in read-only SQL | [Without AGE](https://github.com/workdd/governed-ontology/blob/main/docs/guide.md#without-age-plain-postgresql) |
+| Neo4j | `store: neo4j` in the spec. Enterprise only | [Neo4j Enterprise](https://github.com/workdd/governed-ontology/blob/main/docs/guide.md#neo4j-enterprise) |
+| Memgraph | `store: memgraph` in the spec. Enterprise only, label-level access, current graph only | [Memgraph Enterprise](https://github.com/workdd/governed-ontology/blob/main/docs/guide.md#memgraph-enterprise) |
+| The source is MariaDB or MySQL | `pip install 'governed-ontology[mariadb]'` and `--source mysql://...` | [MariaDB and MySQL sources](https://github.com/workdd/governed-ontology/blob/main/docs/guide.md#mariadb-and-mysql-sources) |
+| An old database with no declared foreign keys | `init --llm-naming` (Claude reads the naming), or `init --vector` with no LLM | [Inferring relations](https://github.com/workdd/governed-ontology/blob/main/docs/guide.md#inferring-relations), [`--vector`](https://github.com/workdd/governed-ontology/blob/main/docs/guide.md#vector-candidates-no-llm) |
+| Questions about a past date | `as_of` for what was true then, `known_at` for what was loaded by then | [Access and versions](https://github.com/workdd/governed-ontology/blob/main/docs/security.md#access-and-versions-at-a-glance) |
+| Changes need approval | Run `init`, `propose`, `approve`, `apply` and `load` one at a time, with real reviewers | [Step by step](https://github.com/workdd/governed-ontology/blob/main/docs/guide.md#step-by-step-on-your-own-database) |
+| A team or a service uses the graph | `mcp --http` with one token per person, or `api` for REST | [Team server](https://github.com/workdd/governed-ontology/blob/main/docs/guide.md#one-server-for-a-team-http), [REST API](https://github.com/workdd/governed-ontology/blob/main/docs/guide.md#use-it-from-a-service-rest-api) |
+| Keep it running | Scheduled `load`, `status` and `audit`, a container image and a Helm chart | [Commands](https://github.com/workdd/governed-ontology/blob/main/docs/guide.md#commands), [Deploy](https://github.com/workdd/governed-ontology/blob/main/docs/guide.md#deploy-container-and-helm) |
+
+**Status: alpha.** Tested in CI on PostgreSQL 16 with AGE 1.6.0, and on PostgreSQL 17 without AGE. Superusers, table owners and roles in `vle_roles` see the whole graph, and readers can still see catalog metadata such as label names: [threat model](https://github.com/workdd/governed-ontology/blob/main/docs/security.md#threat-model). Found a way around it? See [SECURITY.md](https://github.com/workdd/governed-ontology/blob/main/SECURITY.md).
+
+## Compared with NVIDIA Auto Ontology
+
+Auto Ontology drafts a semantic layer and answers questions over SQL. governed-ontology controls who sees what in a graph, at which date, and who approved it.
+On 70 public [BIRD](https://bird-bench.github.io/) databases with their foreign keys removed, governed-ontology found 418 of 637 keys (66%) with 70 LLM calls, and Auto Ontology 303 (48%) with 2,770; its calls also write terms and descriptions.
+**[Full comparison, figures and where each is stronger](https://github.com/workdd/governed-ontology/blob/main/docs/comparison-auto-ontology.md)** ([on the site](https://workdd.github.io/governed-ontology/comparison-auto-ontology.html))
+
+## Documentation
+
+| | |
+| --- | --- |
+| [Guide](https://github.com/workdd/governed-ontology/blob/main/docs/guide.md) | Walkthrough, stores and sources, the ontology spec, relation inference, commands, dashboard, MCP, REST, deployment |
+| [Access control and versioning](https://github.com/workdd/governed-ontology/blob/main/docs/security.md) | Every Cypher path that plain RLS leaves open, how access is taken away, governance rules, architecture, limits |
+| [Demos](https://github.com/workdd/governed-ontology/tree/main/demos) | The shop on each store, and chunks that follow their document's access |
+| [Agent skills](https://github.com/workdd/governed-ontology/tree/main/skills) | `governed-ontology-build` and `governed-ontology-query` for Claude Code |
+| [Benchmark](https://github.com/workdd/governed-ontology/blob/main/bench/README.md) | How the BIRD comparison is run and scored |
+| [Design notes](https://github.com/workdd/governed-ontology/blob/main/docs/design.md) | In Korean |
+
+## Development
+
+```bash
+uv sync
+uv run pytest        # integration tests start apache/age:release_PG16_1.6.0 in Docker
+uvx ruff check src tests
+```
+
+## License
+
+Apache-2.0

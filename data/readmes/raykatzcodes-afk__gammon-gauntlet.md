@@ -1,8 +1,9 @@
 # Gammon Gauntlet
 
 A manufacturing shop-floor simulation for a small factory that makes **backgammon sets**, with a roguelike
-upgrade loop and a leaderboard on top. Press **Go**, watch the line run, and spend what it earns on a better one
-before bad quality shuts the plant down.
+upgrade loop and a leaderboard on top. Press **Go**, watch the line run (its operators and robots at work on it),
+and spend what it earns on a better one before bad quality shuts the plant down. First time? A short tutorial
+walks you through it, and you can skip it.
 
 ## ▶ Play it now
 
@@ -12,15 +13,20 @@ browser, nothing to install. Press **Go**. It works on a phone too (one column, 
 
 | In the first minute | Where |
 |---|---|
-| Watch a line build backgammon sets in 3D, week by week, until quality shuts it down | **Go**, on the first screen |
-| Build the line yourself: drag test stations from the parts bin onto it (on a phone: tap, then **Install**) | **Build the line** tab under the line |
+| Take the tour: 20 short cards that point at the real buttons (skip it any time) | starts by itself the first time; **🎓 Tutorial** at the top brings it back |
+| Watch a line build backgammon sets in 3D, week by week, with its staff and robots at the stations, until quality shuts it down | **Go**, on the first screen |
+| Build the line yourself: add stations, pick a rival for a step, choose upgrade paths, fit parts with trade-offs | **Build the line** tab under the line (click any station) |
 | Get your run graded S to D, with a bonus to spend on the next one | the **run review**, when a run ends |
 | Put your name on the leaderboard and see how many weeks have been played | name field by **Go**; **Leaderboard & coverage** tab |
 | Read the plant like a manufacturing engineer: yield, Pareto, SPC, and 100+ figures on money, quality, stations and staff | **[MES dashboard](https://raykatzcodes-afk.github.io/gammon-gauntlet/#mes)** tab |
 
-![A week on the line: every set moves down the 3D line, and the week's report opens under it](docs/screens/factory-floor.png)
+![Figure 1, the factory floor: the run's live figures, the quality-hold gauge, an event, the 3D line of 75 stations with its staff and robots, the workbench tabs and the weekly report, each numbered and explained](docs/screens/factory-floor.png)
 
-![The MES dashboard's Quality page: how sets ended by week, the failure rate against the shutdown limit, faults by kind](docs/screens/dashboard-quality.png)
+![Figure 5, the MES dashboard: eleven pages, the yield figures, where every set went, yield by plant area, then yield by station, the defect Pareto and an I-chart of the weekly failure rate](docs/screens/dashboard.png)
+
+More figures, each with its parts numbered and explained: [building the line](#build-the-line) (rival stations,
+upgrade paths, parts), [ERP, MES and SECS/GEM as parts](#build-the-line), [the run review](#how-a-run-is-graded),
+[the tutorial](#the-tutorial) and [the phone layout](#playing-on-a-phone).
 
 **On a phone** it is the same game in one column: the line snakes in short rows, you tap where a desktop drags,
 and **Add to Home Screen** puts it on the home screen, where it opens full screen like an app
@@ -34,8 +40,8 @@ speaks. One command runs all of it: `docker compose up --build`, then http://loc
 **What is in here, for someone reading the code:** a React + three.js front end; a deterministic factory
 simulation shared by the browser and the headless lines; a SECS-II / HSMS / GEM implementation written from the
 standards; an MES on MariaDB (migrations, a 4-node cluster with a failover controller, backups, four storage
-engines; every week's detail in twelve tables); 340+ tests, a findings log where every failure gets a test
-(`docs/FINDINGS.md`, 33 so far), and CI on GitHub Actions.
+engines; every week's detail in twelve tables); 430+ tests, a findings log where every failure gets a test
+(`docs/FINDINGS.md`, 51 so far), and CI on GitHub Actions.
 
 **Contents:** [Quick start](#quick-start) · [Player's guide](#players-guide) · [The rules in full](#the-rules-in-full) ·
 [The plant systems](#the-plant-systems-around-it) · [Install](#install) · [Run it](#run-it) · [Tests](#tests) ·
@@ -64,6 +70,8 @@ sets come out wrong, and you spend what you earn on a better line before bad qua
 
 ### Your first run
 
+The first time you open the game, the **tutorial** walks you through all of this (next section). The short version:
+
 1. Type a name in **Your name on the leaderboard** if you want one (letters, digits, spaces, up to 20), then press
    **▶ Go**. Week 1 runs by itself: about 10 sets travel down the line, station by station.
 2. Read the **weekly report** when the line stops: sets made, money in and out, what went wrong and at which
@@ -79,32 +87,91 @@ sets come out wrong, and you spend what you earn on a better line before bad qua
 The dark bar at the bottom of the screen is the **floor terminal**: press **show log** to watch every station step,
 every set stamped PASS, SCRAP or RETURNED, and each week's books scroll by.
 
+### The tutorial
+
+![Figure 6, the tutorial: its second card rings the Go button, with Skip tutorial and Skip this step, and the 🎓 Tutorial button that starts it again](docs/screens/tutorial.png)
+
+A first-time player (no finished run yet) gets a short tour of 20 cards. Each card rings the real button and waits
+for you to press it before it moves on:
+
+- **During the first run:** Go, the 3D line, the failure gauge, the weekly report, Start week 2, the upgrade cards,
+  auto-continue, the shop and how a run ends.
+- **After the run:** the run review, Build the line, the stations on it, the Parts drawer, parts that need another
+  part, the shop and products, then the **📋 Run review** tab and the **MES dashboard** with the statistics of all
+  your runs.
+
+**Skip tutorial** is on every card, and **Skip this step** on any card that waits. The tour remembers where you
+were after a reload. **🎓 Tutorial** at the top of the page starts it again. On a phone the cards sit along the
+bottom of the screen.
+
 ### Build the line
 
-![The line builder during a run: the line as a strip of slots, the parts bin under it, the inspector on the right](docs/screens/line-builder.png)
+![Figure 2, every station is a decision: the line in process order with the CNC step selected, then its card's three choices, which station stands in the step, its upgrade paths, and the parts that fit it](docs/screens/line-builder.png)
 
-Under the line there is a **workbench** with six tabs that never move or change size: the weekly report, **Build
-the line**, the stations live, the shop, the build spec and the test bench.
+![Figure 3, the parts bin: parts and power budget, ten categories, filters by effect, the S1F1 heartbeat part with its gains and costs, the SECS/GEM host it needs, where it can go, and its week before and after](docs/screens/parts.png)
 
-- **The line** is a strip of every place a station can stand, in process order. Stations you have are solid;
-  the ones you could add are dashed **sockets** showing their price.
-- **Drag a card from the parts bin onto the line** to buy and install it (it snaps to its socket; double-click or
-  the Install button do the same). **On a touch screen** nothing drags: tap the card, and the inspector shows up
-  with its **Install** button. **Drag a bought station off the line** to put it in storage: it stays yours and
-  goes back for nothing. A test that fails too many good sets, or a station you cannot staff, is worth benching.
-- **Click any machine** and the inspector on the right says everything about it: what it does, what can go wrong
-  there, which tests further down the line can catch those faults (and which kinds reach customers because none
-  does), what a test measures and its limits, the machine's three tiers with an upgrade button, its wear and
-  defects this run with repair and service, and what else makes it better.
-- **Every station is a choice.** Its inspector lists, in this order:
-  - **which station stands in the step:** the standard one, or a rival (a waterjet for the CNC router, a master
-    carver, an AI vision fixture...). Rivals unlock with finished runs and swap in for nothing once bought.
-  - **its upgrades:** three levels with two paths each (Speed or Precision, Sensitive or Forgiving...).
-  - **the parts you can buy for it,** with **Buy & fit**.
+Under the line there is a **workbench** with five tabs that never move: **Build the line** (lit yellow: it is where
+improving the line starts), **Live stations & tester** (what a run opens on: the test readings and the run's upgrade
+cards over every station), the shop, **📦 Product & build spec** (the products, with the build spec under them) and
+the weekly report (its tab blinks when an upgrade card has to be picked; it never opens by itself). On a wide window the 3D line and the
+workbench stand side by side and the workbench is as tall as the window. Products can be unlocked and switched mid-run: the new product is on
+the line from the next week (the run's header, "Building ▾", opens the tab too). Between runs the same builder sits
+in the **🏭 Build the line** tab.
 
-  Each option shows what it would do to week 10 of your line, in dollars and in failing sets. Faster stations add
-  2 sets a week at most: the line runs at the pace of its slowest step.
-- During a run a station you place stands on the 3D line at once; the sets go through it from next week.
+- **The line** is a strip of every place a station can stand on your product, in process order. Stations you
+  have are solid; the ones you could add are dashed **sockets** with their price (TEST, AID or an extra STEP). The
+  small squares on a station are its **part sockets**.
+- **The parts bin** under it has two drawers. **Stations** filters by Steps, Tests, Aids and what you can place
+  now; **🧩 Parts** filters by category. **Drag a card onto the line** to buy and install it (double-click or
+  **Install** do the same; on a touch screen tap the card, then **Install**). **Drag a bought station off the
+  line** to store it: it stays yours and goes back for nothing.
+- **Click any station** (on the strip, or its machine on the 3D line) and its card on the right shows:
+  - **what it brings to this line:** sets and dollars a week by week 10, and the failure rate with and without it;
+  - **parts here:** its sockets (a test has two, a machine one per Mk) and **Parts that fit here**;
+  - **which station stands here:** the standard one or a **rival** (a waterjet for the CNC router, a master carver,
+    an AI vision fixture...), 40 rivals for 33 steps. Rivals unlock with finished runs; once bought, swap them in
+    and out any week for nothing;
+  - **its upgrades:** three levels, and at each one of two paths (Speed or Precision for a machine, Sensitive or
+    Forgiving for a test). A path can be changed later by paying for its level again;
+  - **parts for this station,** each with **Buy & fit**;
+  - what it does, what goes wrong there and which tests catch it; during a run, its wear, **Service** and **Repair**.
+
+  Every option shows what it would do to your week in dollars and in failing points, green for what you gain
+  and red for what it costs. Faster stations add 2 sets a week at most: the line runs at the pace of its slowest
+  step.
+- **New stations open as you play.** A product's own steps come with it. A higher-tier test or aid that has work
+  on a lower product (a 3D solder-paste inspector on the walnut line, say) opens after 3, 6, 10 or 15 finished
+  runs, by its tier.
+- During a run a station you place stands on the 3D line at once; the sets go through it from next week. The
+  operators and robots on the 3D line walk to the stations they work; **Hide staff** clears them away.
+
+### The wafer fab: make your own chips
+
+Once you build the **Smart LED set** (the first product with a circuit board), the line builder offers an optional
+**wafer fab**: twenty stations that turn sand into the chips pick and place puts on the board, through the eight
+stages a real fab works in:
+
+| Stage | Stations | What happens |
+|---|---|---|
+| 1. Wafer manufacturing | 🏖️ Sand to polysilicon · 🔮 Czochralski crystal puller · 💿 Wafer saw & polish | Sand is melted into nine-nines pure silicon, pulled into a single-crystal ingot, sliced into thin wafers and polished mirror-flat |
+| 2. Oxidation | 🌋 Oxidation furnace | Oxygen or water vapour grows an oxide film that protects the surface and stops current leaking between circuits |
+| 3. Photolithography | 🎞️ Photomask shop · 🌀 Photoresist coat track · 🔦 Lithography scanner · 🧴 Develop & hard bake · 🧐 After-develop inspection (a test) | The circuit design is written on a glass photomask, printed through light onto photoresist, developed and inspected |
+| 4. Etching | ⚡ Plasma etcher (dry etch) · 🫧 Wet etch & strip bench | Gas plasma, then liquid chemicals, remove what is not pattern |
+| 5. Deposition & ion implantation | 🌡️ Deposition furnace (CVD) · 🎯 Ion implanter | Ultra-thin insulating films are laid down; impurities fired in make the silicon conduct |
+| 6. Metal wiring | 🧶 Metal wiring | Thin layers of aluminium, titanium and tungsten carry the signals |
+| 7. Electrical die sorting | 🔬 Electrical die sorting (a test) | Every chip on the wafer is probed; the defective ones are sorted out and the yield is measured |
+| 8. Packaging | 🔪 Dicing saw · 📍 Die attach · 🪡 Wire bonder · 🧩 Moulding & marking · ✅ Final test (a test) | The wafer is diced, each chip placed on a substrate, wire-bonded, moulded, labelled and final-tested |
+
+- **One step at a time:** each station opens once the one before it is bought. An ISO 3 fab cleanroom (an aid)
+  opens with the resist track.
+- **A tree, not a line:** in 3D the fab is a branch behind the plant, its wafers riding its stations, and an
+  overhead hoist rail carries the chips down to pick and place.
+- **Is it worth it?** Each step on its own sells spare output (+1% a set). With all twenty on the line the plant
+  has **its own silicon**: every set sells for 60% more and its parts cost 40% less. On a bare smart line that pays
+  back the fab's $73,200 in under 90 weeks (about 78), on the tracked set in under 50 (about 40), and faster with more sets a week.
+- **The catch:** four more operators, and every fab step can spoil a chip (a new fault class, *Silicon*) that only
+  the fab's own three tests catch before it reaches the board: after-develop inspection, die sorting (the big one)
+  and final test.
 
 ### What happens to a set
 
@@ -120,6 +187,8 @@ down and the run is over. The gauge above the line shows where you stand. Defect
 week, so a line that is fine in week 3 is not fine in week 15 unless you improve it.
 
 ### How a run is graded
+
+![Figure 4, the run review: why the run ended, the grade out of 100, the performance bonus, the books, and the costliest causes with why and the fix](docs/screens/run-review.png)
 
 When a run ends, the **run review** scores it out of 100 and grades it. The grade sets a bonus, a share of the
 run's profit, paid into the bank on top of what the weeks already earned:
@@ -157,16 +226,17 @@ behind them), the costliest causes over the whole run, and what to buy next.
 
 The **MES dashboard** tab is the plant as its manufacturing system sees it. **Overview** has line yield,
 first-pass and rolled throughput yield, escapes, yield by station, the defect Pareto, an I-MR control chart of
-the weekly failure rate, the history of every run and the production lines' equipment and alarms. Nine more
+the weekly failure rate, the history of every run and the production lines' equipment and alarms. Ten more
 pages read every week's detail: **Money** (where a dollar of sales goes, cost by week), **Quality** (how sets
 ended, where faults are made and what catches them), **Stations** (defect rate by wear and by machine tier),
-**Materials & spec**, **People & robots**, **Events & upkeep**, **Shop & plant**, **Run reviews** and **Data**.
+**Materials & spec**, **People & robots**, **Events & upkeep**, **Shop & plant**, **Parts**, **Run reviews** and
+**Data**.
 Every chart has a **Table** switch. Open it straight away with
 [`#mes`](https://raykatzcodes-afk.github.io/gammon-gauntlet/#mes).
 
 ### Playing on a phone
 
-<img src="docs/screens/phone.png" alt="The game on a phone: the run's figures, then the 3D line snaking in three rows of five, with the week's result over it" width="220" align="right" />
+![Figure 7, on a phone: the run's figures and gauge, the 3D line snaked to fit the screen, and a station's card with its rival stations](docs/screens/phone.png)
 
 Phones (and any window up to 700 px wide, or a phone held sideways) get a one-column layout:
 
@@ -179,8 +249,6 @@ Phones (and any window up to 700 px wide, or a phone held sideways) get a one-co
 - **Add to Home Screen** (Safari's Share menu) or **Install app** (Chrome's menu) puts the game on the home screen
   with its own icon; it opens full screen. It still needs a connection to load.
 
-<br clear="right" />
-
 ### What to spend on
 
 | Shop tab | What it does for you |
@@ -190,8 +258,8 @@ Phones (and any window up to 700 px wide, or a phone held sideways) get a one-co
 | **Tools & machines** | Each step's machine has three tiers: more sets, fewer defects, fewer people, new options |
 | **Plant improvements** | 13 improvements, 5 levels each, that last from run to run |
 | **Board materials**, **Parts & finishes** | The build spec: what a set costs to make, what it sells for, how hard it is to build |
-| **Staff**, **Robots** | A short-handed line makes fewer sets and more defects. 14 robots walk, roll, fly or ride a rail on the 3D line: floor cleaners, a robot dog, a hexapod inspector, drones, a blimp, overhead hoists, a gantry crane, cobot and snake arms, androids |
-| **🧩 Parts** (Build the line, the bin's Parts drawer) | Modifiers you fit onto stations. A station has a socket (a test two, a machine one per Mk), and a part changes that station: carbide bits cut the CNC's defects and raise its parts bill, a guard band makes a test catch more and fail more good sets, metrology teaches a test a class it did not catch, a refurbished copy wears its station faster. Plant-wide parts go in the **plant row** at the end of the belt: an ERP needs an MES under it, an MES a SECS/GEM host; big tools draw ⚡, and over the plant's supply the line browns out. 183 parts in 10 categories (tooling, patterning, etch & finish, metrology, test & probe, automation, quality systems, ERP · MES · SECS/GEM, facilities, experimental) unlock a few at a time. Each copy comes with a trait (refurbished, overclocked, calibrated, haunted...), and parts that belong together make **combos** (metrology right after a tooled step closes the loop; host + MES + ERP is the full stack). The line carries 3 parts to begin with and up to 25. The inspector shows a part's week with and without it, and a station what it brings to the line by week 10 |
+| **Staff**, **Robots** | A short-handed line makes fewer sets and more defects. 15 robots walk, roll, fly or ride a rail on the 3D line: floor cleaners, a robot dog, a hexapod inspector, drones, a blimp, overhead hoists, a gantry crane, cobot and snake arms, androids, and the **🍺 beerbot**: up to 10 (an HR manager allows one) keep the crew on for overtime, +3% sets a week each and overtime pay. Past two, each week has a chance of a 🍻 tipsy week (+50% defects) or a 🤕 hangover day (a day lost), 6% for each beerbot over two. The brew goes up a tier at a time (questionable lager, garage IPA, mystery moonshine, a neuro-ale synthesiser), trading overtime against risk, and four parts change the odds (a hydration station, a breathalyser turnstile, a pub-quiz league, hangover nanobots) |
+| **🧩 Parts** (Build the line, the bin's Parts drawer) | Modifiers you fit onto stations. A station has a socket (a test two, a machine one per Mk), and a part changes that station: carbide bits cut the CNC's defects and raise its parts bill, a guard band makes a test catch more and fail more good sets, metrology teaches a test a class it did not catch, a refurbished copy wears its station faster. Plant-wide parts go in the **plant row** at the end of the belt: an ERP needs an MES under it, an MES a SECS/GEM host; big tools draw ⚡, and over the plant's supply the line browns out. 189 parts in 10 categories (tooling, patterning, etch & finish, metrology, test & probe, automation, quality systems, ERP · MES · SECS/GEM, facilities, experimental) unlock a few at a time. Each copy comes with a trait (refurbished, overclocked, calibrated, haunted...), and parts that belong together make **combos** (metrology right after a tooled step closes the loop; host + MES + ERP is the full stack). The line carries 3 parts to begin with and up to 25. The inspector shows a part's week with and without it, and a station what it brings to the line by week 10 |
 | **Giga projects** (between runs only) | Big permanent projects: own sawmill, second shift, clean room, lights-out factory |
 
 Between runs you can also tool up for the next **product**: classic hardwood, then smart LED, tracked travel,
@@ -204,7 +272,7 @@ mil-spec sealed and autonomous magnetic. Each is harder to make and worth more.
 - **Put a test right after the step that makes the fault.** Rework is easy there, and rarely works on an
   electronics fault once the set has been potted.
 - **Tests can fail a good set.** Such a set usually passes its retest; it is the price of testing.
-- **Stations wear.** Hover or tap a station on the 3D line, or open **Stations live**, for its health; **Service**
+- **Stations wear.** Hover or tap a station on the 3D line, or open **Live stations & tester**, for its health; **Service**
   takes off half its wear, **Repair** ends a breakdown at once. A worn or broken station glows amber or red.
 - **Events** start in about half the weeks and last 1-4 weeks. The outside world: a trade route shut by a ship
   wedged in a canal, tariffs, a supplier down, an AI startup buying up your parts, a cloud outage. Your own
@@ -221,8 +289,33 @@ mil-spec sealed and autonomous magnetic. Each is harder to make and worth more.
   10 runs ($1,500), a plant boss 25 (smart LED set), a site boss 100 (tracked travel), a regional boss 500
   (mil-spec) and the big boss 1,000 (autonomous). A higher level can replace a lower one; a retired boss can be hired
   again. The boss stays through a shutdown.
+- **A part that needs a layer** (an MES, a SECS/GEM host, an ERP) wears a "needs ..." tag, and its inspector ends in
+  a **Get ... →** link that opens the part to buy or fit. Before one has unlocked, it says when the first one does.
 - **A choice locked behind a machine** (🔧 in the build spec, or a red machine chip in the shop) takes you to that
   machine in the line builder, with its upgrade lit and what the next Mk unlocks.
+- **Weeks survived is the score.** A lit box at the top of the 3D factory keeps the count, with a bar filling toward
+  your record (then toward the next rank: small shop at 5 weeks, proper works at 10, going concern at 15... immortal line
+  at 100). The week the record falls, a new rank and round milestones get a cheer over the line. When the run ends
+  the number counts up, big, with how it stands: a new record, "so close: 1 week short", its place among your last
+  runs in a small chart, and the number to beat next time. It is first on the report card too, and beside Go.
+- **The grade is stamped on the report card.** The inspector hovers first ("Inspecting...", longer for a better run,
+  with the bonus line out of focus so nothing gives it away), then a rubber stamp slams down, the card is knocked,
+  sparks fly and it sounds like what it is. Above the game's S the stamp has ratings of its own: **S+** from 90,
+  **S++** from 95 (it lands twice) and **GOD** from 99 (three times, in every colour). The grade that sets the bonus
+  and goes to the MES is still D to S.
+- **Your tab stays yours.** Nothing switches the workbench's tab for you. When an upgrade card has to be picked the
+  line waits and the Weekly report tab blinks; with auto-continue on, one of the cards is picked at random.
+- **The floor terminal** (the bar at the bottom) opens the run the way a host does (HSMS select, S1F13, S2F41 START),
+  and after every week adds a digest: the S6F11 lot report, quality against the limits, the stations that cost the
+  most, costs, staff, alarms (S5F1) and the beerbots' odds. Its title bar shows where the run stands. Drag its top
+  edge or press **⤢ size** to make it taller. It also takes typed commands, and runs none of them: each gets a
+  developer's excuse (try `help`, `sudo`, `git push`, `rm -rf /`).
+- **A greyed-out button is a shortcut.** When what it waits for can be got somewhere, the button stays grey (dashed,
+  with a 🔒 and an arrow) and a click goes there: a part with no socket on the line lists the stations it fits and
+  goes to the one you pick in the line builder; a wafer-fab step goes to the step before it; an improvement capped by
+  its machine goes to the machine; anything of a later product goes to that product in Products; a brew goes to the
+  beerbot. When there is nowhere to go (more runs to finish, HR's one beerbot) it says why. Buttons that only lack
+  money say how much is missing.
 - **Upgrade cards show their effects as chips**, green for what you gain and red for what it costs. Cards
   marked ⚖️ Trade-off give with one hand and take with the other (an AI copilot: +3 sets a week, all defects +15%).
 - **A few shop items are on sale** after each run (a dot marks the tab).
@@ -254,6 +347,18 @@ The factory builds one of five products a run, each harder to make and worth mor
   OTA chamber, SPI, AOI, X-ray, ICT, burn-in, salt fog, vibration, shock, HALT, magnet pull force, gantry
   repeatability, AI move test and more. Each shows its **readings** on the floor (`src/factory/measure.ts`).
   **Aid** stations (nitrogen reflow, ESD floor, robot dispenser...) cut other stations' defects.
+- **Every step is a choice** (`src/factory/rivals.ts`). **40 rivals** can stand in 33 of the steps (a waterjet
+  for the CNC router, a master carver, an AI vision fixture...); each gives something and costs something, unlocks
+  with finished runs, and once bought swaps in for nothing. Every station also has **three upgrade levels with two
+  paths each** (Speed or Precision, Automate or Lean, Overdrive or Craft for a machine; Sensitive or Forgiving,
+  Stronger or Leaner for a test...). A test or aid of a higher tier with work on a lower product opens there after
+  3, 6, 10 or 15 finished runs.
+- **Parts** (`src/factory/modules.ts`) are modifiers fitted to stations: **189** in 10 categories, from carbide bits
+  to an ERP, an MES and SECS/GEM hosts, up to experimental ones. A test has two sockets, a machine one per Mk, and
+  the **plant row** at the end of the line has 8 for plant-wide parts. The line carries 3 parts at first and can be
+  extended to 25. Each copy comes with a trait (standard, or one of 9 others: refurbished, overclocked, calibrated, haunted...), parts that belong
+  together make **14 combos**, a part that needs a layer (an ERP needs an MES, an MES a SECS/GEM host) idles
+  without it, and big tools draw power: over the supply the line browns out.
 - A defect no test catches goes to a customer and comes back as a return. Rework is easy when a test sits right
   after the step that made the fault, rarely works on an electronics fault after potting, and a false-failed set
   usually passes its retest. The between-runs **coverage panel** shows how much of each class the line catches
@@ -273,6 +378,11 @@ The factory builds one of five products a run, each harder to make and worth mor
   finish, checkers, dice, hardware and lining** (28 options). Each choice has a part cost, a price, an effect on
   sets a week and on defects, and the **tools** it needs. The parts used at every station add up to the **cost of
   a set**, paid for every set started.
+- The build spec's **📑 Bill of materials** opens to every part of a set: the station that uses it, where it comes
+  from (bought in, a build-spec pick, fab consumables, or chips from your own wafer fab), its price this week against
+  list and what moved it (a shut trade route, a trade deal, giga projects, parts, robots, own silicon), its share of
+  a set, a week's spend, and the defects made at its station this run. The MES keeps it every week (`lot_bom`), and
+  the dashboard's Parts page shows where the parts money went.
 - Every step has a **machine with three tiers** (24 ladders, 72 machines: kilns, presses, mills, printers, dice
   mills, kitting, SMT lines...). A higher Mk makes more sets, fewer defects, needs fewer people and unlocks
   materials and options. The line needs **staff** (wages every week; short-handed lines make fewer sets and more
@@ -283,6 +393,9 @@ The factory builds one of five products a run, each harder to make and worth mor
   from the next week. Between runs you can also tool up for the next **product** and build **giga projects** (own
   sawmill, hardware foundry, polymer plant, second shift, clean room, lights-out factory...). A few shop items are
   on sale after each run. Score = sets shipped in one run.
+- **Owners and bosses** restart runs by themselves. **Shareholders** (from the tracked travel set, $250,000 for the
+  first) stay through a shutdown, add 5% each to the run review's bonus and unlock auto-restart for good. A **boss**
+  does it for a set number of runs and retires: 10, 25, 100, 500 or 1,000 runs, by level, from the first run.
 
 ## The plant systems around it
 
@@ -304,11 +417,11 @@ The factory builds one of five products a run, each harder to make and worth mor
   and report over **SECS/GEM**: establish communications (S1F13), event reports (S6F11) for run started,
   lot completed, kaizen picked and run ended, alarms (S5F1) for the quality warning and the quality hold.
   The MES can send them remote commands (S2F41 START / STOP).
-- **MES dashboard** tab, ten pages. **Overview**: line yield, first-pass yield, rolled throughput yield, escape
+- **MES dashboard** tab, eleven pages. **Overview**: line yield, first-pass yield, rolled throughput yield, escape
   rate, yield by station, defect Pareto, an I-MR control chart of lot failure rate, kaizen effect, high scores,
-  equipment with alarms, recent runs. Then nine **analytics** pages with over 100 figures read from the run detail
-  (below): Money, Quality, Stations, Materials & spec, People & robots, Events & upkeep, Shop & plant, Run reviews
-  and Data. Every chart has a Table switch.
+  equipment with alarms, recent runs. Then ten **analytics** pages with over 100 figures read from the run detail
+  (below): Money, Quality, Stations, Materials & spec, People & robots, Events & upkeep, Shop & plant, Parts, Run
+  reviews and Data. Every chart has a Table switch.
 - **Run detail** (`src/telemetry/detail.ts`, `server/mes/detailTables.ts`): on top of the four book-keeping events
   a run reports what its plant is made of (`PLANT_REPORTED`), every week in full (`LOT_DETAIL`: sales, parts, wages
   and returns; staffing and payroll; what moved the lot size; the events going on; the build spec; every station's

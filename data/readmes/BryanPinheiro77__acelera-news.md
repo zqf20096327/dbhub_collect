@@ -46,6 +46,7 @@ Acelera News brings news and papers into one reading experience for the AceleraD
 | Sources and papers | Explicit, bounded InfoQ RSS collection with idempotent storage. Offline arXiv parsing, metadata/version handling and original-abstract storage/reader support across seven research categories. | arXiv collection and abstract admission remain disabled. No PDF or full-paper ingestion. |
 | Verification and publication | Offline evidence contracts, immutable verification history, stale-version rejection and atomic publication/correction/withdrawal mechanics. | No live factual-validation pipeline. Passing synthetic tests is not proof of truth. |
 | Translation and AI | Separate title/summary and complete-abstract translation scopes, explicit rights, versioned attempt/result history, read-only reader lookup, offline executor, persistent job intents and dormant DeepSeek adapters with shared attempt/dollar accounting. | No active consumer, schedule or paid calls. Source translation rights and real model-quality evaluation remain prerequisites. |
+| Newsletter | AI-assessed weekly ranking; local consent/confirmation, unsubscribe, retention, Portuguese edition and single-attempt delivery continuation. | Real mail, automatic scheduling and provider execution remain disabled. The delivery continuation awaits independent review and CI; see [the contract](docs/NEWSLETTER-DELIVERY.md). |
 
 The [public roadmap](ROADMAP.md) tracks what comes next: automatic publication, background translations, optional accounts, topic interests, a personalized feed, notifications and an assistant that starts with the published Acelera News catalog. These are planned capabilities.
 
@@ -159,6 +160,7 @@ The [CI workflow](.github/workflows/ci.yml) runs Go, PostgreSQL, frontend and br
 | --- | --- |
 | Product and work to pick up | [Product brief](PRODUCT.md) · [Public roadmap](ROADMAP.md) · [Open issues](https://github.com/BryanPinheiro77/acelera-news/issues) |
 | System design | [Architecture](docs/ARCHITECTURE.md) · [Decision records](docs/decisions/README.md) |
+| Operations | [Deploy runbook](docs/DEPLOY.md) · [Incident playbook](docs/OPERATIONS.md) · [Pipeline report](docs/PIPELINE-OBSERVABILITY.md) |
 | Backend and reading | [API operation](apps/api/README.md) · [Discovery](docs/DISCOVERY-INTEGRATION.md) · [Internal reading](docs/INTERNAL-READING.md) |
 | Sources and research | [Source registry](docs/SOURCES.md) · [arXiv integration](docs/ARXIV-SOURCE.md) · [CVE source research](docs/CVE-SOURCES.md) |
 | AI and translation | [Evidence contract](docs/VERIFICATION-CONTRACT.md) · [Translation storage](docs/TRANSLATION-STORAGE.md) · [Generation](docs/TRANSLATION-GENERATION.md) · [Quality evaluation](docs/TRANSLATION-EVALUATION.md) · [Provider budgets](docs/PROVIDER-BUDGET.md) |

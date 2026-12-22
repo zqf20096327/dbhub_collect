@@ -44,9 +44,9 @@ java -Dapp.dbfile=./pokemon_wiki.db -jar pokemon-wiki-web/target/pokemon-wiki-we
 
 Pokemon-Wiki 本地启动时默认监听 8080 端口。常用查询在线示例如下：
 
-- **宝可梦详情**：<https://pokemon.fantasticmao.cn/pokemon/detail?nameZh=妙蛙种子>
-- **特性详情**：<https://pokemon.fantasticmao.cn/ability/detail?nameZh=茂盛>
-- **招式详情**：<https://pokemon.fantasticmao.cn/move/detail?nameZh=飞叶快刀>
+- **宝可梦详情**：<https://pokemon.fantasticmao.com/pokemon/detail?nameZh=妙蛙种子>
+- **特性详情**：<https://pokemon.fantasticmao.com/ability/detail?nameZh=茂盛>
+- **招式详情**：<https://pokemon.fantasticmao.com/move/detail?nameZh=飞叶快刀>
 
 > [!TIP]
 > 完整请求参数与返回字段见 [接口文档](docs/)。
@@ -57,7 +57,7 @@ Pokemon-Wiki 同时提供 MCP 端点 `/mcp`，协议为 Streamable HTTP，需要
 {
   "mcpServers": {
     "pokemon-wiki": {
-      "url": "https://pokemon.fantasticmao.cn/mcp"
+      "url": "https://pokemon.fantasticmao.com/mcp"
     }
   }
 }

@@ -1,0 +1,126 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/brand/fcode-mark-light.svg" />
+    <img src="assets/brand/fcode-mark.svg" width="68" alt="fcode" />
+  </picture>
+</p>
+
+<h1 align="center">fcode</h1>
+
+<p align="center"><strong>Native Rust coding-agent harness: CLI, Ratatui TUI, Tauri v2 Desktop, MCP, ACP, and multi-agent /swarm on one event-sourced engine.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/ftooling/fcode/releases/tag/v1.0.4"><img alt="Release v1.0.4" src="https://img.shields.io/badge/release-v1.0.4-58c4dc.svg" /></a>
+  <a href="LICENSE"><img alt="AGPL-3.0-or-later" src="https://img.shields.io/badge/license-AGPL--3.0--or--later-7dd3a8.svg" /></a>
+  <a href="https://www.rust-lang.org/"><img alt="Rust 1.90+" src="https://img.shields.io/badge/Rust-1.90+-d97757.svg" /></a>
+  <a href="docs/STANDARDS.md"><img alt="MCP 2026-07-28" src="https://img.shields.io/badge/MCP-2026--07--28-b48ead.svg" /></a>
+  <a href="https://ftooling.dev/fcode/"><img alt="Docs" src="https://img.shields.io/badge/docs-ftooling.dev%2Ffcode-blue.svg" /></a>
+</p>
+
+<p align="center">
+  <img src="assets/brand/fcode-mascot.svg" width="96" alt="fcode companion" />
+</p>
+
+---
+
+## Why fcode
+
+Most coding agents wrap a Node.js or Python loop around shell calls and keep separate UI histories. `fcode` compiles into one native Rust workspace: a single daemon owns the append-only SQLite journal, and the CLI, Ratatui TUI, Tauri v2 Desktop app, ACP editor clients, and MCP servers stay in sync against that journal.
+
+- **No Python, Node, or Electron:** `fcode --version` starts in **1.10 ms** warm (**1.03 ms** cold, **4.1 MiB** peak RSS), and the idle daemon sits at **13.6 MiB**.
+- **Edits fail closed on drift:** Every file write uses `LINE#HASH` anchors (`57,201 edits/s`) with automatic checkpoints before mutation.
+- **Zero-config launch, 330 providers:** Pick up existing env keys or local servers automatically (`Ollama`, `LM Studio`, `llama.cpp`, `vLLM`), or connect via the searchable `/connect` catalog across OpenAI, Anthropic, Google Gemini, OpenRouter, Bedrock, Vertex, Azure, and custom compatible gateways.
+- **Built-in `/swarm` coordination:** An orchestrator, planner, cross-family critic, and git worktree workers run as real engine sessions with logical file locks and critic veto.
+- **Desktop and TUI parity:** 6 zero-credential internal MCP presets (`fcode-filesystem`, `fcode-git`, `fcode-memory`, `fcode-web`, `fcode-diagnostics`, `fcode-docs`), remote Streamable HTTP / SSE MCP servers, one-click raw config editing, integrated `portable-pty` terminal, 9 themes, and EN/TR UI locales. As of
+  v1.0.4 shell commands route over real WSL and SSH sessions, clipboard
+  images paste straight into multimodal models, providers can be imported from
+  OpenCode configs or deleted safely, and custom/loopback providers report real
+  readiness with inline or pooled credentials.
+
+## About the name
+
+`fcode` is the formal name used by binaries, packages, URLs, and search. The wordmark also has a playful `f*ckcode` reveal for days when the build fights back, but the playful spelling is optional and never appears in commands, package IDs, or install steps.
+
+## Install
+
+**Linux and macOS**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ftooling/fcode/main/scripts/install.sh | bash
+```
+
+**Windows (PowerShell)**
+
+```powershell
+irm https://raw.githubusercontent.com/ftooling/fcode/main/scripts/install.ps1 | iex
+```
+
+**Package managers, Desktop installer & source**
+
+```bash
+brew install ftooling/tap/fcode
+scoop bucket add fcode https://github.com/ftooling/scoop-bucket.git && scoop install fcode
+cargo install --git https://github.com/ftooling/fcode.git fcode-cli
+```
+
+Windows Desktop installer (`fcode_1.0.4_x64-setup.exe`, bundling Desktop + `fcode` / `fcode-daemon` / `fcode-tui` / `fcode-mcp` with `SHA256SUMS.txt`) is published under [Releases](https://github.com/ftooling/fcode/releases/tag/v1.0.4).
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+Signing is pending SignPath Foundation approval; until then releases are unsigned and verified with `SHA256SUMS.txt` (see [SECURITY.md](SECURITY.md)).
+
+```bash
+fcode                # interactive TUI in the current workspace
+fcode doctor         # check binaries, data dir, and provider keys
+fcode run "..."      # single-shot headless run
+```
+
+## Desktop & TUI
+
+| Desktop (Obsidian Dark) | Desktop (Paper Light) | Terminal (Ratatui TUI) |
+|---|---|---|
+| ![Desktop dark](assets/demo/desktop-dark.png) | ![Desktop light](assets/demo/desktop-light.png) | ![Ratatui TUI](assets/demo/tui-welcome.png) |
+
+## Benchmarks (`v1.0.2` evidence)
+
+Benchmark evidence was recorded on v1.0.2; v1.0.4 carries these results forward
+without claiming a new benchmark run. Measured on GitHub-hosted standard CI runners (`ubuntu-latest` and
+`windows-latest`) against all installable CLI competitors in the same job
+([run 50552398228](https://github.com/ftooling/fcode/actions/runs/50552398228),
+[benchmarks/results.json](benchmarks/results.json)):
+
+| Tool | Ubuntu `--version` warm | Windows `--version` warm | Ubuntu peak RSS | Cold `--version` (Ubuntu) | Binary (Ubuntu / Windows) |
+|---|---:|---:|---:|---:|---:|
+| `fcode` | 1.10 ms | 31.27 ms | 4.1 MiB | 1.03 ms | 23.5 MB / 17.2 MB |
+| `opencode` | 81.50 ms | 196.18 ms | 88.9 MiB | 79.88 ms | 270.5 MB / 272.6 MB |
+| `claude` | 10.39 ms | 62.34 ms | 40.2 MiB | 9.45 ms | 324.4 MB / 326.5 MB |
+| `codex` | 36.83 ms | 115.63 ms | 48.9 MiB | 34.74 ms | 0.0 MB / 0.0 MB |
+| `gemini` | 1291.13 ms | 2642.90 ms | 211.4 MiB | 1244.44 ms | 0.0 MB / 0.0 MB |
+| `aider` | 613.87 ms | 1308.44 ms | 75.8 MiB | 615.78 ms | 0.0 MB / 0.1 MB |
+
+Internal engine metrics (`benchmarks/results.json` & `benchmarks/harness-bench-v1.0.2.json`): daemon idle **13.6 MiB** (10 sessions **14.3 MiB**), `LINE#HASH` **57,201 edits/s**, in-process MCP dispatch **0.33 ms** median, CoALA hybrid memory **2.18 ms** median (1,000 events), Hermes Harness-Bench **7/7 (100.0%)** in `4.63 ms`. `0.0 MB` means no standalone binary (the CLI is installed through npm or a virtual environment). Full methodology: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+## How fcode compares
+
+Competitor data observed on 2026-12-21; verify before relying on it.
+
+| Tool | Runtime | Surfaces | Providers | Edits & Multi-agent | Protocols |
+|---|---|---|---|---|---|
+| **fcode** | Native Rust | CLI, TUI, Tauri v2 Desktop | 330 (`/connect`), local probes | `LINE#HASH` anchors + `/swarm` worktrees | MCP (`2026-07-28`), ACP v1/v2, OTLP |
+| **Claude Code** | Node.js | CLI, IDE extensions | Anthropic, Bedrock, Vertex, Foundry | String replace + subagents | MCP |
+| **OpenAI Codex** | Node/Rust + Desktop | CLI, Desktop, IDE | OpenAI + compatible | Patch apply + cloud/local threads | MCP |
+| **OpenCode** | Bun / Go | TUI, Desktop, CLI | `models.dev` (`/connect`) | File read/edit + subagents | LSP, MCP |
+| **Cline** | TypeScript | VS Code sidebar | Major clouds + local | Diff edits + subtasks | MCP |
+| **Continue** | TypeScript | IDE + CLI | `config.yaml` providers | Autocomplete + apply | MCP |
+| **Zed Agent** | Native Rust | Zed IDE | Zed / BYOK / local | Editor buffer review | ACP, MCP |
+| **Aider** | Python CLI | Terminal CLI | LiteLLM | Search/replace + git auto-commit | Repo map |
+
+## Documentation & security
+
+- Site & Guides: [ftooling.dev/fcode](https://ftooling.dev/fcode/) · [Architecture](docs/ARCHITECTURE.md) · [Standards](docs/STANDARDS.md) · [Providers](docs/PROVIDERS.md) · [Swarm](docs/SWARM.md) · [MCP & ACP](docs/MCP_AND_ACP.md)
+- Contributing & ADR policy: [CONTRIBUTING.md](CONTRIBUTING.md) · [Licensing](LICENSING.md)
+- Security disclosures: read [SECURITY.md](SECURITY.md) and report privately via GitHub Private Vulnerability Reporting or `security@ftooling.dev`.
+
+## License
+
+[AGPL-3.0-or-later](LICENSE). Copyright (C) 2026 Furkan Köykıran.

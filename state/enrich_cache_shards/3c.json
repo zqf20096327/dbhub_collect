@@ -4,7 +4,7 @@
   "commit_90d": 509,
   "rel_ver": "12.43.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 3,
+  "rel_days": 5,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 94,
-  "enriched_at": "20261220",
+  "enriched_at": "20261222",
   "lang": {
    "TypeScript": 97,
    "JavaScript": 2,
@@ -23,7 +23,7 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261220",
-   "release": "20261220",
+   "release": "20261222",
    "security": "20261126"
   },
   "rel_notes": [
@@ -79,7 +79,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"acbc66ad3807ca7e79733ad35bb3eb79e81917bc4c7356e9ac8c78df85ec21a8\"",
+   "release": "W/\"52f169b136f363087adc953311f69627395101dfa1134db950fd21983cdca143\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -118,9 +118,9 @@
  "JasperFx/marten": {
   "commit_7d": 88,
   "commit_90d": 1046,
-  "rel_ver": "V10.4.0",
-  "rel_pub": "2026-12-17",
-  "rel_days": 3,
+  "rel_ver": "V9.64.2",
+  "rel_pub": "2026-12-20",
+  "rel_days": 2,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -132,7 +132,7 @@
    "GHSA-vmw2-qwm8-x84c(CVE-2026-45288,critical)"
   ],
   "contrib_n": 257,
-  "enriched_at": "20261220",
+  "enriched_at": "20261222",
   "lang": {
    "C#": 99,
    "HTML": 0,
@@ -143,10 +143,20 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261220",
-   "release": "20261220",
+   "release": "20261222",
    "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "V9.64.2",
+    "d": "2026-12-20",
+    "n": "- **EF Core projection storage loads aggregates in one query per chunk** (#6345, PR #6347, the 9.0 backport of PR #6346, thanks @markotny). `EfCoreProjectionStorage.LoadManyAsync` called `DbContext.FindAsync` once per id, one round trip each and one after another, so an EF Core projection rebuild was bound by those round trips. It now returns entities the `DbContext` already tracks (including ones added earlier in the batch and not yet saved) and loads the rest with one tracking query per 1,000 ids. In the "
+   },
+   {
+    "t": "V10.5.0",
+    "d": "2026-12-20",
+    "n": "- **HotCold daemon with master-table tenancy: a re-enabled tenant projects again** (#6348, reported by @RimshaYousafVolue, PR #6352). The projection coordinator reused the daemon of the evicted database. It now retires and rebuilds only the evicted or replaced tenant's daemon; every other tenant keeps its daemon.\n- **Master-table tenant databases no longer dispose the factory's shared data source** (#6343, reported by @windischb, PR #6344, thanks @windischb). Recording a cached tenant again, or disabling an"
+   },
    {
     "t": "V10.4.0",
     "d": "2026-12-17",
@@ -186,23 +196,15 @@
     "t": "V10.0.0",
     "d": "2026-12-10",
     "n": "- **The read-only commands never create a database.** `db-assert`, `db-list`, `db-patch`, `db-dump`, `resources check` and `resources statistics` report a missing tenant database instead of creating it. This applies under `CreateDatabasesForTenants()` and single-server tenancy. Only `db-apply`, `resources setup`, `AddResourceSetupOnStartup()` and host start create databases, and only host start drops one (#6229).\n- **`VectorIndex<T>()` no longer drops and rebuilds its HNSW index on every migration,** and `d"
-   },
-   {
-    "t": "V10.0.0-rc.6",
-    "d": "2026-12-07",
-    "n": "- **Single-server tenancy no longer leaks across tenants.** `MultiTenantedWithSingleServer` refuses a session opened without a tenant instead of falling back to a default database, `SingleServerMultiTenancy.Default` throws, and a mapped tenant is found without provisioning a new database (#6244, #6245, #6241).\n- **The command line never drops a database.** Only host start applies `DropExisting` (#6229 follow-up, #6250).\n- **New `ISingleServerMultiTenancy.TenantsByDatabase()`** lists the tenants mapped to ea"
-   },
-   {
-    "t": "V10.0.0-rc.5",
-    "d": "2026-12-06",
-    "n": "- **Databases are created before resource setup,** so `CreateDatabasesForTenants` works with `AddResourceSetupOnStartup()`, `resources setup` and `db-apply` (#6229)."
    }
   ],
   "etag": {
-   "release": "W/\"20f371132dd51dcabc488d264f6eaaa40cd93a8de6da4ba38f296fd5518ec847\"",
+   "release": "W/\"df1af470de980aefb10019260a04bfe9a85aa62cfdbb7cbd4af10c64da3aa0b9\"",
    "security": "W/\"6a97a13b9e0e99b5dfb0c435a29542f776b65d5e5c88d0d539064110f26c138b\""
   },
   "rel_dates": [
+   "2026-12-20",
+   "2026-12-20",
    "2026-12-17",
    "2026-12-16",
    "2026-12-15",
@@ -230,9 +232,7 @@
    "2026-10-26",
    "2026-10-25",
    "2026-10-24",
-   "2026-10-23",
-   "2026-10-23",
-   "2026-10-19"
+   "2026-10-23"
   ]
  },
  "oschwald/geoip2-golang": {
@@ -240,7 +240,7 @@
   "commit_90d": 56,
   "rel_ver": "v2.5.0",
   "rel_pub": "2026-10-12",
-  "rel_days": 69,
+  "rel_days": 71,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -249,7 +249,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 18,
-  "enriched_at": "20261220",
+  "enriched_at": "20261222",
   "lang": {
    "Go": 94,
    "Shell": 6
@@ -257,7 +257,7 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261220",
-   "release": "20261220",
+   "release": "20261222",
    "security": "20261202"
   },
   "rel_notes": [
@@ -278,7 +278,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"34c948773929f65c4e75296f0593af2dc185b7b9ac248301ccb00285ae09eb15\"",
+   "release": "W/\"249ea8ff4ad990c2096a97f2c7bf147b5fea724f98c9e9940cd518ed280e2a31\"",
    "security": "\"08e19fa32bd07e0e5adffe718fa34cbdd090b7dbe6c6c0ef6fbd7f87436b9bad\""
   },
   "rel_dates": [
@@ -290,7 +290,7 @@
   "commit_90d": 76,
   "rel_ver": "4.4",
   "rel_pub": "2026-12-14",
-  "rel_days": 6,
+  "rel_days": 7,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -341,10 +341,10 @@
  "ts-safeql/safeql": {
   "commit_90d": 32,
   "commit_7d": 9,
-  "rel_ver": "v6.0.0",
-  "rel_pub": "2026-12-18",
+  "rel_ver": "v6.1.0",
+  "rel_pub": "2026-12-20",
   "rel_days": 2,
-  "rel_n90": 6,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -356,17 +356,18 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261222",
   "dim_ts": {
    "commit": "20261220",
-   "release": "20261220",
+   "release": "20261222",
    "security": "20261126"
   },
   "etag": {
-   "release": "W/\"398b1bf9f0b2caecbd1b6ce7d0c69d8a6b585e53a5a2f637b1fa78a4423cfafb\"",
+   "release": "W/\"3a690505c7f3d35f0342b7e7b7aea5cd9392520bfb955ca540c56eb9a09c0b72\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-20",
    "2026-12-18",
    "2026-10-18",
    "2026-10-18",
@@ -375,6 +376,11 @@
    "2026-10-18"
   ],
   "rel_notes": [
+   {
+    "t": "v6.1.0",
+    "d": "2026-12-20",
+    "n": "- 3f15501: More parameters and columns get the exact type PostgreSQL gives them, so there is less `| null` to handle.\n- With `checkUnions`, a domain built on a case-insensitive domain is a `string`, since PostgreSQL accepts other spellings of its CHECK list.\nThis release also fixes a column typed non-null where PostgreSQL returns NULL. It happened for a computed value compared in `WHERE` or `ON`, in a database with its own implicit cast that turns NULL into a value.\n- a9a8374: SafeQL stays correct in a data"
+   },
    {
     "t": "v6.0.0",
     "d": "2026-12-18",
@@ -435,7 +441,7 @@
   "commit_7d": 0,
   "rel_ver": "3.5.0",
   "rel_pub": "2025-10-23",
-  "rel_days": 423,
+  "rel_days": 424,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -458,7 +464,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-09-19",
-  "rel_days": 92,
+  "rel_days": 93,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -485,7 +491,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.6.0",
   "rel_pub": "2026-02-21",
-  "rel_days": 302,
+  "rel_days": 303,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -506,7 +512,7 @@
   "commit_7d": 76,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-12-14",
-  "rel_days": 6,
+  "rel_days": 7,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -637,7 +643,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.0",
   "rel_pub": "2018-07-30",
-  "rel_days": 3065,
+  "rel_days": 3066,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -660,7 +666,7 @@
   "commit_7d": 0,
   "rel_ver": "1.6.1",
   "rel_pub": "2023-05-24",
-  "rel_days": 1306,
+  "rel_days": 1307,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -717,7 +723,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.8",
   "rel_pub": "2024-03-20",
-  "rel_days": 1005,
+  "rel_days": 1006,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -737,7 +743,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.15",
   "rel_pub": "2026-04-06",
-  "rel_days": 258,
+  "rel_days": 259,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -859,7 +865,7 @@
   "commit_7d": 0,
   "rel_ver": "main-latest",
   "rel_pub": "2026-08-01",
-  "rel_days": 141,
+  "rel_days": 142,
   "rel_n90": 3,
   "rel_pre": true,
   "rel_none": false,
@@ -927,7 +933,7 @@
  "Pure-Peace/peace": {
   "rel_ver": "v0.12.0",
   "rel_pub": "2021-06-16",
-  "rel_days": 2013,
+  "rel_days": 2014,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -946,7 +952,7 @@
  "thijsmie/pocketbase": {
   "rel_ver": "0.12.0",
   "rel_pub": "2025-02-02",
-  "rel_days": 686,
+  "rel_days": 687,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1006,7 +1012,7 @@
  "depyronick/clickhouse-client": {
   "rel_ver": "2.1.0",
   "rel_pub": "2026-01-21",
-  "rel_days": 333,
+  "rel_days": 334,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1024,7 +1030,7 @@
  "EddieHubCommunity/CreatorsRegistry": {
   "rel_ver": "v0.26.3",
   "rel_pub": "2024-08-12",
-  "rel_days": 860,
+  "rel_days": 861,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1114,7 +1120,7 @@
   ],
   "rel_n90": 2,
   "rel_pub": "2026-12-10",
-  "rel_days": 10,
+  "rel_days": 11,
   "rel_pre": false,
   "rel_notes": [
    {
@@ -1176,7 +1182,7 @@
  "antifailure/antifailure": {
   "rel_ver": "v1.8.1",
   "rel_pub": "2026-09-27",
-  "rel_days": 84,
+  "rel_days": 85,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1197,7 +1203,7 @@
  "hxlog/balanced-portfolio": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-07-17",
-  "rel_days": 156,
+  "rel_days": 157,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1218,7 +1224,7 @@
  "bilaschandra/laravel-coreui": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2024-09-27",
-  "rel_days": 814,
+  "rel_days": 815,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1238,7 +1244,7 @@
  "rapidloop/rapidrows": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-09-29",
-  "rel_days": 1543,
+  "rel_days": 1544,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1271,7 +1277,7 @@
  "CEDStandards/CEDS-Data-Warehouse": {
   "rel_ver": "v14.1.0.0",
   "rel_pub": "2026-06-18",
-  "rel_days": 185,
+  "rel_days": 186,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1301,7 +1307,7 @@
  "agis/pglockanalyze": {
   "rel_ver": "v0.0.4",
   "rel_pub": "2025-09-26",
-  "rel_days": 450,
+  "rel_days": 451,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1319,7 +1325,7 @@
  "basxsoftwareassociation/basxconnect": {
   "rel_ver": "v0.4.62",
   "rel_pub": "2024-04-24",
-  "rel_days": 970,
+  "rel_days": 971,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1386,7 +1392,7 @@
  "bnomei/kirby3-pageviewcounter": {
   "rel_ver": "v5.4.0",
   "rel_pub": "2026-05-13",
-  "rel_days": 221,
+  "rel_days": 222,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1404,7 +1410,7 @@
  "Point72/polars-io-tools": {
   "rel_ver": "v0.2.4",
   "rel_pub": "2026-09-26",
-  "rel_days": 85,
+  "rel_days": 86,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -1466,7 +1472,7 @@
  "dzwvip/oracle": {
   "rel_ver": "v1.3.2",
   "rel_pub": "2024-12-31",
-  "rel_days": 719,
+  "rel_days": 720,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1483,7 +1489,7 @@
  "kungfux/business-accounting-desktop": {
   "rel_ver": "1.4.1",
   "rel_pub": "2019-10-11",
-  "rel_days": 2627,
+  "rel_days": 2628,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1530,7 +1536,7 @@
  "radkawar/screenlogger": {
   "rel_ver": "v0.1.15",
   "rel_pub": "2026-08-21",
-  "rel_days": 121,
+  "rel_days": 122,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1596,7 +1602,7 @@
  "chanukyasds/pg_math": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2025-10-16",
-  "rel_days": 430,
+  "rel_days": 431,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1629,7 +1635,7 @@
  "r2hu1/cavio": {
   "rel_ver": "v2.2",
   "rel_pub": "2026-02-14",
-  "rel_days": 309,
+  "rel_days": 310,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1648,7 +1654,7 @@
  "banghuazhao/longevity-master": {
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-09-24",
-  "rel_days": 87,
+  "rel_days": 88,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1682,7 +1688,7 @@
  "kingrishabdugar/Green-Leaf-Gourmet": {
   "rel_ver": "v2.5.1",
   "rel_pub": "2023-02-14",
-  "rel_days": 1405,
+  "rel_days": 1406,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1727,7 +1733,7 @@
  "CNVioletTech/image2-ai": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-07-11",
-  "rel_days": 162,
+  "rel_days": 163,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1761,7 +1767,7 @@
  "gewebe/TecdocBundle": {
   "rel_ver": "v0.9.1",
   "rel_pub": "2019-05-19",
-  "rel_days": 2772,
+  "rel_days": 2773,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1778,7 +1784,7 @@
  "DavLagoHern/LakeDB": {
   "rel_ver": "v1.0.0-beta.6.3",
   "rel_pub": "2026-09-22",
-  "rel_days": 89,
+  "rel_days": 90,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1811,7 +1817,7 @@
  "frerich/pg_large_objects": {
   "rel_ver": "v0.2.7",
   "rel_pub": "2026-05-17",
-  "rel_days": 217,
+  "rel_days": 218,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1842,7 +1848,7 @@
  "KillerAery/ForAlive": {
   "rel_ver": "v0.213",
   "rel_pub": "2018-05-15",
-  "rel_days": 3141,
+  "rel_days": 3142,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1966,7 +1972,7 @@
  "IITDBGroup/gprom": {
   "rel_ver": "v1.0.5",
   "rel_pub": "2026-04-03",
-  "rel_days": 261,
+  "rel_days": 262,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2048,7 +2054,7 @@
  "deadislove/nestJS-modular-monolith-cqrs-event-sourcing-architecture-template": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2025-05-11",
-  "rel_days": 588,
+  "rel_days": 589,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2129,7 +2135,7 @@
  "SaberSz/College-System-2-Attendance-Management-Systems": {
   "rel_ver": "v1.0",
   "rel_pub": "2017-11-15",
-  "rel_days": 3322,
+  "rel_days": 3323,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -2165,7 +2171,7 @@
  "Holo795/CBMCoolifyBackup": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-07-03",
-  "rel_days": 170,
+  "rel_days": 171,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2198,7 +2204,7 @@
  "jince-boy/php-ccenote-blog-api": {
   "rel_ver": "laravel",
   "rel_pub": "2023-02-28",
-  "rel_days": 1391,
+  "rel_days": 1392,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2239,7 +2245,7 @@
  "hieutdo/policyfs": {
   "rel_ver": "v1.0.8",
   "rel_pub": "2026-08-28",
-  "rel_days": 114,
+  "rel_days": 115,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2307,7 +2313,7 @@
  "bbkane/enventory": {
   "rel_ver": "v0.0.28",
   "rel_pub": "2026-06-20",
-  "rel_days": 183,
+  "rel_days": 184,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2332,7 +2338,7 @@
  "Salve-Software/react-native-salve-db": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-09-04",
-  "rel_days": 107,
+  "rel_days": 108,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -2378,7 +2384,7 @@
  "budiadiono/sqlite-ts": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2019-02-10",
-  "rel_days": 2870,
+  "rel_days": 2871,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2822,7 +2828,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-09-01",
-  "rel_days": 110,
+  "rel_days": 111,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -3111,7 +3117,7 @@
  "sucraft-hub/homeledger": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-09-24",
-  "rel_days": 87,
+  "rel_days": 88,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3138,7 +3144,7 @@
  "paperkite-hq/stork": {
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-04-06",
-  "rel_days": 258,
+  "rel_days": 259,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3230,7 +3236,7 @@
  "DavidBelicza/semantic-search": {
   "rel_ver": "v1.9.0",
   "rel_pub": "2026-08-18",
-  "rel_days": 124,
+  "rel_days": 125,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3273,7 +3279,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-12-12",
-  "rel_days": 8,
+  "rel_days": 9,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -3373,7 +3379,7 @@
   },
   "rel_ver": "v1.3.2",
   "rel_pub": "2026-10-29",
-  "rel_days": 52,
+  "rel_days": 53,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3420,7 +3426,7 @@
   },
   "rel_ver": "v0.1.0-pilot.5",
   "rel_pub": "2026-11-24",
-  "rel_days": 26,
+  "rel_days": 27,
   "rel_n90": 5,
   "rel_pre": true,
   "rel_none": false,
@@ -3512,7 +3518,7 @@
   },
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-11-18",
-  "rel_days": 32,
+  "rel_days": 33,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3553,7 +3559,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-11-29",
-  "rel_days": 21,
+  "rel_days": 22,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3626,7 +3632,7 @@
   },
   "rel_ver": "v0.0.3",
   "rel_pub": "2026-12-18",
-  "rel_days": 2,
+  "rel_days": 3,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3670,6 +3676,149 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "vyplocms/vyplo": {
+  "etag": {
+   "release": "W/\"47c6c456ffd74757197fccba7e34e83564bfccd10435f615560bf302061c72c1\"",
+   "security": "\"6d32b12726c49238caf20443492aaeed51a94f3bfa5deea38402f91d63e06702\""
+  },
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-21"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.0.0",
+    "d": "2026-12-21",
+    "n": "- **Dual-Runtime Edge & Node.js Architecture:** 100% Vanilla JavaScript (ES Modules) with 0 runtime npm dependencies, running identically on Cloudflare Workers (`D1 + R2 + Workers AI`) and Node.js 22.13+ / Docker / VPS (`node:sqlite` + local disk) across 3 site modes (`fullstack`, `static_host`, `headless`)."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "mpz-zzz/WordBook": {
+  "etag": {
+   "release": "W/\"131090deed2147cc969adfb4ccdb32c90032cab18d9488d62bcdcbbeabfd6a37\"",
+   "security": "\"6d32b12726c49238caf20443492aaeed51a94f3bfa5deea38402f91d63e06702\""
+  },
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-21",
+   "2026-12-19",
+   "2026-12-19",
+   "2026-12-18"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.2.0",
+    "d": "2026-12-21",
+    "n": "下载下方的 **WordBook-v1.2.0-win-x64.zip**，完整解压到新文件夹，双击 WordBook.exe。使用程序无需安装 Python。Source code 两个压缩包供开发者使用。\n**升级前请退出旧版并备份整个 data 文件夹。** 将旧版 vocab.db 和 associations.db（如有）复制到新版 data 文件夹，可继续使用原来的进度、笔记和自建关联。已安装的 stardict.db 也可以一起迁移。\n旧库需要用原始词书重新合并才能更新卡片释义。保留进"
+   },
+   {
+    "t": "v1.1.0",
+    "d": "2026-12-19",
+    "n": "**[下载 WordBook v1.1.0（Windows x64）](https://github.com/mpz-zzz/WordBook/releases/download/v1.1.0/WordBook-v1.1.0-win-x64.zip)**\n完整解压到新的可写文件夹，双击 `WordBook.exe`。无需安装 Python，界面使用 Microsoft Edge WebView2。请保留 `_internal` 和 `data`。\n**保留学习进度**　先退出旧版并备份旧版的 `data/vocab.db`，再复制旧库到新版的 `data` 文件夹，替换示例库。请勿用新包覆盖旧目录。"
+   },
+   {
+    "t": "v1.0.1",
+    "d": "2026-12-19",
+    "n": "**[下载 WordBook v1.0.1（Windows x64）](https://github.com/mpz-zzz/WordBook/releases/download/v1.0.1/WordBook-v1.0.1-win-x64.zip)**\n2. 打开文件夹里的 `WordBook.exe`。无需安装 Python，界面依赖 Microsoft Edge WebView2 运行时。\n**保留旧进度**　如果已有词库或学习记录，请先退出程序，备份旧版的 `data/vocab.db`，再把旧库复制到新版本的 `data` 目录，替换示例库。\nSHA-256　`ba5f9977467dbc4cf7cb175d3160b00fecd32732c7006370bb3d744ea228a12f`"
+   },
+   {
+    "t": "v1.0.0",
+    "d": "2026-12-18",
+    "n": "> 从浏览器下载 v1.0.0 后，Windows 可能阻止加载 Python.Runtime.dll，导致程序无法启动。请[下载修复版 v1.0.1](https://github.com/mpz-zzz/WordBook/releases/download/v1.0.1/WordBook-v1.0.1-win-x64.zip)，完整解压到新目录。已有学习进度请先备份旧版的 `data/vocab.db`。\n[下载 WordBook-v1.0.0-win-x64.zip](https://github.com/mpz-zzz/WordBook/releases/download/v1.0.0/WordBook-v1.0.0-win-x64.zip) · Windows x64 · 无需安装 Python\n1. 解压到可写文件夹，"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 50,
+   "JavaScript": 30,
+   "CSS": 13,
+   "HTML": 7
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
+  }
+ },
+ "zooway-dev/zooway": {
+  "etag": {
+   "release": "W/\"61c2adb99ccbacf0b719d1f968f0a87d3fd174d432d2a3409323f3c93198968e\"",
+   "security": "\"6d32b12726c49238caf20443492aaeed51a94f3bfa5deea38402f91d63e06702\""
+  },
+  "rel_ver": "v0.0.2",
+  "rel_pub": "2026-12-21",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-21",
+   "2026-12-19"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.0.2",
+    "d": "2026-12-21",
+    "n": "**No PostgreSQL schema migration is required from v0.0.1.** Keep your existing `.env`, credential encryption key, database, and billing volumes.\n**[Tenant Portal Demo](https://zooway-dev.github.io/zooway/demo/portal/) · [Admin Console Demo](https://zooway-dev.github.io/zooway/demo/control/) · [Online Handbook](https://zooway-dev.github.io/zooway/)**\n**从 v0.0.1 升级无需迁移 PostgreSQL 表结构。** 请保留已有 `.env`、凭据加密密钥、数据库与账务数据卷。"
+   },
+   {
+    "t": "v0.0.1",
+    "d": "2026-12-19",
+    "n": "The default installation includes PostgreSQL 15. External PostgreSQL (`--external-pg`) and microservices (`--cluster`) deployments are also supported.\nBenchmarks used a pre-release build, a simulated SSE upstream, and 120-second measurement windows. Each service JVM and PostgreSQL was independently allocated 2 physical CPU cores and 4 GiB of memory. Model inference latency was excluded.\n测试使用预发布构建、本地模拟 SSE 上游和 120 秒正式计分窗口，每个服务 JVM 与 PostgreSQL 分"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 50,
+   "Python": 17,
+   "Vue": 16,
+   "JavaScript": 15,
+   "Java": 1
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

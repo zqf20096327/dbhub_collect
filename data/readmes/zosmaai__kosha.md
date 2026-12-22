@@ -8,6 +8,16 @@
   Available for the top agent harnesses — <strong>pi, Claude Code, opencode</strong> — and any MCP client. Postgres + pgvector, four MCP tools.
 </p>
 
+## Why kosha?
+
+AI agents have amnesia. Every session starts cold, every corrected mistake is
+re-learned, and what one person's agent discovers never reaches the next.
+**Kosha is the company memory** — one curated store where humans and agents are
+equal: an agent saves a lesson once, and every other agent recalls it before
+repeating the mistake. Not a transcript firehose — only durable knowledge, with
+supersession instead of deletion. The best memory for humans and agents across
+harnesses: pi, Claude Code, opencode, and any MCP client.
+
 ## Example session (illustrative)
 
 ```text
@@ -142,6 +152,29 @@ fails is counted failed and skipped — backfill is a re-runnable batch job,
 so chunk failure is by design. Config and env keys: [docs/setup.md](docs/setup.md);
 design: [the spec](docs/superpowers/specs/2026-12-13-kosha-decision-layer-design.md).
 
+## Benchmarks
+
+Retrieval quality proven by ablation + scale — not "best in class" (no
+outside baseline yet). Method, pinned model ids, and exact reproduction
+commands: [docs/bench.md](docs/bench.md).
+
+**Ablation** — synthetic fixture corpus, 2026-12-22:
+
+| arm | recall@5 | precision@5 | noise | p50 (ms) | p95 (ms) |
+|---|---|---|---|---|---|
+| full | 1.000 | 0.267 | 0.229 | 3995 | 5329 |
+
+**Scale** — 1,000,000 memories + link edges, seed 42, 2026-12-22,
+devserver:
+
+| metric | value |
+|---|---|
+| recall@5 | 0.745 |
+| noise | 0.000 |
+| p50 / p95 (ms) | 8984 / 12067 |
+| judge throughput | 0.11 decisions/s |
+| seed throughput | 237 memories/s |
+
 ## Web
 
 ![Overview](docs/images/overview.png)
@@ -174,6 +207,12 @@ Add a person on the server host:
 npm run add-user -w web -- --email someone@your-company.com --name "Someone" --entity someone
 ```
 
+## Backup & portability
+
+Replication-based backup/restore (WAL-G sidecar, PITR, restore drill) and
+per-entity export/import live behind the admin dashboard and CLIs —
+runbook: [docs/backup.md](docs/backup.md).
+
 ## Setup
 
 Full docs: <https://zosmaai.github.io/kosha/> — install, connect, users, server.
@@ -189,3 +228,13 @@ npm run typecheck
 
 See [AGENTS.md](AGENTS.md) for agent guidance and [CONTEXT.md](CONTEXT.md) for
 infrastructure facts.
+
+## Try kosha on Glama
+
+[kosha's Glama MCP server listing](https://glama.ai/mcp/servers/zosmaai/kosha):
+browse the tools and quality score, and test the server online with
+[MCP Inspector](https://glama.ai/mcp/inspector) before installing.
+
+---
+
+⭐ If kosha saves your agent from repeating a mistake, [star the repo](https://github.com/zosmaai/kosha).

@@ -83,7 +83,8 @@
   - 字符格式：粗体、斜体、下划线、删除线，以及紫 / 粉 / 橙 / 绿 / 蓝五色文字与背景高亮
   - 列表与排版：项目符号、短横线、自动编号列表、可点击勾选清单、块引用与多级缩进（最多 8 级）
   - 快捷输入：行首输入 `- `、`* ` 或 `1. ` 自动转换为对应列表
-  - 编辑辅助：快照级撤销 / 重做、备忘录内查找与逐项定位、自动识别并打开链接
+  - 编辑辅助：快照级撤销 / 重做、备忘录内查找与逐项定位、自动识别并打开链接；支持接收其他应用通过系统分享发来的 HTML 富文本、Markdown、纯文本、表格与单/多张图片，同时支持外部剪贴板 HTML 富文本粘贴与带 HTML 格式的双向分享
+  - 顺滑编辑转场：底栏与键盘悬浮工具栏平滑上抬形变、`Aa` 格式面板与五色调色板弹性展开收起、插入/更多菜单双向液态绽放回缩，键盘与格式面板互切无跳动
 - **图片、表格与手绘**
   - **图片附件**：支持从相册选择或拍照插入；点按图片支持全屏查看、双指缩放与双击放大
   - **可编辑表格**：正文中内嵌表格卡片，点按进入全屏表格编辑器，支持自由增删行列
@@ -94,9 +95,11 @@
   - 支持按编辑日期、创建日期、标题排序；支持左滑快捷移动 / 删除、批量多选管理
   - 内置「最近删除」回收站，30 天后自动清理，并自动回收未引用的附件图片
   - 全文搜索实时高亮匹配关键词，支持将备忘录作为纯文本分享到其他应用
-- **WebDAV 双向云同步（可选）**
+- **WebDAV 双向云同步（可选 · 原生无损 / 开放 Markdown 双模式）**
   - 在「设置 → 云端同步 → WebDAV 同步」中按需配置，内置 **坚果云 / Nextcloud / Alist & NAS / 自定义** 快捷预设，支持实时测试连接与友好中文错误诊断
-  - 支持多设备双向增量同步文件夹、富文本正文、图片/手绘附件与删除状态，下载附件后自动重建缩略图；双端并发修改同一篇笔记时自动保留较新版本并另存「同步冲突副本」，防止丢稿
+  - **原生无损模式**：完整保留多级富文本、五色文字/高亮、手绘涂鸦、置顶与回收站状态，支持删除墓碑双向传播，适合安卓多设备同步与云盘备份
+  - **开放 Markdown 跨端互通模式**：按文件夹自动生成标准 `.md` 文件与 `assets/` 图片目录，实现标题、勾选清单、引用、高亮与 GFM 表格的双向转换，并兼容 Obsidian 双链图片 `![[...]]` 与 YAML Frontmatter；可直接在 **iPhone / iPad / Mac** 上配合 Obsidian（Remotely Save）、Taio、1Writer、Typora 或网盘客户端双向编辑同一套笔记，无需登录 Apple ID 零风控
+  - 支持基于 ETag 的增量快速跳过，外部删除同步过的 `.md` 默认安全移入「最近删除」（30 天可恢复）；双端并发修改同一篇笔记时自动保留较新版本并另存「同步冲突副本」，绝不静默丢稿
   - 凭据密码采用 Android Keystore（AES-256-GCM）本地加密存储；开启后支持首页一键同步、启动与编辑保存后自动增量同步，并在首页、设置页与 WebDAV 面板同步展示实时进度条与百分比；隐私笔记默认不上传（可按需开启）
 - **隐私笔记与本地保护**
   - 未开启隐私笔记保护时首页自动隐藏入口，保持列表纯粹；在「设置 → 隐私笔记」启用或将任意备忘录移入隐私笔记后自动显现，并支持验证身份后随时关闭并重新隐藏
@@ -109,7 +112,7 @@
   - 支持展示整理后的版本更新日志、流式进度条与实时网速下载 APK、下载期间随时取消与浏览器兜底打开；下载完成后自动进行 SHA-256 完整性校验并引导系统安装器一键升级，升级后自动清理旧缓存包
 - **Liquid Glass 液态玻璃质感（设置中一键开关）**
   - 参照苹果 iOS 26 与 `bilalgursen/liquid-glass` 光学与弹簧物理常数原生实现：Android 13+ 采用系统硬件高斯模糊 + AGSL 实时光学折射着色器，支持边缘向内弯曲、RGB 棱镜色散、菲涅耳反光与 1.25dp 左上/右下高光棱线
-  - 完整复现果冻按压膨胀与水滴异相回弹、按住微拖橡皮筋拉伸（体积守恒）、落点扩散光波、胶囊组整体联动、按钮锚点液态菜单绽放、悬浮编辑工具栏以及可横向拖动的透明玻璃开关
+  - 完整复现果冻按压膨胀与水滴异相回弹、按住微拖橡皮筋拉伸（体积守恒）、随指尖滑动的内部光斑、胶囊组整体联动、按钮锚点液态菜单绽放、悬浮编辑工具栏、搜索栏、弹窗按钮以及可横向拖动的透明玻璃开关，全应用玻璃控件跟手手感完全统一
   - Android 8–12 设备自动平滑回退到高光玻璃质感，同样保留果冻弹性与光波动画
 - **精心调校的字体与高清渐变表情（支持切换系统自带）**
   - 中文采用 **HarmonyOS Sans SC**（常规 + 半粗），英文与数字采用 **Inter** 可变字体，等宽段落使用系统等宽字体
@@ -127,7 +130,7 @@
 | 富文本引擎 | 原生 `EditText` + 自定义 Span（`RichEditText` / `ParaSpan` / `RichCharSpan` / 图片与表格 `ReplacementSpan`），兼顾长文输入性能与精细排版 |
 | 文档序列化 | 轻量二进制编码 `DocCodec`，直接读写文本、段落属性、字符样式区间与附件偏移 |
 | 本地存储 | Android 原生 `SQLiteOpenHelper`（开启 WAL 模式）+ 协程 Flow 响应式查询，支持跨设备 `sync_id` 与删除墓碑 |
-| 云端同步 | 基于 OkHttp 自研 RFC 4918 WebDAV 客户端与双向增量合并引擎，实时进度回传，Android Keystore AES-256-GCM 加密本地凭据 |
+| 云端同步 | 基于 OkHttp 自研 RFC 4918 WebDAV 客户端，提供原生无损与开放 Markdown 双模式双向增量合并引擎，实时进度回传，Android Keystore AES-256-GCM 加密本地凭据 |
 | 应用内更新 | 对接 GitHub Releases API 检查版本与更新日志，流式进度下载与 SHA-256 校验，通过 `FileProvider` 拉起系统安装器 |
 | 视觉质感 | 可选开启 Liquid Glass 液态玻璃引擎：Android 13+ 采用硬件高斯模糊 `RenderEffect` 串联 AGSL 实时折射着色器 + 果冻弹簧与光波物理 |
 | 表情字体构建 | `tools/emoji/` 提供基于 `fonttools`、`pillow`、`resvg-py`、`uharfbuzz`、`pngquant` 的完整构建与塑形验证脚本 |
@@ -140,11 +143,11 @@ app/src/main/
 │   ├── emoji/          # MemoEmoji.ttf（Fluent Color 矢量渲染位图字体）及 MIT 许可
 │   └── fonts/          # HarmonyOS Sans SC、Inter 字体文件及对应许可
 └── java/com/memo/notes/
-    ├── doc/            # 文档模型（NoteDoc）与二进制编解码（DocCodec）
+    ├── doc/            # 文档模型（NoteDoc）、二进制编解码（DocCodec）、双向 Markdown 编解码（MarkdownCodec）与富文本分享解析（RichTextImporter）
     ├── data/           # SQLite 数据库、Repository、图片附件存储与清理
     ├── editor/         # RichEditText、Span 绘制、字体回退（AppFonts）、图片缓存
     ├── security/       # 隐私笔记本地密码哈希、生物识别解锁与防截屏控制
-    ├── sync/           # WebDAV 客户端、Keystore 凭据加密与双向冲突合并同步引擎
+    ├── sync/           # WebDAV 客户端、Keystore 凭据加密、原生与开放 Markdown 双向同步引擎
     ├── update/         # 应用内版本检查、流式下载校验与系统安装器引导
     └── ui/
         ├── Haptics.kt  # 线性马达清脆触感原语封装
@@ -202,3 +205,15 @@ source tools/env.sh
   - **Inter** — 遵循 [SIL Open Font License 1.1](app/src/main/assets/fonts/LICENSE-Inter.txt)
   - **Fluent Emoji Color** — 基于 [microsoft/fluentui-emoji](https://github.com/microsoft/fluentui-emoji)，遵循 [MIT License](app/src/main/assets/emoji/LICENSE-fluentui-emoji.txt)
   - **Liquid Glass 光学与物理参数** — 参照 [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass)（MIT License）移植并面向 Android 原生渲染管线适配
+
+---
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=cndichengyu%2Fmemo-notes&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=cndichengyu/memo-notes&type=date&theme=dark&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=cndichengyu/memo-notes&type=date&legend=top-left" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=cndichengyu/memo-notes&type=date&legend=top-left" />
+  </picture>
+</a>

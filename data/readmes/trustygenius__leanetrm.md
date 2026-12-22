@@ -872,16 +872,23 @@ statement reconciliation and financial-accounting work for each.
   knowledge times; trading-history cutover boundaries refuse earlier trade contexts.
   Close-based views use the latest close in force for the selected session and
   business day, including in historical views. Each signed-in tab keeps its
-  **As of** selection. **Back** restores the previous cutoff and chosen close.
+  **As of** selection. **Working data** keeps the market date and convention
+  and resolves the close in force now. **Back** restores the previous cutoff and chosen close.
   Saved calculations retain their original inputs. See [historical context](docs/context.md)
   and [regional closes](docs/regional-closes.md).
+- **Close details** show which revision was in force at the applied knowledge
+  cutoff and when it was recorded. Expand the close convention for the exact
+  recording time and earlier revisions visible at that cutoff.
 - **Live corrections:** push updates through the shared header context, with visible refresh/stale status; [policy and limits](docs/live-calculation.md)
 - **Asynchronous reads:** selected curve, trading, Risk and option-strategy reads complete
   independently through correlated SSE responses, with per-view progress and
   cancellation. Commands and durable jobs retain their existing contracts;
   see [coverage and limits](docs/async-reads.md)
 - **Access control:** roles enforced by PostgreSQL row-level security, with people
-  and AI agents as separate principals; agent actions require an explicit delegation
+  and AI agents as separate principals. Agent actions require an explicit delegation.
+  In **Users & access**, administrators who also manage agents can check
+  [effective permissions](docs/ai-assistant.md#checking-agent-access) for a
+  person across published versions, including the roles and consent behind each result.
 - **Programmatic API (v1, D531):**
   admin-issued, SHA-256-hashed, expiring, revocable scoped bearer tokens for
   `human` and `service` principals (live scope-and-role intersection; no write

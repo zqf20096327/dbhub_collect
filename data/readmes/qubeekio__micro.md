@@ -2,7 +2,7 @@
 
 ![Micro · The CMS for AI agents](.github/assets/micro.jpg)
 
-[![v1.1.0](.github/assets/release.svg)](https://github.com/qubeekio/micro/releases/tag/v1.1.0) [![22 MCP tools](.github/assets/mcp.svg)](#connect-an-agent) [![Go 1.26+](.github/assets/go.svg)](#embed-the-core) [![Docker](.github/assets/docker.svg)](#docker-without-compose)
+[![v1.2.0](.github/assets/release.svg?v1.2.0)](https://github.com/qubeekio/micro/releases/tag/v1.2.0) [![22 MCP tools](.github/assets/mcp.svg)](#connect-an-agent) [![Go 1.26+](.github/assets/go.svg)](#embed-the-core) [![Docker](.github/assets/docker.svg)](#docker-without-compose)
 
 [![SQLite](.github/assets/sqlite.svg)](#databases) [![PostgreSQL](.github/assets/postgresql.svg)](#databases) [![MySQL](.github/assets/mysql.svg)](#databases) [![MariaDB](.github/assets/mariadb.svg)](#databases)
 
@@ -24,7 +24,8 @@ Run these commands in the same terminal. `init` creates a project once. After th
 
 ```sh
 mkdir -m 700 my-site && cd my-site
-docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work ghcr.io/qubeekio/micro:1.1.0 init
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work ghcr.io/qubeekio/micro:1.2.0 init
+export MICRO_IMAGE=ghcr.io/qubeekio/micro:1.2.0
 docker compose up -d --wait
 curl -fsS http://127.0.0.1:8080/api/v1/articles
 ```
@@ -146,7 +147,7 @@ In the [initialized directory](#docker-compose), run this instead of `docker com
 docker run --rm --env-file .micro.env \
   -p 127.0.0.1:8080:8080 -p 127.0.0.1:8081:8081 -p 127.0.0.1:8082:8082 \
   -v micro-data:/data -v "$PWD/collections:/config:ro" \
-  ghcr.io/qubeekio/micro:1.1.0
+  ghcr.io/qubeekio/micro:1.2.0
 ```
 
 Use a dedicated volume per site. If you bind a host directory to `/data`, make it writable by UID 1000.
@@ -171,7 +172,7 @@ For Debian 13, download the `linux-amd64` or `linux-arm64` archive and `SHA256SU
 ```sh
 sudo apt-get install libvips42t64 ca-certificates
 sha256sum --check --ignore-missing SHA256SUMS
-tar -xzf "micro-v1.1.0-linux-$(dpkg --print-architecture).tar.gz"
+tar -xzf "micro-v1.2.0-linux-$(dpkg --print-architecture).tar.gz"
 sudo install -m 0755 micro /usr/local/bin/micro
 mkdir -m 700 my-site && cd my-site
 micro init
@@ -226,7 +227,7 @@ With `fallback: true`, a public filter on a localized unique field such as `slug
 
 ## Embed the core
 
-In your Go module, install the released core with `go get github.com/qubeekio/micro/core@v1.1.0`. Build with cgo, a C compiler, pkg-config and libvips development headers. No Micro server is required.
+In your Go module, install the released core with `go get github.com/qubeekio/micro/core@v1.2.0`. Build with cgo, a C compiler, pkg-config and libvips development headers. No Micro server is required.
 
 Import `github.com/qubeekio/micro/core`. Use `core.Load()` for environment settings and `core.Open(cfg, core.Extension{})` for storage without HTTP listeners. Check errors and defer `runtime.Close()` after a successful open.
 
@@ -249,6 +250,21 @@ History includes deletions. Pass nonzero `page.Next` as `Before` for the next pa
 Both readers support `GetMany(ctx, "posts", ids)` and `Resolve(ctx, refs)` (up to 4096 inputs, grouped by collection in chunks of 500). Missing or invisible IDs are omitted. `Lookup(ctx, "posts", "slug", "intro")` checks a unique string against the selected snapshot; public lookups reject private and conditional fields. For exports, use `Scan(ctx, "posts", core.ScanOptions{AfterID: cursor, Limit: 200})` in ascending ID order. Set `cursor = page.Next` until zero (default 100, maximum 500). Separate queries can see different commits. Run `go test ./core -run TestBatchReads`.
 
 For a single snapshot across collections, use `runtime.Public().View(ctx, func(v *core.PublicView) error { /* read through v */ return nil })` or the trusted equivalent. Use only the supplied reader in the callback; do not retain it, nest views or call external services. SQLite uses one connection per runtime. Set a deadline and keep the callback short. See `go test ./core -run TestReadView` for a concurrent example.
+
+### Embedded modules
+
+Use `core.WithModule` in a custom binary to add collections without opening a second database or starting separate listeners. For example:
+
+```go
+module := core.Module{Collections: map[string]string{
+    "annotations": "name: annotations\nfields:\n  note: {type: string, required: true}\n",
+}}
+return core.RunWith(cfg, core.WithModule(module))
+```
+
+`core.OpenWith` loads the same collections and policies without calling `Mount`. Each module validates its own relations and does not inherit site locales. Names must be unique across the host and modules. Generic REST and MCP tools cannot access module collections. This is not a sandbox: compiled modules have trusted access to the shared runtime. Keep the same set of modules on all writers and back up the database before changing it.
+
+`Mount` borrows the runtime until shutdown. Register public handlers with `routes.Public`. `routes.Management` and `routes.MCP` apply the host's authentication; check `routes.IsAdmin` for privileged operations. When previews are enabled, authorize the caller before invoking `routes.IssuePreview` and mount `routes.ReadPreview` on a distinct GET route. See [module tests](internal/app/module_test.go).
 
 ### Transaction policies
 

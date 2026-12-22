@@ -86,10 +86,27 @@ Inside a session, `@file`, `@@file` and `START file` run another script;
 `@@` resolves relative to the calling script, `@` tries the working directory
 first. Words after the name become the script's `&1`, `&2`, …
 
+Several scripts can be named at once: every word after the first script that ends
+in `.sql` is another script, run after it in the same session (the other words are
+`&1`, `&2`, …). A script's `EXIT` ends that script, not the run; `WHENEVER SQLERROR
+EXIT` stops the run. A later script that is not there is skipped with a warning --
+handy for a `*.resubmit.sql` that only exists when something was left waiting. A view
+created before what it reads waits, and is made as soon as a later statement, or a
+later script, makes it; only what still waits after the last script is written to
+`<first script>.resubmit.sql`.
+
+`-u NAME` / `--user NAME` sets the session's user and current schema before the first
+script, as `ALTER SESSION SET CURRENT_SCHEMA = NAME` would: a table, view or unit
+written without a schema is created in and looked for in `NAME`; a qualified name
+(`HR.EMP`) keeps its own schema. `--check` takes it too, and applies it to the
+`--schema` scripts as well. On Postgres `USER` still answers with the server login.
+
 ```console
 sqlingpl                            start the REPL (in-memory database)
 sqlingpl script.sql                 run a script against an in-memory database
 sqlingpl -d app.sqlite script.sql   run against a file — stored code persists
+sqlingpl -d app.sqlite a.sql b.sql  several scripts, one after another, one session
+sqlingpl -u sales sales_ddl.sql     as user SALES: unqualified names are SALES's, HR.T stays HR's
 sqlingpl -d app.duckdb -e duckdb    use DuckDB instead of SQLite
 sqlingpl -c "BEGIN NULL; END;"      run one statement
 cat script.sql | sqlingpl -         read from standard input
@@ -117,7 +134,7 @@ The REPL opens by saying what it is connected to:
 
 ```console
 $ sqlingpl -d shop.sqlite
-sqling 0.1.10 -- PL/SQL on SQLite, DuckDB, Postgres and MariaDB
+sqling 0.1.16 -- PL/SQL on SQLite, DuckDB, Postgres and MariaDB
 Engine:   SQLite 3.51.0
 Database: /Users/you/shop.sqlite
 Type HELP for commands, EXIT to quit.  End a PL/SQL block with "/".
@@ -139,6 +156,46 @@ explaining that the Oracle function set is unavailable.
 SQLite session to an in-memory DuckDB one. A CONNECT that fails leaves the
 session where it was. Script and `-c` runs
 print **no** banner, so their output stays parseable.
+
+## Checking a script before you deploy it
+
+A deployment script that fails half-way -- a typo, a column renamed last release,
+a package body that no longer compiles -- can be found before it reaches a real
+database. `--check` builds the schema in memory and walks the script against it:
+
+```console
+$ sqlingpl --check deploy.sql --schema schema.sql
+deploy.sql:5          ORA-00955  name is already used by an existing object (table existing_tab already exists)  [error]
+deploy.sql:7          ORA-00904  invalid identifier (no such column: statsu)  [error]
+deploy.sql:10         PLS-00103  unexpected token at start of statement (found 'CREAT')  [error]
+pkg/order_pkg.sql:9 (included at deploy.sql:11) PLS-00201  identifier 'V_TOTL' must be declared  [error]
+deploy.sql:9          --         GRANT skipped: privileges are not checked  [skipped]
+
+checked 14 statements in 2 files: 4 errors, 0 unsupported, 1 skipped
+```
+
+* DDL (`CREATE`, `ALTER`, `DROP` of tables, views, sequences ...) runs on the copy,
+  so a later statement sees what an earlier one made.
+* Procedures, functions, packages and triggers are stored and compile-checked --
+  including the package body Oracle takes "with compilation errors" without
+  failing the script.
+* DML, queries and anonymous blocks are compile-checked, not run: an empty copy
+  would answer differently from the real database. `--run` runs them too, for
+  errors in data the script inserts itself (duplicate keys, missing parents).
+* `@` / `@@` includes are followed; every finding says its file and line, and the
+  line that included it. Every error is reported, not only the first.
+* Each finding is an **error** (the script is wrong), **unsupported** (valid
+  Oracle that SQLing does not take, such as `ALTER SYSTEM` or a database link --
+  no verdict), or **skipped** (`GRANT`, `REVOKE`).
+
+The schema comes from `--schema` scripts (repeatable, run in order) or from an
+existing database file with `-d app.sqlite`, which is copied first -- the file
+itself is never changed. Substitution starts `ON`, as in SQL*Plus: give values
+with `--define name=value`; an undefined `&name` is checked as `NAME` and says so.
+`--format json --out report.json` writes a report for a pipeline. The exit status
+is 0 when no errors were found, 1 when some were, 2 when the script could not be
+checked. It runs on an in-memory SQLite (or `-e duckdb`) copy only: it refuses a
+server engine, where the script's DDL would run for real.
 
 ## Translating to another backend
 
@@ -1348,6 +1405,16 @@ wants the parameter and return types up front and has no variadic form, so
 there is no single signature to register a function under — one with a default
 is legitimately called with two arguments in one query and three in the next.
 On DuckDB these statements fail as they always have.
+
+**A function that calls itself on MariaDB.** MariaDB refuses a recursive stored
+function, but lets a procedure recurse, so such a function's copy is a procedure
+`name$rec` with a function `name` in front of it -- SQL calls `fact(n)` as written,
+from any client. Each call to itself runs just before the statement that uses it,
+which is only right where Oracle would evaluate it anyway: one inside a `CASE`,
+after `AND` / `OR`, or in `COALESCE`, `DECODE`, `NVL2`, an `ELSIF` or a `WHILE`
+condition keeps running in PL/SQL, and says so. How deep it may go is MariaDB's
+`thread_stack` (some tens of levels at the stock 292 KB; a recursion of 255 is
+MariaDB's ceiling).
 
 ## The `(+)` outer join
 

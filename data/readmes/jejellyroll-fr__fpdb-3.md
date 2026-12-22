@@ -157,6 +157,7 @@ them:
 | --- | --- |
 | [What fpdb does while you play](docs/fair-play.md) | what runs at the table, what only runs afterwards, and what rooms say about it |
 | [Hand review](docs/hand-review.md) | mark a hand from the HUD, find it, replay and annotate it, review it; what is certified and what is not |
+| [The look of the replayer's table](docs/replayer-table-skins.md) | choose a table skin, go back to the built-in table, and which setting wins |
 | [Hand-review annotations](docs/hand-review-annotations.md) | local favorites, notes, review status, tags, and portable backup archives |
 | [Moving from PokerTracker 4 or Holdem Manager 3](docs/migrate-from-pt4-hm3.md) | bring your hand history over: where the files are, the import wizard, what comes next |
 | [Study Explorer quick start](docs/study-explorer-quick-start.md) | spot → compare → visualize → hands, in five minutes |
@@ -174,8 +175,11 @@ them:
 | [Dynamic HUD guide](docs/hud-dynamic-guide.md) | panels, thresholds, what is truly live |
 | [What the HUD does in each room](docs/hud-room-compatibility.md) | static, positional and dynamic HUD, room by room |
 | [Reference HUD design system](docs/hud-design-system.md) | what each colour means, samples, panel titles |
+| [Drawing a skin for the replayer](docs/replay-skins.md) | for artists: the SVG files, the Inkscape export, the check that says what to repair, and how to see it on a hand |
+| [Certifying the replayer's tables](docs/replayer-visual-certification.md) | which hands, sizes and skins were looked at, what passes, what fails, and how to draw the pictures again |
 | [Screenshots](docs/screenshots.md) | what each picture shows and how to regenerate it |
 | [research-browser.md](docs/research-browser.md), [query-engine.md](docs/query-engine.md), [dynamic-panels.md](docs/dynamic-panels.md), [stat-definitions.md](docs/stat-definitions.md), [icm.md](docs/icm.md) | implementation reference |
+| [Tiramisu, a launcher for two copies](docs/tiramisu-launcher.md) | open a release and a development copy, alone or side by side, without sharing their data |
 
 Every screenshot above is generated from a **deterministic demo workspace** of
 invented players — no private hand history is ever needed (see [Demo mode](#demo-mode)):
@@ -305,6 +309,8 @@ The available packagers depend on the platform:
 - Source installation: Python 3.11.5+ (3.13 recommended).
 - PyOxidizer binaries: no system Python is required; they embed CPython
   3.11.10, the newest PyOxidizer 0.24 can link (see `pyoxidizer.bzl`).
+- Before a local PyOxidizer build, prepare the integrity-checked evaluator wheel
+  with `uv run --no-project --python 3.11 python tools/install_ci_dependencies.py --download-wheel-dir build/poker-eval-wheel`.
 - OS: Linux, Windows, macOS
 - HUD: X11 (Linux), native window support (Windows/macOS)
 - A C compiler and CMake — the equity engine is a native extension built at install time (see below)

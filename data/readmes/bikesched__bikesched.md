@@ -12,7 +12,7 @@ minimal dependencies, no extra infrastructure and an optional admin UI**
 </p>
 
 > [!NOTE]
-> bikesched is at a super early stage (`0.4.0-SNAPSHOT`) and can break at any time: APIs and the
+> bikesched is at a super early stage (`0.5.0-SNAPSHOT`) and can break at any time: APIs and the
 > database schema may change without notice and without migrations.
 >
 > It is also a first experiment in building a library heavily with AI coding agents; hence the
@@ -206,13 +206,17 @@ All dependency and tool versions are managed in `gradle/libs.versions.toml`.
 
 ## Releases and snapshots
 
-Releases (see the [GitHub Releases](https://github.com/bikesched/bikesched/releases)) and the snapshots of `main` and the release branches
-are published to GitHub Packages: `org.bikesched:bikesched-core`, `bikesched-jackson`,
-`bikesched-kotlin`, `bikesched-annotations`, `bikesched-cron`, `bikesched-micrometer`,
-`bikesched-spring-boot-starter`, `bikesched-admin`, `bikesched-admin-shaded` and `bikesched-test`,
-all with the same version (`0.4.0-SNAPSHOT` on this branch). Reading from GitHub Packages requires a
-GitHub token with the `read:packages` scope, even for public packages. How releases are cut:
-[RELEASING.md](RELEASING.md).
+Releases (see the [GitHub Releases](https://github.com/bikesched/bikesched/releases)) and the
+snapshots of `main` and the release branches are published to GitHub Packages:
+`org.bikesched:bikesched-core`, `bikesched-jackson`, `bikesched-kotlin`, `bikesched-annotations`,
+`bikesched-cron`, `bikesched-micrometer`, `bikesched-spring-boot-starter`, `bikesched-admin`,
+`bikesched-admin-shaded` and `bikesched-test`, all with the same version (`0.5.0-SNAPSHOT` on this
+branch). Reading from GitHub Packages requires a GitHub token with the `read:packages` scope, even
+for public packages. How releases are cut: [RELEASING.md](RELEASING.md).
+
+Releases may also be on Maven Central
+([org.bikesched](https://central.sonatype.com/namespace/org.bikesched) lists them). A release
+found there needs only `mavenCentral()`, no extra repository and no token.
 
 ```kotlin
 repositories {
@@ -226,7 +230,7 @@ repositories {
 }
 
 dependencies {
-    implementation("org.bikesched:bikesched-core:0.4.0-SNAPSHOT")
+    implementation("org.bikesched:bikesched-core:0.5.0-SNAPSHOT")
 }
 ```
 

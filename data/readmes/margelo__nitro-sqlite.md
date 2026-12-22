@@ -1,8 +1,8 @@
-<a href="https://sqlite.margelo.com/docs">
+<a href="https://margelo.com">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/img/banner-dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/img/banner-light.png" />
-    <img alt="Nitro SQLite" src="./assets/img/banner-light.png" />
+    <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/banner-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="./.github/assets/banner-light.png" />
+    <img alt="nitro-sqlite" src="./.github/assets/banner-light.png" />
   </picture>
 </a>
 

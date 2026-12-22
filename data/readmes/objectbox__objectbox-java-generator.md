@@ -31,14 +31,15 @@ The plugin
 For Kotlin projects, the plugin by default runs the processor with the
 [kapt plugin](https://kotlinlang.org/docs/kapt.html) (and applies it, if the project has not).
 To use [KSP](https://kotlinlang.org/docs/ksp-overview.html) instead, apply the KSP plugin before this plugin, like
-`id("com.google.devtools.ksp") version "2.3.9"` (the version tested with this plugin). This requires for Android
-projects at least Android Plugin `8.10` (the minimum supported by KSP).
+`id("com.google.devtools.ksp") version "2.3.14"` (the version tested with this plugin). This requires for Android
+projects at least Android Plugin `8.12` (the minimum supported by KSP 2.3.12 and newer).
 
 For JVM projects, the Java byte code transformer supports `@Entity` classes using up to Java 11 byte code. 
 
 ## Development
 
-This project is known to build with JDK 21.
+This project builds with JDK 21 (all subprojects use a Gradle toolchain, see the `objectbox.java-conventions`
+plugin in `build-logic`).
 
 This repository contains a collection of Gradle subprojects:
 - `objectbox-gradle-plugin` provides the actual Gradle plugins (`io.objectbox` and `io.objectbox.sync`),

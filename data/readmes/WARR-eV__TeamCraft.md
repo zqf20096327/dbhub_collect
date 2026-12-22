@@ -47,7 +47,7 @@
 
 <p align="center">
   <strong><a href="https://teamcraft-demo.tailc7ef5b.ts.net">Try the live demo</a></strong>
-  – read-only sample data (openly licensed NIST CAD models), sign in as
+  – read-only sample data (openly licensed NIST, Rhino and SketchUp models), sign in as
   <code>demo</code> / <code>try-teamcraft</code>, reset every night.
 </p>
 
@@ -702,6 +702,8 @@ Complete list with versions in `Cargo.lock` and `desktop/Cargo.lock`.
 | reqwest, rustls, lettre                                                                         | HTTP client, TLS, e-mail                                                                                                                                                          | MIT / Apache-2.0                                                 |
 | argon2, sha2                                                                                    | password hashing, content hashes                                                                                                                                                  | MIT / Apache-2.0                                                 |
 | ring                                                                                            | signatures of OIDC back-channel logout tokens                                                                                                                                     | Apache-2.0 AND ISC                                               |
+| landlock, enumflags2 | sandbox of the file parsers on Linux: files | MIT / Apache-2.0 |
+| seccompiler, libc | sandbox of the file parsers on Linux: system calls | Apache-2.0 / BSD-3, MIT / Apache-2.0 |
 | Tauri 2                                                                                         | desktop app                                                                                                                                                                       | MIT / Apache-2.0                                                 |
 | PostgreSQL (builds of theseus-rs/postgresql-binaries)                                           | database of the desktop downloads *with local server* only, with its `COPYRIGHT.txt`                                                                                              | PostgreSQL Licence                                               |
 | futures-core                                                                                    | desktop app: cancellable streamed uploads                                                                                                                                         | MIT / Apache-2.0                                                 |

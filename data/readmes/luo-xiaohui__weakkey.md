@@ -1,0 +1,166 @@
+<p align="center">
+  <img src="resources/AppIcon.png" alt="WeakKey icon" width="84" height="84" />
+</p>
+
+<h1 align="center">WeakKey</h1>
+
+<p align="center">
+  <strong>Stop practicing what you're already good at.</strong><br />
+  An offline-first, adaptive touch-typing trainer for <strong>macOS</strong>, <strong>Windows</strong>, and the <strong>Web</strong> that ranks your weak letters and bigrams by <em>seconds lost per 1,000 words</em>.
+</p>
+
+<p align="center">
+  <a href="README.md"><strong>English</strong></a> · <a href="README_zh.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/luo-xiaohui/weakkey/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/luo-xiaohui/weakkey/ci.yml?branch=main&label=CI" alt="CI" /></a>
+  <a href="https://github.com/luo-xiaohui/weakkey/releases/latest"><img src="https://img.shields.io/badge/Release-v2.2.0-e8892f" alt="Release v2.2.0" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2f9e5b" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows%20%7C%20Web-1d1d1f" alt="Platforms" />
+</p>
+
+<p align="center">
+  <a href="https://luo-xiaohui.github.io/weakkey/"><strong>▶ Try in Browser</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/luo-xiaohui/weakkey/releases/latest"><strong>⬇ Download macOS (Apple Silicon .dmg)</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/luo-xiaohui/weakkey/releases/latest"><strong>⬇ Download Windows x64 (.zip)</strong></a>
+</p>
+
+---
+
+## Preview
+
+| Practice (Light) | Practice (Dark) |
+| :---: | :---: |
+| ![WeakKey Practice Light](docs/screenshots/01_practice_light.png) | ![WeakKey Practice Dark](docs/screenshots/09_practice_dark.png) |
+
+| Overview & Progress | Weak-Key Scatter & Pinned Focus |
+| :---: | :---: |
+| ![WeakKey Overview](docs/screenshots/02_stats_overview_light.png) | ![WeakKey Letters Scatter](docs/screenshots/04_stats_letters_light.png) |
+
+---
+
+## Why WeakKey?
+
+Most typing tools score your speed, but leave you guessing what to drill next—or force you onto random pseudowords that stop transferring once you pass 50 WPM.
+
+WeakKey measures every keystroke's latency and first-try accuracy, compares each bigram against its **physical finger-category baseline** (same key, same finger, same hand, or alternating hands), smooths small samples with empirical Bayes, and multiplies by real English bigram frequency:
+
+```text
+impact (seconds lost / 1,000 words) = bigram_freq × (excess_latency + error_cost) ÷ 1,000
+```
+
+It then builds drills from **real English words** (70% targeted at your top bottlenecks + 30% random **probe words** to measure unbiased transfer), automatically **graduates** mastered keys, and **rests** plateaued ones so you never grind in circles.
+
+| Tool | What it does best | What WeakKey adds |
+| :--- | :--- | :--- |
+| **Monkeytype** | Themes, speed tests, leaderboards, huge community | Quantified per-key/bigram **seconds lost per 1k words** ranking and automatic focus rotation |
+| **Keybr** | Beginner progressive letter-by-letter unlock | **Real English words** + bigram-level diagnosis + physical finger baselines + unbiased probe tracking |
+| **Ngram Type** | Preset high-frequency N-gram drills | Automatic personal diagnosis, error-kind attribution, adaptive pacer, and mastery graduation |
+
+---
+
+## Key Features
+
+- **Interpretable Weak-Key Diagnosis**: Exponential session decay (half-life = 8 rounds), 4 physical finger baselines, empirical Bayes smoothing (`k = 10`), and real English frequency impact (`s / 1k words`).
+- **Real-Word Adaptive Loop**: 3-round cold-start calibration → Top-3 bottleneck reveal → 70% targeted + 30% probe words → 20-word weak-word drill → automatic graduation & cooldown rest.
+- **4 Physical Keyboard Layouts**: Native geometry, finger assignment, and error-kind attribution for **QWERTY**, **Colemak**, **Colemak-DH**, and **Dvorak**, recorded per session.
+- **Custom Text Mode (Isolated)**: Paste any English passage (with optional case & punctuation preservation) without polluting your adaptive weak-key model.
+- **7 Physical Error Kinds & Confusion Matrix**: Automatically attributes first-try mistakes to *Anticipation (Ahead)*, *Double-Tap (Repeat)*, *Same-Finger Slip*, *Adjacent Key*, *Same-Hand Finger Mix*, *Cross-Hand Mix*, or *Other*.
+- **Interactive Charts & True-Timestamp Replay**: Monotone spline Trend chart (zoom, pan, pin, `Full Session / Probe Only` toggle), Scatter plot (click to pin focus with undo toast, long-press or right-click for drill-down), and real-rhythm `tsMs` keystroke replay mirrored live on the onscreen keyboard.
+- **Instant EN / 中文 Hot-Switch**: Switch between English and Simplified Chinese on the fly across macOS, Windows, and Web without interrupting your current round or replay.
+- **100% Local-First & Bidirectional Backup**: Zero network code, zero telemetry, zero accounts. Export/import lossless v2 JSON backups seamlessly across macOS, Windows, and the HTML Web Edition—plus 19-column raw keystroke CSVs.
+- **Built-In Demo Mode**: Click **Explore with sample data** to inspect every chart and drill-down immediately in memory without touching your real database.
+
+---
+
+## Installation
+
+### macOS (Apple Silicon, macOS 13.3+)
+1. Download `WeakKey-2.2.0-macos-arm64.dmg` from [GitHub Releases](https://github.com/luo-xiaohui/weakkey/releases/latest).
+2. Drag `WeakKey.app` into `/Applications`.
+3. **First-launch note**: Open-source builds are ad-hoc signed (not Apple-notarized). If macOS Gatekeeper blocks the first launch, right-click `WeakKey.app` → **Open**, or allow it under *System Settings → Privacy & Security*.
+4. Database location: `~/Library/Application Support/WeakKey/WeakKey/weakkey.sqlite3` (automatically migrates data from older `WeakKeyNative` installs on first launch).
+
+### Windows 10 / 11 (x64 Portable)
+1. Download `WeakKey-2.2.0-windows-x64.zip` from [GitHub Releases](https://github.com/luo-xiaohui/weakkey/releases/latest).
+2. **Extract the entire archive** to any folder (UTF-8 and paths with spaces are fully supported) and launch `WeakKey.exe`.
+3. **First-launch note**: Unsigned builds may trigger Windows SmartScreen (*More info → Run anyway*). Verify integrity against `SHA256SUMS.txt`.
+4. Database location: `%LOCALAPPDATA%\WeakKey\WeakKey\weakkey.sqlite3` (automatically migrates data from older `WeakKeyNative` installs).
+
+### HTML Web Edition (Online or Single-File Offline)
+- Use directly on [GitHub Pages](https://luo-xiaohui.github.io/weakkey/), or download `WeakKey-2.2.0-web-offline.html` from [Releases](https://github.com/luo-xiaohui/weakkey/releases/latest) and double-click it offline—zero servers, zero CDNs, zero external fetches.
+
+---
+
+## Privacy & Data Ownership
+
+WeakKey contains **zero networking code** (the Windows release is CI-verified to contain no `Qt6Network.dll`, and the macOS bundle is audited via `otool -L`). Everything stays on your machine in SQLite3 (Desktop) or IndexedDB (Web). See [PRIVACY.md](PRIVACY.md) and [docs/backup-format.md](docs/backup-format.md).
+
+---
+
+## Build from Source
+
+<details>
+<summary>macOS, Windows, Linux, Headless C++20 Tests & Web Single-File Build</summary>
+
+### Prerequisites
+- CMake >= 3.21, C++20 compiler (AppleClang 15+ / GCC 12+ / MSVC 2022)
+- Qt 6 (`Qt6::Widgets` only; not needed for `headless-test`)
+- Node.js >= 20 (for building and testing the HTML Web Edition)
+
+### Headless Core & Storage Tests (Zero Qt)
+```bash
+cmake --preset headless-test
+cmake --build --preset headless-test -j
+ctest --preset headless-test --output-on-failure
+```
+
+### macOS (Apple Silicon)
+```bash
+brew install cmake qtbase
+cmake --preset macos-arm64-release
+cmake --build --preset macos-arm64-release -j
+ctest --preset macos-arm64-release --output-on-failure
+open build/macos-arm64-release/WeakKey.app
+# Full standalone .dmg package:
+./scripts/build-macos.sh
+```
+
+### Windows (MSVC 2022 x64)
+```powershell
+.\scripts\build-windows.ps1 -QtRoot "C:\Qt\6.8.3\msvc2022_64"
+```
+
+### Linux
+```bash
+cmake -B build/linux-release -DCMAKE_BUILD_TYPE=Release
+cmake --build build/linux-release -j
+ctest --test-dir build/linux-release --output-on-failure
+```
+
+### HTML Web Edition
+```bash
+node scripts/build-web.mjs
+node web/tests/parity.test.mjs
+```
+
+</details>
+
+---
+
+## Documentation
+
+- [Architecture Overview](docs/ARCHITECTURE.md) — 3-layer zero-Qt C++20 core, custom `QPainter` widgets, modular zero-framework Web architecture
+- [Algorithm Specification](docs/ALGORITHM.md) — full math behind the 5-step impact score, finger baselines, focus lifecycle, auto-pacer, and `TrainingPolicy` isolation
+- [Cross-Platform Backup Format](docs/backup-format.md) — v2 JSON schema, legacy compatibility, and 19-column CSV export
+- [Word Bank & Bigram Data Sources](docs/data-sources.md)
+- [Contributing](CONTRIBUTING.md) · [Privacy](PRIVACY.md)
+
+---
+
+## License & Credits
+
+- **WeakKey** source code is licensed under the [MIT License](LICENSE).
+- Desktop binaries dynamically link unmodified **Qt 6** libraries under the **LGPL-3.0** license, bundle public-domain **SQLite 3.55.0**, and (on Windows) include app-local MSVC runtime DLLs. Full notices and relinking instructions are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [`licenses/`](licenses/).
+- Inspired by the typing craft of [Monkeytype](https://github.com/monkeytypegame/monkeytype), [Keybr](https://www.keybr.com/), and [Ngram Type](https://github.com/ranelpadon/ngram-type).

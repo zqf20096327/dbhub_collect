@@ -1,5 +1,21 @@
 # BETYdb
 
+> [!IMPORTANT]
+> **The original BETYdb Rails Application and Postgres database have been deprecated** 
+> 
+> Data and development have moved to [pecanproject/betydata](https://github.com/PecanProject/betydata).**
+>
+> The original Ruby on Rails web application has been retired. Public BETYdb data, documentation, and tools for accessing and analyzing the data are now maintained in [PecanProject/betydata](https://github.com/PecanProject/betydata), an open-source R data package with an accompanying website.
+>
+> This repository is available for reference. Issues relevant to the new data package are being reviewed and migrated.
+>
+> Please direct new questions, bug reports, and contributions related to public BETYdb data and the new website to [betydata](https://github.com/PecanProject/betydata/issues).
+
+
+[![Lifecycle: deprecated](https://img.shields.io/badge/lifecycle-deprecated-orange.svg)](https://github.com/PecanProject/betydata)
+
+
+
 [![DOI](https://zenodo.org/badge/4469/PecanProject/bety.svg)](https://zenodo.org/badge/latestdoi/4469/PecanProject/bety)
 
 [![Build Status](https://github.com/PecanProject/bety/workflows/CI/badge.svg)](https://github.com/PecanProject/bety/actions?query=workflow%3ACI)

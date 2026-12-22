@@ -18,10 +18,12 @@ OpenAlgo Desktop is a free, open source, single-user desktop version of
 [OpenAlgo web](https://github.com/marketcalls/openalgo). It runs on Windows
 and Linux (x64 or ARM64) and on macOS (Apple Silicon or Intel), with the same
 screens, the same API and the same market data feed as the web version, and
-connects to all **39 brokers** of OpenAlgo web, Delta Exchange for crypto
+connects to all **40 brokers** of OpenAlgo web, Delta Exchange and CoinDCX for crypto
 among them. There is no server to set up, no Python to install and no `.env`
 file: every setting and credential is entered inside the app, and secrets are
-kept encrypted with a key locked by your OpenAlgo password.
+kept encrypted with a key locked by your OpenAlgo password. From 1.0.14 the
+same app also runs on your own Linux server, opened in a browser on your own
+domain: see [Run it on your own Linux server](#run-it-on-your-own-linux-server).
 
 Everything runs on your computer, in one app you open like any other: the
 dashboard, the REST API, the market data feed, the strategy module, the
@@ -63,7 +65,7 @@ Moving over from OpenAlgo web? See
 
 | Surface | Route | Who it's for |
 | --- | --- | --- |
-| **Unified Broker API** | `/api/v1/` | External platforms and your own code: TradingView, Amibroker, Chartink, GoCharting, Excel, the Python SDK and the other official SDKs, and AI clients over MCP. One contract across 39 brokers, answering exactly as OpenAlgo web does. |
+| **Unified Broker API** | `/api/v1/` | External platforms and your own code: TradingView, Amibroker, Chartink, GoCharting, Excel, the Python SDK and the other official SDKs, and AI clients over MCP. One contract across 40 brokers, answering exactly as OpenAlgo web does. |
 | **Strategy Module and RMS** | `/strategy` | Traders who run multi-leg options strategies, or trade TradingView and GoCharting alerts one signal at a time, with stop, target and trailing rules decided by one risk engine. |
 | **Charting Terminal and OpenScript** | `/trading` | Traders who trade from the chart: a full-screen terminal with an order dock, custom indicators, and OpenScript studies and strategies that are backtested and run live on the same engine. |
 | **Scalping Terminal** | `/scalping` | Fast intraday trades in options, futures and equity from the keyboard, with stop-loss, target and trailing protection that OpenAlgo watches for you. |
@@ -154,8 +156,8 @@ desktop, and it trades only while it is open.
 | Ubuntu 22.04 or later, Debian 12 or later, 64-bit ARM (ARM64), for example an ARM laptop or virtual machine | Supported | As for x64 Linux above. |
 | Other 64-bit Linux distributions (x64 or ARM64) | Not tested | The AppImage may run where WebKitGTK 4.1, GTK 3 and glibc 2.35 or newer are installed. |
 | Raspberry Pi (any model) | Not supported | Use [OpenAlgo web](https://github.com/marketcalls/openalgo) on a Pi ([docs](https://docs.openalgo.in)). |
-| Headless Linux (no desktop: servers, SSH-only), Docker | Not supported | The app opens a window and cannot run without a desktop session. Use [OpenAlgo web](https://github.com/marketcalls/openalgo) for a server. |
-| Running as a background service (Windows service, systemd unit, launchd daemon) | Not supported | The app runs as the signed-in user, and its keys stay locked until that user signs in to OpenAlgo. |
+| Headless Linux (no desktop: servers, SSH-only), Docker | Not supported by the desktop app | The app opens a window and cannot run without a desktop session. On a server, use the server build: [Run it on your own Linux server](#run-it-on-your-own-linux-server). |
+| Running as a background service (Windows service, systemd unit, launchd daemon) | Not supported by the desktop app | The app runs as the signed-in user, and its keys stay locked until that user signs in to OpenAlgo. The server build runs as a systemd service on Linux. |
 
 "Supported" means an installer is built for that system and a problem on it
 is a bug to report. The automated tests run on every change on the build
@@ -216,9 +218,40 @@ it again.
 
 **Linux** (x64 or ARM64) shows no warning.
 
+## Run it on your own Linux server
+
+From 1.0.14, OpenAlgo Desktop also comes as `openalgo-server`: the same app
+built without a window, for a Linux server you rent or own. You open it in a
+browser at `https://<your domain>`, it keeps running with your computer off,
+and TradingView, Chartink and GoCharting alerts reach it with no tunnel. It is
+still one trader per instance; a server can hold one instance per trader.
+
+| | |
+| --- | --- |
+| Systems | Ubuntu 22.04 or newer, Debian 12 or newer (tested on Ubuntu 22.04 and 24.04, Debian 12 and 13), x64 or ARM64 |
+| Native | `openalgo-server_<version>_amd64.deb` or `_arm64.deb` from the release, installed with `server/install/install.sh` (one trader) or `install-multi.sh` (several), as a systemd service behind nginx and Let's Encrypt |
+| Docker | The signed image `ghcr.io/marketcalls/openalgo-server` (x64 and ARM64), installed with `server/install/install-docker.sh` |
+| Addresses | `https://<your domain>` for the app and the API, `wss://<your domain>/ws` for the feed, `https://<your domain>/<broker>/callback` for the broker |
+
+```bash
+wget https://raw.githubusercontent.com/marketcalls/openalgo-desktop/master/server/install/install.sh
+chmod +x install.sh
+sudo ./install.sh
+```
+
+The installer ends with a one-time link that creates your account in the
+browser. The server stays locked after every restart until you sign in, as
+the desktop app does. Two-factor sign-in is optional and off by default, and
+recommended for a server on the internet (Profile, TOTP tab).
+The install guide
+(updates and rollback, several traders, Docker, backups, `openalgo-ctl`,
+checking the image's signature, the security defaults) is
+[server/README.md](server/README.md); using it is in
+[Running OpenAlgo on your own server](docs/user/own-server.md).
+
 ## Supported Brokers
 
-All 39 brokers of OpenAlgo web, including Rupeezy and Delta Exchange for crypto.
+All 40 brokers of OpenAlgo web, including Rupeezy, and Delta Exchange and CoinDCX for crypto.
 
 <details>
 <summary>View all supported brokers</summary>
@@ -228,6 +261,7 @@ All 39 brokers of OpenAlgo web, including Rupeezy and Delta Exchange for crypto.
 - Alice Blue
 - Angel One
 - Arrow
+- CoinDCX
 - CompositEdge
 - Definedge
 - Delta Exchange
@@ -505,6 +539,7 @@ through its API and webhooks:
 TradingView, GoCharting and ChartInk send their alerts from their own servers,
 so they need a tunnel to your computer: see
 [Webhooks from the internet](docs/user/moving-from-openalgo-web.md#webhooks-from-the-internet).
+On [your own server](#run-it-on-your-own-linux-server) they need none.
 Programs on the same computer need none.
 
 Receive your strategy alerts on **Telegram** and **WhatsApp**.
@@ -865,7 +900,23 @@ still run as ordinary scripts with the OpenAlgo Python SDK against the
 desktop's API.
 
 Other differences from the web: one user per installation, and one broker
-connected at a time.
+connected at a time. Smaller ones the web's own test suites flag, kept on
+purpose:
+
+- Passwords are hashed with Argon2id at m=19456 KiB, t=2, p=1 (the OWASP
+  minimum), lighter than the web's 65536/3/4, so a sign-in stays quick on a
+  small machine; a password stored with other settings is re-hashed with
+  these at the next sign-in.
+- The P&L tracker keys a position by symbol, exchange and product, so a
+  carried NRML position and an MIS round trip on the same contract stay two
+  positions (the web merges them).
+- Fyers' funds are read again after every order call, not only after a
+  fill.
+- A two-factor code works once; which codes were used is kept in memory,
+  so after a restart a code from the last 30 seconds could be used once
+  more.
+- The Telegram webhook (`/api/v1/telegram/webhook`) answers a POST while no
+  bot runs and does nothing with it.
 
 ## API Documentation
 
@@ -885,6 +936,7 @@ Complete API reference and examples:
 - [Sandbox mode (analyzer mode)](docs/user/sandbox.md)
 - [Connecting Claude Desktop and Claude Code (MCP)](docs/user/mcp.md)
 - [Updating OpenAlgo Desktop](docs/user/updating.md)
+- [OpenAlgo on your own Linux server: the install guide](server/README.md) and [running it](docs/user/own-server.md)
 - [Troubleshooting](docs/user/troubleshooting.md)
 - [Changelog](CHANGELOG.md)
 - OpenAlgo documentation: [docs.openalgo.in](https://docs.openalgo.in)
@@ -901,7 +953,7 @@ Every system needs:
 | Tool | Version | How to get it |
 | --- | --- | --- |
 | Git | any recent | [git-scm.com](https://git-scm.com/downloads) |
-| Node.js | 22 LTS recommended (22.23.4+, 24.22.1+ or 26.12.1+; npm warns on Node 20 and on older patch levels) | [nodejs.org](https://nodejs.org/) or a version manager such as `nvm` |
+| Node.js | 22 LTS recommended (22.24.0+, 24.24.0+ or 26.15.1+; npm warns on Node 20 and on older patch levels) | [nodejs.org](https://nodejs.org/) or a version manager such as `nvm` |
 | Rust | 1.99.1, installed through `rustup` | [rustup.rs](https://rustup.rs/). The repository pins the version in `rust-toolchain.toml` at its root, so `rustup` installs the right one automatically the first time you build |
 
 Each system also needs the native libraries the app window is built on:

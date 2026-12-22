@@ -6,6 +6,8 @@
 
 [안내](CANONICAL.md#문서-등급) · [PRD](PRD.md) · [문서 관계도](CANONICAL.md)
 
+[서울 지도 762조각을 ‘완료’라고 보고한 근거](research/SEOUL-AI-REPORTS-20261222.md) · 제작 기록 재검사와 AI 평가 연구 7건
+
 ## 판단은 레딧에 맡긴다
 
 나는 내 프로젝트가 어느 수준인지 잘 모르겠다. 10분이면 GTA6와 뉴욕시 전체를 60프레임 방어가 가능한 웹게임, 디오라마 페이지로 뽑아낼 수 있다고 하는 게 지금 시대니까. 그래서 난 판단을 하지 않겠다. 이 레포지토리를 공개로 풀고, 레딧에 공개했다. [이 레딧](<https://www.reddit.com/r/threejs/s/b5tFcuCAKw>)을 보고 판단을 맡기겠다.
@@ -70,16 +72,16 @@
   <img alt="Three.js 0.187" src="https://img.shields.io/badge/Three.js-0.187-111111?style=flat-square&logo=threedotjs&logoColor=white">
   <img alt="PostgreSQL Neon" src="https://img.shields.io/badge/PostgreSQL-Neon-4169E1?style=flat-square&logo=postgresql&logoColor=white">
   <img alt="Cloudflare R2" src="https://img.shields.io/badge/Cloudflare-R2-F38020?style=flat-square&logo=cloudflare&logoColor=white">
-  <img alt="Vercel hosting" src="https://img.shields.io/badge/Vercel-hosting-000000?style=flat-square&logo=vercel&logoColor=white">
+  <img alt="Cloudflare Workers hosting" src="https://img.shields.io/badge/Cloudflare_Workers-hosting-F38020?style=flat-square&logo=cloudflareworkers&logoColor=white">
 </p>
 
 <p>
-  <a href="https://locationquest-self.vercel.app/game-map/index.html?city=gwangju&view=3d"><b>광주시 3D 지도 열기</b></a> ·
-  <a href="https://locationquest-self.vercel.app/game-map/index.html?city=seoul&view=3d"><b>서울시 3D 지도 열기</b></a> ·
-  <a href="https://locationquest-self.vercel.app/">첫 화면</a>
+  <a href="https://locationquest.rainmaker8492.workers.dev/game-map/index.html?city=gwangju&view=3d"><b>광주시 3D 지도 열기</b></a> ·
+  <a href="https://locationquest.rainmaker8492.workers.dev/game-map/index.html?city=seoul&view=3d"><b>서울시 3D 지도 열기</b></a> ·
+  <a href="https://locationquest.rainmaker8492.workers.dev/">첫 화면</a>
 </p>
 
-<a href="https://locationquest-self.vercel.app/game-map/index.html?city=gwangju&view=3d"><img src="records/screens-20261216/gwangju.jpg" alt="경안천 양쪽의 도로와 건물, 송정교와 청석공원이 보이는 광주시 3D 지도" width="860"></a>
+<a href="https://locationquest.rainmaker8492.workers.dev/game-map/index.html?city=gwangju&view=3d"><img src="records/screens-20261216/gwangju.jpg" alt="경안천 양쪽의 도로와 건물, 송정교와 청석공원이 보이는 광주시 3D 지도" width="860"></a>
 
 <p><sub>경기도 광주시 · 경안천 수변. 2026년 12월 16일 운영 화면</sub></p>
 
@@ -113,11 +115,11 @@
 
 ## 서울 지도
 
-<a href="https://locationquest-self.vercel.app/game-map/index.html?city=seoul&view=3d"><img src="records/screens-20261216/seoul.jpg" alt="남산 정상의 N서울타워와 숲, 주변 시가지를 내려다본 서울시 3D 지도" width="860"></a>
+<a href="https://locationquest.rainmaker8492.workers.dev/game-map/index.html?city=seoul&view=3d"><img src="records/screens-20261216/seoul.jpg" alt="남산 정상의 N서울타워와 숲, 주변 시가지를 내려다본 서울시 3D 지도" width="860"></a>
 
 12월 15일에 N서울타워의 전망대 외벽과 안테나 철골을 고쳤고 12월 16일에 운영 지도에 배포했다.
 
-<a href="https://locationquest-self.vercel.app/game-map/index.html?city=seoul&view=3d&spot=37.5512,126.9882&name=N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C"><img src="records/screens-20261216/tower.jpg" alt="운영 지도에서 연 N서울타워와 남산 숲" width="860"></a>
+<a href="https://locationquest.rainmaker8492.workers.dev/game-map/index.html?city=seoul&view=3d&spot=37.5512,126.9882&name=N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C"><img src="records/screens-20261216/tower.jpg" alt="운영 지도에서 연 N서울타워와 남산 숲" width="860"></a>
 
 아래 그림의 왼쪽이 수정 전, 오른쪽이 수정 후다.
 
@@ -222,6 +224,8 @@ npm run dev
 - 광주시 지도: `http://127.0.0.1:3000/game-map/index.html?city=gwangju&view=3d`
 - 서울시 지도: `http://127.0.0.1:3000/game-map/index.html?city=seoul&view=3d`
 
+개발용 [치트 검증판](design/BATTLE-CANON.md#치트-검증판)은 `npm run check:cheat`로 실행한다. 별도 사본과 임시 DB에서 탐색, 광주 전투, 서울 아르고스, 유닛 32종, 지도, 퀘스트와 사진 접수를 검사한다. 실행 기록과 화면은 `.local-data/validation/`에 남는다. [광주와 서울을 실행한 결과](records/CHEAT-20261221.md)
+
 코스, 로그인과 운영 화면에는 PostgreSQL이 필요하다. [환경 구성](INFRASTRUCTURE-MIGRATION-CANON.md#1-환경별-구성과-검증-범위) · [지도 제작 명령](game-map/README.md)
 
 ## 개발을 멈춘 시점
@@ -260,5 +264,6 @@ npm run dev
 | 공공데이터와 그 자료로 만든 지도 파일 | 자료마다 다르다. [지형 자료 목록](design/TERRAIN-DATA-CANON.md#원천-자료) · [장소 원천자료](db/places/sources.csv) |
 | OpenStreetMap에서 온 자료 | ODbL 1.0 |
 | 글꼴 | [SIL Open Font License](src/app/fonts/OFL.txt) |
+| 3D 지도의 타임랩스 바 | [fifteenmania(Magpie Labs)의 lqm-viewer](https://lqm.magpielabs.co.kr/)를 본떴다. [MIT 전문](game-map/src/mapped/timeline.js) |
 | three.js 스킬 문서 | [원저작자의 MIT](.agents/skills/LICENSE.threejs-skills) |
 | `references/`의 다른 저장소 사본 | [각 저장소의 조건](SOURCE-INDEX.md) |

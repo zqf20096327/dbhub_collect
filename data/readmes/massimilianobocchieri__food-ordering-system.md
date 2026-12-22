@@ -41,7 +41,7 @@ A distributed, event-driven microservices architecture built with **Java 21** an
 
 ## Tech Stack
 
-- **Language & Framework:** Java 21, Spring Boot 3.5.8, Spring Data JPA, Spring Kafka 3.2, Spring AI 1.1.7 (OpenAI & Ollama)
+- **Language & Framework:** Java 21, Spring Boot 3.5.8, Spring Data JPA, Spring Kafka 3.3, Spring AI 1.1.7 (OpenAI & Ollama)
 - **Messaging & CDC:** Apache Kafka (KRaft mode & ZooKeeper setups), Confluent Schema Registry, Apache Avro 1.12, Debezium Connector
 - **Database:** PostgreSQL 16
 - **Testing & Quality Gates:** JUnit 5, Mockito 5, Testcontainers (PostgreSQL), Cucumber BDD/ATDD, ArchUnit 1.4, JaCoCo 0.8.12, SonarQube, Maven Surefire & Failsafe
@@ -142,6 +142,17 @@ This codebase evolves through a disciplined **Test-Driven & Architecture-First w
 
 ---
 
+## Concurrency: Java 21 Virtual Threads
+
+All four Spring Boot services (`order`, `payment`, `restaurant`, `customer`) run HTTP request handling and `@Scheduled` tasks on **Java 21 virtual threads** (`spring.threads.virtual.enabled: true` in each `*-container` `application.yml`). Enablement followed a read-only audit:
+
+- **No pinning in our code:** No `synchronized` blocks/methods, explicit locks, `ThreadLocal`, custom `ExecutorService`/`ThreadPoolTaskExecutor`, or `@Async` in production code. Concurrency control relies on database-level optimistic/pessimistic locking (`@Version`, `LockModeType`).
+- **Library compatibility (all managed by Spring Boot 3.5.8):** PostgreSQL JDBC **42.7.8** and HikariCP **6.3.3** both replaced pinning `synchronized` sections with `ReentrantLock`. **spring-kafka 3.3.11** (with `kafka-clients` 3.9.1) is now resolved from the Boot BOM after removing a stale `3.2.2` override.
+- **Architectural fix: no LLM calls inside transactions:** With virtual threads, request concurrency is no longer capped by Tomcat's platform thread pool, so a slow LLM call inside a transaction would hold a HikariCP connection and could exhaust the pool. AI order-note interpretation (`OrderNotesInterpretationHelper`) now runs **before** the transaction, and only the order + payment outbox writes run in a short `@Transactional` method (`OrderCreateHelper.persistOrderAndPaymentOutbox`). An integration test asserts that no transaction is active during the AI call.
+- **Kafka consumers:** The custom `kafkaListenerContainerFactory` keeps `@KafkaListener` consumers on platform threads (`concurrency-level` per container).
+
+---
+
 ## Architectural Reflections & Roadmap
 
 Architectural improvements identified and progressively addressed beyond the baseline implementation:
@@ -154,6 +165,7 @@ Architectural improvements identified and progressively addressed beyond the bas
 - [x] **Architecture-as-Code Documentation (C4 & UML Sequence):** Versioned C4 Level 2 (Container), C4 Level 3 (Component), and runtime SAGA/CDC sequence diagrams in [`docs/architecture/`](docs/architecture/) using PlantUML.
 - [x] **Expanded Domain, Integration & Cucumber ATDD Coverage:** Added comprehensive unit test suites across domain and application layers, Testcontainers-backed repository/SAGA integration tests, and executable Cucumber BDD/ATDD specifications (`OrderSpecIT`) backed by JaCoCo coverage reporting and SonarQube static analysis.
 - [x] **End-to-End Observability & Centralized Logging (OpenTelemetry LGTM):** Integrated Spring Boot Actuator, Micrometer Tracing (OTLP), and an all-in-one Grafana LGTM stack (`Grafana + Prometheus + Tempo + Loki`) with cross-service `traceId` correlation across HTTP and Kafka flows.
+- [x] **Lean Logging Dependencies:** Domain and application-service modules depend only on `slf4j-api` at compile scope (no Spring Boot starter logging or Logback leaked from the root POM).
 - [ ] **Dedicated Consumer Inbox Pattern:** Complement the existing optimistic locking and `saga_id` outbox guards with an explicit `processed_events` (Inbox) table on receiving services keyed by `eventId` for uniform deduplication across all consumers.
 - [ ] **Outbox Consistency in `customer-service`:** Extend the Transactional Outbox + Debezium CDC flow to `customer-service` for uniform reliability across all bounded contexts.
 - [ ] **Outbox Archiving Strategy:** Add a cold archive table strategy prior to scheduled outbox cleanup for long-term auditability and replay diagnostics.

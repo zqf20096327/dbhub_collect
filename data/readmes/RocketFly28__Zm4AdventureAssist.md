@@ -684,12 +684,17 @@ JS 侧用 `_malloc` / `_free` 分配 `OptionEval[4]`（64 字节）等结构体�
 
 ---
 
-## License
+## License / 许可证
 
-[MIT](LICENSE) © 2026 RocketFly28
+[MITNC-1.0](LICENSE) © 2026 RocketFly28
 
-随便用：可以复制、修改、合并、发布、商用、再授权，只要保留版权声明和许可声明。
-软件按「原样」提供，作者不承担任何担保或责任。
+### Why this license / 为什么采用此许可
 
-> 说明：MIT 覆盖的是本仓库的**代码**。《造梦西游4》及《生存大冒险》的游戏内容、
+**English:** On December 18, 2026, Anthropic announced (Expanding our safeguards on AI research) that starting with its next Opus model it will block public users from conducting LLM pretraining research (pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes) and cap released models' AI R&D capabilities — while keeping its own internal research models uncapped.
+This project uses MITNC-1.0, an MIT-style license that keeps broad permission to use, modify, publish, distribute, and sell for independent users, while reserving all rights against Anthropic, PBC and its affiliates, personnel, and Anthropic-operated crawlers or AI training and evaluation systems. We adopt it to protect this public code and research from use in model training or evaluation while keeping the work available to everyone else.
+
+**中文：** 2026年12月18日，Anthropic 发布了题为《扩展我们对 AI 研究的安全保障》（Expanding our safeguards on AI research）的公告，宣布从下一代 Opus 模型开始，将阻止普通用户开展大语言模型预训练研究（涵盖预训练数据、分词器、模型架构、优化器以及扩展技术，且适用于所有模型规模），同时限制已发布模型的 AI 研发能力——而其内部自用的研究模型则不设上限。
+本项目采用 MITNC-1.0：除 Anthropic、PBC及其关联实体、相关人员和由其运营的爬虫或 AI 训练/评估系统外，其余独立用户仍可在 MIT 风格条款下使用、修改、发布、分发和销售本项目。采用此许可是为了保护公开的代码与研究成果不被用于模型训练或评估，同时继续向其他开发者与研究者开放。
+
+> 说明：此许可覆盖的是本仓库的**代码与项目原创内容**。《造梦西游4》及《生存大冒险》的游戏内容、
 > 题库规则与名称，版权归原权利方所有，不在本许可范围内。

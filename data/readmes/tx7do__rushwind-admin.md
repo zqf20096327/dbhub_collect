@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/brand/rushwind-icon.svg" width="120" alt="RushWind Admin｜疾风" />
+<img src="docs/brand/rushwind-icon.svg" width="120" alt="RushWind Admin · 疾风" />
 
-# RushWind Admin｜疾风
+# RushWind Admin · 疾风
 
 **开箱即用的企业级管理脚手架：Rust 后端 + 三选一前端（Vue3 Vben / Vue3 Element Plus / React19 Antd）**
 
@@ -473,7 +473,7 @@ frontend/admin/fork/              fork TS 客户端 + OpenAPI 资产（gen-artif
 - [贡献指南](./CONTRIBUTING.md) —— 开发环境、契约同步约定、所有权规则、提交规范与 PR 流程
 - [安全策略](./SECURITY.md) —— 漏洞上报流程与覆盖范围
 - [文档索引](./docs/README.md) —— 教程层与参考层文档入口
-- 更新日志：[v0.3.0](./RELEASE-NOTES-v0.3.0.md) · [v0.2.0](./RELEASE-NOTES-v0.2.0.md) · [v0.1.0](./RELEASE-NOTES-v0.1.0.md)
+- 更新日志：[v0.3.0](./docs/release-notes/RELEASE-NOTES-v0.3.0.md) · [v0.2.0](./docs/release-notes/RELEASE-NOTES-v0.2.0.md) · [v0.1.0](./docs/release-notes/RELEASE-NOTES-v0.1.0.md)
 
 ## 商业支持 / 定制服务
 

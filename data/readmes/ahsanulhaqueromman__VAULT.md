@@ -217,6 +217,9 @@ Re-take them with <a href="docs/screenshots/capture.py">docs/screenshots/capture
 - A new version is saved only when the configuration actually changed; every version is kept with a
   SHA-256 checksum
 - Line-by-line comparison of any two versions, and **Change Reports** for a period (CSV / PDF)
+- **[Device operations](docs/operations/DEVICE_TOOLS.md)** includes personal dashboard pins, timed maintenance,
+  a searchable SNMP port directory, chassis replacement alerts with automatic backup, and checksum verification
+  for saved versions.
 - **Config search** (Configuration Backups page, operators and administrators): finds text in the saved
   configurations of every device: the newest configuration when it has the text, otherwise the newest older
   version that has it (marked "Older version"), words on one line in any order or a "quoted phrase", and shows the
@@ -255,7 +258,7 @@ Re-take them with <a href="docs/screenshots/capture.py">docs/screenshots/capture
   - **Physical Ports & Live IF-MIB Table:** physical interface **Up / Down** counts on the Health Summary, plus an on-demand **Live Port Status (IF-MIB)** table on each device (`/devices/<id>#snmp`) with **All / Up / Down** chips, text filter, `Admin` / `Oper` status pills, interface speed, and `In/Out Errors & Discards`
   - **Unexpected Reboot Detection:** compares `sysUpTime` across polls and raises an acknowledgeable alert in Dashboard **Needs attention** and Notification Bell if uptime drops
 - **Reusable encrypted credential profiles:** administrators create one or more Fernet-encrypted SNMPv2c read-only community profiles in **System Settings** (marking one as **Default** so all switches/routers with the same read-only community work immediately without per-device configuration), with optional per-device override in Device Edit / Configure. Communities are never returned to the browser or written to logs
-- **Device Detail top-level tabs:** `/devices/<id>` is organized into clean top-level tabs — **Configuration Backups** (with a compact single-line SNMP health glance strip linking straight to `#snmp`) and **Hardware & Ports (SNMP)** — plus one-click **Sync → Rack** and copy-ready Cisco, Huawei, Juniper, and MikroTik SNMPv2c CLI snippets (no ACL or optional `VAULT-SNMP-ACL`) on **Device Setup**
+- **Device Detail top-level tabs:** `/devices/<id>` is organized into clean top-level tabs — **Configuration Backups** (with a compact single-line SNMP health glance strip linking straight to `#snmp`) and **Hardware & Ports** — plus one-click **Sync → Rack** and copy-ready Cisco, Huawei, Juniper, and MikroTik SNMPv2c CLI snippets (no ACL or optional `VAULT-SNMP-ACL`) on **Device Setup**
 
 ### Rack Diagram (DCIM)
 - **Rack Elevation:** interactive cabinet view (19"/23" U-slots, front and rear mounting, drag/move placement, vendor icons, hover HUD/inspector, and live SNMP PSU/CPU/port health overlays)
@@ -682,7 +685,7 @@ Settings live in `/opt/vault/.env`; [.env.example](.env.example) documents every
 | `DBMS_MAX_WORKERS` | `50` | Maximum parallel SSH sessions (up to 200) |
 | `DBMS_SESSION_MINUTES` | `15` | Idle sign-out time |
 | `DBMS_PING_SECONDS` | `300` (from `.env.example`) | Reachability monitor interval in seconds (`0` turns it off) |
-| `DBMS_SNMP_WORKERS` | `16` | Maximum parallel SNMPv2c polling workers (1 to 64) |
+| `DBMS_SNMP_WORKERS` | `5` | Maximum parallel SNMPv2c polling workers (1 to 64) |
 | `DBMS_ALLOWED_NETWORKS` | not set (any address) | SSH, ping and SNMPv2c only to these networks, e.g. `10.0.0.0/8` |
 | `SYSLOG_PORT` | `514` | Port (TCP and UDP) of the Session Log syslog receiver (run `deploy/maintenance/enable_syslog.sh` after a change) |
 | `DBMS_SYSLOG_UDP` | `1` | `0` stops listening on UDP, once every device sends its syslog over TCP |

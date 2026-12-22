@@ -29,7 +29,7 @@ The installer does not use `sudo` or install npm packages. On the first run it:
 2. Adds launchers under `~/.local/bin`.
    On macOS, it also records the launcher for the native menu bar client under
    `~/Library/Application Support/Tokenomics Viewer`.
-3. Installs a private Node.js 26 runtime when the system Node.js is too old.
+3. Installs a private Node.js 26.15.1 runtime when the system Node.js is older than 26.15.1.
 4. Installs `clickhousectl`, selects stable ClickHouse, and starts the named
    `tokenomics` server.
 5. Imports supported exact-usage sessions and observed-only Cursor/Grok/Copilot
@@ -78,9 +78,8 @@ command to use. It does not edit shell startup files.
   tier.
 - Codex rate-limit consumption summaries when snapshots are present.
 - Observed Harness Coverage for Cursor Agent, Grok Build, and GitHub Copilot
-  CLI/VS Code session metadata. These sessions are explicitly `observed-only`:
-  usage is unavailable and they
-  never change exact token, request, cost, agent, or service-mode totals.
+  CLI/VS Code session metadata and reported counters. These `observed-only`
+  sessions never change exact token, request, cost, agent, or service-mode totals.
 
 Cost estimates are analytical aids, not billing statements. Subscription usage,
 negotiated rates, batch pricing, missing service-tier markers, and unrecognized
@@ -370,7 +369,14 @@ the final `session.usage_checkpoint`. VS Code discovery filters
 the journal to its final request metadata, and ignores response-array content.
 None of these adapters calls usage aggregation, creates service-mode rows, or
 contributes to exact token/cost totals. The dashboard labels this surface
-“Observed Harness Coverage” and states that usage is unavailable.
+“Observed Harness Coverage”.
+
+Run `tokenomics --source copilot --no-progress` or open **Observed** on the
+dashboard. GitHub Copilot CLI reports turns, output tokens, premium requests
+and AI units. VS Code reports requests, prompt and completion tokens, credits
+and tool rounds. Counters can be missing or partial. They describe the local
+journals and cannot establish billed usage. The next sync refreshes previously
+cached VS Code journals once to account for edits and truncations.
 
 ### omp (oh-my-pi)
 
@@ -671,7 +677,7 @@ repository are ignored by `.gitignore`.
 
 Requirements:
 
-- Node.js 26 or newer
+- Node.js 26.15.1 or newer
 - No npm dependencies
 
 Run from a source checkout:

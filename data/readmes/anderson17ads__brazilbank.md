@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/anderson17ads/brazilbank/actions/workflows/ci.yml/badge.svg)](https://github.com/anderson17ads/brazilbank/actions/workflows/ci.yml)
 
-**Brazil Bank** is a banking application built with **Java 8** and **Spring Boot**, following the **Hexagonal Architecture (Ports and Adapters)** approach.  
+**Brazil Bank** is a banking application built with **Java 25** and **Spring Boot 4**, following the **Hexagonal Architecture (Ports and Adapters)** approach.  
 The goal of this project is to provide a clean, maintainable, and scalable design where business rules are completely decoupled from frameworks and external dependencies.
 
 ---
@@ -14,33 +14,35 @@ The goal of this project is to provide a clean, maintainable, and scalable desig
 - Login with hashed passwords and signed tokens (JWT); each customer only reaches their own data
 - Password change confirmed by the current password, under the same attempt limit as the login
 - Asynchronous transfer notifications with RabbitMQ and the transactional outbox pattern
+- Redis cache for customer reads, which the API can live without: if Redis stops, reads go to the database
 - Daily savings yield paid by a Spring Batch job, in chunks, restartable from where it stopped
 - Nightly cleanup job that deletes old rows in small batches (sent outbox events, inactive login attempts, job history)
 - Alerts sent by e-mail with Alertmanager, routed by severity (critical to on-call every hour, warning to the team)
 - Distributed tracing with OpenTelemetry and Jaeger: one trace follows a transfer from the HTTP request to the notification, across the outbox and RabbitMQ
 - Domain-driven approach with `entities`, `value objects`, and `enums`
 - Decoupled infrastructure layer for persistence and external adapters
-- Lombok to reduce boilerplate code
+- Java records for commands, DTOs and messages; Lombok only in the JPA entities
 
 ---
 
 ## 🛠 Tech Stack
-- **Java 8**
-- **Spring Boot 2.7.x**
+- **Java 25**
+- **Spring Boot 4.2**, migrated from Java 8 + Spring Boot 2.7 step by step: see [the migration log](docs/migration/README.md)
 - **Spring Data JPA**
 - **PostgreSQL**
 - **RabbitMQ**
+- **Redis** (cache)
 - **Spring Batch** (batch processing)
-- **Lombok**
+- **Lombok** (JPA entities)
 - **springdoc-openapi** (Swagger UI)
 - **Gradle**
-- **JUnit 5**, **Mockito** and **Testcontainers**
+- **JUnit 6**, **Mockito** and **Testcontainers**
 - **Spring Boot Actuator** and **Micrometer** (health and metrics)
 - **Prometheus**, **Grafana** and **Alertmanager** (dashboards, alerts and alert e-mails)
 - **Logback** with **logstash-logback-encoder** (JSON logs)
 - **OpenTelemetry** Java agent and **Jaeger** (tracing)
 - **Docker** (image of the API)
-- **GitHub Actions** (CI)
+- **GitHub Actions** (CI) and **OSV-Scanner** (known vulnerabilities in the libraries)
 
 ---
 
@@ -63,8 +65,8 @@ Generate your own and paste it in the `.env` file:
 openssl rand -base64 32
 ```
 
-### 3. Run PostgreSQL and RabbitMQ with Docker
-Both are managed via **Docker Compose**, which reads its values from the `.env` file.
+### 3. Run PostgreSQL, RabbitMQ and Redis with Docker
+All three are managed via **Docker Compose**, which reads its values from the `.env` file.
 
 Start the containers:
 ```bash
@@ -106,9 +108,10 @@ the internal network. It must never be published to the internet; the public por
 |---|---|
 | `GET /actuator/health` | Status of each part (`db`, `rabbit`, disk), without details |
 | `GET /actuator/health/liveness` | The process is alive. Depends on nothing external, so a database outage does not restart the API |
-| `GET /actuator/health/readiness` | The API can serve requests: depends on the database, but not on RabbitMQ (events wait in the outbox) |
+| `GET /actuator/health/readiness` | The API can serve requests: depends on the database, but not on RabbitMQ (events wait in the outbox) nor on Redis (reads go to the database) |
 | `GET /actuator/prometheus` | Metrics in the Prometheus format: requests, response times, database connections, memory |
-| `POST /actuator/jobs/{name}` | Runs a job by hand: `savingsYieldJob` (body `{"date": "2026-12-10"}`, default yesterday) or `cleanupJob` (default today). See below |
+| `POST /actuator/jobs/{name}` | Starts a job by hand: `savingsYieldJob` (body `{"date": "2026-12-10"}`, default yesterday) or `cleanupJob` (default today). See below |
+| `GET /actuator/jobs/{name}/{executionId}` | How a run started by hand is now: running, completed or failed |
 
 Endpoints that would reveal secrets or memory contents (`env`, `heapdump`, `configprops`...) are not exposed.
 
@@ -116,11 +119,17 @@ The schedulers pay the savings yield of the last 7 days and clean up every night
 older than that, a cleanup after a missed night), run the job by hand:
 ```bash
 curl -X POST localhost:8081/actuator/jobs/savingsYieldJob -H 'Content-Type: application/json' -d '{"date": "2026-12-10"}'
-# {"job":"savingsYieldJob","date":"2026-12-10","status":"COMPLETED"}
+# 202 {"job":"savingsYieldJob","date":"2026-12-10","execution_id":31,"status":"STARTING"}
+
+curl localhost:8081/actuator/jobs/savingsYieldJob/31
+# {"job":"savingsYieldJob","date":"2026-12-10","execution_id":31,"status":"COMPLETED",
+#  "started_at":"2026-12-21T09:15:02.123","ended_at":"2026-12-21T09:15:04.876"}
 ```
-The answer comes when the job ends: `200` completed (now, or already before: a day is never paid twice), `500` failed
-(see the logs; running it again continues from where it stopped), `409` running in another instance, `400` for a day
-that has not ended yet. There is no admin user: what protects it is that port `8081` stays in the internal network.
+The answer does not wait for the job, which may take longer than any HTTP client waits: `202` with the `execution_id`
+of the run, followed with `GET` until the status is `COMPLETED` or `FAILED` (see the logs; running the same day again
+continues from where it stopped). When no run is created: `200` the day already finished before (a day is never paid
+twice), `409` it is running in another instance, `400` for a day that has not ended yet. There is no admin user: what
+protects it is that port `8081` stays in the internal network.
 
 If the process dies in the middle of a job (`kill -9`, machine turned off), Spring Batch would keep the run as
 `STARTED` forever and refuse that day. A recovery task marks as failed any run with nothing written for 10 minutes,
@@ -134,8 +143,8 @@ docker-compose --profile app --profile monitoring up -d   # or everything in con
 ```
 - **Grafana** at <http://localhost:3000>: the *Brazil Bank* dashboard opens without login (to edit, user `admin`,
   password `GRAFANA_PASSWORD` from `.env`). It shows whether the API is up, requests per second, response time
-  (95th percentile), transfers per minute, errors, database connections, memory, the outbox, the DLQ and the two
-  jobs (savings yield days owed, days since the last cleanup).
+  (95th percentile), transfers per minute, errors, database connections, memory, the outbox, the DLQ, the two
+  jobs (savings yield days owed, days since the last cleanup) and the share of customer reads answered by the cache.
 - **Prometheus** at <http://localhost:9090>: collects the metrics every 15 seconds and checks the alerts at
   [/alerts](http://localhost:9090/alerts).
 - **Alertmanager** at <http://localhost:9093>: receives the firing alerts and sends them by e-mail. Alerts with the
@@ -153,6 +162,8 @@ docker-compose --profile app --profile monitoring up -d   # or everything in con
 | `ManyLoginLockouts` | More than 20 logins refused for locked e-mails in 5 minutes (someone may be guessing passwords) |
 | `SavingsYieldLate` | The savings yield of a past day is still not paid 2 hours later (the job keeps failing or is not running) |
 | `CleanupLate` | The nightly cleanup job missed a night (failed or the API was not running at 03:15) |
+| `CacheUnavailable` | Redis keeps failing for 5 minutes: the cache is off and the customers are read from the database |
+| `Watchdog` | Always, on purpose: see below |
 
 The `severity` label decides who is told and how often (`monitoring/alertmanager/alertmanager.yml`):
 
@@ -161,13 +172,22 @@ The `severity` label decides who is told and how often (`monitoring/alertmanager
 | `critical` | `on-call@brazilbank.local` (someone must act now) | Every hour |
 | `warning` | `team@brazilbank.local` (look at it today) | Every 12 hours |
 
+**Who watches the watchers?** If Prometheus or Alertmanager stop, no alert fires, and the silence looks like
+"everything is fine". So the `Watchdog` alert fires all the time and goes, every minute, to a *dead man's switch*: an
+outside service that warns someone when the signal **stops** arriving. It never becomes an e-mail. Locally, a fake
+switch only logs each signal (`docker logs -f brazilbank-dead-mans-switch`). In production, put the secret ping URL
+of a real service (e.g. Healthchecks.io, period 1 minute, grace 5 minutes) in
+`monitoring/alertmanager/dead-mans-switch-url`. Measured: when Prometheus stops, the signals keep coming for about
+3 minutes (until the last alert it sent expires), so the warning would arrive about 10 minutes after the failure.
+
 For real e-mails, point `smtp_smarthost` at a mail server. For Slack, add a `slack_configs` receiver with
 `api_url_file` (the webhook URL is a secret: keep it in a file outside Git, never in the YAML).
 
 All of them are bound to `127.0.0.1`, so only this machine reaches them. The DLQ size comes from RabbitMQ itself
 (its Prometheus plugin), without any code in the API. The CI checks the Prometheus and Alertmanager files
-(`promtool`, `amtool`), the routing of each severity and the alert rules against fake metric values
-(`monitoring/prometheus/alerts-test.yml`).
+(`promtool`, `amtool`), the routing of each severity and of the `Watchdog`, the alert rules against fake metric
+values (`monitoring/prometheus/alerts-test.yml`) and the collector configuration, by starting it
+(`monitoring/otel-collector/check-config.sh`).
 
 ### Logs
 Every request gets an id, returned in the `X-Request-Id` header and written in every log line of that request.
@@ -181,6 +201,8 @@ value is a field of its own, so log tools can filter by `request_id`, `status` o
 ```json
 {"@timestamp":"2025-09-30T10:15:02.331Z","level":"INFO","message":"method=POST path=/transfers status=201 duration_ms=22","request_id":"3e33de35-...","method":"POST","path":"/transfers","status":201,"duration_ms":22,"application":"brazilbank"}
 ```
+In the container, every line is JSON from the first one: even the JVM, the OpenTelemetry agent and Logback stay quiet
+unless something is wrong (see the `Dockerfile`). Each format has its own file in `src/main/resources/logging/`.
 The notification consumer has no HTTP request: its lines carry the `transfer_id` instead. Every line also carries
 the `trace_id` (see below), the same in the request and in the consumer that handles its event.
 
@@ -209,6 +231,16 @@ The agent alone would show two unrelated traces: it cannot know that a row writt
 by the scheduler. So the event keeps the `traceparent` of the request that recorded it, and the sending continues
 that trace (`OutboxTracing`).
 
+The traces go first to an [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/), which decides which
+ones Jaeger keeps once each trace ends (*tail sampling*, rules in `monitoring/otel-collector/otel-collector.yml`):
+
+| Kept | Why |
+|---|---|
+| Every trace with an error | A failure is what someone will look for. A scheduler that catches a failure to try again later still marks its span as an error |
+| Every slow trace (over 1 s, `TRACES_SLOW_MS`) | The question "why was this slow?" needs the trace |
+| A share of the others (`TRACES_SAMPLE_PERCENTAGE`, 100% locally) | In production, e.g. 10%: enough to see how things usually go, at a tenth of the storage |
+| Never: the outbox polling and database calls with no operation around them | Every 5 s the outbox scheduler looks for events, and each start runs hundreds of statements (Flyway, connection pool). Before the collector, they were almost all of the traces |
+
 ### API documentation
 With the application running, open <http://localhost:8080/swagger-ui.html> to read and try every endpoint in the browser.
 The OpenAPI specification is at `/v3/api-docs`.
@@ -223,12 +255,24 @@ click **Authorize** and paste it.
 | Command | What runs | Docker |
 |---|---|---|
 | `./gradlew test` | Unit and web tests | Not needed |
-| `./gradlew integrationTest` | The whole application against real PostgreSQL and RabbitMQ | Required |
+| `./gradlew integrationTest` | The whole application against real PostgreSQL, RabbitMQ and Redis | Required |
 | `./gradlew build` | Everything, as in CI | Required |
 
 Integration tests use [Testcontainers](https://testcontainers.com): they start disposable containers and never touch
 your development environment. They cover what mocks cannot prove, such as simultaneous transfers, database constraints and
 migrations over existing data.
+
+### Dependencies and known vulnerabilities
+
+Every library version, including the ones that come with others, is fixed in `gradle.lockfile`. The CI looks each one
+up in the [OSV](https://osv.dev) database of known vulnerabilities on every push and once a week, and fails on any
+vulnerability not listed in `osv-scanner.toml`, where each accepted one has its reason.
+
+After adding or upgrading a dependency, update the lock file (the build fails while it is out of date):
+
+```bash
+./gradlew dependencies --write-locks
+```
 
 ---
 
@@ -257,6 +301,40 @@ Sending is simulated: the notification is recorded in the `notifications` table 
 
 ---
 
+## ⚡ Cache (Redis)
+
+A customer read by id (`GET /customers/{id}`, the password change) is kept in Redis for 10 minutes
+(`cache.customers.time-to-live`), so the next reads do not go to the database:
+
+```
+findById ──► Redis has it? ── yes ──► answer
+                  │ no
+                  ▼
+             PostgreSQL ──► copy to Redis (JSON) ──► answer
+```
+
+- **Only what can be a little old:** a customer's data rarely changes. Balances, statements and existence checks always
+  come from the database: a stale balance would be a wrong answer, and a stale check would let a rule be broken.
+- **The API does not need it:** if Redis stops answering, it gives up after 200 ms and reads from the database.
+  Readiness does not depend on it.
+- **A circuit breaker** (Resilience4j): when half of the last cache calls fail, the API stops trying Redis for 10
+  seconds (`cache.circuit-breaker.open-for`) and reads straight from the database, without the 200 ms wait. Then one
+  read tries Redis again: if it answers, the cache is back. The log gets one line per change, not a warning per
+  request, and the `CacheUnavailable` alert fires if the cache stays off for 5 minutes
+  (`brazilbank_cache_circuit_open`). An unreadable entry does not count: it is a problem of that customer, not of Redis.
+- **A change replaces the copy:** saving a customer writes the new version to the cache once the database commits,
+  and a read only fills an empty key (`putIfAbsent`, `SET NX` in Redis). So a read that started before the change
+  and finishes after it cannot put the old version back, the classic race of cache-aside.
+- **No domain change:** the cache is a decorator of the `CustomerRepository` port (`CachingCustomerRepository`);
+  the use cases do not know it exists.
+- **Readable:** entries are JSON, e.g. `docker exec -it brazilbank-redis redis-cli get customers::<id>`. Hits and
+  misses are in `cache_gets_total`, and the time of each Redis command in `lettuce_seconds` (measured by the Redis
+  client, label `db_operation`); both are in the Grafana dashboard.
+
+Redis keeps nothing on disk (it is a copy of PostgreSQL) and, when full, drops the least recently used keys.
+
+---
+
 ## 🗓 Batch jobs (Spring Batch)
 
 ### Savings yield
@@ -274,6 +352,8 @@ scheduler, every hour ──► which days are still owed? (up to yesterday, at 
                       writer: for each account, lock it and record a YIELD transaction
 ```
 
+- **On the balance at the end of the day:** a deposit made this morning, before the job ran, does not earn for
+  yesterday. A yield paid late counts for the day it refers to, so the next day earns on it.
 - **Fractions of a cent are dropped:** `1000.00` earns `0.16` a day; `10.00` earns nothing.
 - **Never paid twice:** a day is a job parameter, so Spring Batch refuses to run a finished day again; and each account
   accepts one yield per day (checked after the lock and guaranteed by `UNIQUE (account_id, yield_date)`).
@@ -423,10 +503,11 @@ GET /customers/5bfcd89e-d567-409c-a5b1-48bc912d42aa
 ```
 
 ### List notifications of a customer
-Paginated, newest first, with the same `page` and `size` parameters as the other lists. Notifications are created in the
-background, so they may take a few seconds to appear after a transfer.
+Newest first, paged by cursor like the [statement](#account-statement): send the `next_cursor` of the response back
+as `cursor` to get the next page (`size` between 1 and 100, default 20). Notifications are created in the background,
+so they may take a few seconds to appear after a transfer.
 ```http
-GET /customers/5bfcd89e-d567-409c-a5b1-48bc912d42aa/notifications?page=0&size=20
+GET /customers/5bfcd89e-d567-409c-a5b1-48bc912d42aa/notifications?size=20
 ```
 **Response Example** (`200 OK`)
 ```json
@@ -441,16 +522,14 @@ GET /customers/5bfcd89e-d567-409c-a5b1-48bc912d42aa/notifications?page=0&size=20
       "created_at": "2025-09-30 01:07:08"
     }
   ],
-  "page": 0,
   "size": 20,
-  "total_elements": 1,
-  "total_pages": 1
+  "next_cursor": null
 }
 ```
 **Errors**
 | Status | When |
 |---|---|
-| `400` | `page` or `size` out of range or not a number |
+| `400` | `size` out of range or not a number, or a `cursor` that was changed |
 | `404` | The `id` is not the one of the logged-in customer |
 
 ### Create an account
@@ -596,13 +675,22 @@ Idempotency-Key: c7e4b1d9-2f36-4b8a-9a0d-1e5f3c7a8b42
 
 ### Account statement
 Lists the account transactions (deposits, withdrawals, transfer legs and savings yields), newest first, one page at a time.
+The first request has no `cursor`. To get the next page, send the `next_cursor` of the response back as `cursor`;
+it is `null` on the last page.
 ```http
-GET /accounts/1475eb2d-2565-41a5-a289-2f03d2f6e256/transactions?page=0&size=20
+GET /accounts/1475eb2d-2565-41a5-a289-2f03d2f6e256/transactions?size=20
+GET /accounts/1475eb2d-2565-41a5-a289-2f03d2f6e256/transactions?size=20&cursor=MjAyNS0wOS0zMFQwMTowNzowNV8zNzdhODIxMC02OGU2LTRkNmQtYjVmOC1jOTlkZTRhMjAwN2I
 ```
 | Parameter | Default | Rule |
 |---|---|---|
-| `page` | `0` | Zero or greater |
+| `cursor` | none (first page) | The `next_cursor` of the previous page, unchanged |
 | `size` | `20` | Between 1 and 100 |
+
+Why a cursor and not a page number: "page 5000" makes the database read and throw away 100 000 rows, and the total
+needs a count of the whole history on every request. The cursor says "after this transaction", and the database starts
+reading right there, through the index. With one million transactions in an account, page 5000 took 18 ms plus 73 ms
+of counting by page number, and 0.05 ms by cursor. And a transaction made while paging does not make the next page
+repeat a row. The price: there is no total and no jumping to page N, which a statement does not need.
 
 **Response Example** (`200 OK`)
 ```json
@@ -639,16 +727,14 @@ GET /accounts/1475eb2d-2565-41a5-a289-2f03d2f6e256/transactions?page=0&size=20
       "yield_date": null
     }
   ],
-  "page": 0,
   "size": 20,
-  "total_elements": 3,
-  "total_pages": 1
+  "next_cursor": null
 }
 ```
 **Errors**
 | Status | When |
 |---|---|
-| `400` | `page` or `size` out of range or not a number |
+| `400` | `size` out of range or not a number, or a `cursor` that was changed |
 | `404` | Account not found |
 
 ### Find a transaction of an account

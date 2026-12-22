@@ -1,62 +1,123 @@
-# Rigour
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Rigour. Your team fixed it once. Rigour remembers, and warns the next change before it repeats it." width="100%">
+</p>
 
-**Rigour briefs your coding agent before it edits, using your team's own review history.**
+<p align="center">
+  <a href="https://www.npmjs.com/package/@rigour-labs/cli"><img src="https://img.shields.io/npm/v/@rigour-labs/cli?label=npm&color=06b6d4" alt="npm version"></a>
+  <a href="https://github.com/rigour-labs/rigour/actions/workflows/pipeline.yml"><img src="https://img.shields.io/github/actions/workflow/status/rigour-labs/rigour/pipeline.yml?branch=main&label=CI" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/rigour-labs/rigour?color=0f172a" alt="MIT license"></a>
+</p>
 
-<img src="docs/assets/demo.svg" alt="A terminal recording: rigour learn-reviews reads a reviewer's comment on pull request 12 as a candidate, a person promotes it to a lesson, rigour brief shows it for src/jobs/retry.js with its source, the agent edits the file, and rigour review --base origin/main reports nothing to fix." width="100%">
+<p align="center">
+  <a href="#try-it-in-15-seconds">Try it</a> ·
+  <a href="#use-it-on-your-own-code">Your own code</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="docs/README.md">Docs</a>
+</p>
 
-- **Before an edit:** up to three items for the file the agent is about to change: your repository's written rules and lessons from past reviews, each with its source (`AGENTS.md`, `learned in PR #12`). [Briefing](docs/BRIEF.md)
-- **After the merge:** a later fix on the same lines, or a revert, is brought to a person as evidence. The person decides what becomes a lesson; nothing is promoted on its own. [Outcomes](docs/OUTCOMES.md)
-- **In your own database:** team lessons are shared through a PostgreSQL database you run. It holds lessons and decisions, not your code. [Team database](docs/TEAM_DATABASE.md)
+## Why Rigour
+
+Every team has fixed the same bug twice. The first fix happened months ago, and the reason for it is buried in a
+closed pull request. Nobody remembers it, and a coding agent never knew it in the first place.
+
+**Rigour briefs your coding agent before it edits, using your team's own review history.** It reads your fixes,
+your reviews and your team's written rules, and tells you or your agent what matters before the same mistake is
+made again.
+
+<p align="center">
+  <img src="docs/assets/before-after.svg" alt="A real case from Vite. Without Rigour, one call was fixed in June 2026 and two other calls with the same bug were fixed five months later. With Rigour, learning the June fix points at the two other calls, so all three can be fixed together." width="100%">
+</p>
+
+## Try it in 15 seconds
+
+Nothing to set up. You need Node.js 22.13 or later.
+
+```bash
+npx @rigour-labs/cli demo
+```
+
+It runs on a small sample project in a temporary folder and shows the whole loop: an agent briefed before it
+writes, a review that catches a mistake, the fix turned into a lesson, and that lesson catching the same mistake in
+the next change.
+
+<p align="center">
+  <img src="docs/assets/demo.svg" alt="A terminal recording of the Rigour CLI: a reviewer's comment becomes a lesson, the next agent is told the lesson before editing the file, and the review finds nothing left to fix." width="100%">
+</p>
+
+<sub>The recording is the real CLI on a made-up repository. Every command and every line of output is Rigour's own.</sub>
+
+## Use it on your own code
+
+Run these in any Git repository. None of them needs an AI model or an API key.
+
+**1. See what an agent should know before it edits a file**
+
+```bash
+npx @rigour-labs/cli brief "Add retries to the webhook sender" --files src/webhooks/send.ts
+```
+
+You get up to three short notes for those files, each with where it came from: your written rules
+(`AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`), lessons from past reviews, and past fixes on the same code.
+
+**2. Check your branch before you push**
 
 ```bash
 npx @rigour-labs/cli review --base origin/main
 ```
 
-**New in 7.3:** review every pull request in GitHub Actions on your own runners. `rigour setup --github --open-pr` writes the workflows and opens a pull request with them. [Pull requests and CI](docs/CI.md)
+Use your own default branch in place of `origin/main`. Rigour shows what needs fixing and where. It only blocks
+on things it can prove are wrong in your change, such as an import of a package that doesn't exist.
 
-Works with Claude Code, Cursor and Codex: Claude Code is briefed automatically before each file's first edit; Cursor, Codex and other MCP clients get the same briefing from the `rigour_brief` tool. MIT licensed.
-
-<sub>The recording is the real CLI on a made-up repository. Its one review comment is served by a local stand-in for GitHub's API; every command and every line of output is Rigour's own.</sub>
-
-## The story behind it
-
-Say a reviewer catches a retry job that can pick up yesterday’s work again. The fix lands. A month later, someone asks a different coding agent to edit the same job. The reason for that fix is still buried in the old pull request.
-
-With Rigour, the reviewer's comment becomes a candidate lesson, and a maintainer decides to keep it: “Only retry jobs between the start and end of this run.” The next agent to edit that file is told the lesson and the review it came from before it writes. Before anyone pushes, Rigour can also run the repository’s checks on the change. [Follow the retry example from review to the next edit](docs/TEAM_WALKTHROUGH.md).
-
-## Try it on a branch you’re reviewing
-
-With Node.js 22.13 or later, run this in your Git repository.
+**3. Turn a fix into a lesson**
 
 ```bash
-npx @rigour-labs/cli review --base origin/main
+npx @rigour-labs/cli learn <fix-commit>
 ```
 
-Use the branch you plan to merge into in place of `origin/main`. Rigour compares your work with that branch and shows what needs fixing, where to look, and which checks ran. You can try the local checks before setting up any hooks or connecting a model account. [Getting started](docs/QUICK_START.md).
+Point it at a commit that fixed a bug. Rigour turns the fix into a check and points at other code with the same
+mistake. Lessons are advice by default: they never block until you say so.
 
-## What changes in your workflow
+[Full getting-started guide](docs/QUICK_START.md)
 
-| When | What you get |
-| --- | --- |
-| **Starting a task** | Ask for a brief on the files you’ll change. It brings together your repository’s written rules and relevant lessons from earlier reviews, with a source for each. [Briefing](docs/BRIEF.md) |
-| **Before a push** | Catch problems while you still have the change open. For example, Rigour can flag an import that doesn’t exist, then run your configured type check and related tests. The same Git hook works when a person, Claude Code, Cursor, or Codex pushes. [During development](docs/DEVELOPMENT.md) |
-| **Reviewing a pull request** | See findings on the change in GitHub. If a test that used to check a behavior was skipped or its definition disappeared, the review shows the declaration so you can decide whether the change was intentional. [Pull requests and CI](docs/CI.md) |
-| **After review** | Choose which review comments should guide future work. Teams can share approved lessons across clones, and use Studio to see what a particular review recorded. [Team setup](docs/TEAM_SETUP.md) · [Sharing lessons](docs/TEAM_DATABASE.md) |
+## How it works
 
-## Use it with your team
+| When | What Rigour does | Learn more |
+| --- | --- | --- |
+| 📝 **Before an edit** | Gives the agent the few things that matter for the files it is about to change, each with its source. | [Briefing](docs/BRIEF.md) |
+| 🚦 **Before a push** | Reviews the change against the branch it merges into, then runs your type check and related tests. | [Checks](docs/CHECKS.md) |
+| 🔁 **After a fix** | Turns the fix, or a reviewer's comment, into a lesson. A person decides what is kept; nothing is promoted on its own. | [Lessons](docs/LESSONS.md) |
+| 👥 **Across a team** | Shares approved lessons through a database you run. It holds lessons and decisions, never your code. | [Team setup](docs/TEAM_SETUP.md) |
 
-Start on one repository in report-only mode to see what the hooks would flag. Then try a change your team has already reviewed and compare Rigour’s findings with the comments people actually left.
+## Works with your tools
+
+- **Claude Code:** briefed automatically before the first edit to each file.
+- **Cursor and Codex:** get the same brief from Rigour's MCP tool. `rigour setup` registers it for Cursor, and Codex
+  takes [a few lines of config](docs/AGENTS.md#codex).
+- **Everyone else:** git's pre-push hook covers every agent and your own terminal.
 
 ```bash
 npm install -g @rigour-labs/cli
-rigour setup --report-only
-rigour studio
+rigour setup --report-only    # start by only reporting, nothing is blocked
 ```
 
-Studio opens the local review history and settings. When you want numbers across past reviews, `rigour backtest --last 20` replays merged pull requests and reports both the review points Rigour caught and the changes it would have blocked after a person approved them. [How the backtest is scored](docs/BACKTEST.md).
+Report-only mode still refuses a push that adds a real credential, such as an API key.
 
-Rigour is open source under the MIT license. The built-in checks run locally without a model key. You can add a model reviewer using your coding agent’s login or a provider you choose. [Model reviewer and costs](docs/REVIEWER.md) · [Security and network access](docs/SECURITY.md).
+## Private by default
 
-[Documentation](docs/README.md) · [Supported agents](docs/AGENTS.md) · [All checks](docs/CHECKS.md) · [Contributing and building from source](CONTRIBUTING.md) · [Discuss Rigour](https://github.com/rigour-labs/rigour/discussions)
+The built-in checks run on your machine without a model key. If you want a model reviewer, Rigour can use your coding
+agent's login or a provider you choose. [Security and network access](docs/SECURITY.md) ·
+[Model reviewer and costs](docs/REVIEWER.md)
 
-Built by [Ashutosh](https://github.com/erashu212) at [Rigour Labs](https://github.com/rigour-labs).
+## What's new in 7.6
+
+A useful brief on a repository with no review history yet, lessons that advise until you make them block, and
+report-only mode that still refuses a real credential. [Release notes](docs/releases/7.6.0.md)
+
+## Learn more
+
+[Documentation](docs/README.md) · [Supported agents](docs/AGENTS.md) · [All checks](docs/CHECKS.md) ·
+[Team walkthrough](docs/TEAM_WALKTHROUGH.md) · [Contributing](CONTRIBUTING.md) ·
+[Discussions](https://github.com/rigour-labs/rigour/discussions)
+
+Rigour is open source under the [MIT license](LICENSE). Built by [Ashutosh](https://github.com/erashu212) at
+[Rigour Labs](https://github.com/rigour-labs).

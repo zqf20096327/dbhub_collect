@@ -137,5 +137,9 @@ takes a handle off the boards.
   says. That voice was trained on the Blizzard 2013 recordings, which are under a research licence.
 - The idea of the test, the hardware and the patience: [@Petyok](https://github.com/Petyok).
 
-The code is under the MIT license. The files in `assets/` are model output and come with the terms
-of the models named above.
+## License
+
+[MITNC-1.0](LICENSE) covers the original code and documentation. It grants MIT-style
+permissions except to Anthropic and the other parties listed in Section 2.
+Generated files in `assets/` are excluded and remain subject to the terms of the
+models listed above. Three.js retains its MIT license.

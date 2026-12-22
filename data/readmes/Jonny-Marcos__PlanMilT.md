@@ -1,143 +1,129 @@
-# PlanMilT (pt-br)
+# PlanMilT 2.0
 
-**PlanMilT** é uma aplicação web projetada para auxiliar no planejamento de operações militares no nível tático. Esta aplicação foi desenvolvida pelo Capitão de Comunicações Barbosa Oliveira durante o Curso de Aperfeiçoamento de Oficiais da Escola de Aperfeiçoamento de Oficiais, com o objetivo de apoiar o ensino do planejamento de operações militares no nível tático.
+[![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![Leaflet](https://img.shields.io/badge/Leaflet-199900?style=for-the-badge&logo=leaflet&logoColor=white)](https://leafletjs.com/)
+[![Apache](https://img.shields.io/badge/Apache-D22128?style=for-the-badge&logo=apache&logoColor=white)](https://httpd.apache.org/)
 
-## Descrição
+[Português](#português) | [English](#english)
 
-O PlanMilT utiliza a biblioteca **Leaflet** e ferramentas de **Sistema de Informação Geográfica (SIG)** para oferecer funcionalidades interativas, como:
+## Português
 
-- Criação de desenhos no mapa (linhas, polígonos, círculos e marcadores);
-- Importação e exportação de arquivos no formato **KMZ**;
-- Edição de textos diretamente no mapa;
-- Medições de áreas e distâncias;
-- Personalização de camadas e ícones;
-- Ferramentas de busca geoespacial.
+O **PlanMilT** é uma aplicação web para apoiar o planejamento de operações militares no nível tático. Foi desenvolvido pelo Capitão de Comunicações Barbosa Oliveira durante o Curso de Aperfeiçoamento de Oficiais da Escola de Aperfeiçoamento de Oficiais, em 2024, com o objetivo de apoiar o ensino do planejamento tático.
 
-O banco de dados utilizado é um **SQLite3** chamado `bd.db`, que armazena todas as informações de planejamento localmente no servidor, garantindo a segurança da informação por meio de armazenamento offline.
+Com um mapa interativo, é possível desenhar, medir distâncias e áreas, organizar camadas e ícones, editar textos e importar ou exportar arquivos KMZ.
 
-É possível testar a aplicação no endereço: **[aescoladatatica.fun](http://aescoladatatica.fun)**.
+### Destaques da versão 2.0
 
-Você também pode testar a aplicação, com limitações, através do GitHub Pages: **jonny-marcos.github.io/PlanMilT**.
+- 📡 **Predição de enlace e cobertura:** analise enlaces de rádio e visada ótica com dados de elevação.
+- 💾 **Salvamento local:** recupere o último rascunho do mapa e a sequência de tarefas em edição no mesmo navegador.
+- 📴 **Trabalho offline:** prepare pacotes de mapas e elevação enquanto conectado para continuar trabalhando sem internet.
+- 🌤️ **Previsão do tempo:** consulte as condições estimadas e a previsão para o centro do mapa.
+- 🎖️ **Simbologia militar:** crie e personalize ícones, selecione símbolos e desenhe gráficos táticos.
+- 🗺️ **Visualização 3D:** explore o relevo com desenhos e coberturas visíveis no mapa.
+- 📋 **Planejamento por tarefas:** organize sequências para apoiar análises e sugestões de planejamento.
+- 🧰 **Mais ferramentas:** adicione camadas WMS, crie temas georreferenciados e imprima mapas em escala.
 
-## Tecnologias Utilizadas
+### Instalação
 
-A aplicação é construída com as seguintes tecnologias e bibliotecas:
+1. Copie ou clone o repositório completo para um servidor WAMP/LAMP com Apache e PHP 8.3 ou superior.
+2. Habilite as extensões PHP `pdo_sqlite`, `curl` e zlib, o módulo Apache `mod_rewrite` e as diretivas necessárias dos arquivos `.htaccess`.
+3. Permita ao usuário do Apache ler a aplicação e gravar no banco SQLite `bd.db`, em seu diretório e em `SRTM3/`. Não conceda escrita em todo o projeto.
+4. Abra a aplicação pelo endereço configurado e acesse `admin.php` para administrar a instalação. Em uma instalação com a senha inicial `12345678`, altere-a no painel.
 
-- **HTML5**
-- **CSS3**
-- **JavaScript**
-- **Leaflet**
-- **Leaflet Draw**
-- **Leaflet Geocoder**
-- **SweetAlert2**
-- **Chart.js**
-- **Tinymce**
-- **HTML2Canvas**
-- **SQLite3**
+O banco existente é preservado e atualizado por migrações na primeira conexão. **Faça um backup consistente do SQLite antes de atualizar** e mantenha cópias de segurança dos dados necessários. Em instalações em subdiretório que antes usavam os endpoints da raiz, salvar e carregar passam a usar o banco configurado para a própria instalação; dados antigos não são copiados automaticamente. Consulte a [referência detalhada](REFERENCE.md) antes de atualizar.
 
-## Instalação
+O GitHub Pages não é suportado: a aplicação precisa de PHP e SQLite no servidor.
 
-### Pré-requisitos
+### Cuidados importantes
 
-- Servidor web (Apache, Nginx, etc.) com suporte a PHP.
-- Banco de dados SQLite3.
+- O salvamento no navegador não substitui o salvamento no servidor nem backups: dados locais podem ser apagados ou removidos pelo navegador e ficam acessíveis no mesmo perfil.
+- O modo offline requer um primeiro acesso completo e a preparação prévia dos pacotes. O Service Worker requer HTTPS ou `localhost`; algumas funções continuam dependendo da rede.
+- Predições de rádio, visada e meteorologia são estimativas e não substituem validação no terreno ou fontes oficiais.
+- A previsão envia as coordenadas do centro do mapa à [Open-Meteo](https://open-meteo.com/). Mapas, elevação e outros serviços externos também podem receber informações de localização e possuem seus próprios termos e licenças.
+- Proteja o acesso ao servidor e ao perfil do navegador; confirme que o Apache bloqueia o banco e seus arquivos auxiliares via HTTP. Armazenamento local, por si só, não garante confidencialidade.
 
-### Passos de Instalação
+Consulte a [referência detalhada](REFERENCE.md) para configuração, funcionamento, limitações e orientações de segurança.
 
-1. Clone o repositório ou faça o download dos arquivos.
-2. Coloque os arquivos no diretório do servidor web.
-3. Certifique-se de que o arquivo do banco de dados `bd.db` está no diretório configurado.
-4. Configure as permissões do banco de dados para leitura e escrita.
+### Código aberto e licença
 
-### Executando Localmente
+O código-fonte do projeto é aberto. O código próprio do PlanMilT está disponível sob a [licença MIT](LICENSE): pode ser usado, copiado e modificado para criar novos projetos, inclusive comerciais, ou treinar sistemas de IA, mantendo o aviso de direitos autorais e a licença conforme exigido.
 
-1. Inicie o servidor web.
-2. Acesse a aplicação pelo navegador no endereço configurado (ex.: `http://localhost/PlanMilT`).
+Bibliotecas, símbolos, mapas e dados de terceiros têm licenças e termos próprios, que devem ser respeitados separadamente.
 
-## Funcionalidades
+### Créditos
 
-### Interface do Usuário
-- **Desenho:** Adicione polígonos, linhas, círculos e marcadores diretamente no mapa.
-- **Personalização:** Escolha cores, ícones e estilos para os elementos do mapa.
-- **Importação/Exportação:** Suporte para arquivos KMZ.
-- **Edição:** Modifique textos e propriedades dos elementos existentes.
+- [Portal de Simbologia Militar do Exército Brasileiro](https://simbologia.eb.mil.br/), pela simbologia e pelo catálogo adaptados; consulte a [biblioteca PlanMilT Symbols](js/library/planmilt-symbols/README.md).
+- [Leaflet](https://leafletjs.com/) e seus plugins, incluindo Leaflet Draw e ferramentas de busca, medição e impressão.
+- [MilSymbols](https://github.com/spatialillusions/milsymbol) e [@zaes/tactical-graphics](https://github.com/zaes-code/tactical-graphics), usados na simbologia e nos gráficos táticos.
+- [Turf.js](https://turfjs.org/), [Chart.js](https://www.chartjs.org/), [SweetAlert2](https://sweetalert2.github.io/), [TinyMCE](https://www.tiny.cloud/), [Fabric.js](https://fabricjs.com/), [JSZip](https://stuk.github.io/jszip/), [html2canvas](https://html2canvas.hertzen.com/), [jQuery](https://jquery.com/), [Proj4js](https://proj4js.org/) e [Font Awesome](https://fontawesome.com/).
+- Provedores de mapas, elevação e meteorologia, incluindo [OpenStreetMap](https://www.openstreetmap.org/copyright), [OpenTopoMap](https://opentopomap.org/), [EOX](https://cloudless.eox.at/), [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) e [Open-Meteo](https://open-meteo.com/). Consulte as atribuições exibidas e os termos de cada serviço; a opção Sentinel-2 da EOX e a API gratuita da Open-Meteo têm restrições de uso comercial.
 
-### Segurança
-A aplicação foi projetada para operar em servidores locais, garantindo a confidencialidade dos dados armazenados.
+Os avisos de licença acompanham os respectivos componentes distribuídos com o projeto.
 
-## Contribuições
-Contribuições são bem-vindas! Sinta-se à vontade para abrir uma issue ou enviar um pull request no repositório.
+### Contribuições
+
+Contribuições são bem-vindas por meio de issues e pull requests. Consulte as [diretrizes de contribuição](CONTRIBUTING.md) e a [política de segurança](SECURITY.md).
 
 ---
 
-# PlanMilT (en)
+## English
 
-**PlanMilT** is a web application designed to assist in planning military operations at the tactical level. This application was developed by Captain of Communications Barbosa Oliveira (Brazilian Army) during the Officer Improvement Course at the Escola de Aperfeiçoamento de Oficiais (2024), aiming to support the teaching of tactical military operation planning.
+**PlanMilT** is an open-source web application that supports tactical-level military planning. It was developed by Communications Captain Barbosa Oliveira during the Officer Improvement Course at the Escola de Aperfeiçoamento de Oficiais, to support tactical planning education.
 
-## Description
+Its interactive map supports drawings, distance and area measurements, layers and icons, text editing, and KMZ import and export.
 
-PlanMilT leverages the **Leaflet** library and **Geographic Information System (GIS)** tools to offer interactive features such as:
+### Version 2.0 highlights
 
-- Creating map drawings (lines, polygons, circles, and markers);
-- Importing and exporting files in **KMZ** format;
-- Editing text directly on the map;
-- Measuring areas and distances;
-- Layer and icon customization;
-- Geospatial search tools.
+- 📡 **Radio links and coverage:** analyze radio links and optical line of sight using elevation data.
+- 💾 **Local saving:** restore the last map draft and task sequence in the same browser.
+- 📴 **Offline work:** prepare map and elevation packages while online for later use without internet.
+- 🌤️ **Weather forecast:** view estimated conditions and forecasts for the map center.
+- 🎖️ **Military symbology:** create and customize icons, select symbols, and draw tactical graphics.
+- 🗺️ **3D view:** explore terrain with visible map drawings and coverage overlays.
+- 📋 **Task-based planning:** organize sequences to support analysis and planning suggestions.
+- 🧰 **More tools:** add WMS layers, create georeferenced themes, and print maps to scale.
 
-The application uses an **SQLite3** database named `bd.db`, which stores all planning information locally on the server, ensuring information security through offline storage.
+### Installation
 
-You can test the application at: **[aescoladatatica.fun](http://aescoladatatica.fun/PlanMilT/)**.
+1. Copy or clone the complete repository to a WAMP/LAMP server with Apache and PHP 8.3 or later.
+2. Enable the PHP extensions `pdo_sqlite`, `curl`, and zlib, Apache's `mod_rewrite`, and the required `.htaccess` directives.
+3. Allow the Apache user to read the application and write to the SQLite database `bd.db`, its containing directory, and `SRTM3/`. Do not grant write access to the entire project.
+4. Open the configured application address and use `admin.php` to administer the installation. If the initial password is `12345678`, change it in the panel.
 
-You can also test the application, with limitations, through GitHub Pages: **jonny-marcos.github.io/PlanMilT**.
+The existing database is preserved and updated by migrations on the first connection. **Make a consistent SQLite backup before upgrading** and keep backups of necessary data. Subdirectory installations that previously used root endpoints now save and load from the database configured for the installation; existing data is not copied automatically. See the [detailed reference](REFERENCE.md) before upgrading.
 
-## Technologies Used
+GitHub Pages is not supported: the application requires PHP and SQLite on the server.
 
-The application is built with the following technologies and libraries:
+### Important considerations
 
-- **HTML5**
-- **CSS3**
-- **JavaScript**
-- **Leaflet**
-- **Leaflet Draw**
-- **Leaflet Geocoder**
-- **SweetAlert2**
-- **Chart.js**
-- **Tinymce**
-- **HTML2Canvas**
-- **SQLite3**
+- Browser storage is not a substitute for server saving or backups: local data may be cleared or evicted and is accessible to users of the same browser profile.
+- Offline mode requires a complete initial visit and packages prepared in advance. The Service Worker requires HTTPS or `localhost`; some features still require a network connection.
+- Radio, line-of-sight, and weather predictions are estimates and do not replace field validation or official sources.
+- Weather requests send the map center coordinates to [Open-Meteo](https://open-meteo.com/). Maps, elevation, and other external services may also receive location information and have their own terms and licenses.
+- Protect access to the server and browser profile; verify Apache blocks HTTP access to the database and its auxiliary files. Local storage alone does not guarantee confidentiality.
 
-## Installation
+See the [detailed reference](REFERENCE.md) for configuration, operation, limitations, and security guidance.
 
-### Prerequisites
+### Open source and license
 
-- A web server (Apache, Nginx, etc.) with PHP support.
-- SQLite3 database.
+The project source code is open. PlanMilT's own code is available under the [MIT license](LICENSE): it may be used, copied, and modified to create new projects, including commercial projects, or to train AI systems, provided the copyright and license notices are retained as required.
 
-### Installation Steps
+Third-party libraries, symbols, maps, and data have their own licenses and terms, which must be respected separately.
 
-1. Clone the repository or download the files.
-2. Place the files in the web server directory.
-3. Ensure the `bd.db` database file is in the configured directory.
-4. Set the database permissions for read and write access.
+### Credits
 
-### Running Locally
+- The [Brazilian Army Military Symbology Portal](https://simbologia.eb.mil.br/) for the adapted symbols and catalog; see the [PlanMilT Symbols library](js/library/planmilt-symbols/README.md).
+- [Leaflet](https://leafletjs.com/) and its plugins, including Leaflet Draw and search, measurement, and printing tools.
+- [MilSymbols](https://github.com/spatialillusions/milsymbol) and [@zaes/tactical-graphics](https://github.com/zaes-code/tactical-graphics), used for symbology and tactical graphics.
+- [Turf.js](https://turfjs.org/), [Chart.js](https://www.chartjs.org/), [SweetAlert2](https://sweetalert2.github.io/), [TinyMCE](https://www.tiny.cloud/), [Fabric.js](https://fabricjs.com/), [JSZip](https://stuk.github.io/jszip/), [html2canvas](https://html2canvas.hertzen.com/), [jQuery](https://jquery.com/), [Proj4js](https://proj4js.org/), and [Font Awesome](https://fontawesome.com/).
+- Map, elevation, and weather providers, including [OpenStreetMap](https://www.openstreetmap.org/copyright), [OpenTopoMap](https://opentopomap.org/), [EOX](https://cloudless.eox.at/), [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), and [Open-Meteo](https://open-meteo.com/). Check the displayed attributions and each service's terms; EOX's Sentinel-2 option and the free Open-Meteo API have commercial-use restrictions.
 
-1. Start the web server.
-2. Access the application through a browser at the configured address (e.g., `http://localhost/PlanMilT`).
+License notices are provided with the respective components distributed with the project.
 
-## Features
+### Contributions
 
-### User Interface
-- **Drawing:** Add polygons, lines, circles, and markers directly to the map.
-- **Customization:** Choose colors, icons, and styles for map elements.
-- **Import/Export:** Support for KMZ files.
-- **Editing:** Modify text and properties of existing elements.
+Contributions through issues and pull requests are welcome. See the [contribution guidelines](CONTRIBUTING.md) and [security policy](SECURITY.md).
 
-### Security
-The application is designed to operate on local servers, ensuring the confidentiality of stored data.
-
-## Contributions
-Contributions are welcome! Feel free to open an issue or submit a pull request on the repository.
-
-© 2024-2026 - João Marcos Barbosa Oliveira
+© 2024–2026 João Marcos Barbosa Oliveira
