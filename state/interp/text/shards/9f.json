@@ -4077,5 +4077,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c0a77429cdf5": {
+  "identity": {
+   "one_liner": "面向 Omi CV1 可穿戴硬件的自托管本地语音记忆系统",
+   "review": "Citta 是配合 Omi CV1 项链硬件使用的自托管记忆系统：Kotlin 实现 BLE GATT 与 SD 环形缓冲区接管，安卓伴侣 App 中转音频，后端网关本地完成 VAD、说话人过滤、多语言 ASR 与翻译，并将提取的待办事项锚定到原话引用，存入 SQLite FTS5 + sqlite-vec 混合检索。CPU 本地 LLM 提取需至少 6GB 内存，SD 回传速率受 BLE MTU 限制约 18-25KB/s。",
+   "highlights": [
+    "三层接管链路：Omi CV1 16kHz Opus 流式传输与 SD NAND 离线缓存回传，支持去重与服务端确认读指针",
+    "本地语音管线：Silero VAD、CAM++ 说话人门控、Parakeet/faster-whisper 等多模型 ASR 与 IndicTrans2 离线翻译",
+    "嵌入式混合检索：SQLite FTS5（含德语变音折叠）+ sqlite-vec 四路 RRF，另可选 Qdrant、Hindsight 后端及受限 /mcp 访问"
+   ],
+   "use_cases": [
+    "使用 Omi CV1 项链记录对话并生成引用原文的行动项",
+    "希望在本地完成语音识别与记忆检索、不依赖云端服务的部署场景",
+    "通过 Tailscale 或 LAN 在安卓设备上按时间线与说话人档案回溯记忆内容"
+   ]
+  },
+  "sha": "c0a77429cdf5",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "99ac345b574f": {
+  "identity": {
+   "one_liner": "自托管 AI 机器人平台，将提供商 CLI 运行于隔离 Docker 环境",
+   "review": "OwnBot 是一个自托管的 Web 应用，用于托管多个 AI 机器人：每个机器人可配置指令和运行时，支持三种运行方式——提供商 CLI（在隔离 Docker 环境中运行）、外部 AG-UI 智能体端点和模型 API。数据（对话、记忆、审计）存储于 Postgres。面向需要自托管并管理成员访问的团队，当前处于 Alpha 阶段。",
+   "highlights": [
+    "支持三种机器人运行方式：提供商 CLI、外部 AG-UI 智能体、模型 API，工具调用经过 govern() 策略与审计",
+    "提供 Docker 沙箱计算机（浏览器/shell/桌面），带出口代理与网络隔离，支持人工接管控制",
+    "包含记忆、技能修订固定、群组协作、定时任务、审批规则、MCP/Composio 集成与 Slack/Teams 接入"
+   ],
+   "use_cases": [
+    "团队自托管多机器人平台，按成员/角色分配机器人访问权限",
+    "让编码智能体（如 Claude Code、Codex CLI）在隔离 Docker 沙箱中运行并接受人工审批",
+    "通过 cron 或事件触发器定时执行机器人任务，结果回传 Slack/Teams"
+   ]
+  },
+  "sha": "99ac345b574f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "44acac484685": {
+  "identity": {
+   "one_liner": "基于 Electron 的开发者工具箱，集成终端、数据库、API 客户端与消息队列四类模块。",
+   "review": "YoLen 是一个 Electron 桌面应用，将 SSH 终端、15 类数据库客户端、API 调试与消息队列收发整合为多模块界面。面向需要多客户端的开发与运维场景。关键机制：模块级懒加载使主 bundle 约 155KB；DB/MQ 驱动不随安装包分发，首次使用时经 sha512 校验从 npm 下载，可切换国内镜像；支持终端日志提取 traceID 复现 API 请求、日志 ID 预填 SQL 控制台两条跨模块链路。",
+   "highlights": [
+    "终端模块提供 SSH 交互终端、SFTP 文件管理与 -L/-R/-D 端口转发，支持跳板机与断线自动重连",
+    "数据库模块覆盖 MySQL、PostgreSQL、Oracle、达梦 DM8 等 15 种类型，支持经 SSH 隧道连接及 CSV/SQL/JSON 导出",
+    "API 客户端支持 HTTP/WebSocket/SSE/Socket.IO/GraphQL，提供前置后置沙箱脚本与 OpenAPI 导入；消息队列覆盖 RabbitMQ、Kafka、ActiveMQ、RocketMQ"
+   ],
+   "use_cases": [
+    "需要 SSH 管理服务器并连内网数据库的场景，可经 SSH 隧道连接数据库并复用同一主机连接",
+    "排查线上问题时，从终端日志提取 traceID 复现 API 请求，或将日志中的 ID 带入 SQL 控制台查询",
+    "使用国产数据库（达梦 DM8、TiDB、OceanBase）或时序库（InfluxDB）、消息队列收发调试的开发环境"
+   ]
+  },
+  "sha": "44acac484685",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3823,5 +3823,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0212f0ec88c9": {
+  "identity": {
+   "one_liner": "通过 HTTPS 远程 MCP 与 OAuth 2.1 将云端 AI 网页客户端桥接到本地仓库的工具",
+   "review": "GemBridge 是一个 Python 3.11+ 的 MIT 开源工具，让 Gemini Web、Claude Web 等云端 AI 客户端读取、编辑和测试本地仓库，并与本地编码代理协作。通过 `uvx gembridge up` 启动，提供 `/mcp` 与只读 `/mcp/ro` 端点、OAuth 2.1 配对码授权、仅限回环地址的控制台 UI 及三种权限配置。运行需要自备 HTTPS 端点（如 cloudflared 或 Tailscale Funnel），官方声明独立于 Google、Anthropic、Meta 等提供商。",
+   "highlights": [
+    "提供原生远程 MCP 端点 `/mcp` 与只读 `/mcp/ro`，支持 Streamable HTTP、OAuth 2.1、PKCE 与 2 分钟一次性配对码",
+    "内置三档权限配置（power/standard/readonly），支持运行中热切换、变更前快照、一键 diff 回滚与 32 模式密钥脱敏",
+    "统一 MCP Hub 可聚合本地 stdio 服务器与远程 HTTP MCP，并提供无文件夹的纯路由模式；运行依赖 starlette 和 uvicorn 两个核心包"
+   ],
+   "use_cases": [
+    "在 Gemini/Claude Web 等云端客户端中检查本地未提交的 git diff、运行本地测试或构建命令",
+    "通过共享协作板（collab_board）在云端 Web AI 与 Claude Code、Codex、Cursor 等本地编码代理之间交接任务",
+    "将多台机器的本地与远程 MCP 服务器聚合到单一端点，或以 `--hub-only` 模式作为纯 MCP 路由器运行"
+   ]
+  },
+  "sha": "0212f0ec88c9",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "afe9f82979a0": {
+  "identity": {
+   "one_liner": "纯 Go 实现的 Apple Music 下载工具，支持 ALAC、Dolby Atmos 与多种运行形态",
+   "review": "AMDL 是一个用 Go 编写的 Apple Music 下载工具，可将歌曲、专辑、播放列表、音乐视频等下载到本地磁盘，最高支持 24-bit/192 kHz ALAC、Dolby Atmos 及 4K HLS 音乐视频。同一引擎提供桌面应用、Web 控制台、CLI/TUI 和 REST/MCP 四种使用方式。使用需有效的 Apple Music 订阅，支持 Apple ID + 2FA 登录。提供 Docker、Cloudflare Workers 等部署方式。",
+   "highlights": [
+    "支持下载最高 24-bit/192 kHz 的 ALAC 音频、Dolby Atmos（ec3/ac3）及可选的纯 Go 无损 ALAC 转 FLAC",
+    "同一 Go 引擎提供桌面应用、WebAssembly 网页控制台、CLI/TUI 与 REST/SSE API 及 4 个 MCP 工具",
+    "提供内置 10 种 webhook 预设（Plex、Jellyfin、Navidrome 等）、库自动同步与自定义 exec 钩子"
+   ],
+   "use_cases": [
+    "自托管到 NAS 或服务器，通过 Docker Compose 运行并将下载文件写入本地目录",
+    "通过 CLI 与 webhook 集成，实现音乐库下载后自动通知媒体服务器",
+    "在浏览器中通过 Cloudflare Workers 部署的 WebAssembly 版本进行个人使用"
+   ]
+  },
+  "sha": "afe9f82979a0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6c67d5598c52": {
+  "identity": {
+   "one_liner": "本地优先的 SNOMED CT 工具链：RF2 转 NDJSON 并构建本地可查询数据库与 FHIR 服务。",
+   "review": "sct 是一个用 Rust 编写的命令行工具，将 SNOMED CT 的 RF2 发布文件一次性连接转换为规范 NDJSON 工件，再派生 SQLite（含 FTS5）、Parquet、Markdown、Arrow 向量等多种格式，供 jq、ripgrep、duckdb 等本地工具或 LLM 直接查询，无需远程术语服务器。面向医疗数据工作者与 UK/AU 版本用户，支持 TRUD 下载、ECL 表达式、codelist 构建、MCP 服务及 FHIR R4 术语服务。核心 NDJSON 为主概念流，非概念 RF2 行需通过 --refsets all 才保留；语义搜索依赖 Ollama 且标注为实验性。",
+   "highlights": [
+    "将 RF2 Snapshot 转换为规范 NDJSON 工件，并派生 SQLite/FTS5、Parquet、Markdown、Arrow IPC 等格式",
+    "提供 FHIR R4 术语服务（$lookup/$validate-code/$subsumes/$expand，支持 ECL）、MCP 服务器、TUI/GUI 及 fuzzy/lexical/semantic 搜索",
+    "支持 NHS TRUD API 下载、CTV3/Read v2 映射导入、codelist 构建与 Docker Compose 部署"
+   ],
+   "use_cases": [
+    "在本地离线查询和检索 SNOMED CT 概念，替代远程术语服务器调用",
+    "为 UK/AU 医疗数据项目构建 codelist 并处理 CTV3/Read v2 历史映射",
+    "为 LLM/代理提供本地术语访问（MCP、向量嵌入、搜索接口）"
+   ]
+  },
+  "sha": "6c67d5598c52",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "880e417ed741": {
+  "identity": {
+   "one_liner": "基于纯 JDBC 与 fluent-sql-4j DSL 的 Spring Boot 仓储模式库",
+   "review": "fluent-repo-4j 是一个面向 Spring Boot 应用的仓储模式（Repository Pattern）库，不依赖 ORM，直接基于 JDBC 并使用 fluent-sql-4j DSL 编写类型安全的声明式查询。它通过 @EnableFluentRepositories 扫描接口并自动生成 Bean，支持从方法名推导查询、@Transactional 事务绑定、多数据源分组，实体用 Jakarta Persistence 注解映射。兼容 Spring Boot 3.x/4.x 与 Java 21+，采用 Apache 2.0 许可发布于 Maven Central。",
+   "highlights": [
+    "通过方法名推导动态查询（findBy…、countBy…、existsBy…、deleteBy…），支持分页与排序",
+    "SQL 异常自动翻译为 Spring 的 DataAccessException 体系，连接自动绑定 Spring 事务",
+    "支持多数据源仓储分组及读写分离式函数式仓储（ReadResult/WriteResult）"
+   ],
+   "use_cases": [
+    "希望以纯 JDBC 编写类型安全 SQL、避免 ORM 复杂度的 Spring Boot 项目",
+    "需要多数据源配置或 Spring Data 风格方法名查询的场景",
+    "需要函数式仓储接口（显式 Found/NotFound/Success/Error 状态）的应用"
+   ]
+  },
+  "sha": "880e417ed741",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "acd03fc97c7a": {
+  "identity": {
+   "one_liner": "假期岗位保护系统：AI 访谈构建角色地图，规则引擎校验代理方案",
+   "review": "Shetu 是一个面向计划休假（设计目标为产假，适用于两周以上休假）的岗位交接管理 Web 应用。它通过孟加拉语/英语/孟式英语的 AI 访谈梳理员工职责，生成带证据的角色地图；由 AI 提议代理方案、确定性规则引擎校验、经理审批；休假结束时进行返岗核对。技术栈为 FastAPI、Next.js、PostgreSQL，系统不记录休假原因。README 截止 L153 未列出安装步骤。",
+   "highlights": [
+    "AI 访谈支持孟加拉语、英语和 Banglish，每条职责附证据（原文引用、职位描述或待确认建议），员工确认后才生效",
+    "规则引擎 R1–R6 为纯 Python 函数并带单元测试，覆盖引用校验、员工确认、全覆盖、容量上限、休假期间不派工、临时指派限期结束",
+    "AI 后端可插拔，支持 Groq、Gemini、Claude、OpenRouter 或本地模型，并提供录制回复的回放模式；基于角色权限且服务端逐请求校验"
+   ],
+   "use_cases": [
+    "产假等长期休假前梳理未成文的岗位职责并生成逐日代理计划",
+    "代理同事通过免账号签名链接查看自身职责、以引用源方式提问交接、一句话上报职责变更",
+    "HR 侧留存提案、审批与决策的审计日志，以及年度强制休假覆盖情况统计"
+   ]
+  },
+  "sha": "acd03fc97c7a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

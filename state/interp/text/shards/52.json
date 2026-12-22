@@ -4381,5 +4381,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c48c54105cd8": {
+  "identity": {
+   "one_liner": "面向云存储的多数据库归档与恢复工具，支持压缩与加密备份",
+   "review": "WAL-G 是用于 PostgreSQL、MySQL/MariaDB、MS SQL Server（MongoDB、Redis 为 beta）的归档恢复工具，为 WAL-E 的后继项目。使用 Go 编写，通过 LZ4/LZMA/ZSTD/Brotli 压缩备份并上传至云存储（如 S3、Azure）。支持环境变量或 viper 兼容配置文件（JSON/YAML 等）、libsodium/PGP/KMS 加密、statsd 监控、pprof 分析与网络限速，提供 backup-list、delete 等命令。",
+   "highlights": [
+    "支持 lz4、lzma、zstd、brotli 或不压缩等多种压缩方式，可通过环境变量或 JSON/YAML/envfile 配置文件配置",
+    "支持 libsodium、OpenPGP 及 Yandex Cloud KMS 信封密钥加密，并可向 statsd 发布指标",
+    "提供 backup-list、delete（默认 dry-run，需 --confirm 执行）等命令，支持 bash/zsh 自动补全与网络速率限制"
+   ],
+   "use_cases": [
+    "需要将 PostgreSQL、MySQL/MariaDB、MS SQL Server 等数据库的备份与 WAL 归档到 S3、Azure 等云存储的场景",
+    "需要对备份进行压缩及 libsodium/PGP/KMS 加密的运维流程",
+    "需要通过 statsd 监控备份任务、并按 retain/before 等模式管理备份保留策略的场景"
+   ]
+  },
+  "sha": "c48c54105cd8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7abecb6f850": {
+  "identity": {
+   "one_liner": "基于事件溯源引擎的 Rust 原生编码代理框架，含 CLI、TUI、桌面端与多代理 /swarm",
+   "review": "fcode 是用 Rust 编写的编码代理框架，将 CLI、Ratatui TUI、Tauri v2 桌面应用、ACP 编辑器客户端和 MCP 服务统一挂载在单个 daemon 维护的 append-only SQLite 日志之上。文件写入使用 LINE#HASH 锚点并在变更前自动生成检查点，内置编排器与 git worktree 工作节点组成的 /swarm 协调。安装支持 curl 脚本、brew、scoop 和 cargo，许可证为 AGPL-3.0-or-later。README 中的性能与对比数据为项目自身记录。",
+   "highlights": [
+    "提供 CLI、Ratatui TUI 和 Tauri v2 桌面端三种界面，共享同一事件溯源 SQLite 日志引擎",
+    "支持 MCP、ACP 协议，提供 6 个零凭据内置 MCP 预设及远程 Streamable HTTP/SSE 服务器接入",
+    "内置 /swarm 多代理协调，包含编排器、规划器、跨家族 critic 与 git worktree 工作节点，带逻辑文件锁和 critic 否决机制"
+   ],
+   "use_cases": [
+    "在终端或桌面环境中运行基于 LLM 的编码代理",
+    "通过 /connect 目录接入 OpenAI、Anthropic、Gemini、Ollama 等 330 个提供商或本地模型服务",
+    "需要多代理分工协作并配合 git worktree 执行代码修改任务的场景"
+   ]
+  },
+  "sha": "b7abecb6f850",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "89b4c27c08f0": {
+  "identity": {
+   "one_liner": "基于 SQLite 持久记忆层的编码代理证据检索框架",
+   "review": "unified-brain 是 DevLoops 开源的面向 System One 编码代理的持久化记忆框架，用本地 SQLite 中间层存放可更新的项目上下文，检索、过滤与判定由决策模型（开源权重 pplx-decider 或专有的 Jev）完成，写作阶段可用任意 LLM。代理通过 MCP 在 Cursor、OpenCode、Claude Code 等环境中运行。仓库 evals/ 目录含 xz 与 open62541 库的评测数据；2026-11 起也支持 Markdown 文档问答。",
+   "highlights": [
+    "提供本地 SQLite 持久记忆层，信息不依赖会话内存，git diff 与 commit 可被吸收进记忆层",
+    "将检索拆分为大量是非判断调用，写作阶段可用任意 LLM，判定由独立决策模型执行",
+    "通过 MCP 接入 Cursor、OpenCode、Claude Code 等工具，评测覆盖 xz、open62541 代码库与 GitHub 文档 Markdown"
+   ],
+   "use_cases": [
+    "在大型代码库中做低成本、快速的证据检索与代码级问答",
+    "接入现有 MCP 兼容编码工具作为感知层使用",
+    "面向 Markdown 文档库（如帮助中心）的独立于会话的问答"
+   ]
+  },
+  "sha": "89b4c27c08f0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

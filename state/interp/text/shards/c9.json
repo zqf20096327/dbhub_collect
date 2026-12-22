@@ -3616,5 +3616,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9bbb8276cd61": {
+  "identity": {
+   "one_liner": "LLM 应用开源可观测性平台，提供追踪、成本、预算守卫与隐私脱敏",
+   "review": "Pulse 是一个面向 LLM 应用的可观测性系统，应用通过 Python、TypeScript 或 .NET SDK 上报 span，记录每次模型调用的输入、输出、成本、延迟与失败位置。数据先在进程内脱敏再上传，平台基于 ASP.NET Core、PostgreSQL、Redis、OpenTelemetry 构建，前端为 Next.js 键盘优先仪表盘，提供 Heartbeat、Replay、Budget Guard、审计链等功能。MIT 许可，提供在线演示。",
+   "highlights": [
+    "SDK 在数据离开进程前将邮箱、电话、卡号、IBAN、API 密钥、JWT 替换为一致的占位符，仅向平台上报掩码计数",
+    "Budget Guard 支持日/月预算，达到阈值后可告警、切换到配对的低价模型或抛出 BudgetExceeded 阻断调用，Pulse 不可用时调用照常执行",
+    "审计日志以 SHA-256 哈希链存储成员、项目、密钥变更与 Replay 记录，数据库拒绝编辑或删除条目，并提供整链校验"
+   ],
+   "use_cases": [
+    "监控产品内 LLM 调用的成本、延迟、错误率与模型/Agent 步骤瀑布",
+    "在发送前掩码个人敏感数据并按小时、span 统计掩码量",
+    "按预算策略自动降级或拦截模型调用，并配置错误率、p95 延迟、成本的 webhook 告警"
+   ]
+  },
+  "sha": "9bbb8276cd61",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

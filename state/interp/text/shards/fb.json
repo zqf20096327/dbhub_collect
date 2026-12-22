@@ -3952,5 +3952,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cd3fe6a57f45": {
+  "identity": {
+   "one_liner": "在 VS Code 内浏览 MySQL/PostgreSQL/SQLite 并执行 SQL 的扩展",
+   "review": "DB Navigator 是一个 VS Code 扩展，用于在编辑器侧边栏连接并浏览 MySQL/MariaDB、PostgreSQL 和本地 SQLite 数据库，提供表结构查看、分页数据预览、CSV/JSON 导出和 SQL 查询执行。它面向需要在 VS Code 中直接操作数据库的开发者。密码存于 SecretStorage，表预览目前为只读，不支持单元格内编辑。",
+   "highlights": [
+    "支持 MySQL/MariaDB、PostgreSQL 和 SQLite（基于 sql.js，无需本地二进制编译）",
+    "提供表结构检查：列、组合索引、外键引用及可复制的 CREATE TABLE DDL",
+    "SQL 查询运行器支持快捷键执行、执行时间与影响行数显示、历史记录及选中 SQL 片段运行"
+   ],
+   "use_cases": [
+    "在 VS Code 中浏览数据库/模式、表和列（含主键、唯一键、类型、可空性标记）",
+    "分页预览表数据（每页 25–250 行）并一键导出 CSV 或 JSON",
+    "在 .sql 文件中直接运行选中的 SQL 语句，复用历史查询"
+   ]
+  },
+  "sha": "cd3fe6a57f45",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4acc8cd6ed26": {
+  "identity": {
+   "one_liner": "读取 PostgreSQL 模式并生成保持引用完整性的语义化合成测试数据的填充工具",
+   "review": "SynthDB 是一个用 Rust 编写的数据库填充（seeding）工具，通过 cargo install 安装后，运行 synthdb clone 命令连接目标 PostgreSQL 数据库，读取现有表结构并生成 INSERT 种子 SQL 文件，再经 psql 应用。它根据列名语义生成对应领域的数据（金融、地理、网络地址等），按外键依赖拓扑排序插入，支持 NUMERIC/VARCHAR 精度、UNIQUE、CHECK 约束及 NULL 处理。目前仅支持 PostgreSQL，MySQL/SQLite 在路线图中未完成。",
+   "highlights": [
+    "读取 PostgreSQL 现有模式，按列名语义生成金融、地理、科技、个人身份等多领域的合成数据",
+    "分析外键依赖并以拓扑排序顺序插入，生成的数据遵守 NUMERIC、VARCHAR 长度、UNIQUE、CHECK 约束和枚举类型",
+    "通过 cargo install synthdb 安装，使用 synthdb clone 命令生成 seed.sql，支持 --schema 指定非 public 模式"
+   ],
+   "use_cases": [
+    "为含外键关联的 PostgreSQL 开发/预发布环境批量生成测试数据",
+    "在表结构已存在但无数据时生成演示或联调用种子数据",
+    "需要列值之间语义一致（如姓名与邮箱、公司与网址对应）的测试数据场景"
+   ]
+  },
+  "sha": "4acc8cd6ed26",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

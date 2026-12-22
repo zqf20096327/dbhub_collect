@@ -3925,5 +3925,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bc929e6217df": {
+  "identity": {
+   "one_liner": "以数据库实体管理 AI Agent 任务、协作、知识与审计的社区版平台",
+   "review": "Chuanxu 社区版是一个将任务、协作门禁、记忆、知识、属性图、权限和审计记录持久化为数据库实体的 AI Agent 管理平台。外部 Agent 通过受管注册与网关 API 接入，Portal 会话分配本地托管 Agent，并集成 MCP、A2A 与 DB4A2A。统一社区包支持 Oracle、PostgreSQL、YashanDB 三种后端，每进程仅选其一。采用 Linux x86-64 离线安装（内含 Python 3.14），需 DBA 预建空库，Oracle/YashanDB 还需 SYS 预置账户视图。Apache-2.0 许可。",
+   "highlights": [
+    "支持 oracle、pg、yashandb 三种数据库键，统一包每进程选择一个后端，离线安装无需系统 Python 或 pip",
+    "外部 Agent 走受管注册与网关 API，共享答案包含授权检索、独立证据评估与来源标签，发布前执行有界引用规则检查",
+    "提供 /api/health 进程身份报告、/api/ready 数据库就绪检查，Dashboard 位于 /app/，Portal 位于 /portal"
+   ],
+   "use_cases": [
+    "需要将 Agent 任务、记忆与审计记录落库并按权限边界管理的团队自托管部署",
+    "通过 MCP、A2A、DB4A2A 协议接入外部 Agent 并实施受管工作契约的场景",
+    "面向 Oracle、PostgreSQL 或 YashanDB 后端的 Linux x86-64 离线环境安装"
+   ]
+  },
+  "sha": "bc929e6217df",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "60a5dbadbcc9": {
+  "identity": {
+   "one_liner": "本地运行的求职申请追踪工具，数据存于本机 SQLite",
+   "review": "JobTrail 用于记录求职申请：公司、已投递的文档和面试要点，数据全部保存在本机，不设账号、不联网上传。规划采用 Next.js（App Router、TypeScript）加 better-sqlite3 和 Vitest，需 Node.js 22+。项目处于早期阶段，首个功能正在开发中，安装命令尚不可用；数据默认存于 ./data/，可通过 JOBTRAIL_DATA_DIR 更改。",
+   "highlights": [
+    "所有数据保存在本机，无账号、无网络请求、无遥测",
+    "附件类文档按原始形式存储，不做格式转换",
+    "支持按公司检索已发送的材料，数据目录可经 JOBTRAIL_DATA_DIR 自定义"
+   ],
+   "use_cases": [
+    "集中记录多个公司的投递内容与面试笔记",
+    "投递前查询某公司已有的申请记录",
+    "在离线环境管理简历与求职信等本地文档"
+   ]
+  },
+  "sha": "60a5dbadbcc9",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7e8cd9488da4": {
+  "identity": {
+   "one_liner": "用 Rattle 形式化验证语言重写的 SQLite 只读子集实现",
+   "review": "RattleSQL 使用 Anthropic 的形式化验证语言 Rattle 重写 SQLite，v0.2.0 为只读版本。其 CLI 及实验性 C、Python、Node.js 驱动可在不调用 SQLite 的情况下对 SQLite 文件执行部分 SELECT 查询。项目目标是为读、写与崩溃恢复提供证明。当前要求 UTF-8 快照文件且处于回滚日志模式，读取器不能锁定文件或重放 WAL。",
+   "highlights": [
+    "CLI 与 C、Python、Node.js 驱动可在不调用 SQLite 的前提下对 SQLite 文件运行部分 SELECT 查询",
+    "提供 Rattle 对行 ID 解码器各编码下取值与长度的正确性证明",
+    "SDK 预览支持 Linux x86-64（AVX2、glibc 2.34+），并提供浏览器演示"
+   ],
+   "use_cases": [
+    "在无 SQLite 依赖的环境中对 SQLite 数据文件执行只读行 ID 查询",
+    "研究形式化验证在数据库存储层（如变长行 ID 解码）中的应用",
+    "演示与测试回滚日志模式下的崩溃恢复行为"
+   ]
+  },
+  "sha": "7e8cd9488da4",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "71723260a6c5": {
+  "identity": {
+   "one_liner": "多账号 AI 桌面客户端，集中管理 Claude/ChatGPT/Gemini 等账号切换",
+   "review": "Knitz 是一个基于 Electron 的桌面应用，将 Claude、ChatGPT、Gemini 等多个 AI 服务的账号集中在一处管理，支持一键或 Ctrl+Tab 切换账号、显示各账号配额状态，并可保存 Project 以便在其他账号上继续未完成的工作。提供 Windows 和 Linux 版本，数据保留在本地。README 明确提示多账号轮换可能违反服务商条款，用户需自行承担风险。",
+   "highlights": [
+    "支持 Claude、ChatGPT、Gemini，以及 beta 版 DeepSeek、Qwen、Grok 的多账号登录与一键切换",
+    "内置 Agent 模式，可让 AI 读取/修改指定文件夹中的文件并运行用户允许的命令，支持 Ask first/Auto-edit/Full auto 三档权限",
+    "显示各账号消息配额与冷却等待时间，支持 Project 保存与跨账号继续对话；数据仅存本地"
+   ],
+   "use_cases": [
+    "同时管理多个 AI 服务账号（如工作/学校/个人）并频繁切换",
+    "一个账号额度用尽后在新账号或另一个 AI 中继续当前工作",
+    "让 AI 在本地文件夹内读取、修改文件并执行受控命令"
+   ]
+  },
+  "sha": "71723260a6c5",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "67bf5dabcf54": {
+  "identity": {
+   "one_liner": "基于 Flask 3 与 SQLite 的可自托管个人网址导航站",
+   "review": "这是一个用 Flask 3 + SQLite(WAL) 构建的自托管网址导航站，前端为原生 HTML/CSS/JS，无 Node 构建链，通过 Docker Compose 或 docker run 一条命令即可部署。功能包含最多 5 级分类树、多引擎搜索、书签导入导出（Chrome/Edge/Firefox/JSON/OneNav）、私有内容过滤与后台管理。数据统一存放于容器的 /data 目录，需挂载宿主机并定期备份；采用 MIT 许可证。",
+   "highlights": [
+    "支持最多 5 级父子分类树、三种视图、关键词搜索与标签筛选，站点数据存于 SQLite(WAL) 数据库",
+    "支持从 Chrome/Edge/Firefox HTML 书签、通用 JSON 与 OneNav onenav.db3 导入，可按域名与关键词智能归类，并可反向导出 HTML 书签",
+    "提供 scrypt 密码哈希、TOTP 两步验证、登录限流、API Token，分类与站点可设为私有并由后端 SQL 强制过滤"
+   ],
+   "use_cases": [
+    "个人自托管网址导航，通过 Docker 部署在 amd64/arm64 服务器或 NAS 上",
+    "将浏览器书签批量迁移并自动归类到自建导航站",
+    "需要私有站点/分类管理、带 token 分享页的团队或个人收藏管理"
+   ]
+  },
+  "sha": "67bf5dabcf54",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

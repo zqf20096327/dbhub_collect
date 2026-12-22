@@ -4321,5 +4321,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f602096885f2": {
+  "identity": {
+   "one_liner": "Go 编写的 Linux 服务器运维管理面板，以单二进制文件分发",
+   "review": "AcePanel 是一个用 Go 编写、以单个二进制文件分发的一体化服务器管理面板，README 提供在线演示账号及一键安装脚本。结合主题标签，其涉及 Nginx/OpenResty、MySQL、PHP、FTP、fail2ban、frp、Gitea 等组件管理。安装要求为主流 Linux 发行版的干净安装环境，支持 amd64 与 arm64 架构。",
+   "highlights": [
+    "用 Go 编写，以单个二进制文件形式分发",
+    "提供一键安装脚本，支持 amd64 和 arm64 架构",
+    "提供在线演示环境（用户名 demo，密码 demo123456）"
+   ],
+   "use_cases": [
+    "在 Linux 服务器上集中管理 LNMP 相关组件（Nginx、MySQL、PHP 等）",
+    "管理服务器配套工具，如 FTP、fail2ban、frp、Gitea",
+    "在amd64/arm64 架构的主流 Linux 发行版上部署 Web 运维面板"
+   ]
+  },
+  "sha": "f602096885f2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3240397e8cb9": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 索引和 [[wikilinks]] 图的 MCP 记忆服务器",
+   "review": "该项目是一个 MCP 服务器，把用户已有的 markdown 笔记（如 Obsidian 库）建立本地索引：向量搜索找到入口笔记，再沿笔记中已写的 [[wikilinks]] 链接跳转实现联想检索。面向在 Claude Code、Cursor、Codex 等客户端中希望复用自己笔记的 AI 助手用户。通过 pip 或 uvx 安装（建议 Python 3.12），首次运行下载约 1.1 GB 模型，无需 API key；`sgm-ask --ab` 可并排对比直接搜索与链接检索结果。",
+   "highlights": [
+    "读取用户已有的 markdown 笔记并构建本地索引文件，不修改笔记内容",
+    "以笔记中已有的 [[wikilinks]] 作为图边，在向量搜索结果基础上沿链接跳转检索",
+    "通过 MCP 协议接入 Claude Code、Cursor、Codex、VS Code 等客户端；支持 --ab 对比与可选 --rerank 二次排序"
+   ],
+   "use_cases": [
+    "让编码助手在会话中检索用户自己维护的笔记（如 Obsidian 库）中的既往决策与上下文",
+    "通过 sgm-ask --ab 在本地对比纯向量搜索与链接跳转检索的差异",
+    "在无 API key、无外部记忆服务的本地环境下为 MCP 客户端提供记忆后端"
+   ]
+  },
+  "sha": "3240397e8cb9",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b36675728203": {
+  "identity": {
+   "one_liner": "开源自托管订阅与用量计费平台，跑在你自己的支付网关上",
+   "review": "Two Minute Billing 是面向 SaaS、AI 与用量计费业务的开源计费引擎，提供套餐、用量计量、AI 模型价格表、预付积分、发票、催收、托管结账与 MRR 报表，通过用户自己的支付网关（支持 12 家）收款。采用 AGPL-3.0 许可（SDK 为 MIT），可 Docker 自托管或使用其 Cloud，提供 TypeScript SDK 与 CLI。README 中含竞品对比内容，此处仅记录功能事实。",
+   "highlights": [
+    "支持订阅计费（含按比例分摊的升降级、试用、暂停）与基于用量事件的计量计价（分层、最低承诺、后付发票）",
+    "内置 GST/VAT 税务、预付积分与消费限额、失败支付催收重试，报表基于 append-only 账本生成 MRR、流失与留存等指标",
+    "提供 MCP 服务器（只读）供 AI 工具读取账单数据，并附六个 Agent Skills 供编码代理集成"
+   ],
+   "use_cases": [
+    "需要自托管订阅计费并保留自有支付网关账户的 SaaS 业务",
+    "按 AI 模型 token/用量计费、需管理预付积分与成本加成定价的产品",
+    "面向印度市场需 GST 合规发票与 Razorpay 定期扣款的业务"
+   ]
+  },
+  "sha": "b36675728203",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5108439f9270": {
+  "identity": {
+   "one_liner": "自托管开源文档签署平台，基于 Rust 与 Next.js 构建",
+   "review": "PaperSign 是一个自托管的开源电子签署服务：上传 PDF 后在可视化编辑器中拖放签名、日期、文本等字段，指定收件人并通过邮件链接完成签署。技术栈为 Rust（Axum、SQLx）后端、Next.js 前端、PostgreSQL 存储，通过 docker compose 单命令部署。签署人无需注册账户；每个签署事件记录 IP 与 User Agent，审计证书与原/签文件的 SHA-256 附于最终 PDF。支持团队账户（成员仅见自己的文档）、并行或按序签署，限制单文件 20MB、500 字段。",
+   "highlights": [
+    "可视化编辑器支持在任意页面拖放签名、日期、文本、勾选框等字段并分配给收件人，多收件人可并行或按序签署",
+    "审计记录（含 IP 与 User Agent）与原始/签署文件的 SHA-256 以证书形式附加进最终 PDF",
+    "docker compose up -d 一键部署数据库、后端、前端与 nginx 边缘代理，邮件通过 SMTP 发送"
+   ],
+   "use_cases": [
+    "需要在自有服务器上保存合同并自行控制数据的团队",
+    "向无账户的外部签署人发送文档、通过邮件链接收集签名",
+    "需为签署流程保留审计记录与文件完整性校验的场景"
+   ]
+  },
+  "sha": "5108439f9270",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

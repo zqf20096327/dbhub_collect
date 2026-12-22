@@ -3983,5 +3983,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "70e3d6f67789": {
+  "identity": {
+   "one_liner": "零知识云存储聚合器，浏览器端加密，聚合本地与多个 Google Drive。",
+   "review": "Nanika 是一个零知识云存储聚合器，文件与元数据在浏览器端用 XChaCha20-Poly1305 加密（NANI 格式），私钥不经服务器。后端为 C++20/Crow + PostgreSQL，前端 Vue 3/TypeScript，可统一管理本地存储和多个 OAuth 授权的 Google Drive 账号。以 Docker Compose 部署，支持 public 和 self-hosted 两种模式，采用 GPL-3.0 许可。",
+   "highlights": [
+    "浏览器端完成加密，使用 XChaCha20-Poly1305、Argon2id 与 BLAKE3，私钥不存于服务器",
+    "4 MiB 分块上传下载，支持断点续传、完整性校验及 HTTP Range 流式播放与视频拖动",
+    "聚合本地存储与多个 Google Drive 账号（OAuth drive.file），支持跨存储商的可续传迁移"
+   ],
+   "use_cases": [
+    "自托管私有云盘，需要服务端不可读文件内容的端到端加密存储",
+    "将多个 Google Drive 账号与本地磁盘统一为一个加密存储空间",
+    "需要大文件分块续传与在线预览（图片、音视频、文本、PDF）的文件管理"
+   ]
+  },
+  "sha": "70e3d6f67789",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ef4992f2f9a": {
+  "identity": {
+   "one_liner": "本地 MCP 服务器，让多款 AI 工具共享主题记录并接力任务",
+   "review": "TopicBoard 是一个运行在单机上的本地 MCP 服务器，基于 SQLite 存储，支持 Codex、Claude Code、Antigravity 等客户端把内容保存到同一主题并按版本读取，实现任务交接。带版本冲突检测（VERSION_CONFLICT）和 CLI 揭示的盲审机制；仅支持 macOS/Linux，需 Python 3.9+，依赖标准库，可生成 Markdown 视图。",
+   "highlights": [
+    "支持多客户端经 stdio MCP 共享同一主题，含版本化的保存与读取",
+    "带版本冲突检测，旧版本写入返回 VERSION_CONFLICT",
+    "支持盲审模式：各客户端评审在 CLI 揭示前经 MCP 互不可见"
+   ],
+   "use_cases": [
+    "在多个 AI 工具间交接任务上下文",
+    "两个客户端并发更新同一任务时检测过期写入",
+    "需要独立互不可见的双评审场景"
+   ]
+  },
+  "sha": "3ef4992f2f9a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e083f17474b4": {
+  "identity": {
+   "one_liner": "AI 识别并命名 Downloads 新文件、确定性代码移动文件的 macOS 整理工具",
+   "review": "file-librarian 是运行在 Apple silicon Mac 上的 Python CLI 工具，用 AI 为 Downloads 新文件选择分类、命名并生成描述，文件移动由确定性代码执行。支持每日定时或文件到达时运行，可经 Homebrew 安装，配合 Ollama 可完全本地运行，用云端模型时每次发送文件名、元数据和最多 4000 字符文本。项目处于 v0.1.0 预发布阶段，采用 MIT 许可证。",
+   "highlights": [
+    "支持 flib simulate 预演、flib search 按描述检索、撤销任意移动，所有移动先写入日志且不删除不覆盖",
+    "不确定分类的文件进入 flib ui 审核页，支持 Ollama 全本地模式，含凭据名或密钥的文件原地保留不外发",
+    "提供 flib mcp 供 Claude 等 MCP 客户端只读查询路径与描述，类别可从现有文件夹生成，naming.keep_original 可保留原文件名"
+   ],
+   "use_cases": [
+    "自动归类 macOS Downloads 中不断累积的下载文件",
+    "希望以语义或内容检索已下载文件的用户",
+    "将文件库接入 Claude 等 MCP 客户端进行查询"
+   ]
+  },
+  "sha": "e083f17474b4",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

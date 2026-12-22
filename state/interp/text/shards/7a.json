@@ -4642,5 +4642,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e94219e079ea": {
+  "identity": {
+   "one_liner": "Windows 本地带宽控制工具，按应用限速并基于 WinDivert 实施。",
+   "review": "OpenNetLimit 是一款运行于 Windows 的开源带宽控制工具：显示每个进程的实时上下行流量，支持按应用或整机设置限速与阻断规则，规则存储于本地 SQLite，通过 WinDivert 驱动执行。提供 REST API、CLI 和规则导入导出。服务需管理员权限加载内核驱动，部分反作弊系统运行期间需暂停过滤；防火墙功能不在其范围内。",
+   "highlights": [
+    "按进程分别设置下载/上传限速或阻断，支持通配路径、协议过滤与时段规则",
+    "以 SQLite 记录每小时/每日流量历史，可设置日/周/月配额与阈值提醒",
+    "提供回环 REST API（键控变更）与 onl.exe 命令行客户端，规则支持 JSON 导入导出"
+   ],
+   "use_cases": [
+    "按应用限制下载/上传带宽，如控制更新服务（BITS、DoSvc）占用的流量",
+    "设置整机或按应用的数据用量配额并接收阈值提醒",
+    "通过 CLI 或 REST API 将带宽规则纳入本地自动化脚本"
+   ]
+  },
+  "sha": "e94219e079ea",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69ff9a27e4d0": {
+  "identity": {
+   "one_liner": "自托管阅读自动化控制台，按计划自动执行阅读任务并推送结果。",
+   "review": "PeraPera 是一个面向自托管（homelab）用户的自动化阅读控制台，基于 Go 编写，以单二进制或 Docker 方式运行，数据存于本地 SQLite。它支持扫码添加多个账号，按设定时间和时长自动执行阅读挑战、自动领取周奖励，并通过 Bark、Telegram、Server酱、PushPlus 推送执行结果。部署时若端口对外开放需同时设置用户名与密码，否则任何可访问者均可管理账号。",
+   "highlights": [
+    "支持多账号扫码登录，各账号配置独立，可对阅读挑战按时间和时长自动调度",
+    "自动领取周奖励，并支持 Bark、Telegram、Server酱、PushPlus 多渠道推送阅读完成、中断或失败通知",
+    "提供内置 Web 控制台与结构化运行日志，账号数据保存在本地 SQLite，支持 Docker、单二进制与 Nix 部署"
+   ],
+   "use_cases": [
+    "在自托管环境（NAS/服务器）中定时自动执行多账号阅读挑战并领取周奖励",
+    "需要通过 Bark、Telegram 等渠道接收阅读任务完成或失败通知的场景",
+    "希望在本地 SQLite 中管理账号数据、通过 Web 控制台按账号和级别筛选运行日志排查问题的场景"
+   ]
+  },
+  "sha": "69ff9a27e4d0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d0349a474f2": {
+  "identity": {
+   "one_liner": "生物燃料生理性状与产量数据库的 Ruby on Rails Web 界面（已弃用）",
+   "review": "BETYdb 是生物燃料生态生理性状与产量数据库的 Web 界面，采用 Ruby on Rails 编写，后端为 PostgreSQL（含 PostGIS），提供数据贡献与访问接口，并作为 PEcAn 生态预测分析工具的信息学后端。注意：该项目已标记为 deprecated，原 Rails 应用已退役，数据与开发已迁至 PecanProject/betydata 的 R 数据包，本仓库仅作参考保留。",
+   "highlights": [
+    "提供数据贡献与访问的 Web 界面，作为 PEcAn 的信息学后端",
+    "基于 Ruby on Rails 与 PostgreSQL/PostGIS（9.5）实现，提供 docker-compose 部署方式",
+    "支持通过环境变量 RAILS_RELATIVE_URL_ROOT 配置运行路径"
+   ],
+   "use_cases": [
+    "查阅历史版本的 BETYdb Rails 应用源码作为参考",
+    "以 Docker 方式在本地运行包含 PostGIS 的数据库与 BETY 应用（历史部署）",
+    "通过 betydb 文档站点获取技术文档、数据录入与数据访问说明"
+   ]
+  },
+  "sha": "1d0349a474f2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ea9f412ba0fe": {
+  "identity": {
+   "one_liner": "A股K线模拟训练器，读取通达信日线数据逐根练盘",
+   "review": "一款运行于 Windows x64 的 A 股 K 线模拟训练器，从通达信根目录读取本机日线数据，将行情停在历史某日，按空格逐根推进，支持分开盘、收盘两步模拟买卖、条件单与录像复盘。内置公式 IDE 可校验和预览自编指标，含画线功能。仅供模拟练习，不接实盘，无需注册。",
+   "highlights": [
+    "读取本机通达信日线数据，支持按空格逐日推进、分开盘与收盘两步模拟买卖（B 买入、S 卖出）及条件单",
+    "内置公式 IDE，可编写主图/副图指标，提供校验与预览，训练中不能编辑公式",
+    "提供画线、主图跳空缺口灰带标注、训练录像回放与历史成绩；录像需升级前单独导出备份"
+   ],
+   "use_cases": [
+    "使用通达信日线数据逐根复盘历史 K 线，练习买卖决策并回放操作",
+    "编写并校验自定义指标公式后带入训练验证",
+    "本地离线模拟练习（安装包不含行情，需自行提供通达信数据文件）"
+   ]
+  },
+  "sha": "ea9f412ba0fe",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2852703bbe8d": {
+  "identity": {
+   "one_liner": "3D 打印耗材与配件库存管理应用，本地存储，支持内置 2,728 色色卡。",
+   "review": "耗材库（FilamentVault）用于管理 3D 打印线材与配件库存：耗材按颜色和拆封状态按卷计数，配件按规格记录位置与数量，并包含采购流水、低库存提醒和可选的 AI 截图录入。提供 macOS/Windows 桌面版、局域网手机 H5 访问和 Docker 部署，数据存于本机或服务器，无需注册。技术栈为 React 19 + Electron 前端与 Go + Gin + SQLite 后端，采用 MIT 许可证。",
+   "highlights": [
+    "内置 Bambu Lab、Polymaker、eSUN、SUNLU、R3D、TINMORRY 共 2,728 色，支持自定义色卡及透明/丝绸效果预览，同步时可保留手动修改条目",
+    "耗材按整卷计数管理拆封状态，配件支持整盒入库、按颗领用和收纳位置记录，采购流水记录日期、渠道、数量与价格",
+    "支持桌面版、Docker Compose 部署（默认端口 18080）及同一局域网内手机扫码访问，数据可导出 JSON 备份"
+   ],
+   "use_cases": [
+    "打印前按颜色或规格查询线材与配件的余量、位置和历史成交价",
+    "通过手机在同一局域网内查看库存并执行拆封标记或配件领用操作",
+    "在 NAS 上部署以实现多设备随时访问库存数据"
+   ]
+  },
+  "sha": "2852703bbe8d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

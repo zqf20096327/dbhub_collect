@@ -4455,5 +4455,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3a6ec9bdf92c": {
+  "identity": {
+   "one_liner": "自托管电动车充电追踪仪表盘，通过车辆 API 自动记录成本、能耗与 CO2。",
+   "review": "这是一个基于 Flask 和 SQLite 的自托管电动车充电追踪应用，面向想要本地保存充电数据的电动车车主。它通过 API 连接 15 个品牌车辆（Kia、Hyundai、Tesla、大众集团、Renault、Polestar 等），自动填充 SoC、里程等字段，并支持 AC/DC/PV 充电分类、ENTSO-E 电网 CO2 强度获取、PDF 报告、OBD/ELM327 电池读取、多车车队管理及 6 种语言界面。README 明确说明项目主要由 AI 辅助编写、按现状提供且无担保；费用与 CO2 数值为估算值，厂商 API 可能随时变更。",
+   "highlights": [
+    "支持通过车辆 API 连接 15 个电动车品牌，自动获取电池状态、续航、里程等数据并填充充电记录",
+    "提供仪表盘、CSV/XLSX 导入导出、PDF 报告、保养记录、折扣核销和基于 GPS 的行驶日志功能",
+    "内置 ENTSO-E 每小时电网 CO2 强度获取，支持 AC/DC/PV 充电分类与 THG 配额抵扣，多车车队按车辆独立管理 API 配额"
+   ],
+   "use_cases": [
+    "在本地 NAS、树莓派或笔记本电脑上长期记录电动车充电成本、能耗与 CO2 数据",
+    "管理多辆电动车的车队数据，按车辆归档充电、行程与保养记录",
+    "通过 OBD/ELM327 读取电池单体电压并生成自评的电池健康证书（PDF）"
+   ]
+  },
+  "sha": "3a6ec9bdf92c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "39e207761830": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 Java 分布式并发工具库，提供锁、选主与消息队列",
+   "review": "Fencepost 是面向 Java 17+ 的分布式并发工具库，依赖 PostgreSQL 提供 advisory/session/lease 三种锁、基于 lease 的 leader 选举和消息队列，仅依赖 PostgreSQL JDBC 驱动。session/lease 锁支持递增 fencing token；尚无稳定版本，仅发布 Maven Central 快照版，JDBC 驱动需自行引入。适合已使用 PostgreSQL 并需分布式锁、选主或任务队列的 Java 应用。",
+   "highlights": [
+    "提供 advisory、session、lease 三种锁策略，session/lease 锁发放单调递增 fencing token，支持 leader 选举与消息队列",
+    "仅依赖 org.postgresql:postgresql，需 Java 17+；锁与队列表名可通过 builder 自定义",
+    "队列支持 at-least-once 投递、visibility timeout 与基于 LISTEN/NOTIFY 的阻塞 dequeue，lease 锁支持 TTL 自动续租与 quiet period"
+   ],
+   "use_cases": [
+    "多个 Java 实例互斥访问共享资源或执行定时任务，需要 leader 选举与自动故障转移",
+    "长时间运行的后台任务使用 lease 锁避免长期占用连接池，或高基数动态命名的锁场景",
+    "在 PostgreSQL 上实现轻量任务队列，处理失败消息可在 visibility timeout 后重试"
+   ]
+  },
+  "sha": "39e207761830",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

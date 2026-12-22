@@ -4175,5 +4175,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4e5d2c8209db": {
+  "identity": {
+   "one_liner": "基于 Python CLI 的抖音视频/图集批量下载与元数据查询工具",
+   "review": "该工具提供 CLI 与 AI Agent Skill 两种形态：CLI 用于批量下载抖音视频、图集、合集、音乐及直播录制，支持 YAML 配置、增量下载、日期过滤、失败重试和 SQLite 历史去重；Skill 版供 Claude Code、Codex 等智能体通过自然语言查询热榜、搜索、创作者数据。需 Python 3.10+，部分功能需登录获取 Cookie，MIT 协议，声明仅供学习与个人数据管理。",
+   "highlights": [
+    "支持创作者主页、单条/批量作品、合集、收藏/喜欢及音乐的批量下载，含增量下载、日期范围过滤与历史去重",
+    "内置本地 Whisper 字幕转录、FFmpeg 分段直播录制，agent 子命令可输出 JSON 行格式的热榜、搜索、用户查询结果",
+    "AI Agent Skill 版本面向 Claude Code、Codex、Cursor、OpenCode，仅提供元数据查询，批量下载仍需 CLI"
+   ],
+   "use_cases": [
+    "批量归档指定创作者的视频与图集内容",
+    "在 AI 智能体对话中查询抖音热榜、关键词搜索与创作者资料",
+    "录制直播间并转录本地媒体文件生成字幕"
+   ]
+  },
+  "sha": "4e5d2c8209db",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "41304062bd7e": {
+  "identity": {
+   "one_liner": "防御型 MCP 服务器与 CLI，对自研发布物注入干扰以对抗 AI 逆向代理",
+   "review": "BLA 是面向 JS/TS、Electron ASAR、WASM、Python、原生二进制、SQLite、GGUF/Safetensors、Android DEX 等格式的防御工具，通过 CLI（npx bla-agents harden）或 MCP 接入编码代理，执行 audit→protect→verify 流程，机制包括诱饵注入、预算耗尽和自密封校验。要求 Node.js ^22.23.4 或 >=24。README 明确其仅提升分析成本，不提供白盒加密保密性，且部分防护阈值可被攻击者调高重试。",
+   "highlights": [
+    "提供 CLI 一键 harden 流程，--dry-run 预览且只改写已识别的构建产物文件，不触碰源码",
+    "可作为 MCP 服务器接入编码代理，编排 bla_weave_plan、bla_verify_weave、bla_harden、bla_verify 等工具",
+    "提供 Vite/Rollup/Webpack/esbuild 打包插件，处理 JS chunk 并以 VLQ v3 honey SourceMaps 替换 SourceMaps"
+   ],
+   "use_cases": [
+    "业务逻辑需发布到用户可控设备的 JS/TS、Electron、WASM 等构建产物的发布前加固",
+    "在 CI 或打包流程中通过 bundler 插件处理 JS chunk 与 SourceMaps",
+    "通过 MCP 让编码代理自主执行加固、验证并运行项目自有测试的闭环流程"
+   ]
+  },
+  "sha": "41304062bd7e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3939aeb0cad2": {
+  "identity": {
+   "one_liner": "PostgreSQL 备份恢复工具，支持并行、增量与多种对象存储仓库",
+   "review": "pgBackRest 是一个 PostgreSQL 备份与恢复工具，面向需要管理大规模数据库备份的运维人员。它通过自定义协议支持本地或 TLS/SSH 远程操作，提供全量、差异与增量（文件级或块级）备份，仓库可放在本地、SFTP 或 S3/Azure/GCS 对象存储，并可加密仓库。支持十一个 PostgreSQL 版本（五个受支持版本加最后五个 EOL 版本）。配置与操作需参考其用户指南与配置参考文档。",
+   "highlights": [
+    "支持全量、差异与增量备份（文件级或块级），并提供备份轮转与 WAL 归档过期策略",
+    "备份与恢复支持并行处理，流式执行压缩与校验和计算，支持 lz4、zstd、gzip、bzip2 等压缩算法",
+    "仓库可存储于 S3、Azure、GCS 兼容对象存储或 SFTP 服务器，支持多仓库、加密与基于对象存储版本化的时间点读取"
+   ],
+   "use_cases": [
+    "需要对生产 PostgreSQL 集群执行定期备份、WAL 归档与保留策略管理的运维场景",
+    "备份仓库需存放在对象存储（S3/Azure/GCS）或远程仓库主机上以实现异地留存",
+    "从中备（standby）执行备份以降低主库负载，或利用增量/差异备份减少备份体积"
+   ]
+  },
+  "sha": "3939aeb0cad2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "338cb7666705": {
+  "identity": {
+   "one_liner": "基于 go-ha 驱动实现 PocketBase 多节点高可用集群的工具",
+   "review": "pocketbase-ha 是一个将 PocketBase 组建为 leader 或 leaderless 集群的方案，使用 go-ha database/sql 驱动，通过 NATS（内嵌或外部）在节点间同步数据。支持 Docker、Helm 部署，提供 gRPC 远程数据库访问与事务回滚 CLI。默认冲突策略为 last-writer-wins，需严格一致性的应用可配置 leader 节点统一处理写入；副本节点仅触发 After 类事件钩子。",
+   "highlights": [
+    "支持以 leader 或 leaderless 模式运行多个 PocketBase 实例，通过 NATS（内嵌或外部）复制数据",
+    "提供经 token 认证的 gRPC 远程数据库访问端点，可从终端或 DBeaver 直接执行 SQL",
+    "提供 UNDO 命令回滚已提交事务，历史保留时长由 PB_STREAM_MAX_AGE 控制（默认 72h）"
+   ],
+   "use_cases": [
+    "需要运行多个 PocketBase 节点并在节点间同步数据的部署",
+    "通过配置 leader（PB_STATIC_LEADER/PB_LOCAL_TARGET）将写入集中到单节点、读请求分散到副本的场景",
+    "使用 Docker Compose 或 Helm 在 Kubernetes 中部署 PocketBase 集群的场景"
+   ]
+  },
+  "sha": "338cb7666705",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a2c0c611a45e": {
+  "identity": {
+   "one_liner": "本地优先的 Windows 桌面待办应用，基于 Tauri 与 SQLite 存储任务数据。",
+   "review": "Torder（今序）是仅面向 Windows 的本地待办桌面应用，任务数据保存在本机 SQLite 数据库中。它提供列表、看板、日历等五种布局，并支持桌面便签、迷你速记、加密 WebDAV 同步与本地备份。Android 端目前暂停，安装包需通过 .sha256 文件自行校验。",
+   "highlights": [
+    "提供 9 个系统视图和列表、看板、日历、月历、周视图 5 种布局，任务字段包含子任务、附件和任务关联",
+    "支持自然语言速记、全局快捷键、桌面便签和 Windows 原生通知提醒",
+    "数据存储于本机 SQLite，支持 JSON/Markdown/CSV 导出与加密 WebDAV 同步"
+   ],
+   "use_cases": [
+    "在 Windows 桌面上以多视图方式管理个人任务与循环日程",
+    "通过桌面便签和全局快捷键快速记录想法并设置提醒",
+    "需要数据仅存本地、并以加密 WebDAV 在多设备间同步的用户"
+   ]
+  },
+  "sha": "a2c0c611a45e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "edf020192c7f": {
+  "identity": {
+   "one_liner": "基于 ClickHouse 的本地优先 CLI 编码会话令牌与成本分析面板",
+   "review": "Tokenomics Viewer 读取本机 Codex、Claude Code、Gemini CLI 等多种 AI 编码工具的会话日志，用 ClickHouse 存储并对 token 用量、成本与限流指标做聚合展示。安装脚本自动部署运行时与数据库，仪表盘仅监听回环地址，不上传会话数据。成本由可编辑定价目录估算，README 明确说明其非账单数据；Cursor、Grok、Copilot 等仅做 observed-only 元数据统计，不计入精确总量。",
+   "highlights": [
+    "支持从多个 AI 编码工具的本地会话日志发现并解析数据，区分 exact-usage 与 observed-only 两类来源",
+    "提供成本、请求数、输入/缓存/输出 token 总量，时间图表可下钻至 15 分钟粒度，支持缩放、拖拽与区间选择",
+    "使用 ZSTD 列编码及 Delta、Gorilla、T64 编解码，插入批次默认限制为 10 万行或 32 MiB"
+   ],
+   "use_cases": [
+    "需要本地汇总多工具 AI 会话的 token 与成本数据，且数据不上传的用户",
+    "需排查 Codex 限流消耗或区分 fast/standard 服务模式的团队",
+    "已有 ClickHouse 实例，希望接入现有数据库做用量分析的场景"
+   ]
+  },
+  "sha": "edf020192c7f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db947ee0cd06": {
+  "identity": {
+   "one_liner": "本地运行的 Rust CLI，为 AI 编码代理提供 SQLite 代码索引与确定性输出过滤",
+   "review": "tokenix 是一个 Rust 命令行工具，通过 install-hook 接入 Claude Code、Codex、Copilot 等 AI 代理，本地索引仓库并基于 tree-sitter 提供 symbols/callers/callees/flow/blast 等符号图查询，同时用 534 条内置 TOML 过滤规则裁剪测试与构建日志输出。索引更新无需后台进程，命令出错时按 fail-open 契约退出码为 0。适合在使用 AI 编码代理且需控制上下文成本的仓库工作流中运行。",
+   "highlights": [
+    "本地 SQLite 索引按符号分块，tree-sitter 解析生成符号图，支持 PageRank 重要性、双向调用追踪与 diff 影响面分析",
+    "内置 534 条确定性输出过滤器，保留错误信息与真实退出码；提供 tokenix retrieve 与 --raw 获取完整原始输出",
+    "支持 Claude Code、OpenAI Codex、Copilot、Antigravity、OpenCode 及任意 MCP 客户端的 hook 接入，可通过 .tokenix.toml 配置排除目录与扩展名"
+   ],
+   "use_cases": [
+    "为 AI 编码代理提供符号级代码读取（outline、单函数读取、预算化 pack），替代整文件读取",
+    "在推送前用 blast 命令将 diff 映射到受影响符号并生成 mermaid/dot/html 格式调用图",
+    "过滤 cargo test、terraform plan 等高噪声命令输出，同时可随时用 retrieve 取回完整原始输出"
+   ]
+  },
+  "sha": "db947ee0cd06",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1804d000cd4f": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 19 钩子构建的向量化查询执行器扩展，按批处理行以加速分析型 SQL",
+   "review": "pg_vexec 是 PostgreSQL 19 上的扩展，通过钩子接入成本模型与执行器，以批处理方式执行扫描、过滤、连接、聚合和排序，可在 auto 模式下与常规执行计划混用，无需 fork 修改内核。面向已有 PostgreSQL 报表和湖仓查询的用户，现有 SQL 和驱动可直接使用。可选扩展支持读取 S3 上的 Parquet 与 Iceberg 表、嵌入聚类、PyTorch 推理及 SPARQL 知识图谱查询，但仅限 PostgreSQL 19。",
+   "highlights": [
+    "通过 PostgreSQL 钩子以扩展形式实现向量化扫描、过滤、连接、聚合与排序，支持 vexec.mode 在 auto/off 间切换，计划可混合批处理与常规算子",
+    "可选扩展读取本地与 S3 的 Parquet 文件、Iceberg 表和 lakeFS 导出，并提供 batch_topk 向量检索、HDBSCAN 聚类与 R2RML 映射的 SPARQL 查询",
+    "以 Docker 镜像发布，提供 base/parquet/full/mobilitydb/ml 五种变体，支持 Linux AMD64 和 ARM64"
+   ],
+   "use_cases": [
+    "在现有 PostgreSQL 表上运行报表与仪表盘查询，或将其与 S3 上 Parquet/Iceberg 数据连接分析，并可固定 Iceberg 快照复现报表",
+    "对嵌入向量做批量 top-k 检索与文档聚类，或将训练好的 Python 模型分批打分、将预测写回 PostgreSQL",
+    "通过 R2RML 映射以 SPARQL 查询现有表构成的知识图谱，或结合 PostGIS/MobilityDB 加速空间连接与移动对象轨迹分析"
+   ]
+  },
+  "sha": "1804d000cd4f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "124c5666f0d6": {
+  "identity": {
+   "one_liner": "全栈自托管的博客 CMS 与社区论坛，Node.js 原生 SQLite 单文件驱动",
+   "review": "山色（Shanse）是一个基于 React 18、TypeScript 5 与 Node.js 22 原生 node:http/node:sqlite 的全栈自托管应用，集成独立博客、开放论坛、虚拟经济市集、小游戏与 3D 访客观测站等模块，采用单文件 SQLite 存储，无需 MySQL/PostgreSQL/Redis 等外部中间件，支持 10 种语言与三套主题浅深六态外观。要求 Node.js 22.17+ 与 npm 10+，内置管理控制台，代码遵循 MIT 协议，字体与演示贴纸需查阅 NOTICE.md 版权说明。",
+   "highlights": [
+    "基于 Node.js 22 原生 node:http 与 node:sqlite 运行，单文件 SQLite 存储免装外部数据库",
+    "提供博客长文编辑（Tiptap/Markdown 双模）、六类结构化话题论坛、@ai 助手（OpenAI/Anthropic/Gemini）、山石市集与 6 款街机小游戏",
+    "支持 Passkeys/OAuth/2FA、多角色 RBAC、SQLite WAL 热备份、Markdown ZIP 导入导出及原生 10 语种界面"
+   ],
+   "use_cases": [
+    "个人独立博客的写作发布与订阅输出（RSS/feed.json/sitemap）",
+    "自托管小型社区论坛与访客互动站点",
+    "本地或服务器上运行含管理控制台的全栈站点演示与部署"
+   ]
+  },
+  "sha": "124c5666f0d6",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d670ada37982": {
+  "identity": {
+   "one_liner": "GaussDB/openGauss 数据库诊断智能体的后端，将诊断技能运行于 Kubernetes。",
+   "review": "本仓库是 GaussDB 数据库智能体系统的后端部分，与前端方在同一个仓库联合开发。它通过接入网关完成身份认证、环境分配与反向代理，为每个用户提供隔离的运行环境（按需创建 Pod 或固定池化槽位），用户状态存储在 NAS 上。仓库按分支分发诊断、知识库导入与巡检三类技能包，并提供容器镜像与离线交付包。代码在独立开发仓库维护，每次发版整体同步至本仓库并打标签。",
+   "highlights": [
+    "接入网关负责身份认证、环境分配与反向代理，用户环境按需建 Pod 或使用固定池化槽位，状态存于 NAS",
+    "发布出口同时提供完整源码、技能包分支（diag / kbimport / inspect）、容器镜像、沙箱模板镜像与离线交付包，版本号一致",
+    "诊断技能包含 21 个诊断技能与 183 条白名单 DML；巡检镜像以固定 1 副本 Deployment 运行，通过端口 4097 的 HTTP Basic 接口触发"
+   ],
+   "use_cases": [
+    "为 GaussDB / openGauss 数据库的 DBA 人员提供基于智能体的诊断与巡检服务入口",
+    "通过 K8s 容器形态部署巡检服务，供告警平台、运维门户或定时任务调用",
+    "部署知识库导入环境，导入并检索生产问题知识库与文档"
+   ]
+  },
+  "sha": "d670ada37982",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

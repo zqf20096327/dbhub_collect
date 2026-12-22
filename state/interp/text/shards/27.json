@@ -3794,5 +3794,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "367a804d0fcf": {
+  "identity": {
+   "one_liner": "单 SQLite 文件的 AI 代理长期记忆，词法检索加原子操作维护的理解状态",
+   "review": "ALC 为 AI 代理提供会话间长期记忆：原始历史以追加方式写入单个 SQLite 文件，存取不调用 LLM、不用向量库、零 npm 依赖，基于 Node 22 内置 node:sqlite 运行，以 MCP 服务器（stdio）或 CLI 形式使用。其上通过 ADD/UPDATE/CONFIRM/REJECT/LINK 等原子操作维护当前理解状态，并区分用户确认项与代理推断项。需 Node.js 22.13+。",
+   "highlights": [
+    "存储消息时无 LLM 调用、无嵌入计算，消息直接写入 SQLite 行和全文索引",
+    "在 LongMemEval-S 全部 500 题上，附 16k token 记忆账本时三次运行正确率 90.6–91.4%，输入 token 中位数为整段历史方式的约五分之一",
+    "记忆状态区分 confirmed 与 inferred，原始历史只追加，可版本化并重建任意过去状态；支持单库 199,508 条消息的中位 83 ms recall"
+   ],
+   "use_cases": [
+    "为跨会话运行的编码代理（如 Claude Code）保留用户此前的指令和偏好，经 MCP 服务器或 UserPromptSubmit 钩子接入",
+    "在历史超过上下文窗口的长对话场景中检索记忆账本并按需扩展检索",
+    "需要把用户确认的指令与代理推断内容分开存放、且改动可追溯版本的项目记忆库"
+   ]
+  },
+  "sha": "367a804d0fcf",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "87daa4dadeaf": {
+  "identity": {
+   "one_liner": "面向家庭与托育服务方的候补名单、安置与照护协调工作区",
+   "review": "该项目是一个托育协调工作区，用于跟踪申请、比较安置 offer 和规划照护覆盖，面向家庭与托育机构。技术栈为 Next.js App Router + Drizzle ORM + PostgreSQL，用 Better Auth 管理会话，变更通过 server actions 按 household/staff 成员资格限定权限。README 明确生产环境禁用真实换班操作，需按地区完成合规审查，且平台不验证身份或资质。",
+   "highlights": [
+    "提供 offer 比较、覆盖日历与私人 care circles 协调视图，含家长、机构、管理员三种演示账号",
+    "支持嵌入式 PostgreSQL（pglite）本地运行，也可切换 Docker PostgreSQL；提供迁移、种子、通知、e2e 等脚本",
+    "照护积分以整数一刻钟为单位，预订与结算在数据库事务中执行，唯一引用防止重复记账"
+   ],
+   "use_cases": [
+    "跟踪托育申请、比较安置 offer 并规划每周照护覆盖的缺口",
+    "家庭私人照护圈内的互助换班与积分记账（开发/试点场景）",
+    "托育机构管理申请与安置通知提醒的交付"
+   ]
+  },
+  "sha": "87daa4dadeaf",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

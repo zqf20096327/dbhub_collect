@@ -48267,5 +48267,4243 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "71510c549e27+2": {
+  "fn": "yannicschuller/flowplan",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "<a href=\"https://flowplan.org\">"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    10,
+    2,
+    3,
+    [
+     " Flowplan"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    3,
+    4
+   ],
+   [
+    "replace",
+    11,
+    12,
+    4,
+    7,
+    [
+     " </a>",
+     "",
+     "🇩🇪 Deutsch · 🇬🇧 **English**"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    15,
+    7,
+    10
+   ],
+   [
+    "replace",
+    15,
+    16,
+    10,
+    11,
+    [
+     "### Demo · Docs · Install"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    11,
+    12
+   ],
+   [
+    "replace",
+    17,
+    26,
+    12,
+    17,
+    [
+     "CI",
+     "Docker image",
+     "Release",
+     "Status",
+     "License: AGPL-3.0"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    17,
+    18
+   ],
+   [
+    "replace",
+    27,
+    28,
+    18,
+    21,
+    [
+     "Stars",
+     "Discord",
+     "Sponsor"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    21,
+    22
+   ],
+   [
+    "replace",
+    29,
+    30,
+    22,
+    23,
+    [
+     "Writing in a page with the slash menu – a heading and a checklist – while a colleague edits along; switching a database from table to board to calendar; a whiteboard with sticky notes and connectors"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    23,
+    24
+   ],
+   [
+    "replace",
+    31,
+    34,
+    24,
+    25,
+    [
+     "Website · Hosted version · Discord · Changelog"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    36,
+    25,
+    27
+   ],
+   [
+    "replace",
+    36,
+    47,
+    27,
+    28,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    51,
+    28,
+    32
+   ],
+   [
+    "replace",
+    51,
+    53,
+    32,
+    34,
+    [
+     "- **One container with SQLite** – nothing else to run, no external search service. For larger teams optionally PostgreSQL and a cluster of several instances. Or hosted in Germany at app.flowplan.org.",
+     "- **Optional AI** – off by default; admins switch it on per feature and per person, completely local with Ollama or with a key for OpenAI, Anthropic, Gemini or any OpenAI-compatible service. You decide which pages it may read."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    56,
+    34,
+    37
+   ],
+   [
+    "replace",
+    56,
+    57,
+    37,
+    38,
+    [
+     "The interface is available in German, English, Spanish, French, Hindi, Polish, Portuguese, Simplified Chinese and Russian, with Traditional Chinese in progress – further languages can be added as JSON catalogues (help translate); the documentation is in English and German."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    68,
+    38,
+    49
+   ],
+   [
+    "replace",
+    68,
+    70,
+    49,
+    50,
+    [
+     " Docker Compose for a server – volume, <code>APP_URL</code> and optional S3 "
+    ]
+   ],
+   [
+    "equal",
+    70,
+    75,
+    50,
+    55
+   ],
+   [
+    "replace",
+    75,
+    96,
+    55,
+    56,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    98,
+    56,
+    58
+   ],
+   [
+    "replace",
+    98,
+    99,
+    58,
+    59,
+    [
+     "`docker compose up -d`, then open your domain. Single sign-on, e-mail and every other setting are environment variables too – see Configuration."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    59,
+    60
+   ],
+   [
+    "replace",
+    100,
+    103,
+    60,
+    61,
+    [
+     "The repository also has a ready-made `compose.yaml` with an example configuration:"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    111,
+    61,
+    69
+   ],
+   [
+    "replace",
+    111,
+    116,
+    69,
+    74,
+    [
+     "- **Local AI (optional):** `docker compose --profile ai up -d` starts Ollama next to Flowplan; set `OLLAMA_URL=http://ollama:11434` and choose a model under **Settings → Instance → AI** (AI).",
+     "- **TURN for calls (optional):** `docker compose --profile calls up -d` starts coturn; set `TURN_SECRET` and `TURN_URLS` so calls also connect behind strict firewalls (Calls).",
+     "- **Media server for calls (optional):** the same profile starts LiveKit and a local Whisper; with `LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET` set, calls take up to 100 people (`CALLS_MAX_PARTICIPANTS`), webinars and breakout rooms, and – with `--profile recording` (LiveKit Egress) – recordings with transcript and AI summary (Media server).",
+     "- **Kubernetes:** the Helm chart, published with every release (from 0.15.0) as `oci://ghcr.io/yannicschuller/charts/flowplan`: `helm upgrade --install flowplan oci://ghcr.io/yannicschuller/charts/flowplan --version <version>`. Sources and values in `deploy/helm/flowplan` (one pod with a volume, as SQLite needs; several pods in cluster mode).",
+     "- **Single sign-on:** register a confidential web client at your OIDC provider with the redirect URI `https://<your-domain>/api/auth/callback` (Sign-in)."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    74,
+    75
+   ],
+   [
+    "replace",
+    117,
+    118,
+    75,
+    76,
+    [
+     "- **Larger teams:** instead of SQLite, Flowplan can use PostgreSQL (with `pgvector` for semantic search) – and with PostgreSQL, Redis and S3, several instances behind a load balancer in cluster mode. An existing instance switches between SQLite and PostgreSQL in both directions; Sizing says which setup fits how many people. For **high availability**, run two servers active/passive or several instances in cluster mode behind a load balancer – High availability explains both, with a complete Hetzner example in `deploy/compose/hetzner`."
+    ]
+   ],
+   [
+    "equal",
+    118,
+    121,
+    76,
+    79
+   ],
+   [
+    "replace",
+    121,
+    123,
+    79,
+    80,
+    [
+     " Images and automatic deployment "
+    ]
+   ],
+   [
+    "equal",
+    123,
+    132,
+    80,
+    89
+   ],
+   [
+    "replace",
+    132,
+    133,
+    89,
+    90,
+    [
+     "Images are built only for a release or by hand: **Actions → Docker image → Run workflow** builds `:beta` from the chosen branch (with a version, it rebuilds that release instead). Two Coolify resources can follow the images automatically, with the secrets of the environment `production` and `COOLIFY_TOKEN` (an API token with deploy permission): a beta instance on the `:beta` image (`COOLIFY_BETA_WEBHOOK`, its deploy webhook) is rolled out with every beta build, a production instance on `:latest` (`COOLIFY_WEBHOOK`) with every release. A release that is newer than the current `:beta` (its commit not yet contained in it) is tagged `:beta` as well, so the beta instance runs it from its next rollout on; an older release leaves `:beta` alone. See Coolify and reverse proxies."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    90,
+    91
+   ],
+   [
+    "replace",
+    134,
+    137,
+    91,
+    92,
+    [
+     "More in the documentation: Installation · Configuration · Storage, S3 and backups · Operations"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    142,
+    92,
+    97
+   ],
+   [
+    "replace",
+    142,
+    144,
+    97,
+    99,
+    [
+     "Deploy to Render",
+     "Deploy to DigitalOcean"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    149,
+    99,
+    104
+   ],
+   [
+    "replace",
+    149,
+    152,
+    104,
+    107,
+    [
+     "- **Render** (`render.yaml`): the image with a persistent disk on `/app/data` – disks need a paid instance (Starter or larger); the address is the `onrender.com` one until you set `APP_URL` to your domain.",
+     "- **DigitalOcean App Platform** (`.do/deploy.template.yaml`): no volumes there, so the data goes to a PostgreSQL database and uploads need a Spaces bucket (`S3_*`) – without it, files are lost on every deploy; the dev database has no backups.",
+     "- **Any server** with Ubuntu 24.04 or Debian 12 (Hetzner, Netcup, IONOS …): paste `deploy/cloud-init.yaml` as \"user data\" when creating the server (set `FLOWPLAN_DOMAIN=` in it), or run the command above on an existing one – Docker, Caddy with HTTPS, generated secrets, firewall; the data stays in a Docker volume on the server."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    153,
+    107,
+    108
+   ],
+   [
+    "replace",
+    153,
+    154,
+    108,
+    109,
+    [
+     "Step by step: Deploy in one click."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    157,
+    109,
+    112
+   ],
+   [
+    "replace",
+    157,
+    185,
+    112,
+    131,
+    [
+     " 📝 Documents A block editor with the <code>/</code> menu, Markdown shortcuts, formulas, Mermaid, footnotes and version history. ",
+     " 🗂️ Databases and views 23 property types with relations and formulas – as table, board, calendar, timeline, gallery, chart and more. ",
+     " 🧩 Whiteboards Sticky notes, connectors, mind maps and shape libraries – and server racks with cabling. ",
+     "",
+     " 📔 Journal One page per day with templates, trackers, monthly reviews and an optional PIN lock. ",
+     " 🎯 Projects and sprints Tickets like <code>WEB-123</code>, epics, sprints with burndown, automations and a Git connection. ",
+     " 📋 Forms and surveys Forms on any database and surveys with 19 question types – every answer is a record. ",
+     "",
+     " 🔎 Collections and search Full-text search with OCR for PDFs and Office files; keep searches and filters as collections. ",
+     " ✨ AI, optional Off until an admin turns it on – locally with Ollama or with your own OpenAI, Anthropic or Gemini key. ",
+     " 🔄 Import and export In from Notion, Confluence, AFFiNE, AppFlowy, Obsidian, Evernote and more; out as Markdown, CSV, Word or a real PDF with your own templates. ",
+     "",
+     " 📱 Apps An installable web app that works offline, desktop apps, and apps for iPhone, iPad and Android. ",
+     " 🔐 Security SSO with OIDC, LDAP and SCIM, two-factor sign-in, passkeys and end-to-end encrypted spaces. ",
+     " 💾 Self-hosting and backups One container with SQLite or PostgreSQL and a cluster, continuous backup to S3 with Litestream, scheduled encrypted backups, a Helm chart. ",
+     "",
+     " 🔀 Workflows Flows of nodes on a canvas, without code: a trigger – a record, page, form, schedule, mention, webhook or e-mail – then conditions, loops, waits and approvals, and actions on records and pages, PDFs, notifications, AI and HTTP. Test runs, run history, versions, templates and an AI builder; a workflow never does more than the person who activated it. ",
+     "",
+     " 🧠 Flashcards Any database becomes a deck, scheduled with FSRS: front and back, cloze, typed answers, multiple choice and image occlusion, a focus mode with keys and swipes, statistics, import from Anki, Quizlet and CSV, optional AI-made cards with a review step, a widget, push reminders, studying offline and a public link to practise without an account. "
+    ]
+   ],
+   [
+    "equal",
+    185,
+    188,
+    131,
+    134
+   ],
+   [
+    "replace",
+    188,
+    226,
+    134,
+    135,
+    [
+     " A project kickoff page with a callout, mentions of four attendees and headings, the page tree on the left"
+    ]
+   ],
+   [
+    "equal",
+    226,
+    227,
+    135,
+    136
+   ],
+   [
+    "replace",
+    227,
+    228,
+    136,
+    149,
+    [
+     " A roadmap database as a board with the columns Backlog, Planned, In progress and Done",
+     "",
+     " Documents – a project kickoff with a callout, mentions, a decision table and links to the roadmap. ",
+     " Databases – the same roadmap as table, board, calendar and timeline. ",
+     "",
+     " A brainstorming whiteboard: two frames with sticky notes and shapes joined by connectors",
+     "",
+     " Flowplan on two phones: the roadmap board and the team wiki",
+     "",
+     " Whiteboards – sticky notes, frames and connectors, edited together live. ",
+     " On the phone – the same workspace in the browser or the apps. ",
+     "",
+     " GitHub shows the screenshots in light or dark, matching your theme. "
+    ]
+   ],
+   [
+    "equal",
+    228,
+    233,
+    149,
+    154
+   ],
+   [
+    "replace",
+    233,
+    246,
+    154,
+    167,
+    [
+     "||Flowplan|Notion|Confluence|AFFiNE|AppFlowy|Outline|",
+     "|---|:---:|:---:|:---:|:---:|:---:|:---:|",
+     "|**Self-hostable**|✅|❌|⚠️ Data Center only, being retired¹|✅|✅|✅|",
+     "|**Open source**|✅|❌|❌|✅|✅|⚠️ source-available|",
+     "|**Licence**|AGPL-3.0|proprietary|proprietary|MIT (Community Edition)²|AGPL-3.0|BSL 1.1|",
+     "|**Works offline**|✅³|⚠️ pages saved for offline|❌|✅ local-first|✅ local-first|❌|",
+     "|**Databases**|✅ 11 views|✅|⚠️ newer, Cloud only|⚠️ database blocks|✅|❌|",
+     "|**Whiteboards**|✅|❌ embeds only|✅ Cloud|✅ edgeless mode|⚠️ not built in, as far as we know|❌|",
+     "|**Journal**|✅|⚠️ templates|⚠️ templates|✅|⚠️ templates|⚠️ templates|",
+     "|**End-to-end encryption**|⚠️ encrypted spaces, documents only⁴|❌|❌|⚠️ local data only, as far as we know|⚠️ status unclear|❌|",
+     "|**Import from others**|✅ Notion, Confluence, AFFiNE, AppFlowy, Obsidian, Evernote, Google Docs, Microsoft Word, GoodNotes (PDF), Jira, Trello|✅|⚠️ a few formats|✅ Notion, Markdown, HTML|✅ Notion, Markdown, CSV|✅ Notion, Confluence, Markdown|",
+     "|**Apps (iOS / Android / desktop)**|⚠️ desktop and iOS; Android as APK|✅|⚠️ mobile only|⚠️ desktop; mobile apps newer|✅|⚠️ desktop; mobile via the web|",
+     "|**Real-time collaboration**|✅|✅|✅|✅|✅ with AppFlowy Cloud|✅|"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    247,
+    167,
+    168
+   ],
+   [
+    "replace",
+    247,
+    249,
+    168,
+    170,
+    [
+     " ✅ yes · ⚠️ partly · ❌ no. As of November 2026, corrections welcome – please open an issue. ",
+     "¹ Atlassian sells no new Server licences and has announced the end of Data Center. ² Enterprise features under a separate licence. ³ Documents and records; encrypted pages and changes to a database's properties and views need a connection (details). ⁴ Content and files are encrypted in the browser; page structure and member lists are not (details). "
+    ]
+   ],
+   [
+    "equal",
+    249,
+    252,
+    170,
+    173
+   ],
+   [
+    "replace",
+    252,
+    255,
+    173,
+    176,
+    [
+     "- **No tracking** – no analytics or advertising cookies, no profiles. The statistics in the administration are counts only (no IP addresses, paths or names) and stay on your instance (Operations).",
+     "- **Hosted in Germany** – the hosted version at app.flowplan.org runs on servers in Germany. Or run it on your own server: it sends no usage data anywhere, and its check for new releases on GitHub can be turned off in the administration or with `FLOWPLAN_UPDATE_CHECK=off`.",
+     "- **Everything exportable** – Markdown with YAML frontmatter, ZIP with all files, CSV, HTML/JSON, Word, PDF and EPUB; scheduled exports to S3 or Git (Import, export and versions)."
+    ]
+   ],
+   [
+    "equal",
+    255,
+    261,
+    176,
+    182
+   ],
+   [
+    "replace",
+    261,
+    262,
+    182,
+    183,
+    [
+     " Typing a calculation, accepting the result with Tab, factoring a term and drawing two vectors and their sum in a 3D graph that is turned with the mouse "
+    ]
+   ],
+   [
+    "equal",
+    262,
+    263,
+    183,
+    184
+   ],
+   [
+    "replace",
+    263,
+    264,
+    184,
+    185,
+    [
+     "**Calculate right in your notes** – type a calculation and `=`, press Tab for the result; expand, factor or solve a term, draw function graphs and vectors in 2D and 3D."
+    ]
+   ],
+   [
+    "equal",
+    264,
+    265,
+    185,
+    186
+   ],
+   [
+    "replace",
+    265,
+    267,
+    186,
+    187,
+    [
+     " Everything in the editor "
+    ]
+   ],
+   [
+    "equal",
+    267,
+    278,
+    187,
+    198
+   ],
+   [
+    "delete",
+    278,
+    280,
+    198,
+    198
+   ],
+   [
+    "equal",
+    280,
+    284,
+    198,
+    202
+   ],
+   [
+    "replace",
+    284,
+    285,
+    202,
+    203,
+    [
+     " Dragging a card on a board from the Idea column into In progress; the other cards glide into place "
+    ]
+   ],
+   [
+    "equal",
+    285,
+    286,
+    203,
+    204
+   ],
+   [
+    "replace",
+    286,
+    296,
+    204,
+    206,
+    [
+     " Timeline with dependency arrows: a bar is moved and the records waiting for it move along ",
+     " Calendar view of the Projects database "
+    ]
+   ],
+   [
+    "equal",
+    296,
+    297,
+    206,
+    207
+   ],
+   [
+    "replace",
+    297,
+    299,
+    207,
+    211,
+    [
+     " Timeline – Gantt with dependencies, the critical path and successors that move along. ",
+     " Calendar – subscribe from Apple, Google or Outlook, or sync both ways via CalDAV. ",
+     "",
+     " Everything in databases "
+    ]
+   ],
+   [
+    "equal",
+    299,
+    308,
+    211,
+    220
+   ],
+   [
+    "delete",
+    308,
+    310,
+    220,
+    220
+   ],
+   [
+    "equal",
+    310,
+    312,
+    220,
+    222
+   ],
+   [
+    "replace",
+    312,
+    313,
+    222,
+    223,
+    [
+     "Turn any database into a deck: Flowplan plans the reviews with FSRS, the algorithm Anki uses, and every person keeps their own learning state."
+    ]
+   ],
+   [
+    "equal",
+    313,
+    314,
+    223,
+    224
+   ],
+   [
+    "replace",
+    314,
+    315,
+    224,
+    225,
+    [
+     " Focus mode of the deck Cell biology: a cloze card – “[…] break down waste with digestive enzymes.” – with the counts of new, learning and due cards and a Show answer button "
+    ]
+   ],
+   [
+    "equal",
+    315,
+    316,
+    225,
+    226
+   ],
+   [
+    "replace",
+    316,
+    326,
+    226,
+    231,
+    [
+     " The study overview: a 22-day streak, today ",
+     " Image occlusion: four planets covered by masks, the asked one uncovered as Earth after showing the answer, with the rating buttons below ",
+     "",
+     " Every deck at a glance – what is due today, your streak and true retention. ",
+     " Image occlusion – cover parts of a picture and learn them one by one. "
+    ]
+   ],
+   [
+    "equal",
+    326,
+    335,
+    231,
+    240
+   ],
+   [
+    "replace",
+    335,
+    336,
+    240,
+    241,
+    [
+     "Flashcards in the docs →"
+    ]
+   ],
+   [
+    "equal",
+    336,
+    341,
+    241,
+    246
+   ],
+   [
+    "replace",
+    341,
+    342,
+    246,
+    247,
+    [
+     " Selecting a paragraph, choosing Shorten from the AI menu; the answer streams into a preview and replaces the text, briefly highlighted "
+    ]
+   ],
+   [
+    "equal",
+    342,
+    343,
+    247,
+    248
+   ],
+   [
+    "replace",
+    343,
+    353,
+    248,
+    250,
+    [
+     " Ask AI: a question about the workspace answered with numbered source links ",
+     " Settings → Instance → AI: provider Ollama, who may use AI, and a switch per feature "
+    ]
+   ],
+   [
+    "equal",
+    353,
+    354,
+    250,
+    251
+   ],
+   [
+    "replace",
+    354,
+    355,
+    251,
+    255,
+    [
+     " Ask your workspace – answers with links to their sources, never more than you may read. ",
+     " Under your control – provider, people and every feature switched on separately. ",
+     "",
+     "- **Writing assistant** – improve, rephrase, shorten, expand, translate, change the tone, or write from a prompt ( ⌘ J , `/ai`)."
+    ]
+   ],
+   [
+    "equal",
+    355,
+    361,
+    255,
+    261
+   ],
+   [
+    "replace",
+    361,
+    362,
+    261,
+    262,
+    [
+     "See AI in the documentation."
+    ]
+   ],
+   [
+    "equal",
+    362,
+    365,
+    262,
+    265
+   ],
+   [
+    "replace",
+    365,
+    375,
+    265,
+    270,
+    [
+     " A whiteboard with sticky notes, a flowchart, a mind map and a linked project card ",
+     " The journal with today ",
+     "",
+     " Whiteboards – sticky notes, shapes, connectors, frames, mind maps, voting, timer, presentation mode, import from Excalidraw and draw.io. ",
+     " Journal – one page per day with templates, trackers, review, memories and an optional PIN lock. "
+    ]
+   ],
+   [
+    "equal",
+    375,
+    380,
+    270,
+    275
+   ],
+   [
+    "replace",
+    380,
+    381,
+    275,
+    276,
+    [
+     " Writing lecture notes with the pen on lined paper: a title in blue, two sentences, a formula boxed in with a rectangle that snaps into shape, a red note with an arrow and a highlighted word "
+    ]
+   ],
+   [
+    "equal",
+    381,
+    384,
+    276,
+    279
+   ],
+   [
+    "replace",
+    384,
+    388,
+    279,
+    280,
+    [
+     " A notebook in iPad size: the page overview with two sheets on the left, a sheet of lined paper with handwritten notes, a formula, highlights and a sketch of the forces on a slope"
+    ]
+   ],
+   [
+    "equal",
+    388,
+    389,
+    280,
+    281
+   ],
+   [
+    "replace",
+    389,
+    399,
+    281,
+    286,
+    [
+     " A research paper in the PDF viewer with highlighted sentences, a circled number in a table and handwritten notes in blue ",
+     " A drawing block on grid paper in a document: three sketched app screens with arrows between them and a red note ",
+     "",
+     " Write on PDFs – highlighter and pen right in the viewer; every save is a version, and the PDF downloads with the annotations. ",
+     " Drawing blocks – <code>/draw</code> puts a sketch between the paragraphs of a document; strokes drawn at the same time are merged, not overwritten. "
+    ]
+   ],
+   [
+    "equal",
+    399,
+    405,
+    286,
+    292
+   ],
+   [
+    "replace",
+    405,
+    406,
+    292,
+    293,
+    [
+     "See Notebooks and handwriting."
+    ]
+   ],
+   [
+    "equal",
+    406,
+    409,
+    293,
+    296
+   ],
+   [
+    "replace",
+    409,
+    410,
+    296,
+    297,
+    [
+     " Customizing the home page: a forest gradient is chosen for the header, the scratchpad is dragged in front of the tasks and the agenda is set to full width "
+    ]
+   ],
+   [
+    "equal",
+    410,
+    411,
+    297,
+    298
+   ],
+   [
+    "replace",
+    411,
+    412,
+    298,
+    299,
+    [
+     "Arrange the home page from 20 widgets – tasks to tick off, agenda, journal today, focus timer, habits, counters, a scratchpad, a database view, links and more. Drag, resize and set them up per workspace, give the page a header colour, gradient or cover, an emoji, spacing and a background; workspace owners set the default for their members. See Customize your home page."
+    ]
+   ],
+   [
+    "equal",
+    412,
+    415,
+    299,
+    302
+   ],
+   [
+    "replace",
+    415,
+    416,
+    302,
+    303,
+    [
+     "Live editing with cursors (Yjs/CRDT), comments and inline threads, mentions, reactions, suggested changes, an inbox, e-mail digests and Web Push. Chat channels and direct messages with calls, and **Slack-compatible incoming webhooks** for monitoring, CI and backup tools. Share a page with one person, with guests through links (optionally with **password and expiry date**), publish it on the web, or turn it into a form; **Settings → Sharing** lists everything you shared in one place. Flowplan installs as an app and works offline; desktop apps for macOS, Windows and Linux are at flowplan.org/download – with quick capture from any app (shorthand like `morgen 15 Uhr #kunde @anna !hoch`, links, files, screen regions and voice notes, an offline queue; docs). For **iPhone and iPad the app is on the App Store**, for **Android an app to download** without the Play Store (it updates itself) – with widgets, notification buttons, Siri and Shortcuts, sharing from other apps, the Apple Pencil and windows on the iPad (Apps). Their notifications travel through the open-source Flowplan push relay, end-to-end encrypted: they show their text, while the relay, Apple and Google only handle ciphertext."
+    ]
+   ],
+   [
+    "equal",
+    416,
+    417,
+    303,
+    304
+   ],
+   [
+    "replace",
+    417,
+    422,
+    304,
+    307,
+    [
+     " The board on a phone",
+     " &nbsp;",
+     " The journal on a phone"
+    ]
+   ],
+   [
+    "equal",
+    422,
+    427,
+    307,
+    312
+   ],
+   [
+    "replace",
+    427,
+    431,
+    312,
+    313,
+    [
+     " Architecture: clients reach the Flowplan container through a reverse proxy; SQLite and uploads, optionally backed up to S3; optional OIDC/LDAP, SMTP, AI provider and push relay"
+    ]
+   ],
+   [
+    "equal",
+    431,
+    432,
+    313,
+    314
+   ],
+   [
+    "replace",
+    432,
+    433,
+    314,
+    315,
+    [
+     "Dashed lines are optional. Everything Flowplan stores lives in one data directory (`/app/data`): the SQLite database, uploads and keys. With PostgreSQL the database moves there; in cluster mode several instances share PostgreSQL, Redis and S3. The push relay only carries notifications to the mobile apps; it sees ciphertext."
+    ]
+   ],
+   [
+    "equal",
+    433,
+    436,
+    315,
+    318
+   ],
+   [
+    "replace",
+    436,
+    446,
+    318,
+    328,
+    [
+     "|||",
+     "|---|---|",
+     "|**Memory and CPU**|The Helm chart's defaults are a good guide for a small team: 256 MB of RAM requested, up to 1 GB, a fraction of one CPU. Text recognition for scanned PDFs and large imports briefly need more CPU.|",
+     "|**Platforms**|Docker images for `linux/amd64` and `linux/arm64`; Kubernetes with the Helm chart|",
+     "|**Storage**|A persistent volume (block or local storage, not NFS – SQLite), optionally S3-compatible storage|",
+     "|**Database**|SQLite in the container; optionally PostgreSQL 16 or newer (PostgreSQL)|",
+     "|**People**|One container with SQLite carries about 20 people working at the same time, about 30 with PostgreSQL; beyond that, add instances in cluster mode (Sizing)|",
+     "|**Network**|A domain with HTTPS through a reverse proxy; `http://` works for a test in your own network (without HTTPS)|",
+     "|**Browsers**|Current Chrome, Edge and Firefox (111 or newer) and Safari 16.4 or newer|",
+     "|**Without Docker**|Node.js 24 or newer (the image uses Node 26)|"
+    ]
+   ],
+   [
+    "equal",
+    446,
+    447,
+    328,
+    329
+   ],
+   [
+    "replace",
+    447,
+    448,
+    329,
+    330,
+    [
+     "With SQLite, run **exactly one** container per data directory – SQLite is not shared between replicas. Several instances need cluster mode with PostgreSQL, Redis and S3."
+    ]
+   ],
+   [
+    "equal",
+    448,
+    451,
+    330,
+    333
+   ],
+   [
+    "replace",
+    451,
+    452,
+    333,
+    334,
+    [
+     "Calls work peer to peer without anything else (up to 12 people, video up to 6). The optional media server LiveKit carries larger meetings and webinars; it needs its own CPU and above all bandwidth (rough values for one call at a time, video on; audio-only calls need a fraction):"
+    ]
+   ],
+   [
+    "equal",
+    452,
+    453,
+    334,
+    335
+   ],
+   [
+    "replace",
+    453,
+    460,
+    335,
+    342,
+    [
+     "|Meeting|CPU|RAM|Bandwidth||Webinar (few presenters)|CPU|Bandwidth|",
+     "|---|---|---|---|---|---|---|---|",
+     "|10 people|2 cores|2 GB|~20 Mbit/s||100 viewers|2–4 cores|150–250 Mbit/s|",
+     "|25 people|2–4 cores|4 GB|50–75 Mbit/s||500 viewers|8 cores|0.8–1.2 Gbit/s|",
+     "|50 people|4 cores|8 GB|100–150 Mbit/s||1,000 viewers|16 cores|1.5–2.5 Gbit/s|",
+     "|100 people|8 cores|16 GB|250–300 Mbit/s||3,000+ viewers|several LiveKit nodes||",
+     "|150+ people|16 cores|16+ GB|400+ Mbit/s|||||"
+    ]
+   ],
+   [
+    "equal",
+    460,
+    465,
+    342,
+    347
+   ],
+   [
+    "replace",
+    465,
+    466,
+    347,
+    348,
+    [
+     "Please report vulnerabilities privately – see SECURITY.md for how, what is in scope and which versions get fixes."
+    ]
+   ],
+   [
+    "equal",
+    466,
+    469,
+    348,
+    351
+   ],
+   [
+    "replace",
+    469,
+    471,
+    351,
+    352,
+    [
+     " Sign-in and security "
+    ]
+   ],
+   [
+    "equal",
+    471,
+    477,
+    352,
+    358
+   ],
+   [
+    "replace",
+    477,
+    481,
+    358,
+    359,
+    [
+     " Operations "
+    ]
+   ],
+   [
+    "equal",
+    481,
+    485,
+    359,
+    363
+   ],
+   [
+    "replace",
+    485,
+    486,
+    363,
+    364,
+    [
+     "- Optionally PostgreSQL instead of SQLite, switching in both directions, and cluster mode with several instances, Redis and S3 – updates without downtime"
+    ]
+   ],
+   [
+    "equal",
+    486,
+    492,
+    364,
+    370
+   ],
+   [
+    "replace",
+    492,
+    496,
+    370,
+    371,
+    [
+     " Integrations "
+    ]
+   ],
+   [
+    "equal",
+    496,
+    498,
+    371,
+    373
+   ],
+   [
+    "replace",
+    498,
+    499,
+    373,
+    374,
+    [
+     "- **OpenAPI** description of every instance (`/api/openapi.json`, readable at `/api/docs`; for signed-in people and API tokens, public with `FLOWPLAN_PUBLIC_API_DOCS=true`) with generated TypeScript and Python clients"
+    ]
+   ],
+   [
+    "equal",
+    499,
+    500,
+    374,
+    375
+   ],
+   [
+    "replace",
+    500,
+    505,
+    375,
+    378,
+    [
+     "- MCP server for Claude, ChatGPT and other assistants – with the person's own permissions only",
+     "- Calendar subscriptions and two-way CalDAV, Git connection, web clipper (Chrome Web Store)",
+     "- Import from Notion, AppFlowy, Obsidian, Markdown, HTML, CSV, Jira and Trello (moving guide)"
+    ]
+   ],
+   [
+    "equal",
+    505,
+    508,
+    378,
+    381
+   ],
+   [
+    "replace",
+    508,
+    510,
+    381,
+    382,
+    [
+     " Does it work offline? "
+    ]
+   ],
+   [
+    "equal",
+    510,
+    511,
+    382,
+    383
+   ],
+   [
+    "replace",
+    511,
+    512,
+    383,
+    384,
+    [
+     "Yes. Documents are always saved in the browser first and synced when the server is reachable. With **Settings → Offline & devices** the device keeps the whole app, all readable pages and records, so you can read and edit without a connection; changes to records are merged field by field afterwards. Encrypted pages and changes to a database's properties and views need a connection. See Work without a connection."
+    ]
+   ],
+   [
+    "equal",
+    512,
+    513,
+    384,
+    385
+   ],
+   [
+    "replace",
+    513,
+    514,
+    385,
+    386,
+    [
+     " How do I move from Notion, Confluence, AFFiNE or Obsidian? "
+    ]
+   ],
+   [
+    "equal",
+    514,
+    515,
+    386,
+    387
+   ],
+   [
+    "replace",
+    515,
+    517,
+    387,
+    388,
+    [
+     "Under **Settings → Import & export → Import**: Notion and Confluence exports, the AFFiNE workspace file, Obsidian vaults (as pages or as a database), plus AppFlowy, Evernote, Google Docs, Microsoft Word (.docx), GoodNotes notebooks (as PDF), Markdown, HTML and CSV. A preview shows what will be imported before anything is created. See Moving to Flowplan."
+    ]
+   ],
+   [
+    "equal",
+    517,
+    518,
+    388,
+    389
+   ],
+   [
+    "replace",
+    518,
+    519,
+    389,
+    390,
+    [
+     " Are there apps? "
+    ]
+   ],
+   [
+    "equal",
+    519,
+    520,
+    390,
+    391
+   ],
+   [
+    "replace",
+    520,
+    521,
+    391,
+    392,
+    [
+     "Flowplan installs from the browser as an app on any device. Desktop apps for macOS, Windows and Linux and the Android app are at flowplan.org/download; the iPhone and iPad app is on the App Store. They connect to any instance, self-hosted ones included. See Apps."
+    ]
+   ],
+   [
+    "equal",
+    521,
+    522,
+    392,
+    393
+   ],
+   [
+    "replace",
+    522,
+    524,
+    393,
+    394,
+    [
+     " How do I back up? "
+    ]
+   ],
+   [
+    "equal",
+    524,
+    525,
+    394,
+    395
+   ],
+   [
+    "replace",
+    525,
+    526,
+    395,
+    396,
+    [
+     "Back up the `/app/data` volume, or let Flowplan do it: scheduled backups and Markdown exports to S3 or Git, and with S3 configured, continuous replication of the database with Litestream – all optionally encrypted with your own key. With PostgreSQL, scheduled backups are `pg_dump` archives. See Storage, S3 and backups."
+    ]
+   ],
+   [
+    "equal",
+    526,
+    527,
+    396,
+    397
+   ],
+   [
+    "replace",
+    527,
+    528,
+    397,
+    398,
+    [
+     " How do I move to another server? "
+    ]
+   ],
+   [
+    "equal",
+    528,
+    529,
+    398,
+    399
+   ],
+   [
+    "replace",
+    529,
+    531,
+    399,
+    400,
+    [
+     "Start a fresh installation on the new server and use **Settings → Instance → Storage & backup → Move instance**: the old instance hands out a one-time move token, the new one pulls the database, uploads and key files server to server, and the downtime is only the final sync, usually minutes. Without that, copy the data volume to the new host and start the same image there, or – with S3 – start with the same `S3_*` variables and an empty volume; Litestream restores the database. See Moving an instance and Restore."
+    ]
+   ],
+   [
+    "equal",
+    531,
+    532,
+    400,
+    401
+   ],
+   [
+    "replace",
+    532,
+    533,
+    401,
+    402,
+    [
+     " Is there AI, and where does my data go? "
+    ]
+   ],
+   [
+    "equal",
+    533,
+    534,
+    402,
+    403
+   ],
+   [
+    "replace",
+    534,
+    535,
+    403,
+    404,
+    [
+     "Only if an admin switches it on, and then per feature and per person. With Ollama on your own server nothing leaves it; with OpenAI, Anthropic, Gemini or another OpenAI-compatible service, the selected text and – where you ask for it – the page go to that provider. Every AI panel names the provider, and the AI never reads more than you may see. See AI."
+    ]
+   ],
+   [
+    "equal",
+    535,
+    536,
+    404,
+    405
+   ],
+   [
+    "replace",
+    536,
+    538,
+    405,
+    406,
+    [
+     " Can I use single sign-on? "
+    ]
+   ],
+   [
+    "equal",
+    538,
+    539,
+    406,
+    407
+   ],
+   [
+    "replace",
+    539,
+    556,
+    407,
+    408,
+    [
+     "Yes: OpenID Connect (Keycloak, Authentik, Zitadel, Entra ID …) with groups mapped to roles and workspaces, sign-in against LDAP or Active Directory, and SCIM provisioning. Passkeys and two-factor sign-in work with or without SSO. See Sign-in."
+    ]
+   ],
+   [
+    "equal",
+    556,
+    569,
+    408,
+    421
+   ],
+   [
+    "replace",
+    569,
+    581,
+    421,
+    433,
+    [
+     "|Command|What it does|",
+     "|---|---|",
+     "|`npm run dev`|Development server|",
+     "|`npm run build` / `npm start`|Production build and server|",
+     "|`npm run typecheck`|TypeScript|",
+     "|`npm test`|Core tests (Node test runner, temporary data directories that are removed afterwards)|",
+     "|`npm run test:e2e`|Browser tests (Playwright, desktop and mobile); start a server with its own `FLOWPLAN_DATA_DIR` and set `TEST_BASE_URL`|",
+     "|`npm run build:e2e`|Production build for the browser tests in `.next-e2e` (its server takes the demo sign-in; never in an image). Then `TEST_SERVERS=3 FLOWPLAN_DATA_DIR=/tmp/flowplan-inline-e2e.local npm run test:e2e` starts 3 servers of it, one per worker|",
+     "|`npm run check:standalone`|Runs the standalone build like the container and checks health, persistence and restore|",
+     "|`npm run quality`|Accessibility and performance budgets on the production build: sign-in and a seeded workspace at 1280 and 390 px – no serious axe findings, nothing focusable inside `aria-hidden`, no horizontal scrolling, JavaScript (gzip) and LCP within budget|",
+     "|`npm run test:visual`|Screenshots of key screens against the baselines in `tests/visual/__screenshots__` (`npm run test:visual:update` writes new ones); not part of `npm test`|",
+     "|`npm run gallery`|The UI gallery: every page, dialog, menu and popover as screenshots on one page (desktop and phone, light and dark). Rebuilt every night from main at gallery.flowplan.org, with what changed since the night before; see CONTRIBUTING.md|"
+    ]
+   ],
+   [
+    "equal",
+    581,
+    582,
+    433,
+    434
+   ],
+   [
+    "replace",
+    582,
+    583,
+    434,
+    435,
+    [
+     "Stack: Next.js 16 (App Router), React 19, TypeScript, SQLite (`node:sqlite`) or PostgreSQL (`pg`), TipTap/ProseMirror with Yjs, Zod and Playwright. The documentation's content lives in `docs/` of this repository and changes together with the code; its site is flowplan-docs (docs.flowplan.org), the website in flowplan-website (flowplan.org), the desktop apps in flowplan-desktop; this repository contains the app, the Helm chart (`deploy/helm`) and the n8n node (`integrations/n8n`)."
+    ]
+   ],
+   [
+    "equal",
+    583,
+    585,
+    435,
+    437
+   ],
+   [
+    "replace",
+    585,
+    588,
+    437,
+    438,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    588,
+    592,
+    438,
+    442
+   ],
+   [
+    "replace",
+    592,
+    597,
+    442,
+    445,
+    [
+     " Flowplan on Product Hunt ",
+     " Flowplan on AlternativeTo ",
+     " As seen on Open Source Alternatives"
+    ]
+   ],
+   [
+    "equal",
+    597,
+    600,
+    445,
+    448
+   ],
+   [
+    "replace",
+    600,
+    601,
+    448,
+    449,
+    [
+     "Flowplan speaks German and English natively; every other language is a JSON catalogue in `locales/` that maps the English text to its translation – a missing entry simply shows English, so a language can grow step by step. Pick up an existing catalogue or start a new one: Adding a language explains it in a few steps, and any translation tool that understands JSON works."
+    ]
+   ],
+   [
+    "equal",
+    601,
+    602,
+    449,
+    450
+   ],
+   [
+    "replace",
+    602,
+    616,
+    450,
+    463,
+    [
+     "|Language|Code|Translated|Coverage|",
+     "|---|---|---:|---|",
+     "|🇩🇪 Deutsch (in the code)|`de`|20,984 / 20,984|100 %|",
+     "|🇬🇧 English (in the code)|`en`|20,984 / 20,984|100 %|",
+     "|🇺🇸 English (US) (in the code)|`en-US`|20,984 / 20,984|100 %|",
+     "|🇪🇸 Español|`es`|20,978 / 20,984|Español|",
+     "|🇫🇷 Français|`fr`|20,978 / 20,984|Français|",
+     "|🇮🇳 हिन्दी|`hi`|20,978 / 20,984|हिन्दी|",
+     "|🇵🇱 Polski|`pl`|20,978 / 20,984|Polski|",
+     "|🇵🇹 Português|`pt`|20,978 / 20,984|Português|",
+     "|🇨🇳 简体中文|`zh`|20,978 / 20,984|简体中文|",
+     "|🇷🇺 Русский|`ru`|20,978 / 20,984|Русский|",
+     "|🇹🇼 繁體中文|`zh-Hant`|20,978 / 20,984|繁體中文|"
+    ]
+   ],
+   [
+    "equal",
+    616,
+    617,
+    463,
+    464
+   ],
+   [
+    "replace",
+    617,
+    618,
+    464,
+    465,
+    [
+     "Help translate on translate.flowplan.org – sign in with GitHub; every change arrives as a pull request."
+    ]
+   ],
+   [
+    "equal",
+    618,
+    619,
+    465,
+    466
+   ],
+   [
+    "replace",
+    619,
+    621,
+    466,
+    467,
+    [
+     " Generated from `locales/` with `npm run i18n:readme`; the badges show the current state on translate.flowplan.org. "
+    ]
+   ],
+   [
+    "equal",
+    621,
+    623,
+    467,
+    469
+   ],
+   [
+    "replace",
+    623,
+    636,
+    469,
+    470,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    636,
+    637,
+    470,
+    471
+   ],
+   [
+    "replace",
+    637,
+    646,
+    471,
+    472,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    646,
+    648,
+    472,
+    474
+   ],
+   [
+    "replace",
+    648,
+    649,
+    474,
+    475,
+    [
+     "Flowplan is built in spare time. If it is useful to you, sponsoring on GitHub helps pay for servers and the Apple developer account – and buys time for new features. Not the sponsoring kind? Starring the repository, reporting bugs, translating and telling others about Flowplan help just as much. Thank you!"
+    ]
+   ],
+   [
+    "equal",
+    649,
+    652,
+    475,
+    478
+   ],
+   [
+    "replace",
+    652,
+    653,
+    478,
+    479,
+    [
+     "Contributions are welcome – see CONTRIBUTING.md. Please report security issues privately as described in SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    653,
+    654,
+    479,
+    480
+   ],
+   [
+    "replace",
+    654,
+    655,
+    480,
+    481,
+    [
+     "Flowplan is free software under the GNU Affero General Public License v3.0. If you run a modified version as a network service, you must make its source code available to its users. The n8n node in `integrations/n8n` is MIT-licensed, as n8n requires for community nodes."
+    ]
+   ],
+   [
+    "equal",
+    655,
+    656,
+    481,
+    482
+   ],
+   [
+    "replace",
+    656,
+    661,
+    482,
+    483,
+    [
+     " Free software under the GNU AGPL-3.0 · made with ♥ in Germany · ♥ Sponsor"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "e1b39ee19d6c+2": {
+  "fn": "sufyan-motala/transactions",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "**SQLite**, and managed as a `uv` workspace."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "- **SimpleFIN**: available now"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "- **Demo Bank**: generated sample data for the demo and for trying the CLI; it never contacts a bank"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    14,
+    11,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "> SimpleFIN Bridge to get a **setup token**."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    18,
+    15,
+    18
+   ],
+   [
+    "replace",
+    18,
+    25,
+    18,
+    25,
+    [
+     "|Path|Purpose|",
+     "|---|---|",
+     "|`packages/transactions-core`|Provider-neutral models, the provider interface and registry, and provider implementations|",
+     "|`apps/transactions-web`|The web app: accounts, background sync and the transaction feed|",
+     "|`apps/transactions-cli`|A command-line client (installed as the `finance` command) for quick checks and scripting|",
+     "|`Dockerfile`, `docker-compose.yml`, `docker-compose.demo.yml`|The web app's image, the compose file for running it, and the compose file for hosting the public demo|",
+     "|`apps/transactions-web/src/transactions_web/migrations`|Alembic schema migrations, applied when the web app starts|"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    49,
+    25,
+    49
+   ],
+   [
+    "replace",
+    49,
+    50,
+    49,
+    50,
+    [
+     "Then open http://localhost:8000, create an account, and"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    57,
+    50,
+    57
+   ],
+   [
+    "replace",
+    57,
+    58,
+    57,
+    58,
+    [
+     "SELF-HOSTING.md. Backups: Backup and restore."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    61,
+    58,
+    61
+   ],
+   [
+    "replace",
+    61,
+    72,
+    61,
+    72,
+    [
+     "|Variable|Default|Description|",
+     "|---|---|---|",
+     "|`SECRET_KEY`|*(required)*|At least 32 random characters. The example value from this README is refused.|",
+     "|`TZ`|`UTC`|Time zone used to display dates and group transactions by month.|",
+     "|`SYNC_INTERVAL_MINUTES`|`360`|How often connections are synced in the background. `0` disables background sync.|",
+     "|`SYNC_COOLDOWN_MINUTES`|`15`|Minimum time between syncs of a connection, including manual syncs. Protects provider rate limits.|",
+     "|`SECURE_COOKIES`|`false`|**Set to `true` whenever you serve over HTTPS** (e.g. behind a reverse proxy) so the session cookie is never sent over plain HTTP. Also sends HSTS, so browsers keep using HTTPS for a year. It stays off by default because the Docker Compose setup above publishes plain HTTP (`http://<host>:8000`), where browsers drop secure cookies and nobody could sign in.|",
+     "|`TRUSTED_PROXIES`|*(empty)*|Comma-separated IP addresses or CIDR ranges of reverse proxies in front of the app, e.g. `192.0.2.0/24`. The client's IP is read from `X-Forwarded-For` only when the connection comes from one of these; otherwise the connection's own address is used and the header is ignored. Leave empty unless the app is only reachable through the proxy.|",
+     "|`PORT`|`8000`|Port the server listens on inside the container. `docker-compose.yml` publishes port `8000`, so if you change this, change its `ports` mapping to match.|",
+     "|`DEMO_MODE`|`false`|Run as a public demo with sample data; see Demo. Never enable it for your own data.|",
+     "|`DATABASE_URL`|SQLite file `transactions.db` in `$XDG_DATA_HOME/transactions-web`|SQLAlchemy URL, to store data elsewhere. The image sets `XDG_DATA_HOME=/data`, so in Docker the database is `/data/transactions-web/transactions.db` in the `transaction_data` volume.|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    93,
+    72,
+    93
+   ],
+   [
+    "replace",
+    93,
+    94,
+    93,
+    94,
+    [
+     "SELF-HOSTING.md. Without it every client"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    193,
+    94,
+    193
+   ],
+   [
+    "delete",
+    193,
+    195,
+    193,
+    193
+   ],
+   [
+    "equal",
+    195,
+    203,
+    193,
+    201
+   ],
+   [
+    "replace",
+    203,
+    206,
+    201,
+    204,
+    [
+     " connection (a chequing and a savings account, and a credit card) holding about",
+     " three months of generated Canadian transactions. Changes in one sandbox don't",
+     " affect anyone else's."
+    ]
+   ],
+   [
+    "equal",
+    206,
+    207,
+    204,
+    205
+   ],
+   [
+    "replace",
+    207,
+    208,
+    205,
+    206,
+    [
+     " Settings deletes yours straight away, and the next page view starts a new one."
+    ]
+   ],
+   [
+    "equal",
+    208,
+    209,
+    206,
+    207
+   ],
+   [
+    "replace",
+    209,
+    211,
+    207,
+    209,
+    [
+     " and the app makes no outbound requests at all, so no real bank is ever",
+     " contacted."
+    ]
+   ],
+   [
+    "equal",
+    211,
+    212,
+    209,
+    210
+   ],
+   [
+    "replace",
+    212,
+    216,
+    210,
+    214,
+    [
+     " together 120 every ten minutes (beyond that the demo answers \"busy\"). Each",
+     " sandbox can have up to 3 connections and add at most 10 an hour, and at most",
+     " 500 sandboxes exist at once; the oldest are deleted to make room. Request",
+     " bodies over 16 KB are refused."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    217,
+    214,
+    215
+   ],
+   [
+    "replace",
+    217,
+    220,
+    215,
+    218,
+    [
+     " preview) starts one sandbox and is then asked to enable cookies, rather than",
+     " starting a new one on every redirect. `/robots.txt` asks crawlers to stay",
+     " away."
+    ]
+   ],
+   [
+    "equal",
+    220,
+    221,
+    218,
+    219
+   ],
+   [
+    "replace",
+    221,
+    222,
+    219,
+    220,
+    [
+     " start, which resets everyone's sandbox session."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    223,
+    220,
+    221
+   ],
+   [
+    "replace",
+    223,
+    224,
+    221,
+    222,
+    [
+     " sandboxes, so give it a database of its own."
+    ]
+   ],
+   [
+    "equal",
+    224,
+    233,
+    222,
+    231
+   ],
+   [
+    "replace",
+    233,
+    234,
+    231,
+    232,
+    [
+     "To host it, use `docker-compose.demo.yml`. It keeps"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    243,
+    232,
+    241
+   ],
+   [
+    "delete",
+    243,
+    245,
+    241,
+    241
+   ],
+   [
+    "equal",
+    245,
+    261,
+    241,
+    257
+   ],
+   [
+    "replace",
+    261,
+    266,
+    257,
+    262,
+    [
+     "|Command|Options|",
+     "|---|---|",
+     "|`setup [PROVIDER]`|`--token`, `-t` *(required)*: one-time setup token. `PROVIDER` defaults to `simplefin`; `demo` gives sample data, and its token is any word: the same word gives the same data, except that an empty token or `random` gives random data each time.|",
+     "|`accounts`|`--json`: print JSON instead of a table.|",
+     "|`view`|`--days`, `-d` (default `30`): days of history. `--json`: print JSON instead of a table.|"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    294,
+    262,
+    290
+   ],
+   [
+    "delete",
+    294,
+    296,
+    290,
+    290
+   ],
+   [
+    "equal",
+    296,
+    298,
+    290,
+    292
+   ],
+   [
+    "replace",
+    298,
+    299,
+    292,
+    293,
+    [
+     "Install uv, then:"
+    ]
+   ],
+   [
+    "equal",
+    299,
+    324,
+    293,
+    318
+   ],
+   [
+    "replace",
+    324,
+    328,
+    318,
+    322,
+    [
+     " `uv run playwright install chromium`, then run `uv run pytest -m e2e`. CI runs",
+     " them on every push and pull request. They include axe-core accessibility",
+     " scans of every page (failing on serious or critical WCAG 2.1 A/AA issues)",
+     " and keyboard-only checks."
+    ]
+   ],
+   [
+    "equal",
+    328,
+    329,
+    322,
+    323
+   ],
+   [
+    "replace",
+    329,
+    338,
+    323,
+    332,
+    [
+     " demo: `uv run pytest -m live`. Most of them need `SIMPLEFIN_DEMO_ACCESS_URL`",
+     " and are skipped without it. To get one, copy the demo setup token from the",
+     " developer guide and claim",
+     " it as shown there (`curl -X POST` to the Base64-decoded token); a token can be",
+     " claimed only once, but the access URL it returns can be reused. Keep it out of",
+     " logs and commits, since it contains a password. The",
+     " live workflow runs them nightly and on demand,",
+     " reading the access URL from the repository secret of the same name. The suite",
+     " makes one accounts request per run; SimpleFIN Bridge allows about 24 a day."
+    ]
+   ],
+   [
+    "equal",
+    338,
+    415,
+    332,
+    409
+   ],
+   [
+    "replace",
+    415,
+    417,
+    409,
+    411,
+    [
+     " `transactions.db-wal` and `transactions.db-shm` beside it. For example, with",
+     " a temporary container: `docker compose run --rm --no-deps -v \"$PWD:/backup\" --entrypoint sh web -c \"rm -f /data/transactions-web/transactions.db-*; cp /backup/transactions-backup.db /data/transactions-web/transactions.db\"`."
+    ]
+   ],
+   [
+    "equal",
+    417,
+    418,
+    411,
+    412
+   ],
+   [
+    "replace",
+    418,
+    420,
+    412,
+    414,
+    [
+     " from an older version is upgraded; a backup from a newer version is not",
+     " supported."
+    ]
+   ],
+   [
+    "equal",
+    420,
+    428,
+    414,
+    422
+   ],
+   [
+    "replace",
+    428,
+    436,
+    422,
+    430,
+    [
+     " with a subclass of `Provider` that sets `name`, `display_name` and `description`",
+     " (and `sample_data = True` only if it generates data rather than connecting to a",
+     " real provider), and implements:",
+     " - `async classmethod connect(setup_token, client)`: exchange a setup token for",
+     " credentials, using the caller's `httpx.AsyncClient`",
+     " - `async fetch(start, end=None)`: return a `FetchResult` for `[start, end)`;",
+     " `end` defaults to now. Raise a `ProviderError` subclass only when nothing",
+     " usable could be fetched, and report partial failures as `FetchResult.issues`"
+    ]
+   ],
+   [
+    "equal",
+    436,
+    437,
+    430,
+    431
+   ],
+   [
+    "replace",
+    437,
+    443,
+    431,
+    437,
+    [
+     " server, await `transactions_core.network.ensure_public_url`. It rejects URLs",
+     " that aren't HTTPS or whose host resolves to a loopback, private, link-local or",
+     " otherwise non-public address, so a token can't plainly make the server request",
+     " its own network. Build every `httpx.AsyncClient` used for provider requests on",
+     " `transactions_core.network.create_provider_transport()`, which connects only to",
+     " the addresses it checked, so DNS rebinding can't get past `ensure_public_url`."
+    ]
+   ],
+   [
+    "equal",
+    443,
+    444,
+    437,
+    438
+   ],
+   [
+    "replace",
+    444,
+    445,
+    438,
+    439,
+    [
+     " `transactions_core.models`, and keep anything without an equivalent in `extra`."
+    ]
+   ],
+   [
+    "equal",
+    445,
+    447,
+    439,
+    441
+   ],
+   [
+    "replace",
+    447,
+    451,
+    441,
+    445,
+    [
+     " `apps/transactions-web/src/transactions_web/templates/connect/<name>.html`.",
+     " It walks the user through the provider's setup and ends by posting the setup",
+     " token to `/connect/<name>`. For a widget-based provider such as Plaid, the",
+     " form runs the widget and posts the token it returns."
+    ]
+   ],
+   [
+    "equal",
+    451,
+    453,
+    445,
+    447
+   ],
+   [
+    "replace",
+    453,
+    464,
+    447,
+    458,
+    [
+     " `packages/transactions-core/tests/test_provider_contract.py`: a setup token, a",
+     " fetch window and recorded responses (none for a sample-data provider),",
+     " including responses whose text holds lone UTF-16 surrogates. The",
+     " conformance suite in `tests/provider_contract.py` runs against every",
+     " registered provider and fails for one without an adapter. It checks the class",
+     " attributes, that `connect` refuses bad tokens without leaking them, that",
+     " fetched records reference each other and use `Decimal` and UTC datetimes,",
+     " that the window is respected, that ids are stable across fetches, that",
+     " provider-specific fields reach `extra`, that partial failures become issues,",
+     " that every string is valid UTF-8 text, and that sample-data providers make no",
+     " requests."
+    ]
+   ],
+   [
+    "equal",
+    464,
+    468,
+    458,
+    462
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "2f1651c19909+2": {
+  "fn": "TheBlindM/Veilway",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "简体中文 · English"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    7,
+    2,
+    3,
+    [
+     " Veilway：面向 AI Agent 的零凭据原生协议访问网关——让 Agent 通过本机回环隧道直连 PostgreSQL、MySQL、Redis、HTTP 与 SSH，把密码与私钥永远留在网关身后。"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    3,
+    4
+   ],
+   [
+    "replace",
+    8,
+    14,
+    4,
+    8,
+    [
+     " License: Apache-2.0",
+     " CI Check",
+     " GHCR Package: ghcr.io/theblindm/veilway",
+     " Release v0.1.0"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    17,
+    8,
+    11
+   ],
+   [
+    "replace",
+    17,
+    20,
+    11,
+    12,
+    [
+     " 传统明文凭据直连与 Veilway 零凭据原生隧道对比：从 .env 和私钥暴露失控，升级为本机回环零凭据隧道与网关侧护栏审计。"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    12,
+    13
+   ],
+   [
+    "replace",
+    21,
+    24,
+    13,
+    14,
+    [
+     " Veilway 工作原理架构图：Agent 工作站仅持非导出 P-256 设备身份与短期 DPoP 隧道证明，经 Veilway 网关完成通道护栏、凭据代填与只读旁路审计后访问五大上游协议。"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    14,
+    15
+   ],
+   [
+    "replace",
+    25,
+    28,
+    15,
+    16,
+    [
+     " 01 真实界面与旁路审计：一眼看清每一次 Agent 原生连接"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    16,
+    17
+   ],
+   [
+    "replace",
+    29,
+    32,
+    17,
+    18,
+    [
+     " Veilway 总览拓扑与实时活动流：实时观测已配对设备在五种原生协议上的连接拓扑及 ok、blocked、error 判定流。"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    35,
+    18,
+    21
+   ],
+   [
+    "replace",
+    35,
+    38,
+    21,
+    22,
+    [
+     " SSH 应用零凭据绑定与通道边界策略：支持内联加密凭据或 5 分钟动态 Vault SSH CA 证书，默认关闭 SFTP 与端口转发。"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    41,
+    22,
+    25
+   ],
+   [
+    "replace",
+    41,
+    44,
+    25,
+    26,
+    [
+     " 连接会话活动时间线与仅下行终端录像回放：支持协议时间线检索与网页终端倍速回放，绝不采集客户端上行击键。"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    47,
+    26,
+    29
+   ],
+   [
+    "replace",
+    47,
+    50,
+    29,
+    30,
+    [
+     " 02 30 秒免克隆上手：无需登录，一条 Docker 命令直拉启动"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    61,
+    30,
+    41
+   ],
+   [
+    "replace",
+    61,
+    66,
+    41,
+    42,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    74,
+    42,
+    50
+   ],
+   [
+    "replace",
+    74,
+    79,
+    50,
+    51,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    101,
+    51,
+    73
+   ],
+   [
+    "replace",
+    101,
+    102,
+    73,
+    74,
+    [
+     "隧道就绪后会输出权限为 `0600` 的临时接入配置路径，供 `psql`、`mysql`、`redis-cli`、`curl` 或 `ssh` 直接连接，本机零明文秘密留存。各协议命令与驱动示例见 **Veilway Agent 接入端指南**。"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    74,
+    75
+   ],
+   [
+    "replace",
+    103,
+    106,
+    75,
+    76,
+    [
+     " 03 核心安全边界：原生协议零改造，凭据全程不出网关"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    113,
+    76,
+    83
+   ],
+   [
+    "replace",
+    113,
+    116,
+    83,
+    84,
+    [
+     " 04 生产部署与文档导航：单容器零外部依赖，从内网到企业 OIDC"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    119,
+    84,
+    87
+   ],
+   [
+    "replace",
+    119,
+    120,
+    87,
+    88,
+    [
+     "- **跨机 HTTPS 与无公网域名内网接入** — DPoP 证明严格绑定 `VEILWAY_PUBLIC_ORIGIN`，跨机接入须通过受信任的 HTTPS 反向代理转发 HTTP 与 WebSocket Upgrade（空闲超时建议 `> 45s`）。无公网域名的内网环境可用 Caddy `tls internal` 私有 CA 签发证书，并通过 `NODE_EXTRA_CA_CERTS` 分发根证书，详见 **原生连接代理运行与内网部署说明**。"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    124,
+    88,
+    92
+   ],
+   [
+    "replace",
+    124,
+    128,
+    92,
+    96,
+    [
+     "- **架构与安全规范** · 领域词汇表 `CONTEXT.md` · 系统架构设计 · MCP 发现与隧道设计 · 原生连接代理规范 · 威胁模型 · 架构决策记录 `docs/adr/`",
+     "- **运维与使用指南** · 内网 HTTPS 与反向代理部署 · Agent CLI 与五协议客户端示例 · 个人作用域与共享空间 · 账户两步验证与通行密钥",
+     "- **贡献、源码构建与安全披露** · 贡献与源码构建指南 `CONTRIBUTING.md` · 安全策略与漏洞报告 `SECURITY.md`",
+     "- **社区与致谢** · 感谢 LINUX DO 开源与技术社区的支持与交流"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    96,
+    97
+   ],
+   [
+    "replace",
+    129,
+    132,
+    97,
+    98,
+    [
+     "本项目基于 **Apache License 2.0** 开源发布。"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "760d28653524+2": {
+  "fn": "AdikaRafi/gemini-omni",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "replace",
+    0,
+    7,
+    0,
+    1,
+    [
+     "Gemini Omni: Rust daemon for Gemini Web2API gateway, local PC MCP server, and Admin SPA"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    1,
+    2
+   ],
+   [
+    "replace",
+    8,
+    15,
+    2,
+    7,
+    [
+     " CI Status",
+     " MIT License",
+     " Rust Edition 2024",
+     " Latest Release",
+     " Windows-first"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    7,
+    8
+   ],
+   [
+    "replace",
+    16,
+    23,
+    8,
+    13,
+    [
+     " English |",
+     " Bahasa Indonesia |",
+     " Deutsch |",
+     " Français |",
+     " Español"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    31,
+    13,
+    21
+   ],
+   [
+    "replace",
+    31,
+    53,
+    21,
+    22,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    55,
+    22,
+    24
+   ],
+   [
+    "replace",
+    55,
+    62,
+    24,
+    25,
+    [
+     " Gemini Omni local Admin SPA dashboard in adaptive dark and light mode (sanitized demo data)"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    25,
+    26
+   ],
+   [
+    "replace",
+    63,
+    64,
+    26,
+    27,
+    [
+     " Adaptive dark/light preview rendered against sanitized demo telemetry: multi-account pool cards, 24h traffic chart, RAM/CPU/skills KPIs, and tunnel status. "
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    27,
+    28
+   ],
+   [
+    "replace",
+    65,
+    87,
+    28,
+    39,
+    [
+     " Gemini Omni Connect AI Clients panel with Gemini Add MCP Server setup",
+     " Connect AI Clients : One-click Gemini Add MCP Server, Claude Code, Cursor, OpenCode, and Codex configs. ",
+     "",
+     " Gemini Omni Skills Registry with SQLite FTS5 search and category filters",
+     " Skills Registry (FTS5) : Local <code>SKILL.md</code> indexing with fast full-text and trigram routing. ",
+     "",
+     " Gemini Omni MCP Plugins hub showing cached schemas and lazy on-demand stdio sessions",
+     " MCP Plugins Hub : Disk-cached tool schemas with lazy on-demand stdio spawning and idle reaping. ",
+     "",
+     " Gemini Omni Multi-Account Pool and Usage Limits telemetry view",
+     " Usage &amp; Limits : Multi-account quota tracking, latency breakdown, and automatic failover status. "
+    ]
+   ],
+   [
+    "equal",
+    87,
+    100,
+    39,
+    52
+   ],
+   [
+    "replace",
+    100,
+    106,
+    52,
+    58,
+    [
+     "|Metric|Measured Value|Breakdown / Notes|",
+     "|:---|:---|:---|",
+     "|**Daemon RAM (Idle)**|**9.28 MB WS** (`11.23 MB` private)|Trims to **1.57 MB WS** (`12.01 MB` private; `12.05 MB` incl. `conhost.exe`) after maintenance; `0` idle Node.js/Python processes|",
+     "|**Release Package (Dist)**|**7.41 MB**|`gemini-omni.exe` `7.09 MB` (`lto = \"fat\"`), `web/` `0.25 MB`, `extension/` `0.04 MB`, `scripts/` `0.03 MB`|",
+     "|**Runtime Data (Vacuumed)**|**3.04 MB**|`omni.db` `2.24 MB` (`274` FTS5 skills), `mcp_tool_cache.json` `0.45 MB`, `undo/` `0.23 MB`, `logs/` `0.10 MB`, `omni.db-wal` `0 MB`|",
+     "|**Combined Disk Footprint**|**10.45 MB**|Distribution + active runtime data measured on Windows 11 x64|"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    111,
+    58,
+    63
+   ],
+   [
+    "replace",
+    111,
+    117,
+    63,
+    69,
+    [
+     "|Operating System|Support Tier|Included Features|Platform-Specific Notes & Limits|",
+     "|:---|:---|:---|:---|",
+     "|**Windows 10 / 11 (x64)**|**Tier 1 (Primary & CI)**|Full daemon, all 68 tools, `win32job` subprocess isolation, UI Automation (`inspect_ui`, `click_element`), system tray, `cdp-login`, PowerShell scripts (`start.ps1`, `install-autostart.ps1`, `swap-restart.ps1`, `cutover-to-prod.ps1`)|Tested in GitHub Actions (`windows-latest`). Requires Microsoft C++ Build Tools for Rust MSVC linking.|",
+     "|**macOS (Apple Silicon / Intel)**|**Tier 2 (Build from Source)**|Core daemon (`serve`), LLM Gateway (`:8081`), MCP (`:8767`), Admin SPA (`:8768`), bundled SQLite FTS5, `connect`, `launch`, `relay`, `mcp-token`, Tailscale/Cloudflare tunnel, `cdp-login` (auto-detects Chrome/Brave/Chromium/Edge in `/Applications`)|`inspect_ui`/`click_element` (UIA) and `win32job` are Windows-only. PowerShell scripts do not apply (run binary directly or via `launchd`). Screen capture and mouse/keyboard tools (`xcap`/`enigo`) require macOS Screen Recording and Accessibility permissions. `open_application` invokes `xdg-open` on non-Windows.|",
+     "|**Linux Desktop (X11 / Wayland)**|**Tier 2 (Build from Source)**|Core daemon, LLM Gateway, MCP, Admin SPA, bundled SQLite FTS5, `cdp-login` (auto-detects `/usr/bin/google-chrome`, `brave-browser`, `chromium`), `open_application` (`xdg-open`), `/proc/self/statm` RSS monitoring|`inspect_ui`/`click_element` (UIA) and `win32job` are Windows-only. Building with the default `tray` feature requires GTK3 and AppIndicator development libraries.|",
+     "|**Linux Headless / VPS (Ubuntu, Debian, Fedora, Arch)**|**Tier 2 (Minimal Build)**|LLM Gateway (`:8081`), MCP (`:8767`), Admin SPA (`:8768`), bundled SQLite FTS5, `mcp-token`, Tailscale/Cloudflare tunnel, optional `telegram`|Compile with `--no-default-features` to skip `tray-icon` and desktop GUI dependencies. Sync Google cookies via SSH port forwarding to `127.0.0.1:8768` or import exported extension JSON.|"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    119,
+    69,
+    71
+   ],
+   [
+    "delete",
+    119,
+    121,
+    71,
+    71
+   ],
+   [
+    "equal",
+    121,
+    134,
+    71,
+    84
+   ],
+   [
+    "replace",
+    134,
+    157,
+    84,
+    85,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    161,
+    85,
+    89
+   ],
+   [
+    "replace",
+    161,
+    162,
+    89,
+    90,
+    [
+     "> Requires a published GitHub Release (`v*` tag built by `.github/workflows/release.yml`). If no release is published yet, the installer will let you know and point to the source-build steps below."
+    ]
+   ],
+   [
+    "equal",
+    162,
+    184,
+    90,
+    112
+   ],
+   [
+    "delete",
+    184,
+    186,
+    112,
+    112
+   ],
+   [
+    "equal",
+    186,
+    199,
+    112,
+    125
+   ],
+   [
+    "replace",
+    199,
+    200,
+    125,
+    126,
+    [
+     "1. **Download the matching archive** from the Latest GitHub Release (plus `SHA256SUMS.txt` if you want to verify checksums):"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    126,
+    127
+   ],
+   [
+    "replace",
+    201,
+    208,
+    127,
+    134,
+    [
+     "|OS & Architecture|Release File to Download|",
+     "|:---|:---|",
+     "|**Windows 10/11 (`x86_64`)**|`gemini-omni-windows-x86_64.zip`|",
+     "|**macOS Apple Silicon (`arm64`)**|`gemini-omni-macos-aarch64.tar.gz`|",
+     "|**macOS Intel (`x86_64`)**|`gemini-omni-macos-x86_64.tar.gz`|",
+     "|**Linux Desktop (`x86_64`)**|`gemini-omni-linux-x86_64.tar.gz`|",
+     "|**Linux Headless / VPS (`x86_64`)**|`gemini-omni-linux-x86_64-headless.tar.gz`|"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    211,
+    134,
+    137
+   ],
+   [
+    "replace",
+    211,
+    212,
+    137,
+    138,
+    [
+     " - **Windows (PowerShell inside the extracted folder):**"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    216,
+    138,
+    142
+   ],
+   [
+    "replace",
+    216,
+    224,
+    142,
+    143,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    225,
+    143,
+    144
+   ],
+   [
+    "replace",
+    225,
+    227,
+    144,
+    146,
+    [
+     " *(If Windows SmartScreen still shows a prompt on first launch because the binary is unsigned, click **More info -> Run anyway**.)*",
+     " - **macOS (Terminal inside the extracted folder):**"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    232,
+    146,
+    151
+   ],
+   [
+    "replace",
+    232,
+    233,
+    151,
+    152,
+    [
+     " - **Linux (Terminal inside the extracted folder):**"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    237,
+    152,
+    156
+   ],
+   [
+    "replace",
+    237,
+    240,
+    156,
+    157,
+    [
+     "4. **Skip Option B (Steps 1 and 2) below** and jump straight to Step 4: Connect Your Google Gemini Account. *(Wherever later examples show `./target/release/gemini-omni`, simply use `.\\gemini-omni.exe` on Windows or `./gemini-omni` on macOS/Linux.)*"
+    ]
+   ],
+   [
+    "equal",
+    240,
+    249,
+    157,
+    166
+   ],
+   [
+    "replace",
+    249,
+    251,
+    166,
+    167,
+    [
+     " Windows 10 / 11 (Source Build Tools) "
+    ]
+   ],
+   [
+    "equal",
+    251,
+    257,
+    167,
+    173
+   ],
+   [
+    "replace",
+    257,
+    258,
+    173,
+    174,
+    [
+     " *(If asked to choose an installation option during Rustup, press `Enter` for the default.)*"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    259,
+    174,
+    175
+   ],
+   [
+    "replace",
+    259,
+    261,
+    175,
+    177,
+    [
+     " - **Easy GUI way:** Download Visual Studio Build Tools, run the installer, check **Desktop development with C++**, and click **Install**.",
+     " - **Command-line way:**"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    270,
+    177,
+    186
+   ],
+   [
+    "replace",
+    270,
+    271,
+    186,
+    187,
+    [
+     " Confirm `rustc --version` shows `1.85.0` or higher. If you already had an older Rust installed, run `rustup update stable`."
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    187,
+    188
+   ],
+   [
+    "replace",
+    272,
+    276,
+    188,
+    189,
+    [
+     " macOS (Apple Silicon &amp; Intel) "
+    ]
+   ],
+   [
+    "equal",
+    276,
+    281,
+    189,
+    194
+   ],
+   [
+    "replace",
+    281,
+    282,
+    194,
+    195,
+    [
+     " Click **Install** in the popup window and wait until it finishes."
+    ]
+   ],
+   [
+    "equal",
+    282,
+    287,
+    195,
+    200
+   ],
+   [
+    "replace",
+    287,
+    288,
+    200,
+    201,
+    [
+     " *(Press `Enter` when asked to proceed with the default installation.)*"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    295,
+    201,
+    208
+   ],
+   [
+    "replace",
+    295,
+    299,
+    208,
+    209,
+    [
+     " Linux Desktop (Ubuntu/Debian, Fedora, Arch) "
+    ]
+   ],
+   [
+    "equal",
+    299,
+    305,
+    209,
+    215
+   ],
+   [
+    "replace",
+    305,
+    311,
+    215,
+    216,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    324,
+    216,
+    229
+   ],
+   [
+    "replace",
+    324,
+    328,
+    229,
+    230,
+    [
+     " Linux Headless / VPS (No Graphical Desktop) "
+    ]
+   ],
+   [
+    "equal",
+    328,
+    334,
+    230,
+    236
+   ],
+   [
+    "replace",
+    334,
+    339,
+    236,
+    237,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    339,
+    345,
+    237,
+    243
+   ],
+   [
+    "replace",
+    345,
+    348,
+    243,
+    244,
+    [
+     " In Step 2 below, use `--no-default-features` so Cargo skips desktop GUI dependencies."
+    ]
+   ],
+   [
+    "equal",
+    348,
+    385,
+    244,
+    281
+   ],
+   [
+    "replace",
+    385,
+    396,
+    281,
+    282,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    396,
+    409,
+    282,
+    295
+   ],
+   [
+    "replace",
+    409,
+    415,
+    295,
+    301,
+    [
+     "|File|What It Is (Plain English)|Share It?|",
+     "|:---|:---|:---|",
+     "|`config.json`|Settings for ports, routing, security rules, and tunnels|No (local config)|",
+     "|`omni.db`|Local database storing linked accounts, models, and skill search index|**No (private)**|",
+     "|`admin-token.txt`|Password for the local dashboard (`http://127.0.0.1:8768/`) and browser extension|**Never share**|",
+     "|`secret-token.txt`|Password used by AI apps to call the gateway (`:8081`) and MCP server (`:8767`)|**Never share**|"
+    ]
+   ],
+   [
+    "equal",
+    415,
+    424,
+    301,
+    310
+   ],
+   [
+    "replace",
+    424,
+    425,
+    310,
+    311,
+    [
+     "4. Open https://gemini.google.com/app and sign in to Google."
+    ]
+   ],
+   [
+    "equal",
+    425,
+    443,
+    311,
+    329
+   ],
+   [
+    "replace",
+    443,
+    444,
+    329,
+    330,
+    [
+     "1. Open http://127.0.0.1:8768/ in your browser."
+    ]
+   ],
+   [
+    "equal",
+    444,
+    451,
+    330,
+    337
+   ],
+   [
+    "replace",
+    451,
+    452,
+    337,
+    338,
+    [
+     " Optional end-to-end chat test:"
+    ]
+   ],
+   [
+    "equal",
+    452,
+    464,
+    338,
+    350
+   ],
+   [
+    "replace",
+    464,
+    475,
+    350,
+    351,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    475,
+    478,
+    351,
+    354
+   ],
+   [
+    "delete",
+    478,
+    480,
+    354,
+    354
+   ],
+   [
+    "equal",
+    480,
+    486,
+    354,
+    360
+   ],
+   [
+    "replace",
+    486,
+    489,
+    360,
+    363,
+    [
+     " - Open `http://127.0.0.1:8768/` -> **Dashboard** -> **MCP Tunnel** panel.",
+     " - Verify **Tunnel Mode** is `tailscale` and **Tailscale Exposure** is `public (Funnel - internet)` (the default in `v0.6.3`), then click **Start MCP Tunnel** if not already active.",
+     " - If Tailscale reports that Funnel is not enabled on your tailnet yet, open the link printed in the status box (Tailscale Admin Console) and click **Enable Funnel** once, then retry."
+    ]
+   ],
+   [
+    "equal",
+    489,
+    490,
+    363,
+    364
+   ],
+   [
+    "replace",
+    490,
+    492,
+    364,
+    366,
+    [
+     " - Go to **Gateway & Connect** -> **Gemini (Add MCP)** tab, check **Show secrets**, and copy the **Direct MCP Server URL** (`https://<your-pc>.ts.net/<token>/mcp`).",
+     " - *(Tip: you can also right-click the **Gemini Omni System Tray icon** -> **Salin URL MCP Aktif** to copy the live URL straight to your clipboard, or mint a time-limited token with `gemini-omni mcp-token --ttl 2h --scope full --json`.)*"
+    ]
+   ],
+   [
+    "equal",
+    492,
+    493,
+    366,
+    367
+   ],
+   [
+    "replace",
+    493,
+    497,
+    367,
+    371,
+    [
+     " - Open Gemini -> open **Settings / Tools / MCP / Extensions** -> click **Add MCP Server**.",
+     " - **Server Name:** `Gemini Omni`",
+     " - **Server URL:** paste `https://<your-pc>.ts.net/<token>/mcp` (or use `https://<your-pc>.ts.net/mcp` with header `Authorization: Bearer <token>` if custom headers are supported).",
+     " - Click **Save / Connect**."
+    ]
+   ],
+   [
+    "equal",
+    497,
+    498,
+    371,
+    372
+   ],
+   [
+    "replace",
+    498,
+    501,
+    372,
+    373,
+    [
+     " - Start a chat and mention `@Gemini Omni` (for example: *\"Check my PC system info and list files in my project folder\"*). Gemini will discover the 9 compact meta-tools (`omni_discover_tools`, `omni_call_readonly`, `omni_batch_read`, `omni_call_tool`, `omni_run_pipeline`, `omni_job_start`, `omni_job_status`, `omni_ctx_query`, `omni_skills_router`)."
+    ]
+   ],
+   [
+    "equal",
+    501,
+    508,
+    373,
+    380
+   ],
+   [
+    "replace",
+    508,
+    515,
+    380,
+    387,
+    [
+     "|Directory|Scope|Trust Tier|",
+     "|:---|:---|:---|",
+     "|`<project>/.agents/skills/<skill-name>/SKILL.md` or `.agent/skills/<skill-name>/SKILL.md`|Workspace|`trusted`|",
+     "|`~/.gemini/config/skills/<skill-name>/SKILL.md`|Global Gemini|`sandboxed`|",
+     "|`~/.agents/skills/<skill-name>/SKILL.md`|Global Agents|`sandboxed`|",
+     "|`~/.claude/skills/<skill-name>/SKILL.md`|Global Claude|`sandboxed`|",
+     "|Custom paths in `config.json` -> `skills.extra_roots[]`|Custom|`sandboxed`|"
+    ]
+   ],
+   [
+    "equal",
+    515,
+    521,
+    387,
+    393
+   ],
+   [
+    "replace",
+    521,
+    527,
+    393,
+    394,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    527,
+    528,
+    394,
+    395
+   ],
+   [
+    "replace",
+    528,
+    529,
+    395,
+    396,
+    [
+     " *(Optional: place extra guides or helper scripts inside `references/` or `scripts/` beside `SKILL.md`.)*"
+    ]
+   ],
+   [
+    "equal",
+    529,
+    546,
+    396,
+    413
+   ],
+   [
+    "replace",
+    546,
+    554,
+    413,
+    414,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    554,
+    555,
+    414,
+    415
+   ],
+   [
+    "replace",
+    555,
+    556,
+    415,
+    416,
+    [
+     " Then enable it with an explicit security policy (`allow`, `ask`, or `deny`) in the Dashboard or via CLI:"
+    ]
+   ],
+   [
+    "equal",
+    556,
+    561,
+    416,
+    421
+   ],
+   [
+    "delete",
+    561,
+    563,
+    421,
+    421
+   ],
+   [
+    "equal",
+    563,
+    570,
+    421,
+    428
+   ],
+   [
+    "replace",
+    570,
+    576,
+    428,
+    434,
+    [
+     "|Endpoint|Method / Auth|Purpose|",
+     "|:---|:---|:---|",
+     "|`http://127.0.0.1:8767/{token}/mcp`|Path token|Streamable HTTP (default for most clients)|",
+     "|`http://127.0.0.1:8767/mcp`|`Authorization: Bearer <token>` or `X-Api-Key: <token>`|Streamable HTTP without placing token in URL|",
+     "|`http://127.0.0.1:8767/{token}/sse`|Path token (messages at `/{token}/messages/`)|SSE transport (legacy clients; also `/sse` + `/messages/` with header auth)|",
+     "|`http://127.0.0.1:8767/health`|Minimal unauthenticated (extended with auth)|Readiness, tool counts, and tunnel status|"
+    ]
+   ],
+   [
+    "equal",
+    576,
+    584,
+    434,
+    442
+   ],
+   [
+    "replace",
+    584,
+    592,
+    442,
+    443,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    592,
+    603,
+    443,
+    454
+   ],
+   [
+    "replace",
+    603,
+    608,
+    454,
+    459,
+    [
+     "|Mode|Tools Advertised on `tools/list`|Best For|",
+     "|:---|:---|:---|",
+     "|`compact` *(default)*|**9 meta-tools** (`omni_discover_tools`, `omni_call_readonly`, `omni_batch_read`, `omni_call_tool`, `omni_run_pipeline`, `omni_job_start`, `omni_job_status`, `omni_ctx_query`, `omni_skills_router`)|Token-efficient sessions with hundreds of plugins/tools|",
+     "|`curated`|9 meta-tools + up to **15 core tools** (`get_system_info`, `read_file`, `write_file`, `edit_file`, `list_directory`, `search_files`, `run_command`, `git_status`, `git_diff`, `git_log`, `list_processes`, `list_windows`, `take_screenshot`, `memory_read`, `memory_write`)|Direct tool calling without flooding context|",
+     "|`full`|9 meta-tools + all policy-allowed raw tools|Clients that want every tool schema directly|"
+    ]
+   ],
+   [
+    "equal",
+    608,
+    623,
+    459,
+    474
+   ],
+   [
+    "replace",
+    623,
+    625,
+    474,
+    476,
+    [
+     " - Auto-discovered plugins (**REA**, **`rust-anything`**, **AGY**, **Claude**) appear under **Discovered Plugins**: click **Enable** (`allow`) or **Enable (Ask)** (`ask`), then **Sync All Plugins**.",
+     " - Custom servers: expand **Add or Manage Custom MCP Servers**, fill **ID Server**, **Transport** (`stdio` or `http`), **Command / URL**, and optional space-separated **Args**, then click **Add MCP Server**."
+    ]
+   ],
+   [
+    "equal",
+    625,
+    630,
+    476,
+    481
+   ],
+   [
+    "replace",
+    630,
+    657,
+    481,
+    482,
+    [
+     "…（27 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    657,
+    658,
+    482,
+    483
+   ],
+   [
+    "replace",
+    658,
+    659,
+    483,
+    484,
+    [
+     " *(On Windows, `npx`, `npm`, `uvx`, `bunx`, `.cmd`, and `.bat` commands are automatically executed via `cmd /c`. HTTP servers may respond with JSON or `data:` SSE lines.)*"
+    ]
+   ],
+   [
+    "equal",
+    659,
+    666,
+    484,
+    491
+   ],
+   [
+    "replace",
+    666,
+    669,
+    491,
+    492,
+    [
+     " Admin API endpoints (with `x-admin-token`): `GET /api/mcp-servers`, `POST /api/mcp-servers` (same JSON object as one entry in `servers[]`; saves atomically and calls `sync_registry`), and `DELETE /api/mcp-servers/{id}`."
+    ]
+   ],
+   [
+    "equal",
+    669,
+    677,
+    492,
+    500
+   ],
+   [
+    "replace",
+    677,
+    680,
+    500,
+    503,
+    [
+     " - **Windows 10/11:** Install with `winget install -e --id Tailscale.Tailscale` (or download the `.exe`/`.msi` from `tailscale.com/download`), then open the tray icon and click **Log in**. Gemini Omni detects `tailscale.exe` from `PATH` or `C:\\Program Files\\Tailscale\\tailscale.exe`.",
+     " - **macOS:** Install the **Standalone** or **App Store** app from Tailscale and symlink its CLI onto `PATH` (`sudo ln -s /Applications/Tailscale.app/Contents/MacOS/Tailscale /usr/local/bin/tailscale`), **or** install the open-source CLI via Homebrew (`brew install --formula tailscale && sudo brew services start tailscale && sudo tailscale up`). *(Port forwarding works with all three variants; sharing local files/directories with Funnel requires the open-source variant.)*",
+     " - **Linux:**"
+    ]
+   ],
+   [
+    "equal",
+    680,
+    690,
+    503,
+    513
+   ],
+   [
+    "replace",
+    690,
+    691,
+    513,
+    514,
+    [
+     " Confirm `\"BackendState\": \"Running\"` and a non-empty `\"DNSName\"` under `\"Self\"` (for example, `my-pc.tail1234.ts.net.`). Funnel requires Tailscale **v1.38.3 or newer**."
+    ]
+   ],
+   [
+    "equal",
+    691,
+    692,
+    514,
+    515
+   ],
+   [
+    "replace",
+    692,
+    695,
+    515,
+    518,
+    [
+     " - **DNS -> MagicDNS:** Enable **MagicDNS** (required for both `private` Serve and `public` Funnel).",
+     " - **DNS -> HTTPS Certificates:** Click **Enable HTTPS** and acknowledge that device and tailnet DNS names are recorded in public Certificate Transparency logs. Avoid repeatedly toggling HTTPS certificates, since exceeding Let's Encrypt rate limits can require up to a ~34-hour wait.",
+     " - **Access controls -> Funnel** *(only needed for `public` mode)*: Expand **Funnel** and click **Add Funnel to policy** (or add the `nodeAttrs` rule below as an Owner/Admin/Network admin). Public DNS records for new `*.ts.net` names can take up to ~10 minutes to propagate."
+    ]
+   ],
+   [
+    "equal",
+    695,
+    704,
+    518,
+    527
+   ],
+   [
+    "replace",
+    704,
+    706,
+    527,
+    529,
+    [
+     " - **Admin Dashboard (easiest):** Open `http://127.0.0.1:8768/` -> **MCP Tunnel** card -> select **Tunnel Mode** `tailscale`, **Tailscale Exposure** `private` (Serve, tailnet-only) or `public` (Funnel, internet), **HTTPS Port** (`443`, `8443`, or `10000`), then click **Start MCP Tunnel**. Copy the URL from **Active MCP Endpoint URL**.",
+     " - **CLI / `start.ps1`:**"
+    ]
+   ],
+   [
+    "equal",
+    706,
+    716,
+    529,
+    539
+   ],
+   [
+    "replace",
+    716,
+    718,
+    539,
+    541,
+    [
+     " *(Add `--tunnel-force-overwrite` only when calling `gemini-omni serve` directly and intentionally replacing an existing foreign mapping on that port.)*",
+     " - **`config.json` & Admin API:**"
+    ]
+   ],
+   [
+    "equal",
+    718,
+    722,
+    541,
+    545
+   ],
+   [
+    "replace",
+    722,
+    727,
+    545,
+    546,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    727,
+    735,
+    546,
+    554
+   ],
+   [
+    "replace",
+    735,
+    738,
+    554,
+    557,
+    [
+     " - Under the hood, Gemini Omni runs `tailscale serve --bg --https=<port> 127.0.0.1:<mcp_port>` (`private`) or `tailscale funnel --bg --https=<port> 127.0.0.1:<mcp_port>` (`public`).",
+     " - Generated URLs are saved to `public-url.txt`: `https://<dns>[:<port>]/{token}/mcp`, `/{token}/sse`, and `/health`.",
+     " - **Safety guards:** Startup rejects HTTPS ports other than `443`, `8443`, or `10000`, refuses to overwrite foreign Serve/Funnel mappings unless `force_overwrite` is `true`, and **refuses to escalate** a foreign private `Serve` mapping into a public `Funnel`. Stopping only tears down mappings owned by Gemini Omni:"
+    ]
+   ],
+   [
+    "equal",
+    738,
+    742,
+    557,
+    561
+   ],
+   [
+    "replace",
+    742,
+    743,
+    561,
+    562,
+    [
+     " - **Security tip for `public` Funnel:** Use short-lived `omni1.*` tokens (`gemini-omni mcp-token --ttl 30m --scope readonly --json`) instead of sharing your permanent master token URL, and consider setting `tunnel.tunnel_idle_timeout_minutes` (for example, `15` or `30`)."
+    ]
+   ],
+   [
+    "equal",
+    743,
+    757,
+    562,
+    576
+   ],
+   [
+    "delete",
+    757,
+    759,
+    576,
+    576
+   ],
+   [
+    "equal",
+    759,
+    763,
+    576,
+    580
+   ],
+   [
+    "replace",
+    763,
+    765,
+    580,
+    581,
+    [
+     " Add Multiple Google Accounts (Auto-Failover) "
+    ]
+   ],
+   [
+    "equal",
+    765,
+    775,
+    581,
+    591
+   ],
+   [
+    "replace",
+    775,
+    779,
+    591,
+    592,
+    [
+     " Auto-Start When You Log In (Windows, macOS, Linux) "
+    ]
+   ],
+   [
+    "equal",
+    779,
+    786,
+    592,
+    599
+   ],
+   [
+    "replace",
+    786,
+    792,
+    599,
+    600,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    792,
+    800,
+    600,
+    608
+   ],
+   [
+    "replace",
+    800,
+    814,
+    608,
+    609,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    814,
+    822,
+    609,
+    617
+   ],
+   [
+    "replace",
+    822,
+    832,
+    617,
+    618,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    832,
+    835,
+    618,
+    621
+   ],
+   [
+    "replace",
+    835,
+    839,
+    621,
+    622,
+    [
+     " Advanced Options (Custom Builds, Zero-Trust Tokens, Env Vars, Upgrades) "
+    ]
+   ],
+   [
+    "equal",
+    839,
+    857,
+    622,
+    640
+   ],
+   [
+    "replace",
+    857,
+    858,
+    640,
+    641,
+    [
+     " `admin.host` is locked to `127.0.0.1` and port collisions fail fast at startup."
+    ]
+   ],
+   [
+    "equal",
+    858,
+    872,
+    641,
+    655
+   ],
+   [
+    "replace",
+    872,
+    876,
+    655,
+    659,
+    [
+     " - `OMNI_CDP_BROWSER_BIN`: Custom path to Chrome/Brave/Edge/Chromium binary.",
+     " - `GEMINI_OMNI_MAINTENANCE_INTERVAL_SECS`: Override SQLite maintenance interval.",
+     " - `GEMINI_OMNI_TELEGRAM_TOKEN` / `GEMINI_OMNI_TELEGRAM_CHATS`: Telegram bot credentials & allowlisted chat IDs.",
+     " - `GEMINI_OMNI_LOOPBACK_UPSTREAM`: Local loopback upstream override for testing."
+    ]
+   ],
+   [
+    "equal",
+    876,
+    877,
+    659,
+    660
+   ],
+   [
+    "delete",
+    877,
+    879,
+    660,
+    660
+   ],
+   [
+    "equal",
+    879,
+    882,
+    660,
+    663
+   ],
+   [
+    "replace",
+    882,
+    884,
+    663,
+    664,
+    [
+     " Common Problems and How to Fix Them "
+    ]
+   ],
+   [
+    "equal",
+    884,
+    885,
+    664,
+    665
+   ],
+   [
+    "replace",
+    885,
+    906,
+    665,
+    682,
+    [
+     "|Problem|OS|Fix|",
+     "|:---|:---|:---|",
+     "|`error: feature edition2024 is required`|All|Your Rust version is older than 1.85. Run `rustup update stable` and check `rustc --version`.|",
+     "|`linker 'link.exe' not found`|Windows|Install Visual Studio Build Tools with **Desktop development with C++**, then reopen PowerShell.|",
+     "|`running scripts is disabled on this system`|Windows|Run `powershell -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\start.ps1` or start `.\\target\\release\\gemini-omni.exe serve`.|",
+     "|`HTTP 401 Unauthorized` on `:8081`|All|Pass `Authorization: Bearer <secret-token.txt>` or set `\"allow_unauthenticated_localhost\": true` under `\"gateway\"` in `config.json`.|",
+     "|`No Chrome/Brave/Edge binary found`|All|Install a Chromium browser or set `OMNI_CDP_BROWSER_BIN` to the full path of the browser executable.|",
+     "|Screen/mouse/keyboard tools fail|macOS|Grant **Screen Recording** and **Accessibility** permissions in **System Settings -> Privacy & Security**.|",
+     "|Build fails on `gtk-sys` / `libappindicator`|Linux|Install `libgtk-3-dev libayatana-appindicator3-dev` or build with `--no-default-features --features cdp-browser`.|",
+     "|Syncing cookies on a Headless Linux VPS|Linux|Forward port `8768` (`ssh -L 8768:127.0.0.1:8768 user@vps`) and use the browser extension locally with the VPS's `admin-token.txt`.|",
+     "|`PortCollision` / `address already in use`|All|Stop any running instance (`.\\scripts\\start.ps1 -Stop`) or pass `--gateway-port`, `--mcp-port`, `--admin-port`.|",
+     "|`Tailscale binary not found`|All|Install Tailscale (`winget install -e --id Tailscale.Tailscale` on Windows, `curl -fsSL https://tailscale.com/install.sh \\|sh` on Linux). On macOS, symlink `/Applications/Tailscale.app/Contents/MacOS/Tailscale` to `/usr/local/bin/tailscale` or run `brew install --formula tailscale`.|",
+     "|`Tailscale BackendState is '...'` / `MagicDNS name is empty`|All|Run `tailscale up` (or sign in via the tray app) and enable **MagicDNS** + **HTTPS Certificates** under **DNS** in the Tailscale Admin Console.|",
+     "|`Funnel not available` / cert rate limit|All|Tailscale v1.38.3+ is required. Add the `funnel` node attribute under **Access controls**, use HTTPS port `443`, `8443`, or `10000`, allow up to ~10 min for public DNS propagation, and avoid toggling HTTPS certs repeatedly (Let's Encrypt limit can require ~34h).|",
+     "|`ConflictRefused` / `refusing to escalate to public Funnel`|All|Another service owns that Tailscale HTTPS port. Pick `8443` or `10000`, inspect `tailscale serve status`, or pass `--tunnel-force-overwrite` (foreign private `Serve` mappings are never escalated to public `Funnel`).|",
+     "|`MCP server '...' initialize timed out`|All|Test the `stdio` command standalone (timeout is 20s). On Windows, `npx`/`npm`/`uvx`/`bunx`/`.cmd`/`.bat` are automatically wrapped with `cmd /c`.|",
+     "|`HTTP 401` on `/{token}/mcp` or `?token=`|All|Use the path token, `Authorization: Bearer <token>`, or `X-Api-Key`. Query strings (`?token=`) accept short-lived `omni1.*` tokens only by default (`server.mcp_allow_legacy_query_master_token: false`).|"
+    ]
+   ],
+   [
+    "equal",
+    906,
+    909,
+    682,
+    685
+   ],
+   [
+    "replace",
+    909,
+    915,
+    685,
+    691,
+    [
+     "|Mark|Service|Address|Purpose|",
+     "|:---:|:---|:---|:---|",
+     "|Gemini Omni general logo|**LLM Gateway**|`http://127.0.0.1:8081`|OpenAI (`/v1/chat/completions`, `/v1/models`, `/v1/responses`), Anthropic (`/v1/messages`, `/v1/messages/count_tokens`), Google (`/v1beta/models`), and `/v1/agent/run` endpoints with multi-account pooling, 429/401 failover, and up to 6 image attachments per request.|",
+     "|Gemini Omni MCP server logo|**PC MCP Server**|`http://127.0.0.1:8767`|Streamable HTTP (`/mcp`, `/{token}/mcp`), SSE (`/sse`, `/{token}/sse`), icon metadata (`/logo.png`), and minimal unauthenticated `/health` for local PC tools and external MCP plugins.|",
+     "|Gemini Omni Admin SPA logo|**Admin SPA & Agent**|`http://127.0.0.1:8768`|Localhost-only dashboard (assets embedded in the binary via `rust-embed`) for routing, usage limits, plugins, skills, access scope, approvals, undo snapshots, and local agent chat.|",
+     "|Gemini Omni Cookie Sync extension logo|**Cookie Sync Extension**|`extension/` (MV3)|Chromium extension (`v3.0.0`) that syncs multi-account Google session cookies, XSRF tokens, and detected Gemini model tiers directly to `127.0.0.1:8768`.|"
+    ]
+   ],
+   [
+    "equal",
+    915,
+    918,
+    691,
+    694
+   ],
+   [
+    "replace",
+    918,
+    925,
+    694,
+    695,
+    [
+     " Gemini Omni 7-Crate Workspace Architecture"
+    ]
+   ],
+   [
+    "equal",
+    925,
+    930,
+    695,
+    700
+   ],
+   [
+    "replace",
+    930,
+    945,
+    700,
+    715,
+    [
+     "|Command|Summary|",
+     "|:---|:---|",
+     "|`serve`|Start Gateway (`:8081`), MCP (`:8767`), and Admin (`:8768`) in one daemon|",
+     "|`doctor`|Check runtime readiness, SQLite FTS5, and local AGY skill roots (`--json`, `--live-probe`)|",
+     "|`status`|Print daemon readiness and version (`--json`)|",
+     "|`skills`|Sync and query indexed AGY / Open Agent Skills in SQLite FTS5 (`sync`, `search`)|",
+     "|`plugins`|Discover, enable, disable, and sync external plugins (REA, `rust-anything`, AGY, Claude)|",
+     "|`models`|Inspect or sync per-account Gemini Web models into `omni.db` (`sync`, `list`)|",
+     "|`tunnel`|Inspect or stop the Tailscale or Cloudflare MCP tunnel (`status`, `stop`)|",
+     "|`autostart`|Manage Windows boot auto-startup including Tailscale Funnel (`status`, `enable`, `disable`)|",
+     "|`mcp-token`|Mint a short-lived stateless HMAC TTL token (`omni1.*`, `full` or `readonly`, optional `--ip`)|",
+     "|`cdp-login`|Open an isolated Chromium login window via CDP (`--account <id>`)|",
+     "|`connect`|Generate, write, or remove client configs (`gemini`, `claude`, `opencode`, `codex`, `cursor`, or `all`)|",
+     "|`launch`|Start `claude` or `agy` in an isolated Gemini Omni env without changing global settings (`--dry-run` supported)|",
+     "|`relay`|Install tier-aware subagent relay files for `antigravity` or `claude`|"
+    ]
+   ],
+   [
+    "equal",
+    945,
+    957,
+    715,
+    727
+   ],
+   [
+    "replace",
+    957,
+    959,
+    727,
+    728,
+    [
+     " OpenAI Python SDK &amp; Google Gemini API examples "
+    ]
+   ],
+   [
+    "equal",
+    959,
+    964,
+    728,
+    733
+   ],
+   [
+    "replace",
+    964,
+    971,
+    733,
+    734,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    971,
+    974,
+    734,
+    737
+   ],
+   [
+    "delete",
+    974,
+    976,
+    737,
+    737
+   ],
+   [
+    "equal",
+    976,
+    983,
+    737,
+    744
+   ],
+   [
+    "replace",
+    983,
+    985,
+    744,
+    745,
+    [
+     " Brand Assets &amp; Visual Identity (<code>assets/brand/</code>) "
+    ]
+   ],
+   [
+    "equal",
+    985,
+    986,
+    745,
+    746
+   ],
+   [
+    "replace",
+    986,
+    987,
+    746,
+    747,
+    [
+     "All icons and social banners follow the repository design system (`design.md` and `assets/brand/DESIGN_PHILOSOPHY.md`): Obsidian (`#13161D`), Warm Paper (`#F4F5F7`), Terracotta (`#C2410C` / `#EA580C`), Teal (`#0F766E` / `#14B8A6`), and Amber (`#B45309` / `#F59E0B`)."
+    ]
+   ],
+   [
+    "equal",
+    987,
+    988,
+    747,
+    748
+   ],
+   [
+    "replace",
+    988,
+    994,
+    748,
+    754,
+    [
+     "|Asset|Source & Export|Synced Targets|",
+     "|:---|:---|:---|",
+     "|**General Logo**|`assets/brand/logo.svg`, `logo.png`|`web/logo.png` (128px), `web/favicon.png` (32px)|",
+     "|**MCP Server Logo**|`assets/brand/mcp-logo.svg`, `mcp-logo.png`|`web/mcp-logo.png` (served by `mcp.rs` at `/logo.png`)|",
+     "|**Extension Logo**|`assets/brand/extension-logo.svg`, `extension-logo.png`|`extension/icons/icon{16,32,48,128}.png`|",
+     "|**Repository Banner**|`assets/brand/banner.png` (1600x480)|GitHub social preview and release notes|"
+    ]
+   ],
+   [
+    "equal",
+    994,
+    995,
+    754,
+    755
+   ],
+   [
+    "replace",
+    995,
+    1000,
+    755,
+    756,
+    [
+     " Gemini Omni editorial repository banner"
+    ]
+   ],
+   [
+    "equal",
+    1000,
+    1005,
+    756,
+    761
+   ],
+   [
+    "replace",
+    1005,
+    1007,
+    761,
+    763,
+    [
+     "- AmajinXLab/gemini-pc-agent",
+     "- Sophomoresty/gemini-web2api"
+    ]
+   ],
+   [
+    "equal",
+    1007,
+    1009,
+    763,
+    765
+   ],
+   [
+    "replace",
+    1009,
+    1011,
+    765,
+    766,
+    [
+     "Licensed under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

@@ -4296,5 +4296,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e9a25a54b736": {
+  "identity": {
+   "one_liner": "开源数据摄取引擎，将数据库、Kafka、S3 复制到 Apache Iceberg 或 Parquet。",
+   "review": "OLake Go 是一个开源数据摄取引擎，用于将 PostgreSQL、MySQL、MongoDB、Oracle、DB2、MSSQL、Kafka 及 S3 中的数据复制到 Apache Iceberg 或纯 Parquet。支持全量同步、CDC 与增量同步，自动进行 schema 发现与演进，可根据目标查询引擎自动选择 Iceberg delete 格式。提供 Web UI（Docker Compose 一键部署）与 CLI（spec/check/discover/sync 等命令），支持 Helm、Docker、Airflow 等多种部署方式。表维护功能位于独立的 olake-fusion 仓库。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MongoDB、MSSQL 等 CDC 复制，以及 Oracle、DB2 的 JDBC 全量与增量同步",
+    "支持 Glue、Hive、JDBC、REST 等多种 Iceberg catalog，并可按目标查询引擎自动选择 delete 格式",
+    "提供 Web UI 与 CLI 两种操作方式，部署方式包含 Docker Compose、Kubernetes Helm 与 Airflow"
+   ],
+   "use_cases": [
+    "从 OLTP 数据库向 Iceberg 湖仓做全量与 CDC 复制",
+    "基于 S3 兼容对象存储搭建数据湖仓",
+    "Kafka 流数据以有界增量方式写入 Iceberg"
+   ]
+  },
+  "sha": "e9a25a54b736",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2011039e4835": {
+  "identity": {
+   "one_liner": "低代码数据管道框架，用 YAML/Python 编写，可移植到多种编排器、引擎与云",
+   "review": "Debussy 是开源数据管道框架，覆盖摄取、转换与反向 ETL。用户以 YAML 或 Python 描述管道，环境文件指定云、仓库与数据层，框架生成任务后交给 Airflow 或本地 `debussy run` 执行，内置 TRACER 分层与原始库（raw vault）。需 Python 3.11.5+，仅支持 Linux/macOS，Windows 需 WSL 2；2.0 目前处于候选发布阶段。",
+   "highlights": [
+    "提供 rdbms_ingestion 等即用模板，同一管道定义可在支持范围内更换编排器、引擎与云平台",
+    "支持 Airflow 3.4+ 与本地运行，引擎含 pandas、Spark、dbt，仓库含 BigQuery、Actian、DuckDB",
+    "TRACER 分层保留原始库每次加载，可重建表且重跑不产生重复数据；`debussy validate` 在运行前校验管道"
+   ],
+   "use_cases": [
+    "从 MySQL、PostgreSQL、SQL Server、SQLite 等数据库批量摄取数据到云仓库或 DuckDB",
+    "以 dbt、Spark 或 pandas 执行批量转换，并部署为 Airflow DAG 定时运行",
+    "将仓库数据反向 ETL 到关系数据库、对象存储（GCS/S3/ADLS）、SFTP 或本地路径"
+   ]
+  },
+  "sha": "2011039e4835",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5eeea93ace12": {
+  "identity": {
+   "one_liner": "Rust 编写的关系型数据库，实现 MS-TDS 协议与 T-SQL 以兼容 SQL Server 客户端",
+   "review": "casSQL 是用 Rust 编写的关系型数据库，实现 MS-TDS 7.4/8.0 协议与 T-SQL，使 SSMS、sqlcmd 及 ODBC/JDBC/.NET 驱动可直连；自带 WAL、MVCC 存储、.bak 备份与 RBAC，并附带图形工具 cas Management Studio。当前版本为 v0.2.0，处于 Alpha/Beta 阶段，README 明确提示存在进程崩溃后丢行的已知缺陷，建议用于开发、测试与轻负载，不作为唯一数据存储。",
+   "highlights": [
+    "实现 MS-TDS 7.4/8.0 协议与 T-SQL，支持 ODBC、JDBC、.NET 驱动及 sqlcmd 等客户端直连",
+    "自研存储引擎包含 WAL 与 MVCC，支持 .bak 备份与部分 .bak 文件的 RESTORE，含 RBAC 与 SQL Agent",
+    "v0.2.0 对外标识为 SQL Server 2025 RTM（17.0.1000.7，兼容级别 170），支持 Windows 身份验证（SSPI over TLS）"
+   ],
+   "use_cases": [
+    "需要 SQL Server 协议/工具链的开发、测试（homologação）环境",
+    "自动化任务与轻量数据负载",
+    "作为 Microsoft SQL Server .bak 文件的读取与部分恢复工具使用"
+   ]
+  },
+  "sha": "5eeea93ace12",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d22e673648f": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管邮件服务器套件，单二进制集成 SMTP/IMAP/JMAP/CalDAV/CardDAV",
+   "review": "RustPost 是一个以 Rust 为核心的自托管邮件服务器套件，将 SMTP、IMAP、JMAP、CalDAV、CardDAV、webmail 与管理面板集成在一个二进制中，供自行部署邮件服务的个人或组织使用。元数据存于 PostgreSQL，邮件正文可存文件系统或 S3 兼容存储；支持 ACME 证书、SPF/DKIM/DMARC 校验、DANE 与 MTA-STS。README 明确说明尚无稳定版本，存储格式可能变化，需要自行备份。",
+   "highlights": [
+    "提供 SMTP、IMAP4rev1/4rev2、JMAP、CalDAV、CardDAV、webmail 与 web 管理面板，打包为单一二进制",
+    "支持 SPF、DKIM、DMARC 入站验证、DNS 黑名单、DANE（RFC 7672）与 MTA-STS（RFC 8461）等邮件安全机制",
+    "元数据存 PostgreSQL，正文存文件系统或 S3 兼容桶（AWS、Garage、SeaweedFS、R2、B2），可用 `rustpost blobs migrate` 在两者间迁移"
+   ],
+   "use_cases": [
+    "自托管个人或团队的完整邮件与协作服务（邮件、日历、联系人共享、全局地址列表）",
+    "需要 DKIM、DANE、MTA-STS、SPF/DMARC 等入站与出站安全机制的邮件服务器部署",
+    "通过 Docker Compose 或浏览器安装向导快速搭建的单机到集群邮件环境"
+   ]
+  },
+  "sha": "4d22e673648f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7445351dd83a": {
+  "identity": {
+   "one_liner": "把多家云的免费额度组合成一个应用栈的开源 CLI",
+   "review": "FreeWeave 是一个 Node.js CLI，用 stack.yaml 声明应用组件（前端、后端、数据库、存储、队列、可观测），在 13 家云服务商的免费层中为其选择服务商并部署、互连。它以代码强制合规规则（每家一个账号、不重入 30 天内离开的服务商等），提供 plan/status/graph 等命令读取各服务商实际用量并在限额前预警。密钥存于操作系统钥匙串。需 Node 20+。",
+   "highlights": [
+    "支持 6 个层级的组件部署到 Cloudflare、Neon、Render、Google Cloud Run、Grafana 等 13 家服务商，用 stack.yaml 单一配置描述整个栈",
+    "后端可声明 ingress: internal，组件间通过每链路密钥签名请求，`up` 部署并逐条验证私有连接，graph 命令显示链路状态",
+    "status/watch 读取 8 家服务商的实际用量并预测限额耗尽时间，可推送到 Grafana；合规规则在代码中强制且不可关闭"
+   ],
+   "use_cases": [
+    "用多个免费层组合搭建真实应用（如 Cloudflare 前端 + Neon Postgres + Grafana 监控）的个人开发者",
+    "需要在多家服务商间迁移或重新放置组件并保留回滚能力的项目",
+    "希望在部署前通过 `npx freeweave demo` 无账号体验完整栈形态的开发者"
+   ]
+  },
+  "sha": "7445351dd83a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bb5cd78bd892": {
+  "identity": {
+   "one_liner": "解析指南针客户端本地缓存，提取0AMV活跃市值指数全历史数据的工具。",
+   "review": "该项目从指南针（Compass）客户端的本地 vdat 缓存文件中字节级反解出 0AMV（活跃市值）等同族指数的日线与分钟线，覆盖 1993-2026 年共 252,686 根日线，构建 SQLite 快照并通过加法恒等式逐日校验，同时生成交互式 K 线图页面。面向装有 Windows 指南针客户端的个人研究者，通过 update.ps1 或 Python 模块命令运行；项目声明数据仅供学习研究，不构成投资建议。",
+   "highlights": [
+    "通过 VSS 卷影快照绕过客户端独占锁读取缓存文件，客户端运行中即可取数，目录只读不写入",
+    "提供三种容器格式（日线 vdat、分钟线 min1/min15、名称表 nametbl.dat）的字节级解析，并对 0AMV+0DMV 恒等式做逐日校验",
+    "增量入库采用 upsert 语义，读不到的文件保留旧数据；每日更新全流程约 22 秒，可导出 CSV 与 ECharts 交互式 K 线页"
+   ],
+   "use_cases": [
+    "需要 0AMV 及沪/深/北交所同族指数 1993 年以来全历史日线与分钟线数据的本地研究",
+    "定时从指南针客户端增量提取行情缓存并交叉校验、导出 CSV/K 线页的自动化流程",
+    "对 vdat/min1 缓存二进制格式进行字节级解析技术研究"
+   ]
+  },
+  "sha": "bb5cd78bd892",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

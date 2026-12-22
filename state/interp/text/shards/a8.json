@@ -4202,5 +4202,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7d33854a7d38": {
+  "identity": {
+   "one_liner": "对同一应用的两个版本重放相同请求，比较响应与数据库写入差异",
+   "review": "VibeRaven 是一个用于运行中软件的对比工具：在内嵌 PostgreSQL 18（无需 Docker）上按迁移建库，重放 HTTP 请求到代码变更前后的两个版本，比较响应与写入的行。适用于维护 Node/Next.js 服务端应用及 Supabase 迁移、RLS 的开发者。限制：应用以当前 OS 权限运行，仅检测所列请求，并发时序未命中时可能漏报；不支持 Edge Functions、Storage 和 Auth。",
+   "highlights": [
+    "通过 npx 运行，在进程内启动 PostgreSQL 18，无需 Docker；每个版本从基于自身迁移的新建本地数据库开始",
+    "支持同一请求重发（幂等性检查）、双用户并发写、行级权限验证，以及跨版本会话迁移路径的枚举比较",
+    "提供 MCP stdio 服务器与 Claude Code、Codex、Cursor 等代理的 init 配置命令"
+   ],
+   "use_cases": [
+    "发布前后对比：检测两个版本各自通过测试但会话在版本间切换时出现响应或数据写入差异的场景",
+    "验证重试与并发行为：同一请求重发是否重复写入、两个并发事务是否产生重复订单或重复积分",
+    "测试 Supabase 迁移与 RLS 策略：本地 PostgREST 兼容 API 下验证匿名访问者行权限及迁移效果"
+   ]
+  },
+  "sha": "7d33854a7d38",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4897012a96f": {
+  "identity": {
+   "one_liner": "离线优先的自适应触打训练器，按每千词损失秒数排序薄弱键与二元组",
+   "review": "WeakKey 是一款面向 macOS、Windows 和 Web 的离线触打训练器，测量每次按键延迟与首试正确率，结合手指物理基线、经验贝叶斯平滑和英文二元组频率计算影响分，用真实英文单词生成针对性练习。支持 4 种键盘布局、7 类错误归因、中英文即时切换；无网络代码，数据存于 SQLite/IndexedDB，JSON 备份可跨端迁移。",
+   "highlights": [
+    "通过 impact = bigram_freq × (excess_latency + error_cost) ÷ 1000 公式量化每个按键和二元组每千词的损失秒数",
+    "自适应练习循环包含 3 轮冷启动校准、70% 针对性 + 30% 探测单词、自动毕业与冷却休息",
+    "支持 QWERTY/Colemak/Colemak-DH/Dvorak 四种布局的物理基线与 7 类错误归因、混淆矩阵"
+   ],
+   "use_cases": [
+    "练习者希望获得按秒损失的薄弱键/二元组排序，而非仅测速",
+    "需要在无网络环境下训练，数据完全本地存储并可跨平台迁移",
+    "使用非 QWERTY 布局或需要粘贴自定义文本进行隔离练习"
+   ]
+  },
+  "sha": "f4897012a96f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3973,5 +3973,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "811b0a440f19": {
+  "identity": {
+   "one_liner": "本地运行的 Flask+SQLite 基因组注释应用，离线检视 SNP 数据",
+   "review": "Phenotype 是一个本地基因组注释应用，用于导入 23andMe 或 Ancestry 风格的基因型文件并检视 SNP。数据保留在本地，不上传至托管服务。它将导入的基因型与 ClinVar、SNPedia、VEP 及 Promethease 风格报告的缓存来源结合，支持按 rsid/基因搜索、按合子型和 VEP 影响 过滤，并提供 REST API。README 注明该应用面向个人探索而非诊断。",
+   "highlights": [
+    "支持导入 23andMe/Ancestry 风格基因组文件、ClinVar 数据、VEP 输出和 Promethease HTML 报告",
+    "提供按 rsid/基因搜索，按合子型、VEP 影响、VEP 后果和严重程度过滤，及多种字段排序",
+    "提供 REST API（导入、导出 CSV/TSV/rsid 列表、抓取运行查询等接口）"
+   ],
+   "use_cases": [
+    "在本地离线环境检视消费者基因检测原始数据中的 SNP",
+    "结合 ClinVar、SNPedia 缓存与 VEP 注释查看变异信息",
+    "导出 build 37 变异列表并通过 Docker 运行 Ensembl VEP 后回导结果"
+   ]
+  },
+  "sha": "811b0a440f19",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "76a4b832a6bf": {
+  "identity": {
+   "one_liner": "面向 AI 代理的数据库访问层，代理提交 SQL、用户审批后在其数据库连接上执行。",
+   "review": "Gatekeeper 是一款桌面应用，AI 代理通过 MCP 提交 SQL，应用在用户的数据库连接上执行，代理不接触数据库凭据。每条连接默认处于 Read 权限，写操作需切换到 Write、删除需 Destructive 并逐条审批；Auto 模式下读操作通过本地检查和决策模型后自动执行。目前仅支持 PostgreSQL，MySQL 与 SQLite 标注为即将支持，Windows 版亦未发布。",
+   "highlights": [
+    "代理通过 MCP 提交 SQL 并获取结果，不接触数据库凭据",
+    "连接权限分 Read/Write/Destructive 三级，每项变更需单独审批，并记录审计日志（Audit Trail）",
+    "Auto 模式下读操作需通过本地检查与决策模型；模型仅接触 SQL 结构与标识符，不接触字面值或结果行"
+   ],
+   "use_cases": [
+    "让 AI 代理在人工审批下查询数据库（如统计逾期发票数量）",
+    "代理提出写操作（如 UPDATE 修复重复发票），由用户逐条审批执行",
+    "需要审计代理对生产数据库查询记录的团队"
+   ]
+  },
+  "sha": "76a4b832a6bf",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -71812,5 +71812,366 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "137dd3d5128d+2": {
+  "fn": "DanialSaebi/VanessaVPNPanel",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "VanessaVPNPanel "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    4,
+    1,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "فارسی"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    26,
+    5,
+    26
+   ],
+   [
+    "replace",
+    26,
+    33,
+    26,
+    33,
+    [
+     "|Mode|Setup|",
+     "|---|---|",
+     "|Automatic HTTPS|The wizard detects available TCP ports 80 and 443. Forward at least one directly from the internet. Caddy obtains and renews the certificate.|",
+     "|External reverse proxy|Configure HTTPS on Nginx, Caddy or Traefik on the same host first. Forward the original Host header to `127.0.0.1:8080` with buffering disabled. The wizard and panel provide examples.|",
+     "|Existing Certbot certificate|Import `fullchain.pem` and `privkey.pem` from `/etc/letsencrypt/live/<domain>/`. Keep Certbot renewal running on the host. A timer checks for replacements every 15 minutes.|",
+     "|Custom PEM certificate|Provide the full chain and unencrypted private key by local path in the wizard or upload over HTTPS or loopback. Replace them before expiry.|",
+     "|HTTP only|No domain or certificate required. Use a private tunnel to the default `http://127.0.0.1:8080`. Public binding requires explicit confirmation and transmits passwords and subscription links in clear text.|"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    49,
+    33,
+    49
+   ],
+   [
+    "replace",
+    49,
+    61,
+    49,
+    61,
+    [
+     "|Option|Action|",
+     "|---|---|",
+     "|1 · Install|Install dependencies and open the setup wizard.|",
+     "|2 · Update|Back up the database and settings, then update the panel while keeping accounts, usage and certificates.|",
+     "|3 · Uninstall|Remove the panel and its data. Backups are kept unless you confirm their deletion. Docker stays installed.|",
+     "|4 · Backup|Save a full ZIP beside the installation directory and print its path.|",
+     "|5 · Restore|Select a ZIP by number or enter its absolute path. Type `RESTORE` to confirm.|",
+     "|6 · Restart|Confirm to restart the selected services. Restarting OpenVPN disconnects VPN sessions.|",
+     "|7 · Live logs|Show the last 50 lines per selected service and follow new entries. Press Ctrl+C to return.|",
+     "|8 · Reset admin|Set a new administrator username and password from the server terminal.|",
+     "|9 · Select version|Install a specific release on a fresh server or switch an existing panel to that version.|",
+     "|0 · Exit|Close the menu.|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    90,
+    61,
+    90
+   ],
+   [
+    "replace",
+    90,
+    91,
+    90,
+    91,
+    [
+     "One application image runs the panel, HTTPS and VPN services. The official PostgreSQL image uses a private Unix socket without a published port. The release archive `vanessa-amd64.tar.gz` contains both images. Keep `data`, `tls`, `postgres` and `.env` private."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    91,
+    92
+   ],
+   [
+    "replace",
+    92,
+    93,
+    92,
+    93,
+    [
+     "Project structure and formatting"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "48645d3e663b+2": {
+  "fn": "code1ee/DMSync",
+  "clean_ver": "2",
+  "raw_lines": 48,
+  "ops": [
+   [
+    "equal",
+    0,
+    48,
+    0,
+    48
+   ],
+   [
+    "replace",
+    48,
+    53,
+    48,
+    53,
+    [
+     " - 选完连接会自动连库，把当前账号**有权限的模式**全部填进「模式」下拉；",
+     " - 默认选中连接里填的那个模式；若目标栏和源栏撞成同一个模式，会自动改选 `<源模式>_TEST`（存在时）；",
+     " - 源和目标指向同一个模式时，下一步会被拦下，不会自己覆盖自己。",
+     " - 同步类型三选一：**结构同步**（只改表结构）、**数据同步**（按主键比出增 / 改 / 删的行再写入）、**数据传输**（不比对，整表搬到目标库）。",
+     " 三者是独立任务，一次只做一件；多样都要，就跑完一遍再来一次。切换类型会清空已有的比对结果，需要重新比对。"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    53,
+    54
+   ],
+   [
+    "replace",
+    54,
+    64,
+    54,
+    64,
+    [
+     " - **数据传输**在这一步不比对、不看目标库、不统计行数，只读源库的表名列出来（通常 1 秒内），默认都不勾；",
+     " 建表与索引语句到第 3 步只为勾选的表生成。",
+     " 点「开始」直接执行，不再事先检查目标库、不弹确认。执行时逐表处理：目标没有这张表就按源表建表（含主键、索引）；",
+     " 目标已有同名表时按第 3 步底部的选项处理：",
+     " - **创建前删除目标对象**（默认勾）：部署脚本在建表语句前加 `DROP TABLE`；执行时已有表先删除再按源表重建写入，目标表上多出来的列和索引会丢（被外键引用删不掉时退回清空）；目标没有的表跳过 DROP 直接建；",
+     " - **遇到错误时继续**（默认不勾）：不勾时某张表失败就停止后面的表，勾了则跳过失败表继续传；",
+     " - 结构同步比表与列、索引、视图、序列；数据同步先比行数，默认只对**行数不同**的表按主键逐行比；",
+     " - 差异按 新增 / 修改 / 删除 分组，分组默认合上，点箭头展开；表头为 源对象 / 操作 / 目标对象 / 说明，",
+     " 目标对象列显示目标库里的同名对象（目标侧没有就留空）；",
+     " - 差异条目一律不预勾选，逐条勾选后再执行；底部「重新比对」可重跑。"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    64,
+    65
+   ],
+   [
+    "replace",
+    65,
+    67,
+    65,
+    67,
+    [
+     " 点「开始」后自动切到消息日志，实时显示进度 / 成功 / 错误 / 时间和逐条执行记录；点「开始」才真正改库。",
+     " - 跑完右下按钮变成「完成」，点了回到第一步，可以接着做另一种同步。"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    69,
+    67,
+    69
+   ],
+   [
+    "replace",
+    69,
+    70,
+    69,
+    70,
+    [
+     " 数据同步按主键 INSERT / UPDATE / DELETE 全量写入，不限制行数。日志随时可点右上「运行日志」看。"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    77,
+    70,
+    77
+   ],
+   [
+    "replace",
+    77,
+    78,
+    77,
+    78,
+    [
+     "|选项|默认|作用|"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    78,
+    79
+   ],
+   [
+    "replace",
+    79,
+    80,
+    79,
+    80,
+    [
+     "|行数相同的表也逐行比对|不勾|数据比对时连行数一致的表也比一遍，慢很多，只在怀疑内容被动过时用|"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    85,
+    80,
+    85
+   ],
+   [
+    "replace",
+    85,
+    86,
+    85,
+    86,
+    [
+     "|对象类型|状态|说明|"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    86,
+    87
+   ],
+   [
+    "replace",
+    87,
+    99,
+    87,
+    99,
+    [
+     "|表|已纳入|目标缺表可整表新建（含主键、索引、默认值、非空）|",
+     "|表·列|已纳入|缺列 `ALTER TABLE ADD`，定义不同 `MODIFY`，目标多列可勾选 `DROP COLUMN`|",
+     "|索引|已纳入|按「列 + 是否唯一」配对比，缺的补建，定义不同的重建/删除|",
+     "|视图|已纳入|定义不同用 `CREATE OR REPLACE VIEW` 重建|",
+     "|序列|已纳入（仅新增）|目标缺的序列按源库当前值建；已存在的不改|",
+     "|表数据|已纳入|按主键逐行算出增 / 改 / 删，执行时逐行绑定写入|",
+     "|唯一键 / 检查约束|已纳入（数据传输）|建表后按源库定义 `ALTER TABLE ADD CONSTRAINT`；可在「选项」里关掉|",
+     "|外键|已纳入（数据传输）|所有表建完、数据写完再统一 `ADD CONSTRAINT`，带 `ON DELETE` 规则；被引用表不在本次范围内时会记一条失败日志|",
+     "|触发器|已纳入（数据传输）|直接取字典里的完整建触发器语句执行（达梦 `ALL_TRIGGERS.TRIGGER_BODY` 存的就是 DDL）|",
+     "|表 / 列注释|已纳入（数据传输）|每表拼一个匿名块批量执行，3.7 万条列注释也只需几百毫秒|",
+     "|存储过程 / 函数 / 包|暂未纳入|属于程序逻辑，建议用官方 DTS 或人工评审后迁移|",
+     "|物化视图 / 同义词 / 外部链接 / 自定义类型 / 全文索引|暂未纳入|数量通常为 0，真需要时再按现场补|"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    106,
+    99,
+    106
+   ],
+   [
+    "replace",
+    106,
+    107,
+    106,
+    107,
+    [
+     "|分组|选项|默认|"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    107,
+    108
+   ],
+   [
+    "replace",
+    108,
+    116,
+    108,
+    116,
+    [
+     "|创建|创建表（目标不存在时）|开|",
+     "|创建|创建目标模式（不存在时）|关|",
+     "|创建|创建前删除目标对象|开|",
+     "|表|包含索引 / 唯一键 / 外键约束 / 检查约束 / 触发器 / 注释|全开|",
+     "|表|包含自动递增（`IDENTITY`）|开|",
+     "|表|复制序列|关|",
+     "|高级|遇到错误时继续|关|",
+     "|高级|每批次的行数|5000|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    141,
+    116,
+    141
+   ],
+   [
+    "replace",
+    141,
+    166,
+    141,
+    142,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    167,
+    142,
+    143
+   ],
+   [
+    "delete",
+    167,
+    168,
+    143,
+    143
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

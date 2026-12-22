@@ -4004,5 +4004,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ebf9cdffecdd": {
+  "identity": {
+   "one_liner": "Grafana 后端插件，将 SQLite 数据库作为数据源接入 Grafana",
+   "review": "该插件是一个 Grafana 后端数据源插件，用于把设备文件系统上的 SQLite 数据库文件接入 Grafana 查询与可视化。核心机制包括：默认以只读模式打开数据库（query_only 与 mode=ro 双重限制）、阻止访问 grafana.db 内部库、支持 unix epoch 与 RFC3339 字符串推断时间列、提供部分时间序列宏及 $__from/$__to 变量的告警支持。适合已在 Grafana 服务器本地持有 SQLite 文件、具备数据源编辑权限管理能力的运维与开发人员使用。",
+   "highlights": [
+    "默认以只读（query_only 与 mode=ro）方式打开数据库，可通过配置项调整",
+    "支持将 unix 秒级时间戳与 RFC3339 字符串列转换为 Grafana 时间类型",
+    "提供 $__unixEpochGroupSeconds 宏（含 NULL 填充，最多生成 100 万行）及告警用 $__from/$__to 变量"
+   ],
+   "use_cases": [
+    "将 Grafana 所在主机文件系统中的 SQLite 数据文件用于面板查询与时序展示",
+    "对本地 SQLite 数据配置 Grafana 告警并按时间范围过滤",
+    "通过 provisioning 方式批量配置 SQLite 数据源"
+   ]
+  },
+  "sha": "ebf9cdffecdd",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d4d9e2a6a13": {
+  "identity": {
+   "one_liner": "自托管分布式任务调度与编排系统，基于 Docker 执行舰队运行定时与手动工作流",
+   "review": "Chronoverse 是一个可部署在用户自有基础设施上的分布式任务调度与编排系统，提供 HTTP API、gRPC 微服务、Kafka 事件驱动 workers，并在 Docker 容器中执行任务。它将 PostgreSQL、ClickHouse、Redis、Meilisearch 组合为事务状态、日志存储/检索与会话层，支持 Docker Compose 与 Kubernetes（Kustomize）部署。使用者需自行配置多项密钥，Kubernetes 运行时节点需安装 Docker Engine。",
+   "highlights": [
+    "支持按 cron 表达式（指定 IANA 时区）自动运行或按需手动触发工作流，工作流分为 HEARTBEAT 健康检查与 CONTAINER 容器化任务两类",
+    "通过 idempotency keys、事务性 outbox、租约机制、Redis 协调镜像拉取等实现可重放的安全执行；任务日志存入 ClickHouse 并由 Meilisearch 提供检索，支持 SSE 实时输出",
+    "runtime-agent 注册 Docker 节点，jobs-service 在认领时分配运行时归属，worker 经 mTLS 的 Docker socket proxy 执行任务而不直接挂载 Docker socket"
+   ],
+   "use_cases": [
+    "在自有服务器或 Kubernetes 集群上运行定时容器化任务（如按计划执行的作业、健康检查）",
+    "需要保留任务日志并支持全文搜索、原始下载与实时流式查看的执行场景",
+    "多节点 Docker 环境下的集中式工作流管理，含通知、执行时长统计等分析数据"
+   ]
+  },
+  "sha": "2d4d9e2a6a13",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e1b39ee19d6c": {
+  "identity": {
+   "one_liner": "自托管银行账户与交易聚合查看器，基于 FastAPI、HTMX 与 SQLite",
+   "review": "该项目是一个自托管的银行账户和交易查看器，从 SimpleFIN 等金融数据服务商聚合数据到单一信息流，技术栈为 Python、FastAPI、HTMX、SQLite，以 uv workspace 管理。适合个人理财用户自行部署。使用前需通过 SimpleFIN Bridge 等服务器获取 setup token；仅支持单实例运行，provider 请求不支持私有网络地址的桥接。",
+   "highlights": [
+    "支持 SimpleFIN 数据源，后台按 SYNC_INTERVAL_MINUTES 定时同步，首次同步抓取 90 天历史",
+    "使用 Docker Compose 部署，数据存储于 transaction_data 卷，启动时自动运行 Alembic 迁移",
+    "内置注册与登录限流、CSRF 令牌、CSP 安全头，并拒绝指向私有地址的 provider 链接"
+   ],
+   "use_cases": [
+    "个人用户自托管聚合多家银行的账户与交易记录",
+    "每月查看各月份支出合计的消费统计",
+    "通过 CLI（finance 命令）做快速查询和脚本化访问"
+   ]
+  },
+  "sha": "e1b39ee19d6c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "21893cdfa40a": {
+  "identity": {
+   "one_liner": "gorm 的维护分支，保持同 API 与结构体标签，支持四大数据库驱动",
+   "review": "ormy 是 gorm 的维护 fork，为 gorm 代码提供改导入路径即可迁移的兼容方案，附带 postgres、mysql、sqlite、sqlserver 驱动，并在每次变更时对四种数据库运行 CI。迁移用官方给出的 sed 脚本改 import 路径；gorm 插件（如 gen、dbresolver）暂不可用。首个发布为 v0.1.0，1.0 前次版本可能改 API，需 Go 1.25+，采用 MIT 许可证。",
+   "highlights": [
+    "保留 gorm 的 API、gorm:\"...\" 结构体标签、接口与配置键，提供 sed 脚本批量替换导入路径以迁移代码",
+    "支持 postgres、mysql、sqlite、sqlserver 四种驱动，CI 对四种数据库运行测试",
+    "包含 ormyvet 静态检查工具，报告 Raw、Where、Order 等调用中非常量字符串的 SQL 参数"
+   ],
+   "use_cases": [
+    "已使用 gorm 且希望获得持续合并修复的项目，通过改导入路径迁移",
+    "需要 PostgreSQL、MySQL、SQLite、SQL Server 多数据库支持的 Go ORM 应用",
+    "开发阶段排查 N+1 查询（查询计数告警）与潜在 SQL 注入风险（ormyvet）的项目"
+   ]
+  },
+  "sha": "21893cdfa40a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb42df3cf1d3": {
+  "identity": {
+   "one_liner": "嵌入式 Rust 商务引擎，进程内运行于单个 SQLite 文件，含 MCP 与 11 种语言绑定",
+   "review": "StateSet iCommerce 是一个以 Rust 编写的嵌入式商务与 ERP 运行时，在进程内对单个数据库文件运行，覆盖订单、库存、支付、退款、退货、订阅与复式记账。面向需要在本地或离线环境中运行商务逻辑、并让 AI 代理受控执行写操作的开发者。写入默认仅预览，需 --apply 与策略授权；提供 SHA-256 审计链、128 位精确十进制金额运算，通过 npm CLI 与 MCP 服务器接入。",
+   "highlights": [
+    "进程内运行于单个 SQLite 文件，支持离线/气隙环境，双许可 MIT OR Apache-2.0",
+    "默认拒绝的 Trust Kernel 策略、128 位精确十进制预算、幂等命令与可离线验证的 SHA-256 审计链",
+    "提供 MCP 服务器（本地 stdio 与 Streamable HTTP）、自托管商店服务器（含 /shop 店面、OpenAPI 3.1）及 11 种语言绑定"
+   ],
+   "use_cases": [
+    "为 Claude Desktop、Cursor 等 MCP 客户端配置受控商务代理沙箱",
+    "在笔记本、家用服务器或 VPS 上自托管包含店面与结账的完整商店",
+    "将 Shopify CSV 导出迁移至单个 SQLite 文件并离线校验审计链"
+   ]
+  },
+  "sha": "cb42df3cf1d3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a590f158b74f": {
+  "identity": {
+   "one_liner": "本地优先桌面应用，文档、线程、表格与日历共享本地 Postgres 存储",
+   "review": "Snaglet 是一款 MIT 许可的 macOS 桌面应用，将 Markdown 文档、多智能体线程、自建表格、日历和智能体记忆存放在本地 Postgres 数据库中，并可关联磁盘上的项目文件夹。智能体通过本地嵌入模型按关键词和语义检索工作区内容。需要 macOS 14+ 与 Apple Silicon，应用自带数据库，建议 16 GB 内存。注意本地存储不代表全程离线，发给托管模型的信息仍会离开本机。",
+   "highlights": [
+    "数据统一存于本地 Postgres（~/.snaglet），支持快照备份与恢复",
+    "智能体可用本地嵌入模型进行关键词与语义搜索，并支持定时唤醒和 TypeScript 钩子",
+    "模型来源可选托管服务或本地 Ollama/LM Studio，且支持 MCP 双向（客户端与服务器）"
+   ],
+   "use_cases": [
+    "在关联的项目文件夹旁维护计划、会话记录与智能体记忆",
+    "需要多智能体协作（互相提及）与按日程自动化执行任务的工作区",
+    "希望数据保留在本机、通过备份快照管理工作区的人员"
+   ]
+  },
+  "sha": "a590f158b74f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5708f52eac60": {
+  "identity": {
+   "one_liner": "面向学校与课程机构的自托管招生 CRM，基于 Next.js 与 PostgreSQL。",
+   "review": "该仓库实现一个从线索获取到缴费入学的招生 CRM，包含线索评分、带 SLA 的管道阶段、自动化引擎、WhatsApp/SMS/邮件外发、费用与优惠券、申请流程及免密学生门户。技术栈为 Next.js 15、PostgreSQL 16、Drizzle，由一个 Web 进程加一个后台 worker 组成，通过 Docker Compose 部署，MIT 许可。适合需要自建招生系统的学校、学院和课程机构。",
+   "highlights": [
+    "提供线索管道：阶段与子阶段带 SLA、入口门槛与流转规则，支持轮询或基于规则的路由",
+    "内置自动化引擎，支持 16 种动作类型、首次匹配路由、运行历史与 dry-run 模式",
+    "通过单条外发路径统一 WhatsApp、SMS 和邮件，包含频率上限、安静时段、DND 等联系治理机制"
+   ],
+   "use_cases": [
+    "学校或课程机构自托管管理招生线索，从咨询表单、落地页、WhatsApp 或电话接入到缴费入学",
+    "需要将现有招生 CRM 数据通过 CSV 导入（含列映射、去重、dry run 与撤销）迁移到自有服务器",
+    "招生团队按角色分工协作，需按个人、团队或组织范围限制线索数据访问"
+   ]
+  },
+  "sha": "5708f52eac60",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

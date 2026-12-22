@@ -3507,5 +3507,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cffddadf10e0": {
+  "identity": {
+   "one_liner": "英西双语技术词典，提供 JSON API 与 MCP 服务器访问 616 个词条",
+   "review": "Tidbit 是一个面向非工程师的英西双语技术术语词典，目前包含 9 个主题下的 616 个词条，每个词条含一句话定义、类比、示意图、要点和官方文档链接，并标注难度级别。内容以 JSON 文件存储，通过构建脚本生成静态页面、JSON API 和 MCP 服务器，部署于 Cloudflare Pages。无需注册账号，无跟踪。",
+   "highlights": [
+    "提供 /v1/terms.json 与 /v1/terms/<slug>.json 的 JSON API，含 OpenAPI 规范、RFC 9457 错误格式与 RateLimit 响应头",
+    "在 /mcp 提供 Streamable HTTP 的 MCP 服务器，支持 search_terms、get_term、list_topic、term_of_the_day 四个工具",
+    "词条以 content/entries/*.json 存储，中英（英西）双语同文件；构建脚本验证词条并生成每个 URL 的 HTML 与 Markdown 双版本"
+   ],
+   "use_cases": [
+    "非工程背景读者按每日一词方式学习技术术语，从基础词条沿内链进阶到高级主题",
+    "AI 代理或开发程序通过 JSON API、llms.txt 或 MCP 服务器读取词条内容",
+    "贡献者通过在线表单或提交 issue 的方式新增词条，由 CI 校验并转为 pull request"
+   ]
+  },
+  "sha": "cffddadf10e0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f7050274813": {
+  "identity": {
+   "one_liner": "用 GitHub Actions 定时任务替代常驻主机的 Tidbyt 显示应用集合",
+   "review": "该项目把 Tidbyt 显示应用的运行载体从常驻主机迁移到 GitHub Actions cron：每个应用抓取公开数据、渲染 64×32 PIL 图像并通过 HTTP API 推送到设备。适合拥有 Tidbyt 设备、希望无服务器部署的开发者。设备 token 存于 Secrets，未配置的设备自动跳过；cron 有 5 分钟下限且负载时可能延迟，时间敏感应用会受影响。",
+   "highlights": [
+    "每个应用抓取公开数据源（如 Celestrak、CoinGecko、USGS、ESPN），渲染 64×32 图像并按 cron 计划推送到 Tidbyt HTTP API",
+    "共享库 lib/tidbyt.py 提供设备列表、push()、字体与退出码逻辑，新增应用只需实现抓取+渲染并复制一个 workflow yml",
+    "HA-bridge 类应用通过 tailscale/github-action 步骤加入 tailnet 后读取 Home Assistant REST API"
+   ],
+   "use_cases": [
+    "无需 NAS、服务器或本地常驻依赖，在公开仓库上以免费 Actions 分钟数运行 Tidbyt 屏幕",
+    "按 10 分钟到每日不等的频率显示 ISS 位置、比特币价格、新闻、地震、体育赛果等公开数据",
+    "通过 Tailscale 隧道在 Tidbyt 上显示私有 Home Assistant 数据（太阳能、温控、电池、漏水、门锁状态）"
+   ]
+  },
+  "sha": "2f7050274813",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3640,5 +3640,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "abf728d5cdc5": {
+  "identity": {
+   "one_liner": "为 AI 助手提供 RouterOS 文档检索的 MCP 服务器，以 SQLite FTS5 实现检索",
+   "review": "rosetta 是一个 MCP 服务器，将 MikroTik RouterOS 文档、CLI 参考字段、70 余个版本的命令树、约 150 个硬件产品规格、更新日志和约 750 个 YouTube 视频转录收入单个 SQLite 数据库，用 FTS5 全文检索替代向量嵌入，无需 API 密钥。可通过 RouterOS 7.22+ 的 /app 以容器形式部署在路由器上，或用 Bun 在本地以 stdio 运行。文档仅覆盖 RouterOS v7。",
+   "highlights": [
+    "包含约 400 页文档、约 5,000 条命令、约 3,000 条性能测试数据和约 1,300 条设备别名，由 routeros_stats 工具报告当前数据库的具体计数",
+    "使用 SQLite FTS5 全文检索（BM25 排序 + porter 词干化）作为检索层，不需要向量数据库或 API 密钥",
+    "提供终端 TUI 浏览器可直接检索数据库，无需 AI 客户端"
+   ],
+   "use_cases": [
+    "在 RouterOS 7.22+ 路由器（x86/ARM64）上以 /app 容器部署，供局域网内任意 MCP 客户端查询 RouterOS 文档",
+    "通过 bunx 在本地为 VS Code Copilot、Claude Code/Desktop、Cursor、OpenAI Codex 等支持 stdio 的 MCP 客户端接入 RouterOS 知识库",
+    "查询特定 RouterOS 7 版本的命令树、属性定义、更新日志条目及硬件规格与基准测试数据"
+   ]
+  },
+  "sha": "abf728d5cdc5",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "905f25a15352": {
+  "identity": {
+   "one_liner": "基于 Tauri 2 + Rust 的 Windows 动态凹槽硬件实时监控桌面应用，无需管理员权限。",
+   "review": "NotchFlow 是一款面向 Windows 10/11 用户的桌面硬件监控应用，通过 Win32 实现的动态凹槽窗口显示 CPU、RAM、GPU、FPS、网络等遥测数据。基于 Rust、Tauri 2、React 19 与 SQLite 构建，支持英/波斯语（RTL）双语及双皮肤界面。安装器为 NSIS currentUser 模式，无需管理员权限；因未做商业签名，首次安装可能触发 SmartScreen 提示。采用 MIT 许可证。",
+   "highlights": [
+    "通过 DXGI 与动态加载的 nvml.dll 采集 CPU、RAM、多 GPU、存储、FPS、风扇转速、电池等实时遥测数据",
+    "提供 9 种凹槽锚点位置、混合 DPI 多显示器支持、悬浮置顶、悬停显示与全屏自动隐藏",
+    "包含 17 个可自定义组件的可视化布局编辑器、6 条告警规则、7 个内置配置文件及基于 SQLite 聚合的多时间窗口图表"
+   ],
+   "use_cases": [
+    "希望将硬件监控数据以凹槽形式常驻屏幕边缘的 Windows 用户",
+    "需在无管理员权限环境中部署监控系统或开机自启的场景",
+    "英/波斯语双语（含 RTL 布局）用户的本地化桌面监控需求"
+   ]
+  },
+  "sha": "905f25a15352",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b84b855fa66c": {
+  "identity": {
+   "one_liner": "基于 Postgres+pgvector 的公司级共享记忆库，人和智能体经 MCP 读写。",
+   "review": "kosha 用单个 Postgres（pgvector）存储团队持久知识，按 fact/lesson/howto 三类编目，人和智能体经 OAuth 后通过 whoami/remember/recall/profile 四个 MCP 工具平等读写，知识修正以 supersession 标记替代删除。通过 Docker Compose 一键运行，服务默认限定在 tailnet 内访问；嵌入与 LLM 判断需配置 OpenAI 兼容端点。",
+   "highlights": [
+    "提供四个 MCP 工具（whoami/remember/recall/profile），recall 为向量+全文混合检索（RRF 融合）",
+    "记忆写入经质量门控与去重/替代检查，修正时旧条目标记 superseded 并链接新条目",
+    "以 Docker Compose 单命令启动，含 WAL-G 备份/PITR 与按实体导出导入"
+   ],
+   "use_cases": [
+    "多智能体/多人团队共享经验，一个智能体保存的教训供其他智能体召回",
+    "将既有会话 JSONL 通过 backfill 脚本蒸馏为公司记忆",
+    "通过 Next.js 网页端以 3D 图浏览实体簇与记忆替代链"
+   ]
+  },
+  "sha": "b84b855fa66c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a70d99666ea": {
+  "identity": {
+   "one_liner": "基于 React 与 Express 的全栈时尚电商系统，含前台商店与管理后台。",
+   "review": "VYRO Fashion 是一个围绕街头服饰品牌定位的全栈时尚电商平台，面向顾客购物与商家运营两类使用者。前台提供商品浏览、购物车、收藏、订单追踪与多语言界面；后台覆盖商品、订单、库存与促销码管理。后端采用 Express 运行于 Cloudflare Workers，生产数据库为 TiDB Cloud，本地开发使用 MySQL/MariaDB，需 Node.js 22+ 并配置环境变量。",
+   "highlights": [
+    "前台支持商品搜索、购物车、收藏、客户账户、多语言界面与订单追踪",
+    "后台提供仪表盘分析、商品/订单/库存管理与促销码管理，库存支持按尺码管理与变动历史",
+    "结账流程在服务端实现库存校验、促销校验与幂等处理，取消订单可恢复库存"
+   ],
+   "use_cases": [
+    "搭建自有品牌线上服装商店并集中管理商品与库存",
+    "需要前端 React + 后端 Express 部署到 Cloudflare Workers 的电商参考实现",
+    "使用 MySQL 兼容数据库进行本地开发、TiDB Cloud 生产部署的项目实践"
+   ]
+  },
+  "sha": "7a70d99666ea",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

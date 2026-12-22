@@ -39320,5 +39320,360 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "940ce04ef762+2": {
+  "fn": "imayushdev/SPOTLIGHT",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Java Spring Boot React MySQL Docker k6"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "**🚀 Live Demo** · **🎥 Walkthrough Video**"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    11,
+    8,
+    9,
+    [
+     "> ⚠️ The backend runs on a free-tier cloud host. If the first request is slow, the instance is waking up (see Cold-start handling)."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    13,
+    9,
+    11
+   ],
+   [
+    "replace",
+    13,
+    26,
+    11,
+    12,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    30,
+    12,
+    16
+   ],
+   [
+    "replace",
+    30,
+    31,
+    16,
+    17,
+    [
+     "|Problem|Question I wanted to answer|"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    17,
+    18
+   ],
+   [
+    "replace",
+    32,
+    36,
+    18,
+    22,
+    [
+     "|**Race conditions**|How do you guarantee a seat is never sold twice under simultaneous requests?|",
+     "|**Query performance**|How do you avoid full-table scans when filtering shows by movie, theater, and time?|",
+     "|**Production reliability**|How do you keep a cloud-hosted API and database responsive after idle periods?|",
+     "|**Verification**|How do you *prove* it works under load instead of assuming it does?|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    60,
+    22,
+    46
+   ],
+   [
+    "replace",
+    60,
+    67,
+    46,
+    47,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    69,
+    47,
+    49
+   ],
+   [
+    "replace",
+    69,
+    70,
+    49,
+    50,
+    [
+     "|Layer|Tech|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    50,
+    51
+   ],
+   [
+    "replace",
+    71,
+    76,
+    51,
+    56,
+    [
+     "|Frontend|React + Vite on **Vercel**|SPA on a global CDN; backend URL injected via env vars|",
+     "|Backend|Spring Boot on **Render**|Multi-stage Docker build, stateless JWT security|",
+     "|Database|**TiDB Cloud** (MySQL-compatible)|ACID transactions, unique constraints, composite indexes|",
+     "|Movie metadata|**TMDB API**|Posters and trailers fetched live, so the DB stays small and purely transactional|",
+     "|Keep-alive|Scheduled cron pings|Prevents idle sleep of backend and DB connections|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    94,
+    56,
+    74
+   ],
+   [
+    "replace",
+    94,
+    95,
+    74,
+    75,
+    [
+     "|Index|Columns|Serves|"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    96,
+    75,
+    76
+   ],
+   [
+    "replace",
+    96,
+    99,
+    76,
+    79,
+    [
+     "|`idx_shows_movie_starts`|`(movie_id, starts_at, active)`|\"Upcoming active shows for this movie\"|",
+     "|`idx_shows_theater_starts`|`(theater_id, starts_at)`|\"Schedule for this theater\"|",
+     "|`idx_show_seats_show_id`|`(show_id)`|Rendering the seat map without a full scan|"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    117,
+    79,
+    97
+   ],
+   [
+    "replace",
+    117,
+    118,
+    97,
+    98,
+    [
+     "- **Fix:** Optimistic locking on `Show`, the `uk_show_seat` unique constraint, and an atomic `@Transactional` boundary (see above)."
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    98,
+    99
+   ],
+   [
+    "replace",
+    119,
+    120,
+    99,
+    100,
+    [
+     "### 2. Cold starts on free-tier cloud "
+    ]
+   ],
+   [
+    "equal",
+    120,
+    133,
+    100,
+    113
+   ],
+   [
+    "replace",
+    133,
+    134,
+    113,
+    114,
+    [
+     "Scripts live in `/load-tests`."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    135,
+    114,
+    115
+   ],
+   [
+    "replace",
+    135,
+    136,
+    115,
+    116,
+    [
+     "|Scenario|What it does|Expected result|"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    137,
+    116,
+    117
+   ],
+   [
+    "replace",
+    137,
+    139,
+    117,
+    119,
+    [
+     "|**Flash-sale seat contention**|Many virtual users `POST /bookings` for the *same seat* on the *same show* simultaneously|Exactly **1** `201 Created`; all others `409 Conflict`; `available_seats` drops by exactly 1; **zero double bookings**|",
+     "|**Browse + seat-map reads under write load**|Concurrent users query shows and seat availability while bookings happen|Reads stay responsive and consistent|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    143,
+    119,
+    123
+   ],
+   [
+    "delete",
+    143,
+    147,
+    123,
+    123
+   ],
+   [
+    "equal",
+    147,
+    154,
+    123,
+    130
+   ],
+   [
+    "replace",
+    154,
+    164,
+    130,
+    131,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    203,
+    131,
+    170
+   ],
+   [
+    "replace",
+    203,
+    209,
+    170,
+    171,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    211,
+    171,
+    173
+   ],
+   [
+    "replace",
+    211,
+    212,
+    173,
+    174,
+    [
+     "**Ayush** · GitHub · LinkedIn"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

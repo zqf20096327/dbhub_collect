@@ -3922,5 +3922,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cbc33cc9e3b5": {
+  "identity": {
+   "one_liner": "汇总多来源 CVE 与 PoC 数据的零 API 索引仓库，每 24 小时更新一次。",
+   "review": "该仓库通过 GitHub Actions 定期抓取 CVEProject/cvelistV5、Nuclei、ExploitDB、Metasploit、CISA KEV 与 EPSS 等数据源，归一化去重后生成含 CVE 条目、风险评分与 PoC 链接的 JSON 索引，供 SOC 团队、渗透测试人员与威胁情报系统本地查询，无需 API 密钥；README 中的宣传性表述需读者自行甄别。",
+   "highlights": [
+    "每 24 小时通过 GitHub Actions 聚合多个数据源，无需调用 API，避免速率限制",
+    "提供 0-100 利用风险评分，综合 KEV、EPSS、CVSS、PoC 证据与时效性（见 docs/SCORING.md）",
+    "提供压缩 JSON 架构与 CLI 查询示例，可用 curl、jq 等标准工具本地检索"
+   ],
+   "use_cases": [
+    "按 CVE 编号检索对应 PoC 链接、Nuclei 模板或 ExploitDB 条目",
+    "结合 CISA KEV 与 EPSS 字段筛选在野利用状态的漏洞清单",
+    "作为 RAG 系统的漏洞情报数据层，读取压缩 JSON 格式的索引文件"
+   ]
+  },
+  "sha": "cbc33cc9e3b5",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

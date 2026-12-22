@@ -4060,5 +4060,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "87499720cf14": {
+  "identity": {
+   "one_liner": "在编码代理编辑前提供团队审查教训的工具",
+   "review": "Rigour 是一个面向 Claude Code、Cursor、Codex 等编码代理的工具，在编辑前生成附带来源的简报，内容来自团队书面规则、过往审查教训和历史修复；推送前对分支变更运行可证明性检查。命令行使用 Node.js 22.13+，内置检查本地运行且无需模型密钥。团队共享依赖自托管的 Postgres 数据库存储教训，不存储代码。采用 MIT 许可，当前版本为 7.6。",
+   "highlights": [
+    "在编辑前为文件生成最多三条简报，注明来源（AGENTS.md 等规则文件、审查教训、历史修复）",
+    "推送前对变更运行检查，仅在可证明错误时阻塞；默认 report-only 模式",
+    "通过 learn 命令把修复提交转为教训，并指出同类问题的其他代码位置"
+   ],
+   "use_cases": [
+    "为使用 Claude Code、Cursor 或 Codex 的团队在代理编辑前注入团队规则与历史教训",
+    "推送前对分支变更做本地检查，拦截不存在的包导入或真实凭据",
+    "将已修复的 bug 沉淀为教训，定位同一错误的其他代码，供团队通过自托管 Postgres 共享"
+   ]
+  },
+  "sha": "87499720cf14",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da7dd9ea4def": {
+  "identity": {
+   "one_liner": "单用户自托管的云沙箱编码代理控制平面，跨线程持久记忆",
+   "review": "ankacloud 是一个用 FastAPI 与 SQLite 构建的自托管控制平面，用于管理运行在一次性云沙箱（E2B 等，支持 Local Docker）中的编码代理。代理本体为未修改的 ankaloop，控制平面负责线程注册、沙箱生命周期、消息中继与记忆持久化。单用户设计，通过 Web UI 配置即可运行，无需环境变量文件；提供 Telegram 接入与看板视图。",
+   "highlights": [
+    "一线程一沙箱，记忆、人格文件（SOUL/IDENTITY/AGENTS.md）与技能集中存储并注入每个沙箱",
+    "沙箱空闲自动暂停、到期前延长，销毁后可从控制平面会话备份重建并回放事件流",
+    "GitHub 凭证由提供方侧注入（E2B 经出口代理），沙箱内只见占位符，支持项目绑定仓库、分支工作与 gh pr create"
+   ],
+   "use_cases": [
+    "需要跨任务保留决策记忆与人格的单人后台编码代理",
+    "通过 Web 看板或 Telegram 管理多个并行线程的远程任务",
+    "用 Docker Compose 或 systemd 在本地/裸机上自托管运行"
+   ]
+  },
+  "sha": "da7dd9ea4def",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83f69faa6354": {
+  "identity": {
+   "one_liner": "安卓原生富文本备忘录，Compose+SQLite 本地存储，可选 WebDAV 同步",
+   "review": "一款面向 Android 8.0+ 设备的本地优先备忘录应用，采用 Kotlin 与 Jetpack Compose 实现，富文本编辑基于原生 EditText 与自定义 Span，数据存于本地 SQLite（WAL 模式）。支持可选配置 WebDAV 双向同步（含原生无损与 Markdown 两种模式），隐私笔记支持指纹/人脸解锁。通过 Releases 下载 APK 安装，源码以 GPL-3.0 许可开源，可用 JDK 21 与 Android SDK 从源码构建。",
+   "highlights": [
+    "基于原生 EditText 与自定义 Span 的富文本编辑，支持标题/正文/等宽段落、五色高亮、勾选清单、表格与手绘插图",
+    "本地 SQLite（WAL 模式）存储，默认离线使用；可选 WebDAV 双向同步，提供原生无损与 Markdown 双模式，凭据经 Android Keystore AES-256-GCM 加密",
+    "隐私笔记支持系统指纹/人脸或独立密码（PBKDF2 本地校验）两种保护模式，查看时自动开启 FLAG_SECURE 防截屏"
+   ],
+   "use_cases": [
+    "需要纯本地离线存储、无账号体系的个人备忘录场景",
+    "多 Android 设备间通过坚果云/Nextcloud/自建 NAS 等 WebDAV 服务同步笔记",
+    "与 iOS/Mac 端 Obsidian、Taio 等编辑器通过 Markdown 文件双向编辑同一套笔记"
+   ]
+  },
+  "sha": "83f69faa6354",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb1a4bd2e85f": {
+  "identity": {
+   "one_liner": "自托管个人空间与编码代理合一的 Rust 应用，本地模型驱动私人助手",
+   "review": "Agentum 是一个自托管应用，将邮件、日历、笔记与编码代理（Claude Code、Codex、OpenCode、Cursor）整合在同一界面。架构为一个 axum + SQLite 的 hub 二进制（内嵌 Leptos/WebAssembly 前端），加每台机器上运行的 agentd 守护进程；私人助手（Secretary）通过 Ollama 本地模型运行。需 Rust 工具链及 wasm 相关工具链构建，hub 需置于 TLS 代理后。",
+   "highlights": [
+    "个人空间支持多账户邮件（IMAP 及 Google/Microsoft 登录）、iCloud/Google/Outlook 日历、笔记、Journal 与基于 Ollama 本地模型的语音聊天助手",
+    "代理空间提供 Claude Code、Codex、OpenCode、Cursor 的线程监控、diff/git/终端/侧聊/定时消息等工具，并以看板展示各代理工作",
+    "线程周边工具均为插件（manifest + 服务端 + Web 端），plugins/ 目录内置 23 个；Secrets 标签页以掩码字段管理 .env 密钥，值不落入线程、日志或 hub 数据库"
+   ],
+   "use_cases": [
+    "在自有小型服务器（如树莓派）上集中管理多账户邮件、日历与笔记",
+    "在多台机器上远程查看、引导编码代理的工作并回应其权限请求",
+    "以本地模型处理私人数据，配合 Eardrop 会议笔记生成 Journal 与站会内容"
+   ]
+  },
+  "sha": "fb1a4bd2e85f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "843639c528b9": {
+  "identity": {
+   "one_liner": "基于 Git 私有仓库同步的多客户端 AI 对话归档与 SQLite FTS5 检索系统",
+   "review": "AIPersistSystem 将 Cursor、Claude Code/Desktop、OpenAI Codex 等客户端的本地对话存储以只读快照方式导出为统一 JSONL，存入用户自建的私有 Git 仓库实现跨设备同步，并用 SQLite FTS5 建本地全库索引，配 Windows 全键盘搜索浮窗 adias。采集按机器目录分片、大会话自动拆分。面向需要在本地离线保存并检索多客户端 AI 对话的 Windows 用户。",
+   "highlights": [
+    "采集层以只读快照/SQLite Online Backup 不锁库方式将 Cursor、Claude Code/Desktop、Codex 等客户端对话转为统一 JSONL，保留 thinking、tool_use、tool_result 与内联代码块",
+    "存储层由用户私有 Git 仓库承载，按 /<machine>/<project>/<YYYY-MM> 分片，大单会话按 48 MiB 自动分片，建议媒体配 Git LFS",
+    "adias 浮窗支持 project:/machine:/title:/date: 筛选语法、30 天缓存与全库 FTS5 双速检索，并内置流式 AI 问答（Gemini/OpenAI/Claude 协议，经环境变量读取 Key）"
+   ],
+   "use_cases": [
+    "多设备使用多个 AI 编码客户端，需要离线集中归档对话历史",
+    "按关键词、项目、机器、日期检索历史对话并展开完整上下文",
+    "将历史对话召回能力以 Agent Skill 模板挂载到 AI Agent"
+   ]
+  },
+  "sha": "843639c528b9",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

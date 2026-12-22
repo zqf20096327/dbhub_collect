@@ -3896,5 +3896,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "671ec08a8b24": {
+  "identity": {
+   "one_liner": "基于 DBML 的双向关系数据库建模工具，提供桌面、Web CLI 与 VS Code 三端形态。",
+   "review": "该项目是一个以 .dbml 文件为唯一事实来源的关系数据库建模工具，包含 Rust+GPUI 桌面应用、WebAssembly 版 Web CLI 和 VS Code 扩展三种形态。支持在编辑器与画布间双向实时编辑，布局元数据存于独立的 .dbml.layout.json sidecar。适用于需要文本化、可版本管理数据库模型的开发者；注意 macOS 仅支持 Apple Silicon，Linux 需 glibc 2.35+。",
+   "highlights": [
+    "严格 DBML 作为单一事实来源，兼容 dbdiagram.io；布局信息保存在排序键的 .dbml.layout.json sidecar 中，便于 Git diff",
+    "DBML 编辑器与可视化画布双向实时同步，视觉编辑生成最小文本补丁并保留注释与格式",
+    "支持生成 PostgreSQL、MySQL、SQLite、SQL Server、Oracle 的 SQL up/down 迁移脚本，可与 git HEAD 或只读连接的数据库做差异比对"
+   ],
+   "use_cases": [
+    "在 VS Code 或桌面端以 ERD 图方式可视化编辑 .dbml 数据库模型，并通过 Git 管理模型与布局变更",
+    "对比模型与线上数据库（只读）差异，生成 up/down SQL 迁移脚本",
+    "通过 dbml run 启动本地 Web 工作台，或用 Docker 自托管 Web 服务器进行多端协作建模"
+   ]
+  },
+  "sha": "671ec08a8b24",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "22bf7325bc13": {
+  "identity": {
+   "one_liner": "自托管的 AI 编码代理看板，提供 HTTP API 与 CLI 供代理认领、处理并移交工单。",
+   "review": "agentboard 是一个自托管看板服务，供 AI 编码代理通过 HTTP API 认领、处理和移交工单，人类用户以邮箱登录通过 SSE 实时查看变更。代理认领工单采用比较并交换机制，冲突时返回 409。服务器零外部依赖，基于 Node ≥ 24 的 node:http 与 node:sqlite 运行；不执行代理本身，也不包含截止日期、优先级或角色管理，所有人类用户均可管理。",
+   "highlights": [
+    "每个代理拥有独立的 API key，API 以名称寻址列、人和项目，GET /api 以 Markdown 返回完整 API 文档",
+    "工单认领基于比较并交换实现，并发认领冲突时返回 409；变更通过 SSE 实时推送并带活动流",
+    "服务器零依赖运行于 Node ≥ 24（node:http / node:sqlite），前端为无构建步骤的原生 JS，README 记载在 5 万工单规模下 API 调用耗时 1–20 毫秒"
+   ],
+   "use_cases": [
+    "为多个 AI 编码代理（如 Claude Code、Codex）提供共享任务看板，以独立 key 归属每个代理的操作",
+    "自托管场景下部署，供人类通过浏览器实时监督代理的工作进展与移交",
+    "通过 kb CLI 或任意能发 HTTP 请求的脚本，以编程方式管理工单、列与项目"
+   ]
+  },
+  "sha": "22bf7325bc13",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

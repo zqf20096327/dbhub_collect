@@ -3792,5 +3792,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "71510c549e27": {
+  "identity": {
+   "one_liner": "开源自托管协作工作区，集成文档、数据库、白板与通话于单容器",
+   "review": "Flowplan 是一个开源（AGPL-3.0）自托管工作区，面向团队提供文档、多视图数据库、白板、日记、项目工单、表单、工作流与通话等功能。默认单容器运行 SQLite，可选 PostgreSQL、Redis、S3 组成集群；AI 默认关闭，可接 Ollama 或 OpenAI 兼容服务。支持 OIDC/LDAP 登录与 Markdown/CSV 导入导出。",
+   "highlights": [
+    "单容器部署，默认 SQLite，可选 PostgreSQL 集群与 Helm Chart；镜像支持 amd64/arm64",
+    "文档含块编辑器与版本历史，数据库支持 23 种属性和表格、看板、日历、时间线等多种视图",
+    "支持 OIDC/LDAP/SCIM 单点登录、双因素认证与端到端加密空间；可导入 Notion、Confluence、Obsidian 等数据"
+   ],
+   "use_cases": [
+    "团队需要在一个自托管实例中管理文档、看板、白板和每日日志",
+    "已使用 Notion、Confluence 等工具并希望迁移数据的工作区场景",
+    "需要可选本地 AI（Ollama）并按功能与人员控制 AI 访问权限的私有部署"
+   ]
+  },
+  "sha": "71510c549e27",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68909b0b203f": {
+  "identity": {
+   "one_liner": "基于 Docker 打包的 Adminer 数据库管理工具，单 PHP 文件运行，支持多种数据库。",
+   "review": "该项目将 Adminer（单 PHP 文件的数据库管理工具）打包为多种 Docker 镜像，覆盖 MySQL、PostgreSQL、SQLite、MongoDB、Oracle、MSSQL 等数据库类型，按数据库家族提供独立镜像变体（full、mysql、pgsql、mongo、mssql、oracle、dg 等），镜像基于 Alpine 或 Debian Bookworm。使用者通过 docker run 启动容器并在浏览器中访问管理界面，可借助环境变量覆盖默认配置（内存限制、上传大小、监听端口、PHP worker 数、主题等）。默认所有插件关闭，可按需启用 Autologin 与 Server List 插件。适用于希望通过 Docker 部署数据库管理界面的运维与开发人员。",
+   "highlights": [
+    "提供多个镜像变体：full（MySQL/PostgreSQL/MongoDB/SQLite）、mysql、postgres、mongo、mssql、oracle-11/12/19、dg，README 列出的部分镜像体积在 8–16mb 范围",
+    "支持通过环境变量配置 memory_limit、上传大小、端口、worker 数、主题，并可启用 Autologin 和 Server List 插件（默认禁用）",
+    "内置约 28 个可选主题（如 adminer-dark、dracula 等），主题名不存在时容器会列出全部可用主题"
+   ],
+   "use_cases": [
+    "通过一条 docker run 命令为 MySQL、PostgreSQL、MongoDB 等数据库启动 Web 管理界面",
+    "使用 Autologin 或 Server List 插件实现免登录或服务器下拉列表连接预配置的数据库服务器",
+    "通过 make build / make test 流程本地构建和测试各变体镜像"
+   ]
+  },
+  "sha": "68909b0b203f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b5a43eb02cd0": {
+  "identity": {
+   "one_liner": "Go 单二进制 VLESS 与 SSH-over-WebSocket 隧道服务器，内置流量配额与订阅门户。",
+   "review": "VexTunnel 是一个 Go 编写的单二进制隧道服务器，在 linux/amd64 与 linux/arm64 上运行，提供 VLESS TCP/WS+TLS 与 SSH-WS/WSS 接入，用户、配额与流量数据存于 SQLite。面向需要自托管代理隧道的 Linux VPS 运维者。其 SSH 核心不创建系统用户、不调用 os/exec，六类流量可在单个 TLS 端口复用；配额达到硬上限即切断会话。管理面板默认绑定 127.0.0.1:8089。",
+   "highlights": [
+    "单二进制实现 VLESS（TCP/WS+TLS）与 SSH-WS/WSS，无外部运行时依赖，内置 Full-Cone NAT UDPGW",
+    "SQLite 存储用户与配额，SSH/VLESS 共享原子级 TCP+UDP 字节计费与硬上限、到期与 max_devices 限制",
+    "提供 Web 管理面板（127.0.0.1:8089）、订阅门户 /sub/<token> 及 vextunnel cli/doctor 命令行工具"
+   ],
+   "use_cases": [
+    "在自托管 VPS 上为 v2rayNG、Hiddify、Shadowrocket、Clash/sing-box 等客户端提供 VLESS 或 SSH 隧道订阅",
+    "需要按用户配额、到期时间与设备数管理多个代理账号的运营场景",
+    "单端口复用多种协议接入，或与已有 Xray/Nginx/3X-UI 服务共存并通过端口冲突检测迁移端口"
+   ]
+  },
+  "sha": "b5a43eb02cd0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9f11dee8ca3": {
+  "identity": {
+   "one_liner": "基于 Rust/Tauri 的 Windows 本地 Web 开发集成环境，便携单文件夹运行",
+   "review": "Liberty 将 Nginx、PHP 8.0–8.6、MySQL 及数据库编辑器整合为一个便携文件夹，面向 Windows 10/11 上的 Laravel 与 PHP 本地开发。每个 www 子文件夹映射为带 HTTPS 证书的 .test 站点；默认数据库账号无密码，程序尚未代码签名，数据存于自身文件夹内。",
+   "highlights": [
+    "www 目录下每个文件夹自动映射为 name.test 站点，各配独立证书；PHP 多版本并存并可按站点选择",
+    "内置数据库编辑器，支持行编辑、SQL、关系图、CSV 导入导出、备份恢复，默认 MySQL，可选 MariaDB 或 PostgreSQL",
+    "提供 Laravel 工具面板：健康检查、.env 预览写入、Vite/queue/scheduler 管理、迁移快照，另有 Redis、Meilisearch、RustFS、Mailpit 等附加服务与 MCP 服务器"
+   ],
+   "use_cases": [
+    "在 Windows 上本地开发与运行 Laravel/PHP/Symfony/WordPress 项目，通过 .test 域名访问",
+    "浏览和编辑本地 MySQL/PostgreSQL/SQLite 数据，执行 SQL 与 CSV 导入导出",
+    "管理 Laravel 队列、定时任务、日志与邮件测试，或通过 MCP 让编码代理查看健康状态与日志"
+   ]
+  },
+  "sha": "e9f11dee8ca3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

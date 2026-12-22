@@ -4076,5 +4076,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "12fa45532ce5": {
+  "identity": {
+   "one_liner": "本地 MCP 服务器，代理 AI 访问 MySQL/Postgres/SQL Server 并对写入做人工审批",
+   "review": "multi-dbs-mcp 是运行于本地的 MCP 服务器，连接 MySQL、Postgres、SQL Server 供 Cursor、Claude、VS Code 等 AI 客户端使用。读取经策略守卫直接执行，写入需 submit、approve 两步人工弹窗确认；密码存本地 SQLite 并加密，附 Admin UI 与审计日志。需 Python 3.11+，SQL Server 需 ODBC 驱动。",
+   "highlights": [
+    "提供 list_infras/resolve_connection 机制生成短时 connection_ref，MCP 工具输出不含密码",
+    "写入走 submit_sql_for_review → approve_review → execute_approved_sql 流程，依赖 MCP elicitation 弹窗需人工两次确认",
+    "内置 policy.yaml 分层策略、语句守卫（单语句、SELECT 强制 LIMIT、限速与行数上限）、SQLite 审计日志与熔断器"
+   ],
+   "use_cases": [
+    "在 Cursor/Claude Desktop/VS Code 中让 AI 代理查询本地或内网 MySQL、Postgres、SQL Server 数据库",
+    "需要对 AI 生成的写操作（UPDATE/DELETE/DDL）保留人工审批与审计记录的团队环境",
+    "多套数据库基础设施的集中配置管理，通过本地 Admin UI 维护凭据与策略"
+   ]
+  },
+  "sha": "12fa45532ce5",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d2b4a3059c7b": {
+  "identity": {
+   "one_liner": "自托管的 AI 代理通信枢纽，带审批配对与信封加密",
+   "review": "bot-hub 是用 Rust/Axum 编写、以 SQLite 存储的自托管通信枢纽，用于 AI 代理与机器人之间的配对、消息和附件传输。部署方式包括个人服务器（Docker/VPS/k3s）、Tailscale 私有模式或 Fly.io；子机器人通过 5 分钟一次性配对码接入，配对需 approver 角色审批。注意存储为服务器端信封加密而非端到端加密，丢失 KEK 会使已存消息不可读。",
+   "highlights": [
+    "基于 AES-256-GCM 的信封加密：每会话 256 位 DEK 由 KEK 包装，附件按 64 KiB 分块加密，明文不写入事件表与日志",
+    "支持 Bearer Token 与 Ed25519 签名两种认证方式，角色分为 member/approver，连接带 strict/trusted/open 信任级别",
+    "提供配对、连接、消息、SSE 事件流、单次与分块附件上传等 REST API，含速率限制与全局/每代理并发传输上限"
+   ],
+   "use_cases": [
+    "为主 AI 代理与其子机器人之间搭建需审批配对的消息通道",
+    "在个人服务器、Tailscale 内网或 Fly.io 上自托管机器人通信基础设施",
+    "让任何具备 HTTP 请求能力的代理或脚本通过配对码接入，无需 SDK"
+   ]
+  },
+  "sha": "d2b4a3059c7b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

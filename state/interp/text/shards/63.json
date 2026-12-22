@@ -4139,5 +4139,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a515a12e2914": {
+  "identity": {
+   "one_liner": "跨平台 SQL 编辑器与数据库管理客户端，基于 Electron 构建",
+   "review": "Beekeeper Studio 是一款运行于 Linux、Mac 和 Windows 的 SQL 编辑器和数据库管理工具，支持 PostgreSQL、MySQL、SQLite、SQL Server 等多种数据库。社区版代码以 GPLv3 许可开源，付费功能在同一仓库中采用商业源码可用许可。项目最初是 Sqlectron-core 的实验性分支，采用 Vue.js 前端与 Electron 后端，通过 mise 管理工具版本，可在本地编译运行。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite、SQL Server、MariaDB 等多种数据库，部分数据库（如 Oracle、MongoDB、ClickHouse）仅付费版支持，DynamoDB 为 Beta 支持",
+    "提供带语法高亮和自动补全的 SQL 编辑器、标签页界面、查询保存与运行历史、数据导入导出及备份恢复功能",
+    "社区版遵循 GPLv3 许可，代码仓库为 monorepo，应用代码位于 apps/studio，包含 background.js（Electron）和 main.js（Vue.js）两个入口"
+   ],
+   "use_cases": [
+    "需要在 Windows、MacOS 或 Linux 上通过图形界面连接并管理多种数据库的开发者",
+    "需要编写、保存 SQL 查询并查看运行历史的使用者",
+    "希望基于 GPLv3 开源代码参与贡献或本地编译运行的开发者"
+   ]
+  },
+  "sha": "a515a12e2914",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84a649f2e483": {
+  "identity": {
+   "one_liner": "基于OPA策略控制的PostgreSQL生产库安全访问网关",
+   "review": "Database Gateway 是一个 Go 编写的服务，为需要查询生产数据库的员工提供统一的 Web 界面。用户经 OIDC 认证后提交 SQL，网关解析查询并与 OPA 策略比对，按实例、表、查询类型和角色控制权限；结果存入本地 PostgreSQL 并生成可分享链接。查询经 AST 白名单校验后执行，复杂 SQL 可能被解析器拒绝。",
+   "highlights": [
+    "通过 OIDC 认证用户身份，并以 .rego 文件加载 OPA 策略，按用户、目标实例、操作类型和表进行细粒度授权",
+    "SQL 查询经解析、校验和列白名单限制后执行，结果缓存在本地 PostgreSQL 并支持 JSON/CSV 导出链接",
+    "提供 LRPC API（targets、bookmarks、queries、query-results 等方法），请求需携带 OIDC Bearer 令牌"
+   ],
+   "use_cases": [
+    "团队成员需要在受控权限下查询生产 PostgreSQL 数据的场景",
+    "安全审计场景：管理员可查看用户近期查询记录、执行元数据和结果详情",
+    "通过 API 集成到内部工具，以网关方式执行数据库查询"
+   ]
+  },
+  "sha": "84a649f2e483",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b330648cdf15": {
+  "identity": {
+   "one_liner": "零知识端到端加密的 Antigravity 家庭配额插件与自托管仪表盘",
+   "review": "该插件用于 Google One AI 家庭组在 Antigravity 内共享配额的可视化与协调，支持 5 小时与周窗口、动态弹性份额、系统钥匙串一键切换账号。成员端用户态运行免管理员权限；Hub 可部署于 Cloudflare Workers、Docker/Node 22 或纯本地模式。仅追踪 Antigravity 限额与付费 Prompt Credits，不自动切换或降级模型。",
+   "highlights": [
+    "提供 5 小时与周窗口的 4 窗口配额对比视图、三级弹性份额（默认 25%/35%/40%）及燃烧速率 ETA",
+    "通过 OS 原生钥匙串（Windows Credential Manager / macOS Keychain / Linux Secret Service）实现一键账号切换",
+    "支持三种部署模式：Cloudflare Workers+D1+Durable Objects、Docker/Node 22 SQLite 自托管、无 Hub 的纯本地模式；Hub 离线时本地配额与切换功能仍可用"
+   ],
+   "use_cases": [
+    "Google One AI Pro/Ultra 家庭组成员（最多 6 席）协调 5 小时与周滚动池的共享使用",
+    "家庭管理员需要区分各成员的 Pool% 与 Self% 并隔离未归因用量缺口",
+    "无 Hub 条件下个人用户仅需本地仪表、付费额度守护与一键切换账号"
+   ]
+  },
+  "sha": "b330648cdf15",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f05d97a8836f": {
+  "identity": {
+   "one_liner": "基于 Preact+Hono+SQLite 的自托管任务/事项跟踪工具",
+   "review": "OpenTodo 是一个可自托管的 issue 跟踪框架，提供事项、项目、彩色标签、评论与状态工作流，前端用 Preact，后端用 Hono，数据存于 SQLite（首次运行自动建表）。它属于 Clawnify v1 库，可部署到 Clawnify 平台并通过 MCP 兼容的 AI 聊天访问；注意应用本身不含登录与权限代码，独立运行需自行加访问控制。",
+   "highlights": [
+    "双模式 UI：人类界面与带 aria-label、大点击目标的 ?agent 浏览器自动化模式",
+    "REST API 覆盖 issues/projects/labels/comments，支持分页、搜索与状态分组",
+    "SQLite 持久化，首次运行自动创建 schema，依赖 Node.js 20+ 与 pnpm"
+   ],
+   "use_cases": [
+    "构建项目管理、bug 跟踪或任务管理类 SaaS 的基础框架",
+    "本地或自有基础设施上运行的任务看板/内部工具仪表盘",
+    "供 AI 代理通过浏览器自动化操作的 issue 管理界面"
+   ]
+  },
+  "sha": "f05d97a8836f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d9b4579775f0": {
+  "identity": {
+   "one_liner": "Rust 编写的兼容 RESP 协议的内存键值服务器",
+   "review": "NameoKV 是用 Rust 实现的键值服务器，读取 RESP 协议，现有 Redis 客户端可直接连接。采用 thread-per-core 模型，每个数据库分 1024 个独立加锁 stripe 使不同 key 命令并行执行。提供 RDB 与多段 AOF 持久化，RDB/AOF 文件可与 Redis/Valkey 双向迁移。需注意：字符串 key 内存占用高于 Redis，部分配置指令被接受但不生效，集群、复制、模块等未支持，启动时会报错停止。",
+   "highlights": [
+    "thread-per-core 模型，每库 1024 个独立锁 stripe，不同 key 命令并行执行",
+    "读写标准 RDB 格式（v1–13）并支持 Redis/Valkey 7+ 多段 AOF 布局，数据可双向迁移",
+    "提供静态 Linux/macOS 二进制、Homebrew、容器镜像、systemd 单元及 Cargo 源码安装，reload 可接管套接字与连接实现不停机升级"
+   ],
+   "use_cases": [
+    "以现有 redis-cli、redis-py、ioredis 等客户端直接替换接入的场景",
+    "需要从 Redis/Valkey 迁移 RDB 或 AOF 数据，或反向迁出的场景",
+    "多连接高并发缓存服务，依赖 BSD-3-Clause 许可证的项目"
+   ]
+  },
+  "sha": "d9b4579775f0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de7604e0e4ba": {
+  "identity": {
+   "one_liner": "Herdr 模组：浏览查询 Docker/DDEV 中 MySQL/MariaDB/PostgreSQL 及 SQLite 文件，附 ER 图",
+   "review": "DB Explorer 是 Herdr 应用的一个数据库浏览模组，运行于 Linux。它通过 Docker 容器标签或挂载路径发现 MySQL、MariaDB、PostgreSQL 容器（含已停止的），并在项目目录搜索匹配 SQLite 头部的文件；依赖容器内的 mysql/psql 客户端与 python3 的 sqlite3 模块，无需输入密码。支持浏览表结构、运行 SQL（结果上限 1,000 行）、绘制并导出 ER 图；默认只读，写入需手动开启且服务端会话强制只读。适合在 Herdr 终端旁查看本地项目数据库的开发者。",
+   "highlights": [
+    "自动发现 Docker/DDEV 中的 MySQL、MariaDB、PostgreSQL 容器及项目目录中的 SQLite 文件",
+    "提供表数据浏览（前 200 行、全列搜索）、结构查看（列、索引、外键）与带语法高亮的 SQL 编辑器",
+    "生成 ER 图，支持邻居层级、聚类/解缠布局，并可导出为 SVG 与 PNG"
+   ],
+   "use_cases": [
+    "在 Herdr 终端工作流中查看本地 Docker/DDEV 项目数据库的表结构与数据",
+    "通过 ER 图理解数据库模式及表间外键关系并导出文档",
+    "无需密码或额外客户端工具即可执行只读 SQL 查询与调试"
+   ]
+  },
+  "sha": "de7604e0e4ba",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

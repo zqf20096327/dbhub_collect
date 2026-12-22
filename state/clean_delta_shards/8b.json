@@ -37398,5 +37398,3117 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "aa5acede6e4e+2": {
+  "fn": "screentinker/screentinker",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    3,
+    [
+     " ScreenTinker dashboard showing online displays with playlist assignments"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    13,
+    4,
+    9,
+    [
+     " Live demo ·",
+     " API reference ·",
+     " Self-hosting guide ·",
+     " Discord ·",
+     " What's new in 2.1 (video)"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    18,
+    9,
+    14
+   ],
+   [
+    "replace",
+    18,
+    19,
+    14,
+    15,
+    [
+     "**Why self-host?** Keep your content and data on your own infrastructure, avoid per-screen SaaS fees, run on a private network where screens keep playing through internet outages, and read or fork the source. Set `SELF_HOSTED=true`; Node.js and SQLite run on modest hardware. What still needs the internet is listed in the self-hosting guide."
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    15,
+    16
+   ],
+   [
+    "replace",
+    20,
+    24,
+    16,
+    20,
+    [
+     "**Hosted version:** screentinker.com — free tier available, no credit card required.",
+     "**Guides:** What is digital signage? · Open-source digital signage · Self-hosting guide",
+     "**Community:** Discord",
+     "**What's new in 2.1:** watch the release video — every scene in it is a real ScreenTinker slide, played on a real ScreenTinker screen."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    28,
+    20,
+    24
+   ],
+   [
+    "replace",
+    28,
+    30,
+    24,
+    26,
+    [
+     "- **Slides** — a built-in slide editor: build decks of slides with templates, fields, and per-element entrance animations, an optional voiceover per slide and a music bed across the deck, then publish a deck straight to a playlist. (The 2.1 launch video is itself a ScreenTinker deck.)",
+     "- **Zero-touch enrollment**: screens that add themselves to a workspace on first boot with an enrollment key (use limit, expiry, default group and playlist, revocable, audited), instead of a pairing code read off each screen. Web player and native Raspberry Pi / Debian player today. See `docs/zero-touch-enrollment.md`"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    34,
+    26,
+    30
+   ],
+   [
+    "replace",
+    34,
+    36,
+    30,
+    32,
+    [
+     "- **Live video & Talk** — optional WebRTC path via a go2rtc sidecar: sub-second live video of what a screen is actually playing (one screen watched by many dashboards without re-encoding), plus **Talk** — one-way announce or two-way intercom to a single screen, and one-way PA broadcast to a whole group or workspace, with an optional operator webcam shown fullscreen. Off by default and enabled per organization; an org can bring its own TURN/STUN. See `docs/live-video.md`",
+     "- **Live TV / IPTV & camera feeds** — play a **live stream on a screen** as an ordinary playlist item: an IPTV/TV channel over **HLS** (`.m3u8`, every player type), or an **RTSP** camera/NVR on native Android (lowest latency). On an Android TV box with an HDMI input (Fire TV Cube), the box's own **HDMI IN** plays as an item too: full screen or in a zone, with logos and lower-thirds layered on top. The screen opens the URL itself, so it can be a LAN address and the server never ingests or restreams it — a channel on 40 screens is 40 pulls from your source, not 40 through ScreenTinker. Capability-gated per transport, so a player only receives a stream it can decode. See `docs/live-playback.md`"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    38,
+    32,
+    34
+   ],
+   [
+    "replace",
+    38,
+    41,
+    34,
+    37,
+    [
+     "- **Device-side REST** — make a **screen** perform an HTTP request from **its own network**, so a LAN target is reachable at all: a PLC, a sensor, a local Home Assistant on the shop's `192.168.x.x` that the ScreenTinker server has no route to. Nothing is proxied through the server. Up to 64 KiB of the response comes back for the dashboard to show. ⚠️ Only `http://`/`https://` — `file://` and `content://` are refused, because the boundary worth defending is not \"which host\" but \"is this still an HTTP fetch or has it become a local file read\". Cloud metadata addresses are refused too, a hostname that resolves to one is caught by re-checking and pinning the resolved address, and redirects are not followed. ⚠️ Deliberately **not** a mesh command: a hub must not be able to aim someone else's panel at addresses inside their private network. See `docs/android-troubleshooting.md`",
+     "- **Display power schedules** — blank the **screen** on a weekly clock (\"off 22:00–06:00, Mon–Fri\") to save backlight hours, per device or per group, with device-level overriding group-level as everywhere else. The panel keeps running the whole time — playlists, downloads, heartbeats and remote control all continue, and waking it is instant — so this is **not** the same as switching the device off, which ScreenTinker deliberately does not schedule (see `docs/android-troubleshooting.md`). Windows are evaluated **on the player** against its own timezone, so a screen sleeps and wakes on time with the network down. Android today; other players accept and store the schedule and report it as unsupported until their local evaluator lands",
+     "- **Widgets** — clocks, weather, RSS tickers, text/HTML, webpages, **social walls** (moderated posts from Instagram, Facebook, YouTube, X, Bluesky and Mastodon — see `docs/social-feeds.md`), and Directory Board (scrolling lobby tenant/room/staff directories with dark/light themes, category management, and anti-burn-in motion)"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    55,
+    37,
+    51
+   ],
+   [
+    "replace",
+    55,
+    56,
+    51,
+    52,
+    [
+     "- **Storage backends** — keep media on local disk (the default, unchanged), **Amazon S3 or any S3-compatible store** (MinIO, Garage, Ceph RGW, SeaweedFS, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces), or **Azure Blob** — instance-wide from env, or per organization so an MSP customer's media stays in their own account. Attach an existing bucket and import from it by reference or copy. Moving media between backends is live: files are copied and verified, both copies serve until you switch, and old copies are removed only when you say so — screens keep playing throughout. Players still just fetch a URL: a presigned link when the screen can reach the bucket, otherwise the server streams it, so air-gapped screens keep working. See `docs/storage.md`"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    62,
+    52,
+    58
+   ],
+   [
+    "replace",
+    62,
+    64,
+    58,
+    60,
+    [
+     "- **Public REST API** — scoped personal access tokens (`read` / `write` / `full`) over the same resources the dashboard uses, workspace-confined by construction. Documented as an OpenAPI 3.1 contract (`docs/openapi.yaml`) and browsable on any instance at `/docs` (served locally, no CDN, so it works air-gapped)",
+     "- **Node Mesh** — link ScreenTinker servers together so one dashboard can watch many. A site server reports upward to a hub over a consent-scoped link; a hub can relay content back down to a customer's server. Data flows up by default and nothing flows down uninvited: every write is a *request* the receiving server decides on against its own grant. See Node Mesh below"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    60,
+    61
+   ],
+   [
+    "replace",
+    65,
+    66,
+    61,
+    62,
+    [
+     "- **Embedded, E-Paper, Smart LED & RGB LCD Displays** — server-side renderer for low-power MCUs (ESP32-S3/C6/C3, Seeed Studio reTerminal Sticky & E-Series E1001–E1004, Seeed Studio XIAO Smart RGB LED strip & matrix controllers, Elecrow CrowPanel 4.3\" RGB LCD, Waveshare e-paper, SPI TFTs). Delivers pre-dithered 1-bit bitstreams, 4-level grayscale (`x-epd-gray4`), 6-color Spectra 6 (`x-epd-spectra6`), 16-level grayscale (`x-epd-gray16`), unquantized 24-bit RGB888 (`raw` for WS2812B/SK6812 LED matrices with dynamic parametric dimensions), 16-bit RGB565 (`raw` for high-color parallel/SPI LCDs), BMP, JPEG, or PNG over HTTP with ETag/304 caching, panel-stated orientation/rotation (`0°`/`90°`/`180°`/`270°`), battery & environmental telemetry (`SHT40` temp/humidity, USB/battery power source), diagnostic log uploads, and operator-started OTA firmware updates for Seeed panels from binaries this server hosts (SHA-256-verified). See `docs/embedded-renderer.md`"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    86,
+    62,
+    82
+   ],
+   [
+    "replace",
+    86,
+    87,
+    82,
+    83,
+    [
+     "|Role|Scope|Cap|"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    83,
+    84
+   ],
+   [
+    "replace",
+    88,
+    94,
+    84,
+    90,
+    [
+     "|`platform_admin`|every workspace in the system|full read/write (via acting-as on workspaces they're not a direct member of)|",
+     "|`org_owner`|one organization|billing + delete + admin within all workspaces in the org|",
+     "|`org_admin`|one organization|admin within all workspaces in the org (no billing)|",
+     "|`workspace_admin`|one workspace|manage members, rename, full read/write|",
+     "|`workspace_editor`|one workspace|create/edit content, devices, playlists, schedules; no member changes|",
+     "|`workspace_viewer`|one workspace|read-only|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    112,
+    90,
+    108
+   ],
+   [
+    "replace",
+    112,
+    117,
+    108,
+    113,
+    [
+     "|Variable|Meaning|",
+     "|---|---|",
+     "|`MESH_ACCEPT_ENROLLMENT`|This server may host others (it can hand out pairing codes)|",
+     "|`MESH_ALLOW_UPLINK`|This server may report to another one|",
+     "|`MESH_MAX_DEPTH`|How deep a chain may be (default `2`)|"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    140,
+    113,
+    136
+   ],
+   [
+    "replace",
+    140,
+    141,
+    136,
+    137,
+    [
+     "docs/scale-out.md."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    156,
+    137,
+    152
+   ],
+   [
+    "replace",
+    156,
+    157,
+    152,
+    153,
+    [
+     "the Roku guide."
+    ]
+   ],
+   [
+    "equal",
+    157,
+    164,
+    153,
+    160
+   ],
+   [
+    "replace",
+    164,
+    165,
+    160,
+    161,
+    [
+     "signature, and it does self-update; see docs/webos-player.md. The"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    167,
+    161,
+    163
+   ],
+   [
+    "replace",
+    167,
+    168,
+    163,
+    164,
+    [
+     "a kiosk and it has not been certified on hardware; see docs/vega-player.md."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    179,
+    164,
+    175
+   ],
+   [
+    "replace",
+    179,
+    180,
+    175,
+    176,
+    [
+     " rather than crash-looping; see Upgrading to 3.0. `.nvmrc` pins the major."
+    ]
+   ],
+   [
+    "equal",
+    180,
+    183,
+    176,
+    179
+   ],
+   [
+    "replace",
+    183,
+    187,
+    179,
+    183,
+    [
+     " (`sudo apt-get install ffmpeg` / `brew install ffmpeg`). Without it, videos upload and",
+     " play fine but show no thumbnail in the content library. The Docker image includes it.",
+     " The server logs a `[MEDIA]` line at startup telling you whether it was found, and",
+     " backfills missing thumbnails automatically once ffmpeg appears after a restart."
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    183,
+    184
+   ],
+   [
+    "replace",
+    188,
+    190,
+    184,
+    186,
+    [
+     " The Docker image does not include them; see Broadcast streaming in Docker",
+     " for the small \"-av\" image that adds them, or install them on the host for a systemd install."
+    ]
+   ],
+   [
+    "equal",
+    190,
+    193,
+    186,
+    189
+   ],
+   [
+    "replace",
+    193,
+    194,
+    189,
+    190,
+    [
+     "**Docker** is the simplest way to run it: see Running ScreenTinker with Docker for compose, HTTPS, the Android APK, backups and upgrades. The image runs the server as the unprivileged user `screentinker` (uid 1001), and re-owns an existing `/data` volume on its first start, so upgrading from an older image needs no manual step (details). From source:"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    212,
+    190,
+    208
+   ],
+   [
+    "replace",
+    212,
+    213,
+    208,
+    209,
+    [
+     "|Variable|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    209,
+    210
+   ],
+   [
+    "replace",
+    214,
+    267,
+    210,
+    263,
+    [
+     "|`PORT`|HTTP port|`3001`|",
+     "|`HTTPS_PORT`|HTTPS port (used when SSL certs are present)|`3443`|",
+     "|`NODE_ENV`|Runtime env (`production` enables Express production optimizations + stricter error handling)|_(none)_|",
+     "|`SELF_HOSTED`|First user gets all features unlocked, and needs the setup code from the log. On/off switches accept `true`/`1`/`yes`/`on` (any case); an unrecognised value is warned about at boot and counts as off|`false`|",
+     "|`ST_SETUP_CODE`|Self-hosted: presets the one-time setup code the first account must give (at least 8 letters or digits). Unset: a random code is printed in the server log on each start until the first account exists. Never logged; deleted after setup.|_(random)_|",
+     "|`OUTBOUND_ALLOW_HOSTS`|Hosts, `*.suffixes`, IPs or CIDRs that calendars, data sources, webhooks, OIDC and AI may reach on a private network (refused by default). Cloud metadata stays blocked. See Outbound requests.|_(none)_|",
+     "|`OUTBOUND_ALLOW_PRIVATE`|Open every private-network range at once (single-tenant installs)|`false`|",
+     "|`AI_TIMEOUT_SCALE`|Multiplies the AI timeouts (sign and image generation, Test, model discovery; speech-to-text can only be shortened, never lengthened past 10 minutes) for workspaces that have not chosen an **AI model speed** in Settings > AI. A number, clamped to `0.5`..`6`; `2` or `3` suits a model running on a CPU. Only this variable can go below 1. A reverse proxy's own read timeout still applies. See AI timeouts.|`1`|",
+     "|`AI_NODE_ID`|This server's identity for background AI jobs (a restart fails only its own unfinished jobs). Unset: an id generated once into `DATA_DIR/ai-jobs/node-id`. Set a distinct value per process only if several processes share one `DATA_DIR`. See Background generation.|_(generated)_|",
+     "|`AI_JOBS_DIR`|Where background AI jobs keep the Designer's generated pictures (deleted an hour after each job) and the `node-id` file. Use a dedicated folder, not one under the uploads or content folders. Not served by any route.|`DATA_DIR/ai-jobs`|",
+     "|`SLIDE_MAX_ELEMENTS`|Most elements one slide may hold: `40` (safe for every player), `120` (capable players: x86 mini PCs, recent Android boxes, Raspberry Pi 4 and 5) or `400` (very large: only for strong players, test on your slowest screen). Text fields and pictures per slide scale with it. Any other value is logged at boot and counts as `40`. A slide over the limit is refused on save, never cut down. See Slide limits.|`40`|",
+     "|`HIDE_BILLING`|Hide the Subscription nav item + billing view; `#/billing` redirects to the dashboard (UI-only, opt-in)|`false`|",
+     "|`ST_HIDE_MIXER`|Hide the Mixer page and Broadcast view; `/api/mixer` and `/api/stream-out` answer 404 (running outputs keep running). Already hidden without `SELF_HOSTED=true`. With scale-out, set every `ST_HIDE_*` switch on every node.|`false`|",
+     "|`ST_HIDE_WALLS`|Hide the Video walls page and menu entry; `#/walls` redirects home. Walls on screens keep playing.|`false`|",
+     "|`ST_HIDE_QUEUE`|Hide Now serving and its widget type for new widgets; its customer and staff pages and APIs answer as if the feature did not exist. Data is kept.|`false`|",
+     "|`ST_HIDE_CURBSIDE`|Hide Curbside pickup and its widget type for new widgets; its customer and staff pages and APIs answer as if the feature did not exist. Data is kept.|`false`|",
+     "|`ST_HIDE_KIOSK`|Hide the Kiosk page and its management API. `/api/kiosk/<id>/render` keeps working for screens.|`false`|",
+     "|`ST_HIDE_QR_CODES`|Hide the QR codes page and menu entry. Printed tracked QR codes keep redirecting.|`false`|",
+     "|`DISABLE_REGISTRATION`|Block new account creation (including OAuth auto-signup). First-user setup on an empty DB is still allowed, and so is signing up from a workspace invite link, for the invited address. While it is `false` on a self-hosted server, Platform > Overview and Users say that anyone who can reach the server can create an account.|`false`|",
+     "|`DISABLE_HOMEPAGE`|Redirect `/` to `/app` instead of serving the marketing landing page. For internal-only self-hosted deployments. (With `SELF_HOSTED=true`, `/` and `/pricing` already go to the setup form until the first account exists, and to `/app` after it: the marketing pages advertise the hosted cloud's trial and prices.)|`false`|",
+     "|`VIEW_ONLY_ENABLED`|View-only display links (`/view/<token>`). Each display is still off until a workspace admin turns it on. `false` removes the feature from the instance — see View-only display access.|`true` when `SELF_HOSTED=true`, else `false`|",
+     "|`VIEW_TRUSTED_PROXIES`|Comma-separated proxy addresses/CIDRs whose `X-Forwarded-For` the view-only **network** check and the trusted networks fence believe. `cloudflare` stands for Cloudflare's published ranges. Unset = only the TCP peer counts.|unset|",
+     "|`LAN_FENCE`|Self-hosted only: accept login-free writes (triggers, inbound hooks, room displays, staff links) only from these networks. Comma-separated CIDRs, addresses, `private` or `loopback`. Ignored on a hosted server, where each workspace sets its own. See Trusted networks.|unset (off)|",
+     "|`LAN_FENCE_SCOPES`|Which families `LAN_FENCE` covers: any of `screens`, `automation`, `staff`, `visitors`.|`screens,automation,staff`|",
+     "|`WIFI_ALLOW_INSECURE`|Send screens their Wi-Fi passwords over a connection that is **not** HTTPS. ⚠️ Only for an install on a LAN you trust end to end; logged at every start. See Wi-Fi networks of a screen.|`false`|",
+     "|`APP_URL`|Your public URL (used for Stripe callbacks and invite-accept URLs in emailed invites)|_(none)_|",
+     "|`JWT_SECRET`|JWT signing key, also the source of the key that encrypts saved secrets. Auto-generated into `certs/.jwt_secret` if not set. ⚠️ Changing it later signs everyone out and makes saved secrets unreadable; the server warns at boot if it changed.|_(auto)_|",
+     "|`SSL_CERT`|Path to SSL certificate|`server/certs/cert.pem`|",
+     "|`SSL_KEY`|Path to SSL private key|`server/certs/key.pem`|",
+     "|`PING_INTERVAL`|Socket.IO Engine.IO ping interval (ms). Raise for slow TV WebKits that miss pongs under decode load.|`30000`|",
+     "|`PING_TIMEOUT`|Socket.IO Engine.IO pong wait (ms). Lower = faster dead-socket detection; higher = more forgiving of laggy clients.|`30000`|",
+     "|`HEARTBEAT_INTERVAL`|App-level offline-checker frequency (ms). How often the server sweeps the device list looking for stale heartbeats.|`10000`|",
+     "|`HEARTBEAT_TIMEOUT`|How long without an app-level heartbeat (ms) before marking a device offline. Raise for slow/jittery networks.|`45000`|",
+     "|`RATE_LIMIT_BACKSTOP`|Global abuse backstop: requests per minute allowed for ONE credential (dashboard session, API token, device token), wherever it connects from. Sits above the per-endpoint limits (login, uploads, MCP...), which are unchanged. Static assets, content downloads, `/download/*` and socket.io are never counted. `0` turns the backstop off entirely.|`6000`|",
+     "|`RATE_LIMIT_BACKSTOP_ANON`|The same backstop for requests with no credential: per minute, per client IP, or per IP + device for player requests that name their device (`?device=`, `?device_id=`). Many panels behind one NAT do not share a bucket once they carry a token or device id. `0` stops limiting anonymous requests (credentialed ones still use `RATE_LIMIT_BACKSTOP`). A 429 carries `Retry-After` and `RateLimit` headers.|`6000`|",
+     "|`RATE_LIMIT_CONTENT`|Content-library writes per minute, per client IP and endpoint: moving, renaming, tagging, deleting and starting an upload. Reads and the chunks of an upload already in progress are not counted. Raise it if several people behind one NAT do bulk library work and see \"Too many requests, try again later\". `0` turns this limit off (`RATE_LIMIT_BACKSTOP` still applies).|`30`|",
+     "|`RATE_LIMIT_UPLOAD_CHUNKS`|Requests per minute, per client IP, for uploads already in progress (each chunk is one request, sent one after another: 1 MB chunks, 2 MB for files from 64 MB, 4 MB from 512 MB). The default covers a large upload over a gigabit LAN; the dashboard waits and resends when it is refused (429 with Retry-After). Keep it under `RATE_LIMIT_BACKSTOP`, or `0` to turn this limit off (`RATE_LIMIT_BACKSTOP` still applies). Starting an upload counts against `RATE_LIMIT_CONTENT`, not this.|`4800`|",
+     "|`MAX_FILE_SIZE`|Largest upload the server will accept. Bytes, or a suffix (`2GB`, `1500MB`). **A reverse proxy caps this independently** — see below.|`500MB`|",
+     "|`COMMAND_QUEUE_TTL_MS`|How long the server holds commands and playlist-updates for a device that's offline at emit time (ms). Flushed in order on reconnect within this window; dropped past TTL.|`30000`|",
+     "|`OTA_ALLOW_MANAGED_DEVICES`|Let Android players self-update even when an MDM/DPC owns the device. Off by default — see below before enabling.|`0`|",
+     "|`MESH_ACCEPT_ENROLLMENT`|Let other ScreenTinker servers report to this one. Off means the hub API is not mounted at all — see Node Mesh.|`false`|",
+     "|`MESH_ALLOW_UPLINK`|Let this server report to another one.|`false`|",
+     "|`MESH_MAX_DEPTH`|Longest chain of linked servers.|`2`|",
+     "|`MESH_MIN_NODE_VERSION`|Oldest peer version this server will pair with.|`2.0.0-0`|",
+     "|`PRIMARY_URL`|On a replica: where writes for copied workspaces are forwarded. No default — unset, a replica is read-only. See Scale-out.|unset|",
+     "|`PRIMARY_REDIRECT`|Answer those writes with a `307` to `PRIMARY_URL` instead of proxying. Only behind one load balancer.|`false`|",
+     "|`MCP_CORS_ORIGINS`|Browser origins allowed to call `/mcp` cross-origin, comma-separated (e.g. `http://localhost:6274` for the MCP Inspector in direct mode). Unset means no CORS on `/mcp`; native and server-side MCP clients need none.|unset|",
+     "|`SERVER_FOLDER_ROOTS`|On-premises only: folders on this server's disk (typically a mounted Windows/SMB share) that can be synced into a library, comma-separated, optionally labelled (`Signage=/mnt/signage`). ⚠️ Every workspace on the server can pick folders under them: leave unset on a multi-tenant server. Each must be a mount point unless `SERVER_FOLDER_REQUIRE_MOUNT=false`. See Media from an SMB share.|unset|",
+     "|`PLUGINS_ENABLED`|Load the plugin system (widget types, data-source resolvers, optional routes). Off by default and invisible — see Plugins.|unset|",
+     "|`PLUGINS_DIR`|Operator-installed plugins. Survives `git pull`.|`$DATA_DIR/plugins`|",
+     "|`PLUGIN_INBOX_DIR`|Quarantine for uploaded plugin zips. Not a plugin root.|`$DATA_DIR/plugin-inbox`|",
+     "|`PLUGIN_DATA_DIR`|Plugins' own storage (`api.dataDir()`), one folder per plugin id. Not a plugin root.|`$DATA_DIR/plugin-data`|",
+     "|`BUNDLED_PLUGINS_DIR`|Read-only sample plugins shipped with the app.|`plugins/` in the repo|"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    283,
+    263,
+    279
+   ],
+   [
+    "replace",
+    283,
+    286,
+    279,
+    282,
+    [
+     " the MDM has delegated `DELEGATION_PACKAGE_INSTALLATION` to it, Android still raises a confirm",
+     " dialog that somebody (or an accessibility service) has to accept. If installs are failing *with*",
+     " an MDM present, delegating that scope is usually the real fix — not this flag."
+    ]
+   ],
+   [
+    "equal",
+    286,
+    287,
+    282,
+    283
+   ],
+   [
+    "replace",
+    287,
+    288,
+    283,
+    284,
+    [
+     " `allow_managed` honour it. Older players keep standing down regardless."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    295,
+    284,
+    291
+   ],
+   [
+    "replace",
+    295,
+    296,
+    291,
+    292,
+    [
+     " self-update, by design."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    298,
+    292,
+    294
+   ],
+   [
+    "replace",
+    298,
+    299,
+    294,
+    295,
+    [
+     " things, on purpose:"
+    ]
+   ],
+   [
+    "equal",
+    299,
+    300,
+    295,
+    296
+   ],
+   [
+    "replace",
+    300,
+    308,
+    296,
+    304,
+    [
+     " - After **3** failed installs the display **flags itself as needing attention** in the dashboard.",
+     " A human is demonstrably required by then, so it says so early rather than at the end.",
+     " - It **keeps retrying anyway**, up to 40 attempts. Attempts after the first are close to free —",
+     " the APK is downloaded and signature-checked once and then reused from cache, so retry number",
+     " twelve pulls no bytes.",
+     " - Past that it settles to about **one attempt a day**, indefinitely. It never gives up for good,",
+     " and a new version clears the count — so a display stuck for a week still picks up the next",
+     " release on its own."
+    ]
+   ],
+   [
+    "equal",
+    308,
+    309,
+    304,
+    305
+   ],
+   [
+    "replace",
+    309,
+    310,
+    305,
+    306,
+    [
+     " The flag is what to watch for. Silence is not the signal."
+    ]
+   ],
+   [
+    "equal",
+    310,
+    323,
+    306,
+    319
+   ],
+   [
+    "replace",
+    323,
+    324,
+    319,
+    320,
+    [
+     " `ScreenTinker.apk` — `/data/` in a container, or the install root)."
+    ]
+   ],
+   [
+    "equal",
+    324,
+    325,
+    320,
+    321
+   ],
+   [
+    "replace",
+    325,
+    329,
+    321,
+    325,
+    [
+     " the version — e.g. `1.9.27-rc1`. This is required. The server cannot read the version out of an",
+     " APK cheaply, and advertising a version that does not match the bytes it serves is how update",
+     " loops start, so **a beta with no declared version is ignored entirely** and opted-in displays",
+     " keep getting the stable build."
+    ]
+   ],
+   [
+    "equal",
+    329,
+    351,
+    325,
+    347
+   ],
+   [
+    "replace",
+    351,
+    352,
+    347,
+    348,
+    [
+     " in order to *clear* it, change the playlist after re-pairing rather than before."
+    ]
+   ],
+   [
+    "equal",
+    352,
+    353,
+    348,
+    349
+   ],
+   [
+    "replace",
+    353,
+    357,
+    349,
+    353,
+    [
+     " be defeatable by deleting the display and pairing again. Use **Unblock** — that clears the stored",
+     " block as well as the live one. (Before 1.9.25, Unblock only cleared the live one and the block came",
+     " back on the next re-pair; if you have a display that refuses to pair for no visible reason, unblock",
+     " it once on this version.)"
+    ]
+   ],
+   [
+    "equal",
+    357,
+    365,
+    353,
+    361
+   ],
+   [
+    "replace",
+    365,
+    366,
+    361,
+    362,
+    [
+     " default is 1MB, and a typical signage deployment sets 500M. Raise it to match:"
+    ]
+   ],
+   [
+    "equal",
+    366,
+    372,
+    362,
+    368
+   ],
+   [
+    "replace",
+    372,
+    374,
+    368,
+    370,
+    [
+     " 413 at the edge, before your server is involved. Large uploads need a plan that allows them,",
+     " or a route that bypasses the proxy."
+    ]
+   ],
+   [
+    "equal",
+    374,
+    388,
+    370,
+    384
+   ],
+   [
+    "replace",
+    388,
+    389,
+    384,
+    385,
+    [
+     "enable + restart still required. See **docs/plugins.md**. Bundled samples:"
+    ]
+   ],
+   [
+    "equal",
+    389,
+    397,
+    385,
+    393
+   ],
+   [
+    "replace",
+    397,
+    398,
+    393,
+    394,
+    [
+     "**docs/local-ai-setup.md**."
+    ]
+   ],
+   [
+    "equal",
+    398,
+    401,
+    394,
+    397
+   ],
+   [
+    "replace",
+    401,
+    402,
+    397,
+    398,
+    [
+     "Off by default. With a go2rtc sidecar and a"
+    ]
+   ],
+   [
+    "equal",
+    402,
+    415,
+    398,
+    411
+   ],
+   [
+    "replace",
+    415,
+    416,
+    411,
+    412,
+    [
+     "**docs/live-video.md**."
+    ]
+   ],
+   [
+    "equal",
+    416,
+    417,
+    412,
+    413
+   ],
+   [
+    "replace",
+    417,
+    418,
+    413,
+    414,
+    [
+     "|Variable|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    418,
+    419,
+    414,
+    415
+   ],
+   [
+    "replace",
+    419,
+    426,
+    415,
+    422,
+    [
+     "|`LIVE_VIDEO_ENABLED`|Master switch for live video. Also enable per workspace + per device.|`false`|",
+     "|`TALK_ENABLED`|Master switch for Talk (voice intercom / PA). Then enable per organization under Admin → Organizations.|`false`|",
+     "|`GO2RTC_URL`|The sidecar's API, reached over the compose network only (never exposed to the browser).|`http://go2rtc:1984`|",
+     "|`GO2RTC_API_USERNAME` / `GO2RTC_API_PASSWORD`|go2rtc's API login (HTTP basic); must match `api.username` / `api.password` in `go2rtc.yaml`. ScreenTinker warns at boot if go2rtc answers without it.|_(none)_|",
+     "|`GO2RTC_API_TOKEN`|**Deprecated, protected nothing:** go2rtc has no token setting. Read as the password only when `GO2RTC_API_USERNAME` is set.|_(none)_|",
+     "|`GO2RTC_STUN_URLS`|Comma-separated STUN servers; a public STUN helps most NATs.|`stun:stun.l.google.com:19302`|",
+     "|`GO2RTC_TURN_URL` / `_USER` / `_PASS`|TURN relay, only needed when UDP 8555 and host candidates are both unreachable.|_(none)_|"
+    ]
+   ],
+   [
+    "equal",
+    426,
+    435,
+    422,
+    431
+   ],
+   [
+    "replace",
+    435,
+    436,
+    431,
+    432,
+    [
+     "VP8/VP9-capable image in `docker/go2rtc-vp8/` (a"
+    ]
+   ],
+   [
+    "equal",
+    436,
+    443,
+    432,
+    439
+   ],
+   [
+    "replace",
+    443,
+    444,
+    439,
+    440,
+    [
+     "1. Create a Stripe account"
+    ]
+   ],
+   [
+    "equal",
+    444,
+    446,
+    440,
+    442
+   ],
+   [
+    "replace",
+    446,
+    450,
+    442,
+    446,
+    [
+     " - `checkout.session.completed`",
+     " - `customer.subscription.updated`",
+     " - `customer.subscription.deleted`",
+     " - `invoice.payment_failed`"
+    ]
+   ],
+   [
+    "equal",
+    450,
+    456,
+    446,
+    452
+   ],
+   [
+    "replace",
+    456,
+    457,
+    452,
+    453,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    457,
+    458,
+    453,
+    454
+   ],
+   [
+    "replace",
+    458,
+    461,
+    454,
+    457,
+    [
+     "|`STRIPE_SECRET_KEY`|Your Stripe secret key (`sk_live_...` or `sk_test_...`)|",
+     "|`STRIPE_WEBHOOK_SECRET`|Webhook signing secret (`whsec_...`)|",
+     "|`APP_URL`|Your public URL (e.g. `https://signage.yourcompany.com`)|"
+    ]
+   ],
+   [
+    "equal",
+    461,
+    479,
+    457,
+    475
+   ],
+   [
+    "replace",
+    479,
+    480,
+    475,
+    476,
+    [
+     "> **Setting it up?** **docs/sso-setup.md** is the step-by-step guide — Google and"
+    ]
+   ],
+   [
+    "equal",
+    480,
+    504,
+    476,
+    500
+   ],
+   [
+    "replace",
+    504,
+    505,
+    500,
+    501,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    505,
+    506,
+    501,
+    502
+   ],
+   [
+    "replace",
+    506,
+    511,
+    502,
+    507,
+    [
+     "|`GOOGLE_CLIENT_ID`|OAuth 2.0 client ID from Google Cloud Console|",
+     "|`GOOGLE_CLIENT_SECRET`|Optional — PKCE means a public client works|",
+     "|`MICROSOFT_CLIENT_ID`|Application (client) ID from the Azure portal|",
+     "|`MICROSOFT_TENANT_ID`|**Your tenant GUID — required.** `common`/`organizations` are refused|",
+     "|`MICROSOFT_CLIENT_SECRET`|Required in practice — register the redirect URI under the **Web** platform, which Entra treats as a confidential client. A **SPA** registration is rejected at the token endpoint, because this exchange runs server-side and sends no browser `Origin`|"
+    ]
+   ],
+   [
+    "equal",
+    511,
+    523,
+    507,
+    519
+   ],
+   [
+    "replace",
+    523,
+    524,
+    519,
+    520,
+    [
+     "nOAuth: any tenant admin can set an arbitrary, unverified"
+    ]
+   ],
+   [
+    "equal",
+    524,
+    534,
+    520,
+    530
+   ],
+   [
+    "replace",
+    534,
+    538,
+    530,
+    531,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    538,
+    669,
+    531,
+    662
+   ],
+   [
+    "replace",
+    669,
+    670,
+    662,
+    663,
+    [
+     " password that is going to be refused and then send them to reset it;"
+    ]
+   ],
+   [
+    "equal",
+    670,
+    671,
+    663,
+    664
+   ],
+   [
+    "replace",
+    671,
+    672,
+    664,
+    665,
+    [
+     " because the page must not tell a user to fix a credential that is not the problem;"
+    ]
+   ],
+   [
+    "equal",
+    672,
+    673,
+    665,
+    666
+   ],
+   [
+    "replace",
+    673,
+    676,
+    666,
+    669,
+    [
+     " Microsoft. Those belong to the operator and are not domain-restricted, so leaving them available",
+     " would be a side door straight past the customer's MFA — blocking passwords while leaving",
+     " \"Continue with Google\" is not requiring single sign-on, it is renaming the bypass."
+    ]
+   ],
+   [
+    "equal",
+    676,
+    710,
+    669,
+    703
+   ],
+   [
+    "replace",
+    710,
+    711,
+    703,
+    704,
+    [
+     " are rolling back because something is already wrong;"
+    ]
+   ],
+   [
+    "equal",
+    711,
+    712,
+    704,
+    705
+   ],
+   [
+    "replace",
+    712,
+    714,
+    705,
+    707,
+    [
+     " uses the built-in `node:sqlite` where the Node has it, and otherwise stops with \"upgrade Node\"",
+     " instead of letting the module crash the process."
+    ]
+   ],
+   [
+    "equal",
+    714,
+    715,
+    707,
+    708
+   ],
+   [
+    "replace",
+    715,
+    719,
+    708,
+    712,
+    [
+     " new release's lockfile arrives but its packages do not. Without the version check the server ran",
+     " on the old ones, and with them the old security bugs; now it updates them on that first restart.",
+     " It runs `npm install --omit=dev` on a production tree and leaves a developer's dev packages",
+     " alone. If the service user has no writable home, npm's cache goes in `.npm-cache` beside `server/`."
+    ]
+   ],
+   [
+    "equal",
+    719,
+    727,
+    712,
+    720
+   ],
+   [
+    "replace",
+    727,
+    728,
+    720,
+    721,
+    [
+     "|Variable|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    728,
+    729,
+    721,
+    722
+   ],
+   [
+    "replace",
+    729,
+    730,
+    722,
+    723,
+    [
+     "|`EMAIL_TRANSPORT`|`graph` (Microsoft Graph) or `smtp` (any mail server)|`graph`|"
+    ]
+   ],
+   [
+    "equal",
+    730,
+    737,
+    723,
+    730
+   ],
+   [
+    "replace",
+    737,
+    738,
+    730,
+    731,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    738,
+    739,
+    731,
+    732
+   ],
+   [
+    "replace",
+    739,
+    744,
+    732,
+    737,
+    [
+     "|`GRAPH_TENANT_ID`|Microsoft Azure AD tenant ID|",
+     "|`GRAPH_CLIENT_ID`|Azure AD app registration client ID|",
+     "|`GRAPH_CLIENT_SECRET`|Azure AD app registration client secret|",
+     "|`GRAPH_SENDER_EMAIL`|Mailbox to send from (must be a valid mailbox or alias in the tenant)|",
+     "|`GRAPH_SENDER_NAME`|Display name shown in the email `From` field (defaults to `ScreenTinker`)|"
+    ]
+   ],
+   [
+    "equal",
+    744,
+    756,
+    737,
+    749
+   ],
+   [
+    "replace",
+    756,
+    757,
+    749,
+    750,
+    [
+     "Send via any standard mail server (Postfix, Gmail, Mailgun, SendGrid, a corporate relay, …) using nodemailer. Ideal for self-hosters without an Azure/M365 setup."
+    ]
+   ],
+   [
+    "equal",
+    757,
+    758,
+    750,
+    751
+   ],
+   [
+    "replace",
+    758,
+    759,
+    751,
+    752,
+    [
+     "|Variable|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    759,
+    760,
+    752,
+    753
+   ],
+   [
+    "replace",
+    760,
+    766,
+    753,
+    759,
+    [
+     "|`SMTP_HOST`|Mail server hostname (e.g. `mail.example.com`)|_(required)_|",
+     "|`SMTP_PORT`|Port — `587` for STARTTLS, `465` for implicit TLS|_(required)_|",
+     "|`SMTP_SECURE`|`true` = implicit TLS (465); `false` = STARTTLS (587)|`false`|",
+     "|`SMTP_USER`|Auth username. Omit (with `SMTP_PASSWORD`) for an unauthenticated relay|_(none)_|",
+     "|`SMTP_PASSWORD`|Auth password. Required **if** `SMTP_USER` is set|_(none)_|",
+     "|`SMTP_FROM`|From address — `Name <addr@example.com>` or `addr@example.com`|_(required; falls back to `SMTP_USER`)_|"
+    ]
+   ],
+   [
+    "equal",
+    766,
+    773,
+    759,
+    766
+   ],
+   [
+    "replace",
+    773,
+    777,
+    766,
+    767,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    777,
+    785,
+    767,
+    775
+   ],
+   [
+    "replace",
+    785,
+    786,
+    775,
+    776,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    786,
+    787,
+    776,
+    777
+   ],
+   [
+    "replace",
+    787,
+    788,
+    777,
+    778,
+    [
+     "|`GRAPH_DEV_RESTRICT_TO`|Comma-separated allow-list of recipient emails (applies to **both** transports). When set, sends to addresses **not** in the list are suppressed (logged but never delivered).|"
+    ]
+   ],
+   [
+    "equal",
+    788,
+    797,
+    778,
+    787
+   ],
+   [
+    "replace",
+    797,
+    798,
+    787,
+    788,
+    [
+     "> **Running one day to day?** **docs/operations.md** is the runbook —"
+    ]
+   ],
+   [
+    "equal",
+    798,
+    810,
+    788,
+    800
+   ],
+   [
+    "replace",
+    810,
+    880,
+    800,
+    801,
+    [
+     "…（70 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    880,
+    894,
+    801,
+    815
+   ],
+   [
+    "replace",
+    894,
+    918,
+    815,
+    816,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    918,
+    923,
+    816,
+    821
+   ],
+   [
+    "replace",
+    923,
+    924,
+    821,
+    822,
+    [
+     "`X-Content-Type-Options`, etc. via helmet, and manages them"
+    ]
+   ],
+   [
+    "equal",
+    924,
+    950,
+    822,
+    848
+   ],
+   [
+    "replace",
+    950,
+    956,
+    848,
+    849,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    956,
+    966,
+    849,
+    859
+   ],
+   [
+    "replace",
+    966,
+    970,
+    859,
+    860,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    970,
+    987,
+    860,
+    877
+   ],
+   [
+    "replace",
+    987,
+    988,
+    877,
+    878,
+    [
+     "|What|Where (git checkout; Docker: under `/data`)|Why|"
+    ]
+   ],
+   [
+    "equal",
+    988,
+    989,
+    878,
+    879
+   ],
+   [
+    "replace",
+    989,
+    992,
+    879,
+    882,
+    [
+     "|The database|`server/db/remote_display.db`|Everything you configured|",
+     "|The encryption key|`server/certs/.jwt_secret`, or your `JWT_SECRET` if you set one|Two-factor secrets and every secret saved in the dashboard (integration and storage credentials, AI keys, view-only links) are encrypted with it. Without it a restored database signs everyone out, refuses every two-factor code (only recovery codes work, the platform admin's included) and cannot read those secrets.|",
+     "|Uploaded media|`server/uploads/`|The files themselves; the database only names them|"
+    ]
+   ],
+   [
+    "equal",
+    992,
+    1051,
+    882,
+    941
+   ],
+   [
+    "replace",
+    1051,
+    1055,
+    941,
+    942,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1055,
+    1102,
+    942,
+    989
+   ],
+   [
+    "replace",
+    1102,
+    1108,
+    989,
+    990,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1108,
+    1136,
+    990,
+    1018
+   ],
+   [
+    "replace",
+    1136,
+    1142,
+    1018,
+    1024,
+    [
+     " - **Android TV / tablets**: Download the APK from your instance (`/download/apk`) or build it from source (see above)",
+     " - **Raspberry Pi**: `curl -sSL https://your-instance/scripts/raspberry-pi-setup.sh | sudo bash` (see Raspberry Pi notes)",
+     " - **Debian 13 (headless)**: `curl -sSL https://your-instance/scripts/debian-13-setup.sh | sudo bash`",
+     " - **Windows**: Run the setup script from `scripts/windows-setup.bat`",
+     " - **Samsung Tizen TV / signage**: open `https://your-instance/player` in the TV's or panel's built-in web browser, no signing needed. Samsung's URL Launcher is not a browser: it installs a signed app from `https://your-instance/tizen` and needs a Samsung partner-signed `.wgt`. See tizen/README.md",
+     " - **Any browser**: Open `https://your-instance/player` in kiosk/fullscreen mode"
+    ]
+   ],
+   [
+    "equal",
+    1142,
+    1152,
+    1024,
+    1034
+   ],
+   [
+    "replace",
+    1152,
+    1153,
+    1034,
+    1035,
+    [
+     "docs/zero-touch-enrollment.md."
+    ]
+   ],
+   [
+    "equal",
+    1153,
+    1189,
+    1035,
+    1071
+   ],
+   [
+    "replace",
+    1189,
+    1193,
+    1071,
+    1075,
+    [
+     " `<openbox_config/>`, and labwc ignores *every* keybinding while that root is there",
+     " (labwc#3190) — with no error to say so. The",
+     " installer replaces that stub (keeping a `.screentinker-bak`) and merges into a real",
+     " `<labwc_config>` rather than overwriting it."
+    ]
+   ],
+   [
+    "equal",
+    1193,
+    1194,
+    1075,
+    1076
+   ],
+   [
+    "replace",
+    1194,
+    1196,
+    1076,
+    1078,
+    [
+     " writing the file while a session is running does nothing until one or the other happens. The",
+     " installer attempts `--reconfigure` and the reboot it asks for at the end covers the rest."
+    ]
+   ],
+   [
+    "equal",
+    1196,
+    1232,
+    1078,
+    1114
+   ],
+   [
+    "replace",
+    1232,
+    1233,
+    1114,
+    1115,
+    [
+     "> docs/android-troubleshooting.md."
+    ]
+   ],
+   [
+    "equal",
+    1233,
+    1253,
+    1115,
+    1135
+   ],
+   [
+    "replace",
+    1253,
+    1259,
+    1135,
+    1136,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1259,
+    1265,
+    1136,
+    1142
+   ],
+   [
+    "replace",
+    1265,
+    1266,
+    1142,
+    1143,
+    [
+     "**Reporting issues:** GitHub Issues for bugs and feature requests, or drop into Discord for quick questions and feedback."
+    ]
+   ],
+   [
+    "equal",
+    1266,
+    1275,
+    1143,
+    1152
+   ],
+   [
+    "replace",
+    1275,
+    1290,
+    1152,
+    1153,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1290,
+    1303,
+    1153,
+    1166
+   ],
+   [
+    "replace",
+    1303,
+    1312,
+    1166,
+    1167,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1312,
+    1313,
+    1167,
+    1168
+   ],
+   [
+    "replace",
+    1313,
+    1316,
+    1168,
+    1169,
+    [
+     "MIT"
+    ]
+   ],
+   [
+    "equal",
+    1316,
+    1319,
+    1169,
+    1172
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "1d0349a474f2+2": {
+  "fn": "PecanProject/bety",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "equal",
+    0,
+    5,
+    0,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "> Data and development have moved to pecanproject/betydata.**"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    6,
+    7
+   ],
+   [
+    "replace",
+    7,
+    8,
+    7,
+    8,
+    [
+     "> The original Ruby on Rails web application has been retired. Public BETYdb data, documentation, and tools for accessing and analyzing the data are now maintained in PecanProject/betydata, an open-source R data package with an accompanying website."
+    ]
+   ],
+   [
+    "equal",
+    8,
+    11,
+    8,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "> Please direct new questions, bug reports, and contributions related to public BETYdb data and the new website to betydata."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "insert",
+    13,
+    13,
+    13,
+    14,
+    [
+     "Lifecycle: deprecated"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    14,
+    15
+   ],
+   [
+    "replace",
+    14,
+    15,
+    15,
+    16,
+    [
+     "DOI"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    16,
+    17
+   ],
+   [
+    "insert",
+    16,
+    16,
+    17,
+    18,
+    [
+     "Build Status"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    18,
+    19
+   ],
+   [
+    "insert",
+    17,
+    17,
+    19,
+    21,
+    [
+     "Slack ",
+     "Slack "
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    21,
+    22
+   ],
+   [
+    "replace",
+    18,
+    26,
+    22,
+    23,
+    [
+     "This is the source code for the Biofuel Ecophysiological Traits and Yields database (BETYdb)"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    28,
+    23,
+    25
+   ],
+   [
+    "replace",
+    28,
+    29,
+    25,
+    26,
+    [
+     "BETYdb provides an interface for contributing and accessing data, and is the informatics backend for the Predictive Ecosystem Analyzer (PEcAn)."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    69,
+    26,
+    66
+   ],
+   [
+    "delete",
+    69,
+    70,
+    66,
+    66
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "5475330a71ef+2": {
+  "fn": "ribato22/nexcal",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "🗓️ NexCal "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    4,
+    [
+     " Reservasi dan pencatatan pembayaran untuk klinik, di server sendiri. ",
+     " Pasien memilih jadwal, kasir mencatat pelunasan, dan pemilik klinik melihat penerimaan dalam rupiah."
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    4,
+    5
+   ],
+   [
+    "replace",
+    7,
+    12,
+    5,
+    8,
+    [
+     " Coba demo di browser ·",
+     " Coba dengan data contoh ·",
+     " Pasang untuk klinik"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    8,
+    9
+   ],
+   [
+    "replace",
+    13,
+    24,
+    9,
+    16,
+    [
+     " Next.js 16",
+     " TypeScript",
+     " Prisma 7",
+     " PostgreSQL",
+     " Tailwind CSS 4",
+     " Docker",
+     " MIT License"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    33,
+    16,
+    25
+   ],
+   [
+    "replace",
+    33,
+    34,
+    25,
+    26,
+    [
+     "Di demo interaktif, pilih jadwal sebagai pasien, catat pelunasan sebagai kasir, lalu cocokkan kedua penerimaan di laporan. Demo berjalan di browser HP atau desktop dengan data fiktif, tanpa akun atau transaksi nyata. Mulai demo · Lihat rekaman pemilihan jadwal · Lihat rincian biaya di HP"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    26,
+    27
+   ],
+   [
+    "replace",
+    35,
+    36,
+    27,
+    28,
+    [
+     "|Tahap|Yang terlihat di NexCal|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    28,
+    29
+   ],
+   [
+    "replace",
+    37,
+    41,
+    29,
+    33,
+    [
+     "|Pasien memilih jadwal|Halaman reservasi menampilkan harga layanan, DP 50%, dan sisa yang dibayar di klinik.|",
+     "|DP melalui Midtrans Sandbox|Setelah Midtrans mengonfirmasi pembayaran, NexCal mencatat Rp175.000. Sisa tagihan Rp175.000.|",
+     "|Pelunasan di kasir|Staf membuka reservasi yang sama di **Reservasi** dan memilih **Catat pelunasan kasir**. Sisa tagihan menjadi Rp0.|",
+     "|Laporan penerimaan|Filter reservasi menampilkan dua penerimaan masing-masing Rp175.000 dengan total **Rp350.000**.|"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    33,
+    34
+   ],
+   [
+    "replace",
+    42,
+    43,
+    34,
+    35,
+    [
+     "Dashboard dan laporan di HP. Laporan reservasi Sandbox berisi dua penerimaan Rp175.000."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    35,
+    36
+   ],
+   [
+    "replace",
+    44,
+    47,
+    36,
+    37,
+    [
+     "Dashboard contoh menampilkan Rp450.000 untuk seluruh reservasi bulan itu. Di laporan, reservasi yang dipilih menyumbang Rp350.000. Lihat dashboard dan laporan di desktop · Unduh contoh CSV penutupan kas dengan dua penerimaan"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    54,
+    37,
+    44
+   ],
+   [
+    "replace",
+    54,
+    55,
+    44,
+    45,
+    [
+     "|Feature|Detail|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    56,
+    45,
+    46
+   ],
+   [
+    "replace",
+    56,
+    62,
+    46,
+    52,
+    [
+     "|**Clinic settings**|The owner configures Midtrans keys and environment under **Admin → Settings**.|",
+     "|**Gateway**|Midtrans Snap checkout with server-side verification|",
+     "|**DP (Down Payment) Support**|Set a deposit percentage per service. A verified deposit confirms the appointment and leaves the balance due.|",
+     "|**Cashier**|Record the outstanding balance once, including after the appointment. The portal and admin show how much has been received.|",
+     "|**Graceful Degradation**|No payment keys configured = payments disabled, booking works normally|",
+     "|**Patient Portal Payment**|\"💳 Bayar Sekarang\" button in patient self-service portal|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    52,
+    53
+   ],
+   [
+    "replace",
+    63,
+    64,
+    53,
+    54,
+    [
+     "In **Admin → Settings**, select Sandbox or Production. From **Settings → Access Keys** in the same Midtrans environment, copy the **Server Key** and **Signature Secret Key** into their matching fields. The Server Key needs **Snap Checkout** write access to create a checkout and access to read transaction status. The Client Key can be left empty for redirect checkout. Older integrations can leave the signing secret unset if Midtrans still uses their original Server Key to sign notifications. Midtrans access keys and permissions"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    67,
+    54,
+    57
+   ],
+   [
+    "replace",
+    67,
+    68,
+    57,
+    58,
+    [
+     "Set the **Payment Notification URL** in Midtrans to `https://YOUR-DOMAIN/api/payment/callback`. NexCal checks the notification signature with the signing secret, then uses the Server Key to confirm the order, IDR amount and payment state with the Get Status API. Replacing the stored signing secret takes effect immediately, so retries signed with the previous key will fail verification. The browser return page directs the patient to their private booking link. Midtrans access keys · Midtrans notification setup · Get transaction status"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    70,
+    58,
+    60
+   ],
+   [
+    "delete",
+    70,
+    72,
+    60,
+    60
+   ],
+   [
+    "equal",
+    72,
+    93,
+    60,
+    81
+   ],
+   [
+    "replace",
+    93,
+    94,
+    81,
+    82,
+    [
+     "**Hari ini.** Owners and receptionists can open the daily agenda to see the current or next appointment, outstanding WhatsApp cases, pending deposits and openings with people waiting. The practitioner filter changes the agenda. Follow-ups always cover the clinic. Before changing shifts, open **Serah terima** to check unresolved WhatsApp cases across past, current and future visits. Check who is handling each case and how much time remains. Select **Tinjau** to open that case even if the queue has moved."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    105,
+    82,
+    93
+   ],
+   [
+    "replace",
+    105,
+    106,
+    93,
+    94,
+    [
+     "- To change an existing series, open a future follow-up under **Reservasi → Kelola seri**. The default affects one visit. **Kunjungan ini dan berikutnya** shifts the selected dates together. Resolve conflicts by keeping the old time or choosing an alternative. **Batalkan sisa kunjungan** requires a reason. Both series actions require a fresh review with the patient. Paid visits and exceptions stay separate. Receptionist guide"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    119,
+    94,
+    107
+   ],
+   [
+    "replace",
+    119,
+    120,
+    107,
+    108,
+    [
+     "**Clinic cancellations.** When a practitioner or owner cancels a booking with a Midtrans payment, the owner can review the deposit in Hari ini. The same task covers payments received after cancellation and any earlier receptionist flag. The owner sees who cancelled and when. Patients can read the optional cancellation reason. After returning the money outside NexCal, record the refund on the original receipt and close the case with a note at zero net receipts."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    133,
+    108,
+    121
+   ],
+   [
+    "replace",
+    133,
+    134,
+    121,
+    122,
+    [
+     "For cases carried over from versions before v2.20.0, the clinic owner must first use **Cek status Midtrans** to verify the deposit. Once the recorded refunds equal the excess, the owner can enter a **Catatan peninjauan** in the reservation details and select **Tutup peninjauan**. The payment changes to **Lunas**. The owner’s name, time and note stay in the reservation history. A repeated settlement notification keeps the review closed. A separate dispute or reversal from Midtrans requires a fresh investigation."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    139,
+    122,
+    127
+   ],
+   [
+    "replace",
+    139,
+    140,
+    127,
+    128,
+    [
+     "**Connect a practitioner's calendar.** Enable the Google Calendar API for the clinic’s Google Cloud project and create an OAuth client of type **Web application**. Register the exact redirect URI `https://YOUR-DOMAIN/api/gcal/callback`, using the same public origin as `NEXT_PUBLIC_APP_URL`. The clinic owner saves the client ID and secret under **Pengaturan → Integrasi organisasi**. Each practitioner then signs into their own NexCal account and selects **Hubungkan Google Calendar**. Google’s web-server OAuth guide"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    143,
+    128,
+    131
+   ],
+   [
+    "replace",
+    143,
+    144,
+    131,
+    132,
+    [
+     "|Feature|Detail|"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    132,
+    133
+   ],
+   [
+    "replace",
+    145,
+    150,
+    133,
+    138,
+    [
+     "|**Per-Service Toggle**|Mark services as \"Konsultasi Online\" from the service editor|",
+     "|**Auto-Generated Meet Links**|Google Meet link created automatically when admin confirms booking|",
+     "|**Confirmation Guard**|A virtual appointment remains pending until its Meet link is ready. A verified deposit is recorded immediately.|",
+     "|**Patient Portal**|Meet link displayed in patient's self-service portal after confirmation|",
+     "|**Fallback UX**|Before confirmation, patients see \"Tautan sedang diproses\" placeholder|"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    167,
+    138,
+    155
+   ],
+   [
+    "replace",
+    167,
+    168,
+    155,
+    156,
+    [
+     "|Component|What It Shows|"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    156,
+    157
+   ],
+   [
+    "replace",
+    169,
+    174,
+    157,
+    162,
+    [
+     "|💰 **Cash received**|Dated gross receipts in rupiah for this month, with growth versus last month|",
+     "|📈 **30-Day Trend**|Pure CSS bar chart — hover for daily breakdown, zero external libraries|",
+     "|🏆 **Top Services**|Ranked with visual progress bars + revenue per service|",
+     "|👥 **Staff Performance**|Bookings, completions, revenue per practitioner (Owner-only)|",
+     "|⏳ **Operational Metrics**|Pending count, total completed, cancellation rate %|"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    212,
+    162,
+    200
+   ],
+   [
+    "replace",
+    212,
+    213,
+    200,
+    201,
+    [
+     "- **Reminder follow-up** — In **Reservasi**, select **Hari ini dan besok** and **Pengingat perlu diperiksa** to find failed WhatsApp reminders. Check the MultiWA history when delivery is uncertain. Reminder guide"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    223,
+    201,
+    211
+   ],
+   [
+    "replace",
+    223,
+    224,
+    211,
+    212,
+    [
+     "|Integration|Configuration|"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    225,
+    212,
+    213
+   ],
+   [
+    "replace",
+    225,
+    230,
+    213,
+    218,
+    [
+     "|💬 **WhatsApp**|MultiWA API URL, API Key, Session ID|",
+     "|📆 **Google Calendar**|OAuth Client ID & Secret|",
+     "|💳 **Midtrans**|Server Key, Signature Secret Key, optional Client Key, Production/Sandbox toggle|",
+     "|**Calendar subscriptions**|Each practitioner can publish a private, read-only schedule for Outlook or Apple Calendar|",
+     "|**Booking webhooks**|Each organization can configure an HTTPS receiver and signing key for booking events|"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    232,
+    218,
+    220
+   ],
+   [
+    "replace",
+    232,
+    234,
+    220,
+    222,
+    [
+     "- **WhatsApp numbers** for Indonesian mobile phones can start with `08`, `628`, or `+628`. For other countries, include `+` and the country code, such as `+81` for Japan. NexCal asks patients to clarify numbers starting with a bare `8` and holds messages to such numbers on existing bookings. Staff can review the destination without sending a message.",
+     "- **WhatsApp notifications** follow booking creation, confirmation, rescheduling and cancellation. Google and WhatsApp jobs survive restarts. In **Reservasi**, staff can retry a failed job. If WhatsApp may already have accepted a message, check its delivery history before contacting the patient. MultiWA"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    235,
+    222,
+    223
+   ],
+   [
+    "replace",
+    235,
+    236,
+    223,
+    224,
+    [
+     "- **Online payment deadlines** default to 30 minutes. Owners can change the window for new bookings under **Pengaturan → Midtrans**. The patient portal shows the deadline in the practice time zone. When it passes, the slot becomes available again. A verified payment received after release is recorded once and appears in **Reservasi → Pembayaran perlu ditinjau**. The clinic can contact the patient to arrange another appointment or resolve the payment. Existing bookings retain their previous terms. Midtrans Snap expiry"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    243,
+    224,
+    231
+   ],
+   [
+    "replace",
+    243,
+    244,
+    231,
+    232,
+    [
+     "|Layer|Mechanism|Where|"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    245,
+    232,
+    233
+   ],
+   [
+    "replace",
+    245,
+    247,
+    233,
+    235,
+    [
+     "|**Layer 1**|Zod schema validation — rejects invalid time ranges|Server Action|",
+     "|**Layer 2**|Real-time slot availability re-check with status filter `['PENDING', 'CONFIRMED']`|Server Action|"
+    ]
+   ],
+   [
+    "equal",
+    247,
+    250,
+    235,
+    238
+   ],
+   [
+    "delete",
+    250,
+    252,
+    238,
+    238
+   ],
+   [
+    "equal",
+    252,
+    254,
+    238,
+    240
+   ],
+   [
+    "replace",
+    254,
+    255,
+    240,
+    241,
+    [
+     "|Category|Technology|"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    256,
+    241,
+    242
+   ],
+   [
+    "replace",
+    256,
+    269,
+    242,
+    253,
+    [
+     "|Framework|Next.js 16 (App Router, React Server Components)|",
+     "|Language|TypeScript 5 (Strict mode)|",
+     "|Database|PostgreSQL 16|",
+     "|ORM|Prisma 7 (with `@prisma/adapter-pg`)|",
+     "|Auth|Auth.js v5 (NextAuth)|",
+     "|Styling|Tailwind CSS v4|",
+     "|Payments|Gateway-agnostic factory (Midtrans plugin included)|",
+     "|Video|Google Meet (via Calendar API)|",
+     "|Charts|Pure CSS (zero chart library dependencies)|",
+     "|Notifications|WhatsApp via MultiWA, Google Calendar sync|",
+     "|Containerization|Docker (multi-stage Alpine build, standalone output)|"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    272,
+    253,
+    256
+   ],
+   [
+    "delete",
+    272,
+    274,
+    256,
+    256
+   ],
+   [
+    "equal",
+    274,
+    276,
+    256,
+    258
+   ],
+   [
+    "replace",
+    276,
+    277,
+    258,
+    259,
+    [
+     "Jika aplikasi belum siap setelah upgrade atau pemulihan, periksa status PostgreSQL dan NexCal sebelum mencoba lagi. Pertahankan volume data klinik."
+    ]
+   ],
+   [
+    "equal",
+    277,
+    278,
+    259,
+    260
+   ],
+   [
+    "replace",
+    278,
+    279,
+    260,
+    261,
+    [
+     "Siapkan server Linux dengan Git, Docker Compose v2, dan OpenSSL. Di Windows, jalankan perintah di direktori home WSL dengan integrasi Docker Desktop. Langkah berikut memasang rilis stabil, membuat basis data kosong untuk klinik, lalu membuat akun pemilik. Setelah masuk, buka **Layanan** untuk menambah layanan pertama dan **Jadwal** untuk mengatur jam praktik. Panduan instalasi Docker Compose"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    290,
+    261,
+    272
+   ],
+   [
+    "replace",
+    290,
+    291,
+    272,
+    273,
+    [
+     "Once the clinic is running, use the HTTPS checker from another network to verify database readiness and see the exact Google Calendar and Midtrans callback URLs. The v2.41.0 Docker image includes the checker. Set up and verify public HTTPS"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    298,
+    273,
+    280
+   ],
+   [
+    "replace",
+    298,
+    303,
+    280,
+    281,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    303,
+    305,
+    281,
+    283
+   ],
+   [
+    "replace",
+    305,
+    306,
+    283,
+    284,
+    [
+     "To build locally, including on ARM64 hosts, run `docker compose -f docker-compose.prod.yml up -d --build --wait` in the tagged checkout. On a new installation, run `docker compose -f docker-compose.prod.yml exec app node prisma/first-owner.mjs` once the application is healthy. Release notes · Upgrades and rollback"
+    ]
+   ],
+   [
+    "equal",
+    306,
+    307,
+    284,
+    285
+   ],
+   [
+    "replace",
+    307,
+    308,
+    285,
+    286,
+    [
+     "Hosts with registry access can use `nexcal pull app` to fetch `ghcr.io/ribato22/nexcal:2.41.0`. The release archive works without a registry account. Release downloads"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    309,
+    286,
+    287
+   ],
+   [
+    "replace",
+    309,
+    310,
+    287,
+    288,
+    [
+     "The app applies its database migrations on startup. The setup command prompts for the organization name, your name, email and password. Sign in at localhost:3000/login, create your first service under **Layanan** and set your hours under **Jadwal**. The public booking page will then offer your available times."
+    ]
+   ],
+   [
+    "equal",
+    310,
+    311,
+    288,
+    289
+   ],
+   [
+    "replace",
+    311,
+    312,
+    289,
+    290,
+    [
+     "If an existing owner loses access, the host operator can run `nexcal exec app node prisma/recover-owner.mjs` and follow the prompts. Recover an owner account"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    313,
+    290,
+    291
+   ],
+   [
+    "replace",
+    313,
+    314,
+    291,
+    292,
+    [
+     "For a first check, book a free test service from the public page in a private browser window. Open the patient’s management link and compare the appointment time with **Admin → Reservasi**. Before accepting real bookings, practice restoring the database on a separate instance. Backup and restore guide"
+    ]
+   ],
+   [
+    "equal",
+    314,
+    325,
+    292,
+    303
+   ],
+   [
+    "delete",
+    325,
+    327,
+    303,
+    303
+   ],
+   [
+    "equal",
+    327,
+    329,
+    303,
+    305
+   ],
+   [
+    "replace",
+    329,
+    330,
+    305,
+    306,
+    [
+     "Untuk melatih resepsionis menangani pasien yang ingin kembali saat jam pilihannya sudah penuh, gunakan klinik latihan resepsionis."
+    ]
+   ],
+   [
+    "equal",
+    330,
+    345,
+    306,
+    321
+   ],
+   [
+    "replace",
+    345,
+    349,
+    321,
+    322,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    349,
+    351,
+    322,
+    324
+   ],
+   [
+    "replace",
+    351,
+    352,
+    324,
+    325,
+    [
+     "Jika registry aplikasi tidak dapat dijangkau, unduh dan muat arsip image rilis dari panduan instalasi, lalu ulangi `demo up -d --wait`. Setelah aplikasi siap, muat data contoh sekali pada instalasi demo kosong. Ketik kata sandi pilihanmu saat diminta. Ketikan disembunyikan. Menjalankan seed lagi mengatur ulang jadwal praktisi contoh."
+    ]
+   ],
+   [
+    "equal",
+    352,
+    362,
+    325,
+    335
+   ],
+   [
+    "replace",
+    362,
+    365,
+    335,
+    338,
+    [
+     "1. Buka halaman masuk staf. Masuk sebagai `admin@kliniku.com` dengan kata sandi yang baru kamu tentukan.",
+     "2. Buka **Reservasi** dan cari **Ahmad Fauzi**. Pada instalasi baru, pasien contoh ini memiliki janji **Konsultasi Umum** dengan **Dr. Budi Santoso** pukul **09.00 WIB**, sehari setelah data contoh dimuat. Buka reservasi contoh",
+     "3. Untuk mencoba dari sisi pasien, pilih praktisi, layanan dan jam di halaman pasien. Jika kamu mengganti port, gunakan port pilihanmu untuk semua tautan lokal."
+    ]
+   ],
+   [
+    "equal",
+    365,
+    384,
+    338,
+    357
+   ],
+   [
+    "replace",
+    384,
+    385,
+    357,
+    358,
+    [
+     "Terminal menampilkan alamat lokal, akun resepsionis, tanggal latihan, perintah membuka sesi Chrome, dan perintah menghapus klinik peserta setelah selesai. Panduan fasilitator dan lembar hasil"
+    ]
+   ],
+   [
+    "equal",
+    385,
+    394,
+    358,
+    367
+   ],
+   [
+    "replace",
+    394,
+    403,
+    367,
+    368,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    403,
+    421,
+    368,
+    386
+   ],
+   [
+    "replace",
+    421,
+    422,
+    386,
+    387,
+    [
+     "Under **Pengaturan → Kalender pribadi**, activate the subscription and copy the private URL. In Outlook, choose **Add calendar → Subscribe from web**. On a Mac, choose **File → New Calendar Subscription**. Set `NEXT_PUBLIC_APP_URL` to the clinic's HTTPS address so the calendar service can reach it. Outlook subscriptions · Apple Calendar subscriptions"
+    ]
+   ],
+   [
+    "equal",
+    422,
+    427,
+    387,
+    392
+   ],
+   [
+    "replace",
+    427,
+    428,
+    392,
+    393,
+    [
+     "1. Configure a receiver that accepts HTTPS POST requests. For n8n, choose the **Webhook** trigger, enable **Raw Body**, publish the workflow and copy its production URL. n8n Webhook trigger"
+    ]
+   ],
+   [
+    "equal",
+    428,
+    441,
+    393,
+    406
+   ],
+   [
+    "delete",
+    441,
+    443,
+    406,
+    406
+   ],
+   [
+    "equal",
+    443,
+    449,
+    406,
+    412
+   ],
+   [
+    "replace",
+    449,
+    475,
+    412,
+    413,
+    [
+     "…（26 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    475,
+    476,
+    413,
+    414
+   ],
+   [
+    "delete",
+    476,
+    478,
+    414,
+    414
+   ],
+   [
+    "equal",
+    478,
+    487,
+    414,
+    423
+   ],
+   [
+    "replace",
+    487,
+    488,
+    423,
+    424,
+    [
+     "|Variable|Required|Description|"
+    ]
+   ],
+   [
+    "equal",
+    488,
+    489,
+    424,
+    425
+   ],
+   [
+    "replace",
+    489,
+    495,
+    425,
+    431,
+    [
+     "|`POSTGRES_PASSWORD`|✅|Generated password for the bundled database. Compose builds the app’s connection string from the PostgreSQL settings.|",
+     "|`AUTH_SECRET`|✅|Generated session secret. Preserve it across upgrades.|",
+     "|`NEXCAL_TIMEZONE`|❌|Practice’s IANA time zone for scheduling and receipt reporting.|",
+     "|`NEXT_PUBLIC_APP_URL`|✅|Public URL (e.g., `https://booking.yourdomain.com`)|",
+     "|`NEXT_PUBLIC_APP_NAME`|❌|Display name (default: \"NexCal\")|",
+     "|`SEED_PASSWORD`|❌|Custom password required when running the demo seed|"
+    ]
+   ],
+   [
+    "equal",
+    495,
+    498,
+    431,
+    434
+   ],
+   [
+    "replace",
+    498,
+    499,
+    434,
+    435,
+    [
+     "|Integration|Fields|"
+    ]
+   ],
+   [
+    "equal",
+    499,
+    500,
+    435,
+    436
+   ],
+   [
+    "replace",
+    500,
+    503,
+    436,
+    439,
+    [
+     "|💳 Midtrans|Server Key, Signature Secret Key, optional Client Key, Production/Sandbox mode|",
+     "|📆 Google Calendar|OAuth Client ID, Client Secret|",
+     "|💬 WhatsApp|MultiWA URL, API Key, Session ID|"
+    ]
+   ],
+   [
+    "equal",
+    503,
+    504,
+    439,
+    440
+   ],
+   [
+    "replace",
+    504,
+    507,
+    440,
+    441,
+    [
+     "> See `.env.production.example` for the full server template."
+    ]
+   ],
+   [
+    "equal",
+    507,
+    512,
+    441,
+    446
+   ],
+   [
+    "replace",
+    512,
+    513,
+    446,
+    447,
+    [
+     "Agree who maintains HTTPS, installs updates, monitors backups and performs a recovery drill. The clinic owner manages practitioners, schedules and payment review in NexCal. Keep the domain and a recoverable copy of the database accessible to the clinic if its operator changes. Backup and restore guide"
+    ]
+   ],
+   [
+    "equal",
+    513,
+    516,
+    447,
+    450
+   ],
+   [
+    "replace",
+    516,
+    517,
+    450,
+    451,
+    [
+     "Set up the optional local backup report and recovery host report to monitor three separate checks. A successful restore today can still use a three-day-old copy. Missing reports show **Belum dipantau**."
+    ]
+   ],
+   [
+    "equal",
+    517,
+    518,
+    451,
+    452
+   ],
+   [
+    "replace",
+    518,
+    523,
+    452,
+    457,
+    [
+     "|Check|When the owner should follow up|",
+     "|---|---|",
+     "|**Cadangan lokal**|The clinic's backup fails verification or is over 26 hours old.|",
+     "|**Salinan di server pemulihan**|The recovery copy fails verification, or the copy or report is over 26 hours old.|",
+     "|**Uji pemulihan mingguan**|The latest drill failed, is over eight days old or could not verify deposit reviews, Midtrans checks and WhatsApp handoffs against the source.|"
+    ]
+   ],
+   [
+    "equal",
+    523,
+    524,
+    457,
+    458
+   ],
+   [
+    "replace",
+    524,
+    525,
+    458,
+    459,
+    [
+     "Use the matching `scripts/backup.sh` on the backup host. NexCal holds old WhatsApp deliveries after restoring these backups. For older archives and manual copies, prepare the recovery database before starting the app."
+    ]
+   ],
+   [
+    "equal",
+    525,
+    526,
+    459,
+    460
+   ],
+   [
+    "replace",
+    526,
+    527,
+    460,
+    461,
+    [
+     "Owners and receptionists can open **Notifikasi** to review WhatsApp issues. Recording a decision never sends a message. Check **Riwayat** before contacting the patient during a later shift. Review WhatsApp deliveries"
+    ]
+   ],
+   [
+    "equal",
+    527,
+    528,
+    461,
+    462
+   ],
+   [
+    "replace",
+    528,
+    529,
+    462,
+    463,
+    [
+     "The recovery host can pull completed backups over SSH on a schedule. Operators can receive an email if its latest backup is over 26 hours old or fails its checksum, and another when a valid copy arrives. Schedule backup transfers · Set up backup alerts"
+    ]
+   ],
+   [
+    "equal",
+    529,
+    532,
+    463,
+    466
+   ],
+   [
+    "replace",
+    532,
+    533,
+    466,
+    467,
+    [
+     "The drill also compares automatic Midtrans checks and outstanding retries. Update the clinic’s report reader and the recovery host before updating the backup writer. Install `series-history.sql`, `operations-history.sql` and `midtrans-history.sql` on both hosts. Once both proofs arrive, use `--require-operations-history --require-midtrans-history` in the weekly restore command. Older copies can still be restored manually without these flags."
+    ]
+   ],
+   [
+    "equal",
+    533,
+    534,
+    467,
+    468
+   ],
+   [
+    "replace",
+    534,
+    537,
+    468,
+    469,
+    [
+     "The recovery host can email the operator when free space runs low on the backup disk or on a separate disk used for PostgreSQL restore drills. Set up disk space alerts"
+    ]
+   ],
+   [
+    "equal",
+    537,
+    540,
+    469,
+    472
+   ],
+   [
+    "replace",
+    540,
+    543,
+    472,
+    473,
+    [
+     "This project is licensed under the MIT License."
+    ]
+   ],
+   [
+    "equal",
+    543,
+    546,
+    473,
+    476
+   ],
+   [
+    "replace",
+    546,
+    547,
+    476,
+    477,
+    [
+     "Menemukan masalah? Sertakan versi dan langkah untuk mengulanginya. Untuk ide fitur, ceritakan pekerjaan klinik yang ingin dipermudah, cara staf melakukannya sekarang, dan contoh hasil yang diharapkan. Gunakan data fiktif. Laporkan masalah · Usulkan alur klinik"
+    ]
+   ],
+   [
+    "equal",
+    547,
+    553,
+    477,
+    483
+   ],
+   [
+    "delete",
+    553,
+    555,
+    483,
+    483
+   ],
+   [
+    "equal",
+    555,
+    606,
+    483,
+    534
+   ],
+   [
+    "replace",
+    606,
+    607,
+    534,
+    535,
+    [
+     "- [x] Ask the owner to check a missing Midtrans deposit once per booking and clear the task automatically when paid on time (v2.31.0)"
+    ]
+   ],
+   [
+    "equal",
+    607,
+    614,
+    535,
+    542
+   ],
+   [
+    "replace",
+    614,
+    615,
+    542,
+    543,
+    [
+     "The roadmap lists workflows under consideration and the questions clinics can help answer."
+    ]
+   ],
+   [
+    "equal",
+    615,
+    616,
+    543,
+    544
+   ],
+   [
+    "replace",
+    616,
+    622,
+    544,
+    546,
+    [
+     " Made with ❤️ in Indonesia ",
+     " NexCal — Your schedule, your data, your rules."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "f9986804e82e+2": {
+  "fn": "VaibhavBobade96/homesteader-agro-platform",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

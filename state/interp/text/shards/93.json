@@ -4219,5 +4219,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0b0d077ebd69": {
+  "identity": {
+   "one_liner": "Rust 编写的 shell 命令拦截钩子，在 AI 编码代理执行前预判后果、备份并可回滚",
+   "review": "Termaxa 是一个单二进制 Rust 工具，通过钩子机制拦截 Claude Code、Codex、Cursor、Copilot CLI、Hermes Agent 等编码代理的 shell 命令与文件写入。它按仓库内策略文件判定放行/询问/拒绝，展示命令将造成的影响（删除的文件、丢失的提交、DROP 的行数），执行前备份以便 rollback 回滚，并以熔断器与哈希链日志记录决策。支持 observe 观察模式与回放历史会话；不是沙箱。",
+   "highlights": [
+    "对复合命令按段拆分判定（&&、||、;、| 等），以最危险段决定结果",
+    "执行前备份文件、钉住 ref、导出表数据，termaxa rollback 可撤销；replay 子命令可回放并判定 Claude Code/Codex 已有会话记录",
+    "跨 shell 统计破坏性意图的熔断器（默认阈值 2）与仅追加的哈希链决策日志"
+   ],
+   "use_cases": [
+    "无人值守运行 AI 编码代理时拦截 rm -rf、git reset --hard、DROP TABLE、强推等破坏性命令",
+    "接入新项目前先用 observe 模式收集数据，据 report 调整策略后再切换 enforce",
+    "评估代理历史行为：replay 读取本机已有会话记录并逐条判定"
+   ]
+  },
+  "sha": "0b0d077ebd69",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72b0b7036c0d": {
+  "identity": {
+   "one_liner": "基于 ANTLR4 的 JVM SQL 血缘解析器，覆盖九种方言",
+   "review": "LineSQL 是面向 JVM 应用的 SQL 血缘解析库，通过 Maven 引入 linesql-all 2.0.1 即可使用。它解析 SQL 语法树并输出表级、列级血缘与子句级列使用信息，支持 Spark、Hive、Flink、StarRocks、MySQL、Oracle、SQL Server、PostgreSQL 和 OceanBase 九种方言。自动检测方言，可解析多语句脚本，遇到不支持或损坏语句时保留部分结果。非执行引擎，运行时目标为 Java 8 字节码。",
+   "highlights": [
+    "提供表级血缘、列级血缘及子句级列使用三类输出，含源表、目标表、警告与诊断信息",
+    "支持九种 SQL 方言的自动检测，也可显式指定方言",
+    "脚本友好：单条语句失败不阻断脚本其余部分，保留部分解析结果与诊断"
+   ],
+   "use_cases": [
+    "数据目录与元数据平台的 SQL 摄取",
+    "影响分析：从 SQL 脚本提取下游表和列依赖",
+    "数据治理：获取过滤、分组、排序等子句级列使用信息"
+   ]
+  },
+  "sha": "72b0b7036c0d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

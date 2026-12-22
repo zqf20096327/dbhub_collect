@@ -3790,5 +3790,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "68c2013c6e45": {
+  "identity": {
+   "one_liner": "Oracle 数据库的纯 Go 原生 database/sql 驱动，支持 Oracle 19c 及以上版本。",
+   "review": "这是 Oracle 官方发布的 Go 语言数据库驱动，实现 Go database/sql/driver 接口，无需 CGO 即可连接 Oracle Database 19c 及以上版本。支持 EZConnect 和 Connect Descriptor 两种连接串格式、TCP/TCPS 协议、PL/SQL 出入参数、事务、令牌认证，并提供多来源配置机制（DSN、环境变量、CLI 标志）。数据类型映射规则较细，如 NUMBER 可能返回 string 以保留精度。安装通过 go get 完成。",
+   "highlights": [
+    "纯 Go 实现 Go database/sql/driver 接口，驱动名为 \"oracledb\"",
+    "支持 TCP/TCPS 协议、EZConnect 与 Connect Descriptor 连接串、用户名密码及令牌认证",
+    "提供 PL/SQL In/Out 参数、REF_CURSOR 结果返回、VECTOR 类型、Oracle JSON、BLOB/CLOB 及 DRCP 支持"
+   ],
+   "use_cases": [
+    "Go 应用程序通过标准 database/sql API 访问 Oracle Database 19c 及以上版本",
+    "需要执行 PL/SQL 存储过程并获取出参数或 REF_CURSOR 结果集的应用",
+    "使用容器化部署且不希望引入 Oracle Client 库依赖的 Go 项目"
+   ]
+  },
+  "sha": "68c2013c6e45",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0010a410a882": {
+  "identity": {
+   "one_liner": "Django迁移缓存工具，在CI和本地复用数据库状态以跳过重复迁移",
+   "review": "这是一个Django第三方包，提供migrateci命令：首次运行全部迁移并保存dump缓存文件，后续运行若缓存存在则直接恢复数据库状态，仅执行新增迁移。它通过pip安装并注册到INSTALLED_APPS，支持与Django test和pytest-django配合使用。缓存可存本地文件系统或S3等外部存储；PostgreSQL和MySQL依赖pg_dump/mysqldump客户端工具，Oracle不支持并行测试。",
+   "highlights": [
+    "提供migrateci命令生成migrateci-*缓存文件，存在时跳过全量迁移，并通过MIGRATECI_DEPTH控制缺失新迁移时的缓存匹配步数",
+    "支持Django STORAGES配置的任意存储后端（含S3等django-storages后端）保存缓存，实现部分迁移复用；兼容Django test --keepdb与pytest-django --reuse-db",
+    "支持mysql、oracle、postgresql、sqlite3四种数据库，并通过--parallel/MIGRATECI_PARALLEL配合Django并行测试与pytest-xdist"
+   ],
+   "use_cases": [
+    "CI流水线中运行Django测试前准备测试数据库，避免每次推送都重跑全部迁移",
+    "本地开发中缓存迁移后的数据库状态，配合pytest addopts复用数据库",
+    "使用并行测试（pytest-xdist或Django --parallel）时为每个进程准备对应数据库"
+   ]
+  },
+  "sha": "0010a410a882",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "370cc9a660f6": {
+  "identity": {
+   "one_liner": "本地优先的桌面智能体运行时，含代理循环、工具、会话与驾驶舱界面",
+   "review": "UH 是一个面向桌面的本地优先智能体运行时，提供代理循环、工具调用、SQLite 全文检索会话和 127.0.0.1 驾驶舱界面，可选配合后端 UHB 实现模型路由、审批门与 RAG。需 Python 3.10+，首次启动无需 API 密钥。执行代码功能默认关闭，需环境变量与操作员令牌双重门控。",
+   "highlights": [
+    "支持 Ollama、Cloudflare、DeepSeek 等多提供者回退链，每次切换均打印原因",
+    "通过 [[mcp.servers]] 挂载外部 MCP 服务器，工具以 mcp__<server>__<tool> 形式进入循环",
+    "审批机制使用一次性 nonce 绑定动作与文件状态（SHA-256），文件变更时返回 409 并拒绝执行"
+   ],
+   "use_cases": [
+    "本地运行 Ollama 模型进行带工具调用的桌面对话",
+    "通过 MCP 服务器扩展文件系统、云存储等外部工具能力",
+    "利用会话全文检索（FTS5）查找历史消息与决策记录"
+   ]
+  },
+  "sha": "370cc9a660f6",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "15df7d56ca80": {
+  "identity": {
+   "one_liner": "面向 .NET 11 的 NativeAOT 密钥管理库，提供 AEAD 信封加密与密钥生命周期管理。",
+   "review": "Beskar.Secrets 是一组用于 .NET 11 的密钥管理 NuGet 包，涵盖 AEAD 信封加密、密钥轮换与访问控制，从单文件 .bskv 密库到基于 SQLite/PostgreSQL 加 MQTT 失效总线的多节点集群。内置 Roslyn 源生成器生成零反射绑定代码，支持 DPAPI、Azure Key Vault、AWS KMS 等自动解封，适用于需要在 .NET 应用中管理机密的开发者。",
+   "highlights": [
+    "支持 AES-256-GCM 与 ChaCha20-Poly1305 信封加密，通过 EnvelopeProtector.Rewrap 实现 O(1) DEK 重封装，无需解密负载即可轮换密钥",
+    "提供 SealedFileVault（Shamir/口令密封单文件）与 SyncedSecretVault（关系日志 + L1 内存缓存 + MQTT v5.0 推送失效）两种部署形态",
+    "内置安全守卫：主密钥撤销保护、BYOK 版本保留、防覆盖 .bak 回滚、集群解封默认 fail-closed，以及 SHA-256 哈希链审计"
+   ],
+   "use_cases": [
+    "单文件应用或边缘设备上以 Shamir M-of-N 密封的 .bskv 文件密库存储机密",
+    "多节点无状态集群，经 PostgreSQL/SQLite 日志与 MQTT 失效总线同步机密缓存",
+    "ASP.NET Core 应用集成托管生命周期、健康检查与实时重载的 IConfiguration 提供程序"
+   ]
+  },
+  "sha": "15df7d56ca80",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3753,5 +3753,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f35f9a27fb95": {
+  "identity": {
+   "one_liner": "面向高校图书馆的全栈管理系统，基于 Spring Boot REST API 与 PostgreSQL。",
+   "review": "Libro 是为 Aklan State University–CCS 图书馆开发的全栈图书管理系统，管理实体书副本、用户账户与借阅记录。后端采用 Java 25 / Spring Boot + PostgreSQL + Flyway，前端为 React 19 + TypeScript 单页应用，通过 Docker Compose 部署，GitHub Actions 实现 CI/CD。业务规则内建：借期 14 天、每人最多 3 笔在借、逾期冻结新借阅。README 明确当前尚无公开演示实例，需本地部署使用。",
+   "highlights": [
+    "支持 STUDENT、FACULTY、ADMINISTRATOR、LIBRARIAN 四种角色，认证采用无状态 HS256 JWT Bearer、BCrypt 密码与登录/注册的按 IP 限流",
+    "通过行级锁与活跃借阅唯一索引处理并发借出，测试体系包含 Testcontainers 集成测试、Playwright 与 axe",
+    "提供 /livez、/readyz 健康探针、Prometheus 指标端口、Flyway 托管的 schema 与 Docker Compose 一键启动"
+   ],
+   "use_cases": [
+    "高校或小型图书馆管理实体书副本、借阅与逾期罚款流程",
+    "面向不同角色（学生、教师、馆员、助理）提供借阅端与管理端的分离界面",
+    "作为 Spring Boot + React + PostgreSQL + Docker Compose + GitHub Actions 的全栈参考部署"
+   ]
+  },
+  "sha": "f35f9a27fb95",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5fd726584dc9": {
+  "identity": {
+   "one_liner": "免登录直连 314 个公司 ATS 板块的求职搜索工具",
+   "review": "Ghostless v3 提供免登录的公司职位搜索，覆盖 Greenhouse、Ashby、Lever、SmartRecruiters 与 Workday 共 314 个板块；通过 Ghost X-Ray 依据发布/更新时间的启发式规则标记职位日期信号（不证明招聘真实性），简历匹配在浏览器本地进行，仅打开雇主页面、不代投申请。支持自托管（PostgreSQL 16、可选 OIDC 账户同步）、RSS 订阅与 MCP 服务器。注意覆盖依赖刷新成功，未含日期的职位不计入统计。",
+   "highlights": [
+    "直连 314 个 ATS 板块（Greenhouse/Ashby/Lever/SmartRecruiters/Workday），每 6 小时尝试爬取公共目录，带 SSRF 白名单",
+    "Ghost X-Ray 按职位发布/更新/首次索引时间输出 FRESH/ACTIVE/AGING/GHOST/UNKNOWN 分级及 Ghost Index 评分",
+    "简历匹配在浏览器本地完成（支持 .pdf/.md/.txt），提供 RSS 过滤订阅、CLI 与 6 工具 MCP 服务器"
+   ],
+   "use_cases": [
+    "求职者按公司或地区直接检索 ATS 在招职位并查看职位挂出时长信号",
+    "自托管搭建带 PostgreSQL 与可选 OIDC 账户同步的职位搜索服务",
+    "将 MCP 服务器接入 AI 助手以只读查询 openings 与日期信号"
+   ]
+  },
+  "sha": "5fd726584dc9",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d77e2f90a51": {
+  "identity": {
+   "one_liner": "自托管的.NET 10模块化单体ERP，含本地AI助手引擎",
+   "review": "OpenFlow ERP 是一个采用模块化单体架构的开源 ERP 系统，后端基于 .NET 10 与 PostgreSQL 17（按 identity/catalog/inventory/accounting 等业务划分 schema），前端为 React + TypeScript。内置只读的自然语言 AI 助手，支持离线的确定性 Lite 模式，可选拓展本地 Qwen3 0.6B 的 Smart 模式，且不生成原生 SQL。面向希望自托管并掌控业务数据的团队，通过 Docker Compose 部署，采用 MIT 许可证。",
+   "highlights": [
+    "包含 8 个隔离的业务与智能模块（身份与访问、组织、目录、库存、采购与应付、销售与应收、会计、AI 助手），通过显式契约通信并由架构测试验证",
+    "实现复式记账（平衡日记账、不可变已过账分类账、会计期间锁定、幂等支付）与移动加权平均（MAC）库存估值",
+    "AI 助手提供 Hybrid/Lite/Smart/FreeChat 四种模式，Lite 模式为确定性 C# 实现（无需 LLM），Smart 模式可连接本地 llama-server/Ollama 端点（测试使用 Qwen3-0.6B-Q4_K_M.gguf）"
+   ],
+   "use_cases": [
+    "需要自托管 ERP 并覆盖采购、销售、库存、会计等完整业务流程的团队",
+    "希望数据不外发云端 API、在本地运行 LLM 的部署环境",
+    "需要通过 Docker Compose 快速搭建并使用 pg_dump 脚本做备份恢复的自托管场景"
+   ]
+  },
+  "sha": "7d77e2f90a51",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

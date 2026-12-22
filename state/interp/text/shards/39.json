@@ -3735,5 +3735,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "66812685e1ae": {
+  "identity": {
+   "one_liner": "自建多域名邮局与 IMAP 聚合的邮件工作台，提供 MCP/REST 接口供 AI Agent 调用",
+   "review": "PrismMail 是面向个人与小团队的邮件管理系统，基于 FastAPI 与 SQLite（WAL 模式）实现，前端使用 Vue 3。它管理 Postfix/Dovecot 上的多域名虚拟邮箱，并通过 IMAP/SMTP 接入 Gmail、QQ、163 等外部账户；同时提供 /api/agent/* 结构化接口与原生 MCP 服务，用于邮件检索、验证码/验证链接提取、附件解析与发信。自建域名收发需自行部署 Postfix 与 Dovecot，仅桥接外部邮箱时可省略。",
+   "highlights": [
+    "支持多域名虚拟邮箱编排，自动生成 MX/SPF/DKIM/DMARC 解析记录并同步 Postfix、Dovecot 与 Maildir 配置",
+    "提供 Agent REST 接口与原生 MCP 服务，支持按邮箱检索邮件、提取 OTP 验证码/Magic Link 及解析 PDF/文本附件",
+    "API Key 支持只读模式、外部同步开关与邮箱地址白名单；凭据经 PBKDF2 哈希与 Fernet 加密存储，IMAP/SMTP 连接前校验目标 IP 网段"
+   ],
+   "use_cases": [
+    "在自有 Linux 服务器上管理多个域名的虚拟邮局，并聚合 Gmail、QQ、163/iCloud 等第三方信箱统一收发",
+    "为自动化脚本或 AI Agent（如 Claude Code、支持 MCP 的客户端）提供验证码提取与程序化邮件读取接口",
+    "开发与测试环境通过 docker 或本地 uvicorn 运行，仅需 Python 3.10+ 与 Node.js 18+ 构建前端"
+   ]
+  },
+  "sha": "66812685e1ae",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c3d02b225c1c": {
+  "identity": {
+   "one_liner": "受 Eloquent 启发的 Dart/Flutter 响应式 ORM，支持 SQLite、PostgreSQL 与 PowerSync",
+   "review": "Bavard 是面向 Dart 和 Flutter 的 ORM，借鉴 Laravel Eloquent 的接口风格，提供流式查询构建器与关系映射。代码生成完全可选，依赖 Dart 运行时能力与 mixin 工作，无需构建流程。内置软删除、自动时间戳、全局作用域、脏检查与预加载等特性。适用于需要本地优先数据层的移动应用，仓库内含文档站与示例 Flutter 项目。",
+   "highlights": [
+    "提供流式查询构建器和类型安全接口，支持一对一、一对多、多对多、多态及 HasManyThrough 关系映射",
+    "运行时优先架构，代码生成 100% 可选，基于 Dart 运行时能力与 mixin 运行，无需构建过程",
+    "内置软删除、自动时间戳、全局作用域、脏检查、预加载（eager loading）及 JSON/DateTime/Boolean 类型自动转换"
+   ],
+   "use_cases": [
+    "Flutter 移动应用（iOS/Android）中的 SQLite 或 PostgreSQL 数据访问层",
+    "使用 PowerSync 或客户端 UUID 的离线优先/本地优先应用",
+    "需要多对多、多态等复杂关系映射的 Dart 服务端项目"
+   ]
+  },
+  "sha": "c3d02b225c1c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "856b7001f4f7": {
+  "identity": {
+   "one_liner": "基于 Rust/Tauri 的桌面数据库客户端，支持多引擎连接与 SQL 编辑",
+   "review": "Dora 是一个免费开源（GPL-3.0+）的桌面数据库工作台，面向需要直接在本地连接数据库的开发者。它支持 PostgreSQL、MySQL、MariaDB、CockroachDB、SQLite、libSQL/Turso、Cloudflare D1、DuckDB、Redis/Valkey 及 CSV/JSON/Parquet 文件查询，提供数据浏览内联编辑、Monaco 多标签 SQL 控制台、Drizzle/Prisma 查询编写。可通过 OAuth 或 API token 连接 Supabase、Neon 等托管账号，并内置本地 MCP 服务器供编码代理使用。查询与结果不经其服务器，凭据以 AES-256-GCM 加密存储；应用未经代码签名，首次打开需手动放行。",
+   "highlights": [
+    "支持 11 类引擎：关系型数据库、Redis/Valkey 键值库及 CSV/JSON/Parquet 等数据文件，各引擎标注 Core/Supported/Beta 支持级别",
+    "通过 OAuth 或 API token 连接 Supabase、Neon、Turso、PlanetScale 等托管账号，自动填充引擎、方言与 SSL 设置",
+    "内置本地 MCP 服务器（dora --mcp-stdio），按连接授予读/提议/读写权限，破坏性语句需在应用内确认"
+   ],
+   "use_cases": [
+    "本地或远程多引擎数据库的日常浏览、内联编辑与 SQL 查询",
+    "通过 Claude Code、Cursor 等编码代理以受限权限访问数据库连接",
+    "将 CSV/JSON/Parquet 文件作为表查询、跨文件连接并物化为 DuckDB 文件"
+   ]
+  },
+  "sha": "856b7001f4f7",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "137dd3d5128d": {
+  "identity": {
+   "one_liner": "自托管 OpenVPN 管理面板，集成用户配额、订阅链接与 Xray 路由。",
+   "review": "VanessaVPNPanel 是一个自托管的 OpenVPN 管理面板，运行于 Ubuntu/Debian 的 x86_64 服务器上，通过一条 curl 脚本以 Docker Compose 方式安装。它提供用户配额、订阅链接与二维码、Xray/VLESS 出站路由和 ZIP 备份恢复功能，使用 PostgreSQL 存储数据，面板默认监听 9443 端口，支持五种 SSL 配置模式，适合需要自建 VPN 服务的服务器管理员使用。",
+   "highlights": [
+    "支持用户配额、模板、批量操作（延时、断开、暂停、删除）及每账号私有订阅链接与二维码",
+    "提供五种 SSL 模式（自动 HTTPS、外部反代、Certbot 导入、自定义 PEM、HTTP）及加密备份的 ZIP 保存与恢复",
+    "内置 Xray 路由表与 VLESS 出站转换，支持 1-8 个独立 TCP 入站端口和 vanessa 服务器菜单（更新、备份、日志、版本切换）"
+   ],
+   "use_cases": [
+    "自建 OpenVPN 服务并为多个用户分配配额与订阅链接",
+    "需要 QR 码订阅分发和 Xray 分流路由的 VPN 部署",
+    "通过 Docker Compose 与备份/恢复机制进行服务器 VPN 面板的持续运维"
+   ]
+  },
+  "sha": "137dd3d5128d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "59485811c162": {
+  "identity": {
+   "one_liner": "面向阿根廷中小企业的开源 ERP/MES，零依赖 Node.js + 原生 SQLite 实现本地优先部署",
+   "review": "Vagnora ERP 是面向阿根廷中小企业的开源 ERP/MES 系统（GPL-3.0，v0.7.1 开发中），采用 local-first 部署，后端为纯 Node.js 且不依赖 npm 包，数据存储使用原生 SQLite（WAL 模式）。涵盖 MRP/MES 生产、批次库存、复式记账、POS、LCT 工资及 ARCA/AFIP 电子发票，支持通过 empresa_id 隔离的多公司结构。运行方式为 npm start 启动，默认端口 3000。",
+   "highlights": [
+    "后端基于 node:http 与 node:sqlite 实现，零 npm 依赖，前端 SPA 无编译构建步骤",
+    "提供 MRP/MES（多级配方、分阶段工单、工作中心产能）、不可变库存移动（FEFO/FIFO）与自动复式记账",
+    "集成 ARCA/AFIP 电子开票（WSAA/WSFE、CAE、财政二维码）以及 WooCommerce、Mercado Libre、Mercado Pago、WhatsApp、Telegram、Slack 等渠道"
+   ],
+   "use_cases": [
+    "需要在办公室服务器或局域网本地部署、无强制云端的阿根廷中小企业生产与库存管理",
+    "需要对接 ARCA/AFIP 电子发票、Libro IVA 及 eCheqs 等本地合规流程的财务记账",
+    "需要 POS 收银、多渠道客服工单与薪酬结算（含 F.931、考勤打卡）的一体化运营"
+   ]
+  },
+  "sha": "59485811c162",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

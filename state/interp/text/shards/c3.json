@@ -4066,5 +4066,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b3b1861e51f8": {
+  "identity": {
+   "one_liner": "Notepad++ 插件，为 CSV 与定宽数据文件提供校验、元数据探测与格式转换",
+   "review": "CSV Lint 是运行在 Notepad++ 内的插件，用于分析、校验、转换和重新排版 CSV、分号/制表符分隔及定宽文本数据文件。它自动探测列与数据类型，基于标准 schema.ini 元数据检查超长值、数字列含非数字、日期格式不符等错误，并可转换为 SQL INSERT、XML、JSON 或生成 Python/R/PowerShell 脚本。README 明确其定位是电子表格之外的数据质量控制工具，全部处理在本地离线完成，不联网。安装可通过 Notepad++ v8.1.9.1 起的 Plugins Admin 菜单，或手动放置 DLL。",
+   "highlights": [
+    "自动探测列与数据类型，读取或生成标准 schema.ini 元数据，并据此校验数据错误（超长值、数值/日期格式、分隔符、列数、枚举值等）",
+    "支持分隔符与定宽格式互转、日期/小数格式调整、唯一值计数、排序、拆分列，以及导出 SQL INSERT、XML、JSON 和生成 Python/R/PowerShell 脚本",
+    "全部数据处理在本地离线完成，不使用网络或云服务"
+   ],
+   "use_cases": [
+    "在文本编辑器中快速检查和清理杂乱的 CSV/定宽数据文件后再导入数据库或进一步处理",
+    "为数据集生成 schema.ini 元数据文件或 SQL 插入脚本",
+    "调整日期时间格式、小数分隔符或在逗号/分号/制表符/定宽格式之间转换数据"
+   ]
+  },
+  "sha": "b3b1861e51f8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a101a4c17624": {
+  "identity": {
+   "one_liner": "本地优先的 Rust 单二进制，实时展示 Spotify 好友动态并支持一起听与收听分析",
+   "review": "bside 是一个本地运行的 Rust 单二进制程序，通过 Spotify Dealer WebSocket 实时流式获取好友播放动态，将每条播放记录存入内嵌 SQLite。登录采用 librespot 的 OAuth 流程，无需获取 sp_dc cookie。提供内嵌 Web 界面（无鉴权，需绑定本地端口或反代）。支持 macOS、Linux、Windows 安装脚本、桌面安装包与 Docker 镜像。",
+   "highlights": [
+    "实时好友动态：Dealer WebSocket 推送，降级支持 Mercury 订阅与 HTTP 轮询，记录播放、跳过与重复播放",
+    "一起听：跟随好友曲目与播放位置，漂移超阈值自动重新对齐",
+    "从观察到的播放记录重建好友的 Liked Songs 与私人播放列表，可导出为链接、M3U8、CSV、JSON"
+   ],
+   "use_cases": [
+    "自托管服务器或桌面环境长期记录自己与好友的 Spotify 收听历史并做统计分析",
+    "与好友实时同步收听同一曲目（Listen Along）",
+    "恢复 Spotify 不直接展示的好友私人播放列表曲目清单"
+   ]
+  },
+  "sha": "a101a4c17624",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b035d2ff7d7": {
+  "identity": {
+   "one_liner": "Rust 企业级管理脚手架：Protobuf 契约驱动代码生成，配 Vue3/React 三选一前端",
+   "review": "基于 RushWind 框架（axum + SeaORM + PostgreSQL）的企业级后台管理脚手架，面向企业私有化部署团队。以 Protobuf 为唯一 API 契约，构建期生成路由表、服务 trait 与三端 TypeScript 客户端，仓库内无手写路由；数据层按平台/租户/系统三态视图实现多租户隔离。审计日志超期清理为占位实现，容量需按无限增长估算；JWT 密钥为演示密钥，生产需更换。",
+   "highlights": [
+    "Protobuf 契约在构建期生成 203 条路由、错误状态表、服务 trait 与 TypeScript 客户端，契约修改后后端与三端客户端同时生效",
+    "多租户 RBAC：策略存库并支持 ResetPolicies 热更新，含菜单/按钮/字段级权限控制，策略引擎可选内置求值器或 OPA rego",
+    "内置 TOTP MFA、六类审计日志、口令策略与租户数据层隔离，参照等保 2.0 二级/三级技术要求设计"
+   ],
+   "use_cases": [
+    "需要多租户隔离与 RBAC 权限体系的企业后台管理系统开发",
+    "参照等保 2.0 技术要求准备私有化部署安全措施的项目",
+    "团队按自身技术栈（Vue Vben / Element Plus / React）选择前端实现的中后台项目"
+   ]
+  },
+  "sha": "8b035d2ff7d7",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cc1912fcd157": {
+  "identity": {
+   "one_liner": "本地运行的开源个人理财应用，数据存于本地 SQLite 文件。",
+   "review": "Lume 是一个在 Windows、macOS 和 Linux 本地运行的开源个人财务应用，界面在浏览器中打开，数据保存在本地 SQLite「保险库」文件中，无在线账户。它面向巴西用户，内置巴西银行、投资类型和所得税报告；界面支持葡语、英语和西语。保险库文件本身未加密，后端为 Python/FastAPI + SQLite，前端为 React 19 + TypeScript。",
+   "highlights": [
+    "提供收支记录、信用卡分期账单、付款提醒、投资组合（16 种类型）和财务报告，报告可打印或导出 PDF/CSV/Excel",
+    "针对巴西场景内置 18 家银行、24 个分类、所得税（IR）相关代码及给会计师的 Excel 报表包，支持 BRL 与美元、欧元",
+    "每日自动备份并在删除、恢复等操作前执行经验证的备份，删除记录可即时撤销；服务器仅监听 127.0.0.1/::1，密码以 scrypt 哈希存储"
+   ],
+   "use_cases": [
+    "巴西个人或家庭用户在本地管理日常收支、信用卡账单与付款提醒",
+    "需要生成巴西所得税报告（imposto de renda）及会计师 Excel 报表的用户",
+    "希望数据完全保存在本机、不使用云服务的多保险库（个人/家庭/企业）财务记录场景"
+   ]
+  },
+  "sha": "cc1912fcd157",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

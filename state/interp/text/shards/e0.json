@@ -4050,5 +4050,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fb101a54c066": {
+  "identity": {
+   "one_liner": "提供 BM25 相关性排序全文检索的 PostgreSQL 扩展",
+   "review": "pg_textsearch 是 Timescale 发布的 PostgreSQL C 语言扩展，通过 bm25 索引类型与 <@> 排序操作符实现 BM25 相关性全文检索。支持 PostgreSQL 17/18/19，需写入 shared_preload_libraries 并重启。提供多字段加权、tsquery 布尔过滤、表达式/部分索引，小表会回退为顺序扫描。以 PostgreSQL OSS 许可发布。",
+   "highlights": [
+    "提供 <@> 操作符按 BM25 分数排序查询结果，支持配置 k1 与 b 参数",
+    "支持多字段加权排序、tsquery 布尔过滤与排序扫描组合、表达式索引、部分索引与分区表索引",
+    "使用 Block-Max WAND 执行 top-k 查询，并对大表提供并行索引构建"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 内对文本列执行 BM25 相关性排序搜索",
+    "对 JSONB 字段或多列文本通过表达式索引进行检索",
+    "多语言表按语言建部分索引，或配合 zhparser 实现中文分词检索"
+   ]
+  },
+  "sha": "fb101a54c066",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3cb0b9ab57d2": {
+  "identity": {
+   "one_liner": "基于 Java 25 与 Spring Boot 4 的银行应用示例，采用六边形架构组织业务规则。",
+   "review": "该项目实现账户域模型与 REST API，通过端口-适配器模式将业务规则与框架解耦。使用 PostgreSQL、Spring Data JPA 持久化，RabbitMQ 配合事务性 outbox 发送转账通知，Redis 缓存客户读取，Spring Batch 按分块支付储蓄收益并提供断点续跑。适用于学习六边形架构、Spring 全家桶集成与可观测性配置的开发者。运行需配置 JWT_SECRET 环境变量并通过 Docker Compose 启动依赖服务。",
+   "highlights": [
+    "按六边形架构划分领域与基础设施层，实体、值对象和命令使用领域驱动方式组织",
+    "集成 PostgreSQL、RabbitMQ（outbox 模式）、Redis 缓存（缓存失效时回退数据库读取）与 Spring Batch 任务",
+    "提供健康检查、Prometheus 指标、Grafana 面板、Alertmanager 邮件告警及 OpenTelemetry/Jaeger 链路追踪"
+   ],
+   "use_cases": [
+    "学习六边形架构与 DDD 在 Spring Boot 项目中的落地方式",
+    "参考 Spring Batch 分块任务的事务与恢复机制实现",
+    "搭建包含消息队列、缓存与完整监控链路的本地实验环境"
+   ]
+  },
+  "sha": "3cb0b9ab57d2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db45d3b82c10": {
+  "identity": {
+   "one_liner": "本地自托管的 SEO 工作台，集排名追踪、竞品与外链分析于一体",
+   "review": "SEO Assist 是一个本地优先的 SEO 数据工作台，提供排名追踪、竞品发现、关键词缺口、外链报告和站点审计功能，数据存储在本地 PostgreSQL。面向开发者、独立创始人和小团队。部署基于 Docker Compose（Python 3.12/FastAPI），默认无需 API 密钥即可通过演示数据运行；付费数据源（Yandex 搜索、Wordstat、SE Ranking）均为可选接入，且需确认用量估算后才执行。README 注明其为本地开发应用，绑定回环接口、无多用户认证，不可直接暴露公网。",
+   "highlights": [
+    "提供排名追踪、竞品发现、关键词缺口分析、Wordstat 需求研究和基于 SE Ranking API 的外链报告",
+    "内置 75 条规则的站点审计和 Lighthouse 性能观测，支持定时检查与历史对比",
+    "付费 API 默认禁用，任务需确认请求/额度估算后入队；提供无需凭证的演示模式"
+   ],
+   "use_cases": [
+    "在自有环境中追踪域名在指定关键词（Yandex，Google 经 Search Console）下的排名变化并导出报告",
+    "对比竞品域名在被追踪查询上的可见性与关键词缺口",
+    "通过 Wordstat 研究搜索需求、区域兴趣并构建搜索画像"
+   ]
+  },
+  "sha": "db45d3b82c10",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "22b50887db15": {
+  "identity": {
+   "one_liner": "开源核心 ITSM 服务台系统，Go+PostgreSQL 单进程部署，含工单、SLA、CMDB 与 MCP 接口。",
+   "review": "Provost 是一个面向服务台团队的 ITSM 系统，实现事故、请求、问题、变更、SLA、知识库、CMDB 资产与自助门户。后端为 Go 加 PostgreSQL，前端 React 控制台与门户编译进同一二进制，单容器即可部署，支持 Docker Compose 与 Helm。核心采用 AGPL-3.0，`ee/` 目录下的部分面向大型组织的功能需付费许可；项目自述为早期软件。",
+   "highlights": [
+    "提供工单、队列、SLA、审批、知识库、资产（CMDB）、仪表盘、自动化规则与邮件/Slack/Teams/Discord/webhook 通知",
+    "提供带 OpenAPI 规范与作用域令牌的 REST API，以及 MCP 服务器供 AI 代理以其自身身份操作工单，代理操作在历史中标记",
+    "支持邮箱密码登录及 Google、Microsoft Entra ID、Okta、OIDC、SAML 单点登录，并输出 Prometheus 指标与审计日志"
+   ],
+   "use_cases": [
+    "需要自托管 IT 服务台的团队，用于处理事故、请求、变更与问题流程",
+    "希望让最终用户通过自助门户提交工单、查阅知识库文章的组织",
+    "需要通过 REST API 或 MCP 服务器接入 AI 代理、脚本或自动化流程的场景"
+   ]
+  },
+  "sha": "22b50887db15",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

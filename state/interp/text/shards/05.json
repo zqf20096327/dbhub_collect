@@ -3763,5 +3763,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9973213a19a9": {
+  "identity": {
+   "one_liner": "自托管预约排班与门店管理应用，基于 Preact+Hono+SQLite 本地运行",
+   "review": "OpenSalon 是面向沙龙、理发店、水疗馆等预约制业务的开源排班管理应用，提供日历排班、客户/员工/服务目录、产品库存等模块，数据存于本地 SQLite。它属于 Clawnify 应用库，可部署后通过 MCP 连接器供 AI 聊天工具使用；本身不含登录鉴权，独立运行需自行接入访问控制。",
+   "highlights": [
+    "提供日历排班（员工分栏、点击空档预约）、改期、员工封锁时段、CSV 日表导出与预约状态流转",
+    "包含客户、员工、服务目录、产品库存管理，多服务预约自动计算时长与总价",
+    "内置 REST API 与 ?agent 代理友好界面，支持通过 Clawnify 在 MCP 兼容 AI 聊天中操作"
+   ],
+   "use_cases": [
+    "沙龙、纹身工作室、宠物美容等预约制门店的自托管排班与客户管理",
+    "需将预约系统嵌入自有 SaaS 产品并自定义的场景",
+    "通过 AI 助手（REST API 或 ?agent 模式）操作预约与查询门店数据的场景"
+   ]
+  },
+  "sha": "9973213a19a9",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69a7345648b9": {
+  "identity": {
+   "one_liner": "TiDB 分区表历史分区清理与预创建平台，Go 单体后端直连 TiDB 生成 DDL 计划",
+   "review": "该平台用 Go 编写，内嵌原生 JS SPA 前端，直连 TiDB 实现两类功能：按保留策略生成 DROP PARTITION 清理计划，以及扫描 RANGE/RANGE COLUMNS 时间分区表按目标日期补齐缺失分区。所有 DDL 由后端校验标识符后生成，需人工确认执行，并提供定时调度、租约锁防并发、快照哈希校验、执行与审计日志。适合需要管理 TiDB 分区表运维的团队，操作前需配置 TiDB 账号授权并初始化控制面 schema。",
+   "highlights": [
+    "删除与预创建拆分为独立功能：清理读取保留策略配置并生成 DROP PARTITION 计划，预创建自动识别日/周/月/年粒度并按时间补齐缺失分区",
+    "执行前获取 TiDB 租约锁 cluster_lock，确认时重新读取元数据并对比 snapshot_hash，分区变化则计划置为 expired；支持逐表手动执行与定时任务（dry_run/approve/auto 三种模式）",
+    "内置 RBAC 三种角色（admin/operator/viewer）、bcrypt 密码存储、双人复核开关（PRECREATE_REQUIRE_SECOND_REVIEW）、全链路执行日志与审计日志"
+   ],
+   "use_cases": [
+    "为 RANGE / RANGE COLUMNS 时间分区表（含日、周、月、整型 epoch 秒）按保留天数定时清理历史分区",
+    "按目标日期批量补齐 RANGE 时间分区表中缺失的分区，含 MAXVALUE 场景下使用 REORGANIZE PARTITION（TiDB v7.0+）",
+    "需要人工确认、审计追踪与多角色权限管控的分区 DDL 运维流程"
+   ]
+  },
+  "sha": "69a7345648b9",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

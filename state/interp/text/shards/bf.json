@@ -4045,5 +4045,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "211a8e8a4d05": {
+  "identity": {
+   "one_liner": "Rust 编写的多线程内存键值数据库，兼容 Redis 协议并内置搜索功能",
+   "review": "KiviDB 是用 Rust 编写的多线程内存键值数据库，实现 RESP2/RESP3 协议，现有 Redis 客户端可直接连接使用。支持字符串、哈希、集合、流等核心数据类型，并内置 Redis Stack 风格的全文、标签、数值与向量搜索，以及 JSON、时间序列和概率数据结构。持久化采用快照加可选 AOF，支持复制、集群、Sentinel、ACL 与 TLS。默认监听 6380 端口，采用 AGPL-3.0 许可，Lua 脚本与 TLS 仅在特定构建变体中提供。",
+   "highlights": [
+    "实现 RESP2/RESP3 协议，兼容 strings、lists、hashes、sets、sorted sets、streams、bitmaps、HyperLogLog、geo、pub/sub 和事务等 Redis 8.10 核心功能",
+    "内置 Redis Stack 风格的 FT.* 命令，支持全文、标签、数值、geo 和向量（FLAT/HNSW）搜索及混合搜索，并提供 JSON.*、TS.* 及 BF.*、CF.*、CMS.*、TOPK.*、TDIGEST.* 命令",
+    "支持快照与可选 AOF 持久化、replicaof 复制、含故障检测与原子槽迁移的集群模式、Sentinel、ACL 用户与 TLS，分 lua/full 等构建变体"
+   ],
+   "use_cases": [
+    "需要连接现有 Redis 客户端和 redis-cli 的内存键值缓存场景",
+    "需要全文搜索或向量搜索的 AI 与实时应用",
+    "通过 GitHub Actions、Docker 或 Kubernetes operator 在 CI 和容器环境中运行的场景"
+   ]
+  },
+  "sha": "211a8e8a4d05",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "114c07d22008": {
+  "identity": {
+   "one_liner": "本地运行的工作代理，用 SQLite 保存工作记录并为 AI 编码代理提供决策记忆",
+   "review": "MAMA 是一个在用户自己电脑上运行的工作代理，跟踪所连接工具中的对话、文件和日程，把每项工作的变更、原因与反馈存为本地 SQLite 记录。用户通过 Telegram 等 messenger 与之交互，可保存纠正为偏好或工作流。同一仓库还为 Claude Code 提供跨会话的开发记忆（决策与检查点）。安装需 Mac 或 Ubuntu 24.04、已登录的 Claude Code 或 Codex 以及 Telegram 账号，不支持 Docker 和 Windows。",
+   "highlights": [
+    "记录保存为本地 SQLite，保留原始文本、时间、来源及每次修订，不覆盖",
+    "可为 Claude Code 提供跨会话存续的开发记忆（决策与检查点）",
+    "支持连接 Slack、Discord、Notion、Google Calendar/Drive 等多种来源，均为可选项"
+   ],
+   "use_cases": [
+    "跟踪多人工作项的变更历史并通过 Telegram 定时接收报告",
+    "需要跨会话保留决策记录的 Claude Code / Codex 开发工作流",
+    "将 PDF 反馈等重复性处理步骤固化为自动化工作流"
+   ]
+  },
+  "sha": "114c07d22008",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97a2e222ed4b": {
+  "identity": {
+   "one_liner": "复用 Milvus Go SDK v3 接口、以 openGauss 为底层存储的 Go 向量 SDK",
+   "review": "这是一个独立的 Go SDK，复用官方 Milvus Go SDK v3.0.0 的公开类型与 Options 接口，底层通过 openGauss 数据库执行向量存储、索引与检索。面向需以 openGauss 为向量存储后端、沿用 Milvus v3 客户端调用方式的 Go 开发者。批量写入使用同一事务内的多行参数化 INSERT，暂不支持 COPY BINARY；源码遵循 MulanPSL-2.0 许可证。",
+   "highlights": [
+    "接口对齐 github.com/milvus-io/milvus/client/v3 v3.0.0，复用其公开类型与 Options 接口",
+    "底层直接依赖已发布的 openGauss-connector-go-pq 驱动执行向量存储、索引与检索",
+    "支持 FP16/BF16 低精度向量、二进制向量、稀疏向量、BM25 全文检索及 HybridSearch 等检索方式"
+   ],
+   "use_cases": [
+    "在 openGauss 数据库上以 Milvus v3 SDK 风格的 Go 代码进行向量存储与检索",
+    "从 milvus-sdk-go/v2 迁移到 v3 接口风格并改用 openGauss 后端的场景",
+    "需要 BM25 全文检索、迭代式分批查询/搜索或范围/分组搜索的应用开发"
+   ]
+  },
+  "sha": "97a2e222ed4b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

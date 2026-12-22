@@ -4257,5 +4257,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a194a7cc93a5": {
+  "identity": {
+   "one_liner": "只读 JDBC 驱动，通过 BI Publisher 报表将 SQL 客户端直连 Oracle Fusion Cloud",
+   "review": "OFJDBC 是一个 MIT 许可的只读 JDBC 驱动，让 DBeaver、IntelliJ IDEA 等 JDBC 兼容工具直接查询 Oracle Fusion Cloud 的表、REST 资源、RODS 视图和 Oracle Integration 监控数据。查询经由客户自行上传的 BI Publisher 报表执行，无中间服务；本地可结合 DuckDB 建表、视图与快照，支持导出 Parquet/CSV。需管理员一次性上传四个报表文件并授予权限。",
+   "highlights": [
+    "提供 FUSION、REST、RODS、DUCK、OFJDBC、OIC 六个 schema，除 DUCK 本地表可写外均为只读",
+    "提供 OFJDBC/OIC 预置视图，覆盖计划进程、导入错误、审批、期间状态、环境差异对比等检查项",
+    "支持用户名密码、浏览器 SSO（含 MFA）与 OAuth 2.0 客户端凭据三种认证方式，并可用 CHECK SETUP 命令诊断安装"
+   ],
+   "use_cases": [
+    "生产支持人员排查失败的导入作业、超时计划进程和审批错误",
+    "功能与财务顾问查询会计期间、追踪总账到应收应付的交易",
+    "QA 与发布管理对比 DEV/TEST 环境配置差异"
+   ]
+  },
+  "sha": "a194a7cc93a5",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "67a50a076610": {
+  "identity": {
+   "one_liner": "基于 mysqli 扩展的 PHP 类库，通过类型化占位符模拟预处理查询。",
+   "review": "krugozor/database 是面向 PHP 8.0 及以上环境的 MySQL 操作类库，封装 mysqli 扩展，通过类型化占位符（?i/?d/?s/?n 等）在查询模板中自动转义参数。支持严格模式与转换模式两种类型校验策略，可通过 Composer 安装。它是 SQL 查询工具而非 ORM，不提供 ActiveRecord 或查询构建器功能。",
+   "highlights": [
+    "提供 ?i、?d、?s、?S、?n 等类型化占位符，按类型对参数进行转义后替换进 SQL 模板",
+    "支持 Mysql::MODE_STRICT（类型不匹配抛异常）和 Mysql::MODE_TRANSFORM（自动转换参数类型，默认模式）两种运行模式",
+    "支持 Composer 安装，并可在库类基础上继承扩展，与 mysqli 原生机制配合使用"
+   ],
+   "use_cases": [
+    "PHP 8+ 项目中需要用原生 SQL 操作 MySQL 并自动处理参数转义",
+    "希望在调试时获得参数替换后的完整 SQL 语句",
+    "不需要 ORM/查询构建器、仅需轻量封装 mysqli 的场景"
+   ]
+  },
+  "sha": "67a50a076610",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b6248962ac0c": {
+  "identity": {
+   "one_liner": "内置迁移与实时CDC的数据库IDE，支持联邦SQL与MCP接入AI助手",
+   "review": "DBConvert Streams 是一个带数据迁移和实时CDC功能的数据库IDE。桌面版可浏览数据库、本地文件和S3，执行跨引擎联邦SQL查询，并以Load模式批量迁移数据、通过CDC流式同步INSERT/UPDATE/DELETE操作。它通过MCP服务器向Claude、Cursor等AI客户端暴露29个只读工具。注意：产品本体为专有软件，仓库仅含示例与文档；数据库IDE免费，迁移与CDC需付费。",
+   "highlights": [
+    "支持联邦SQL：通过连接别名在多个数据库与CSV/JSON/Parquet文件、S3之间执行联表查询",
+    "提供实时CDC，将源库的INSERT/UPDATE/DELETE操作流式同步至MySQL、PostgreSQL、Snowflake、文件及S3等目标",
+    "内置MCP服务器，提供29个只读工具，供AI客户端读取模式、数据与流状态"
+   ],
+   "use_cases": [
+    "需要在MySQL、PostgreSQL与文件/S3数据源之间迁移或持续同步数据",
+    "需要跨多个数据库引擎执行联邦SQL查询与模式比较",
+    "希望通过MCP让AI助手以只读方式查看数据库模式、数据和流状态"
+   ]
+  },
+  "sha": "b6248962ac0c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd81f9cbe8ea": {
+  "identity": {
+   "one_liner": "收录55款免费开发工具的清单，每晚自动检查可用状态",
+   "review": "该项目是一个面向开发者与 Vibe Coders 的免费开发工具目录，以 MIT 许可开源，收录 55 款工具，覆盖 AI 编程 IDE 与代理、云托管、数据库后端、DevOps、安全、自托管等 16 个分类。每条条目包含用途、定价模式（Free Tier/开源/免费/付费）和在线状态；状态由 GitHub Actions 每晚自动探测（HTTP 状态码小于 500 判为在线），并欢迎通过 PR 贡献新工具。",
+   "highlights": [
+    "收录 55 款工具，覆盖 AI 编码代理、云与托管、数据库与后端、开发者工具、DevOps、安全、自托管、UI 设计等分类",
+    "通过 GitHub Actions 每晚自动检查各工具在线状态（状态码 <500 为在线，超时/DNS 错误/≥500 为离线）",
+    "每条条目标注用途、定价模式与状态；项目采用 MIT 许可，接受 Issue 与 Pull Request 贡献"
+   ],
+   "use_cases": [
+    "寻找特定类别（如 AI 编码代理、Serverless 数据库、监控工具）的免费或开源工具",
+    "查询所收录工具当前的在线可用状态",
+    "浏览免费额度类（Free Tier）云服务与托管平台的选项清单"
+   ]
+  },
+  "sha": "dd81f9cbe8ea",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

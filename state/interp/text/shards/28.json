@@ -3961,5 +3961,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9c0d0c849848": {
+  "identity": {
+   "one_liner": "面向开发者的可视化作品集与简历编辑器，JSON 驱动渲染，支持发布与静态导出。",
+   "review": "DevFolio 是一个全栈作品集与简历构建平台：内容以 JSONB 形式存储，由独立的 React renderer 包同时驱动编辑器实时预览、公开页面 SSR 和 Playwright 无头 Chromium PDF 导出。后端为 NestJS + PostgreSQL，通过 BullMQ 处理 ZIP/PDF 导出任务，并提供 GitHub 仓库导入、ATS 匹配评分（FastAPI 微服务）与自托管 Ollama AI 写作。适用于需要同时维护作品集和多版本简历的开发者，部署依赖 Docker Compose 编排多个服务。",
+   "highlights": [
+    "作品集与简历均以 JSONB 对象存储，写入前经 Zod 模式校验，同一 renderer 包驱动实时预览、公开页面与 PDF 导出",
+    "简历支持 9 种模板、服务端 Chromium PDF 导出（可选 ATS 模式），作品集可导出为自包含 HTML+CSS ZIP",
+    "集成 GitHub OAuth 与仓库导入，通过 BullMQ 处理导出任务队列，Redis 缓存公开页面"
+   ],
+   "use_cases": [
+    "开发者为求职构建公开作品集页面，可发布到平台或导出静态 ZIP 自行托管",
+    "针对不同职位复用同一数据层定制多份简历并导出 ATS 友好的 PDF",
+    "连接 GitHub 账号将仓库自动导入为作品集项目条目"
+   ]
+  },
+  "sha": "9c0d0c849848",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba5ffcd4ebb9": {
+  "identity": {
+   "one_liner": "自托管 AI 网关，Kotlin 实现，提供多上游故障转移与实时计费",
+   "review": "Zooway 是一个基于 Kotlin/JDK 21 的自托管 AI 网关，后端使用 PostgreSQL 15，前端为 Vue 3 双控制台（运营端与租户端）。它将 OpenAI、Anthropic、Gemini 等客户端协议转发至多个上游并支持跨协议转换与故障转移，内置 52 种计费模板，对文本、图像、视频和实时语音 WebSocket 请求逐条计费。官方镜像目前仅支持 linux/amd64。",
+   "highlights": [
+    "支持 OpenAI Chat/Responses、Anthropic Messages、Gemini 等客户端协议，可路由至 Bedrock、Vertex AI 及国产上游（百炼、火山方舟、DeepSeek 等）或 vLLM/SGLang 等自建服务",
+    "提供逐请求计费与对账，覆盖 SSE 流式、图像、异步视频与实时语音 WebSocket，默认本地磁盘 spool 结算，可选 Kafka、Elasticsearch、Prometheus 集成",
+    "可单容器 all-in-one 运行（仅需 PostgreSQL 15），也可拆分为 Gateway、Protocol、Control 微服务；README 给出 2 vCPU 下 13,250 TPS 转发与 3,300 TPS 实时计费的基准数据"
+   ],
+   "use_cases": [
+    "需要按租户管理 API Key、模型目录并逐请求计费结算的内部 AI 平台",
+    "对接多上游并需要故障转移与跨协议转换的 LLM 应用接入层",
+    "涉及图像、视频或实时语音计量的 AI 应用（如短剧、语音类产品）"
+   ]
+  },
+  "sha": "ba5ffcd4ebb9",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "616157d2e5fc": {
+  "identity": {
+   "one_liner": "macOS 移动调试工作台，集成多设备预览、流量捕获、SQLite 检查与 MCP 自动化",
+   "review": "DeviceLoomAI 是面向移动开发者的 macOS 调试工作台，支持并排操作 iOS/Android 模拟器、USB 预览实体设备、捕获 HTTP/HTTPS 流量、只读浏览 SQLite/SQLCipher 数据库，并提供 MCP 接口供 AI 代理控制多设备。内置 Android 16 模拟器与 iPhone Duo 折叠模拟；iOS 模拟器 HTTPS 解密自动准备证书，Android 11+ 需手动安装用户 CA；仅支持 Apple Silicon 的 macOS。",
+   "highlights": [
+    "并排预览与操控 iOS/Android 模拟器及 USB 连接的实体设备，支持折叠姿态切换与同步控制",
+    "一键捕获 HTTP/HTTPS 流量，含 WebSocket/SSE 消息、HAR 导入导出、断点、mock 响应与跨设备 API 对比",
+    "提供 MCP 接口，AI 代理可通过 start_managed_android 等工具启动设备并切换折叠姿态"
+   ],
+   "use_cases": [
+    "在 iOS 与 Android 上同时重现同一页面问题并对比请求、响应与耗时",
+    "对屏幕内容标注问题，将位置、截图与相关请求分享给开发者或 AI 代理",
+    "通过 MCP 让 AI 代理自动执行跨设备回归测试"
+   ]
+  },
+  "sha": "616157d2e5fc",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

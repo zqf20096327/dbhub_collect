@@ -3990,5 +3990,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5cdb6cf8f255": {
+  "identity": {
+   "one_liner": "合并四个来源的 MAC 地址厂商查询数据库，以十种格式发布",
+   "review": "该项目将 IEEE 官方注册库与 Wireshark、Nmap、mac-tracker 三个社区列表合并为一个 OUI 查询数据集，每行记录厂商规范名、注册历史、设备类型与状态等字段。随附浏览器查询页和 Node.js 命令行工具，数据在 GitHub Actions 上每月三次重建，并提供 TXT、CSV、JSON、SQLite 等十种下载格式，适合需要按 MAC 前缀定位厂商或设备的网络分析与安全工作场景。",
+   "highlights": [
+    "合并 IEEE、Wireshark、Nmap、mac-tracker 四个来源，按 IEEE 形式为键去重，每行标注来源数组",
+    "提供 TXT/CSV/TSV/JSON/XML/SQLite/SQL/Kismet 等十种格式，字段含 manufacturer、registrant_history、device_type、status、registered_date 等",
+    "内置单文件浏览器查询页（index.html）与仅用 Node 内置模块的 CLI 工具，均读取 master_oui.min.json"
+   ],
+   "use_cases": [
+    "按 MAC 地址前缀查询设备厂商、设备类型与注册日期",
+    "导入 SQLite 或电子表格做数据集分析",
+    "供 Kismet 及读取 Wireshark manuf 格式的工具使用"
+   ]
+  },
+  "sha": "5cdb6cf8f255",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "025641b9a8f7": {
+  "identity": {
+   "one_liner": "hitlimit：面向 Node.js 与 Bun 多框架的统一限流中间件库",
+   "review": "hitlimit 提供 Node.js 和 Bun 两个运行时的限流包（@joint-ops/hitlimit 与 @joint-ops/hitlimit-bun），支持 Express、Fastify、Hono、NestJS、Koa、Elysia、Bun.serve 等框架，通过一行中间件实现滑窗限流。默认内置内存存储（上限 10 万键），也支持 Redis、Postgres、MongoDB、MySQL 等外部存储。各框架共享同一套配置选项，仅导入路径不同。README 注明其为年轻项目，基准数字随环境变化，建议自行运行基准验证。",
+   "highlights": [
+    "支持 Node.js 与 Bun 双运行时，覆盖 Express、Fastify、Hono、NestJS、Koa、h3/Nuxt、Elysia、Bun.serve 等框架，同一套选项仅导入路径不同",
+    "默认处理标准限流响应头（RateLimit-*、X-RateLimit-*、Retry-After）、JSON 429 响应体、内存存储（上限 100,000 键）与滑动窗口",
+    "支持 trustProxy 配置读取负载均衡后的真实客户端 IP（含 cloudflare/vercel/fly/aws 预设），IPv6 客户端按 /56 网络聚合计数；无第三方运行时依赖"
+   ],
+   "use_cases": [
+    "需要为多个不同框架的 Web 服务采用统一限流配置与代码的团队",
+    "部署在 Cloudflare、Vercel、Fly、AWS 等代理后，需要正确解析真实客户端 IP 的服务",
+    "需要分布式限流存储（Redis、Postgres、MongoDB、MySQL）或自定义存储实现的 Node.js/Bun 应用"
+   ]
+  },
+  "sha": "025641b9a8f7",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d1ac2bffdc1": {
+  "identity": {
+   "one_liner": "Nextcloud 的 Docker Compose 模板，组合数据库、缓存、协作与后端服务容器",
+   "review": "该仓库提供一个 Docker Compose 模板，将 Nextcloud 与 MariaDB、Redis、Collabora、cron 任务、Whiteboard WebSocket 服务及 Talk 信令后端组合为多个容器运行，并通过依赖配置保证数据库与缓存先于其他容器启动。它面向使用反向代理（如 Nginx Proxy Manager）自托管 Nextcloud 的用户；模板本身不包含反向代理，HTTPS 需自行配置。",
+   "highlights": [
+    "提供包含 MariaDB、Redis、Nextcloud、Collabora、cron 任务等独立容器的完整 compose 配置",
+    "内置自定义 Dockerfile 构建 nextcloud 镜像以加入 ffmpeg，用于 Recognize 与 Memories",
+    "Talk 后端通过 Docker Compose profile 启停，默认关闭，可在 .env 中用 COMPOSE_PROFILES 启用"
+   ],
+   "use_cases": [
+    "通过 Docker Compose 自托管 Nextcloud 及文档协作、白板、Talk 等配套服务",
+    "搭配 Nginx Proxy Manager 或 Traefik 反向代理部署并签发 SSL 证书",
+    "需要 Talk 多参与者通话时启用信令与 TURN/STUN 后端"
+   ]
+  },
+  "sha": "1d1ac2bffdc1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

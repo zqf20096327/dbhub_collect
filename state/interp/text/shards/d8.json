@@ -4228,5 +4228,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "47e7b7c6281a": {
+  "identity": {
+   "one_liner": "单二进制 Go + SQLite 的自托管日程预约引擎，内置 MCP 服务器",
+   "review": "Calnode 是一个自托管的预约/排期应用，以单个 Go 静态二进制加内嵌 SQLite 数据库发行，支持 Docker 或独立二进制部署。面向需要自助预约页面的团队及希望通过 API 或 MCP 智能体完成预订操作的用户。内置 REST API、HMAC 签名 webhooks 和 MCP 服务器（stdio + HTTP），需备份加密密钥文件以解密存储的凭据。",
+   "highlights": [
+    "提供 88 个端点的 REST API、HMAC 签名 webhooks，并内置原生 MCP 服务器，暴露十个预订工具，支持 stdio 与 Streamable HTTP 两种传输",
+    "内置 LiveKit 视频会议室（需外部 LiveKit 端点）、录制与 AI 笔记生成，转录和笔记通过 MCP 工具与 webhooks 暴露",
+    "支持 Google Calendar、Microsoft 365/Outlook 及 CalDAV 日历的原生 free/busy 冲突检查，采用 UTC 即时 + IANA 时区名的 DST 安全时间处理，并有事务性双重预订防护"
+   ],
+   "use_cases": [
+    "自托管预约页面：需要事件类型、可用时段规则、团队路由（fixed/round-robin/collective/priority）的排期场景",
+    "智能体/自动化预订：通过 REST API、webhooks 或 MCP 让 Claude 等智能体查询时段并创建预订",
+    "会议记录归档：结合 LiveKit 视频与 AI 转录，将通话记录与笔记写入自有备份存储"
+   ]
+  },
+  "sha": "47e7b7c6281a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34d935b81bb7": {
+  "identity": {
+   "one_liner": "免 Docker 的本地 WordPress 开发桌面应用，按站点提供 PHP、数据库与 Web 服务器。",
+   "review": "WP Pond 是一款 Rust + Tauri 2 编写的开源桌面应用（MIT 协议，附 wppond CLI），在 Linux 和 Windows 上以普通进程方式运行 PHP、MySQL/MariaDB 与 nginx/Apache，为本地 WordPress 开发提供按站点独立的版本、.local 域名与可选 HTTPS。当前为 beta（0.1.0），尚无打包发布版，需下载 CI 测试构建或从源码编译，且不支持 macOS。",
+   "highlights": [
+    "无需 Docker 或虚拟机，组件按需下载并以普通进程运行；每个站点独立拥有 PHP 5.2–8.x、数据库与 Web 服务器版本",
+    "提供 .local 域名、基于本地证书机构的按站点 HTTPS、单次有效的 wp-admin 一键登录，并集成 Adminer 与 Mailpit",
+    "附带 wppond CLI，支持创建、导入导出 zip、蓝图复用等操作；支持含 32 位在内的 Windows 10/11"
+   ],
+   "use_cases": [
+    "在 Linux 或 Windows 本地开发多版本 PHP 组合的 WordPress 站点",
+    "需要按站点切换 PHP/数据库版本并自动迁移（导出再恢复）数据库的场景",
+    "无法使用 Docker 或虚拟机、或需在 32 位 Windows 上运行本地 WordPress 环境的场景"
+   ]
+  },
+  "sha": "34d935b81bb7",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8ffa617d6234": {
+  "identity": {
+   "one_liner": "自托管的 AI 代理公司记忆服务器，基于权限过滤并经 MCP 提供检索。",
+   "review": "Prisma Memory 是一个自托管服务器，用于存储公司文档、会议记录和决策，经 MCP 以 Streamable HTTP 向 AI 代理提供检索，并按提问者权限过滤结果、标注来源。技术栈为 Node.js 22、PostgreSQL 16 + pgvector、Docker Compose，部署在 Linux 服务器（约 7 GiB 内存、20 GiB 磁盘）。记录处理由后台管道生成摘要、事件和决策；不配置聊天模型时记录仅按关键词存储和检索。",
+   "highlights": [
+    "每条记录归属空间并标注公开/封闭数据类，代理以所属人的权限访问，答案附来源",
+    "后台管道生成摘要并提取带引文的事件与决策；接入 embedding 模型后支持语义搜索，可选重排序",
+    "内置员工工作台与管理面板，含审计日志、模型调用预算、登录方式（LDAP/OpenID Connect/密码）与二因素验证"
+   ],
+   "use_cases": [
+    "为使用 Claude Code、Codex、ChatGPT 等代理的团队提供可按权限检索的公司知识库",
+    "需要管理员不读记录、依赖外部目录（LDAP/OIDC）登录的场景",
+    "以 Docker Compose 在自有 Linux 服务器部署、使用自选模型端点的环境"
+   ]
+  },
+  "sha": "8ffa617d6234",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

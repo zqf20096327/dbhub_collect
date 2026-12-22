@@ -4244,5 +4244,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "49dcb8c519e2": {
+  "identity": {
+   "one_liner": "单二进制 Go 程序，轮询应用指标端点存入 SQLite 并内置图表",
+   "review": "StatLite 是一个自托管应用监控工具，用一个 Go 二进制轮询 Spring Boot Actuator、Node.js、Python 等框架的指标端点，将数据存入本地 SQLite 并提供内置历史图表，不依赖 Prometheus/Grafana。适合在 VPS 和小型服务器上运行的应用运维者。告警需通过外部 cron/systemd 定时任务查询其 API 并自行发送通知。默认配置绑定 localhost，远程访问建议走 SSH 隧道。",
+   "highlights": [
+    "支持 Spring Boot Actuator、Quarkus、Micronaut、Express/Fastify/Hono、FastAPI/Django/Flask、Laravel/Symfony、Axum/Actix Web 及 Caddy/Traefik 反向代理等指标源，另有自描述的 StatLite Metrics v1 JSON 端点",
+    "采集流量、延迟、CPU、内存、可选应用健康与主机指标，默认 30 秒轮询、90 天保留（五应用约占 1.2 GiB 磁盘，空闲内存约 15 MiB）",
+    "支持安装脚本、Homebrew、官方 Docker 镜像（amd64/arm64）部署，仪表盘默认绑定 localhost"
+   ],
+   "use_cases": [
+    "在资源受限的 VPS 或小型服务器上监控 Spring Boot、Node.js、Python 等应用",
+    "通过 Caddy/Traefik 监控代理层面的 HTTP 流量与延迟",
+    "用 ntfy/Telegram 等通知渠道配合定时任务实现采集失败、应用不健康或 5xx 率超阈值的告警"
+   ]
+  },
+  "sha": "49dcb8c519e2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "56a9efafbef8": {
+  "identity": {
+   "one_liner": "基于当日天气数据的线性回归模型，预测以色列佩塔提克瓦次日最高气温，经 FastAPI 提供并持久化到 MySQL",
+   "review": "该项目用 Open-Meteo 的 2017–2025 reanalysis 数据训练线性回归模型，输入当日最高温、湿度、风速、气压和季节，输出次日最高气温。提供 FastAPI 服务与希伯来语网页，每次成功预测必须先写入 MySQL predictions 表才返回结果，并通过 PredictionDataObject 类实现 CRUD。README 注明模型难以预测热浪等突变，测试集最大误差为 13.8°C。",
+   "highlights": [
+    "模型在 730 天未参与训练的测试集上 MAE 为 1.65°、R² 为 0.85，2026 年新数据上误差为 1.63°",
+    "提供 GET /today、/predict、/predictions、/docs 五个端点，/predict 参数带范围校验，非法输入返回 422",
+    "predictions 表保存请求参数与预测结果，SQL 使用参数化查询（%s）以防 SQL Injection"
+   ],
+   "use_cases": [
+    "作为全栈机器学习流程的教学示例：数据采集、特征工程、训练评估、API 服务与数据库持久化",
+    "针对佩塔提克瓦地区输入当日天气参数获取次日最高气温预测",
+    "通过 /predictions 端点或 MySQL 表查阅历史预测记录"
+   ]
+  },
+  "sha": "56a9efafbef8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

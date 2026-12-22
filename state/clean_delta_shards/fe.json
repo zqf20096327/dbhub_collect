@@ -42194,5 +42194,205 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "58e8615a5188+2": {
+  "fn": "sadat113/awesome-afghanistan-datasets",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    10,
+    2,
+    10,
+    [
+     "Live Demo",
+     "Version",
+     "Database",
+     "Tables",
+     "Datasets",
+     "Observations",
+     "Domains",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    15,
+    10,
+    15
+   ],
+   [
+    "delete",
+    15,
+    17,
+    15,
+    15
+   ],
+   [
+    "equal",
+    17,
+    19,
+    15,
+    17
+   ],
+   [
+    "replace",
+    19,
+    20,
+    17,
+    18,
+    [
+     "|Metric|Verified Count|"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    18,
+    19
+   ],
+   [
+    "replace",
+    21,
+    34,
+    19,
+    30,
+    [
+     "|User tables (SQLite & DuckDB 2.0 mirror, zero `sqlite_sequence` leak)|**36**|",
+     "|Analytical SQL views|**6** (`v_province_profile`, `v_earthquake_summary_by_province`, `v_climate_warming_by_province`, `v_macro_latest`, `v_wfp_food_price_trends`, `v_experimental_infrastructure_coverage`)|",
+     "|Catalogued datasets (`provenance`: 191/191, `data_quality_checks`: 191/191)|**191**|",
+     "|Unified typed observations (`0` primary duplicate key groups)|**64,839** (`64,829` primary + `10` derived)|",
+     "|USGS historical earthquakes (`1900–2026`, `M >= 4.0`)|**10,393**|",
+     "|GeoNames gazetteer places|**47,050**|",
+     "|HOTOSM health & education facilities|**4,097** (`641` health + `3,456` education)|",
+     "|OurAirports airfields|**81**|",
+     "|Brown University Impact Afghanistan publications|**1,715**|",
+     "|Dari/Persian & Pashto NLP documents & lemmas|**1,036**|",
+     "|OCHA COD-AB v04 ↔ geoBoundaries crosswalk|**34** ADM1 + **457** ADM2 (`398` polygons)|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    41,
+    30,
+    37
+   ],
+   [
+    "replace",
+    41,
+    56,
+    37,
+    38,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    38,
+    39
+   ],
+   [
+    "delete",
+    57,
+    59,
+    39,
+    39
+   ],
+   [
+    "equal",
+    59,
+    63,
+    39,
+    43
+   ],
+   [
+    "replace",
+    63,
+    73,
+    43,
+    53,
+    [
+     " - **Compliance (`AFG-05-AFGHAN-BIOS-INDEX`)**: Converted to strict **Reference-Only** mode (`redistribution_allowed = 0`, `license_id = 'REVIEW-REQUIRED'`). Removed redistributed CSV and table rows while preserving the empty schema table and official portal link.",
+     " - **Clean DuckDB 2.0 Mirror**: Eliminated `sqlite_sequence` system-table leakage; DuckDB mirrors all **36 user tables + 6 views** cleanly.",
+     " - **100% Provenance & Quality Coverage**: Backfilled `provenance` (`191/191`) and `data_quality_checks` (`191/191`).",
+     " - **Zero Duplicate Primary Observation Keys**: Resolved all **45** duplicate key groups in `is_derived = 0`:",
+     " - `35` groups in `AFG-02-WHO-GHO` (`WHO-MDG_0000000007`) enriched with official WHO GHO API `Dim3` `wealth_quintile` disaggregation (`243/243` rows matched).",
+     " - `1` report-converted USD duplicate in `AFG-06-P2-WB-PUBLIC-FINANCE` flagged `is_derived = 1`.",
+     " - `9` rounded display snapshot duplicates in `AFG-06-WDI-001` flagged `is_derived = 1`.",
+     " - **OCHA COD-AB v04 Parsing & geoBoundaries Crosswalk (Shapely 2.2.0)**: Parsed `afg_admin_boundaries.xlsx` (`1` ADM0, `34` ADM1, `457` ADM2, `457` capitals; `valid_from = 2026-06-23`), generated crosswalk CSVs under `data/processed/geography/`, enriched ADM1 `area_sqkm`, and fixed the upstream geoBoundaries `Ghanzi` -> `Ghazni` typo across normalized tables.",
+     " - **Experimental View Naming**: Renamed `v_provincial_commercial_index` to `v_experimental_infrastructure_coverage` to reflect its actual methodology as an experimental unweighted infrastructure proxy (not a commercial/investment index).",
+     " - **Automated Refresh Pipeline**: Completed `.github/workflows/monthly_refresh.yml` with full v5.0.0 refresh, validation, deduplication, unit tests, and SHA-256 checksum updates."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    75,
+    53,
+    55
+   ],
+   [
+    "replace",
+    75,
+    83,
+    55,
+    61,
+    [
+     " - **Domain 01 (Geography & Infrastructure)**: geoBoundaries ADM1 (`34` provinces) & ADM2 (`398` districts) GeoJSON, OCHA COD-AB v04 parsed tables & Shapely crosswalk (`457` districts), GeoNames (`47,050` gazetteer places in SQLite), OurAirports (`81` airports), USGS earthquakes (`10,393` events, `1900–2026`).",
+     " - **Domain 02 (Health, Education & Humanitarian)**: HOTOSM Health (`641` facilities) & Education (`3,456` facilities) GeoJSON, WHO GHO (`375` obs with wealth-quintile disaggregation), World Bank WDI Health/WASH & Education, UNHCR displacement.",
+     " - **Domain 03 (Agriculture, Environment & Climate)**: WFP Food Prices, NASA POWER monthly modelled climate across all **34 provinces** (`1981–2025`), WDI Agriculture/Environment, GBIF biodiversity (`300` geocoded occurrences).",
+     " - **Domain 04 (Dari, Pashto, Languages & AI)**: Pashto Wikipedia Afghanistan corpus, Afghanistan-scoped `fa.wikipedia.org` corpus (mixed-dialect provenance), Wiktionary Pashto & Persian/Dari shared vocabulary lemmas (`1,036` NLP documents total).",
+     " - **Domain 05 (History, Culture, News, Media & Sports)**: Wikidata SPARQL extracts (`CC0-1.0`) for heritage sites (`36` curated), Afghan notables (`513`), Brown University Impact Afghanistan (`1,715` publications), legal RSS metadata pulse (`103`), and Reference-Only pointer for Afghan Biographies.",
+     " - **Domain 06 (Demographics, Economy & Finance)**: Curated economy tables + live World Bank WDI + live IMF WEO + live UN WPP 2024 (`1950–2100`) + AFN FX rates & commercial market indicators."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    112,
+    61,
+    90
+   ],
+   [
+    "delete",
+    112,
+    114,
+    90,
+    90
+   ],
+   [
+    "equal",
+    114,
+    115,
+    90,
+    91
+   ],
+   [
+    "replace",
+    115,
+    116,
+    91,
+    92,
+    [
+     "See CITATION.cff for BibTeX / APA citation metadata."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

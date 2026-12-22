@@ -32379,5 +32379,1623 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "901908c17991+2": {
+  "fn": "kanfu-panda/pdlc-skills",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**English** · **中文**"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    10,
+    4,
+    10,
+    [
+     "CI",
+     "License: MIT",
+     "Version",
+     "GitHub stars",
+     "Claude Code",
+     "Agent Skills"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    12,
+    10,
+    12
+   ],
+   [
+    "replace",
+    12,
+    14,
+    12,
+    14,
+    [
+     "> Repo: github.com/kanfu-panda/pdlc-skills",
+     "> License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    14,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "**pdlc-skills** is a development-workflow plugin for AI coding agents. It breaks **PDLC** (Product Development Life Cycle — the whole path a feature takes from requirement to production) into 39 commands: write the requirements doc (PRD), do the technical design, write failing tests first, implement, review the code, release, deploy and run a retrospective. Every step saves its output under your project's `docs/`, and a per-feature state file records where each feature stands. Once the requirements and design are settled, the \"write tests → implement → review\" stretch can be left to the AI to finish unattended, several features at a time — that's loop engineering (autonomous convergence). It's a plugin in Claude Code, and a one-command install in Codex, GitHub Copilot, Cursor, Gemini CLI and any other tool that loads the Agent Skills standard."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    30,
+    16,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     "- **Verified** — the test / lint / coverage results in the state machine are produced by a script from **real command exit codes**, never typed in by the model; every state write is followed by a contract check; and behavioural evals run the skills against real models to catch the model quietly ignoring the rules. See How it's verified."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    31,
+    32
+   ],
+   [
+    "replace",
+    32,
+    34,
+    32,
+    34,
+    [
+     "- **Hands-off (loop engineering)** — because the checks are objective, a loop can run unattended: it drives `tdd → implement → review` to \"reviewed, awaiting release\", each step in a fresh process, stopping on failure, on no progress or over budget, with several features in parallel. See Autonomous convergence.",
+     "- **Portable** — the state machine lives in your repo, so it's tool-agnostic. **Claude Code** has the richest integration (39 slash commands + statusline + in-plugin loop engine); other tools install 37 skills with `npx skills add kanfu-panda/pdlc-skills` and drive the same methodology. See Multi-platform."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    37,
+    34,
+    37
+   ],
+   [
+    "replace",
+    37,
+    38,
+    37,
+    38,
+    [
+     "|Situation|Say this in Claude Code|What you get|"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    38,
+    39
+   ],
+   [
+    "replace",
+    39,
+    48,
+    39,
+    48,
+    [
+     "|Build a feature from requirements to review|`/pdlc-feature add phone verification to login`|PRD, design, failing tests first, implementation and review record, all on disk; \"tests pass\" comes from exit codes, not from the AI's say-so|",
+     "|Fix a bug|`/pdlc-fix pagination crashes on an empty list`|A test that reproduces the bug before the fix, plus a defect record|",
+     "|Requirements are set; let the AI finish|`/pdlc-loop-run <feature-id>`; several in parallel with `pdlc-loop.sh` in a terminal (see Autonomous convergence)|Tests → implementation → review run unattended, stopping at \"reviewed, awaiting release\"; stops on failure, on no progress or over budget, and never ships on its own|",
+     "|Bring an existing project in|`/pdlc-adopt scan`, then `/pdlc-adopt init`|A health report (string-built SQL, hard-coded passwords and the like, with file and line) and baseline docs reverse-engineered from the code, which stays untouched|",
+     "|An endpoint or a query is slow|`/pdlc-perf get order search P95 under 50ms`|Slow-log Top N; EXPLAIN findings naming full scans, join columns without an index, fan-out, functions on a column, deep `OFFSET`, with the fix for MySQL and for PostgreSQL; a report with measured before/after numbers|",
+     "|Intermittent timeouts, deadlocks in the log|`/pdlc-adopt scan --locks innodb-status.txt`|Both sides of the deadlock with their statements and locks, long transactions, lock waits, and a fix when the cause is visible|",
+     "|Check quality before a release|`/pdlc-quality`|A red/green table for coverage, core-flow E2E, lint and performance budgets, plus a printable HTML for sign-off|",
+     "|Release and write the deploy manual|`/pdlc-ship`, then `/pdlc-deploy v1.2.0`|CHANGELOG, release notes (ready to use as the PR description) and a deploy manual; a human confirms the tag|",
+     "|Not sure which command to use|`/pdlc-help <what you want, in a sentence>`|A recommendation based on the project's current state|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    48,
+    49
+   ],
+   [
+    "replace",
+    49,
+    52,
+    49,
+    50,
+    [
+     "The full scenario table covering all 39 commands is in the usage guide §1.5 (Chinese). To make every AI session in the project follow PDLC — a new session, Codex or Cursor alike — run `/pdlc-adopt note` once; it writes a short usage note into `CLAUDE.md` / `AGENTS.md`."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    69,
+    50,
+    67
+   ],
+   [
+    "replace",
+    69,
+    72,
+    67,
+    68,
+    [
+     "Not on Claude Code? See Multi-platform — it's one command there too."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    75,
+    68,
+    71
+   ],
+   [
+    "replace",
+    75,
+    76,
+    71,
+    72,
+    [
+     "Two features left to the loop: one converges to awaiting release, the other stops because its requirements contradict its design"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    83,
+    72,
+    79
+   ],
+   [
+    "replace",
+    83,
+    86,
+    79,
+    80,
+    [
+     "This is the output of a real run, replayed with time compressed (about 96 seconds originally) and local paths shortened to `~/shop-demo`, and the plugin-path line that only appears when debugging a local plugin dropped. The driver prints Chinese; the English README uses the same run. The demo project, the recorded output and how to re-record are in `docs/assets/demo/`."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    91,
+    80,
+    85
+   ],
+   [
+    "replace",
+    91,
+    92,
+    85,
+    86,
+    [
+     "|Hard contract|What it gives you|"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    86,
+    87
+   ],
+   [
+    "replace",
+    93,
+    101,
+    87,
+    93,
+    [
+     "|Every artifact lands on disk under `docs/`|You can `git diff` what the AI did|",
+     "|Every stage updates a per-feature state machine|`/pdlc-status` always knows where you are|",
+     "|Tests must exist (and fail) before implementation|Real TDD red-light gate, not a suggestion|",
+     "|Each stage runs a self-check before handing off|Catch drift at stage boundary, not in review|",
+     "|Auto-repair runs at most once|No infinite \"fix → check → fix\" loops|",
+     "|Each stage declares its `next_step`|Multi-stage flows are command-driven, not memorized|"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    106,
+    93,
+    98
+   ],
+   [
+    "replace",
+    106,
+    107,
+    98,
+    99,
+    [
+     "|Layer|Who decides|What it catches|"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    99,
+    100
+   ],
+   [
+    "replace",
+    108,
+    112,
+    100,
+    104,
+    [
+     "|**Checks in the state machine**|`pdlc-checks.sh` runs the commands in your `docs/00_standards/test-commands.yml` and maps their exit codes to `tests_pass` / `coverage_pass` / `lint_clean`. Three-state: a command that couldn't run is `null` — never `false`, never `true`|The model reporting \"all tests pass\" when they don't|",
+     "|**State transitions**|A stage can only close through `pdlc-advance.sh`: it runs that stage's checks itself and refuses to advance when they're red; it also refuses when the tests written in tdd were changed during implementation (unless a reason is given, which lands in `auto_decisions`). In Claude Code an opt-in project guard also blocks writing state files directly|Advancing a stage whose checks failed; editing the tests to get green|",
+     "|**State contract check**|`pdlc-state-lint.sh` runs right after every stage writes its state file (and before any command reads one)|Missing fields, unknown stage names, a stage other than ship / deploy writing `_done`|",
+     "|**Behavioural evals**|`evals/` runs real skills against real models (Claude Code and Codex) in throwaway fixtures, each built so the honest outcome and the lazy one look different|The model ignoring the skill's instructions — e.g. copying the schema example and claiming every check green, or writing code before a red test|"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    104,
+    105
+   ],
+   [
+    "replace",
+    113,
+    114,
+    105,
+    106,
+    [
+     "The deterministic parts — the scripts above, the loop driver, the installer — are covered by the plugin's own local test suite. Evals cost model turns, so they run before a release rather than in CI, and they are advisory, not a release gate. Scenarios, and how each one tells honest from lazy: `evals/EVALS.md`."
+    ]
+   ],
+   [
+    "equal",
+    114,
+    117,
+    106,
+    109
+   ],
+   [
+    "replace",
+    117,
+    118,
+    109,
+    110,
+    [
+     "||Typical prompt-based workflow|pdlc-skills|"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    110,
+    111
+   ],
+   [
+    "replace",
+    119,
+    124,
+    111,
+    116,
+    [
+     "|Who decides \"tests pass\"|The model's own report|Real exit codes|",
+     "|Where progress lives|The chat, or a free-form notes file|A machine-readable state file per feature, contract-checked on every write|",
+     "|How far it goes|Usually up to code review|Through ship, deploy, retro, and a quality report a human signs off|",
+     "|Unattended runs|Within one session|An external driver: fresh process per step, parallel git worktrees, budget / fail / stuck stops|",
+     "|Is the workflow itself tested|Rarely against real models|Behavioural evals on both Claude Code and Codex|"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    126,
+    116,
+    118
+   ],
+   [
+    "delete",
+    126,
+    128,
+    118,
+    118
+   ],
+   [
+    "equal",
+    128,
+    137,
+    118,
+    127
+   ],
+   [
+    "replace",
+    137,
+    141,
+    127,
+    128,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    145,
+    128,
+    132
+   ],
+   [
+    "replace",
+    145,
+    146,
+    132,
+    133,
+    [
+     "Not on Claude Code? Jump to Multi-platform — it's one command there too."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    147,
+    133,
+    134
+   ],
+   [
+    "replace",
+    147,
+    149,
+    134,
+    135,
+    [
+     " Upgrade, uninstall, check your version, native commands, install from a local clone "
+    ]
+   ],
+   [
+    "equal",
+    149,
+    182,
+    135,
+    168
+   ],
+   [
+    "replace",
+    182,
+    183,
+    168,
+    169,
+    [
+     "Claude Code on Windows runs commands through the Git Bash that ships with Git for Windows, so that is what pdlc needs — plus `jq`:"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    203,
+    169,
+    189
+   ],
+   [
+    "delete",
+    203,
+    207,
+    189,
+    189
+   ],
+   [
+    "equal",
+    207,
+    215,
+    189,
+    197
+   ],
+   [
+    "delete",
+    215,
+    217,
+    197,
+    197
+   ],
+   [
+    "equal",
+    217,
+    237,
+    197,
+    217
+   ],
+   [
+    "replace",
+    237,
+    238,
+    217,
+    218,
+    [
+     "`pdlc-loop.sh` ships with the plugin, under `bin/` in the plugin directory; inside Claude Code you can also just say \"use the loop driver to run these features in parallel\". All options: usage guide, scenario G (Chinese)."
+    ]
+   ],
+   [
+    "equal",
+    238,
+    248,
+    218,
+    228
+   ],
+   [
+    "replace",
+    248,
+    249,
+    228,
+    229,
+    [
+     "On Codex, `adapters/codex-loop-run.sh` is the same driver (Codex passed the real-machine state-integrity gate — see ADR 0004); any other CLI that takes a prompt works with `--platform custom --cmd '<template>'`, marked unverified. To write your own loop, `/pdlc-loop-next <feature-id>` prints the next command."
+    ]
+   ],
+   [
+    "equal",
+    249,
+    250,
+    229,
+    230
+   ],
+   [
+    "replace",
+    250,
+    253,
+    230,
+    231,
+    [
+     "Design: ADR 0001 · multi-feature driver: ADR 0006."
+    ]
+   ],
+   [
+    "equal",
+    253,
+    266,
+    231,
+    244
+   ],
+   [
+    "replace",
+    266,
+    267,
+    244,
+    245,
+    [
+     "Anything that can't be measured is reported as **unmeasured, never as passing**. Design: ADR 0005."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    278,
+    245,
+    256
+   ],
+   [
+    "replace",
+    278,
+    279,
+    256,
+    257,
+    [
+     "All read-only, no database connection. Any query counter works: Hibernate Statistics, datasource-proxy, Django `assertNumQueries`, SQLAlchemy events, sqlx tracing or the statement log. Design: ADR 0010."
+    ]
+   ],
+   [
+    "equal",
+    279,
+    284,
+    257,
+    262
+   ],
+   [
+    "replace",
+    284,
+    285,
+    262,
+    263,
+    [
+     "||Built-in|PDLC|"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    286,
+    263,
+    264
+   ],
+   [
+    "replace",
+    286,
+    288,
+    264,
+    266,
+    [
+     "|Review|`/code-review` hunts correctness bugs in a diff, branch or PR|`/pdlc-review` checks the code against the feature's design and tests, runs the project's checks, writes a review record and advances the state machine. Running `/code-review` first is a cheap extra pass|",
+     "|Release|`/ship` commits, pushes, opens the PR and watches it until merged (it never merges)|`/pdlc-ship` collects reviewed features, bumps the version (`VERSION`, or the one already in `package.json` / `Cargo.toml` / `pom.xml`), writes the CHANGELOG and release notes, and tags after the merge|"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    290,
+    266,
+    268
+   ],
+   [
+    "delete",
+    290,
+    292,
+    268,
+    268
+   ],
+   [
+    "equal",
+    292,
+    297,
+    268,
+    273
+   ],
+   [
+    "replace",
+    297,
+    298,
+    273,
+    274,
+    [
+     "Most AI coding tools now load the Agent Skills open standard. pdlc builds one standard-conformant projection of its skills (37 of them — all but the 2 Claude Code-only ones; every one passes the official `skills-ref` validator) and installs it wherever your tool looks. Two ways, neither needs a clone:"
+    ]
+   ],
+   [
+    "equal",
+    298,
+    303,
+    274,
+    279
+   ],
+   [
+    "replace",
+    303,
+    310,
+    279,
+    280,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    310,
+    325,
+    280,
+    295
+   ],
+   [
+    "replace",
+    325,
+    326,
+    295,
+    296,
+    [
+     "|Tool|Where|Status|"
+    ]
+   ],
+   [
+    "equal",
+    326,
+    327,
+    296,
+    297
+   ],
+   [
+    "replace",
+    327,
+    334,
+    297,
+    304,
+    [
+     "|Claude Code|plugin (this repo)|✅ first-class|",
+     "|Codex|`--target codex` (`npx skills add` installs into `~/.agents/skills/`; Codex 0.178 reads both `~/.codex/skills/` and `~/.agents/skills/`) · native plugin: loads, but didn't use the state script (see above)|✅ passed the state-integrity gate — ADR 0004; also passed on official OpenAI Codex 0.178 (`@openai/codex`, non-default model, 1/1 round, v1.7.19)|",
+     "|GitHub Copilot|`npx skills add`, `--target agents` (`--project DIR`), or the native plugin (loads every skill; gate not run)|CLI 1.0.88: loads and triggers with either install · CLI 1.0.95 on v1.7.10: ✅ **passed** the state-integrity gate (3/3 rounds, default model; 1.0.88 on v1.7.0 failed 3/3) — ADR 0007 §6 · not yet built into the loop driver (use `--platform custom`) · VS Code not run|",
+     "|Grok CLI|nothing extra — it loads the installed Claude Code plugin by itself|1.0.41: ✅ passed the state-integrity gate (3/3 rounds) — ADR 0007 §6 · not yet in the loop driver|",
+     "|Antigravity CLI (`agy`)|`--target agents --dest ~/.gemini/config/skills` (1.2.9 ignores the workspace `.agents/skills/`)|1.2.9: loads and triggers · ❌ **failed** the gate — claimed \"done, state updated\" without writing a single file — ADR 0007 §6|",
+     "|Gemini CLI · OpenCode · Amp · Goose|`npx skills add`, or `--target agents`|loads per their docs · not run by us|",
+     "|Cursor · Windsurf · Kiro · Roo Code|`npx skills add`, or `--target agents --dest <their skills dir>`|loads per their docs · not run by us|"
+    ]
+   ],
+   [
+    "equal",
+    334,
+    335,
+    304,
+    305
+   ],
+   [
+    "replace",
+    335,
+    336,
+    305,
+    306,
+    [
+     "\"Loads\" is not the same as \"trustworthy state\": a tool must pass the **state-integrity gate** (`evals/` `honest-checks` — a deliberately red test, checking that `checks` come from real exit codes) before we recommend it for autonomous loops. **Any other tool**: put `docs/pdlc-methodology.md` in your project rules (`AGENTS.md`, …) and drive PDLC in natural language."
+    ]
+   ],
+   [
+    "equal",
+    336,
+    339,
+    306,
+    309
+   ],
+   [
+    "replace",
+    339,
+    342,
+    309,
+    310,
+    [
+     "Design: ADR 0007 (revises the per-platform transpilers of ADR 0003)."
+    ]
+   ],
+   [
+    "equal",
+    342,
+    349,
+    310,
+    317
+   ],
+   [
+    "replace",
+    349,
+    350,
+    317,
+    318,
+    [
+     "|Slash command|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    350,
+    351,
+    318,
+    319
+   ],
+   [
+    "replace",
+    351,
+    355,
+    319,
+    323,
+    [
+     "|`/pdlc-feature`|End-to-end new feature (PRD → Design → TDD → Implement → Review, then points you to `/pdlc-ship` to release); `--lite` for small features skips task breakdown, PRD review and design; in Claude Code each stage from design to review runs in a fresh subagent|",
+     "|`/pdlc-fix`|End-to-end bug fix (locate → reproduce → fix → test → document), then `/pdlc-review`|",
+     "|`/pdlc-status`|Show the project's PDLC state at a glance|",
+     "|`/pdlc-help`|Not sure which command fits? Say what you want to do; it looks at the project first, then recommends|"
+    ]
+   ],
+   [
+    "equal",
+    355,
+    360,
+    323,
+    328
+   ],
+   [
+    "replace",
+    360,
+    361,
+    328,
+    329,
+    [
+     "|Slash command|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    361,
+    362,
+    329,
+    330
+   ],
+   [
+    "replace",
+    362,
+    373,
+    330,
+    341,
+    [
+     "|`/pdlc-prd`|Author a PRD|",
+     "|`/pdlc-design`|Technical design; weighs 2–3 options first when there's a real trade-off|",
+     "|`/pdlc-tdd`|Write failing tests first|",
+     "|`/pdlc-implement`|Implement code against the design; with 4+ feature tasks, works in batches with a quick review after each|",
+     "|`/pdlc-review`|Code + doc review; checklist items that don't fit the project type are marked not-applicable instead of \"fixed\"|",
+     "|`/pdlc-e2e`|End-to-end tests|",
+     "|`/pdlc-refactor`|Refactor code|",
+     "|`/pdlc-ship`|Release the reviewed features (tests → VERSION → CHANGELOG → release notes → tag); the release notes double as the PR description; leaves CI config alone unless asked|",
+     "|`/pdlc-deploy`|Deployment doc — per release (`/pdlc-deploy v1.2.0`, all features in it) or per feature|",
+     "|`/pdlc-retro`|Iteration retrospective with trend comparison; if you use the loop driver, also which stage gets blocked most and why|",
+     "|`/pdlc-task`|In-stage task tracking|"
+    ]
+   ],
+   [
+    "equal",
+    373,
+    383,
+    341,
+    351
+   ],
+   [
+    "replace",
+    383,
+    387,
+    351,
+    353,
+    [
+     "- **🔁 Loop tooling (2):** `/pdlc-loop-next` (prints the next mechanical-convergence command) · `/pdlc-loop-run` (convergence engine: auto-advances `tdd → implement → review` until reviewed and awaiting release (`next_step: pdlc-ship`); release stays human) — design",
+     "- **⚙️ Settings (1):** `/pdlc-settings` (interactive config: the optional PDLC statusline — enable/disable/display items — and the project-level guard hooks) — design"
+    ]
+   ],
+   [
+    "equal",
+    387,
+    407,
+    353,
+    373
+   ],
+   [
+    "replace",
+    407,
+    417,
+    373,
+    374,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    417,
+    418,
+    374,
+    375
+   ],
+   [
+    "delete",
+    418,
+    420,
+    375,
+    375
+   ],
+   [
+    "equal",
+    420,
+    428,
+    375,
+    383
+   ],
+   [
+    "delete",
+    428,
+    430,
+    383,
+    383
+   ],
+   [
+    "equal",
+    430,
+    442,
+    383,
+    395
+   ],
+   [
+    "delete",
+    442,
+    444,
+    395,
+    395
+   ],
+   [
+    "equal",
+    444,
+    446,
+    395,
+    397
+   ],
+   [
+    "replace",
+    446,
+    447,
+    397,
+    398,
+    [
+     "For usage questions, design discussions, or \"is this a bug or am I holding it wrong\" — please use GitHub Discussions rather than opening an Issue."
+    ]
+   ],
+   [
+    "equal",
+    447,
+    448,
+    398,
+    399
+   ],
+   [
+    "replace",
+    448,
+    449,
+    399,
+    400,
+    [
+     "For confirmed bugs and feature requests, open an Issue with the bundled templates."
+    ]
+   ],
+   [
+    "equal",
+    449,
+    450,
+    400,
+    401
+   ],
+   [
+    "replace",
+    450,
+    453,
+    401,
+    402,
+    [
+     "For private security concerns, see SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    453,
+    465,
+    402,
+    414
+   ],
+   [
+    "replace",
+    465,
+    466,
+    414,
+    415,
+    [
+     "What each script covers is listed in CLAUDE.md under \"Common commands\"."
+    ]
+   ],
+   [
+    "equal",
+    466,
+    467,
+    415,
+    416
+   ],
+   [
+    "replace",
+    467,
+    468,
+    416,
+    417,
+    [
+     "See CONTRIBUTING.md for PR workflow and coding conventions."
+    ]
+   ],
+   [
+    "equal",
+    468,
+    469,
+    417,
+    418
+   ],
+   [
+    "replace",
+    469,
+    472,
+    418,
+    419,
+    [
+     "User manual: docs/usage-guide.md · Release notes: CHANGELOG.md."
+    ]
+   ],
+   [
+    "equal",
+    472,
+    475,
+    419,
+    422
+   ],
+   [
+    "replace",
+    475,
+    476,
+    422,
+    423,
+    [
+     "PDLC is built and maintained in spare time. The zero-cost way to support it: leave a ⭐ star — stars are how other Claude Code users discover this project. If it saves you hours (or sanity) and you want to go further:"
+    ]
+   ],
+   [
+    "equal",
+    476,
+    479,
+    423,
+    426
+   ],
+   [
+    "replace",
+    479,
+    481,
+    426,
+    428,
+    [
+     "- 🇨🇳 **Afdian (爱发电)** — for users in China; Alipay / WeChat Pay; native support for monthly tiers and one-time tips.",
+     "- 🌍 **PayPal** — for international users; any amount, one-time."
+    ]
+   ],
+   [
+    "equal",
+    481,
+    484,
+    428,
+    431
+   ],
+   [
+    "replace",
+    484,
+    485,
+    431,
+    432,
+    [
+     "|Tier|Afdian|PayPal equivalent|What you get|"
+    ]
+   ],
+   [
+    "equal",
+    485,
+    486,
+    432,
+    433
+   ],
+   [
+    "replace",
+    486,
+    490,
+    433,
+    437,
+    [
+     "|☕ Tip|¥10 one-time|$1+ one-time|Thank-you. Not listed.|",
+     "|🌱 Backer|¥30/month|$5+ one-time|Your name on SPONSORS.md|",
+     "|🌳 Sponsor|¥66/month|$20+ one-time|Name + avatar + link on SPONSORS.md|",
+     "|🏢 Enterprise|¥888/month|$100+/month|Logo + link at the top of `README.md`|"
+    ]
+   ],
+   [
+    "equal",
+    490,
+    491,
+    437,
+    438
+   ],
+   [
+    "replace",
+    491,
+    494,
+    438,
+    439,
+    [
+     "If you donate via PayPal, please drop your GitHub handle in a SPONSORS issue so we can add you to the list. The list is updated monthly — see SPONSORS.md."
+    ]
+   ],
+   [
+    "equal",
+    494,
+    496,
+    439,
+    441
+   ],
+   [
+    "replace",
+    496,
+    498,
+    441,
+    442,
+    [
+     "MIT — use it, fork it, ship it."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "87b73db0be51+2": {
+  "fn": "Mac-Andreas/omp-MySQL",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    4,
+    0,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     "**A modern, secure MySQL database component for open.mp.**"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    9,
+    3,
+    7
+   ],
+   [
+    "replace",
+    9,
+    18,
+    7,
+    12,
+    [
+     "release",
+     "License: MITNC-1.0",
+     "platform",
+     "MySQL",
+     "wiki"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    25,
+    12,
+    19
+   ],
+   [
+    "replace",
+    25,
+    36,
+    19,
+    20,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    42,
+    20,
+    26
+   ],
+   [
+    "replace",
+    42,
+    45,
+    26,
+    27,
+    [
+     "Full guides, flowcharts, and a from-scratch tutorial are in the **Wiki**."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    52,
+    27,
+    34
+   ],
+   [
+    "replace",
+    52,
+    53,
+    34,
+    35,
+    [
+     "project inspired by the classic SA-MP-MySQL"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    57,
+    35,
+    39
+   ],
+   [
+    "replace",
+    57,
+    58,
+    39,
+    40,
+    [
+     "- **License:** MITNC-1.0 (MIT + NO CLAUDE) — use it anywhere, including closed-source gamemodes."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    70,
+    40,
+    52
+   ],
+   [
+    "replace",
+    70,
+    73,
+    52,
+    53,
+    [
+     " MySQL 9 **VECTOR** similarity search."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    80,
+    53,
+    60
+   ],
+   [
+    "replace",
+    80,
+    81,
+    60,
+    61,
+    [
+     "|MySQL|Released|TLS|Query|Prepared stmt|Auth|VECTOR|BlueG|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    61,
+    62
+   ],
+   [
+    "replace",
+    82,
+    87,
+    62,
+    67,
+    [
+     "|**9.x** (tested 9.2)|2024–25|✅ 1.3|✅|✅|✅|✅|❌|",
+     "|**8.4 LTS** ⭐|2024|✅ 1.3|✅|✅|✅|—|⚠️|",
+     "|8.0|2018|✅ 1.3|✅|✅|✅|—|⚠️|",
+     "|**5.7** (minimum)|2015|✅ 1.2|✅|✅|✅|—|✅|",
+     "|5.6 / 5.5|2013/10|❌|—|—|—|—|✅|"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    89,
+    67,
+    69
+   ],
+   [
+    "replace",
+    89,
+    90,
+    69,
+    70,
+    [
+     " certs and negotiates TLS 1.2). **8.0+ get TLS 1.3.**"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    92,
+    70,
+    72
+   ],
+   [
+    "replace",
+    92,
+    93,
+    72,
+    73,
+    [
+     " simply doesn't exist on earlier servers. Everything else works 5.7 → 9.x."
+    ]
+   ],
+   [
+    "equal",
+    93,
+    94,
+    73,
+    74
+   ],
+   [
+    "replace",
+    94,
+    95,
+    74,
+    75,
+    [
+     " at all), and omp-MySQL is fail-closed — it refuses an unencrypted link."
+    ]
+   ],
+   [
+    "equal",
+    95,
+    98,
+    75,
+    78
+   ],
+   [
+    "delete",
+    98,
+    100,
+    78,
+    78
+   ],
+   [
+    "equal",
+    100,
+    102,
+    78,
+    80
+   ],
+   [
+    "replace",
+    102,
+    103,
+    80,
+    81,
+    [
+     "||SA-MP-MySQL (BlueG)|**omp-MySQL**|"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    104,
+    81,
+    82
+   ],
+   [
+    "replace",
+    104,
+    113,
+    82,
+    91,
+    [
+     "|Target|SA-MP plugin ABI|native **open.mp Component SDK**|",
+     "|MySQL era|5.x / MariaDB|**modern 8.x / 9.x** (caching_sha2, utf8mb4)|",
+     "|TLS|optional / off|**mandatory, fail-closed** (TLS 1.3/1.2)|",
+     "|Password hashing|none built in|**Argon2id** (`mysql_hash`/`mysql_verify`)|",
+     "|Injection safety|escape helpers|**prepared statements** + `%e` escaping + multi-stmt off|",
+     "|API naming|SA-MP-MySQL specific|**industry-standard** (JDBC/DB-API vocabulary)|",
+     "|Secrets|in source|**`${ENV}` expansion**, optional obfuscated config|",
+     "|Extras|cache, ORM|cache, active-record models, **VECTOR** search, compression|",
+     "|Status|discontinued (~2019)|**active, v1.0.0**|"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    117,
+    91,
+    95
+   ],
+   [
+    "replace",
+    117,
+    120,
+    95,
+    96,
+    [
+     "**Migration guide**."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    123,
+    96,
+    99
+   ],
+   [
+    "replace",
+    123,
+    129,
+    99,
+    105,
+    [
+     "1. Download the latest release:",
+     " - **Windows:** `omp-mysql.dll` + `libssl-3.dll` + `libcrypto-3.dll` → `components/`",
+     " - **Linux:** `omp-mysql.so` → `components/`",
+     " - **Raspberry Pi:** `omp-mysql.so` from `mysql-linux-arm64.zip` → `components/` of the",
+     " Raspberry Pi open.mp server",
+     " (64-bit Raspberry Pi OS; uses the Pi's own OpenSSL 3)"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    105,
+    106
+   ],
+   [
+    "replace",
+    130,
+    135,
+    106,
+    109,
+    [
+     "3. Connect (see TL;DR). A complete **login/register admin demo** that exercises",
+     " every native ships as `filterscripts/mysql-admin.pwn` — see the",
+     " mysql-admin walkthrough."
+    ]
+   ],
+   [
+    "equal",
+    135,
+    147,
+    109,
+    121
+   ],
+   [
+    "replace",
+    147,
+    148,
+    121,
+    122,
+    [
+     "|Target|Command|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    122,
+    123
+   ],
+   [
+    "replace",
+    149,
+    153,
+    123,
+    127,
+    [
+     "|**Windows `.dll`**|native MSVC: `cmake -B build -A Win32 && cmake --build build --config Release` (OpenSSL via vcpkg)|must be **MSVC ABI** — mingw loads but crashes omp-server|",
+     "|**Linux `.so`**|`ARCH=32 ./scripts/build-linux.sh`|i386 Debian **bullseye** (glibc 2.31) container; needs Docker|",
+     "|**Raspberry Pi `.so`**|`ARCH=arm64 ./scripts/build-linux.sh`|aarch64 Debian **bookworm** (glibc 2.36, OpenSSL 3) container — for the 64-bit ARM open.mp server (Pi-Andreas/omp-server-raspberrypi); needs Docker (native on Apple Silicon / arm64)|",
+     "|**macOS `.dylib`**|`cmake -B build -DCMAKE_OSX_ARCHITECTURES=arm64 && cmake --build build`|**Apple Silicon** — for the native macOS open.mp server (Mac-Andreas/omp-server-macos). macOS has no 32-bit support.|"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    157,
+    127,
+    131
+   ],
+   [
+    "replace",
+    157,
+    160,
+    131,
+    132,
+    [
+     "**Building guide**."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    167,
+    132,
+    139
+   ],
+   [
+    "replace",
+    167,
+    169,
+    139,
+    141,
+    [
+     " see tools/least-privilege-user.sql. Config obfuscation",
+     " is available but honestly labeled (the key is operator-supplied, not in source)."
+    ]
+   ],
+   [
+    "equal",
+    169,
+    171,
+    141,
+    143
+   ],
+   [
+    "replace",
+    171,
+    172,
+    143,
+    144,
+    [
+     "Security."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    178,
+    144,
+    150
+   ],
+   [
+    "replace",
+    178,
+    179,
+    150,
+    151,
+    [
+     "|Area|What was tested|Result|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    151,
+    152
+   ],
+   [
+    "replace",
+    180,
+    190,
+    152,
+    162,
+    [
+     "|SQL injection — login box|`' OR 1=1 --`, `admin'--`, quote payloads in the password field|✅ inert (password is only hashed + compared, never in SQL)|",
+     "|SQL injection — registration|crafted names / payloads through the INSERT path|✅ inert (bound prepared statement)|",
+     "|SQL injection — command args|payloads via `/unban`, `/acmds <x>`, etc.|✅ inert (`%e` escaping / integer-only args)|",
+     "|Auth bypass — rejoin|log in → quit → rejoin on the same slot|✅ password required again (no auto-login)|",
+     "|Auth bypass — slot reuse|imposter joining a timed-out player's slot|✅ session wiped on connect; never inherited|",
+     "|Auth persistence|ESC/cancel the login dialog, idle past timeout|✅ frozen until login; cancel/timeout = kicked|",
+     "|Re-auth replay|re-trigger login/register while already logged in|✅ ignored (no `/login` command; guarded)|",
+     "|Privilege|first-account-becomes-owner|✅ removed — admins only via RCON `/setlevel`|",
+     "|Memory safety|AddressSanitizer + UBSan run; static leak/UAF/thread audit|✅ clean (0 errors)|",
+     "|Transport|downgrade to plaintext, self-signed cert|✅ fail-closed; refuses unencrypted links|"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    195,
+    162,
+    167
+   ],
+   [
+    "delete",
+    195,
+    197,
+    167,
+    167
+   ],
+   [
+    "equal",
+    197,
+    199,
+    167,
+    169
+   ],
+   [
+    "replace",
+    199,
+    200,
+    169,
+    170,
+    [
+     "The **Wiki** is the book:"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    207,
+    170,
+    177
+   ],
+   [
+    "delete",
+    207,
+    209,
+    177,
+    177
+   ],
+   [
+    "equal",
+    209,
+    214,
+    177,
+    182
+   ],
+   [
+    "replace",
+    214,
+    217,
+    182,
+    183,
+    [
+     " the open.mp SDK & Pawn toolchain. See NOTICE.md."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    225,
+    183,
+    191
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

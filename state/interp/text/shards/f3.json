@@ -4154,5 +4154,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6346751e41e3": {
+  "identity": {
+   "one_liner": "浏览器端数据库 IDE，以 provider 包接入多种 SQL/NoSQL 引擎",
+   "review": "LibreDB Studio 是部署在数据库所在网络的浏览器端数据库 IDE，支持 PostgreSQL、MySQL、MongoDB、Redis 等多种 SQL/NoSQL 引擎、消息中间件与对象存储，各引擎以 provider 包接入统一界面。面向团队使用，提供 SSO、审计日志与 AI 辅助查询，采用 MIT 许可。部分功能（如 EXPLAIN、内联编辑）需引擎支持。",
+   "highlights": [
+    "通过 provider 包连接 SQL/NoSQL 数据库、消息中间件、对象存储及工业协议，界面统一",
+    "提供 Monaco 编辑器、模式感知补全、结果网格（筛选/透视/图表/导出）、ER 图与模式 diff",
+    "支持 OpenID Connect/双因子/passkey 登录、角色管理、审计日志、只读 AI agent 与 MCP server（默认关闭）"
+   ],
+   "use_cases": [
+    "团队在同一入口管理多个异构数据库连接",
+    "部署于内网（容器/Helm/OpenShift），避免数据库端口暴露公网",
+    "嵌入自有 React 产品中提供数据库编辑能力"
+   ]
+  },
+  "sha": "6346751e41e3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12246913f79a": {
+  "identity": {
+   "one_liner": "自托管车辆管理应用，统一记录加油、保养、保险与到期提醒。",
+   "review": "Tracktor 是一个自托管的车辆管理应用，面向拥有多辆车的用户，用于记录加油日志、保养历史、保险与污染证书（PUCC），并生成到期提醒与费用报表。技术栈为 SvelteKit（Svelte 5）+ Tailwind CSS，后端使用 SvelteKit server routes，存储层为 Drizzle ORM 操作的 SQLite，以 Docker 镜像发布，默认端口 3333。README 标注项目处于活跃开发阶段，提示用户定期备份数据；提供 17 种语言界面。",
+   "highlights": [
+    "支持多车辆车库管理，每辆车有独立油品类型与历史记录",
+    "包含加油日志、保养记录、保险与污染证书跟踪及到期提醒功能",
+    "支持用户名/密码登录与会话认证、功能开关、可重排的仪表盘组件及 17 种语言界面"
+   ],
+   "use_cases": [
+    "在树莓派、家庭服务器或 VPS 上通过 Docker Compose 自托管部署",
+    "多辆车的油耗与里程效率趋势跟踪",
+    "保险、污染证书等合规文件到期时间与续期管理"
+   ]
+  },
+  "sha": "12246913f79a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "293cc5a36ce1": {
+  "identity": {
+   "one_liner": "自托管的家庭墙面日历与仪表盘，集成日历、家务、餐饮与购物清单",
+   "review": "Prism 是一个可自行部署的家庭墙面日历与仪表盘应用，用于在墙面屏幕、平板或手机上展示日历、家务、食谱和购物清单。成员通过 PIN 登录，无需账号。它提供 Home Assistant 插件与 Docker 镜像两种安装方式，数据存储在本机 Postgres 中。许可证为 PolyForm Noncommercial，仅限个人与非商业用途。",
+   "highlights": [
+    "支持 Google、iCloud 和 iCal 日历，可显示天气、生日提醒，闲置时可作为照片幻灯片",
+    "提供家务打卡与积分功能，购物清单支持条码扫描并可推送到 Kroger 系列商店购物车",
+    "提供 Home Assistant 插件（内置 Postgres 和 Redis）以及支持 amd64/arm64 的 Docker 镜像，界面支持英语和德语"
+   ],
+   "use_cases": [
+    "在厨房或客厅墙面屏幕上展示家庭日程、天气和生日提醒",
+    "家庭成员通过手机应用共享日历、家务任务和购物清单",
+    "在树莓派、NAS 或任意 Linux 机器上自托管部署家庭仪表盘"
+   ]
+  },
+  "sha": "293cc5a36ce1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8a04294f881": {
+  "identity": {
+   "one_liner": "面向编程代理的本地记忆 MCP 服务器，单 SQLite 文件存储并本地生成嵌入",
+   "review": "palace-rs 是用 Rust 编写的 MCP 服务器，为 Claude Code、Cursor、Codex 等代理提供跨会话记忆：原文存入单个 SQLite 文件，检索融合 BM25 与本地嵌入相似度，并返回来源引用。运行全在本地 CPU 上，无需 API 密钥；安装时注意 Linux 需 glibc 2.39+，macOS Intel 不受支持。",
+   "highlights": [
+    "以单二进制加单个 SQLite 文件运行，嵌入由 all-MiniLM-L6-v2 等模型经 ONNX Runtime 在本地 CPU 生成，数据不出本机",
+    "检索融合 BM25 关键词评分与嵌入余弦相似度，按 preference/decision/how_to 等意图分类加权，可选本地 cross-encoder 重排",
+    "记忆按 wing/room/drawer 分层组织，包含带时间戳的知识图谱事实、每代理会话日记和跨 wing 的 tunnel 链接，每条结果附来源与评分"
+   ],
+   "use_cases": [
+    "为编程代理保存跨会话的项目决策、修复记录、命令与偏好，供后续会话自动召回",
+    "通过 palace mine 对本地代码仓库建立项目 wing 并生成可检索的原文索引",
+    "借助 creative 与 personal profile 用于世界观构建、小说、辅导或家庭笔记等非代码场景"
+   ]
+  },
+  "sha": "e8a04294f881",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d87f6a2e3c0": {
+  "identity": {
+   "one_liner": "基于 Apache Cocoon 的发布框架，将多来源内容转换为统一呈现格式",
+   "review": "Apache Forrest 是一个发布框架，将来自不同来源的输入转换为一种或多种输出格式的统一呈现。它以 Java Servlet 和命令行应用两种形式实现，采用基于 Apache Cocoon 的模块化插件架构，将呈现与内容分离。需要 Java 1.5 或更高版本的虚拟机。部署方式包括生成静态文档、作为动态服务器运行，或使用其自带的 forrestbot 自动化设施。",
+   "highlights": [
+    "基于 Apache Cocoon 的模块化、可扩展插件架构，实现内容与呈现分离",
+    "可生成静态文档，也可运行为动态服务器，或通过 forrestbot 自动化部署",
+    "以 Java Servlet 和 Java 命令行应用两种形式提供，forrestbot 集成 JSch 库以支持 scp 部署"
+   ],
+   "use_cases": [
+    "将多种来源的内容转换为统一的输出格式进行发布",
+    "生成静态文档站点",
+    "作为动态服务器提供已发布内容"
+   ]
+  },
+  "sha": "6d87f6a2e3c0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7cc92b4e75a3": {
+  "identity": {
+   "one_liner": "自托管的工程支出监控工具，按小时采集多厂商账单并在 Slack 告警",
+   "review": "highwater 通过连接器按小时（部分每 6 小时）读取 GitHub、AWS、OpenAI、Anthropic 等厂商的账单数据，存入 Postgres 原始存储并映射到服务级明细（至 API key、repo、SKU），执行尖峰、预算、新支出方等检查并向 Slack 发送告警。提供 OpenID 登录的 Web 仪表盘和月度财务对账导出。适合需要监控多厂商工程支出的团队自托管运行；所有连接器只读。",
+   "highlights": [
+    "支持 AWS、GCP、Azure、GitHub、OpenAI、Anthropic、Brex 等约 24 种数据源，凭证各连接器只读",
+    "每次厂商响应原始存储，规则变更可通过 rederive 命令重算而无需重新读取厂商数据",
+    "内置尖峰、周环比、预算、新支出方、卡片接近上限等检查，通过 Slack 告警并可配置阈值"
+   ],
+   "use_cases": [
+    "监控团队在多个云与 AI API 厂商上的小时级支出并即时告警",
+    "财务月度对账：查看各服务未开票应计费用并导出 .xlsx/CSV",
+    "跟踪公司卡支出与订阅服务映射，发现为未监控厂商账户付款的情况"
+   ]
+  },
+  "sha": "7cc92b4e75a3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

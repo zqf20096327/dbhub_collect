@@ -4164,5 +4164,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0cc80522e490": {
+  "identity": {
+   "one_liner": "预装多种 FDW 扩展的 Postgres Docker 镜像，实现跨数据源 SQL 联合查询",
+   "review": "该项目提供预编译多种外数封装（FDW）扩展的 Postgres Docker 镜像，并以此构建 Datero 数据平台引擎镜像。单个 FDW 镜像可作为构建块，另有包含全部 FDW 的聚合镜像，配合 Datero 提供数据源连接配置 GUI 与 SQL 编辑器。扩展需通过 CREATE EXTENSION 在具体数据库上启用。镜像以 `<postgres版本>_fdw<fdw版本>` 方式打标签，可本地或云端容器化部署。",
+   "highlights": [
+    "提供 mysql_fdw、oracle_fdw、mongo_fdw、redis_fdw、tds_fdw、sqlite_fdw、jdbc_fdw、duckdb_fdw 等单 FDW 镜像，以及包含全部 FDW 的 datero_engine 聚合镜像",
+    "支持在同一条 SELECT 语句中访问 MySQL、Oracle、MongoDB、MSSQL、SQLite、Redis、DuckDB 等异构数据源",
+    "提供对应 Dockerfile、compose 演示文件与 tests 目录下的连接测试"
+   ],
+   "use_cases": [
+    "需要在 Postgres 中以 SQL 联合查询多种异构数据库/文件数据的场景",
+    "需要容器化部署、本地或云端运行的数据虚拟化环境",
+    "需要按需选用单个 FDW 镜像或全量聚合镜像构建数据仓库访问层"
+   ]
+  },
+  "sha": "0cc80522e490",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c64da4268561": {
+  "identity": {
+   "one_liner": "纯 Rust 实现的持久化 Agent 运行时，以原子上下文事务管理结构化认知状态",
+   "review": "Morphz 是一个纯 Rust 编写的 Agent 运行时，将原始会话日志与活跃认知状态分离：模型提出语义变更，内核以 context_tx 事务演化版本化的 Mind Frames，并支持并发 Thread/Objective、跨设备 morphz-edge 执行节点与原生 OS 沙箱。可单机以单二进制内嵌 SQLite 运行，也可经 Docker 与外部 PostgreSQL 部署为多实例服务，提供 TypeScript SDK 与 HTTP/WebSocket 接口。仓库附双语研究预印本及 SHA-256 校验的评测产物。",
+   "highlights": [
+    "原子 context_tx 事务（derive/revise/relate/retire）管理版本化认知状态，原始事件保留于只读历史供追溯",
+    "单 Agent 可并发推进多 Thread/Objective，Frame 级乐观并发自动重基不相交编辑",
+    "支持 macOS/Linux/Windows 原生 OS 沙箱、allow-once 审批与 Secret Store 隔离；单机内嵌 SQLite 或部署为 Docker+PostgreSQL 多实例服务"
+   ],
+   "use_cases": [
+    "需要持久化、可恢复的多目标 Agent 后台任务执行",
+    "跨多台设备共享一个 Agent 服务并在本地执行文件与工具操作",
+    "通过 TypeScript SDK 或 HTTP/WebSocket 将 Agent 运行时嵌入已有系统"
+   ]
+  },
+  "sha": "c64da4268561",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1cfe4e7f884e": {
+  "identity": {
+   "one_liner": "协调专业角色AI的受治理开发编排框架，含验证与人工把关",
+   "review": "Kontrolled Kaos（原名 Orchestra）是一个 AI 辅助开发编排框架，通过 Conductor 路由将任务分配给架构、实现、安全、测试等专业角色，保存证据并验证结果。它不是 AI 模型，需运行在 Codex、Antigravity、Claude Code 等兼容宿主上，通过 $kaos 或 /kaos 入口调用。适合在 AI 辅助开发中需要治理与人工授权边界的团队。",
+   "highlights": [
+    "为架构、实现、UI/UX、数据、安全、测试、文档、治理八类专业角色提供任务路由与交接机制",
+    "包含基于证据的验证、安全审查和人工控制的边界，测试通过不等于合并授权",
+    "提供 /compliance-registry 目录读取与可选的 3D 资产工程咨询工作流"
+   ],
+   "use_cases": [
+    "在多专业 AI 角色间协调复杂软件开发任务",
+    "需要对 AI 输出进行证据验证与人工把关的工程流程",
+    "基于宿主（Codex/Claude Code/Antigravity）的插件式 AI 辅助开发"
+   ]
+  },
+  "sha": "1cfe4e7f884e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "75660cd14dc8": {
+  "identity": {
+   "one_liner": "Oasis Network 区块链数据索引器，解析链上数据入 PostgreSQL 并提供 JSON API",
+   "review": "Oasis Nexus 是 Oasis Network 的官方索引器，持续从一个或多个 Oasis 节点及 Sourcify、Oasis Metadata Registry 等数据源获取区块链数据，解析后写入带大量索引的 SQL 数据库（PostgreSQL），并提供基于 JSON 的 Web API。它面向区块浏览器和钱包类应用，作为官方 Oasis Explorer 与 Oasis Wallet 的后端。运行依赖本地 Oasis 节点和 PostgreSQL，启动时基于 storage/migrations 目录执行数据库迁移。",
+   "highlights": [
+    "持续从 Oasis 节点及 Sourcify、Oasis Metadata Registry 等来源抓取并解析区块链数据，存入重度索引的 PostgreSQL 数据库",
+    "提供基于 JSON 的 Web API（默认端口 8008），各组成服务（分析器、HTTP 服务）可独立启动",
+    "支持 Docker Compose 部署与本地开发两种方式，启动时自动执行 storage/migrations 下的数据库迁移"
+   ],
+   "use_cases": [
+    "为区块浏览器和钱包提供链上数据后端，如官方 Oasis Explorer 与 Oasis Wallet",
+    "需要以 SQL 形式查询 Oasis 链上数据并配合 genesis 调试导出（NEXUS_DUMP_GENESIS_SQL）的开发场景",
+    "自建节点 + PostgreSQL 环境下的链数据索引与 API 服务搭建"
+   ]
+  },
+  "sha": "75660cd14dc8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "709a94b8bda1": {
+  "identity": {
+   "one_liner": "多租户 SaaS 起始套件：Hono API + React UI 运行于单个 Cloudflare Worker。",
+   "review": "Rocketflare 是一个多租户 SaaS 起始套件，包含组织与角色权限、登录、后台任务队列、实时更新、文件存储、AI 聊天与代理、MCP 服务器及 CLI。后端为 Hono API，前端为 React 19，运行在单个 Cloudflare Worker 上，数据库用 Postgres 17 与 Drizzle。面向想构建内部工具或 B2B 产品的开发者，支持通过 Claude Code 技能、安装脚本或手动克隆三种方式启动。未包含计费、图像 OCR 与报表导出，部分能力以插件形式提供。",
+   "highlights": [
+    "以多租户架构组织代码：角色以数据形式定义，支持邀请/审批/开放注册与邮箱域白名单，可通过 RLS 启用数据库层隔离",
+    "AI 能力包含流式聊天、可中断并恢复的持久化代理、知识库（PDF/Word/Excel/HTML 上传与语义搜索）、MCP 服务器及消费上限与调用记录",
+    "共享一套 zod 契约供 API、UI 和 CLI 使用；`pnpm gate` 一条命令判定变更是否就绪，升级将新版本合并进用户修改且不恢复已删除内容"
+   ],
+   "use_cases": [
+    "快速搭建需要组织、角色与权限体系的多租户 B2B SaaS 产品",
+    "构建带 AI 聊天与代理能力、并可通过 MCP 供外部 AI 应用调用的内部工具",
+    "以 Cloudflare Workers 为运行时、Postgres 为数据库的全栈 TypeScript 应用开发起点"
+   ]
+  },
+  "sha": "709a94b8bda1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

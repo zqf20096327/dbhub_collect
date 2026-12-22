@@ -55800,5 +55800,795 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "a1ee3ecf8bc3+2": {
+  "fn": "PerryLink/dsh-library",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    7,
+    2,
+    7,
+    [
+     "npm",
+     "CI",
+     "License",
+     "npm downloads",
+     "dshfind"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    11,
+    7,
+    11
+   ],
+   [
+    "replace",
+    11,
+    14,
+    11,
+    12,
+    [
+     "DSH `>=0.3.0-rc.4 <0.4.0-0`（已验证 `v0.3.0-rc.4`） · Node `>=24.9.0 <25` · Apache-2.0 · 社区插件，与 DeepSeek 官方无关 · 简体中文 | English"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    33,
+    12,
+    31
+   ],
+   [
+    "replace",
+    33,
+    37,
+    31,
+    32,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    49,
+    32,
+    44
+   ],
+   [
+    "replace",
+    49,
+    50,
+    44,
+    45,
+    [
+     "|项目|说明|"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    45,
+    46
+   ],
+   [
+    "replace",
+    51,
+    55,
+    46,
+    50,
+    [
+     "|**本地权限**|`fs:read`、`subprocess:spawn`、`session:append`、`storage:write`、`network:none`、`native-code:none`；受工作区路径门禁约束，不写工作区源文件|",
+     "|**模型与上下文**|切片、检索、MMR 重排与引用核验均为纯本地计算（0 模型调用）；内容与参数未变时自动复用索引|",
+     "|**外部调用与费用**|`Free`（默认零网络请求；可选配本地 Ollama 或 OpenAI 兼容 `/embeddings` 端点）|",
+     "|**卸载命令**|`dsh plugin --profile web remove dsh-library`|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    65,
+    50,
+    60
+   ],
+   [
+    "replace",
+    65,
+    66,
+    60,
+    61,
+    [
+     "dsh-library 结构图：中间为 dsh_library 存储域（documents / chunks / purges），上方为路径门禁、滑窗切片与嵌入写入通路，下方为混合打分、MMR 重排、相关性过滤与首尾锚定检索通路，外侧为引用与清除验证探针"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    61,
+    62
+   ],
+   [
+    "replace",
+    67,
+    68,
+    62,
+    63,
+    [
+     "所有文档经宿主 `ctx.fs` 路径门禁读取后完成文本抽取与滑窗切片，按内容哈希去重写入宿主 `dsh_library` 存储域（支持 JSON 与 SQLite 后端，批处理设计见 docs/storage-batching.md）。检索结果页与清除判定均可通过 `library/inject`、`library/purge`（或宿主工具调用日志）完整审计重建。"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    73,
+    63,
+    68
+   ],
+   [
+    "replace",
+    73,
+    74,
+    68,
+    69,
+    [
+     "|表面|参数 / 入口|说明|"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    69,
+    70
+   ],
+   [
+    "replace",
+    75,
+    82,
+    70,
+    77,
+    [
+     "|`library_add`|`{ path, library, name?, background? }`|导入 `.md`/`.txt`/`.pdf`/`.docx`，返回 `documentId` 或后台 `jobId`|",
+     "|`library_remove`|`{ library, documentId }`|删除文档并执行清除验证探针|",
+     "|`library_list`|`{ library? }`|列出各库文档元数据（绝不含正文）|",
+     "|`library_search`|`{ query, library, topK?, inject?, citeHint? }`|混合检索返回 `[n]` 编号命中；`inject: true` 注入当前 agent|",
+     "|`library_cite_check`|`{ library, query, answer }`|逐条核验回答中的 `[n]` 引用|",
+     "|`library_diagnose`|`{ library }`|切片分布、近似重复、自检索与中段惩罚诊断|",
+     "|`/library [name]`|命令|每个知识库一行文档/切片摘要|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    101,
+    77,
+    96
+   ],
+   [
+    "replace",
+    101,
+    102,
+    96,
+    97,
+    [
+     "所有可调项均为 Schemastery `Config` 字段。以下为最常用的 10 项，全部 **21 组配置键**与 `cordis.patch.yml` 示例见 完整配置参考。"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    97,
+    98
+   ],
+   [
+    "replace",
+    103,
+    104,
+    98,
+    99,
+    [
+     "|键|默认值|含义|"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    99,
+    100
+   ],
+   [
+    "replace",
+    105,
+    115,
+    100,
+    110,
+    [
+     "|`chunkSize`|`900`|滑窗切片大小（字符，≤ 4000）|",
+     "|`chunkOverlap`|`120`|相邻窗口重叠（须小于 `chunkSize`）|",
+     "|`maxFileBytes`|`5242880`|单文件大小上限，超限拒绝导入|",
+     "|`maxSyncChunks`|`360`|超过该切片数的导入自动转后台任务（需 `ctx.jobs` 与 agent owner）|",
+     "|`embedding.preset`|`custom`|`hash` / `ollama` / `openai` / `custom` 快捷预设|",
+     "|`embedding.provider`|`hash`|嵌入后端：`hash`（内置）、`command`、`ollama`、`openai`|",
+     "|`search.topK`|`8`|完整管线后返回的最终结果数|",
+     "|`search.fusion`|`rrf`|`rrf`（BM25 + 语义倒数排名融合）或 `weighted`（旧权重）|",
+     "|`search.minRelevance`|`0.15`|低于该相关性阈值的切片被过滤|",
+     "|`injection.enabled`|`true`|控制 `library_search` 注入开关（预算由 `injection.maxChars` 控制）|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    120,
+    110,
+    115
+   ],
+   [
+    "replace",
+    120,
+    121,
+    115,
+    116,
+    [
+     "- **数据与审计**：文档路径与嵌入向量绝不进入会话日志；`library/inject` 与 `library/purge` 仅记录轻量审计元数据，受宿主事件门控保护（无信封旧宿主自动回退为 `tool/call` + `tool/result` 审计链）。详见 PRIVACY.md 与 SECURITY.md。"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    125,
+    116,
+    120
+   ],
+   [
+    "replace",
+    125,
+    126,
+    120,
+    121,
+    [
+     "|维度|说明|"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    127,
+    121,
+    122
+   ],
+   [
+    "replace",
+    127,
+    131,
+    122,
+    126,
+    [
+     "|**宿主版本**|DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0`（已于 `v0.3.0-rc.4` 验证；历史 peer 范围见 docs/compatibility.md）|",
+     "|**Node.js**|`>=24.9.0 <25`（历史兼容 `^22.19.0 \\|\\|>=24.9.0`）|",
+     "|**存储后端**|任意宿主 `storage-domain` 后端（JSON 或 SQLite）|",
+     "|**模型依赖**|零模型依赖（默认确定性哈希嵌入，零下载）|"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    140,
+    126,
+    135
+   ],
+   [
+    "replace",
+    140,
+    141,
+    135,
+    136,
+    [
+     " 切片与嵌入存于宿主的 `dsh_library` 存储域（JSON/SQLite），文档路径与嵌入向量绝不进入会话日志。"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    142,
+    136,
+    137
+   ],
+   [
+    "replace",
+    142,
+    143,
+    137,
+    138,
+    [
+     " 可以。默认确定性哈希嵌入零下载、零网络请求，需要更强语义时再切本地 Ollama 或外部子进程嵌入。"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    144,
+    138,
+    139
+   ],
+   [
+    "replace",
+    144,
+    145,
+    139,
+    140,
+    [
+     " `library_remove` 会用被删内容的确定性签名探测剩余索引，有残留即如实报告，绝不假定成功。"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    140,
+    141
+   ],
+   [
+    "replace",
+    146,
+    147,
+    141,
+    142,
+    [
+     " 不会。所有工具均带 `library_` 前缀，命令为 `/library`，不注册任何 waterfall 监听器。"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    150,
+    142,
+    145
+   ],
+   [
+    "replace",
+    150,
+    151,
+    145,
+    146,
+    [
+     "- 社区分发与文档：Gitee 镜像 · dshfind 插件页 · OpenSSF Scorecard · DSH Market · 生态实测知识库"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    152,
+    146,
+    147
+   ],
+   [
+    "replace",
+    152,
+    153,
+    147,
+    148,
+    [
+     "- PerryLink 全部 99 个插件目录见 插件家族列表。"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    162,
+    148,
+    157
+   ],
+   [
+    "replace",
+    162,
+    165,
+    157,
+    158,
+    [
+     "参见 CONTRIBUTING、SECURITY、PRIVACY 与 CHANGELOG。基于 Apache-2.0 协议开源。"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "8b8e97106b69+2": {
+  "fn": "matheusmongarde/carteirada",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Bugs e PRs: leia antes de abrir "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    3,
+    1,
+    3
+   ],
+   [
+    "replace",
+    3,
+    4,
+    3,
+    4,
+    [
+     "> **Não é recomendação de investimento.** O Carteirada organiza, calcula e mostra números para você estudar. Ele não diz o que comprar nem o que vender, e \"compra\" e \"venda\" dentro do app são anotações na sua carteira, não ordens em corretora. Leia os Termos de uso e a Política de privacidade."
+    ]
+   ],
+   [
+    "equal",
+    4,
+    8,
+    4,
+    8
+   ],
+   [
+    "replace",
+    8,
+    11,
+    8,
+    9,
+    [
+     "Carteirada"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    18,
+    9,
+    16
+   ],
+   [
+    "replace",
+    18,
+    23,
+    16,
+    21,
+    [
+     "Licença MIT",
+     "Python 3.10+",
+     "Nada para instalar",
+     "B3 desde 1986",
+     "Open source"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    21,
+    22
+   ],
+   [
+    "replace",
+    24,
+    25,
+    22,
+    25,
+    [
+     "Como instalar",
+     "&nbsp;",
+     "Seguir @mongarde no X"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    25,
+    26
+   ],
+   [
+    "replace",
+    26,
+    35,
+    26,
+    27,
+    [
+     "Carteirada: tela de início com patrimônio, gráfico, camadas da carteira e maiores posições"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    40,
+    27,
+    32
+   ],
+   [
+    "replace",
+    40,
+    43,
+    32,
+    35,
+    [
+     "- [ ] Seguir o @mongarde no X",
+     "- [ ] Cadastrar seu projeto no Mamãe Virei Dev",
+     "- [ ] Visitar o deidegraca.com.br"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    80,
+    35,
+    72
+   ],
+   [
+    "replace",
+    80,
+    81,
+    72,
+    73,
+    [
+     "- **19/12/2026 · Casa arrumada para abrir.** A primeira sincronização da bolsa caiu de 20 para 10 minutos: os proventos e desdobramentos agora são coletados por três operários ao mesmo tempo, com freio se a fonte reclamar. O gráfico do patrimônio termina no mesmo número do topo da tela, e quando uma fonte atrasa um dia o app completa o último pregão pelo arquivo oficial da B3. Uma fonte com endereço fora do ar não trava mais a tela por 20 segundos. O que não veio na primeira tentativa é buscado de novo sozinho. Os Termos de uso e a Política de privacidade abrem dentro do app, na primeira tela e em **Conexões › Termos e privacidade**. A carteira de exemplo só é criada uma vez."
+    ]
+   ],
+   [
+    "equal",
+    81,
+    88,
+    73,
+    80
+   ],
+   [
+    "replace",
+    88,
+    92,
+    80,
+    82,
+    [
+     "Carteira: patrimônio, alocação por classe, proventos e posições",
+     "Página do ativo: cotação, o que chama atenção, indicadores e histórico"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    104,
+    82,
+    94
+   ],
+   [
+    "replace",
+    104,
+    107,
+    94,
+    95,
+    [
+     "Estratégias: a sua carteira comparada com as regras de cada método"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    110,
+    95,
+    98
+   ],
+   [
+    "replace",
+    110,
+    120,
+    98,
+    108,
+    [
+     "|Dado|Fonte|Situação mostrada na tela|",
+     "|---|---|---|",
+     "|Pregões da B3 desde 1986|Arquivo oficial de cotações históricas da B3|fechamento oficial|",
+     "|Cotação do dia na B3|B3 e TradingView (atraso de cerca de 15 min)|ao vivo / atrasado / fechamento / sem negócio hoje|",
+     "|Histórico, proventos e desdobramentos|Yahoo Finance e Fundamentus, conferidos com o arquivo da B3|data do dado|",
+     "|Balanços do Brasil|CVM Dados Abertos (anual e trimestral)|trimestre e versão entregue|",
+     "|Ações e ETFs dos EUA|TradingView|atrasado N min / fechamento|",
+     "|Cripto|Binance|ao vivo|",
+     "|Juros, inflação e câmbio|Banco Central, FRED e AwesomeAPI|data do dado|",
+     "|Notícias|Portais de notícia públicos|hora da matéria|"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    127,
+    108,
+    115
+   ],
+   [
+    "replace",
+    127,
+    133,
+    115,
+    121,
+    [
+     "|Recurso|Como funciona|Onde ligar|",
+     "|---|---|---|",
+     "|**IA com a sua chave**|Ollama e LM Studio (rodam no seu computador), ChatGPT, Claude, Gemini, Grok, DeepSeek, Groq, OpenRouter ou qualquer serviço compatível. A chave fica no cofre do sistema, fora do banco.|Conexões|",
+     "|**WhatsApp**|Os avisos chegam numa conversa que você escolhe, e o que você escrever lá (\"comprei 10 PETR4 a 40,50\") entra na carteira. Precisa do Node 20+ e de `npm install --prefix whatsapp`.|Alertas ou Conexões|",
+     "|**E-mail**|Os mesmos avisos pela caixa de entrada, com o SMTP do seu provedor.|Alertas ou Conexões|",
+     "|**Robôs de fora**|Ligue o seu ChatGPT, Grok, Claude ou um script por API (`/api/bot/acao`) ou MCP (`/mcp`). Ele consulta a carteira e anota compra e venda, ou fica só em consulta.|Alertas › Robôs de fora|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    209,
+    121,
+    197
+   ],
+   [
+    "replace",
+    209,
+    216,
+    197,
+    204,
+    [
+     "|Comando|Uso|",
+     "|---|---|",
+     "|`python3 iniciar.py`|Abre o Carteirada e o navegador.|",
+     "|`python3 app.py`|Só o servidor, sem abrir o navegador.|",
+     "|`python3 -m unittest discover -s tests`|Roda os 384 testes, cada um com banco próprio.|",
+     "|`npm install --prefix whatsapp`|Instala a biblioteca do WhatsApp (opcional).|",
+     "|`node ferramentas/qr_pix.mjs`|Gera de novo o QR do Pix da tela de Pedágio, se você trocar a chave.|"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    223,
+    204,
+    211
+   ],
+   [
+    "replace",
+    223,
+    232,
+    211,
+    212,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    236,
+    212,
+    216
+   ],
+   [
+    "replace",
+    236,
+    237,
+    216,
+    217,
+    [
+     "Ao instalar ou usar o Carteirada você concorda com os Termos de uso e com a Política de privacidade. Os dois também abrem dentro do app."
+    ]
+   ],
+   [
+    "equal",
+    237,
+    250,
+    217,
+    230
+   ],
+   [
+    "replace",
+    250,
+    255,
+    230,
+    235,
+    [
+     "|Ferramenta|O que testa|Resultado|",
+     "|---|---|---|",
+     "|gitleaks|Senhas, chaves e tokens no código e em todo o histórico do git|✅ Nenhum segredo real. Um aviso falso: o nome do serviço usado no cofre do sistema|",
+     "|Trivy|Dependências com falha conhecida e segredos|✅ 0 vulnerabilidades nas dependências da ponte do WhatsApp|",
+     "|Testes próprios (`tests/`)|Contas da carteira, imposto, proventos, coleta, robôs e conexões|✅ 384 testes passando|"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    256,
+    235,
+    236
+   ],
+   [
+    "replace",
+    256,
+    257,
+    236,
+    237,
+    [
+     "Achou uma falha? Abra uma issue descrevendo o problema (sem publicar dados de ninguém) que a gente corrige."
+    ]
+   ],
+   [
+    "equal",
+    257,
+    260,
+    237,
+    240
+   ],
+   [
+    "replace",
+    260,
+    263,
+    240,
+    243,
+    [
+     "- Termos de uso",
+     "- Política de privacidade",
+     "- Licença MIT"
+    ]
+   ],
+   [
+    "equal",
+    263,
+    266,
+    243,
+    246
+   ],
+   [
+    "replace",
+    266,
+    267,
+    246,
+    247,
+    [
+     "Carteirada é desenvolvido por Matheus Mongarde. As novidades saem primeiro no X: @mongarde."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    286,
+    247,
+    266
+   ],
+   [
+    "replace",
+    286,
+    287,
+    266,
+    267,
+    [
+     "**Achou um bug ou um problema?** Abra uma issue contando o que aconteceu e como reproduzir, ou chame o @mongarde no X. A gente vai ter o maior prazer do mundo em corrigir. 🧡"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    291,
+    267,
+    271
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

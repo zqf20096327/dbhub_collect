@@ -3817,5 +3817,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "780dbb153c66": {
+  "identity": {
+   "one_liner": "蜜蜂记账 App 的自托管同步服务，单 Docker 镜像内置同步服务端与 Web 记账界面",
+   "review": "BeeCount Cloud 为蜜蜂记账 iOS/Android App 提供自托管同步服务，账本数据保存在用户自己的服务器上。通过 Docker Compose 启动后，首次日志输出自动创建的管理员凭据，默认端口 8869。支持 App 离线记账后多端同步，服务端采用 Python/FastAPI 与 PostgreSQL，Web 端为 React，遵循 AGPL-3.0-only 许可。",
+   "highlights": [
+    "App 可离线记账，联网后同步交易、账户、分类、标签、预算及偏好，并支持共享账本",
+    "定时生成加密备份归档，可推送到 S3、R2、WebDAV 等远端",
+    "提供 MCP 集成与 OpenAPI 文档（/docs），可从 Claude Desktop、Cursor 等客户端查询和管理账本"
+   ],
+   "use_cases": [
+    "个人或家庭在自有服务器上保存记账数据并实现手机与 Web 多端同步",
+    "多人共享账本协作记账，追踪每笔交易的创建和编辑者",
+    "通过 MCP 接入 AI 客户端进行账本查询、记账与预算管理"
+   ]
+  },
+  "sha": "780dbb153c66",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8cde1cea64f": {
+  "identity": {
+   "one_liner": "开源牙科诊所管理应用，含排班、牙位图、治疗计划与账单。",
+   "review": "OpenDentist 是 Clawnify 模板库中的牙科诊所管理应用，面向独立诊所、联合诊所和 DSO。核心模块包括多诊室日程（15 分钟时段）、患者详情页（互动牙位图、治疗计划、临床笔记、账单）及治疗类型、医师等后台实体。前端为 React 19 + Vite + TypeScript，后端为运行于 Cloudflare Workers 的 Hono，数据存于 D1。注意：应用本身不含登录鉴权，独立部署需自行接入。",
+   "highlights": [
+    "基于 react-odontogram 实现互动牙位图（FDI 编号），支持龋齿/修复/牙冠/根管/种植/缺失等状态的刷选标注",
+    "多诊室日程视图：诊室为列、15 分钟时段，支持按治疗类型配色及中断/午休占位",
+    "开发脚本自动将 schema.sql 应用到本地 D1，首次请求自动初始化 3 诊室、3 医师和 6 种治疗类型"
+   ],
+   "use_cases": [
+    "牙科诊所的预约排班与多诊室日程管理",
+    "患者档案维护：牙位记录、治疗计划跟踪与临床笔记",
+    "诊所账单管理：开具发票并记录 billed/paid/balance 与状态"
+   ]
+  },
+  "sha": "d8cde1cea64f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "23aede4d4e36": {
+  "identity": {
+   "one_liner": "Rust 单二进制 Tesla 数据记录器，兼容 TeslaMate 数据库并内置 25 个仪表盘",
+   "review": "TeslaMate-RS 是用 Rust 编写的单二进制程序，用于记录特斯拉车辆的行驶与充电数据。它直接读写 TeslaMate 官方 PostgreSQL 数据库模式与加密令牌，内置 25 个官方仪表盘和 Web 界面，无需单独部署 Grafana。适合已使用或计划使用 TeslaMate、希望在树莓派或小型 VPS 上运行的 Self-hosted 用户。运行需提供 PostgreSQL 和加密密钥。",
+   "highlights": [
+    "内置 25 个官方 TeslaMate 仪表盘及月度报告，支持导入自定义 Grafana JSON 仪表盘",
+    "与 TeslaMate 官方 PostgreSQL 模式（109 个 Ecto 迁移）及 AES.GCM.V1 加密令牌双向兼容",
+    "支持 MQTT/Home Assistant 状态推送、GPX 1.1 与 CSV 导出、分时电价（TOU）地理围栏费率"
+   ],
+   "use_cases": [
+    "在树莓派、小型 VPS、NAS 或 Home Assistant 上自托管特斯拉数据记录",
+    "从现有 TeslaMate 部署迁移并复用既有 PostgreSQL 数据库",
+    "按分时电价计算充电成本并导出行驶轨迹（GPX/CSV）"
+   ]
+  },
+  "sha": "23aede4d4e36",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "79594a0df73f": {
+  "identity": {
+   "one_liner": "将笔记、日记、任务、文件等六款应用与本地编码代理整合到一个工作区的套件",
+   "review": "Prefill 是一个整合笔记、日记、任务、Drive、Docs、Sheets 与账户管理的单工作区套件，其中六个应用在设备端加密用户数据并共享存储池。前端为按 URL 加载模块的 React 应用，后端为单一监听的 Rust API，使用 Docker 中的 PostgreSQL 17 存储。适合需要本地部署和端到端加密的个人或团队使用。描述中的编码代理 Ruy 在 README 中未展开说明。",
+   "highlights": [
+    "六个应用（Notes、Journal、Tasks、Drive、Docs、Sheets）在设备端加密数据并共享存储池",
+    "单一 Rust API 在同一监听器上服务 Accounts、Notes、Drive、Journal 和 Tasks",
+    "Notes、Journal 和 Tasks 各自保留编辑器、离线存储和测试；Drive、Docs 和 Sheets 共享文件与编辑器组件"
+   ],
+   "use_cases": [
+    "需要本地部署并使用 PostgreSQL 17 作为数据库的个人工作区",
+    "在文档中嵌入 Sheets 实时表格、将图表转为热力图等跨应用写作场景",
+    "通过文件权限控制选择谁能打开共享文件"
+   ]
+  },
+  "sha": "79594a0df73f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "48fd066612bb": {
+  "identity": {
+   "one_liner": "自托管的 Discord 身份组验证机器人，SQLite 本地配置与持久按钮。",
+   "review": "该仓库是自 AtomVerify 项目提取的 Discord 身份组验证机器人，初始公开 alpha 版，与 AtomCore 私有面板及服务集成分离。用户通过斜杠命令配置已验证/未验证身份组并发布持久验证按钮，配置存于本地 SQLite。要求 Python 3.10+，不应授予 Administrator 权限。README 明确指出按钮点击非身份证明，非验证码或防突袭系统；命令与回复目前为德语，上生产前仍需进行线上 Discord API 测试。",
+   "highlights": [
+    "支持通过 /verify setup、/verify panel、/verify status 三个斜杠命令配置身份组并发布持久验证按钮",
+    "配置存储在本地 SQLite 数据库，存储服务器与身份组 ID，不含用户记录或令牌",
+    "运行不要求消息内容或特权成员 gateway intents，并会拒绝敏感权限授予"
+   ],
+   "use_cases": [
+    "服务器管理员希望自托管一个基于按钮点击授予已验证身份组的机器人",
+    "开发者想部署仅依赖 SQLite、无需外部数据库的 Discord 验证机器人",
+    "需要在不开启消息内容与特权成员 intents 的前提下实现验证功能的服务器"
+   ]
+  },
+  "sha": "48fd066612bb",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

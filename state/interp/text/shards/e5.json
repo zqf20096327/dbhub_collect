@@ -3604,5 +3604,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0fe863c824e2": {
+  "identity": {
+   "one_liner": "本地优先的加密文档数据库，Go 引擎将数据存为单个加密 .rizz 文件",
+   "review": "Rizzbase 是一个本地优先的加密 JSON 文档数据库，核心为 Go 引擎，提供 Node.js/TypeScript、Python 和 Go 三种 SDK，数据以 AES-256-GCM 加密的 .rizz 文件（V2 为分页目录）存储，本地使用无需账号或服务器。数据模型为 Project→Lobby→Yap 三层，查询支持 AND 组合的过滤、排序与 limit。注意：不支持 SQL/连接，无通用多请求事务；JSON 备份为明文且上限 64 MiB；引擎需单独安装，SDK 不会自动下载。适合需要离线加密存储个人 JSON 数据的开发者。",
+   "highlights": [
+    "V1 项目为单个 AES-256-GCM 加密的 .rizz 文件，使用 PBKDF2-HMAC-SHA256（600,000 轮）派生密钥，无恢复后门",
+    "提供 Node.js（20+）、Python（3.10+）和 Go（1.24+）SDK，以及 Wails 桌面应用 Studio，本地使用无需账号或服务器",
+    "查询支持 ==/!=/>/>=/</<= 操作符、点路径嵌套字段过滤、orderBy 与 limit；V2 采用流式扫描并支持加密 sidecar 中的可选索引"
+   ],
+   "use_cases": [
+    "在本地以加密文件形式存储个人 JSON 数据（如笔记、待办、日志、账目），无需云端或账号",
+    "需要离线优先、由用户自持密钥的应用数据持久化",
+    "通过导出解密 JSON 快照实现可互操作备份，或保留加密 .rizz 副本自行控制备份"
+   ]
+  },
+  "sha": "0fe863c824e2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de04d73ae3fb": {
+  "identity": {
+   "one_liner": "面向小鹏车主的自托管车辆遥测采集平台，数据落 SQLite 并生成报表与 Home Assistant 集成",
+   "review": "XPengMate 是一个非官方开源项目，用于采集本人小鹏账号下的车辆数据：实时快照、行程、充电会话、能耗与胎压写入本地 SQLite，并保留原始 JSON。提供 CLI（25 个子命令）、Docker Compose + Grafana 仪表盘、MQTT 发布及 Home Assistant 集成。核心库仅依赖 Python 标准库；凭据需用户从自己的 APK/IPA 或设备备份中提取，仓库不分发厂商密钥。令牌刷新与登录等部分链路标注为待真机标定。",
+   "highlights": [
+    "支持状态、行程、充电、能耗、胎压等数据采集，原始 JSON 留存于本地 SQLite，可派生统计与离线重算",
+    "提供单文件自包含 HTML/SVG 报表、内置只读 Web 看板、Docker Compose + Grafana（7 份预置仪表盘）与 sync-pg 同步",
+    "核心库仅用 Python ≥3.9 标准库，含凭据自提取脚本、AES-256-GCM 加密 Vault、地理围栏（GCJ-02↔WGS84）与 MQTT 发布/订阅（需可选扩展）"
+   ],
+   "use_cases": [
+    "在 NAS/服务器/树莓派上通过 Docker Compose 长期自托管采集自有小鹏车辆数据并用 Grafana 查看",
+    "通过 Home Assistant（HACS 安装）以 SQLite 只读桥接展示车况与胎压实体",
+    "离线生成行程轨迹、充电曲线、胎压趋势等 HTML 报表或导出 CSV/JSON"
+   ]
+  },
+  "sha": "de04d73ae3fb",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

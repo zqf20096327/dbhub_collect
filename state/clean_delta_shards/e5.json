@@ -41675,5 +41675,431 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "6243adb563dd+2": {
+  "fn": "bysunlits/Snowlit",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "简体中文 | English"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    12,
+    3,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "Snowlit 首页首屏"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    16,
+    13,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "Snowlit 下滑内容区"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    44,
+    17,
+    44
+   ],
+   [
+    "replace",
+    44,
+    58,
+    44,
+    45,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    74,
+    45,
+    61
+   ],
+   [
+    "replace",
+    74,
+    75,
+    61,
+    62,
+    [
+     "1. 打开 **GitHub → Settings → Developer settings → OAuth Apps → New OAuth App**（或直接访问 Developer Settings）。"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    62,
+    63
+   ],
+   [
+    "replace",
+    76,
+    79,
+    63,
+    66,
+    [
+     " - **Application name**：任意名称，如 `Snowlit Blog`",
+     " - **Homepage URL**：填写你的 `BASE_URL`（本地为 `http://localhost:3000`，线上为 `https://blog.example.com`，**不要带末尾斜杠**）",
+     " - **Authorization callback URL**："
+    ]
+   ],
+   [
+    "equal",
+    79,
+    82,
+    66,
+    69
+   ],
+   [
+    "replace",
+    82,
+    83,
+    69,
+    70,
+    [
+     " 例如：`https://blog.example.com/auth/github/callback` 或 `http://localhost:3000/auth/github/callback`"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    88,
+    70,
+    75
+   ],
+   [
+    "replace",
+    88,
+    89,
+    75,
+    76,
+    [
+     " 也可以直接在浏览器打开 `https://api.github.com/users/<你的GitHub用户名>` 查看 `\"id\"` 字段的整数值，将其填入 `OWNER_GITHUB_ID`。"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    92,
+    76,
+    79
+   ],
+   [
+    "replace",
+    92,
+    93,
+    79,
+    80,
+    [
+     "Snowlit 文章详情页原生集成了基于 GitHub Discussions 的 Giscus 评论，并自带液态玻璃样式主题 `/styles/giscus-snow.css`。"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    98,
+    80,
+    85
+   ],
+   [
+    "replace",
+    98,
+    99,
+    85,
+    86,
+    [
+     "3. 访问 giscus GitHub App，点击 **Install**，将该 App 授权安装到上述仓库。"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    102,
+    86,
+    89
+   ],
+   [
+    "replace",
+    102,
+    103,
+    89,
+    90,
+    [
+     "1. 打开 https://giscus.app/zh-CN。"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    136,
+    90,
+    123
+   ],
+   [
+    "replace",
+    136,
+    154,
+    123,
+    141,
+    [
+     "|变量名|默认值|必填|说明|",
+     "|---|---|---|---|",
+     "|`BIND_ADDR`|`0.0.0.0:3000`|否|服务监听地址与端口。|",
+     "|`BASE_URL`|`http://localhost:3000`|生产必填|对外访问根地址（**不要带末尾斜杠**），用于 OAuth 回调、CSRF `Origin` 校验、RSS 链接和 Giscus 主题 CSS URL。|",
+     "|`COOKIE_SECURE`|`BASE_URL` 为 `https://` 时自动为 `true`|否|是否为会话与 OAuth Cookie 添加 `Secure` 属性。建议在 `.env` 中保持注释，让程序根据 `BASE_URL` 自动判断。|",
+     "|`DATABASE_URL`|`sqlite://./data/blog.db?mode=rwc`|否|SQLite 数据库连接串（自动开启 WAL 模式与 FTS5）。|",
+     "|`UPLOAD_DIR`|`./data/uploads`|否|写作台上传图片的落盘目录（单张最大 12 MB）。|",
+     "|`GITHUB_CLIENT_ID`|*(空)*|站长登录必填|GitHub OAuth App 的 Client ID。|",
+     "|`GITHUB_CLIENT_SECRET`|*(空)*|站长登录必填|GitHub OAuth App 的 Client Secret。|",
+     "|`OWNER_GITHUB_ID`|`0`|站长登录必填|允许登录为站长的数字型 GitHub 用户 ID。|",
+     "|`OWNER_GITHUB_LOGIN`|*(空)*|否|首页贡献热力图对应的 GitHub 用户名（留空则隐藏热力图卡片）。|",
+     "|`SESSION_TTL_DAYS`|`30`|否|持久化登录会话有效期（天，范围 `1`–`365`）。|",
+     "|`GITHUB_HEATMAP_TOKEN`|*(空)*|否|可选 GitHub PAT（仅需 `read:user`），用于 GraphQL 拉取热力图。|",
+     "|`GISCUS_REPO`|*(空)*|启用评论必填|存放 Giscus 评论的公开仓库（`owner/repo`）。|",
+     "|`GISCUS_REPO_ID`|*(空)*|启用评论必填|从 giscus.app 获取的 `data-repo-id`。|",
+     "|`GISCUS_CATEGORY`|`Announcements`|否|GitHub Discussions 分类名。|",
+     "|`GISCUS_CATEGORY_ID`|*(空)*|启用评论必填|从 giscus.app 获取的 `data-category-id`。|",
+     "|`RUST_LOG`|`snowlit=info,tower_http=info`|否|日志过滤级别。|"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    165,
+    141,
+    152
+   ],
+   [
+    "replace",
+    165,
+    175,
+    152,
+    153,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    183,
+    153,
+    161
+   ],
+   [
+    "replace",
+    183,
+    193,
+    161,
+    162,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    203,
+    162,
+    172
+   ],
+   [
+    "replace",
+    203,
+    208,
+    172,
+    173,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    216,
+    173,
+    181
+   ],
+   [
+    "replace",
+    216,
+    227,
+    181,
+    182,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    253,
+    182,
+    208
+   ],
+   [
+    "replace",
+    253,
+    275,
+    208,
+    209,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    285,
+    209,
+    219
+   ],
+   [
+    "replace",
+    285,
+    287,
+    219,
+    221,
+    [
+     " - 检查浏览器访问的协议、域名、端口是否与 `.env` 中的 `BASE_URL` 完全一致（例如不可一个带 `www.` 一个不带，也不可一个是 `http` 一个是 `https`）。",
+     " - 检查反向代理是否将 HTTPS 正常转发，且 `.env` 未在 HTTPS 环境下写死 `COOKIE_SECURE=false`（或在本地 HTTP 下写死 `COOKIE_SECURE=true`）。"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    288,
+    221,
+    222
+   ],
+   [
+    "replace",
+    288,
+    289,
+    222,
+    223,
+    [
+     " - 确认目标仓库为 **Public**，已在仓库设置中开启 **Discussions**，并安装了 giscus GitHub App。"
+    ]
+   ],
+   [
+    "equal",
+    289,
+    290,
+    223,
+    224
+   ],
+   [
+    "replace",
+    290,
+    291,
+    224,
+    225,
+    [
+     " - 确认站点已通过公网 **HTTPS** 访问且 `BASE_URL` 为 `https://...`；可直接在浏览器打开 `https://你的域名/styles/giscus-snow.css` 并检查响应头中是否包含 `Access-Control-Allow-Origin: https://giscus.app`。"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    225,
+    226
+   ],
+   [
+    "replace",
+    292,
+    293,
+    226,
+    227,
+    [
+     " - 后端支持单张最大 12 MB 图片（Multipart 限制 14 MB），请确认 Nginx 等反向代理已调大 `client_max_body_size`。"
+    ]
+   ],
+   [
+    "equal",
+    293,
+    296,
+    227,
+    230
+   ],
+   [
+    "replace",
+    296,
+    304,
+    230,
+    238,
+    [
+     "|快捷键|生效范围|功能|",
+     "|---|---|---|",
+     "|`⌘K` / `Ctrl+K`|全局|打开 / 关闭 FTS5 全文搜索面板|",
+     "|`Alt+L` / `⌥+L`|全局|打开 / 关闭内置 Linux 风格终端|",
+     "|`Tab`|终端内|自动补全命令、文章 Slug 与页面路径|",
+     "|`Ctrl+L`|终端内|清屏|",
+     "|`⌘S` / `Ctrl+S`|写作台 / 站点资料|保存草稿或保存站点资料|",
+     "|`⌘L` / `Ctrl+L`|写作台文本框|选中当前行（连续按可向下扩展）|"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    307,
+    238,
+    241
+   ],
+   [
+    "replace",
+    307,
+    308,
+    241,
+    242,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

@@ -4115,5 +4115,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "25337107ed01": {
+  "identity": {
+   "one_liner": "本地插件，将编码代理的工具输出存入SQLite索引，按需检索",
+   "review": "Context Mode 是一个运行在本地的插件，支持 Claude Code、Codex、Gemini CLI 等 11 个编码代理。它通过 hooks 将文件读取、命令执行、网页抓取等工具输出改在本地沙箱运行，全文存入 ~/.context-mode 下的 SQLite（FTS5）索引，代理通过 ctx_execute、ctx_index、ctx_search 等 MCP 工具按需检索或写脚本取数。README 自述其基准测试中 36 行 10KB 以上输出的中位数节省 99.4%。需 Node 24.15.0+，Windows 需 Git Bash。采用 source-available 的 ELv2 许可证，免费、零遥测，托管版 Context Mode Gateway 为独立的订阅服务。",
+   "highlights": [
+    "在本地沙箱运行工具调用，完整输出存入本机 SQLite（FTS5）索引，仅向上下文返回代理所需部分",
+    "提供 ctx_execute、ctx_index、ctx_search 等 9 个 MCP 工具及 Code Mode：代理可写脚本处理数据，仅脚本输出进入上下文",
+    "通过 hooks/MCP/三四种接入方式支持 11 个代理，CI 在 Linux/macOS/Windows 上对全部代理运行安装、doctor、hook 和 MCP 握手测试"
+   ],
+   "use_cases": [
+    "使用编码代理进行长会话调试或大量文件/网页读取时，减少进入上下文的输出字节",
+    "在压缩（compaction）后恢复会话，通过索引检索早期内容",
+    "对数据隐私有要求、需离线运行且不希望工具输出离开本机的开发环境"
+   ]
+  },
+  "sha": "25337107ed01",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "26f31fe7afda": {
+  "identity": {
+   "one_liner": "基于 Docker Compose 的 Angular+Nginx+Node.js+PostgreSQL 四容器应用栈模板",
+   "review": "该项目是一个使用 Docker Compose 编排的容器化应用模板，包含四个容器：构建并以 Nginx 提供 Angular 应用的前端容器、运行 Node.js 26 与 Express 5 并通过 Sequelize 连接数据库的后端容器、负责前后端代理转发的中间 Nginx 容器，以及 PostgreSQL 19 数据库容器。README 提供安装步骤、常用 Docker 命令与 Docker/Compose 安装指引。注意默认数据库用户名与密码均为示例值（docker），用于本地开发以外的环境前需修改；从旧版 PostgreSQL 升级需先迁移数据。",
+   "highlights": [
+    "通过单个 docker-compose.yml 编排 4 个容器：angularfrontend、nodebackend、middlenginx、postgres",
+    "后端使用 Node.js 26、Express 5 与 Sequelize ORM 连接 PostgreSQL 19 数据库容器",
+    "提供常用 Docker/Docker Compose 命令说明及 Linux 下 Docker 与 Compose V2 安装步骤"
+   ],
+   "use_cases": [
+    "需要本地一键启动 Angular 前端、Node.js 后端与 PostgreSQL 数据库组合的开发环境",
+    "学习或搭建带 Nginx 反向代理的多容器前后端分离架构",
+    "需要可编辑数据库初始化配置（docker-compose.yml 与 db/01-init.sh）的容器化项目起点"
+   ]
+  },
+  "sha": "26f31fe7afda",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "940ce04ef762": {
+  "identity": {
+   "one_liner": "基于乐观锁与数据库唯一约束的电影选座订票平台，用于处理同座位并发下单冲突。",
+   "review": "SPOTLIGHT 是一个电影订票全栈项目：前端 React/Vite 部署于 Vercel，后端 Spring Boot 以 Docker 运行于 Render，数据库使用 MySQL 兼容的 TiDB Cloud。并发订座通过 @Version 乐观锁与 (show_id, seat_label) 唯一约束双层防护，冲突时返回 HTTP 409；影片元数据运行时取自 TMDB API。提供 k6 负载测试脚本验证同一座位并发下单仅成功一次。需 Java 21+、Node.js 18+，支持 Maven 或 Docker Compose 运行。",
+   "highlights": [
+    "双层防重复订座：Show 实体 @Version 乐观锁加 show_seats 表 (show_id, seat_label) 复合唯一约束，冲突请求返回 409",
+    "针对按电影/影院/时间筛选的读查询建立复合索引，含 k6 负载测试脚本（同座位并发下单预期仅 1 个 201，其余 409）",
+    "无状态 JWT 认证与 ROLE_USER/ROLE_ADMIN 角色控制，后端 Docker 化，机密通过环境变量配置"
+   ],
+   "use_cases": [
+    "学习或演示高并发订票场景下乐观锁与数据库约束的防超卖实现",
+    "作为 Spring Boot + React + MySQL/TiDB 全栈项目的本地部署与二次开发模板",
+    "使用 k6 脚本对订座接口进行并发冲突与读写混合负载测试"
+   ]
+  },
+  "sha": "940ce04ef762",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

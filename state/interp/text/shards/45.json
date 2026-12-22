@@ -4005,5 +4005,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4f6740bf966b": {
+  "identity": {
+   "one_liner": "以 Postgres 扩展实现的 Snowflake 64 位有序 ID 生成器",
+   "review": "pgflake 是一个 PostgreSQL 扩展，以时间戳、实例 ID 和序列号组合生成 64 位可按时间排序的 ID，供需要在 PostgreSQL 中生成紧凑主键的应用使用。ID 可通过内置函数拆解出时间、实例和序列信息；使用前需预加载库并统一 epoch 与实例 ID 配置。开发容器基于 PostgreSQL 18，其他版本尚未验证。",
+   "highlights": [
+    "生成 64 位 ID：41 位毫秒时间戳（自定义 epoch 约覆盖 69 年）、10 位实例 ID（最多 1024 个实例）、12 位序列号（每机每毫秒 4096 个，含同毫秒防回绕保护）",
+    "提供 pgflake_extract_time、pgflake_extract_instance、pgflake_extract_sequence 函数从 ID 中提取时间、实例与序列信息",
+    "系统时钟回拨时拒绝生成 ID，直至时间追上；提供并发去重测试与基准测试脚本"
+   ],
+   "use_cases": [
+    "为多实例 PostgreSQL 部署生成带实例标识的分布式 ID",
+    "需要按时间排序且占用空间小于 UUID 的 bigint 主键",
+    "从 ID 反查生成时间、来源实例等元信息的场景"
+   ]
+  },
+  "sha": "4f6740bf966b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e21bd165f282": {
+  "identity": {
+   "one_liner": "插件化 Webhook 消息接入服务，投递至 QQ 机器人与微信 iLink",
+   "review": "QBotMessager 是一个自部署的消息接入与投递服务：外部平台（钉钉、企业微信、飞书、GitHub、RustFS 及自定义插件）通过 Webhook 进入，服务按通道配置投递到 QQ 机器人或微信 iLink。后端为 Rust 单二进制（Actix Web + Tokio），队列内嵌 MySQL（apalis），无需 Redis 或 Node 运行时；内置多用户隔离、三级权限、Fernet 加密与 Next.js 管理控制台。需自备 MySQL 8.4 或 MariaDB 11.8+，镜像仅提供 linux/amd64，后端无 TLS。",
+   "highlights": [
+    "内置钉钉、企业微信、飞书、GitHub、RustFS 五个插件并支持通过 JSON Pointer 规则创建自定义插件，各插件自行定义签名校验、去重与队列策略",
+    "队列与业务库同置于 MySQL，入队即确认，worker 按 provider 账号频控发送，支持账号级频控、退避重试与按插件/通道/投递 ID 去重",
+    "单二进制托管 API、Webhook 与 Next.js 静态控制台，支持 all/web/worker 三种运行模式与 1~64 分片的消费端拆分部署"
+   ],
+   "use_cases": [
+    "将飞书、钉钉、GitHub 等平台的 Webhook 事件统一转为个人 QQ 或微信消息推送",
+    "多用户自部署的消息中转服务，需按用户隔离投递账号与通道的场景",
+    "为对象存储（RustFS）等私有系统配置桶事件通知并投递到即时通讯渠道"
+   ]
+  },
+  "sha": "e21bd165f282",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

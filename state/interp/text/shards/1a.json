@@ -3824,5 +3824,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8063beced9e3": {
+  "identity": {
+   "one_liner": "面向 Java/C/C++ 的本地代码评测工作台，支持逐用例判定",
+   "review": "这是一个本地运行的在线评测（OJ）系统，由 Spring Boot 后端、MySQL 存储和原生 JavaScript 前端组成，支持 Java 17、C17 和 C++17 三种语言。题目、执行规则与公开/隐藏用例分开存储，提交只编译一次、逐用例在独立目录运行，区分编译失败、运行错误、超时、输出超限与答案错误，判定结果与源码保存于 MySQL。服务默认监听 127.0.0.1 面向单用户，提交程序以服务账号权限运行，适合本机练习与教学场景，需运行可信代码。",
+   "highlights": [
+    "支持 Java、C、C++ 三种语言，一次编译后在独立工作目录中逐用例执行，记录各用例判定与耗时",
+    "判题规则可配置：可设运行时间与输出字节上限，支持换行归一化精确匹配或空白分隔词元比较",
+    "提供 /api/v2 前缀的 HTTP 接口，涵盖题目查询、自测、正式评测、提交历史与题目管理"
+   ],
+   "use_cases": [
+    "算法练习：在浏览器中编写代码、自定义输入自测并查看逐用例失败原因",
+    "教学与课程场景：通过题目管理入口录入题面、执行规则和隐藏用例",
+    "本地集成验证：通过 tools/smoke.py 端到端检查三种语言的评测流程"
+   ]
+  },
+  "sha": "8063beced9e3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4f5ad77845ca": {
+  "identity": {
+   "one_liner": "本地优先的桌面 SQL 客户端，AI 代理的写操作须经应用内审批并可撤销",
+   "review": "面向 SQLite、PostgreSQL、MySQL/MariaDB 的桌面客户端（Tauri + Rust + React），支持 Claude Code、Cursor 等 MCP 代理接入：代理的写语句先显示受影响行数与具体行，人工 Approve 后才执行，并记录审计日志、支持 Undo。还提供 SQL 编辑器、Text to SQL（含 Ollama 本地模型）、表编辑器和架构图。仅覆盖这三种方言，Windows 安装包尚未代码签名。",
+   "highlights": [
+    "内置 MCP 服务器（LiteDB --mcp），代理的写入语句在应用内显示受影响行数与具体行，需人工 Approve 后执行，可从审计日志撤销",
+    "支持按连接对代理脱敏个人数据、生产连接强制只读（红色标题栏）、记录每条语句的作者与审批者",
+    "提供 SQL 编辑器（自动补全、历史、保存脚本）、Text to SQL（支持 Ollama 本地模型）、表编辑器、CSV/Excel/JSON 只读打开、架构图导出与 pgvector 语义搜索"
+   ],
+   "use_cases": [
+    "让 Claude Code、Cursor 等 MCP 代理操作数据库，同时要求写入经人工审批并可回滚",
+    "本地打开多 GB 的 SQLite 文件，或通过 SSH 隧道连接 PostgreSQL/MySQL/MariaDB 进行日常查询与表格编辑",
+    "需要生产连接保持只读、代理只能访问脱敏数据的团队数据库工作流"
+   ]
+  },
+  "sha": "4f5ad77845ca",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63e62e8e734e": {
+  "identity": {
+   "one_liner": "本地剪贴板与截图归档，记录来源并离线OCR检索",
+   "review": "一款基于 Electron 的桌面应用，在 Windows、macOS 和 Linux 上保存剪贴板与截图历史，为每条记录附上来源应用和网页地址，并通过离线 OCR 使截图文字可搜索。数据以 SQLite 文件存于本机，无账号与遥测。README 提到构建尚未代码签名，首次启动需绕过系统警告；来源应用与页面检测在 macOS/Linux 上存在已知限制。",
+   "highlights": [
+    "记录每条剪贴板内容的来源应用与页面地址，支持 #类别、app:、kind: 等搜索操作符与正则检索",
+    "离线 OCR 读取英文和波兰文截图文字，支持选中、复制与全文搜索",
+    "本地优先：数据为单文件 SQLite，无账号、无同步、无遥测，含密码管理器排除列表与捕获暂停"
+   ],
+   "use_cases": [
+    "回溯两天前从特定应用或网页复制的 SQL、错误码等内容",
+    "在截图中搜索并复制报错文字",
+    "对比两段 JSON 或文本片段的字段差异"
+   ]
+  },
+  "sha": "63e62e8e734e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c42bcf4b85bc": {
+  "identity": {
+   "one_liner": "容器化 Python 多卡牌游戏引擎，带 AI 战术助手与 FastAPI 后端",
+   "review": "这是一个面向游戏王、宝可梦卡牌、万智牌三款集换式卡牌游戏的 Python 引擎与 REST API 项目，采用插件架构隔离各游戏规则，通过事件总线驱动对局流程，并集成多提供商 LLM 网关提供战术辅助解说。基础设施由 Docker Compose 编排 PostgreSQL 17 与 Redis 7，提供 FastAPI 服务、认证社交系统、进度/经济/匹配模块，配有 CLI 入口与 103+ 个 pytest 测试。当前为 alpha 阶段（0.2.0-alpha.1），许可证限制未经授权的商业使用。",
+   "highlights": [
+    "实现对游戏王、宝可梦 TCG、万智牌的对称插件式规则引擎，包含连锁（LIFO）、卡牌效果登记与各游戏专属召唤/法术力/奖赏卡机制",
+    "提供适配 Gemini、Groq、OpenAI、Anthropic、DeepSeek、Ollama 等多提供商的 LLM 网关，含 MCP 连接器、三层记忆与令牌遥测",
+    "通过 Docker Compose 编排 PostgreSQL 17（幂等迁移 001–006）、Redis 7、FastAPI/Uvicorn 与 CLI 容器，提供 JWT 认证、社交系统及 Swagger UI"
+   ],
+   "use_cases": [
+    "需要对多款集换式卡牌游戏进行对局模拟、牌组合法性校验与规则引擎开发",
+    "构建带玩家进度、经济与匹配系统的卡牌游戏后端服务",
+    "接入多提供商 LLM 作为卡牌对局战术辅助或解说工具"
+   ]
+  },
+  "sha": "c42bcf4b85bc",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

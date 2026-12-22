@@ -4195,5 +4195,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1e23cb4c269e": {
+  "identity": {
+   "one_liner": "Tuleva 的养老金服务后端，基于 Java 25 与 Spring Boot 实现身份认证与业务处理。",
+   "review": "这是爱沙尼亚公司 Tuleva 的养老金业务后端服务，采用 Java 25、Spring Boot、Groovy/Spock 与 PostgreSQL 构建，前端为 React + TypeScript。API 支持 Mobile-ID、Smart-ID、ID 卡等 oAuth2 认证，部署于 AWS ECS Fargate，使用 GitHub Actions 完成构建与部署。主要供 Tuleva 团队成员参与开发维护。",
+   "highlights": [
+    "提供 oAuth2 认证，支持 Mobile-ID、Smart-ID 和 ID 卡（Web eID）登录方式",
+    "使用 Spring Modulith 强制包间模块边界，并可通过 ModularityTest 生成模块结构文档",
+    "测试支持 H2 内存数据库（默认）与 Testcontainers 方式运行的 PostgreSQL（pg profile）两种模式"
+   ],
+   "use_cases": [
+    "为 Tuleva 的养老金选择与用户接入流程提供后端 API",
+    "通过 funds 数据库表添加新养老金基金",
+    "开发者在本地用 Docker 运行 PostgreSQL 并以 ./gradlew bootRun 启动服务进行开发"
+   ]
+  },
+  "sha": "1e23cb4c269e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6fedb7274d79": {
+  "identity": {
+   "one_liner": "面向 AzerothCore 服务器的魔兽 3.3.5a 网页角色装备库",
+   "review": "这是一个运行在 AzerothCore 私服上的 Web 版 Armory，展示角色面板、天赋、成就、声望、公会、竞技场队伍与物品搜索。项目 2019 年后重新维护，已适配 PHP 7.4/8.x 与当前数据库结构，只读取标准 auth/characters/world 数据库，无需修改核心；角色面板数值部分依赖装备估算，精确数值需配套 mod-armory 模块。",
+   "highlights": [
+    "提供角色面板、天赋、成就、声望、公会、竞技场梯队与物品搜索页面",
+    "仅读取 AzerothCore 标准 auth、characters、world 数据库，无需打补丁的核心",
+    "支持 SRP6 站点登录，页面由服务端通过 PHP xsl 扩展渲染为 HTML"
+   ],
+   "use_cases": [
+    "为 AzerothCore 3.3.5a 服务器搭建公开的角色与公会查询站点",
+    "在启用 PlayerSave.Stats 或 mod-armory 模块后展示角色登出时的属性数据",
+    "用于竞技场队伍评级、赛季记录与成就动态的站内展示"
+   ]
+  },
+  "sha": "6fedb7274d79",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a60af937213": {
+  "identity": {
+   "one_liner": "自托管 MCP 服务器，让多机编码代理互发持久消息并按可续租约认领任务。",
+   "review": "Axle 是一个用 Rust 编写的自托管 MCP 服务器，为运行在不同机器和 harness 上的编码代理（如 Claude Code、Codex、OpenCode）提供持久消息传递与任务认领功能。任务认领由数据库强制保证唯一，配合 15 分钟可续租约避免重复工作。代理通过 axl bridge stdio 代理接入，凭据不进入模型上下文。后端支持 SQLite 或 Postgres，提供 Docker 镜像与 Helm chart，License 为 Elastic License 2.0。",
+   "highlights": [
+    "任务认领为数据库层的单次受保护写入，租约 15 分钟并可在代理持续工作时续期",
+    "消息按项目、代理、会话、任务线程或人工寻址，未被确认前会重复投递，可跨重启存活",
+    "支持将机器注册为 fleet 节点，通过 Web UI 触发任务并在节点上克隆仓库运行"
+   ],
+   "use_cases": [
+    "多台机器上的多个编码代理需要协作认领和执行任务，避免重复劳动",
+    "团队需要人工审批代理工作计划（plan gate），并在 Web UI 的 Needs you 列表集中处理待办事项",
+    "需要在 Docker 或 Kubernetes 上自托管部署代理协调服务"
+   ]
+  },
+  "sha": "3a60af937213",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

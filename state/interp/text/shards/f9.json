@@ -3480,5 +3480,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9be19c20448b": {
+  "identity": {
+   "one_liner": "本地优先的 macOS SQL 客户端，用 Rust/GPUI 构建并集成可审查的本地代理工作流。",
+   "review": "TableX 是一款免费开源（MIT）的 macOS 数据库客户端，支持 PostgreSQL、MySQL、MariaDB 和内置 SQLite。核心机制是将本地代理 CLI（如 Claude Code、Gemini CLI 等）嵌入 SQL 工作流：代理默认只获取 schema，生成 SQL 计划供用户逐条审查后执行，写入需经确认对话框。状态本地存储，凭据存于 macOS Keychain。需 macOS 14 及以上。",
+   "highlights": [
+    "提供 PostgreSQL、MySQL、MariaDB 连接及捆绑的 SQLite，数据网格支持服务端分页和流式 CSV/JSON 导出",
+    "内置 Plan/Act 两种代理模式，默认仅提供 schema 上下文，写入操作须经审查对话框确认，Production 配置默认只读",
+    "支持 SSH/SOCKS5 隧道、Kubernetes 端口转发，以及 AWS RDS/SSM、GCP Cloud SQL、Azure 等官方 CLI 辅助工具"
+   ],
+   "use_cases": [
+    "在 Mac 上浏览表结构、编辑数据和运行 SQL 查询的开发者与数据工程师",
+    "希望在 SQL 工作流中使用本地代理 CLI 生成并逐步审查执行 SQL 的用户",
+    "需要通过 SSH 隧道、K8s 端口转发或云服务商 CLI 辅助工具连接托管数据库的场景"
+   ]
+  },
+  "sha": "9be19c20448b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62d74e86d12e": {
+  "identity": {
+   "one_liner": "本地 SQLite MCP 协调总线，用于多 LLM 代理通信",
+   "review": "agent-bus-mcp 是一个基于 SQLite WAL 持久化邮箱的 MCP 协调服务器，供多个跨模型族（Claude、Codex、Gemini、Grok 等）的自主编码代理在本地通过 127.0.0.1 交换消息。它通过 PyPI 包 agent-bus-server==0.3.0 安装（agent-bus-mcp 在 PyPI 上是无关项目），要求 Python 3.11+，支持 pip、uvx 或 Claude Code 插件方式部署。",
+   "highlights": [
+    "提供基于 SQLite WAL 的持久化邮箱，进程重启后消息保留，不依赖 Redis/Kafka 等外部中间件，默认绑定 127.0.0.1",
+    "在 send_message 与 complete_message 写入 SQLite 前拒绝常见凭据形态（GitHub PAT、AWS 密钥、PEM 私钥、JWT 等）",
+    "后台轮询器仅读取消息 ID 与状态（不含正文），支持 off→shadow→enforce 分级 bearer 认证与外部代理 8 工具受限门面"
+   ],
+   "use_cases": [
+    "在同一台机器上协调多个异构 CLI 编码代理（Claude Code、Codex CLI、OpenCode 等）互相发消息与广播",
+    "需要消息在进程重启后保留、且不引入云服务的本地代理编队场景",
+    "希望以 bearer 令牌和按席位隔离方式管理代理读写权限的团队"
+   ]
+  },
+  "sha": "62d74e86d12e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

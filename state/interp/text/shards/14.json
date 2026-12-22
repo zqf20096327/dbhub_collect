@@ -4005,5 +4005,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d5ab651763f8": {
+  "identity": {
+   "one_liner": "用 Elixir 编写的 Firecracker 微虚拟机分布式编排器",
+   "review": "Hyper 是一个基于 Elixir/BEAM 构建的 Firecracker microVM 分布式编排器，供需要批量运行、调度与 fork 虚拟机的团队使用。节点加入集群后自动成为 VM 运行器；通过 device-mapper 实现 COW 磁盘分层 fork，依赖 Postgres 作为最小外部组件，并提供 BEAM 原生接口与默认关闭、未认证的 gRPC 接口。项目处于早期阶段，接口可能变更，不提供 SLA，且不支持 RAM 快照。",
+   "highlights": [
+    "支持分布式调度：新节点加入集群后自动成为 VM 运行器，按亲和性在共享资源最多的节点上调度 VM",
+    "Fork 虚拟机生成基于 COW 的精简磁盘层，而非完整磁盘快照",
+    "提供 BEAM 原生接口与 gRPC 接口（默认关闭且未认证），并以 OpenTelemetry 采集遥测数据"
+   ],
+   "use_cases": [
+    "需要在自托管集群上批量创建、执行命令和 fork Firecracker microVM 的场景",
+    "需要按块设备 COW 层做磁盘 fork（如代码执行沙箱类负载）的场景",
+    "希望将 VM 编排能力以 Mix 依赖或 gRPC 方式嵌入现有应用，且可接受无 SLA 支持的团队"
+   ]
+  },
+  "sha": "d5ab651763f8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

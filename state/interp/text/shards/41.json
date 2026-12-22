@@ -3404,5 +3404,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5ef8560c1f37": {
+  "identity": {
+   "one_liner": "基于 pgwire 为 Apache DataFusion 提供 PostgreSQL 线协议兼容的服务前端",
+   "review": "该项目提供库和 CLI 两种形态：库通过 serve 函数将 DataFusion 的 SessionContext 以 Postgres 协议对外服务，每个连接派生独立会话，目录级数据跨连接共享；CLI 可将 CSV/JSON/Arrow/Parquet/Avro 文件挂载为 Postgres 兼容表供 psql、DBeaver、Metabase 等客户端查询，支持 TLS。适用于向已有 PG 客户端暴露本地分析数据文件。",
+   "highlights": [
+    "提供库形态（datafusion-postgres、pg_catalog、arrow-pg 子组件）与 CLI 工具 datafusion-postgres-cli",
+    "CLI 将 JSON/CSV/Arrow/Parquet/Avro 文件以 PostgreSQL 兼容表形式对外服务，支持 SSL/TLS",
+    "每个客户端连接从 SessionContext 模板派生独立会话，会话状态私有而目录共享；支持经 feature flag 启用 PostGIS 风格接口"
+   ],
+   "use_cases": [
+    "用 psql、DBeaver、pgcli、Metabase、Grafana 等已支持的 PostgreSQL 客户端查询本地数据文件",
+    "将 DataFusion SessionContext 中注册的表与函数通过 Postgres 协议暴露给分析客户端",
+    "借助 geodatafusion 与 postgis 特性，为空间数据类型和 UDF 提供 PostGIS 风格接口"
+   ]
+  },
+  "sha": "5ef8560c1f37",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d631c37a3134": {
+  "identity": {
+   "one_liner": "科健企业官网后端，ASP.NET Core 3.1 + EF Code First + MySQL 的 WebAPI",
+   "review": "该项目是科健企业官网的新版后端服务，提供新闻、工程案例、团队、招聘和文件上传等接口，采用 JWT 认证、EF Core Code First 管理 MySQL 表结构。README 给出从创建空库、应用迁移到 Swagger 验证的完整本地运行流程，并说明需配合前端项目 Shkjem 联调路由。依赖的 .NET Core 3.1 已停止官方支持，文档建议在隔离环境中运行。项目采用 MIT 许可证，适合需要研究其分层结构或维护此官网的开发者。",
+   "highlights": [
+    "基于 ASP.NET Core 3.1，按应用层、领域层、数据访问层分层组织，公共扩展置于 Library 目录",
+    "使用 EF Core Code First，仓库自带初始迁移，支持 dotnet-ef database update 建表及 migrations script 审阅 SQL",
+    "提供 JWT 认证与文件上传接口（UploadingFormFile / UploadingStream），并集成 Swagger 文档"
+   ],
+   "use_cases": [
+    "作为科健官网前端 Shkjem 的后端接口服务",
+    "本地搭建企业官网后端开发与调试环境",
+    "查阅新闻等接口从控制器到数据访问层的分层实现"
+   ]
+  },
+  "sha": "d631c37a3134",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "16574490817d": {
+  "identity": {
+   "one_liner": "小米运动健康数据本地中枢，集成MCP服务器、REST API与Web仪表盘。",
+   "review": "该项目将小米手环/手表的健康数据同步到本地SQLite存储，通过MCP服务器供Claude Desktop等客户端用自然语言查询，并提供FastAPI实现的Web仪表盘和REST API（统一运行在8321端口），支持CSV/JSON导出。适合希望本地留存健康数据、并接入AI助手的个人用户。需要Python 3.11+，登录小米账号时需配置访问密钥与管理密钥。",
+   "highlights": [
+    "支持8类健康数据的本地SQLite存储与断网查询，可流式导出CSV/JSON",
+    "提供6个只读MCP工具（含个人基线、异常检测、周期对比），可选sync_recent作为第7个同步工具",
+    "支持扫码/密码登录及cn/de/i2/ru/sg/us多区域，Web仪表盘与REST API同端口运行"
+   ],
+   "use_cases": [
+    "在Claude Desktop、Cursor等MCP客户端中用自然语言查询个人健康数据趋势",
+    "本地查看、导出手环健康数据，生成指定区间与指标的健康简报",
+    "对云端Agent采用brief命令生成审核后的摘要分享，避免开放本机数据库"
+   ]
+  },
+  "sha": "16574490817d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "062df7c9951b": {
+  "identity": {
+   "one_liner": "自托管文件浏览器与媒体流平台，统一访问多种存储源",
+   "review": "Zee-Index 是自托管的文件管理与流媒体平台，可将 Google Drive、Dropbox、S3/R2、WebDAV 及本地磁盘作为独立根目录在同一界面中浏览。支持视频播放、分享链接、角色权限与 2FA。基于 Next.js 16/React 19 构建，通过 docker compose 一键部署，需 PostgreSQL 16、Redis 7，Docker 运行最低配置为 1 vCPU、1 GB RAM。采用 AGPL-3.0 许可证并含署名要求。",
+   "highlights": [
+    "支持 Google Drive（含共享云端硬盘）、本地磁盘、S3/R2/MinIO、WebDAV 和 Dropbox 作为存储根目录",
+    "提供浏览器内视频播放（含字幕与续播）、音频、图片、PDF、代码、EPUB、Office 文档及 ZIP 归档预览",
+    "分享链接支持过期时间、使用次数上限、登录要求、禁止下载与水印；角色体系含管理员、编辑者、用户与访客，支持 TOTP 双因素认证"
+   ],
+   "use_cases": [
+    "个人或团队自托管浏览和播放分散在多个云存储与本地磁盘中的文件",
+    "通过带过期与水印的分享链接或集合链接向他人共享文件和文件夹",
+    "需要多角色权限、受保护文件夹与 API 密钥访问的文件管理场景"
+   ]
+  },
+  "sha": "062df7c9951b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e7ad81362dfd": {
+  "identity": {
+   "one_liner": "本地优先的任务/笔记/番茄钟/习惯管理器，含提案式 AI 代理与可选 VPS 同步",
+   "review": "TickLite 是一个本地优先的个人事务管理器，覆盖任务、子任务、Markdown 笔记、番茄钟、习惯与统计，桌面端运行于 Windows（Tauri v2 + Rust + Svelte 5），移动端为 Kotlin 原生 Android 应用，数据存储于本地 SQLite。内置 Proposal-First AI 代理：模型生成的变更以 diff 提案呈现，禁止 11 类删除操作，支持受保护列表与一键快照回滚；另提供 MCP 服务器（stdio 与 HTTP）及可选的多账号 VPS 同步服务。适合希望数据留在本地、按需自托管同步的用户。当前版本 v0.2.1，MIT 许可。",
+   "highlights": [
+    "AI 代理采用 Proposal-First Diff 模式，支持 7 类模型接入（CLI、OpenAI 兼容 API、Anthropic、Gemini、Ollama 等），提供 25 个白名单操作、删除操作硬屏蔽、ai_protected 保护标记与原子快照撤销",
+    "提供原生 MCP 服务器（stdio 与 127.0.0.1:38451 HTTP 传输），含 17 个工具（11 只读 + 需 --allow-write 启用的 6 个写操作）和 7 个资源，可连接 Claude Desktop、Cursor 等外部工具",
+    "支持最多 10 个隔离租户的可选 VPS 同步（HLC 增量同步 + gzip 全量快照 + blob 配额），systemd 内存限制 MemoryHigh=48M/MemoryMax=96M；桌面与 Android 端离线开箱可用"
+   ],
+   "use_cases": [
+    "在 Windows 桌面与 Android 手机上离线管理任务、番茄钟、习惯与统计，需要时通过自建 VPS 在多设备间同步",
+    "让 Claude Desktop、Cursor 等 AI 工具通过 MCP 协议读写本地任务数据库",
+    "通过手机经 VPS 中继触发桌面端本地 CLI（如 Claude Code）执行任务管理操作"
+   ]
+  },
+  "sha": "e7ad81362dfd",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

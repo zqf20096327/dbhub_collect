@@ -4009,5 +4009,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "90df645d1acd": {
+  "identity": {
+   "one_liner": "多源职位聚合爬虫系统，抓取15个招聘平台数据存入PostgreSQL并提供Next.js前端。",
+   "review": "该项目从Ashby、Greenhouse、Lever、Workday等15个招聘平台抓取公开职位（README称85万+职位、2.3万+公司），存入PostgreSQL并通过内容哈希追踪职位增删改。包含Node.js爬虫、Next.js前端与CLI，通过Common Crawl CDX API自动发现新公司，爬取调度由容器内cron执行。适用于自建职位聚合站点的开发者，依赖自托管Docker环境与PostgreSQL 17。",
+   "highlights": [
+    "支持通过每源适配器抓取15个ATS平台（Ashby、Greenhouse、Lever、Workday等）的公开职位",
+    "基于Common Crawl CDX API自动发现并验证新公司招聘页（Lever除外），无需手动维护列表",
+    "通过内容哈希检测职位新增/更新/移除，并按关键词、地点、远程偏好、部门与新鲜度打分排序"
+   ],
+   "use_cases": [
+    "自托管部署一个多平台职位聚合与检索站点",
+    "定期追踪指定公司招聘页的职位变动并生成Markdown日报",
+    "通过Web界面或CLI实时添加新公司的招聘板并抓取其职位"
+   ]
+  },
+  "sha": "90df645d1acd",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1659e847fa60": {
+  "identity": {
+   "one_liner": "自带表、行、列级权限与审计的独立 AI 问数及 MCP 数据库安全网关",
+   "review": "AgentSQL（智盾）是 Go 编写的 Apache-2.0 开源产品，提供两种用法：自有工作台 AI 问数（多轮提问、生成图表与个人 BI 大屏），或作为独立 MCP Server 安全网关供外部 AI Agent 受控查询。查询按当前人员/Agent 身份的表、行、列权限执行，含脱敏与持久审计。实测覆盖 PostgreSQL 单表/双表关联与 MySQL 单表指标问数；部署支持 Linux amd64/arm64 安装包与多架构 Docker 镜像，要求 glibc ≥ 2.28 和 systemd。",
+   "highlights": [
+    "提供表、行、列三级权限控制：按授权选表、按规则限制可读列与数据行，执行前检查 SQL 并拒绝越权查询，按策略脱敏返回字段",
+    "支持独立 MCP Server 部署，外部 AI 客户端与员工问数各用身份授权，共用受控执行、结果脱敏和持久审计，审计可导出验签归档",
+    "支持 PostgreSQL 与 MySQL 数据源绑定，实测 Qwen3-4B 与 DeepSeek Flash 模型推理，提供签名的 Linux amd64/arm64 安装包与多架构镜像"
+   ],
+   "use_cases": [
+    "员工通过自有 Web 工作台向业务数据库提问、多轮追问，生成图表并保存为个人 BI 大屏",
+    "为外部 AI Agent 配置 MCP 接入，使其在授权范围内查询数据库并统一记录审计",
+    "需要离职撤权、临时密钥审批、双人审批与限时授权等身份生命周期管理的企业数据问数场景"
+   ]
+  },
+  "sha": "1659e847fa60",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "326bb417632b": {
+  "identity": {
+   "one_liner": "基于 Polars.NET 的大文件表格查看器，按需读取列并支持惰性查询",
+   "review": "Acrux 是一个桌面表格查看器，用于打开 Parquet、CSV、Excel 和 SQLite 文件，提供 Windows/Linux 图形网格、应用内 C# 终端和 acrux 命令行三种前端。其核心按文件字节识别格式、按实际数据推断列类型，并将查询编译为惰性计划按需读取。x64 构建需 AVX2 CPU，Linux 需 glibc 2.28+。",
+   "highlights": [
+    "支持 Parquet、CSV、xlsx 和 SQLite，通过文件字节而非扩展名识别格式",
+    "各列按实际数据内容推断类型，歧义数据保留为文本而非猜测",
+    "桌面网格按需从磁盘读取列，命令行与网格共享同一读取路径，支持 ARM64 Linux"
+   ],
+   "use_cases": [
+    "在图形界面中滚动、筛选和查看超出 Excel 处理范围的大型 Parquet 或 CSV 文件",
+    "在终端中快速查询文件的行数、模式、列内容和时间过滤",
+    "读取 Excel 以分号、小数逗号或 Windows-1252 编码保存的区域性 CSV 文件"
+   ]
+  },
+  "sha": "326bb417632b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

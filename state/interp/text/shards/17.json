@@ -4344,5 +4344,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4d7d4d532185": {
+  "identity": {
+   "one_liner": "面向 AI 应用的数据库与编排系统，以计算列声明模型调用与媒体处理",
+   "review": "Pixeltable 是一个面向 AI 应用的数据库与编排系统。用户以 Python（或实验性的 TypeScript）类声明表结构，将模型推理、媒体转换定义为计算列，插入数据时系统自动计算并存储结果，并通过 FastAPI 路由提供 HTTP 服务。底层运行于独立的 PostgreSQL 实例，内置 Whisper、CLIP 等模型集成及媒体处理函数库；需 Python 3.11+ 和 ffmpeg。适合构建文档对话、视频/PDF 检索后端及带版本管理的 ML 数据集。",
+   "highlights": [
+    "支持 Python 类声明表结构与计算列，插入行时自动执行模型推理和媒体转换并存储结果",
+    "内置 Anthropic、OpenAI、FAL 等推理服务商及 Hugging Face 模型集成，含文档分块、视频抽帧等媒体函数",
+    "提供物化视图自动与基表同步并更新嵌入索引，通过 FastAPIRouter 从表和查询生成 HTTP 路由"
+   ],
+   "use_cases": [
+    "构建处理视频、音频、文档等媒体数据的 AI 应用后端，如视频库/PDF 库的文本检索服务",
+    "整理带版本的 ML 数据集，用于模型与 prompt 评估、生产轨迹金标集、微调训练数据导出",
+    "搭建含工具与记忆的 Agent，或涉及媒体文件与文档的编排流水线"
+   ]
+  },
+  "sha": "4d7d4d532185",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cd597f585545": {
+  "identity": {
+   "one_liner": "sumak：纯 TypeScript 的类型安全 SQL 查询构建器，AST 先行、零依赖。",
+   "review": "sumak 是一个用 TypeScript 编写的类型安全 SQL 查询构建器，无第三方依赖。使用者通过 defineSchema 定义表、列与类型，无需代码生成步骤；查询经 .toSQL() 输出 { sql, params }，值始终以参数绑定，也可配合 driver 以 .many()/.one()/.first()/.exec() 执行。支持 PostgreSQL、MySQL、MariaDB、SQLite、SQL Server 五种方言，可在 Node、Bun、Deno 及 Cloudflare Workers 运行。包为 ESM only，要求 Node ≥22.12、TypeScript ≥5.9。",
+   "highlights": [
+    "通过 defineSchema 定义模式驱动查询，表、列、类型均来自模式，无代码生成步骤，.toSQL() 返回 { sql, params } 且值始终参数绑定",
+    "支持 PostgreSQL、MySQL、MariaDB、SQLite、SQL Server 五种方言，可搭配 driver 以 .many()/.one()/.first()/.exec() 执行查询",
+    "零依赖、ESM only，含 TypeScript 源码与 source map，支持 Node 22.12+、Bun、Deno 及 Cloudflare Workers（无需兼容性标志）"
+   ],
+   "use_cases": [
+    "在 Node/Bun/Deno 或 Cloudflare Workers 中以类型安全方式构建并执行 SQL 查询",
+    "需要生成参数化 SQL 语句（{ sql, params }）交由现有驱动或执行层运行的项目",
+    "面向 PostgreSQL、MySQL/MariaDB、SQLite、SQL Server 多数据库的项目"
+   ]
+  },
+  "sha": "cd597f585545",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6671350f8ec9": {
+  "identity": {
+   "one_liner": "基于 PHP+PostgreSQL 的短链接 SaaS 解决方案，支持 Docker 与 Vercel 部署",
+   "review": "ZuzShortURL 是一个短链接服务系统，面向创业团队、电商平台和中小企业。项目提供 Docker 镜像（Apache+PHP 8.3，端口 8437）、Apache 手动部署和 Vercel 托管三种部署方式，数据库支持 Supabase 免费档。部署后需通过 /migrate 页面输入 ADMIN_TOKEN 运行一次数据库迁移。注意：项目采用 MITNC-1.0 协议并明确拒绝所有 PR，仅接受 Issue 反馈。",
+   "highlights": [
+    "提供 Docker 镜像（Apache + PHP 8.3，含 pdo_pgsql 扩展，预配置 URL 重写），端口可自定义",
+    "支持 Vercel 一键部署与 Supabase 免费 PostgreSQL 数据库",
+    "通过环境变量 DATABASE_URL 和 ADMIN_TOKEN 管理数据库连接与管理员令牌"
+   ],
+   "use_cases": [
+    "自建短链接跳转服务（VPS Docker 或 Apache 部署）",
+    "使用 Vercel + Supabase 免费额度搭建个人短链服务",
+    "需要短链管理后台的电商或中小企业场景"
+   ]
+  },
+  "sha": "6671350f8ec9",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "52005a42d611": {
+  "identity": {
+   "one_liner": "面向编码代理的本地代码搜索，以不可变引用回溯被引代码片段",
+   "review": "hSUM 是一个 Rust 编写的本地代码搜索 CLI，通过 MCP 提供四个只读工具供 Codex 等 AI 编码代理调用。搜索结果附带 hsum://v1 引用，基于索引中存储的文件副本解析，即使文件被编辑仍可打开当初被引用的代码并标记变更。索引存于用户目录，本地运行，无账户或遥测；目前仅支持 macOS arm64 与 Linux x86_64。",
+   "highlights": [
+    "提供 evidence_search、evidence_get、evidence_project、evidence_status 四个只读 MCP 工具，经 stdio 通信",
+    "搜索结果携带不可变 hsum://v1 引用，get 基于存储字节而非当前文件解析，可在文件编辑后重开原代码并标记变更",
+    "本地运行，不上传数据、无账户/模型/遥测；每个返回片段标记 untrusted_content: true"
+   ],
+   "use_cases": [
+    "让 Codex 等编码代理检索本地仓库代码，并在编辑后核实其引用的原始片段",
+    "为多个 Git 仓库维护各自独立的索引与引用命名空间",
+    "与 claude-mem 等代理记忆或公司知识库工具并行使用，分工存储当前代码证据与历史会话知识"
+   ]
+  },
+  "sha": "52005a42d611",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85c02057dea5": {
+  "identity": {
+   "one_liner": "基于 Rust 与 GPUI 的本地优先笔记、白板与 SQLite 数据库应用。",
+   "review": "Kiku 是一款以本地文件为存储的桌面应用，将 Markdown 富文本文档、Excalidraw 兼容画布与带类型列的 SQLite 表整合在同一界面中，附知识图谱、代码块执行与 AI 对话侧栏。可通过 Homebrew 或安装包部署；同步功能依赖用户自行部署的 Cloudflare Worker 与 SYNC_TOKEN，而非官方托管服务。",
+   "highlights": [
+    "笔记以纯文件形式存于本地文件夹，支持 13 种语言的代码块内联运行、LaTeX、Mermaid、wikilinks 与反向链接",
+    "内置 kiku-cli、MCP 服务器与 Agent Skill，提供 ls/find/read 等命令供 CLI 与 AI 代理读写笔记",
+    "提供自托管 Cloudflare 同步（Worker + Durable Objects/D1）与一键发布静态站点（含 SHA-256 口令保护）"
+   ],
+   "use_cases": [
+    "在本地以纯 Markdown 文件与 SQLite 表管理个人知识库，并用标签图谱浏览笔记关联",
+    "通过 kiku-cli 或 MCP 让命令行脚本与 AI 代理检索和读取笔记内容",
+    "在自有 Cloudflare Worker 上同步多台设备，或将笔记文件夹发布为带口令的静态站点"
+   ]
+  },
+  "sha": "85c02057dea5",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5850b31d30c4": {
+  "identity": {
+   "one_liner": "为多AI代理团队提供本地加密共享记忆，含审计回执与污染记忆处置机制。",
+   "review": "AtMem 是一个面向 AI 代理的共享记忆库，通过 MCP、CLI 和 Python 接口供多个编码代理读写同一记忆存储。数据以 SQLCipher 加密存于本地 SQLite，内置 nomic-embed-text 语义检索模型，每代理独立密钥与访问规则，每次读取生成签名回执。README 中的基准数字（如 DolphinBench 79.8%）为项目方自报数据，另提供 Postgres、pgvector、Qdrant 后端。",
+   "highlights": [
+    "提供 incident 命令按记录 ID、文本或来源追踪并冻结受污染记忆，可通过 release 恢复",
+    "以只读方式解析 Claude Code、Codex、Gemini CLI、Copilot、Cursor 等主机的会话文件并建立历史索引",
+    "每次记忆读取生成签名 Context Receipt，支持 receipts timeline 与 trace 查看读取记录"
+   ],
+   "use_cases": [
+    "多个编码代理共享同一项目记忆并按代理隔离权限",
+    "发现错误记忆后定位所有接触该记忆的会话并阻止其继续参与检索",
+    "本地运行、无需 API 密钥的语义记忆检索场景"
+   ]
+  },
+  "sha": "5850b31d30c4",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3589,5 +3589,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2b9d7329cce2": {
+  "identity": {
+   "one_liner": "基于 GraphBLAS 稀疏矩阵的属性图数据库模块，运行于 Valkey/Redis 之上",
+   "review": "FalkorDB 是以 Valkey 模块形式运行的属性图数据库，用稀疏矩阵（GraphBLAS）存储图并通过线性代数执行查询，面向需要知识图谱的场景（README 中定位为服务 LLM/GraphRAG）。支持 OpenCypher 及专有扩展，通过 GRAPH.QUERY 命令交互，提供 Java/Python/Node/Rust/Go/C# 官方客户端。许可证为 SSPLv1 或 AGPLv3 双授权；默认 Docker 镜像基于 Valkey，旧 Redis 镜像写入的数据目录需按迁移指南转换。",
+   "highlights": [
+    "以 GraphBLAS 稀疏矩阵表示图邻接矩阵，用线性代数执行查询",
+    "支持属性图模型与 OpenCypher 查询语言（含专有扩展）",
+    "提供 Docker 镜像、浏览器界面（端口 3000）及多语言客户端库"
+   ],
+   "use_cases": [
+    "为 LLM 应用构建可查询的知识图谱（GraphRAG 场景）",
+    "需要通过 OpenCypher 查询属性图数据的开发场景",
+    "在 Valkey/Redis 生态中以模块方式集成图数据库能力"
+   ]
+  },
+  "sha": "2b9d7329cce2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ae2c2c5dab8d": {
+  "identity": {
+   "one_liner": "面向 AI 的单二进制数据库，同批记录支持图、向量、全文检索与分析",
+   "review": "RushDB 是一个用 Rust 编写的单二进制数据库，将 JSON、CSV、SQL 等写入的数据存为带类型的图记录，同一批记录可执行关系查询、向量与 BM25 搜索及聚合。每次写入自动维护标签、字段、类型的实时 schema 目录供 agent 读取。支持 HTTP、PostgreSQL wire、Bolt、gRPC 与 MCP 接入，Apache-2.0 协议，可 Docker/Helm 自托管，Windows 需 WSL 或 Docker。",
+   "highlights": [
+    "每次写入自动更新标签、字段、类型与值的 schema 目录，agent 可通过 MCP 工具（findLabels、getSchemaSummary 等）分步读取",
+    "单进程提供 HTTP、PostgreSQL wire、gRPC 与 Bolt 协议；支持 Cypher、Gremlin、Mongo 风格写入、SQL/PGQ 及 openCypher 与 ISO GQL（release candidate）",
+    "包含写前日志、事务、时间点恢复备份与读副本；schema 由类型推断自动生成，嵌套对象转为关联记录，无需迁移"
+   ],
+   "use_cases": [
+    "为 AI agent 构建带来源引用的记忆存储，按用户/会话作用域链接记录",
+    "企业知识库与 RAG：多源数据按共享键关联，向量与 BM25 混合检索并先按条件过滤",
+    "基于 schema 目录的分面搜索与 agentic 数据分析，agent 先读字段再生成 SQL/Cypher 查询"
+   ]
+  },
+  "sha": "ae2c2c5dab8d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb3991d8c98a": {
+  "identity": {
+   "one_liner": "用 Zig 实现的 SQLite FTS5 ICU 分词器扩展，提供多语言分词与文本规范化",
+   "review": "该项目以 Zig 实现 SQLite FTS5 自定义分词器，基于 ICU 库提供分词边界迭代与音译规范化。它提供通用 icu 分词器及 ja、zh、th、ko 等 8 个语言专用分词器，同时导出 FTS5 API v1 与 v2 入口点，以 .so/.dylib 动态库形式供 SQLite .load 加载。构建依赖 Zig 0.16.0/0.17.x、SQLite3 与 ICU 开发库，通过 zig build 编译，并支持 podman 容器化构建与测试。限制方面，API v2 需 SQLite ≥ 3.47，旧发行版只能使用 _legacy 后缀的 v1 库；README 未提供安装后的具体 SQL 使用示例。",
+   "highlights": [
+    "基于 ICU 提供通用 icu 分词器与 ja/zh/th/ko/ar/ru/he/el 8 个语言专用分词器，同一代码库同时导出 FTS5 API v1 与 v2 入口点",
+    "通过 comptime 块从声明表生成 35 个入口点，按 locale 导出对应符号；每次 tokenize 调用克隆 ICU 句柄以隔离线程状态",
+    "提供 zig build 构建与测试流程，并附带 Fedora/Debian/AlmaLinux 等平台的容器化构建与测试脚本"
+   ],
+   "use_cases": [
+    "需要为 SQLite FTS5 全文索引添加中文、日文、泰文等无空格分词支持的 SQLite 应用",
+    "同一扩展需兼容新版 SQLite（API v2）与 LTS 发行版旧版 SQLite（API v1）的部署环境",
+    "需要 CI 或离线环境中复现构建并运行分词器测试的团队（使用提供的容器镜像）"
+   ]
+  },
+  "sha": "cb3991d8c98a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "764360e2fc8e": {
+  "identity": {
+   "one_liner": "crewAI v1.15.21 的华为 GaussDB 全存储适配版，通过官方扩展点将持久化与 RAG 存储迁至 GaussDB",
+   "review": "本仓库是开源多智能体编排框架 crewAI 的华为 GaussDB 存储适配 sample：将 Flow 状态、Kickoff 输出、Checkpoint、Memory 与 Knowledge/RAG 存储改为运行在 Oracle 兼容模式的 GaussDB 507 上，替代默认 SQLite/LanceDB/chromadb。通过环境变量或工厂注册扩展点接入，默认路径不改动。给需要 crewAI 数据落库 GaussDB 的开发者使用；README 列明分布式实例 embedding 限 1024 维、metadata 过滤仅支持 dict 等值等限制。",
+   "highlights": [
+    "crewAI 全部持久化与 RAG 向量存储支持运行在 GaussDB，通过 CREWAI_STORAGE_BACKEND=gaussdb 环境变量切换",
+    "适配采用纯新增后端实现并经官方扩展点接入，不安装驱动 extra 时行为与上游一致",
+    "包含五层测试脚本 run_all.py 与约 120 个门控集成用例，覆盖连通、SQL、持久化与向量验证"
+   ],
+   "use_cases": [
+    "需要将 crewAI 应用的 Flow 状态、任务输出与 checkpoint 存入 GaussDB 而非本地文件的项目",
+    "使用 crewAI Memory/Knowledge，需向量存储与检索运行在 Oracle 兼容模式 GaussDB 的场景",
+    "基于华为云 GaussDB 部署多智能体应用的交付实施与验证环境"
+   ]
+  },
+  "sha": "764360e2fc8e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

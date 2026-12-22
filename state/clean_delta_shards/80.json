@@ -51756,5 +51756,808 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "255f082dfc41+2": {
+  "fn": "eKuG/NightsWatchDB",
+  "clean_ver": "2",
+  "raw_lines": 26,
+  "ops": [
+   [
+    "equal",
+    0,
+    26,
+    0,
+    26
+   ],
+   [
+    "replace",
+    26,
+    27,
+    26,
+    27,
+    [
+     "> through SQL). See docs/CHECKPOINTS.md for what works today."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    39,
+    27,
+    39
+   ],
+   [
+    "replace",
+    39,
+    41,
+    39,
+    41,
+    [
+     " segments, with a small trace index and a one-row-per-trace summary. Opening a",
+     " trace is one lookup and one contiguous read."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    41,
+    42
+   ],
+   [
+    "replace",
+    42,
+    44,
+    42,
+    44,
+    [
+     " rows and split into pieces; spans hold references. Listing and aggregating",
+     " never touch the text."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    44,
+    45
+   ],
+   [
+    "replace",
+    45,
+    46,
+    45,
+    46,
+    [
+     " index is small and a phrase is checked once however many spans repeat it."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    46,
+    47
+   ],
+   [
+    "replace",
+    47,
+    48,
+    47,
+    48,
+    [
+     "- **Renamed names found by each other.** A table of the semantic-convention renames is read at query time, so `http.method` and `http.request.method`, or a metric stored under its old name, answer a request that uses the other. Stored data is not rewritten. Details and limits: docs/CHECKPOINTS.md, checkpoint 12."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    48,
+    49
+   ],
+   [
+    "replace",
+    49,
+    50,
+    49,
+    50,
+    [
+     " protocol, with the stored data as six tables."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    50,
+    51
+   ],
+   [
+    "replace",
+    51,
+    52,
+    51,
+    52,
+    [
+     " database to operate."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    61,
+    52,
+    61
+   ],
+   [
+    "replace",
+    61,
+    62,
+    61,
+    62,
+    [
+     "||NightsWatchDB design|ClickHouse baseline|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    62,
+    63
+   ],
+   [
+    "replace",
+    63,
+    70,
+    63,
+    70,
+    [
+     "|8 GB of agent-trace text, stored|62 MB text + 4 MB span tables|496 MB|",
+     "|... with a text index|+ 24 MB|+ 119 MB index and a second copy of the text|",
+     "|Open a trace (10M spans), median|0.6 ms|11.5 ms|",
+     "|List newest 50 traces for a service|7.0 ms|4.9 ms|",
+     "|List with a trace-level filter|8.8 ms|773 ms|",
+     "|Aggregate tokens by model|86 ms|272 ms|",
+     "|Word search, median|0.004 to 0.5 ms|1.2 to 3.0 ms with its text index|"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    79,
+    70,
+    79
+   ],
+   [
+    "replace",
+    79,
+    80,
+    79,
+    80,
+    [
+     "caveats are in docs/benchmarks."
+    ]
+   ],
+   [
+    "equal",
+    80,
+    83,
+    80,
+    83
+   ],
+   [
+    "replace",
+    83,
+    84,
+    83,
+    84,
+    [
+     "|Path|What it is|"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    85,
+    84,
+    85
+   ],
+   [
+    "replace",
+    85,
+    93,
+    85,
+    93,
+    [
+     "|`crates/`|The database: storage crates, the engine, OTLP decoding, SQL, the server|",
+     "|`scripts/`|Test, end-to-end and benchmark scripts|",
+     "|`bench/tracegen`|Deterministic generator of agent-shaped OTLP traces, and of logs and metrics beside them; a topology profile with a truth file of what it sent|",
+     "|`bench/corpusprep`|Fetches public agent-trajectory datasets used as text|",
+     "|`experiments/`|The experiments that tested the design, with their specs and raw results|",
+     "|`docs/DESIGN.md`|The design and the reasoning behind each choice|",
+     "|`docs/CHECKPOINTS.md`|The build plan and current state|",
+     "|`docs/benchmarks/`|Measured results|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    97,
+    93,
+    97
+   ],
+   [
+    "replace",
+    97,
+    98,
+    97,
+    98,
+    [
+     "and every number: docs/benchmarks. The 10M-span"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    101,
+    98,
+    101
+   ],
+   [
+    "replace",
+    101,
+    102,
+    101,
+    102,
+    [
+     "||NightsWatchDB server|ClickHouse baseline (earlier run)|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    102,
+    103
+   ],
+   [
+    "replace",
+    103,
+    119,
+    103,
+    119,
+    [
+     "|8 GB of agent-trace text, stored with a text index|88 MB|496 MB + 119 MB index|",
+     "|... newest 50 traces with an error and one model, median|0.9 ms|586 ms|",
+     "|... token totals of chat spans by model, median|2.3 ms|420 ms|",
+     "|... search for a word, newest 20 spans, median|0.3 ms|not measured on this run|",
+     "|... search for a phrase, median|1.7 ms|not measured on this run|",
+     "|10M spans without text, stored|431 MB|469 MB|",
+     "|... open a trace, median|0.6 to 0.7 ms (two runs; the checkpoint 9 code gave the same on that day, 0.5 earlier)|11.5 ms|",
+     "|... newest 50 traces of one service, median|0.8 ms|4.9 ms|",
+     "|... newest 50 traces with an error and one model, median|0.8 ms|773 ms|",
+     "|... token totals of chat spans by model, median|154 to 155 ms (two runs)|272 ms|",
+     "|... write 60,000 scores over HTTP|35,700 a second (the checkpoint 9 code gave 35,700 to 36,100 on that day, 38,900 earlier), 29 bytes each on disk|not measured|",
+     "|... newest 50 traces that have a score (one in ten does), median|1.5 ms|not measured|",
+     "|... newest 50 traces with a rare score value (one in ten thousand), median|230 to 237 ms (two runs)|not measured|",
+     "|... SQL, spans and mean length by service over all 10M spans, median|99 ms|not measured|",
+     "|... SQL, the spans of one trace by `trace_id`, median|1.9 ms|not measured|",
+     "|... SQL, the newest 50 traces from `traces` ordered by time, median|161 ms (0.7 ms over HTTP)|not measured|"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    133,
+    119,
+    133
+   ],
+   [
+    "replace",
+    133,
+    135,
+    133,
+    135,
+    [
+     "Results: ClickHouse and",
+     "Iceberg. The logs are synthetic"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    137,
+    135,
+    137
+   ],
+   [
+    "replace",
+    137,
+    138,
+    137,
+    138,
+    [
+     "||NightsWatchDB server|ClickHouse|Iceberg + DuckDB|"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    139,
+    138,
+    139
+   ],
+   [
+    "replace",
+    139,
+    150,
+    139,
+    150,
+    [
+     "|Load 5.06 million logs, records a second (the spans share the time)|173,000|218,000, with the Collector in the path|bulk-loaded by a script, not an ingest rate|",
+     "|... peak memory during the load|889 MiB|2,214 MiB|not comparable (the script used 7,763 MiB)|",
+     "|... stored, bytes a record|33.5 (4.12 times smaller than the requests)|20.63 (11.8 data, 8.8 indexes)|17.47 (no index)|",
+     "|... the same requests compressed with zstd level 3 as one stream|22.9 bytes a record (the server's store is 1.46 times larger)|same|same|",
+     "|... newest 100 logs, median|0.45 ms|2.38 ms|5.58 ms|",
+     "|... newest 100 logs of one service, median|0.45 ms|2.77 ms|5.61 ms|",
+     "|... newest 100 errors, median|1.6 ms|4.75 ms|13.5 ms|",
+     "|... the logs of one trace, median|4.0 ms|4.65 ms|35.5 ms|",
+     "|... search for a word, newest 100, median|9.7 ms|18.4 ms with its text index, 13.1 ms with a plain `ILIKE`|374 ms|",
+     "|... search for a phrase, median|9.7 ms|20.3 ms|375 ms|",
+     "|... tenth page of 100, median|1.2 ms|5.04 ms|17.2 ms|"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    175,
+    150,
+    175
+   ],
+   [
+    "replace",
+    175,
+    177,
+    175,
+    177,
+    [
+     "separate data set. Results: ClickHouse;",
+     "the six queries: METRICS_QUERIES.md. The"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    180,
+    177,
+    180
+   ],
+   [
+    "replace",
+    180,
+    181,
+    180,
+    181,
+    [
+     "||NightsWatchDB server|ClickHouse|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    181,
+    182
+   ],
+   [
+    "replace",
+    182,
+    191,
+    182,
+    191,
+    [
+     "|Stored, bytes a point|2.86|7.73 (gauge 8.06, sum 7.50, histogram 45.31)|",
+     "|... the same requests compressed with zstd level 3 as one stream|6.96 bytes a point|same|",
+     "|Load 14.4 million points, points a second|136,000 (the spans share the time)|246,000, with the Collector in the path|",
+     "|... list the streams, median|0.16 ms|2,400 ms|",
+     "|... list the series of one stream, median|2.3 ms|7.5 ms|",
+     "|... last value over one hour at 60 s, median|6.5 ms|21 ms|",
+     "|... rate by host over one hour at 60 s, median|6.0 ms|23 ms|",
+     "|... 0.99 quantile by model over one hour at 60 s, median|1.3 ms|8.6 ms|",
+     "|... exemplars of 5 minutes, median|0.59 ms|3.5 ms|"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    197,
+    191,
+    197
+   ],
+   [
+    "replace",
+    197,
+    198,
+    197,
+    198,
+    [
+     "records without a span id are refused (results)."
+    ]
+   ],
+   [
+    "equal",
+    198,
+    250,
+    198,
+    250
+   ],
+   [
+    "replace",
+    250,
+    265,
+    250,
+    251,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    265,
+    286,
+    251,
+    272
+   ],
+   [
+    "replace",
+    286,
+    288,
+    272,
+    274,
+    [
+     " seconds or 256 MiB by default) is only on the node's disk. Losing the disk",
+     " loses it."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    289,
+    274,
+    275
+   ],
+   [
+    "replace",
+    289,
+    291,
+    275,
+    277,
+    [
+     " owns is refused unless `--take-over` is given; the older process then stops at",
+     " its next commit. A replaced node needs `--discard-local-log`."
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    277,
+    278
+   ],
+   [
+    "replace",
+    292,
+    293,
+    278,
+    279,
+    [
+     " and have not been run; real Azure has not been run either."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    294,
+    279,
+    280
+   ],
+   [
+    "replace",
+    294,
+    296,
+    280,
+    282,
+    [
+     " with such a part is no longer merged. A start from an empty disk makes 10",
+     " requests for each span part."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    298,
+    282,
+    284
+   ],
+   [
+    "replace",
+    298,
+    300,
+    284,
+    286,
+    [
+     "docs/CHECKPOINTS.md, checkpoint 13, and the flags in the",
+     "server README."
+    ]
+   ],
+   [
+    "equal",
+    300,
+    312,
+    286,
+    298
+   ],
+   [
+    "replace",
+    312,
+    316,
+    298,
+    299,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    316,
+    324,
+    299,
+    307
+   ],
+   [
+    "replace",
+    324,
+    325,
+    307,
+    308,
+    [
+     "docs/benchmarks. In that measurement, on text-heavy"
+    ]
+   ],
+   [
+    "equal",
+    325,
+    333,
+    308,
+    316
+   ],
+   [
+    "replace",
+    333,
+    334,
+    316,
+    317,
+    [
+     "docs/CHECKPOINTS.md, checkpoint 11."
+    ]
+   ],
+   [
+    "equal",
+    334,
+    341,
+    317,
+    324
+   ],
+   [
+    "replace",
+    341,
+    342,
+    324,
+    325,
+    [
+     "the server README."
+    ]
+   ],
+   [
+    "equal",
+    342,
+    363,
+    325,
+    346
+   ],
+   [
+    "replace",
+    363,
+    368,
+    346,
+    347,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    368,
+    376,
+    347,
+    355
+   ],
+   [
+    "replace",
+    376,
+    379,
+    355,
+    358,
+    [
+     " (`--graph-max-spans`), and then `covered_from_ns` says where the covered range",
+     " starts. One graph query runs at a time; a second gets a 503. A query stops",
+     " after 30 s."
+    ]
+   ],
+   [
+    "equal",
+    379,
+    381,
+    358,
+    360
+   ],
+   [
+    "replace",
+    381,
+    383,
+    360,
+    362,
+    [
+     " entities and edges. Span links are not read, so a call through a queue is two",
+     " edges that meet at the destination."
+    ]
+   ],
+   [
+    "equal",
+    383,
+    384,
+    362,
+    363
+   ],
+   [
+    "replace",
+    384,
+    386,
+    363,
+    365,
+    [
+     " ran against the load generator and hand-made traces, not against traces from",
+     " real instrumentation libraries."
+    ]
+   ],
+   [
+    "equal",
+    386,
+    388,
+    365,
+    367
+   ],
+   [
+    "replace",
+    388,
+    390,
+    367,
+    369,
+    [
+     "server README; the rules are in",
+     "docs/CHECKPOINTS.md, checkpoint 14."
+    ]
+   ],
+   [
+    "equal",
+    390,
+    402,
+    369,
+    381
+   ],
+   [
+    "replace",
+    402,
+    403,
+    381,
+    382,
+    [
+     "|Table|One row for|"
+    ]
+   ],
+   [
+    "equal",
+    403,
+    404,
+    382,
+    383
+   ],
+   [
+    "replace",
+    404,
+    410,
+    383,
+    389,
+    [
+     "|`spans`|a span (a span sent twice is one row)|",
+     "|`traces`|a trace: its summary, as the trace list shows it|",
+     "|`logs`|a log record|",
+     "|`metric_series`|a metric series: name, kind, unit, resource, attributes|",
+     "|`metric_points`|a metric point, joined to its series on `series_id`|",
+     "|`annotations`|an annotation (a score, a label or a comment on a trace or span)|"
+    ]
+   ],
+   [
+    "equal",
+    410,
+    415,
+    389,
+    394
+   ],
+   [
+    "replace",
+    415,
+    424,
+    394,
+    395,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    424,
+    436,
+    395,
+    407
+   ],
+   [
+    "replace",
+    436,
+    437,
+    407,
+    408,
+    [
+     "the SQL README."
+    ]
+   ],
+   [
+    "equal",
+    437,
+    441,
+    408,
+    412
+   ],
+   [
+    "replace",
+    441,
+    442,
+    412,
+    413,
+    [
+     "deployment. See scripts:"
+    ]
+   ],
+   [
+    "equal",
+    442,
+    451,
+    413,
+    422
+   ],
+   [
+    "replace",
+    451,
+    457,
+    422,
+    423,
+    [
+     "Apache License 2.0. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

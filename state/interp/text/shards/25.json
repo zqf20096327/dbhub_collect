@@ -4402,5 +4402,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "34d4aaca7ab0": {
+  "identity": {
+   "one_liner": "本地 MCP 服务器，将代码、文档与基础设施构建为持久知识图谱",
+   "review": "codebase-memory-mcp 是一个以 MCP 服务器为核心的本地代码智能工具，把源码、文档、配置和基础设施（Docker、Kubernetes、Terraform 等）索引进持久知识图谱，供开发者及 Claude Code、Cursor 等编码代理查询。C 后端提供 17 个 MCP 工具，索引与查询无需托管服务或 API 密钥；附带处于开放测试阶段（v0.0.1）的可视化组件 CBM Lens。",
+   "highlights": [
+    "提供 17 个 MCP 工具，解析多语言与文件格式，支持 Hybrid LSP 类型解析",
+    "支持 48 种客户端集成安装，索引和图查询在本地运行，无需托管服务或 API 密钥",
+    "可追踪 Docker、Kubernetes、Helm、Terraform、Ansible、CI 配置等基础设施关系"
+   ],
+   "use_cases": [
+    "让编码代理通过 MCP 获取符号、调用关系等结构性上下文",
+    "追踪跨服务的调用链或部署配置到源码的对应关系",
+    "在修改前查看受影响的符号、快照差异并选取相关测试"
+   ]
+  },
+  "sha": "34d4aaca7ab0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ceaf571c1a0f": {
+  "identity": {
+   "one_liner": "单 Go 二进制的自托管后端，集数据库、云函数、存储与 AI 助手于一体",
+   "review": "SimpleBase 是一个用 Go 编写的自托管后端服务，将 SQL（DuckDB/SQLite）、JSON 集合、KV 存储、对象存储、进程内 Go 云函数、定时任务与 LLM 网关打包进单个二进制，前端控制台经 go:embed 一并打入。本地默认本地盘，生产可切 S3 做持久层。面向需要自建 SaaS 后端的开发者，通过 simplebase.json 声明式配置实现本地开发、云端幂等重放。核心限制为单写实例（副本数为 1），多实例需显式开启写租约。",
+   "highlights": [
+    "每项目一个单文件库（DuckDB 或 SQLite），SQL 表、集合文档、KV 三种模型共用同库，S3 模式以不可变快照加 manifest 同步",
+    "内置自研 gofunction 解释器运行 Go 云函数，支持版本、试跑、激活分离，并可通过 HTTP 路径直接调用",
+    "提供 OpenAI 兼容的 chat/completions、responses、models 端点，云助手经 CLI 技能操作项目资源，破坏性命令需确认"
+   ],
+   "use_cases": [
+    "自托管 SaaS 后端：用单二进制同时获得数据库、KV、对象存储与云函数，无需外部 Postgres/Redis/S3 起步",
+    "本地开发到云端部署：经 simplebase.json 与 sbdev.py plan/apply 流程，将本地跑通的配置幂等重放到远端",
+    "通过云助手以自然语言或 AI 代理建表、编写云函数、安排定时任务"
+   ]
+  },
+  "sha": "ceaf571c1a0f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d80fb35f93e3": {
+  "identity": {
+   "one_liner": "单二进制自托管日志与指标服务器，数据存于 SQLite，可用 SQL 查询。",
+   "review": "pooml（Poor Man's Logger）是一个面向独立开发者和小团队的自托管单二进制可观测性服务，将日志与指标存入 SQLite。日志支持 FluentBit HTTP 接入与逐行格式自动检测（JSON/CLF/纯文本），指标仅存储 counters 和 gauges 两种类型，histogram/summary 被降为 _sum/_count 序列。通过环境变量配置，提供 Docker、二进制和源码构建（需 Go 1.27+ 与 CGO，构建须带 sqlite_fts5 标签）三种安装方式。",
+   "highlights": [
+    "日志支持 FluentBit HTTP 接入、逐行格式自动检测（JSON/CLF/纯文本）、SQLite FTS5 全文搜索、live tail 与 SQL 查询",
+    "指标支持 OTLP/HTTP 推送与 Prometheus 抓取两种方式，仅存储 counters 与 gauges 两种类型",
+    "提供仪表盘、War Room 时间线、基于 SQL 的告警规则（Pushover/Campfire/webhook）、S3 定时备份与 MCP 只读查询接口"
+   ],
+   "use_cases": [
+    "在 VPS 或小型云实例上为个人项目收集和查询日志与指标",
+    "通过 SQL 编写针对日志或指标的告警规则并推送到手机",
+    "通过 @pooml/mcp 让 MCP 客户端以只读 SQL 方式查询日志与指标数据"
+   ]
+  },
+  "sha": "d80fb35f93e3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83159f6c004e": {
+  "identity": {
+   "one_liner": "自托管的个人 Agent 工作台，用 SQLite 台账跟踪任务并在到期时发起提问",
+   "review": "APA（Awesome Personal Agent）是一个开源、自托管的工作台，部署在 Claude Code、Codex CLI、Hermes 等命令行 Agent 之后，用 SQLite 台账记录项目、事项、讨论与决策，监视到期消息，按内核强制的权限卡限制每个 Agent 的行为，并把需要用户决定的事项汇入决策队列。以单个 Go 二进制运行，默认监听 127.0.0.1:7777，支持 macOS/Linux 的 amd64/arm64。",
+   "highlights": [
+    "提供 Web 控制台与 CLI，项目、事项、讨论、决策和偏好规则保存在一个 SQLite 台账中",
+    "每个 Agent 有一张权限卡，动作分为十个权限组，内核强制执行；新 Agent 默认仅开放前三个组",
+    "规则可运行在观察模式（Trial）下，先展示其将执行的动作再切换为生效"
+   ],
+   "use_cases": [
+    "多终端运行多个命令行 Agent，需要集中跟踪各会话的待办、追问与委派工作",
+    "希望到期事项、等待回复、重复性分拣工作在会话结束后仍被继续跟进",
+    "需要把 Agent 可执行的操作按权限组限定，并将决策集中为一个待答队列"
+   ]
+  },
+  "sha": "83159f6c004e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

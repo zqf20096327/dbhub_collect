@@ -47798,5 +47798,1446 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "6c77e16bb8c6+2": {
+  "fn": "joaopauloschuler/pas-sqlite3",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "equal",
+    0,
+    7,
+    0,
+    7
+   ],
+   [
+    "replace",
+    7,
+    8,
+    7,
+    8,
+    [
+     "> The porting phases table lists the remaining work."
+    ]
+   ],
+   [
+    "equal",
+    8,
+    15,
+    8,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "> stdout, stderr, exit code and database bytes after the header mask."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    21,
+    16,
+    21
+   ],
+   [
+    "delete",
+    21,
+    23,
+    21,
+    21
+   ],
+   [
+    "equal",
+    23,
+    25,
+    21,
+    23
+   ],
+   [
+    "replace",
+    25,
+    26,
+    23,
+    24,
+    [
+     "A behavioural and on-disk-parity port of SQLite. The Pascal build must:"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    32,
+    24,
+    30
+   ],
+   [
+    "replace",
+    32,
+    33,
+    30,
+    31,
+    [
+     "`sqlite3dyn` / `sqlite3conn` for that). The goal is a pure-Pascal"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    35,
+    31,
+    33
+   ],
+   [
+    "delete",
+    35,
+    37,
+    33,
+    33
+   ],
+   [
+    "equal",
+    37,
+    45,
+    33,
+    41
+   ],
+   [
+    "replace",
+    45,
+    46,
+    41,
+    42,
+    [
+     " later; **not** the amalgamation)"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    52,
+    42,
+    48
+   ],
+   [
+    "delete",
+    52,
+    54,
+    48,
+    48
+   ],
+   [
+    "equal",
+    54,
+    97,
+    48,
+    91
+   ],
+   [
+    "replace",
+    97,
+    98,
+    91,
+    92,
+    [
+     "`STATUS.txt` count as regressions. The driver"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    92,
+    93
+   ],
+   [
+    "delete",
+    99,
+    101,
+    93,
+    93
+   ],
+   [
+    "equal",
+    101,
+    106,
+    93,
+    98
+   ],
+   [
+    "replace",
+    106,
+    157,
+    98,
+    149,
+    [
+     "├── src/",
+     "│ ├── passqlite3.inc # compiler directives (included first in every unit)",
+     "│ ├── passqlite3types.pas # primitive types, result codes, open flags, limits",
+     "│ ├── passqlite3internal.pas # shared constants from sqliteInt.h",
+     "│ ├── passqlite3util.pas # hash, varint, printf glue, mprintf, UTF helpers",
+     "│ ├── passqlite3printf.pas # sqlite3_snprintf / %!.*g / sqlite3RenderNumF",
+     "│ ├── passqlite3os.pas # VFS, POSIX file locks, mutexes",
+     "│ ├── passqlite3pcache.pas # page cache",
+     "│ ├── passqlite3pager.pas # pager + journal",
+     "│ ├── passqlite3wal.pas # write-ahead log",
+     "│ ├── passqlite3btree.pas # B-tree",
+     "│ ├── passqlite3vdbe.pas # VDBE bytecode interpreter",
+     "│ ├── passqlite3codegen.pas # SQL → VDBE code generators (build/select/expr/where/...)",
+     "│ ├── passqlite3parser.pas # tokenizer + Lemon grammar",
+     "│ ├── passqlite3main.pas # public sqlite3_* API surface",
+     "│ ├── passqlite3backup.pas # online backup API",
+     "│ ├── passqlite3vtab.pas # virtual-table interface",
+     "│ ├── passqlite3json.pas # JSON1 extension",
+     "│ ├── passqlite3jsoneach.pas # json_each / json_tree table-valued fns",
+     "│ ├── passqlite3carray.pas # carray() table-valued function",
+     "│ ├── passqlite3dbpage.pas # sqlite_dbpage virtual table",
+     "│ ├── passqlite3dbstat.pas # sqlite_dbstat virtual table",
+     "│ ├── csqlite3.pas # cdecl bindings to libsqlite3.so (tests only)",
+     "│ ├── passqlite3shell.pas # command-line shell",
+     "│ ├── bench/ # speedtest1 port and benchmark drivers",
+     "│ └── tests/",
+     "│ ├── build.sh # build and run native tests",
+     "│ ├── run_regression.sh # rerun compiled native tests",
+     "│ ├── build_tcl_lib.sh # build the Tcl bridge",
+     "│ ├── build_tcl_driver.sh # build the Tcl test driver",
+     "│ ├── TclTestDriver.pas # run upstream Tcl tests",
+     "│ ├── tcl/ # Tcl bridge, test harness and file selection",
+     "│ ├── TestFuzzDiff.pas # compare a single input against SQLite",
+     "│ ├── fuzz/ # seeds and AFL scripts",
+     "│ ├── vectors/ # canonical .db files and .sql scripts",
+     "│ ├── TestSmoke.pas # build-system health check",
+     "│ ├── TestExplainParity.pas # primary VDBE-bytecode parity gate",
+     "│ ├── TestParser.pas / TestSelectBasic.pas / TestDMLBasic.pas /",
+     "│ │ TestWhereBasic.pas / TestVdbeAgg.pas / TestSchemaBasic.pas /",
+     "│ │ TestVdbeRecord.pas / TestBtreeCompat.pas / TestPager*.pas /",
+     "│ │ TestPCache.pas / TestOSLayer.pas / TestPrepareBasic.pas / ...",
+     "│ │ per-layer differential tests",
+     "│ └── Diag*.pas # focused runtime-divergence probes",
+     "│ (DiagOps, DiagCast, DiagDate, DiagFunctions,",
+     "│ DiagMoreFunc, DiagFeatureProbe, ...)",
+     "├── bench/ # benchmark scripts and baselines",
+     "├── bin/ # compiled programs and libraries (git-ignored)",
+     "├── install_dependencies.sh",
+     "├── LICENSE # public domain (matching upstream SQLite)",
+     "├── README.md # this file",
+     "└── tasklist.md # detailed phase-by-phase task list"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    149,
+    150
+   ],
+   [
+    "delete",
+    158,
+    160,
+    150,
+    150
+   ],
+   [
+    "equal",
+    160,
+    197,
+    150,
+    187
+   ],
+   [
+    "replace",
+    197,
+    202,
+    187,
+    192,
+    [
+     "|Consumer|C reference|Selected compile options|",
+     "|---|---|---|",
+     "|Pascal differential tests using `csqlite3.pas`|`bin/libsqlite3.so`|`DEBUG`, `ENABLE_API_ARMOR`, `ENABLE_EXPLAIN_COMMENTS`, `ENABLE_MATH_FUNCTIONS`, `ENABLE_PERCENTILE`, `DEFAULT_PAGE_SIZE=4096`|",
+     "|Shell and specialized FTS tests|`../sqlite3/sqlite3`|Adds `DQS=0`, `STRICT_SUBTYPE`, `ENABLE_FTS3`, `ENABLE_FTS4`, `ENABLE_RTREE` and shell virtual tables|",
+     "|Upstream Tcl tests|`../sqlite3/testfixture`|`TEST`, `NO_SYNC`, `ENABLE_CARRAY`, `DEFAULT_PAGE_SIZE=1024`|"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    216,
+    192,
+    206
+   ],
+   [
+    "replace",
+    216,
+    226,
+    206,
+    216,
+    [
+     "|Setting|Pascal production build|Linked C library|",
+     "|---|---|---|",
+     "|Compiler and diagnostics|FPC, debug and API armor off by default|GCC, debug, API armor and EXPLAIN comments|",
+     "|WAL atomic intrinsics|0, plain loads and stores|1|",
+     "|Initial page-cache allocation|0 pages|20 pages|",
+     "|Hash allocation soft limit|0, uncapped|1024 bytes|",
+     "|Maximum mmap size|0|`0x7fff0000`|",
+     "|Direct overflow reads, shared cache, run-time extension loading|Unavailable|Available|",
+     "|Double-quoted string defaults|`DQS=0`|Both enabled|",
+     "|Additional Pascal features|Carray, dbpage, dbstat, FTS3/4, SQL normalization, sqlite_offset, UPDATE/DELETE LIMIT|Absent|"
+    ]
+   ],
+   [
+    "equal",
+    226,
+    232,
+    216,
+    222
+   ],
+   [
+    "delete",
+    232,
+    234,
+    222,
+    222
+   ],
+   [
+    "equal",
+    234,
+    245,
+    222,
+    233
+   ],
+   [
+    "delete",
+    245,
+    247,
+    233,
+    233
+   ],
+   [
+    "equal",
+    247,
+    251,
+    233,
+    237
+   ],
+   [
+    "replace",
+    251,
+    252,
+    237,
+    238,
+    [
+     "fail). All `Test*` binaries follow this convention, so the gate auto-discovers"
+    ]
+   ],
+   [
+    "equal",
+    252,
+    257,
+    238,
+    243
+   ],
+   [
+    "replace",
+    257,
+    258,
+    243,
+    244,
+    [
+     "the port matures. They are deliberately **not** part of the binary"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    274,
+    244,
+    260
+   ],
+   [
+    "replace",
+    274,
+    275,
+    260,
+    261,
+    [
+     "> with a partial log that looks clean. `run_regression.sh` is already"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    278,
+    261,
+    264
+   ],
+   [
+    "replace",
+    278,
+    279,
+    264,
+    265,
+    [
+     "one binary fails; an all-green run cleans them up. The script exits"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    286,
+    265,
+    272
+   ],
+   [
+    "replace",
+    286,
+    287,
+    272,
+    273,
+    [
+     "`TestSQLCorpus` extracts SQL scripts from"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    300,
+    273,
+    286
+   ],
+   [
+    "replace",
+    300,
+    301,
+    286,
+    287,
+    [
+     "See Phase 9.1 in `tasklist.md` for the workflow."
+    ]
+   ],
+   [
+    "equal",
+    301,
+    302,
+    287,
+    288
+   ],
+   [
+    "replace",
+    302,
+    306,
+    288,
+    292,
+    [
+     "- `src/tests/corpus/MANIFEST.txt` — tier-1 / tier-2 source-file inventory",
+     "- `src/tests/corpus/MASK.md` — masked db-header byte ranges + C cites",
+     "- `src/tests/SQLLiteralExtractor.pas` — the literal-extraction scanner",
+     "- `src/tests/CorpusOracle.pas` — Pascal-port + libsqlite3 oracle plumbing"
+    ]
+   ],
+   [
+    "equal",
+    306,
+    309,
+    292,
+    295
+   ],
+   [
+    "replace",
+    309,
+    310,
+    295,
+    296,
+    [
+     "gate. See the corpus status tags."
+    ]
+   ],
+   [
+    "equal",
+    310,
+    315,
+    296,
+    301
+   ],
+   [
+    "replace",
+    315,
+    316,
+    301,
+    302,
+    [
+     "SQLite ships a large `.test` corpus written in Tcl. Each test file drives"
+    ]
+   ],
+   [
+    "equal",
+    316,
+    317,
+    302,
+    303
+   ],
+   [
+    "replace",
+    317,
+    318,
+    303,
+    304,
+    [
+     "C in `tclsqlite.c`. Rather than rewrite those tests, this project makes the"
+    ]
+   ],
+   [
+    "equal",
+    318,
+    321,
+    304,
+    307
+   ],
+   [
+    "replace",
+    321,
+    322,
+    307,
+    308,
+    [
+     "Four layers cooperate (full design in `src/tests/tcl/PLAN.md`):"
+    ]
+   ],
+   [
+    "equal",
+    322,
+    327,
+    308,
+    313
+   ],
+   [
+    "replace",
+    327,
+    337,
+    313,
+    314,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    337,
+    342,
+    314,
+    319
+   ],
+   [
+    "replace",
+    342,
+    344,
+    319,
+    321,
+    [
+     " and the bridge `.so` is the *only* artefact that imports libtcl symbols.",
+     " This keeps the production engine build free of any Tcl dependency."
+    ]
+   ],
+   [
+    "equal",
+    344,
+    345,
+    321,
+    322
+   ],
+   [
+    "replace",
+    345,
+    349,
+    322,
+    326,
+    [
+     " supplying the procs every test assumes (`do_test`, `do_execsql_test`,",
+     " `execsql`, `ifcapable`, `integrity_check`, `finalize_testing`, …) plus the",
+     " `ifcapable` capability map described under *Compile-time feature parity*",
+     " above."
+    ]
+   ],
+   [
+    "equal",
+    349,
+    350,
+    326,
+    327
+   ],
+   [
+    "replace",
+    350,
+    352,
+    327,
+    329,
+    [
+     " `-dSQLITE_TEST`), **not** by `src/tests/build.sh`. Re-run it after any",
+     " engine edit, or the sweep silently tests a stale `.so`."
+    ]
+   ],
+   [
+    "equal",
+    352,
+    353,
+    329,
+    330
+   ],
+   [
+    "replace",
+    353,
+    357,
+    330,
+    334,
+    [
+     " is 1 on any `FAIL`. With `--gate strict`, only `FAIL` on a `pas-strict` row",
+     " is a regression. The driver and `src/tests/tcl/check_status_regression.sh`",
+     " warn about skipped strict files. `pas-soft` (tracked divergences) and",
+     " `pas-skip` (deferred files) are non-blocking. Both still run when selected."
+    ]
+   ],
+   [
+    "equal",
+    357,
+    377,
+    334,
+    354
+   ],
+   [
+    "replace",
+    377,
+    378,
+    354,
+    355,
+    [
+     "The watchdog defaults to 30 seconds per file. Longer timeouts"
+    ]
+   ],
+   [
+    "equal",
+    378,
+    384,
+    355,
+    361
+   ],
+   [
+    "replace",
+    384,
+    385,
+    361,
+    362,
+    [
+     "local `preupdate.test` port. The generator"
+    ]
+   ],
+   [
+    "equal",
+    385,
+    398,
+    362,
+    375
+   ],
+   [
+    "replace",
+    398,
+    417,
+    375,
+    376,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    417,
+    432,
+    376,
+    391
+   ],
+   [
+    "replace",
+    432,
+    433,
+    391,
+    392,
+    [
+     "The C runner uses the original scripts and"
+    ]
+   ],
+   [
+    "equal",
+    433,
+    482,
+    392,
+    441
+   ],
+   [
+    "replace",
+    482,
+    483,
+    441,
+    442,
+    [
+     " (e.g. `threadsafe`, `memdebug`)"
+    ]
+   ],
+   [
+    "equal",
+    483,
+    486,
+    442,
+    445
+   ],
+   [
+    "delete",
+    486,
+    488,
+    445,
+    445
+   ],
+   [
+    "equal",
+    488,
+    495,
+    445,
+    452
+   ],
+   [
+    "replace",
+    495,
+    496,
+    452,
+    453,
+    [
+     "`src/tests/DiagSampleProg.pas` for a fuller"
+    ]
+   ],
+   [
+    "equal",
+    496,
+    505,
+    453,
+    462
+   ],
+   [
+    "replace",
+    505,
+    550,
+    462,
+    463,
+    [
+     "…（45 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    550,
+    587,
+    463,
+    500
+   ],
+   [
+    "delete",
+    587,
+    589,
+    500,
+    500
+   ],
+   [
+    "equal",
+    589,
+    591,
+    500,
+    502
+   ],
+   [
+    "replace",
+    591,
+    592,
+    502,
+    503,
+    [
+     "|Phase|Contents|Status|"
+    ]
+   ],
+   [
+    "equal",
+    592,
+    593,
+    503,
+    504
+   ],
+   [
+    "replace",
+    593,
+    607,
+    504,
+    518,
+    [
+     "|0|Infrastructure (inc, types, csqlite3, build scripts)|✅ Done|",
+     "|1|OS abstraction (VFS, POSIX locks, mutexes)|✅ Done|",
+     "|2|Utilities (varint, hash, printf, random, UTF)|✅ Done|",
+     "|3|Page cache + Pager + WAL|✅ Done|",
+     "|4|B-tree|✅ Done|",
+     "|5|VDBE bytecode interpreter|✅ Done|",
+     "|6|Code generators (SQL → VDBE)|🚧 All 1,030 EXPLAIN checks pass. Feature gaps remain.|",
+     "|7|Parser (tokenizer + Lemon grammar)|✅ All listed tasks complete|",
+     "|8|Public API|🚧 Allocator size reporting and lookaside handling still differ from C.|",
+     "|9|Differential testing and fuzzing|🚧 The selected Tcl sweep had 41 skips. A full rerun is pending.|",
+     "|10|CLI (`passqlite3shell.pas`)|🚧 Dot-command parity and line editing need follow-up.|",
+     "|11|Benchmarks (Pascal `speedtest1` port)|✅ All listed tasks complete|",
+     "|12|Performance optimisation|🚧 Initial profiling is complete. Further VDBE optimisations remain.|",
+     "|13|Coverage-guided fuzzing (AFL)|🚧 Driver and scripts added. AFL verification and a 24-hour run are pending.|"
+    ]
+   ],
+   [
+    "equal",
+    607,
+    608,
+    518,
+    519
+   ],
+   [
+    "replace",
+    608,
+    611,
+    519,
+    520,
+    [
+     "See `tasklist.md` for individual tasks and known differences from SQLite."
+    ]
+   ],
+   [
+    "equal",
+    611,
+    618,
+    520,
+    527
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "1a5acba9f0fd+2": {
+  "fn": "ibrahimify/MyHR",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "**Repository status:** `master` preserves the original Project Lab checkpoint. The current desktop release is **v1.0.2** on the `thesis` branch. The v1.2.0 guides describe that release, not the older checkpoint code on `master`."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    11,
+    6,
+    9,
+    [
+     " Download the Windows release ",
+     " Open the product website ",
+     " Read the guides"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    9,
+    10
+   ],
+   [
+    "replace",
+    12,
+    13,
+    10,
+    11,
+    [
+     "MyHR desktop demonstration"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    16,
+    11,
+    14
+   ],
+   [
+    "replace",
+    16,
+    17,
+    14,
+    15,
+    [
+     "MyHR brings employee records, organizational structure, pay decisions, and audit history into one desktop workspace. If your team needs different approval rules, reports, or deployment, discuss a tailored implementation with Muhammad Ibrahim Shoeb."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    20,
+    15,
+    18
+   ],
+   [
+    "replace",
+    20,
+    26,
+    18,
+    24,
+    [
+     "|Branch|Purpose|",
+     "|---|---|",
+     "|`master`|Preserved Project Lab checkpoint and original demonstration|",
+     "|`thesis`|Desktop release source, packaging, tests, and current guides|",
+     "|`web`|Separate Next.js and FastAPI browser edition|",
+     "|`research`|Policy-aware anomaly detection research|"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    24,
+    25
+   ],
+   [
+    "replace",
+    27,
+    28,
+    25,
+    26,
+    [
+     "The public website is built from `feat/landing-page`. The browser edition has its own setup and data store. The desktop guides do not apply to its deployment."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    43,
+    26,
+    41
+   ],
+   [
+    "replace",
+    43,
+    47,
+    41,
+    45,
+    [
+     "|Role|Username|Password|",
+     "|---|---|---|",
+     "|Administrator|`admin`|`admin123`|",
+     "|HR officer|`hr_officer`|`hr123`|"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    66,
+    45,
+    64
+   ],
+   [
+    "replace",
+    66,
+    73,
+    64,
+    71,
+    [
+     "|Area|Source|Responsibility|",
+     "|---|---|---|",
+     "|Startup|`main.py`|Initialize SQLite and launch the Qt interface|",
+     "|Interface|`src/ui`|Screens, navigation, and user actions|",
+     "|Business rules and storage|`src/database`|SQLAlchemy models, sessions, and HR calculations|",
+     "|Language and preferences|`src/core`|Translation and application settings|",
+     "|Demo data|`scripts/seed_demo_company.py`|Reset and populate a synthetic company|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    76,
+    71,
+    74
+   ],
+   [
+    "replace",
+    76,
+    77,
+    74,
+    75,
+    [
+     "Guide edition **v1.2.0** covers desktop release **v1.0.2**. The files are mirrored on `master` for discovery. Follow the `thesis` branch when you need source code that matches the guides."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    75,
+    76
+   ],
+   [
+    "replace",
+    78,
+    82,
+    76,
+    80,
+    [
+     "|Guide|PDF|Word|Source|",
+     "|---|---|---|---|",
+     "|User Guide|Read|Download|Markdown|",
+     "|Developer Guide|Read|Download|Markdown|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    80,
+    81
+   ],
+   [
+    "replace",
+    83,
+    84,
+    81,
+    82,
+    [
+     "The guide index explains the version boundary. The build instructions describe how to regenerate the Word and PDF files."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    89,
+    82,
+    87
+   ],
+   [
+    "replace",
+    89,
+    90,
+    87,
+    88,
+    [
+     "The `master` checkpoint does not contain the later automated desktop test suite. For release validation, use the v1.0.2 source and tests together with the Developer Guide."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    95,
+    88,
+    93
+   ],
+   [
+    "replace",
+    95,
+    102,
+    93,
+    100,
+    [
+     "|Layer|Implementation|",
+     "|---|---|",
+     "|Desktop runtime|Python 3.12 and PySide6 6.11.0|",
+     "|Persistence|SQLite and SQLAlchemy 2.0.49|",
+     "|Spreadsheet import|CSV and openpyxl 3.1.5 for XLSX|",
+     "|Interface icons|qtawesome 1.4.2|",
+     "|Interface prototype|React, TypeScript, Vite, and Tailwind CSS in `MockUI`|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    100,
+    101
+   ],
+   [
+    "replace",
+    103,
+    104,
+    101,
+    102,
+    [
+     "The Python dependency versions are pinned in `requirements.txt`. The interface prototype has its own `package.json`."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    144,
+    102,
+    142
+   ],
+   [
+    "replace",
+    144,
+    150,
+    142,
+    148,
+    [
+     "|Capability|Administrator|HR officer|",
+     "|---|---|---|",
+     "|Dashboard and employee records|Yes|Yes|",
+     "|Hierarchy, promotions, commendations, and sanctions|Yes|Yes|",
+     "|Audit log and import|Yes|Yes|",
+     "|Settings, account management, employee CSV export, and backup|Yes|No|"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    155,
+    148,
+    153
+   ],
+   [
+    "replace",
+    155,
+    168,
+    153,
+    166,
+    [
+     "|Table|Stored data|",
+     "|---|---|",
+     "|`system_user`|Administrator and HR officer accounts|",
+     "|`org_unit`|Organizational units and parent relationships|",
+     "|`employee`|Personal and employment records|",
+     "|`title`|Levels, salary ranges, and increment configuration|",
+     "|`promotion_rule`|Configured level transitions and durations|",
+     "|`promotion_history`|Applied promotions|",
+     "|`commendation`|Awards, categories, and month reductions|",
+     "|`commendation_employee`|Award recipients|",
+     "|`sanction`|Delays and resolution state|",
+     "|`salary_increment_history`|Approved pay changes|",
+     "|`audit_log`|Operator and action details|"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    166,
+    167
+   ],
+   [
+    "replace",
+    169,
+    170,
+    167,
+    168,
+    [
+     "The schema is defined in `src/database/models.py`. Session setup, initialization, and progression calculations are in `src/database/connection.py`."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    173,
+    168,
+    171
+   ],
+   [
+    "replace",
+    173,
+    180,
+    171,
+    178,
+    [
+     "|Choice|Reason|",
+     "|---|---|",
+     "|Calculate promotion status when it is requested|Prevent a stored countdown from becoming stale|",
+     "|Approve salary increments in the interface|An offline desktop process has no background approval service|",
+     "|Keep employee records separate from system accounts|Only administrators and HR officers sign in|",
+     "|Deactivate accounts instead of removing their audit references|Preserve the relationship between historical actions and operators|",
+     "|Recreate selected pages when navigating|Refresh dashboard, employee, promotion, and audit views after changes|"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    183,
+    178,
+    181
+   ],
+   [
+    "replace",
+    183,
+    184,
+    181,
+    182,
+    [
+     "The `MockUI` directory contains the earlier browser-based interface reference. It is a prototype, not the hosted web edition. Use Node.js 20 and npm to run it:"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    195,
+    182,
+    193
+   ],
+   [
+    "replace",
+    195,
+    196,
+    193,
+    194,
+    [
+     "The browser edition is maintained on the `web` branch. Its welcome page and sign-in page are separate from this desktop checkpoint. The hosted preview uses synthetic data. Desktop demonstration credentials do not authenticate to the hosted service."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    194,
+    195
+   ],
+   [
+    "replace",
+    197,
+    198,
+    195,
+    196,
+    [
+     "For deployment and local setup, use the web branch README and its deployment guide."
+    ]
+   ],
+   [
+    "equal",
+    198,
+    210,
+    196,
+    208
+   ],
+   [
+    "replace",
+    210,
+    211,
+    208,
+    209,
+    [
+     "The presentation script is preserved with the checkpoint. The Project Lab work was developed by Muhammad Ibrahim Shoeb under the supervision of Dr. Husam Al-Maghoosi."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "c0a79235bcb8+2": {
+  "fn": "workdd/governed-ontology",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**English** | 한국어 | 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    12,
+    4,
+    10,
+    [
+     "test",
+     "License",
+     "Python",
+     "Apache AGE",
+     "Status",
+     "governed-ontology MCP server"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    27,
+    10,
+    25
+   ],
+   [
+    "replace",
+    27,
+    28,
+    25,
+    26,
+    [
+     "**Live demo**: the same query under different roles and dates. No database at hand? Run the demo with one Docker command."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    26,
+    27
+   ],
+   [
+    "replace",
+    29,
+    30,
+    27,
+    28,
+    [
+     " The same Cypher query returns different rows for sales_north, is denied for support, and returns January "
+    ]
+   ],
+   [
+    "equal",
+    30,
+    35,
+    28,
+    33
+   ],
+   [
+    "replace",
+    35,
+    46,
+    33,
+    44,
+    [
+     "|Goal|What to do|Details|",
+     "|---|---|---|",
+     "|PostgreSQL only|Nothing to choose. With the Apache AGE extension you query in Cypher, without it in read-only SQL|Without AGE|",
+     "|Neo4j|`store: neo4j` in the spec. Enterprise only|Neo4j Enterprise|",
+     "|Memgraph|`store: memgraph` in the spec. Enterprise only, label-level access, current graph only|Memgraph Enterprise|",
+     "|The source is MariaDB or MySQL|`pip install 'governed-ontology[mariadb]'` and `--source mysql://...`|MariaDB and MySQL sources|",
+     "|An old database with no declared foreign keys|`init --llm-naming` (Claude reads the naming), or `init --vector` with no LLM|Inferring relations, `--vector`|",
+     "|Questions about a past date|`as_of` for what was true then, `known_at` for what was loaded by then|Access and versions|",
+     "|Changes need approval|Run `init`, `propose`, `approve`, `apply` and `load` one at a time, with real reviewers|Step by step|",
+     "|A team or a service uses the graph|`mcp --http` with one token per person, or `api` for REST|Team server, REST API|",
+     "|Keep it running|Scheduled `load`, `status` and `audit`, a container image and a Helm chart|Commands, Deploy|"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    44,
+    45
+   ],
+   [
+    "replace",
+    47,
+    48,
+    45,
+    46,
+    [
+     "**Status: alpha.** Tested in CI on PostgreSQL 16 with AGE 1.6.0, and on PostgreSQL 17 without AGE. Superusers, table owners and roles in `vle_roles` see the whole graph, and readers can still see catalog metadata such as label names: threat model. Found a way around it? See SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    52,
+    46,
+    50
+   ],
+   [
+    "replace",
+    52,
+    54,
+    50,
+    52,
+    [
+     "On 70 public BIRD databases with their foreign keys removed, governed-ontology found 418 of 637 keys (66%) with 70 LLM calls, and Auto Ontology 303 (48%) with 2,770; its calls also write terms and descriptions.",
+     "**Full comparison, figures and where each is stronger** (on the site)"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    57,
+    52,
+    55
+   ],
+   [
+    "replace",
+    57,
+    65,
+    55,
+    63,
+    [
+     "|||",
+     "|---|---|",
+     "|Guide|Walkthrough, stores and sources, the ontology spec, relation inference, commands, dashboard, MCP, REST, deployment|",
+     "|Access control and versioning|Every Cypher path that plain RLS leaves open, how access is taken away, governance rules, architecture, limits|",
+     "|Demos|The shop on each store, and chunks that follow their document's access|",
+     "|Agent skills|`governed-ontology-build` and `governed-ontology-query` for Claude Code|",
+     "|Benchmark|How the BIRD comparison is run and scored|",
+     "|Design notes|In Korean|"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    75,
+    63,
+    73
+   ],
+   [
+    "delete",
+    75,
+    76,
+    73,
+    73
+   ],
+   [
+    "equal",
+    76,
+    77,
+    73,
+    74
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

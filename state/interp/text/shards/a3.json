@@ -3618,5 +3618,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "99da56c89e14": {
+  "identity": {
+   "one_liner": "开源低代码平台，将现有数据库映射为开放本体供AI与可视化编辑器构建应用",
+   "review": "Dashjoin 是一个开源平台，把 SQL/NoSQL 数据库连接成开放本体并支持联邦查询或加载入库；开发者可让 Claude Code、Codex、Cursor、Gemini CLI 等 AI 助手通过 Dashjoin Agent Skills 生成应用，也可在图形化查询编辑器和布局设计器中手工编辑，两者操作同一套文件。平台侧实施访问控制，应用代码可经 git 走发布流程。支持 Docker 自托管或其 EU 云托管租户。",
+   "highlights": [
+    "连接 SQL 与 NoSQL 数据库，跨源定义记录关联，无需数据迁移，可联邦查询或加载入仓库",
+    "提供 Agent Skills 供主流 AI 编码助手生成应用，产出为可读的查询、规则与集成文件",
+    "内置查询目录与图形化查询编辑器、页面布局设计器，并支持在应用中调用 LLM、图像分类、翻译与实体对齐"
+   ],
+   "use_cases": [
+    "将多个既有数据库整合为知识图谱并以数据库前端方式浏览、搜索和编辑",
+    "借助 AI 助手基于现有数据快速生成应用原型，同时保留人工审阅和修改代码的能力",
+    "需要自助托管或 EU 云部署、并对应用代码进行安全与 GDPR 审查的数据应用开发"
+   ]
+  },
+  "sha": "99da56c89e14",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a611ad71fbb": {
+  "identity": {
+   "one_liner": "自托管的财富管理与投资研究工作台，报告结论可回查引用的原始证据。",
+   "review": "Fundlix 是一个自托管的投资研究工作台，包含 Agent/CLI、Data、Eval 和 Agent Engineering Suite 四个模块。用户提出研究问题后可沿引用回溯到 PDF 原始页面，并在之后重新打开已保存的报告而无需重跑研究。安装需 Node 22/24/26 特定版本或 Docker Engine 28+；示例使用合成数据，不执行交易，PDF 读取器不具备沙箱能力。",
+   "highlights": [
+    "支持通过引用回溯到 PDF 原始页面，并通过 Run ID 离线重开已保存的报告",
+    "提供离线 CLI（npx @fundlix/cli demo）与 Docker Compose 工作区两种运行方式，示例无需模型密钥",
+    "包含 Fundlix Data（带日期、来源和单位读取财务数据）和 Fundlix Eval（模型或人工评审评分）模块"
+   ],
+   "use_cases": [
+    "查阅财务报告类文档时需要核对结论对应的原始出处页面",
+    "需要本地部署、数据不出本机的个人财富管理研究环境",
+    "对同一研究问题保存结果并复用，避免重复运行模型查询"
+   ]
+  },
+  "sha": "5a611ad71fbb",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "339740eab31a": {
+  "identity": {
+   "one_liner": "本地运行的桌面数据探索应用，支持多种格式与 DuckDB SQL 查询。",
+   "review": "Octa 是一个用 Rust 编写的本地桌面应用，用于打开、编辑和查询多种数据格式（Parquet、CSV、Excel、SQLite 等），并可连接 S3、GCS、Postgres 等数据源。它无需账号，同一引擎也可作为命令行工具和 MCP 服务器供 AI 代理调用。提供 GUI、Linux/macOS/Windows 安装脚本、AUR 包、Microsoft Store、Docker 镜像等多种安装方式，采用 MIT 许可证。",
+   "highlights": [
+    "读取 20+ 种数据格式，包括 Parquet、CSV、Excel、Arrow、GeoJSON、Jupyter notebooks 等",
+    "内置 DuckDB SQL 查询，支持图表、模式差异对比、数据清理（去重、离群值、缺失值）",
+    "提供 MCP 服务器，使 AI 代理可查询相同数据；同时提供 CLI 和 Docker 无头镜像"
+   ],
+   "use_cases": [
+    "本地打开并查询超出内存大小的 Parquet、CSV、Excel 等格式文件",
+    "连接 S3、Postgres、Snowflake、BigQuery 等数据源进行浏览和 SQL 查询",
+    "通过 MCP 服务器让 AI 代理（如 Claude）访问同一份数据"
+   ]
+  },
+  "sha": "339740eab31a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "08f434fc58e6": {
+  "identity": {
+   "one_liner": "自托管跑步教练服务器，内置 MCP 端点供 AI 助手读写训练数据",
+   "review": "该项目是与 Loopback iOS 应用配套的服务端，用于自托管。它基于 FastAPI、PostgreSQL 和 React 构建，提供训练数据 API、Web 仪表盘和内置 MCP 端点，供 Claude、ChatGPT 等助手查询训练数据并创建训练计划；结构化训练通过配对的 iOS 应用经 WorkoutKit 安装到 Apple Watch。服务器可独立运行 API、仪表盘与 MCP，但无应用时没有数据写入与手表下发。Docker Compose 一条命令启动，支持多用户、邀请注册。",
+   "highlights": [
+    "内置 /mcp 端点，Claude 与 ChatGPT 通过 OAuth 登录连接，其他工具可用令牌；支持查询训练数据、创建训练与计划、关联健康指标",
+    "通过 Loopback iOS 应用将结构化训练（间歇、热身、配速提醒）经 WorkoutKit 排入 Apple Watch，并可编辑或删除已同步的训练",
+    "提供健康指标批量写入、最佳成绩（基于公里分段计算）、训练负荷、计划验证、计划-训练关联分析及多用户管理等功能"
+   ],
+   "use_cases": [
+    "自托管环境中，让已有 AI 助手基于 Apple Health 数据制定并下发训练计划到 Apple Watch",
+    "家庭多账户共享一个实例，管理员通过邀请链接管理成员，数据按用户隔离",
+    "需要 MCP 服务器的 homelab 场景，向助手暴露训练、健康、营养等结构化数据接口"
+   ]
+  },
+  "sha": "08f434fc58e6",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac4f72642d4c": {
+  "identity": {
+   "one_liner": "本地优先的 Web UI，聚合检索、回放并追踪多个 AI 编码会话的用量与成本。",
+   "review": "CodeSesh 用 Rust 构建，扫描各 AI 编码代理（Claude Code、Codex、Cursor、Gemini CLI 等）分散在本地的会话历史，统一进一个 Web UI，支持结构化搜索、完整回放、token 用量与成本统计。默认本地运行、零配置，无账号和遥测；还提供 CLI 查询和只读 MCP 服务器。部分代理（如 Cursor）仅部分字段可用， Linux 仅支持 glibc 2.35+。",
+   "highlights": [
+    "支持 ⌘K/Ctrl+K 命令面板与结构化搜索，可按代理、项目、标签、工具、文件活动和成本过滤标题、消息、工具输出与文件路径",
+    "提供仪表盘统计 token 总量、缓存 token、记录成本与基于模型价格的估算成本，并标注记录或估算来源",
+    "内置本地 CLI（search/show/usage）和只读 MCP 服务器，通过 codesesh mcp 暴露给兼容的编码代理"
+   ],
+   "use_cases": [
+    "多代理用户集中检索和回放散落在不同隐藏目录中的历史会话",
+    "按模型、代理、时间段统计 token 用量与成本，并导出会话用量 PNG 凭证",
+    "通过 codesesh hub 与多台机器上的 worker 配对，集中查询多机历史"
+   ]
+  },
+  "sha": "ac4f72642d4c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

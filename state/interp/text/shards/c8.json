@@ -4087,5 +4087,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "36823e975749": {
+  "identity": {
+   "one_liner": "面向 .NET 11 的加密嵌入式数据库，含 gRPC 服务器与向量/图分析能力",
+   "review": "SharpCoreDB 是一个用 C# 编写、运行于 .NET 11 的数据库，提供嵌入式引擎与 gRPC（HTTP/2 + HTTP/3）服务器两种形态，数据以 AES-256-GCM 加密存储，支持 ACID 事务、SQL 查询、向量搜索、GraphRAG 与图算法。通过 NuGet 分发，也可容器化运行，提供 ADO.NET 提供者、REST 接口及 EF Core 11 兼容层，面向需要在 .NET 生态内使用加密存储的团队。当前版本 v2.3.15，采用 MIT 许可证。",
+   "highlights": [
+    "提供嵌入式引擎与 gRPC 网络服务两种运行形态，支持 HTTP/2 与 HTTP/3",
+    "数据使用 AES-256-GCM 加密，支持 ACID 事务、备份（全量/增量/差异）与密码轮换",
+    "内置向量搜索（HNSW 索引可序列化持久化）、图算法、GraphRAG 及分析能力"
+   ],
+   "use_cases": [
+    ".NET 应用需要本地加密嵌入式存储的场景",
+    "需要通过网络以 gRPC/REST 访问数据库的客户端/服务端架构",
+    "涉及向量搜索与 GraphRAG 的数据科学、数据分析流程"
+   ]
+  },
+  "sha": "36823e975749",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "064b1cfae015": {
+  "identity": {
+   "one_liner": "通过 Gemini 图像生成，为 Plex 有声书封面替换指定人脸的自托管工具",
+   "review": "Stevify 是一个 Docker 自托管服务，监听 Plex 有声书库中带 Stevify 标签的条目，调用 Google Gemini Batch API 将上传的参考人脸绘制进封面，并在审核页选定后锁定，每 15 分钟检查并恢复被 Plex 刷新覆盖的封面。依赖 Plex（Audnexus agent）、Gemini 计费 API key，Web 界面运行在 5318 端口，运行时零外部依赖（Node 24 直接运行 TypeScript，存储用内置 node:sqlite）。",
+   "highlights": [
+    "通过 Plex 标签触发入队，批量任务（最多 40 本）走 Gemini Batch API，队列默认挂起、手动确认后才发送",
+    "每本书生成候选封面供审核，支持重新生成、上传自定义封面或跳过，并按 token 数记录每次花费",
+    "每 15 分钟校验封面状态，被覆盖时重新上传锁定；可选挂载媒体目录备份 stevify.jpg 与 stevify.json 用于数据库丢失后重建"
+   ],
+   "use_cases": [
+    "为 Plex 有声书库中的指定条目批量生成包含特定人脸的定制封面",
+    "在封面被 Plex 元数据刷新覆盖时自动恢复并锁定自定义封面",
+    "通过挂载媒体目录，将定制封面随书籍文件本地备份以备灾难恢复"
+   ]
+  },
+  "sha": "064b1cfae015",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

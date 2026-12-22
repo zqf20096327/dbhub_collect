@@ -4111,5 +4111,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fab6c4733d11": {
+  "identity": {
+   "one_liner": "面向 AI 编程代理的本地会话记忆工具，用 SQLite 与 BM25 多跳检索实现跨会话交接。",
+   "review": "CogniCore 为 Claude Code、Codex 等 AI 编程代理提供本地会话记忆：通过钩子在会话结束时提取决策、待办与关键值，存入本地 SQLite，新会话启动时生成约 700 token 的简报，并支持 recall 查询。依赖 Python 3.10+，可通过 pipx 安装；秘密信息在保存前会被脱敏。另提供 MCP 服务器（本地或托管）与 Python SDK，可选托管同步会将数据发送至其服务器。",
+   "highlights": [
+    "提供会话捕获、启动简报与 recall 三段式记忆流程，简报默认预算约 700 token",
+    "以 MCP 服务器形式提供记忆工具，支持 Claude Code、Codex、Cursor、VS Code、Cline、Windsurf 等客户端，另提供 Python SDK",
+    "会话记忆存于本地 SQLite（~/.cognicore/mcp），保存前对检测到的秘密进行脱敏，默认模式下数据不离开本机"
+   ],
+   "use_cases": [
+    "在 Claude Code 与 Codex 之间交接编码任务，让新会话续接上一个会话的决策与待办事项",
+    "通过 .cognicore/context.md 将项目级决策与规则纳入 Git 供团队评审",
+    "导入 ChatGPT 历史导出档案，按项目检索与追溯过往对话中的决策与结果"
+   ]
+  },
+  "sha": "fab6c4733d11",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "13a0303164e4": {
+  "identity": {
+   "one_liner": "自托管的 OPNsense 防火墙机队管理平台，按客户/站点分组监控、备份与推送更新",
+   "review": "OPNManager 是运行在自有服务器上的 OPNsense 防火墙机队管理平台，面向 MSP 和 IT 团队。它通过 agent 上报的检查数据监控网关、VPN、CARP、服务与证书状态，按计划备份配置并与基线比对差异，更新经 canary/pilot/production 环逐级手动推进，CARP 对成员不会同时更新。README 标注测试与验证完成 59%，生产就绪 24%，pfSense 与 CARP 实机验证尚未进行。",
+   "highlights": [
+    "监控网关延迟丢包、VPN 隧道、CARP 状态、服务状态与证书到期，问题以事件形式聚合并在实际恢复后关闭",
+    "配置按计划备份并支持基线比对，推送计划需确认且先备份，超时未确认防火墙自行恢复原配置",
+    "支持 WireGuard、OpenVPN、IPsec 站点到站点及 hub-and-spoke/mesh 部署，更新经 canary/pilot/production 环手动推进"
+   ],
+   "use_cases": [
+    "MSP 按客户和站点分组管理多台 OPNsense 防火墙",
+    "需要配置备份、基线漂移审查与变更审计的团队",
+    "需要分批灰度推送防火墙更新并避开维护窗口的场景"
+   ]
+  },
+  "sha": "13a0303164e4",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be826c919360": {
+  "identity": {
+   "one_liner": "Google Antigravity 的非官方仪表盘插件，实时展示 token 用量、配额与上下文占用。",
+   "review": "这是一个面向 Google Antigravity 用户（桌面版 2.21.1–2.40.0）的非官方 MIT 插件与 sidecar，通过宿主本地回环调试端点读取遥测数据，在 composer 条、侧边栏、全页 Token Usage 仪表盘和 CLI 状态行中展示 token 吞吐、缓存命中率、上下文占用及 5 小时/每周配额。支持可选 Rust 原生引擎加速 SQLite 读取；不修改 app.asar，仅本地存储，不持久化提示词、回复或凭据。日期结算采用 Asia/Shanghai 时区。",
+   "highlights": [
+    "提供内联 composer 指标条、侧边栏、全页 Token Usage 仪表盘与 CLI ANSI 状态行四种展示形态，支持多模型环形图与子代理统计",
+    "暴露只读 MCP 工具（query_usage_stats、get_quota_and_session）供代理查询，不改写本地记录；可选 Rust 原生引擎加速 SQLite 读取",
+    "遵循宿主 hideAccountInfo 开关单向掩码账户信息，遥测仅经回环端点与本地文件，不上传提示词、回复或凭据"
+   ],
+   "use_cases": [
+    "监控 Antigravity 会话的 TPS、缓存命中率、上下文窗口占用与 5 小时/每周配额余量及重置倒计时",
+    "按模型、用户、项目维度统计 token 用量并以 USD/CNY 估算 API 成本（价格可编辑）",
+    "在独立 Antigravity IDE（VSIX 安装）或 agy CLI 状态行中查看用量与配额状态"
+   ]
+  },
+  "sha": "be826c919360",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

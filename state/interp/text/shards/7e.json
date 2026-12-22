@@ -4701,5 +4701,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9211ba5951af": {
+  "identity": {
+   "one_liner": "面向 ClickHouse 的运维监控仪表盘与建议工具，读取 system.* 表生成优化建议。",
+   "review": "chmonitor 是一个 ClickHouse 仪表盘与建议工具，读取 system.* 表展示查询、合并、复制、存储和健康状态，并通过 AI 生成投影、跳数索引、PREWHERE、物化视图等建议。它不自动执行 DDL，建议仅为参考。可通过 Docker、Kubernetes、Cloudflare Workers 等方式部署，采用 GPL-3.0 许可自托管，另有可选商业许可。",
+   "highlights": [
+    "读取 ClickHouse system.* 表，提供 30+ 图表、拓扑与健康检查，支持通过 ?host= 同时监控多台主机",
+    "内置 AI 顾问与 AI agent，支持通过 MCP 接入 Claude/Cursor，并提供 chm CLI 的 TUI 与 chm doctor 命令",
+    "包含只读 SQL 控制台（带历史与 EXPLAIN）；不自动应用 DDL，建议仅作展示"
+   ],
+   "use_cases": [
+    "在单一仪表盘中查看 ClickHouse 集群的查询、合并、复制队列与存储状态",
+    "通过 AI 建议获取索引、分区、物化视图方面的优化参考意见",
+    "需要免费自托管（GPL-3.0）监控，可部署于 Docker、Kubernetes、Cloudflare Workers 或 ClickHouse Cloud 环境"
+   ]
+  },
+  "sha": "9211ba5951af",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "792b34e24eeb": {
+  "identity": {
+   "one_liner": "面向受监管行业 AI 代理的合规数据库，事件因果关联并用哈希链防篡改",
+   "review": "ZizkaDB 是一个运行在 Postgres 上的开源审计数据库，记录 AI 代理每个决策及其原因（parent_id 因果链），事件带 SHA-256 校验和并逐条哈希链衔接，用于 EU AI Act、DORA、GDPR 留存要求。面向欧洲银行、保险、医疗与公共部门的开发者，支持 Python/TypeScript SDK、MCP、Docker 单容器自托管或 EU 云部署。注意 AGPL-3.0 许可与自托管单代理限制。",
+   "highlights": [
+    "每个事件含 parent_id，db.why() 可回溯至触发该决策的用户消息或工具结果",
+    "事件带 SHA-256 校验和并按代理哈希链衔接，db.verify_chain() 可验证记录未被编辑、删除或重排；GDPR 删除留下无内容墓碑以保持链可验证",
+    "支持 db.at() 历史时刻重建、db.behavior_change() 行为对比计数、人工复核记录、db.guard() 暂停代理及个人数据脱敏"
+   ],
+   "use_cases": [
+    "为审批贷款、处理理赔等场景的 AI 代理保存可向审计方证明完整性的决策记录",
+    "因果调试：回放会话或查询代理在任一历史时刻所知信息，定位测试失败原因（含 CI GitHub Action 集成）",
+    "以 Docker 单命令自托管于自有 Postgres，或通过 SDK/MCP 接入 LangChain、CrewAI 等框架记录代理行为"
+   ]
+  },
+  "sha": "792b34e24eeb",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a685d33e743": {
+  "identity": {
+   "one_liner": "用于构建 Go 服务的框架库，提供配置、DI、传输与遥测的统一装配。",
+   "review": "go-service 是一个 Go 服务框架库，本身不含可执行入口，服务通过 go-service-template 或 go-client-template 生成 main 并引入其模块包。它基于 go-signal v2 实现依赖注入与生命周期管理，暴露 Library、Server、Client 三类模块包，支持 HTTP/gRPC 传输和多种配置格式。v3 相对 v2 是破坏性版本，需显式迁移。",
+   "highlights": [
+    "提供 module.Library/Server/Client 三个模块包，统一装配配置、传输、遥测、加密等子系统",
+    "基于 go-signal v2（Dig 解析依赖）实现 DI 与应用生命周期，支持启动/停止超时（默认 15 秒）与自动 panic 恢复",
+    "配置支持 JSON、HJSON、TOML、YAML 格式，来源可为 file:、env:（base64 编码）或默认路径查找，并提供 config.NewConfig[T] 泛型解码与校验"
+   ],
+   "use_cases": [
+    "通过 go-service-template 生成并构建长驻服务进程",
+    "通过 go-client-template 构建短生命周期的控制、迁移或批量命令",
+    "在已有 Go 模块中按包引入，组合传输层、配置或加密等子系统"
+   ]
+  },
+  "sha": "1a685d33e743",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "11c7dfe31821": {
+  "identity": {
+   "one_liner": "受 Django 启发的 Rust Web 框架，基于 Axum 提供类型化 ORM、迁移、认证与原生管理后台",
+   "review": "Fexu 是一个实验性 Rust Web 框架，构建于 Axum、Tera、SeaQuery 之上，支持 SQLite（rusqlite）与 PostgreSQL（SQLx）。开发者用 #[derive(FexuModel)] 定义模型，运行带校验和的版本化迁移，可生成 CRUD API、OpenAPI 文档及服务端渲染的管理后台，无需独立 Node 管理前端。项目为 16 个 crate 组成的工作区，MSRV 1.89，最新发布版 0.2.0，README 明确声明其处于实验阶段、未达生产就绪；从 0.1.2 升级需手动改源码，且 CLI 安装的生成项目需修正一行 database_url 代码才能编译。",
+   "highlights": [
+    "通过 FexuModel derive 定义类型化模型，配合 SeaQuery 生成 SQL，支持 SQLite 与 PostgreSQL 两种数据库",
+    "提供带 checksum 的 JSON 迁移计划与 migrate plan/up/down 命令，SQLite 采用受保护的重建规则",
+    "内置 Argon2id 密码认证、服务端会话、登录 CSRF、角色权限及可选 MFA；Axum + Tera 服务端渲染管理后台支持列表、筛选、关联选择器"
+   ],
+   "use_cases": [
+    "用 Rust 构建含管理后台的模型驱动全栈 Web 应用，无需单独的 JavaScript 管理前端",
+    "需要版本化数据库迁移和自动生成 CRUD API（含 OpenAPI/Swagger UI）的 REST 服务项目",
+    "以 SQLite 起步、可切换至 PostgreSQL 的中小型应用原型与实验性项目"
+   ]
+  },
+  "sha": "11c7dfe31821",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c04c6b45e43": {
+  "identity": {
+   "one_liner": "基于LangGraph的客服代理，执行CRM操作并以证据校验防止虚构结果",
+   "review": "CaseGuard是一个面向CRM客服场景的AI代理项目，用Java 21/Spring Boot实现后端，Python/LangGraph实现代理。核心机制是LLM只负责查询与提案，资格判定、审批和结果确认由代码与后端强制执行，并配幂等键、事务性outbox和Kafka工作流保证崩溃与重试下的单一效果。项目包含146条标注对话的评估集、故障注入场景和Prometheus/Jaeger可观测配置。运行需Docker、Java 21与Python 3.12。",
+   "highlights": [
+    "代理回复仅可基于真实系统的时间戳证据，运行时输出守卫替换未经证实的答复",
+    "通过幂等键、事务性outbox与幂等Kafka消费者实现崩溃与重试下的单一效果",
+    "包含146条标注对话的评估集（含冻结holdout）、20个故障注入场景与Prometheus/Jaeger可观测性"
+   ],
+   "use_cases": [
+    "需要AI代理对CRM执行升级、审批等真实写入操作并要求可验证结果的客服系统",
+    "需要在Kafka分布式工作流中处理超时、重试与崩溃恢复的任务管道",
+    "为LLM代理构建带置信区间、冻结holdout与注入攻击类别的评估体系"
+   ]
+  },
+  "sha": "0c04c6b45e43",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

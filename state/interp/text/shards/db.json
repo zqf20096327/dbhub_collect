@@ -3427,5 +3427,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2fe521444b30": {
+  "identity": {
+   "one_liner": "置于数据库与API前的审查审批审计代理网关",
+   "review": "AccessFlow 是一个运行在自有基础设施中的开源访问治理平台，以代理方式前置在 SQL/NoSQL 数据库与 REST、SOAP、GraphQL、gRPC API 之前，另含 CI/CD 部署门控。查询被解析、AI 分析并经可配置审批流程后才执行，凭据加密由代理持有，用户不接触生产凭据。支持 PostgreSQL、MySQL、MongoDB、Redis 等，许可证为 Apache 2.0。",
+   "highlights": [
+    "支持关系型、NoSQL、云数仓等多类引擎的声明式连接器目录，可上传 JDBC 驱动扩展",
+    "查询经解析、AI 风险评分与可配置多级审批工作流后才到达数据，API 调用走同一管道",
+    "包含基于属性的策略路由、18 条内置 SQL 审查规则、外部决策钩子与策略模拟器"
+   ],
+   "use_cases": [
+    "需要将审批与审计置于团队与生产数据之间的开发运维团队",
+    "受合规要求约束、需留存不可篡改审计日志的组织",
+    "需要治理 CI/CD 流水线部署与出站 API 调用的场景"
+   ]
+  },
+  "sha": "2fe521444b30",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f9ae760f7c21": {
+  "identity": {
+   "one_liner": "可恢复的 Rust agent 引擎，支持持久化运行与类型化工具",
+   "review": "agent-rs 是 Rust 编写的 agent 运行库（crate agent-rs 0.3，MIT 协议），供 Rust 开发者构建大模型 agent。核心机制是同一引擎既可内存运行，也可通过 Host 加持久化存储（内置 SQLite，另有 PostgreSQL）实现每步提交、进程重启后恢复；支持类型化异步工具、调用前审批、Wait 暂停及调用数/令牌/时间等硬限制。要求 Rust 1.89 与启用计时器的 Tokio 运行时；不含分布式 worker、多语言绑定等能力。",
+   "highlights": [
+    "同一引擎支持内存运行与基于 Host + DurableStore 的持久化运行，每步提交，重启后可继续等待或中断的 run",
+    "工具为类型化异步函数，支持返回 Failed/Wait、调用前审批，同轮调用可并行并受 Limits 上限约束",
+    "提供 feature 模块：SqliteStore/PostgresStore、OpenAI 与本地 llama-server 模型适配、MCP stdio 客户端、CodeMode 脚本调用工具、subagents 委派与 Host::steer 运行中指令注入"
+   ],
+   "use_cases": [
+    "需要进程重启后可恢复的长时 agent 运行，使用单文件 SQLite 存储（可选 SQLCipher 加密）",
+    "带人工审批、定时器等待或外部输入暂停的 agent 工作流",
+    "用 ScriptedModel 回放固定轮次、无网络运行工具逻辑的测试场景"
+   ]
+  },
+  "sha": "f9ae760f7c21",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34d87e8269cd": {
+  "identity": {
+   "one_liner": "用户态运行的 Linux 可观测性守护进程，每秒采集 /proc 与 PSI 遥测并用机器学习检测异常、调整进程优先级。",
+   "review": "CogniOS 是一个运行于用户空间的 Linux 可观测性守护进程，不修改内核。它每秒采集 /proc 和 PSI 遥测并存入 SQLite WAL 数据库，包含三个主要部分：OS Doctor（基于 Isolation Forest 的异常检测与 LLM 根因解释）、FocusOS（XGBoost 加规则引擎分类工作负载并调整 nice 值，可自动回滚）、BlackBox（30 分钟循环缓冲的崩溃记录器）。数据读取依赖 root 或相应权限来修改进程优先级。使用 Python 3.11+ 编写，面向 Linux 桌面用户。",
+   "highlights": [
+    "每秒采集系统级与进程级遥测（/proc/stat、/proc/vmstat、/proc/pressure/*、psutil），写入 SQLite WAL 数据库",
+    "按工作负载（idle/browsing/coding/gaming 等）切换 Isolation Forest 模型检测异常，支持 Groq/Gemini/Ollama 或无 LLM 的规则回退生成根因解释",
+    "BlackBox 维护 30 分钟循环缓冲，通过心跳间隔与 journalctl 日志检测异常关机，重建因果事件链"
+   ],
+   "use_cases": [
+    "排查 Linux 桌面系统变慢的原因，查看异常指标与占用资源的进程",
+    "系统崩溃或意外冻结后回溯查看之前 30 分钟的遥测记录",
+    "在编译等前台任务运行时降低后台进程的调度优先级"
+   ]
+  },
+  "sha": "34d87e8269cd",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c8a490f7573c": {
+  "identity": {
+   "one_liner": "基于 JRP/1.1 协议的通用软件桥，让应用共享状态并由 AI 或程序读取与操作",
+   "review": "Jizaihou（自在法）是一个通用软件桥，应用通过 JRP/1.1 协议共享当前状态与可用动作，AI 助手或其他程序据此决策并执行、验证结果。核心仅依赖 Python 3.15+ 标准库，提供只读 JRP 连接、MCP 只读访问与 Computer Use 工具；对结果未知的动作会停止自动重试。许可证以 PolyForm Noncommercial 1.0.0 为主，另有 MIT 白名单。",
+   "highlights": [
+    "核心仅使用 Python 3.15+ 标准库，无第三方依赖",
+    "通过 JRP/1.1 协议读取应用状态、执行动作并核对结果，提供 MCP 只读接入与 Computer Use 工具",
+    "动作结果未知时停止自动重试，支持双窗口审批与本地进程/日志跟踪"
+   ],
+   "use_cases": [
+    "让 AI 助手读取应用状态并按需执行操作（如游戏内库存检查与补货点击）",
+    "本地监控长时间任务的进程与日志，无需反复调用模型",
+    "通过 JRP 集成应用或开发插件（如 Stardew Valley、RPG Maker 相关场景）"
+   ]
+  },
+  "sha": "c8a490f7573c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "14ca0f8da2b7": {
+  "identity": {
+   "one_liner": "面向人类与 AI 代理的 macOS 看板，用 PostgreSQL 跨会话保存任务上下文",
+   "review": "Nexo 是一款 macOS（Apple Silicon）原生看板应用，用于在同一项目中协调人工与 AI 代理（如 Claude Code、Codex）的任务流转。它通过 MCP 服务器提供 get_brief、claim_next、handoff_task 等工具，将任务、步骤、历史与代理会话信息持久化到 PostgreSQL，支持代理间交接、防并发占用、GitHub issue/PR 追踪与令牌成本统计。当前版本为 v0.15.1，支持自托管（本地或自有 VPS）。",
+   "highlights": [
+    "提供 MCP 服务器接口（get_brief、claim_next、handoff_task 等），支持 Claude Code、Codex、Cursor 等客户端的任务领取与代理间交接",
+    "使用 PostgreSQL 持久化任务状态与历史，通过数据库约束防止两个会话同时占用同一卡片",
+    "支持 GitHub 集成，在卡片上显示 issue/commit/PR 时间线与 PR 检查状态"
+   ],
+   "use_cases": [
+    "多个 AI 代理与人类协作开发同一项目，需要跨会话保留任务上下文并进行代理间交接",
+    "自托管部署（本地 Mac 或自有 VPS）管理个人或小团队的任务流",
+    "需要按模型、代理、任务维度统计令牌消耗与成本的开发团队"
+   ]
+  },
+  "sha": "14ca0f8da2b7",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

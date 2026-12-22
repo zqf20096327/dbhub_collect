@@ -4060,5 +4060,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a4d0c44f6ec0": {
+  "identity": {
+   "one_liner": "面向 Haskell 应用的 PostgreSQL 作业队列库",
+   "review": "Arbiter 是一个用 Haskell 编写的基于 PostgreSQL 的作业队列库，供 Haskell 应用将后台任务入队并由独立的 Worker 进程处理。它通过队列注册表定义队列，提供迁移机制，支持 Cabal 与 Stack 安装，并提供多种数据库后端选项（如 Orville、Hasql），Producer 侧仅负责入队。",
+   "highlights": [
+    "支持 Cabal（source-repository-package）与 Stack（extra-deps）两种安装方式",
+    "提供多后端选择：arbiter-simple、arbiter-orville（保留 arbiter-libpq 监听）、arbiter-hasql（需 pqi-ffi 或 pqi-native）",
+    "Producer 与 Worker 分离为不同进程，Producer 仅执行入队操作；迁移通过 runMigrationsForRegistryOrThrow 运行"
+   ],
+   "use_cases": [
+    "在 Haskell 应用中通过 PostgreSQL 实现后台任务队列",
+    "以独立 Worker 进程消费队列任务的部署架构",
+    "需要按注册表管理多个队列并执行数据库迁移的项目"
+   ]
+  },
+  "sha": "a4d0c44f6ec0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f1651c19909": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的零凭据访问网关，代理 PostgreSQL、MySQL、Redis、HTTP 与 SSH 原生连接。",
+   "review": "Veilway 用 Rust 实现的访问网关，部署在 Coding Agent（Claude Code、Cursor 等 MCP 客户端）与数据库、HTTP、SSH 等基础设施之间。Agent 在本机回环地址打开经密码学鉴权的隧道，用 psql、mysql 等原生工具直连；凭据与动态签发的 5 分钟 SSH 证书封存于网关内存，不进入模型上下文或磁盘。以单容器交付，内置 SQLite。主密钥丢失将导致已存凭据与录像永久无法解密。",
+   "highlights": [
+    "代理 PostgreSQL、MySQL、Redis、HTTP/1.1 与 SSH 五种原生协议，支持 psql、mysql、redis-cli、curl、ssh 等未经修改的原生工具直连",
+    "凭据支持 AES-256-GCM 静态加密托管，或对接 HashiCorp Vault / OpenBao 在内存中签发 5 分钟动态 SSH 证书",
+    "提供实时连接拓扑、协议时间线检索、仅下行输出的终端录像回放，SSH 默认关闭 SFTP 与端口转发等通道"
+   ],
+   "use_cases": [
+    "让 Coding Agent 通过 MCP 接入数据库或服务器运维，同时将密码、Token、私钥隔离在模型上下文之外",
+    "团队共享上游应用访问并按需撤权，吊销设备可在短时间内切断活跃连接",
+    "企业环境通过 OIDC 对接身份提供商，或经反向代理与私有 CA 在无公网域名的内网部署"
+   ]
+  },
+  "sha": "2f1651c19909",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

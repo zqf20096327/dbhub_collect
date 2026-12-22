@@ -3974,5 +3974,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "927ecf205c4d": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 Java/Kotlin 任务调度库，支持持久化步骤、事件与重试",
+   "review": "bikesched 是一个面向 Java 与 Kotlin 的任务调度库，任务、步骤、事件和节点存储在 PostgreSQL 普通表中，多个应用实例节点通过 SELECT FOR UPDATE SKIP LOCKED 认领任务，用 LISTEN/NOTIFY 触发到期执行。核心依赖仅 PostgreSQL JDBC 驱动与 SLF4J API，无需额外基础设施。当前处于 0.5.0-SNAPSHOT 早期阶段，API 和数据库模式可能无迁移变更。",
+   "highlights": [
+    "提供持久化步骤与补偿（saga）、事件等待、子任务、睡眠与推迟机制，重试和恢复时不重复执行已完成步骤",
+    "核心运行时依赖仅 PostgreSQL JDBC 驱动和 SLF4J API，可选 Jackson、Kotlin、Spring Boot starter、cron、Micrometer、admin UI 等扩展模块",
+    "运行于 Java 21 及以上，每个任务在独立虚拟线程上执行，节点崩溃后其任务由其他节点释放并重试"
+   ],
+   "use_cases": [
+    "需要跨重试与崩溃保留中间结果的订单、支付等多步骤处理流程",
+    "等待外部事件、限流推迟或按日/周等周期调度的后台任务",
+    "已有多 PostgreSQL 实例的应用，希望以库形式嵌入任务调度而不引入额外组件"
+   ]
+  },
+  "sha": "927ecf205c4d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "48645d3e663b": {
+  "identity": {
+   "one_liner": "基于 JDBC 直连的达梦数据库表结构与数据同步桌面工具",
+   "review": "DMSync 是一个 Java 桌面客户端，用于连接两个达梦数据库，比对表结构、索引、视图和按主键逐行比对数据，支持结构同步、数据同步、整表数据传输三种任务，结果可导出 Markdown 报告。面向达梦数据库开发与测试人员进行测试库刷新、单表补数据、迁移前后核对。不迁移存储过程、函数等 PL/SQL 对象，不做增量/CDC，大批量数据仍需官方 dexp/dimp 配合。",
+   "highlights": [
+    "纯 JDBC 直连两个达梦库，不依赖达梦客户端或 DTS，驱动通过内置下载器获取并带 SHA1 校验",
+    "支持结构比对（缺表/缺列/类型可空差异/索引与视图变化）和数据比对（先 COUNT 筛选、再按主键生成 INSERT/UPDATE/DELETE）",
+    "数据传输模式可复制表、索引、约束、触发器与注释，批量提交并可保存/加载 .dmsync 配置"
+   ],
+   "use_cases": [
+    "日常测试库刷新：将生产或开发库结构、数据刷新到测试模式",
+    "迁移前后核对：比对两侧行数与行级差异，生成差异报告",
+    "单表补数据：按表勾选将增/改/删行写入目标库"
+   ]
+  },
+  "sha": "48645d3e663b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

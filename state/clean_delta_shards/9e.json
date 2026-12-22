@@ -50692,5 +50692,1217 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "4f6740bf966b+2": {
+  "fn": "mausimag/pgflake",
+  "clean_ver": "2",
+  "raw_lines": 42,
+  "ops": [
+   [
+    "equal",
+    0,
+    42,
+    0,
+    42
+   ],
+   [
+    "replace",
+    42,
+    43,
+    42,
+    43,
+    [
+     " pgflake.instance_id: Sets the ID of the current instance. It must be unique between instances."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    43,
+    44
+   ],
+   [
+    "replace",
+    44,
+    45,
+    44,
+    45,
+    [
+     " pgflake.start_epoch: Sets the start epoch in Unix milliseconds."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    50,
+    45,
+    50
+   ],
+   [
+    "replace",
+    50,
+    51,
+    50,
+    51,
+    [
+     " CREATE EXTENSION IF NOT EXISTS pgflake;"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    54,
+    51,
+    54
+   ],
+   [
+    "replace",
+    54,
+    58,
+    54,
+    58,
+    [
+     " CREATE TABLE ttest (",
+     " x bigint, ",
+     " y bigint NOT NULL DEFAULT pgflake_generate()",
+     " );"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    61,
+    58,
+    61
+   ],
+   [
+    "replace",
+    61,
+    62,
+    61,
+    62,
+    [
+     " INSERT INTO ttest (x) VALUES (generate_series(1, 5));"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    65,
+    62,
+    65
+   ],
+   [
+    "replace",
+    65,
+    74,
+    65,
+    74,
+    [
+     " SELECT * FROM ttest;",
+     " x | y",
+     " ----+---------------------",
+     " 1 | 1231425388031266816",
+     " 2 | 1231425388610080768",
+     " 3 | 1231425388626857984",
+     " 4 | 1231425388631052288",
+     " 5 | 1231425388635246592",
+     " (5 rows)"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    77,
+    74,
+    77
+   ],
+   [
+    "replace",
+    77,
+    84,
+    77,
+    84,
+    [
+     " SELECT ",
+     " x,",
+     " y,",
+     " pgflake_extract_time(y) as t, -- returns milliseconds elapsed since start_epoch",
+     " pgflake_extract_instance(y) as i, -- returns instance number",
+     " pgflake_extract_sequence(y) as s -- returns the sequence number",
+     " FROM ttest;"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    120,
+    84,
+    120
+   ],
+   [
+    "replace",
+    120,
+    121,
+    120,
+    121,
+    [
+     "Insert throughput"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    124,
+    121,
+    124
+   ],
+   [
+    "replace",
+    124,
+    125,
+    124,
+    125,
+    [
+     "Table and index storage per row"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    129,
+    125,
+    129
+   ],
+   [
+    "replace",
+    129,
+    130,
+    129,
+    130,
+    [
+     "are defined in scripts/benchmark.sh."
+    ]
+   ],
+   [
+    "equal",
+    130,
+    132,
+    130,
+    132
+   ],
+   [
+    "replace",
+    132,
+    134,
+    132,
+    134,
+    [
+     " It requires preloading and consistent instance and epoch configuration. IDs",
+     " expose timing information and are not secret."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    135,
+    134,
+    135
+   ],
+   [
+    "replace",
+    135,
+    137,
+    135,
+    137,
+    [
+     " one database. Independent instances need separate ranges or coordination.",
+     " Values are generally predictable."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    137,
+    138
+   ],
+   [
+    "replace",
+    138,
+    140,
+    138,
+    140,
+    [
+     " PostgreSQL 18+. It avoids instance ID coordination but uses more space.",
+     " Collisions are very unlikely, not impossible."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    147,
+    140,
+    147
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "811b0a440f19+2": {
+  "fn": "glasgowm148/Phenotype",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    3,
+    [
+     " Phenotype logo"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    11,
+    4,
+    7,
+    [
+     " Quick Start",
+     " What it does",
+     " VEP Workflow"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    7,
+    8
+   ],
+   [
+    "replace",
+    12,
+    15,
+    8,
+    9,
+    [
+     " Phenotype app screenshot"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    18,
+    9,
+    12
+   ],
+   [
+    "replace",
+    18,
+    19,
+    12,
+    13,
+    [
+     "Follow one fictional record through import, search and display. The example uses temporary storage and runs offline."
+    ]
+   ],
+   [
+    "equal",
+    19,
+    40,
+    13,
+    34
+   ],
+   [
+    "replace",
+    40,
+    43,
+    34,
+    35,
+    [
+     " Phenotype table view"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    53,
+    35,
+    45
+   ],
+   [
+    "replace",
+    53,
+    54,
+    45,
+    46,
+    [
+     "Try the one-record example without a genome file or a running server."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    117,
+    46,
+    109
+   ],
+   [
+    "replace",
+    117,
+    122,
+    109,
+    110,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    162,
+    110,
+    150
+   ],
+   [
+    "delete",
+    162,
+    163,
+    150,
+    150
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "99ac345b574f+2": {
+  "fn": "Hieuej147/OwnBot",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "CI · Security checks · MIT license · **Alpha**"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "OwnBot with four bots in the sidebar and a bot answering with a list and a table"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    12,
+    7,
+    12
+   ],
+   [
+    "replace",
+    12,
+    17,
+    12,
+    17,
+    [
+     "|Run a bot with|How it works|",
+     "|---|---|",
+     "|Provider CLI|Install a pinned provider through the supervisor. The CLI runs inside an isolated Docker computer.|",
+     "|External AG-UI agent|Connect an endpoint that accepts a turn over HTTP and streams AG-UI events back.|",
+     "|Model API|Run an agent that calls your model endpoint, then connect the agent over AG-UI. The repository includes OpenAI-compatible examples.|"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    22,
+    18,
+    19,
+    [
+     " OwnBot architecture. People use the web or mobile app to reach the OwnBot API on your own host. The server accepts a turn, a worker runs it and streams live events back, and Postgres keeps chats, run events, memory and audit. Bots run as a provider CLI such as Claude Code or Codex in the bot"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    25,
+    19,
+    22
+   ],
+   [
+    "replace",
+    25,
+    26,
+    22,
+    23,
+    [
+     "Read the architecture guide for the request flow and data boundaries."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    35,
+    23,
+    32
+   ],
+   [
+    "replace",
+    35,
+    41,
+    32,
+    38,
+    [
+     "|When you want to|Use|",
+     "|---|---|",
+     "|Keep working on the same topic|Return to the conversation in the bot’s thread list.|",
+     "|Intervene during a turn|Use the run controls or answer a waiting item.|",
+     "|Clear the current context|Use the thread’s context controls. Earlier messages can remain in history.|",
+     "|Find old work|Use search or open the thread list.|"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    44,
+    38,
+    41
+   ],
+   [
+    "replace",
+    44,
+    45,
+    41,
+    42,
+    [
+     "A bot reply with a downloadable Markdown file attached"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    52,
+    42,
+    49
+   ],
+   [
+    "replace",
+    52,
+    57,
+    49,
+    54,
+    [
+     "|Use|Store|",
+     "|---|---|",
+     "|A stable fact about the work|Bot memory|",
+     "|Instructions and supporting files for a task|Skill revision|",
+     "|Notes specific to an isolated group|Group memory|"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    58,
+    54,
+    55
+   ],
+   [
+    "replace",
+    58,
+    59,
+    55,
+    56,
+    [
+     "See Memory and skills."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    64,
+    56,
+    61
+   ],
+   [
+    "replace",
+    64,
+    70,
+    61,
+    67,
+    [
+     "|Task|Where to do it|",
+     "|---|---|",
+     "|Watch the bot use the desktop|**Computer → Screen**|",
+     "|Perform a step yourself|Take control in the screen viewer.|",
+     "|Move a computer file|Use **Files** or ask the bot to attach it in chat.|",
+     "|Demonstrate a task|Record it in **Teach**, review the draft, and send it to the bot.|"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    75,
+    67,
+    72
+   ],
+   [
+    "replace",
+    75,
+    76,
+    72,
+    73,
+    [
+     "The live screen of a bot computer showing a web page in its browser"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    73,
+    74
+   ],
+   [
+    "replace",
+    77,
+    78,
+    74,
+    75,
+    [
+     "See Computers for the host setup, control sessions, and file transfer."
+    ]
+   ],
+   [
+    "equal",
+    78,
+    85,
+    75,
+    82
+   ],
+   [
+    "replace",
+    85,
+    86,
+    82,
+    83,
+    [
+     "A group conversation where three bots answer the person who mentioned them"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    83,
+    84
+   ],
+   [
+    "replace",
+    87,
+    88,
+    84,
+    85,
+    [
+     "See Groups and Members."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    91,
+    85,
+    88
+   ],
+   [
+    "replace",
+    91,
+    92,
+    88,
+    89,
+    [
+     "Use **New task** in **Tasks** or ask a bot in chat to take on work you want to come back to. See Tasks for saving work for later, checking progress, and reviewing results."
+    ]
+   ],
+   [
+    "equal",
+    92,
+    97,
+    89,
+    94
+   ],
+   [
+    "replace",
+    97,
+    102,
+    94,
+    99,
+    [
+     "|Example|Setup|",
+     "|---|---|",
+     "|Send a weekday summary|Add a weekday schedule and choose the conversation.|",
+     "|Ask for one reminder|Ask the bot in chat for a one-time run.|",
+     "|React to a verified event|Configure the event source on the bot and enable its routine trigger.|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    99,
+    100
+   ],
+   [
+    "replace",
+    103,
+    104,
+    100,
+    101,
+    [
+     "The worker dispatches routines. Their turns follow the same approval and tool policy as other runs. See Routines."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    109,
+    101,
+    106
+   ],
+   [
+    "replace",
+    109,
+    115,
+    106,
+    112,
+    [
+     "|Control|Where it applies|",
+     "|---|---|",
+     "|Personal and bot-scoped rules|Actions the bot takes for you|",
+     "|Team rules and boundaries|Calls across the deployment|",
+     "|Audit|Decision history and action failures|",
+     "|Effect ledger|Deduplication and replay checks for tracked effects|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    112,
+    113
+   ],
+   [
+    "replace",
+    116,
+    117,
+    113,
+    114,
+    [
+     "A bot waiting for approval to run a command, with Allow once, Always allow, and Deny"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    118,
+    114,
+    115
+   ],
+   [
+    "replace",
+    118,
+    119,
+    115,
+    116,
+    [
+     "The default `always_allow` mode allows calls that reach the final policy fallback. Earlier rules and built-in approval checks still apply. See Approvals and boundaries for the `rules` mode and the full decision order."
+    ]
+   ],
+   [
+    "equal",
+    119,
+    124,
+    116,
+    121
+   ],
+   [
+    "replace",
+    124,
+    129,
+    121,
+    126,
+    [
+     "|Integration|What you set up|",
+     "|---|---|",
+     "|MCP|Server origin, transport, optional credential, and tool grant|",
+     "|Composio|Operator project key, allowed toolkits, account connection, and tool grant|",
+     "|External AG-UI|Agent endpoint and optional agent credential|"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    126,
+    127
+   ],
+   [
+    "replace",
+    130,
+    131,
+    127,
+    128,
+    [
+     "See Integrations or run the sample MCP server locally."
+    ]
+   ],
+   [
+    "equal",
+    131,
+    136,
+    128,
+    133
+   ],
+   [
+    "replace",
+    136,
+    141,
+    133,
+    138,
+    [
+     "|Output|Use it for|",
+     "|---|---|",
+     "|Text and attachments|Explanations, reports, and downloadable files|",
+     "|A2UI surface|Structured information or a form that sends an action back to the bot|",
+     "|HTML page|A rendered page you can open in the conversation’s viewer|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    142,
+    138,
+    139
+   ],
+   [
+    "replace",
+    142,
+    143,
+    139,
+    140,
+    [
+     "A bot reply with a comparison table and a bar chart"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    144,
+    140,
+    141
+   ],
+   [
+    "replace",
+    144,
+    145,
+    141,
+    142,
+    [
+     "See Remote agents and the Expense Manager example for an end-to-end rich UI example."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    150,
+    142,
+    147
+   ],
+   [
+    "replace",
+    150,
+    155,
+    147,
+    152,
+    [
+     "|Role|Use|",
+     "|---|---|",
+     "|Owner|Bootstrap the host and manage access and member provider settings.|",
+     "|Admin|Manage non-owner accounts and deployment governance.|",
+     "|Member|Work with personal and explicitly shared resources.|"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    152,
+    153
+   ],
+   [
+    "replace",
+    156,
+    157,
+    153,
+    154,
+    [
+     "See Members for invitations and revocation."
+    ]
+   ],
+   [
+    "equal",
+    157,
+    162,
+    154,
+    159
+   ],
+   [
+    "replace",
+    162,
+    163,
+    159,
+    160,
+    [
+     "See Messaging."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    166,
+    160,
+    163
+   ],
+   [
+    "replace",
+    166,
+    172,
+    163,
+    169,
+    [
+     "|To run|You need|",
+     "|---|---|",
+     "|Development checkout|Git, Node.js 24, pnpm `10.33.4`, and Docker with Compose.|",
+     "|A responding bot|A reachable AG-UI agent or a supported provider CLI with Docker computers.|",
+     "|Python examples|Python and uv. Each example lists its setup.|",
+     "|Production|A trusted Linux Docker host, a hostname and HTTPS, an identity provider, and the release manifest.|"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    173,
+    169,
+    170
+   ],
+   [
+    "replace",
+    173,
+    174,
+    170,
+    171,
+    [
+     "CI pins Node through .nvmrc. The matching pnpm version is in package.json."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    179,
+    171,
+    176
+   ],
+   [
+    "replace",
+    179,
+    180,
+    176,
+    177,
+    [
+     "Run on a trusted development machine. Use a fresh checkout. If you already have a development `.env` or database, keep it and follow Development."
+    ]
+   ],
+   [
+    "equal",
+    180,
+    190,
+    177,
+    187
+   ],
+   [
+    "replace",
+    190,
+    191,
+    187,
+    188,
+    [
+     "1. Open the URL Vite prints, usually http://localhost:5173."
+    ]
+   ],
+   [
+    "equal",
+    191,
+    192,
+    188,
+    189
+   ],
+   [
+    "replace",
+    192,
+    194,
+    189,
+    191,
+    [
+     "3. To get a reply, start the LangGraph sample, configure its origin and credential, and create an **External AG-UI agent** bot. The remote agent guide covers this setup.",
+     "4. For a provider CLI, enable local computers, then install and connect the provider."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    199,
+    191,
+    196
+   ],
+   [
+    "replace",
+    199,
+    205,
+    196,
+    202,
+    [
+     "|Check|Expected result|",
+     "|---|---|",
+     "|`curl -fsS http://localhost:3000/health`|The API can reach its database.|",
+     "|Open the Vite URL|The local single-user app is ready to create a bot.|",
+     "|Send a message with a connected runtime|The worker records the turn and the reply appears in the conversation.|",
+     "|Open a conversation again|The thread and its saved messages are still available.|"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    202,
+    203
+   ],
+   [
+    "replace",
+    206,
+    207,
+    203,
+    204,
+    [
+     "If a message is accepted but does not advance, check the worker. If the bot cannot connect to its runtime, check the endpoint or provider status. See Troubleshooting."
+    ]
+   ],
+   [
+    "equal",
+    207,
+    210,
+    204,
+    207
+   ],
+   [
+    "replace",
+    210,
+    211,
+    207,
+    208,
+    [
+     "Use the self-hosting guide and Compose runbook. They show how to deploy the pinned image set, register sign-in callbacks, start the stack, and restore a backup."
+    ]
+   ],
+   [
+    "equal",
+    211,
+    212,
+    208,
+    209
+   ],
+   [
+    "replace",
+    212,
+    213,
+    209,
+    210,
+    [
+     "Use the configuration reference when changing policy defaults, resource limits, external endpoints, or storage. Use the copy of the environment template that matches your deployment method."
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    210,
+    211
+   ],
+   [
+    "replace",
+    214,
+    219,
+    211,
+    216,
+    [
+     "|Deployment file|When to use it|",
+     "|---|---|",
+     "|Development template|API, worker, Vite proxy, and optional local supervisor in a source checkout|",
+     "|Production template|Pinned Compose deployment with HTTPS and provider sign-in|",
+     "|Computer overlay|Production supervisor, CLI provider runtimes, and bot computers|"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    224,
+    216,
+    221
+   ],
+   [
+    "replace",
+    224,
+    245,
+    221,
+    242,
+    [
+     "|Guide|Use it to|",
+     "|---|---|",
+     "|Documentation index|Find every guide and app or package reference.|",
+     "|Self-hosting|Install, secure, upgrade, and recover a host.|",
+     "|Configuration|Look up environment variables, defaults, and limits.|",
+     "|Architecture|Follow requests, runs, events, and tool actions.|",
+     "|Providers|Install a CLI, sign in, or connect a model API through an agent.|",
+     "|Voice|Set up dictation, read-aloud, and hands-free calls.|",
+     "|Remote agents|Implement or connect an AG-UI endpoint.|",
+     "|Computers|Set up the supervisor, watch a screen, or teach a task.|",
+     "|Approvals and boundaries|Choose rules and inspect decisions.|",
+     "|Integrations|Connect MCP servers and Composio tools.|",
+     "|Routines|Schedule or trigger work.|",
+     "|Groups|Coordinate bots in a shared channel.|",
+     "|Memory and skills|Save facts and reuse instructions.|",
+     "|Members|Invite users and manage access.|",
+     "|Messaging|Connect Slack or Microsoft Teams.|",
+     "|Development|Set up the workspace, run tests, and build images.|",
+     "|Releasing|Follow the image publish workflow.|",
+     "|Troubleshooting|Diagnose startup, provider, and egress failures.|",
+     "|Client contracts|Use authenticated HTTP and SSE from a client.|"
+    ]
+   ],
+   [
+    "equal",
+    245,
+    248,
+    242,
+    245
+   ],
+   [
+    "replace",
+    248,
+    249,
+    245,
+    246,
+    [
+     "Start with Development for database setup and worktrees. Run your changes through the relevant tests and CI gates. The repository includes isolated Postgres tests and Playwright flows with fake providers."
+    ]
+   ],
+   [
+    "equal",
+    249,
+    251,
+    246,
+    248
+   ],
+   [
+    "replace",
+    251,
+    254,
+    248,
+    249,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    256,
+    249,
+    251
+   ],
+   [
+    "replace",
+    256,
+    257,
+    251,
+    252,
+    [
+     "Report vulnerabilities privately through the channel in SECURITY.md. Use placeholders and redacted diagnostics in public issues."
+    ]
+   ],
+   [
+    "equal",
+    257,
+    259,
+    252,
+    254
+   ],
+   [
+    "replace",
+    259,
+    261,
+    254,
+    255,
+    [
+     "OwnBot’s own code uses the MIT License. See NOTICE and THIRD_PARTY_NOTICES for component attributions and license terms."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

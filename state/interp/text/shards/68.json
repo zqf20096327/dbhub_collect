@@ -3933,5 +3933,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "50655b5965e0": {
+  "identity": {
+   "one_liner": "基于对象存储的开源云原生数据仓库，统一 SQL 分析、搜索与 AI 代理沙箱",
+   "review": "Databend 是以 Rust 编写的开源数据仓库，计算层无状态、数据存于 S3/GCS/Azure 等对象存储，支持 Parquet、Iceberg 等开放格式。它将 MPP SQL 分析、BM25 全文检索、HNSW 向量搜索、增量 ETL 集成于单一引擎，并为 AI 代理提供零拷贝克隆沙箱与 SQL 审计。可通过 Docker 自托管或使用云服务，核心引擎采用 Apache 2.0 许可，企业模块为 Elastic 2.0。",
+   "highlights": [
+    "支持 MPP SQL 分析、BM25 全文搜索、HNSW 向量搜索、VARIANT JSON 与地理数据，共享同一份数据",
+    "内置增量 ETL 能力：Stage + COPY INTO 批量摄取，Stream + Task + Dynamic Table 变更管道",
+    "提供零拷贝沙箱机制（CREATE TABLE CLONE、SWAP WITH、Time Travel）及 RBAC、列脱敏、Python UDF 出口规则等安全审计功能"
+   ],
+   "use_cases": [
+    "在对象存储上构建统一的分析、搜索与向量检索数据平台",
+    "为 AI 代理提供隔离的数据变更测试环境与 SQL 可审计访问",
+    "通过 Kafka、dbt、Flink CDC 等集成搭建数据摄取与 BI 流水线"
+   ]
+  },
+  "sha": "50655b5965e0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c29f9f518b70": {
+  "identity": {
+   "one_liner": "自托管观看记录中枢，用 SQLite 统一同步多媒体服务器的观看状态",
+   "review": "Plekt（前身为 Plembfin）是自托管应用，读取 Plex、Emby、Jellyfin、Trakt、Silo 等平台的观看状态，在本地 SQLite 保存统一的观看历史，并向各服务器写回已看状态与续播进度。可经 Docker 或 Windows 安装包运行，支持 TMDB、TheTVDB、Fanart.tv、OMDb 元数据补充及 Overseerr/Jellyseerr 请求集成。README 提示写入前需先在设置中备份。",
+   "highlights": [
+    "双向同步多台 Plex、Emby、Jellyfin 服务器的已看/未看状态与续播进度，并连接 Trakt 和 Simkl",
+    "观看记录存储于本地 SQLite，支持可选参与同步的媒体库与每服务器同步角色（双向/仅发送/仅接收/仅监控）",
+    "集成 TMDB、TheTVDB、Fanart.tv、OMDb 元数据，连接 Overseerr/Jellyseerr 获取请求与可用性"
+   ],
+   "use_cases": [
+    "同时使用多个自建或朋友共享媒体服务器，需要保持观看状态一致",
+    "重建服务器媒体库后需要恢复观看历史与续播进度",
+    "希望将本地观看记录同步到 Trakt/Simkl 追踪平台"
+   ]
+  },
+  "sha": "c29f9f518b70",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a676a5a5dff7": {
+  "identity": {
+   "one_liner": "开源轻量级 CRM，管理联系人、公司与交易，本地 SQLite 运行",
+   "review": "OpenCRM 是一个自托管的开源 CRM，围绕联系人、公司、交易三类实体（UUID 外键关联）提供销售管道、活动时间线、CSV/XLSX 导入、共享视图与筛选等功能，并包含 Gmail 同步、日历会议读取和 AI 填充列等集成能力。面向需要在自有基础设施上运行 CRM 并将其嵌入 SaaS 或供 AI agent 操作的团队。本地开发需 Node.js 20+ 与 pnpm，数据持久化于本地 SQLite 文件；集成与 AI 调用通过 Clawnify 连接进行。",
+   "highlights": [
+    "提供联系人、公司、交易三实体及外键关系、活动时间线、分阶段交易看板、CSV/XLSX 导入",
+    "支持 Gmail 邮件同步、Google Calendar/Granola 会议读取、AI 填充列，集成经 Clawnify 连接完成",
+    "提供双模式 UI（人类模式与 ?agent=true 的 agent 模式），支持共享视图、筛选、行内编辑、关系列与视图导出 CSV"
+   ],
+   "use_cases": [
+    "自托管管理 B2B 联系人、公司与销售管道",
+    "将 CRM 功能嵌入 SaaS 产品中",
+    "供 MCP 兼容的 AI agent 通过 Clawnify 连接器操作 CRM 数据"
+   ]
+  },
+  "sha": "a676a5a5dff7",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c2d58628ad9a": {
+  "identity": {
+   "one_liner": "自托管的开源渗透测试报告系统，支持 AI 起草发现并导出 PDF/Word 报告",
+   "review": "Pental Report 是运行在自有服务器上的开源渗透测试报告工具，采用 AGPL-3.0 许可证，通过 Docker 部署并自带 PostgreSQL。面向渗透测试团队，提供项目管理、检查清单库、发现编辑器与品牌化报告导出；AI 功能使用用户自己的 API key 与提示词。需约 1 GB 内存，Windows 需 64 位 Win10 22H2/Win11 23H2 及以上。",
+   "highlights": [
+    "支持通过 Docker 一条命令安装，可选 Tailscale、自有域名或本机部署方式",
+    "内置 22 个检查清单与 21 个 runbook，涵盖 OSSTMM 3、PTES、OWASP WSTG/ASVS/MASVS、NIST SP 800-115、MITRE ATT&CK 等方法论",
+    "支持 CVSS 3.1 与 4.0 评分、自定义发现字段与版块、以及带企业品牌设置的 PDF/Word 报告导出"
+   ],
+   "use_cases": [
+    "渗透测试团队协作编写发现、维护发现库并按测试周期排期",
+    "为客户生成带有公司 logo、配色和字体的品牌化报告",
+    "借助自有 key 的 AI 从证据材料起草发现描述"
+   ]
+  },
+  "sha": "c2d58628ad9a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4dcf387509e": {
+  "identity": {
+   "one_liner": "自托管的实时数据掩码、行级安全与 MCP 治理层，覆盖 41 种内置数据源。",
+   "review": "Classifyre 是一个 Apache-2.0 的自托管数据治理与查询层，以 Docker/Kubernetes/OpenShift 部署，在不迁移、不改写管道的前提下对 41 种内置源加自定义 Python SDK（共 42 种源类型）提供行级过滤、列掩码与受限字段硬阻断，并将 SQL 或 dbt/Databricks 等已有 Gold 表打包为符合 Bitol ODPS v1.1 / ODCS v3.2 的数据产品，经 PostgreSQL TLS/ODBC 网关供 Power BI、Excel 等客户端及基于个人令牌的 13 个 MCP 工具访问。",
+   "highlights": [
+    "支持行级安全、严格下限列掩码（redacted、last four、盐化哈希、empty、hidden）及 Restricted 字段硬阻断，共 42 种源类型",
+    "内置正则、Python、本地 CPU AI 与私有 LLM 的 PII/密钥检测，覆盖 10 个司法辖区的 42 种 PII 类型",
+    "提供个人短期 TLS 凭据的 PostgreSQL/ODBC 网关，及以登录用户 IdP（Entra ID、Okta、AD、Keycloak）权限运行的 13 个个人令牌 MCP 工具"
+   ],
+   "use_cases": [
+    "在 Power BI、Excel、Tableau、DBeaver 等客户端直接查询受治理的表与数据产品，无需迁移数据",
+    "为 Claude、ChatGPT、Copilot、Cursor 等 AI 代理提供按用户权限继承的 MCP 访问",
+    "需要导入/导出 Bitol ODPS v1.1 与 ODCS v3.2 数据契约并实施版本化数据产品的团队"
+   ]
+  },
+  "sha": "a4dcf387509e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f6e3c7cdab23": {
+  "identity": {
+   "one_liner": "本地无限画布工具，用于开发者与 AI 编码代理迭代 UI 设计",
+   "review": "Pinboard 是一个运行在本地的无限画布工具，面向与 AI 编码代理协作的单人 UI 开发者。代理通过 `pinboard upload` 上传截图到 localhost:4789，开发者在画布上放置编号图钉或拖出高亮框，代理读取图钉坐标与自动裁剪的特写 PNG 修改代码后，将新版本叠放到同一卡片并记录 git commit SHA。要求 Node.js >= 24 与 pnpm，数据存储于 ~/.pinboard 的 SQLite 数据库，默认仅监听 127.0.0.1。",
+   "highlights": [
+    "支持任意 CLI 编码代理（Antigravity、Codex、Claude Code 等），代理可通过 pinboard upload/batch 上传截图，通过 comments list/reply 命令读取与回复评论",
+    "每条评论生成精确坐标与自动裁剪的特写 PNG，新版本按 --slot 叠放同一卡片并自动记录 git commit SHA，支持 Before/Latest 并排对比",
+    "零运行时依赖，使用 Node 24 内置 node:sqlite（WAL 模式）存储，服务默认仅监听 127.0.0.1，支持 git worktree 按仓库隔离评论"
+   ],
+   "use_cases": [
+    "开发者在本地画布上对应用的多个屏幕、视口与设计方向截图进行视觉审阅，放置图钉评论后交由编码代理修复",
+    "同一卡片上叠放 v1→v2→v3 多版本截图并排对比，追踪每次修改对应的 git commit SHA",
+    "多个 git worktree 并行代理线程各自绑定页面，避免评论混用；或将画布导出为 Markdown/JSON 归档"
+   ]
+  },
+  "sha": "f6e3c7cdab23",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b1e10c4f1a07": {
+  "identity": {
+   "one_liner": "把 Oh My Pi 十项功能以 Antigravity 插件形式集成到 agy 的工具套件",
+   "review": "omp-suite 是一个 Antigravity 插件，将 Oh My Pi (omp) 的十项功能集成到 agy CLI 中，包括哈希行编辑、暂存式 AST 改写、LSP/DAP、持久化 REPL、TTSR 规则、SQLite 记忆库和虚拟 URI 文件系统。在 Tern 终端中提供基于 TSP v1 协议的原生聊天界面，通过官方 agy acp --stdio 后端通信，不接触 OAuth 凭据。通过 agy plugin install 安装，MIT 许可，零依赖。",
+   "highlights": [
+    "提供 hashline_read/hashline_edit 基于内容哈希的行级补丁编辑，含过期锚点拒绝与原子提交",
+    "支持 ast_grep/ast_edit/ast_resolve 暂存式多文件 AST 结构改写，提供 typescript/pyright/rust-analyzer 等持久 LSP 客户端与 dap_launch/dap_command 调试工具",
+    "包含状态化 Python/Node REPL、SQLite 项目记忆库（memory_retain/recall 等）、pr://issue://sqlite://archive:// 等虚拟 URI 读取写入"
+   ],
+   "use_cases": [
+    "在 agy 工作流中需要结构化代码编辑与暂存审阅（Accept/Reject AST 改写）的场景",
+    "需要持久化 eval 内核、Jupyter notebook 操作或断点调试的 agy 会话",
+    "需要项目级 SQLite 记忆库、git 原子提交拆分与合并冲突解决的开发场景"
+   ]
+  },
+  "sha": "b1e10c4f1a07",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

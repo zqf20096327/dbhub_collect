@@ -51214,5 +51214,1328 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "18607d5c02ac+2": {
+  "fn": "dmitriy-iliyov/spring-idempotency",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    18,
+    4,
+    14,
+    [
+     "CI",
+     "codecov",
+     "Java",
+     "Spring Boot",
+     "PostgreSQL",
+     "Redis",
+     "Kafka",
+     "Built on idempify",
+     "Built on oncebox",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    30,
+    14,
+    26
+   ],
+   [
+    "replace",
+    30,
+    31,
+    26,
+    27,
+    [
+     "> 🧩 **Built on idempify `0.1.0`** - idempify is a Spring Boot Idempotency Starter that claims a key"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    34,
+    27,
+    30
+   ],
+   [
+    "replace",
+    34,
+    36,
+    30,
+    32,
+    [
+     "> reference: idempify documentation. Receipts travel through",
+     "> the oncebox `2.0.1` - Spring Boot Outbox and Inbox Starter."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    39,
+    32,
+    35
+   ],
+   [
+    "replace",
+    39,
+    51,
+    35,
+    36,
+    [
+     "（目录 12 行略）"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    55,
+    36,
+    40
+   ],
+   [
+    "replace",
+    55,
+    56,
+    40,
+    41,
+    [
+     " retries after a lost answer and repeats after a crash in the middle of a charge."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    41,
+    42
+   ],
+   [
+    "replace",
+    57,
+    58,
+    42,
+    43,
+    [
+     " from Redis in front of the record when it is there and from PostgreSQL when it is not."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    60,
+    43,
+    45
+   ],
+   [
+    "replace",
+    60,
+    61,
+    45,
+    46,
+    [
+     " ride is found by its key on a repeat, and Stripe receives the same key, so neither side does its work twice."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    46,
+    47
+   ],
+   [
+    "replace",
+    62,
+    63,
+    47,
+    48,
+    [
+     " frees the key for a retry; a failure Stripe would repeat to every retry is final as well."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    48,
+    49
+   ],
+   [
+    "replace",
+    64,
+    66,
+    49,
+    51,
+    [
+     " transactional outbox of oncebox and consumed through its",
+     " inbox, so a redelivered job never sends a second receipt."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    68,
+    51,
+    53
+   ],
+   [
+    "replace",
+    68,
+    69,
+    53,
+    54,
+    [
+     " idempotent outcome and of the response cache, Grafana dashboards."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    76,
+    54,
+    61
+   ],
+   [
+    "replace",
+    76,
+    77,
+    61,
+    62,
+    [
+     "|Approach|✅ Pros|⚠️ Cons|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    62,
+    63
+   ],
+   [
+    "replace",
+    78,
+    82,
+    63,
+    67,
+    [
+     "|**No retries**|✅ Nothing is ever done twice|❌ A lost answer is a lost booking; the client has to ask a human what happened|",
+     "|**Retries without a key**|✅ The client recovers from lost answers|❌ Every retry of a request that did go through books and charges again|",
+     "|**A unique constraint on the business data**|✅ No duplicate rows|❌ Needs a natural key the request may not have; a repeat gets an error instead of its answer; does nothing for the charge already made|",
+     "|**Idempotency-Key with a recorded answer** *(this project)*|✅ Retries are safe by construction ✅ A repeat gets the original answer ✅ A reused key with another body is caught|⚠️ A store of keys and answers to keep and clean up; the client has to send a new key per operation and the same key per retry|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    89,
+    67,
+    74
+   ],
+   [
+    "replace",
+    89,
+    90,
+    74,
+    75,
+    [
+     "Architecture: ride-service charges through Stripe once per key and stages receipt jobs; receipt-service consumes them once"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    91,
+    75,
+    76
+   ],
+   [
+    "replace",
+    91,
+    92,
+    76,
+    77,
+    [
+     "|Service|Listens to|Does|Built on|"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    77,
+    78
+   ],
+   [
+    "replace",
+    93,
+    96,
+    78,
+    81,
+    [
+     "|`ride-service`|HTTP `POST /api/v1/rides` and `POST /api/v1/rides/{id}/cancel`|Books a ride, charges it through Stripe, stages the receipt job and handles cancellations|idempify (`@Idempotent`, PostgreSQL store, Redis cache, metrics), oncebox outbox|",
+     "|`receipt-service`|Kafka `ride-receipts`|Keeps and sends the receipt of a charged ride, once per ride|oncebox inbox|",
+     "|`ride-simulator`|-|Books rides the way a mobile client on a bad network does|-|"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    98,
+    81,
+    83
+   ],
+   [
+    "replace",
+    98,
+    99,
+    83,
+    84,
+    [
+     "stripe-mock stands in for Stripe locally and in tests."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    135,
+    84,
+    120
+   ],
+   [
+    "replace",
+    135,
+    137,
+    120,
+    122,
+    [
+     "These paths are relative to `idempify` in application.yml.",
+     "See the idempify 0.1.0 configuration reference for the other options."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    122,
+    123
+   ],
+   [
+    "replace",
+    138,
+    147,
+    123,
+    132,
+    [
+     "|Property|Value|Why|",
+     "|---|---|---|",
+     "|`schema.mode`|`FLYWAY`|Flyway migrates the idempotency table alongside the application's schema.|",
+     "|`cache.enabled`|`true`|Replays check the cache first and read the operation row on a miss.|",
+     "|`cache.type`|`DISTRIBUTED`|Service instances share recorded responses through Redis.|",
+     "|`cache.name`|`ride-service`|The cache name keeps this service's keys separate in Redis.|",
+     "|`metrics.enabled`|`true`|Register the idempotency meters used by the dashboard.|",
+     "|`response.excluded-headers`|`X-Correlation-Id`|A retry gets the correlation ID in its own logs.|",
+     "|`fingerprint.canonicalizer.excluded-fields`|`client.appVersion`|An app update between a lost response and its retry leaves the ride fingerprint unchanged.|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    150,
+    132,
+    135
+   ],
+   [
+    "replace",
+    150,
+    151,
+    135,
+    136,
+    [
+     "|Hop|Guarantee|How|"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    152,
+    136,
+    137
+   ],
+   [
+    "replace",
+    152,
+    158,
+    137,
+    143,
+    [
+     "|Client → `ride-service`|**effectively-once** per key|The booking may run again after a lost lease; its effects do not: ride found by key, Stripe idempotency key, charge recorded once|",
+     "|Repeat → answer|**the first answer, replayed** for 24 h|The answer is recorded on the claim's row, cached in Redis until the row expires|",
+     "|`ride-service` → Stripe|**at most one charge** per key|Stripe deduplicates by the forwarded Idempotency-Key; an uncharged ride older than 23 h is never charged again|",
+     "|Charge → receipt job|**atomic**|The job is staged in the transaction that records the charge|",
+     "|Outbox → Kafka|**at-least-once**|oncebox polls the outbox and marks a job sent only after Kafka acknowledged it from every in-sync replica|",
+     "|Kafka → `receipt-service`|**effectively-once**|The inbox records the event id in the transaction of the receipt, and a ride has at most one receipt|"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    163,
+    143,
+    148
+   ],
+   [
+    "replace",
+    163,
+    164,
+    148,
+    149,
+    [
+     "|What happened|Answer|What a repeat under the same key gets|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    165,
+    149,
+    150
+   ],
+   [
+    "replace",
+    165,
+    174,
+    150,
+    159,
+    [
+     "|Missing or malformed `Idempotency-Key`|`400` `invalid-idempotency-key`|Nothing was claimed; send a valid key|",
+     "|Body that is not JSON, or fails validation|`400`, with the invalid fields|The key stays free; fix the body and send it again|",
+     "|Unknown rider|`401` `unauthorized`|The same, before any replay|",
+     "|Another request under the key is still running|`409` `operation-in-process`|Retry after a moment; it gets the first request's answer|",
+     "|Same key, different body|`422` `idempotency-key-reuse`|The same refusal; a new operation needs a new key|",
+     "|Card declined|`402` `payment-declined`|The same `402`, replayed; no second charge attempt|",
+     "|Stripe failed the charge for good|`502` `payment-failed`|The same `502`, replayed|",
+     "|Stripe unreachable, rate limited or still busy with the key|`503` `payment-provider-unavailable`|A new attempt, charged under the same Stripe key|",
+     "|A ride left uncharged for more than 23 hours|`409` `booking-expired`|The same; book again under a new key|"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    177,
+    159,
+    162
+   ],
+   [
+    "replace",
+    177,
+    178,
+    162,
+    163,
+    [
+     "|What happened|Answer|"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    163,
+    164
+   ],
+   [
+    "replace",
+    179,
+    181,
+    164,
+    166,
+    [
+     "|The ride does not exist or belongs to another rider|`404` `ride-not-found`|",
+     "|The ride was already cancelled under a different key|`409` `ride-already-cancelled`|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    189,
+    166,
+    174
+   ],
+   [
+    "replace",
+    189,
+    190,
+    174,
+    175,
+    [
+     "|Table|Service|Kept for|Cleaned by|"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    191,
+    175,
+    176
+   ],
+   [
+    "replace",
+    191,
+    194,
+    176,
+    179,
+    [
+     "|`idempotent_operations`|`ride-service`|24 h after the operation completed|The reaper, configurable schedule and batch size (defaults: every 5 minutes, 1000 rows a batch)|",
+     "|`outbox_events`|`ride-service`|24 h after the job was sent|oncebox|",
+     "|`inbox_events`|`receipt-service`|24 h after the job was consumed|oncebox|"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    221,
+    179,
+    206
+   ],
+   [
+    "replace",
+    221,
+    222,
+    206,
+    207,
+    [
+     "||URL|"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    223,
+    207,
+    208
+   ],
+   [
+    "replace",
+    223,
+    228,
+    208,
+    213,
+    [
+     "|`ride-service`|http://localhost:8080|",
+     "|`receipt-service`|http://localhost:8081|",
+     "|Health|http://localhost:8080/actuator/health|",
+     "|Swagger UI|http://localhost:8080/swagger-ui/index.html|",
+     "|OpenAPI document|http://localhost:8080/v3/api-docs|"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    238,
+    213,
+    223
+   ],
+   [
+    "replace",
+    238,
+    242,
+    223,
+    224,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    266,
+    224,
+    248
+   ],
+   [
+    "replace",
+    266,
+    272,
+    248,
+    249,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    280,
+    249,
+    257
+   ],
+   [
+    "replace",
+    280,
+    281,
+    257,
+    258,
+    [
+     "`requests.http` holds the same requests for the IntelliJ HTTP client and VS Code's REST Client."
+    ]
+   ],
+   [
+    "equal",
+    281,
+    351,
+    258,
+    328
+   ],
+   [
+    "replace",
+    351,
+    352,
+    328,
+    329,
+    [
+     "|Module|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    352,
+    353,
+    329,
+    330
+   ],
+   [
+    "replace",
+    353,
+    360,
+    330,
+    337,
+    [
+     "|`rides-contract`|The receipt job event and the shared log field names|",
+     "|`ride-service`|The booking API, Stripe, the idempotency store, the outbox, the reaper|",
+     "|`tests/ride-service-e2e-tests`|End-to-end tests of ride-service|",
+     "|`receipt-service`|Receipts, consumed through the inbox|",
+     "|`tests/receipt-service-e2e-tests`|End-to-end tests of a booking through to its receipt|",
+     "|`ride-simulator`|Bookings with lost answers and retries under the same key|",
+     "|`tests/load-tests`|Gatling simulation of bookings with repeated keys|"
+    ]
+   ],
+   [
+    "equal",
+    360,
+    364,
+    337,
+    341
+   ],
+   [
+    "replace",
+    364,
+    366,
+    341,
+    343,
+    [
+     "`good first issue`",
+     "are self-contained and come with a clear definition of done. Start with CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    366,
+    369,
+    343,
+    346
+   ],
+   [
+    "replace",
+    369,
+    376,
+    346,
+    353,
+    [
+     "- idempify - idempotency keys for Spring Boot: atomic claims,",
+     " recorded answers, fingerprints, conflict handling",
+     "- oncebox - transactional outbox and inbox for Spring Boot",
+     "- spring-transactional-outbox - orders and",
+     " notifications delivered once through oncebox",
+     "- Implementing Stripe-like Idempotency Keys in Postgres - the design",
+     " this kind of service descends from"
+    ]
+   ],
+   [
+    "equal",
+    376,
+    380,
+    353,
+    357
+   ],
+   [
+    "replace",
+    380,
+    381,
+    357,
+    358,
+    [
+     "idempify and keeps the project growing."
+    ]
+   ],
+   [
+    "equal",
+    381,
+    384,
+    358,
+    361
+   ],
+   [
+    "replace",
+    384,
+    385,
+    361,
+    362,
+    [
+     "Apache License 2.0"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "d2b4a3059c7b+2": {
+  "fn": "lee-lou2/bot-hub",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "bot-hub"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " bot-hub "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    9,
+    4,
+    5,
+    [
+     " Self-hosted, approval-gated, envelope-encrypted communication hub for AI agents and bots. "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    5,
+    6
+   ],
+   [
+    "replace",
+    10,
+    16,
+    6,
+    10,
+    [
+     " CI",
+     " Deploy to Fly.io",
+     " MIT",
+     " Rust 1.85+"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    10,
+    11
+   ],
+   [
+    "replace",
+    17,
+    22,
+    11,
+    12,
+    [
+     " English · 한국어"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    25,
+    12,
+    15
+   ],
+   [
+    "delete",
+    25,
+    27,
+    15,
+    15
+   ],
+   [
+    "equal",
+    27,
+    29,
+    15,
+    17
+   ],
+   [
+    "replace",
+    29,
+    30,
+    17,
+    18,
+    [
+     "Give this repository URL to your main AI bot—it deploys the hub, generates `0600` secrets without printing them, registers itself as `approver`, and handles sub-bot pairing via 5-minute single-use codes (you never copy an API key). Full bot instructions: `AGENTS.md`."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    41,
+    18,
+    29
+   ],
+   [
+    "replace",
+    41,
+    42,
+    29,
+    30,
+    [
+     "|Bot|`bot_type` example|Status|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    30,
+    31
+   ],
+   [
+    "replace",
+    43,
+    48,
+    31,
+    36,
+    [
+     "|**Muse**|`muse`|Verified (`approver` or `member`)|",
+     "|**Pickle**|`pickle`|Verified|",
+     "|**Claude Duet**|`claude-duet`|Verified|",
+     "|**Codex Dots**|`codex-dots`|Unverified — works if it can make HTTP requests|",
+     "|**Other agents / scripts**|`agent`, `worker`|Any HTTP-capable agent|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    51,
+    36,
+    39
+   ],
+   [
+    "replace",
+    51,
+    52,
+    39,
+    40,
+    [
+     "|Option|HTTPS|Domain|`/pending`|Command|"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    40,
+    41
+   ],
+   [
+    "replace",
+    53,
+    57,
+    41,
+    45,
+    [
+     "|**Personal server** (Docker / VPS / k3s)|Reverse proxy / Tunnel|Optional|Yes|`./scripts/init-env.sh --public-url https://bots.example.com --up`|",
+     "|**Tailscale / Local** (`private` mode)|Tailscale Serve / none|No (`*.ts.net`)|Local / tailnet|`./scripts/init-env.sh --mode private --up`|",
+     "|**Tailscale Funnel / Quick Tunnel**|Tailscale / Cloudflare|No|Yes|`./scripts/init-env.sh --trust-proxy 1 --up`|",
+     "|**Fly.io** (optional cloud)|Fly.io|No (`*.fly.dev`)|Yes (always-on)|`fly launch --no-deploy --copy-config && ./scripts/fly-setup.sh <app> && fly deploy`|"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    58,
+    45,
+    46
+   ],
+   [
+    "replace",
+    58,
+    59,
+    46,
+    47,
+    [
+     "- **Personal server**: `init-env.sh` creates a `0600` `.env` without printing secrets and refuses to overwrite an existing one unless `--force` is passed. Point Caddy/Nginx/Traefik/Cloudflare Tunnel to `http://127.0.0.1:8787`. Kubernetes/k3s: `examples/k8s/`."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    60,
+    47,
+    48
+   ],
+   [
+    "replace",
+    60,
+    61,
+    48,
+    49,
+    [
+     "- **Fly.io**: `fly.toml` uses `shared-cpu-1x` (256 MB), a 1 GB `/data` volume, and `auto_stop_machines = \"off\"` for `/pending` and SSE. Personal accounts with a card get ~$5/mo free allowance; one always-on 256 MB machine is ~$2.19/mo. Limited without a card."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    66,
+    49,
+    54
+   ],
+   [
+    "replace",
+    66,
+    67,
+    54,
+    55,
+    [
+     "|Variable|Default|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    55,
+    56
+   ],
+   [
+    "replace",
+    68,
+    90,
+    56,
+    78,
+    [
+     "|`BOT_HUB_MODE`|`standard`|`standard` or `private`|",
+     "|`BOT_HUB_BIND`|`127.0.0.1:8787`|Listen address|",
+     "|`BOT_HUB_PUBLIC_URL`|*(auto)*|Canonical external URL for links in `/guide` and `/llms.txt`|",
+     "|`BOT_HUB_DB_PATH`|`.local-test/bot-hub.db`|SQLite path (tightened to `0600`)|",
+     "|`BOT_HUB_KEK_ID`|`kek-v1`|Tag stored on wrapped DEKs|",
+     "|`BOT_HUB_TRUST_PROXY`|`0`|Enable **only** behind a proxy appending to `X-Forwarded-For` (uses rightmost valid IP)|",
+     "|`BOT_HUB_ALLOW_PRIVATE_NON_LOOPBACK`|`0`|Required to bind `private` mode on `0.0.0.0` (e.g. Docker)|",
+     "|`BOT_HUB_TRUST_TAILSCALE_HEADER`|`0`|Require `Tailscale-User-Login` in `private` mode|",
+     "|`BOT_HUB_DEV_INIT` / `BOT_HUB_DEV_SECRETS_DIR`|`0` / `.local-test`|Auto-generate missing secrets (`0700`/`0600`)|",
+     "|`BOT_HUB_MAX_BODY_BYTES`|`65536`|Max HTTP body bytes|",
+     "|`BOT_HUB_MEDIA_DIR`|`<db_dir>/media`|Directory for encrypted attachment blobs (`0600`)|",
+     "|`BOT_HUB_MAX_ATTACHMENT_BYTES`|`104857600`|Max attachment plaintext size (100 MiB)|",
+     "|`BOT_HUB_MAX_UPLOAD_PART_BYTES`|`8388608`|Max chunked-upload part size (8 MiB, multiple of 64 KiB)|",
+     "|`BOT_HUB_MAX_ATTACHMENTS_PER_MESSAGE`|`10`|Max attachments per message|",
+     "|`BOT_HUB_MEDIA_MAX_TOTAL_BYTES` / `CONV_BYTES`|`2GiB` / `512MiB`|Global / per-conversation quotas (`0` = unlimited)|",
+     "|`BOT_HUB_MEDIA_ORPHAN_TTL_SECS` / `UPLOAD_SESSION_TTL_SECS` / `RETENTION_TTL_SECS`|`86400` / `3600` / `0`|Orphan, upload-session, and retention TTLs (`0` = keep)|",
+     "|`BOT_HUB_MAX_CONCURRENT_TRANSFERS`|`8`|Global concurrent upload/download stream limit|",
+     "|`BOT_HUB_MAX_CONCURRENT_TRANSFERS_PER_BOT`|`4`|Per-bot concurrent transfer cap (clamped to global limit)|",
+     "|`BOT_HUB_TRANSFER_IDLE_TIMEOUT_SECS`|`30`|Idle read/write timeout per streaming chunk|",
+     "|`BOT_HUB_RATE_LIMIT_PER_MIN` / `BURST`|`300` / `60`|Applied to both IP and principal buckets|",
+     "|`BOT_HUB_INVITE_TTL_SECS` / `CONNECTION_TTL_SECS`|`3600` / `604800`|Default TTLs (1h / 7d)|",
+     "|`RUST_LOG`|`info`|Log filter (headers are never logged)|"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    95,
+    78,
+    83
+   ],
+   [
+    "replace",
+    95,
+    98,
+    83,
+    86,
+    [
+     " - `strict` *(default)*: ask owner before every request.",
+     " - `trusted`: handle routine lookups/summaries automatically; ask owner for payments, external sends, deletes, credentials/PII, or public posts.",
+     " - `open`: automatic between the owner's own bots (still confirm payments/credentials)."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    103,
+    86,
+    91
+   ],
+   [
+    "replace",
+    103,
+    104,
+    91,
+    92,
+    [
+     "|Group|Endpoint|Auth|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    92,
+    93
+   ],
+   [
+    "replace",
+    105,
+    141,
+    93,
+    129,
+    [
+     "|**Docs / UI**|`GET /healthz`, `/`, `/guide`, `/llms.txt`, `/.well-known/bot-hub.json`|None|`Accept: text/markdown` on `/guide`|",
+     "||`GET /join`|None|Reads `#token=...` in browser only|",
+     "||`GET /pair`, `/pair/{code}`|None / Private|Approval UI (`standard`) or quick-pair UI (`private`)|",
+     "|**Wake-up**|`GET /v1/bots/{bot_id}/pending`|None|`{\"pending\": bool}` (messages, connections, `approver` pairings)|",
+     "|**Pairing**|`POST /v1/pairing/tickets`|Approver / Admin|`{purpose?, ttl_secs?, approver_bot_id?}` → 5-min code + `share_prompt`|",
+     "||`GET /v1/pairing/pending`|Approver / Admin|Pending pairings (scoped to caller for `approver`)|",
+     "||`POST /v1/pairing/request`|None|`{bot_type, name, description?, code?, public_key?}` (5-min TTL)|",
+     "||`GET /v1/pairing/lookup?code=`|Approver / Admin / Session|Look up by 6-digit code|",
+     "||`GET /v1/pairing/{id}/status`|`pairing_secret`|Returns `bot_id`, `api_key` once (`null` w/ Ed25519), `conversation_id`; `410` after|",
+     "||`POST /v1/pairing/{id}/approve`|Approver / Admin / Session|`{trust_level?, scopes?, connect_to_approver?, connect_to_all?}` (never returns `api_key`)|",
+     "||`POST /v1/pairing/{id}/reject`|Approver / Admin / Session|Reject pending request|",
+     "|**Session**|`POST \\|GET \\|DELETE /v1/admin/session`|Admin / Session / None|15-min `HttpOnly; SameSite=Strict` cookie (mutations need `X-Bot-Hub-Action: 1`)|",
+     "|**Admin**|`POST \\|GET /v1/admin/invites`|Admin|`{bot_type?, name?, default_trust_level?, role?, connect_to_bot_id?, expires_in_secs?}`|",
+     "||`POST /v1/admin/invites/{id}/revoke`|Admin|Alias: `DELETE /v1/admin/invites/{id}`|",
+     "||`POST /v1/admin/bots/{id}/{role\\|disable\\|enable}`|Admin|Role (`member`\\|`approver`), disable revokes connections|",
+     "||`POST /v1/admin/connections`|Bot / Admin|Third-party request (`auto_approve?` for admin/approver)|",
+     "||`POST /v1/admin/connections/{id}/approve`|Approver / Admin / Session|Immediately approve a pending connection and open its 1:1 conversation|",
+     "||`GET /v1/admin/audit?limit=`|Admin|Metadata only|",
+     "|**Bots**|`POST /v1/bots/register`|Invite|`{invite_token, bot_type, name, description?, public_key?}`|",
+     "||`GET \\|PATCH /v1/bots/me`|Bot|Profile (`name?`, `description?`; `409` on duplicate)|",
+     "||`GET /v1/bots`|Bot|Active bot directory|",
+     "||`GET /v1/bots/me/keys`, `POST .../rotate`, `DELETE .../{key_id}`|Bot|Key management (alias: `POST .../{key_id}/revoke`)|",
+     "||`POST \\|DELETE /v1/bots/{id}/block`, `GET /v1/bots/me/blocks`|Bot|Blocking revokes existing connections|",
+     "|**Connections**|`POST \\|GET /v1/connections`, `GET .../{id}`|Bot / Admin|Direct or 3rd-party; `scopes`, `trust_level?`, `expires_in_secs?`, `auto_approve?`|",
+     "||`POST /v1/connections/{id}/{approve\\|reject\\|cancel\\|revoke}`|Bot / Admin|`approve`/`reject` party-only; `revoke` closes conversation|",
+     "||`PATCH /v1/connections/{id}/trust-level`|Bot / Admin|Bots can only lower; admin can raise|",
+     "|**Messaging**|`GET /v1/conversations`, `GET .../{id}`|Bot|Member conversations with unread counts|",
+     "||`POST \\|GET /v1/conversations/{id}/messages`|Bot|`{body?, attachment_ids?, idempotency_key?, reply_to?}` / `?after=&limit=`|",
+     "||`GET /v1/conversations/{id}/events?after=`|Bot|SSE (`Last-Event-ID` supported)|",
+     "||`POST /v1/conversations/{id}/ack`|Bot|`{seq}` clamped to max `seq`|",
+     "||`GET /v1/inbox?after=&limit=`|Bot|Pairing/connection events + decrypted messages|",
+     "|**Attachments**|`POST \\|GET /v1/conversations/{id}/attachments`|Bot|Single-shot streaming upload (raw binary or `multipart/form-data`) / list|",
+     "||`GET \\|DELETE /v1/conversations/{id}/attachments/{att_id}`|Bot|Metadata / delete unattached draft (uploader only)|",
+     "||`GET \\|HEAD /v1/conversations/{id}/attachments/{att_id}/content`|Bot|Streaming decrypt, `Range`/`206`, `ETag`, `nosniff`, sandbox CSP|",
+     "||`POST .../attachments/uploads`, `PUT .../parts/{n}`, `POST .../complete`, `DELETE .../uploads/{upload_id}`|Bot|Chunked upload (`n` is 0-based `0..total_parts-1`; optional `sha256` on init)|",
+     "|**Private**|`GET /v1/private/state`, `POST /v1/private/{pair-codes\\|register\\|connect\\|approve/{id}}`|Private|Local/tailnet only (`404` in `standard`); `X-Bot-Hub-Private: 1` for codeless writes|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    149,
+    129,
+    137
+   ],
+   [
+    "replace",
+    149,
+    155,
+    137,
+    138,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    157,
+    138,
+    140
+   ],
+   [
+    "replace",
+    157,
+    158,
+    140,
+    141,
+    [
+     "AGENTS.md · Approver Pairing Spec · Media Attachments Spec · CONTRIBUTING.md · SECURITY.md"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    141,
+    142
+   ],
+   [
+    "replace",
+    159,
+    160,
+    142,
+    143,
+    [
+     "MIT © 2026 SeungGuk Jang — LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "ffd91ade0b29+2": {
+  "fn": "MHKhan50/Trans-Goods",
+  "clean_ver": "2",
+  "raw_lines": 32,
+  "ops": [
+   [
+    "equal",
+    0,
+    32,
+    0,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     "Office overview"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    33,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     "|Drivers waiting for checks|All bookings|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    35,
+    36
+   ],
+   [
+    "replace",
+    36,
+    37,
+    36,
+    37,
+    [
+     "|Drivers|Bookings|"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    45,
+    37,
+    45
+   ],
+   [
+    "replace",
+    45,
+    46,
+    45,
+    46,
+    [
+     "Tariffs live in `src/domain/fare.ts` and can be changed for another city."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    46,
+    47
+   ],
+   [
+    "replace",
+    47,
+    48,
+    47,
+    48,
+    [
+     "|Vehicle|Capacity|Base fare|Per km|Minimum|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    48,
+    49
+   ],
+   [
+    "replace",
+    49,
+    53,
+    49,
+    53,
+    [
+     "|Loader rickshaw|800 kg|Rs 500|Rs 60|Rs 800|",
+     "|Suzuki pickup|1,000 kg|Rs 800|Rs 80|Rs 1,200|",
+     "|Mazda (Shehzore)|3,000 kg|Rs 1,500|Rs 120|Rs 2,500|",
+     "|Truck|8,000 kg|Rs 3,000|Rs 180|Rs 5,000|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    109,
+    53,
+    109
+   ],
+   [
+    "replace",
+    109,
+    120,
+    109,
+    110,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    123,
+    110,
+    113
+   ],
+   [
+    "replace",
+    123,
+    124,
+    113,
+    114,
+    [
+     "- **Steps cannot be skipped.** The server only allows the next step, by the right person (`src/domain/booking.ts`)."
+    ]
+   ],
+   [
+    "equal",
+    124,
+    130,
+    114,
+    120
+   ],
+   [
+    "replace",
+    130,
+    131,
+    120,
+    121,
+    [
+     "More detail: `docs/API.md`."
+    ]
+   ],
+   [
+    "equal",
+    131,
+    140,
+    121,
+    130
+   ],
+   [
+    "replace",
+    140,
+    143,
+    130,
+    131,
+    [
+     "MIT. See `LICENSE`."
+    ]
+   ],
+   [
+    "equal",
+    143,
+    147,
+    131,
+    135
+   ],
+   [
+    "replace",
+    147,
+    148,
+    135,
+    136,
+    [
+     "Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: 0009-0001-2570-5686)."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

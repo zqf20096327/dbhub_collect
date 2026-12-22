@@ -4258,5 +4258,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b0d75d420caf": {
+  "identity": {
+   "one_liner": "以 Postgres 扩展形式提供全文检索、向量检索与分析聚合能力的数据库方案",
+   "review": "ParadeDB 通过 pg_search 扩展在 Postgres 内实现全文搜索、向量检索与聚合分析，使应用数据与搜索引擎共存于同一数据库并保持标准 SQL 与 ACID 事务。其核心依赖 pgrx、Tantivy 和 Apache DataFusion。README 提供本地安装脚本与 ParadeDB Cloud、自托管两种部署方式，社区版采用 AGPL v3.0 许可证。",
+   "highlights": [
+    "提供 BM25 评分的全文搜索，包含分词器、Token 过滤器、高亮与 Top K 能力",
+    "支持向量搜索，兼容 pgvector，并提供过滤检索、距离度量、召回调优与量化功能",
+    "支持混合搜索、JOIN，以及基于列式存储的桶与指标聚合、Facets 分析"
+   ],
+   "use_cases": [
+    "希望在单个 Postgres 实例中同时运行应用数据与全文/向量搜索的团队",
+    "需要 BM25 全文检索、过滤式向量搜索或混合搜索的检索类应用",
+    "基于 Postgres 进行聚合、Facets 等分析型查询的 HTAP 场景"
+   ]
+  },
+  "sha": "b0d75d420caf",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0fe4fdaa954a": {
+  "identity": {
+   "one_liner": "基于 Gexbot API 的 Go/Wails 桌面行情终端，本地 SQLite 存储会话历史。",
+   "review": "Market Terminal 是一个读取 Gexbot API 的桌面应用，采用 Go 后端加 Wails v3 WebView 前端，将每个交易会话的现货、伽马价位与期权希腊字母阶梯写入本地 SQLite 文件，供日后回放而无需再次调用 API。它需要有效的 Gexbot API 密钥，可收集的范围由订阅档位决定。数据写在可执行文件旁的目录中，全量标的约每会话 4 GB。项目声明独立于 Gexbot，非财务建议。",
+   "highlights": [
+    "按标的定时轮询采集，并提供启动补齐、每 30 分钟盘中缺口填充与收盘归档三路恢复流程，配合账本避免重复下载",
+    "图表窗口支持 Classic/State/Gamma/Delta/Vanna/Charm 等期权剖面阶梯，可停靠、叠加、独立窗口，并以 1x–64x 逐样本回放会话",
+    "数据以每标的一对 SQLite 文件（图表行与剖面阶梯）写入磁盘，设置中可配置保留天数进行清理"
+   ],
+   "use_cases": [
+    "持有 Gexbot 订阅密钥、需要保存并回放每个会话伽马敞口与期权剖面数据的用户",
+    "收盘后离线查看盘中历史阶梯与图表，而不再消耗 API 配额",
+    "以归档模式（archive only）在无人盯盘时由收盘恢复流程整日采集指定标的"
+   ]
+  },
+  "sha": "0fe4fdaa954a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a5637f19ed5": {
+  "identity": {
+   "one_liner": "多线程 C++17 键值存储引擎，基于跳表与 FNV-1a 校验 WAL。",
+   "review": "SIMEX-KV 是用 C++17 编写的多线程键值存储引擎，数据结构采用概率性跳表，写入通过带 FNV-1a 校验和的 WAL 记录并支持损坏恢复与压缩，同时提供毫秒级 TTL 过期、前缀 SCAN、原子计数器和跨平台（POSIX/Winsock2）TCP 服务器。适合需要本地部署简单 KV 服务的开发者，通过 make 构建，用 --port 与 --wal 参数启动。README 中的基准数据基于 g++ 12.2.0 -O2 单机测得。",
+   "highlights": [
+    "提供 SET/GET/DEL、MSET/MGET、INCR/DECR、TTL/EXPIRE、前缀 SCAN 等文本协议命令",
+    "WAL 带 FNV-1a 校验和，支持损坏恢复与 COMPACT 压缩",
+    "TCP 服务端基于 POSIX/Winsock2，可跨平台运行"
+   ],
+   "use_cases": [
+    "本地或内网部署简单的 TCP 键值服务",
+    "需要带 TTL 过期与持久化 WAL 的键值存储学习/实验场景",
+    "需要原子计数器与前缀扫描的轻量数据存取任务"
+   ]
+  },
+  "sha": "7a5637f19ed5",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

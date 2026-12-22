@@ -4159,5 +4159,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eb279afaf364": {
+  "identity": {
+   "one_liner": "面向 Convex 应用的技能包，为编码代理提供工作流、编码、安全与写作等 14 项 SKILL.md 指令。",
+   "review": "builder-skills 提供 14 项以 SKILL.md 形式编写的技能，用于指导编码代理执行多步工作流：维护 task.md、changelog.md、files.md 并与 git 同步，拦截可能丢弃工作的 git 命令，在部署前执行 sec-check 安全检查（含密钥扫描与逐函数审查）。通过 npx builder-skills 安装，支持 Claude Code、Codex、Cursor、OpenCode 等 agent 目录。Convex API 知识依赖官方 Convex skills，本包不覆盖；pr-evidence 与 wrap 需本机已装 Chrome。",
+   "highlights": [
+    "提供 workflow、create-prd、sec-check、write、pr-evidence 等 14 项技能，每项对应一个可编辑的 SKILL.md 文件",
+    "安装器自动识别项目中的 agent 文件夹（.claude/skills、.codex/skills、.cursor/skills 等），支持 --target、--link 及 skills.sh 安装方式",
+    "sec-check 附带密钥扫描脚本，覆盖泄露密钥、无鉴权公开函数、未签名 webhook、提示注入等检查项；pr-evidence 仅在本机截图并生成图片，不自动发布"
+   ],
+   "use_cases": [
+    "使用 Claude Code、Codex、Cursor 等 agent 开发 Convex 应用时，为代理配置统一的流程、安全与文档同步规则",
+    "部署前或开源仓库前运行 sec-check 检查泄露密钥与未鉴权函数",
+    "生成 PR/issue 的前后对比截图证据，或将本地 AI 编码日志汇总为 PNG/Markdown/HTML 统计卡片"
+   ]
+  },
+  "sha": "eb279afaf364",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c7493f05c36": {
+  "identity": {
+   "one_liner": "基于原生 PostgreSQL 的开源能源交易与风险管理（ETRM）系统",
+   "review": "LeanETRM 是面向电力、天然气、原油、LNG 及 NGL 的开源 ETRM 系统，覆盖交易捕获、估值风险、结算等环节，部分工作流仍在规划中。核心机制包括运行在未修改 PostgreSQL 上的双时态账本、连通计算图和不可变情景分层，供交易、调度、风控、结算与会计团队使用，支持本地以合成数据预览。",
+   "highlights": [
+    "在未修改的 PostgreSQL 上实现双时态账本，业务事实保留生效时间与知识时间坐标，不覆盖历史",
+    "提供交易捕获（期货、期权、掉期、PPA、FTR/CRR、FX 远期/掉期）、估值风险、结算与盈亏报告能力",
+    "支持连接计算图、不可变情景叠加层（最多 64 层）与按单位工具复用 Side 的经济参数缩放"
+   ],
+   "use_cases": [
+    "电力、天然气、原油、LNG/NGL 商品交易的前中后台一体化记录与风险管理",
+    "多货币环境下的 FX 表、汇率换算与报告货币 P&L 计算",
+    "对计算可审计性有要求、需保留完整历史与修正线索的交易与结算台账"
+   ]
+  },
+  "sha": "4c7493f05c36",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45f894158dcd": {
+  "identity": {
+   "one_liner": "面向 Hermes Agent 的插件，为聊天助手提供子代理委派与 SQLite 任务账本",
+   "review": "Hermes Super Agent（原名 proactive-agent，0.2.0 起更名）是 Hermes Agent 的插件，在单个聊天助手内引入主代理与后台子代理的分工：主代理保持对话响应，子代理处理耗时任务，结果经验证后回报并记录到本地 ledger.db。插件以纯 Python hooks 与 tool_execution 中间件运行在 Hermes 进程内，不产生额外 LLM 调用，需外部消息渠道配合 gateway_mode: background 配置。适用于在微信等消息应用中使用 Hermes 的用户。",
+   "highlights": [
+    "通过 turn 时间预算（60 秒提醒、120 秒暂停编辑与命令）保持聊天响应，超 30 秒的前台命令自动转入后台",
+    "为 delegate_task 附带结构化简报，包含用户最近 6 条消息、USER.md/MEMORY.md、运行中子代理及其正在修改的文件",
+    "跨子代理整个运行周期跟踪工具调用，对重复同参同结果的调用在第 3 次警告、第 5 次停止"
+   ],
+   "use_cases": [
+    "通过消息应用（如微信）与 Hermes 助手对话，同时后台执行构建、测试等耗时任务",
+    "多个子代理并行工作且需避免同时修改同一文件的场景",
+    "需要任务历史持久化与人工决策介入（needs_decision）的长时间自动化任务"
+   ]
+  },
+  "sha": "45f894158dcd",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "524f4c695b2f": {
+  "identity": {
+   "one_liner": "基于 Wails 3 + Go 的本地会议录音笔记应用，设备端语音识别。",
+   "review": "Oatara 是运行于 macOS/Windows/Linux 的会议录音与转写桌面应用，语音识别在设备端完成，支持同时采集麦克风与系统音频，并通过 ACP agents 或本地模型生成笔记。构建需 Go 1.26 与 Bun 1.2+；M4A 等格式导入依赖 PATH 中的 FFmpeg；macOS 下载版为自签名构建，首次启动需在隐私设置中手动放行。",
+   "highlights": [
+    "内置 ASR Market 列出可本地运行的开放语音模型（如 Parakeet v3、SenseVoice、Whisper large v3 等），支持逐行下载、暂停、续传与卸载",
+    "说话人分离使用 pyannote segmentation 3.0 与 NVIDIA NeMo TitaNet 嵌入模型，首次转写自动下载约 45 MB",
+    "应用二进制可经 --mcp 以 stdio 向 MCP 客户端提供 list_meetings、search_meetings、get_meeting 三个只读工具，读取同一 SQLite 数据库"
+   ],
+   "use_cases": [
+    "在本地设备录音并转写会议，支持麦克风与系统音频同时采集",
+    "通过 MCP 客户端检索和查询会议转写记录（只读）",
+    "根据语言选择专用 ASR 模型转写多语种音频，或导入 M4A/OGG/Opus 等格式文件（需 FFmpeg）"
+   ]
+  },
+  "sha": "524f4c695b2f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c61da46a4cbe": {
+  "identity": {
+   "one_liner": "面向 Node.js 与 AI Agent 的无容器 Wasm 沙箱，基于 WASI 0.3 与 SQLite 文件系统。",
+   "review": "nanocell 是一个运行于 Node.js 的本地沙箱运行时，为 AI Agent 提供三层执行环境：L1 进程内运行 QuickJS-NG（TypeScript/JS）与 Monty Python，L2 通过 Wasmtime 运行 Brush Bash 与 90 余个 Rust WASI CLI 工具，L3 可选启动 Wasm 内 Linux（默认 Debian 用户态）。三层共享同一 SQLite 事务性虚拟文件系统、路径级 rw/ro/deny 策略与 registerTool 主机桥。适用于需要在无 Docker/VM 条件下为 Agent 提供命令执行能力的场景；需 Node.js 22.18+，L3 需 Node.js 24+。",
+   "highlights": [
+    "三层执行模型共享同一 SQLite 虚拟文件系统（CAS 去重、快照/回滚、CoW 主机目录覆盖）与统一路径安全策略",
+    "L1/L2 进程内与 WASI 0.3 执行，包含 Bash shell、QuickJS-NG、Monty Python 及 90+ Rust CLI 组件；L3 可选 Wasm-Linux 或 macOS Seatbelt / Linux bubblewrap 原生后端",
+    "提供 Vercel AI SDK 适配器（@nanocell/ai-sdk）与 DeepSeek Harness 的 Cordos 插件（@nanocell/dsh-nanocell）等一方适配"
+   ],
+   "use_cases": [
+    "为 AI Agent 框架（Vercel AI SDK、DeepSeek Harness）提供本地命令执行工具沙箱",
+    "在 Windows/macOS/Linux 上通过统一虚拟文件系统运行 Bash 管道、TypeScript/JS 与 Python 脚本",
+    "需要快照、回滚与 CoW 挂载，且不改动主机文件的自动化脚本执行环境"
+   ]
+  },
+  "sha": "c61da46a4cbe",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

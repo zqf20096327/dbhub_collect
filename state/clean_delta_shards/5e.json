@@ -46197,5 +46197,173 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "348620be54e4+2": {
+  "fn": "nestjs/example-multi-tenant-saas",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "This is the finished application of the tutorial Build a multi-tenant SaaS backend in Node.js in the NestJS documentation. The tutorial builds it step by step and explains every decision; this repository is the result, ready to clone."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    24,
+    3,
+    24
+   ],
+   [
+    "replace",
+    24,
+    28,
+    24,
+    25,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    30,
+    25,
+    27
+   ],
+   [
+    "replace",
+    30,
+    31,
+    27,
+    28,
+    [
+     "The API listens on http://localhost:3000, with Swagger UI at http://localhost:3000/docs. The tutorial's Try it section walks through every endpoint with `curl`."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    36,
+    28,
+    33
+   ],
+   [
+    "replace",
+    36,
+    44,
+    33,
+    41,
+    [
+     "|Endpoint|Section of the tutorial|",
+     "|---|---|",
+     "|`POST /auth/sign-up`, `POST /auth/token`, `POST /auth/token/refresh`, `POST /auth/token/revoke`, `GET /me`, `GET /health/live`, `GET /health/ready`|Start from the JWT API|",
+     "|`POST /orgs`, `GET /orgs`, `GET /orgs/:orgId/audit-events` (admin)|Create organizations|",
+     "|`GET /orgs/:orgId/projects`, `POST /orgs/:orgId/projects`, `GET /orgs/:orgId/projects/:projectId`, `DELETE /orgs/:orgId/projects/:projectId` (admin)|Scope every query to the organization, Give each organization its own DI sub-tree|",
+     "|`GET /orgs/:orgId/members`, `PATCH /orgs/:orgId/members/:userId` (admin), `DELETE /orgs/:orgId/members/:userId` (admin)|Never lose the last owner|",
+     "|`POST /orgs/:orgId/invitations` (admin), `POST /invitations/accept`|Invite members by email|",
+     "|`GET /docs`|Swagger UI|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    47,
+    41,
+    44
+   ],
+   [
+    "replace",
+    47,
+    61,
+    44,
+    58,
+    [
+     "|Path|What it holds|",
+     "|---|---|",
+     "|`src/main.ts`|bootstrap on the Node adapter, security headers, CORS, JSON logs in production, Swagger UI|",
+     "|`src/app.module.ts`|NestJS Observe, config, database, authentication, mail, throttler, validation pipe, the context id strategy|",
+     "|`src/config.ts`|the environment schema|",
+     "|`src/database/schema.ts`|Drizzle tables: users, organizations, memberships, invitations, projects, audit_events, refresh_tokens|",
+     "|`src/auth/`, `src/users/`, `src/health/`|sign-in and health checks, from the JWT tutorial|",
+     "|`src/organizations/`|organizations, members, the `OrganizationGuard` and the `@MinRole()` and `@CurrentMembership()` decorators|",
+     "|`src/projects/`|the tenant's projects, through a durable `ProjectsService`|",
+     "|`src/tenancy/`|the context id strategy: one DI sub-tree per organization|",
+     "|`src/invitations/`|invitations and their mail|",
+     "|`src/audit/`|the audit log helper|",
+     "|`test/`|e2e tests on PostgreSQL: the tenant boundary, the durable providers, invitations, the last-owner races, the refresh-token store|",
+     "|`drizzle/`|migrations|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    72,
+    58,
+    69
+   ],
+   [
+    "replace",
+    72,
+    73,
+    69,
+    70,
+    [
+     "NestJS 12 on the Node adapter, Zod validation, `@nestjs/authentication`, Drizzle and PostgreSQL, `@nestjs/mail`, durable providers, `@nestjs/throttler`, `@nestjs/swagger`, `@nestjs/terminus`, NestJS Observe, and Vitest."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    78,
+    70,
+    75
+   ],
+   [
+    "replace",
+    78,
+    79,
+    75,
+    76,
+    [
+     "The app is wired for NestJS Observe, which records every request with a trace of its spans, SQL statements included, and its errors and logs. It sends nothing until it has a key pair: `npx @nestjs/observe link` writes `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` into `.env`. In production, set them in the platform's environment, since `start:prod` doesn't load `.env`."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    81,
+    76,
+    78
+   ],
+   [
+    "delete",
+    81,
+    82,
+    78,
+    78
+   ],
+   [
+    "equal",
+    82,
+    83,
+    78,
+    79
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

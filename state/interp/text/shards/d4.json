@@ -3697,5 +3697,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "33bf1da166cc": {
+  "identity": {
+   "one_liner": "Go 编写的 Discord 存档 CLI，将消息归档到本地 SQLite",
+   "review": "discrawl 是一个 Go 编写的命令行工具，将 Discord 服务器数据和 Discord Desktop 缓存消息导入本地 SQLite，用于离线搜索、SQL 查询和终端浏览。支持 bot 同步、缓存导入、Git 快照发布与订阅等多种数据来源。同步受 Discord 速率限制影响，历史回填大群耗时较长。",
+   "highlights": [
+    "支持四种数据来源：bot 同步、Desktop 缓存导入（wiretap）、Git 快照订阅、远程只读归档",
+    "内置 FTS5 全文搜索且无需外部服务，语义/混合搜索需另行配置 embedding 提供方",
+    "publish 可将归档写成分片 Git 快照，订阅方读取时无需 Discord 凭据；快照排除 wiretap 私信"
+   ],
+   "use_cases": [
+    "需要持久保存服务器消息历史并进行本地搜索与 SQL 分析",
+    "从 Discord Desktop 本地缓存恢复已缓存的私信内容（仅本地使用）",
+    "通过 Git 快照向无 Discord 凭据的读者共享只读归档"
+   ]
+  },
+  "sha": "33bf1da166cc",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d5174f3965f7": {
+  "identity": {
+   "one_liner": "多渠道临时邮箱聚合服务，统一 REST API 并自动轮询提取验证码",
+   "review": "Mail Hub 是一个自托管的临时邮箱聚合服务，通过统一 REST API 对接 10+ 邮件提供商，提供自动轮询收件和验证码提取。支持 Outlook、iCloud 别名、域名邮箱等账号池管理，内置中文 Web 面板和 Tampermonkey 浏览器助手。数据存于 SQLite，AGPL-3.0 许可，适合需要批量管理临时邮箱的 API 使用者。",
+   "highlights": [
+    "统一 REST API 聚合 10+ 内置邮件渠道，按设定顺序自动调度并支持 /api/dispatch/preview 预演",
+    "自动提取数字、字母数字、链接型验证码，附 Tampermonkey 脚本在网页上自动填入地址和验证码",
+    "支持自定义 REST/GraphQL 渠道、Gmail 别名生成、Cloudflare Worker 域名收件及子域名 SMTP 网关"
+   ],
+   "use_cases": [
+    "自动化流程中批量创建临时邮箱并提取注册验证码",
+    "用自己的域名（Cloudflare Worker 或独立 SMTP 网关）接收邮件并分拣",
+    "通过中文 Web 面板集中管理 Outlook、iCloud 别名、IMAP 域名邮箱等账号池"
+   ]
+  },
+  "sha": "d5174f3965f7",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c4de2bc3f95": {
+  "identity": {
+   "one_liner": "自托管开源工时与考勤系统，含个人与团队双模式",
+   "review": "OpenClockwork 是一个基于 PostgreSQL、NestJS 与 React 的自托管工时与考勤应用，通过 Docker Compose 部署，以响应式 PWA 使用。Solo 模式面向独立职业者记录个人工时与客户项目，Team 模式支持员工考勤、排班、请假与审批流程，并可用平板 QR/PIN 终端打卡。工作规则按组织显式配置，整个部署使用单一时区（TZ，默认 UTC）。",
+   "highlights": [
+    "提供 Solo 与 Team 两种安装级运行模式，共享同一 PostgreSQL、API 与 PWA",
+    "支持 QR/PIN 平板打卡终端，含可选 GPS 地理围栏与工间休息打戳",
+    "提供德语、英语、瑞典语界面，支持 OpenAPI 与 Socket.IO 的 API"
+   ],
+   "use_cases": [
+    "独立职业者记录个人工时并生成客户工时表",
+    "组织管理员工考勤、排班、请假与审批流程",
+    "使用共享平板终端进行现场打卡与活动选择"
+   ]
+  },
+  "sha": "4c4de2bc3f95",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d9e78e1aa58": {
+  "identity": {
+   "one_liner": "基于 Go 与 SQLite 的自托管书签管理网页服务",
+   "review": "网址收藏夹是一个自托管的网页服务，用 Go 后端和 Vue.js 前端构建，数据存于本地 SQLite，前端已打包进单个程序文件。支持多用户账号隔离、浏览器扩展双向同步、HTML/JSON 导入导出、备份恢复。提供 Windows/macOS/Linux 二进制、Docker 镜像与飞牛 fnOS 安装包，默认监听 8901 端口，首个注册账号为管理员。",
+   "highlights": [
+    "支持文件夹嵌套、拖拽排序、批量操作、搜索标题/网址/备注",
+    "提供 Edge/Chrome/Firefox 浏览器扩展，通过 API Key 实现书签和文件夹双向同步",
+    "支持多用户逻辑隔离（同一 SQLite 数据库）及管理员后台管理其他用户数据"
+   ],
+   "use_cases": [
+    "在 NAS 或服务器上自托管个人/家庭书签库，供多个账号分别使用",
+    "从 Edge/Chrome/Firefox/Brave 导入现有书签并集中管理",
+    "通过浏览器扩展在浏览器与应用之间双向同步书签"
+   ]
+  },
+  "sha": "1d9e78e1aa58",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3d1d81a1a464": {
+  "identity": {
+   "one_liner": "macOS 桌面数据库客户端，支持六种数据库并内置 SSH 隧道",
+   "review": "DBDock 是基于 Tauri 2、Rust 与 React 构建的 macOS 桌面数据库客户端，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB 和 Cloudflare D1。面向需要在本地管理多种数据库连接的开发者，提供 SSH 隧道、连接分组、环境标签、SQL 编辑器、Vim 模式和多语言界面。README 明确警告：v1.5.1 中编辑以 $ 开头字段名的 MongoDB 文档时，保存可能丢失同级字段，修复尚未发布。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB 与 Cloudflare D1 六种数据库连接，可经 ssh-agent、密钥文件或密码建立 SSH 隧道",
+    "SQL 编辑器提供上下文感知补全、可视化执行计划、带 SQL 预览的表格网格编辑，以及 CSV/JSON 数据导入和查询导出",
+    "连接管理包含分组树、环境标签、批量健康检查，支持从 TablePlus、DBeaver 及多种连接 URL 格式导入，导出可采用 AES-256-GCM 加密"
+   ],
+   "use_cases": [
+    "开发者在本机通过 SSH 隧道访问远程 MySQL、PostgreSQL 等数据库并执行 SQL 查询",
+    "管理多环境数据库连接，利用环境标签和生产连接红色描边及 SQL 保护确认机制区分操作",
+    "使用 Redis 键浏览器浏览键值、TTL 及命令控制台，或在 MongoDB Shell 中运行 find、aggregate 等命令"
+   ]
+  },
+  "sha": "3d1d81a1a464",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "80e107d472c2": {
+  "identity": {
+   "one_liner": "独立的 MySQL SQL 迁移管理命令行工具，用纯 SQL 编写 up/down 迁移。",
+   "review": "migy 是一个 Go 编写的独立命令行工具，用于管理 MySQL 数据库的 SQL 迁移，迁移文件为纯 SQL（up/down 成对）。它通过 _migrations 表记录已应用的迁移，check 命令在临时数据库中执行 up/down 并比对 schema 与数据以验证可回滚性，另提供快照生成、状态查看等功能。适用于希望直接以 SQL 控制数据库 schema 的团队或个人。注意：该仓库已归档，项目已并入 migsql。",
+   "highlights": [
+    "迁移以纯 SQL 编写，生成 up.sql/down.sql 成对文件，不依赖 DSL 或 ORM",
+    "check 命令在临时数据库中按顺序执行迁移并比对 schema 与数据，验证 down 迁移的可逆性，可用 migy:ignore 注释排除指定列",
+    "check、snapshot、list 等操作无需连接数据库即可运行；list 可输出 SQL 文件列表供管道脚本使用"
+   ],
+   "use_cases": [
+    "在 MySQL 项目中以文件化 SQL 管理数据库 schema 变更历史",
+    "在应用迁移前验证 up/down 迁移可完整回滚（schema 与数据一致）",
+    "生成特定版本的全量 schema 快照文件，用于初始化新数据库或接入 CI/CD 脚本"
+   ]
+  },
+  "sha": "80e107d472c2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "73fe8f98d412": {
+  "identity": {
+   "one_liner": "基于 Java 21 与 Spring Boot 的快递物流跟踪 REST API 后端",
+   "review": "该项目是一个快递物流跟踪系统的后端 REST API，基于 Java 21 与 Spring Boot 构建，管理客户、仓库、配送员、货件、包裹、支付与跟踪记录。采用 Controller→Service→Repository→Entity 分层架构，货件状态通过状态机控制流转，运费由服务端按包裹重量与易碎性计算。运行需 Java 21 与 MySQL 8.x，测试使用内存 H2 数据库，提供 Swagger UI 文档与健康检查端点。",
+   "highlights": [
+    "提供客户、仓库、配送员、货件、包裹、支付与跟踪历史的全套 CRUD 与查询接口，支持按跟踪号、状态、路线、配送日期等条件检索",
+    "实现货件生命周期状态机（PENDING → PICKED_UP → IN_TRANSIT → OUT_FOR_DELIVERY → DELIVERED），运费由服务端按包裹重量与易碎标志以 BigDecimal 计算",
+    "提供 OpenAPI/Swagger 文档、Actuator 健康与指标端点、31 个 JUnit 5 测试，支持 dev/prod/test 三个配置档案及 Docker Compose 部署"
+   ],
+   "use_cases": [
+    "需要快递物流跟踪后端 API 的学习或开发参考项目",
+    "基于 Spring Boot 分层架构与 JPA 状态机实现的实践场景",
+    "部署到 Render、TiDB Cloud 或 Docker Compose 环境的云托管后端服务"
+   ]
+  },
+  "sha": "73fe8f98d412",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

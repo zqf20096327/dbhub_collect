@@ -3889,5 +3889,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "61ac1e35d9ae": {
+  "identity": {
+   "one_liner": "自托管的黑暗世界跑团 AI 守秘人 Web 应用，本地 LLM 驱动",
+   "review": "ShadowRealms AI 是一个用于运行 World of Darkness 团录的 Web 应用：每个团录创建时选择 Classic（oWoD Revised）或 V5 规则，服务器从角色卡计算骰池并投骰。语言模型通过 llama-swap 或 LM Studio 在本机运行，配合 ChromaDB 中的 RAG 记忆与规则书检索。支持 Docker 或原生安装，界面与守秘人支持英语和希腊语，语音（TTS 与 Whisper 转写）运行在可选的语音服务中。",
+   "highlights": [
+    "实现 Classic Revised 与 V5 两版掷骰规则，骰子由服务器投掷并在聊天中生成骰卡",
+    "支持 Piper/Pocket TTS 朗读与 Whisper/tinyasr 转写的语音消息，全部运行在自有服务器",
+    "模型按角色分工（英语/希腊语守秘人、翻译、分类器等），按需加载并通过 llama-swap 共享 GPU"
+   ],
+   "use_cases": [
+    "自托管运行 oWoD Classic 或 V5 团录，由本地 LLM 担任守秘人",
+    "英语与希腊语混合团，玩家可跨语言读写聊天",
+    "需要角色卡创建器、只读角色卡与 PDF 导出的跑团团务管理"
+   ]
+  },
+  "sha": "61ac1e35d9ae",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "96f077735775": {
+  "identity": {
+   "one_liner": "闲鱼行情分析 CLI：采集在售商品数据，按需求供给比计算价格带机会分",
+   "review": "xianyu-radar 是一个面向闲鱼（goofish.com）的行情分析工具，提供采集、SQLite 存储、多维分析和 Markdown 报告生成，可作 CLI、Python 库或 AI Agent Skill 使用。使用者通过扫码登录后抓取搜索结果，analyze 命令按「需求强度/(供给量+1)」为价格带计算机会分。README 限制为只采集公开在售数据、不做高频轮询、不采集联系方式，登录态约 7 天有效。",
+   "highlights": [
+    "提供 search/analyze/compare/trend/history/watch 等子命令，覆盖抓取入库、报告生成、多关键词对比、价格趋势与周期性抓取",
+    "analyze 命令按需求强度/(供给量+1) 公式为价格带计算机会分，并生成包含价格分布与供给结构的报告",
+    "符合 Agent Skills 规范，附 SKILL.md，可放置于 Agent 的 skill 目录后以自然语言调用"
+   ],
+   "use_cases": [
+    "调研某关键词在闲鱼的需求强度、价格分布与卖家结构",
+    "寻找供给量少但需求强的价格带作为定价参考",
+    "多批次跟踪关键词中位价变化或单商品价格轨迹"
+   ]
+  },
+  "sha": "96f077735775",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d741a3ab9f3": {
+  "identity": {
+   "one_liner": "单二进制自托管部署面板，git push 触发 Docker Compose 部署并配 Caddy 自动 HTTPS",
+   "review": "tatu 是面向单服务器个人开发者的部署面板，用 Rust + Loco 实现，为 Coolify/Dokploy 的替代方案。它在收到 GitHub/GitLab webhook 后拉取仓库并运行 docker compose up --build，由 Caddy 提供自动 HTTPS；部署失败时尝试回滚到上一个成功提交。面板仅监听 127.0.0.1，需经 SSH 隧道访问，登录强制启用 TOTP。不预装 Postgres/Redis/Swarm，应用自身需提供 Compose 文件或 Dockerfile。",
+   "highlights": [
+    "支持 git push 部署、自动回滚上一成功提交、模板化创建 Postgres/MySQL/MariaDB/MongoDB/Redis 数据库",
+    "提供 cron 任务（HTTP 调用）、分钟级健康检查与邮件/Slack/webhook 告警、容器日志与内置终端",
+    "内置 MCP 服务器（部署、日志、cron 等接口）、支持 10 种语言界面，README 标注空闲内存 125 MiB、安装约 10 秒"
+   ],
+   "use_cases": [
+    "在单台 VPS 上以 git push 方式部署若干 Docker Compose 应用",
+    "需要一键创建数据库模板、定时任务与宕机/部署失败告警的自托管环境",
+    "通过 SSH 隧道管理面板且不希望面板暴露公网的服务器运维场景"
+   ]
+  },
+  "sha": "2d741a3ab9f3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

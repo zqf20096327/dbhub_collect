@@ -4785,5 +4785,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d43d95c08310": {
+  "identity": {
+   "one_liner": "SQLite3 的 C++ 封装库，基于 RAII 与异常机制封装原生 C API",
+   "review": "SQLiteCpp 为 SQLite3 原生 C API 提供 C++ 类封装，错误通过异常（继承 std::runtime_error）报告，对象基于 RAII 管理，API 名称与 SQLite 保持对应。面向需要在 C++ 项目中嵌入 SQLite 的开发者。4.x 分支要求 C++17 与 SQLite 3.38.0 以上，线程安全范围仅限于 SQLite Multi-thread 模式。支持 CMake、Meson、vcpkg 多种构建安装方式，采用 MIT 许可证。",
+   "highlights": [
+    "以 RAII 风格的 C++ 类封装 SQLite3 原生 C API，错误时抛出异常（析构函数中改用 assert）",
+    "支持 CMake、Meson 构建及 vcpkg 安装，可作为 Git 子模块或源文件直接集成，CI 覆盖 GCC/Clang/MinGW/MSVC",
+    "提供 Doxygen 标注的文档、示例与单元测试，单元测试基于 googletest 子模块"
+   ],
+   "use_cases": [
+    "在 C++ 项目中以面向对象方式读写 SQLite 嵌入式数据库",
+    "需要静态或动态链接 SQLite，并通过 CMake/Meson/vcpkg 集成依赖的应用构建",
+    "遵循 MIT 许可进行商业或专有软件开发"
+   ]
+  },
+  "sha": "d43d95c08310",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "320edce0df25": {
+  "identity": {
+   "one_liner": "本地优先的单二进制项目管理工具，通过 SQLite 支持 CLI、Web UI 与 AI 代理技能。",
+   "review": "Pad 是一个用 Go 编写的项目管理工具，提供单个二进制文件，在本地运行 CLI、Web UI（默认端口 7777）和 AI 代理技能，数据存储在本机 SQLite。它内置任务、想法、计划等集合，支持自定义字段和代理命名溯源，也可选连接 Pad Cloud 或自托管服务器同步。适合希望在本地管理项目并让 AI 编码工具读写项目条目的开发者。",
+   "highlights": [
+    "提供单二进制 CLI 与 Web UI，数据存储于本地 SQLite，支持 Homebrew、源码构建和 Docker 安装",
+    "内置 /pad 技能，支持 Claude Code、Cursor、Codex、Windsurf、GitHub Copilot 等 7 种以上 AI 编码工具读写项目条目",
+    "提供约定与 playbook 机制指导代理行为，并在活动流中为每个代理操作标注来源名称"
+   ],
+   "use_cases": [
+    "在终端中通过 CLI 创建、搜索和跟踪任务、想法与计划",
+    "让 AI 编码代理通过自然语言读取、创建和更新项目条目，并执行多步骤 playbook",
+    "在无网络环境下本地使用项目管理功能，或通过 Pad Cloud/自托管服务器在多设备间同步"
+   ]
+  },
+  "sha": "320edce0df25",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "136c833760c7": {
+  "identity": {
+   "one_liner": "Rust 编写的 Redis 兼容内存数据服务器，采用分片每核执行与有界时钟。",
+   "review": "Redix 是一个用 Rust 实现的单二进制 Redis 兼容内存数据服务器，面向分布式关键负载。它讲 RESP2/RESP3 协议，支持 RDB/AOF 持久化、PSYNC 复制、Cluster/Sentinel、ACL v2、Lua 脚本与 Functions。关键机制包括每核分片执行、有界不确定性时钟、带 fencing token 的租约锁和 journal/AOF 写前落盘。采用 Redix Sustainable Use License 1.0 许可。",
+   "highlights": [
+    "单二进制可运行服务器、副本、集群节点或 Sentinel，兼容 RESP2/RESP3 协议，支持 Lua 脚本、Functions 与 ACL v2",
+    "实现 fencing-token 租约锁、有界不确定性时钟（TTL 不因时钟跳变提前过期）和 commit-wait 提交排序",
+    "在 journal 与 AOF 模式下写操作在落盘后才返回确认，可加载 Redis 兼容的 RDB/AOF 文件并支持与 Redis 节点互为副本、共处一集群"
+   ],
+   "use_cases": [
+    "需要 Redis 客户端/redis-cli 直接接入且要求严格持久化与过期语义的内存键值负载",
+    "分布式系统中需要 fencing token 与有界时钟保障锁与 TTL 正确性的场景",
+    "在现有 Redis 部署旁以副本、集群成员或 Sentinel 监控对象的形式并存运行，做并行验证与迁移"
+   ]
+  },
+  "sha": "136c833760c7",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "429df6236a35": {
+  "identity": {
+   "one_liner": "面向 Go Kratos 微服务生态的 CLI 与桌面端代码生成工具集",
+   "review": "该项目为使用 Kratos 框架的 Go 微服务开发者提供脚手架与代码生成工具，包含 gow 命令行和基于 Wails（Go + Vue 3）的桌面应用。核心机制是以数据库 Schema 或 OpenAPI 规范为输入，生成 Ent/GORM 模型、protobuf gRPC/REST 定义、Wire 依赖注入及三种前端框架的 CRUD 页面。部分命令仅 CLI 支持，Oracle 连接不能作为生成数据源。",
+   "highlights": [
+    "提供 gow CLI 与 Wails 桌面应用两种使用形态，功能涵盖项目脚手架、CRUD 代码生成、热重载运行、配置导出",
+    "支持从 MySQL/PostgreSQL/SQLite 连接、DDL 文件/URL 或 ent://、gorm:// Go 源码目录导入 Schema 生成服务代码",
+    "基于 OpenAPI 3.0 规范生成 Vue 3 + Element Plus、Vue 3 + Vben Admin、React + Ant Design Pro 三种前端管理页面"
+   ],
+   "use_cases": [
+    "使用 Kratos 框架从零创建微服务项目并添加 gRPC/REST 服务模块",
+    "从数据库表结构生成后端 CRUD 全链代码与前端管理页面",
+    "将本地服务配置批量导出到 Consul、Etcd 或 Nacos 配置中心"
+   ]
+  },
+  "sha": "429df6236a35",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7075050c181d": {
+  "identity": {
+   "one_liner": "自托管网络配置备份与监控门户，含SNMP、DCIM机架图和FreeRADIUS AAA",
+   "review": "VAULT 是基于 Django 和 PostgreSQL 的自托管网络配置管理（NCM）平台，通过 SSH 定时或按需备份 Cisco、Huawei、Juniper、MikroTik、Fortinet 等十余厂商设备的运行配置，并集成 SNMPv2c 只读监控、DCIM 机架图和 FreeRADIUS AAA。设计为只读访问，不向设备发送修改命令；支持 200 并发 SSH 会话，README 称在生成数据上测试过 2 万+设备。",
+   "highlights": [
+    "通过 SSH 备份配置，保留每个版本并附 SHA-256 校验和，支持任意两版本的逐行对比与 CSV/PDF 变更报告",
+    "纯 Python 实现只读 SNMPv2c（GET/GETNEXT/GETBULK，不用 SET），监控电源、CPU 利用率、端口状态与异常重启",
+    "FreeRADIUS 独立于 Web 门户应答设备登录，会话日志记录登录者、来源与执行的命令"
+   ],
+   "use_cases": [
+    "需要定时备份多厂商网络设备配置并追踪变更的网络团队",
+    "需要基于 FreeRADIUS 控制设备登录权限与访问级别的运维场景",
+    "记录机柜 U 位、空间与电力预算的数据中心资产管理"
+   ]
+  },
+  "sha": "7075050c181d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cfe3146eec4c": {
+  "identity": {
+   "one_liner": "即梦Seedance动漫短剧教程与提示词汇编文档",
+   "review": "该仓库包含一篇围绕即梦平台搭载的Seedance视频生成模型的中文教程文章，介绍其在动漫短剧制作中的使用方式。内容涵盖文生视频、图生视频、视频延长、局部编辑及音频对齐等功能说明，并提及角色参考绑定机制、单次生成时长限制和分段生成后串联的工作流程。文中附带外部课程链接。仓库为文档性质，不含可安装运行的代码。",
+   "highlights": [
+    "介绍Seedance支持的文生视频、图生视频、视频延长与局部编辑功能",
+    "说明参考绑定机制：可读取角色立绘、场景参考图、参考视频与音频素材",
+    "给出单镜头8–20秒分段生成再串联的操作建议"
+   ],
+   "use_cases": [
+    "学习即梦网页端的动漫短剧生成流程",
+    "了解视频生成模型的参数调试与分段生成方法",
+    "获取配套教程课程与提示词资源"
+   ]
+  },
+  "sha": "cfe3146eec4c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

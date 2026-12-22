@@ -4378,5 +4378,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d19d43ed4f25": {
+  "identity": {
+   "one_liner": "将 Notion 工作区同步到本地 SQLite 与规范化 Markdown 的本地优先爬取工具",
+   "review": "notcrawl 把 Notion 工作区镜像为本地 SQLite 归档与 Markdown 导出，面向需要搜索、查询、对比或共享工作区内容的用户与代理。支持 desktop 缓存、官方 API 和 MCP 三种同步来源，搜索基于 FTS5 索引；git share 模式可在无 Notion 凭据的机器间共享归档，导出内容不含密钥。",
+   "highlights": [
+    "提供 desktop、api、notion-mcp 三种同步来源，API 只读请求在超时等瞬时失败时最多重试四次",
+    "内置 FTS5 全文搜索、三栏 TUI 浏览器、CSV/TSV 数据库导出及只读 sql 命令",
+    "git share 模式发布压缩 JSONL 快照，订阅端无需 Notion 凭据即可搜索归档"
+   ],
+   "use_cases": [
+    "在本地用 SQL 或全文搜索查询 Notion 页面与评论，不依赖 Notion 界面",
+    "通过 git 仓库向其他机器共享可搜索的工作区快照",
+    "为代理或自动化流程提供结构化的工作区历史归档"
+   ]
+  },
+  "sha": "d19d43ed4f25",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b0bb42789f38": {
+  "identity": {
+   "one_liner": "基于 Postgres+pgvector 的自托管 AI 记忆库，含混合检索与 MCP 集成",
+   "review": "Memory Vault 是一个自托管的 AI 记忆存储系统，将决策、对话、笔记等存入单个 Postgres 数据库，通过语义+关键词混合检索实现记忆读写。面向 Claude 用户与自建 AI 应用开发者：Claude 经 MCP 六个工具在会话中读写记忆，也可经 REST API、Web 仪表盘或本地 LLM 聊天访问。实体抽取用 spaCy，嵌入模型运行于 CPU；默认密码公开，外网访问需自行改密码。",
+   "highlights": [
+    "提供 MCP 集成的六个工具（recall、remember、forget、purge_forgotten、move_memory、memory_status），并暴露 spaces 与 stats 两个资源",
+    "混合检索结合向量相似度与全文关键词匹配（RRF 融合），向量、全文索引与关系数据同存于单个 Postgres 数据库",
+    "自动提取实体与关系生成知识图谱，支持 memory spaces 命名空间隔离不同项目，嵌入与实体抽取均可在 CPU 上运行"
+   ],
+   "use_cases": [
+    "让 Claude 在会话中通过 MCP 持久存储与召回项目决策和上下文",
+    "通过 LM Studio 本地 LLM 在不发送云端请求的情况下查询自己的记忆，答案附带可核验来源",
+    "基于 REST API 为自建 AI 应用集成持久记忆层"
+   ]
+  },
+  "sha": "b0bb42789f38",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a0c504841e55": {
+  "identity": {
+   "one_liner": "连接 PostgreSQL 与 NATS 消息系统的扩展，用 SQL 完成发布、订阅与 JetStream 操作",
+   "review": "pgnats 是一个用 Rust 编写的 PostgreSQL 扩展，通过 pgrx 构建，让用户在 SQL 中直接向 NATS 发布消息（二进制/文本/JSON/JSONB）、订阅主题并触发 PG 函数、使用 JetStream KV 与对象存储。它通过 FOREIGN DATA WRAPPER 配置 NATS 连接，支持 PostgreSQL 15–18，订阅与外服务器配置需超级用户权限。安装后需重启 PostgreSQL 以加载预载库。",
+   "highlights": [
+    "提供 nats_publish_binary/text/json/jsonb 等函数从 SQL 向 NATS 主题发布多种格式消息",
+    "支持 nats_subscribe 将 NATS 主题订阅绑定到接收 bytea 参数的 PostgreSQL 函数，并支持 JetStream KV 与对象存储操作",
+    "构建时可按 kv、sub、object_store 特性选择性编译，支持 PostgreSQL 15–18"
+   ],
+   "use_cases": [
+    "在数据库内以 SQL 触发 NATS 消息发布，例如业务数据变更后发送通知",
+    "将收到的 NATS 消息回调到 PostgreSQL 函数进行处理",
+    "通过 SQL 操作 JetStream KV 或对象存储，实现键值与文件的存取"
+   ]
+  },
+  "sha": "a0c504841e55",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a1ee3ecf8bc3": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的本地文档知识库插件，提供混合检索与引用核验",
+   "review": "dsh-library 是一个 DeepSeek Harness 社区插件，将本地 Markdown、纯文本、PDF 与 docx 文档切片并嵌入后写入宿主 dsh_library 存储域（JSON/SQLite），供 agent 检索提问。检索采用 BM25 与语义 RRF 融合、MMR 重排与相关性过滤，结果带 [n] 编号可由 library_cite_check 逐条核验。默认使用确定性哈希嵌入，零模型下载、零网络请求；可选配 Ollama 或 OpenAI 兼容端点增强语义。不支持图片 PDF 的 OCR 与旧版 .doc 格式。",
+   "highlights": [
+    "提供 library_add/remove/list 管理文档，library_search 混合检索（BM25+语义 RRF 融合、MMR 重排、相关性阈值、中段丢失规避），并支持 inject 注入带 [n] 标记的结果页",
+    "library_cite_check 结合词面与语义相似度逐条核验回答中的 [n] 引用；library_diagnose 输出切片分布、近似重复与中段惩罚诊断",
+    "默认确定性哈希嵌入，零模型下载、零网络请求，可离线运行；可选配 Ollama、command 或 OpenAI 兼容嵌入后端"
+   ],
+   "use_cases": [
+    "为本地 Markdown、文本、PDF 与 Word 资料构建供 agent 检索的离线文档库",
+    "对 agent 回答中的 [n] 引用进行逐条有效性校验",
+    "检查删除文档后索引中的残留切片，以及诊断知识库切片质量"
+   ]
+  },
+  "sha": "a1ee3ecf8bc3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7bfef4d21568": {
+  "identity": {
+   "one_liner": "自托管 IT 工单系统，单容器加 SQLite，集成 Snipe-IT 与 Microsoft Teams。",
+   "review": "这是一个免费、自托管的 IT 工单系统，面向地方政府、学校等小型 IT 团队。提供带优先级与 SLA 计时器的工单队列、自助服务门户，并对接 Snipe-IT 资产管理和 Microsoft Teams 告警。全部数据存于单个 SQLite 文件，通过 Docker Compose 部署，无需外部数据库；CJIS 锁仅为应用内隐藏，并非 CJIS 认证。",
+   "highlights": [
+    "提供 SLA 首次响应与解决目标计时器、按类别/团队/部门的 SLA 策略，Pending 状态暂停计时，并向 Teams 发送风险与超时告警",
+    "支持 Snipe-IT 资产关联（人员设备查询、工单挂载资产、维修历史、可选写回备注）与 Teams 频道内 @HelpDesk 建单",
+    "提供 REST API（OpenAPI 描述）、签名出站 webhook、告警接收器（Uptime Kuma/Alertmanager 可自动开关工单）及可选的自托管模型 AI 辅助功能（默认关闭）"
+   ],
+   "use_cases": [
+    "小型 IT 团队（政府、学校）用单台 Linux/Docker 主机搭建带 SLA 与资产关联的内部工单系统",
+    "通过 Teams 频道接收告警并让用户在频道内建单或查询工单状态",
+    "将 Uptime Kuma、Prometheus Alertmanager 等监控告警自动转为工单，或经 API 与 Power Automate、n8n 流程集成"
+   ]
+  },
+  "sha": "7bfef4d21568",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "526d71820ab3": {
+  "identity": {
+   "one_liner": "基于 Joomla CMS 的办公管理组件，用于开票、客户数据与项目管理",
+   "review": "Secretary 是一个运行于 Joomla CMS 的组件（PHP8/MySQL），提供单据、联系人、产品库存、时间与项目管理及图表报告等模块，可本地或远程使用。通过 zip 包在 Joomla 后台安装；仓库自带 Docker Compose 开发环境、lint/PHPUnit/Playwright E2E 测试，且均为发布流程的门槛。",
+   "highlights": [
+    "包含单据（账单、发票、报价、合同）、联系人主数据、仓库库存、秒级精度的项目/活动规划和可视化统计报表等模块",
+    "提供 Docker Compose 开发栈（Traefik + MySQL + 两个 Joomla 站点），支持实时编辑扩展代码",
+    "发布流程集成 lint、PHPUnit 与 Playwright 端到端测试作为门禁，tag 推送自动构建并发布 zip 包"
+   ],
+   "use_cases": [
+    "在 Joomla 站点内管理客户/供应商/员工等联系主数据",
+    "创建发票、报价、合同等单据并查看统计图表",
+    "本地开发或测试 Joomla 扩展的安装与升级流程"
+   ]
+  },
+  "sha": "526d71820ab3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a8c141b0931c": {
+  "identity": {
+   "one_liner": "以 Shaiya 5.4 为灵感的开源 MMORPG 客户端、服务器与工具套件",
+   "review": "Shaiya GX 是用 Go 编写的 MMORPG 开发套件，包含客户端、服务器与开发工具，灵感来自 Shaiya 5.4。客户端仅使用 Vulkan 1.3 渲染，服务器以 SQLite 作嵌入式数据库，客户端与服务器原生运行于 Windows 和 Linux。项目提供免编译的便携完整包，解压后即可启动服务器与客户端进行本地游戏，采用 BSD 3-Clause 许可证。",
+   "highlights": [
+    "客户端与服务器用 Go 编写，客户端支持 Windows 与 Linux，服务器额外支持从源码构建于 FreeBSD amd64",
+    "客户端使用 Vulkan 1.3 渲染，服务器使用 SQLite 作为嵌入式数据库",
+    "提供捆绑客户端、服务器、游戏数据、开发数据库与 GX Studio 编辑器的便携完整包"
+   ],
+   "use_cases": [
+    "搭建本地 MMORPG 游戏与服务器环境",
+    "基于该套件构建和开发自己的 MMORPG 项目",
+    "使用 GX Studio 编辑游戏数据与地图"
+   ]
+  },
+  "sha": "a8c141b0931c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f0b8ba6b9f32": {
+  "identity": {
+   "one_liner": "自托管高校学生信息系统，支持报名规则版本化模拟与角色限定的 MCP AI 客户端接入。",
+   "review": "KoAkademy 是面向高校的开源自托管学生信息系统（SIS），整合招生报名、课程、成绩与学费管理，工作流以菲律宾高校场景为主。技术栈为 Laravel 13 + Filament 5 单体架构，前端 React 19/Inertia v3，本地开发仅需 PHP 8.5 与 SQLite。项目处于 Beta 阶段，README 披露存在未解决的安全审计问题，使用真实数据前需独立审查。",
+   "highlights": [
+    "提供可版本化的 Enrollment Blueprints：支持资格检查、审批、模拟、分阶段发布与回滚，进行中的报名保留其启动时的策略版本",
+    "提供角色限定的 MCP 服务器，按调用者权限暴露工具，高影响操作需预览与显式确认",
+    "模块化 Laravel 单体架构，包含管理面板、React 门户、后台任务与可选模块（图书馆、库存、收银等），生产环境使用 PostgreSQL 与 Redis"
+   ],
+   "use_cases": [
+    "高校行政、教务注册与财务部门的日常流程管理",
+    "在激活前模拟和版本化报名规则变更",
+    "通过 MCP 以受控权限连接 AI 客户端，开发基于角色权限的智能代理场景"
+   ]
+  },
+  "sha": "f0b8ba6b9f32",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "35c75cab1128": {
+  "identity": {
+   "one_liner": "自托管的多智能体系统，多个 AI 代理协作对话、记忆并执行工具。",
+   "review": "Open-Pokko 是一组可自行托管的 AI 代理（Poks），每个代理有角色、名字和职责，可相互咨询、辩论、投票。用户通过统一输入框与整个代理组交互，未指定时由职责匹配的代理回答。技术栈为 Next.js、React、TypeScript 与 Node 内置 SQLite，无外部数据库，支持 Docker 或 Node 24+ 部署。许可为 MITNC-1.0，属 source-available 而非 OSI 开源许可，项目处于早期阶段。",
+   "highlights": [
+    "支持任意 OpenAI 兼容的模型服务商，可配置多个服务商作为故障切换；数据存储在单个本地 SQLite 文件中，API 密钥加密保存",
+    "支持工作流编排（手动/定时/webhook 触发、并行执行、条件分支、审批与重试）、定时任务、文档问答、虚拟桌面操作与浏览器自动化",
+    "可接入 60 余项服务或自建 MCP 服务器，并能作为 Discord、Telegram、Slack、Teams 机器人运行；发送消息等操作前需用户确认"
+   ],
+   "use_cases": [
+    "在家庭服务器（homelab）上自托管 AI 助手，通过 Telegram、Discord 等即时通讯工具与其交互",
+    "搭建多代理工作流执行日常任务，如晨报、新闻/网页监控、每周回顾等定时任务",
+    "管理个人文档与日程：基于 PDF/Word 文档的带页码引用问答、待办清单、Google Calendar 配置"
+   ]
+  },
+  "sha": "35c75cab1128",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

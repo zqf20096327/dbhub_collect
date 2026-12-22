@@ -4138,5 +4138,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a89ffcfc8846": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL Anonymizer 扩展的 Django 数据匿名化集成库",
+   "review": "该项目是连接 Django 与 PostgreSQL Anonymizer 扩展的集成包，通过数据库角色切换在库层面实现动态脱敏。提供中间件、上下文管理器、装饰器和 admin 界面等接入方式，并附管理命令完成扩展初始化与规则加载。要求 Python 3.11+、Django 5.2+、PostgreSQL 14+ 且托管云数据库多数不支持该扩展；当前处于 beta 阶段，API 可能变动。",
+   "highlights": [
+    "通过中间件、上下文管理器、装饰器和 admin 界面多种方式访问匿名化数据",
+    "提供 anon_init、anon_load_yaml、anon_apply 等管理命令，并包含医疗、金融、电商领域的预置规则",
+    "内置 SQL 注入预防、函数白名单校验和审计日志"
+   ],
+   "use_cases": [
+    "在开发、测试和分析环境中使用匿名化数据替代真实敏感数据",
+    "向分析师或第三方共享脱敏后的数据集",
+    "需要运行数据库角色切换和动态脱敏的自托管 PostgreSQL 环境"
+   ]
+  },
+  "sha": "a89ffcfc8846",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ccdd2df0b0bc": {
+  "identity": {
+   "one_liner": "基于本地 Markdown 文件的 AI 代理跨会话记忆工具",
+   "review": "ExoMind 是一个 Python 编写的开源 CLI 工具（MIT 协议，要求 Python 3.11+），为 Claude Code、Codex、Cursor 等 AI 代理提供共享记忆。它把规则、决策和未完成工作存为用户本机的纯 Markdown 文件，通过 hook 在会话开始时注入，结束时保存交接。搜索基于 SQLite 全文检索（FTS5）并结合时间与链接关系，核心包无需服务器、Docker 或外部数据库。README 明确说明：记忆注入后模型是否遵循取决于模型本身。",
+   "highlights": [
+    "以 .exomind 文件夹中的纯 Markdown 文件为记忆来源，可编辑、提交和删除",
+    "会话开始时通过 hook 注入规则与上下文，结束时保存交接摘要，多代理共享同一记忆",
+    "搜索结合 SQLite 全文检索、记忆新旧程度与链接关系，规则默认完整注入；核心包无需服务器和外部数据库"
+   ],
+   "use_cases": [
+    "在 Claude Code、Codex、Cursor 等工具间切换时保持项目规则、决策和进度延续",
+    "长期项目开发中让新会话直接了解既有决策（如技术选型）与未完成工作",
+    "需要将代理记忆纳入版本控制、离线本地管理的个人或团队开发流程"
+   ]
+  },
+  "sha": "ccdd2df0b0bc",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "56fcef887911": {
+  "identity": {
+   "one_liner": "单节点Rust数据库，将文档、向量、图与二进制文件作为一条原子记录存储",
+   "review": "4allDB 是面向 AI 工程师的单节点数据库服务器，用 4QL 语言以一条原子记录同时写入 JSON 文档、内嵌向量、属性图和可选二进制文件，内建离线 CPU 嵌入模型，提供 JSON/HTTP API 与 Merkle 证据校验，适用于 RAG、agent 记忆与可审计知识系统。当前版本 0.6.3 为单节点，无复制/分片、无静态加密、无多语句事务，仅支持 Linux x86_64/aarch64。",
+   "highlights": [
+    "每条记录为 (D,V,G,B) 四部分原子写入，任一部分失败则整体不存储",
+    "内建多语言嵌入模型离线运行于 CPU，向量携带模型版本并支持 REINDEX 迁移",
+    "支持 NOTE NEAR 混合检索（余弦+BM25）、GRAPH MATCH 图遍历与结构化过滤在一条 4QL 语句中组合"
+   ],
+   "use_cases": [
+    "构建 RAG / GraphRAG / agent 记忆应用，需要混合检索、图关系与来源引用",
+    "agent 与自动化开发，使用确定性 JSON CLI/HTTP API 与稳定错误码",
+    "审计、合规与取证场景，依赖仅追加证据日志与离线可验证的存证"
+   ]
+  },
+  "sha": "56fcef887911",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3786,5 +3786,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ce6e5625363b": {
+  "identity": {
+   "one_liner": "基于 REST 与 SSE 的 Firebase Realtime Database 异步 Rust 客户端",
+   "review": "firebase-rs 是一个异步 Rust 客户端，用于访问 Firebase Realtime Database 的 REST 和 Server-Sent Events 流式接口。它提供基于 serde 的类型化序列化的 CRUD 操作、链式查询参数构建器，以及回调与 futures::Stream 两种实时订阅接口。需 Rust 1.85+（Edition 2024），当前版本为 3.0，采用 MIT 许可证，API 文档发布在 docs.rs。",
+   "highlights": [
+    "提供异步 CRUD 方法（get/set/update/delete 等）并支持 serde 泛型序列化与反序列化",
+    "通过 reqwest-eventsource 实现实时 SSE 流，提供 .listen() 回调与 .stream() 异步 Stream 两种接口",
+    "支持链式查询参数（order_by、start_at、equal_to、limit_to_first 等）与通过 Firebase::auth 的 auth 查询参数认证"
+   ],
+   "use_cases": [
+    "在 Rust 服务或应用中读写 Firebase Realtime Database 中的数据",
+    "订阅 Firebase 数据路径的实时变更事件（SSE）",
+    "需要按条件过滤、排序或分页查询 Firebase 数据的场景"
+   ]
+  },
+  "sha": "ce6e5625363b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fbaef2db26da": {
+  "identity": {
+   "one_liner": "让 MCP 客户端搜索和读取 macOS iMessage 历史的只读本地服务器",
+   "review": "imessage-mcp 是一个运行在 macOS 上的 MCP 服务器，通过只读方式打开 Messages 的 chat.db，让 Claude、Codex、Cursor、VS Code 等 MCP 客户端以自然语言搜索和读取 iMessage/SMS/MMS/RCS 历史记录，支持编辑、撤回、回应、回复、已读回执等事件，并可做消息量与回复时间统计。要求 macOS 14+ 和 Node 24.16+（npx 安装时），且需为运行它的应用授予完全磁盘访问权限；不能发送消息。",
+   "highlights": [
+    "提供 8 个只读工具：子串/精确/短语搜索、按 chat_id 或联系人读取会话、消息计数与响应时间分析、联系人解析等，全部标记 readOnlyHint",
+    "内置三档隐私模式（full/redacted/aggregate），调用只能请求更严格而非更宽松的模式；支持读取 chat.db 副本和以 HTTP 方式在本机提供服务",
+    "通过变更游标（sync cursor）同步新消息、编辑、撤回、成员变动等增量变更，附件图片输出前移除位置与相机元数据"
+   ],
+   "use_cases": [
+    "在 AI 编码助手或聊天客户端中用自然语言查找和回顾自己的短信/iMessage 对话",
+    "统计消息量、回复时间、谁还在等你回复等沟通分析",
+    "让客户端只读取 chat.db 副本，在受控隐私模式下做本地消息数据分析"
+   ]
+  },
+  "sha": "fbaef2db26da",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8ca72866f01e": {
+  "identity": {
+   "one_liner": "本地运行的 LLM Wiki 应用，兼作带护栏与验证的 RAG 试验台",
+   "review": "该项目将 Karpathy 提出的 LLM Wiki 构思实现为本地应用：LLM 把用户文档转写为互相链接的 Markdown wiki，并支持在本地阅读与问答。它同时面向两类使用者：想在本机搭建文档知识库的用户，以及想在正式开发前用自己的文档原型测试模型、护栏、验证与 token 成本的 RAG 开发者。技术栈为 FastAPI 与 SQLite（FTS5、sqlite-vec），支持任意 OpenAI 兼容端点的模型，PDF 提取等部分代码改编自 Lucas Astorian 的项目（Apache-2.0）。",
+   "highlights": [
+    "提供完全本地选项：应用、文档、wiki 留在本机，配合 Ollama 或 LM Studio 等本地模型服务器，模型调用也在本地完成",
+    "内置嵌入式 agent，摄入、检索、维护与 Web 界面集成为单一应用，无需外部 agent；并提供可选 MCP 服务器供 Claude Desktop 等 MCP 客户端查询",
+    "包含输入/输出护栏、数值校验、句子级引用验证、每答案审计页、token 统计，以及基于 pydantic-graph 工作流引擎的可改写检查步骤；含 16 项 lint 检查的 wiki 自维护机制"
+   ],
+   "use_cases": [
+    "将个人文档转化为互链 Markdown wiki 并在本地阅读、问答，wiki 变更以 git 提交形式记录历史",
+    "在正式开发前用自己的文档样本测试不同模型、护栏、检索方式（关键词/向量/混合）与 token 成本",
+    "通过 MCP 客户端（如 Claude Desktop）查询已有 wiki，或按固定评分规则对模型答案做 LLM-as-judge 评估"
+   ]
+  },
+  "sha": "8ca72866f01e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "000e17f3fb13": {
+  "identity": {
+   "one_liner": "自托管的社媒自动化平台，覆盖发布、收件箱自动回复与联系人CRM",
+   "review": "PostStack 是一个自托管（source-available，Elastic 2.0 许可）的社媒管理工具，用于 Facebook、Instagram、YouTube、Telegram 和 Gmail 的发帖排程、私信/评论自动回复、drip 序列和联系人管理，面向个人创业者、代理机构和开发者。运行 Meta 默认 Standard Access 即可管理自有账号，无需通过 Meta App Review；管理他人账号才需审核。通过 docker compose up 启动，媒体帖子需另配 S3 兼容存储。",
+   "highlights": [
+    "支持关键词、评论、story 提及、表情回应等多种触发条件的自动回复规则，以及带延迟配置的 drip 消息序列",
+    "提供 REST API（Bearer 密钥鉴权、Scalar 文档），发布、收件箱、CRM 和规则均可通过 API 操作，可对接 n8n/Zapier",
+    "包含安全机制：OAuth 令牌 AES-256-GCM 加密存储、JWT 会话失效、HMAC-SHA256 webhook 签名校验和认证端点限流"
+   ],
+   "use_cases": [
+    "自托管管理自有 Facebook/Instagram 账号的内容发布与私信、评论自动回复，无需 Meta App Review",
+    "通过 REST API 与 n8n/Zapier 等工具集成，构建自定义社媒自动化流程",
+    "集中管理多平台（含 Telegram、Gmail）会话收件箱与联系人标签、订阅状态"
+   ]
+  },
+  "sha": "000e17f3fb13",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04df07748ed2": {
+  "identity": {
+   "one_liner": "面向 FreePascal/Lazarus 的对象持久化框架（OPF/ORM）",
+   "review": "dOPF 是运行在 FreePascal/Lazarus 环境的 OPF/ORM 库，基于 sqldb 的 TSQLQuery 实现对象到数据库表的映射，提供 CRUD、生成主键回填、关系声明（HasOne/HasMany/BelongsTo/BelongsToMany）、懒加载与批量/JOIN 加载等机制，附带 demos 与测试项目。支持 MySQL、PostgreSQL、SQLite 及 sqldb 可连接的其他 DBMS；级联删除与关联保存尚未实现。",
+   "highlights": [
+    "通过泛型 ORM 操作符（TdGSQLdbEntityOpf 等）管理实体 CRUD，基于 sqldb 的 TSQLQuery 与数据库连接实现",
+    "支持四种关系声明与懒加载、按批 IN 查询的批量加载（LoadRelationForList，每批最多 500 键）及 LoadWith 单查询 JOIN 预加载",
+    "默认强制事务（StrictTransactions），Add/Modify/Remove 立即执行；SQLite/MySQL/PostgreSQL 驱动支持生成主键回填"
+   ],
+   "use_cases": [
+    "FreePascal/Lazarus 桌面或服务端应用中以对象方式读写 MySQL、PostgreSQL、SQLite 等数据库",
+    "需要实体间关系（一对多、多对多）声明式管理与按需/批量加载的数据访问层开发",
+    "希望以 criteria API 替代手写 SQL 字符串进行查询构建的项目"
+   ]
+  },
+  "sha": "04df07748ed2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

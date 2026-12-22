@@ -3906,5 +3906,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e4ed5050efba": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管错误追踪服务，兼容 Sentry SDK 协议",
+   "review": "Rustrak 是一个用 Rust 实现的自托管错误追踪平台，接收 Sentry 协议事件，也采集日志、事务、发布健康与 AI agent 追踪。单进程运行，默认使用 SQLite，可选 PostgreSQL；现有 Sentry SDK 只需修改 DSN 即可接入。通过 docker compose 部署，一个容器同时提供 API 与仪表盘。",
+   "highlights": [
+    "实现 Sentry envelope 协议，兼容各语言的 Sentry SDK，接入仅需修改 DSN 配置",
+    "采用两阶段摄取：先解析并写入磁盘返回 200，再异步落库；README 记载 SQLite 下 4 核机器约 5k events/秒、峰值内存低于 60 MB",
+    "包含错误分组、Session Replay、AI agent 追踪（Sentry Spans Protocol v2）、性能、结构化日志、发布健康与告警（Slack/SMTP/JSON webhook）"
+   ],
+   "use_cases": [
+    "需要自托管错误追踪与崩溃报告、使用 Sentry SDK 的应用团队",
+    "监控 LLM/agent 应用：按 trace 查看模型调用、工具调用与 token 数",
+    "单机或小规模部署场景：一个 compose 文件、默认 SQLite、无消息队列"
+   ]
+  },
+  "sha": "e4ed5050efba",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6c77e16bb8c6": {
+  "identity": {
+   "one_liner": "将 SQLite 3.53.0 从 C 忠实移植到 Free Pascal 的纯 Pascal 数据库引擎",
+   "review": "该项目将 SQLite 3.53.0 的 C 源码移植为 Free Pascal（FPC 3.2.2+）实现，目标是 x86-64 Linux。它不是 libsqlite3.so 的绑定，而是自含 pager、B-tree、VDBE 等完整引擎的纯 Pascal 版本，追求与 C 版本在磁盘文件和查询行为上的对等。项目标注为 AI 参与完成的移植，README 给出测试通过数据及功能差异表，部分特性如 mmap、共享缓存暂不可用。适用于学习研究和无 C 工具链的嵌入式场景。",
+   "highlights": [
+    "包含自实现的 pager、WAL、B-tree、VDBE 解释器与 SQL 解析/代码生成单元，另提供备份 API、虚表接口、JSON1、FTS3/4、carray、dbpage、dbstat 等模块",
+    "提供差分测试体系：原生 Test* 二进制、上游 Tcl 测试驱动、TestExplainParity 字节码对比、TestFuzzDiff 差分模糊测试及 Diag* 差异探针",
+    "附带命令行 shell、speedtest1 基准移植和构建 C 参考库（libsqlite3.so）的脚本，用于对拍验证"
+   ],
+   "use_cases": [
+    "在无 C 工具链但可用 FPC 3.2.2+ 的 x86-64 Linux 环境中嵌入 SQLite 功能",
+    "研究 SQLite 内部机制（解析、代码生成、VDBE、B-tree、pager/WAL）的 Pascal 源码对照",
+    "对 Pascal 实现与 C 参考库进行行为、磁盘字节与 VDBE 字节码的对等性验证与加固"
+   ]
+  },
+  "sha": "6c77e16bb8c6",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a238c25c852": {
+  "identity": {
+   "one_liner": "嵌入现有端口的 Node.js 等后端自托管日志与遥测仪表盘，零运行时依赖。",
+   "review": "TracerNest 是一个自托管的可观测性工具包，为 Node.js（Express/Fastify/NestJS）、Laravel、Go、Python 后端提供应用日志采集、HTTP 请求/响应监控、健康诊断与实时 SSE 日志流，仪表盘挂载在应用现有端口上。支持 SQLite WAL、MySQL、PostgreSQL 存储与 NDJSON 归档，内置 RBAC 与登录安全机制。Node.js 版要求 >=22.5.0。",
+   "highlights": [
+    "提供零额外端口的嵌入式仪表盘与 HTTP 中间件，支持 Express、Fastify、NestJS，并可接入 Winston/Morgan/Pino 日志流",
+    "支持 SSE 实时日志流、JSON/NDJSON/CSV 导出、TTL 保留策略与每日 NDJSON 压缩归档",
+    "内置 4 种 RBAC 角色（admin/operator/auditor/viewer）、HttpOnly 签名 Cookie 会话、登录限流与审计日志"
+   ],
+   "use_cases": [
+    "需要在不开放额外监控端口的前提下集中查看 Node.js 或多语言微服务日志的场景",
+    "通过 /api/health、/api/metrics 跟踪堆/RSS 内存、事件循环及 p50/p95/p99 延迟百分位",
+    "需按角色分级访问日志数据并保留操作审计记录的团队环境"
+   ]
+  },
+  "sha": "5a238c25c852",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

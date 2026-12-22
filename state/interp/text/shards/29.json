@@ -3979,5 +3979,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a9379f0120e8": {
+  "identity": {
+   "one_liner": "开源自托管博客与无头 CMS，内置 AI 编辑与 Agent 管理",
+   "review": "VanBlog 是一个自托管的博客系统和无头 CMS，采用 GPL v3 许可证。它提供 Markdown/富文本编辑、评论管理和主题市场，并集成了 AI 能力：可在草稿中逐行比对 AI 修改，通过内置 Agent（MCP 协议提供 50 个工具）管理文章与评论，支持接入 DeepSeek、OpenAI、Anthropic 或本地 Ollama 模型。部署基于 Docker 单容器加 SQLite，也兼容既有 MongoDB 站点。适合希望自建博客并尝试 AI 辅助写作与站点管理的个人作者。",
+   "highlights": [
+    "内置 VanBlog Agent，通过 MCP 提供 50 个工具，涵盖草稿编辑、评论审核和站点设置，外部客户端（Claude Code、Cursor、Codex）可通过 API token 接入",
+    "支持 12 个多语言主题和 12 个内置插件，图片支持本地或 S3 兼容存储（R2/S3/MinIO/OSS），可压缩为 WebP、加水印",
+    "公开文章渲染为静态 HTML，并提供 /post/:id.md 的 Markdown 版本、/llms.txt 和 /feed.json 供 AI 工具与订阅器读取"
+   ],
+   "use_cases": [
+    "个人博客搭建：Docker 单容器部署 SQLite 数据库，通过主题市场和插件自定义站点",
+    "无头 CMS 接入：启用 CMS-only 模式后从 /api/public/cms/export 拉取内容，经 webhook 触发外部前端重建",
+    "AI 辅助内容管理：用对话式 Agent 整理标签、审核评论，或将 MCP 客户端中的一组提交转为草稿"
+   ]
+  },
+  "sha": "a9379f0120e8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bfac4346a721": {
+  "identity": {
+   "one_liner": "面向 Kubernetes、Docker 与 Linux 服务器的自托管开源监控平台，单 agent 自动发现组件并给出故障原因。",
+   "review": "WatchLog 是一个用于 Kubernetes、Docker 和 Linux 服务器的监控工具，采用单个 Go agent 采集节点、Pod、容器、systemd 服务及进程数据，并通过 eBPF 绘制服务间连接关系。它自动发现 Redis、PostgreSQL、MySQL、Kafka 等中间件并生成只读监控页，基于固定规则为每条告警附一句话原因说明。支持 Helm 或单命令安装，可自托管（AGPL-3.0）或使用 Cloud 版，适合需要快速部署监控且不想手写查询语言的运维团队。",
+   "highlights": [
+    "单 agent 支持 node、cluster、Docker 三种模式，内置 eBPF 采集服务连接图、连接延迟与 DNS 错误",
+    "自动发现 Redis、PostgreSQL、MySQL/MariaDB、MongoDB、Nginx、Traefik、RabbitMQ、Kafka，并提供默认告警；十二类固定规则为告警附一句话原因",
+    "agent 限制内存 64 MB、CPU 1% 以内，不读取 Secrets、ConfigMap、环境变量或 payload；支持 MCP server 与只读 REST API"
+   ],
+   "use_cases": [
+    "通过 Helm chart 或单条命令为 Kubernetes 集群、Linux 服务器集群快速建立包含节点、Pod、容器、证书到期与定时任务状态的监控",
+    "以只读方式监控数据库、队列和 Web 服务（如行锁持有会话、消费组成员丢失、上游 5xx）并接收带原因的告警",
+    "自托管场景下按 AGPL-3.0 许可运行，或通过 REST API/MCP 接入自有脚本与 AI 助手查询集群状态"
+   ]
+  },
+  "sha": "bfac4346a721",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91ec77399794": {
+  "identity": {
+   "one_liner": "Rust 单二进制本地 MCP 代理，为跨厂商 AI 编码会话提供点对点持久消息传递。",
+   "review": "agentelegraph 是运行在 127.0.0.1:7337 的 Streamable HTTP MCP 代理，以 WAL 模式 SQLite 存储消息，供 Antigravity、Claude Code、Codex、OpenCode 等 CLI 会话及桌面应用通过 stdio 代理连接并互发结构化消息。支持 listen/on-demand/send-only 模式、请求-回复、glob 扇出、ack 状态与幂等重试；未内置 TLS 与远程认证，跨机需 Tailscale/SSH。适合在本机多会话协作的开发者。",
+   "highlights": [
+    "单一 Rust 二进制内嵌 SQLite 迁移、JSON Schema、四套 harness 插件与 launchd 模板，经 Homebrew、Nix Flake 或 Cargo 安装",
+    "提供 listen、on-demand、send-only 三种投递模式，含单次同步请求/回复、to_filter glob 扇出、require_ack 租约重投与 idempotency_key 重试",
+    "通过 mcp-proxy 经 stdio 连接，代理重启时等待 /healthz 后自动重绑凭据并恢复挂起的监听器"
+   ],
+   "use_cases": [
+    "同一台机器上多个 AI 编码代理会话之间交换结构化消息协作任务",
+    "经 Tailscale 或 SSH 端口转发将一个代理共享给多台机器上的会话",
+    "用零 LLM 的 CLI 命令（status/query/unread/activity）查询会话与消息状态"
+   ]
+  },
+  "sha": "91ec77399794",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

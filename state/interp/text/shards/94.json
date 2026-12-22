@@ -4057,5 +4057,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7bf198d88128": {
+  "identity": {
+   "one_liner": "基于 NestJS 的微服务 API 模板，融合 Clean/DDD/洋葱架构模式",
+   "review": "这是一个 NestJS 微服务模板项目，提供 MongoDB 与 PostgreSQL 的 CRUD 通用仓储、认证授权、错误处理和 Swagger 文档，并包含 Docker、Husky、Pulumi 定义的 AWS 基础设施代码（EKS、Argo CD 等）。项目未严格遵循某一种架构，而是将 Clean、洋葱、DDD、六边形架构的部分思想结合，并在 README 中逐条记录偏离经典模式的决策及复核阈值。适用于需要 TypeScript 后端起始代码的开发者。",
+   "highlights": [
+    "提供 MongoDB 与 PostgreSQL 的通用仓储实现，业务逻辑经接口契约与数据库解耦",
+    "使用 Zod 在 Use Case 层通过 @ValidateSchema 装饰器执行校验，仓库契约以抽象类定义以适配 NestJS DI",
+    "基础设施以 Pulumi 代码定义，部署到 AWS EKS，包含 Karpenter 自动伸缩、Argo CD GitOps 交付与数据库迁移"
+   ],
+   "use_cases": [
+    "需要带认证、授权、日志与 Swagger 文档的 NestJS 微服务起始模板",
+    "希望以 MongoDB 或 PostgreSQL 存储、按 Clean/DDD 风格组织代码的 TypeScript 项目",
+    "需要 Docker 化部署并配套 AWS Kubernetes 基础设施代码的团队环境"
+   ]
+  },
+  "sha": "7bf198d88128",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a21cc94ccce4": {
+  "identity": {
+   "one_liner": "通过一次捕获 SQL 语句为 Django-Bolt 只读路由提供缓存的查询计划",
+   "review": "quickset 是一个 Python 包（pip install django-quickset），用于 Django-Bolt 路由：用 @quickset.get 装饰器替换 @api.get，在服务器启动时通过代码检查、双样本运行、SQL 比对捕获并保存查询语句，每个请求按值分档绑定并执行已记录的语句。提供 plan（Python，Django 连接）与 native（Rust 执行器）两级，条件不满足时回退到普通 Django-Bolt 路由。需要 Python 3.12+、Django 5.2+，仅测试过 PostgreSQL，当前为 alpha 0.1 版。",
+   "highlights": [
+    "启动时通过两次样本运行比对 Django 生成的 SQL，按取值范围保存多条语句的计划",
+    "plan 级在 Django 连接上运行记录的语句；native 级由 Rust 执行器运行查询并写 JSON",
+    "quickset check 命令列出每个路由的层级及未升级原因，可配合 --fail-under 用于 CI"
+   ],
+   "use_cases": [
+    "为参数化只读 GET 路由复用已记录的 SQL 语句",
+    "需要判断哪些路由可脱离每请求 QuerySet 构建的项目可用 check 命令审计",
+    "公开的 PostgreSQL 路由且列类型受支持时可选用 native 级执行"
+   ]
+  },
+  "sha": "a21cc94ccce4",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

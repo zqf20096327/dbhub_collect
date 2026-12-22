@@ -4320,5 +4320,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "51805f9158a7": {
+  "identity": {
+   "one_liner": "基于 Rust 与 mTLS gRPC 代理的自托管 PaaS 面板",
+   "review": "OpenOxide 是一个用 Rust 编写的自托管 PaaS，用于在自己的服务器上部署应用、Compose/Swarm 栈和多种数据库。面板基于 Laravel for Rust 与 Inertia + React 前端，受管服务器运行静态 musl 编译的 openoxide-host 代理，通过 mTLS gRPC 连接面板，SSH 作为引导与回退通道，NAT 环境可通过出站隧道连接。面板数据库仅支持 SQLite。",
+   "highlights": [
+    "支持 6 种源码类型和 6 种构建器（Dockerfile、Nixpacks、Railpack、Heroku/Paketo buildpacks、静态站点），提供部署、日志、回滚与 Git webhook",
+    "代理经 mTLS gRPC 与面板通信，NAT 主机可通过出站隧道连接，SSH 作为引导与回退通道；代理二进制带 SHA-256 校验与自动回滚机制",
+    "包含 DNS 管理（7 家服务商）、Traefik 代理与证书管理、S3 备份、拓扑画布、12 种通知渠道及 /api/v1 bearer token API"
+   ],
+   "use_cases": [
+    "在自有服务器上集中管理应用、Compose/Swarm 多服务栈与数据库的部署运维",
+    "需要通过单一面板管理 DNS 记录、TLS 证书、密钥和定时备份的团队",
+    "NAT 环境下的服务器纳管：主机经出站隧道回连面板执行命令与终端操作"
+   ]
+  },
+  "sha": "51805f9158a7",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "236d9c2664a9": {
+  "identity": {
+   "one_liner": "基于 MySQL/Redis/S3 的多语言自托管日志与分布式追踪平台",
+   "review": "goLogs 是一个自托管的日志与分布式追踪平台，支持 Go、Java、Python 和 Node.js 服务接入。架构仅依赖 MySQL 8.0、Redis 7 与 S3 兼容存储（单节点可用本地目录），采用热/冷分层：WARN+ 日志与采样 span 写入 MySQL 每日热表实现秒级检索，全量数据打包为 .glseg 列式段存入 S3（默认保留 180 天）。采集端提供零依赖 SDK、OTLP/HTTP 兼容端点，服务端为单静态二进制，可按角色拆分部署，内置无外部 CDN 依赖的 React Web 控制台。",
+   "highlights": [
+    "支持 Go/Java/Python/Node.js 零依赖 SDK 与 OTLP/HTTP（/v1/logs、/v1/traces）接入，传播 W3C traceparent",
+    "冷数据以 zstd 压缩的 .glseg v2 列式段存入 S3，含倒排索引、Bloom 过滤器与谓词下推；WARN+ 日志写入 MySQL 每日热表",
+    "单静态二进制内嵌 React Web UI，可按 collector/chunker/indexer/compactor/retention/query 角色拆分，并提供只读 MCP 端点供 AI 代理查询"
+   ],
+   "use_cases": [
+    "希望仅用 MySQL/Redis/S3 搭建日志与追踪系统、不引入 Kafka/Elasticsearch/ClickHouse 的自托管场景",
+    "Go、Java、Python 或 Node.js 微服务的跨服务日志-链路关联与错误排查",
+    "已有 OpenTelemetry Agent 的服务通过零代码 OTLP 导出接入集中式日志/追踪平台"
+   ]
+  },
+  "sha": "236d9c2664a9",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4fe1df4b7b5e": {
+  "identity": {
+   "one_liner": "部署在 Cloudflare Workers 与 TiDB 上的个人记忆系统，提供远程 MCP 与 REST API。",
+   "review": "该项目实现一个持久化的个人记忆库，通过 MCP Streamable HTTP 与版本化 REST API 供任意 AI agent 读写。内容在离开 Worker 前以 AES-256-GCM 加密存入 TiDB，检索引擎融合结构、词法、关系与可选语义四类信号。部署依赖自备 TiDB Cloud 集群与 GitHub OAuth App；丢失 ENCRYPTION_KEY 将导致数据永久无法恢复。MIT 许可。",
+   "highlights": [
+    "提供远程 MCP 端点与 /api/v1 REST 接口，支持 memories CRUD、search、context、audit 等",
+    "SearchService 用 Reciprocal Rank Fusion 组合结构、词法、关系及可选 bge-m3 语义检索，敏感内容不发送至 Workers AI",
+    "内容采用 AES-256-GCM 加密（每次操作随机 96 位 nonce，AAD 绑定记录 id 与版本），密钥存于 Workers Secrets 并支持版本轮换"
+   ],
+   "use_cases": [
+    "为 ChatGPT、Claude、Codex 等 MCP 客户端提供自托管的个人长期记忆存储",
+    "通过 REST API 在自有应用中读写与检索加密记忆数据",
+    "在 Cloudflare Workers 与 TiDB 免费额度内以零月费运行个人记忆服务"
+   ]
+  },
+  "sha": "4fe1df4b7b5e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4028,5 +4028,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3ecf734d5397": {
+  "identity": {
+   "one_liner": "面向 LLM 的长期记忆后端，通过网关在回复前注入相关记忆并提供 MCP 工具",
+   "review": "Stiller Brain 是一个面向 LLM 的长期记忆后端，包含自我定义、情感、学习、工具、规划等模块与幻觉黑匣子。AI 通过 MCP 工具主动存、查、改记忆；接入 ST 网关后，每轮回复前按话题与线索自动注入相关记忆。基于 Python 与 SQLite，支持 Windows、Linux 及 Android（Termux）部署，提供 OpenAI 兼容网关接口，需模型具备工具调用能力。",
+   "highlights": [
+    "提供两种接入方式：ST 网关在回复前自动注入相关记忆，或仅连接 MCP 工具由 AI 主动查询、保存、修改",
+    "记忆按模块分类存储，保留正文、摘要与版本历史，支持自写提醒、主动整理、短期换窗交接与图片附件",
+    "提供安装向导脚本（`scripts/install_stiller.py`），支持 Windows x64 / CPython 3.14、Linux x64/ARM64 / CPython 3.12 及 Android ARM64 Termux 本地部署"
+   ],
+   "use_cases": [
+    "为具备工具调用能力的 LLM 客户端提供跨对话的长期记忆存储与自动浮现",
+    "需要 AI 在开始回复前即获得相关历史记录（共同经历、方法、未完成计划）的对话场景",
+    "在本地设备（Windows、Linux 电脑或 Android 手机）自建私有记忆服务"
+   ]
+  },
+  "sha": "3ecf734d5397",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cab6a0ae6817": {
+  "identity": {
+   "one_liner": "终端红队评估代理，以 SQLite 攻击图持久化任务记忆并用确定性 oracle 验证发现",
+   "review": "PwnTerm 是面向授权安全测试的终端 CLI 代理，使用本地 SQLite 世界图在上下文压缩后保留主机、凭据与已测假设，通过 fail-closed 代理与 Target Gate 限制流量范围，并要求 oracle 或人工确认后才将候选发现标记为已验证。支持 20+ 模型提供商及本地 Ollama/vLLM，安装方式包括脚本、Homebrew、npm 与 Go。",
+   "highlights": [
+    "维护持久化攻击图（SQLite），支持 pwnterm resume 续跑中断任务，并将扫描器输出蒸馏为结构化资产",
+    "通过确定性 oracle、负向对照与可重放 Proof Capsule 区分候选线索与已验证发现",
+    "在 socket 层强制 RoE 范围与 fail-closed 代理配置，隧道断开时锁定直连流量；支持 /remote 零端口多机协同与签名插件（macOS Seatbelt / Linux bubblewrap 沙箱）"
+   ],
+   "use_cases": [
+    "授权渗透测试与红队演练中需要跨会话保留资产、凭据和已试路径记忆的场景",
+    "漏洞赏金项目中需按 RoE 限定目标范围、经代理路由流量并留存可离线重放证据的场景",
+    "需要驱动持久 shell、受控浏览器或多节点 SSH 跳板机协同执行的自动化安全评估"
+   ]
+  },
+  "sha": "cab6a0ae6817",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

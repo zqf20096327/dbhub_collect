@@ -3627,5 +3627,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d4b6176483cc": {
+  "identity": {
+   "one_liner": "面向 Claude Code 与 Codex 的本地多会话协作记录系统",
+   "review": "AI Team OS 为 Claude Code 和 Codex 会话提供跨会话的共享记录层，保存任务归属、进度备忘、决策与消息，本机存储于任一聊天之外。通过 MCP 工具与 CC 钩子接入，系统只记录和展示工作，不运行代理，执行仍由各宿主的代理工具完成。权限由各宿主自行管理，Codex 需单独配置适配器。",
+   "highlights": [
+    "提供项目任务墙、共享消息通道与本地 React Dashboard，跨宿主会话可通过按名称提及唤醒彼此读取消息",
+    "包含记忆系统：方向层按字符配额存储偏好与设计意图，情景层用纯 Python BM25 中文检索任务备忘，memory_reconcile 提供零 LLM 候选聚类",
+    "支持渐进式工具加载治理：按 7 天调用频率动态计算热工具白名单，AITEAM_TOOLSETS 提供 19 个能力域工具组，AITEAM_READONLY 可剥离全部写工具"
+   ],
+   "use_cases": [
+    "在 Claude Code 与 Codex 之间交接项目工作，避免新会话重建上下文",
+    "多个并行代理会话协作同一项目，需要明确的任务归属与进度记录",
+    "审计或观察场景下以只读配置接入，记录代理活动并查看 Dashboard"
+   ]
+  },
+  "sha": "d4b6176483cc",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af4fe0e0e029": {
+  "identity": {
+   "one_liner": "本地持久化调试记忆库，用 SQLite 存证据并经 MCP 提供给编码代理。",
+   "review": "MemoryWhale 是面向开发者的调试记忆工具，记录调试中的命令、输出、失败及有效修复，存入本地 SQLite，并通过 stdio/HTTP MCP 服务器供编码代理检索。CLI 用 Rust 实现，提供 mw search、mw context、mw remember 等命令，另有 TUI、Web 控制台和桌面应用。它不调用任何模型，检索由本地搜索完成；MCP 仅提供记忆访问，自动捕获需客户端 hook 支持；不含账号与上传。",
+   "highlights": [
+    "将命令、输出、失败与修复存入本地 SQLite，无账号、不上传数据",
+    "通过 mw-mcp（stdio）和 mw-serve（HTTP POST /mcp）向 MCP 客户端提供六个记忆工具",
+    "提供 CLI、TUI、Web 控制台与桌面应用多种本地界面，安装支持 Linux/macOS 二进制、Cargo、Homebrew、Scoop"
+   ],
+   "use_cases": [
+    "调试构建、依赖、Git、环境或部署问题并需要事后检索当时的修复",
+    "跨会话或在多个编码代理（Claude Code、Codex CLI、Cursor 等）间共享同一份记忆",
+    "通过 SSH 或多台开发机工作，希望调试历史保持在本地"
+   ]
+  },
+  "sha": "af4fe0e0e029",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c6233825524": {
+  "identity": {
+   "one_liner": "基于 Rust + egui 的桌面数据工作区，通过惰性解析浏览 GB 级 JSON 并经 WASM 插件扩展数据源",
+   "review": "Thoth 是用 Rust 和 egui 构建的桌面数据查看工具，通过仅解析当前查看部分的惰性加载机制打开 GB 级 JSON/NDJSON 文件，支持 JSONPath 与正则搜索。内置 WASM 插件系统可扩展 CSV 加载、REST API 调用和 PostgreSQL/MySQL 查询（Seshat 插件），并提供 MCP Server 供 AI 助手调用其文件检查与 SQL 查询工具。macOS 版本未签名，首次启动需用 xattr 命令移除隔离属性。",
+   "highlights": [
+    "以惰性加载方式打开 GB 级 JSON 对象、JSON 数组和 NDJSON 文件，自动检测格式",
+    "支持并行运行的 JSONPath 查询与正则搜索，可展开树状视图并复制路径和值",
+    "通过沙箱化 WebAssembly 插件系统扩展数据源、查看器和侧边栏面板，附带 thoth-plugin-sdk"
+   ],
+   "use_cases": [
+    "查看和检索单个体积较大的 JSON/NDJSON 数据文件",
+    "连接 PostgreSQL 或 MySQL 浏览 schema、运行 SQL 并查看结果网格",
+    "将文件检查和 SQL 查询能力以 MCP 工具形式提供给 AI 助手"
+   ]
+  },
+  "sha": "1c6233825524",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

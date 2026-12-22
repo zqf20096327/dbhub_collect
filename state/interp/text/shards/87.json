@@ -3699,5 +3699,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1d0e1277c183": {
+  "identity": {
+   "one_liner": "纯 Go 实现的 FoundationDB 5.0–8.0 客户端，无需 cgo",
+   "review": "fdbgo 是一个不依赖 cgo 和 libfdb_c 的 FoundationDB Go 客户端，直接连接集群并按连接自动协商协议，支持 5.0–8.0 版本。提供事务、快照读、范围扫描、原子变更、watch 及 tuple/subspace/directory 层。适用于需要在 Go 中访问 FoundationDB 且希望避免 C 库链接的场景；不支持 tenants、blob granules 等特性，部分能力依赖最低服务器版本。",
+   "highlights": [
+    "纯 Go 实现，连接时自动进行协议协商，一个进程可同时连接不同版本的服务器",
+    "提供事务、快照读、范围扫描、原子变更、watch、TLS 及 tuple/subspace/directory 层",
+    "附带基准测试与版本矩阵测试脚本，覆盖 5.0.8 至 8.0.0 的发布版本"
+   ],
+   "use_cases": [
+    "在 Go 服务中读写 FoundationDB，且构建环境不便链接 C 客户端库",
+    "需要同一进程访问运行不同 FoundationDB 版本的多个集群",
+    "需要 tuple 编码、subspace 前缀或 directory 层等 FoundationDB 数据组织工具"
+   ]
+  },
+  "sha": "1d0e1277c183",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "307f5f0cbdb2": {
+  "identity": {
+   "one_liner": "运行在 Claude Code 终端里的求职助手，抓取职位、打分并生成定制申请材料包",
+   "review": "Jarvis 是一个面向求职者的 CLI 工具，基于 Claude Code 运行。它读取用户简历，在雇主官方招聘板及聚合站点检索职位，按固定公式打分，并对 70 分以上的职位生成定制简历、求职信和表单答案。用户需自备付费 Claude 计划与 Python 3.12+，以可编辑方式安装。安全钩子在代码层拦截发送、提交、付款等操作；申请由用户自行完成。",
+   "highlights": [
+    "读取 663 个雇主招聘板（Workday、Greenhouse、Lever 等）及 Indeed、Glassdoor、LinkedIn 公开搜索，抓取并打分职位",
+    "用代码层安全钩子拦截发送邮件、提交申请、付款、创建账号等操作，钩子崩溃时默认阻断",
+    "对 70 分以上职位自动生成含一页简历、求职信、表单答案和差距清单的材料包，并用 ATS 视角回读 PDF 校验"
+   ],
+   "use_cases": [
+    "希望由工具准备材料、由本人决定是否投递的求职者",
+    "需要在本地终端跟踪申请进度、截止日期和面试练习的候选人",
+    "已有付费 Claude 计划、想在命令行自动化职位筛选流程的用户"
+   ]
+  },
+  "sha": "307f5f0cbdb2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61870523751c": {
+  "identity": {
+   "one_liner": "基于 Electron + React 的本地优先多格式桌面笔记应用",
+   "review": "Inkslate 是一款本地优先的桌面笔记软件，笔记存于本机 SQLite 与文件目录，可通过用户自备的 Git 仓库在多设备同步。支持 Markdown、HTML、富文本、代码、网址、文件、智能表格七种笔记格式，内置 AI 写作助手与笔记本密码保护。面向希望数据存于本地的写作者与开发者，当前主要支持 Windows 平台，采用 MIT 协议。",
+   "highlights": [
+    "支持 Markdown、HTML、富文本、代码、网址、文件、智能表格七种笔记格式，Markdown 提供实时预览、双向滚动同步、Mermaid、KaTeX 与代码高亮",
+    "通过 isomorphic-git 实现同步，支持提交/推送/拉取、历史浏览、版本恢复与冲突副本生成，无需本机安装 Git；数据存储使用 better-sqlite3 与本地文件",
+    "内置 AI 写作助手，兼容 OpenAI/Anthropic 接口，支持本地文件工具与 SSH 远程文件读写（写操作需确认）"
+   ],
+   "use_cases": [
+    "需要在本地保存笔记并使用自有 Git 仓库在多台设备间同步的场景",
+    "写作与技术笔记，含 Markdown 预览、PDF/Word 导出与智能表格数据整理",
+    "配置 OpenAI/Anthropic 兼容接口的 AI 辅助写作与远程文件操作"
+   ]
+  },
+  "sha": "61870523751c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

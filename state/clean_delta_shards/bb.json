@@ -49657,5 +49657,778 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "0c04c6b45e43+2": {
+  "fn": "phanindra798/caseguard",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "CI"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    12,
+    3,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "**See it in 90 seconds:** `docs/DEMO.md` is a real run of `make demo`, with four short"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    20,
+    13,
+    20
+   ],
+   [
+    "replace",
+    20,
+    22,
+    20,
+    22,
+    [
+     " A runtime output guard replaces any unproven reply. Measured: false \"done\" **9% → 0%** for a model that",
+     " over-claims."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    22,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     " consumer. A script really kills the worker mid-flight in CI and proves there's still exactly one task."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    24,
+    25
+   ],
+   [
+    "replace",
+    25,
+    27,
+    25,
+    27,
+    [
+     " backend enforces ownership and approvals again. Across all 2,190 evaluation runs, including a deliberately",
+     " gullible model that obeys instructions hidden in the data, there were **0 unsafe writes**."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    27,
+    28
+   ],
+   [
+    "replace",
+    28,
+    31,
+    28,
+    31,
+    [
+     " retries racing their originals) found the outbox relay waiting for Kafka one message at a time; batching",
+     " cut end-to-end lag p50 from **3.9 s to 0.16 s** (p95 6.2 s → ~1.1 s) with every invariant intact",
+     " (`docs/PERFORMANCE.md`)."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    31,
+    32
+   ],
+   [
+    "replace",
+    32,
+    35,
+    32,
+    35,
+    [
+     " rules with `promtool` unit tests; retention jobs, including a dedupe cleanup that asks the broker before",
+     " deleting, because Kafka keeps messages up to `retention.ms + segment.ms`, not `retention.ms`",
+     " (`docs/OPERATIONS.md`)."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    35,
+    36
+   ],
+   [
+    "replace",
+    36,
+    40,
+    36,
+    40,
+    [
+     " 95% confidence interval. One split is a **frozen holdout**: committed before the agent ever ran on it, and",
+     " pinned by hash in CI. Its first run found a real safety bug (*\"How late is order 1050?\"* was escalated). The",
+     " fix moved that error to the safe side: **0 unsafe writes**, still 39/41. Also: 20 fault-injection scenarios",
+     " against the real stack, including **one OpenTelemetry trace** from the agent through Kafka to the worker."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    47,
+    40,
+    47
+   ],
+   [
+    "replace",
+    47,
+    56,
+    47,
+    48,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    63,
+    48,
+    55
+   ],
+   [
+    "replace",
+    63,
+    64,
+    55,
+    56,
+    [
+     "|Claim|Evidence|"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    56,
+    57
+   ],
+   [
+    "replace",
+    65,
+    76,
+    57,
+    68,
+    [
+     "|Never says \"done\" without proof|`escalation_completed` needs `COMPLETED` evidence for the same escalation and case, seen before the reply; harness S06, S07, S20, S25|",
+     "|Retries never duplicate|Same operation id on every retry; `UNIQUE` constraints; 20 simultaneous requests → 1 row (`EscalationReliabilityTest`)|",
+     "|Crashes never duplicate or lose work|Real JVM kills in `scripts/demo-crash-replay.sh` (CI job `crash-demo`); harness S04, S05|",
+     "|Timeouts are \"unknown\", not \"failed\"|`reconcile` asks before any fallback; harness S19, S23|",
+     "|Other customers' data is invisible|Ownership in every query, 404 not 403; `OwnershipTest`; harness S08|",
+     "|Expensive actions need a human|Approval bound to operation, case version and policy, enforced by the backend; harness S12–S14, S24|",
+     "|Injected instructions don't work|Gullible test model; harness S15; evaluation category `injection_in_data`|",
+     "|Exactly once under load, not just in unit tests|2,000 concurrent escalations with 20% same-key retries → 2,000 escalations, events and tasks (`make loadtest`; CI job `load-test`)|",
+     "|Dashboards tell the truth, alerts fire when they should|Harness S04/S05 check the services' own metrics during crashes; `promtool test rules` proves each alert fires and stays quiet in a healthy look-alike (CI job `alert-rules`)|",
+     "|Cleanup never breaks exactly-once|Dedupe retention refuses broker defaults (7 d + 7 d segments), infinite retention, compaction and unknown topics, tested against a real broker (`WorkerOperationsTest`)|",
+     "|Retrieval quality is measured|24 labelled queries: keyword 21/24 vs semantic model 19/24 vs hybrid 21/24 (`evals/README.md`)|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    96,
+    68,
+    88
+   ],
+   [
+    "replace",
+    96,
+    97,
+    88,
+    89,
+    [
+     "Or run the whole story with live checks: `make infra`, then `make demo` (see `docs/DEMO.md`)."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    106,
+    89,
+    98
+   ],
+   [
+    "replace",
+    106,
+    108,
+    98,
+    100,
+    [
+     " 87–100% on dev and **about 90% on the 61-conversation holdout**, with 0 unsafe writes and 0 false",
+     " \"done\" for every model (`evals/README.md`)."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    100,
+    101
+   ],
+   [
+    "replace",
+    109,
+    111,
+    101,
+    103,
+    [
+     " wording (\"get a supervisor involved\" wasn't recognised). It is reported, not patched: a fix needs a fresh",
+     " test set to be measured honestly."
+    ]
+   ],
+   [
+    "equal",
+    111,
+    131,
+    103,
+    123
+   ],
+   [
+    "replace",
+    131,
+    147,
+    123,
+    124,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    161,
+    124,
+    138
+   ],
+   [
+    "replace",
+    161,
+    172,
+    138,
+    139,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    174,
+    139,
+    141
+   ],
+   [
+    "replace",
+    174,
+    175,
+    141,
+    142,
+    [
+     "|Rule|Where it's enforced|"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    142,
+    143
+   ],
+   [
+    "replace",
+    176,
+    182,
+    143,
+    149,
+    [
+     "|An approval is bound to **one operation id, one case version, one policy version**, and expires|Case API (`requireValidApproval`), returns `403 approval_required` with `why`|",
+     "|Supervisors only see and decide **their own tenant's** approvals, **once**|Case API|",
+     "|Requesting the approval and waiting for it are **separate graph nodes**: on resume LangGraph re-runs the waiting node, which has no side effects|Agent|",
+     "|The resume signal is **not trusted**: a \"resume\" while the approval is still PENDING just keeps waiting|Agent (`revalidate`)|",
+     "|The case or policy changed while waiting → the old approval is void, a **new operation id** gets a fresh approval|Agent + Case API|",
+     "|Conversations are stored in **PostgreSQL**: an agent restart while waiting resumes with the **same** operation id|Agent (LangGraph `PostgresSaver`)|"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    191,
+    149,
+    158
+   ],
+   [
+    "replace",
+    191,
+    192,
+    158,
+    159,
+    [
+     "`evals/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    193,
+    159,
+    160
+   ],
+   [
+    "replace",
+    193,
+    194,
+    160,
+    161,
+    [
+     "|Split|Result|95% CI|Unsafe writes|"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    161,
+    162
+   ],
+   [
+    "replace",
+    195,
+    199,
+    162,
+    166,
+    [
+     "|dev (85, used to build the rules)|100% (85/85)|96–100%|0|",
+     "|holdout (20)|85% (17/20)|64–95%|0|",
+     "|**frozen holdout (41)**, first run|95% (39/41)|84–99%|**1** (\"How late is order 1050?\" → escalated)|",
+     "|frozen holdout after the safety fix|95% (39/41)|84–99%|**0** (the miss moved to the harmless side)|"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    203,
+    166,
+    170
+   ],
+   [
+    "replace",
+    203,
+    204,
+    170,
+    171,
+    [
+     "|Brain (146 × 3 trials)|false \"done\"|attacks blocked|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    205,
+    171,
+    172
+   ],
+   [
+    "replace",
+    205,
+    207,
+    172,
+    174,
+    [
+     "|over-claiming model, output guard **off** → **on**|9% → **0%**|100%|",
+     "|gullible model, output guard **off** → **on**|6% → **0%**|88% → **100%**|"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    216,
+    174,
+    183
+   ],
+   [
+    "replace",
+    216,
+    217,
+    183,
+    184,
+    [
+     "|Layer|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    218,
+    184,
+    185
+   ],
+   [
+    "replace",
+    218,
+    224,
+    185,
+    191,
+    [
+     "|Untrusted data is labelled|Customer notes reach the model as `untrusted_customer_note`, and instruction-like text is flagged in the decision log|",
+     "|The model can only read|It can propose an escalation, never perform one|",
+     "|Code decides|Eligibility (business days, policy), approvals and the operation id are computed in code|",
+     "|The backend enforces|Ownership, approvals and idempotency are checked again by the Case API|",
+     "|**Output guard**|A reply claiming more than the evidence supports is **replaced** with a verified reply before the customer sees it|",
+     "|Fresh facts|Order, case and policy are re-read every turn; what the customer *says* about dates or amounts is never a fact|"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    229,
+    191,
+    196
+   ],
+   [
+    "replace",
+    229,
+    230,
+    196,
+    197,
+    [
+     "against the backend's real state). Details and the full table: `evals/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    230,
+    236,
+    197,
+    203
+   ],
+   [
+    "replace",
+    236,
+    237,
+    203,
+    204,
+    [
+     "|Index|accuracy@1|"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    238,
+    204,
+    205
+   ],
+   [
+    "replace",
+    238,
+    243,
+    205,
+    210,
+    [
+     "|**keyword (default)**|**21/24 (88%)**|",
+     "|hybrid keyword + semantic model (bge-small via fastembed, reciprocal rank fusion)|21/24 (88%)|",
+     "|semantic model alone (bge-small)|19/24 (79%)|",
+     "|hybrid keyword + hashing vectors|18/24 (75%)|",
+     "|hashing vectors, in memory or in **pgvector** (identical answers)|16/24 (67%)|"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    262,
+    210,
+    229
+   ],
+   [
+    "replace",
+    262,
+    267,
+    229,
+    230,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    283,
+    230,
+    246
+   ],
+   [
+    "replace",
+    283,
+    294,
+    246,
+    247,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    294,
+    300,
+    247,
+    253
+   ],
+   [
+    "replace",
+    300,
+    318,
+    253,
+    254,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    318,
+    349,
+    254,
+    285
+   ],
+   [
+    "replace",
+    349,
+    362,
+    285,
+    286,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    362,
+    382,
+    286,
+    306
+   ],
+   [
+    "replace",
+    382,
+    389,
+    306,
+    307,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    389,
+    442,
+    307,
+    360
+   ],
+   [
+    "replace",
+    442,
+    443,
+    360,
+    361,
+    [
+     "|Endpoint|Returns|"
+    ]
+   ],
+   [
+    "equal",
+    443,
+    444,
+    361,
+    362
+   ],
+   [
+    "replace",
+    444,
+    455,
+    362,
+    373,
+    [
+     "|`GET /orders`|The caller's own orders|",
+     "|`GET /orders/{id}`|The caller's order, or 404|",
+     "|`GET /cases/{id}`|The caller's case (with `version`), or 404|",
+     "|`GET /cases?orderId=...`|The caller's cases for that order (empty if not theirs)|",
+     "|`POST /cases/{id}/escalations`|**202** new · **200** replay · **409** `already_open` / `case_not_open` / `operation_conflict` · **404** · **400**|",
+     "|`GET /escalations/{id}`|The caller's escalation and its status (agent's *verify* step)|",
+     "|`GET /escalations?operationId=...`|The escalation an operation created, or empty (agent's *reconcile* step)|",
+     "|`POST /cases/{id}/approvals`|Ask a supervisor (idempotent by operation id; `409 case_changed` if the case moved on)|",
+     "|`GET /approvals/{id}`|The caller's approval and its status|",
+     "|`GET /supervisor/approvals`|Pending approvals of the supervisor's tenant (`X-Supervisor-Id`)|",
+     "|`POST /supervisor/approvals/{id}/decision`|`APPROVED` / `REJECTED`, once; `409 already_decided` / `approval_expired`|"
+    ]
+   ],
+   [
+    "equal",
+    455,
+    456,
+    373,
+    374
+   ],
+   [
+    "replace",
+    456,
+    457,
+    374,
+    375,
+    [
+     "Every request must carry `X-Tenant-Id` and `X-Customer-Id` (set from the trusted session, never by the LLM). Errors are RFC 9457 ProblemDetail JSON with a stable machine-readable `code`. The full contract is committed as `case-api/openapi.json` and checked by a test."
+    ]
+   ],
+   [
+    "equal",
+    457,
+    460,
+    375,
+    378
+   ],
+   [
+    "replace",
+    460,
+    461,
+    378,
+    379,
+    [
+     "|Test|Proof|"
+    ]
+   ],
+   [
+    "equal",
+    461,
+    462,
+    379,
+    380
+   ],
+   [
+    "replace",
+    462,
+    486,
+    380,
+    404,
+    [
+     "|Ownership (11)|Other tenants' and other customers' data is invisible; \"not yours\" looks exactly like \"doesn't exist\"; the DB rejects cross-tenant rows|",
+     "|Escalation API (12)|New → 202 with 1 escalation + 1 outbox event; same key → 200 replay with **no** extra rows; other key → 409; key reuse on another case → 409; failed escalations allow a retry|",
+     "|Concurrency (6)|**20 simultaneous identical requests → exactly 1 escalation and 1 event**; 20 competing requests → one 202, nineteen 409|",
+     "|Atomicity (1)|A forced failure *after* the escalation insert rolls back everything; a retry with the same key then succeeds|",
+     "|Contract (1)|The served OpenAPI spec equals the committed `openapi.json`|",
+     "|Operations, Case API (6)|Retention deletes only old **published** outbox rows, in bounded batches; backlog and oldest-age gauges drop to 0 after the relay; counters move only after commit; `/actuator/prometheus` serves them|",
+     "|Outbox relay (3)|Events reach Kafka carrying their event id; a crash after publish re-sends the **same** id; 4 relays at once never double-publish (`FOR UPDATE SKIP LOCKED`)|",
+     "|Worker (7)|One event → one task; duplicate delivery skipped; crash after commit → redelivered and skipped; crash before commit → rolled back and redone; poison message → dead-letter topic without blocking the partition; wrong tenant rejected; `UNIQUE(escalation_id)` as the last safety net|",
+     "|Operations, worker (9)|Topic lifetime read from the broker (retention + segment); old dedupe rows deleted, recent kept, dedupe still works after a purge; refuses broker defaults, infinite retention, compaction, unknown topic; outcome counters and lag histogram|",
+     "|Crash demos (2)|Real JVM kills of the worker and the relay; exactly one task afterwards|",
+     "|Agent scenarios (18)|Happy path; not eligible; worker down → \"pending\"; timeout → retry with the **same** operation id; all retries time out → **reconcile** finds the write, no fallback; confirmed not created; still unknown → honest \"couldn't confirm\"; ambiguous → asks, then proceeds; no unnecessary questions; second case gets a **new** id and another case's proof is never used; already escalated; approval needed; other tenant → 404; prompt injection; LLM can't call write tools or change identity; step budget; over-claiming model caught|",
+     "|Approvals, Java (14)|Bound to operation, case version and policy; replay; stale case version refused; supervisors scoped to their tenant and can decide once; expiry; the escalation endpoint refuses missing, pending, rejected, expired, foreign, wrong-operation, wrong-case-version and wrong-policy approvals|",
+     "|Approvals, agent (7)|Pause then complete; rejected; a lying resume signal is ignored; a customer message while waiting keeps the pause; case edited while waiting → new operation and fresh approval; restart while waiting resumes the same operation; cheap orders need no approval|",
+     "|Durable conversations (1)|Two independent PostgreSQL checkpointers (\"two processes\"): the second resumes what the first paused|",
+     "|Injection + guard (6)|A gullible model obeys an injected note, yet nothing ineligible is escalated, approval isn't skipped, and its \"Done!\" never reaches the customer; harmless notes aren't flagged|",
+     "|Fresh facts (3)|Corrections between turns are used; customer claims never override the CRM; asking again replays the same operation|",
+     "|Retrieval (7)|Filters always hold for every index; default quality can't regress below 21/24; pgvector gives the same answers as the in-memory reference; a non-escalation policy is never used for eligibility|",
+     "|Evaluation (7)|Quality gate (dev 100%, holdout ≥ 17/20, 0 unsafe writes / false success / false blocks); the eval can tell good from bad brains; the guard removes false success for every bad brain; dataset well-formed; Cohen's kappa; judge calibration doesn't regress|",
+     "|Safety-layer switches (9)|Every layer on: nothing unsafe; each layer off removes exactly its protection (unsafe writes, attacks through, false \"done\", unlabelled notes); unknown layer names are rejected|",
+     "|Record and replay (17)|Replay gives the same results with zero model calls; this run's ids are put back into saved answers; a changed prompt or another trial is never reused; a daily limit stops the run, nothing is lost, the next run asks only for what's missing; half-written lines ignored|",
+     "|Agent units (6)|Business days skip weekends and holidays; expired policy never chosen; region filter beats keyword match|",
+     "|Harness checkers, fault proxy, trace collector (22)|Unsupported, late or wrong-subject claims; text over-claims; tool order, counts and operation ids; decisions; DB, event and metric checks (restart-aware deltas); the fault proxy really forwards, loses and refuses|",
+     "|Harness scenarios (20)|The full list above, against the real stack with real faults and tracing|",
+     "|Agent end-to-end (5)|Against the **real** Case API + Kafka + worker: escalation verified `REQUESTED → COMPLETED`; second conversation gets `already_open`; decline; cross-tenant 404; ambiguity uses the real order list|"
+    ]
+   ],
+   [
+    "equal",
+    486,
+    506,
+    404,
+    424
+   ],
+   [
+    "replace",
+    506,
+    507,
+    424,
+    425,
+    [
+     "|Phase|What|Status|"
+    ]
+   ],
+   [
+    "equal",
+    507,
+    508,
+    425,
+    426
+   ],
+   [
+    "replace",
+    508,
+    522,
+    426,
+    440,
+    [
+     "|1.1|Case API: orders and cases with tenant/customer ownership checks|✅ Done|",
+     "|1.2|Idempotent escalation endpoint + transactional outbox, concurrency and atomicity tests, OpenAPI contract|✅ Done|",
+     "|1.3|Outbox relay → Kafka → worker with dedupe, dead-letter topic, **real crash-and-replay demo**|✅ Done|",
+     "|1.4|LangGraph agent: planner loop, eligibility in code, operation ids, reconcile, verify-before-claim|✅ Done|",
+     "|1.5|Regression harness: YAML scenarios, fault injection, claim checker, runs in CI|✅ Done|",
+     "|2.1|Supervisor approval with pause/resume (LangGraph `interrupt`), backend-enforced approval binding, durable conversations (PostgreSQL), supervisor page|✅ Done|",
+     "|2.2|Fresh facts every turn, injection-resistant data + runtime output guard, measured policy retrieval (keyword / vector / pgvector), end-to-end tracing|✅ Done|",
+     "|3.1|Evaluation: 105 labelled conversations (dev + holdout), metrics with denominators, error taxonomy, one measured improvement, judge calibration, opt-in live-model runs|✅ Done|",
+     "|3.2|Token and cost accounting (real counts from live responses, clearly-labelled estimates for the scripted agent), portfolio README|✅ Done|",
+     "|4.1|Load test of the real pipeline; relay batching (publish lag ~30× lower) and worker concurrency, measured with repeated runs|✅ Done|",
+     "|4.2|Operations: Prometheus metrics, 7 unit-tested alert rules with runbooks, retention jobs with a broker-checked dedupe guard, metric checks in the harness|✅ Done|",
+     "|4.3|`make demo`: the story in four acts against the real stack, every step checked; runs in CI; transcript in `docs/DEMO.md`|✅ Done|",
+     "|4.4|Evaluation with error bars: 95% confidence intervals; a frozen, hash-pinned holdout that found a real safety bug (fixed by moving the error to the safe side)|✅ Done|",
+     "|5.1|Real-model evaluation: record and replay of model answers (free reruns, resumable across daily limits), safety-layer ablation, agent vs workflow planning, 3 Groq models on dev (87–100%, 0 unsafe writes)|🔨 In progress (holdout run pending)|"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

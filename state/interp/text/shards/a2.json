@@ -4068,5 +4068,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d57954a8cb97": {
+  "identity": {
+   "one_liner": "Imposm：将 OpenStreetMap PBF 数据导入 PostgreSQL/PostGIS 的导入工具",
+   "review": "Imposm 是用 Go 编写的 OSM 数据导入器，读取 PBF 文件写入 PostgreSQL/PostGIS，支持通过后台服务（imposm run）应用 OSM 增量更新，并可按 JSON 映射文件自定义表结构。它面向地图渲染场景（瓦片/WMS）设计，支持多核并行、批量 COPY 写入和基于文件的节点缓存。项目处于维护模式，不再新增功能或接受 PR。",
+   "highlights": [
+    "支持并行导入和 PostgreSQL COPY FROM 批量写入",
+    "支持 diff 模式自动下载并应用 OSM 最新变更",
+    "可按映射文件过滤标签、统一取值、创建概化几何表并限定多边形范围"
+   ],
+   "use_cases": [
+    "为地图瓦片或 WMS 服务准备渲染优化的 PostGIS 数据库",
+    "按城市/州/国家等 GeoJSON 边界导入区域 OSM 数据",
+    "需要随 OSM 数据持续更新（如分钟级 diff）的地图数据库维护"
+   ]
+  },
+  "sha": "d57954a8cb97",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5f6f1bcd39f6": {
+  "identity": {
+   "one_liner": "Go+React 构建的虚拟主机控制面板，含多租户隔离与数据库驱动收敛",
+   "review": "Jabali Panel 是面向 WordPress 与 PHP 托管的主机控制面板，供服务器管理员和租户用户使用。它采用单二进制提供 API 与内嵌 SPA，特权操作交给 root Unix-socket agent，通过 60 秒数据库收敛器对齐 nginx、PHP 池、邮件、DNS 等配置。仅支持 Debian 13，按 AGPL-3.0 授权，提供 TUI 或脚本安装及卸载回滚。",
+   "highlights": [
+    "每用户 PHP-FPM master、cgroup v2 与 POSIX 配额，SSH 经 bubblewrap 沙箱强制隔离，无裸主机 shell",
+    "集成 Stalwart 邮件、PowerDNS（含 DNSSEC）、restic 加密备份（SFTP/S3/B2 等）及 CrowdSec WAF",
+    "支持 cPanel/WHM 迁移、IMAP 同步、WordPress 等 15 种应用一键安装及租户自助恢复"
+   ],
+   "use_cases": [
+    "在 Debian 13 单机上部署多租户 WordPress/PHP 托管服务",
+    "从 cPanel/WHM 或外部邮件服务器迁移站点与邮箱",
+    "为租户提供面板自助管理域名、DNS、邮件、备份与恢复"
+   ]
+  },
+  "sha": "5f6f1bcd39f6",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "607babc9d080": {
+  "identity": {
+   "one_liner": "基于PostgreSQL与scikit-learn的电商订单延迟送达批量预测流水线",
+   "review": "该项目从PostgreSQL读取Olist订单数据，用scikit-learn Pipeline预测订单延迟送达概率，并将预测结果按(order_id, model_version)写入数据库，支持基于时间窗口的批量运行、行级校验和幂等重跑。项目定位为批量机器学习工作流的演示：v1模型包含订单ID等事后特征且0.50阈值下召回为0，README明确说明其尚不适合生产使用。",
+   "highlights": [
+    "预测、拒绝记录与运行状态写入共享同一数据库事务，支持按窗口与模型版本的幂等重跑，--force 可覆盖既有结果",
+    "行级校验失败写入 rejected_records 并附原因，流水线可处理未见类别与缺失值",
+    "采用基于时间的训练/评估划分，并记录ROC-AUC、PR-AUC等指标；提供CLI子命令与cron/Task Scheduler调度脚本"
+   ],
+   "use_cases": [
+    "对市场平台历史订单按周窗口批量生成延迟送达概率并落库",
+    "需要可重跑、可审计的批量ML推理流程（含运行摘要与拒绝记录）",
+    "学习批量机器学习流水线中时间划分、类别不平衡与数据泄露处理的教学示例"
+   ]
+  },
+  "sha": "607babc9d080",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1314d4c25fb3": {
+  "identity": {
+   "one_liner": "本地运行的波兰法律文本搜索工具，基于 SQLite 提供 CLI 与只读 MCP 服务器。",
+   "review": "LexScope 是一个在本地 CPU 上运行的波兰法律文本搜索工具，数据来自波兰众议院 ELI 服务器，安装后可离线使用，无需 API 密钥。它以 SQLite 存储 20937 项法律文件与约 32.6 万条文单元，提供 CLI 命令（find、get、sync 等）和只读 MCP 服务器，供 Claude Desktop 等本地 AI 助手调用。安装约需 250 MB 下载、2 GB 磁盘空间，可选的语义检索需额外下载约 1.4 GB Qwen3 嵌入索引。项目处于 beta 阶段（0.1.0-beta.3），代码采用 MIT 许可。",
+   "highlights": [
+    "包含 20937 项法律文件与 326744 个条文单元，数据来源为 eli.gov.pl，内置 FTS5 全文索引，安装后可离线搜索",
+    "提供只读 CLI 与 MCP 服务器两种接口，支持按需从 ELI 同步新法规、语义检索（Qwen3 Embedding 0.6B 索引，需本地 Ollama）",
+    "本地运行，不发送查询内容，不开放网络端口；数据与代码分别以 MIT / CC BY 4.0 等许可发布"
+   ],
+   "use_cases": [
+    "在本地离线检索波兰宪法、法律与行政法规的条文原文及其 eli.gov.pl 链接",
+    "为支持 MCP 的本地 AI 助手（如 Claude Desktop、Claude Code）提供法律条文查询工具",
+    "按需同步 eli.gov.pl 新发布法规，或在包含 OCR 识别文本的语料中检索并标记未验证内容"
+   ]
+  },
+  "sha": "1314d4c25fb3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2caf050fe992": {
+  "identity": {
+   "one_liner": "对 Android Snapchat 取证镜像做离线分析并生成 HTML 报告的桌面工具",
+   "review": "SnapInsight 是一款面向取证人员的 Windows 桌面应用（PySide6，AGPL-3.0，Python 3.10+），用于分析已获取的 Snapchat Android 应用数据目录。它用纯 Python SQLite 解析器读取主库、WAL 帧、空闲页与回滚日志以恢复已删除记录，每条记录标注帧、页与字节偏移，并按 APK/DATA/SCHEMA/PRIOR/INFER 标注解释依据，生成带 SHA-256 清单与哈希链保管日志的 HTML 报告。它本身不从设备提取数据，默认离线运行。",
+   "highlights": [
+    "纯 Python SQLite 解析器读取主文件、全部 WAL 帧、freelist 页、页内空闲空间和回滚日志，恢复记录保留来源偏移",
+    "提供证据完整性机制：逐文件 SHA-256/MD5、文件夹封存、带外部锚点的哈希链保管日志及 verify 重校验",
+    "支持 CDN 媒体恢复（可选）、交互分析（打开/保存/回放、群成员反应）、离线地名分组及 KML/GeoJSON/CSV 导出"
+   ],
+   "use_cases": [
+    "DFIR 取证人员对完整文件系统提取的 Snapchat 数据做离线分析与删除记录恢复",
+    "需要对每条结论标注来源依据并生成可溯源 HTML 报告的场景",
+    "从源码运行（pip install 后执行 snapinsight.py）或使用免安装的 Windows x64 安装包/便携版"
+   ]
+  },
+  "sha": "2caf050fe992",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

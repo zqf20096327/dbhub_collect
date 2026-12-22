@@ -3723,5 +3723,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "04cf80097ab9": {
+  "identity": {
+   "one_liner": "面向 Addax 离线引擎的 T+1 ODS 采集调度控制台",
+   "review": "Addax Admin 是 Addax 离线 ETL 引擎的管理控制台，专注 T+1 ODS 层数据落地，提供采集表批量创建、字段映射、调度、补数回补、数据对账、告警与审计等功能，本身不执行采集，需单独部署 Addax 引擎。后端为 Java 21 + Spring Boot + PostgreSQL + Redis，前端为 Vue 3，支持 Docker Compose、主机发行包和源码构建三种部署方式，采用 Apache License 2.0。",
+   "highlights": [
+    "支持批量创建采集表、目标契约（平台托管与外部管理两种模式）与源-目标显式字段映射，可自动探测并同步表结构演化",
+    "调度采用 DB 持久化队列 + Redis 选主 + 数据库租约的混合并发控制，支持多节点 sharing-nothing 部署、按日历的补数回补与增量采集",
+    "提供读取/写入行数对账、字段级血缘、基于近 7 天基线的质量断言、执行快照、错误指纹聚合及企业微信/钉钉/飞书/Webhook/邮件告警通道，凭据以 AES-256-GCM 加密落库"
+   ],
+   "use_cases": [
+    "T+1 离线采集并将 Hive 或关系型数据库作为 ODS 目标端的团队",
+    "需要从 MongoDB、Elasticsearch 等异构源按日/月动态表名采集数据的场景",
+    "需要多节点调度、补数回补、对账告警与安全审计的运维需求"
+   ]
+  },
+  "sha": "04cf80097ab9",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be6abfb8d116": {
+  "identity": {
+   "one_liner": "自托管个人 AI 代理，基于 PostgreSQL 混合检索实现长期记忆",
+   "review": "Syne 是运行在自有服务器上的个人 AI 代理，可通过 Telegram、WhatsApp、Discord 或 CLI 交互，各渠道共享同一记忆。记忆数据存于自有 PostgreSQL（pgvector），嵌入由本地 Ollama 运行，聊天模型使用用户自己的 API 密钥或 ChatGPT 登录。记忆仅在用户明确要求时写入，不做自动摘要压缩；运行配置存在数据库表中，通过对话修改。需要 Linux 服务器、Python 3.11+ 与 Docker，安装脚本完成部署。",
+   "highlights": [
+    "混合检索：pgvector 余弦相似度与 BM25 结合倒数排名融合，覆盖完整聊天记录；另含知识图谱做实体关系查询",
+    "多渠道共享记忆：Telegram、WhatsApp、Discord、CLI 接同一代理，Telegram 兼作管理面板，备份、权限、模型切换均为聊天命令",
+    "权限与防护机制：owner/family/public 三级权限按工具采用 Linux 式八进制配置，含同意门、shell 守卫；自修改能力默认关闭"
+   ],
+   "use_cases": [
+    "在自有服务器上维护带长期记忆的个人助理，数据存于自己的 PostgreSQL",
+    "加载参考语料（文档、规范等）并要求回复附带引用校验的场景",
+    "通过 Telegram 命令远程管理代理配置、备份与更新，无需 SSH"
+   ]
+  },
+  "sha": "be6abfb8d116",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

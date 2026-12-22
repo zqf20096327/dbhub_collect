@@ -4131,5 +4131,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "80099578b7cc": {
+  "identity": {
+   "one_liner": "Rust 编写的 MySQL 协议兼容数据库，面向 HTAP 与 AI 智能体场景",
+   "review": "wodenbase 是用 Rust 编写的通用数据库，兼容 MySQL 语法与协议，并提供 PostgreSQL 风格的序列、RETURNING、部分索引等特性，面向混合事务分析（HTAP）和 AI 智能体场景。它内置向量与属性图存储、RRF 混合检索、SQL 模型调用和 REST/MCP 接口；通过 Zone Maps 自动跳过不匹配数据块以减少全表扫描。README 提供的基准数字（如 sysbench 点查 QPS、与 MySQL 的对比结果）标注了具体测试条件，且注明白适应收益取决于数据分布与选择率。安装提供 macOS/Linux/Windows 二进制包、Docker 镜像与源码构建方式，默认监听 8738 端口，可用 MySQL 8.0 客户端直接连接。",
+   "highlights": [
+    "兼容 MySQL 语法与协议，可复用 MySQL 客户端与 JDBC 驱动，支持 ROW/FULL binlog 集成",
+    "内置向量与属性图存储检索、RRF 混合检索、SQL 模型调用及 REST/MCP 访问",
+    "在持久用户表上默认启用 Zone Maps，按块摘要跳过不匹配数据，无索引查询可回退普通扫描"
+   ],
+   "use_cases": [
+    "需要用现有 MySQL 客户端/驱动连接，同时在同一库中运行事务与分析负载的应用",
+    "为 AI 智能体提供向量检索、混合检索与业务数据结合的后端存储",
+    "通过 MCP 或 REST 接口将数据库能力接入智能体工作流"
+   ]
+  },
+  "sha": "80099578b7cc",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "82f465f071b5": {
+  "identity": {
+   "one_liner": "Armbian 系统配置工具，通过终端交互菜单自动化常见系统管理任务",
+   "review": "Armbian Config 是随 Armbian 镜像预装的配置工具，在终端以 whiptail 交互菜单运行，覆盖初始设置、网络、软件安装、内核/固件管理与桌面环境管理。主要面向单板计算机用户，也可安装在基于 systemd 且兼容 APT 的其他发行版上，通过 armbian-config 命令本地或 SSH 启动。软件模块由 JSON 定义并经脚本组装生成。",
+   "highlights": [
+    "以 whiptail 提供终端交互菜单，本地或 SSH 均可运行 armbian-config 命令",
+    "模块由 Bash 脚本与 JSON 配置经 config-assemble.sh 组装，可用 Python 脚本生成 Markdown 文档",
+    "测试体系包含基于 testcase() 函数的单元测试和基于 Bats 的安装引擎测试，CI 覆盖 JSON 校验、shell lint 与打包等"
+   ],
+   "use_cases": [
+    "为 Armbian 单板计算机完成初始设置、网络配置和防火墙设置",
+    "通过菜单安装和管理软件（主题标签中包含 cockpit、netdata、Nextcloud、Home Assistant 等）",
+    "管理内核、固件与桌面环境"
+   ]
+  },
+  "sha": "82f465f071b5",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2be94b72a9fd": {
+  "identity": {
+   "one_liner": "本地优先的 LLM 代理记忆库，以记忆宫殿结构存储并混合检索。",
+   "review": "Lummenna 是面向 LLM 代理的本地记忆与上下文框架，数据存于单文件 SQLite，嵌入经 ONNX Runtime 在本地运行，无云依赖。它按记忆宫殿结构组织记忆，支持可恢复的代理会话与三层遗忘机制。项目为 1.0.1rc1 预发布版，API 可能变动；单节点设计（单写 SQLite），仅提供 wheel 包无容器镜像。",
+   "highlights": [
+    "混合检索：BM25（SQLite FTS5）、向量余弦相似度与可选图遍历，经 RRF 融合",
+    "三层记忆遗忘：基于时间衰减（Ebbinghaus）、相似度干扰与预算淘汰",
+    "可恢复代理会话：持久身份、有序轮次窗口、自动检查点与按语义相关性排序的摘要，提供 REST、MCP 与 CLI 接口"
+   ],
+   "use_cases": [
+    "为本地运行的 AI 代理（含 OpenCode、Copilot、Claude 等编码代理，经 MCP）提供持久记忆与上下文",
+    "需要重启后延续工作状态的长时间代理任务会话管理",
+    "离线（air-gapped）或可信局域网环境中的评估与开发部署"
+   ]
+  },
+  "sha": "2be94b72a9fd",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c1018cd13f4": {
+  "identity": {
+   "one_liner": "基于 NVIDIA cuVS 的 PostgreSQL GPU 向量检索扩展，GPU 生成候选，Postgres 保持控制面",
+   "review": "pg_cuvs 是构建在 pgvector 和 RAPIDS cuVS 之上的 PostgreSQL 扩展，通过 sidecar 守护进程把向量检索卸载到 GPU：GPU 返回 top-K TID 候选，可见性检查、join、过滤仍由 PostgreSQL 完成。目标用户是已部署 pgvector 且拥有 GPU 资源的场景。限制：仅支持 Linux 与 PostgreSQL 16，需 pgvector ≥0.7.0，并要求配置 shared_preload 与独立守护进程。",
+   "highlights": [
+    "提供 GPU 搜索与 GPU 构建加速两种模式：CAGRA/flat/IVF-PQ 候选生成，或 GPU 构建 CAGRA 后导出为 pgvector HNSW（USING pg_cuvs_hnsw）",
+    "无需修改查询语句，兼容 pgvector 的 <->、<=>、<#> 操作符接口；GPU 不可用时计划可回退 CPU 索引或顺序扫描",
+    "采用 sidecar 守护进程共享 GPU 资源，PostgreSQL 后端不持有 CUDA 上下文；支持 --page-overlay-host-bytes 等内存预算控制参数"
+   ],
+   "use_cases": [
+    "10 万至千万级向量、索引可放入显存的热层低延迟检索（CAGRA GPU 搜索）",
+    "本地或私有化 RAG 部署中，复用已有的 embedding/reranker GPU 池批量构建或重建索引，在线服务仍走 pgvector HNSW CPU 路径",
+    "需要在 PostgreSQL 内保留 MVCC、事务语义与过滤查询，同时引入 GPU 向量检索候选生成的场景"
+   ]
+  },
+  "sha": "3c1018cd13f4",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c54df1a594b8": {
+  "identity": {
+   "one_liner": "只读 Meta Threads 命令行工具，零登录读公开内容并以 SQLite FTS5 本地归档检索",
+   "review": "threads-cli 是 Python 编写的只读 CLI 与库，用于读取 Threads 公开资料、帖子、回复、转发与搜索，默认零登录；可选导入本地登录态导出个人 Saved/Liked 集合。数据可经 Meta 官方 Data Export 离线导入 SQLite FTS5 库进行中英文检索，并输出统一 JSON/YAML 信封供 AI Agent 调用。不含发帖等写操作，遇 401/403/429 等即熔断报错。",
+   "highlights": [
+    "默认零登录读取公开 profile、replies、reposts、post 与 search，无需账号凭据或 API Key",
+    "离线导入 Meta 官方导出包至 SQLite FTS5，支持 trigram 加短词混合的中英文本地检索与增量水位线同步",
+    "统一机读信封结构，非 TTY 自动输出 YAML，支持 --json/--yaml/--md/-c/-o 参数与 Python 库调用"
+   ],
+   "use_cases": [
+    "备份并离线检索自己的 Threads Saved/Liked 历史收藏",
+    "让 Claude Code、Cursor 等 AI Agent 以结构化输出读取 Threads 公开内容",
+    "在手机或桌面浏览器通过纯静态离线网页解析 Threads 导出 ZIP 并本地搜索"
+   ]
+  },
+  "sha": "c54df1a594b8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

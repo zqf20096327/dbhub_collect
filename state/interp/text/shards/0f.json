@@ -3994,5 +3994,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "92643864262f": {
+  "identity": {
+   "one_liner": "为 PostgreSQL 数据库自动生成 RESTful API 的 Go 中间件",
+   "review": "SmoothDB 用 Go 编写，通过 JSON 接口访问和修改已配置的 PostgreSQL 数据库与 schema，其 API 大体兼容 PostgREST 16.4。它支持单实例管理多数据库、DDL 操作（建库建表、约束、角色等），内置数据浏览与 schema 管理 Web UI，并可独立运行或作为库嵌入。项目仍在开发中，README 指出许多功能待完成。",
+   "highlights": [
+    "提供与 PostgREST 16.4 大体兼容的 REST JSON 接口，可复用其客户端库",
+    "除数据 CRUD 外还支持 DDL 操作，单实例可管理多个数据库，并提供 Web UI",
+    "实现基于 JWT 的认证：请求以 token 中的角色运行，权限由数据库 grants 和 policies 决定"
+   ],
+   "use_cases": [
+    "为 PostgreSQL 数据库快速提供 REST JSON 访问接口",
+    "需要通过 API 执行建库、建表等 DDL 管理操作的场景",
+    "希望嵌入应用内作为数据库 REST 中间件使用的 Go 项目"
+   ]
+  },
+  "sha": "92643864262f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a2398c15c78": {
+  "identity": {
+   "one_liner": "业余无线电竞赛日志公开存档，含256个SQLite分片可查询索引",
+   "review": "该仓库收录业余无线电竞赛日志文件，并提供由256个SQLite分片组成的可查询索引（SH6），索引表包含路径、呼号、比赛、年份、模式等字段，呼号已建索引，分片按CRC32哈希定位。截至2026-12-21共索引约253万条日志，覆盖39个赛事。完整检出文件量达数百万级，需较大磁盘空间；仓库仅含数据与文档，工具维护于别处。",
+   "highlights": [
+    "提供256个SQLite分片索引，logs表含path、callsign、contest、year、mode等字段，呼号字段已建索引",
+    "分片按CRC32(大写呼号) & 255定位，支持git sparse-checkout按需拉取索引或单个赛事/年份目录",
+    "快照统计共索引2,536,104个日志文件、186,043个唯一呼号、39个赛事根目录"
+   ],
+   "use_cases": [
+    "按呼号查询其参加过的竞赛、年份与模式记录",
+    "按赛事和年份检索并下载对应日志文件",
+    "对竞赛日志数据集进行统计或研究用途（需自行确认来源授权）"
+   ]
+  },
+  "sha": "4a2398c15c78",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81a17cbbfb6f": {
+  "identity": {
+   "one_liner": "双语（阿语RTL/英语LTR）B2B CRM，React+PostgreSQL+Firebase认证架构",
+   "review": "AqarCode CRM 是一个面向 B2B 销售运营的多行业客户关系管理系统，用于管理公司、联系人、商机、活动和跟进记录。系统默认以阿拉伯语 RTL 界面运行，搜索会对阿拉伯语字母变体与阿拉伯-印度数字进行归一化处理。浏览器端通过 Firebase ID 令牌访问服务端 API，由其读写 PostgreSQL，浏览器不直连数据库；部署支持 Express 与 Vercel Serverless 两种适配器。",
+   "highlights": [
+    "支持 CSV、多工作表 XLSX 及公共 Google Sheets 导入，含映射模板、重复处理、错误报告与撤销",
+    "内置竞争对手情报目录与对比功能，可将人工确认的发现转换为商机",
+    "提供工作区隔离、参数化 SQL、速率限制、审计记录及 OpenAPI 规范（/api/v1/openapi.json）"
+   ],
+   "use_cases": [
+    "需要阿拉伯语 RTL 界面的 B2B 销售与客户管理",
+    "从电子表格批量导入并清洗公司/联系人数据",
+    "跟踪竞争对手信息并转化为销售商机"
+   ]
+  },
+  "sha": "81a17cbbfb6f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4031024b81d7": {
+  "identity": {
+   "one_liner": "自托管家庭相册，本地离线 ML 整理照片并支持电视浏览",
+   "review": "Our Days 是一个运行在家庭电脑上的自托管相册服务，用于将 Apple Photos、Google Takeout 和本地文件夹合并为按日子和旅行组织的时间线。项目提供 macOS 和 Windows 原生导入工具，运行时用离线 OCR/ML 工作进程做本地整理，支持英/乌双语 Web 界面与电视幻灯片视图。要求 64 位 Python 3.12+、约 3 GB 磁盘空间和 tesseract-ocr，仅限家庭局域网访问。",
+   "highlights": [
+    "提供 macOS（Apple Photos、Takeout、本地文件夹）与 Windows（Takeout ZIP、本地文件夹）原生导入应用及浏览器上传",
+    "运行时离线执行 ML 与 OCR 整理：文档/截图供管理员复核、相似连拍分组、人脸识别建议，且仅在管理员通过 100 张照片盲测后才能开启自动命名",
+    "支持英/乌双语界面、明暗及圣诞主题、遥控操作的 /tv.html 电视幻灯片，以及经 restore_check.py 验证的每日备份快照"
+   ],
+   "use_cases": [
+    "在家庭局域网内合并多个成员的照片库，形成共享的家庭时间线",
+    "将 Google Photos 或 Apple Photos 中的照片通过 Takeout/原生导入迁移到本地服务器",
+    "在客厅电视上播放家庭照片幻灯片"
+   ]
+  },
+  "sha": "4031024b81d7",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

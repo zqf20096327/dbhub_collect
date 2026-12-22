@@ -4099,5 +4099,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "815774ad87a9": {
+  "identity": {
+   "one_liner": "纯 Rust 编写的开源 PDM/PLM 系统，提供版本受控、BOM 与变更管理",
+   "review": "TeamCraft 是用 Rust 实现的产品数据/生命周期管理系统，数据存于自托管的 PostgreSQL 与文件库。它提供 CAD 文件的检出/检入、版本回滚、多级 BOM、ECR/ECO 变更流程、STEP 等格式的 3D 预览、仿真管理及 REST API/MCP 接口。目标用户为早期硬件初创和学生工程团队。README 注明项目处于 0.x 开发阶段，尚无稳定版本，API 与数据库模式可能变动，不建议用于生产数据。",
+   "highlights": [
+    "支持按修订的独占检出/检入，基于过期版本的检入将被拒绝而非覆盖",
+    "识别 160+ 种文件格式，服务器端转换并提供浏览器 3D 预览（含 STEP、NX、点云等）及相似零件的 3D 形状检索",
+    "提供多级 BOM（质量/成本汇总、CSV/Excel 导出）、ASME Y14.35 修订字母的生命周期、四人审批变更单及 As-built 记录"
+   ],
+   "use_cases": [
+    "硬件初创团队建立修订发布、变更审批与审计跟踪，替代共享文件夹",
+    "学生车队/火箭/卫星等大型团队进行多代成员间的工程交接与知识留存",
+    "需要通过 REST API 或桌面客户端访问 PDM 数据的自托管部署环境"
+   ]
+  },
+  "sha": "815774ad87a9",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10a44421d5f1": {
+  "identity": {
+   "one_liner": "用 TanStack Start 重写的 Bluesky PDS 教学版，附子系统章节文档",
+   "review": "该项目从零实现 Bluesky PDS 与 Ozone，按子系统划分代码并配套逐章教程，文档站点内置于应用。它将 PDS 与审核功能打包进单一 Node 进程，实现 137 个 XRPC 端点及 2 个 WebSocket 订阅，使用 PGlite/Postgres 存储，支持自托管运行。适合希望逐模块理解 atproto PDS 结构的开发者。开发默认使用进程内 PGlite，生产指南另见第 18 章。",
+   "highlights": [
+    "实现 137 个 XRPC 端点与 2 个 WebSocket 订阅，覆盖 com.atproto.* 与 tools.ozone.* 命名空间",
+    "每个已实现子系统对应一章教程文档，文档站点可通过 /docs 访问",
+    "将 PDS 与 Ozone 形态的审核功能合并为单一 Node 进程运行"
+   ],
+   "use_cases": [
+    "逐子系统学习 atproto PDS 的实现原理",
+    "自托管带审核功能的数据服务器",
+    "需要 read-after-write、备份导入导出或 Prometheus 指标的自建环境"
+   ]
+  },
+  "sha": "10a44421d5f1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "75714f2291b8": {
+  "identity": {
+   "one_liner": "Rust 实现的无向量长期记忆引擎与 MCP 服务器，基于单文件 SQLite 与 Prefix KV 缓存。",
+   "review": "HaroMemory（haro-mem）是面向本地与端侧 AI Agent（Claude Code、Cursor、Codex、iOS/Android 等）的长期记忆引擎，同时提供 MCP stdio 服务器与 haro CLI。它不依赖向量数据库与嵌入模型，采用三层结构化明文存储（单 SQLite 文件）、仅追加式 Prefix KV 缓存和按返回大小自适应的路由。支持 OpenAI 兼容 API 后端，提供 iCloud/Syncthing Op-Log 多设备同步，iOS arm64 库为 886 KiB。README 报告 LongMemEval-S 89.4%、LoCoMo 84.4% 的 QA 成绩。",
+   "highlights": [
+    "以单个 SQLite 文件存储三层结构化明文记忆，无需向量数据库、嵌入模型或 Docker",
+    "提供 haro_recall / haro_remember 两个默认 MCP 工具及 4 个可选管理工具，支持任意 OpenAI 兼容 API 后端（DeepSeek、OpenAI、Ollama 等）",
+    "通过 iCloud / Syncthing / Dropbox 的单写者追加 Op-Log 实现无服务器多设备同步；提供 iOS XCFramework、macOS/Linux/Windows 预编译二进制与 GHCR 镜像"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Codex 等支持 MCP stdio 的客户端接入长期记忆",
+    "在 iOS/Android 等端侧或本地环境运行 Agent 记忆（提供 UniFFI SDK 与原生二进制）",
+    "需要跨设备同步记忆文件且不部署服务器的本地工作流"
+   ]
+  },
+  "sha": "75714f2291b8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0d784dfa153e": {
+  "identity": {
+   "one_liner": "芋道多语言后端，以六种语言实现系统管理与基础设施并沿用芋道管理端。",
+   "review": "该项目用 Rust、Go、Node.js、Python、.NET、PHP 六种语言重新实现芋道精简版（yudao-boot-mini）的系统功能与基础设施两个模块，接口契约对齐 Java 版指定提交，沿用芋道管理端界面。六个语言目录各自管理依赖与构建，可独立运行。功能覆盖按里程碑逐步实现，工作流程、支付等模块不在其范围内，仍由 Java 版提供。",
+   "highlights": [
+    "提供登录认证、用户/角色/菜单/租户管理等系统功能，以及定时任务、文件服务、消息队列、代码生成等基础设施功能",
+    "六种语言均支持 MySQL、PostgreSQL、MariaDB 及 TiDB、OceanBase、人大金仓等国内外数据库，可配置 Redis、RabbitMQ、Kafka、RocketMQ 作为消息队列",
+    "以 yudao-boot-mini master-jdk17 为接口契约，已实现功能附带单元测试与 HTTP E2E 测试"
+   ],
+   "use_cases": [
+    "需要用 Rust、Go、Python 等语言搭建与芋道 Java 版接口兼容的系统管理后台",
+    "需要接入国产数据库（达梦、人大金仓、openGauss 等）的管理系统开发",
+    "作为学习不同语言后端框架（Axum、Gin、NestJS、FastAPI、ASP.NET Core、ThinkPHP）实现的参照项目"
+   ]
+  },
+  "sha": "0d784dfa153e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

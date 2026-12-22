@@ -3668,5 +3668,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4a6c624fbf06": {
+  "identity": {
+   "one_liner": "运行于 Cloudflare 的同步引擎：浏览器内 SQLite 副本，由 Durable Object 作为权威端同步。",
+   "review": "Rowtide 是面向 Cloudflare Workers 应用的同步引擎：每台设备在浏览器中保存一份 SQLite 副本，读取不经网络请求，写入先本地执行再交由 Durable Object 权威裁决并重放。服务器按角色规则过滤变更后推送。适用于构建本地优先的 Workers 应用；限制包括仅支持 Cloudflare 后端、冲突按服务器顺序后写者胜、无跨对象事务，且目前处于 alpha 阶段。",
+   "highlights": [
+    "浏览器端通过 SQLite WASM 维护本地副本，读取不产生网络请求，多标签页共享同一连接",
+    "支持乐观写入：`drain` 在一个事务中撤销等待写入、应用服务器变更并按原 ID 重放；等待写入持久化于副本文件中",
+    "可见性按表配置规则，默认不发送任何数据，角色由服务器从自身数据推导"
+   ],
+   "use_cases": [
+    "构建部署在 Cloudflare Workers 上的本地优先 Web 应用，需要离线读写与后续同步",
+    "需要按角色控制行和列可见性的多用户应用",
+    "已使用 Durable Objects（SQLite 存储）并希望设备端有本地查询能力的应用"
+   ]
+  },
+  "sha": "4a6c624fbf06",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3856,5 +3856,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "be0bc222f702": {
+  "identity": {
+   "one_liner": "PowerShell 脚本，按微软可利用性评估对 SQL Server CVE 排序并生成离线 HTML 报告",
+   "review": "该项目提供 PowerShell 脚本 SqlServerCveReport，从微软安全更新指南 API 读取指定 Patch Tuesday 发布的 SQL Server CVE，按微软可利用性评估排序，生成可在本地打开的 HTML 页面，同时输出 CSV 与日志。面向 SQL Server 管理与补丁维护人员。无模块依赖、无需 API key；报告统计范围为引擎 CVE，不含驱动、SSMS 等；且不能判断服务器是否已打补丁。",
+   "highlights": [
+    "支持 -GetLatest、-Month 与 -Kb 参数筛选，输出 HTML、CSV、log 三类文件",
+    "依赖安全更新指南 API，仅统计影响 Microsoft SQL Server 20xx 产品的 CVE",
+    "可作为模块导入，返回含 Month、EngineCves、HtmlPath 等属性的对象，可接入计划任务或流水线"
+   ],
+   "use_cases": [
+    "按月查看 Patch Tuesday 发布的 SQL Server CVE 及其可利用性评级",
+    "将 CVE 报告生成纳入定时任务或 CI 流水线",
+    "离线查阅单月或单个 KB 的 SQL Server 漏洞清单"
+   ]
+  },
+  "sha": "be0bc222f702",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b05de9c592b1": {
+  "identity": {
+   "one_liner": "muOS 掌机游玩时长与电池遥测的本地自托管观测工具",
+   "review": "muos-observer 是面向 muOS Andromeda 掌机玩家的自托管监控程序，用单个约 12 MB 的静态 Go 二进制记录游玩时长、生成 1080x1350 分享卡片并采集电池遥测，数据存于本地 SQLite，无云账户。支持 LAN 拉取（不装掌机端）或 HTTPS 推送两种传输模式，并可接 Prometheus/Grafana、MQTT、Zabbix、Loki。SQLite 须放在本地存储，不可置于 NFS/SMB。",
+   "highlights": [
+    "提供 demo 子命令以内存模式预览 Web UI、Wrapped 卡片和 Prometheus 指标，零磁盘写入",
+    "内置 Battery Lab，按 confirmed_sleep 等类别分类离线区间并计算 7 晚中位数耗电率（%/h）",
+    "支持输出到 Prometheus、Grafana、Home Assistant MQTT 自动发现、Zabbix 与 Loki 多种栈"
+   ],
+   "use_cases": [
+    "在自有服务器或树莓派上长期记录掌机游玩时长与整晚掉电数据",
+    "通过 Prometheus/Grafana 或 Loki 构建掌机遥测面板",
+    "生成可分享的年度/月度 Wrapped 风格游玩总结卡片"
+   ]
+  },
+  "sha": "b05de9c592b1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

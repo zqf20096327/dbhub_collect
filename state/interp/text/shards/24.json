@@ -3705,5 +3705,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "acd159310dff": {
+  "identity": {
+   "one_liner": "在 Spring Boot 中嵌入 Vert.x，演示 event-loop 并发与异步 worker 模式的实验项目",
+   "review": "该项目是一个本地运行的示例实验：Spring Boot 负责生命周期与持久化，内嵌 Vert.x 处理 HTTP、event bus、非阻塞客户端和 worker 线程。通过 12 个并发库存请求对比、202 Accepted 后台任务、SSE 事件追踪三个流程展示两种模式。面向 Java 17 及以上用户，所有组件含 H2 数据库均在本地运行，README 明确说明其检查不测量生产吞吐量。",
+   "highlights": [
+    "提供并发 HTTP fan-out 示例：用 WebClient 发起三个独立请求并以 Future.all 组合结果，支持模拟单个下游失败时保留其余响应",
+    "提供 202 Accepted 后台任务模式：event bus 请求/回复确认 worker 接收，含幂等键重放（409 冲突检测）、503 容量限制、256 条任务保留 15 分钟等机制",
+    "通过 SSE 流输出带序号、请求 ID、线程名和耗时的事件序列，可观测 event-loop 与 worker 的交接过程"
+   ],
+   "use_cases": [
+    "学习 Vert.x event loop 与 worker 线程模式在 Spring Boot 中的运行方式",
+    "本地观察并发请求叠加、部分失败处理与异步任务状态机行为",
+    "作为使用 MyBatis / Spring Data JPA / Liquibase / H2 的 CRUD 加异步任务参考示例"
+   ]
+  },
+  "sha": "acd159310dff",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a3bb4ce768c": {
+  "identity": {
+   "one_liner": "基于 Go 与 SQLite 的单二进制 CMS，内置 HTMX 管理后台与 REST API",
+   "review": "ocms-go 是一个用 Go 编写、默认使用 SQLite 的内容管理系统，编译为单个二进制文件运行，无需 PHP-FPM 或 Node 工具链。它面向需要自托管网站内容的团队，内置 HTMX/Alpine.js 服务端渲染的管理界面、Bearer 认证的 REST API、MCP 端点，以及主题与模块系统。生产环境中强制要求 TOTP 两步验证；前端主题需以 .tar.gz 归档上传导入。采用 GPL-3.0 许可证，README 提供克隆构建与 Docker Compose 两种启动方式。",
+   "highlights": [
+    "单二进制部署，SQLite 零配置数据库，支持源码构建与 Docker 两种运行方式",
+    "提供 REST API（Bearer 令牌认证、按键权限与速率限制）和 MCP 端点供 AI 代理读取内容",
+    "包含页面版本与定时发布、媒体库、表单构建器、多语言（含 RTL）、SEO 元数据、RSS/Atom 订阅及 HMAC 签名 webhook"
+   ],
+   "use_cases": [
+    "通过 scp 部署单文件到服务器、无需容器或 Node 构建链的自托管内容站点",
+    "需要多语言内容（语言前缀 URL、翻译关联、RTL 支持）的博客或小型网站",
+    "同时以服务端渲染页面和无头 REST API 方式向外部客户端或 AI 代理提供内容"
+   ]
+  },
+  "sha": "1a3bb4ce768c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c0a79235bcb8": {
+  "identity": {
+   "one_liner": "将 PostgreSQL 模式转为受治理本体图的 MCP 服务器，按数据库角色控制 AI 可见数据。",
+   "review": "该项目通过 MCP 将 PostgreSQL（或 MariaDB/MySQL）模式转换为本体图，AI 代理只能读取其数据库角色有权查看的数据，支持 Apache AGE（Cypher 查询）或纯 PostgreSQL（只读 SQL），还支持 Neo4j 与 Memgraph（企业版）。提供 as_of/known_at 时间点查询，以及 propose/approve/apply 变更审批流程。目前为 alpha 状态，CI 在 PostgreSQL 16 + AGE 1.6.0 与 PostgreSQL 17（无 AGE）上测试；超级用户、表所有者及 vle_roles 中的角色可见全部图数据。安装方式为 pip install governed-ontology，通过 quickstart 命令初始化。",
+   "highlights": [
+    "提供 as_of 与 known_at 两类时间点查询，分别回答某日期当时为真的数据与届时已加载的数据",
+    "支持 propose、approve、apply、load 分步变更审批流程，并有 token 按人分配的 mcp --http 团队模式与 REST API",
+    "无外键声明的旧库可用 --llm-naming（Claude）或 --vector（无 LLM）推断关系"
+   ],
+   "use_cases": [
+    "让 AI 代理通过 MCP 按数据库角色受限地查询 PostgreSQL 数据",
+    "需要按日期回溯数据状态的时序查询场景",
+    "需经真实审批人逐级审批的图数据变更管理"
+   ]
+  },
+  "sha": "c0a79235bcb8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3975,5 +3975,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d7c0f2fd3f59": {
+  "identity": {
+   "one_liner": "DMR 用户数据库 BETA 版，每 30 分钟自动生成，供多品牌电台使用",
+   "review": "该项目提供面向 Ailunce、Anytone、Tytera 电台及 Pi-Star 的 DMR 用户 ID 数据库，每 30 分钟自动生成，新注册 DMR 用户会被加入，但数据可能不完整。各品牌数据库条目数不同，如 Tytera MD-2017 仅支持前 10 万用户，MD380/390 数据库带文件头和 237 个额外 TG 联系人。README 提供 SSH 修改脚本替换 Pi-Star 数据源的操作步骤。",
+   "highlights": [
+    "每 30 分钟自动生成，包含约 321711 条 DMR 用户条目",
+    "针对不同设备提供多种格式：Anytone（含文件头）、Ailunce HD1（无文件头）、Tytera MD-2017（限 10 万条）等",
+    "README 提供在 Pi-Star 中替换数据库下载源的 SSH 操作步骤"
+   ],
+   "use_cases": [
+    "为 Ailunce HD1、Anytone、Tytera MD-380/390、MD-2017 等电台导入最新 DMR 用户 ID 数据库",
+    "替换 Pi-Star 默认的 DMRIds.dat 下载源，获取更新更频繁的用户数据",
+    "需要用户数据库比 verified 版本条目更多的场景（数据可能不完整）"
+   ]
+  },
+  "sha": "d7c0f2fd3f59",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dab0b9eb39a1": {
+  "identity": {
+   "one_liner": "面向小学生的游戏化数学元认知学习应用，以精灵收集内化29个元认知",
+   "review": "「知识岛」是一款基于 Next.js 与 SQLite 构建的小学数学学习应用，供儿童在群岛地图上通过答题驯服精灵、挑战 Boss，对应 29 个数学元认知；附 AI 小狐狸伙伴（可接入 DeepSeek 兼容 API）提供提问、费曼教学与错题解析，并有家长端查看进度。运行需 Node.js ≥ 22.5（依赖内置 node:sqlite），依赖全部在 devDependencies，须完整 npm install；开发模式需带 --webpack 参数，另提供 Electron 打包的 Windows 便携版。许可证为 CC BY-NC 4.0，禁止商用。",
+   "highlights": [
+    "包含 29 座知识岛、29 个元认知精灵、10 只神秘小怪，支持驯服、进化、觉醒与收集图鉴等玩法",
+    "内置 AI 伙伴聊天、费曼小课堂、错题本、新手引导、探险家等级与家长端等功能模块",
+    "支持 Web 运行（npm run dev/start）与 Electron 桌面便携版两种方式，数据存于 SQLite"
+   ],
+   "use_cases": [
+    "小学生数学元认知学习与练习",
+    "家长查看学习进度、错题统计与每日总结",
+    "教育类 Electron 桌面应用开发参考"
+   ]
+  },
+  "sha": "dab0b9eb39a1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "93163e1f6ff2": {
+  "identity": {
+   "one_liner": "终端 TUI 工具，解析 mongod 日志与 system.profile 展示 MongoDB 慢查询与运行状态。",
+   "review": "MongoScope 是基于 Bun 与 OpenTUI 构建的键盘驱动终端界面，将 mongod 日志中的慢查询按形状聚合、按次数/延迟/执行计划排序，并提供 currentOp、副本延迟、索引与日志尾随视图。可离线解析日志文件，也可通过连接串实时采集，面向无 Atlas 工具的自托管 MongoDB 环境。解析上限为最后 10 万行；gzip 解压限 128 MiB；支持 sudo 读取 root 属主日志目录但应用本身不以 root 运行。",
+   "highlights": [
+    "提供慢查询模式聚合、查询详情、History 对比及 JSON/CSV/Markdown 导出",
+    "提供 currentOp 查看与 COLLSCAN 高亮、kill-op、副本延迟拓扑与索引构建进度",
+    "单个二进制运行于任意终端（含 SSH），连接凭据可存入 OS keychain"
+   ],
+   "use_cases": [
+    "事故后离线分析 mongod.log，按查询形状排查延迟来源与计划变更",
+    "在仅能 SSH 的数据库主机上进行实时运维查看与终止操作",
+    "自托管 MongoDB 环境下基于文件访问或连接串进行日志与 profile 分析"
+   ]
+  },
+  "sha": "93163e1f6ff2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2bdb270d4533": {
+  "identity": {
+   "one_liner": "用 Rust/pgrx 编写的 PostgreSQL 扩展，在 SQL 中提供量化金融函数",
+   "review": "pgQuant 是基于 Rust 与 pgrx 编写的 PostgreSQL 扩展，在 SQL 内实现收益率、风险（VaR/ES）、波动率（GARCH/EWMA）、协方差收缩、因子构建与回归、组合优化及期权定价等函数。函数接受返回 symbol、date、value 的查询字符串，不拥有任何 schema，适合已有行情数据表的 PostgreSQL 用户。Linux 平台提供 PG 15–18 的预编译二进制，其他平台需源码构建。",
+   "highlights": [
+    "用 Rust/pgrx 实现收益率、VaR/ES、GARCH(1,1)、Ledoit-Wolf 协方差收缩、Black-Litterman、风险平价、Black-Scholes 定价等函数",
+    "时间序列函数接受 SQL 查询字符串作为输入，读取已有价格/收益表，不拥有独立 schema",
+    "所有函数同时以 pgquant_ 和 pgq_ 前缀导出，参数与结果一致"
+   ],
+   "use_cases": [
+    "直接在数据库内对已有价格表计算收益率、回撤、夏普比率等指标",
+    "构建 SMB/HML/WML 因子并做因子回归",
+    "在 SQL 中进行均值方差优化、风险平价与期权定价计算"
+   ]
+  },
+  "sha": "2bdb270d4533",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d468c0c8ad5a": {
+  "identity": {
+   "one_liner": "开源短链接服务，单容器加 Postgres 即可自托管",
+   "review": "Slype 是一个开源短链接生成与管理服务，提供自定义域名、302 跳转、按国家/设备/浏览器/来源的点击统计，且不存储原始 IP。支持工作区与团队角色管理，并提供 REST API 与 MCP 服务器供程序化操作。部署为一个 Docker 容器加 Postgres，启动后迁移数据库并在 6771 端口提供仪表盘；服务器部署可用 deploy/ 下的含 Caddy 的 Compose 文件获取 TLS 证书。采用 AGPL-3.0 许可，以网络服务运行修改版须向使用者提供源码。",
+   "highlights": [
+    "支持自定义域名，通过 TXT 记录验证所有权，Caddy 在首次请求时签发证书",
+    "点击统计按国家、设备、浏览器和来源计数，排除机器人且不存储原始 IP",
+    "提供 REST API 与 MCP 服务器，可用 API 密钥或 OAuth 管理链接、标签与域名并读取统计"
+   ],
+   "use_cases": [
+    "需要在自有服务器上托管短链接服务并绑定自有域名的个人或团队",
+    "需要按国家、设备、浏览器等维度查看链接点击统计的运营场景",
+    "需要通过 REST API 或 MCP 让程序/代理批量创建与管理链接的工作流"
+   ]
+  },
+  "sha": "d468c0c8ad5a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "24f59f223429": {
+  "identity": {
+   "one_liner": "本地记录AI编码会话转录的工具，镜像多格式源为Markdown与SQLite",
+   "review": "aitopsy 是一个以只读方式读取本地 AI 编码代理聊天记录的工具，支持将 Claude Code、Codex、Cursor、Aider 等 15 种格式及网页导出镜像为 Markdown 和单文件 FTS5 SQLite 库。它标记未经复测验证的 \"tests pass\" 声明，对 open/ 通道内容做密钥掩码，并按隐私分级路由数据。需 Python 3.11+，核心无第三方运行时依赖，提供 MCP 接口与可选本地推理后端。",
+   "highlights": [
+    "读取并镜像 15 种编码代理与网页导出格式为 Markdown 与 FTS5 telemetry.sqlite",
+    "标记未附带复测结果的 \"tests pass\" 声明（confirmed/unresolved 等状态）",
+    "对 open/ 通道执行 API 密钥、令牌、私钥等模式掩码，隔离/受限目录可不读取"
+   ],
+   "use_cases": [
+    "跨多个 AI 编码工具统一检索和 SQL 查询历史会话与推理轨迹",
+    "审计会话中未经测试验证的声明，整理经验教训记录",
+    "在多台机器间以 Syncthing 兼容方式同步脱敏后的转录镜像"
+   ]
+  },
+  "sha": "24f59f223429",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fa1afa111e73": {
+  "identity": {
+   "one_liner": "Go 编写的《机动战姬：聚变》社区服务端开源重实现，BYOD 模式",
+   "review": "该项目用 Go 重实现《机动战姬：聚变》的社区服务端，采用 GPL-3.0 协议且不含任何原版资源，运行需用户自备客户端 APK 与热更数据包。仓库内含配表提取脚本、客户端修补工具、桌面控制台与存档维护工具；纯 Go 依赖、无需 CGO，SQLite 存档，通过环境变量配置监听地址与数据目录。",
+   "highlights": [
+    "提供从 APK 与热更数据包提取服务端 JSON/Lua 配表的 Python 脚本，并生成 10 份外置衍生表",
+    "包含原版 APK 修补重签名工具、Windows 桌面控制台、Ed25519 更新签名工具与 Android 独立运行外壳源码",
+    "纯 Go 依赖（modernc.org/sqlite 无需 CGO），支持 Windows/Linux/macOS 编译，内置零数据单元测试"
+   ],
+   "use_cases": [
+    "拥有合法游戏数据包的用户自行部署社区服务器（模拟器/局域网/公网）",
+    "对服务端/客户端功能进行二次开发或制作热更补丁",
+    "运行存档维护工具或通过 GM Web 控制台进行本地管理"
+   ]
+  },
+  "sha": "fa1afa111e73",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

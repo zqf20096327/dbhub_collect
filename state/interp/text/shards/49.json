@@ -3885,5 +3885,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "274bbfdef3a0": {
+  "identity": {
+   "one_liner": "基于 SQLite + FTS5 的本地持久化 AI 代理记忆系统",
+   "review": "mnemosyne-hermes 是一个零依赖的本地优先记忆系统，用一个 stdlib 核心（src/mnemosyne_lite/）同时作为 Hermes 原生记忆提供者和独立 CLI/MCP stdio 服务器。只需 Python 3.11+ 与 SQLite FTS5，无需云 API 密钥或向量后台进程。内置捕获时密钥脱敏、显式过期、更正优先级等守卫逻辑，并提供从旧 BEAM 数据库的只读迁移路径，卸载时默认保留记忆数据。",
+   "highlights": [
+    "单个 stdlib 核心同时支持 Hermes 记忆提供者与独立 CLI/MCP stdio 服务器，仅需 Python 3.11+ 与 SQLite FTS5",
+    "内置密钥脱敏、边界感知标识符弃答、显式过期（until/valid through）与更正优先级机制",
+    "通过 mnemosyne_memory_search、mnemosyne_memory_remember、mnemosyne_prefetch、mnemosyne_sync_turn 四个 MCP 工具暴露记忆读写"
+   ],
+   "use_cases": [
+    "为 Hermes 或 Claude Code 等 MCP 兼容的个人 AI 代理提供本地持久化语义记忆",
+    "以 mnemosyne-lite 作为独立 CLI 管理个人记忆条目（含重要性、过期与命名空间等字段）",
+    "从旧版 mnemosyne-memory 3.15.1 BEAM 存储迁移到 SQLite schema v4 单文件数据库"
+   ]
+  },
+  "sha": "274bbfdef3a0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "409656c71fe1": {
+  "identity": {
+   "one_liner": "为 TiDB 与 TiKV 下推计算设计的 Go/Rust 双语言位级一致地理空间内核库",
+   "review": "该库为 TiDB 的 tidb-server 和 TiKV coprocessor 提供地理距离与长度计算内核，含 sphere 与 ellipsoid 两类实现。其核心机制是将 Go 与 Rust 实现共同固定到同一 CORE-MATH 提交 8ef826f5，并按 Boost.Geometry 1.77 移植公式以匹配 MySQL 行为。通过黑盒 SQL 对 MySQL 9.7.2 采集 99 个测试向量验证，其中 97 个位级一致；wkb 模块提供零分配的 2D Point 编解码器。采用 Apache 2.0 许可，未使用 MySQL GPLv2 源码。",
+   "highlights": [
+    "Go 与 Rust 实现固定到同一 CORE-MATH 提交 8ef826f5，在 arm64/amd64 等架构上实现 0 位差异",
+    "移植 Boost.Geometry 1.77 的 ST_Distance_Sphere、ST_Distance、ST_Length 公式，含 SRID 0 与 4326 默认参数",
+    "提供零分配的 TiDB stored v1 26 字节 Point 编解码器（Go 与 Rust），测试包含 AST/编译码 FMA 检查与 10 万次跨语言哈希比对"
+   ],
+   "use_cases": [
+    "需要 TiDB SQL 层与 TiKV coprocessor 下推计算返回相同数值的空间距离/长度查询",
+    "需要与 MySQL 空间函数行为对齐的应用迁移或验证场景",
+    "在 Rust 侧解析 TiDB stored v1 Point 布局的 WKB 数据"
+   ]
+  },
+  "sha": "409656c71fe1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

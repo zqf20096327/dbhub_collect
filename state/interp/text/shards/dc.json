@@ -3661,5 +3661,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f92fb53fdb82": {
+  "identity": {
+   "one_liner": "封装 Litestream 二进制的 Elixir 库，用于 SQLite 数据库备份",
+   "review": "这是一个 Elixir 库，封装 Litestream 工具，为 SQLite 数据库提供备份与恢复。使用者在 mix.exs 添加依赖，于监督树启动 GenServer，并在 runtime.exs 配置 repo 与备份策略即可运行。配置经 STDIN 传给 Litestream 二进制，要求 0.5.19 及以上版本，凭据不写盘也不出现在进程列表。",
+   "highlights": [
+    "提供多种 Litestream.Strategy 备份策略，覆盖 S3、Azure Blob、GCS、Cloudflare R2、SFTP、本地文件等目标",
+    "配置通过 STDIN 传给 Litestream 二进制，凭据不写入磁盘、不出现在进程列表",
+    "提供 Litestream.restore/1，支持 :output、:timestamp 与完整性检查选项，可在应用启动前恢复数据库"
+   ],
+   "use_cases": [
+    "在 Elixir 应用启动时自动将 SQLite 数据库同步到对象存储等备份目标",
+    "应用在新机器上启动时、Repo 启动前从备份恢复 SQLite 数据库",
+    "按时间点恢复数据库到指定时刻的副本"
+   ]
+  },
+  "sha": "f92fb53fdb82",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b85575a31401": {
+  "identity": {
+   "one_liner": "Women Coding Community 平台的 Spring Boot 后端服务，基于 Java 21 与 PostgreSQL。",
+   "review": "这是 Women Coding Community 平台项目的后端服务，采用 Java 21 和 Spring Boot 构建，使用 Docker 运行 PostgreSQL 15 数据库并通过 Flyway 管理迁移。README 面向贡献者，详述了本地开发环境搭建（SDKMAN、IntelliJ 插件配置、Checkstyle、PMD）以及通过脚本启动含管理门户、前端网站和 MailHog 的完整 Docker 套栈，还提供 OpenAPI 文档生成 Postman 集合的能力。",
+   "highlights": [
+    "提供一键启动脚本 app-stack.sh，可通过 Docker Compose 同时运行后端 API、管理门户、公开网站、PostgreSQL 和 MailHog，并填充 QA 测试账号数据",
+    "支持从运行中的应用导出 OpenAPI 规范并生成 Postman 集合，提供 Swagger UI 与 Bruno 集合作为 API 文档",
+    "内置 Flyway 数据库迁移、Google Drive 存储集成（service account 配置）、可开关的认证配置，以及 PMD 静态分析和 Checkstyle 代码检查流程"
+   ],
+   "use_cases": [
+    "为 Women Coding Community 平台（含导师计划、内容管理等模块）提供后端 API 服务",
+    "开源贡献者按 README 步骤在本地搭建完整开发与测试环境（含 Playwright QA 测试套件的目标栈）",
+    "开发者使用 Docker、Gradle 或 IntelliJ 运行、调试和编写集成测试"
+   ]
+  },
+  "sha": "b85575a31401",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d193c8a683ad": {
+  "identity": {
+   "one_liner": "只读 Zotero 桥接插件，经 Local API 或 sqlite 副本读取文献并注册证据",
+   "review": "dsh-zotero-bridge 是 DeepSeek Harness（DSH）插件，提供四个只读工具（zotero_status/search/item/to_rep）用于读取本地 Zotero 文献库，并将条目固化为不可变 JSON 快照与 REP 证据。读取优先走环回 Local API（127.0.0.1:23119），失败时复制 zotero.sqlite 到临时目录后只读打开再删除。无写入路径、不同步云端、不下载 PDF，双模式均失败时返回 unavailable 与操作步骤。面向需要在 DSH 会话中引用本地文献的 Node ^22.19.0||>=24.9.0 用户，需 Zotero 7+ 开启 Local API 或提供 dataDir，运行时零依赖。",
+   "highlights": [
+    "提供 zotero_status、zotero_search、zotero_item、zotero_to_rep 四个只读工具，支持 Local API 与临时 sqlite 副本两种读取模式",
+    "zotero_search 返回标题、作者、年份、DOI、摘要、标签、集合与附件元数据；zotero_to_rep 生成不可变 JSON 快照与 REP 证据",
+    "无写入路径、不访问 api.zotero.org、不下载 PDF，Local API 限定环回地址；运行时零依赖"
+   ],
+   "use_cases": [
+    "在 DeepSeek Harness 会话中检索并读取本地 Zotero 文献条目",
+    "将选定论文固化为 REP 证据快照用于后续核查",
+    "Local API 不可用时通过 zotero.sqlite 副本提取条目信息"
+   ]
+  },
+  "sha": "d193c8a683ad",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

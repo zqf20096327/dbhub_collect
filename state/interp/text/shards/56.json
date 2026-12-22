@@ -3798,5 +3798,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4c011a251d0f": {
+  "identity": {
+   "one_liner": "Preact+Hono+SQLite 的开源看板应用，含双模式 UI",
+   "review": "OpenKanban 是一个自托管看板应用，用于项目管理、任务跟踪与流程工具开发。前端 Preact+Vite，后端 Hono+Node.js，数据存 SQLite（better-sqlite3），首次运行自动建库并播种默认看板。数据模型为 lists 与 cards 两实体。应用本身不含登录/用户体系，脱离 Clawnify 部署需自行接入访问控制；MIT 许可。",
+   "highlights": [
+    "提供看板核心能力：列表增删改排序、HTML5 拖拽移动卡片、卡片标题与描述管理",
+    "提供 ?agent=true 的 agent 模式 UI：下拉移动、常显表单、显式按钮与更大点击目标",
+    "提供 REST API（/api/board、lists、cards、move 等 8 个端点），SQLite 自动建库并播种默认看板"
+   ],
+   "use_cases": [
+    "自托管项目管理与任务跟踪",
+    "嵌入 SaaS 产品作为工作流/看板模块",
+    "通过浏览器自动化或 MCP 兼容 AI 聊天操作看板（agent 模式/Clawnify 连接器）"
+   ]
+  },
+  "sha": "4c011a251d0f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d31614f64618": {
+  "identity": {
+   "one_liner": "为 Claude Code、Codex 等编码智能体提供跨会话持久记忆的本地 SQLite 工具",
+   "review": "mneme 通过钩子记录用户在 Claude Code、Codex、Cursor、agy 中输入的提示词及智能体间指令，存入本地 SQLite，并按项目汇总为决策、需求与已解决问题，供新会话启动时自动注入 Core 上下文；其他智能体可经 CLI 或 MCP 读取。已知密钥模式写入前会被遮蔽。适合希望跨会话、跨工具保留项目上下文的开发者。需 Python 3.11+，默认摘要器为 claude -p。",
+   "highlights": [
+    "经插件钩子采集提示词与智能体间指令，写入本地 SQLite，不采集智能体回复",
+    "未压缩记录超过 400,000 token 时分批汇总，保留原始记录，支持 mneme rebuild 从原始数据重建",
+    "提供 CLI 查询能力：search、timeline、get、forget/--undo、project alias、compact --dry-run 等"
+   ],
+   "use_cases": [
+    "跨多个会话继续同一项目开发，避免重复说明技术栈与规则",
+    "在 Claude Code 与 Codex 之间共享同一记忆存储",
+    "需检索历史提示词细节或按日期/会话查看记录时，通过 CLI 或 MCP 查询"
+   ]
+  },
+  "sha": "d31614f64618",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "770a1b0a9071": {
+  "identity": {
+   "one_liner": "自托管的 AI 求职工作区，集成职位追踪、公司调研与简历/求职信生成。",
+   "review": "Naruvi 是一个自托管的求职管理工作区，用于保存职位机会、比对岗位要求与个人已验证经历、生成定制简历和求职信、并跟踪申请与邮件往来。面向希望本地掌控求职数据的个人用户。基于 Next.js 与 PostgreSQL（含 pgvector），通过 Docker 安装，AI 功能需自行接入 Anthropic、OpenAI 兼容接口或本地 Ollama 模型；README 注明项目仍在开发中，默认配置面向可信本地环境。",
+   "highlights": [
+    "支持粘贴职位描述或通过浏览器扩展保存岗位页面，并将职位要求与用户已验证的经历逐条比对",
+    "从已验证的事实生成针对具体职位的简历与求职信，提供草稿审阅与版本恢复",
+    "支持接入 Anthropic、OpenAI 兼容 API 或本地 Ollama；凭据以 AES-256-GCM 加密存储"
+   ],
+   "use_cases": [
+    "集中管理多个职位的申请流程，从保存机会到面试、offer 的阶段跟踪",
+    "基于个人经历库为具体岗位定制简历和求职信，并核对无法支撑的表述",
+    "将招聘者邮件与对应申请匹配，在上下文中起草回复和跟进邮件"
+   ]
+  },
+  "sha": "770a1b0a9071",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "908c5d67b5b1": {
+  "identity": {
+   "one_liner": "在隔离 PostgreSQL 容器中排练 schema 变更并评估兼容性证据的本地工具",
+   "review": "SchemaRehearsal 用于在一次性容器中运行固定的合成 PostgreSQL 实验，评估 schema 变更、数据保留、旧客户端兼容与锁行为，面向数据库和后端工程师。它提供 CLI 与本地 Python API，使用 JSON v1 请求/报告格式；支持受限的 Flyway 式迁移导入和基于哈希的证据完整性校验。项目处于实验阶段，无稳定版本，不执行任意 SQL、不连接生产库。",
+   "highlights": [
+    "提供离线确定性分析与隔离容器内的七种固定合成 PostgreSQL 场景实验，包含快照、客户端探测与锁边界观测",
+    "提供 CLI 与本地 Python API，采用 JSON v1 请求/报告格式，支持受限 Flyway 式迁移文件导入与 SHA-256 证据完整性校验",
+    "仅需 Python 3.11+ 与 Git，无需安装 pip 包或注册账户"
+   ],
+   "use_cases": [
+    "在发布前本地排练 schema 迁移，检查删列、旧客户端兼容性与锁预算违规等发现",
+    "在合成数据上观察迁移执行期间的实际锁持有行为与时间开销",
+    "基于版本化请求/报告格式将 schema 变更验证集成进本地工程流程"
+   ]
+  },
+  "sha": "908c5d67b5b1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fe21b8d8da1b": {
+  "identity": {
+   "one_liner": "浏览器与 Windows 双平台的接龙游戏合集，含图文指南与本地 SQLite 战绩",
+   "review": "该项目实现 Klondike、FreeCell 和 Spider 三种接龙玩法，提供在线版本、离线 HTML 文件和免安装的 Windows 单文件 EXE（C# + GDI+ 渲染，EXE 内含 .NET 运行时）。战绩以 SQLite 存储：桌面端存于 %LOCALAPPDATA%，网页端用 sql.js 配 IndexedDB，无账号与同步服务。适合想在本地玩接龙并保留对局记录的用户。源码按 MIT 许可发布，需 .NET 10 SDK 或 Node.js 22 构建。",
+   "highlights": [
+    "支持 Klondike、FreeCell、Spider 三种玩法，附图文指南、提示、撤销/重做与循环检测",
+    "战绩记录为本地 SQLite：Windows 使用 %LOCALAPPDATA% 下的数据库，网页端以 sql.js 运行 SQLite 并存于 IndexedDB，无账号或同步服务",
+    "发牌号基于洗牌的字典序位置，可用完整发牌号重放同一局；支持一键构建 Windows EXE 与独立 HTML 文件"
+   ],
+   "use_cases": [
+    "在浏览器或 Windows 上离线游玩接龙并保留本地对局记录",
+    "用发牌号重放特定牌局或对比不同实现的引擎结果",
+    "从源码构建单文件 EXE 或离线 HTML 游戏页面"
+   ]
+  },
+  "sha": "fe21b8d8da1b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

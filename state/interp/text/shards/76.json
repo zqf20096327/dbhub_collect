@@ -3818,5 +3818,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d10324f0423f": {
+  "identity": {
+   "one_liner": "本地离线优先的 Discord↔GitHub 自动化引擎，按读取-规划-审计-写入流程执行",
+   "review": "Gitcord 读取 GitHub 组织活动与 Discord 状态，通过确定性规划器生成角色变更与任务分配计划，先输出 JSON/Markdown 审计报告，再由 MutationPolicy 门控的实际写入执行。面向需要管理组织角色与贡献者身份的 Discord 服务器管理员。使用 Python 3.11+ 与 SQLite 存储，默认 dry-run 模式，支持 Docker Compose 部署，写入需显式开启 active 模式与写权限配置。",
+   "highlights": [
+    "审计优先：写入前生成 JSON 与 Markdown 报告，默认 dry-run，支持无写权限的 observer 模式",
+    "提供 /link、/verify-link、/profile、/summary、/open-prs、/create-issue 等 Discord slash 命令，实现身份验证、贡献指标查询与 issue 创建",
+    "支持本地 Python 运行与 Docker Compose 部署，可配置定时同步（默认每六小时），SQLite 数据持久化于卷中"
+   ],
+   "use_cases": [
+    "组织管理员需要根据 GitHub 贡献自动调整 Discord 成员角色，并通过审计报告先行审查变更",
+    "开源社区需要在 Discord 中将成员身份与 GitHub 账号验证关联，展示贡献者档案与近期 PR/issue 动态",
+    "需要将机器人部署于无入站流量的 Linux VPS 或容器主机，定时同步 GitHub 与 Discord 状态"
+   ]
+  },
+  "sha": "d10324f0423f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e20f9cfd024": {
+  "identity": {
+   "one_liner": "浏览器原生 IFC 查看器与本地 ERP 内核，单标签页零安装运行。",
+   "review": "该项目在浏览器中解析并查看 IFC2x3/IFC4 模型，内置从 iDempiere 源系移植的 ERP 内核，将建筑构件关联到采购订单与账目，数据存于每栋建筑一个 SQLite 内核和带签名的操作日志。含碰撞检测、4D 进度回放、5D 估价等模块。项目处于 Alpha 阶段，README 明确声明不可用于生产。适合希望在无服务器、无安装环境下查看与延伸建筑数据的用户。",
+   "highlights": [
+    "支持 IFC2x3 与 IFC4，通过 web-ifc 在浏览器内完成解析，含 3D/2D 查看、规则式碰撞检测与缺陷跟踪",
+    "提供 4D 施工顺序回放、17 国费率模板的 5D 估价与 Excel 导出，以及纯 JavaScript 的 BOM 提取引擎",
+    "PWA 形式离线可用，支持 18 种语言，含 2D 图纸（矢量 PDF/DXF 及扫描件）转 3D 模型与自然语言查询功能"
+   ],
+   "use_cases": [
+    "无安装条件下在浏览器中查看 IFC 模型并进行空间碰撞检查",
+    "基于 BOM 数据做施工顺序回放与多国费率估价",
+    "将建筑构件数据经字段归属模型（R/O/E/M）关联本地 ERP 内核生成采购与账目记录"
+   ]
+  },
+  "sha": "6e20f9cfd024",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b37012cfc48": {
+  "identity": {
+   "one_liner": "Spring Boot 实现的新闻广播演示应用，经 RabbitMQ/Kafka/WebSocket 推送互动消息",
+   "review": "该项目实现一个互动新闻广播应用：用户通过 POST /api/news 发布新闻，消息经 RabbitMQ 广播并通过 WebSocket 实时推送给浏览器客户端；用户点赞/点踩反应经 Kafka 按新闻 ID 分区顺序处理后存入 PostgreSQL，应用统计点赞与点踩总数。应用为 Spring Boot Java 程序，运行于 Nginx 负载均衡之后，通过 docker compose 启动，适合作为学习这套技术栈整合的示例项目。",
+   "highlights": [
+    "发布流程：POST /api/news 存入 PostgreSQL 后经 RabbitMQ 广播，WebSocket 客户端实时接收",
+    "反应流程：客户端反应经 WebSocket 发送至 Kafka，按新闻 ID 分区顺序处理并存入 PostgreSQL",
+    "news-app 运行于 Nginx 负载均衡后，提供 GET /api/news、GET /api/news/{id} 等端点，Compose 包含 Kafdrop 与 RabbitMQ UI 管理界面"
+   ],
+   "use_cases": [
+    "学习 Spring Boot 与 WebSocket、RabbitMQ、Kafka、PostgreSQL、Nginx 的整合方式",
+    "演示消息队列在实时广播与顺序处理场景中的数据流",
+    "本地通过 Docker Compose 搭建多服务消息系统进行实验与基准测试"
+   ]
+  },
+  "sha": "9b37012cfc48",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

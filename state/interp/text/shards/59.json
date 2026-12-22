@@ -3413,5 +3413,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9c64ea44a343": {
+  "identity": {
+   "one_liner": "Go 单进程个人博客系统，前端构建产物内嵌二进制，SQLite 存储。",
+   "review": "izone 是一个用 Go 实现的个人博客系统，后端采用 Gin 与纯 Go 实现的 SQLite（无 CGO），公共前台基于 Vue 3，管理后台基于 React 18 + Ant Design。前端构建产物内嵌进 Go 二进制，部署只需一个可执行文件或一个容器，数据通过命名卷持久化。适合自托管博客的用户；HTTPS 需外层反向代理提供。",
+   "highlights": [
+    "后端使用纯 Go SQLite 驱动（无 CGO），支持 WAL 与 FTS5 trigram 全文搜索",
+    "提供 REST API /api/v1、OpenAPI /openapi.json 及包含 65 个工具的 MCP 服务 POST /mcp，访问令牌支持只读/管理权限与过期、轮换、吊销",
+    "Markdown 渲染支持代码高亮、提示块、Mermaid、TOC、图片灯箱，并支持 RSS、Sitemap、robots.txt 与三态主题"
+   ],
+   "use_cases": [
+    "通过 Docker 或 Docker Compose 一键自托管个人博客",
+    "需要单文件部署（前端内嵌进 Go 二进制）的场景",
+    "从旧博客系统迁移数据，可使用 tools/import_legacy_mysql.py 导入 MySQL 数据"
+   ]
+  },
+  "sha": "9c64ea44a343",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d6039d6df715": {
+  "identity": {
+   "one_liner": "自托管的 AI 代理共享记忆服务，提供 MCP 与 REST 接口及混合检索",
+   "review": "Kagura Memory Cloud 是一个面向个人、团队和 AI 代理的共享持久记忆服务，采用 Apache 2.0 许可，支持云端托管或基于 Docker Compose 自托管（需 Python 3.11+ 和 embedding 提供方）。它通过 MCP over Streamable HTTP、REST API 或 Python SDK 连接 ChatGPT、Claude、Cursor 等 MCP 客户端；记忆按 context 分组，仅在用户或集成显式保存时写入，不会自动导入历史聊天。README 中的多项基准结果为开发者自测，作者声明尚未经基准维护方审核。",
+   "highlights": [
+    "支持自托管与云端托管两种部署方式，提供 MCP（Streamable HTTP）、REST API 和 Python SDK 三种接入方式",
+    "记忆按 context 组织，支持工作区与角色实现团队共享，修改记忆时保留历史记录",
+    "提供 Web UI 用于浏览、编辑和管理记忆，本地默认开放 3000（UI）、8080/mcp（MCP）与 8080/redoc（API 文档）端口"
+   ],
+   "use_cases": [
+    "在多个 AI 客户端（ChatGPT、Claude、Cursor 等）之间复用同一项目知识",
+    "团队通过共享工作区和 context 协作维护项目决策与约束记录",
+    "代理应用通过检索相关上下文而无需发送完整会话日志"
+   ]
+  },
+  "sha": "d6039d6df715",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cdb139892820": {
+  "identity": {
+   "one_liner": "面向 ChatGPT/Codex 账号的纯协议自动化换绑与运营工作台，基于 Python/FastAPI/SQLite。",
+   "review": "GPT BindFlow 是一套基于 Python、FastAPI 与 SQLite 的 Web 工作台，用于批量管理 ChatGPT/Codex 账号的邮箱换绑、2FA 更换、Session 刷新与出货导出。它内置 Outlook OAuth2 与 iCloud 双邮箱池、CDK 卡密库、链式代理与接码机联动模块，通过三阶段漏斗工作流组织账号流转，支持 WebUI 与 PowerShell 命令行两种运行方式，README 注明仅供个人合法账号管理使用。",
+   "highlights": [
+    "提供协议登录、邮箱换绑、2FA 更换、Session 刷新的顺序流水线，并通过后端校验强制执行先换邮箱再换 2FA 的顺序",
+    "支持 Outlook 四段式 OAuth2 与 iCloud 分享链接双邮箱池管理，内置 IMAP XOAUTH2 与 Graph API 双通道收取验证码",
+    "支持 CDK 卡密库、优惠计划探查、接码机（端口 5015）联动与 Codex OAuth 凭证同步导出"
+   ],
+   "use_cases": [
+    "批量执行 ChatGPT/Codex 账号的邮箱与 2FA 换绑并导出发货格式",
+    "管理 Outlook/iCloud 新邮箱库存池并自动收取验证码",
+    "配合接码机完成 Plus 开通后的 Codex 凭证生成与批量导出"
+   ]
+  },
+  "sha": "cdb139892820",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9f6ed3859e1c": {
+  "identity": {
+   "one_liner": "面向 NAS 的单容器影视自动化与多网盘 STRM/302 播放中枢",
+   "review": "YOMUSE 是一个以 Go + SQLite（零 CGO）实现的单静态二进制容器，通过 wazero 运行 Rust WASM 解析内核（引用 MoviePilot-Rust 子模块），将影视订阅、PT 检索、自动整理与多网盘 STRM 生成、签名 302 播放整合在同一服务中，默认监听 8798 端口。面向使用 NAS 并配合 Emby 等媒体服务器的用户，采用 AGPL-3.0 许可，可通过 Docker Hub 或 GHCR 镜像部署。",
+   "highlights": [
+    "直连 115 网盘、移动云盘、夸克网盘、阿里云盘，支持全量、定向、增量与试运行生成 STRM，并同步字幕/NFO",
+    "内置 7 项自动化工具箱，包括保种安全清理、批量替换 Tracker、站点自动签到与追剧保护助手",
+    "提供多用户体系与 RBAC，站点 Cookie、下载器及 API Key 等敏感数据采用 AES-256-GCM 静态加密落库"
+   ],
+   "use_cases": [
+    "在 NAS 上以单容器方式运行影视订阅、RSS 解析与下载自动整理流程",
+    "基于多网盘文件生成 STRM 供 Emby 等媒体服务器索引，并通过签名 302 直连播放",
+    "对 qBittorrent 做种队列执行保种清理、Tracker 替换与站点自动签到等 PT 站点日常维护"
+   ]
+  },
+  "sha": "9f6ed3859e1c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

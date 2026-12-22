@@ -3865,5 +3865,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5cc00e7da227": {
+  "identity": {
+   "one_liner": "面向多数据库的轻量 MCP 服务器，通过少量工具让 AI 客户端连接和查询数据库。",
+   "review": "DBHub 是一个 MCP 服务器，供 MCP 兼容客户端（如 Claude Code、Cursor）连接 PostgreSQL、MySQL、SQL Server、Oracle、MariaDB、SQLite、ClickHouse、DuckDB 等数据库。内置 execute_sql 与 search_objects 两个工具，可选开启 explain_sql、health_check；默认零依赖，支持 TOML 配置多连接、只读模式、行数限制、查询超时及 SSH 隧道。运行需 Node.js ≥ 22.5.0，可通过 npx、Docker 或插件安装。README 指出只读模式并非权限边界，需使用最小权限数据库用户。",
+   "highlights": [
+    "内置 execute_sql 和 search_objects 两个工具，另可选启用 explain_sql、health_check 及自定义工具",
+    "支持 PostgreSQL、MySQL、MariaDB、SQL Server、Oracle、ClickHouse、SQLite、DuckDB，可通过 TOML 同时连接多个数据库",
+    "提供只读模式、行数限制、查询超时、SSH 隧道和 SSL/TLS 加密，并内置 Workbench 网页界面用于执行查询和查看请求追踪"
+   ],
+   "use_cases": [
+    "本地开发中用 Claude Code、VS Code、Cursor 等客户端进行 schema 探索、查询验证和数据调试",
+    "通过只读视图向非技术成员提供数据库访问",
+    "用单个进程统一连接多种数据库，替代按数据库分别部署的 MCP 服务器"
+   ]
+  },
+  "sha": "5cc00e7da227",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f074af948a2": {
+  "identity": {
+   "one_liner": "基于 Cloudflare Durable Objects 的无账号本地优先共享空间工具包",
+   "review": "spaces-kit 是一个 npm 包（MIT），用于在 Cloudflare Durable Objects 上构建本地优先的协作 PWA：每个空间对应一个带 SQLite 的 DO，设备以 op 形式记录变更，按 seq 顺序用应用 reducer 同步，成员通过邀请链接加入，无需账号。面向想在 Cloudflare 上快速搭建小群体共享应用的开发者。README 标注项目处于实验阶段，API 与协议可能变更，建议固定版本。",
+   "highlights": [
+    "每个空间为一个带自有 SQLite 数据库的 Durable Object，客户端以 IndexedDB/文件存储本地副本，通过 WebSocket 按顺序同步追加式 op 日志",
+    "提供五种邀请链接（个人/认领/群组/查看/设备），token 放在 URL # 后避免进入服务器日志，且使用时重新校验有效性",
+    "基于成员密钥（服务端只存哈希）而非会话的认证方式，无 cookie；npm 包含 server/client/react/node/testing 等七个入口点"
+   ],
+   "use_cases": [
+    "小群体协作工具，如分账（Open Cost Split）、共同编辑清单或计划旅行",
+    "无账号的应用，用户通过邀请链接加入、以随机成员 ID 和显示名参与",
+    "除浏览器外的客户端：README 说明其他语言客户端只需实现 docs/protocol.md 中的线上协议，可用 CLI/bot 接入同一空间"
+   ]
+  },
+  "sha": "8f074af948a2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

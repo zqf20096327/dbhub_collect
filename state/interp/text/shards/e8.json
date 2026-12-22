@@ -3769,5 +3769,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b14ef2d071c8": {
+  "identity": {
+   "one_liner": "面向人类与 AI 代理的共享任务看板，协调任务认领与评审流转",
+   "review": "Agent Workboard 是一个共享问题看板，用于协调多个人与 AI 代理并行工作：每个任务只允许一个活跃认领，认领可过期以便接管；代理通过 MCP、CLI 或 HTTP 接入，各持独立身份与密钥。看板记录验收标准、证据与评审决定，但不运行代理也不验证结果。适用于使用多个代理协作完成任务的团队，支持 Docker、原生发布等多种部署方式。",
+   "highlights": [
+    "每个任务仅允许一个活跃认领，认领可过期以便其他代理接管工作",
+    "支持通过 MCP、CLI 或 HTTP 三种方式接入代理，每个代理可拥有独立身份与密钥",
+    "问题页面集中保存验收标准、提交的证据与评审决定，记录于同一 issue 中"
+   ],
+   "use_cases": [
+    "为并行工作的多个 AI 代理分配任务，避免依赖聊天会话传递状态更新",
+    "代理离线或停止后，由接替者基于 issue 中已有的说明、笔记与证据继续未完成工作",
+    "以阻塞依赖方式组织发布类任务，如一个代理负责修复、另一个负责文档，评审通过后解锁下游任务"
+   ]
+  },
+  "sha": "b14ef2d071c8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4192e65b4c0d": {
+  "identity": {
+   "one_liner": "数据流 top-k 频繁项检测算法对比实验框架，统一内存预算下评测计数器与草图算法",
+   "review": "该项目在 Lichess 国际象棋数据集构成的时间有序流上，以相同字节内存预算对比 Misra–Gries、Space-Saving、蓄水池采样、Count Sketch、Count-Min 及 DataSketches、pyprobables、Spark 内置近似算法，并以精确字典计数为基线，测量 recall@k、相对计数误差、吞吐与内存。面向算法课程实验与流式摘要算法学习者。需 Python 3.11、JDK（Spark 可选），完整跑一轮约 30–150 分钟。",
+   "highlights": [
+    "所有算法实现统一 update/topk/size_bytes 接口，并通过固定字节模型把预算转换为参数以不超过预算",
+    "测量分离为计时、内存（tracemalloc 与 RSS）和可选 cProfile 独立通道，随机化算法按 seed+pass 序号可复现",
+    "report.py 与 analyze_columns.py 生成 recall@k、相对误差、吞吐透视表、图表及各列 Zipf 指数与熵分析"
+   ],
+   "use_cases": [
+    "在等内存预算下对比计数器类与草图类 top-k 算法的精度与吞吐",
+    "对大规模 CSV 数据做时间排序流化并分析列的 rank–frequency 分布",
+    "作为流式频繁项检测课程的实验/基准复现框架"
+   ]
+  },
+  "sha": "4192e65b4c0d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

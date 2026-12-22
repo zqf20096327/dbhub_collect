@@ -3902,5 +3902,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "568741a27a9d": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的跨会话本地记忆插件，写入经审批门并留审计",
+   "review": "dsh-memento 为 DeepSeek Harness 提供本地 SQLite 存储的跨会话记忆能力，按 user/agent 两轨 × user-global/workspace 两层 × agentPreset 隔离组织条目。所有写入经服务内审批门并记入审计表，注入采用冻结快照机制。适用于使用 DSH 且需持久化模型记忆的开发者；要求 DSH >=0.2.2-0 <0.4.0-0 与 Node ^24.22.3 || >=26.13.1，默认无 FTS5，检索为子串匹配。",
+   "highlights": [
+    "基于 node:sqlite 的零依赖本地存储（WAL、文件权限 0600），默认路径 $DSH_HOME/dsh-memento/memory.db，核心插件零网络、零凭据",
+    "所有写入路径（add/replace/remove/seed）经服务内审批门，writePolicy 支持 ask/auto/off，被拒写入同样记入审计",
+    "内置 memory 与 memory_recall 工具、/memory 命令、只读 Web 面板及 stdio MCP 服务器 dsh-memento-mcp"
+   ],
+   "use_cases": [
+    "为 DSH 会话提供有字符预算与来源标签的持久化记忆，下次会话经冻结快照注入 system/message",
+    "通过 MCP 客户端（如 Claude Desktop / Codex）以只读模式检索同一记忆库",
+    "无交互 answerer 的无人值守场景，配置 unattendedWrites 与 auto 写策略后自动放行白名单来源"
+   ]
+  },
+  "sha": "568741a27a9d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "321d4419a983": {
+  "identity": {
+   "one_liner": "PocketBase 的社区分支，核心仅保留扩展钩子，其余功能均为扩展",
+   "review": "PocketOne 是 PocketBase 的社区分支，由 PocketHost 创建者 Ben Allfree 维护，与 PocketBase 项目无隶属关系。其核心只改动少量钩子代码，其余功能（PITR、Pages、MCP、LLM、多实例等）以扩展形式实现，核心每次变更都会跑上游原版测试套件。适合需要更多可组合能力的 PocketBase 用户，也可按 upstream 节奏跟进。",
+   "highlights": [
+    "内置扩展随单个二进制分发：PITR（基于 Litestream）、备份、服务端渲染 Pages、MCP 端点、API Token、批量邮件、LLM 接入、WASM 模块等",
+    "支持通过 pocketone.yaml 的 multisite 配置在一台服务器上按主机名路由运行多实例，可选进程内（Pocker）或 Docker 容器方式",
+    "对 PocketBase 源码的改动仅限于少量钩子和生产环境修复，核心通过上游未修改的测试套件，钩子 diff 可在 core-changes 分支逐一审计"
+   ],
+   "use_cases": [
+    "需要基于 PocketBase 构建带扩展机制的应用，且希望保持与上游兼容",
+    "在一台服务器上托管多个 PocketBase 实例（多站点托管）",
+    "为应用快速加入 PITR、S3 存储、LLM 调用、MCP/Agent 接入等能力而无需自行开发"
+   ]
+  },
+  "sha": "321d4419a983",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0d52e85ecc32": {
+  "identity": {
+   "one_liner": "基于 Express、Socket.IO 与 SQLite 的小餐厅实时 POS 到厨房显示系统",
+   "review": "这是一个面向小型餐厅和咖啡馆的网页点餐与厨房显示系统，通过 Socket.IO 将柜台订单实时推送到厨房三栏看板（Pending/Preparing/Ready），并提供服务生、厨房、管理员三种角色的分工权限。本地以 npm 启动即自动建库和种子账号，支持局域网多设备和隧道公网部署。README 提示金额以 SQLite REAL 存储，存在累计舍入漂移，正式收款需改为整数分存储。",
+   "highlights": [
+    "Socket.IO 实时推送新订单与状态变更，订单在 /pos、/kds、/admin 多屏同步",
+    "三种角色权限矩阵：服务生下单/出餐、厨房推进状态、管理员查看销售统计与历史",
+    "内置 80mm 热敏打印弹窗、PHP/USD 固定汇率切换、超 30 分钟待处理订单自动取消"
+   ],
+   "use_cases": [
+    "小型餐厅/咖啡馆的柜台点餐与厨房出餐协调",
+    "教学或演示全栈实时应用（Express + Socket.IO + SQLite + React）",
+    "局域网内多设备（手机/平板）单机到多机部署演示"
+   ]
+  },
+  "sha": "0d52e85ecc32",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac55f701f92c": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管后端引擎，兼容 Supabase API 路径",
+   "review": "API Maker 是 Apache-2.0 协议的开源后端引擎，用 Rust 实现，在自托管环境响应 Supabase 的 /rest/v1、/auth/v1、/storage/v1、/realtime/v1、/functions/v1、/graphql/v1 路径，应用可保留 supabase-js 仅改一处 import。单个进程配合 PostgreSQL 与 Redis 运行，Edge Functions 由 Deno 启动。也可对接 MySQL、MariaDB、MongoDB 自动生成 REST API，并支持 TypeScript/JavaScript 编写自定义 API、钩子、事件与定时任务。提供 supabase import/restore 命令用于迁移与回退。",
+   "highlights": [
+    "单进程响应 Supabase 兼容的 REST、Auth、Storage、Realtime、Edge Functions、GraphQL 接口，依赖 PostgreSQL 与 Redis，Deno 运行 Edge Functions",
+    "支持 PostgreSQL、MySQL、MariaDB、MongoDB，为表自动生成 REST API；自定义逻辑以 TypeScript/JavaScript 在 Node.js 或 Bun 沙箱运行",
+    "每个请求以调用者角色在 PostgreSQL 中执行，行级安全策略生效；提供 supabase import 与 restore 命令迁移及回退项目"
+   ],
+   "use_cases": [
+    "希望在自己服务器上运行 Supabase 兼容后端、保留 supabase-js 代码的项目",
+    "需要为 PostgreSQL/MySQL/MariaDB/MongoDB 数据表快速生成 REST API 的场景",
+    "需要用 TypeScript/JavaScript 编写自定义 API、钩子、事件和定时任务的团队"
+   ]
+  },
+  "sha": "ac55f701f92c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81f9aea63bd9": {
+  "identity": {
+   "one_liner": "面向 Windows 的离线 Markdown+SQL 提数脚本归档编辑器",
+   "review": "Tabularium 是一个运行于 Windows 的离线数据提取脚本编辑器，用于把需求、SQL 脚本和结论写在同一篇 Markdown 中并按年份/项目归档。它不连接数据库、不执行 SQL，通过全文搜索、表引用索引和本地历史实现记录的检索与留痕。以单文件便携 exe 运行，数据全部保存在本机 data/ 目录，适合在内网/离线环境做取数记录的个人或小团队。",
+   "highlights": [
+    "支持 Markdown 即时渲染与 GBase 9.5、Oracle、MySQL、GaussDB 四种 SQL 方言高亮，提供字段联想、双屏编辑与全文搜索",
+    "提供跨文件 TABLE.COLUMN 字段级反查、本地历史快照、差异对比、回收站恢复与每周留痕统计",
+    "仅监听本机 127.0.0.1，不上传文件、不依赖云服务，任务/历史/索引/配置均在本地 data/ 目录可备份迁移"
+   ],
+   "use_cases": [
+    "把长 SQL 的需求、口径、结论与脚本放在同一篇 Markdown 中归档，并按年份/项目检索旧案例",
+    "在内网/离线环境记录取数过程，不将业务内容上传到在线服务",
+    "通过跨文件表引用索引按 TABLE.COLUMN 反查使用过某表/某字段的取数记录"
+   ]
+  },
+  "sha": "81f9aea63bd9",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

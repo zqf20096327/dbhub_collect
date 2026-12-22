@@ -3942,5 +3942,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "49a9694cf794": {
+  "identity": {
+   "one_liner": "计算机使用代理的资源目录，以原始来源快照核验条目并附带可复用数据",
+   "review": "该项目是一份面向计算机使用代理研究的资源目录，收录论文、GUI 模型、数据集、基准、工具等条目，并注明每条的审阅状态与原始来源快照。条目目录以 JSONL、SQLite 及 Hugging Face 数据集形式分发，本地 Python 脚本可查询；克隆仓库后需 Python 3.11+，无需额外依赖。适合研究者在动手构建代理前检索文献与评测资产。",
+   "highlights": [
+    "收录约 5,348 条策展资源、1,718 篇已审阅论文与综述，覆盖 web、desktop、Android、iOS 等多平台",
+    "提供 JSONL 目录、llms.txt、Atom feed 及 Hugging Face 只读镜像等数据下载方式，附 SHA-256 校验清单",
+    "内置 Python 查询脚本（Python 3.11+，无外部依赖），可按类型、环境、审阅状态过滤条目"
+   ],
+   "use_cases": [
+    "为 GUI 代理研究查找论文、代码、数据集与模型的关联来源",
+    "选型评测基准时按平台与环境比较任务套件和评估器",
+    "下载结构化目录数据用于构建检索（RAG）或自动化检索代理"
+   ]
+  },
+  "sha": "49a9694cf794",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "004ce2d05ed4": {
+  "identity": {
+   "one_liner": "Berkeley DB 社区分支：嵌入式的 ACID 键值存储引擎库",
+   "review": "该仓库既是 Berkeley DB 各历史版本与官方补丁的完整存档，也是在 master 分支持续开发的活动分支，提供 B-tree、Hash、Queue、Recno、Heap 存储结构与事务、MVCC、复制等能力。面向需要进程内嵌入式键值存储的软件（目录/邮件服务器、包索引、代理本地状态）。库以 Sleepycat 许可发布，链接进应用、无服务器进程；LTS 线冻结磁盘/日志/区域格式与 ABI。",
+   "highlights": [
+    "提供 B-tree、Hash、Queue、Recno、Heap 多种存储结构，统一 API，作为库链接进应用、无服务器进程",
+    "支持 ACID 事务、细粒度锁、写前日志（WAL）、MVCC 快照隔离与复制",
+    "保留 Berkeley DB 1.85 至 5.3.28 的版本与补丁档案（tags 与 GitHub Releases），fork 版本采用 CalVer 且已发布 tags 不可变"
+   ],
+   "use_cases": [
+    "目录服务器、邮件服务器、包与元数据索引等需嵌入事务性键值存储的软件",
+    "代理（agent）与设备（appliance）的本地状态存储",
+    "需要维护中的 Sleepycat 许可延续版本的存量 Berkeley DB 应用；需要格式在支持期内保持不变的环境"
+   ]
+  },
+  "sha": "004ce2d05ed4",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "71c4bdd5c6b8": {
+  "identity": {
+   "one_liner": "基于 libpq 的轻量级 C++ PostgreSQL 客户端库",
+   "review": "taoPQ 是用于访问 PostgreSQL 数据库的 C++ 客户端库，仅依赖 libpq 17 或更新版本，无其他依赖。库提供连接、事务与嵌套事务、预处理语句、大对象、连接池、管道模式及高速批量数据传输等功能，并通过可扩展的 traits 机制实现 C++ 类型与 SQL 参数、查询结果之间的相互转换，供需要在 C++ 应用中操作 PostgreSQL 的开发者使用。",
+   "highlights": [
+    "支持数据库连接、事务、嵌套事务、预处理语句、大对象与连接池",
+    "提供管道模式与高速批量数据传输能力",
+    "通过可扩展 traits 机制在 C++ 类型与 SQL 参数/查询结果间进行转换"
+   ],
+   "use_cases": [
+    "C++ 应用程序中连接和操作 PostgreSQL 数据库",
+    "需要批量数据传输或连接池管理的数据库访问场景",
+    "需要 C++ 类型与 SQL 数据双向转换的应用"
+   ]
+  },
+  "sha": "71c4bdd5c6b8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "21ea956c1a9a": {
+  "identity": {
+   "one_liner": "本地运行的双端 Personal Agent，兼具 DSH 桌面助手与 QQ 陪伴 AI",
+   "review": "小鲸鱼是基于 DeepSeek Harness（思考层）与 SnowLuma（OneBot v11 QQ 接入）的本机部署 agent，提供桌面工作台（日程、笔记、邮件起草）与 QQ 群聊/私聊陪伴两种入口，数据存于本机 SQLite。私聊描述需求可生成带验收标准的开发提案交由 coding agent 实现。仅支持 Windows 10/11 单机部署，需 DSH 0.3.0-rc.2 与 QQ 账号。",
+   "highlights": [
+    "提供 11 项个人助手工具，读写分离，写操作需 120s 过期确认卡二次确认",
+    "QQ 端采用规则初筛加模型决策的两级唤醒机制，支持跨会话记忆、心情曲线与人物志",
+    "高风险扩展（PKM 索引、CalDAV 写、邮件发送、飞书渠道）出厂默认关闭"
+   ],
+   "use_cases": [
+    "在 Windows 本机托管个人日程、笔记与邮件草稿的桌面助手",
+    "QQ 群聊与私聊中长期陪伴场景（学习研究用途）",
+    "私聊一句话生成开发提案，交由 Codex/Claude Code 等 CLI coding agent 实现与合并"
+   ]
+  },
+  "sha": "21ea956c1a9a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ee62bbbaa93": {
+  "identity": {
+   "one_liner": "面向乐队的自托管歌本与演出准备应用，基于 ChordPro 格式管理歌曲。",
+   "review": "Gigboy 是一个供乐队自托管使用的 Web 应用，用于编写、组织和排练歌曲。歌曲基于开放的 ChordPro 格式存储，数据保存在自建 Postgres 数据库中，通过 Docker Compose 一条命令部署。功能涵盖歌单、演出与排练日历、媒体资料页、浏览器录音、节拍器与调音器；无开放注册，用户通过管理员生成的邀请链接加入，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "支持 ChordPro 渲染、实时移调、打印/PDF 导出，并可从 ChordPro、OnSong、SongbookPro 及粘贴的和弦谱导入",
+    "提供乐队共享歌本、演出/排练日历、Concert Mode 同步、录音与节拍器/调音器等工具",
+    "支持整队数据 ZIP 导出与导入、离线 PWA、软删除恢复（30 天）及保存快照的编辑历史"
+   ],
+   "use_cases": [
+    "乐队在自有服务器/NAS/VPS 上维护共享歌曲库与歌单",
+    "管理演出、排练日程并生成公开分享的演出资料页与技术服务清单",
+    "排练时在浏览器内录音、加时间戳评论并使用节拍器与调音器"
+   ]
+  },
+  "sha": "2ee62bbbaa93",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ed1f1810346c": {
+  "identity": {
+   "one_liner": "在浏览器 WebAssembly Linux 中运行 Elixir/Phoenix LiveView 的开发环境",
+   "review": "phx.page 在浏览器标签页内的 WebAssembly aarch64 Linux 虚拟机中运行 Erlang/OTP、Elixir、Phoenix LiveView、SQLite 与 PostgreSQL 17，并提供代码编辑器、Expert LSP、LiveDebugger 与交互式终端。文件与数据库存储于浏览器本地 OPFS，适合原型验证、教学演示与 bug 复现；README 明确说明不适合承载生产流量，需导出为标准 Mix 项目另行部署。前后端代码均在仓库内，可审计或自托管。",
+   "highlights": [
+    "在 WebAssembly Linux 虚拟机内运行 Erlang/OTP 29、Elixir 1.20、Phoenix 1.8 与 LiveView 1.2，通过 Zstd 预热快照缓存加速启动",
+    "支持 SQLite 与 PostgreSQL 17，内置数据库浏览器与 SQL 控制台，文件与数据库经 OPFS 存于本地，可经 URL 参数直接打开 GitHub/GitLab 仓库",
+    "提供 WebRTC P2P 直播分享（256 位邀请密钥保留在 URL #key= 片段中）与可选 BYOK AI 面板，支持 OpenAI、Anthropic、Google Gemini 及自定义端点"
+   ],
+   "use_cases": [
+    "快速验证 LiveView 想法或组件原型，无需在本地安装 Erlang/Elixir/Phoenix/PostgreSQL 环境",
+    "为 issue 跟踪复现 bug，或通过 WebRTC 分享向他人演示运行中的页面",
+    "教学与演示：打开公开 GitHub/GitLab 仓库链接，配合 README 徽章一键启动"
+   ]
+  },
+  "sha": "ed1f1810346c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61889cdc3e08": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 的政企设备报修与台账管理后端系统",
+   "review": "面向政企及校园内部设备资产管理场景的后端系统，提供设备台账 CRUD、分页查询、报修事务流转等功能。采用 Controller/Service/Mapper 三层架构，使用 Redis 旁路缓存，并通过 DeepSeek API 将自然语言转为 JSON 查询条件后由 MyBatis 动态 SQL 执行。项目已完成从 MySQL 到达梦 DM8 的信创适配。",
+   "highlights": [
+    "实现设备台账 CRUD、分页查询与报修事务流转，报修事务使用 @Transactional 保证插入报修单与更新设备状态的原子性",
+    "Redis 旁路缓存设置 30 分钟过期，增删改后删除缓存，自定义 JSON 序列化",
+    "AI 查询通过 DeepSeek API 输出 JSON 条件再由 MyBatis 动态 SQL 执行，并完成达梦 DM8 数据库适配"
+   ],
+   "use_cases": [
+    "政企或校园内部的设备资产台账与报修流程管理",
+    "需要运行在达梦 DM8 数据库上的信创环境部署",
+    "通过自然语言检索设备台账信息的场景"
+   ]
+  },
+  "sha": "61889cdc3e08",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

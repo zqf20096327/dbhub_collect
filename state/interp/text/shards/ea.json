@@ -4244,5 +4244,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "06dfa4d70381": {
+  "identity": {
+   "one_liner": "面向对象与向量的 C/C++ 嵌入式设备端数据库运行库",
+   "review": "ObjectBox 是嵌入 C/C++ 应用运行的设备端数据库运行库，用于持久化对象（struct/FlatBuffers 表）与向量数据。API 以单头文件（objectbox.h/objectbox.hpp）提供，配合 ObjectBox Generator 生成绑定代码，通过 .so/.dylib/.dll 链接。支持 Linux/Windows/macOS/Android NDK/WASM 等平台，采用离线优先模式；部分能力（向量库、时序、网络同步）按版本区分，二进制文件需附带第三方声明。",
+   "highlights": [
+    "以 C/C++ 单头文件 API 提供 put/get 等数据库操作，基于 FlatBuffers 表示数据对象",
+    "内置对象关系、二级索引、异步 API 与自动 schema 迁移，运行时库二进制约 1 MB",
+    "支持 Linux（含 ARM 多架构）、Windows、macOS、Android NDK、WASM 等平台，并作为 Go/Swift/Dart/Python 等官方绑定的基础"
+   ],
+   "use_cases": [
+    "在边缘或资源受限设备（如树莓派、微控制器到服务器）上嵌入持久化对象数据库",
+    "偶尔联网设备需要离线优先的数据保存，并可选用 Sync 版本在设备与服务器间同步",
+    "在 C/C++ 应用中存储并检索向量数据，或基于 C API 为其他语言构建数据库绑定"
+   ]
+  },
+  "sha": "06dfa4d70381",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f25891c147a": {
+  "identity": {
+   "one_liner": "基于 PHP 的轻量级博客引擎，通过 Feathers 系统实现多种内容类型发布。",
+   "review": "Chyrp 是一个用 PHP 编写的自托管博客引擎，支持 MySQL/MariaDB、PostgreSQL 或 SQLite 三种数据库，通过下载压缩包并在浏览器中运行 install.php 完成安装。其核心 Feathers 系统定义文章类型，官方内置 Text、Photo、Video 等 8 种，功能通过模块（如 Markdown、Sitemap、评论系统）扩展，主题与多语言翻译均可插拔安装。要求 PHP 8.3 以上。",
+   "highlights": [
+    "支持 MySQL/MariaDB、PostgreSQL、SQLite 三种数据库，文本以 utf8mb4 存储",
+    "Feathers 系统定义文章类型，内置 Text、Photo、Quote、Link、Video、Audio、Chat、File 八种",
+    "提供 feathers、modules、themes、localizations 四类扩展机制，后台拖拽启停"
+   ],
+   "use_cases": [
+    "自托管个人博客或 tumblelog（混合多种媒体类型的内容站）",
+    "需要多语言界面与多数据库后端可选的博客部署",
+    "通过模块扩展实现评论、标签、点赞、WordPress 文章导入等功能的站点"
+   ]
+  },
+  "sha": "6f25891c147a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "18607d5c02ac": {
+  "identity": {
+   "one_liner": "基于 Idempotency-Key 头的 Spring Boot 幂等演示服务，用 PostgreSQL 声明键、Redis 缓存响应",
+   "review": "这是一个网约车预订演示服务，展示 idempify 0.1.0 幂等 Starter 与 oncebox 2.0.1 Outbox/Inbox Starter 的集成：幂等键在 PostgreSQL 中原子声明，响应记录在键行上并由 Redis 缓存回放，指纹不匹配返回 422，并发重试返回 409。适合学习微服务中非幂等写操作（如 Stripe 扣款）的重试保护实现。演示含 ride-service、receipt-service 与模拟器，Stripe 用 stripe-mock 替代。",
+   "highlights": [
+    "idempify 在 PostgreSQL 中用单条原子语句声明 Idempotency-Key，重复请求按记录的 status、body、headers 原样回放 24 小时",
+    "请求指纹（路径、方法、排序后的 JSON body）不匹配返回 422，并发持有声明时返回 409，支持 2 分钟租约过期后接管",
+    "回执任务通过 oncebox 事务性 outbox 暂存、经 Kafka 传递并由 inbox 消费；错误响应采用 RFC 9457 problem details，Micrometer 指标与 Grafana 面板可观测"
+   ],
+   "use_cases": [
+    "客户端在弱网络下重试非幂等写操作（支付、预订、下单）的场景演示",
+    "学习 Spring Boot 中幂等键声明、响应回放与并发重试处理的集成方式",
+    "评估 PostgreSQL + Redis 组合的幂等 Starter 与 Outbox/Inbox 模式的配置选项"
+   ]
+  },
+  "sha": "18607d5c02ac",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "277630facd8c": {
+  "identity": {
+   "one_liner": "自托管的 Wildberries、Ozon、Яндекс Маркет 卖家数据分析与运营自动化平台",
+   "review": "BormoStats 是一个 GPL-3.0 许可的自托管平台，通过三个电商平台的官方卖家 API 拉取销售、库存、广告和财务数据，存入自建 ClickHouse 列式存储，并在 React 前端提供仪表盘、按 SKU 的单位经济模型、损益报表、调价和广告竞价工具。部署基于 Docker Compose，写操作默认处于 dry-run 模拟模式，需通过环境变量开启实战模式。适合需要自行持有 API 密钥与商业数据的平台卖家。",
+   "highlights": [
+    "通过官方卖家 API 增量采集 Wildberries、Ozon、Яндекс Маркет 数据，采用 raw/stg/mrt 三层 ClickHouse 存储结构",
+    "提供按 SKU 的单位经济模型、日/月损益、ABC/XYZ 分析，以及带价格指数规则与 dry-run 默认模式的调价和广告竞价自动化",
+    "支持多组织 RBAC、Telegram 通知、Metabase 只读接入、浏览器扩展及对 1С/МойСклад 的集成端点"
+   ],
+   "use_cases": [
+    "在自有服务器上汇总多个电商平台、多个法律主体的销售与财务数据",
+    "按 SKU 追踪单位经济模型、税负与库存成本估值",
+    "管理跨平台调价、广告竞价出价与评价回复等运营流程"
+   ]
+  },
+  "sha": "277630facd8c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4125,5 +4125,140 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c0a102be1092": {
+  "identity": {
+   "one_liner": "面向自主 AI Agent 的身份管理基础设施，基于 OAuth 2.1 与 RFC 8693 实现委托凭证签发",
+   "review": "ZeroID 是一个用 Go 编写的开源 Agent 身份管理系统（AAIMS），用于为自主 Agent 签发短生命周期凭证、管理 Agent 间委托链并支持实时撤销。它基于 OAuth 2.1、WIMSE/SPIFFE 和 RFC 8693 构建，每个 Agent 获得全局唯一的身份 URI，令牌携带完整的 on-behalf-of 链，委托时作用域逐级收窄。适用于需要为 Agent 建立可审计身份的安全与合规场景；README 说明其定位于 Agent 层而非人类 IAM 或通用 NHI 平台。",
+   "highlights": [
+    "支持 OAuth 2.1 多种授权模式：client_credentials、jwt_bearer、token_exchange（RFC 8693）、authorization_code（PKCE）、refresh_token、CIBA 等",
+    "实现 RFC 9449 DPoP 发送方约束令牌、RFC 7591/7592 动态客户端注册、RFC 9396 富授权请求及 CIMD 草案",
+    "提供身份注册表，可按角色分类、附加元数据、分配信任级别并管理完整生命周期；委托时作用域自动收窄并支持实时级联撤销"
+   ],
+   "use_cases": [
+    "为自主 AI Agent 及其子 Agent 签发可加密验证、含委托链的身份凭证",
+    "需要人工通过 CIBA 带外渠道审批 Agent 敏感操作的部署场景",
+    "管理 Agent、MCP 服务器、服务和应用的身份注册、信任分级与实时撤销"
+   ]
+  },
+  "sha": "c0a102be1092",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e94571ccbf0": {
+  "identity": {
+   "one_liner": "面向小型工程团队的自托管开源 PDM，管理 CAD 文件的编号、版本与 BOM。",
+   "review": "EasyPDM 是一个可自托管的开源产品数据管理系统，为零件和装配体提供编号、版本、状态、BOM 及图框自动填写功能，并通过插件接入 SolidWorks、FreeCAD、SolidCraft 和 MitCad。服务器支持 Windows 安装向导、Docker 或 Linux 包部署，团队其他成员通过浏览器访问。代码由 AI（Claude）按作者需求生成，采用 MIT 许可证。",
+   "highlights": [
+    "为每个零件和装配体提供编号、版本、状态及修改记录，支持「进行中→审核中→已发布」的工作流与文件锁定",
+    "装配体可生成含数量、材料、制造商和订购号的 BOM，并导出为 CSV；图纸标题栏可自动填写名称、图号、版本、材料、工艺和零件明细表",
+    "提供 SolidWorks 插件、FreeCAD 工作台、SolidCraft 插件和 MitCad 系统托盘程序，支持在 CAD 内一键上传和取回装配体"
+   ],
+   "use_cases": [
+    "小型机械工程团队替代共享网盘管理 CAD 文件版本，避免文件名混乱",
+    "从 CAD 软件内直接管理零件上传下载，并自动生成 BOM 和填写图框",
+    "企业内部自部署数据管理，不依赖云账号和订阅服务"
+   ]
+  },
+  "sha": "1e94571ccbf0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "039208ef0c4b": {
+  "identity": {
+   "one_liner": "面向 Kotlin Multiplatform、Android、iOS、JVM 和 Flutter 应用的调试器，支持设备端、远程调试及 MCP 集成",
+   "review": "Axer 是一个面向 Kotlin Multiplatform、Android、iOS、JVM 和 Flutter 应用的调试工具，用于记录和查看 HTTP/WebSocket 请求、崩溃、日志、SQLite 数据库和键值存储内容。它以插件形式集成到 Ktor、OkHttp、URLSession、dio 等客户端，支持请求 mock、header 脱敏和发布版 no-op 构建。使用上可通过设备内 UI、桌面/浏览器远程调试器（端口 53214）或面向 AI Agent 的 MCP 服务器（端口 53215）访问数据。",
+   "highlights": [
+    "支持记录 HTTP/WebSocket 请求、崩溃堆栈、日志、数据库表和键值存储变更，可从设备 UI、桌面/浏览器远程调试器访问",
+    "提供 mock 规则功能，按方法、URL 和请求体匹配，可设置固定响应、编辑响应、重定向、错误和延迟",
+    "内置 MCP 服务器（Streamable HTTP，端口 53215），供 AI Agent 读取请求、数据库、存储数据并执行修改操作，支持 Bearer 访问令牌认证"
+   ],
+   "use_cases": [
+    "移动端/跨平台应用开发中在设备或浏览器上查看请求、日志、崩溃和数据库内容",
+    "通过 mock 规则模拟接口响应、延迟和错误场景进行调试",
+    "将应用调试数据通过 MCP 暴露给支持 MCP 的 AI Agent 或脚本进行查询与操作"
+   ]
+  },
+  "sha": "039208ef0c4b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b5eb018dd95f": {
+  "identity": {
+   "one_liner": "自托管的编码代理证据存储，将模型调用、代码变更、CI 结果关联为事实数据。",
+   "review": "",
+   "highlights": [
+    "支持配置采集 Claude Code、Codex、Cursor、pi、Copilot Chat 的数据",
+    "提供模型对比报告命令，可按 CI 通过率等指标比较模型",
+    "在本地运行服务器，无需配置代理即可运行合成数据的演示"
+   ],
+   "use_cases": [
+    "跨仓库比较模型在 CI 通过率等指标上的表现",
+    "跟踪代码编辑从接受、审查到合并的过程，定位被拒绝、重试、重写的返工编辑",
+    "基于真实开发工作构建训练数据集"
+   ],
+   "softened": [
+    "review:『显著』置空"
+   ]
+  },
+  "sha": "b5eb018dd95f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b55fbfbce70": {
+  "identity": {
+   "one_liner": "自托管工作区，供 AI 智能体操作共享表格与工作流并经人工审批生效",
+   "review": "TulipFarm 是一个 MIT 协议的开源自托管工作区，让团队将表格记录、文件与知识交给 AI 智能体处理，记录更新、邮件发送等动作可在审批卡片中经人工确认后生效。技术栈为 TypeScript monorepo（React web、HTTP API、Temporal worker、CLI），依赖 Docker、PostgreSQL（含 pgvector）与 Temporal。支持 npm、源码运行及自托管，自托管为无支持模式。",
+   "highlights": [
+    "以任务（如 TUL-042）驱动智能体运行，状态流转含 queued、working、waiting for a person、done、failed",
+    "提供字段规则（格式校验）与审批（人工确认）两层控制，可按表设置权限",
+    "包含 Slack、Google Workspace、GitHub、Atlassian 连接及含 351 个应用的 MCP 服务器目录；Soul 提供 Git 备份的表与智能体定义历史"
+   ],
+   "use_cases": [
+    "让智能体基于共享表格执行销售线索跟进、草拟内容并待审批写入记录",
+    "将含触发器与审批步骤的流程固化为可重复执行的工作流",
+    "团队通过 Projects 集中管理聊天、文件与指令，并从知识库检索引用"
+   ]
+  },
+  "sha": "9b55fbfbce70",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "172681a50f22": {
+  "identity": {
+   "one_liner": "浏览器内运行真实 Postgres（PGlite/WASM）的可视化内部机制教学工具",
+   "review": "pg-xray 是一个纯前端教学站点，通过 PGlite（编译为 WebAssembly 的 Postgres）在浏览器中运行真实数据库，执行 SQL 语句后用 pageinspect、pg_walinspect、pg_visibility 等扩展展示堆页字节、元组 xmin/xmax、HOT 链、btree 条目和 WAL 记录。UI 不猜测，而是对语句执行前后的原始页做 diff 并解说。适合学习 Postgres 存储与 WAL 机制的人；数据存于 IndexedDB，同时仅允许一个标签页持有数据库。",
+   "highlights": [
+    "在浏览器中运行真实 Postgres（PGlite/WebAssembly），数据保存在 IndexedDB，无需后端",
+    "通过 pageinspect/pg_walinspect/pg_visibility 扩展读取原始页、btree 条目、WAL 记录与可见性映射",
+    "内置 11 课导览，覆盖插入、HOT 更新、删除、回滚、FPI、VACUUM/FREEZE 等操作"
+   ],
+   "use_cases": [
+    "学习 Postgres 堆页结构、元组版本与 HOT 链机制",
+    "观察 SQL 语句产生的 WAL 记录与全页镜像（FPI）",
+    "演示 VACUUM/FREEZE 前后的页面变化与死元组清理过程"
+   ]
+  },
+  "sha": "172681a50f22",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

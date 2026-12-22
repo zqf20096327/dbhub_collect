@@ -4183,5 +4183,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2954bcb828a8": {
+  "identity": {
+   "one_liner": "将 PostgreSQL 多种搜索能力集成进 Ecto 查询的 Elixir 库",
+   "review": "Torus 是一个 Elixir 库，用于在 Ecto 查询中构建 PostgreSQL 搜索。它提供七类搜索：模式匹配、三元组相似度、全文（TF-IDF 与 BM25，后者需 PostgreSQL 17+ 的 pg_textsearch 扩展）、语义、混合搜索（单条 SQL 内用 Reciprocal Rank Fusion 合并分支）及第三方引擎。通过 mix.exs 依赖安装，并支持结果高亮与 QueryInspector 查询调试。",
+   "highlights": [
+    "提供模式匹配、相似度、全文、BM25、语义、混合等多种搜索函数，可作为 Ecto 查询组合使用",
+    "支持在 full_text、bm25、similarity、ilike、like、hybrid 等搜索中通过 highlight 选项高亮匹配结果",
+    "提供 Torus.QueryInspector 辅助工具，用于查看替换后的 SQL 和 EXPLAIN ANALYZE 分析查询"
+   ],
+   "use_cases": [
+    "在 Ecto 查询中为文本字段添加前缀匹配或模糊匹配搜索",
+    "需要多列加权、按相关度排序的全文检索",
+    "结合关键词与语义搜索构建 RAG 或检索流水线"
+   ]
+  },
+  "sha": "2954bcb828a8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc25f10fdb78": {
+  "identity": {
+   "one_liner": "Neon 示例库：按框架与语言组织的示例应用与入门项目",
+   "review": "该仓库包含多个自包含示例目录，每个示例可克隆后配置 DATABASE_URL 运行，涵盖 Next.js+Drizzle 脚手架、基于 pgvector 的 RAG/语义检索/聊天机器人、TanStack 与 Neon Realtime 实时编辑、Discord/Telegram/WhatsApp 机器人、向量+BM25 混合检索等。面向希望将 Neon 接入各类框架与语言的开发者。每个子目录独立，registry 目录存放 neon functions new 所用的模板。",
+   "highlights": [
+    "提供基于 pgvector 的 RAG、语义搜索、混合搜索与聊天机器人示例",
+    "支持 Discord、Telegram、WhatsApp 机器人并运行于 Neon Functions，使用 Lakebase Postgres 记录用量",
+    "Neon serverless driver 可在 edge 运行时通过 HTTP 与 WebSocket 查询 Postgres"
+   ],
+   "use_cases": [
+    "按框架（Next.js、Django、Flask、Go 等）查找 Neon 接入示例",
+    "构建依赖 pgvector 的 RAG 与语义搜索应用",
+    "为预览环境或 CI 使用数据库分支功能的起步参考"
+   ]
+  },
+  "sha": "fc25f10fdb78",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "80f4bb393f65": {
+  "identity": {
+   "one_liner": "土耳其5651法律要求的日志签章与存证工具，逐日SHA-256哈希链加RFC 3161时间戳",
+   "review": "Damga面向依据土耳其5651号法令需保存上网记录的机构（酒店、咖啡馆、学校等），通过rsyslog收集防火墙、DHCP和热点设备的日志，日结后压缩、SHA-256摘要并与前一日形成哈希链，获取RFC 3161/Kamu SM时间戳，支持周期性验证与730天保留策略，可按IP/MAC筛选生成可供检察机关独立验证的记录包。基于PHP 8.3+MariaDB，无框架与Composer依赖，规则由数据库触发器强制执行。README声明其不构成法律意见。",
+   "highlights": [
+    "通过rsyslog按源IP以UDP/TCP 514收集防火墙、DHCP、热点设备日志，按日归档并计算SHA-256，与前一日哈希值链接形成日链",
+    "支持RFC 3161及Kamu SM时间戳，默认每7天自动重新校验文件、重算链并用openssl ts -verify验证时间戳",
+    "导出模块按IP/MAC筛选匹配行，打包含日志文件、时间戳(.tsr)、中间签章、SHA256SUMS与验证步骤的记录包"
+   ],
+   "use_cases": [
+    "酒店、咖啡馆、学校、医院等提供互联网接入的机构按5651号法令保存并证明上网记录未被修改",
+    "收到检察机关调取要求时，按IP或MAC地址筛选并输出可独立验证的日志记录包",
+    "为pfSense/OPNsense、MikroTik、FortiGate及Linux/Windows DHCP等设备建立集中的syslog归档与完整性校验体系"
+   ]
+  },
+  "sha": "80f4bb393f65",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "82fae32654df": {
+  "identity": {
+   "one_liner": "面向家庭烘焙坊的多租户市场与运营平台，含预订、生产计划与自提管理",
+   "review": "PorchLoaf 是一个面向家庭烘焙坊的多租户市场与工作台：烘焙师发布限额定时预订、按确认订单规划生产并管理自提。技术栈为 Next.js 加 Go REST API 与 PostgreSQL，后台任务处理候补、通知与退款，支持 Docker Compose 本地部署。注意监管工具仅覆盖德州 cottage-food 流程，标签与合规评估需合格人员审核。",
+   "highlights": [
+    "支持定时限量预订、容量预留、候补名单与自提时段管理",
+    "提供配方、过敏原声明、批量缩放与可打印标签功能",
+    "集成 Stripe Connect 结账，含面包师/员工/客户/管理员四种角色工作区"
+   ],
+   "use_cases": [
+    "家庭烘焙坊发布限额预售并按订单规划生产",
+    "多商户烘焙市场平台的本地部署与二次开发",
+    "演示环境下研究多租户电商与候补/退款后台任务流程"
+   ]
+  },
+  "sha": "82fae32654df",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

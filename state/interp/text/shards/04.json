@@ -3889,5 +3889,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3e5b01d2ac17": {
+  "identity": {
+   "one_liner": "Pinecone 开源的 PostgreSQL 扩展，为 pgvector 列提供三种搜索引擎切换",
+   "review": "pg_pinecone 是 Pinecone 发布的 PostgreSQL 扩展，让应用保留既有表结构和 pgvector SQL，同时按表选择 pgvector、native（默认，本地过滤检索）或 remote（同步至 Pinecone serverless 索引）三种引擎，切换可逆。支持 BM25、向量及混合全文检索，兼容现有 vector 列。要求 PostgreSQL 17–19、superuser 权限并已安装 pgvector；remote 引擎需配置 shared_preload_libraries。",
+   "highlights": [
+    "提供 pgvector、native、remote 三种引擎，可按表切换且无需修改查询语句",
+    "native 引擎在 Postgres 进程内执行带过滤条件的向量检索，无需网络访问",
+    "支持 BM25、向量与混合全文检索，运行时自动选择 AVX-512/AVX2/NEON 内核"
+   ],
+   "use_cases": [
+    "已使用 pgvector 的 Postgres 应用需要为检索增加租户 ID 等过滤条件",
+    "单台 Postgres 服务器容量不足以支撑某表的向量检索时，改用 remote 引擎外接 Pinecone serverless 索引",
+    "需要在 SQL 中同时执行向量与 BM25 混合检索的文档搜索场景"
+   ]
+  },
+  "sha": "3e5b01d2ac17",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

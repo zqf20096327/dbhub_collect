@@ -3654,5 +3654,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f25c9dbdc5fa": {
+  "identity": {
+   "one_liner": "纯 Go 单文件 Web 服务器，内置 Lua/Markdown/TSX 渲染与 HTTP/2/3 支持",
+   "review": "Algernon 是一个用 Go 编写的自包含 Web 服务器，将 Lua 解释器、Markdown/Pongo2/Amber/JSX/TSX 渲染器和多种数据库后端（BoltDB、Redis、PostgreSQL、SQLite、MariaDB/MySQL、MSSQL）编译进单个可执行文件。通过 index.lua、index.md 等特殊文件名约定处理请求，支持命令行标志或 Lua 脚本配置，起步无需配置。适用于 Linux、macOS 和 64 位 Windows。",
+   "highlights": [
+    "通过特殊文件名约定（index.lua、index.md、index.tsx 等）将 Lua、Markdown、Pongo2、Amber、Sass、JSX/TSX 等格式即时转换为对应输出，无需后台文件转换进程",
+    "内置 gopher-lua Lua 解释器和 Teal 类型检查器，Lua 脚本可作为 HTTP 请求处理器；数据库后端默认使用 Redis，无 Redis 时回退到内置 BoltDB，另支持 PostgreSQL、SQLite、MariaDB/MySQL、MSSQL",
+    "支持 HTTP/2、HTTP/3 (QUIC)、IPv6、速率限制（tollbooth）、线程安全文件缓存、SSE 自动刷新预览、JSON-RPC 插件系统，并提供交互式 REPL"
+   ],
+   "use_cases": [
+    "本地预览 Markdown 文件：仅传入 Markdown 文件名即可在 3000 端口以 HTTP 提供服务，无需数据库",
+    "用 Lua 或 Teal 脚本编写页面处理逻辑并对接 Redis/PostgreSQL 等数据库的轻量 Web 应用开发",
+    "通过 -autorefresh 特性在编辑 Markdown、Lua 或 Amber 页面时自动刷新浏览器的开发预览场景"
+   ]
+  },
+  "sha": "f25c9dbdc5fa",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2cfc7a872e5d": {
+  "identity": {
+   "one_liner": "Swift 6 + AppKit 编写的原生 macOS 数据库客户端，支持多引擎连接与 AI SQL 助手。",
+   "review": "BerryDB 是一个 Apache 2.0 开源的 macOS 原生数据库客户端，面向开发者、数据工程师与 DBA。它以 Swift 6、AppKit 和 SwiftUI 实现，不依赖 Electron，数据表格基于 NSTableView，支持 PostgreSQL、MySQL、SQLite、Redis、MongoDB、DynamoDB、Elasticsearch、Qdrant 等多种数据库，凭据存于 macOS Keychain，并内置 SSH 隧道。需 macOS 15 及以上。",
+   "highlights": [
+    "支持 10 类数据库引擎，涵盖关系型、文档型、键值、向量与全文检索数据库",
+    "基于 AppKit NSTableView 的流式数据表格，默认结果上限 1,000 行，可调整或关闭",
+    "密码与 API 密钥存于 macOS Keychain，内置基于 SwiftNIO SSH 的进程内 SSH 隧道，支持跳板机、主机密钥固定与 TLS/SSL 配置"
+   ],
+   "use_cases": [
+    "在同一原生工作区中查询生产环境 PostgreSQL、检查 Redis 缓存或管理 MongoDB 集合",
+    "本地打开 SQLite（含 WAL 模式）文件或通过 Hrana 3 协议连接 libSQL 服务器",
+    "通过内置 AI SQL 助手将自然语言转为 SQL、执行 EXPLAIN 分析，或经本地 MCP 助手向 Claude Code、Codex 等编码代理提供缓存的数据库模式"
+   ]
+  },
+  "sha": "2cfc7a872e5d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da7a3d17ab93": {
+  "identity": {
+   "one_liner": "原生 macOS 的 PostgreSQL/MySQL 客户端，支持事务提交与 MCP 接入",
+   "review": "Loupe 是一款原生 macOS 应用，用于连接 PostgreSQL 和 MySQL 数据库，支持浏览表、编写 SQL、构建仪表盘和查看查询计划。写入操作在事务中执行，需手动 Commit 或 Roll Back；生产库变更需二次确认。密码存于系统 Keychain。要求 macOS 13 及以上，支持 Apple Silicon 和 Intel，可通过 Homebrew Cask 安装。",
+   "highlights": [
+    "写入操作在事务中运行，需 Commit 或 Roll Back 确认",
+    "内置 Loupe MCP，可为编码代理提供按连接配置的只读或读写访问",
+    "支持从 SQL 构建带类型变量和定时刷新的仪表盘"
+   ],
+   "use_cases": [
+    "日常浏览和查询 PostgreSQL/MySQL 数据库",
+    "在事务保护下对生产库执行受控变更",
+    "让 Claude Code 等编码代理通过 MCP 查询数据库而不持有凭据"
+   ]
+  },
+  "sha": "da7a3d17ab93",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

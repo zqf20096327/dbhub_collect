@@ -4082,5 +4082,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2b2f40892326": {
+  "identity": {
+   "one_liner": "基于 Rust 与 Tauri v2 的 Windows 浮窗 AI 桌面助手，安装包约 3.95 MB",
+   "review": "MIKO 是一款面向 Windows 用户的桌面 AI 助手，以 Rust 和 Tauri v2 构建为可拖动的浮窗悬浮球形式。它集成 Gemini Live 实时语音、本地离线唤醒词（Silero VAD + openWakeWord ONNX）、18 种语言的神经 TTS、SQLite FTS5 记忆存储、111 个 MCP 连接器与 Markdown 技能系统。运行依赖用户自备的 LLM API 密钥（Gemini、OpenAI、Anthropic、OpenRouter、Ollama 等），包含三层权限门与 SQLite 审计日志。",
+   "highlights": [
+    "本地离线唤醒：Silero VAD 与 openWakeWord 经 onnxruntime 运行，支持自定义 \"Hey MIKO\" 语音注册",
+    "内置 111 个 MCP 连接器（支持 stdio 与 Streamable HTTP/SSE），GitHub 技能安装前执行提示注入与密钥扫描",
+    "SQLite FTS5 全文记忆、Token 用量与成本分析（CSV 导出）、变更门控的实时屏幕视觉"
+   ],
+   "use_cases": [
+    "需要免提交互（唤醒词 + 语音对话）的 Windows 桌面 AI 助手场景",
+    "通过 MCP 连接器对接 Gmail 等外部服务、执行多步骤任务的自动化操作",
+    "本地技能扩展：从 GitHub 安装自定义 Markdown 技能或播放 HTML 演示/图表"
+   ]
+  },
+  "sha": "2b2f40892326",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "73e02fae1dea": {
+  "identity": {
+   "one_liner": "自包含 .NET 10 本地工作区 MCP 守护进程，连接云端 AI 与本地仓库。",
+   "review": "Haspra 是一个跨平台 .NET 10 MCP 守护进程，通过 OAuth 2.1 或静态 Bearer PAT 将 Gemini Web、CLI、Cursor 等云端 AI 客户端接入显式白名单的本地仓库。安装免 .NET 运行时，走三步流程：一键脚本安装（SHA-256 校验）、交互式配置向导、后台服务启动，管理界面运行于 127.0.0.1:5101。",
+   "highlights": [
+    "实现 5 道安全门控：双认证 Bearer、路径白名单与 .git 锁、每工作区策略（AskApprove/ReadOnly）、本地审批队列（75 秒 fail-closed 倒计时）、原子 TOCTOU 写入与回滚",
+    "双端口 Kestrel 隔离：5100 端口仅暴露 /mcp 与 OAuth 路由，5101 管理面板严格限定 loopback 并内置 CSRF nonce 与 CSP",
+    "支持 Cloudflare Tunnel、Caddy、Nginx 公网暴露方案，守护进程运行时不联网，更新需显式执行 haspra update 命令"
+   ],
+   "use_cases": [
+    "通过 Cloudflare Tunnel 将 Gemini Web 连接到本地开发仓库进行受审批控制的代码读写",
+    "在 Windows/Linux/macOS 上以后台服务形式运行本地工作区 MCP 服务器",
+    "需要本地审批队列、统一 diff 预览和 SQLite 审计日志的 AI 辅助开发工作流"
+   ]
+  },
+  "sha": "73e02fae1dea",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "deca051dc3b2": {
+  "identity": {
+   "one_liner": "TiDB SNF 语法定义仓库，以 .snf 文件组织 SQL 语法模板",
+   "review": "本仓库维护 TiDB 的 Syntax Normal Form（SNF）语法定义，.snf 源文件按 SQL 语句组织，可经 snf-parser 读取、编译为 .snf.json，用于语法编辑器与 SQL 生成器。语法基线为 TiDB v8.5 LTS 文档，含聚簇主键、RANGE/LIST/HASH/KEY 分区等 TiDB 写法；AUTO_RANDOM、TTL、向量索引等尚未建模，编译与验证需在 Studio 工作区完成。",
+   "highlights": [
+    "以 TiDB v8.5 LTS SQL 文档为参考，覆盖数据库、表、列、索引、约束、分区、视图、账号角色、授权与表维护等模板",
+    "支持通过 snf-parser 读取 .snf 文件，同一语句变体使用 CASE 组织，可编译为 .snf.json 供消费方使用",
+    "通过 Git 子模块被 Winds Studio 引用，pnpm build:snf 从 Studio 根目录编译构建方言发布产物"
+   ],
+   "use_cases": [
+    "为 TiDB SQL 语法编辑器提供可编译的语法模板来源",
+    "构建 SQL 生成器时按语句组织的语法定义与变体处理",
+    "查阅 TiDB 特有写法（聚簇主键、分区、分区交换）的语法组织参考"
+   ]
+  },
+  "sha": "deca051dc3b2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

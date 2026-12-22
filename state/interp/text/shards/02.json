@@ -3723,5 +3723,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "caad0cbaf38c": {
+  "identity": {
+   "one_liner": "基于 NATS 的 Postgres 与边缘端 SQLite/PGLite/DuckDB 本地副本双向同步引擎",
+   "review": "ZeBridge 用 Zig 实现，通过 NATS 在各设备维护 PostgreSQL 本地副本：离线时写入进 outbox 排队，重连后同步，冲突由 PostgreSQL 依据其规则裁决并返回结果。面向多租户 B2B 运营类应用（字段团队、车队等场景），README 明确说明不面向单用户租户的 B2C 应用。写路径桥接侧支持最多 8 并行通道，默认按设备内写入顺序等待裁决。可通过 Docker Compose 或 Ansible 部署，需 PostgreSQL 启用逻辑复制。",
+   "highlights": [
+    "提供本地副本读取、变更提交、远程 responder 查询（request/ingest）的统一客户端接口，提供 TypeScript 客户端与原生 libzb 绑定",
+    "支持设备一次性邀请码注册、租户隔离的 NATS 凭证发放，客户端自行续期凭证",
+    "写路径支持并行通道与写序控制：默认等待本设备未决写入，可用 after 指定依赖、independent 声明无依赖写入"
+   ],
+   "use_cases": [
+    "弱网或断网环境下需持续作业的多租户 B2B 应用（车队、仓储、现场团队）",
+    "多设备协同编辑同一记录、需 PostgreSQL 权威裁决写入的应用",
+    "设备本地查询数据集并调用远程服务（如路由、分析）的边缘应用"
+   ]
+  },
+  "sha": "caad0cbaf38c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f2963f5b9c06": {
+  "identity": {
+   "one_liner": "DSH 宿主插件：在聊天中经授权闸门操作九种数据库并配套右侧栏管理台。",
+   "review": "dsh-db-tool 是 DSH 宿主的插件，把数据库操作接入聊天工具与右侧栏两个入口，覆盖 MySQL、PostgreSQL、GaussDB、SQLite、Oracle、达梦、SQL Server、Redis、MongoDB 九种数据库的连接、查询、浏览与表级传输。访问控制按「项目路径→连接→ro/rw 模式→数据范围」分级，写语句经风险分级与一次性 challengeId 确认后执行，全部操作写入 audit.jsonl。脚本经子进程加 node:vm 沙箱隔离运行。需要 Node.js ≥ 22 和 DSH 官方右侧栏，通过 dsh plugin 命令安装；部分数据模式仅约束读取路径，SQL Server 只读为应用层拦截，需要数据库账号兜底。",
+   "highlights": [
+    "提供模型工具 DatabaseManager（单工具多 action：query/execute/schema/preview/run_script 等），脚本在独立子进程的 node:vm 沙箱运行，60 秒超时强杀",
+    "支持项目级 ro/rw 授权与「库→模式→表」三级数据锁，危险语句返回 NEEDS_CONFIRMATION 并以一次性 challengeId 确认执行，每次执行追加审计到 audit.jsonl",
+    "包含右侧栏五个面板（连接管理、项目授权、数据浏览、SQL 控制台、数据传输），支持表级数据互传、口令加密的连接导出导入，九库方言差异在适配器内统一为 ? 占位符"
+   ],
+   "use_cases": [
+    "在 DSH 聊天会话中由模型执行数据库查询、结构查看与数据写入，配合项目授权限定可访问范围",
+    "通过右侧栏进行多标签 SQL 编辑、事务执行与库表树形浏览预览",
+    "在同类或异构数据库之间按表搬运数据，自动建表并按外键依赖排序"
+   ]
+  },
+  "sha": "f2963f5b9c06",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "200416555776": {
+  "identity": {
+   "one_liner": "基于MCP与单个SQLite文件的AI代理与人共享知识、任务的桌面工具",
+   "review": "Loredesk 是一个供 AI 代理与人类共享知识和任务的桌面工具，知识以 OKF 格式（Markdown 加 YAML frontmatter）存储在单个 SQLite 文件中，通过 MCP（stdio/HTTP）或 REST API 接入，支持任务分配给代理或人类、阻塞等待答案与 inbox 取回，自带可选 Web UI。它本身不运行代理也不调用 LLM，无需 API 密钥；要求 Node.js >= 22.16，非回环网络暴露需启用令牌认证。",
+   "highlights": [
+    "以 OKF 概念形式读写知识（Markdown + YAML frontmatter），支持导入/导出 OKF 包及模板初始化",
+    "任务可分配给 agent:* 或 human:*，带租约认领、阻塞等待与 inbox 答案取回机制",
+    "每次写入保留历史、差异与回退记录，支持 --public-read 公开只读模式"
+   ],
+   "use_cases": [
+    "为销售、运营、客服等持久业务代理提供共享知识库与人工决策环节",
+    "多代理协作团队间创建、认领与移交任务（含 SaaS 工程、维护者等模板）",
+    "通过 --public-read 公布知识桌面供匿名访客浏览检索"
+   ]
+  },
+  "sha": "200416555776",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8c2ed03ed81e": {
+  "identity": {
+   "one_liner": "为编码代理提供本地可检索会话记忆的守护进程，用摘要加混合搜索实现跨会话上下文交接。",
+   "review": "Memento 是一个本地运行的记忆服务，供 OpenCode、Claude Code、Codex、agy 等编码代理保存、索引并检索历史会话内容。安装脚本校验 SHA-256 后运行 Rust 守护进程，存储后端仅有 SQLite，嵌入由 Candle 在本机生成。README 明确说明记忆不是完整转写，召回没有保证；无原生 Windows 版本，需通过 WSL 运行。",
+   "highlights": [
+    "默认本地模式不含 Docker：Rust 守护进程搭配 SQLite FTS5 与 Candle 嵌入，README 标注空闲内存约 155 MB、搜索中位数约 20 ms",
+    "提供模型切换上下文改写与空闲恢复压缩，两者均仅在 OpenCode 适配器中可用且默认关闭",
+    "为 OpenCode、Claude Code、Codex 提供父代理记忆与子代理交接，各代理的集成深度不同"
+   ],
+   "use_cases": [
+    "在会话中断后恢复上下文，代理通过简短摘要继续并按需搜索历史细节",
+    "需要跨会话检索历史决策、命令与改动文件的开发工作流",
+    "在模型切换时避免重发完整转写，改用字节稳定的摘要加近期尾部"
+   ]
+  },
+  "sha": "8c2ed03ed81e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

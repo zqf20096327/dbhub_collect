@@ -4017,5 +4017,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cad5ec2aba7c": {
+  "identity": {
+   "one_liner": "实拍地点照片提交的移动端网页游戏，含光州·首尔2D/3D地图，已停止开发",
+   "review": "该项目是一个移动端网页游戏：玩家查看地图后前往真实地点，在限时内拍照提交。采用Next.js、React、TypeScript与Three.js构建，使用PostgreSQL（Neon）与Cloudflare存储/托管。地图数据来自156种公共数据源。公开课程与照片提交功能已停止，当前可无登录浏览两城市地图，仓库以归档状态公开。",
+   "highlights": [
+    "基于Three.js与Vite独立构建的2D/3D地图，浏览地图时不需要登录、数据库或LLM",
+    "从公共数据门户、OpenStreetMap、卫星高程等来源接收156种原始资料，并记录SHA-256、字节数与数据基准日期",
+    "包含/admin运营界面，支持地点候选审核、课程发布、照片判定（通过/重拍/失败）及多角色权限管理"
+   ],
+   "use_cases": [
+    "浏览光州市与首尔市的2D/3D城市地图",
+    "参考其公共数据导入、审核与照片判定流程的CMS实现",
+    "复用其基于Next.js与Three.js的移动端网页架构"
+   ]
+  },
+  "sha": "cad5ec2aba7c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8d33ed6e564": {
+  "identity": {
+   "one_liner": "本地 CLI，将五家零售商订单同步至 Monarch 并按比例分摊税额拆分交易",
+   "review": "itemize 是一个本地运行的 Go CLI，从 Walmart、Costco、Amazon、Target、Home Depot 拉取订单，匹配 Monarch 中已入账的交易并按类别拆分。分类先走本地规则和 SQLite 缓存，未见过的商品才调用 OpenAI 或 Claude。面向使用 Monarch 记账且有上述零售商消费的用户；订单匹配容差为 ±$0.01 和 ±5 天，仅支持 macOS 与 Linux。",
+   "highlights": [
+    "支持五家零售商（Walmart、Costco、Amazon、Target、Home Depot）的线上与部分店内凭证，Costco 支持多命名账户",
+    "按 category_subtotal/total_subtotal 比例分摊税额，使拆分合计等于银行入账金额，并为每个拆分附加逐项备注",
+    "分类优先使用 config.yaml 中的确定性规则和 SQLite 缓存，仅对未见商品调用 OpenAI 或 Anthropic Claude"
+   ],
+   "use_cases": [
+    "通过 cron 定时将 Costco 仓储店内收据（含燃油与即时返利）同步到 Monarch 预算",
+    "将 Amazon 多批次发货或多笔扣款合并匹配到单笔交易并逐项拆分",
+    "通过 itemize owners 为不同零售商或账户分配 Monarch 家庭成员归属"
+   ]
+  },
+  "sha": "d8d33ed6e564",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bbd28d1c3fe6": {
+  "identity": {
+   "one_liner": "基于 frecency 记录并检索常用文件和目录的 Rust 命令行工具",
+   "review": "memy 用 Rust 与 SQLite 记录用户交互过的文件和目录路径，按频率与最近使用（frecency）排序，供命令行用户快速跳转或打开路径。提供 zoxide 兼容的 z 命令、fzf 等选择器集成，以及纯文本/CSV/JSON 输出。首次运行可从 fasd、autojump、zoxide 导入数据；目前仅在 Linux 和 macOS（有限）上测试过。",
+   "highlights": [
+    "通过 shell hook 自动记录在 bash、zsh、fish、vim、neovim、ranger、lf 等工具中使用的路径",
+    "提供 zoxide 兼容的 z/zi 命令及 memy-cd、memy-open、memy-go 便捷函数",
+    "可输出纯文本、CSV、JSON，并支持从 fasd、autojump、jumper、zoxide 导入历史数据"
+   ],
+   "use_cases": [
+    "用 z/zi 命令按关键字快速跳转到常用目录",
+    "配合 fzf 等选择器交互式选取并打开最近使用的文件",
+    "以 JSON/CSV 输出编写自定义脚本与集成工作流"
+   ]
+  },
+  "sha": "bbd28d1c3fe6",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dcac598f2ecc": {
+  "identity": {
+   "one_liner": "PostgreSQL 声明式 schema-as-code 迁移工具，用 Rust 实现 diff 与安全应用",
+   "review": "pgmold 是用 Rust 编写的 PostgreSQL schema-as-code 命令行工具。用户以原生 SQL DDL 文件定义目标 schema，工具读取线上数据库实际 schema，计算差异并生成迁移计划后以单事务方式应用。内置 lint 规则默认拦截 DROP 等破坏性操作，需显式传 --allow-destructive；重命名需用 --rename 声明。安装方式为 cargo install pgmold，兼容 PostgreSQL 13-17，连接串可用 PGMOLD_DATABASE_URL 设置。",
+   "highlights": [
+    "以原生 SQL DDL 文件定义 schema，自动对比线上数据库生成增量迁移 SQL，并以单事务应用",
+    "支持 schema 漂移检测（drift 命令与 GitHub Action）、对象过滤、分区表、GRANT/REVOKE 同步，全部命令提供 --json 输出",
+    "提供 Terraform provider 与 migrate 命令，可生成编号迁移文件对接现有迁移系统，dump 命令可从存量数据库生成基线"
+   ],
+   "use_cases": [
+    "已有 PostgreSQL 数据库的项目通过 dump 生成基线后转入声明式 schema 管理流程",
+    "在 CI/CD（含 GitHub Action 或自定义 CI）中检测 schema 漂移并在 PR 中评论迁移计划",
+    "通过 Terraform provider 将数据库 schema 变更纳入基础设施即代码工作流"
+   ]
+  },
+  "sha": "dcac598f2ecc",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c9d65d6fd1d0": {
+  "identity": {
+   "one_liner": "基于 Zend Observer 的本地 PHP 运行时检查器，C++20 扩展加 epoll/SQLite 守护进程与 Web UI。",
+   "review": "inspector-php 是一个运行在 Linux 上的 PHP 运行时检查器，由 PHP 8.4 Zend 扩展、C++20 分析内核、epoll/SQLite 守护进程 inspectord 与无依赖的 Web DevTools 前端组成。它通过 Zend Observer 钩子记录用户态调用、Fiber 与 PDO 查询，事件经非阻塞 Unix socket 发送，支持 always_on/deep 两种模式，数据可写为 .itrace 二进制文件或由 CLI inspector-dump 查看比较。仅支持 PHP 8.4 NTS，需自行编译。",
+   "highlights": [
+    "通过 Zend Observer 钩子追踪用户态调用、Fiber、生成器与 PDO 查询，区分 wall/active/suspended 等耗时且不重复计数递归",
+    "零配置 PDO SQL 埋点，提供 SQL 指纹归一化与 N+1 查询检测，并可解析跳过 /vendor/ 的应用调用点",
+    "提供实时 SSE Web UI（Timeline/Flame Graph/Call Tree/Compare）与 inspector-dump CLI，支持 .itrace 文件离线分析与请求前后对比"
+   ],
+   "use_cases": [
+    "本地开发期间对 PHP CLI 或 PHP-FPM 应用进行调用树追踪与性能热点分析",
+    "分析 PDO SQL 使用情况，定位重复查询与 N+1 模式",
+    "对比两次请求的 .itrace 追踪文件以观察行为差异"
+   ]
+  },
+  "sha": "c9d65d6fd1d0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

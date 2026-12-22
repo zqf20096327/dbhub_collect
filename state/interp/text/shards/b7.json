@@ -3834,5 +3834,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "81e695c9c45b": {
+  "identity": {
+   "one_liner": "基于Playwright与Electron的BOSS直聘自动开聊求职工具",
+   "review": "GeekGeekRun 是一款面向BOSS直聘求职者的桌面自动化工具，基于Playwright与Electron构建，仓库描述提及Puppeteer与Electron。核心机制是模拟浏览器操作，按用户设置的职位来源与筛选条件（字符串/正则或大语言模型）自动点击开聊；不匹配职位按策略在BOSS端或本地SQLite中标记跳过。README免责声明指出该工具与BOSS直聘用户协议相悖，存在账号风控风险，且网站改版可能导致脚本失效。",
+   "highlights": [
+    "自动开聊：按求职偏好对推荐列表、期望推荐及关键词搜索来源的职位执行工作地、薪资、经验、描述等条件匹配后自动点击开聊，异常时自动切换筛选条件或职位来源",
+    "支持字符串/正则与AI两种匹配模式，AI模式采用列表粗筛加详情复核的两阶段判定，可携带简历并支持Prompt生成与模拟评估",
+    "提供已读不回自动复聊（可由大语言模型生成内容）、配置向导、登录助手、多模型备用配置及SQLite本地标记等辅助功能"
+   ],
+   "use_cases": [
+    "求职者希望按设定的期望条件在BOSS直聘上自动批量开聊匹配职位",
+    "需要标记或跳过不活跃职位、不符合期望的职位，并通过本地记录避免重复处理",
+    "对已读不回的聊天按跟进时限与间隔设置自动发送提醒消息"
+   ]
+  },
+  "sha": "81e695c9c45b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f43c42ae88e5": {
+  "identity": {
+   "one_liner": "本地运行的数字中枢：文件/论文/小说检索与单线程聊天存档，作 DSH 工具后端",
+   "review": "XINHU 数字中枢是一个本地运行的 Node.js 应用，提供文件全文检索、论文片段检索（PDF/DOCX/TXT/MD）、小说项目管理、记忆区和单线程聊天存档，数据存于本机 SQLite。可作为 DSH 插件工具后端（注册 18 个工具），也可通过 127.0.0.1:4787 的网页访问。检索基于 SQLite FTS5 关键词匹配，不含语义检索；扫描版 PDF 需外部 OCR；聊天功能需自行配置 OpenAI 兼容 API Key。",
+   "highlights": [
+    "提供文件、论文、小说章节的 FTS5 关键词全文检索，返回片段与出处",
+    "可作 DSH 插件工具后端，自动捕获对话进存档，工具只返回紧凑片段",
+    "只监听 127.0.0.1，API Key 经 AES-256-GCM 加密存本机，支持移动/改名撤销与操作记录"
+   ],
+   "use_cases": [
+    "在本地文件和工作区中检索文档、论文片段并预览文件",
+    "用 DSH 工具调用方式读取对话存档、文件片段以减少上下文占用",
+    "本地管理小说项目的章节、角色卡、时间线与伏笔清单"
+   ]
+  },
+  "sha": "f43c42ae88e5",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6740b8d9075b": {
+  "identity": {
+   "one_liner": "自托管的 YouTube 前端，服务端代理请求并将数据存于单一 SQLite 文件",
+   "review": "sousvide 是一个自托管的 YouTube 前端，通过自己的服务器抓取并流式传输视频，浏览器不直接连接 Google；面向愿意运行 Docker 容器的个人或家庭用户，支持多账户和邀请制。数据集中于单一 SQLite 文件，可从 Google Takeout、Invidious、NewPipe 等导入订阅与历史。项目处于 1.0 之前版本，发布间可能存在破坏性变更，且没有公共实例，需自建部署。",
+   "highlights": [
+    "服务端代理视频与请求，浏览器不直接与 Google 通信，用户数据存储在单一 SQLite 数据库中",
+    "支持从 Google Takeout、TubeHaus、Invidious、NewPipe、FreeTube 或 OPML 文件导入订阅、播放列表和观看历史",
+    "单个 Docker 容器支持 amd64/arm64，内置 HTTPS、限流、健康检查、Prometheus 指标和备份，并提供文档化 API 及可选的 Invidious 兼容 API"
+   ],
+   "use_cases": [
+    "希望在自控服务器上为个人或家庭成员（邀请制多账户）提供 YouTube 访问",
+    "希望将订阅、播放列表和观看历史从 Google Takeout、Invidious、NewPipe 等工具迁移到自托管实例",
+    "希望通过 Invidious 兼容 API 让 Yattee、FreeTube 等应用连接自建实例"
+   ]
+  },
+  "sha": "6740b8d9075b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "440afce31101": {
+  "identity": {
+   "one_liner": "基于 Rails 8 的 API-first 模块化单体应用基础框架",
+   "review": "RexOne Core 是一个面向 Web 与移动产品的 Rails 8 API 基础工程，内置 Devise JWT 认证、层级化 IAM/RBAC、Stripe 订阅支付、Solid Queue 后台任务、Action Cable WebSocket、Garage S3 存储及监控面板。代码层为模块化单体，部署层按 api、waka、media 等容器隔离工作负载，通过 ./scripts/dev.sh 一键启动。面向需要自建后端基础的创始团队，采用 Apache 2.0 许可。",
+   "highlights": [
+    "内置 Devise JWT 认证、层级化 IAM/RBAC 权限控制与 Stripe 订阅计费",
+    "使用 Solid Queue 处理后台任务，支持 Action Cable WebSocket 实时通信",
+    "按工作负载将 api、waka、media、db、garage 等组件以容器隔离部署，并提供 OpenAPI 3.0 文档与 Swagger UI"
+   ],
+   "use_cases": [
+    "为 Web 与移动客户端搭建包含认证、计费与权限的后端 API 基础",
+    "需要自托管 PostgreSQL、S3 存储与后台队列的团队",
+    "以 Docker 容器方式运行包含媒体处理与监控面板的完整后端栈"
+   ]
+  },
+  "sha": "440afce31101",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

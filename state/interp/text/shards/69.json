@@ -4342,5 +4342,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b76030303070": {
+  "identity": {
+   "one_liner": "基于 Electron 与 Vue 的开源 SQL 桌面客户端，面向开发者日常数据库操作。",
+   "review": "Antares SQL 是一个用 Electron.js 和 Vue.js 构建的免费开源 SQL 客户端，主要面向开发者。它支持 MySQL/MariaDB、PostgreSQL、SQLite、Firebird、SQL Server 和 DuckDB（预览），运行于 Windows、Linux 和 macOS（含 ARM）。提供多连接工作区、SSH/SSL 连接、查询编辑器、结构管理、数据导出和可选的 AI 代理等功能；项目仍在活跃开发中，README 未承诺各功能在所有引擎上表现一致。",
+   "highlights": [
+    "支持 MySQL/MariaDB、PostgreSQL、SQLite、Firebird SQL、SQL Server 与 DuckDB（预览），可经 SSL 或 SSH 隧道连接",
+    "提供表结构/视图/触发器/存储过程管理、SQL 转储导入导出、假数据生成及 JSON/CSV/Markdown/SQL INSERT 等格式导出",
+    "查询编辑器带基于 schema 的自动补全，结果可转为图表；可选接入 Claude、GitHub Copilot 或本地 Ollama 模型，生成的 SQL 仅写入查询标签页，由用户确认后执行"
+   ],
+   "use_cases": [
+    "开发者日常连接、浏览与编辑多种数据库中的表数据和结构",
+    "通过 SSH 隧道或只读模式安全地访问远程或生产环境数据库",
+    "需要将查询结果导出为多种格式或生成测试用假数据的场景"
+   ]
+  },
+  "sha": "b76030303070",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d45d5f2b96a2": {
+  "identity": {
+   "one_liner": "Alerta 监控系统，API 服务器聚合多来源告警并提供可视化控制台",
+   "review": "Alerta 是一个开源监控系统，提供 API 服务器（alertad）与 Web 控制台，接收来自任意来源的告警并支持概览与下钻查看。要求 Python 3.11+，必选依赖仅 MongoDB（6.0+）或 PostgreSQL（13+）。可通过 pip 安装或 Docker 运行，配置文件为 /etc/alertad.conf。README 注明项目由维护者业余时间维护，修复建议以带测试的 PR 提交。",
+   "highlights": [
+    "支持 MongoDB 或 PostgreSQL 作为唯一必选依赖，其余组件可选",
+    "提供 pip 安装的 alerta-server 与 alerta 客户端，并支持 Docker 及 Heroku/AWS/GCP 部署",
+    "可通过 /etc/alertad.conf 或 ALERTA_SVR_CONF_FILE 环境变量配置服务器"
+   ],
+   "use_cases": [
+    "集中接收并展示来自多个监控来源的告警",
+    "使用 Docker 或云平台（Heroku、AWS、GCP）部署告警 API 服务",
+    "需要 MongoDB 或 PostgreSQL 存储告警数据的监控场景"
+   ]
+  },
+  "sha": "d45d5f2b96a2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc77489d8146": {
+  "identity": {
+   "one_liner": "基于 Claude Code hooks 的团队预算与用量看板，自托管单容器部署",
+   "review": "Pacegate 为团队提供按开发者的预算限制、模型规则和实时用量看板，通过 Claude Code 的 hooks 与 managed settings 实现，不经代理、不在请求路径中。适用于每个开发者持有独立席位或公司凭据（API key、Bedrock、Vertex）的团队。费用基于内置价格表估算，若价格表缺失的模型按最高已知费率计价；首次运行需管理员确认无账号共享用途。",
+   "highlights": [
+    "提供按开发者/团队/组织的日、周（ISO 周一）、月预算，支持按组织时区的警告阈值与硬/软限制，硬预算触达或暂停后当前回合的工具调用也被拒绝",
+    "通过 UserPromptSubmit hook 在每条提示前向服务器请求允许/警告/阻止决定（1.5 秒上限），PreToolUse 通常由 20 秒本地缓存应答；服务器不可达时用量报告在本地排队稍后发送",
+    "收集模型、token 数、会话与设备信息，不收集提示文本、代码、文件内容、路径或任何凭据；提供 Slack 兼容/JSON webhook、审计日志、CSV 导出、Prometheus /metrics"
+   ],
+   "use_cases": [
+    "工程负责人按开发者设置每日/每周/每月费用预算，并在看板查看用量、燃烧率与接近限额的人员",
+    "通过模型允许列表限制开发者可用的模型，并拒绝不被允许的 /model 切换（需 Claude Code 2.1.251 或更高）",
+    "临时暂停某开发者并附消息，配合 webhook 在警告、阻止、暂停或异常会话（N 分钟内花费超过 $X）时接收告警"
+   ]
+  },
+  "sha": "bc77489d8146",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "88d784c9ffeb": {
+  "identity": {
+   "one_liner": "Rust 的 TypeID 实现 crate，生成带前缀且全局唯一的可读标识符",
+   "review": "mti 是基于 TypeID 规范的 Rust crate，生成形如 user_01h455vb4pex5vsknk084sn02q 的标识符，由可选前缀加 26 个小写 base32 字符的 UUID 后缀组成，可从后缀还原全部 128 位 UUID。它拆分为 mti、typeid_prefix、typeid_suffix 三个 crate，v2.0.0 起支持 no_std。适用于需要在应用中使用类型化标识符的 Rust 开发者。",
+   "highlights": [
+    "提供 TypeID 的创建、解析、校验与净化，前缀可自动净化（如 \"User Name\" 转为 \"username\"），无效前缀可用 try_create_type_id 拒绝",
+    "支持 Nil、V3、V4、V5、V6、V7 UUID；V7 按 Unix 毫秒排序，V3/V5 可基于命名空间生成可复现 ID",
+    "三个 crate 均支持 no_std，无 alloc 时每个 ID 内联存储前缀、后缀及最多 90 字节编码文本，并提供 serde 与 tracing 特性"
+   ],
+   "use_cases": [
+    "在数据库存有 UUID 的场景下，向公共 API 暴露带前缀的 TypeID 并在处理请求时还原原始键",
+    "为每个实体包装独立的 Rust 类型（如 struct UserId(MagicTypeId)），让编译器捕获不同实体 ID 的混用，并在解析外部 ID 时检查预期前缀",
+    "在嵌入式等无操作系统环境中生成、解析和校验 TypeID"
+   ]
+  },
+  "sha": "88d784c9ffeb",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

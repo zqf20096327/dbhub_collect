@@ -3721,5 +3721,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5d0fd5b24553": {
+  "identity": {
+   "one_liner": "基于 ADO.NET DbProvider API 实现的 ClickHouse .NET Core 驱动",
+   "review": "Octonica.ClickHouseClient 是面向 .NET Core 的 ClickHouse ADO.NET 驱动，API 入口为 ClickHouseConnection。它使用二进制协议，支持压缩传输、异步 ADO.NET API、参数化查询和批量插入，并提供非 ADO.NET 规范的 ClickHouseColumnWriter 列式写入 API；不支持事务，聚合列类型仍在开发中。适用于需要在 .NET 应用中连接 ClickHouse 的开发者。",
+   "highlights": [
+    "以 ADO.NET DbProvider API 形式实现，支持 .NET 异步 API，可通过 NuGet 安装（dotnet add package Octonica.ClickHouseClient）",
+    "支持二进制协议、收发双向压缩、时区处理及大部分 ClickHouse 列类型",
+    "提供专有 ClickHouseColumnWriter API 用于列式数据写入，支持参数化插入与批量插入，兼容 Dapper 和 Linq To DB"
+   ],
+   "use_cases": [
+    "在 .NET Core 应用中通过 ADO.NET 接口查询和写入 ClickHouse 数据",
+    "使用 ClickHouseColumnWriter 进行批量列式数据导入",
+    "在 Dapper 或 Linq To DB 项目中接入 ClickHouse 数据源"
+   ]
+  },
+  "sha": "5d0fd5b24553",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e1140706797d": {
+  "identity": {
+   "one_liner": "为 Home Assistant 提供侧边栏面板，图形化管理 recorder 配置与数据库维护",
+   "review": "GUI Recorder 是 Home Assistant 自定义集成，在侧边栏添加面板，用于开关设备/实体的记录、查看数据库统计并执行清理、重打包等维护操作，无需手写 configuration.yaml。配置写入 gui_recorder.yaml 并通过 !include 引入；支持 SQLite、MariaDB/MySQL 与 PostgreSQL，要求 HA 2024.1.0 以上。注意清理操作会永久删除历史数据，迁移流程会直接修改 configuration.yaml，作者建议操作前做完整备份。",
+   "highlights": [
+    "按设备或实体切换记录开关，支持按 entity_id、friendly name、domain、platform 过滤并批量启用/禁用",
+    "提供数据库清理（全局保留期、排除实体、废弃记录）、重打包、统计（含数据库大小与位置，密码掩码显示）及重启 Home Assistant 操作",
+    "三步引导迁移既有 recorder 配置，自动生成 gui_recorder.yaml；检测 gui_recorder.yaml 中不再匹配任何实体的孤立排除项并支持一键批量移除"
+   ],
+   "use_cases": [
+    "通过图形界面管理哪些实体被记录，避免手动编辑 configuration.yaml",
+    "对 recorder 数据库执行清理与重打包等维护操作（SQLite、MariaDB/MySQL、PostgreSQL）",
+    "将现有的 recorder: 配置块迁移为由 !include 引用的 gui_recorder.yaml"
+   ]
+  },
+  "sha": "e1140706797d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4698,5 +4698,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4e0e3702e6a1": {
+  "identity": {
+   "one_liner": "Rust 编写的 PostgreSQL 代理，提供连接池、负载均衡与分库路由。",
+   "review": "PgDog 是一个用 Rust 实现的开源 PostgreSQL 代理，面向需要扩展 PostgreSQL 的团队，提供连接池、应用层负载均衡和数据库分片三类功能。它解析 PostgreSQL 协议以区分读写并路由查询，通过 pgdog.toml 与 users.toml 两个配置文件管理行为，支持 Helm、Terraform 和 Docker 部署，另有企业版文档单独提供。",
+   "highlights": [
+    "支持事务级与会话级连接池，可解析 SET 语句以在共享连接间保持会话状态",
+    "作为应用层负载均衡器，支持 round robin、random、least active connections 三种策略，并通过健康检查将故障主机移出轮转",
+    "利用 PostgreSQL 解析器提取分片键进行查询路由，跨分片查询结果在内存中合并后返回"
+   ],
+   "use_cases": [
+    "需要让大量客户端复用少量 PostgreSQL 服务端连接的场景",
+    "主从架构下按读写自动分流查询到主库与副本",
+    "将单个数据库水平拆分为多分片，并统一接入点管理查询路由"
+   ]
+  },
+  "sha": "4e0e3702e6a1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

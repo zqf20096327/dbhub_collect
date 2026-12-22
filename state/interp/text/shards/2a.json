@@ -3564,5 +3564,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e21f00e2d367": {
+  "identity": {
+   "one_liner": "面向 AI 代理的代码索引 MCP 服务器，基于 tree-sitter 与 SQLite 提供毫秒级查询",
+   "review": "code-index-mcp 是一个面向 AI 代理的代码索引 MCP 服务器，以单个二进制文件运行，将源码解析为语法树并把符号、函数体、调用与元数据写入 SQLite，通过 MCP 协议向 Claude Code、Cursor、VS Code、LibreChat 等 MCP 客户端返回查询结果。支持 14 种语言的 tree-sitter AST 解析，bsl-indexer 构建版额外解析 1C:Enterprise 8.3 的 Конфигуратор 与 1C:EDT 导出（工具数从 26 增至 43）。服务器只读索引，需另运行后台 daemon 索引器；可通过 PowerShell 脚本、npm 包或 cargo（Rust 1.77+）安装，亦提供 Docker 与 systemd 部署。",
+   "highlights": [
+    "提供 26 或 43 个（含 1C 支持）只读 MCP 工具，包括全文搜索、按名取函数体、符号查找、导入查询及调用方/被调方调用图",
+    "以 SQLite 存储索引，HTTP 服务默认仅监听 127.0.0.1 并校验 Host 头，单实例通过仓库别名服务多个代码库",
+    "附带 code-index-guard（PreToolUse 钩子）与 code-index-copy（携带索引复制项目）两个辅助工具"
+   ],
+   "use_cases": [
+    "让 MCP 客户端中的 AI 代理按符号与调用图查询 1C:Enterprise（BSL、OneScript）代码库",
+    "为大型多语言仓库（含 PHP 等 14 种 tree-sitter 支持语言）构建供代理查询的代码索引",
+    "在团队部署场景通过 Docker/systemd 在 Linux 上运行共享索引服务"
+   ]
+  },
+  "sha": "e21f00e2d367",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c45eb32a8f0": {
+  "identity": {
+   "one_liner": "本机优先的抖音续火自动化工具，支持 Android、Windows 与 Docker 三端独立运行。",
+   "review": "焰之契约者是一个用于维系抖音火花符号的本地自动化工具，通过 Playwright 驱动浏览器在设定时刻向少量好友发送预配置消息。它提供 Android 客户端、Windows 桌面端与 Docker 容器三种运行形态，数据、登录态与浏览器 Profile 均保存在本机。README 明确其面向单人、少量好友、低频发送场景，不提供群发、养号或绕过风控的能力，且采用 PolyForm Noncommercial 1.0.0 非商业许可。",
+   "highlights": [
+    "提供 Android、Windows（安装/便携版）与 Docker（amd64/arm64）三种独立运行形态，支持含图片模板的 .zip 备份在三端间互迁",
+    "发送流程包含同日幂等限制、发送终态确认、存疑结果标记为待人工复核并留存截图，官方火花状态只读对账",
+    "后端为 FastAPI + SQLite + Playwright，桌面端基于 Tauri，Android 端为 Kotlin + Jetpack Compose，Docker 镜像内置 Chromium"
+   ],
+   "use_cases": [
+    "在个人电脑或常开的家用主机托盘静默运行，设定时间窗口自动完成每日续火",
+    "在 Android 手机/平板上通过 7 步向导授权后，熄屏由系统定时唤醒独立执行续火",
+    "在 NAS 或云主机上以 Docker Compose 常驻，通过本地 Web 控制台查看执行回执与 30 日趋势"
+   ]
+  },
+  "sha": "0c45eb32a8f0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

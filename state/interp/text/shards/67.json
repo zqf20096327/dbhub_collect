@@ -3735,5 +3735,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f238f5c0f697": {
+  "identity": {
+   "one_liner": "Go 编写的本地优先 AI agent 记忆库，基于知识图谱并存储于单个 SQLite 文件。",
+   "review": "CortexDB 是一个面向编码类 AI agent 的本地记忆系统，用 Go 编写，数据落在一个 SQLite 文件中。它提供 Remember/Recall 接口，把偏好、决策和项目事实存入知识图谱，并支持本体约束与可追溯的推理记录。可通过 Claude Code、Codex、Cursor 等插件安装，也可作为 Go 库、CLI、MCP 或 gRPC 服务运行。可选接入嵌入模型以启用语义搜索。",
+   "highlights": [
+    "支持 Claude Code、Codex、Antigravity、Grok Build、Cursor、Pi、OpenClaw、Hermes 等多种工具的插件接入，多个 agent 可共享同一个 gRPC 服务器的记忆",
+    "内置知识图谱，支持 SPARQL、Cypher、本体、推理与历史查询；不依赖嵌入模型即可运行，可选接入以启用语义搜索",
+    "提供 DAG 形式的 agent 工作流节点（推理/执行/决策/校验），带类型化工具与记忆读写，并保留只追加的调用记录"
+   ],
+   "use_cases": [
+    "多个编码 agent（如 Claude Code 与 Codex）在不同机器间共享同一份项目偏好、决策与事实记忆",
+    "需要在本地单文件中持久化 agent 会话记忆、且希望召回可追溯的项目",
+    "通过 MCP 工具或 shell 命令在终端工作流中检索已记录的项目决策"
+   ]
+  },
+  "sha": "f238f5c0f697",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "24c8bf25121e": {
+  "identity": {
+   "one_liner": "Go 类型安全 ORM：列即字段指针，编译期检查，无代码生成",
+   "review": "ant 是一个 Go ORM，用字段指针替代字符串表示列，由编译器检查列名和值类型，不需要代码生成步骤。支持 PostgreSQL、MySQL、MariaDB、SQLite 和 SQL Server，迁移为纯 SQL 文件。附带 `antvet` 分析器（经 `go vet`/golangci-lint 运行）检查编译器覆盖不到的错误，测试可检测 N+1 查询和无条件 UPDATE。要求 Go 1.27 及以上（`Include` 依赖其方法自身类型参数），项目处于 pre-1.0，核心查询 API 自 v0.9.0 起承诺仅增量变更。",
+   "highlights": [
+    "以字段指针（如 `ant.Gt(&Users.Age, 18)`）表示列，编译器在编译期检查列名与值类型，字段重命名后查询自动跟随，无需代码生成",
+    "支持条件、join、投影、聚合、子查询、CTE、窗口函数及 JSON 列内值的编译期检查查询；变更跟踪下 `SaveChanges` 只写变更列；包含 `Upsert`、`MERGE`、`COPY`、批量更新及无条件 UPDATE/DELETE 防护",
+    "迁移为纯 SQL，由 `diff` 从结构体生成、`drift` 与数据库比对；工具链含 N+1 检测、slog 日志、metrics、OpenTelemetry 和 `anttest` 测试助手"
+   ],
+   "use_cases": [
+    "需要列名和值类型错误在编译期（而非运行时）暴露、且不想引入代码生成流程的 Go 数据库应用",
+    "使用 PostgreSQL、MySQL、MariaDB、SQLite 或 SQL Server，并希望以纯 SQL 管理迁移的项目",
+    "需变更跟踪、`Include` 批量加载关联、租户全局过滤、乐观并发控制等生命周期功能的模型层开发"
+   ]
+  },
+  "sha": "24c8bf25121e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "07b85f904877": {
+  "identity": {
+   "one_liner": "本地离线运行的 AI 记忆系统：追加式零损失归档加知识图谱与混合检索。",
+   "review": "taOSmd 是一个框架无关的本地 AI 记忆系统，先将会话逐字写入仅追加归档，再从归档派生可检索记忆与知识图谱，并校验抽取事实是否被原文支持，不支持的不进入召回。面向低配硬件（8GB+ 内存）与离线/隔离场景用户，通过 pip 或脚本安装，依赖 Ollama 与 ONNX 嵌入模型，可经 MCP 接入并支持多 agent 隔离。",
+   "highlights": [
+    "追加式零损失归档：逐字原文不可覆盖，抽取事实需经校验器对照原文，未支持的事实不计入召回",
+    "支持混合检索与知识图谱，长记忆评测 LongMemEval-S 上发布 Recall@5 为 97.0%，端到端 Judge 指标约 43–60（依 judge 配置）",
+    "框架无关、无云依赖，提供 MCP 服务器与多 agent 按 agent 标签隔离的共享存储，支持 RK3588 NPU 模型"
+   ],
+   "use_cases": [
+    "在树莓派、迷你主机、旧笔记本等低配设备上离线或隔离环境运行本地 agent",
+    "合规要求对话数据不出本机、不能转发第三方 API 的记忆场景",
+    "一个框架内多个 agent 需要各自隔离的长期记忆层"
+   ]
+  },
+  "sha": "07b85f904877",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "80036e4b05db": {
+  "identity": {
+   "one_liner": "本地运行的 Windows 按应用带宽限制工具，基于 WinDivert 实现限速与封锁。",
+   "review": "OpenNetLimit 是一款 Windows 10/11 桌面应用，用于查看各进程的实时上下行流量并设置限速或封锁规则。它通过 WinDivert 驱动实施限制，流量历史存于本地 SQLite，支持配额、计划、CLI 与回环 REST API 自动化。需管理员权限加载内核驱动，不提供 Arm 构建。",
+   "highlights": [
+    "显示每个进程的实时下载/上传速率、打开的连接及滚动连接图表",
+    "支持按应用的 KB/s 限速、封锁按钮、通配符路径与协议过滤，以及整机共享限额并按优先级分配",
+    "规则支持时段/日期、按日/周/月数据配额、指定网络或计费连接生效，可导入导出 JSON，并提供 CLI 与带回环 REST API 的本地自动化"
+   ],
+   "use_cases": [
+    "限制占用带宽的下载或后台应用，避免影响通话或热点流量额度",
+    "以 Ask 模式在新应用联网前选择允许、单次允许、限速或封锁",
+    "通过 CLI 或 REST API 在本机脚本中自动化带宽规则管理"
+   ]
+  },
+  "sha": "80036e4b05db",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

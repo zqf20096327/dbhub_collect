@@ -4350,5 +4350,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7c4ac5ff08c3": {
+  "identity": {
+   "one_liner": "读取服务器访问日志的自托管 Web 分析工具，无需 Cookie 与第三方脚本",
+   "review": "Skald 以服务器访问日志为数据源做 Web 分析，把每条请求归入人、AI 助手、搜索引擎、爬虫扫描器、自有流量五类。它面向自托管网站的管理者与运营者，支持 Vercel/Netlify 日志和 Cloudflare Worker 等来源，用 Python 3.11+ 与 SQLite 运行，独立审计对每项数字重算一次，不一致时当天数据 withheld。它不做流量拦截，也看不到请求体内容。",
+   "highlights": [
+    "提供五分类归组（人 / AI 助手 / 搜索引擎 / 机器人扫描器 / 自有流量），合计等于完整日志，并用独立审计对每项数字重新计数，不一致时该日数据不予显示",
+    "按名称识别 GPTBot、ClaudeBot 等 AI 爬虫，依据其所有者公布的地址或 DNS 校验身份，伪造项单独归类，并把 AI 助手的请求按训练、实时回答、引用点击三种目的区分",
+    "访客浏览器端不需要 Cookie 或脚本；支持 Vercel、Netlify 日志、Cloudflare Worker、CloudFront、Fastly 及一条命令安装的日志采集器；提供安全板块展示扫描器、探测与假浏览器行为，并生成 nginx、Cloudflare、fail2ban 的封禁清单"
+   ],
+   "use_cases": [
+    "统计 JavaScript 分析工具无法覆盖的 AI 助手与爬虫访问，分析其读取的页面、目的与服务器成本",
+    "从访问日志排查探测 .env、wp-login 等敏感路径的扫描行为，并配合现有防火墙生成封禁清单",
+    "自托管场景下做无 Cookie 的流量与线索分析，按来源统计线索、收入与转化"
+   ]
+  },
+  "sha": "7c4ac5ff08c3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "abbd83f29d31": {
+  "identity": {
+   "one_liner": "以Rust编写的分层模型数据库，按聚合树存储数据并支持ACID事务",
+   "review": "OliviaDB是一个用Rust实现的分层数据库，将每个客户、订单或保单以树形结构存于磁盘，通过可序列化ACID事务读写。它提供字段级访问控制（面向AI代理）、内置MCP服务器，并兼容IMS DL/I，使COBOL/PL/I程序可直接运行。可通过Docker、Helm或Homebrew安装，客户端覆盖Rust、Java、TypeScript、Python。单节点版本为Apache-2.0开源，高可用与IMS Fast Path等功能属于商业版Enterprise。",
+   "highlights": [
+    "每个聚合（客户/订单/保单）以单棵树存储，支持一次调用读取整个聚合，写入为跨聚合的可序列化ACID事务",
+    "提供字段级行列访问控制（access profiles），内置MCP服务器与代理内存，支持IMS DL/I兼容（CBLTDLI）及PostgreSQL协议的SQL投影",
+    "提供Rust/Java/TypeScript/Python类型化客户端，及LangChain、LangGraph、Spring AI等框架适配器与Kafka Connect连接器"
+   ],
+   "use_cases": [
+    "需要以聚合为单位整体读写业务数据的服务端应用",
+    "让AI代理在受限字段权限下访问业务数据并通过MCP交互的场景",
+    "运行既有IMS DL/I（COBOL/PL/I）程序而无需改写代码的迁移场景"
+   ]
+  },
+  "sha": "abbd83f29d31",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1909aa5ed6e5": {
+  "identity": {
+   "one_liner": "默认只读的 PostgreSQL MCP 服务器，供 AI 客户端查询与诊断",
+   "review": "该服务器实现 MCP 协议，供 Claude Code、Cursor 等 MCP 客户端连接 PostgreSQL。用户 SQL 默认在 BEGIN READ ONLY 事务中运行，通过 ALLOW_WRITES=1 开启写入；提供模式内省、EXPLAIN、pg_stat_statements 慢查询、表膨胀、锁与复制状态、健康快照等工具，并支持 PostgreSQL 17-19 的可观测性视图。安全边界建议由最小权限数据库角色承担。通过 npx 安装，需配置 DATABASE_URL。",
+   "highlights": [
+    "pg_query 以扩展查询协议发送用户 SQL，限制单语句，并支持 $1/$2 参数化查询",
+    "内置 pg_list_schemas、pg_list_tables、pg_describe_table 等内省工具及 pg_explain（可选 ANALYZE，自动回滚）",
+    "提供 pg_top_queries、pg_table_bloat、pg_inspect_locks、pg_activity、pg_health 等诊断工具，结果默认截断至 1000 行，输出超 16 MiB 报错"
+   ],
+   "use_cases": [
+    "让 MCP 客户端中的 AI 代理以只读方式查询和内省生产或开发 PostgreSQL 数据库",
+    "通过 pg_stat_statements、EXPLAIN、锁与膨胀检查等工具进行性能诊断",
+    "查看 PostgreSQL 17-19 的维护操作进度、检查点统计与配置文件校验信息"
+   ]
+  },
+  "sha": "1909aa5ed6e5",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "024474ec2a05": {
+  "identity": {
+   "one_liner": "自托管的手机端 PWA 决策面板，用于以点按方式响应 AI 代理请求",
+   "review": "Steer 是一个自托管 PWA 服务器，当 AI 代理遇到需要人工判断的决策点时，向手机发送 A/B/C 决策卡，用户点按选项、附注或截图后回复代理。服务端为单个 Python 进程（标准库实现），数据存于单个 SQLite WAL 文件，手机端用 IndexedDB 镜像和离线 outbox 保证断网点按可重发去重。它依赖 Herdr（hc）维持代理进程并路由回复；支持 1–20 个工作区，提供 steer doctor 分阶段检查，通过 Tailscale/Caddy/nginx 暴露服务，可选 Cloudflare Worker 断线看门狗。适合已有本地编码代理、需在手机上处理代理决策请求的用户。",
+   "highlights": [
+    "提供 Decision (A/B/C)、Action、FYI、Alert 四种卡片类型，回复经 Herdr 路由到对应代理终端",
+    "服务端为单个 Python 标准库进程，数据存于单一 SQLite WAL 文件；手机端含 IndexedDB 镜像与离线 outbox，以 X-Idempotency-Key 去重",
+    "steer init 幂等且无 root，创建 0700/0600 权限目录与一次性 token；steer doctor 支持 preflight/core/service/expose/phone/herdr/remote/alerts 等阶段检查并输出 JSON"
+   ],
+   "use_cases": [
+    "从手机点按处理本地编码代理（如 Claude/Codex/Gemini）的决策请求与回复路由",
+    "在家庭常开 Linux 服务器上运行多个代理工作区（1–20 个），笔记本作为瘦客户端",
+    "需要对代理卡片的模型、推理强度标签进行二次意见（2nd opinion/Stress-test）审查的流程"
+   ]
+  },
+  "sha": "024474ec2a05",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f7c7789bfc49": {
+  "identity": {
+   "one_liner": "移动端优先的复古像素风网页街机，首发游戏为伐木工 Roguelike 砍树游戏",
+   "review": "这是一个作品集性质的网页街机项目，包含游戏 Woodcutter——无尽 Roguelike 砍树玩法，含 6 名英雄、20 种祝福与 12 件遗物。前端为 Vue 3 + TypeScript + Phaser 3，游戏规则在纯 TypeScript 核心中以种子随机数实现；可选 Flask + MySQL/TiDB 后端提供账号、服务器验证排行榜与云存档。无后端时全部功能以访客身份离线运行；README 说明平衡数值尚未完成测试，金币暂无用途。",
+   "highlights": [
+    "游戏规则在纯 TypeScript 核心实现并使用种子随机数，支持离线访客游玩；可通过 ?playtest 参数试用全部英雄与遗物",
+    "可选后端提供账号（哈希密码与登录令牌、限流）、服务器验证排行榜与带冲突检测的云存档",
+    "测试覆盖前端（Vitest）、后端（pytest，默认用内存 SQLite）与端到端（Playwright 手机视口）"
+   ],
+   "use_cases": [
+    "作为作品集项目展示前后端与游戏开发的完整实现",
+    "作为 Phaser 3 + Vue 3 游戏与 Flask 后端集成的参考实现",
+    "无需部署后端即可离线游玩，配置 API 后启用排行榜与云存档"
+   ]
+  },
+  "sha": "f7c7789bfc49",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3986,5 +3986,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "885a4b479a8b": {
+  "identity": {
+   "one_liner": "由 ClickHouse 驱动的进程内 SQL OLAP 引擎，无需独立服务器即可运行",
+   "review": "chDB 将 ClickHouse 引擎以进程内方式嵌入 Python，无需安装 ClickHouse 服务端即可执行 SQL 分析。面向需要在 Python 中做 OLAP 查询的数据分析者，支持 Parquet、CSV、JSON、Arrow 等 60+ 格式的文件查询、Pandas DataFrame 查询、有状态会话、UDF 与流式查询。当前支持 macOS、Linux（x86_64/ARM64）及部分 Windows 平台的 Python 3.9+。",
+   "highlights": [
+    "通过 pip install chdb 安装，提供 SQL API、Python DB API 2.0、连接 API 及 pandas 风格的 DataStore API",
+    "输入输出支持 Parquet、CSV、JSON、Arrow、ORC 等 60+ 种格式，可直接对文件和 Pandas/Arrow 数据执行 SQL",
+    "支持标量 UDF、分块流式查询（恒定内存）、查询进度输出、有状态会话，并提供 WebAssembly 浏览器版本"
+   ],
+   "use_cases": [
+    "在 Python 中对本地 Parquet/CSV 等文件执行 SQL 分析查询",
+    "以 pandas 风格 API（DataStore）处理大规模数据集，操作经懒执行编译为 SQL",
+    "在浏览器或无安装环境中通过 chDB-Wasm 运行 SQL 演示与试验"
+   ]
+  },
+  "sha": "885a4b479a8b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91a70263d557": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的自托管记忆系统，将对话按规则编目为可溯源卡片",
+   "review": "Mnemosyne-OS 是一个基于 PostgreSQL 16 + pgvector + FastAPI 的 AI Agent 记忆系统。每轮对话由规则（零 LLM token）提取为带档案号、实体、证据行的目录卡，可两跳回溯到原始记录。提供精确/关键词/时间/语义四通道服务端融合召回、服务器端定时任务（润色、去重、日记、补漏）及冷热分层保留。面向需要长期运行 Agent 记忆的开发者；部署需自备 PostgreSQL 与 pgvector，日记生成脚本、UI 和认证多租户层不在仓库内。",
+   "highlights": [
+    "四通道召回（精确/关键词/时间/语义）在单次服务端调用中融合，每条命中标注来源通道，通道内按 K/(K+rank) 衰减评分",
+    "卡片结构由规则提取，不消耗 LLM token；证据按持久性分级（issue > commit > 仓库文件 > URL > 绝对路径），拒绝 /tmp 等临时路径",
+    "提供 Hermes 记忆提供器（11 工具）、15 工具 MCP 服务器、REST API 与 Python SDK，支持任意 OpenAI 兼容端点替换模型"
+   ],
+   "use_cases": [
+    "需要将长期运行的 AI Agent 对话编目并回溯到原始记录的场景",
+    "服务器端定时维护记忆库（每日润色、周度去重、日记生成、补漏扫描）的部署",
+    "通过 Hermes/MCP/REST 集成记忆能力到自定义 Agent 应用"
+   ]
+  },
+  "sha": "91a70263d557",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

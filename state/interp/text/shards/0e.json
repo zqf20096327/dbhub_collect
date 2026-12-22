@@ -4085,5 +4085,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "32ee85fbc0ed": {
+  "identity": {
+   "one_liner": "Tempo 链数据索引器，采用 PostgreSQL + ClickHouse 混合存储并通过 SQL/HTTP/CLI 查询",
+   "review": "tidx 从 Tempo 节点摄取区块、交易与日志，写入 PostgreSQL（热数据 OLTP）与 ClickHouse（全量归档 OLAP）双层存储。支持事件与函数 calldata 按 ABI 签名即时解码查询，通过 /query 接口路由不同引擎。面向需要结构化链上数据的应用开发者，可配置历史保留窗口。部署方式包括 Docker、源码编译或一键脚本。",
+   "highlights": [
+    "分层存储：PostgreSQL 保存可配置热窗口（如 pg_keep=\"30d\"），ClickHouse 保存全量归档，查询经 engine/source 参数路由",
+    "支持按 ABI 签名解码事件日志与函数 calldata，无需预先注册",
+    "提供 REST、SQL 与 CLI 三种查询方式，sync 与 serve 可分离部署以横向扩展只读 API"
+   ],
+   "use_cases": [
+    "构建 Tempo 链区块浏览器与分析仪表盘",
+    "钱包余额查询与代币分析",
+    "DEX 交易活动追踪等链上数据服务"
+   ]
+  },
+  "sha": "32ee85fbc0ed",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12ebb9568b36": {
+  "identity": {
+   "one_liner": "基于 Tauri v2 + Rust + SQLite 的本地优先离线桌面学习工作区",
+   "review": "StudyNexus 是一个运行于桌面的学习工作区，数据存于本地 SQLite（WAL 模式），不依赖服务器。它集成专注计时器（含番茄模式）、路线图与里程碑追踪、离线 KaTeX 笔记、.ics 课表同步（支持 RRULE 展开）和学习统计。面向希望在本地管理学习计划的学生或自学者。需 Node.js 20+ 与 Rust 工具链构建，Linux 下托盘图标和窗口定位受桌面环境限制。",
+   "highlights": [
+    "提供专注/番茄/连续三种计时模式，含全屏 Strict Focus、崩溃恢复检查点和快捷键",
+    "支持本地与远程 .ics 订阅源同步（RRULE 展开、60 分钟后台刷新）及原生系统提醒通知",
+    "数据可导出为 JSON/CSV/MD，并提供本地压缩快照轮转与可选的 Google Drive OAuth 2.0 PKCE 备份"
+   ],
+   "use_cases": [
+    "离线环境下进行番茄钟学习计时与每日任务清单管理",
+    "用 Markdown + KaTeX 记录含数学公式的分主题学习笔记",
+    "同步 .ics 课程表并追踪学习时长、连续打卡与热力图分析"
+   ]
+  },
+  "sha": "12ebb9568b36",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

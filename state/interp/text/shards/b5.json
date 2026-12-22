@@ -3717,5 +3717,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1eb2fb5dc177": {
+  "identity": {
+   "one_liner": "KubeBlocks 的附加组件集合，以 Helm Chart 形式在 Kubernetes 上部署多种数据库",
+   "review": "kubeblocks-addons 是 KubeBlocks 项目的附加组件仓库，包含 PostgreSQL、MySQL、Redis、MongoDB、Kafka、Elasticsearch 等数十种数据服务对应的 Helm Chart，多数附有多版本定义及集群、分片、哨兵等部署形态变体，并标注维护者。它面向需要在 Kubernetes 上通过 KubeBlocks 声明式管理数据库实例的用户；具体安装方式需参考仓库内各 Chart 的说明。",
+   "highlights": [
+    "包含 40 余种数据服务的 Helm Chart，覆盖关系型、文档、图、时序、向量、消息队列、搜索引擎等类型",
+    "多数附加组件提供多个版本，并提供集群、分片、Sentinel、代理等部署形态变体（如 mysql-mgr、mongodb-shard、redis-cluster、redis-sentinel）",
+    "每个附加组件在 README 中标注版本列表、描述与维护者信息"
+   ],
+   "use_cases": [
+    "在 Kubernetes 集群中通过 KubeBlocks 部署和管理多种数据库实例",
+    "需要特定版本或多部署形态（如 Redis 集群/Sentinel、MongoDB 分片）时选择对应 Chart",
+    "为数据库平台运维团队提供各数据服务的版本与维护者参考清单"
+   ]
+  },
+  "sha": "1eb2fb5dc177",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c3830ad14241": {
+  "identity": {
+   "one_liner": "开源免费扑克数据追踪与HUD工具，导入牌局至自有数据库并实时显示统计",
+   "review": "fpdb-3 是一个运行在本地、用 Python 3.11+ 编写的扑克牌局追踪器与实时 HUD。它从最多 28 个房间导入手牌历史，存入用户自有的 SQLite/PostgreSQL/MySQL 数据库，不联网上传、无遥测；提供 Study Explorer 研究面板、Research Browser 查询、牌局回放与锦标赛 ICM 工具，适用于 Linux/macOS/Windows 上需本地保存数据的玩家。",
+   "highlights": [
+    "支持从 28 个扑克房间的手牌历史导入，含 PokerTracker 4 数据库导入，并支持 SQLite、PostgreSQL、MySQL/MariaDB 三种后端及跨后端迁移",
+    "提供桌面窗口上的实时 HUD 覆盖层（含 FastHUD 快速折叠桌模式）、自动笔记、漏洞检测器与玩家档案分析",
+    "内置 Study Explorer（含无限德州 6-max、PLO 6-max、锦标赛三套研究包）与 Research Browser 中 40+ 个预设查询模板"
+   ],
+   "use_cases": [
+    "需要本地保存牌局数据、不依赖账户或上传的线上牌手",
+    "多桌游戏时查看对手实时统计与位置面板的玩家",
+    "希望免写 SQL、按局面对比自身与人群数据的复盘研究场景"
+   ]
+  },
+  "sha": "c3830ad14241",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61f5d3a45488": {
+  "identity": {
+   "one_liner": "直连小米运动健康云端的本地健康数据中心，支持扫码登录、增量同步与 MCP 接入。",
+   "review": "Mi Health Pro 是一个面向小米运动健康中国区用户的本地数据同步工具：通过扫码登录拉取云端健康数据，写入本机 SQLite，不经过 Apple Health 或 Google Health Connect。后端为 FastAPI，含独立同步 worker、增量游标与限流退避；提供 REST API、12 个 MCP 工具及可选 OAuth 2.1 鉴权。README 明确标注其为非官方项目，依赖非公开接口，接口变更可能导致同步失效，身体测量类数据尚未经设备验证。",
+   "highlights": [
+    "支持步数、心率、睡眠、血氧、压力、运动、身体测量等十余类数据，按类型独立游标增量同步，含分块断点续传、失败重试与令牌桶限流",
+    "提供 REST API 与 Streamable HTTP 的 MCP Server（12 个工具），并实现 OAuth 2.1 + PKCE + 动态客户端注册的授权端点",
+    "凭据以 Fernet 加密存储于 SQLite，API Key 仅保存 SHA-256 哈希，原始 JSON 留存并做规范化幂等 UPSERT"
+   ],
+   "use_cases": [
+    "将小米穿戴设备数据在本地私有化留存，供自建仪表盘或分析脚本通过 REST API 读取",
+    "让支持 MCP 的 AI 客户端查询个人健康数据（如睡眠、心率趋势），可用 OAuth 接入无自定义 Header 能力的客户端",
+    "通过 Docker Compose 在个人服务器上部署，配置同步频率、访问控制与一键升级"
+   ]
+  },
+  "sha": "61f5d3a45488",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

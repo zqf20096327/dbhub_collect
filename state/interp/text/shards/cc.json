@@ -3769,5 +3769,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "179fdfbaf39e": {
+  "identity": {
+   "one_liner": "OneCLI 是面向 AI 代理的密钥保管库，由网关在请求出口附加密钥",
+   "review": "OneCLI 是一个开源密钥保管库，用于管理 AI 代理使用的 API 密钥、LLM 密钥和连接应用。代理发起不带密钥的常规 API 调用，网关从会话中查找对应服务的权限并附加密钥，密钥本身不交给代理。密钥以 AES-256-GCM 加密存储且为只写（无 API 路由返回值）。可通过会话限定服务范围、设置逐工具的允许/审批/拒绝策略。支持云托管与 Docker、Helm 自托管，提供 CLI 及 Node.js/Python SDK。",
+   "highlights": [
+    "代理发起无密钥 API 调用，网关在出口附加对应服务的密钥，密钥不进入代理",
+    "会话绑定单一保管库与所选服务并带截止日期，权限按服务逐工具设置（始终允许/需审批/从不）",
+    "密钥以 AES-256-GCM 加密存储且只写，保管库可按需从 Bitwarden 或 1Password 拉取密钥"
+   ],
+   "use_cases": [
+    "为编码代理（如 Claude Code、Codex、Cursor）集中管理 GitHub、Stripe、OpenAI 等服务凭据，避免密钥写入 .env 或提示词",
+    "在服务器、沙箱或 CI 中运行代理时通过一次性 token 启动会话并设定截止日期",
+    "对敏感操作（如创建 PR、删除分支）配置人工审批或拒绝策略"
+   ]
+  },
+  "sha": "179fdfbaf39e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "24534a18d84d": {
+  "identity": {
+   "one_liner": "ConvoForm 是将传统表单转为 AI 驱动对话式数据收集体验的 Web 应用",
+   "review": "ConvoForm 是一个开源的表单工具，用户用自然语言描述需求后由 AI 生成表单，填写者以聊天对话方式逐题作答，AI 实时校验并可追问。面向需要收集数据的个人或团队，支持品牌化提交页面。技术栈基于 Next.js、tRPC、Drizzle ORM 与 PostgreSQL，本地开发需 Node.js 22+、Bun、PostgreSQL，也可用 Docker 自托管，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "支持通过文字描述由 AI 生成表单",
+    "以聊天对话形式收集填写者的回答，AI 实时校验并根据需要追问",
+    "提供实时编辑器，编辑表单时可即时查看变更，并支持自定义提交页面品牌样式"
+   ],
+   "use_cases": [
+    "以对话形式收集用户反馈或问卷回答",
+    "自托管部署搭建组织内部的数据收集表单",
+    "通过自然语言快速生成表单结构而无需手动逐项配置"
+   ]
+  },
+  "sha": "24534a18d84d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "88da7f61b4dd": {
+  "identity": {
+   "one_liner": "单 Go 二进制自托管内容系统，支持博客、瞬间与书签，默认 SQLite。",
+   "review": "Mote 是一个用 Go 编写的自托管内容系统，将博客文章、瞬间动态和书签收藏整合在单一站点中。后端默认使用 SQLite（可选 MySQL），前端为原生 HTML/CSS/JS、无构建步骤，管理后台经 go:embed 打包进同一二进制。提供 Docker 镜像、Linux 一键安装脚本与源码构建三种部署方式，默认监听 :8787，初始化通过 /setup 网页向导完成。安全机制包含 bcrypt、CSRF、TOTP/WebAuthn 两步验证与可自定义的管理员入口路径。",
+   "highlights": [
+    "单二进制部署：Go 标准库实现，SQLite 默认存储（CGO-free），前端零构建、无 CDN 依赖",
+    "内容管理覆盖文章、页面、瞬间、分类、标签、媒体、评论与导航，Markdown 编辑器支持 GFM、数学公式、Mermaid 与代码高亮",
+    "内置模块管理、外部主题热切换（.zip 上传安装）、FTS5 中文子串搜索，以及 iOS 原生管理端 mote-app"
+   ],
+   "use_cases": [
+    "个人长期写作博客，希望单文件部署、不维护 Node.js 前端工具链",
+    "自托管站点聚合博客、短内容（瞬间）与书签导航，并配备评论与友链系统",
+    "需要中英文双语界面、移动端（iOS App）管理评论与发布瞬间的站长"
+   ]
+  },
+  "sha": "88da7f61b4dd",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a9d90aeda11f": {
+  "identity": {
+   "one_liner": "基于 Raft 与 SQLite Session patchset 的多节点一致复制容错框架",
+   "review": "MonsterFt 是一个 NPM 上的 JavaScript 库（版本 0.9.6，AGPL-3.0-only），用于搭建 Raft 集群：每条命令由各节点执行同一应用逻辑，以 SQLite Session 扩展捕获变更 patchset，需仲裁一致才提交。每节点由 gate、多个协议引擎和 apply worker 组成。需使用 rust/ 实现运行生产，且 SQLite 编译需开启 DBPAGE_VTAB 以支持页面级修复。",
+   "highlights": [
+    "每节点由 gate、三个协议引擎和一个 apply worker 组成，将 Raft 改造为按 patchset 比对的一致性协议",
+    "提供 append/appendBatch 命令接口、Raft 日志 retention、节点分歧检测与在线修复、后台数据 scrub",
+    "send/localSend 抽象使传输层可替换，示例覆盖进程内、Unix socket/TCP 及 HTTP 副作用场景"
+   ],
+   "use_cases": [
+    "需要节点级冗余与命令级一致性校验的多副本 SQLite 应用",
+    "对内存/硬件错误敏感的长期运行集群",
+    "需要在线修复与日志保留策略管理的 Raft 存储服务"
+   ]
+  },
+  "sha": "a9d90aeda11f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "276a5375d521": {
+  "identity": {
+   "one_liner": "Python 异步多智能体会话框架，内置 SQLite 持久化与 WhatsApp/Telegram/CLI 通道适配",
+   "review": "chatflow-agent 是一个 async-first 的 Python 框架（MIT 协议，状态 Beta，需 Python 3.10+，核心依赖仅 pydantic 与 httpx），用于在 WhatsApp、Telegram、Webhook 和 CLI 等渠道编排多智能体对话。其机制包括基于意图的智能体间移交、按会话的 asyncio.Lock 串行化、回合结束时的 SQLite 提交与回滚。限制：不支持 token 流式输出、语音转写，单回合单进程，不提供分布式锁。",
+   "highlights": [
+    "支持 Gemini、OpenAI、Claude、Grok、DeepSeek、Groq、Ollama、vLLM 等多引擎，可在同一多智能体群中混合使用",
+    "提供 WhatsApp (Meta Cloud API)、Telegram、CLI 适配器及 Starlette webhook 示例，含 HMAC 安全与消息去重",
+    "实现会话级 asyncio.Lock、回合失败/超时时的历史与智能体状态回滚、SQLite 事务性提交"
+   ],
+   "use_cases": [
+    "接入 WhatsApp 或 Telegram 的多智能体客服/对话机器人",
+    "通过 CLI 脚本或 cron 任务调用 LLM 智能体的同步应用",
+    "基于自定义 webhook 的对话服务（如 FastAPI/Starlette 应用）"
+   ]
+  },
+  "sha": "276a5375d521",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

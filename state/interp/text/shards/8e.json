@@ -3271,5 +3271,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f3e02f0059d1": {
+  "identity": {
+   "one_liner": "面向企业后端服务的 .NET 框架，以模块化包提供 API、数据、事件等基础能力",
+   "review": "CoreEx 是一套由多个 NuGet 包组成的 .NET 框架，核心包提供共享运行时原语，附加包覆盖 ASP.NET Core 集成、事件发布订阅、数据库访问、验证等能力。它为异常到 HTTP 状态码映射、领域事件事务发布、引用数据缓存等 .NET 未内置标准化的场景提供统一实现，适合构建企业后端服务的团队。模块按需选用，抽象接口可替换或扩展。",
+   "highlights": [
+    "提供语义化异常体系、执行上下文、幂等协调、Result 单子类型等核心运行时能力",
+    "支持 ADO.NET、Entity Framework Core 与 Azure Cosmos DB 数据访问，以及 SQL Server/PostgreSQL 实现与 OpenTelemetry 指标",
+    "包含领域事件发布订阅、Azure Service Bus 集成、事务性 outbox 与混合缓存"
+   ],
+   "use_cases": [
+    "构建需要统一错误响应、验证与数据访问模式的企业后端 API 服务",
+    "需要领域事件发布、事务性 outbox 与最终一致性的事件驱动/微服务架构",
+    "需要引用数据缓存、多租户与 Cosmos DB 访问的数据密集型服务"
+   ]
+  },
+  "sha": "f3e02f0059d1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "255f082dfc41": {
+  "identity": {
+   "one_liner": "面向 OpenTelemetry 与 LLM agent 链路的自托管数据库，单二进制 Rust 实现",
+   "review": "NightsWatchDB 是一个用于 OpenTelemetry 数据（优先面向 LLM/agent 链路）的自托管数据库，以单个 Rust 进程运行。它通过 OTLP gRPC 与 OTel-Arrow 接收 traces、logs、metrics，每条消息文本仅存一次并按 trace 就近存储；提供 HTTP 查询接口和只读 PostgreSQL 协议端点，支持 psql/Grafana 用 SQL 查询。项目处于早期开发状态：无认证与 TLS，不支持 PromQL，尚不可用于生产。",
+   "highlights": [
+    "接收 OTLP gRPC 和 OpenTelemetry Arrow 两种协议的 traces、logs、metrics",
+    "每条不同消息文本只存一次，trace 的 span 集中存储于时间窗不可变段",
+    "提供只读 PostgreSQL wire 协议端点，可用 psql、DBeaver、Grafana 执行 SQL"
+   ],
+   "use_cases": [
+    "自托管存储与查询 LLM/agent 调用链路，查看 trace、token 统计及消息全文检索",
+    "通过 PostgreSQL 协议在 Grafana 中以 SQL 查询 traces、logs 与 metrics",
+    "为已有 trace 事后附加评分与标注（scores/annotations）"
+   ]
+  },
+  "sha": "255f082dfc41",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "06eaf3a8e98a": {
+  "identity": {
+   "one_liner": "laravel-rust 的多租户包，为每个租户提供独立数据库并逐查询校验。",
+   "review": "这是一个面向 laravel-rust（Laravel 官方 Rust starter kit）应用的非官方多租户包，目前处于 beta 阶段。它为每个租户分配独立数据库（也提供实验性的共享库模式），支持通过子域名、域名、路径或请求头识别租户，并在每次查询时校验归属；无法确定租户时直接报错而非猜测（fail closed），不安全配置会阻止应用启动。版本与 laravel-rust 严格一一对应，需同步升级。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite 上每租户独立数据库，另有实验性共享数据库模式",
+    "通过子域名、域名、路径或请求头识别租户；队列任务、缓存、存储、广播与会话按租户隔离",
+    "PostgreSQL 与 MySQL 下每租户可用独立数据库角色登录，由数据库服务端拒绝跨租户数据访问；安全评审结果公开"
+   ],
+   "use_cases": [
+    "基于 laravel new --rust 构建的 SaaS 多租户应用",
+    "需要对队列任务、缓存、会话等按租户隔离的后台系统",
+    "要求失败即停（fail closed）而非猜测租户归属的隔离场景"
+   ]
+  },
+  "sha": "06eaf3a8e98a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

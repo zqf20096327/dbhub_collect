@@ -4329,5 +4329,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8b8e97106b69": {
+  "identity": {
+   "one_liner": "本地运行的巴西 B3 股市投资组合管理与税务计算工具，仅依赖 Python",
+   "review": "Carteirada 是一个开源（MIT 许可）的本地应用，用于管理巴西 B3 交易所的个人投资组合：导入 B3 交易与资金流水对账单、记录持仓、计算股息与 DARF 税单，并提供 1986 年以来的历史行情与约 15 分钟延迟的当日数据。面向自行跟踪持仓并处理年度报税的巴西个人投资者。仅支持 Python 3.10+，无需注册账户；应用明确声明不提供投资建议，也不向券商发送交易指令。",
+   "highlights": [
+    "读取 B3 交易（Negociação）与资金流水（Movimentação）对账单以生成持仓、股息记录与所得税（DARF、Declaração）计算，并按股票、FII、Fiagro、ETF、BDR 等证券类型应用对应税率规则",
+    "内置 1986 年以来的 B3 历史交易数据、约 15 分钟延迟的当日行情、实时交易面板（回放、回测、图表）与提醒功能",
+    "本地运行，数据保留在用户电脑上，可通过 Mac/Windows 桌面小组件和 Chrome 扩展查看组合概况"
+   ],
+   "use_cases": [
+    "通过导入 B3 对账单来跟踪股票、FII、ETF、BDR 持仓的巴西个人投资者",
+    "依据 B3 流水记录准备 DARF 缴税和年度所得税申报",
+    "查阅历史交易数据、研究投资方法，并在符合提醒条件时接收股价提醒"
+   ]
+  },
+  "sha": "8b8e97106b69",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "94c100fe1fe1": {
+  "identity": {
+   "one_liner": "个人知识库应用，聚合多来源数据为可搜索的 PostgreSQL 关系库",
+   "review": "Red Cliff Record 是一个个人知识管理仓库，将 GitHub、Raindrop.io、Readwise、Twitter 书签、Lightroom 等外部来源的数据聚合到 PostgreSQL，构建记录间关系图谱并提供全文与向量搜索。技术栈为 React 19 + tRPC + Drizzle ORM + Bun，通过 Rocicorp Zero 向客户端同步实体图。README 明确说明其为单用户实验性软件，无认证机制，且部分集成（如 Lightroom 相册）写死为作者自己的配置，其他使用者需自行 fork 修改。",
+   "highlights": [
+    "集成 GitHub、Raindrop.io、Readwise、Twitter/X 书签、Lightroom 等外部数据源，集成层基于 Effect v4 构建，含类型化错误与按 API 限流",
+    "搜索同时使用 PostgreSQL 全文检索（pg_trgm/tsvector）与 OpenAI embeddings（pgvector）",
+    "提供 rcr 命令行工具，复用与应用相同的 tRPC 流程，以 JSON 输出结果、面向 agent 使用"
+   ],
+   "use_cases": [
+    "将分散在多个服务中的书签、高亮、收藏等个人数据集中到自有数据库",
+    "以关系图谱（records、links、predicates）方式组织个人知识与生活记录",
+    "通过本地 CLI 让自动化脚本或 agent 读写个人知识库"
+   ]
+  },
+  "sha": "94c100fe1fe1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad9d96688b49": {
+  "identity": {
+   "one_liner": "以纯 SQL 声明式模式生成 SQLite/PostgreSQL 迁移的 CLI 工具",
+   "review": "UncutSQL 是一个面向 SQLite 与 PostgreSQL 的数据库迁移 CLI：用户编写 CREATE TABLE 等纯 SQL 模式文件，运行 generate 生成成对的 up/down 迁移文件及 lock 文件，compare 基于锁文件而非在线数据库，可离线工作。删除或重命名时通过决策文件确认，迁移历史以 SHA-256 摘要链接，可从同一模式生成 Kysely 类型、Effect SQL 模型与 Zod 模式。要求 Node.js 22.19+，当前为 0.x 版本，命令与格式可能变动。",
+   "highlights": [
+    "generate/diff/check/apply 等命令生成成对 up/down SQL 迁移文件，生成基于锁文件比较，可离线运行",
+    "删除表或列时停止生成并要求通过决策文件确认；迁移链以 SHA-256 摘要校验，apply 前检查实库模式一致性",
+    "从同一模式文件生成 Kysely 数据库类型、Effect SQL 模型与 Zod 模式，提供 VS Code 语言支持"
+   ],
+   "use_cases": [
+    "以纯 SQL 维护模式并生成可代码评审的迁移文件的团队",
+    "SQLite 场景下需要表重建脚本的迁移流程",
+    "需要从 SQL 模式派生 Kysely/Effect/Zod 类型定义的 TypeScript 项目"
+   ]
+  },
+  "sha": "ad9d96688b49",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c8733950d95": {
+  "identity": {
+   "one_liner": "本地优先的 AI 求职选岗与多平台投递协同桌面应用，基于 Pure Rust + Tauri 2 与本地 SQLite。",
+   "review": "OfferRouter 是一款本地优先的求职辅助桌面应用，用于岗位筛选、企业背调聚合与多平台投递状态追踪。它通过 Ego 浏览器持久会话执行低频自动沟通，遇验证码自动转人工并触发当日熔断；岗位池、简历与 API Key 均存于本地 SQLite，不开启本地 HTTP 端口。当前对 Boss 直聘提供完整闭环，智联、前程无忧、牛客等平台仅支持投递台账同步（Beta）。无 API Key 时可离线使用本地规则引擎。",
+   "highlights": [
+    "内置 9 大职业赛道预设与 5 维度简历匹配评分，支持配置期望城市、薪资区间与自定义标签",
+    "联网聚合工商参保、业务融资、口碑福利三路公开证据生成结构化企业背调卡片，按公司提供 7 天本地缓存与防重复投递保护",
+    "复用 ego-browser 持久登录态执行低频拟人沟通，触发滑块或登录失效时自动 handOff 人工处理并启用当日熔断"
+   ],
+   "use_cases": [
+    "在 Boss 直聘上按职业赛道批量筛选岗位、生成匹配评分并执行单次或批量打招呼",
+    "投递前聚合企业公开信息生成背调卡片，提示外包驻场、参保异常等风险点",
+    "用统一投递漏斗台账集中追踪多平台（Boss 直聘、智联、前程无忧、牛客、163 邮箱）的回复与面试进展"
+   ]
+  },
+  "sha": "1c8733950d95",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f388b10f69b7": {
+  "identity": {
+   "one_liner": "Go 编写的自托管 PaaS 平台，通过 BuildKit 与就绪探针实现 Docker 应用零停机部署与回滚",
+   "review": "AutoDeploy 是一个 Apache 2.0 协议的 Go 单体控制平面，用于部署和管理 Docker 化应用、数据库、域名、SSL 证书及多服务器基础设施，内置 React+Vite 面板，默认使用 SQLite（WAL 模式）并可切换 PostgreSQL。目标用户为 VPS、云主机、迷你主机和家庭服务器运维者。项目按 8 阶段路线图推进，当前文档覆盖架构与规划，功能分阶段交付。",
+   "highlights": [
+    "就绪门控零停机部署：HTTP/TCP/命令探针通过后切换流量，保留旧版本用于自动或手动回滚",
+    "SSH 优先的服务器接入，带 host-key 固定与断连可续的服务端执行，可选 Go agent 提供实时流与 NAT 穿透；支持 Cloudflare Tunnel 与 PostgreSQL/Redis/MinIO/Ollama 等一键模板",
+    "内置 MCP 服务器，可在兼容 AI 工具中以只读为主、经 RBAC 授权的方式检查应用、服务器与健康状态"
+   ],
+   "use_cases": [
+    "在家庭服务器或 NAT 后的迷你主机上自托管 Docker 应用并通过 Cloudflare Tunnel 提供入口",
+    "在小型 VPS 上集中管理部署、域名、SSL 与数据库备份的独立开发者或小团队",
+    "通过 CLI、REST API 或 MCP 将部署流程接入现有 AI 工具或自动化流水线"
+   ]
+  },
+  "sha": "f388b10f69b7",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

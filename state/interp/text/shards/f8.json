@@ -3813,5 +3813,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "46767689fa0e": {
+  "identity": {
+   "one_liner": "自托管开源日志查询器，直接读取 ClickHouse、StarRocks、Kubernetes、Docker 日志",
+   "review": "Telescope 是一个 MIT 许可的自托管日志浏览器，可从 ClickHouse、StarRocks、Kubernetes 和 Docker 等已有存储处直接读取日志，为人工、脚本和 AI 代理提供统一入口。提供 Web 界面、telescopectl 命令行、gRPC API 和 MCP 四种访问方式，内置角色权限、查询护栏（并发/速率/时间范围限制）和审计日志。服务端为含 UI 的单一静态二进制，唯一外部依赖是 PostgreSQL；快速试用可用 Docker Compose，生产部署提供 Helm chart。",
+   "highlights": [
+    "使用统一查询语言 FlyQL 检索各类数据源，支持列名与值补全，嵌套数据（JSON 字符串、map、数组）以同一方式寻址；ClickHouse 和 StarRocks 可在 WHERE 子句中使用原生 SQL（作为独立权限）",
+    "支持本地密码、GitHub 及任意 OpenID Connect 登录，角色可绑定到全局、连接或源级别，无超级用户，管理员权限也是一种角色绑定",
+    "提供查询护栏（按连接和源限制并发、速率、时间范围与时长）、凭证加密存储，以及记录所有变更、登录和拒绝操作的审计日志"
+   ],
+   "use_cases": [
+    "团队需要通过 Web 界面探索 ClickHouse/StarRocks/Kubernetes/Docker 中的日志，并按连接或源分配访问权限",
+    "CI 流程或脚本需要通过 telescopectl 命令行或 gRPC API（含 Go 客户端）执行日志查询",
+    "AI 代理需要通过 MCP 接口（API key 或 OAuth 认证）以工具形式查询日志并执行相同操作"
+   ]
+  },
+  "sha": "46767689fa0e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f18836bacd29": {
+  "identity": {
+   "one_liner": "在 .NET 应用内运行后台任务与持久化工作流的开源运行时，状态存于自有数据库",
+   "review": "Acta 是一个 Apache-2.0 许可的 .NET 库，在应用进程内以普通 C# 方法运行后台任务和工作流，任务、步骤、等待与调度的状态以数据行形式存储在 PostgreSQL、SQL Server 或 SQLite 中，无需独立服务或消息中间件。开发者通过 [Job] 特性标注方法，源生成器在构建时生成清单；步骤结果持久化使工作进程被终止后可从中断处恢复。要求 .NET 10/11 SDK。",
+   "highlights": [
+    "以普通 C# 方法编写任务与工作流，支持 RunStepAsync、WaitSignalAsync、SleepAsync、MapAsync、CallChildAsync 等步骤原语",
+    "任务与工作流状态以表和视图（acta_jobs_view、acta_events_view）存于 PostgreSQL、SQL Server 或 SQLite，可用 SQL 查询",
+    "支持幂等键、重试上限与退避、并发与速率限制、lane 顺序执行、定时调度与时区设置、锁机制及 outbox 表"
+   ],
+   "use_cases": [
+    "在 .NET 应用中运行需要崩溃后恢复的后台任务和多步骤工作流",
+    "复用已有的 PostgreSQL、SQL Server 或 SQLite 数据库承载任务队列与调度",
+    "需要用 SQL 直接查询任务执行历史、或通过事务性 outbox 与业务数据一致地发起任务的场景"
+   ]
+  },
+  "sha": "f18836bacd29",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

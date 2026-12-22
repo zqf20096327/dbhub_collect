@@ -3922,5 +3922,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "75a2f9d67b42": {
+  "identity": {
+   "one_liner": "自托管的离线优先本地索引器，将多个在线索引源汇入本地 PostgreSQL 并离线匹配元数据。",
+   "review": "AIOSources 用 Go 编写、以 Docker Compose 部署，把 Torznab、UNIT3D、JSON API、HTML 等来源的目录定期全量/增量导入本地 PostgreSQL，并与 TMDB、IGDB、MusicBrainz、Open Library 等离线元数据镜像在本地匹配，仅存储索引记录与元数据引用，不存媒体文件。内置 Web UI 支持多家 debrid 服务与 Stremio 等应用连接器，默认不带任何已配置来源，供有授权访问内容的自托管用户使用。",
+   "highlights": [
+    "支持定时全量与增量导入 Torznab、UNIT3D、JSON API、HTML 页面及远程 AIOSources 共享目录",
+    "本地维护电影/剧集（TMDB）、游戏（IGDB）、软件（NVD CPE、WinGet、Homebrew Cask）、音乐（MusicBrainz）、图书（Open Library）元数据镜像，搜索不请求上游",
+    "提供 AllDebrid、Real-Debrid、TorBox 等 debrid 连接、流式多文件 zip 下载与可选 VirusTotal 扫描，并为 Stremio、Nuvio、AIOStreams、Torznab 客户端暴露可撤销连接"
+   ],
+   "use_cases": [
+    "自托管聚合多个已授权索引源，实现上游离线后仍可用的本地检索",
+    "为 Stremio、Torznab 客户端等应用提供统一的本地索引接入点",
+    "在多个 AIOSources 实例间同步只读目录，向可信账户或访客提供受限访问"
+   ]
+  },
+  "sha": "75a2f9d67b42",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab1b1e9bafc1": {
+  "identity": {
+   "one_liner": "Rust 编写的 AI 代理控制平面，在受治理的一次性沙箱中运行代理任务",
+   "review": "fluidbox 是一个位于外部事件与 AI 代理之间的控制平面，使用 Rust 编写。用户注册一次带版本的代理后，可通过 PR、cron、API、webhook 或手动方式触发运行；每次运行冻结配置、在新建 Docker 容器或 Kubernetes Pod 中隔离执行，工具调用经服务端策略网关，结果以不可变 RunSpec、追加式审计账本和 diff 形式留存。上游凭证保留在控制平面侧，沙箱仅获得按次会话令牌。项目处于 pre-1.0 阶段，可能存在破坏性变更。",
+   "highlights": [
+    "提供每次运行独立的沙箱（Docker 容器或 Kubernetes Pod），原始仓库不做修改，变更以 diff 返回",
+    "支持服务端策略网关、预算上限、人工审批暂停，以及追加式、脱敏的审计账本与 SSE 时间线",
+    "在统一 runner 契约下运行 Claude Agent SDK、Codex、fx、Pi 等五种运行时，并支持 cron、GitHub App 事件、API 令牌等触发方式"
+   ],
+   "use_cases": [
+    "让编码代理在 PR、定时任务或 webhook 触发下对仓库进行修改，并以 diff 和测试验证结果交付",
+    "需要记录代理运行来源、权限、决策与成本的审计场景",
+    "通过 Helm chart 在 Kubernetes 集群部署多用户托管形态的组织化代理运行平台"
+   ]
+  },
+  "sha": "ab1b1e9bafc1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

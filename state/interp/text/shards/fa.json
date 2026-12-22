@@ -3748,5 +3748,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6916a17cbf14": {
+  "identity": {
+   "one_liner": "基于 Roslyn Source Generator 的 .NET 编译期数据访问器代码生成器",
+   "review": "Smart.Data.Accessor 是面向 .NET 的编译期数据访问层生成工具。开发者在标记 [DataAccessor] 的 partial 类中声明 partial 方法，并配套 2-way SQL 文件或内联 SQL，Source Generator 在构建时生成包含连接管理、参数绑定与行映射的 ADO.NET 实现。该工具不使用反射和 IL emit，生成的代码为静态代码，兼容 NativeAOT；误用（缺少 SQL 文件、返回类型无效等）在编译期报 SDA 诊断。",
+   "highlights": [
+    "在构建时生成完整 ADO.NET 实现，运行时无反射、无 IL emit，生成代码为完全静态，兼容 NativeAOT",
+    "支持 2-way SQL：SQL 文件本身可直接运行，指令位于注释中，含参数绑定、动态条件块、IN 列表展开、原始替换与查询提示等指令",
+    "提供编译期诊断（SDA），缺少 SQL 文件、无效返回类型、无法映射的实体等问题在构建时报错"
+   ],
+   "use_cases": [
+    "在 .NET 项目中以声明式 partial 方法加 SQL 文件的方式构建数据访问层（DAO）",
+    "需要 NativeAOT 或避免运行时代理的场景",
+    "需要动态 SQL（条件块、IN 列表、排序列替换、查询提示）且希望 SQL 文件可在数据库工具中直接执行的团队"
+   ]
+  },
+  "sha": "6916a17cbf14",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "29dd415b6ddb": {
+  "identity": {
+   "one_liner": "多适配器 Node.js/TypeScript 数据库模块，用统一接口连接 11 种存储后端",
+   "review": "mzrdb 是一个零构建的数据库库，为 Node.js（>=18）和 TypeScript 提供统一键值接口，后端包括单文件 JSON、按表拆分的多文件 JSON、基于 node:sqlite 的 SQLite、BSON、YAML、内存、Redis、PostgreSQL、MySQL、Firebase 和 MongoDB，并支持通过 BaseAdapter 自定义适配器。面向机器人与应用开发者，本地适配器同步运行，云适配器使用 await；驱动依赖（mongoose、pg 等）按需安装。提供 migrate() 与 move() 等迁移方法，可在不改动 db.get/db.set 调用的情况下切换适配器。",
+   "highlights": [
+    "内置 11 种适配器并支持通过 BaseAdapter/registerAdapter 编写自定义适配器，核心方法在本地与远程适配器间共享同一签名",
+    "提供 TTL 自动过期、AES-256-GCM 加密、事务（SQL 适配器为原生 BEGIN/COMMIT/ROLLBACK）、查询操作符（$gt、$in 等）及事件监听",
+    "包含 CLI（npx mzrdb）、本地浏览器 UI（mzrdb studio）和供 AI 工具连接的 MCP 服务器（npx mzrdb mcp）"
+   ],
+   "use_cases": [
+    "单文件 JSON 体积增长后的拆分场景：切换到 multifile-jsondb 并调用 db.migrate()，顶层对象自动变为独立原子 JSON 表文件",
+    "Discord 机器人等应用的本地持久化存储（jsondb、multifile-jsondb、sqlitedb）",
+    "从本地 JSON 迁移到 MongoDB/PostgreSQL 等远程后端而无需重写查询代码"
+   ]
+  },
+  "sha": "29dd415b6ddb",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d14067a34ee4": {
+  "identity": {
+   "one_liner": "本地优先的单文件媒体库，整合游戏、视频与图片/CBZ/PDF管理。",
+   "review": "TGL 是一个运行于 Windows 的便携式本地媒体管理工具，基于 Flask 与 SQLite，通过浏览器访问 http://127.0.0.1:8081。它提供游戏资料墙（DLsite/Steam/VNDB 元数据抓取与人工确认绑定）、视频刮削与 mpv 播放控制、图片/漫画/PDF 阅读与虚拟合集管理。数据与缓存存于 exe 同目录，原媒体文件保持只读，删除默认走回收站与软删。",
+   "highlights": [
+    "游戏库按目录名解析番号/日期/社团/体积，支持 DLsite、Steam、VNDB 并行搜索候选并逐条人工确认绑定",
+    "视频库支持 TMDB/TVmaze/AniList/JavDB 等来源刮削、批量预览、FFprobe 深度筛选与 mpv IPC 播放控制",
+    "图片库支持单图/GIF、文件夹漫画、CBZ 按页读取与 PDF.js 阅读，进度、标签与合集存 SQLite 并随备份恢复"
+   ],
+   "use_cases": [
+    "在本地磁盘集中管理多平台游戏并记录游玩状态与元数据",
+    "对本地视频目录进行刮削、分区筛选、书签与 mpv 播放",
+    "浏览与管理图片文件夹、CBZ 漫画和 PDF 文档并维护阅读进度与虚拟合集"
+   ]
+  },
+  "sha": "d14067a34ee4",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "952ca04d2a07": {
+  "identity": {
+   "one_liner": "İyi 语言编写的内存数据库，通过 RESP2 提供 Redis 协议接口",
+   "review": "Kovan 是用 İyi 语言实现的内存键值数据存储，监听 6379 端口并可使用 RESP2 模式的 Redis 客户端连接。支持字符串、哈希、列表、集合、有序集合、过期、事务和 Pub/Sub。可通过 make release 本地构建或 Docker Compose 运行。使用自有存储与复制格式，不含 RDB、AOF、Cluster、ACL 与 RESP3，快照和日志操作可能暂停请求。",
+   "highlights": [
+    "支持 RESP2 协议及字符串、哈希、列表、集合、有序集合、过期、事务、Pub/Sub",
+    "提供本地构建与 Docker Compose 两种运行方式，支持持久化与复制",
+    "README 附带与 Redis 7.4.7 的基准测试数据及可复现的测试方法"
+   ],
+   "use_cases": [
+    "需要兼容 Redis 客户端（RESP2 模式）的单机内存数据存储场景",
+    "希望以 İyi 语言实现作为参考的数据库开发者",
+    "对持久化与复制格式有自定义需求的键值存储部署"
+   ]
+  },
+  "sha": "952ca04d2a07",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45e4763b745e": {
+  "identity": {
+   "one_liner": "Java Swing + Java2D 实现的单机卡牌冒险游戏，含爬塔、远征与训练场",
+   "review": "EmberDuel（余烬之境）是一款基于 Java Swing 和 Java2D 的 Windows 单机卡牌游戏，提供经典爬塔、卡牌远征和自由构筑训练场三种玩法。首次启动使用 SQLite 本地模式，也可接入 MySQL，两者共用数据接口；支持账号注册与远征存档。适合希望离线游玩卡牌冒险、或阅读其战斗结算与数据访问实现的用户。需 JDK 17+，通过 build.ps1 构建后运行。",
+   "highlights": [
+    "包含经典爬塔、60 种卡牌的卡牌远征和提供 12 套流派预设的训练场三种玩法",
+    "支持 SQLite 本地模式与 MySQL，共用数据访问接口，可保存远征存档",
+    "音效由混音逻辑合成生成，可用于游戏声音和演示视频录制"
+   ],
+   "use_cases": [
+    "在 Windows x64 环境离线游玩单机卡牌冒险游戏",
+    "在训练场自由搭配 5～20 张牌测试伤害或挑战预设对手",
+    "阅读源码了解 Swing 窗口、战斗结算与数据库访问的实现方式"
+   ]
+  },
+  "sha": "45e4763b745e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

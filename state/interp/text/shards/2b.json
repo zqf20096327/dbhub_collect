@@ -3937,5 +3937,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ff5f88f80d8c": {
+  "identity": {
+   "one_liner": "开源电话总机，由AI代理接听来电并在通话中执行工具",
+   "review": "DeskVoice 是部署在用户自有 VPS 上的开源（MIT 许可）电话总机系统。AI 代理接听 SIP 来电，可在通话中调用工具、请求人工批准、转接并在通话结束后继续执行任务。通过一条命令安装，之后经 Web 面板配置 SIP 中继、号码与 AI 密钥，无需编辑环境变量或使用 SSH。需要 Ubuntu 22.04+ 或兼容发行版的 Docker VPS、SIP 中继号码及 Gemini 或 OpenAI 语音密钥；仓库另含无需密钥的模拟语音引擎用于本地演示。",
+   "highlights": [
+    "代理接听来电，通话中执行工具、请求人工批准并转接，通话结束后继续运行任务",
+    "支持 OpenAI Realtime 与 Gemini Live 语音引擎，SIP 中继支持按注册或 IP 认证",
+    "提供模拟语音引擎演示（pnpm demo）与完整通话时间线记录（含每轮延迟与成本），数据存于本地数据库"
+   ],
+   "use_cases": [
+    "用自有 VPS 搭建自托管的 AI 电话总机处理来电",
+    "在真实接入运营商前，通过模拟引擎在本地演练完整通话流程",
+    "构建需要通话记录、号码备注与人工审批流程的电话客服场景"
+   ]
+  },
+  "sha": "ff5f88f80d8c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a5acba9f0fd": {
+  "identity": {
+   "one_liner": "基于 PySide6 与 SQLite 的本地桌面 HR 管理应用，含考勤晋升规则与审计日志。",
+   "review": "MyHR 是一个运行于 Windows 的桌面人事管理应用，使用 Python 3.12、PySide6 与 SQLAlchemy 写入本地 SQLite 数据库，管理员工档案、组织层级、晋升、奖惩、年度调薪与审计记录，支持 CSV/XLSX 导入导出及英匈阿三语界面。master 分支为 Project Lab 检查点，web、research 等分支另有网页版与异常检测研究代码。数据库为未加密文件且含演示口令，仅限合成数据。",
+   "highlights": [
+    "支持员工档案、组织层级、晋升资格计算、奖惩与年度调薪审批流程",
+    "记录含操作者身份快照、前后值的审计日志，并支持 CSV 导出与数据库备份",
+    "界面提供英语、匈牙利语、阿拉伯语三种语言，阿拉伯语切换为从右到左布局"
+   ],
+   "use_cases": [
+    "需要本地离线维护员工记录、晋升与调薪历史的人事工作流程",
+    "需要按奖惩调整晋升剩余时长并保留审计追溯的组织",
+    "需要演示或教学用的 HR 系统源码检查点（配合演示数据脚本）"
+   ]
+  },
+  "sha": "1a5acba9f0fd",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5f5b85319719": {
+  "identity": {
+   "one_liner": "本地优先的 AI 学习材料生成与阅读工作台，任务链式生成教程与练习",
+   "review": "AI Edu 2.0 是由 Next.js 前端与 FastAPI 后端组成的本地优先单用户应用，用于将自然语言学习需求转化为教程、练习、试卷等学习材料，并提供阅读、问答、题答正确性检查与定向修复。质量检查固定为 correctness_only 范围，任务支持暂停恢复与调用费用记录。数据默认仅本机访问，依赖 SQLite 存储，适合自托管使用的个人学习者。",
+   "highlights": [
+    "支持通过自然语言描述生成教程、练习、试卷等六类产出，题答按同项配对保存",
+    "质检固定运行 correctness_only.v1，发现错误时生成 RepairDirective 并定向修复复检",
+    "任务具备暂停恢复、幂等键、unknown 隔离与模型调用费用记录，导出绑定固定版本 hash"
+   ],
+   "use_cases": [
+    "个人自托管环境下的教程、练习与试卷生成及离线阅读",
+    "基于本地资料和外部文档的阅读指引与问答学习",
+    "需要任务可恢复、过程与费用可审计的学习材料生产流程"
+   ]
+  },
+  "sha": "5f5b85319719",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "25d361b44b6c": {
+  "identity": {
+   "one_liner": "AI 代理共享长期记忆：MCP 服务器 + 混合检索 + Web 控制台",
+   "review": "Hipocampo 为 Claude Code、Codex、Antigravity 等 AI 代理提供可自托管的共享长期记忆，通过 MCP 读写同一 PostgreSQL（pgvector）库，同时按语义与文本混合检索，向量由本地 BGE-M3 模型计算，并含 Web 控制台、Claude Code hooks 和夜间自动整理器。安装需 Docker Compose、Node.js 22+ 和约 10 GB 磁盘。可选配置 Anthropic 密钥后，检索与整理会调用 Claude Haiku，且相关记忆文本会经其 API 传输。",
+   "highlights": [
+    "通过 MCP 服务器与 API 实现多代理跨会话共享记忆，存储于 PostgreSQL + pgvector",
+    "向量在本地用 BGE-M3 模型计算；无密钥时用 bge-reranker-v2-m3 本地重排序",
+    "提供 Web 控制台（记忆、健康、备份、安装页）与手动导出/单事务还原备份"
+   ],
+   "use_cases": [
+    "让同一台或服务器上的多个 AI 代理跨会话延续工作上下文",
+    "本地或私有服务器部署、数据保留在自己环境中的记忆存储",
+    "多语言（英语/葡语/西班牙语）记忆的写入、检索与维护"
+   ]
+  },
+  "sha": "25d361b44b6c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ffd91ade0b29": {
+  "identity": {
+   "one_liner": "巴基斯坦城市货运预订 PWA：服务端计价、固定车费与实时追踪",
+   "review": "TransGoods 是一个面向巴基斯坦费萨拉巴德等城市的货运预订 Web 应用（PWA），支持英语和乌尔都语。客户按地点与车型下单，服务端按基础价、里程、搬运工和夜间费率计算固定价格；司机端按车型接单并逐步推进行程；运营方负责核实司机证件、暂停账号和查看报表。技术栈为 Node.js 22 内置模块加 SQLite，无第三方依赖，通过 Docker Compose 与 Caddy 部署，附带 27 个自动化测试。限制包括仅支持现金支付、里程为直线距离乘以绕路系数、司机证件人工核验。",
+   "highlights": [
+    "支持客户/司机/运营方三种角色，涵盖下单、接单、司机证件核验与行程状态流转",
+    "服务端计算固定车费（含夜间加价与搬运工费用），接单通过单条 SQL UPDATE 防止多司机竞争同一订单",
+    "使用 Node.js 内置模块与 node:sqlite，支持 Docker Compose 部署、Web Push 通知、每 24 小时数据库备份及双语界面"
+   ],
+   "use_cases": [
+    "搬家、搬店或市内送货的用户按车型预订带固定车费与实时追踪的货运服务",
+    "小型车队/货运中介搭建自有订车平台，含司机核验、运营后台与报表",
+    "开发者参考服务端计价、单司机接单竞争处理与零依赖 Node.js + SQLite 架构的示例项目"
+   ]
+  },
+  "sha": "ffd91ade0b29",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

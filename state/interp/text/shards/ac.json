@@ -4031,5 +4031,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "da6f8a065728": {
+  "identity": {
+   "one_liner": "e-SUS APS PEC 6.0.2 PostgreSQL 数据库结构地图与初级保健 SQL 查询目录",
+   "review": "该项目整理巴西 SUS 初级保健电子病历 e-SUS APS PEC 6.0.2 的 PostgreSQL 数据库结构，包含 1214 张表的列描述与外键关系，以及 39 个分析查询，覆盖联邦拨款指标、主动搜寻、免疫和登记等场景。面向公共卫生 IT 人员和集成 PEC 的开发者。仅基于库结构生成，未使用患者数据，查询经 EXPLAIN 与 PGlite 合成数据验证，不替代 SIAPS 官方核算。旧版本 PEC 需使用历史 release。",
+   "highlights": [
+    "提供 PEC 6.0.2 全部 1214 张表的结构文档，含 11057 个列描述、1721 个外键及 materialized view 目录，支持 PostgreSQL 9.6 至 16",
+    "包含 41 个 SQL 文件，按联邦拨款指标、主动搜寻、免疫、登记与 territory、DW 建模五类组织，每个文件带元数据头并标注局限性",
+    "附 3D 力导向图（viewer.html，离线可开）展示查询、表、关联与指标，并提供 extract_schema、build_graph、validate_sql、diff_schema 等 Python 脚本"
+   ],
+   "use_cases": [
+    "理解 e-SUS PEC 数据库表结构与表间关系，为报表、BI 或指标监控提取数据",
+    "直接使用目录中的查询计算 APS 联邦拨款指标（如 C1/C3/C4/C5/B3/M1）、生成主动搜寻名单或随访免疫接种情况",
+    "用 diff_schema.py 比对不同 PEC 版本的 schema.json，跟踪库结构变更"
+   ]
+  },
+  "sha": "da6f8a065728",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c4cab6add55": {
+  "identity": {
+   "one_liner": "零依赖确定性内核，用内核铸造的验证凭据管理多智能体编码流程",
+   "review": "Self-Loop 是一个基于 Node.js 内置 node:sqlite 与 Git 底层命令的多智能体编码协调内核，面向使用 Claude Code、Codex 等编码智能体的开发团队。其核心机制是只有内核能在干净的隔离检出中铸造 Receipt，智能体自报的\"测试通过\"无法推进提交。运行要求 Node.js >= 22.14.0 与 Git，通过 CLI 提供 promote、push、intent 等子命令。文档中的性能数字来自仓库自带的脚本化 25 工单重放，属示例数据。",
+   "highlights": [
+    "零 npm 运行时依赖，内核约 15,000 行代码，基于 node:sqlite（WAL 模式）与 Git 的 read-tree、merge-tree、alternates",
+    "内核在临时索引与干净检出中执行探测并缓存内容寻址的 Receipt，结果在相同输入闭包下复用，结果翻转的探测被自动隔离为 flaky",
+    "失败矩阵将共享失败签名且依赖锥重叠的工单聚合为根因集群，仅派发一个构建者，补丁被采纳后自动关闭同源工单"
+   ],
+   "use_cases": [
+    "多个编码智能体并行处理缺陷报告，需要去重根因并避免重复修复",
+    "需要对智能体产出的提交做独立于智能体自报的验证与晋升发布",
+    "需要在执行高影响变更前通过意图协商与 Owner 签封流程留下可审计的决策记录"
+   ]
+  },
+  "sha": "1c4cab6add55",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7bdbd6d225c3": {
+  "identity": {
+   "one_liner": "面向CPA的本地记账与底稿应用，含72个MCP工具供AI调用",
+   "review": "LocalCPA是一款免费的Windows/Mac桌面应用，用于代账与底稿工作：读取银行/信用卡对账单，生成$0.00试算核对、Schedule C/1120/1120-S/1065/Schedule E导表、1099-NEC清单及Excel+zip底稿包。可独立100%离线运行，也可通过内置MCP服务器（47核心+26 SMB工具）连接Claude等AI。提供Apex Plumbing演示数据；注意未签名安装包首次启动需手动放行。",
+   "highlights": [
+    "提供47个核心加26个SMB共73个基于Decimal/整数分的精确计算工具，可作为MCP服务器供Claude Desktop、Claude Code等AI代理调用",
+    "支持完全离线运行，客户端数据保存在本地私有文件夹，无云端上传或遥测；GL写入默认仅限草稿，需显式启用--allow-direct-post",
+    "不包含实时银行_feed、应收/应付、工资申报或IRS电子申报，产出导表供Drake、Lacerte、ProConnect等报税软件录入"
+   ],
+   "use_cases": [
+    "代账会计的现金制补账、月度做账与前任账目差异审计",
+    "需要在IRC § 7216合规约束下处理客户报税数据的会计师事务所",
+    "通过MCP让AI代理在演示数据或政策允许的真实账套上执行核对与底稿生成"
+   ]
+  },
+  "sha": "7bdbd6d225c3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

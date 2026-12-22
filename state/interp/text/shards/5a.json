@@ -3465,5 +3465,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "dd5356a4ce0e": {
+  "identity": {
+   "one_liner": "Rust 数据搬移引擎，一行 Python API 在限定内存下搬表、CDC 与跨库 SQL。",
+   "review": "apitap 是一个以安全 Rust 编写、经 PyO3 暴露为一行 Python API 的数据搬移引擎，支持 Postgres、MySQL、ClickHouse、BigQuery 与 Apache Iceberg 之间的整表同步、日志级 CDC 和跨库 SQL 查询。其按容器 cgroup 限制规划内存与工作线程数，无需常驻守护进程，状态水位记录在目标端；可通过 pip 安装或以 Docker 容器运行。",
+   "highlights": [
+    "使用原生二进制传输格式（Postgres COPY、MySQL 二进制协议、RowBinary、binlog/WAL、ZSTD Parquet），核心代码为 #![forbid(unsafe_code)] 的安全 Rust",
+    "支持 log_based CDC：首次调用基于一致性快照引导，后续调用只搬运增量，水位记录在目标端以避免重试时重复或丢行",
+    "提供 apitap.sql() 跨库查询与 Arrow C Stream 读取接口，可将大表流式写入 Polars、DuckDB 或 Parquet，运行期间释放 Python GIL"
+   ],
+   "use_cases": [
+    "将 Postgres/MySQL 整表批量同步或增量复制到 ClickHouse、BigQuery、Iceberg 等目标库",
+    "通过 WAL/binlog 持续 CDC 同步多张表，可由 cron、Airflow、Dagster 或 Kubernetes 调度",
+    "无需中间落地直接对 Postgres、MySQL、ClickHouse、S3 Tables/Iceberg 执行 JOIN 查询，或将大表流式读取进 Polars/DuckDB"
+   ]
+  },
+  "sha": "dd5356a4ce0e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98eabe399bc3": {
+  "identity": {
+   "one_liner": "零运行时依赖的 Headless CMS，可运行于 Cloudflare Workers 与 Node.js 22+",
+   "review": "Vyplo 是一个用纯 Vanilla JavaScript 编写的内容管理系统，package.json 中无运行时依赖，同一代码库可部署在 Cloudflare Workers（D1/R2/Workers AI）或 Node.js 22.13+/Docker（node:sqlite）。面向需要在边缘或自有服务器上搭建内容站点的开发者，提供 Headless REST API、内置 MCP Server（14 个工具）、12 个 AI provider 接入及 10 个可开关的 SEO/GEO 模块。注意其许可证为 Fair Source，核心代码两年后才转为 MIT。",
+   "highlights": [
+    "零运行时 npm 依赖，支持 Cloudflare Workers 与 Node.js 22.13+ 双运行时及 fullstack/static_host/headless 三种站点模式",
+    "内置 Remote MCP Server（/mcp，14 个工具与 4 个提示词）、Headless REST API v1、OpenAPI 3.1 与 /embed.js 嵌入脚本",
+    "包含 10 个可切换的 SEO/GEO 模块（llms.txt、IndexNow、JSON-LD、重定向、站点地图等）与 8 语言 RTL 管理后台"
+   ],
+   "use_cases": [
+    "在 Cloudflare Workers 或自有 VPS/Docker 上自托管内容站点后台",
+    "为静态 HTML、Next.js、Astro、WordPress 等 11 类已有前端接入内容 API",
+    "通过 MCP Server 或 REST API 让 AI 编码代理读写文章、页面与媒体内容"
+   ]
+  },
+  "sha": "98eabe399bc3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e41ee5e1c61": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 Critter Stack 文档数据库与事件存储，复用 Marten API",
+   "review": "Fisher 是 JasperFx Critter Stack 中面向 SQLite 的事件存储与文档数据库，提供与 Marten 相同的 API，数据库为进程内的一个文件，无需安装服务器。已到 1.0，API 稳定；通过 `AddFisher` 进行 DI 注册，通过 `dotnet add package Fisher` 安装。适合需要嵌入式存储的 .NET 开发者。注意每个数据库文件仅支持一个写入者，且缺少编译查询等 Marten 功能。",
+   "highlights": [
+    "提供事件溯源与文档存储，支持 LINQ 查询（含连接、分组、分页）、补丁、批量插入、用户声明索引与软删除",
+    "支持五种投影形态与三种生命周期（含复合投影）、异步投影守护进程、订阅、事件重写及两种多租户方式",
+    "附 Fisher.AspNetCore、Fisher.EntityFrameworkCore 等配套包，通过 JasperFx.Events.ComplianceTests 全部 89 套件 1151 项测试"
+   ],
+   "use_cases": [
+    "希望以进程内 SQLite 文件承载事件溯源与文档数据的 .NET 应用",
+    "与 Marten 共享 API 编写、可在不同存储间编译运行的代码",
+    "需要每租户一个数据库文件的 database-per-tenant 多租户部署"
+   ]
+  },
+  "sha": "1e41ee5e1c61",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e33e19579045": {
+  "identity": {
+   "one_liner": "自托管小型群组文字/语音/视频聊天服务器，Go 单二进制加 SQLite。",
+   "review": "irvc（Internet Relay Voice Chat）是一个自托管的文字、语音、视频聊天服务器，面向小规模用户群，定位介于 IRC 和 Discord 之间。后端为单个 Go 二进制加一个 SQLite 文件，前端为 React/TypeScript，语音与视频通过 LiveKit（开源 WebRTC 服务器）实现，irvc 仅负责签发令牌。部署需 Go 1.27+ 与 Node 构建，公网使用需域名和 TLS；无联邦功能，视频通话仅支持 1 对 1。",
+   "highlights": [
+    "支持频道、私信、群聊、线程、全文搜索、提及、文件/媒体上传、自定义表情等文字聊天功能",
+    "语音频道支持静音、降噪、按人调音量，1 对 1 通话含视频与屏幕共享（含音频）",
+    "账户采用一次性邀请链接制（14 天过期），支持恢复码，LiveKit 相关配置可选启用"
+   ],
+   "use_cases": [
+    "朋友小圈子或小团队的私有聊天服务器部署",
+    "拥有自有 Linux 主机并希望数据（SQLite 文件与 media 目录）留在本地可控环境的场景",
+    "需要文字频道加 WebRTC 语音/屏幕共享的局域网或自建域名服务"
+   ]
+  },
+  "sha": "e33e19579045",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

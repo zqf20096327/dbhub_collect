@@ -4141,5 +4141,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7510530f7780": {
+  "identity": {
+   "one_liner": "基于 Axum 与 SeaORM 的 Rust REST API 可复用模板",
+   "review": "RUSTfulapi 是一个用 Rust 编写的 REST API 模板项目，面向需要在 Rust 中搭建带用户体系的 Web 服务的开发者。它提供注册、邮箱激活、登录、双因素认证、密码重置等账户流程，采用 RS256 JWT 与 Redis 会话，数据层使用 SeaORM 访问 PostgreSQL 并带版本化迁移，另含后台邮件 worker、Utoipa 生成的 Swagger 文档、TOML 分层配置与 Docker Compose 开发栈。README 提示运行前需替换默认凭据与 RSA 密钥，且 init_db.sh 会重建数据库 schema。",
+   "highlights": [
+    "提供基于 Argon2 密码哈希、RS256 access/refresh JWT 与 Redis 会话的认证机制，支持改密后撤销会话及邮箱验证码双因素登录",
+    "包含 SeaORM 实体、仓库与版本化迁移，以及由 Utoipa 从处理器和 DTO 生成的 OpenAPI/Swagger UI 文档",
+    "提供分层 TOML 配置（base + profile + 环境变量覆盖）、tracing/Bunyan JSON 日志、可选 Sentry 集成，以及含单元与端到端 API 测试的测试套件"
+   ],
+   "use_cases": [
+    "作为起点搭建需要用户注册、登录、密码重置等完整账户流程的 Rust REST 服务",
+    "本地开发与测试环境：通过 ./run 脚本或 docker/dev Compose 栈启动 PostgreSQL、Redis、MailHog、MockServer 等依赖服务",
+    "生产部署参考：项目提供 prod 配置 profile、Dockerfile、GitHub Actions CI 工作流与 health_check/state 端点"
+   ]
+  },
+  "sha": "7510530f7780",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "74cc07b51a90": {
+  "identity": {
+   "one_liner": "受 Django 启发的 Go 语言 ORM 框架，支持泛型查询、自动迁移与并发读写。",
+   "review": "KORM 是一个 Go 语言的 ORM 框架，提供基于泛型的结构体查询构建器和 map 构建器，AutoMigrate 可从结构体生成表结构，Schema Diff 支持不执行 DDL 的干跑检查。通过 WithDashboard 集成管理后台、WebSocket PubSub 总线和交互式 Shell，连接接口兼容 database/sql。支持 SQLite、MySQL、MariaDB、Postgres、CockroachDB，驱动独立安装，所有驱动读写为并发安全。",
+   "highlights": [
+    "支持结构体与 map 两种查询构建器，兼容官方 database/sql，可嵌套/内嵌结构体通过 join 映射",
+    "提供 AutoMigrate 与 Schema Diff 干跑迁移，内置 Hooks（OnInsert/OnSet/OnDelete/OnDrop）、外键、索引、多对多及 GENERATED ALWAYS 标签",
+    "集成管理后台、认证中间件、交互式 Shell、MCP Server、pprof 与 Prometheus 指标、反向代理与负载均衡，实例间可用 WebSocket PubSub 总线通信"
+   ],
+   "use_cases": [
+    "需要从 Go 结构体自动建表并做迁移差异检查的应用",
+    "需要管理后台、命令行 CRUD Shell 或认证中间件的 Go 服务",
+    "多个 KORM 实例间需要通过 PubSub 总线实时同步数据的分布式部署"
+   ]
+  },
+  "sha": "74cc07b51a90",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "073f35b46b3c": {
+  "identity": {
+   "one_liner": "本地解析、分类、检索 AI 编码代理交互记录并可视化展示的工具",
+   "review": "LocalAgentViewer 读取 Claude Code、Codex、Claude Desktop、ChatGPT 等产生的本地 JSONL/JSON 日志，解析后写入单个 SQLite 数据库，支持 FTS5 关键词搜索与 Qdrant 向量搜索，并提供实时仪表盘。核心仅依赖 Python 标准库，需 Python 3.12+；分类、语义检索、MCP 等功能通过可选 extras 安装并需要相应 API 密钥。数据全部保留在本机。",
+   "highlights": [
+    "将多来源代理日志解析进统一 SQLite 库，支持关键词（FTS5）与语义（Qdrant）两种检索方式",
+    "提供仪表盘展示 token、成本、工具调用、文件与活动时间线；核心包零外部依赖",
+    "提供 lav-parse、lav-server、lav-classify、lav-mcp 等命令行工具，支持多机本地解析加中央收集器汇总"
+   ],
+   "use_cases": [
+    "集中检索和回溯散落在 ~/.claude、~/.codex 等目录中的代理会话记录",
+    "按项目、模型统计 token 用量与成本，查看并行工作与子代理活动",
+    "通过 MCP 服务器或 lav CLI 将历史交互查询能力接入其他脚本与工具链"
+   ]
+  },
+  "sha": "073f35b46b3c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

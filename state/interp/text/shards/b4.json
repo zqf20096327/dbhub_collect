@@ -4493,5 +4493,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "23b3d65ff175": {
+  "identity": {
+   "one_liner": "SolidPing：单 Go 二进制的分布式自托管在线状态监控与事件告警系统",
+   "review": "SolidPing 是一个分布式自托管的可用性监控平台，用于检测服务在线状态、管理事件与值班升级。README 记载其提供 49 种检查类型（L207、L241–L283）、多区域 worker 与私有 agent，存储上默认 SQLite、可选 PostgreSQL。安装方式包括 Docker、各发行版软件包、Homebrew 等（L89–L203），并支持从 Uptime Kuma 等工具导入监控项（L213）。",
+   "highlights": [
+    "提供 49 种检查类型，覆盖 HTTP、ICMP、DNS、SSL/TLS 及 PostgreSQL、Kafka、Kubernetes 等协议与服务",
+    "支持多区域 worker 与 NAT 后私有 agent 的分布式探测",
+    "包含事件时间线、值班升级、维护窗口、自定义域名状态页，内置 MCP 服务器与 REST API"
+   ],
+   "use_cases": [
+    "自托管监控网站、API、数据库、消息队列等多种服务的可用性",
+    "从多个区域或内网私有节点探测目标以区分网络位置差异",
+    "需要状态页、事件时间线与值班升级流程的运维团队"
+   ]
+  },
+  "sha": "23b3d65ff175",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb7cc303436b": {
+  "identity": {
+   "one_liner": "基于类定义管理 Laravel 中视图、函数、触发器等 SQL 实体的扩展包。",
+   "review": "这是一个 Laravel 扩展包，用于以 PHP 类的形式定义视图、物化视图、函数、存储过程和触发器，这些实体不被 Laravel 迁移系统原生支持。实体类放在 database/entities/ 目录，迁移运行时可自动同步刷新，依赖关系通过拓扑排序处理创建顺序。安装依赖 Composer，支持 PHP 8.4+ 与 Laravel 12/13。注意不支持迁移回滚，物化视图仅支持 PostgreSQL。",
+   "highlights": [
+    "支持视图、物化视图、函数、存储过程和触发器的类定义，可用属性（如 #[Name]、#[Connection]、#[DependsOn]）或属性覆盖配置",
+    "默认在迁移运行时自动同步实体，并提供 sql-entities:create / sql-entities:refresh 等命令及批量创建/删除操作",
+    "提供创建/删除前的生命周期钩子、基于拓扑排序的依赖管理，以及物化视图的定时刷新调度"
+   ],
+   "use_cases": [
+    "在 Laravel 项目中以版本化代码管理报表视图或业务逻辑函数，替代迁移中分散的原始 SQL",
+    "管理存在相互依赖的视图（如视图引用另一视图），需要自动排序创建",
+    "在 PostgreSQL 中管理物化视图并定时刷新数据"
+   ]
+  },
+  "sha": "fb7cc303436b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2b28aeb7640a": {
+  "identity": {
+   "one_liner": "为 AI 代理与应用提供跨会话记忆存储、检索与溯源的 REST/MCP 服务",
+   "review": "NCZ MNEMOS 是一个记忆服务，供需要在会话间携带上下文的应用与代理使用：通过 REST API 或 MCP 工具存储笔记、检索并溯源答案来源。支持运行时切换六种存储引擎（SQLite、PostgreSQL 等），提供签名审计、带引用的记录编译、定时任务与联邦同步。edge 配置默认关闭认证，需保持在回环地址运行。",
+   "highlights": [
+    "通过 REST API 与 MCP 工具提供记忆存储、检索与答案来源追溯",
+    "支持六种存储引擎，经 DSN 运行时选择，含 PostgreSQL+pgvector 与 SQLite+sqlite-vec",
+    "提供签名审计历史、召回回执、编译引用记录（PINAKES）与备份导入导出（CHARON/STYX）"
+   ],
+   "use_cases": [
+    "为 AI 代理或应用提供跨会话上下文记忆",
+    "需要记录记忆来源并验证检索结果的场景",
+    "自选数据存放位置与可读模型的私有化部署"
+   ]
+  },
+  "sha": "2b28aeb7640a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5475330a71ef": {
+  "identity": {
+   "one_liner": "自托管诊所预约与收款系统，含 Midtrans 定金支付",
+   "review": "NexCal 是一个自托管的诊所预约登记系统：患者通过公开预约页选时段并经 Midtrans Snap 支付定金，收银员记录尾款结清，诊所主在仪表板查看印尼盾收入报表。每次安装服务一个诊所，界面为印尼语，同样工作流的服务团队也可使用。技术栈为 Next.js、TypeScript、Prisma、PostgreSQL，通过 Docker Compose 部署。未配置支付密钥时支付功能禁用但预约照常运行。",
+   "highlights": [
+    "支持 Midtrans Snap 在线支付，可按服务设置定金比例，支付通知经签名校验并在服务端通过 Get Status API 复核订单与金额",
+    "内置自动对账轮询：结账后定期检查订单状态，重启后保留检查计划；未配置支付密钥时预约功能不受影响",
+    "提供患者私人链接自助管理预约、收银员尾款记录、按期间汇总的收入报表与 CSV 导出"
+   ],
+   "use_cases": [
+    "诊所自助部署预约系统，患者在线付定金、到店付尾款",
+    "需要以印尼盾记录收入并按期间查看收款报表的诊所",
+    "具有相同选时段—收定金—结清流程的其他服务团队"
+   ]
+  },
+  "sha": "5475330a71ef",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3211ebcffb6b": {
+  "identity": {
+   "one_liner": "Rust 编写的 PostgreSQL 高可用工具，内嵌 Raft 共识与 TCP 代理",
+   "review": "pg-ha 是一个基于 Rust 的 PostgreSQL 高可用方案，目标是实现与 Patroni 相同的自动故障转移和同步复制，但无需外部 etcd、ZooKeeper、Consul 或 HAProxy。每个节点运行单个 agent 进程，包含 HA 引擎、内嵌 Raft 共识（基于 openraft）、REST API 和支持读写分离的 TCP 代理。README 明确说明它未实现 Patroni 的全部功能，开放缺口列在 TODO 中。Raft RPC 默认强制双向 TLS。适用于 PostgreSQL 16–18。",
+   "highlights": [
+    "单进程单二进制部署，内嵌 openraft 共识实现选主与状态存储，不依赖外部 DCS 组件",
+    "内置 TCP 代理支持 PostgreSQL 后端间的读写分离，并提供主动健康检查",
+    "提供兼容 HAProxy 的健康检查 REST API，支持 Rust 2024 edition，支持 PostgreSQL 16–18"
+   ],
+   "use_cases": [
+    "需要自动故障转移和同步复制的 PostgreSQL 集群部署",
+    "希望避免引入 etcd/ZooKeeper/Consul/HAProxy 等外部组件的环境",
+    "三节点开发或生产集群，通过 make up 和 Docker 快速启动验证"
+   ]
+  },
+  "sha": "3211ebcffb6b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3867,5 +3867,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7f9ad6205cc8": {
+  "identity": {
+   "one_liner": "Rust 编写的 Personal Agent Runtime，负责生命周期、审批、持久化与崩溃恢复。",
+   "review": "octog 用 Rust 实现 Agent 执行的运行时层：管理任务状态机、资源锁、人工审批、SQLite 持久化与崩溃恢复，Agent 能力由 ACP Engine（驱动 Claude Code、Codex CLI 等外部进程）或 ModelProviderEngine 提供，配置仅通过 OCTOG_* 环境变量。面向需要在本地托管 Agent 进程并控制其副作用与恢复流程的开发者。项目尚未发布预编译二进制，需从源码构建（固定 Rust 1.95.0），且默认只绑定 loopback，无认证与 TLS。",
+   "highlights": [
+    "提供 ACP 与 ModelProvider 两类可插拔 Engine，Chat/Task 双通道各支持首选与 fallback，由环境变量选择",
+    "状态、事件与 outbox 在 SQLite 同事务提交；崩溃重启后外部调用记录转 Unknown 并交人工处理，不自动重试",
+    "提供 HTTP API（Task 生命周期、脱敏快照、Watchdog SSE、Inbox）及独立的 octog-supervisor 有界升级与回退流程"
+   ],
+   "use_cases": [
+    "需要统一托管 Claude Code、Codex CLI 等 ACP Agent 进程或直连模型 API，并跟踪其任务生命周期",
+    "要求 Agent 副作用可审计、崩溃后状态可恢复、外部调用不自动重试的本地部署",
+    "需要带锚点与有界探活的版本升级/回退流程，或通过 Inbox 与 SSE 订阅任务事件"
+   ]
+  },
+  "sha": "7f9ad6205cc8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

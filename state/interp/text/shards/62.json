@@ -4350,5 +4350,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "760d28653524": {
+  "identity": {
+   "one_liner": "单二进制 Rust 守护进程，集成 Gemini Web2API 网关、本地 MCP 服务器与管理界面",
+   "review": "该项目编译为单个 Rust 守护进程，包含四个模块：多账号 Gemini Web2API 网关（:8081）、本地 PC MCP 服务器（:8767）、内嵌 Admin SPA（:8768）及 SQLite FTS5 技能搜索。以 Windows 为主平台，也支持 macOS/Linux 源码编译。Web2API 网关通过浏览器会话 Cookie 发送请求，README 提示需自行评估上游服务条款风险。提供 PowerShell/install.sh 脚本安装，支持预编译二进制或源码构建。",
+   "highlights": [
+    "内置 68 个本地 PC 工具，涵盖 14 类（系统、文件、Shell、屏幕、窗口、鼠标、键盘、GUI/UIA 等）",
+    "MCP 插件按需懒加载 stdio 子进程，空闲 120 秒后回收进程树；模式缓存至 mcp_tool_cache.json",
+    "SQLite FTS5 全文索引本地 SKILL.md，自动执行 WAL 上限（2 MB）、VACUUM 与 FTS5 分段优化"
+   ],
+   "use_cases": [
+    "在 Windows 本地运行多账号 Gemini 网关并配合 Claude Code、Cursor 等客户端通过 MCP 调用",
+    "在 Linux 无头服务器/VPS 上以 --no-default-features 编译网关与 MCP 服务",
+    "通过 Admin SPA 管理账号池配额、故障转移状态与技能全文检索"
+   ]
+  },
+  "sha": "760d28653524",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

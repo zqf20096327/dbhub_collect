@@ -3781,5 +3781,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "78191dcf0c68": {
+  "identity": {
+   "one_liner": "Go 编写的分布式内存键值存储与缓存，基于分布式哈希表分片",
+   "review": "Olric 是用 Go 实现的分布式内存键值存储与缓存，面向需要在多台机器间共享易变数据的分布式系统开发者。它实现分布式哈希表，支持内嵌 Go 库和独立 olric-server 服务两种模式，采用 Redis 协议（RESP）因此可复用现有 Redis 客户端，集群成员管理基于 hashicorp/memberlist，无需外部协调服务。README 说明其仅存内存，一致性为 PA/EC 尽力而为，密码认证不含传输层加密。",
+   "highlights": [
+    "提供内嵌 Go 库与语言无关的独立服务两种部署模式，使用 Redis 序列化协议兼容现有 Redis 客户端",
+    "内置分片、数据再平衡、同步/异步复制及基于 quorum 的副本控制，集群发现支持静态列表、Consul、Kubernetes 等方式",
+    "支持 LRU、MaxIdleDuration、TTL 等淘汰策略，提供分布式锁、原子操作、分布式 map 迭代器与 Pub/Sub 消息"
+   ],
+   "use_cases": [
+    "多服务器间共享瞬时、近似、快速变化的数据的分布式缓存",
+    "管理应用集群状态（节点加入/离开、分片迁移等集群事件可推送至 cluster.events 通道）",
+    "需要发布-订阅消息传递的场景（提供 Redis Pub/Sub 的替代实现）"
+   ]
+  },
+  "sha": "78191dcf0c68",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68ebeca07ead": {
+  "identity": {
+   "one_liner": "Encore Cloud SDK 的可运行示例与模板库，在应用代码中声明基础设施",
+   "review": "该仓库为 Encore Cloud SDK 提供 TypeScript、Go、Python、Rust 四种语言的服务模板和整应用模板，示例以应用代码声明 Postgres、Pub/Sub 等基础设施，可通过 Encore CLI 本地运行测试，再部署到自己的 AWS 或 Google Cloud 账号。适合已有后端的开发者按框架（Express、FastAPI、Axum 等）逐步接入，以及新项目用 encore service new 生成服务。部署到云需付费计划及云账单，本地试用则无需云账号。",
+   "highlights": [
+    "提供 TypeScript、Go、Python、Rust 四种语言的可运行服务模板，涵盖框架（Express、NestJS、FastAPI、Django、Axum 等）、第三方集成（Stripe、Slack、Clerk 等）和基础设施演示（Postgres、Pub/Sub、cron、对象存储）三类模板",
+    "示例通过应用代码声明基础设施，可用 Encore CLI 在本地运行 Postgres 与 Pub/Sub 进行测试，无需云账号；部署时由 Encore Platform 在用户自己的 AWS 或 Google Cloud 账号中配置计算、网络与权限，也支持与已有 Terraform 管理的资源并存",
+    "encore service new 命令支持交互式选择器、按模板名或自然语言描述生成服务，自动填充服务名、安装依赖并列出所需密钥"
+   ],
+   "use_cases": [
+    "已有 Express、NestJS、FastAPI、Axum 等框架的后端项目，希望逐个服务接入 Encore Cloud SDK 声明的基础设施而不重写路由",
+    "在本地用合成事件测试 Webhook 处理、后台任务、Pub/Sub 订阅重试等逻辑，再连接真实 API 与数据库",
+    "需要将服务部署到自己的 AWS 账号（ECS/EKS、RDS、SNS/SQS）或 Google Cloud 项目（Cloud Run、Cloud SQL、Pub/Sub）的团队"
+   ]
+  },
+  "sha": "68ebeca07ead",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "036a1137eaed": {
+  "identity": {
+   "one_liner": "基于五坐标记忆架构的 LLM 智能体长期记忆系统，提供 SQLite 与 PostgreSQL 双实现",
+   "review": "LMC-5（Living Memory Coordinate-5）为长期运行的 LLM 智能体提供跨会话记忆。它将记忆组织为五个坐标：事件归属（X）、关联证据（Y）、事实有效性（Z）、第一人称经验（E）与时间衰减/巩固（M），支持两跳关联召回和事实更新保留历史。提供 SQLite（含 FTS5）最小实现与 PostgreSQL/pgvector 参考实现，内置 CLI 命令与 LoCoMo 基线评测脚本。适用于需要多会话连续记忆的智能体应用；仓库注明核心回放测试未覆盖 X、E、M 三个坐标。",
+   "highlights": [
+    "五坐标记忆模型：事件归属、关联证据、事实有效期、经验记录与代谢巩固",
+    "两跳图召回管线，支持按主题与事件边检索未直接命中的记录；同 fact-key 更新后新条目标记 active_fact=true，旧条目保留历史",
+    "提供 SQLite+FTS5 与 PostgreSQL+pgvector 两套实现，附 CLI（lmc5 add/list）与 VPS 7×24 部署形态说明"
+   ],
+   "use_cases": [
+    "需要跨会话延续上下文的 LLM 智能体长期记忆存储",
+    "同一事实键多次变更且需保留历史决策记录的场景",
+    "本地 SQLite 快速验证或 PostgreSQL/pgvector 生产部署的智能体后端"
+   ]
+  },
+  "sha": "036a1137eaed",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47647711fc4b": {
+  "identity": {
+   "one_liner": "个人 dotfiles 与脚本仓库，以 GNU Stow 管理多工具配置",
+   "review": "该仓库存放作者的 Zsh（zinit + powerlevel10k）、Git、Emacs 等个人配置与脚本，按工具分目录由 GNU Stow 管理，不同系统按需启用不同子集。主要面向 Emacs 30+，包含大量包配置、若干问题修正与自定义命令，并附带 Ubuntu、CentOS 9、macOS 的新系统安装脚本。",
+   "highlights": [
+    "配置按工具分目录，由 GNU Stow 管理，不同系统可选用不同子集",
+    "Emacs 30+ 配置集中在 my-setup.el，拆分出 org-autotask 等 Elisp 包，配置 org、magit、lsp-mode、mu4e 等多类包",
+    "包含自定义命令如 kill-buffers-rm-worktree（带多重安全检查的 git worktree 删除脚本）及针对 Ubuntu/CentOS 9/macOS 的系统安装脚本"
+   ],
+   "use_cases": [
+    "在新 Ubuntu、CentOS 9 或 macOS 系统上通过 setup 脚本配置个人开发环境",
+    "需要参考 Emacs 30+ 下 org、lsp-mode、magit 等包的整合配置做法",
+    "参考 GNU Stow 组织多工具 dotfiles 的目录结构"
+   ]
+  },
+  "sha": "47647711fc4b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

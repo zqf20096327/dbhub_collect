@@ -4039,5 +4039,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fe729a672e47": {
+  "identity": {
+   "one_liner": "Go 编写的单二进制自托管网络视频录像机（NVR），无外部依赖",
+   "review": "MiBee NVR 是一个用 Go 编写的自托管 NVR，打包为单个静态二进制文件，内嵌 Svelte SPA 并使用 SQLite 存储，可在 512MB 内存预算的低功耗 ARM 设备上运行。它接入 RTSP/ONVIF/GB28181 等协议的摄像头，提供录像、Web 播放、AI 检测和 Home Assistant 集成，面向需要在本地设备上部署视频监控录像的用户。性能数据为项目自测。",
+   "highlights": [
+    "以单个静态二进制发行（CGO_ENABLED=0），提供安装脚本、Docker、Homebrew 及预构建二进制（AMD64/ARM64/ARMv7）多种安装方式",
+    "支持 RTSP、ONVIF、GB/T 28181、GB35114、SRT/RTMP/WHIP 推流等接入协议，输出支持 HLS、WebRTC (WHEP)、HTTP-FLV 及 RTSP 转发",
+    "采用压缩域分析的自适应录像，静态场景降为低帧率基线、活动时恢复全帧率，README 称静态场景磁盘占用降低 75–98%"
+   ],
+   "use_cases": [
+    "在树莓派等低功耗 ARM 设备或 NAS 上部署本地视频监控录像",
+    "接入 GB28181/GB35181 国标设备或热成像双光谱摄像头的场景",
+    "与 Home Assistant 或 MQTT 集成的家庭自动化监控方案"
+   ]
+  },
+  "sha": "fe729a672e47",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97dfca9cb4d0": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 FUSE 文件系统，为 AI Agent 提供版本控制与审计日志",
+   "review": "Tarbox 用 Rust 编写，通过 FUSE 以 POSIX 接口挂载，数据存储于 PostgreSQL 并享受 ACID 保障。它面向需要可靠存储、版本快照和审计能力的 AI Agent 场景，支持 Docker 式分层与 Git 式文本 diff、内容寻址去重、多租户隔离和 Kubernetes CSI。项目处于 Alpha 阶段，仅完整支持 Linux，通用文件系统 gRPC 接口尚未实现。",
+   "highlights": [
+    "通过 FUSE 挂载为标准 POSIX 文件系统，可直接使用 vim、git 等任意 Unix 工具",
+    "支持 Docker 式分层版本控制与 Git 式文本 diff，可对任意状态做 checkpoint 和恢复；文本文件按行级 COW、二进制按块级 COW 存储",
+    "提供按租户的数据隔离、BLAKE3 内容寻址去重，审计日志在数据库事务内提交并支持哈希链与归档验证"
+   ],
+   "use_cases": [
+    "多个 AI Agent 在共享基础设施上运行且需要隔离工作区的场景",
+    "技术栈中已有 PostgreSQL 的服务端部署或 Kubernetes 云原生环境",
+    "需要对代码、配置、日志等文本文件做细粒度版本控制或集中式审计日志的合规场景"
+   ]
+  },
+  "sha": "97dfca9cb4d0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dbc95c5e6403": {
+  "identity": {
+   "one_liner": "基于 Dash 和 vectorbt 的交易策略 walk-forward 优化回测 Web 应用",
+   "review": "这是一个用于交易策略 walk-forward 优化的 Dash Web 应用，将历史价格数据切分为重叠的样本内/样本外窗口，在样本内寻找最优参数并在样本外检验。内置 SMA/EMA 交叉、MACD、RSI、布林带等 8 种策略，回测由 vectorbt 执行。数据默认来自 Yahoo Finance 并本地缓存，可选 PostgreSQL/TimescaleDB 数据源与 Redis 缓存，支持裸机和 Docker 部署。",
+   "highlights": [
+    "实现 walk-forward 优化流程：滚动切分样本内/样本外窗口，样本内选参、样本外测试",
+    "内置 SMA/EMA 交叉、MACD、RSI、布林带、随机指标、Donchian 突破、变动率共 8 种策略，回测基于 vectorbt",
+    "支持 Yahoo Finance 或 PostgreSQL/TimescaleDB 数据源、文件系统或 Redis 缓存，提供 gunicorn+nginx 的 Docker Compose 部署方案"
+   ],
+   "use_cases": [
+    "对 ETF（spy、qqq、dia、iwm 等）历史价格运行带样本外检验的策略参数优化回测",
+    "通过 uv 本地运行或 Docker Compose 部署自用的回测 Web 服务",
+    "接入自有 PostgreSQL/TimescaleDB 价格数据表进行回测"
+   ]
+  },
+  "sha": "dbc95c5e6403",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cf200a511f2a": {
+  "identity": {
+   "one_liner": "自托管开源工时记录与排班应用，围绕德国劳动法检查与GoBD审计链构建",
+   "review": "Soll 是一个自托管的开源工时记录与排班系统，面向 2–50 人的德国小型企业。它通过浏览器、PWA 或平板终端打卡，依据 ArbZG、MiLoG 等法规进行按条款的工时检查，支持带哈希链的不可篡改月度结算和 DATEV 工资导出。项目尚未发布正式版本，需自行从源码构建；以单容器加 SQLite 运行，支持 Docker Compose 和 Podman 部署。",
+   "highlights": [
+    "提供打卡（浏览器/PWA/平板终端）、排班、项目工时、请假等模块，可分别启用或关闭",
+    "每次写操作写入审计链，月度结算后锁定数据，工时单 PDF 含校验值（GoBD）",
+    "按 ArbZG §3/§4/§5、MiLoG、JArbSchG、MuSchG 等条款输出检查结论，支持 DATEV (LODAS/Lohn und Gehalt) 导出"
+   ],
+   "use_cases": [
+    "需按德国联邦劳动法院 2022 年裁决记录工时开始/结束/时长的小型企业",
+    "有 Minijob、青少年或孕妇雇员，需按对应法规检查工时的场景",
+    "从 Clockodo、Kimai、Personio 等工具迁移工时数据并自托管管理"
+   ]
+  },
+  "sha": "cf200a511f2a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3750,5 +3750,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fe5aa6e35aa0": {
+  "identity": {
+   "one_liner": "Spring Boot 事务性 Outbox 启动器，多通道管道 + PostgreSQL 持久化",
+   "review": "这是一个面向 Java 21 / Spring Boot 3.2+ 或 4.x 应用的事务性 Outbox 模式启动器，将事件写入与业务更新同一事务内持久化到 PostgreSQL，再经内存或 Redis 唤醒队列分发到应用实现的 OutboxSink。支持按通道隔离的多管道、分区表结构、Micrometer 指标与健康检查。不含 HTTP 幂等功能，需与作者的 idempotency-starter 组合使用。",
+   "highlights": [
+    "提供多通道隔离管道：每通道独立表、队列、发布 worker 与 Sink，支持 fluent API 与 @OutboxChannelSink 绑定",
+    "队列支持 memory/Redis/auto 三种模式，auto 依据上下文是否含 StringRedisTemplate 自动选择；提供事件级 Micrometer 指标与名为 outbox 的健康指示器",
+    "每个通道一张按 status 分区的表（ACTIVE < 100 / ARCHIVE ≥ 100），JDBC 持久化模块含规范 DDL 与 schema 创建/校验"
+   ],
+   "use_cases": [
+    "微服务中需在同一事务内发布业务事件到 Kafka、REST 等 sink 的场景",
+    "同一应用在不同部署环境中有/无 Redis 的弹性运行场景（queue.type=auto）",
+    "按业务域隔离事件通道的场景，如 payments 与 webhooks 双通道发布"
+   ]
+  },
+  "sha": "fe5aa6e35aa0",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0b18779016e4": {
+  "identity": {
+   "one_liner": "用 Rust 实现的 Python MySQL/MariaDB 驱动，提供 DB-API 2.0 与 asyncio 接口。",
+   "review": "rustmy 是用 Rust 编写的 MySQL/MariaDB Python 驱动，通过 PyO3 暴露 DB-API 2.0 同步接口和 rustmy.aio 异步接口，附带 SQLAlchemy 方言与 Django 集成（install_as_MySQLdb）。行读取在释放 GIL 下分批处理，UPDATE/DELETE 的 executemany 采用流水线发送（每 256 条一次往返）。仅靠 pip 安装 wheel 即可运行，无需 libmysqlclient 等系统库；支持线程与任务两种连接池及 PreparedCursor 二进制协议预编译语句。",
+   "highlights": [
+    "提供 DB-API 2.0 同步 API 与 rustmy.aio 异步 API（兼容 aiomysql/asyncmy 接口），并内置 mysql+rustmy 与 mariadb+rustmy SQLAlchemy 方言",
+    "支持线程与 asyncio 连接池、PreparedCursor 服务端预编译语句、流式游标（SSCursor/DictCursor 等），UPDATE/DELETE 的 executemany 每 256 条语句一次网络往返",
+    "wheel 内置 rustls TLS 与 Rust 实现的认证方法，安装无需 libmysqlclient、编译器或 pkg-config；提供 3.14t/3.15t 自由线程 wheel"
+   ],
+   "use_cases": [
+    "为使用 mysqlclient/PyMySQL/aiomysql 风格代码的项目替换底层驱动，或通过 URL 直接接入 SQLAlchemy 与 pandas",
+    "在 Django 项目中以 MySQL 后端方式运行（settings.py 顶部调用 install_as_MySQLdb）",
+    "需要大量行读写、流式读取或 asyncio 下访问 MySQL/MariaDB 的数据管道与 ORM 应用"
+   ]
+  },
+  "sha": "0b18779016e4",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

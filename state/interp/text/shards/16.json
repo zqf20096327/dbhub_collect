@@ -4519,5 +4519,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ff72af7a0502": {
+  "identity": {
+   "one_liner": "自托管的开源 AI 代理管理系统，以版本化 JSON 配置运行代理",
+   "review": "EDDI（Enhanced Dialog Driven Interface）是一个部署在自有服务器上的 AI 代理管理服务，用 Java/Quarkus 实现，单 Docker 镜像提供 REST API、管理台与聊天 UI。代理以版本化 JSON 配置定义，支持 19 家模型提供商、RAG、记忆与多代理群组；通过审批门控、HMAC 签名的追加式审计账本和信封加密密钥库实现管控。适合需要在自有基础设施上运行并记录代理行为的企业团队。注意：默认安装无登录且仅监听 127.0.0.1。",
+   "highlights": [
+    "代理为版本化 JSON 配置，可差异比较、ZIP 导出与实例间同步，修改无需重建或重启",
+    "支持 MCP server（141 个工具）/MCP client、A2A、OpenAI 兼容 API 与 Slack 等协议",
+    "内置审批门控（按回合/工具调用/群组阶段）、追加式 HMAC 签名审计账本与 GDPR/CCPA 删除导出"
+   ],
+   "use_cases": [
+    "在自有服务器或 Kubernetes/OpenShift 上部署受管控的代理团队",
+    "通过 Claude、Cursor 等 MCP 客户端创建、测试和修改代理，并经人工审批上线",
+    "通过代理访问助手无法直连的数据库、内部 API 或知识库，凭据保留在密钥库中"
+   ]
+  },
+  "sha": "ff72af7a0502",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f354ca1b273": {
+  "identity": {
+   "one_liner": "单用户自托管 RSS 阅读器，静态 Rust 二进制加 SQLite 与嵌入式 Svelte UI",
+   "review": "NanoRSS 是面向单人使用的自托管 RSS 阅读器，以一个静态 Rust 二进制、一个 SQLite 文件和一个容器运行。README 给出 CI 强制的资源预算（镜像 ≤12 MiB、抓取 120 个订阅源时峰值内存 ≤30 MiB、冷启动 ≤300 ms），所有出站请求经统一的 safehttp 客户端校验 SSRF 与 DNS rebinding，数据目录须位于本地文件系统（SQLite WAL 不支持 NFS/SMB），部署建议前置 TLS 反向代理并将 KEK 文件存于数据目录之外。",
+   "highlights": [
+    "提供 SSRF 安全抓取：每个连接的 IP 检查 SSRF 与 DNS rebinding，重定向逐跳重新校验，附体积与时间限制；支持按订阅源配置 HTTP/HTTPS/SOCKS5/SOCKS5h 代理，代理失效时不回退直连",
+    "支持以 owner/repo 形式订阅 GitHub 的 Releases、Commits 或 Tags，可选只读 token 回填历史并跟踪改名；提供全文提取、简繁中文转换及经 Azure/OpenAI 兼容/Anthropic API 的按需翻译",
+    "提供 /p/<slug> 公共页面（无 JavaScript 只读网页）并输出 RSS/Atom/JSON Feed 与可选 OPML；抓取间隔自适应（5 分钟至 24 小时），遵循 Retry-After/Cache-Control/Expires，持续失败一周的订阅源暂停"
+   ],
+   "use_cases": [
+    "个人在自有服务器上以 Docker Compose 部署单用户 RSS 阅读器，数据存储于本地 SQLite 文件",
+    "需要订阅 GitHub 仓库发布动态（Releases/Commits/Tags）或需按订阅源走不同代理抓取的场景",
+    "需将部分订阅源以只读公开页面及 RSS/Atom/JSON Feed 形式分享给匿名访客的场景"
+   ]
+  },
+  "sha": "1f354ca1b273",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "450e6a5ae6e3": {
+  "identity": {
+   "one_liner": "自托管的团队多 Agent 协作平台，将 AI CLI 接入飞书与企业微信。",
+   "review": "CoreMan 是一个 MIT 协议的自托管平台，用 Docker Compose 部署管理端，通过 Runtime 守护进程（Linux/macOS）连接本机的 Claude Code、Codex、OpenCode、Antigravity CLI，并以机器人为载体接入飞书/企业微信群聊和私聊。它不提供模型额度，需使用用户自己的订阅或 API 账号；飞书支持完整能力，企业微信目前仅支持基础聊天与个人授权。",
+   "highlights": [
+    "支持飞书与企业微信长连接接入，扫码创建机器人，无需公网回调地址",
+    "调度 Claude Code、Codex、OpenCode、Antigravity 四种 CLI 底座，额度耗尽时自动换席位、换机器或换底座续跑",
+    "提供任务平台、调度员分派、定时任务、按人鉴权的业务系统代理、写操作确认与审批流程"
+   ],
+   "use_cases": [
+    "在飞书/企业微信群里创建专职 AI 员工，承接 @ 指令、告警排查与任务派单",
+    "在 Git 仓库工作目录中以开发模式改代码、开 PR，并配置跨模型代码评审与仓库放行审批",
+    "按 OpenAPI 规范登记内部业务系统，让 AI 员工以提问人身份代为查询与执行写操作"
+   ]
+  },
+  "sha": "450e6a5ae6e3",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c51decaebf09": {
+  "identity": {
+   "one_liner": "星穹铁道中文剧情检索工具，支持关键词与语义混合搜索及上下文阅读",
+   "review": "该项目用于检索《崩坏：星穹铁道》中文剧情和台词，点击结果可定位原句并查看前后对白、玩家选项分支。提供精准关键词、错字容错、语义描述三种检索方式（语义检索需配置嵌入模型和密钥），数据可从社区原始数据导入或安装预处理数据包。后端基于 FastAPI 与 SQLite，前端为 React，支持本地运行（Python 3.12 + Node.js 24）和 Docker 自托管。代码采用 AGPL-3.0-only 授权，游戏文本著作权归米哈游。",
+   "highlights": [
+    "支持关键词精准匹配、错字容错与基于 BGE-M3 嵌入的语义检索三种查找方式",
+    "提供剧情目录、分享链接（含快照和台词定位）与只读 AI 检索接口、MCP 服务",
+    "支持从社区原始数据导入、预处理数据包恢复，本地运行与自托管"
+   ],
+   "use_cases": [
+    "按原句、角色或模糊描述查找并阅读剧情上下文与玩家选项分支",
+    "本地或服务器自托管搭建剧情检索站点",
+    "通过 MCP 或 AI 接口将剧情数据接入 AI 应用"
+   ]
+  },
+  "sha": "c51decaebf09",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84c5f571a27b": {
+  "identity": {
+   "one_liner": "自托管咖啡冲煮应用：Docker 容器加 SQLite，无需账号",
+   "review": "Brewlab 是面向家庭冲煮者的自托管咖啡应用，通过单个 Docker 容器运行，数据存于 SQLite。它提供冲煮计时、粉水比计算、研磨度换算、咖啡豆库存、冲煮日志与图表统计，并支持浏览器安装为 PWA。默认登录关闭，需在设置中开启并建议置于家庭网络或代理之后。",
+   "highlights": [
+    "提供引导式冲煮计时器、粉水比计算器和跨磨豆机的研磨度换算（按量程位置映射，不使用微米/格）",
+    "支持 Docker Compose 部署、SQLite 存储、PWA 安装，适配手机、折叠屏、平板与电脑",
+    "支持导入/分享 CoffeeJSON 格式的咖啡与配方，包含引用来源的磨豆机量程与水质配方库"
+   ],
+   "use_cases": [
+    "家庭冲煮者记录冲煮参数、评分与设备，并通过图表查看冲煮习惯",
+    "多台磨豆机之间换算研磨度设置，或按剂量与烘焙度调整研磨",
+    "管理咖啡豆库存、水质配方，并通过每周咖啡发现版块寻找新豆子"
+   ]
+  },
+  "sha": "84c5f571a27b",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

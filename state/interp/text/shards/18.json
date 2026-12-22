@@ -3480,5 +3480,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2610c55c77c2": {
+  "identity": {
+   "one_liner": "Terraform 风格的 PostgreSQL 声明式 schema 迁移 CLI 工具",
+   "review": "pgschema 是一款面向 PostgreSQL 的开源 CLI 工具，采用声明式工作流：用 dump 提取当前 schema 为 SQL 文件，编辑目标状态后通过 plan 生成迁移 DDL，再以 apply 执行。由 Bytebase 赞助，支持 Postgres 14–18。仅支持 PostgreSQL，Windows 需通过 WSL 使用。",
+   "highlights": [
+    "提供 dump/plan/apply 三步声明式迁移流程，自动 diff 生成迁移 DDL，apply 阶段包含并发变更检测、事务自适应执行与锁超时控制",
+    "支持 RLS 策略、分区表、部分索引、约束触发器、identity 列、域类型、默认权限、列级授权等 Postgres 特有对象的追踪",
+    "提供 llms.txt 与 llms-full.txt 文件供 agent 工具定义、RAG 管道或系统提示词使用；采用 Apache 2.0 许可"
+   ],
+   "use_cases": [
+    "以 GitOps 方式将 schema 以纯 SQL 纳入版本控制并声明式应用变更的团队",
+    "迁移依赖 RLS、分区、复杂触发器等 Postgres 特有对象的项目",
+    "从手工 SQL 工作流转向结构化迁移但不想引入 ORM 的开发者"
+   ]
+  },
+  "sha": "2610c55c77c2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "87e1b86d3f2f": {
+  "identity": {
+   "one_liner": "单二进制 C++20 自托管 BaaS，自动生成 REST API 与实时后端",
+   "review": "MantisBase 是用 C++20 编写的自托管后端服务，单个二进制提供自动生成的 REST API、JWT 认证、SSE 实时推送、文件上传和 Web 管理界面。支持 SQLite（默认）和 PostgreSQL 存储，可运行于服务器，也可作为 C++ 库嵌入应用或通过 Python 包调用。构建需 C++20 编译器，无外部运行时依赖。",
+   "highlights": [
+    "创建表后即时生成 CRUD REST 端点，内置 JWT 登录（密码或邮箱一次性代码）、刷新与令牌校验",
+    "通过 SSE 提供数据库变更实时流，支持基于表达式的访问控制规则",
+    "提供 Web 管理界面管理 schema、记录、用户和文件，支持 JavaScript 扩展自定义路由"
+   ],
+   "use_cases": [
+    "为桌面应用或独立服务器快速搭建带认证与实时功能的 REST 后端",
+    "将后端以 C++ 库形式嵌入自有应用程序",
+    "通过管理界面或 REST API 快速创建数据表并生成对应 CRUD 接口"
+   ]
+  },
+  "sha": "87e1b86d3f2f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "01c936b56b64": {
+  "identity": {
+   "one_liner": "在 SQLite 中直接运行统计、机器学习与分析函数的 SQL 扩展库",
+   "review": "sqlmath 是一个 SQLite 扩展库，通过内置 20 多个 SQL 函数（数学、统计聚合、数组、日期、压缩、哈希等）并嵌入 LightGBM，使用户可在 SQL 查询内完成模型训练与预测，无需将数据导出到外部环境。它以单二进制形式提供，无外部依赖，提供 Python（pip）、Node.js（npm）和浏览器 WebAssembly 三种使用方式。README 注明 Python 绑定仍在开发中，仅支持同步 API，且使用 lgbm_* 函数前需先调用 lgbm_dlopen()。",
+   "highlights": [
+    "内置 20+ SQL 函数，覆盖数学、统计聚合（MEDIAN2、PERCENTILE、STDEV）、数组、日期整数转换、gzip 压缩与 SHA-256 哈希",
+    "嵌入 LightGBM，通过 LGBM_TRAINFROMTABLE 等聚合/窗口函数在 SQL 内训练模型并以 BLOB 存储与预测",
+    "提供 Python、Node.js（含连接池的异步 API）与浏览器 WebAssembly 三种运行方式，单二进制无外部依赖"
+   ],
+   "use_cases": [
+    "数据已存于 SQLite、需在 SQL 内完成统计计算或 ML 训练/推理的管道",
+    "金融数据分析与时间序列信号处理（如 WIN_SINEFIT2、信用卡欺诈检测示例）",
+    "需要在浏览器端运行的统计分析（WebAssembly 版本）"
+   ]
+  },
+  "sha": "01c936b56b64",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "699d7650adf1": {
+  "identity": {
+   "one_liner": "用于构建 Spigot 插件的模块化 Java 库",
+   "review": "PluginBase 是一个面向 Spigot 插件开发的模块化 Java 库，按功能拆分为 core、games、sql、mongo、redis 等模块，分别提供命令框架、GUI、文本工具、小游戏状态机、HikariCP 连接池与 Redis 发布订阅等能力。作者的多款公开插件基于它构建。运行需 Java 25+ 与 Spigot 1.8.8+，Adventure API 相关方法需 Paper 服务端；许可证为 MIT。",
+   "highlights": [
+    "核心模块提供调度器、HEX/Adventure 文本处理、本地化、GUI、Item builder、YAML 序列化与跨版本兼容工具等功能",
+    "pluginbase-games 提供基于状态系统的多阶段小游戏框架",
+    "pluginbase-sql 基于 HikariCP 实现 SQL 连接管理，支持同步/异步查询；pluginbase-redis 支持 Redis 发布订阅的跨服通信"
+   ],
+   "use_cases": [
+    "开发包含 GUI、命令、本地化等功能的需求基础能力复用的 Spigot 插件",
+    "构建由准备、战斗、庆祝等多个阶段组成的小游戏",
+    "需要 SQL/MongoDB 存储或基于 Redis 的多服务器通信的插件项目"
+   ]
+  },
+  "sha": "699d7650adf1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1374a6b6e4c8": {
+  "identity": {
+   "one_liner": "用 Rust 重写的 Frappe Bench CLI，命令名与用法保持一致",
+   "review": "rbench 是以 Rust 实现的 Frappe Bench 命令行工具，用于管理 Frappe 站点，接受 init、get-app、new-site、start、update、migrate 等同名命令。框架与应用命令原样转交 Frappe 执行；运维侧实现带日志可续跑或回滚的更新、self doctor 健康检查，且自身代码不调用 sudo。适合在测试机上试用 Frappe/ERPNext 开发的用户；项目自述为预览版，尚不建议用于生产数据。",
+   "highlights": [
+    "更新过程保留日志，失败后可用 --resume 续跑或 --rollback 回滚代码与配置（站点数据库不自动回滚）",
+    "提供 rbench self doctor 健康检查，自身代码不调用 sudo，root 命令改为打印出来",
+    "99 个框架与应用命令按 Bench 方式原样转交 Frappe 执行，未重新实现"
+   ],
+   "use_cases": [
+    "在测试机上搭建并运行 Frappe/ERPNext/CRM/HRMS 站点",
+    "需要对更新过程做断点续跑与回滚的 bench 维护场景",
+    "与现有 bench 并存使用的 Frappe 开发环境（命令名为 rbench）"
+   ]
+  },
+  "sha": "1374a6b6e4c8",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "965b161f57fc": {
+  "identity": {
+   "one_liner": "本地优先的深度工作与番茄钟套件，Rust+Tauri v2+SQLite 构建，支持 E2EE 同步",
+   "review": "Pomodorum 是一个用 Rust、Tauri v2、React 和 SQLite 构建的本地优先专注计时应用，数据存储在本地 SQLite WAL 中，可选通过 Argon2id + XChaCha20-Poly1305 加密在设备间同步。它面向希望脱离云端托管、自建同步服务的用户，提供桌面端、自托管 Web 端、浏览器扩展和 MCP 服务器。注意 README 提醒不可通过云盘直接同步 SQLite 文件，必须使用其增量同步通道。",
+   "highlights": [
+    "支持 60 刻度交互式专注表盘、任务清单、时间预算、24 小时时间轴拖拽排程，并可连接 CalDAV（RFC 4791 自动发现）、ICS/Webcal 订阅与系统日历",
+    "提供三种增量同步通道（append-only 文件夹、自托管同步服务器、mDNS-SD/Tailscale P2P），可选零知识端到端加密",
+    "包含 MCP 服务器（stdio 本地模式与 Bearer 令牌保护的 HTTP/SSE 远程模式），以及基于 WebExtension MV3 的分心拦截扩展"
+   ],
+   "use_cases": [
+    "需要在完全离线环境下进行专注计时与任务管理，并在多设备间私密同步数据",
+    "通过 Docker Compose 或 Umbrel 自托管同步服务器与 Web 客户端（端口 8787/8788/8789）",
+    "将专注会话、任务等数据接入 Claude Desktop、Cursor 等 MCP 客户端，供 AI 助手读取与操作"
+   ]
+  },
+  "sha": "965b161f57fc",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "791c7a85990a": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与 React 的卡密兑换自建站，整合短信接码与 GPT 账号注册、Codex 邀请兑换流程。",
+   "review": "SmsInvit 是一个自建卡密兑换服务，前台用户输入卡密获取手机号接收验证码，或领取已注册的 GPT 账号执行 Codex 邀请兑换；后台管理套餐、卡密批次、账号池、代理池与审计日志。账号工厂通过池化邮箱和代理自动注册并绑定 TOTP 2FA，注册停留在授权前一步。真实邀请执行需 Linux（Landlock + seccomp），依赖 Python 3.12+、Node 24+、MySQL 8.4。",
+   "highlights": [
+    "支持卡密兑换手机号接码（同号多码、换号、取消重试）与 Codex 邀请兑换两条业务线，账号注册与邀请执行由独立开关控制",
+    "账号工厂按 pool_min_available 阈值自动补号，注册产出邮箱/密码/2FA 密钥/Access/Session，并在绑定 2FA 后停止，不做 Codex 授权",
+    "库存密钥、供应商密钥、账号凭据、TOTP secret 加密落库；卡密、号码、邮箱用 HMAC 指纹去重；出站请求走白名单校验"
+   ],
+   "use_cases": [
+    "自建短信接码兑换站：后台生成卡密批次导出 CSV，用户输卡密取号并在前台取验证码",
+    "批量注册 GPT 账号养池：导入池化邮箱与代理后开启账号工厂，自动补号至可用阈值",
+    "Codex 邀请兑换：用户领号后自动执行查邀请信、接受邀请、OAuth 换 RT、接码、CLI、导出流程"
+   ]
+  },
+  "sha": "791c7a85990a",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

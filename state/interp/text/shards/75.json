@@ -3921,5 +3921,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f06b5af600f1": {
+  "identity": {
+   "one_liner": "开源数据质量测试与可观测性工具，基于表剖析自动生成测试。",
+   "review": "DataOps TestGen 是 Apache 2.0 协议的数据质量测试工具，对表列做剖析后自动生成测试，并监测表的新鲜度、数量与 schema 变化，配备 Web UI、REST API 和面向 AI 助手的 MCP 服务器。开源版限制为 1 个用户、1 个数据库连接和 1 个项目，表数与数据量不限；测试以 SQL 形式在源数据库内运行。",
+   "highlights": [
+    "对每列剖析 60 项特征，据此生成 35 种测试类型，另支持 49 种自定义配置测试与 32 种数据卫生检测器",
+    "提供 4 类表监测（新鲜度、数量、schema、自定义指标），数据契约可按 ODCS 标准 YAML 导入导出",
+    "支持连接 14 种数据库及 CSV、Parquet、JSON 文件（本地路径、Amazon S3、Azure Blob Storage），含 MCP 服务器与 REST API 接入方式"
+   ],
+   "use_cases": [
+    "为缺乏测试覆盖的表批量生成数据质量基线测试，再补充业务规则的 SQL 测试",
+    "在数据进入生产前运行卫生检测器审核新数据集，并将问题反馈给数据提供方",
+    "通过 Airflow、Dagster、CI 的 REST API 或 AI 助手的 MCP 服务器调度测试与告警"
+   ]
+  },
+  "sha": "f06b5af600f1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c9ec0f98c1f": {
+  "identity": {
+   "one_liner": "基于 Raft 与 MVCC 的 .NET 分布式锁、键值存储与序列号集群",
+   "review": "Kahuna 是一个开源分布式系统服务器，提供带 fencing token 和租约的分布式锁、支持事务与 watcher 的键值存储，以及全局有序 ID 序列器。面向 .NET 开发者，客户端与核心库以 NuGet 包发布，服务端可通过 Homebrew、dotnet tool 或 Docker 部署。内部按分区组织数据，每个分区对应一个 Raft 组，事务结合 2PC 与 MVCC，支持乐观与悲观两种并发控制模式；仓库还提供 Jepsen 与确定性模拟测试。",
+   "highlights": [
+    "提供分布式锁（含 fencing token 与租约）、事务型键值存储和全局有序 ID 序列器三类能力",
+    "按分区组织数据，每个分区使用独立 Raft 组复制；事务结合 2PC 与 MVCC，支持乐观和悲观并发控制",
+    "提供 Kahuna.Client 及 ASP.NET Core 集成包，包含四种限流器实现；支持 Kahuna Script 调用注册的 C# 函数"
+   ],
+   "use_cases": [
+    "为多节点/多进程共享资源的并发访问提供分布式锁同步",
+    "存储元数据、缓存或应用状态等结构化数据",
+    "为分布式数据库、消息队列和事件驱动系统生成全局有序标识符"
+   ]
+  },
+  "sha": "2c9ec0f98c1f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d225ff445428": {
+  "identity": {
+   "one_liner": "本地优先的新闻情报流水线：RSS 抓取、清洗、分块、向量化到事件简报",
+   "review": "MediaRAG 是面向本地研究工作流的媒体监测流水线，基于 Python 与 Conda 测试环境，通过多个 CLI 命令执行 RSS 摄取、提取、解析、清洗、分块、去重、嵌入、聚类、摘要和排序等阶段，并以 PM2 并行运行各 worker。文本用 Newspaper4k 提取，嵌入模型为 BAAI/bge-large-en-v1.5，向量存于 LanceDB，元数据存 SQLite。适合需要按阶段运行、可检查中间产物的本地媒体监测场景。",
+   "highlights": [
+    "提供从 RSS 摄取、文章提取/清洗/分块、SimHash 去重、嵌入、聚类到摘要与排序的完整分阶段流水线，每阶段均有独立 CLI 命令",
+    "使用 SentenceTransformers（BAAI/bge-large-en-v1.5）生成嵌入，SQLite 存储元数据与流水线状态，LanceDB 存储向量",
+    "包含基于 FastAPI 与 React 的控制平面，支持监控与控制流水线，并可通过 PM2 以并行 worker 集运行"
+   ],
+   "use_cases": [
+    "配置 RSS 来源后按阶段运行文章采集与正文提取，原始 HTML 与文本按文章目录保存以供调试与再处理",
+    "对嵌入块做余弦相似度图聚类，生成含标题、要点、来源 URL 与证据块的确定性抽取式事件摘要",
+    "基于新鲜度、文章数、来源多样性、聚类规模等可解释组件对事件摘要评分，产出简报式媒体研究材料"
+   ]
+  },
+  "sha": "d225ff445428",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

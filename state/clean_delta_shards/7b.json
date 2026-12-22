@@ -54321,5 +54321,831 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "ceaf571c1a0f+2": {
+  "fn": "SimpleAI2026/SimpleBase",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "SimpleBase 首页"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    7,
+    10
+   ],
+   [
+    "replace",
+    10,
+    14,
+    10,
+    14,
+    [
+     "|从一句需求到可用服务|云助手|",
+     "|---|---|",
+     "|从一句需求到可用服务|云助手|",
+     "|AI 工作台、Demo 一键上线、对象存储底座|按模块分工的助手（数据库 / KV / 云函数 / 定时任务 / 对象存储 / 日志 / 沙盒），工具调用过程可展开，只读助手不可写|"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    14,
+    15
+   ],
+   [
+    "replace",
+    15,
+    19,
+    15,
+    19,
+    [
+     "|监控大盘|数据管理（暗色主题）|",
+     "|---|---|",
+     "|监控大盘|数据管理|",
+     "|数据库状态、配额、请求趋势、P50 / P90 / P99 接口耗时|系统库只读受保护，表结构一览，支持亮 / 暗主题与中英文切换|"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    24,
+    19,
+    24
+   ],
+   [
+    "replace",
+    24,
+    35,
+    24,
+    35,
+    [
+     "|亮点|说明|",
+     "|---|---|",
+     "|**单二进制、零外部依赖起步**|`./build.sh dev` 一条命令拉起后端与控制台；本地默认本地盘，不需要 Postgres / Redis / S3。前端经 `go:embed` 打进同一个二进制|",
+     "|**每项目一个单文件库**|项目数据落在一个 DuckDB 或 SQLite 文件里，SQL 表、集合文档、KV 共用；S3 模式以「不可变快照 + manifest」同步，节点丢盘可只凭 S3 恢复|",
+     "|**SQL + 文档 + KV 三种模型同库**|参数化 SQL / 批量事务；JSON 集合支持 filter、投影、patch、导入导出、字段 schema；KV 支持 String / Hash / List / Set / ZSet / TTL|",
+     "|**进程内 Go 云函数**|自研 `gofunction` 解释器，单文件 `package main` 即可部署；版本、试跑、激活分离，试跑不过不上线；`/go/:project/:fn/:export` 直接 HTTP 调用|",
+     "|**自动化全家桶**|cron / interval / once 定时任务、记录与对象事件触发器、SSE 实时订阅（支持 `Last-Event-ID` 回放）、项目级备份与恢复|",
+     "|**本地开发、云端幂等重放**|`simplebase.json` 声明库、迁移、集合、函数、定时任务；`sbdev.py plan/apply` 先查后写，重复执行全部 skip，迁移只追加、改动已应用迁移会被拒绝；远端写入必须 `--yes`|",
+     "|**LLM 网关 + 云助手**|OpenAI 兼容 `chat/completions`、`responses`、`models`；云助手经 CLI 技能操作项目资源，破坏性命令需发起人确认，只读助手 fail-closed|",
+     "|**安全默认值**|API Key HMAC 存储、权限位 + Scoped Key（资源 / 动作 / 字段级）、跨项目 403、系统库只读、SQL 守卫（拒绝清单 / 多语句 / 行数与超时）、密钥不得进 YAML、审计与日志脱敏|",
+     "|**可验证的样例**|`examples/` 4 个业务站点 + 15 个能力用例，`scripts/examples-verify/verify.sh` 双实例模拟「本地 → 云端」逐站验证|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    42,
+    35,
+    42
+   ],
+   [
+    "replace",
+    42,
+    59,
+    42,
+    43,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    75,
+    43,
+    59
+   ],
+   [
+    "replace",
+    75,
+    76,
+    59,
+    60,
+    [
+     "首次用引导账号 `simplebase2026` / `simplebase2026` 登录（首次登录必须改密），右上角创建项目，在「设置 → 连接」签发 API Key。完整步骤见 5 分钟上手。"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    93,
+    60,
+    77
+   ],
+   [
+    "replace",
+    93,
+    94,
+    77,
+    78,
+    [
+     "教程见 本地开发、云端重放；AI 编码代理使用 `skills/simplebase`。"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    107,
+    78,
+    91
+   ],
+   [
+    "replace",
+    107,
+    121,
+    91,
+    105,
+    [
+     "|能力|主要路径|权限|",
+     "|---|---|---|",
+     "|数据库|`POST/GET/DELETE /databases`|建删 `database:admin`，读 `database:read`|",
+     "|SQL|`/databases/:id/query`、`/execute`、`/batch`|读 / 写|",
+     "|集合|`/databases/:id/data/collections/:c/documents`（含 batch / export / import）|读 / 写|",
+     "|KV|`POST /kv`|读 / 写|",
+     "|对象存储|`/s3/objects`、`/s3/presign`、`/s3/link`|读 / 写|",
+     "|云函数|`/gofunctions`、`POST /go/:projectID/:name/:export`|写 / 读|",
+     "|定时任务 / 触发器|`/cron-jobs`、`/function-triggers`|写 / `project:admin`|",
+     "|实时订阅|`GET /realtime`（SSE）|读|",
+     "|备份|`/backups`（需 `backup.enabled`）|`project:admin`|",
+     "|LLM|`/v1/chat/completions`、`/v1/responses`、`/v1/models`|`llm:invoke`|",
+     "|云助手|`/agents`、`/agent-threads/:id/runs`|读 / 写|",
+     "|配额与审计|`/quota`、`/audit`、`/logs`|读|"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    105,
+    106
+   ],
+   [
+    "replace",
+    122,
+    123,
+    106,
+    107,
+    [
+     "完整说明见 `docs/` 与 `docs/cli.md`。"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    126,
+    107,
+    110
+   ],
+   [
+    "replace",
+    126,
+    127,
+    110,
+    111,
+    [
+     "详见 docs/ops/deployment.md。要点：副本数为 1（滚动升级先停旧再起新）；S3 bucket 私有并开启 TLS、SSE-KMS、版本控制；`auth.api_key_hash_secret` 只从环境变量注入，更换会使全部 Key 失效；浏览器直连需显式开启 CORS，且前端生产包不得包含写权限 Key。"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    134,
+    111,
+    118
+   ],
+   [
+    "replace",
+    134,
+    148,
+    118,
+    119,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    153,
+    119,
+    124
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "75714f2291b8+2": {
+  "fn": "harlliu/HaroMemory",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    10,
+    4,
+    10,
+    [
+     "CI",
+     "Release",
+     "MCP Registry",
+     "Glama MCP Server",
+     "License: Apache-2.0",
+     "Rust"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    10,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "**English** | 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    15,
+    12,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "HaroMemory is a Rust-native long-term memory engine and Model Context Protocol (MCP) server for local and on-device AI agents (Claude Code, Cursor, Codex, OpenMinis, iOS/Android). Instead of relying on dense vector embeddings—which lose precision on indirect semantics, temporal state changes, and domain metaphors—HaroMemory combines **three-layer structured plaintext storage** in a single SQLite file with **strictly append-only Prefix KV Caching** and **return-size-driven adaptive granularity routing**."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    22,
+    17,
+    18,
+    [
+     " HaroMemory Architecture: Vectorless 3-Layer SQLite + Append-Only Prefix KV Cache + Adaptive Routing"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    25,
+    18,
+    21
+   ],
+   [
+    "replace",
+    25,
+    35,
+    21,
+    29,
+    [
+     "|Capability|**HaroMemory (`haro-mem`)**|Mem0|Zep / Graphiti|Letta (MemGPT)|Classic Vector RAG|",
+     "|:---|:---|:---|:---|:---|:---|",
+     "|**Vector / Graph DB Required**|**None** (single SQLite file)|Vector DB (+ optional Graph DB)|Graph DB (Neo4j / FalkorDB)|Postgres / SQLite + embeddings|Vector DB + embedding model|",
+     "|**Docker / Server Stack**|**None** (single native binary)|Usually / Cloud|Yes / Cloud|Yes (server daemon)|Usually|",
+     "|**Prefix KV Cache Native**|**Yes** (append-only, up to `99.8%` local steady-state hit / `84.04×` TTFT speedup)|No|No|Partial (in-context)|No|",
+     "|**Mobile / Edge Footprint**|**`886 KiB`** iOS arm64 UniFFI dylib (`475 KiB` gzipped)|Python / Cloud API|Server-side|Python server|Heavy (embed runtime + index)|",
+     "|**Zero-Server Multi-Device Sync**|**Yes** (iCloud / Syncthing Op-Log)|Cloud / self-hosted|Cloud / self-hosted|Server-centralized|Manual|",
+     "|**MCP Server Distribution**|**Native binary + GHCR + MCP Registry**|Available|Available|Available|Varies|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    60,
+    29,
+    54
+   ],
+   [
+    "replace",
+    60,
+    61,
+    54,
+    55,
+    [
+     "- Download prebuilt binaries (macOS arm64/x64, Linux glibc & static `musl`, Windows x64, iOS XCFramework) from GitHub Releases."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    71,
+    55,
+    65
+   ],
+   [
+    "replace",
+    71,
+    80,
+    65,
+    66,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    90,
+    66,
+    76
+   ],
+   [
+    "replace",
+    90,
+    94,
+    76,
+    77,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    98,
+    77,
+    81
+   ],
+   [
+    "replace",
+    98,
+    99,
+    81,
+    82,
+    [
+     "> Browse tools & test online with Glama MCP Inspector or find `io.github.harlliu/haromemory` on the Official MCP Registry."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    82,
+    83
+   ],
+   [
+    "replace",
+    100,
+    102,
+    83,
+    84,
+    [
+     " Optional: Zero-Server Multi-Device Sync (iCloud Drive / Syncthing / Dropbox) &amp; Advanced Config "
+    ]
+   ],
+   [
+    "equal",
+    102,
+    114,
+    84,
+    96
+   ],
+   [
+    "delete",
+    114,
+    118,
+    96,
+    96
+   ],
+   [
+    "equal",
+    118,
+    124,
+    96,
+    102
+   ],
+   [
+    "replace",
+    124,
+    131,
+    102,
+    109,
+    [
+     "|System (`deepseek-flash`)|Recall@5 (1,536)|Recall (All)|**Overall QA (1,540)**|Multi-hop (282)|Temporal (321)|Open-dom. (96)|Single-hop (841)|Avg Ctx Tok|Avg Sess|Ingest /Sess|",
+     "|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|",
+     "|Mem0 v2.2.1 (`bge-m3`, Top-10)|—|—|55.6% (856)|34.4%|56.1%|31.3%|65.3%|**466**|—|16,036 ms|",
+     "|Dense RAG (`bge-m3`, Top-5)|74.2%|74.2%|73.6% (1,134)|53.5%|67.0%|46.9%|86.0%|4,617|5.00|—|",
+     "|Full-Context (100% verbatim)|100%*|100%*|75.8% (1,167)|52.5%|73.2%|44.8%|88.1%|24,129|All|—|",
+     "|BM25 RAG (Top-5)|77.4%|77.4%|75.9% (1,169)|45.0%|69.2%|46.9%|**92.2%**|4,535|5.00|—|",
+     "|**HaroMemory `v0.5.0`**|**86.8%**|**91.5%**|**84.4% (1,299)**|**79.8%**|**82.9%**|**49.0%**|90.5%|1,864|**3.80**|**523 ms**|"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    140,
+    109,
+    118
+   ],
+   [
+    "replace",
+    140,
+    145,
+    118,
+    123,
+    [
+     "|System (`deepseek-flash`)|**All (500)**|6-Cat (470)|Pref. (30)|Multi (121)|Temp. (127)|Update (72)|User (64)|Asst. (56)|Abs. (30)|Avg Ctx Tok|",
+     "|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|",
+     "|BM25 (Top-5)|80.6% (403)|80.0%|66.7%|62.8%|77.2%|88.9%|**96.9%**|**100.0%**|**90.0%**|16,251|",
+     "|Dense (`bge-m3`, Top-5)|83.0% (415)|82.6%|66.7%|74.4%|70.9%|**97.2%**|**96.9%**|**100.0%**|**90.0%**|16,119|",
+     "|**HaroMemory `v0.5.0`**|**89.4% (447)**|**89.4%**|**86.7%**|**81.0%**|**87.4%**|94.4%|95.3%|**100.0%**|**90.0%**|**5,290**|"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    151,
+    123,
+    129
+   ],
+   [
+    "replace",
+    151,
+    156,
+    129,
+    134,
+    [
+     "|System (`Gemini Neon (High)` 3-Way Blinded QA)|**Overall (310)**|Multi-hop (80)|Temporal (80)|Open-dom. (70)|Single-hop (80)|Avg Ctx Tok|",
+     "|:---|:---:|:---:|:---:|:---:|:---:|:---:|",
+     "|BM25 RAG (Top-5)|69.7% (216)|40.0% (32)|75.0% (60)|72.9% (51)|**91.3% (73)**|4,521|",
+     "|Dense RAG (`bge-m3`, Top-5)|71.6% (222)|55.0% (44)|76.3% (61)|67.1% (47)|87.5% (70)|4,589|",
+     "|**HaroMemory `v0.5.0`**|**85.5% (265)**|**83.8% (67)**|**87.5% (70)**|**80.0% (56)**|90.0% (72)|**2,357**|"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    166,
+    134,
+    144
+   ],
+   [
+    "replace",
+    166,
+    168,
+    144,
+    145,
+    [
+     " Detailed Hardware TTFT, SQLite Scaling &amp; Module Ablation Tables (LoCoMo 310) "
+    ]
+   ],
+   [
+    "equal",
+    168,
+    171,
+    145,
+    148
+   ],
+   [
+    "replace",
+    171,
+    179,
+    148,
+    156,
+    [
+     "|Memories (`N`)|Prompt Tok|Growth TTFT (Hit%)|Steady TTFT (Hit%)|Mutated TTFT (Hit%)|Steady Speedup|Growth Speedup|",
+     "|---:|---:|---:|---:|---:|---:|---:|",
+     "|50|1,863|1,001.1 ms (0.0%)|**162.1 ms (96.3%)**|1,120.3 ms (0.0%)|**6.91×**|1.12×|",
+     "|100|3,635|1,453.1 ms (49.3%)|**253.8 ms (98.7%)**|2,784.4 ms (0.0%)|**10.97×**|1.92×|",
+     "|200|7,174|3,754.2 ms (50.0%)|**542.2 ms (96.4%)**|6,493.0 ms (0.0%)|**11.98×**|1.73×|",
+     "|400|14,245|10,373.6 ms (48.5%)|**610.3 ms (98.9%)**|16,522.7 ms (0.0%)|**27.07×**|1.59×|",
+     "|800|28,402|33,620.2 ms (49.6%)|**1,269.8 ms (99.2%)**|50,351.2 ms (0.0%)|**39.65×**|1.50×|",
+     "|1,200|42,564|49,959.3 ms (66.2%)|**1,152.2 ms (99.8%)**|96,833.4 ms (0.0%)|**84.04×**|**1.94×**|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    182,
+    156,
+    159
+   ],
+   [
+    "replace",
+    182,
+    190,
+    159,
+    167,
+    [
+     "|Variant|Rec@5|Rec(All)|QA (310)|Multi-hop (80)|Open-dom. (70)|LLM Calls|Avg / p95 Lat.|",
+     "|:---|---:|---:|---:|---:|---:|---:|---:|",
+     "|**Full HaroMemory `v0.5.0`**|77.5%|84.3%|76.1%|62/80|36/70|4.64|3.32 s / 7.10 s|",
+     "|Tight Budget (`T_th=256`, `summary-only`)|74.5% (-3.0)|83.3% (-1.0)|**73.2% (-2.9)**|60/80 (-2)|**31/70 (-5)**|**11.82 (2.55×)**|**7.92 s / 23.09 s**|",
+     "|w/o Profile Prefix Channel (`no-profile`)|**73.5% (-4.0)**|82.0% (-2.3)|75.2% (-0.9)|64/80 (+2)|33/70 (-3)|4.24|3.33 s / 7.31 s|",
+     "|w/o Aggregation Sweep (`no-agg-sweep`)|75.2% (-2.3)|**81.7% (-2.6)**|75.5% (-0.6)|59/80 (-3)|36/70 (0)|4.26|3.69 s / 8.88 s|",
+     "|w/o Multi-hop & Siblings (`no-mh-sib.`)|76.8% (-0.7)|83.7% (-0.6)|74.8% (-1.3)|**58/80 (-4)**|34/70 (-2)|2.94|2.36 s / 5.18 s|",
+     "|w/o Write Consolidation (`no-consol.`)|75.5% (-2.0)|83.3% (-1.0)|76.8% (+0.7)|64/80 (+2)|36/70 (0)|4.53|3.18 s / 6.77 s|"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    195,
+    167,
+    172
+   ],
+   [
+    "replace",
+    195,
+    202,
+    172,
+    179,
+    [
+     "|Memories (`N`)|SQLite Size|Bytes/Mem|Write p50 / p95|List-50 p50|Sync Check|Cold Sync Pull|",
+     "|---:|---:|---:|---:|---:|---:|---:|",
+     "|100|224.0 KiB|2,294|5.01 / 6.91 ms|0.33 ms|0.8 ms|30.3 ms|",
+     "|500|572.0 KiB|1,171|5.05 / 6.93 ms|0.52 ms|1.2 ms|95.6 ms|",
+     "|1,000|956.0 KiB|979|5.04 / 6.52 ms|0.87 ms|1.8 ms|169.7 ms|",
+     "|5,000|3.98 MiB|835|5.03 / 6.48 ms|3.92 ms|3.5 ms|1,107.2 ms|",
+     "|**10,000**|**7.84 MiB**|**822**|**5.12 / 7.06 ms**|**7.22 ms**|**11.3 ms**|**2,869.0 ms**|"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    203,
+    179,
+    180
+   ],
+   [
+    "replace",
+    203,
+    207,
+    180,
+    181,
+    [
+     " Transparent Methodology Disclosures &amp; Exact Reproduction Commands "
+    ]
+   ],
+   [
+    "equal",
+    207,
+    209,
+    181,
+    183
+   ],
+   [
+    "replace",
+    209,
+    213,
+    183,
+    187,
+    [
+     " 1. **Complete official datasets**: LoCoMo evaluates all `1,540` answerable Cat 1–4 questions across all 10 conversations (official multimodal `blip_caption` included identically for all systems; 4 empty-gold items excluded from recall denominator = `1,536`). LongMemEval-S evaluates all `500` questions (`470` across all 6 official categories + `30` `*_abs` abstention items).",
+     " 2. **Models & judge integrity**: Main runs use `deepseek-flash` (`DeepSeek-V4.1-Flash-1214`, `T=0.0` routing/QA/judge, `T=0.1` extraction) and `BAAI/bge-m3` (`1,600`-char chunks / `1,200`-char stride, Top-5 untruncated; Mem0 `v2.2.1` default Qdrant, Top-10, `max_tokens=4096`). Self-judge bias is ruled out via randomized A/B/C blinded evaluation with `Gemini Neon (High)` (`98.44%` agreement, `Cohen's κ = 0.9404` across 450 predictions).",
+     " 3. **Asymmetric cost-tiering tradeoff**: Unlike `0 ms` lexical BM25, HaroMemory invokes `4.0–5.1` cheap, KV-cached comparison-model routing calls per recall (`2.7–4.0 s` avg on cloud APIs, `11.9K–19.8K` routing prompt tokens/query, `46–47%` cold-start cached) to cut expensive downstream QA context by `48–92%` on cloud benchmarks (`36.5%` offline) and raise accuracy by `+6.4` to `+15.8 pp` over strong retrieval/full-context baselines (`+5.3 pp` offline; `+28.8 pp` over Mem0 v2.2.1).",
+     " 4. **No cross-paper apples-to-oranges claims**: All tables compare baselines executed under identical models, prompts, and evaluators."
+    ]
+   ],
+   [
+    "equal",
+    213,
+    218,
+    187,
+    192
+   ],
+   [
+    "replace",
+    218,
+    244,
+    192,
+    193,
+    [
+     "…（26 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    245,
+    193,
+    194
+   ],
+   [
+    "delete",
+    245,
+    249,
+    194,
+    194
+   ],
+   [
+    "equal",
+    249,
+    252,
+    194,
+    197
+   ],
+   [
+    "replace",
+    252,
+    261,
+    197,
+    204,
+    [
+     "|Problem in Traditional Agent Memory / RAG|How HaroMemory Solves It|",
+     "|:---|:---|",
+     "|Dense embeddings miss metaphors, implicit state & rare domain terms|**Vectorless semantic routing**: a fast LLM selects keywords directly over the global keyword registry|",
+     "|Re-prefilling thousands of keywords/summaries is too slow|**Append-only Prefix KV Cache**: strictly fixed token-boundary-isolated prefix (`system`) + dynamic query (`user`), updated *only* at the tail on new keywords|",
+     "|Fixed `Index -> Summary -> Full` pipeline adds latency when few items match|**Size-Aware Adaptive Granularity Router**: `S_detail <= T_th` goes **Detail-Direct** (1 pass, zero loss); `S_detail > T_th` drops to **Summary-First** screening|",
+     "|Keyword misses or false positives fail silently|**Chunked Sealed-Block Summary Fallback**: historical summary blocks are sealed read-only (immutable KV cache, avoiding in-place block rewrites during active sessions), scanned in descending hit-rate order with LSM tombstone filtering|",
+     "|Hard to ship on iPhone / Android / Mac simultaneously|**Rust Core + Optional Bundled SQLite + UniFFI Dependency Inversion**: compiles to an **`886 KiB` iOS arm64 library** (`475 KiB` gzipped) with zero HTTP/TLS/Tokio dependencies|"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    270,
+    204,
+    213
+   ],
+   [
+    "replace",
+    270,
+    272,
+    213,
+    214,
+    [
+     " CLI &amp; Local Development Quick Reference "
+    ]
+   ],
+   [
+    "equal",
+    272,
+    277,
+    214,
+    219
+   ],
+   [
+    "replace",
+    277,
+    302,
+    219,
+    220,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    302,
+    303,
+    220,
+    221
+   ],
+   [
+    "delete",
+    303,
+    307,
+    221,
+    221
+   ],
+   [
+    "equal",
+    307,
+    313,
+    221,
+    227
+   ],
+   [
+    "replace",
+    313,
+    314,
+    227,
+    228,
+    [
+     "- **Prebuilt XCFramework**: Download `HaroMemoryFFI-<tag>.xcframework.zip` (`aarch64-apple-ios` + `aarch64-apple-ios-sim` + generated `haro_mem_ffi.swift`) directly from GitHub Releases."
+    ]
+   ],
+   [
+    "equal",
+    314,
+    316,
+    228,
+    230
+   ],
+   [
+    "replace",
+    316,
+    318,
+    230,
+    231,
+    [
+     " Swift Host Example &amp; Mobile Build Commands "
+    ]
+   ],
+   [
+    "equal",
+    318,
+    323,
+    231,
+    236
+   ],
+   [
+    "replace",
+    323,
+    330,
+    236,
+    237,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    330,
+    336,
+    237,
+    243
+   ],
+   [
+    "replace",
+    336,
+    368,
+    243,
+    244,
+    [
+     "…（32 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    368,
+    370,
+    244,
+    246
+   ],
+   [
+    "delete",
+    370,
+    374,
+    246,
+    246
+   ],
+   [
+    "equal",
+    374,
+    375,
+    246,
+    247
+   ],
+   [
+    "replace",
+    375,
+    379,
+    247,
+    248,
+    [
+     "HaroMemory (`haro-mem`) is open-source software licensed under the **Apache License, Version 2.0** (LICENSE), designed for zero-friction adoption across on-device apps, local agents, and enterprise infrastructure."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

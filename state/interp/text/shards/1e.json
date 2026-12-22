@@ -3964,5 +3964,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "dadc57d79339": {
+  "identity": {
+   "one_liner": "Encore 是一个在应用代码中声明基础设施的开源开发平台，用于构建分布式后端系统。",
+   "review": "Encore 是一个面向分布式系统后端的开源开发平台，通过分析应用代码中的资源声明构建静态应用图，本地用 encore run 启动对应的 Postgres、Pub/Sub 等服务，部署时可对接自有 AWS 或 GCP 账户。它支持 TypeScript、Go、Python、Rust 混合开发，保留开发者原有 HTTP 框架。可选的托管平台（Encore Platform）需付费，云侧资源费用由云厂商收取。",
+   "highlights": [
+    "支持在 TypeScript、Go、Python、Rust 中声明式定义 Postgres、Pub/Sub、对象存储、Redis 等资源，并可在同一应用中混合多种语言服务",
+    "encore run 可在本地零 Docker 配置启动应用及其声明的本地基础设施，encore test 为每次运行提供隔离基础设施",
+    "通过 skills、语言指令文件和 MCP 服务器（encore mcp）与 AI 编码代理集成，本地工具可离线运行"
+   ],
+   "use_cases": [
+    "在自有 AWS 或 GCP 账户中部署后端服务，使用 Fargate/EKS 或 Cloud Run/GKE 等目标",
+    "为 AI 编码代理提供本地与沙箱环境，使代理在开 PR 前对运行中的系统验证变更",
+    "在现有后端项目中通过 encore app init 增量接入，保留原有路由和 HTTP 框架"
+   ]
+  },
+  "sha": "dadc57d79339",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c60d08aaf36c": {
+  "identity": {
+   "one_liner": "LMDB 的 Java 绑定库，基于内存映射文件实现嵌入式键值存储。",
+   "review": "LmdbJava 是 LMDB C 库的 Java 封装，提供具有 ACID 事务和有序键的嵌入式键值存储。JAR 内嵌各平台 LMDB 库，无需额外安装，键值为 Java MemorySegment，除 JDK 与 LMDB 外无运行时依赖。各版本内嵌的 LMDB 版本不同，0.10.0 内嵌 0.9.38，可兼容运行于 LMDB 1.x；LMDB 1.x 使用新文件格式，无法打开 0.9 数据库。",
+   "highlights": [
+    "提供完整 ACID 事务、有序键游标迭代和读写者之间不阻塞的 MVCC 多线程/多进程支持",
+    "零拷贝设计，键值以标准 Java MemorySegment 表示，热路径免分配",
+    "JAR 内嵌各平台 LMDB 库，无需安装，可通过系统属性或 org.lmdbjava:native 依赖切换外部 LMDB 库"
+   ],
+   "use_cases": [
+    "Java 应用内需要事务性、有序键值存储的嵌入式数据管理场景",
+    "同一主机上多进程或多线程并发读写同一数据文件的场景",
+    "需要崩溃后即时恢复、原子热备份的应用"
+   ]
+  },
+  "sha": "c60d08aaf36c",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a05311b0281": {
+  "identity": {
+   "one_liner": "从 C/C++ 头文件自动生成 .NET P/Invoke 绑定的互操作库集",
+   "review": "XenoAtom.Interop 是一组 C# 类库，提供与 C/C++ 库（musl、libgit2、sqlite、vulkan 等）的低层互操作。绑定基于 Alpine Linux v3.25 头文件自动生成，使用 [LibraryImport] P/Invoke 源生成，支持自定义原生库加载，仅提供绑定不含原生二进制，兼容 NativeAOT，面向 net8.0+。",
+   "highlights": [
+    "从 C/C++ 头文件自动生成 API，为回调生成纯函数指针，字符串封送在小字符串场景零分配",
+    "使用 [LibraryImport] P/Invoke 源生成，并通过 DllImportResolver 支持自定义原生库加载",
+    "仅提供 P/Invoke 绑定，不附带原生二进制文件，兼容 NativeAOT，支持 net8.0+"
+   ],
+   "use_cases": [
+    "在 .NET 应用中调用 SQLite、libgit2、zlib 等原生 C/C++ 库",
+    "Linux 平台上通过 libdrm、libgbm、libkmod 访问图形缓冲与内核模块相关接口",
+    "使用 libshaderc 在 .NET 中将 GLSL/HLSL 编译为 SPIR-V"
+   ]
+  },
+  "sha": "5a05311b0281",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c241c42aa4d2": {
+  "identity": {
+   "one_liner": "Windows 本地优先求职管理桌面应用，集成岗位追踪、简历与面试日程。",
+   "review": "职迹是一款面向 Windows 的求职管理桌面应用，将公司、岗位、简历、投递进度与面试日程集中管理。数据经 SQLite 存于本机，不提供云同步；岗位发现功能聚合多个招聘平台搜索，智能体助手需自行配置模型服务。适合需要在本地记录和推进求职流程的 Windows 用户。",
+   "highlights": [
+    "数据保存在本机 SQLite，支持导出导入完整备份，无需注册应用账号",
+    "岗位发现（Beta）统一搜索 BOSS 直聘、猎聘、智联招聘等多个招聘平台，支持扫码登录与搜索历史",
+    "内置智能体助手，支持 Responses API 模型服务、上下文压缩，并可通过 MCP 连接外部 AI 工具"
+   ],
+   "use_cases": [
+    "跟踪多个岗位的投递状态、使用的简历版本与面试日程",
+    "在应用内统一搜索多个招聘平台的岗位并保存关联记录",
+    "使用自配模型服务分析简历与岗位匹配度、生成笔试练习并导出 PDF"
+   ]
+  },
+  "sha": "c241c42aa4d2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3fa87f153ee": {
+  "identity": {
+   "one_liner": "基于模块化单体与分层架构的 FastAPI REST API 项目模板",
+   "review": "这是一个 FastAPI 项目模板，用于快速搭建遵循模块化单体与分层架构的 REST API 应用。技术栈为 Python 3.12+、PostgreSQL、Redis、SQLAlchemy 2.0 async，集成 JWT 认证、Taskiq 后台任务、S3 预签名上传、Alembic 迁移等模块。模板通过 import-linter 契约约束模块边界，适用于需要长期维护的 FastAPI 后端项目起点，需 Docker Compose 运行。",
+   "highlights": [
+    "模块间通过类型化 Gateway（暴露 DTO）同步通信、通过领域事件异步通信，边界由 import-linter 契约自动校验",
+    "内置 OAuth2 兼容 JWT 认证（含注册、邮箱验证、密码重置）、Taskiq+Redis 任务队列与调度、Redis 限流与缓存、RFC 9457 错误处理",
+    "数据层使用 SQLAlchemy 2.0+ async、psycopg3 与 Alembic，提供 BaseModel、SoftDeleteMixin 和支持分页/排序/过滤的 BaseRepository"
+   ],
+   "use_cases": [
+    "以 FastAPI 启动新的模块化单体 REST API 项目",
+    "需要预置认证、后台任务、文件上传、缓存等常见后端能力的项目脚手架",
+    "为人类开发者与编码代理（AGENTS.md 指引 + lint/测试护栏）提供可持续开发的项目结构"
+   ]
+  },
+  "sha": "d3fa87f153ee",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a9366529780": {
+  "identity": {
+   "one_liner": "自托管个人日历，单 Docker 容器运行，支持重复事件与推送/邮件提醒",
+   "review": "K-Calendar 是一个自托管个人日历应用，提供月/周/日/日程视图、重复事件、Web Push 与邮件提醒，以及 iCalendar 导入导出和订阅。运行方式为单个 Docker 容器，数据存于 SQLite，备份即复制数据目录。每个实例可建多个账户但日历互不共享，且刻意不支持共享、CalDAV 与双向同步。部署需域名和提供 HTTPS 的反向代理。README 说明代码主要由 AI 辅助编写、仅部分经人工审查，不建议用于关键系统。",
+   "highlights": [
+    "支持重复事件、时区、全天多日事件，提醒通过 Web Push 和邮件送达且重启后不重复发送",
+    "支持 .ics 文件导入导出、每日历秘密订阅地址及只读订阅外部日历",
+    "账户体系包含邀请链接、TOTP 两步验证、OIDC 单点登录和可选拦截码"
+   ],
+   "use_cases": [
+    "个人或家庭内网自托管日历，用 Docker 单容器部署并配合反向代理使用",
+    "需要从其他应用订阅日历（如公共假日）或导入导出 .ics 文件",
+    "已有 OIDC 服务商（如 Keycloak、Authentik）的环境接入单点登录"
+   ]
+  },
+  "sha": "8a9366529780",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b1b1be07be8d": {
+  "identity": {
+   "one_liner": "基于 PHP/Hleb2 框架的博客发布系统，含 Twig 主题、EditorJS 编辑器与插件机制",
+   "review": "这是一个用 PHP 8.2+ 和 MySQL/MariaDB 构建的发布系统，提供 Twig 主题、EditorJS 编辑器、线程评论、WebP 图片处理及 SEO/分析功能。描述指出领域逻辑通过小接口与框架解耦，便于测试和替换。README 提供浏览器向导（/install.php）与 SSH 命令行两种安装方式，迁移在 PHP 内部执行，无需控制台。适合自托管博客的搭建者使用。",
+   "highlights": [
+    "提供 WordPress 风格的 Hook API（actions/filters）插件系统，插件以 ZIP 上传安装，内置 feeds、karma、series、yookassa 等插件",
+    "支持帖子多级可见性（公开/不列出/仅成员/私密/密码保护）、草稿、定时发布、修订版本与自动保存",
+    "内置安装向导，迁移在 PHP 内运行（无 exec()），自动生成 .env；支持 ZIP 更新并带备份与回滚"
+   ],
+   "use_cases": [
+    "在共享主机或独立服务器上自托管博客，通过浏览器安装向导或 SSH 命令完成部署",
+    "需要多语言内容、付费文章（YooKassa/Robokassa 支付插件）或 IndieWeb Webmention 的发布站点",
+    "需要多角色后台（管理员/编辑/版主/分区版主）、评论审核与反垃圾机制的社区型博客"
+   ]
+  },
+  "sha": "b1b1be07be8d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

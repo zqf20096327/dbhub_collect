@@ -3555,5 +3555,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c0fec5a12e14": {
+  "identity": {
+   "one_liner": "基于终端的 SQL Server 管理工具，单可执行文件跨平台运行",
+   "review": "goSSMS 是一个用 Go 编写的终端版 SQL Server 管理应用，分发为单个可执行文件，不需要安装器、SQL 客户端工具或独立数据库驱动，可在 Linux、macOS 和 Windows 上运行。面向需要在终端中管理 SQL Server（2016 SP1 及更高版本）、Azure SQL 托管实例和 Microsoft Fabric 数据仓库的用户。它提供带 IntelliSense 的查询编辑器、对象资源管理器、活动监视器和执行计划视图；命令行模式支持通过配置文件限制可执行的语句类别（Read/Write/DDL/Admin）。运行需要 UTF-8、256 色终端和网络连接。",
+   "highlights": [
+    "提供带上下文感知 IntelliSense（含标量 UDF）的查询编辑器、结果网格、对象资源管理器和活动监视器（含阻塞树与 Kill Process）",
+    "支持 SQL Server 2016 SP1 及更高版本、Azure SQL 托管实例和 Microsoft Fabric 数据仓库；命令行模式以 JSON 封装输出，可按 profile 限制语句级别",
+    "以单个可执行文件分发（amd64/arm64），提供 Homebrew、winget/微软商店和直接下载安装方式；保存的密码使用 AES-256-GCM 加密"
+   ],
+   "use_cases": [
+    "在 Linux 或 macOS 终端中连接和管理 SQL Server 数据库",
+    "通过命令行命令与 JSON 输出编写脚本或供 AI 代理调用",
+    "在受限权限环境下浏览对象、查看只读详情和执行计划分析"
+   ]
+  },
+  "sha": "c0fec5a12e14",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc945ad5cf17": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的加密行情看盘、SMC 回测与受控交易侧栏插件",
+   "review": "这是一个 DSH 插件，在侧栏与对话中提供币安现货与永续的公开行情查看、SMC 结构识别、四维多因子评分，以及基于本机 SQLite 历史数据的策略回测，面向使用 DeepSeek Harness 且 Node.js >= 22.22 的用户。写操作经确认卡片执行，自主交易默认关闭需显式开启；README 声明不构成投资建议。",
+   "highlights": [
+    "免登录直连现货与 U 本位/币本位公开行情流，支持 1 分钟至 1 周 K 线、MA/EMA/BOLL/MACD/RSI/KDJ/ATR 指标、盘口深度、资金费率、持仓量与多空比",
+    "本地规则引擎识别 BOS/CHoCH/FVG/订单块/流动性扫取并运行结构/趋势/量价/资金四维评分，基于币安公开历史归档执行含样本内外切分与资金费、滑点计入的回测",
+    "注册 21 个对话工具与 1 个内置技能，支持零 Token 事件唤醒 Hook；写操作生成待本人点击的确认卡片，trade_plan 默认手动确认并强制本地托管止损与硬风控约束"
+   ],
+   "use_cases": [
+    "在 DeepSeek Harness 侧栏查看加密现货与永续行情、盘口与衍生品数据",
+    "在本机进行 SMC 结构识别、多因子评分与历史策略回测研究",
+    "需要本人确认交易与硬风控护栏的模拟盘/实盘交易计划托管"
+   ]
+  },
+  "sha": "dc945ad5cf17",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e3f120854d0f": {
+  "identity": {
+   "one_liner": "面向任意 JDBC 数据库的 MCP 写入防护网关",
+   "review": "这是一个 Node.js + Java 桥实现的 MCP 服务器，供 AI 客户端（Claude Desktop、Cursor、DSH 等）通过 MCP 协议查询和写入任意 JDBC 数据库。核心机制包括四级权限分层、强制 WHERE 校验、DML 默认干跑回滚、maxAffected 行数守卫及 audit.jsonl 审计日志，所有规则在 MCP 与 CLI 走同一代码路径。依赖 Node.js ≥20 与 Java 17+，需 JRE 即可运行。",
+   "highlights": [
+    "支持 11 种驱动族与 26 个方言别名，可用 url + driverClass 接入任意 JDBC 数据库",
+    "写入默认干跑（执行后回滚并报告影响行数），超过 maxAffected（默认 1000 行）自动回滚",
+    "所有写入（含被拒绝的操作）追加写入 audit.jsonl，支持按大小轮转"
+   ],
+   "use_cases": [
+    "让 AI 代理对 DM8、MySQL、PostgreSQL、Oracle 等数据库执行受控查询与数据修正",
+    "需要迁移、修复类写操作但要求确认流程与完整审计记录的运维场景",
+    "无 MCP 客户端时通过 CLI 执行带 --reason 和 --confirm 的受控写入"
+   ]
+  },
+  "sha": "e3f120854d0f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

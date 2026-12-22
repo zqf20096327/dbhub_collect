@@ -4068,5 +4068,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2487a9766463": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的开源上下文服务，将对话与文档转为可检索、可溯源的记忆",
+   "review": "PowerContext 是 OceanBase 开源的上下文管理服务（Apache 2.0），将对话、文档和工作记录处理成可搜索、可溯源的记忆，供 Agent 后续会话召回。支持多 Agent 在同一 Scope 内共享记忆与交接工作，记忆提取规则可按 Scope 定制并保留修订版本。需 Python 3.11+、uv，可经 HTTP/MCP/SDK/网关接入，存储支持 SQLite、OceanBase 或 seekDB；Windows 支持为实验性。",
+   "highlights": [
+    "在 24 个 SWE-bench Pro 任务上，含记忆生成的总 token 减少 32.57%，两组解决相同任务数",
+    "每条记忆可回溯至来源证据与具体修订版本，生成的经验与技能经审核后方可召回",
+    "通过 hooks、MCP、SDK 或可选网关接入，支持 Scope 级数据隔离与细粒度访问控制"
+   ],
+   "use_cases": [
+    "编码 Agent 跨会话延续任务进度，Codex、Claude Code、OpenCode 共享同一 Scope 记忆",
+    "企业文档转为可检索知识库，召回结果指向原文具体位置",
+    "按业务用户 ID 构建个人画像，供 LangChain/LangGraph 应用召回"
+   ]
+  },
+  "sha": "2487a9766463",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0f0cdfe0c7d1": {
+  "identity": {
+   "one_liner": "Rust 编写的分析型 SQL 引擎，支持 Parquet/Iceberg 列式格式查询与集群运行。",
+   "review": "GooseDB 是用 Rust 编写的开源分析型 SQL 引擎（Apache-2.0），单二进制即可查询本地 Parquet、CSV、JSONL 与 Apache Iceberg 表，也可通过 coordinator/worker 组成集群，并支持内嵌于 Python、C11 与 Rust 使用。配置通过 Goosefile 声明挂载与凭据。README 明确警告项目尚未达到生产可用状态，仅建议用于评估、基准测试与实验，API 与存储格式可能变更。",
+   "highlights": [
+    "支持读取和写入 Parquet、Apache Iceberg（v2/v3）、JSONL、CSV，可访问本地 NVMe 及 s3://、gs://、az:// 对象存储，包含免 catalog 的 iceberg-s3 表",
+    "提供单二进制 CLI、pygoose Python 包（零第三方 Python 依赖、零拷贝导出 Arrow）、C11 ABI、Rust 库及 TypeScript/Go HTTP SDK 等多种使用方式",
+    "集群模式由单个 coordinator 管理弹性 worker 池，支持基于信用的背压、内存限制、磁盘 spill、RBAC/OIDC 认证，并内置 Web Console 与 goose perf HTML 性能画像"
+   ],
+   "use_cases": [
+    "在本地或对象存储上对 Parquet、Iceberg、CSV、JSONL 文件执行 SQL 分析查询与格式转换（COPY ... TO）",
+    "在 Python 数据处理流程中嵌入 SQL 引擎并零拷贝导出 Arrow 数据到 PyArrow/Polars",
+    "搭建 1 个 coordinator 加多个 worker 的集群运行交互式或后台 detached SQL 作业"
+   ]
+  },
+  "sha": "0f0cdfe0c7d1",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ec4a3d92762": {
+  "identity": {
+   "one_liner": "复用 Milvus Java SDK 对象模型、经 JDBC 对接 openGauss 向量能力的兼容 SDK",
+   "review": "该 SDK 面向需要从 Milvus 迁移或基于 openGauss 构建向量检索应用的 Java 开发者，复用 milvus-sdk-java 3.0.12 的请求/返回对象，通过 JDBC 接口连接 openGauss，入口类为 OpenGaussMilvusClient。需 Java 8+ 与 Maven 3.6.3+，经 mvn install 本地安装后以 0.1.0-SNAPSHOT 依赖引入，运行需已启用向量能力的 openGauss 实例，源码遵循 MulanPSL-2.0 许可证。",
+   "highlights": [
+    "复用 io.milvus:milvus-sdk-java:3.0.12 的请求/返回对象与向量类型，经标准 JDBC 接口对接 openGauss",
+    "支持稠密/低精度/二进制/稀疏向量检索、HNSW/IVF 索引、RRF 与 Weighted 混合检索、BM25、JSON/动态字段与部分更新",
+    "提供数据类型映射规则文档与已有 Milvus 应用的依赖替换、代码迁移说明"
+   ],
+   "use_cases": [
+    "已有 Milvus Java 应用替换依赖后对接 openGauss 向量数据库",
+    "基于 openGauss 向量能力构建稠密/稀疏/混合检索应用",
+    "集合生命周期管理、实体 CRUD 与多路混合检索的开发场景"
+   ]
+  },
+  "sha": "7ec4a3d92762",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

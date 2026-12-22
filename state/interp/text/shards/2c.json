@@ -4230,5 +4230,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9ce475360246": {
+  "identity": {
+   "one_liner": "自托管数据库备份工具，支持 PITR 时点恢复与还原验证",
+   "review": "Databasus 是一个 Apache 2.0 许可的自托管备份工具，用于 PostgreSQL、MySQL、MariaDB、MongoDB 和 SQLite 的备份。它提供物理（全量+增量+WAL 流式）与逻辑两种备份类型，支持时点恢复（PITR），并通过启动容器执行真实还原来验证备份可用性。部署方式包括安装脚本、Docker、Docker Compose 与 Helm。需注意：物理备份仅支持 PostgreSQL 17-19，逻辑备份支持 PostgreSQL 12-16。",
+   "highlights": [
+    "提供物理备份（全量+增量+WAL 流式，实现 PITR）与逻辑备份两种类型，支持 Patroni 和 CloudNativePG 集群主从切换后的时间线延续",
+    "通过启动数据库容器执行真实还原并核对表行数来验证备份，可按计划或每次备份后触发",
+    "支持本地、S3、Azure Blob Storage、FTP、SFTP 等多存储目标同时写入，提供时间段/数量/GFS/容量上限等保留策略，备份文件使用 AES-256-GCM 加密"
+   ],
+   "use_cases": [
+    "需要 PITR 时点恢复与低 RPO/RTO 灾备方案的 PostgreSQL 运维场景",
+    "运行在 Patroni 或 CloudNativePG 高可用集群上、需在主库切换后继续备份链的环境",
+    "需要多存储副本、GFS 分层保留和定期还原验证的自托管数据库备份管理"
+   ]
+  },
+  "sha": "9ce475360246",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

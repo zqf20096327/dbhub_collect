@@ -4359,5 +4359,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9cd2fbbf2d6e": {
+  "identity": {
+   "one_liner": "基于 SolarEdge API 的太阳能电站指标自动化采集与 Grafana 可视化方案",
+   "review": "该项目通过 .NET Web API 调用 SolarEdge 监控 API，将电站概览与发电明细存入 MySQL，由 Quartz 定时任务按 cron 计划更新数据，并以 Grafana 仪表盘展示，支持 Docker/Podman 一键编排。凭据经环境变量或 user-secrets 注入，API 密钥不入库。适用于已拥有 SolarEdge 账户并希望本地自托管监控面板的用户。注意每日 API 调用限额为每站点 300 次。",
+   "highlights": [
+    "由 Quartz 定时任务按可配置的 cron 表达式自动更新概览与当日发电明细，启动时自动建库并回填历史数据",
+    "更新接口按每年一次请求的粒度拉取日期范围数据，并处理 SolarEdge 拒绝请求时的 502 错误返回",
+    "站点时区可配置（IANA id），周起始日为周一，任务调度与日期边界均遵循站点时区"
+   ],
+   "use_cases": [
+    "为家用 SolarEdge 光伏系统搭建本地自托管的发电指标监控面板",
+    "通过本地 Swagger 端点（http://localhost:9900）按自定义日期范围拉取与更新历史发电数据",
+    "在 Docker/Podman 环境中以容器化方式长期运行数据采集、MySQL 存储与 Grafana 展示栈"
+   ]
+  },
+  "sha": "9cd2fbbf2d6e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4127,5 +4127,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fb210be00800": {
+  "identity": {
+   "one_liner": "开源网站分析工具，集成会话回放、热图、错误追踪与可用性监控",
+   "review": "Betterlytics 是一个基于 Rust、Next.js、ClickHouse 和 PostgreSQL 构建的开源网站分析工具，采用 AGPL-3.0 许可证。它提供页面浏览、会话回放、热图、漏斗、错误追踪、Core Web Vitals 和可用性监控等功能，以无 Cookie 方式采集数据。可使用托管云服务（位于欧盟）或通过 Docker 自托管。适用于需要网站流量分析与隐私合规监测的团队。",
+   "highlights": [
+    "提供页面浏览、访客、跳出率、流量来源、自定义事件等核心分析，以及会话回放、热图、用户旅程和漏斗等高级分析",
+    "实现无 Cookie 追踪，包含 Core Web Vitals（LCP、INP、CLS、TTFB）监测、正常运行时间与 SSL 证书监控、客户端错误自动分组与堆栈追踪",
+    "支持基于角色的访问控制、双因素认证、OAuth 登录、自托管，并内置 MCP 服务器供 MCP 客户端查询数据"
+   ],
+   "use_cases": [
+    "需要整合流量统计、会话回放、错误追踪与性能监控的网站分析",
+    "面向 GDPR/CCPA 等合规要求、需要无 Cookie 采集或将数据保留在自有服务器的团队",
+    "需要将分析数据接入 Claude 等 MCP 客户端进行查询的场景"
+   ]
+  },
+  "sha": "fb210be00800",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "90189e686bbe": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的 MCP 工具服务器，单一二进制捆绑 46 个工具",
+   "review": "agent-tool 是一个 MCP 工具服务器，面向 Claude Code、Cursor、Codex CLI 等 MCP 兼容代理。它提供编码感知的文件读写编辑、进程管理、SSH/SFTP、数据库查询、DAP 调试器和静态二进制分析等 46 个工具，通过 profile（core/core-lite/coding/remote/analysis/full）按需暴露工具以控制上下文占用，文本响应默认截断在 32K 字符并支持分页。",
+   "highlights": [
+    "编码感知的文件工具：Edit/Read/Write 支持 EUC-KR、Shift-JIS、GB18030 等编码与缩进风格保留，含 ConvertEncoding 编码转换",
+    "静态二进制分析：支持 PE/ELF/Mach-O 反汇编、基于 PDB/DWARF 类型反编译为 C、xref、函数边界与调用图",
+    "SSH/SFTP 执行与文件传输、DAP 协议调试器（已测试 dlv/debugpy/codelldb）、MySQL/PostgreSQL/SQL Server/Oracle/Redis/MQTT/Kafka 访问"
+   ],
+   "use_cases": [
+    "维护使用 Tab 缩进或非 UTF-8 遗留编码的项目文件",
+    "需要 AI 代理执行远程 SSH 命令、数据库查询或消息队列操作",
+    "对 PE/ELF 二进制进行逆向分析或通过 DAP 适配器交互式调试 Go/Python/C++ 程序"
+   ]
+  },
+  "sha": "90189e686bbe",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af1508243381": {
+  "identity": {
+   "one_liner": "Java 事务性发件箱库：同事务写 PostgreSQL，relay 轮询发布 Kafka",
+   "review": "Tandem 是实现 Transactional Outbox 模式的 Java 库：在修改领域数据的同一事务中向 outbox 表插入事件，由独立 relay 轮询并发布到 Kafka，保证至少一次送达与按聚合排序，无需 CDC 或 Kafka Connect。面向 Java/Spring Boot 开发者，提供自动配置、Admin API、CLI 及 JPA/Modulith 示例；要求 Java 17+ 与 Docker 运行示例，消费方需具备幂等处理能力。",
+   "highlights": [
+    "在同一数据库事务内写入领域变更与 outbox 行，由 relay 轮询发布到 Kafka，at-least-once 且保留 per-aggregate 顺序",
+    "提供 Spring Boot 自动配置、Admin API（查询/重放/丢弃）、tandem-cli 命令行工具与 Micrometer/OpenTelemetry 可观测性",
+    "附带 JPA、Spring Modulith、benchmark 等多个可运行示例，通过 Testcontainers 启动真实 PostgreSQL 与 Kafka"
+   ],
+   "use_cases": [
+    "微服务中需要将数据库变更可靠发布为 Kafka 事件且避免双写的场景",
+    "不希望运维 Kafka Connect/CDC 基础设施、仅用现有 PostgreSQL 与 Kafka 的团队",
+    "需要按聚合键保持事件顺序并对积压、失败消息进行查询与重放运维的分布式系统"
+   ]
+  },
+  "sha": "af1508243381",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d6c0a396b55f": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的分叉数据库，通过扩展实现分表、账本与集群控制平面。",
+   "review": "KingresDB 是源自 PostgreSQL 的数据库发行版，通过 contrib 扩展增加表分片、带独立校验器的防篡改账本、含 REST API 与 Web 控制台的集群控制平面，以及近似聚合、时间分区、列式存储等分析扩展。以 .deb、RPM、容器镜像分发，自身代码采用 AGPL-3.0-only 许可，PostgreSQL 部分保留原许可。",
+   "highlights": [
+    "提供跨服务器分表、防篡改账本及独立校验器，新行为主要实现在 contrib/kingres_* 扩展中",
+    "每个节点在 REST 端口提供 Web 控制台，覆盖集群健康、分片、备份、故障转移、角色与 SQL 工作台",
+    "支持从 PostgreSQL、MySQL、MariaDB、SQL Server、Oracle 和 Db2 的变更数据捕获（kingres-cdc 包），并捆绑 pgvector、pg_cron、pgaudit"
+   ],
+   "use_cases": [
+    "需要在多个服务器间分片表并通过 REST API/Web 控制台管理集群的场景",
+    "需要保留防篡改账本表并进行审计校验的场景",
+    "需要从多种数据库（PostgreSQL、MySQL、Oracle 等）进行变更数据捕获或数据库克隆、快照与在线迁移的场景"
+   ]
+  },
+  "sha": "d6c0a396b55f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10a9e31e9385": {
+  "identity": {
+   "one_liner": "基于 TypeScript 模型与 PostgreSQL 的开源业务应用/ERP 平台",
+   "review": "TypeSer 是一个 Apache 2.0 开源平台，用于构建业务应用、内部工具与 ERP。开发者从单个 TypeScript 模型出发，平台在运行时生成并迁移 PostgreSQL 表结构、React 列表视图与表单，同时定义自定义 API 和 MCP 工具。生产环境需要 PostgreSQL 与 Java（Java 作为中间层与 Web 服务器，无需编写 Java 代码）。可通过 Docker Compose 或 npm 快速启动，附带 Warehouse、Restaurant 等示例应用。",
+   "highlights": [
+    "从单一 TypeScript 模型生成 PostgreSQL 表结构、React 列表/表单、API 及 MCP 工具",
+    "数据交换计划追踪各接收方变更，支持异构应用间双向数据交换",
+    "模型变更发布时按稳定数值类型与字段代码匹配 PostgreSQL，重命名保留数据，表重建在单事务内切换"
+   ],
+   "use_cases": [
+    "围绕业务流程逐步构建自定义 ERP 或内部工具",
+    "在不影响现有系统的情况下迁移遗留业务流程，通过适配器接入旧软件",
+    "多个 Web 应用共享同一 PostgreSQL 数据并按权限控制读写"
+   ]
+  },
+  "sha": "10a9e31e9385",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de0b4f487d63": {
+  "identity": {
+   "one_liner": "macOS/Linux 本地开发环境工具，为每个项目文件夹提供 HTTPS 域名与独立 PHP/MySQL",
+   "review": "LocalSites 是 MIT 许可的开源本地开发环境工具，运行于 macOS 与 Linux（beta）。将文件夹放入 ~/Sites 后自动获得 https://name.test 地址，每个项目拥有独立 PHP 版本（7.1–8.5）、PHP-FPM 池和 MySQL 登录，支持 Apache/Nginx。内置 Git 面板、数据浏览器、worktree 站点和 MCP server，供 AI 编码代理经用户批准后操作本地栈。",
+   "highlights": [
+    "每个项目文件夹映射为 https://<folder>.test 地址，支持 PHP 7.1–8.5 按项目切换，可选 Apache 或 Nginx",
+    "提供 MCP server，AI 代理可列出项目、切换 PHP、读取日志和运行健康检查，风险操作需用户批准",
+    "内置 MySQL 8.4 LTS 数据浏览器（默认只读）、Git 面板（分支/提交/PR 状态）与 worktree 独立站点"
+   ],
+   "use_cases": [
+    "本机并行开发多个 PHP/Laravel/WordPress/Next.js 项目",
+    "让 Claude、Cursor 等 AI 编码代理通过 MCP 操作本地开发栈",
+    "将运行中的本地站点通过隧道共享给客户或测试 webhook"
+   ]
+  },
+  "sha": "de0b4f487d63",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

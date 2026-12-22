@@ -38987,5 +38987,1168 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "6f25891c147a+2": {
+  "fn": "chyrp/chyrp",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "equal",
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    "delete",
+    1,
+    2,
+    1,
+    1
+   ],
+   [
+    "equal",
+    2,
+    7,
+    1,
+    6
+   ],
+   [
+    "replace",
+    7,
+    8,
+    6,
+    7,
+    [
+     "What's new in each release is in the changelog."
+    ]
+   ],
+   [
+    "equal",
+    8,
+    10,
+    7,
+    9
+   ],
+   [
+    "delete",
+    10,
+    11,
+    9,
+    9
+   ],
+   [
+    "equal",
+    11,
+    13,
+    9,
+    11
+   ],
+   [
+    "replace",
+    13,
+    15,
+    11,
+    13,
+    [
+     " * The extension for your database: MySQLi for MySQL/MariaDB, PDO with `pdo_pgsql` for PostgreSQL, or PDO with `pdo_sqlite` for SQLite.",
+     " * The GD extension, for photo thumbnails."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    17,
+    13,
+    15
+   ],
+   [
+    "replace",
+    17,
+    19,
+    15,
+    17,
+    [
+     " * **Apache:** enable `mod_rewrite`; the installer writes the `.htaccess` file for you.",
+     " * **nginx:** send unknown paths to `index.php`:"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    17,
+    18
+   ],
+   [
+    "replace",
+    20,
+    23,
+    18,
+    21,
+    [
+     " location / {",
+     " try_files $uri $uri/ /index.php?$args;",
+     " }"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    21,
+    22
+   ],
+   [
+    "replace",
+    24,
+    25,
+    22,
+    23,
+    [
+     " nginx doesn't read `uploads/.htaccess`, so add its rules to the server block too. Use `/blog/uploads/` instead if Chyrp is in a `/blog/` subfolder; the block takes precedence over the location that runs PHP wherever you put it:"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    23,
+    24
+   ],
+   [
+    "replace",
+    26,
+    32,
+    24,
+    30,
+    [
+     " location ^~ /uploads/ {",
+     " add_header X-Content-Type-Options \"nosniff\" always;",
+     " location ~* \\.(php\\d*|pht|phtm|phtml|phar|phps|pgif|shtml|shtm|stm|cgi|fcgi|pl|py|rb|sh|asp|aspx|jsp)(\\.|$) {",
+     " deny all;",
+     " }",
+     " }"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    36,
+    30,
+    34
+   ],
+   [
+    "delete",
+    36,
+    37,
+    34,
+    34
+   ],
+   [
+    "equal",
+    37,
+    38,
+    34,
+    35
+   ],
+   [
+    "replace",
+    38,
+    39,
+    35,
+    36,
+    [
+     "1. Download the latest `chyrp-X.Y.Z.zip` (or `.tar.gz`) from the releases page. Each archive has a `.sha256` file you can use to check the download."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    48,
+    36,
+    45
+   ],
+   [
+    "delete",
+    48,
+    49,
+    45,
+    45
+   ],
+   [
+    "equal",
+    49,
+    50,
+    45,
+    46
+   ],
+   [
+    "replace",
+    50,
+    51,
+    46,
+    47,
+    [
+     "Keeping Chyrp up to date keeps your blog safe. Read the upgrade notes in the changelog first; some releases need extra steps (for example, reCAPTCHA keys in 2.6)."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    53,
+    47,
+    49
+   ],
+   [
+    "replace",
+    53,
+    55,
+    49,
+    51,
+    [
+     "2. Download the latest release from the releases page.",
+     "3. Copy your config files 1 and the `uploads/` folder somewhere safe, and your own `favicon.ico` if you have one."
+    ]
+   ],
+   [
+    "equal",
+    55,
+    61,
+    51,
+    57
+   ],
+   [
+    "replace",
+    61,
+    62,
+    57,
+    58,
+    [
+     " 1 Depending on the version you're upgrading from, any of these in `includes/`: `config.yaml.php`, `database.yaml.php`, `config.yml.php`, `database.yml.php`, `config.php`, `database.php`."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    64,
+    58,
+    60
+   ],
+   [
+    "delete",
+    64,
+    65,
+    60,
+    60
+   ],
+   [
+    "equal",
+    65,
+    99,
+    60,
+    94
+   ],
+   [
+    "replace",
+    99,
+    100,
+    94,
+    95,
+    [
+     "Other modules can add or remove addresses with the `sitemap_urls` filter. It receives the list of entries, each an array with a `loc` (the full address, not escaped) and optionally a `lastmod` (a W3C date)."
+    ]
+   ],
+   [
+    "equal",
+    100,
+    116,
+    95,
+    111
+   ],
+   [
+    "delete",
+    116,
+    117,
+    111,
+    111
+   ],
+   [
+    "equal",
+    117,
+    118,
+    111,
+    112
+   ],
+   [
+    "replace",
+    118,
+    119,
+    112,
+    113,
+    [
+     "You need only PHP to run Chyrp. To work on it, you also need Composer and Node.js with npm. Third-party libraries come from Composer and npm, and the parts Chyrp needs are built into `includes/lib/` and committed, so that installing Chyrp never needs either tool."
+    ]
+   ],
+   [
+    "equal",
+    119,
+    122,
+    113,
+    116
+   ],
+   [
+    "replace",
+    122,
+    123,
+    116,
+    117,
+    [
+     "The repository includes a DDEV configuration (PHP 8.6, nginx and MariaDB 11.8):"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    124,
+    117,
+    118
+   ],
+   [
+    "replace",
+    124,
+    126,
+    118,
+    120,
+    [
+     " ddev start",
+     " composer install && npm ci --ignore-scripts"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    131,
+    120,
+    125
+   ],
+   [
+    "replace",
+    131,
+    132,
+    125,
+    126,
+    [
+     " ddev exec php tools/seed.php --fresh"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    137,
+    126,
+    131
+   ],
+   [
+    "replace",
+    137,
+    139,
+    131,
+    133,
+    [
+     " ddev chyrp-db pgsql # or sqlite, or mysql to go back",
+     " ddev chyrp-db # show the active database"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    144,
+    133,
+    138
+   ],
+   [
+    "replace",
+    144,
+    145,
+    138,
+    139,
+    [
+     "|Command|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    139,
+    140
+   ],
+   [
+    "replace",
+    146,
+    157,
+    140,
+    151,
+    [
+     "|`composer run build`|Copy the PHP packages' code into `includes/lib/packages/`.|",
+     "|`npm run build`|Build the browser libraries (jQuery, jQuery UI, the Tiptap editor, Pico CSS) into `includes/lib/`, and the Theme Editor's code editor (CodeMirror) into its module.|",
+     "|`composer test`|Run the unit tests, and the HTTP tests against a running site (see below).|",
+     "|`ddev chyrp-test`|Run the HTTP tests on a new site that's deleted afterwards (see below).|",
+     "|`composer run whitespace`|Check for whitespace problems; add `-- --fix` to fix them.|",
+     "|`composer run style`|Check PHP against STYLE; add `-- --diff=develop` to check only your changes, and `--fix` to fix what can be fixed automatically. CI checks the lines a pull request adds.|",
+     "|`composer run gettext`|Regenerate the translation templates (`locale/en_US.pot`).|",
+     "|`composer run triggers`|Regenerate `triggers_list`, the list of triggers and filters.|",
+     "|`composer run seed`|Fill the site with sample content (see above; run it where the database is reachable, e.g. `ddev composer run seed -- --fresh`).|",
+     "|`composer release`|Build and verify the release archives in `dist/`.|",
+     "|`composer publish`|Release a new version on GitHub (see below).|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    167,
+    151,
+    161
+   ],
+   [
+    "replace",
+    167,
+    169,
+    161,
+    163,
+    [
+     " ddev chyrp-test # on MariaDB; or add pgsql or sqlite",
+     " ddev chyrp-test sqlite --filter SearchTest # PHPUnit's options work too"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    170,
+    163,
+    164
+   ],
+   [
+    "replace",
+    170,
+    171,
+    164,
+    165,
+    [
+     " To run them on an existing site instead, by default the DDEV one:"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    172,
+    165,
+    166
+   ],
+   [
+    "replace",
+    172,
+    173,
+    166,
+    167,
+    [
+     " CHYRP_TEST_LOGIN=admin CHYRP_TEST_PASSWORD=… composer test"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    174,
+    167,
+    168
+   ],
+   [
+    "replace",
+    174,
+    175,
+    168,
+    169,
+    [
+     " Set `CHYRP_TEST_URL` to test another site. Without a login, only the tests for visitors run. The tests delete the posts and pages they create, but some switch modules on and off or change settings, and a test that fails can leave things behind. Some also expect a site set up as in CI. Don't run them on a site you care about."
+    ]
+   ],
+   [
+    "equal",
+    175,
+    178,
+    169,
+    172
+   ],
+   [
+    "replace",
+    178,
+    179,
+    172,
+    173,
+    [
+     "Add what changed under an `## Unreleased` heading in CHANGELOG.md as you go. To release:"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    173,
+    174
+   ],
+   [
+    "replace",
+    180,
+    182,
+    174,
+    176,
+    [
+     " composer publish -- minor --dry-run # check everything first",
+     " composer publish -- minor # then do it"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    185,
+    176,
+    179
+   ],
+   [
+    "replace",
+    185,
+    186,
+    179,
+    180,
+    [
+     "Once the release is on `main`, it sends a `chyrp-release` repository dispatch, with the tag as `client_payload.tag`, to each repository you list in the `chyrp.notify` git setting (`git config --add chyrp.notify OWNER/REPO`), so a site or fork built on Chyrp can bring the release in."
+    ]
+   ],
+   [
+    "equal",
+    186,
+    190,
+    180,
+    184
+   ],
+   [
+    "delete",
+    190,
+    191,
+    184,
+    184
+   ],
+   [
+    "equal",
+    191,
+    192,
+    184,
+    185
+   ],
+   [
+    "replace",
+    192,
+    193,
+    185,
+    186,
+    [
+     "Contributions are welcome: fork the repository, make your changes on a branch from `develop`, and open a pull request against `develop`. Please follow the coding style and read CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    193,
+    194,
+    186,
+    187
+   ],
+   [
+    "replace",
+    194,
+    195,
+    187,
+    188,
+    [
+     "Open work is tracked on the public Chyrp 2.x project board. Issues in **Ready** have acceptance criteria and are good to pick up. Report security problems privately; see SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    195,
+    197,
+    188,
+    190
+   ],
+   [
+    "delete",
+    197,
+    198,
+    190,
+    190
+   ],
+   [
+    "equal",
+    198,
+    203,
+    190,
+    195
+   ],
+   [
+    "delete",
+    203,
+    204,
+    195,
+    195
+   ],
+   [
+    "equal",
+    204,
+    205,
+    195,
+    196
+   ],
+   [
+    "replace",
+    205,
+    206,
+    196,
+    197,
+    [
+     "Chyrp is free software under the MIT license; see COPYING."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "a89ffcfc8846+2": {
+  "fn": "CuriousLearner/django-postgres-anonymizer",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    15,
+    2,
+    15,
+    [
+     "Tests",
+     "Coverage",
+     "License",
+     "Downloads",
+     "Python",
+     "Maintained",
+     "PyPI version",
+     "PRs Welcome",
+     "Python versions",
+     "Django versions",
+     "GitHub stars",
+     "Security: bandit",
+     "Code style: ruff"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    47,
+    15,
+    47
+   ],
+   [
+    "replace",
+    47,
+    54,
+    47,
+    48,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    71,
+    48,
+    65
+   ],
+   [
+    "replace",
+    71,
+    90,
+    65,
+    66,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    96,
+    66,
+    72
+   ],
+   [
+    "replace",
+    96,
+    97,
+    72,
+    73,
+    [
+     "**📖 Full Documentation**"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    98,
+    73,
+    74
+   ],
+   [
+    "replace",
+    98,
+    104,
+    74,
+    80,
+    [
+     "- **Installation Guide** - PostgreSQL setup and package installation",
+     "- **Quick Start** - Get running in 10 minutes",
+     "- **Configuration** - 12-factor compliant settings",
+     "- **User Guides** - Middleware, context managers, decorators",
+     "- **Examples** - Real-world use cases",
+     "- **API Reference** - Complete API documentation"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    169,
+    80,
+    145
+   ],
+   [
+    "replace",
+    169,
+    171,
+    145,
+    147,
+    [
+     "- **PostgreSQL** 14+ (15+ with Django 6.1) with the Anonymizer extension 2.0+, loaded through `shared_preload_libraries` or `session_preload_libraries`. Use its latest release, which fixes several masking bypasses.",
+     "- A PostgreSQL driver for Django: psycopg 3 (recommended) or psycopg2"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    174,
+    147,
+    150
+   ],
+   [
+    "replace",
+    174,
+    182,
+    150,
+    158,
+    [
+     "|Platform|Support|Notes|",
+     "|----------|---------|-------|",
+     "|**Self-hosted PostgreSQL**|✅ Full|Recommended for production|",
+     "|**Docker**|✅ Full|Pre-built images available|",
+     "|**AWS RDS**|❌ Limited|Extension requires superuser|",
+     "|**Azure PostgreSQL**|❌ Limited|Extension not available|",
+     "|**Google Cloud SQL**|❌ Limited|Extension not available|",
+     "|**Heroku Postgres**|❌ Limited|Extension not available|"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    200,
+    158,
+    176
+   ],
+   [
+    "replace",
+    200,
+    201,
+    176,
+    177,
+    [
+     "We welcome contributions! See our Contributing Guide for details."
+    ]
+   ],
+   [
+    "equal",
+    201,
+    202,
+    177,
+    178
+   ],
+   [
+    "replace",
+    202,
+    204,
+    178,
+    180,
+    [
+     "- **🐛 Bug Reports** - GitHub Issues",
+     "- **💡 Feature Requests** - GitHub Discussions"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    208,
+    180,
+    184
+   ],
+   [
+    "replace",
+    208,
+    209,
+    184,
+    185,
+    [
+     "BSD-3-Clause License. See LICENSE for details."
+    ]
+   ],
+   [
+    "equal",
+    209,
+    212,
+    185,
+    188
+   ],
+   [
+    "replace",
+    212,
+    213,
+    188,
+    189,
+    [
+     "- PostgreSQL Anonymizer - Core anonymization engine"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    216,
+    189,
+    192
+   ],
+   [
+    "delete",
+    216,
+    218,
+    192,
+    192
+   ],
+   [
+    "equal",
+    218,
+    220,
+    192,
+    194
+   ],
+   [
+    "replace",
+    220,
+    221,
+    194,
+    195,
+    [
+     "**📚 Read the Docs | 🐛 Report Issues | 💬 Discussions**"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "4c1e623a6005+2": {
+  "fn": "8KOHAN/RogerHoney",
+  "clean_ver": "2",
+  "raw_lines": 17,
+  "ops": [
+   [
+    "replace",
+    0,
+    17,
+    0,
+    3,
+    [
+     "ROGER HONEY ",
+     " Онлайн-вітрина продуктів бджільництва ",
+     " Каталог продукції, особисті кабінети та інструменти керування контентом в одному вебзастосунку. "
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    3,
+    4
+   ],
+   [
+    "replace",
+    18,
+    19,
+    4,
+    14,
+    [
+     " Відкрити сайт ",
+     " &nbsp;·&nbsp;",
+     " Документація API ",
+     "",
+     " React",
+     " TypeScript",
+     " Vite",
+     " Django",
+     " Django REST Framework",
+     " PostgreSQL"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    51,
+    14,
+    46
+   ],
+   [
+    "replace",
+    51,
+    61,
+    46,
+    56,
+    [
+     "|Частина|Технології|",
+     "|---|---|",
+     "|Frontend|React 18, TypeScript, Vite, React Router|",
+     "|Локалізація інтерфейсу|i18next, react-i18next|",
+     "|Backend|Python, Django 5.2, Django REST Framework|",
+     "|API-документація|drf-spectacular, OpenAPI, Swagger UI|",
+     "|База даних|PostgreSQL у розгортанні; SQLite за замовчуванням для локального запуску|",
+     "|Авторизація|Django Sessions, CSRF-захист, роль адміністратора|",
+     "|Розгортання|Render, Gunicorn, WhiteNoise|",
+     "|Тестування backend|pytest, pytest-django, pytest-cov|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    68,
+    56,
+    63
+   ],
+   [
+    "replace",
+    68,
+    86,
+    63,
+    64,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    101,
+    64,
+    79
+   ],
+   [
+    "replace",
+    101,
+    104,
+    79,
+    80,
+    [
+     " Перейти до інтерактивної документації API → "
+    ]
+   ],
+   [
+    "equal",
+    104,
+    109,
+    80,
+    85
+   ],
+   [
+    "replace",
+    109,
+    110,
+    85,
+    86,
+    [
+     "Головна"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    113,
+    86,
+    89
+   ],
+   [
+    "replace",
+    113,
+    114,
+    89,
+    90,
+    [
+     "Про нас"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    117,
+    90,
+    93
+   ],
+   [
+    "replace",
+    117,
+    118,
+    93,
+    94,
+    [
+     "Каталог"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    121,
+    94,
+    97
+   ],
+   [
+    "replace",
+    121,
+    122,
+    97,
+    98,
+    [
+     "Сторінка товару"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    125,
+    98,
+    101
+   ],
+   [
+    "replace",
+    125,
+    126,
+    101,
+    102,
+    [
+     "Опис товару"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    129,
+    102,
+    105
+   ],
+   [
+    "replace",
+    129,
+    130,
+    105,
+    106,
+    [
+     "Коментарі"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    133,
+    106,
+    109
+   ],
+   [
+    "replace",
+    133,
+    134,
+    109,
+    110,
+    [
+     "Контакти"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    137,
+    110,
+    113
+   ],
+   [
+    "replace",
+    137,
+    138,
+    113,
+    114,
+    [
+     "Форма звернення"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    141,
+    114,
+    117
+   ],
+   [
+    "replace",
+    141,
+    144,
+    117,
+    118,
+    [
+     " Продукція на телефоні"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    118,
+    119
+   ],
+   [
+    "replace",
+    145,
+    151,
+    119,
+    121,
+    [
+     " ROGER HONEY ",
+     " Продукти бджільництва з турботою про якість."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

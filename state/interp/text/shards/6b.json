@@ -3459,5 +3459,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1b1e6dd3f411": {
+  "identity": {
+   "one_liner": "以 Selenium 或移动 API 定时抓取 EduVulcan 电子日记数据的 Home Assistant 插件",
+   "review": "Vultron 是一个 Home Assistant 插件（亦提供 Docker 运行方式），用于从波兰电子日记系统 EduVulcan.pl 读取成绩、消息、课程表、考勤、出勤、会议及幼儿园等数据，并为每位学生生成传感器和 Lovelace 卡片，供家长和学生查看。数据通过无头 Chromium 浏览器每 40–60 分钟抓取，或通过可选的移动 API 每 15 分钟读取。README 注明使用该项目违反 EduVulcan.pl 服务条款；安装前需在网页端登录并接受条款。移动 API 需为 eduVULCAN 付费版本。",
+   "highlights": [
+    "支持多学生账户：自动检测家长账号下的所有孩子，每名孩子拥有独立传感器组，并自动识别幼儿园账户生成独立数据路径",
+    "提供浏览器抓取（无头 Chromium，每 40–60 分钟）与移动 API（hebe，RSA 设备密钥注册、签名请求，默认每 15 分钟）两种数据读取方式，另有可选的 GPE Gdańsk 数据提供方",
+    "内置随机化抓取间隔、夜间（01:00–05:59）停用与周末固定时段抓取的调度机制；连续两次登录被拒后自动停止登录以防账户被锁"
+   ],
+   "use_cases": [
+    "家长使用 Home Assistant 集中查看子女在 EduVulcan 电子日记中的成绩、消息、课程表和考勤数据",
+    "通过 Home Assistant 通知系统接收新成绩或消息变动的提醒",
+    "幼儿园账户场景下查看出勤记录、菜单（含过敏原）、缴费及教师信息"
+   ]
+  },
+  "sha": "1b1e6dd3f411",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c75928b6e0a7": {
+  "identity": {
+   "one_liner": "SQL Server 备份与日志传送编排器，以容器运行并带 Web 界面",
+   "review": "Mostly-On 是一个面向 SQL Server 的备份与日志传送代理，以容器镜像发布，通过 Web 界面编排定时备份（FULL/DIFF/LOG）、到一台或多台辅助服务器的日志传送、手动故障转移、定时测试还原以及 Pushover 告警。适用于没有 SQL Server Agent 的 Express 版或缺少高可用功能的较低版本环境。要求 SQL Server 2019+、共享备份文件夹；不支持自动故障转移、登录同步，编排器本身无高可用。",
+   "highlights": [
+    "支持按计划执行 FULL、DIFF、LOG 备份（含校验和），覆盖系统数据库与 SIMPLE 恢复模式数据库",
+    "支持向一台或多台辅助服务器进行日志传送，并可从仪表板对数据库执行手动故障转移",
+    "支持定时测试还原（计时并可选检查损坏）、Pushover 告警、Webhook 调用与定时 T-SQL 任务"
+   ],
+   "use_cases": [
+    "运行 SQL Server Express 或无 SQL Server Agent 的实例，需要定时备份",
+    "需要为主库维护一个可更新的日志传送副本，并按需手动切换主库",
+    "需要定期还原最新备份以验证备份可用性的环境"
+   ]
+  },
+  "sha": "c75928b6e0a7",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

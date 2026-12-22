@@ -3820,5 +3820,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "53fb7304a010": {
+  "identity": {
+   "one_liner": "用于证明 SQLite 数据库语句与迁移性质的 Lean 形式化库",
+   "review": "Belay 是一个 Lean 库，用于证明关于 SQLite 数据库、语句和迁移的事实。用户编写 SQL 并声明须成立的性质，由 #sql_check 搜索反例数据库，或由 Lean 内核验证证明。它建模 SQLite 3.51.0 的一个子集，模型对照 SQLite 官方测试套件与项目语料共 5,525 个用例回放校验；模型外的 SQL 被拒绝。适合需要在迁移上线前核查数据保持性质的开发者。",
+   "highlights": [
+    "提供 #sql_check 命令，对失败声明输出破坏它的最小数据库及可粘贴进 sqlite3 的回放脚本",
+    "支持将全量数据库上的性质写成定理（如 preserves），由 Lean 内核在每次构建时核验证明",
+    "支持带约束的表、触发器、视图、ALTER TABLE、事务、RETURNING、upsert、CTE 等的 SQL 子集，并提供 Database.fromFile 导入现有数据库"
+   ],
+   "use_cases": [
+    "在应用迁移前核查迁移不会丢失或改变查询结果（如 STRICT 表重建场景）",
+    "为编码代理（coding agent）提供编写 SQL、运行检查与证明核验的工作流",
+    "将被发现的反例数据库转化为 sql_refute 回归测试"
+   ]
+  },
+  "sha": "53fb7304a010",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c662f30a7754": {
+  "identity": {
+   "one_liner": "本地 MCP 项目上下文引擎，为编程助手提供跨会话记忆与代码检索。",
+   "review": "这是一个运行在本地的 MCP 服务，为 Cursor、Claude Code、Codex 等客户端提供项目记忆、代码索引与上下文组装能力。数据以 SQLite（WAL+FTS5+n-gram）存于项目目录，支持 Tree-sitter 解析十余种语言的符号与调用关系、跨会话任务与检查点、记忆候选审核及本地 Web 工作台。默认本地存储，云托管与团队共享需自行搭建。",
+   "highlights": [
+    "使用 SQLite WAL、FTS5 与 Unicode n-gram 索引代码和文档，支持 TypeScript、Python、Go、Rust、Java、C/C++、Vue/Svelte 等的符号与代码关系解析",
+    "提供跨会话任务、检查点、更新历史与结构化记忆类型，支持 user/workspace/project/module/task 多作用域",
+    "内置本地 Web 工作台与 MCP 监测，含调用统计、检索覆盖率对照、Codex 用量估算及索引升级、备份、JSONL 导出等维护功能"
+   ],
+   "use_cases": [
+    "使用 MCP 客户端（Cursor、Claude Code、Codex 等）时，让助手跨会话保留项目决策、约定和未完成任务",
+    "前后端联查场景下按 relatedProjectIds 组装带调用关系的代码上下文",
+    "本地化存储敏感项目代码索引与任务记录，配合敏感内容遮蔽与默认排除 .env、密钥等文件"
+   ]
+  },
+  "sha": "c662f30a7754",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

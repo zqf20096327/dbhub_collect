@@ -3694,5 +3694,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "80cc3d6da6be": {
+  "identity": {
+   "one_liner": "OpenIVM：基于 DuckDB 的物化视图增量维护扩展",
+   "review": "OpenIVM 是 DuckDB 扩展，用于物化视图的增量视图维护（IVM）。用户以 SQL 定义物化视图并组合成刷新流水线，对基础表的插入、更新、删除只计算变更部分而非全量刷新。基于 SIGMOD 2024 论文，MIT 协议，要求 DuckDB v2.0.1；不支持的查询形态回退为全量刷新，创建视图有额外的变更追踪开销。",
+   "highlights": [
+    "支持投影、过滤、GROUP BY 聚合、多种 JOIN、UNION ALL、DISTINCT、top-k、窗口函数等算子的增量或局部重算策略",
+    "物化视图可级联组成流水线，支持定时刷新、后台刷新守护进程及 DuckLake 表上的原生变更追踪",
+    "提供 refresh_cost、refresh_history 等 PRAGMA 用于成本估算、刷新状态与历史查询"
+   ],
+   "use_cases": [
+    "大表每次仅小批量变更的数据管道增量刷新场景",
+    "dbt 批处理等需定时更新物化视图的分析工作流",
+    "基于 DuckLake/Spark 的多系统数据流水线构建"
+   ]
+  },
+  "sha": "80cc3d6da6be",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d34a8113e41": {
+  "identity": {
+   "one_liner": "本地运行的开源单用户算法交易桌面应用，基于 Tauri 2 与 Rust",
+   "review": "OpenAlgo Desktop 是 OpenAlgo web 的桌面版，供个人交易者在本地运行算法交易：安装后登录、连接券商即可使用，支持 Windows、macOS 与 Linux。它与 web 版共用界面、REST API 与行情 WebSocket，对接 40 家券商及 Delta Exchange、CoinDCX；凭据在本应用内加密存储。限制：需图形桌面会话，不支持无头 Linux、Docker、树莓派及后台服务方式运行，仅在应用开启期间交易。",
+   "highlights": [
+    "提供与 OpenAlgo web 相同的 REST API（127.0.0.1:5000）与行情 WebSocket（127.0.0.1:8765），Python SDK、TradingView、Amibroker、Excel、MCP 客户端可直连",
+    "内置策略模块与风控引擎、图表/剥头皮交易终端、17 项期权工具、AI Agent 对话面板，以及沙盒（分析器）模式",
+    "支持沙盒模式下将 API、Webhook 与 MCP 客户端订单转发至沙盒而非券商；密钥以 OpenAlgo 密码锁定的密钥加密"
+   ],
+   "use_cases": [
+    "在个人电脑本地运行策略并通过统一 API 对接 TradingView、Amibroker 等外部信号源",
+    "多腿期权策略执行与图表/键盘剥头皮交易",
+    "从 OpenAlgo web 迁移到本地单机部署，或自托管于 Linux 服务器通过浏览器访问"
+   ]
+  },
+  "sha": "6d34a8113e41",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "74ddd7486c09": {
+  "identity": {
+   "one_liner": "在自有 AWS 账户的 EKS 上运行 MySQL/PostgreSQL 的开源数据库控制平面",
+   "review": "PDS 是面向平台工程师的开源控制平面，用于在自有 AWS 账户的 EKS 集群或自接的 Kubernetes 环境中创建、连接、扩缩、备份、恢复和监控 MySQL 与 PostgreSQL 数据库。架构为 hub 加多个 connected environment：hub 写入 Git 中的 Instance 文件，由 Flux 与 OpenEverest 在各环境内调和，hub 不直接连接用户集群。项目处于 alpha 阶段，尚无向后兼容；每个数据库默认带一个 LoadBalancer Service，在云上会产生按数据库计费的费用。",
+   "highlights": [
+    "提供 Dev/Staging/Prod 三档资源模板，可在固定边界内覆盖 CPU、内存、存储与成员数",
+    "通过 Flux 与 OpenEverest 在各环境中调和数据库实例，hub 不直接访问用户集群",
+    "提供 MCP 桥接与 Claude Code/Cursor 插件，并可通过 PMM 查看监控指标"
+   ],
+   "use_cases": [
+    "平台工程师在自有 AWS 账户中通过单一 UI 管理多个环境的 MySQL/PostgreSQL 实例",
+    "本地运行 kind lab 环境进行开发与测试",
+    "通过 AI 代理（MCP）以命令或代理方式创建、备份与恢复数据库"
+   ]
+  },
+  "sha": "74ddd7486c09",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3724,5 +3724,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "128eb9993c17": {
+  "identity": {
+   "one_liner": "Rust + egui 编写的跨平台数据库 GUI，借助 DuckDB 联合查询数据库与本地文件。",
+   "review": "Tabletist 是用 Rust 和 egui 编写的数据库图形客户端，支持 PostgreSQL、MySQL、MariaDB、SQLite、Redis、BigQuery，并可将 CSV、Parquet、JSON、Excel 等文件作为表与数据库连接一起用 DuckDB 查询。提供保存前 SQL 预览、行冲突提示、EXPLAIN ANALYZE 计划树，以及供脚本和代理调用的只读命令行接口。可通过 Homebrew、DMG、安装包、AppImage 或 cargo 从源码构建运行。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MariaDB、SQLite、Redis、BigQuery，并将 CSV/Parquet/JSON/Excel 等文件作为表用 DuckDB 联合查询",
+    "编辑保存前可预览 SQL，冲突时展示原始值、当前值与提议值；生产连接默认只读打开",
+    "提供只读命令行接口（search/describe/query）供脚本与编码代理访问共享连接，并带调用日志"
+   ],
+   "use_cases": [
+    "在 GUI 中浏览表、运行 SQL 并编辑 PostgreSQL/MySQL/SQLite 数据行",
+    "将电子表格文件与线上数据库表做联合查询与分析",
+    "让脚本或编码代理通过受限的只读命令行访问数据库"
+   ]
+  },
+  "sha": "128eb9993c17",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1318967233e2": {
+  "identity": {
+   "one_liner": "TypeScript 字段级可搜索加密栈，密文上直接执行 Postgres 查询",
+   "review": "CipherStash Stack 是面向 TypeScript 应用的字段级可搜索加密 SDK，在应用内加密后以 EQL payload 存入 PostgreSQL（含 Supabase、RDS、Neon 等），支持对密文执行等值、范围、模糊文本和 JSON 查询。通过 ZeroKMS 按值派生密钥并记录解密审计。提供 Supabase.js、Prisma 8、Drizzle、pg 及 DynamoDB 接入方式，需依赖其云服务，可按列逐步启用。",
+   "highlights": [
+    "在应用层加密单个字段，支持对密文执行等值、IN、范围排序、模糊文本搜索和 JSON 包含/JSONPath 查询",
+    "密钥由 ZeroKMS 按每个值派生，应用内自动轮换，单次调用可批量处理最多 10,000 个密钥，每次解密均有审计日志",
+    "提供 OIDC 联合认证与身份锁定加密（withLockContext），支持按租户划分 keyset"
+   ],
+   "use_cases": [
+    "需要对 Postgres 中敏感字段（如邮箱、薪资）做加密存储且仍需按条件查询的应用",
+    "基于 Supabase Auth、Clerk、Okta、Auth0 等 OIDC 提供商构建的多租户数据隔离场景",
+    "有 SOC 2、ISO 27001 等加密合规需求，且需要解密审计记录的团队"
+   ]
+  },
+  "sha": "1318967233e2",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "71487d2c4d0f": {
+  "identity": {
+   "one_liner": "基于 Discord.js v14 的自托管多功能 Discord 机器人",
+   "review": "Melon 是一个可完全自托管的开源 Discord 机器人，使用 Discord.js v14 与 Node.js 构建，数据持久化依赖 PostgreSQL（Sequelize ORM）。它将防护、审核、自动管理、AI 对话、工单、抽奖等模块集成于单一实例，通过 setup 命令按服务器单独配置，适合需要自建机器人基础设施的服务器管理员部署。",
+   "highlights": [
+    "支持前缀命令（默认逗号）与 slash 命令的统一混合命令系统",
+    "包含反炸（antinuke）、自动审核、日志审计、工单、抽奖等模块，均支持按服务器配置",
+    "数据库 schema 在启动时自动同步，表情通过应用表情机制全局同步"
+   ],
+   "use_cases": [
+    "需要服务器防破坏与 raid 检测的社区管理",
+    "自托管工单、抽奖、欢迎消息等运营功能",
+    "通过 Groq/Gemini/SerpAPI 集成对话式 AI 助手"
+   ]
+  },
+  "sha": "71487d2c4d0f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bcfa5331709f": {
+  "identity": {
+   "one_liner": "面向 Windows 的便携式本地 PHP/Laravel 开发环境，单文件夹集成 Nginx/Apache、多版本 PHP 与常用服务。",
+   "review": "LaraSam 是一个运行在 Windows 上的便携式 PHP/Laravel 本地开发环境，以单个自包含文件夹分发，删除文件夹即可移除。它支持每个站点使用不同 PHP 版本（8.1–8.4）并通过 .php-version 文件固定，可切换 Nginx/Apache，内置 Mailpit 邮件捕获、MySQL 数据库浏览、Cloudflare Quick Tunnel 站点分享及队列/计划任务等 Worker 管理。首次运行需联网下载运行时到 runtime 目录；exe 未签名，首次启动需绕过 SmartScreen 提示。",
+   "highlights": [
+    "支持 Nginx/Apache 一键切换，每个站点可同时运行 PHP 8.1–8.4 并通过 .php-version 固定版本",
+    "提供 Laravel Queue/Schedule/Reverb/Vite Worker 管理、Mailpit 本地邮件捕获及 MySQL 数据库浏览与 .sql 导入导出",
+    "完全便携：所有组件位于单一文件夹，可选写入用户 PATH，提供从 Laragon/XAMPP/WAMP/Herd 迁移站点与数据库的工具"
+   ],
+   "use_cases": [
+    "在 Windows 上本地开发多个 PHP 或 Laravel 项目，需要不同站点使用不同 PHP 版本",
+    "需要本地调试邮件发送、查看实时日志或临时通过 Cloudflare Tunnel 分享站点",
+    "从 Laragon、XAMPP、WAMP 或 Herd 迁移现有站点与 MySQL 数据库"
+   ]
+  },
+  "sha": "bcfa5331709f",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b5ead75a6ac": {
+  "identity": {
+   "one_liner": "本地可验证执行与审批内核，供编码代理提交的确定性数据操作经审批后在本机运行。",
+   "review": "RPE-Harness 是一个本地执行内核，用于审阅并运行编码代理提出的确定性数据操作（CSV 去重/过滤、JSON 规范化/补丁、env 编辑、SQLite 只读导出），执行前需通过本地审批收件箱确认。审批绑定提案版本与摘要，参数变更需重新批准。它不运行任意脚本、不编辑仓库，仅覆盖七个目录契约，适合需要可审计本地数据转换的开发者与平台工程师。",
+   "highlights": [
+    "提供 stdio MCP 服务器（纯标准库 JSON-RPC 2.0）与本地审批收件箱（CLI 及仅回环的 Web 审批界面），确认与执行不进入模型工具",
+    "仅依赖一个 SQLite 台账和两个运行时依赖（openpyxl、cloudpickle），无后台服务；目录含六个就绪契约和一个适配器门控契约，可通过 ContractPlugin SDK 注册插件",
+    "在 macOS（sandbox-exec）、Linux（bwrap）、Windows（Job Object）上提供原生 OS 隔离，并附带 SHA-256/RSA-SHA256 资产来源校验"
+   ],
+   "use_cases": [
+    "编码代理提出的数据清洗/转换提案需经人工审批后在本地执行并核验输出",
+    "在自有可信宿主中嵌入审批与执行内核（通过 HostAPI 或 host JSON CLI）",
+    "对 CSV/JSON/env/SQLite 文件的交付前契约校验，如 ID 前导零缺失、JSON 数字拼写变化"
+   ]
+  },
+  "sha": "3b5ead75a6ac",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

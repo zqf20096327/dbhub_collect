@@ -3304,5 +3304,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "160e9cce5e9d": {
+  "identity": {
+   "one_liner": "不列颠哥伦比亚省法人实体与资产登记系统，基于 Flask 与 Vue 的服务集合。",
+   "review": "lear 是 bcgov 下的 Legal Entities and Asset Registry 项目，包含 legal-api 及多个队列服务（business-bn、business-digital-credentials、business-emailer、business-filer、business-pay）和 python/common/ 下的共享库。核心服务已组成 uv workspace，依赖由 uv.lock 统一锁定；其余服务仍使用 Poetry，待迁移。README 未说明部署方式细节。",
+   "highlights": [
+    "核心服务通过 uv workspace 管理：根 pyproject.toml 列出成员，uv.lock 统一锁定依赖，共享库以源码方式引用",
+    "提供本地运行方式：uv run flask run 启动服务，uv run pytest 运行测试，uv run ruff check 执行 lint",
+    "支持从仓库根目录用 docker build 构建 legal-api 等服务的镜像"
+   ],
+   "use_cases": [
+    "参与该项目的开发，在本地安装依赖、运行测试与 lint",
+    "修改共享库并让依赖它的服务无需重新锁定即可使用",
+    "从仓库根构建服务 Docker 镜像"
+   ]
+  },
+  "sha": "160e9cce5e9d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3b4d83f58f5": {
+  "identity": {
+   "one_liner": "自托管的语言无关持久化工作流服务器，经 HTTP 与任意语言 Worker 协作",
+   "review": "Durable Workflow Server 是一个自托管的工作流编排服务：记录工作流状态与历史、将任务匹配给外部 Worker、触发定时器与计划，并在进程或基础设施重启后恢复执行。Worker 通过纯 HTTP 协议以任意语言实现，官方提供 Go/PHP/Python/Rust/TypeScript SDK。持久化支持 SQLite、MySQL 或 PostgreSQL，多节点部署无需额外 Redis 或调度进程，数据库为历史记录的权威存储。",
+   "highlights": [
+    "提供信号、查询、更新、定时器、计划、子工作流，以及重试、超时与心跳机制",
+    "支持角色作用域认证、命名空间管理与历史导出，并提供 Waterline 运维 UI 与 Prometheus 指标",
+    "支持 Docker、Compose、Kubernetes（Helm）及多区域主/被动部署，API 副本通过共享数据库协调"
+   ],
+   "use_cases": [
+    "需要跨语言工作流的微服务编排，用一个语言的工作流调度另一语言的 activity",
+    "单机（SQLite）到小型集群/Kubernetes 的自托管持久化任务调度与定时作业平台",
+    "依赖 HTTP 轮询协议、不希望引入 gRPC/FFI SDK 的团队接入持久化执行运行时"
+   ]
+  },
+  "sha": "d3b4d83f58f5",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

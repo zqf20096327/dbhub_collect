@@ -4027,5 +4027,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ec8f53d95062": {
+  "identity": {
+   "one_liner": "对 CSV/TSV 等分隔文本执行 SQL 的命令行工具，数据载入内存 SQLite。",
+   "review": "TextQL 读取 CSV、TSV 等分隔文件，将数据载入内存 SQLite 数据库后执行 SQL，并把查询结果写入标准输出或文件。面向需要在命令行处理结构化文本的用户。文件按文件名成为表，管道输入成为 stdin 表，支持 JOIN、SQL 脚本、表头识别与自定义分隔符；更新语句不会改写输入文件，-save-to 会替换目标数据库。",
+   "highlights": [
+    "将 CSV、TSV 等分隔文件载入内存 SQLite 并执行 SQL，结果输出到 stdout 或指定文件",
+    "支持 JOIN 多文件、-sqlfile 运行 SQL 脚本、-header 表头、-dlm 自定义分隔符",
+    "提供 -save-to 保存数据库、-console 打开 sqlite3 shell、Docker 镜像与非 root 运行方式"
+   ],
+   "use_cases": [
+    "对多个 CSV/TSV 文件做 SQL 查询、聚合与 JOIN",
+    "在管道/脚本中对 stdin 数据运行 SQL 汇总",
+    "将分隔文本快照保存为 SQLite 数据库文件"
+   ]
+  },
+  "sha": "ec8f53d95062",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "518eb118509d": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 的前后端分离 RBAC 权限管理系统后端",
+   "review": "youlai-boot 是基于 Java 17 与 Spring Boot 的权限管理系统后端，配合 vue3-element-admin 前端与 youlai-app 移动端使用，适用于企业中后台系统的学习参考与二次开发。核心机制包括 Spring Security + JWT/Redis 双令牌格式、RBAC 五级权限（数据/菜单/按钮/接口/字段），并附代码生成器；工作流、OIDC 统一认证、AI 辅助、多租户为可选模块，默认关闭。运行需 JDK 17+、MySQL 8.0+、Redis 6.0+，采用 Apache License 2.0。",
+   "highlights": [
+    "提供 Spring Security + JWT/Redis 双令牌格式认证，含令牌续期、统一会话管理与多端互斥",
+    "实现数据/菜单/按钮/接口/字段五级 RBAC 权限控制，并提供前后端 CRUD 代码生成器",
+    "包含用户、角色、菜单、部门、字典、文件（OSS/RustFS/本地）、定时任务、消息中心、操作日志等模块，Flowable 工作流与 OIDC 认证为可选开关"
+   ],
+   "use_cases": [
+    "企业中后台管理系统的二次开发基础工程",
+    "权限体系（RBAC、JWT/Redis 认证）的学习参考项目",
+    "需要 Flowable 审批流或多租户 SaaS（独立 youlai-boot-tenant 版本）场景的系统底座"
+   ]
+  },
+  "sha": "518eb118509d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8386feb4494d": {
+  "identity": {
+   "one_liner": "Go 库，将 CEL 表达式转换为多种数据库方言的 SQL WHERE 子句。",
+   "review": "cel2sql 是 SPANDigital 开源的 Go 库，读取 CEL 表达式并生成 SQL WHERE 子句，默认输出 PostgreSQL 方言，可通过 WithDialect 选项选择 MySQL、SQLite、DuckDB、BigQuery、Spark SQL 或 OpenSearch SQL。它包含字段名校验、JSON 转义、递归深度限制（默认 100）和输出长度限制（默认 50,000 字符）等内置机制，支持通过 WithSchemas 提供 JSON 检测所需的表结构信息。安装方式为 go get github.com/spandigital/cel2sql/v4。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite、DuckDB、BigQuery、Spark SQL、OpenSearch SQL 七种方言，通过 WithDialect 函数式选项切换",
+    "针对每种方言实现不同的 JSON 访问、正则、数组、时间戳等转换规则",
+    "内置字段名校验、JSON 路径转义、ReDoS 校验、递归深度与输出长度限制，默认启用"
+   ],
+   "use_cases": [
+    "Go 应用中需要将用户或配置中的 CEL 筛选表达式转换为可执行 SQL 过滤条件",
+    "需要同一套 CEL 表达式适配多种数据库方言的动态查询构建",
+    "参数化查询场景：使用 ConvertParameterized 生成带占位符的 SQL"
+   ]
+  },
+  "sha": "8386feb4494d",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c782d25d316e": {
+  "identity": {
+   "one_liner": "Rust 编写的 PII 与机密检测脱敏引擎，含 CLI、网关、Postgres 扫描与 WASM。",
+   "review": "Censgate Redact 是用 Rust 实现的开源（Apache-2.0）检测与脱敏工具，用于识别文本、代码、提示词和 Postgres 数据库中的 PII 与机密信息。提供 CLI、OpenAI 兼容网关、redact-scan 只读扫描器和 redact-core 库/WASM 嵌入方式。默认编译 61 种实体类型，NER 需单独启用，Postgres 扫描仅输出位置与计数、拒绝超级用户与写权限。",
+   "highlights": [
+    "CLI 的 analyze 支持 --fail-on-detect（检测到即退出码 1）、--disable 裁剪实体集和 ISO 639-1 语言提示参数",
+    "Postgres 扫描器 redact-scan 为只读，报告仅含位置与计数，样本值默认不出主机，--report-url 需显式开启",
+    "提供 redact-core Rust 库、REST API（/api/v1/analyze、/api/v1/anonymize）、模式引擎 WASM 构建，以及 redact-verify 对 Ed25519 签名与文件哈希的离线校验"
+   ],
+   "use_cases": [
+    "在 CI 或 pre-commit 中拦截代码提交里的机密信息",
+    "对 Postgres 副本或 staging 库进行只读 PII 盘点，辅助 GDPR Art. 30 记录整理",
+    "在应用中嵌入检测引擎，或通过 OpenAI 兼容网关处理发往模型提供商的提示词"
+   ]
+  },
+  "sha": "c782d25d316e",
+  "source": "readme",
+  "generated_at": "2026-12-22",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -38581,5 +38581,1591 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "d5174f3965f7+2": {
+  "fn": "ydddp/mail-hub",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "GHCR",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    7,
+    4,
+    7
+   ],
+   [
+    "replace",
+    7,
+    8,
+    7,
+    8,
+    [
+     "English | API 文档"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    57,
+    8,
+    57
+   ],
+   [
+    "replace",
+    57,
+    61,
+    57,
+    58,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    86,
+    58,
+    83
+   ],
+   [
+    "replace",
+    86,
+    87,
+    83,
+    84,
+    [
+     "|环境变量|必填|默认值|说明|"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    84,
+    85
+   ],
+   [
+    "replace",
+    88,
+    93,
+    85,
+    90,
+    [
+     "|`API_SECRET`|推荐|—|管理员密钥。留空则所有请求均为管理员（仅开发环境）|",
+     "|`PORT`|否|`3100`|服务端口|",
+     "|`HOST`|否|`0.0.0.0`|监听地址|",
+     "|`DB_PATH`|否|`./data/mail.db`|SQLite 数据库路径|",
+     "|`PROXY_URL`|否|—|出站代理，支持 http/https/socks5|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    94,
+    90,
+    91
+   ],
+   [
+    "replace",
+    94,
+    95,
+    91,
+    92,
+    [
+     "详见 .env.example。"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    100,
+    92,
+    97
+   ],
+   [
+    "replace",
+    100,
+    101,
+    97,
+    98,
+    [
+     "先装好 Tampermonkey，再从下面两处任选一处安装："
+    ]
+   ],
+   [
+    "equal",
+    101,
+    103,
+    98,
+    100
+   ],
+   [
+    "replace",
+    103,
+    104,
+    100,
+    101,
+    [
+     "- **从 GitHub 安装**：👉 点此一键安装。适合用别人的 Mail Hub、手里只有一个 API Key 的情况。第一次连接要自己填服务地址；以后从 GitHub 更新，跟随最新正式版本。"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    107,
+    101,
+    104
+   ],
+   [
+    "replace",
+    107,
+    108,
+    104,
+    105,
+    [
+     "详见 userscript/README.md。"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    115,
+    105,
+    112
+   ],
+   [
+    "replace",
+    115,
+    116,
+    112,
+    113,
+    [
+     "|渠道|默认|类型|保留时长|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    113,
+    114
+   ],
+   [
+    "replace",
+    117,
+    128,
+    114,
+    125,
+    [
+     "|Mail.tm|✅|REST|数天|",
+     "|Mail.gw|✅|REST|8 天|",
+     "|TempMail.lol|✅|REST|1 小时|",
+     "|TempMailKey|✅|REST|24 小时|",
+     "|TempMail.ing|✅|REST|10 分钟|",
+     "|Temp-Mail.io|✅|REST|~24 小时|",
+     "|Maildrop.cc|✅|GraphQL|~24 小时（公开可读）|",
+     "|Catchmail.io|✅|REST|7 天|",
+     "|NiMail.cn|✅|REST|10 分钟|",
+     "|Guerrilla Mail|✅|REST|1 小时|",
+     "|Dropmail.me|❌|GraphQL|10 分钟。需在 dropmail.me/api 申请 token，编辑模板替换 `PASTE_YOUR_TOKEN_HERE` 后启用|"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    135,
+    125,
+    132
+   ],
+   [
+    "replace",
+    135,
+    136,
+    132,
+    133,
+    [
+     "|渠道|类型|说明|"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    137,
+    133,
+    134
+   ],
+   [
+    "replace",
+    137,
+    141,
+    134,
+    138,
+    [
+     "|Outlook|账号池|导入 Outlook 账号，自动识别 Microsoft Graph、Outlook REST 与 IMAP XOAUTH2（含 Thunderbird 公共 OAuth 令牌）；支持裸账号授权补全；1:1 分配，关闭后回池；可选 `+` 子地址别名；账号页可分开展示收件地址和到达时段，并加载更早邮件|",
+     "|YYDS Mail|API Key 池|导入 Key，按 key 轮转，单 Key 每日 20,000 次调用|",
+     "|域名邮箱|账号池|Cloudflare Email Worker 本地收件或传统 IMAP，均用 `provider: \"imap\"`；默认调度顺序排最前|",
+     "|iCloud 别名|地址池|用 iCloud+ 的隐藏邮件地址签发 `@icloud.com` 地址，转发到你自己的信箱后按收件人分拣；地址回收复用，后台按 Apple 的限速自动补货|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    149,
+    138,
+    146
+   ],
+   [
+    "replace",
+    149,
+    150,
+    146,
+    147,
+    [
+     "从其他邮箱给向导提供的测试地址发信，检查送达，再确认接入。多个域名可共用同一 Worker；**批量导入域名只改 Mail Hub，不部署 Worker，也不检查实际送达**。发号开关不影响收件。恢复 IMAP 前先把 Cloudflare 路由切回原邮箱。详见 管理 API。"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    151,
+    147,
+    148
+   ],
+   [
+    "replace",
+    151,
+    152,
+    148,
+    149,
+    [
+     "如需子域名，在 **域名邮箱 → 子域名收信** 按域接入独立 SMTP 网关，建箱时即可指定标签、从词典选取、随机生成或按比例混用根域与词典子域，原有根域收信不变。"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    159,
+    149,
+    156
+   ],
+   [
+    "replace",
+    159,
+    163,
+    156,
+    160,
+    [
+     " - **两步创建 + Bearer** — Mail.tm 风格（先 POST 创建账号，再 POST 换 token）",
+     " - **API Key Header** — 全局认证头（如 `X-Api-Key`）",
+     " - **无认证** — 详情直接复用列表返回的 item",
+     " - **GraphQL POST + body** — Dropmail 风格（同 URL POST + `{query: \"...\"}`）"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    183,
+    160,
+    180
+   ],
+   [
+    "replace",
+    183,
+    227,
+    180,
+    181,
+    [
+     "…（44 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    231,
+    181,
+    185
+   ],
+   [
+    "replace",
+    231,
+    232,
+    185,
+    186,
+    [
+     "完整 API 文档：docs/API.md"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    235,
+    186,
+    189
+   ],
+   [
+    "replace",
+    235,
+    237,
+    189,
+    190,
+    [
+     "AGPL-3.0-or-later"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "8386feb4494d+2": {
+  "fn": "SPANDigital/cel2sql",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "> Convert CEL (Common Expression Language) expressions to SQL for PostgreSQL, MySQL, SQLite, DuckDB, BigQuery, Apache Spark SQL, and OpenSearch SQL"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    15,
+    4,
+    15,
+    [
+     "CI",
+     "Go Version",
+     "PostgreSQL",
+     "MySQL",
+     "SQLite",
+     "DuckDB",
+     "BigQuery",
+     "Spark",
+     "OpenSearch",
+     "License",
+     "Benchmarks"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    18,
+    15,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     "This is the original cel2sql, in Go. It has ports in Python, Java and .NET, with Rust in development; see The cel2sql family."
+    ]
+   ],
+   [
+    "equal",
+    19,
+    34,
+    19,
+    34
+   ],
+   [
+    "replace",
+    34,
+    69,
+    34,
+    35,
+    [
+     "…（35 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    76,
+    35,
+    42
+   ],
+   [
+    "replace",
+    76,
+    77,
+    42,
+    43,
+    [
+     "✅ **Well-Tested**: passes all 322 cases (2180 of 2180 case and dialect units, 100%) of the shared conformance suite, with the SQL run on real databases"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    79,
+    43,
+    45
+   ],
+   [
+    "replace",
+    79,
+    80,
+    45,
+    46,
+    [
+     "✅ **Performance Tracked**: Continuous benchmark monitoring to prevent regressions"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    103,
+    46,
+    69
+   ],
+   [
+    "replace",
+    103,
+    126,
+    69,
+    70,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    147,
+    70,
+    91
+   ],
+   [
+    "replace",
+    147,
+    174,
+    91,
+    92,
+    [
+     "…（27 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    178,
+    92,
+    96
+   ],
+   [
+    "replace",
+    178,
+    179,
+    96,
+    97,
+    [
+     "|Feature|PostgreSQL|MySQL|SQLite|DuckDB|BigQuery|Spark|OpenSearch|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    97,
+    98
+   ],
+   [
+    "replace",
+    180,
+    210,
+    98,
+    128,
+    [
+     "|String concat|`\\|\\|`|`CONCAT()`|`\\|\\|`|`\\|\\|`|`\\|\\|`|`concat()`|`CONCAT()`|",
+     "|Regex|`~ / ~*`|`REGEXP`; `(?i)` is `REGEXP_LIKE(x, p, 'i')`|unsupported|`regexp_matches()`|`REGEXP_CONTAINS()`, `(?i)` kept in the pattern|`RLIKE`|`(x REGEXP '[\\\\s\\\\S]*(?:p)[\\\\s\\\\S]*') = 1` (`REGEXP` matches the whole string)|",
+     "|Regex, pattern from a column|`x ~ col`|`x REGEXP col`|unsupported|`regexp_matches(x, col)`|`REGEXP_CONTAINS(x, col)`|`x RLIKE col`|`(x REGEXP CONCAT('[\\\\s\\\\S]*(?:', col, ')[\\\\s\\\\S]*')) = 1`|",
+     "|JSON access|`->>'f'`|`->>'$.f'`, nested `->>'$.a.f'`|`json_extract()`|`->>'f'`, nested `(x->'a'->>'f')`; parenthesized as an operand&nbsp;[^dj]|`JSON_VALUE()`|`get_json_object()`|dot path `a.b.f`|",
+     "|List concatenation|`\\|\\|`|`JSON_MERGE_PRESERVE()`|unsupported (no function joins two JSON arrays)|`\\|\\|`|`\\|\\|`|`\\|\\|`|n/a (no list values)|",
+     "|`split()`|`regexp_split_to_array(s, '***=' \\|\\|d)`|unsupported|unsupported|`STRING_SPLIT()`|`SPLIT()`|`split()`|unsupported|",
+     "|`indexOf()`|`POSITION(x IN s)`|`POSITION(x IN s)`|`INSTR(s, x)`|`POSITION(x IN s)`|`STRPOS(s, x)`|`POSITION(x IN s)`|`POSITION(x IN s)`|",
+     "|`indexOf(x, offset)`|`CASE WHEN POSITION(x IN SUBSTRING(s, offset + 1)) > 0 THEN … + offset - 1 ELSE -1 END`; a literal offset is folded into the position (`SUBSTRING(s, 4)`), one that is not a literal is `CAST(… AS INTEGER)`; an offset at or past the end is -1; a negative literal offset is an error|same, without the cast|same, with `INSTR`, without the cast|same, without the cast|same, with `STRPOS`, without the cast|same, without the cast|same, with `CAST(… AS INT)`, in the sum as well|",
+     "|`reverse()`, `lastIndexOf()`|`REVERSE()`|`REVERSE()`|unsupported|`REVERSE()`|`REVERSE()`|`REVERSE()`|`REVERSE()`|",
+     "|`lastIndexOf(x, offset)`|`CASE WHEN LENGTH(s) > offset AND …` over the prefix `SUBSTRING(s, 1, offset + LENGTH(x))`; a negative literal offset is an error|same, with `CHAR_LENGTH`|unsupported|same|same, with `STRPOS`|same|unsupported (`LENGTH` counts bytes)|",
+     "|`substring()`, `charAt()` bound that is not a literal|`CAST(x AS INTEGER)` (`SUBSTRING` takes `integer`, not `bigint`)|`x`|`x`|`x`|`x`|`x`|`CAST(x AS INT)`|",
+     "|JSON number compared or in arithmetic|`(x->>'k')::numeric`|`(x->>'$.k') + 0`|`(json_extract(x, '$.k')) + 0`|`(x->>'k')::DOUBLE`|`CAST(JSON_VALUE(x, '$.k') AS FLOAT64)`|`(get_json_object(x, '$.k')) + 0`|`(x.k)`|",
+     "|List membership&nbsp;[^el]|`= ANY(...)`|`JSON_OVERLAPS(JSON_ARRAY(x), ...)`; a JSON value `v MEMBER OF(...)`|`IN (SELECT value FROM json_each(...))`|`= ANY(...)`|`IN UNNEST(...)`|`array_contains()`|`IN (...)`|",
+     "|Arrays|`ARRAY[...]`|JSON arrays|JSON arrays|`[...]`|`[...]`|`array(...)`|`IN (...)` lists only|",
+     "|Array index|1-indexed; a literal is parenthesized, `(ARRAY[...])[1]`|n/a|n/a|1-indexed|0-indexed (`OFFSET`)|0-indexed|n/a|",
+     "|UNNEST|`UNNEST(x)`|`JSON_TABLE(... COLUMNS(value TEXT PATH '$'))`; `JSON PATH` for elements read as JSON, such as objects|`json_each(x)`|`UNNEST(x) AS _t(v)`; a JSON array `UNNEST(CAST(x AS VARCHAR[])) AS _t(v)`|`UNNEST(x)`|`EXPLODE(x)`|none: `exists()` only, as a comparison on the field (see the notes below)|",
+     "|Param placeholder&nbsp;[^ph]|`$1, $2`|`?, ?`|`?, ?`|`$1, $2`|`@p1, @p2`|`?, ?`|`?, ?`|",
+     "|Timestamp cast|`TIMESTAMP WITH TIME ZONE`|`DATETIME`|`datetime()`|`TIMESTAMPTZ`|`TIMESTAMP`|`TIMESTAMP`|`TIMESTAMP`|",
+     "|`time(s)` (SQL `TIME`)|`CAST(s AS TIME)`|`CAST(s AS TIME)`|`TIME(s)`|`CAST(s AS TIME)`|`CAST(s AS TIME)`|`CAST(s AS TIME)` (Spark 4.1+)|`CAST(s AS TIME)`|",
+     "|`TIME` ± `interval()`|`x + INTERVAL '1 HOUR'`|`x + INTERVAL 1 HOUR`|`time(x, m)`|`x + INTERVAL 1 HOUR`|`TIME_ADD(x, INTERVAL 1 HOUR)`|`x + INTERVAL 1 HOUR`|`CAST(DATE_ADD(x, INTERVAL 1 HOUR) AS TIME)`|",
+     "|Contains|`POSITION()`|`LOCATE()`|`INSTR()`|`CONTAINS()`|`STRPOS()`|`LOCATE()`|`LOCATE()`|",
+     "|String `size()`|`LENGTH()`|`CHAR_LENGTH()`|`LENGTH()`|`LENGTH()`|`LENGTH()`|`LENGTH()`|unsupported (`LENGTH` counts bytes)|",
+     "|Bytes `size()`|`LENGTH()`|`LENGTH()`|`LENGTH()`|`octet_length()`|`LENGTH()`|`LENGTH()`|`LENGTH()`|",
+     "|Bytes literal in `size()`&nbsp;[^bl]|`'\\x…'::bytea`|`X'…'`|`X'…'`|`'\\xHH\\xHH…'::BLOB`|`b\"\\ooo…\"`|`X'…'`|unsupported|",
+     "|`string(bool)`|`CAST`|`CASE WHEN x THEN 'true' WHEN NOT x THEN 'false' END`|same `CASE`|`CAST`|`CAST`|`CAST`|`CAST`|",
+     "|`getDayOfWeek()` (0 = Sunday)|`EXTRACT(DOW …)`|`DAYOFWEEK(x) - 1`|`strftime('%w', x)`|`EXTRACT(DOW …)`|`EXTRACT(DAYOFWEEK …) - 1`|`dayofweek(x) - 1`|`DAYOFWEEK(x) - 1`|",
+     "|`getSeconds()` (whole seconds)|`FLOOR(EXTRACT(SECOND …))`|`EXTRACT(SECOND …)`|`strftime('%S', x)`|`EXTRACT(SECOND …)`|`EXTRACT(SECOND …)`|`second(x)`|`EXTRACT(SECOND …)`|",
+     "|`getMilliseconds()` (0 to 999)|`FLOOR(EXTRACT(MILLISECONDS …)) % 1000`|`EXTRACT(MICROSECOND …) DIV 1000`|`substr(strftime('%f', x), 4)`|`EXTRACT(MILLISECONDS …) % 1000`|`EXTRACT(MILLISECOND …)`|unsupported|`FLOOR(MICROSECOND(x) / 1000)`|",
+     "|Time zone in `getHours(tz)` etc.|`AT TIME ZONE`|`CONVERT_TZ(x, '+00:00', tz)`|unsupported|`AT TIME ZONE`|`AT TIME ZONE`|`AT TIME ZONE`|unsupported|",
+     "|Index analysis|BTREE, GIN, GIN+trgm|BTREE, FULLTEXT|BTREE|ART|CLUSTERING, SEARCH_INDEX|not supported in v1|not supported|"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    128,
+    129
+   ],
+   [
+    "delete",
+    211,
+    212,
+    129,
+    129
+   ],
+   [
+    "equal",
+    212,
+    216,
+    129,
+    133
+   ],
+   [
+    "delete",
+    216,
+    217,
+    133,
+    133
+   ],
+   [
+    "equal",
+    217,
+    223,
+    133,
+    139
+   ],
+   [
+    "delete",
+    223,
+    224,
+    139,
+    139
+   ],
+   [
+    "equal",
+    224,
+    230,
+    139,
+    145
+   ],
+   [
+    "replace",
+    230,
+    232,
+    145,
+    146,
+    [
+     "dialect — see Placeholder Style."
+    ]
+   ],
+   [
+    "equal",
+    232,
+    241,
+    146,
+    155
+   ],
+   [
+    "replace",
+    241,
+    252,
+    155,
+    166,
+    [
+     " of a comprehension over a list of scalars) and a literal, a parameter or",
+     " another column is null-safe wherever it is: `age != 20` is",
+     " `age IS DISTINCT FROM 20` on PostgreSQL, DuckDB and BigQuery,",
+     " `NOT (age <=> 20)` on MySQL and Spark, `age IS NOT 20` on SQLite and",
+     " `NOT age = 20` on OpenSearch. `==` keeps `=` at the top of the condition,",
+     " where FALSE and NULL select the same rows, and is null-safe below it",
+     " (`IS NOT DISTINCT FROM`, `<=>`, `IS`): `!(name == \"a\")` is",
+     " `NOT (name IS NOT DISTINCT FROM 'a')`. Below the top, `name in [\"a\", \"b\"]` is",
+     " `CASE WHEN name IS NULL THEN FALSE ELSE <membership> END` (MySQL's",
+     " `JSON_OVERLAPS` is false for NULL already). Any other operand, such as",
+     " `size(name)` or a JSON value, keeps the plain operators."
+    ]
+   ],
+   [
+    "equal",
+    252,
+    253,
+    166,
+    167
+   ],
+   [
+    "replace",
+    253,
+    258,
+    167,
+    172,
+    [
+     " `COALESCE` (`CARDINALITY(list)` on PostgreSQL), `all()` is",
+     " `CASE WHEN list IS NOT NULL THEN ... END` wherever it is, `exists()` and",
+     " `exists_one()` are guarded below the top, and membership below the top is",
+     " guarded on SQLite and DuckDB. BigQuery stores no NULL array and is never",
+     " guarded."
+    ]
+   ],
+   [
+    "equal",
+    258,
+    259,
+    172,
+    173
+   ],
+   [
+    "replace",
+    259,
+    261,
+    173,
+    175,
+    [
+     " `(e) != TRUE` wherever it is and `(e) = TRUE` below the top; a boolean column",
+     " keeps `IS TRUE`, `IS NOT TRUE` and so on."
+    ]
+   ],
+   [
+    "equal",
+    261,
+    267,
+    175,
+    181
+   ],
+   [
+    "replace",
+    267,
+    268,
+    181,
+    182,
+    [
+     "conformance suite settled"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    273,
+    182,
+    187
+   ],
+   [
+    "replace",
+    273,
+    276,
+    187,
+    190,
+    [
+     " `has(p.dims.height)` → `p.dims.height IS NOT NULL`. `has()` on a field of a",
+     " JSON or map value is rejected: OpenSearch does not index a JSON null, so a",
+     " null value cannot be told from a missing key."
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    190,
+    191
+   ],
+   [
+    "replace",
+    277,
+    286,
+    191,
+    200,
+    [
+     " missing, so negation is pushed down to the leaves: `!(a && b)` →",
+     " `NOT a OR NOT b` (each pushed further), `!(x < 1)` → `x >= 1`,",
+     " `!has(f)` → `f IS NULL`, `!s.startsWith(\"a\")` → `LOCATE('a', s) != 1`. For a",
+     " column `x`, `x = v` and `NOT x = v` are each other's negation, as CEL's",
+     " `null != v` is true: `x != 1` and `!(x == 1)` → `NOT x = 1`,",
+     " `!(x in [\"a\", \"b\"])` → `NOT x = 'a' AND NOT x = 'b'`; a JSON value takes the",
+     " inverse operator, `!(page.title == \"a\")` → `page.title != 'a'`. In the",
+     " condition of a conditional, which runs as a script, `x == v` is",
+     " `x IS NOT NULL AND x = v`. Any other operand of `!` is rejected."
+    ]
+   ],
+   [
+    "equal",
+    286,
+    287,
+    200,
+    201
+   ],
+   [
+    "replace",
+    287,
+    292,
+    201,
+    206,
+    [
+     " `b != true` → `NOT b = true` (which, like `IS NOT TRUE`, selects a missing",
+     " `b`). `IS TRUE` and `IS FALSE` run on the legacy engine only. A condition",
+     " that is not a column compared with `true` or `false` is `(e) != true`, and",
+     " its negation takes the inverse operator: `!((x > 1) == false)` →",
+     " `(x > 1) != false`."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    293,
+    206,
+    207
+   ],
+   [
+    "replace",
+    293,
+    295,
+    207,
+    209,
+    [
+     " is `CAST(n AS LONG)`: the plugin requires one type for every branch, and an",
+     " int column is a `LONG`."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    296,
+    209,
+    210
+   ],
+   [
+    "replace",
+    296,
+    298,
+    210,
+    212,
+    [
+     " → `x > 1 AND 1 = 0`, `!false` → `1 = 1`. The plugin drops a bare `TRUE` or",
+     " `FALSE` in a condition."
+    ]
+   ],
+   [
+    "equal",
+    298,
+    299,
+    212,
+    213
+   ],
+   [
+    "replace",
+    299,
+    307,
+    213,
+    221,
+    [
+     " - over a multi-valued field, one comparison of the element with a constant",
+     " (`==`, `<`, `<=`, `>`, `>=`) is that comparison on the field, written on the",
+     " left: `p.tags.exists(t, t == \"sale\")` → `p.tags = 'sale'`;",
+     " - over a literal list, the OR of the predicate for each element:",
+     " `[\"a\", \"b\"].exists(n, p.name == n)` → `(p.name = 'a' OR p.name = 'b')`;",
+     " - over a `nested` field or a JSON list of objects, one comparison of a field",
+     " of the element with a constant:",
+     " `p.variants.exists(v, v.sku == \"A\")` → `nested(p.variants.sku, p.variants) = 'A'`."
+    ]
+   ],
+   [
+    "equal",
+    307,
+    308,
+    221,
+    222
+   ],
+   [
+    "replace",
+    308,
+    312,
+    222,
+    226,
+    [
+     " `all()`, `exists_one()`, `map()`, `filter()`, a comprehension inside another,",
+     " and any other predicate (`!=`, two comparisons, a column or string function in",
+     " the predicate) are rejected, as is `!` of any `exists()`: its `must_not`",
+     " also selects a document whose list is empty, missing or NULL."
+    ]
+   ],
+   [
+    "equal",
+    312,
+    313,
+    226,
+    227
+   ],
+   [
+    "replace",
+    313,
+    317,
+    227,
+    231,
+    [
+     " missing key: `!` of an `exists()` over a list read from a JSON key, and `!=`",
+     " of a `dyn` JSON value, or its `==` or `in` below the top of the condition, are",
+     " rejected. `!(page.title in [])`, for a value of a map variable, is",
+     " `page.title IS NOT NULL`."
+    ]
+   ],
+   [
+    "equal",
+    317,
+    318,
+    231,
+    232
+   ],
+   [
+    "replace",
+    318,
+    321,
+    232,
+    235,
+    [
+     " the script that a conditional or a comparison runs as: as the condition of a",
+     " `? :`, or as an operand of a comparison (`items.exists(...) == true`), it is",
+     " rejected."
+    ]
+   ],
+   [
+    "equal",
+    321,
+    322,
+    235,
+    236
+   ],
+   [
+    "replace",
+    322,
+    323,
+    236,
+    237,
+    [
+     " `LOCATE(REVERSE(q), REVERSE(s)) = 1`: `LIKE` ignores case on OpenSearch."
+    ]
+   ],
+   [
+    "equal",
+    323,
+    324,
+    237,
+    238
+   ],
+   [
+    "replace",
+    324,
+    327,
+    238,
+    241,
+    [
+     " `REGEXP` returns an integer and matches the whole string (Java's",
+     " `Pattern.matches`), so the pattern is wrapped to match any part of it. Java",
+     " regex is a superset of the safe RE2 subset, and an inline `(?i)` is kept."
+    ]
+   ],
+   [
+    "equal",
+    327,
+    328,
+    241,
+    242
+   ],
+   [
+    "replace",
+    328,
+    330,
+    242,
+    244,
+    [
+     " and there is no `CHAR_LENGTH`. A `SUBSTRING` bound that is not a literal is",
+     " `CAST(x AS INT)`. `format()` is rejected."
+    ]
+   ],
+   [
+    "equal",
+    330,
+    331,
+    244,
+    245
+   ],
+   [
+    "replace",
+    331,
+    334,
+    245,
+    248,
+    [
+     " arithmetic uses `DATE_ADD` / `DATE_SUB`; day-of-week is 0 for Sunday, as CEL",
+     " defines it; time-zone arguments to `getHours()` and friends are rejected (no",
+     " `AT TIME ZONE`)."
+    ]
+   ],
+   [
+    "equal",
+    334,
+    335,
+    248,
+    249
+   ],
+   [
+    "replace",
+    335,
+    336,
+    249,
+    250,
+    [
+     " silently matches every document for a bare `col`."
+    ]
+   ],
+   [
+    "equal",
+    336,
+    337,
+    250,
+    251
+   ],
+   [
+    "replace",
+    337,
+    338,
+    251,
+    252,
+    [
+     " field raises an error."
+    ]
+   ],
+   [
+    "equal",
+    338,
+    339,
+    252,
+    253
+   ],
+   [
+    "replace",
+    339,
+    340,
+    253,
+    254,
+    [
+     " against anything but a literal list are rejected at conversion time."
+    ]
+   ],
+   [
+    "equal",
+    340,
+    349,
+    254,
+    263
+   ],
+   [
+    "replace",
+    349,
+    353,
+    263,
+    264,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    374,
+    264,
+    285
+   ],
+   [
+    "replace",
+    374,
+    394,
+    285,
+    286,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    394,
+    398,
+    286,
+    290
+   ],
+   [
+    "replace",
+    398,
+    399,
+    290,
+    291,
+    [
+     "|Pattern|PostgreSQL|MySQL|SQLite|DuckDB|BigQuery|Spark|OpenSearch|"
+    ]
+   ],
+   [
+    "equal",
+    399,
+    400,
+    291,
+    292
+   ],
+   [
+    "replace",
+    400,
+    405,
+    292,
+    297,
+    [
+     "|Comparison|BTREE|BTREE|BTREE|ART|CLUSTERING|_(skip)_|_(skip)_|",
+     "|JSON access|GIN|BTREE (functional)|_(skip)_|ART|SEARCH_INDEX|_(skip)_|_(skip)_|",
+     "|Regex|GIN + pg_trgm|FULLTEXT|_(skip)_|_(skip)_|_(skip)_|_(skip)_|_(skip)_|",
+     "|Array membership|GIN|_(skip)_|_(skip)_|ART|_(skip)_|_(skip)_|_(skip)_|",
+     "|Comprehension|GIN|_(skip)_|_(skip)_|ART|_(skip)_|_(skip)_|_(skip)_|"
+    ]
+   ],
+   [
+    "equal",
+    405,
+    414,
+    297,
+    306
+   ],
+   [
+    "replace",
+    414,
+    435,
+    306,
+    307,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    435,
+    461,
+    307,
+    333
+   ],
+   [
+    "replace",
+    461,
+    472,
+    333,
+    334,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    472,
+    490,
+    334,
+    352
+   ],
+   [
+    "replace",
+    490,
+    491,
+    352,
+    353,
+    [
+     "See docs/parameterized-queries.md"
+    ]
+   ],
+   [
+    "equal",
+    491,
+    513,
+    353,
+    375
+   ],
+   [
+    "replace",
+    513,
+    522,
+    375,
+    376,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    522,
+    532,
+    376,
+    386
+   ],
+   [
+    "replace",
+    532,
+    539,
+    386,
+    387,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    539,
+    541,
+    387,
+    389
+   ],
+   [
+    "replace",
+    541,
+    542,
+    389,
+    390,
+    [
+     "See the parameterized example for a complete working demo with PostgreSQL integration."
+    ]
+   ],
+   [
+    "equal",
+    542,
+    593,
+    390,
+    441
+   ],
+   [
+    "replace",
+    593,
+    604,
+    441,
+    442,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    604,
+    613,
+    442,
+    451
+   ],
+   [
+    "replace",
+    613,
+    622,
+    451,
+    460,
+    [
+     "- 📖 **Getting Started Guide** - Step-by-step tutorial",
+     "- 🔧 **JSON/JSONB Support** - Working with JSON data",
+     "- 🎯 **Array Comprehensions** - Advanced array operations",
+     "- 🔍 **Regex Matching** - Pattern matching with regex",
+     "- 🛡️ **Security Guide** - Security features and best practices",
+     "- 📚 **Operators Reference** - Complete operator list",
+     "- 💡 **Examples** - More code examples",
+     "- ✅ **Conformance suite** - The test cases cel2sql shares with the rest of the cel2sql family",
+     "- 📝 **Changelog** - What changed in each release"
+    ]
+   ],
+   [
+    "equal",
+    622,
+    625,
+    460,
+    463
+   ],
+   [
+    "replace",
+    625,
+    626,
+    463,
+    464,
+    [
+     "|Feature|CEL Example|PostgreSQL SQL|"
+    ]
+   ],
+   [
+    "equal",
+    626,
+    627,
+    464,
+    465
+   ],
+   [
+    "replace",
+    627,
+    636,
+    465,
+    474,
+    [
+     "|Comparisons|`age > 18`|`age > 18`|",
+     "|Logic|`active && verified`|`active AND verified`|",
+     "|Strings|`name.startsWith(\"A\")`|`name LIKE 'A%' ESCAPE E'\\\\'`|",
+     "|Lists|`\"admin\" in roles`|`'admin' = ANY(roles)`|",
+     "|Multi-Dim Arrays|`size(matrix) > 0`|`COALESCE(ARRAY_LENGTH(matrix, 2), 0) > 0`|",
+     "|JSON|`data.key == \"value\"`|`data->>'key' = 'value'`|",
+     "|Regex|`email.matches(r\".*@test\\.com\")`|`email ~ '.*@test\\.com'`|",
+     "|Dates|`created_at.getFullYear() == 2024`|`EXTRACT(YEAR FROM created_at) = 2024`|",
+     "|Conditionals|`age > 30 ? \"senior\" : \"junior\"`|`CASE age > 30 WHEN TRUE THEN 'senior' WHEN FALSE THEN 'junior' END`|"
+    ]
+   ],
+   [
+    "equal",
+    636,
+    662,
+    474,
+    500
+   ],
+   [
+    "replace",
+    662,
+    663,
+    500,
+    501,
+    [
+     "See Regex Matching documentation for complete details, safe pattern examples, and performance tips."
+    ]
+   ],
+   [
+    "equal",
+    663,
+    666,
+    501,
+    504
+   ],
+   [
+    "replace",
+    666,
+    667,
+    504,
+    505,
+    [
+     "|CEL Type|PostgreSQL|MySQL|SQLite|DuckDB|BigQuery|"
+    ]
+   ],
+   [
+    "equal",
+    667,
+    668,
+    505,
+    506
+   ],
+   [
+    "replace",
+    668,
+    676,
+    506,
+    514,
+    [
+     "|`int`|`bigint`|`SIGNED`|`INTEGER`|`BIGINT`|`INT64`|",
+     "|`double`|`double precision`|`DECIMAL`|`REAL`|`DOUBLE`|`FLOAT64`|",
+     "|`bool`|`boolean`|`UNSIGNED`|`INTEGER`|`BOOLEAN`|`BOOL`|",
+     "|`string`|`text`|`CHAR`|`TEXT`|`VARCHAR`|`STRING`|",
+     "|`bytes`|`bytea`|`BINARY`|`BLOB`|`BLOB`|`BYTES`|",
+     "|`list`|`ARRAY`|JSON array|JSON array|`LIST`|`ARRAY`|",
+     "|`timestamp`|`timestamptz`|`DATETIME`|`datetime()`|`TIMESTAMPTZ`|`TIMESTAMP`|",
+     "|`duration`|`INTERVAL`|`INTERVAL`|string modifier|`INTERVAL`|`INTERVAL`|"
+    ]
+   ],
+   [
+    "equal",
+    676,
+    687,
+    514,
+    525
+   ],
+   [
+    "replace",
+    687,
+    696,
+    525,
+    526,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    696,
+    704,
+    526,
+    534
+   ],
+   [
+    "replace",
+    704,
+    721,
+    534,
+    535,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    721,
+    729,
+    535,
+    543
+   ],
+   [
+    "replace",
+    729,
+    745,
+    543,
+    544,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    745,
+    753,
+    544,
+    552
+   ],
+   [
+    "replace",
+    753,
+    769,
+    552,
+    553,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    769,
+    777,
+    553,
+    561
+   ],
+   [
+    "replace",
+    777,
+    793,
+    561,
+    562,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    793,
+    802,
+    562,
+    571
+   ],
+   [
+    "replace",
+    802,
+    803,
+    571,
+    572,
+    [
+     "See Getting Started Guide for more details."
+    ]
+   ],
+   [
+    "equal",
+    803,
+    821,
+    572,
+    590
+   ],
+   [
+    "replace",
+    821,
+    824,
+    590,
+    591,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    824,
+    826,
+    591,
+    593
+   ],
+   [
+    "replace",
+    826,
+    827,
+    593,
+    594,
+    [
+     "cel2sql is implemented in five languages. Every implementation converts CEL to SQL for the same seven dialects — PostgreSQL, MySQL, SQLite, DuckDB, BigQuery, Spark and OpenSearch — and is held to the same conformance suite: each case is a CEL expression, the SQL it must become on each dialect, and the rows that SQL must select on a real database."
+    ]
+   ],
+   [
+    "equal",
+    827,
+    828,
+    594,
+    595
+   ],
+   [
+    "replace",
+    828,
+    829,
+    595,
+    596,
+    [
+     "|Language|Repository|Package|Install|"
+    ]
+   ],
+   [
+    "equal",
+    829,
+    830,
+    596,
+    597
+   ],
+   [
+    "replace",
+    830,
+    835,
+    597,
+    602,
+    [
+     "|Go (the original) — this library|cel2sql|`github.com/spandigital/cel2sql/v4`|`go get github.com/spandigital/cel2sql/v4`|",
+     "|Python|pycel2sql|`pycel2sql`|`pip install pycel2sql`|",
+     "|Java|cel2sql4j|`com.spandigital:cel2sql4j`|Gradle or Maven, see the cel2sql4j README|",
+     "|.NET|Cel2Sql.NET|`Cel2Sql` (not yet on NuGet)|build from source|",
+     "|Rust|cel2sql-rs|`cel2sql` (in development)|not yet on crates.io|"
+    ]
+   ],
+   [
+    "equal",
+    835,
+    836,
+    602,
+    603
+   ],
+   [
+    "replace",
+    836,
+    837,
+    603,
+    604,
+    [
+     "This library pins suite v0.16.0 in `conformance/VERSION` and passes every case. See how every implementation does on each case on the parity page, and this library's known gaps in `conformance/gaps.yaml`."
+    ]
+   ],
+   [
+    "equal",
+    837,
+    839,
+    604,
+    606
+   ],
+   [
+    "replace",
+    839,
+    842,
+    606,
+    607,
+    [
+     "Apache 2.0 - See LICENSE for details."
+    ]
+   ],
+   [
+    "equal",
+    842,
+    844,
+    607,
+    609
+   ],
+   [
+    "replace",
+    844,
+    846,
+    609,
+    611,
+    [
+     "- CEL-Go - Common Expression Language implementation in Go",
+     "- CEL Spec - Common Expression Language specification"
+    ]
+   ],
+   [
+    "equal",
+    846,
+    849,
+    611,
+    614
+   ],
+   [
+    "replace",
+    849,
+    851,
+    614,
+    616,
+    [
+     "- 📖 Check the documentation",
+     "- 💬 Open an issue"
+    ]
+   ],
+   [
+    "equal",
+    851,
+    852,
+    616,
+    617
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }
