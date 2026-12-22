@@ -129,7 +129,9 @@ one more host (such as an editor's proxy) with `VITE_DEV_HOST`.
 - **Full export, no lock-in** — download every band's entire songbook (songs as plain ChordPro
   files, plus every recording, press kit image, technical rider, and gig) as a single ZIP, any time,
   from account settings — and **Import data** brings that ZIP back into a new or existing band
-- **Offline-capable PWA** — install it, and it keeps working without a connection
+- **Works offline** — installable as an app; press **Offline** on a setlist, songlist, gig, tech
+  rider or press kit and it opens without a connection, with charts, notes, PDFs, recordings and
+  pictures, and stays up to date when there is one
 - **Admin-controlled storage quotas** — self-hosters can cap how much each user's bands are
   allowed to store, right from the admin dashboard
 
@@ -241,7 +243,7 @@ Supported directives: `title` (or `t`), `subtitle` (or `st`), `artist`, `intro`,
 
 ## Adding songs
 
-1. Press the round **+** button in the Library.
+1. Press **New song** at the top of the Library.
 2. Fill in title, artist, music and lyrics credits, language, key, and BPM.
 3. Write or paste ChordPro lyrics — toggle **Preview** to see the rendered result.
 4. Click **Save song** — the song is stored and you land directly on the song view.

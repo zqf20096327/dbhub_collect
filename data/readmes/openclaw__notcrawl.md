@@ -34,7 +34,7 @@ notcrawl export-md
 
 The sync reads a snapshot of Notion's local cache. Search uses the SQLite FTS5 index, and `export-md` writes the normalized archive under `~/.notcrawl/pages`.
 
-Run `notcrawl doctor` if the desktop cache is not found.
+An explicit `sync --source desktop` (or `tap`) fails when `notion.db` is missing and points you to `notcrawl doctor`, so a wrong path no longer looks like an empty workspace. The default all-source `sync` prints a notice and continues with the other enabled sources.
 
 ## Choose a source
 
@@ -59,7 +59,17 @@ notcrawl sync --source api --verbose
 
 Verbose diagnostics go to stderr and report source phases, elapsed time, and counts. Official API sync also reports request attempts, endpoint classes, numeric HTTP statuses, and retry delays. No credentials, headers, request/response bodies, raw URLs, cursors, page identifiers, or upstream error text are logged. Warnings become counts and failures use a fixed message in verbose mode. Normal stdout is unchanged and may still contain local paths; without `--verbose`, the existing progress, warnings, and errors are unchanged. Desktop and MCP sync report source phases and counts, not per-request API traces.
 
-Official API requests have a 60-second timeout. Read-only requests retry transient failures, including request timeouts, up to four total attempts while the sync context remains active. Canceling the sync or reaching its caller deadline stops retries.
+The default Notion API version (`2026-03-11`) returns all row properties in listings. If you set `version = "2026-12-01"` under `[notion.api]`, listings include only titles. Sync then retrieves individual database rows to preserve the other properties. This costs an extra request per row even on incremental runs.
+
+Official API requests have a 60-second timeout. Read-only requests retry transient failures, including request timeouts, up to four total attempts while the sync context remains active. Sync honors `Retry-After` on rate limits and HTTP 529 overload responses. It stops immediately when Notion reports blocked API access, the sync is canceled, or its caller deadline expires.
+
+API sync is incremental by default. It still runs page search and collection queries on every sync to check for moves and deletions. A complete block tree can be reused only for the same page revision. The first sync after upgrading refetches each page once because older archives have no revision on their completion markers. Notion rounds edit times to the minute, so sync rechecks a page fetched within two minutes of its last edit. Run `notcrawl sync --source api --full` to refetch all blocks and comments.
+
+If a page disappears from discovery and its previous location, sync may need to revisit every cached tree to find a move. This extra block check leaves the comment schedule intact. After granting access or restoring a page, run `notcrawl sync --source api --full` if a child is missing. Notion can omit the child from search and collection results without changing its parent’s revision. When the archive has no live copy or link for that child, incremental sync has no way to detect the change.
+
+New and changed pages get immediate comment checks. Sync rechecks unchanged pages daily, up to 400 per run, oldest first. If it reaches the limit with work left, it reports the deferred page count and continues on the next run. A page-level denial is retried daily. If the integration lacks comment access altogether, sync stops requesting comments for that run and tries again on the next run.
+
+Use `sync --json` for one JSON line per selected source, including a skipped Desktop cache. API output includes `comment_recheck_limit`, `comments_deferred` (pages delayed by the cap), `comments_pending` (pages without a successful check in the past day), `comments_unavailable` and `comment_access_denied`.
 
 When Notion marks a collection query incomplete, such as when a data source
 query hits Notion's 10,000-row limit, sync warns about the partial results,
@@ -84,7 +94,7 @@ Markdown exports preserve archived HTTP(S) destinations for bookmarks, embeds, l
 
 API simple tables render as Markdown tables from their archived cell values. Tables without column headers receive an empty Markdown header; cell whitespace is normalized. Existing archives can export these tables without resyncing. Run `notcrawl maintain` to rebuild search entries for previously archived table cells.
 
-API text preserves word and punctuation boundaries across inline formatting changes. Run `notcrawl sync --source api` and then `notcrawl export-md` to repair text previously archived with extra spaces between formatted spans.
+API text preserves word and punctuation boundaries across inline formatting changes. Run `notcrawl sync --source api --full` and then `notcrawl export-md` to repair text previously archived with extra spaces between formatted spans.
 
 API code blocks retain indentation and line breaks, with Markdown fences that safely contain embedded backticks. The same resync and export commands repair previously flattened code blocks.
 
@@ -97,7 +107,10 @@ notcrawl export-db --all --dir exports/csv
 ```
 
 Markdown, CSV, and TSV exports preserve numeric property literals from the archive,
-including large integers and precise decimals.
+including large integers and precise decimals. If an older API sync rounded values or
+omitted properties, run `notcrawl sync --source api` and repeat the export.
+A failed database lookup leaves an existing `--output` file intact. A write
+failure can still leave partial output.
 
 The main commands are:
 
@@ -119,13 +132,17 @@ The main commands are:
 | `subscribe` / `update` | Merge current or historical git share snapshots |
 | `metadata` / `status --json` / `doctor --json` | Emit crawlkit control data for automation |
 
-Run `notcrawl --help` for the full command summary.
+Run `notcrawl --help` for the command summary or `notcrawl help COMMAND` for command usage. Anywhere before `--`, `--help` or `-h` shows help without loading the config or running the command, even after a target or in place of a missing value.
 
-`sql` accepts one SELECT, WITH, or PRAGMA statement and opens the archive read-only. Leading comments, multiline queries, and quoted punctuation are supported. It never creates or migrates the archive; run `sync` first to prepare a new archive or upgrade an older schema.
+Put global options such as `--config` and `--db` before the command. Supply nonblank values and targets. Omit unused options instead of passing empty strings. Use `--message=--help` for a value starting with a dash, or `--` before a literal positional argument, as in `notcrawl search -- help`.
+
+`sql` accepts one SELECT, WITH, or PRAGMA statement and opens the archive read-only. Leading comments, multiline queries, and quoted punctuation are supported. For a leading SQL line comment, include the comment marker inside the quoted query. A separate `--` before a complete query is a CLI separator. It never creates or migrates the archive; run `sync` first to prepare a new archive or upgrade an older schema.
 
 ## Share an archive
 
 Git share mode publishes compressed JSONL table snapshots and normalized Markdown. Another machine can subscribe and search the archive without Notion credentials.
+
+Pass the remote explicitly to `notcrawl subscribe [flags] REMOTE`, even if you have configured `share.remote`. Automation metadata omits `subscribe` because it cannot supply the remote. To refresh an existing checkout, use `notcrawl update`. Omit `--ref` for the current snapshot or supply a nonblank tag, commit, or branch for a historical snapshot.
 
 `publish --tag NAME` creates an immutable checkpoint. `subscribe` and `update` merge snapshots without deleting local-only rows by default; `--restore` requests exact replacement, and `--retain-revisions` saves replaced local payloads. Snapshot imports preserve signed 64-bit integer literals exactly, including ordering values above 2^53; out-of-range integer literals fail the import without changing the archive. Decimal and exponent notation retain floating-point behavior.
 

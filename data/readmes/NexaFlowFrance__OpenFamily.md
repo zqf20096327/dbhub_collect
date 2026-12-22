@@ -66,7 +66,7 @@ budget, all in one place, on your own server.
 | 👥 **Shared accounts** | Invite by link, **access requests**, **ownership transfer** |
 | 🔑 **Single sign-on** | Sign in with your own OpenID Connect provider (Authentik, Keycloak, Pocket ID...), optional SSO-only servers, **sign out of all devices** |
 | 🛡️ **Roles & permissions** | **Parent / child** accounts, with a read-only budget for children |
-| 🌍 **Multilingual** | **English / French / German / Portuguese / Russian / Spanish / Catalan / Simplified Chinese / Japanese** interface with automatic detection |
+| 🌍 **Multilingual** | **English / French / German / Portuguese / Russian / Spanish / Catalan / Simplified Chinese / Japanese / Italian** interface with automatic detection |
 | 📴 **Offline mode** | Browse cached data without a connection (PWA) |
 
 ## 📸 Screenshots
@@ -104,6 +104,7 @@ Connect OpenFamily to the rest of your self-hosted setup from the Integrations p
 | **Grocy** | 🥦 Shopping & stock | The shopping list with amounts and units, and the stock into the pantry (quantity, best-before date, fridge, freezer or cupboard), kept up to date at each sync |
 | **Homebox** | 📦 Home inventory | Scheduled maintenance and warranty ends in the calendar, inventory search, and a bought item added to the inventory with one button (Homebox 0.26 or later) |
 | **Nextcloud** | ☁️ Calendar | CalDAV import with auto-discovery and per-UID deduplication; choose which calendars come in, and who their events are for |
+| **Google Calendar** | 📅 Calendar | The appointments written in OpenFamily sent to a Google calendar you choose, as they change, series included. OpenFamily signs in with a Google service account, so it works on a server that cannot be reached from the Internet |
 
 > 🎬 Thanks to **[Makernix](https://www.youtube.com/@Makernix)**: the idea of connecting
 > OpenFamily to the self-hosted family ecosystem (Mealie, Grocy, Home Assistant, Nextcloud)
@@ -209,9 +210,9 @@ npm run smoke:api
 ```yaml
 services:
   server:
-    image: ghcr.io/nexaflowfrance/openfamily-server:2.5.0
+    image: ghcr.io/nexaflowfrance/openfamily-server:2.6.0
   client:
-    image: ghcr.io/nexaflowfrance/openfamily-client:2.5.0
+    image: ghcr.io/nexaflowfrance/openfamily-client:2.6.0
 ```
 
 then run `docker compose pull server client && docker compose up -d`, without `--build`. The image names need their `-server` / `-client` suffix. Settings such as `REGISTRATION_ENABLED` are read by the server at startup, so the published images need no rebuild.

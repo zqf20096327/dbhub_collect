@@ -1,359 +1,124 @@
-<div align="center">
+<p align="center">
+  <img src="docs/assets/cover.jpg" alt="Routly: a van with a dash camera beside the console, its unit list and a map of vans in Warsaw: self-hosted GPS tracking and live dash-cam video for your fleet" width="100%">
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./apps/docs/static/img/logo-dark.svg">
-  <img src="./apps/docs/static/img/logo.svg" alt="Routly" width="88" height="88">
-</picture>
+<p align="center">
+  <a href="https://github.com/assettrackhq/routly/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/assettrackhq/routly/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="Licence AGPL-3.0-or-later" src="https://img.shields.io/badge/licence-AGPL--3.0--or--later-3077DC?labelColor=141414"></a>
+  <img alt="Node 26 or newer" src="https://img.shields.io/badge/node-%E2%89%A5%2026-eeeeee?labelColor=141414">
+  <img alt="Self-hosted, single tenant" src="https://img.shields.io/badge/self--hosted-single%20tenant-eeeeee?labelColor=141414">
+  <a href="plugin/clients/README.md"><img alt="MCP, fifty-two tools" src="https://img.shields.io/badge/MCP-52%20tools-3cc96a?labelColor=141414"></a>
+</p>
 
-# Routly
-
-**Open-source, self-hosted fleet management and GPS vehicle tracking.**
-
-Live map, trip detection, fuel analytics, geofencing, driver behaviour scoring and
-event alerting — running on your own servers, against your own trackers.
-
-[![CI](https://github.com/assettrackhq/routly/actions/workflows/ci.yml/badge.svg)](https://github.com/assettrackhq/routly/actions/workflows/ci.yml)
-[![Security](https://github.com/assettrackhq/routly/actions/workflows/security.yml/badge.svg)](https://github.com/assettrackhq/routly/actions/workflows/security.yml)
-[![Release](https://img.shields.io/github/v/release/assettrackhq/routly?label=release&color=blue)](https://github.com/assettrackhq/routly/releases/latest)
-[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](./LICENSE)
-[![Node](https://img.shields.io/badge/node-26-brightgreen)](./.nvmrc)
-
-[**Live demo**](https://demo.routly.app) · [Quick start](#quick-start) ·
-[Deployment](./docs/deployment.md) · [API & SDK](#api-documentation-and-sdk) ·
-[Changelog](./CHANGELOG.md)
-
-</div>
+<p align="center">
+  <a href="https://routly.app/open-source/">Website</a> ·
+  <a href="docs/04-deploy.md">Deploying</a> ·
+  <a href="docs/README.md">Docs</a> ·
+  <a href="docs/02-architecture.md">Architecture</a> ·
+  <a href="plugin/clients/README.md">Agents</a> ·
+  <a href="SECURITY.md">Security</a>
+</p>
 
 ---
 
-## Live demo
-
-**[demo.routly.app](https://demo.routly.app)** — the whole app against a seeded fleet of
-28 assets in Warsaw, four of them trailers. Nothing to install and nothing to sign up
-for: the demo build answers its own API in the browser, so there is no backend behind it
-and nothing you click reaches a server.
-
-![Routly in the demo: the live map flies to a vehicle picked from the list, then the trip logbook, fuel analytics with a chart tooltip, the KPI dashboard, and the fleet overview on the way back to the map](./docs/assets/demo.webp)
-
-## What it does
-
-| | |
-|---|---|
-| **Track** | Live map with clustering and traffic, trip detection and a per-vehicle logbook, playback of any track, geofences with enter and exit events. |
-| **Analyse** | Fuel consumption, refuels and suspected thefts on a board each viewer arranges; driver behaviour scoring; a KPI overview and a report builder that schedules its output by email. |
-| **Operate** | Vehicles, trailers and other unpowered assets, drivers and assignments, maintenance plans and due dates, alert rules with per-channel delivery. |
-| **Integrate** | A documented REST API with a generated OpenAPI contract and a typed SDK, API keys, outbound webhooks, and commands sent back to the gateway. |
-| **Run** | Docker Compose for the whole stack, one-tag releases whose images carry an SBOM and build provenance, checksummed backups with a restore drill in CI, an optional Grafana/Loki/Prometheus profile. |
-
-Three ingestion paths ship:
-
-| Provider | What it is | Why you would pick it |
-|---|---|---|
-| **Flespi** | Hosted gateway, 1,400+ GPS device models | Fastest route to production |
-| **Traccar** | Self-hosted protocol gateway, 200+ protocols | No raw device traffic leaves your network |
-| **Generic HTTP** | Any JSON webhook | A tracker or gateway of your own |
-
-Authentication is self-hosted too — Better Auth, email and password, invite-only, with
-optional OIDC single sign-on. No SaaS account, no per-vehicle fee, no vendor lock-in on
-the device side.
-
-## Quick start
-
-```bash
-# 1. Clone and configure
-git clone https://github.com/assettrackhq/routly.git routly
-cd routly
-cp deploy/.env.example deploy/.env   # set the passwords and secrets before step 2
-
-# 2. Start the full stack (frontend, backend, Postgres, Redis, nginx)
-make -C deploy up
-# or: docker compose -f deploy/docker-compose.yml up -d
-
-# 3. Install the reference event types (the backend applies the schema when it starts)
-docker compose -f deploy/docker-compose.yml exec backend npx tsx prisma/seed-reference.ts
-
-# 4. Create the first admin (sign-up is invite-only)
-docker compose -f deploy/docker-compose.yml exec \
-  -e ADMIN_EMAIL=you@example.com \
-  -e ADMIN_PASSWORD='a-strong-password' \
-  -e ADMIN_ORG_SLUG=your-fleet \
-  backend npx tsx scripts/create-admin.ts
-
-# 5. Open the app and sign in
-open http://localhost
-```
-
-Run every command from the repository root. The
-[Quickstart](./apps/docs/docs/getting-started/quickstart.md) is the full version of
-these steps: which variables in `deploy/.env` to change, health checks, the other
-`create-admin` options, a first telemetry probe and how to reset.
-
-Telemetry goes into Postgres by default, so the default stack is two datastores.
-For ClickHouse instead, set `TELEMETRY_BACKEND=clickhouse` and start its profile:
-`docker compose -f deploy/docker-compose.yml --profile clickhouse up -d`.
-
-### Development mode (run apps from source)
-
-```bash
-# 1. Start databases only
-make -C deploy dev
-
-# 2. Install dependencies (pnpm — required)
-pnpm install
-
-# 3. Configure the backend (it and the Prisma CLI read apps/backend/.env),
-#    then apply the schema and install the reference event types
-cp apps/backend/.env.example apps/backend/.env
-pnpm --filter @routly/backend exec prisma migrate deploy
-pnpm --filter @routly/backend db:seed:reference
-
-# 4. Run apps locally (in separate terminals)
-cd apps/backend  && pnpm dev    # http://localhost:3001  (API)
-cd apps/frontend && pnpm dev    # http://localhost:3000  (web app, proxies /api to :3001)
-```
-
-> Authentication is **Better Auth** (email + password, invite-only; OIDC single
-> sign-on is optional and off until an issuer is configured). Create the first
-> admin with `pnpm --filter @routly/backend ops:create-admin` (same `ADMIN_*` variables as
-> step 4 of the quick start; [Local development](./apps/docs/docs/getting-started/local-development.md)
-> has the rest of the from-source setup). To run without
-> auth during local development, set `VITE_DISABLE_AUTH=1` (frontend) and `SKIP_AUTH=true`
-> (backend) — both are hard-gated to non-production and ignored when `NODE_ENV=production`.
-
-### Mobile app
-
-An Expo (React Native) client for the same API, sharing the `@routly/shared` contract
-with the backend and the web app. Same accounts, same invite-only sign-in.
-
-```bash
-cd apps/mobile
-cp .env.example .env       # EXPO_PUBLIC_API_URL — the backend this build talks to
-pnpm start                 # Expo dev server; press i, a or w
-pnpm demo                  # the seeded fleet, with no backend behind it
-```
-
-Setup, screens, architecture and the design rules are under
-[the docs site](https://docs.routly.app/mobile/overview) (source in `apps/docs/docs/mobile/`). A device build needs Xcode or Android Studio;
-`pnpm start` alone does not. The web target Expo also builds is for looking at
-screens quickly, not a third client: MapLibre is native-only, so the fleet map
-falls back to the vehicle list there.
-
-### Admin console
-
-A third client, `apps/admin/`, for whoever runs the platform rather than a fleet: the
-organisations on the installation, the partners whose gateways feed it, data
-retention, the audit trail and service health. It is a static bundle built from the
-same component library as the web app and served beside it, and it is gated to
-`SUPER_ADMIN`. [deploy/README.md](./deploy/README.md) covers shipping it.
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────┐
-│                     Nginx :80                        │
-│                  (reverse proxy)                     │
-└──────────────┬─────────────────────┬────────────────┘
-               │                     │
-       ┌───────▼───────┐     ┌───────▼───────┐
-       │   Frontend    │     │    Backend    │
-       │ Vite + React  │     │    Fastify    │
-       │    :3000      │     │     :3001     │
-       └───────────────┘     └───────┬───────┘
-                                     │
-         ┌───────────────────────────┼───────────────────────────┐
-         │                           │                           │
-   ┌─────▼─────┐             ┌───────▼───────┐           ┌───────▼───────┐
-   │ PostgreSQL│             │   ClickHouse  │           │     Redis     │
-   │   :5432   │             │     :8123     │           │     :6379     │
-   │ (metadata │             │  (telemetry,  │           │  (state, cache│
-   │ + events) │             │   optional)   │           │   locks)      │
-   └───────────┘             └───────────────┘           └───────────────┘
-```
-
-Telemetry flows in through a provider webhook (Flespi, Traccar, or generic HTTP) →
-normalizer → telemetry store, while fleet metadata, trips, and events live in
-PostgreSQL. The telemetry store is chosen with `TELEMETRY_BACKEND`: `postgres`
-(compose default, two datastores) or `clickhouse` (columnar, for high-volume
-ingest or long retention). `deploy/docker-compose.prod.yml` runs ClickHouse. The normalizer
-and the three providers are in `apps/backend/src/services/telemetry-providers`, and
-[docs/deployment.md](./docs/deployment.md) covers running either store in production.
-
-<details>
-<summary><b>Project structure</b></summary>
-
-```
-routly/
-├── apps/
-│   ├── frontend/                    # Vite + React 19 + TanStack Router/Query web app
-│   ├── admin/                       # The admin console, a second Vite app (SUPER_ADMIN only)
-│   ├── backend/                     # Fastify 5 + Prisma 7 (Postgres) + ClickHouse + Redis
-│   ├── mobile/                      # Expo (React Native) app for iOS and Android
-│   └── docs/                        # The documentation site (Docusaurus)
-├── packages/
-│   ├── shared/                      # Shared types & Zod schemas (@routly/shared)
-│   ├── ui/ tokens/                  # Component library and design tokens
-│   ├── auth/                        # The Better Auth client every web surface uses
-│   ├── sdk/                         # Typed API client and the committed contract (Apache-2.0)
-│   ├── mocks/                       # Seeded demo fleet, for the demo build
-│   └── config/                      # Shared TypeScript config and Biome plugins (@routly/config)
-├── deploy/
-│   ├── docker/                      # nginx, Postgres and ClickHouse init, observability
-│   ├── docker-compose.yml           # Local full stack
-│   ├── docker-compose.dev.yml       # Databases only (local dev)
-│   ├── docker-compose.prod.yml      # Production
-│   ├── .env.example                 # What compose reads, as deploy/.env
-│   └── Makefile                     # make -C deploy <target>
-├── docs/                            # Deployment guide, runbooks, specs
-└── scripts/                         # Repository checks, backup and restore
-```
-
-</details>
-
-<details>
-<summary><b>Make commands</b></summary>
-
-| `make -C deploy …` | Description |
-|---------|-------------|
-| `help` | List every target |
-| `up` / `down` | Start or stop all services |
-| `restart` / `ps` | Restart the stack, or show what is running |
-| `dev` | Start databases only (for local dev) |
-| `logs` | View all logs (`logs-backend`, `logs-frontend` for one) |
-| `build` | Build Docker images |
-| `clean` / `prune` | Remove containers, images, volumes |
-| `db-shell` | Open PostgreSQL shell (`db-clickhouse`, `db-redis` for the others) |
-| `db-reset` | Stop the stack and delete every volume — all data is gone |
-| `backup` | Back up the databases to `./backups` |
-| `restore` | Restore from an archive: `make -C deploy restore FILE=…` |
-| `health` | Check services health |
-| `prod-build` / `prod-pull` / `prod-up` | The same three steps against `docker-compose.prod.yml` |
-
-</details>
-
-<details>
-<summary><b>Environment variables</b></summary>
-
-Copy `deploy/.env.example` to `deploy/.env` and configure. Key variables:
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `BETTER_AUTH_SECRET` | Yes (prod) | Secret for Better Auth sessions (`openssl rand -hex 32`) |
-| `BETTER_AUTH_URL` / `CORS_ORIGIN` | Yes (prod) | The public origin of the deployment, e.g. `https://fms.example.com`. `docker-compose.yml` defaults both to `http://localhost`; `docker-compose.prod.yml` refuses to start without them |
-| `SECRETS_MASTER_KEY` | For partner tokens | Encrypts gateway credentials stored by the admin console; without it that one request is refused with a 503 and nothing else is affected |
-| `TELEMETRY_BACKEND` | No | `postgres` or `clickhouse`. Compose sets `postgres`; a backend started without the variable uses `clickhouse` |
-| `FLESPI_TOKEN` | For Flespi | Flespi API token, used by the device-sync scripts |
-| `FLESPI_WEBHOOK_SECRET` | For Flespi | HMAC/shared secret for webhook verification |
-| `TRACCAR_WEBHOOK_SECRET` | For Traccar | Shared secret for the Traccar webhook |
-| `POSTGRES_*` / `REDIS_PASSWORD` | Yes | Database credentials |
-| `CLICKHOUSE_*` | With ClickHouse | Telemetry store credentials |
-| `SMTP_*` | No | Turns on notification email and scheduled report delivery |
-| `OIDC_ISSUER` / `OIDC_CLIENT_ID` / `OIDC_CLIENT_SECRET` | No | Single sign-on against your identity provider; off unless set |
-| `TRACCAR_URL` / `TRACCAR_API_TOKEN` | For commands | Lets Routly send commands back to a Traccar gateway |
-| `ENABLE_API_DOCS` | No | Set `true` to serve Swagger UI in production |
-
-See `deploy/.env.example` and each app's `.env.example` for the full list with inline docs.
-
-</details>
-
-## Tech stack
-
-- **Frontend**: Vite 8, React 19, TanStack Router/Query, Tailwind CSS 4, MapLibre GL 6
-- **Backend**: Fastify 5, Prisma 7, Zod 4, pino
-- **Mobile**: Expo 57, React Native 0.86, expo-router, NativeWind, MapLibre Native
-- **Auth**: Better Auth (self-hosted email + password, invite-only, optional OIDC SSO)
-- **Databases**: PostgreSQL 16 (metadata, and telemetry by default), ClickHouse 24 (telemetry at scale), Redis 7 (state, cache)
-- **Language**: TypeScript 6 (strict), Node.js 26, pnpm 9.15
-- **Infrastructure**: Docker, Nginx, GitHub Actions, Let's Encrypt SSL
-
-## API documentation and SDK
-
-The OpenAPI spec is not hand-written: the backend generates it from its route schemas
-and serves it at `/docs/json`. Set `ENABLE_API_DOCS=true` to get Swagger UI at `/docs`
-alongside it. [docs/deployment.md](./docs/deployment.md) covers running this in production.
-
-[`packages/sdk/openapi.json`](./packages/sdk/openapi.json) is that same document, committed — so you
-can read the API, generate a client for any language, or diff two versions without
-running anything. [`packages/sdk`](./packages/sdk) is the TypeScript client generated
-from it: every path, parameter and response type comes from the server's own schemas,
-so a route that changes shape is a type error rather than a surprise in production.
-It is Apache-2.0 while the platform is AGPL-3.0, because a client library has to be
-safe to link into whatever you already run.
-
-```bash
-pnpm contract      # rewrite packages/sdk/openapi.json and src/schema.ts (no databases needed)
-```
-
-CI regenerates both and fails on a difference, so the published contract cannot drift
-from the server.
-
-## Testing
-
-```bash
-# Run all tests (turbo, across the workspace)
-pnpm test
-
-# Run specific package tests
-pnpm --filter @routly/backend test
-pnpm --filter @routly/frontend test
-pnpm --filter @routly/mobile test
-
-# Backend integration tests (needs the dev databases up)
-RUN_INTEGRATION_TESTS=true pnpm --filter @routly/backend test:integration
-```
-
-The rest of what CI runs, which is worth running before a pull request:
-
-```bash
-pnpm lint             # biome
-pnpm type-check
-pnpm check:toolchain  # one Node and one pnpm across .nvmrc, engines and both Dockerfiles
-pnpm check:licenses   # fails on a dependency this project cannot ship
-```
-
-## Backups
-
-`scripts/backup.sh` writes one checksummed archive — the Postgres dump, the raw
-telemetry if you ask for it, and a manifest — and `scripts/restore.sh` puts it back.
-The Infrastructure workflow (`.github/workflows/infra.yml`, run by hand) restores from a
-real archive, so the pair cannot rot apart unnoticed. There is
-a systemd timer in `scripts/systemd/` for running it nightly.
-[docs/deployment.md](./docs/deployment.md#backups) has the whole of it, including what is
-deliberately not in the archive.
-
-## Releases
-
-The current release is **[v0.2.0](https://github.com/assettrackhq/routly/releases/tag/v0.2.0)**.
-Every package in the workspace carries one version and they go out together, so a
-release is one tag — `git checkout v0.2.0` for that state, `main` for the newest.
-[CHANGELOG.md](./CHANGELOG.md) says what changed and calls out anything a running
-install has to do about it.
-
-Before 1.0.0 a minor version may change an interface.
-
-Every tag publishes container images to GHCR — `…-backend`, `…-frontend` and
-`…-nginx`, for linux/amd64 and linux/arm64, each carrying an SBOM and a build
-provenance attestation. [docs/deployment.md](./docs/deployment.md) has how to run and how to
-verify them.
-
-## Contributing
-
-See the [contributing guide](./apps/docs/docs/development/contributing.md) for setup and coding rules, [CONTRIBUTING.md](./.github/CONTRIBUTING.md) for the DCO sign-off,
-and [CODE_OF_CONDUCT.md](./.github/CODE_OF_CONDUCT.md) for how we expect people to treat each
-other. Please open an issue or discussion before large changes.
-
-Found a vulnerability? [SECURITY.md](./.github/SECURITY.md) says where to send it — not to the
-issue tracker.
-
-## License
-
-Routly is **dual-licensed**:
-
-- **[GNU AGPL v3.0](./LICENSE)** — free to use, including commercially. If you modify Routly
-  and let others use it over a network, AGPL §13 requires you to offer them your modified
-  source. Self-hosting an unmodified Routly for your own fleet triggers nothing.
-- **[Commercial license](./LICENSE-COMMERCIAL.md)** — for reselling, white-labelling, hosting
-  it as a service for customers, or embedding it in closed-source software. Adds warranty,
-  indemnity, and an SLA. Contact sales@routly.app.
-
-Contributions are accepted under the DCO plus a relicensing grant — see
-[CONTRIBUTING.md](./.github/CONTRIBUTING.md#legal).
+# Routly: self-hosted fleet tracking, dash-cam video and tachograph files
+
+Routly is an open-source alternative to CMSv6: a self-hosted (AGPL-3.0) GPS tracking and video
+telematics server for MDVR dashcams that speak JT/T 808, JT/T 1078 and T/JSATL12, Howen recorders,
+and plain Teltonika GPS trackers. It also keeps a fleet's tachograph files: driver card and vehicle
+unit downloads, their due dates and the driving and rest times read out of them. One VM with 2 GB
+of memory runs the device gateway, Postgres and a web console with live video, alarm clips, trips,
+reports and an MCP server of 52 tools. Devices connect to it directly, with no vendor cloud in
+between.
+
+Sizing, hosts, install steps and what the open edition leaves out, on one page:
+[routly.app/open-source](https://routly.app/open-source/).
+
+<p align="center">
+  <img src="docs/assets/screen-map.png" alt="The Monitoring screen: twelve demo units across Poland on the map, with the unit list beside it showing where each one is" width="100%">
+</p>
+
+## Questions
+
+**Is there an open-source alternative to CMSv6?**
+Routly takes the same JT/T 808 and JT/T 1078 cameras CMSv6 manages, on a Linux VM you run,
+under the AGPL. You get the map, alarm clips, live video, SD-card footage and reports from one
+Docker Compose install.
+
+**Which dash cameras work with Routly?**
+Any MDVR or AI dash cam that reports over JT/T 808 and streams over JT/T 1078; ADAS and DMS alarms
+with attachments need T/JSATL12 (苏标). The gateway carries profiles for Streamax bus firmware and for
+Jimi, for the fields the standard leaves open, and takes Howen recorders on their own H-protocol;
+[`gateway/docs/limitations.md`](gateway/docs/limitations.md) lists what is known not to work yet.
+
+**Does it track vehicles without a camera?**
+Yes. Teltonika FMB, FMC, FMM and FMU trackers (FMB920, FMC920, FMC130, FMC650 and the rest) report
+to the same gateway over Codec 8, 8 Extended and 16 on port 5027, with the IMEI as the device ID.
+Ignition, mileage, voltages, CAN values, iButton and the tracker's own events (harsh driving, crash,
+overspeed, towing, jamming) land under the same names a camera's do, so a tracker and a camera sit
+on one map and in one report. [docs/devices.md](docs/devices.md) lists every IO it maps.
+
+**Does it handle tachographs?**
+It keeps the files. Driver card and vehicle unit `.ddd` files are uploaded by drag and drop or
+imported every hour from Teltonika TachoSync, checked against the EU root certificates, matched to
+the driver and the vehicle, and kept as filed. The console shows when each card (28 days) and each
+vehicle unit (90 days) is next due, mails a reminder when a relay is set, exports a period as a ZIP for an inspection and
+reads a driver's indicative infringements under 561/2006. The remote download itself is done by
+TachoSync and the company card stays with the customer: this install holds no card and speaks no
+tachograph protocol of its own.
+
+**How big a server does a small fleet need?**
+About 3.5 GB of disk per camera at the default 90-day retention and 2 GB of memory in total, so two
+vans want 40 GB and ten want 100 GB. The VM needs a static public IPv4 address, because each camera
+is given that address once, at fitting. [docs/04-deploy.md](docs/04-deploy.md) has the numbers and
+the hosts that can run it.
+
+**How do I install it?**
+On a VM with a public IPv4 address and a domain pointed at it, run
+`curl -fsSL https://get.routly.app -o install.sh && sudo sh install.sh`. It installs Docker,
+starts four containers and prints the address for the cameras and the owner password. The host
+behind that URL is not up yet: until it is, use `deploy/compose.yaml` or
+[build from source](docs/05-develop.md).
+
+**Where is the video stored?**
+On the install's own disk. A clip leaves it only as a signed-in download or a share link with a
+password and an end date. Views, downloads and opened share links are written to the audit log.
+
+**Who can see what?**
+Three roles answer from one table of twenty-six actions: a viewer watches and reads and takes no copy,
+an operator works the fleet, and only an owner hands out access. Two-step verification is a TOTP
+secret per account. [docs/03-console.md](docs/03-console.md) has the details.
+
+**Can an AI agent read and act on the fleet?**
+Yes, over MCP, with fifty-two tools for units, events, trips, reports, footage and share links:
+`/v1/mcp` with an API key, or `routly mcp` over stdio. A key holds an explicit subset of its role's actions,
+and cannot create keys, manage people or delete footage.
+
+**Is it ready?**
+Early: it runs against real cameras on a test install, and the host behind the one-line installer
+is not up yet.
+
+**What does it cost?**
+Nothing to run it for your own vehicles. The AGPL asks for your changes only if you run a modified
+copy where other people can reach it. A commercial licence is available for anyone who cannot take
+the AGPL.
+
+## The console
+
+|                                                                                                                                                                                                             |                                                                                                                                                          |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/assets/screen-incident.png" alt="An alarm open on the task board: a forward collision with its track on the map, the speed trace around the moment and the buttons to resolve or assign it"> | <img src="docs/assets/screen-unit.png" alt="One unit's day: its status now, distance and driving time, its position on the map and its trips and stops"> |
+| <img src="docs/assets/screen-telemetry.png" alt="A unit's telemetry: the speed trace over the day and every position the camera sent, with satellites, signal, altitude and odometer">                      | <img src="docs/assets/screen-playback.png" alt="Playback on Monitoring: the day's events clustered on the map and a timeline per unit to scrub through"> |
+| <img src="docs/assets/screen-dashboard.png" alt="A dashboard built from a template: distance, trips and driving time for the week, per day and per unit">                                                   | <img src="docs/assets/screen-templates.png" alt="Dashboard templates grouped into driving, safety and cameras, each ready to use">                       |
+| <img src="docs/assets/screen-reports.png" alt="The trips report for the last seven days: every trip per unit with its start, end, distance, driving time and top speed">                                    | <img src="docs/assets/screen-units.png" alt="The units in settings: each camera's device ID, groups, channels, odometer, SD card state and data used">   |
+| <img src="docs/assets/screen-audit.png" alt="The audit log: who viewed which clip, opened which event and changed which report">                                                                            |                                                                                                                                                          |
+
+## Documentation
+
+[docs/](docs/README.md) holds the scope, the architecture, the console and its roles, deployment,
+building from source and agent access. [CONTRIBUTING.md](CONTRIBUTING.md) says what belongs here;
+security problems go to the private report described in [SECURITY.md](SECURITY.md).
+
+## Licence
+
+AGPL-3.0-or-later — see [LICENSE](LICENSE), which is the FSF's text unchanged.

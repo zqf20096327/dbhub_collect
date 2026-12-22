@@ -1,0 +1,101 @@
+# Aiyori Hub
+
+Local-first desktop hub for watching anime, movies, and series with dual subtitles, immersion study tools, and a LAN mobile remote control. Built with a Tauri v2 shell and a local Python/FastAPI sidecar backed by SQLite (WAL) — no accounts and no paid APIs.
+
+[![Latest Release](https://img.shields.io/github/v/release/lecheyes/Aiyori-Hub)](https://github.com/lecheyes/Aiyori-Hub/releases/latest)
+[![CI](https://github.com/lecheyes/Aiyori-Hub/actions/workflows/ci.yml/badge.svg)](https://github.com/lecheyes/Aiyori-Hub/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Tauri v2](https://img.shields.io/badge/Desktop-Tauri%20v2-24C8DB?logo=tauri&logoColor=white)](https://v2.tauri.app/)
+[![Python 3.12 / FastAPI](https://img.shields.io/badge/Backend-Python%203.12%20%7C%20FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+
+[Português (BR)](README.pt-BR.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+## Screenshots
+
+| Desktop Hub | Mobile Remote — Control | Mobile Remote — Catalog |
+| :---: | :---: | :---: |
+| ![Aiyori Hub desktop interface](docs/screenshots/desktop-hub.png) | ![Mobile remote control tab](docs/screenshots/remote-control.png) | ![Mobile remote catalog tab](docs/screenshots/remote-catalog.png) |
+
+## Key Features
+
+- **Desktop App (Tauri v2 + Python sidecar):** Windows NSIS installer with native system tray, managed sidecar lifecycle (`--onedir` via Job Object), in-app one-click signed auto-updater with safe sidecar shutdown (`latest.json` + `SHA256SUMS.txt`), and a one-click `aria2c` installer.
+- **LAN Mobile Remote (`#/remote`):** Opt-in local-network PWA paired via QR code or 6-digit PIN (`/pair`). Streams live video from the browser companion over WebRTC up to `1080p` (`1080p | 720p | 480p`), syncs dual subtitles in real time, and sends playback/episode commands over `/ws/remote`.
+- **Crunchyroll Catalog on Mobile:** Browse *Continue Watching*, *My List*, **Explore** (*Popular*, *New*, *Simulcast*, genre selector, and *Load more*), *Search*, and *Seasons → Episodes* drill-down from your phone. Episode navigation validates `/watch/` paths on a strict allowlist without sending tokens or cookies over WebSocket.
+- **Immersion Study Mode & Pause-Only Spoiler:** Interactive dual subtitles (study language primary, support translation secondary), word lookup in context, shadowing controls, and a Spoiler mode that reveals translations strictly on pause with zero layout shift.
+- **Bidirectional SRS Sync (`POST /api/srs/sync`):** Keeps vocabulary and sentence notes synchronized between the browser extension and local SQLite with `(word, lang)` deduplication, deterministic `updatedAt` resolution, and tombstone deletions (`deletedAt`). Export decks as Anki TSV or Markdown.
+- **Local Player & Cinema Mode:** Recursive library scanner, AniList/TMDB metadata matching, weekly/monthly airing calendar, GPU-to-CPU remux/transcode with progressive HLS, external player support (`mpv`, `VLC`, `MPC-HC`), and an isolated Cinema Mode for movies and series.
+- **Local & Free-Tier AI:** Bring your own free-tier API key or run local Ollama / OpenAI-compatible models for batch translation and contextual explanations, plus neural TTS (`edge-tts`, optional `kokoro-onnx`).
+- **Four UI Languages & Strict Local Security:** Interface available in `en`, `pt-BR`, `es`, and `ja` with full key/placeholder parity. Strict CSP (`script-src 'self'`), anti-SSRF redirect validation, and masked config secrets kept solely in your local data directory.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    EXT["Browser Extension<br/>(companion)"]
+    subgraph PC["Local Windows PC"]
+        TAURI["Tauri v2 Shell<br/>(tray + updater)"]
+        HUB["FastAPI Hub<br/>127.0.0.1:18770"]
+        DB[("SQLite (WAL)<br/>+ local data/")]
+        TAURI -->|manages sidecar| HUB
+        HUB <--> DB
+    end
+    PHONE["Mobile PWA (#/remote)<br/>LAN opt-in via /pair"]
+
+    EXT <-->|"WebSocket /ws/remote + REST /api/srs/sync"| HUB
+    HUB <-->|"WebSocket + WebRTC signaling (up to 1080p)"| PHONE
+```
+
+The Hub binds to `127.0.0.1:18770` by default. LAN access is disabled until explicitly enabled and enforces host validation plus cookie-backed pairing. API keys, tokens, and local filesystem paths are never exposed over `/ws/remote` or in browser URLs (media uses opaque `/api/files/{id}/...` IDs).
+
+## Quick Start
+
+### Windows Installer (recommended)
+1. Download the latest NSIS installer from [GitHub Releases](https://github.com/lecheyes/Aiyori-Hub/releases/latest) (verify checksums with `SHA256SUMS.txt`).
+2. Run the installer and launch **Aiyori Hub** from the Start Menu or system tray.
+3. For browser playback, WebRTC remote streaming, Crunchyroll catalog browsing, and SRS sync, install the companion extension: [lecheyes/aiyori-extension](https://github.com/lecheyes/aiyori-extension) (`v2.1.0`).
+
+### Run from Source (Windows)
+Prerequisites: Python `3.12`, Node.js `20+`, and (for Tauri builds) Rust stable with Tauri v2 prerequisites.
+
+```powershell
+# Automated setup (creates venv, installs dependencies, optionally fetches aria2c)
+.\1_Instalar.bat
+.\2_Iniciar_Hub.bat
+```
+
+Or manually:
+
+```powershell
+python -m venv venv
+venv\Scripts\pip install -r requirements.txt
+venv\Scripts\python.exe -m hub.server
+```
+
+For Tauri desktop development:
+
+```powershell
+.\dev_tauri.bat
+```
+
+### Privacy & Cost
+Aiyori Hub runs locally on your machine with no telemetry and no paid API requirements. Public AniList metadata works out of the box; optional LLM features accept your own free-tier cloud keys or a local model server.
+
+## Testing & Contributing
+
+Run the same checks executed in CI:
+
+```powershell
+Get-ChildItem web -Recurse -Filter *.js | ForEach-Object { node --check $_.FullName }
+node --test tests/test_web_sanity.mjs
+venv\Scripts\python.exe -m pytest tests/test_remote.py tests/test_local_ai.py tests/test_platform_os.py tests/test_diagnostics.py tests/test_offline.py tests/test_audio.py tests/test_tray.py -q
+venv\Scripts\python.exe tests/test_hub.py
+cd src-tauri
+cargo check
+cargo test
+```
+
+All test suites run offline using mocks and synthetic fixtures. See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines, [SECURITY.md](SECURITY.md) for vulnerability reporting, and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community expectations.
+
+## License
+
+Released under the [MIT License](LICENSE). Third-party notices are listed in `licenses/THIRD_PARTY_LICENSES.txt`.

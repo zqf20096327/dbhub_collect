@@ -53,7 +53,8 @@
 Claudy gives you a private, self-hosted home for screenshots, screen recordings, arbitrary files, and Markdown notes — designed to run comfortably on modest Linux VPS instances without containers or external database servers.
 
 - **Share any file with short links** — upload images, videos, archives, PDFs, or binaries up to 2 GB and get clean 12-character Base62 links (`/{id}` viewer page and `/{id}.{ext}` direct file), or keep files/folders private and share via password-protected, expiring, one-time, or custom short URLs.
-- **Smooth media playback** — instant video seeking via HTTP Range requests, ETag / `304 Not Modified` caching, and optional background thumbnails (images up to 25 MP and video frames via FFmpeg).
+- **Smooth media playback & inspection** — instant video seeking via HTTP Range requests, playback speed & PiP controls, image zoom/pan/fit/1:1/fullscreen, native PDF preview iframe with download fallback, bounded read-only ZIP contents listing (`archive/zip`, no server extraction), optional `ffprobe` media metadata, ETag / `304 Not Modified` caching, and optional background thumbnails (images up to 25 MP and video frames via FFmpeg).
+- **Storage rules & maintenance** — per-category and size-threshold hybrid routing (`explicit → size → category → default`), optional space-only automatic fallback (disabled by default), bounded in-memory bulk move queue (Local ↔ Object Storage, resets on restart without losing source files), manual streaming SHA-256 integrity checks, and explicit admin orphaned-object scan/delete.
 - **Upload from anywhere** — drag-and-drop in the web dashboard, clipboard paste (`Cmd/Ctrl + V`), resumable chunked uploads for large files, or direct API uploads from MacShot, OBS Studio, ShareX, and CLI tools.
 - **Built-in Markdown & code pastes** — write or upload `.md` notes with a live Split editor, GitHub Flavored Markdown tables and task lists, syntax highlighting, and lazy-loaded Mermaid diagrams and KaTeX math.
 - **Organize and protect your data** — virtual nested folders with drag-and-drop, tags with optional palette colors, Favorites, Trash with configurable soft-delete retention and restore, combined search/filters with backend pagination, pinning against auto-expiry, streaming ZIP downloads, SHA-256 deduplication, and daily verified SQLite backups.
@@ -178,8 +179,8 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o cla
 - [Security Policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
 
-## License
+## License & Attribution
 
-Claudy Server is licensed under the **GNU Affero General Public License v3.0 only (`AGPL-3.0-only`)**. See [LICENSE](LICENSE) for the full text.
+Copyright © 2026 **luxora**. Claudy Server is licensed under the **GNU Affero General Public License v3.0 only (`AGPL-3.0-only`)**. See [LICENSE](LICENSE) for the full license text and [NOTICE](NOTICE) for attribution details (including the AGPL-3.0 Section 7(b) notice).
 
 If you run a modified version of Claudy over a network, Section 13 of the AGPL-3.0 requires making the corresponding source code available. You can set `SOURCE_URL` in `.env` to show a link to your source repository in the web footer.

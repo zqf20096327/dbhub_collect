@@ -10,6 +10,8 @@ A distributed, event-driven microservices architecture built with **Java 21** an
 >
 > - **Original baseline:** Core domain model, hexagonal structure, SAGA orchestration, Transactional Outbox, and Kafka/Debezium topology.
 > - **Extensions in this repository:** Java 21 / Spring Boot 3.5 upgrade, bundled Maven Wrapper (`./mvnw`), ArchUnit fitness functions, Testcontainers integration tests, Cucumber ATDD specifications, JaCoCo / SonarQube quality gates, OpenTelemetry LGTM observability, and C4 Architecture-as-Code diagrams.
+
+> **Architectural Trade-off Note:** This repository is intentionally designed as an **architectural reference sandbox** to demonstrate distributed systems patterns (Hexagonal/DDD, SAGA, Outbox/CDC, Observability, CI/CD) in a familiar domain. For a real-world greenfield MVP with modest traffic and a single team, a **modular monolith** (e.g., **Spring Modulith**) backed by a single PostgreSQL instance with **isolated schemas per module** would be the pragmatic default—preserving clear domain boundaries without paying the operational complexity of Kafka, Debezium, and distributed transactions upfront.
 ---
 
 ## Architecture & Core Patterns
@@ -172,3 +174,5 @@ Architectural improvements identified and progressively addressed beyond the bas
 - [ ] **Kubernetes & Helm Consolidation:** Bring the local and GKE Kubernetes manifests and Helm charts directly into this repository alongside CI/CD automation.
 - [ ] **API & Event Security (OAuth2 / OIDC & Broker Hardening):** Introduce Spring Security Resource Server with JWT/OIDC authentication and role-based access control (RBAC) on REST endpoints, enforce ownership checks between authenticated principals and domain aggregates, and enable SASL/TLS encryption on Apache Kafka and Schema Registry.
 - [ ] **W3C Trace Context Propagation Across Debezium CDC:** Persist the active OpenTelemetry `traceparent` header into outbox records and enable Debezium's OpenTelemetry tracing SMT (`io.debezium.tracing.Tracing`) to bridge distributed traces seamlessly across PostgreSQL WAL capture into downstream Kafka consumers.
+- [ ] **HTTP API Idempotency (`Idempotency-Key`) on Edge Services:** Protect mutating `POST` endpoints on the two HTTP entry points (`order-service` and `customer-service`) with optional `Idempotency-Key` support backed by request payload hashing, cached response replay, conflict detection (`409`/`422`) on mismatched payloads, and scheduled cleanup—developed via **Cucumber ATDD / TDD** inside the REST adapter layer without leaking HTTP concerns into the domain core.
+- [ ] **OpenAPI 3.0 Contract-First Specifications:** Publish versioned OpenAPI 3.0 specs covering `POST` and `GET` endpoints for `order-service` and `customer-service` (the sole HTTP-facing bounded contexts; `payment-service` and `restaurant-service` remain Kafka-only) to enable automated client/DTO generation, living API documentation, and contract validation.

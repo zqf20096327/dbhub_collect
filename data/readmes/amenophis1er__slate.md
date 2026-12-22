@@ -1,0 +1,298 @@
+# slate
+
+**[slate.amenophis.dev](https://slate.amenophis.dev)** · [Slate for Claude Code](https://slate.amenophis.dev/claude-code/) · [MCP tools](https://slate.amenophis.dev/mcp/)
+
+A local kanban and roadmap board for developers and their coding agents. One server on your machine serves a web UI, a REST API
+and an MCP server over the same SQLite database, so you and Claude Code (or any MCP client) read and move the same
+cards. Workspaces group your repositories, projects hold ordered items that move through a configurable workflow,
+items can block each other and link to their spec, and the board finds the commits that mention an item.
+
+## Quick start
+
+You need Node 22.13 or newer, on macOS or Linux.
+
+**1. Install slate and keep it running**
+
+```sh
+npm i -g slateboard && slate service install
+```
+
+**2. Connect your agent**
+
+```sh
+claude mcp add --scope user slate -- slate mcp    # Claude Code
+codex mcp add slate -- slate mcp                  # Codex
+```
+
+In Claude Code you can install [the plugin](#the-claude-code-plugin) instead: the same tools, plus `/slate:work`,
+`/slate:arch` and your branch's item as session context.
+
+Any other MCP client takes this in its configuration:
+
+```json
+{ "mcpServers": { "slate": { "command": "slate", "args": ["mcp"] } } }
+```
+
+**3. Ask, in a new session inside one of your projects**
+
+> Add the folder with my repos to slate, and break down what's next for this one.
+
+The board is at http://127.0.0.1:4848. To set it up by hand instead, open it, add the folder that holds your
+repositories, scan it and register the projects.
+
+## The Claude Code plugin
+
+In Claude Code, the plugin can replace the `claude mcp add` line in step 2. It registers the same server and adds
+`/slate:work` (takes an item from the board to a commit), `/slate:arch` (maps the architecture), and the current
+branch's item as context when a session starts:
+
+```
+/plugin marketplace add amenophis1er/slate
+/plugin install slate@slate
+```
+
+Use one or the other: with both, the tools are listed twice. If you already ran `claude mcp add`, undo it with
+`claude mcp remove --scope user slate`. See [plugin/README.md](plugin/README.md) for the details.
+
+## Good to know
+
+- `slate` alone runs the server in the foreground, without the service. On Windows that is the way to run it:
+  `slate service install` supports macOS and Linux only.
+- `slate mcp` is a stdio bridge to the running server, and starts one if none is listening, so every agent shares
+  the board you see.
+- Tools find the project from the directory the agent was started in.
+- Clients that speak streamable HTTP can use `http://127.0.0.1:4848/mcp` directly.
+- Data lives in `~/.slate`, unless `SLATE_HOME` points elsewhere.
+
+## Features
+
+- A board, a roadmap by milestone and a workspace view, live as agents change things, with keyboard shortcuts.
+- Readable item keys such as `SLT-42`, accepted everywhere an item id is.
+- Commit discovery: commits whose message names an item show in its drawer, from every repository in the workspace.
+- `slate start SLT-42` makes a `slate/SLT-42-…` branch, claims the item and moves it to an active column;
+  `slate hooks install` adds the `slate: SLT-42` trailer to commits on that branch.
+- Claims, so two agents don't take the same item from `get_next`.
+- Optional git-driven moves: a first commit moves an item to active, landing on the default branch moves it to review.
+- `slate shipped` after a release moves the items its commits name to done; `slate hooks install --require`
+  refuses a commit that names no item.
+- Artifacts: documents, sheets, drawings, design boards and small web pages an agent writes into the project (a plan,
+  a comparison table, a diagram, logo ideas, a dashboard), shown on their own page and updated there as the agent rewrites them. You can edit
+  them too, and every revision is kept. Artifacts that belong to no repository go in your personal space (`ME-A1`),
+  from any folder. Drawings use Excalidraw; web pages run in a sandboxed frame with no network
+  access.
+- Board files: the board as a markdown checklist you can edit and import back, optionally kept in your repository.
+- TODO and FIXME comments turned into backlog items (`slate scan todos --add`).
+- An architecture map of a TypeScript or JavaScript repository (`slate arch`, `/slate:arch`), shown in the
+  project's Architecture tab and optionally kept current by the server.
+- Runs as a launchd or systemd user service, binds to 127.0.0.1 only, and upgrades in one command.
+
+
+## Working from the board
+
+From the terminal, the same setup as the UI:
+
+```sh
+slate ws add code ~/code
+slate ws scan code --register
+cd ~/code/my-app && slate add "Ship the importer" --milestone v1
+slate next
+```
+
+Every item has a key: its project's key and its number, such as `SLT-42`. It is shown on cards and at the top of
+the drawer (click to copy), returned by every tool as `key`, and accepted wherever an item id is; a bare `42` works
+inside the project's directory. Put it in the commit messages for that work, for example as a trailing line:
+
+```
+feat(ui): show commit subjects in the drawer
+
+slate: SLT-42
+```
+
+`slate start SLT-42` creates and checks out `slate/SLT-42-<title words>`, claims the item and moves it to the first
+active column. In a repository where you ran `slate hooks install`, a `commit-msg` hook adds the `slate: SLT-42`
+trailer on such a branch unless the message already names the key. An existing hook is kept and runs first.
+
+The server reads the git history of every project repository in the workspace in-process (it never runs `git`),
+so a planning board finds work shipped in sibling repositories. Commits that name an item's key or id are listed
+under **Commits** in its drawer, with the project beside commits from another repository; Attach turns one into a
+ref. Agents see the same list through `get_item` (`discovered_commits`) and `get_item_commits`.
+
+When an item is finished, move it to a done column with the commit that completed it:
+
+```sh
+slate done SLT-42 --commit HEAD
+```
+
+or, from an agent, `move_item` with `status` and `commit`. The sha is looked up in the item's repository, then the
+workspace's other repositories, and attached as a commit ref in the same step. The MCP server's instructions tell
+agents to follow these conventions.
+
+After a release, one command finishes everything it carried:
+
+```sh
+slate shipped            # the newest tag; or: slate shipped v1.4.0
+```
+
+It reads the commits between the tag before and that tag, and moves every item they name on a `slate:` line to the
+first done column, each with its newest commit attached; a commit attached to an item (`slate done --commit`,
+`attach_ref`) finishes it too. A key only in the text ("fix: regression introduced by SLT-12") is listed and finishes
+nothing. It also lists the commits that name no item. `--dry-run` shows what would move. A commit that is only one
+step of a longer item says so and finishes nothing:
+
+```
+slate: SLT-42 (part)
+```
+
+Reverts finish nothing. If the repository has other tags than releases, say which ones are:
+`git config slate.releaseTags 'v*'`.
+
+To keep the board and the history together, a repository can ask for more (both are kept in its git config):
+
+```sh
+slate hooks install --require         # a commit must name an item that exists, or say "slate: none"
+slate hooks install --shipped-check   # with the Claude Code plugin: Claude is told, when it ends a turn,
+                                      # that the newest tag names items that are not done
+```
+
+Agents can `claim_item` while they work: `get_next` skips items under someone else's live claim, and a claim
+expires after two hours unless renewed. Project settings can turn on git-driven moves: every minute, an item not
+yet started that has a related commit moves to the first active column, and an active item whose commit is on the
+default branch moves to the first review column. Nothing moves backwards.
+
+## Board files
+
+`slate export -o docs/ROADMAP.md` writes the project as a markdown checklist that reads well on GitHub and loads
+back with `slate import`:
+
+```markdown
+## Backlog
+
+- [ ] `pNPWQkmJL0` Design schema <!-- slate id:pNPWQkmJL0 rev:3 -->
+  - `v1` · high · #db · blocked by `5ylfZMblA2`
+  - file `docs/SPEC.md` — spec
+  <details><summary>Details</summary>
+
+  The item's details.
+
+  </details>
+```
+
+Frontmatter holds the columns and milestones. Edit the file and run `slate import docs/ROADMAP.md`:
+
+- Renamed, retagged, moved or reordered items are updated to match.
+- A new line such as `- [ ] Write the docs` creates an item.
+- Ticking a box moves the item to done.
+
+`--dry-run` prints the plan first. An item changed on the board since the export is skipped and reported as a
+conflict (exit code 1) unless you pass `--force`. Items the file lacks stay unless you pass `--prune`. The same
+file restores the board into an empty slate, with its ids. Agents get the same through `export_board` and
+`import_board`.
+
+To keep such a file in the repository, set a roadmap file in project settings (MCP `update_project roadmap_file`).
+The server rewrites it about a second after each change to the project, never over a hand edit, and never commits
+it. The format is specified in [docs/SPEC.md](docs/SPEC.md), section 3, "Board files".
+
+## Architecture map
+
+`slate arch generate` parses the repository with the TypeScript compiler and writes a deterministic fact graph
+(`docs/architecture/facts.json`: packages, modules, imports, entry points, external surfaces, each with its
+`file:line`) and Mermaid views drawn only from it. `slate arch check` exits 1 when any of them is stale, so it works
+as a CI step. The `/slate:arch` skill adds agent-proposed components on top, and keeps only the edges the fact graph
+supports. `generate` uses TypeScript 7, which slate installs with itself (the repository's own is used when it is 7
+or later).
+
+The project's Architecture tab shows the views with their diagrams, for every TypeScript or JavaScript project: the
+first time you open the project, the server generates them into its own copy (`~/.slate/arch`), outside the repository, and
+keeps them current as the checked-out commit changes. A repository that has `docs/architecture` is shown from
+there. With "Keep the architecture views in the repository" in project settings (MCP `update_project arch_auto`),
+the server regenerates `docs/architecture` instead, for you to commit; it never commits. Details, and the optional `.slate/arch.json` config, are in
+[plugin/README.md](plugin/README.md#architecture-map-slatearch).
+
+## Run as a service
+
+```sh
+slate service install     # macOS launchd agent or Linux systemd --user unit; starts now and at login
+slate status              # version, pid, port, uptime, database, schema, service state, update available
+slate stop | restart      # go through the service when one is installed
+slate service uninstall
+```
+
+The unit runs the absolute paths of the current `node` and the installed `slate`, with your `SLATE_HOME` and `PATH`;
+output goes to `$SLATE_HOME/logs/server.log`. No `sudo` anywhere. Without a service, `slate start --daemon` runs it
+detached.
+
+`slate doctor` checks the database, schema version, lock file, port, project paths, the roadmap files, the commit
+hook and that the service unit points at the binary you are running.
+
+## Upgrade
+
+```sh
+slate upgrade --check     # compare with the latest version on npm
+slate upgrade             # stop, back up the database, install, migrate, start again
+```
+
+Backups go to `$SLATE_HOME/backups/` (the last five are kept). If a migration fails on the first boot of the new
+version, the server restores that backup and exits with the migration's name. `upgrade` handles global npm and pnpm
+installs and prints manual steps otherwise. The server also checks for a newer version once a day, and `status`
+shows it.
+
+## Configuration
+
+- `SLATE_HOME`: where the database, lock file, logs and backups live. Default `~/.slate`.
+- `SLATE_PORT` or `--port <n>`: the port. Default 4848.
+- `SLATE_NO_UPDATE_CHECK=1`: no daily check for a newer version.
+- `SLATE_NO_START=1`: commands fail instead of starting a server when none is running.
+
+## Commands
+
+```
+slate                              start in the foreground and open the browser
+slate start [--daemon]             start (detached with --daemon)
+slate stop | restart | status
+slate service install [--port <n>] | uninstall | start | stop | restart | status
+slate upgrade [--check]
+slate doctor
+slate mcp                          stdio MCP server for Claude Code; starts the server if needed
+slate ws add <name> <path>         create a workspace
+slate ws scan <name> [--register]  find git repositories; --register adds them as projects
+slate add "title" [--status <key>] [--milestone <name>] [--blocked-by <id>]...
+slate next [--milestone <name>|none]
+                                   the next unblocked item for the project in this directory
+slate ls [--all] [--status <col>] [--milestone <m>]
+                                   the project's items by column (done columns only with --all)
+slate show [item]                  an item in full, with its commits (default: the branch's item)
+slate start <item>                 branch slate/<key>-<title>, checked out; the item to the first active column
+slate current                      the item the current branch names
+slate mv <item> <column> [--top]   move an item to a column (key or label)
+slate done [item] [--commit <sha>|HEAD]
+                                   to the first done column; --commit attaches the commit
+slate shipped [<ref>] [--since <ref>] [--check | --dry-run]
+                                   <ref> is out (default: the newest tag): the items its commits name move to done
+slate hooks install [--require] [--shipped-check] | uninstall | status
+                                   the commit-msg hook that adds "slate: <key>" on slate/<key> branches;
+                                   --require refuses a commit that names no item
+slate scan todos [--add]           TODO/FIXME comments in this project; --add makes backlog items of the untracked ones
+slate export [project] [-o <file>] the board file to stdout or a file; works without a running server
+slate import <file> [--project <p>] [--dry-run] [--prune] [--force]
+                                   apply an edited board file
+slate arch [generate|check] [--root <dir>]
+                                   the architecture map; check (the default) exits 1 when it is stale
+slate arch verify [file] [--write] check agent-proposed components against the fact graph
+```
+
+`<item>` is a key (`SLT-42`), a bare number inside the project, or an id. `slate help` prints the full usage.
+
+## Documentation
+
+- [docs/SPEC.md](docs/SPEC.md): the specification (data model, HTTP API, MCP tools, CLI).
+- [docs/UI.md](docs/UI.md) and [docs/design/](docs/design/): the interface.
+- [plugin/README.md](plugin/README.md): the Claude Code plugin and the architecture map.
+- [CONTRIBUTING.md](CONTRIBUTING.md): running from source, tests, and releases.
+
+## Support
+
+Slate is free and open source. If it helps you, you can [support it on Ko-fi](https://ko-fi.com/amenophis).
+
+## License
+
+MIT, see [LICENSE](LICENSE).

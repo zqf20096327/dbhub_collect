@@ -115,6 +115,9 @@ Read more:
 - Recovery & management
     - Fast Point in Time Recovery (PITR) for physical mode
     - Auto-deletion of unused clones
+    - If dataset cleanup fails after a clone stops, the clone stays listed with the error. DBLab retries cleanup every five minutes, including after a restart. You can also retry by deleting the clone again. The stopped clone has an empty port and connection string. Restore access to a missing storage pool so retries can verify cleanup.
+    - Once deletion starts, DBLab rejects new snapshots, branch commits and protection changes for that clone, including while cleanup is pending. If a snapshot or branch commit is already in progress, retry deletion after it finishes.
+    - The `clone_stop` webhook signals port release during deletion. The `clone_delete` webhook signals completed cleanup. For [Teleport](engine/cmd/cli/commands/teleport/SETUP.md), subscribe to `clone_stop` to remove access as soon as the session stops.
     - Time-based auto-deletion of unused branches and snapshots (`retention` config; safe-only, never force-deletes dependents)
     - Snapshot retention policies in DBLab configuration
 - Clones, branches & snapshots
@@ -127,6 +130,17 @@ Read more:
     - `/healthz` API endpoint (no auth), extended `/status` endpoint ([API docs](https://api.dblab.dev))
     - Prometheus metrics endpoint (`/metrics`) for monitoring
     - Netdata module for insights
+
+## SSH port forwarding
+
+`dblab port-forward` and `dblab clone port-forward` check the SSH forwarding server against
+`~/.ssh/known_hosts`. Before connecting, verify the server's host key fingerprint with the
+server administrator and save the verified key in that file. For a nonstandard SSH port,
+use the OpenSSH host format `[bastion.example.com]:2222`.
+
+For automation, provision the file in the home directory of the account running `dblab`.
+The CLI rejects unknown, mismatched, or revoked keys without prompting. The `--insecure`
+flag only affects HTTPS certificate checks.
 
 ## Clone major upgrade
 
@@ -266,6 +280,8 @@ For darker backgrounds:
 
 ### Propose an idea or report a bug
 For proposals, bug reports, and participation in development, see our [Contributing Guide](./CONTRIBUTING.md).
+[Fork merge requests](./CONTRIBUTING.md#ci-for-fork-merge-requests) run CI in the contributor’s GitLab project.
+After review, a maintainer starts [ZFS verification](./engine/test/README.md#fork-verification) in upstream GitLab CI for that commit.
 
 
 ### Reference guides

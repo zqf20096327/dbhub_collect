@@ -48,8 +48,7 @@ PostgreSQL by a background worker — no external agents or dependencies.
 
 > [!NOTE]
 > CI builds and smoke-tests every push against PostgreSQL 15 through 18.
-> Official release packages are published for 16, 17 and 18; 14 and 15 are
-> build-from-source.
+> Each release publishes DEB and RPM packages for PostgreSQL 15 through 18.
 
 ---
 
@@ -138,7 +137,6 @@ pgraft.initial_cluster_token = 'pgraft-cluster-1'
 # Local Raft transport endpoint: this node's own address.  The peer port
 # carries raft traffic; keep it on a trusted network (see Security below).
 pgraft.listen_peer_urls = 'http://10.0.1.11:7001'
-pgraft.initial_advertise_peer_urls = 'http://10.0.1.11:7001'
 
 # Persistent storage for raft state; keep it outside the PostgreSQL data directory
 pgraft.data_dir = '/var/lib/pgraft'

@@ -34,12 +34,12 @@
 
 <p align="center"><a href="#try-a-three-node-cluster">Try a three-node cluster locally</a> · <a href="https://docs.hardcharger.gizmodata.com/guides/distributed/">Distributed query guide</a></p>
 
-<p align="center">For a managed single-node server:</p>
-<p align=
+<p align="center">For a managed server or distributed cluster:</p
 
 [...截断...]
 
-"center">
+>
+<p align="center">
   <a href="https://gizmodata.com/cloud"><img src="docs/assets/gizmodata-cloud-badge.png" alt="Run it on GizmoData Cloud" height="48"></a>
 </p>
 <h3 align="center">
@@ -105,5 +105,4 @@ or later installed, start a coordinator and two workers on your computer. Choose
 administrator password and keep this terminal open.
 
 ```bash
-HARDCHARGER_ADMIN_PASSWORD='choose-a-local-password' hardcharger-server \
- 
+HARDCHARGER_ADMIN_PASSWORD='choose-a-local-password' hardcharger

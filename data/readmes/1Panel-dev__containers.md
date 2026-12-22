@@ -119,7 +119,7 @@ The build prepares signed Debian archive sources for Buster and Bullseye before 
 
 ## vLLM GB10 Four Node
 
-`1panel/vllm:20261107-optimized-for-4-gb10-ds-v4.1-flash` mirrors `juilpark/spark-ds41f:1107-homelab-045eba05` for DeepSeek V4.1 Flash on four NVIDIA GB10 nodes, preserving the source image contents. The tag prefix `20261107` identifies the upstream release date; packaging revisions use `.1`, `.2`, etc. The image targets `linux/arm64` only and requires four NVIDIA GB10 nodes, NVIDIA Container Toolkit, and a working RoCEv2 switch network.
+`1panel/vllm:20261221-optimized-for-4-gb10-ds-v4.1-flash` mirrors `juilpark/spark-ds41f:1221-homelab-4167330a` for DeepSeek V4.1 Flash on four NVIDIA GB10 nodes, preserving the source image contents. The tag prefix `20261221` identifies the upstream release date; packaging revisions use `.1`, `.2`, etc. The image targets `linux/arm64` only and requires four NVIDIA GB10 nodes, NVIDIA Container Toolkit, and a working RoCEv2 switch network.
 
 Publish the image by manually running `Sync vLLM GB10 Four Node Image` with `sourceImageVersion` and `imageVersion`. Inference compatibility must be verified on the target cluster.
 

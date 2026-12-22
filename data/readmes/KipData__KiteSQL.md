@@ -11,14 +11,13 @@
 </h3>
 
 <p align="center">
-    <a href="https://summer-ospp.ac.cn/org/orgdetail/0b09d23d-2510-4537-aa9d-45158bb6bdc2"><img src="https://img.shields.io/badge/OSPP-KipData-3DA639?logo=opensourceinitiative"></a>
+    <a href="https://github.com/KipData/KiteSQL/actions/workflows/ci.yml"><img src="https://github.com/KipData/KiteSQL/actions/workflows/ci.yml/badge.svg" alt="CI"></img></a>
+    <a href="https://codecov.io/github/KipData/KiteSQL"><img src="https://codecov.io/github/KipData/KiteSQL/branch/main/graph/badge.svg" alt="Codecov"></img></a>
     <a href="https://github.com/KipData/KiteSQL/blob/main/LICENSE"><img src="https://img.shields.io/github/license/KipData/KiteSQL"></a>
     &nbsp;
     <a href="https://www.rust-lang.org/community"><img src="https://img.shields.io/badge/Rust_Community%20-Join_us-brightgreen?style=plastic&logo=rust"></a>
 </p>
 <p align="center">
-    <a href="https://github.com/KipData/KiteSQL/actions/workflows/ci.yml"><img src="https://github.com/KipData/KiteSQL/actions/workflows/ci.yml/badge.svg" alt="CI"></img></a>
-    <a href="https://codecov.io/github/KipData/KiteSQL"><img src="https://codecov.io/github/KipData/KiteSQL/branch/main/graph/badge.svg" alt="Codecov"></img></a>
     <a href="https://deepwiki.com/KipData/KiteSQL"><img src="https://img.shields.io/badge/DeepWiki-Ask_AI-1f6feb" alt="Ask DeepWiki"></img></a>
     <a href="https://discord.gg/dU8eVGpJ8h"><img src="https://img.shields.io/badge/Discord-Join_us-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
     <a href="https://crates.io/crates/kite_sql/"><img src="https://img.shields.io/crates/v/kite_sql.svg"></a>
@@ -142,10 +141,10 @@ print(list(db.run("select * from demo")))
 
 | Backend | TpmC | New-Order | Payment | Order-Status | Delivery | Stock-Level |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| KiteSQL LMDB | 254023 | 211 | 38 | 25 | 293 | 175 |
-| KiteSQL RocksDB | 47488 | 372 | 85 | 415 | 15471 | 389 |
+| KiteSQL LMDB | 257418 | 208 | 43 | 29 | 302 | 182 |
+| KiteSQL RocksDB | 54504 | 349 | 82 | 143 | 13319 | 395 |
 | KiteSQL SlateDB (S3) | 12016 | 677 | 240 | 399 | 74047 | 1638 |
-| SQLite (WAL, `synchronous=OFF`) | 214001 | 251 | 37 | 32 | 338 | 227 |
+| SQLite (WAL, `synchronous=OFF`) | 220167 | 245 | 36 | 32 | 329 | 231 |
 
 4 threads, 4 warehouses (one home warehouse per terminal), pinned to four P-cores:
 

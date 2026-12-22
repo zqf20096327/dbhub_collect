@@ -10,11 +10,17 @@ MyHR is a Windows desktop application for employee records, organizational hiera
   <a href="docs/guides/README.md"><img src="docs/media/icons/book.svg" width="17" height="17" alt=""> Read the guides</a>
 </p>
 
+**Project Lab checkpoint walkthrough**
+
 ![MyHR desktop demonstration](docs/media/demo.gif)
+
+> **See the current desktop release:** [Watch the 30-second walkthrough](https://github.com/ibrahimify/MyHR/blob/thesis/docs/media/demo/myhr_thesis_demo.gif) for the updated interface and expanded workflows. [Browse the matching source](https://github.com/ibrahimify/MyHR/tree/thesis).
 
 ## For organizations
 
-MyHR brings employee records, organizational structure, pay decisions, and audit history into one desktop workspace. If your team needs different approval rules, reports, or deployment, [discuss a tailored implementation](mailto:muhammadibrahimshoeb@gmail.com?subject=MyHR%20organization%20enquiry) with Muhammad Ibrahim Shoeb.
+MyHR brings employee records, organizational hierarchy, promotion and salary decisions, and audit history into one desktop workspace. It can be tailored to your approval rules, reporting needs, and deployment environment.
+
+**Interested in MyHR for your organization?** Email [muhammadibrahimshoeb@gmail.com](mailto:muhammadibrahimshoeb@gmail.com?subject=MyHR%20for%20my%20organization) to discuss a version built around your needs.
 
 ## Choose the right source
 
@@ -22,6 +28,7 @@ MyHR brings employee records, organizational structure, pay decisions, and audit
 | --- | --- |
 | [`master`](https://github.com/ibrahimify/MyHR/tree/master) | Preserved Project Lab checkpoint and original demonstration |
 | [`thesis`](https://github.com/ibrahimify/MyHR/tree/thesis) | Desktop release source, packaging, tests, and current guides |
+| [`thesis-writing`](https://github.com/ibrahimify/MyHR/tree/thesis-writing) | Submitted B.Sc. thesis and its figures |
 | [`web`](https://github.com/ibrahimify/MyHR/tree/web) | Separate Next.js and FastAPI browser edition |
 | [`research`](https://github.com/ibrahimify/MyHR/tree/research) | Policy-aware anomaly detection research |
 

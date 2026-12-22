@@ -64,11 +64,23 @@ If OrderRestro is useful to you, please **[star the repository](https://github.c
 ## Why OrderRestro
 
 - **Runs without the internet.** One Docker Compose stack on a local server keeps billing, the kitchen display and printing working when the connection drops.
-- **Your data, your server.** AGPL-3.0, no per-terminal licence, no vendor lock-in, with backup and restore built in.
+- **Your data, your server.** AGPL-3.0, no per-terminal licence, no vendor lock-in, with backup and restore built in. Data is stored on the server you run; services you switch on (payment gateways, email, delivery-platform forwarding, an Android app connected to a hosted server) send the data they need to those services.
 - **The whole restaurant in one app.** POS, kitchen, inventory, payroll, accounting and reporting replace five separate subscriptions.
 - **UPI-first checkout.** Choose UPI and a QR code for the exact bill amount appears at the till and on the customer-facing screen, with a chime when payment arrives. Money goes straight to your UPI ID with no gateway fee.
 - **Built for many markets.** GST (inclusive or exclusive), UPI and ₹ formatting, plus US sales tax, EU VAT and Spanish IVA, and gateways by country.
 - **Server-authoritative money.** Pricing, tax, discounts and loyalty are calculated on the server and never trusted from the client.
+
+## Who it is for
+
+Independent restaurants, cafes, food trucks, cloud kitchens and small multi-branch groups that want a restaurant POS with no subscription and are comfortable installing and maintaining it (or having someone do it). If you want a vendor to host, support and update everything, a hosted commercial product may suit you better; see the [comparisons](https://orderrestro.nodedr.com/compare).
+
+## Limits
+
+- **No direct delivery-platform connectors.** Zomato and Swiggy orders arrive only through a signed merchant webhook or an aggregator you already use (UrbanPiper, Petpooja and similar). Accept and ready status is not sent back to the platform.
+- **No accounting-software connectors** and **no weighing-scale or label-printer hardware support** yet. See the [roadmap](./ROADMAP.md).
+- **No native iPhone app.** iPhone users open a reachable server in a browser. Android and Windows have apps.
+- **You run it.** Installing, backing up and updating the server is your job. Support is community and maintainer support through [Discussions](https://github.com/Raktim94/orderrestro/discussions) and issues; no paid support plan or service-level agreement is offered here.
+- **Costs outside the software:** a device or server, hardware such as printers, hosting if you do not run it on-site, and your payment provider's fees. The software itself is free.
 
 ## Install
 
@@ -79,7 +91,7 @@ The server (back office, tills and kitchen display) runs on a PC, mini PC, NAS o
 | **Android phone or tablet** | [Google Play](https://play.google.com/store/apps/details?id=com.nodedr.orderrestro&pcampaignid=web_share) (`com.nodedr.orderrestro`) |
 | **Ubuntu / Debian server** (amd64, arm64) | `curl -fsSL https://orderrestro.nodedr.com/install-linux.sh \| sudo bash`, then open `http://<server>:1995` |
 | **Linux, macOS or WSL2 with Docker** | `git clone https://github.com/Raktim94/orderrestro.git && cd orderrestro && ./install.sh` |
-| **Docker, no clone** | `curl -fsSL https://raw.githubusercontent.com/Raktim94/orderrestro/master/scripts/quickstart.sh \| bash`, or pull `ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.55.3` and `ghcr.io/raktim94/nodedr-restaurant-pos-web:1.55.3` (amd64, arm64) |
+| **Docker, no clone** | `curl -fsSL https://raw.githubusercontent.com/Raktim94/orderrestro/master/scripts/quickstart.sh \| bash`, or pull `ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.56.0` and `ghcr.io/raktim94/nodedr-restaurant-pos-web:1.56.0` (amd64, arm64) |
 | **CasaOS / ZimaOS** | App Store, **Install a customized app**, then paste `https://raw.githubusercontent.com/Raktim94/orderrestro/master/casaos/docker-compose.yml` ([steps](casaos/README.md)) |
 | **TrueNAS** | Apps, Discover Apps, search `OrderRestro` (community train) |
 | **Runtipi, Umbrel, Portainer** | Community store or template from [orderrestro-app-stores](https://github.com/Raktim94/orderrestro-app-stores) |
@@ -109,11 +121,16 @@ Then tell your agent: *"Read https://raw.githubusercontent.com/Raktim94/orderres
 
 Point your agent at [`prompts/AI_INTEGRATION_PROMPT.md`](prompts/AI_INTEGRATION_PROMPT.md) for the verified endpoints, scopes, server-side Next.js pattern, MCP setup and test checklist. See also [`AGENTS.md`](AGENTS.md) and [`llms.txt`](llms.txt).
 
-## Watch the walkthrough
+## Watch the videos
 
-[![Watch the 17-minute OrderRestro walkthrough](https://img.youtube.com/vi/L7nXdduvExc/hqdefault.jpg)](https://youtu.be/L7nXdduvExc)
+| | |
+|---|---|
+| [![Full walkthrough, 17 minutes](docs/assets/videos/L7nXdduvExc.webp)](https://youtu.be/L7nXdduvExc) | [![Mobile app tutorial](docs/assets/videos/BheQuzUg6ns.webp)](https://youtu.be/BheQuzUg6ns) |
+| **[Full walkthrough](https://youtu.be/L7nXdduvExc)** (17 min): setup, menu pricing, orders, kitchen service and reports. | **[Mobile app tutorial](https://youtu.be/BheQuzUg6ns)**: the latest tour of the phone app. |
+| [![Android phone app, 10 minutes](docs/assets/videos/hktlss8u16w.webp)](https://youtu.be/hktlss8u16w) | [![Stock Journal, 6 minutes](docs/assets/videos/mlcK4KAXVgU.webp)](https://youtu.be/mlcK4KAXVgU) |
+| **[Run your restaurant from your phone](https://youtu.be/hktlss8u16w)** (10 min): the Android app. | **[Stock Journal](https://youtu.be/mlcK4KAXVgU)** (6 min): record stock, production and waste. |
 
-A 17-minute tour from setup and menu pricing to orders, kitchen service and reports.
+The videos use sample data and a synthetic voice. They are also on the [website](https://orderrestro.nodedr.com/how-to-use).
 
 ## Features
 
@@ -146,6 +163,8 @@ The staff dashboard and the guest QR ordering page are available in English, Spa
 
 ### Recent releases
 
+**1.56.0.** Phone app 1.56.0 (clearer first run, discounts, table join, split by item, offline selling), kitchen stations settings, branch paper width for bills, KOTs and kiosk tickets, more reliable AI answers, a compact MCP endpoint, and refreshed dependencies. [Changelog](docs/CHANGELOG-1.56.0.md).
+
 **1.55.3.** Security hardening: the page security policy is now enforced by default (CSP_REPORT_ONLY=true to go back), table status and modifier-group updates are validated per branch, and a sync SQL identifier fix. No database changes. [Changelog](docs/CHANGELOG-1.55.3.md).
 
 **1.55.2.** Dashboard quick-action console warning fixed, and AI agents (MCP) get three read-only stock tools (stock items, low stock, suppliers). No database changes. [Changelog](docs/CHANGELOG-1.55.2.md).
@@ -172,25 +191,37 @@ Every release is documented in [`docs/`](docs/) as `CHANGELOG-<version>.md`.
 
 ## Screenshots
 
-Taken from a fresh 1.55.2 install with a small sample restaurant.
+The same images as the [website](https://orderrestro.nodedr.com/), taken from a current install with a small sample restaurant.
+
+**On a computer**
 
 | | |
 |---|---|
-| ![Dashboard](docs/screenshots/dashboard-light.png) | ![Dashboard (dark)](docs/screenshots/dashboard-dark.png) |
-| Dashboard, light | Dashboard, dark |
-| ![Point of Sale](docs/screenshots/pos-light.png) | ![Kitchen Display](docs/screenshots/kds-light.png) |
-| Point of sale | Kitchen display with live timers |
-| ![Tables](docs/screenshots/tables-light.png) | ![Reservations](docs/screenshots/reservations-light.png) |
-| Floor view and waitlist | Reservations |
-| ![Customers](docs/screenshots/customers-light.png) | ![Menu](docs/screenshots/menu-light.png) |
-| Customers and loyalty | Menu management with the combo builder |
-| ![Inventory](docs/screenshots/inventory-light.png) | ![Purchase Orders](docs/screenshots/purchase-orders-light.png) |
-| Inventory and weighted-average cost | Purchase orders |
+| ![Dashboard](docs/site-screens/pc-dashboard.webp) | ![Point of sale](docs/site-screens/pc-pos.webp) |
+| Dashboard | Point of sale |
+| ![Kitchen display](docs/site-screens/pc-kds.webp) | ![Tables](docs/site-screens/pc-tables.webp) |
+| Kitchen display with live timers | Floor view and tables |
+| ![Orders](docs/site-screens/pc-orders.webp) | ![Reservations](docs/site-screens/pc-reservations.webp) |
+| Orders | Reservations |
+| ![Menu](docs/site-screens/pc-menu.webp) | ![Inventory](docs/site-screens/pc-inventory.webp) |
+| Menu management | Inventory |
+| ![Customers](docs/site-screens/pc-customers.webp) | ![Reports](docs/site-screens/pc-reports.webp) |
+| Customers and loyalty | Reports |
+
+**On a phone**
+
+| | | | |
+|---|---|---|---|
+| ![Sell](docs/site-screens/phone-sell.webp) | ![Tables](docs/site-screens/phone-tables.webp) | ![Pay by UPI](docs/site-screens/phone-pay-upi.webp) | ![Sales offline](docs/site-screens/phone-sales-offline.webp) |
+| Sell | Tables | Pay by UPI | Sales kept offline |
 
 <details>
-<summary>Mobile (390 px)</summary>
+<summary>More app screens</summary>
 
-![Dashboard on mobile](docs/screenshots/dashboard-mobile.png)
+| | | |
+|---|---|---|
+| ![POS](docs/site-screens/app-pos.webp) | ![Kitchen](docs/site-screens/app-kds.webp) | ![Orders](docs/site-screens/app-orders.webp) |
+| ![Dashboard](docs/site-screens/app-dashboard.webp) | ![Inventory](docs/site-screens/app-inventory.webp) | ![Reports](docs/site-screens/app-reports.webp) |
 
 </details>
 
@@ -295,7 +326,7 @@ Coding conventions and the pull request process are in [`CONTRIBUTING.md`](./CON
 ### Update
 
 - **Ubuntu / Debian package:** run the one-line installer again.
-- **Pre-built images (CasaOS, Portainer, your own compose file):** set both image tags to the new version (currently `1.55.3`) and recreate the containers.
+- **Pre-built images (CasaOS, Portainer, your own compose file):** set both image tags to the new version (currently `1.56.0`) and recreate the containers.
 - **Docker install:** `git pull && ./install.sh`. This never overwrites your `.env` or data. The backend runs `prisma migrate deploy` on start, so new migrations apply before it accepts traffic. For a manual install, run `git pull && docker compose up -d --build`.
 - **Local development:** `git pull && pnpm install && pnpm --filter @nodedr-restaurant/types build`, then `cd apps/backend && npx prisma migrate dev`, then `pnpm dev`.
 
@@ -420,4 +451,3 @@ Copyright © 2026 [Raktim Ranjit](https://raktimranjit.com/). Licensed under the
 Created and maintained by [Raktim Ranjit](https://raktimranjit.com/) · [Case study](https://www.raktimranjit.com/projects/orderrestro)
 </div>
 
-<sub>Keywords: restaurant POS, open source restaurant management software, self-hosted POS, UPI QR payment POS, GST billing software for restaurants, kitchen display system, KDS, restaurant inventory management, restaurant payroll and attendance, café POS, cloud kitchen software, QR table ordering, offline-first POS, NestJS, Next.js, PostgreSQL, Prisma, CasaOS, ZimaOS.</sub>

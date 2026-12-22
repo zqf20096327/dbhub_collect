@@ -331,8 +331,9 @@ installed, ELI offers to install it with the system's own package manager (`apt`
 
 **Voice, hands-free.** Always-listening with a wake word **you can train** — one that hears you
 over background music, ducks your media to listen, waits for an unfinished command, and ignores its
-own spoken output. **Microphone auto-resolve (v2.3.44)** probes ranked inputs on every OS — USB,
-Bluetooth/AirPods, and headset Chat endpoints before built-in/webcam/virtual routes — with live
+own spoken output. **Microphone auto-resolve (v2.3.44)** tries the input your system is set to first (a
+Bluetooth headset once it connects), then ranked inputs on every OS — USB, Bluetooth/AirPods, and
+headset Chat endpoints before built-in/webcam/virtual routes — with live
 subprocess probes at native sample rates so silent false positives are rejected; Linux additionally
 pins live PipeWire/Pulse sources when needed. Run `python -m eli.tools.mic_diag` if you need to
 see what ELI picked. Dictation, transcription, and a Piper TTS voice included; a "train my voice"
@@ -469,7 +470,7 @@ SECURITY.md, not in a public issue.
 
 ## Tested on & known limitations
 
-*Last updated 2026-12-17 (v2.5.53).*
+*Last updated 2026-12-22 (v2.5.55).*
 
 I'd rather tell you exactly what I've run than pretend it's flawless everywhere.
 

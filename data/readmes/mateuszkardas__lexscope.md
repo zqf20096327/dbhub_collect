@@ -2,7 +2,7 @@
 
 Lokalna wyszukiwarka polskiego prawa dla ludzi i asystentów AI. Udostępnia wiersz poleceń (CLI) i serwer MCP tylko do odczytu. Działa na Twoim komputerze, na CPU, bez kluczy API i bez kont. Po instalacji wyszukiwanie działa offline.
 
-**Wersja 0.1.0-beta.3.** Beta do testów. Program aktualizuje się na prośbę tym samym adresem co instalacja, a lokalną bazę można na żądanie dosynchronizować z ELI. Kod i paczki danych są podpisane kluczem testowym (`signing: dev`), dopóki właściciel nie opublikuje klucza produkcyjnego ([INSTALL.md](INSTALL.md#podpis-wydania)). Przeglądarka WWW (`web`) jest eksperymentalnym prototypem i nie jest rozwijana w tej wersji.
+**Wersja 0.1.0-beta.5.** Beta do testów. Program aktualizuje się na prośbę tym samym adresem co instalacja, a lokalną bazę można na żądanie dosynchronizować z ELI. Kod i paczki danych są podpisane kluczem testowym (`signing: dev`), dopóki właściciel nie opublikuje klucza produkcyjnego ([INSTALL.md](INSTALL.md#podpis-wydania)). Przeglądarka WWW (`web`) jest eksperymentalnym prototypem i nie jest rozwijana w tej wersji.
 
 W kopii tekstów DU/2015/2044 i DU/2015/2297 usunęliśmy dane kontaktowe z formularzy. Miejsca zmian są oznaczone. Oryginały są dostępne w [ELI 2044](https://eli.gov.pl/eli/DU/2015/2044/ogl) i [ELI 2297](https://eli.gov.pl/eli/DU/2015/2297/ogl).
 
@@ -11,8 +11,8 @@ Opcjonalnie możesz dołączyć wyszukiwanie po znaczeniu: gotowy, podpisany ind
 ## Instalacja, aktualizacja i nowe przepisy
 
 <!-- project:install -->
-**Repozytorium:** https://github.com/mateuszkardas/lexscope (LexScope, kod na MIT). Wydanie testowe 0.1.0-beta.3:
-https://github.com/mateuszkardas/lexscope/releases/tag/v0.1.0-beta.3.
+**Repozytorium:** https://github.com/mateuszkardas/lexscope (LexScope, kod na MIT). Wydanie testowe 0.1.0-beta.5:
+https://github.com/mateuszkardas/lexscope/releases/tag/v0.1.0-beta.5.
 
 Otwórz pusty folder na komputerze w ChatGPT Desktop (Codex), Claude Desktop (Code) lub Google Antigravity i wklej do rozmowy jedno zdanie. Nie musisz znać wersji, folderów ani poleceń.
 
@@ -42,7 +42,7 @@ Zsynchronizuj mi prawo. Pobierz najnowsze ustawy i rozporządzenia.
 
 Dwa ostatnie zdania działają w aplikacji, do której dodano LexScope. Jeśli asystent nie wie, o co chodzi, dopisz „według https://mkardas.com/prawo.md”.
 
-Pod tym adresem jest ta sama instrukcja co https://github.com/mateuszkardas/lexscope/blob/v0.1.0-beta.3/agents/install.md.
+Pod tym adresem jest ta sama instrukcja co https://github.com/mateuszkardas/lexscope/blob/v0.1.0-beta.5/agents/install.md.
 <!-- /project:install -->
 
 Asystent pobiera ZIP wydania, sprawdza sumę SHA-256 i podpis, przygotowuje prywatnego Pythona bez zmian w systemie, pokazuje plan i po jednej zgodzie instaluje przepisy w katalogu użytkownika (Windows `%LOCALAPPDATA%\LexScope`, macOS `~/Library/Application Support/LexScope`, Linux `~/.local/share/lexscope`). Potem sprawdza art. 1 Konstytucji i wyszukiwanie „czas pracy”, a po osobnej zgodzie dopisuje LexScope do ustawień aplikacji (Codex, Claude Desktop, Antigravity, Claude Code) z kopią zapasową.
@@ -71,7 +71,8 @@ Stan źródeł na 16 grudnia 2026 r., teksty i metadane z ELI Kancelarii Sejmu (
 
 Ograniczenia, o których trzeba wiedzieć:
 
-- **Tekst pochodzi z PDF.** Część dokumentów to skany odczytane przez OCR bez ręcznej weryfikacji (flaga `ocr_unverified`). Tabele, przypisy, indeksy górne i kolumny bywają spłaszczone. Narzędzie oznacza je flagami, nie poprawia tekstu na domysł.
+- **Tekst pochodzi z PDF.** Część dokumentów to skany odczytane przez OCR bez ręcznej weryfikacji (flaga `ocr_unverified`). Tabele i kolumny bywają spłaszczone. Narzędzie oznacza takie miejsca flagami, nie poprawia tekstu na domysł.
+- **Indeksy górne i przypisy.** Numery takie jak art. 21¹ odczytujemy z położenia znaków w PDF, więc art. 21¹ i art. 211 to osobne przepisy. W skanach (OCR) i pojedynczych aktach indeks mógł zostać spłaszczony (flaga `suspected_superscript`). `unit` i `get_unit` pokazują rozpoznane przypisy w osobnym polu `footnotes`, bez stopek i nagłówków stron. Nierozpoznany przypis zostaje w tekście. Tekst zapisany w bazie zwraca `--raw`. Szukać można po `art. 21¹ ksh`, `art. 21(1) ksh`, `art. 21[1]` i `art. 21^1`.
 - **Czytelny widok.** W 3826 aktach PDF ma błędne kodowanie czcionki (np. `∏` zamiast `ł`). `unit` i `get_unit` pokazują domyślnie widok z polskimi znakami tej samej długości. Oryginał zwraca `unit --raw` (w MCP `raw: true`).
 - **Braki.** Akty bez odczytanego tekstu nie weszły do wydania, np. DU/1938/479 (PDF ucięty w obu źródłach). Pełna historia rozporządzeń nie jest w tej wersji objęta.
 - **Statusy ELI** („obowiązujący”, „uchylony” itd.) to metadane rejestru, nie ocena obowiązywania przepisu na dany dzień. Narzędzie nie dowodzi, że brzmienie obowiązuje.
@@ -79,6 +80,8 @@ Ograniczenia, o których trzeba wiedzieć:
 - **Brak gwarancji kompletności i aktualności.** Przed użyciem cytatu sprawdź go w oficjalnym źródle. Każdy wynik ma link do eli.gov.pl.
 
 Liczba ok. 2,7 mln rekordów orzeczeń, podawana we wcześniejszych opisach projektu, dotyczy prac badawczych autora. Nie jest częścią wydania. Orzeczeń nie rozpowszechniamy w żadnej postaci.
+
+**Orzeczenia a dane osobowe.** Orzeczenia możesz pobrać sam, bezpośrednio ze źródła (moduł opcjonalny, poza wydaniem). Mogą one zawierać niezanonimizowane dane osobowe. Po pobraniu to użytkownik je przetwarza i to on odpowiada za podstawę, zakres i bezpieczeństwo tego przetwarzania. LexScope nie anonimizuje pobranych orzeczeń. Jeśli asystent AI czyta je przez MCP, ich fragmenty trafiają do dostawcy jego modelu.
 
 ## Rozmiary
 

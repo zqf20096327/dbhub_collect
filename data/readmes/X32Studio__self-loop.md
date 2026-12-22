@@ -1,4 +1,4 @@
-# Self-Loop v3.9
+# Self-Loop v5.1
 
 **Verify the merge. Isolate conflicts. Ship the changes that still pass.**
 
@@ -8,13 +8,12 @@
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.14.0-34D399.svg)](./package.json)
 [![Dependencies](https://img.shields.io/badge/dependencies-0-E5B869.svg)](./package.json)
-[![Kernel LOC](https://img.shields.io/badge/kernel-15%2C006%20LOC-0D1117.svg)](./src)
 
 **Two agents pass every unit test in separate worktrees.** Merge their commits and the cache writer sends a format the reader can’t read. Now imagine spending 20 minutes bisecting across a lockfile upgrade. Give 25 bug reports to 25 agent loops and they can chase the same three root causes in parallel. After 100 waves, duplicate helpers pile up, context bloats and fossilized tests block refactors.
 
 Most multi-agent frameworks automate **human bureaucracy** with role prompts, stage gates, Markdown plans and review by argument. As the cost of generating code approaches zero, what limits how fast you can ship and how long you can keep shipping? We track **Four First-Principles Physical Quantities (4Q)** — **(1) Verification Throughput**, **(2) Intent Channel Bitrate**, **(3) Contract Graph Width** and **(4) Full-Lifecycle Cleanliness**.
 
-**Self-Loop v3.9** is a **15,627-line, zero-dependency deterministic kernel** built on `node:sqlite` in WAL mode and Git’s `read-tree`, `merge-tree` and `alternates`. Agents propose commits and executable probes. **Only the kernel mints `Receipt`s in clean, isolated checkouts.** An agent’s “green” can’t advance a commit, and a prose objection can’t block it. Run `self-loop status` for the 4Q summary or `self-loop metrics` for the breakdown.
+**Self-Loop v5.1** is a **zero-dependency deterministic kernel** built on `node:sqlite` in WAL mode and Git’s `read-tree`, `merge-tree` and `alternates`. Agents propose commits and executable probes. **Only the kernel mints `Receipt`s in clean, isolated checkouts.** An agent’s “green” can’t advance a commit, and a prose objection can’t block it. Run `self-loop status` for the 4Q summary or `self-loop metrics` for the breakdown.
 
 ---
 
@@ -72,14 +71,14 @@ The installer flag `--enable-v3-hooks` enables the PreToolUse guard. Prompt capt
 ```bash
 self-loop promote --target main
 self-loop push --dry-run main
-self-loop push main
+self-loop push --wait-ci main
 ```
 
-The default remote is `origin`. Use `--remote <name|url>` to choose another. With no refs, the CLI uses the current branch. From detached HEAD, specify a destination such as `HEAD:main`. Every source must point to Verified Head or an ancestor. Tracked edits and force pushes are refused. To publish multiple existing branches and a tag together, use `self-loop push main v3 v3.9.1`.
+The default remote is `origin`. Use `--remote <name|url>` to choose another. Pass `--wait-ci` (optional `--ci-timeout-ms <n>`) to poll GitHub Actions on Verified Head after pushing and fail closed with log excerpts + feedback capture if any CI run fails. With no refs, the CLI uses the current branch. From detached HEAD, specify a destination such as `HEAD:main`. Every source must point to Verified Head or an ancestor. Tracked edits and force pushes are refused. To publish multiple existing branches and a tag together, use `self-loop push main v3 v5.1.1` (add `--wait-ci` to gate release sign-off on green CI).
 
 ---
 
-## Self-Loop v3.9 · Four First-Principles Quantities & Verified Capabilities
+## Self-Loop v5.1 · Four First-Principles Quantities & Verified Capabilities
 
 Run these commands from the repository root. The first four rows use test fixtures so you can reproduce the behavior even with an empty local store.
 
@@ -91,7 +90,6 @@ Run these commands from the repository root. The first four rows use test fixtur
 | **4. Full-Lifecycle Cleanliness** | `cleanliness` tracks claims linked to decisions or contracts, probe tiers, duplicates, unused exports and obsolete command examples. | `node --test test/entropy-lifecycle.test.mjs test/cli-lifecycle-court.test.mjs` |
 | Context compilation | Inspect the definition, callers and obligations for a symbol. | `./bin/self-loop where compileContextPack --json` |
 | Consolidation | Review cleanup proposals and check that `cleanliness.deadDocCommandCount` is zero. | `./bin/self-loop consolidate --json` |
-| Runtime | **15,006 LOC** across 17 source modules (**14,996 LOC**) and `bin/self-loop` (10 LOC). | `cat bin/* src/*.mjs \| wc -l` and `cat src/*.mjs \| wc -l` |
 | Dependencies | Zero npm runtime dependencies. The kernel uses built-in `node:sqlite` and Git. | `cat package.json` |
 | Fast suite | Fast unit and combat test suites, including the 25-ticket replay and 400-round checks. | `npm test` |
 | Soak suite | CI repeats the seven steady-state checks at 20,000 rounds each to verify dispatch limits, receipt and charter retention, replay rejection, prefix stability and cache cost. | `npm run test:soak` |
@@ -111,8 +109,9 @@ Before spawning any coding agent, `self-loop matrix` runs registered reproductio
 - **Already green** behavioral claims can become `MOOT`. A cleanup claim stays open until the train verifies the change.
 - **Shared failure signature + overlapping dependency cone -> 1 Root-Cause Cluster.** Only one builder is dispatched for the cluster representative; when its patch is admitted (`self-loop admit`), the kernel sweeps sibling probes and closes collateral tickets automatically.
 
-### 3. Zero-Prose-Veto, 70/30 Holdout Probes & Risk Pricing (`src/schema.mjs`, `src/pack.mjs`, `src/risk.mjs`)
-- **Nitpicking is unrepresentable:** The `Challenge` schema contains no prose veto field. An adversarial reviewer (`self-loop challenge`) can `BLOCK` a candidate **only** by submitting an executable public-surface probe that fails on the candidate commit (confirmed on immediate re-run). Text-only style preferences are recorded as non-blocking `NOTE`s.
+### 3. Zero-Prose-Veto, Four-Pillars Blind Review, 70/30 Holdout Probes & Risk Pricing (`src/schema.mjs`, `src/pack.mjs`, `src/risk.mjs`)
+- **Four Pillars (First Principles · Modularity · Single Source of Truth · Single Control Plane):** Fail closed on missing or invalid state while preserving raw data; avoid unauthorized compatibility shims or hardcoded test samples; escalate stale standing probes exclusively via `self-loop contest`.
+- **Nitpicking is unrepresentable:** The `Challenge` schema contains no prose veto field. An adversarial reviewer (`self-loop challenge`) can `BLOCK` a candidate **only** by submitting an executable public-surface probe that fails on the candidate commit (confirmed on immediate re-run) or a cross-vendor Four-Pillars diff violation (`case-overfit | boundary-coupling | dual-truth | dual-control-plane`) anchored to a real added/modified `<file>:<line>` (capped at 1 repair round before escalating to `CONTESTED`). Text-only style preferences are recorded as non-blocking `NOTE`s. Use `self-loop pack --claim <id> --role reviewer` for a context-blind diff review pack and `self-loop promote --require-review` to enforce cross-vendor coverage.
 - **70/30 Holdout Blindness:** Probes marked `holdout: true` are mechanically stripped from `builder` context packs (`self-loop pack --role builder`) and evaluated only by the kernel, catching hardcoded special-casing (`overfitDetected`).
 - **0-LLM Risk Router & Monotonic `budget = 1`:** `risk = cone × irreversibility × (1 − strength) × ambiguity` routes low-risk claims to **`T0_DIRECT`** (1-shot builder, 0 Critic calls), medium-risk to **`T1_BLIND_PROBE`**, and high-risk or failed claims to **`T2_ARENA`** (multi-candidate race including a subtraction/lubrication candidate). Every claim has `repairBudgetRemaining <= 1` — endless fix-critic-fix ping-pong cannot occur in the state machine.
 
@@ -154,7 +153,11 @@ Check `@FIXTURES` in the pack before writing a new test harness. `self-loop self
 
 `self-loop where compileContextPack` locates a symbol and its callers, contracts, claims, probes and decisions. You can also look up a claim or probe ID. Use `--base HEAD` to inspect a commit. Both `self-loop pack` and `self-loop dispatch` compile the scoped imports and consumers into an `@SEAMS` map in the task section, keeping the shared prompt prefix stable.
 
-Each probe has a `tier` (`active | demoted | soak`). Routine promotion checks active probes. Use `self-loop promote --full-sweep` to include demoted and soak probes. The `probe_rent` ledger tracks runs, duration, catches, unique mutant kills and consecutive green promotions.
+Each probe has a `tier` (`active | demoted | soak`). Routine promotion checks active probes (superseded probes are permanently retired even under `--full-sweep`), reuses content-addressed stored `PASS` receipts for unchanged evidence keys (producer-backed setup probes still cold-check once per session), and short-circuits on `UNKNOWN` across all phases or on `FAIL` during `failFast` prefix trials (tip trials collect the full `FAIL` set). Use `self-loop promote --full-sweep` to include demoted and soak probes and ignore stored or session-imported `PASS` receipts. The `probe_rent` ledger tracks only actually executed consumer observations (runs, duration, catches, unique mutant kills and consecutive green promotions).
+
+- **Contested probes & safe worktrees:** `self-loop contest` works from inside a dispatched worktree against the authoritative main store (no shadow `.warp/warp.sqlite`), blocks `promote` until resolved, and preserves dirty/contested worktrees across `dispatch` and `gc`.
+- **Reconcile runtime resources** with `self-loop gc --json`. It compacts SQLite, prunes stale managed worktree registrations, reclaims provably dead-owner `/tmp/self-loop-runtime-*` scratch directories, and surfaces unmanaged worktrees and shadow state directories without deleting unmanaged worktrees.
+- **Close the upstream loop** with `self-loop feedback report|list|promote-claim|resolve`. Kernel friction (`promote` `UNKNOWN`, `contest`, unmanaged worktrees, shadow state dirs, reclaimed crash scratch) is deduplicated into a durable ACID SQLite inbox (`SELF_LOOP_FEEDBACK_DIR` or `config.json` `feedback.dir` for a shared cross-repo upstream inbox, defaulting to `<stateDir>/feedback/feedback.sqlite`) and surfaced in `status --json` / `metrics --json` under `outcomes`.
 
 - **Review a plan** with `self-loop consolidate --json`. It lists unanchored claims, unscoped decisions, probes eligible for demotion and code or documentation cleanup.
 - **Demote eligible probes** with `self-loop consolidate --apply`. It only demotes active probes with no live decision binding, no catches and no unique kills after five consecutive green promotions by default. A later catch reactivates a demoted probe.
@@ -194,6 +197,8 @@ self-loop promote --verify-cmd "npm test" --target main --json
 self-loop run --concurrency 6 --target main
 ```
 
+For independent work, use `self-loop dispatch --ready --json` and give each worker its pack and directory. Dispatch consults receipts without running probes. After builders finish, `self-loop admit --ready --json` verifies shared obligations on the combined tip. Both commands accept `--claims A,B` or `--claim A,B`. A partial admission exits 1. Check `admittedClaimIds` and repair only the rejected or deferred tickets.
+
 ---
 
 <details>
@@ -209,18 +214,20 @@ self-loop run --concurrency 6 --target main
 - `self-loop matrix [--base <sha>] [--json]` — Run Failure Matrix: moot fixed bugs & cluster root causes
 - `self-loop contract [freeze|verify|list] [--id <C>] [--owns <f,..>] [--depends <C,..>] [--commit <sha>] [--signatures|--no-signatures] [--unfrozen] [--json]` — Freeze, verify & list commit-pinned exported surfaces that let slices build in parallel
 - `self-loop wave --file <plan.json>` — Register a whole feature at once: decisions (intent add flags), contracts (contract freeze flags), claims (fix flags + after), probe profile
-- `self-loop dispatch --claim <id> [--role builder|prober] [--reset]` — Create an isolated builder worktree + pack file and print the hand-off (the lead never edits product files)
-- `self-loop pack --claim <id> [--role builder|prober] [--base <sha>] [--page <n>] [--json]` — Compile commit-pinned O(B) context pack with its @SEAMS map (hides holdouts)
-- `self-loop where <query> [--base <sha>] [--role builder|prober|lead] [--json]` — Locate a symbol, claim or probe in under 150 tokens: definition, callers, contracts, claims/probes & decisions
+- `self-loop dispatch (--claim <id> | --claims <ids> | --ready) [--role builder|prober] [--reset]` — Create an isolated builder worktree + pack file and print the hand-off (the lead never edits product files)
+- `self-loop pack --claim <id> [--role builder|prober|reviewer] [--commit <sha>] [--base <sha>] [--page <n>] [--json]` — Compile commit-pinned O(B) context pack with its @SEAMS map or context-blind reviewer diff pack (hides holdouts)
+- `self-loop where <query> [--base <sha>] [--role builder|prober|reviewer|lead] [--json]` — Locate a symbol, claim or probe in under 150 tokens: definition, callers, contracts, claims/probes & decisions
 - `self-loop selfcheck --claim <id> [--manifest <path>]` — Run visible probes on the current worktree via private Git index
 - `self-loop strength --claim <id> [--commit <sha>] [--base <sha>] [--max-mutants <n>]` — Measure diff-targeted JS/TS mutation strength
 - `self-loop twin record|replay|drift --cassette <path> ...` — Record, replay, and drift-check boundary twins
 - `self-loop watch --max-gap-ms <n> [--for-ms <n>] [--min-events <n>] [--require-full-window] -- <cmd>` — Kernel-timed liveness probe: fail when an output stream goes silent longer than the bound
 - `self-loop verify --claim <id> [--commit <sha>] [--json]` — Clean-checkout Kernel observation + holdout check
-- `self-loop challenge --claim <id> --commit <sha> [--cmd "<cmd>"]` — Zero-veto adversarial challenge adjudication
-- `self-loop admit --claim <id> [--commit <sha>] [--base <sha>] [--tokens <n>] [--json]` — Atomic candidate admission via merge-first OCC + collateral sweep
+- `self-loop challenge --claim <id> --commit <sha> [--cmd "<cmd>"] [--pillar <p> --evidence "<file>:<line> <why>"]` — Zero-veto adversarial challenge and cross-vendor four-pillars diff adjudication
+- `self-loop contest --claim <id> --probe <probeId> --reason "<why>" [--json]` — Escalate a claim conflicting with a standing probe to CONTESTED without spending repair budget
+- `self-loop feedback report|list|promote-claim|resolve [--kind <k>] [--title "<t>"] [--summary "<s>"] [--id <fb-id>] [--json]` — Record, inspect, promote or resolve durable upstream kernel feedback issues
+- `self-loop admit (--claim <id> | --claims <ids> | --ready) [--commit <sha>] [--base <sha>] [--tokens <n>] [--json]` — Atomic candidate admission via merge-first OCC + collateral sweep
 - `self-loop promote [--verify-cmd "<cmd>"] [--verify-timeout-ms <n>] [--target <branch>] [--jobs <n>] [--full-sweep] [--budget-decision <id>] [--json]` — Certify standing obligations in parallel, stream tip failures, isolate the red set & advance Verified Head
-- `self-loop push [--remote <name|url>] [--dry-run] [--json] [<ref>...]` — Publish only Verified Head certified refs to a Git remote (blocks unpromoted commits, dirty trees & force-pushes)
+- `self-loop push [--remote <name|url>] [--dry-run] [--wait-ci] [--ci-timeout-ms <n>] [--json] [<ref>...]` — Publish only Verified Head certified refs to a Git remote (blocks unpromoted commits, dirty trees & force-pushes)
 - `self-loop hook pre-tool|user-prompt [--harness auto|antigravity|claude]` — Record Owner prompts or guard trust files, pending scope, push, hook settings and active dispatches
 - `self-loop run [--max-ticks <n>] [--concurrency <k>] [--target <br>]` — Autonomous incremental execution loop
 - `self-loop check [--base <sha>] [--commit <sha>] [--strict] [--docs] [--context] [--json]` — Architecture layer DAG, domain boundaries, iterative SCC cycle ratchet, doc sync & context hygiene gate
@@ -248,7 +255,7 @@ The kernel groups six import layers into four domains declared in [`domains.json
 | **`L2` Oracle & Matrix** | `src/probe.mjs`, `src/twin.mjs`, `src/strength.mjs`, `src/cluster.mjs`, `src/audit.mjs` | Commit-pinned audits, clean-index Git probe observer, content-addressed receipt cache, boundary twin recorder/replayer, cone mutation kill-rate scorer, `Failure Matrix` root-cause clustering & collateral sweep |
 | **`L3–L5` Train, Scheduler & CLI** | `src/train.mjs`, `src/runners.mjs`, `src/scheduler.mjs`, `src/cli.mjs` | Read/write-set `OCC` fast admission, red-set bisection and `ddmin` fault isolation, detached `git worktree` pool, K-way Arena selector, `self-loop` CLI |
 
-Full module signatures and seam contracts are documented in [`ARCHITECTURE.md`](./ARCHITECTURE.md) and agent skill instructions in [`SKILL.md`](./SKILL.md).
+The generated module export map is in [`ARCHITECTURE.md`](./ARCHITECTURE.md) and the governing workflow is in [`SKILL.md`](./SKILL.md).
 
 ---
 

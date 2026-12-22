@@ -35,9 +35,11 @@ flib simulate    # shows what it would do, without moving anything
                  # (it classifies for real: excerpts go to your provider)
 ```
 
-**No API key yet?** Choose `demo` when `flib init` asks which AI classifies
-your files: nothing is sent, every file goes to `Other`, and automatic runs
-stay paused ([details](https://luizpereiradev.github.io/file-librarian/getting-started/#first-run-flib-init)).
+**No API key needed to start.** Choose `by-type` when `flib init` asks: files are
+sorted by type (images, documents, installers...) and keep their names, with no
+AI, no account and nothing leaving your Mac. Turn an AI on
+[later](https://luizpereiradev.github.io/file-librarian/providers/#moving-up-to-an-ai)
+for better names and categories, or choose `demo` to only look around.
 
 <details>
 <summary>Update, or install from source</summary>
@@ -112,7 +114,7 @@ One file or a whole run, from the terminal or the page. Every move is written to
 
 ### 💬 Ask Claude where a file is
 
-`flib mcp` lets Claude (or any MCP client) search your library. It gets paths and descriptions, never file content, and it is read-only by default ([how to connect it]({SITE}/mcp/)).
+`flib mcp` lets Claude (or any MCP client) search your library. It gets paths and descriptions, never file content, and it is read-only by default. For Claude Desktop there is an extension file, `flib.mcpb` ([how to connect it](https://luizpereiradev.github.io/file-librarian/mcp/)).
 
 </td>
 </tr>

@@ -20,10 +20,12 @@ survives, it says it doesn't have enough evidence instead of guessing.
 - **Checks every answer.** A grounding verifier maps each claim to evidence, rejects citations to
   pages it never retrieved, and catches claims that contradict their source (numbers, negation,
   opposite words). See [docs/grounding-verification.md](docs/grounding-verification.md).
-- **Fact-checks other assistants' answers.** As an MCP server, CiteRight gives Claude Desktop,
-  Claude Code or Cursor two tools: search your documents with page citations, and check any
-  answer claim by claim (supported, unsupported or contradicted, with the deciding page). See
-  [docs/mcp-server.md](docs/mcp-server.md).
+- **Checks answers you got somewhere else.** Paste an answer from another chatbot or a colleague
+  into **Check an answer** and each sentence comes back as supported, not in your documents, or
+  contradicted, with the page that decides it and a copy of the answer with only the supported
+  sentences. No language model is involved, so a check is free and gives the same result every
+  time. The same check is available to Claude Desktop, Claude Code or Cursor through the MCP
+  server; see [docs/mcp-server.md](docs/mcp-server.md).
 - **Refuses unsafe requests.** A moderation model checks each message first and fails closed.
 - **Does exact maths.** Arithmetic goes to a calculator, not the language model.
 - **Remembers conversations.** Threads persist per user; approval decisions survive an API restart.
@@ -72,6 +74,26 @@ Create an account in the UI and ask, for example:
 - "How does web search approval work in this project?" (your documents)
 - "What is 17 percent of 850?" (calculator)
 - "Latest news about open-weight LLMs" (web, asks for approval)
+
+### Checking an answer
+
+Open **Check an answer** in the sidebar, paste the text (up to 8,000 characters) and, if you have
+it, the question it was answering. The first 12 claims are checked; pleasantries such as "Hope
+this helps!" are skipped. It searches the same documents as **Ask**: the shared docs and your own
+uploads.
+
+<!-- not evidence -->
+I tried it on a made-up answer about the sample annual report. "Revenue was 4.82 million euro,
+up 11 percent" came back supported (page 3). "The Clifden site was offline for 14 days" came back
+contradicted, because page 4 says 9 days. "The battery pilot was delayed because the supplier went
+bankrupt" was not supported: the report gives a different reason. "Tidewater plans to open an
+office in Lisbon" was not found anywhere.
+
+It has the same blind spots as the checker in **Ask**. One I hit while testing: "Memory is on by
+default" passed, because the memory doc says "*It* is disabled by default" and the checker does
+not work out what "it" refers to. Treat "supported" as "the documents say something close to
+this", and read the passage it shows.
+<!-- /not evidence -->
 
 ### Your own documents
 
@@ -123,6 +145,7 @@ deletes accounts, chats and uploads.
 |---|---|---|
 | `GROQ_API_KEY` / `OPENAI_API_KEY` | – | At least one is required. |
 | `GROUNDING_VERIFICATION_ENABLED` | `true` in `.env.example` | Check claims before release. While on, answers from evidence stream sentence by sentence, each shown once its sources support it. |
+| `GROUNDING_MEANING_CHECK` | `false` | Add a small local model that compares meanings to the claim check. First run `python scripts/download_meaning_model.py` (about 96 MB). See [results](docs/grounding-verification.md#optional-meaning-check). |
 | `EVIDENCE_QUALITY_ENABLED` | `false` | Drop duplicate, stale, injected or conflicting web evidence; web answers then need 2+ independent sources. |
 | `GRAPH_WEB_HITL_ENABLED` | `true` | Ask before each web search. |
 | `TAVILY_API_KEY` | – | Search with [Tavily](https://tavily.com) (free tier: 1,000 searches a month) instead of the free DuckDuckGo-library backends, which often return nothing or only news. Without it, or if Tavily fails, the free backends are used. |
@@ -153,9 +176,11 @@ CI also runs offline quality gates that must pass on every pull request:
 | `evals.memory_evaluation` | Tenant isolation, memory poisoning, deletion. |
 
 **Answer accuracy** is measured by asking the real agent 50 questions (project docs, an uploaded
-report, questions it cannot answer, false premises, maths and safety): **47 of 50 pass**, 27 of
-28 document answers carry a citation, and the median answer takes 1.4 s. Method, results and the
-remaining failures: [docs/answer-evaluation.md](docs/answer-evaluation.md).
+report, questions it cannot answer, false premises, maths and safety). With Groq
+`openai/gpt-oss-120b`, 47 of 50 pass and the median answer takes 1.4 s. With OpenAI `gpt-4o-mini`,
+49 of 50 pass with the claim check on and 49 with it off, so on these questions it no longer costs a
+correct answer. Method, results and the remaining failures:
+[docs/answer-evaluation.md](docs/answer-evaluation.md).
 
 Retrieval quality is measured on 28 labelled questions about this repository's docs
 (`evals/datasets/retrieval_repo_docs.jsonl`): the right document is in the top 3 for 25 of them.
@@ -170,7 +195,8 @@ A live smoke test against Groq is opt-in:
 ## Limits
 
 - The grounding check is a deterministic heuristic, not an entailment model. It misses paraphrased
-  opposites outside its word lists, unit conversions and implicit negation. Measured results are in
+  opposites outside its word lists, unit conversions other than bytes to MB and GB, implicit
+  negation, and sentences whose subject is only a pronoun ("It is disabled by default"). Measured results are in
   [docs/grounding-verification.md](docs/grounding-verification.md).
 - The offline gates test logic with authored cases. Answer accuracy is measured separately on 50
   questions; scoring is strict keyword matching, and results vary by a question or two between runs.

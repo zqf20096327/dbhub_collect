@@ -100,7 +100,7 @@ If you've ever shipped a Node service to production, you've written this code al
 | Runtime        | Node.js 24, pnpm 11.14, TypeScript 6                                     |
 | Framework      | NestJS 12 + Fastify 5                                                    |
 | ORM            | Prisma 7 (driver adapter `@prisma/adapter-pg`)                           |
-| Database       | PostgreSQL 18 (native `uuidv7()`, async I/O via io_uring)                |
+| Database       | PostgreSQL 19 (native `uuidv7()`, async I/O via io_uring)                |
 | Cache          | Redis 8 (rate-limit, idempotency, Socket.io pub/sub)                     |
 | Queues         | BullMQ + `@nestjs/bullmq`, Bull Board UI                                 |
 | Authentication | Better Auth 1.7 (cookie sessions, scrypt password hashing)               |
@@ -227,7 +227,7 @@ pnpm sync                           # nx sync (project references)
 pnpm clean                          # nx reset + wipe dist/tmp/.nx cache
 
 # Database
-pnpm db:migrate --name <slug>       # create + apply a new migration
+pnpm db:migrate --create-only --name <slug>   # write the SQL to fold into init
 pnpm db:studio                      # browse data
 pnpm db:seed                        # seed admin
 
@@ -277,11 +277,11 @@ Defense-in-depth across five layers — every layer runs locally and gates CI:
 | -------------- | ------------- | --------------------------------- | ----------------------------- |
 | Secrets        | Gitleaks      | lefthook pre-push (full history)  | `ci.yml` (`secret-scan`)      |
 | Dependencies   | OSV-Scanner   | `scripts/security/scan-deps.sh`   | `ci.yml` (`dep-scan`)         |
-| SAST           | Semgrep       | `scripts/security/scan-sast.sh`   | `release.yml`                 |
+| SAST           | Semgrep       | `scripts/security/scan-sast.sh`   | `ci.yml` (`sast`)             |
 | Container CVEs | Trivy         | `scripts/security/scan-images.sh` | `release.yml`                 |
 | Supply chain   | Cosign + SLSA | `scripts/security/sign-images.sh` | `release.yml` (sign + attest) |
 
-Production images are signed with **keyless OIDC via Sigstore Fulcio**, ship with **SBOM + max-mode SLSA provenance** attestations, and the `release.yml` deploy step is gated on every scanner above. Run the full local audit with `./scripts/security/scan-all.sh`.
+Production images are signed with **keyless OIDC via Sigstore Fulcio**, ship with **SBOM + max-mode SLSA provenance** attestations, and `release.yml` publishes no tag until the Trivy scans of both images pass. Run the full local audit with `./scripts/security/scan-all.sh`.
 
 Container hardening: pinned base by SHA256 digest, non-root UID 1001, `STOPSIGNAL SIGTERM`, tini PID 1, healthchecks via Node `http` (no wget), npm CLI vendored stripped from the runtime layer. See [docs/security.md](docs/security.md) for the full inventory.
 
@@ -321,20 +321,22 @@ Triggers `release.yml`, which per app:
 1. Builds the image into the runner's local daemon — nothing published yet.
 2. Gates on Trivy (HIGH/CRITICAL, fixable only). A failing scan publishes nothing, so a
    vulnerable image never reaches GHCR and is never signed.
-3. Pushes to GHCR with SBOM + SLSA provenance, then signs the digest with Cosign
-   (keyless Fulcio OIDC).
-4. Runs Semgrep (ERROR) as a separate job.
+3. Pushes to GHCR by digest with SBOM + SLSA provenance, then signs the digest with Cosign
+   (keyless Fulcio OIDC) and verifies the signature.
+
+When both images passed, it adds the version tags and `latest` to the signed digests.
 
 **It stops there — the release does not deploy.** Running migrations and rolling out are
 deployment-specific (your environment owns its DB credentials and rollout mechanism), so they are
 deliberately not wired into CI: pull the published tag, run the migration image against your
 database, then restart the services. See [docs/deployment.md](./docs/deployment.md).
 
-Verify a published tag locally:
+Verify a published tag locally. The image tag has no leading `v`. Use `@refs/tags/v1.2.3` in place of
+`@refs/heads/main` if a person pushed the Git tag, as in the command above:
 
 ```bash
-COSIGN_IDENTITY="https://github.com/chuanghiduoc/nestjs-fastify-nx/.github/workflows/release.yml@refs/tags/v1.2.3" \
-IMAGE_NAMESPACE="chuanghiduoc/nestjs-fastify-nx" IMAGE_TAG="v1.2.3" \
+COSIGN_IDENTITY="https://github.com/chuanghiduoc/nestjs-fastify-nx/.github/workflows/release.yml@refs/heads/main" \
+IMAGE_NAMESPACE="chuanghiduoc/nestjs-fastify-nx" IMAGE_TAG="1.2.3" \
 ./scripts/security/sign-images.sh verify
 ```
 

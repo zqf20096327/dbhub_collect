@@ -41,21 +41,39 @@ Open a finished issue to see what the worker submitted and what an independent r
 
 ## Quickstart
 
-On x86-64 Linux, start a local Workboard with one command:
+**Install the released CLI** with Bash (no checkout or sudo):
+
+```bash
+(set -o pipefail; curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-workboard/main/scripts/install-release.sh | bash)
+```
+
+This installs the same published build as [Homebrew](https://github.com/soulsteads/soulsteads/blob/main/docs/HOMEBREW.md) without creating a database or starting a service. Follow the printed PATH instructions if needed. [Open your board with the installed CLI](docs/operations.md#start-an-installed-release).
+
+**Start a per-user service on Linux** from your normal systemd login session. Follow the PATH instructions printed by your installer first, so setup uses your installed build. This keeps your board running when you close the terminal:
 
 ```bash
 (set -o pipefail; curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-workboard/main/install.sh | bash -s -- --install-service)
 ```
 
-Open the link it prints and sign in with the key. Create an issue, then mark it ready for an agent to claim. No model, separate database server, or other Soulsteads service is needed.
+On first setup, save the one-time key privately. Open the printed local address, sign in with **Workboard key**, and add your first issue. [Stop or restart the service](docs/operations.md#systemd-service-installation) without losing your board. No model, separate database server, or other Soulsteads service is needed.
 
-[Other install options](docs/operations.md#quickstart-options) · [Native releases](docs/native-releases.md) · [Docker or Podman](docs/containers.md)
+**Run in the foreground instead:** On Linux x86-64, the shortcut below uses an installed CLI or downloads a compatible release. You can also [start your installed CLI directly](docs/operations.md#start-an-installed-release) on supported platforms.
+
+```bash
+(set -o pipefail; curl -fsSL https://raw.githubusercontent.com/soulsteads/soulsteads-agent-workboard/main/install.sh | bash -s -- --start)
+```
+
+Keep that terminal open while you use Workboard. Press Ctrl+C to stop; your database and key stay in place, and the same command reopens your board.
+
+[Native releases](docs/native-releases.md) · [Docker or Podman](docs/containers.md)
 
 <a name="json-cli"></a><a name="mcp"></a><a name="http-api"></a><a name="agent-skill"></a><a name="the-agent-work-loop"></a>
 
 ## Connect your agents
 
 Give each agent its own identity and key. [Connect over MCP, CLI, or HTTP](docs/board-reference.md#connect-your-agents), then [try a task from claim to review](docs/demo.md#the-agent-work-loop). Workboard coordinates tasks; it does not run the agents or schedule workflows.
+
+For Hermes Agent, the [native Workboard plugin](docs/hermes-plugin.md) adds read-only project and issue tools without MCP.
 
 ## Guides
 

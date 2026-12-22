@@ -133,7 +133,7 @@ Boolean values can be one of:
 | Time Zone Location | `_loc` | `auto` or a Go time zone name | Set the location of `time.Time` values read from date and time columns. |
 | Transaction Lock | `_txlock` | <ul><li>immediate</li><li>deferred</li><li>exclusive</li></ul> | Specify locking behavior for transactions. |
 | Writable Schema | `_writable_schema` | `Boolean` | When this pragma is on, the SQLITE_MASTER tables in which database can be changed using ordinary UPDATE, INSERT, and DELETE statements. Warning: misuse of this pragma can easily result in a corrupt database file. |
-| Cache Size | `_cache_size` | `int` | Maximum cache size; default is 2000K (2M). See [PRAGMA cache_size](https://sqlite.org/pragma.html#pragma_cache_size) |
+| Cache Size | `_cache_size` | `int` | Suggested page cache size per connection. Positive values count pages. Negative values specify an approximate size in KiB. For example, `_cache_size=-8192` requests about 8 MiB. SQLite's default build uses `-2000`. See [PRAGMA cache_size](https://sqlite.org/pragma.html#pragma_cache_size) |
 | Statement Cache Size | `_stmt_cache_size` | `int` | Maximum number of prepared statements cached per connection; default is 0 (disabled). Write statements are cached only while foreign keys are off. Note that `sql.DB` is a connection pool, so each connection maintains its own independent cache. |
 
 
@@ -179,6 +179,7 @@ go build -tags "icu json1 fts5 secure_delete"
 | Full Auto Vacuum | sqlite_vacuum_full | Set the default auto vacuum to full |
 | Incremental Auto Vacuum | sqlite_vacuum_incr | Set the default auto vacuum to incremental |
 | Full Text Search Engine | sqlite_fts5 | When this option is defined in the amalgamation, versions 5 of the full-text search engine (fts5) is added to the build automatically |
+| Geopoly | sqlite_geopoly | Enable the [Geopoly extension](https://www.sqlite.org/geopoly.html) in the bundled SQLite library for storing and querying two-dimensional polygons. |
 |  International Components for Unicode | sqlite_icu | This option causes the International Components for Unicode or "ICU" extension to SQLite to be added to the build |
 | Introspect PRAGMAS | sqlite_introspect | This option adds some extra PRAGMA statements. <ul><li>PRAGMA function_list</li><li>PRAGMA module_list</li><li>PRAGMA pragma_list</li></ul> |
 | JSON SQL Functions | sqlite_json | When this option is defined in the amalgamation, the JSON SQL functions are added to the build automatically |

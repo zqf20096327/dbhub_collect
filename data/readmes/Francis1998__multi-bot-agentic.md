@@ -113,6 +113,7 @@ log, so `replay` shows it and a `fork` reuses it after the store has changed
 | Provider adapters | GPT-6.2, Claude Code CLI, Gemini 4, Kimi K3.1, and a fake provider, all sending reasoning-safe parameters | `llm/` | [Configuration](docs/CONFIGURATION.md) |
 | Safety controls | Step budgets, provider timeouts, cancellation file, tool allowlists, goal-size bounds, usage limits, guardrails | `safety.py` | [Safety](docs/SAFETY.md) |
 | **Human-in-the-loop interrupts** | `--require-approval TOOL[,TOOL]` pauses a run durably before matching tool calls (`awaiting_approval` state, exit 3). `approvals list/show`, `approve [--args JSON]`, and `reject --reason` record who decided what and when; `resume` runs an approved call exactly once or feeds a rejection back so the model re-plans. Shown in `replay`, `report`, `history`, and `trace`. The file-backed gate remains for caller-driven flows | `approval.py`, `runner.py`, `cli.py` | [HITL interrupts](docs/guides/HITL_INTERRUPTS_GUIDE.md), [HITL gate](docs/guides/HITL_APPROVAL_GATE_GUIDE.md) |
+| **Overdue approvals** | `approvals overdue --min-age-seconds 900` shows pending calls waiting at least 15 minutes, oldest first. Read-only text or JSON, no arguments, exit 1 when a reviewer is needed | `approval_inbox.py`, `cli.py` | [Check the approval queue](docs/guides/APPROVALS_OVERDUE_GUIDE.md) ([demo GIF](assets/demo/approvals-overdue.gif)) |
 | **Structured output** | `--output-schema schema.json` requires a final answer that is a JSON document validating against a JSON Schema (a dependency-free subset with exact error paths; unsupported keywords are refused, never ignored). Invalid answers get correction rounds (`--output-retries`, default 2), then the run stops in `output_invalid` (exit 4). The contract is recorded, so `resume` and `fork` enforce it; `--output-file` writes the output atomically. Shown in `replay`, `report`, `history`, `trace`, and asserted by `eval` (`expected_output`, `output_schema`) | `structured_output.py`, `runner.py`, `cli.py` | [Structured output](docs/guides/STRUCTURED_OUTPUT_GUIDE.md) |
 | **Usage & cost limits** | Every model call records normalized provider usage (input, output, cached, reasoning tokens) and its cost from a dated price table (or the provider's own cost) as an `llm_usage` event. `--max-requests`, `--max-*-tokens`, and `--max-cost-usd` are checked before and after each call; a breach stops the run in `usage_limit_exceeded` (exit 5), and `resume` with a higher limit continues. `report` per run/bot/model, `gen_ai.usage.*` in `trace`, eval budgets | `usage.py`, `pricing.py`, `runner.py` | [Usage limits](docs/guides/USAGE_LIMITS_GUIDE.md) |
 | **Long-term memory** | `--memory-db` opens a namespaced SQLite memory store shared across runs: `memory_search` (FTS5/BM25, deterministic ties), `memory_get`, `memory_put`, and `memory_delete` tools under the allowlist, approval gates, and `{bot}`/`{run}` namespace scopes; versions and history, TTLs, provenance (run, step, bot, event), redaction on write. Reads are recorded (`memory_read`), so `replay` shows them and forks reuse them; `memory list/search/show/put/delete/export/import/prune` for humans; `report` and `trace` show memory use | `memory/`, `runner.py` | [Long-term memory](docs/guides/LONG_TERM_MEMORY_GUIDE.md) |
@@ -134,10 +135,14 @@ log, so `replay` shows it and a `fork` reuses it after the store has changed
 | `gemini` | `GeminiAdapter` | `gemini-3.8-flash` | Gemini `generateContent` API and `GEMINI_API_KEY` |
 | `kimi` | `KimiAdapter` | `kimi-k3.1-pro` | Moonshot Chat Completions endpoint and `KIMI_API_KEY` |
 
-These are the [adapter constructors and defaults](src/multi_bot_agentic/config.py), not a live availability
-check. For example, `OPENAI_MODEL` can select another ID such as `gpt-6.3-astra`. The demo and CI need
-no vendor accounts. See [Configuration](docs/CONFIGURATION.md) and
-[`.env.example`](.env.example) for model overrides, parameter choices, and optional live setup.
+The [provider catalogs](docs/CONFIGURATION.md#current-model-stack) checked on 2026-12-22 include GPT-6.3 Astra,
+Claude Opus 5.6 and Sonnet 5.6, Gemini 4 Carbon, and Kimi K3.1 Pro. These choices don't change the
+[adapter defaults](src/multi_bot_agentic/config.py) or guarantee access. The demo and CI need no vendor accounts.
+
+Set `CLAUDE_CODE_COMMAND="claude -p --model claude-sonnet-5-6 --output-format json"` to select a version and
+[record usage and estimated cost](docs/guides/USAGE_LIMITS_GUIDE.md#provider-usage-mapping). Before choosing
+`claude-opus-5-6`, check its [retention requirements](docs/CONFIGURATION.md#provider-commands).
+See [`.env.example`](.env.example) for other overrides.
 
 > **Gemini 4 Argon is deprecated** (Google, 2026-12-01). From 2026-12-15 every `gemini-4-argon` request is served by
 > Gemini 4 Carbon at the same $4 / $20 per 1M price, so `GEMINI_MODEL=gemini-4-argon` keeps working (and stays priced

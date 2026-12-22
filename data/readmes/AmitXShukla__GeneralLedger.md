@@ -1,6 +1,7 @@
 # General Ledger from Scratch
 
-## Start here -> [eBook](https://amitxshukla.github.io/GeneralLedger/)
+## **[eBook](https://amitxshukla.github.io/GeneralLedger/)** | **[Download the PDF](https://github.com/user-attachments/files/36729853/General-Ledger-from-Scratch.pdf)**
+<br/>
 
 > **About this edition (version 2.0)**
 >
@@ -8,10 +9,14 @@
 >
 > Version 2.0 is rewritten in Python. It keeps the core ideas of the first edition and adds new topics that reflect how far AI has come since then, such as transformers, large language models and graph analytics.
 
-Part of the **ERP from Scratch** series: build a working general ledger in Python,
-then use statistics and machine learning on ledger data. 42 chapters in five parts.
+## **ERP from Scratch** series
+build a working general ledger in Python, then use statistics and machine learning on ledger data. 42 chapters in five parts.
+- [General ledger](https://amitxshukla.github.io/GeneralLedger/)
+- [Procure to pay](https://amitxshukla.github.io/P2P/)
+- [E-commerce](https://amitxshukla.github.io/ecommerce/)
+- [AI agents](https://amitxshukla.github.io/erpagents/)
 
-The book is written in simple English for developers who know basic Python
+These books are written in simple English for developers who know basic Python
 and have no accounting background. Every chapter is also a YouTube episode.
 
 ## What is in this repository

@@ -399,7 +399,7 @@
   "commit_90d": 24,
   "rel_ver": "v1.2.3",
   "rel_pub": "2026-05-29",
-  "rel_days": 206,
+  "rel_days": 207,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -547,12 +547,12 @@
   "enriched_at": "20260927"
  },
  "signal18/replication-manager": {
-  "commit_90d": 2220,
-  "commit_7d": 16,
-  "rel_ver": "v3.1.53",
-  "rel_pub": "2026-12-01",
-  "rel_days": 20,
-  "rel_n90": 11,
+  "commit_90d": 3561,
+  "commit_7d": 300,
+  "rel_ver": "v4.0.5",
+  "rel_pub": "2026-12-16",
+  "rel_days": 6,
+  "rel_n90": 20,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -567,15 +567,24 @@
    "HTML": 3,
    "Shell": 2
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208"
+   "commit": "20261222",
+   "release": "20261222"
   },
   "etag": {
-   "release": "W/\"63125ccead2905343cfb4a134f2d131456c06f160cdbc307127b22f60f44e0fe\""
+   "release": "W/\"69873566a0f86be6174daf626927492ffbdc5bdea9fb4173fa34e3714f4f592f\""
   },
   "rel_dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-14",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-13",
+   "2026-12-12",
+   "2026-12-12",
+   "2026-12-11",
    "2026-12-01",
    "2026-11-23",
    "2026-11-18",
@@ -586,68 +595,67 @@
    "2026-10-23",
    "2026-10-22",
    "2026-10-15",
-   "2026-10-08",
-   "2026-09-18"
+   "2026-10-08"
   ],
   "rel_notes": [
+   {
+    "t": "v4.0.5",
+    "d": "2026-12-16",
+    "n": "removed: when a network problem on the standby's side alone, 10 s with the defaults, made it declare the live\n- Arbitrator, SQLite store: a busy store is no longer taken for a lost one (#2561). The check of the store,\n`db-servers-connect-timeout` (5 s by default) (#2615). The replica check of the candidate election had no\nA fix release of the 4.0 line for active/passive pairs: the standby sees the master the active sees, the active restarted after its peer failed over alone monitors the elected master, the "
+   },
+   {
+    "t": "v3.1.57",
+    "d": "2026-12-16",
+    "n": "removed: when a network problem on the standby's side alone, 10 s with the defaults, made it declare the live\n- Arbitrator, SQLite store: a busy store is no longer taken for a lost one (#2561). The check of the store,\n`db-servers-connect-timeout` (5 s by default) (#2616). The replica check of the candidate election had no\nA fix release of the 3.1 line for active/passive pairs: the standby sees the master the active sees, the active restarted after its peer failed over alone monitors the elected master, the "
+   },
+   {
+    "t": "v4.0.4",
+    "d": "2026-12-14",
+    "n": "and the whole process stopped, the standby of a pair in its peer's failover window included, so no failover\nloop. It serves the GUI and the API and can be registered before the first database is declared."
+   },
+   {
+    "t": "v4.0.3",
+    "d": "2026-12-13",
+    "n": "The read of the database hosts' capacity over SSH (every 30 ticks) sent its connection error on a channel\nopens is now bounded, the connect, the handshake and the authentication by `db-servers-connect-timeout`, each\ncommand by `db-servers-exec-timeout` and its output to 64 KiB, and the hosts are checked and read together,\nthe standby's monitoring: neither happens any more. The unlock is recorded in the file `arbitration-unlocked`\na pair are unlocked together: a standby that lost its registration (below) tak"
+   },
+   {
+    "t": "v3.1.56",
+    "d": "2026-12-13",
+    "n": "and the whole process stopped, the standby of a pair in its peer's failover window included, so no failover\nloop. It serves the GUI and the API and can be registered before the first database is declared."
+   },
+   {
+    "t": "v3.1.55",
+    "d": "2026-12-13",
+    "n": "The read of the database hosts' capacity over SSH (every 30 ticks) sent its connection error on a channel\nopens is now bounded, the connect, the handshake and the authentication by `db-servers-connect-timeout`, each\ncommand by `db-servers-exec-timeout` and its output to 64 KiB, and the hosts are checked and read together,\nthe standby's monitoring: neither happens any more. The unlock is recorded in the file `arbitration-unlocked`\na pair are unlocked together: a standby that lost its registration (below) tak"
+   },
+   {
+    "t": "v4.0.2",
+    "d": "2026-12-12",
+    "n": "`db-show-logs` or `cluster-failover`; the usage pushes need `cluster-resource-sensor`, which the jobs and\n- **Crash viewer (lost events)**: needs `db-show-logs` or `cluster-failover` on the cluster."
+   },
+   {
+    "t": "v3.1.54",
+    "d": "2026-12-12",
+    "n": "- Database servers added or removed through the API are kept in the dynamic configuration and reach the peers;\n`db-show-logs` or `cluster-failover`; the usage pushes need `cluster-resource-sensor`, which the jobs and\n- API: authorization checks on the security remediation routes: the plan needs `db-show-variables` or\n`cluster-settings`, a tag fix `db-config-flag`, a state fix `cluster-settings`.\n- Dynamic configuration of a database server: a line of a configuration file that only mentions a command is\n- My"
+   },
+   {
+    "t": "v4.0.1",
+    "d": "2026-12-11",
+    "n": "- **Database servers added or removed through the GUI or the API are kept** in the dynamic configuration and\ndb-backup grant (the read-only backup grant no longer reaches them); the backup verification server keeps a\nreach the peers through the configuration git; new key `db-servers-hosts-added` (see Upgrade notes).\n- A service plan keeps the declared server list; on PostgreSQL it adds no MariaDB host or proxy.\n- **Adding and removing database servers.** An add through the GUI or the API takes one more node"
+   },
    {
     "t": "v3.1.53",
     "d": "2026-12-01",
     "n": "* Sandbox runtime for client app containers (prov-app-docker-runtime) by @svaroqui in https://github.com/signal18/replication-manager/pull/2425\n* Security state when client apps run without the sandbox; need-config-refresh answers 204 for nothing to do by @svaroqui in https://github.com/signal18/replication-manager/pull/2432\n* Trusted apps: an instance admin exempts one app from the sandbox runtime (prov-app-docker-trusted) by @svaroqui in https://github.com/signal18/replication-manager/pull/2437\n* CDC core"
-   },
-   {
-    "t": "v3.1.52",
-    "d": "2026-11-23",
-    "n": "* Kubernetes: install the generated etc/mysql tree on a service-dirs-v1 PVC layout, as OpenSVC does (#2395) by @caffeinated92 in https://github.com/signal18/replication-manager/pull/2396\n* Kubernetes: use jobs-key credentials for database init and DBJobs by @caffeinated92 in https://github.com/signal18/replication-manager/pull/2410\n* Apps follow an APU plan change live through the database resize path (prov-app-dynamic-resource) by @svaroqui in https://github.com/signal18/replication-manager/pull/2417"
-   },
-   {
-    "t": "v3.1.51",
-    "d": "2026-11-18",
-    "n": "## What's Changed\n* Image builds: serve replication-manager-cli from disk, the init container's config fetch failed on 404 (#2403) by @svaroqui in https://github.com/signal18/replication-manager/pull/2404\n\n\n**Full Changelog**: https://github.com/signal18/replication-manager/compare/v3.1.50...v3.1.51"
-   },
-   {
-    "t": "v3.1.50",
-    "d": "2026-11-17",
-    "n": "* Kubernetes database lifecycle: Recreate strategy, PVC-consumer guards and foreground-deletion synchronization (#2389) by @caffeinated92 in https://github.com/signal18/replication-manager/pull/2390\n* A standby never fails over while its active peer is alive; preserved memory variables follow the dynamic resize by @svaroqui in https://github.com/signal18/replication-manager/pull/2399"
-   },
-   {
-    "t": "v3.1.49",
-    "d": "2026-11-14",
-    "n": "* Kubernetes: align database memory cap with OpenSVC and remove DBJobs memory limits (#2369) by @caffeinated92 in https://github.com/signal18/replication-manager/pull/2384\n* MySQL 8.4 behind ProxySQL 3: client logins, and the default admin login by orchestrator (#2360) by @svaroqui in https://github.com/signal18/replication-manager/pull/2364\n* Cloud18: the admin assigns or clears a cluster's external SysOps / DBOps directly (#2371) by @svaroqui in https://github.com/signal18/replication-manager/pull/2372\n* "
-   },
-   {
-    "t": "v3.1.48",
-    "d": "2026-11-04",
-    "n": "* Single proxy placed for failover, like the active-passive database (#2289) by @svaroqui in https://github.com/signal18/replication-manager/pull/2291"
-   },
-   {
-    "t": "v3.1.47",
-    "d": "2026-11-01",
-    "n": "- Replayable database-jobs secret-login (GHSA-vvqx-3fmg-9956)\n- Database account passwords exposed in clear in served text (GHSA-fxx6-cm45-c7wg)"
-   },
-   {
-    "t": "v3.1.46",
-    "d": "2026-10-23",
-    "n": "## What's Changed\r\n* Login: the system service account uses local login only (#2147) by @svaroqui in https://github.com/signal18/replication-manager/pull/2148\r\n* db-servers-monitor-extra-port: monitor through MariaDB extra_port without moving proxy traffic (#2150) by @svaroqui in https://github.com/signal18/replication-manager/pull/2151\r\n\r\n\r\n**Full Changelog**: https://github.com/signal18/replication-manager/compare/v3.1.45...v3.1.46"
-   },
-   {
-    "t": "v3.1.45",
-    "d": "2026-10-22",
-    "n": "* MySQL/Percona dump options: new option names, direct-dump reseed without an active position on GTID (#2101) by @caffeinated92 in https://github.com/signal18/replication-manager/pull/2106\n* README: PostgreSQL clusters by @svaroqui in https://github.com/signal18/replication-manager/pull/2067\n* Reseed from logical backups: older backups, MariaDB child seed GTID, account-import role bracket (#2098, #2099, #2100) by @caffeinated92 in https://github.com/signal18/replication-manager/pull/2104\n* Reseed restores a"
-   },
-   {
-    "t": "v3.1.44",
-    "d": "2026-10-15",
-    "n": "* Bootstrap falls back to the DR replication-manager with active/standby: OpenSVC, on-premise, Kubernetes (#1942) by @svaroqui in https://github.com/signal18/replication-manager/pull/1943\n* InnoDB buffer pool rounded to 128 MB chunks instead of a power of two (#1950) by @svaroqui in https://github.com/signal18/replication-manager/pull/1952\n* Standby imports the clusters created on the active (#1946) by @svaroqui in https://github.com/signal18/replication-manager/pull/1947\n* Docs: heartbeat transport, standb"
    }
   ]
  },
  "apecloud/ape-dts": {
-  "commit_90d": 25,
-  "commit_7d": 4,
+  "commit_90d": 20,
+  "commit_7d": 1,
   "rel_ver": "v2.0.27",
   "rel_pub": "2026-12-04",
-  "rel_days": 17,
+  "rel_days": 18,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -663,13 +671,13 @@
    "Lua": 1,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208"
+   "commit": "20261222",
+   "release": "20261222"
   },
   "etag": {
-   "release": "W/\"176f524e3f44538ae4ddee7a7409c16df442f88bbde53541fd0e3c16e6a9493b\""
+   "release": "W/\"ce7b3af8f43a8471b9cb5cfbd6128f72fb16788d76b6f9a05d013394aab2fc1f\""
   },
   "rel_dates": [
    "2026-12-04",
@@ -693,7 +701,7 @@
   "commit_7d": 0,
   "rel_ver": "2020-01-01",
   "rel_pub": "2020-02-13",
-  "rel_days": 2503,
+  "rel_days": 2504,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -709,12 +717,12 @@
   "enriched_at": "20260927"
  },
  "osalvador/ReplicaDB": {
-  "commit_90d": 115,
-  "commit_7d": 5,
-  "rel_ver": "v1.0.3",
-  "rel_pub": "2026-10-19",
-  "rel_days": 63,
-  "rel_n90": 1,
+  "commit_90d": 100,
+  "commit_7d": 11,
+  "rel_ver": "v1.0.4",
+  "rel_pub": "2026-12-19",
+  "rel_days": 3,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -729,19 +737,24 @@
    "JavaScript": 1,
    "PLSQL": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261222",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208"
+   "commit": "20261222",
+   "release": "20261222"
   },
   "etag": {
-   "release": "W/\"05e5da57c7efd459e30ae26596c38557132b3cea2186668f3e7e59abeae74902\""
+   "release": "W/\"64c491ffd5bfff9a60393f8fc812c110c30e2c0cdea668ac51fc9bc4572a7cfd\""
   },
   "rel_dates": [
-   "2026-10-19",
-   "2026-09-15"
+   "2026-12-19",
+   "2026-10-19"
   ],
   "rel_notes": [
+   {
+    "t": "v1.0.4",
+    "d": "2026-12-19",
+    "n": "* Improved CI reliability, removed redundant work, and sped up DB2 integration fixtures ([#396](https://github.com/osalvador/ReplicaDB/pull/396), [#398](https://github.com/osalvador/ReplicaDB/pull/398)). (6ef421a, 1ea548c)\n* Improve CI reliability and remove redundant work by @osalvador in https://github.com/osalvador/ReplicaDB/pull/396\n* Added fast PR CI and full release CI profiles, moving the 200 MB Oracle LOB test and multinode load/fairness/chaos tests to full release CI, and making fast Oracle LOB dis"
+   },
    {
     "t": "v1.0.3",
     "d": "2026-10-19",
@@ -792,7 +805,7 @@
   "commit_7d": 0,
   "rel_ver": "0.13.1",
   "rel_pub": "2026-10-16",
-  "rel_days": 66,
+  "rel_days": 67,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -832,7 +845,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.3.1",
   "rel_pub": "2026-09-08",
-  "rel_days": 104,
+  "rel_days": 105,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -892,7 +905,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.76",
   "rel_pub": "2024-10-18",
-  "rel_days": 794,
+  "rel_days": 795,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -930,7 +943,7 @@
   "commit_7d": 0,
   "rel_ver": "data_paper_v1.0",
   "rel_pub": "2018-01-02",
-  "rel_days": 3275,
+  "rel_days": 3276,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -970,7 +983,7 @@
   "commit_7d": 0,
   "rel_ver": "v4.0.11",
   "rel_pub": "2021-02-26",
-  "rel_days": 2124,
+  "rel_days": 2125,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -993,7 +1006,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.29",
   "rel_pub": "2026-10-12",
-  "rel_days": 70,
+  "rel_days": 71,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1020,7 +1033,7 @@
   "commit_7d": 0,
   "rel_ver": "v4.1.0",
   "rel_pub": "2026-06-06",
-  "rel_days": 198,
+  "rel_days": 199,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1055,7 +1068,7 @@
   "commit_7d": 0,
   "rel_ver": "v2026.0.0",
   "rel_pub": "2026-05-01",
-  "rel_days": 234,
+  "rel_days": 235,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1107,7 +1120,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.15",
   "rel_pub": "2026-10-09",
-  "rel_days": 73,
+  "rel_days": 74,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1134,7 +1147,7 @@
   "commit_7d": 5,
   "rel_ver": "v17.1.4",
   "rel_pub": "2026-12-19",
-  "rel_days": 2,
+  "rel_days": 3,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1239,7 +1252,7 @@
  "OldBlackJoe/mybatis-mapper": {
   "rel_ver": "0.6.7",
   "rel_pub": "2022-03-22",
-  "rel_days": 1735,
+  "rel_days": 1736,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1302,7 +1315,7 @@
  "dev-osrose/osIROSE-new": {
   "rel_ver": "0.3.0",
   "rel_pub": "2019-02-10",
-  "rel_days": 2871,
+  "rel_days": 2872,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1323,7 +1336,7 @@
  "fevrok/laravel-translatable": {
   "rel_ver": "2.0.0",
   "rel_pub": "2021-12-26",
-  "rel_days": 1821,
+  "rel_days": 1822,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1407,7 +1420,7 @@
  "supabase-community/postgrest-kt": {
   "rel_ver": "0.2.0",
   "rel_pub": "2021-02-03",
-  "rel_days": 2147,
+  "rel_days": 2148,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1453,7 +1466,7 @@
  "oracle/content-and-experience-toolkit": {
   "rel_ver": "24.8.1",
   "rel_pub": "2024-10-08",
-  "rel_days": 804,
+  "rel_days": 805,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1474,7 +1487,7 @@
  "CyCraft/magnetar": {
   "rel_ver": "v1.5.7",
   "rel_pub": "2026-09-25",
-  "rel_days": 87,
+  "rel_days": 88,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1509,7 +1522,7 @@
  "danvergara/seeder": {
   "rel_ver": "v0.5.0",
   "rel_pub": "2022-09-22",
-  "rel_days": 1551,
+  "rel_days": 1552,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1540,7 +1553,7 @@
  "maeharin/factlin": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2019-01-21",
-  "rel_days": 2891,
+  "rel_days": 2892,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1594,7 +1607,7 @@
  "portapps/oracle-jdk-portable": {
   "rel_ver": "15.0.1-21",
   "rel_pub": "2021-01-28",
-  "rel_days": 2153,
+  "rel_days": 2154,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1612,7 +1625,7 @@
  "TheAcharya/Airlift": {
   "rel_ver": "v1.4.2",
   "rel_pub": "2026-06-04",
-  "rel_days": 200,
+  "rel_days": 201,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1646,7 +1659,7 @@
  "pal-tamas/rask": {
   "rel_ver": "nightly",
   "rel_pub": "2026-09-25",
-  "rel_days": 87,
+  "rel_days": 88,
   "rel_n90": 11,
   "rel_pre": true,
   "rel_none": false,
@@ -1699,7 +1712,7 @@
  "chotchki/feophant": {
   "rel_ver": "v0.9.0",
   "rel_pub": "2021-10-10",
-  "rel_days": 1898,
+  "rel_days": 1899,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1716,7 +1729,7 @@
  "Pierre-Alexandre35/vallorium": {
   "rel_ver": "v0.10.0",
   "rel_pub": "2026-09-20",
-  "rel_days": 92,
+  "rel_days": 93,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1752,7 +1765,7 @@
  "MartinKalema/horizontal-scaling-convex": {
   "rel_ver": "v2.1.0-alpha.1",
   "rel_pub": "2026-06-10",
-  "rel_days": 194,
+  "rel_days": 195,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1773,7 +1786,7 @@
  "DeBukkIt/SimpleFileStorage": {
   "rel_ver": "1.2.0",
   "rel_pub": "2018-03-03",
-  "rel_days": 3215,
+  "rel_days": 3216,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1824,7 +1837,7 @@
  "nheeren/material_intensity_db": {
   "rel_ver": "v1.2",
   "rel_pub": "2023-11-15",
-  "rel_days": 1132,
+  "rel_days": 1133,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1882,7 +1895,7 @@
  "TencentCloud/tencentcloud-speech-sdk-go": {
   "rel_ver": "v1.0.25",
   "rel_pub": "2026-05-21",
-  "rel_days": 214,
+  "rel_days": 215,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1932,7 +1945,7 @@
  "bordoley/SQLitePCL.pretty": {
   "rel_ver": "1.1.0",
   "rel_pub": "2016-11-02",
-  "rel_days": 3701,
+  "rel_days": 3702,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1962,7 +1975,7 @@
  "nfrastack/container-mariadb": {
   "rel_ver": "12.3-5.1.5",
   "rel_pub": "2026-09-16",
-  "rel_days": 96,
+  "rel_days": 97,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -1979,7 +1992,7 @@
  "wfg2513148/rapid-apex": {
   "rel_ver": "v1.2.16",
   "rel_pub": "2026-06-25",
-  "rel_days": 179,
+  "rel_days": 180,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2013,7 +2026,7 @@
  "andrewl/uk-rail-schedule-api": {
   "rel_ver": "v1.0.2",
   "rel_pub": "2026-05-19",
-  "rel_days": 216,
+  "rel_days": 217,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2034,7 +2047,7 @@
  "LibraryCarpentry/lc-sql": {
   "rel_ver": "2023.05",
   "rel_pub": "2023-05-02",
-  "rel_days": 1329,
+  "rel_days": 1330,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2065,7 +2078,7 @@
  "maru44/scheman": {
   "rel_ver": "v1.3.1",
   "rel_pub": "2023-02-24",
-  "rel_days": 1396,
+  "rel_days": 1397,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2146,7 +2159,7 @@
  "neverinfamous/db-mcp": {
   "rel_ver": "v5.0.1",
   "rel_pub": "2026-06-12",
-  "rel_days": 192,
+  "rel_days": 193,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2181,7 +2194,7 @@
  "CyrusZhou-CN/openGauss_master_slave": {
   "rel_ver": "3.0.0",
   "rel_pub": "2022-04-22",
-  "rel_days": 1704,
+  "rel_days": 1705,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2224,7 +2237,7 @@
  "stratif-io/stratif.io": {
   "rel_ver": "v0.41.2",
   "rel_pub": "2026-04-30",
-  "rel_days": 235,
+  "rel_days": 236,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2275,7 +2288,7 @@
   "commit_7d": 0,
   "rel_ver": "DataPie4",
   "rel_pub": "2018-01-14",
-  "rel_days": 3263,
+  "rel_days": 3264,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2318,7 +2331,7 @@
  "couchbase/couchbase-lite-java-native": {
   "rel_ver": "1.4.4",
   "rel_pub": "2018-10-16",
-  "rel_days": 2988,
+  "rel_days": 2989,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2389,7 +2402,7 @@
  "jestatsio/skillroute": {
   "rel_ver": "v0.6.0",
   "rel_pub": "2026-09-30",
-  "rel_days": 82,
+  "rel_days": 83,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -2416,7 +2429,7 @@
  "youdie006/sessionwiki": {
   "rel_ver": "v0.30.1",
   "rel_pub": "2026-09-30",
-  "rel_days": 82,
+  "rel_days": 83,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2443,7 +2456,7 @@
  "redbase-app/redb-identity": {
   "rel_ver": "v4.1.1",
   "rel_pub": "2026-09-25",
-  "rel_days": 87,
+  "rel_days": 88,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2516,7 +2529,7 @@
   "commit_7d": 0,
   "rel_ver": "版本V2.6",
   "rel_pub": "2023-05-29",
-  "rel_days": 1302,
+  "rel_days": 1303,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2542,7 +2555,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.0.6",
   "rel_pub": "2024-01-24",
-  "rel_days": 1062,
+  "rel_days": 1063,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3038,7 +3051,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.1",
   "rel_pub": "2026-05-12",
-  "rel_days": 223,
+  "rel_days": 224,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3146,7 +3159,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-08-31",
-  "rel_days": 112,
+  "rel_days": 113,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3283,7 +3296,7 @@
  "bilustek/secretdrop": {
   "rel_ver": "v0.7.2",
   "rel_pub": "2026-06-06",
-  "rel_days": 198,
+  "rel_days": 199,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3330,7 +3343,7 @@
  "llwand1/xuelian-agent": {
   "rel_ver": "desktop-v0.2.201",
   "rel_pub": "2026-10-14",
-  "rel_days": 68,
+  "rel_days": 69,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3436,7 +3449,7 @@
  "moseleydev/tracelet": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-10-19",
-  "rel_days": 63,
+  "rel_days": 64,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3463,7 +3476,7 @@
  "mtalavi/coolify-mirror": {
   "rel_ver": "v1.9.5",
   "rel_pub": "2026-10-25",
-  "rel_days": 57,
+  "rel_days": 58,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3673,7 +3686,7 @@
   },
   "rel_ver": "v0.7.0",
   "rel_pub": "2025-03-24",
-  "rel_days": 637,
+  "rel_days": 638,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3701,7 +3714,7 @@
   },
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-11-17",
-  "rel_days": 34,
+  "rel_days": 35,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3885,7 +3898,7 @@
   },
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-12-20",
-  "rel_days": 1,
+  "rel_days": 2,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -3984,7 +3997,7 @@
   },
   "rel_ver": "v3.1.24",
   "rel_pub": "2026-11-26",
-  "rel_days": 25,
+  "rel_days": 26,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4045,7 +4058,7 @@
   },
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-12-20",
-  "rel_days": 1,
+  "rel_days": 2,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4084,7 +4097,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-11-21",
-  "rel_days": 30,
+  "rel_days": 31,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4185,7 +4198,7 @@
   },
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-12-18",
-  "rel_days": 3,
+  "rel_days": 4,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4223,6 +4236,47 @@
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
+  }
+ },
+ "Somama12/hostlight": {
+  "etag": {
+   "release": "W/\"be95ac24553002645b3d16560babc8d27ca3bbd09fd0be7fa8c2993feb5c7d07\"",
+   "security": "\"920eec8dd731c9a09d46b9e1b5375db8d9a484edede99476e45d2c97ceaf69a1\""
+  },
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-08",
+  "rel_days": 14,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-08"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.1.0",
+    "d": "2026-12-08",
+    "n": "partial success and deduplication of retried batches; ClickHouse storage with\nAdministration > Data retention); PostgreSQL for users, agents and alerts.\n- **Operations**: `scripts/backup.sh` and `scripts/restore.sh` (PostgreSQL dump,\nClickHouse backup and the key file), tested end to end in CI; Docker Compose\n- Agents keep sending through a PostgreSQL outage: known keys are accepted\n- The web UI explains a PostgreSQL outage within seconds instead of showing a\nServer image: `ghcr.io/somama12/hostlight-server"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "C#": 49,
+   "TypeScript": 22,
+   "Go": 14,
+   "Shell": 10,
+   "CSS": 2
+  },
+  "enriched_at": "20261222",
+  "dim_ts": {
+   "release": "20261222",
+   "security": "20261222",
+   "contrib": "20261222",
+   "lang": "20261222"
   }
  }
 }

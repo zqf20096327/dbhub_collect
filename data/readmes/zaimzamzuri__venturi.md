@@ -44,7 +44,7 @@ ach campaign shows the sales its ads brought, its ROAS and cost per order, and P
 - **More from every buyer.** An order bump on the order form, one-click upsells and downsells after it, and discount codes. With Stripe, CHIP, Paystack and Flutterwave, a buyer who paid by card says yes to an upsell without typing the card again.
 - **Get paid every month, not once.** Sell memberships, coaching, courses paid monthly, payment plans and subscription boxes, with free days or an intro price if you like. A card saved with Stripe, CHIP, Paystack or Flutterwave is charged on the day; FPX, e-wallets and bank transfers get an email with a link to pay. Late payments are chased for you, and each buyer has a page to pay, cancel or change their mind.
 - **Members-only pages, no password to forget.** Lock any page to the buyers of the products you choose, and release a course week by week. Buyers sign in with a link sent to their email.
-- **Sell the way your buyers pay.** Stripe, PayPal, CHIP, Bayarcash, Billplz, ToyyibPay, senangPay, Mollie, Razorpay, Xendit, Paystack, Flutterwave, Mercado Pago and Square are built in, plus cash on delivery and bank transfer. Missing one? Add it as a zip that an AI can write from the built-in guide.
+- **Sell the way your buyers pay.** Stripe, PayPal, CHIP, Bayarcash, Billplz, ToyyibPay, senangPay, Mollie, Razorpay, Xendit, Paystack, Flutterwave, Mercado Pago and Square are built in, plus cash on delivery and bank transfer. With Stripe, buyers pay on Stripe's page or with card fields right on your order form, whichever you pick. Missing one? Add it as a zip that an AI can write from the built-in guide.
 - **Let others sell for you.** Switch on Affiliates and each affiliate gets their own link and a private page with their clicks, sales and money. A commission waits until the order is paid and your return time is over, so refunds and returned parcels earn nothing.
 - **Know when a split test is really won.** Each version shows how sure you can be that it beats the original, and Studio says in one sentence when to pick a winner, when to wait, and about how many more visitors it takes.
 - **Nothing to pay per funnel, contact or store.** Venturi is free software. Run several stores from one install, each on its own domain or under a folder of your site.
@@ -61,4 +61,4 @@ ach campaign shows the sales its ads brought, its ROAS and cost per order, and P
 
 A published page is a file Venturi wrote once, when you pressed Publish. Every visitor after that gets the file.
 
-<p><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/numbers-dark.svg"><img src=".github/readme/numbers-light.svg" width="830" alt="Measured on a 
+<p><picture><source media="(prefers-color-scheme: dark)" srcset=".

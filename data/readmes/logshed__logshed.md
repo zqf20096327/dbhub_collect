@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/logshed/logshed"><img src="https://img.shields.io/badge/version-1.5.1-blue?style=flat-square" alt="Version 1.5.1"></a>
+  <a href="https://github.com/logshed/logshed"><img src="https://img.shields.io/badge/version-1.5.2-blue?style=flat-square" alt="Version 1.5.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square" alt="MIT License"></a>
   <a href="https://github.com/logshed/logshed/pkgs/container/logshed"><img src="https://img.shields.io/badge/container-ghcr.io-blue?logo=docker&logoColor=white&style=flat-square" alt="GHCR Container"></a>
   <a href="#system-requirements"><img src="https://img.shields.io/badge/arch-amd64%20%7C%20arm64-blueviolet?style=flat-square" alt="Multi-Arch Support"></a>
@@ -17,6 +17,13 @@
   <a href="#built-with"><img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"></a>
   <a href="#built-with"><img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19"></a>
   <a href="#built-with"><img src="https://img.shields.io/badge/SQLite-WAL%20%2B%20FTS5-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite FTS5"></a>
+</p>
+
+<p align="center">
+  <strong><a href="https://demo.logshed.dev">Live demo</a></strong> ·
+  <strong><a href="https://logshed.dev">Website</a></strong> ·
+  <strong><a href="https://github.com/logshed/homeassistant-logshed">Home Assistant integration</a></strong> ·
+  <strong><a href="https://github.com/logshed/logshed/discussions">Discussions</a></strong>
 </p>
 
 <p align="center">
@@ -41,6 +48,7 @@
 - [System Requirements](#system-requirements)
 - [Performance](#performance)
 - [Built With](#built-with)
+- [How LogShed Is Built](#how-logshed-is-built)
 - [Local Development](#local-development)
 - [Support the Project](#support-the-project)
 - [Licensing](#licensing)
@@ -127,7 +135,7 @@ Start the container:
 docker compose up -d
 ```
 
-To pin a specific release instead of following `latest`, use a version tag such as `ghcr.io/logshed/logshed:1.5.1`.
+To pin a specific release instead of following `latest`, use a version tag such as `ghcr.io/logshed/logshed:1.5.2`.
 
 If you prefer not to mount `/var/run/docker.sock` directly, you can point `DOCKER_HOST` at a socket proxy such as `tecnativa/docker-socket-proxy` (with `CONTAINERS=1`). See [Docker Log Tailing](docs/CONFIGURATION.md#docker-log-tailing) for details. Additional Docker hosts can be added in the web UI under **Settings > Sources**.
 
@@ -151,11 +159,13 @@ docker run -d \
 
 ### Unraid Installation
 
-An Unraid template is included in [`unraid-template.xml`](unraid-template.xml):
+LogShed is in Community Applications:
 
-1. Copy `unraid-template.xml` to `/boot/config/plugins/dockerMan/templates-user/my-LogShed.xml` on your Unraid flash drive.
-2. Map `/data` directly to your cache pool (for example `/mnt/cache/appdata/logshed`), not `/mnt/user/`.
-3. Map `/var/run/docker.sock` read-only (`:ro`) to collect local container logs.
+1. In the **Apps** tab, search for **LogShed** and select **Install**.
+2. Keep **Application Data** (`/data`) on a pool path such as `/mnt/cache/appdata/logshed`, not `/mnt/user/`. If your pool is not called `cache`, change the path to match. SQLite needs file locking that Unraid user shares do not provide.
+3. Leave **Docker Socket** mapped (read-only) to collect the logs of your Unraid containers, then select **Apply**.
+
+To install without Community Applications, copy [`unraid-template.xml`](unraid-template.xml) to `/boot/config/plugins/dockerMan/templates-user/my-LogShed.xml` on your Unraid flash drive, then choose **LogShed** under **Docker > Add Container > Template**.
 
 ### First-Run Setup
 
@@ -261,6 +271,17 @@ LogShed runs as a single process with Python 3.14, FastAPI, Uvicorn, and SQLite 
 
 ---
 
+## How LogShed Is Built
+
+For transparency, LogShed has been created using AI coding assistants to write the code. I decide what LogShed does and how it is designed, and all merges and releases are carried out by me after I have personally tested and approved the work.
+
+- **Tested:** thousands of automated backend and frontend tests cover the code. The [performance figures](#performance) come from load tests on my real hardware, including a 50-million-log database.
+- **Reviewed:** larger changes also get a separate review by an AI agent that did not write them.
+- **Used every day:** I run LogShed on my home Unraid server monitoring my own homelab.
+- **Open to inspection:** the rules the assistants follow are in [AGENTS.md](AGENTS.md), and the security model and its limits are in [SECURITY.md](SECURITY.md).
+
+---
+
 ## Local Development
 
 Requires **Python 3.14+** and **Node.js 24+**:
@@ -290,7 +311,7 @@ DATA_DIR=./data python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 
 
 ## Support the Project
 
-LogShed is free and maintained in spare time. If it is useful to you, you can support it through [GitHub Sponsors](https://github.com/sponsors/BenHornerTech) or [Buy Me a Coffee](https://buymeacoffee.com/benhornertech).
+LogShed is free and maintained in spare time. If it is useful to you, you can support it through [GitHub Sponsors](https://github.com/sponsors/BenHornerTech) or [Buy Me a Coffee](https://buymeacoffee.com/benhornertech). A star on GitHub also helps others find it.
 
 ---
 

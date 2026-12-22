@@ -131,7 +131,7 @@ flowchart TB
   
 ## Prerequisites
 
-- [`Java 25`](https://www.oracle.com/java/technologies/downloads/#java25) or higher;
+- [`Java 25`](https://www.oracle.com/java/technologies/downloads/#java25) or higher.
 - A containerization tool (e.g., [`Docker`](https://www.docker.com), [`Podman`](https://podman.io), etc.)
 
 ## Start Environment
@@ -150,7 +150,7 @@ flowchart TB
 
 - **user-service**
 
-  - In a terminal, make sure you are inside the `spring-cloud-stream-event-sourcing-testcontainers` root folder;
+  - In a terminal, make sure you are inside the `spring-cloud-stream-event-sourcing-testcontainers` root folder.
   
   - In order to run the application, you can pick between `JSON` or `Avro`:
     - Using `JSON`
@@ -164,7 +164,7 @@ flowchart TB
 
 - **event-service**
 
-  - In a new terminal, make sure you are inside the `spring-cloud-stream-event-sourcing-testcontainers` root folder;
+  - In a new terminal, make sure you are inside the `spring-cloud-stream-event-sourcing-testcontainers` root folder.
   
   - Run the following command:
     ```bash
@@ -175,7 +175,7 @@ flowchart TB
 
 - ### Build Docker Images
 
-  - In a terminal, make sure you are inside the `spring-cloud-stream-event-sourcing-testcontainers` root folder;
+  - In a terminal, make sure you are inside the `spring-cloud-stream-event-sourcing-testcontainers` root folder.
 
   - Run the following script to build the Docker images: 
     ```bash
@@ -212,7 +212,7 @@ flowchart TB
 
 - ### Run Docker Containers
 
-  - In a terminal, make sure you are inside the `spring-cloud-stream-event-sourcing-testcontainers` root folder;
+  - In a terminal, make sure you are inside the `spring-cloud-stream-event-sourcing-testcontainers` root folder.
 
   - In order to run the application's Docker container, you can pick between `JSON` or `Avro`:
     - Using `JSON`
@@ -226,7 +226,7 @@ flowchart TB
 
   > The `start-apps.sh` script sources [`scripts/my-functions.sh`](scripts/my-functions.sh) for container log-waiting utilities.
 
-## Applications URLs
+## Application URLs
 
 | Application   | URL                                   |
 |---------------|---------------------------------------|
@@ -304,7 +304,7 @@ partitions.
 ## Shutdown
 
 - Stop applications
-  - If they were started with `Maven`, go to the terminals where they are running and press `Ctrl+C`;
+  - If they were started with `Maven`, go to the terminals where they are running and press `Ctrl+C`.
   - If they were started as a Docker container, run the script below:
     ```bash
     ./stop-apps.sh
@@ -315,7 +315,12 @@ partitions.
   docker compose down -v
   ```
 
-## Running tests
+## Running Unit Tests
+
+- To run all the tests, run the command below:
+  ```bash
+  ./mvnw clean test
+  ```
 
 - **event-service**
 
@@ -332,19 +337,20 @@ partitions.
     ./mvnw clean test --projects user-service
     ```
 
-  - Run the command below to start the End-to-End Tests
-    > **Warning**: Make sure you have `user-service` and `event-service` Docker images.
-    
-    > **Note**: `Testcontainers` will start automatically `ZooKeeper`, `Kafka`, `MySQL`, `Cassandra`, `user-service` and `event-service` Docker containers before the tests begin and will shut them down when the tests finish.
- 
-    - Using `JSON`
-      ```bash
-      ./mvnw clean test --projects end-to-end-test -DargLine="-Dspring.profiles.active=test"
-      ```
-    - Using `Avro`
-      ```bash
-      ./mvnw clean test --projects end-to-end-test -DargLine="-Dspring.profiles.active=test,avro"
-      ```
+## Running End-to-End Tests
+
+> **Warning**: Make sure you have `user-service` and `event-service` Docker images.
+
+> **Note**: `Testcontainers` will start automatically `ZooKeeper`, `Kafka`, `MySQL`, `Cassandra`, `user-service` and `event-service` Docker containers before the tests begin and will shut them down when the tests finish.
+
+- Using `JSON`
+  ```bash
+  ./mvnw clean test --projects end-to-end-test -DargLine="-Dspring.profiles.active=test"
+  ```
+- Using `Avro`
+  ```bash
+  ./mvnw clean test --projects end-to-end-test -DargLine="-Dspring.profiles.active=test,avro"
+  ```
 
 ## Cleanup
 

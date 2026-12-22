@@ -2,6 +2,8 @@
 
 # HK Tick Collector
 
+> **已歸檔（2026-12-23），不再更新。** 程式與文件照常可用，也歡迎 fork；Issue 與 PR 不再處理。
+
 [![CI](https://github.com/billpwchan/futu_tick_downloader/actions/workflows/ci.yml/badge.svg)](https://github.com/billpwchan/futu_tick_downloader/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/billpwchan/futu_tick_downloader)](https://github.com/billpwchan/futu_tick_downloader/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)

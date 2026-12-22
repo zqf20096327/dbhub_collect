@@ -5,9 +5,12 @@ development tools inspired by Shaiya 5.4. It provides a foundation for
 building MMORPGs. The client and server run natively on Windows and Linux.
 GX Server also officially supports FreeBSD amd64 when built from source;
 the graphical client is not supported on FreeBSD.
+On macOS the client (OpenGL 3.3 only) and the server can be built from source;
+no macOS archives are published.
 
 GX is written in Go for its readable syntax and straightforward development
-workflow. The client renders with Vulkan 1.3 only. The server uses SQLite as its embedded
+workflow. The client renders with Vulkan 1.3, with an OpenGL 3.3
+compatibility mode for graphics cards without it. The server uses SQLite as its embedded
 database.
 
 See the [build guide](docs/wiki/building-and-testing.md) to get started. GX Studio is the
@@ -22,7 +25,7 @@ companion editor for game data and maps.
 
 ## Download and play
 
-The [gx-v0.1.40 complete portable build](https://drive.google.com/file/d/1zJ_NVUz5b6XHTvl0Xu6QsVLmiWPM2oiG/view?usp=sharing)
+The [gx-v0.1.42 complete portable build](https://drive.google.com/file/d/1-kMm5-jT4aPcxJ7bBM-xAcdWufSK-cMg/view?usp=sharing)
 bundles the Windows and Linux clients, GX Server, game data, a development
 database for local play, and tools including GX Studio. Everything is ready
 to use after extraction. You can get started without building from source

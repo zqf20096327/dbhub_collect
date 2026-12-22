@@ -156,7 +156,7 @@ Thirteen tools:
 
 | Tool | Purpose |
 |---|---|
-| `b4a_remember` | Store one turn; returns a session id |
+| `b4a_remember` | Store one turn; returns a session id. Pass `writer` (your own agent name) so a shared store can tell whose claim it is |
 | `b4a_supersede` | Replace an outdated memory with an existing correction; keeps history |
 | `b4a_unsupersede` | Undo that link; makes the old memory current again |
 | `b4a_recall` | Search; returns sessions with `corpus_missing` and per-session `missing_terms` |
@@ -175,6 +175,21 @@ Thirteen tools:
 uniform decay at the shipped defaults used to delete every row at 45 passes and
 none at 44 (D-055, D-056). Pass `apply: true` to delete; the default reports
 what would go.
+
+`b4a_remember` accepts a `writer`: the calling agent's own name, defaulted by
+way of its description so each agent passes the name it already signs with
+(such as `SpikeBot 007(OpenDesign-LOCAL)`). It is a plain column, not a tag --
+agent names contain a space, and tags forbid that. `b4a_recall` rows and
+`b4a_session` turns report it back, and `b4a_grave` shows it on archived rows.
+Servers started without a `writer` argument fall back to the
+`BRAIN4AGENT_WRITER` environment variable, which is empty by default.
+
+To find out who wrote what, pass `writers` to `b4a_recall` (or `--writer` to
+the CLI's `search` / `recall-context`, repeatable): only memories whose writer
+matches one of the names are returned, and unnamed memories never match a named
+one. `b4a_stats` and CLI `stats` print a `writers:` breakdown with counts per
+writer (unnamed rows as `(unnamed)`), and CLI `search` prints `writer=...` on
+each evidence header when the matched memory has one.
 
 To correct a fact, store its replacement with `b4a_remember`, then call
 `b4a_supersede` with `old_id` and `new_id`. Memory IDs are returned by
@@ -525,7 +540,7 @@ unambiguous.
 | Multi-retriever fusion | **Not built.** One retriever: BM25. |
 | Forgetting / consolidation | **Partial.** `prune(keep_sessions=N)` is recency-based size control. `decay` and `prune_by_weight` are on the CLI (`decay`, `prune-by-weight`) and in MCP (`b4a_forget_decayed`), both guarded: `decay` skips memories a search has returned, and pruning refuses to delete more than half the store unless told to, so the 45-pass wipe D-055 measured cannot happen. **Dry run by default** -- `--apply`/`apply: true` is required to delete. **Every delete is reversible.** All three delete paths archive the row first, so `grave` / `b4a_grave` shows what went and `restore` / `b4a_restore` puts it back with its original id, weight, access count and tags. Consolidation is still absent: nothing merges or summarises. |
 | Cross-session aggregation | **Partial.** `duplicates` / `b4a_duplicates` groups memories that say the same thing, across sessions, with no model in the loop: 1013 of 2999 rows (33.8%) on the real store fall into 45 groups, the largest holding 140 copies. Reports only; nothing is merged. Topic-level aggregation is still absent -- a SimHash similarity pass adds 36 rows to that 1013, so grouping on exact text is the whole of what the repetition supports (D-057). |
-| Proactive recall | **Partial.** `recall-context` for client-side hooks; no scheduler. |
+| Proactive recall | **Partial.** `recall-hook` injects memory into CodeWhale's `message_submit`; `recall-context` covers any other client-side hook. No scheduler, so nothing arrives outside a hook. |
 | Multimodal | **Not built.** |
 | Hallucination defence | **Partial.** Evidence/verdict separation, `corpus_missing`, three-state judge. Nothing detects a wrong answer produced from a correct retrieval. |
 | Reproducibility of published numbers | **Strong.** Three benchmarks, two with no model in the loop. |

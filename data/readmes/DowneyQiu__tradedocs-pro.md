@@ -98,6 +98,8 @@ python server.py
 想先看效果，可在设置里一键载入 DEMO 数据（全部为虚构示例，带明确标注）。
 
 **出厂是空库**，不含任何真实公司、客户、账户、订单资料，请放心。
+仓库不附带数据库文件；首次运行 `server.py` 时会自动创建 `tradedocs.sqlite3`，
+并用 `seller-config.json` 的空白模板播种主体与账户。
 
 ---
 
@@ -116,8 +118,7 @@ TradeDocsPro/
 ├─ order-form.js             # 五步订单向导
 ├─ i18n.js app.css           # 语言、配色、版式
 ├─ brand.js                  # Logo 上传 / DEMO 数据 / 首启引导
-├─ seller-config.json        # 出厂空白配置模板
-├─ tradedocs.sqlite3         # 出厂空库
+├─ seller-config.json        # 出厂空白配置模板（必需）
 ├─ LICENSE                   # 源码可见 · 非商业化分发许可（中文正文）
 ├─ LICENSE-EN.md             # 英文摘要（不具效力）
 ├─ THIRD-PARTY-NOTICES.md    # 第三方组件许可

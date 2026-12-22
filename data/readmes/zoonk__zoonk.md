@@ -1,14 +1,10 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./.github/assets/banner-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="./.github/assets/banner-light.png">
-  <img alt="Zoonk logo next to the text: Turn your goal into a daily learning plan." src="./.github/assets/banner-light.png">
-</picture>
+<img alt="Learn anything. Fork everything. Zu, Zoonk's green buddy, among a molecule, a triangle, sheet music and a balance." src="./.github/assets/banner.png">
 
 <p align="center">
-  Tell us your goal in your own words. Zoonk plans every day until your date, with lessons, practice and reviews shaped by it.
+  Type what you want to learn. Your first lesson is ready in a few minutes, and a study plan follows it.
   <br />
   <br />
-  <a href="https://www.zoonk.com">Try for free</a>
+  <a href="https://www.zoonk.com">Start learning</a>
 </p>
 
 ## Table of Contents
@@ -46,6 +42,7 @@ No environment variable is required: the apps use local defaults, sign-in codes 
 - `pnpm dev:prune` to let Portless remove orphaned servers left by crashed sessions. A stack's services stop by themselves within seconds of its `pnpm dev` or `pnpm start` ending, even when that process is force-killed
 - `pnpm build` to create a production build
 - `pnpm start` to build every app and serve the production builds at the same Portless URLs as `pnpm dev`, with local sign-in and the mailbox working the same way. Stop the checkout's `pnpm dev` first (`pnpm dev:stop`), since both use the same routes
+- `pnpm check` to run every static check CI runs, with the fixes a tool can make applied
 - `pnpm lint` to run linting and type checking in one pass
 - `pnpm typecheck` to run only the type check, package by package, with Next.js's generated route types
 - `pnpm knip` to check for unused files, exports, package subpaths and dependencies

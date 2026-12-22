@@ -137,7 +137,7 @@ target a Linear team. A second machine pairs with a home `serve`:
   the slow part: 3.7 minutes for the benchmark site (3,514 issues and 462
   pages). After that `gadak serve` syncs every 60 seconds by default
   (`syncIntervalSec`), plus an hourly reconcile that removes issues you can no
-  longer see. Reads are one interval behind Jira.
+  longer see. Issues are one interval behind Jira.
 - **Where the token is.** `~/.gadak/config.json`, mode `0600`. Credentials
   never reach SQLite, a log, or a snapshot.
 - **What leaves the machine.** No telemetry. gadak talks only to what you
@@ -257,7 +257,7 @@ Confluence mirror with SQL, desktop and browser interfaces, a CLI, and MCP.
 
 ## Status, compatibility and maintenance
 
-**Status: 0.24, still 0.x.** Sync, read API, write-through, desktop, web, CLI
+**Status: 0.25, still 0.x.** Sync, read API, write-through, desktop, web, CLI
 and MCP are verified against a live site. The project currently has one
 maintainer. During 0.x, compatibility is promised for three things, listed in
 [specs/000-product/data-model.md](specs/000-product/data-model.md): `issues_full` and the
@@ -296,6 +296,27 @@ To contribute: [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md) and
 [`docs/project/GOOD_FIRST_ISSUES.md`](docs/project/GOOD_FIRST_ISSUES.md). Why
 the next features are the ones they are, with sources:
 [`docs/project/THEORY.md`](docs/project/THEORY.md).
+
+### Contributors
+
+Their code is in gadak. A picture opens that person's pull requests.
+
+<p>
+  <a href="https://github.com/midagedev/gadak/pulls?q=is%3Apr+author%3Aelppaaa"><img src="https://github.com/elppaaa.png?size=96" width="48" height="48" alt="@elppaaa" title="@elppaaa"></a>
+  <a href="https://github.com/midagedev/gadak/pulls?q=is%3Apr+author%3Ajonnung"><img src="https://github.com/jonnung.png?size=96" width="48" height="48" alt="@jonnung" title="@jonnung"></a>
+  <a href="https://github.com/midagedev/gadak/pulls?q=is%3Apr+author%3Awafe"><img src="https://github.com/wafe.png?size=96" width="48" height="48" alt="@wafe" title="@wafe"></a>
+  <a href="https://github.com/midagedev/gadak/pulls?q=is%3Apr+author%3Aadamatti"><img src="https://github.com/adamatti.png?size=96" width="48" height="48" alt="@adamatti" title="@adamatti"></a>
+  <a href="https://github.com/midagedev/gadak/pulls?q=is%3Apr+author%3AHugoMarx"><img src="https://github.com/HugoMarx.png?size=96" width="48" height="48" alt="@HugoMarx" title="@HugoMarx"></a>
+</p>
+
+And their reports became fixes and features.
+
+<p>
+  <a href="https://github.com/midagedev/gadak/issues?q=is%3Aissue+author%3Aquessaer"><img src="https://github.com/quessaer.png?size=96" width="48" height="48" alt="@quessaer" title="@quessaer"></a>
+  <a href="https://github.com/midagedev/gadak/issues?q=is%3Aissue+author%3Awoojing"><img src="https://github.com/woojing.png?size=96" width="48" height="48" alt="@woojing" title="@woojing"></a>
+  <a href="https://github.com/midagedev/gadak/issues?q=is%3Aissue+author%3Avlsi"><img src="https://github.com/vlsi.png?size=96" width="48" height="48" alt="@vlsi" title="@vlsi"></a>
+  <a href="https://github.com/midagedev/gadak/issues?q=is%3Aissue+author%3Adneez"><img src="https://github.com/dneez.png?size=96" width="48" height="48" alt="@dneez" title="@dneez"></a>
+</p>
 
 ## License
 

@@ -29,6 +29,18 @@ Continuously improving my web development skills, exploring modern technologies,
   <img src="https://skillicons.dev/icons?i=html,css,js,react,ts,nextjs,tailwind,bootstrap" alt="Frontend Technologies" />
 </p>
 
+Backend Development
+
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=nodejs,express" alt="Backend Technologies" />
+</p>
+
+Database
+
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=mongodb" alt="Database Technologies" />
+</p>
+
 **Tools & Platforms**
 
 <p align="left">
@@ -76,16 +88,20 @@ Continuously improving my web development skills, exploring modern technologies,
 
 ### 📊 GitHub Statistics
 
+
 <p align="center">
-  <!-- <img src="https://github-readme-stats.vercel.app/api?username=syedfurqanullah&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true" height="165" alt="GitHub Stats" /> -->
- <img
-    src="https://github-readme-stats.shion.dev/api?username=syedfurqanullah&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true"
+  <img
+    src="https://github-stats-extended.vercel.app/api?username=syedfurqanullah&theme=tokyonight&hide_border=true&include_all_commits=true"
     height="165"
     alt="Syed Furqan GitHub Stats"
   />
-
-  <img src="https://streak-stats.demolab.com/?user=syedfurqanullah&theme=tokyonight&hide_border=true" height="165" alt="GitHub Streak" />
+  <img
+    src="https://streak-stats.demolab.com/?user=syedfurqanullah&theme=tokyonight&hide_border=true"
+    height="165"
+    alt="GitHub Streak"
+  />
 </p>
+
 
 <p align="center">
   <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=syedfurqanullah&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" />

@@ -45,7 +45,7 @@ NexTerm 把 SSH、远程桌面、文件、容器、数据库、Kubernetes 和 AI
 | Windows (amd64 / arm64) | `nexterm-desktop_windows_<架构>_x.y.z.exe` |
 | macOS (Apple Silicon / Intel) | `nexterm-desktop_macos_<架构>_x.y.z.dmg` |
 | Linux 桌面 (amd64 / arm64) | `nexterm-desktop_linux_<架构>_x.y.z.deb` |
-| Android (arm64，预览版) | `nexterm-desktop_android_arm64_x.y.z.apk` |
+| Android 8.0+ (arm64) | `nexterm-desktop_android_arm64_x.y.z.apk` |
 | Linux 服务端 | 见[部署服务端](#部署服务端) |
 
 桌面版自动检查更新，安装前验证 Minisign 签名，更新在重启应用时生效；通过 `.deb` 安装的 Linux 版本会提示下载新的软件包，不在应用内替换系统文件。
@@ -59,7 +59,7 @@ NexTerm 把 SSH、远程桌面、文件、容器、数据库、Kubernetes 和 AI
 
 </details>
 
-**卸载与清除数据**：卸载默认保留本机数据，便于重新安装。要清除本机数据，在桌面版「设置 → 账号与同步 → 清除本机数据」选择「退出登录并清除本机数据」：应用退出登录并尝试注销服务端会话，删除本机保存的主机、凭据与密钥、片段、AI 对话与记忆、设置、日志和缓存，结束本机的持久终端，然后重启；服务端上的数据保留。Windows 卸载程序会询问是否同时删除这些数据（默认不删除，静默卸载从不删除）。`.deb` 卸载和 macOS 删除应用不会清理用户目录，数据位于 `~/.config/nexterm`，持久终端组件的状态位于 `~/.local/state/nexterm`（macOS 为 `~/Library/Application Support/NexTerm/shared`）。Android 版不参与系统备份和设备间迁移，卸载即删除应用数据。
+**卸载与清除数据**：卸载默认保留本机数据，便于重新安装。要清除本机数据，在桌面版、Android、iPhone 或 iPad 应用的「设置 → 账号与同步 → 清除本机数据」选择「退出登录并清除本机数据」：应用退出登录并尝试注销服务端会话，删除本机保存的主机、凭据与密钥、片段、AI 对话与记忆、设置、日志和缓存，结束本机的持久终端，然后重启；服务端上的数据保留。手机和平板应用不能自行重启，清除后需要关闭并重新打开；保存到 Android 公共「下载」文件夹或 iOS「文件」App 的文件保留，仅存在于应用内部的下载会删除。Windows 卸载程序会询问是否同时删除这些数据（默认不删除，静默卸载从不删除）。`.deb` 卸载和 macOS 删除应用不会清理用户目录，数据位于 `~/.config/nexterm`，持久终端组件的状态位于 `~/.local/state/nexterm`（macOS 为 `~/Library/Application Support/NexTerm/shared`）。Android 版不参与系统备份和设备间迁移，卸载即删除应用数据。iOS 和 iPadOS 卸载应用后，系统钥匙串中的解锁密钥可能仍然保留，卸载前请先清除本机数据。
 
 ## 快速开始
 
@@ -67,6 +67,8 @@ NexTerm 把 SSH、远程桌面、文件、容器、数据库、Kubernetes 和 AI
 2. 在「设置 → 凭据保护」初始化凭据库，再保存密码或私钥。保护密码只用于本机解锁，忘记后已保存的凭据无法恢复。
 3. （可选）在「设置 → 模型」接入任意 OpenAI 兼容模型，或通过 Anthropic Messages API 接入 Claude 模型。
 4. （可选）在「设置 → 账号与同步」登录服务端，在多台设备间同步。
+
+手机和平板上，在终端里长按即可选中文字，拖动两端手柄调整范围，再复制、粘贴或交给 AI；粘贴、上传文件或照片、多行命令、导出输出等操作在终端工具栏的「⋯」菜单里。手机横屏时，从标签栏右端的箭头打开侧栏，导航栏会一起出现。
 
 ## 部署服务端
 

@@ -5,7 +5,7 @@
 [![docs.rs](https://img.shields.io/docsrs/graphitesql)](https://docs.rs/graphitesql)
 [![License: blessing](https://img.shields.io/badge/license-blessing%20(public%20domain)-blue.svg)](LICENSE)
 ![no_std](https://img.shields.io/badge/no__std-yes-success.svg)
-![MSRV](https://img.shields.io/badge/rustc-1.88+-blue.svg)
+![MSRV](https://img.shields.io/badge/rustc-1.95+-blue.svg)
 
 A pure, safe, `no_std`-capable Rust re-implementation of **SQLite**, as a single
 crate, aiming for **byte-for-byte compatibility with the SQLite 3 database file
@@ -79,7 +79,10 @@ the same file format and SQL dialect to places where a **safe, dependency-free,
 - ✅ **Portable.** `#![no_std]` + `alloc`. Optional `std` feature for real files.
 - ✅ **Single crate.** Storage, B-tree, SQL parser, and VM all live in
   `graphitesql`.
-- ✅ **No dependencies.** Only `core` and `alloc`.
+- ✅ **No third-party dependencies.** `no_std` needs only `core` and `alloc`;
+  the `std` build adds the in-house [`oscall`](https://crates.io/crates/oscall)
+  crate for OS file locks (SQLite's byte-range lock protocol, so graphitesql
+  and sqlite3 processes can share a database).
 
 ## Non-goals (at least initially)
 
@@ -134,11 +137,20 @@ It accepts `;`-terminated SQL (multi-line) and dot-commands: `.tables`,
 `.schema [table]`, `.headers on|off`, `.help`, `.quit`. Results print in
 SQLite's default `|`-separated list mode.
 
+Prebuilt binaries are attached to every
+[GitHub release](https://github.com/KarpelesLab/graphitesql/releases). The Linux
+CLI (x86_64, aarch64, i686, armv7) is a fully static, libc-free executable built
+with [fullrust](https://github.com/KarpelesLab/fullrust): it has no dynamic
+section and no interpreter, so it runs on any Linux kernel of that
+architecture, glibc or musl or neither. The x86_64 and aarch64 Linux archives,
+like the macOS and Windows ones, also carry the `libsqlite3`-compatible C
+library (`lib/`, built for glibc) and `include/sqlite3.h`.
+
 ## Feature flags
 
 | feature | default | effect |
 |---------|---------|--------|
-| `std`     | on  | std-file `Vfs`, `std::error::Error` impl |
+| `std`     | on  | std-file `Vfs` (with SQLite's cross-process byte-range locks, via `oscall`), `std::error::Error` impl |
 | `fts5`    | on  | built-in FTS5 full-text search (`MATCH`, `bm25()`/`rank`, `highlight()`) |
 | `unicode` | off | `upper()`/`lower()` fold the full Unicode range (`café` → `CAFÉ`); the default folds ASCII only, exactly like stock `sqlite3` |
 

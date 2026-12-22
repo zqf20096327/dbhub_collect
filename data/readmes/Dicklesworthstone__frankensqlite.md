@@ -76,6 +76,12 @@ signature fails closed rather than silently downgrading authenticity.
 | Cross-process MVCC | No | Partial (shared-memory coordination, bounded by the measured harness scale) |
 | Embedded, zero-config | Yes | Yes |
 
+### Companion skill
+
+The [frankensqlite-mega-skill skill](https://jeffreys-skills.md/skills/frankensqlite-mega-skill?utm_source=github&utm_campaign=frankensqlite) on Jeffrey's Skills.md teaches Claude Code, Codex and other coding
+agents to embed FrankenSQLite in a Rust project, add SQL features and fix engine bugs.
+It needs a paid subscription; FrankenSQLite works without it.
+
 ---
 
 ## Design Philosophy
@@ -94,8 +100,4 @@ Page-level versioning sits at the right point in the complexity/concurrency trad
 
 ### 3. Safe Rust Engine Core
 
-Most of the workspace inherits `unsafe_code = "forbid"` from the root Cargo workspace lints, so the engine, pager, parser, VDBE, and surrounding Rust crates stay in safe Rust. Two crates override this locally: `fsqlite-vfs` (mmap and shared-memory regions require raw pointers) and the optional `fsqlite-c-api` (FFI boundary for a SQLite-compatible C ABI). If you use FrankenSQLite through the Rust crates or the CLI, you never need the C ABI shim at all. The design goal is to keep unsafe surface minimal and the engine itself in safe Rust.
-
-### 4. File Format Compatibility Is Non-Negotiable
-
-Compatibility with existing SQLite databases is a core goal of the current runtime. FrankenSQLite is built around standard `.db` plus rollback-journal/WAL files, and a major part of the harness exists to drive byte- and behavior-level parity against C SQLite. The runtime admits databases whose header declares encoding 1 (U
+Most of the workspace inherits `unsafe_code = "forbid"` from the root Cargo workspace lints, so the engine, pager, parser, VDBE, and surrounding Rust crates stay in safe Rust. Two crates override this locally: `fsqlite-vfs` (mmap and shared-memory regions require raw pointers) and the optional `fsqlite-c-api` (FFI boundary for a SQLite-compatible C ABI). If you use FrankenSQLite through the Rust crates or the CLI, you never need the C ABI shim at all. The design goal is to keep unsafe surface minimal and the engine itself in safe Rus

@@ -1,10 +1,10 @@
 <div align="center">
 
-![Slipdex v0.4](./assets/hero-banner.webp)
+![Slipdex, a card box for coding agents](./assets/hero-banner.webp)
 
 # Slipdex
 
-**Structured multi-vault memory, `< 5 ms` Memory Packs, ambient session radar, and revision lineage across every AI coding tool you run, stored 100% locally.**
+**A notebook that your AI coding tools share. Save how your project runs its tests once, and both Claude Code and Codex can look it up.**
 
 [![Node.js >= 22.13](https://img.shields.io/badge/node-%3E%3D22.13-2ea043?style=flat-square)](https://nodejs.org/)
 [![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0-1f6feb?style=flat-square)](#60-second-quickstart)
@@ -19,30 +19,22 @@
 
 ---
 
-Flat Markdown memory files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) grow noisy fast: old project rules burn context window on unrelated tasks, coding agents occasionally overwrite rules you already verified, and switching between **Antigravity**, **Codex**, **Claude Code**, **Grok Build (formerly Cursor)**, and **OpenCode** means repeating the same bug fixes across separate silos.
+Rule files such as `CLAUDE.md` and `AGENTS.md` keep growing, and what you taught one agent stays unknown to the next one.
 
-**Slipdex** stores durable knowledge as revisioned **slips** isolated into separate local SQLite WAL + FTS5 vaults (`engineering`, `project:<slug>`, gated `on-demand` vaults, an 11-field `Identity Card`, and an asymmetric write-only `sealed-journal`). Open vaults automatically compile into lightweight `packs/<domain>.md` files with cross-domain `See Also` pointers so agents load relevant knowledge in `< 5 ms` via native `read_file` just like local Skills, while the visual Studio stays at `0 MB` background RAM until you click its desktop icon.
+Slipdex keeps each preference, fix and decision as its own card, in SQLite files on your computer. Agents search the cards, or read one short Markdown page per topic. Once you confirm or pin a card, they can only suggest changes to it. You read and correct everything in Studio, a page that runs on your own machine.
 
-No cloud accounts. No vector-DB daemons. Zero npm runtime packages.
+There is no account, no cloud service and no npm package besides Slipdex itself. What an agent looks up becomes part of its conversation, so its model provider sees that part, as with any other file the agent reads.
 
 <p align="center">
-  <img src="./assets/studio-constellation.webp" alt="Slipdex Studio dark mode showing the calm Constellation lineage map with hover spotlight and live Context-Pack token budget simulator" width="100%" />
+  <img src="./assets/studio-cards.webp" alt="Slipdex Studio: a list of memory cards, newest first, next to one open card that says whether it is still true, where it came from and whether agents use it" width="100%" />
   <br />
-  <sub>Local Visual Studio (<code>127.0.0.1</code>): calm Constellation lineage map with 1-hop hover spotlight and live <code>Context-Pack</code> token budget simulator (<a href="https://phosphorhouse.github.io/slipdex/demo/">try interactive demo in browser</a>).</sub>
+  <sub>Studio runs on <code>127.0.0.1</code>. Each card says whether it is still true, where it came from and whether agents use it (<a href="https://phosphorhouse.github.io/slipdex/demo/">try the demo in the browser</a>).</sub>
 </p>
 
 <p align="center">
-  <img src="./assets/studio-vaults.webp" alt="Slipdex Studio Vaults and Leases workbench showing per-vault isolation, temporary session leases, and encrypted write-only sealed journal" width="100%" />
+  <img src="./assets/studio-review.webp" alt="Slipdex Studio Review: suggestions from agents, details about the owner and cards that contradict each other, each with buttons to decide" width="100%" />
   <br />
-  <sub>Multi-vault access policies, temporary out-of-band session leases with live TTL countdowns, and the write-while-locked <code>sealed-journal</code>.</sub>
-</p>
-
-<p align="center">
-  <a href="./assets/slipdex-launch.mp4">
-    <img src="./assets/slipdex-preview.gif" alt="Slipdex walkthrough showing Studio constellation, revision history slider, and CLI capture" width="100%" />
-  </a>
-  <br />
-  <sub>Walkthrough: multi-vault Studio, revision history slider, and CLI capture (<a href="./assets/slipdex-launch.mp4">60fps MP4 with audio</a>).</sub>
+  <sub>Review collects what needs your decision: suggestions from agents, cards that contradict each other and cards whose time limit has passed.</sub>
 </p>
 
 ---
@@ -54,9 +46,9 @@ No cloud accounts. No vector-DB daemons. Zero npm runtime packages.
 - **Write-Time Conflict Detection & Tentative/TTL Hygiene (`BRAIN-009`):** `prefer`, `decision`, `gotcha`, and `remember` run local FTS5 BM25 + domain/tag/directive overlap checks against active slips (prioritizing `pinned` rules) and surface structured `potentialConflicts` with suggested `supersede` / `edit` commands so new decisions never silently coexist with stale pinned rules. Exploratory plans can carry `--tentative` and `--ttl <duration>` (e.g. `14d`), and `slipdex audit` (`BRAIN-009`) highlights expired slips and older overlapping decisions overshadowed by newer locked ones.
 - **One-Command Multi-Agent Onboarding (`slipdex init`):** Auto-detects installed harnesses, installs compact global rules + `SKILL.md` + lifecycle hooks, merges MCP configs non-destructively (or pass `--no-mcp` for zero-overhead CLI + Hooks + Packs mode), creates your Desktop Studio shortcut, and reconciles any legacy `brain.db` store with `0` data loss.
 - **Historical Session Harvester (`slipdex harvest`):** Scans local transcripts across Antigravity, Codex, Claude Code, and OpenCode to extract recurring preferences, root-cause fixes, and architectural decisions with `BRAIN-001` secret scrubbing and 100% provenance idempotency (plus `--agent-pack` / `--apply-pack`).
-- **Anti-Self-Lobotomy Revision Lineage:** Append-only `memory_revisions` and `origins` tables guarded by SQLite `BEFORE UPDATE` / `BEFORE DELETE` triggers. Agent edits targeting `human_verified = 1` or `legacy_locked = 1` slips open reviewable diff proposals in `memory_proposals` instead of mutating head directly.
+- **Anti-Self-Lobotomy Revision Lineage:** Append-only `memory_revisions` and `origins` tables guarded by SQLite `BEFORE UPDATE` / `BEFORE DELETE` triggers. Agent edits targeting `human_verified = 1`, `legacy_locked = 1` or pinned slips open reviewable diff proposals in `memory_proposals` instead of mutating head directly.
 - **Consent-First Identity Card & X25519 Sealed Journal:** 11-field profile card (`name`, `role`, `routine`, `focus`, `email`, `age`, `timezone`, `location`, `handles`, `languages`, `hardware`) encrypted at rest (`scrypt` + `ChaCha20-Poly1305`) where newly heard routines/roles queue as pending candidates until human approval, paired with a `write-only` `sealed-journal` (`X25519` + `HKDF-SHA256` + `ChaCha20-Poly1305`).
-- **Obsidian-Inspired Liquid-Glass Studio (`EN` / `TR`, Collapsible Sidebar, `0 MB` Idle RAM):** Organic force-directed Lineage Map with live drag physics, configurable Liquid Glass / Minimal / Rings orb styles, 1-hop neighborhood glow, collapsible icon rail, full English & Turkish interface, dedicated **Settings** (`Temizle` / `Tümden Temizle` with automatic safety backup), **1-Click Migration** from Claude/Codex/Grok Build (Cursor)/OpenCode/Obsidian/Sessions, and **Doctor Auto-Fix + Copyable Agent Fix Prompt**. Native OS shortcut (`Slipdex Studio.lnk` + `.ico` on Windows without console flash, `.desktop` on Linux, `.app` on macOS) reuses a running instance in `< 150 ms` and shuts down cleanly after `--idle-timeout` (default `30m`).
+- **Studio for the owner (English and Turkish, light and dark, 375 px phones to wide screens):** **Cards** lists everything your agents remember, newest first, with search and filters across all vaults. You can correct, replace, pin, archive or confirm a card and bring back any earlier version. **Review** collects agent suggestions, contradictions and expired cards. **What agents see** shows the exact start-up summary and the answer to a question. The link map, personal details, vaults and access, sessions, import and export, and settings are under **More**. The desktop shortcut (`.lnk` on Windows, `.desktop` on Linux, `.app` on macOS) reuses a running Studio, which stops by itself after `--idle-timeout` (default `30m`).
 
 ---
 
@@ -114,8 +106,8 @@ Each [GitHub Release](https://github.com/phosphorhouse/slipdex/releases) include
 
 | Asset | What it is |
 | :--- | :--- |
-| `slipdex-v0.4.4-windows-x64.zip` | Portable folder: `Slipdex.exe` (about 3.5 MB) plus the Slipdex package files. Unzip anywhere and run `Slipdex.exe`. |
-| `slipdex-v0.4.4-source.zip` | Source snapshot of the release. |
+| `slipdex-v<version>-windows-x64.zip` | Portable folder: `Slipdex.exe` (about 3.5 MB) plus the Slipdex package files. Unzip anywhere and run `Slipdex.exe`. |
+| `slipdex-v<version>-source.zip` | Source snapshot of the release. |
 | `SHA256SUMS.txt` | SHA-256 checksums for the assets. Check one with `Get-FileHash -Algorithm SHA256 <file>` in PowerShell. |
 
 The shell still needs **Node.js `>= 22.13.0`**, because it runs the same zero-dependency Slipdex server. It opens Studio in its own window with a signed-in session, adds a tray icon (`Open Slipdex Studio`, `Open in Browser`, `Quit`), and stops its local server when you close the window or choose Quit. A Windows Job Object also stops the server if the app crashes. If Node.js or Slipdex is missing, the window shows the setup steps and a Retry button.
@@ -186,7 +178,7 @@ Default data root (override with `SLIPDEX_HOME` or `--data-dir`):
 | Vault / Scope | Store Kind | Access Mode | Default Agent Behavior |
 | :--- | :--- | :--- | :--- |
 | `engineering` | `text` | `read-write` (`open`) | Compiled into `packs/<domain>.md` and included in default `radar`, `taxonomy`, `recall`, and `context-pack`. |
-| `project:<slug>` | `text` | `read-write` (`open`) | Compiled into `packs/project--<slug>.md`; included when `--project <slug>` or repo `cwd` matches. |
+| `project:<slug>` | `text` | `read-write` (`open`) | Compiled into `packs/project--<slug>.md`; included when `--project <slug>` or repo `cwd` matches. A project vault that is not open needs `--vault project:<slug>` as well as a lease if it is gated. Lists, audits, proposals and the start-up summary of an agent leave out other projects; `--vault project:<slug>` opens one by name. |
 | `<named-vault>` (e.g. `ops`, `trading`, `hobby`) | `text` | `on-demand` (`gated` / `encrypted`) | **Never** compiled to `packs/`; excluded from defaults until explicit `--vault` + active human lease. |
 | `personal-profile` | `profile` | `on-demand` | Raw DB blocked; agents receive only consented `Shared identity` JSON when `card_enabled = 1`. |
 | `sealed-journal` | `sealed` | `write-only` (`encrypted`) | Public-key append only; zero agent read surface, never exported to `packs/`, zero counts exposed. |
@@ -206,10 +198,10 @@ Default data root (override with `SLIPDEX_HOME` or `--data-dir`):
 | `slipdex harvest` | Extract slips from past agent sessions (`--since`, `--dry-run`, `--agent-pack`, `--apply-pack`). |
 | `slipdex desktop install\|open\|status\|uninstall` | Manage the zero-console OS shortcut and singleton Studio lifecycle (`--idle-timeout`). |
 | `slipdex remember\|gotcha\|decision\|prefer` | Capture a slip with automatic conflict detection (`potentialConflicts`), cross-domain linking, `--tentative`/`--ttl`, and `BRAIN-001` secret blocking (`--stdin`, `--input-json`). |
-| `slipdex edit <id> --if-rev <N>` | CAS revision edit; creates a pending proposal when an agent targets a locked slip. |
+| `slipdex edit <id> --if-rev <N>` | CAS revision edit; creates a pending proposal when an agent targets a checked or pinned slip. |
 | `slipdex undo <id> --to-rev <R> --if-rev <N>` | Restore revision `R` as a new head revision `N + 1` without deleting history. |
-| `slipdex supersede <oldId> ...` | Mark old slip `superseded`, insert replacement, and record a `supersedes` edge. |
-| `slipdex recall <query>` | Ranked FTS5 + RRF search (`--no-touch` disables `hit_count` updates). |
+| `slipdex supersede <oldId> ...` | Mark old slip `superseded`, insert replacement, and record a `supersedes` edge. Fields that you do not name are kept. |
+| `slipdex recall <query>` | Ranked FTS5 + RRF search in English and Turkish. Hits marked `"match": "partial"` share only some words with the question. `--no-touch` disables `hit_count` updates. |
 | `slipdex context-pack <query>` | Balanced sub-budget pack (`sharedProfile`, `preferences`, `gotchas`, `decisionsAndPatterns`). |
 | `slipdex proposals list\|approve\|reject` | Inspect and decide pending agent proposals with stale `base_rev` and review fingerprint protection. |
 | `slipdex profile show\|enable\|disable\|set\|share\|set-passphrase\|decide` | Manage the 11-field Personal Identity Card (`name`, `role`, `routine`, `focus`, ...), encryption, and pending candidates. |
@@ -217,10 +209,10 @@ Default data root (override with `SLIPDEX_HOME` or `--data-dir`):
 | `slipdex request-access <vault>` / `slipdex lease list\|grant\|revoke` / `slipdex lock --all` | Request out-of-band OS approval, manage scoped temporary vault leases, or trigger immediate panic lock. |
 | `slipdex session start --off-the-record` | Enable zero-write off-the-record session latch. |
 | `slipdex sessions list\|show\|distill\|harvest` / `slipdex fork` | Browse local harness sessions, distill/harvest turns, or compile Turn `#N` Fork Capsules. |
-| `slipdex import` / `slipdex export` | Run 2-way sync across all 8 ecosystem adapters (`--dry-run` supported). |
+| `slipdex import` / `slipdex export` | Run 2-way sync across all 8 ecosystem adapters (`--dry-run` supported). Without `--vault` an import puts each entry back into the vault that the file names. An import is saved completely or not at all. An agent can only import entries that are marked as open, into an open vault that already exists; the owner imports everything else in Studio or an interactive terminal. A private vault is only exported as `native-jsonl`. |
 | `slipdex ui` (alias `studio`) | Start or reuse hardened `127.0.0.1` Visual Studio (`--singleton`, `--idle-timeout`, `--demo`). |
-| `slipdex export-static <dir>` | Emit a static, CSP-clean studio bundle (`index.html`, `styles.css`, `app.js`, `demo-data.js`). |
-| `slipdex audit [--fix\|--prompt]` / `slipdex audit-stale` / `slipdex doctor` | Run `BRAIN-001..009` hygiene checks (including tentative/expired decision overlaps), deterministic safe auto-fixes (`--fix`), copyable agent fix prompt (`--prompt`), pack-aware stale checks, and SQLite health checks. |
+| `slipdex export-static <dir>` | Emit a static, CSP-clean studio bundle (`index.html`, `styles.css`, `app.js`, `i18n.js`, `client/`, `demo-data.js`) that also opens from a folder. |
+| `slipdex audit [file\|folder] [--fix\|--prompt]` / `slipdex audit-stale` / `slipdex doctor` | Run `BRAIN-001..009` hygiene checks (including tentative/expired decision overlaps), deterministic safe auto-fixes (`--fix`), copyable agent fix prompt (`--prompt`), pack-aware stale checks, and SQLite health checks. |
 | `slipdex interop discover` / `slipdex clean --scope cache\|stale\|vault\|all` | Auto-detect local Claude/Codex/Grok Build (Cursor)/OpenCode/Obsidian memory sources for 1-click migration, or run safe cache cleanup / confirmed backup-first reset. |
 | `slipdex migrate-v1 [legacy-brain.db]` | Snapshot via `VACUUM INTO` and migrate or merge (`--merge`) legacy v1.1 stores losslessly (`brain` shim included). |
 | `slipdex setup --client <name>` / `slipdex --mcp` | Merge MCP config with `.bak` backup or launch the 6-tool JSON-RPC 2.0 stdio server. |
@@ -229,7 +221,7 @@ Default data root (override with `SLIPDEX_HOME` or `--data-dir`):
 
 ## Security Model (Honest Boundaries)
 
-Slipdex `v0.4.4` ships **Mode A (Single-User Multi-DB + Sealed Crypto)**:
+Slipdex `v0.5.0` ships **Mode A (Single-User Multi-DB + Sealed Crypto)**:
 
 - **Strict Vault & Canary Isolation:** Separate SQLite files, pre-query vault allowlists, redacted `BRAIN-001` SHA-256 secret fingerprints, and strict `sealed-journal` / `on-demand` / `share = 0` omission across CLI, `packs/`, radar, taxonomy, hooks, MCP, exports, stats, audits, and graphs.
 - **Encryption at Rest for Private Stores:** Unshared profile fields (`role`, `routine`, `email`, etc.) and `sealed-journal` payloads are encrypted at rest (`scrypt` + `X25519` + `ChaCha20-Poly1305`) and remain unreadable on disk while locked.
@@ -254,7 +246,7 @@ Requires Rust (MSVC toolchain) and Visual Studio Build Tools with the C++ worklo
 .\src-rust\build-windows.ps1
 
 # Also write the release assets and SHA256SUMS.txt
-.\src-rust\build-windows.ps1 -OutDir .\dist-release\v0.4.4
+.\src-rust\build-windows.ps1 -OutDir .\dist-release\v0.5.0
 ```
 
 ## License
@@ -268,7 +260,7 @@ MIT. See [LICENSE](./LICENSE).
 
 ### Slipdex Nedir?
 
-Slipdex (`v0.4.4`), kodlama ajanları için yerel çalışan, çok kasalı (multi-vault) bir bellek, `< 5 ms` `read_file` bellek paketleri, çoklu bağlantı radarı, yazma anı çakışma algılama, sıkıştırma sonrası radar tazeleme, oturum hasadı ve sürüm izleme aracıdır. Harici npm bağımlılığı içermez; Node.js `>= 22.13` (`node:sqlite`) veya Bun `>= 1.1` (`bun:sqlite`) ile doğrudan çalışır.
+Slipdex (`v0.5.0`), kodlama ajanları için yerel çalışan, çok kasalı (multi-vault) bir bellek, `< 5 ms` `read_file` bellek paketleri, çoklu bağlantı radarı, yazma anı çakışma algılama, sıkıştırma sonrası radar tazeleme, oturum hasadı ve sürüm izleme aracıdır. Harici npm bağımlılığı içermez; Node.js `>= 22.13` (`node:sqlite`) veya Bun `>= 1.1` (`bun:sqlite`) ile doğrudan çalışır.
 
 Tek bir Markdown dosyasına tüm notları doldurmak zamanla bağlam kirliliğine, yanlışlıkla silinen kurallara ve kişisel bilgilerin kodlama istemlerine sızmasına yol açar. Slipdex her kapsamı ayrı `STRICT` SQLite WAL + FTS5 veritabanlarına bölerek ve açık kasaları otomatik olarak hızlı `.md` paketlerine derleyerek bu sorunu çözer.
 
@@ -307,14 +299,14 @@ Kodlama ajanına açık bir sohbetin içinden tek satırla kurdurmak için:
 
 Her GitHub Release sürümünde, taşınabilir ZIP içinde Tauri v2 ile yazılmış yerel bir Windows kabuğu bulunur:
 
-- `slipdex-v0.4.4-windows-x64.zip`: Taşınabilir klasör. `Slipdex.exe` (yaklaşık 3,5 MB) ve Slipdex paket dosyalarını içerir; istediğin yere açıp `Slipdex.exe` dosyasını çalıştır.
-- `slipdex-v0.4.4-source.zip`: Sürümün kaynak kodu.
+- `slipdex-v<version>-windows-x64.zip`: Taşınabilir klasör. `Slipdex.exe` (yaklaşık 3,5 MB) ve Slipdex paket dosyalarını içerir; istediğin yere açıp `Slipdex.exe` dosyasını çalıştır.
+- `slipdex-v<version>-source.zip`: Sürümün kaynak kodu.
 - `SHA256SUMS.txt`: Dosyaların SHA-256 özetleri. PowerShell içinde `Get-FileHash -Algorithm SHA256 <dosya>` ile doğrulayabilirsin.
 
-Uygulama yine **Node.js `>= 22.13.0`** ister. Studio kendi penceresinde oturum açılmış olarak başlar; sistem tepsisinde `Open Slipdex Studio`, `Open in Browser` ve `Quit` seçenekleri bulunur. Pencereyi kapattığında veya Quit seçtiğinde yerel sunucu da kapanır. Node.js veya Slipdex eksikse pencere kurulum adımlarını ve Retry düğmesini gösterir. Uygulama her açılışta boş bir `127.0.0.1` portunda kendine ait bir Studio sunucusu başlatır ve `studio-runtime.json` dosyasına hiç dokunmaz; CLI veya masaüstü kısayoluyla açtığın Studio çalışmaya devam eder. Port her açılışta değiştiği için yalnızca pencereye kayıtlı görünüm ayarları (tema, dar kenar çubuğu, azaltılmış hareket) varsayılandan başlar; dil ve grafik ayarları sunucuda saklanır. Derleme betiği yerel yolları ikili dosyadan çıkarır ve bir yol veya kullanıcı adı kalırsa yalnızca kategori ve sayı yazarak 1 koduyla durur. Kaynaktan derlemek için: `.\src-rust\build-windows.ps1` (sürüm dosyaları için `-OutDir .\dist-release\v0.4.4`).
+Uygulama yine **Node.js `>= 22.13.0`** ister. Studio kendi penceresinde oturum açılmış olarak başlar; sistem tepsisinde `Open Slipdex Studio`, `Open in Browser` ve `Quit` seçenekleri bulunur. Pencereyi kapattığında veya Quit seçtiğinde yerel sunucu da kapanır. Node.js veya Slipdex eksikse pencere kurulum adımlarını ve Retry düğmesini gösterir. Uygulama her açılışta boş bir `127.0.0.1` portunda kendine ait bir Studio sunucusu başlatır ve `studio-runtime.json` dosyasına hiç dokunmaz; CLI veya masaüstü kısayoluyla açtığın Studio çalışmaya devam eder. Port her açılışta değiştiği için yalnızca pencereye kayıtlı görünüm ayarları (tema, dar kenar çubuğu, azaltılmış hareket) varsayılandan başlar; dil ve grafik ayarları sunucuda saklanır. Derleme betiği yerel yolları ikili dosyadan çıkarır ve bir yol veya kullanıcı adı kalırsa yalnızca kategori ve sayı yazarak 1 koduyla durur. Kaynaktan derlemek için: `.\src-rust\build-windows.ps1` (sürüm dosyaları için `-OutDir .\dist-release\v0.5.0`).
 
 ### Güvenlik Sınırları (Mode A)
 
-`v0.4.4` sürümünde izolasyon ayrı SQLite dosyaları, yetki listeleri, şifreli `sealed-journal` / paylaşılmayan profil alanları (bunlar `packs/` klasörüne asla yazılmaz) ve sıkılaştırılmış `127.0.0.1` sunucu kontrolleriyle sağlanır. Aynı işletim sistemi kullanıcısı altında serbest kabuk çalıştıran bir süreç açık kasaları diskten doğrudan okuyabilir; işletim sistemi kullanıcı ayrımı (Mode B) `v1.0.0` sürümü için planlanmıştır.
+`v0.5.0` sürümünde izolasyon ayrı SQLite dosyaları, yetki listeleri, şifreli `sealed-journal` / paylaşılmayan profil alanları (bunlar `packs/` klasörüne asla yazılmaz) ve sıkılaştırılmış `127.0.0.1` sunucu kontrolleriyle sağlanır. Aynı işletim sistemi kullanıcısı altında serbest kabuk çalıştıran bir süreç açık kasaları diskten doğrudan okuyabilir; işletim sistemi kullanıcı ayrımı (Mode B) `v1.0.0` sürümü için planlanmıştır.
 
 </details>

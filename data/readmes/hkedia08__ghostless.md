@@ -41,7 +41,8 @@ The guest Scout reviews up to 1,000 recent listings. Saved Workspace Scouts chec
    - **`GHOST`** (older than 45 days or updated at least 21 days after publication)
    - **`UNKNOWN`** (no usable ATS date). An update can supply an age signal, but first indexing is not a publication date. Undated roles do not contribute to fresh counts or the median. These heuristics cannot confirm hiring or prove a repost.
    - The Ghost Index grades listing dates, not employers. Its score is `90 − 0.7 × older/flagged % + 0.9 × min(recent %, 30) − 0.35 × max(median days − 14, 0)`. Recent means up to seven days and not flagged. A+ requires 92 points and at most 5% flagged, A requires 82 and at most 15%, then B/C/D require 68/52/35. Lower scores receive F; no dated jobs yields N/A.
-   - `/ghost-index` starts at **10+ roles**. Change the minimum to see smaller feeds. The spotlights compare employers with at least 10 roles in the filtered results. Company names open their listing pages; **Fresh roles** appears only for feeds with recent openings. Use **Copy Shareable Ghost Report** to share the comparison.
+   - `/ghost-index` starts at **10+ roles**. Change the minimum to see smaller feeds. The spotlights compare employers with at least 10 roles in the filtered results. Company names open their listing pages. **Fresh roles** filters to the three-day tier; **Roles ≤7d** can include Active listings. Use **Copy Shareable Ghost Report** to share the comparison.
+   - Company pages distinguish publication dates, updates and Workday ages as reported when each listing was seen. A failed or partial check is not a new posting. **Free email alerts** require confirmation and use verified publication times within 72 hours, not the whole-day Fresh count.
    - **Report** (`/report`) compares all active public feeds from the latest published crawl snapshot. Flagged listings fall into two non-overlapping groups: **open >45 days** (even if updated) and **refreshed at ≤45 days** (update at least 21 days after publication). Both percentages use all indexed listings in the group, including undated roles. An edit or an evergreen posting is not evidence of a fake job. The study and downloads work without JavaScript; copying a summary is optional.
 3. **100% Client-Side Resume Matcher** — Select **Match Resume** in Openings, then drop `.pdf`, `.md`, or `.txt` (or paste text) to rank loaded jobs by keyword similarity and skill overlap. The readiness summary covers fresh roles on the current page. The résumé stays local; only subscribing to a skill alert sends the displayed skills and your address.
 4. **One-Click Referrer Finder & Custom RSS Alerts** — Non-example cards link to the employer's ATS listing; **More actions** includes a targeted LinkedIn people search for engineers/recruiters at that company & city, plus applied/hidden status. Confirm availability and compensation on the employer's page. Copy the filtered RSS feed from **Tools**, or subscribe via `/api/feed.xml?q=...&loc=india&freshness=no_ghost`.
@@ -84,8 +85,23 @@ Ghostless serves `/pricing`, `/privacy` and `/terms` without sign-in. Billing (S
 
 1. **Openings** starts with **1 per company** for variety. Use the quick filters below search to toggle grouping, location or freshness. Typing a query shows all matching roles by default; selecting a company always removes grouping. Open **Filters** for company, location, listing dates and sort. Try `engineer Hyderabad`: results update as you type, and **Search** runs the query immediately. Every whitespace-separated word must match somewhere across title, location, company, domain or department; words do not have to appear together in one field. Bangalore and Bengaluru are treated as the same city. `%` and `_` are literal search characters, not wildcards. No login or resume is needed.
 2. Inspect **Date evidence**. Recent means a 0–3 day age signal (calendar-day buckets, not an exact 72-hour guarantee). Older or update flags are reasons to investigate, not proof of stale hiring. Unknown ATS publication dates are not advertised as fresh. **Last seen in employer feed** is the UTC time Ghostless successfully observed that particular listing, not its publication date or a guarantee of hiring. Failed checks retain previous listings and flag availability as unconfirmed; HTTP errors, malformed payloads and incomplete listings are not treated as successful empty feeds or definitive closures.
-3. Use **Direct Apply** to open the employer's listing in a new tab; Ghostless does not submit an application. Only job-level ATS salary text is shown as **Posted salary**; unsupported company-wide compensation bands are omitted. No personal fit score is shown without a resume; optional resume scores describe keyword similarity only.
+3. Use **Direct Apply** to open the employer's listing in a new tab; Ghostless does not submit an application. **Review link** marks saved or earlier observations that may have moved. If the original link fails, shows a different job or lands on a directory, search the employer’s careers site by title and location and check the job ID. A Workday posting reference is part of the URL and may differ from the employer’s search ID. Only job-level ATS salary text is shown as **Posted salary**; unsupported company-wide compensation bands are omitted. No personal fit score is shown without a resume; optional resume scores describe keyword similarity only.
 4. Select **Save this search** to reopen the same criteria after a reload and fetch current matches. If there are no matches in an available index, shorten the query, keep the query and clear filters, or clear the query and retain filters. If the live index itself is empty, the UI instead shows **Indexing company listings** or **Live listings unavailable**, with **Check again** to refetch without losing your criteria or saved data. No examples substitute for unavailable listings. Empty index results do not mean there are no jobs in that city.
+
+Regional **Search & filter** links show all eligible roles, not one per company.
+Use **Tracker** in the public header to return to your saved roles on this browser,
+including from Internships. Select **Saved** again to remove a role from Saved.
+Sign-in links appear only when accounts are configured. Without a public snapshot,
+regional and Ghost Index links open the corresponding filtered Openings instead.
+When Openings returns a newer observation of the same tracked listing, Tracker
+refreshes that browser’s saved copy without sending a list of saved roles or
+changing notes, status or order. It does not poll employers for link availability.
+Refreshing a live Openings page restores its last applied filters from that browser
+history entry when the query uses recognized keywords or words from the public
+result. It fetches current results from page one. This does not change the link
+or create a saved search. Editing the query or company closes an open search
+alert; reopen **Alerts** to review the new criteria. Explicit skill alerts remain
+scoped to the selected skills.
 
 Openings load independently of index counts and company-filter options, so slow auxiliary
 requests do not delay the first results. At 1024px and wider, select a role or use
@@ -217,6 +233,30 @@ daily network/browser buckets, not people. The daily key rotates in UTC, hashes
 expire after today and yesterday, and fixed-vocabulary query categories after 30
 days. Reports never store free-text searches or raw network addresses. Event ratios
 are aggregate counts, not user journeys. Cached reads and bots affect coverage.
+
+For HTTP failures, search the application logs for `http_errors`. Each process
+emits one warning per nonempty status (404, 405 or any 5xx) every 20 seconds
+and on graceful shutdown, even without a history database. Sum **count**, not
+log lines, across replicas. For example, `http_errors status=404 count=3 families={"company_detail":1,"unmatched":2}`
+separates a matched company route from requests without a route. Other fixed
+families include `static`, `unmatched_api`, `receipt`, `auth_disabled`,
+`admin_disabled` and `feature_disabled`. These counters contain no request
+values or visitor classifications. They cannot explain past traffic, responses
+served upstream, or visits to external job sites. An abrupt stop loses the pending batch.
+
+`direct_apply_clicks` counts employer listing link activations, **not** completed
+applications or confirmed visits. Openings, company pages, regional job hubs,
+internships and receipts use the same counter. Regional hubs use the existing
+`unknown` surface. Middle-clicks now count alongside primary clicks and Enter;
+earlier totals omit them. Context-menu opens, disabled JavaScript, blocked or
+failed requests and bot filtering can leave navigations uncounted.
+
+`alert_requested` counts successful sends of guest confirmation emails, not
+every form submission or `202` response. `alert_confirmed` counts the first
+successful confirmation POST, never a link preview. These events can fall on
+different UTC days and neither measures currently active subscriptions. Compare
+like windows: the older `applies` and `alert_subscribes` counters can cover
+different dates from the daily reports.
 
 ## Chrome and Edge extension
 

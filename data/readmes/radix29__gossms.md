@@ -74,7 +74,9 @@ properties ([UI rules](docs/ui-rules.md)).
 Browse servers, databases and their objects as a tree. **Tools > Options >
 Tree style** switches between **[+]** boxes and classic **lines**, per theme.
 The Details pane lists the selected node's children and properties; Enter
-opens the selected item. Fabric Warehouse databases show **Query Insights** in
+opens the selected item; the Classic theme puts each object's tree icon before
+its name, as SSMS 2012 does. **Databases** lists each database's state, recovery
+model and allocated sizes. Fabric Warehouse databases show **Query Insights** in
 place of **Query Store**. Tables, views, procedures and functions have a
 read-only **Used by** folder listing referencing objects.
 Table and Schema Details show full-width Properties above folder tabs ([layout](docs/ui-rules.md)).
@@ -82,7 +84,11 @@ Principal General and Login Status tabs use property readouts; list tabs retain 
 View, procedure and function Details show full-width SQL above lower results
 tabs: **Columns** or Fabric external-function **Parameters**, then **Used by**.
 Fabric external-function headings include **RETURNING** and the return type.
-**Ctrl+PgUp/PgDn** switches tabs. Other procedures and functions initially
+**Ctrl+PgUp/PgDn** switches tabs. **Management > Policy Management** covers
+policies, conditions, facets, categories, history, and SSMS's policy files;
+Evaluate covers the database, login, server and naming facets and changes
+nothing ([details](docs/policy-management.md)).
+Other procedures and functions initially
 show only SQL and add **Used by** when dependencies are found.
 
 ## Supported SQL Server versions

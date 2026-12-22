@@ -97,22 +97,29 @@ $ xf search "meeting tomorrow" --types dm --context
 # Export results as JSON
 $ xf search "rust async" --format json --limit 50
 ```
+
+### Companion skill
+
+The [xf skill](https://jeffreys-skills.md/skills/xf?utm_source=github&utm_campaign=xf) on Jeffrey's Skills.md teaches Claude Code, Codex and other coding
+agents to search an X archive with xf: tweets, DMs, likes and Grok chats.
+It needs a paid subscription; xf works without it.
+
 ---
 ## Prepared Blurb for AGENTS.md Files:
 ```
 ## xf — X Archive Search
 
-Ultra-fast local search for X (Twitter) data archives. Parses `window.YTD.*` JavaScript format from X data exports. Hybrid search combining keyword (BM25) + vector similarity (hash by default; ML when indexed with `--semantic`) via RRF fusion.
+Ultra-fast local
+
+[...截断...]
+
+ search for X (Twitter) data archives. Parses `window.YTD.*` JavaScript format from X data exports. Hybrid search combining keyword (BM25) + vector similarity (hash by default; ML when indexed with `--semantic`) via RRF fusion.
 
 ### Core Workflow
 
 ```bash
 # 1. Index archive (one-time, ~5-30 seconds)
-x
-
-[...截断...]
-
-f index ~/x-archive
+xf index ~/x-archive
 xf index ~/x-archive --force          # Rebuild from scratch
 xf index ~/x-archive --only tweet,dm  # Index specific types
 xf index ~/x-archive --skip grok      # Skip specific types
@@ -192,12 +199,4 @@ Your social media history is deeply personal. `xf` processes everything locally:
 
 - **No network calls during search**: Zero telemetry, no analytics, no "phone home" (optional model download only if you enable `--semantic`)
 - **No cloud dependencies**: Works completely offline after installation
-- **No API keys**: Unlike tools that query X's API, `xf` works entirely from your downloaded archive
-- **Your data stays yours**: The SQLite database and search index live on your machine
-
-### Zero-Configuration Similarity
-
-Getting started should take seconds, not hours:
-
-- **Sensible defaults**: Hybrid search, 20 results, colorized output—just works
-- **Auto-detection**:
+- **No API keys**: Unlike tools that query X's API, `xf` works entirely 

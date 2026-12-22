@@ -27,6 +27,8 @@ A fast, native, cross-platform database client written in Rust with [GPUI](https
 <img src="https://img.shields.io/badge/ScyllaDB-6CD5E7?logo=scylladb&logoColor=black" alt="ScyllaDB" />
 <img src="https://img.shields.io/badge/Elasticsearch-00A7A0?logo=elasticsearch&logoColor=white" alt="Elasticsearch" />
 <img src="https://img.shields.io/badge/OpenSearch-2F81D8?logo=opensearch&logoColor=white" alt="OpenSearch" />
+<img src="https://img.shields.io/badge/Kafka-231F20?logo=apachekafka&logoColor=white" alt="Apache Kafka" />
+<img src="https://img.shields.io/badge/NATS-27AAE1?logo=natsdotio&logoColor=white" alt="NATS" />
 <img src="https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white" alt="SQLite" />
 <img src="https://img.shields.io/badge/DuckDB-FFF000?logo=duckdb&logoColor=black" alt="DuckDB" />
 <img src="https://img.shields.io/badge/ClickHouse-FFCC01?logo=clickhouse&logoColor=black" alt="ClickHouse" />
@@ -48,6 +50,8 @@ Each database has its own driver, installed from **Driver Manager** inside the a
 - Data grid with in-place editing, staged changes, filters, cell and row detail panes, copy and export.
 - SQL and MongoDB editors with completion, query history and saved scripts.
 - Tabs, split panes with drag and drop, a command palette, table and database diagrams.
+- Dashboards of your own queries, and a server dashboard with the process list for the databases that have one.
+- Schema and data compare, data transfer, import from CSV and JSON, export to CSV, JSON, XML, Excel and Parquet, backup and restore, scheduled tasks.
 - Languages: English, Vietnamese and Simplified Chinese (简体中文, beta). Improvements to any translation are welcome: see [`CONTRIBUTING-translations.md`](CONTRIBUTING-translations.md).
 - An AI assistant (Anthropic, OpenAI, OpenAI-compatible servers, Ollama) that reads the schema and runs queries with the access you give each connection; every statement that changes data asks first.
 - `tablex-mcp`, a standalone MCP server over your saved connections, installed from Driver Manager → Tools. On macOS, run `tablex-mcp --authorize-keychain` once (or use Allow Keychain access there) so it can read saved passwords without prompting; run it once after installing, and again only if macOS asks after an update (releases are signed with a stable certificate, so an Always Allow normally survives updates). It speaks stdio, or Streamable HTTP with `--http`; see [`apps/tablex-mcp/README.md`](apps/tablex-mcp/README.md).
@@ -61,11 +65,27 @@ Each database has its own driver, installed from **Driver Manager** inside the a
 
 <table>
   <tr>
+    <td><img src=".github/screenshots/dashboards.png" alt="A dashboard of saved queries with charts and numbers" /></td>
+    <td><img src=".github/screenshots/server-dashboard.png" alt="The Server Dashboard of a PostgreSQL connection" /></td>
+  </tr>
+  <tr>
+    <td align="center">Dashboards from your own queries</td>
+    <td align="center">Server Dashboard: sessions, throughput, locks, top queries</td>
+  </tr>
+  <tr>
     <td><img src=".github/screenshots/assistant-approval.png" alt="The assistant asking before a dangerous statement" /></td>
-    <td><img src=".github/screenshots/data-files.png" alt="CSV, JSON and Parquet files opened as views" /></td>
+    <td><img src=".github/screenshots/mongodb.png" alt="A MongoDB collection in the grid" /></td>
   </tr>
   <tr>
     <td align="center">The assistant asks before any change, and says what is dangerous</td>
+    <td align="center">MongoDB documents in the same grid</td>
+  </tr>
+  <tr>
+    <td><img src=".github/screenshots/diagram.png" alt="A database diagram" /></td>
+    <td><img src=".github/screenshots/data-files.png" alt="CSV, JSON and Parquet files opened as views" /></td>
+  </tr>
+  <tr>
+    <td align="center">Database diagram</td>
     <td align="center">CSV, JSON and Parquet files as tables</td>
   </tr>
   <tr>
@@ -75,20 +95,6 @@ Each database has its own driver, installed from **Driver Manager** inside the a
   <tr>
     <td align="center">Query History across every connection</td>
     <td align="center">Drivers installed and updated from Driver Manager</td>
-  </tr>
-  <tr>
-    <td><img src=".github/screenshots/mongodb.png" alt="A MongoDB collection in the grid" /></td>
-    <td><img src=".github/screenshots/diagram.png" alt="A database diagram" /></td>
-  </tr>
-  <tr>
-    <td align="center">MongoDB documents in the same grid</td>
-    <td align="center">Database diagram</td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><img src=".github/screenshots/firebird.png" alt="The Server Dashboard of a Firebird database" width="50%" /></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center">The Server Dashboard of a Firebird database</td>
   </tr>
 </table>
 

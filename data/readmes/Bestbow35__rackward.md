@@ -19,7 +19,7 @@ Proxmox LXC; no container image is published yet.
 
 [Download the latest release](https://github.com/Bestbow35/rackward/releases/latest), or see [Install](#install).
 
-![The map: every device, the port at each end of every cable, what runs on the server and the NAS's pools, and a switch's live front panel](docs/screenshots/map.png)
+![The map with a switch open: its cables and its way to the router lit up, what runs on the server, the NAS's pools, and the switch's live front panel](docs/screenshots/map.png)
 
 ## Try it in one command
 
@@ -44,7 +44,8 @@ temporary one, deleted on exit (`-data DIR` keeps it, `-listen ADDR` changes the
 | **Widgets** | Live numbers on the cards from [169 apps](docs/widgets.md), ported from Homepage: Pi-hole's blocked queries, Sonarr's queue, Proxmox's guests, qBittorrent's speeds… Set up in the browser, and they can reuse a source you already added. Every widget only reads. An info strip on top holds a greeting, the time, search, the host's resources and the weather. |
 | **Problems at a glance** | A full disk, a failing container or Radarr's own warning shows on that app's card, with no alerts to set up, next to its disk space, last backup and waiting update. |
 | **Cards of your own** | The weather, a calendar, a clock, a note, a feed, a camera or your network at a glance. |
-| **Arrange it live** | Drag cards, groups, bookmarks and info items where you want them, with a mouse or a finger, and widen a card by its corner. Every change shows as you make it and saves by itself, with Undo; something new is added as soon as it's complete, even if you just click away. Cards can have their own colour, and a background image of your own can sit behind the whole app. |
+| **Arrange it live** | Drag cards, groups, bookmarks and info items where you want them, with a mouse or a finger, and widen a card by its corner. Every change shows as you make it and saves by itself, with Undo; something new is added as soon as it's complete, even if you just click away. Cards can have their own colour, and a built-in wallpaper or an image of your own can sit behind the whole app. |
+| **A layout per screen** | Named layouts for a wall tablet or a phone, a proposed arrangement you see before it is applied, the last 20 versions to go back to, and a file to share your layout that holds no addresses, names or keys. |
 | **Coming from Homepage** | Import your Homepage `settings.yaml`, `services.yaml`, `bookmarks.yaml` and `widgets.yaml`, see the plan first, and export back. Docker containers' `homepage.*` labels are offered as suggestions on their cards. |
 
 ![Home with a background image, frosted cards, live widgets and the info strip](docs/screenshots/home.png)
@@ -54,9 +55,9 @@ temporary one, deleted on exit (`-data DIR` keeps it, `-listen ADDR` changes the
 | | |
 |---|---|
 | **Topology** | Merges what every source sees (LLDP, LACP, MAC tables) into one device per real thing and one link per cable, each with its evidence and a confidence. Bonds, LAGs, guests on hosts, clients behind unmanaged switches. |
-| **Map** | Drag devices and they snap into line (press **Select**, or Shift-drag a box, to move or line up several at once; an access point can keep its Wi-Fi devices as a Wi-Fi group, so devices that join or roam there fall into place); point at a cable to see both ports. Server cards list what runs on them, NAS cards their pools and drives. |
+| **Map** | Drag devices and they snap into line (press **Select**, or Shift-drag a box, to move or line up several at once; an access point can keep its Wi-Fi devices as a Wi-Fi group, so devices that join or roam there fall into place); point at a cable to see both ports, or click it for its VLANs and how it was found. Step through what is down, see what would go down with a device, or follow a VLAN. Undo any move. Server cards list what runs on them, NAS cards their pools and drives. |
 | **Front panels** | Each switch and router drawn port by port, in its real colour and shape, with link, activity and PoE lights that blink (embedded NetBox device-type library plus verified layout hints). Click a port to see what's plugged into it. |
-| **Racks and floor plans** | Draw your 19″ or 10″ racks, mount hardware and patch cables through patch panels. Place access points and wall jacks on a floor plan, trace a jack to its switch port and estimate Wi-Fi coverage. |
+| **Racks and floor plans** | Draw your 19″ or 10″ racks, mount hardware on both sides and on shelves, and patch cables through patch panels. Place access points and wall jacks on a floor plan, trace a jack to its switch port and estimate Wi-Fi coverage. |
 | **Web apps and network** | Domains, reverse proxies and certificates, IP addresses and VLANs, and what the internet can reach. The port map exports to PDF or CSV, the device list to CSV or Markdown. |
 | **Hand edits** | Add a dumb switch or a cable discovery can't see. Discovered data never overwrites what you entered. |
 
@@ -115,7 +116,7 @@ All from the built-in demo.
 | **Services** | **Health** |
 | ![Discovered services, uptime and the last 24 hours](docs/screenshots/services.png) | ![Pools, disks, storages and backups](docs/screenshots/health.png) |
 | **Alerts** | **Racks** |
-| ![Incidents grouped by root cause](docs/screenshots/alerts.png) | ![A rack in cabling mode: patch panel, switches and servers with their cables](docs/screenshots/racks.png) |
+| ![Incidents grouped by root cause](docs/screenshots/alerts.png) | ![A rack with a server selected: its cables lit up, its health, power and guests beside it](docs/screenshots/racks.png) |
 
 ## Install
 

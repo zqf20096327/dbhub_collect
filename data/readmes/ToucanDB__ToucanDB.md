@@ -245,6 +245,15 @@ benchmark command; publish the full configuration with any reported result.
 python benchmarks/benchmark.py --vectors 10000 --dimensions 384 --index hnsw
 ```
 
+### Compact vector storage in 2.0.1
+
+This 19-second video shows how compact records avoid duplicated fields while
+keeping existing records readable. The database footprint was 21.7% smaller
+on a controlled 50,000-vector, 16-dimension flat-index workload. See the
+[release notes](RELEASE_NOTES.md) for the full benchmark configuration.
+
+https://github.com/user-attachments/assets/85ca74aa-739c-45ea-9b43-11d5bf13bb96
+
 ## SimpliXio integration
 
 `SimplixioSignalMemory` indexes stable SimpliXio signal IDs, skips unchanged

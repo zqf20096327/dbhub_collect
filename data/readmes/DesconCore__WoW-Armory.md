@@ -39,13 +39,29 @@ reputation, guilds, arena teams and ladders, items and search.
 > tables, so they are not shown), and the arena match-history graph /
 > opposing-teams pages show the team's current rating and
 > season/week record instead of breaking. Match-by-match arena
-> history is simply not recorded by AzerothCore, so there is no
-> rating graph, opposing-teams report or single-match page. The
+> history is not recorded by stock AzerothCore; with the optional
+> mod-armory module (below) every rated match is recorded and the
+> rating graph, opposing-teams report, recent matches on the team
+> page and single-match page all work. The
 > project needs no patched core at all: it only reads the standard
 > AzerothCore databases. Pages are now rendered to HTML on the server
 > (PHP `xsl` extension), since current Chrome removed browser-side
 > XSLT and showed the raw XML instead of the site. Expect rough
 > edges while the revival continues.
+
+## Screenshots
+
+The character sheet shows the character in 3D, wearing the equipped
+items and holding the equipped weapons. Drag to rotate the model.
+
+<p>
+  <img src="docs/screenshots/3d-lanno.png" alt="Lanno, 71 Undead Death Knight, in 3D on the character sheet" width="49%">
+  <img src="docs/screenshots/3d-dizma.png" alt="Dizma, 80 Troll Priest, in 3D on the character sheet" width="49%">
+</p>
+<p>
+  <img src="docs/screenshots/3d-nomarrin.png" alt="Nomarrin, 80 Blood Elf Priest, in 3D on the character sheet" width="49%">
+  <img src="docs/screenshots/3d-sterna.png" alt="Sterna, 75 Undead Warrior, in 3D on the character sheet" width="49%">
+</p>
 
 ## Requirements
 
@@ -79,12 +95,17 @@ reputation, guilds, arena teams and ladders, items and search.
 3. Make sure the web server can write to the `cache` folder. When
    updating an existing install, clear the `cache` folder once so old
    cached XML pages are rebuilt as HTML.
-4. Nothing else to install for the character sheet: it shows a paperdoll
-   portrait with the equipped items around it, using images already in
-   this repository. The old Flash 3D model viewer is no longer used
-   (`3DViewer_info.txt` only describes that removed viewer).
+4. Nothing else to install for the character sheet. It renders the
+   character in 3D (race, gender, appearance and equipped items, hide
+   helm/cloak respected) with the Wowhead model viewer: model assets
+   are fetched through `model-proxy.php` and cached under
+   `cache/modelviewer/`, so the web server needs internet access for
+   the first view of each model. If the model cannot load, the sheet
+   falls back to the paperdoll portrait. The old Flash 3D model viewer
+   is no longer used (`3DViewer_info.txt` only describes that removed
+   viewer).
 
-## Exact character sheet values (optional module)
+## Exact character sheet values and arena history (optional module)
 
 Out of the box, the sheet is built from the stock AzerothCore tables
 plus equipment estimates, so a few values can differ slightly from
@@ -94,12 +115,16 @@ regeneration), install the companion AzerothCore module
 [mod-armory](https://github.com/DesconCore/mod-armory): it saves the
 full character sheet to the `armory_character_stats` table on logout,
 and this site prefers those values whenever a row exists for the
-character. The site keeps working without the module.
+character. The module also records every rated arena match to
+`armory_arena_history`, which powers the match-history rating graph,
+opposing-teams report, recent matches on the team page and the
+single-match report. The site keeps working without the module;
+those pages then show the team's current record with a notice.
 
 ## Notes
 
 - Characters below the configured minimum level (`minlevel`, default
-  10) are not shown in the armory.
+  1) are not shown in the armory.
 - The old `README` file describes the original MaNGOS/TrinityCore-era
   install (PHP 5.3, a `patch` folder and `armory.sql`); those files no
   longer exist in this repository, so follow the steps above instead.

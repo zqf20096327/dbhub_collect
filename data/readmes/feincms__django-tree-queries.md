@@ -48,6 +48,16 @@ Features and limitations
   (single field ordering, no tree filters, no custom tree fields) and uses an
   optimized CTE that avoids creating a rank table, significantly improving
   performance for basic tree queries.
+- **Sibling ordering values must be distinct** when ordering by a single integer
+  field. Siblings with the same value get their descendants mixed up otherwise,
+  so nodes may appear below the wrong parent. ``OrderableTreeNode`` assigns
+  distinct positions unless you set them yourself. If your values may repeat,
+  add the primary key: ``ordering = ["position", "id"]``. This is slower,
+  because it needs the rank table.
+- **Sibling ordering values must not be negative** when ordering by a single
+  integer field on SQLite, MySQL or MariaDB. The values are compared as
+  zero-padded strings there, which sorts negative numbers incorrectly. If you
+  need negative values, add the primary key to the ordering as above.
 
 Here's a blog post offering some additional insight (hopefully) into the
 reasons for `django-tree-queries' existence <https://406.ch/writing/django-tree-queries/>`_.

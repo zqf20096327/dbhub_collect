@@ -78,9 +78,12 @@ generates them at runtime). State-changing requests (POST and the like) are also
 refused with `403` when the browser says they came from another site
 (`Sec-Fetch-Site`), or when their `Origin` isn't the `Host` they were sent to, on
 top of the CSRF token. Requests without those headers, such as from `curl`, are
-still checked by the token alone. A reverse proxy must pass the original `Host`
-header through (the default for nginx `proxy_set_header Host $host`, Caddy and
-Cloudflare Tunnel; Traefik does so too); if it rewrites `Host`, sign-in and other forms fail with 403.
+still checked by the token alone. A page left open since you signed out or back in
+holds a stale token, so its actions are refused. **Sync now** and the switches then
+reload the page; other forms show the `403` error, so go back and reload it yourself.
+A reverse proxy must pass the original `Host` header through (the default for nginx
+`proxy_set_header Host $host`, Caddy and Cloudflare Tunnel; Traefik does so too); if
+it rewrites `Host`, sign-in and other forms fail with 403.
 
 Registration attempts are limited to 10 per hour per client IP (accepted or
 rejected alike), using the same client IP handling as logins. Failed logins are throttled for 15 minutes, counted three ways: 10 for one
@@ -263,12 +266,13 @@ uv run finance view --days 30                # recent transactions, newest first
 | --- | --- |
 | `setup [PROVIDER]` | `--token`, `-t` *(required)*: one-time setup token. `PROVIDER` defaults to `simplefin`; `demo` gives sample data, and its token is any word: the same word gives the same data, except that an empty token or `random` gives random data each time. |
 | `accounts` | `--json`: print JSON instead of a table. |
-| `view` | `--days`, `-d` (default `30`): days of history. `--json`: print JSON instead of a table. |
+| `view` | `--days`, `-d` (default `30`): days of history, at most 36500. `--json`: print JSON instead of a table. |
 
-JSON output keeps amounts exact as strings and dates in ISO 8601. `accounts --json`
-prints an object with `connections`, `accounts` and `issues`; `view --json` prints
-one with `transactions` and `issues`. Warnings from the provider are printed to
-stderr, so JSON can be piped straight into `jq`.
+The `view` table shows dates in your system time zone (`TZ` overrides it).
+JSON output keeps amounts exact as strings and dates in ISO 8601, in UTC.
+`accounts --json` prints an object with `connections`, `accounts` and `issues`;
+`view --json` prints one with `transactions` and `issues`. Warnings from the
+provider are printed to stderr, so JSON can be piped straight into `jq`.
 
 Exit codes: `0` on success; `1` when the command fails (nothing configured,
 unreadable config or key, unknown provider, or a provider error), with the reason

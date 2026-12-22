@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/Audrey-cn/rpe-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/Audrey-cn/rpe-harness/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/Audrey-cn/rpe-harness)](https://github.com/Audrey-cn/rpe-harness/releases/latest)
 
-[`v2.4.1`](https://github.com/Audrey-cn/rpe-harness/releases/tag/v2.4.1) · `Linux (bwrap) / macOS (seatbelt) / Windows (Job Object; assets/evolution supported)` · `Stdio MCP + Local Approval Inbox` · `6 ready + 1 adapter-gated Contracts + SDK` · [Current source · MITNC-1.0](LICENSE)
+[Stable release](https://github.com/Audrey-cn/rpe-harness/releases/latest) · `Linux (bwrap) / macOS (seatbelt) / Windows (Job Object; assets/evolution supported)` · `Stdio MCP + Local Approval Inbox` · `6 ready + 1 adapter-gated Contracts + SDK` · [Current source · MITNC-1.0](LICENSE)
 
 <p><strong>English</strong> | <a href="README.zh-CN.md"><strong>简体中文</strong></a></p>
 
@@ -60,7 +60,7 @@ flowchart LR
     ORACLE -->|Verified| PUB["Atomic Publish + SQLite Audit Receipt"]
 ```
 
-### Core Capabilities (`v2.4.1`)
+### Core Capabilities (`v2.5.0`)
 
 | Layer | Module | Guarantee |
 | :--- | :--- | :--- |
@@ -162,18 +162,19 @@ On 2026-11-27, five model runs covered SQLite export, CSV deduplication and filt
 
 ### 1. Install (Linux / macOS / Windows)
 
-Install the published [`v2.4.1` wheel](https://github.com/Audrey-cn/rpe-harness/releases/tag/v2.4.1) in a virtual environment with Python 3.11 or newer. Review the [upgrade notes](docs/releases/2.4.1.md) before upgrading. Rolling back to the original `v2.3.2` requires a pre-upgrade snapshot.
+Moving from [v2.4.2](https://github.com/Audrey-cn/rpe-harness/releases/tag/v2.4.2) or RC1 to [v2.5.0](docs/releases/2.5.0.md)? Stop writers and copy the **active ledger**. Keep the original interpreter and database together. Never merge separate histories. Read the [upgrade and rollback guide](docs/state-upgrade.md) before testing this build in an isolated Python 3.11+ environment.
 
-**PyPI status:** `rpe-harness` is **not yet published to PyPI** — do not rely on `pip install rpe-harness` until the first confirmed release. The release workflow is prepared for TestPyPI → PyPI OIDC Trusted Publishing with attestations and no long-lived tokens, but publishing requires repository environments/Trusted Publisher setup and explicit confirmation. Until then use the GitHub Release wheel below. After the 2.5 release, the preferred command will be `python -m pip install rpe-harness==2.5.0` (the exact version is fixed at release time).
+RPE-Harness is **not yet published to PyPI**. Download a published wheel from [GitHub Releases](https://github.com/Audrey-cn/rpe-harness/releases) and check SHA256SUMS, or build from source as shown below.
 
 The `v2.4.0` tag remains for traceability after its [Linux release check failed](https://github.com/Audrey-cn/rpe-harness/actions/runs/48959090451). Version `2.4.1` [fixed a read-only check that could release SQLite locks](https://github.com/Audrey-cn/rpe-harness/pull/4) and added a [two-process regression test](tests/test_review_execution_selection.py#L20-L53).
 
 ```bash
-python -m pip install https://github.com/Audrey-cn/rpe-harness/releases/download/v2.4.1/rpe_harness-2.4.1-py3-none-any.whl
+python -m build --wheel
+python -m pip install ./dist/rpe_harness-2.5.0-py3-none-any.whl
 rpe-harness host capabilities
 ```
 
-Look for `"version": "2.4.1"` and inspect `contract_readiness`. The [local JSON walkthrough](docs/host-selected-delivery.md#try-the-cli) uses temporary files and requires no model key. After approval and execution, check that the output keeps both `"0041"` and `1.00e+2`.
+Look for `"version": "2.5.0"` and inspect `contract_readiness`. The [local JSON walkthrough](docs/host-selected-delivery.md#try-the-cli) uses temporary files and requires no model key. After approval and execution, check that the output keeps both `"0041"` and `1.00e+2`.
 
 To work from source, use a separate environment and run the following commands.
 
@@ -392,3 +393,22 @@ This project is openly developed and actively welcomes **Forks, Issues, and Pull
 - **Fork & build on it** — follow the terms for each file and preserve its notices.
 - **Open an [Issue](https://github.com/Audrey-cn/rpe-harness/issues)** — bug reports, contract ideas, benchmark feedback, and questions are all appreciated.
 - **Submit a [Pull Request](https://github.com/Audrey-cn/rpe-harness/pulls)** — small fixes, docs improvements, and new verified contracts are all welcome.
+
+### Optional scoped MCP proposals
+
+A trusted host can launch one `rpe mcp` process per turn with `--proposal-scope`.
+Check `scoped_json_v1` in host capabilities first. Compute digests from the
+user's selection before adding external context. Never accept a scope from
+the model. Each digest is lowercase SHA-256 hex over UTF-8 bytes.
+
+| Scope | Available action |
+| --- | --- |
+| `preview` | Report built-in capabilities only, without loading the SQLite skill catalog. |
+| `read-<digest>` | Hash the exact input basename. Only `rpe_preview_json` can return its UTF-8 JSON text (up to 8192 bytes) as `untrusted_json`. |
+| `copy-<digest>` | Hash the compact JSON array `[task,input_path,output_path,style]` with literal Unicode and no separator spaces. Only `rpe_start_task` can propose this copy. |
+| `<digest>` | Hash the exact command `[RPE] pretty input.json output.json` or its `minify` form. Allow capabilities and a matching `json.normalize` proposal with empty constraints and unresolved items. |
+
+Use distinct JSON basenames at the workspace root for a copy. Both preview
+modes leave the ledger unopened. Treat file content as data. A digest confers
+no authority to approve or execute. The host still reviews, confirms and
+executes separately. Omitting the flag preserves the conventional tool set.

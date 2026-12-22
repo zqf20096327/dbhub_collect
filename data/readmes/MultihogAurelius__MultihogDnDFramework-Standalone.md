@@ -2,6 +2,8 @@
 
 *A Systemic Multi-Agent RPG Engine*
 
+[Join the Multihog Discord](https://discord.gg/df66uFQYU6)
+
 Multihog D&D Framework is back better than ever and this time on its own fork, with a large refactor to use SQLite as the storage layer.
 
 This is a systemic multi-agent RPG engine built for systems nerds, not writers. It's focused on mechanical integrity and anti-sycophancy, meaning consequences are real and death is a possibility. It also contains world simulation features akin to something like The Sims 3, Dwarf Fortress, or the A-Life system from S.T.A.L.K.E.R. You act in that world, but you don't have to be the one who initiates activity necessarily. Towns and dungeons evolve independent of your actions (or partially dependent as your own actions also figure in), which means that the RP remains interesting even if you never leave that one town. This is also great for "slice of life" type of scenarios.
@@ -10,7 +12,13 @@ But I am also conscious of **efficiency**, which means that this is not some blo
 
 The D&D game part is based on a "Frankenstein" version of D&D where I pull from multiple versions, taking whatever I think works best for an LLM implementation (at least the way I am doing it.) The system adapts to any kind of scenario; you don't have to play fantasy D&D with dragons.
 
-[Join the Multihog Discord](https://discord.gg/df66uFQYU6)
+---
+
+<div align="center">
+
+https://github.com/user-attachments/assets/d60295d1-c54d-44da-9702-b6c27e6232d0
+
+</div>
 
 ---
 
@@ -19,6 +27,8 @@ The D&D game part is based on a "Frankenstein" version of D&D where I pull from 
   <br>
   <em>The main UI. Player character and one party member.</em>
 </p>
+
+
 
 ---
 

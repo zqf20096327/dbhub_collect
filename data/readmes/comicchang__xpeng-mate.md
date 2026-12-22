@@ -64,6 +64,7 @@
 | --- | --- |
 | `src/` | 零第三方依赖核心库 `xpengmate`（签名、信封、采集、SQLite 存储、统计、HTML 报表、MQTT、控车回执/闸门与 CLI） |
 | `custom_components/` | HACS 兼容 Home Assistant 集成 `xpeng_mate`（`sqlite` 只读桥接、`offline` 预览、中英双语翻译、8 个控车服务与实体） |
+| `homeassistant/` | 配套 Home Assistant 前端主题（双模 `xpeng-cockpit` 与可选 NERV/CRT `xpeng-eva` 主题） |
 | `grafana/` | 7 份预置 Grafana 仪表盘 JSON（概览 / 行程与能耗 / 充电 / 状态与胎压 / 驻车掉电 / 电池健康 / 充电统计）与自动数据源/面板 provisioning 配置 |
 | `scripts/` | 工程脚本：`grafana_pg_sync.py`、`redline_scan.py`、`device_window_prep.py` 及脱敏自提取脚本（[`scripts/extract/`](scripts/extract/README.md)） |
 | `docs/` | 架构说明、核心库文档、脱敏政策、设备窗口操作单、移动端协议与自提取研究（[`docs/research/`](docs/research/README.md)）及矢量资产（`docs/assets/`） |
@@ -309,7 +310,22 @@ XPENG_PG_DSN='postgresql://<user>:<pass>@<host>:5432/xpengmate' \
 - **二元传感器（7 个）**：车门锁（`is_locked`）、充电中（`is_charging`）、已插枪（`is_plugged_in`）、后备箱（`trunk_open`）、车门（`doors_open`）、车窗（`windows_open`）、哨兵模式（`sentry_mode`）。
 - **控制实体（3 个）**：门锁（`lock.door_lock`）、空调（`climate.air_conditioning`，16–32 °C 步进 0.5）、充电开关（`switch.charging`）。
 - **控车服务（8 个）**：`find_vehicle`、`whistle`、`double_flash`、`open_trunk`、`close_trunk`、`start_vehicle`、`start_charging`、`stop_charging`。
-- **配套前端面板**：运行 `xpengmate ha-dashboard --out lovelace.xpeng-mate` 即可一键生成全 23 实体的 Lovelace V2 驾驶舱配置。
+- **配套前端面板与双主题**：运行 `xpengmate ha-dashboard --out lovelace.xpeng-mate`（可附加 `--with-eva-tab` 或 `--style eva`）即可一键生成全 23 实体的 Lovelace 驾驶舱配置；内置深/浅双模 `xpeng-cockpit` 与可选 NERV CRT 风格 `xpeng-eva` 主题（位于 `homeassistant/themes/`）。
+
+### Home Assistant 界面示意图（已脱敏）
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>默认驾驶舱（TeslaMate 风格 · <code>xpeng-cockpit</code>）</strong><br/>
+      <img src="docs/assets/ha-overview-preview.png" alt="XPengMate Home Assistant 默认概览示意图（已脱敏）" width="100%"/>
+    </td>
+    <td align="center" width="50%">
+      <strong>可选主题风格（EVA / NERV CRT · <code>xpeng-eva</code>）</strong><br/>
+      <img src="docs/assets/ha-eva-preview.png" alt="XPengMate Home Assistant 可选 EVA 主题示意图（已脱敏）" width="100%"/>
+    </td>
+  </tr>
+</table>
 
 > **安全闸门（`ControlGate`）**：所有控车动作在发往传输层前均受 `ControlGate` 拦截，**默认全部停发**。仅在明确设置 `XPENG_CONTROL_ENABLED=1` 并在 `XPENG_CONTROL_ALLOW` 中逐命令放行（且接入经真机核定的传输层）后才会放行；回执确认由 `CarLink` 校验目标值方向。真车核定流程见 [docs/DEVICE-WINDOW-RUNBOOK.md](docs/DEVICE-WINDOW-RUNBOOK.md)。
 

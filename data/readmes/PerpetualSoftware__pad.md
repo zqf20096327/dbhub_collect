@@ -414,7 +414,7 @@ directory for `claude-code`, and an `[mcp_servers.pad]` table in
 project-scoped, it's install-on-request only — `--all` and `pad mcp status` cover
 the per-user clients (including Codex) and skip it.
 
-**Tool catalog (v0.142)** — twelve resource × action tools plus `pad_set_workspace`, and `pad_board` on remote HTTP with Apps enabled. Undeclared input keys are rejected with a structured error rather than silently dropped, and field values are typed against the collection schema on the server:
+**Tool catalog (v0.143)** — twelve resource × action tools plus `pad_set_workspace`, and `pad_board` on remote HTTP with Apps enabled. Undeclared input keys are rejected with a structured error rather than silently dropped, and field values are typed against the collection schema on the server:
 
 | Tool | Actions |
 |---|---|
@@ -441,7 +441,7 @@ Plus resources at `pad://workspaces`, `pad://workspace/{ws}/dashboard`,
 and `pad://_meta/version`.
 
 **Stability contract.** The catalog is versioned
-(`tool_surface_version: "0.142"`) and advertised in the initialize handshake and at
+(`tool_surface_version: "0.143"`) and advertised in the initialize handshake and at
 `pad://_meta/version`, so external agents can pin against it; the per-version
 changelog lives in [`internal/mcp/version.go`](internal/mcp/version.go). Errors
 come back as structured envelopes (`{error: {code, message, hint, ...}}`) from a
@@ -599,6 +599,33 @@ PAD_TOKEN=pad_xxxxxxxx pad item list
 `PAD_TOKEN` takes precedence over credentials saved by `pad auth login`, like `gh`'s `GH_TOKEN`. It suits CI, scripts, and machines where several agents share one CLI install but should act as different Pad users: give each its own token in its environment. `pad auth whoami` reports the token's identity. `pad auth logout` signs out the stored session only; revoke an env token with `pad token revoke` or under **Settings → API tokens**.
 
 `PAD_TOKEN` is only sent to the server you chose: `--url`, `PAD_URL`, your config, or the default. A repository's `.pad.toml` can name a different server, and anyone can commit one, so the CLI does not send `PAD_TOKEN` to a server that only `.pad.toml` names. Requests there use the credential saved for that server, and the CLI prints one line saying so. To use the token with that server, set `PAD_URL` to it or pass `--url`.
+
+#### Several identities on one server
+
+A profile is a named saved login, so one machine can hold several per server and choose one per command:
+
+```bash
+pad auth login -i --profile bot     # Save a second login; the first stays as it is
+pad item list --profile bot         # Act as it for one command
+export PAD_PROFILE=bot              # Or for a whole shell
+pad auth whoami --profile bot
+pad auth logout --profile bot       # Sign out and remove that login only
+```
+
+Log in to a second identity with `-i`, which asks for an email and password. The browser flow signs the CLI in as whoever is signed in to Pad in that browser.
+
+The first of these that is set decides who a command acts as:
+
+1. `--profile <name>`, `--profile default` included
+2. `PAD_TOKEN`
+3. `PAD_PROFILE`
+4. `default`, the login plain `pad auth login` saves
+
+If the chosen profile has no login for the server, the command sends no credentials; it never falls back to `default` or another profile. Names are case-sensitive: 1 to 64 letters, digits, `.`, `_` or `-`, starting with a letter or digit. A repository's `.pad.toml` cannot choose a profile.
+
+`pad mcp install <client> --profile bot` sets up a client whose Pad server always acts as that profile. `pad server info` lists the profiles saved for the server.
+
+Named profiles are kept in `~/.pad/credentials.json` beside the default login. An older `pad` on the same machine still reads the default login, but drops the named profiles when it saves the file (login, logout or setup).
 
 #### Managing API tokens from the CLI
 

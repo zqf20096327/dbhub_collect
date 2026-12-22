@@ -1,5 +1,8 @@
 # springboot-kafka-connect-debezium-ksqldb
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-ivan.franchin-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/ivan.franchin)
+
 The goal of this project is to explore [`Kafka`](https://kafka.apache.org), [`Debezium`](https://debezium.io/), and [`ksqlDB`](https://www.confluent.io/product/ksqldb/). The project includes: `research-service`, which performs CRUD operations on records in [`MySQL`](https://www.mysql.com); `Source Connectors` that monitor changes in MySQL and push related messages to Kafka; `Sink Connectors` and `kafka-research-consumer` that listen to Kafka messages and update documents in [`Elasticsearch`](https://www.elastic.co); and `ksqlDB-Server`, which listens to Kafka topics, performs joins, and pushes new messages to Kafka.
 
 ## Proof-of-Concepts & Articles
@@ -11,25 +14,23 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 - \[**Medium**\] [**Streaming MySQL changes to Elasticsearch using Kafka Connect**](https://medium.com/@ivangfr/streaming-mysql-changes-to-elasticsearch-using-kafka-connect-fe22a5d0aa27)
 - \[**Medium**\] [**Enhancing a MySQL-KafkaConnect-Elasticsearch Setup with Spring Boot Applications**](https://medium.com/@ivangfr/enhancing-a-mysql-kafkaconnect-elasticsearch-setup-with-spring-boot-applications-257c65ff0965)
 
-## Project Diagram
+## Project Overview
 
-![project-diagram](documentation/project-diagram.png)
+![project-overview](documentation/project-overview.png)
 
 ## Applications
 
 - ### research-service
 
   Monolithic [`Spring Boot`](https://docs.spring.io/spring-boot/index.html) application that exposes a REST API to manage `Institutes`, `Articles`, `Researchers` and `Reviews`. The data is saved in `MySQL`.
-  
-  ![research-service-swagger](documentation/research-service-swagger.jpeg)
 
 - ### kafka-research-consumer
 
-  `Spring Boot` application that listens messages from the topic `reviews_researchers_institutes_articles` (that is one of `ksqlDB` outputs) and save the payload of those messages (i.e, reviews with detailed information) in `Elasticsearch`.
+  `Spring Boot` application that listens to messages from the topic `reviews_researchers_institutes_articles` (that is one of `ksqlDB` outputs) and saves the payload of those messages (i.e., reviews with detailed information) in `Elasticsearch`.
 
 ## Prerequisites
 
-- [`Java 25`](https://www.oracle.com/java/technologies/downloads/#java25) or higher;
+- [`Java 25`](https://www.oracle.com/java/technologies/downloads/#java25) or higher.
 - A containerization tool (e.g., [`Docker`](https://www.docker.com), [`Podman`](https://podman.io), etc.)
 
 ## Start Environment
@@ -50,7 +51,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
   
 ## Create Kafka Topics
 
-In order to have topics in `Kafka` with more than `1` partition, we must create them manually and not wait for the connectors to create for us. So, for it:
+In order to have topics in `Kafka` with more than `1` partition, we must create them manually and not wait for the connectors to create them for us. So, to do it:
 
 - In a terminal, make sure you are in the `springboot-kafka-connect-debezium-ksqldb` root folder.
 
@@ -72,7 +73,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
   curl -i -X POST localhost:8083/connectors -H 'Content-Type: application/json' -d @connectors/elasticsearch-sink-articles.json
   ```
 
-- You can check the state of the connectors and their tasks on `Kafka Connect UI` (http://localhost:8086) or calling `kafka-connect` endpoint:
+- You can check the state of the connectors and their tasks on `Kafka Connect UI` (http://localhost:8086) or by calling the `kafka-connect` endpoint:
   ```bash
   curl localhost:8083/connectors/debezium-mysql-source-researchdb/status
   curl localhost:8083/connectors/elasticsearch-sink-institutes/status
@@ -92,7 +93,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
   ```bash
   ./mvnw clean spring-boot:run --projects research-service -Dspring-boot.run.jvmArguments="-Dserver.port=9080"
   ```
-  It will create some articles, institutes and researchers. If you don't want it, just set to `false` the properties `load-samples.articles.enabled`, `load-samples.institutes.enabled` and `load-samples.researchers.enabled` in `application.yml`.
+  It will create some articles, institutes and researchers. If you don't want it, just set the properties `load-samples.articles.enabled`, `load-samples.institutes.enabled` and `load-samples.researchers.enabled` to `false` in `application.yml`.
 
 - The Swagger link is http://localhost:9080/swagger-ui.html
 
@@ -100,7 +101,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
   ```bash
   curl -i -X POST localhost:9080/api/reviews \
     -H "Content-Type: application/json" \
-    -d "{ \"researcherId\": 1, \"articleId\": 1, \"comment\": \"Ln 56: replace the 'a' by 'an'\"}"
+    -d "{ \"researcherId\": 1, \"articleId\": 1, \"comment\": \"Ln 56: replace 'a' with 'an'\"}"
   ```
 
 ## Run ksqlDB-cli
@@ -114,7 +115,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
     confluentinc/cp-ksqldb-cli:7.9.5 http://ksqldb-server:8088
   ```
 
-- On `ksqlDB-cli` command line, run the following commands:
+- On the `ksqlDB-cli` command line, run the following commands:
 
   - Set `auto.offset.reset` value:
     ```bash
@@ -145,14 +146,14 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
 
 ## Create connectors (4/4)
 
-- In a terminal, make sure you are in the `springboot-kafka-connect-debezium-ksqldb` root folder.
+- In a new terminal, make sure you are in the `springboot-kafka-connect-debezium-ksqldb` root folder.
 
 - Run the `curl` command below to create `elasticsearch-sink-researchers` connector in `kafka-connect`:
   ```bash
   curl -i -X POST localhost:8083/connectors -H 'Content-Type: application/json' -d @connectors/elasticsearch-sink-researchers.json
   ```
 
-- You can check the state of the connector and its task on `Kafka Connect UI` (http://localhost:8086) or calling `kafka-connect` endpoint:
+- You can check the state of the connector and its task on `Kafka Connect UI` (http://localhost:8086) or by calling the `kafka-connect` endpoint:
   ```bash
   curl localhost:8083/connectors/elasticsearch-sink-researchers/status
   ```
@@ -165,7 +166,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
   ```bash
   ./mvnw clean spring-boot:run --projects kafka-research-consumer -Dspring-boot.run.jvmArguments="-Dserver.port=9081"
   ```
-  > The command below generates the Java class `ReviewMessage` from Avro file present in `src/main/resources/avro`.
+  > The command below generates the Java class `ReviewMessage` from the Avro file present in `src/main/resources/avro`.
   > ```bash
   > ./mvnw generate-sources --projects kafka-research-consumer
   > ```
@@ -177,11 +178,11 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
   ./mvnw clean spring-boot:run --projects kafka-research-consumer -Dspring-boot.run.jvmArguments="-Dserver.port=9082"
   ```
 
-## Testing
+## End-to-End Demo
 
 - Go to the terminal where `ksql-cli` is running.
   
-- On `ksql-cli` command line, run the following query:
+- On the `ksql-cli` command line, run the following query:
   ```bash
   SELECT * FROM "reviews_researchers_institutes_articles" EMIT CHANGES;
   ```
@@ -234,10 +235,10 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
   `Kafka Manager` can be accessed at http://localhost:9000
 
   _Configuration_
-  - First, you must create a new cluster. Click on `Cluster` (dropdown on the header) and then on `Add Cluster`.
-  - Type the name of your cluster in `Cluster Name` field, for example: `MyCluster`.
-  - Type `zookeeper:2181` in `Cluster Zookeeper Hosts` field.
-  - Enable checkbox `Poll consumer information (Not recommended for large # of consumers if ZK is used for offsets tracking on older Kafka versions)`.
+  - First, you must create a new cluster. Click on `Cluster` (dropdown in the header) and then on `Add Cluster`.
+  - Type the name of your cluster in the `Cluster Name` field, for example: `MyCluster`.
+  - Type `zookeeper:2181` in the `Cluster Zookeeper Hosts` field.
+  - Enable the checkbox `Poll consumer information (Not recommended for large # of consumers if ZK is used for offsets tracking on older Kafka versions)`.
   - Click on `Save` button at the bottom of the page.
 
 - **Elasticsearch**
@@ -269,15 +270,34 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
     FROM reviews a, researchers b, articles c \
     WHERE a.researcher_id = b.id and a.article_id = c.id;
     ```
-  > Type `exit` to leave `MySQL` terminal
+  > Type `exit` to leave the `MySQL` terminal
 
 ## Shutdown
 
 - Go to the terminals where `research-service` and `kafka-research-consumer` are running and press `Ctrl+C` to stop them.
 - Go to the terminal where `ksql-cli` is running and press `Ctrl+C` to stop the `SELECT`; then, type `exit`.
-- To stop and remove docker compose containers, network and volumes, go to a terminal and, inside the `springboot-kafka-connect-debezium-ksqldb` root folder, run the command below.
+- To stop and remove compose containers, network and volumes, go to a terminal and, inside the `springboot-kafka-connect-debezium-ksqldb` root folder, run the command below.
   ```bash
   docker compose down -v
+  ```
+
+## Running Tests
+
+In a terminal, make sure you are inside the `springboot-kafka-connect-debezium-ksqldb` root folder:
+
+- **research-service**
+  ```bash
+  ./mvnw clean test --projects research-service
+  ```
+
+- **kafka-research-consumer**
+  ```bash
+  ./mvnw clean test --projects kafka-research-consumer
+  ```
+
+- Alternatively, to run all tests at once:
+  ```bash
+  ./mvnw clean test
   ```
 
 ## Cleanup
@@ -286,3 +306,33 @@ To remove the Docker images created by this project, go to a terminal and, insid
 ```bash
 ./remove-docker-images.sh
 ```
+
+## Code Formatting
+
+This project enforces consistent Java formatting using the [Spotless](https://github.com/diffplug/spotless/tree/main/plugin-maven) Maven plugin with [google-java-format](https://github.com/google/google-java-format) (GOOGLE style).
+
+- **Check formatting**:
+  ```bash
+  ./mvnw spotless:check
+  ```
+
+- **Auto-fix formatting**:
+  ```bash
+  ./mvnw spotless:apply
+  ```
+
+Formatting is enforced automatically during `./mvnw test`.
+
+## How to optimize the GIF in the documentation folder
+
+\[**Medium**\]: [**How I Reduce GIF and Screenshot Sizes for My Technical Articles on macOS**](https://medium.com/itnext/how-i-reduce-gif-and-screenshot-sizes-for-my-technical-articles-on-macos-7fea331afc68)
+
+## Support
+
+If you find this useful, consider buying me a coffee:
+
+<a href="https://buymeacoffee.com/ivan.franchin"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50"></a>
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).

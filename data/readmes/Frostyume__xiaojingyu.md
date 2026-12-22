@@ -1,15 +1,16 @@
 <p align="center">
-  <img src="assets/banner.png" alt="小鲸鱼 2.1 · 本地优先 Personal Agent 与 QQ 陪伴 AI" width="100%">
+  <img src="assets/banner.png" alt="小鲸鱼 2.2 · 本地优先 Personal Agent 与 QQ 陪伴 AI" width="100%">
 </p>
 
-<h1 align="center">小鲸鱼 Xiaojingyu 2.1</h1>
+<h1 align="center">小鲸鱼 Xiaojingyu 2.2</h1>
 
 <p align="center">
   <b>本地优先、可控安全的双端 Personal Agent：在 DeepSeek Harness 桌面工作台管日程、查笔记、起草与审批，也在 QQ 里做有长期记忆与自己生活的陪伴伙伴。</b>
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-2.1.2-5B8DEF?style=flat-square">
+  <img alt="version" src="https://img.shields.io/badge/version-2.3.1-5B8DEF?style=flat-square">
+  <a href="https://frostyume.github.io/xiaojingyu/"><img alt="handbook" src="https://img.shields.io/badge/Handbook-58_Features_%C2%B7_83_MCP_Tools-115AD1?style=flat-square"></a>
   <img alt="node" src="https://img.shields.io/badge/Node.js-%E2%89%A5%2024-339933?style=flat-square&logo=nodedotjs&logoColor=white">
   <img alt="platform" src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white">
   <img alt="dsh" src="https://img.shields.io/badge/DSH-0.3.0--rc.2-1B1F3B?style=flat-square">
@@ -29,12 +30,17 @@
 
 ---
 
-> **v2.1.2** 统一了 **DSH 桌面 Personal Agent 工作台**、**QQ 长期陪伴 AI** 与 **手机端轻量 PWA 伴侣壳（`/mobile`）**，所有数据保存在本机 SQLite 与受控状态目录中；外部写入、飞书渠道与个人知识库检索出厂默认全部关闭（`enabled: false`）。
+> **v2.3.1** 聚焦**独立桌面端开箱即用**：独立工作台 / 桌面壳默认**复用并对齐 DSH 已登录模型**（无需再单独填 Key 即可对话），内置 **DSH 同款两级模型切换器**（输入框内直接切换模型与思考深度）与统一的**「模型服务与默认模型」卡片**（系统设置 / 运行中心总览 / 离线引导三处一致，支持编辑默认模型、自定义厂商与删除提供方）；**任务中心、应用中心、记忆管理、邮件中心、社交陪伴** 5 个个人页开箱自动连接（记忆管理三项子资源串行发起，不再出现「连接正忙」）。同一份 UI 源码（`client.js`）继续同时驱动**独立 Web 工作台（`npm run standalone` → `/app`）**、**Tauri 2.0 原生桌面壳（`apps/desktop-tauri/`）**、**DSH 桌面插件（`whale-workspace`）**、**QQ 长期陪伴 AI** 与**手机端轻量 PWA 伴侣壳（`/mobile`）**；外部写入、飞书渠道与个人知识库检索出厂默认全部关闭（`enabled: false`）。
 
-## 三端一览
+> [!TIP]
+> **快速了解全部功能 → [在线交互式功能手册](https://frostyume.github.io/xiaojingyu/)**  
+> 首页直览 **10 大分类 / 58 项功能**（新增独立工作台 `/app` 与桌面壳说明），右上角按 `/` 即时搜索 **83 个 MCP 工具** 与 **9 大板块 48 张开关卡**，支持浅深主题、`中文 / EN` 双语切换、上手路径与真实界面图览。
+
+## 四端一览
 
 | 入口 | 你能用她做什么 | 默认安全边界 |
 | --- | --- | --- |
+| **独立工作台 / 桌面壳**<br>(`npm run standalone` · `apps/desktop-tauri/`) | **无需安装 DSH 或 QQ**，直接打开 `http://127.0.0.1:3100/app` 或原生 Windows 桌面壳（托盘 + `Alt+Space` 全局呼出）；复用同一份 `client.js`，直连你配置的 OpenAI 兼容 / DeepSeek / Ollama 模型 | 令牌仅存内存闭包与私有管道，绝不进 URL / `localStorage` / 命令行；CSP 仅放行 `127.0.0.1` |
 | **DSH 桌面工作台**<br>(`whale-workspace`) | 侧边栏「与我对话 / 今日概览 / 任务中心 / 实时状态 / 运行中心（13 视图）」；3 步开箱向导、跨源今日简报、文档摘录与图片去 EXIF 入模、零显卡按需朗读 | 本地主身份直连；**读写严格分离**（写操作生成 120s 过期、单次消费确认卡）；令牌不出宿主 |
 | **QQ 群聊与私聊**<br>(SnowLuma OneBot v11) | 规则初筛后再唤醒，记得跨会话话题、人物志与心情精力；没消息时自主阅读与反思；私聊一句话生成开发提案交给 coding agent | `qq-chat` 无 bash/文件/子代理权限；空白名单不响应；所有外发过白名单与脱敏审计 |
 | **手机 PWA 与可选底座**<br>(`/mobile` · `/api/governance/*`) | 390px 三页签伴侣页（今日简报 / 待审与自检 / 实时状态）；可选飞书官方适配器、Ollama 本地隐私路由与「信任治理与主权工具」面板 | `/mobile` 仅放行 3 个 GET 静态外壳，`/api/*` 强令牌鉴权；飞书默认关闭且三重防误发锁定 |
@@ -106,6 +112,14 @@
 
 ## 快速试用与部署
 
+### 路径 0：零 DSH / 零 QQ 独立工作台（推荐快速体验）
+
+```powershell
+npm run standalone
+```
+
+启动独立本机服务（无 DSH、无 QQ 依赖），浏览器打开 `http://127.0.0.1:3100/app` 并输入 `state/console-token` 中的令牌即可使用与 DSH 插件 **100% 同源**的完整桌面工作台；也可在 `apps/desktop-tauri/` 构建原生 Windows 桌面壳（托盘常驻 + `Alt+Space` 全局呼出，或经 GitHub Actions `desktop-build.yml` 构建 NSIS 安装包，详见 [apps/desktop-tauri/README.md](apps/desktop-tauri/README.md)）。
+
 ### 路径 A：先试 DSH 桌面工作台（无需 QQ / 沙箱隔离）
 
 ```powershell
@@ -148,7 +162,8 @@ node .\tools\whale-trial.mjs "D:\DSH-runtime"
 
 | 文档 | 说明 |
 | --- | --- |
-| [CHANGELOG.md](CHANGELOG.md) | 版本变更日志（含 `2.1.2` 完整记录） |
+| **[在线交互式功能手册（GitHub Pages）](https://frostyume.github.io/xiaojingyu/)** | **10 大分类 / 58 项功能、83 个 MCP 工具与 `/` 即时搜索（推荐首选）** |
+| [CHANGELOG.md](CHANGELOG.md) | 版本变更日志（含 `2.3.1` 完整记录） |
 | [docs/README.md](docs/README.md) · [docs/FOLDER_MAP.md](docs/FOLDER_MAP.md) | 全量文档索引与目录/脚本地图 |
 | [docs/guides/WHALE-WORKSPACE.md](docs/guides/WHALE-WORKSPACE.md) | DSH 桌面工作台与主人委托指南 |
 | [docs/guides/AGENT_DEPLOY.md](docs/guides/AGENT_DEPLOY.md) · [MANUAL_DEPLOY.md](docs/guides/MANUAL_DEPLOY.md) | Agent 自动部署与手动六步部署 |

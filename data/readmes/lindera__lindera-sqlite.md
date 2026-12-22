@@ -20,8 +20,16 @@ Then skip to [Load extension](#load-extension), using the unpacked library path.
 ## Build extension
 
 ```sh
-% cargo build --features=embed-cjk
+% make build
 ```
+
+`make build` builds the extension in `target/release`, with the feature `embed-cjk`, as the archive `lindera-sqlite` of a release. `FEATURES` gives it other features:
+
+```sh
+% make build FEATURES=embed-ipadic
+```
+
+`make debug` builds it in debug mode, in `target/debug`, with the same `FEATURES`.
 
 Each `embed-*` feature embeds a different set of dictionaries into the built extension:
 
@@ -68,7 +76,7 @@ A table whose `tokenize` has no argument `config` reads the file of the variable
 ## Load extension
 
 ```sql
-sqlite> .load ./target/debug/liblindera_sqlite lindera_fts5_tokenizer_init
+sqlite> .load ./target/release/liblindera_sqlite lindera_fts5_tokenizer_init
 ```
 
 The extension needs SQLite 3.20.0 or later, with FTS5, and refuses to load into an older one: it takes the API of FTS5 with `sqlite3_bind_pointer`, which SQLite 3.20.0 added.
@@ -152,10 +160,11 @@ The dependencies that the filter finds can rank the documents of a search: a doc
 | [Compare with vector search](examples/python/README.md) | In Python, the words and the pairs next to vector search with sqlite-vec, reciprocal rank fusion and a reranker |
 | [Check the direction of a relation](examples/python/direction/README.md) | In Python, whether each way tells apart two documents that differ in the direction of a relation alone, on 300 groups of sentences |
 
-Run the first one with IPADIC:
+Run the first one with IPADIC: build the extension with the dictionary, and run the example, whose package, `examples/rust`, has the dictionary and the model of the dependency filter as features of its own:
 
 ```sh
-% make dependency-pairs
+% make debug FEATURES=embed-ipadic
+% LINDERA_SQLITE_LIB_DIR=$PWD/target/debug cargo run --manifest-path examples/rust/Cargo.toml --bin dependency_pairs --features=embed-ipadic,embed-dependency-ipadic
 ```
 
 The extension itself can also index the pairs, without a table that the caller fills: see [Index dependency pairs](#index-dependency-pairs).
@@ -197,9 +206,11 @@ Run it from the root of the repository with the two files of JQaRA, and the exte
 ```shell
 curl -LO https://huggingface.co/datasets/hotchpotch/JQaRA/resolve/main/data/dev-00000-of-00001.parquet
 curl -LO https://huggingface.co/datasets/hotchpotch/JQaRA/resolve/main/data/test-00000-of-00001.parquet
-cargo build --release --features=embed-ipadic,embed-dependency-ipadic
+make build FEATURES=embed-ipadic,embed-dependency-ipadic
 LINDERA_SQLITE_LIB_DIR=$PWD/target/release cargo run --release --manifest-path eval/Cargo.toml -- dev-00000-of-00001.parquet test-00000-of-00001.parquet
 ```
+
+`make test-features` ([Test](#test)) runs the tests of the program, without the files of JQaRA. One of them computes the features of the documents of the example for its first query, and checks them against the outputs of the example and of [Index dependency pairs](#index-dependency-pairs).
 
 ## Index dependency pairs
 
@@ -208,7 +219,7 @@ The example of [Search with dependency pairs](examples/rust/README.md) makes the
 Two configurations make the pairs with IPADIC: [`resources/lindera-dependency-pairs.yml`](resources/lindera-dependency-pairs.yml), whose pairs are of the form `頭痛>治す`, and [`resources/lindera-dependency-pairs-particle.yml`](resources/lindera-dependency-pairs-particle.yml), whose pairs are of the form `頭痛/を>治す`. Each puts the token filter `japanese_dependency_pair` after `japanese_dependency`, so the extension has to be built with the dependency filter and its model for IPADIC. The archives of the releases are built without them.
 
 ```sh
-% cargo build --features=embed-ipadic,embed-dependency-ipadic
+% make build FEATURES=embed-ipadic,embed-dependency-ipadic
 ```
 
 A table `docs` holds the text, and three tables of FTS5 index it (`content = 'docs'`), each with a configuration of its own; triggers keep them in step with `docs`. The relative paths hold from the root of this repository:
@@ -383,12 +394,20 @@ Both print `日本語の全文検索`, and the binary needs no shared library of
 
 ## Test
 
-Run the unit tests, and load the built extension into SQLite to index and search with it:
+Run the unit tests of the crate and those of the library of the examples in Rust, which reads their documents and queries, and load the built extension into SQLite to index and search with it:
 
 ```sh
 % make test
 % make e2e
 ```
+
+`make e2e` builds the extension in debug mode, in `target/debug`, with `embed-cjk`, as its tests need IPADIC, and runs `make test_debug` on it. It then links lindera-sqlite into the process of the tests, registers the tokenizer, which they make in code, and indexes and searches with it, without `LINDERA_CONFIG_FILE` ([Link into a Rust application](#link-into-a-rust-application)). Run the tests on the extension built in release mode, in `target/release`, with:
+
+```sh
+% make e2e-release
+```
+
+`make test_debug` and `make test_release` run the tests on the extension that the last build left in `target/debug` and in `target/release`, without building it.
 
 The tests of the UniDic and JUMAN configurations and of the dependency filter are behind the features they need. Run them, with the test of the IPADIC configuration, with:
 
@@ -396,40 +415,17 @@ The tests of the UniDic and JUMAN configurations and of the dependency filter ar
 % make test-features
 ```
 
-Link lindera-sqlite into the process of the tests, register the tokenizer, which they make in code, and index and search with it, without `LINDERA_CONFIG_FILE` ([Link into a Rust application](#link-into-a-rust-application)):
-
-```sh
-% make e2e-in-process
-```
-
-Run the tests of the library of the examples in Rust, which reads their documents and queries:
-
-```sh
-% make test-examples
-```
-
-Compare the output of the example of [Search with dependency pairs](examples/rust/README.md), with IPADIC, with the one that `examples/rust/README.md` shows. The extension in `target/debug` has to be built with `embed-ipadic`, as `make dependency-pairs` builds it:
-
-```sh
-% make check-dependency-pairs
-```
-
-Run the statements and the query of [Index dependency pairs](#index-dependency-pairs), and compare the output with the one above. The extension in `target/debug` has to be built with `embed-ipadic` and `embed-dependency-ipadic`:
-
-```sh
-% cargo build --features=embed-ipadic,embed-dependency-ipadic
-% make check-dependency-pair-indexes
-```
+It also builds the extension with those features, in `target/debug`, and runs on it the example of [Search with dependency pairs](examples/rust/README.md) with IPADIC, whose output it compares with the one that `examples/rust/README.md` shows, and the statements and the query of [Index dependency pairs](#index-dependency-pairs), whose output it compares with the one above. Last, it runs the tests of `eval`, the program of [Measuring the weights](#measuring-the-weights), on that build.
 
 ## Lint
 
-Run clippy on all targets, with the features of `make test`, then with those of `make test-features`, and then without the loadable extension, on the package `e2e`, and on the examples in Rust, and check the documentation with rustdoc, with and without the loadable extension, all with warnings as errors, as CI does:
+Check the format of the four packages of the repository, the root, `e2e`, `examples/rust` and `eval`, run clippy on all targets of the root with the features of `make test` and without the loadable extension, and of `e2e`, `examples/rust` and `eval`, then on the root with the features of `make test-features`, and check the documentation with rustdoc, with and without the loadable extension, all with warnings as errors, as CI does:
 
 ```sh
+% make check-format
 % make lint
 % make lint-features
-% make lint-in-process
-% make lint-e2e
-% make lint-examples
 % make check-docs
 ```
+
+The root, `e2e`, `examples/rust` and `eval` each have a `Cargo.lock`, which the repository tracks. The lint and test targets of the root and of `examples/rust`, which use no other package of the repository by path, `make check-docs` included, run cargo with `--locked`: they build with the versions in `Cargo.lock`, and stop, rather than update it, when `Cargo.toml` needs other versions.

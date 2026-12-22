@@ -28,14 +28,19 @@
 
 ## Screenshots
 
-![Surveillance grid](docs/en/images/surveillance.webp)
-*Surveillance grid: multi-camera live view (WebCodecs / MJPEG) with health scores and AI overlay*
+<img src="docs/en/images/surveillance.webp" width="720" alt="Surveillance grid: multi-camera live view with health scores and AI overlay" />
 
-![Recordings timeline](docs/en/images/recordings.webp)
-*Recordings: zoomable per-camera timeline with AI event markers; list and timelapse views available*
+<sub>*Surveillance grid: multi-camera live view (WebCodecs / MJPEG) with health scores and AI overlay*</sub>
 
-![Cameras page](docs/en/images/cameras.webp)
-*Cameras: discovery scanning, drag-and-drop groups, start/stop, and push-out relay management in one place*
+<details>
+<summary>More screenshots</summary>
+
+| Recordings | Cameras |
+|---|---|
+| <img src="docs/en/images/recordings.webp" width="100%" alt="Recordings timeline with AI event markers" /> | <img src="docs/en/images/cameras.webp" width="100%" alt="Cameras: discovery, groups, start/stop and relay management" /> |
+| *Zoomable per-camera timeline with AI event markers; list and timelapse views available* | *Discovery scanning, drag-and-drop groups, start/stop and push-out relay management in one place* |
+
+</details>
 
 ## Quick Start
 
@@ -184,7 +189,7 @@ Version numbers, configuration syntax, and CLI flags are authoritative **only** 
 
 Project layout — `cmd/mibee-nvr/` CLI entry, `internal/` core packages, `web/` Svelte 5 SPA, `deploy/` service files, `docs/` bilingual documentation, `tests/` cross-package integration tests. Details in the [architecture overview](docs/en/architecture.md).
 
-Thanks to everyone who has contributed:
+Thanks to everyone who has contributed, including the v0.17.0 contributors: [@genelee26](https://github.com/genelee26) (timeline zoom/pan, merged AI-event lane, HLS crash fix, AI duration events), [@vefose](https://github.com/vefose) (FLV/AVI demuxer fixes) and [@ejo090](https://github.com/ejo090) (Japanese UI translation).
 
 [![Contributors](https://contrib.rocks/image?repo=Mi-Bee-Studio/MiBeeNvr)](https://github.com/Mi-Bee-Studio/MiBeeNvr/graphs/contributors)
 

@@ -46,6 +46,10 @@ pytest --migrateci --reuse-db
 
 The recommended way to work with it is configuring default [pytest `addopts`](https://docs.pytest.org/en/stable/example/simple.html#how-to-change-command-line-options-defaults) with `--migrateci --reuse-db` to run without recreating database. When you want to recreate, run pytest with `--create-db` that has precedence over `--reuse-db`.
 
+With `--migrateci`, `pytest-django` uses the databases that `migrateci` made and
+keeps them after the run. Without `--reuse-db`, every run makes them again from
+the cache.
+
 
 ## Parallel tests
 
@@ -187,9 +191,22 @@ In the past, I tried to optimize that on Django core, but learnt it's a [running
 * postgresql
 * sqlite3
 
+The tests run with PostgreSQL 15 to 19, MySQL 8.4, 9.7 and its newest release,
+and Oracle Database Free. They run on every change and also every week, because
+a new release of a database or of a dump tool can break `migrateci`.
+
 PostgreSQL and MySQL dumps run their client tools, `pg_dump` and
-`mysqldump`, so they must be installed. They connect with the same settings as
-`manage.py dbshell`, including a Unix socket when `HOST` is empty.
+`mysqldump`, so they must be installed. MySQL also needs the `mysql` client, to
+load the cache: around each trigger, procedure, function and event of the
+database, a dump has commands that only that client knows. The tools connect
+with the same settings as `manage.py dbshell`, including a Unix socket when
+`HOST` is empty.
+
+A MySQL server with GTIDs, which MySQL 9.7 has by default, refuses a dump with
+the GTIDs of the server, so `migrateci` leaves them out. Django's clone of a
+test database fails on these servers for the same reason, so there `migrateci`
+copies the database itself to run tests in parallel, with `mysqldump` and
+`mysql`.
 
 sqlite3 needs no tool: its cache is a copy of the database file, made by SQLite
 itself. A cache that an older version of `migrateci` made, as SQL, still loads.
@@ -229,3 +246,24 @@ from 0 to N-1.
 
 * On sqlite3, a `db.sqlite3` generate `db.sqlite3_gwN` files.
 * On other databases, a `db` generate `test_db_gwN`.
+
+## Mutation tests
+
+`tox -e mutation` checks the tests themselves. [mutmut](https://github.com/boxed/mutmut)
+changes the code of the package, a piece at a time, and each change has to make a test fail.
+A change that no test notices is printed at the end, and the run fails.
+
+It runs the tests on sqlite, PostgreSQL and MySQL, one after the other: each database only
+tries the changes that the ones before didn't notice. It takes 10 minutes on a fast machine
+and about 15 minutes in CI, which runs it on every pull request.
+
+For a change that is left, write the test that notices it. When no test could, because the
+changed code does the same as the original, mark the line with `# pragma: no mutate` and say
+why in a comment.
+
+What it doesn't cover yet:
+
+* Oracle, where each test takes more than 10 seconds.
+* Functions with a decorator, such as a context manager: mutmut doesn't change them.
+* The pytest plugin when it runs in another process: only the tests that call it in the
+  process of the test count.

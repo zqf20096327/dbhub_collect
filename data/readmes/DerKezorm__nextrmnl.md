@@ -34,6 +34,10 @@ nextrmnl is part of the nex apps and looks like them.
 - **Commands** kept per account and typed into the terminal with a click, never run: Enter is yours.
 - **Import** from `~/.ssh/config` (hosts, users, ports, ProxyJump) or a PuTTY registry export. Keys and passwords
   stay where they are.
+- **Your own order**: the list is sorted by name until you drag a connection or a whole group where you want it.
+  Alt with the up or down arrow moves the focused one, the menu of a connection does it too, and on a phone a
+  finger that rests on a row picks it up. Every account keeps its own order; a new connection goes to the end of
+  its group, and one click sorts everything by name again.
 - **On a phone**: a key bar with Esc, Tab, Ctrl, Alt and the arrows, and nextrmnl installs as an app.
 - **Direct links** to a connection (`/connect/<id>`) for bookmarks and dashboards; opening one asks before it
   connects.
@@ -106,6 +110,11 @@ docker compose up -d
 Open `http://<your-host>:8460` and create the operator account. The password is at least 12 characters; it also
 protects your vault.
 
+The container starts as root only to hand `/data` to the user named by `PUID` and `PGID`, then drops to that user.
+It also runs when the platform starts it as another user right away (`user:` in a compose file, TrueNAS apps,
+Kubernetes `runAsUser`), whether or not that user has a name inside the container. `PUID` and `PGID` are ignored
+then, and `/data` must be writable for that user.
+
 **Put nextrmnl behind a reverse proxy with TLS** before you use it from anywhere but your own desk. It holds the
 access to your machines. Pasting with a right click also needs HTTPS; the browser allows reading the clipboard
 only on secure origins (Ctrl+V works regardless). Name the proxy in `NEXTRMNL_TRUSTED_PROXIES` (see below):
@@ -132,7 +141,7 @@ open with the account's password only. Both go into the backup archive.
 | `NEXTRMNL_API_DOCS` | `false` | Serves `/api/docs` and `/api/openapi.json`; off by default |
 | `NEXTRMNL_COOKIE_SECURE` | `auto` | `on`, `off` or `auto` (HTTPS when the connection is, or when a proxy in `NEXTRMNL_TRUSTED_PROXIES` says so in `X-Forwarded-Proto`) |
 | `NEXTRMNL_PORT` | `8000` | Port inside the container, for host networking |
-| `PUID`, `PGID` | `1000` | Owner of the files in the data directory |
+| `PUID`, `PGID` | `1000` | Owner of the files in the data directory; ignored when the container is not started as root |
 
 ## Security in short
 

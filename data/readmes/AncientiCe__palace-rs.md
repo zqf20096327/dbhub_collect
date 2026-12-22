@@ -21,6 +21,11 @@
 </p>
 
 <p align="center">
+  <b>99.1% R@5 on <a href="#longmemeval">LongMemEval S</a></b> with the optional <code>leaf-mt-q8</code> model, 98.7% with the default.<br>
+  No re-ranker, no LLM, no API calls. Both models are under 25 MB and run on your CPU.
+</p>
+
+<p align="center">
   <b>For teams:</b> <a href="https://palacememory.com/trial?utm_source=github&utm_medium=readme&utm_campaign=trial_60d&utm_content=top">Palace Server</a>, shared self-hosted memory. 60-day trial, no card.
 </p>
 
@@ -264,12 +269,22 @@ loses memory.
 | `bge-small` | bge-small-en-v1.5 | fp32 | Experimental, about 2x slower indexing |
 | `bge-small-q8` | bge-small-en-v1.5 | int8 | Experimental |
 | `bge-base-q8` | bge-base-en-v1.5 | int8 | Experimental, 768-dim |
+| `leaf-mt-q8` | mdbr-leaf-mt | int8 | Optional, better recall than MiniLM on LongMemEval and LoCoMo at the same speed on CPU; 768-dim, 24 MB download |
 | `qwen3-0.6b` | Qwen3-Embedding-0.6B | fp32 | Optional, best recall on long conversations; 1024-dim, 2.4 GB download, needs a GPU to index |
 
 The BGE models scored below MiniLM on the coding-agent eval and about level
 on probes from a real palace (see the [bake-off](#embedding-model-bake-off)).
 You can try them on your own palace: verification decides whether it
 switches.
+
+`leaf-mt-q8` needs no GPU. It beats MiniLM on LongMemEval M and LoCoMo and is
+level on BEAM sessions, but returns about 2 points fewer of BEAM's evidence
+turns within 8,000 tokens (see
+[docs/benchmarks.md](docs/benchmarks.md#embedding-models-compared)). Its
+vectors take twice the space of MiniLM's. On a copy of a real palace (12,613
+drawers) it scored 0.675 at recall@5 on the verify probes against MiniLM's
+0.690, so `migrate` stopped after verify. If that happens on yours, check the
+recall lines, then keep MiniLM or run `palace embeddings cutover --force`.
 
 `qwen3-0.6b` beats MiniLM on LongMemEval M, LoCoMo, BEAM and the coding-agent
 eval and ties it on LongMemEval S (see
@@ -884,15 +899,20 @@ questions are excluded, as is standard.
 | `oracle` split (sanity check) | `minilm-l6-v2` | 1.000 | 1.000 | 1.000 |
 | One drawer per session (October) | `minilm-l6-v2` | 0.896 | 0.981 | 0.991 |
 | One drawer per session (October) | `minilm-l6-v2-q8` | 0.898 | 0.981 | 0.991 |
-| **Exchange pairs**, as Palace mines chats | `minilm-l6-v2-q8` | **0.913** | **0.987** | **0.996** |
+| **Exchange pairs**, as Palace mines chats | `minilm-l6-v2-q8` (default) | 0.913 | 0.987 | **0.996** |
+| **Exchange pairs**, as Palace mines chats | `leaf-mt-q8` (optional) | **0.926** | **0.991** | 0.994 |
 
-The exchange-pair row is how Palace actually stores conversations: each
+No re-ranker and no LLM in any row. At R@5 `leaf-mt-q8` finds 466 of the 470
+and MiniLM 464, a gap too small to be statistically significant.
+
+The exchange-pair rows are how Palace actually stores conversations: each
 session goes through the same normaliser and chunker as `palace mine-convos`
 (one chunk per user turn and its reply), and a session ranks by
 its best chunk. The per-session rows are the usual LongMemEval granularity,
-for comparison with other systems. The exchange-pair row is from 29 Nov 2026;
-R@1 was 0.915 before a November chunking fix moved one temporal question to
-second place.
+for comparison with other systems. The MiniLM exchange-pair row is from 29 Nov
+2026; its R@1 was 0.915 before a November chunking fix moved one temporal
+question to second place. The `leaf-mt-q8` row is from December, an offline
+replay of the same ranking that reproduces the MiniLM row exactly.
 
 [docs/benchmarks.md](docs/benchmarks.md) has the full results: LongMemEval
 `s_cleaned` and `m_cleaned` with `recall_all` and evidence-turn recall,
@@ -903,16 +923,20 @@ LoCoMo, and BEAM at 100K, 500K and 1M tokens.
 
 - **Granularity:** as in each row. Nothing is filtered, summarised, or
   extracted by an LLM; user and assistant turns are stored together.
-- **Embedder:** MiniLM-L6-v2 (384-dim, ONNX, full precision or int8),
-  512-token cap, local.
+- **Embedder:** MiniLM-L6-v2 (384-dim, ONNX, full precision or int8) or
+  mdbr-leaf-mt (768-dim, ONNX, int8), 512-token cap, local.
 - **Retrieval:** Palace's normal hybrid search (BM25 fused with cosine plus the
   ranking boosts), top-K 10. Each question is asked on its own
   `question_date`, and each drawer is dated by its session, so relative
   dates ("two weeks ago") resolve as they would in a live palace.
-- **No LLM at any stage**, no GPU. Nothing was tuned on `s_cleaned`: the one
+- **No LLM and no re-ranker at any stage**, and neither model needs a GPU.
+- **Tuning:** nothing in the MiniLM rows was tuned on `s_cleaned`: the one
   ranking weight chosen on LongMemEval data (how much a session's other
   matching chunks count) was picked on the `m_cleaned` split together with
-  probes from a real palace, then frozen before this run.
+  probes from a real palace, then frozen before this run. `leaf-mt-q8`'s
+  cosine floor and weights were picked on half of the `s_cleaned` and
+  `m_cleaned` questions. On the other 231 `s_cleaned` questions it finds 231
+  at R@5 and MiniLM 229.
 - **Metric:** `recall_any@K` at session granularity. The five drawers behind
   R@5 hold about 1,700 tokens between them, 1.3% of the haystack.
   [docs/benchmarks.md](docs/benchmarks.md) also reports `recall_all@K`, where

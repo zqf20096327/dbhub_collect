@@ -13,11 +13,12 @@ The goal of this project is to provide a clean, maintainable, and scalable desig
 - PostgreSQL integration using Spring Data JPA
 - Login with hashed passwords and signed tokens (JWT); each customer only reaches their own data
 - Password change confirmed by the current password, under the same attempt limit as the login
+- Password reset with a one-time code sent by e-mail (SMTP; locally, Mailpit), for whoever forgot the password
 - Asynchronous transfer notifications with RabbitMQ and the transactional outbox pattern
 - Redis cache for customer reads, which the API can live without: if Redis stops, reads go to the database
 - Daily savings yield paid by a Spring Batch job, in chunks, restartable from where it stopped
-- Nightly cleanup job that deletes old rows in small batches (sent outbox events, inactive login attempts, job history)
-- Alerts sent by e-mail with Alertmanager, routed by severity (critical to on-call every hour, warning to the team)
+- Nightly cleanup job that deletes old rows in small batches (sent outbox events, inactive login attempts, refresh tokens of ended sessions, expired password reset codes, job history)
+- Alerts sent by e-mail and Slack with Alertmanager, routed by severity (critical to on-call every hour, warning to the team)
 - Distributed tracing with OpenTelemetry and Jaeger: one trace follows a transfer from the HTTP request to the notification, across the outbox and RabbitMQ
 - Domain-driven approach with `entities`, `value objects`, and `enums`
 - Decoupled infrastructure layer for persistence and external adapters
@@ -59,20 +60,28 @@ Copy the example file and adjust the values (the `.env` file is not versioned):
 ```bash
 cp .env.example .env
 ```
-`JWT_SECRET` is required: it is the key that signs the login tokens, and the application does not start without it.
-Generate your own and paste it in the `.env` file:
-```bash
-openssl rand -base64 32
-```
+Four values are required, and neither the application nor Docker Compose starts without them:
 
-### 3. Run PostgreSQL, RabbitMQ and Redis with Docker
-All three are managed via **Docker Compose**, which reads its values from the `.env` file.
+- `JWT_SECRET`: the key that signs the login tokens. Generate it with `openssl rand -base64 32`.
+- `REDIS_PASSWORD`: the password of Redis, which keeps customers' e-mails and CPFs in the cache. Generate it with
+  `openssl rand -hex 32` (letters and digits only).
+- `JOBS_OPERATOR_PASSWORD`: the password of the operator user, who runs a job by hand on the management port (see
+  "Health and metrics"). At least 16 characters; generate it with `openssl rand -hex 32`.
+- `MAIL_PASSWORD`: the password of the API on the mail server, which sends the password reset codes. Locally, Mailpit
+  is created with it. Generate it with `openssl rand -hex 32`.
+
+Paste them in the `.env` file. An older `.env`, from before these passwords, needs the new lines.
+
+### 3. Run PostgreSQL, RabbitMQ, Redis and Mailpit with Docker
+All four are managed via **Docker Compose**, which reads its values from the `.env` file.
 
 Start the containers:
 ```bash
 docker-compose up -d
 ```
 The RabbitMQ management page is at <http://localhost:15672> (user and password `guest`, unless changed in `.env`).
+The e-mails the API sends (password reset codes) arrive at **Mailpit**, a fake mail server: read them at
+<http://localhost:8025>. Nothing leaves the machine.
 
 ---
 
@@ -110,26 +119,30 @@ the internal network. It must never be published to the internet; the public por
 | `GET /actuator/health/liveness` | The process is alive. Depends on nothing external, so a database outage does not restart the API |
 | `GET /actuator/health/readiness` | The API can serve requests: depends on the database, but not on RabbitMQ (events wait in the outbox) nor on Redis (reads go to the database) |
 | `GET /actuator/prometheus` | Metrics in the Prometheus format: requests, response times, database connections, memory |
-| `POST /actuator/jobs/{name}` | Starts a job by hand: `savingsYieldJob` (body `{"date": "2026-12-10"}`, default yesterday) or `cleanupJob` (default today). See below |
-| `GET /actuator/jobs/{name}/{executionId}` | How a run started by hand is now: running, completed or failed |
+| `POST /actuator/jobs/{name}` | Starts a job by hand: `savingsYieldJob` (body `{"date": "2026-12-10"}`, default yesterday) or `cleanupJob` (default today). Operator user only. See below |
+| `GET /actuator/jobs/{name}/{executionId}` | How a run started by hand is now: running, completed or failed. Operator user only |
 
 Endpoints that would reveal secrets or memory contents (`env`, `heapdump`, `configprops`...) are not exposed.
 
 The schedulers pay the savings yield of the last 7 days and clean up every night. For anything else (a yield day
-older than that, a cleanup after a missed night), run the job by hand:
+older than that, a cleanup after a missed night), run the job by hand, as the operator user (HTTP Basic: `operator`,
+or `JOBS_OPERATOR_USERNAME`, and the `JOBS_OPERATOR_PASSWORD` of the `.env`):
 ```bash
-curl -X POST localhost:8081/actuator/jobs/savingsYieldJob -H 'Content-Type: application/json' -d '{"date": "2026-12-10"}'
+# -u operator alone makes curl ask for the password, which then stays out of the shell history
+curl -u operator -X POST localhost:8081/actuator/jobs/savingsYieldJob -H 'Content-Type: application/json' -d '{"date": "2026-12-10"}'
 # 202 {"job":"savingsYieldJob","date":"2026-12-10","execution_id":31,"status":"STARTING"}
 
-curl localhost:8081/actuator/jobs/savingsYieldJob/31
+curl -u operator localhost:8081/actuator/jobs/savingsYieldJob/31
 # {"job":"savingsYieldJob","date":"2026-12-10","execution_id":31,"status":"COMPLETED",
 #  "started_at":"2026-12-21T09:15:02.123","ended_at":"2026-12-21T09:15:04.876"}
 ```
 The answer does not wait for the job, which may take longer than any HTTP client waits: `202` with the `execution_id`
 of the run, followed with `GET` until the status is `COMPLETED` or `FAILED` (see the logs; running the same day again
 continues from where it stopped). When no run is created: `200` the day already finished before (a day is never paid
-twice), `409` it is running in another instance, `400` for a day that has not ended yet. There is no admin user: what
-protects it is that port `8081` stays in the internal network.
+twice), `409` it is running in another instance, `400` for a day that has not ended yet, and `401` without the
+operator password. Two locks protect it: port `8081` stays in the internal network, and running or following a job
+requires the operator. Health and metrics stay open, for the monitoring tools; they change nothing. The password goes
+in plain text inside the internal network (no TLS on this port, see the technical debts).
 
 If the process dies in the middle of a job (`kill -9`, machine turned off), Spring Batch would keep the run as
 `STARTED` forever and refuse that day. A recovery task marks as failed any run with nothing written for 10 minutes,
@@ -147,11 +160,13 @@ docker-compose --profile app --profile monitoring up -d   # or everything in con
   jobs (savings yield days owed, days since the last cleanup) and the share of customer reads answered by the cache.
 - **Prometheus** at <http://localhost:9090>: collects the metrics every 15 seconds and checks the alerts at
   [/alerts](http://localhost:9090/alerts).
-- **Alertmanager** at <http://localhost:9093>: receives the firing alerts and sends them by e-mail. Alerts with the
-  same name go in one e-mail, and a new e-mail says when the problem is gone. Silences (e.g. during a maintenance) are
-  created on this page.
-- **Mailpit** at <http://localhost:8025>: a fake mail server that keeps the alert e-mails, so nothing leaves the
-  machine. With no API running, `ApiDown` arrives there in about 2 minutes.
+- **Alertmanager** at <http://localhost:9093>: receives the firing alerts and sends them by e-mail and to Slack.
+  Alerts with the same name go in one message, and a new one says when the problem is gone. Silences (e.g. during a
+  maintenance) are created on this page.
+- **Mailpit** at <http://localhost:8025>: the fake mail server, which also keeps the alert e-mails, so nothing leaves
+  the machine. Like a real one, it requires a login. With no API running, `ApiDown` arrives there in about 2 minutes.
+- **A fake Slack**: logs each message, with the webhook (one per channel) and the text people would read
+  (`docker logs -f brazilbank-slack`).
 
 | Alert | Fires when |
 |---|---|
@@ -169,8 +184,8 @@ The `severity` label decides who is told and how often (`monitoring/alertmanager
 
 | Severity | Receiver | Repeats while firing |
 |---|---|---|
-| `critical` | `on-call@brazilbank.local` (someone must act now) | Every hour |
-| `warning` | `team@brazilbank.local` (look at it today) | Every 12 hours |
+| `critical` | `on-call@brazilbank.local` and `#brazilbank-on-call` on Slack (someone must act now) | Every hour |
+| `warning` | `team@brazilbank.local` and `#brazilbank-alerts` on Slack (look at it today) | Every 12 hours |
 
 **Who watches the watchers?** If Prometheus or Alertmanager stop, no alert fires, and the silence looks like
 "everything is fine". So the `Watchdog` alert fires all the time and goes, every minute, to a *dead man's switch*: an
@@ -180,8 +195,15 @@ of a real service (e.g. Healthchecks.io, period 1 minute, grace 5 minutes) in
 `monitoring/alertmanager/dead-mans-switch-url`. Measured: when Prometheus stops, the signals keep coming for about
 3 minutes (until the last alert it sent expires), so the warning would arrive about 10 minutes after the failure.
 
-For real e-mails, point `smtp_smarthost` at a mail server. For Slack, add a `slack_configs` receiver with
-`api_url_file` (the webhook URL is a secret: keep it in a file outside Git, never in the YAML).
+**In production**, the routes stay; only the destinations change. The secrets are files next to
+`alertmanager.yml`, never in the YAML. Locally, they point at the fakes; in production, they come from a secret store
+(e.g. a Kubernetes secret mounted in the same folder), not from Git:
+
+| File | Locally | In production |
+|---|---|---|
+| `smtp-password` | The fake password Mailpit expects | The password of the real mail server. Also set `smtp_smarthost` (and `smtp_auth_username`) to that server, and `smtp_require_tls: true`, so the password never crosses the network in plain text |
+| `slack-on-call-url`, `slack-alerts-url` | The fake Slack | One Slack incoming webhook URL per channel (a webhook posts only in the channel it was created for; whoever has the URL posts there) |
+| `dead-mans-switch-url` | The fake switch | The secret ping URL of the real service |
 
 All of them are bound to `127.0.0.1`, so only this machine reaches them. The DLQ size comes from RabbitMQ itself
 (its Prometheus plugin), without any code in the API. The CI checks the Prometheus and Alertmanager files
@@ -331,7 +353,10 @@ findById ──► Redis has it? ── yes ──► answer
   misses are in `cache_gets_total`, and the time of each Redis command in `lettuce_seconds` (measured by the Redis
   client, label `db_operation`); both are in the Grafana dashboard.
 
-Redis keeps nothing on disk (it is a copy of PostgreSQL) and, when full, drops the least recently used keys.
+Redis keeps nothing on disk (it is a copy of PostgreSQL) and, when full, drops the least recently used keys. It
+requires a password (`REDIS_PASSWORD`), given to it through standard input instead of as an argument, which anyone on
+the machine would see with `ps`. With `redis-cli`, pass it in the `REDISCLI_AUTH` variable (already set in the
+container: `docker exec -it brazilbank-redis redis-cli`).
 
 ---
 
@@ -372,6 +397,8 @@ Every day at 03:15 the `cleanupJob` deletes what is no longer needed, so no tabl
 |---|---|
 | `outbox_events` | Events sent more than 7 days ago (pending events are never deleted) |
 | `login_attempts` | Rows neither locked nor counting recent failures (they change nothing) |
+| `refresh_tokens` | Tokens of sessions that ended (7 days after the login) |
+| `password_resets` | Codes that expired (15 minutes after they were sent) |
 | `batch_*` | Job runs finished more than 90 days ago |
 
 Rows are deleted 1000 at a time, each batch in its own short transaction, so the tables stay available while it runs.
@@ -445,10 +472,13 @@ Content-Type: application/json
 {
   "access_token": "eyJhbGciOiJIUzI1NiJ9...",
   "token_type": "Bearer",
-  "expires_in": 3600
+  "expires_in": 900,
+  "refresh_token": "hX3k9Qm2..."
 }
 ```
-The token identifies the customer and expires in 1 hour: log in again to get a new one, without sending the old token.
+The access token identifies the customer and expires in 15 minutes. Before or after that, the client gets a new one
+with the refresh token (`POST /auth/refresh`), without asking for the password again. A login lasts 7 days: then the
+refresh token stops working, and the customer logs in again. Keep the refresh token as safe as a password.
 
 **Errors**
 | Status | When |
@@ -456,7 +486,43 @@ The token identifies the customer and expires in 1 hour: log in again to get a n
 | `400` | `email` or `password` missing |
 | `401` | Wrong e-mail or password (the answer does not tell which) |
 | `422` | `email` has an invalid format |
-| `429` | 5 failures with this e-mail in 15 minutes: it is locked for 15 minutes, even for the right password. The `Retry-After` header says how many seconds are left. Unknown e-mails are locked the same way, so the lock reveals nothing |
+| `429` | 5 failures with this e-mail in 15 minutes: it is locked for 15 minutes, even for the right password. The `Retry-After` header says how many seconds are left. Unknown e-mails are locked the same way, so the lock reveals nothing. Also: more than 30 logins from the same address (IPv6: the same /64 network) in 15 minutes, whatever the e-mails. Refused before checking anything, so it does not count as a failure of the e-mail |
+
+### Renew the access token
+Exchanges the refresh token for a new access token and a new refresh token. Public: the refresh token is the proof.
+```http
+POST /auth/refresh
+Content-Type: application/json
+
+{
+  "refresh_token": "hX3k9Qm2..."
+}
+```
+**Response:** `200 OK`, the same body as the login, with a **new** `refresh_token`.
+
+Each refresh token works once (rotation): keep the new one. Using one a second time means two clients have it, one
+of them probably a thief, so the whole session ends and every device of that login has to log in again. The session
+does not get longer with each refresh: it ends 7 days after the login.
+
+**Errors**
+| Status | When |
+|---|---|
+| `400` | `refresh_token` missing |
+| `401` | Unknown, already used, revoked (logout or password change) or expired. The answer is the same for all of them: log in again |
+
+### Log out
+Ends the session of the refresh token, on this device only.
+```http
+POST /auth/logout
+Content-Type: application/json
+
+{
+  "refresh_token": "hX3k9Qm2..."
+}
+```
+**Response:** `204 No Content`, also for a token that is unknown or already ended (the answer reveals nothing).
+It does not need the access token, which may have expired. The access token already issued works until it expires
+(15 minutes at most): the client throws it away.
 
 ### Change password
 Changes the password of the logged-in customer, who confirms the current one.
@@ -473,7 +539,8 @@ Content-Type: application/json
 **Response:** `204 No Content`.
 
 A wrong current password counts as a failed login of the customer's e-mail: a stolen token is not enough to guess
-the password without limit. Tokens issued before the change stay valid until they expire (at most 1 hour).
+the password without limit. The change ends every session of the customer, on every device (all refresh tokens):
+they log in again with the new password. Access tokens already issued work until they expire (15 minutes at most).
 
 **Errors**
 | Status | When |
@@ -481,6 +548,43 @@ the password without limit. Tokens issued before the change stay valid until the
 | `400` | `current_password` or `new_password` missing |
 | `422` | The current password is wrong, or the new one is too short, too long or the same as the current one |
 | `429` | The e-mail is locked by too many failures, here or in the login. The `Retry-After` header says how many seconds are left |
+
+### Reset a forgotten password
+Two steps, without the current password nor a token. First, ask for a code:
+```http
+POST /auth/password-reset
+Content-Type: application/json
+
+{
+  "email": "joao.pereira@example.com"
+}
+```
+**Response:** `202 Accepted`, the same whether the e-mail belongs to a customer or not (the answer reveals nothing).
+
+A customer gets an e-mail with an 8-digit code (locally, at <http://localhost:8025>). It works once, for 15 minutes.
+A new code can be asked once a minute, and replaces the previous one. Then choose the new password with it:
+```http
+POST /auth/password-reset/confirm
+Content-Type: application/json
+
+{
+  "email": "joao.pereira@example.com",
+  "code": "04817263",
+  "new_password": "my-new-password-456"
+}
+```
+**Response:** `204 No Content`.
+
+After 5 wrong codes, the code stops working, even the right one: ask for a new one. The reset ends every session of
+the customer, as a password change does, and unlocks the e-mail if someone locked it guessing passwords. It also
+works for customers registered before passwords existed: it creates their password.
+
+**Errors**
+| Status | When |
+|---|---|
+| `400` | `email`, `code` or `new_password` missing |
+| `422` | The e-mail has an invalid format; the code is wrong, expired, already used or was tried too many times (the answer does not tell which, nor whether the e-mail belongs to a customer); or the new password is too short or too long |
+| `429` | More than 20 requests and codes from the same address in 15 minutes. The `Retry-After` header says how many seconds are left |
 
 ### Find customer by Id
 Only your own data: the `id` must be the one of the logged-in customer (`404` otherwise).

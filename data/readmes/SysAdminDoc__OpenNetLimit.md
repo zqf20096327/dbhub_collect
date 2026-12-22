@@ -5,7 +5,7 @@
 <p align="center"><strong>See which apps use your connection. Set the limits that matter.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/SysAdminDoc/OpenNetLimit/releases/latest"><img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-27C7F3?style=flat-square"></a>
+  <a href="https://github.com/SysAdminDoc/OpenNetLimit/releases/latest"><img alt="Version 1.2.0" src="https://img.shields.io/badge/version-1.2.0-27C7F3?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-4BE5A2?style=flat-square"></a>
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0A84FF?style=flat-square">
   <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10.0-6D4AFF?style=flat-square">
@@ -52,15 +52,19 @@ Use it when a download is wrecking a call or when a background app is chewing th
 |---|---|
 | ![OpenNetLimit first-run setup](assets/screenshots/01-first-run.png) | ![OpenNetLimit bandwidth history](assets/screenshots/03-bandwidth-history.png) |
 
-| Focused limit editor | Full light theme |
+| Rules and alerts | Focused limit editor |
 |---|---|
-| ![OpenNetLimit limit editor](assets/screenshots/04-set-limit.png) | ![OpenNetLimit light theme](assets/screenshots/05-light-theme.png) |
+| ![OpenNetLimit rules and alerts](assets/screenshots/06-rules.png) | ![OpenNetLimit limit editor](assets/screenshots/04-set-limit.png) |
+
+| Full light theme | |
+|---|---|
+| ![OpenNetLimit light theme](assets/screenshots/05-light-theme.png) | |
 
 ## Download
 
-Most people want the installer, `OpenNetLimit-v1.1.0-setup-win-x64.exe`. It sets up the service and a Start menu entry. The ZIP holds the same build for running from a folder you pick. Both are self-contained Windows x64 builds, so you don't need to install .NET. They don't run on Arm PCs, since WinDivert has no Arm driver, and the installer says so.
+Most people want the installer, `OpenNetLimit-v1.2.0-setup-win-x64.exe`. It sets up the service and a Start menu entry. The ZIP holds the same build for running from a folder you pick. Both are self-contained Windows x64 builds, so you don't need to install .NET. They don't run on Arm PCs, since WinDivert has no Arm driver, and the installer says so.
 
-[Download OpenNetLimit 1.1.0](https://github.com/SysAdminDoc/OpenNetLimit/releases/latest)
+[Download OpenNetLimit 1.2.0](https://github.com/SysAdminDoc/OpenNetLimit/releases/latest)
 
 Every download has a SHA-256 checksum file beside it. Check the file against it if you got it anywhere other than this repository.
 
@@ -71,6 +75,8 @@ Once a day the app asks GitHub whether there's a newer release. When there is, a
 1. Run the setup exe and accept the administrator prompt (English, Spanish, and Simplified Chinese are supported, with optional tasks to add `onl` to `PATH` and start the UI minimized at sign-in).
 2. Open OpenNetLimit from the Start menu, or leave the box at the end of setup ticked.
 3. Right-click an application in the traffic list to set or remove its limit.
+
+Changing limits and rules takes administrator rights. If the status bar says Read-only, select **Restart as Administrator** next to it or at the top of the right-click menu.
 
 The service starts with Windows. Uninstall it from Settings > Apps like any other program. Your rules and traffic history in `%ProgramData%\OpenNetLimit` stay where they are.
 
