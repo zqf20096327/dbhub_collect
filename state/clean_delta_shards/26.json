@@ -47834,5 +47834,1785 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "b96274721d1f+2": {
+  "fn": "apache/iotdb-mcp-server",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "English | 中文"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    37,
+    3,
+    37
+   ],
+   [
+    "replace",
+    37,
+    38,
+    37,
+    38,
+    [
+     "the same rules. See session policy administration"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    47,
+    38,
+    47
+   ],
+   [
+    "replace",
+    47,
+    50,
+    47,
+    50,
+    [
+     " - `FROM` targets use explicit `root...` paths.",
+     " - Projection expressions should usually use measurement names instead of full `root...` paths.",
+     " - `IOTDB_DATABASE` is only a connection/session hint; tree SQL still needs explicit root paths."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    50,
+    51
+   ],
+   [
+    "replace",
+    51,
+    53,
+    51,
+    53,
+    [
+     " - `FROM` targets use table names in the current database.",
+     " - Projection expressions use column names."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    57,
+    53,
+    57
+   ],
+   [
+    "replace",
+    57,
+    70,
+    57,
+    70,
+    [
+     " - Execute SHOW/COUNT queries to read metadata from the database",
+     " - Input:",
+     " - `query_sql` (string): The SHOW/COUNT SQL query to execute",
+     " - Supported query types:",
+     " - SHOW DATABASES [path]",
+     " - SHOW TIMESERIES [path]",
+     " - SHOW CHILD PATHS [path]",
+     " - SHOW CHILD NODES [path]",
+     " - SHOW DEVICES [path]",
+     " - COUNT TIMESERIES [path]",
+     " - COUNT NODES [path]",
+     " - COUNT DEVICES [path]",
+     " - Returns: Query results as array of objects"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    70,
+    71
+   ],
+   [
+    "replace",
+    71,
+    77,
+    71,
+    77,
+    [
+     " - Execute SELECT queries to read data from the database",
+     " - Input:",
+     " - `query_sql` (string): The SELECT SQL query to execute (using TREE dialect, time using ISO 8601 format, e.g. 2017-11-01T00:08:00.000)",
+     " - Supported functions:",
+     " - SUM, COUNT, MAX_VALUE, MIN_VALUE, AVG, VARIANCE, MAX_TIME, MIN_TIME, etc.",
+     " - Returns: Query results as array of objects"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    77,
+    78
+   ],
+   [
+    "replace",
+    78,
+    91,
+    78,
+    91,
+    [
+     " - Execute multiple readonly SQL statements in parallel and store each result in ResultStore",
+     " - Input:",
+     " - `sqls` (array): Explicit single SQL statements, or",
+     " - `sql_template` + `param_sets`: Repeated SQL template with parameter objects",
+     " - `max_concurrency` (integer): Concurrent statement limit, default 4",
+     " - `worker_pool_size` (integer): Thread worker pool size, default follows concurrency and is capped by `IOTDB_SQL_EXECUTOR_BATCH_MAX_WORKER_POOL_SIZE` (default 16)",
+     " - `per_item_timeout_ms` (integer): Per-statement wait timeout, default 60000",
+     " - `batch_timeout_ms` (integer): Whole-batch wait timeout, default 300000",
+     " - `max_result_rows_per_item` / `max_result_bytes_per_item`: Per-statement result quota, defaults 10000 rows and 16 MiB",
+     " - `max_batch_result_rows` / `max_batch_result_bytes`: Whole-batch result quota, defaults 100000 rows and 64 MiB",
+     " - Template placeholders:",
+     " - `{{name}}` for SQL literals, `{{name:path}}` for IoTDB paths, `{{name:identifier}}` for SQL identifiers",
+     " - Returns: Batch summary plus per-statement `result_id`, row count, preview rows, and paging metadata"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    91,
+    92
+   ],
+   [
+    "replace",
+    92,
+    99,
+    92,
+    99,
+    [
+     " - Read multiple ResultStore pages in one MCP call",
+     " - Input:",
+     " - `pages` (array): Page request objects with `result_id` plus optional `cursor`, `offset`, `limit`, and `owner_session_id`",
+     " - `default_limit` (integer): Default page size for items without `limit`",
+     " - `max_pages` / `max_total_rows`: Per-call quotas, defaults 32 pages and 10000 rows",
+     " - `continue_on_error` (boolean): Return per-item errors instead of aborting, default true",
+     " - Returns: Batch page summary plus per-page rows, cursors, and errors"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    99,
+    100
+   ],
+   [
+    "replace",
+    100,
+    106,
+    100,
+    106,
+    [
+     " - Execute a query and export the results to a CSV or Excel file",
+     " - Input:",
+     " - `query_sql` (string): The SQL query to execute (using TREE dialect)",
+     " - `format` (string): Export format, either \"csv\" or \"excel\" (default: \"csv\")",
+     " - `filename` (string): Optional filename for the exported file. If not provided, a unique filename will be generated.",
+     " - Returns: Information about the exported file and a preview of the data (max 10 rows)"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    107,
+    106,
+    107
+   ],
+   [
+    "replace",
+    107,
+    115,
+    107,
+    115,
+    [
+     " - Execute AINode `CALL INFERENCE(...)` SQL and return the result set",
+     " - Input:",
+     " - `inference_sql` (string): A single Tree-dialect SQL statement starting with `CALL INFERENCE`",
+     " - Validates model id, quoted input SELECT SQL, explicit non-wildcard columns,",
+     " and supported parameters (`generateTime`, `outputLength`) before execution",
+     " - Permission metadata: model management is reported through the advisory MCP",
+     " policy layer. In strict mode, `IOTDB_ENABLE_MODEL_MANAGEMENT=true` and",
+     " `IOTDB_MODEL_ALLOWED_USERS` are enforced."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    115,
+    116
+   ],
+   [
+    "replace",
+    116,
+    122,
+    116,
+    122,
+    [
+     " - Build and validate AINode `CALL INFERENCE(...)` SQL from structured fields",
+     " - Input:",
+     " - `model_id` (string): Registered AINode model id",
+     " - `input_sql` (string): Bounded Tree-dialect SELECT query used as model input",
+     " - `output_length` (int): Forecast output length (default: 96)",
+     " - `generate_time` (bool): Whether to request a Time column (default: false)"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    126,
+    122,
+    126
+   ],
+   [
+    "replace",
+    126,
+    127,
+    126,
+    127,
+    [
+     " - Execute `SHOW FUNCTIONS` for the selected IoTDB target."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    128,
+    127,
+    128
+   ],
+   [
+    "replace",
+    128,
+    131,
+    128,
+    131,
+    [
+     " - Build a read-only UDF `SELECT` from structured inputs.",
+     " - Tree form: `SELECT UDF(measurement, \"k\"=\"v\") FROM root.sg.d1 ...`",
+     " - Table form: `SELECT UDF(column, \"k\"=\"v\") FROM table ...`"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    132,
+    131,
+    132
+   ],
+   [
+    "replace",
+    132,
+    133,
+    132,
+    133,
+    [
+     " - Execute the validated UDF query and return a ResultStore-backed preview."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    133,
+    134
+   ],
+   [
+    "replace",
+    134,
+    135,
+    134,
+    135,
+    [
+     " - Execute the validated UDF query and export the result set to CSV or Excel."
+    ]
+   ],
+   [
+    "equal",
+    135,
+    145,
+    135,
+    145
+   ],
+   [
+    "replace",
+    145,
+    149,
+    145,
+    149,
+    [
+     " - Execute SELECT queries to read data from the database",
+     " - Input:",
+     " - `query_sql` (string): The SELECT SQL query to execute (using TABLE dialect, time using ISO 8601 format, e.g. 2017-11-01T00:08:00.000)",
+     " - Returns: Query results as array of objects"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    154,
+    149,
+    154
+   ],
+   [
+    "replace",
+    154,
+    157,
+    154,
+    157,
+    [
+     " - Get a list of all tables in the database",
+     " - No input required",
+     " - Returns: Array of table names"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    160,
+    157,
+    160
+   ],
+   [
+    "replace",
+    160,
+    164,
+    160,
+    164,
+    [
+     " - View schema information for a specific table",
+     " - Input:",
+     " - `table_name` (string): Name of table to describe",
+     " - Returns: Array of column definitions with names and types"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    166,
+    164,
+    166
+   ],
+   [
+    "replace",
+    166,
+    172,
+    166,
+    172,
+    [
+     " - Execute a query and export the results to a CSV or Excel file",
+     " - Input:",
+     " - `query_sql` (string): The SQL query to execute (using TABLE dialect)",
+     " - `format` (string): Export format, either \"csv\" or \"excel\" (default: \"csv\")",
+     " - `filename` (string): Optional filename for the exported file. If not provided, a unique filename will be generated.",
+     " - Returns: Information about the exported file and a preview of the data (max 10 rows)"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    177,
+    172,
+    177
+   ],
+   [
+    "replace",
+    177,
+    191,
+    177,
+    191,
+    [
+     "|Option|Environment Variable|Default Value|Description|",
+     "|-------------|--------------------|-------------|--------------------------------|",
+     "|--host|IOTDB_HOST|127.0.0.1|IoTDB host address|",
+     "|--port|IOTDB_PORT|6667|IoTDB port|",
+     "|--user|IOTDB_USER|root|IoTDB username|",
+     "|--password|IOTDB_PASSWORD|empty|IoTDB password|",
+     "|--database|IOTDB_DATABASE|test|Table dialect: current database name. Tree dialect: optional session/root scope hint; queries still use explicit `root...` paths.|",
+     "|--sql-dialect|IOTDB_SQL_DIALECT|table|SQL dialect: tree or table|",
+     "|--export-path|IOTDB_EXPORT_PATH|/tmp|Path for exporting query results|",
+     "|--mcp-transport|IOTDB_MCP_TRANSPORT|stdio|MCP transport: stdio or streamable-http|",
+     "|--mcp-http-host|IOTDB_MCP_HTTP_HOST|127.0.0.1|MCP HTTP listen address (not the IoTDB host)|",
+     "|--mcp-http-port|IOTDB_MCP_HTTP_PORT|8000|MCP HTTP listen port|",
+     "|--mcp-http-path|IOTDB_MCP_HTTP_PATH|/mcp|MCP HTTP endpoint path|",
+     "|—|IOTDB_MCP_HTTP_TOKEN|empty|Optional static Bearer token for HTTP transport|"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    250,
+    191,
+    250
+   ],
+   [
+    "replace",
+    250,
+    257,
+    250,
+    251,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    257,
+    281,
+    251,
+    275
+   ],
+   [
+    "replace",
+    281,
+    300,
+    275,
+    276,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    300,
+    337,
+    276,
+    313
+   ],
+   [
+    "replace",
+    337,
+    345,
+    313,
+    314,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    355,
+    314,
+    324
+   ],
+   [
+    "replace",
+    355,
+    357,
+    324,
+    326,
+    [
+     " address triggers a startup warning because every client that can reach it can",
+     " call IoTDB tools with the server's credentials and policy."
+    ]
+   ],
+   [
+    "equal",
+    357,
+    358,
+    326,
+    327
+   ],
+   [
+    "replace",
+    358,
+    360,
+    327,
+    329,
+    [
+     " share the runtime policy, the active target, and approval state. Do not expose",
+     " one instance to clients at different trust levels."
+    ]
+   ],
+   [
+    "equal",
+    360,
+    361,
+    329,
+    330
+   ],
+   [
+    "replace",
+    361,
+    363,
+    330,
+    332,
+    [
+     " on loopback. `IOTDB_MCP_HTTP_TOKEN` is optional, but should be set on",
+     " multi-user hosts; it is a static shared token, not OAuth."
+    ]
+   ],
+   [
+    "equal",
+    363,
+    364,
+    332,
+    333
+   ],
+   [
+    "replace",
+    364,
+    365,
+    333,
+    334,
+    [
+     " with `403` to mitigate DNS rebinding."
+    ]
+   ],
+   [
+    "equal",
+    365,
+    366,
+    334,
+    335
+   ],
+   [
+    "replace",
+    366,
+    372,
+    335,
+    341,
+    [
+     " and returns `421` for hosts it does not recognize. A reverse proxy on the",
+     " same host must forward `Host: 127.0.0.1:<port>` or add the public hostname",
+     " to `FASTMCP_HTTP_ALLOWED_HOSTS` (for example",
+     " `FASTMCP_HTTP_ALLOWED_HOSTS='[\"mcp.example.com\"]'`); binding to a",
+     " non-loopback address (for example in a container) is not subject to this",
+     " loopback protection."
+    ]
+   ],
+   [
+    "equal",
+    372,
+    380,
+    341,
+    349
+   ],
+   [
+    "replace",
+    380,
+    387,
+    349,
+    350,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    387,
+    409,
+    350,
+    372
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "5bb53618c850+2": {
+  "fn": "culpritsql/culprit-sql-studio",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Culprit SQL Studio"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Culprit SQL Studio "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    6,
+    [
+     " Find database bottlenecks, with the evidence to fix them. ",
+     " A desktop app and CLI for database performance analysis on macOS, Linux and Windows."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    26,
+    7,
+    15,
+    [
+     " SQL Server",
+     " PostgreSQL",
+     " TimescaleDB",
+     " YugabyteDB",
+     " MySQL",
+     " MariaDB",
+     " ClickHouse",
+     " SQLite"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    15,
+    16
+   ],
+   [
+    "replace",
+    27,
+    39,
+    16,
+    20,
+    [
+     " MCP server",
+     " macOS, Linux and Windows",
+     " CI",
+     " MIT license"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    20,
+    21
+   ],
+   [
+    "replace",
+    40,
+    53,
+    21,
+    41,
+    [
+     " Download ·",
+     " Quick start ·",
+     " Features ·",
+     " Providers ·",
+     " Collector &amp; Fleet ·",
+     " Agents &amp; CI ·",
+     " Guide ",
+     " culpritsql.com ·",
+     " Live Fleet Demo ·",
+     " Live Plan &amp; .xel Analyzer",
+     "",
+     " English ·",
+     " 简体中文 ·",
+     " 日本語 ·",
+     " 한국어 ·",
+     " Русский ·",
+     " Deutsch ·",
+     " Español ·",
+     " Français ·",
+     " Português"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    56,
+    41,
+    44
+   ],
+   [
+    "replace",
+    56,
+    60,
+    44,
+    45,
+    [
+     " Database dashboard with a timeline, ranked findings, expensive queries, waits and current activity"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    63,
+    45,
+    48
+   ],
+   [
+    "replace",
+    63,
+    64,
+    48,
+    49,
+    [
+     "Download the desktop app or standalone CLI. In the app, add a connection or open a SQLite file to see its dashboard."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    75,
+    49,
+    60
+   ],
+   [
+    "replace",
+    75,
+    77,
+    60,
+    61,
+    [
+     " Try the interface with demo data "
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    61,
+    62
+   ],
+   [
+    "replace",
+    78,
+    79,
+    62,
+    63,
+    [
+     "The browser demo uses included snapshots and needs no database connection. Install Bun and the browser package build tools to enable the editor."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    91,
+    63,
+    75
+   ],
+   [
+    "delete",
+    91,
+    93,
+    75,
+    75
+   ],
+   [
+    "equal",
+    93,
+    95,
+    75,
+    77
+   ],
+   [
+    "replace",
+    95,
+    96,
+    77,
+    78,
+    [
+     "|Provider|Sources and capabilities|"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    78,
+    79
+   ],
+   [
+    "replace",
+    97,
+    105,
+    79,
+    87,
+    [
+     "|**SQL Server / Azure SQL**|Query Store, plan cache, DMVs and retained deadlock events|",
+     "|**PostgreSQL / Amazon RDS**|`pg_stat_statements`, catalog/statistics views, EXPLAIN and hypothetical indexes through HypoPG|",
+     "|**TimescaleDB**|PostgreSQL sources plus hypertable sizes and managed/compressed chunks|",
+     "|**YugabyteDB**|Native YSQL/DocDB counters, DIST plans, sharding and scoped activity sources|",
+     "|**MySQL**|`performance_schema`, `sys`, EXPLAIN and the slow query log|",
+     "|**MariaDB**|Performance schema, slow log, user statistics, MariaDB plans and lock views|",
+     "|**ClickHouse**|Logged initial queries (`system.query_log`), MergeTree parts/merges, mutations, replication and `EXPLAIN PLAN`|",
+     "|**SQLite**|Read-only file inspection, `EXPLAIN QUERY PLAN` and framework query logs|"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    87,
+    88
+   ],
+   [
+    "replace",
+    106,
+    107,
+    88,
+    89,
+    [
+     "Features depend on the engine, enabled sources and your login’s permissions. Missing sources appear with a reason and setup guidance. See Engine parity for the feature comparison and verified versions."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    114,
+    89,
+    96
+   ],
+   [
+    "replace",
+    114,
+    115,
+    96,
+    97,
+    [
+     "|Area|Examples of what Culprit checks|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    97,
+    98
+   ],
+   [
+    "replace",
+    116,
+    120,
+    98,
+    102,
+    [
+     "|Query performance|Expensive joins, plan regressions, parameter-sensitive plans, index-blocking type conversions, N+1 patterns, failures, timeouts and spills|",
+     "|Indexes and schema|Missing, unused, duplicate and overlapping indexes; unindexed foreign keys; partition hazards|",
+     "|Maintenance and capacity|Stale statistics, dead tuples, table bloat, large rows, sequence exhaustion and transaction-ID wraparound risk|",
+     "|Database health|Hot rows, table-lock escalation, storage latency, page checksum corruption, connection churn, replication lag and settings|"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    125,
+    102,
+    107
+   ],
+   [
+    "replace",
+    125,
+    129,
+    107,
+    108,
+    [
+     " A finding with query evidence, a relevant plan step, a suggested fix and verification steps"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    136,
+    108,
+    115
+   ],
+   [
+    "replace",
+    136,
+    140,
+    115,
+    116,
+    [
+     " Queries ranked by database time, with a selected query’s execution plan, insights and operator details"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    147,
+    116,
+    123
+   ],
+   [
+    "replace",
+    147,
+    151,
+    123,
+    124,
+    [
+     " A period comparison showing slower, new and improved queries with changes in database time and execution counts"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    154,
+    124,
+    127
+   ],
+   [
+    "replace",
+    154,
+    155,
+    127,
+    128,
+    [
+     "Paste, drop or open a plan or event capture from another tool—or inspect it in the browser at explain.culpritsql.com: SQL Server `.sqlplan` and `.xel`, PostgreSQL EXPLAIN text or JSON, YugabyteDB DIST output, MySQL/MariaDB plans or ClickHouse `EXPLAIN PLAN json=1`. Compare two versions with synchronized diagrams and highlighted changes in operators, access paths, row estimates and cost."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    158,
+    128,
+    131
+   ],
+   [
+    "replace",
+    158,
+    162,
+    131,
+    132,
+    [
+     " Two plans side by side with an explanation of their differences and highlighted changed operators"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    169,
+    132,
+    139
+   ],
+   [
+    "replace",
+    169,
+    173,
+    139,
+    140,
+    [
+     " Live sessions with an open transaction and the blocked sessions waiting behind it"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    176,
+    140,
+    143
+   ],
+   [
+    "replace",
+    176,
+    177,
+    143,
+    144,
+    [
+     "|Feature|What it includes|"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    144,
+    145
+   ],
+   [
+    "replace",
+    178,
+    190,
+    145,
+    157,
+    [
+     "|**Index advisor**|Workload-based index candidates, duplicate/overlapping/unused indexes, and the write cost of keeping them|",
+     "|**SQL editor**|Persistent tabs, schema-aware completion, saved queries, estimated and measured plans, and inline migration warnings with quick fixes|",
+     "|**Migration linter**|Offline checks against saved snapshots; supported DDL rewrites for concurrent or online operations|",
+     "|**Where time goes**|Wait categories connected to queries, plus a live sample to compare with the recorded workload|",
+     "|**Health signals**|Memory, compiles, connections, row locks, per-file storage latency, replication and cloud limits|",
+     "|**Schema explorer**|Table sizes, indexes and usage; compare columns, indexes, foreign keys, triggers, constraints and partition bounds across environments, with SQL to reconcile differences|",
+     "|**Connections**|Connection strings and imports from Azure Data Studio, VS Code, DBeaver and DataGrip|",
+     "|**Discovery and SSH**|Find Azure and AWS databases with your CLI login; connect through an SSH jump host|",
+     "|**Offline reports**|Saved scans, trends, historical comparisons and shared snapshots you can inspect without a database connection|",
+     "|**Archives**|Read-only incident, time-window and execution-plan investigation over published Azure Data Explorer (ADX) and ClickHouse telemetry warehouses|",
+     "|**Keyboard navigation**|A command palette (⌘K / Ctrl+K), view shortcuts, query tabs and actions|",
+     "|**Languages**|English, Simplified Chinese (简体中文), Japanese (日本語), Korean (한국어), Russian (Русский), German (Deutsch), Spanish (Español), French (Français) and Portuguese (Português)|"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    201,
+    157,
+    168
+   ],
+   [
+    "replace",
+    201,
+    205,
+    168,
+    169,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    224,
+    169,
+    188
+   ],
+   [
+    "replace",
+    224,
+    225,
+    188,
+    189,
+    [
+     "- **Web console:** **fleet.culpritsql.com** (or self-host **culprit-fleet**)"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    228,
+    189,
+    192
+   ],
+   [
+    "replace",
+    228,
+    229,
+    192,
+    193,
+    [
+     "Collector &amp; warehouse architecture → · Kubernetes Helm chart →"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    253,
+    193,
+    217
+   ],
+   [
+    "replace",
+    253,
+    259,
+    217,
+    218,
+    [
+     " An agent query approval showing the exact SQL, connection, row and time limits, and controls to deny or run once"
+    ]
+   ],
+   [
+    "equal",
+    259,
+    260,
+    218,
+    219
+   ],
+   [
+    "replace",
+    260,
+    261,
+    219,
+    220,
+    [
+     "Agent setup, permissions and audit details →"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    289,
+    220,
+    248
+   ],
+   [
+    "replace",
+    289,
+    290,
+    248,
+    249,
+    [
+     "Use a database login with the permissions your workflow needs. The safety guide and provider documentation explain the collection, planning and execution boundaries."
+    ]
+   ],
+   [
+    "equal",
+    290,
+    293,
+    249,
+    252
+   ],
+   [
+    "replace",
+    293,
+    294,
+    252,
+    253,
+    [
+     "Culprit is built with Rust, Tauri and React. The app, CLI and MCP server share one analysis engine. Add custom checks or database providers through the Rust API without forking; language catalogs supply the user-facing text."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    253,
+    254
+   ],
+   [
+    "replace",
+    295,
+    297,
+    254,
+    255,
+    [
+     " Build from source "
+    ]
+   ],
+   [
+    "equal",
+    297,
+    298,
+    255,
+    256
+   ],
+   [
+    "replace",
+    298,
+    299,
+    256,
+    257,
+    [
+     "Install Rust stable and Bun. Linux also needs the platform dependencies."
+    ]
+   ],
+   [
+    "equal",
+    299,
+    304,
+    257,
+    262
+   ],
+   [
+    "replace",
+    304,
+    311,
+    262,
+    263,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    312,
+    263,
+    264
+   ],
+   [
+    "delete",
+    312,
+    314,
+    264,
+    264
+   ],
+   [
+    "equal",
+    314,
+    317,
+    264,
+    267
+   ],
+   [
+    "replace",
+    317,
+    323,
+    267,
+    273,
+    [
+     "- **Guide:** every check and command, the agent setup, measured speed, safety details and how to extend Culprit",
+     "- **Collector and warehouses:** background collection, ADX and ClickHouse schemas, Azure Blob/S3 recovery and Culprit Fleet",
+     "- **Architecture:** the analysis pipeline, the evidence rules every check follows and the crate map",
+     "- **Design:** how the product behaves and why",
+     "- **Coding agents:** MCP tools, permissions, approvals and the audit log",
+     "- **Engine parity:** feature comparison, provider guides, setup and verified versions"
+    ]
+   ],
+   [
+    "equal",
+    323,
+    324,
+    273,
+    274
+   ],
+   [
+    "replace",
+    324,
+    325,
+    274,
+    275,
+    [
+     "Culprit is open source under the MIT license."
+    ]
+   ],
+   [
+    "equal",
+    325,
+    326,
+    275,
+    276
+   ],
+   [
+    "replace",
+    326,
+    332,
+    276,
+    277,
+    [
+     " Made for the people who get paged when the database is slow."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "5afe8e07c61c+2": {
+  "fn": "harlliu/HaroMemory",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    10,
+    4,
+    10,
+    [
+     "CI",
+     "Release",
+     "MCP Registry",
+     "Glama MCP Server",
+     "License: Apache-2.0",
+     "Rust"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    10,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "**English** | 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    15,
+    12,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "HaroMemory is a Rust-native long-term memory engine and Model Context Protocol (MCP) server for local and on-device AI agents (Claude Code, Cursor, Codex, OpenMinis, iOS/Android). Instead of relying on dense vector embeddings—which lose precision on indirect semantics, temporal state changes, and domain metaphors—HaroMemory combines **three-layer structured plaintext storage** in a single SQLite file with **strictly append-only Prefix KV Caching** and **return-size-driven adaptive granularity routing**."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    22,
+    17,
+    18,
+    [
+     " HaroMemory Architecture: Vectorless 3-Layer SQLite + Append-Only Prefix KV Cache + Adaptive Routing"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    25,
+    18,
+    21
+   ],
+   [
+    "replace",
+    25,
+    35,
+    21,
+    29,
+    [
+     "|Capability|**HaroMemory (`haro-mem`)**|Mem0|Zep / Graphiti|Letta (MemGPT)|Classic Vector RAG|",
+     "|:---|:---|:---|:---|:---|:---|",
+     "|**Vector / Graph DB Required**|**None** (single SQLite file)|Vector DB (+ optional Graph DB)|Graph DB (Neo4j / FalkorDB)|Postgres / SQLite + embeddings|Vector DB + embedding model|",
+     "|**Docker / Server Stack**|**None** (single native binary)|Usually / Cloud|Yes / Cloud|Yes (server daemon)|Usually|",
+     "|**Prefix KV Cache Native**|**Yes** (append-only, up to 95% hit)|No|No|Partial (in-context)|No|",
+     "|**Mobile / Edge Footprint**|**`529 KB`** iOS arm64 UniFFI dylib|Python / Cloud API|Server-side|Python server|Heavy (embed runtime + index)|",
+     "|**Zero-Server Multi-Device Sync**|**Yes** (iCloud / Syncthing Op-Log)|Cloud / self-hosted|Cloud / self-hosted|Server-centralized|Manual|",
+     "|**MCP Server Distribution**|**Native binary + GHCR + MCP Registry**|Available|Available|Available|Varies|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    60,
+    29,
+    54
+   ],
+   [
+    "replace",
+    60,
+    61,
+    54,
+    55,
+    [
+     "- Download prebuilt binaries (macOS arm64/x64, Linux glibc & static `musl`, Windows x64, iOS XCFramework) from GitHub Releases."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    71,
+    55,
+    65
+   ],
+   [
+    "replace",
+    71,
+    80,
+    65,
+    66,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    90,
+    66,
+    76
+   ],
+   [
+    "replace",
+    90,
+    94,
+    76,
+    77,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    98,
+    77,
+    81
+   ],
+   [
+    "replace",
+    98,
+    99,
+    81,
+    82,
+    [
+     "> Browse tools & test online with Glama MCP Inspector or find `io.github.harlliu/haromemory` on the Official MCP Registry."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    82,
+    83
+   ],
+   [
+    "replace",
+    100,
+    102,
+    83,
+    84,
+    [
+     " Optional: Zero-Server Multi-Device Sync (iCloud Drive / Syncthing / Dropbox) &amp; Advanced Config "
+    ]
+   ],
+   [
+    "equal",
+    102,
+    114,
+    84,
+    96
+   ],
+   [
+    "delete",
+    114,
+    118,
+    96,
+    96
+   ],
+   [
+    "equal",
+    118,
+    124,
+    96,
+    102
+   ],
+   [
+    "replace",
+    124,
+    128,
+    102,
+    106,
+    [
+     "|System|Recall@5 (60)|Recall (All, 60)|**6-Cat QA (60)**|**Abstention (10)**|**Unified QA (70)**|Avg Ctx Tok|Avg Sess|",
+     "|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|",
+     "|BM25 RAG (Top-5, untruncated)|50/60 (83.3%)|50/60 (83.3%)|47/60 (78.3%)|10/10 (100.0%)|57/70 (81.4%)|15,394|5.00|",
+     "|**HaroMemory `v0.5.0` (`deepseek-flash`)**|**57/60 (95.0%)**|**57/60 (95.0%)**|**55/60 (91.7%)**|**10/10 (100.0%)**|**65/70 (92.9%)**|**4,662 (-69.7%)**|**1.91**|"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    134,
+    106,
+    112
+   ],
+   [
+    "replace",
+    134,
+    140,
+    112,
+    118,
+    [
+     "|System & QA Model|Recall@5 (306)|Recall (All, 306)|**Overall QA (310)**|Multi-hop (80)|Temporal (80)|Open-domain (70)|Single-hop (80)|Avg Ctx Tok|",
+     "|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|",
+     "|BM25 (Top-5) + `deepseek-flash`|187/306 (61.1%)|187/306 (61.1%)|197/310 (63.5%)|35/80 (43.8%)|56/80 (70.0%)|32/70 (45.7%)|74/80 (92.5%)|4,521|",
+     "|**Haro `v0.5.0` + `deepseek-flash`**|**237/306 (77.5%)**|**258/306 (84.3%)**|**236/310 (76.1%)**|**62/80 (77.5%)**|**67/80 (83.8%)**|**36/70 (51.4%)**|71/80 (88.8%)|**2,432 (-46.2%)**|",
+     "|BM25 (Top-5) + `Gemini Neon (High)` *(blinded A/B)*|187/306 (61.1%)|187/306 (61.1%)|220/310 (71.0%)|36/80 (45.0%)|60/80 (75.0%)|51/70 (72.9%)|73/80 (91.2%)|4,521|",
+     "|**Haro `v0.5.0` + `Gemini Neon (High)`** *(blinded A/B)*|**237/306 (77.5%)**|**258/306 (84.3%)**|**266/310 (85.8%)**|**69/80 (86.2%)**|**70/80 (87.5%)**|**53/70 (75.7%)**|**74/80 (92.5%)**|**2,432 (-46.2%)**|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    144,
+    118,
+    122
+   ],
+   [
+    "replace",
+    144,
+    146,
+    122,
+    123,
+    [
+     " Transparent Methodology Disclosures &amp; Exact Reproduction Commands "
+    ]
+   ],
+   [
+    "equal",
+    146,
+    148,
+    123,
+    125
+   ],
+   [
+    "replace",
+    148,
+    152,
+    125,
+    129,
+    [
+     " 1. **Stratified subsets**: LongMemEval-S evaluates 70/500 questions (10 per each of the 6 official categories + 10 `*_abs` abstention items) in a **single unified run**; LoCoMo evaluates 310/1,540 questions across all 10 official conversations (stratified `<= 8/cat`, official `blip_caption` included identically for all systems, with the 4 empty-gold items excluded from the recall denominator = `306`).",
+     " 2. **Judge disclosure**: Built-in `haro_eval` runs use `deepseek-flash` (non-thinking) for both memory/QA and judging under official rubrics. The LoCoMo frontier comparison uses **`Gemini Neon (High)`** on the exact same saved `v0.5.0` and BM25 retrieved contexts with randomized A/B slot blinding.",
+     " 3. **Latency vs. accuracy tradeoff**: Unlike `0 ms` lexical BM25, Haro trades `~3.3–3.4 s` average recall latency (`4.6–5.4` small-model calls, `43–47%` cold-start KV cache hit) for `46–70%` smaller downstream QA prompts and `+11.5 pp` to `+14.8 pp` higher end-to-end QA accuracy.",
+     " 4. **No cross-paper apples-to-oranges claims**: Main tables only compare baselines evaluated inside the same `haro_eval` harness on the identical subset, prompts, and judge."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    157,
+    129,
+    134
+   ],
+   [
+    "replace",
+    157,
+    170,
+    134,
+    135,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    135,
+    136
+   ],
+   [
+    "delete",
+    171,
+    175,
+    136,
+    136
+   ],
+   [
+    "equal",
+    175,
+    178,
+    136,
+    139
+   ],
+   [
+    "replace",
+    178,
+    187,
+    139,
+    146,
+    [
+     "|Problem in Traditional Agent Memory / RAG|How HaroMemory Solves It|",
+     "|:---|:---|",
+     "|Dense embeddings miss metaphors, implicit state & rare domain terms|**Vectorless semantic routing**: a fast LLM selects keywords directly over the global keyword registry|",
+     "|Re-prefilling thousands of keywords/summaries is too slow|**Append-only Prefix KV Cache**: strictly fixed token-boundary-isolated prefix (`system`) + dynamic query (`user`), updated *only* at the tail on new keywords|",
+     "|Fixed `Index -> Summary -> Full` pipeline adds latency when few items match|**Size-Aware Adaptive Granularity Router**: `S_detail <= T_th` goes **Detail-Direct** (1 pass, zero loss); `S_detail > T_th` drops to **Summary-First** screening|",
+     "|Keyword misses or false positives fail silently|**Chunked Sealed-Block Summary Fallback**: historical summary blocks are sealed read-only (immutable KV cache, zero write amplification), scanned in descending hit-rate order with LSM tombstone filtering|",
+     "|Hard to ship on iPhone / Android / Mac simultaneously|**Pure Rust Core + Optional Bundled SQLite + UniFFI Dependency Inversion**: compiles to a **`529 KB` iOS arm64 library** with zero HTTP/TLS/Tokio dependencies|"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    196,
+    146,
+    155
+   ],
+   [
+    "replace",
+    196,
+    198,
+    155,
+    156,
+    [
+     " CLI &amp; Local Development Quick Reference "
+    ]
+   ],
+   [
+    "equal",
+    198,
+    203,
+    156,
+    161
+   ],
+   [
+    "replace",
+    203,
+    228,
+    161,
+    162,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    229,
+    162,
+    163
+   ],
+   [
+    "delete",
+    229,
+    233,
+    163,
+    163
+   ],
+   [
+    "equal",
+    233,
+    239,
+    163,
+    169
+   ],
+   [
+    "replace",
+    239,
+    240,
+    169,
+    170,
+    [
+     "- **Prebuilt XCFramework**: Download `HaroMemoryFFI-<tag>.xcframework.zip` (`aarch64-apple-ios` + `aarch64-apple-ios-sim` + generated `haro_mem_ffi.swift`) directly from GitHub Releases."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    242,
+    170,
+    172
+   ],
+   [
+    "replace",
+    242,
+    244,
+    172,
+    173,
+    [
+     " Swift Host Example &amp; Mobile Build Commands "
+    ]
+   ],
+   [
+    "equal",
+    244,
+    249,
+    173,
+    178
+   ],
+   [
+    "replace",
+    249,
+    256,
+    178,
+    179,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    256,
+    262,
+    179,
+    185
+   ],
+   [
+    "replace",
+    262,
+    294,
+    185,
+    186,
+    [
+     "…（32 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    294,
+    296,
+    186,
+    188
+   ],
+   [
+    "delete",
+    296,
+    300,
+    188,
+    188
+   ],
+   [
+    "equal",
+    300,
+    301,
+    188,
+    189
+   ],
+   [
+    "replace",
+    301,
+    305,
+    189,
+    190,
+    [
+     "HaroMemory (`haro-mem`) is open-source software licensed under the **Apache License, Version 2.0** (LICENSE), designed for zero-friction adoption across on-device apps, local agents, and enterprise infrastructure."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

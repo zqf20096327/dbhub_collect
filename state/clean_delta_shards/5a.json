@@ -40545,5 +40545,2275 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "df01caf38886+2": {
+  "fn": "PerryLink/dsh-library",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "dsh-library 真实工具结果卡片：DeepSeek Harness Web UI 中 library_search 工具调用展开后的输入参数与工具真实返回的检索结果（Library dsh-library-docs: 3 result(s)，带 [1]…[3] 标记的命中片段；同一轮 2 次 library_add 把仓内 compatibility.md / storage-batching.md 入库，共 3+13 个 chunk）"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    3,
+    [
+     " 真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>library_search</code> 工具结果的真实渲染——输入是查询与库名，输出是工具真实返回的带 [n] 标记命中片段（3 条结果，来自仓内 compatibility.md 与 storage-batching.md 的真实段落）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。 "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    16,
+    3,
+    14
+   ],
+   [
+    "replace",
+    16,
+    17,
+    14,
+    15,
+    [
+     "安装 · 配置 · FAQ · 简体中文 · English · Español · Português · हिन्दी"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    15,
+    16
+   ],
+   [
+    "replace",
+    18,
+    23,
+    16,
+    21,
+    [
+     "License",
+     "DSH",
+     "npm",
+     "CI",
+     "Node"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    21,
+    22
+   ],
+   [
+    "replace",
+    24,
+    30,
+    22,
+    28,
+    [
+     "Stars",
+     "npm downloads",
+     "dshfind",
+     "OpenSSF Scorecard",
+     "DSH Market",
+     "Gitee"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    35,
+    28,
+    33
+   ],
+   [
+    "replace",
+    35,
+    38,
+    33,
+    34,
+    [
+     " 社区插件，与 DeepSeek 官方无关。唯一仓库：<https://github.com/PerryLink/dsh-library>（Gitee 为镜像）。 "
+    ]
+   ],
+   [
+    "equal",
+    38,
+    41,
+    34,
+    37
+   ],
+   [
+    "replace",
+    41,
+    42,
+    37,
+    38,
+    [
+     "dsh-library 终端输出示意渲染"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    49,
+    38,
+    45
+   ],
+   [
+    "replace",
+    49,
+    53,
+    45,
+    46,
+    [
+     " dsh-library 结构图：中间一条 dsh_library 存储域横条（documents / chunks / purges 三单元）；上带写入——路径门禁、滑窗切片、嵌入后写进存储域；下带检索——查询与同一存储域的切片一起进入混合打分、MMR 重排、相关性过滤、钉首尾，得到带 [n] 的结果页；页外两条探针分别核验引用与清除"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    67,
+    46,
+    60
+   ],
+   [
+    "replace",
+    67,
+    68,
+    60,
+    61,
+    [
+     " > 如果 pnpm 对本包报 `ERR_PNPM_IGNORED_BUILDS`（esbuild 平台二进制文件的无害校验），在 `pnpm-workspace.yaml` 中加入 `allowBuilds: { esbuild: true }`——`dsh` CLI 会打印确切片段。"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    77,
+    61,
+    70
+   ],
+   [
+    "replace",
+    77,
+    78,
+    70,
+    71,
+    [
+     " 然后让 agent 导入第一篇文档并提问："
+    ]
+   ],
+   [
+    "equal",
+    78,
+    85,
+    71,
+    78
+   ],
+   [
+    "replace",
+    85,
+    87,
+    78,
+    79,
+    [
+     " 从 DSH Desktop 市场安装 "
+    ]
+   ],
+   [
+    "equal",
+    87,
+    89,
+    79,
+    81
+   ],
+   [
+    "delete",
+    89,
+    91,
+    81,
+    81
+   ],
+   [
+    "equal",
+    91,
+    104,
+    81,
+    94
+   ],
+   [
+    "replace",
+    104,
+    105,
+    94,
+    95,
+    [
+     "|工具|说明|"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    95,
+    96
+   ],
+   [
+    "replace",
+    106,
+    113,
+    96,
+    103,
+    [
+     "|`library_add`|`{ path, library, name?, background? }` → 文档 id 或后台 jobId；支持 `.md`/`.txt`/`.pdf`/`.docx`，文件经 harness 文件系统服务读取|",
+     "|`library_remove`|`{ library, documentId }` → 删除摘要 + 清除判定（残留即报告）|",
+     "|`library_list`|`{ library? }` → 文档元数据（绝不含正文）|",
+     "|`library_search`|`{ query, library, topK?, inject?, citeHint? }` → 带 `[n]` 标记的排序命中；`inject: true` 注入调用 agent|",
+     "|`library_cite_check`|`{ library, query, answer }` → 逐条引用有效/无效判定（模糊 + 语义）|",
+     "|`library_diagnose`|`{ library }` → 切片统计、重复、自检索、中段惩罚|",
+     "|`/library [name]`|命令：每个知识库的文档/切片摘要|"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    162,
+    103,
+    152
+   ],
+   [
+    "replace",
+    162,
+    163,
+    152,
+    153,
+    [
+     "|键|默认值|含义|"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    164,
+    153,
+    154
+   ],
+   [
+    "replace",
+    164,
+    177,
+    154,
+    167,
+    [
+     "|`chunkSize`|`900`|滑窗切片大小（字符，≤ 4000）|",
+     "|`chunkOverlap`|`120`|相邻窗口重叠；必须小于 `chunkSize`|",
+     "|`maxFileBytes`|`5242880`|超过该大小的文件在 `library_add` 被拒绝|",
+     "|`maxSyncChunks`|`360`|超过该切片数的 `library_add` 自动转后台任务（需 `ctx.jobs` 与 agent owner）；`background: false` 强制同步|",
+     "|`embedding.preset`|`custom`|`hash` / `ollama` / `openai` / `custom`；只填默认值，显式字段优先|",
+     "|`embedding.provider`|`hash`|嵌入后端：`hash`（内置，零下载）、`command`（外部子进程）、`ollama`（本地，不可用降级回 hash）、`openai`（OpenAI 兼容 `/embeddings`）|",
+     "|`embedding.openaiBaseUrl` / `openaiModel`|`https://api.openai.com/v1` / `text-embedding-3-small`|OpenAI 兼容端点与模型|",
+     "|`embedding.openaiApiKeyEnv`|`OPENAI_API_KEY`|存 key 的环境变量名；key 不落配置|",
+     "|`search.topK`|`8`|完整管线后返回的结果数|",
+     "|`search.fusion`|`rrf`|`rrf` = BM25 + 语义倒数排名融合（按最佳命中归一）；`weighted` = 旧 hybridWeight|",
+     "|`search.hybridWeight`|`0.6`|旧权重，仅在 `search.fusion = weighted` 时使用|",
+     "|`search.minRelevance`|`0.15`|低于该相关性阈值的切片被过滤|",
+     "|`injection.enabled` / `maxChars`|`true` / `12000`|`library_search` 注入行为与预算|"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    167,
+    168
+   ],
+   [
+    "replace",
+    178,
+    180,
+    168,
+    169,
+    [
+     " 完整配置表（21 组键） "
+    ]
+   ],
+   [
+    "equal",
+    180,
+    181,
+    169,
+    170
+   ],
+   [
+    "replace",
+    181,
+    182,
+    170,
+    171,
+    [
+     "|键|默认值|含义|"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    183,
+    171,
+    172
+   ],
+   [
+    "replace",
+    183,
+    210,
+    172,
+    197,
+    [
+     "|`chunkSize`|`900`|滑窗切片大小（字符，≤ 4000）|",
+     "|`chunkOverlap`|`120`|相邻窗口重叠；必须小于 `chunkSize`|",
+     "|`maxFileBytes`|`5242880`|超过该大小的文件在 `library_add` 被拒绝|",
+     "|`maxSyncChunks`|`360`|超过该切片数的 `library_add` 自动转后台任务（需 `ctx.jobs` 与 agent owner）；`background: false` 强制同步|",
+     "|`embedding.dims`|`256`|哈希嵌入维度（≥ 8）|",
+     "|`embedding.preset`|`custom`|`hash` / `ollama` / `openai` / `custom`；只填默认值，显式字段优先|",
+     "|`embedding.provider`|`hash`|嵌入后端：`hash`（内置，零下载）、`command`（外部子进程）、`ollama`（本地，不可用降级回 hash）、`openai`（OpenAI 兼容 `/embeddings`）|",
+     "|`embedding.openaiBaseUrl` / `openaiModel`|`https://api.openai.com/v1` / `text-embedding-3-small`|OpenAI 兼容端点与模型|",
+     "|`embedding.openaiApiKeyEnv`|`OPENAI_API_KEY`|存 key 的环境变量名；key 不落配置|",
+     "|`embedding.command`|`''`|可选外部嵌入命令（空格分隔 argv、无 shell）走 `ctx.subprocess`；设置后即选择 `command` 后端|",
+     "|`embedding.ollamaUrl` / `ollamaModel`|`http://127.0.0.1:11434` / `nomic-embed-text`|`ollama` 后端的本地 Ollama 端点与模型（零云端）|",
+     "|`embedding.timeoutMs` / `graceMs` / `maxOutputBytes` / `maxBatchItems`|`30000` / `1000` / `1048576` / `64`|嵌入子进程预算|",
+     "|`search.topK`|`8`|完整管线后返回的结果数|",
+     "|`search.fusion`|`rrf`|`rrf` = BM25 + 语义倒数排名融合（按最佳命中归一）；`weighted` = 旧 hybridWeight|",
+     "|`search.hybridWeight`|`0.6`|旧权重，仅在 `search.fusion = weighted` 时使用|",
+     "|`search.minRelevance`|`0.15`|低于该相关性阈值的切片被过滤|",
+     "|`search.diversityLambda`|`0.5`|MMR 权衡：1 = 纯相关，0 = 纯多样|",
+     "|`search.mmrPoolSize`|`96`|MMR 多样性重排的候选池上限（1–500）；先按相关性预筛，再只对池内候选做二次方重排|",
+     "|`search.lostMiddleHead` / `lostMiddleTail`|`1` / `1`|最强切片钉在首 / 尾|",
+     "|`search.maxResultChars`|`16000`|模型可见结果页字符预算|",
+     "|`injection.enabled` / `maxChars`|`true` / `12000`|`library_search` 注入行为与预算|",
+     "|`citation.windowChars` / `minScore` / `minSemantic`|`150` / `40` / `0.1`|`library_cite_check` 阈值|",
+     "|`purge.signatureLength` / `maxProbes`|`4` / `24`|清除验证签名与探测预算|",
+     "|`diagnose.maxDuplicatePairs` / `sampleCap` / `positionBins`|`24` / `200` / `5`|`library_diagnose` 预算上限|",
+     "|`libraryDescriptions`|`{}`|每个库的一句话简介（库名 → 描述），用于 `library_list` 分组视图与 `/library` 命令；默认空，无需迁移|"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    217,
+    197,
+    204
+   ],
+   [
+    "replace",
+    217,
+    224,
+    204,
+    205,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    228,
+    205,
+    209
+   ],
+   [
+    "replace",
+    228,
+    230,
+    209,
+    210,
+    [
+     " 文档内容和索引到底存在哪？会进会话日志吗？ "
+    ]
+   ],
+   [
+    "equal",
+    230,
+    233,
+    210,
+    213
+   ],
+   [
+    "replace",
+    233,
+    237,
+    213,
+    214,
+    [
+     " 没有模型、没有网络能用吗？ "
+    ]
+   ],
+   [
+    "equal",
+    237,
+    240,
+    214,
+    217
+   ],
+   [
+    "replace",
+    240,
+    244,
+    217,
+    218,
+    [
+     " 删除文档真的删干净了吗？ "
+    ]
+   ],
+   [
+    "equal",
+    244,
+    247,
+    218,
+    221
+   ],
+   [
+    "replace",
+    247,
+    251,
+    221,
+    222,
+    [
+     " 会和其他插件抢工具名或服务吗？ "
+    ]
+   ],
+   [
+    "equal",
+    251,
+    254,
+    222,
+    225
+   ],
+   [
+    "replace",
+    254,
+    258,
+    225,
+    226,
+    [
+     " 性能开销多大？ "
+    ]
+   ],
+   [
+    "equal",
+    258,
+    260,
+    226,
+    228
+   ],
+   [
+    "delete",
+    260,
+    262,
+    228,
+    228
+   ],
+   [
+    "equal",
+    262,
+    286,
+    228,
+    252
+   ],
+   [
+    "replace",
+    286,
+    287,
+    252,
+    253,
+    [
+     "|方面|状态|"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    288,
+    253,
+    254
+   ],
+   [
+    "replace",
+    288,
+    292,
+    254,
+    258,
+    [
+     "|Harness|DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18 已核验；`engines.dsh` `>=0.2.1-0 <0.4.0-0 \\|\\|>=0.2.2-0 <0.4.0-0 \\|\\|>=0.2.3-0 <0.4.0-0`；DSH peer 范围见 `docs/compatibility.md`）。2026-11-18 基线 `dsh-v0.2.2-rc.4`：双 typecheck 尺子 + 108 项测试 + self-contained/artifacts 门；全族唯一已实跑 alpha.2 宿主冒烟的仓。|",
+     "|Node|`^22.19.0 \\|\\|>=24.9.0`|",
+     "|存储|任意 storage-domain 后端（JSON 或 SQLite）；索引存放在宿主的存储域中|",
+     "|模型|无需任何模型——内置嵌入为确定性哈希（零下载）|"
+    ]
+   ],
+   [
+    "equal",
+    292,
+    295,
+    258,
+    261
+   ],
+   [
+    "replace",
+    295,
+    302,
+    261,
+    268,
+    [
+     "- Gitee 镜像（同步镜像，以 GitHub 为准）",
+     "- dshfind 插件页（安装量与排名）",
+     "- OpenSSF Scorecard 报告（由 .github/workflows/scorecard.yml 驱动）",
+     "- dsh-plugin-doctor 验证报告",
+     "- DSH Market（已上架）",
+     "- **1024 商店渠道**：先 `npm i -g dsh1024`，再 `dsh1024 plugin --profile web add dsh-library`（计入 deepseek1024.com 安装排行）",
+     "- 生态实测知识库：插件开发指南 · 选型实测数据 · 维护取舍判据"
+    ]
+   ],
+   [
+    "equal",
+    302,
+    309,
+    268,
+    275
+   ],
+   [
+    "replace",
+    309,
+    315,
+    275,
+    276,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    317,
+    276,
+    278
+   ],
+   [
+    "replace",
+    317,
+    318,
+    278,
+    279,
+    [
+     "README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-library-tool-card-2026-12-13.png`：工具在仓内真实输入（自带 test fixtures / 文档）上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 `00-live/fleet-2026-12-13/assets/toolview-capture/README.md`，本批 spec / fixture / facts / 断言归档在 `00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-u/`）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。"
+    ]
+   ],
+   [
+    "equal",
+    318,
+    319,
+    279,
+    280
+   ],
+   [
+    "replace",
+    319,
+    320,
+    280,
+    281,
+    [
+     "配图由 `scripts/gen-readme-assets.py` 程序化生成：hero 横幅用 Pillow 画（`docs/assets/dsh-library-hero-{zh,en}-{light,dark}.webp`），结构图用手写 SVG 画（`docs/assets/dsh-library-flow-v5-{light,dark}.svg`），可重复执行。旧的单版流程图保留在 `docs/assets/` 供外链使用，README 只引用新生成的 hero 与 flow-v5。"
+    ]
+   ],
+   [
+    "equal",
+    320,
+    325,
+    281,
+    286
+   ],
+   [
+    "replace",
+    325,
+    326,
+    286,
+    287,
+    [
+     "本项目是 PerryLink 维护的 DeepSeek Harness 插件家族成员（99 个，全部 Apache-2.0）。如果这个插件帮到了你，**给个 star**——它不解锁任何功能，但会让下一个人更容易找到它。"
+    ]
+   ],
+   [
+    "equal",
+    326,
+    327,
+    287,
+    288
+   ],
+   [
+    "replace",
+    327,
+    328,
+    288,
+    289,
+    [
+     "- @PerryLink —— 创建者与维护者：八项质量移植、存储域索引、混合检索管线、引用/清除验证与五语文档。"
+    ]
+   ],
+   [
+    "equal",
+    328,
+    329,
+    289,
+    290
+   ],
+   [
+    "replace",
+    329,
+    331,
+    290,
+    291,
+    [
+     " 展开全部插件 "
+    ]
+   ],
+   [
+    "equal",
+    331,
+    332,
+    291,
+    292
+   ],
+   [
+    "replace",
+    332,
+    333,
+    292,
+    293,
+    [
+     "|插件|状态|"
+    ]
+   ],
+   [
+    "equal",
+    333,
+    334,
+    293,
+    294
+   ],
+   [
+    "replace",
+    334,
+    435,
+    294,
+    393,
+    [
+     "|**dsh-aqua-input-check**||",
+     "|**dsh-archive-check**||",
+     "|**dsh-auto-review**||",
+     "|**dsh-autotier**|🧊 已冻结 — 见仓库 README|",
+     "|**dsh-background-agents**|🚫 已退役 — 见仓库 README|",
+     "|**dsh-bid-ca-precheck**||",
+     "|**dsh-bid-qual-check**||",
+     "|**dsh-budget**|🧊 已冻结 — 见仓库 README|",
+     "|**dsh-cert-mcp**|🧊 已冻结 — 见仓库 README|",
+     "|**dsh-check-pack**||",
+     "|**dsh-checkpoint-rewind**||",
+     "|**dsh-claude-move**|🧊 已冻结 — 见仓库 README|",
+     "|**dsh-click**||",
+     "|**dsh-clinic**||",
+     "|**dsh-codemod**||",
+     "|**dsh-community-bench**|🧊 已冻结 — 见仓库 README|",
+     "|**dsh-composer-history**||",
+     "|**dsh-contract-stance**||",
+     "|**dsh-customs-doc-check**||",
+     "|**dsh-data-quality**|🧊 已冻结 — 见仓库 README|",
+     "|**dsh-defend**|🧊 已冻结 — 见仓库 README|",
+     "|**dsh-demurrage-ledger**||",
+     "|**dsh-dida**||",
+     "|**dsh-doublecheck**||",
+     "|**dsh-draw**|🧊 已冻结 — 见仓库 README|",
+     "|**dsh-drill-script-check**||",
+     "|**dsh-eia-guide-check**||",
+     "|**dsh-emergency-plan**||",
+     "|**dsh-essay-rubric-check**||",
+     "|**dsh-evidence-check**||",
+     "|**dsh-export-ctl-check**||",
+     "|**dsh-fast**||",
+     "|**dsh-fmea-table-check**||",
+     "|**dsh-forecast-penalty**||",
+     "|**dsh-fund-research**||",
+     "|**dsh-github-bot**||",
+     "|**dsh-gongwen-flow-check**||",
+     "|**dsh-gongwen-word-check**||",
+     "|**dsh-guard-plan-qc**||",
+     "|**dsh-hazchem-check**||",
+     "|**dsh-hazplan-check**||",
+     "|**dsh-hidden-risk-map**||",
+     "|**dsh-hs-classify**||",
+     "|**dsh-icd-rule-check**||",
+     "|**dsh-industry-research**||",
+     "|**dsh-lawcite-adapter**||",
+     "|**dsh-laya**||",
+     "|**dsh-lc-doc-check**||",
+     "|**dsh-learning-gap-check**||",
+     "|**dsh-library**||",
+     "|**dsh-local-ai**||",
+     "|**dsh-lsp-actions**||",
+     "|**dsh-mask**||",
+     "|**dsh-mcp-panel**||",
+     "|**dsh-medrec-qc**||",
+     "|**dsh-memento**|🧊 已冻结 — 见仓库 README|",
+     "|**dsh-nsfc-form-check**||",
+     "|**dsh-nurse-record-check**||",
+     "|**dsh-observe**||",
+     "|**dsh-origin-rvc-check**||",
+     "|**dsh-ota-review-check**||",
+     "|**dsh-output-styles**||",
+     "|**dsh-paper-doc-adapter**||",
+     "|**dsh-param-repair**||",
+     "|**dsh-permission-rules**||",
+     "|**dsh-permit-report-check**||",
+     "|**dsh-phocinae**||",
+     "|**dsh-phone-inbox**||",
+     "|**dsh-pipeline-check**||",
+     "|**dsh-pleading-draft**||",
+     "|**dsh-policy-brief-draft**||",
+     "|**dsh-power-loss-split**||",
+     "|**dsh-power-ticket-check**||",
+     "|**dsh-ppap-check**||",
+     "|**dsh-primer**||",
+     "|**dsh-protest-deadline**||",
+     "|**dsh-railway-window**||",
+     "|**dsh-reach**|🧊 已冻结 — 见仓库 README|",
+     "|**dsh-repair-order-qc**||",
+     "|**dsh-research-report**||",
+     "|**dsh-review-reply-check**||",
+     "|**dsh-rulefile-check**||",
+     "|**dsh-safety-brief-check**||",
+     "|**dsh-scaffold**||",
+     "|**dsh-score**|🧊 已冻结 — 见仓库 README|",
+     "|**dsh-security-pack**||",
+     "|**dsh-session-pin**|🚫 已退役 — 见仓库 README|",
+     "|**dsh-session-sync**||",
+     "|**dsh-site-log-check**||",
+     "|**dsh-soe-decision-check**||",
+     "|**dsh-soilwater-check**||",
+     "|**dsh-sop-sync-check**||",
+     "|**dsh-spc-gbt-adapter**||",
+     "|**dsh-talk**||",
+     "|**dsh-team-rooms**|🚫 已退役 — 见仓库 README|",
+     "|**dsh-tender-extract**||",
+     "|**dsh-tender-matrix**||",
+     "|**dsh-test-drive**||",
+     "|**dsh-warranty-calc**||"
+    ]
+   ],
+   [
+    "equal",
+    435,
+    437,
+    393,
+    395
+   ],
+   [
+    "replace",
+    437,
+    441,
+    395,
+    396,
+    [
+     "LICENSE（Apache License 2.0）© 2026 dsh-library contributors"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "6a30b2a65198+2": {
+  "fn": "haymon-ai/dbmcp",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    6,
+    [
+     "CI",
+     "Release",
+     "License: MIT",
+     "Docs"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    6,
+    7
+   ],
+   [
+    "replace",
+    7,
+    8,
+    7,
+    8,
+    [
+     "The privacy first MCP server for SQL databases."
+    ]
+   ],
+   [
+    "equal",
+    8,
+    13,
+    8,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "**Website** · **Releases**"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    14,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "demo"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    19,
+    16,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     "- **Redaction on by default** — sensitive data in query results is replaced before the AI client sees it: keyed tokens such as `<EMAIL_ADDRESS_4e1f0dd69c51e84c>` keep equal values equal, so the assistant can still count, group, and join. See Data Privacy"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "- **Column rules that follow the data** — name a column once and every value from it is rewritten, however a query reaches it: aliases, expressions, views, CTEs, joins, unions. Statements dbmcp cannot prove safe are refused before they run. See Rules and its residual risks"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    22,
+    23
+   ],
+   [
+    "replace",
+    23,
+    25,
+    23,
+    25,
+    [
+     "- **MCP tools** — schema discovery (`objects`), data access (`read`, `write`), and `explain`. Read-only mode hides `write`. See MCP Tools for per-backend availability.",
+     "- **Databases** — MySQL, MariaDB, PostgreSQL, and SQLite, tested in CI against every Supported version"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    28,
+    25,
+    28
+   ],
+   [
+    "replace",
+    28,
+    29,
+    28,
+    29,
+    [
+     "- **Multiple sources** — serve several databases from one process, each with its own backend, read-only mode, privacy settings, and SSH tunnel. See Multiple sources"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    56,
+    29,
+    56
+   ],
+   [
+    "replace",
+    56,
+    57,
+    56,
+    57,
+    [
+     "See the installation docs for Docker, Cargo, and other methods."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    62,
+    57,
+    62
+   ],
+   [
+    "replace",
+    62,
+    63,
+    62,
+    63,
+    [
+     "Install in VS Code Install in VS Code Insiders Add to Cursor"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    63,
+    64
+   ],
+   [
+    "replace",
+    64,
+    65,
+    64,
+    65,
+    [
+     "The buttons launch dbmcp with `npx` (Node.js 18+). VS Code prompts for the connection settings; Cursor installs placeholders to edit afterwards. For Claude Desktop, Claude Code, Codex, Windsurf, Zed, Gemini CLI, Goose, JetBrains, and LM Studio, see MCP Clients."
+    ]
+   ],
+   [
+    "equal",
+    65,
+    82,
+    65,
+    82
+   ],
+   [
+    "replace",
+    82,
+    83,
+    82,
+    83,
+    [
+     "The plugin adds the dbmcp MCP server and the `setup` and `privacy` skills, and prompts for the connection settings. See Claude Code and Codex."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    94,
+    83,
+    94
+   ],
+   [
+    "replace",
+    94,
+    106,
+    94,
+    95,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    119,
+    95,
+    108
+   ],
+   [
+    "replace",
+    119,
+    124,
+    108,
+    109,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    138,
+    109,
+    123
+   ],
+   [
+    "replace",
+    138,
+    144,
+    123,
+    124,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    152,
+    124,
+    132
+   ],
+   [
+    "replace",
+    152,
+    168,
+    132,
+    133,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    178,
+    133,
+    143
+   ],
+   [
+    "replace",
+    178,
+    182,
+    143,
+    144,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    188,
+    144,
+    150
+   ],
+   [
+    "replace",
+    188,
+    189,
+    150,
+    151,
+    [
+     "From an MCP client, pass `\"args\": [\"--config-file\", \"~/path/to/dbmcp.yaml\"]` or an absolute path; relative paths resolve against the process working directory, which the client controls. See Config File."
+    ]
+   ],
+   [
+    "equal",
+    189,
+    198,
+    151,
+    160
+   ],
+   [
+    "replace",
+    198,
+    199,
+    160,
+    161,
+    [
+     "|Flag|Env Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    161,
+    162
+   ],
+   [
+    "replace",
+    200,
+    202,
+    162,
+    164,
+    [
+     "|`--config-file <PATH>`|`DBMCP_CONFIG_FILE`|YAML config file (`${}` interpolation, strict keys); repeatable (env var: comma list), later wins|",
+     "|`--env-file <PATH>`|`DBMCP_ENV_FILE`|Env file of `KEY=VALUE` lines; repeatable (env var: comma list), later wins|"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    207,
+    164,
+    169
+   ],
+   [
+    "replace",
+    207,
+    209,
+    169,
+    171,
+    [
+     "- **Configuration reference** — every setting with its YAML key, env var, type, and default, plus Migrating from CLI flags",
+     "- **Config File** — file schema, `${}` interpolation, env file format, path resolution, Docker, and error output"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    212,
+    171,
+    174
+   ],
+   [
+    "replace",
+    212,
+    213,
+    174,
+    175,
+    [
+     "The SSH tunnel is MySQL/MariaDB/PostgreSQL only and uses an embedded SSH client (no `ssh` binary). `DBMCP_DB_HOST`/`DBMCP_DB_PORT` are resolved **by the SSH server**. With both a key and a password set, the key is tried first. See SSH Tunnel for host-key policies, limitations, and troubleshooting."
+    ]
+   ],
+   [
+    "equal",
+    213,
+    216,
+    175,
+    178
+   ],
+   [
+    "replace",
+    216,
+    217,
+    178,
+    179,
+    [
+     "Four tools on every backend. Clients prefix the server name (for example `mcp__dbmcp__read` in Claude Code). With two or more sources, every tool name starts with its source id (`sales_read`). See Tools for the full reference."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    220,
+    179,
+    182
+   ],
+   [
+    "replace",
+    220,
+    221,
+    182,
+    183,
+    [
+     "Lists database objects of one `kind`, paginated via `cursor` / `nextCursor` (see Cursor Pagination). Parameters: `kind`, `search`, `detail`, `cursor`, `database` (defaults to the active database; absent on SQLite and when a database is pinned)."
+    ]
+   ],
+   [
+    "equal",
+    221,
+    224,
+    183,
+    186
+   ],
+   [
+    "replace",
+    224,
+    225,
+    186,
+    187,
+    [
+     "- `detail` (default `names`) — `names` returns `objects` as a sorted JSON array of names; `full` returns `objects` as a JSON object keyed by name, each value carrying the kind's metadata (columns, constraints, indexes, and triggers for tables; definitions and backend-specific fields for the rest). PostgreSQL keys functions and procedures by `name(arguments)` so overloads stay apart. See the `objects` reference for every field per kind and backend."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    228,
+    187,
+    190
+   ],
+   [
+    "replace",
+    228,
+    229,
+    190,
+    191,
+    [
+     "Executes a read-only SQL query (SELECT, SHOW, DESCRIBE, EXPLAIN). Always enforces SQL validation as defence-in-depth. Parameters: `query`, `database`, `cursor`, `timeout`. `SELECT` results paginate via `cursor` / `nextCursor`; `SHOW`, `DESCRIBE`, and `EXPLAIN` return a single page and ignore `cursor`. See Cursor Pagination for iteration details."
+    ]
+   ],
+   [
+    "equal",
+    229,
+    248,
+    191,
+    210
+   ],
+   [
+    "replace",
+    248,
+    250,
+    210,
+    212,
+    [
+     "- **Sensitive-data redaction** *(on by default)* — in privacy mode `full`, query tool output passes through a regex-based redactor that rewrites detected sensitive spans across **51 built-in entity types** spanning seven categories: personal (email, date of birth), financial (cards, IBAN, BIC/SWIFT, UK/US bank accounts, sort and US ABA routing codes, CVV), government IDs (US SSN, ITIN, EIN, passports, driver licences, Medicare MBI, NPI, DEA; UK NHS, NINO, passports, driving licences, vehicle plates; German tax, social security, health insurance, ID card, passport, driving licence, physician, practice, commercial register, and plate numbers; Canadian SIN; EU VAT), contact (phone, postcodes of any country plus UK/German ones), network (IP, URL, MAC), digital identity (API keys, JWTs, PEM private keys, password hashes), and crypto wallets. Mode: `DBMCP_PRIVACY_MODE` (`privacy.mode`) — `none`, `rules` (column rules only), or `full` (default). Operator: `DBMCP_PRIVACY_OPERATOR` (`privacy.operator`) — one of `hash` (default, keyed tokens like `<EMAIL_ADDRESS_…>`; key via `DBMCP_PRIVACY_KEY` (`privacy.key`)), `replace` (entity-aware placeholders like `<EMAIL_ADDRESS>`), `mask` (length-preserving `*`), `redact` (drop). Optional subset via `DBMCP_PRIVACY_CATEGORIES` (`privacy.categories`) (comma-separated, e.g. `financial,government`); unset enables all built-ins. Scope: rows returned by `read`, `write`, and `explain`, plus tool error messages (regex recognizers only). Column rules (`privacy.rules`, YAML only, under `rules` and `full`) rewrite every value of named table columns, traced through views, CTEs, and expressions, and refuse statements that could reveal them otherwise (see Rules). See Data Privacy for the full surface.",
+     "- **ML/NER redaction** *(opt-in at runtime, off by default)* — adds `PERSON`, `LOCATION`, `ORGANIZATION`, `NATIONALITY_RELIGION_POLITICS`, and `FACILITY` detection that regex cannot catch, turned on under `full` by setting a user-supplied model directory in `DBMCP_PRIVACY_MODEL` (`privacy.model`). Which entities are produced depends on the model's labels (CoNLL models give person/location/organization; OntoNotes-class models add NRP and facility). Inference uses **ONNX Runtime** (model directory holds `config.json`, `tokenizer.json`, `model.onnx`; recommended: the MIT-licensed `optimum/bert-base-NER`, an ONNX export of `dslim/bert-base-NER`; an int8-quantized export runs about 3.5× faster). Fail-closed: a model that cannot load aborts startup and an inference error fails the request — never a silent fallback. Respects `privacy.categories`. Model-agnostic: multilingual models such as `Davlan/bert-base-multilingual-cased-ner-hrl` work once exported to ONNX."
+    ]
+   ],
+   [
+    "equal",
+    250,
+    254,
+    212,
+    216
+   ],
+   [
+    "replace",
+    254,
+    255,
+    216,
+    217,
+    [
+     "Telemetry is off by default: dbmcp sends nothing unless you turn it on. If you'd like to help improve dbmcp, please consider setting `DBMCP_TELEMETRY_MODE=otlp`: it sends anonymous usage metrics (no SQL, no data, no identifiers) to the dbmcp maintainers. `DBMCP_TELEMETRY_MODE=log` shows what would be sent without sending it. See Telemetry for the full payload."
+    ]
+   ],
+   [
+    "equal",
+    255,
+    262,
+    217,
+    224
+   ],
+   [
+    "replace",
+    262,
+    279,
+    224,
+    225,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    285,
+    225,
+    231
+   ],
+   [
+    "replace",
+    285,
+    286,
+    231,
+    232,
+    [
+     "|Crate|Path|Description|"
+    ]
+   ],
+   [
+    "equal",
+    286,
+    287,
+    232,
+    233
+   ],
+   [
+    "replace",
+    287,
+    311,
+    233,
+    257,
+    [
+     "|`dbmcp`|`.` (root)|Binary shim|",
+     "|`dbmcp-app`|`crates/app/`|Application builder: lifecycle, transports, server bootstrap|",
+     "|`dbmcp-cli`|`crates/cli/`|Command-line parsing|",
+     "|`dbmcp-sql`|`crates/sql/`|Validation, identifier utilities, and the shared `Connection` trait|",
+     "|`dbmcp-sql-error`|`crates/sql-error/`|Value-free SQL error types|",
+     "|`dbmcp-config`|`crates/config/`|Configuration loading and validation|",
+     "|`dbmcp-env`|`crates/env/`|Env files, `${}` substitution, and the process env stacked above them|",
+     "|`dbmcp-types`|`crates/types/`|Shared configuration types and privacy vocabulary|",
+     "|`dbmcp-mcp`|`crates/mcp/`|MCP adapter: tool routes and server info|",
+     "|`dbmcp-source`|`crates/source/`|What every source shares: mode, request and response types, paging, row caps|",
+     "|`dbmcp-truncate`|`crates/truncate/`|Character caps that fit JSON values into a char budget|",
+     "|`dbmcp-miniglob`|`crates/miniglob/`|Case-folding glob matching for dotted name keys|",
+     "|`dbmcp-shutdown`|`crates/shutdown/`|Shutdown signal; the same signal again exits at once|",
+     "|`dbmcp-mysql`|`crates/mysql/`|MySQL/MariaDB source and operations|",
+     "|`dbmcp-postgres`|`crates/postgres/`|PostgreSQL source and operations|",
+     "|`dbmcp-sqlite`|`crates/sqlite/`|SQLite source and operations|",
+     "|`dbmcp-ner`|`crates/ner/`|Named entity recognition over ONNX Runtime|",
+     "|`dbmcp-privacy`|`crates/privacy/`|Sensitive-data detection and anonymisation of query output|",
+     "|`dbmcp-policy`|`crates/policy/`|Column-rule planning and fail-closed enforcement for `privacy.rules`|",
+     "|`dbmcp-sql-lineage`|`crates/sql-lineage/`|Column-level SQL lineage extraction|",
+     "|`dbmcp-ssh`|`crates/ssh/`|SSH tunnel for database connections|",
+     "|`dbmcp-telemetry`|`crates/telemetry/`|Opt-in OTLP usage metrics|",
+     "|`sqlx-json`|`crates/sqlx-json/`|Type-safe row-to-JSON conversion for sqlx (`RowExt` trait)|",
+     "|`ureq-eyeballs`|`crates/ureq-eyeballs/`|Happy Eyeballs (RFC 8305) TCP connector for ureq (`Eyeballs`)|"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    325,
+    257,
+    271
+   ],
+   [
+    "replace",
+    325,
+    326,
+    271,
+    272,
+    [
+     "This project is licensed under the MIT License — see the LICENSE file for details."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "fb489c9a7069+2": {
+  "fn": "pangeran-droid/sqlscan",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "SQLScan Logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    1,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    8,
+    [
+     "Python Version",
+     "License",
+     "Security",
+     "Stars"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    8,
+    9
+   ],
+   [
+    "replace",
+    11,
+    12,
+    9,
+    10,
+    [
+     "**SQLScan** is a lightweight Python-based **SQL Injection scanner** focused on "
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    10,
+    11
+   ],
+   [
+    "delete",
+    13,
+    17,
+    11,
+    11
+   ],
+   [
+    "equal",
+    17,
+    28,
+    11,
+    22
+   ],
+   [
+    "delete",
+    28,
+    30,
+    22,
+    22
+   ],
+   [
+    "equal",
+    30,
+    33,
+    22,
+    25
+   ],
+   [
+    "replace",
+    33,
+    38,
+    25,
+    30,
+    [
+     " - Detects database error messages",
+     " - Supported DBs:",
+     " - MySQL / MariaDB",
+     " - PostgreSQL",
+     " - Microsoft SQL Server"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    40,
+    30,
+    32
+   ],
+   [
+    "replace",
+    40,
+    41,
+    32,
+    33,
+    [
+     " - Compares response length differences (`OR 1=1` vs `OR 1=2`)"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    43,
+    33,
+    35
+   ],
+   [
+    "replace",
+    43,
+    45,
+    35,
+    37,
+    [
+     " - Uses delay payloads (`SLEEP`, `pg_sleep`, `WAITFOR`)",
+     " - Double verification (3s & 7s delay)"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    47,
+    37,
+    39
+   ],
+   [
+    "replace",
+    47,
+    49,
+    39,
+    41,
+    [
+     " - Scan a single URL",
+     " - Scan multiple targets from a file"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    51,
+    41,
+    43
+   ],
+   [
+    "replace",
+    51,
+    56,
+    43,
+    46,
+    [
+     " - Colored status indicators",
+     " - Per‑parameter testing",
+     " - Per‑target progress display"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    65,
+    46,
+    55
+   ],
+   [
+    "delete",
+    65,
+    67,
+    55,
+    55
+   ],
+   [
+    "equal",
+    67,
+    73,
+    55,
+    61
+   ],
+   [
+    "replace",
+    73,
+    86,
+    61,
+    62,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    62,
+    63
+   ],
+   [
+    "delete",
+    87,
+    88,
+    63,
+    63
+   ],
+   [
+    "equal",
+    88,
+    108,
+    63,
+    83
+   ],
+   [
+    "delete",
+    108,
+    110,
+    83,
+    83
+   ],
+   [
+    "equal",
+    110,
+    116,
+    83,
+    89
+   ],
+   [
+    "replace",
+    116,
+    129,
+    89,
+    90,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    90,
+    91
+   ],
+   [
+    "delete",
+    130,
+    132,
+    91,
+    91
+   ],
+   [
+    "equal",
+    132,
+    144,
+    91,
+    103
+   ],
+   [
+    "delete",
+    144,
+    146,
+    103,
+    103
+   ],
+   [
+    "equal",
+    146,
+    154,
+    103,
+    111
+   ],
+   [
+    "delete",
+    154,
+    156,
+    111,
+    111
+   ],
+   [
+    "equal",
+    156,
+    159,
+    111,
+    114
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "6e9506ace200+2": {
+  "fn": "shahsad-kp/LearnEase-Server",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "replace",
+    0,
+    2,
+    0,
+    1,
+    [
+     "Logo"
+    ]
+   ],
+   [
+    "equal",
+    2,
+    18,
+    1,
+    17
+   ],
+   [
+    "delete",
+    18,
+    19,
+    17,
+    17
+   ],
+   [
+    "equal",
+    19,
+    42,
+    17,
+    40
+   ],
+   [
+    "replace",
+    42,
+    43,
+    40,
+    41,
+    [
+     " - On Windows:"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    41,
+    44
+   ],
+   [
+    "replace",
+    46,
+    47,
+    44,
+    45,
+    [
+     " - On macOS and Linux:"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    57,
+    45,
+    55
+   ],
+   [
+    "replace",
+    57,
+    59,
+    55,
+    56,
+    [
+     "d- Refer environment variables for setting up the required environment variables for the LearnEase backend."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    109,
+    56,
+    106
+   ],
+   [
+    "delete",
+    109,
+    110,
+    106,
+    106
+   ],
+   [
+    "equal",
+    110,
+    112,
+    106,
+    108
+   ],
+   [
+    "replace",
+    112,
+    114,
+    108,
+    109,
+    [
+     "If you have any feedback, please reach me at shahsadkpklr@gmail.com or connect me at LinkedIn"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    116,
+    109,
+    111
+   ],
+   [
+    "replace",
+    116,
+    117,
+    111,
+    112,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "cad006a4fc3c+2": {
+  "fn": "Itsvks17/localai-mobile",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    3,
+    [
+     " LocalAI Mobile Banner"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    17,
+    4,
+    11,
+    [
+     " Download Free Demo APK",
+     " Get Starter Kit on Gumroad",
+     " Buy on Codester",
+     " Expo 52",
+     " React Native 0.76",
+     " 119 Tests Passing",
+     " 100% Offline"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    22,
+    11,
+    16
+   ],
+   [
+    "replace",
+    22,
+    23,
+    16,
+    17,
+    [
+     "> 📱 **Test It On Your Phone First (Free):** Download the standalone **Android Demo APK (v1.0.0-demo)** to verify real 18–25 tok/s offline inference on your own hardware before buying."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    26,
+    17,
+    20
+   ],
+   [
+    "replace",
+    26,
+    27,
+    20,
+    21,
+    [
+     "> 👉 **Download Free Demo APK** | **Get Starter Kit on Gumroad ($39)** | **Buy on Codester ($39)** | **Architecture Deep-Dive →** | **Customization Guide →**"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    30,
+    21,
+    24
+   ],
+   [
+    "replace",
+    30,
+    33,
+    24,
+    25,
+    [
+     " LocalAI Mobile Live On-Device Streaming Demo"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    25,
+    26
+   ],
+   [
+    "replace",
+    34,
+    39,
+    26,
+    27,
+    [
+     " Real screen recording on a Motorola Edge 50 Neo (Dimensity 7300) running GGUF inference 100% offline. "
+    ]
+   ],
+   [
+    "equal",
+    39,
+    42,
+    27,
+    30
+   ],
+   [
+    "replace",
+    42,
+    43,
+    30,
+    31,
+    [
+     "> 📐 **Deep-Dive:** Inspect the complete C++ throttling control loop, SQLite recovery flow, and Expo SDK 52 native pipeline in **ARCHITECTURE.md**."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    47,
+    31,
+    35
+   ],
+   [
+    "replace",
+    47,
+    52,
+    35,
+    40,
+    [
+     " * **Llama 3.2 1B & 3B Instruct**",
+     " * **Qwen 2.5 1.5B & 3B Instruct**",
+     " * **Gemma 2 2B Instruct**",
+     " * **DeepSeek-R1 Distill 1.5B**",
+     " * **SmolLM2 1.7B Instruct**"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    64,
+    40,
+    52
+   ],
+   [
+    "replace",
+    64,
+    70,
+    52,
+    58,
+    [
+     " * 💬 **Everyday Companion**: Casual, friendly conversation.",
+     " * ✍️ **Creative Writer**: Storytelling and drafting.",
+     " * 🔬 **Feynman Tutor**: Explains complex concepts in simple terms.",
+     " * 💼 **Executive Assistant**: Action items, summaries, and meeting notes.",
+     " * 🧘 **Life Coach**: Habit building and reflection.",
+     " * 💻 **Developer**: Structured code explanations with syntax-highlighted code blocks."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    84,
+    58,
+    72
+   ],
+   [
+    "delete",
+    84,
+    86,
+    72,
+    72
+   ],
+   [
+    "equal",
+    86,
+    88,
+    72,
+    74
+   ],
+   [
+    "replace",
+    88,
+    93,
+    74,
+    77,
+    [
+     " Main Chat UI",
+     " Persona Selector",
+     " Model Picker"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    94,
+    77,
+    78
+   ],
+   [
+    "replace",
+    94,
+    100,
+    78,
+    80,
+    [
+     " Model Manager",
+     " Multimodal Attachments"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    111,
+    80,
+    91
+   ],
+   [
+    "replace",
+    111,
+    119,
+    91,
+    97,
+    [
+     "|SoC / Processor Tier|Reference Devices|Expected Speed (1B Q4)|Expected Speed (3B Q4)|Recommended Context|",
+     "|:---|:---|:---|:---|:---|",
+     "|**MediaTek Dimensity 7000/8000**|Motorola Edge 50 Neo, Nothing Phone 2a|**18 – 25 tok/s**|**10 – 14 tok/s**|1024 – 2048 tokens|",
+     "|**Qualcomm Snapdragon 7/8 Gen**|Galaxy S23/S24, OnePlus 11/12, Pixel 8|**22 – 32 tok/s**|**14 – 18 tok/s**|2048 – 4096 tokens|",
+     "|**Apple Silicon (A15 – A18 / M-series)**|iPhone 14/15/16 Pro, iPad Pro|**25 – 36 tok/s**|**18 – 24 tok/s**|2048 – 4096 tokens|",
+     "|**Entry / Mid-Range SoCs**|Helio G99, Snapdragon 695 (4GB RAM)|**12 – 16 tok/s**|*(1B models only)*|1024 tokens|"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    122,
+    97,
+    100
+   ],
+   [
+    "replace",
+    122,
+    126,
+    100,
+    102,
+    [
+     " 1. Does this work inside standard Expo Go? ",
+     " No. Because local LLM inference and on-device MLKit OCR require compiled C++ binaries and native Android/iOS drivers, you run the app using Expo Development Builds (<code>npm run android</code> or <code>npm run ios</code>). All native build configurations are fully automated via Expo Config Plugins in <code>app.json</code>. "
+    ]
+   ],
+   [
+    "equal",
+    126,
+    127,
+    102,
+    103
+   ],
+   [
+    "replace",
+    127,
+    131,
+    103,
+    105,
+    [
+     " 2. Does the app require any internet access after model download? ",
+     " Zero internet access is required. Once your GGUF model is downloaded to the device's sandboxed filesystem, all inference, token decoding, OCR text scanning, and document parsing execute 100% locally on the device hardware. "
+    ]
+   ],
+   [
+    "equal",
+    131,
+    132,
+    105,
+    106
+   ],
+   [
+    "replace",
+    132,
+    136,
+    106,
+    108,
+    [
+     " 3. How does Adaptive C++ Duty-Cycle Throttling work? ",
+     " Standard llama.cpp implementations peg all mobile CPU/GPU cores at 100%, causing phones to overheat within minutes and triggering the Android OS low-memory killer (OOM). Our custom C++ decode patch introduces cooperative micro-pauses between token generation batches, keeping SoC temperatures under 41°C and stabilizing memory usage. "
+    ]
+   ],
+   [
+    "equal",
+    136,
+    137,
+    108,
+    109
+   ],
+   [
+    "replace",
+    137,
+    141,
+    109,
+    111,
+    [
+     " 4. Can I add my own fine-tuned GGUF model? ",
+     " Yes! Simply open <code>src/constants/models.ts</code> and add your model's HuggingFace download URL or local file path to the <code>CURATED_MODELS</code> array. Any standard llama.cpp-compatible GGUF architecture (Llama 3, Qwen 2.5, Mistral, Gemma, Phi) is supported. "
+    ]
+   ],
+   [
+    "equal",
+    141,
+    142,
+    111,
+    112
+   ],
+   [
+    "replace",
+    142,
+    148,
+    112,
+    114,
+    [
+     " 5. Can I publish apps built with this starter kit to Google Play and Apple App Store? ",
+     " Yes. The Single Developer License and Agency License grant full commercial rights to publish unlimited compiled apps without any royalties, revenue share, or mandatory attributions. "
+    ]
+   ],
+   [
+    "equal",
+    148,
+    157,
+    114,
+    123
+   ],
+   [
+    "replace",
+    157,
+    170,
+    123,
+    124,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    124,
+    125
+   ],
+   [
+    "delete",
+    171,
+    173,
+    125,
+    125
+   ],
+   [
+    "equal",
+    173,
+    180,
+    125,
+    132
+   ],
+   [
+    "replace",
+    180,
+    187,
+    132,
+    133,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    133,
+    134
+   ],
+   [
+    "delete",
+    188,
+    190,
+    134,
+    134
+   ],
+   [
+    "equal",
+    190,
+    195,
+    134,
+    139
+   ],
+   [
+    "replace",
+    195,
+    202,
+    139,
+    144,
+    [
+     "|Tier|Description|Pricing & Access|",
+     "|:---|:---|:---|",
+     "|**Tier 1: Single App License**|Full production source code, native C++ patches, background service modules, 119 tests, and docs for 1 commercial app.|**$39** — 👉 **Buy on Codester** \\|**Buy on Gumroad**|",
+     "|**Tier 2: Agency Multi-App License**|Commercial license for dev agencies and studios to deploy the offline AI engine across **unlimited client applications** with priority email support.|**$199** — Contact: ris684600@gmail.com|",
+     "|**Tier 3: Done-For-You Custom Integration**|Full white-label mobile app development: custom GGUF models, UI branding, document parsers, and store-ready APK/AAB/IPA builds delivered directly for your business.|**$1,500 – $2,500** — Contact: ris684600@gmail.com|"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    206,
+    144,
+    148
+   ],
+   [
+    "replace",
+    206,
+    208,
+    148,
+    150,
+    [
+     "* **Email**: ris684600@gmail.com",
+     "* **Lead Engineer**: Vivek Kumar Singh (@Itsvks17)"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    209,
+    150,
+    151
+   ],
+   [
+    "replace",
+    209,
+    214,
+    151,
+    152,
+    [
+     " Built with ❤️ for indie mobile developers building the private, on-device AI future."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

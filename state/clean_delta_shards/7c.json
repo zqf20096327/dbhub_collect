@@ -47232,5 +47232,2751 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "d3543404e8fd+2": {
+  "fn": "couchbase/mcp-server-couchbase",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Couchbase MCP Server is a self-hosted MCP Server that allows AI agents to connect to and interact with data in Couchbase Servers (whether hosted on Capella or self-managed) or Operational Insights Enterprise. It provides tools across categories including Cluster Health, Data Schema, Query, and more — with safety controls via read-only mode and fine-grained tool disabling. It supports both STDIO and Streamable HTTP transports with OAuth capabilities."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Couchbase MCP Server is distributed as a Python Package Index (PyPI) package and via Docker. Enterprise support for Couchbase MCP Server is available by licensing Couchbase AI Data Plane, which also entitles use and enterprise support of Couchbase Agent Memory and Couchbase Agent Catalog."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Docs License Python 3.11+ PyPI version [Install in Cursor][cursor-install-basic] Verified on MseeP Trust Score"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "Full documentation: docs.couchbase.com/mcp-server"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    11,
+    9,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     " Couchbase Server MCP server"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    14,
+    12,
+    14
+   ],
+   [
+    "delete",
+    14,
+    16,
+    14,
+    14
+   ],
+   [
+    "equal",
+    16,
+    17,
+    14,
+    15
+   ],
+   [
+    "replace",
+    17,
+    45,
+    15,
+    16,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    16,
+    19
+   ],
+   [
+    "replace",
+    48,
+    49,
+    19,
+    20,
+    [
+     "- **Couchbase Server and Operational Insights** — the operational server connects to Couchbase Capella or a self-managed Couchbase Server cluster with the same configuration; the Operational Insights server connects to self-managed Operational Insights clusters."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    20,
+    21
+   ],
+   [
+    "replace",
+    50,
+    51,
+    21,
+    22,
+    [
+     "- **Production transports** — STDIO for local desktop clients, or Streamable HTTP with optional OAuth 2.1 (any JWKS-publishing IdP: Auth0, Okta, Keycloak, Entra, Cognito, …), health checks and audit logging for shared deployments. The operational server can also run multiple workers to use more CPU cores."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    63,
+    22,
+    34
+   ],
+   [
+    "replace",
+    63,
+    64,
+    34,
+    35,
+    [
+     "This package ships three MCP servers. Each one is started by its own subcommand, connects to a different kind of cluster, and has its own tools. Pick the one that matches your cluster, follow its section for setup and tools, then use Common Configuration for the settings both share. To use both, register each as a separate server in your MCP client."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    35,
+    36
+   ],
+   [
+    "replace",
+    65,
+    74,
+    36,
+    45,
+    [
+     "||Operational server|Operational Insights server|Agent Memory server (preview)|",
+     "|---|---|---|---|",
+     "|Use it with|A Couchbase cluster (Capella or self-managed)|A self-managed Operational Insights cluster (not available on Capella)|Couchbase Agent Memory (not connected yet)|",
+     "|Subcommand|`operational` (the default)|`operational-insights`|`agent-memory`|",
+     "|Connection string|`couchbase://` / `couchbases://`|**HTTP(S) URL**, e.g. `http://localhost:8095`|None yet|",
+     "|Credential variables|`CB_CONNECTION_STRING`, `CB_USERNAME`, …|`CB_OPERATIONAL_INSIGHTS_CONNECTION_STRING`, `CB_OPERATIONAL_INSIGHTS_USERNAME`, …|None yet|",
+     "|Tools|52 — cluster health, schema, KV, SQL++, indexes, full-text and vector search, query performance|13 — schema, SQL++ (sync and async), indexes, exports|None yet (only `get_server_configuration_status`)|",
+     "|Default HTTP port|`8000`|`8001`|`8002`|",
+     "|Default log file|`mcp_server.log`|`mcp_server_operational_insights.log`|`mcp_server_agent_memory.log`|"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    83,
+    45,
+    54
+   ],
+   [
+    "replace",
+    83,
+    84,
+    54,
+    55,
+    [
+     "You need a running Couchbase cluster — the Capella free tier is the quickest way to get one (you can import a sample dataset) — and an MCP client. Add **one** of these configurations to your client (see Client Setup for where each client keeps it). If the client already has other servers, add `couchbase` to the existing `mcpServers` object."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    85,
+    55,
+    56
+   ],
+   [
+    "replace",
+    85,
+    86,
+    56,
+    57,
+    [
+     "**From PyPI with uvx** (requires uv and Python 3.11+):"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    91,
+    57,
+    62
+   ],
+   [
+    "replace",
+    91,
+    101,
+    62,
+    63,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    109,
+    63,
+    71
+   ],
+   [
+    "replace",
+    109,
+    120,
+    71,
+    72,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    122,
+    72,
+    74
+   ],
+   [
+    "replace",
+    122,
+    124,
+    74,
+    75,
+    [
+     " From source "
+    ]
+   ],
+   [
+    "equal",
+    124,
+    133,
+    75,
+    84
+   ],
+   [
+    "replace",
+    133,
+    146,
+    84,
+    85,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    150,
+    85,
+    89
+   ],
+   [
+    "delete",
+    150,
+    152,
+    89,
+    89
+   ],
+   [
+    "equal",
+    152,
+    154,
+    89,
+    91
+   ],
+   [
+    "replace",
+    154,
+    155,
+    91,
+    92,
+    [
+     "Use **either** a username and password **or** a client certificate (mTLS). If both are set, the certificate is used. This applies to every tool, including those that call Couchbase's REST endpoints directly; mTLS needs a `couchbases://` connection string. The certificate must map to a Couchbase user with the roles the tool needs. Alternatively, the server can authenticate with a short-lived JWT from your identity provider instead of a password (see JWT authentication)."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    92,
+    93
+   ],
+   [
+    "replace",
+    156,
+    164,
+    93,
+    101,
+    [
+     "|Environment Variable|CLI Argument|Description|",
+     "|---|---|---|",
+     "|`CB_CONNECTION_STRING`|`--connection-string`|Connection string to the cluster. **Required**|",
+     "|`CB_USERNAME` / `CB_PASSWORD`|`--username` / `--password`|Basic authentication|",
+     "|`CB_CLIENT_CERT_PATH` / `CB_CLIENT_KEY_PATH`|`--client-cert-path` / `--client-key-path`|mTLS authentication. The key must be unencrypted; passphrase-protected keys are not supported|",
+     "|`CB_MCP_CLUSTER_JWT_*`|`--cluster-jwt-*`|JWT authentication with a token from your identity provider (see JWT authentication)|",
+     "|`CB_CA_CERT_PATH`|`--ca-cert-path`|Root certificate for a self-signed/untrusted server certificate (not needed for Capella)|",
+     "|`CB_TLS_DISABLE_X509_STRICT`|`--disable-x509-strict`|Turns off only the strict X.509 check of the server certificate for the REST-based tools. Strict checking is on by default; disabling it, **which is not advisable and is at your own risk**, is a short-term workaround (see Strict X.509 validation)|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    165,
+    101,
+    102
+   ],
+   [
+    "replace",
+    165,
+    167,
+    102,
+    103,
+    [
+     " mTLS example "
+    ]
+   ],
+   [
+    "equal",
+    167,
+    172,
+    103,
+    108
+   ],
+   [
+    "replace",
+    172,
+    182,
+    108,
+    109,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    183,
+    109,
+    110
+   ],
+   [
+    "delete",
+    183,
+    185,
+    110,
+    110
+   ],
+   [
+    "equal",
+    185,
+    190,
+    110,
+    115
+   ],
+   [
+    "replace",
+    190,
+    197,
+    115,
+    122,
+    [
+     "|Environment Variable|CLI Argument|Description|",
+     "|---|---|---|",
+     "|`CB_MCP_CLUSTER_JWT_TOKEN_URL`|`--cluster-jwt-token-url`|Token endpoint of your identity provider. **Required**|",
+     "|`CB_MCP_CLUSTER_JWT_CLIENT_ID`|`--cluster-jwt-client-id`|Client id the server authenticates to the identity provider with. **Required**|",
+     "|`CB_MCP_CLUSTER_JWT_CLIENT_SECRET`|`--cluster-jwt-client-secret`|Secret for that client. **Required**. Use the environment variable rather than the flag, so the secret stays out of the process list and shell history|",
+     "|`CB_MCP_CLUSTER_JWT_AUDIENCE`|`--cluster-jwt-audience`|Audience the token is issued for. Must match an audience configured for this issuer in the cluster's JWT settings. **Required**|",
+     "|`CB_MCP_CLUSTER_JWT_SCOPE`|`--cluster-jwt-scope`|Scope to request with the token, for identity providers that need one. Optional|"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    198,
+    122,
+    123
+   ],
+   [
+    "replace",
+    198,
+    199,
+    123,
+    124,
+    [
+     "The same settings work in two modes. The server picks the mode from whether OAuth is on:"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    124,
+    125
+   ],
+   [
+    "replace",
+    200,
+    204,
+    125,
+    129,
+    [
+     "|OAuth|How the server gets the token|Who Couchbase sees|",
+     "|---|---|---|",
+     "|Off (stdio, or HTTP without OAuth)|`client_credentials` grant|One application identity for every call|",
+     "|On (HTTP with OAuth)|RFC 8693 token exchange of the caller's OAuth token|**Each calling user**, with their own Couchbase roles|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    212,
+    129,
+    137
+   ],
+   [
+    "replace",
+    212,
+    214,
+    137,
+    138,
+    [
+     " JWT example (client credentials) "
+    ]
+   ],
+   [
+    "equal",
+    214,
+    219,
+    138,
+    143
+   ],
+   [
+    "replace",
+    219,
+    232,
+    143,
+    144,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    234,
+    144,
+    146
+   ],
+   [
+    "replace",
+    234,
+    237,
+    146,
+    147,
+    [
+     "For per-user identity, run with `--transport=http` and add the OAuth settings. The cluster JWT settings stay the same."
+    ]
+   ],
+   [
+    "equal",
+    237,
+    251,
+    147,
+    161
+   ],
+   [
+    "replace",
+    251,
+    252,
+    161,
+    162,
+    [
+     "Write tools (marked ✏️) are **not loaded** while read-only mode is on, the default. Tools marked 🖥️ are self-managed only — they use admin REST endpoints that Capella does not expose, or (`discover_tool_input_values`) only serve reference data for a tool that does — so they need **self-managed Couchbase Server 7.6+** and are not registered on Capella connections."
+    ]
+   ],
+   [
+    "equal",
+    252,
+    255,
+    162,
+    165
+   ],
+   [
+    "replace",
+    255,
+    267,
+    165,
+    177,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`get_server_configuration_status`|Server status and configuration without connecting to the cluster: read-only mode, disabled/confirmation-required tools, OAuth, logging and audit counters|",
+     "|`test_cluster_connection`|Check the cluster credentials by connecting to the cluster|",
+     "|`get_cluster_health_and_services`|Cluster health and running services, optionally filtered via `service_types`|",
+     "|`get_client_connectivity_report`|The SDK's cached connection diagnostics, without active network probing|",
+     "|`get_cluster_metrics` 🖥️|Cluster statistics over a historic time window (stats-range endpoint)|",
+     "|`get_cluster_tasks` 🖥️|Tasks running right now — rebalance, compaction, XDCR, index build. Needs `ro_admin`|",
+     "|`get_cluster_health_snapshot` 🖥️|Per-node health: service topology, membership, orchestrator and a health rollup. Needs `ro_admin`|",
+     "|`get_bucket_config` 🖥️|A bucket's (or every bucket's) configuration and live state — quotas, eviction, replicas, durability, storage, compaction. Needs `ro_admin`|",
+     "|`get_cluster_system_events` 🖥️|The system event log (config changes, failovers, rebalances, restarts), windowed with `since_time`. Needs Full Admin or Cluster Admin|",
+     "|`discover_tool_input_values` 🖥️|Look up exact input values other tools need (e.g. every metric name for `get_cluster_metrics`). Works offline|"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    270,
+    177,
+    180
+   ],
+   [
+    "replace",
+    270,
+    281,
+    180,
+    191,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`get_buckets_in_cluster`|List all buckets in the cluster|",
+     "|`get_scopes_in_bucket`|List all scopes in a bucket|",
+     "|`get_collections_in_scope`|List all collections in a scope (requires the Query service)|",
+     "|`get_scopes_and_collections_in_bucket`|List all scopes and collections in a bucket|",
+     "|`get_schema_for_collection`|Infer the structure of a collection|",
+     "|`create_scope` ✏️|Create a scope in a bucket (Server 7.6+ and Capella)|",
+     "|`create_collection` ✏️|Create a collection in an existing scope (Server 7.6+ and Capella)|",
+     "|`delete_scope` ✏️|Delete a scope and all its collections — permanent|",
+     "|`delete_collection` ✏️|Delete a collection and all its documents — permanent|"
+    ]
+   ],
+   [
+    "equal",
+    281,
+    284,
+    191,
+    194
+   ],
+   [
+    "replace",
+    284,
+    296,
+    194,
+    206,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`get_document_by_id`|Get a document by ID. Optionally takes `with_cas` to also return the document's revision, for a CAS-guarded write back|",
+     "|`lookup_subdocument`|Read specific paths, existence checks or counts without fetching the whole document|",
+     "|`document_exists_by_id`|Check whether a document exists without fetching its content; returns its CAS when it does|",
+     "|`upsert_document_by_id` ✏️|Upsert a document by ID|",
+     "|`insert_document_by_id` ✏️|Insert a new document (fails if it exists)|",
+     "|`replace_document_by_id` ✏️|Replace an existing document (fails if it doesn't exist)|",
+     "|`delete_document_by_id` ✏️|Delete a document by ID|",
+     "|`mutate_subdocument` ✏️|Modify paths in an existing document (upsert, insert, replace, remove, array ops, counters)|",
+     "|`touch_document_by_id` ✏️|Set or clear a document's expiry (TTL) without rewriting its content; returns the new CAS|",
+     "|`get_and_touch_document_by_id` ✏️|Get a document and set its expiry in one round trip; returns `{content, cas}`|"
+    ]
+   ],
+   [
+    "equal",
+    296,
+    299,
+    206,
+    209
+   ],
+   [
+    "replace",
+    299,
+    310,
+    209,
+    220,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`run_sql_plus_plus_query`|Run a SQL++ query scoped to a bucket and scope — use collection names directly (`SELECT * FROM users`). Data-modifying statements are blocked in read-only mode|",
+     "|`explain_sql_plus_plus_query`|Generate and evaluate an EXPLAIN plan: metadata, extracted plan and findings|",
+     "|`get_index_advisor_recommendations`|Index Advisor recommendations for a SQL++ query|",
+     "|`list_indexes`|List indexes with definitions, filterable by bucket/scope/collection/name; flags vector indexes (`is_vector`, `vector_type`)|",
+     "|`get_index_stats` 🖥️|Per-index size, fragmentation, scan traffic and lag, per node — finds pressure and unused indexes|",
+     "|`create_query_index` ✏️|Create a scalar, Hyperscale vector or Composite vector GSI index (`index_type`). Deferred by default — follow with `build_index`|",
+     "|`create_index` ✏️|**Deprecated** — use `create_query_index`. Removed in 2.0|",
+     "|`build_index` ✏️|Build all deferred indexes on a collection|",
+     "|`drop_index` ✏️|Drop a GSI index (scalar or vector)|"
+    ]
+   ],
+   [
+    "equal",
+    310,
+    315,
+    220,
+    225
+   ],
+   [
+    "replace",
+    315,
+    322,
+    225,
+    232,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`list_search_indexes`|List Search indexes — cluster-level, per bucket, or per scope|",
+     "|`get_search_index_definition`|Full definition of one Search index (mappings, analyzers, plan params)|",
+     "|`run_search`|Run any non-vector FTS query from its raw JSON body; `explain=true` returns the execution plan|",
+     "|`upsert_search_index` ✏️|Create or update a Search index, including vector field mappings. Updates trigger a full rebuild — pass the current `uuid` to avoid clobbering concurrent changes|",
+     "|`drop_search_index` ✏️|Drop a Search index — permanent|"
+    ]
+   ],
+   [
+    "equal",
+    322,
+    325,
+    232,
+    235
+   ],
+   [
+    "replace",
+    325,
+    326,
+    235,
+    236,
+    [
+     "Both tools embed plain query text with the model configured under Embedding Providers. Available on self-managed Couchbase Server and Capella."
+    ]
+   ],
+   [
+    "equal",
+    326,
+    327,
+    236,
+    237
+   ],
+   [
+    "replace",
+    327,
+    331,
+    237,
+    241,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`run_vector_query`|Similarity search against a GSI vector index (Server 8.0+) via `APPROX_VECTOR_DISTANCE()`. The index is chosen automatically; supports a SQL++ `where` prefilter and Hyperscale tuning (`num_probes`, `rerank`, `top_n_scan`). Returns full documents|",
+     "|`run_vector_search`|Search-service vector search (Server 7.6+) against a named index. `scalar_query` makes it hybrid; `prefilter` narrows candidates first. Returns index-stored fields per hit|"
+    ]
+   ],
+   [
+    "equal",
+    331,
+    334,
+    241,
+    244
+   ],
+   [
+    "replace",
+    334,
+    343,
+    244,
+    253,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`get_longest_running_queries`|Longest-running queries by average service time|",
+     "|`get_most_frequent_queries`|Most frequently executed queries|",
+     "|`get_queries_with_largest_response_sizes`|Queries with the largest response sizes|",
+     "|`get_queries_with_large_result_count`|Queries with the largest result counts|",
+     "|`get_queries_using_primary_index`|Queries using a primary index|",
+     "|`get_queries_not_using_covering_index`|Queries not using a covering index|",
+     "|`get_queries_not_selective`|Queries whose scans — secondary index, primary index or sequential — return far more documents than the final result|"
+    ]
+   ],
+   [
+    "equal",
+    343,
+    348,
+    253,
+    258
+   ],
+   [
+    "replace",
+    348,
+    353,
+    258,
+    263,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`get_cluster_query_vitals`|Query-engine health: request rate, active/queued requests, memory, GC, uptime. Needs `ro_admin`|",
+     "|`get_active_queries`|Queries executing right now across all query nodes. Needs `ro_admin`|",
+     "|`delete_active_query` ✏️|Cancel an in-flight query by request ID. Needs Full Admin or Cluster Admin|"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    356,
+    263,
+    266
+   ],
+   [
+    "replace",
+    356,
+    357,
+    266,
+    267,
+    [
+     "The 🖥️ tools reach Couchbase through admin REST endpoints that Capella does not expose (the one exception, `discover_tool_input_values`, is withheld because it only serves a tool that needs them). When every host in `CB_CONNECTION_STRING` ends in `.cloud.couchbase.com`, the server does not register them and reports them alongside your own disabled tools in `get_server_configuration_status` and the startup log. SDK-based tools such as `get_cluster_health_and_services` and `get_client_connectivity_report` stay available."
+    ]
+   ],
+   [
+    "equal",
+    357,
+    358,
+    267,
+    268
+   ],
+   [
+    "replace",
+    358,
+    370,
+    268,
+    280,
+    [
+     "|Tool|Endpoint it needs|",
+     "|---|---|",
+     "|`get_cluster_metrics`|Management REST (`/pools/default/stats/range`)|",
+     "|`get_cluster_tasks`|Management REST (`/pools/default/tasks`)|",
+     "|`get_bucket_config`|Management REST (`/pools/default/buckets[/<name>]`)|",
+     "|`get_cluster_health_snapshot`|Management REST, plus per-node endpoints|",
+     "|`get_cluster_system_events`|Management REST (`/events`)|",
+     "|`get_index_stats`|Index Service REST (each indexer's `/api/v1/stats`)|",
+     "|`get_cluster_query_vitals`|Query service REST (`/admin/vitals`)|",
+     "|`get_active_queries`|Query service REST (`/admin/active_requests`)|",
+     "|`delete_active_query`|Query service REST (`DELETE /admin/active_requests/{id}`)|",
+     "|`discover_tool_input_values`|None (works offline), but it only serves `get_cluster_metrics`, which Capella lacks|"
+    ]
+   ],
+   [
+    "equal",
+    370,
+    375,
+    280,
+    285
+   ],
+   [
+    "replace",
+    375,
+    382,
+    285,
+    292,
+    [
+     "|`CB_MCP_EMBEDDING_MODEL_PROVIDER`|Required|Optional|Notes|",
+     "|---|---|---|---|",
+     "|`capella`|`CB_MCP_EMBEDDING_MODEL_API_KEY`, `CB_MCP_EMBEDDING_MODEL`, `CB_MCP_EMBEDDING_MODEL_ENDPOINT`|—|Capella Model Service. `CB_MCP_EMBEDDING_MODEL_ENDPOINT` is your deployment's own URL (e.g. `https://<id>.ai.couchbase.com`) from Capella's AI Data Plane > Models|",
+     "|`openai`|`CB_MCP_EMBEDDING_MODEL_API_KEY`, `CB_MCP_EMBEDDING_MODEL`|`CB_MCP_EMBEDDING_MODEL_ENDPOINT`|Set the endpoint to use an OpenAI-compatible local server (Ollama, vLLM, LM Studio)|",
+     "|`cohere`|`CB_MCP_EMBEDDING_MODEL_API_KEY`, `CB_MCP_EMBEDDING_MODEL`|`CB_MCP_EMBEDDING_MODEL_ENDPOINT`||",
+     "|`voyage`|`CB_MCP_EMBEDDING_MODEL_API_KEY`, `CB_MCP_EMBEDDING_MODEL`|`CB_MCP_EMBEDDING_MODEL_ENDPOINT`||",
+     "|`bedrock`|`CB_MCP_EMBEDDING_MODEL`|`CB_MCP_EMBEDDING_MODEL_AWS_ACCESS_KEY_ID`, `CB_MCP_EMBEDDING_MODEL_AWS_SECRET_ACCESS_KEY`, `CB_MCP_EMBEDDING_MODEL_AWS_REGION`|Amazon Titan embedding models (e.g. `amazon.titan-embed-text-v2:0`) — the provider sends Titan's `inputText` request shape, so other Bedrock embedding models such as Cohere Embed are not supported yet. Omit credentials to use the default AWS chain. Needs the extra: `pip install couchbase-mcp-server[bedrock-embeddings]`|"
+    ]
+   ],
+   [
+    "equal",
+    382,
+    387,
+    292,
+    297
+   ],
+   [
+    "replace",
+    387,
+    392,
+    297,
+    298,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    392,
+    396,
+    298,
+    302
+   ],
+   [
+    "replace",
+    396,
+    398,
+    302,
+    303,
+    [
+     " Every environment variable and CLI flag for the <code>operational</code> server "
+    ]
+   ],
+   [
+    "equal",
+    398,
+    399,
+    303,
+    304
+   ],
+   [
+    "replace",
+    399,
+    400,
+    304,
+    305,
+    [
+     "The Operational Insights server accepts the same options, except that it has its own connection settings and no `CB_MCP_EMBEDDING_MODEL_*` or `CB_MCP_CLUSTER_JWT_*` options."
+    ]
+   ],
+   [
+    "equal",
+    400,
+    401,
+    305,
+    306
+   ],
+   [
+    "replace",
+    401,
+    463,
+    306,
+    366,
+    [
+     "|Environment Variable|CLI Argument|Description|Default|",
+     "|----------------------------|------------------------|-------------------------------------------------------------------------------------------|----------------------------------------|",
+     "|`CB_CONNECTION_STRING`|`--connection-string`|Connection string to the Couchbase cluster|**Required**|",
+     "|`CB_USERNAME`|`--username`|Username with access to required buckets for basic authentication|**Required (or Client Certificate and Key needed for mTLS)**|",
+     "|`CB_PASSWORD`|`--password`|Password for basic authentication|**Required (or Client Certificate and Key needed for mTLS)**|",
+     "|`CB_CLIENT_CERT_PATH`|`--client-cert-path`|Path to the client certificate file for mTLS authentication|**Required if using mTLS (or Username and Password required)**|",
+     "|`CB_CLIENT_KEY_PATH`|`--client-key-path`|Path to the client key file for mTLS authentication. Must be unencrypted; passphrase-protected keys are not supported|**Required if using mTLS (or Username and Password required)**|",
+     "|`CB_CA_CERT_PATH`|`--ca-cert-path`|Path to server root certificate for TLS if server is configured with a self-signed/untrusted certificate. This will not be required if you are connecting to Capella||",
+     "|`CB_TLS_DISABLE_X509_STRICT`|`--disable-x509-strict`|Turns off only the strict X.509 (RFC 5280) check of the server certificate for the REST-based tools; the chain and host name are still verified. **Setting it to `true` is not advisable and is at your own risk.** See Strict X.509 validation|`false`|",
+     "|`CB_MCP_CLUSTER_JWT_TOKEN_URL`|`--cluster-jwt-token-url`|Token endpoint of the identity provider. With the client id, secret and audience, makes the server authenticate to the cluster with a JWT instead of a password (see JWT authentication). Requires `couchbases://`|None|",
+     "|`CB_MCP_CLUSTER_JWT_CLIENT_ID`|`--cluster-jwt-client-id`|Client id the server authenticates to the identity provider with. Required for JWT authentication|None|",
+     "|`CB_MCP_CLUSTER_JWT_CLIENT_SECRET`|`--cluster-jwt-client-secret`|Secret for the client id. Required for JWT authentication. Prefer the environment variable over the flag|None|",
+     "|`CB_MCP_CLUSTER_JWT_AUDIENCE`|`--cluster-jwt-audience`|Audience the cluster token is issued for; must match an audience configured for the issuer in the cluster's JWT settings. Required for JWT authentication|None|",
+     "|`CB_MCP_CLUSTER_JWT_SCOPE`|`--cluster-jwt-scope`|Scope to request with the cluster token, for identity providers that need one|None|",
+     "|`CB_MCP_READ_ONLY_MODE`|`--read-only-mode`|Prevent all data modifications (KV, Query, scope/collection management, index management, and FTS index management). When enabled, write tools are not loaded.|`true`|",
+     "|`CB_MCP_TRANSPORT`|`--transport`|Transport mode: `stdio`, `http`|`stdio`|",
+     "|`CB_MCP_HOST`|`--host`|Host for the HTTP transport mode|`127.0.0.1`|",
+     "|`CB_MCP_PORT`|`--port`|Port for the HTTP transport mode|`8000`|",
+     "|`CB_MCP_WORKERS`|`--workers`|Number of server worker processes for the `http` transport. Values above 1 run in stateless HTTP mode (see Multiple Workers)|`1`|",
+     "|`CB_MCP_STATELESS_HTTP`|`--stateless-http`|Handle each HTTP request without per-session state. Only honored with `http`; cannot be combined with confirmation-required tools (see Multiple Workers)|`true` when workers > 1, otherwise `false`|",
+     "|`CB_MCP_ALLOWED_ORIGINS`|`--allowed-origins`|Comma-separated origins (`scheme://host[:port]`) allowed to call the `http`/`sse` endpoint; see Restricting browser origins. Unset, empty or `*` allows every origin|unset|",
+     "|`CB_MCP_ALLOWED_HOSTS`|`--allowed-hosts`|Comma-separated host names (no scheme or port) the `http`/`sse` endpoint may be reached by; see Restricting hosts. Unset, empty or `*` adds no restriction|unset|",
+     "|`CB_MCP_DISABLED_TOOLS`|`--disabled-tools`|Tools to disable (see Disabling Tools)|None|",
+     "|`CB_MCP_CONFIRMATION_REQUIRED_TOOLS`|`--confirmation-required-tools`|Tools that require explicit user confirmation before execution via MCP elicitation (see Requiring confirmation)|None|",
+     "|`CB_MCP_LOG_LEVEL`|`--log-level`|Logging level for the MCP server: `off`, `debug`, `info`, `warning`, `error` (see Logging)|`info`|",
+     "|`CB_MCP_LOG_SINKS`|`--log-sinks`|Comma-separated log destinations: `stderr`, `file`, or both (see Logging)|`stderr`|",
+     "|`CB_MCP_LOG_FILE`|`--log-file`|Base path for per-level log files (only used when the `file` sink is enabled)|`mcp_server.log`|",
+     "|`CB_MCP_LOG_ROTATION_MAX_SIZE_MB`|`--log-rotation-max-size-mb`|Global maximum size **in MB** per log file before it rotates, inherited by every level unless overridden. `0` — or a value that cannot be used, such as a negative, `nan` or `inf` — is invalid and falls back to the default with a startup warning|`1` (1 MB)|",
+     "|`CB_MCP_LOG_MAX_BYTES`|`--log-max-bytes`|**Deprecated** — use `CB_MCP_LOG_ROTATION_MAX_SIZE_MB` (MB). Global rotation size **in bytes**, still honored for backward compatibility; ignored when `CB_MCP_LOG_ROTATION_MAX_SIZE_MB` is also set|Unset|",
+     "|`CB_MCP_LOG_ERROR_ROTATION_MAX_SIZE_MB`|`--log-error-rotation-max-size-mb`|Rotation size **in MB** for the ERROR log file; overrides `CB_MCP_LOG_ROTATION_MAX_SIZE_MB` for ERROR|Inherits `CB_MCP_LOG_ROTATION_MAX_SIZE_MB`|",
+     "|`CB_MCP_LOG_WARNING_ROTATION_MAX_SIZE_MB`|`--log-warning-rotation-max-size-mb`|Rotation size **in MB** for the WARNING log file; overrides `CB_MCP_LOG_ROTATION_MAX_SIZE_MB` for WARNING|Inherits `CB_MCP_LOG_ROTATION_MAX_SIZE_MB`|",
+     "|`CB_MCP_LOG_INFO_ROTATION_MAX_SIZE_MB`|`--log-info-rotation-max-size-mb`|Rotation size **in MB** for the INFO log file; overrides `CB_MCP_LOG_ROTATION_MAX_SIZE_MB` for INFO|Inherits `CB_MCP_LOG_ROTATION_MAX_SIZE_MB`|",
+     "|`CB_MCP_LOG_DEBUG_ROTATION_MAX_SIZE_MB`|`--log-debug-rotation-max-size-mb`|Rotation size **in MB** for the DEBUG log file; overrides `CB_MCP_LOG_ROTATION_MAX_SIZE_MB` for DEBUG|Inherits `CB_MCP_LOG_ROTATION_MAX_SIZE_MB`|",
+     "|`CB_MCP_LOG_RETENTION_BACKUP_COUNT`|`--log-retention-backup-count`|Rotated backup files kept per-level log file (excluding the live file), applied to every level unless overridden. `0` keeps only the live file (see Logging)|`1`|",
+     "|`CB_MCP_LOG_ERROR_RETENTION_BACKUP_COUNT`|`--log-error-retention-backup-count`|Rotated backups kept for the ERROR log file; overrides the global count for ERROR|Inherits `CB_MCP_LOG_RETENTION_BACKUP_COUNT`|",
+     "|`CB_MCP_LOG_WARNING_RETENTION_BACKUP_COUNT`|`--log-warning-retention-backup-count`|Rotated backups kept for the WARNING log file; overrides the global count for WARNING|Inherits `CB_MCP_LOG_RETENTION_BACKUP_COUNT`|",
+     "|`CB_MCP_LOG_INFO_RETENTION_BACKUP_COUNT`|`--log-info-retention-backup-count`|Rotated backups kept for the INFO log file; overrides the global count for INFO|Inherits `CB_MCP_LOG_RETENTION_BACKUP_COUNT`|",
+     "|`CB_MCP_LOG_DEBUG_RETENTION_BACKUP_COUNT`|`--log-debug-retention-backup-count`|Rotated backups kept for the DEBUG log file; overrides the global count for DEBUG|Inherits `CB_MCP_LOG_RETENTION_BACKUP_COUNT`|",
+     "|`CB_MCP_OAUTH_JWT_JWKS_URI`|`--oauth-jwks-uri`|JWKS endpoint of the identity provider used to verify bearer JWTs. Enables OAuth when set with the issuer and audience (see OAuth 2.1 Authorization)|None|",
+     "|`CB_MCP_OAUTH_JWT_ISSUER`|`--oauth-issuer`|Expected JWT `iss` claim. Required to enable OAuth|None|",
+     "|`CB_MCP_OAUTH_JWT_AUDIENCE`|`--oauth-audience`|Expected JWT `aud` claim. Required to enable OAuth|None|",
+     "|`CB_MCP_OAUTH_JWT_ALGORITHM`|`--oauth-algorithm`|JWT signing algorithm: one of `RS256/384/512`, `ES256/384/512`, `PS256/384/512`|`RS256`|",
+     "|`CB_MCP_OAUTH_MCP_BASE_URL`|`--oauth-mcp-base-url`|Public base URL of this server. When set, publishes RFC 9728 Protected Resource Metadata so PRM-aware clients can discover the IdP|None|",
+     "|`CB_MCP_OAUTH_SCOPE_READ_LABEL`|`--oauth-scope-read-label`|Override the OAuth scope label treated as 'read' access (advertised in PRM and matched against the token's `scope`/`scp` claim). Use when your IdP can't emit the canonical form|`couchbase-mcp:read`|",
+     "|`CB_MCP_OAUTH_SCOPE_WRITE_LABEL`|`--oauth-scope-write-label`|Override the OAuth scope label treated as 'write' access; same semantics as the read label|`couchbase-mcp:write`|",
+     "|`CB_MCP_AUDIT_LOG_ENABLED`|`--audit-log-enabled`|Enable audit logging — a separate sink from the `CB_MCP_LOG_*` operational logs, with a stable schema and its own retention (see Auditing)|`false`|",
+     "|`CB_MCP_AUDIT_LOG_SINKS`|`--audit-log-sinks`|Comma-separated audit destinations: `console`, `file`, or both. `console` writes to **stderr** — never stdout, which carries the JSON-RPC protocol on stdio|`console`|",
+     "|`CB_MCP_AUDIT_LOG_FILE_PATH`|`--audit-log-file-path`|Path to the audit log file. Required when `file` is in the sinks; the hostname and process id are inserted before the extension (`audit.log` → `audit.<host>.<pid>.log`)|None|",
+     "|`CB_MCP_AUDIT_LOG_ROTATION_MAX_SIZE_MB`|`--audit-log-rotation-max-size-mb`|Maximum size **in MB** the live audit file may reach before it rotates. `0` turns size-based rotation **off**|`10` (10 MB)|",
+     "|`CB_MCP_AUDIT_LOG_ROTATION_INTERVAL`|`--audit-log-rotation-interval`|Age the live audit file may reach before it rotates, as `<value><unit>` where the unit is `d` (24 hours) or `w` (7 days) — e.g. `1d`, `30d`, `8w`. `0` turns interval-based rotation **off**|`1d`|",
+     "|`CB_MCP_AUDIT_LOG_RETENTION_MAX_BACKUPS`|`--audit-log-retention-max-backups`|Rotated backups retained **per audit file**, excluding the live file. Backups are gzipped. `0` keeps none. This bounds one file, not the directory — see Auditing|`10`|",
+     "|`CB_MCP_AUDIT_LOG_TOOL_ARGS`|`--audit-log-tool-args`|Record tool argument values in the audit log. **Off by default** — there is no redaction in this release, so enabling it writes arguments verbatim, including full document bodies|`false`|",
+     "|`CB_MCP_AUDIT_LOG_DISABLED_EVENTS`|`--audit-log-disabled-events`|Audit events to suppress: comma-separated numeric event ids (e.g. `61490,61492`), or a file with one id per line. Only filterable events can be suppressed|None|",
+     "|`CB_MCP_EMBEDDING_MODEL_PROVIDER`|`--embedding-model-provider`|Embedding provider for `run_vector_query` / `run_vector_search`: one of `capella`, `openai`, `cohere`, `voyage`, `bedrock`. Unset disables both tools' embedding step until configured — see Embedding Provider Configuration|None|",
+     "|`CB_MCP_EMBEDDING_MODEL`|`--embedding-model`|Model name/ID for the configured embedding provider|None|",
+     "|`CB_MCP_EMBEDDING_MODEL_API_KEY`|`--embedding-model-api-key`|API key for the configured provider. Not used by `bedrock` (uses the AWS credential chain / `CB_MCP_EMBEDDING_MODEL_AWS_*` instead)|None|",
+     "|`CB_MCP_EMBEDDING_MODEL_ENDPOINT`|`--embedding-model-endpoint`|Base URL override (an OpenAI-compatible local server, or a Capella Model Service deployment's own URL — **required** when `CB_MCP_EMBEDDING_MODEL_PROVIDER=capella`)|None|",
+     "|`CB_MCP_EMBEDDING_MODEL_AWS_ACCESS_KEY_ID`|`--embedding-model-aws-access-key-id`|AWS access key ID, `bedrock` provider only. Omit to use the default AWS credential chain|None|",
+     "|`CB_MCP_EMBEDDING_MODEL_AWS_SECRET_ACCESS_KEY`|`--embedding-model-aws-secret-access-key`|AWS secret access key, `bedrock` provider only|None|",
+     "|`CB_MCP_EMBEDDING_MODEL_AWS_REGION`|`--embedding-model-aws-region`|AWS region, `bedrock` provider only. Falls back to the AWS SDK's own region resolution if unset|None|"
+    ]
+   ],
+   [
+    "equal",
+    463,
+    466,
+    366,
+    369
+   ],
+   [
+    "replace",
+    466,
+    467,
+    369,
+    370,
+    [
+     "The `operational-insights` server connects to self-managed Operational Insights clusters. Operational Insights is a real-time analytical database (RT-OLAP) for real-time apps and operational intelligence. The server is **not available for Capella**. It uses the `couchbase-operational-insights` SDK. It runs as its own process, separate from the operational server."
+    ]
+   ],
+   [
+    "equal",
+    467,
+    479,
+    370,
+    382
+   ],
+   [
+    "replace",
+    479,
+    489,
+    382,
+    383,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    489,
+    497,
+    383,
+    391
+   ],
+   [
+    "replace",
+    497,
+    508,
+    391,
+    392,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    508,
+    510,
+    392,
+    394
+   ],
+   [
+    "replace",
+    510,
+    511,
+    394,
+    395,
+    [
+     "From source, use the operational source configuration with `operational-insights` as the last argument and the variables above."
+    ]
+   ],
+   [
+    "equal",
+    511,
+    514,
+    395,
+    398
+   ],
+   [
+    "replace",
+    514,
+    525,
+    398,
+    409,
+    [
+     "|Environment Variable|CLI Argument|Description|",
+     "|---|---|---|",
+     "|`CB_OPERATIONAL_INSIGHTS_CONNECTION_STRING`|`--connection-string`|Endpoint URL (HTTP/HTTPS). **Required**|",
+     "|`CB_OPERATIONAL_INSIGHTS_USERNAME`|`--username`|Username|",
+     "|`CB_OPERATIONAL_INSIGHTS_PASSWORD`|`--password`|Password|",
+     "|`CB_OPERATIONAL_INSIGHTS_CA_CERT_PATH`|`--ca-cert-path`|Root certificate (PEM) for a self-signed/untrusted server certificate|",
+     "|`CB_OPERATIONAL_INSIGHTS_CLIENT_CERT_PATH`|`--client-cert-path`|Client certificate for mTLS — PEM (with a key) or a PKCS#12 bundle (`.p12`/`.pfx`, no key). Requires an `https://` URL; overrides username/password|",
+     "|`CB_OPERATIONAL_INSIGHTS_CLIENT_KEY_PATH`|`--client-key-path`|Private key (PEM) for the client certificate. Leave unset for PKCS#12|",
+     "|`CB_OPERATIONAL_INSIGHTS_CLIENT_CERT_PASSWORD`|`--client-cert-password`|Password for an encrypted key or PKCS#12 bundle|",
+     "|`CB_MCP_OPERATIONAL_INSIGHTS_QUERY_RESULT_MAX_SIZE`|`--operational-insights-query-result-max-size`|Maximum query result size **in bytes**. Unset means no limit. When set, reading stops at the budget and the response reports `truncated: true`; a row that would overrun it is not returned. Values above 4 MiB (4194304) are clamped to 4 MiB, with a warning on stderr at startup|",
+     "|`CB_MCP_OPERATIONAL_INSIGHTS_ASYNC_QUERY_RESULT_TIMEOUT`|`--operational-insights-async-query-result-timeout`|Timeout **in seconds** for each async query request: starting the query, checking its status, fetching results, discarding and cancelling. For a fetch it covers the whole download, so a result that takes longer than this to read fails. Raise it for large results or slow links. Positive integer, default `30`, maximum `600`. Larger values are clamped to `600` with a warning; any other invalid value is logged as a warning and `30` is used|"
+    ]
+   ],
+   [
+    "equal",
+    525,
+    526,
+    409,
+    410
+   ],
+   [
+    "replace",
+    526,
+    527,
+    410,
+    411,
+    [
+     "All common configuration applies, with these differences from the operational server:"
+    ]
+   ],
+   [
+    "equal",
+    527,
+    534,
+    411,
+    418
+   ],
+   [
+    "replace",
+    534,
+    535,
+    418,
+    419,
+    [
+     "All names except `get_server_configuration_status` are prefixed `operational_insights_`, so both servers can be registered in one client without collisions. The write tool (marked ✏️) is **not loaded** while read-only mode is on, the default."
+    ]
+   ],
+   [
+    "equal",
+    535,
+    538,
+    419,
+    422
+   ],
+   [
+    "replace",
+    538,
+    541,
+    422,
+    425,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`get_server_configuration_status`|Same tool as on the operational server|"
+    ]
+   ],
+   [
+    "equal",
+    541,
+    544,
+    425,
+    428
+   ],
+   [
+    "replace",
+    544,
+    550,
+    428,
+    434,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`operational_insights_get_databases_in_cluster`|List databases|",
+     "|`operational_insights_get_scopes_in_database`|List scopes in a database|",
+     "|`operational_insights_get_collections_in_scope`|List collections (datasets) in a scope|",
+     "|`operational_insights_get_schema_for_collection`|Infer a collection's JSON schema by sampling|"
+    ]
+   ],
+   [
+    "equal",
+    550,
+    553,
+    434,
+    437
+   ],
+   [
+    "replace",
+    553,
+    563,
+    437,
+    447,
+    [
+     "|Tool|Description|",
+     "|---|---|",
+     "|`operational_insights_list_indexes`|List secondary indexes from `System.Metadata.Index`|",
+     "|`operational_insights_explain_query`|EXPLAIN a SQL++ statement without running it|",
+     "|`operational_insights_run_query_sync`|Run SQL++ and return rows, up to the result size limit; can export instead. Read-only mode is enforced server-side|",
+     "|`operational_insights_run_query_async`|Start a long-running query and return a `query_handle` without waiting for rows; also preferred for large exports. Read-only mode is enforced server-side|",
+     "|`operational_insights_get_async_query_results`|Poll an async query; returns rows (or the export destination) when ready|",
+     "|`operational_insights_discard_async_query_results`|Free a finished async query's results|",
+     "|`operational_insights_cancel_async_query`|Stop a still-running async query (allowed in read-only mode)|",
+     "|`operational_insights_create_index` ✏️|Create a secondary index via `CREATE INDEX`|"
+    ]
+   ],
+   [
+    "equal",
+    563,
+    586,
+    447,
+    470
+   ],
+   [
+    "replace",
+    586,
+    587,
+    470,
+    471,
+    [
+     "The `agent-memory` server is the start of the Couchbase Agent Memory integration. It is a skeleton for now: it does not connect to Agent Memory, takes no Agent Memory credentials, and has no Agent Memory tools. The only tool it serves is `get_server_configuration_status`."
+    ]
+   ],
+   [
+    "equal",
+    587,
+    592,
+    471,
+    476
+   ],
+   [
+    "replace",
+    592,
+    593,
+    476,
+    477,
+    [
+     "- It accepts the shared options (transport, logging, OAuth, auditing, disabling tools) from Common Configuration, listens on port `8002` and logs to `mcp_server_agent_memory.log`."
+    ]
+   ],
+   [
+    "equal",
+    593,
+    594,
+    477,
+    478
+   ],
+   [
+    "replace",
+    594,
+    595,
+    478,
+    479,
+    [
+     "- Its audit events use their own block, `0x11000` (69632). See Auditing."
+    ]
+   ],
+   [
+    "equal",
+    595,
+    605,
+    479,
+    489
+   ],
+   [
+    "replace",
+    605,
+    607,
+    489,
+    491,
+    [
+     "- **Provide only the tools the agent needs, and disable the rest** — every loaded tool is something the LLM can call. Use read-only mode and `CB_MCP_DISABLED_TOOLS` to keep the tool list to the minimum.",
+     "- **Require confirmation for sensitive tools** that you keep — see Requiring confirmation."
+    ]
+   ],
+   [
+    "equal",
+    607,
+    634,
+    491,
+    518
+   ],
+   [
+    "replace",
+    634,
+    638,
+    518,
+    519,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    638,
+    651,
+    519,
+    532
+   ],
+   [
+    "replace",
+    651,
+    659,
+    532,
+    540,
+    [
+     "|Category|Tools|",
+     "|---|---|",
+     "|`cluster-setup-and-health`|`get_server_configuration_status`, `test_cluster_connection`, `get_cluster_health_and_services`, `get_client_connectivity_report`, `get_cluster_health_snapshot` 🖥️, `get_cluster_metrics` 🖥️, `get_cluster_tasks` 🖥️, `get_bucket_config` 🖥️, `get_cluster_system_events` 🖥️, `discover_tool_input_values` 🖥️, `get_cluster_query_vitals` 🖥️, `get_index_stats` 🖥️|",
+     "|`data-model-and-schema`|`get_buckets_in_cluster`, `get_scopes_in_bucket`, `get_collections_in_scope`, `get_scopes_and_collections_in_bucket`, `get_schema_for_collection`, `create_scope` ✏️, `create_collection` ✏️, `delete_scope` ✏️, `delete_collection` ✏️|",
+     "|`document-kv`|`get_document_by_id`, `lookup_subdocument`, `document_exists_by_id`, `upsert_document_by_id` ✏️, `insert_document_by_id` ✏️, `replace_document_by_id` ✏️, `delete_document_by_id` ✏️, `mutate_subdocument` ✏️, `touch_document_by_id` ✏️, `get_and_touch_document_by_id` ✏️|",
+     "|`query-and-index`|`run_sql_plus_plus_query`, `explain_sql_plus_plus_query`, `get_index_advisor_recommendations`, `list_indexes`, `run_vector_query`, `create_query_index` ✏️, `create_index` ✏️, `build_index` ✏️, `drop_index` ✏️, `get_active_queries` 🖥️, `delete_active_query` ✏️ 🖥️|",
+     "|`search`|`list_search_indexes`, `get_search_index_definition`, `run_search`, `run_vector_search`, `upsert_search_index` ✏️, `drop_search_index` ✏️|",
+     "|`query-performance`|`get_longest_running_queries`, `get_most_frequent_queries`, `get_queries_with_largest_response_sizes`, `get_queries_with_large_result_count`, `get_queries_using_primary_index`, `get_queries_not_using_covering_index`, `get_queries_not_selective`|"
+    ]
+   ],
+   [
+    "equal",
+    659,
+    662,
+    540,
+    543
+   ],
+   [
+    "replace",
+    662,
+    667,
+    543,
+    548,
+    [
+     "|Category|Tools|",
+     "|---|---|",
+     "|`cluster-setup-and-health`|`get_server_configuration_status`|",
+     "|`data-model-and-schema`|`operational_insights_get_databases_in_cluster`, `operational_insights_get_scopes_in_database`, `operational_insights_get_collections_in_scope`, `operational_insights_get_schema_for_collection`|",
+     "|`query-and-index`|`operational_insights_run_query_sync`, `operational_insights_run_query_async`, `operational_insights_get_async_query_results`, `operational_insights_discard_async_query_results`, `operational_insights_cancel_async_query`, `operational_insights_explain_query`, `operational_insights_list_indexes`, `operational_insights_create_index` ✏️|"
+    ]
+   ],
+   [
+    "equal",
+    667,
+    668,
+    548,
+    549
+   ],
+   [
+    "replace",
+    668,
+    669,
+    549,
+    550,
+    [
+     "A name that is neither a tool nor a category is ignored with a warning in the startup log that suggests close matches and lists the valid categories. Categories also work in `CB_MCP_CONFIRMATION_REQUIRED_TOOLS`."
+    ]
+   ],
+   [
+    "equal",
+    669,
+    670,
+    550,
+    551
+   ],
+   [
+    "replace",
+    670,
+    671,
+    551,
+    552,
+    [
+     "On Capella, the operational server also disables some admin tools automatically."
+    ]
+   ],
+   [
+    "equal",
+    671,
+    674,
+    552,
+    555
+   ],
+   [
+    "replace",
+    674,
+    675,
+    555,
+    556,
+    [
+     "`CB_MCP_CONFIRMATION_REQUIRED_TOOLS` asks the user to confirm before a listed tool runs, using MCP elicitation. It takes the same comma-separated or file formats as disabled tools:"
+    ]
+   ],
+   [
+    "equal",
+    675,
+    682,
+    556,
+    563
+   ],
+   [
+    "replace",
+    682,
+    683,
+    563,
+    564,
+    [
+     "- Confirmation needs an MCP session, so it cannot be combined with stateless HTTP (`CB_MCP_STATELESS_HTTP=true` or `CB_MCP_WORKERS` above 1). The server refuses to start with that combination. Behind a load balancer, confirmation needs sticky sessions — see Load balancers."
+    ]
+   ],
+   [
+    "equal",
+    683,
+    686,
+    564,
+    567
+   ],
+   [
+    "replace",
+    686,
+    690,
+    567,
+    571,
+    [
+     "|Transport|Use for|Endpoint|",
+     "|---|---|---|",
+     "|`stdio` (default)|One local client that launches the server as a subprocess|—|",
+     "|`http`|Several clients sharing one server; supports OAuth and health checks, and workers on the operational server|`http://<host>:<port>/mcp`|"
+    ]
+   ],
+   [
+    "equal",
+    690,
+    691,
+    571,
+    572
+   ],
+   [
+    "replace",
+    691,
+    692,
+    572,
+    573,
+    [
+     "Set the transport with `CB_MCP_TRANSPORT`, the bind address with `CB_MCP_HOST` (default `127.0.0.1`) and the port with `CB_MCP_PORT` (each server's default port when unset). Without OAuth, the HTTP endpoint is unauthenticated."
+    ]
+   ],
+   [
+    "equal",
+    692,
+    707,
+    573,
+    588
+   ],
+   [
+    "replace",
+    707,
+    711,
+    588,
+    589,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    711,
+    732,
+    589,
+    610
+   ],
+   [
+    "replace",
+    732,
+    733,
+    610,
+    611,
+    [
+     "This protects against web pages, not against other clients: any non-browser program can send any `Origin`, or none. It is not authentication; use OAuth for that."
+    ]
+   ],
+   [
+    "equal",
+    733,
+    749,
+    611,
+    627
+   ],
+   [
+    "replace",
+    749,
+    750,
+    627,
+    628,
+    [
+     "- Ignored with the `stdio` transport. Like `--allowed-origins`, this is not authentication; use OAuth for that."
+    ]
+   ],
+   [
+    "equal",
+    750,
+    756,
+    628,
+    634
+   ],
+   [
+    "replace",
+    756,
+    757,
+    634,
+    635,
+    [
+     "- Confirmation-required tools cannot be used."
+    ]
+   ],
+   [
+    "equal",
+    757,
+    763,
+    635,
+    641
+   ],
+   [
+    "replace",
+    763,
+    767,
+    641,
+    645,
+    [
+     "|Load balancer|Server setting|Confirmation-required tools|",
+     "|---|---|---|",
+     "|Sticky sessions, routed on the `Mcp-Session-Id` request header|One worker, stateful (the default)|Supported|",
+     "|No sticky sessions|`--stateless-http=true`|Not supported — the server refuses to start if they are configured|"
+    ]
+   ],
+   [
+    "equal",
+    767,
+    775,
+    645,
+    653
+   ],
+   [
+    "replace",
+    775,
+    776,
+    653,
+    654,
+    [
+     "In HTTP mode, `GET /health` returns `{\"status\": \"ok\", \"server\": \"<server>\"}` on the MCP port. It is a liveness check: it does not connect to the cluster (so a cluster outage doesn't restart healthy containers), needs no authentication even with OAuth enabled, and is served by every worker. See Docker for probe examples."
+    ]
+   ],
+   [
+    "equal",
+    776,
+    784,
+    654,
+    662
+   ],
+   [
+    "replace",
+    784,
+    785,
+    662,
+    663,
+    [
+     "- OAuth decides which tools a caller may use. What the caller may do in the cluster depends on the cluster credential: with a password, every call runs as that database user. With JWT authentication, the operational server exchanges the caller's token and reaches the cluster as that user."
+    ]
+   ],
+   [
+    "equal",
+    785,
+    790,
+    663,
+    668
+   ],
+   [
+    "replace",
+    790,
+    796,
+    668,
+    669,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    796,
+    798,
+    669,
+    671
+   ],
+   [
+    "replace",
+    798,
+    799,
+    671,
+    672,
+    [
+     "See the OAuth documentation for the operational server and the Operational Insights server for IdP setup."
+    ]
+   ],
+   [
+    "equal",
+    799,
+    814,
+    672,
+    687
+   ],
+   [
+    "replace",
+    814,
+    815,
+    687,
+    688,
+    [
+     "Your MCP client usually also captures the server's stderr — see Client Setup for where. Details: logging documentation for the operational server and the Operational Insights server."
+    ]
+   ],
+   [
+    "equal",
+    815,
+    836,
+    688,
+    709
+   ],
+   [
+    "replace",
+    836,
+    838,
+    709,
+    710,
+    [
+     " How auditing behaves "
+    ]
+   ],
+   [
+    "equal",
+    838,
+    849,
+    710,
+    721
+   ],
+   [
+    "delete",
+    849,
+    851,
+    721,
+    721
+   ],
+   [
+    "equal",
+    851,
+    853,
+    721,
+    723
+   ],
+   [
+    "replace",
+    853,
+    854,
+    723,
+    724,
+    [
+     "Each client needs a server configuration from the operational or Operational Insights quick start in its own configuration location. The examples below use the operational server."
+    ]
+   ],
+   [
+    "equal",
+    854,
+    855,
+    724,
+    725
+   ],
+   [
+    "replace",
+    855,
+    857,
+    725,
+    726,
+    [
+     " Claude Desktop "
+    ]
+   ],
+   [
+    "equal",
+    857,
+    858,
+    726,
+    727
+   ],
+   [
+    "replace",
+    858,
+    861,
+    727,
+    730,
+    [
+     "1. Open the configuration file (see the MCP quickstart guide):",
+     " - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`",
+     " - Windows: `%APPDATA%\\Claude\\claude_desktop_config.json`"
+    ]
+   ],
+   [
+    "equal",
+    861,
+    863,
+    730,
+    732
+   ],
+   [
+    "replace",
+    863,
+    864,
+    732,
+    733,
+    [
+     "**Logs:** macOS `~/Library/Logs/Claude`, Windows `%APPDATA%\\Claude\\Logs`. See the MCP troubleshooting guide."
+    ]
+   ],
+   [
+    "equal",
+    864,
+    865,
+    733,
+    734
+   ],
+   [
+    "replace",
+    865,
+    866,
+    734,
+    735,
+    [
+     " Cursor "
+    ]
+   ],
+   [
+    "equal",
+    866,
+    867,
+    735,
+    736
+   ],
+   [
+    "replace",
+    867,
+    871,
+    736,
+    737,
+    [
+     "1. Go to **Cursor Settings > Tools & Integrations > MCP Tools** (see Cursor's MCP docs), or use the one-click [Install in Cursor][cursor-install-basic] link — then replace the placeholder connection string and credentials."
+    ]
+   ],
+   [
+    "equal",
+    871,
+    876,
+    737,
+    742
+   ],
+   [
+    "replace",
+    876,
+    877,
+    742,
+    743,
+    [
+     " Windsurf Editor "
+    ]
+   ],
+   [
+    "equal",
+    877,
+    878,
+    743,
+    744
+   ],
+   [
+    "replace",
+    878,
+    884,
+    744,
+    745,
+    [
+     "1. Open **Command Palette > Windsurf MCP Configuration Panel**, or **Windsurf Settings > Advanced > Cascade > Model Context Protocol (MCP) Servers** (see Windsurf's MCP docs)."
+    ]
+   ],
+   [
+    "equal",
+    884,
+    887,
+    745,
+    748
+   ],
+   [
+    "replace",
+    887,
+    888,
+    748,
+    749,
+    [
+     " VS Code "
+    ]
+   ],
+   [
+    "equal",
+    888,
+    889,
+    749,
+    750
+   ],
+   [
+    "replace",
+    889,
+    893,
+    750,
+    751,
+    [
+     "VS Code uses `servers` as the top-level key instead of `mcpServers`. Put the configuration in `.vscode/mcp.json` for a workspace, or run **MCP: Open User Configuration** for all workspaces (see VS Code's MCP docs):"
+    ]
+   ],
+   [
+    "equal",
+    893,
+    898,
+    751,
+    756
+   ],
+   [
+    "replace",
+    898,
+    908,
+    756,
+    757,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    908,
+    914,
+    757,
+    763
+   ],
+   [
+    "replace",
+    914,
+    915,
+    763,
+    764,
+    [
+     " JetBrains IDEs "
+    ]
+   ],
+   [
+    "equal",
+    915,
+    916,
+    764,
+    765
+   ],
+   [
+    "replace",
+    916,
+    920,
+    765,
+    766,
+    [
+     "1. Install the AI Assistant or Junie plugin."
+    ]
+   ],
+   [
+    "equal",
+    920,
+    925,
+    766,
+    771
+   ],
+   [
+    "delete",
+    925,
+    927,
+    771,
+    771
+   ],
+   [
+    "equal",
+    927,
+    929,
+    771,
+    773
+   ],
+   [
+    "replace",
+    929,
+    930,
+    773,
+    774,
+    [
+     "Prebuilt images are published to Docker Hub as `couchbase/mcp-server`, and the server is listed in the Docker MCP Catalog. Configure the container with the same environment variables as above. See the Docker Hub page (DOCKER.md) for tags, volumes and health-check examples."
+    ]
+   ],
+   [
+    "equal",
+    930,
+    937,
+    774,
+    781
+   ],
+   [
+    "replace",
+    937,
+    942,
+    781,
+    782,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    942,
+    944,
+    782,
+    784
+   ],
+   [
+    "replace",
+    944,
+    946,
+    784,
+    786,
+    [
+     "- If Couchbase runs on your host machine, use `couchbase://host.docker.internal` as the connection string (see Docker networking). Use `--network=<your_network>` to join another container's network.",
+     "- Append `operational-insights` instead of `operational` to run the Operational Insights server (port `8001`)."
+    ]
+   ],
+   [
+    "equal",
+    946,
+    947,
+    786,
+    787
+   ],
+   [
+    "replace",
+    947,
+    949,
+    787,
+    788,
+    [
+     " Building the image from source "
+    ]
+   ],
+   [
+    "equal",
+    949,
+    965,
+    788,
+    804
+   ],
+   [
+    "delete",
+    965,
+    967,
+    804,
+    804
+   ],
+   [
+    "equal",
+    967,
+    969,
+    804,
+    806
+   ],
+   [
+    "replace",
+    969,
+    970,
+    806,
+    807,
+    [
+     "For full guides, see the troubleshooting documentation for the operational server and the Operational Insights server, and the security guidelines for the operational server and the Operational Insights server. Quick checks:"
+    ]
+   ],
+   [
+    "equal",
+    970,
+    972,
+    807,
+    809
+   ],
+   [
+    "replace",
+    972,
+    973,
+    809,
+    810,
+    [
+     "- For Capella, make sure the cluster allows connections from the machine running the server."
+    ]
+   ],
+   [
+    "equal",
+    973,
+    976,
+    810,
+    813
+   ],
+   [
+    "replace",
+    976,
+    977,
+    813,
+    814,
+    [
+     "- Call `get_server_configuration_status` to see the configuration the server actually resolved, and check your client's logs (see Client Setup)."
+    ]
+   ],
+   [
+    "equal",
+    977,
+    980,
+    814,
+    817
+   ],
+   [
+    "replace",
+    980,
+    981,
+    817,
+    818,
+    [
+     "**How do I connect Claude Desktop to Couchbase?** Add the quick start configuration to `claude_desktop_config.json` and restart Claude Desktop — see Client Setup."
+    ]
+   ],
+   [
+    "equal",
+    981,
+    982,
+    818,
+    819
+   ],
+   [
+    "replace",
+    982,
+    983,
+    819,
+    820,
+    [
+     "**Can I use this with Couchbase Capella?** Yes, with the operational server: the same configuration works for Capella and self-managed clusters, though a few admin tools are only available on self-managed clusters (see Tools). The Operational Insights server is for self-managed Operational Insights clusters only."
+    ]
+   ],
+   [
+    "equal",
+    983,
+    984,
+    820,
+    821
+   ],
+   [
+    "replace",
+    984,
+    985,
+    821,
+    822,
+    [
+     "**Is it safe to let an AI agent write to my database?** By default, no write tools are loaded and modifying SQL++ is blocked. If you enable writes, you can still disable individual tools or require confirmation — but your Couchbase user's RBAC permissions remain the real security boundary. See Safety Controls."
+    ]
+   ],
+   [
+    "equal",
+    985,
+    988,
+    822,
+    825
+   ],
+   [
+    "replace",
+    988,
+    989,
+    825,
+    826,
+    [
+     "**STDIO or Streamable HTTP?** STDIO for a single local client. Streamable HTTP to share one server between clients, with OAuth. See Transports."
+    ]
+   ],
+   [
+    "equal",
+    989,
+    990,
+    826,
+    827
+   ],
+   [
+    "replace",
+    990,
+    991,
+    827,
+    828,
+    [
+     "**Is this officially supported by Couchbase?** Yes, with a Couchbase AI Data Plane license. Without one, Couchbase engineers help on a best-effort basis through GitHub issues. See Support Policy."
+    ]
+   ],
+   [
+    "equal",
+    991,
+    993,
+    828,
+    830
+   ],
+   [
+    "replace",
+    993,
+    1012,
+    830,
+    831,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1012,
+    1016,
+    831,
+    835
+   ],
+   [
+    "replace",
+    1016,
+    1017,
+    835,
+    836,
+    [
+     "This product automatically collects usage and performance data (such as product name and version) and browser information (such as IP address) (collectively, \"Usage Data\"). Couchbase uses Usage Data, along with other data you may provide to Couchbase (such as your user name or email address), to develop and improve our products as well as inform our sales and marketing programs. We do not access or collect any data you store in Couchbase products. We use Usage Data to understand aggregate usage patterns and make our products more useful to you. For more information on how Couchbase collects, protects, and processes information, please refer to the Couchbase Privacy Policy viewable at https://www.couchbase.com/privacy-policy."
+    ]
+   ],
+   [
+    "equal",
+    1017,
+    1028,
+    836,
+    847
+   ],
+   [
+    "replace",
+    1028,
+    1030,
+    847,
+    849,
+    [
+     "- **Community use** — report bugs, ask questions and request features by opening a GitHub issue. Couchbase engineers monitor the repository and respond on a best-effort basis, with no response-time commitment. The Couchbase support portal cannot help with community use.",
+     "- **Enterprise support** — available by licensing Couchbase AI Data Plane, which also covers Couchbase Agent Memory and Couchbase Agent Catalog. Licensed customers get help through their usual Couchbase Support channels."
+    ]
+   ],
+   [
+    "equal",
+    1030,
+    1032,
+    849,
+    851
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "0e1deeaca6bf+2": {
+  "fn": "omertahaoztop/kernmd",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**English** · Türkçe"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    3,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "M8ven Score"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "kernmd split Markdown editor, Mermaid preview, and Inspector"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    20,
+    11,
+    20
+   ],
+   [
+    "replace",
+    20,
+    26,
+    20,
+    21,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    28,
+    21,
+    23
+   ],
+   [
+    "replace",
+    28,
+    29,
+    23,
+    24,
+    [
+     "See `docs/llm-install.md` for the full agent playbook and verification checks."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    32,
+    24,
+    27
+   ],
+   [
+    "replace",
+    32,
+    33,
+    27,
+    28,
+    [
+     "|Dark Mode & `Cmd/Ctrl+K` Hybrid Search|Interactive Knowledge Graph|"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    28,
+    29
+   ],
+   [
+    "replace",
+    34,
+    37,
+    29,
+    32,
+    [
+     "|Command palette search in dark mode|Interactive knowledge graph view|",
+     "|**Markdown `tasks/` Kanban Board**|**`raw/` Inbox & URL Clipper**|",
+     "|Markdown-backed tasks Kanban board|Immutable raw inbox and provenance tracking|"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    32,
+    33
+   ],
+   [
+    "replace",
+    38,
+    39,
+    33,
+    34,
+    [
+     "|Vault Health & Triage Dashboard|"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    34,
+    35
+   ],
+   [
+    "replace",
+    40,
+    41,
+    35,
+    36,
+    [
+     "|Vault triage and health metrics|"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    72,
+    36,
+    67
+   ],
+   [
+    "replace",
+    72,
+    76,
+    67,
+    68,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    116,
+    68,
+    108
+   ],
+   [
+    "replace",
+    116,
+    123,
+    108,
+    109,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    131,
+    109,
+    117
+   ],
+   [
+    "replace",
+    131,
+    132,
+    117,
+    118,
+    [
+     "|Client|MCP config|Skills|Lifecycle hooks|Workflow rules|"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    133,
+    118,
+    119
+   ],
+   [
+    "replace",
+    133,
+    137,
+    119,
+    123,
+    [
+     "|`claude`|`~/.claude/settings.json`|`~/.claude/skills/`|`~/.claude/settings.json`|`~/.claude/CLAUDE.md`|",
+     "|`agy`|`~/.gemini/config/mcp_config.json`|`~/.gemini/config/skills/`|`~/.gemini/config/hooks.json`|`~/.gemini/config/AGENTS.md`|",
+     "|`omp`|`~/.omp/agent/mcp.json`|`~/.omp/agent/skills/`|None (`AGENTS.md` / `~/.omp/agent/extensions/*.ts`)|`~/.omp/agent/AGENTS.md`|",
+     "|`codex`|`~/.codex/config.toml`|`~/.agents/skills/`|None (`AGENTS.md`)|`~/.codex/AGENTS.md`|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    142,
+    123,
+    128
+   ],
+   [
+    "replace",
+    142,
+    148,
+    128,
+    129,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    157,
+    129,
+    138
+   ],
+   [
+    "replace",
+    157,
+    159,
+    138,
+    139,
+    [
+     " CLI Commands "
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    139,
+    140
+   ],
+   [
+    "replace",
+    160,
+    161,
+    140,
+    141,
+    [
+     "|Command|Description|"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    162,
+    141,
+    142
+   ],
+   [
+    "replace",
+    162,
+    177,
+    142,
+    157,
+    [
+     "|`kernmd init <vault> [--demo] [--state-dir PATH] [--json]`|Creates external state dir + auto-discovered `config.yaml` (with `--demo`, seeds sample notes) and syncs.|",
+     "|`kernmd serve [--local] [--vault PATH] [--state-dir PATH] [--listen ADDR] [--config PATH] [--git-auto-sync DUR]`|Runs initial sync, watcher, optional git auto-sync, Web UI, REST API, and `/mcp`.|",
+     "|`kernmd mcp [--vault PATH] [--state-dir PATH] [--config PATH]`|Serves MCP over stdio (`readwrite` scope).|",
+     "|`kernmd search <query> [--mode hybrid\\|text\\|semantic\\|title\\|permalink] [--lines N] [--json]`|Searches with filters (`--kind`, `--status`, `--project`, `--path-prefix`, `--tags`, `--since`, `--audience`).|",
+     "|`kernmd sync [--vault PATH] [--state-dir PATH] [--json]`|Incrementally syncs added, modified, and deleted Markdown files.|",
+     "|`kernmd reindex [--embeddings] [--vault PATH] [--state-dir PATH] [--json]`|Re-syncs the vault and optionally regenerates all vector embeddings.|",
+     "|`kernmd doctor [--stale-days N] [--wiki-schema] [--freshness] [--json]`|Checks broken links, wiki schema, secrets, `review_at`, git staleness, stubs, orphan rate, untriaged `raw/`, low-confidence notes, `--freshness`, and embedding dimensions.|",
+     "|`kernmd graph export --format graphml\\|csv [--folder PATH] [--kind K] [--tag T] [--include-orphans]`|Exports the filtered knowledge graph as GraphML XML or CSV.|",
+     "|`kernmd checkpoint create [--label TEXT] \\|list [--json] \\|restore <id>`|Manages private-ref Git checkpoints under `refs/kernmd/checkpoints/`.|",
+     "|`kernmd clients install\\|uninstall <agy\\|omp\\|claude\\|codex> [--vault PATH] [--apply] [--force] [--json]`|Plans (dry-run default) or applies MCP, hook, skill pack, and registry wiring.|",
+     "|`kernmd clients status [agy\\|omp\\|claude\\|codex] [--vault PATH] [--json]`|Reports `present`, `incomplete`, or `conflict` across client config, skills, and registry.|",
+     "|`kernmd hook <session-start\\|pre-tool-use\\|post-tool-use\\|stop> [--client NAME] [--cwd PATH] [--vault PATH] [--json]`|Runs scoped lifecycle hooks (also reads JSON payloads from stdin).|",
+     "|`kernmd receipts [--vault PATH] [--state-dir PATH] [--limit N] [--json]`|Lists metadata-only `Stop` activation receipts from `<state-dir>/receipts/YYYY-MM.jsonl`.|",
+     "|`kernmd benchmark <questions.json> [--mode hybrid\\|text\\|semantic] [--top-k 5] [--json]`|Evaluates precision@K and `forbidden_paths` negative assertions.|",
+     "|`kernmd version`|Prints the embedded binary version.|"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    157,
+    158
+   ],
+   [
+    "replace",
+    178,
+    182,
+    158,
+    159,
+    [
+     " REST API Endpoints "
+    ]
+   ],
+   [
+    "equal",
+    182,
+    189,
+    159,
+    166
+   ],
+   [
+    "replace",
+    189,
+    193,
+    166,
+    167,
+    [
+     " Configuration (`config.yaml` & `KERNMD_*` env vars) "
+    ]
+   ],
+   [
+    "equal",
+    193,
+    196,
+    167,
+    170
+   ],
+   [
+    "replace",
+    196,
+    197,
+    170,
+    171,
+    [
+     "|YAML key|Environment variable|Default|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    198,
+    171,
+    172
+   ],
+   [
+    "replace",
+    198,
+    215,
+    172,
+    189,
+    [
+     "|*(CLI `--config`)*|`KERNMD_CONFIG`|Auto-discovered|Explicit YAML config path (overrides per-vault discovery)|",
+     "|`vault_path`|`KERNMD_VAULT_PATH`|`\"\"`|Path to Markdown vault|",
+     "|`state_dir`|`KERNMD_STATE_DIR`|`~/.local/share/kernmd/<hash12>`|Must be outside `vault_path`|",
+     "|`listen_addr`|`KERNMD_LISTEN_ADDR`|`:7474` (`127.0.0.1:7474` local)|HTTP listen address|",
+     "|`local_mode`|`KERNMD_LOCAL_MODE`|`false`|Loopback-only mode without Bearer tokens|",
+     "|`read_token`|`KERNMD_READ_TOKEN`|`\"\"`|Bearer token for `read` scope|",
+     "|`write_token`|`KERNMD_WRITE_TOKEN`|`\"\"`|Bearer token for `readwrite` scope|",
+     "|`embedding.provider`|`KERNMD_EMBED_PROVIDER`|`none`|`none`, `openai`, or `ollama`|",
+     "|`embedding.base_url`|`KERNMD_EMBED_BASE_URL`|Provider default|OpenAI-compatible or Ollama endpoint|",
+     "|`embedding.api_key`|`KERNMD_EMBED_API_KEY`|`\"\"`|Bearer key for embedding API|",
+     "|`embedding.model`|`KERNMD_EMBED_MODEL`|`\"\"`|Embedding model identifier|",
+     "|`embedding.dimensions`|`KERNMD_EMBED_DIMENSIONS`|`0`|Optional vector dimension check|",
+     "|`embedding.is_local`|`KERNMD_EMBED_IS_LOCAL`|Derived from URL|Set `true` for local models|",
+     "|`sensitive_dirs`|`KERNMD_SENSITIVE_DIRS`|`kasa,sifre,secrets,credentials,private,finans,vault-secrets`|Forced to `visibility: private`|",
+     "|`wiki_schema`|`KERNMD_WIKI_SCHEMA`|`false`|Require `id`, `kind`, `title`, `status` on `wiki/`|",
+     "|`stale_days`|`KERNMD_STALE_DAYS`|`90`|Git staleness threshold for `doctor`|",
+     "|`git_auto_sync`|`KERNMD_GIT_AUTO_SYNC`|`0`|Periodic `commit`, `pull --rebase`, `push`|"
+    ]
+   ],
+   [
+    "equal",
+    215,
+    216,
+    189,
+    190
+   ],
+   [
+    "replace",
+    216,
+    220,
+    190,
+    191,
+    [
+     " Repository Architecture "
+    ]
+   ],
+   [
+    "equal",
+    220,
+    235,
+    191,
+    206
+   ],
+   [
+    "delete",
+    235,
+    237,
+    206,
+    206
+   ],
+   [
+    "equal",
+    237,
+    239,
+    206,
+    208
+   ],
+   [
+    "replace",
+    239,
+    240,
+    208,
+    209,
+    [
+     "kernmd runs locally with zero telemetry or analytics. Vault files and the SQLite index stay on disk. Outbound requests happen only when an embedding provider is configured, URL clipping is used (`km_inbox_add` with `mode: \"clip\"`, `POST /api/v1/inbox`, or the Web UI inbox), or `git_auto_sync` is enabled. See `PRIVACY.md`."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    242,
+    209,
+    211
+   ],
+   [
+    "replace",
+    242,
+    244,
+    211,
+    212,
+    [
+     "MIT — see `LICENSE`."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "12ac9c01bd89+2": {
+  "fn": "ZealHaven/Zeal-JobHunt",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "CI",
+     "License: AGPL-3.0"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    12,
+    4,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "- **Fetch-time filtering** — every posting is scored against your CV and location before it is stored. Built-in screens reject interest-based finance, alcohol, gambling, pork/non-halal food, tobacco, adult content and music/entertainment roles; your own rejection reasons, location restrictions, seniority and domain mismatches apply too. Details: scoring and filtering."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    22,
+    13,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "- `opencode` v2 on the server (`OPENCODE_BIN` if not on `PATH`) for AI generation. Each account adds its own provider in Settings."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    23,
+    24
+   ],
+   [
+    "replace",
+    24,
+    25,
+    24,
+    25,
+    [
+     "- A Zeal Account instance only for shared or multi-user deployments. A fresh clone runs as a single local user without one."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    36,
+    25,
+    36
+   ],
+   [
+    "replace",
+    36,
+    37,
+    36,
+    37,
+    [
+     "Open <http://127.0.0.1:5101>. No Account instance is needed: `npm run setup` enables local single-user sign-in (`JOBHUNT_LOCAL_AUTH=1`), which is loopback-only. On first use: build your master CV in the CV tab, set your country in Settings, add an AI provider in Settings, then click **Update vacancies**. Full walkthrough: local setup."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    40,
+    37,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     "For a shared deployment, set `JOBHUNT_LOCAL_AUTH=0` and configure `OIDC_*` against your Account instance; see local setup."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    46,
+    41,
+    46
+   ],
+   [
+    "replace",
+    46,
+    47,
+    46,
+    47,
+    [
+     "|Topic|Document|"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    47,
+    48
+   ],
+   [
+    "replace",
+    48,
+    56,
+    48,
+    56,
+    [
+     "|Install and first run|Local setup|",
+     "|Manual install (step by step)|INSTALL.md|",
+     "|Environment variables|Configuration|",
+     "|Modules, data flow, schema|Architecture|",
+     "|Filtering, scoring, value formula|Scoring and filtering|",
+     "|Gates and test suites|Verification|",
+     "|Agent skills|Project skills|",
+     "|Planned structured CV editor|CV editor design · mockup|"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    66,
+    56,
+    66
+   ],
+   [
+    "replace",
+    66,
+    67,
+    66,
+    67,
+    [
+     "Some gates need a live Account instance, Postgres or Chrome; see verification. Contributions are welcome — read CONTRIBUTING.md and SECURITY.md first."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    69,
+    67,
+    69
+   ],
+   [
+    "replace",
+    69,
+    71,
+    69,
+    70,
+    [
+     "AGPL-3.0-only. If you modify JobHunt and run it as a network service, section 13 of the AGPL requires you to offer users of that service access to the Corresponding Source of your modified version."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

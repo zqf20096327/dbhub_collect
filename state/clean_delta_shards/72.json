@@ -35547,5 +35547,1773 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "31ebb89f110e+2": {
+  "fn": "sentdm-examples/missed-call-text-back",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Missed call text-back: when nobody picks up, the caller gets a text and the reply reaches a person"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    1,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "It runs in two ways that share the same code. Always on, on Render or in Docker, one process does the background work. Serverless, on Vercel, each background task is handed to `waitUntil` and Vercel Cron runs the periodic checks. See Choose where to run it."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    7,
+    8
+   ],
+   [
+    "replace",
+    10,
+    17,
+    8,
+    13,
+    [
+     " CI",
+     " Node 22",
+     " TypeScript strict",
+     " @sentdm/sentdm 0.55",
+     " License MIT"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    20,
+    13,
+    16
+   ],
+   [
+    "replace",
+    20,
+    25,
+    16,
+    21,
+    [
+     "- `src/messenger.ts` is the only module that imports the Sent SDK: texts, call records, contacts, voice numbers, webhooks and templates.",
+     "- `src/api.ts` and `src/signature.ts` hold the `POST /voice/callback` route and the `POST /webhooks/sent` route with their signature checks.",
+     "- `src/voice.ts` reads Sent's question and builds the answer: ring a phone, or say a message and hang up.",
+     "- `src/calls.ts` turns `call.*` events and call records into \"missed\" or \"answered\", and `src/texts.ts` sends the text-back under the rules.",
+     "- `scripts/commands.ts` creates the templates, the webhook and the voice number, and runs `doctor` and `simulate`."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    32,
+    21,
+    28
+   ],
+   [
+    "replace",
+    32,
+    43,
+    28,
+    39,
+    [
+     "|Problem|How the repo handles it|",
+     "|---|---|",
+     "|The caller never gets a reply|A missed call triggers one text within seconds, built from an approved template with the business name and an optional booking link.|",
+     "|Guessing whether a call was missed|The app uses what Sent reports: `call.failed`, `call.completed` with no connected time, or the call record itself. A call that nobody has reported is looked up again.|",
+     "|Five calls give five texts|An atomic claim in the database allows one text per caller per window (12 hours by default), and parallel calls cannot race past it.|",
+     "|Texts to numbers that must not get one|Hidden, invalid, toll free, business and opted out numbers are skipped, and a Sent contact that cannot receive texts is skipped.|",
+     "|Texts at night|Quiet hours (21:00 to 08:00 by default, business timezone) schedule the text with `scheduled_at`, so Sent releases it in the morning.|",
+     "|Costs getting out of hand|A daily cap limits the texts per business day.|",
+     "|Replies get lost|A reply opens an item under Needs reply, STOP is stored and honored, and the front desk marks items handled.|",
+     "|A failing Sent API breaks the call|The callback only writes one row and answers. The text, the alert and every retry run after the answer.|",
+     "|Not knowing whether setup works|`npm run doctor` and the readiness card check the real account: key, number, callback address, webhook, template and reply channel.|"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    39,
+    40
+   ],
+   [
+    "replace",
+    44,
+    45,
+    40,
+    41,
+    [
+     "**Contents:** Demo · How it works · Choose where to run it · Features · Stack · Quick start · Screenshots · Behaviour · Key integration points · Failure behavior · Security design · Configuration · API · Project layout · Deploying · Deploy on Vercel · Requirements · What was tested · FAQ"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    41,
+    44
+   ],
+   [
+    "replace",
+    48,
+    51,
+    44,
+    45,
+    [
+     " A scroll through the admin page with its counts, setup checks, call list and Needs reply list, then an open call with its history"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    45,
+    46
+   ],
+   [
+    "replace",
+    52,
+    53,
+    46,
+    47,
+    [
+     "The calls in the recording and in the screenshots below come from `scripts/seed-demo.ts`, which fills a database with a fictional day at Maple Street Dental. The script sends signed questions and events to the real `/voice/callback` and `/webhooks/sent` routes, the way Sent does, with a stand-in for the Sent API. No call was placed and no text was sent for these images. The phone numbers are fictional and the page masks them."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    60,
+    47,
+    54
+   ],
+   [
+    "replace",
+    60,
+    69,
+    54,
+    55,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    71,
+    55,
+    57
+   ],
+   [
+    "replace",
+    71,
+    85,
+    57,
+    71,
+    [
+     "|Part|File|",
+     "|---|---|",
+     "|Callback route, webhook route, admin API|`src/api.ts`|",
+     "|Signature check over the raw body|`src/signature.ts`|",
+     "|Question parser and answer builder|`src/voice.ts`|",
+     "|Call states and missed call detection|`src/calls.ts`|",
+     "|Text-back rules, quiet hours, retries|`src/texts.ts`|",
+     "|Replies, STOP and HELP|`src/replies.ts`|",
+     "|Alerts outbox|`src/alerts.ts`|",
+     "|Business hours and quiet hours|`src/hours.ts`|",
+     "|Sent SDK wrapper|`src/messenger.ts`|",
+     "|SQLite and Postgres store|`src/sql-store.ts`, `src/sqlite-store.ts`, `src/postgres-store.ts`|",
+     "|Readiness checks|`src/readiness.ts`|",
+     "|Admin page|`app/admin/`, `components/`, `lib/client/`|"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    71,
+    72
+   ],
+   [
+    "replace",
+    86,
+    87,
+    72,
+    73,
+    [
+     "Sequence of one missed call"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    101,
+    73,
+    87
+   ],
+   [
+    "replace",
+    101,
+    111,
+    87,
+    97,
+    [
+     "||Always on|Serverless|",
+     "|---|---|---|",
+     "|Where|Render, Docker or any machine that keeps a process running|Vercel|",
+     "|Selected by|The default|`VERCEL` is set|",
+     "|Database|SQLite by default, or Postgres|Postgres, because a function keeps no files|",
+     "|Text-back, alerts|Run in the process after the answer|Each task goes to `waitUntil`, so the function stays alive until it finishes|",
+     "|Retries, status checks, reconcile|A timer runs them every 15 seconds|Vercel Cron calls `/api/cron/tick`, and a webhook starts them at most every 30 seconds per instance|",
+     "|Extra setting|None|`CRON_SECRET`|",
+     "|Instances|One|As many as the traffic needs|",
+     "|First call after an idle period|Answered at once|A cold start comes first, see Cold starts|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    97,
+    98
+   ],
+   [
+    "replace",
+    112,
+    113,
+    98,
+    99,
+    [
+     "Always on is the simplest setup and answers every call at the same speed. Serverless costs nothing while no call arrives and needs no server to look after, at the price of a cold start and a schedule for the periodic checks. Deploying has the steps for each."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    116,
+    99,
+    102
+   ],
+   [
+    "replace",
+    116,
+    117,
+    102,
+    103,
+    [
+     "The app rings one phone, speaks an after hours message, texts the caller once per window, schedules texts around quiet hours, tracks delivery, collects replies, honors STOP and posts alerts to a Slack compatible address. The admin page has a readiness card and masks numbers outside the detail views. See docs/features.md for the full list."
+    ]
+   ],
+   [
+    "equal",
+    117,
+    120,
+    103,
+    106
+   ],
+   [
+    "replace",
+    120,
+    127,
+    106,
+    113,
+    [
+     "|Layer|Choice|",
+     "|---|---|",
+     "|Runtime|Node 22, Next.js 16 route handlers, TypeScript strict, one Node process or Vercel Functions|",
+     "|Messages and calls|`@sentdm/sentdm` 0.55 in one module|",
+     "|Storage|SQLite (`node:sqlite`) by default, Postgres when `DATABASE_URL` or `POSTGRES_URL` is set, and always Postgres on Vercel|",
+     "|UI|React 19, the Sent visual style, no third party scripts or fonts from a CDN|",
+     "|Checks|Biome, a prose check, the Node test runner on both databases, `npm audit`, CodeQL|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    131,
+    113,
+    117
+   ],
+   [
+    "replace",
+    131,
+    132,
+    117,
+    118,
+    [
+     "- A Sent account with phone calls enabled by Sent support (support@sent.dm), a number with calls on and an SMS sender. See docs/going-live.md."
+    ]
+   ],
+   [
+    "equal",
+    132,
+    140,
+    118,
+    126
+   ],
+   [
+    "replace",
+    140,
+    146,
+    126,
+    127,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    158,
+    127,
+    139
+   ],
+   [
+    "replace",
+    158,
+    167,
+    139,
+    140,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    171,
+    140,
+    144
+   ],
+   [
+    "replace",
+    171,
+    172,
+    144,
+    145,
+    [
+     "The screenshots come from the running app with the sample data of `scripts/seed-demo.ts` for a fictional dental office. The phone numbers are fictional and the page masks them."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    173,
+    145,
+    146
+   ],
+   [
+    "replace",
+    173,
+    199,
+    146,
+    163,
+    [
+     " Admin page with the counts for today and the setup checks ",
+     " Call list with the outcome and the text status of each call, and the Needs reply list ",
+     "",
+     " The counts and the setup checks show whether the app can take calls. ",
+     " Each call shows its outcome and the status of its text, and replies wait on the right. ",
+     "",
+     " Call details with the full number, the text status and the history of the caller ",
+     " A missed call whose text failed, with the reason from Sent and the fix ",
+     "",
+     " A call opens with the full number, the text and the caller's history. ",
+     " A failed text shows the reason from Sent and what to change. ",
+     "",
+     " Settings of the app as read only values ",
+     " Admin sign-in page with a password field ",
+     "",
+     " The settings that matter are shown read only, and they come from the environment. ",
+     " The admin page sits behind a sign-in page. "
+    ]
+   ],
+   [
+    "equal",
+    199,
+    211,
+    163,
+    175
+   ],
+   [
+    "replace",
+    211,
+    224,
+    175,
+    188,
+    [
+     "|Situation|What happens|",
+     "|---|---|",
+     "|Call during business hours, phone picks up|The call connects. The call counts as answered and nobody gets a text.|",
+     "|Call during business hours, nobody picks up|The call ends after `RING_SECONDS`. Sent reports `call.failed`, and the caller gets one text.|",
+     "|The phone is busy or declines|Sent reports `call.failed` with reason `rejected`, and the caller gets one text.|",
+     "|The caller hangs up while it rings|Sent reports `call.failed` without a reason, and the caller gets one text.|",
+     "|Call after hours or on a closed date|The caller hears `AFTER_HOURS_MESSAGE` and the call ends. The text goes out at once, or at the end of quiet hours.|",
+     "|No `FORWARD_TO` is set|The caller hears `UNAVAILABLE_MESSAGE`, and the text goes out.|",
+     "|The phone connects for fewer than `ANSWERED_MIN_SECONDS`|The call counts as missed. The default is 1, so a call that connected counts as answered. Raise it to catch a carrier voicemail that picks up.|",
+     "|The same caller phones again within the window|The call is recorded and no second text goes out.|",
+     "|The caller hides the number|The call is recorded and no text goes out.|",
+     "|The caller texted STOP before|The call is recorded and no text goes out, even if Sent would also block it.|",
+     "|An app user places a call from the number|The call is passed through to its target and is never texted.|"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    258,
+    188,
+    222
+   ],
+   [
+    "replace",
+    258,
+    276,
+    222,
+    240,
+    [
+     "|What goes wrong|What the app does|",
+     "|---|---|",
+     "|The Sent API is down when a call is missed|The callback is unaffected. The text is retried up to three times a minute apart, and then marked failed with the reason.|",
+     "|The send is accepted but cannot be saved|The next check sends again with the same idempotency key, and Sent returns the same message.|",
+     "|A webhook is delivered twice or out of order|The event id is stored, a repeat does nothing, and a text status never moves backwards.|",
+     "|A webhook fails to process|The id is released and the app answers 500, so Sent delivers it again.|",
+     "|Sent never delivers the webhook|A call that is still ringing after the ring time plus 45 seconds is looked up in the call record every 30 seconds.|",
+     "|Sent retries the callback after a slow answer|The call id is the key. The stored answer is returned and nothing is duplicated.|",
+     "|The callback arrives after the call ended|The stored state wins, and an ended call is never turned into a missed one.|",
+     "|The question is malformed, oversized or signed with the wrong secret|The app answers 400, 413 or 401 and stores nothing. A rotated secret gives 401 until the app has the new one.|",
+     "|The question has an unknown type|The app hangs up.|",
+     "|The database fails while saving the call|The app still answers, and the call is learned from the webhook.|",
+     "|The process restarts between a miss and its text|Unfinished texts and misses without a text are picked up again.|",
+     "|A Vercel function reaches its time limit before the text goes out|Vercel cancels the work. The next periodic check sends the text again with the same idempotency key, so the caller gets one text.|",
+     "|A call is reported as answered after the text was scheduled|The scheduled text is called off, and the call is marked answered with a note.|",
+     "|The alert endpoint fails|The alert stays in the outbox and is retried up to eight times. Nothing else waits for it.|",
+     "|The caller texted STOP while a text was scheduled|The scheduled text is called off and the opt-out is stored.|",
+     "|Two calls from one caller arrive together|The atomic claim lets one of them send.|"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    279,
+    240,
+    243
+   ],
+   [
+    "replace",
+    279,
+    280,
+    243,
+    244,
+    [
+     "The callback and webhook signatures are checked in constant time over the raw body with separate secrets, and a timestamp more than five minutes from the clock is refused. Numbers are masked in every list and alert. The admin page uses a signed `HttpOnly` cookie and a login lockout. See docs/security.md."
+    ]
+   ],
+   [
+    "equal",
+    280,
+    283,
+    244,
+    247
+   ],
+   [
+    "replace",
+    283,
+    301,
+    247,
+    265,
+    [
+     "|Variable|Meaning|",
+     "|---|---|",
+     "|`SENT_DM_API_KEY`|The Sent API key.|",
+     "|`VOICE_NUMBER`|The Sent number that takes the calls, in international format.|",
+     "|`FORWARD_TO`|The phone that rings. Leave it empty to play the unavailable message to every caller.|",
+     "|`SENT_VOICE_CALLBACK_SECRET`, `SENT_DM_WEBHOOK_SECRET`|The signing secrets. `npm run setup:number` and `npm run setup:webhook` save them.|",
+     "|`BUSINESS_NAME`, `BUSINESS_TIMEZONE`, `BUSINESS_HOURS`, `CLOSED_DATES`|The business that the texts and the spoken messages speak for.|",
+     "|`RING_SECONDS`|How long the phone rings, 5 to 60 seconds. The default is 20.|",
+     "|`QUIET_HOURS`, `TEXT_WINDOW_HOURS`, `DAILY_TEXT_CAP`, `ANSWERED_MIN_SECONDS`|The text-back rules.|",
+     "|`BOOKING_LINK`|Optional. Selects the template with a booking link.|",
+     "|`SENT_TEMPLATE_NAME`, `SENT_TEMPLATE_NO_LINK_NAME`|The template for each case. Each accepts a comma separated list, and the first approved name wins.|",
+     "|`ALERT_WEBHOOK_URL`|Optional Slack compatible address for missed call and reply alerts.|",
+     "|`PUBLIC_URL`|The HTTPS address of the app. The setup commands and the readiness card use it. On Vercel, set it only for a custom domain, because the card reads the address of the request otherwise.|",
+     "|`ADMIN_PASSWORD`|Locks the admin page. Without it the page is open and the app warns. Use at least 8 characters.|",
+     "|`DATABASE_URL`|Postgres URL. SQLite in `data/` when empty. The app reads `POSTGRES_URL` and then `POSTGRES_URL_NON_POOLING` when it is empty, which are the names that a Vercel Postgres database sets. Vercel needs one of the three.|",
+     "|`CRON_SECRET`|Required on Vercel, optional elsewhere. At least 16 letters, numbers or symbols without spaces. Vercel sends it as `Authorization: Bearer <value>` to `/api/cron/tick`, and the route refuses every other request.|",
+     "|`TRUST_PROXY`|Set it to `1` behind Render or Vercel, so that the login lockout and the secure cookie use the address that the proxy forwards.|",
+     "|`SENT_SANDBOX`|Sandbox mode, which Sent validates and does not deliver.|"
+    ]
+   ],
+   [
+    "equal",
+    301,
+    302,
+    265,
+    266
+   ],
+   [
+    "replace",
+    302,
+    303,
+    266,
+    267,
+    [
+     "See .env.example for the rest."
+    ]
+   ],
+   [
+    "equal",
+    303,
+    306,
+    267,
+    270
+   ],
+   [
+    "replace",
+    306,
+    318,
+    270,
+    282,
+    [
+     "|Endpoint|Purpose|",
+     "|---|---|",
+     "|`POST /voice/callback`|Signed questions from Sent. Answers with an action.|",
+     "|`POST /webhooks/sent`|Signed `call`, `message` and `contact` events.|",
+     "|`GET /healthz`|Liveness.|",
+     "|`GET /api/cron/tick`|Runs the periodic checks once. Needs `Authorization: Bearer <CRON_SECRET>`, and answers `401` otherwise. Vercel Cron calls it.|",
+     "|`GET /api/config`|Business name, timezone and sandbox flag.|",
+     "|`POST /api/admin/login`, `POST /api/admin/logout`, `GET /api/admin/session`|Admin session.|",
+     "|`GET /api/admin/summary`, `GET /api/admin/settings`, `GET /api/admin/readiness`|Counts, settings and checks.|",
+     "|`GET /api/admin/calls`, `GET /api/admin/calls/{id}`|Calls and one call with the full number and history.|",
+     "|`GET /api/admin/replies`, `GET /api/admin/replies/{id}`|Replies and one reply with the full number. Add `?status=open`, `?status=handled` or `?status=flagged` to list one status only; any other value answers 400.|",
+     "|`POST /api/admin/replies/{id}/handled`, `POST /api/admin/replies/{id}/reopen`|Mark a reply handled or open it again.|"
+    ]
+   ],
+   [
+    "equal",
+    318,
+    330,
+    282,
+    294
+   ],
+   [
+    "replace",
+    330,
+    369,
+    294,
+    295,
+    [
+     "…（39 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    369,
+    373,
+    295,
+    299
+   ],
+   [
+    "replace",
+    373,
+    374,
+    299,
+    300,
+    [
+     "The callback must answer within 2.5 seconds, and the text-back, the retries and the status checks run after the answer. The repo supports two ways to host that. Pick one with Choose where to run it."
+    ]
+   ],
+   [
+    "equal",
+    374,
+    379,
+    300,
+    305
+   ],
+   [
+    "replace",
+    379,
+    380,
+    305,
+    306,
+    [
+     "Deploy to Render"
+    ]
+   ],
+   [
+    "equal",
+    380,
+    388,
+    306,
+    314
+   ],
+   [
+    "replace",
+    388,
+    389,
+    314,
+    315,
+    [
+     "Go-live checklist: set `ADMIN_PASSWORD`, serve over HTTPS, use Postgres or a persistent disk, run one instance, run `setup:number` and `setup:webhook` for the real address, run `doctor -- --test`, finish 10DLC for US numbers and rotate any key that leaked. The steps are in docs/going-live.md."
+    ]
+   ],
+   [
+    "equal",
+    389,
+    398,
+    315,
+    324
+   ],
+   [
+    "replace",
+    398,
+    399,
+    324,
+    325,
+    [
+     "Postgres is required, because a function keeps no files. Follow Deploy on Vercel."
+    ]
+   ],
+   [
+    "equal",
+    399,
+    402,
+    325,
+    328
+   ],
+   [
+    "replace",
+    402,
+    403,
+    328,
+    329,
+    [
+     "Deploy with Vercel"
+    ]
+   ],
+   [
+    "equal",
+    403,
+    404,
+    329,
+    330
+   ],
+   [
+    "replace",
+    404,
+    405,
+    330,
+    331,
+    [
+     "You need a Vercel account and a Sent account with calls enabled. See docs/going-live.md for the account side."
+    ]
+   ],
+   [
+    "equal",
+    405,
+    443,
+    331,
+    369
+   ],
+   [
+    "replace",
+    443,
+    447,
+    369,
+    370,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    447,
+    455,
+    370,
+    378
+   ],
+   [
+    "replace",
+    455,
+    462,
+    378,
+    385,
+    [
+     "|Variable|Value|",
+     "|---|---|",
+     "|`SENT_VOICE_CALLBACK_SECRET`|From `.env`.|",
+     "|`SENT_DM_WEBHOOK_SECRET`|From `.env`.|",
+     "|`TRUST_PROXY`|`1`. The login lockout and the secure cookie then use the address that Vercel forwards.|",
+     "|`BUSINESS_TIMEZONE`, `BUSINESS_HOURS`, `QUIET_HOURS` and the other settings you changed|As in `.env.example`.|",
+     "|`PUBLIC_URL`|Only for a custom domain.|"
+    ]
+   ],
+   [
+    "equal",
+    462,
+    492,
+    385,
+    415
+   ],
+   [
+    "replace",
+    492,
+    497,
+    415,
+    420,
+    [
+     "|Plan|Cron jobs per project|Shortest interval|Timing|",
+     "|---|---|---|---|",
+     "|Hobby|100|Once per day|Any time in the scheduled hour|",
+     "|Pro|100|Once per minute|In the scheduled minute|",
+     "|Enterprise|100|Once per minute|In the scheduled minute|"
+    ]
+   ],
+   [
+    "equal",
+    497,
+    530,
+    420,
+    453
+   ],
+   [
+    "replace",
+    530,
+    531,
+    453,
+    454,
+    [
+     "- An SMS sender that can receive replies, and US 10DLC registration for delivery to US phones. See docs/sending-to-real-phones.md."
+    ]
+   ],
+   [
+    "equal",
+    531,
+    534,
+    454,
+    457
+   ],
+   [
+    "replace",
+    534,
+    535,
+    457,
+    458,
+    [
+     "A text can fail because the account has no sender for the caller's country, because 10DLC is missing for a US number, or because the template is not approved. docs/sending-to-real-phones.md lists each cause, the error code it shows and the registration that fixes it."
+    ]
+   ],
+   [
+    "equal",
+    535,
+    538,
+    458,
+    461
+   ],
+   [
+    "replace",
+    538,
+    547,
+    461,
+    470,
+    [
+     "|Area|Result|",
+     "|---|---|",
+     "|Test suite|`npm test` runs 1672 tests with the Node test runner. They cover the callback answers, missed call detection, the text-back rules, quiet hours and time zones, the signature checks, webhooks, replies and STOP, the admin API and sign-in, the CLI, and both stores (SQLite, and Postgres in CI) against scripted stand-ins for Sent. They also cover the serverless mode: the hand-off of every background task to `waitUntil`, the cron route with a missing, wrong and right secret, the `POSTGRES_URL` fallbacks, the Vercel settings and their error messages, and twenty tables created at the same moment on Postgres.|",
+     "|Demo data|`scripts/seed-demo.ts` posts signed questions and events to the running app with a stand-in for the Sent API. The recording and the screenshots come from it.|",
+     "|Real Sent account|The readiness checks were run against a real Sent account. Nothing beyond those account level checks was run against Sent.|",
+     "|Inbound call|No real inbound call has been placed against this app.|",
+     "|Text delivery|Delivery of a text to a real phone has not been checked.|",
+     "|Render|`render.yaml` and the `Dockerfile` are in the repo. The Render deployment itself has not been made.|",
+     "|Vercel|The app was deployed to a Vercel production domain with a Neon Postgres database, using Neon's pooled connection string, in sandbox mode. Signed requests from `npm run simulate` were answered: the callback returned the dial answer, a missed call produced one text through `waitUntil` after the answer, repeat calls from the same caller were skipped, and a reply and a STOP were recorded. `/api/cron/tick` answered `401` without the secret and with a wrong one and `200` with the right one, and the readiness card reported the database and the periodic checks as OK. Not checked: a call placed by Sent, a Vercel Cron run, and the cold start time against Sent's 2.5 second deadline.|"
+    ]
+   ],
+   [
+    "equal",
+    547,
+    572,
+    470,
+    495
+   ],
+   [
+    "replace",
+    572,
+    573,
+    495,
+    496,
+    [
+     "Yes. Three parts of the always on design needed an answer. A function can reply within the 2.5 second deadline. The work after the reply goes to `waitUntil`, so Vercel keeps the function alive until the text-back has gone out. The periodic checks no longer need a timer, because Vercel Cron calls `/api/cron/tick` and each webhook starts the checks too. Postgres is required, because a function keeps no files. Deploy on Vercel has the steps."
+    ]
+   ],
+   [
+    "equal",
+    573,
+    580,
+    496,
+    503
+   ],
+   [
+    "replace",
+    580,
+    581,
+    503,
+    504,
+    [
+     "The first request to a new function instance loads the app, opens a Postgres connection and creates the tables if they are missing, with no call to Sent. A Neon database that scaled to zero adds a few hundred milliseconds. The callback has 2.5 seconds, and the first call after a quiet spell is the one at risk. Cold starts lists what lowers the risk."
+    ]
+   ],
+   [
+    "equal",
+    581,
+    591,
+    504,
+    514
+   ],
+   [
+    "replace",
+    591,
+    594,
+    514,
+    515,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    594,
+    595,
+    515,
+    516
+   ],
+   [
+    "replace",
+    595,
+    597,
+    516,
+    517,
+    [
+     "MIT, see LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "947428226cd0+2": {
+  "fn": "XzyAuraro/shiguang-planner",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "拾光小精灵"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    1,
+    8
+   ],
+   [
+    "replace",
+    10,
+    19,
+    8,
+    15,
+    [
+     " <a href=\"https://shiguang-study.onrender.com\">",
+     " 在线体验",
+     " </a>",
+     " Node.js 24",
+     " Neon PostgreSQL",
+     " PP-OCRv4",
+     " DeepSeek AI"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    15,
+    16
+   ],
+   [
+    "replace",
+    20,
+    31,
+    16,
+    21,
+    [
+     " 立即使用网站 ·",
+     " 观看宣传片 ·",
+     " 界面截图 ·",
+     " 核心功能 ·",
+     " 一键部署"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    34,
+    21,
+    24
+   ],
+   [
+    "delete",
+    34,
+    36,
+    24,
+    24
+   ],
+   [
+    "equal",
+    36,
+    37,
+    24,
+    25
+   ],
+   [
+    "replace",
+    37,
+    38,
+    25,
+    26,
+    [
+     " 拾光计划 44 秒宣传片动图预览"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    40,
+    26,
+    28
+   ],
+   [
+    "replace",
+    40,
+    43,
+    28,
+    29,
+    [
+     " 上方为自动播放的高清动图预览（点击图片可获取完整 1080p 30fps 有声版） "
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    29,
+    30
+   ],
+   [
+    "replace",
+    44,
+    57,
+    30,
+    37,
+    [
+     " <a href=\"https://github.com/XzyAuraro/shiguang-planner/releases/download/v2.0.0/shiguang-planner-promo-16x9-1080p.mp4\">",
+     " 观看横屏完整版",
+     " </a>",
+     " &nbsp;",
+     " <a href=\"https://github.com/XzyAuraro/shiguang-planner/releases/download/v2.0.0/shiguang-planner-promo-9x16-1080p.mp4\">",
+     " 观看竖屏完整版",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    68,
+    37,
+    48
+   ],
+   [
+    "delete",
+    68,
+    70,
+    48,
+    48
+   ],
+   [
+    "equal",
+    70,
+    72,
+    48,
+    50
+   ],
+   [
+    "replace",
+    72,
+    81,
+    50,
+    57,
+    [
+     "|模块|解决什么问题|实现亮点|",
+     "|:---|:---|:---|",
+     "|**教务截图智能建表**|告别手动抄写考试日程|浏览器本地按需加载 **PP-OCRv4**（原始图片不上传服务器、保护学号隐私）+ **DeepSeek 语义整理**；兼容表格、手机时间轴、跨年日期、多图连传与自动去重|",
+     "|**清爽科目卡片 + 抽屉编辑**|手机端告别冗长表单|导入后一屏清晰列出全部科目，点击卡片弹出底部抽屉，步进器填章节数 + 薄弱/一般/熟练三段胶囊，顺滑支持「保存并下一门」|",
+     "|**超时打勾 · 瞬间自动重排**|拖延/起晚不再全盘崩掉|原定 10:00 的任务如果 12:00 才打勾，系统立即按当前时刻重排当天剩余任务；自动避开午晚休与固定考试，排不下平滑顺延次日，**绝不排过考试截止日**，支持一键撤销|",
+     "|**DeepSeek 悬浮 AI 小精灵**|不同人的复习节奏各不相同|可自由拖拽悬浮在屏幕边缘，点击即可自然语言对话：按科目集中突破 / 不同科目交叉、先统一复习再刷题 / 边复习边刷题、修改每日学时与薄弱科，直接改好整份计划并保留已完成记录|",
+     "|**多端实时云同步**|电脑规划、手机随时打卡|独立账号数据隔离（Neon PostgreSQL），基于 **SSE** 的多设备实时同步，支持断网本地暂存、并发冲突处理与 JSON 备份导出|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    86,
+    57,
+    62
+   ],
+   [
+    "replace",
+    86,
+    90,
+    62,
+    64,
+    [
+     " 桌面端每日计划时间轴",
+     " 每日计划 · 清晰时间轴、今日完成率进度环、近期考试倒计时与山野森林主题 "
+    ]
+   ],
+   [
+    "equal",
+    90,
+    91,
+    64,
+    65
+   ],
+   [
+    "replace",
+    91,
+    117,
+    65,
+    80,
+    [
+     " 复习总览与各科进度",
+     "",
+     " 复习总览 · 复习日历、每日剩余时长、各科章节进度与考前检查点 ",
+     "",
+     " DeepSeek AI 悬浮小精灵",
+     "",
+     " DeepSeek AI 小精灵 · 聊一句直接切换集中/交叉/刷题风格并重排计划 ",
+     "",
+     " 清爽科目卡片创建向导",
+     "",
+     " 创建个人计划 · 截图导入 / Excel 粘贴 / CSV 导入，清爽双列科目卡片 ",
+     "",
+     " 考试日历与倒计时",
+     "",
+     " 考试日历 · 全部考试倒计时、考场座位与时间修改，排程自动避开考试 "
+    ]
+   ],
+   [
+    "equal",
+    117,
+    120,
+    80,
+    83
+   ],
+   [
+    "replace",
+    120,
+    144,
+    83,
+    84,
+    [
+     " 手机端截图识别核对"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    84,
+    85
+   ],
+   [
+    "replace",
+    145,
+    146,
+    85,
+    98,
+    [
+     " 截图极简核对 多图连传与自动去重 ",
+     "",
+     " 手机端科目编辑抽屉",
+     "",
+     " 抽屉补章节 步进器 + 掌握程度 ",
+     "",
+     " 手机端超时打勾自动重排",
+     "",
+     " 打勾瞬间重排 12:00 自动顺延 + 撤销 ",
+     "",
+     " 手机端 AI 小精灵对话",
+     "",
+     " AI 小精灵对话 手机端丝滑改偏好 "
+    ]
+   ],
+   [
+    "equal",
+    146,
+    155,
+    98,
+    107
+   ],
+   [
+    "delete",
+    155,
+    157,
+    107,
+    107
+   ],
+   [
+    "equal",
+    157,
+    159,
+    107,
+    109
+   ],
+   [
+    "replace",
+    159,
+    161,
+    109,
+    111,
+    [
+     "1. 在 Neon 控制台 创建 Free 项目（区域建议选 Singapore），从项目的 Connect 窗口复制 PostgreSQL 连接串（保留 TLS 参数），或使用已有 PostgreSQL。",
+     "2. 打开 部署到 Render。如果看不到仓库，请在 Render 的 GitHub 授权 中允许访问 `shiguang-planner`。"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    162,
+    111,
+    112
+   ],
+   [
+    "replace",
+    162,
+    165,
+    112,
+    115,
+    [
+     " - `DATABASE_URL`（必填）：PostgreSQL 连接串",
+     " - `DEEPSEEK_API_KEY`（可选，推荐）：启用 AI 悬浮小精灵自然语言改计划与教务截图 DeepSeek 语义增强；不填时所有核心排程与本地 OCR 依然完全可用",
+     " > 请勿将数据库连接串、API Key 或敏感凭据写入代码或提交到 GitHub。"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    167,
+    115,
+    117
+   ],
+   [
+    "replace",
+    167,
+    170,
+    117,
+    118,
+    [
+     "> Render 免费 Web 服务 闲置一段时间后会休眠，冷启动首次打开可能需等待十几秒；线上数据持久化在独立的 PostgreSQL 中。`render.yaml` 默认关闭自动部署，推送代码后请在 Render 控制台手动触发部署。"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    176,
+    118,
+    124
+   ],
+   [
+    "delete",
+    176,
+    178,
+    124,
+    124
+   ],
+   [
+    "equal",
+    178,
+    193,
+    124,
+    139
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "bad53554774d+2": {
+  "fn": "aminammar1/royale-gambit-ultimate",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "The title screen, Night Edition"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "> **Status:** version 1.5, a test release for Windows, macOS and Linux. The online features run on a test server, which may be down at times; everything local keeps working. See the disclaimer."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    12,
+    9,
+    12
+   ],
+   [
+    "replace",
+    12,
+    18,
+    12,
+    18,
+    [
+     "|System|Download|",
+     "|---|---|",
+     "|Windows 10 and 11 (64-bit)|RoyaleGambitUltimate-windows-x64-setup.exe|",
+     "|macOS (Intel and Apple Silicon)|RoyaleGambitUltimate-macos-universal.dmg|",
+     "|Linux, any distribution (x86_64)|RoyaleGambitUltimate-linux-x86_64.AppImage, or the one-line install below|",
+     "|Debian, Ubuntu (amd64)|RoyaleGambitUltimate-linux-amd64.deb|"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    18,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     "These links always give the newest version. Every release, its notes and a `SHA256SUMS` file to check the downloads are on the Releases page."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    29,
+    20,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     "The script needs no root. It downloads the AppImage, checks it against `SHA256SUMS`, puts it in `~/.local/share/royale-gambit-ultimate/`, links `royale-gambit-ultimate` in `~/.local/bin`, and adds the app and its icon to your applications menu. Run it again to update. To remove it: `curl -fsSL https://github.com/aminammar1/royale-gambit-ultimate/releases/latest/download/install.sh | sh -s -- --uninstall`. Your games and settings stay in `~/.local/share/dev.royalegambit.ultimate`; `--purge` in place of `--uninstall` removes them too and signs this computer out, so the next install starts fresh."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    34,
+    30,
+    34
+   ],
+   [
+    "delete",
+    34,
+    36,
+    34,
+    34
+   ],
+   [
+    "equal",
+    36,
+    44,
+    34,
+    42
+   ],
+   [
+    "replace",
+    44,
+    48,
+    42,
+    44,
+    [
+     " The champions page, Day Edition ",
+     " A game against Bobby Fischer at 13, Night Edition "
+    ]
+   ],
+   [
+    "equal",
+    48,
+    52,
+    44,
+    48
+   ],
+   [
+    "replace",
+    52,
+    56,
+    48,
+    50,
+    [
+     " The Path, Day Edition ",
+     " A lesson on forks, Night Edition "
+    ]
+   ],
+   [
+    "equal",
+    56,
+    59,
+    50,
+    53
+   ],
+   [
+    "replace",
+    59,
+    63,
+    53,
+    55,
+    [
+     " Carlsen against Niemann at the 2024 World Blitz, beside the same position ",
+     " Capablanca "
+    ]
+   ],
+   [
+    "equal",
+    63,
+    67,
+    55,
+    59
+   ],
+   [
+    "replace",
+    67,
+    71,
+    59,
+    61,
+    [
+     " The coach on Game Review, Night Edition ",
+     " Settings › Coach, Day Edition "
+    ]
+   ],
+   [
+    "equal",
+    71,
+    78,
+    61,
+    68
+   ],
+   [
+    "delete",
+    78,
+    80,
+    68,
+    68
+   ],
+   [
+    "equal",
+    80,
+    82,
+    68,
+    70
+   ],
+   [
+    "replace",
+    82,
+    93,
+    70,
+    81,
+    [
+     "|||",
+     "|---|---|",
+     "|**The front page**: the day's quote from a world champion, quick ways into each section, the daily puzzle as a chess column, and your recent games with both accuracies.|The front page, Night Edition|",
+     "|**Analysis** with Stockfish 19 running on your computer: best move, the top three lines, an eval bar and arrows on the board. It works offline. **Live accuracy** grades every move as it is played or pasted, with both players' accuracy and an eval graph.|Analysis, Day Edition|",
+     "|**Game review**: accuracy for each side, a game rating, the opening, accuracy by phase, key moments, and every move classed from Brilliant to Blunder. With no connection, the game is reviewed on your computer instead.|Game review|",
+     "|**Play** at one board: clocks from bullet to classical, Chess960, odds games, positions you set up yourself, players kept on this computer with their own Elo ratings, and every finished game saved.|Play setup|",
+     "|**Puzzles**: rated puzzles that climb with you as you solve them, a daily puzzle and its calendar, Storm, Rush, a ladder of twelve levels and themes. A starter pack works offline.|Puzzles, Night Edition|",
+     "|**Library**: import your games from Lichess, Chess.com or over-the-board tournaments, plus PGN files of up to 300 MB, and search them all. A player's card shows their record and the openings they play with each colour.|The archive, Night Edition|",
+     "|**Your player card**: pick your country and a username. No email or password is needed to start, and the card stays on your computer.|Registration|",
+     "|**Sign in** with an emailed code or with your Lichess account, or play without an account. Beside the form: every undisputed world champion.|Sign in, Night Edition|",
+     "|**Night Edition**: its own warm palette, not an inverted Day. Every screen comes in both. Settings also hold your linked accounts.|Settings, Night Edition|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    103,
+    81,
+    91
+   ],
+   [
+    "replace",
+    103,
+    106,
+    91,
+    92,
+    [
+     "Both grade moves with the same method: Stockfish 19 at depth 18 with two lines, and the same formulas for classes, accuracy and game rating. Live accuracy on the Analysis page runs on the Stockfish inside the app, as you play or paste moves. The Review page asks the review server, which saves the review for the Library and your Profile. When the server is out of reach, the Review page uses the app's Stockfish too. The two can differ by about a point of accuracy, and a few moves can change class, because the engine's answer at a fixed depth depends a little on its earlier searches. The saved review is the server's. How each number is computed: `docs/review/game-review-method.md`."
+    ]
+   ],
+   [
+    "equal",
+    106,
+    113,
+    92,
+    99
+   ],
+   [
+    "replace",
+    113,
+    130,
+    99,
+    100,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    132,
+    100,
+    102
+   ],
+   [
+    "replace",
+    132,
+    141,
+    102,
+    110,
+    [
+     "|Part|Stack|",
+     "|---|---|",
+     "|Desktop client|Tauri 2, React 19, TypeScript (strict), Vite, Tailwind CSS v4, Zustand, Motion; Rust core with rusqlite and the OS keychain|",
+     "|Chess|chess.js for standard chess, chessops for Chess960, Stockfish 19 bundled with the app and in the `analysis` service|",
+     "|Services|Go + Gin (`gateway`, `analysis`, `games`, `puzzles`), Python + FastAPI (`review`), Java + Spring Boot (`auth-profile`)|",
+     "|Data|PostgreSQL (one database per service), Redis (cache, rate limits), RabbitMQ (events and jobs, outbox pattern)|",
+     "|Contracts|OpenAPI per service and JSON Schema per event in `contracts/`, written before the code|",
+     "|Quality|Vitest, `cargo test` and clippy, Testcontainers integration tests, contract checks, a Compose smoke test in CI|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    154,
+    110,
+    123
+   ],
+   [
+    "replace",
+    154,
+    169,
+    123,
+    124,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    177,
+    124,
+    132
+   ],
+   [
+    "replace",
+    177,
+    188,
+    132,
+    133,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    190,
+    133,
+    135
+   ],
+   [
+    "replace",
+    190,
+    193,
+    135,
+    136,
+    [
+     "More in `docs/ARCHITECTURE.md`, `docs/diagrams/` and `docs/DECISIONS.md`."
+    ]
+   ],
+   [
+    "equal",
+    193,
+    198,
+    136,
+    141
+   ],
+   [
+    "replace",
+    198,
+    200,
+    141,
+    143,
+    [
+     "- Node.js (current LTS) with pnpm, and Rust (stable, via rustup).",
+     "- On Linux, Tauri's system libraries (WebKitGTK 4.1 and friends). See Tauri's prerequisites or `docs/SETUP.md`."
+    ]
+   ],
+   [
+    "equal",
+    200,
+    207,
+    143,
+    150
+   ],
+   [
+    "replace",
+    207,
+    211,
+    150,
+    151,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    215,
+    151,
+    155
+   ],
+   [
+    "replace",
+    215,
+    228,
+    155,
+    166,
+    [
+     "|Command|What it does|",
+     "|---|---|",
+     "|`make up` / `make down`|Start / stop the whole server stack|",
+     "|`make infra`|Only Postgres, Redis, RabbitMQ and Mailpit|",
+     "|`make watch`|Rebuild a service's container when its files change|",
+     "|`make logs S=<service>`|Follow one service's logs|",
+     "|`make check`|Every check: all services and the desktop app|",
+     "|`make check-svc S=<service>`|One service's tests, inside its Docker toolchain image|",
+     "|`make smoke`|Every service in Docker plus the contract check|",
+     "|`make clean`|Free disk: Rust build output, caches, leftover test volumes|",
+     "|`pnpm check` (in `apps/desktop`)|Typecheck, lint, Vitest, `cargo test`, clippy|"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    230,
+    166,
+    168
+   ],
+   [
+    "replace",
+    230,
+    240,
+    168,
+    169,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    240,
+    242,
+    169,
+    171
+   ],
+   [
+    "replace",
+    242,
+    243,
+    171,
+    172,
+    [
+     "**A test version.** Version 1.5 is still in testing. The online features (sign-in, rated puzzles, saved reviews, the Library and the explorer) run on a test server, not on production servers. That server may be slow, down or offline at times, and its data may be reset. If it cannot be reached for a while, contact the owner of the project, Mohamed Amine Ammar (see Contact)."
+    ]
+   ],
+   [
+    "equal",
+    243,
+    248,
+    172,
+    177
+   ],
+   [
+    "delete",
+    248,
+    250,
+    177,
+    177
+   ],
+   [
+    "equal",
+    250,
+    251,
+    177,
+    178
+   ],
+   [
+    "replace",
+    251,
+    272,
+    178,
+    179,
+    [
+     "Royale Gambit Ultimate is free software under the **GNU General Public License v3.0 or later**. See `LICENSE`. You may use, study, share and change it. Anything you distribute that is built from it must also be released under the GPL."
+    ]
+   ],
+   [
+    "equal",
+    272,
+    273,
+    179,
+    180
+   ],
+   [
+    "replace",
+    273,
+    275,
+    180,
+    181,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "e3be05e3e646+2": {
+  "fn": "Casz4/Docker-templates-4-beginners-",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    11,
+    6,
+    11,
+    [
+     "|Template|Description|Ports|",
+     "|---|---|---|",
+     "|`postgres-pgadmin`|PostgreSQL 16 database + pgAdmin 4 web UI|`5432`, `5050`|",
+     "|`fastapi-starter`|Minimal Python FastAPI REST API with hot reload|`8000`|",
+     "|`nginx-static-site`|Lightweight Nginx Alpine web server for static sites & WebGL|`8080`|"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    26,
+    11,
+    26
+   ],
+   [
+    "replace",
+    26,
+    29,
+    26,
+    27,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    27,
+    28
+   ],
+   [
+    "delete",
+    30,
+    31,
+    28,
+    28
+   ],
+   [
+    "equal",
+    31,
+    32,
+    28,
+    29
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

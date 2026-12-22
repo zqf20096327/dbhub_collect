@@ -35540,5 +35540,1863 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "92123771cf69+2": {
+  "fn": "mengqi1436/dsh-db-tool",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "English | 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    3,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "dsh-db-tool 功能流程"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    11,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "打开交互式版本 —— 支持缩放、拖动、路径高亮，可点节点查看源码证据。"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    17,
+    14,
+    15,
+    [
+     "> 有问题或建议？提 Issue。"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    20,
+    15,
+    18
+   ],
+   [
+    "replace",
+    20,
+    24,
+    18,
+    22,
+    [
+     "|类别|数据库|",
+     "|---|---|",
+     "|关系型|MySQL、PostgreSQL、GaussDB、SQLite、Oracle、达梦 DM、SQL Server|",
+     "|NoSQL|Redis、MongoDB|"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    28,
+    22,
+    26
+   ],
+   [
+    "delete",
+    28,
+    30,
+    26,
+    26
+   ],
+   [
+    "equal",
+    30,
+    37,
+    26,
+    33
+   ],
+   [
+    "replace",
+    37,
+    45,
+    33,
+    41,
+    [
+     "|action|作用|",
+     "|---|---|",
+     "|`list_connections`|列出可选连接（不含凭据）|",
+     "|`query`|执行只读查询，返回列与行|",
+     "|`execute`|执行写语句，危险操作需确认|",
+     "|`schema`|查看库 / 表 / 列结构|",
+     "|`preview`|预览表数据（分页，每页最多 50 行）|",
+     "|`run_script`|在沙箱中跑脚本，可多次调用 `db.query` / `db.execute`|"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    128,
+    41,
+    124
+   ],
+   [
+    "replace",
+    128,
+    136,
+    124,
+    132,
+    [
+     "|列|语义|",
+     "|---|---|",
+     "|`key`|键名|",
+     "|`type`|string / hash / list / set / zset / stream 等|",
+     "|`ttl_ms`|剩余 TTL 毫秒，无过期为 0|",
+     "|`encoding`|`OBJECT ENCODING` 内存编码诊断值，与 `payload` 的序列化无关|",
+     "|`payload`|按类型展平的值，恒为 UTF-8 JSON 字符串|",
+     "|`dump`|`DUMP` 的 RDB 序列化字节，仅同构 Redis 经 `RESTORE` 恢复用|"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    145,
+    132,
+    141
+   ],
+   [
+    "delete",
+    145,
+    147,
+    141,
+    141
+   ],
+   [
+    "equal",
+    147,
+    151,
+    141,
+    145
+   ],
+   [
+    "replace",
+    151,
+    158,
+    145,
+    152,
+    [
+     "|面板|用途|",
+     "|---|---|",
+     "|连接管理|新增 / 编辑 / 删除连接，卡片式自适应列表，单连接或一键测试连通性，导出导入|",
+     "|项目授权|为当前项目勾选各连接的 ro / rw，并按连接配置数据范围（读取范围按 库 / 模式(schema) / 表 逐级配置全部数据或部分数据）|",
+     "|数据浏览|树形浏览库表、搜索、预览数据|",
+     "|SQL 控制台|多标签编辑器、事务、历史、结果网格|",
+     "|数据传输|库表级数据迁移，批量 / 并行与写入模式可选，附传输日志|"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    166,
+    152,
+    160
+   ],
+   [
+    "delete",
+    166,
+    168,
+    160,
+    160
+   ],
+   [
+    "equal",
+    168,
+    170,
+    160,
+    162
+   ],
+   [
+    "replace",
+    170,
+    183,
+    162,
+    175,
+    [
+     "|层次|机制|",
+     "|---|---|",
+     "|存储|密码与完整 URL 存 `secrets.json`（0600），永不返回给模型，返回给界面的连接信息密码一律脱敏为 `***`|",
+     "|授权|项目级 ro / rw 白名单，未授权即拒绝|",
+     "|数据锁|项目×连接的数据范围白名单（库/模式(schema)/表，读取范围「全部数据/部分数据」逐级可配、表级最优先）+ 部分数据表行级约束（日期窗口 / 按天冻结抽样 / 50 行上限与禁翻页），全部数据表放开翻页与自由 SQL 读取；AI 工具与右侧栏共用同一服务端闸门，越权返回 DATA_DENIED|",
+     "|语句级|风险分级（danger / warning / none）+ 一次性确认|",
+     "|只读强制|MySQL / PostgreSQL 走会话级 `SET TRANSACTION READ ONLY`；SQL Server 退化为应用层五道闸门|",
+     "|传输加密|默认优先明文建连，仅当服务器强制加密时升级；详见「传输加密」|",
+     "|模型出口|模型工具默认 `balanced`：query/preview/run_script 结果中非敏感列原样返回（对象/JSON 保留结构），内置敏感列（password/phone/email/id_card/bank_card 等）默认 `***`；可用 rules 显式配置列级 token/mask/allow/hide；`strict`（全部令牌化）、`allowlist`（仅显式放行非敏感列）为显式更严模式，`off` 仅显式配置并审计；schema 的 default/comment 与 list_connections 元数据最小化；结果按 maxRows=200/maxBytes=262144/maxCellChars=4096 截断|",
+     "|错误与日志脱敏|连接串解析、驱动错误、工具/HTTP 返回错误文案均脱敏（唯一键回显值、失败行、URL 凭据、手机号/邮箱/JWT 等）；audit.jsonl / transfer-log.jsonl 落盘前脱敏 SQL 字面量、筛选/搜索值、错误与 lastKey（存哈希），文件权限 0600（POSIX best-effort）|",
+     "|数据锁残余|部分数据/规则表拒绝写语句 `RETURNING`/`OUTPUT` 回读；scoped 下拒绝 `SET`/`RESET`/`ALTER SESSION` 等会话状态语句；Mongo distinct 按上限截断|",
+     "|自动下载|Oracle Instant Client 自动下载只访问写死的 download.oracle.com 官方 https 地址，仅在 thin 被老服务器拒绝且本机无可用客户端时触发；信任锚为 Oracle CDN 的 TLS，不做额外哈希校验|",
+     "|脚本隔离|独立子进程 + vm 沙箱 + 60 秒强杀 + 仅注入 db 句柄|"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    194,
+    175,
+    186
+   ],
+   [
+    "delete",
+    194,
+    196,
+    186,
+    186
+   ],
+   [
+    "equal",
+    196,
+    204,
+    186,
+    194
+   ],
+   [
+    "replace",
+    204,
+    209,
+    194,
+    195,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    219,
+    195,
+    205
+   ],
+   [
+    "delete",
+    219,
+    221,
+    205,
+    205
+   ],
+   [
+    "equal",
+    221,
+    225,
+    205,
+    209
+   ],
+   [
+    "replace",
+    225,
+    233,
+    209,
+    217,
+    [
+     "|文件|内容|",
+     "|---|---|",
+     "|`connections.json`|连接定义（`urlSafe` 中密码脱敏为 `***`）|",
+     "|`secrets.json`|0600，密码与完整 URL，永不返回给模型|",
+     "|`grants.json`|项目授权与数据锁（归一化路径 → connId → ro / rw + 数据范围 dataScope）|",
+     "|`transfer-config.json`|0600，数据传输页按项目的连接与选项配置|",
+     "|`audit.jsonl`|追加式审计日志，每行一条 JSON|",
+     "|`oci/`|自动下载的 Oracle Instant Client 与 thick 连接优先标记（老服务器 Thick 连接用；可整目录删除，下次连接自动重新下载）|"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    235,
+    217,
+    219
+   ],
+   [
+    "delete",
+    235,
+    237,
+    219,
+    219
+   ],
+   [
+    "equal",
+    237,
+    254,
+    219,
+    236
+   ],
+   [
+    "replace",
+    254,
+    255,
+    236,
+    237,
+    [
+     "CI 见 `.github/workflows/ci.yml`：Node 22 与 24 两档，跑 `npm ci → build → typecheck → test`。"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    262,
+    237,
+    244
+   ],
+   [
+    "replace",
+    262,
+    273,
+    244,
+    245,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    275,
+    245,
+    247
+   ],
+   [
+    "delete",
+    275,
+    277,
+    247,
+    247
+   ],
+   [
+    "equal",
+    277,
+    278,
+    247,
+    248
+   ],
+   [
+    "replace",
+    278,
+    288,
+    248,
+    249,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    289,
+    249,
+    250
+   ],
+   [
+    "replace",
+    289,
+    293,
+    250,
+    251,
+    [
+     "Apache License 2.0 © 2026 mengqi1436"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "ed82a79cd916+2": {
+  "fn": "Munsunty/bundis",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**English** · 한국어 · Benchmarks · MIT"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Run a Redis-compatible server **inside a Bun application**. Connect with the standard `Bun.RedisClient` and store data in SQLite. One application can own its cache, sessions, counters, queues and Pub/Sub channels without installing Redis or running a container."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "Quick start · Performance · Compatibility · Configuration · Operations · Testing"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    22,
+    9,
+    22
+   ],
+   [
+    "replace",
+    22,
+    33,
+    22,
+    23,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    39,
+    23,
+    29
+   ],
+   [
+    "replace",
+    39,
+    40,
+    29,
+    30,
+    [
+     "|Mode|When to use it|Shutdown|"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    30,
+    31
+   ],
+   [
+    "replace",
+    41,
+    44,
+    31,
+    34,
+    [
+     "|`embedServer()`|Tests, local development and single-process applications. SQLite calls share the app's event loop.|`server.stop()`|",
+     "|`await spawnServer()`|A separate Bun process keeps synchronous database work off the app's event loop.|`await server.stop()`|",
+     "|`bunx bundis`|Multiple Bun clients need one independently managed endpoint.|SIGINT or SIGTERM|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    49,
+    34,
+    39
+   ],
+   [
+    "replace",
+    49,
+    59,
+    39,
+    40,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    71,
+    40,
+    52
+   ],
+   [
+    "replace",
+    71,
+    72,
+    52,
+    53,
+    [
+     "|Mode|GET hits/s|SET overwrites/s|Single GET p50 / p99|Single SET p50 / p99|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    53,
+    54
+   ],
+   [
+    "replace",
+    73,
+    75,
+    54,
+    56,
+    [
+     "|`embedServer()`|318,817|93,744|18.5 / 102.5 µs|32.8 / 67.5 µs|",
+     "|`spawnServer()`|350,070|133,187|18.8 / 54.3 µs|32.5 / 87.2 µs|"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    80,
+    56,
+    61
+   ],
+   [
+    "replace",
+    80,
+    81,
+    61,
+    62,
+    [
+     "|Workload|Result|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    62,
+    63
+   ],
+   [
+    "replace",
+    82,
+    86,
+    63,
+    67,
+    [
+     "|GET, 16 KiB values, 32 requests in flight|3,527 MB/s|",
+     "|MSET, 100 keys per call|339,252 keys/s|",
+     "|Pub/Sub, 50 subscribers combined|388,083 deliveries/s|",
+     "|Process start through first GET, 100,000 keys, median of 5 starts|20.2 ms|"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    67,
+    68
+   ],
+   [
+    "replace",
+    87,
+    88,
+    68,
+    69,
+    [
+     "Full results and methodology · Raw measurements"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    91,
+    69,
+    72
+   ],
+   [
+    "replace",
+    91,
+    92,
+    72,
+    73,
+    [
+     "The inventory test checks that all **204 command methods** on Bun 1.5.0 have a server handler and argument count checks. The server recognizes **217 commands** in total. `getBuffer()` uses `GET`. Connection helpers and `send()` have no separate wire command. Coverage counts command names. Individual options, errors and return values can differ from Redis."
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    73,
+    74
+   ],
+   [
+    "replace",
+    93,
+    94,
+    74,
+    75,
+    [
+     "|Area|Examples|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    75,
+    76
+   ],
+   [
+    "replace",
+    95,
+    103,
+    76,
+    84,
+    [
+     "|Strings and keys|Conditional `SET`, `GETEX`, `MGET`, `MSET`, counters, `SCAN`, `COPY`, `RENAME`, `DUMP`, `RESTORE`, TTLs|",
+     "|Hashes|`HSCAN`, `HSETEX`, `HGETEX`, `HGETDEL`, field expiration and persistence|",
+     "|Lists, sets and sorted sets|Blocking pops and moves, unions, intersections, rank, score and lexicographic ranges, `SORT`|",
+     "|Streams|`XADD`, `XREADGROUP`, pending entries, acknowledgements, claims and trimming|",
+     "|Messaging and transactions|Channel, pattern and shard Pub/Sub, `MULTI`, `EXEC`, `DISCARD`, `WATCH`, `UNWATCH`|",
+     "|Binary and analytics|`{ buffer: true }` replies, bitmaps, `BITFIELD`, `LCS`, GEO search, HyperLogLog|",
+     "|Lua|`EVAL`, `EVALSHA`, `SCRIPT`, `FUNCTION`, `FCALL`|",
+     "|Server|`HELLO`, `AUTH`, `SELECT`, `INFO`, `CLIENT`, `COMMAND`, `CONFIG`, `MAINT`|"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    119,
+    84,
+    100
+   ],
+   [
+    "replace",
+    119,
+    120,
+    100,
+    101,
+    [
+     "|Option|CLI flag|Environment|Default|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    121,
+    101,
+    102
+   ],
+   [
+    "replace",
+    121,
+    136,
+    102,
+    117,
+    [
+     "|`host`|`--host`|`REDIS_HOST`|`127.0.0.1`|Bind address.|",
+     "|`port`|`--port`|`REDIS_PORT`|`6379`|TCP port. `0` picks a free one.|",
+     "|`dbPath`|`--db`|`REDIS_DB_PATH`|`./data.db`|SQLite file or `:memory:`.|",
+     "|`unix`|`--unix`|`BUNDIS_UNIX`|—|Absolute socket path. Disables TCP.|",
+     "|`tls`|`--tls-cert`, `--tls-key`|`BUNDIS_TLS_CERT`, `BUNDIS_TLS_KEY`|—|PEM paths `{ certFile, keyFile }` for TCP or Unix sockets.|",
+     "|`password`|`--password`|`REDIS_PASSWORD`|—|Shared password for `AUTH`.|",
+     "|`databases`|`--databases`|`BUNDIS_DATABASES`|`1`|Logical databases, 1–1,024.|",
+     "|`scripting`|`--scripting`|`BUNDIS_SCRIPTING`|`true`|Lua. CLI values are `on` and `off`.|",
+     "|`maxMemoryMb`|`--max-memory-mb`|`REDIS_MAX_MEMORY_MB`|`256`|Budget in MiB. SQLite page cache uses 50%.|",
+     "|`cacheMb`|`--cache-mb`|`REDIS_CACHE_MB`|`maxMemoryMb / 4`|Hot cache in MiB. `0` disables it.|",
+     "|`cacheIdleSec`|`--cache-idle`|`REDIS_CACHE_IDLE_SEC`|`300`|Base idle time in seconds.|",
+     "|`reaperIntervalMs`|`--reaper`|`REDIS_REAPER_MS`|`100`|Expiry sweep interval in ms.|",
+     "|`maxClients`|`--max-clients`|`REDIS_MAX_CLIENTS`|`10000`|Concurrent connection limit.|",
+     "|`maintenance`|`--maintenance`|`REDIS_MAINTENANCE`|`auto`|`auto` enables the worker for files. `worker` requires a file. `off` disables it.|",
+     "|`maint`|`--maint-<name> <value>`|—|—|Initial worker settings. See Operations.|"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    159,
+    117,
+    140
+   ],
+   [
+    "replace",
+    159,
+    161,
+    140,
+    141,
+    [
+     " Worker settings and troubleshooting "
+    ]
+   ],
+   [
+    "equal",
+    161,
+    162,
+    141,
+    142
+   ],
+   [
+    "replace",
+    162,
+    163,
+    142,
+    143,
+    [
+     "|Parameter|Default|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    164,
+    143,
+    144
+   ],
+   [
+    "replace",
+    164,
+    176,
+    144,
+    156,
+    [
+     "|`maint-enabled`|`yes`|Run cycles automatically. `MAINT RUN` also works when disabled.|",
+     "|`maint-interval-sec`|`60`|Periodic interval in seconds. `0` disables it.|",
+     "|`maint-expired-threshold`|`10000`|Start at this many expired or deleted keys. `0` disables it.|",
+     "|`maint-max-run-ms`|`5000`|Time budget per worker cycle.|",
+     "|`maint-chunk-rows`|`2000`|Rows deleted per transaction.|",
+     "|`maint-buffer-max-mb`|`64`|Request an early stop at this buffer size in MiB.|",
+     "|`maint-flush-budget-ms`|`5`|Time budget per write-buffer flush step.|",
+     "|`maint-vacuum-step-pages`|`256`|Pages per incremental vacuum. `0` disables reclaim.|",
+     "|`maint-maxkeys`|`0`|Key count threshold. `0` disables it.|",
+     "|`maint-maxdisk-mb`|`0`|Disk threshold in MiB. `0` disables it.|",
+     "|`maint-eviction-policy`|`noeviction`|`volatile-ttl` evicts keys nearest expiry when over a threshold.|",
+     "|`maint-evict-batch`|`1000`|Maximum evictions per cycle.|"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    180,
+    156,
+    160
+   ],
+   [
+    "delete",
+    180,
+    182,
+    160,
+    160
+   ],
+   [
+    "equal",
+    182,
+    209,
+    160,
+    187
+   ],
+   [
+    "replace",
+    209,
+    211,
+    187,
+    188,
+    [
+     "MIT © Munsunty"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "4006bd7425b7+2": {
+  "fn": "YunusEmreAlps/Geko",
+  "clean_ver": "2",
+  "raw_lines": 21,
+  "ops": [
+   [
+    "replace",
+    0,
+    21,
+    0,
+    4,
+    [
+     "Geko",
+     " Geko ",
+     " Find the failure. Follow the trace. ",
+     " A local, failure-first dashboard for OpenTelemetry traces. One Go binary, SQLite storage, no Docker or external services required. "
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    4,
+    5
+   ],
+   [
+    "replace",
+    22,
+    23,
+    5,
+    19,
+    [
+     " CI",
+     " Release",
+     " Go version",
+     " MIT License",
+     "",
+     " Quick start ·",
+     " Connect your app ·",
+     " Investigate ·",
+     " Run for a team ·",
+     " Documentation ·",
+     " Configuration ·",
+     " Compare",
+     "",
+     "Geko Failures dashboard showing errors from a reporting API and an online store"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    30,
+    19,
+    26
+   ],
+   [
+    "replace",
+    30,
+    31,
+    26,
+    27,
+    [
+     " recorded an exception, an HTTP 5xx, or an error status, not every trace you sent."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    27,
+    28
+   ],
+   [
+    "replace",
+    32,
+    34,
+    28,
+    30,
+    [
+     " retried payment timeout still shows the payment exception next to the",
+     " successful response."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    30,
+    31
+   ],
+   [
+    "replace",
+    35,
+    39,
+    31,
+    35,
+    [
+     " with Claude Code, Cursor or VS Code, and one `investigate_group` call gives",
+     " the agent captured exception evidence and, when available, a successful",
+     " comparison and observed version context. A GitHub Action",
+     " comments the failing traces of a test run on the pull request."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    35,
+    36
+   ],
+   [
+    "replace",
+    40,
+    42,
+    36,
+    38,
+    [
+     " stores spans in SQLite with retention and a size limit, and serves the",
+     " dashboard on a loopback address by default."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    38,
+    39
+   ],
+   [
+    "replace",
+    43,
+    47,
+    39,
+    43,
+    [
+     " omit payload/credential fields and mask recognizable sensitive values.",
+     " `strict` mode keeps exception types and message hashes instead of raw messages",
+     " and stacks. Free-form labels can still contain sensitive data; review exports",
+     " before sharing. See Privacy."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    43,
+    44
+   ],
+   [
+    "replace",
+    48,
+    49,
+    44,
+    45,
+    [
+     " reports refused telemetry, export failures, and queue pressure."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    45,
+    46
+   ],
+   [
+    "replace",
+    50,
+    51,
+    46,
+    47,
+    [
+     " span volume, service limit overages, and high-cardinality attributes."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    58,
+    47,
+    54
+   ],
+   [
+    "replace",
+    58,
+    59,
+    54,
+    55,
+    [
+     "Install Geko, then run:"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    64,
+    55,
+    60
+   ],
+   [
+    "replace",
+    64,
+    66,
+    60,
+    61,
+    [
+     " Run from source instead "
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    61,
+    62
+   ],
+   [
+    "replace",
+    67,
+    68,
+    62,
+    63,
+    [
+     "Use the Go version declared in go.mod, then:"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    78,
+    63,
+    73
+   ],
+   [
+    "delete",
+    78,
+    80,
+    73,
+    73
+   ],
+   [
+    "equal",
+    80,
+    85,
+    73,
+    78
+   ],
+   [
+    "replace",
+    85,
+    87,
+    78,
+    79,
+    [
+     " The demo, step by step "
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    79,
+    80
+   ],
+   [
+    "replace",
+    88,
+    94,
+    80,
+    84,
+    [
+     "Error groups in the demo: payment timeouts, a reopened NullPointerException, a database deadlock and a query timeout",
+     "One error group with its note, issue link and matching traces",
+     "A failing checkout trace with the payment gateway timeout as its evidence span",
+     "Version regressions flagging a failure-rate and latency rise from 5.12.0 to 5.13.0"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    121,
+    84,
+    111
+   ],
+   [
+    "replace",
+    121,
+    127,
+    111,
+    117,
+    [
+     "|Example|What it sends|",
+     "|---|---|",
+     "|Go checkout|Real HTTP requests through the OpenTelemetry SDK, with success, failure, and retry routes.|",
+     "|Node, Python, Java and .NET SDKs|Real SDK exporters, successful/failing loopback requests, resource metadata, run IDs and explicit shutdown.|",
+     "|OTLP/HTTP JSON|A synthetic HTTP 503 trace from Node.js, Python, Java, or .NET, using only the standard library.|",
+     "|Service map|One synthetic trace across five services, for exploring the map and waterfall.|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    130,
+    117,
+    120
+   ],
+   [
+    "replace",
+    130,
+    139,
+    120,
+    129,
+    [
+     "|Method|Command|",
+     "|---|---|",
+     "|Install script, Linux and macOS|`curl -fsSL https://raw.githubusercontent.com/YunusEmreAlps/geko/master/scripts/install.sh \\|sh` installs to `~/.local/bin`.|",
+     "|Install script, Windows|`irm https://raw.githubusercontent.com/YunusEmreAlps/geko/master/scripts/install.ps1 \\|iex` installs to `%LOCALAPPDATA%\\Programs\\Geko` and adds it to your PATH.|",
+     "|Scoop|`scoop bucket add geko https://github.com/YunusEmreAlps/geko`, then `scoop install geko/geko`.|",
+     "|Homebrew|`brew tap yunusemrealps/geko https://github.com/YunusEmreAlps/geko`, then `brew install yunusemrealps/geko/geko`.|",
+     "|Release archive|Download `geko_<version>_<os>_<arch>.tar.gz` (`.zip` on Windows) from GitHub Releases, check it against `checksums.txt`, extract it, and run `./geko serve`.|",
+     "|Go|`go install github.com/YunusEmreAlps/geko/cmd/geko@latest`, then `geko serve`. Replace `latest` with a tag to pin a version.|",
+     "|Docker|Use the token-protected bridge-network example, or build locally with `docker build -t geko .`.|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    145,
+    129,
+    135
+   ],
+   [
+    "replace",
+    145,
+    146,
+    135,
+    136,
+    [
+     "Run Geko for a team."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    175,
+    136,
+    165
+   ],
+   [
+    "replace",
+    175,
+    176,
+    165,
+    166,
+    [
+     "Connect your application."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    179,
+    166,
+    169
+   ],
+   [
+    "replace",
+    179,
+    181,
+    169,
+    171,
+    [
+     "Read the online documentation for setup and",
+     "usage, or browse the Markdown sources. The site describes the"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    171,
+    172
+   ],
+   [
+    "replace",
+    182,
+    183,
+    172,
+    173,
+    [
+     "setup and test-run workflows are in the agents guide."
+    ]
+   ],
+   [
+    "equal",
+    183,
+    184,
+    173,
+    174
+   ],
+   [
+    "replace",
+    184,
+    185,
+    174,
+    175,
+    [
+     "To run or maintain the site locally, see the Docusaurus site package."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    187,
+    175,
+    177
+   ],
+   [
+    "replace",
+    187,
+    200,
+    177,
+    190,
+    [
+     "|Guide|Covers|",
+     "|---|---|",
+     "|Investigate a failure|Failures, saved project views, the service map and waterfall, applications, comparing with a success, version regressions, error groups and triage, notifications, moving a trace|",
+     "|Run Geko for a team|Docker with a token, Compose with Caddy, access, ingest, read and triage tokens, roles, sign-in through a proxy, the audit log, token reload|",
+     "|Recorded agent investigation|A genuine agent investigation of a deliberate fixture: MCP evidence, source-linked fix and repeated run verification|",
+     "|Coding agents and test runs|CLI/MCP access, `geko run`, run comparisons and the GitHub Action|",
+     "|Offline evidence packages|Preview, strict packaging, inspection and comparisons without a live server; source build required|",
+     "|Connect your application|Delivery diagnostics, ports, OTLP/gRPC, receiver limits|",
+     "|Configuration and reference|Every setting, retention and capacity, privacy modes, upgrades, CLI, JSON API|",
+     "|Collector Doctor|Diagnose Collector pipelines, export failures and queue pressure|",
+     "|OpenTelemetry compatibility|Official SDK/protocol matrix, Collector hops and captured-data limits|",
+     "|Telemetry Budget|Measure hourly span volume, service limits and attribute cardinality|",
+     "|Architecture|Ingestion, storage, privacy filtering, evidence selection|"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    203,
+    190,
+    193
+   ],
+   [
+    "replace",
+    203,
+    211,
+    193,
+    201,
+    [
+     "|Tool|Best for|Deployment|",
+     "|---|---|---|",
+     "|**Geko**|Starting from failure evidence on a developer machine or a shared dev/staging instance: filter failures, open the evidence span, follow the trace's calls.|Single binary, loopback by default, SQLite with retention and a size limit. Traces only.|",
+     "|Jaeger|Searching and inspecting traces and service dependencies at any scale.|All-in-one or separate collector and query roles with external storage.|",
+     "|Zipkin|Looking up traces by ID, service, operation, tags, and duration, with an aggregate dependency diagram.|In-memory or persistent backends such as Cassandra and Elasticsearch.|",
+     "|OpenTelemetry Desktop Viewer|A local telemetry UI with SQL access.|Local CLI with a browser UI.|",
+     "|otel-tui|Browsing telemetry in a terminal UI.|Local terminal tool.|",
+     "|Aspire Dashboard|Logs, traces, and metrics in one local dashboard.|Standalone container.|"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    236,
+    201,
+    226
+   ],
+   [
+    "replace",
+    236,
+    237,
+    226,
+    227,
+    [
+     "competitive research."
+    ]
+   ],
+   [
+    "equal",
+    237,
+    254,
+    227,
+    244
+   ],
+   [
+    "replace",
+    254,
+    255,
+    244,
+    245,
+    [
+     "`ghcr.io/yunusemrealps/geko`. See Releasing."
+    ]
+   ],
+   [
+    "equal",
+    255,
+    257,
+    245,
+    247
+   ],
+   [
+    "replace",
+    257,
+    259,
+    247,
+    248,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "ff02fc0b6f02+2": {
+  "fn": "StarryCognet/quotaroom",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    5,
+    [
+     "GitHub release",
+     "License: GPL-3.0",
+     "Platform"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    10,
+    5,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "QuotaRoom 是 GoGauge (opencode-go-gauge) 的 **Flutter 移植版与品牌重构**。v2.3.0 起界面采用 FlClash 风格的 prism_ui，项目按 **GPL-3.0** 开源（上游 GoGauge 代码保留 MIT）；不是 OpenCode、GoGauge 或 FlClash 官方发布的产品。"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    14,
+    11,
+    14
+   ],
+   [
+    "replace",
+    14,
+    17,
+    14,
+    17,
+    [
+     "|Windows 桌面端|Windows 登录|",
+     "|---|---|",
+     "|Windows 桌面端首页|Windows 登录|"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    21,
+    18,
+    21,
+    [
+     "|统计|模型用量|",
+     "|---|---|",
+     "|桌面统计|模型用量|"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    21,
+    22
+   ],
+   [
+    "replace",
+    22,
+    25,
+    22,
+    25,
+    [
+     "|记录|记录明细|",
+     "|---|---|",
+     "|桌面记录|记录明细|"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    25,
+    26
+   ],
+   [
+    "replace",
+    26,
+    29,
+    26,
+    29,
+    [
+     "|Key 用量|账号|",
+     "|---|---|",
+     "|Key 用量|桌面账号|"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    29,
+    30
+   ],
+   [
+    "replace",
+    30,
+    33,
+    30,
+    33,
+    [
+     "|设置|关于|",
+     "|---|---|",
+     "|桌面设置|桌面关于|"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    33,
+    34
+   ],
+   [
+    "replace",
+    34,
+    37,
+    34,
+    37,
+    [
+     "|开源许可|",
+     "|---|",
+     "|桌面许可|"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    40,
+    37,
+    40
+   ],
+   [
+    "replace",
+    40,
+    43,
+    40,
+    43,
+    [
+     "|首页|登录|",
+     "|---|---|",
+     "|首页|登录|"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    43,
+    44
+   ],
+   [
+    "replace",
+    44,
+    47,
+    44,
+    47,
+    [
+     "|统计|记录|",
+     "|---|---|",
+     "|统计|记录|"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    47,
+    48
+   ],
+   [
+    "replace",
+    48,
+    51,
+    48,
+    51,
+    [
+     "|Key 用量|账号|",
+     "|---|---|",
+     "|Key 用量|账号|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    51,
+    52
+   ],
+   [
+    "replace",
+    52,
+    55,
+    52,
+    55,
+    [
+     "|深色模式|关于|",
+     "|---|---|",
+     "|深色|关于|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    60,
+    55,
+    60
+   ],
+   [
+    "replace",
+    60,
+    61,
+    60,
+    61,
+    [
+     "- 最新版：GitHub Releases"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    61,
+    62
+   ],
+   [
+    "replace",
+    62,
+    67,
+    62,
+    67,
+    [
+     " - `QuotaRoom-v2.5.0.apk`：Android 7.0+ 安装包",
+     " - `QuotaRoom-v2.5.0-windows-x64-setup.exe`：Windows 安装版",
+     " - `QuotaRoom-v2.5.0-windows-x64.zip`：Windows 免安装便携版",
+     " - `QuotaRoom-v2.5.0-windows-x64-single.exe`：Windows 单文件自解压版",
+     " - `SHA256SUMS.txt` / `SHA256SUMS-windows.txt`：校验和"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    71,
+    67,
+    71
+   ],
+   [
+    "replace",
+    71,
+    84,
+    71,
+    72,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    87,
+    72,
+    75
+   ],
+   [
+    "replace",
+    87,
+    88,
+    75,
+    76,
+    [
+     "- 上游协议：MIT（上游 GoGauge 代码；完整 MIT 文本见 THIRD_PARTY_NOTICES.md）"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    90,
+    76,
+    78
+   ],
+   [
+    "replace",
+    90,
+    91,
+    78,
+    79,
+    [
+     "- 界面来源：FlClash 与 prism_ui（均为 GPL-3.0，Copyright (c) chen08209 and contributors）"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    93,
+    79,
+    81
+   ],
+   [
+    "replace",
+    93,
+    94,
+    81,
+    82,
+    [
+     "- 本仓库的前身是 StarryCognet/gogauge-mobile（GoGauge Mobile v1.0.0）；QuotaRoom 使用新包名，与旧版是独立应用。"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    97,
+    82,
+    85
+   ],
+   [
+    "replace",
+    97,
+    98,
+    85,
+    86,
+    [
+     "This is a community-maintained Flutter port and rebrand of GoGauge, not an official OpenCode or upstream release. The Windows desktop client in this repository is an independent Flutter implementation, not the upstream Python desktop application. See NOTICE and LICENSE for details."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    163,
+    86,
+    151
+   ],
+   [
+    "replace",
+    163,
+    164,
+    151,
+    152,
+    [
+     "从 Releases 下载 APK 后直接安装（需允许「安装未知来源应用」），或："
+    ]
+   ],
+   [
+    "equal",
+    164,
+    173,
+    152,
+    161
+   ],
+   [
+    "replace",
+    173,
+    174,
+    161,
+    162,
+    [
+     "从 Releases 任选一种："
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    162,
+    163
+   ],
+   [
+    "replace",
+    175,
+    180,
+    163,
+    168,
+    [
+     "|形态|文件|使用方式|",
+     "|---|---|---|",
+     "|安装版|`QuotaRoom-v2.5.0-windows-x64-setup.exe`|双击安装，默认装到 `%LOCALAPPDATA%\\Programs\\QuotaRoom`，创建开始菜单 / 可选桌面快捷方式，可在「应用和功能」卸载；不需要管理员权限|",
+     "|便携版|`QuotaRoom-v2.5.0-windows-x64.zip`|解压到任意目录，运行 `QuotaRoom.exe`；更新时解压覆盖|",
+     "|单文件|`QuotaRoom-v2.5.0-windows-x64-single.exe`|只有一个 exe，双击后先自解压到临时目录再启动；首次启动可能多等几秒|"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    226,
+    168,
+    214
+   ],
+   [
+    "replace",
+    226,
+    227,
+    214,
+    215,
+    [
+     "3. **OpenDesign Go**：目前只能查看套餐档位，实时额度请在 Cloud 控制台 查看。"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    251,
+    215,
+    239
+   ],
+   [
+    "replace",
+    251,
+    252,
+    239,
+    240,
+    [
+     "需要 Visual Studio Build Tools（Windows 10/11 SDK +「使用 C++ 的桌面开发」+ **ATL** 组件）。打安装版还需要 Inno Setup 6+，打单文件版需要 7-Zip。"
+    ]
+   ],
+   [
+    "equal",
+    252,
+    257,
+    240,
+    245
+   ],
+   [
+    "replace",
+    257,
+    262,
+    245,
+    246,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    320,
+    246,
+    304
+   ],
+   [
+    "replace",
+    320,
+    337,
+    304,
+    305,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    337,
+    384,
+    305,
+    352
+   ],
+   [
+    "replace",
+    384,
+    392,
+    352,
+    353,
+    [
+     "本项目 **v2.3.0 起按 GNU General Public License v3.0（GPL-3.0）** 开源；v2.2.0 及更早版本仍为 MIT。完整 GPL 文本见 LICENSE，并作为 `assets/LICENSE` 打包进 App；App 内「关于 → 开源许可」可查看 GPL 全文与第三方声明。"
+    ]
+   ],
+   [
+    "equal",
+    392,
+    393,
+    353,
+    354
+   ],
+   [
+    "replace",
+    393,
+    400,
+    354,
+    355,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    400,
+    405,
+    355,
+    360
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

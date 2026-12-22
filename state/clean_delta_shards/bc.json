@@ -42821,5 +42821,4762 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "5c63c0f78649+2": {
+  "fn": "SPANDigital/cel2sql",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "> Convert CEL (Common Expression Language) expressions to SQL for PostgreSQL, MySQL, SQLite, DuckDB, BigQuery, Apache Spark SQL, and OpenSearch SQL"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    14,
+    4,
+    14,
+    [
+     "Go Version",
+     "PostgreSQL",
+     "MySQL",
+     "SQLite",
+     "DuckDB",
+     "BigQuery",
+     "Spark",
+     "OpenSearch",
+     "License",
+     "Benchmarks"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    31,
+    14,
+    31
+   ],
+   [
+    "replace",
+    31,
+    66,
+    31,
+    32,
+    [
+     "…（35 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    76,
+    32,
+    42
+   ],
+   [
+    "replace",
+    76,
+    77,
+    42,
+    43,
+    [
+     "✅ **Performance Tracked**: Continuous benchmark monitoring to prevent regressions"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    100,
+    43,
+    66
+   ],
+   [
+    "replace",
+    100,
+    123,
+    66,
+    67,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    144,
+    67,
+    88
+   ],
+   [
+    "replace",
+    144,
+    171,
+    88,
+    89,
+    [
+     "…（27 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    175,
+    89,
+    93
+   ],
+   [
+    "replace",
+    175,
+    176,
+    93,
+    94,
+    [
+     "|Feature|PostgreSQL|MySQL|SQLite|DuckDB|BigQuery|Spark|OpenSearch|"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    177,
+    94,
+    95
+   ],
+   [
+    "replace",
+    177,
+    205,
+    95,
+    123,
+    [
+     "|String concat|`\\|\\|`|`CONCAT()`|`\\|\\|`|`\\|\\|`|`\\|\\|`|`concat()`|`CONCAT()`|",
+     "|Regex|`~ / ~*`|`REGEXP`; `(?i)` is `REGEXP_LIKE(x, p, 'i')`|unsupported|`regexp_matches()`|`REGEXP_CONTAINS()`, `(?i)` kept in the pattern|`RLIKE`|`(x REGEXP '[\\\\s\\\\S]*(?:p)[\\\\s\\\\S]*') = 1` (`REGEXP` matches the whole string)|",
+     "|Regex, pattern from a column|`x ~ col`|`x REGEXP col`|unsupported|`regexp_matches(x, col)`|`REGEXP_CONTAINS(x, col)`|`x RLIKE col`|`(x REGEXP CONCAT('[\\\\s\\\\S]*(?:', col, ')[\\\\s\\\\S]*')) = 1`|",
+     "|JSON access|`->>'f'`|`->>'$.f'`, nested `->>'$.a.f'`|`json_extract()`|`->>'f'`, nested `(x->'a'->>'f')`; parenthesized as an operand&nbsp;[^dj]|`JSON_VALUE()`|`get_json_object()`|dot path `a.b.f`|",
+     "|List concatenation|`\\|\\|`|`JSON_MERGE_PRESERVE()`|unsupported (no function joins two JSON arrays)|`\\|\\|`|`\\|\\|`|`\\|\\|`|n/a (no list values)|",
+     "|`split()`|`STRING_TO_ARRAY()`|unsupported|unsupported|`STRING_SPLIT()`|`SPLIT()`|`split()`|unsupported|",
+     "|`indexOf()`|`POSITION(x IN s)`|`POSITION(x IN s)`|`INSTR(s, x)`|`POSITION(x IN s)`|`STRPOS(s, x)`|`POSITION(x IN s)`|`POSITION(x IN s)`|",
+     "|`indexOf(x, offset)`|`CASE WHEN POSITION(x IN SUBSTRING(s, offset + 1)) > 0 THEN … + offset - 1 ELSE -1 END`; a literal offset is folded into the position (`SUBSTRING(s, 4)`), one that is not a literal is `CAST(… AS INTEGER)`; an offset at or past the end is -1; a negative literal offset is an error|same, without the cast|same, with `INSTR`, without the cast|same, without the cast|same, with `STRPOS`, without the cast|same, without the cast|same, with `CAST(… AS INT)`, in the sum as well|",
+     "|`reverse()`, `lastIndexOf()`|`REVERSE()`|`REVERSE()`|unsupported|`REVERSE()`|`REVERSE()`|`REVERSE()`|`REVERSE()`|",
+     "|`lastIndexOf(x, offset)`|`CASE WHEN LENGTH(s) > offset AND …` over the prefix `SUBSTRING(s, 1, offset + LENGTH(x))`; a negative literal offset is an error|same, with `CHAR_LENGTH`|unsupported|same|same, with `STRPOS`|same|unsupported (`LENGTH` counts bytes)|",
+     "|`substring()`, `charAt()` bound that is not a literal|`CAST(x AS INTEGER)` (`SUBSTRING` takes `integer`, not `bigint`)|`x`|`x`|`x`|`x`|`x`|`CAST(x AS INT)`|",
+     "|JSON number compared or in arithmetic|`(x->>'k')::numeric`|`(x->>'$.k') + 0`|`(json_extract(x, '$.k')) + 0`|`(x->>'k')::DOUBLE`|`CAST(JSON_VALUE(x, '$.k') AS FLOAT64)`|`(get_json_object(x, '$.k')) + 0`|`(x.k)`|",
+     "|List membership|`= ANY(...)`|`JSON_OVERLAPS(JSON_ARRAY(x), ...)`|`IN (SELECT value FROM json_each(...))`|`= ANY(...)`|`IN UNNEST(...)`|`array_contains()`|`IN (...)`|",
+     "|Arrays|`ARRAY[...]`|JSON arrays|JSON arrays|`[...]`|`[...]`|`array(...)`|`IN (...)` lists only|",
+     "|Array index|1-indexed; a literal is parenthesized, `(ARRAY[...])[1]`|n/a|n/a|1-indexed|0-indexed (`OFFSET`)|0-indexed|n/a|",
+     "|UNNEST|`UNNEST(x)`|`JSON_TABLE(... COLUMNS(value TEXT PATH '$'))`; `JSON PATH` for elements read as JSON, such as objects|`json_each(x)`|`UNNEST(x) AS _t(v)`; a JSON array `UNNEST(CAST(x AS VARCHAR[])) AS _t(v)`|`UNNEST(x)`|`EXPLODE(x)`|none: `exists()` only, as a comparison on the field (see the notes below)|",
+     "|Param placeholder&nbsp;[^ph]|`$1, $2`|`?, ?`|`?, ?`|`$1, $2`|`@p1, @p2`|`?, ?`|`?, ?`|",
+     "|Timestamp cast|`TIMESTAMP WITH TIME ZONE`|`DATETIME`|`datetime()`|`TIMESTAMPTZ`|`TIMESTAMP`|`TIMESTAMP`|`TIMESTAMP`|",
+     "|Contains|`POSITION()`|`LOCATE()`|`INSTR()`|`CONTAINS()`|`STRPOS()`|`LOCATE()`|`LOCATE()`|",
+     "|String `size()`|`LENGTH()`|`CHAR_LENGTH()`|`LENGTH()`|`LENGTH()`|`LENGTH()`|`LENGTH()`|unsupported (`LENGTH` counts bytes)|",
+     "|Bytes `size()`|`LENGTH()`|`LENGTH()`|`LENGTH()`|`octet_length()`|`LENGTH()`|`LENGTH()`|`LENGTH()`|",
+     "|Bytes literal in `size()`&nbsp;[^bl]|`'\\x…'::bytea`|`X'…'`|`X'…'`|`'\\xHH\\xHH…'::BLOB`|`b\"\\ooo…\"`|`X'…'`|unsupported|",
+     "|`string(bool)`|`CAST`|`CASE WHEN x THEN 'true' WHEN NOT x THEN 'false' END`|same `CASE`|`CAST`|`CAST`|`CAST`|`CAST`|",
+     "|`getDayOfWeek()` (0 = Sunday)|`EXTRACT(DOW …)`|`DAYOFWEEK(x) - 1`|`strftime('%w', x)`|`EXTRACT(DOW …)`|`EXTRACT(DAYOFWEEK …) - 1`|`dayofweek(x) - 1`|`DAYOFWEEK(x) - 1`|",
+     "|`getSeconds()` (whole seconds)|`FLOOR(EXTRACT(SECOND …))`|`EXTRACT(SECOND …)`|`strftime('%S', x)`|`EXTRACT(SECOND …)`|`EXTRACT(SECOND …)`|`second(x)`|`EXTRACT(SECOND …)`|",
+     "|`getMilliseconds()` (0 to 999)|`FLOOR(EXTRACT(MILLISECONDS …)) % 1000`|`EXTRACT(MICROSECOND …) DIV 1000`|`substr(strftime('%f', x), 4)`|`EXTRACT(MILLISECONDS …) % 1000`|`EXTRACT(MILLISECOND …)`|unsupported|`FLOOR(MICROSECOND(x) / 1000)`|",
+     "|Time zone in `getHours(tz)` etc.|`AT TIME ZONE`|`CONVERT_TZ(x, '+00:00', tz)`|unsupported|`AT TIME ZONE`|`AT TIME ZONE`|`AT TIME ZONE`|unsupported|",
+     "|Index analysis|BTREE, GIN, GIN+trgm|BTREE, FULLTEXT|BTREE|ART|CLUSTERING, SEARCH_INDEX|not supported in v1|not supported|"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    123,
+    124
+   ],
+   [
+    "delete",
+    206,
+    207,
+    124,
+    124
+   ],
+   [
+    "equal",
+    207,
+    211,
+    124,
+    128
+   ],
+   [
+    "delete",
+    211,
+    212,
+    128,
+    128
+   ],
+   [
+    "equal",
+    212,
+    218,
+    128,
+    134
+   ],
+   [
+    "replace",
+    218,
+    220,
+    134,
+    135,
+    [
+     "dialect — see Placeholder Style."
+    ]
+   ],
+   [
+    "equal",
+    220,
+    226,
+    135,
+    141
+   ],
+   [
+    "replace",
+    226,
+    227,
+    141,
+    142,
+    [
+     "conformance suite settled"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    232,
+    142,
+    147
+   ],
+   [
+    "replace",
+    232,
+    235,
+    147,
+    150,
+    [
+     " `has(p.dims.height)` → `p.dims.height IS NOT NULL`. `has()` on a field of a",
+     " JSON or map value is rejected: OpenSearch does not index a JSON null, so a",
+     " null value cannot be told from a missing key."
+    ]
+   ],
+   [
+    "equal",
+    235,
+    236,
+    150,
+    151
+   ],
+   [
+    "replace",
+    236,
+    241,
+    151,
+    156,
+    [
+     " missing, so negation is pushed down to the leaves: `!(a && b)` →",
+     " `NOT a OR NOT b` (each pushed further), `!(x == 1)` → `x != 1`, `!(x < 1)` →",
+     " `x >= 1`, `!(x in [\"a\", \"b\"])` → `x != 'a' AND x != 'b'`, `!has(f)` →",
+     " `f IS NULL`, `!s.startsWith(\"a\")` → `LOCATE('a', s) != 1`. Any other operand",
+     " of `!` is rejected."
+    ]
+   ],
+   [
+    "equal",
+    241,
+    242,
+    156,
+    157
+   ],
+   [
+    "replace",
+    242,
+    244,
+    157,
+    159,
+    [
+     " `b != true` → `NOT b = true` (which, like `IS NOT TRUE`, selects a missing",
+     " `b`). `IS TRUE` and `IS FALSE` run on the legacy engine only."
+    ]
+   ],
+   [
+    "equal",
+    244,
+    245,
+    159,
+    160
+   ],
+   [
+    "replace",
+    245,
+    254,
+    160,
+    169,
+    [
+     " - over a multi-valued field, one comparison of the element with a constant",
+     " (`==`, `<`, `<=`, `>`, `>=`) is that comparison on the field, written on the",
+     " left: `p.tags.exists(t, t == \"sale\")` → `p.tags = 'sale'`;",
+     " `!p.tags.exists(t, t == \"sale\")` → `NOT p.tags = 'sale'`;",
+     " - over a literal list, the OR of the predicate for each element:",
+     " `[\"a\", \"b\"].exists(n, p.name == n)` → `(p.name = 'a' OR p.name = 'b')`;",
+     " - over a `nested` field or a JSON list of objects, one comparison of a field",
+     " of the element with a constant:",
+     " `p.variants.exists(v, v.sku == \"A\")` → `nested(p.variants.sku, p.variants) = 'A'`."
+    ]
+   ],
+   [
+    "equal",
+    254,
+    255,
+    169,
+    170
+   ],
+   [
+    "replace",
+    255,
+    258,
+    170,
+    173,
+    [
+     " `all()`, `exists_one()`, `map()`, `filter()`, a comprehension inside another,",
+     " and any other predicate (`!=`, two comparisons, a column or string function in",
+     " the predicate) are rejected, as is `!` of an `exists()` over objects."
+    ]
+   ],
+   [
+    "equal",
+    258,
+    259,
+    173,
+    174
+   ],
+   [
+    "replace",
+    259,
+    260,
+    174,
+    175,
+    [
+     " `LOCATE(REVERSE(q), REVERSE(s)) = 1`: `LIKE` ignores case on OpenSearch."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    175,
+    176
+   ],
+   [
+    "replace",
+    261,
+    264,
+    176,
+    179,
+    [
+     " `REGEXP` returns an integer and matches the whole string (Java's",
+     " `Pattern.matches`), so the pattern is wrapped to match any part of it. Java",
+     " regex is a superset of the safe RE2 subset, and an inline `(?i)` is kept."
+    ]
+   ],
+   [
+    "equal",
+    264,
+    265,
+    179,
+    180
+   ],
+   [
+    "replace",
+    265,
+    267,
+    180,
+    182,
+    [
+     " and there is no `CHAR_LENGTH`. A `SUBSTRING` bound that is not a literal is",
+     " `CAST(x AS INT)`. `format()` is rejected."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    268,
+    182,
+    183
+   ],
+   [
+    "replace",
+    268,
+    271,
+    183,
+    186,
+    [
+     " arithmetic uses `DATE_ADD` / `DATE_SUB`; day-of-week is 0 for Sunday, as CEL",
+     " defines it; time-zone arguments to `getHours()` and friends are rejected (no",
+     " `AT TIME ZONE`)."
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    186,
+    187
+   ],
+   [
+    "replace",
+    272,
+    273,
+    187,
+    188,
+    [
+     " silently matches every document for a bare `col`."
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    188,
+    189
+   ],
+   [
+    "replace",
+    274,
+    275,
+    189,
+    190,
+    [
+     " field raises an error."
+    ]
+   ],
+   [
+    "equal",
+    275,
+    276,
+    190,
+    191
+   ],
+   [
+    "replace",
+    276,
+    277,
+    191,
+    192,
+    [
+     " against anything but a literal list are rejected at conversion time."
+    ]
+   ],
+   [
+    "equal",
+    277,
+    286,
+    192,
+    201
+   ],
+   [
+    "replace",
+    286,
+    290,
+    201,
+    202,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    311,
+    202,
+    223
+   ],
+   [
+    "replace",
+    311,
+    331,
+    223,
+    224,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    331,
+    335,
+    224,
+    228
+   ],
+   [
+    "replace",
+    335,
+    336,
+    228,
+    229,
+    [
+     "|Pattern|PostgreSQL|MySQL|SQLite|DuckDB|BigQuery|Spark|OpenSearch|"
+    ]
+   ],
+   [
+    "equal",
+    336,
+    337,
+    229,
+    230
+   ],
+   [
+    "replace",
+    337,
+    342,
+    230,
+    235,
+    [
+     "|Comparison|BTREE|BTREE|BTREE|ART|CLUSTERING|_(skip)_|_(skip)_|",
+     "|JSON access|GIN|BTREE (functional)|_(skip)_|ART|SEARCH_INDEX|_(skip)_|_(skip)_|",
+     "|Regex|GIN + pg_trgm|FULLTEXT|_(skip)_|_(skip)_|_(skip)_|_(skip)_|_(skip)_|",
+     "|Array membership|GIN|_(skip)_|_(skip)_|ART|_(skip)_|_(skip)_|_(skip)_|",
+     "|Comprehension|GIN|_(skip)_|_(skip)_|ART|_(skip)_|_(skip)_|_(skip)_|"
+    ]
+   ],
+   [
+    "equal",
+    342,
+    351,
+    235,
+    244
+   ],
+   [
+    "replace",
+    351,
+    372,
+    244,
+    245,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    398,
+    245,
+    271
+   ],
+   [
+    "replace",
+    398,
+    409,
+    271,
+    272,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    409,
+    427,
+    272,
+    290
+   ],
+   [
+    "replace",
+    427,
+    428,
+    290,
+    291,
+    [
+     "See docs/parameterized-queries.md"
+    ]
+   ],
+   [
+    "equal",
+    428,
+    450,
+    291,
+    313
+   ],
+   [
+    "replace",
+    450,
+    459,
+    313,
+    314,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    459,
+    469,
+    314,
+    324
+   ],
+   [
+    "replace",
+    469,
+    476,
+    324,
+    325,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    476,
+    478,
+    325,
+    327
+   ],
+   [
+    "replace",
+    478,
+    479,
+    327,
+    328,
+    [
+     "See the parameterized example for a complete working demo with PostgreSQL integration."
+    ]
+   ],
+   [
+    "equal",
+    479,
+    530,
+    328,
+    379
+   ],
+   [
+    "replace",
+    530,
+    541,
+    379,
+    380,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    541,
+    550,
+    380,
+    389
+   ],
+   [
+    "replace",
+    550,
+    558,
+    389,
+    397,
+    [
+     "- 📖 **Getting Started Guide** - Step-by-step tutorial",
+     "- 🔧 **JSON/JSONB Support** - Working with JSON data",
+     "- 🎯 **Array Comprehensions** - Advanced array operations",
+     "- 🔍 **Regex Matching** - Pattern matching with regex",
+     "- 🛡️ **Security Guide** - Security features and best practices",
+     "- 📚 **Operators Reference** - Complete operator list",
+     "- 💡 **Examples** - More code examples",
+     "- ✅ **Conformance suite** - The test cases cel2sql shares with its Java, .NET and Python ports"
+    ]
+   ],
+   [
+    "equal",
+    558,
+    561,
+    397,
+    400
+   ],
+   [
+    "replace",
+    561,
+    562,
+    400,
+    401,
+    [
+     "|Feature|CEL Example|PostgreSQL SQL|"
+    ]
+   ],
+   [
+    "equal",
+    562,
+    563,
+    401,
+    402
+   ],
+   [
+    "replace",
+    563,
+    572,
+    402,
+    411,
+    [
+     "|Comparisons|`age > 18`|`age > 18`|",
+     "|Logic|`active && verified`|`active AND verified`|",
+     "|Strings|`name.startsWith(\"A\")`|`name LIKE 'A%' ESCAPE E'\\\\'`|",
+     "|Lists|`\"admin\" in roles`|`'admin' = ANY(roles)`|",
+     "|Multi-Dim Arrays|`size(matrix) > 0`|`COALESCE(ARRAY_LENGTH(matrix, 2), 0) > 0`|",
+     "|JSON|`data.key == \"value\"`|`data->>'key' = 'value'`|",
+     "|Regex|`email.matches(r\".*@test\\.com\")`|`email ~ '.*@test\\.com'`|",
+     "|Dates|`created_at.getFullYear() == 2024`|`EXTRACT(YEAR FROM created_at) = 2024`|",
+     "|Conditionals|`age > 30 ? \"senior\" : \"junior\"`|`CASE WHEN age > 30 THEN 'senior' ELSE 'junior' END`|"
+    ]
+   ],
+   [
+    "equal",
+    572,
+    598,
+    411,
+    437
+   ],
+   [
+    "replace",
+    598,
+    599,
+    437,
+    438,
+    [
+     "See Regex Matching documentation for complete details, safe pattern examples, and performance tips."
+    ]
+   ],
+   [
+    "equal",
+    599,
+    602,
+    438,
+    441
+   ],
+   [
+    "replace",
+    602,
+    603,
+    441,
+    442,
+    [
+     "|CEL Type|PostgreSQL|MySQL|SQLite|DuckDB|BigQuery|"
+    ]
+   ],
+   [
+    "equal",
+    603,
+    604,
+    442,
+    443
+   ],
+   [
+    "replace",
+    604,
+    612,
+    443,
+    451,
+    [
+     "|`int`|`bigint`|`SIGNED`|`INTEGER`|`BIGINT`|`INT64`|",
+     "|`double`|`double precision`|`DECIMAL`|`REAL`|`DOUBLE`|`FLOAT64`|",
+     "|`bool`|`boolean`|`UNSIGNED`|`INTEGER`|`BOOLEAN`|`BOOL`|",
+     "|`string`|`text`|`CHAR`|`TEXT`|`VARCHAR`|`STRING`|",
+     "|`bytes`|`bytea`|`BINARY`|`BLOB`|`BLOB`|`BYTES`|",
+     "|`list`|`ARRAY`|JSON array|JSON array|`LIST`|`ARRAY`|",
+     "|`timestamp`|`timestamptz`|`DATETIME`|`datetime()`|`TIMESTAMPTZ`|`TIMESTAMP`|",
+     "|`duration`|`INTERVAL`|`INTERVAL`|string modifier|`INTERVAL`|`INTERVAL`|"
+    ]
+   ],
+   [
+    "equal",
+    612,
+    623,
+    451,
+    462
+   ],
+   [
+    "replace",
+    623,
+    632,
+    462,
+    463,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    632,
+    640,
+    463,
+    471
+   ],
+   [
+    "replace",
+    640,
+    657,
+    471,
+    472,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    657,
+    665,
+    472,
+    480
+   ],
+   [
+    "replace",
+    665,
+    681,
+    480,
+    481,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    681,
+    689,
+    481,
+    489
+   ],
+   [
+    "replace",
+    689,
+    705,
+    489,
+    490,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    705,
+    713,
+    490,
+    498
+   ],
+   [
+    "replace",
+    713,
+    729,
+    498,
+    499,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    729,
+    738,
+    499,
+    508
+   ],
+   [
+    "replace",
+    738,
+    739,
+    508,
+    509,
+    [
+     "See Getting Started Guide for more details."
+    ]
+   ],
+   [
+    "equal",
+    739,
+    757,
+    509,
+    527
+   ],
+   [
+    "replace",
+    757,
+    760,
+    527,
+    528,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    760,
+    761,
+    528,
+    529
+   ],
+   [
+    "replace",
+    761,
+    764,
+    529,
+    530,
+    [
+     "Apache 2.0 - See LICENSE for details."
+    ]
+   ],
+   [
+    "equal",
+    764,
+    766,
+    530,
+    532
+   ],
+   [
+    "replace",
+    766,
+    768,
+    532,
+    534,
+    [
+     "- CEL-Go - Common Expression Language implementation in Go",
+     "- CEL Spec - Common Expression Language specification"
+    ]
+   ],
+   [
+    "equal",
+    768,
+    771,
+    534,
+    537
+   ],
+   [
+    "replace",
+    771,
+    773,
+    537,
+    539,
+    [
+     "- 📖 Check the documentation",
+     "- 💬 Open an issue"
+    ]
+   ],
+   [
+    "equal",
+    773,
+    774,
+    539,
+    540
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "6d3ef69e504b+2": {
+  "fn": "code-root/emulator-android",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "> **Language / اللغة:** The **default** README is **English** (Part I). **Full Arabic** documentation is in **Part II** — انتقل إلى العربية · Jump to Arabic."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    11,
+    4,
+    11,
+    [
+     "CI",
+     "Python",
+     "FastAPI",
+     "React",
+     "TypeScript",
+     "Docker",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    14,
+    11,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "**Suggested GitHub “About” description:** "
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    15,
+    16
+   ],
+   [
+    "delete",
+    16,
+    18,
+    16,
+    16
+   ],
+   [
+    "equal",
+    18,
+    22,
+    16,
+    20
+   ],
+   [
+    "replace",
+    22,
+    44,
+    20,
+    21,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    55,
+    21,
+    32
+   ],
+   [
+    "replace",
+    55,
+    58,
+    32,
+    33,
+    [
+     "Extended spec: `docs/REFERENCE_SPEC.md`."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    65,
+    33,
+    40
+   ],
+   [
+    "replace",
+    65,
+    102,
+    40,
+    41,
+    [
+     "…（37 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    41,
+    42
+   ],
+   [
+    "delete",
+    103,
+    105,
+    42,
+    42
+   ],
+   [
+    "equal",
+    105,
+    112,
+    42,
+    49
+   ],
+   [
+    "replace",
+    112,
+    126,
+    49,
+    50,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    127,
+    50,
+    51
+   ],
+   [
+    "delete",
+    127,
+    129,
+    51,
+    51
+   ],
+   [
+    "equal",
+    129,
+    136,
+    51,
+    58
+   ],
+   [
+    "replace",
+    136,
+    142,
+    58,
+    59,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    59,
+    60
+   ],
+   [
+    "delete",
+    143,
+    145,
+    60,
+    60
+   ],
+   [
+    "equal",
+    145,
+    148,
+    60,
+    63
+   ],
+   [
+    "replace",
+    148,
+    149,
+    63,
+    64,
+    [
+     "|Area|Description|"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    64,
+    65
+   ],
+   [
+    "replace",
+    150,
+    165,
+    65,
+    78,
+    [
+     "|**Device management**|CRUD-style lifecycle, RAM/CPU/API level, AVD name + ADB serial|",
+     "|**Per-device fingerprint**|IMEI, Android ID, build fingerprint, model/network/geo, Samsung AP/CSC, `setprop` where allowed|",
+     "|**Web UI**|Dashboard, devices, device detail (screen, fingerprint, apps, proxy, logs), **App Store**|",
+     "|**Screen mirror**|WebSocket, configurable JPEG, idle-frame deduplication (project settings)|",
+     "|**Input**|Tap, multi-segment drag, system keys, `input text` via ADB|",
+     "|**Network**|HTTP / SOCKS5 proxy configuration (per implementation)|",
+     "|**SAMFW**|Discover packages under `firmware/`, suggested presets, fingerprint alignment|",
+     "|**Security**|JWT, user/admin roles, device ownership|",
+     "|**Docker**|Compose stack with Postgres / Redis / Nginx|",
+     "|**CI**|GitHub Actions: backend, frontend, compose validation|",
+     "|**H.264 stream**|Optional low-latency screen path over WebSocket (where enabled)|",
+     "|**Fingerprint hub**|`/api/fingerprint/*` — revisions, revert, compare, validate, extended JSON|",
+     "|**Anti-emulator props**|Layered `setprop` + console + Frida script template; auto-apply after boot|"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    177,
+    78,
+    90
+   ],
+   [
+    "replace",
+    177,
+    178,
+    90,
+    91,
+    [
+     "- **Samsung extended props**: large `ro.product` / `ro.vendor` / CSC map via `backend/core/fingerprint/samsung_enhanced.py`; many keys **fail on AVD** (expected — image is AOSP, not One UI). Apply response includes **`note`** and **`detail`** explaining this."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    182,
+    91,
+    95
+   ],
+   [
+    "replace",
+    182,
+    183,
+    95,
+    96,
+    [
+     "- **Odin-style directory** names such as `G996BXXSJHZA6_G996BOXMJHZA6_XSG` under `firmware/` are parsed in `backend/core/firmware/samfw.py` (AP, CSC, sales code, locale hints)."
+    ]
+   ],
+   [
+    "equal",
+    183,
+    184,
+    96,
+    97
+   ],
+   [
+    "replace",
+    184,
+    185,
+    97,
+    98,
+    [
+     "- **Tests**: `backend/tests/test_firmware_xsg.py`."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    195,
+    98,
+    108
+   ],
+   [
+    "replace",
+    195,
+    196,
+    108,
+    109,
+    [
+     "- `backend/core/fingerprint/anti_detect.py`: **`ro.build.characteristics`** favours **`default`** for Samsung/qcom; **CPU ABI list** follows fingerprint **`cpu_abi_list_spoof`**; extra flags (`ro.boot.qemu`, virtual device, etc.); Frida template uses dynamic **CPU** placeholders."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    207,
+    109,
+    120
+   ],
+   [
+    "replace",
+    207,
+    208,
+    120,
+    121,
+    [
+     "- Template script and notes: `scripts/frida/` (optional runtime hooks — does not replace `setprop`)."
+    ]
+   ],
+   [
+    "equal",
+    208,
+    214,
+    121,
+    127
+   ],
+   [
+    "delete",
+    214,
+    216,
+    127,
+    127
+   ],
+   [
+    "equal",
+    216,
+    220,
+    127,
+    131
+   ],
+   [
+    "replace",
+    220,
+    221,
+    131,
+    132,
+    [
+     "|Layer|Can spoof|Cannot fix on Google AVD|"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    222,
+    132,
+    133
+   ],
+   [
+    "replace",
+    222,
+    234,
+    133,
+    145,
+    [
+     "|`ro.product.*` props|✅ via `setprop` (survives reboot only with root remount)|Samsung One UI behaviour, Knox APIs, SELinux policy|",
+     "|Build fingerprint|✅ string value|Trust chain — `ro.boot.verifiedbootstate` stays `orange` on most AVDs|",
+     "|IMEI / Android ID|✅ setprop + Frida hook|Baseband / modem (no real radio hardware)|",
+     "|GPS location|✅ emulator console `geo fix`|Real cell-tower / Wi-Fi positioning|",
+     "|Battery & sensors|✅ emulator console + Frida noise|Physical sensor hardware entropy|",
+     "|Network type label|✅ setprop label|Real carrier registration, actual SIM|",
+     "|MAC address|✅ setprop (Android 10+)|Hardware MAC at kernel level|",
+     "|GLES / GPU|❌ partial — `ro.hardware.egl` string only|Mesa/SwiftShader renderer; real Adreno/Mali unavailable|",
+     "|`/proc/cpuinfo`|❌ read-only inside QEMU|QEMU CPU model; not patchable without custom kernel|",
+     "|`/dev/` device nodes|❌|No real camera, barometer, NFC, fingerprint reader|",
+     "|Samsung CSC / OMC|✅ props only|System partition CSC packages absent|",
+     "|Play Integrity|❌|Requires hardware attestation TEE + valid chain|"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    235,
+    145,
+    146
+   ],
+   [
+    "replace",
+    235,
+    238,
+    146,
+    147,
+    [
+     "**Frida scripts** under `scripts/frida/` can extend runtime spoofing (Java APIs, `TelephonyManager`, `SensorManager`, `Build` class) and partially compensate for some ❌ items above — at the cost of requiring a rooted/debuggable image and a running Frida server."
+    ]
+   ],
+   [
+    "equal",
+    238,
+    256,
+    147,
+    165
+   ],
+   [
+    "replace",
+    256,
+    261,
+    165,
+    166,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    277,
+    166,
+    182
+   ],
+   [
+    "delete",
+    277,
+    279,
+    182,
+    182
+   ],
+   [
+    "equal",
+    279,
+    290,
+    182,
+    193
+   ],
+   [
+    "replace",
+    290,
+    291,
+    193,
+    194,
+    [
+     "|Requirement|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    194,
+    195
+   ],
+   [
+    "replace",
+    292,
+    296,
+    195,
+    199,
+    [
+     "|Android API level|≥ 21 (screenrecord --output-format=h264)|",
+     "|ADB|Connected and authorized|",
+     "|Server CPU|~1 core per active H.264 stream|",
+     "|Browser|Chrome / Edge (WebCodecs VideoDecoder); Firefox partial|"
+    ]
+   ],
+   [
+    "equal",
+    296,
+    305,
+    199,
+    208
+   ],
+   [
+    "replace",
+    305,
+    306,
+    208,
+    209,
+    [
+     "|Byte 0|Contents|"
+    ]
+   ],
+   [
+    "equal",
+    306,
+    307,
+    209,
+    210
+   ],
+   [
+    "replace",
+    307,
+    309,
+    210,
+    212,
+    [
+     "|`0x01` CONFIG|codec string + SPS + PPS — initialize VideoDecoder|",
+     "|`0x02` FRAME|keyframe flag (1 byte) + PTS µs (8 bytes LE) + H.264 NAL data|"
+    ]
+   ],
+   [
+    "equal",
+    309,
+    314,
+    212,
+    217
+   ],
+   [
+    "replace",
+    314,
+    315,
+    217,
+    218,
+    [
+     "The H.264 canvas is rendered at a CSS display size that differs from the encoded frame resolution (default 720×1280). The frontend hook `useDeviceH264.ts` exposes `frameWidth` / `frameHeight`; the touch layer in `DeviceScreen.tsx` maps pointer events through `clientToDeviceSurface()` using the **actual frame dimensions**, not the canvas CSS size. This ensures taps land at the correct device pixel regardless of zoom/fullscreen state."
+    ]
+   ],
+   [
+    "equal",
+    315,
+    328,
+    218,
+    231
+   ],
+   [
+    "delete",
+    328,
+    330,
+    231,
+    231
+   ],
+   [
+    "equal",
+    330,
+    334,
+    231,
+    235
+   ],
+   [
+    "replace",
+    334,
+    337,
+    235,
+    236,
+    [
+     "See `docs/REFERENCE_SPEC.md` for the full endpoint reference."
+    ]
+   ],
+   [
+    "equal",
+    337,
+    340,
+    236,
+    239
+   ],
+   [
+    "replace",
+    340,
+    341,
+    239,
+    240,
+    [
+     "|Layer|Stack|"
+    ]
+   ],
+   [
+    "equal",
+    341,
+    342,
+    240,
+    241
+   ],
+   [
+    "replace",
+    342,
+    349,
+    241,
+    246,
+    [
+     "|Backend|Python 3.11+, FastAPI, SQLAlchemy async, Pydantic, Uvicorn|",
+     "|Database|PostgreSQL (prod) / SQLite + aiosqlite (local dev via `scripts/run_dev_local.sh`)|",
+     "|Frontend|React 18, TypeScript, Vite, Tailwind, React Router, TanStack Query, Zustand|",
+     "|DevOps|Docker Compose, Nginx, GitHub Actions|",
+     "|Android|Android SDK, `emulator`, `adb`, AVD|"
+    ]
+   ],
+   [
+    "equal",
+    349,
+    379,
+    246,
+    276
+   ],
+   [
+    "delete",
+    379,
+    381,
+    276,
+    276
+   ],
+   [
+    "equal",
+    381,
+    386,
+    276,
+    281
+   ],
+   [
+    "replace",
+    386,
+    389,
+    281,
+    282,
+    [
+     "Full endpoint matrix: `docs/REFERENCE_SPEC.md`."
+    ]
+   ],
+   [
+    "equal",
+    389,
+    392,
+    282,
+    285
+   ],
+   [
+    "replace",
+    392,
+    395,
+    285,
+    286,
+    [
+     "Place SAMFW-style ZIPs under `firmware/` and follow `firmware/README.md`. Large binaries are **gitignored** by default."
+    ]
+   ],
+   [
+    "equal",
+    395,
+    400,
+    286,
+    291
+   ],
+   [
+    "replace",
+    400,
+    401,
+    291,
+    292,
+    [
+     "|Capability|Benefit|"
+    ]
+   ],
+   [
+    "equal",
+    401,
+    402,
+    292,
+    293
+   ],
+   [
+    "replace",
+    402,
+    414,
+    293,
+    305,
+    [
+     "|**Low-latency video path**|**gRPC / WebRTC** (scrcpy / EmulatorController style) for local emulators — closer to real-time than ADB screencap alone|",
+     "|**Advanced touch**|Richer touch streams (pressure, multi-touch where applicable) beyond `input swipe` only|",
+     "|**Multi-tenant**|Isolation, quotas, usage-based billing|",
+     "|**RBAC**|Fine-grained roles for devices and stores|",
+     "|**Session replay**|Record/replay for QA, audit, training|",
+     "|**Multi-node farm**|Scheduling across hosts, health-aware queues|",
+     "|**Observability**|Grafana/Prometheus — FPS, frame latency, ADB time, CPU/RAM per device|",
+     "|**Webhooks & automation**|Device events to CI/CD, Slack, Discord|",
+     "|**Pro fingerprint packs**|Curated templates per market/chipset|",
+     "|**Secrets & encryption**|Secret manager integration, field-level encryption, key rotation|",
+     "|**White-label**|Branding, theme, custom domain|",
+     "|**Priority support & SLA**|Production response-time agreements|"
+    ]
+   ],
+   [
+    "equal",
+    414,
+    416,
+    305,
+    307
+   ],
+   [
+    "delete",
+    416,
+    418,
+    307,
+    307
+   ],
+   [
+    "equal",
+    418,
+    425,
+    307,
+    314
+   ],
+   [
+    "replace",
+    425,
+    442,
+    314,
+    315,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    442,
+    443,
+    315,
+    316
+   ],
+   [
+    "delete",
+    443,
+    445,
+    316,
+    316
+   ],
+   [
+    "equal",
+    445,
+    448,
+    316,
+    319
+   ],
+   [
+    "replace",
+    448,
+    451,
+    319,
+    320,
+    [
+     "Workflow `.github/workflows/ci.yml`: backend install + `compileall` + FastAPI import; frontend `npm ci`/`npm install` + build; Docker Compose validation."
+    ]
+   ],
+   [
+    "equal",
+    451,
+    454,
+    320,
+    323
+   ],
+   [
+    "replace",
+    454,
+    455,
+    323,
+    324,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    455,
+    456,
+    324,
+    325
+   ],
+   [
+    "replace",
+    456,
+    461,
+    325,
+    328,
+    [
+     "|**Developer**|Mostafa El-Bagory|",
+     "|**Company**|Storage TE|",
+     "|**WhatsApp**|+20 100 199 5914|"
+    ]
+   ],
+   [
+    "equal",
+    461,
+    466,
+    328,
+    333
+   ],
+   [
+    "replace",
+    466,
+    467,
+    333,
+    334,
+    [
+     "|Channel|How to support|"
+    ]
+   ],
+   [
+    "equal",
+    467,
+    468,
+    334,
+    335
+   ],
+   [
+    "replace",
+    468,
+    473,
+    335,
+    340,
+    [
+     "|**PayPal**|paypal.me/sofaapi|",
+     "|**Binance Pay / UID**|**1138751298** — send from the Binance app (Pay / internal transfer when available).|",
+     "|**Binance — deposit (web)**|Sign in, pick the asset, then **BSC (BEP20)** for deposit.|",
+     "|**BSC address (copy)**|`0x94c5005229784d9b7df4e7a7a0c3b25a08fd57bc`|",
+     "|**Network**|Use **BSC (BEP-20) only**. This address is for **USDT (BEP-20)** and **BTC on BSC** (Binance-Peg / in-app “BTC” on BSC), matching typical Binance deposit screens. **Do not** send native on-chain Bitcoin, ERC-20, or NFTs to this address.|"
+    ]
+   ],
+   [
+    "equal",
+    473,
+    476,
+    340,
+    343
+   ],
+   [
+    "replace",
+    476,
+    477,
+    343,
+    344,
+    [
+     "|USDT · BSC (BEP-20)|BTC · BSC (Binance-Peg)|"
+    ]
+   ],
+   [
+    "equal",
+    477,
+    478,
+    344,
+    345
+   ],
+   [
+    "replace",
+    478,
+    479,
+    345,
+    346,
+    [
+     "|USDT BSC QR|BTC BSC QR|"
+    ]
+   ],
+   [
+    "equal",
+    479,
+    480,
+    346,
+    347
+   ],
+   [
+    "replace",
+    480,
+    483,
+    347,
+    348,
+    [
+     "Same **BSC (BEP-20)** address as in the table above: `0x94c5005229784d9b7df4e7a7a0c3b25a08fd57bc`. **Note:** one QR is for **USDT** on BSC, the other for **BTC on BSC** (Binance-Peg) — not native on-chain Bitcoin. See `assets/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    483,
+    486,
+    348,
+    351
+   ],
+   [
+    "replace",
+    486,
+    487,
+    351,
+    352,
+    [
+     "|Artifact|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    487,
+    488,
+    352,
+    353
+   ],
+   [
+    "replace",
+    488,
+    493,
+    353,
+    358,
+    [
+     "|`pyproject.toml`|Python project **emulator-android-farm**; dependencies mirror `backend/requirements.txt`.|",
+     "|`VERSION`|Current semver; overwritten from the git tag (`v1.2.3` → `1.2.3`) during the **Release** workflow.|",
+     "|`CHANGELOG.md`|Human-readable release notes.|",
+     "|**Wheel**|`pip install build && python -m build --wheel .` → `dist/*.whl` (CI job **packaging** validates this).|",
+     "|**Source tarball**|`scripts/package_release.sh` — builds the frontend and writes `dist/emulator-android-<version>.tar.gz` (excludes `node_modules`, `.venv`, large firmware ZIPs).|"
+    ]
+   ],
+   [
+    "equal",
+    493,
+    494,
+    358,
+    359
+   ],
+   [
+    "replace",
+    494,
+    495,
+    359,
+    360,
+    [
+     "**Cut a new release** (creates/updates a GitHub Release with tarball + wheel):"
+    ]
+   ],
+   [
+    "equal",
+    495,
+    504,
+    360,
+    369
+   ],
+   [
+    "replace",
+    504,
+    505,
+    369,
+    370,
+    [
+     "Workflow: `.github/workflows/release.yml` (on push to tag `v*`)."
+    ]
+   ],
+   [
+    "equal",
+    505,
+    513,
+    370,
+    378
+   ],
+   [
+    "delete",
+    513,
+    515,
+    378,
+    378
+   ],
+   [
+    "equal",
+    515,
+    516,
+    378,
+    379
+   ],
+   [
+    "replace",
+    516,
+    521,
+    379,
+    380,
+    [
+     "Licensed under the MIT License unless third-party files state otherwise."
+    ]
+   ],
+   [
+    "equal",
+    521,
+    531,
+    380,
+    390
+   ],
+   [
+    "delete",
+    531,
+    533,
+    390,
+    390
+   ],
+   [
+    "equal",
+    533,
+    539,
+    390,
+    396
+   ],
+   [
+    "replace",
+    539,
+    559,
+    396,
+    414,
+    [
+     "1. نظرة عامة وآلية العمل",
+     "2. رسم — البنية المعمارية",
+     "3. رسم — تدفق البث والتحكم",
+     "4. رسم — دورة حياة الجهاز",
+     "5. المميزات",
+     "5أ. التحديثات الأخيرة (مارس 2026)",
+     "6. المكدس التقني",
+     "7. التشغيل السريع",
+     "8. API و WebSocket",
+     "9. SAMFW والبصمة",
+     "10. V2 Pro — 1,000 USD",
+     "11. وسوم GitHub",
+     "12. الـ CI",
+     "13. الصيانة والاتصال",
+     "14. دعم المشروع",
+     "15. الحزمة والإصدارات",
+     "16. الترخيص",
+     "17. الرفع إلى GitHub"
+    ]
+   ],
+   [
+    "equal",
+    559,
+    571,
+    414,
+    426
+   ],
+   [
+    "replace",
+    571,
+    574,
+    426,
+    427,
+    [
+     "مرجع موسّع: `docs/REFERENCE_SPEC.md`."
+    ]
+   ],
+   [
+    "equal",
+    574,
+    581,
+    427,
+    434
+   ],
+   [
+    "replace",
+    581,
+    618,
+    434,
+    435,
+    [
+     "…（37 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    618,
+    619,
+    435,
+    436
+   ],
+   [
+    "delete",
+    619,
+    621,
+    436,
+    436
+   ],
+   [
+    "equal",
+    621,
+    628,
+    436,
+    443
+   ],
+   [
+    "replace",
+    628,
+    642,
+    443,
+    444,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    642,
+    643,
+    444,
+    445
+   ],
+   [
+    "delete",
+    643,
+    645,
+    445,
+    445
+   ],
+   [
+    "equal",
+    645,
+    652,
+    445,
+    452
+   ],
+   [
+    "replace",
+    652,
+    658,
+    452,
+    453,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    658,
+    659,
+    453,
+    454
+   ],
+   [
+    "delete",
+    659,
+    661,
+    454,
+    454
+   ],
+   [
+    "equal",
+    661,
+    664,
+    454,
+    457
+   ],
+   [
+    "replace",
+    664,
+    665,
+    457,
+    458,
+    [
+     "|المجال|الوصف|"
+    ]
+   ],
+   [
+    "equal",
+    665,
+    666,
+    458,
+    459
+   ],
+   [
+    "replace",
+    666,
+    681,
+    459,
+    472,
+    [
+     "|**إدارة الأجهزة**|إنشاء/قائمة/تشغيل/إيقاف، موارد، AVD وADB serial|",
+     "|**بصمة لكل جهاز**|IMEI، Android ID، build fingerprint، Samsung AP/CSC، setprop حيث يسمح|",
+     "|**واجهة ويب**|لوحة، أجهزة، تفاصيل، App Store|",
+     "|**بث شاشة**|WebSocket، JPEG، تقليل التكرار عند الخمول|",
+     "|**إدخال**|لمس، سحب متعدد المقاطع، أزرار نظام، نص|",
+     "|**شبكة**|HTTP/SOCKS5|",
+     "|**SAMFW**|اكتشاف الحزم وpresets|",
+     "|**أمان**|JWT، أدوار، امتلاك الأجهزة|",
+     "|**Docker**|Compose كامل|",
+     "|**CI**|GitHub Actions|",
+     "|**بث H.264**|مسار فيديو اختياري عبر WebSocket عند التفعيل|",
+     "|**Fingerprint hub**|`GET/PUT /api/fingerprint/...`، إصدارات، رجوع، مقارنة، JSON موسّع|",
+     "|**إخفاء محاكي**|طبقات setprop + كونسول + قالب Frida؛ تطبيق تلقائي بعد الإقلاع|"
+    ]
+   ],
+   [
+    "equal",
+    681,
+    684,
+    472,
+    475
+   ],
+   [
+    "replace",
+    684,
+    685,
+    475,
+    476,
+    [
+     "ملخص بالعربية لنفس التغييرات التقنية في Recent updates (March 2026) أعلاه."
+    ]
+   ],
+   [
+    "equal",
+    685,
+    693,
+    476,
+    484
+   ],
+   [
+    "replace",
+    693,
+    694,
+    484,
+    485,
+    [
+     "- **سامسونج موسّع**: عشرات `ro.product` / `ro.vendor` / CSC عبر `samsung_enhanced.py` — على AVD يُرفض جزء كبير **وهذا متوقع** (الصورة AOSP وليست One UI). الاستجابة تتضمن **`note`** و **`detail`** لشرح ذلك."
+    ]
+   ],
+   [
+    "equal",
+    694,
+    698,
+    485,
+    489
+   ],
+   [
+    "replace",
+    698,
+    699,
+    489,
+    490,
+    [
+     "- أسماء مثل **`G996BXXSJHZA6_G996BOXMJHZA6_XSG`** تحت `firmware/` تُحلّل في `samfw.py` (AP، CSC، كود مبيعات، لغة/بلد)."
+    ]
+   ],
+   [
+    "equal",
+    699,
+    700,
+    490,
+    491
+   ],
+   [
+    "replace",
+    700,
+    701,
+    491,
+    492,
+    [
+     "- **اختبارات**: `backend/tests/test_firmware_xsg.py`."
+    ]
+   ],
+   [
+    "equal",
+    701,
+    711,
+    492,
+    502
+   ],
+   [
+    "replace",
+    711,
+    712,
+    502,
+    503,
+    [
+     "- `anti_detect.py`: **`ro.build.characteristics`** مناسب لسامسونج؛ **ABI** من **`cpu_abi_list_spoof`**؛ أعلام إضافية؛ قالب Frida يستخدم قيم CPU من البصمة."
+    ]
+   ],
+   [
+    "equal",
+    712,
+    722,
+    503,
+    513
+   ],
+   [
+    "replace",
+    722,
+    723,
+    513,
+    514,
+    [
+     "- قوالب في `scripts/frida/` — اختياري، لا يغني عن `setprop`."
+    ]
+   ],
+   [
+    "equal",
+    723,
+    729,
+    514,
+    520
+   ],
+   [
+    "delete",
+    729,
+    731,
+    520,
+    520
+   ],
+   [
+    "equal",
+    731,
+    733,
+    520,
+    522
+   ],
+   [
+    "replace",
+    733,
+    734,
+    522,
+    523,
+    [
+     "|الطبقة|التقنيات|"
+    ]
+   ],
+   [
+    "equal",
+    734,
+    735,
+    523,
+    524
+   ],
+   [
+    "replace",
+    735,
+    742,
+    524,
+    529,
+    [
+     "|Backend|Python 3.11+، FastAPI، SQLAlchemy async، Pydantic، Uvicorn|",
+     "|DB|PostgreSQL / SQLite + aiosqlite|",
+     "|Frontend|React 18، TypeScript، Vite، Tailwind، React Router، TanStack Query، Zustand|",
+     "|DevOps|Docker Compose، Nginx، GitHub Actions|",
+     "|Android|SDK، emulator، adb، AVD|"
+    ]
+   ],
+   [
+    "equal",
+    742,
+    762,
+    529,
+    549
+   ],
+   [
+    "delete",
+    762,
+    764,
+    549,
+    549
+   ],
+   [
+    "equal",
+    764,
+    769,
+    549,
+    554
+   ],
+   [
+    "replace",
+    769,
+    772,
+    554,
+    555,
+    [
+     "التفاصيل: `docs/REFERENCE_SPEC.md`."
+    ]
+   ],
+   [
+    "equal",
+    772,
+    775,
+    555,
+    558
+   ],
+   [
+    "replace",
+    775,
+    778,
+    558,
+    559,
+    [
+     "ضع الأرشيفات تحت `firmware/` — `firmware/README.md`. الملفات الضخمة مستبعدة من Git."
+    ]
+   ],
+   [
+    "equal",
+    778,
+    783,
+    559,
+    564
+   ],
+   [
+    "replace",
+    783,
+    784,
+    564,
+    565,
+    [
+     "|الميزة|الفائدة|"
+    ]
+   ],
+   [
+    "equal",
+    784,
+    785,
+    565,
+    566
+   ],
+   [
+    "replace",
+    785,
+    797,
+    566,
+    578,
+    [
+     "|فيديو منخفض الزمن|gRPC / WebRTC|",
+     "|لمس متقدم|ضغط، متعدد اللمس|",
+     "|Multi-tenant|عزل وحصص|",
+     "|RBAC|صلاحيات دقيقة|",
+     "|Session replay|تسجيل وإعادة تشغيل|",
+     "|مزرعة متعددة العقد|جدولة وموازنة|",
+     "|مراقبة|Grafana/Prometheus|",
+     "|Webhooks|أتمتة|",
+     "|حزم بصمات احترافية|تحديثات دورية|",
+     "|تشفير وأسرار|Secret manager|",
+     "|White-label|علامة مخصصة|",
+     "|دعم وSLA|أولوية إنتاج|"
+    ]
+   ],
+   [
+    "equal",
+    797,
+    799,
+    578,
+    580
+   ],
+   [
+    "delete",
+    799,
+    801,
+    580,
+    580
+   ],
+   [
+    "equal",
+    801,
+    806,
+    580,
+    585
+   ],
+   [
+    "delete",
+    806,
+    808,
+    585,
+    585
+   ],
+   [
+    "equal",
+    808,
+    810,
+    585,
+    587
+   ],
+   [
+    "replace",
+    810,
+    813,
+    587,
+    588,
+    [
+     "نفس سير العمل `.github/workflows/ci.yml` الموضح في القسم الإنجليزي."
+    ]
+   ],
+   [
+    "equal",
+    813,
+    816,
+    588,
+    591
+   ],
+   [
+    "replace",
+    816,
+    817,
+    591,
+    592,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    817,
+    818,
+    592,
+    593
+   ],
+   [
+    "replace",
+    818,
+    823,
+    593,
+    596,
+    [
+     "|**المطوّر**|Mostafa El-Bagory|",
+     "|**الشركة**|Storage TE|",
+     "|**واتساب**|+20 100 199 5914|"
+    ]
+   ],
+   [
+    "equal",
+    823,
+    826,
+    596,
+    599
+   ],
+   [
+    "replace",
+    826,
+    827,
+    599,
+    600,
+    [
+     "نفس جدول **Support this project** في القسم الإنجليزي (PayPal، Binance، عنوان BSC، تحذيرات الشبكة). "
+    ]
+   ],
+   [
+    "equal",
+    827,
+    829,
+    600,
+    602
+   ],
+   [
+    "replace",
+    829,
+    830,
+    602,
+    603,
+    [
+     "|USDT · BSC|BTC · BSC|"
+    ]
+   ],
+   [
+    "equal",
+    830,
+    831,
+    603,
+    604
+   ],
+   [
+    "replace",
+    831,
+    832,
+    604,
+    605,
+    [
+     "|USDT BSC QR|BTC BSC QR|"
+    ]
+   ],
+   [
+    "equal",
+    832,
+    833,
+    605,
+    606
+   ],
+   [
+    "replace",
+    833,
+    836,
+    606,
+    607,
+    [
+     "نفس تحذيرات الشبكة والعنوان أعلاه. **ملاحظة:** إحدى الصورتين لإيداع **USDT** على BSC والثانية لـ **BTC على BSC** (Binance-Peg)، وليست تحويل بيتكوين على سلسلة Bitcoin الأصلية. التفاصيل: `assets/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    836,
+    843,
+    607,
+    614
+   ],
+   [
+    "replace",
+    843,
+    844,
+    614,
+    615,
+    [
+     "- **GitHub Release:** `.github/workflows/release.yml` عند دفع وسم `v*` يُرفق **الأرشيف + ملف wheel**."
+    ]
+   ],
+   [
+    "equal",
+    844,
+    854,
+    615,
+    625
+   ],
+   [
+    "delete",
+    854,
+    856,
+    625,
+    625
+   ],
+   [
+    "equal",
+    856,
+    858,
+    625,
+    627
+   ],
+   [
+    "replace",
+    858,
+    861,
+    627,
+    628,
+    [
+     "MIT License."
+    ]
+   ],
+   [
+    "equal",
+    861,
+    871,
+    628,
+    638
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "d544e48550e3+2": {
+  "fn": "konradschrein-star/krwl",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    7,
+    2,
+    7,
+    [
+     "CI",
+     "npm",
+     "Node",
+     "Dependencies",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    13,
+    7,
+    13
+   ],
+   [
+    "delete",
+    13,
+    15,
+    13,
+    13
+   ],
+   [
+    "equal",
+    15,
+    24,
+    13,
+    22
+   ],
+   [
+    "delete",
+    24,
+    26,
+    22,
+    22
+   ],
+   [
+    "equal",
+    26,
+    34,
+    22,
+    30
+   ],
+   [
+    "replace",
+    34,
+    40,
+    30,
+    31,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    56,
+    31,
+    47
+   ],
+   [
+    "replace",
+    56,
+    61,
+    47,
+    48,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    70,
+    48,
+    57
+   ],
+   [
+    "delete",
+    70,
+    72,
+    57,
+    57
+   ],
+   [
+    "equal",
+    72,
+    78,
+    57,
+    63
+   ],
+   [
+    "replace",
+    78,
+    108,
+    63,
+    64,
+    [
+     "…（30 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    64,
+    65
+   ],
+   [
+    "delete",
+    109,
+    111,
+    65,
+    65
+   ],
+   [
+    "equal",
+    111,
+    114,
+    65,
+    68
+   ],
+   [
+    "replace",
+    114,
+    125,
+    68,
+    79,
+    [
+     "|Command|What it does|",
+     "|---|---|",
+     "|`krwl run`|End-to-end pipeline: discover (or `--file` / `--profile`) → enrich → deduplicate → export|",
+     "|`krwl inspect <url>`|Crawl a single site right now and print extracted Instagram, socials, emails, phones & address|",
+     "|`krwl discover`|Query OpenStreetMap by preset or raw OSM `key=value` tag in any city, region, country, or `--bbox`|",
+     "|`krwl import <file>`|Import seed URLs or places from `.txt`, `.csv`, `.jsonl`, or `.json` into SQLite|",
+     "|`krwl enrich`|Resumable worker pool crawling pending websites in SQLite|",
+     "|`krwl export`|Export deduplicated, suppression-filtered records to CSV, JSONL, or JSON|",
+     "|`krwl stats`|Show database counts and Instagram/email/phone coverage|",
+     "|`krwl suppress`|Manage opt-out suppressions (`krwl suppress add email\\|domain\\|phone <value>`)|",
+     "|`krwl companies-house`|Optional official UK Companies House Advanced Search importer (`COMPANIES_HOUSE_API_KEY`)|"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    145,
+    79,
+    99
+   ],
+   [
+    "delete",
+    145,
+    147,
+    99,
+    99
+   ],
+   [
+    "equal",
+    147,
+    153,
+    99,
+    105
+   ],
+   [
+    "replace",
+    153,
+    174,
+    105,
+    106,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    106,
+    107
+   ],
+   [
+    "delete",
+    175,
+    177,
+    107,
+    107
+   ],
+   [
+    "equal",
+    177,
+    183,
+    107,
+    113
+   ],
+   [
+    "replace",
+    183,
+    186,
+    113,
+    114,
+    [
+     "* **Custom User-Agent / proxies / Firecrawl / Companies House:** see `.env.example`."
+    ]
+   ],
+   [
+    "equal",
+    186,
+    195,
+    114,
+    123
+   ],
+   [
+    "delete",
+    195,
+    197,
+    123,
+    123
+   ],
+   [
+    "equal",
+    197,
+    203,
+    123,
+    129
+   ],
+   [
+    "delete",
+    203,
+    205,
+    129,
+    129
+   ],
+   [
+    "equal",
+    205,
+    206,
+    129,
+    130
+   ],
+   [
+    "replace",
+    206,
+    208,
+    130,
+    131,
+    [
+     "MIT — see `LICENSE`."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "402b8d0adc6c+2": {
+  "fn": "EvanPluchart/kerno",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "Kerno"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    1,
+    2
+   ],
+   [
+    "replace",
+    7,
+    8,
+    2,
+    3,
+    [
+     " Kerno: fast, native SQL client for PostgreSQL, MySQL, MariaDB and SQLite "
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    3,
+    4
+   ],
+   [
+    "replace",
+    9,
+    13,
+    4,
+    6,
+    [
+     " A database client for macOS, Linux and Windows (preview). ",
+     " Written in Rust. Open source."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    6,
+    7
+   ],
+   [
+    "replace",
+    14,
+    17,
+    7,
+    8,
+    [
+     " Try it in your browser: the site has a live copy of the window (on a wide screen)."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    8,
+    9
+   ],
+   [
+    "replace",
+    18,
+    21,
+    9,
+    10,
+    [
+     " English · Français · Español · 한국어"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    10,
+    11
+   ],
+   [
+    "replace",
+    22,
+    26,
+    11,
+    12,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    32,
+    12,
+    18
+   ],
+   [
+    "replace",
+    32,
+    33,
+    18,
+    19,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    19,
+    20
+   ],
+   [
+    "replace",
+    34,
+    40,
+    20,
+    26,
+    [
+     "|**Starts in 0.3 s**|264 ms from launch to a usable window|",
+     "|**Stays light**|about 150 MB of memory with a connection and a query tab open|",
+     "|**Scrolls a million rows**|at the screen's full rate (8.4 ms a frame on a 120 Hz display)|",
+     "|**Shows rows at once**|the first rows appear 3 to 6 ms after the server starts sending|",
+     "|**Every query can be cancelled**|and results arrive in pages, so memory follows what you look at|",
+     "|**Nothing leaves your computer**|no telemetry, no analytics, no crash upload|"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    26,
+    27
+   ],
+   [
+    "replace",
+    41,
+    42,
+    27,
+    28,
+    [
+     "Measured on an Apple M3 Pro; the method and every number are in docs/BENCH.md."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    47,
+    28,
+    33
+   ],
+   [
+    "replace",
+    47,
+    48,
+    33,
+    34,
+    [
+     "(docs/BENCH.md). Among the clients people compare it with, DBeaver and DataGrip run on the Java VM, Beekeeper Studio is"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    53,
+    34,
+    39
+   ],
+   [
+    "replace",
+    53,
+    65,
+    39,
+    40,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    68,
+    40,
+    43
+   ],
+   [
+    "replace",
+    68,
+    69,
+    43,
+    44,
+    [
+     "latest release. `SHA256SUMS` in the release lists the"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    75,
+    44,
+    50
+   ],
+   [
+    "replace",
+    75,
+    77,
+    50,
+    52,
+    [
+     " System Settings ▸ Privacy & Security and click **Open Anyway**. From a terminal:",
+     " `xattr -dr com.apple.quarantine /Applications/Kerno.app`."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    80,
+    52,
+    55
+   ],
+   [
+    "replace",
+    80,
+    81,
+    55,
+    56,
+    [
+     "|Package|Install|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    56,
+    57
+   ],
+   [
+    "replace",
+    82,
+    85,
+    57,
+    60,
+    [
+     "|`kerno_<version>_amd64.deb`, `kerno_<version>_arm64.deb`|`sudo apt install ./kerno_<version>_amd64.deb` (Debian, Ubuntu and their derivatives)|",
+     "|`kerno-<version>-linux-x86_64.tar.gz`, `…-aarch64.tar.gz`|`tar -xzf kerno-<version>-linux-x86_64.tar.gz -C ~/.local --strip-components=1`, then run `~/.local/bin/kerno`|",
+     "|`Kerno-<version>-x86_64.AppImage`, `…-aarch64.AppImage`|`chmod +x Kerno-<version>-x86_64.AppImage`, then run it|"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    87,
+    60,
+    62
+   ],
+   [
+    "replace",
+    87,
+    88,
+    62,
+    63,
+    [
+     "libraries they need and the AppImage's options are in the guide."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    100,
+    63,
+    75
+   ],
+   [
+    "replace",
+    100,
+    101,
+    75,
+    76,
+    [
+     "roadmap."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    104,
+    76,
+    79
+   ],
+   [
+    "replace",
+    104,
+    107,
+    79,
+    82,
+    [
+     "1. **Add a connection**: press Cmd + N ( Ctrl + N on Linux), pick the",
+     " engine, fill in host, user and password, then **Test connection** and **Save and connect**. You can also",
+     " paste a URL, or start Kerno with one: `kerno postgres://ada@db.example.com:5432/shop`."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    82,
+    83
+   ],
+   [
+    "replace",
+    108,
+    112,
+    83,
+    87,
+    [
+     "3. **Query**: Cmd + T opens a query tab, Cmd + Enter runs the",
+     " statement at the cursor, Cmd + . cancels it.",
+     "4. **Find anything**: Cmd + K opens the command palette, which lists every action with",
+     " its shortcut."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    117,
+    87,
+    92
+   ],
+   [
+    "replace",
+    117,
+    121,
+    92,
+    93,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    124,
+    93,
+    96
+   ],
+   [
+    "replace",
+    124,
+    125,
+    96,
+    97,
+    [
+     " agents such as 1Password, and every key type. A built-in client covers password logins."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    97,
+    98
+   ],
+   [
+    "replace",
+    126,
+    127,
+    98,
+    99,
+    [
+     " come from a command, AWS RDS IAM, 1Password, `~/.pgpass` or `~/.my.cnf`."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    128,
+    99,
+    100
+   ],
+   [
+    "replace",
+    128,
+    129,
+    100,
+    101,
+    [
+     " refused, wrong password, TLS failure) and what to try, then shows the server's own message."
+    ]
+   ],
+   [
+    "equal",
+    129,
+    132,
+    101,
+    104
+   ],
+   [
+    "replace",
+    132,
+    136,
+    104,
+    105,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    143,
+    105,
+    112
+   ],
+   [
+    "replace",
+    143,
+    147,
+    112,
+    113,
+    [
+     " Kerno showing a PostgreSQL EXPLAIN ANALYZE plan as a tree, with the cost, rows and time of each step and the slowest step marked"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    150,
+    113,
+    116
+   ],
+   [
+    "replace",
+    150,
+    151,
+    116,
+    117,
+    [
+     " tabs or stacked in one panel."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    153,
+    117,
+    119
+   ],
+   [
+    "replace",
+    153,
+    154,
+    119,
+    120,
+    [
+     " cursors, and an optional vim mode."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    158,
+    120,
+    124
+   ],
+   [
+    "replace",
+    158,
+    162,
+    124,
+    125,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    169,
+    125,
+    132
+   ],
+   [
+    "replace",
+    169,
+    173,
+    132,
+    133,
+    [
+     " A PostgreSQL table open in Kerno with pending edits (a changed cell, a row marked for deletion and a new row) before Apply"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    181,
+    133,
+    141
+   ],
+   [
+    "replace",
+    181,
+    185,
+    141,
+    142,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    191,
+    142,
+    148
+   ],
+   [
+    "replace",
+    191,
+    195,
+    148,
+    149,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    201,
+    149,
+    155
+   ],
+   [
+    "replace",
+    201,
+    205,
+    155,
+    156,
+    [
+     " A MariaDB connection marked as production in Kerno, its query tab, editor frame and status bar tinted red"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    212,
+    156,
+    163
+   ],
+   [
+    "replace",
+    212,
+    216,
+    163,
+    164,
+    [
+     " Kerno copying a PostgreSQL table to MySQL: the target type of each column and the CREATE TABLE that will run"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    218,
+    164,
+    166
+   ],
+   [
+    "replace",
+    218,
+    219,
+    166,
+    167,
+    [
+     " with the type of each column shown and editable."
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    167,
+    168
+   ],
+   [
+    "replace",
+    220,
+    221,
+    168,
+    169,
+    [
+     " wizards that can be saved as tasks."
+    ]
+   ],
+   [
+    "equal",
+    221,
+    226,
+    169,
+    174
+   ],
+   [
+    "replace",
+    226,
+    230,
+    174,
+    175,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    240,
+    175,
+    185
+   ],
+   [
+    "replace",
+    240,
+    241,
+    185,
+    186,
+    [
+     "command line lists connections, shows a schema, runs a query and"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    242,
+    186,
+    187
+   ],
+   [
+    "replace",
+    242,
+    243,
+    187,
+    188,
+    [
+     "item, is in docs/FEATURES.md."
+    ]
+   ],
+   [
+    "equal",
+    243,
+    250,
+    188,
+    195
+   ],
+   [
+    "replace",
+    250,
+    252,
+    195,
+    197,
+    [
+     " no identifier; when a newer version is found, a second one reads that release's notes. Turn it off in",
+     " Settings ▸ Updates or with `KERNO_NO_UPDATE_CHECK=1`."
+    ]
+   ],
+   [
+    "equal",
+    252,
+    260,
+    197,
+    205
+   ],
+   [
+    "replace",
+    260,
+    261,
+    205,
+    206,
+    [
+     "guide."
+    ]
+   ],
+   [
+    "equal",
+    261,
+    266,
+    206,
+    211
+   ],
+   [
+    "replace",
+    266,
+    267,
+    211,
+    212,
+    [
+     "|Measure|Result|"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    268,
+    212,
+    213
+   ],
+   [
+    "replace",
+    268,
+    277,
+    213,
+    222,
+    [
+     "|Cold start to a usable window|264 ms|",
+     "|Memory at rest, one connection and one query tab|150 MB|",
+     "|First rows on screen after the server starts sending|3 to 6 ms|",
+     "|Scrolling 1,000,000 rows|8.4 ms a frame (120 Hz)|",
+     "|1,000,000 rows × 20 columns fetched in full|340 MB (17 bytes a cell)|",
+     "|Scrolling a 300-column table|8.3 ms a frame|",
+     "|Opening a schema of 1,200 tables|103 ms|",
+     "|Running a 200 MB `.sql` file|17.7 s, the window stays responsive, cancel in 0.1 s|",
+     "|Usable again after the server comes back|1.0 s|"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    278,
+    222,
+    223
+   ],
+   [
+    "replace",
+    278,
+    279,
+    223,
+    224,
+    [
+     "docs/BENCH.md has the method, the ranges and how to reproduce them."
+    ]
+   ],
+   [
+    "equal",
+    279,
+    282,
+    224,
+    227
+   ],
+   [
+    "replace",
+    282,
+    288,
+    227,
+    233,
+    [
+     "- Guide: SSH, password sources, the AI assistant and what it sends, vim mode, updates,",
+     " keyboard shortcuts and the keymap file.",
+     "- Features: everything that works, with its tests and screenshots.",
+     "- Benchmarks, architecture, roadmap,",
+     " decisions.",
+     "- Contributing."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    300,
+    233,
+    245
+   ],
+   [
+    "replace",
+    300,
+    301,
+    245,
+    246,
+    [
+     "the local checks and the test databases are described in the guide."
+    ]
+   ],
+   [
+    "equal",
+    301,
+    306,
+    246,
+    251
+   ],
+   [
+    "replace",
+    306,
+    308,
+    251,
+    253,
+    [
+     "said in the guide. Other engines, data compare and more are on the",
+     "roadmap."
+    ]
+   ],
+   [
+    "equal",
+    308,
+    310,
+    253,
+    255
+   ],
+   [
+    "replace",
+    310,
+    314,
+    255,
+    256,
+    [
+     "MIT OR Apache-2.0, at your option: LICENSE-MIT and LICENSE-APACHE."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "585f570da9f6+2": {
+  "fn": "kometolabs/mcp-analytics",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "By Kometo Labs."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "The analytics page in kiosk mode: active users, tool calls, success rate, p95 duration, activity, tools, clients, seven-day activation, and week-two return"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    21,
+    9,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "skill detects your SDK version, adds"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    50,
+    22,
+    50
+   ],
+   [
+    "replace",
+    50,
+    52,
+    50,
+    52,
+    [
+     " used automatically. Otherwise pass `user: (ctx) => verifiedUserId` to",
+     " `observe()`; a plain ID is enough."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    52,
+    53
+   ],
+   [
+    "replace",
+    53,
+    54,
+    53,
+    54,
+    [
+     " value, analytics is off and one stderr line names the problem. Nothing throws."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    54,
+    55
+   ],
+   [
+    "replace",
+    55,
+    57,
+    55,
+    57,
+    [
+     " configuration, the receiver, the write key, and the project without writing",
+     " data. `MCP_ANALYTICS_DEBUG=1` prints one stderr line per recorded call."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    58,
+    57,
+    58
+   ],
+   [
+    "replace",
+    58,
+    62,
+    58,
+    62,
+    [
+     "More: the SDK reference and examples for a",
+     "v2 stdio server, a",
+     "v1 stdio server, and a",
+     "v2 HTTP server with per-request servers and OAuth users."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    74,
+    62,
+    74
+   ],
+   [
+    "replace",
+    74,
+    75,
+    74,
+    75,
+    [
+     "send events. See the backend guide."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    78,
+    75,
+    78
+   ],
+   [
+    "replace",
+    78,
+    79,
+    78,
+    79,
+    [
+     "0.5 KB of disk. See resources."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    83,
+    79,
+    83
+   ],
+   [
+    "replace",
+    83,
+    86,
+    83,
+    86,
+    [
+     "admin CLI,",
+     "receiver configuration,",
+     "and existing Grafana installations."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    94,
+    86,
+    94
+   ],
+   [
+    "replace",
+    94,
+    95,
+    94,
+    95,
+    [
+     "Then open the page"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    109,
+    95,
+    109
+   ],
+   [
+    "replace",
+    109,
+    110,
+    109,
+    110,
+    [
+     " schemas, no feedback tool, no extra tool registered;"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    110,
+    111
+   ],
+   [
+    "replace",
+    111,
+    112,
+    111,
+    112,
+    [
+     " parameter shapes, or prompts;"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    112,
+    113
+   ],
+   [
+    "replace",
+    113,
+    114,
+    113,
+    114,
+    [
+     " traits never leave the server, and the identity secret stays with you;"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    115,
+    114,
+    115
+   ],
+   [
+    "replace",
+    115,
+    116,
+    115,
+    116,
+    [
+     " unknown names become `unknown`;"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    116,
+    117
+   ],
+   [
+    "replace",
+    117,
+    118,
+    117,
+    118,
+    [
+     " third-party service in the path;"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    118,
+    119
+   ],
+   [
+    "replace",
+    119,
+    120,
+    119,
+    120,
+    [
+     " can live in the Grafana you already use."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    122,
+    120,
+    122
+   ],
+   [
+    "replace",
+    122,
+    123,
+    122,
+    123,
+    [
+     "metrics and operations."
+    ]
+   ],
+   [
+    "equal",
+    123,
+    126,
+    123,
+    126
+   ],
+   [
+    "replace",
+    126,
+    132,
+    126,
+    132,
+    [
+     "- SDK reference and OTLP event profile",
+     "- Backend guide: `init`, the receiver, PostgreSQL storage, `mcp-analytics-admin`",
+     "- Troubleshooting: every `doctor`, diagnostic, and startup message",
+     "- Metrics and operations: metric definitions, retention, deletion, backups",
+     "- Grafana setup for an existing Grafana, and the optional Collector",
+     "- Development and verification: tests, deployment checks, dashboard reconciliation, performance"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    134,
+    132,
+    134
+   ],
+   [
+    "replace",
+    134,
+    136,
+    134,
+    135,
+    [
+     "Apache-2.0; see LICENSE and NOTICE. Every package ships both files. The SDK has no runtime dependencies. The receiver depends on `pg` (MIT), and the examples use `@modelcontextprotocol/server` (Apache-2.0), `@modelcontextprotocol/sdk` (MIT), and `zod` (MIT); none of them is bundled. The Compose images are pulled from their publishers, not redistributed. Grafana (AGPL-3.0) runs unmodified; the dashboard and provisioning files are original work under this repository's license."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "ca3ccedd1a98+2": {
+  "fn": "Opennet-sastra/sastrakit",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "sastrakit: the Rust library behind SASTRA student apps"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    1,
+    2
+   ],
+   [
+    "replace",
+    7,
+    13,
+    2,
+    6,
+    [
+     " CI",
+     " License: MIT OR Apache-2.0",
+     " Rust 1.91+",
+     " Latest release"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    25,
+    6,
+    18
+   ],
+   [
+    "replace",
+    25,
+    26,
+    18,
+    19,
+    [
+     " login) as an automatic fallback."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    19,
+    20
+   ],
+   [
+    "replace",
+    27,
+    28,
+    20,
+    21,
+    [
+     " `tract`. No OCR service, no network call."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    21,
+    22
+   ],
+   [
+    "replace",
+    29,
+    31,
+    22,
+    24,
+    [
+     " timetable, attendance (summary, hour-wise, monthly), internal marks, grades,",
+     " CGPA, exams, hostel, fees and receipts, and more."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    24,
+    25
+   ],
+   [
+    "replace",
+    32,
+    33,
+    25,
+    26,
+    [
+     " change and stored in the database."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    26,
+    27
+   ],
+   [
+    "replace",
+    34,
+    35,
+    27,
+    28,
+    [
+     " data shows instantly and works offline."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    28,
+    29
+   ],
+   [
+    "replace",
+    36,
+    37,
+    29,
+    30,
+    [
+     " can notify the student."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    30,
+    31
+   ],
+   [
+    "replace",
+    38,
+    40,
+    31,
+    33,
+    [
+     " renewed silently, and layout changes are reported instead of returning",
+     " empty lists."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    33,
+    34
+   ],
+   [
+    "replace",
+    41,
+    42,
+    34,
+    35,
+    [
+     " in the OS keyring or the Android Keystore."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    44,
+    35,
+    37
+   ],
+   [
+    "replace",
+    44,
+    45,
+    37,
+    38,
+    [
+     " and the Linux, Windows and macOS keyrings."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    38,
+    41
+   ],
+   [
+    "replace",
+    48,
+    54,
+    41,
+    42,
+    [
+     " Your app calls sastrakit on the device; sastrakit talks to SASTRA"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    75,
+    42,
+    63
+   ],
+   [
+    "replace",
+    75,
+    131,
+    63,
+    64,
+    [
+     "…（56 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    133,
+    64,
+    66
+   ],
+   [
+    "replace",
+    133,
+    134,
+    66,
+    67,
+    [
+     "This is `crates/sastrakit/examples/quickstart.rs`,"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    147,
+    67,
+    80
+   ],
+   [
+    "replace",
+    147,
+    148,
+    80,
+    81,
+    [
+     "|Crate|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    81,
+    82
+   ],
+   [
+    "replace",
+    149,
+    157,
+    82,
+    90,
+    [
+     "|`sastrakit`|The facade: login, prioritised sync, change events, offline reads, syllabi.|",
+     "|`swi-portal`|Read-only client and page parsers for the student and parent portals.|",
+     "|`swi-core`|Shared portal types: errors, `FetchResult`, `Session`, `CaptchaSolver`. No I/O.|",
+     "|`sastrakit-storage`|SQLite schema, migrations, typed writes and reads, change sets.|",
+     "|`sastrakit-vault`|OS-backed credential vault (keyring, Android Keystore). Feature `os-vault`.|",
+     "|`sastrakit-captcha`|On-device captcha OCR with an embedded ONNX model.|",
+     "|`sastrakit-scraper`|Scraper for the public `sastra.edu` website.|",
+     "|`sastrakit-domain`|Data types for the public-site scraper. No I/O.|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    90,
+    91
+   ],
+   [
+    "replace",
+    158,
+    159,
+    91,
+    92,
+    [
+     "See docs/architecture.md for the data flow, the page"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    164,
+    92,
+    97
+   ],
+   [
+    "replace",
+    164,
+    165,
+    97,
+    98,
+    [
+     " over HTTPS with certificate verification always on."
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    98,
+    99
+   ],
+   [
+    "replace",
+    166,
+    167,
+    99,
+    100,
+    [
+     " There is no sastrakit server, no analytics and no telemetry."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    100,
+    101
+   ],
+   [
+    "replace",
+    168,
+    169,
+    101,
+    102,
+    [
+     " stays in the OS keystore."
+    ]
+   ],
+   [
+    "equal",
+    169,
+    174,
+    102,
+    107
+   ],
+   [
+    "replace",
+    174,
+    176,
+    107,
+    109,
+    [
+     "- **opennet**: an open-source",
+     " SASTRA student app built with Dioxus."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    180,
+    109,
+    113
+   ],
+   [
+    "replace",
+    180,
+    191,
+    113,
+    114,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    193,
+    114,
+    116
+   ],
+   [
+    "replace",
+    193,
+    194,
+    116,
+    117,
+    [
+     "Please report vulnerabilities privately; see SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    196,
+    117,
+    119
+   ],
+   [
+    "delete",
+    196,
+    197,
+    119,
+    119
+   ],
+   [
+    "equal",
+    197,
+    198,
+    119,
+    120
+   ],
+   [
+    "delete",
+    198,
+    209,
+    120,
+    120
+   ],
+   [
+    "equal",
+    209,
+    210,
+    120,
+    121
+   ],
+   [
+    "replace",
+    210,
+    222,
+    121,
+    122,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    229,
+    122,
+    129
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "309e0dfa0789+2": {
+  "fn": "cocosip/migrate-plus",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "replace",
+    3,
+    4,
+    3,
+    4,
+    [
+     "golang-migrate/migrate, plus a CLI"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    25,
+    4,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     "|URL scheme|Database and supported modes|Native Go client|Support scope and verification|"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    26,
+    27
+   ],
+   [
+    "replace",
+    27,
+    33,
+    27,
+    33,
+    [
+     "|`oracle`|Oracle Database; user SQL must follow the target server's Oracle dialect|`github.com/sijms/go-ora/v2 v2.9.0`|Supported baseline is Oracle **10.2+** (go-ora's documented baseline). Initialization checks the server version and `COMPATIBLE`, selecting only capabilities that differ between releases (such as 30-byte versus 128-byte migration-table names). Verified on Oracle Database 19c Enterprise Edition 19.0.0.0.0 (2026-12-17); other releases are not individually certified.|",
+     "|`dm`|DM8 native, Oracle, MySQL and PostgreSQL compatibility modes (`COMPATIBLE_MODE` 0, 2, 4 and 7); metadata, SQL and locking are DM-native|`gitee.com/chunanyong/dm v1.8.23`|Targets DM8 across builds, not one fixed build. Verified on DM8 DB Version `0x7000d` (build `03134284368-20260318-318144-20149`) in native and Oracle modes; MySQL and PostgreSQL server modes are implemented but not server-verified here. DM7 is outside the DM8 target scope; cluster/failover-wide locking is unverified.|",
+     "|`gaussdb`|Huawei GaussDB native A and PG compatibility modes; writable UTF8 sessions without distributed coordinators|`github.com/HuaweiCloudDeveloper/gaussdb-go v1.0.0-rc1`|GaussDB **2.x+** is the client library's documented baseline, not a fixed-release pin. Initialization gates on the negotiated A/PG mode and coordinator topology. No Huawei GaussDB server has been verified in this repository yet. GaussDB(for MySQL), PostgreSQL and openGauss are separate products/drivers.|",
+     "|`opengauss`|openGauss A, B, C, D and PG compatibility modes; writable UTF8 sessions without distributed coordinators|`github.com/cocosip/go-opengauss v0.3.1`|Not tied to one openGauss release or build; behavior is selected from the negotiated mode and session settings. Verified on single-node openGauss 7.0.0 (build 2397a86f) with disposable schemas in PG, A, B, C and D modes (2026-12-17; earlier PG/A runs used TLS); other builds and topologies remain unverified; plain PostgreSQL uses the upstream driver.|",
+     "|`oceanbase`|OceanBase MySQL and Oracle compatibility tenants, auto-detected|`github.com/cocosip/go-oceanbase v0.4.2`|Not tied to one OceanBase release; tenant mode and capabilities are read from native server metadata. Verified on OceanBase 4.4.2.2 in both MySQL and Oracle tenants (2026-12-17); other builds, OBProxy paths and skipped capabilities remain unverified.|",
+     "|`kingbase`|KingbaseES Oracle, MySQL, PG and SQL Server compatibility modes; mode detected from the server's `database_mode` setting|`github.com/cocosip/go-kingbase v0.2.1`|Targets KingbaseES builds exposing these modes over its PostgreSQL-derived protocol; there is no fixed build-number gate. Verified on KingbaseES V009R001C010 (V9R1C10) in all four modes over TLS with disposable schemas (2026-12-17); other builds, multi-host/failover deployments and skipped capabilities remain unverified.|"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    47,
+    33,
+    47
+   ],
+   [
+    "replace",
+    47,
+    48,
+    47,
+    48,
+    [
+     "support claims. See migration testing."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    69,
+    48,
+    69
+   ],
+   [
+    "replace",
+    69,
+    70,
+    69,
+    70,
+    [
+     "configurable migration test program. It selects a"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    78,
+    70,
+    78
+   ],
+   [
+    "replace",
+    78,
+    91,
+    78,
+    79,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    106,
+    79,
+    94
+   ],
+   [
+    "replace",
+    106,
+    107,
+    94,
+    95,
+    [
+     "conversion between Oracle versions. See Oracle setup, script rules, and tests."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    114,
+    95,
+    102
+   ],
+   [
+    "replace",
+    114,
+    124,
+    102,
+    103,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    130,
+    103,
+    109
+   ],
+   [
+    "replace",
+    130,
+    131,
+    109,
+    110,
+    [
+     "third-party notices."
+    ]
+   ],
+   [
+    "equal",
+    131,
+    140,
+    110,
+    119
+   ],
+   [
+    "replace",
+    140,
+    144,
+    119,
+    120,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    157,
+    120,
+    133
+   ],
+   [
+    "replace",
+    157,
+    158,
+    133,
+    134,
+    [
+     "driver guide."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    171,
+    134,
+    147
+   ],
+   [
+    "replace",
+    171,
+    177,
+    147,
+    153,
+    [
+     "Design documentation: project architecture,",
+     "Oracle driver, DM driver,",
+     "GaussDB driver,",
+     "openGauss driver, and",
+     "OceanBase driver, and",
+     "KingbaseES driver."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    180,
+    153,
+    156
+   ],
+   [
+    "replace",
+    180,
+    183,
+    156,
+    157,
+    [
+     "MIT, copyright 2026 cocosip. Provenance and terms for derived CLI"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

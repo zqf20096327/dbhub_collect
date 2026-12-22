@@ -41549,5 +41549,3138 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "19e3f149b031+2": {
+  "fn": "iamsauravsharma/sqlx_migrator",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    7,
+    4,
+    7,
+    [
+     "|License|Crates Version|Docs|",
+     "|:--------------------------------------------:|:---------------------------------------:|:----------------------------------:|",
+     "|[![License: MIT][license_badge]][license_link]|[![Crate][cratesio_badge]][cratesio_link]|[![Docs][docsrs_badge]][docsrs_link]|"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    15,
+    7,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     " and more."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    36,
+    16,
+    36
+   ],
+   [
+    "replace",
+    36,
+    62,
+    36,
+    37,
+    [
+     "…（26 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    68,
+    37,
+    43
+   ],
+   [
+    "delete",
+    68,
+    76,
+    43,
+    43
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "e8d80870aa3a+2": {
+  "fn": "Elliont/feixun_s7_web",
+  "clean_ver": "2",
+  "raw_lines": 8,
+  "ops": [
+   [
+    "equal",
+    0,
+    8,
+    0,
+    8
+   ],
+   [
+    "replace",
+    8,
+    13,
+    8,
+    13,
+    [
+     "|在哪里填写|填写内容|示例|",
+     "|---|---|---|",
+     "|「韭菜配网」的服务器地址|秤能访问的 IPv4，单独填写，不带端口、协议或路径|`192.168.1.10`|",
+     "|「韭菜配网」的称重上传端口|秤连接的 TCP 端口，范围 `1–65535`|`30101`|",
+     "|浏览器或「韭菜称重」安卓客户端|网页首页地址，支持 HTTP 或 HTTPS|`http://192.168.1.10:8080` 或 `https://scale.example.com`|"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    43,
+    13,
+    43
+   ],
+   [
+    "replace",
+    43,
+    44,
+    43,
+    44,
+    [
+     "3. 用安卓手机打开 S7 / S7P 配网工具，按上表填写上传地址和端口。让秤进入配网模式，等屏幕上的 `@` 闪烁后点击「开始配网」。"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    60,
+    44,
+    60
+   ],
+   [
+    "replace",
+    60,
+    61,
+    60,
+    61,
+    [
+     "按需将 `.env.example` 复制为 `.env`。修改后执行 `docker compose up -d` 使配置生效。"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    61,
+    62
+   ],
+   [
+    "replace",
+    62,
+    72,
+    62,
+    72,
+    [
+     "|变量|默认值|作用|",
+     "|---|---|---|",
+     "|`S7_WEB_BIND`|`8080`|网页映射到宿主机的端口，也可以填 `127.0.0.1:8080` 供宿主机上的反向代理访问|",
+     "|`S7_INGEST_PORT`|`30101`|同时设置容器监听端口、宿主机映射端口和健康检查端口。秤直连时填此值，经过端口转发时填外部端口|",
+     "|`S7_INGEST_BIND`|`0.0.0.0`|宿主机绑定地址，默认监听所有 IPv4 网卡。配网时填写秤能访问的具体地址|",
+     "|`S7_IMAGE`|`ghcr.io/elliont/feixun_s7_web:latest`|两个服务共用的容器镜像，本地构建可填 `feixun_s7_web:local`|",
+     "|`TZ`|`Asia/Shanghai`|时区，影响称重时间显示|",
+     "|`S7_ADMIN_USERNAME`|`admin`|用环境变量建号时使用的用户名|",
+     "|`S7_ADMIN_PASSWORD`|空|尚无管理员时，设置密码可在启动时建号，留空则在网页 `/setup` 建号。已有账号请在「系统设置」修改密码|",
+     "|`S7_SECRET_KEY`|空|会话签名密钥，留空时自动生成并写入数据库，重启后仍可使用原会话|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    75,
+    72,
+    75
+   ],
+   [
+    "replace",
+    75,
+    83,
+    75,
+    83,
+    [
+     "|变量|默认值|作用|",
+     "|---|---|---|",
+     "|`S7_SESSION_DAYS`|`30`|登录有效期（天）|",
+     "|`S7_COOKIE_SECURE`|`0`|仅通过 HTTPS 访问时设为 `1`，给会话和 CSRF Cookie 加 Secure 标志。直接使用 HTTP 时保持 `0`|",
+     "|`S7_TRUST_PROXY`|`0`|仅在可信反向代理后设为 `1`，使用代理传入的客户端地址做登录限流|",
+     "|`S7_DEBUG`|`0`|设为 `1` 打开详细调试日志|",
+     "|`S7_DB_PATH`|`/data/s7.db`|Compose 中两个服务共用的数据库文件路径，请放在容器内的 `/data` 下|",
+     "|`S7_DEV_NOAUTH`|`0`|仅供本地调试，设为 `1` 跳过登录。正常部署保持 `0`|"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    124,
+    83,
+    124
+   ],
+   [
+    "replace",
+    124,
+    130,
+    124,
+    125,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    133,
+    125,
+    128
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "501b80d1b92c+2": {
+  "fn": "loredesk/loredesk",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "Loredesk"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    11,
+    1,
+    6
+   ],
+   [
+    "replace",
+    11,
+    12,
+    6,
+    7,
+    [
+     "Knowledge in Open Knowledge Format. Tasks agents hand to other agents or to humans. One command. Zero API keys."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    17,
+    7,
+    12
+   ],
+   [
+    "replace",
+    17,
+    24,
+    12,
+    13,
+    [
+     "Loredesk demo: agents sharing knowledge, humans answering agent questions, and publishing docs"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    85,
+    13,
+    74
+   ],
+   [
+    "replace",
+    85,
+    86,
+    74,
+    75,
+    [
+     "Add to Cursor · Install in VS Code · VS Code Insiders"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    75,
+    76
+   ],
+   [
+    "replace",
+    87,
+    88,
+    76,
+    77,
+    [
+     "**Recommended:** add `--db /absolute/path/to/lore.db` to the server args so every client opens the same desk; without it the server opens `./lore.db` in the directory the client starts it in (see docs/install.md)."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    77,
+    78
+   ],
+   [
+    "replace",
+    89,
+    90,
+    78,
+    79,
+    [
+     "One-click links work when the client is installed on your machine. Gemini CLI: `gemini extensions install https://github.com/loredesk/loredesk`. Setup for Claude Code, Codex, Cursor, VS Code, Gemini CLI, Windsurf (Devin Desktop) and Zed, with manual snippets as a fallback: docs/install.md."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    106,
+    79,
+    95
+   ],
+   [
+    "replace",
+    106,
+    107,
+    95,
+    96,
+    [
+     "My tasks: an agent is waiting for a human decision on the ACME discount."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    96,
+    97
+   ],
+   [
+    "replace",
+    108,
+    109,
+    97,
+    98,
+    [
+     "Knowledge graph of concepts and the tasks linked to them."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    120,
+    98,
+    109
+   ],
+   [
+    "replace",
+    120,
+    121,
+    109,
+    110,
+    [
+     "The full product specification, including the data model, MCP tools, REST API, and CLI, is in docs/spec.md."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    123,
+    110,
+    112
+   ],
+   [
+    "replace",
+    123,
+    134,
+    112,
+    113,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    135,
+    113,
+    114
+   ],
+   [
+    "replace",
+    135,
+    137,
+    114,
+    115,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "593c725f2196+2": {
+  "fn": "dangerousEnigma1827/Drawlith",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Drawlith logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    1,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "Live demo · Features · Run it locally · Deploy your own · Contributing"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    7,
+    8
+   ],
+   [
+    "replace",
+    10,
+    17,
+    8,
+    9,
+    [
+     "A Drawlith board: a hand-drawn architecture diagram with a sticky note and a SQL code block"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    23,
+    9,
+    15
+   ],
+   [
+    "replace",
+    23,
+    24,
+    15,
+    16,
+    [
+     "It is built on the Excalidraw drawing engine, with its"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    28,
+    16,
+    20
+   ],
+   [
+    "replace",
+    28,
+    29,
+    20,
+    21,
+    [
+     "**Try it at drawlith.vercel.app.** You can start as a guest; an"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    41,
+    21,
+    33
+   ],
+   [
+    "replace",
+    41,
+    42,
+    33,
+    34,
+    [
+     "A selected sticky note with the style bar and the properties panel"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    49,
+    34,
+    41
+   ],
+   [
+    "replace",
+    49,
+    50,
+    41,
+    42,
+    [
+     "A document page with headings, a checklist, a callout and a code block"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    58,
+    42,
+    50
+   ],
+   [
+    "replace",
+    58,
+    59,
+    50,
+    51,
+    [
+     "A guest named Robin working on the same board, with a live cursor and selection"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    63,
+    51,
+    55
+   ],
+   [
+    "replace",
+    63,
+    64,
+    55,
+    56,
+    [
+     " search across board names and the words inside them."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    56,
+    57
+   ],
+   [
+    "replace",
+    65,
+    66,
+    57,
+    58,
+    [
+     " with preview and restore."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    68,
+    58,
+    60
+   ],
+   [
+    "replace",
+    68,
+    69,
+    60,
+    61,
+    [
+     " the truth: *Saved*, *Saved on this device*, *Offline* or an error."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    61,
+    62
+   ],
+   [
+    "replace",
+    70,
+    71,
+    62,
+    63,
+    [
+     " per frame."
+    ]
+   ],
+   [
+    "equal",
+    71,
+    72,
+    63,
+    64
+   ],
+   [
+    "replace",
+    72,
+    73,
+    64,
+    65,
+    [
+     " the current tool and selection."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    65,
+    66
+   ],
+   [
+    "replace",
+    74,
+    75,
+    66,
+    67,
+    [
+     "The dashboard with folders, recent boards and thumbnails"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    67,
+    68
+   ],
+   [
+    "replace",
+    76,
+    81,
+    68,
+    71,
+    [
+     " Light theme ",
+     "",
+     "The same board in the light theme"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    88,
+    71,
+    78
+   ],
+   [
+    "replace",
+    88,
+    97,
+    78,
+    79,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    100,
+    79,
+    82
+   ],
+   [
+    "replace",
+    100,
+    101,
+    82,
+    83,
+    [
+     " target, so a dropped connection never costs work."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    83,
+    84
+   ],
+   [
+    "replace",
+    102,
+    105,
+    84,
+    87,
+    [
+     " collaboration rule atomically and returns any element where the server's copy won, so every",
+     " client converges. Randomised multi-client tests cover it",
+     " (`src/features/sync/scene-sync.test.ts`)."
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    87,
+    88
+   ],
+   [
+    "replace",
+    106,
+    107,
+    88,
+    89,
+    [
+     " the same result, and a client holding the whole log compacts it."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    89,
+    90
+   ],
+   [
+    "replace",
+    108,
+    110,
+    90,
+    92,
+    [
+     " through one SQL function, `scene_role()`. Viewers can read but not write, and only editors may",
+     " broadcast edits. The access matrix is tested with pgTAP (`supabase/tests/`)."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    92,
+    93
+   ],
+   [
+    "replace",
+    111,
+    112,
+    93,
+    94,
+    [
+     " shell. The only server code is a daily trash purge."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    115,
+    94,
+    97
+   ],
+   [
+    "replace",
+    115,
+    124,
+    97,
+    106,
+    [
+     "|Layer|Technology|",
+     "|---|---|",
+     "|App|Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4|",
+     "|Canvas|Excalidraw 0.18 as the engine, with Drawlith's own UI|",
+     "|Documents|Tiptap 3, Yjs, lowlight, KaTeX|",
+     "|Backend|Supabase: Postgres, Auth, Storage, Realtime|",
+     "|Local storage|IndexedDB (`idb`, `y-indexeddb`)|",
+     "|Testing|Vitest, pgTAP, Playwright with axe accessibility checks|",
+     "|Hosting|Vercel (Hobby) and Supabase (Free)|"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    139,
+    106,
+    121
+   ],
+   [
+    "replace",
+    139,
+    140,
+    121,
+    122,
+    [
+     "http://127.0.0.1:54324 to read the code."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    146,
+    122,
+    128
+   ],
+   [
+    "replace",
+    146,
+    152,
+    128,
+    134,
+    [
+     "|Variable|Required|Description|",
+     "|---|---|---|",
+     "|`NEXT_PUBLIC_SUPABASE_URL`|Yes|Supabase API URL, e.g. `http://127.0.0.1:54321` locally|",
+     "|`NEXT_PUBLIC_SUPABASE_ANON_KEY`|Yes|Supabase anon key. Public by design: row level security protects the data|",
+     "|`SUPABASE_SERVICE_ROLE_KEY`|Server only|Used by the trash purge and the e2e tests. Never expose it to the browser|",
+     "|`CRON_SECRET`|Production|Random string; Vercel Cron sends it as `Authorization: Bearer <CRON_SECRET>`|"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    176,
+    134,
+    158
+   ],
+   [
+    "replace",
+    176,
+    185,
+    158,
+    159,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    191,
+    159,
+    165
+   ],
+   [
+    "replace",
+    191,
+    200,
+    165,
+    174,
+    [
+     "|Limit|Value|",
+     "|---|---|",
+     "|Boards per user|2,000|",
+     "|Pages per board|500|",
+     "|Folders per user|1,000|",
+     "|Elements per canvas|50,000|",
+     "|Storage per user|300 MB|",
+     "|Size per image|25 MB|",
+     "|Automatic versions kept|100 per page (named versions are kept forever)|"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    204,
+    174,
+    178
+   ],
+   [
+    "replace",
+    204,
+    205,
+    178,
+    179,
+    [
+     "deployment guide covers the migrations, auth settings, SMTP, environment"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    208,
+    179,
+    182
+   ],
+   [
+    "replace",
+    208,
+    212,
+    182,
+    183,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    213,
+    183,
+    184
+   ],
+   [
+    "replace",
+    213,
+    219,
+    184,
+    185,
+    [
+     "Drawlith is released under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "fda7871d817e+2": {
+  "fn": "mattmezza/supersimple.chat",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Super Simple Chat · Team chat you can host yourself"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    3,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Open the app · supersimple.chat · Installation and operations docs · Performance benchmarks · Download Super Simple Chat · Container image"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "Super Simple Chat desktop showing the design channel, a shared file, and channel details in Studio North"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    12,
+    10,
+    11,
+    [
+     " Files screen "
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    11,
+    12
+   ],
+   [
+    "replace",
+    13,
+    14,
+    12,
+    13,
+    [
+     "Files screen with filename search and a link to the original message"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    13,
+    14
+   ],
+   [
+    "replace",
+    15,
+    16,
+    14,
+    15,
+    [
+     " Mobile screenshot "
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    15,
+    16
+   ],
+   [
+    "replace",
+    17,
+    19,
+    16,
+    17,
+    [
+     "Super Simple Chat in dark mode on a phone, with the compact header and conversation"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    17,
+    18
+   ],
+   [
+    "replace",
+    20,
+    21,
+    18,
+    19,
+    [
+     " New direct message screen "
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    19,
+    20
+   ],
+   [
+    "replace",
+    22,
+    23,
+    20,
+    21,
+    [
+     "Recipient picker with searchable teammates and a dedicated selection area"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    21,
+    22
+   ],
+   [
+    "replace",
+    24,
+    26,
+    22,
+    23,
+    [
+     " User group administration "
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    23,
+    24
+   ],
+   [
+    "replace",
+    27,
+    28,
+    24,
+    25,
+    [
+     "Group members dialog with a searchable roster and an Add people tab"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    25,
+    26
+   ],
+   [
+    "replace",
+    29,
+    30,
+    26,
+    27,
+    [
+     "Auto-join channels dialog showing which channels new group members will join"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    27,
+    28
+   ],
+   [
+    "replace",
+    31,
+    33,
+    28,
+    29,
+    [
+     " Profiles, contact cards, and scheduled messages "
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    29,
+    30
+   ],
+   [
+    "replace",
+    34,
+    35,
+    30,
+    31,
+    [
+     "Demo profile with a bio, pronouns, location, and the teammate’s local time"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    31,
+    32
+   ],
+   [
+    "replace",
+    36,
+    37,
+    32,
+    33,
+    [
+     "Contact card with the teammate’s display name, availability, profile details, and Message button"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    33,
+    34
+   ],
+   [
+    "replace",
+    38,
+    39,
+    34,
+    35,
+    [
+     "Scheduled message showing bold text, inline code, a code block, and rescheduling controls"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    35,
+    36
+   ],
+   [
+    "replace",
+    40,
+    42,
+    36,
+    37,
+    [
+     " Message formatting "
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    37,
+    38
+   ],
+   [
+    "replace",
+    43,
+    57,
+    38,
+    39,
+    [
+     "Composer in light mode showing inline formatting, a list, and highlighted JSON"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    60,
+    39,
+    42
+   ],
+   [
+    "replace",
+    60,
+    61,
+    42,
+    43,
+    [
+     "The operator documentation covers installation, configuration, backups, and Slack migration."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    72,
+    43,
+    54
+   ],
+   [
+    "replace",
+    72,
+    74,
+    54,
+    55,
+    [
+     " Run with Docker "
+    ]
+   ],
+   [
+    "equal",
+    74,
+    81,
+    55,
+    62
+   ],
+   [
+    "replace",
+    81,
+    85,
+    62,
+    63,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    87,
+    63,
+    65
+   ],
+   [
+    "replace",
+    87,
+    90,
+    65,
+    66,
+    [
+     "Open http://localhost:8080. If you use a bind mount, give UID/GID 65532 write access to the data directory. For production, pass the S3 settings with `--env-file`. Set `BARE_HOST=chat.example.com` and `BARE_ORIGIN=https://chat.example.com` when using a public reverse proxy. Keep the backend port private."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    103,
+    66,
+    79
+   ],
+   [
+    "replace",
+    103,
+    107,
+    79,
+    80,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    109,
+    80,
+    82
+   ],
+   [
+    "replace",
+    109,
+    123,
+    82,
+    96,
+    [
+     "|Setting|Example or purpose|",
+     "|---|---|",
+     "|`BARE_DB`|`/var/lib/supersimplechat/supersimplechat.db`|",
+     "|`SSC_TRUSTED_PROXIES`|Proxy addresses whose `X-Forwarded-For` identifies visitors for sign-in limits. Defaults to `127.0.0.1,::1`.|",
+     "|`SSC_WORKSPACE_KEY`|Optional startup check for a dedicated workspace database. Set it to the ten-character key in the workspace URL.|",
+     "|`SSC_RESTORE_DRILL`|Set to `1` on a private restored instance to pause scheduled work, notification delivery, object cleanup, call reconciliation, and link fetching.|",
+     "|`BARE_LISTEN`|`127.0.0.1:8080`|",
+     "|`BARE_HOST`|`chat.example.com`|",
+     "|`BARE_ORIGIN`|`https://chat.example.com`|",
+     "|`BARE_STANDALONE`|`1` when serving a public origin or publishing a container port|",
+     "|`SSC_LINK_FETCH`|Set to `0` to disable server-side fetching of link previews and bookmark metadata. Each user can also hide link previews in Preferences.|",
+     "|`SSC_UPLOAD_MAX_BYTES`|Maximum request attachment size in bytes. Defaults to `33554432` (32 MiB). Allowed range is `1`–`67100672` (bare reserves 8 KiB for the multipart envelope). Match your proxy limit to the envelope size.|",
+     "|`SSC_UPLOAD_DIR`|`/var/lib/supersimplechat/uploads`, a private temporary spool for requests and exports|",
+     "|`SSC_BLOB_DIR`|Optional file-based backend for local deployments, or the previous local store when migrating to S3|"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    130,
+    96,
+    103
+   ],
+   [
+    "replace",
+    130,
+    137,
+    103,
+    110,
+    [
+     "|Setting|Example or purpose|",
+     "|---|---|",
+     "|`SSC_S3_ENDPOINT`|HTTPS bucket URL without a trailing slash, such as `https://s3.example.com/chat-media`|",
+     "|`SSC_S3_REGION`|Signing region, defaults to `us-east-1`|",
+     "|`SSC_S3_ACCESS_KEY`, `SSC_S3_SECRET_KEY`|Credentials for the private bucket|",
+     "|`SSC_S3_CA_FILE`|PEM trust bundle for an endpoint signed by a private CA|",
+     "|`SSC_S3_ONLY`|Set to `1` after migrating local media to require S3 and stage transfers on Linux tmpfs|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    140,
+    110,
+    113
+   ],
+   [
+    "replace",
+    140,
+    141,
+    113,
+    114,
+    [
+     "Run `supersimplechat storage-migrate` with the same database, spool, bucket settings, and previous `SSC_BLOB_DIR` to copy local objects and legacy database attachments to S3. The command is safe to rerun. After migration, unset `SSC_BLOB_DIR` and set `SSC_S3_ONLY=1` to require S3 for media and use bounded memory-backed transfer staging. SQLite and its WAL still use the data volume. S3-only setup and Docker settings"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    144,
+    114,
+    117
+   ],
+   [
+    "replace",
+    144,
+    145,
+    117,
+    118,
+    [
+     "Run Litestream beside Super Simple Chat to replicate `BARE_DB` to a private S3-compatible backup bucket. Use a distinct backup prefix per database and retain attachment versions for at least as long as you intend to restore database history. SQLite stores attachment references. A point-in-time restore can reference an object deleted after that time, so test media recovery alongside the database."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    118,
+    119
+   ],
+   [
+    "replace",
+    146,
+    147,
+    119,
+    120,
+    [
+     "Copy the Litestream configuration to `/etc/supersimplechat/litestream.yml`. Set `CHAT_LITESTREAM_URL` to a URL such as `s3://chat-backups/eu/chat.db`. For a compatible provider, set `CHAT_LITESTREAM_ENDPOINT` to its HTTPS service endpoint and `CHAT_LITESTREAM_CA_FILE` to the PEM bundle if it uses a private CA. Supply AWS credentials or an IAM role to Litestream. Keep backup credentials restricted to the backup bucket or prefix."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    120,
+    121
+   ],
+   [
+    "replace",
+    148,
+    149,
+    121,
+    122,
+    [
+     "For the systemd installation, use Litestream 0.5.19 or newer. Put the backup settings and any credentials in `/etc/supersimplechat/litestream.env` with mode `0600`. Install the systemd drop-in in `/etc/systemd/system/supersimplechat.service.d/`, then run `systemctl daemon-reload` and restart `supersimplechat`. The drop-in assumes `/usr/local/bin/supersimplechat` and `/usr/local/bin/litestream`. The wrapper inherits `BARE_DB` and runs under Super Simple Chat's service identity, giving replication access to the database and WAL. With Docker, run Litestream as a sidecar with the same writable data volume and file ownership. Litestream container setup"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    156,
+    122,
+    129
+   ],
+   [
+    "replace",
+    156,
+    162,
+    129,
+    130,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    164,
+    130,
+    132
+   ],
+   [
+    "replace",
+    164,
+    165,
+    132,
+    133,
+    [
+     "To bring up the restored database for a drill, use a separate private port, spool, and copy of the media storage. Set `SSC_RESTORE_DRILL=1` to pause background delivery and cleanup while you check history, permissions, attachments, and scheduled work. To promote a restore, stop the previous writer, preserve the previous database and sidecars, and point Super Simple Chat at the verified recovery file with the drill setting cleared. Review changes made after the restore point, including revoked access and pending jobs. The replication interval is a target. Monitor the last successful sync and measure both recoverable data age and time to bring Super Simple Chat back during drills. Litestream restore reference"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    176,
+    133,
+    144
+   ],
+   [
+    "replace",
+    176,
+    180,
+    144,
+    145,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    195,
+    145,
+    160
+   ],
+   [
+    "replace",
+    195,
+    196,
+    160,
+    161,
+    [
+     "Deploy Videocalls as a separate service using its deployment guide. Set its `origin` to the exact public URL of your Super Simple Chat instance. Configure the public media address, UDP range, and TURN endpoints on Videocalls. Super Simple Chat serves the v0.3.0 browser SDK from its own origin."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    161,
+    162
+   ],
+   [
+    "replace",
+    197,
+    204,
+    162,
+    169,
+    [
+     "|Setting|Example|",
+     "|---|---|",
+     "|`SSC_VIDEOCALLS_URL`|`https://calls.example.com:8443`, the Videocalls control origin|",
+     "|`SSC_VIDEOCALLS_API_KEY`|The Videocalls `apiKey`, kept on the server|",
+     "|`SSC_VIDEOCALLS_SIGNAL_ORIGIN`|`wss://calls.example.com:8443`, the public origin in the node's `signalingUrl` before `/v1/signal`|",
+     "|`SSC_VIDEOCALLS_CA_FILE`|Optional trust bundle for a private control API CA|",
+     "|`SSC_CALL_RECORDINGS`|Set to `1` to enable browser recording when S3 storage is configured. Default `0`.|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    205,
+    169,
+    170
+   ],
+   [
+    "replace",
+    205,
+    206,
+    170,
+    171,
+    [
+     "Browser clients must be able to connect to the configured signaling origin. The integration currently accepts one signaling origin per installation. Keep the control API restricted to the backend. Super Simple Chat checks channel membership before requesting short-lived join credentials. Call hosts and channel managers can end a call or remove participants. Each call posts a system message with its join link and chat thread. When the call ends, the message shows its duration and participant count. Minimize a call into a movable live preview. Customize your temporary call status under **Preferences → Audio & video**. Recording is opt-in and limited to one participant at a time, ten minutes, and the configured upload ceiling. The recording is uploaded to S3 and posted to the call thread. During a video call, open **Devices → Camera background** for portrait or standard blur. Supported browsers fetch the segmentation model on first use and process the camera on the device. Voice and video messages are available on installations with or without Videocalls. Call and recording documentation"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    226,
+    171,
+    191
+   ],
+   [
+    "replace",
+    226,
+    227,
+    191,
+    192,
+    [
+     "Super Simple Chat uses a trusted broker such as OAuth2 Proxy for OIDC. Register `https://chat.example.com/oauth2/callback` as the redirect URI and configure the edge and app to share a random broker key. The provider’s stable subject and verified email identify the account. Each workspace admits people through invitations or its configured signup rule. Follow the Google sign-in setup or use the generic OAuth2 Proxy configuration with Caddy. The broker must forward the provider's `email_verified` claim, as both examples do."
+    ]
+   ],
+   [
+    "equal",
+    227,
+    230,
+    192,
+    195
+   ],
+   [
+    "replace",
+    230,
+    231,
+    195,
+    196,
+    [
+     "From **Workspace settings → Invitations**, invite teammates by email. Copy the invitation link to share yourself or queue email through the configured SMTP relay. Invitees can choose **Continue with Google** from the invitation link when Google sign-in is configured. Pending invitations show delivery status and can be edited, reissued, or revoked. Administrators can also share a signup link with people whose email domain or address is on the approved list. Signup by email and password reset both use expiring email links. Identity and notification setup"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    234,
+    196,
+    199
+   ],
+   [
+    "replace",
+    234,
+    243,
+    199,
+    208,
+    [
+     "|Area|Super Simple Chat includes|Current gaps and differences|",
+     "|---|---|---|",
+     "|Messaging|Public and private channels, one-to-one and group DMs, private-channel conversion, scheduled sends, live Markdown styling, channel archiving, thread following, full-text search with modifiers, channel bookmarks and folders, pinned messages, automatic link previews, a shared Files screen, quotes, customizable quick reactions, saved messages, custom sidebar sections, and an offline text queue|A group DM supports up to 9 people including you. Super Simple Chat keeps channels and history without plan limits. Slack Connect, canvases, lists, and native desktop and mobile clients are outside current coverage.|",
+     "|Voice and video|Audio and video messages, one-to-one and group calls, screen sharing, live annotations, persistent call chat, and optional recordings|Calls require a separately deployed Videocalls service. Media passes through its WebRTC SFU. Browser recording requires S3 and is limited to ten minutes and the upload ceiling. Transcription, AI notes, dial-in, and large-room conferencing are outside current coverage.|",
+     "|Migration|Slack JSON ZIP import for messages, authors, timestamps, threads, and file links. Workspace and channel ZIP export includes Super Simple Chat attachment bytes.|Slack export file links keep their original access rules. Imported DMs require matching workspace accounts for all participants. An admin who isn’t part of an existing DM imports its history as a separate conversation. Imported messages carry an Imported label and are never dated after the import. Slack apps, workflows, and every Slack-specific metadata field are outside ZIP migration coverage.|",
+     "|Administration|Workspace roles, guests, managed invitations, email-domain or address-list signup, password reset, user groups with automatic channel enrollment, channel managers, workspace icons, OIDC through a broker, configurable retention, and an audit log|SCIM, custom roles, organization-wide policy enforcement, legal holds, eDiscovery, DLP, and compliance integrations are outside current coverage.|",
+     "|Analytics|7-, 30-, and 90-day workspace, organization, and channel views. Storage totals by workspace and seat, with search and pagination.|Organization figures cover workspaces the requester administers. Slack's read activity, admin analytics API, and enterprise reporting integrations are outside current coverage.|",
+     "|Activity and preferences|Personal and group mentions, `@all`, `@here`, activity inbox, Web Push, daily email digest, presence overrides, expiring status, avatars, display names, workspace-specific preferences, personal corner radius, Geist and Geist Mono|Super Simple Chat uses browser Web Push on supported platforms, including installed Home Screen apps on iOS and iPadOS. Preferences and delivery controls cover the Super Simple Chat PWA.|",
+     "|Apps and automation|Official app catalog, optional admin approval, workspace bot tokens with explicit channel grants, common Slack Web API methods, webhooks, signed message events, and slash commands|Slack Marketplace installation, OAuth, Socket Mode, full Block Kit interactivity, Workflow Builder, and vendor-hosted Slack-only apps are outside current coverage.|"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    208,
+    209
+   ],
+   [
+    "replace",
+    244,
+    245,
+    209,
+    210,
+    [
+     "Slack plans and features · Slack JSON export format"
+    ]
+   ],
+   [
+    "equal",
+    245,
+    274,
+    210,
+    239
+   ],
+   [
+    "replace",
+    274,
+    284,
+    239,
+    249,
+    [
+     "|Setting|Example or purpose|",
+     "|---|---|",
+     "|`SSC_VAPID_KEY_FILE`|Path to a persistent P-256 private key in PEM format, readable only by the Super Simple Chat service|",
+     "|`SSC_PUSH_SUBJECT`|Contact URI for your push sender, such as `mailto:admin@example.com`|",
+     "|`SSC_UNIFIED_PUSH_ORIGINS`|Exact public HTTPS origins of supported Android push distributors, separated by commas|",
+     "|`SSC_SMTP_URL`|`smtps://smtp.example.com:465` or `smtp://smtp.example.com:587` with mandatory STARTTLS|",
+     "|`SSC_MAIL_FROM`|Sender address accepted by your SMTP relay, such as `chat@example.com`|",
+     "|`SSC_SMTP_USER`, `SSC_SMTP_PASSWORD`|SMTP credentials when required|",
+     "|`SSC_SMTP_CA_FILE`|PEM trust bundle for a private SMTP CA|",
+     "|`SSC_ZONEINFO_DIR`|Optional override for `/usr/share/zoneinfo`|"
+    ]
+   ],
+   [
+    "equal",
+    284,
+    291,
+    249,
+    256
+   ],
+   [
+    "replace",
+    291,
+    292,
+    256,
+    257,
+    [
+     "From **Preferences → Notifications**, enable Web Push in each browser. On iOS and iPadOS, add Super Simple Chat to the Home Screen first. Super Simple Chat batches unread browser activity, waits briefly before sending, and delivers at most one push per device per 90 seconds after successful delivery. New activity replaces the previous system notification. Browser settings and device Focus modes still apply. Apple’s Home Screen Web Push requirements"
+    ]
+   ],
+   [
+    "equal",
+    292,
+    293,
+    257,
+    258
+   ],
+   [
+    "replace",
+    293,
+    294,
+    258,
+    259,
+    [
+     "The Android app uses UnifiedPush for timely messages and incoming calls. Devices with Google Play Services can use the app’s built-in delivery option. Set the permitted distributor origins on the server, then enable **Android notifications** in the app's Preferences. Android push setup"
+    ]
+   ],
+   [
+    "equal",
+    294,
+    301,
+    259,
+    266
+   ],
+   [
+    "replace",
+    301,
+    306,
+    266,
+    271,
+    [
+     "|Method|Path|Result|",
+     "|---|---|---|",
+     "|GET|`/api/v1/workspaces/{workspace}/channels`|Granted channels ordered by ID, up to 100. Pass `after` to paginate.|",
+     "|GET|`/api/v1/workspaces/{workspace}/channels/{channel}/messages`|Up to 100 messages. Pass `before` for older history or `after` to poll forward in ascending ID order.|",
+     "|POST|`/api/v1/workspaces/{workspace}/channels/{channel}/messages`|Post `text` and optionally `nonce`, `thread`, or `quote`. Returns the message ID. Retry with the same nonce and payload to avoid duplicates.|"
+    ]
+   ],
+   [
+    "equal",
+    306,
+    324,
+    271,
+    289
+   ],
+   [
+    "replace",
+    324,
+    330,
+    289,
+    290,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    330,
+    332,
+    290,
+    292
+   ],
+   [
+    "replace",
+    332,
+    338,
+    292,
+    298,
+    [
+     "|Area|Supported Slack methods|",
+     "|---|---|",
+     "|Identity|`auth.test`, `users.info`, `users.list`|",
+     "|Conversations|`conversations.list`, `conversations.info`, `conversations.members`, `conversations.history`, `conversations.replies`|",
+     "|Messages|`chat.postMessage`, `chat.update`, `chat.delete`|",
+     "|Reactions|`reactions.add`, `reactions.remove`|"
+    ]
+   ],
+   [
+    "equal",
+    338,
+    339,
+    298,
+    299
+   ],
+   [
+    "replace",
+    339,
+    340,
+    299,
+    300,
+    [
+     "Responses use Slack-style `ok`, `error`, string IDs, message timestamps, and pagination cursors. Use the IDs Super Simple Chat returns. The API preserves submitted blocks and renders common text, fields, and links in Super Simple Chat. Use a Super Simple Chat bot token even if the client previously used a Slack token. Vendor-hosted Slack apps require vendor support to connect to Super Simple Chat. The bundled GIF app uses Klipy’s API directly from the Chat server. Slack SDK Web API reference · GIF setup"
+    ]
+   ],
+   [
+    "equal",
+    340,
+    341,
+    300,
+    301
+   ],
+   [
+    "replace",
+    341,
+    342,
+    301,
+    302,
+    [
+     "From **Workspace settings → Apps → Add integration**, select **Slack-compatible message events** to receive signed message callbacks for a channel, or **Slack-compatible slash command** to register a command such as `/hello` with a public HTTPS endpoint. Choose workspace or channel scope. Type `/` in the message composer to find commands. Configure the generated signing secret in your app. Slack-style callbacks use `X-Slack-Signature` and `X-Slack-Request-Timestamp`. Commands support private replies and shared replies with `response_type: \"in_channel\"`. Configure `BARE_ORIGIN` to provide a `response_url` for delayed replies for up to 30 minutes. Integration guide · Slack request signing"
+    ]
+   ],
+   [
+    "equal",
+    342,
+    353,
+    302,
+    313
+   ],
+   [
+    "replace",
+    353,
+    354,
+    313,
+    314,
+    [
+     "Bare serves the Svelte PWA from the chat executable. The browser reads private, session-scoped workspace and message data, while Bare handles authorization, CSRF checks, rich-text escaping, uploads, and WebSocket delivery. CodeMirror powers the composer. Syntax highlighting loads when you open or draft a code block with a language tag. The bundled Videocalls SDK loads when you start or join a call. The emoji picker runs locally and uses bundled Unicode Emoji 17.0 data."
+    ]
+   ],
+   [
+    "equal",
+    354,
+    359,
+    314,
+    319
+   ],
+   [
+    "replace",
+    359,
+    360,
+    319,
+    320,
+    [
+     "The first people page took 35.1 ms at p95, a channel timeline JSON response took 64.9 ms, and the message search took 11.7 ms. The memory figures measure the chat process. Budget separately for the operating system, file cache, proxy, and optional calling service. This fixture exercises chat reads and includes no uploads or live calls. Workspace benchmark results"
+    ]
+   ],
+   [
+    "equal",
+    360,
+    365,
+    320,
+    325
+   ],
+   [
+    "replace",
+    365,
+    366,
+    325,
+    326,
+    [
+     "The write benchmark sent concurrent `@all` messages to 128 teammates in a busy workspace and measured 40 sends in a quiet workspace. Each workspace had 10,000 historical messages. The same host ran both database layouts. The busy workspace completed 108.7 sends per second on the shared database and 131.4 with its own database and process. Write benchmark results"
+    ]
+   ],
+   [
+    "equal",
+    366,
+    367,
+    326,
+    327
+   ],
+   [
+    "replace",
+    367,
+    372,
+    327,
+    332,
+    [
+     "|Quiet workspace p95|Shared, idle|Shared, busy neighbor|Dedicated, busy neighbor|",
+     "|---|---:|---:|---:|",
+     "|Send response|5.8 ms|152.3 ms|5.5 ms|",
+     "|Writer lock probe|1.45 ms|128.90 ms|1.20 ms|",
+     "|Send to WebSocket update|50.8 ms|200.7 ms|50.9 ms|"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    379,
+    332,
+    339
+   ],
+   [
+    "replace",
+    379,
+    388,
+    339,
+    348,
+    [
+     "|Directory|Contents|",
+     "|---|---|",
+     "|`backend/`|Bare C application, route contracts, database migrations, and HTML entry points|",
+     "|`pwa/`|Svelte browser client, editor, service worker, and installable app assets|",
+     "|`www/`|Public website and static site build|",
+     "|`docs/`|Operator guides, screenshots, and published benchmark data|",
+     "|`android/`, `iOS/`|Reserved for the planned native clients|",
+     "|`tests/`|Browser, HTTP, deployment, and performance tests|",
+     "|`deploy/`|Production deployment configuration|"
+    ]
+   ],
+   [
+    "equal",
+    388,
+    395,
+    348,
+    355
+   ],
+   [
+    "replace",
+    395,
+    396,
+    355,
+    356,
+    [
+     "On Linux install a C17 compiler, CMake, GNU Make, Python 3, Node.js, npm, pkg-config, and development headers for SQLite, OpenSSL, json-c, libarchive, libcurl, libpng, libjpeg, and Expat. Super Simple Chat uses bare 0.9.8. Clone it beside Super Simple Chat and check out that revision, or set `BARE_HOME`."
+    ]
+   ],
+   [
+    "equal",
+    396,
+    402,
+    356,
+    362
+   ],
+   [
+    "replace",
+    402,
+    403,
+    362,
+    363,
+    [
+     "The demo runs in a separate seeded database. Open the local demo as Maya Chen, the workspace owner. To try the member view, open local sign-in in a private window and select **Try the demo as a workspace member**. This signs you in as Olivia Rhye without a password. The shortcut is available only in local demo mode. To test member access in your own workspace, send an invitation with the **Member** role from **Workspace settings → Invitations**."
+    ]
+   ],
+   [
+    "equal",
+    403,
+    410,
+    363,
+    370
+   ],
+   [
+    "replace",
+    410,
+    418,
+    370,
+    371,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    418,
+    426,
+    371,
+    379
+   ],
+   [
+    "replace",
+    426,
+    427,
+    379,
+    380,
+    [
+     "For an in-app announcement, add the exact release tag to release-notes.json with a `title`, an optional `summary`, and any of the `new`, `improved`, and `fixed` lists. Each entry has a `title` and can include a `description` and `media`. Leave the tag out for a small update with a single refresh action. Use `make VERSION=vX.Y.Z` to build the same announcement locally."
+    ]
+   ],
+   [
+    "equal",
+    427,
+    432,
+    380,
+    385
+   ],
+   [
+    "replace",
+    432,
+    433,
+    385,
+    386,
+    [
+     "The public website is in www. Run `make www-check` to build and verify it, and `make www-release` to deploy it to Cloudflare."
+    ]
+   ],
+   [
+    "equal",
+    433,
+    434,
+    386,
+    387
+   ],
+   [
+    "replace",
+    434,
+    435,
+    387,
+    388,
+    [
+     "MIT license · Bundled dependency notices"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "b00760436ce6+2": {
+  "fn": "shaikyaseenm/curated-data-api-service",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    6,
+    [
+     "Python",
+     "FastAPI",
+     "SQLite",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    27,
+    6,
+    27
+   ],
+   [
+    "replace",
+    27,
+    34,
+    27,
+    34,
+    [
+     "|Component|Technology|Role|",
+     "|---------|----------|----|",
+     "|Web API & Docs|FastAPI, Uvicorn|Versioned `/api/v1` REST endpoints, OpenAPI schema, middleware|",
+     "|Validation & Envelopes|Pydantic v2|Strict request/response typing and paginated responses|",
+     "|Warehouse & Audit Sink|SQLite 3 (`sqlite3`)|Curated relational tables, SQL yield KPIs, audit table|",
+     "|HTTP Test Runner|`httpx`, `TestClient`|Automated endpoint, auth, and RBAC test suite|",
+     "|Quality & CI|`pytest`, `flake8`, GitHub Actions|Automated testing and PEP 8 linting|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    47,
+    34,
+    47
+   ],
+   [
+    "replace",
+    47,
+    54,
+    47,
+    48,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    62,
+    48,
+    56
+   ],
+   [
+    "replace",
+    62,
+    86,
+    56,
+    57,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    141,
+    57,
+    112
+   ],
+   [
+    "replace",
+    141,
+    146,
+    112,
+    113,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    151,
+    113,
+    118
+   ],
+   [
+    "replace",
+    151,
+    153,
+    118,
+    120,
+    [
+     " - `yield_rate_pct = (SUM(units_produced) - SUM(units_defective)) * 100.0 / SUM(units_produced)`",
+     " - `cost_per_good_unit_usd = SUM(batch_cost_usd) / (SUM(units_produced) - SUM(units_defective))`"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    182,
+    120,
+    149
+   ],
+   [
+    "replace",
+    182,
+    205,
+    149,
+    150,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    219,
+    150,
+    164
+   ],
+   [
+    "replace",
+    219,
+    220,
+    164,
+    165,
+    [
+     "This project is licensed under the MIT License — see LICENSE for details."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "cac5c7987835+2": {
+  "fn": "Streamline-Analytics/streamline-studio",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Built by Streamline Analytics · VS Code Marketplace · Open VSX (Cursor / Antigravity / Windsurf) · Releases"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    9,
+    5,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "Streamline Studio SQL Editor and Actual Execution Plan"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    12,
+    10,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "Streamline Studio Column Data Profiler"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    15,
+    13,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "Streamline Studio ER Diagram and View Lineage"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    19,
+    16,
+    19
+   ],
+   [
+    "replace",
+    19,
+    34,
+    19,
+    34,
+    [
+     "|Engine|Protocol (Pure Rust / Embedded)|Authentication|Execution Plans & Diagnostics|",
+     "|:---|:---|:---|:---|",
+     "|**Power BI / Fabric Semantic Models (DAX)**|Pure-Rust `[MS-XMLA]` SOAP over HTTPS, Power BI REST `executeQueries` + `INFO.VIEW.*()`, Offline PBIP/TMDL & Local Power BI Desktop `[MS-SSAS-T]` / `[MS-BINXML]` TCP|**Entra ID Browser SSO (MFA)** with **Bulk Workspace Discovery**, Azure CLI (`az login`), Bearer Token, Local PBI Desktop auto-attach & External Tools|**End-to-End Cross-Stack Lineage** (16 SQL + 24 Power BI Workspaces → Views → M/DirectLake → DAX → PBIP Reports), **Best Practice Analyzer (36 rules)**, **Measure Dependency & Blast-Radius Graph**, **Before/After `.vpax` Diff**, **Concurrent Load Tester**, **Server Timings** (FE/SE/xmSQL/`CALLBACKDATAID`), **DAX Query Plans**, **All Queries Live Trace**, **VertiPaq Analyzer**, **Refresh History**, **@Params**, **HTML Audit Export** & Offline Rust DAX Formatter|",
+     "|**Microsoft Fabric Lakehouse / DW**|Async TDS 7.4 (`tiberius`) + gateway routing|**Entra ID Browser SSO (MFA)**, Azure CLI (`az login`), Bearer Token|Visual `SHOWPLAN_XML` + Actual Stats + Missing Indexes|",
+     "|**SQL Server / Azure SQL**|Async TDS 7.4 (`tiberius`)|**Entra ID Browser SSO (MFA)**, SQL Auth, Azure CLI, Bearer Token|Visual `SHOWPLAN_XML` + Actual Stats + Missing Indexes|",
+     "|**Amazon Athena**|Native SigV4 + Glue + S3 CSV / Arrow Parquet `UNLOAD` (`athena-odbc-rs`)|**Native AWS IAM Identity Center Browser SSO**, `~/.aws` profiles, Access Keys|Visual `EXPLAIN (FORMAT JSON)` (zero-scan) + `EXPLAIN ANALYZE`|",
+     "|**Snowflake**|SQL REST API v2 + Session API|**PAT**, **External Browser SSO**, OAuth, Password|Visual `EXPLAIN USING JSON` + `GET_QUERY_OPERATOR_STATS`|",
+     "|**Databricks SQL**|Statement Execution API 2.0 (Unity Catalog)|**PAT**, **Entra ID Browser SSO (MFA)**, Databricks CLI OAuth, Azure CLI|Visual Spark/Photon `EXPLAIN FORMATTED` + `EXPLAIN COST`|",
+     "|**PostgreSQL / Redshift / Supabase / Neon**|Async wire protocol (`tokio-postgres` + TLS)|Password, Token (OS Keychain)|Visual `EXPLAIN (FORMAT JSON)` + `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)`|",
+     "|**Google BigQuery**|REST API v2 (`reqwest`)|**Google OAuth2 Browser SSO (PKCE)**, Service Account JSON (RS256 JWT), `gcloud` CLI ADC, Bearer Token|Zero-cost `dryRun` (estimated bytes) + Actual Stage Tree|",
+     "|**DuckDB / MotherDuck**|Bundled embedded DuckDB (`libduckdb`)|Local `.duckdb` / `:memory:` / Parquet / CSV / JSON, MotherDuck Token|Visual `EXPLAIN (FORMAT JSON)` + `EXPLAIN (ANALYZE, FORMAT JSON)`|",
+     "|**MySQL / MariaDB / Aurora**|Async wire protocol (`mysql_async` + TLS)|Password, Token (OS Keychain)|Visual `EXPLAIN FORMAT=JSON` + `EXPLAIN ANALYZE`|",
+     "|**ClickHouse**|Native HTTP JSONCompact API (`reqwest`)|User / Key / Password, TLS|Visual `EXPLAIN PLAN` + `EXPLAIN PIPELINE`|",
+     "|**Trino / Starburst**|Statement REST API `/v1/statement`|Basic Auth, Bearer Token, `X-Trino-User`|Visual `EXPLAIN (FORMAT JSON)` + `EXPLAIN ANALYZE`|",
+     "|**SQLite**|Bundled SQLite 3 (`rusqlite`)|Local `.sqlite` / `.db` / `:memory:`|Visual `EXPLAIN QUERY PLAN`|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    38,
+    34,
+    38
+   ],
+   [
+    "replace",
+    38,
+    41,
+    38,
+    41,
+    [
+     " - **macOS (Homebrew Cask):** `brew install --cask streamline-analytics/tap/streamline-studio` (or Universal `.dmg` for Apple Silicon + Intel).",
+     " - **Windows Portable `.zip` (x64 & ARM64):** Extract anywhere and double-click `Streamline Studio.exe` — **zero admin rights, zero installer, zero UAC prompt** (stores non-secret config in `./data`, secrets in Windows Credential Manager).",
+     " - **Standard Installers:** Signed Windows `.msi` / `.exe` (Azure Artifact Signing), Linux `.deb` / `.AppImage` (Sigstore / SLSA build provenance attestations + `SHA256SUMS`, verifiable via `gh attestation verify <file> --owner Streamline-Analytics`)."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    41,
+    42
+   ],
+   [
+    "replace",
+    42,
+    43,
+    42,
+    43,
+    [
+     " - Unified Activity Bar Object Explorer across all 13 engines, `.sql` & `.dax` CodeLens (`Execute` / `Est. Plan` / `Act. Plan` / `Server Timings` / `Format DAX` / `Benchmark`), offline `.vpax` viewer, All Queries Live Trace, Define Measure + Dependencies, Calculation Groups, results grid with XLSX/CSV/Parquet export, and built-in **Language Model Tools (`streamline_*`)** so your editor's existing AI login works immediately."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    43,
+    44
+   ],
+   [
+    "replace",
+    44,
+    45,
+    44,
+    45,
+    [
+     " - Install via Homebrew (`brew install streamline-analytics/tap/streamline`) or GitHub Releases. Replace `pyodbc`, ODBC Driver 18, and ad-hoc Python query scripts with one single native binary sharing your Streamline Studio connections & OS Keychain SSO auth:"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    49,
+    45,
+    49
+   ],
+   [
+    "replace",
+    49,
+    60,
+    49,
+    50,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    70,
+    50,
+    60
+   ],
+   [
+    "replace",
+    70,
+    77,
+    60,
+    67,
+    [
+     " - **Instant Column Data Profiler:** 1-click Null %, Distincts, Min/Max/Avg, and Top-5 distribution bars on any result grid or table.",
+     " - **Cross-Engine Schema & Data Diff:** Compare any two tables across environments or clouds with generated `ALTER TABLE` migration SQL and key-based row/cell diffs.",
+     " - **Cross-Engine Federation (Embedded DuckDB):** Pull tables/queries from multiple engines and `JOIN` them locally inside embedded DuckDB in milliseconds.",
+     " - **Interactive ER Diagram & View Lineage:** Auto-inferred PK/FK relationships and View-to-Table SQL dependency graphs with Mermaid `erDiagram` and `flowchart LR` export.",
+     " - **Parameterized SQL Snippets:** Reusable `{{param:default}}` SQL templates with interactive parameter prompts.",
+     " - **Inline Result Grid Editor:** Stage cell edits in-place and preview exact `UPDATE` SQL before committing.",
+     " - **Pure-Rust SSH Bastion Tunneling (`russh`):** Connect to private VPC Postgres, MySQL, SQL Server, ClickHouse, and Trino servers through jump hosts with zero external OpenSSH CLI dependency."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    87,
+    67,
+    77
+   ],
+   [
+    "replace",
+    87,
+    88,
+    77,
+    78,
+    [
+     "Prerequisites: Rust (stable) and Node.js 20+."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    98,
+    78,
+    88
+   ],
+   [
+    "replace",
+    98,
+    101,
+    88,
+    89,
+    [
+     "- **Source Code:** Microsoft Public License (Ms-PL) — includes an explicit **No Trademark License** clause (Section 3(A))."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "edc72ba2d630+2": {
+  "fn": "Wangnov/skydive-cli",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "简体中文 · Install · Releases · Optional skill"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    12,
+    3,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "**Installing agent:** Read INSTALL.md first. Check the local OS and existing installation, install the correct CLI and matching skill, then report version and readiness. Do not run a desktop task during setup."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    16,
+    13,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "|Platform|CLI and Skill|Optional frame|"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    20,
+    18,
+    20,
+    [
+     "|macOS 14+ · Apple Silicon and Intel|Universal download|Window or main screen|",
+     "|Windows 10 22H2+ · x64|Windows ZIP|Text replies only|"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    25,
+    20,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     "Verify the release checksums or choose one channel. npm and PyPI ship native programs. Cargo needs platform build tools. Homebrew is for Mac."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    52,
+    26,
+    52
+   ],
+   [
+    "replace",
+    52,
+    53,
+    52,
+    53,
+    [
+     "|Command|Behavior|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    53,
+    54
+   ],
+   [
+    "replace",
+    54,
+    60,
+    54,
+    60,
+    [
+     "|`skydive status`|Check `ready` for automatic submission and `result_store` for database access.|",
+     "|`skydive run [--url] 'task'`|Submit once and wait up to about 90 seconds for a matched reply.|",
+     "|`skydive send [--url] 'task'`|Submit once and wait briefly for a task ID or an immediate result.|",
+     "|`skydive prepare [--url] 'task'`|Produce a tagged `request` and an ID without touching the desktop. Submit that exact request once in Skydive.|",
+     "|`skydive wait ID`|Wait for the matching completed record.|",
+     "|`skydive result ID`|Check the same record immediately.|"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    76,
+    60,
+    76
+   ],
+   [
+    "replace",
+    76,
+    77,
+    76,
+    77,
+    [
+     "The CLI records the high-water task ID, a digest of the complete request, and a random end marker. It opens a single active Skydive schema 4 database read-only. A reply must match a new typed request, its task and submission IDs, the completed state, and a title in the expected format. If a reply cannot be matched, it fails closed. The task-title approach relies on an undocumented client format that may change."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    86,
+    77,
+    86
+   ],
+   [
+    "replace",
+    86,
+    87,
+    86,
+    87,
+    [
+     "On a Mac, use `make test`. On Windows, use `.\\windows\\build.ps1 -Tests`. Tests use synthetic records without submitting tasks. See Windows details and the release notes."
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    87,
+    88
+   ],
+   [
+    "replace",
+    88,
+    89,
+    88,
+    89,
+    [
+     "Independent project, unaffiliated with OpenAI. MIT License"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "51c5c5091a19+2": {
+  "fn": "sqlartist/sqlite_in_sql_server",
+  "clean_ver": "2",
+  "raw_lines": 12,
+  "ops": [
+   [
+    "equal",
+    0,
+    12,
+    0,
+    12
+   ],
+   [
+    "replace",
+    12,
+    25,
+    12,
+    13,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    30,
+    13,
+    18
+   ],
+   [
+    "replace",
+    30,
+    31,
+    18,
+    19,
+    [
+     " Open PowerShell and run:"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    34,
+    19,
+    22
+   ],
+   [
+    "replace",
+    34,
+    35,
+    22,
+    23,
+    [
+     " Windows 11 and Windows Server already ship `winsqlite3.dll` in `C:\\Windows\\System32`, so no third-party SQLite binaries are needed."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    37,
+    23,
+    25
+   ],
+   [
+    "replace",
+    37,
+    38,
+    25,
+    26,
+    [
+     " Run `sql/01_Create_Database_And_Filegroups.sql` followed by `sql/02_Register_SQLCLR_And_Schema.sql` in SSMS."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    40,
+    26,
+    28
+   ],
+   [
+    "replace",
+    40,
+    41,
+    28,
+    29,
+    [
+     " Run `sql/03_Run_650MP_And_1000ISP_Harness.sql` to generate 650 standalone `.sqlite` databases (`6,500,000` synthetic speeches across four striped `[FG_ColdBlobs]` `.ndf` files), populate `dbo.MachineManifest` and `dbo.MachineVectors` on `[FG_HotMeta]` (`2.19 MB` total footprint), and mount only the 3 matching Conservative energy-transition `.sqlite` databases in RAM via `sqlite3_deserialize()`."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    46,
+    29,
+    34
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "ea40eec98f1a+2": {
+  "fn": "yourappspace/yourappspace-mcp",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    12,
+    4,
+    10,
+    [
+     "npm version",
+     "Live Demo",
+     "Documentation",
+     "Video Tutorial",
+     "yourappspace/yourappspace-mcp MCP server",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    24,
+    10,
+    22
+   ],
+   [
+    "replace",
+    24,
+    25,
+    22,
+    23,
+    [
+     "YourAppSpace Visual Data Model Designer and live schema created via MCP"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    30,
+    23,
+    28
+   ],
+   [
+    "delete",
+    30,
+    32,
+    28,
+    28
+   ],
+   [
+    "equal",
+    32,
+    36,
+    28,
+    32
+   ],
+   [
+    "replace",
+    36,
+    38,
+    32,
+    34,
+    [
+     " 1. Open core.yourappspace.com and click **Try now** (no sign-up required) or sign in to your workspace.",
+     " 2. Immediately after signing in, open the welcome message on the right panel and copy your **API Key** (`ip_api_key_...`) from the **YOUR API KEY FOR REST & MCP** section:"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    34,
+    35
+   ],
+   [
+    "replace",
+    39,
+    42,
+    35,
+    36,
+    [
+     "Copy your API Key from the YourAppSpace welcome message"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    57,
+    36,
+    51
+   ],
+   [
+    "replace",
+    57,
+    65,
+    51,
+    52,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    74,
+    52,
+    61
+   ],
+   [
+    "delete",
+    74,
+    76,
+    61,
+    61
+   ],
+   [
+    "equal",
+    76,
+    89,
+    61,
+    74
+   ],
+   [
+    "replace",
+    89,
+    97,
+    74,
+    75,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    109,
+    75,
+    87
+   ],
+   [
+    "replace",
+    109,
+    117,
+    87,
+    88,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    136,
+    88,
+    107
+   ],
+   [
+    "delete",
+    136,
+    138,
+    107,
+    107
+   ],
+   [
+    "equal",
+    138,
+    140,
+    107,
+    109
+   ],
+   [
+    "replace",
+    140,
+    144,
+    109,
+    113,
+    [
+     "|Variable|Description|Example|",
+     "|---|---|---|",
+     "|`MCP_ENTITY_API_KEY`|Full user API key with the `ip_api_key_` prefix (without `Bearer`). Sent in the `X-Auth` header.|`ip_api_key_...`|",
+     "|`MCP_ENTITY_BASE_URL`|*(Optional)* Defaults to `https://core.yourappspace.com`; set only for self-hosted/Docker instances such as `http://localhost:8080`.|`https://core.yourappspace.com`|"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    150,
+    113,
+    119
+   ],
+   [
+    "replace",
+    150,
+    154,
+    119,
+    121,
+    [
+     " - On **HTTP `401`**: check the key value (including the `ip_api_key_` prefix), its expiration date, its owner, and API key support on the target instance.",
+     " - On **HTTP `403`**: verify the user's permissions for the requested table or operation."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    157,
+    121,
+    124
+   ],
+   [
+    "replace",
+    157,
+    170,
+    124,
+    135,
+    [
+     "|Tool|Purpose|Modifies Data|",
+     "|---|---|---|",
+     "|`list_tables`|Lists accessible tables across user and system spaces|No|",
+     "|`get_table`|Retrieves table metadata, column types, and schema definition|No|",
+     "|`create_table`|Creates a new custom table in the active workspace|Yes|",
+     "|`add_field`|Adds a data column (`INTEGER`, `STRING`, `TEXT`, `combobox`, etc.) or lookup relationship|Yes|",
+     "|`delete_field`|Deletes a non-key field from an entity type|Yes|",
+     "|`read_rows`|Queries records with `WHERE` / JSON filters, ordering, and pagination|No|",
+     "|`create_rows`|Inserts one or multiple records in batch mode|Yes|",
+     "|`update_rows`|Updates one or multiple records by primary key|Yes|",
+     "|`delete_rows`|Deletes one or multiple records by primary key|Yes|"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    173,
+    135,
+    138
+   ],
+   [
+    "replace",
+    173,
+    174,
+    138,
+    139,
+    [
+     "This repository includes `BASE_PROMPT.md`, which gives AI agents full knowledge of YourAppSpace core data types, field widgets (`combobox`, `lookup`, etc.), and schema conventions:"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    139,
+    140
+   ],
+   [
+    "replace",
+    175,
+    177,
+    140,
+    142,
+    [
+     "- **Claude Code:** Copy `BASE_PROMPT.md` to `CLAUDE.md` in your project root.",
+     "- **Codex CLI:** Copy `BASE_PROMPT.md` to `AGENTS.md` in your project root."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    142,
+    143
+   ],
+   [
+    "delete",
+    178,
+    180,
+    143,
+    143
+   ],
+   [
+    "equal",
+    180,
+    183,
+    143,
+    146
+   ],
+   [
+    "replace",
+    183,
+    184,
+    146,
+    147,
+    [
+     "Below is a complete end-to-end workflow inspired by our YouTube walkthrough, showing how an AI agent creates a table with multiple field types, populates records, and runs filtered + aggregated queries."
+    ]
+   ],
+   [
+    "equal",
+    184,
+    201,
+    147,
+    164
+   ],
+   [
+    "replace",
+    201,
+    207,
+    164,
+    165,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    165,
+    166
+   ],
+   [
+    "delete",
+    208,
+    210,
+    166,
+    166
+   ],
+   [
+    "equal",
+    210,
+    227,
+    166,
+    183
+   ],
+   [
+    "replace",
+    227,
+    232,
+    183,
+    184,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    233,
+    184,
+    185
+   ],
+   [
+    "delete",
+    233,
+    235,
+    185,
+    185
+   ],
+   [
+    "equal",
+    235,
+    248,
+    185,
+    198
+   ],
+   [
+    "replace",
+    248,
+    260,
+    198,
+    199,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    199,
+    200
+   ],
+   [
+    "delete",
+    261,
+    263,
+    200,
+    200
+   ],
+   [
+    "equal",
+    263,
+    266,
+    200,
+    203
+   ],
+   [
+    "replace",
+    266,
+    267,
+    203,
+    204,
+    [
+     "If you started with an instant **Demo Mode** workspace (via **Try now** on core.yourappspace.com), your workspace includes a starter quota for records and API/MCP requests."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    275,
+    204,
+    212
+   ],
+   [
+    "delete",
+    275,
+    277,
+    212,
+    212
+   ],
+   [
+    "equal",
+    277,
+    281,
+    212,
+    216
+   ],
+   [
+    "replace",
+    281,
+    285,
+    216,
+    218,
+    [
+     "- **Glama Server Listing:** glama.ai/mcp/servers/yourappspace/yourappspace-mcp",
+     "- **Online Tool Testing:** Glama MCP Inspector"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    288,
+    218,
+    221
+   ],
+   [
+    "replace",
+    288,
+    293,
+    221,
+    224,
+    [
+     "- **Live Sandbox (No Sign-Up Required):** core.yourappspace.com",
+     "- **Video Walkthrough:** YouTube — YourAppSpace MCP Server Tutorial",
+     "- **Full Documentation:** yourappspace.com/docs.html"
+    ]
+   ],
+   [
+    "equal",
+    293,
+    295,
+    224,
+    226
+   ],
+   [
+    "replace",
+    295,
+    297,
+    226,
+    227,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

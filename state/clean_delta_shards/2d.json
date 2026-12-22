@@ -40461,5 +40461,2909 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "8592470953e4+2": {
+  "fn": "apokroy/MSJet",
+  "clean_ver": "2",
+  "raw_lines": 14,
+  "ops": [
+   [
+    "equal",
+    0,
+    14,
+    0,
+    14
+   ],
+   [
+    "replace",
+    14,
+    16,
+    14,
+    15,
+    [
+     " `TMSJetTable` → `TMSJetColumn` / `TMSJetIndex` / `TMSJetJoin`)."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    18,
+    15,
+    17
+   ],
+   [
+    "replace",
+    18,
+    35,
+    17,
+    18,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    37,
+    18,
+    20
+   ],
+   [
+    "replace",
+    37,
+    38,
+    20,
+    21,
+    [
+     "|Item|Requirement|"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    21,
+    22
+   ],
+   [
+    "replace",
+    39,
+    43,
+    22,
+    26,
+    [
+     "|OS|Windows 2000 or later (`esent.dll`); `JetCreateInstance` needs Windows XP or later|",
+     "|Compiler|Delphi 2009 or later (Unicode `string`, generics, `TDictionary`, anonymous-method type)|",
+     "|Platform|**Win32 and Win64** (the record layouts match `esent.h` on both)|",
+     "|Privileges|read/write access to the folder of the database file, to the log folder and to the temp folder|"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    26,
+    29
+   ],
+   [
+    "delete",
+    46,
+    48,
+    29,
+    29
+   ],
+   [
+    "equal",
+    48,
+    69,
+    29,
+    50
+   ],
+   [
+    "delete",
+    69,
+    71,
+    50,
+    50
+   ],
+   [
+    "equal",
+    71,
+    77,
+    50,
+    56
+   ],
+   [
+    "replace",
+    77,
+    149,
+    56,
+    57,
+    [
+     "…（72 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    154,
+    57,
+    62
+   ],
+   [
+    "delete",
+    154,
+    156,
+    62,
+    62
+   ],
+   [
+    "equal",
+    156,
+    163,
+    62,
+    69
+   ],
+   [
+    "replace",
+    163,
+    167,
+    69,
+    70,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    173,
+    70,
+    76
+   ],
+   [
+    "replace",
+    173,
+    174,
+    76,
+    77,
+    [
+     " `DbCreate`, `DbUpdate`, `DbDelete`, `DbRename`, `DbReload`;"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    176,
+    77,
+    79
+   ],
+   [
+    "replace",
+    176,
+    179,
+    79,
+    80,
+    [
+     " `itsDelete`, `itsDeleted`) and apply them with `Apply`."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    186,
+    80,
+    87
+   ],
+   [
+    "replace",
+    186,
+    187,
+    87,
+    88,
+    [
+     "|Member|Kind|Description|"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    88,
+    89
+   ],
+   [
+    "replace",
+    188,
+    198,
+    89,
+    99,
+    [
+     "|`Create(const Name: string)`|ctor|Creates the wrapper for a named instance; sets `CircularLog = True` and `RecoveryOptions = [TruncateLogsAfterRecovery]`.|",
+     "|`Create(const Handle: JET_INSTANCE)`|ctor|Wraps an already existing instance; the wrapper does **not** terminate it.|",
+     "|`Open`|method|`JetCreateInstance` + `JetSetSystemParameter(JET_paramMaxVerPages, MaxVerPages)` + optional `jet_paramCircularLog` + `JetInit2` with `RecoveryOptions`.|",
+     "|`Close`|method|`JetTerm` — only if the wrapper created the instance. Idempotent.|",
+     "|`CreateSession`|method|Returns a new `TMSJetSession` bound to this instance. The caller must free it.|",
+     "|`Name: string`|property|Instance name (read-only).|",
+     "|`Handle: JET_INSTANCE`|property|Underlying instance handle (read-only).|",
+     "|`MaxVerPages: Cardinal`|property|`JET_paramMaxVerPages`, default `16384`. Applies at `Open`.|",
+     "|`CircularLog: Boolean`|property|`jet_paramCircularLog`, default `True`. Applies at `Open`.|",
+     "|`RecoveryOptions: TMSJetRecoveryOptions`|property|Recovery flags passed to `JetInit2`.|"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    207,
+    99,
+    108
+   ],
+   [
+    "replace",
+    207,
+    208,
+    108,
+    109,
+    [
+     "|Member|Kind|Description|"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    209,
+    109,
+    110
+   ],
+   [
+    "replace",
+    209,
+    217,
+    110,
+    118,
+    [
+     "|`Create(Instance: TMSJetInstance)`|ctor|`JetBeginSession` on the instance.|",
+     "|`Create(Handle: JET_SESID)`|ctor|Wraps an existing session; `Instance` stays `nil` and the session is **not** ended on destroy.|",
+     "|`Destroy`|dtor|`JetEndSession`.|",
+     "|`BeginTransaction`|method|`JetBeginTransaction`.|",
+     "|`Commit`|method|`JetCommitTransaction`.|",
+     "|`Rollback`|method|`JetRollback`.|",
+     "|`Instance`|property|Owning instance (`nil` for an external handle).|",
+     "|`Handle`|property|`JET_SESID`.|"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    225,
+    118,
+    126
+   ],
+   [
+    "replace",
+    225,
+    230,
+    126,
+    127,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    234,
+    127,
+    131
+   ],
+   [
+    "replace",
+    234,
+    235,
+    131,
+    132,
+    [
+     "|Member|Kind|Description|"
+    ]
+   ],
+   [
+    "equal",
+    235,
+    236,
+    132,
+    133
+   ],
+   [
+    "replace",
+    236,
+    246,
+    133,
+    143,
+    [
+     "|`Create(Session: TMSJetSession)`|ctor|Creates the wrapper. The database is not opened yet.|",
+     "|`FileName: string`|property|Path of the `.edb` file. Assigning a new value closes the current database.|",
+     "|`CreateDatabase`|method|`JetCreateDatabase` — creates and opens a new file.|",
+     "|`Open`|method|`JetAttachDatabase` + `JetOpenDatabase`.|",
+     "|`Close`|method|`JetCloseDatabase` + `JetDetachDatabase`. `JET_errDatabaseInUse` on detach is ignored (another object still uses the file).|",
+     "|`Select(TableName, IndexName, Keys)`|method|Creates, opens and positions a `TMSJetTable`; returns `nil` when no record matches. See §6.|",
+     "|`ReadTableList(Items)`|method|Fills a `TMSJetObjectInfoList` from the system catalog (`MSysObjects`, InfoLevel `JET_ObjInfoListNoStats`).|",
+     "|`Defragment(Passes, Seconds, Options)`|method|Offline/online defragmentation; `Options` default `[BatchStart]`; `0` for `Passes`/`Seconds` means \"engine default\".|",
+     "|`Session`|property|Owning session.|",
+     "|`Handle: JET_DBID`|property|Database id; assigning closes the current database and adopts the new id without owning it.|"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    256,
+    143,
+    153
+   ],
+   [
+    "replace",
+    256,
+    266,
+    153,
+    154,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    270,
+    154,
+    158
+   ],
+   [
+    "replace",
+    270,
+    271,
+    158,
+    159,
+    [
+     "|Member|Kind|Description|"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    159,
+    160
+   ],
+   [
+    "replace",
+    272,
+    295,
+    160,
+    183,
+    [
+     "|`Create(Database, const Name: string)`|ctor|Not attached to the database yet; the table is created by `DbCreate` or opened by `Open`.|",
+     "|`Create(Database, Handle: JET_TABLEID)`|ctor|Wraps a cursor returned by the engine (system tables).|",
+     "|`Open` / `Close`|methods|`JetOpenTable` with `JET_bitTableUpdatable` / `JetCloseTable`. `Open` also loads columns and indexes, sets the current index and moves to the first record.|",
+     "|`First`, `Last`, `Next`, `Previous`|functions|Cursor movement; return `False` at the end of the table (`JET_errNoCurrentRecord`).|",
+     "|`First(Filter)`, `Last(Filter)`, `Next(Filter)`, `Previous(Filter)`|functions|Same, but skip records until `Filter(Self)` returns `True` (or the cursor runs out).|",
+     "|`Seek(Keys, Option, SetRange, Filter)`|function|Builds a key and seeks. See §6.|",
+     "|`ClearRange`|method|`JET_bitRangeRemove` — removes the range set by `Seek(..., SetRange = True)`.|",
+     "|`Insert`, `Edit`, `Cancel`, `Post`|methods|`JetPrepareUpdate` / `JetUpdate`; `Post` repositions to the inserted record.|",
+     "|`Delete`|method|`JetDelete` for the current record.|",
+     "|`AddColumn(Name, DataType, Size, Options)`|function|Performs `JetAddColumn` immediately and returns the column.|",
+     "|`RetrieveKey`|function|Saves the current (normalised) index key into the table.|",
+     "|`GoToKey`|function|Seeks by the key saved with `RetrieveKey`.|",
+     "|`CreateBookmark` / `GotoBookmark`|functions|See §6.5.|",
+     "|`Join(TableName, Key, ParentKey)`|function|Creates a synchronised child cursor. See §6.6.|",
+     "|`Columns`, `Indexes`|properties|`TMSJetColumnList`, `TMSJetIndexList`.|",
+     "|`Pages`|property|Initial pages for `JET_TABLECREATE`, default `2`.|",
+     "|`Density`|property|Table density, default `80`.|",
+     "|`IndexName`|property|Current index; assigning it calls `JetSetCurrentIndex` and repositions to `First`.|",
+     "|`Active`|property|`Handle <> 0`.|",
+     "|`Cols[const Name: string]`|default property|Column by name (`Table['Name']` works too).|",
+     "|`Link[const ParentKey: string]`|property|Join registered for the given parent column.|",
+     "|`Joins`, `JoinCount`|properties|All joins of the table.|",
+     "|`Database`|property|Owning database.|"
+    ]
+   ],
+   [
+    "equal",
+    295,
+    307,
+    183,
+    195
+   ],
+   [
+    "replace",
+    307,
+    308,
+    195,
+    196,
+    [
+     "|Member|Kind|Description|"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    309,
+    196,
+    197
+   ],
+   [
+    "replace",
+    309,
+    327,
+    197,
+    215,
+    [
+     "|`Name`|property|Column name (inherited, read-only published).|",
+     "|`DataType`|property|`TMSJetColumnType`, default `jetLong`.|",
+     "|`Size`|property|`cbMax` in bytes; `0` lets the engine choose. For text it is the maximum length in **bytes** (a `jetText` column can hold at most 255 bytes, a `jetLongText` much more).|",
+     "|`Options`|property|`TMSJetColumnOptions` (grbit).|",
+     "|`DisplayName`|property|Free-form display name; stored only in the object, not in the database.|",
+     "|`Handle`|property|`JET_COLUMNID`.|",
+     "|`AsBoolean`|property|`Boolean`.|",
+     "|`AsInteger`|property|`Integer`.|",
+     "|`AsInt64`|property|`Int64` (needed for `jetLongLong`/`jetCurrency`).|",
+     "|`AsSingle`, `AsFloat`|properties|`Single`, `Double`.|",
+     "|`AsCurrency`|property|`Currency`.|",
+     "|`AsDateTime`|property|`TDateTime` (a `jetDateTime` column stores an OLE date).|",
+     "|`AsString`|property|`string`.|",
+     "|`AsRaw`|property|`RawByteString`; raw bytes for binary columns, UTF-16LE bytes for text columns.|",
+     "|`IsNull`|property|`True` when the column is NULL.|",
+     "|`Value`|property|`Variant`; `Null` when the column is NULL.|",
+     "|`Retrieve(var Value)`|method|Low-level read; returns the number of bytes read.|",
+     "|`Update(P, Size)`|method|Low-level write of raw bytes.|"
+    ]
+   ],
+   [
+    "equal",
+    327,
+    350,
+    215,
+    238
+   ],
+   [
+    "replace",
+    350,
+    351,
+    238,
+    239,
+    [
+     "|Member|Kind|Description|"
+    ]
+   ],
+   [
+    "equal",
+    351,
+    352,
+    239,
+    240
+   ],
+   [
+    "replace",
+    352,
+    358,
+    240,
+    246,
+    [
+     "|`Fields`|property|Key template, e.g. `'+Id,-Name'`.|",
+     "|`Options`|property|`TMSJetIndexOptions`.|",
+     "|`Density`|property|Index density, default `80`.|",
+     "|`Key`|property|Raw key template (`#0`-separated, read-only).|",
+     "|`ColumnCount`, `Columns[Index]`|properties|Referenced columns.|",
+     "|`Handle`|property|Indexes have no real handle; a fake value `1` is stored after a reload.|"
+    ]
+   ],
+   [
+    "equal",
+    358,
+    388,
+    246,
+    276
+   ],
+   [
+    "replace",
+    388,
+    397,
+    276,
+    277,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    397,
+    401,
+    277,
+    281
+   ],
+   [
+    "replace",
+    401,
+    402,
+    281,
+    282,
+    [
+     " to release it."
+    ]
+   ],
+   [
+    "equal",
+    402,
+    408,
+    282,
+    288
+   ],
+   [
+    "replace",
+    408,
+    410,
+    288,
+    290,
+    [
+     " `Count`, `Items[]` (default), `Add`, `ByName`, `Find`, `FindOrAdd`, `Exists`, `IndexOf`,",
+     " `Insert`, `Remove`, `Delete`, `Clear`."
+    ]
+   ],
+   [
+    "equal",
+    410,
+    411,
+    290,
+    291
+   ],
+   [
+    "replace",
+    411,
+    412,
+    291,
+    292,
+    [
+     " `Name`, `Container`, `Options`, `Flags`."
+    ]
+   ],
+   [
+    "equal",
+    412,
+    413,
+    292,
+    293
+   ],
+   [
+    "replace",
+    413,
+    414,
+    293,
+    294,
+    [
+     " usable if created manually)."
+    ]
+   ],
+   [
+    "equal",
+    414,
+    415,
+    294,
+    295
+   ],
+   [
+    "replace",
+    415,
+    418,
+    295,
+    296,
+    [
+     " objects according to `ItemState`."
+    ]
+   ],
+   [
+    "equal",
+    418,
+    451,
+    296,
+    329
+   ],
+   [
+    "replace",
+    451,
+    453,
+    329,
+    331,
+    [
+     " `Options`; if there is none, `Seek` fails (access violation) — always set `IndexName`",
+     " or define a primary index."
+    ]
+   ],
+   [
+    "equal",
+    453,
+    454,
+    331,
+    332
+   ],
+   [
+    "replace",
+    454,
+    456,
+    332,
+    334,
+    [
+     " `Null`. For `jetSeekEQ` this means \"all remaining columns are NULL\", so pass all key",
+     " values when doing exact lookups."
+    ]
+   ],
+   [
+    "equal",
+    456,
+    457,
+    334,
+    335
+   ],
+   [
+    "replace",
+    457,
+    458,
+    335,
+    336,
+    [
+     " later `Next`/`Previous` calls stay inside the prefix until `ClearRange`."
+    ]
+   ],
+   [
+    "equal",
+    458,
+    466,
+    336,
+    344
+   ],
+   [
+    "replace",
+    466,
+    473,
+    344,
+    345,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    473,
+    506,
+    345,
+    378
+   ],
+   [
+    "replace",
+    506,
+    511,
+    378,
+    379,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    511,
+    515,
+    379,
+    383
+   ],
+   [
+    "delete",
+    515,
+    517,
+    383,
+    383
+   ],
+   [
+    "equal",
+    517,
+    527,
+    383,
+    393
+   ],
+   [
+    "replace",
+    527,
+    537,
+    393,
+    394,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    537,
+    555,
+    394,
+    412
+   ],
+   [
+    "replace",
+    555,
+    558,
+    412,
+    413,
+    [
+     " raises an `EMSJetError` instead of silently ignoring the change."
+    ]
+   ],
+   [
+    "equal",
+    558,
+    561,
+    413,
+    416
+   ],
+   [
+    "replace",
+    561,
+    562,
+    416,
+    417,
+    [
+     "|`TMSJetColumnType`|ESE coltyp|Size|Delphi access|"
+    ]
+   ],
+   [
+    "equal",
+    562,
+    563,
+    417,
+    418
+   ],
+   [
+    "replace",
+    563,
+    580,
+    418,
+    435,
+    [
+     "|`jetBit`|1|1|`AsBoolean`, `AsInteger`|",
+     "|`jetUByte`|2|1|`AsInteger`|",
+     "|`jetShort`|3|2|`AsInteger`|",
+     "|`jetLong`|4|4|`AsInteger`|",
+     "|`jetCurrency`|5|8|`AsCurrency` (stored as an `Int64` scaled by 10 000)|",
+     "|`jetSingle`|6|4|`AsSingle`, `AsFloat`|",
+     "|`jetDouble`|7|8|`AsFloat`|",
+     "|`jetDateTime`|8|8|`AsDateTime`|",
+     "|`jetBinary`|9|≤255|`AsRaw`|",
+     "|`jetText`|10|≤255 bytes|`AsString` (UTF-16), `AsRaw`|",
+     "|`jetLongBinary`|11|large|`AsRaw`|",
+     "|`jetLongText`|12|large|`AsString` (UTF-16), `AsRaw`|",
+     "|`jetSLV`|13|—|obsolete, unused|",
+     "|`jetULong`|14|4|`AsInteger`|",
+     "|`jetLongLong`|15|8|`AsInt64`|",
+     "|`jetGUID`|16|16|`AsRaw` only|",
+     "|`jetUShort`|17|2|`AsInteger`|"
+    ]
+   ],
+   [
+    "equal",
+    580,
+    584,
+    435,
+    439
+   ],
+   [
+    "replace",
+    584,
+    585,
+    439,
+    440,
+    [
+     " `EMSJetColumnTypeError`."
+    ]
+   ],
+   [
+    "equal",
+    585,
+    587,
+    440,
+    442
+   ],
+   [
+    "replace",
+    587,
+    588,
+    442,
+    443,
+    [
+     " integer types."
+    ]
+   ],
+   [
+    "equal",
+    588,
+    592,
+    443,
+    447
+   ],
+   [
+    "replace",
+    592,
+    593,
+    447,
+    448,
+    [
+     " `string` depending on the column type."
+    ]
+   ],
+   [
+    "equal",
+    593,
+    594,
+    448,
+    449
+   ],
+   [
+    "replace",
+    594,
+    597,
+    449,
+    450,
+    [
+     " (the same bytes `SetAsRaw` expects)."
+    ]
+   ],
+   [
+    "equal",
+    597,
+    605,
+    450,
+    458
+   ],
+   [
+    "replace",
+    605,
+    606,
+    458,
+    459,
+    [
+     "|Option|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    606,
+    607,
+    459,
+    460
+   ],
+   [
+    "replace",
+    607,
+    622,
+    460,
+    475,
+    [
+     "|`jetColumnFixed`|fixed-length column|",
+     "|`jetColumnTagged`|tagged (variable) column, takes no space when NULL|",
+     "|`jetColumnNotNULL`|column cannot be set to NULL|",
+     "|`jetColumnVersion`|version column|",
+     "|`jetColumnAutoincrement`|engine-maintained auto-increment (`jetLong`/`jetCurrency`)|",
+     "|`jetColumnUpdatable`|return value flag of `JetGetColumnInfo`|",
+     "|`jetColumnTTKey`|key of a temporary table|",
+     "|`jetColumnTTDescending`|descending key of a temporary table|",
+     "|`jetColumnMultiValued`|multi-valued (tagged) column|",
+     "|`jetColumnEscrowUpdate`|escrow-update column|",
+     "|`jetColumnUnversioned`|create without version information|",
+     "|`jetDeleteOnZero`|delete the record when the escrow column reaches zero|",
+     "|`jetColumnMaybeNull`|reserved|",
+     "|`jetColumnFinalize`|finalisable column (deprecated in favour of DeleteOnZero)|",
+     "|`jetColumnUserDefinedDefault`|default value comes from a callback|"
+    ]
+   ],
+   [
+    "equal",
+    622,
+    625,
+    475,
+    478
+   ],
+   [
+    "replace",
+    625,
+    626,
+    478,
+    479,
+    [
+     "|Option|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    626,
+    627,
+    479,
+    480
+   ],
+   [
+    "replace",
+    627,
+    644,
+    480,
+    497,
+    [
+     "|`jetIndexUnique`|duplicate keys are rejected|",
+     "|`jetIndexPrimary`|primary (clustered) index|",
+     "|`jetIndexDisallowNull`|NULL is not allowed in key columns|",
+     "|`jetIndexIgnoreNull`|no entry when all key columns are NULL|",
+     "|`jetIndexIgnoreAnyNull`|no entry when any key column is NULL|",
+     "|`jetIndexIgnoreFirstNull`|no entry when the first key column is NULL|",
+     "|`jetIndexLazyFlush`|lazy logging during the build|",
+     "|`jetIndexEmpty`|do not build entries (implies IgnoreAnyNull)|",
+     "|`jetIndexUnversioned`|make the index visible to other transactions|",
+     "|`jetIndexSortNullsHigh`|sort NULL after data|",
+     "|`jetIndexUnicode`|use the `lcid`/unicode-index union of `JET_INDEXCREATE`|",
+     "|`jetIndexTuples`|tuple index|",
+     "|`jetIndexTupleLimits`|use the tuple-limits union|",
+     "|`jetIndexCrossProduct`|cross-product for multi-valued key columns|",
+     "|`jetIndexKeyMost`|use `cbKeyMost`|",
+     "|`jetIndexDisallowTruncation`|fail instead of truncating keys|",
+     "|`jetIndexNestedTable`|same `itagSequence` for multi-valued columns|"
+    ]
+   ],
+   [
+    "equal",
+    644,
+    665,
+    497,
+    518
+   ],
+   [
+    "delete",
+    665,
+    667,
+    518,
+    518
+   ],
+   [
+    "equal",
+    667,
+    676,
+    518,
+    527
+   ],
+   [
+    "replace",
+    676,
+    677,
+    527,
+    528,
+    [
+     " (`JET_paramErrorToString`);"
+    ]
+   ],
+   [
+    "equal",
+    677,
+    686,
+    528,
+    537
+   ],
+   [
+    "replace",
+    686,
+    692,
+    537,
+    538,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    692,
+    699,
+    538,
+    545
+   ],
+   [
+    "replace",
+    699,
+    700,
+    545,
+    546,
+    [
+     "|Code|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    700,
+    701,
+    546,
+    547
+   ],
+   [
+    "replace",
+    701,
+    708,
+    547,
+    554,
+    [
+     "|`JET_errObjectNotFound` (-1305)|table does not exist|",
+     "|`JET_errColumnNotFound` (-1507)|column does not exist|",
+     "|`JET_errKeyDuplicate` (-1605)|unique index violation|",
+     "|`JET_errNoCurrentRecord` (-1603)|cursor is not on a record (handled internally by First/Next/...)|",
+     "|`JET_errRecordNotFound` (-1601)|seek found nothing|",
+     "|`JET_errDatabaseInUse` (-1202)|database attached/used elsewhere|",
+     "|`JET_errDiskFull` (-1808)|out of disk space|"
+    ]
+   ],
+   [
+    "equal",
+    708,
+    713,
+    554,
+    559
+   ],
+   [
+    "delete",
+    713,
+    715,
+    559,
+    559
+   ],
+   [
+    "equal",
+    715,
+    726,
+    559,
+    570
+   ],
+   [
+    "replace",
+    726,
+    742,
+    570,
+    571,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    742,
+    747,
+    571,
+    576
+   ],
+   [
+    "replace",
+    747,
+    748,
+    576,
+    577,
+    [
+     " `...A` variants of the API;"
+    ]
+   ],
+   [
+    "equal",
+    748,
+    750,
+    577,
+    579
+   ],
+   [
+    "delete",
+    750,
+    752,
+    579,
+    579
+   ],
+   [
+    "equal",
+    752,
+    758,
+    579,
+    585
+   ],
+   [
+    "replace",
+    758,
+    759,
+    585,
+    586,
+    [
+     " log size, etc. Use the raw API as shown in §11 or extend the class."
+    ]
+   ],
+   [
+    "equal",
+    759,
+    760,
+    586,
+    587
+   ],
+   [
+    "replace",
+    760,
+    761,
+    587,
+    588,
+    [
+     " `TMSJetColumn.DbUpdate` raises `EMSJetError` instead of silently ignoring the change."
+    ]
+   ],
+   [
+    "equal",
+    761,
+    762,
+    588,
+    589
+   ],
+   [
+    "replace",
+    762,
+    765,
+    589,
+    592,
+    [
+     " `jetSeekEQ` this means \"all remaining columns are NULL\", so pass every key value for exact",
+     " lookups. Empty key arrays, unknown indexes and more keys than index columns raise",
+     " `EMSJetError`."
+    ]
+   ],
+   [
+    "equal",
+    765,
+    766,
+    592,
+    593
+   ],
+   [
+    "replace",
+    766,
+    767,
+    593,
+    594,
+    [
+     " then the database, then the session, then the instance."
+    ]
+   ],
+   [
+    "equal",
+    767,
+    769,
+    594,
+    596
+   ],
+   [
+    "replace",
+    769,
+    772,
+    596,
+    599,
+    [
+     " must pass a variable of the column type, for text columns a `string`, and for binary",
+     " columns a `Pointer` variable that receives `ReallocMem`-allocated memory (release it with",
+     " `FreeMem`)."
+    ]
+   ],
+   [
+    "equal",
+    772,
+    773,
+    599,
+    600
+   ],
+   [
+    "replace",
+    773,
+    775,
+    600,
+    602,
+    [
+     " code page 1200. ANSI text columns created by other applications are read through the same",
+     " UTF-16 path and may need to be converted manually."
+    ]
+   ],
+   [
+    "equal",
+    775,
+    776,
+    602,
+    603
+   ],
+   [
+    "replace",
+    776,
+    777,
+    603,
+    604,
+    [
+     " raw API with `JET_bitTableReadOnly` if you need read-only access."
+    ]
+   ],
+   [
+    "equal",
+    777,
+    778,
+    604,
+    605
+   ],
+   [
+    "replace",
+    778,
+    781,
+    605,
+    606,
+    [
+     " back to `JET error <code>` (`ErrorCode` is always available)."
+    ]
+   ],
+   [
+    "equal",
+    781,
+    813,
+    606,
+    638
+   ],
+   [
+    "delete",
+    813,
+    815,
+    638,
+    638
+   ],
+   [
+    "equal",
+    815,
+    816,
+    638,
+    639
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "6b85d172aaed+2": {
+  "fn": "microsoft/frontiertour27-ILL392-Build-smarter-AI-agents-with-your-operational-data",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Microsoft Frontier Tour 2027"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    7,
+    2,
+    3,
+    [
+     "# Microsoft Frontier Tour 2027"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    21,
+    3,
+    17
+   ],
+   [
+    "replace",
+    21,
+    23,
+    17,
+    19,
+    [
+     "2. Follow the setup guidance in `instructions/README.md`",
+     "3. Open and follow the exercises in the `instructions/` folder."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    29,
+    19,
+    25
+   ],
+   [
+    "replace",
+    29,
+    31,
+    25,
+    27,
+    [
+     "2. Set up your environment by following the steps in the self deployment guide",
+     "3. Follow the session guidance in `instructions/`, then work through the 2 notebooks in the `src/` folder sequentially."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    55,
+    27,
+    51
+   ],
+   [
+    "replace",
+    55,
+    56,
+    51,
+    52,
+    [
+     "|Resource|What you'll get|"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    52,
+    53
+   ],
+   [
+    "replace",
+    57,
+    64,
+    53,
+    60,
+    [
+     "|**Session Recording**|A recording of session ILL392 by the session creator|",
+     "|**English** \\|**Spanish**|Session slides for ILL392|",
+     "|**Microsoft Learn**|Official documentation and guided learning paths on these topics|",
+     "|**Frontier Tour 2027 Resource Center**|Additional session repos and materials from Frontier Tour 2027|",
+     "|**Agentic Advisor Solution Accelerator**|Pre-built solution accelerator for building agentic AI applications|",
+     "|**GraphRAG solution for Azure Database for PostgreSQL**|An end-to-end example of applying the GraphRAG technique to the Postgres Legal Research Copilot application to boost the quality of LLM responses and the accuracy of information retrieval pipeline|",
+     "|**Microsoft Foundry Community**|Connect with other learners and experts in our Discord community|"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    75,
+    60,
+    71
+   ],
+   [
+    "replace",
+    75,
+    77,
+    71,
+    73,
+    [
+     "**VS Code** — One-click install: ",
+     "Install in VS Code"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    73,
+    74
+   ],
+   [
+    "replace",
+    78,
+    79,
+    74,
+    75,
+    [
+     "For more information, visit the Learn MCP Server repo."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    82,
+    75,
+    78
+   ],
+   [
+    "replace",
+    82,
+    90,
+    78,
+    82,
+    [
+     " <a href=\"https://github.com/iemejia\">",
+     " Ismaël Mejía ",
+     " Ismaël Mejía </a> ",
+     " 📢"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    94,
+    82,
+    86
+   ],
+   [
+    "replace",
+    94,
+    95,
+    86,
+    87,
+    [
+     "notes, and delivery guidance in `delivery-resources/`."
+    ]
+   ],
+   [
+    "equal",
+    95,
+    98,
+    87,
+    90
+   ],
+   [
+    "replace",
+    98,
+    99,
+    90,
+    91,
+    [
+     "This project may contain trademarks or logos for projects, products, or services. Authorized use of Microsoft trademarks or logos is subject to and must follow Microsoft's Trademark & Brand Guidelines. Use of Microsoft trademarks or logos in modified versions of this project must not cause confusion or imply Microsoft sponsorship."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    101,
+    91,
+    93
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "c560a6fad2a7+2": {
+  "fn": "qaqland/gitview",
+  "clean_ver": "2",
+  "raw_lines": 42,
+  "ops": [
+   [
+    "equal",
+    0,
+    42,
+    0,
+    42
+   ],
+   [
+    "replace",
+    42,
+    49,
+    42,
+    49,
+    [
+     "|path|`git log`|`view-query`|speedup|",
+     "|---------------------------------|---------|------------|-------|",
+     "|`main/dpkg/` (109)|0.04 s|0.19 ms|210x|",
+     "|`community/xmake/APKBUILD` (20)|0.28 s|0.19 ms|1,500x|",
+     "|`community/wmenu/APKBUILD` (7)|0.42 s|0.19 ms|2,200x|",
+     "|`community/cargo-flamegraph/` (6)|1.88 s|0.19 ms|9,900x|",
+     "|`main/bats-file/APKBUILD` (1)|0.27 s|0.18 ms|1,500x|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    74,
+    49,
+    74
+   ],
+   [
+    "delete",
+    74,
+    75,
+    74,
+    74
+   ],
+   [
+    "equal",
+    75,
+    76,
+    74,
+    75
+   ],
+   [
+    "delete",
+    76,
+    77,
+    75,
+    75
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "fdb28c05cdb4+2": {
+  "fn": "vipxkw/familyguard",
+  "clean_ver": "2",
+  "raw_lines": 26,
+  "ops": [
+   [
+    "equal",
+    0,
+    26,
+    0,
+    26
+   ],
+   [
+    "replace",
+    26,
+    27,
+    26,
+    27,
+    [
+     "网页控制台 · 设备"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    30,
+    27,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     "网页控制台 · 题库"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    31,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     "网页控制台 · 覆盖矩阵"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    36,
+    33,
+    36
+   ],
+   [
+    "replace",
+    36,
+    37,
+    36,
+    37,
+    [
+     "网页控制台 · App 版本"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    37,
+    38
+   ],
+   [
+    "replace",
+    38,
+    39,
+    38,
+    39,
+    [
+     "网页控制台 · 操作日志"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    42,
+    39,
+    42
+   ],
+   [
+    "replace",
+    42,
+    43,
+    42,
+    43,
+    [
+     "网页控制台 · 官网"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    43,
+    46
+   ],
+   [
+    "replace",
+    46,
+    49,
+    46,
+    49,
+    [
+     "|我的设备|设备详情|",
+     "|---|---|",
+     "|家长端 · 我的设备|家长端 · 设备详情|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    54,
+    49,
+    54
+   ],
+   [
+    "replace",
+    54,
+    55,
+    54,
+    55,
+    [
+     "孩子端 · 拦截页"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    58,
+    55,
+    58
+   ],
+   [
+    "replace",
+    58,
+    59,
+    58,
+    59,
+    [
+     "孩子端 · 答题页"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    62,
+    59,
+    62
+   ],
+   [
+    "replace",
+    62,
+    63,
+    62,
+    63,
+    [
+     "孩子端 · 系统保护"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    70,
+    63,
+    70
+   ],
+   [
+    "replace",
+    70,
+    82,
+    70,
+    71,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    105,
+    71,
+    94
+   ],
+   [
+    "replace",
+    105,
+    115,
+    94,
+    95,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    131,
+    95,
+    111
+   ],
+   [
+    "replace",
+    131,
+    138,
+    111,
+    118,
+    [
+     "|变量|默认|说明|",
+     "|---|---|---|",
+     "|`FG_ADDR`|`:8080`|监听地址|",
+     "|`FG_DATA_DIR`|`.`（镜像内 `/app/data`）|数据目录|",
+     "|`FG_CONFIG`|`$FG_DATA_DIR/config.json`|配置文件路径|",
+     "|`FG_TEMPLATES`|`web/templates`|模板目录|",
+     "|`FG_STATIC`|`web/static`|静态资源目录|"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    147,
+    118,
+    127
+   ],
+   [
+    "replace",
+    147,
+    151,
+    127,
+    131,
+    [
+     "|驱动|说明|适用|",
+     "|---|---|---|",
+     "|SQLite（默认）|纯 Go 实现，无需 CGO，数据落在 `guard.db`|家庭单机、NAS、树莓派|",
+     "|MySQL 5.7 / 8.0|在安装向导里填写连接信息，库不存在会自动创建|已有数据库、云主机|"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    156,
+    131,
+    136
+   ],
+   [
+    "replace",
+    156,
+    162,
+    136,
+    142,
+    [
+     "|组件|版本|",
+     "|---|---|",
+     "|Go|1.22+|",
+     "|JDK|17 或 21|",
+     "|Android SDK|Platform 35 + Build-Tools 35|",
+     "|Gradle|8.11.1（仓库自带 wrapper）|"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    209,
+    142,
+    189
+   ],
+   [
+    "replace",
+    209,
+    212,
+    189,
+    192,
+    [
+     " - **管控方式**：显示设备可用的最强模式，并引导开启使用情况、无障碍、悬浮窗等权限。",
+     " - **孩子信息**：昵称、年龄、年级。年级决定答题时抽取的题目范围。",
+     " - **绑定家长**：填写服务端地址与配对码，完成后自动拉取策略。"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    220,
+    192,
+    200
+   ],
+   [
+    "replace",
+    220,
+    226,
+    200,
+    206,
+    [
+     "|能力|DeviceOwner|Root|无障碍（无需 Root）|",
+     "|---|---|---|---|",
+     "|拦截受限应用|系统级暂停|`pm disable-user`|全屏拦截页|",
+     "|禁止卸载孩子端|支持|拦截卸载页并上报|拦截卸载页并上报|",
+     "|限制安装新应用|支持|支持|拦截安装器界面|",
+     "|远程锁屏|支持|支持|支持（Android 9+）|"
+    ]
+   ],
+   [
+    "equal",
+    226,
+    242,
+    206,
+    222
+   ],
+   [
+    "replace",
+    242,
+    262,
+    222,
+    242,
+    [
+     "|方法|路径|说明|",
+     "|---|---|---|",
+     "|POST|`/api/login`|家长登录|",
+     "|GET|`/api/devices`|设备列表|",
+     "|GET|`/api/devices/{id}`|设备详情与策略|",
+     "|PUT|`/api/devices/{id}/policy`|保存并下发策略|",
+     "|POST|`/api/devices/{id}/command`|下发指令：`lock` / `unlock` / `sync`|",
+     "|GET|`/api/devices/{id}/usage`|指定日期的用量|",
+     "|GET|`/api/paircode`|获取配对码|",
+     "|POST|`/api/child/pair`|孩子端配对|",
+     "|GET|`/api/child/policy`|拉取策略与待执行指令|",
+     "|POST|`/api/child/usage`|上报用量|",
+     "|POST|`/api/child/events`|上报事件|",
+     "|POST|`/api/child/profile`|上报孩子昵称、年龄、年级|",
+     "|POST|`/api/child/apps`|上报已安装应用清单|",
+     "|GET|`/api/child/commands`|轮询指令|",
+     "|POST|`/api/child/commands/{id}/ack`|指令回执|",
+     "|GET|`/api/child/ws`|WebSocket 长连接|",
+     "|GET|`/api/app/latest`|检查最新版本（`channel=child` 或 `parent`）|",
+     "|GET|`/healthz`|健康检查|"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    280,
+    242,
+    260
+   ],
+   [
+    "replace",
+    280,
+    284,
+    260,
+    264,
+    [
+     "- OpenParental：无障碍拦截与篡改告警的思路。",
+     "- OwnDroid：通过 Root 激活 DeviceOwner 的做法。",
+     "- Hail：应用暂停与隐藏的实现。",
+     "- Headwind MDM：设备注册与指令模型。"
+    ]
+   ],
+   [
+    "equal",
+    284,
+    288,
+    264,
+    268
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "bb43b67fbae5+2": {
+  "fn": "xjvmdutl/freeweave",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "FreeWeave logo"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    11,
+    1,
+    11
+   ],
+   [
+    "replace",
+    11,
+    14,
+    11,
+    14,
+    [
+     "npm",
+     "CI",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    14,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "English · 한국어 · **Docs**"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    23,
+    17,
+    21,
+    [
+     " freeweave up on Cloudflare: both links into the internal api verified; a direct curl gets 401, the same call through the web proxy arrives signed as web; the graph shows 2/2 private links verified",
+     "",
+     " <code>freeweave up</code> deploys, wires and checks every private link · a direct call gets 401, the app's own call goes through ·",
+     " ▶ full-quality video (34 s) "
+    ]
+   ],
+   [
+    "equal",
+    23,
+    62,
+    21,
+    60
+   ],
+   [
+    "replace",
+    62,
+    76,
+    60,
+    61,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    79,
+    61,
+    64
+   ],
+   [
+    "replace",
+    79,
+    80,
+    64,
+    65,
+    [
+     "A real React + Spring Boot + Postgres app on three clouds: see below."
+    ]
+   ],
+   [
+    "equal",
+    80,
+    88,
+    65,
+    73
+   ],
+   [
+    "replace",
+    88,
+    90,
+    73,
+    75,
+    [
+     " can run, and the terms of its free plan (`usage: commercial` skips the non-commercial ones). `relocate` moves a",
+     " component to another provider later, with rollback."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    91,
+    75,
+    76
+   ],
+   [
+    "replace",
+    91,
+    93,
+    76,
+    78,
+    [
+     " each caller signs its requests with a key for that one link, and a forged or unsigned call gets 401. `up` checks",
+     " every link live, and `freeweave graph` shows a lock on each."
+    ]
+   ],
+   [
+    "equal",
+    93,
+    94,
+    78,
+    79
+   ],
+   [
+    "replace",
+    94,
+    95,
+    79,
+    80,
+    [
+     " before it does, and can push the numbers to Grafana."
+    ]
+   ],
+   [
+    "equal",
+    95,
+    96,
+    80,
+    81
+   ],
+   [
+    "replace",
+    96,
+    97,
+    81,
+    82,
+    [
+     " free tier. These checks can't be turned off (below)."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    103,
+    82,
+    88
+   ],
+   [
+    "replace",
+    103,
+    111,
+    88,
+    96,
+    [
+     "|Layer|Deploys to|",
+     "|---|---|",
+     "|Frontend|Cloudflare Workers, Vercel, Netlify|",
+     "|Backend|Cloudflare Workers, Render (Docker, Node.js, Python), Google Cloud Run (Docker)|",
+     "|Database|Neon, Supabase (Postgres) · TiDB Cloud (MySQL) · Turso, Cloudflare D1 (SQLite) · MongoDB Atlas · Upstash (Redis)|",
+     "|Storage|Cloudflare R2, Backblaze B2|",
+     "|Queue|Cloudflare Queues, Upstash QStash|",
+     "|Observability|Grafana Cloud|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    114,
+    96,
+    99
+   ],
+   [
+    "replace",
+    114,
+    115,
+    99,
+    100,
+    [
+     "More providers: community adapters."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    121,
+    100,
+    106
+   ],
+   [
+    "replace",
+    121,
+    131,
+    106,
+    116,
+    [
+     "|Rule|How|",
+     "|---|---|",
+     "|One account per provider|A second account for the same provider is refused at `keys add`|",
+     "|No in-provider workarounds|Relocation always targets a *different* provider|",
+     "|Commercial filter|`usage: commercial` excludes plans that are non-commercial or whose terms are unreviewed|",
+     "|No automated sign-up|FreeWeave never creates accounts; you bring your own key|",
+     "|No ping-pong|A component can't return to a provider it left within 30 days|",
+     "|Intent clauses|Providers whose terms forbid \"avoiding limits\" are never moved automatically|",
+     "|Stale reviews|`freeweave doctor` flags terms not reviewed in 90 days and unverified limits|",
+     "|Changed pages|A monthly workflow re-reads every limits/terms page an adapter cites and opens a `terms-change` issue when one changes|"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    149,
+    116,
+    134
+   ],
+   [
+    "replace",
+    149,
+    157,
+    134,
+    135,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    167,
+    135,
+    145
+   ],
+   [
+    "replace",
+    167,
+    182,
+    145,
+    160,
+    [
+     "|Provider|Token|What FreeWeave reads|",
+     "|---|---|---|",
+     "|Cloudflare|Custom token, read-only: *Account Settings: Read*, *Account Analytics: Read*, *D1: Read*, *Hyperdrive: Read*, *Queues: Read*|Workers requests, Hyperdrive queries and queue operations today, Hyperdrive configs, queues, D1 storage and rows read/written today, R2 storage and Class A/B operations this month|",
+     "|Supabase|Personal access token|Active projects, DB size per project, Storage size (read-only SQL)|",
+     "|Neon|Personal API key (org keys can't identify the account)|Storage per project and in total|",
+     "|MongoDB Atlas|Organization service account as `CLIENT_ID:CLIENT_SECRET` (Organization Read Only to read, Organization Project Creator to deploy)|Free clusters in the organization, and which are paused|",
+     "|TiDB Cloud|Organization API key as `PUBLIC_KEY:PRIVATE_KEY` (Organization Owner, or Project Owner of the default project, to deploy)|Starter instances in the organization, and any with a spending limit|",
+     "|Turso|Platform API token (personal account)|Databases, storage, rows read and written this month|",
+     "|Upstash|`EMAIL:API_KEY`: account email and a Developer API key (Console → Account → Developer API; Read Only is enough to read, Read/Write to deploy)|Databases, storage, commands and bandwidth this month, QStash queues|",
+     "|Grafana Cloud|`ORG_SLUG:glc_…`: a Cloud Access Policy token for the organization (*orgs:read*, *stacks:read*, *org-billing-info:read* to read; plus *stacks:write*, *stacks:delete*, *accesspolicies:read/write/delete* to deploy)|Stacks, active metric series, logs and traces ingested this month, and anything billed|",
+     "|Backblaze B2|`KEY_ID:APPLICATION_KEY`: an application key for all buckets (*listBuckets*, *writeBuckets*, *deleteBuckets*, *listKeys*, *writeKeys*, *deleteKeys*), or the master key|Account only — B2 publishes no usage API|",
+     "|Render|API key (Account Settings → API Keys)|Free instance hours this month, estimated from the free web services (no usage API)|",
+     "|Google Cloud Run|`freeweave keys add cloudrun --setup` prints one gcloud script (APIs, service accounts, exactly the roles needed), then a service-account JSON key: `freeweave keys add cloudrun --token-stdin < key.json`. Keyless where the organization blocks keys: impersonation, or Workload Identity Federation in CI (its page)|The billing account (the free tier is counted on it), and this month's vCPU-seconds, GiB-seconds, requests and egress from Cloud Monitoring, build minutes, image storage and Cloud Scheduler jobs, for the key's project|",
+     "|Vercel|Account token|Account only — Vercel publishes no usage API|",
+     "|Netlify|Personal access token|Account only — Netlify publishes no credit usage API|"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    212,
+    160,
+    190
+   ],
+   [
+    "replace",
+    212,
+    213,
+    190,
+    191,
+    [
+     " e.g. Supabase with both free projects in use — is not chosen for a new database."
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    191,
+    192
+   ],
+   [
+    "replace",
+    214,
+    215,
+    192,
+    193,
+    [
+     " only code (Worker backends) is redeployed."
+    ]
+   ],
+   [
+    "equal",
+    215,
+    216,
+    193,
+    194
+   ],
+   [
+    "replace",
+    216,
+    217,
+    194,
+    195,
+    [
+     " says so — moving data is a separate, approved step."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    218,
+    195,
+    196
+   ],
+   [
+    "replace",
+    218,
+    219,
+    196,
+    197,
+    [
+     " only holds ids and public URLs. If the keychain is unavailable, `up` refuses before creating anything."
+    ]
+   ],
+   [
+    "equal",
+    219,
+    221,
+    197,
+    199
+   ],
+   [
+    "replace",
+    221,
+    236,
+    199,
+    214,
+    [
+     "|Provider|Deploys|Outputs (`${component.output}`)|",
+     "|---|---|---|",
+     "|Cloudflare|frontend → Workers static assets (`dist:`), backend → Worker from `main:` (TS/JS source, bundled with esbuild; `bundle: false` uploads a built file as it is), database → D1 (SQLite), storage → R2, queue → Cloudflare Queues|Frontend/Worker: `url`, `script`, `hyperdrive_<DB>` · D1: `id`, `name`, `binding` · R2: `bucket`, `endpoint`, `binding` · Queue: `id`, `name`, `binding`|",
+     "|Neon|database → new project|`projectId`, `region`, secret `url`|",
+     "|Render|backend (`runtime: docker`, `node` or `python`) → free web service built by Render from `repo:` (`path:` is the directory in the repo; `dockerfile:` defaults to `./Dockerfile`; for `node`, `build:`/`start:` default to package.json's scripts and lockfile; for `python`, to requirements.txt/pyproject.toml (pip, uv or Poetry) and uvicorn/gunicorn for FastAPI, Flask or Django; connect GitHub in Render first). Waits until the deploy is live. One always-on service fills the 750 free hours, and the terms say not for production, so `usage: commercial` stacks never land here|`url`, `serviceId`|",
+     "|Google Cloud Run|backend (`runtime: docker`) → a Cloud Run service built by Cloud Build from the local `path:` (`.dockerignore` applies), in us-west1, us-central1 or us-east1 only (free egress and storage are North American). At most one instance, none when idle, CPU only during requests, 1 vCPU / 1 GiB; old images are deleted to stay under 0.5 GiB, and `schedules:` become Cloud Scheduler jobs (3 free per billing account). Anything over a free limit is refused before it is created|`url`, `service`, `region`, `image`|",
+     "|TiDB Cloud|database (`engine: mysql`) → a Starter cluster (MySQL-compatible) with no spending limit in the AWS region nearest `regionHint`, root password generated. Five free per organization; past its monthly quota an instance refuses new connections instead of billing. TLS is required|`clusterId`, `host`, `port`, `user`, `database`, `region`, secret `url` (mysql2), `prismaUrl` (Prisma), `password`|",
+     "|Turso|database (SQLite) → new database in the account's group (the free plan allows one; a new account gets `default` near `regionHint`). Terms are non-commercial, so `usage: commercial` stacks never land here|`name`, `hostname`, `url` (`libsql://…`), `region`, secret `authToken`|",
+     "|MongoDB Atlas|database (`engine: mongodb`) → a project named after the component with one Free (M0) cluster in the AWS region nearest `regionHint` that offers M0, a `freeweave` user and an access list open to `0.0.0.0/0` (serverless backends have no fixed IP). One Free cluster per organization: the Cloud Terms forbid use meant to exceed usage limits, so FreeWeave never adds projects to get more|`projectId`, `cluster`, `host`, `database`, `region`, secret `url` (`mongodb+srv://…`), `password`|",
+     "|Upstash|database (`engine: redis`) → Redis database on the free plan near `regionHint` (one per account; one that comes back on another plan is deleted). A free database with no requests for a week may be deleted, so use it as a cache or queue. queue → a QStash queue on the account's free QStash (open it once in the console first; 10 queues, 1,000 deliveries a day). QStash POSTs each message to a URL, so no backend `consumes` it|Redis: `name`, `url` (REST), `host`, `port`, `region`, secret `token`, `readOnlyToken`, `redisUrl` (`rediss://…`) · Queue: `name`, `url`, `enqueueUrl`, `region`, secret `token`, `currentSigningKey`, `nextSigningKey`|",
+     "|Grafana Cloud|observability → the organization's one Free stack (created near `regionHint` if there is none), an access policy limited to that stack with only *metrics/logs/traces:write*, and its token. `down` deletes the token and policy, and the stack only if `up` created it. Never adds billing or changes the plan|`otlpUrl`, `stack`, `grafanaUrl`, `instanceId`, `region`, secret `token`, `otlpHeaders` (for `OTEL_EXPORTER_OTLP_HEADERS`)|",
+     "|Backblaze B2|storage → a private bucket (named `<project>-<component>-<random>`, since names are global) in the account's data region, and an application key that can only use that bucket. `down` deletes both, and refuses while the bucket still has files|`bucket`, `endpoint` (S3), `region`, `accessKeyId`, secret `secretAccessKey`|",
+     "|Supabase|database → new project (waits until healthy)|`ref`, `host`, `apiUrl`, `region`, secret `url` (shared pooler, works over IPv4), `directUrl` (IPv6-only on the free plan), `password`|",
+     "|Vercel|frontend → production deployment of the static build (`dist:`; `spa: true` adds rewrites to `index.html`). Hobby is non-commercial, so `usage: commercial` stacks never land here|`url` (`<project>.vercel.app`), `project`|",
+     "|Netlify|frontend → file-digest deploy of the static build (`dist:`; `spa` and `proxy` become `_redirects`). Free is 300 credits a month, 15 per production deploy, and running out pauses every project on the team. Teams created since 28 July 2026 start projects private (visitors get 401): `up` warns and links to the setting that makes the site public|`url` (`<site>.netlify.app`), `site`|"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    244,
+    214,
+    222
+   ],
+   [
+    "replace",
+    244,
+    245,
+    222,
+    223,
+    [
+     "A Neon or Supabase database goes through Hyperdrive, Cloudflare's"
+    ]
+   ],
+   [
+    "equal",
+    245,
+    252,
+    223,
+    230
+   ],
+   [
+    "replace",
+    252,
+    253,
+    230,
+    231,
+    [
+     "stack.yaml."
+    ]
+   ],
+   [
+    "equal",
+    253,
+    256,
+    231,
+    234
+   ],
+   [
+    "replace",
+    256,
+    257,
+    234,
+    235,
+    [
+     "`OTEL_EXPORTER_OTLP_HEADERS: ${obs.otlpHeaders}`. See stack.yaml."
+    ]
+   ],
+   [
+    "equal",
+    257,
+    272,
+    235,
+    250
+   ],
+   [
+    "replace",
+    272,
+    273,
+    250,
+    251,
+    [
+     "from GitHub Actions. More."
+    ]
+   ],
+   [
+    "equal",
+    273,
+    279,
+    251,
+    257
+   ],
+   [
+    "replace",
+    279,
+    280,
+    257,
+    258,
+    [
+     "FreeWeave graph of a real app: the frontend on Cloudflare, the API on Render and Postgres on Neon, wired by DATABASE_URL and ALLOWED_ORIGINS, with each provider's free-tier usage as rings"
+    ]
+   ],
+   [
+    "equal",
+    280,
+    285,
+    258,
+    263
+   ],
+   [
+    "replace",
+    285,
+    304,
+    263,
+    264,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    313,
+    264,
+    273
+   ],
+   [
+    "replace",
+    313,
+    314,
+    273,
+    274,
+    [
+     " email needs an HTTP mail API."
+    ]
+   ],
+   [
+    "equal",
+    314,
+    332,
+    274,
+    292
+   ],
+   [
+    "replace",
+    332,
+    333,
+    292,
+    293,
+    [
+     "`@freeweave/mesh` (`npm i @freeweave/mesh`)."
+    ]
+   ],
+   [
+    "equal",
+    333,
+    334,
+    293,
+    294
+   ],
+   [
+    "replace",
+    334,
+    335,
+    294,
+    295,
+    [
+     "Details, limits and the signing format: Private wiring (mesh)."
+    ]
+   ],
+   [
+    "equal",
+    335,
+    376,
+    295,
+    336
+   ],
+   [
+    "replace",
+    376,
+    386,
+    336,
+    337,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    386,
+    398,
+    337,
+    349
+   ],
+   [
+    "replace",
+    398,
+    404,
+    349,
+    350,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    404,
+    442,
+    350,
+    388
+   ],
+   [
+    "replace",
+    442,
+    443,
+    388,
+    389,
+    [
+     "FreeWeave graph: a Cloudflare cluster with web, api and files as round nodes, a Supabase cluster with db, quota rings, and a dashed cross-cloud link"
+    ]
+   ],
+   [
+    "equal",
+    443,
+    455,
+    389,
+    401
+   ],
+   [
+    "replace",
+    455,
+    456,
+    401,
+    402,
+    [
+     "keychain. Details: Dashboard."
+    ]
+   ],
+   [
+    "equal",
+    456,
+    466,
+    402,
+    412
+   ],
+   [
+    "replace",
+    466,
+    467,
+    412,
+    413,
+    [
+     "export is a `ProviderAdapter` (see CONTRIBUTING). An adapter whose terms have no review date"
+    ]
+   ],
+   [
+    "equal",
+    467,
+    485,
+    413,
+    431
+   ],
+   [
+    "replace",
+    485,
+    486,
+    431,
+    432,
+    [
+     " by earlier placements in the same plan counts against the quota."
+    ]
+   ],
+   [
+    "equal",
+    486,
+    491,
+    432,
+    437
+   ],
+   [
+    "replace",
+    491,
+    496,
+    437,
+    442,
+    [
+     "|Package|What|",
+     "|---|---|",
+     "|`freeweave`|The CLI, with all thirteen adapters bundled in|",
+     "|`@freeweave/core`|Stack schema, terms guards, planner, wiring, quota forecast, and the `ProviderAdapter` type for adapter authors|",
+     "|`@freeweave/mesh`|Signs and checks calls to `ingress: internal` backends (Node 20+, Workers)|"
+    ]
+   ],
+   [
+    "equal",
+    496,
+    497,
+    442,
+    443
+   ],
+   [
+    "replace",
+    497,
+    498,
+    443,
+    444,
+    [
+     "What each adapter reads and deploys: Adapters."
+    ]
+   ],
+   [
+    "equal",
+    498,
+    500,
+    444,
+    446
+   ],
+   [
+    "replace",
+    500,
+    512,
+    446,
+    447,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    512,
+    513,
+    447,
+    448
+   ],
+   [
+    "replace",
+    513,
+    517,
+    448,
+    449,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    517,
+    518,
+    449,
+    450
+   ],
+   [
+    "delete",
+    518,
+    519,
+    450,
+    450
+   ],
+   [
+    "equal",
+    519,
+    520,
+    450,
+    451
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "d4c2ca977759+2": {
+  "fn": "anushaghosh05/Employee-Management-System",
+  "clean_ver": "2",
+  "raw_lines": 31,
+  "ops": [
+   [
+    "equal",
+    0,
+    31,
+    0,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     "|Layer|Technologies|"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    32,
+    33
+   ],
+   [
+    "replace",
+    33,
+    43,
+    33,
+    43,
+    [
+     "|Frontend|React.js, JavaScript, HTML5, CSS3, Bootstrap|",
+     "|Backend|Java 21, Spring Boot, Spring Data JPA|",
+     "|Database|MySQL|",
+     "|API Communication|REST APIs, Axios|",
+     "|Routing|React Router|",
+     "|Charts|Recharts|",
+     "|Icons|Lucide React|",
+     "|Notifications|React Hot Toast|",
+     "|Development Tools|VS Code, Postman, MySQL Workbench|",
+     "|Build Tools|Maven, Vite, npm|"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    52,
+    43,
+    52
+   ],
+   [
+    "replace",
+    52,
+    62,
+    52,
+    53,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    77,
+    53,
+    68
+   ],
+   [
+    "replace",
+    77,
+    80,
+    68,
+    71,
+    [
+     "- **Frontend:** Open Live Application",
+     "- **Backend API:** Spring Boot REST API",
+     "- **GitHub Repository:** Employee-Management-System"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    85,
+    71,
+    76
+   ],
+   [
+    "replace",
+    85,
+    86,
+    76,
+    77,
+    [
+     "|Component|Technology|Hosting|"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    77,
+    78
+   ],
+   [
+    "replace",
+    87,
+    91,
+    78,
+    82,
+    [
+     "|Frontend|React.js, Vite, Bootstrap|Vercel|",
+     "|Backend|Java 21, Spring Boot|Render|",
+     "|Database|MySQL-compatible TiDB|TiDB Cloud|",
+     "|Version Control|Git, GitHub|GitHub|"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    96,
+    82,
+    87
+   ],
+   [
+    "replace",
+    96,
+    111,
+    87,
+    88,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    115,
+    88,
+    92
+   ],
+   [
+    "replace",
+    115,
+    125,
+    92,
+    102,
+    [
+     "│ └── src/",
+     "│ └── main/",
+     "│ └── java/",
+     "│ └── com/ems/",
+     "│ ├── controller/",
+     "│ ├── service/",
+     "│ ├── repository/",
+     "│ ├── entity/",
+     "│ ├── dto/",
+     "│ └── exception/"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    127,
+    102,
+    104
+   ],
+   [
+    "replace",
+    127,
+    139,
+    104,
+    116,
+    [
+     "│ ├── public/",
+     "│ ├── src/",
+     "│ │ ├── assets/",
+     "│ │ ├── components/",
+     "│ │ ├── pages/",
+     "│ │ ├── services/",
+     "│ │ ├── App.jsx",
+     "│ │ ├── App.css",
+     "│ │ ├── index.css",
+     "│ │ └── main.jsx",
+     "│ ├── .env.example",
+     "│ └── package.json"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    145,
+    116,
+    122
+   ],
+   [
+    "replace",
+    145,
+    159,
+    122,
+    123,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    165,
+    123,
+    129
+   ],
+   [
+    "replace",
+    165,
+    172,
+    129,
+    130,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    222,
+    130,
+    180
+   ],
+   [
+    "replace",
+    222,
+    276,
+    180,
+    181,
+    [
+     "…（54 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    181,
+    182
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

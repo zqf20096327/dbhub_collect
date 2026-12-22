@@ -36687,5 +36687,3986 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "b3c88f720a9c+2": {
+  "fn": "sleepinginsummer/agent-database-cli",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    8,
+    0,
+    6
+   ],
+   [
+    "replace",
+    8,
+    16,
+    6,
+    12,
+    [
+     " CLI agent-database-cli",
+     " License MITNC-1.0",
+     " =20\">",
+     " =10\">",
+     " sys win/mac/linux",
+     " release v0.4.0"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    12,
+    13
+   ],
+   [
+    "replace",
+    17,
+    18,
+    13,
+    14,
+    [
+     "AI 一键安装 · 安装 · 配置 · 权限配置 · 编辑页面 · Oracle SQLcl · 许可证 · 友情链接"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    14,
+    15
+   ],
+   [
+    "replace",
+    19,
+    22,
+    15,
+    16,
+    [
+     "中文 | English"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    39,
+    16,
+    33
+   ],
+   [
+    "replace",
+    39,
+    47,
+    33,
+    41,
+    [
+     "|数据库|`type`|默认驱动|驱动切换配置|",
+     "|---|---|---|---|",
+     "|MySQL|`mysql`|Rust 原生驱动 `mysql_async`|暂不支持切换|",
+     "|PostgreSQL|`postgres`|Rust 原生驱动 `tokio-postgres`|暂不支持切换|",
+     "|Redis 单机|`redis`|Rust 原生驱动 `redis`|仅配置 `url`|",
+     "|Redis 集群|`redis`|Rust 原生驱动 `redis`|同时配置 `url` 和 `redisCluster.nodes`|",
+     "|Oracle|`oracle`|SQLcl|支持两种驱动：默认 SQLcl （需要自行安装）；可切换oracledb（需要 Oracle Instant Client）|",
+     "|MongoDB|`mongodb`|Rust 原生驱动 `mongodb`|暂不支持切换；可配 `database` 指定默认库|"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    59,
+    41,
+    53
+   ],
+   [
+    "delete",
+    59,
+    60,
+    53,
+    53
+   ],
+   [
+    "equal",
+    60,
+    122,
+    53,
+    115
+   ],
+   [
+    "replace",
+    122,
+    139,
+    115,
+    132,
+    [
+     "|字段|适用范围|默认值|说明|",
+     "|---|---|---|---|",
+     "|`type`|全部数据库|无|数据库类型，支持 `mysql`、`postgres`、`redis`、`oracle`、`mongodb`|",
+     "|`group`|全部数据库|无|可选的单层分组名；省略或空白时显示为「未分组」|",
+     "|`tags`|全部数据库|`[]`|标签字符串数组，例如 `[\"应用\", \"上海\"]`；去除首尾空格、空项和重复项，保留大小写|",
+     "|`url`|全部数据库|无|数据库连接 URL；Redis 单机模式直接连接该地址，Redis 集群模式下作为入口节点 URL|",
+     "|`passwordRef`|全部数据库|无|数据库 URL 密码的本地密文引用；首次使用明文 URL 密码时自动生成|",
+     "|`database`|MongoDB|无|MongoDB 默认数据库名|",
+     "|`oracleDriver`|Oracle|`sqlcl`|Oracle 驱动：`sqlcl` 或原生驱动|",
+     "|`sqlclPath`|Oracle SQLcl|无|SQLcl 可执行文件路径，仅 `oracleDriver: \"sqlcl\"` 时使用|",
+     "|`javaHome`|Oracle SQLcl|无|SQLcl 使用的 `JAVA_HOME`|",
+     "|`redisCluster`|Redis|无|Redis 集群配置，配置后会使用 Redis Cluster 模式|",
+     "|`sshTunnel`|全部数据库|无|SSH 隧道配置；单机模式转发数据库 URL 的 host/port，Redis 集群模式为每个节点分别建立本地转发|",
+     "|`readonly`|全部数据库|`true`|是否启用只读模式；仅在明确需要写入时才建议显式设为 `false`|",
+     "|`blacklist`|全部数据库|无|命令黑名单数组，大小写不敏感|",
+     "|`keepAliveSeconds`|全部数据库|`180`|单个数据库连接空闲释放秒数|",
+     "|`maxRows`|全部数据库|`10000`|单次查询最多返回多少行，超出部分丢弃并在输出里标 `truncated: true`；显式写 `0` 表示不限制|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    144,
+    132,
+    137
+   ],
+   [
+    "replace",
+    144,
+    147,
+    137,
+    140,
+    [
+     "|字段|默认值|说明|",
+     "|---|---|---|",
+     "|`nodes`|无|Redis 集群节点 URL 数组，至少配置一个，支持 `redis://` 和 `rediss://`|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    150,
+    140,
+    143
+   ],
+   [
+    "replace",
+    150,
+    157,
+    143,
+    150,
+    [
+     "|场景|要求|",
+     "|---|---|",
+     "|启用集群模式|必须同时配置 `url` 和 `redisCluster.nodes`|",
+     "|`url`|用作集群入口节点，建议填写任意一个稳定可达的集群节点 URL|",
+     "|`redisCluster.nodes`|用作集群节点清单；如走 SSH 隧道，也用于为每个节点建立本地转发和地址映射|",
+     "|同时配置 `sshTunnel`|程序会给每个集群节点分别建立本地端口转发，并通过地址映射接管集群节点跳转|",
+     "|通过 SSH 隧道访问集群|`redisCluster.nodes` 需要覆盖客户端实际可能访问到的集群节点地址|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    166,
+    150,
+    159
+   ],
+   [
+    "replace",
+    166,
+    179,
+    159,
+    172,
+    [
+     "|字段|默认值|说明|",
+     "|---|---|---|",
+     "|`host`|无|SSH 跳板机地址|",
+     "|`port`|`22`|SSH 端口|",
+     "|`username`|无|SSH 用户名|",
+     "|`password`|无|SSH 密码，可选|",
+     "|`passwordRef`|无|SSH 密码的本地密文引用；首次使用明文 `password` 时自动生成|",
+     "|`privateKeyPath`|无|私钥文件路径，可选，支持 `~`|",
+     "|`privateKey`|无|私钥内容，可选，和 `privateKeyPath` 二选一|",
+     "|`passphrase`|无|私钥通行短语，可选，仅配置私钥时允许使用|",
+     "|`passphraseRef`|无|私钥通行短语的本地密文引用；首次使用明文 `passphrase` 时自动生成|",
+     "|`readyTimeout`|`10000`|SSH 连接超时时间，单位毫秒|",
+     "|`strictHostKeyChecking`|`accept-new`|主机密钥策略：`accept-new` 首次记录指纹、之后不一致即拒绝；`strict` 未知主机直接拒绝；`off` 不校验（不推荐）|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    186,
+    172,
+    179
+   ],
+   [
+    "replace",
+    186,
+    193,
+    179,
+    186,
+    [
+     "|策略|说明|",
+     "|---|---|",
+     "|检查优先级|先检查黑名单，命中直接拒绝；未命中再检查只读模式|",
+     "|只读默认值|默认启用只读模式，未显式配置 `readonly` 时也会拒绝写操作|",
+     "|推荐用法|所有数据库连接默认保持只读，需要变更数据时，让 AI 先给出对应 SQL 或命令，再由你确认后执行|",
+     "|写入配置|某个连接确实需要写入时，再单独将该连接配置为 `readonly: false`|",
+     "|只读补充拦截|通过 SELECT 调用带副作用的函数（`pg_terminate_backend`、`setval`、`lo_export` 等）在只读模式下同样拒绝|"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    200,
+    186,
+    193
+   ],
+   [
+    "replace",
+    200,
+    279,
+    193,
+    194,
+    [
+     "…（79 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    194,
+    195
+   ],
+   [
+    "delete",
+    280,
+    281,
+    195,
+    195
+   ],
+   [
+    "equal",
+    281,
+    337,
+    195,
+    251
+   ],
+   [
+    "replace",
+    337,
+    341,
+    251,
+    252,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    341,
+    349,
+    252,
+    260
+   ],
+   [
+    "replace",
+    349,
+    353,
+    260,
+    261,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    354,
+    261,
+    262
+   ],
+   [
+    "delete",
+    354,
+    355,
+    262,
+    262
+   ],
+   [
+    "equal",
+    355,
+    379,
+    262,
+    286
+   ],
+   [
+    "replace",
+    379,
+    388,
+    286,
+    295,
+    [
+     "|项目|说明|",
+     "|---|---|",
+     "|监听地址|只监听 `127.0.0.1`，不暴露到局域网|",
+     "|访问令牌|每次启动随机生成，随 URL fragment 交给页面，`/api/*` 请求必须携带，页面不会把令牌发给其它地址|",
+     "|状态文件|`~/.agent-database-cli/editor.json`，记录 pid、端口、令牌，权限收紧为 `0600`|",
+     "|保存方式|先校验 JSON 结构和配置规则，通过后备份 `config.json.bak`，再写临时文件并原子替换，同时保留原文件权限|",
+     "|停止方式|`editor stop` 先请求服务优雅退出，失败时按记录到的 pid 终止进程|",
+     "|空闲退出|超过 `10` 分钟没有任何操作，服务会自己退出并清理状态文件；页面在有操作时会定期打点保活，停手后不再打点|",
+     "|目标文件|`${AGENT_DATABASE_CLI_CONFIG:-~/.agent-database-cli/config.json}`|"
+    ]
+   ],
+   [
+    "equal",
+    388,
+    393,
+    295,
+    300
+   ],
+   [
+    "replace",
+    393,
+    394,
+    300,
+    301,
+    [
+     "编辑页面：按分组浏览连接，右侧 JSON 面板显示当前连接内容"
+    ]
+   ],
+   [
+    "equal",
+    394,
+    397,
+    301,
+    304
+   ],
+   [
+    "replace",
+    397,
+    398,
+    304,
+    305,
+    [
+     "编辑页面：SSH 跳板访问路径、只读模式、命令黑名单与 JSON 面板"
+    ]
+   ],
+   [
+    "equal",
+    398,
+    401,
+    305,
+    308
+   ],
+   [
+    "replace",
+    401,
+    406,
+    308,
+    313,
+    [
+     "|面板能力|说明|",
+     "|---|---|",
+     "|范围切换|`当前连接` 只显示选中的连接（键名就是连接名，可直接复制到另一份配置），`全局` 显示整份文件|",
+     "|行级 diff|以磁盘内容为基准，在左侧边栏标出新增行（`+`）和修改行（`~`），保存后标记清空|",
+     "|密文显隐|输入框右侧的眼睛按需解密或切显隐，明文只用于显示|"
+    ]
+   ],
+   [
+    "equal",
+    406,
+    409,
+    313,
+    316
+   ],
+   [
+    "replace",
+    409,
+    414,
+    316,
+    321,
+    [
+     "|状态|页面表现|",
+     "|---|---|",
+     "|已有 `passwordRef` / `passphraseRef`|默认显示为已加密；点该字段的眼睛才会按需解密（只接受当前配置里引用到的 ref），解密结果只进输入框显示，不写回表单数据和配置文件|",
+     "|填写明文密码|明文写入配置文件，下一次执行 CLI 命令时按原有逻辑加密迁移到 `secrets.json`|",
+     "|移除凭据|同时清掉 URL 里的密码和对应的 `*Ref`|"
+    ]
+   ],
+   [
+    "equal",
+    414,
+    436,
+    321,
+    343
+   ],
+   [
+    "replace",
+    436,
+    442,
+    343,
+    344,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    442,
+    461,
+    344,
+    363
+   ],
+   [
+    "replace",
+    461,
+    464,
+    363,
+    364,
+    [
+     "MITNC-1.0"
+    ]
+   ],
+   [
+    "equal",
+    464,
+    466,
+    364,
+    366
+   ],
+   [
+    "replace",
+    466,
+    467,
+    366,
+    367,
+    [
+     "- LINUX DO - 新的理想型社区"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "41937ee03f83+2": {
+  "fn": "cuentalibre-app/cuentalibre",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    3,
+    [
+     "<a href=\"https://cuentalibre.es\">",
+     " cuentalibre logo",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    3,
+    4
+   ],
+   [
+    "replace",
+    5,
+    6,
+    4,
+    5,
+    [
+     " cuentalibre "
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    5,
+    6
+   ],
+   [
+    "replace",
+    7,
+    29,
+    6,
+    7,
+    [
+     " Open-source invoicing, expenses and taxes for self-employed workers ( autónomos ) in Spain."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    7,
+    8
+   ],
+   [
+    "replace",
+    30,
+    33,
+    8,
+    9,
+    [
+     " Private by default, free to self-host, auditable down to every VAT box."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    9,
+    10
+   ],
+   [
+    "replace",
+    34,
+    36,
+    10,
+    25,
+    [
+     " Website",
+     " ·",
+     " Try the demo ",
+     " ·",
+     " Docs",
+     " ·",
+     " API",
+     " ·",
+     " AI agents",
+     " ·",
+     " Self-hosting",
+     " ·",
+     " Discord",
+     " ·",
+     " Reddit"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    25,
+    26
+   ],
+   [
+    "replace",
+    37,
+    38,
+    26,
+    27,
+    [
+     " Buy me a coffee"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    27,
+    28
+   ],
+   [
+    "replace",
+    39,
+    87,
+    28,
+    29,
+    [
+     " English · Español "
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    29,
+    30
+   ],
+   [
+    "replace",
+    88,
+    99,
+    30,
+    68,
+    [
+     "The cuentalibre home page: income, expenses, profit, estimated taxes and the filing calendar",
+     "",
+     " Issued invoices",
+     " Invoices : collection status, VAT and withholding at a glance. ",
+     "",
+     " Invoice editor",
+     " Invoice editor : gapless numbering and a PDF in a minute. ",
+     "",
+     " Taxes by quarter",
+     " Taxes : what each quarter owes and the next deadline. ",
+     "",
+     " Form 303",
+     " Form 303 : VAT box by box, computed from your documents. ",
+     "",
+     " Expenses",
+     " Expenses : the autónomo fee, tickets and received invoices with their receipts. ",
+     "",
+     " Banks",
+     " Banks : what you collect and pay each month, and through which account. ",
+     "",
+     " Filing calendar",
+     " Filing calendar : only the forms that apply to you, with their amounts. ",
+     "",
+     " Quarter closing",
+     " Quarter closing : a checklist of what's pending before you file. ",
+     "",
+     " Profit and loss",
+     " Profit and loss : this year against the last, exportable to PDF. ",
+     "",
+     " Home on a phone",
+     " &nbsp;",
+     " Invoices on a phone",
+     " &nbsp;",
+     " Expenses on a phone",
+     " &nbsp;",
+     " Taxes on a phone",
+     "",
+     " And all of it on your phone. "
+    ]
+   ],
+   [
+    "equal",
+    99,
+    106,
+    68,
+    75
+   ],
+   [
+    "replace",
+    106,
+    108,
+    75,
+    77,
+    [
+     "- **Self-hosted**, free forever: run it on your own server (guide).",
+     "- **cuentalibre Cloud**, hosted by us, if you'd rather not run a server."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    120,
+    77,
+    89
+   ],
+   [
+    "replace",
+    120,
+    121,
+    89,
+    90,
+    [
+     "- **🤖 API and agents**: a public REST API with API keys, an OpenAPI document and a ready-made skill so your AI agent can book expenses or prepare invoices for you (see below)."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    126,
+    90,
+    95
+   ],
+   [
+    "replace",
+    126,
+    127,
+    95,
+    96,
+    [
+     "> **Just want to use cuentalibre?** Follow the self-hosting guide to run it on your own server, or sign up at app.cuentalibre.es. The rest of this README is for people who work on its code."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    130,
+    96,
+    99
+   ],
+   [
+    "replace",
+    130,
+    133,
+    99,
+    102,
+    [
+     "- Node.js 26 or newer.",
+     "- pnpm 12 (`corepack enable` picks the version from `package.json`).",
+     "- Docker, for the development database (or your own PostgreSQL 18)."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    168,
+    102,
+    137
+   ],
+   [
+    "replace",
+    168,
+    173,
+    137,
+    142,
+    [
+     "|What|URL|",
+     "|--------------------|---------------------------------------------------------------------------|",
+     "|Web app|http://localhost:5173|",
+     "|API|http://localhost:3000/v1 (OpenAPI)|",
+     "|Public site and docs|http://localhost:4321|"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    180,
+    142,
+    149
+   ],
+   [
+    "replace",
+    180,
+    181,
+    149,
+    150,
+    [
+     "All of these are off by default and set in `apps/api/.env`; `.env.example` documents each one."
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    150,
+    151
+   ],
+   [
+    "replace",
+    182,
+    189,
+    151,
+    158,
+    [
+     "|Feature|Variables|",
+     "|-----------------------------------------------------------------|-----------------------------------------------------------------------------------------------|",
+     "|Sign in with Google|`GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`|",
+     "|Sending email (invoices, verification, password reset)|`SMTP_URL`, `EMAIL_FROM`, `ACCOUNT_EMAIL_FROM`|",
+     "|Files in an S3-compatible bucket instead of local disk|`STORAGE_DRIVER=s3`, `S3_*`|",
+     "|Reporting unexpected errors to Sentry|`SENTRY_DSN`|",
+     "|Reading received invoices and receipts with AI, and the help chat|`AI_MODEL`, `AI_API_KEY`, `AI_BASE_URL`, `AI_SCAN_MONTHLY_DOCUMENTS`, `AI_CHAT_DAILY_QUESTIONS`|"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    214,
+    158,
+    183
+   ],
+   [
+    "replace",
+    214,
+    215,
+    183,
+    184,
+    [
+     "The skill lives in `.agents/skills/cuentalibre`: `SKILL.md` with the rules and workflows, `references/` with every route and field, and `scripts/cuentalibre.sh`, a `curl` wrapper that adds the key."
+    ]
+   ],
+   [
+    "equal",
+    215,
+    216,
+    184,
+    185
+   ],
+   [
+    "replace",
+    216,
+    218,
+    185,
+    187,
+    [
+     "- **Inside this repository** it's already there: Claude Code loads it from `.claude/skills/cuentalibre` (a link to the same folder), and agents that read `.agents/skills` load it from there.",
+     "- **Anywhere else**, install it with the skills CLI, which detects your agents (Claude Code, Codex, Cursor…) and links the skill into each one. Add `-g` to install it for every project:"
+    ]
+   ],
+   [
+    "equal",
+    218,
+    223,
+    187,
+    192
+   ],
+   [
+    "replace",
+    223,
+    224,
+    192,
+    193,
+    [
+     " Or link the folder into your agent's skills directory yourself. For Claude Code: `ln -s \"$PWD/.agents/skills/cuentalibre\" ~/.claude/skills/cuentalibre`."
+    ]
+   ],
+   [
+    "equal",
+    224,
+    225,
+    193,
+    194
+   ],
+   [
+    "replace",
+    225,
+    226,
+    194,
+    195,
+    [
+     "Agents without skills can read the whole reference as one Markdown file, `cuentalibre.es/docs/api.md`, or import the OpenAPI document as actions. The agent guide has the setup for each kind of tool."
+    ]
+   ],
+   [
+    "equal",
+    226,
+    241,
+    195,
+    210
+   ],
+   [
+    "replace",
+    241,
+    242,
+    210,
+    211,
+    [
+     "pnpm workspaces with Turborepo:"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    247,
+    211,
+    216
+   ],
+   [
+    "replace",
+    247,
+    253,
+    216,
+    217,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    255,
+    217,
+    219
+   ],
+   [
+    "replace",
+    255,
+    256,
+    219,
+    220,
+    [
+     "More in apps/api/README.md (endpoints, sync, building the images), deploy/cloud/README.md (how cuentalibre Cloud is operated; not needed to self-host) and AGENTS.md (conventions for contributors and coding agents)."
+    ]
+   ],
+   [
+    "equal",
+    256,
+    270,
+    220,
+    234
+   ],
+   [
+    "replace",
+    270,
+    277,
+    234,
+    235,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    279,
+    235,
+    237
+   ],
+   [
+    "replace",
+    279,
+    280,
+    237,
+    238,
+    [
+     "cuentalibre is free and open source. If you want to help it keep growing, you can sponsor it on GitHub, once or every month, or buy me a coffee."
+    ]
+   ],
+   [
+    "equal",
+    280,
+    282,
+    238,
+    240
+   ],
+   [
+    "replace",
+    282,
+    284,
+    240,
+    241,
+    [
+     "AGPL-3.0. cuentalibre is provided as is, without any warranty, and is not tax advice: check the figures before you file."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "4991dbed174d+2": {
+  "fn": "darkzOGx/open-cold-email",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "CI · MIT license · Try the demo · Self-host with Docker · Migration guide"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "**Open Cold Email is a self-hosted, open-source cold email platform with 28-day email warmup, multi-step sequences, a unified inbox and optional AI replies.** It combines darkzBOX and darkzwarmer in one workspace."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "Open Cold Email overview showing a 30-day campaign report and the remaining mailbox capacity after warmup and reply reservations"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "Looking for a self-hosted **Instantly.ai or Smartlead alternative**? Compare the workflows. This version is designed for one administrator managing multiple mailboxes. You bring your own mail service and control where the data lives."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    23,
+    11,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     "Open 127.0.0.1:3000. The demo starts a temporary PostgreSQL-compatible database in memory, applies the application migrations and loads fictional contacts. It needs no Docker, Redis, login, API key or email account. **Email delivery and external integrations are disabled.** Stop with Ctrl+C to discard the workspace."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    35,
+    24,
+    35
+   ],
+   [
+    "replace",
+    35,
+    37,
+    35,
+    36,
+    [
+     " See the mobile layout "
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    36,
+    37
+   ],
+   [
+    "replace",
+    38,
+    45,
+    37,
+    40,
+    [
+     " Mobile overview and email performance chart",
+     " Mobile warmup plan in dark mode",
+     " Mobile Unibox with unread messages, reminders and outcomes"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    40,
+    43
+   ],
+   [
+    "replace",
+    48,
+    49,
+    43,
+    44,
+    [
+     "For a persistent installation, use a fresh checkout and Docker with a current Compose plugin. The setup script runs on Node.js 24. On Linux you can also run setup entirely in Docker. Stop the demo first if it occupies port 3000. If you already use either original project, read the migration guide before configuring a database."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    57,
+    44,
+    52
+   ],
+   [
+    "replace",
+    57,
+    58,
+    52,
+    53,
+    [
+     "Open localhost:3000. Sign in with `ADMIN_USERNAME` and `ADMIN_PASSWORD` from the generated `.env`. The setup script refuses to overwrite an existing file. Back up the file privately alongside the database. You need the original encryption key to recover stored mailbox credentials."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    65,
+    53,
+    60
+   ],
+   [
+    "replace",
+    65,
+    66,
+    60,
+    61,
+    [
+     "3. **Set up the public URL.** Follow the HTTPS guide for reachable unsubscribe links. Configure mail authentication and check your provider’s sending rules."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    71,
+    61,
+    66
+   ],
+   [
+    "replace",
+    71,
+    72,
+    66,
+    67,
+    [
+     "Configuration, updates, backups and troubleshooting →"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    81,
+    67,
+    76
+   ],
+   [
+    "replace",
+    81,
+    82,
+    76,
+    77,
+    [
+     "SMTP and IMAP mailboxes with usage, warmup reservations, reply reserves and available campaign slots"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    77,
+    78
+   ],
+   [
+    "replace",
+    83,
+    84,
+    78,
+    79,
+    [
+     "A reservation is written to Postgres before SMTP starts. If delivery cannot be confirmed, the attempt stays on hold. The worker never automatically resends it. Expand **Unconfirmed sends** on the campaign to find the mailbox, UTC time, subject and message ID, or export the full list. Check those details against the provider’s records."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    89,
+    79,
+    84
+   ],
+   [
+    "replace",
+    89,
+    90,
+    84,
+    85,
+    [
+     "The 28-day email warmup schedule for six mailboxes in dark mode, including a disabled plan and several ramp stages"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    96,
+    85,
+    91
+   ],
+   [
+    "replace",
+    96,
+    98,
+    91,
+    92,
+    [
+     " See the routing history "
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    92,
+    93
+   ],
+   [
+    "replace",
+    99,
+    102,
+    93,
+    94,
+    [
+     "Weekly routing checks observed by IMAP and the most recent check attempts"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    109,
+    94,
+    101
+   ],
+   [
+    "replace",
+    109,
+    110,
+    101,
+    102,
+    [
+     "Cold email sequence editor with two weighted variants, personalized copy and a four-day follow-up"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    113,
+    102,
+    105
+   ],
+   [
+    "replace",
+    113,
+    115,
+    105,
+    106,
+    [
+     " See sender selection and the capacity forecast "
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    106,
+    107
+   ],
+   [
+    "replace",
+    116,
+    119,
+    107,
+    108,
+    [
+     "Launch review with selected sending mailboxes, daily limits and an estimate of new contacts and follow-ups"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    128,
+    108,
+    117
+   ],
+   [
+    "replace",
+    128,
+    129,
+    117,
+    118,
+    [
+     "Delivery plan with searchable contacts, the next scheduled step, sender assignment and reasons for waiting"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    136,
+    118,
+    125
+   ],
+   [
+    "replace",
+    136,
+    138,
+    125,
+    126,
+    [
+     " See a personalized A/B preview "
+    ]
+   ],
+   [
+    "equal",
+    138,
+    139,
+    126,
+    127
+   ],
+   [
+    "replace",
+    139,
+    142,
+    127,
+    128,
+    [
+     "Personalized A/B subject lines and a downloadable .eml sample for each variant"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    145,
+    128,
+    131
+   ],
+   [
+    "replace",
+    145,
+    146,
+    131,
+    132,
+    [
+     "Try example-leads.csv in the demo. It includes a quoted company name and an empty city. The example domains are for testing only."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    153,
+    132,
+    139
+   ],
+   [
+    "replace",
+    153,
+    161,
+    139,
+    147,
+    [
+     "|In the message|Result|",
+     "|---|---|",
+     "|`{{firstName}}`|Use the contact’s first name. A missing value appears in launch review.|",
+     "|`{{companyName}}`|Use the standard company column.|",
+     "|`{{city}}`|Read the custom `var:city` column.|",
+     "|`{{city\\|your area}}`|Use the fallback if the field is empty.|",
+     "|`{Hi\\|Hello}`|Pick one greeting when sending.|",
+     "|`{{email}}`|Insert the contact’s saved address.|"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    164,
+    147,
+    150
+   ],
+   [
+    "replace",
+    164,
+    165,
+    150,
+    151,
+    [
+     "**Leads → Blocklist** applies across campaigns. A hard bounce or unsubscribe remains suppressed if you later delete the contact. Export all matching exclusions across pages, then import the blocklist before moving contacts. The separate Leads export includes outcomes, reminders and custom fields."
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    151,
+    152
+   ],
+   [
+    "replace",
+    166,
+    168,
+    152,
+    153,
+    [
+     " See contacts and campaign status "
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    153,
+    154
+   ],
+   [
+    "replace",
+    169,
+    172,
+    154,
+    155,
+    [
+     "Lead management with CSV import, campaign filters, search, statuses and a workspace blocklist"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    175,
+    155,
+    158
+   ],
+   [
+    "replace",
+    175,
+    177,
+    158,
+    159,
+    [
+     " See profile discovery with fictional data "
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    159,
+    160
+   ],
+   [
+    "replace",
+    178,
+    181,
+    160,
+    161,
+    [
+     "Review public profile search results, choose a draft and confirm addresses before importing"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    186,
+    161,
+    166
+   ],
+   [
+    "replace",
+    186,
+    187,
+    166,
+    167,
+    [
+     "Unibox in dark mode showing a conversation, outcomes, follow-up reminders and an editable suggested reply"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    167,
+    168
+   ],
+   [
+    "replace",
+    188,
+    189,
+    168,
+    169,
+    [
+     "Templates work without an AI provider. For assisted writing, save an Anthropic API key under **Settings → AI replies**. **AI draft** lets you review and edit a suggestion. Automatic replies require a separate opt-in. Review what leaves the server before enabling either path."
+    ]
+   ],
+   [
+    "equal",
+    189,
+    196,
+    169,
+    176
+   ],
+   [
+    "replace",
+    196,
+    198,
+    176,
+    177,
+    [
+     " See campaign analytics, reply outcomes and CSV export "
+    ]
+   ],
+   [
+    "equal",
+    198,
+    199,
+    177,
+    178
+   ],
+   [
+    "replace",
+    199,
+    202,
+    178,
+    179,
+    [
+     "Analytics view comparing sends, opens, replies, bounces and the current outcome of each conversation"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    209,
+    179,
+    186
+   ],
+   [
+    "replace",
+    209,
+    210,
+    186,
+    187,
+    [
+     "**Does it support Gmail?** It supports SMTP and IMAP, plus optional Google OAuth for connecting a Gmail mailbox. The workspace administrator still signs in separately. See mailbox setup."
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    187,
+    188
+   ],
+   [
+    "replace",
+    211,
+    212,
+    188,
+    189,
+    [
+     "**Can I migrate from the original repositories?** Yes. Use a copy of your darkzBOX web database or archive a darkzwarmer SQLite snapshot. Review what carries over before switching workers."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    215,
+    189,
+    192
+   ],
+   [
+    "replace",
+    215,
+    216,
+    192,
+    193,
+    [
+     "**How do I handle unsubscribes?** With a public HTTPS origin, campaign mail includes an unsubscribe link and one-click list headers. On local HTTP the footer asks the recipient to reply with “unsubscribe”. Check the provider requirements and limitations."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    221,
+    193,
+    198
+   ],
+   [
+    "replace",
+    221,
+    226,
+    198,
+    203,
+    [
+     "- Contributing and running tests",
+     "- Setup and operating guide",
+     "- Migration from darkzBOX and darkzwarmer",
+     "- Hosted product comparison",
+     "- Reporting a security issue"
+    ]
+   ],
+   [
+    "equal",
+    226,
+    228,
+    203,
+    205
+   ],
+   [
+    "replace",
+    228,
+    232,
+    205,
+    206,
+    [
+     "Released under the MIT License. The project adapts the darkzBOX web application and the darkzwarmer schedule and dashboard artwork. Original notices are preserved for darkzBOX and darkzwarmer. The separately licensed Python scraper from darkzBOX is excluded."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "d89911eeecea+2": {
+  "fn": "SiyabongaDlamini/YOU",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "YOU Logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " YOU Arrange Your Life "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    9,
+    4,
+    5,
+    [
+     " A calm, paper-crafted, open-source desktop studio for the 9×9 Harada Method (Mandala Chart), daily habit execution, and voice-controlled life planning — backed by portable single-file <code>.mmb</code> SQLite databases. "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    5,
+    6
+   ],
+   [
+    "replace",
+    10,
+    27,
+    6,
+    19,
+    [
+     " <a href=\"https://github.com/SiyabongaDlamini/YOU/releases/latest\">",
+     " Latest Release",
+     " </a>",
+     " <a href=\"./LICENSE\">",
+     " GPLv3 License",
+     " </a>",
+     " Platforms",
+     " <a href=\"./FORMAT.md\">",
+     " Local SQLite .mmb",
+     " </a>",
+     " <a href=\"https://github.com/sponsors/SiyabongaDlamini\">",
+     " Sponsor YOU",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    30,
+    19,
+    22
+   ],
+   [
+    "replace",
+    30,
+    31,
+    22,
+    23,
+    [
+     "Grab the latest standalone desktop installer from **GitHub Releases**:"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    23,
+    24
+   ],
+   [
+    "replace",
+    32,
+    37,
+    24,
+    29,
+    [
+     "|Platform|Installer|Architecture|",
+     "|---|---|---|",
+     "|**macOS**|`.dmg`|Apple Silicon (`arm64`) & Intel (`x64`)|",
+     "|**Windows**|`.exe` (NSIS Installer)|64-bit (`x64`)|",
+     "|**Linux**|`.AppImage` & `.deb`|64-bit (`x64`)|"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    41,
+    29,
+    33
+   ],
+   [
+    "delete",
+    41,
+    43,
+    33,
+    33
+   ],
+   [
+    "equal",
+    43,
+    49,
+    33,
+    39
+   ],
+   [
+    "replace",
+    49,
+    50,
+    39,
+    40,
+    [
+     "YOU Full-Screen 9x9 Harada Mandala Sheet"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    54,
+    40,
+    44
+   ],
+   [
+    "replace",
+    54,
+    55,
+    44,
+    45,
+    [
+     "YOU Today Routine Check Sheet and Micro-Journal"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    59,
+    45,
+    49
+   ],
+   [
+    "replace",
+    59,
+    62,
+    49,
+    50,
+    [
+     "YOU 365-Day Heatmaps and Pillar Telemetry"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    73,
+    50,
+    61
+   ],
+   [
+    "replace",
+    73,
+    74,
+    61,
+    62,
+    [
+     "- **Portable Single-File `.mmb` SQLite Vault** — All charts, habits, streaks, journals, snapshots, reminders, and theme settings live inside one clean `.mmb` SQLite file (zero `-wal`/`-shm` sidecars) stored in any folder you choose (`~/Documents/YOU/` by default). Drop it onto a flash drive, reload it anytime, double-click `.mmb` files to open directly in YOU, or export AES-256-GCM encrypted `.mmb.enc` backups. Read the full open spec in **FORMAT.md**."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    76,
+    62,
+    64
+   ],
+   [
+    "delete",
+    76,
+    78,
+    64,
+    64
+   ],
+   [
+    "equal",
+    78,
+    108,
+    64,
+    94
+   ],
+   [
+    "replace",
+    108,
+    112,
+    94,
+    95,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    118,
+    95,
+    101
+   ],
+   [
+    "delete",
+    118,
+    120,
+    101,
+    101
+   ],
+   [
+    "equal",
+    120,
+    133,
+    101,
+    114
+   ],
+   [
+    "replace",
+    133,
+    139,
+    114,
+    115,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    147,
+    115,
+    123
+   ],
+   [
+    "replace",
+    147,
+    152,
+    123,
+    124,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    154,
+    124,
+    126
+   ],
+   [
+    "delete",
+    154,
+    156,
+    126,
+    126
+   ],
+   [
+    "equal",
+    156,
+    157,
+    126,
+    127
+   ],
+   [
+    "replace",
+    157,
+    162,
+    127,
+    128,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    163,
+    128,
+    129
+   ],
+   [
+    "replace",
+    163,
+    169,
+    129,
+    133,
+    [
+     "- **Report bugs & UX rough edges** via GitHub Issues",
+     "- **Add new tactile paper themes** in `src/themes.ts`",
+     "- **Extend YOU Agent skills** in `electron/agent.ts`",
+     "- **Improve Windows & Linux desktop integration** in `electron/main.ts`"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    176,
+    133,
+    140
+   ],
+   [
+    "replace",
+    176,
+    177,
+    140,
+    141,
+    [
+     "- **GitHub Sponsors (0% platform fee):** Sponsor @SiyabongaDlamini on GitHub"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    179,
+    141,
+    143
+   ],
+   [
+    "delete",
+    179,
+    181,
+    143,
+    143
+   ],
+   [
+    "equal",
+    181,
+    182,
+    143,
+    144
+   ],
+   [
+    "replace",
+    182,
+    184,
+    144,
+    145,
+    [
+     "Licensed under the **GNU General Public License v3.0 (`GPL-3.0-only`)**. See LICENSE for details."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "10b077bb9238+2": {
+  "fn": "Haise232/aetherfall-mmo",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Escudo de Valdoria"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    11,
+    1,
+    9
+   ],
+   [
+    "replace",
+    11,
+    12,
+    9,
+    10,
+    [
+     "Jugar la beta"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    10,
+    11
+   ],
+   [
+    "replace",
+    13,
+    19,
+    11,
+    14,
+    [
+     "Estado",
+     "Licencia",
+     "Versión"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    14,
+    15
+   ],
+   [
+    "replace",
+    20,
+    27,
+    15,
+    22,
+    [
+     "TypeScript",
+     "Three.js",
+     "Vite",
+     "Node.js",
+     "WebSocket",
+     "SQLite",
+     "Cloudflare Tunnel"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    22,
+    23
+   ],
+   [
+    "replace",
+    28,
+    29,
+    23,
+    24,
+    [
+     "**Jugar** · **Capturas** · **Características** · **Arquitectura** · **Instalación** · **Cómo se hizo** · **Créditos**"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    24,
+    25
+   ],
+   [
+    "replace",
+    30,
+    31,
+    25,
+    26,
+    [
+     "La Plaza Mayor de Valdoria con su fuente, puestos y vecinos"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    26,
+    27
+   ],
+   [
+    "replace",
+    32,
+    39,
+    27,
+    28,
+    [
+     " Plaza Mayor · fuente, puestos del mercado, vecinos paseando, minimapa con el barrio actual y la misión en curso "
+    ]
+   ],
+   [
+    "equal",
+    39,
+    42,
+    28,
+    31
+   ],
+   [
+    "replace",
+    42,
+    59,
+    31,
+    32,
+    [
+     "（目录 15 行略）"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    66,
+    32,
+    39
+   ],
+   [
+    "replace",
+    66,
+    67,
+    39,
+    40,
+    [
+     "Casi todo lo que se ve y se oye (ciudad, castillo, efectos, interfaz, sonido ambiente) se genera por código: geometrías básicas, texturas de canvas y audio sintetizado con WebAudio. Los modelos de personajes y criaturas son de terceros con licencias libres (ver Créditos)."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    70,
+    40,
+    43
+   ],
+   [
+    "delete",
+    70,
+    72,
+    43,
+    43
+   ],
+   [
+    "equal",
+    72,
+    74,
+    43,
+    45
+   ],
+   [
+    "replace",
+    74,
+    76,
+    45,
+    46,
+    [
+     "### hose-combines-features-advantage.trycloudflare.com"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    46,
+    47
+   ],
+   [
+    "replace",
+    77,
+    83,
+    47,
+    48,
+    [
+     " Mientras la beta no tenga dominio propio, la dirección cambia cuando se reinicia el servidor. "
+    ]
+   ],
+   [
+    "equal",
+    83,
+    88,
+    48,
+    53
+   ],
+   [
+    "replace",
+    88,
+    89,
+    53,
+    54,
+    [
+     "Funciona en navegadores de escritorio con WebGL (Chrome, Firefox, Edge y Safari). Si el enlace no responde, la beta está apagada: puedes ejecutarla en local."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    54,
+    55
+   ],
+   [
+    "replace",
+    90,
+    92,
+    55,
+    56,
+    [
+     " Controles "
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    56,
+    57
+   ],
+   [
+    "replace",
+    93,
+    96,
+    57,
+    58,
+    [
+     "|Tecla|Acción|"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    58,
+    59
+   ],
+   [
+    "replace",
+    97,
+    114,
+    59,
+    72,
+    [
+     "|W A S D|Moverte|",
+     "|Espacio|Saltar (subir, con la escoba; Shift baja)|",
+     "|Shift o Q|Esquivar rodando (a pie)|",
+     "|Ratón|Arrastrar para girar la cámara; rueda para el zoom|",
+     "|Clic|Atacar, seleccionar o, en el suelo, caminar hasta allí|",
+     "|Tab|Cambiar de objetivo|",
+     "|1 – 4|Habilidades (la 4 es la definitiva)|",
+     "|R|Montar o desmontar (también barcas, en el agua)|",
+     "|E|Hablar, sentarse o trabajar en tu oficio|",
+     "|F|Rezar ante la estatua de la diosa|",
+     "|I · K · J · M|Inventario, habilidades, diario de misiones y mapa|",
+     "|V|Bloquear el ratón (modo apuntado)|",
+     "|Enter|Chat y gestos: `/saludar`, `/aplaudir`, `/vitorear`, `/sentarse`, `/tumbarse`|"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    117,
+    72,
+    75
+   ],
+   [
+    "replace",
+    117,
+    159,
+    75,
+    98,
+    [
+     " Pantalla de inicio de sesión sobre la ciudad de noche",
+     " Inicio de sesión · cuentas aprobadas por un administrador ",
+     "",
+     " Ventana de habilidades del Caballero",
+     " Habilidades · rangos de clase, tres opciones por casilla y definitiva ",
+     "",
+     " Casa de subastas con órdenes de compra y venta",
+     " Casa de subastas · los jugadores ponen precio a sus materiales ",
+     "",
+     " Inventario con una hierba de calidad épica",
+     " Inventario · ficha, equipo, oficio y mochila con rarezas ",
+     "",
+     " Mata de hierbas rica brillando junto al lago",
+     " Recolección · los puntos ricos brillan del color de su rareza ",
+     "",
+     " Jugador a caballo por la Plaza Mayor",
+     " Monturas · caballo, corcel sagrado, cabra, pantera y escoba voladora ",
+     "",
+     " Callejón del Barrio Viejo con casas de entramado",
+     " Barrio Viejo · cada barrio tiene su estandarte, colores y vida ",
+     "",
+     " Panel de administración con eventos del mundo",
+     " Panel de administración · solicitudes, cuentas, expulsiones, avisos y eventos "
+    ]
+   ],
+   [
+    "equal",
+    159,
+    161,
+    98,
+    100
+   ],
+   [
+    "delete",
+    161,
+    163,
+    100,
+    100
+   ],
+   [
+    "equal",
+    163,
+    168,
+    100,
+    105
+   ],
+   [
+    "replace",
+    168,
+    169,
+    105,
+    106,
+    [
+     "|Función|Descripción|"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    170,
+    106,
+    107
+   ],
+   [
+    "replace",
+    170,
+    181,
+    107,
+    118,
+    [
+     "|**Seis barrios**|Plaza Mayor, Recinto del Castillo, Barrio de la Catedral, del Gremio, Viejo y del Yunque, con estandarte y rótulo al entrar|",
+     "|**Castillo habitable**|Gran salón del trono con la Reina Isolda, Sala de los Portales y Biblioteca Real|",
+     "|**Catedral transitable**|Nave hueca con la estatua de la diosa al fondo|",
+     "|**Interiores**|El Gremio y las casas-taller se pueden entrar y tienen muebles y colisiones|",
+     "|**Parques y descanso**|Sentado recuperas vida más deprisa; los vecinos pasean, charlan y se sientan|",
+     "|**Lago y nado**|Se nada (más lento y sin atacar); hay peces, juncos y nenúfares|",
+     "|**Día y noche**|Ciclo de 24 minutos compartido por todos: sol, luna, estrellas, nubes, farolas, luciérnagas y ventanas encendidas|",
+     "|**Sonido ambiente**|Agua, pájaros, grillos, viento, oleaje y gaviotas sintetizados en el navegador|",
+     "|**Cumbres de Hierro y Forjahonda**|Camino hasta la Bocamina y escalera que baja a una capital minera subterránea con forja, lava y mina|",
+     "|**Aldamar y Puerto Escama**|Continente con islas, capital tropical con palacio y mercado de especias, faro y pecio|",
+     "|**Barcos de línea**|Dos líneas con horario fijo que unen el puerto con las islas; se viaja a bordo|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    184,
+    118,
+    121
+   ],
+   [
+    "replace",
+    184,
+    185,
+    121,
+    122,
+    [
+     "|Función|Descripción|"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    122,
+    123
+   ],
+   [
+    "replace",
+    186,
+    195,
+    123,
+    132,
+    [
+     "|**Cuatro clases**|Caballero, Bárbaro, Mago y Pícaro, con habilidades, pasiva y montura propias|",
+     "|**Bendición de la diosa**|Rezar 21 s transforma al Caballero en **Paladín** y al Mago en **Mago de la Luz**|",
+     "|**Árbol de habilidades**|Tres casillas con tres opciones cada una, definitiva y rangos|",
+     "|**Rangos de clase**|Títulos por nivel con bonificación de vida y daño|",
+     "|**Elementos**|Fuego, escarcha, rayo, arcano, luz, sombra y físico, con quemadura, ralentización y cadena de rayo|",
+     "|**Esquiva y combo**|Rodada con invulnerabilidad breve; el tercer golpe seguido pega más y empuja|",
+     "|**Enemigos por niveles**|Lobo, jabalí, araña, bandido, esqueleto y trol, cada uno con su ataque anunciado y su IA|",
+     "|**Jefe dragón**|Vermithrax despierta con un evento del panel; quien más ayuda a derrotarlo gana la montura voladora|",
+     "|**Monturas**|Caballo, corcel sagrado, cabra montesa, pantera sombría, escoba voladora, dragón y barcas|"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    198,
+    132,
+    135
+   ],
+   [
+    "replace",
+    198,
+    199,
+    135,
+    136,
+    [
+     "|Función|Descripción|"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    136,
+    137
+   ],
+   [
+    "replace",
+    200,
+    206,
+    137,
+    143,
+    [
+     "|**Cuatro oficios**|Pescador, Peletero, Recolector y Minero, con herramienta, animación y nivel propios|",
+     "|**Pesca con picada**|El servidor programa la picada; hay que pulsar a tiempo. Cañas, barcas y pesca de altura|",
+     "|**Rarezas**|Común, poco común, rara, épica y legendaria; los puntos ricos brillan|",
+     "|**Casa de subastas**|Órdenes de compra y venta entre jugadores, tablón de precios y moneda propia (besantes)|",
+     "|**Tiendas**|Cañas, barcas y compra de pescado en la Lonja|",
+     "|**Misiones**|Cadena principal y secundarias, NPCs con diálogo, marcador `!`, flecha guía y diario|"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    209,
+    143,
+    146
+   ],
+   [
+    "replace",
+    209,
+    210,
+    146,
+    147,
+    [
+     "|Función|Descripción|"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    147,
+    148
+   ],
+   [
+    "replace",
+    211,
+    217,
+    148,
+    152,
+    [
+     "|**Solicitudes**|Aceptar o rechazar cuentas; al aceptar se genera una contraseña temporal|",
+     "|**Cuentas y conectados**|Contraseña temporal nueva, bloquear, ver quién juega y expulsar|",
+     "|**Eventos del mundo**|Doble experiencia, doble recolección, luna de lobos y ataque del dragón|",
+     "|**Avisos**|Cartel grande en pantalla para todos los conectados|"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    226,
+    152,
+    161
+   ],
+   [
+    "replace",
+    226,
+    246,
+    161,
+    162,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    256,
+    162,
+    172
+   ],
+   [
+    "replace",
+    256,
+    257,
+    172,
+    173,
+    [
+     "Detalle completo en `AGENTS.md` y en los ADR."
+    ]
+   ],
+   [
+    "equal",
+    257,
+    264,
+    173,
+    180
+   ],
+   [
+    "replace",
+    264,
+    269,
+    180,
+    181,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    270,
+    181,
+    182
+   ],
+   [
+    "delete",
+    270,
+    272,
+    182,
+    182
+   ],
+   [
+    "equal",
+    272,
+    275,
+    182,
+    185
+   ],
+   [
+    "replace",
+    275,
+    276,
+    185,
+    186,
+    [
+     "|Medida|Detalle|Dónde|"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    186,
+    187
+   ],
+   [
+    "replace",
+    277,
+    288,
+    187,
+    196,
+    [
+     "|**Servidor autoritativo**|El cliente no decide daño, botín, posición ni dinero; el servidor valida distancias, enfriamientos, oficio, herramienta y saldo|`apps/server/src/zone.ts`|",
+     "|**Contraseñas**|scrypt con sal aleatoria por cuenta, calculado de forma asíncrona|`apps/server/src/auth.ts`|",
+     "|**Sesiones**|Token aleatorio, guardado solo como hash SHA-256 y válido 30 días|`auth.ts`, `store.ts`|",
+     "|**Fuerza bruta**|Bloqueo de 1 minuto tras 5 fallos|`auth.ts`|",
+     "|**Beta por invitación**|Las cuentas nuevas no entran hasta que un administrador las aprueba; la contraseña temporal obliga a cambiarla|`auth.ts`, `ui/admin.ts`|",
+     "|**Límites de red**|Mensajes de 1 KB como máximo, 200 conexiones y 6 por IP real (`CF-Connecting-IP`); conexiones muertas fuera a los 30 s|`apps/server/src/main.ts`|",
+     "|**Cabeceras HTTP**|`X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy` y `Permissions-Policy`|`apps/server/src/http.ts`|",
+     "|**HTTPS sin puertos abiertos**|El servidor solo escucha en `127.0.0.1`; desde Internet se entra únicamente por Cloudflare Tunnel|`deploy/`|",
+     "|**Aislamiento del proceso**|systemd: código de solo lectura, solo escribe en `apps/server/data` y sin privilegios|`deploy/valdoria.service`|"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    297,
+    196,
+    205
+   ],
+   [
+    "replace",
+    297,
+    305,
+    205,
+    206,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    305,
+    306,
+    206,
+    207
+   ],
+   [
+    "delete",
+    306,
+    308,
+    207,
+    207
+   ],
+   [
+    "equal",
+    308,
+    317,
+    207,
+    216
+   ],
+   [
+    "replace",
+    317,
+    323,
+    216,
+    217,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    323,
+    336,
+    217,
+    230
+   ],
+   [
+    "delete",
+    336,
+    338,
+    230,
+    230
+   ],
+   [
+    "equal",
+    338,
+    340,
+    230,
+    232
+   ],
+   [
+    "replace",
+    340,
+    342,
+    232,
+    233,
+    [
+     " Servidor (todas opcionales) "
+    ]
+   ],
+   [
+    "equal",
+    342,
+    343,
+    233,
+    234
+   ],
+   [
+    "replace",
+    343,
+    346,
+    234,
+    235,
+    [
+     "|Variable|Por defecto|Descripción|"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    347,
+    235,
+    236
+   ],
+   [
+    "replace",
+    347,
+    358,
+    236,
+    247,
+    [
+     "|`PORT`|`8787`|Puerto HTTP y WebSocket|",
+     "|`HOST`|`0.0.0.0`|Interfaz; detrás del túnel se usa `127.0.0.1`|",
+     "|`DB_PATH`|`data/game.db`|Base de datos SQLite|",
+     "|`ADMIN_PASSWORD`|`admin`|Contraseña de `admin` al crearla por primera vez|",
+     "|`ADMIN_RESET`|-|`1` devuelve `admin` a la contraseña inicial y obliga a cambiarla|",
+     "|`ALLOW_GUEST`|-|`1` permite entrar sin cuenta (solo pruebas locales)|",
+     "|`MAX_CONN` / `MAX_PER_IP`|`200` / `6`|Conexiones simultáneas en total y por IP|",
+     "|`BACKUP_DIR` / `BACKUP_KEEP`|`data/backups` / `14`|Carpeta de copias y cuántas se guardan|",
+     "|`STATIC_DIR`|`apps/client/dist`|Página compilada que sirve el servidor|",
+     "|`WS_DEFLATE`|activado|`0` apaga la compresión del WebSocket|",
+     "|`DEBUG_TICK`|-|`1` imprime cada 5 s el tiempo por ciclo, la CPU y el ancho de banda|"
+    ]
+   ],
+   [
+    "equal",
+    358,
+    361,
+    247,
+    250
+   ],
+   [
+    "delete",
+    361,
+    365,
+    250,
+    250
+   ],
+   [
+    "equal",
+    365,
+    367,
+    250,
+    252
+   ],
+   [
+    "replace",
+    367,
+    368,
+    252,
+    253,
+    [
+     "|Comando|Descripción|"
+    ]
+   ],
+   [
+    "equal",
+    368,
+    369,
+    253,
+    254
+   ],
+   [
+    "replace",
+    369,
+    373,
+    254,
+    258,
+    [
+     "|`npm run dev`|Servidor (8787) y cliente Vite (5173) con recarga en caliente|",
+     "|`npm run typecheck`|Comprueba los tipos de todo el monorepo (`tsc -b`)|",
+     "|`npm run build`|Comprueba tipos y compila el cliente en `apps/client/dist`|",
+     "|`npm start`|Servidor de producción|"
+    ]
+   ],
+   [
+    "equal",
+    373,
+    374,
+    258,
+    259
+   ],
+   [
+    "replace",
+    374,
+    378,
+    259,
+    260,
+    [
+     " Comprobaciones automáticas y medidas "
+    ]
+   ],
+   [
+    "equal",
+    378,
+    381,
+    260,
+    263
+   ],
+   [
+    "replace",
+    381,
+    382,
+    263,
+    264,
+    [
+     "|Comando|Qué comprueba|"
+    ]
+   ],
+   [
+    "equal",
+    382,
+    383,
+    264,
+    265
+   ],
+   [
+    "replace",
+    383,
+    392,
+    265,
+    274,
+    [
+     "|`npx tsx tools/bots/quest-check.ts`|Misiones|",
+     "|`npx tsx tools/bots/gather-check.ts`|Oficios y recolección|",
+     "|`npx tsx tools/bots/market-check.ts`|Casa de subastas|",
+     "|`npx tsx tools/bots/combat-check.ts`|Combate, esquiva y ataques anunciados|",
+     "|`npx tsx tools/bots/deep-check.ts`|Cumbres y Forjahonda|",
+     "|`npx tsx tools/bots/isles-check.ts`|Salas del castillo, portales, mar, barcas y tiendas|",
+     "|`npx tsx tools/bots/ships-check.ts`|Barcos de línea|",
+     "|`npx tsx tools/bots/bench-step.ts`|Tiempo por ciclo y ancho de banda con 25, 50 y 100 jugadores|",
+     "|`npx tsx tools/bots/load.ts`|Bots conectados a un servidor real (con `ALLOW_GUEST=1`)|"
+    ]
+   ],
+   [
+    "equal",
+    392,
+    393,
+    274,
+    275
+   ],
+   [
+    "replace",
+    393,
+    398,
+    275,
+    276,
+    [
+     "Las medidas de rendimiento y sus cuellos de botella están en `docs/rendimiento.md`. Son de 2026-11-16, anteriores a varias optimizaciones de red (interés por área), así que conviene volver a medir."
+    ]
+   ],
+   [
+    "equal",
+    398,
+    416,
+    276,
+    294
+   ],
+   [
+    "delete",
+    416,
+    418,
+    294,
+    294
+   ],
+   [
+    "equal",
+    418,
+    426,
+    294,
+    302
+   ],
+   [
+    "replace",
+    426,
+    427,
+    302,
+    303,
+    [
+     "|Capa|Tecnología|Declarado|Instalado|"
+    ]
+   ],
+   [
+    "equal",
+    427,
+    428,
+    303,
+    304
+   ],
+   [
+    "replace",
+    428,
+    445,
+    304,
+    321,
+    [
+     "|Lenguaje|TypeScript estricto (`strict`, `noUncheckedIndexedAccess`, objetivo ES2022, referencias de proyecto con `tsc -b`)|`^5.6.0`|5.9.3|",
+     "|Cliente|Three.js|`^0.170.0`|0.170.0|",
+     "||`@types/three`|`^0.170.0`|0.170.0|",
+     "||Vite|`^6.0.0`|6.4.6|",
+     "||Tipografías `@fontsource-variable/grenze-gotisch` y `@fontsource/alegreya-sans`|`^5.3.0`|5.3.0|",
+     "||Interfaz|DOM y CSS propios, sin framework|-|",
+     "||Audio|WebAudio sintetizado (sin ficheros de sonido, salvo la música de rezo)|-|",
+     "|Servidor|Node.js|22|-|",
+     "||`ws` (WebSocket)|`^8.18.0`|8.23.0|",
+     "||`tsx` (ejecuta TypeScript)|`^4.19.0`|4.23.15|",
+     "||`node:sqlite` y `node:crypto` (módulos de Node)|-|-|",
+     "|Base de datos|SQLite, con migración automática de columnas en `store.ts`|-|-|",
+     "|Monorepo|npm workspaces (`packages/*`, `apps/*`)|-|-|",
+     "|Utilidades|`concurrently` (arranque conjunto en desarrollo)|`^9.2.5`|9.2.5|",
+     "||`@types/node`|`^22.0.0`|22.20.5|",
+     "|Despliegue|systemd + Cloudflare Tunnel (`cloudflared`), guiones en Bash y un trozo de Python 3 en `publicar-direccion.sh`|-|-|",
+     "|Documentación|Markdown, Mermaid, notas en una bóveda de Obsidian (`memoria/`)|-|-|"
+    ]
+   ],
+   [
+    "equal",
+    445,
+    465,
+    321,
+    341
+   ],
+   [
+    "replace",
+    465,
+    479,
+    341,
+    342,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    479,
+    494,
+    342,
+    357
+   ],
+   [
+    "replace",
+    494,
+    495,
+    357,
+    358,
+    [
+     "|Fecha|Ronda|Agentes y reparto|"
+    ]
+   ],
+   [
+    "equal",
+    495,
+    496,
+    358,
+    359
+   ],
+   [
+    "replace",
+    496,
+    508,
+    359,
+    371,
+    [
+     "|17 nov|Casa de subastas|`agent-organizer` hizo el plan. Luego, a la vez: `backend-developer` (libro de órdenes, casado precio-tiempo y transacciones SQLite en `apps/server/src/market.ts`), `frontend-developer` (ventana de la subasta en `ui/market.ts`) y `game-developer` (plaza del mercado en 3D: mostrador, tablón de precios y puestos)|",
+     "|17 nov|Parques|`game-developer`: aspecto 3D de los cuatro parques de barrio y de sus vecinos, sobre las huellas de colisión de `parks.ts`|",
+     "|17 nov|Monturas|`game-developer`: rediseño de caballo, corcel, cabra, pantera y escoba, con sus andares|",
+     "|17 nov|Sonido ambiente|`game-developer`: agua, pájaros, grillos, viento y hojas sintetizados con WebAudio (`world/ambience.ts`)|",
+     "|17 nov|Dragón (2 en paralelo)|`game-developer` n.º 1: modelo, animación por huesos y aliento de fuego (`models/dragon.ts`, `dragonFx.ts`). `game-developer` n.º 2: silla de montar, sonido e integración en `main.ts`|",
+     "|18 nov|Enemigos y lago (3 en paralelo)|`game-developer`: animales (lobo, jabalí, araña) · humanoides (bandido, esqueleto, trol) · lago con shader propio y animación de nado|",
+     "|18 nov|Red (2 en paralelo)|`general-purpose`: servidor con snapshots por radio de visión y campos fijos enviados una sola vez (de unos 160 KB/s a una fracción) · cliente con interpolación y control con el ratón|",
+     "|18 nov|Arreglo|`general-purpose`: el personaje retrocedía dos pasos al parar (reconciliación de la predicción)|",
+     "|18 nov|Noche y combate (3 en paralelo)|`general-purpose`: iluminación nocturna y luciérnagas · sensación de golpe (efectos, sonido, dirección del impacto) · mecánicas de combate, IA de enemigos, esquiva y ataques anunciados|",
+     "|18 nov|Habilidades y oficios (2 en paralelo)|`general-purpose`: efectos de habilidades y elementos (fuego, escarcha, rayo...) · herramientas en la mano, animaciones de faena y pesca con picada|",
+     "|23 nov|Puerto Escama (2 agentes + sesión principal)|`game-developer`: capital tropical (palacio, plazas, mercado de especias, playa) · `game-developer`: fauna y vida (aves, delfines, vecinos, sonido). Mientras, la sesión principal hacía los barcos de línea|",
+     "|26 nov|Publicación|`agent-organizer`: plan de limpieza del repositorio y borrador de este README|"
+    ]
+   ],
+   [
+    "equal",
+    508,
+    513,
+    371,
+    376
+   ],
+   [
+    "replace",
+    513,
+    514,
+    376,
+    377,
+    [
+     "Los agentes con fichero son perfiles de la colección comunitaria VoltAgent/awesome-claude-code-subagents, copiados sin modificar a `.claude/agents/`. Su cabecera fija las herramientas y el modelo (todos usan **Sonnet**)."
+    ]
+   ],
+   [
+    "equal",
+    514,
+    517,
+    377,
+    380
+   ],
+   [
+    "replace",
+    517,
+    518,
+    380,
+    381,
+    [
+     "|Agente|Especialidad|Herramientas|Por qué se eligió|"
+    ]
+   ],
+   [
+    "equal",
+    518,
+    519,
+    381,
+    382
+   ],
+   [
+    "replace",
+    519,
+    524,
+    382,
+    387,
+    [
+     "|`game-developer`|Sistemas de juego, render gráfico, red multijugador y jugabilidad|Leer, escribir, editar, terminal, buscar|Todo lo visual y sonoro del mundo: modelos, animación, shaders, escenas y audio|",
+     "|`backend-developer`|APIs y servicios de servidor robustos y escalables|Leer, escribir, editar, terminal, buscar|Lógica transaccional de la subasta, donde un error duplica o pierde monedas|",
+     "|`frontend-developer`|Aplicaciones de interfaz completas (pensado para React, Vue y Angular)|Leer, escribir, editar, terminal, buscar|Ventana de la subasta; aquí se usó con DOM sin framework|",
+     "|`agent-organizer`|Partir una tarea compleja en subtareas, asignar cada una al agente adecuado y escribir el plan en Markdown|Solo leer, escribir y buscar (sin terminal)|Planificar repartos antes de lanzar varios agentes a la vez|",
+     "|`general-purpose`|Agente genérico que trae Claude Code (no necesita fichero)|Todas|Trabajos que cruzan servidor y cliente (red, combate) y en los que importa más el contexto que el perfil. Usa el mismo modelo que la sesión principal|"
+    ]
+   ],
+   [
+    "equal",
+    524,
+    525,
+    387,
+    388
+   ],
+   [
+    "replace",
+    525,
+    526,
+    388,
+    389,
+    [
+     "**Instalados pero sin usar** (están en el plan de equipo y se pueden copiar igual):"
+    ]
+   ],
+   [
+    "equal",
+    526,
+    527,
+    389,
+    390
+   ],
+   [
+    "replace",
+    527,
+    528,
+    390,
+    391,
+    [
+     "|Agente|Especialidad|"
+    ]
+   ],
+   [
+    "equal",
+    528,
+    529,
+    391,
+    392
+   ],
+   [
+    "replace",
+    529,
+    542,
+    392,
+    405,
+    [
+     "|`websocket-engineer`|Comunicación en tiempo real con WebSockets a escala|",
+     "|`typescript-pro`|Tipos avanzados y seguridad de tipos de extremo a extremo|",
+     "|`fullstack-developer`|Funcionalidades que cruzan base de datos, API y cliente|",
+     "|`ui-designer`|Diseño visual, sistemas de diseño y componentes|",
+     "|`performance-engineer`|Cuellos de botella en aplicaciones, bases de datos e infraestructura|",
+     "|`qa-expert`|Estrategia de calidad y planes de prueba|",
+     "|`security-engineer`|Seguridad de infraestructura y controles en CI/CD|",
+     "|`security-auditor`|Auditorías de vulnerabilidades, solo lectura (útil contra trampas)|",
+     "|`devops-engineer`|CI/CD, contenedores y despliegues|",
+     "|`fintech-engineer`|Transacciones con precisión contable (economía del juego)|",
+     "|`database-optimizer`|Consultas lentas e índices|",
+     "|`postgres-pro`|PostgreSQL: rendimiento, réplicas y copias (el juego acabó usando SQLite)|",
+     "|`knowledge-synthesizer`|Extraer patrones del historial de otros agentes|"
+    ]
+   ],
+   [
+    "equal",
+    542,
+    568,
+    405,
+    431
+   ],
+   [
+    "replace",
+    568,
+    569,
+    431,
+    432,
+    [
+     "**Desde la colección original**, con más de cien agentes: VoltAgent/awesome-claude-code-subagents."
+    ]
+   ],
+   [
+    "equal",
+    569,
+    576,
+    432,
+    439
+   ],
+   [
+    "replace",
+    576,
+    577,
+    439,
+    440,
+    [
+     "1. **Plan y decisiones iniciales**: presupuesto cero, TypeScript estricto, Three.js plano sin React, servidor autoritativo a 20 Hz y npm workspaces (ADR 001)."
+    ]
+   ],
+   [
+    "equal",
+    577,
+    579,
+    440,
+    442
+   ],
+   [
+    "replace",
+    579,
+    583,
+    442,
+    444,
+    [
+     "4. **Documentación viva**: `AGENTS.md` se actualiza con cada sistema nuevo. Es lo primero que lee cualquier agente, así que la siguiente sesión no pierde contexto. Las decisiones con alternativas van en `docs/adr/`.",
+     "5. **Rendimiento medido, no supuesto**: ver `docs/rendimiento.md` y el ADR 002."
+    ]
+   ],
+   [
+    "equal",
+    583,
+    586,
+    444,
+    447
+   ],
+   [
+    "replace",
+    586,
+    593,
+    447,
+    452,
+    [
+     "- `AGENTS.md`: guía técnica completa de cada sistema (protocolo, mundo, combate, oficios, red...).",
+     "- `docs/adr/`: decisiones de arquitectura (001 iniciales, 002 combate, 003 viajes y Aldamar, 004 barcos de línea).",
+     "- `docs/rendimiento.md`: medidas y cuellos de botella.",
+     "- `docs/PLAN-EQUIPO.md`: plan de agentes y fases.",
+     "- `memoria/`: bitácora de las primeras sesiones."
+    ]
+   ],
+   [
+    "equal",
+    593,
+    596,
+    452,
+    455
+   ],
+   [
+    "replace",
+    596,
+    598,
+    455,
+    457,
+    [
+     "- Modelos de personaje: KayKit: Adventurers Character Pack de Kay Lousberg (CC0).",
+     "- Esqueletos: KayKit: Skeletons Character Pack de Kay Lousberg (CC0)."
+    ]
+   ],
+   [
+    "equal",
+    598,
+    599,
+    457,
+    458
+   ],
+   [
+    "replace",
+    599,
+    600,
+    458,
+    459,
+    [
+     "- Dragón: Dragon Rigged de **na3ee1** (CC-BY 3.0), vía Poly Pizza. Animado por código."
+    ]
+   ],
+   [
+    "equal",
+    600,
+    601,
+    459,
+    460
+   ],
+   [
+    "replace",
+    601,
+    602,
+    460,
+    461,
+    [
+     "- Agentes de `.claude/agents/`: VoltAgent/awesome-claude-code-subagents, con la licencia de ese repositorio."
+    ]
+   ],
+   [
+    "equal",
+    602,
+    607,
+    461,
+    466
+   ],
+   [
+    "delete",
+    607,
+    609,
+    466,
+    466
+   ],
+   [
+    "equal",
+    609,
+    611,
+    466,
+    468
+   ],
+   [
+    "replace",
+    611,
+    612,
+    468,
+    469,
+    [
+     "El código está bajo licencia MIT. Los recursos de terceros (modelos, tipografías, música) conservan su licencia original, indicada en Créditos, y no quedan cubiertos por la MIT."
+    ]
+   ],
+   [
+    "equal",
+    612,
+    613,
+    469,
+    470
+   ],
+   [
+    "replace",
+    613,
+    618,
+    470,
+    471,
+    [
+     "Hecho por **Haise232** con la ayuda de Claude Code."
+    ]
+   ],
+   [
+    "equal",
+    618,
+    620,
+    471,
+    473
+   ],
+   [
+    "delete",
+    620,
+    622,
+    473,
+    473
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "5cca1a33eea8+2": {
+  "fn": "allthingssecurity/linux-please",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Each Durable Object runs unkernel (a real Linux 7.x"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    16,
+    5,
+    16
+   ],
+   [
+    "replace",
+    16,
+    21,
+    16,
+    17,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    23,
+    17,
+    19
+   ],
+   [
+    "replace",
+    23,
+    24,
+    19,
+    20,
+    [
+     "Inspired by postgres-please, which runs"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    28,
+    20,
+    24
+   ],
+   [
+    "replace",
+    28,
+    35,
+    24,
+    31,
+    [
+     "|||",
+     "|---|---|",
+     "|Bundle (kernel + Alpine image)|8.8 MB gzipped (fits the paid plan's 10 MB limit)|",
+     "|New machine, end to end (cold start, disk setup, boot, first command)|1.4 to 2.1 s|",
+     "|Command on a running machine|about 0.2 to 0.5 s round trip|",
+     "|Restart from a saved disk|under 1 s, files intact|",
+     "|Guest RAM|64 MiB default, up to 128 MiB tested|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    46,
+    31,
+    42
+   ],
+   [
+    "replace",
+    46,
+    47,
+    42,
+    43,
+    [
+     " Workers block compiling wasm at runtime, so its JIT is off and user code runs on its interpreter."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    43,
+    44
+   ],
+   [
+    "replace",
+    48,
+    49,
+    44,
+    45,
+    [
+     " Alpine's read-only base image is bundled; your changes go to the SQLite disk through overlayfs."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    45,
+    46
+   ],
+   [
+    "replace",
+    50,
+    53,
+    46,
+    49,
+    [
+     " have no UDP, so DNS answers with placeholder addresses (198.18.0.0/15) and the socket is opened",
+     " by hostname. Cloudflare refuses raw TCP to port 80, so plain HTTP is parsed and sent through",
+     " `fetch()` instead."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    57,
+    49,
+    53
+   ],
+   [
+    "replace",
+    57,
+    59,
+    53,
+    55,
+    [
+     " The guest's timers then never expire (`sleep 1` hangs). `scripts/setup.mjs` patches the SDK to",
+     " move its virtual clock forward when a timer fires early."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    60,
+    55,
+    56
+   ],
+   [
+    "replace",
+    60,
+    62,
+    56,
+    58,
+    [
+     " kernel (most likely the Durable Object's input gate). Writes go to a dirty map and are saved",
+     " once a second in one `transactionSync`."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    66,
+    58,
+    62
+   ],
+   [
+    "replace",
+    66,
+    67,
+    62,
+    63,
+    [
+     " Object (the disk survives). Installing from Alpine's `community` repo did this; `main` is fine."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    69,
+    63,
+    65
+   ],
+   [
+    "replace",
+    69,
+    70,
+    65,
+    66,
+    [
+     " can't be reached over HTTPS (Cloudflare blocks sockets to them)."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    72,
+    66,
+    68
+   ],
+   [
+    "replace",
+    72,
+    73,
+    68,
+    69,
+    [
+     " No hibernation yet."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    69,
+    70
+   ],
+   [
+    "replace",
+    74,
+    75,
+    70,
+    71,
+    [
+     " the instance, not in module scope."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    105,
+    71,
+    101
+   ],
+   [
+    "replace",
+    105,
+    108,
+    101,
+    104,
+    [
+     "- unkernel: the kernel (GPL-2.0) and SDK (MIT).",
+     "- Alpine Linux: the base image, downloaded at install time.",
+     "- postgres-please for the idea."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    110,
+    104,
+    106
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "02eb5607416b+2": {
+  "fn": "hamzahossainX/Bizora",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "replace",
+    3,
+    4,
+    3,
+    4,
+    [
+     "business operations. See the implementation report"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    4,
+    5
+   ],
+   [
+    "replace",
+    5,
+    7,
+    5,
+    7,
+    [
+     "The as-built Software Requirements Specification and",
+     "Use Case Specification describe the current product scope,"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    11,
+    7,
+    11
+   ],
+   [
+    "replace",
+    11,
+    13,
+    11,
+    13,
+    [
+     "The dedicated Next.js frontend uses the mounted Django APIs and the",
+     "Clean Teal design system. Its progress ledger"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    18,
+    14,
+    18,
+    [
+     "For a fresh Linux server, see the VPS installation review.",
+     "The deployment settings for `bizora.ink` and `api.bizora.ink` are in deploy/.",
+     "See the team-lead handoff and",
+     "versioned contracts before integration."
+    ]
+   ],
+   [
+    "equal",
+    18,
+    28,
+    18,
+    28
+   ],
+   [
+    "replace",
+    28,
+    35,
+    28,
+    29,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    93,
+    29,
+    87
+   ],
+   [
+    "replace",
+    93,
+    96,
+    87,
+    90,
+    [
+     "Domain requirements are in docs/implementations/domain.md",
+     "and docs/implementations/features/.",
+     "The 298-requirement audit distinguishes"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    110,
+    90,
+    104
+   ],
+   [
+    "replace",
+    110,
+    111,
+    104,
+    105,
+    [
+     "The 19 November audit report records local test results,"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    105,
+    106
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "281668b04da9+2": {
+  "fn": "l8PYGIT/RustOps",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "RustOps — Local-First Linux Server Manager & Lightweight PaaS"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    18,
+    2,
+    14,
+    [
+     " <a href=\"https://github.com/l8PYGIT/RustOps/actions/workflows/ci.yml\">",
+     " CI",
+     " </a>",
+     " <a href=\"https://github.com/l8PYGIT/RustOps/actions/workflows/release.yml\">",
+     " Release",
+     " </a>",
+     " Rust Edition 2024",
+     " Svelte 5 + Tailwind v4",
+     " 16.5 MiB Idle RAM",
+     " <a href=\"LICENSE-MIT\">",
+     " MIT / Apache-2.0",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    14,
+    15
+   ],
+   [
+    "replace",
+    19,
+    25,
+    15,
+    17,
+    [
+     " Local-first Linux server manager &amp; lightweight Git PaaS built in Rust. ",
+     " Replaces heavy root panels (Webmin, Nginx UI, Glances, Multivisor) with two tiny privilege-separated binaries, SQLite WAL, and a single embedded Svelte 5 UI — running at 16.5 MiB combined idle RAM ."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    28,
+    17,
+    20
+   ],
+   [
+    "replace",
+    28,
+    31,
+    20,
+    21,
+    [
+     " RustOps v1.0 System Overview Dashboard"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    39,
+    21,
+    29
+   ],
+   [
+    "delete",
+    39,
+    41,
+    29,
+    29
+   ],
+   [
+    "equal",
+    41,
+    47,
+    29,
+    35
+   ],
+   [
+    "replace",
+    47,
+    53,
+    35,
+    36,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    57,
+    36,
+    40
+   ],
+   [
+    "replace",
+    57,
+    65,
+    40,
+    46,
+    [
+     "|Crate|Responsibility|Hard Dependency Invariant|",
+     "|:---|:---|:---|",
+     "|`rustops-protocol`|Shared domain enums, 4-byte BE JSON RPC v1 framing (`1 MiB` cap), `policy.toml` & `rustops.toml` schemas|Minimal (`serde`, `toml`, `thiserror`, `tokio` `io-util`)|",
+     "|`rustops-agent`|Privileged host daemon: `SO_PEERCRED`, immutable deny-list + `policy.toml`, Bollard/zbus/Supervisor/Nginx adapters, atomic symlink swap|**NEVER** depends on `sqlx`, `axum`, `rust-embed`, `argon2`, `chacha20poly1305`, or `hmac`|",
+     "|`rustops-server`|Unprivileged Axum 0.8 API, SQLite WAL split-pool, Argon2id/CSRF auth, `XChaCha20-Poly1305` secrets, durable jobs, SSE, embedded UI|**NEVER** depends on `bollard` or `zbus`|",
+     "|`rustops-cli`|Local operator CLI over `/run/rustops/cli.sock` (`SO_PEERCRED`)|Zero plaintext admin passwords on disk|"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    77,
+    46,
+    58
+   ],
+   [
+    "delete",
+    77,
+    79,
+    58,
+    58
+   ],
+   [
+    "equal",
+    79,
+    81,
+    58,
+    60
+   ],
+   [
+    "replace",
+    81,
+    90,
+    60,
+    67,
+    [
+     "|Metric|Measured Value|Target|",
+     "|:---|:---|:---|",
+     "|`rustops-agent` idle `VmRSS`|**6.17 MiB** (`6,320 KiB`)|—|",
+     "|`rustops-server` idle `VmRSS`|**10.34 MiB** (`10,588 KiB`)|—|",
+     "|**Combined total idle `VmRSS`**|**16.51 MiB**|30–80 MiB|",
+     "|Release binaries (`rustops` / `rustops-agent` / `rustops-server`)|`2.8 MiB` / `10 MiB` / `13 MiB`|Single self-contained binaries|",
+     "|Embedded Svelte 5 SPA (`web/dist`)|`36.58 KiB` gzip JS + `5.00 KiB` gzip CSS|Zero Node runtime in production|"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    121,
+    67,
+    98
+   ],
+   [
+    "replace",
+    121,
+    130,
+    98,
+    99,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    140,
+    99,
+    109
+   ],
+   [
+    "replace",
+    140,
+    146,
+    109,
+    110,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    154,
+    110,
+    118
+   ],
+   [
+    "replace",
+    154,
+    165,
+    118,
+    119,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    119,
+    120
+   ],
+   [
+    "delete",
+    166,
+    168,
+    120,
+    120
+   ],
+   [
+    "equal",
+    168,
+    181,
+    120,
+    133
+   ],
+   [
+    "replace",
+    181,
+    188,
+    133,
+    140,
+    [
+     "- `rustops.toml` Manifest Reference (v2.4)",
+     "- REST API Reference (v2.4)",
+     "- Upgrading to v2.4",
+     "- Architecture Contract & Supplementary Spec (v2.0)",
+     "- Architecture Decision Records (ADRs)",
+     "- RustOps-Ready Agent Skill (`rustops-ready`)",
+     "- Changelog"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    190,
+    140,
+    142
+   ],
+   [
+    "replace",
+    190,
+    192,
+    142,
+    143,
+    [
+     "Dual-licensed under either MIT or Apache-2.0 at your option."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

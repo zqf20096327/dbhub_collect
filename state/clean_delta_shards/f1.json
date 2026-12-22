@@ -48052,5 +48052,738 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "4c38baa8e841+2": {
+  "fn": "eleboucher/memini",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "`memini` gives any MCP-capable agent (Claude Code, Cursor, Codex, opencode, Hermes, OpenClaw, Open WebUI) one place to `remember` and `recall`, with retrieval quality that compounds over time. It runs as a single Go binary, boots with zero configuration, and scales from an embedded SQLite file on a laptop to Postgres in Kubernetes."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    21,
+    8,
+    21,
+    [
+     "|I want to...|Go to|",
+     "|--------------------------------------------|----------------------------------------------------------------------------------------------------------|",
+     "|Get it running in five minutes|Quick start, then Solo laptop|",
+     "|Self-host it for my team|Homelab and team|",
+     "|**Fix bad recall**|Tuning recall|",
+     "|Lay out namespaces for several agents|Multi-agent namespaces|",
+     "|**Upgrade, and my server will not start**|Upgrading|",
+     "|Look up a setting|Configuration|",
+     "|Look up an MCP tool, CLI command or endpoint|MCP tools, CLI, REST|",
+     "|Understand how it works under the hood|How it works|",
+     "|See a full worked example|Examples|",
+     "|Understand tiers, scopes, categories, keys|Concepts|",
+     "|See the retrieval numbers|Benchmarks|"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    21,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "Everything is indexed in `docs/`."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    29,
+    23,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     "- Tiered memory (working, episodic, semantic, procedural) with decay and hybrid (vector + keyword) retrieval that fuses the two legs' normalized scores. See docs/tiers.md for what each tier means and how memories move between them."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    36,
+    30,
+    36
+   ],
+   [
+    "replace",
+    36,
+    44,
+    36,
+    44,
+    [
+     "|Concern|Choice|",
+     "|----------|-----------------------------------------------------------------------------------------------|",
+     "|Language|Go: single static binary, tiny image, low memory|",
+     "|Storage|Pluggable: **sqlite-vec** (embedded, default) or **Postgres + VectorChord** (scale)|",
+     "|Embeddings|External OpenAI-compatible endpoint (you deploy the model)|",
+     "|LLM|**Opt-in**: runs headless without one|",
+     "|Ranking|Hybrid (vector + keyword) score fusion, re-ranked by relevance and memory quality, deduplicated|",
+     "|Interfaces|REST + MCP (stdio and Streamable HTTP) + embedded web UI, sharing one service layer|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    61,
+    44,
+    61
+   ],
+   [
+    "replace",
+    61,
+    62,
+    61,
+    62,
+    [
+     "Set `MEMINI_API_KEY` from a Secret before you expose `/v1` or `/mcp` outside the cluster, and give each person or agent its own key with a keys file (access control). Routes, persistence, Postgres and monitoring are covered in Deployment."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    62,
+    63
+   ],
+   [
+    "replace",
+    63,
+    64,
+    63,
+    64,
+    [
+     "**On one machine**, with the prebuilt binary (Linux and macOS, amd64 and arm64). Download `memini_<version>_<os>_<arch>.tar.gz` from the releases page, then:"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    76,
+    64,
+    76
+   ],
+   [
+    "replace",
+    76,
+    77,
+    76,
+    77,
+    [
+     "Either way the API, the MCP endpoint and the admin UI are on port 8080 (`curl -s localhost:8080/healthz`, then open `http://localhost:8080/`). The binary keeps its database in `~/.local/share/memini/memini.db` (see `MEMINI_SQLITE_PATH`); the container keeps it in a named volume. `memini service install` writes a launchd agent or systemd user unit that keeps it running."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    77,
+    78
+   ],
+   [
+    "replace",
+    78,
+    79,
+    78,
+    79,
+    [
+     "Signature verification, the macOS quarantine flag on the downloaded binary and the prebuilt container images are covered in Deployment. To run from source instead, `mise run run`."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    89,
+    79,
+    89
+   ],
+   [
+    "replace",
+    89,
+    90,
+    89,
+    90,
+    [
+     "Then install the plugin for your agent. For a host with no plugin, `memini connect <host> --url https://memini.example.com/mcp --api-key <your key>` writes the MCP entry into its configuration (one page per host); without `--url` it registers a local `memini mcp` over stdio instead."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    105,
+    90,
+    105
+   ],
+   [
+    "replace",
+    105,
+    106,
+    105,
+    106,
+    [
+     "- same width: set the new name and run `memini reembed` (see changing the embedding model later);"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    110,
+    106,
+    110
+   ],
+   [
+    "replace",
+    110,
+    111,
+    110,
+    111,
+    [
+     "For the full walk-through, including wiring it into an agent, see Solo laptop. For Compose with Postgres, single containers and Kubernetes, see Deployment."
+    ]
+   ],
+   [
+    "equal",
+    111,
+    135,
+    111,
+    135
+   ],
+   [
+    "replace",
+    135,
+    136,
+    135,
+    136,
+    [
+     "**Open WebUI:** paste `filter/memini_memory.py` into Admin Panel, Functions, and optionally `tools/memini_tools.py` into Workspace, Tools."
+    ]
+   ],
+   [
+    "equal",
+    136,
+    144,
+    136,
+    144
+   ],
+   [
+    "replace",
+    144,
+    145,
+    144,
+    145,
+    [
+     "Start the local server first (`memini`, default `http://localhost:8080`), set `MEMINI_API_KEY` when authentication is enabled, review and trust the bundled hooks with `/hooks`, then start a new thread. Remote and custom-server setup is covered in `integrations/codex/`."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    152,
+    145,
+    152
+   ],
+   [
+    "replace",
+    152,
+    153,
+    152,
+    153,
+    [
+     "Reload the window (**Developer: Reload Window**) and confirm under Customize → Plugins; teams can instead import the repo as a marketplace (Dashboard → Plugins → Import from Repo). The bundled MCP server targets a fixed `http://localhost:8080/mcp`; authentication and remote setup (a `~/.cursor/mcp.json` override) are covered in `plugin/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    153,
+    154
+   ],
+   [
+    "replace",
+    154,
+    155,
+    154,
+    155,
+    [
+     "Full details, edge cases and every client-side setting live in `integrations/` and `plugin/README.md`. If a variable seems to have no effect, check server vs client variables: four names mean different things on each side."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    163,
+    155,
+    163
+   ],
+   [
+    "replace",
+    163,
+    164,
+    163,
+    164,
+    [
+     "The nine tools an agent sees, their parameters, and the standing policy the server sends every client on connect are in MCP tools. Ready-to-paste client configs are in `integrations/`."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    173,
+    164,
+    173
+   ],
+   [
+    "replace",
+    173,
+    174,
+    173,
+    174,
+    [
+     "Full tables, per-leg and per-category breakdowns, the tune and held-out split, parameter sweeps, methodology, caveats, and the cited LoCoMo figures for mem0 and Letta (memini's own run on that benchmark is still pending) are in `bench/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    176,
+    174,
+    176
+   ],
+   [
+    "replace",
+    176,
+    179,
+    176,
+    177,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    177,
+    178
+   ],
+   [
+    "replace",
+    180,
+    182,
+    178,
+    179,
+    [
+     "AGPL-3.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "cfb65a1ddad9+2": {
+  "fn": "jonathan-is-working/second-brain",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    7,
+    0,
+    5
+   ],
+   [
+    "replace",
+    7,
+    12,
+    5,
+    10,
+    [
+     "CI",
+     "Rust",
+     "SQLite",
+     "License",
+     "PRs Welcome"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    10,
+    11
+   ],
+   [
+    "replace",
+    13,
+    26,
+    11,
+    18,
+    [
+     " Preview •",
+     " Features •",
+     " Quick Start •",
+     " Commands •",
+     " Build on it •",
+     " Contributing •",
+     " License"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    29,
+    18,
+    21
+   ],
+   [
+    "replace",
+    29,
+    30,
+    21,
+    22,
+    [
+     "Today view"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    22,
+    23
+   ],
+   [
+    "replace",
+    31,
+    32,
+    23,
+    25,
+    [
+     " Command menu ",
+     " Task board "
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    25,
+    26
+   ],
+   [
+    "replace",
+    33,
+    51,
+    26,
+    28,
+    [
+     " Web - <code>Ctrl K</code> command menu ",
+     " Web - tasks as a board "
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    28,
+    29
+   ],
+   [
+    "replace",
+    52,
+    54,
+    29,
+    31,
+    [
+     " Calendar ",
+     " Knowledge graph "
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    31,
+    32
+   ],
+   [
+    "replace",
+    55,
+    60,
+    32,
+    34,
+    [
+     " Web - calendar ",
+     " Web - knowledge graph "
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    34,
+    35
+   ],
+   [
+    "replace",
+    61,
+    62,
+    35,
+    36,
+    [
+     " More screenshots "
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    36,
+    37
+   ],
+   [
+    "replace",
+    63,
+    66,
+    37,
+    42,
+    [
+     "Journal editor",
+     "Knowledge tree",
+     "Collections",
+     "Terminal dashboard",
+     "Terminal themes"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    74,
+    42,
+    50
+   ],
+   [
+    "delete",
+    74,
+    76,
+    50,
+    50
+   ],
+   [
+    "equal",
+    76,
+    92,
+    50,
+    66
+   ],
+   [
+    "replace",
+    92,
+    95,
+    66,
+    67,
+    [
+     "Settings live in `~/second-brain/config.toml`, every key optional: your areas of interest, the model provider, and your own item types (books, recipes, clients), see examples/types.toml."
+    ]
+   ],
+   [
+    "equal",
+    95,
+    98,
+    67,
+    70
+   ],
+   [
+    "replace",
+    98,
+    112,
+    70,
+    84,
+    [
+     "|Command|Description|",
+     "|:---|:---|",
+     "|`sb web`|Browser UI: today, calendar, journal, tasks, knowledge, graph, collections|",
+     "|`sb dash`|The same in the terminal, keyboard-driven, 9 themes shared with Neovim|",
+     "|`sb journal`|Print the path of today's note, creating it if needed|",
+     "|`sb ingest`|Read changed notes now (one model call per changed note)|",
+     "|`sb search <words>`|Full-text search over memories, notes, tasks and journals, no model|",
+     "|`sb ask \"<question>\"`|Answer from your notes, citing dated sources|",
+     "|`sb tasks` / `sb today`|Tasks by priority, today's agenda|",
+     "|`sb plan --apply`|Schedule work sessions for the coming days|",
+     "|`sb memory --correct <id> \"<text>\"`|Correct a memory; the old version stays in its history|",
+     "|`sb forget --text \"<words>\"`|Erase a passage and everything derived from it, then check the bytes on disk|",
+     "|`sb export` / `sb import`|Portable JSON Lines; import rebuilds memory with no model call|",
+     "|`sb undo`|Undo an action from the activity log|"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    84,
+    85
+   ],
+   [
+    "replace",
+    113,
+    116,
+    85,
+    86,
+    [
+     "`sb help` lists everything else (calendar, sync, synth, items, doctor). Editors: the Neovim plugin, or open `~/second-brain/vault` in Obsidian."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    119,
+    86,
+    89
+   ],
+   [
+    "replace",
+    119,
+    120,
+    89,
+    90,
+    [
+     "`crates/sb-memory` is the memory engine alone: Markdown notes in, dated and sourced evidence out, with history, corrections, verifiable erasure and a portable export. Bring any model, or none."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    127,
+    90,
+    97
+   ],
+   [
+    "replace",
+    127,
+    128,
+    97,
+    98,
+    [
+     "Run `cargo run -p sb-memory --example minimal`. Measured on LongMemEval and LoCoMo in bench/README.md; how it works in docs/ARCHITECTURE.md."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    98,
+    99
+   ],
+   [
+    "replace",
+    129,
+    132,
+    99,
+    100,
+    [
+     "Guides: Google Calendar • Sync with a phone • Home server • Security • Privacy • Changelog"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    135,
+    100,
+    103
+   ],
+   [
+    "replace",
+    135,
+    138,
+    103,
+    104,
+    [
+     "Issues and pull requests are welcome. See CONTRIBUTING.md for local checks and guidelines."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    141,
+    104,
+    107
+   ],
+   [
+    "replace",
+    141,
+    142,
+    107,
+    108,
+    [
+     "Dual-licensed under MIT or Apache-2.0, at your option."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    108,
+    109
+   ],
+   [
+    "replace",
+    143,
+    146,
+    109,
+    110,
+    [
+     " The model never edits your journal: every task and memory points back to the line it came from."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

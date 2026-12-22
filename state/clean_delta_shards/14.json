@@ -34996,5 +34996,694 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "bec3ba48e168+2": {
+  "fn": "AxiosLeo/node-orm-mysql",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    8,
+    2,
+    7,
+    [
+     "NPM version",
+     "npm download",
+     "node version",
+     "License",
+     "FOSSA Status"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    21,
+    7,
+    20
+   ],
+   [
+    "replace",
+    21,
+    61,
+    20,
+    21,
+    [
+     "…（40 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    63,
+    21,
+    23
+   ],
+   [
+    "replace",
+    63,
+    64,
+    23,
+    24,
+    [
+     "> For complete API documentation including where conditions, joins, hooks, migrations, and more, install the AI Skills for your coding assistant, or browse the skill files in `skills/`."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    75,
+    24,
+    35
+   ],
+   [
+    "replace",
+    75,
+    76,
+    35,
+    36,
+    [
+     "> Migration examples"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    83,
+    36,
+    43
+   ],
+   [
+    "replace",
+    83,
+    95,
+    43,
+    44,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    105,
+    44,
+    54
+   ],
+   [
+    "replace",
+    105,
+    116,
+    54,
+    55,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    136,
+    55,
+    75
+   ],
+   [
+    "replace",
+    136,
+    141,
+    75,
+    76,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    155,
+    76,
+    90
+   ],
+   [
+    "replace",
+    155,
+    156,
+    90,
+    91,
+    [
+     "|File|Content|"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    157,
+    91,
+    92
+   ],
+   [
+    "replace",
+    157,
+    164,
+    92,
+    99,
+    [
+     "|`SKILL.md`|Setup, class hierarchy, quick start|",
+     "|`query-building.md`|table, attr, join, orderBy, limit, groupBy|",
+     "|`where-conditions.md`|where, whereIn, whereLike, whereBetween|",
+     "|`crud-operations.md`|select, find, insert, update, delete, incrBy|",
+     "|`pagination.md`|count and select on the same builder|",
+     "|`transactions.md`|beginTransaction, isolation levels, row locking|",
+     "|`migrations.md`|migration files, CLI and migrateModules, createTable, createIndex|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    174,
+    99,
+    109
+   ],
+   [
+    "replace",
+    174,
+    179,
+    109,
+    110,
+    [
+     "This project is open-sourced software licensed under MIT."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "2532ad88ea14+2": {
+  "fn": "maile456/sub2api-pool-healer",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "equal",
+    0,
+    7,
+    0,
+    7
+   ],
+   [
+    "replace",
+    7,
+    9,
+    7,
+    9,
+    [
+     " - 一键拉取 Sub2API 全量 OpenAI OAuth 账号（`GET /api/v1/admin/accounts?platform=openai&type=oauth`），按邮箱/`chatgpt_account_id` 自动匹配本地 `邮箱----密码----2FA` 底料；",
+     " - 智能区分 **Token 失效需重登（401 / `invalid_grant` / `token_expired`）** 与 **临时 429 限流（`rate_limited`）**，避免误重登限流账号，并明确标出「缺 2FA 底料」的在池账号。"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    14,
+    10,
+    14,
+    [
+     " - **原地重登自愈模式（`heal_sub2`）**：走 `curl_cffi` TLS 指纹 + Sentinel PoW 协议重登拿新 `refresh_token` / `access_token` / `id_token`，调用官方 `POST /api/v1/admin/accounts/:id/apply-oauth-credentials` 原地覆盖已有账号凭证（保留原有并发、优先级、分组与配额，自动清错并失效旧 Token 缓存），按需恢复 `schedulable=true` 并自动触发 `POST /api/v1/admin/accounts/:id/test` SSE 测活；",
+     " - **后台定时自动巡检（`SUB2_AUTO_PATROL`）**：定期同步 Sub2 号池，自动将处于 401/异常且配齐 2FA 的账号加入自愈队列（带单号 15 分钟失败冷却防死循环）；",
+     " - **导入新号 · 自动枚举全付费空间建池（`onboard_all`）**：支持直接导入全新 `邮箱----密码----2FA`（自动绕过 `SUB2_POOL_ONLY` 限制），一次登录枚举该账号名下**全部付费工作空间**（自动排除 Free 个人空间），逐空间提取独立 Codex OAuth 凭证并批量创建/关联入库 Sub2API（遇 `HTTP 409` 自动关联已有账号并同步多分组，支持 REST `POST /api/accounts/onboard`）；",
+     " - **新建推入 Sub2API（`sub2`）** / **本地 PKCE OAuth（`local`）** / **1 秒刷新 Token（`refresh`）**。"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    14,
+    15
+   ],
+   [
+    "replace",
+    15,
+    17,
+    15,
+    17,
+    [
+     " - 顶部号池看板：`全部号池`、`401 / 待重登`（高亮可自愈数）、`Sub2 健康池`、`缺 2FA 底料`、`本地待入池` + `429 限流` / `已有 OAuth` / `需手机验证` / `执行异常` / `未导出`；",
+     " - 支持直接复制与导出 `sub2api-data` 批量导入 JSON、Codex `auth.json` 数组、纯 `refresh_token`、`access_token`、账密 2FA 与对账单 CSV。"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    28,
+    17,
+    28
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "710b20f0387a+2": {
+  "fn": "josephHelfenbein/travel-amulet",
+  "clean_ver": "2",
+  "raw_lines": 20,
+  "ops": [
+   [
+    "delete",
+    0,
+    20,
+    0,
+    0
+   ],
+   [
+    "equal",
+    20,
+    25,
+    0,
+    5
+   ],
+   [
+    "insert",
+    25,
+    25,
+    5,
+    8,
+    [
+     " <a href=\"https://github.com/josephHelfenbein/travel-amulet\">",
+     " Logo",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    8,
+    9
+   ],
+   [
+    "insert",
+    26,
+    26,
+    9,
+    10,
+    [
+     " TravelAmulet "
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    10,
+    11
+   ],
+   [
+    "replace",
+    27,
+    33,
+    11,
+    12,
+    [
+     " Discover your perfect travel destination with TravelAmulet. Your preferences guide the journey, and AI guides the adventure."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    12,
+    13
+   ],
+   [
+    "replace",
+    34,
+    35,
+    13,
+    18,
+    [
+     " Visit",
+     " ·",
+     " Report Bug",
+     " ·",
+     " Request Feature"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    18,
+    19
+   ],
+   [
+    "replace",
+    36,
+    47,
+    19,
+    20,
+    [
+     " Table of Contents "
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    20,
+    21
+   ],
+   [
+    "insert",
+    48,
+    48,
+    21,
+    22,
+    [
+     " About The Project"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    22,
+    23
+   ],
+   [
+    "insert",
+    49,
+    49,
+    23,
+    24,
+    [
+     " Built With "
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    24,
+    25
+   ],
+   [
+    "replace",
+    50,
+    71,
+    25,
+    26,
+    [
+     " Getting Started"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    72,
+    26,
+    27
+   ],
+   [
+    "insert",
+    72,
+    72,
+    27,
+    29,
+    [
+     " Prerequisites ",
+     " Installation "
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    29,
+    30
+   ],
+   [
+    "insert",
+    73,
+    73,
+    30,
+    32,
+    [
+     " License ",
+     " Contact "
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    32,
+    33
+   ],
+   [
+    "delete",
+    74,
+    75,
+    33,
+    33
+   ],
+   [
+    "equal",
+    75,
+    91,
+    33,
+    49
+   ],
+   [
+    "replace",
+    91,
+    92,
+    49,
+    50,
+    [
+     "CountryWise API has already been put into the TiDB MySQL database. The country is then returned and put into local storage, along with a prompt string made from the quiz preferences."
+    ]
+   ],
+   [
+    "equal",
+    92,
+    99,
+    50,
+    57
+   ],
+   [
+    "delete",
+    99,
+    102,
+    57,
+    57
+   ],
+   [
+    "equal",
+    102,
+    121,
+    57,
+    76
+   ],
+   [
+    "insert",
+    121,
+    121,
+    76,
+    77,
+    [
+     " (back to top) "
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    77,
+    78
+   ],
+   [
+    "delete",
+    122,
+    129,
+    78,
+    78
+   ],
+   [
+    "equal",
+    129,
+    140,
+    78,
+    89
+   ],
+   [
+    "delete",
+    140,
+    141,
+    89,
+    89
+   ],
+   [
+    "equal",
+    141,
+    143,
+    89,
+    91
+   ],
+   [
+    "replace",
+    143,
+    146,
+    91,
+    94,
+    [
+     "1. Create a TiDB Cloud Serverless account at https://tidbcloud.com/free-trial",
+     "2. Get an OpenAI API key at https://openai.com/api",
+     "3. Follow this tutorial on a separate instance to get TiDB Vector Search running. The instance can be hosted on Vercel using Python and Flask. Alternatively, you can also follow this tutorial to run TiDB Vector Search on the same Next.js instance using SQL, but you would have to generate the vector embeddings separately. The country data used for the vector embeddings is from https://countrywise.io, and all the files that were used to create them can be found at https://github.com/josephHelfenbein/travel-amulet/tree/main/Vector%20Search. The country info data can be generated and put into the database in a similar way."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    147,
+    94,
+    95
+   ],
+   [
+    "replace",
+    147,
+    148,
+    95,
+    96,
+    [
+     "> **Note:** The Python API for vector search can be accessed here. You can deploy this API to a background server or use the link directly in your project."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    96,
+    97
+   ],
+   [
+    "replace",
+    149,
+    151,
+    97,
+    99,
+    [
+     "5. If you want to use Sign in with Google or GitHub, you'll need to set up those services. Sign in with Google can be set up at https://console.cloud.google.com, and GitHub at https://github.com/settings/developers.",
+     "6. To get the places, flights and hotels for results working, you'll need to get an API key from https://developers.google.com/maps, and an API key from https://developers.amadeus.com."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    164,
+    99,
+    112
+   ],
+   [
+    "replace",
+    164,
+    174,
+    112,
+    113,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    188,
+    113,
+    127
+   ],
+   [
+    "replace",
+    188,
+    189,
+    127,
+    128,
+    [
+     " or, if hosting on Vercel, with"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    193,
+    128,
+    132
+   ],
+   [
+    "delete",
+    193,
+    201,
+    132,
+    132
+   ],
+   [
+    "equal",
+    201,
+    202,
+    132,
+    133
+   ],
+   [
+    "delete",
+    202,
+    203,
+    133,
+    133
+   ],
+   [
+    "equal",
+    203,
+    204,
+    133,
+    134
+   ],
+   [
+    "delete",
+    204,
+    208,
+    134,
+    134
+   ],
+   [
+    "equal",
+    208,
+    209,
+    134,
+    135
+   ],
+   [
+    "replace",
+    209,
+    281,
+    135,
+    136,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

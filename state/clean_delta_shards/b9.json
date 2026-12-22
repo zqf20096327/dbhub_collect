@@ -49817,5 +49817,2859 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "d81cc8afb108+2": {
+  "fn": "sentdm-examples/appointment-reminders",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Appointment reminders with reply handling, built on the Sent API"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    1,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    5,
+    [
+     "This project is a booking portal and an admin dashboard for businesses that take appointments, built on the Sent messaging API. A customer picks a time online and receives a confirmation text straight away. Sent holds a reminder and delivers it before the appointment, on whichever channel suits the customer. The customer can answer the reminder with `C` to confirm or `R` to ask for a new time, and the booking updates itself. You can use it as a starting point for a clinic, a salon or a repair shop, or read it as a worked example of a Sent integration with scheduled sends, delivery tracking, signed webhooks and safe retries."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    5,
+    6
+   ],
+   [
+    "replace",
+    8,
+    15,
+    6,
+    11,
+    [
+     " CI",
+     " Node 22.13 or later",
+     " TypeScript strict",
+     " Sent SDK 0.55",
+     " License MIT"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    11,
+    12
+   ],
+   [
+    "replace",
+    16,
+    20,
+    12,
+    14,
+    [
+     " Deploy with Vercel",
+     " Deploy to Render"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    14,
+    15
+   ],
+   [
+    "replace",
+    21,
+    22,
+    15,
+    16,
+    [
+     "Both buttons deploy the app with your own Postgres database, because neither Vercel nor Render keeps files between restarts on a free plan. The steps are listed under One-click deploy."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    25,
+    16,
+    19
+   ],
+   [
+    "replace",
+    25,
+    29,
+    19,
+    23,
+    [
+     "- `src/messenger.ts` is the only code that calls the Sent SDK: sends, cancels, status reads, templates and channels.",
+     "- `src/reminders.ts` books, reschedules and cancels appointments and answers `C` and `R` replies.",
+     "- `src/api.ts` and `src/signature.ts` receive the webhook and verify its signature.",
+     "- `scripts/setup.ts` and `docs/templates/` create the templates and register the webhook."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    36,
+    23,
+    30
+   ],
+   [
+    "replace",
+    36,
+    46,
+    30,
+    40,
+    [
+     "|Problem|How this repo handles it|",
+     "|---|---|",
+     "|Staff cannot tell who is coming|Customers reply `C` to confirm or `R` to reschedule. The dashboard flags bookings that asked for a new time, and bookings that have not replied as the appointment gets close.|",
+     "|A job that polls every minute|There is no job. The reminder is created at booking time with Sent's `scheduled_at` field, and Sent sends it.|",
+     "|A confirmation and a reminder arriving together|The customer chooses when the reminder goes out, for example 1 day or 2 hours before. A choice that would already be in the past is switched off.|",
+     "|No idea whether a text arrived|Every text shows its status and the channel it travelled on, from webhooks and from polling Sent.|",
+     "|A customer who needs a different time|Staff reschedule from one dialog. The old reminder is cancelled, a new one is scheduled and the customer is told.|",
+     "|Duplicate texts after a retry|Confirmations and reminders carry idempotency keys built from the booking.|",
+     "|Waiting for template approval|The app uses Sent's approved templates until yours are approved, then switches to yours by itself.|",
+     "|Fake or replayed webhooks|Signatures are checked in constant time, requests older than five minutes are refused and each event is processed once.|"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    40,
+    41
+   ],
+   [
+    "replace",
+    47,
+    48,
+    41,
+    42,
+    [
+     "**Contents:** Demo · Why a text may not send · How it works · Features · Stack · Prerequisites · Quick start · Screenshots · When the reminder is sent · Replies and status · Key integration points · Failure behavior · Security design · Configuration · API · Project layout · Deploying · FAQ · Contributing"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    51,
+    42,
+    45
+   ],
+   [
+    "replace",
+    51,
+    54,
+    45,
+    46,
+    [
+     " A scroll through the booking portal and the admin dashboard: the page explains the flow, a time and reminder are chosen, details are entered, the booking is confirmed, and the dashboard lists every booking"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    65,
+    46,
+    57
+   ],
+   [
+    "replace",
+    65,
+    70,
+    57,
+    58,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    72,
+    58,
+    60
+   ],
+   [
+    "replace",
+    72,
+    82,
+    60,
+    70,
+    [
+     "|Part|What it does|Where|",
+     "|---|---|---|",
+     "|Portal|Lets the customer choose a service, day, time and reminder, enter details and watch the confirmation arrive|`app/page.tsx`, `components/`|",
+     "|Admin|Shows stats, bookings, the needs-attention flags and the activity feed, and opens the reschedule dialog|`app/admin/`, `components/`|",
+     "|Booking logic|Handles reminder timing, booking, rescheduling, cancelling, replies and status updates|`src/reminders.ts`|",
+     "|Messenger|Is the only code that calls the Sent SDK, and falls back between templates|`src/messenger.ts`|",
+     "|API and webhook|Routes every request, verifies webhook signatures and applies message events|`src/api.ts`, `src/signature.ts`, `app/api/`|",
+     "|Slots|Works out open slots from business hours in the right timezone|`src/slots.ts`|",
+     "|Sign-in|Keeps the dashboard private behind a password|`src/auth.ts`|",
+     "|Storage|Keeps bookings and the webhook events already processed|`src/store.ts`|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    70,
+    71
+   ],
+   [
+    "replace",
+    83,
+    86,
+    71,
+    72,
+    [
+     " Sequence of a booking: the customer books, the app saves it and sends the confirmation, schedules the reminder with scheduled_at, Sent delivers both texts, the customer replies, Sent posts a signed webhook and the app updates the booking and answers"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    98,
+    72,
+    84
+   ],
+   [
+    "replace",
+    98,
+    99,
+    84,
+    85,
+    [
+     "A booking portal, `C` and `R` reply handling and an admin dashboard in one Next.js app. Customers pick a service, a slot and when the reminder is sent, then watch the confirmation move through queued, sent and delivered. Staff see who asked to reschedule or has not replied, and can move or cancel a booking from the dashboard. Phone numbers from any country work. The details are in docs/features.md."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    102,
+    85,
+    88
+   ],
+   [
+    "replace",
+    102,
+    110,
+    88,
+    96,
+    [
+     "|||",
+     "|---|---|",
+     "|Runtime|Node.js 22.13 or later, TypeScript in strict mode|",
+     "|Framework|Next.js 16 with the App Router and React 19|",
+     "|Data|SQLite through `node:sqlite` by default, or Postgres through `pg` when `DATABASE_URL` is set|",
+     "|Messaging|`@sentdm/sentdm` 0.55, the official TypeScript SDK|",
+     "|Frontend|React components in TypeScript, plain CSS and the Inter variable font bundled|",
+     "|Tooling|GitHub Actions for typecheck and build, Dependabot and Docker|"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    114,
+    96,
+    100
+   ],
+   [
+    "replace",
+    114,
+    115,
+    100,
+    101,
+    [
+     "- A Sent account with an API key. Light onboarding is enough to start."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    101,
+    102
+   ],
+   [
+    "replace",
+    116,
+    117,
+    102,
+    103,
+    [
+     "- A public HTTPS address for the webhook. A tunnel such as ngrok works while you develop."
+    ]
+   ],
+   [
+    "equal",
+    117,
+    175,
+    103,
+    161
+   ],
+   [
+    "replace",
+    175,
+    182,
+    161,
+    168,
+    [
+     "|What you see|Why it happens|What to apply for|",
+     "|---|---|---|",
+     "|Only your own number receives texts, others are blocked (`BUSINESS_035`)|The Sent account is not onboarded yet.|Finish identity and business verification (KYC) in the Sent dashboard.|",
+     "|A country fails with `DELIVERY_003`|The account has no sender for that country.|Add a sender for the country in **Channels**. Some countries need documents. See Managing channels.|",
+     "|Texts to US phones fail|US carriers only accept registered business senders.|Register for 10DLC, the US business texting registration. Sent says most approvals take 1 to 3 business days. See the 10DLC guide.|",
+     "|Customers cannot reply|The text came from a sender name, which is send-only.|Add a real number in that country, or connect WhatsApp. See Two-way conversations.|",
+     "|The text has no \"Reply C or R\" sentence|Your reply templates are not approved yet.|Wait for Sent. Replies work without them.|"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    183,
+    168,
+    169
+   ],
+   [
+    "replace",
+    183,
+    184,
+    169,
+    170,
+    [
+     "The dashboard shows Sent's error code and a hint under any booking whose text failed. docs/sending-to-real-phones.md is the full how-to: the registration checklist, every error code, the 10DLC form text to paste, why replies must stay on one number and the order to test in. Every code is also in the Sent error catalog."
+    ]
+   ],
+   [
+    "equal",
+    184,
+    189,
+    170,
+    175
+   ],
+   [
+    "replace",
+    189,
+    215,
+    175,
+    192,
+    [
+     " Booking portal with a flow diagram of the confirmation, the reminder and the reply ",
+     " Booking portal with the service, day, time and reminder choice, next to a preview of the texts ",
+     "",
+     " The portal explains what happens after booking. ",
+     " The customer chooses a time and a reminder and previews the texts. ",
+     "",
+     " Booking confirmed, with the delivered confirmation text and a checklist of what has happened ",
+     " Admin sign-in page with a password field ",
+     "",
+     " The confirmation page tracks each text until it is delivered. ",
+     " The dashboard sits behind a sign-in page. ",
+     "",
+     " Admin dashboard with stats, bookings and the activity feed ",
+     " Reschedule dialog with a day, a time and a reminder choice ",
+     "",
+     " Staff see every booking with the customer's country, avatar, text status and reply. ",
+     " Rescheduling moves the booking and its reminder. "
+    ]
+   ],
+   [
+    "equal",
+    215,
+    220,
+    192,
+    197
+   ],
+   [
+    "replace",
+    220,
+    225,
+    197,
+    202,
+    [
+     "|The appointment is|Options the customer sees|What happens|",
+     "|---|---|---|",
+     "|3 days away|1 day, 2 hours and 1 hour before|The reminder is scheduled for the chosen time, which is 1 day before by default.|",
+     "|About 20 hours away|2 hours and 1 hour before|The time 1 day before has already passed, so that option is disabled and 2 hours before becomes the default.|",
+     "|70 minutes away|1 hour before only|The reminder goes out 10 minutes after booking, as its own scheduled message and not together with the confirmation.|"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    230,
+    202,
+    207
+   ],
+   [
+    "replace",
+    230,
+    236,
+    207,
+    213,
+    [
+     "|The customer sends|What happens|",
+     "|---|---|",
+     "|`C`, `confirm` or `confirmed`|The booking becomes `confirmed` and a confirmation text is sent back.|",
+     "|`R` or `reschedule`|The booking becomes `reschedule_requested`, it is flagged for staff and an acknowledgement is sent back.|",
+     "|`STOP`, `HELP` or another compliance keyword|Sent handles it and the app does nothing.|",
+     "|Anything else|A text asks them to reply `C` or `R`.|"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    245,
+    213,
+    222
+   ],
+   [
+    "replace",
+    245,
+    253,
+    222,
+    223,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    261,
+    223,
+    231
+   ],
+   [
+    "replace",
+    261,
+    262,
+    231,
+    232,
+    [
+     "The reminder is a single scheduled call. Sent keeps the message and releases it at `scheduled_at`, and the idempotency key makes a retried booking safe (`src/reminders.ts`, `src/messenger.ts`):"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    272,
+    232,
+    242
+   ],
+   [
+    "replace",
+    272,
+    273,
+    242,
+    243,
+    [
+     "Templates fall back until yours are approved. `SENT_TEMPLATE_NAME` is a comma-separated list, the first `APPROVED` template wins, and the approval status is checked again every five minutes (`src/messenger.ts`):"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    279,
+    243,
+    249
+   ],
+   [
+    "replace",
+    279,
+    280,
+    249,
+    250,
+    [
+     "Webhooks are verified before anything else happens. The signature is an HMAC-SHA256 over `id.timestamp.body`, compared in constant time (`src/signature.ts`):"
+    ]
+   ],
+   [
+    "equal",
+    280,
+    287,
+    250,
+    257
+   ],
+   [
+    "replace",
+    287,
+    288,
+    257,
+    258,
+    [
+     "Rescheduling cannot lose the reminder. The new reminder is scheduled first, the old one is cancelled second, and the database changes last. If the cancel fails, the new reminder is cancelled again and the booking stays as it was (`src/reminders.ts`):"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    293,
+    258,
+    263
+   ],
+   [
+    "replace",
+    293,
+    297,
+    263,
+    264,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    301,
+    264,
+    268
+   ],
+   [
+    "replace",
+    301,
+    327,
+    268,
+    294,
+    [
+     "|What goes wrong|What the app does|",
+     "|---|---|",
+     "|The reminder cannot be scheduled|The booking is not kept, and the customer sees a plain error.|",
+     "|The confirmation text fails|The booking and the reminder stay, and both the portal and the dashboard report the failure.|",
+     "|Your own templates are not approved|Sent's approved templates are used, and the dashboard says so.|",
+     "|No template is approved at all|Startup warns you and Sent blocks the text, but the booking is not affected.|",
+     "|Sent rejects the API key|The app refuses to start and names the variable to fix.|",
+     "|The customer's country has no number of yours that can send there|The text goes out from the default sender, the booking page hides the reply instructions for that customer and the dashboard says the number cannot reply.|",
+     "|The Sent account has no channel that can receive replies, such as only an alphanumeric sender ID|Texts still go out, but they are one way and customers cannot reply. The app warns at startup, shows a notice on the dashboard and hides the reply instructions on the booking page.|",
+     "|Sent blocks a text, for example because a new account may only text its verified number|The booking stays. The dashboard shows Sent's reason under the booking, and the booking page asks the customer to check the number and country.|",
+     "|The webhook secret is missing|The webhook answers 503 and replies are ignored. Texts still go out and their status is polled.|",
+     "|The same webhook arrives twice|The event id is stored, so the event is processed once.|",
+     "|A customer replies after the appointment|The reply is ignored, because replies only apply to upcoming appointments.|",
+     "|Two people pick the same slot|The second booking is refused and the portal reloads the slots. The database also allows only one active booking per slot, so two requests at the same instant cannot both win.|",
+     "|The same person submits the form twice|The second request returns the first booking and sends nothing more.|",
+     "|Saving a booking fails after Sent accepted the reminder|The reminder is cancelled again and the booking is removed, so nobody receives a reminder for a booking that does not exist.|",
+     "|Processing a webhook fails|The event is released and the app answers 500, so Sent delivers it again. An event that finished is never processed twice.|",
+     "|The reply text fails to send|The booking still updates, the error is logged and the webhook is acknowledged.|",
+     "|A customer replies from a number without a plus sign, or on an unknown channel|The number is normalised and the reply goes out on the default channel.|",
+     "|An appointment is cancelled, rescheduled or answered after the booking page loaded|The page keeps checking and shows the new state. It says plainly when the appointment was cancelled.|",
+     "|The reminder to cancel was already sent or no longer exists|Cancelling still succeeds, because there is nothing left to cancel at Sent.|",
+     "|A time that does not exist or occurs twice because of daylight saving|The slot list skips it, so every offered time is a real local time exactly once.|",
+     "|The cancellation or reschedule text fails|The cancel or move still happens, and the dashboard shows that the customer text failed.|",
+     "|Staff reschedule to the time the booking already has|Nothing changes and no new texts are sent.|",
+     "|An appointment time has passed|It moves to the Past tab and stops counting as upcoming or as needing attention.|",
+     "|Cancelling the old reminder fails during a reschedule|The new reminder is cancelled again and nothing changes.|"
+    ]
+   ],
+   [
+    "equal",
+    327,
+    330,
+    294,
+    297
+   ],
+   [
+    "replace",
+    330,
+    331,
+    297,
+    298,
+    [
+     "Webhook signatures are verified, the dashboard sits behind a password and the booking endpoints are rate limited. The details are in docs/security.md, and SECURITY.md says how to report a problem."
+    ]
+   ],
+   [
+    "equal",
+    331,
+    334,
+    298,
+    301
+   ],
+   [
+    "replace",
+    334,
+    335,
+    301,
+    302,
+    [
+     "All settings are environment variables, usually kept in `.env`. `.env.example` is a good starting point."
+    ]
+   ],
+   [
+    "equal",
+    335,
+    336,
+    302,
+    303
+   ],
+   [
+    "replace",
+    336,
+    362,
+    303,
+    329,
+    [
+     "|Variable|Default|Description|",
+     "|---|---|---|",
+     "|`SENT_DM_API_KEY`|required|Sent API key.|",
+     "|`BUSINESS_NAME`|required|Name used in the texts.|",
+     "|`ADMIN_PASSWORD`|empty|Dashboard password. Empty leaves the dashboard open.|",
+     "|`SENT_DM_WEBHOOK_SECRET`|empty|Webhook signing secret. Without it replies are ignored.|",
+     "|`SENT_TEMPLATE_NAME`|built in|Reminder templates, comma-separated.|",
+     "|`SENT_CONFIRMATION_TEMPLATE`|built in|Confirmation templates. Empty turns it off.|",
+     "|`SENT_RESCHEDULE_TEMPLATE`|built in|Reschedule text. Empty turns it off.|",
+     "|`SENT_CANCEL_TEMPLATE`|built in|Cancellation text. Empty turns it off.|",
+     "|`REMINDER_OPTIONS`|`1440,120,60`|Minutes before the appointment customers can pick.|",
+     "|`NO_REPLY_WARNING_HOURS`|`3`|Hours before the appointment to flag no reply.|",
+     "|`SERVICES`|`Appointment`|Bookable services, comma-separated.|",
+     "|`BUSINESS_TIMEZONE`|`America/New_York`|IANA timezone for hours and texts.|",
+     "|`BOOKING_START_HOUR`|`9`|First bookable hour.|",
+     "|`BOOKING_END_HOUR`|`17`|End of the last slot.|",
+     "|`SLOT_MINUTES`|`30`|10, 15, 20, 30, 45 or 60.|",
+     "|`DEFAULT_COUNTRY_CODE`|`+1`|Code preselected on the portal.|",
+     "|`BOOKINGS_PER_HOUR_PER_IP`|`10`|Booking requests per address per hour.|",
+     "|`PRIVACY_URL`|empty|Privacy policy link next to the consent box.|",
+     "|`TERMS_URL`|empty|Terms link next to the consent box.|",
+     "|`TRUST_PROXY`|empty|Proxies in front of the app, for rate limits.|",
+     "|`SENT_SANDBOX`|`false`|Validate requests and send nothing.|",
+     "|`PORT`|`3000`|HTTP port.|",
+     "|`DATABASE_URL`|empty|Postgres connection string. `POSTGRES_URL` also works.|",
+     "|`DATABASE_PATH`|`./data/appointments.db`|SQLite file when `DATABASE_URL` is empty.|"
+    ]
+   ],
+   [
+    "equal",
+    362,
+    369,
+    329,
+    336
+   ],
+   [
+    "replace",
+    369,
+    377,
+    336,
+    344,
+    [
+     "|Method|Path|Description|",
+     "|---|---|---|",
+     "|`GET`|`/api/config`|Business name, services, timezone, bookable days, reminder options and mode.|",
+     "|`GET`|`/api/slots?date=YYYY-MM-DD`|Open slots for a day, as UTC instants.|",
+     "|`POST`|`/api/bookings`|Books a slot. The body has `service`, `name`, `phone` in E.164 format and `startsAt` from `/api/slots`, plus an optional `reminderMinutes`.|",
+     "|`GET`|`/api/bookings/:id`|One booking, with the delivery status and channel of its confirmation text.|",
+     "|`POST`|`/webhooks/sent`|Receives Sent webhooks.|",
+     "|`GET`|`/healthz`|Liveness check.|"
+    ]
+   ],
+   [
+    "equal",
+    377,
+    380,
+    344,
+    347
+   ],
+   [
+    "replace",
+    380,
+    392,
+    347,
+    359,
+    [
+     "|Method|Path|Description|",
+     "|---|---|---|",
+     "|`GET`|`/admin/login`|The sign-in page.|",
+     "|`POST`|`/api/admin/login`|Signs in with `{ \"password\": \"...\" }` and sets the session cookie.|",
+     "|`POST`|`/api/admin/logout`|Clears the session cookie.|",
+     "|`GET`|`/api/admin/session`|Says whether sign-in is required and whether the caller is signed in.|",
+     "|`GET`|`/admin/`|The dashboard.|",
+     "|`GET`|`/api/admin/appointments`|All bookings, each with an `attention` field.|",
+     "|`GET`|`/api/admin/activity`|The alerts and activity feed.|",
+     "|`GET`|`/api/admin/templates`|Which templates are preferred and which are in use.|",
+     "|`POST`|`/api/admin/appointments/:id/reschedule`|Moves a booking. The body has `startsAt` and an optional `reminderMinutes`.|",
+     "|`POST`|`/api/admin/appointments/:id/cancel`|Cancels a booking and its scheduled reminder, and texts the customer.|"
+    ]
+   ],
+   [
+    "equal",
+    392,
+    407,
+    359,
+    374
+   ],
+   [
+    "replace",
+    407,
+    452,
+    374,
+    375,
+    [
+     "…（45 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    452,
+    471,
+    375,
+    394
+   ],
+   [
+    "replace",
+    471,
+    472,
+    394,
+    395,
+    [
+     "The buttons at the top of this page need a Postgres database, because neither platform keeps files between restarts on a free plan. Neon has a free Postgres plan, and its connection string looks like `postgres://user:password@host/dbname`. Create the database first. Connections use SSL unless the host is `localhost` or the string contains `sslmode=disable`."
+    ]
+   ],
+   [
+    "equal",
+    472,
+    484,
+    395,
+    407
+   ],
+   [
+    "replace",
+    484,
+    485,
+    407,
+    408,
+    [
+     "1. Click **Deploy to Render** and sign in. Render reads `render.yaml` and builds the Docker image."
+    ]
+   ],
+   [
+    "equal",
+    485,
+    508,
+    408,
+    431
+   ],
+   [
+    "replace",
+    508,
+    509,
+    431,
+    432,
+    [
+     "Yes. Edit the JSON files in `docs/templates`, create new templates with `npm run setup:templates`, and put their names first in `SENT_TEMPLATE_NAME` and `SENT_CONFIRMATION_TEMPLATE`. The variable names must match the ones used in `src/reminders.ts`."
+    ]
+   ],
+   [
+    "equal",
+    509,
+    531,
+    432,
+    454
+   ],
+   [
+    "replace",
+    531,
+    534,
+    454,
+    455,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    534,
+    535,
+    455,
+    456
+   ],
+   [
+    "replace",
+    535,
+    537,
+    456,
+    457,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "d53dff167087+2": {
+  "fn": "cosolar/minispeed",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "MiniSpeed"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " 极简快传 · MiniSpeed "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    6,
+    [
+     " 像取快递一样取文件。 ",
+     " 可自托管的文件与文本分享服务：不登录也能上传，拿到 6 位提取码，对方输入即可取件。"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    14,
+    7,
+    8,
+    [
+     " 在线体验（国内访问）： https://speed.minims.cn "
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    8,
+    9
+   ],
+   [
+    "replace",
+    15,
+    23,
+    9,
+    15,
+    [
+     " GitHub",
+     " License",
+     " Python",
+     " Vue",
+     " Docker",
+     " Docs"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    15,
+    16
+   ],
+   [
+    "replace",
+    24,
+    29,
+    16,
+    17,
+    [
+     " 极简快传首页"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    36,
+    17,
+    24
+   ],
+   [
+    "replace",
+    36,
+    43,
+    24,
+    31,
+    [
+     "|||",
+     "|---|---|",
+     "|🔐 **不存明文**|文件写入磁盘前用 AES-256-GCM 分块加密，每个文件独立随机密钥，数据库只保存被主密钥包裹的密钥密文。|",
+     "|♻️ **不重复存**|按 SHA-256 内容寻址，同内容只保留一份密文；再次上传直接秒传，生成新的提取码。|",
+     "|🕵️ **提取码不可反查**|库里只有 HMAC 索引与加密密文，拖库也无法批量还原有效提取码。|",
+     "|💥 **取件即焚**|到期或次数用尽后销毁密文；下载链接是 5 分钟短时效票据，不暴露真实路径。|",
+     "|🎨 **颜值在线**|五套配色主题、深浅模式、毛玻璃质感、移动端适配，前后台都不像“内部工具”。|"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    52,
+    31,
+    40
+   ],
+   [
+    "replace",
+    52,
+    58,
+    40,
+    41,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    62,
+    41,
+    45
+   ],
+   [
+    "replace",
+    62,
+    67,
+    45,
+    50,
+    [
+     "|入口|地址|",
+     "|---|---|",
+     "|🏠 前台门户|<http://localhost:12306>|",
+     "|🔑 登录（管理员也从这里进）|<http://localhost:12306/login>|",
+     "|🛠️ 管理后台|<http://localhost:12306/console/dashboard>|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    72,
+    50,
+    55
+   ],
+   [
+    "replace",
+    72,
+    73,
+    55,
+    56,
+    [
+     "需要 MySQL、Nginx 反代、手动部署或升级迁移，请看 **安装部署**。"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    76,
+    56,
+    59
+   ],
+   [
+    "replace",
+    76,
+    79,
+    59,
+    62,
+    [
+     "|提取文件|管理后台|",
+     "|---|---|",
+     "|取件弹窗|仪表盘|"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    62,
+    63
+   ],
+   [
+    "replace",
+    80,
+    83,
+    63,
+    66,
+    [
+     "|传输记录|登录|",
+     "|---|---|",
+     "|传输记录|登录|"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    66,
+    67
+   ],
+   [
+    "replace",
+    84,
+    87,
+    67,
+    70,
+    [
+     "|个人中心|用户管理|",
+     "|---|---|",
+     "|个人中心|用户管理|"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    70,
+    71
+   ],
+   [
+    "replace",
+    88,
+    91,
+    71,
+    74,
+    [
+     "|系统设置|分享详情|",
+     "|---|---|",
+     "|系统设置|分享详情|"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    107,
+    74,
+    90
+   ],
+   [
+    "replace",
+    107,
+    118,
+    90,
+    101,
+    [
+     "|模块|能力|",
+     "|---|---|",
+     "|📊 仪表盘|总传输次数、总传输大小、服务可用性、活跃用户、流量趋势、最近记录、系统状态|",
+     "|📦 传输记录|提取码查看与复制、状态筛选、有效期延长、次数重置、删除、访问轨迹、批量操作|",
+     "|📝 文本管理|文本分享的检索、查看与清理|",
+     "|👥 用户管理|注册用户检索、启用 / 禁用、配额、重置密码、删除|",
+     "|🗃️ 文件管理|按文件名 / SHA-256 检索，引用数、明文与密文体积，强制删除|",
+     "|💾 存储空间|磁盘占用、配额、最大文件、待清理项、手动清理与清理日志|",
+     "|📈 访问统计|上传下载趋势、文件类型分布、热门分享|",
+     "|🛡️ 安全审计|上传、下载、取件、登录、账号操作、配置变更、清理的完整记录|",
+     "|⚙️ 系统设置|站点信息、门户外观、上传限制、分享策略、注册与 SMTP、爆破防护、存储配额、清理策略|"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    129,
+    101,
+    112
+   ],
+   [
+    "replace",
+    129,
+    136,
+    112,
+    119,
+    [
+     "|层|选型|",
+     "|---|---|",
+     "|🐍 后端|FastAPI · SQLAlchemy 2 · APScheduler · PyJWT · Pillow|",
+     "|🗄️ 数据库|SQLite（默认，开箱即用）/ MySQL 8|",
+     "|🖥️ 前端|Vue 3 · Vite · Element Plus · ECharts · Pinia|",
+     "|🔏 加密|AES-256-GCM 分块加密 · HKDF 密钥派生 · Fernet 密钥包裹|",
+     "|🐳 部署|Docker 多阶段构建，官方镜像 `minimscn/minispeed:latest`，单容器同时提供 API 与前端静态资源|"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    139,
+    119,
+    122
+   ],
+   [
+    "replace",
+    139,
+    148,
+    122,
+    131,
+    [
+     "|使用指南|开发指南|",
+     "|---|---|",
+     "|认识极简快传|开发指南总览|",
+     "|安装部署|架构与核心机制|",
+     "|上传与取件|后端开发|",
+     "|账号与个人中心|前端开发|",
+     "|管理后台|API 参考|",
+     "|系统设置|参与贡献|",
+     "|常见问题|文档中心|"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    151,
+    131,
+    134
+   ],
+   [
+    "replace",
+    151,
+    152,
+    134,
+    135,
+    [
+     "常用环境变量（完整说明见 系统设置 与 .env.example）："
+    ]
+   ],
+   [
+    "equal",
+    152,
+    153,
+    135,
+    136
+   ],
+   [
+    "replace",
+    153,
+    167,
+    136,
+    150,
+    [
+     "|变量|默认值|说明|",
+     "|---|---|---|",
+     "|`MINISPEED_SECRET_KEY`|自动生成到 `data/.secret_key`|派生 JWT、提取码 HMAC 与文件密钥的主密钥，**务必显式设置并备份**|",
+     "|`MINISPEED_ADMIN_USERNAME`|`admin`|初始管理员用户名|",
+     "|`MINISPEED_ADMIN_PASSWORD`|`ChangeMe123!`|初始管理员密码|",
+     "|`MINISPEED_DATABASE_URL`|`sqlite:///<数据目录>/minispeed.db`|SQLAlchemy 连接串，可指向 MySQL|",
+     "|`MINISPEED_DATA_DIR`|`backend/data`|数据库、密文、头像与临时分片目录|",
+     "|`MINISPEED_MAX_UPLOAD_MB`|`10240`|单文件上限初始值（之后以后台设置为准）|",
+     "|`MINISPEED_CHUNK_MB`|`4`|上传分片大小|",
+     "|`MINISPEED_TOKEN_TTL_MINUTES`|`720`|登录令牌有效期|",
+     "|`MINISPEED_TICKET_TTL_SECONDS`|`300`|下载票据有效期|",
+     "|`MINISPEED_TRUST_PROXY`|`false`|是否信任 `X-Forwarded-For`；仅在可信反向代理后开启|",
+     "|`MINISPEED_FRONTEND_DIST`|`frontend/dist`|由后端托管的前端构建目录|",
+     "|`MINISPEED_GEOIP_DB`|`backend/app/assets/ip2region_v4.xdb`|登录地解析用的 ip2region 离线库，缺失时登录记录只显示 IP|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    183,
+    150,
+    166
+   ],
+   [
+    "replace",
+    183,
+    184,
+    166,
+    167,
+    [
+     "详见 架构与核心机制。"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    191,
+    167,
+    174
+   ],
+   [
+    "replace",
+    191,
+    211,
+    174,
+    175,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    224,
+    175,
+    188
+   ],
+   [
+    "replace",
+    224,
+    225,
+    188,
+    189,
+    [
+     "欢迎 Issue、文档修正与 PR。提交信息使用英文、一个提交只做一件事、不要擅自递增版本号，详见 参与贡献 与 开发贡献指南。"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    226,
+    189,
+    190
+   ],
+   [
+    "replace",
+    226,
+    228,
+    190,
+    192,
+    [
+     "- 版本变更：CHANGELOG.md",
+     "- 安全问题：请按 SECURITY.md 私密报告，不要公开 Issue"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    235,
+    192,
+    199
+   ],
+   [
+    "replace",
+    235,
+    242,
+    199,
+    200,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    246,
+    200,
+    204
+   ],
+   [
+    "replace",
+    246,
+    247,
+    204,
+    205,
+    [
+     "感谢这些开源项目，让 Minispeed 能保持简单与可靠：FastAPI、Vue 3、Element Plus、ECharts、ip2region。"
+    ]
+   ],
+   [
+    "equal",
+    247,
+    248,
+    205,
+    206
+   ],
+   [
+    "replace",
+    248,
+    249,
+    206,
+    207,
+    [
+     "首页标题使用站酷快乐体 ZCOOL KuaiLe（SIL OFL 1.1），已按 unicode-range 切分为 93 个分片自托管于 `frontend/src/assets/fonts/zcool-kuaile/`，浏览器只会下载页面实际用到的分片。"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    254,
+    207,
+    212
+   ],
+   [
+    "replace",
+    254,
+    255,
+    212,
+    213,
+    [
+     "AGPL-3.0"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "45827a2d8714+2": {
+  "fn": "DevRitik19/esports-telemetry-engine",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "equal",
+    0,
+    7,
+    0,
+    7
+   ],
+   [
+    "replace",
+    7,
+    9,
+    7,
+    9,
+    [
+     " - Generates seeded single-elimination binary match trees for 4, 8, or 16 teams (`#1 vs #8`, `#4 vs #5`, `#2 vs #7`, `#3 vs #6`) with atomic winner auto-advancement.",
+     " - Enforces strict alternating `BO1`/`BO3`/`BO5` map veto sequences when `veto_enabled=True` (`codm`), and supports direct scoreline updates and completion without vetoes when `veto_enabled=False` (`fifa`)."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    12,
+    10,
+    12,
+    [
+     " - Creates multi-lobby Battle Royale matches (`POST /api/v1/tournaments/{id}/lobbies`) and computes `placement_points + kill_points` from `rules_config` (`1 pt/kill`, WWCD/Booyah win tracking).",
+     " - Aggregates cumulative tournament standings sorted by `total_points`, then `wins`, then `kills`, and broadcasts `standings_update` over Redis Pub/Sub."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     " - Supports 8–12 solo players per deathmatch lobby using the lobby/standings endpoints and ranks players by cumulative lobby points and kills."
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    14,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     " - Commits every state mutation to PostgreSQL first, then publishes typed JSON `TelemetryEvent` envelopes to Redis channels `match:{match_id}` and `tournament:{tournament_id}` for cross-worker WebSocket fan-out."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     " - Dispatches non-blocking webhook embeds via FastAPI `BackgroundTasks` on bracket generation and match completion when `DISCORD_WEBHOOK_URL` is configured."
+    ]
+   ],
+   [
+    "equal",
+    18,
+    27,
+    18,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     "See the Custom Lobby Scoring Documentation for rule precedence, legacy lobby protection, API payloads, validation errors, and test instructions."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    39,
+    28,
+    39
+   ],
+   [
+    "replace",
+    39,
+    40,
+    39,
+    40,
+    [
+     "3. Open the Multi-Game Public Hub at http://127.0.0.1:8000/ (or `/demo`) and API docs at http://127.0.0.1:8000/docs."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    44,
+    40,
+    44
+   ],
+   [
+    "replace",
+    44,
+    45,
+    44,
+    45,
+    [
+     " Or click **+ Seed All 5 Games** directly in the portal UI."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    45,
+    48
+   ],
+   [
+    "replace",
+    48,
+    49,
+    48,
+    49,
+    [
+     "1. Open http://127.0.0.1:8000/ (or `http://127.0.0.1:8000/demo`) in **two browser tabs side by side**."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    70,
+    49,
+    70
+   ],
+   [
+    "replace",
+    70,
+    89,
+    70,
+    89,
+    [
+     "|Method|Endpoint|Description|",
+     "|:---|:---|:---|",
+     "|`GET`|`/`|Multi-Game Public Hub UI|",
+     "|`GET`|`/demo`|Alias for Multi-Game Public Hub UI|",
+     "|`GET`|`/health`|Verifies PostgreSQL and Redis connectivity|",
+     "|`POST`|`/api/v1/demo/seed`|Seed all 5 demo tournaments (CODM, BGMI, Free Fire, FIFA, Smash Karts)|",
+     "|`GET`|`/api/v1/tournaments`|List all tournaments (supports `?game_title=`)|",
+     "|`POST`|`/api/v1/tournaments`|Create a tournament with game-specific rules & map pool|",
+     "|`GET`|`/api/v1/tournaments/{id}`|Retrieve tournament metadata, teams, bracket, lobbies, and standings|",
+     "|`GET`|`/api/v1/tournaments/{id}/standings`|Retrieve cumulative BR / FFA leaderboard|",
+     "|`POST`|`/api/v1/tournaments/{id}/teams`|Register a seeded team, squad, or solo player (`409` on duplicate seed)|",
+     "|`POST`|`/api/v1/tournaments/{id}/generate-bracket`|Generate seeded single-elimination bracket (`head_to_head`)|",
+     "|`POST`|`/api/v1/tournaments/{id}/lobbies`|Create a Battle Royale or Solo FFA lobby|",
+     "|`POST`|`/api/v1/lobbies/{lobby_id}/results`|Submit placements + kills and broadcast updated standings|",
+     "|`POST`|`/api/v1/matches/{id}/veto`|Submit a map ban or pick (`veto_enabled=True` only)|",
+     "|`POST`|`/api/v1/matches/{id}/events`|Append a live score update or round/map win event|",
+     "|`POST`|`/api/v1/matches/{id}/complete`|Finalize match winner and advance bracket atomically|",
+     "|`WS`|`/ws/matches/{match_id}`|Subscribe to live match telemetry events|",
+     "|`WS`|`/ws/tournaments/{tournament_id}`|Subscribe to live tournament-wide bracket & standings updates|"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "68c1598783a6+2": {
+  "fn": "Wujiamu/PlainFolio",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "素章 · PlainFolio"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    10,
+    2,
+    4,
+    [
+     " 素章（PlainFolio）—— 一款专为诉讼律师打造的离线案件工作台 ",
+     " 把杂乱的合同、扫描件、银行流水、起诉状留在自己的电脑里：秒查原件出处、梳理主体与诉请账目、按法院规范一键自动装卷；支持整套开箱即用，也可按需拆装独立模块接入 AI Agent。"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    14,
+    4,
+    8
+   ],
+   [
+    "delete",
+    14,
+    16,
+    8,
+    8
+   ],
+   [
+    "equal",
+    16,
+    18,
+    8,
+    10
+   ],
+   [
+    "replace",
+    18,
+    19,
+    10,
+    11,
+    [
+     "> 不需要 GitHub 账号，也不用敲命令：打开 **最新发布页**，按你的系统点下载即可；同一页面还提供**虚构示例案卷**，装好先拿它练手。"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    11,
+    12
+   ],
+   [
+    "replace",
+    20,
+    21,
+    12,
+    13,
+    [
+     "|系统|下载文件|安装与首次打开|"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    13,
+    14
+   ],
+   [
+    "replace",
+    22,
+    24,
+    14,
+    16,
+    [
+     "|**macOS（Apple Silicon：M1 / M2 / M3 / M4）**|`PlainFolio-0.1.2-macos-arm64.dmg`|双击挂载，把 **「素章 PlainFolio」** 拖进「应用程序」后双击；若提示「无法验证开发者」，在图标上**右键 → 打开 → 再点「打开」**，只需做一次|",
+     "|**Windows 10 / 11（64 位）**|`PlainFolio-Setup-0.1.2-x64.exe`|双击安装，**无需管理员权限**；若出现 SmartScreen「Windows 已保护你的电脑」，点**「更多信息」→「仍要运行」**|"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    27,
+    16,
+    19
+   ],
+   [
+    "replace",
+    27,
+    29,
+    19,
+    21,
+    [
+     "- **`v0.1.2` 新版亮点**：本版在 `v0.1.1` 基础上强化**法院装卷**与**材料治理**：装卷新增极简素表版与传统装订版两套体例并修复 Word/PDF 排版（固定列宽、防跨页断行、优先使用开源宋体、中文避头尾与连续案号数字不拆断），对外卷宗不再出现内部原文件名并支持单独填写提交主体；证据目录允许 AI 在草稿阶段整理待确认项，已确认内容仍须律师逐条复核；材料新增处置态分类与同案自动去重，检索默认排除已被取代的旧版；新增 OCR 低置信提醒、图片方向自动矫正、括号/权证号检索归一化与单页图像查验；同时提供检索摘要瘦身、分析正文 `[ref:…]`/`seg:…` 引用自动提取、证据删改下游影响提醒，以及 CLI 数据库未启动结构化提示、按需自动起库与无后台进程提醒。完整更新见 变更记录。从 `v0.1.1` 升级的安装包会自动先备份校验后再升级；源码升级请先按 备份与恢复指引 做好本地备份后执行 `scripts/lwb migrate`。",
+     "- **案卷数据存在哪里**：macOS `~/Library/Application Support/PlainFolio`，Windows `%LOCALAPPDATA%\\PlainFolio`；卸载程序不会删除案件数据，但仍建议养成定期本地备份的习惯（备份与恢复指引）。"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    21,
+    22
+   ],
+   [
+    "delete",
+    30,
+    32,
+    22,
+    22
+   ],
+   [
+    "equal",
+    32,
+    38,
+    22,
+    28
+   ],
+   [
+    "replace",
+    38,
+    39,
+    28,
+    29,
+    [
+     "|选装方式|适用场景|说明与入口|"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    29,
+    30
+   ],
+   [
+    "replace",
+    40,
+    44,
+    30,
+    34,
+    [
+     "|**独立法院装卷（`plainfolio-dossier`）**|已有自己的工作台，仅需按中国法院规范自动装卷|零数据库；将本地材料目录装成 A4 合订 PDF（20mm 装订线、封面、精确页码目录、分隔页）、Word/表格目录与网上立案分项 ZIP（插件说明）|",
+     "|**独立离线解析（`plainfolio-parse`）**|已有 Obsidian / 本地目录，只想在本地读透 PDF、表格和扫描件|零数据库（OCR 可选装）；解析为可复核结构化正文 / Markdown，并扫描精确金额（按币种分账）、日期与跨文件强指纹碰撞（插件说明）|",
+     "|**通用法律 SOP（`plainfolio-legal-sops`）**|只需非标流水算账与图表实质复核方法论|零代码、纯办案规程；提供非标银行流水算账规程与对外图表法律实质复核清单（插件说明）|",
+     "|**完整工作台（`plainfolio`，支持按需裁剪）**|需要一站式管理多案台账、查页对照、关系图、证据目录、诉请算账与工时|本机离线 PostgreSQL；网页页面与 Agent 工具均可按模块开关开启或隐藏（插件说明 · 本地插件市场）|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    47,
+    34,
+    37
+   ],
+   [
+    "replace",
+    47,
+    49,
+    37,
+    38,
+    [
+     " 展开查看：4 个按需模块各自能做什么、边界在哪里 "
+    ]
+   ],
+   [
+    "equal",
+    49,
+    54,
+    38,
+    43
+   ],
+   [
+    "delete",
+    54,
+    58,
+    43,
+    43
+   ],
+   [
+    "equal",
+    58,
+    66,
+    43,
+    51
+   ],
+   [
+    "replace",
+    66,
+    68,
+    51,
+    53,
+    [
+     " - **线下打印版**：A4 规范排版、左侧预留 20mm 装订线、封面（自动带入案号与原被告）＋精确页码《证据目录》＋分隔页＋右下角连续编页（右上角严格留白供书记员归档）的整本合订 PDF，及可编辑 Word 版目录。",
+     " - **网上立案版**：按 `证据1-1_名称.pdf` 统一裁切排好序的分项单份材料，可直接用于「人民法院在线服务」逐条提交。"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    74,
+    53,
+    59
+   ],
+   [
+    "replace",
+    74,
+    76,
+    59,
+    60,
+    [
+     " 1. 首页总台账、结案归档与五套素系配色 "
+    ]
+   ],
+   [
+    "equal",
+    76,
+    79,
+    60,
+    63
+   ],
+   [
+    "replace",
+    79,
+    80,
+    63,
+    64,
+    [
+     "- **「编简成章」品牌与五套主题**（见 界面设计契约）：界面配色可在顶栏实时切换——**宣素（青黛绛印，默认）**、**全素（白纸浓墨）**、**汝素（天青砚灰）**、**麻素（紫檀镇纸）**、**墨素（全站纯灰度，依靠文字与线型区分状态）**。偏好在同浏览器多标签页间自动同步，对外导出的图表与合订 PDF 始终固定为白底高对比印刷效果。"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    81,
+    64,
+    65
+   ],
+   [
+    "replace",
+    81,
+    85,
+    65,
+    66,
+    [
+     " 2. 全格式导入、离线 OCR、外部大模型识图接口与「案卷健康格子图」 "
+    ]
+   ],
+   [
+    "equal",
+    85,
+    89,
+    66,
+    70
+   ],
+   [
+    "replace",
+    89,
+    91,
+    70,
+    72,
+    [
+     " - 开箱默认内置**纯离线 RapidOCR**（模型预先安放在本地并做防篡改校验，运行期绝不联网下载），常见印刷体扫描件可在本机独立跑完，支持中途断电/中断后从已完成的页面继续，不重复耗时识别。",
+     " - 针对模糊手写、印章压字、复杂微信聊天截图等传统 OCR 难以认准的材料，工作台**预留了外部多模态 / OCR 大模型接口能力**：一方面可通过外部 AI 连接视觉大模型 API 精准识图，把转录原文按指定文件版本和 PDF 页码写入独立标注记录（由律师对照原图核对定稿）；另一方面解析层 OCR 引擎本身保持独立解耦，便于后续按需扩展直连外部 OCR 大模型 API。"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    93,
+    72,
+    74
+   ],
+   [
+    "replace",
+    93,
+    97,
+    74,
+    75,
+    [
+     " 3. 四种精准检索、不混币种、1 秒跳原件页码与标注复核 "
+    ]
+   ],
+   [
+    "equal",
+    97,
+    103,
+    75,
+    81
+   ],
+   [
+    "replace",
+    103,
+    107,
+    81,
+    82,
+    [
+     " 4. 主体关系图进阶、横向案件视图与诉请敞口推演 "
+    ]
+   ],
+   [
+    "equal",
+    107,
+    110,
+    82,
+    85
+   ],
+   [
+    "replace",
+    110,
+    112,
+    85,
+    87,
+    [
+     " - **文书首部自动抽主体**：从起诉状、合同首部提取各方主体与简称，消歧确认后批量入图；支持双主体全案同框段落秒查与缺失机构排查。",
+     " - **Excel / CSV 一键生资金连线**：映射付款方、收款方、金额和币种列，按主体对自动聚合金额长出资金边；多币种严格分桶（同双方出现多币种自动预警），格式异常的表格行单独列出排查清单，绝不悄悄当零丢弃。"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    87,
+    88
+   ],
+   [
+    "replace",
+    113,
+    117,
+    88,
+    92,
+    [
+     " - **四轨案件事实时间线**：按合同、资金、沟通催告、程序四条并行泳道梳理案情因果、履约断档与时效节点，每条事件可直跳原件出处；",
+     " - **资金流向专项图**：按币种与流向展示收付款路径、未填金额提示与引用索引，快速识别过桥走账与环状回流；",
+     " - **证据—待证事实二维覆盖矩阵**：以棋盘热力矩阵对照待证事实与证据组，一眼暴露整列空白的举证缺口与单格孤证易爆点（支持表格导出，AI 提案须人工接受后生效）；",
+     " - **争点—要件攻防树**：按诉讼请求、法定要件、争议焦点与双方攻防强度展开，直观定位最短胜诉路径与薄弱要件。"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    119,
+    92,
+    94
+   ],
+   [
+    "replace",
+    119,
+    123,
+    94,
+    95,
+    [
+     " 5. 证据目录联动改号与法院标准「一键装卷（ZIP）」 "
+    ]
+   ],
+   [
+    "equal",
+    123,
+    126,
+    95,
+    98
+   ],
+   [
+    "replace",
+    126,
+    129,
+    98,
+    101,
+    [
+     " - **合订印刷 PDF**：自动兼容 A4 竖页与横向表格混排，左侧严格预留 **20mm 装订线**，包含自动填好案号与原被告的封面、两遍自动对齐页码的《证据目录》、每项证据独立分隔页、正文右下角连续页码（右上角严格留白供法院归档）；加密或损坏 PDF 自动插页说明，Word/Excel 材料附提示页。",
+     " - **可编辑 Word 目录与结构化表格**：产出页码与合订本严丝合缝的 Word 目录（自动清理异常控制字符）和带电子表格防公式注入处理的目录汇总表。",
+     " - **网上立案分项包与装卷说明**：按「证据编号_名称.pdf」自动裁切拆好单份材料供「人民法院在线服务」逐条上传，并附装卷范围与核对说明清单。"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    101,
+    102
+   ],
+   [
+    "replace",
+    130,
+    134,
+    102,
+    103,
+    [
+     " 6. 一源三态导出、上庭防漏门禁与专业算账/复核工作流 "
+    ]
+   ],
+   [
+    "equal",
+    134,
+    136,
+    103,
+    105
+   ],
+   [
+    "replace",
+    136,
+    139,
+    105,
+    108,
+    [
+     " - **内部工作版**：保留存疑、AI 待定建议与内部办案批注；",
+     " - **客户沟通版**：自动剔除待定提案、已排除关系和内部草稿批注，导出白底高清矢量图或图片及《图示引用索引附表》；",
+     " - **当庭呈递版**：触发硬性出处门禁——除清除草稿外，只要还有任何留存的主体、关系或金额没绑可靠出处，直接拦截导出并列明缺口，严防带硬伤的图表上庭。附表精确标注出处对应的 PDF 页码、Word 段落和文本行号。"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    141,
+    108,
+    110
+   ],
+   [
+    "replace",
+    141,
+    145,
+    110,
+    111,
+    [
+     " 7. 办案进度树与流程图、阶段 7/3/0 天核查清单与工时费率 "
+    ]
+   ],
+   [
+    "equal",
+    145,
+    149,
+    111,
+    115
+   ],
+   [
+    "replace",
+    149,
+    153,
+    115,
+    116,
+    [
+     " 8. 统一待复核收件箱、左右分屏文件核对台与防漏阅卷底稿 "
+    ]
+   ],
+   [
+    "equal",
+    153,
+    158,
+    116,
+    121
+   ],
+   [
+    "delete",
+    158,
+    162,
+    121,
+    121
+   ],
+   [
+    "equal",
+    162,
+    166,
+    121,
+    125
+   ],
+   [
+    "replace",
+    166,
+    167,
+    125,
+    126,
+    [
+     "全格式案卷导入本机与离线识别"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    170,
+    126,
+    129
+   ],
+   [
+    "replace",
+    170,
+    171,
+    129,
+    130,
+    [
+     "精确检索并一键跳转原件页码"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    174,
+    130,
+    133
+   ],
+   [
+    "replace",
+    174,
+    175,
+    133,
+    134,
+    [
+     "主体关系图与跨材料指纹核查"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    178,
+    134,
+    137
+   ],
+   [
+    "replace",
+    178,
+    179,
+    137,
+    138,
+    [
+     "一源三态导出与律师复核把关"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    138,
+    139
+   ],
+   [
+    "replace",
+    180,
+    183,
+    139,
+    140,
+    [
+     "> 我们准备了完整 2 分钟全流程高清演示视频（1920×1080、60 帧，文件 `PlainFolio-Demo-1080p60.mp4`），可直接前往 GitHub Releases 在线播放或下载（演示内容全部为虚构测试案例，无任何真实案件信息）。"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    188,
+    140,
+    145
+   ],
+   [
+    "replace",
+    188,
+    189,
+    145,
+    146,
+    [
+     "|系统|日常启动方式|说明|"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    146,
+    147
+   ],
+   [
+    "replace",
+    190,
+    192,
+    147,
+    149,
+    [
+     "|**macOS**|双击根目录 **`素章.app`**|自带素章图标，自动拉起本地服务与后台识别并在浏览器打开素章|",
+     "|**Windows 10 / 11**|双击根目录 **`素章.bat`**|无黑框后台静默启动，也支持一键在桌面生成带素章图标的快捷方式|"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    197,
+    149,
+    154
+   ],
+   [
+    "delete",
+    197,
+    199,
+    154,
+    154
+   ],
+   [
+    "equal",
+    199,
+    206,
+    154,
+    161
+   ],
+   [
+    "replace",
+    206,
+    208,
+    161,
+    162,
+    [
+     " 点此展开：macOS / Windows 手动安装参考步骤（只需做一次） "
+    ]
+   ],
+   [
+    "equal",
+    208,
+    222,
+    162,
+    176
+   ],
+   [
+    "replace",
+    222,
+    223,
+    176,
+    177,
+    [
+     " 完成后浏览器访问 `http://127.0.0.1:8765/`；以后日常使用只需双击 `素章.app`。"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    234,
+    177,
+    188
+   ],
+   [
+    "replace",
+    234,
+    239,
+    188,
+    189,
+    [
+     " 完成后即可通过 `http://127.0.0.1:8765/` 使用；以后日常只需双击 `素章.bat`（详见 Windows 检查清单）。"
+    ]
+   ],
+   [
+    "equal",
+    239,
+    242,
+    189,
+    192
+   ],
+   [
+    "replace",
+    242,
+    243,
+    192,
+    193,
+    [
+     "在导入你的第一份真实案卷前，建议先用项目自带的虚构测试材料跑一遍「导入 → 检索 → 整理关系与目录 → 一键装卷」，确认顺手后再放真实案卷，并记得养成定期本地备份的习惯（备份与恢复指引）。"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    193,
+    194
+   ],
+   [
+    "replace",
+    244,
+    248,
+    194,
+    196,
+    [
+     "- **用安装包的用户**：示例案卷就在 最新发布页 的附件里，下载 `PlainFolio-Sample-Case-0.1.2.zip` 解压即可（包内目录为中文，解压后按里面的「怎么用.txt」操作），不用碰仓库目录。",
+     "- **用源码部署的用户**：直接用仓库内的 acceptance_simulation 目录（包含采购合同、扫描保证函、多页对账单、现场照片与民事起诉状共 10 份材料，全部标注 TEST-ONLY，无任何真实案件信息）。"
+    ]
+   ],
+   [
+    "equal",
+    248,
+    251,
+    196,
+    199
+   ],
+   [
+    "replace",
+    251,
+    253,
+    199,
+    200,
+    [
+     " 为什么选 PostgreSQL（对比 Obsidian / 腾讯 ima 与 SQLite），以及 OCR 与界面设计 "
+    ]
+   ],
+   [
+    "equal",
+    253,
+    255,
+    200,
+    202
+   ],
+   [
+    "replace",
+    255,
+    257,
+    202,
+    204,
+    [
+     " - **Obsidian**（本地 Markdown 笔记）和 **腾讯 ima**（个人知识库与问答）非常擅长做日常知识沉淀、灵光摘录和文档语义检索，但处理严肃诉讼案卷时缺少几样刚性能力：数据库级的跨案硬隔离、多方主体与资金流水的结构化图谱关联、证据调序全案联动改号、分币种精确整数算账、原件防篡改留痕，以及大批量材料识别的断点排队。",
+     " - 因此素章选择用严谨的关系型数据库管住结构与证据链；如果你已经把 Obsidian 或本地文件夹用得很顺手，也可以只单装我们的零数据库解析或装卷模块配合使用，不必替换你原来的笔记工作台。"
+    ]
+   ],
+   [
+    "equal",
+    257,
+    258,
+    204,
+    205
+   ],
+   [
+    "replace",
+    258,
+    262,
+    205,
+    209,
+    [
+     " - **为日后演进成多人协同工作台留足空间**：SQLite 适合单人单机轻量使用，一旦团队需要**多人同时共用同一个工作台、并发读写同一个案件数据库**，SQLite 的库级写锁和单机文件模型很快就会碰到瓶颈；而 PostgreSQL 原生支持多连接并发读写、行级锁与角色权限体系，未来升级成所内团队协作系统时底层不用推倒重来。",
+     " - **天然适合给不同客户端与 Agent 划分清晰权限**：日常读写账号、结构升级账号和备份账号职责分离，日常运行完全触碰不到删表或改表结构的权限。",
+     " - **大批量导入与识别有可靠的排队机制**：内置抢占式任务队列与单任务互斥锁，支持可靠排队推进（后续也能平滑扩展并发处理），哪怕中途断电或进程中断，重启后也能从中断那一页接着跑，不会重复干活或写乱数据。",
+     " - **数据库层兜底的几件关键大事**：跨案关联由组合外键在数据库层直接拒绝、已定稿关系图快照与同意记录受触发器保护防篡改、自带全文索引引擎免于额外部署第三方搜索服务、精确十进制算账杜绝金额误差，并且集群随项目目录独立启停，不干扰系统里的其他数据库。"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    263,
+    209,
+    210
+   ],
+   [
+    "replace",
+    263,
+    264,
+    210,
+    211,
+    [
+     " - 默认内置纯离线 RapidOCR，保证零联网也能完成扫描件识别；同时在模型能力需要上限突破时（如复杂手写、印章遮挡、图片截图），**预留了外部 OCR 大模型（视觉大模型 API）接入能力**——既允许外部 AI 调用视觉模型按页把精确转录写回待核对标注，也为后续按需直连外部 OCR 模型 API 保持了引擎层的解耦边界。"
+    ]
+   ],
+   [
+    "equal",
+    264,
+    265,
+    211,
+    212
+   ],
+   [
+    "replace",
+    265,
+    266,
+    212,
+    213,
+    [
+     " - 前端全部静态资源打包随本机服务同源提供，图形流程图在后台计算线程按需加载以免拖慢打开速度，重点打磨了中文输入法候选回车防误触发；文件无覆盖锁定、安全校验和防跨站保护均直接基于系统原生能力轻量化实现，没有层层叠叠的第三方重型依赖（完整技术组件清单见 复用与依赖来源）。"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    213,
+    214
+   ],
+   [
+    "replace",
+    267,
+    271,
+    214,
+    215,
+    [
+     " 十条防错底线：素章如何防止弄丢、弄乱、算错案卷 "
+    ]
+   ],
+   [
+    "equal",
+    271,
+    283,
+    215,
+    227
+   ],
+   [
+    "replace",
+    283,
+    287,
+    227,
+    228,
+    [
+     " 外部 AI 助手怎么管住不乱读？（默认锁死与单案放行） "
+    ]
+   ],
+   [
+    "equal",
+    287,
+    292,
+    228,
+    233
+   ],
+   [
+    "replace",
+    292,
+    294,
+    233,
+    235,
+    [
+     " - 全部涉及案件的工具入口在进入任何数据库读写前都要先过授权检查，且系统启动时会自动审计所有工具是否漏挂门禁，漏掉一个直接拒绝启动。",
+     " - 提供给 AI 的接口**刻意不包含**任何自我授权、自我解锁、替人确认定稿、删除原件、读写工时或覆盖恢复备份的工具——想放行哪个案子、何时收回、哪些修改能定稿，决定权永远在律师手里。"
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    235,
+    236
+   ],
+   [
+    "replace",
+    295,
+    296,
+    236,
+    237,
+    [
+     "详情见：外部 Agent 接入指南 · 通用插件包说明。"
+    ]
+   ],
+   [
+    "equal",
+    296,
+    297,
+    237,
+    238
+   ],
+   [
+    "replace",
+    297,
+    301,
+    238,
+    239,
+    [
+     " 本地备份、防脏数据与故障自检机制 "
+    ]
+   ],
+   [
+    "equal",
+    301,
+    307,
+    239,
+    245
+   ],
+   [
+    "replace",
+    307,
+    308,
+    245,
+    246,
+    [
+     "详情见：备份与恢复指引。"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    309,
+    246,
+    247
+   ],
+   [
+    "replace",
+    309,
+    310,
+    247,
+    248,
+    [
+     " 给开发者与 AI 助手（详细文档索引） "
+    ]
+   ],
+   [
+    "equal",
+    310,
+    311,
+    248,
+    249
+   ],
+   [
+    "replace",
+    311,
+    322,
+    249,
+    253,
+    [
+     "- **核心设计文档**：系统架构 · 数据表与约束 · HTTP 接口与 OpenAPI · 界面设计契约 · 复用与依赖来源",
+     "- **接入、运维与验收参考**：外部 Agent / MCP / CLI 接入指南 · 备份与恢复指引 · 安装包打包与实机验收清单 · Windows 10/11 检查清单 · 测试报告 · 后续步骤与已知限制 · 变更记录",
+     "- **关键架构决策（ADR）**：案件期限与证据标注 · 界面与 Agent 共用业务命令 · 进度通用节点模型 · 主体关系图与证据目录模型 · 图表程序化与对外引用契约 · Agent 阅卷核对与覆盖度留痕原则",
+     "- **模块化包与插件市场入口**：本地插件市场 · 完整工作台插件 · 独立法院装卷包 / 插件 · 独立离线解析包 / 插件 · 通用法律 SOP 插件"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "b486a685cbcf+2": {
+  "fn": "zhouchang12331/lvyinji",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Build"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    12,
+    3,
+    12
+   ],
+   [
+    "replace",
+    12,
+    19,
+    12,
+    19,
+    [
+     "|变量|用途|",
+     "|---|---|",
+     "|`DM_URL`|JDBC 地址，默认 `jdbc:dm://127.0.0.1:5236`|",
+     "|`DM_USERNAME`|初始化脚本所在模式的账号|",
+     "|`DM_PASSWORD`|项目数据库账号密码|",
+     "|`LVYIN_ADMIN_USERNAME`|首次初始化的超级管理员用户名，默认 `admin`|",
+     "|`LVYIN_ADMIN_PASSWORD`|首次启动前设置强密码。系统仅在没有超级管理员时创建账号|"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    75,
+    19,
+    75
+   ],
+   [
+    "replace",
+    75,
+    76,
+    75,
+    76,
+    [
+     "参见 迭代约定 和 更新记录。项目代码采用 MIT 许可证。第三方商标和依赖由各自的权利人及许可证管理。"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "adbf449bea86+2": {
+  "fn": "xinhun1994/dsh-database-tools",
+  "clean_ver": "2",
+  "raw_lines": 12,
+  "ops": [
+   [
+    "equal",
+    0,
+    12,
+    0,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     " 只读判定与结果整形；Redis 用自研 RESP2 客户端执行命令脚本。"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    15,
+    13,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     " 内存最近 20 次执行历史、Redis 命令示例。"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     " （`~/.dsh/.credentials.yaml`），面板与工具只回显「是否已配置」。"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    18,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     " （以单独一行 `/` 结束）、PostgreSQL 美元引用函数体。"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    54,
+    20,
+    54
+   ],
+   [
+    "replace",
+    54,
+    62,
+    54,
+    55,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    82,
+    55,
+    75
+   ],
+   [
+    "replace",
+    82,
+    84,
+    75,
+    77,
+    [
+     " **点左侧三角**展开/收起详情，展开后显示地址、密码是否已配置、默认 schema，以及「测试 / 编辑 / 删除」按钮；",
+     " **点名称**只把该连接设为当前 SQL 连接，不会展开；点卡片其它位置不触发展开/收起。"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    85,
+    77,
+    78
+   ],
+   [
+    "replace",
+    85,
+    87,
+    78,
+    80,
+    [
+     " 弹窗内选类型（自动带默认端口 5236/1521/3306/5432/6379）、填主机/端口/用户/密码/库名或服务名、可选 schema；",
+     " 保存后弹窗关闭并提示结果。未保存的新连接不能测试（测试路由只接受已存在的连接 id）。"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    80,
+    81
+   ],
+   [
+    "replace",
+    88,
+    89,
+    81,
+    82,
+    [
+     " （类型、行数/影响行数、耗时、截断提示、NULL 灰色、失败语句的中文错误）。"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    92,
+    82,
+    85
+   ],
+   [
+    "replace",
+    92,
+    99,
+    85,
+    92,
+    [
+     " - 导出：默认**按 Schema**，并自动填入该连接配置里的 Schema（改一下就能导别的 Schema）；也可切到整库 `FULL=Y` 或按 `TABLES`；",
+     " 目录（绝对路径，自动创建）、文件名（留空自动生成）填好后后台执行 `dexp`；",
+     " - 导入：默认同样**按 Schema** 且预填连接的 Schema，填目录里已存在的 dmp 文件名，可改范围（dmp 内全部 / 限定 Schema / 限定表）、",
+     " 同名表处理（`SKIP` / `APPEND` / `TRUNCATE` / `REPLACE`），并勾选「我知道导入会修改数据库」后才提交，后台执行 `dimp`；",
+     " - 任务在 Host 后台运行（面板关闭也不中断），「达梦 dmp 任务」区默认收起，展开可看状态、退出码、耗时、完整命令（密码已掩码成 `***`）、",
+     " 日志与输出路径，运行中的任务可取消；面板打开时每 2.5 秒轮询一次进度。",
+     " - 目录里同时会生成 `dexp_*.log` / `dimp_*.log`，与 dmp 文件同名时取 dmp 文件名 + `.log`。"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    102,
+    92,
+    95
+   ],
+   [
+    "replace",
+    102,
+    109,
+    95,
+    102,
+    [
+     "|工具|参数|说明|",
+     "|---|---|---|",
+     "|`db_list_connections`|无|列出连接（不含密码），含类型、地址、只读/可写、密码是否已配置|",
+     "|`db_test_connection`|`connection`|连接 id 或名称；连上后跑一条最轻的探活语句（`SELECT 1` / `SELECT 1 FROM DUAL` / `PING`）|",
+     "|`db_query`|`connection`, `sql`, `maxRows?`|**只读**查询；Redis 连接时 `sql` 是一行一条命令的脚本文本，`#` 开头为注释|",
+     "|`db_execute`|`connection`, `sql`, `confirm`, `maxRows?`|写脚本；要求连接 `allowWrite: true` **且** `confirm: true`，否则拒绝并说明原因|",
+     "|`db_schema`|`connection`, `table?`|不给 `table` 列出表/视图（最多 200 个）；给了则列出列名/类型/可空/注释|"
+    ]
+   ],
+   [
+    "equal",
+    109,
+    118,
+    102,
+    111
+   ],
+   [
+    "replace",
+    118,
+    132,
+    111,
+    125,
+    [
+     "|路由|说明|",
+     "|---|---|",
+     "|`GET /health`|存活检查 + 连接数 + 各驱动可用性|",
+     "|`GET /connections`|连接列表（含 `passwordConfigured`、`typeLabel`）|",
+     "|`POST /connections/save`|新建/更新连接；`password` 非空才写凭据存储，`clearPassword: true` 清除|",
+     "|`POST /connections/delete`|删除连接并清除其密码|",
+     "|`POST /connections/test`|测试连通性（失败也返回 200 + `{ok:false,message}`）|",
+     "|`POST /execute`|执行脚本（面板使用；写语句同样受连接 `allowWrite` 约束）|",
+     "|`GET /schema?id=&table=`|表清单或列清单|",
+     "|`GET /password?id=`|仅返回 `{configured,writable,source}`，永不返回值本身|",
+     "|`GET /dm/dump/status`|达梦工具探测结果（`dexp`/`dimp` 路径、搜索目录）、默认 dmp 目录、任务列表|",
+     "|`POST /dm/dump/export`|启动 dexp 导出任务（202 + 任务快照）；工具缺失 409，参数非法 400|",
+     "|`POST /dm/dump/import`|启动 dimp 导入任务；除 `confirm: true` 外还要求连接 `allowWrite: true`（否则 403）|",
+     "|`POST /dm/dump/cancel`|取消运行中的 dmp 任务（Windows 用 `taskkill /T` 杀进程树）|"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    136,
+    125,
+    129
+   ],
+   [
+    "replace",
+    136,
+    137,
+    129,
+    130,
+    [
+     " PL/SQL 匿名块、Redis 写命令）一律拒绝。"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    152,
+    130,
+    145
+   ],
+   [
+    "replace",
+    152,
+    153,
+    145,
+    146,
+    [
+     " CI 里覆盖的是语句切分、只读策略、连接清单持久化、路由与工具拒绝路径、以及 Redis 协议端到端（假 RESP 服务）。"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    160,
+    146,
+    153
+   ],
+   [
+    "replace",
+    160,
+    166,
+    153,
+    154,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    180,
+    154,
+    168
+   ],
+   [
+    "replace",
+    180,
+    185,
+    168,
+    169,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    190,
+    169,
+    174
+   ],
+   [
+    "replace",
+    190,
+    193,
+    174,
+    177,
+    [
+     " 插件检测到用户名是 `SYS` 时会**自动使用 SYSDBA**，面板里直接填 `sys` + 密码即可；",
+     " 若想用其它账号以 DBA 身份连接，可在连接清单里加 `\"options\": {\"privilege\": \"SYSDBA\"}`（高级用法，目前只能直接改",
+     " `connections.json` / 通过保存连接接口传 `options`）。"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    194,
+    177,
+    178
+   ],
+   [
+    "replace",
+    194,
+    195,
+    178,
+    179,
+    [
+     " 连接报「用户名或密码错误」时请把账号改成 `SYSDBA`；插件会在错误信息里给出这条提示。"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    196,
+    179,
+    180
+   ],
+   [
+    "replace",
+    196,
+    197,
+    180,
+    181,
+    [
+     " `NJS-116` 旧密码校验器等）。"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

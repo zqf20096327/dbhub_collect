@@ -41058,5 +41058,1988 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "7f385515958e+2": {
+  "fn": "anderson17ads/brazilbank",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "CI"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "**Brazil Bank** is a banking application built with **Java 8** and **Spring Boot**, following the **Hexagonal Architecture (Ports and Adapters)** approach. "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "delete",
+    6,
+    8,
+    6,
+    6
+   ],
+   [
+    "equal",
+    8,
+    23,
+    6,
+    21
+   ],
+   [
+    "delete",
+    23,
+    25,
+    21,
+    21
+   ],
+   [
+    "equal",
+    25,
+    43,
+    21,
+    39
+   ],
+   [
+    "delete",
+    43,
+    45,
+    39,
+    39
+   ],
+   [
+    "equal",
+    45,
+    74,
+    39,
+    68
+   ],
+   [
+    "delete",
+    74,
+    76,
+    68,
+    68
+   ],
+   [
+    "equal",
+    76,
+    104,
+    68,
+    96
+   ],
+   [
+    "replace",
+    104,
+    105,
+    96,
+    97,
+    [
+     "|Endpoint|What it says|"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    97,
+    98
+   ],
+   [
+    "replace",
+    106,
+    111,
+    98,
+    103,
+    [
+     "|`GET /actuator/health`|Status of each part (`db`, `rabbit`, disk), without details|",
+     "|`GET /actuator/health/liveness`|The process is alive. Depends on nothing external, so a database outage does not restart the API|",
+     "|`GET /actuator/health/readiness`|The API can serve requests: depends on the database, but not on RabbitMQ (events wait in the outbox)|",
+     "|`GET /actuator/prometheus`|Metrics in the Prometheus format: requests, response times, database connections, memory|",
+     "|`POST /actuator/jobs/{name}`|Runs a job by hand: `savingsYieldJob` (body `{\"date\": \"2026-12-10\"}`, default yesterday) or `cleanupJob` (default today). See below|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    135,
+    103,
+    127
+   ],
+   [
+    "replace",
+    135,
+    138,
+    127,
+    130,
+    [
+     " password `GRAFANA_PASSWORD` from `.env`). It shows whether the API is up, requests per second, response time",
+     " (95th percentile), transfers per minute, errors, database connections, memory, the outbox, the DLQ and the two",
+     " jobs (savings yield days owed, days since the last cleanup)."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    139,
+    130,
+    131
+   ],
+   [
+    "replace",
+    139,
+    140,
+    131,
+    132,
+    [
+     " /alerts."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    132,
+    133
+   ],
+   [
+    "replace",
+    141,
+    143,
+    133,
+    135,
+    [
+     " same name go in one e-mail, and a new e-mail says when the problem is gone. Silences (e.g. during a maintenance) are",
+     " created on this page."
+    ]
+   ],
+   [
+    "equal",
+    143,
+    144,
+    135,
+    136
+   ],
+   [
+    "replace",
+    144,
+    145,
+    136,
+    137,
+    [
+     " machine. With no API running, `ApiDown` arrives there in about 2 minutes."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    137,
+    138
+   ],
+   [
+    "replace",
+    146,
+    147,
+    138,
+    139,
+    [
+     "|Alert|Fires when|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    139,
+    140
+   ],
+   [
+    "replace",
+    148,
+    155,
+    140,
+    147,
+    [
+     "|`ApiDown`|Prometheus cannot reach the API for 1 minute|",
+     "|`DeadLetterQueueNotEmpty`|A message failed every attempt and is waiting in a DLQ|",
+     "|`OutboxStalled`|An event has been waiting over 60 s to be sent (usually RabbitMQ is down)|",
+     "|`HighServerErrorRate`|More than 5% of the requests fail with `5xx` for 5 minutes|",
+     "|`ManyLoginLockouts`|More than 20 logins refused for locked e-mails in 5 minutes (someone may be guessing passwords)|",
+     "|`SavingsYieldLate`|The savings yield of a past day is still not paid 2 hours later (the job keeps failing or is not running)|",
+     "|`CleanupLate`|The nightly cleanup job missed a night (failed or the API was not running at 03:15)|"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    158,
+    147,
+    150
+   ],
+   [
+    "replace",
+    158,
+    159,
+    150,
+    151,
+    [
+     "|Severity|Receiver|Repeats while firing|"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    151,
+    152
+   ],
+   [
+    "replace",
+    160,
+    162,
+    152,
+    154,
+    [
+     "|`critical`|`on-call@brazilbank.local` (someone must act now)|Every hour|",
+     "|`warning`|`team@brazilbank.local` (look at it today)|Every 12 hours|"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    191,
+    154,
+    183
+   ],
+   [
+    "replace",
+    191,
+    192,
+    183,
+    184,
+    [
+     "The traces are recorded by the OpenTelemetry Java agent,"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    218,
+    184,
+    210
+   ],
+   [
+    "delete",
+    218,
+    220,
+    210,
+    210
+   ],
+   [
+    "equal",
+    220,
+    222,
+    210,
+    212
+   ],
+   [
+    "replace",
+    222,
+    223,
+    212,
+    213,
+    [
+     "|Command|What runs|Docker|"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    224,
+    213,
+    214
+   ],
+   [
+    "replace",
+    224,
+    227,
+    214,
+    217,
+    [
+     "|`./gradlew test`|Unit and web tests|Not needed|",
+     "|`./gradlew integrationTest`|The whole application against real PostgreSQL and RabbitMQ|Required|",
+     "|`./gradlew build`|Everything, as in CI|Required|"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    228,
+    217,
+    218
+   ],
+   [
+    "replace",
+    228,
+    229,
+    218,
+    219,
+    [
+     "Integration tests use Testcontainers: they start disposable containers and never touch"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    231,
+    219,
+    221
+   ],
+   [
+    "delete",
+    231,
+    233,
+    221,
+    221
+   ],
+   [
+    "equal",
+    233,
+    242,
+    221,
+    230
+   ],
+   [
+    "replace",
+    242,
+    246,
+    230,
+    231,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    252,
+    231,
+    237
+   ],
+   [
+    "replace",
+    252,
+    253,
+    237,
+    238,
+    [
+     " show together in Jaeger."
+    ]
+   ],
+   [
+    "equal",
+    253,
+    255,
+    238,
+    240
+   ],
+   [
+    "replace",
+    255,
+    258,
+    240,
+    241,
+    [
+     "`GET /customers/{id}/notifications`."
+    ]
+   ],
+   [
+    "equal",
+    258,
+    270,
+    241,
+    253
+   ],
+   [
+    "replace",
+    270,
+    274,
+    253,
+    254,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    274,
+    278,
+    254,
+    258
+   ],
+   [
+    "replace",
+    278,
+    279,
+    258,
+    259,
+    [
+     " accepts one yield per day (checked after the lock and guaranteed by `UNIQUE (account_id, yield_date)`)."
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    259,
+    260
+   ],
+   [
+    "replace",
+    280,
+    281,
+    260,
+    261,
+    [
+     " at account 150 000, the next run (one hour later) continues from the last committed chunk."
+    ]
+   ],
+   [
+    "equal",
+    281,
+    282,
+    261,
+    262
+   ],
+   [
+    "replace",
+    282,
+    285,
+    262,
+    265,
+    [
+     " on the next run.",
+     "- The yield appears in the statement as a `YIELD` transaction, with the day it refers to in",
+     " `yield_date`. The run history (status, accounts read, duration) is kept in the `batch_*` tables."
+    ]
+   ],
+   [
+    "equal",
+    285,
+    290,
+    265,
+    270
+   ],
+   [
+    "replace",
+    290,
+    291,
+    270,
+    271,
+    [
+     "|Table|What is deleted|"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    271,
+    272
+   ],
+   [
+    "replace",
+    292,
+    295,
+    272,
+    275,
+    [
+     "|`outbox_events`|Events sent more than 7 days ago (pending events are never deleted)|",
+     "|`login_attempts`|Rows neither locked nor counting recent failures (they change nothing)|",
+     "|`batch_*`|Job runs finished more than 90 days ago|"
+    ]
+   ],
+   [
+    "equal",
+    295,
+    298,
+    275,
+    278
+   ],
+   [
+    "delete",
+    298,
+    300,
+    278,
+    278
+   ],
+   [
+    "equal",
+    300,
+    302,
+    278,
+    280
+   ],
+   [
+    "replace",
+    302,
+    303,
+    280,
+    281,
+    [
+     "Only creating a customer and logging in are public. Every other request must send the"
+    ]
+   ],
+   [
+    "equal",
+    303,
+    331,
+    281,
+    309
+   ],
+   [
+    "replace",
+    331,
+    339,
+    309,
+    310,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    339,
+    347,
+    310,
+    318
+   ],
+   [
+    "replace",
+    347,
+    348,
+    318,
+    319,
+    [
+     "|Status|When|"
+    ]
+   ],
+   [
+    "equal",
+    348,
+    349,
+    319,
+    320
+   ],
+   [
+    "replace",
+    349,
+    351,
+    320,
+    322,
+    [
+     "|`400`|A required field is missing or blank|",
+     "|`422`|`email` is invalid or already registered, `document` is not a valid CPF or is already registered, `birth_date` is in the future, or `password` is too short or too long|"
+    ]
+   ],
+   [
+    "equal",
+    351,
+    357,
+    322,
+    328
+   ],
+   [
+    "replace",
+    357,
+    361,
+    328,
+    329,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    361,
+    373,
+    329,
+    341
+   ],
+   [
+    "replace",
+    373,
+    374,
+    341,
+    342,
+    [
+     "|Status|When|"
+    ]
+   ],
+   [
+    "equal",
+    374,
+    375,
+    342,
+    343
+   ],
+   [
+    "replace",
+    375,
+    379,
+    343,
+    347,
+    [
+     "|`400`|`email` or `password` missing|",
+     "|`401`|Wrong e-mail or password (the answer does not tell which)|",
+     "|`422`|`email` has an invalid format|",
+     "|`429`|5 failures with this e-mail in 15 minutes: it is locked for 15 minutes, even for the right password. The `Retry-After` header says how many seconds are left. Unknown e-mails are locked the same way, so the lock reveals nothing|"
+    ]
+   ],
+   [
+    "equal",
+    379,
+    386,
+    347,
+    354
+   ],
+   [
+    "replace",
+    386,
+    391,
+    354,
+    355,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    391,
+    398,
+    355,
+    362
+   ],
+   [
+    "replace",
+    398,
+    399,
+    362,
+    363,
+    [
+     "|Status|When|"
+    ]
+   ],
+   [
+    "equal",
+    399,
+    400,
+    363,
+    364
+   ],
+   [
+    "replace",
+    400,
+    403,
+    364,
+    367,
+    [
+     "|`400`|`current_password` or `new_password` missing|",
+     "|`422`|The current password is wrong, or the new one is too short, too long or the same as the current one|",
+     "|`429`|The e-mail is locked by too many failures, here or in the login. The `Retry-After` header says how many seconds are left|"
+    ]
+   ],
+   [
+    "equal",
+    403,
+    414,
+    367,
+    378
+   ],
+   [
+    "replace",
+    414,
+    422,
+    378,
+    379,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    422,
+    435,
+    379,
+    392
+   ],
+   [
+    "replace",
+    435,
+    448,
+    392,
+    393,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    448,
+    450,
+    393,
+    395
+   ],
+   [
+    "replace",
+    450,
+    451,
+    395,
+    396,
+    [
+     "|Status|When|"
+    ]
+   ],
+   [
+    "equal",
+    451,
+    452,
+    396,
+    397
+   ],
+   [
+    "replace",
+    452,
+    454,
+    397,
+    399,
+    [
+     "|`400`|`page` or `size` out of range or not a number|",
+     "|`404`|The `id` is not the one of the logged-in customer|"
+    ]
+   ],
+   [
+    "equal",
+    454,
+    460,
+    399,
+    405
+   ],
+   [
+    "replace",
+    460,
+    464,
+    405,
+    406,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    464,
+    474,
+    406,
+    416
+   ],
+   [
+    "replace",
+    474,
+    475,
+    416,
+    417,
+    [
+     "|Parameter|Default|Rule|"
+    ]
+   ],
+   [
+    "equal",
+    475,
+    476,
+    417,
+    418
+   ],
+   [
+    "replace",
+    476,
+    478,
+    418,
+    420,
+    [
+     "|`page`|`0`|Zero or greater|",
+     "|`size`|`20`|Between 1 and 100 (`400` otherwise)|"
+    ]
+   ],
+   [
+    "equal",
+    478,
+    484,
+    420,
+    426
+   ],
+   [
+    "replace",
+    484,
+    509,
+    426,
+    427,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    509,
+    520,
+    427,
+    438
+   ],
+   [
+    "replace",
+    520,
+    521,
+    438,
+    439,
+    [
+     "|Status|When|"
+    ]
+   ],
+   [
+    "equal",
+    521,
+    522,
+    439,
+    440
+   ],
+   [
+    "replace",
+    522,
+    524,
+    440,
+    442,
+    [
+     "|`404`|Account not found|",
+     "|`422`|The account still has balance, or is already closed|"
+    ]
+   ],
+   [
+    "equal",
+    524,
+    529,
+    442,
+    447
+   ],
+   [
+    "replace",
+    529,
+    530,
+    447,
+    448,
+    [
+     "The `Idempotency-Key` header is required and works as in transfers: repeating a request"
+    ]
+   ],
+   [
+    "equal",
+    530,
+    535,
+    448,
+    453
+   ],
+   [
+    "replace",
+    535,
+    539,
+    453,
+    454,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    539,
+    545,
+    454,
+    460
+   ],
+   [
+    "replace",
+    545,
+    552,
+    460,
+    461,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    552,
+    554,
+    461,
+    463
+   ],
+   [
+    "replace",
+    554,
+    555,
+    463,
+    464,
+    [
+     "|Status|When|"
+    ]
+   ],
+   [
+    "equal",
+    555,
+    556,
+    464,
+    465
+   ],
+   [
+    "replace",
+    556,
+    559,
+    465,
+    468,
+    [
+     "|`400`|`Idempotency-Key` or `amount` missing or malformed|",
+     "|`404`|Account not found|",
+     "|`422`|`amount` is zero, negative or has more than 2 decimal places; the account is closed; or the `Idempotency-Key` was already used for a different operation on this account|"
+    ]
+   ],
+   [
+    "equal",
+    559,
+    565,
+    468,
+    474
+   ],
+   [
+    "replace",
+    565,
+    566,
+    474,
+    475,
+    [
+     "The `Idempotency-Key` header is required and works as in transfers: repeating a request"
+    ]
+   ],
+   [
+    "equal",
+    566,
+    571,
+    475,
+    480
+   ],
+   [
+    "replace",
+    571,
+    575,
+    480,
+    481,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    575,
+    581,
+    481,
+    487
+   ],
+   [
+    "replace",
+    581,
+    588,
+    487,
+    488,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    588,
+    590,
+    488,
+    490
+   ],
+   [
+    "replace",
+    590,
+    591,
+    490,
+    491,
+    [
+     "|Status|When|"
+    ]
+   ],
+   [
+    "equal",
+    591,
+    592,
+    491,
+    492
+   ],
+   [
+    "replace",
+    592,
+    595,
+    492,
+    495,
+    [
+     "|`400`|`Idempotency-Key` or `amount` missing or malformed|",
+     "|`404`|Account not found|",
+     "|`422`|`amount` is zero, negative, has more than 2 decimal places, or is greater than the available balance; the account is closed; or the `Idempotency-Key` was already used for a different operation on this account|"
+    ]
+   ],
+   [
+    "equal",
+    595,
+    601,
+    495,
+    501
+   ],
+   [
+    "replace",
+    601,
+    602,
+    501,
+    502,
+    [
+     "|Parameter|Default|Rule|"
+    ]
+   ],
+   [
+    "equal",
+    602,
+    603,
+    502,
+    503
+   ],
+   [
+    "replace",
+    603,
+    605,
+    503,
+    505,
+    [
+     "|`page`|`0`|Zero or greater|",
+     "|`size`|`20`|Between 1 and 100|"
+    ]
+   ],
+   [
+    "equal",
+    605,
+    611,
+    505,
+    511
+   ],
+   [
+    "replace",
+    611,
+    646,
+    511,
+    512,
+    [
+     "…（35 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    646,
+    648,
+    512,
+    514
+   ],
+   [
+    "replace",
+    648,
+    649,
+    514,
+    515,
+    [
+     "|Status|When|"
+    ]
+   ],
+   [
+    "equal",
+    649,
+    650,
+    515,
+    516
+   ],
+   [
+    "replace",
+    650,
+    652,
+    516,
+    518,
+    [
+     "|`400`|`page` or `size` out of range or not a number|",
+     "|`404`|Account not found|"
+    ]
+   ],
+   [
+    "equal",
+    652,
+    672,
+    518,
+    538
+   ],
+   [
+    "replace",
+    672,
+    678,
+    538,
+    539,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    678,
+    684,
+    539,
+    545
+   ],
+   [
+    "replace",
+    684,
+    688,
+    545,
+    546,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    688,
+    690,
+    546,
+    548
+   ],
+   [
+    "replace",
+    690,
+    691,
+    548,
+    549,
+    [
+     "|Status|When|"
+    ]
+   ],
+   [
+    "equal",
+    691,
+    692,
+    549,
+    550
+   ],
+   [
+    "replace",
+    692,
+    697,
+    550,
+    553,
+    [
+     "|`400`|`Idempotency-Key`, `source_account_id`, `target_account_id` or `amount` missing or malformed|",
+     "|`404`|The source is not one of your accounts, or the target does not exist|",
+     "|`422`|Same source and target account; `amount` zero, negative or with more than 2 decimal places; not enough balance in the source; one of the accounts is closed; or the `Idempotency-Key` was already used for a different transfer|"
+    ]
+   ],
+   [
+    "equal",
+    697,
+    705,
+    553,
+    561
+   ],
+   [
+    "delete",
+    705,
+    707,
+    561,
+    561
+   ],
+   [
+    "equal",
+    707,
+    708,
+    561,
+    562
+   ],
+   [
+    "replace",
+    708,
+    711,
+    562,
+    564,
+    [
+     "Desenvolvido por **Anderson Souza** – Desenvolvedor Sênior em PHP & Java ",
+     "LinkedIn: Anderson de Souza"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "bda4ad27cfa5+2": {
+  "fn": "nirvanacp/hacklet",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Hacklet lets you build an Android applet for a website you use, even if the site has no public API. You write the screens you want in your favorite web framework. Moksha runs the applet on your phone."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    3,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "See the Hacker News applet in Moksha."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    18,
+    7,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     "The starter gives you a project to customize. To try it on Android, follow the setup and installation guide. You'll need Android's `adb` tool and Moksha Dev, which installs alongside Moksha."
+    ]
+   ],
+   [
+    "equal",
+    19,
+    24,
+    19,
+    24
+   ],
+   [
+    "replace",
+    24,
+    25,
+    24,
+    25,
+    [
+     "SDK reference · Contributing · MIT license"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "7f812a8abf2b+2": {
+  "fn": "krowten/broker-kit",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "replace",
+    3,
+    6,
+    3,
+    6,
+    [
+     "JetStream and Redis Streams. Messages are CloudEvents, payloads are",
+     "checked with any Standard Schema validator, tracing goes through",
+     "OpenTelemetry."
+    ]
+   ],
+   [
+    "equal",
+    6,
+    8,
+    6,
+    8
+   ],
+   [
+    "replace",
+    8,
+    10,
+    8,
+    10,
+    [
+     "> changelog. Known gaps are listed in",
+     "> Limitations."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    14,
+    10,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     " service)."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    15,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     " Streams, plus an in-memory driver for tests."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    20,
+    17,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     " honour throw instead of being ignored."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    21,
+    22
+   ],
+   [
+    "delete",
+    22,
+    24,
+    22,
+    22
+   ],
+   [
+    "equal",
+    24,
+    29,
+    22,
+    27
+   ],
+   [
+    "replace",
+    29,
+    42,
+    27,
+    28,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    46,
+    28,
+    32
+   ],
+   [
+    "replace",
+    46,
+    47,
+    32,
+    33,
+    [
+     "The Markdown sources live in `docs`:"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    33,
+    34
+   ],
+   [
+    "replace",
+    48,
+    60,
+    34,
+    46,
+    [
+     "- Tutorial: an order service from an empty folder, with an HTTP API, a",
+     " worker process, PostgreSQL, tests and deployment.",
+     "- Guides: getting started, concepts, jobs, events, retries and",
+     " dead letters, testing, OpenTelemetry, AsyncAPI, writing a driver.",
+     "- Recipes: idempotent handlers, periodic jobs, large",
+     " payloads, monitoring, a production checklist.",
+     "- Drivers: an overview with a capability table, and one page",
+     " per backend.",
+     "- Reference: configuration, errors, message format,",
+     " limitations, a comparison with BullMQ.",
+     "- Other languages: services in Python and Go that send and read",
+     " broker-kit messages on every broker."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    63,
+    46,
+    49
+   ],
+   [
+    "replace",
+    63,
+    70,
+    49,
+    56,
+    [
+     "|Path|What|",
+     "|---------------------|-----------------------------------------------------------------------------------------------|",
+     "|`packages/broker-kit`|The library: one npm package, one subpath per driver|",
+     "|`docs`|The documentation, plain Markdown|",
+     "|`site`|Builds `docs` into the website (svelte-edda, TypeDoc)|",
+     "|`integration`|The integration stand: the packed library on Node, real brokers|",
+     "|`compose.yaml`|PostgreSQL, RabbitMQ, NATS and Redis for local development|"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    73,
+    56,
+    59
+   ],
+   [
+    "replace",
+    73,
+    74,
+    59,
+    60,
+    [
+     "Requires Bun 1.4+ and Docker."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    79,
+    60,
+    65
+   ],
+   [
+    "replace",
+    79,
+    83,
+    65,
+    66,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    85,
+    66,
+    68
+   ],
+   [
+    "replace",
+    85,
+    86,
+    68,
+    69,
+    [
+     "The integration stand in `integration/` checks the packed package on"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    69,
+    70
+   ],
+   [
+    "replace",
+    87,
+    89,
+    70,
+    72,
+    [
+     "See CONTRIBUTING.md before you open a pull request, and",
+     "SECURITY.md to report a vulnerability."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    91,
+    72,
+    74
+   ],
+   [
+    "replace",
+    91,
+    93,
+    74,
+    75,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "cd6b343dbb55+2": {
+  "fn": "siyavash-afeilyzadeh/BlackIncMegaStore",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    12,
+    6,
+    12,
+    [
+     "Java 25",
+     "Jakarta EE 10",
+     "Apache TomEE 10.3.0",
+     "Maven WAR",
+     "PostgreSQL 19",
+     "Docker Compose"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    16,
+    12,
+    16
+   ],
+   [
+    "replace",
+    16,
+    32,
+    16,
+    17,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    46,
+    17,
+    31
+   ],
+   [
+    "replace",
+    46,
+    86,
+    31,
+    32,
+    [
+     "…（40 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    90,
+    32,
+    36
+   ],
+   [
+    "replace",
+    90,
+    91,
+    36,
+    37,
+    [
+     "For the request flow, component responsibilities, and full package map, see Architecture. Persistence details are in Database, and runtime settings are in Configuration."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    94,
+    37,
+    40
+   ],
+   [
+    "replace",
+    94,
+    106,
+    40,
+    52,
+    [
+     "|Module|Responsibilities|",
+     "|---|---|",
+     "|**Users**|User records, profiles, roles, and role relationships.|",
+     "|**Organization**|Organizations, branches, departments, and department membership.|",
+     "|**Catalog**|Product categories, parent/child categories, and products.|",
+     "|**Orders**|Order headers and items, order lifecycle actions, and delivery coordination.|",
+     "|**Inventory**|Inventory records, product quantities, low-stock queries, and stock transactions.|",
+     "|**Courier & Deliveries**|Courier records, delivery tracking, and delivery status transitions.|",
+     "|**Finance**|Banks, accounts, cashiers, cash/card/cheque payments, and financial transactions.|",
+     "|**Tickets**|User-owned tickets and ticket message history.|",
+     "|**Attachments**|Attachment metadata and filesystem-backed content upload and retrieval.|",
+     "|**Dashboard**|Operational record totals retrieved from the REST API.|"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    107,
+    52,
+    53
+   ],
+   [
+    "replace",
+    107,
+    108,
+    53,
+    54,
+    [
+     "The UI supports English (LTR) and Persian (RTL) language selection. See the frontend guide for page structure, design conventions, and API usage."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    111,
+    54,
+    57
+   ],
+   [
+    "replace",
+    111,
+    112,
+    57,
+    58,
+    [
+     "Java sources are rooted at `src/main/java/com/black/blackincmegastore/`. Feature packages group REST resources, services, repositories, mappers, DTOs, and entities by business domain. The architecture guide's package map explains the package structure and request flow in detail."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    58,
+    59
+   ],
+   [
+    "replace",
+    113,
+    127,
+    59,
+    73,
+    [
+     "|Top-level package|Responsibility|",
+     "|---|---|",
+     "|`attachments`|Attachment metadata, REST operations, and filesystem-backed file storage.|",
+     "|`config`|CDI configuration, including the persistence context producer.|",
+     "|`core`|Shared entities, paging, API response support, exception mapping, repositories, and security utilities.|",
+     "|`delivery`|Courier and delivery operations and delivery lifecycle coordination.|",
+     "|`financials`|Banks, accounts, cashiers, payments, and financial transactions.|",
+     "|`integration.tomee`|TomEE datasource, environment, database, and JTA integration.|",
+     "|`inventories`|Inventory records, items, and stock transactions.|",
+     "|`orders`|Orders, order items, and order lifecycle operations.|",
+     "|`organization`|Organizations, branches, departments, department membership, and selected DTO caching.|",
+     "|`products`|Product categories, category hierarchy, and products.|",
+     "|`tickets`|Tickets and ticket message history.|",
+     "|`users`|Users, profiles, roles, permissions, and user-role associations.|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    130,
+    73,
+    76
+   ],
+   [
+    "replace",
+    130,
+    144,
+    76,
+    90,
+    [
+     "|Area|Technology|",
+     "|---|---|",
+     "|Language and runtime|Java 25|",
+     "|Enterprise platform|Jakarta EE 10|",
+     "|Application server|Apache TomEE 10.3.0 WebProfile|",
+     "|Packaging and build|Maven WAR|",
+     "|REST|Jakarta REST (JAX-RS)|",
+     "|Persistence|Jakarta Persistence, Hibernate ORM, JTA|",
+     "|Database|PostgreSQL 19|",
+     "|Connection pooling|HikariCP through a TomEE `DataSourceCreator`|",
+     "|Mapping|MapStruct|",
+     "|Cache|Optional Redis accessed with Jedis|",
+     "|Web UI|JSP, HTML, CSS, vanilla JavaScript|",
+     "|Container workflow|Dockerfile and Docker Compose|"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    147,
+    90,
+    93
+   ],
+   [
+    "replace",
+    147,
+    148,
+    93,
+    94,
+    [
+     "`storePU` is a JTA persistence unit configured in `persistence.xml`. TomEE resources in `resources.xml` provide `PostgresDS` and `PostgresNonJtaDS`; the custom datasource creator configures Hikari using environment-based database settings."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    94,
+    95
+   ],
+   [
+    "replace",
+    149,
+    150,
+    95,
+    96,
+    [
+     "Entities inherit identity, optimistic-lock version, audit timestamps, and soft-delete state from `BaseEntity`. Domain relationships are represented with JPA associations and join tables. Hibernate currently uses `hbm2ddl.auto=update`, and the persistence unit declares an SQL load resource. Review Database before deploying against an existing database; `update` is not a substitute for a reviewed migration and backup process."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    155,
+    96,
+    101
+   ],
+   [
+    "replace",
+    155,
+    156,
+    101,
+    102,
+    [
+     "These annotations express application access rules; effective enforcement depends on a correctly configured TomEE identity and security environment. The project does not define a login page or identity store in `web.xml`. Review Security before exposing an instance beyond a trusted development network."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    159,
+    102,
+    105
+   ],
+   [
+    "replace",
+    159,
+    160,
+    105,
+    106,
+    [
+     "The multi-stage Dockerfile builds the WAR using Java 25 and deploys it to the pinned TomEE WebProfile runtime. Compose defines the `app` and `postgres` services; Redis is optional through the `cache` profile, with its health dependency supplied by compose.cache.yaml."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    176,
+    106,
+    122
+   ],
+   [
+    "replace",
+    176,
+    177,
+    122,
+    123,
+    [
+     "PostgreSQL data and uploaded files use the named volumes `postgres-data` and `uploads-data`. PostgreSQL and Redis host ports bind to loopback. `docker compose down` stops and removes containers while retaining named volumes; avoid `down --volumes` unless data removal is explicitly intended. See Docker deployment and Backup and restore."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    192,
+    123,
+    138
+   ],
+   [
+    "replace",
+    192,
+    193,
+    138,
+    139,
+    [
+     "Deploy the WAR to the local TomEE installation with `WEB-INF/resources.xml` available to TomEE. Configure the TomEE process with the database settings described in Configuration. The database host and port in `STORE_DB_URL` must be reachable from Windows. For PostgreSQL installed on the same machine, a typical URL is:"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    212,
+    139,
+    158
+   ],
+   [
+    "replace",
+    212,
+    213,
+    158,
+    159,
+    [
+     "Key settings include `STORE_DB_URL`, `STORE_DB_USER`, `STORE_DB_PASSWORD`, `STORE_DB_NAME`, `APP_PORT`, and `STORE_UPLOAD_DIR`. Compose supplies the internal Redis address as `redis:6379`; the local host publication ports are configurable. Full precedence and runtime behavior are documented in Configuration."
+    ]
+   ],
+   [
+    "equal",
+    213,
+    221,
+    159,
+    167
+   ],
+   [
+    "replace",
+    221,
+    224,
+    167,
+    168,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    225,
+    168,
+    169
+   ],
+   [
+    "replace",
+    225,
+    234,
+    169,
+    170,
+    [
+     "This project is licensed under the MIT License."
+    ]
+   ],
+   [
+    "equal",
+    234,
+    239,
+    170,
+    175
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

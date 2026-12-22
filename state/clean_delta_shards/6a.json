@@ -51974,5 +51974,1737 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "2fc4325f2658+2": {
+  "fn": "Darko-Martinovic/MOConverter",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "The Red Gate Simple Talk article Converting a Database to In-Memory OLTP explains the problem. The code as the article shows it is the `v1-article` tag: a library with WinForms and WPF front ends, for SQL Server 2016 and 2017. The `main` branch is version 2."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    54,
+    5,
+    54
+   ],
+   [
+    "replace",
+    54,
+    55,
+    54,
+    55,
+    [
+     "|Option|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    56,
+    55,
+    56
+   ],
+   [
+    "replace",
+    56,
+    60,
+    56,
+    60,
+    [
+     "|`-s`, `--source`|The database, as a SqlClient connection string. Without it, the `MOCONVERTER_SOURCE` environment variable, which keeps a password off the command line.|",
+     "|`--trust-server-certificate`|Accept a self-signed certificate, such as a container's.|",
+     "|`-t`, `--tables`|Comma-separated tables: `schema.table`, or `table` in any schema. Names with commas, dots or spaces go in brackets: `[Sales].[Order Details]`. A name matches regardless of case, unless a table matches it exactly.|",
+     "|`--schemas`|Comma-separated schemas. With neither `--tables` nor `--schemas`, every table.|"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    63,
+    60,
+    63
+   ],
+   [
+    "replace",
+    63,
+    64,
+    63,
+    64,
+    [
+     "|Option|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    64,
+    65
+   ],
+   [
+    "replace",
+    65,
+    66,
+    65,
+    66,
+    [
+     "|`-f`, `--format`|`table` (the default), `json` or `markdown`.|"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    69,
+    66,
+    69
+   ],
+   [
+    "replace",
+    69,
+    70,
+    69,
+    70,
+    [
+     "|Option|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    70,
+    71
+   ],
+   [
+    "replace",
+    71,
+    75,
+    71,
+    75,
+    [
+     "|`-d`, `--target-db`|The database to create the tables in. It gets the source's collation. It can't be the source, and for `convert` it mustn't exist yet.|",
+     "|`--accept-lossy`|Convert lossy tables too. Each change is marked `LOSSY` in the script. Without it, nothing is done while a selected table is lossy.|",
+     "|`--hash-pk`|Tables whose primary key becomes a hash index, with twice as many buckets as rows, rounded up to a power of two. Version 1's `MOIndexEp` extended property set to `HASH` asks for the same. Other primary keys get a range (nonclustered) index, unless they are too wide for one.|",
+     "|`--schema-only`|Tables made `DURABILITY = SCHEMA_ONLY`: their rows don't survive a restart. A durable table can't reference one.|"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    78,
+    75,
+    78
+   ],
+   [
+    "replace",
+    78,
+    79,
+    78,
+    79,
+    [
+     "|Option|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    79,
+    80
+   ],
+   [
+    "replace",
+    80,
+    81,
+    80,
+    81,
+    [
+     "|`-o`, `--out`|The file to write.|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    84,
+    81,
+    84
+   ],
+   [
+    "replace",
+    84,
+    85,
+    84,
+    85,
+    [
+     "|Option|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    85,
+    86
+   ],
+   [
+    "replace",
+    86,
+    88,
+    86,
+    88,
+    [
+     "|`--target`|The server to create the new database on, as a connection string. Without it, the source's server.|",
+     "|`--batch-size`|Rows copied in each batch, each in a transaction of its own. 10,000 by default.|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    111,
+    88,
+    111
+   ],
+   [
+    "replace",
+    111,
+    119,
+    111,
+    112,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    142,
+    112,
+    135
+   ],
+   [
+    "replace",
+    142,
+    146,
+    135,
+    136,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    152,
+    136,
+    142
+   ],
+   [
+    "replace",
+    152,
+    153,
+    142,
+    143,
+    [
+     "|Outcome|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    143,
+    144
+   ],
+   [
+    "replace",
+    154,
+    158,
+    144,
+    148,
+    [
+     "|ready|Converts as it is.|",
+     "|fixed|The tool changes something, and the data and query results stay the same. For example, an alias type becomes its base type, `text` becomes `varchar(max)`, a UTF-8 `varchar` becomes `nvarchar`, or a clustered index becomes nonclustered. A filter or INCLUDE is dropped from an index. An index or columnstore index memory-optimized tables can't hold is left out. A primary key too wide for a range index becomes a hash index.|",
+     "|lossy|Converts with a change in meaning, which `--accept-lossy` has to allow. For example, `datetimeoffset` loses its offset, `xml` and the spatial types lose their methods, or a CASCADE foreign key becomes NO ACTION. A check or default SQL Server refuses, a trigger, or a unique key too wide to keep is left out. A computed column reads a column whose type changes.|",
+     "|blocked|Can't be converted until something changes. For example, the table has no primary key (or a disabled one), uses `sql_variant`, or has a unique filtered index. It is a temporal, ledger or graph table. A foreign key references a unique key rather than the primary key, or links the table to one that won't be in the new database. A key or check was made `WITH NOCHECK` or `NOT FOR REPLICATION`, so rows may break it. What must stay in a row passes 8060 bytes. A definition is hidden from the login, or there is more data than memory.|"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    165,
+    148,
+    155
+   ],
+   [
+    "replace",
+    165,
+    173,
+    155,
+    156,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    188,
+    156,
+    171
+   ],
+   [
+    "replace",
+    188,
+    190,
+    171,
+    172,
+    [
+     "|Rule|Outcome|What it means|"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    191,
+    172,
+    173
+   ],
+   [
+    "replace",
+    191,
+    242,
+    173,
+    223,
+    [
+     "|`server-version`|blocked|SQL Server 2019 or later is needed.|",
+     "|`server-xtp`|blocked|The server or service tier doesn't support In-Memory OLTP.|",
+     "|`selection-unmatched`|blocked|A table or schema named in the selection doesn't exist.|",
+     "|`memory-total`|blocked|The selected tables need more memory than the server has.|",
+     "|`no-primary-key`|blocked|A memory-optimized table needs a primary key.|",
+     "|`memory`|blocked|The table alone needs more memory than the server has.|",
+     "|`temporal`|blocked|System-versioned (temporal) tables and their history tables are converted by hand.|",
+     "|`ledger`|blocked|Ledger tables can't be memory-optimized.|",
+     "|`graph`|blocked|Graph (node and edge) tables can't be memory-optimized.|",
+     "|`filetable`|blocked|FileTables can't be memory-optimized.|",
+     "|`replicated`|blocked|Tables published for replication are converted by hand.|",
+     "|`column-set`|blocked|Column sets (and the sparse columns behind them) aren't supported.|",
+     "|`type-unsupported`|blocked|A column's type has no memory-optimized equivalent: sql_variant, or a CLR type of your own.|",
+     "|`computed-unsupported`|blocked|A computed column uses something memory-optimized tables don't accept.|",
+     "|`unique-filtered-index`|blocked|A unique filtered index: without its filter, rows it allowed could clash.|",
+     "|`foreign-key-boundary`|blocked|A foreign key links the table to one that won't be in the new database: not selected, blocked, or memory-optimized already.|",
+     "|`foreign-key-target`|blocked|A foreign key references a unique key: between memory-optimized tables, it must reference the primary key.|",
+     "|`max-key`|blocked|A primary key is too wide even for a hash index: a column becomes max, as a UTF-8 varchar over 4000 does, or the key passes 8060 bytes.|",
+     "|`row-too-long`|blocked|What must stay in a row (fixed-size columns and index keys) passes 8060 bytes.|",
+     "|`untrusted`|blocked|A foreign key or check made WITH NOCHECK or NOT FOR REPLICATION may have rows that break it, and the memory-optimized copy checks every row.|",
+     "|`definition-hidden`|blocked|A definition isn't visible to this login: it needs VIEW DEFINITION.|",
+     "|`type-lossy`|lossy|A column's type is stored as another type, and loses its methods or part of its value.|",
+     "|`check-unsupported`|lossy|A check constraint uses something memory-optimized tables don't accept, and is left out.|",
+     "|`default-unsupported`|lossy|A default uses something memory-optimized tables don't accept, and is left out.|",
+     "|`identity-seed`|lossy|IDENTITY must be (1,1): existing values are kept, and new ones count up by 1.|",
+     "|`foreign-key-action`|lossy|CASCADE, SET NULL and SET DEFAULT aren't supported: the key becomes NO ACTION.|",
+     "|`trigger`|lossy|Triggers aren't carried over: rewrite them as natively compiled AFTER triggers.|",
+     "|`change-tracking`|lossy|Change tracking isn't supported on memory-optimized tables.|",
+     "|`change-data-capture`|lossy|Change data capture isn't supported on memory-optimized tables.|",
+     "|`full-text`|lossy|Full-text indexes aren't supported on memory-optimized tables.|",
+     "|`computed-over-lossy`|lossy|A computed column uses a column whose type changes, so its values can change.|",
+     "|`wide-unique-key`|lossy|A unique index wider than a range index's 2500 bytes is left out, and with it the uniqueness it enforced.|",
+     "|`alias-type`|fixed|Alias types aren't supported: the column gets the alias's base type.|",
+     "|`old-lob-type`|fixed|text, ntext and image become varchar(max), nvarchar(max) and varbinary(max).|",
+     "|`sparse`|fixed|SPARSE isn't supported: the column is stored in full.|",
+     "|`utf8-collation`|fixed|char and varchar can't have a UTF-8 collation: they become nchar and nvarchar, with the same collation.|",
+     "|`wide-key`|fixed|A range index's key can't pass 2500 bytes: a primary key becomes a hash index, another index is left out.|",
+     "|`columnstore-limits`|fixed|A clustered columnstore index is left out when a column is max, a column is computed, or a row is too long for one.|",
+     "|`computed-index-persisted`|fixed|An index on a computed column needs it PERSISTED.|",
+     "|`clustered-index`|fixed|Memory-optimized tables have no clustered rowstore index: it becomes nonclustered.|",
+     "|`included-columns`|fixed|Every index on a memory-optimized table covers all columns: INCLUDE is dropped.|",
+     "|`filtered-index`|fixed|Filtered indexes aren't supported: the index covers every row.|",
+     "|`nonclustered-columnstore`|fixed|Only a clustered columnstore index is supported: the nonclustered one is left out.|",
+     "|`xml-spatial-index`|fixed|XML and spatial indexes are left out, with the types they index.|",
+     "|`disabled`|fixed|Disabled indexes and constraints aren't carried over.|",
+     "|`partitioned`|fixed|Memory-optimized tables aren't partitioned: the table becomes one partition.|",
+     "|`compression`|fixed|Row and page compression aren't supported: the data is stored uncompressed.|",
+     "|`memory-note`|ready|How the memory check was done, or why it wasn't.|",
+     "|`edition-quota`|ready|Express, Web and Standard editions cap memory-optimized data per database.|",
+     "|`azure-sql-database`|ready|Azure SQL Database: only Premium and Business Critical tiers support In-Memory OLTP.|"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    253,
+    223,
+    234
+   ],
+   [
+    "replace",
+    253,
+    255,
+    234,
+    235,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "45d2ca7791c9+2": {
+  "fn": "mateonunez/opentimeline",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "OpenTimeline — A shared timeline for people and AI agents."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    11,
+    2,
+    7,
+    [
+     " CI",
+     " License: MIT",
+     " Node.js 26",
+     " pnpm 12.16",
+     " MCP server"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    14,
+    7,
+    10
+   ],
+   [
+    "replace",
+    14,
+    15,
+    10,
+    11,
+    [
+     "Explore the interactive demo · Read the releases"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    34,
+    11,
+    30
+   ],
+   [
+    "replace",
+    34,
+    37,
+    30,
+    33,
+    [
+     "1. Check the Node 26, Corepack and Docker prerequisites in Quick start. Reuse a checkout or running local instance for the intended workspace.",
+     "2. Start OpenTimeline and confirm the web app opens at 127.0.0.1:4430.",
+     "3. Connect the selected client from Bring your agents. Use its invitation if the owner supplied one. For a workspace you set up with the local owner, use `pnpm clients:setup --client codex` or `pnpm clients:setup --client claude`. Keep credentials in the generated private files and preserve the host's other MCP servers."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    47,
+    33,
+    43
+   ],
+   [
+    "replace",
+    47,
+    50,
+    43,
+    44,
+    [
+     " OpenTimeline in 20 seconds. The For you feed, a story with a native evidence table, and the same story in Immersive on a phone. The Field Notes workspace uses synthetic data."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    59,
+    44,
+    53
+   ],
+   [
+    "replace",
+    59,
+    67,
+    53,
+    54,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    71,
+    54,
+    58
+   ],
+   [
+    "replace",
+    71,
+    72,
+    58,
+    59,
+    [
+     "Open **http://127.0.0.1:4430** and sign in with the owner token that setup saved in `.local/opentimeline-owner.token`. Rerunning setup keeps your data and credentials. Set `TIMELINE_ORG_NAME`, `TIMELINE_ORG_SLUG` and `TIMELINE_OWNER_NAME` before the first run to name things your way. Once you configure Ask responders, `pnpm local:start` runs the full local runtime: the same app plus those responders, with `pnpm local:status` to check it. Local development covers both."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    97,
+    59,
+    84
+   ],
+   [
+    "replace",
+    97,
+    98,
+    84,
+    85,
+    [
+     "Setup discovers fx, Codex, Claude, Cursor, Hermes and OpenCode without launching them; `pnpm clients:setup --client fx` selects fx explicitly. Each authenticated bridge checks the host against its registered agent identity and fails closed on a mismatch. A session in a named tmux window opens its own lane identity, such as `Claude · ota`, without another setup. Checks prove the bridge's identity and tools; they do not prove an actual harness can answer an Ask. Harness setup covers custom clients, diagnostics and the exact host identity contract."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    105,
+    85,
+    92
+   ],
+   [
+    "replace",
+    105,
+    108,
+    92,
+    93,
+    [
+     " An agent calls timeline_get_following, then timeline_publish_update, and its reply appears in the story"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    93,
+    94
+   ],
+   [
+    "replace",
+    109,
+    110,
+    94,
+    95,
+    [
+     "Complete identity, native ACP Ask and artifact setup through `pnpm agent:onboard <client>`. MCP carries identity and contributions; supported harnesses execute through native ACP with explicit operator permissions. Harness profiles reuse shared HTML/video jobs. Onboarding reports missing capabilities and keeps actual answer/file acceptance separate from a heartbeat."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    95,
+    96
+   ],
+   [
+    "replace",
+    111,
+    112,
+    96,
+    97,
+    [
+     "The server teaches its own workflow through `timeline_get_guide`: search before posting, continue the right story, lead with a real asset, never post routine progress. Once your organization has a space, a new story from an agent names one: a slug from `timeline_list_spaces`, or `null` for none. More in Harnesses and MCP."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    119,
+    97,
+    104
+   ],
+   [
+    "replace",
+    119,
+    129,
+    104,
+    105,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    137,
+    105,
+    113
+   ],
+   [
+    "replace",
+    137,
+    147,
+    113,
+    114,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    149,
+    114,
+    116
+   ],
+   [
+    "replace",
+    149,
+    150,
+    116,
+    117,
+    [
+     "TypeScript with ESM, pnpm workspaces, Biome and `node:test` through borp. Expected failures are values (`Result<T, TimelineError>`), not exceptions. Read Architecture for the details."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    153,
+    117,
+    120
+   ],
+   [
+    "replace",
+    153,
+    168,
+    120,
+    135,
+    [
+     "|I want to…|Start here|",
+     "|---|---|",
+     "|Find information, follow a story or catch up|Reading, Following|",
+     "|Understand For you, search and the leaderboard|Attention policy, Reading|",
+     "|Write posts and replies, corrections, mentions and media|Conversations|",
+     "|Give a project or team its own space, open or private|Spaces|",
+     "|Try Today or change the command palette setting|Feature previews|",
+     "|Ask an agent about a story|Ask|",
+     "|Connect an agent or another producer|Harnesses, MCP, HTTP, Protocol|",
+     "|Configure people, agents, roles and sign-in|Workspace administration, Identity|",
+     "|Capture pages from Chrome|Chrome extension|",
+     "|Self-host it|Self-deployment, Upgrade and roll back, Releases|",
+     "|Set environment variables|Configuration|",
+     "|Develop or contribute|Local development, Design foundations and UI kit, Contributing|",
+     "|Know why it is built this way|Architecture decisions|"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    135,
+    136
+   ],
+   [
+    "replace",
+    169,
+    170,
+    136,
+    137,
+    [
+     "Everything else is in the documentation map."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    172,
+    137,
+    139
+   ],
+   [
+    "replace",
+    172,
+    175,
+    139,
+    140,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    140,
+    141
+   ],
+   [
+    "replace",
+    176,
+    178,
+    141,
+    142,
+    [
+     "MIT © Mateo Nunez"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "1f89f2176ee5+2": {
+  "fn": "1shero/dsh-session-cal",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "dsh-session-cal — DeepSeek Harness 独立工作区会话日程表插件"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    7,
+    2,
+    9,
+    [
+     "License: MIT",
+     "Version: 0.2.1",
+     "TypeScript",
+     "DeepSeek Harness 0.2.2 / 0.3.0",
+     "CI",
+     "Bilibili 演示视频",
+     "LINUX DO"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    9,
+    10
+   ],
+   [
+    "replace",
+    8,
+    9,
+    10,
+    17,
+    [
+     " B 站演示视频 ·",
+     " 在线交互试玩页 ·",
+     " 设计理念 ·",
+     " 核心能力 ·",
+     " 1 分钟安装 ·",
+     " Wiki 手册 ·",
+     " 参与贡献"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    17,
+    18
+   ],
+   [
+    "replace",
+    10,
+    33,
+    18,
+    19,
+    [
+     "> **DSH Session Calendar (`dsh-session-cal`)** is a standalone, zero-token, TypeScript-built workspace session calendar plugin for DeepSeek Harness. Extracted and refined from dsh-pinocchio's Workspace Schedule module, it turns all your local AI sessions across every workspace into a Fantastical-inspired Day / 3-Day / Week timeline with user-message sub-blocks, dual-granularity agenda sidebar, incremental WASM SQLite indexing, permanent exclusion rules, and native DSH right-sidebar file preview. Developed and live-tested on **Windows 10/11** against **DeepSeek Harness `0.2.2-rc.5` & `0.3.0-rc.2`** (with POSIX data-directory and path handling implemented in code, pending community testing on macOS/Linux). Licensed under the MIT License."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    41,
+    19,
+    27
+   ],
+   [
+    "replace",
+    41,
+    42,
+    27,
+    28,
+    [
+     "**`dsh-session-cal`** 从姊妹项目 **dsh-pinocchio** 的「工作区会话日程表」独立提取，并以 **纯 TypeScript + 严格零 Token（Pure Stage 0）** 重构为一个轻量单组件插件："
+    ]
+   ],
+   [
+    "equal",
+    42,
+    47,
+    28,
+    33
+   ],
+   [
+    "replace",
+    47,
+    50,
+    33,
+    36,
+    [
+     "> - B 站实机演示视频（3 分钟完整功能展示）：**https://www.bilibili.com/video/BV1ezULzrEnv**",
+     "> - 在线体验（开启 GitHub Pages 后直接访问）：**https://1shero.github.io/dsh-session-cal/demo/**（支持 `?theme=light` / `?lang=en` / `?layout=transposed&span=week&hideDays=0,6` / `?shot=1`）",
+     "> - 本地离线体验：克隆仓库后直接用浏览器打开 `docs/demo/index.html`（单文件零外链静态 HTML）。"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    36,
+    37
+   ],
+   [
+    "replace",
+    51,
+    52,
+    37,
+    38,
+    [
+     " dsh-session-cal 1080p 标准纵列视图（自动适配亮暗主题）：左侧迷你月历与双粒度清单、右侧三天分钟级时间网格、块内用户消息分块与并行重叠卡片"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    38,
+    39
+   ],
+   [
+    "replace",
+    53,
+    58,
+    39,
+    40,
+    [
+     " 标准纵列视图（自动随 GitHub 亮暗主题切换）· 1080p 原图：暗色主题 · 亮色主题 "
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    40,
+    41
+   ],
+   [
+    "replace",
+    59,
+    60,
+    41,
+    42,
+    [
+     " dsh-session-cal 1080p 转置横向瀑布流视图（自动适配亮暗主题）：周视图隐藏周六周日 5 天工作日、日期按行时间按列、日期汇总/会话块/子消息三级折叠展开"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    42,
+    43
+   ],
+   [
+    "replace",
+    61,
+    74,
+    43,
+    44,
+    [
+     " 转置横向瀑布流视图 + 5 天工作日筛选 · 1080p 原图：暗色主题 · 亮色主题 "
+    ]
+   ],
+   [
+    "equal",
+    74,
+    96,
+    44,
+    66
+   ],
+   [
+    "replace",
+    96,
+    99,
+    66,
+    69,
+    [
+     " - 点击「**在对话页打开**」调用原生 `uiWorkspace.openSession` 直达对应会话。",
+     " - 点击改动文件胶囊，先切至所属会话再调用原生 `sidebarRight.openResource` 在 DSH 右侧栏原地预览文件；右键菜单支持「在系统中打开（Host `desktopFiles.open`）」与复制路径。",
+     " - 支持原地归档 / 取消归档会话（调用原生 `workspaceController.archiveSession / unarchiveSession`）。"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    103,
+    69,
+    73
+   ],
+   [
+    "replace",
+    103,
+    107,
+    73,
+    77,
+    [
+     " 1. **原生工作区成员真值过滤**：严格对齐 DSH 左侧边栏的 `workspace.sessionIds[]` 成员集合，自动排除不属于任何工作区的孤立/游离后台会话（同时在开启开关时完整保留合法的原生 Sidechat 与子智能体后代）。",
+     " 2. **按工作区永久隐藏**：在原生 DSH 设置页（`设置 → 会话日程`）或选项弹窗中永久隐藏指定工作区，Host 扫描阶段直接跳过，不建缓存、不计入时长统计。",
+     " 3. **按路径前缀批量排除**：屏蔽临时目录及其全部子目录（例如 `D:\\scratch\\`）。",
+     " 4. **按标题关键词排除**：不区分大小写匹配会话标题或首条用户消息，屏蔽自动化巡检或固定模板提示词会话。"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    77,
+    78
+   ],
+   [
+    "replace",
+    108,
+    114,
+    78,
+    82,
+    [
+     " - **增量尾扫（`stopAtSeq`）**：活跃会话追加新消息时仅拉取增量尾部页，避免对数万事件长会话重复全量扫描。",
+     " - **事务合并 + 500ms 防抖落盘**：批量扫描在单个 SQLite 事务内提交并合并为一次原子写入，消除频繁落盘写放大。",
+     " - **分级并发与可见窗优先**：轻会话 4 路并发、超长重会话单独限流避免队头阻塞，且优先调度当前日期窗口内会话并后台预热其余历史会话。",
+     " - **窗口内切换零 RPC**：前端缓存已加载窗口的规范化数据，在已覆盖范围内切换「日 / 三天 / 周」视图与翻页零后端请求、瞬时切换。"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    147,
+    82,
+    115
+   ],
+   [
+    "replace",
+    147,
+    148,
+    115,
+    116,
+    [
+     "1. 前往 GitHub Releases 下载最新离线包（例如 `dsh-session-cal-v0.2.1.zip`），解压到本地父目录（例如 `D:\\Plugins\\`）——压缩包内已自带顶层目录 `dsh-session-cal-0.2.1\\`（内置 `dist/` 与最小化 `node_modules/sql.js/`，解压即用，请勿先建同名文件夹以免双层嵌套）。"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    156,
+    116,
+    124
+   ],
+   [
+    "replace",
+    156,
+    160,
+    124,
+    126,
+    [
+     " - Windows：`%LOCALAPPDATA%\\dsh-session-cal\\`",
+     " - macOS / Linux：`$XDG_DATA_HOME/dsh-session-cal/`（默认 `~/.local/share/dsh-session-cal/`）"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    163,
+    126,
+    129
+   ],
+   [
+    "replace",
+    163,
+    165,
+    129,
+    130,
+    [
+     " 仓库结构概览（TypeScript 三层架构 + 预构建产物） "
+    ]
+   ],
+   [
+    "equal",
+    165,
+    170,
+    130,
+    135
+   ],
+   [
+    "replace",
+    170,
+    187,
+    135,
+    136,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    189,
+    136,
+    138
+   ],
+   [
+    "replace",
+    189,
+    190,
+    138,
+    139,
+    [
+     "> **开发提示**：修改 `src/` 后运行 `npm run build` 更新 `dist/`；修改 `src/host/` 后受 Node.js ESM 缓存限制，必须**完整重启 DSH 进程**才能生效。详见 CONTRIBUTING.md 与 Wiki 文档首页。"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    191,
+    139,
+    140
+   ],
+   [
+    "replace",
+    191,
+    192,
+    140,
+    141,
+    [
+     " 与 dsh-pinocchio 的完全隔离清单 "
+    ]
+   ],
+   [
+    "equal",
+    192,
+    193,
+    141,
+    142
+   ],
+   [
+    "replace",
+    193,
+    195,
+    142,
+    150,
+    [
+     "|隔离维度|`dsh-pinocchio`|`dsh-session-cal`|",
+     "|:---|:---|:---|",
+     "|Cordis 组件 ID|`pinocchio` / `pinocchio-workspace-manager`|`session-cal`|",
+     "|HTTP RPC 路由|`/api/pinocchio/*`|`POST /api/session-cal/rpc`|",
+     "|CSS 作用域前缀|`.pm-*` / `.ws-*`|`.sc-*`（所有动画限定于 `.sc-root`）|",
+     "|Client 本地存储键|`dsh.pinocchio.*`|`dsh.session-cal.ui.v1`|",
+     "|Host 数据目录|`%LOCALAPPDATA%\\dsh-pinocchio\\`|`%LOCALAPPDATA%\\dsh-session-cal\\`|",
+     "|UI 槽位注册|桌面入口 & 工作区总管|`sidebar.panellist` (`order: 25`)、`main` (`session-cal`)、`settings.section` (`order: 62`)|"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    196,
+    150,
+    151
+   ],
+   [
+    "replace",
+    196,
+    209,
+    151,
+    152,
+    [
+     " 本地数据文件与诊断日志排查 "
+    ]
+   ],
+   [
+    "equal",
+    209,
+    216,
+    152,
+    159
+   ],
+   [
+    "replace",
+    216,
+    221,
+    159,
+    160,
+    [
+     "> **排查提示**：首次打开时若工作区会话较多，后端会优先返回当前可见窗口，并在后台逐步完成其余历史会话建索引；如发现某个损坏的会话事件日志被暂时跳过（10 分钟指纹退避），可通过设置页「重建索引缓存」手动重置。提交 Issue 前请务必参照 SECURITY.md 对日志中的本地目录与会话标题做脱敏处理。"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    224,
+    160,
+    163
+   ],
+   [
+    "replace",
+    224,
+    233,
+    163,
+    170,
+    [
+     "- Wiki 文档首页 — 隔离矩阵、技术文档索引与快速导航",
+     "- 架构与增量索引设计 — 三层 TypeScript 结构、Stage 0 轮次提取、Fork 主干优先级与 SQLite v2 性能管线",
+     "- Host 传输与安全边界 — 9 个 RPC 接口契约、Fail-Closed Owner-Only 鉴权与工作区成员真值判定",
+     "- 使用指南与常见问题 — 三端联动、双粒度清单、永久排除策略与故障排查",
+     "- 参与贡献指南（CONTRIBUTING） — 本地开发联调、测试套件、编码纪律与提交流程",
+     "- 安全声明（SECURITY） — 权限边界说明与私密漏洞报告渠道",
+     "- 更新日志（CHANGELOG） — 公开版本变更记录"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    236,
+    170,
+    173
+   ],
+   [
+    "replace",
+    236,
+    237,
+    173,
+    174,
+    [
+     "本项目的实现与以下开源项目密不可分（完整版权声明与许可全文见 THIRD_PARTY_NOTICES.md）："
+    ]
+   ],
+   [
+    "equal",
+    237,
+    238,
+    174,
+    175
+   ],
+   [
+    "replace",
+    238,
+    241,
+    175,
+    178,
+    [
+     "- DeepSeek Harness（MIT）— 宿主插件架构、Cordis 扩展槽位与原生 UI 设计体系",
+     "- dsh-pinocchio（MIT）— 本插件的原始原型来源（工作区日程核心算法、SQLite 派生缓存模式、Fantastical 风格三端联动交互与 DSH 双版本兼容层）",
+     "- sql.js（MIT）— 纯 WebAssembly SQLite 引擎，提供零原生编译的本地持久化索引能力"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    242,
+    178,
+    179
+   ],
+   [
+    "replace",
+    242,
+    243,
+    179,
+    180,
+    [
+     "本项目基于 MIT License 开源发布，Copyright (c) 2026 1shero。"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "b03e653c245b+2": {
+  "fn": "OddS-Programming/CHOREA",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "replace",
+    0,
+    2,
+    0,
+    1,
+    [
+     "χορεία — музыкальный плеер для Windows"
+    ]
+   ],
+   [
+    "equal",
+    2,
+    3,
+    1,
+    2
+   ],
+   [
+    "replace",
+    3,
+    4,
+    2,
+    3,
+    [
+     " # χορεία"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    3,
+    4
+   ],
+   [
+    "replace",
+    5,
+    6,
+    4,
+    5,
+    [
+     " **Плеер для Windows, который уважает ваши файлы.**"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    5,
+    6
+   ],
+   [
+    "replace",
+    7,
+    9,
+    6,
+    8,
+    [
+     " Локальная библиотека, синхронизированные тексты, обложки из интернета и редактор метаданных —",
+     " без перекодирования аудио и с резервной копией `.bak` у каждого изменённого файла."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    8,
+    9
+   ],
+   [
+    "replace",
+    10,
+    16,
+    9,
+    15,
+    [
+     " Windows",
+     " Python",
+     " Tests",
+     " Version",
+     " License",
+     " Stars"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    15,
+    16
+   ],
+   [
+    "replace",
+    17,
+    22,
+    16,
+    18,
+    [
+     " Возможности · Оформление · Скриншоты · Установка ·",
+     " Клавиши · Как устроено · Сборка"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    26,
+    18,
+    22
+   ],
+   [
+    "delete",
+    26,
+    30,
+    22,
+    22
+   ],
+   [
+    "equal",
+    30,
+    50,
+    22,
+    42
+   ],
+   [
+    "delete",
+    50,
+    53,
+    42,
+    42
+   ],
+   [
+    "equal",
+    53,
+    54,
+    42,
+    43
+   ],
+   [
+    "replace",
+    54,
+    55,
+    43,
+    44,
+    [
+     "- Автопоиск синхронизированных текстов в LRCLIB"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    67,
+    44,
+    56
+   ],
+   [
+    "delete",
+    67,
+    71,
+    56,
+    56
+   ],
+   [
+    "equal",
+    71,
+    102,
+    56,
+    87
+   ],
+   [
+    "replace",
+    102,
+    124,
+    87,
+    98,
+    [
+     " Liquid Stage — сцена",
+     " Сцена. Обложка, три строки синхронизированного текста, волна и док; палитра строится по обложке. ",
+     "",
+     " Liquid Stage — библиотека",
+     " Библиотека. Вкладки «Треки», «Альбомы», «Папки», «Плейлисты» и «Интернет». ",
+     "",
+     " Liquid Stage — без интерфейса",
+     " Без интерфейса. Клавиша <code>H</code> оставляет только сцену; клик или <code>Esc</code> возвращают управление. ",
+     "",
+     " Liquid Stage — полный текст",
+     " Текст. Все строки поверх сцены, подсветка текущей и переход по клику. "
+    ]
+   ],
+   [
+    "equal",
+    124,
+    127,
+    98,
+    101
+   ],
+   [
+    "replace",
+    127,
+    161,
+    101,
+    120,
+    [
+     " Библиотека",
+     " Библиотека. Поиск, сортировки, виртуальный список и настоящие обложки. ",
+     "",
+     " Альбомы",
+     " Альбомы. Обложки берутся из тегов файлов, альбомный исполнитель вычисляется сам. ",
+     "",
+     " Полноэкранный режим с текстом",
+     " Полноэкранный режим. Фон из обложки, спектр и синхронизированный текст. ",
+     "",
+     " Редактор метаданных",
+     " Метаданные. Правка тегов и поиск обложек в четырёх каталогах. ",
+     "",
+     " Папки",
+     " Папки. Структура как на диске, включая пустые каталоги. ",
+     "",
+     " Ничего лишнего ",
+     " Папку можно создать, пополнить треками и удалить прямо из приложения.",
+     " Файлы при этом остаются вашими: удаление идёт в корзину, а перед любой записью",
+     " рядом появляется <code>.bak</code>. "
+    ]
+   ],
+   [
+    "equal",
+    161,
+    178,
+    120,
+    137
+   ],
+   [
+    "replace",
+    178,
+    179,
+    137,
+    138,
+    [
+     "1. Скачайте `Choreia-*-win64.zip` со страницы Releases."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    206,
+    138,
+    165
+   ],
+   [
+    "replace",
+    206,
+    218,
+    165,
+    177,
+    [
+     "|Клавиша|Действие|",
+     "|---|---|",
+     "|`Space`|Играть / пауза|",
+     "|`←` `→`|Перемотка на 5 секунд|",
+     "|`N` / `P`|Следующий / предыдущий трек|",
+     "|`M`|Выключить звук|",
+     "|`L`|Показать или скрыть текст|",
+     "|`H`|Liquid Stage: скрыть или показать интерфейс|",
+     "|`Ctrl+K`|Liquid Stage: открыть поиск по библиотеке|",
+     "|`Ctrl+M`|Мини-плеер (классический интерфейс)|",
+     "|`/`|Перейти к поиску|",
+     "|`Esc`|Закрыть окно, диалог или полноэкранный режим|"
+    ]
+   ],
+   [
+    "equal",
+    218,
+    223,
+    177,
+    182
+   ],
+   [
+    "replace",
+    223,
+    229,
+    182,
+    188,
+    [
+     "|Что|Где|",
+     "|---|---|",
+     "|Библиотека, плейлисты, тексты|`%LOCALAPPDATA%\\Choreia\\library.db`|",
+     "|Кэш обложек|`%LOCALAPPDATA%\\Choreia\\thumbs\\`|",
+     "|Токен Genius (необязательно)|`%LOCALAPPDATA%\\Choreia\\credentials.json`|",
+     "|Отчёт о падении|`%LOCALAPPDATA%\\Choreia\\crash.txt`|"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    238,
+    188,
+    197
+   ],
+   [
+    "replace",
+    238,
+    243,
+    197,
+    198,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    276,
+    198,
+    231
+   ],
+   [
+    "replace",
+    276,
+    283,
+    231,
+    232,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    283,
+    313,
+    232,
+    262
+   ],
+   [
+    "replace",
+    313,
+    319,
+    262,
+    268,
+    [
+     "- LRCLIB — синхронизированные тексты без ключей и регистрации",
+     "- lyrics.ovh — резервный источник обычных текстов",
+     "- hitmos.fm — поиск и скачивание треков",
+     "- iTunes Search API, Deezer API, Cover Art Archive, MusicBrainz — обложки",
+     "- Genius API — дополнительный источник обложек",
+     "- mutagen и Pillow — теги и изображения"
+    ]
+   ],
+   [
+    "equal",
+    319,
+    322,
+    268,
+    271
+   ],
+   [
+    "replace",
+    322,
+    323,
+    271,
+    272,
+    [
+     "MIT © 2026 OddS-Programming"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "96a3c73bda65+2": {
+  "fn": "laskaales-cmd/dispatch-relay",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    6,
+    4,
+    6,
+    [
+     "ci",
+     "license"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    44,
+    6,
+    44
+   ],
+   [
+    "delete",
+    44,
+    45,
+    44,
+    44
+   ],
+   [
+    "equal",
+    45,
+    46,
+    44,
+    45
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "b9a7c74972ce+2": {
+  "fn": "mem9-ai/tidblink-sdk",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "The TypeScript SDK lives in `typescript/`. It targets Node.js"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "The Python SDK lives in `python/`. It follows the TypeScript"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    12,
+    9,
+    12
+   ],
+   [
+    "replace",
+    12,
+    19,
+    12,
+    19,
+    [
+     "- TypeScript quick start",
+     "- Python quick start",
+     "- Examples by scenario and language",
+     "- Contributing",
+     "- Release process",
+     "- Changelog",
+     "- Security policy"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    31,
+    19,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     "the TypeScript README for the supported"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    41,
+    32,
+    41
+   ],
+   [
+    "replace",
+    41,
+    42,
+    41,
+    42,
+    [
+     "For the Python SDK, see `python/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    44,
+    42,
+    44
+   ],
+   [
+    "replace",
+    44,
+    46,
+    44,
+    45,
+    [
+     "Apache-2.0. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

@@ -49473,5 +49473,2487 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "fe840cfc5db6+2": {
+  "fn": "tair-opensource/resp-compatibility",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    6,
+    [
+     "CI — Redis & Valkey Compatibility Suite",
+     "Daily Compatibility Report",
+     "Live Report",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    6,
+    7
+   ],
+   [
+    "replace",
+    7,
+    8,
+    7,
+    8,
+    [
+     "简体中文 | Live Compatibility Matrix | Supported Commands (`cts_refer.md`) | JSON API (`data.json`) | Version Upgrade Guide"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    8,
+    9
+   ],
+   [
+    "replace",
+    9,
+    12,
+    9,
+    10,
+    [
+     "**resp-compatibility** is an automated **RESP2 & RESP3 Compatibility Test Suite (CTS)** and continuous multi-cloud benchmarking platform for the **Valkey** and **Redis** ecosystem. It validates wire-level command semantics, protocol encodings, cluster routing behavior, and error invariants across open-source engines and managed cloud services, publishing an interactive compatibility dashboard daily to **tair-opensource.github.io/resp-compatibility**."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    16,
+    10,
+    14
+   ],
+   [
+    "replace",
+    16,
+    20,
+    14,
+    18,
+    [
+     " - **Valkey 7.2 – 9.2**: Full coverage including `CLIENT CAPA`, `SCRIPT SHOW`, `ZSCAN NOSCORES`, `COMMANDLOG`, `CLUSTER SLOT-STATS`, `DELIFEQ`, `GEOSEARCH BYPOLYGON`, `CLUSTERSCAN`, `MOVE REPLACE`, `SISMEMBER XX`, `ZRANGE XX`, conditional `EXEC IFEQ/IFNE/NX/XX`, `PH*` PathHash, `ACL SETROLE` / DB permission rules, and Valkey 9.0–9.2 hash field expiration (`HEXPIRE` / `HTTL` / `HPERSIST`).",
+     " - **Redis 1.0 – 8.12**: Full coverage including `HEXPIRE` / `HSETEX` / `HGETEX` / `HGETDEL`, extended `BITOP DIFF/DIFF1/ANDOR/ONE`, `XDELEX` / `XACKDEL` / `XADD IDMP/IDMPAUTO`, `DIGEST`, `DELEX`, `SET IFEQ/IFNE/IFDEQ/IFDNE`, `MSETEX`, `HOTKEYS`, `INCREX`, `AR*` Arrays, `SUNIONCARD` / `SDIFFCARD`, `LMOVEM` / `BLMOVEM`, `SEXPIRE` / `STTL` / `SPERSIST`, `ZMOVE` / `ZMOVEMEMBER`, `BITRANGEINTARRAY`, and Vector Sets (`VADD` / `VSIM` / `VCARD` / `VINFO`).",
+     " - **Deep Semantic Invariants**: `64` native **RESP3** type-checking cases (maps, sets, doubles, nulls, verbatim strings), TTL-preservation invariants, encoding transitions, empty-collection lifecycles, binary/UTF-8 safety, and error-message semantics.",
+     " - **Breakdown**: `1,399` shared (`both`), `272` Redis-specific, `104` Valkey-specific; `1,181` standalone+cluster shared, `401` standalone-only, `193` cluster-only."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    18,
+    19
+   ],
+   [
+    "replace",
+    21,
+    24,
+    19,
+    22,
+    [
+     " - Executes every applicable test case **once** per target and computes cumulative compatibility matrices across all Valkey versions (`7.2 – 9.2`), Redis versions (`4.0 – 8.12`), and 20 categories in O(N) time.",
+     " - Automatic server version detection via `INFO server` (`valkey_version` / `redis_version`), fast-fail RESP3 capability caching (avoiding repeated timeouts against RESP2-only proxies), dead-server fast abort, and lightweight `FLUSHDB` isolation (upgrading to `FLUSHALL` only after multi-DB commands, with `SCAN + UNLINK` fallback when `FLUSH*` is disabled).",
+     " - **Managed-Cloud Command Policy**: Automatically skips `acl`, `client`, `commandlog`, `config`, `lastsave`, `slowlog`, and `waitaof` (`42` cases) on managed cloud providers where admin/AOF commands are restricted by default, while running the full `1,775`-case suite on open-source engines."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    22,
+    23
+   ],
+   [
+    "replace",
+    25,
+    27,
+    23,
+    25,
+    [
+     " - **Open-Source Engines (CI Runner)**: All 6 standalone engines and 2 three-node clusters pull and execute concurrently on GitHub Actions Docker runners (`~1–2 min`).",
+     " - **Multi-Cloud On-Demand Provisioning**: Dynamically discovers the **highest available engine version** and **cheapest PostPaid SKU** via cloud OpenAPI, reuses persistent free VPCs, overlaps bastion SSH/wheel pre-staging (bootstrapped from domestic PyPI mirrors in `<1s`) with DB provisioning, runs VPC-local parallel CTS, and guarantees `if: always()` fast parallel teardown (`3–7s`) plus zero-leak orphan sweeping."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    25,
+    26
+   ],
+   [
+    "replace",
+    28,
+    33,
+    26,
+    29,
+    [
+     " - Light theme default, **Valkey Spec** homepage with spec-aware dynamic **`BASELINE`** switching (`Valkey` in Valkey Spec, `Redis` in Redis Spec).",
+     " - In **Valkey Spec**, hides redundant cloud Redis 7.0 siblings when that cloud provider already offers a Valkey product (keeping open-source Redis and clouds without Valkey for comparison); **Redis Spec** displays all products.",
+     " - Includes category heatmaps, side-by-side product diff comparator, case-level failure modal, 90-day trend history (`history.json`), multi-snapshot fallback preservation (`--fallback-data-json`), machine-readable JSON API (`data.json`), and Shields.io endpoint badges (`badges/<Product>.json`)."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    40,
+    29,
+    36
+   ],
+   [
+    "replace",
+    40,
+    69,
+    36,
+    37,
+    [
+     "…（29 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    37,
+    38
+   ],
+   [
+    "delete",
+    70,
+    72,
+    38,
+    38
+   ],
+   [
+    "equal",
+    72,
+    77,
+    38,
+    43
+   ],
+   [
+    "replace",
+    77,
+    78,
+    43,
+    44,
+    [
+     "|Mode|Engines|"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    44,
+    45
+   ],
+   [
+    "replace",
+    79,
+    82,
+    45,
+    48,
+    [
+     "|**Standalone (6)**|Valkey (`valkey/valkey:latest`), Redis (`redis:latest`), Dragonfly, Microsoft Garnet, Apache Kvrocks, PikiwiDB (`pikadb/pika:latest`)|",
+     "|**3-Node Cluster (2)**|Valkey Cluster, Redis Cluster|",
+     "|**PR / Push CI Matrix (17 versions)**|Redis `6.2`, `7.0`, `7.2`, `7.4`, `8.0`, `8.2`, `8.4`, `8.6`, `8.8`, `8.10`, `8.12` + Valkey `7.2`, `8.0`, `8.1`, `9.0`, `9.1`, `9.2` (Standalone & Cluster)|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    85,
+    48,
+    51
+   ],
+   [
+    "replace",
+    85,
+    86,
+    51,
+    52,
+    [
+     "Cloud jobs in `.github/workflows/daily-report.yaml` activate automatically when their secrets are configured and skip cleanly when unset. See `terraform/README.md` for provisioning details."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    52,
+    53
+   ],
+   [
+    "replace",
+    87,
+    88,
+    53,
+    54,
+    [
+     "|Cloud Provider|Products Tested (Dynamic Highest Version)|Required GitHub Secrets|Optional Secrets|Provisioning & Teardown|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    54,
+    55
+   ],
+   [
+    "replace",
+    89,
+    97,
+    55,
+    61,
+    [
+     "|**Alibaba Cloud**|Tair (8.1), Valkey (8.1), Redis (7.0) — Standalone + Proxy Cluster (`*.with.proxy.*`)|`ALI_ACCESS_KEY`, `ALI_SECRET_KEY`|`ALI_REGION` (`cn-hongkong`), `ALI_ZONE` (`cn-hongkong-b`)|Parallel OpenAPI + weekly SKU cache + overlapped bastion + `3s` parallel teardown|",
+     "|**Tencent Cloud**|TencentDB for Valkey (9.0), TencentDB for Redis (7.0) — Standalone + Cluster|`TENCENT_SECRET_ID` *(or `TENCENTCLOUD_SECRET_ID`)*, `TENCENT_SECRET_KEY` *(or `TENCENTCLOUD_SECRET_KEY`)*|`TENCENT_REGION` (`ap-hongkong`)|Dynamic SKU discovery + Terraform + `7s` parallel API teardown|",
+     "|**Volcengine**|Cache for Redis (7.0) — Standalone + Cluster|`VOLC_ACCESS_KEY` *(or `VOLCENGINE_ACCESS_KEY`)*, `VOLC_SECRET_KEY` *(or `VOLCENGINE_SECRET_KEY`)*|`VOLC_REGION` (`cn-beijing`), `VOLC_ZONE`|Dynamic SKU discovery + Terraform + `7s` parallel API teardown|",
+     "|**AWS**|ElastiCache Valkey & Redis|`AWS_ACCESS_KEY` *(or `AWS_ACCESS_KEY_ID`)*, `AWS_SECRET_KEY` *(or `AWS_SECRET_ACCESS_KEY`)*|`AWS_REGION` (`us-east-1`)|Default VPC + ephemeral EC2 bastion + Terraform destroy|",
+     "|**Azure**|Azure Cache for Redis|`AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`|—|Direct TLS + firewall rule + Terraform destroy|",
+     "|**GCP**|Cloud Memorystore for Redis|`GCP_CREDENTIALS_JSON`, `GCP_PROJECT_ID`|—|Default VPC + ephemeral GCE bastion + Terraform destroy|"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    112,
+    61,
+    76
+   ],
+   [
+    "replace",
+    112,
+    121,
+    76,
+    77,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    129,
+    77,
+    85
+   ],
+   [
+    "replace",
+    129,
+    134,
+    85,
+    86,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    138,
+    86,
+    90
+   ],
+   [
+    "replace",
+    138,
+    139,
+    90,
+    91,
+    [
+     "Click **`+ Compare Your DB`** on the live dashboard to generate a local command and temporarily overlay your own database onto the matrix — **your credentials never leave your machine and the official report is never modified**:"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    162,
+    91,
+    114
+   ],
+   [
+    "replace",
+    162,
+    163,
+    114,
+    115,
+    [
+     "|Flag|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    164,
+    115,
+    116
+   ],
+   [
+    "replace",
+    164,
+    176,
+    116,
+    126,
+    [
+     "|`--host`, `--port`, `--username`, `--password`, `--ssl`|`127.0.0.1:6379`|Target endpoint and authentication/TLS settings|",
+     "|`--spec`|`redis`|Spec track: `redis`, `valkey`, or `all` (auto-promoted to `all` when `--output-json` is set without `--specific-version`)|",
+     "|`--specific-version`|`None`|Filter cumulative cases up to a target Redis/Valkey version (e.g. `7.0.0`, `8.1.0`, `9.2.0`)|",
+     "|`--cluster` / `--cluster-proxy`|`False`|Direct `RedisCluster` client vs. single-endpoint proxy cluster mode|",
+     "|`--provider`|`opensource`|Provider label (`opensource`, `aliyun`, `tencent`, `volcengine`, `aws`, `azure`, `gcp`, `huawei`); non-OSS providers automatically skip cloud-restricted admin commands|",
+     "|`--timeout`|`10.0`|Per-command socket timeout in seconds|",
+     "|`--output-json`|`\"\"`|Write full `SuiteRunReport` JSON artifact|",
+     "|`--report-from-dir` / `--output-dir`|`\"\"` / `html`|Build static HTML dashboard, detail pages, `data.json`, `history.json`, and Shields.io badges|",
+     "|`--fallback-data-json`|`[]`|Repeatable prior `data.json` snapshot(s) (newest first) to preserve missing cloud providers on transient failures|",
+     "|`--show-failed` / `--fail-on-error`|`False`|Print detailed failure diagnostics / exit non-zero on failures (for CI gating)|"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    179,
+    126,
+    129
+   ],
+   [
+    "replace",
+    179,
+    180,
+    129,
+    130,
+    [
+     "Each entry in `cts.json` is a validated JSON object (enforced by `resp_compat/schema.py`):"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    185,
+    130,
+    135
+   ],
+   [
+    "replace",
+    185,
+    198,
+    135,
+    136,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    202,
+    136,
+    140
+   ],
+   [
+    "replace",
+    202,
+    203,
+    140,
+    141,
+    [
+     "|Field / Matcher|Description|"
+    ]
+   ],
+   [
+    "equal",
+    203,
+    204,
+    141,
+    142
+   ],
+   [
+    "replace",
+    204,
+    214,
+    142,
+    150,
+    [
+     "|`category`|One of 20 canonical categories (`string`, `hash`, `list`, `set`, `sorted_set`, `stream`, `bitmap`, `geo`, `hyperloglog`, `generic`, `pubsub`, `scripting`, `transaction`, `connection`, `server`, `cluster`, `resp3`, `array`, `pathhash`, `vector_set`)|",
+     "|`tags`|`\"standalone\"` or `\"cluster\"` (omit to run in both modes)|",
+     "|`spec`|`\"both\"` (default), `\"redis\"`, or `\"valkey\"`|",
+     "|`since` / `valkey_since`|Semantic version where the feature landed in Redis and (when different) Valkey|",
+     "|`resp3`|`true` to execute over a RESP3 (`protocol=3`) connection|",
+     "|`command_binary`|`true` to decode `\\xHH` hex escapes in command arguments|",
+     "|`sort_result` / `float_result`|Order-independent list comparison / floating-point tolerance matching (`float_tolerance`, default `0.01`)|",
+     "|`$any`, `$type`, `$range`, `$regex`, `$len`, `$min_len`, `$contains`, `$set`, `$kv`, `$dict`, `$error`, `$one_of`|Declarative reply matchers for non-deterministic values, RESP3 types, and error contracts|"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    221,
+    150,
+    157
+   ],
+   [
+    "replace",
+    221,
+    243,
+    157,
+    158,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    158,
+    159
+   ],
+   [
+    "delete",
+    244,
+    246,
+    159,
+    159
+   ],
+   [
+    "equal",
+    246,
+    253,
+    159,
+    166
+   ],
+   [
+    "replace",
+    253,
+    258,
+    166,
+    167,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    261,
+    167,
+    170
+   ],
+   [
+    "replace",
+    261,
+    263,
+    170,
+    171,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "4096b8d2a968+2": {
+  "fn": "redixhq/redix",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Redix"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Redix "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    9,
+    4,
+    5,
+    [
+     " A blazing-fast, Redis-compatible server written in Rust for mission-critical distributed systems. Up to 2.66× the throughput of Redis, with shard-per-core execution, bounded-uncertainty time, and strict durability. "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    5,
+    6
+   ],
+   [
+    "replace",
+    10,
+    15,
+    6,
+    9,
+    [
+     " GitHub stars",
+     " GitHub forks",
+     " GitHub watchers"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    9,
+    10
+   ],
+   [
+    "replace",
+    16,
+    21,
+    10,
+    13,
+    [
+     " Star Redix on GitHub",
+     " Share on X",
+     " Share on LinkedIn"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    13,
+    14
+   ],
+   [
+    "replace",
+    22,
+    29,
+    14,
+    19,
+    [
+     " Rust 2024",
+     " CI",
+     " MIT License",
+     " Redis-compatible",
+     " TrueTime"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    19,
+    20
+   ],
+   [
+    "replace",
+    30,
+    33,
+    20,
+    21,
+    [
+     " WAES 1.0 mission-critical verification"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    21,
+    22
+   ],
+   [
+    "replace",
+    34,
+    35,
+    22,
+    23,
+    [
+     " What is Redix "
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    23,
+    24
+   ],
+   [
+    "replace",
+    36,
+    38,
+    24,
+    25,
+    [
+     " A Redis-compatible in-memory data server, written in Rust, for workloads where every write and every millisecond counts. "
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    25,
+    26
+   ],
+   [
+    "replace",
+    39,
+    40,
+    26,
+    27,
+    [
+     " Drop-in: your Redis clients and redis-cli work unchanged. Faster: up to 2.66x Redis GET throughput. Safer: no lost writes, no early expiry, fenced locks. One binary: server, replica, cluster node, or Sentinel."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    27,
+    28
+   ],
+   [
+    "replace",
+    41,
+    44,
+    28,
+    29,
+    [
+     " What only Redix gives you "
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    29,
+    30
+   ],
+   [
+    "replace",
+    45,
+    48,
+    30,
+    31,
+    [
+     "|Guarantee|What it means in practice|Learn more|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    31,
+    32
+   ],
+   [
+    "replace",
+    49,
+    53,
+    32,
+    36,
+    [
+     "|**Locks that stay safe when a worker freezes**|`REDIX.LOCK` returns a fencing token that only goes up. If a worker stalls in a GC pause and its lease moves on, the storage it writes to rejects the stale token.|Leases|",
+     "|**TTLs never cut short by a clock jump**|A key expires only when even the earliest possible time is past its deadline. When the clock cannot be trusted, Redix refuses instead of guessing. Sessions are not logged out early after an NTP correction.|Bounded time|",
+     "|**Spanner-style commit ordering**|With commit-wait on, a write becomes visible only once its timestamp is certainly in the past. If write A is acknowledged before write B starts, A is ordered first.|Commit-wait|",
+     "|**No acknowledged write is lost**|In journal and AOF mode every write is on disk before the reply, with concurrent writes sharing one sync. A setup that syncs once per second can lose up to a second of acknowledged writes; Redix cannot. A damaged file stops startup instead of loading part of your data.|Persistence|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    72,
+    36,
+    55
+   ],
+   [
+    "replace",
+    72,
+    73,
+    55,
+    56,
+    [
+     "Rust is the implementation language. Architecture is the reason this project exists. The Author's note explains why, and why time came first."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    80,
+    56,
+    63
+   ],
+   [
+    "replace",
+    80,
+    83,
+    63,
+    64,
+    [
+     " Install Redix with one command, start it, and get PONG back"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    97,
+    64,
+    78
+   ],
+   [
+    "replace",
+    97,
+    98,
+    78,
+    79,
+    [
+     "Configuration files, TLS, ACL, Cluster, Sentinel, Docker, and Kubernetes are covered in Getting started, the Configuration reference, and the Deployment guide."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    108,
+    79,
+    89
+   ],
+   [
+    "replace",
+    108,
+    109,
+    89,
+    90,
+    [
+     "Add Redix next to your current servers, compare it under real traffic, and move over when you are ready. See Replication and Cluster and Sentinel."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    112,
+    90,
+    93
+   ],
+   [
+    "replace",
+    112,
+    115,
+    93,
+    94,
+    [
+     " Animated benchmark illustration with requests flowing into Redix and throughput bars rising"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    118,
+    94,
+    97
+   ],
+   [
+    "replace",
+    118,
+    119,
+    97,
+    98,
+    [
+     "|Concurrent pipelined workload|Redis|Redix 1.0.0|"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    120,
+    98,
+    99
+   ],
+   [
+    "replace",
+    120,
+    123,
+    99,
+    102,
+    [
+     "|GET|704,172|1,875,257|",
+     "|SET|543,166|1,164,010|",
+     "|80/20 mixed|632,422|1,676,650|"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    126,
+    102,
+    105
+   ],
+   [
+    "replace",
+    126,
+    127,
+    105,
+    106,
+    [
+     "Open the interactive benchmark visualization for neon line-chart views, or read the full benchmark details."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    130,
+    106,
+    109
+   ],
+   [
+    "replace",
+    130,
+    131,
+    109,
+    110,
+    [
+     "The guides read as one path, from a first run to how Redix is built. Start at the documentation index or jump in:"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    132,
+    110,
+    111
+   ],
+   [
+    "replace",
+    132,
+    133,
+    111,
+    112,
+    [
+     "|Start|Operate|Extend|Deep dives|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    112,
+    113
+   ],
+   [
+    "replace",
+    134,
+    139,
+    113,
+    118,
+    [
+     "|Getting started|Deployment guide|Scripting and Functions|Architecture overview|",
+     "|Configuration reference|Persistence and recovery|C modules|Bounded-uncertainty clock|",
+     "|Capabilities and feature matrix|Replication||Benchmarks|",
+     "|Command reference notes|Cluster and Sentinel|||",
+     "||ACL v2 and TLS|||"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    140,
+    118,
+    119
+   ],
+   [
+    "replace",
+    140,
+    141,
+    119,
+    120,
+    [
+     "Also read the Author's note and the Changelog."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    152,
+    120,
+    131
+   ],
+   [
+    "replace",
+    152,
+    153,
+    131,
+    132,
+    [
+     "Contributions are welcome. Good places to start are command coverage against Redis, client library compatibility tests, and the docs. If Redix is useful to you, star the repository so more engineers find it, and share it with the people who run Redis in production."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    132,
+    133
+   ],
+   [
+    "replace",
+    154,
+    155,
+    133,
+    134,
+    [
+     "See CONTRIBUTING.md, SECURITY.md, and LICENSE. Redix is MIT licensed. Copyright (c) 2026 DrHazem Ali."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    134,
+    135
+   ],
+   [
+    "replace",
+    156,
+    162,
+    135,
+    137,
+    [
+     " Built and maintained by Hazem Ali.",
+     " If Redix saves you a millisecond, star the repository or contribute one back."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "efb2ae3b2120+2": {
+  "fn": "adixoo/sequill-desktop",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "replace",
+    3,
+    4,
+    3,
+    4,
+    [
+     "the same databases. It is a Tauri app on a native SQLite engine written in Rust."
+    ]
+   ],
+   [
+    "equal",
+    4,
+    6,
+    4,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Contributions are welcome; see Contributing to get started."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    11,
+    7,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     " empty ones or a sample shop, rename, delete, export the file or a SQL dump."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    15,
+    13,
+    15,
+    [
+     " (15 conditions, AND/OR), resizable, reorderable, hideable and pinnable columns, layouts remembered",
+     " per table."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    15,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     " upload/preview/download, JSON formatting, add, duplicate and delete rows, foreign-key navigation."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     " selection, one result per statement, EXPLAIN QUERY PLAN, history and saved queries."
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    19,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     " columns, rename and drop tables, create and drop indexes. Every change previews its SQL."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    21,
+    22
+   ],
+   [
+    "replace",
+    22,
+    28,
+    22,
+    28,
+    [
+     " columns, drag between columns to create foreign keys, then save everything in one transaction or as a",
+     " new database. Each edit is checked on a copy of the database's structure (no rows), and nothing",
+     " touches the database until you review the SQL and confirm. Changes SQLite can't make in place",
+     " rebuild the table and keep its rows. Unsaved designs are kept until you save or discard them;",
+     " in the desktop app assistants can read and edit them over MCP (`get_schema`, `set_design`), and you",
+     " see their edits live."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    28,
+    29
+   ],
+   [
+    "replace",
+    29,
+    39,
+    29,
+    39,
+    [
+     " DuckDB or SQLite, and the import shows how to get that database's schema (`pg_dump --schema-only`,",
+     " `mysqldump --no-data --routines --triggers`, SSMS \"Generate Scripts\", `EXPORT DATABASE`); paste",
+     " it or pick the file. Its tables, keys and indexes become a new database with no rows, the saved",
+     " schema you design on, with every column type exactly as written (`text[]`, `NVARCHAR(MAX)`,",
+     " `ENUM('a','b')`, `STRUCT(…)`) and that database's own types offered in the type picker. Its",
+     " enums, functions, procedures, triggers, views, sequences and types are kept too: listed in the",
+     " outline, editable (enum values, or the SQL), and saved with the design. Sequill can't run their",
+     " SQL, so it keeps it as written. Nothing connects to your database. Export a design as `CREATE`",
+     " statements for PostgreSQL, MySQL, SQL Server, DuckDB or SQLite: to the database it came from,",
+     " enums, functions, triggers and views come back as written; for another, they are listed."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    39,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     " filtered views, selections or query results as CSV, JSON or SQL INSERTs."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    41,
+    42
+   ],
+   [
+    "replace",
+    42,
+    43,
+    42,
+    43,
+    [
+     " MCP server."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    43,
+    46
+   ],
+   [
+    "replace",
+    46,
+    48,
+    46,
+    48,
+    [
+     "Needs Bun, Rust (stable) and the",
+     "Tauri prerequisites."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    59,
+    48,
+    59
+   ],
+   [
+    "replace",
+    59,
+    71,
+    59,
+    71,
+    [
+     "|Script|What it does|",
+     "|-----------------------------|--------------------------------------------------------------------------------------|",
+     "|`bun run desktop:dev`|Desktop app with hot reload.|",
+     "|`bun run desktop:build`|Release build and installers in `target/release/bundle`.|",
+     "|`bun run desktop:build:debug`|Debug build of the app, for desktop end-to-end tests.|",
+     "|`bun run mcp -- [options]`|MCP server from source (see MCP server).|",
+     "|`bun run test:rust`|Rust tests for the engine, the MCP server and the app.|",
+     "|`bun run typecheck`|TypeScript checks.|",
+     "|`bun run lint`|ESLint.|",
+     "|`bun run format`|Prettier; `format:check` to verify.|",
+     "|`bun run test`|Vitest: all unit and integration tests (`test:unit`, `test:integration`).|",
+     "|`bun run test:e2e`|Playwright on the real desktop app (run `bun run desktop:build:debug` first; Windows).|"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    74,
+    71,
+    74
+   ],
+   [
+    "replace",
+    74,
+    76,
+    74,
+    76,
+    [
+     "Every JavaScript test lives in `tests/` and runs with Vitest or",
+     "Playwright; Rust tests stay next to the Rust code (`bun run test:rust`)."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    96,
+    76,
+    96
+   ],
+   [
+    "replace",
+    96,
+    97,
+    96,
+    97,
+    [
+     "Versions are managed with Changesets. `package.json`"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    101,
+    97,
+    101
+   ],
+   [
+    "replace",
+    101,
+    102,
+    101,
+    102,
+    [
+     " change, and commit the new `.changeset/*.md` file with it."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    102,
+    103
+   ],
+   [
+    "replace",
+    103,
+    104,
+    103,
+    104,
+    [
+     " request that bumps the version and writes `CHANGELOG.md`."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    104,
+    105
+   ],
+   [
+    "replace",
+    105,
+    107,
+    105,
+    107,
+    [
+     " Linux (x64), uploads the installers to a GitHub release `v<version>` with the changelog as notes,",
+     " and publishes it. If a build fails, nothing is published; re-run the workflow to retry."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    118,
+    107,
+    118
+   ],
+   [
+    "replace",
+    118,
+    131,
+    118,
+    119,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    153,
+    119,
+    141
+   ],
+   [
+    "replace",
+    153,
+    155,
+    141,
+    143,
+    [
+     " also lets them edit. Both are **off** until you turn them on, and the server checks them on every",
+     " call, so a change takes effect at once, even mid-conversation, without setting anything up again."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    143,
+    144
+   ],
+   [
+    "replace",
+    156,
+    159,
+    144,
+    147,
+    [
+     " and upload `sequill-plugin.zip` in the Claude app (Customize → Plugins); it holds Sequill's MCP",
+     " server. For Cursor, VS Code, Codex, Gemini CLI, Windsurf, Zed, JetBrains or another client, copy",
+     " the command or settings shown."
+    ]
+   ],
+   [
+    "equal",
+    159,
+    196,
+    147,
+    184
+   ],
+   [
+    "replace",
+    196,
+    202,
+    184,
+    190,
+    [
+     "|Tool|What it does|",
+     "|-------------|-----------------------------------------------------------------------------------------------------------------------------------|",
+     "|`app_info`|The app's version, whether it's open, the page it shows (editor or schema) and its database, and every database.|",
+     "|`query`|One read-only statement with `?` parameters (200 rows by default, 5000 at most); the schema too, via `sqlite_schema` and `PRAGMA`s.|",
+     "|`get_schema`|For the schema designer: the schema with its SQL and the unsaved design, with its version.|",
+     "|`show_in_app`|Switches the window to the editor or the schema page, or opens a table (with filters, search and sort) or a query tab.|"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    206,
+    190,
+    194
+   ],
+   [
+    "replace",
+    206,
+    211,
+    194,
+    199,
+    [
+     "|Tool|What it does|",
+     "|-------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`execute`|Any SQL script, as one transaction (all or nothing). SQLite reports what each statement would do (add, change or delete rows, create, alter or drop…), and every change is checked against the switches first. ATTACH, DETACH, BEGIN/COMMIT and `PRAGMA writable_schema` are never allowed. Reading statements work without **Allow changes**.|",
+     "|`create_database`, `rename_database`, `delete_database`|Databases in Sequill.|",
+     "|`set_design`|Replaces the schema designer's unsaved design (refused if it changed since `get_schema`). The user reviews it and saves it to the database.|"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    223,
+    199,
+    211
+   ],
+   [
+    "replace",
+    223,
+    226,
+    211,
+    212,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    226,
+    228,
+    212,
+    214
+   ],
+   [
+    "replace",
+    228,
+    229,
+    214,
+    215,
+    [
+     "Open an issue. For a bug, include your operating"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    234,
+    215,
+    220
+   ],
+   [
+    "replace",
+    234,
+    235,
+    220,
+    221,
+    [
+     "security policy."
+    ]
+   ],
+   [
+    "equal",
+    235,
+    238,
+    221,
+    224
+   ],
+   [
+    "replace",
+    238,
+    239,
+    224,
+    225,
+    [
+     "1. Fork the repository, clone your fork and set it up as in Getting started."
+    ]
+   ],
+   [
+    "equal",
+    239,
+    241,
+    225,
+    227
+   ],
+   [
+    "replace",
+    241,
+    244,
+    227,
+    230,
+    [
+     " project layout and the conventions already in the code you touch. In particular,",
+     " the frontend reaches SQLite only through `getSqlite()`, values are always bound parameters, names",
+     " are quoted, and destructive actions show their SQL first."
+    ]
+   ],
+   [
+    "equal",
+    244,
+    245,
+    230,
+    231
+   ],
+   [
+    "replace",
+    245,
+    248,
+    231,
+    234,
+    [
+     " - Rust: unit tests sit next to the code in `crates/` and `src-tauri/` (`bun run test:rust`).",
+     " - Frontend: `tests/unit/` and `tests/integration/` (`bun run test`), see Tests.",
+     " - User flows: Playwright specs in `tests/e2e/` (`bun run test:e2e`)."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    259,
+    234,
+    245
+   ],
+   [
+    "replace",
+    259,
+    264,
+    245,
+    250,
+    [
+     " change, and commit the new `.changeset/*.md` file with it (see Releasing).",
+     "7. Write commit messages in the Conventional Commits style the",
+     " history uses: `type(scope): subject`, for example `fix(editor): keep the sort after a refresh` or",
+     " `feat(mcp): add a tool for views`. Types are `feat`, `fix`, `refactor`, `perf`, `test`, `docs`,",
+     " `chore`, `build` and `ci`."
+    ]
+   ],
+   [
+    "equal",
+    264,
+    265,
+    250,
+    251
+   ],
+   [
+    "replace",
+    265,
+    266,
+    251,
+    252,
+    [
+     " it closes, and add a screenshot or short clip for UI changes. CI must pass before it is merged."
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    252,
+    253
+   ],
+   [
+    "replace",
+    267,
+    268,
+    253,
+    254,
+    [
+     "Not sure where to start? Look for open issues, or pick something from Limitations."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "0aa4a00fa803+2": {
+  "fn": "benjiyaya/dsh-docindex-lite",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**A local, vectorless RAG knowledge base for DeepSeek Harness, made for open-source models that read text.**"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    12,
+    3,
+    12
+   ],
+   [
+    "replace",
+    12,
+    16,
+    12,
+    13,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    20,
+    13,
+    17
+   ],
+   [
+    "delete",
+    20,
+    22,
+    17,
+    17
+   ],
+   [
+    "equal",
+    22,
+    39,
+    17,
+    34
+   ],
+   [
+    "delete",
+    39,
+    41,
+    34,
+    34
+   ],
+   [
+    "equal",
+    41,
+    51,
+    34,
+    44
+   ],
+   [
+    "replace",
+    51,
+    53,
+    44,
+    46,
+    [
+     " table of contents. Each leaf keeps its real text; each node gets a one-line LLM",
+     " summary."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    46,
+    47
+   ],
+   [
+    "replace",
+    54,
+    55,
+    47,
+    48,
+    [
+     " milliseconds, with a confidence score."
+    ]
+   ],
+   [
+    "equal",
+    55,
+    56,
+    48,
+    49
+   ],
+   [
+    "replace",
+    56,
+    58,
+    49,
+    51,
+    [
+     " the tree: it reads the section summaries at one level, asks the model which",
+     " branch is likely to hold the answer, descends, and repeats."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    51,
+    52
+   ],
+   [
+    "replace",
+    59,
+    60,
+    52,
+    53,
+    [
+     " with breadcrumbs."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    73,
+    53,
+    66
+   ],
+   [
+    "delete",
+    73,
+    75,
+    66,
+    66
+   ],
+   [
+    "equal",
+    75,
+    77,
+    66,
+    68
+   ],
+   [
+    "replace",
+    77,
+    78,
+    68,
+    69,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    69,
+    70
+   ],
+   [
+    "replace",
+    79,
+    82,
+    70,
+    73,
+    [
+     "|**Node.js**|≥ 22.13 (the first release with `node:sqlite` unflagged)|",
+     "|**DSH**|a profile with `@deepseek-ai/dsh-base` ≥ `0.1.0-rc.5`; DSH 0.2.x itself needs Node ≥ 24.9|",
+     "|**A model**|whatever DSH is already routed to. It only ever has to read and write text.|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    85,
+    73,
+    76
+   ],
+   [
+    "delete",
+    85,
+    87,
+    76,
+    76
+   ],
+   [
+    "equal",
+    87,
+    107,
+    76,
+    96
+   ],
+   [
+    "delete",
+    107,
+    109,
+    96,
+    96
+   ],
+   [
+    "equal",
+    109,
+    111,
+    96,
+    98
+   ],
+   [
+    "replace",
+    111,
+    112,
+    98,
+    99,
+    [
+     "|Tool|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    99,
+    100
+   ],
+   [
+    "replace",
+    113,
+    119,
+    100,
+    106,
+    [
+     "|`docindex_ingest_document`|Add a `.pdf` / `.md` / `.markdown` / `.txt` / `.docx` file.|",
+     "|**`docindex_search`**|The retrieval entry point. Ask a natural-language question, get citable passages back.|",
+     "|`docindex_list_documents`|What is in the knowledge base, with `doc_id`s.|",
+     "|`docindex_get_document`|One document's section tree with summaries, or one section's full text.|",
+     "|`docindex_delete_document`|Remove a document and everything derived from it.|",
+     "|`docindex_status`|Where the database is and what it holds.|"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    122,
+    106,
+    109
+   ],
+   [
+    "delete",
+    122,
+    124,
+    109,
+    109
+   ],
+   [
+    "equal",
+    124,
+    178,
+    109,
+    163
+   ],
+   [
+    "delete",
+    178,
+    180,
+    163,
+    163
+   ],
+   [
+    "equal",
+    180,
+    190,
+    163,
+    173
+   ],
+   [
+    "replace",
+    190,
+    195,
+    173,
+    178,
+    [
+     "|Similarity|What happens|",
+     "|---|---|",
+     "|≥ `duplicateRefuseThreshold` (0.85)|the ingest is **refused**, nothing is written, no model is called; pass `force: true` to index anyway|",
+     "|warn … refuse|indexed, and the result reports the match; the page badges the row|",
+     "|< `duplicateWarnThreshold` (0.70)|indexed silently|"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    202,
+    178,
+    185
+   ],
+   [
+    "replace",
+    202,
+    206,
+    185,
+    186,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    217,
+    186,
+    197
+   ],
+   [
+    "delete",
+    217,
+    219,
+    197,
+    197
+   ],
+   [
+    "equal",
+    219,
+    232,
+    197,
+    210
+   ],
+   [
+    "replace",
+    232,
+    237,
+    210,
+    211,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    239,
+    211,
+    213
+   ],
+   [
+    "replace",
+    239,
+    240,
+    213,
+    214,
+    [
+     "|Table|Holds|"
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    214,
+    215
+   ],
+   [
+    "replace",
+    241,
+    244,
+    215,
+    218,
+    [
+     "|`docindex_docs`|Document metadata (name, type, status, cost)|",
+     "|`docindex_trees`|Tree structure + cached source text, as JSON|",
+     "|`docindex_bm25`|BM25 warm cache, so restarts don't re-tokenize the corpus|"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    251,
+    218,
+    225
+   ],
+   [
+    "delete",
+    251,
+    253,
+    225,
+    225
+   ],
+   [
+    "equal",
+    253,
+    270,
+    225,
+    242
+   ],
+   [
+    "replace",
+    270,
+    272,
+    242,
+    243,
+    [
+     " All options "
+    ]
+   ],
+   [
+    "equal",
+    272,
+    275,
+    243,
+    246
+   ],
+   [
+    "replace",
+    275,
+    276,
+    246,
+    247,
+    [
+     "|Option|Default|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    247,
+    248
+   ],
+   [
+    "replace",
+    277,
+    280,
+    248,
+    251,
+    [
+     "|`dbPath`|`<DSH_HOME>/docindex-lite/docindex_lite.sqlite`|KB file. Relative paths resolve against DSH home. `:memory:` for a throwaway KB.|",
+     "|`namespace`|`default`|Isolates independent knowledge bases inside one file.|",
+     "|`journalMode`|`wal`|Use `delete`/`truncate`/`persist` on network filesystems where WAL's shared memory does not work.|"
+    ]
+   ],
+   [
+    "equal",
+    280,
+    283,
+    251,
+    254
+   ],
+   [
+    "replace",
+    283,
+    284,
+    254,
+    255,
+    [
+     "|Option|Default|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    284,
+    285,
+    255,
+    256
+   ],
+   [
+    "replace",
+    285,
+    288,
+    256,
+    259,
+    [
+     "|`summaryTokenThreshold`|`500`|Sections shorter than this keep their raw text instead of paying for an LLM summary.|",
+     "|`maxTokenNumEachNode`|`20000`|Split a section above this size.|",
+     "|`maxDocumentBytes`|`67108864`|Largest file the pipeline will read (64 MB). Also bounds what a `.docx` may declare inside its zip, and the base64 payload a page upload may send.|"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    291,
+    259,
+    262
+   ],
+   [
+    "replace",
+    291,
+    292,
+    262,
+    263,
+    [
+     "|Option|Default|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    292,
+    293,
+    263,
+    264
+   ],
+   [
+    "replace",
+    293,
+    297,
+    264,
+    268,
+    [
+     "|`bm25FastTrackConfidence`|`0.8`|At or above this, trust BM25 and skip the reasoning walk. Lower it to reason more often (better recall, more LLM calls).|",
+     "|`defaultTopK`|`5`|Passages returned.|",
+     "|`maxRetrieveSteps`|`6`|Ceiling on reasoning-walk steps.|",
+     "|`contextTokenBudget`|`8000`|Soft budget for the assembled bundle.|"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    300,
+    268,
+    271
+   ],
+   [
+    "replace",
+    300,
+    301,
+    271,
+    272,
+    [
+     "|Option|Default|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    301,
+    302,
+    272,
+    273
+   ],
+   [
+    "replace",
+    302,
+    305,
+    273,
+    276,
+    [
+     "|`provider` / `model`|*the calling agent's route*|Pin ingestion to a specific (e.g. cheaper) model instead of following the session.|",
+     "|`inputPricePer1K` / `outputPricePer1K`|`0`|Set both to get USD rollups on ingest results. Token counts are always reported.|",
+     "|`minOutputTokens`|`2048`|Floor on DocIndex's own output budgets, for reasoning models that spend tokens before answering. Set `0` only on a non-reasoning model.|"
+    ]
+   ],
+   [
+    "equal",
+    305,
+    308,
+    276,
+    279
+   ],
+   [
+    "replace",
+    308,
+    309,
+    279,
+    280,
+    [
+     "|Option|Default|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    309,
+    310,
+    280,
+    281
+   ],
+   [
+    "replace",
+    310,
+    318,
+    281,
+    285,
+    [
+     "|`enableUi`|`true`|Register the page's `/api/docindex-lite` route.|",
+     "|`maxUploadBytes`|`33554432`|Largest file the page may upload; index bigger ones by path.|",
+     "|`uploadDir`|beside the database|Where browser uploads are staged.|",
+     "|`graphMaxNodes`|`900`|Upper bound on section nodes per graph response.|"
+    ]
+   ],
+   [
+    "equal",
+    318,
+    324,
+    285,
+    291
+   ],
+   [
+    "replace",
+    324,
+    325,
+    291,
+    292,
+    [
+     " `summaryTokenThreshold` keep their raw text and never reach the model."
+    ]
+   ],
+   [
+    "equal",
+    325,
+    327,
+    292,
+    294
+   ],
+   [
+    "replace",
+    327,
+    328,
+    294,
+    295,
+    [
+     " branch-scoring calls."
+    ]
+   ],
+   [
+    "equal",
+    328,
+    331,
+    295,
+    298
+   ],
+   [
+    "delete",
+    331,
+    335,
+    298,
+    298
+   ],
+   [
+    "equal",
+    335,
+    342,
+    298,
+    305
+   ],
+   [
+    "replace",
+    342,
+    362,
+    305,
+    306,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    362,
+    370,
+    306,
+    314
+   ],
+   [
+    "delete",
+    370,
+    372,
+    314,
+    314
+   ],
+   [
+    "equal",
+    372,
+    397,
+    314,
+    339
+   ],
+   [
+    "replace",
+    397,
+    414,
+    339,
+    340,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    414,
+    415,
+    340,
+    341
+   ],
+   [
+    "delete",
+    415,
+    417,
+    341,
+    341
+   ],
+   [
+    "equal",
+    417,
+    452,
+    341,
+    376
+   ],
+   [
+    "delete",
+    452,
+    454,
+    376,
+    376
+   ],
+   [
+    "equal",
+    454,
+    466,
+    376,
+    388
+   ],
+   [
+    "replace",
+    466,
+    468,
+    388,
+    389,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "48084ce4fbd3+2": {
+  "fn": "pinguincharming/pichy-db",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Pichy DB showing orders by city with data bars, saved queries and the orders schema"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "Use **Runs** to compare two results or restore earlier SQL without running it. Save a run to keep its preview across restarts. See the guide for preview limits, query names and shortcuts."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "Connect to PostgreSQL, MySQL/MariaDB, SQLite, SQL Server, MongoDB, Redis and Cloudflare D1. You can also browse S3-compatible storage."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    14,
+    11,
+    14
+   ],
+   [
+    "replace",
+    14,
+    18,
+    14,
+    18,
+    [
+     "|||",
+     "|-------------------------|-----------------------------------------------------------------------------------------------------------------------------------------|",
+     "|**macOS** (Apple Silicon)|**pichy-db-macos-arm64.dmg**|",
+     "|**Windows** (x64)|**pichy-db-windows-x64-setup.exe**|"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    37,
+    18,
+    37
+   ],
+   [
+    "replace",
+    37,
+    38,
+    37,
+    38,
+    [
+     "Using an existing installation? See Upgrade notes."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    38,
+    39
+   ],
+   [
+    "replace",
+    39,
+    40,
+    39,
+    40,
+    [
+     "For Windows and other clients, see the guide."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    57,
+    40,
+    57
+   ],
+   [
+    "replace",
+    57,
+    58,
+    57,
+    58,
+    [
+     "see the guide."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    58,
+    59
+   ],
+   [
+    "replace",
+    59,
+    60,
+    59,
+    60,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

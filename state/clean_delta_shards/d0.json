@@ -44573,5 +44573,4748 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "67800217da97+2": {
+  "fn": "njordium/npm-native",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "**A native Bash installer for Nginx Proxy Manager on Debian, Ubuntu and Alpine -- no Docker required.**"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "native-npm-installer"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    3,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Most Nginx Proxy Manager installation guides assume Docker. The official project ships as a Docker image, and the popular Proxmox Community Scripts LXC installer still pulls a Docker image inside the container. If you want NPM running natively on bare Debian or Ubuntu -- managed by systemd, backed by SQLite, with no container layer -- there was no clean, maintained path to get there."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    44,
+    7,
+    44
+   ],
+   [
+    "replace",
+    44,
+    51,
+    44,
+    51,
+    [
+     "|Requirement|Minimum|",
+     "|-----------|---------------------------|",
+     "|OS|Debian 12+, Ubuntu 22.04+ or Alpine 3.24+|",
+     "|RAM|2 GB for the frontend build; the installer offers to auto-create a swap file on hosts with less (see table below)|",
+     "|Disk free|~3 GB on `/` and `/opt` during build; ~500 MB after|",
+     "|`python3`|required from the very first step (parses the GitHub releases API, patches vite/tsconfig, formats verify output). Ships with every modern Debian and Ubuntu (on Alpine the installer adds it, plus bash and GNU coreutils/grep/findutils); installer aborts early with an actionable message if missing|",
+     "|Root access|required (systemd unit management, binding ports 80/443, certbot)|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    56,
+    51,
+    56
+   ],
+   [
+    "replace",
+    56,
+    62,
+    56,
+    62,
+    [
+     "|RAM available|What the installer does|Expected build time|",
+     "|---|---|---|",
+     "|>= 2 GB|No prompts, no swap changes|~10 seconds|",
+     "|1 GB|Offers to create a 1.5 GB swap file at `/swapfile`|5-10 minutes|",
+     "|512 MB|Offers to create a 2 GB swap file|15-30 minutes (disk-bound)|",
+     "|< 512 MB|Same offer, but not recommended -- build works but is very slow|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    67,
+    62,
+    67
+   ],
+   [
+    "replace",
+    67,
+    68,
+    67,
+    68,
+    [
+     "On Debian and Ubuntu, nginx is installed from the official nginx.org stable repository (signing key fingerprints are checked). An existing OS nginx is switched only after a prompt; non-interactive runs keep it. If nginx.org has no repository for the release, the OS package is used. On Ubuntu, `auto` also keeps the OS package when nginx.org does not have the current stable version for the release (e.g. 25.10); forcing `nginx.org` there warns."
+    ]
+   ],
+   [
+    "equal",
+    68,
+    69,
+    68,
+    69
+   ],
+   [
+    "replace",
+    69,
+    74,
+    69,
+    74,
+    [
+     "|`NPM_NGINX_SOURCE`|Behaviour|",
+     "|---|---|",
+     "|`auto` (default)|nginx.org on fresh installs, prompt before switching an existing OS nginx. Ubuntu: only when nginx.org has the current stable|",
+     "|`nginx.org`|always use / switch to nginx.org (also on Ubuntu)|",
+     "|`distro`|always use the OS package|"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    97,
+    74,
+    97
+   ],
+   [
+    "replace",
+    97,
+    111,
+    97,
+    98,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    117,
+    98,
+    104
+   ],
+   [
+    "replace",
+    117,
+    129,
+    104,
+    116,
+    [
+     "|Variable|Default|Purpose|",
+     "|---|---|---|",
+     "|`NPM_VERSION`|latest|Pin the NPM release (alternative to `--version`)|",
+     "|`NPM_SELF_UPDATE`|`true`|`false` skips the check for a newer installer on start|",
+     "|`NPM_HOME`|`/opt/nginx-proxy-manager`|Install root|",
+     "|`NPM_DATA`|`/data`|Runtime data (database, proxy configs, logs)|",
+     "|`NPM_USE_UTF8`|`auto`|`true` / `false` / `auto` -- override glyph rendering detection|",
+     "|`NPM_KEEP_BACKUPS`|`2`|How many `${NPM_HOME}.bak-<ts>` copies to keep after a successful install|",
+     "|`npm_config_fetch_timeout`|`300000`|pnpm registry request timeout in ms (5 min default)|",
+     "|`npm_config_fetch_retries`|`5`|pnpm fetch retry count|",
+     "|`npm_config_network_concurrency`|`4`|pnpm parallel-fetch limit (lower on thin pipes)|",
+     "|`npm_config_registry`|`registry.npmjs.org`|Use a registry mirror -- e.g. `https://registry.npmmirror.com`|"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    151,
+    116,
+    138
+   ],
+   [
+    "delete",
+    151,
+    153,
+    138,
+    138
+   ],
+   [
+    "equal",
+    153,
+    155,
+    138,
+    140
+   ],
+   [
+    "replace",
+    155,
+    171,
+    140,
+    156,
+    [
+     "|Component|Location|",
+     "|--------------------|-------------------------------------------------|",
+     "|NPM backend|`/opt/nginx-proxy-manager/backend/`|",
+     "|NPM frontend (built)|`/opt/nginx-proxy-manager/frontend/`|",
+     "|pnpm workspace config|`/opt/nginx-proxy-manager/backend/pnpm-workspace.yaml`|",
+     "|Data & config|`/data/`|",
+     "|SQLite database|`/data/database.sqlite`|",
+     "|nginx config|`/etc/nginx/nginx.conf`|",
+     "|systemd service|`/etc/systemd/system/nginx-proxy-manager.service` (Alpine: `/etc/init.d/nginx-proxy-manager`, log `/var/log/nginx-proxy-manager.log`)|",
+     "|Certbot virtualenv|`/opt/certbot/`|",
+     "|Let's Encrypt config|`/etc/letsencrypt.ini`|",
+     "|Certbot work dir|`/tmp/letsencrypt-lib/`|",
+     "|ACME webroot|`/data/letsencrypt-acme-challenge/`|",
+     "|Cert reload hook|`/etc/letsencrypt/renewal-hooks/deploy/npm-reload-nginx` (reloads nginx after each renewal; NPM itself does not)|",
+     "|Inactive cert cleanup|`/usr/local/sbin/npm-certbot-prune` moves certbot lineages of certs deleted in NPM to `/var/backups/letsencrypt-inactive-<ts>/`; runs on install/update and before each `certbot.timer` run (`--dry-run` lists them)|",
+     "|Logs|`/data/logs/`|"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    176,
+    156,
+    161
+   ],
+   [
+    "replace",
+    176,
+    185,
+    161,
+    170,
+    [
+     "|Snapshot|Location|",
+     "|---|---|",
+     "|Database|`/data/database.sqlite.bak.<timestamp>`|",
+     "|Let's Encrypt state|`/etc/letsencrypt.bak-<timestamp>/`|",
+     "|`/etc/nginx` tarball|`/var/backups/etc-nginx.bak-<timestamp>.tar.gz`|",
+     "|systemd unit|`/etc/systemd/system/nginx-proxy-manager.service.bak-<timestamp>`|",
+     "|Previous install dir|`/opt/nginx-proxy-manager.bak-<timestamp>` (pruned to `NPM_KEEP_BACKUPS`)|",
+     "|Failed-build log|`/var/log/npm-build-failed.log` (only on failure)|",
+     "|Diagnostic bundle|`/var/backups/npm-diag-<timestamp>.tar.gz` (only via `--verify`)|"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    187,
+    170,
+    172
+   ],
+   [
+    "delete",
+    187,
+    189,
+    172,
+    172
+   ],
+   [
+    "equal",
+    189,
+    202,
+    172,
+    185
+   ],
+   [
+    "replace",
+    202,
+    234,
+    185,
+    186,
+    [
+     "…（32 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    247,
+    186,
+    199
+   ],
+   [
+    "delete",
+    247,
+    249,
+    199,
+    199
+   ],
+   [
+    "equal",
+    249,
+    266,
+    199,
+    216
+   ],
+   [
+    "replace",
+    266,
+    267,
+    216,
+    217,
+    [
+     "|Patch|Reason|"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    268,
+    217,
+    218
+   ],
+   [
+    "replace",
+    268,
+    279,
+    218,
+    227,
+    [
+     "|`react-intl` pinned to `~10.1.0`|upstream v8.x deprecated; v9.x removed|",
+     "|Locale JSON stubs generated|Crowdin-managed `lang/*.json` files are absent from git; missing files cause TS2307 errors|",
+     "|`vite.config.ts` chunk splitting|Default build produces a single 2 MB chunk; split into parallel-loadable vendor chunks|",
+     "|`tsconfig.json` test-file exclusion|`tsc && vite build` compiles `*.test.tsx` which references Node.js globals not typed in the browser tsconfig|",
+     "|`pnpm store prune` before install|Prior failed installs leave corrupt entries in the global pnpm store; pruning prevents vite hangs on re-runs|",
+     "|`pnpm-workspace.yaml` written (both `allowBuilds` for v11 and `onlyBuiltDependencies` for v10)|pnpm v11 removed the `pnpm` field in `package.json`; without the workspace YAML, postinstall scripts for `@parcel/watcher` / `esbuild` / `bcrypt` are blocked|",
+     "|`_listen.conf` http2 directive removed on nginx < 1.25.1|NPM emits `http2 on;` unconditionally; Debian 12's nginx 1.22.1 rejects it, silently rolling back every proxy host config|",
+     "|Stale `http2 on/off` lines stripped from `/data/nginx/**/*.conf` on nginx < 1.25.1|Migrations from Docker (newer nginx) leave existing proxy configs unusable on the host's older nginx|",
+     "|Override pins for `glob` / `rimraf` / `tar` / `uuid` in `pnpm-workspace.yaml`|Replaces deprecated transitive deps so `prebuild-install`, `inflight` etc. no longer appear in the install output|"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    312,
+    227,
+    260
+   ],
+   [
+    "delete",
+    312,
+    314,
+    260,
+    260
+   ],
+   [
+    "equal",
+    314,
+    330,
+    260,
+    276
+   ],
+   [
+    "delete",
+    330,
+    332,
+    276,
+    276
+   ],
+   [
+    "equal",
+    332,
+    338,
+    276,
+    282
+   ],
+   [
+    "replace",
+    338,
+    348,
+    282,
+    283,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    348,
+    358,
+    283,
+    293
+   ],
+   [
+    "delete",
+    358,
+    360,
+    293,
+    293
+   ],
+   [
+    "equal",
+    360,
+    400,
+    293,
+    333
+   ],
+   [
+    "delete",
+    400,
+    402,
+    333,
+    333
+   ],
+   [
+    "equal",
+    402,
+    403,
+    333,
+    334
+   ],
+   [
+    "replace",
+    403,
+    410,
+    334,
+    335,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    410,
+    411,
+    335,
+    336
+   ],
+   [
+    "replace",
+    411,
+    417,
+    336,
+    337,
+    [
+     "MIT -- free to use, modify, and distribute. Attribution appreciated but not required."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "2b5d6abd8782+2": {
+  "fn": "manab-pr/dolphin",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**Documentation: manab-pr.github.io/dolphin**"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    3,
+    6
+   ],
+   [
+    "replace",
+    6,
+    10,
+    6,
+    9,
+    [
+     " A proposal from an agent to change a document, with its reason, its diff and the Approve and Reject buttons",
+     "",
+     " An agent proposes a change; a person reads the diff and approves or rejects it. "
+    ]
+   ],
+   [
+    "equal",
+    10,
+    16,
+    9,
+    15
+   ],
+   [
+    "replace",
+    16,
+    26,
+    15,
+    20,
+    [
+     " A project ",
+     " Notes that agents shared, each with links to make it a document or dismiss it ",
+     "",
+     " Approved documents; agents get the pinned ones at the start of a task ",
+     " Notes from agents, unverified until someone makes one a document "
+    ]
+   ],
+   [
+    "equal",
+    26,
+    41,
+    20,
+    35
+   ],
+   [
+    "replace",
+    41,
+    42,
+    35,
+    36,
+    [
+     "Your agents now share approved knowledge and notes on this machine. They propose changes; you approve them with `dolphin proposals` and `dolphin approve`. See Local mode."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    52,
+    36,
+    46
+   ],
+   [
+    "replace",
+    52,
+    53,
+    46,
+    47,
+    [
+     "On Kubernetes, including Amazon EKS, use the Helm chart in `deploy/helm/dolphin`; see Deploy on Kubernetes. Or deploy it on Render with the Blueprint in `render.yaml`; see Deploy on Render."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    47,
+    48
+   ],
+   [
+    "replace",
+    54,
+    55,
+    48,
+    49,
+    [
+     "`hub init` asks for your org and the first admin, writes a deployment directory with generated secrets, pulls the published images, starts PostgreSQL, the hub and HTTPS, and prints the admin's token. See Self-host with hub init."
+    ]
+   ],
+   [
+    "equal",
+    55,
+    74,
+    49,
+    68
+   ],
+   [
+    "replace",
+    74,
+    79,
+    68,
+    73,
+    [
+     "- Daily workflow, reviewing proposals and managing people",
+     "- Connect your agents",
+     "- Run a hub: self-hosting, Kubernetes, Render, single sign-on, notifications, backups",
+     "- Reference: CLI, configuration, MCP tools, REST API",
+     "- Architecture and contributing"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    82,
+    73,
+    76
+   ],
+   [
+    "replace",
+    82,
+    83,
+    76,
+    77,
+    [
+     "To report a bug, ask for a feature or send a pull request, see CONTRIBUTING.md. Report security problems privately, as SECURITY.md says."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    101,
+    77,
+    95
+   ],
+   [
+    "replace",
+    101,
+    102,
+    95,
+    96,
+    [
+     "The documentation site is in `site/` (Starlight): `cd site && npm ci && npm run dev`. It is published to GitHub Pages on every push to `main`. The CLI reference is generated: after changing a command, run `go test ./cmd/dolphin -run TestCLIReference -update-docs`."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    106,
+    96,
+    100
+   ],
+   [
+    "replace",
+    106,
+    108,
+    100,
+    101,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "7787e58a24b8+2": {
+  "fn": "emilt917-code/TCY-XM-TGL",
+  "clean_ver": "2",
+  "raw_lines": 35,
+  "ops": [
+   [
+    "equal",
+    0,
+    35,
+    0,
+    35
+   ],
+   [
+    "replace",
+    35,
+    36,
+    35,
+    36,
+    [
+     "status"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    45,
+    36,
+    45
+   ],
+   [
+    "replace",
+    45,
+    46,
+    45,
+    46,
+    [
+     "新旧版原地升级、换电脑迁移与回退步骤见 **使用与迁移指南**。"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    68,
+    46,
+    68
+   ],
+   [
+    "replace",
+    68,
+    69,
+    68,
+    69,
+    [
+     "|字段|识别方式|缺失时的表现|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    69,
+    70
+   ],
+   [
+    "replace",
+    70,
+    75,
+    70,
+    75,
+    [
+     "|番号|目录名任意位置的 RJ / RG / RA / d_ / SteamApp 码|无法 DLsite 抓取与跳转（不影响扫描与启动）|",
+     "|下载日期|括号内 `2026-11-29` / `261129` 等日期段|显示 `—`（不报错）|",
+     "|社团名|DLsite 抓取优先；否则括号段启发式（假名/拉丁段优先，跳过日期/番号/体裁/体积段）|不显示作者行|",
+     "|体积|`917M` / `1.25GB` 段|按 EXE 旁实际文件计算目录体积|",
+     "|类型标签|RPG / SLG / 3D / 官中 / 汉化 等关键词段|无标签（DLsite 抓取可补）|"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    82,
+    75,
+    82
+   ],
+   [
+    "replace",
+    82,
+    83,
+    82,
+    83,
+    [
+     "|文件/目录|说明|"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    83,
+    84
+   ],
+   [
+    "replace",
+    84,
+    89,
+    84,
+    89,
+    [
+     "|`tgl.db`|SQLite 主数据库（游戏、视频、评分、备注、列表、分区、播放与刮削记录）|",
+     "|`tgl_settings.json`|游戏/视频扫描与播放设置、快捷键、MTool、代理及可选凭据|",
+     "|`tgl-ops.log`|全局操作日志（JSONL→文本行，超 5MB 自动轮转 .old）|",
+     "|`fetch_cache_*.json`|各平台独立抓取缓存（重抓不重复请求）|",
+     "|`covers/`、`video_thumbs/`、`video_posters/`、`wallpaper/` 等|游戏封面、视频缩略图/海报与桌面背景首帧等可重建缓存；不进入发布包|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    92,
+    89,
+    92
+   ],
+   [
+    "replace",
+    92,
+    93,
+    92,
+    93,
+    [
+     "|位置|说明|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    94,
+    93,
+    94
+   ],
+   [
+    "replace",
+    94,
+    96,
+    94,
+    96,
+    [
+     "|`[DLFetch]/`|DLsite 抓取资料：`cover_番号.jpg` 官方封面、`番号_dlsite.json` 元数据|",
+     "|`TGL评分导出.csv`|评分导出/导入文件（工具目录，Excel 友好）|"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    133,
+    96,
+    133
+   ],
+   [
+    "replace",
+    133,
+    137,
+    133,
+    134,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    145,
+    134,
+    142
+   ],
+   [
+    "replace",
+    145,
+    146,
+    142,
+    143,
+    [
+     "遵循 stable-v主.次.功能.修订 四段制；发布历史见 **版本页** 或 CHANGELOG.md。"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "a3ba1ad28666+2": {
+  "fn": "Ericfeng84/DITAEditor",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    7,
+    2,
+    7,
+    [
+     "License: MIT",
+     "Release",
+     "Node",
+     "Download macOS",
+     "Download Windows"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "**简体中文** · English"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    12,
+    9,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "> **v1.17.0**（Phase 0–25）· 更新日志 · MIT 许可 · 架构基线与路线图 · 工程约定"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    19,
+    14,
+    19,
+    [
+     "|在线体验|地址|说明|",
+     "|:---|:---|:---|",
+     "|官网与双语文档站|https://ericfeng84.github.io/DITAEditor/|Astro 静态站，含 DITA 沙箱与全文搜索（英文入口 `/en/`）|",
+     "|完整版工作台|https://www.cemplatformcvs.cloud/dita|GCP Cloud Run（子路径反代）：DITA-OT 4.2.1 严格校验、HTML5 主题与 Noto CJK PDF、Git 锁与 AI（部署指南）|",
+     "|纯浏览器离线版|https://ericfeng84.github.io/DITAEditor/workbench/|内存中运行 `demo-dita-project`，无服务端 Git / 发布 / AI|"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    21,
+    19,
+    21
+   ],
+   [
+    "replace",
+    21,
+    35,
+    21,
+    22,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    37,
+    22,
+    24
+   ],
+   [
+    "replace",
+    37,
+    38,
+    24,
+    25,
+    [
+     "> 截图均来自真实运行的中文界面（1600×1000）。英文界面截图见 README.en.md。"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    41,
+    25,
+    28
+   ],
+   [
+    "replace",
+    41,
+    42,
+    28,
+    29,
+    [
+     "手册工作台：手册卡片与我的编辑任务"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    45,
+    29,
+    32
+   ],
+   [
+    "replace",
+    45,
+    46,
+    32,
+    33,
+    [
+     "三栏工作台：Map 树、可视化编辑区与属性检查器"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    49,
+    33,
+    36
+   ],
+   [
+    "replace",
+    49,
+    50,
+    36,
+    37,
+    [
+     "全库搜索：模式、范围、匹配选项与按文件分组的结果"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    53,
+    37,
+    40
+   ],
+   [
+    "replace",
+    53,
+    54,
+    40,
+    41,
+    [
+     "审阅面板：SME 批注、建议替换与修订追踪"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    57,
+    41,
+    44
+   ],
+   [
+    "replace",
+    57,
+    58,
+    44,
+    45,
+    [
+     "单一信息源语义引擎与 Keys 键空间"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    61,
+    45,
+    48
+   ],
+   [
+    "replace",
+    61,
+    62,
+    48,
+    49,
+    [
+     "发布对话框、构建日志与 HTML5 / PDF 产物"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    65,
+    49,
+    52
+   ],
+   [
+    "replace",
+    65,
+    66,
+    52,
+    53,
+    [
+     "翻译中心：语言血缘、流水线状态与按文件同步"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    69,
+    53,
+    56
+   ],
+   [
+    "replace",
+    69,
+    70,
+    56,
+    57,
+    [
+     "翻译中心快览面板：变更点、双语快览矩阵与质量与详情"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    73,
+    57,
+    60
+   ],
+   [
+    "replace",
+    73,
+    74,
+    60,
+    61,
+    [
+     "双语审校：左右对照、质量门禁与标签守恒"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    61,
+    62
+   ],
+   [
+    "replace",
+    75,
+    77,
+    62,
+    63,
+    [
+     " 展开更多截图（任务面板、双语界面、双栏对比、Git/Diff、严格校验、PDF 输出、AI 助手与 AI Diff） "
+    ]
+   ],
+   [
+    "equal",
+    77,
+    80,
+    63,
+    66
+   ],
+   [
+    "replace",
+    80,
+    81,
+    66,
+    67,
+    [
+     "任务面板：状态、截止日期、逾期标记与完成操作"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    84,
+    67,
+    70
+   ],
+   [
+    "replace",
+    84,
+    85,
+    70,
+    71,
+    [
+     "DITAEditor 英文界面：手册、任务与编辑工作台"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    88,
+    71,
+    74
+   ],
+   [
+    "replace",
+    88,
+    89,
+    74,
+    75,
+    [
+     "可视化与 XML 源码双栏对比模式"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    92,
+    75,
+    78
+   ],
+   [
+    "replace",
+    92,
+    93,
+    78,
+    79,
+    [
+     "本地 Git 版本、Check-out 独占锁与提交历史"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    96,
+    79,
+    82
+   ],
+   [
+    "replace",
+    96,
+    97,
+    82,
+    83,
+    [
+     "DITA-OT 严格校验结果与诊断摘要"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    100,
+    83,
+    86
+   ],
+   [
+    "replace",
+    100,
+    101,
+    86,
+    87,
+    [
+     "Noto CJK 中文 PDF 输出（目录与正文）"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    104,
+    87,
+    90
+   ],
+   [
+    "replace",
+    104,
+    105,
+    90,
+    91,
+    [
+     "AI 助手面板：整篇 Topic 靶向、上下文徽标与提案卡片"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    91,
+    92
+   ],
+   [
+    "replace",
+    106,
+    111,
+    92,
+    93,
+    [
+     "AI 修改差异确认（MergeView、校验徽标与应用）"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    118,
+    93,
+    100
+   ],
+   [
+    "replace",
+    118,
+    120,
+    100,
+    101,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    120,
+    122,
+    101,
+    103
+   ],
+   [
+    "replace",
+    122,
+    123,
+    103,
+    104,
+    [
+     "- **元数据零丢失**：XML 声明（`<?xml ...?>`）、`<!DOCTYPE ...>`（含完整 PUBLIC/SYSTEM 与内部子集）、注释（` `）、处理指令（`<?...?>`）、CDATA 与命名空间（`xml:*`、`xmlns:*`、`ditaarch:*`）完整保留；属性一律按 `rawAttrs` 原始顺序回写，不落为无序对象。"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    124,
+    104,
+    105
+   ],
+   [
+    "delete",
+    124,
+    126,
+    105,
+    105
+   ],
+   [
+    "equal",
+    126,
+    131,
+    105,
+    110
+   ],
+   [
+    "replace",
+    131,
+    133,
+    110,
+    111,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    111,
+    112
+   ],
+   [
+    "replace",
+    134,
+    135,
+    112,
+    113,
+    [
+     "- **精细建模与兜底透传**：Schema 建模 `concept` / `task` / `reference` / `topic` 核心结构（`title`、`shortdesc`、`prolog`、`section`、`steps/step/cmd`、`note`、`codeblock`、`dl`、`fig/image` 等）；行内元素（` `、` `、`<u>`、`<codeph>`、`<keyword>`、`<ph>`、`<xref>` 等）为 inline node，空元素、嵌套顺序与属性完整保真；同时支持 `<simpletable>` 与 OASIS CALS ` `（保留 `<colspec>`，支持 `namest`/`nameend`/`morerows` 跨行列转换与多 `tgroup` 保护）；未知/特化标签经 `unknown_block` / `unknown_pre_block` / `unknown_inline` / `unknown_inline_block` 透传并保留 `xml:space=\"preserve\"` 空白语义。"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    137,
+    113,
+    115
+   ],
+   [
+    "delete",
+    137,
+    139,
+    115,
+    115
+   ],
+   [
+    "equal",
+    139,
+    144,
+    115,
+    120
+   ],
+   [
+    "replace",
+    144,
+    146,
+    120,
+    121,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    146,
+    148,
+    121,
+    123
+   ],
+   [
+    "replace",
+    148,
+    149,
+    123,
+    124,
+    [
+     "- **受 DITA 1.3 约束的拖拽**：基于 `@dita/core` 的 `DITA_SEQUENCE_MODEL` 与 `isChildAllowed()` 计算合法落点，支持同容器排序与合法跨容器搬移（段落 / 提示拖入另一 `<section>`、` ` 拖入另一列表），非法落点实时提示原因；每次落点都是单个 ProseMirror 事务，一步 `Cmd/Ctrl+Z` 撤销且 100% 无损往返。"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    124,
+    125
+   ],
+   [
+    "delete",
+    150,
+    152,
+    125,
+    125
+   ],
+   [
+    "equal",
+    152,
+    157,
+    125,
+    130
+   ],
+   [
+    "replace",
+    157,
+    159,
+    130,
+    131,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    159,
+    165,
+    131,
+    137
+   ],
+   [
+    "delete",
+    165,
+    167,
+    137,
+    137
+   ],
+   [
+    "equal",
+    167,
+    171,
+    137,
+    141
+   ],
+   [
+    "replace",
+    171,
+    173,
+    141,
+    142,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    173,
+    179,
+    142,
+    148
+   ],
+   [
+    "delete",
+    179,
+    181,
+    148,
+    148
+   ],
+   [
+    "equal",
+    181,
+    185,
+    148,
+    152
+   ],
+   [
+    "replace",
+    185,
+    187,
+    152,
+    153,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    187,
+    192,
+    153,
+    158
+   ],
+   [
+    "delete",
+    192,
+    194,
+    158,
+    158
+   ],
+   [
+    "equal",
+    194,
+    198,
+    158,
+    162
+   ],
+   [
+    "replace",
+    198,
+    200,
+    162,
+    163,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    200,
+    209,
+    163,
+    172
+   ],
+   [
+    "delete",
+    209,
+    211,
+    172,
+    172
+   ],
+   [
+    "equal",
+    211,
+    215,
+    172,
+    176
+   ],
+   [
+    "replace",
+    215,
+    217,
+    176,
+    177,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    217,
+    224,
+    177,
+    184
+   ],
+   [
+    "delete",
+    224,
+    226,
+    184,
+    184
+   ],
+   [
+    "equal",
+    226,
+    230,
+    184,
+    188
+   ],
+   [
+    "replace",
+    230,
+    232,
+    188,
+    189,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    232,
+    238,
+    189,
+    195
+   ],
+   [
+    "delete",
+    238,
+    240,
+    195,
+    195
+   ],
+   [
+    "equal",
+    240,
+    244,
+    195,
+    199
+   ],
+   [
+    "replace",
+    244,
+    246,
+    199,
+    200,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    246,
+    252,
+    200,
+    206
+   ],
+   [
+    "delete",
+    252,
+    254,
+    206,
+    206
+   ],
+   [
+    "equal",
+    254,
+    258,
+    206,
+    210
+   ],
+   [
+    "replace",
+    258,
+    260,
+    210,
+    211,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    260,
+    266,
+    211,
+    217
+   ],
+   [
+    "delete",
+    266,
+    268,
+    217,
+    217
+   ],
+   [
+    "equal",
+    268,
+    272,
+    217,
+    221
+   ],
+   [
+    "replace",
+    272,
+    274,
+    221,
+    222,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    274,
+    280,
+    222,
+    228
+   ],
+   [
+    "delete",
+    280,
+    282,
+    228,
+    228
+   ],
+   [
+    "equal",
+    282,
+    286,
+    228,
+    232
+   ],
+   [
+    "replace",
+    286,
+    288,
+    232,
+    233,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    288,
+    298,
+    233,
+    243
+   ],
+   [
+    "delete",
+    298,
+    300,
+    243,
+    243
+   ],
+   [
+    "equal",
+    300,
+    304,
+    243,
+    247
+   ],
+   [
+    "replace",
+    304,
+    306,
+    247,
+    248,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    306,
+    314,
+    248,
+    256
+   ],
+   [
+    "delete",
+    314,
+    316,
+    256,
+    256
+   ],
+   [
+    "equal",
+    316,
+    320,
+    256,
+    260
+   ],
+   [
+    "replace",
+    320,
+    322,
+    260,
+    261,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    322,
+    330,
+    261,
+    269
+   ],
+   [
+    "delete",
+    330,
+    332,
+    269,
+    269
+   ],
+   [
+    "equal",
+    332,
+    336,
+    269,
+    273
+   ],
+   [
+    "replace",
+    336,
+    338,
+    273,
+    274,
+    [
+     " 实现细节 "
+    ]
+   ],
+   [
+    "equal",
+    338,
+    345,
+    274,
+    281
+   ],
+   [
+    "delete",
+    345,
+    349,
+    281,
+    281
+   ],
+   [
+    "equal",
+    349,
+    358,
+    281,
+    290
+   ],
+   [
+    "replace",
+    358,
+    372,
+    290,
+    291,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    374,
+    291,
+    293
+   ],
+   [
+    "replace",
+    374,
+    389,
+    293,
+    308,
+    [
+     "|层级 / 模块|技术选型|说明|",
+     "|:---|:---|:---|",
+     "|**Monorepo 工程**|pnpm 11 + Turborepo|统一管理 `@dita/core`、`@dita/web`、`@dita/api` 构建、类型检查与测试|",
+     "|**前端工作台**|React 19 + TypeScript 5.8 + Vite 6 + Tailwind CSS 4|响应式三栏工作台与高精度编辑界面|",
+     "|**可视化编辑**|原生 ProseMirror|贴合 DITA DTD 结构约束，自定义 NodeView 与块/行内操作体验|",
+     "|**文档大纲**|原生 React 结构树 + `DITA_SEQUENCE_MODEL`|可折叠大纲、双向定位与受内容模型约束的拖拽 / 键盘重排|",
+     "|**XML 源码编辑**|CodeMirror 6|XML 语法高亮、DITA 1.3 智能补全与实时良构 Lint|",
+     "|**Map 树与状态**|`react-arborist` + `react-resizable-panels` + Zustand|虚拟化结构树、拖拽调层级、分栏布局与多 Tab 状态管理|",
+     "|**XML 无损内核**|`slimdom` + `slimdom-sax-parser` + `fontoxpath`|无损 DOM 表示、节点位置追踪与 XPath 3.1 查询|",
+     "|**后端 API**|Fastify 5 + `@fastify/multipart` + Zod|本地磁盘工作区管理、资产上传预览与项目诊断接口|",
+     "|**持久化与协作**|SQLite + Drizzle ORM + `better-sqlite3`|轻量身份/角色、检出锁与管理员解锁补丁备份，零外部数据库依赖|",
+     "|**版本管理**|`simple-git` + `git worktree` + SQLite 草稿叠加层|干净基线 + 个人草稿层、分支隔离工作区、无污染合并、Tag / 回滚与版本审计|",
+     "|**校验与发布**|DITA-OT 4.2.x CLI + JRE 21|官方 DITA 1.3 DTD/RNG 严格校验、HTML5 / PDF2 发布、纯 XML Noto CJK 字体插件|",
+     "|**桌面客户端**|Electron 35 + `electron-builder` + `esbuild`|轻量桌面版（macOS Apple Silicon `arm64` & Windows `x64`），主进程内嵌 `@dita/api`，数据隔离至 `userData`|",
+     "|**测试框架**|Vitest 3|覆盖核心 round-trip 黄金样本、编辑器交互命令、工作区 API、Git/锁全链路与桌面路径/Windows 启动单测|"
+    ]
+   ],
+   [
+    "equal",
+    389,
+    396,
+    308,
+    315
+   ],
+   [
+    "replace",
+    396,
+    458,
+    315,
+    316,
+    [
+     "…（62 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    458,
+    459,
+    316,
+    317
+   ],
+   [
+    "delete",
+    459,
+    461,
+    317,
+    317
+   ],
+   [
+    "equal",
+    461,
+    466,
+    317,
+    322
+   ],
+   [
+    "replace",
+    466,
+    474,
+    322,
+    330,
+    [
+     "|依赖|版本|用途|",
+     "|:---|:---|:---|",
+     "|Node.js|**22+**|运行 `@dita/web`、`@dita/api` 与构建脚本|",
+     "|pnpm|**11.5+**|Monorepo 依赖管理与 workspace 脚本|",
+     "|Java|**21**|DITA-OT 4.x 运行时（仅严格校验 / 发布需要）|",
+     "|DITA-OT|**4.2.x**|官方 DITA 1.3 DTD/RNG 校验与 HTML5 / PDF 构建|",
+     "|Noto CJK|Sans / Serif / Mono|中文 PDF 字体嵌入（Docker 镜像已内置）|",
+     "|Docker|24+（可选）|单容器一键部署，内置全部运行时|"
+    ]
+   ],
+   [
+    "equal",
+    474,
+    493,
+    330,
+    349
+   ],
+   [
+    "replace",
+    493,
+    508,
+    349,
+    350,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    508,
+    537,
+    350,
+    379
+   ],
+   [
+    "replace",
+    537,
+    543,
+    379,
+    380,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    543,
+    545,
+    380,
+    382
+   ],
+   [
+    "replace",
+    545,
+    546,
+    382,
+    383,
+    [
+     "**自动发布**：发布正式 Release 时，`.github/workflows/release-desktop.yml` 会在 `macos-latest`（`arm64`）与 `windows-latest`（`x64`）并行打包，将 Tag 同步为应用版本号并把双端安装包挂载到该 Release（也支持在 Actions 中通过 `workflow_dispatch` 手动试跑）。"
+    ]
+   ],
+   [
+    "equal",
+    546,
+    556,
+    383,
+    393
+   ],
+   [
+    "replace",
+    556,
+    557,
+    393,
+    394,
+    [
+     "完整架构说明、子路径反代配置、WIF 无密钥 CI 配置、Artifact Registry 清理策略与一键清零费用命令详见 **docs/deploy/gcp-cloudrun.md**（另提供 Hugging Face Spaces 与 GitHub Pages 部署指南）。"
+    ]
+   ],
+   [
+    "equal",
+    557,
+    564,
+    394,
+    401
+   ],
+   [
+    "replace",
+    564,
+    566,
+    401,
+    402,
+    [
+     " 展开环境变量表（端口、DITA-OT、发布、AI） "
+    ]
+   ],
+   [
+    "equal",
+    566,
+    567,
+    402,
+    403
+   ],
+   [
+    "replace",
+    567,
+    597,
+    403,
+    429,
+    [
+     "|变量名|默认值|说明|",
+     "|:---|:---|:---|",
+     "|`PORT`|`3001`|Fastify 服务监听端口|",
+     "|`DITA_BASE_PATH`|空|反向代理子路径前缀（如 `/dita`）；Fastify 通过 `rewriteUrl` 自动剥离，配合构建期 `VITE_BASE=/dita/`|",
+     "|`DITA_WORKSPACE_DIR`|`<DITA_IMPORTS_DIR>/demo-dita-project`|内置手册所在的可编辑工作区；未设置时首次启动从只读模板 `samples/demo-dita-project` 拷贝|",
+     "|`DITA_IMPORTS_DIR`|`.dita-workspaces`|导入项目、SQLite 数据库（`dita-editor.sqlite`）与分支 `git worktree` 的存放根目录|",
+     "|`DITA_LOCK_TTL_HOURS`|`72`|检出锁过期提示阈值（小时，仅界面提醒，不自动删锁）|",
+     "|`DITA_OT_HOME` / `DITA_HOME`|空|DITA-OT 4.x 安装目录；未设置时自动探测常见目录，最后回退 `PATH` 中的 `dita`|",
+     "|`DITA_CMD`|空|显式指定 `dita` 可执行文件路径（优先级高于 `DITA_OT_HOME`）|",
+     "|`DITA_PUBLISH_DIR`|`.dita-workspaces/publish`|发布任务快照、`build.log` 与产物存储根目录|",
+     "|`DITA_PUBLISH_CONCURRENCY`|`1`|进程内并发构建数；大队列建议保持 1–2|",
+     "|`DITAEDITOR_PDF_PLUGIN_DIR`|仓库 `dita-ot-plugins/com.ditaeditor.pdf-cjk`|中文 PDF 字体插件目录，同时作为 `--customization.dir`|",
+     "|`DITAEDITOR_HTML_THEMES_DIR`|仓库 `dita-ot-plugins/html5-themes`|HTML5 发布主题资源目录；打包版桌面端由主进程显式传入|",
+     "|`DITAEDITOR_FOP_XCONF`|插件内 `fop.xconf`|FOP 字体配置模板|",
+     "|`DITAEDITOR_NOTO_CJK_DIR`|`/usr/share/fonts/opentype/noto`|Noto CJK 字体目录，用于生成本次构建的 `fop.xconf`|",
+     "|`DITA_WEB_DIST`|`apps/web/dist`|生产模式静态前端目录；存在 `index.html` 时由 API 托管|",
+     "|`DEEPSEEK_BASE_URL`|`https://api.deepseek.com/v1`|OpenAI 兼容 AI 端点；内网代理填其 `/v1` 地址（后台「AI 设置」可覆盖）|",
+     "|`DEEPSEEK_MODEL`|`deepseek-flash`|默认模型名，可换成代理暴露的任意模型|",
+     "|`DEEPSEEK_API_KEY`|空|AI Key 的环境变量兜底；数据库中管理员保存的 Key 优先|",
+     "|`AI_TIMEOUT_MS`|`45000`|单次模型调用超时（毫秒）|",
+     "|`AI_MAX_CONTEXT_CHARS`|`24000`|项目上下文（键空间/路径索引/DITAVAL 词表）字符预算|",
+     "|`DITA_INGEST_DIR`|`<importsRoot>/ingest`|Phase 14 导入暂存目录（容器内默认 `/data/ingest`）|",
+     "|`INGEST_DEFAULT_ENGINE`|`auto`|文档导入默认解析引擎：`auto` / `docling` / `markitdown`|",
+     "|`DOCLING_MODE`|`auto`|Docling 通道：`auto` / `serve` / `cli` / `off`|",
+     "|`DOCLING_SERVE_URL`|`http://localhost:5001`|`docling-serve` HTTP 地址（`docker-compose.yml` 默认指向 `http://docling-serve:5001`）|",
+     "|`MARKITDOWN_ENABLED`|`true`|是否启用本机 / 容器内 `markitdown` CLI|"
+    ]
+   ],
+   [
+    "equal",
+    597,
+    602,
+    429,
+    434
+   ],
+   [
+    "replace",
+    602,
+    607,
+    434,
+    439,
+    [
+     "|入口|内容|",
+     "|:---|:---|",
+     "|`/` · `/en/`|中英双语官网首页：Hero、真实工作台多 Tab 展台（手册工作台 / 三栏编辑 / 双模 / 单一信息源 / 发布 / AI / 成对翻译）、CCMS / Markdown 对照表、「改一字仅变一行 XML」微演示、十大能力深度展台（含文档大纲视图与双语审校）、单容器架构全景、Docker / pnpm / AI 三条快速启动路径|",
+     "|`/workbench/`|**纯浏览器三栏离线工作台**：由 `@dita/web` 以 `VITE_STATIC_DEMO=true` 构建并合包发布，运行多文件示例项目、Map 树、可视化/源码双模编辑与 Keys/Conref/DITAVAL（不含服务端 Git、DITA-OT 发布与 AI 代理）|",
+     "|`/docs/*` · `/en/docs/*`|九篇对称文档（简介、Docker 快速开始、本地开发与字体配置、功能导览、AI 配置、成对翻译与双语审校、DITA 规范速查、架构参考），带页内 TOC、代码一键复制与中英静态全文检索（`Cmd/Ctrl+K`，Pagefind）|"
+    ]
+   ],
+   [
+    "equal",
+    607,
+    616,
+    439,
+    448
+   ],
+   [
+    "replace",
+    616,
+    619,
+    448,
+    449,
+    [
+     "部署：`.github/workflows/deploy-site.yml` 在 `main` 推送时构建 `@dita/site` 与离线版 `@dita/web`（输出至 `/workbench/`）并发布到 GitHub Pages（详见 docs/deploy/github-pages.md）；`SITE_URL` / `SITE_BASE` 通过仓库变量覆盖根路径或子路径（如 `/DITAEditor/`）。"
+    ]
+   ],
+   [
+    "equal",
+    619,
+    629,
+    449,
+    459
+   ],
+   [
+    "replace",
+    629,
+    631,
+    459,
+    460,
+    [
+     " 展开各包测试明细 "
+    ]
+   ],
+   [
+    "equal",
+    631,
+    638,
+    460,
+    467
+   ],
+   [
+    "delete",
+    638,
+    642,
+    467,
+    467
+   ],
+   [
+    "equal",
+    642,
+    644,
+    467,
+    469
+   ],
+   [
+    "replace",
+    644,
+    646,
+    469,
+    470,
+    [
+     " 展开 Workspace / Semantics / Assets / Git / Validate / Publish 端点表 "
+    ]
+   ],
+   [
+    "equal",
+    646,
+    647,
+    470,
+    471
+   ],
+   [
+    "replace",
+    647,
+    718,
+    471,
+    538,
+    [
+     "|方法与路径|说明|",
+     "|:---|:---|",
+     "|`GET /health`|服务状态、`@dita/core` 版本与当前工作区路径|",
+     "|`GET /api/workspace`|扫描工作区：文件树、Map 与 `.ditaval` 列表、Topic 标题索引与统计|",
+     "|`POST /api/workspace/open`|切换本地工作区目录（或 `{ useDefault: true }` 重置回内置示例项目）|",
+     "|`POST /api/workspace/import`|批量导入项目文件（UTF-8 文本与 Base64 二进制图片）|",
+     "|`GET` / `POST /api/workspaces/create`|手册（工作区）列表 / 新建并挂载目录|",
+     "|`POST /api/workspaces/forget`|从手册列表移除（不删磁盘目录）|",
+     "|`GET` / `POST /api/manuals` · `PATCH` / `DELETE /api/manuals/:id`|手册元数据（分支、最近打开时间）读写|",
+     "|`GET` / `POST /api/assignments` · `PATCH` / `DELETE /api/assignments/:id`|Topic 编辑任务列表与建 / 改 / 删（只写 SQLite）|",
+     "|`GET /api/assignments/summary`|「我收到的 / 我委派的」任务汇总与逾期计数|",
+     "|`GET /api/files/tree`|工作区文件树、Map 摘要与 Topic 标题映射|",
+     "|`GET /api/files/content?path=...`|读取文件内容并附带 XML 良构性检查结果|",
+     "|`PUT /api/files/content`|保存内容至磁盘并触发增量语义索引更新|",
+     "|`POST /api/files/create`|基于标准模板新建 Topic / Map / DITAVAL 文件|",
+     "|`POST /api/files/mkdir` / `rename`|创建工作区子目录 / 重命名或移动文件与目录|",
+     "|`DELETE /api/files?path=...`|删除工作区内指定文件或目录|",
+     "|`POST /api/assets/upload`|上传图片资产并返回相对于当前文档的 DITA `href`|",
+     "|`GET /api/assets/raw?path=...`|按工作区路径读取二进制图片资产|",
+     "|`GET /api/assets/resolve?from=...&href=...`|按源文档相对路径解析并返回图片资产|",
+     "|`GET /api/ai/config`|读取 AI 公共配置（Key 掩码、来源 `db`/`env`、模型、超时）|",
+     "|`PUT /api/ai/config`|管理员保存 AI 配置（端点、模型、Key、温度、重试、超时）|",
+     "|`POST /api/ai/config/test`|用当前或覆盖配置发起真实小请求，返回连通性与延迟|",
+     "|`POST /api/ai/stream`|SSE 流式 AI 任务：`meta` / `delta` / `retry` / `proposal` / `error` / `done`|",
+     "|`GET /api/ai/usage?days=...&limit=...`|管理员查询用量账本（总量、按天/任务/用户/模型、最近调用）|",
+     "|`GET /api/semantics/context?rootMap=...&ditaval=...`|当前 Root Map 的 Keyspace、Topic ID 索引、条件值词表与已解析 `.ditaval`|",
+     "|`GET /api/semantics/keyspace?rootMap=...`|按 BFS 规则构建并返回指定 Root Map 的生效键空间|",
+     "|`GET /api/semantics/ids?filePath=...`|工作区或指定 Topic 中所有可复用的 `@id` 元素索引|",
+     "|`GET /api/semantics/ditaval?path=...`|解析指定 `.ditaval` 文件的条件过滤与 Flag 规则|",
+     "|`POST /api/semantics/resolve-document`|单篇文档（含未保存草稿）的实时 `keyref` / `conref` 覆盖层与诊断|",
+     "|`POST /api/semantics/resolve-conref`|按需展开单条 `conref` / `conkeyref` 预览（含 DFS 循环检测）|",
+     "|`GET /api/diagnostics?rootMap=...`|XML 良构、断链 `href`、循环 `<mapref>`、缺失图片、未定义 `keyref`、`conref` 环路与 `.ditaval` 错误|",
+     "|`GET /api/identity`|可切换作者、当前身份与三档角色说明|",
+     "|`GET /api/locks`|当前分支检出锁、作者目录与 Git 工作区信息|",
+     "|`POST /api/locks/checkout`|检出并独占锁定单个文件（他人已检出返回 409）|",
+     "|`POST /api/locks/release` / `cancel`|释放锁保留草稿 / 撤销检出并回滚到 `HEAD`|",
+     "|`POST /api/locks/checkin`|提交本人已检出且有改动的文件，创建本地 Commit 后释放锁|",
+     "|`POST /api/locks/force-unlock`|管理员强制解锁，内容与补丁写入 `lock_backups`|",
+     "|`POST /api/locks/handoff`|将本人检出的文件与锁转派给其他作者|",
+     "|`GET /api/git/status`|仓库初始化状态、当前分支、`git status` 改动与锁列表|",
+     "|`POST /api/git/init`|初始化本地仓库、`.gitignore` 与首个提交（管理员/编辑者）|",
+     "|`GET` / `POST /api/git/branches`|分支列表（含 worktree 路径）/ 新建分支|",
+     "|`POST /api/git/switch-branch`|切换到主工作区或分支隔离 worktree 并返回新快照|",
+     "|`GET /api/git/log` / `diff` / `file`|提交历史、任意两版本差异与指定版本文件内容|",
+     "|`POST /api/git/commit` / `discard`|本地提交（校验锁归属）/ 丢弃单文件改动|",
+     "|`POST /api/git/external-commit` / `external-discard`|处理基线外（他人或脚本）改动：收录为新提交 / 丢弃回 `HEAD`|",
+     "|`GET` / `POST /api/git/tags` · `DELETE /api/git/tags/:name`|标签列表 / 打标签 / 删除标签（发布可基于 Tag 快照）|",
+     "|`GET /api/git/merge-preview` / `merge-conflict` · `POST /api/git/merge`|`git merge-tree` 预检、冲突文件内容与隔离合成合并|",
+     "|`POST /api/git/restore-file` / `revert-commit`|单文件还原（`draft` / `commit`）与提交安全回滚|",
+     "|`GET /api/git/audit`|append-only 版本审计台账（检出 / 转派 / 检入 / 合并 / 回滚 / 发布）|",
+     "|`GET /api/validate/runtime`|DITA-OT 版本、中文 PDF 插件与 Noto CJK 字体就绪状态|",
+     "|`GET /api/runtime/environment`|桌面/本地环境统一探测：Git、Java、DITA-OT、Noto CJK 字体与 Docling / MarkItDown 就绪状态|",
+     "|`POST /api/validate/strict`|按文件或 Root Map 执行 `--validate=yes --processing-mode=strict`，返回归一化 DOTJ/DOTX 诊断|",
+     "|`GET /api/publish/runtime`|发布运行时状态与发布根目录|",
+     "|`GET /api/publish/themes` / `themes/:id/preview`|内置 HTML5 发布主题列表与预览页|",
+     "|`GET` / `PUT /api/publish/profile`|按手册读取 / 保存主题与品牌参数（`manual_publish_profiles`）|",
+     "|`GET` / `POST /api/publish/jobs`|当前分支发布历史 / 创建 HTML5 或 PDF 任务（只读角色 403）|",
+     "|`GET /api/publish/jobs/:id`|任务状态、诊断、产物与日志/预览/下载 URL|",
+     "|`POST /api/publish/jobs/:id/cancel`|取消排队或运行中的任务（作者或管理员）|",
+     "|`GET /api/publish/jobs/:id/log?offset=`|按偏移增量读取 `build.log`|",
+     "|`GET /api/publish/jobs/:id/events`|SSE 实时推送构建状态与日志|",
+     "|`GET /api/publish/jobs/:id/preview/*`|HTML5 产物在线预览（目录默认 `index.html`）|",
+     "|`GET /api/publish/jobs/:id/artifact?inline=1`|下载 PDF 或 HTML5 ZIP，`inline=1` 内嵌预览|",
+     "|`GET` / `PUT /api/ingest/config` · `POST /api/ingest/config/test`|文档解析引擎（Docling / MarkItDown）配置读取、Admin 保存与连通性探测|",
+     "|`POST /api/ingest/jobs` · `GET /api/ingest/jobs` / `:id`|上传文档创建导入任务（新项目或现有手册 Topic）/ 查询任务列表与详情|",
+     "|`GET` / `PUT /api/ingest/jobs/:id/markdown` · `GET .../assets/:assetId`|审阅/编辑解析出的 Markdown 与预览提取的图片资产|",
+     "|`POST /api/ingest/jobs/:id/{replan,approve,cancel}` · `GET .../stream`|重新规划大纲 / 批准进入 AI 撰写校验 / 取消任务 / SSE 实时进度与日志流|"
+    ]
+   ],
+   [
+    "equal",
+    718,
+    721,
+    538,
+    541
+   ],
+   [
+    "replace",
+    721,
+    723,
+    541,
+    542,
+    [
+     " 展开 Phase 0–14 与 v1.5.0 已完成条目 "
+    ]
+   ],
+   [
+    "equal",
+    723,
+    732,
+    542,
+    551
+   ],
+   [
+    "replace",
+    732,
+    733,
+    551,
+    552,
+    [
+     "- [x] **Phase 8**：全栈中英双语（`@dita/core` 双语元素词典与语义/AI 诊断、`@dita/web` 强类型 i18n 与无损热切换、`@dita/api` 请求语言解析与双语提示、三套 i18n 防回归测试；规划见 docs/plans/phase08-i18n.md）。"
+    ]
+   ],
+   [
+    "equal",
+    733,
+    734,
+    552,
+    553
+   ],
+   [
+    "replace",
+    734,
+    735,
+    553,
+    554,
+    [
+     "- [x] **Phase 10**：手册编辑工作台（Workbench Hub）与轻量 Topic 编辑任务（`Assignment`）委派闭环，多手册/多分支并发隔离与 Check-out/Check-in/Rename 联动（规划见 docs/plans/phase10-workbench-assignments.md）。"
+    ]
+   ],
+   [
+    "equal",
+    735,
+    736,
+    554,
+    555
+   ],
+   [
+    "replace",
+    736,
+    744,
+    555,
+    559,
+    [
+     "- [x] **Phase 12**：HTML5 发布样式主题（`dita-ot-plugins/html5-themes/` 四套静态主题 + 共享排版底座与离线运行时、确定性 Node 后处理器、`/api/publish/themes` 与多视口预览、按手册保存品牌参数于 `manual_publish_profiles`；`vanilla` 主题保持原样）与 GCP Cloud Run 子路径部署（规划见 docs/plans/phase12-html-themes.md）。",
+     "- [x] **Phase 13**：干净基线 + 个人草稿叠加层（`working_drafts` 与仓库外草稿资产、`User Overlay` 读取视图、无污染合并、Tag / 安全回滚、`version_audit_logs` 版本审计，以及多 Tab 身份隔离与 `my_drafts` 发布快照；见 ADR 0004 与 Phase 13 方案）。",
+     "- [x] **v1.5.0 增强**：编辑器文档大纲视图（`apps/web/src/editor/outline/`，结构骨架 / 全部块级、双向定位与受 DITA 1.3 约束的拖拽 / `Alt+↑/↓` 重排）、Keyspace 键管理与新建 Key 工作流（`NewKeyDialog` / `KeyrefAttrField` / `InsertKeyrefDialog`）、检入校验门禁与 AI 修复闭环（见 docs/plans/key-management-integration.md、docs/plans/checkin-validation-ai-fix.md）。",
+     "- [x] **Phase 14**：文档智能导入与 AI Agent 撰写校验闭环（Docling + Microsoft MarkItDown 双解析器与直通、Base64 图片资产提取、Planner → Writer → 有界工具化 DITA-OT Repair Agent + 确定性 `strict` 终检门禁、新建干净基线手册或写 Phase 13 草稿叠加层、5 步向导与 SSE 实时进度，以及根级 `docker-compose.yml`；见 docs/plans/phase14-docling-agent.md）。"
+    ]
+   ],
+   [
+    "equal",
+    744,
+    746,
+    559,
+    561
+   ],
+   [
+    "replace",
+    746,
+    750,
+    561,
+    562,
+    [
+     "本项目采用 MIT License 发布，可自由用于商业与非商业场景，保留版权与许可声明即可。"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "786182462bdb+2": {
+  "fn": "ajtchess-code/ddo-offline",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "DDO Offline — Open-Source Local Server for Eberron"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    7,
+    2,
+    3,
+    [
+     " A single-player, offline local server for the unmodified Dungeons &amp; Dragons Online client — with a native DDO-styled launcher, built-in GitHub auto-updater, and web dashboard. "
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    3,
+    4
+   ],
+   [
+    "replace",
+    8,
+    16,
+    4,
+    10,
+    [
+     " Latest Release",
+     " Python 3.10+ stdlib",
+     " SQLite",
+     " Windows 10 | 11",
+     " 18 Zones, 19 Portals",
+     " GPL-3.0 License"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    10,
+    11
+   ],
+   [
+    "replace",
+    17,
+    29,
+    11,
+    19,
+    [
+     " Quick start ·",
+     " Features ·",
+     " Commands &amp; tips ·",
+     " Auto-updates ·",
+     " Roadmap ·",
+     " Developers ·",
+     " FAQ ·",
+     " Legal"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    34,
+    19,
+    24
+   ],
+   [
+    "replace",
+    34,
+    50,
+    24,
+    26,
+    [
+     " ⚔️ Eberron, offline ",
+     " Create any race, class, archetype, or iconic with all 507 VIP unlocks, explore 18 Stormreach &amp; Korthos zones with 19 live portals, talk to Jeets Shimis, and fight live monsters on the unmodified 64-bit client."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    26,
+    27
+   ],
+   [
+    "replace",
+    51,
+    52,
+    27,
+    32,
+    [
+     " 🛡️ Native DDO-styled launcher ",
+     " One-click PLAY with no login credentials required, a classic DDO patching screen for updates, quick-spawn world selection, an in-game Offline DDO Store (<code>Ctrl+S</code>, 0 DP), and a browser dashboard at <code>127.0.0.1:8080/ui</code>.",
+     "",
+     " 🔄 Self-updating &amp; zero setup ",
+     " No Admin rights, no Git, and no Python required — the Windows installer sets up a portable Python runtime automatically and every installed copy picks up new updates straight from GitHub while keeping your saves untouched."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    55,
+    32,
+    35
+   ],
+   [
+    "replace",
+    55,
+    56,
+    35,
+    36,
+    [
+     "1. **Download `DDO-Offline-Setup.exe`** from the Releases page and double-click it."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    65,
+    36,
+    45
+   ],
+   [
+    "replace",
+    65,
+    73,
+    45,
+    51,
+    [
+     "|You need|Details|",
+     "|---|---|",
+     "|**Windows 10 or 11 (64-bit)**|Installs cleanly to `%LOCALAPPDATA%\\DDO-Offline` with **no Administrator prompt**|",
+     "|**Dungeons &amp; Dragons Online**|Not included. Use your own installed copy (`dndclient64.exe` + `.dat` archives) — never modified|",
+     "|**Python 3.10+**|*Optional* — if you don't have Python installed, the installer automatically downloads a self-contained portable Python 3.12 runtime (~10 MB)|",
+     "|**Zero pip dependencies**|100% pure Python standard library + built-in SQLite|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    76,
+    51,
+    54
+   ],
+   [
+    "replace",
+    76,
+    89,
+    54,
+    65,
+    [
+     "|Area|What works today|",
+     "|---|---|",
+     "|**Protocol &amp; Server**|Clean-room GLS HTTP/SOAP auth (`:8080`), Turbine v2 UDP World (`:9000`), Zone (`:9001`), and Chat (`:2900`) servers with exact ISAAC cipher, split checksums, and C→S Huffman decompression from your local `client_general.dat`.|",
+     "|**Character Creation &amp; Unlocks**|All 15 classes, 10 archetypes, 30 races &amp; iconics, 32-point builds, 50 character slots, VIP + all 507 billing unlocks, full 3D head/hair/appearance splicing, character delete, and persistent SQLite roster.|",
+     "|**18 Zones &amp; 19 Live Portals**|The Grotto, Shipwreck Shore, Korthos Village, The Harbor, The Marketplace, Houses Jorasco / Kundarak / Cannith / Deneith / Phiarlan, Inspired Quarter, Gatekeepers Grove, Hall of Heroes, The Leaky Dinghy, Heyton's Rest, The Storehouse's Secret, and more — with live `00000802` zone handoffs.|",
+     "|**Movement &amp; Starter Quest**|Smooth 4-tick ring-buffer movement physics, 16-zone terrain heightmaps, and Jeets Shimis' full 11-step beach-to-camp quest (48-frame paced camp walk + all 7/7 starter weapons with real inventory icons).|",
+     "|**Live Combat, Spells &amp; Buffs**|Real `04 40` HP/SP/Ability Score sync, d20 melee &amp; spellcasting, spell cooldowns, timed buff spells (`Mage Armor`, `Heroism`, `Haste`, etc.), AoE spells (`Fireball`, `Web`, `Soundburst`, etc.) with Fortitude/Reflex/Will saving throws &amp; monster CC debuffs, out-of-combat passive HP/SP regeneration, real-time combat log chat, and monsters that notice you, steer round walls and each other, walk home when they give up, and fight by role (melee, ranged, casters that heal friends) with blows that land at the swing's hit frame. Server panel options for proximity aggro and the current game's hit-chance formula.|",
+     "|**Inventory, Bank, Vendors &amp; Quests**|SQLite persistence for backpack items, Kundarak bank vault (`!bank`, `!deposit`, `!withdraw`), trained enhancements (`!resetap`), and quest journal progress; interactive Vendor (`!shop`, `!buy`, `!sell`), Banker, Healer, Trainer (`!levelup`), and Korthos Quest Giver end-reward turn-ins (`!reward`, `!claim`).|",
+     "|**100% `.dat` Archive Decoding**|Pure-Python decoders covering all 18 installed `.dat`/`.datx` archives (54 record families, ~1.56M records): templates, room &amp; physics/MOPP meshes, Havok animations, exact world places, Huffman codebooks, name/taboo rules, UI layouts, materials/GLSL, particles, and audio.|",
+     "|**In-Game Offline DDO Store**|Press **`Ctrl+S`** in-game to open the native CEF Store redirected locally to `127.0.0.1:8080/store/` — every item costs **0 DDO Points**, delivers live in-game, and renders real official **105×105 artwork** decoded directly from your local `client_surface.dat`.|",
+     "|**Web Dashboard &amp; `.dat` Toolkit**|Live browser control panel at `http://127.0.0.1:8080/ui` for zone teleports, active UDP session telemetry, character sheets, rules DB search, `.dat` archive inspection, and `.pcapng` zone importing.|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    92,
+    65,
+    68
+   ],
+   [
+    "replace",
+    92,
+    98,
+    68,
+    74,
+    [
+     "|Button|What it does|",
+     "|---|---|",
+     "|**COMMUNITY** / **SUPPORT**|Open the DDO Offline Discord and its support channel|",
+     "|**ACCOUNT**|Your Co-Op account name (chosen during setup) and the link to your Discord account|",
+     "|**PANEL**|Server settings (experience and gold rates, DDO Points, VIP, expansions & packs) and a character editor with past lives, showing the game's own icons from your client|",
+     "|**CO-OP**|The players who added you to their session: green while they host, red when offline. Select one and press **PLAY** to join with your own characters; their progress comes home when you quit|"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    100,
+    74,
+    76
+   ],
+   [
+    "delete",
+    100,
+    102,
+    76,
+    76
+   ],
+   [
+    "equal",
+    102,
+    107,
+    76,
+    81
+   ],
+   [
+    "replace",
+    107,
+    123,
+    81,
+    95,
+    [
+     "|Command|Effect|",
+     "|---|---|",
+     "|`!tp <zone>`|Live Zone Handoff teleport — recorded zones (`!tp harbor`, `!tp marketplace`, `!tp korthos`, `!tp grotto`, `!tp hall`) or any DAT dungeon/outdoor area|",
+     "|`!rest` / `!heal`|Instantly restore 100% Hit Points and Spell Points|",
+     "|`!stats` / `!saves`|Print your live level, HP/SP, XP, gold, kills, saving throws (Fort/Ref/Will), Spell DC, and Effective AC|",
+     "|`!inv` / `!buffs`|View your tracked backpack items/sell values or active timed buffs|",
+     "|`!shop` / `!buy <item>` / `!sell <item>`|Browse, buy from, or sell backpack items to a targeted vendor|",
+     "|`!bank` / `!deposit <item>` / `!withdraw <item>`|Store and retrieve items in your persistent SQLite Kundarak bank vault|",
+     "|`!quest` / `!reward` / `!claim <#>`|Check active quest status, open pending quest end-reward offers, or claim a chosen reward|",
+     "|`!levelup` / `!resetap`|Check/apply heroic level advancement or refund all spent Enhancement Action Points|",
+     "|`!places` / `!zones`|List NPCs/services in the current area or quick-teleport zone aliases|",
+     "|`!help`|Print the full in-game offline command summary|",
+     "|`!mark <note>`|Drop a timestamped marker into `captures/ddo_udp_*.jsonl` for protocol analysis (start with `play --capture`)|",
+     "|`Ctrl+S`|Open the local **Offline DDO Store** (0 DP, live delivery)|"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    128,
+    95,
+    100
+   ],
+   [
+    "replace",
+    128,
+    132,
+    100,
+    101,
+    [
+     " How auto-updates work "
+    ]
+   ],
+   [
+    "equal",
+    132,
+    142,
+    101,
+    111
+   ],
+   [
+    "delete",
+    142,
+    146,
+    111,
+    111
+   ],
+   [
+    "equal",
+    146,
+    147,
+    111,
+    112
+   ],
+   [
+    "replace",
+    147,
+    165,
+    112,
+    113,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    171,
+    113,
+    119
+   ],
+   [
+    "replace",
+    171,
+    172,
+    119,
+    120,
+    [
+     " (uses Windows' built-in `pktmon`; Windows asks for admin rights)."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    173,
+    120,
+    121
+   ],
+   [
+    "replace",
+    173,
+    175,
+    121,
+    123,
+    [
+     " - press **Ctrl+Alt+N** in the game (you'll hear a beep) and describe each marker when you finish, or",
+     " - type a note in the capture window and press **Enter** (e.g. `lever did nothing`)."
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    123,
+    124
+   ],
+   [
+    "replace",
+    176,
+    177,
+    124,
+    125,
+    [
+     " The capture window's title shows the recording time, packet count and markers so far."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    125,
+    126
+   ],
+   [
+    "replace",
+    178,
+    181,
+    126,
+    129,
+    [
+     " account and login identifiers, and saves the session with a manifest. Review the files listed in",
+     " the export preview. If you approve the upload, the tool publishes the entire session in one commit",
+     " to your **private** `ddo-captures` repository."
+    ]
+   ],
+   [
+    "equal",
+    181,
+    184,
+    129,
+    132
+   ],
+   [
+    "replace",
+    184,
+    186,
+    132,
+    134,
+    [
+     " capture. Wi-Fi recordings of the official game often drop several percent, mostly in the burst when",
+     " you enter a zone, which loses monsters and NPCs. **Record the live game over wired Ethernet if you can.**"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    187,
+    134,
+    135
+   ],
+   [
+    "replace",
+    187,
+    189,
+    135,
+    137,
+    [
+     " **5) What should I record next?** (or `capture --checklist`) to see it. Scripted quests need an",
+     " offline run; the rest need a live one."
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    137,
+    138
+   ],
+   [
+    "replace",
+    190,
+    191,
+    138,
+    139,
+    [
+     " the session README. These explain why the client rejected something the offline server sent."
+    ]
+   ],
+   [
+    "equal",
+    191,
+    194,
+    139,
+    142
+   ],
+   [
+    "replace",
+    194,
+    197,
+    142,
+    145,
+    [
+     "See the research master document for verified findings and open questions,",
+     "and the documentation index to locate subsystem notes, tools, and tests.",
+     "Use the Research Workbench guide to compare zone coverage and quest events,"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    206,
+    145,
+    154
+   ],
+   [
+    "replace",
+    206,
+    218,
+    154,
+    155,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    218,
+    220,
+    155,
+    157
+   ],
+   [
+    "replace",
+    220,
+    224,
+    157,
+    158,
+    [
+     " Architecture &amp; where your data lives "
+    ]
+   ],
+   [
+    "equal",
+    224,
+    227,
+    158,
+    161
+   ],
+   [
+    "replace",
+    227,
+    240,
+    161,
+    170,
+    [
+     "|Path|Contents|",
+     "|---|---|",
+     "|`ddo_offline/`|Core GLS HTTP/SOAP server, Turbine v2 UDP protocol, combat/movement engine, `.dat` &amp; `0x41` icon decoder, Web UI/Store, and GitHub updater|",
+     "|`installer/`|Native DDO-styled Windows Setup Wizard, Launcher/Patcher, Uninstaller, and `Setup.exe` builder|",
+     "|`data/zones/`|Lightweight compressed zone load streams + `zone_catalog.json.gz` seed (auto-loaded on first run)|",
+     "|`data/ddo_offline.db`|Local SQLite database containing your saved characters (`offline_roster`), store history, and seeded zones (never committed to Git or overwritten by updates)|",
+     "|`config.json`|Your local DDO folder path, server name, ports, and `community_url` / `support_url` links|",
+     "|`captures/`|Local UDP packet capture logs (`ddo_udp_*.jsonl`), written by `serve` or `play --capture`, capped at 256 MB per session (gitignored)|",
+     "|`runtime/`|Optional portable Python 3.12 runtime downloaded by the installer if system Python isn't present|"
+    ]
+   ],
+   [
+    "equal",
+    240,
+    243,
+    170,
+    173
+   ],
+   [
+    "replace",
+    243,
+    247,
+    173,
+    174,
+    [
+     " Does this modify my official Dungeons &amp; Dragons Online installation? "
+    ]
+   ],
+   [
+    "equal",
+    247,
+    250,
+    174,
+    177
+   ],
+   [
+    "replace",
+    250,
+    256,
+    177,
+    178,
+    [
+     " Why does the launcher look like DDO's native launcher without shipping DDO art on GitHub? "
+    ]
+   ],
+   [
+    "equal",
+    256,
+    259,
+    178,
+    181
+   ],
+   [
+    "replace",
+    259,
+    260,
+    181,
+    182,
+    [
+     " Why does Windows SmartScreen show \"Unknown publisher\" on Setup.exe? "
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    182,
+    183
+   ],
+   [
+    "replace",
+    261,
+    263,
+    183,
+    184,
+    [
+     "`DDO-Offline-Setup.exe` is an open-source, unsigned community executable compiled directly from `installer/SetupApp.cs` (no commercial code-signing certificate). Click **More info → Run anyway**, or inspect the source and compile it yourself in 1 second via `installer\\build_installer_exe.ps1`, or run the transparent PowerShell one-liner above."
+    ]
+   ],
+   [
+    "equal",
+    263,
+    264,
+    184,
+    185
+   ],
+   [
+    "replace",
+    264,
+    274,
+    185,
+    186,
+    [
+     " How do I uninstall DDO Offline without losing my characters? "
+    ]
+   ],
+   [
+    "equal",
+    274,
+    277,
+    186,
+    189
+   ],
+   [
+    "delete",
+    277,
+    281,
+    189,
+    189
+   ],
+   [
+    "equal",
+    281,
+    282,
+    189,
+    190
+   ],
+   [
+    "replace",
+    282,
+    288,
+    190,
+    191,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    294,
+    191,
+    197
+   ],
+   [
+    "replace",
+    294,
+    295,
+    197,
+    198,
+    [
+     "All original source code in this repository is licensed under the **GNU General Public License v3.0 or later (GPL-3.0-or-later)**, provided *as is* without warranty of any kind."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "2af443d7f8f9+2": {
+  "fn": "makrron/pomodorum",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    8,
+    0,
+    6
+   ],
+   [
+    "replace",
+    8,
+    13,
+    6,
+    11,
+    [
+     "Latest Release",
+     "CI",
+     "License: AGPL v3",
+     "Built with Rust",
+     "Docker Multi-Arch"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    15,
+    12,
+    13,
+    [
+     "Downloads · Features · Self-Hosting · AI & MCP · Wiki · Build from Source"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    13,
+    14
+   ],
+   [
+    "replace",
+    16,
+    21,
+    14,
+    15,
+    [
+     "Inspired by Session, **Pomodorum** is designed for uninterrupted focus without cloud lock-in, subscriptions, or telemetry. Your data stays on your devices in SQLite WAL, syncs privately with optional zero-knowledge encryption, and works completely offline."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    24,
+    15,
+    18
+   ],
+   [
+    "replace",
+    24,
+    37,
+    18,
+    29,
+    [
+     "|Area|What you get|",
+     "|:---|:---|",
+     "|**Mindful Focus Timer**|Interactive 60-tick dial (focus & break modes), pre-session breathing guide, focus overflow tracking, floating Mini-Timer, system tray countdown, global shortcuts, and native audio cues.|",
+     "|**Tasks, Agenda & Rituals**|To-Do list with estimates and recurrence (`daily`, `weekdays`, `weekly`), daily agenda with carry-over, real **Time Budget** calculation, startup/shutdown rituals, and a `Ctrl/Cmd + K` command palette.|",
+     "|**24h Timeline & Calendars**|Drag, resize, split, merge, and time-block directly on the daily timeline. Connects with **CalDAV** (RFC 4791 auto-discovery), **ICS/Webcal** feeds, and native OS calendars.|",
+     "|**Analytics & Reflections**|Post-session focus rating, mood, and notes; daily/weekly/monthly breakdowns by category and task (estimated vs. actual); CSV, JSON, and Markdown exports.|",
+     "|**PPF v1 Planning Format**|Import/export structured plans (`pomodorum.plan/v1`) with dry-run preview, conflict resolution (`skip` / `update` / `duplicate`), reusable templates, and batch undo.|",
+     "|**Distraction Blocking**|Native desktop app watcher plus a companion **WebExtension MV3** for Chrome, Brave, Edge, and Firefox with path-level rules, allowlists, and strict fail-open behavior.|",
+     "|**Local-First & E2EE Sync**|100% offline SQLite WAL with three delta sync transports and optional **Argon2id + XChaCha20-Poly1305** E2EE: append-only folder, self-hosted sync server (with live SSE), or direct P2P (mDNS-SD / Tailscale).|",
+     "|**Self-Hosted Web App**|Full UI served by **`pomodorum-web`** (`:8788`) backed by Rust + SQLite, syncing as a first-class device against **`pomodorum-sync-server`**.|",
+     "|**AI Assistants (MCP)**|Model Context Protocol server supporting local `--stdio` and authenticated remote `--http` (Streamable HTTP / SSE) modes with human-in-the-loop guardrails.|"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    40,
+    29,
+    32
+   ],
+   [
+    "replace",
+    40,
+    41,
+    32,
+    33,
+    [
+     "Pre-built binaries and installers are published on the Releases page:"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    33,
+    34
+   ],
+   [
+    "replace",
+    42,
+    49,
+    34,
+    41,
+    [
+     "|Platform|Artifacts|Auto-Updates|",
+     "|:---|:---|:---:|",
+     "|**Linux**|`.AppImage`, `.deb`, `.rpm`|`.AppImage`|",
+     "|**Windows**|NSIS installer (`-setup.exe`)|Yes|",
+     "|**macOS**|Universal `.dmg` (Apple Silicon & Intel), `.app.tar.gz`|Yes|",
+     "|**Browser Extension**|`pomodorum-extension-v*.zip` / `.xpi` (Manifest V3)|Manual|",
+     "|**Server / CLI**|`pomodorum-sync-server`, `pomodorum-mcp`|—|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    56,
+    41,
+    48
+   ],
+   [
+    "delete",
+    56,
+    58,
+    48,
+    48
+   ],
+   [
+    "equal",
+    58,
+    64,
+    48,
+    54
+   ],
+   [
+    "replace",
+    64,
+    68,
+    54,
+    55,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    69,
+    55,
+    56
+   ],
+   [
+    "delete",
+    69,
+    71,
+    56,
+    56
+   ],
+   [
+    "equal",
+    71,
+    74,
+    56,
+    59
+   ],
+   [
+    "replace",
+    74,
+    75,
+    59,
+    60,
+    [
+     "The `umbrel-app/` directory contains a unified stack ready for Docker Compose or Umbrel:"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    84,
+    60,
+    69
+   ],
+   [
+    "replace",
+    84,
+    90,
+    69,
+    70,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    95,
+    70,
+    75
+   ],
+   [
+    "replace",
+    95,
+    102,
+    75,
+    82,
+    [
+     "|Variable|Service|Purpose|",
+     "|:---|:---|:---|",
+     "|`SYNC_PAIRING_SECRET`|`sync-server`, `web`|Shared secret required to pair devices and access dashboard APIs|",
+     "|`SYNC_MAINTENANCE_INTERVAL_SECS`|`sync-server`|Periodic compaction & WAL checkpoint interval (default: `21600`s)|",
+     "|`SYNC_COMPACT_KEEP_TAIL`|`sync-server`|Minimum recent envelopes retained after compaction (default: `50`)|",
+     "|`WEB_E2EE_PASSPHRASE`|`web`|Optional E2EE passphrase for encrypted sync (also configurable in UI)|",
+     "|`MCP_AUTH_TOKEN`|`web`, `mcp`|Bearer token protecting `/mcp` and the internal live bridge|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    104,
+    82,
+    84
+   ],
+   [
+    "delete",
+    104,
+    106,
+    84,
+    84
+   ],
+   [
+    "equal",
+    106,
+    117,
+    84,
+    95
+   ],
+   [
+    "replace",
+    117,
+    122,
+    95,
+    96,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    137,
+    96,
+    111
+   ],
+   [
+    "delete",
+    137,
+    139,
+    111,
+    111
+   ],
+   [
+    "equal",
+    139,
+    141,
+    111,
+    113
+   ],
+   [
+    "replace",
+    141,
+    142,
+    113,
+    114,
+    [
+     "Explore the GitHub Wiki for step-by-step guides:"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    114,
+    115
+   ],
+   [
+    "replace",
+    143,
+    151,
+    115,
+    121,
+    [
+     "- Home",
+     "- Self-Hosting (Docker & Umbrel)",
+     "- Sync & End-to-End Encryption",
+     "- AI Assistants (MCP)",
+     "- Browser Extension",
+     "- Calendars (CalDAV & ICS)"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    164,
+    121,
+    134
+   ],
+   [
+    "replace",
+    164,
+    175,
+    134,
+    135,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    183,
+    135,
+    143
+   ],
+   [
+    "replace",
+    183,
+    196,
+    143,
+    144,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    144,
+    145
+   ],
+   [
+    "delete",
+    197,
+    199,
+    145,
+    145
+   ],
+   [
+    "equal",
+    199,
+    206,
+    145,
+    152
+   ],
+   [
+    "delete",
+    206,
+    208,
+    152,
+    152
+   ],
+   [
+    "equal",
+    208,
+    209,
+    152,
+    153
+   ],
+   [
+    "replace",
+    209,
+    211,
+    153,
+    154,
+    [
+     "Pomodorum is free and open-source software licensed under the **GNU Affero General Public License v3.0 or later** (`AGPL-3.0-or-later`). See LICENSE for details."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "9c183b345161+2": {
+  "fn": "moatazsmohamed/moataz-portfolio-v4",
+  "clean_ver": "2",
+  "raw_lines": 29,
+  "ops": [
+   [
+    "equal",
+    0,
+    29,
+    0,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     "|المتغير|الوصف|"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    30,
+    31
+   ],
+   [
+    "replace",
+    31,
+    35,
+    31,
+    35,
+    [
+     "|`DATABASE_URL`|رابط PostgreSQL (Neon / Supabase / أي Postgres)|",
+     "|`AUTH_SECRET`|سر توقيع جلسة الأدمن — 32 حرف عشوائي على الأقل|",
+     "|`ADMIN_EMAIL`|إيميل الأدمن الأول (يُنشأ تلقائيًا)|",
+     "|`ADMIN_PASSWORD`|كلمة مرور الأدمن الأول|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    53,
+    35,
+    53
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "0f19a334ddd7+2": {
+  "fn": "willcooley/lilcaddie",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "LilCaddie"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    16,
+    1,
+    14
+   ],
+   [
+    "replace",
+    16,
+    17,
+    14,
+    15,
+    [
+     "`lilcaddie`."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    19,
+    15,
+    17
+   ],
+   [
+    "replace",
+    19,
+    20,
+    17,
+    18,
+    [
+     " checks itself, and sends the agent back with what is missing."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    18,
+    19
+   ],
+   [
+    "replace",
+    21,
+    23,
+    19,
+    21,
+    [
+     " state of the work live in one SQLite file beside your repository. Stop in",
+     " one tool, pick up in another."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    21,
+    22
+   ],
+   [
+    "replace",
+    24,
+    25,
+    22,
+    23,
+    [
+     " where a decision is yours: an approval, a spent budget."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    30,
+    23,
+    28
+   ],
+   [
+    "replace",
+    30,
+    37,
+    28,
+    35,
+    [
+     "|It keeps|What that is|",
+     "|-----------|----------------------------------------------------------------------------------------------|",
+     "|**Loops**|The phases of a piece of work, as JSON. A phase ends only when its gates pass|",
+     "|**Gates**|Deterministic checks lilcaddie runs itself: a command's exit code, a file, recorded evidence|",
+     "|**Memory**|Lessons and decisions, readable from any harness|",
+     "|**Context**|Where the work stands, what the application is, and where names are defined, given up front|",
+     "|**Ledger**|An append-only, hash-chained record of every state change. `lilcaddie ledger verify` checks it|"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    41,
+    35,
+    39
+   ],
+   [
+    "replace",
+    41,
+    42,
+    39,
+    40,
+    [
+     "> **Status: early.** It is on npm as `lilcaddie`. Claude Code is"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    40,
+    41
+   ],
+   [
+    "replace",
+    43,
+    44,
+    41,
+    42,
+    [
+     "> OpenCode and Copilot CLI are untried. The status table says what is"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    49,
+    42,
+    47
+   ],
+   [
+    "replace",
+    49,
+    50,
+    47,
+    48,
+    [
+     " start `node` from whichever repository you are working in"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    76,
+    48,
+    74
+   ],
+   [
+    "replace",
+    76,
+    77,
+    74,
+    75,
+    [
+     "Develop and the guide's setup. There,"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    125,
+    75,
+    123
+   ],
+   [
+    "replace",
+    125,
+    126,
+    123,
+    124,
+    [
+     "Flows says which flow is for which size of change."
+    ]
+   ],
+   [
+    "equal",
+    126,
+    166,
+    124,
+    164
+   ],
+   [
+    "replace",
+    166,
+    178,
+    164,
+    176,
+    [
+     "|Command|Does|",
+     "|------------------------------------------|------------------------------------------------------------------------|",
+     "|`lilcaddie status`|Where the run stands and what to do now|",
+     "|`lilcaddie start [<loop>] --goal \"<text>\"`|Starts a run of a loop; with no loop named, `quick`|",
+     "|`lilcaddie advance`|Runs the phase's gates; moves on, or says what is missing|",
+     "|`lilcaddie evidence add <kind> \"<text>\"`|Records something observed|",
+     "|`lilcaddie approve` / `lilcaddie reject`|A person's decision on a phase that waits for one|",
+     "|`lilcaddie view`|Opens the dashboard on `127.0.0.1`; `--read-only` leaves its buttons off|",
+     "|`lilcaddie brief`|What needs you, what is running, what ended|",
+     "|`lilcaddie usage`|Tokens by run and by phase|",
+     "|`lilcaddie ask \"<question>\"`|Searches the guide. A search, not a model|",
+     "|`lilcaddie doctor`|Checks the installation and the project|"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    180,
+    176,
+    178
+   ],
+   [
+    "replace",
+    180,
+    181,
+    178,
+    179,
+    [
+     "command reference."
+    ]
+   ],
+   [
+    "equal",
+    181,
+    188,
+    179,
+    186
+   ],
+   [
+    "replace",
+    188,
+    198,
+    186,
+    187,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    205,
+    187,
+    194
+   ],
+   [
+    "replace",
+    205,
+    216,
+    194,
+    205,
+    [
+     "|Feature|In one line|Guide|",
+     "|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------|",
+     "|Flows|Seventeen ready-made loops with gates, skills and commands: quick, task, feature, bug and more|Flows|",
+     "|Your own loops|Phases, gates, outputs, policy and budgets in a JSON file|Writing loops|",
+     "|Custom gates|A gate as a module of your own, with tests|Custom gates|",
+     "|Work queue|Several pieces of work, each claimed by one agent in its own worktree|The queue|",
+     "|Viewer|A live dashboard: runs, gates, token use, subscription limits, a run's call graph, and buttons for your approvals|`packages/viewer`|",
+     "|Sandbox|A harness, or lilcaddie's record, in a Docker container on a copy of the repository|The sandbox|",
+     "|Unattended runs|`lilcaddie run` drives a harness round after round in the sandbox and judges the gates|Driving a run|",
+     "|Signed approvals|A person's approval signed with a key or a passkey|Signing|",
+     "|CI|`lilcaddie ci` runs a loop's repository-only gates on a pull request and, with `--status`, sets a commit status a branch rule can require; `lilcaddie pr evidence --post` puts a run's gate evidence on the pull request as one comment|In a CI job|"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    224,
+    205,
+    213
+   ],
+   [
+    "replace",
+    224,
+    225,
+    213,
+    214,
+    [
+     " an agent process."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    227,
+    214,
+    216
+   ],
+   [
+    "replace",
+    227,
+    228,
+    216,
+    217,
+    [
+     " reports it."
+    ]
+   ],
+   [
+    "equal",
+    228,
+    229,
+    217,
+    218
+   ],
+   [
+    "replace",
+    229,
+    230,
+    218,
+    219,
+    [
+     " hooks is not held to its gates."
+    ]
+   ],
+   [
+    "equal",
+    230,
+    231,
+    219,
+    220
+   ],
+   [
+    "replace",
+    231,
+    233,
+    220,
+    222,
+    [
+     "Security at a glance lists each measure",
+     "and its limits. Report a vulnerability as `SECURITY.md` says."
+    ]
+   ],
+   [
+    "equal",
+    233,
+    236,
+    222,
+    225
+   ],
+   [
+    "replace",
+    236,
+    242,
+    225,
+    231,
+    [
+     "|Read|For|",
+     "|----------------------------------------------|----------------------------------------------|",
+     "|`docs/GUIDE.md`|The full manual|",
+     "|`docs/ARCHITECTURE.md`|The design, and what is built versus designed|",
+     "|`docs/ROADMAP.md`|Agreed work that is not built|",
+     "|`docs/README.md`|The index of every document and package README|"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    251,
+    231,
+    240
+   ],
+   [
+    "replace",
+    251,
+    252,
+    240,
+    241,
+    [
+     "you have activated it in your shell:"
+    ]
+   ],
+   [
+    "equal",
+    252,
+    254,
+    241,
+    243
+   ],
+   [
+    "replace",
+    254,
+    263,
+    243,
+    252,
+    [
+     "|Command|Does|",
+     "|-------------------------------------------|-------------------------------------------|",
+     "|`pnpm build`|Compile every package, in dependency order|",
+     "|`pnpm dev`|Compile in watch mode|",
+     "|`pnpm test`|Run the test suites|",
+     "|`pnpm lint`|Type-aware Oxlint|",
+     "|`pnpm format`|Format with Prettier|",
+     "|`pnpm --filter @lilcaddie/core test`|One package's tests|",
+     "|`pnpm --filter @lilcaddie/core db:generate`|Regenerate migrations after a schema change|"
+    ]
+   ],
+   [
+    "equal",
+    263,
+    268,
+    252,
+    257
+   ],
+   [
+    "replace",
+    268,
+    274,
+    257,
+    258,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    274,
+    277,
+    258,
+    261
+   ],
+   [
+    "replace",
+    277,
+    280,
+    261,
+    264,
+    [
+     "`CONTRIBUTING.md` has the setup,",
+     "`docs/ENGINEERING.md` the binding rules, and",
+     "`AGENTS.md` what an agent reads first."
+    ]
+   ],
+   [
+    "equal",
+    280,
+    282,
+    264,
+    266
+   ],
+   [
+    "delete",
+    282,
+    283,
+    266,
+    266
+   ],
+   [
+    "equal",
+    283,
+    284,
+    266,
+    267
+   ],
+   [
+    "delete",
+    284,
+    295,
+    267,
+    267
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "f1b6dac2135a+2": {
+  "fn": "JefferyL1ang/agy-token-monitor",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Version Platform Mode"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    7,
+    4,
+    5,
+    [
+     "English | 中文"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    13,
+    5,
+    11
+   ],
+   [
+    "replace",
+    13,
+    65,
+    11,
+    12,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    68,
+    12,
+    15
+   ],
+   [
+    "replace",
+    68,
+    72,
+    15,
+    19,
+    [
+     " - Sits at the top of Tab 1 (`Current`), powered by zero-dependency Canvas 2D (`pixel_office.js`), rendering a **`32×32` Main Cat** alongside **`24×24` Subagent/Swarm Cats** across **10 model-specific personas** (`Gemini Carbon`, `Gemini Neon`, `Gemini Argon`, `Gemini Hydrogen`, `Gemini Helium`, `Gemini 3.1 Pro`, `Gemini 3.8 Flash`, `Claude Opus 5.5`, `Claude Sonnet 5.5`, `GPT-OSS 120B`) plus an **`Auto` fallback cat** (`176` lazily baked offscreen sprites), with concise short nameplates (`Carbon`, `Neon`, `Argon`, `Hydrogen`, `Helium`, etc., without `4`).",
+     " - Uses **round-scoped subagent filtering** (`selectRoundChildren`) paired with a **`1 Main + Max 8 Subagents`** workstation cap: displays only active/current-round subagents while working — or the last completed round plus alive/standing workers when idle — hiding older retired subagents from prior rounds while retaining full history in the breakdown table below; when the displayed round exceeds 8 workers, shows a clickable **`+N`** archive pill in the bottom-right corner that expands and smoothly scrolls to the subagent/model list.",
+     " - Animates each workstation live (`GENERATING` typing speed driven by `tok/s`, `RUNNING_TOOLS` floating `activeToolLabel` bubble, `IDLE`, and `ENDED` sleeping sprite with `zZ`) and automatically pauses at `0 fps` when hidden, on another tab, or collapsed.",
+     " - Clicking any cat opens a crisp **`48×48` pixel portrait inspector badge** showing agent role (`Main` / `Swarm` / `Subagent`), a clean canonical model pill (without cat nicknames or trait descriptions), live status alongside the raw model slug (`● Idle gemini-flash-worker-agy`), live metrics (`Ctx`, `tok/s`, `Out`, Cost), and quick jump buttons (`Inspect` / `Open Chat` / `Back to Current`), paired with a persisted **Collapse/Expand (`Collapse` / `Expand`)** header toggle."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    19,
+    20
+   ],
+   [
+    "replace",
+    73,
+    75,
+    20,
+    22,
+    [
+     " - Tracks current generation state (`Generating` with a live timer, `Tools` with progress, or `Idle`) and active model switches, displaying the unified canonical model name in the header pill with raw slug details on hover.",
+     " - Calculates latest `tok/s`, weighted average, peak speed, and a 20-step sparkline per active model using actual step completion timestamps from SQLite."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    22,
+    23
+   ],
+   [
+    "replace",
+    76,
+    78,
+    23,
+    25,
+    [
+     " - Shows current context usage (`input + cache read`) against configurable defaults of **`409.6k` (`409,600`, 80% `WARNING`) alert limit** and **`512k` (`512,000`) max window** (`471.04k` / 92% `CRITICAL`), automatically migrating untouched legacy defaults while preserving custom limits.",
+     " - Includes a **`⚡ Compact`** button in the Context card header that copies `/compact` to the clipboard so you can compress long conversations at the right time."
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    25,
+    26
+   ],
+   [
+    "replace",
+    79,
+    83,
+    26,
+    30,
+    [
+     " - Breaks down uncached input, cache read, **per-model cache hit rate (`Hit %` / `命中率`)**, output tokens, and total token consumption per session. Main conversations let you toggle between **With Subagents** and **Main Only**; when inspecting an individual subagent/swarm worker or Side Question directly, Equivalent Cost stays isolated to that session's own steps (**Subagent Only** / **Side Question Only**) without pulling in parent or sibling usage. Model breakdown tables display **`Hit %`** right after `Cache` (with `Cache Read / Total Input (%)` hover tooltips and tiered color cues) and support clickable **Total** and **Cost** column sorting.",
+     " - Implements **Scheme A canonical model attribution & merging**: unifies `Orchestrator (Neon)` and `gemini-4-neon` / `gemini-pro-orchestrator-neon` (SQLite enum IDs `1532`/`1533`/`1535`/`1537`) under first-class **`Gemini Neon`** alongside `Gemini Carbon` (tightened matching so Neon and Helium never collide), `Gemini Argon`, `Gemini Hydrogen`, **`Gemini Helium`** (SQLite enum ID `1559`, `Orchestrator (Helium)` / `gemini-helium`), `Gemini 3.1 Pro`, `Gemini 3.8 Flash`, `Claude Opus 5.5`, `Claude Sonnet 5.5`, `GPT-OSS 120B`, and `Auto`. Routes `gemini-flash-worker-agy` via SQLite official `displayModel` first (`Gemini 4 Hydrogen (Orchestrator)` -> `Gemini Hydrogen`, historical `Gemini Flash` -> `Gemini 3.8 Flash`), merges variant slugs under unified canonical names without `4` across the header pill and Tab 1 & Tab 2 model distribution tables (while keeping unknown new models in independent rows and internal `gemini-4-*` profile IDs stable), and preserves underlying raw slugs in row hover tooltips and Pixel Inspector status lines.",
+     " - Includes a one-click **`🧾 Checkout`** button on the Equivalent Cost card that renders a high-DPI `3x` thermal-style **Session Receipt** (`PNG`) via `receipt.js` and copies it directly to your clipboard (`navigator.clipboard.write`, with automatic Sidecar `POST /api/copy-receipt` OS-native clipboard fallback inside Antigravity's Aux Pane) — complete with **Today / All-Time** scope and **Compact / Full** itemization switches, merged active session duration, primary model, subagent & compaction counts, and adaptive **EN / ZH** language and **USD / CNY** currency formatting.",
+     " - Automatically detects your monthly plan from models used over the past 14 days (`Jio AI Pro`, `Google AI Pro`, `Ultra 5x`, `Ultra 20x`, or manual `Free` / custom fee) and compares API equivalent cost across `USD` and `CNY`."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    30,
+    31
+   ],
+   [
+    "replace",
+    84,
+    87,
+    31,
+    34,
+    [
+     " - Prioritizes active workers (`Generating` and `Tools` first, then most recently updated) and folds large subagent or swarm rosters to the **Top 5** most recently active entries by default, with one-click expansion into a **`400px` scrollable** list that preserves scroll position across live updates.",
+     " - Displays each worker's relative last-active time, active tool labels, and an **`● Ended`** badge for terminated subagents and killed swarm workers.",
+     " - Uses fixed 43-char SHA-256 snapshot ETags to prevent `HTTP 431` request header overflows on large rosters (75+ workers)."
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    34,
+    35
+   ],
+   [
+    "replace",
+    88,
+    91,
+    35,
+    38,
+    [
+     " - Automatically displays an independent **Side Questions** summary card at the bottom of Current Session whenever the active chat has linked Antigravity Side Questions (auto-hidden when none exist), extracting official titles from `conversation_summaries.db` (`conversation_parents` + Protobuf `raw_summary` `field 15.17`/`15.18`) and sorting by live activity with **Top-5** folding into a **`400px` scrollable** list (preserving scroll position across live polls).",
+     " - Computes strictly fork-deduplicated incremental steps, tokens, cache hit rate, and cost per side question (excluding cloned parent history via `isClonedFromParent` and parent `botId` sets so main-session totals and checkout receipts stay clean).",
+     " - Provides a one-click **`↗ Open`** button on each row to jump straight into that Side Question in Antigravity, while clicking any row inspects it inside Token Monitor with a **`Side Q`** badge, **`Side Question Only`** isolated billing, and a **`← Back to Main Chat`** header banner button."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    38,
+    39
+   ],
+   [
+    "replace",
+    92,
+    95,
+    39,
+    42,
+    [
+     " - Syncs official model lists, Paid Tier token pricing (including Google Markdoc `<noscript><pre>` SPA extraction on `ai.google.dev`, `models.dev`, and `litellm` fallback into `pricing_cache.json` `v3` with non-destructive `v1`/`v2` self-healing migration), and `USD / CNY` ECB reference exchange rates once per day when opened, caching results locally with a `↻ Sync Now` button and offline fallback (`8s` timeout).",
+     " - Built-in Gemini element-family rates match Google Standard Paid Tier flat 1M-context pricing (`longContextTier: false`) with 95% cache discounts (`Gemini Neon` `$3.00`/`$0.15`/`$15.00`, `Gemini Carbon`/`Argon` `$2.00`/`$0.10`/`$10.00`, `Gemini Hydrogen`/`Helium` `$1.50`/`$0.075`/`$7.50`), while `Gemini 3.1 Pro` preserves `>200k` tiering (`×2` / `×1.5`).",
+     " - Custom per-model price edits (`*`) and manual FX rate locks always take priority over auto-synced defaults, and clicking any row in the rate table loads that model for quick editing."
+    ]
+   ],
+   [
+    "equal",
+    95,
+    96,
+    42,
+    43
+   ],
+   [
+    "replace",
+    96,
+    98,
+    43,
+    45,
+    [
+     " - Aggregates usage across **Today** (24-hour bars), **7 Days**, **30 Days**, and **All Time** with two-line KPI summaries (active days / archived sessions and daily average / output tokens) in horizontally scrollable, mouse-draggable trend charts with a compact left Y-axis and a unified canonical model breakdown table featuring the per-model **`Hit %` (`命中率`)** column right after `Cache` (with `Cache Read / Total Input (%)` hover tooltips) plus clickable **Total** / **Cost** sorting (with raw model slugs surfaced in row tooltips).",
+     " - Deduplicates forked, branched, and rewound conversations so inherited history is never double-counted, triggers child-fork rebuilds only on actual parent rewinds, normalizes `0`-byte `-wal` cache keys, falls back cleanly on `250ms` read-only SQLite lock waits, and maintains fast `20s` incremental active-only ledger sync plus `WeakMap` global summary caching via `usage_ledger.json` schema `v6` (supporting optional Exact Routed Slug table splitting in Settings with identical totals)."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    45,
+    46
+   ],
+   [
+    "replace",
+    99,
+    102,
+    46,
+    49,
+    [
+     " - Switch between **English** and **Chinese** (`EN / 中`) in one click from the top bar.",
+     " - Choose between `K / M / B`, `万 / 亿`, exact integers (`1,234,567`), or fixed `M` token units.",
+     " - Live metric numbers and progress/trend bars update with zero-layout-shift transitions (inline-grid per-digit slot rolling for matching lengths, whole-value swaps on unit or digit-count changes, fixed-row cards with per-card memoization, respecting `prefers-reduced-motion` and snapping immediately when switching language or conversations)."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    49,
+    50
+   ],
+   [
+    "replace",
+    103,
+    107,
+    50,
+    54,
+    [
+     " - Automatically detects HTTP/HTTPS proxies in priority order: `AGY_TOKEN_MONITOR_PROXY` -> `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` -> OS system proxy (Windows `Internet Settings` registry and macOS `scutil --proxy`) -> Windows `HKCU\\Environment` user environment fallback (with `%SystemRoot%\\System32\\reg.exe` fallback on `ENOENT`).",
+     " - Uses a `4000ms` OS lookup timeout (`DEFAULT_OS_LOOKUP_TIMEOUT_MS`) with non-blocking async `refreshAsync()` on startup and network actions (never blocking `/api/snapshot`), enforces a `30s` failed-lookup cooldown (`DEFAULT_FAILED_LOOKUP_COOLDOWN_MS`), and classifies transient process/lookup errors (`ETIMEDOUT`, `EAGAIN`, `ENOMEM`, `ENOBUFS`, `ENOENT`, killed/signal) separately from missing registry keys so `100%` CPU spikes never cache transient probe failures (`lastResolvedAtMs = null`) and never downgrade an already active working proxy to `direct` (rebuilding the pool on the active proxy instead).",
+     " - Safely ignores unsupported schemes such as `socks5://` without crashing `EnvHttpProxyAgent`, guarantees loopback addresses (`127.0.0.1`, `localhost`, `::1`) remain in `NO_PROXY`, caches valid detection for 5 minutes during snapshots, automatically rebuilds the HTTP proxy connection pool every 15 minutes, and performs a forced connection pool rebuild (draining/closing stale `undici` dispatchers) on manual pricing sync, update check, or update apply actions.",
+     " - Recovers from transport/timeout failures by switching to a live OS proxy if an inherited environment proxy drifted, or rebuilding the current proxy pool — without ever bypassing an explicitly configured proxy to `direct`."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    54,
+    55
+   ],
+   [
+    "replace",
+    108,
+    112,
+    55,
+    59,
+    [
+     " - Checks for new versions automatically on startup and every 4 hours (plus manual check in Settings, which automatically retries past a failed in-flight background check) across 3 fallback channels — GitHub Releases API (`12s` timeout, ETag `304` cached), GitHub Releases web redirect (`releases/latest`, `8s`), and jsDelivr package metadata (`8s`) — and lets you preview clean EN/ZH release notes or skip a release tag directly in the panel.",
+     " - Uses plain-language prompts (`Update Now`, `Updating…`, clear user-friendly failure/rate-limit notices), fixes nested inline Markdown rendering inside `**bold**` spans so `` `code` `` no longer displays literal backticks, and automatically strips installation instructions, verification/checksum sections, and standalone SHA-256 lines from the localized release-notes modal.",
+     " - Supports one-click SHA-256 verified `.zip` updates (`30s` download timeout, `45 × 3.5s` sidecar restart wait) while keeping local settings and usage history intact; when a primary check or `.zip` download fails or times out due to network or transport errors, triggers proxy recovery before switching to fallback channels or jsDelivr CDN (`cdn.jsdelivr.net` / `fastly.jsdelivr.net`, `15s` per-file timeout) with per-file Base64 SHA-256 verification before atomic installation.",
+     " - Shows distinct warning (amber) and error (rose) toast banners with localized diagnostics for timeouts, HTTP `403`/`429` rate limits, and network/proxy errors across update, pricing sync, preference save, and `/compact` copy actions, and keeps recent check failure status visible in Settings with active proxy/direct-mode diagnostics in its hover tooltip."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    117,
+    59,
+    64
+   ],
+   [
+    "replace",
+    117,
+    118,
+    64,
+    65,
+    [
+     "Download `agy-token-monitor-v0.5.6.zip` from GitHub Releases and extract the `agy-token-monitor` folder into:"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    135,
+    65,
+    82
+   ],
+   [
+    "replace",
+    135,
+    137,
+    82,
+    84,
+    [
+     "1. Open `Token Monitor` in Antigravity Customizations and enable the plugin (takes effect immediately without restart).",
+     "2. Click the `+` button in the right Auxiliary Pane bar and select **Token Monitor** (or click `Token Monitor` when surfaced in chat)."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    144,
+    84,
+    91
+   ],
+   [
+    "replace",
+    144,
+    168,
+    91,
+    92,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    184,
+    92,
+    108
+   ],
+   [
+    "delete",
+    184,
+    186,
+    108,
+    108
+   ],
+   [
+    "equal",
+    186,
+    191,
+    108,
+    113
+   ],
+   [
+    "replace",
+    191,
+    243,
+    113,
+    114,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    246,
+    114,
+    117
+   ],
+   [
+    "replace",
+    246,
+    250,
+    117,
+    121,
+    [
+     " - 位于当前会话（Tab 1）顶部，基于零依赖 Canvas 2D（`pixel_office.js`）实时绘制 **`32×32` 主猫** 与 **`24×24` 子代理/Swarm 猫咪**，覆盖 **10 种模型专属人格**（`Gemini Carbon`、`Gemini Neon`、`Gemini Argon`、`Gemini Hydrogen`、`Gemini Helium`、`Gemini 3.1 Pro`、`Gemini 3.8 Flash`、`Claude Opus 5.5`、`Claude Sonnet 5.5`、`GPT-OSS 120B`）与 **`Auto` 默认猫**（共 `176` 帧懒加载离屏精灵缓存），画布短名牌精简不含 `4`（如 `Carbon`、`Neon`、`Argon`、`Hydrogen`、`Helium`）。",
+     " - 采用**按轮次过滤（`selectRoundChildren`）+ `1 主 + 最多 8 子`**工位上限约束：会话进行中仅显示当前轮次与仍在工作的子代理，空闲时仅显示上一轮已完结子代理与常驻存活节点，自动隐藏更早轮次已结束的历史子代理，同时在下方子代理/模型明细表中保留完整历史；当当前展示轮次节点超过 8 个时，右下角显示可点击的 **`+N`** 溢出胶囊并平滑跳转至下方列表。",
+     " - 实时驱动每只猫咪状态动画（`GENERATING` 随 `tok/s` 动态调整敲键盘节奏、`RUNNING_TOOLS` 顶部悬浮工具气泡显示 `activeToolLabel`、`IDLE` 待机、`ENDED` 关屏休眠与 `zZ` 气泡），在页面隐藏、切换至历史统计页或收起工位时自动停止计时（`0 fps`、`0% CPU`）。",
+     " - 点击任意猫咪可打开精简的 **`48×48` 高清像素头像详情卡**，展示节点名称与角色（`Main` / `Swarm` / `Subagent`）、干净的规范模型徽章（仅含颜色圆点与规范模型名，不含猫咪绰号或毛色描述）、状态行右侧保留原始 model slug（如 `● 待命中 gemini-flash-worker-agy`）、实时指标（`Ctx`、`tok/s`、`Out`、费用）以及快捷按钮（子代理支持 **`监控详情`** 与 **`打开会话`**，查看子节点时主工位支持 **`返回当前对话`**），卡片右上角提供状态持久化的 **收起 / 展开** 按钮。"
+    ]
+   ],
+   [
+    "equal",
+    250,
+    251,
+    121,
+    122
+   ],
+   [
+    "replace",
+    251,
+    253,
+    122,
+    124,
+    [
+     " - 实时显示当前对话状态（生成计时、工具执行进度或空闲）及顶部规范模型胶囊（悬停提示中保留原始 model slug）。",
+     " - 基于 SQLite 步骤完成时间戳计算最新 `tok/s`、加权均速、峰值与近 20 步趋势，避免流式写入时间戳造成的测速虚高，并按当前模型独立统计。"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    254,
+    124,
+    125
+   ],
+   [
+    "replace",
+    254,
+    256,
+    125,
+    127,
+    [
+     " - 直观显示当前对话上下文占用（`input + cache read`）、缓存命中率及上下文增长最快的 Top 5 步骤；默认使用 **`409.6k`（`409,600`，80% `WARNING`）提醒线**与 **`512k`（`512,000`）最大窗口**（`471.04k` / 92% `CRITICAL`），支持自定义配置，且自动迁移未自定义的旧版默认值。",
+     " - 卡片右上角提供 **`⚡ 压缩 /compact`** 按钮，点击即可复制 `/compact` 命令，方便在上下文接近上限时快速压缩。"
+    ]
+   ],
+   [
+    "equal",
+    256,
+    257,
+    127,
+    128
+   ],
+   [
+    "replace",
+    257,
+    261,
+    128,
+    132,
+    [
+     " - 统计单次会话的未缓存输入、缓存读取、**分模型缓存命中率（`命中率` / `Hit %`）**、累计输出与**总 Token 消耗**：主对话可在「含子代理」与「仅主对话」间切换，直接查看单个子代理/Swarm Worker 或支线问题时会自动切换为「子代理独立计费」/「支线独立计费」，仅统计该会话自身用量而不混入主对话或兄弟节点；模型用量分布表在 `缓存` 列右侧展示 **`命中率`（`Hit %`）** 列（带分级配色与 `缓存读取 / 总输入 (%)` 悬停提示），并支持点击 **总计** 和 **费用** 列头升降序排列。",
+     " - 采用 **Scheme A 规范模型归因与合并策略**：将 `Orchestrator (Neon)` 与 `gemini-4-neon` / `gemini-pro-orchestrator-neon`（SQLite 枚举 ID `1532`/`1533`/`1535`/`1537`）统一归类为独立的一等模型 **`Gemini Neon`**（并收紧 Carbon 正则以防与 Neon / Helium 误判），新增 **`Gemini Helium`**（SQLite 枚举 ID `1559`，`Orchestrator (Helium)` / `gemini-helium`）；`gemini-flash-worker-agy` 优先遵循 SQLite 官方 `displayModel`（`Gemini 4 Hydrogen (Orchestrator)` 归入 **`Gemini Hydrogen`**，历史 `Gemini Flash` 归入 **`Gemini 3.8 Flash`**）。Tab 1 / Tab 2 模型用量明细表与顶部模型胶囊统一展示去除 `4` 的规范名称（`Gemini Neon`、`Gemini Carbon`、`Gemini Argon`、`Gemini Hydrogen`、`Gemini Helium` 等，内部 `gemini-4-*` 档案 ID 保持稳定）并合并同档位变体 slug（未知新模型仍独立成行不混入 `Auto`），同时在表格行悬停提示与像素详情卡状态行保留原始 slug 便于核对。",
+     " - 等效花费卡片提供一键 **`🧾 结账`** 按钮，基于 `receipt.js` 渲染高清 `3x` 账单式**收工票根（`PNG`）**并直接一键复制图片至系统剪贴板（优先调用 `navigator.clipboard.write`，在 Antigravity 辅助面板受限环境中自动回退至 Sidecar `POST /api/copy-receipt` 原生系统剪贴板写入）；内置 **今日收工 / 全程累计** 统计范围与 **精简 / 完整** 明细模式切换，自动汇总有效会话时长、主力模型、子代理数、压缩次数及分项费用，并随当前界面自适应 **中 / 英** 文案与 **USD / CNY** 币种。",
+     " - 支持 `USD` / `CNY` 折算，基于近 14 天实际使用的模型自动识别订阅方案（`Jio AI Pro`、`Google AI Pro`、`Ultra 5x`、`Ultra 20x`），也支持手动选择 `Free` 或自定义月费进行回本对比。"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    262,
+    132,
+    133
+   ],
+   [
+    "replace",
+    262,
+    265,
+    133,
+    136,
+    [
+     " - 按活跃优先级（生成中、工具调用中优先，其次按最近更新时间倒序）排列子代理与 Swarm Worker；超过 5 个节点时默认折叠展示最近活跃的 **Top 5**，支持一键展开为 **`400px` 可滚动列表**并在实时刷新时保持滚动位置。",
+     " - 每行显示节点相对活跃时间、当前工具标签，并对已终止的子代理及已销毁（killed）的 Swarm Worker 明确标注 **`● 已结束`** 状态徽章。",
+     " - 采用固定 43 字符 SHA-256 快照 ETag 摘要，避免超大规模子代理 / Swarm 节点列表（75+ 并发节点）触发 `HTTP 431` 请求头过大错误。"
+    ]
+   ],
+   [
+    "equal",
+    265,
+    266,
+    136,
+    137
+   ],
+   [
+    "replace",
+    266,
+    269,
+    137,
+    140,
+    [
+     " - 当当前会话包含关联的 Antigravity 支线问题时，在当前会话（Tab 1）底部自动展示独立的 **支线问题（Side Questions）** 汇总卡片（无支线时自动隐藏），从 `conversation_summaries.db`（`conversation_parents` 与 Protobuf `raw_summary` `field 15.17`/`15.18`）提取官方支线标题，按实时活跃度排序并在超过 5 条时默认折叠展示 **Top 5**（支持展开为 **`400px` 可滚动列表**且在实时轮询中保持滚动位置）。",
+     " - 对每条支线严格执行分支去重（剔除克隆自主对话的历史步骤与父 `botId`），仅汇总支线自身的增量步数、Token、缓存命中率与费用，且不污染主会话总计与结账收工票根。",
+     " - 每行内置一键 **`↗ 打开会话`** 按钮直接在 Antigravity 中打开该支线对话；点击整行可在 Token Monitor 面板内独立查看详情，配合 **`支线问题`** 徽章、**`支线独立计费`** 费用隔离及顶部 **`← 返回主对话`** 横幅按钮。"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    270,
+    140,
+    141
+   ],
+   [
+    "replace",
+    270,
+    273,
+    141,
+    144,
+    [
+     " - 每天首次打开面板时自动同步现役模型单价与实时 `USD / CNY` 汇率（支持 `ai.google.dev` Google Markdoc `<noscript><pre>` 页面提取、`models.dev`、`litellm` 兜底及欧洲央行参考汇率，落盘至 `pricing_cache.json` `v3` 并支持 `v1`/`v2` 无损自动修复迁移），支持离线缓存回退（`8s` 超时）与 **`↻ 立即同步`** 按钮。",
+     " - 内置 Gemini 元素系标准付费档费率采用 1M 统一上下文单价（`longContextTier: false`）与 95% 缓存折扣（`Gemini Neon` `$3.00`/`$0.15`/`$15.00`、`Gemini Carbon`/`Argon` `$2.00`/`$0.10`/`$10.00`、`Gemini Hydrogen`/`Helium` `$1.50`/`$0.075`/`$7.50`），`Gemini 3.1 Pro` 保留 `>200k` 阶梯（`×2` / `×1.5`）。",
+     " - 手动修改过的模型单价（带 `*` 标记）与手动固定汇率始终优先于自动同步值；展开下方费率表后可直接点击任意模型行切换编辑。"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    144,
+    145
+   ],
+   [
+    "replace",
+    274,
+    276,
+    145,
+    147,
+    [
+     " - 支持查看 **今日**（24 小时分时）、**近 7 天**、**近 30 天** 与 **全部历史** 用量趋势，概览 KPI 采用双行摘要展示（含已归档会话数与日均/输出用量），柱状图左侧固定显示紧凑 Y 轴刻度并支持鼠标按住横向拖动与滚轮横滑；周期模型明细表同样按规范名称合并展示（悬停提示显示合并的原始 slug），内置分模型 **`命中率`（`Hit %`）** 列（位于 `缓存` 列右侧，悬停显示 `缓存读取 / 总输入 (%)`）并支持点击 **总计 / 费用** 列头排序。",
+     " - 自动识别分支（Fork）、并行对比及回退重生的会话，避免继承的历史步骤被重复计费，且仅在父会话真正回退时按需重建子分支；对零字节 `-wal` 文件归一化、`250ms` 只读 SQLite 锁优雅回退、`20s` 活跃会话快速增量账本扫描与 `WeakMap` 全局汇总缓存全面优化响应速度，`usage_ledger.json`（`v6`）在启动时自动无损重建历史模型归因与每日按原始路由型号分桶（支持在设置中切换为具体路由型号拆分明细表且总计完全一致）。"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    147,
+    148
+   ],
+   [
+    "replace",
+    277,
+    280,
+    148,
+    151,
+    [
+     " - 顶部栏设置按钮旁支持一键切换 **中文 / 英文**（`EN / 中`）。",
+     " - 支持 `K / M / B`、`万 / 亿`、精确整数（`1,234,567`）和固定 `M` 四种 Token 显示单位。",
+     " - 指标数值与进度条、柱状图更新时采用零布局抖动平滑过渡（同位数采用内联网格逐位滚动，跨单位或位数变化时整值平滑替换，固定行高卡片配合按卡缓存避免无变化重绘；遵循系统 `prefers-reduced-motion` 设置，切换语言或会话时直接刷新）。"
+    ]
+   ],
+   [
+    "equal",
+    280,
+    281,
+    151,
+    152
+   ],
+   [
+    "replace",
+    281,
+    285,
+    152,
+    156,
+    [
+     " - 按优先级自动识别 HTTP/HTTPS 代理：`AGY_TOKEN_MONITOR_PROXY` → 标准环境变量（`HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY`）→ 操作系统代理（Windows `Internet Settings` 注册表与 macOS `scutil --proxy`）→ Windows 用户环境变量注册表 `HKCU\\Environment` 兜底（并在 `reg.exe` 缺失于 `PATH` 时回退至 `%SystemRoot%\\System32\\reg.exe`）。",
+     " - 系统代理探测采用非阻塞异步 `refreshAsync()`（`4000ms` 超时 `DEFAULT_OS_LOOKUP_TIMEOUT_MS`）与 `30s` 失败冷却（`DEFAULT_FAILED_LOOKUP_COOLDOWN_MS`），彻底从 `/api/snapshot` 热路径移除同步系统探测；精确区分瞬态进程/超时错误（`ETIMEDOUT`、`EAGAIN`、`ENOMEM`、`ENOBUFS`、`ENOENT`、killed/signal）与正常的注册表项缺失，在 `100%` 高 CPU 满载场景下，瞬态探测失败不会锁入 5 分钟缓存（`lastResolvedAtMs = null`），且若当前已有可用代理则绝不降级为直连（仅基于现有代理重建连接池）。",
+     " - 安全忽略 `socks5://` 等不支持的代理协议以避免请求异常，自动确保 `127.0.0.1`、`localhost`、`::1` 留在 `NO_PROXY` 中；有效快照轮询每 5 分钟缓存一次代理状态，代理连接池每 15 分钟自动重建，手动同步价格、检查更新或执行更新时会强制重建连接池并优雅关闭旧连接池（drain/close）。",
+     " - 当出现超时或网络传输失败且继承的环境变量代理与实时系统代理不一致（代理漂移）时，自动切换至实时系统代理或强制重建当前连接池，且严禁将显式配置的代理绕过为直连。"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    286,
+    156,
+    157
+   ],
+   [
+    "replace",
+    286,
+    290,
+    157,
+    161,
+    [
+     " - 启动时及每 4 小时自动检测新版本（也可在设置中手动检查，且手动点击若恰好遇到失败的后台检测会自动跳过旧结果重新发起请求），依次支持 GitHub Releases API（`12s` 超时，支持 ETag `304`）、GitHub Releases 网页跳转（`releases/latest`，`8s` 超时）与 jsDelivr 包元数据（`8s` 超时）三通道兜底，并可在面板内直接预览中/英更新说明或跳过当前版本。",
+     " - 全程采用通俗易懂的更新引导与提示文案（`立即更新` / `正在更新…` 及清晰友好的限流/失败说明），修复 `**粗体**` 中嵌套 `` `行内代码` `` 时显示原始反引号的 Markdown 渲染瑕疵，并在中/英更新说明预览中自动隐藏安装方式、文件校验/技术细节段落及独立的 SHA-256 校验行。",
+     " - 支持经 SHA-256 校验的一键 `.zip` 更新（`30s` 下载超时，Sidecar 重启等待提升至 `45 × 3.5s`），更新过程完整保留本地配置与历史用量记录；当主检测通道或主压缩包下载因超时/网络失败时，先触发代理自愈恢复再切换至兜底通道或 jsDelivr CDN（`cdn.jsdelivr.net` / `fastly.jsdelivr.net`，单文件 `15s` 超时），逐文件校验 Base64 SHA-256 哈希后再执行原子替换。",
+     " - 为检查更新、安装更新、价格同步、设置保存及 `/compact` 复制失败提供独立配色的警告（琥珀色）与错误（玫瑰红）提示条，并将超时、HTTP `403`/`429` 限流与网络/代理异常转译为本地化诊断提示，同时在设置面板保留最近一次检测失败状态，并在其悬停提示（tooltip）中展示当前生效代理源/地址或直连模式诊断信息。"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    295,
+    161,
+    166
+   ],
+   [
+    "replace",
+    295,
+    296,
+    166,
+    167,
+    [
+     "前往 GitHub Releases 下载 `agy-token-monitor-v0.5.6.zip`，将其中的 `agy-token-monitor` 文件夹解压至："
+    ]
+   ],
+   [
+    "equal",
+    296,
+    313,
+    167,
+    184
+   ],
+   [
+    "replace",
+    313,
+    315,
+    184,
+    186,
+    [
+     "1. 在 Antigravity 的 Customizations 页面打开 `Token Monitor` 并开启插件（即时生效，无需重启）。",
+     "2. 点击右侧辅助面板顶部的 `+` 号选择 **Token Monitor** 打开面板（或直接点击对话中的 `Token Monitor` 链接）。"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    322,
+    186,
+    193
+   ],
+   [
+    "replace",
+    322,
+    346,
+    193,
+    194,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    361,
+    194,
+    209
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "930639ce743f+2": {
+  "fn": "tabishahmad17/FinTrack",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "CI tests"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    11,
+    3,
+    11
+   ],
+   [
+    "replace",
+    11,
+    14,
+    11,
+    14,
+    [
+     "- **FinTrack Web App (React)** — modern interface with light/dark themes",
+     "- Original Streamlit App — retained Python-based interface",
+     "- REST API Documentation"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    21,
+    14,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "FinTrack React dashboard"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    25,
+    22,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     "FinTrack React dark dashboard"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    26,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     "More React screenshots and setup instructions"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    33,
+    28,
+    33
+   ],
+   [
+    "replace",
+    33,
+    34,
+    33,
+    34,
+    [
+     "FinTrack financial overview dashboard"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    37,
+    34,
+    37
+   ],
+   [
+    "replace",
+    37,
+    38,
+    37,
+    38,
+    [
+     "FinTrack monthly budget report"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    54,
+    38,
+    54
+   ],
+   [
+    "replace",
+    54,
+    55,
+    54,
+    55,
+    [
+     "|Component|Technology|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    56,
+    55,
+    56
+   ],
+   [
+    "replace",
+    56,
+    68,
+    56,
+    68,
+    [
+     "|Programming|Python, OOP|",
+     "|Frontend|React, Vite, JavaScript, CSS; original Streamlit interface|",
+     "|Backend|FastAPI, REST API|",
+     "|Database|MySQL, TiDB Cloud|",
+     "|Analytics|SQL, Pandas|",
+     "|Visualization|Recharts (React), Plotly (Streamlit)|",
+     "|UI & Animation|Lucide Icons, Motion|",
+     "|Authentication|Argon2, Bearer Tokens|",
+     "|Email Verification|Brevo API|",
+     "|Testing|unittest, Node.js test runner, Playwright, GitHub Actions|",
+     "|Deployment|Vercel (React), Render (API), Streamlit Community Cloud|",
+     "|Version Control|Git, GitHub|"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    75,
+    68,
+    75
+   ],
+   [
+    "replace",
+    75,
+    81,
+    75,
+    76,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    95,
+    76,
+    90
+   ],
+   [
+    "delete",
+    95,
+    96,
+    90,
+    90
+   ],
+   [
+    "equal",
+    96,
+    102,
+    90,
+    96
+   ],
+   [
+    "replace",
+    102,
+    140,
+    96,
+    97,
+    [
+     "…（38 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    168,
+    97,
+    125
+   ],
+   [
+    "replace",
+    168,
+    170,
+    125,
+    127,
+    [
+     "- Health endpoint for backend availability",
+     "- Readiness endpoint for database connectivity"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    186,
+    127,
+    143
+   ],
+   [
+    "replace",
+    186,
+    187,
+    143,
+    144,
+    [
+     "The demo uses local sample data. The personal workspace calls the deployed Render API through Vite's proxy. No database credentials or email API keys are needed in the React frontend. See web-ui/README.md for details."
+    ]
+   ],
+   [
+    "equal",
+    187,
+    239,
+    144,
+    196
+   ],
+   [
+    "replace",
+    239,
+    240,
+    196,
+    197,
+    [
+     "GitHub"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

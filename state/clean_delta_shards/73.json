@@ -57561,5 +57561,1551 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "856f20d3b468+2": {
+  "fn": "comicchang/xpeng-mate",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "XPengMate — 小鹏版 TeslaMate"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    7,
+    2,
+    3,
+    [
+     " 简体中文 · English"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    3,
+    4
+   ],
+   [
+    "replace",
+    8,
+    16,
+    4,
+    10,
+    [
+     " CI",
+     " HACS & hassfest",
+     " Release",
+     " License: MIT",
+     " Python 3.9+",
+     " Home Assistant HACS"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    21,
+    10,
+    15
+   ],
+   [
+    "replace",
+    21,
+    22,
+    15,
+    16,
+    [
+     "> **非官方开源项目**（MIT License），与小鹏汽车无任何隶属、授权或背书关系。仅限用于你本人拥有的车辆与账号，详见免责声明。"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    16,
+    17
+   ],
+   [
+    "replace",
+    23,
+    26,
+    17,
+    18,
+    [
+     "文档导航：核心库说明 · 系统架构 · 移动端协议研究 · 从 APK/IPA 自提取 · 自提取脚本 · 米家/小爱桥接 · 设备窗口操作单 · 脱敏与红线政策 · 路线图 · 变更日志 · 贡献指南 · 安全策略 · NOTICE"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    31,
+    18,
+    23
+   ],
+   [
+    "replace",
+    31,
+    33,
+    23,
+    25,
+    [
+     " - `xpengmate serve`（及 `docker compose --profile web`）：零第三方依赖只读 Web 看板，提供 `/`（实时离线 HTML 报表）、`/api/status`（只读 JSON 状态）与 `/healthz`。",
+     " - `xpengmate html`：单文件自包含内联 SVG 报表（零脚本/零外链），涵盖里程、SoC、能耗分桶、驻车耗电、**四轮胎压多曲线趋势**、**充电功率/SoC 采样曲线**及**最近行程等比离线 SVG 轨迹图**。"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    35,
+    25,
+    27
+   ],
+   [
+    "replace",
+    35,
+    42,
+    27,
+    34,
+    [
+     " - `--auto-refresh`：遇 token 过期错误按 `TokenRefresher` / `decide_refresh_failure` 轮换凭据并原子写回 `0600` JSON 或 Vault（瞬时断网保活，不误删 90 天刷新令牌）。",
+     " - `--sampler-interval`：接入 `SamplingPolicy` 自适应采样（充电缩短间隔、空闲拉长间隔、带抖动与相位错开）。",
+     " - `--geofence-file` & `--geofence-coord-system {wgs84,gcj02}`：本地地理围栏进出事件计算（内置纯标准库 GCJ-02 ↔ WGS84 坐标转换，坐标不出本机），配套 `xpengmate geofence {list,add,remove}` 管理 `0600` 围栏文件。",
+     " - `--prune-days`：每轮自动按保留期清理运行期快照（行程/充电/能耗永久保留）。",
+     " - `--mqtt-broker` / `--mqtt-alias`：可选发布状态、可用性（LWT）与 Home Assistant MQTT Discovery 到自有 broker。",
+     " - `--mqtt-subscribe-topics`：可选订阅自有 broker 推送（接入 `mqtt_reconnect` 指数退避），解析状态/胎压（`tire_fl/fr/rl/rr`，单位 `unverified`）落库合并，并把含 `msg_id` 的回执喂给 `CarLink`。",
+     "- **零内置厂商密钥 + 自提取脚本 + 加密 Vault**：本仓库**不分发**任何厂商签名密钥或用户令牌，提供 `scripts/extract/` 工具集让用户直接从**自己的 APK / IPA / 设备备份**提取所需配置；支持**未加密 iOS 备份离线抽取（`import-backup`，免越狱）**、越狱 iOS App Group plist 解密、手动 JSON / `.env`，以及 AES-256-GCM 外部主密钥加密 **Vault**（`import-vault` / `vault-status`）。"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    34,
+    35
+   ],
+   [
+    "replace",
+    43,
+    46,
+    35,
+    38,
+    [
+     " - **`sqlite` 本地只读桥接模式**：直接只读读取 `xpengmate.db` 最新车况与四轮胎压，零额外网络调用，让 HA 实体即时显示真实采集数据。",
+     " - **`offline` 离线预览模式**：仅做本地配置校验，返回脱敏 dry-run 预览。",
+     " - **显式控车面 + `ControlGate` 安全闸门**：8 个控车服务（寻车、鸣笛、双闪、开关后备箱、远程启动、启停充电）与 `lock` / `climate` / `switch` 实体方法，前置 `ControlGate`（`XPENG_CONTROL_ENABLED` + `XPENG_CONTROL_ALLOW` 默认停发）及 `CarLink` 值方向回执确认。"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    38,
+    39
+   ],
+   [
+    "delete",
+    47,
+    49,
+    39,
+    39
+   ],
+   [
+    "equal",
+    49,
+    52,
+    39,
+    42
+   ],
+   [
+    "replace",
+    52,
+    55,
+    42,
+    43,
+    [
+     " XPengMate 分层架构图"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    56,
+    43,
+    44
+   ],
+   [
+    "replace",
+    56,
+    59,
+    44,
+    45,
+    [
+     " XPengMate 工程画像与质量门禁"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    62,
+    45,
+    48
+   ],
+   [
+    "replace",
+    62,
+    73,
+    48,
+    57,
+    [
+     "|目录|职责|",
+     "|---|---|",
+     "|`src/`|零第三方依赖核心库 `xpengmate`（签名、信封、采集、SQLite 存储、统计、HTML 报表、MQTT、控车回执/闸门与 CLI）|",
+     "|`custom_components/`|HACS 兼容 Home Assistant 集成 `xpeng_mate`（`sqlite` 只读桥接、`offline` 预览、中英双语翻译、8 个控车服务与实体）|",
+     "|`grafana/`|4 份预置 Grafana 仪表盘 JSON（概览 / 行程与能耗 / 充电 / 状态与新鲜度）与自动数据源/面板 provisioning 配置|",
+     "|`scripts/`|工程脚本：`grafana_pg_sync.py`、`redline_scan.py`、`device_window_prep.py` 及脱敏自提取脚本（`scripts/extract/`）|",
+     "|`docs/`|架构说明、核心库文档、脱敏政策、设备窗口操作单、移动端协议与自提取研究（`docs/research/`）及矢量资产（`docs/assets/`）|",
+     "|`tests/`|离线核心测试、容器打包校验、仓库卫生与二进制白名单门禁、Grafana SQL 对齐校验与 HA 行为测试|",
+     "|`.github/`|CI 门禁（Py3.9 / Py3.12 / HA harness / Redline / HACS + hassfest）、GHCR 镜像与 Tag 自动 Release 流水线|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    76,
+    57,
+    60
+   ],
+   [
+    "replace",
+    76,
+    89,
+    60,
+    73,
+    [
+     "|能力|iOS|Android|状态说明|",
+     "|---|:---:|:---:|---|",
+     "|从自有安装包静态提取配置（`extract_from_package.py`）|✅|✅|纯标准库只读解析 APK/DEX/IPA（自动识别 FairPlay/加壳存根，零内置厂商密钥）|",
+     "|凭据提取：未加密本地备份（`import-backup`）|✅|—|免越狱，离线解析 `Manifest.db` 导出 plist 与 `tee_store/`|",
+     "|凭据提取：自有设备本地存储（`parse_ios_creds` / `parse_mmkv`）|✅|◐|iOS plist 解密已闭环；Android 提供离线 MMKV / `tee` 解析脚本，内置自动加载器待真机闭合|",
+     "|手动凭据（JSON / `.env`）与加密 Vault|✅|✅|跨平台通用；Vault 需 `[crypto]` 与外部 32 字节主密钥|",
+     "|请求签名（两趟 HMAC）与 `XP-Authorization`|✅|✅|核心签名纯标准库；`XP-Authorization` 需 `[crypto]`|",
+     "|车况快照 / 行程轨迹 / 充电曲线 / 能耗 / 胎压趋势|✅|✅|完整落库 + 离线 SVG 图表 + 内置 `serve` Web 看板；未校准量程显式标 `unconfirmed`|",
+     "|地理围栏（GCJ-02 ↔ WGS84）与 `geofence` CLI|✅|✅|`vehicle_states` 支持经纬度列，`daemon --geofence-coord-system gcj02` 开箱可用|",
+     "|Grafana 仪表盘（4 盘，含胎压）+ `sync-pg` 同步|✅|✅|`xpengmate sync-pg` / `scripts/grafana_pg_sync.py` + Docker Compose `--profile grafana`|",
+     "|MQTT 状态发布 + 自有 Broker 订阅（指数退避）|✅|✅|`daemon --mqtt-broker` / `--mqtt-subscribe-topics`（需 `[mqtt]`）；车厂 broker 未取证|",
+     "|Home Assistant 集成（HACS & hassfest 10/10 全绿）|✅|✅|支持 `sqlite` 只读桥接实时展示与 `offline` 预览；真发控车待设备窗口核定|",
+     "|令牌自动刷新（`TokenRefresher`）与三步登录（`LoginFlow`）|◐|◐|库级刷新轮换、`daemon --auto-refresh`、`LoginFlow` 状态机与 `login` 指引已实现，实网传输契约待真机标定|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    91,
+    73,
+    75
+   ],
+   [
+    "delete",
+    91,
+    93,
+    75,
+    75
+   ],
+   [
+    "equal",
+    93,
+    104,
+    75,
+    86
+   ],
+   [
+    "replace",
+    104,
+    123,
+    86,
+    87,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    133,
+    87,
+    97
+   ],
+   [
+    "replace",
+    133,
+    137,
+    97,
+    98,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    149,
+    98,
+    110
+   ],
+   [
+    "replace",
+    149,
+    153,
+    110,
+    111,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    187,
+    111,
+    145
+   ],
+   [
+    "replace",
+    187,
+    191,
+    145,
+    146,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    199,
+    146,
+    154
+   ],
+   [
+    "replace",
+    199,
+    218,
+    154,
+    155,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    218,
+    219,
+    155,
+    156
+   ],
+   [
+    "delete",
+    219,
+    221,
+    156,
+    156
+   ],
+   [
+    "equal",
+    221,
+    226,
+    156,
+    161
+   ],
+   [
+    "replace",
+    226,
+    237,
+    161,
+    170,
+    [
+     "|策略|状态|说明|",
+     "|---|:---:|---|",
+     "|`scripts/extract/extract_from_package.py`|✅|从用户自有 `.apk` / `.ipa` / `.dex` 静态提取域名、端点与候选配置，生成 `0600` 本地模板|",
+     "|`import-backup` + `DeviceFileSource`（iOS）|✅|离线解析未加密 iOS 备份或越狱导出的 App Group plist 与 `tee_store/`|",
+     "|`vault`（`xpengmate.vault`）|✅|AES-256-GCM 封存完整凭据（含 TEE 密钥池），外部主密钥，原子写 `0600`|",
+     "|`ManualSource`（JSON / `.env`）|✅|任意平台手动提供从自有安装包与设备提取的字段|",
+     "|`TokenRefresher`（`daemon --auto-refresh`）|◐|刷新轮换状态机与瞬时故障保活已实现并接入 `daemon`，注入传输层后自动写回 `0600` JSON/Vault|",
+     "|`LoginFlow`（`xpengmate login`）|◐|三步短信 + 滑块状态机与 CLI 指引已实现；非交互 CLI 不自动过滑块，缺驱动时保持 fail-closed|",
+     "|`AndroidDeviceFileSource`|◐|提供离线 `scripts/extract/{parse_mmkv,extract_tee_mmkv,device_pull_manifest}.py` 辅助提取；自动加载器占位（退出码 2）|"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    240,
+    170,
+    173
+   ],
+   [
+    "replace",
+    240,
+    264,
+    173,
+    197,
+    [
+     "|命令|用途|联网|写库|",
+     "|---|---|:---:|:---:|",
+     "|`vehicles`|列出车辆并写入 `vehicles` 表|是|是|",
+     "|`state`|每车采集一次实时快照|是|是|",
+     "|`trips`|按时间窗回补行程（`--since` / `--until` / `--details`）|是|是|",
+     "|`charging`|采集每车最新充电记录|是|是|",
+     "|`energy`|拉取按日能耗报告（`--days` / `--end-date`）|是|是|",
+     "|`collect`|执行一轮完整采集（状态 + 充电 + 行程 + 可选能耗）|是|是|",
+     "|`daemon`|循环采集；支持 `--interval`、`--sampler-interval`、`--auto-refresh`、`--geofence-file`、`--geofence-coord-system`、`--prune-days`、`--mqtt-*`|是|是|",
+     "|`html`|生成单文件自包含 HTML 报表（内联 SVG：胎压趋势 / 充电曲线 / 离线行程轨迹）|否|否|",
+     "|`serve`|启动内置零依赖只读 Web 看板（`/`、`/api/status`、`/healthz`，默认 `127.0.0.1:8080`）|否|否|",
+     "|`sync-pg`|将本地 SQLite 幂等同步至 PostgreSQL 供 Grafana 查询（支持 `--dry-run`）|否*|否|",
+     "|`geofence`|管理本地 `0600` 地理围栏 JSON（`list` / `add` / `remove`，支持 `--coord-system gcj02` 自动转 WGS84）|否|否|",
+     "|`login`|输出三步短信 + 滑块登录协议指引与免验证码备份导入推荐|否|否|",
+     "|`report`|输出终端 JSON 汇总|否|否|",
+     "|`export`|导出 `trips` / `charging` / `summary` 为 CSV 或 JSON|否|否|",
+     "|`prune`|按保留期清理运行期快照（支持 `--dry-run`；不删行程/充电/能耗）|否|是|",
+     "|`endpoints`|打印端点注册表及证据标注|否|否|",
+     "|`check`|校验凭据并离线构造签名头（拒绝占位值，退出码 1）|否|否|",
+     "|`dry-run`|打印已脱敏的签名请求，不发网络|否|否|",
+     "|`doctor`|环境与数据体检（可选 `--probe-network` 实测单次请求）|否*|否|",
+     "|`import-backup`|从未加密 iOS 备份目录离线抽取凭据到 `0700/0600` 暂存目录|否|否|",
+     "|`import-vault`|将凭据文件加密封存为 Vault profile|否|否|",
+     "|`vault-status`|查看 Vault profile 状态（零凭据明文输出）|否|否|"
+    ]
+   ],
+   [
+    "equal",
+    264,
+    266,
+    197,
+    199
+   ],
+   [
+    "delete",
+    266,
+    268,
+    199,
+    199
+   ],
+   [
+    "equal",
+    268,
+    297,
+    199,
+    228
+   ],
+   [
+    "replace",
+    297,
+    300,
+    228,
+    229,
+    [
+     "> **安全闸门（`ControlGate`）**：所有控车动作在发往传输层前均受 `ControlGate` 拦截，**默认全部停发**。仅在明确设置 `XPENG_CONTROL_ENABLED=1` 并在 `XPENG_CONTROL_ALLOW` 中逐命令放行（且接入经真机核定的传输层）后才会放行；回执确认由 `CarLink` 校验目标值方向。真车核定流程见 docs/DEVICE-WINDOW-RUNBOOK.md。"
+    ]
+   ],
+   [
+    "equal",
+    300,
+    307,
+    229,
+    236
+   ],
+   [
+    "replace",
+    307,
+    312,
+    236,
+    237,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    313,
+    237,
+    238
+   ],
+   [
+    "delete",
+    313,
+    315,
+    238,
+    238
+   ],
+   [
+    "equal",
+    315,
+    323,
+    238,
+    246
+   ],
+   [
+    "replace",
+    323,
+    325,
+    246,
+    248,
+    [
+     "- **dale0525/XPeng（小鹏友）**：同领域的优秀开源小鹏车控客户端与协议研究项目。感谢作者 @dale0525 在指令注册表、命令回执三态（`pending` / `success` / `failed` / `unconfirmed`）、增量状态合并与协议边界梳理方面提供的宝贵结构参考与公开研究（本仓库按 MIT 许可进行结构引用、全部代码独立编写，详见 NOTICE）。",
+     "- **TeslaMate**：启发了本项目「本地采集 + SQLite/PostgreSQL 数据资产 + 自托管 Grafana/报表」的整体产品形态（本项目未复制或链接 TeslaMate 代码）。"
+    ]
+   ],
+   [
+    "equal",
+    325,
+    328,
+    248,
+    251
+   ],
+   [
+    "replace",
+    328,
+    331,
+    251,
+    252,
+    [
+     "本项目为社区独立开发的**非官方开源工具**，按 MIT License 按现状（AS IS）提供，不作任何明示或默示担保，与小鹏汽车及其关联方无任何关联。请仅用于你本人拥有的车辆与账号；因使用本项目产生的任何账号、设备或数据风险由使用者自行承担。静态常量与参考引用说明见 NOTICE。"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "3ced6f805a9e+2": {
+  "fn": "powemetal/projet-d-etudes-milieu-de-travail-firme-a",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "equal",
+    0,
+    7,
+    0,
+    7
+   ],
+   [
+    "replace",
+    7,
+    8,
+    7,
+    8,
+    [
+     "|Nom|Rôle dans la firme|Utilisateur GitHub|"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    8,
+    9
+   ],
+   [
+    "replace",
+    9,
+    14,
+    9,
+    14,
+    [
+     "|Francis Boisvert|Chargé de compte|@powemetal|",
+     "|Clément Laflamme|Chef de projet|@clementlaflamme|",
+     "|Mathieu Gosselin|Analyste / UX|@grindy|",
+     "|Jean-Simon Cyr|Responsable technique|@jaska28|",
+     "|Émile Valade|Responsable conformité|@Kkiriya|"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    17,
+    14,
+    17
+   ],
+   [
+    "replace",
+    17,
+    20,
+    17,
+    20,
+    [
+     "- **Tableau du projet (GitHub Projects) :** Tableau",
+     "- **Canal Teams avec le client :** Canal",
+     "- **Application déployée (Vercel) :** Vercel"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    23,
+    20,
+    23
+   ],
+   [
+    "replace",
+    23,
+    25,
+    23,
+    24,
+    [
+     "|Besoin|Outil|"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    24,
+    25
+   ],
+   [
+    "replace",
+    26,
+    32,
+    25,
+    31,
+    [
+     "|Application web|Next.js 16 (App Router, TypeScript) + Tailwind CSS 4|",
+     "|Authentification (parents, professeurs, administration)|Clerk|",
+     "|Paiements en ligne (versements, rabais multi-enfants)|Stripe : aucun numéro de carte n'est stocké chez nous|",
+     "|Accès aux données|Prisma 7 (ORM)|",
+     "|Base de données|Neon (PostgreSQL hébergé)|",
+     "|Hébergement|Vercel|"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    39,
+    31,
+    38
+   ],
+   [
+    "replace",
+    39,
+    58,
+    38,
+    39,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    68,
+    39,
+    49
+   ],
+   [
+    "replace",
+    68,
+    69,
+    49,
+    50,
+    [
+     "1. **Remplir ce README** (équipe, liens) et la charte d'équipe."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    76,
+    50,
+    57
+   ],
+   [
+    "replace",
+    76,
+    77,
+    57,
+    58,
+    [
+     "6. **Lire le CONTRIBUTING.md** : tout le monde travaille de la même façon."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    84,
+    58,
+    65
+   ],
+   [
+    "replace",
+    84,
+    88,
+    65,
+    66,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    94,
+    66,
+    72
+   ],
+   [
+    "replace",
+    94,
+    95,
+    72,
+    73,
+    [
+     "|Variable|Service|Où la trouver|Publique ?|"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    96,
+    73,
+    74
+   ],
+   [
+    "replace",
+    96,
+    102,
+    74,
+    80,
+    [
+     "|`DATABASE_URL`|Neon|Tableau de bord Neon → *Connect* → connexion **avec pooling**|Non|",
+     "|`DATABASE_URL_UNPOOLED`|Neon|Même endroit, connexion **sans pooling** (pour les migrations)|Non|",
+     "|`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`|Clerk|Dashboard Clerk → *API Keys* (`pk_test_…` en dev, `pk_live_…` en production)|Oui|",
+     "|`CLERK_SECRET_KEY`|Clerk|Dashboard Clerk → *API Keys* (`sk_test_…` ou `sk_live_…`, **même mode** que la clé publique, sinon l'application refuse de démarrer)|Non|",
+     "|`STRIPE_SECRET_KEY`|Stripe|Dashboard Stripe → *Developers → API keys* : `sk_test_…` en mode test, `sk_live_…` pour de vrais paiements (seulement après l'accord du client, voir les règles d'or)|Non|",
+     "|`STRIPE_WEBHOOK_SECRET`|Stripe|En local : affiché par `stripe listen`; sur Vercel : Dashboard Stripe → *Developers → Webhooks* (`whsec_…`)|Non|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    107,
+    80,
+    85
+   ],
+   [
+    "replace",
+    107,
+    115,
+    85,
+    86,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    126,
+    86,
+    97
+   ],
+   [
+    "replace",
+    126,
+    127,
+    97,
+    98,
+    [
+     "|Commande|Rôle|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    128,
+    98,
+    99
+   ],
+   [
+    "replace",
+    128,
+    136,
+    99,
+    107,
+    [
+     "|`npm run dev`|Lance le serveur de développement sur <http://localhost:3000>|",
+     "|`npm run build`|Compile l'application pour la production|",
+     "|`npm run start`|Lance la version compilée (après `npm run build`)|",
+     "|`npm run lint`|Vérifie le code avec ESLint|",
+     "|`npm test`|Lance les tests Vitest (calculs en cents, règles métier, configuration)|",
+     "|`npx prisma migrate dev`|Applique les changements de `schema.prisma` à votre base|",
+     "|`npx prisma db seed`|Réinitialise les données fictives|",
+     "|`npx prisma studio`|Ouvre une interface pour consulter la base de données|"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    151,
+    107,
+    122
+   ],
+   [
+    "replace",
+    151,
+    152,
+    122,
+    123,
+    [
+     "Pour les paiements, utilisez uniquement les cartes de test Stripe, par exemple `4242 4242 4242 4242`."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    155,
+    123,
+    126
+   ],
+   [
+    "replace",
+    155,
+    156,
+    126,
+    127,
+    [
+     "Les inscriptions ne sont confirmées qu'à la réception du webhook signé `checkout.session.completed` (RM-12). En local, Stripe ne peut pas joindre `localhost` : la Stripe CLI relaie les événements."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    158,
+    127,
+    129
+   ],
+   [
+    "replace",
+    158,
+    160,
+    129,
+    131,
+    [
+     " `stripe listen --events checkout.session.completed,checkout.session.expired,invoice.paid,invoice.payment_failed,charge.refunded --forward-to localhost:3000/api/webhooks/stripe`",
+     " (la Stripe CLI 1.55 et plus exige `--events`; ajouter les événements des versements et remboursements quand ils seront gérés)"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    163,
+    131,
+    134
+   ],
+   [
+    "replace",
+    163,
+    164,
+    134,
+    135,
+    [
+     "|Scénario|Comment|Résultat attendu|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    165,
+    135,
+    136
+   ],
+   [
+    "replace",
+    165,
+    172,
+    136,
+    143,
+    [
+     "|Paiement réussi|Carte `4242 4242 4242 4242`|Page `/confirmation`, commande `PAYEE`, inscriptions `CONFIRMEE`, un `Paiement` `PAYE`|",
+     "|Carte refusée|Carte `4000 0000 0000 9995`|Message d'erreur sur Stripe; au retour, le panier propose de reprendre le paiement, rien n'est payé|",
+     "|Session expirée|`stripe checkout sessions expire cs_test_…` (id dans `Commande.stripeCheckoutSessionId`)|Commande et inscriptions `ANNULEE`, places libérées|",
+     "|Événement en double|`stripe events resend evt_…` (id affiché par `stripe listen`)|Réponse `{\"resultat\":\"doublon\"}`, aucune modification|",
+     "|3 versements mensuels|Panier d'au moins 500 $ après rabais, choisir « 3 versements mensuels », carte `4242 4242 4242 4242`|Page `/confirmation` avec l'échéancier, commande `EN_COURS_VERSEMENTS`, 3 `Paiement` (le 1er `PAYE`), abonnement Stripe converti en échéancier|",
+     "|Versements sur 3 mois et versement refusé|`npx tsx scripts/test-versements-horloge.ts` (horloges de test Stripe, aucune donnée en base)|3 factures payées (dernière ajustée au cent), abonnement arrêté; 2e versement refusé : abonnement en souffrance, **pas annulé** après les nouvelles tentatives (sinon, régler *Billing → Revenue recovery → Retries* pour laisser l'abonnement en souffrance)|",
+     "|Signature invalide|`curl -X POST localhost:3000/api/webhooks/stripe -H \"stripe-signature: t=1,v1=faux\" -d \"{}\"`|HTTP 400, aucune modification|"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    184,
+    143,
+    155
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "7dbc674aad33+2": {
+  "fn": "tindalosxi/douyin-workbench",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "English · 使用文档 · 数据库迁移"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    3,
+    10
+   ],
+   [
+    "replace",
+    10,
+    17,
+    10,
+    17,
+    [
+     "|模块|能做什么|",
+     "|---|---|",
+     "|素材库|导入作品链接或批量素材，浏览作品、评论、口播稿和分镜帧|",
+     "|选题与创作|查看推荐依据和参考作品，生成口播稿，分析或改写文案|",
+     "|视频与复盘|用 FFmpeg 检测切镜，保存代表帧，记录和比较发布表现|",
+     "|任务与数据|查看任务进度和结果，导出样本，备份及恢复数据库|",
+     "|对外集成|读取任务清单、制作包与 AI 交接数据|"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    22,
+    17,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "灰色版工作台首页，展示创作工具和工作区概览"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    26,
+    23,
+    26
+   ],
+   [
+    "replace",
+    26,
+    27,
+    26,
+    27,
+    [
+     "按选题写文案的界面，填入了手机摄影示例"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    30,
+    27,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     "新建任务页面，展示任务卡片、搜索和分类"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    34,
+    31,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     "Docker 用户可按 Docker 部署说明 配置 Compose，支持 Linux `amd64` 和 `arm64` 构建。"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    56,
+    35,
+    56
+   ],
+   [
+    "replace",
+    56,
+    57,
+    56,
+    57,
+    [
+     "请将示例地址替换为你自己的数据库连接地址。已有 SQLite 数据的迁移步骤见 PostgreSQL 手册。"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    60,
+    57,
+    60
+   ],
+   [
+    "replace",
+    60,
+    67,
+    60,
+    67,
+    [
+     "|想做的事|入口|",
+     "|---|---|",
+     "|第一次使用、部署和任务说明|快速开始 · 使用文档|",
+     "|调整本地数据目录|设置 `LCT_DATA_DIR`，默认使用项目的 `data/`|",
+     "|备份、恢复或迁机|使用文档 · `python tools/backup.py list`|",
+     "|将工作台接入其他工具|`GET /api/integration/v1/functions`|",
+     "|报告问题或提建议|使用本仓库 Issues，附上版本、复现步骤和脱敏日志|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    69,
+    67,
+    69
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "ae86745d69b3+2": {
+  "fn": "meticulo3366/tidb-cdc-redpanda-demo",
+  "clean_ver": "2",
+  "raw_lines": 11,
+  "ops": [
+   [
+    "equal",
+    0,
+    11,
+    0,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "|Claim|How it is shown|Verified on AWS, 2026-12-17|"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    20,
+    13,
+    20,
+    [
+     "|Zero loss|`make verify` counts every row in Aurora, the MSK topic, TiDB and reporting, compares content fingerprints computed inside each database, and checks the masking rules. `make verify-negative` shows it catches a one-cent change made behind the pipelines' back.|BYOC: PASS after 120 s of load at 1,000 TPS. 5,968,473 rows fingerprinted across Aurora/MSK, TiDB and reporting; nothing lost, duplicated or altered.|",
+     "|Measured per-row latency|Every row carries its source commit time and the time each database applied it. Percentiles come from the rows, not from estimates.|BYOC, Aurora to TiDB under load: p50 182 ms, p99 313 ms (27,621 transactions in a 30 s window).|",
+     "|Bulk load, then streaming|`cdc-aurora` snapshots the 1.62M-row seed, then streams from the replication slot.|BYOC: 1.62M rows into TiDB in 68 s (23.7k rows/s).|",
+     "|Cloud throughput and latency|`make bench` times the snapshot, runs sustained CDC with per-hop latency from the rows, times a re-apply into TiDB from offset 0 and measures raw produce on the BYOC cluster.|BYOC: 7,062 row changes/s sustained, all the 2-vCPU Aurora writer could commit, at p99 618 ms Aurora to TiDB; 3.8M changes re-applied into TiDB at 22.7k changes/s; produce p99 10 ms at the tier's rated 20 MB/s and 68 MB/s from one producer, `acks=all`. docs/BENCHMARKS.md|",
+     "|Pipelines scale with sources, not tables|The CDC pipeline is generated from the Aurora catalog. The apply and fanout pipelines route by message headers, so new tables add topics, not pipelines.|Self-managed on the EC2 host: after adding 200 tables, 206 tables and 6.39M rows verified, still four pipelines.|",
+     "|Failure drills|Self-managed: `make chaos` kills pipelines, a broker and TiDB under load, then verifies. BYOC: `make bench-drill` restarts every managed pipeline and TiDB under load, then verifies; `make byoc-restart` stops and starts one managed pipeline; `make byoc-replay` rewinds and re-applies reporting.|BYOC drill: PASS, 11,913,099 rows fingerprinted after every managed pipeline and TiDB were restarted under load. Self-managed on the EC2 host: Acts 2 to 8 of `make test` passed, failure drills included.|",
+     "|Mutual TLS to existing MSK|`make mtls-proof` connects without and with the client certificate.|Against Amazon MSK: refused at the TLS handshake without a client certificate, accepted with it.|"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    27,
+    20,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     "docs/BENCHMARKS.md."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    35,
+    28,
+    35
+   ],
+   [
+    "replace",
+    35,
+    66,
+    35,
+    36,
+    [
+     "…（31 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    69,
+    36,
+    39
+   ],
+   [
+    "replace",
+    69,
+    70,
+    39,
+    40,
+    [
+     " Terraform in a demo VPC."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    40,
+    41
+   ],
+   [
+    "replace",
+    71,
+    73,
+    41,
+    43,
+    [
+     " the same account. The pipelines appear in Redpanda Cloud on the cluster's",
+     " Connect page. Their credentials come from the cluster's secrets store."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    43,
+    44
+   ],
+   [
+    "replace",
+    74,
+    76,
+    44,
+    46,
+    [
+     " PostgreSQL database, Prometheus and Grafana, the load generators and the",
+     " tools (`factory.py`, `verify.py`, `scoreboard.py`)."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    46,
+    47
+   ],
+   [
+    "replace",
+    77,
+    79,
+    47,
+    49,
+    [
+     " (5432), MSK (9094), TiDB (4000) and reporting (15433) over it. TiCDC on the",
+     " host writes its changefeed to the BYOC brokers with SCRAM-SHA-256 over TLS."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    81,
+    49,
+    51
+   ],
+   [
+    "replace",
+    81,
+    83,
+    51,
+    53,
+    [
+     "in docs/ARCHITECTURE.md. Fixed names (services,",
+     "topics, tables, variables) are in docs/DESIGN.md."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    90,
+    53,
+    60
+   ],
+   [
+    "replace",
+    90,
+    91,
+    60,
+    61,
+    [
+     "|Mode|Redpanda and the pipelines|Sources|Use it to|Start with|"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    61,
+    62
+   ],
+   [
+    "replace",
+    92,
+    95,
+    62,
+    65,
+    [
+     "|`byoc` (main)|Managed pipelines on your Redpanda BYOC cluster|Aurora and MSK on AWS|Run the production shape: managed pipelines in your account against real AWS services. Measure cloud performance.|`make aws-up`, then `make byoc-up`|",
+     "|`aws` (self-managed)|Three brokers and the four pipelines in Docker on the EC2 host; needs `license/redpanda.license`|Aurora and MSK on AWS|Run the full automated walkthrough (`make test`), including the chaos drills that kill local brokers and pipelines, the 200-table scale act and replay.|`make aws-up`, then `make aws-self-managed`|",
+     "|`local`|Everything in Docker on a laptop; needs the license|Containers standing in for Aurora (`postgres:17`) and MSK (`apache/kafka:4.1.1` with mutual TLS)|Change and test pipelines without cloud resources. Not for performance figures.|`make local` (local/README.md)|"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    99,
+    65,
+    69
+   ],
+   [
+    "replace",
+    99,
+    100,
+    69,
+    70,
+    [
+     "docs/SETUP.md: tools, AWS credentials, the SSH key"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    113,
+    70,
+    83
+   ],
+   [
+    "replace",
+    113,
+    115,
+    83,
+    85,
+    [
+     " client certificate, the EC2 host and the peering to the BYOC VPC. MSK takes",
+     " 25 to 35 minutes."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    85,
+    86
+   ],
+   [
+    "replace",
+    116,
+    117,
+    86,
+    87,
+    [
+     " time it runs."
+    ]
+   ],
+   [
+    "equal",
+    117,
+    118,
+    87,
+    88
+   ],
+   [
+    "replace",
+    118,
+    120,
+    88,
+    90,
+    [
+     " Cloud, then run the `rpk cloud byoc aws destroy --redpanda-id=<cluster-id>`",
+     " command that Redpanda Cloud shows, to remove its AWS resources."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    124,
+    90,
+    94
+   ],
+   [
+    "replace",
+    124,
+    126,
+    94,
+    96,
+    [
+     "docs/DEPLOY.md. What to show and say is in",
+     "docs/DEMO.md. To run a proof of concept against your own"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    127,
+    96,
+    97
+   ],
+   [
+    "replace",
+    127,
+    128,
+    97,
+    98,
+    [
+     "docs/PROOF-OF-CONCEPT.md: the commands above"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    132,
+    98,
+    102
+   ],
+   [
+    "replace",
+    132,
+    133,
+    102,
+    103,
+    [
+     "|Document|What it covers|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    103,
+    104
+   ],
+   [
+    "replace",
+    134,
+    148,
+    104,
+    118,
+    [
+     "|docs/SETUP.md|One-time setup: tools, AWS credentials, SSH key, the BYOC cluster, Terraform variables|",
+     "|docs/DEPLOY.md|Deploying, verifying, running the benchmarks, operating, switching modes and tearing down on AWS, with costs|",
+     "|docs/DEMO.md|The demo on Redpanda BYOC: what to show, what to run, what to say|",
+     "|docs/PROOF-OF-CONCEPT.md|A proof of concept with your platform team and PingCAP: who does what, the setup on your own Aurora, TiDB and MSK, success criteria, and what never to run against real systems|",
+     "|docs/BENCHMARKS.md|Cloud benchmark results and how to reproduce them|",
+     "|docs/TROUBLESHOOTING.md|Symptoms and fixes, from Terraform to managed pipelines|",
+     "|docs/FAQ.md|Questions about networking, mutual TLS to MSK, secrets, sizing and deployment options|",
+     "|docs/VERIFICATION.md|How `verify.py` proves zero loss, and how latency is measured|",
+     "|docs/ARCHITECTURE.md|Each hop, its configuration, and the ordering and delivery rules|",
+     "|docs/DESIGN.md|The design contract: services, ports, topics, tables, variables|",
+     "|docs/DEMO-SELF-MANAGED.md|The 8-act walkthrough for self-managed and laptop modes (`make demo`, `make test`)|",
+     "|local/README.md|Laptop mode: everything in Docker with Aurora and MSK stand-ins|",
+     "|license/README.md|Getting and placing the Redpanda license for self-managed and laptop modes|",
+     "|CLAUDE.md|Notes for maintainers and coding agents: layout, checks, rules, gotchas|"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    155,
+    118,
+    125
+   ],
+   [
+    "replace",
+    155,
+    176,
+    125,
+    126,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    184,
+    126,
+    134
+   ],
+   [
+    "replace",
+    184,
+    185,
+    134,
+    135,
+    [
+     "|What|Where|Holds|"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    135,
+    136
+   ],
+   [
+    "replace",
+    186,
+    194,
+    136,
+    144,
+    [
+     "|Terraform state|`terraform/terraform.tfstate` on your laptop|Aurora passwords and the MSK client private key. Keep it safe, or move it to a remote backend.|",
+     "|Terraform variables|`terraform/terraform.tfvars`|Your public IP, the BYOC cluster and network IDs|",
+     "|Generated BYOC passwords|`certs/generated/byoc.env` on your laptop|The `tidb-cdc` Kafka user, the TiDB `connect_apply` user and the reporting users|",
+     "|Host settings|`.env` (mode 600) and `.env.byoc` on the EC2 host|Endpoints and passwords for that host's mode|",
+     "|MSK client certificate|`certs/generated/` on the host|Built by `deploy/push.sh` from Terraform outputs|",
+     "|Pipeline credentials|The BYOC cluster's secrets store, scope Redpanda Connect|Referenced from the pipelines as `${secrets.NAME}`|",
+     "|Redpanda Cloud token|rpk's configuration on your laptop (`rpk cloud login`)|Never copied to the host|",
+     "|Redpanda license|`license/redpanda.license`|Self-managed and laptop modes only; BYOC needs no file|"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    200,
+    144,
+    150
+   ],
+   [
+    "replace",
+    200,
+    201,
+    150,
+    151,
+    [
+     "|In this demo|In production|"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    202,
+    151,
+    152
+   ],
+   [
+    "replace",
+    202,
+    211,
+    152,
+    161,
+    [
+     "|One PD, one TiKV with one replica, one TiDB server and one TiCDC node on one EC2 host|A production TiDB topology, or TiDB Cloud, sized with PingCAP|",
+     "|Reporting is PostgreSQL in a container, reached without TLS over the peering|RDS PostgreSQL or Redshift, with TLS|",
+     "|TiDB `root` has no password; in BYOC mode port 4000 is open to the BYOC VPC CIDR only, and the managed pipelines use `connect_apply`|Authentication and least-privilege users on every database|",
+     "|One Aurora writer, MSK on 3 x `kafka.t3.small`, the smallest BYOC tier|Each service sized for the workload|",
+     "|Topics keep 24 hours, so a replay re-applies at most the last 24 hours|Retention, or Tiered Storage, that covers how far back you need to rebuild|",
+     "|Grafana with anonymous read access through an SSH tunnel, no alerting|Alerts on consumer lag, replication slot lag, TiCDC checkpoint lag and stalled partitions|",
+     "|MSK client certificate issued once by Terraform, valid 90 days|Automated certificate rotation|",
+     "|Terraform state in a local file|A remote, encrypted backend with locking|",
+     "|Schema changes need a factory run and hand-applied target DDL|A schema-change runbook for each source and target|"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    213,
+    161,
+    163
+   ],
+   [
+    "delete",
+    213,
+    214,
+    163,
+    163
+   ],
+   [
+    "equal",
+    214,
+    215,
+    163,
+    164
+   ],
+   [
+    "delete",
+    215,
+    219,
+    164,
+    164
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

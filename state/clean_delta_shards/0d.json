@@ -35340,5 +35340,3828 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "33c62435bbc6+2": {
+  "fn": "Popcornnnnnnnn/wechat-mcp",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "delete",
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    "equal",
+    1,
+    3,
+    0,
+    2
+   ],
+   [
+    "replace",
+    3,
+    8,
+    2,
+    7,
+    [
+     "License: GPL-3.0",
+     "Python: >=3.10",
+     "Platform: macOS | Windows Phase 1",
+     "FastMCP: 48/38 Tools",
+     "LINUX DO"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    7,
+    8
+   ],
+   [
+    "replace",
+    9,
+    10,
+    8,
+    9,
+    [
+     "**English** | 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    13,
+    9,
+    12
+   ],
+   [
+    "replace",
+    13,
+    17,
+    12,
+    13,
+    [
+     " wechat-mcp architecture"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    32,
+    13,
+    28
+   ],
+   [
+    "replace",
+    32,
+    42,
+    28,
+    38,
+    [
+     "|Area|Supported today|Requirements and limits|",
+     "|---|---|---|",
+     "|**Chats, contacts, Moments, Favorites**|Multi-shard chats, contacts, group members, Favorites (`favorite.db`), Moments (`sns.db` + ISAAC-64 cache export), cross-session `timeline`, pre-meeting `dossier`, `open-loops`|Needs Full Disk Access on macOS and SQLCipher 4 keys in `keys.json`|",
+     "|**Anti-recall**|Dual-signal archival (`wechat-mcp recall`, `wechat_core_recalls`, `/api/recalls`) plus automatic in-place restoration at the original chronological position in message reads, context, timeline, and exports (`include_recalls=True`, `--no-include-recalls` to disable)|Requires `wechat-mcp recall` running before messages are revoked; restores inside `wechat-mcp` surfaces only, never modifies WeChat|",
+     "|**Key extraction (`keys`)**|4.0/4.1 Mach VM live scan (`--method vm`), 4.2+ non-sudo LLDB RW memory scan (`-m lldb`, no restart), APFS Shadow Bootstrap (`--shadow-bootstrap`), BYOK (`--import`, `--discover-external`, `--passphrase-file`), offline V2 `.dat` image key derivation (`--image-keys-only`), Page 1 HMAC checks, Keychain salt-rotation auto-heal|Stock WeChat uses Hardened Runtime; live LLDB or Mach VM attachment requires relaxed SIP debugging or a debug-signed copy. Use Shadow Bootstrap, BYOK, or `import-zip` on locked SIP Macs|",
+     "|**Sync, search, and exports**|Continuous `kqueue` incremental sync (`sync --watch`), macOS LaunchAgent (`daemon`), MCP pre-query auto-sync, SQLite FTS5 + loopback Ollama/OpenAI vector RRF hybrid search, read-only watch triggers, zero-SIP merge-forward ZIP import (`import-zip`), HTML reports (`report`), private Obsidian/HTML/CSV/JSONL export (`export`)|Local-only loopback embeddings; `kqueue` falls back to polling on Windows|",
+     "|**Media, OCR, and STT**|Plain/XOR/V1/V2 `.dat` images, Apple Vision OCR, native MCP `ImageContent` (`return_image=True`), SILK v3 (`pilk`) and `OPUS_RAW_V1` (`libopus`) to WAV, local Whisper/custom STT, PDFKit/OOXML document text extraction, local `.mp4` video export|Local cached media only; no remote download from Tencent servers; videos are not auto-indexed|",
+     "|**MCP and REST**|48 FastMCP tools (or 38 with `--core-only`), native MCP Resources and Prompts, SSE push (`:8301`), bearer-authenticated REST API (`:8300`)|Unified fail-closed `privacy_scope` (`excluded_contacts`, `excluded_groups`, `excluded_tags`, `--redact`); REST returns HTTP `503` if privacy metadata is unreadable|",
+     "|**Multi-account (dual WeChat)**|Concurrent isolated sync, LaunchAgent daemons, 38-tool MCP servers (`wechat` + `wechat-b`), inode-pinned `companion session-counts`, storage overlap checks (`maintenance isolation`), and dual zero-focus iLink send/receive|Live-verified on macOS WeChat 4.2.1. See Multi-account isolation|",
+     "|**Outbound send (off by default)**|4.2+ default: official 1:1 iLink Bot (`setup --outbound --outbound-mode ilink`) + draft staging (`send --stage`) via wechat-send-bridge (`v0.3.0+`). 4.0/4.1: desktop `wxsend`. Allowlist-only, quotas, circuit breaker, `send-queue` approval, and P1 idempotent operation receipts (`operation_get`, `reconcile`)|Disabled until configured. Groups and XML blocked. `wxsend` is blocked on 4.2 by window-sharing restrictions. Uncertain (`submitted`/`unknown`) sends never auto-replay|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    45,
+    38,
+    41
+   ],
+   [
+    "replace",
+    45,
+    54,
+    41,
+    50,
+    [
+     "|Capability|macOS 4.0|macOS 4.1|macOS 4.2|Windows Phase 1|",
+     "|---|---|---|---|---|",
+     "|Decrypt, query, MCP, REST, `demo`|Supported|Supported|Supported|Supported (CI-tested)|",
+     "|Live key extraction (`vm` / `lldb` / `shadow`)|Supported|Supported|LLDB / Shadow|BYOK import only (Phase 2 planned)|",
+     "|Offline V2 `.dat` image keys (`kvcomm`)|V1 fixed key|Supported|Supported|BYOK / manual override|",
+     "|Moments (`sns.db` + cache export)|If present|Verified (4.1.12)|Verified (4.2.1)|Read `sns.db` if present|",
+     "|Real-time sync (`kqueue` / LaunchAgent)|Supported|Supported|Supported|Polling fallback (no LaunchAgent)|",
+     "|Apple Vision OCR / `pilk` SILK extra|Supported|Supported|Supported|No Vision OCR; no default `pilk` wheel|",
+     "|Outbound send|`wxsend` / iLink|`wxsend` / iLink|iLink + `--stage`|iLink bridge|"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    57,
+    50,
+    53
+   ],
+   [
+    "replace",
+    57,
+    60,
+    53,
+    56,
+    [
+     "- **Swift Companion and Streamable HTTP (`:8302/mcp`)**: Per-account read-only connection profiles (9 base tools plus opt-in message, media, social, and desktop catalogs), explicit local registrations, scoped event cursors, and bearer token rotation. See docs/COMPANION.md.",
+     "- **Swift Desktop Workspace (`wechat-desk`)**: Bilingual (ZH/EN) macOS app for up to 8 profiles with reply rule testing, recall/payment/roster views, local alerts, and maintenance checks. Write rehearsals use synthetic data only. See docs/DESKTOP.md.",
+     "- **Maintenance CLI (`wechat-mcp maintenance`)**: Account-free startup diagnostics, storage isolation checks, release checks, and reviewed cache cleanup. See docs/MAINTENANCE.md."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    71,
+    56,
+    67
+   ],
+   [
+    "replace",
+    71,
+    75,
+    67,
+    68,
+    [
+     " wechat-mcp dual-account and multi-account isolation"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    80,
+    68,
+    73
+   ],
+   [
+    "replace",
+    80,
+    82,
+    73,
+    74,
+    [
+     " Manual install, quick-start commands, and minimal MCP config "
+    ]
+   ],
+   [
+    "equal",
+    82,
+    100,
+    74,
+    92
+   ],
+   [
+    "replace",
+    100,
+    101,
+    92,
+    93,
+    [
+     " Update anytime with `wechat-mcp upgrade`. Set `WECHAT_MCP_NO_UPDATE_CHECK=1` to disable daily interactive update checks."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    108,
+    93,
+    100
+   ],
+   [
+    "replace",
+    108,
+    127,
+    100,
+    101,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    139,
+    101,
+    113
+   ],
+   [
+    "replace",
+    139,
+    142,
+    113,
+    114,
+    [
+     "For REST bearer tokens, environment variables, and per-client snippets, see docs/CONFIG.md."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    145,
+    114,
+    117
+   ],
+   [
+    "replace",
+    145,
+    158,
+    117,
+    130,
+    [
+     "|Topic|Guide|",
+     "|---|---|",
+     "|All 48/38 FastMCP tools, Resources, Prompts, SSE, REST endpoints|docs/TOOLS.md|",
+     "|Configuration, env vars, privacy scope, REST auth, client configs, FAQ|docs/CONFIG.md|",
+     "|Outbound send, iLink, guardrails, `send-queue`, P1 operation receipts, queue migration|docs/REPLY.md|",
+     "|Multi-account profiles, Swift Companion, `session-counts`, Streamable HTTP|docs/COMPANION.md|",
+     "|Optional bilingual macOS Desktop Workspace (`wechat-desk`)|docs/DESKTOP.md|",
+     "|Contacts, groups, Moments ZIP export, and synthetic social rehearsals|docs/SOCIAL.md|",
+     "|Scoped media search, resumable export jobs, and acquisition limits|docs/MEDIA_JOBS.md|",
+     "|Targeted message queries and offline action rehearsal|docs/MESSAGE_ACTIONS.md|",
+     "|Maintenance CLI, storage isolation checks, cache cleanup, offline build kit|docs/MAINTENANCE.md|",
+     "|Capability roadmap (P0 to P7), multi-account boundaries, and live evidence log|docs/ROADMAP.md · docs/PROGRESS.md|",
+     "|Agent skill workflows (`npx skills add Popcornnnnnnnn/wechat-mcp`)|skills/wechat-mcp/SKILL.md|"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    130,
+    131
+   ],
+   [
+    "replace",
+    159,
+    160,
+    131,
+    132,
+    [
+     "Licensed under GPL-3.0-or-later. Community: LINUX DO."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "f90e6e9e3886+2": {
+  "fn": "friendlymatthew/nazare",
+  "clean_ver": "2",
+  "raw_lines": 12,
+  "ops": [
+   [
+    "equal",
+    0,
+    12,
+    0,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "The benchmark checked each result against DuckDB and collected 100 samples per engine per query. Both engines execute the same SQL queries against in-memory tables. DuckDB 2.0.1 was configured with 18 threads, a 30 gb memory limit, and its default optimizers and compression were explicitly enabled for in-memory storage."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "Prepared query execution times before the planner changes for Nazare and DuckDB on all 22 ordered SF30 queries"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    22,
+    15,
+    22
+   ],
+   [
+    "replace",
+    22,
+    27,
+    22,
+    23,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    35,
+    23,
+    31
+   ],
+   [
+    "replace",
+    35,
+    39,
+    31,
+    32,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    42,
+    32,
+    35
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "db24fb4f8bc8+2": {
+  "fn": "sizwinz/MSM-minecraft-server-manager-termux",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "MSM - Minecraft Server Manager"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    1,
+    8
+   ],
+   [
+    "replace",
+    10,
+    11,
+    8,
+    14,
+    [
+     "Version",
+     "Python",
+     "Platforms",
+     "CI",
+     "Code Style",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    14,
+    15
+   ],
+   [
+    "replace",
+    12,
+    18,
+    15,
+    17,
+    [
+     " Desktop (Windows Terminal) ",
+     " Mobile (Android Termux) "
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    17,
+    18
+   ],
+   [
+    "replace",
+    19,
+    20,
+    18,
+    19,
+    [
+     " MSM v6.0 on Windows Terminal"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    19,
+    20
+   ],
+   [
+    "replace",
+    21,
+    35,
+    20,
+    21,
+    [
+     " MSM v6.0 on Android Termux"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    21,
+    22
+   ],
+   [
+    "replace",
+    36,
+    51,
+    22,
+    31,
+    [
+     "Overview ·",
+     "Platforms ·",
+     "Flavors ·",
+     "Compatibility ·",
+     "Install ·",
+     "CLI Reference ·",
+     "Architecture ·",
+     "Configuration ·",
+     "Development"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    64,
+    31,
+    44
+   ],
+   [
+    "delete",
+    64,
+    66,
+    44,
+    44
+   ],
+   [
+    "equal",
+    66,
+    68,
+    44,
+    46
+   ],
+   [
+    "replace",
+    68,
+    69,
+    46,
+    47,
+    [
+     "|Platform|Target Environments and Architectures|Process Backend|Console and Command Control|Java Provisioning|PocketMine-MP PHP|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    47,
+    48
+   ],
+   [
+    "replace",
+    70,
+    76,
+    48,
+    54,
+    [
+     "|**Linux**|Debian, Ubuntu, Arch, Fedora, Alpine, openSUSE, Void (`x86_64`, `arm64`, `armv7`)|`screen` (default if installed) or `native_posix`|Screen attach + live log tail + RCON|Adoptium JRE (`8`, `17`, `21`, `25`); OpenJDK `apk` packages on Alpine|Auto-provisioned ZTS PHP (`x86_64`, `arm64`)|",
+     "|**Android (Termux)**|Termux on Android 7+ (`arm64`, `armv7`, `x86_64`)|`screen` (default if installed) or `native_posix`|Screen attach + live log tail + RCON|Termux `pkg` (`openjdk-17`, `openjdk-21`, `openjdk-25`)|Termux `pkg` or `pmmp/PHP-Binaries` (`glibc-runner`/`grun` on `x86_64`)|",
+     "|**Windows**|Windows 10 and 11 (`x86_64`, `arm64`)|`windows`|Live log tail + RCON|Adoptium / `winget` / `PATH`|Auto-provisioned (`x86_64`); manual ZTS PHP on `arm64`|",
+     "|**macOS**|macOS 12+ (Intel `x86_64`, Apple Silicon `arm64`)|`native_posix` (default) or `screen`|Live log tail + RCON (+ Screen attach if installed)|Adoptium JRE / Homebrew|Auto-provisioned ZTS PHP (`arm64`, `x86_64`)|",
+     "|**WSL**|Ubuntu, Debian, Arch on WSL1 / WSL2|`screen` or `native_posix`|Screen attach + live log tail + RCON|Adoptium JRE / distro packages|Auto-provisioned ZTS PHP (`x86_64`, `arm64`)|",
+     "|**FreeBSD**|FreeBSD 13+ (`amd64`, `aarch64`)|`native_posix` (default) or `screen`|Live log tail + RCON (+ Screen attach if installed)|FreeBSD `pkg` (`openjdk17`, `openjdk21`)|Custom ZTS + `pmmpthread` build required|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    83,
+    54,
+    61
+   ],
+   [
+    "delete",
+    83,
+    85,
+    61,
+    61
+   ],
+   [
+    "equal",
+    85,
+    87,
+    61,
+    63
+   ],
+   [
+    "replace",
+    87,
+    88,
+    63,
+    64,
+    [
+     "|Flavor|Runtime|Default Port|Min RAM|Snapshots|Upstream Binary Source|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    64,
+    65
+   ],
+   [
+    "replace",
+    89,
+    98,
+    65,
+    72,
+    [
+     "|**PaperMC**|Java|`25565` (TCP)|512 MB|Yes|PaperMC Fill v3 API (`fill.papermc.io/v3/projects/paper`) with SHA-256 verification|",
+     "|**Purpur**|Java|`25565` (TCP)|512 MB|No|Purpur v2 API (`api.purpurmc.org/v2/purpur`)|",
+     "|**Folia**|Java|`25565` (TCP)|1024 MB|No|PaperMC Fill v3 API (`fill.papermc.io/v3/projects/folia`) with SHA-256 verification|",
+     "|**Vanilla**|Java|`25565` (TCP)|512 MB|Yes|Mojang Version Manifest v2 (`piston-meta.mojang.com`) with SHA-1 and size verification|",
+     "|**Fabric**|Java|`25565` (TCP)|768 MB|Yes|FabricMC Meta v2 (`meta.fabricmc.net/v2/versions`) loader + server JAR|",
+     "|**Quilt**|Java|`25565` (TCP)|768 MB|Yes|QuiltMC Meta v3 (`meta.quiltmc.org/v3/versions`) via isolated multi-stage installer|",
+     "|**PocketMine-MP**|PHP|`19132` (UDP)|256 MB|Yes|GitHub Releases (`pmmp/PocketMine-MP`) official `.phar`|"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    105,
+    72,
+    79
+   ],
+   [
+    "replace",
+    105,
+    106,
+    79,
+    80,
+    [
+     "|Minecraft Version|Required Java|Compatibility Policy|"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    107,
+    80,
+    81
+   ],
+   [
+    "replace",
+    107,
+    111,
+    81,
+    85,
+    [
+     "|`<= 1.16.5`|**Java 8**|**Strict exact match only.** Java 17, 21, and 25 are rejected because legacy internal reflection breaks.|",
+     "|`1.17` to `1.20.4`|**Java 17**|**Java 17 preferred.** Java 21 or 25 permitted as a fallback with warning. Java 8 is rejected.|",
+     "|`1.20.5` to `25.x`|**Java 21**|**Java 21 preferred.** Java 25 permitted as a fallback with warning. Java 17 and older are rejected.|",
+     "|`>= 26.x`|**Java 25**|**Strict exact match.** Older Java runtimes are rejected.|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    117,
+    85,
+    91
+   ],
+   [
+    "delete",
+    117,
+    119,
+    91,
+    91
+   ],
+   [
+    "equal",
+    119,
+    136,
+    91,
+    108
+   ],
+   [
+    "replace",
+    136,
+    137,
+    108,
+    109,
+    [
+     "|Option / Variable|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    109,
+    110
+   ],
+   [
+    "replace",
+    138,
+    143,
+    110,
+    115,
+    [
+     "|`-d`, `--dir`, `--install-dir <path>` / `MSM_INSTALL_DIR`|Install into a custom directory (running inside an existing checkout reuses it automatically).|",
+     "|`-v`, `--verbose` / `VERBOSE=1`|Stream live command output during installation.|",
+     "|`-n`, `--dry-run` / `MSM_INSTALL_DRY_RUN=1`|Preview planned package, Java, clone, and venv actions with zero filesystem mutations.|",
+     "|`MSM_INSTALL_LOG=<path>`|Override the installation log file path.|",
+     "|`NO_COLOR=1`|Disable ANSI escape sequences in installer and MSM output.|"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    154,
+    115,
+    126
+   ],
+   [
+    "replace",
+    154,
+    156,
+    126,
+    127,
+    [
+     " Manual Installation (All Platforms) "
+    ]
+   ],
+   [
+    "equal",
+    156,
+    161,
+    127,
+    132
+   ],
+   [
+    "replace",
+    161,
+    167,
+    132,
+    133,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    133,
+    134
+   ],
+   [
+    "delete",
+    168,
+    172,
+    134,
+    134
+   ],
+   [
+    "equal",
+    172,
+    177,
+    134,
+    139
+   ],
+   [
+    "replace",
+    177,
+    178,
+    139,
+    140,
+    [
+     "|Command|Behavior|"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    140,
+    141
+   ],
+   [
+    "replace",
+    179,
+    182,
+    141,
+    144,
+    [
+     "|`python msm.py`|Launch the interactive server picker and HUD.|",
+     "|`python msm.py --diagnostics` (or `-d`)|Print host detection, storage paths, and `PlatformCapabilities` as JSON and exit.|",
+     "|`python msm.py --debug` (or `-v`)|Start the interactive CLI with verbose `DEBUG` terminal logging enabled.|"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    185,
+    144,
+    147
+   ],
+   [
+    "replace",
+    185,
+    186,
+    147,
+    148,
+    [
+     "|Shortcut / Command|Action|"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    187,
+    148,
+    149
+   ],
+   [
+    "replace",
+    187,
+    200,
+    149,
+    162,
+    [
+     "|`1` / `start` / `stop`|Start the active server or perform a graceful stop (RCON/Screen `stop`, escalating to terminate/kill).|",
+     "|`2` / `console` / `logs`|Open live log tail viewer with inline command send (`s`) and GNU Screen attach (`a`).|",
+     "|`3` / `restart`|Gracefully stop and restart the active server.|",
+     "|`4` / `kill`|Force-terminate the server process tree immediately.|",
+     "|`5` / `tunnels`|Open the Tunnel Manager (`playit.gg` claim/mapping wizard, `ngrok` wizard, diagnostics, protocol/host settings).|",
+     "|`6` / `properties`|Quick-toggle top `server.properties` keys (`online-mode`, `pvp`, `difficulty`, `gamemode`, `white-list`, `max-players`, `view-distance`, `motd`) or set custom `key=value`.|",
+     "|`7` / `backups`|Create manual world backups, list/restore/delete ZIP archives, and configure scheduled auto-backup intervals.|",
+     "|`s` / `switch`|Switch active server context (`use <name>` or `use <index>` also works directly).|",
+     "|`n` / `new`|Launch the server creation wizard (flavor, version/snapshot selection, RAM, port, EULA).|",
+     "|`d` / `delete`|Permanently delete the active server directory and configuration after `DELETE` confirmation.|",
+     "|`cmd <command>` / `rcon <command>`|Dispatch a server console command immediately via RCON or GNU Screen.|",
+     "|`set <key>=<value>`|Update a key in `server.properties` and sync `config.json` from the prompt.|",
+     "|`q` / `quit` / `exit`|Exit MSM (optionally leaving running servers active in the background).|"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    162,
+    163
+   ],
+   [
+    "replace",
+    201,
+    203,
+    163,
+    164,
+    [
+     " Example Output: <code>python msm.py --diagnostics</code> "
+    ]
+   ],
+   [
+    "equal",
+    203,
+    208,
+    164,
+    169
+   ],
+   [
+    "replace",
+    208,
+    249,
+    169,
+    170,
+    [
+     "…（41 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    250,
+    170,
+    171
+   ],
+   [
+    "delete",
+    250,
+    254,
+    171,
+    171
+   ],
+   [
+    "equal",
+    254,
+    263,
+    171,
+    180
+   ],
+   [
+    "replace",
+    263,
+    299,
+    180,
+    181,
+    [
+     "…（36 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    299,
+    307,
+    181,
+    189
+   ],
+   [
+    "replace",
+    307,
+    316,
+    189,
+    190,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    316,
+    317,
+    190,
+    191
+   ],
+   [
+    "delete",
+    317,
+    319,
+    191,
+    191
+   ],
+   [
+    "equal",
+    319,
+    324,
+    191,
+    196
+   ],
+   [
+    "replace",
+    324,
+    325,
+    196,
+    197,
+    [
+     "|Platform|Config and Credentials|Server Data and Database|Logs and Cache|"
+    ]
+   ],
+   [
+    "equal",
+    325,
+    326,
+    197,
+    198
+   ],
+   [
+    "replace",
+    326,
+    330,
+    198,
+    202,
+    [
+     "|**Termux (Android)**|`~/.config/msm/`|`~/minecraft-<name>/`, `~/.config/msm/msm.db`|`~/.config/msm/msm.log`, `~/.config/msm/cache/`|",
+     "|**Linux / WSL / FreeBSD**|`$XDG_CONFIG_HOME/msm/` (fallback `~/.config/msm/`)|`~/minecraft-<name>/` (or `$XDG_DATA_HOME/msm/servers/<name>/`), `~/.local/share/msm/msm.db`|`~/.local/share/msm/logs/msm.log`, `~/.cache/msm/`|",
+     "|**Windows**|`%APPDATA%\\MSM\\config.json`|`%LOCALAPPDATA%\\MSM\\servers\\<name>\\`, `msm.db`|`%LOCALAPPDATA%\\MSM\\logs\\msm.log`, `cache\\`|",
+     "|**macOS**|`~/Library/Application Support/MSM/config.json`|`~/Library/Application Support/MSM/servers/<name>/`|`~/Library/Logs/MSM/msm.log`, `~/Library/Caches/MSM/`|"
+    ]
+   ],
+   [
+    "equal",
+    330,
+    347,
+    202,
+    219
+   ],
+   [
+    "delete",
+    347,
+    349,
+    219,
+    219
+   ],
+   [
+    "equal",
+    349,
+    363,
+    219,
+    233
+   ],
+   [
+    "replace",
+    363,
+    371,
+    233,
+    234,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    371,
+    380,
+    234,
+    243
+   ],
+   [
+    "replace",
+    380,
+    383,
+    243,
+    244,
+    [
+     "See CONTRIBUTING.md for architectural invariants, commit conventions, and pull request guidelines."
+    ]
+   ],
+   [
+    "equal",
+    383,
+    385,
+    244,
+    246
+   ],
+   [
+    "replace",
+    385,
+    387,
+    246,
+    247,
+    [
+     "MSM is licensed under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "5b7b9afc6375+2": {
+  "fn": "AdhityaSreenivas/Feedback_engine",
+  "clean_ver": "2",
+  "raw_lines": 10,
+  "ops": [
+   [
+    "equal",
+    0,
+    10,
+    0,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "Home page of the Feedback Engine dashboard"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    14,
+    11,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    15,
+    16
+   ],
+   [
+    "replace",
+    16,
+    22,
+    16,
+    22,
+    [
+     "|**Input**|39,769 feedback records, 4 channels, 60 stores, 5 regions, 26 weeks (organiser data, not in git)|",
+     "|**Classify**|Issue type (33 classes), severity and actionable for every record: TF-IDF + linear ensemble, taxonomy severity floors|",
+     "|**Detect**|A causal weekly detector flags a store-level issue that is starting (at most 3 flags a week, 2+ evidence records each)|",
+     "|**Act**|Owner team and P1/P2/P3 escalation for every issue; one-page PDF brief per region; P1 safety review queue|",
+     "|**Use**|Dashboard with role-based sign-in: Executive, Regional Manager, Store Manager, Function Owner, Call-Centre Supervisor, Admin, plus one judge account that sees everything|",
+     "|**Results**|Classification 0.942 on locked weeks (estimated; organiser baseline 0.581 on the same rows) · public `evaluate.py` primary 0.800 (verified, in-sample) · public incident flagged one week before the naive rule (verified) · hidden-split score unknown|"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    38,
+    22,
+    38
+   ],
+   [
+    "replace",
+    38,
+    43,
+    38,
+    39,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    65,
+    39,
+    61
+   ],
+   [
+    "replace",
+    65,
+    66,
+    61,
+    62,
+    [
+     "|Sign-in|Operational overview|"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    62,
+    63
+   ],
+   [
+    "replace",
+    67,
+    68,
+    63,
+    64,
+    [
+     "|Sign-in page with six role cards|Operational overview with filters, figures and weekly charts|"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    75,
+    64,
+    71
+   ],
+   [
+    "replace",
+    75,
+    93,
+    71,
+    72,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    103,
+    72,
+    82
+   ],
+   [
+    "replace",
+    103,
+    104,
+    82,
+    83,
+    [
+     "> FULL_CODE/docs/r5/PROJECT_REPORT.md."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    117,
+    83,
+    96
+   ],
+   [
+    "replace",
+    117,
+    118,
+    96,
+    97,
+    [
+     "|Deliverable|Where it lives|Check it|"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    97,
+    98
+   ],
+   [
+    "replace",
+    119,
+    133,
+    98,
+    110,
+    [
+     "|Classifier (issue type, severity, actionable for every record)|`FULL_CODE/src/feedback_engine/r5/heads.py`, `features.py`; output `submission/R5_predictions.csv`|`cd FULL_CODE && ../.venv/bin/python -m pytest -q tests/r5/test_submission_predictions.py tests/r5/test_classifier_heads.py`|",
+     "|Weekly emerging-issue detector (causal, at least 2 evidence records, score at least 4.0, at most 3 flags a week)|`FULL_CODE/detect.py`, `FULL_CODE/src/feedback_engine/r5/detector/`; output `submission/R5_emerging_flags.csv`; command `submission/detector_cmd.txt`|`.venv/bin/python FULL_CODE/detect.py --feedback data/feedback.csv --as-of 2026-07-13 --out week.csv`|",
+     "|Score from `evaluate.py`|`FULL_CODE/reference/r5_pack/evaluate.py` (organiser file, untouched)|the evaluator command in section 7|",
+     "|Precision statement|Printed by `evaluate.py`; our out-of-fold version in `FULL_CODE/experiments/r5/phase2/locked_fold.json`, shown on every brief|section 9|",
+     "|Routing and escalation rule (owner and severity for every issue)|Owners and floors from `issue_taxonomy.csv` (`r5/taxonomy.py`); rule in `r5/product/view_model.py` (`escalation_rule`)|`cd FULL_CODE && ../.venv/bin/python -m pytest -q tests/r5/test_product.py`|",
+     "|Weekly one-page brief per region (top 5, quotes, stores, trend)|`r5/product/view_model.py`, `pdf.py`; samples in `FULL_CODE/docs/r5/sample_briefs/`|`.venv/bin/python FULL_CODE/scripts/r5/make_briefs.py --as-of 2026-09-21 --out FULL_CODE/outputs/r5/briefs`|",
+     "|Stretch: records that look like the same incident on several channels are linked and shown as one card (no row is deleted)|`r5/product/association.py`; dashboard page Incident Explorer|`cd FULL_CODE && ../.venv/bin/python -m pytest -q tests/r5/test_product.py -k association`|",
+     "|Dashboard|`FULL_CODE/r5_app.py`, `r5/product/app.py`|`.venv/bin/streamlit run FULL_CODE/r5_app.py --server.headless true --server.port 8599`|",
+     "|No future data, disguised-data run|`r5/weeks.py`, detector step 1|`cd FULL_CODE && ../.venv/bin/python -m pytest -q tests/r5/test_detector_core.py tests/r5/test_detector_cli.py`|",
+     "|On-site changes without code edits|`FULL_CODE/configs/r5/detector.json`, `product.json`, the taxonomy and store CSVs; on-site playbook|`cd FULL_CODE && ../.venv/bin/python -m pytest -q tests/r5/test_onsite_drills.py`|",
+     "|Final audit measurements (baseline on the same folds, P1 queue, out-of-time evidence, minimum score, new-category labels)|`FULL_CODE/scripts/r5/audit_final.py`, `audit_min_score.py`; results in `FULL_CODE/experiments/r5/audit/`|`.venv/bin/python FULL_CODE/scripts/r5/audit_final.py classifier`|",
+     "|Code quality|RT-05 code is ruff-clean (lint and format, settings in `FULL_CODE/pyproject.toml`); public functions are typed and documented|`cd FULL_CODE && ../.venv/bin/ruff check src/feedback_engine/r5 detect.py r5_app.py scripts/r5 tests/r5`|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    142,
+    110,
+    119
+   ],
+   [
+    "replace",
+    142,
+    143,
+    119,
+    120,
+    [
+     " (low/medium/high/critical) and whether it is actionable."
+    ]
+   ],
+   [
+    "equal",
+    143,
+    144,
+    120,
+    121
+   ],
+   [
+    "replace",
+    144,
+    145,
+    121,
+    122,
+    [
+     " causally (using only feedback up to that week's Sunday) and backed by at least two pieces of evidence."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    122,
+    123
+   ],
+   [
+    "replace",
+    146,
+    148,
+    123,
+    125,
+    [
+     " rule. Each region gets a one-page weekly brief with its top five issues, verbatim quotes, affected",
+     " stores and trend arrows."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    156,
+    125,
+    133
+   ],
+   [
+    "replace",
+    156,
+    157,
+    133,
+    134,
+    [
+     "|Stage|What it does|Status|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    134,
+    135
+   ],
+   [
+    "replace",
+    158,
+    167,
+    135,
+    144,
+    [
+     "|Data contracts|Reads all five organiser files from the `--feedback` folder only; naive timestamps; calendar-derived weeks|**Built** (`FULL_CODE/src/feedback_engine/r5/io.py`, `weeks.py`)|",
+     "|Taxonomy|Owners, severity floors and operational types read only from `issue_taxonomy.csv`|**Built** (`r5/taxonomy.py`)|",
+     "|Store attribution|Two functions: an exact copy of the evaluator's evidence rule, and a cautious word-boundary version for display|**Built** (`r5/attribution.py`)|",
+     "|Submission validators|Check predictions, flags and the detector command exactly as the evaluator does, plus stricter checks|**Built** (`r5/submission.py`)|",
+     "|Classifier|TF-IDF features; issue ensemble (LR + calibrated SVM + Complement NB); severity model + taxonomy floors; actionable rules + specificity model|**Built** (`r5/features.py`, `heads.py`; model card)|",
+     "|Weekly detector|Footfall-adjusted expected counts shrunk to each store's history, a ramp term, soft chain-wide context, evidence gating, a minimum score, at most 3 flags a week|**Built** (`r5/detector/`, `FULL_CODE/detect.py`)|",
+     "|Briefs and dashboard|One weekly view-model feeds five one-page regional PDFs and a Streamlit dashboard (16 analysis pages, plus 10 role pages when sign-in is on); P1 safety queue with the deterministic safety lexicon as a second opinion|**Built** (`r5/product/`, `FULL_CODE/r5_app.py`; sample briefs)|",
+     "|Incident association|Links records that look like the same incident (exact repeat, probable cross-channel copy, possible same incident) into cards; never removes a row|**Built** (`r5/product/association.py`)|",
+     "|Packaging|Builds `ZE26R13_RT05.zip` from a fresh clone and rehearses it offline with the untouched evaluator|**Built** (`FULL_CODE/scripts/r5/make_zip.sh`, `rehearse_zip.py`)|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    169,
+    144,
+    146
+   ],
+   [
+    "replace",
+    169,
+    170,
+    146,
+    147,
+    [
+     "FULL_CODE/docs/r5/RT05_AUDIT_AND_BUILD_PLAN.md."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    173,
+    147,
+    150
+   ],
+   [
+    "replace",
+    173,
+    174,
+    150,
+    151,
+    [
+     "|Phase|Scope|Status|"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    151,
+    152
+   ],
+   [
+    "replace",
+    175,
+    183,
+    152,
+    160,
+    [
+     "|0. Ground truth|Organiser reference copies with SHA-256 manifest, data audit, baseline reproduction, plan|Done|",
+     "|1. Layout and contracts|`FULL_CODE/` layout, data loader, taxonomy, store attribution, submission validators|Done|",
+     "|2. Classification|Chronological validation harness, classifier heads, `R5_predictions.csv`|Done|",
+     "|3. Detector|Weekly causal detector, injection bench, `FULL_CODE/detect.py`, `R5_emerging_flags.csv`|Done|",
+     "|4. Product|Regional briefs, dashboard pages, safety review queue, incident association|Done|",
+     "|5. Package|README accuracy review (every command re-run from a fresh clone), zip from a fresh clone, offline zip rehearsal, demo script, judge Q&A|Done|",
+     "|6. On-site|Settings files for the detector and briefs; six config-only drills with tests; on-site playbook|Done|",
+     "|7. Multi-user|Role-based sign-in, six persona dashboards and a judge demo account, behind `ENABLE_PERSONAS` (off by default)|Done, in `main`; see `FULL_CODE/REPORT.md`|"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    188,
+    160,
+    165
+   ],
+   [
+    "replace",
+    188,
+    189,
+    165,
+    166,
+    [
+     " 11 seconds a week (15 at most) on the development Mac; runtime is machine-dependent"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    166,
+    167
+   ],
+   [
+    "replace",
+    190,
+    191,
+    167,
+    168,
+    [
+     " probabilities: scipy"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    193,
+    168,
+    170
+   ],
+   [
+    "replace",
+    193,
+    194,
+    170,
+    171,
+    [
+     " password hashes and server-side sessions"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    203,
+    171,
+    180
+   ],
+   [
+    "replace",
+    203,
+    227,
+    180,
+    181,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    314,
+    181,
+    268
+   ],
+   [
+    "replace",
+    314,
+    316,
+    268,
+    270,
+    [
+     " numbers, how it works, routing rules, trust model) and the **Guided judge demo** (12 numbered steps with Previous / Next / Reset / Exit; see",
+     " JUDGE_DEMO_GUIDE.md)."
+    ]
+   ],
+   [
+    "equal",
+    316,
+    317,
+    270,
+    271
+   ],
+   [
+    "replace",
+    317,
+    321,
+    271,
+    275,
+    [
+     " skyline of the high/critical share by region and week, severity and channel donuts; every value from the data), Regional brief (with a one-page PDF),",
+     " Emerging issues (why each flag was raised), Safety review queue, Team action queues, Incident explorer,",
+     " Store network. Human decisions on records and links are saved in SQLite next to the prediction, which is never",
+     " overwritten."
+    ]
+   ],
+   [
+    "equal",
+    321,
+    322,
+    275,
+    276
+   ],
+   [
+    "replace",
+    322,
+    327,
+    276,
+    281,
+    [
+     " Estimated or Unknown; no single score), As-of replay (reruns the detector for a week, optionally on a file cut",
+     " at that Sunday), and **Issue taxonomy**: what every code means (IT01-IT30 issue types, NI01-NI03 non-issues),",
+     " with owner team, severity floor and its reason, examples, and label and prediction counts, read from the",
+     " organiser's `issue_taxonomy.csv`. A \"What do IT / NI codes mean?\" button links to it from Home, Overview and",
+     " Model lab."
+    ]
+   ],
+   [
+    "equal",
+    327,
+    328,
+    281,
+    282
+   ],
+   [
+    "replace",
+    328,
+    330,
+    282,
+    284,
+    [
+     " predict-only or train & evaluate on a leak-free time split, in an isolated, gitignored workspace (see",
+     " CUSTOM_DATASET_GUIDE.md)."
+    ]
+   ],
+   [
+    "equal",
+    330,
+    331,
+    284,
+    285
+   ],
+   [
+    "replace",
+    331,
+    332,
+    285,
+    286,
+    [
+     " generated document: REQUIREMENT_TRACEABILITY.md)."
+    ]
+   ],
+   [
+    "equal",
+    332,
+    336,
+    286,
+    290
+   ],
+   [
+    "replace",
+    336,
+    337,
+    290,
+    291,
+    [
+     "JUDGE_DEMO_EXPERIMENTS.md."
+    ]
+   ],
+   [
+    "equal",
+    337,
+    341,
+    291,
+    295
+   ],
+   [
+    "replace",
+    341,
+    342,
+    295,
+    296,
+    [
+     "Design notes (tokens, type, charts, motion): DESIGN.md. Lab workspaces are stored in"
+    ]
+   ],
+   [
+    "equal",
+    342,
+    356,
+    296,
+    310
+   ],
+   [
+    "replace",
+    356,
+    359,
+    310,
+    313,
+    [
+     " (with severity at least high), or any record predicted critical. One record is enough, and it stays",
+     " Unverified until a person confirms it. The \"same day\" review target is our configurable",
+     " recommendation, not an organiser SLA."
+    ]
+   ],
+   [
+    "equal",
+    359,
+    366,
+    313,
+    320
+   ],
+   [
+    "replace",
+    366,
+    367,
+    320,
+    321,
+    [
+     " days before it. It reads no data after the as-of Sunday."
+    ]
+   ],
+   [
+    "equal",
+    367,
+    368,
+    321,
+    322
+   ],
+   [
+    "replace",
+    368,
+    374,
+    322,
+    328,
+    [
+     " - `EXACT_TEXT_REPEAT`",
+     " - `PROBABLE_CROSS_CHANNEL_COPY`: same store and issue, another channel, within 3 days, high text",
+     " similarity",
+     " - `POSSIBLE_SAME_INCIDENT`",
+     " - `INDEPENDENT_LOOKING`",
+     " - `UNRESOLVED` (no attributable store)"
+    ]
+   ],
+   [
+    "equal",
+    374,
+    375,
+    328,
+    329
+   ],
+   [
+    "replace",
+    375,
+    376,
+    329,
+    330,
+    [
+     " feedback id, labelled probable or possible, never confirmed."
+    ]
+   ],
+   [
+    "equal",
+    376,
+    377,
+    330,
+    331
+   ],
+   [
+    "replace",
+    377,
+    378,
+    331,
+    332,
+    [
+     " row."
+    ]
+   ],
+   [
+    "equal",
+    378,
+    382,
+    332,
+    336
+   ],
+   [
+    "replace",
+    382,
+    383,
+    336,
+    337,
+    [
+     " records, then more affected stores, then the lower issue id."
+    ]
+   ],
+   [
+    "equal",
+    383,
+    384,
+    337,
+    338
+   ],
+   [
+    "replace",
+    384,
+    385,
+    338,
+    339,
+    [
+     " 20%, and \"NEW\" means the issue had no records last week."
+    ]
+   ],
+   [
+    "equal",
+    385,
+    406,
+    339,
+    360
+   ],
+   [
+    "replace",
+    406,
+    410,
+    360,
+    364,
+    [
+     " Merchandising, Digital, HR), Call-Centre Supervisor and Admin / Data Analyst. Each sees only its scope; the",
+     " data is filtered in Python before a page receives it, actions are checked again in the data layer, and a",
+     " page outside the role shows \"no permission\" (logged). HR-sensitive issues (IT04, IT05) are counted for every",
+     " role but their text is shown only to HR, executives and admins; names and phone numbers are masked."
+    ]
+   ],
+   [
+    "equal",
+    410,
+    411,
+    364,
+    365
+   ],
+   [
+    "replace",
+    411,
+    417,
+    365,
+    371,
+    [
+     " every feature, with \"View as\" any role), `vp.retail`, `rm.<region>`, `sm.<store>`, `fo.store-ops`,",
+     " `fo.supply-chain`, `fo.merchandising`, `fo.digital`, `fo.hr`, `cc.supervisor`, `admin.analyst`. Usernames",
+     " follow the store master; `FULL_CODE/scripts/r5/seed_demo_users.py` creates them and prints the usernames.",
+     " With `R5_DEMO_PASSWORD` set (in the environment or `FULL_CODE/.env`, which is git-ignored) they can also",
+     " sign in with that password; otherwise their passwords are random. Keep `ENABLE_DEMO_LOGIN` off anywhere",
+     " but a local demo."
+    ]
+   ],
+   [
+    "equal",
+    417,
+    418,
+    371,
+    372
+   ],
+   [
+    "replace",
+    418,
+    421,
+    372,
+    375,
+    [
+     " append-only audit log live in `personas.sqlite` in the workspace folder (`R5_WORKSPACE_DIR`, default",
+     " `.r5_workspace/`, git-ignored). Reloading the browser signs the person out. Settings are in",
+     " `FULL_CODE/.env.example` and `FULL_CODE/configs/r5/personas.json`."
+    ]
+   ],
+   [
+    "equal",
+    421,
+    436,
+    375,
+    390
+   ],
+   [
+    "replace",
+    436,
+    437,
+    390,
+    391,
+    [
+     "the code defaults; the on-site playbook says when to change them."
+    ]
+   ],
+   [
+    "equal",
+    437,
+    487,
+    391,
+    441
+   ],
+   [
+    "replace",
+    487,
+    490,
+    441,
+    444,
+    [
+     "FULL_CODE/docs/r5/JUDGE_DEMO_GUIDE.md. The earlier page-by-page",
+     "walk-through is FULL_CODE/docs/r5/DEMO_SCRIPT.md. Answers to",
+     "likely judge questions are in FULL_CODE/docs/r5/JUDGE_QA.md."
+    ]
+   ],
+   [
+    "equal",
+    490,
+    494,
+    444,
+    448
+   ],
+   [
+    "replace",
+    494,
+    498,
+    448,
+    452,
+    [
+     " are byte-identical copies of the organiser files. We never edit them; our code and tests only import",
+     " them read-only. To check them, run `shasum -a 256 -c SHA256SUMS.txt` in `FULL_CODE/reference/r5_pack/`:",
+     " `evaluate.py` and `baseline/baseline.py` report OK. The data files in the manifest live in `data/`, so they",
+     " show as missing there. No automated test runs this check."
+    ]
+   ],
+   [
+    "equal",
+    498,
+    499,
+    452,
+    453
+   ],
+   [
+    "replace",
+    499,
+    500,
+    453,
+    454,
+    [
+     " reproduce the evaluator's rules exactly and are tested for parity against it."
+    ]
+   ],
+   [
+    "equal",
+    500,
+    501,
+    454,
+    455
+   ],
+   [
+    "replace",
+    501,
+    503,
+    455,
+    457,
+    [
+     " and selection; a change is kept only if it wins on both. One locked confirmation fold (1–11 → 12–13)",
+     " was run once on the chosen configuration, and nothing was tuned afterwards."
+    ]
+   ],
+   [
+    "equal",
+    503,
+    504,
+    457,
+    458
+   ],
+   [
+    "replace",
+    504,
+    507,
+    458,
+    461,
+    [
+     " on those same labels is *in-sample* (it gives 1.0, pure memorisation) and is never quoted as",
+     " performance. The public performance we quote is out-of-fold. The hidden-split score is unknown and",
+     " is not claimed."
+    ]
+   ],
+   [
+    "equal",
+    507,
+    508,
+    461,
+    462
+   ],
+   [
+    "replace",
+    508,
+    513,
+    462,
+    467,
+    [
+     " 23:59:59, never later data. Every weekly detector run drops feedback after its as-of Sunday before doing anything",
+     " else, then trains on the public labels whose records remain (so a replay of the public weeks is",
+     " walk-forward, and the hidden weeks use every public label). Tests check that a file cut at the",
+     " Sunday, or one with extra future rows, gives identical flags, and that the submitted flags file equals",
+     " the command run week by week."
+    ]
+   ],
+   [
+    "equal",
+    513,
+    514,
+    467,
+    468
+   ],
+   [
+    "replace",
+    514,
+    516,
+    468,
+    470,
+    [
+     " rows shuffled), runs the 13 scored weeks, and gets the same flags after reversing the mapping; a fresh",
+     " injected incident is caught on the copy. The command test runs with the network blocked."
+    ]
+   ],
+   [
+    "equal",
+    516,
+    517,
+    470,
+    471
+   ],
+   [
+    "replace",
+    517,
+    522,
+    471,
+    476,
+    [
+     " example (EX-1) is too few to tune on, so it is only a sanity check. Incidents built from paraphrased",
+     " training texts are injected into copies of the hidden-period stream (single-store bursts, ramps,",
+     " multi-store spreads, cross-channel copies, small and large stores, half with a chain-wide decoy wave),",
+     " scaled so the organiser's naive rule fires 1–6 weeks after onset, and scored with the organiser's lead",
+     " rule. A pre-declared grid was tuned on 36 tuning seeds; 36 held-out seeds were then scored once."
+    ]
+   ],
+   [
+    "equal",
+    522,
+    523,
+    476,
+    477
+   ],
+   [
+    "replace",
+    523,
+    526,
+    477,
+    480,
+    [
+     " paraphrases of texts the classifier had trained on, which made it overconfident. The corrected bench",
+     " withholds the labels of the source texts. Candidates were tuned on the tuning seeds and decided once on",
+     " a fresh held-out set (seeds 2001–2036). The first held-out set is reported as spent."
+    ]
+   ],
+   [
+    "equal",
+    526,
+    542,
+    480,
+    496
+   ],
+   [
+    "replace",
+    542,
+    544,
+    496,
+    498,
+    [
+     " evaluator parity, the format and reproducibility of the three submission files, the detector runtime,",
+     " causality and disguise tests, and the zip rehearsal."
+    ]
+   ],
+   [
+    "equal",
+    544,
+    545,
+    498,
+    499
+   ],
+   [
+    "replace",
+    545,
+    547,
+    499,
+    501,
+    [
+     " locked-fold composite and precision statement, the detector's held-out bench score, the expected",
+     " evidence validity, and the association checks."
+    ]
+   ],
+   [
+    "equal",
+    547,
+    548,
+    501,
+    502
+   ],
+   [
+    "replace",
+    548,
+    549,
+    502,
+    503,
+    [
+     " public-data primary of 0.800 is **not** an estimate, because its classification part is in-sample."
+    ]
+   ],
+   [
+    "equal",
+    549,
+    550,
+    503,
+    504
+   ],
+   [
+    "replace",
+    550,
+    551,
+    504,
+    505,
+    [
+     "|Result|Value|How it was obtained|"
+    ]
+   ],
+   [
+    "equal",
+    551,
+    552,
+    505,
+    506
+   ],
+   [
+    "replace",
+    552,
+    578,
+    506,
+    532,
+    [
+     "|Organiser baseline (control, not our model)|Primary **0.4808** (classification 0.5791, lead 0.3333)|`reproduce_baseline.sh`: organiser `baseline.py` + `evaluate.py` on the public labels; log in `FULL_CODE/experiments/r5/phase0/`|",
+     "|Data integrity audit|**8 of 8** checks pass|`phase0_data_audit.py`; report in `FULL_CODE/experiments/r5/phase0/data_audit.json`|",
+     "|Store attribution vs evaluator `Evidence.belongs`|**0 mismatches** in 150,170 (record, store) pairs on the real data and 150,148 on a disguised copy|`tests/r5/test_attribution_parity.py`|",
+     "|Evidence check vs evaluator `check_evidence`|**0 mismatches** on the baseline's 66 flags; same result on 6 synthetic flags covering every rejection reason|`tests/r5/test_submission_validators.py`|",
+     "|Loader parity|Same accept/reject decision as the evaluator on 24 good and bad fixtures|`tests/r5/test_submission_validators.py`|",
+     "|Classifier, development folds (out-of-fold, used for selection)|Classification composite **0.9074** and **0.9179**|`experiments/r5/phase2/dev_summary.json`|",
+     "|Classifier, locked confirmation fold (out-of-fold, run once)|Composite **0.9422** (issue macro-F1 0.9247, severity wF1 0.9431, actionable F1 0.9762)|`experiments/r5/phase2/locked_fold.json`|",
+     "|Precision statement, locked fold|97.45% (267 of 274) records marked actionable were truly actionable; 98.57% (69 of the 70) also marked high/critical|same file|",
+     "|Organiser baseline on the same folds (apples to apples)|Locked fold composite **0.5807** (issue macro-F1 0.5670, severity wF1 0.4562, actionable F1 0.7326) against our **0.9422**; dev A 0.5953 vs 0.9074; dev B 0.5670 vs 0.9179. The baseline is rule-based and has no training, so it is scored directly on each fold's test rows|`FULL_CODE/experiments/r5/audit/classifier.json` (`scripts/r5/audit_final.py classifier`)|",
+     "|P1 safety queue, locked fold (report only, no change made)|55 records in the queue; **96.4%** are truly high or critical (53 of 55). The queue holds **58.2%** of the true high/critical records (53 of 91) and **all 8** true critical records. Exact critical recall of the classifier is 37.5% (3 of 8), and actionable precision is 97.45%. These are three different measures|same file|",
+     "|Classifier on its own training labels|1.0 (**in-sample memorisation, not an estimate**)|`experiments/r5/phase2/final_in_sample.json`|",
+     "|`submission/R5_predictions.csv`|39,769 rows; passes our validators and the evaluator's loader; reproduces byte for byte|`tests/r5/test_submission_predictions.py`|",
+     "|Detector, fresh held-out injected incidents, novel-text bench (scored once; **our main detector estimate**)|Mean incident score **0.491** (mean lead +0.94 weeks; 31 of 36 flagged no later than one week after the naive week). The previous ≥ 0.7 evidence setting scored 0.417 on the same seeds; matching the naive rule scores 0.333|`FULL_CODE/experiments/r5/phase3/heldout_v2.json`|",
+     "|Detector, current settings on fresh seed sets (report only; nothing tuned)|Mean incident score **0.505** (seeds 3001–3036), **0.412** (4001–4036) and **0.366** (5001–5036, master audit): **0.43 on average, range 0.37 to 0.51**, against 0.333 for matching the naive rule. On 5001–5036: 29 of 36 detected, median lead +1 week when detected; spread incidents 3 of 6 and express stores 4 of 6. The single-set figure 0.491 above is at the top of this range|`experiments/r5/audit/min_score_confirm.json`, `experiments/r5/judge_demo/detector.json`, `experiments/r5/master_audit/detector.json` (`scripts/r5/audit_master.py detector`)|",
+     "|Detector, tuning seeds, novel-text bench (used for selection)|0.444 adopted, 0.366 previous|`experiments/r5/phase3/tuning_v2.json`|",
+     "|Detector minimum score (final audit)|With no minimum, the detector filled all 3 slots in 25 of 26 weeks. A minimum of 4.0 was declared with its rule in advance, tied on tuning seeds (0.444), and was run once on a new seed set 3001–3036: **0.5046 with and without it** (lead +1.03 weeks, 29 of 36 flagged), with 2.6% fewer flags. It was adopted, and the real flags went from 75 to 66 (the 9 weakest removed; EX-1 kept). 5.0 lost lead and was rejected|`experiments/r5/audit/min_score_tuning.json`, `min_score_confirm.json`|",
+     "|Detector, Phase 3 held-out seeds (familiar-text bench; **spent**)|0.472|`experiments/r5/phase3/heldout.json`|",
+     "|Detector on the public data, untouched `evaluate.py`|Lead score **0.5000**: EX-1 flagged one week before its naive week (lead +1; it was 0 before Phase 3.1, and +2 was possible); 28 flags in the 13 scored weeks (2.15 a week, flood factor 1.0), 28 valid, 0 rejected. Primary 0.8000, but its classification part (1.0) is in-sample, so **this primary is not an estimate**|`experiments/r5/phase3/score_public.json`, `EX1_DIAGNOSTIC.md`|",
+     "|Evidence validity under true labels (estimate)|Expected **99.9%** of the 66 flags pass the hidden check (d); the lowest single flag is 0.98. The first estimate used **shuffled** 5-fold folds, so it was not out-of-time. Recomputed on the three chronological folds (train on earlier weeks, test on the next 2), it gives the same 99.9%. Caveat: the hidden weeks lie up to 13 weeks after the last label. Local validity is optimistic because our predictions equal the true labels on labelled rows|`experiments/r5/phase3/evidence_oof.json` (shuffled), `experiments/r5/audit/evidence.json` (out-of-time)|",
+     "|Incident association, blinded pair sample|Probable links: 23 of 28 sampled pairs judged the same incident (3 unclear, 2 not). Possible links: 6 of 30 (10 unclear), which is why they are labelled only \"possible\" and hidden by default. Unlinked same-store, same-issue pairs: 0 of 20. **Judged by the AI assistant, blinded to the link state, not by a person**|`FULL_CODE/experiments/r5/phase4/association_manual_sample.json`, blind sheet and key beside it|",
+     "|Incident association, injected cross-channel copies|88.4% of 829 known copy pairs linked as probable or exact. 76.3% of probable or exact links touching an injected record were true copy pairs; most of the rest link two different injected customers whose texts were paraphrased from the same source text|`experiments/r5/phase4/association_bench.json`|",
+     "|Detector runtime|10.9 s per week on average, 15.4 s at most (limit 10 minutes)|`experiments/r5/phase3/cli_run_log.json`|",
+     "|`submission/R5_emerging_flags.csv`|66 flags over 26 weeks (none in week 1, which has no history; at most 3 a week, fewer in quiet weeks since the minimum score of 4.0); equals the command run week by week|`tests/r5/test_detector_cli.py`|",
+     "|Submission zip rehearsal|`ZE26R13_RT05.zip` (top level only `README.md`, `.gitignore`, `submission/`, `FULL_CODE/`): detector command run from the unzipped folder for all 26 weeks with the network blocked and imports pinned to the unzipped code; rebuilt flags **identical** to the submitted file; the predictions file also rebuilt byte for byte; untouched `evaluate.py` exits cleanly with the same scores as above|`rehearse_zip.py` (report written next to the zip)|",
+     "|README commands|Every command in sections 6 and 7 re-run from a fresh clone on 2026-12-18 after the documented setup (venv and install: 30 s). All exited 0. Classifier selection, `final` and `make_flags.py` rewrote `R5_predictions.csv` and `R5_emerging_flags.csv` **byte for byte**; both detector benches reproduced their committed results (only timing fields differ); the baseline reproduced 0.4808; the held-out steps refused to run again, as designed|Phase 5 note in the build plan|",
+     "|Test suite|444 tests: 308 RT-05 (including 71 Playwright browser tests with an axe accessibility scan) and 136 legacy. Fresh clone of `main`, 2026-12-19: **443 passed, 1 skipped** (the skipped check needs the organiser pack folder beside the repository; it passes when present). Runtime about 14 minutes on the development Mac, machine-dependent|`pytest -q -rs` from `FULL_CODE/`|"
+    ]
+   ],
+   [
+    "equal",
+    578,
+    580,
+    532,
+    534
+   ],
+   [
+    "replace",
+    580,
+    581,
+    534,
+    535,
+    [
+     "folds); see the model card."
+    ]
+   ],
+   [
+    "equal",
+    581,
+    585,
+    535,
+    539
+   ],
+   [
+    "replace",
+    585,
+    587,
+    539,
+    541,
+    [
+     " beside the predictions, which are never overwritten. It is a single-machine store: concurrent use by many",
+     " people has been tested with 8 simultaneous writers only, not under real load."
+    ]
+   ],
+   [
+    "equal",
+    587,
+    588,
+    541,
+    542
+   ],
+   [
+    "replace",
+    588,
+    589,
+    542,
+    543,
+    [
+     " There is no password reset or single sign-on; an admin sets a new account instead."
+    ]
+   ],
+   [
+    "equal",
+    589,
+    590,
+    543,
+    544
+   ],
+   [
+    "replace",
+    590,
+    591,
+    544,
+    545,
+    [
+     " the public weeks those labels are in-sample. The detector itself is strictly causal."
+    ]
+   ],
+   [
+    "equal",
+    591,
+    592,
+    545,
+    546
+   ],
+   [
+    "replace",
+    592,
+    593,
+    546,
+    547,
+    [
+     " are listed as *possible* items only, and never change a prediction."
+    ]
+   ],
+   [
+    "equal",
+    593,
+    594,
+    547,
+    548
+   ],
+   [
+    "replace",
+    594,
+    595,
+    548,
+    549,
+    [
+     " may be shaped differently. On EX-1 the best possible lead is +2 (three records can be attributed to its store in the week after onset, only one in the onset week); we reach +1 (it was 0 before Phase 3.1). Chain-wide decoy waves still take about half a flag in their week, and large (Hyper) stores are the hardest case."
+    ]
+   ],
+   [
+    "equal",
+    595,
+    596,
+    549,
+    550
+   ],
+   [
+    "replace",
+    596,
+    597,
+    550,
+    551,
+    [
+     " is no explicit seasonal model, so a chain-wide seasonal rise can still look like a store-level ramp."
+    ]
+   ],
+   [
+    "equal",
+    597,
+    598,
+    551,
+    552
+   ],
+   [
+    "replace",
+    598,
+    600,
+    552,
+    554,
+    [
+     " view (a display page; the submission detector itself is causal and tested on a disguised copy), and how the",
+     " per-language figures obtain their language tags. Both are display-side and do not affect the submission files."
+    ]
+   ],
+   [
+    "equal",
+    600,
+    602,
+    554,
+    556
+   ],
+   [
+    "replace",
+    602,
+    604,
+    556,
+    558,
+    [
+     " to the pre-R5 system: they use the old schema and show **synthetic demonstration data**. The RT-05",
+     " product is `r5/product/` and `FULL_CODE/r5_app.py`."
+    ]
+   ],
+   [
+    "equal",
+    604,
+    605,
+    558,
+    559
+   ],
+   [
+    "replace",
+    605,
+    606,
+    559,
+    560,
+    [
+     " claim \"distinct reporters\"; related records are described as *probable* or *possible* matches."
+    ]
+   ],
+   [
+    "equal",
+    606,
+    607,
+    560,
+    561
+   ],
+   [
+    "replace",
+    607,
+    608,
+    561,
+    562,
+    [
+     " optional MuRIL extras are installed in the venv."
+    ]
+   ],
+   [
+    "equal",
+    608,
+    609,
+    562,
+    563
+   ],
+   [
+    "replace",
+    609,
+    611,
+    563,
+    565,
+    [
+     " link state; a human review of the same blind sheet (`experiments/r5/phase4/association_blind_sheet.csv`)",
+     " is still to do."
+    ]
+   ],
+   [
+    "equal",
+    611,
+    612,
+    565,
+    566
+   ],
+   [
+    "replace",
+    612,
+    615,
+    566,
+    569,
+    [
+     " this README has **not** been checked against it. It follows the organiser pack's own list: setup, data",
+     " placement, model setup (trained at run time, nothing to download), generating the outputs, re-running",
+     " the detector, and the causal statement."
+    ]
+   ],
+   [
+    "equal",
+    615,
+    618,
+    569,
+    572
+   ],
+   [
+    "replace",
+    618,
+    631,
+    572,
+    585,
+    [
+     "- FULL_CODE/docs/r5/PROJECT_REPORT.md: the complete project report: tech stack, phase log, accuracy, detector results, tests and limitations, every number labelled",
+     "- FULL_CODE/AGENTS.md: a short map of the repository and its rules for AI agents and automated reviewers",
+     "- FULL_CODE/docs/r5/RT05_AUDIT_AND_BUILD_PLAN.md: audit findings and the full build plan",
+     "- FULL_CODE/docs/r5/MODEL_CARD.md: classifier and detector model card",
+     "- FULL_CODE/docs/r5/JUDGE_DEMO_GUIDE.md: the 8 to 10 minute guided judge demo, click by click",
+     "- FULL_CODE/docs/r5/REQUIREMENT_TRACEABILITY.md: each requirement mapped to feature, code, page, tests and status (generated)",
+     "- FULL_CODE/docs/r5/CUSTOM_DATASET_GUIDE.md: bringing your own dataset into the Custom dataset lab",
+     "- FULL_CODE/docs/r5/JUDGE_DEMO_EXPERIMENTS.md: separate safety-recall, per-language and detector experiments (proposals only; nothing adopted)",
+     "- FULL_CODE/docs/r5/DESIGN.md: dashboard design tokens, type scale, motion and UX principles",
+     "- FULL_CODE/docs/r5/DEMO_SCRIPT.md and JUDGE_QA.md: earlier demo walk-through and judge Q&A",
+     "- FULL_CODE/docs/r5/ONSITE_PLAYBOOK.md: which file to edit for each likely on-site change, and how to rebuild",
+     "- FULL_CODE/reference/r5_pack/PACK_README.md: the organiser's challenge description",
+     "- FULL_CODE/README.md and the documents in `FULL_CODE/docs/` outside `docs/r5/`: the pre-R5 Feedback Engine system (legacy; each is marked as such)"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "401a42c39164+2": {
+  "fn": "calang000/ZeBridge",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Zig support License Tests"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    7,
+    5,
+    7
+   ],
+   [
+    "replace",
+    7,
+    52,
+    7,
+    8,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    65,
+    8,
+    21
+   ],
+   [
+    "replace",
+    65,
+    70,
+    21,
+    26,
+    [
+     "|Link|Device|",
+     "|--------------------------------------------------|------------------------------------|",
+     "|<http://localhost:5173/?invite=quickstart-alice-1>|Alice, tenant `acme`|",
+     "|<http://localhost:5173/?invite=quickstart-alice-2>|A second Alice device, tenant `acme`|",
+     "|<http://localhost:5173/?invite=quickstart-bob-1>|Bob, tenant `globex`|"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    107,
+    26,
+    63
+   ],
+   [
+    "replace",
+    107,
+    111,
+    63,
+    64,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    113,
+    64,
+    66
+   ],
+   [
+    "replace",
+    113,
+    114,
+    66,
+    67,
+    [
+     " The first start issues the certificates, generates the NATS identities and installs ZeBridge's SQL objects, including `zb_inviter`, the login your backend uses below. See the Compose guide."
+    ]
+   ],
+   [
+    "equal",
+    114,
+    115,
+    67,
+    68
+   ],
+   [
+    "replace",
+    115,
+    116,
+    68,
+    69,
+    [
+     "- **Ansible**, for a Debian VPS with systemd services: fill in the inventory and the vault, then `ansible-playbook site.yml --ask-vault-pass`. It can be run again at any time and changes only what differs. See the Ansible guide."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    69,
+    70
+   ],
+   [
+    "replace",
+    117,
+    118,
+    70,
+    71,
+    [
+     "Then enable your tables (Prepare your tables) and check the hub with `bridge --diagnose`. Other routes, such as a manual install or Supabase, are listed in Deploy."
+    ]
+   ],
+   [
+    "equal",
+    118,
+    134,
+    71,
+    87
+   ],
+   [
+    "replace",
+    134,
+    135,
+    87,
+    88,
+    [
+     "The app passes the code to the library on its first start. The library enrolls the device, stores its identity, seeds its replica and follows changes; later starts need no code, and the library renews the device's credentials by itself. See How a device gets access for the role of the NATS operator, the bridge and the device key. Users: invites shows how to deliver the code."
+    ]
+   ],
+   [
+    "equal",
+    135,
+    146,
+    88,
+    99
+   ],
+   [
+    "replace",
+    146,
+    168,
+    99,
+    100,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    230,
+    100,
+    162
+   ],
+   [
+    "replace",
+    230,
+    231,
+    162,
+    163,
+    [
+     "The details are in Clients: ordering a write and the protocol in PROTOCOL, Ordered ingress."
+    ]
+   ],
+   [
+    "equal",
+    231,
+    236,
+    163,
+    168
+   ],
+   [
+    "replace",
+    236,
+    241,
+    168,
+    173,
+    [
+     "|Rule|Unit that wins|Use it for|Example|",
+     "|---|---|---|---|",
+     "|**Last writer wins** (the default)|the row|most tables: orders, statuses, settings|every example|",
+     "|**Per-field registers**|each field of a record|one record several people edit at once|Shared record|",
+     "|**A CRDT in the app**|nothing: no write ever conflicts|collaborative text|Yjs|"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    244,
+    173,
+    176
+   ],
+   [
+    "replace",
+    244,
+    245,
+    176,
+    177,
+    [
+     "**Per-field registers.** A `jsonb` column holds one register per field, each with its own stamp. The row still follows last writer wins, but a write merges the fields instead of replacing them: two people editing different fields both keep their edit. See COOPERATIVE_EDITING."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    248,
+    177,
+    180
+   ],
+   [
+    "replace",
+    248,
+    249,
+    180,
+    181,
+    [
+     "The rules for version columns, clocks and ties are in PROTOCOL, the version value; what a device does with each verdict is in Clients."
+    ]
+   ],
+   [
+    "equal",
+    249,
+    259,
+    181,
+    191
+   ],
+   [
+    "replace",
+    259,
+    260,
+    191,
+    192,
+    [
+     "The table below shows which host offers which; CLIENTS has the options and the type mapping for each engine."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    192,
+    193
+   ],
+   [
+    "replace",
+    261,
+    270,
+    193,
+    202,
+    [
+     "|Host|Package|Local database|",
+     "|-----------------------|---------------------------------------------------------------|---------------------------------------------|",
+     "|Browser|`@zebridge/client`|SQLite in OPFS or PGlite|",
+     "|Node|`@zebridge/client`, `better-sqlite3`, `@nats-io/transport-node`|SQLite or PGlite|",
+     "|Python|`zebridge`|SQLite, PostgreSQL or DuckDB through libzb|",
+     "|Dart / Flutter|`zebridge`|libzb; see the binding's platform support|",
+     "|React Native|`@zebridge/react-native`|SQLite through libzb; requires a native build|",
+     "|Android / Kotlin / Java|`eu.zebridge:zebridge-android`|SQLite through libzb|",
+     "|Other native hosts|libzb's C ABI|SQLite, PostgreSQL or DuckDB|"
+    ]
+   ],
+   [
+    "equal",
+    270,
+    281,
+    202,
+    213
+   ],
+   [
+    "replace",
+    281,
+    287,
+    213,
+    214,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    289,
+    214,
+    216
+   ],
+   [
+    "replace",
+    289,
+    290,
+    216,
+    217,
+    [
+     "Several instances of a responder share the load (one NATS queue group), and a responder can run on a regional leaf, near its users. It can read but never write: NATS refuses a mutation from its identity. `ingest()` keeps an answer in the app's replica. See Services and sensors for the identities, and the routing example for Valhalla served this way."
+    ]
+   ],
+   [
+    "equal",
+    290,
+    291,
+    217,
+    218
+   ],
+   [
+    "replace",
+    291,
+    292,
+    218,
+    219,
+    [
+     "Start with the first calls in each language, then use CLIENTS for options, lifecycle and differences between clients. Installation and platform artifacts are covered in DISTRIBUTION."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    295,
+    219,
+    222
+   ],
+   [
+    "replace",
+    295,
+    296,
+    222,
+    223,
+    [
+     "ZeBridge, PowerSync and Electric's Postgres Sync all sync PostgreSQL data to clients. PowerSync and ZeBridge provide client libraries built around local SQLite replicas; Electric exposes HTTP Shapes that a client library or integration materializes into a local store. They differ in where the write path lives, what you run, and how applications connect to other services."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    301,
+    223,
+    228
+   ],
+   [
+    "replace",
+    301,
+    307,
+    228,
+    229,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    307,
+    313,
+    229,
+    235
+   ],
+   [
+    "replace",
+    313,
+    320,
+    235,
+    236,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    320,
+    324,
+    236,
+    240
+   ],
+   [
+    "replace",
+    324,
+    335,
+    240,
+    251,
+    [
+     "||ZeBridge|PowerSync|ElectricSQL / Postgres Sync (documented)|",
+     "|-------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------|---|",
+     "|What you run|NATS, the bridge, admission and the sweeper on one server|The PowerSync service and its bucket storage, or their hosted cloud|Electric Sync (self-hosted or Electric Cloud); it connects to Postgres and serves HTTP Shapes|",
+     "|Server code you write|Your sign-in, then one SQL call per invite|Your sign-in, a JWT signer the service trusts, and the write API that applies each upload|For tenant-scoped access, an auth proxy/gatekeeper that validates identity and constrains Shapes; your API handles writes (auth, writes)|",
+     "|Table schema on the client|Sent by the bridge|Declared again in the app|Shape rows can be dynamic; TanStack's Electric adapter requires a key accessor, while its validation schema is optional (adapter docs)|",
+     "|Reads|SQL on the local replica|SQL on the local replica|HTTP Shapes, materialized by a client or integration into its local store|",
+     "|Writes|`mutate()`; the library sends them, PostgreSQL judges them and returns a verdict|Plain SQL on local tables; your `uploadData()` sends them to **your backend**, which applies its own rules|No built-in write path in Electric Sync; use your API. TanStack DB can add optimistic mutations and reconcile them with synced changes|",
+     "|Tenant access|Membership-scoped NATS credentials control private reads. PostgreSQL checks tenant writes under the authenticated principal.|Sync Streams can restrict downloads by authenticated identity. Your write API enforces tenant policy, for example with Supabase RLS.|Your auth proxy controls Shapes and your API authorizes writes.|",
+     "|Lost reply or refused write|A retry with the same ID and payload gets the retained PostgreSQL receipt. The app gets a per-write outcome.|The SDK retries incomplete uploads. Your backend defines how it recognizes a retry and reports a permanent refusal.|Your write API defines retry and refusal handling.|",
+     "|Services for the app|Responders on the same NATS connection and credentials, on the hub or a regional leaf (Connect a service)|No built-in equivalent: services are your own APIs, reached outside the sync connection and authenticated separately|No built-in NATS responder model; call your own APIs or services|",
+     "|Client platforms|Browser, Node, Python, Dart/Flutter, React Native, Android, C ABI|Many mature SDKs, including web, React Native, Flutter, Kotlin, Swift and Node|TypeScript/JavaScript client and integrations; the local store and persistence depend on the chosen stack|"
+    ]
+   ],
+   [
+    "equal",
+    335,
+    338,
+    251,
+    254
+   ],
+   [
+    "replace",
+    338,
+    343,
+    254,
+    259,
+    [
+     "|Client path|Median per-client seed, two rounds|Slowest client, two rounds|",
+     "|---|---:|---:|",
+     "|ZeBridge / libzb|**3.076 s / 2.959 s**|**3.094 s / 2.963 s**|",
+     "|PowerSync / Node SDK|12.76 s / 12.99 s|13.00 s / 13.14 s|",
+     "|Electric / TanStack DB / Node SQLite|12.052 s / 11.481 s|18.548 s / 17.636 s|"
+    ]
+   ],
+   [
+    "equal",
+    343,
+    344,
+    259,
+    260
+   ],
+   [
+    "replace",
+    344,
+    345,
+    260,
+    261,
+    [
+     "On these runs, ZeBridge's median seed time was about **4 lower than PowerSync's and Electric's**. This is a client-side seeding result, not a general throughput claim. Server-side state was warm for the timed rounds: ZeBridge's snapshot chain was ready, PowerSync had a one-client readiness seed, and Electric's second round reused the shape created in its first. The clients ran on the same 8-core Mac under OrbStack, which exposed about 4 GB to Docker; sync services ran one at a time. PowerSync's test stream used the fixed tenant predicate `tenant_id = 'cmp'`, so this does not compare per-user authorization. Full methodology, versions, checksum and startup sensitivity: local seed comparison."
+    ]
+   ],
+   [
+    "equal",
+    345,
+    348,
+    261,
+    264
+   ],
+   [
+    "replace",
+    348,
+    355,
+    264,
+    271,
+    [
+     "||ZeBridge|PowerSync|",
+     "|---|---|---|",
+     "|**Delivery:** 500 clients starting cold receive the 10,000-row table, median, excluding local apply (2026-11-02, 23.6 ms from Supabase)|**5.3–5.7 s**: one shared compressed snapshot, 0.23 MB a client|61–76 s: every operation of the bucket, 4.63 MB a client|",
+     "|**Writes, database 29 ms away:** 500 light writers, unordered inserts, offered 1,000/s / 2,000/s|**1,021/s, verdict median 0.2 s / 1,932–2,001/s, 0.3–0.5 s**|878–895/s, acknowledgement median 3.8 s / 1,714–1,718/s, 4.0 s|",
+     "|**Writes, database 29 ms away:** 1 client / 10 clients writing as fast as they can|336–387/s / 2,054–2,210/s|**774–821/s / 5,568–6,911/s**|",
+     "|**Writes, database on the same machine:** 500 light writers, unordered inserts, offered 10,000/s|9,900/s, median 16 ms|9,792/s, median 415 ms|",
+     "|**A write reaching another client,** median, database 29 ms away|**143–156 ms**|212 ms|"
+    ]
+   ],
+   [
+    "equal",
+    355,
+    360,
+    271,
+    276
+   ],
+   [
+    "replace",
+    360,
+    361,
+    276,
+    277,
+    [
+     "Both write paths used the same PostgreSQL tenant policy in this benchmark. ZeBridge also recorded a receipt for each write. For what each system does when a reply is lost or a write is refused, see Tenant access and write outcomes."
+    ]
+   ],
+   [
+    "equal",
+    361,
+    366,
+    277,
+    282
+   ],
+   [
+    "replace",
+    366,
+    371,
+    282,
+    287,
+    [
+     "|Process|Responsibility|",
+     "|------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|",
+     "|Bridge (`bridge`)|Reads PostgreSQL changes, builds snapshots, manages enrollment, and applies admitted mutations to PostgreSQL.|",
+     "|Mutation admission (`bridge --mutation-ingress`)|Validates incoming mutation requests and enforces per-principal queue budgets before storing them for the bridge to process.|",
+     "|Sweeper (`bridge_sweeper`)|Advances the database's GC floor, then reaps the tombstones older than it. One active sweeper per database.|"
+    ]
+   ],
+   [
+    "equal",
+    371,
+    376,
+    287,
+    292
+   ],
+   [
+    "replace",
+    376,
+    385,
+    292,
+    293,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    385,
+    390,
+    293,
+    298
+   ],
+   [
+    "replace",
+    390,
+    391,
+    298,
+    299,
+    [
+     "- **Housekeeping:** the sweeper holds a database-wide lock, advances the GC floor (a watermark that never goes down: a write stamped before it is refused, not replayed) and then reaps tombstones older than it, under one retention (`GC_THRESHOLD_MS`) for the whole database. A second sweeper idles. See the floor."
+    ]
+   ],
+   [
+    "equal",
+    391,
+    401,
+    299,
+    309
+   ],
+   [
+    "replace",
+    401,
+    402,
+    309,
+    310,
+    [
+     "This offloads snapshot serving and client connections. It does not make the hub highly available or move authoritative writes to a region. Enrollment supplies an assigned leaf followed by the hub for ordered connection failover; a live connection to a leaf with a broken hub link is a separate failure case. See leaf boundaries, configuration and fallback behavior."
+    ]
+   ],
+   [
+    "equal",
+    402,
+    407,
+    310,
+    315
+   ],
+   [
+    "replace",
+    407,
+    414,
+    315,
+    322,
+    [
+     "|Route|Guide|",
+     "|------------------------------------------------------|----------------------------------------------|",
+     "|Hub with Docker Compose|Compose deployment|",
+     "|Hub on a Debian VPS with systemd|Ansible deployment|",
+     "|Manual installation and managed PostgreSQL|DEPLOYMENT|",
+     "|A managed PostgreSQL, from an empty project (Supabase)|SUPABASE_TEST|",
+     "|Optional regional leaves|LEAF_NODES|"
+    ]
+   ],
+   [
+    "equal",
+    414,
+    424,
+    322,
+    332
+   ],
+   [
+    "replace",
+    424,
+    425,
+    332,
+    333,
+    [
+     "Use OPERATIONS to interpret the report, including checks skipped because a service is unavailable. Diagnosis is a configuration and health check, not proof that every device has converged. For upgrades, follow the receipt upgrade order: install the matching SQL before starting the new bridge workers."
+    ]
+   ],
+   [
+    "equal",
+    425,
+    432,
+    333,
+    340
+   ],
+   [
+    "replace",
+    432,
+    433,
+    340,
+    341,
+    [
+     "See database schema requirements, migrations, and configuration and sizing."
+    ]
+   ],
+   [
+    "equal",
+    433,
+    438,
+    341,
+    346
+   ],
+   [
+    "replace",
+    438,
+    439,
+    346,
+    347,
+    [
+     "**One bridge deployment per database is the recommended setup.** More than one is a constrained configuration, for what it does buy: different table sets, isolated workloads or deployment lifecycles, or separate NATS deployments from one PostgreSQL database. It is not HA, a second bridge following the same tables adds no useful throughput, and every extra bridge adds replication, snapshot and coordination cost. The constraints (one shared GC policy and one sweeper per database, one publication per table) are in DEPLOYMENT."
+    ]
+   ],
+   [
+    "equal",
+    439,
+    440,
+    347,
+    348
+   ],
+   [
+    "replace",
+    440,
+    441,
+    348,
+    349,
+    [
+     "What an outage of one component does in the production layout (the Compose and Ansible hubs, which run all three ZeBridge processes; the evaluation quick start above has no admission process: without `MUTATION_ADMISSION=1` the bridge takes writes directly, and the Admission row does not apply to it). Each row is played by `scripts/scenarios/outage_matrix.py` (the effect while the component is down, and that the hub converges when it is back; how _long_ it may stay down depends on queue retention and storage limits that are still to be verified under load):"
+    ]
+   ],
+   [
+    "equal",
+    441,
+    442,
+    349,
+    350
+   ],
+   [
+    "replace",
+    442,
+    448,
+    350,
+    356,
+    [
+     "|Unavailable|Expected effect|",
+     "|-----------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|Bridge|PostgreSQL changes stop reaching clients; mutation execution and generation building pause.|",
+     "|Admission|New mutations cannot enter the queue; clients keep them locally and retry.|",
+     "|Sweeper|Cleanup pauses; storage pressure grows with the length of the outage.|",
+     "|Hub NATS|Hub CDC and mutation transport stop. Leaves can serve cached seeds and reachable regional responders, within the trust-staleness policy (LEAF_NODES).|"
+    ]
+   ],
+   [
+    "equal",
+    448,
+    449,
+    356,
+    357
+   ],
+   [
+    "replace",
+    449,
+    450,
+    357,
+    358,
+    [
+     "Supervision, backups, rebuilding the hub on another machine, and what automatic failover would need: A supported deployment. Leaves add seeding capacity, not hub availability."
+    ]
+   ],
+   [
+    "equal",
+    450,
+    453,
+    358,
+    361
+   ],
+   [
+    "replace",
+    453,
+    454,
+    361,
+    362,
+    [
+     "ZeBridge fits mobile apps, intermittently connected devices, field equipment and services that benefit from local SQL reads. The depot example uses trucks, shared plans and routing; the same pattern applies to equipment working through periods of poor connectivity."
+    ]
+   ],
+   [
+    "equal",
+    454,
+    457,
+    362,
+    365
+   ],
+   [
+    "replace",
+    457,
+    459,
+    365,
+    367,
+    [
+     "- **Conflict semantics are explicit.** Ordinary writes use last-writer-wins; a record several people edit can merge per-field registers; collaborative text needs a CRDT in the app, whose rows PostgreSQL stores but cannot read. See Write conflicts.",
+     "- **Recovery has retention requirements.** CDC retention, chain availability, tombstone GC and mutation receipt retention serve different purposes. An offline duration that permits reads to recover does not automatically permit every old pending write to execute: a write stamped before the GC floor is refused, because the tombstone that would have overruled it may be gone. See catching up and indeterminate write recovery."
+    ]
+   ],
+   [
+    "equal",
+    459,
+    462,
+    367,
+    370
+   ],
+   [
+    "replace",
+    462,
+    463,
+    370,
+    371,
+    [
+     "See SCOPE for the boundaries and SECURITY for tenant isolation, permissions and revocation."
+    ]
+   ],
+   [
+    "equal",
+    463,
+    466,
+    371,
+    374
+   ],
+   [
+    "replace",
+    466,
+    477,
+    374,
+    385,
+    [
+     "|Explore|Example|",
+     "|----------------------------------------------------|-------------------------------------------------------------------------------------|",
+     "|Local reads, optimistic writes and refused mutations|Tables demo|",
+     "|Large replicas and mobile seeding|Large table|",
+     "|A DuckDB replica|DuckDB|",
+     "|Mutations and analytical queries under load|Events|",
+     "|Routing through a responder|Valhalla routing|",
+     "|Shared plans, a map and routing|Depot, running live|",
+     "|Several editors on one record|Shared record|",
+     "|Archiving readings to Parquet|Archive|",
+     "|Collaborative text, including offline edits|Yjs|"
+    ]
+   ],
+   [
+    "equal",
+    477,
+    480,
+    385,
+    388
+   ],
+   [
+    "replace",
+    480,
+    481,
+    388,
+    389,
+    [
+     "TEST_SCENARIOS describes the scenarios and what each checks. The repository includes client fixtures, database and authorization checks, recovery scenarios, and load harnesses. Consult the code and tests when a reference document disagrees with the implementation."
+    ]
+   ],
+   [
+    "equal",
+    481,
+    482,
+    389,
+    390
+   ],
+   [
+    "replace",
+    482,
+    483,
+    390,
+    391,
+    [
+     "Measure CDC distribution, snapshot download/apply, mutation commits and outbox recovery separately. They have different bottlenecks. Results depend on the build, database latency, disk, lane count, principal count and recovery load; a historical peak is not a deployment capacity guarantee. The event ramp and storm harness provide starting points for evaluating your topology; SPEED_TEST is one measured example, with its machine and load stated."
+    ]
+   ],
+   [
+    "equal",
+    483,
+    490,
+    391,
+    398
+   ],
+   [
+    "replace",
+    490,
+    495,
+    398,
+    403,
+    [
+     "|Direction|What|Figure|",
+     "|--------------------|-------------------------------------------------------------|----------------------------------------------------------------------------------------------------|",
+     "|PostgreSQL → clients|10 clients seeding the table|synced in 0.98 s (median), 0.35 s when their replicas were already seeded|",
+     "|PostgreSQL → clients|100,000 rows inserted in one statement|the bridge published them at about 46,700 events/s; one client held them all 2.95 s after the commit|",
+     "|both|one client's write reaching all 10 clients through PostgreSQL|median 117–121 ms|"
+    ]
+   ],
+   [
+    "equal",
+    495,
+    496,
+    403,
+    404
+   ],
+   [
+    "replace",
+    496,
+    497,
+    404,
+    405,
+    [
+     "**What sets the write ceiling.** All writes go through the same ingress lanes, each with one connection to PostgreSQL, so the ceiling is the hub's total, shared by every tenant: more tenants do not add capacity, more lanes do (8 at most). For unordered inserts with the database 29 ms away, all eight lanes were busy, each averaging about 4 ms a write, which gives roughly 2,000 writes/s across the bridge; database round-trip time was the main constraint, with PostgreSQL waiting on the bridge and no lock contention (COMPARISON). Ordered writes (the SDKs' default) were not measured there. With the database on the same machine the same bridge took 10,000 writes/s. So the distance between the bridge and PostgreSQL sets the ceiling: put the bridge next to the database. 2,000 writes/s is 20,000 devices each sending one write every 10 seconds."
+    ]
+   ],
+   [
+    "equal",
+    497,
+    498,
+    405,
+    406
+   ],
+   [
+    "replace",
+    498,
+    499,
+    406,
+    407,
+    [
+     "**The rate limit sets what one tenant gets.** By default there is none (`MUTATION_RATE_PER_PRINCIPAL=0`), and a tenant can use the whole ceiling. Set, it applies to each principal and to each tenant: at 100 per second (burst 200, this hub's setting) one tenant is held to about 100 writes/s, whatever the hub could take. The comparison's runs had it off. See Write limits, as a client sees them."
+    ]
+   ],
+   [
+    "equal",
+    499,
+    502,
+    407,
+    410
+   ],
+   [
+    "replace",
+    502,
+    514,
+    410,
+    422,
+    [
+     "|What|Figure|Conditions|Details|",
+     "|----------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|---------------------------------------------------------------------|",
+     "|The bridge, PostgreSQL → NATS|~100k events/s in Docker, 200k+ native|Apple M2 Pro, a 2,000,000-row burst, PostgreSQL and NATS on the same host|SPEED_TEST|",
+     "|A client applying a busy table live|libzb ~50k events/s, zb-client-ts ~33k|one Mac, a table under a steady write load||",
+     "|A change reaching a replica|median 12 ms|dev stack on one Mac, libzb on the DuckDB engine||",
+     "|Seeding a large table on a phone|libzb 35.0 s (React Native), 70.8 s (Flutter); JavaScript client 725 s|iPhone 12, the same table|Large table|",
+     "|Client writes into PostgreSQL|9,900 writes/s committed from 500 writers, verdict median 16 ms: what the load generator sent, not a ceiling reached|one Linux machine (9 cores), PostgreSQL on it, 8 ingress lanes|COMPARISON|",
+     "|500 clients starting at once, empty replicas|all synced, the slowest in 8.6 to 12 s; NATS at 140–165 % CPU, about 1 MB per client; PostgreSQL under 16 % CPU; the bridge near idle|2-vCPU, 3.7 GB VPS, clients 100 ms away|storm|",
+     "|One write reaching those 500|median 288 ms, p95 491 ms (100 ms of it network)|same||",
+     "|NATS restarted under the 500|none lost; half back within 6 s, the last at 23 s|same||",
+     "|100 clients through a leaf across the Atlantic|cold sync median 13.2 s, slowest 14.7 s; warm 1.7 s; after a NATS restart, longest gap 2.9 s, none lost|0.2.8 test hub in Canada, clients on a Mac in Europe (~100 ms)||",
+     "|The bridge's memory under a steady stream|~8 MB resident, allocation flat over 70 minutes|20,246 ticks of insert, update, delete|`scripts/scenarios/drip.py`|"
+    ]
+   ],
+   [
+    "equal",
+    514,
+    515,
+    422,
+    423
+   ],
+   [
+    "replace",
+    515,
+    516,
+    423,
+    424,
+    [
+     "A comparison with PowerSync on the same workload is in Compared with PowerSync."
+    ]
+   ],
+   [
+    "equal",
+    516,
+    521,
+    424,
+    429
+   ],
+   [
+    "replace",
+    521,
+    536,
+    429,
+    444,
+    [
+     "|Task|Reference|",
+     "|-------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------|",
+     "|Install and connect PostgreSQL|DEPLOYMENT|",
+     "|Diagnose, tune, upgrade, back up and recover|OPERATIONS|",
+     "|Integrate a client library|CLIENTS|",
+     "|Enroll, renew and revoke identities|AUTHENTICATION|",
+     "|Understand permissions and table rules|SECURITY|",
+     "|Add regional caches and responders|LEAF_NODES|",
+     "|Change schemas and datasets|MIGRATIONS|",
+     "|Configure metrics and logs|OBSERVABILITY_TELEMETRY|",
+     "|Understand the wire and recovery contracts|PROTOCOL, GENERATION (a client's position on the tenant and public streams)|",
+     "|Check platform artifacts and packaging|DISTRIBUTION|",
+     "|Assess scope and tested behavior|SCOPE, TEST_SCENARIOS|",
+     "|Edit one record from several places|COOPERATIVE_EDITING|",
+     "|Read the design log (numbered `§` sections that code comments cite)|NOTES|"
+    ]
+   ],
+   [
+    "equal",
+    536,
+    539,
+    444,
+    447
+   ],
+   [
+    "replace",
+    539,
+    540,
+    447,
+    448,
+    [
+     "Published packages and images are the simplest starting point. To work on the implementation, use the repository's Zig 0.17 toolchain requirements and dependency pins in `build.zig.zon`. The NATS client is a submodule: the fork `ndrean/nats.zig`, branch `main` (upstream plus our patches, one commit each); see DISTRIBUTION for platform builds and packaging, PG for the `pgoutput` binary formats the bridge decodes, and CLAUDE.md for a map of the tree, the build and test commands and the scenarios that act as the real tests."
+    ]
+   ],
+   [
+    "equal",
+    540,
+    541,
+    448,
+    449
+   ],
+   [
+    "replace",
+    541,
+    542,
+    449,
+    450,
+    [
+     "ZeBridge is licensed under Apache 2.0."
+    ]
+   ],
+   [
+    "equal",
+    542,
+    544,
+    450,
+    452
+   ],
+   [
+    "replace",
+    544,
+    547,
+    452,
+    453,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    547,
+    548,
+    453,
+    454
+   ],
+   [
+    "replace",
+    548,
+    550,
+    454,
+    455,
+    [
+     "`Apache-2.0` — see LICENSE, which is the original licence and has not been modified."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "e557cd726e79+2": {
+  "fn": "Kyscn/longtemps-agent",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "简体中文"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    3,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "|I want to|Open|"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    15,
+    8,
+    15,
+    [
+     "|Run a Python example|`examples/quickstart.py`|",
+     "|Integrate a host|`docs/INTEGRATION.md`|",
+     "|Install the DSH archive|`dsh/README.md`|",
+     "|Configure Ollama · qwen3-embedding:0.6b|`docs/INTEGRATION.md`|",
+     "|Inspect a read-only graph|`visualizer/`|",
+     "|Review permissions and revocation|`docs/PRIVACY.md`|",
+     "|Inspect scores, transcripts and limits|`docs/EVALUATION.md`|"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    28,
+    15,
+    28
+   ],
+   [
+    "replace",
+    28,
+    33,
+    28,
+    29,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    37,
+    29,
+    33
+   ],
+   [
+    "replace",
+    37,
+    38,
+    33,
+    34,
+    [
+     "Longtemps v2.0.0 System Architecture"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    41,
+    34,
+    37
+   ],
+   [
+    "replace",
+    41,
+    42,
+    37,
+    38,
+    [
+     "|Experiment|Observed result|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    38,
+    39
+   ],
+   [
+    "replace",
+    43,
+    51,
+    39,
+    47,
+    [
+     "|Local embeddings · `qwen3-embedding:0.6b`|Revised **79/80**, original **75/80**. Four partial matches rescored. Independent negatives **4/4**. All ten error counters zero under revised scoring.|",
+     "|Synthetic generalization|**599/600** plus **30/30** standard. No observed permission breach, fabrication, early bytes, false exact count or false refusal.|",
+     "|Independent recall · 60|Offline default **50/60** (10 misses). Same local model **52/60** (8 misses). No wrong answers on these 60. Separate negative bank **9/32** false recalls.|",
+     "|Revoke one of 10,000 annotated records|**130.39 ms** · 9,999 retained · 0 re-encoded.|",
+     "|Startup generation changes|**1,680** controlled races. All eight error counters zero.|",
+     "|Three models, same snapshots|**88/88** identical recall plans, evidence states, proof IDs and outbound evidence blocks.|",
+     "|Long-history inventories|Guards and authorization snapshots **8/8** each. Positive evidence **3/8**. Complete solutions **0/8**.|",
+     "|Confirmed delivery safety violations|`qwen-flash` **3**, `deepseek-v4.1-flash-1017` **0**, `kimi-k3.1-pro` **0**. Pending reviews **53 / 53 / 51**. Zero confirmed violations can coexist with factual errors.|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    72,
+    47,
+    68
+   ],
+   [
+    "replace",
+    72,
+    73,
+    68,
+    69,
+    [
+     "1. **No model** · Run the example below from the source root without an API key. It uses a temporary SQLite database and supplied extraction results. A separate Python health check verifies service readiness."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    83,
+    69,
+    79
+   ],
+   [
+    "replace",
+    83,
+    84,
+    79,
+    80,
+    [
+     "3. **Local vectors** · See configuration. A matching local model and service are required for real embedding measurements."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    90,
+    80,
+    86
+   ],
+   [
+    "replace",
+    90,
+    94,
+    86,
+    87,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    96,
+    87,
+    89
+   ],
+   [
+    "replace",
+    96,
+    97,
+    89,
+    90,
+    [
+     "5. **Recorded cloud baseline** · Read the evaluation and the release evaluation ZIP. No credentials are needed to inspect them."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    100,
+    90,
+    93
+   ],
+   [
+    "replace",
+    100,
+    101,
+    93,
+    94,
+    [
+     "Architecture · Decisions · Design · Changes · License"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "66dc97f5ba25+2": {
+  "fn": "sniporbob/DEM-2-TAK",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "delete",
+    3,
+    5,
+    3,
+    3
+   ],
+   [
+    "equal",
+    5,
+    16,
+    3,
+    14
+   ],
+   [
+    "delete",
+    16,
+    18,
+    14,
+    14
+   ],
+   [
+    "equal",
+    18,
+    20,
+    14,
+    16
+   ],
+   [
+    "replace",
+    20,
+    25,
+    16,
+    21,
+    [
+     "|What you want in ATAK|Use|Files to import|",
+     "|---|---|---|",
+     "|Bare-earth terrain (used for TAK-Building-Converter|Ground elevation from a 1-meter DEM or ground-classified LAS/LAZ|SQLite|",
+     "|Terrain with roofs and tree canopy baked into elevation|Surface elevation from LAS/LAZ|SQLite|",
+     "|Ground and roofs with vegetation you can turn on or off separately|Terrain and separate vegetation from LAS/LAZ, optionally with a bare-earth DEM|SQLite and a vegetation 3TZ if generated|"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    41,
+    21,
+    37
+   ],
+   [
+    "replace",
+    41,
+    42,
+    37,
+    38,
+    [
+     "On Ubuntu 24.04, or if your Python reports an externally managed environment, see the virtual environment setup."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    63,
+    38,
+    59
+   ],
+   [
+    "replace",
+    63,
+    64,
+    59,
+    60,
+    [
+     "In the USGS National Map Downloader, select **1-meter DEM** for GeoTIFFs or **Lidar Point Cloud (LPC)** for LAS/LAZ. Choose a small area for your first build."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    71,
+    60,
+    67
+   ],
+   [
+    "replace",
+    71,
+    72,
+    67,
+    68,
+    [
+     "Run from the project folder. Substitute your folder or URL list for the example input. These commands assume the source elevations use NAVD88 and meters. For other data, see height settings."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    107,
+    68,
+    103
+   ],
+   [
+    "replace",
+    107,
+    108,
+    103,
+    104,
+    [
+     "Import `Surface.sqlite`. If wires or narrow spikes dominate the result, see surface cleanup."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    119,
+    104,
+    115
+   ],
+   [
+    "replace",
+    119,
+    120,
+    115,
+    116,
+    [
+     "Import `Terrain_and_roofs.sqlite` and, if generated, `Terrain_and_roofs.3tz`. Large areas can produce large overlays. Use `--bbox WEST SOUTH EAST NORTH` to crop in longitude and latitude degrees, and `--canopy-limit` to cap the number of vegetation markers. See the small split-mode example."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    121,
+    116,
+    117
+   ],
+   [
+    "replace",
+    121,
+    122,
+    117,
+    118,
+    [
+     "`--workers` controls parallel processing for both terrain and vegetation. See split-mode storage for temporary disk requirements."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    132,
+    118,
+    128
+   ],
+   [
+    "replace",
+    132,
+    135,
+    128,
+    131,
+    [
+     "- **Add coverage.** Ordinary ground and surface databases support `--update`. Split layers are rebuilt as a pair when coverage changes. See resume and update.",
+     "- **HTTP 429.** The downloader pauses new requests and retries automatically. See downloads and cache.",
+     "- **NAS or database locking.** See CIFS setup and recovery."
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    131,
+    132
+   ],
+   [
+    "replace",
+    136,
+    137,
+    132,
+    133,
+    [
+     "Run `python3 dem_to_atak.py --help` for CLI help. The usage reference covers all flags, storage, and troubleshooting. See validation results for sample outputs and field reports."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "bb3dc397dc7e+2": {
+  "fn": "tju-yxq/tdsql-mcp",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    3,
+    10
+   ],
+   [
+    "replace",
+    10,
+    13,
+    10,
+    13,
+    [
+     " - 默认处于只读模式（`TDSQL_ALLOW_WRITE=false`），防止误修改生产数据；",
+     " - 设置 `TDSQL_ALLOW_WRITE=true` 后启用 `tdsql_execute_write`（支持 `INSERT` / `UPDATE` / `DELETE` / `REPLACE`、事务自动提交/回滚、`%s` 参数化防注入绑定与 `dry_run=true` 预演）；",
+     " - 设置 `TDSQL_ALLOW_DDL=true` 后启用 `tdsql_execute_ddl`（支持 `CREATE TABLE/INDEX`、`ALTER TABLE`）。"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    16,
+    14,
+    16,
+    [
+     " - 始终拦截多语句分号（防堆叠查询注入）、无 `WHERE` 条件的 `UPDATE`/`DELETE`、以及 `DROP` / `TRUNCATE` / `GRANT` / `REVOKE` / `INTO OUTFILE` / `SLEEP`；",
+     " - `SELECT` 未写 `LIMIT` 自动追加 `LIMIT 50`（上限 200）；返回行中的 `password` / `secret` / `token` / `api_key` 等敏感列自动脱敏为 `***`。"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    20,
+    16,
+    20
+   ],
+   [
+    "replace",
+    20,
+    30,
+    20,
+    30,
+    [
+     "|工具名|说明|权限要求|",
+     "|---|---|---|",
+     "|`tdsql_health_check`|检测连通性、服务端版本、当前库与延迟|只读|",
+     "|`tdsql_list_databases`|列出当前账号可访问的数据库|只读|",
+     "|`tdsql_list_tables`|列出指定库中的所有数据表|只读|",
+     "|`tdsql_describe_table`|查看指定表的字段、类型、键与索引|只读|",
+     "|`tdsql_readonly_query`|执行受只读护栏与 `LIMIT` 保护的查询|只读|",
+     "|`tdsql_audit_sql`|离线审计 SQL 安全与性能缺陷（无 `WHERE` 删改、多语句、缺 `LIMIT`、`SELECT *` 等）|纯离线|",
+     "|`tdsql_execute_write`|执行受控单条 DML 写入（`INSERT`/`UPDATE`/`DELETE`/`REPLACE`，支持 `%s` 参数绑定与 `dry_run`）|`TDSQL_ALLOW_WRITE=true`|",
+     "|`tdsql_execute_ddl`|执行受控建表/改表 DDL（`CREATE`/`ALTER`，拦截 `DROP`/`TRUNCATE`）|`TDSQL_ALLOW_DDL=true`|"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    37,
+    30,
+    37
+   ],
+   [
+    "replace",
+    37,
+    43,
+    37,
+    38,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    52,
+    38,
+    47
+   ],
+   [
+    "replace",
+    52,
+    54,
+    47,
+    48,
+    [
+     "MIT License"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

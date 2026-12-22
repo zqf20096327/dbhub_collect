@@ -37787,5 +37787,1974 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "db483f98bbd6+2": {
+  "fn": "surveyjs/surveyjs-nextjs",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "This is the Next.js code behind Integrate SurveyJS with Next.js, as a Next.js 16 App Router application you can run example by example. Each example of that page has a page here that runs the real SurveyJS component against these route handlers, with a short \"Try this\" list, a live request log, a \"What the server stored\" panel and the code that just ran. SurveyJS has no backend of its own, so treat these as starting points for your own app."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    7,
+    4,
+    7,
+    [
+     "- SurveyJS demos: app.demos.surveyjs.io",
+     "- Backend integration examples on the SurveyJS website: surveyjs.io/backend-integration/examples",
+     "- The same examples for other platforms: PHP (Laravel), ASP.NET Core, Node.js (Express), Python (FastAPI), Java (Spring Boot)"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    7,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "You need Node.js 24 or later, and nothing else: no Docker, no database server, no other service (see Prerequisites)."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    27,
+    11,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     "`npm run dev` and `npm start` both run `node server.ts` (a custom server), which also creates and seeds a missing database, so `npm run setup` only makes the first run explicit. Don't run `next dev` or `next start` directly: they would move to another port on their own if 8000 is busy, and they have no relays."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    31,
+    28,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     "- **Run Server-Side Workflows** (validate, lint, PDF, extract) run inside the app too, with the SurveyJS libraries (see Server-side workflows in process). Set `VALIDATE_RESPONSES=true` and `LINT_DEFINITIONS=true` in `settings.env` to switch Validate Responses and Lint JSON Schemas on, and an AI provider for Extract Responses from Documents (its key goes in `.env`)."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    47,
+    32,
+    47
+   ],
+   [
+    "replace",
+    47,
+    48,
+    47,
+    48,
+    [
+     "- Install Node.js 26 LTS from nodejs.org or with `winget install OpenJS.NodeJS.LTS`."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    120,
+    48,
+    120
+   ],
+   [
+    "replace",
+    120,
+    121,
+    120,
+    121,
+    [
+     "|Variable|Default|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    121,
+    122
+   ],
+   [
+    "replace",
+    122,
+    136,
+    122,
+    136,
+    [
+     "|`APP_PORT`|`8000`|Where the app listens. Wins over `PORT`.|",
+     "|`PORT`|unset|Set by Azure App Service and Heroku; used when `APP_PORT` isn't.|",
+     "|`APP_HOST`|`127.0.0.1` (`0.0.0.0` when `PORT` is set)|The address the app binds.|",
+     "|`NODE_ENV`|from the script|`npm run dev` is development, `npm start` production; `node server.ts` alone follows `NODE_ENV` (production when unset).|",
+     "|`DATA_DIR`|`storage`|The database, uploads, sandboxes and relay snapshots.|",
+     "|`SURVEYJS_LICENSE_KEY`|empty|Sent to every page in its config (`setLicenseKey()` in `src/demo/host.ts`) and set on the server, so it covers server PDFs too. Without it, the commercial components show a licence banner.|",
+     "|`VALIDATE_RESPONSES`|`false`|Validate Responses: `src/server/routes/validate-response.ts` replaces `save-response.ts` (`src/app/api/responses/route.ts`).|",
+     "|`LINT_DEFINITIONS`|`false`|Lint JSON Schemas: `src/server/routes/lint-definition.ts` replaces the PUT in `creator-load-save.ts` (`src/app/api/forms/[id]/route.ts`).|",
+     "|`SURVEYJS_AI_PROVIDER`, `SURVEYJS_AI_MODEL`, `SURVEYJS_OLLAMA_BASE_URL`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`|empty|Extract Responses from Documents: the extractor's provider (`openai`, `anthropic` or `ollama`), chosen as SurveyJS Server chooses it. Without `SURVEYJS_AI_PROVIDER`, the provider whose key is set.|",
+     "|`AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`|OpenAI, empty, `gpt-4o-mini`|Translate with AI: any OpenAI-compatible `/chat/completions` endpoint. Without a key, `/api/translate` answers `501`.|",
+     "|`RELAY_URL`, `EDIT_RELAY_URL`|empty|The relays' origin when a proxy serves `/ws/` elsewhere, for example `wss://example.com`. Empty: the page's own origin.|",
+     "|`DEMO_MODE`|`false`|The hosted demo's visitor sandboxes (below).|",
+     "|`SURVEYJS_BUILD`|from git|The `<branch>@<commit>` the pages show as \"Running …\". Hosted demos set it at deploy.|",
+     "|`SURVEYJS_DOCS`, `SURVEYJS_GITHUB`|the Next.js docs page, this repository|Where the pages link.|"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    141,
+    136,
+    141
+   ],
+   [
+    "replace",
+    141,
+    143,
+    141,
+    142,
+    [
+     "|Example|Run|Server|Client|Page|Licence|"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    144,
+    142,
+    143
+   ],
+   [
+    "replace",
+    144,
+    166,
+    143,
+    164,
+    [
+     "|Save Responses|`/examples/save-response`|`src/server/routes/save-response.ts`|`src/app/examples/save-response/client.tsx`|`src/app/examples/save-response/page.tsx`|MIT|",
+     "|Load JSON Schemas, Variables, and Answers|`/examples/load-definition-variables-data`|`src/server/routes/load-definition-variables-data.ts`|`src/app/examples/load-definition-variables-data/client.tsx`|`src/app/examples/load-definition-variables-data/page.tsx`|MIT|",
+     "|Resume Progress|`/examples/resume-progress`|`src/server/routes/resume-progress.ts`|`src/app/examples/resume-progress/client.tsx`|`src/app/examples/resume-progress/page.tsx`|MIT|",
+     "|Store Files Separately|`/examples/store-files`|`src/server/routes/store-files.ts`|`src/app/examples/store-files/client.tsx`|`src/app/examples/store-files/page.tsx`|MIT|",
+     "|Load Choices from Web|`/examples/choices-from-web`|`src/server/routes/choices-from-web.ts`|`src/app/examples/choices-from-web/client.tsx`|`src/app/examples/choices-from-web/page.tsx`|MIT|",
+     "|Async Calculations and Validation|`/examples/async-functions`|`src/server/routes/async-functions.ts`|`src/app/examples/async-functions/client.tsx`|`src/app/examples/async-functions/page.tsx`|MIT|",
+     "|Use Relational Storage|`/examples/relational-storage`|`src/server/routes/relational-storage.ts`|`src/app/examples/relational-storage/client.tsx`|`src/app/examples/relational-storage/page.tsx`|MIT|",
+     "|Fill Forms Together|`/examples/fill-together`|`src/server/relay/fill-relay.ts`|`src/app/examples/fill-together/client.tsx`|`src/app/examples/fill-together/page.tsx`|MIT|",
+     "|Load All Records into the Client|`/examples/records-load`|`src/server/routes/records-load.ts`|`src/app/examples/records-load/client.tsx`|`src/app/examples/records-load/page.tsx`|MIT|",
+     "|Filter, Sort, and Paginate on the Server|`/examples/records-query`|`src/server/routes/records-query.ts`|`src/app/examples/records-query/client.tsx`|`src/app/examples/records-query/page.tsx`|MIT|",
+     "|Add, Edit, and Delete Records|`/examples/records-edit`|`src/server/routes/records-edit.ts`|`src/app/examples/records-edit/client.tsx`|`src/app/examples/records-edit/page.tsx`|MIT|",
+     "|Analyze Results with Dashboard|`/examples/dashboard`|`src/server/routes/dashboard.ts`|`src/app/examples/dashboard/client.tsx`|`src/app/examples/dashboard/page.tsx`|Commercial client|",
+     "|Load and Save Form JSON Schemas|`/examples/creator-load-save`|`src/server/routes/creator-load-save.ts`|`src/app/examples/creator-load-save/client.tsx`|`src/app/examples/creator-load-save/page.tsx`|Commercial client|",
+     "|Upload Files|`/examples/creator-uploads`|`src/server/routes/store-files.ts`|`src/app/examples/creator-uploads/client.tsx`|`src/app/examples/creator-uploads/page.tsx`|Commercial client|",
+     "|Translate with AI|`/examples/ai-translation`|`src/server/routes/ai-translation.ts`|`src/app/examples/ai-translation/client.tsx`|`src/app/examples/ai-translation/page.tsx`|Commercial client, needs an AI provider|",
+     "|Variable Presets|`/examples/variable-presets`|`src/server/routes/variable-presets.ts`|`src/app/examples/variable-presets/client.tsx`|`src/app/examples/variable-presets/page.tsx`|Commercial client|",
+     "|Edit Forms Together|`/examples/edit-together`|`src/server/relay/edit-relay.ts`|`src/app/examples/edit-together/client.tsx`|`src/app/examples/edit-together/page.tsx`|Commercial client|",
+     "|Validate Responses|`/examples/validate-response`|`src/server/routes/validate-response.ts`|`src/app/examples/validate-response/client.tsx`|`src/app/examples/validate-response/page.tsx`|MIT|",
+     "|Lint JSON Schemas|`/examples/lint-definition`|`src/server/routes/lint-definition.ts`|`src/app/examples/lint-definition/client.tsx`|`src/app/examples/lint-definition/page.tsx`|MIT|",
+     "|Generate PDFs|`/examples/server-pdf`|`src/server/routes/server-pdf.ts`|`src/app/examples/server-pdf/client.tsx`|`src/app/examples/server-pdf/page.tsx`|Commercial|",
+     "|Extract Responses from Documents|`/examples/extract-from-paper`|`src/server/routes/extract-from-paper.ts`|`src/app/examples/extract-from-paper/client.tsx`|`src/app/examples/extract-from-paper/page.tsx`|MIT, needs an AI provider|"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    169,
+    164,
+    167
+   ],
+   [
+    "replace",
+    169,
+    170,
+    167,
+    168,
+    [
+     "Each example is a few files you can read on their own. The full explanation is in the docs."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    168,
+    169
+   ],
+   [
+    "replace",
+    171,
+    172,
+    169,
+    170,
+    [
+     "- `src/server/routes/<slug>.ts`: the example's logic, the server code the docs show: one exported handler per endpoint, taking the Web `Request` and returning a `Response`. Each file matches `surveyjs-nodejs-express`'s `routes/<slug>.js` line by line, with `Response.json(…, { status })` in place of `res.status().json()`."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    176,
+    170,
+    174
+   ],
+   [
+    "replace",
+    176,
+    180,
+    174,
+    178,
+    [
+     " - `stored-json.ts` (`save-response`, `relational-storage`, `validate-response`, the fill relay): inserts a response as one JSON document, with an ISO 8601 UTC `created_at`.",
+     " - `surveyjs.ts` and `ai-provider.ts` (Run Server-Side Workflows): the linter options, the response errors, the PDF call, the extraction timeout and provider, and the logging.",
+     " - `ai-translation.ts` (Translate with AI): the call to your OpenAI-compatible provider.",
+     " - `http.ts`: `route()`, `readJson()`, `readFiles()`, errors with a status, the query string, the origin behind a proxy, and fetch with a timeout. `cache.ts`, `file-type.ts`: the countries cache, and file types by their first bytes."
+    ]
+   ],
+   [
+    "equal",
+    180,
+    188,
+    178,
+    186
+   ],
+   [
+    "replace",
+    188,
+    189,
+    186,
+    187,
+    [
+     "`shared/` holds what every platform repository uses byte for byte: the client modules, the form definitions, samples and seed data, the page UI (`shared/ui/`), and the contract, smoke and browser tests. It is a copy of `surveyjs-php-laravel`'s `shared/` at the commit in `shared/UPSTREAM`; `npm run check` compares it with `shared/SHA256SUMS`. Don't edit it here: send a fix to that repository, then copy `shared/` again. This app serves `shared/client/` under `/shared/`, like every platform, but its pages run the React ports in `src/app/examples/*/client.tsx`."
+    ]
+   ],
+   [
+    "equal",
+    189,
+    215,
+    187,
+    213
+   ],
+   [
+    "replace",
+    215,
+    216,
+    213,
+    214,
+    [
+     "SurveyJS Server (surveyjs/surveyjs-server) runs the SurveyJS libraries on Node.js. Here the same libraries run inside the route handlers, following its source at `db1ac24`, so these handlers accept and reject what the service does:"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    222,
+    214,
+    220
+   ],
+   [
+    "replace",
+    222,
+    223,
+    220,
+    221,
+    [
+     "A failure in the libraries is this app's own error (`500`); `502` and `504` are kept for the AI provider. `survey-core`, `survey-pdf`, the extractor and its provider SDKs are `serverExternalPackages` in `next.config.ts`, loaded from `node_modules`, so the handlers and `survey-pdf` share one `survey-core`; `src/server/integration/surveyjs.ts` calls `setLicenseKey()` there, so `SURVEYJS_LICENSE_KEY` covers server PDFs. When your backend isn't JavaScript, run the same code as a separate service: SurveyJS Server, which the PHP and ASP.NET Core examples call over HTTP."
+    ]
+   ],
+   [
+    "equal",
+    223,
+    240,
+    221,
+    238
+   ],
+   [
+    "replace",
+    240,
+    241,
+    238,
+    239,
+    [
+     "- **shadcn/ui.** The pages are React Server Components built from shadcn/ui in the `base-nova` style (`components.json`). The components in `src/components/ui/` are generated by the CLI, as it writes them:"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    246,
+    239,
+    244
+   ],
+   [
+    "replace",
+    246,
+    247,
+    244,
+    245,
+    [
+     " Where a component's markup would change an element the shared page scripts rely on (the tabs, the side panel's sheet, the `<template>`s the requests log clones), the page keeps the reference's element and takes the component's classes."
+    ]
+   ],
+   [
+    "equal",
+    247,
+    261,
+    245,
+    259
+   ],
+   [
+    "replace",
+    261,
+    272,
+    259,
+    260,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    284,
+    260,
+    272
+   ],
+   [
+    "replace",
+    284,
+    288,
+    272,
+    273,
+    [
+     "The code in this repository is available under the MIT licence."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "56da6b7cf421+2": {
+  "fn": "kawaiioverflow/arm",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    24,
+    0,
+    22
+   ],
+   [
+    "replace",
+    24,
+    35,
+    22,
+    23,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    54,
+    23,
+    42
+   ],
+   [
+    "delete",
+    54,
+    56,
+    42,
+    42
+   ],
+   [
+    "equal",
+    56,
+    58,
+    42,
+    44
+   ],
+   [
+    "replace",
+    58,
+    66,
+    44,
+    50,
+    [
+     "|Service|Anime|",
+     "|:--------------|:----------|",
+     "|MyAnimeList|30960 anime|",
+     "|AniList|22763 anime|",
+     "|Annict|18022 anime|",
+     "|Syoboi Calendar|6852 anime|"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    71,
+    50,
+    55
+   ],
+   [
+    "replace",
+    71,
+    74,
+    55,
+    56,
+    [
+     "<small>Inspired by manami-project/anime-offline-database.</small>"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "3fec2ab8bc46+2": {
+  "fn": "flightaware/Pgtcl",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "replace",
+    0,
+    2,
+    0,
+    2,
+    [
+     "Linux CI",
+     "Mac CI"
+    ]
+   ],
+   [
+    "equal",
+    2,
+    7,
+    2,
+    7
+   ],
+   [
+    "replace",
+    7,
+    8,
+    7,
+    8,
+    [
+     "Pgtcl is now Tcl Extension Architecture (TEA) compliant, shipping with a standard \"configure\" script. It no longer needs to reside in a specific place within the Postgres source tree in order to build. "
+    ]
+   ],
+   [
+    "equal",
+    8,
+    16,
+    8,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "The configure script will attempt to find where the Postgres includes and libraries are using pg_config, a program built and installed as part of Postgres. Alternatively, you can specify a path to the Postgres include files using --with-postgres-include and to the Postgres libraries using --with-postgres-lib. "
+    ]
+   ],
+   [
+    "equal",
+    17,
+    32,
+    17,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     "The other configure parameters that may need tweaking are where Tcl's includes and libraries (and tclConfig.sh) are. Although normally they will be in /usr/local/include and /usr/local/lib, in some cases they may reside elsewhere. If Tcl is built and installed from the FreeBSD ports tree, for example, they'll be in versioned subdirectories..."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    40,
+    33,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     "Do a `make`. If all goes well, libpgtcl will be compiled and linked."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    58,
+    41,
+    58
+   ],
+   [
+    "replace",
+    58,
+    59,
+    58,
+    59,
+    [
+     "It's a good idea to switch to using the ``package require`` instead of \"load\" to pick up Pgtcl, because there will be additional Tcl code shipped in future versions of Pgtcl, and using \"package require\" will make that code available to your application. Also it keeps you from hard-coding the path to the library and hard-coding a dependency on a specific version."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    62,
+    59,
+    62
+   ],
+   [
+    "replace",
+    62,
+    63,
+    62,
+    63,
+    [
+     "If it compiles and installs ok, but ``package require`` doesn't work, it probably didn't install into the search path Tcl uses to find extensions. You might have more than one Tclsh installed. Try adding a path to the parent directory of where the thing installed, for example, if it installed into /opt/local/bin"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    74,
+    63,
+    74
+   ],
+   [
+    "replace",
+    74,
+    75,
+    74,
+    75,
+    [
+     "Pgtcl was originally written by Jolly Chen. Many people have contributed to the development of Pgtcl over the years, including Randy Kunkee, who added the channel handler code, among many other improvements."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    75,
+    76
+   ],
+   [
+    "replace",
+    76,
+    77,
+    76,
+    77,
+    [
+     "Karl Lehenbauer has been maintaining the software since 2002. Brett Schwartz contributed many improvements and bug fixes between 2002 and 2011. Jeff Lawson and Peter da Silva have made prolific contributions to Pgtcl since 2016. (Special thanks also to Peter for cleaning up and updating the documentation.)"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    81,
+    77,
+    81
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "a9b84efc15c4+2": {
+  "fn": "KewinDousse/Uxie",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# Uxie Uxie Build Status"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    6,
+    1,
+    6
+   ],
+   [
+    "replace",
+    6,
+    8,
+    6,
+    8,
+    [
+     "- Install Python 2.7 or 3.5",
+     "- Install pip"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    12,
+    8,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "Be sure you have an accessible instance of MySQL"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    29,
+    13,
+    29
+   ],
+   [
+    "replace",
+    29,
+    36,
+    29,
+    36,
+    [
+     "|Name|Values|Description|",
+     "|---|---|---|",
+     "|dbms|`mysql`|DataBase Management System. Currently only supports `mysql`|",
+     "|host|Domain or IP|The machine on which to build the database|",
+     "|user|string|The username used to connect to the database|",
+     "|password|string|The password corresponding to the username|",
+     "|dbname|string|The name of the database to use|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    39,
+    36,
+    39
+   ],
+   [
+    "replace",
+    39,
+    44,
+    39,
+    44,
+    [
+     "|Flag|Description|",
+     "|---|---|",
+     "|`-h` or `--help`|Show the help and exits without doing anything else|",
+     "|`-V` or `--version`|Show the version number and exits without doing anything else|",
+     "|`-v` or `--verbose`|Describe actions done|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    47,
+    44,
+    47
+   ],
+   [
+    "replace",
+    47,
+    54,
+    47,
+    54,
+    [
+     "|Flag|Argument|Description|",
+     "|---|---|---|",
+     "|`-1` or `--skip-download`|-|Skip the download phase|",
+     "|`-2` or `--skip-parse`|-|Skip the parse and feed the DB phase|",
+     "|`-3` or `--skip-index`|-|Skip the indexing DB phase|",
+     "|`-d` or `--directory`|`DIRECTORY`|Save and load files from `DIRECTORY`. Default directory used is `stats`|",
+     "|`-a` or `--append`|-|Do not delete or create any table, only append data to existing ones|"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    57,
+    54,
+    57
+   ],
+   [
+    "replace",
+    57,
+    64,
+    57,
+    64,
+    [
+     "|Flag|Argument(s)|Values|Description|Example|",
+     "|---|---|---|---|---|",
+     "|`-y`|`YEAR [YEAR ...]`|an `int` >= `2014`|Only treat files from the years listed by `YEAR`|`-y 2014 2015`|",
+     "|`-m`|`MONTH [MONTH ...]`|an `int` between `1` and `12`|Only treat files from the months listed by `MONTH`|`-m 1 2 3 10 11 12`|",
+     "|`-f`|`FORMAT [FORMAT ...]`|a `string`|Only treat files of the formats listed by `FORMAT`|`-f ou gen5ubers vgc2016`|",
+     "|`-g`|`GXE [GXE ...]`|an `int`|Only treat files of the minimal GXE of the values listed by `GXE`|`-g 0 1630`|",
+     "|`-t`|`TYPE [TYPE ...]`|`usage`, `moveset`, `metagame`, `leads`, `chaos`|Only treat files of the types listed by `TYPE`|`-t chaos moveset`|"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    68,
+    64,
+    68
+   ],
+   [
+    "replace",
+    68,
+    70,
+    68,
+    69,
+    [
+     "Uxie is distributed under the terms of the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "617910569656+2": {
+  "fn": "heyzhu/family-hub",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    7,
+    4,
+    5,
+    [
+     " 登录页"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    5,
+    6
+   ],
+   [
+    "replace",
+    8,
+    11,
+    6,
+    7,
+    [
+     " 第一个注册的人自动成为家庭管理员，其余家人在同一个地址注册即可加入。 "
+    ]
+   ],
+   [
+    "equal",
+    11,
+    16,
+    7,
+    12
+   ],
+   [
+    "replace",
+    16,
+    19,
+    12,
+    15,
+    [
+     "|什么时候|要做什么|发生了什么|要记住什么|花了多少钱|",
+     "|---|---|---|---|---|",
+     "|聚合日历|万年历待办，到点提醒|图文动态，家人评论|重点记录本，可上锁|一句话记账|"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    23,
+    15,
+    19
+   ],
+   [
+    "delete",
+    23,
+    25,
+    19,
+    19
+   ],
+   [
+    "equal",
+    25,
+    45,
+    19,
+    39
+   ],
+   [
+    "replace",
+    45,
+    48,
+    39,
+    40,
+    [
+     "> **想在外网用？** 用 frp / 内网穿透只映射飞牛 Web 的 443 就够，不需要再给 3455 单独开端口 —— fpk 的桌面图标走飞牛统一网关（`/app/familyhub/`），和桌面同源同端口。用 Docker / Node 部署的，见 完全配置 · 反向代理与 HTTPS。"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    56,
+    40,
+    48
+   ],
+   [
+    "replace",
+    56,
+    59,
+    48,
+    49,
+    [
+     "> 只想到这一步？看 **最少配置使用说明**，10 分钟能用，不配任何推送。"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    86,
+    49,
+    76
+   ],
+   [
+    "delete",
+    86,
+    88,
+    76,
+    76
+   ],
+   [
+    "equal",
+    88,
+    90,
+    76,
+    78
+   ],
+   [
+    "replace",
+    90,
+    91,
+    78,
+    79,
+    [
+     " 以下均为产品真实界面（v5.2.0 本机实拍），手机端 10 屏 + 桌面端 4 屏。 "
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    79,
+    80
+   ],
+   [
+    "replace",
+    92,
+    109,
+    80,
+    83,
+    [
+     " 聚合日历 首页：三历合一的聚合日历与当天事项 ",
+     " 待办 待办：按时间分组、筛选与周期提醒 ",
+     " 动态 动态：移动端瀑布流 + 标签筛选 "
+    ]
+   ],
+   [
+    "equal",
+    109,
+    110,
+    83,
+    84
+   ],
+   [
+    "replace",
+    110,
+    111,
+    84,
+    87,
+    [
+     " 动态详情 动态详情：正文、图片、点赞与评论 ",
+     " 记录本 记录本：分类、列表与新建 ",
+     " 记录详情 记录详情：勾选清单、图片附件与置顶编辑 "
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    87,
+    88
+   ],
+   [
+    "replace",
+    112,
+    122,
+    88,
+    91,
+    [
+     " 记账 记账：本月支出卡 + 一句话输入 ",
+     " 记账明细 记账明细：按分类筛选与逐笔编辑 ",
+     " 我的 我的：身份卡、主题切换与设置入口 "
+    ]
+   ],
+   [
+    "equal",
+    122,
+    123,
+    91,
+    92
+   ],
+   [
+    "replace",
+    123,
+    124,
+    92,
+    99,
+    [
+     " 桌面端（1920 × 1080 实拍） ",
+     "",
+     " 桌面端首页日历 聚合日历：月历 + 当天待办 / 动态 / 账目 ",
+     " 桌面端动态 动态：时间流、搜索与标签 ",
+     "",
+     " 桌面端记账 记账：本月支出卡与分类排行 ",
+     " 桌面端我的 我的：家庭成员、查看入口与主题 "
+    ]
+   ],
+   [
+    "equal",
+    124,
+    126,
+    99,
+    101
+   ],
+   [
+    "replace",
+    126,
+    127,
+    101,
+    102,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    142,
+    102,
+    117
+   ],
+   [
+    "replace",
+    142,
+    145,
+    117,
+    118,
+    [
+     "历史版本见 Releases。"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    150,
+    118,
+    123
+   ],
+   [
+    "replace",
+    150,
+    154,
+    123,
+    127,
+    [
+     "|路线|适合|文档|",
+     "|---|---|---|",
+     "|**最少配置**|只想让全家用起来，不要推送|最少配置使用说明|",
+     "|**完全配置**|要推送、要 AI 识别、要反代与备份体系|完全配置使用说明|"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    157,
+    127,
+    130
+   ],
+   [
+    "replace",
+    157,
+    164,
+    130,
+    137,
+    [
+     "|教程|解决什么|",
+     "|---|---|",
+     "|① 邮件推送配置（QQ 邮箱）|待办提醒发到家人邮箱。配置量最小，也是其它通道的兜底|",
+     "|② 企业微信推送配置|微信里收提醒、发一句「今天买菜 30 元」直接记账|",
+     "|③ 企业微信消息代理|家宽动态 IP 导致企微报 `60020` 时的固定出口方案|",
+     "|④ 钉钉与飞书推送配置|提醒发到家庭群，一个 Webhook 搞定|",
+     "|⑤ AI 接入（千问）|拍小票自动识别金额与分类|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    165,
+    137,
+    138
+   ],
+   [
+    "replace",
+    165,
+    166,
+    138,
+    139,
+    [
+     "代理方案附可直接部署的完整代码：`docs/tutorials/tools/wecom-relay.js`（约 130 行，只用 Node 内置模块）。"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    174,
+    139,
+    147
+   ],
+   [
+    "delete",
+    174,
+    176,
+    147,
+    147
+   ],
+   [
+    "equal",
+    176,
+    182,
+    147,
+    153
+   ],
+   [
+    "delete",
+    182,
+    184,
+    153,
+    153
+   ],
+   [
+    "equal",
+    184,
+    199,
+    153,
+    168
+   ],
+   [
+    "delete",
+    199,
+    201,
+    168,
+    168
+   ],
+   [
+    "equal",
+    201,
+    203,
+    168,
+    170
+   ],
+   [
+    "replace",
+    203,
+    204,
+    170,
+    171,
+    [
+     "当前版本 **5.2.3**。许可见 LICENSE（AGPL-3.0）。"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "04805ed259f0+2": {
+  "fn": "agentforge-tech/AgentForge-Desktop",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**English** | 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    3,
+    6
+   ],
+   [
+    "replace",
+    6,
+    11,
+    6,
+    11,
+    [
+     "Platform",
+     "Electron",
+     "Vue",
+     "Spring Boot",
+     "Java"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    47,
+    11,
+    47
+   ],
+   [
+    "replace",
+    47,
+    63,
+    47,
+    48,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    67,
+    48,
+    52
+   ],
+   [
+    "replace",
+    67,
+    77,
+    52,
+    62,
+    [
+     "|Layer|Choice|",
+     "|---|---|",
+     "|Desktop shell|Electron 31|",
+     "|Renderer|Vue 2.7, Vue Router 3, Vite 5, Element UI 2.15|",
+     "|Markdown|markdown-it, highlight.js, KaTeX, DOMPurify|",
+     "|Backend|Spring Boot 2.7.18, Java 8, MyBatis 2.3|",
+     "|Persistence|SQLite (sqlite-jdbc 3.46.x, desktop runtime); MySQL 8.0 (management backend / gateway)|",
+     "|Agent runtime|AgentForge `agentforge-agent-core`, `agentforge-harness-agent`, `agentforge-model-registry`|",
+     "|Model gateway|OpenAI-compatible `/v1`, OpenAI/Anthropic upstream adapters, group routing (priority / round-robin / cache-affinity)|",
+     "|Packaging|spring-boot-maven-plugin, bundled JRE 8, electron-builder|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    104,
+    62,
+    89
+   ],
+   [
+    "replace",
+    104,
+    119,
+    89,
+    90,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    131,
+    90,
+    102
+   ],
+   [
+    "replace",
+    131,
+    138,
+    102,
+    109,
+    [
+     "|Item|Default location|",
+     "|---|---|",
+     "|Agent config|`~/.agentforge-desktop/conf/config.json`|",
+     "|Model config|`~/.agentforge-desktop/conf/models.json`|",
+     "|SQLite database|`~/.agentforge-desktop/data/agentforge-desktop.db`|",
+     "|Logs|`~/.agentforge-desktop/logs/`|",
+     "|Workspace|`~/.agentforge-desktop/workspace/`|"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    149,
+    109,
+    120
+   ],
+   [
+    "replace",
+    149,
+    155,
+    120,
+    121,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    163,
+    121,
+    129
+   ],
+   [
+    "replace",
+    163,
+    167,
+    129,
+    130,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    185,
+    130,
+    148
+   ],
+   [
+    "replace",
+    185,
+    195,
+    148,
+    158,
+    [
+     "- Design and implementation notes",
+     "- Local resources and multimodal capabilities",
+     "- Model group routing strategy",
+     "- Changelog",
+     "- Local development and verification commands",
+     "- Embedded desktop startup guide",
+     "- Packaging for all three targets",
+     "- Unified logging",
+     "- Startup initialization and SQLite migrations",
+     "- Troubleshooting: stale JVM proxy failures"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "3a6d772acd13+2": {
+  "fn": "IMLIULIAN/dsh-zeromem",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "简体中文 | English "
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    1,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    5,
+    [
+     "> **ZeroMem (零忆) — Local, Evidence-Grounded Memory System for DeepSeek Harness (DSH)** · AGPL-3.0 "
+    ]
+   ],
+   [
+    "equal",
+    7,
+    11,
+    5,
+    9
+   ],
+   [
+    "delete",
+    11,
+    13,
+    9,
+    9
+   ],
+   [
+    "equal",
+    13,
+    16,
+    9,
+    12
+   ],
+   [
+    "replace",
+    16,
+    19,
+    12,
+    15,
+    [
+     " - Built directly on Node's built-in `node:sqlite` (`Node >= 22.19` / `Node 24`) with **dual-track CJK 2-gram + English FTS5** indexing over both extracted facts and original evidence segments.",
+     " - Zero third-party runtime dependencies and zero `postinstall` build scripts — installs cleanly under `pnpm >= 10`.",
+     " - **100% Fail-Open**: even if Ollama or your cloud API is offline, DSH startup and chat are never blocked and local FTS5 search remains available."
+    ]
+   ],
+   [
+    "equal",
+    19,
+    21,
+    15,
+    17
+   ],
+   [
+    "replace",
+    21,
+    24,
+    17,
+    20,
+    [
+     " - Uses a decoupled pipeline (**short-window chunking → structured extraction → pure native 3-field admission check with no-op `revise` isolation → deterministic guard**) tuned for the open-source 4B specialist model **Qwen3.5-4B-Memory-V2** (runs 100% locally via Ollama at $0 cloud cost).",
+     " - Every stored fact remains **hard-bound to original evidence segments** (`evidence_ids`), eliminating black-box drift and allowing instant verification against the source text. At injection/tool rendering time, shared `(doc_id, seg_id)` evidence segments are deduplicated and verbatim-contained segments are folded into compact references without altering lossless underlying `hit.evidence`.",
+     " - **Automatic Pre-Send Credential Redaction**: common secrets (`sk-...`, `ghp_...`, `AKIA...`, `Bearer ...`, etc.) are masked to `[REDACTED]` *before* extraction or storage — including when using external APIs."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    26,
+    20,
+    22
+   ],
+   [
+    "replace",
+    26,
+    31,
+    22,
+    27,
+    [
+     " - **Gated Standalone Timeline Supersession (`fact_supersessions`)**: Rather than polluting pre-write admission with out-of-distribution `prior_facts`, ZeroMem runs a lightweight standalone supersession pass (`num_predict=128`, JSON Schema constrained) *only* on admitted facts carrying explicit state-change/migration cues that pass token-overlap and boilerplate-echo filters—ranking active facts ahead of superseded history while keeping full auditability.",
+     " - **Event Time Interval Filtering (`occurred_from` / `occurred_to`)**: Filter memories by `YYYY`, `YYYY-MM`, or `YYYY-MM-DD` event windows (`occurred_from`, `occurred_to`, `include_superseded`) across the engine, `zeromem_recall` tool, Web workbench, and CLI.",
+     " - **Time-Expiry Demotion (`until:YYYY-MM-DD`)**: expired temporary rules/plans are strictly calendar-validated and non-destructively demoted to the tail of search results instead of polluting active context.",
+     " - **Adaptive `2–8` Relative-Score Gating**: dynamically trims low-relevance tail noise based on relative BM25 score ratio (`0.35`, toggleable).",
+     " - **Lossless Soft-Eviction & SHA-256 Tamper-Checked Restore**: deleting a memory archives its facts, segments, supersession edges, and canonical SHA-256 fingerprint into the `evicted_records` side table; restoring verifies integrity before atomically rebuilding FTS5 indexes and lineage edges."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    33,
+    27,
+    29
+   ],
+   [
+    "replace",
+    33,
+    35,
+    29,
+    31,
+    [
+     " - **100% Read-Only Markdown Export** (`dsh-zeromem export --md` / `GET /dsh-zeromem/api/export.md` / `exportMarkdown()`): opens SQLite read-only (`PRAGMA query_only = ON`) with zero LLM calls, exporting to stdout, a single file (`-o`), or an Obsidian/Git per-namespace vault directory (`--dir` with `INDEX.md`) complete with YAML frontmatter, bound original evidence quotes (verbatim duplicates folded by default; pass `--no-fold-verbatim` / `?fold_verbatim=0` to expand), supersession links, and `until:` annotations.",
+     " - **WAL-Safe Online Backup** (`dsh-zeromem backup` / `POST /dsh-zeromem/api/backup` / `backupDatabase()`): uses Node's built-in `node:sqlite` Online Backup API to snapshot live WAL databases without locking writers, flattens snapshots to `journal_mode = DELETE` (zero `-wal`/`-shm` sidecars for OneDrive/iCloud/BaiduSyncdisk), verifies `PRAGMA integrity_check == ok`, and optionally writes `.sha256` checksums."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    37,
+    31,
+    33
+   ],
+   [
+    "replace",
+    37,
+    39,
+    33,
+    35,
+    [
+     " - **Local Ollama (Default)**: connects directly to `127.0.0.1:11434` (bypassing system proxy for loopback), auto-detects local Ollama / `Qwen3.5-4B-Memory-V2`, and supports one-click background model pulling (`Q8_0` / `Q4_K_M`) with confirmation.",
+     " - **Cloud / Custom OpenAI-Compatible API**: switch live anytime without restarting DSH — built-in presets for DeepSeek, OpenAI, SiliconFlow, OpenRouter, plus persistent **Custom API** (Base URL + Model ID) for vLLM, LM Studio, or private gateways. API keys stay strictly local (`~/.zeromem/dsh-zeromem.json`, mode `0600`) and are never echoed to the browser."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    41,
+    35,
+    37
+   ],
+   [
+    "replace",
+    41,
+    44,
+    37,
+    40,
+    [
+     " - **5 Native DSH Tools** (strict lossless JSON): `zeromem_recall` (with `occurred_from` / `occurred_to` / `include_superseded`), `zeromem_remember` (with `link_supersessions`), `zeromem_stats`, `zeromem_evict`, `zeromem_restore`.",
+     " - **Automatic Session Lifecycle Hooks** (live-toggleable): `agent/pre-step` (`<1ms` recall with anti-loop markers) and `agent/turn-stopping` (non-blocking background extraction, automatically skips subagents).",
+     " - **Shared Database with Python ZeroMem**: reads and writes the exact same `~/.zeromem/memory.db` (`schema_version = 1`, `SCHEMA_SIG = 42e7ab99494de6a6b4e88eb2`, `APP_FORMAT_ID = 0x494D4C4C`, including `fact_supersessions` and `evicted_records`) as IMLIULIAN/zeromem, sharing local memory seamlessly across DSH, Cursor, Claude Code, and Codex."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    49,
+    40,
+    45
+   ],
+   [
+    "replace",
+    49,
+    52,
+    45,
+    46,
+    [
+     "- **Context Compactness**: rendered context characters dropped on `12/12` questions (`-17.0%` avg), cutting single-step cloud input tokens by `-13.9%` (`-94.6%` vs full-context stuffing across all 12 Qs). Full tables and bilingual charts are available in IMLIULIAN/zeromem."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    63,
+    46,
+    57
+   ],
+   [
+    "replace",
+    63,
+    73,
+    57,
+    58,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    88,
+    58,
+    73
+   ],
+   [
+    "delete",
+    88,
+    90,
+    73,
+    73
+   ],
+   [
+    "equal",
+    90,
+    107,
+    73,
+    90
+   ],
+   [
+    "delete",
+    107,
+    109,
+    90,
+    90
+   ],
+   [
+    "equal",
+    109,
+    113,
+    90,
+    94
+   ],
+   [
+    "replace",
+    113,
+    124,
+    94,
+    103,
+    [
+     "|Variable|Purpose|",
+     "|:---|:---|",
+     "|`ZEROMEM_DB`|Custom SQLite database path (default `~/.zeromem/memory.db`)|",
+     "|`ZEROMEM_DSH_CONFIG`|Custom plugin config JSON path|",
+     "|`ZEROMEM_PROVIDER`|`ollama` (default) or `openai-compatible`|",
+     "|`ZEROMEM_OLLAMA_URL` / `ZEROMEM_MODEL` / `ZEROMEM_NUM_CTX`|Local Ollama endpoint, model tag, and context window|",
+     "|`ZEROMEM_API_BASE_URL` / `ZEROMEM_API_MODEL` / `ZEROMEM_API_KEY`|OpenAI-compatible endpoint, model ID, and key|",
+     "|`ZEROMEM_UNTIL=0`|Disable `until:` expiry demotion|",
+     "|`ZEROMEM_ADAPTIVE_LIMIT_DISABLED=1`|Fall back from adaptive `2–8` gating to fixed top-6|"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    135,
+    103,
+    114
+   ],
+   [
+    "delete",
+    135,
+    137,
+    114,
+    114
+   ],
+   [
+    "equal",
+    137,
+    143,
+    114,
+    120
+   ],
+   [
+    "replace",
+    143,
+    149,
+    120,
+    121,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    121,
+    122
+   ],
+   [
+    "delete",
+    150,
+    152,
+    122,
+    122
+   ],
+   [
+    "equal",
+    152,
+    161,
+    122,
+    131
+   ],
+   [
+    "replace",
+    161,
+    165,
+    131,
+    135,
+    [
+     "- **License**: **GNU Affero General Public License v3.0 (`AGPL-3.0-only`)** — see LICENSE and NOTICE. Any redistributed modifications or network-accessible deployments derived from this plugin must remain open-source under AGPL-3.0 with original copyright notices preserved.",
+     "- **Author & Companion Projects**: **IMLIULIAN (B站IM榴莲)** · **ZeroZoneX** — IMLIULIAN/zeromem · Qwen3.5-4B-Memory-V2 (Hugging Face, separately Apache-2.0)",
+     "- **Schema Lineage & Compatibility**: The fact schema conventions shared with ZeroMem (`bank`, `type: world | experience | observation`, `occurred_start` / `occurred_end` / `mentioned_at`, `where`, `entities`) are inspired by and conceptually compatible with **Vectorize Hindsight** (MIT License). This plugin's `node:sqlite` + dual-track FTS5 engine, pre-write admission guardrails, governance/restore layer, and DSH UI/hooks are independent implementations containing no Hindsight source code.",
+     "- **Name Disambiguation**: **ZeroMem (零忆)** / `@imliulian/dsh-zeromem` is an independent local memory system and is **not** affiliated with or derived from the academic paper *Zero-Mem: Zero-Token Memory Operations for LLM Agents* (Yilin Xiao et al., arXiv:2607.29377, July 2026)."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "f90182a282fe+2": {
+  "fn": "xiangyaoan/dsh-db-browser",
+  "clean_ver": "2",
+  "raw_lines": 13,
+  "ops": [
+   [
+    "equal",
+    0,
+    13,
+    0,
+    13
+   ],
+   [
+    "replace",
+    13,
+    15,
+    13,
+    15,
+    [
+     " mirror `https://gitee.com/xiangyaoan/dsh-db-browser.git`); the folder is the",
+     " package."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    27,
+    15,
+    27
+   ],
+   [
+    "replace",
+    27,
+    30,
+    27,
+    30,
+    [
+     " name, data source, host:port and last opened database/schema. Click a row to",
+     " connect, use **修改连接** to edit it, **删除** to remove it.",
+     " **新增连接** opens the form."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    30,
+    31
+   ],
+   [
+    "replace",
+    31,
+    34,
+    31,
+    34,
+    [
+     " SQL Server), give the connection a **名称** (alias), and fill host, port,",
+     " user, password and the source-specific field (Oracle service name/SID,",
+     " PostgreSQL/SQL Server initial database). Port follows the selected source."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    34,
+    35
+   ],
+   [
+    "replace",
+    35,
+    36,
+    35,
+    36,
+    [
+     " saves the profile and connects; **取消** returns to the list."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    36,
+    37
+   ],
+   [
+    "replace",
+    37,
+    40,
+    37,
+    40,
+    [
+     " schemas/owners on Oracle and DM) and opens the last one used. Pick a table to",
+     " read its columns, indexes and CREATE statement; **刷新**, **重新读取** and the",
+     " selector at the top of the table list refresh or switch."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    40,
+    41
+   ],
+   [
+    "replace",
+    41,
+    43,
+    41,
+    43,
+    [
+     " the previous single-connection storage are migrated automatically on first",
+     " open."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    43,
+    46
+   ],
+   [
+    "replace",
+    46,
+    47,
+    46,
+    47,
+    [
+     "|Source|List shown|Table names|"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    47,
+    48
+   ],
+   [
+    "replace",
+    48,
+    53,
+    48,
+    53,
+    [
+     "|MySQL / MariaDB|databases (`SHOW DATABASES`)|bare table name|",
+     "|PostgreSQL|databases (`pg_database`)|`schema.table` outside `public`|",
+     "|Oracle|schemas/owners with tables or views the account can see|bare table name|",
+     "|达梦 DM|schemas/owners (`ALL_OBJECTS`)|bare table name|",
+     "|SQL Server|databases (`sys.databases`, `HAS_DBACCESS`)|`schema.table` outside `dbo`|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    56,
+    53,
+    56
+   ],
+   [
+    "replace",
+    56,
+    57,
+    56,
+    57,
+    [
+     "|Tool|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    58,
+    57,
+    58
+   ],
+   [
+    "replace",
+    58,
+    61,
+    58,
+    61,
+    [
+     "|`db_connections`|Lists the shared connections: id, alias, data source, host, port, last database/schema (never the password).|",
+     "|`db_schema`|Lists databases/schemas, a database's tables and views, or one table's columns, indexes and CREATE statement.|",
+     "|`db_query`|Runs one SQL statement and returns the result set (columns, rows) or the affected row count. By default the connection is read-only and only `SELECT`/`SHOW`/`EXPLAIN`/`DESCRIBE` run; `INSERT`, `UPDATE`, `DELETE` and DDL are refused until the connection is marked **允许 AI 工具写入此连接** in the page.|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    96,
+    61,
+    96
+   ],
+   [
+    "replace",
+    96,
+    98,
+    96,
+    98,
+    [
+     " attempted on Oracle/DM (`DBMS_METADATA.GET_DDL`); PostgreSQL and SQL Server",
+     " show a note instead."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    98,
+    99
+   ],
+   [
+    "replace",
+    99,
+    101,
+    99,
+    101,
+    [
+     " user; an agent tool process running as that user can read it. That is the",
+     " same boundary every DSH credential has."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    101,
+    102
+   ],
+   [
+    "replace",
+    102,
+    104,
+    102,
+    104,
+    [
+     " that share different connections overwrite each other's list until the",
+     " surviving page sends another request."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    104,
+    105
+   ],
+   [
+    "replace",
+    105,
+    108,
+    105,
+    108,
+    [
+     " driver defaults; SQL Server encrypts by default and accepts a self-signed or",
+     " internal certificate. A profile may set `encrypt: 'false'` to opt out for a",
+     " trusted network with an old server."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    108,
+    109
+   ],
+   [
+    "replace",
+    109,
+    110,
+    109,
+    110,
+    [
+     " opened with its `schema.table` name in tool calls."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    110,
+    111
+   ],
+   [
+    "replace",
+    111,
+    112,
+    111,
+    112,
+    [
+     " (materialized views, synonyms, partitions) are not listed."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

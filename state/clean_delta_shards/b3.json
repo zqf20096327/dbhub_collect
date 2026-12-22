@@ -47230,5 +47230,980 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "3559a4318f58+2": {
+  "fn": "kongweiguang/nndesk-server",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    5,
+    [
+     "nnDesk Server logo",
+     " nnDesk Server ",
+     " Official Self-Hosted Single-Binary Server for nnDesk ",
+     " Zero external databases · Multi-device directory · Embedded Iroh 1.5 relay &amp; QAD · Same-origin Web &amp; Relay gateway ",
+     " English · 简体中文 "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    5,
+    6
+   ],
+   [
+    "replace",
+    2,
+    18,
+    6,
+    13,
+    [
+     " Core Capabilities ·",
+     " Quick Start ·",
+     " Ports &amp; Firewall ·",
+     " Configuration ·",
+     " Registration &amp; Security ·",
+     " Advanced Deployment ·",
+     " API Docs"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    13,
+    14
+   ],
+   [
+    "replace",
+    19,
+    20,
+    14,
+    15,
+    [
+     "**nnDesk Server** (`nndesk-server`) is the optional self-hosted companion server for the open-source remote desktop application **nnDesk**. It compiles into a single self-contained binary with bundled **SQLite** and an embedded **`iroh-relay`** — no external database or separate relay daemon required — giving you account management, multi-device directory syncing across desktop and mobile, and a private encrypted relay on your own server, container host, or LAN machine."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    22,
+    15,
+    17
+   ],
+   [
+    "replace",
+    22,
+    23,
+    17,
+    18,
+    [
+     "> **Firewall Requirement**: Clients need the HTTP/HTTPS API, embedded relay, **UDP QAD (`7842/udp`)**, and the **built-in dual-port STUN (`3478/udp` and `3479/udp`)**. In direct mode open TCP `21116` and optionally TCP `3340`; in single-domain Caddy mode only TCP `80`/`443` and UDP `443` belong to Caddy, plus UDP `7842`/`3478`/`3479` exposed directly. Ordinary HTTP CDNs and HTTPS reverse proxies only forward TCP and **cannot forward UDP STUN/QAD** — see Ports and Firewall."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    29,
+    18,
+    24
+   ],
+   [
+    "replace",
+    29,
+    30,
+    24,
+    25,
+    [
+     "- **Same-Origin Web Hosting &amp; `/relay` Gateway**: Mounts the static **nnDesk Web** WASM bundle under `/web/` via `--web-dir` with strict security headers, `ETag / 304`, and `no-cache` asset hygiene, while reverse-proxying HTTP &amp; WebSocket `/relay` on the same port with forged proxy-header stripping — enabling single-domain HTTPS deployment with zero CORS friction."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    33,
+    25,
+    28
+   ],
+   [
+    "replace",
+    33,
+    34,
+    28,
+    29,
+    [
+     "> Clients only need the server URL: `GET /api/v1/health` automatically advertises `relay_url`, `relay_quic_port`, and the pinned `relay_quic_cert_pem`. See docs/api.md for the complete HTTP/JSON API contract."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    39,
+    29,
+    34
+   ],
+   [
+    "replace",
+    39,
+    40,
+    34,
+    35,
+    [
+     "Images are published on GHCR as `ghcr.io/kongweiguang/nndesk-server` for both `linux/amd64` and `linux/arm64`. Docker Compose reads deployment settings from `.env` in the repository directory (see .env.example)."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    47,
+    35,
+    42
+   ],
+   [
+    "replace",
+    47,
+    61,
+    42,
+    43,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    71,
+    43,
+    53
+   ],
+   [
+    "replace",
+    71,
+    73,
+    53,
+    55,
+    [
+     " Then open TCP `21116` and UDP `7842`, `3478`, `3479` on the host firewall/security group, and enter `http://192.168.1.10:21116` in the client.",
+     "- `NNDESK_VERSION=latest` is convenient for a trial; pin a concrete release such as `NNDESK_VERSION=v0.1.6` for production (see Upgrades and Rollback)."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    83,
+    55,
+    65
+   ],
+   [
+    "replace",
+    83,
+    93,
+    65,
+    66,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    106,
+    66,
+    79
+   ],
+   [
+    "replace",
+    106,
+    110,
+    79,
+    83,
+    [
+     " - `vX.Y.Z` and `X.Y.Z`: published for every release, including prereleases such as `v0.1.7-rc.1` and `0.1.7-rc.1`.",
+     " - `X.Y`: only moved by the highest stable patch release on that `major.minor` line.",
+     " - `latest`: only moved by the highest stable release across all stable `v*` tags.",
+     " - Prereleases never update `X.Y` or `latest`, and re-running an older tag never rolls either tag back."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    114,
+    83,
+    87
+   ],
+   [
+    "replace",
+    114,
+    115,
+    87,
+    88,
+    [
+     "Download prebuilt release archives for **Linux (`x86_64`)**, **Linux (`aarch64`)**, **macOS (`aarch64`)**, and **Windows (`x86_64`)** from **GitHub Releases**. Every archive includes `nndesk-server`, `README.md`, `docs/api.md`, and `LICENSE`; verify downloads with `SHA256SUMS.txt`. Docker users can also pull the multi-arch image directly:"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    122,
+    88,
+    95
+   ],
+   [
+    "replace",
+    122,
+    123,
+    95,
+    96,
+    [
+     "Install the Rust toolchain pinned in rust-toolchain.toml (Edition `2024` / MSRV `1.98`):"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    136,
+    96,
+    109
+   ],
+   [
+    "replace",
+    136,
+    142,
+    109,
+    110,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    148,
+    110,
+    116
+   ],
+   [
+    "replace",
+    148,
+    158,
+    116,
+    126,
+    [
+     "|Port|Protocol|Purpose|Exposure|",
+     "|---|---|---|---|",
+     "|`21116`|TCP|HTTP API (`/api/v1/*`), `/web/`, same-origin `/relay`, `/ping`, `/generate_204`|Direct mode: publish (Compose defaults to loopback `127.0.0.1:21116`; set `NNDESK_HTTP_BIND=0.0.0.0:21116` for LAN). Caddy mode: internal only, not published to the host.|",
+     "|`3340`|TCP|Standalone embedded Iroh Relay HTTP/WebSocket endpoint (backward-compatible direct relay)|Direct mode: optional public access. Caddy mode: internal only, not published to the host.|",
+     "|`80`|TCP|Caddy HTTP-01/redirect endpoint|Caddy mode only, public.|",
+     "|`443`|TCP|Caddy automatic HTTPS|Caddy mode only, public.|",
+     "|`443`|UDP|Caddy HTTP/3 (QUIC)|Caddy mode only, public (recommended).|",
+     "|`7842`|UDP|Built-in Iroh QAD (QUIC address discovery)|Public in both modes; required for hole-punching probes.|",
+     "|`3478`|UDP|Built-in STUN primary observation port|Public in both modes; required for NAT discovery.|",
+     "|`3479`|UDP|Built-in STUN alternate observation port|Public in both modes; paired with `3478` for mapping comparison.|"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    172,
+    126,
+    140
+   ],
+   [
+    "replace",
+    172,
+    188,
+    140,
+    141,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    190,
+    141,
+    143
+   ],
+   [
+    "replace",
+    190,
+    192,
+    143,
+    144,
+    [
+     " View all supported environment variables (<code>NNDESK_SERVER_*</code>) "
+    ]
+   ],
+   [
+    "equal",
+    192,
+    219,
+    144,
+    171
+   ],
+   [
+    "delete",
+    219,
+    221,
+    171,
+    171
+   ],
+   [
+    "equal",
+    221,
+    231,
+    171,
+    181
+   ],
+   [
+    "replace",
+    231,
+    236,
+    181,
+    186,
+    [
+     "|Mode|Behavior|Default|",
+     "|---|---|---|",
+     "|`closed`|Existing accounts can sign in; `POST /api/v1/auth/register` returns `403`.|**Docker Compose default** (`REGISTRATION_MODE=closed`). Bare binary default is `open`.|",
+     "|`invite`|Registration requires a non-empty `invite_code` matching the server; wrong or missing codes are rate-limited. Startup fails closed if `invite` mode has an empty code.|Recommended for private deployments.|",
+     "|`open`|Anyone can register; registration is rate-limited per client IP.|Bare binary default.|"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    245,
+    186,
+    195
+   ],
+   [
+    "replace",
+    245,
+    246,
+    195,
+    196,
+    [
+     "The server can host the static nnDesk Web bundle at `/web/`. Put its built `dist` files in `./web` next to `compose.yaml`, then add the read-only bind mount:"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    271,
+    196,
+    221
+   ],
+   [
+    "replace",
+    271,
+    275,
+    221,
+    222,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    281,
+    222,
+    228
+   ],
+   [
+    "replace",
+    281,
+    285,
+    228,
+    229,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    310,
+    229,
+    254
+   ],
+   [
+    "replace",
+    310,
+    311,
+    254,
+    255,
+    [
+     " Apply it with `docker compose -f compose.yaml -f docker-compose.host.yaml up -d --wait` (keep the default bridge mode when using `compose.caddy.yaml`)."
+    ]
+   ],
+   [
+    "equal",
+    311,
+    320,
+    255,
+    264
+   ],
+   [
+    "replace",
+    320,
+    324,
+    264,
+    265,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    324,
+    326,
+    265,
+    267
+   ],
+   [
+    "replace",
+    326,
+    328,
+    267,
+    268,
+    [
+     " View Nginx reverse proxy example (WebSocket upgrade required for <code>/relay</code>) "
+    ]
+   ],
+   [
+    "equal",
+    328,
+    333,
+    268,
+    273
+   ],
+   [
+    "replace",
+    333,
+    357,
+    273,
+    274,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    357,
+    359,
+    274,
+    276
+   ],
+   [
+    "replace",
+    359,
+    362,
+    276,
+    277,
+    [
+     "Start the server with `--public-relay-url https://relay.example.com` (or `NNDESK_SERVER_PUBLIC_RELAY_URL`), configure `trusted_proxies` for your proxy's source CIDR, and enter `https://api.example.com` in **nnDesk** or **nnDesk Mobile**. Both hostnames pointing to `:21116` also work through the same-origin `/relay` gateway. TLS reverse proxies cannot carry UDP: keep `7842/udp`, `3478/udp`, and `3479/udp` exposed on the server host and make sure the relay hostname resolves to it; the auto-generated QAD certificate includes the `PUBLIC_RELAY_URL` hostname in its SANs."
+    ]
+   ],
+   [
+    "equal",
+    362,
+    382,
+    277,
+    297
+   ],
+   [
+    "replace",
+    382,
+    384,
+    297,
+    299,
+    [
+     "- **`/web/` returns `404`**: mount the nnDesk Web bundle at `/app/web:ro` (see Optional: Mount nnDesk Web) and confirm `index.html` exists in `./web`.",
+     "- **Invite code rotation**: edit `INVITE_CODE` in `.env` (with `umask 077`), then recreate only `nndesk-server` with the exact deployment commands in Account Sync and Embedded Relay; on Caddy deployments, do not omit `compose.caddy.yaml`. Existing accounts and sessions remain in `/data`."
+    ]
+   ],
+   [
+    "equal",
+    384,
+    400,
+    299,
+    315
+   ],
+   [
+    "replace",
+    400,
+    406,
+    315,
+    321,
+    [
+     "|Repository|Description|",
+     "|---|---|",
+     "|**kongweiguang/nndesk**|Desktop client (controller + host) and headless service `nndesk-host` (Windows / macOS / Linux)|",
+     "|**kongweiguang/nndesk-web**|Official zero-install browser controller (pure Rust/WASM + WebRTC P2P + WebCodecs hardware decode)|",
+     "|**kongweiguang/nndesk-mobile**|Official native mobile controller client for Android (Jetpack Compose) &amp; iOS / iPadOS (SwiftUI)|",
+     "|**kongweiguang/nndesk-server**|Single-binary self-hosted server with SQLite account/device sync, embedded Iroh 1.5 relay, UDP QAD &amp; `/web` hosting|"
+    ]
+   ],
+   [
+    "equal",
+    406,
+    408,
+    321,
+    323
+   ],
+   [
+    "replace",
+    408,
+    410,
+    323,
+    324,
+    [
+     "nnDesk Server is licensed under **GPL-3.0-or-later**. See LICENSE, nnDesk, nnDesk Web, and nnDesk Mobile."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "dfba3b825e8f+2": {
+  "fn": "B4Dr-L/distributed-inventory-insights",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "NovaTech Logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " NovaTech — Distributed Inventory &amp; Customer Insights Assistant "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    9,
+    4,
+    5,
+    [
+     " A polyglot microservices assistant combining Java 17 (Spring Boot + gRPC) , Python (FastAPI + LLM Tool Calling + Lexical RAG) , PostgreSQL , and a React + Nginx workspace with real-time SSE tracing and two-layer fault tolerance."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    5,
+    6
+   ],
+   [
+    "replace",
+    10,
+    19,
+    6,
+    13,
+    [
+     " Spring Boot",
+     " FastAPI",
+     " gRPC",
+     " PostgreSQL 16",
+     " React 18",
+     " Docker Compose",
+     " Gemini and Ollama"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    21,
+    13,
+    15
+   ],
+   [
+    "replace",
+    21,
+    35,
+    15,
+    16,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    46,
+    16,
+    27
+   ],
+   [
+    "delete",
+    46,
+    48,
+    27,
+    27
+   ],
+   [
+    "equal",
+    48,
+    52,
+    27,
+    31
+   ],
+   [
+    "replace",
+    52,
+    53,
+    31,
+    32,
+    [
+     "Chat workspace with live SSE activity trace"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    56,
+    32,
+    35
+   ],
+   [
+    "replace",
+    56,
+    63,
+    35,
+    40,
+    [
+     "|Human-in-the-Loop Approval|Data Explorer|",
+     "|:---:|:---:|",
+     "|Human-in-the-Loop approval card|Data explorer with KPIs and expandable records|",
+     "|**Microservice Outage (`Inventory Down`)**|**Offline Failover (`No Internet · Ollama Fallback`)**|",
+     "|Microservice outage degraded mode|Offline local Ollama fallback|"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    70,
+    40,
+    47
+   ],
+   [
+    "replace",
+    70,
+    86,
+    47,
+    48,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    94,
+    48,
+    56
+   ],
+   [
+    "replace",
+    94,
+    114,
+    56,
+    57,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    122,
+    57,
+    65
+   ],
+   [
+    "replace",
+    122,
+    141,
+    65,
+    66,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    150,
+    66,
+    75
+   ],
+   [
+    "replace",
+    150,
+    152,
+    75,
+    77,
+    [
+     " - _Microservice layer:_ Per-RPC timeouts (`2.5s`), thread-safe Circuit Breakers (`CLOSED` → `OPEN` → `HALF_OPEN`), self-healing gRPC channel recreation, domain (`4xx`) vs. infrastructure (`503`) error separation, and graceful partial AI synthesis during outages.",
+     " - _LLM inference layer:_ Zero-quota TCP cloud reachability check (`No Internet · Ollama Fallback`) and sticky per-request failover to local Ollama (`qwen2.5:3b`)."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    153,
+    77,
+    78
+   ],
+   [
+    "delete",
+    153,
+    155,
+    78,
+    78
+   ],
+   [
+    "equal",
+    155,
+    159,
+    78,
+    82
+   ],
+   [
+    "replace",
+    159,
+    160,
+    82,
+    83,
+    [
+     "- **Cloud LLM API key** from Google AI Studio (Gemini) or Groq"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    162,
+    83,
+    85
+   ],
+   [
+    "delete",
+    162,
+    164,
+    85,
+    85
+   ],
+   [
+    "equal",
+    164,
+    196,
+    85,
+    117
+   ],
+   [
+    "replace",
+    196,
+    200,
+    117,
+    121,
+    [
+     "|Interface|URL|Description|",
+     "|-----------------|--------------------------|----------------------------------------------------------|",
+     "|**Web Workspace**|http://localhost:3000|Chat workspace, live SSE activity trace, and data explorer|",
+     "|**REST API Docs**|http://localhost:8000/docs|Interactive FastAPI Swagger documentation|"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    206,
+    121,
+    127
+   ],
+   [
+    "delete",
+    206,
+    208,
+    127,
+    127
+   ],
+   [
+    "equal",
+    208,
+    217,
+    127,
+    136
+   ],
+   [
+    "replace",
+    217,
+    220,
+    136,
+    139,
+    [
+     " - The UI detects the outage (`Inventory Down`) and the Circuit Breaker trips to `OPEN` after 3 failed calls (fast-failing in ~2 ms).",
+     " - Queries spanning both domains still return live data from `spring-insights` alongside a partial-response notice.",
+     " - Running `docker start spring-inventory` triggers automatic `HALF_OPEN` → `CLOSED` recovery."
+    ]
+   ],
+   [
+    "equal",
+    220,
+    222,
+    139,
+    141
+   ],
+   [
+    "replace",
+    222,
+    225,
+    141,
+    142,
+    [
+     " - When the cloud provider is unreachable (no internet) or returns an error, the orchestrator flags **`No Internet · Ollama Fallback`** and routes requests to local Ollama (`qwen2.5:3b`)."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    258,
+    142,
+    175
+   ],
+   [
+    "replace",
+    258,
+    260,
+    175,
+    176,
+    [
+     " View benchmark charts "
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    176,
+    177
+   ],
+   [
+    "replace",
+    261,
+    268,
+    177,
+    180,
+    [
+     "Concurrency scaling benchmark",
+     "Component latency breakdown",
+     "Circuit breaker fault tolerance comparison"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    275,
+    180,
+    187
+   ],
+   [
+    "replace",
+    275,
+    290,
+    187,
+    188,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    291,
+    188,
+    189
+   ],
+   [
+    "delete",
+    291,
+    293,
+    189,
+    189
+   ],
+   [
+    "equal",
+    293,
+    296,
+    189,
+    192
+   ],
+   [
+    "replace",
+    296,
+    304,
+    192,
+    198,
+    [
+     "|Symptom|Likely Cause & Fix|",
+     "|---|---|",
+     "|First `docker compose up --build` takes several minutes|Maven downloads Java dependencies and compiles `.proto` stubs once; subsequent builds use Docker layer cache.|",
+     "|Header stays on `No Internet · Ollama Fallback`|Check that `.env` contains a valid `LLM_API_KEY` and the host has internet access, then restart `fastapi-orchestrator`.|",
+     "|Local Ollama fallback returns a connection error|Ensure Ollama is running on the host (`ollama serve`) and the model is pulled (`ollama pull qwen2.5:3b`).|",
+     "|Port binding error on startup (`3000`, `8000`, `5433`, `5434`)|Stop the conflicting local process or remap the host port in `docker-compose.yml`.|"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    306,
+    198,
+    200
+   ],
+   [
+    "replace",
+    306,
+    308,
+    200,
+    201,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

@@ -40617,5 +40617,2332 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "4332155b1bb8+2": {
+  "fn": "cubrid-lab/cubrid-mcp-server",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "replace",
+    0,
+    5,
+    0,
+    1,
+    [
+     "cubrid-mcp-server icon (CUBRID Lab brand repository)"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    1,
+    4
+   ],
+   [
+    "replace",
+    8,
+    10,
+    4,
+    6,
+    [
+     "PyPI",
+     "coverage"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    12,
+    7,
+    8,
+    [
+     "A Model Context Protocol server for CUBRID, enabling LLMs to safely inspect schemas and execute read-only queries via pycubrid."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    8,
+    9
+   ],
+   [
+    "replace",
+    13,
+    14,
+    9,
+    10,
+    [
+     "2026 Open Source Developer Contest - Bronze Award"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    17,
+    10,
+    13
+   ],
+   [
+    "replace",
+    17,
+    18,
+    13,
+    14,
+    [
+     "Terminal recording: an MCP client lists the tools, calls all_table_names, and execute_query rejects DROP TABLE"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    14,
+    15
+   ],
+   [
+    "replace",
+    19,
+    22,
+    15,
+    16,
+    [
+     " Terminal recording of a real MCP stdio session (<code>demos/mcp_demo.py</code>, recorded with <code>demos/record_demo.sh</code>). "
+    ]
+   ],
+   [
+    "equal",
+    22,
+    25,
+    16,
+    19
+   ],
+   [
+    "replace",
+    25,
+    26,
+    19,
+    20,
+    [
+     "New to CUBRID or to MCP? Follow the Quick Start guide. It"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    33,
+    20,
+    27
+   ],
+   [
+    "replace",
+    33,
+    34,
+    27,
+    28,
+    [
+     "|Tool|Description|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    28,
+    29
+   ],
+   [
+    "replace",
+    35,
+    47,
+    29,
+    41,
+    [
+     "|`all_table_names`|List every user table in the database|",
+     "|`filter_table_names`|Substring search over table names|",
+     "|`schema_definitions`|Column types, nullability, defaults, and primary key info|",
+     "|`describe_table`|Full metadata: columns, primary key, and indexes in one call|",
+     "|`list_indexes`|Indexes for a table with key columns and flags|",
+     "|`explain_query`|Execution plan/trace for a `SELECT`/`WITH` (via CUBRID `SHOW TRACE`)|",
+     "|`table_row_counts`|`COUNT(*)` for one or many tables|",
+     "|`list_serials`|CUBRID `SERIAL` sequences with current value and bounds|",
+     "|`list_class_hierarchy`|CUBRID `CLASS` inheritance relationships|",
+     "|`execute_query`|Run read-only SQL with automatic output truncation|",
+     "|`health_check`|Verify database connectivity on demand|",
+     "|`execute_write`|Run a single `INSERT`/`UPDATE`/`DELETE` in an atomic transaction (**only registered when opt-in write mode is enabled**)|"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    50,
+    41,
+    44
+   ],
+   [
+    "replace",
+    50,
+    51,
+    44,
+    45,
+    [
+     "Schema metadata is also exposed as read-only MCP Resources, so clients can discover and read schema context without a tool call. Resources reuse the same read-only catalog queries as the tools — no additional data access or write surface."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    45,
+    46
+   ],
+   [
+    "replace",
+    52,
+    53,
+    46,
+    47,
+    [
+     "|Resource URI|MIME type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    47,
+    48
+   ],
+   [
+    "replace",
+    54,
+    58,
+    48,
+    52,
+    [
+     "|`cubrid://agent-guide`|`text/markdown`|CUBRID agent guide: dialect, types, performance|",
+     "|`cubrid://guide/*`|`text/markdown`|4 topic guides: sql-dialect, types, performance, collections|",
+     "|`cubrid://schema`|`application/json`|Whole-schema index: every user table with its per-table resource URI|",
+     "|`cubrid://schema/{table}`|`application/json`|Per-table metadata (columns, primary key, indexes) — mirrors `describe_table`|"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    52,
+    53
+   ],
+   [
+    "replace",
+    59,
+    60,
+    53,
+    54,
+    [
+     "Schema resources always read the `default` connection (see Multi-Connection). The guides are static Markdown. Table names in `{table}` are percent-decoded by URI-template matching; an unknown or system table produces a resource-read error, matching the `describe_table` tool."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    71,
+    54,
+    65
+   ],
+   [
+    "replace",
+    71,
+    72,
+    65,
+    66,
+    [
+     "|Prompt|Arguments|Description|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    66,
+    67
+   ],
+   [
+    "replace",
+    73,
+    82,
+    67,
+    76,
+    [
+     "|`summarize_table`|`table`|Describe a table, then sample it with a bounded read-only query|",
+     "|`explain_query`|`sql`|Obtain and interpret a `SELECT`/`WITH` execution plan via `explain_query`|",
+     "|`inspect_schema`|_(none)_|Build a high-level overview of the whole schema from the read-only tools|",
+     "|`find_index_candidates`|`table`|Review a table's index coverage for potential review areas|",
+     "|`optimize_query`|`sql`|Analyze the execution plan and suggest CUBRID-specific optimizations|",
+     "|`migrate_from_mysql`|`sql`|Convert MySQL query syntax to valid CUBRID SQL|",
+     "|`explore_unknown_db`|_(none)_|Systematically explore an unfamiliar database|",
+     "|`safe_data_analysis`|`question`|Answer data questions using read-only queries|",
+     "|`write_cubrid_sql`|`natural_language`|Generate valid CUBRID SQL from natural language|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    86,
+    76,
+    80
+   ],
+   [
+    "replace",
+    86,
+    88,
+    80,
+    82,
+    [
+     "Quick Start guide walks through the same settings with a",
+     "prepared lab, using the account `mcp_reader` from SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    93,
+    82,
+    87
+   ],
+   [
+    "replace",
+    93,
+    98,
+    87,
+    92,
+    [
+     " package does not install CUBRID; Quick Start",
+     " Step 1 starts a",
+     " disposable one.",
+     "- uv for `uvx`, or pipx",
+     " for `pipx run`."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    113,
+    92,
+    107
+   ],
+   [
+    "replace",
+    113,
+    114,
+    107,
+    108,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    115,
+    108,
+    109
+   ],
+   [
+    "replace",
+    115,
+    125,
+    109,
+    119,
+    [
+     "|`CUBRID_MCP_READONLY`|`1`|Enforce read-only SQL whitelist. `0` relaxes the whitelist only; `execute_query` still rejects write, DDL, transaction-control, `CALL`, `EVALUATE` and `KILL` statements (use `execute_write`)|",
+     "|`CUBRID_MCP_MAX_CHARS`|`4000`|Max characters in query output|",
+     "|`CUBRID_MCP_MAX_ROWS`|`1000`|Max rows returned by `execute_query` before truncation|",
+     "|`CUBRID_MCP_MAX_SQL_LENGTH`|`65536`|Max length (characters) of a submitted SQL statement|",
+     "|`CUBRID_MCP_QUERY_TIMEOUT`|`30`|Per-statement socket read timeout in seconds. If the server sends no data within this window the query is aborted and the connection is reset. This is a socket read timeout, not a true server-side statement timeout.|",
+     "|`CUBRID_MCP_CONNECT_TIMEOUT`|`10`|Timeout in seconds for opening a connection to the CUBRID broker (positive number). Raise it for slow or distant brokers.|",
+     "|`CUBRID_MCP_MAX_ROW_COUNT_TABLES`|`50`|Max tables `table_row_counts` counts in one call: the default call counts the first N user tables and a longer explicit list is rejected|",
+     "|`CUBRID_MCP_MAX_INLINE_BINARY_BYTES`|`256`|Binary values up to this many bytes are returned base64-encoded; larger ones are summarized as `<binary N bytes>`. `0` summarizes every non-empty binary value.|",
+     "|`CUBRID_MCP_AUDIT_LOG`|`0`|Opt-in audit logging. When enabled, emits one redaction-safe JSON record per executed statement (`execute_query`/`explain_query`/`execute_write`) to **stderr** — see Logging. Honoured per connection (`CUBRID_<NAME>_MCP_AUDIT_LOG`).|",
+     "|`CUBRID_MCP_WRITE`|`0`|Opt-in write mode. When enabled (`1`), registers the `execute_write` tool for single-statement DML. Honoured per connection (`CUBRID_<NAME>_MCP_WRITE`); the tool is registered when any connection enables it. Off by default.|"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    139,
+    119,
+    133
+   ],
+   [
+    "replace",
+    139,
+    155,
+    133,
+    134,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    161,
+    134,
+    140
+   ],
+   [
+    "replace",
+    161,
+    162,
+    140,
+    141,
+    [
+     " cannot appear in `CUBRID_CONNECTIONS`."
+    ]
+   ],
+   [
+    "equal",
+    162,
+    163,
+    141,
+    142
+   ],
+   [
+    "replace",
+    163,
+    165,
+    142,
+    144,
+    [
+     " etc. and the optional MCP tuning knobs at `CUBRID_<NAME>_MCP_*` (same suffixes as",
+     " the global ones). Named connections do **not** inherit values from the bare vars."
+    ]
+   ],
+   [
+    "equal",
+    165,
+    167,
+    144,
+    146
+   ],
+   [
+    "replace",
+    167,
+    168,
+    146,
+    147,
+    [
+     " `CUBRID_<NAME>_MCP_READONLY` independently of the default."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    182,
+    147,
+    161
+   ],
+   [
+    "replace",
+    182,
+    183,
+    161,
+    162,
+    [
+     "Use `uvx` to run directly from PyPI:"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    219,
+    162,
+    198
+   ],
+   [
+    "replace",
+    219,
+    230,
+    198,
+    199,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    240,
+    199,
+    209
+   ],
+   [
+    "replace",
+    240,
+    251,
+    209,
+    210,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    261,
+    210,
+    220
+   ],
+   [
+    "replace",
+    261,
+    272,
+    220,
+    221,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    278,
+    221,
+    227
+   ],
+   [
+    "replace",
+    278,
+    279,
+    227,
+    228,
+    [
+     "Read-only mode also rejects `INCR`, `DECR`, serial advances (`NEXT_VALUE`, `NEXTVAL`, `SERIAL_NEXT_VALUE`) and the click counter `WITH INCREMENT FOR`: they change data inside a `SELECT`, the rollback does not undo them, and **a `SELECT`-only grant does not prevent them**. See the Security Model."
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    228,
+    229
+   ],
+   [
+    "replace",
+    280,
+    281,
+    229,
+    230,
+    [
+     "> **The SQL keyword checks are a guardrail and defense-in-depth, not a security boundary.** The primary control is a dedicated least-privilege database account: **run the server as a CUBRID user that has `SELECT` only on the tables the model needs**, never reuse `dba` or the owner account, and keep the account to the minimum privileges required, with no DDL rights. See `SECURITY.md`."
+    ]
+   ],
+   [
+    "equal",
+    281,
+    282,
+    230,
+    231
+   ],
+   [
+    "replace",
+    282,
+    283,
+    231,
+    232,
+    [
+     "For production use, also configure a read-only database user. See `SECURITY.md` for the recommended setup."
+    ]
+   ],
+   [
+    "equal",
+    283,
+    294,
+    232,
+    243
+   ],
+   [
+    "replace",
+    294,
+    295,
+    243,
+    244,
+    [
+     "- Enforcement is defense-in-depth; still run the server as a CUBRID user granted only the privileges it needs. See `SECURITY.md`."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    306,
+    244,
+    255
+   ],
+   [
+    "replace",
+    306,
+    307,
+    255,
+    256,
+    [
+     "|Field|Description|"
+    ]
+   ],
+   [
+    "equal",
+    307,
+    308,
+    256,
+    257
+   ],
+   [
+    "replace",
+    308,
+    316,
+    257,
+    265,
+    [
+     "|`tool`|The MCP tool that ran the statement (`execute_query` / `explain_query` / `execute_write`).|",
+     "|`status`|`ok` or `error`.|",
+     "|`category`|The leading SQL keyword only (e.g. `SELECT`, `WITH`), read after comments and string literals are stripped — never the full statement.|",
+     "|`identifiers`|Table names extracted after `FROM`/`JOIN` via a strict identifier regex; anything that is not a bare identifier (values, literals, expressions) is dropped.|",
+     "|`sql_length`|Length of the submitted SQL, in characters.|",
+     "|`row_count`, `truncated`|Result size and whether output was truncated (success only).|",
+     "|`duration_ms`|Wall-clock duration of the call, in integer milliseconds.|",
+     "|`error_type`|On failure, the exception **class name only** (via the same sanitization as client-facing errors).|"
+    ]
+   ],
+   [
+    "equal",
+    316,
+    318,
+    265,
+    267
+   ],
+   [
+    "delete",
+    318,
+    319,
+    267,
+    267
+   ],
+   [
+    "equal",
+    319,
+    326,
+    267,
+    274
+   ],
+   [
+    "replace",
+    326,
+    346,
+    274,
+    275,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    349,
+    275,
+    278
+   ],
+   [
+    "replace",
+    349,
+    350,
+    278,
+    279,
+    [
+     "CONTRIBUTING.md describes each one."
+    ]
+   ],
+   [
+    "equal",
+    350,
+    365,
+    279,
+    294
+   ],
+   [
+    "replace",
+    365,
+    368,
+    294,
+    297,
+    [
+     "- pycubrid — Pure-Python DB-API 2.0 driver this server is built on",
+     "- sqlalchemy-cubrid — SQLAlchemy 2.0–2.1 dialect for CUBRID",
+     "- cubrid-cookbook-python — 68 runnable examples incl. one-command app templates that use this stack"
+    ]
+   ],
+   [
+    "equal",
+    368,
+    371,
+    297,
+    300
+   ],
+   [
+    "replace",
+    371,
+    373,
+    300,
+    301,
+    [
+     "> This project is part of CUBRID Lab, an independent open-source initiative for CUBRID developer tooling, and is not affiliated with, sponsored by, or endorsed by CUBRID Corporation or the official CUBRID project."
+    ]
+   ],
+   [
+    "equal",
+    373,
+    375,
+    301,
+    303
+   ],
+   [
+    "replace",
+    375,
+    377,
+    303,
+    304,
+    [
+     "MIT (see `LICENSE`)."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "99db176de4eb+2": {
+  "fn": "Afloat16/AI-Memory-Book",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# AI-Memory-Book"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    12,
+    2,
+    3,
+    [
+     " Pick up a project in a new chat. Find the decision, the correction and the original message. "
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    3,
+    4
+   ],
+   [
+    "replace",
+    13,
+    16,
+    4,
+    15,
+    [
+     " 简体中文 ·",
+     " 📦 v1.0.0 ·",
+     " Quick start ·",
+     " Benchmarks ·",
+     " Clients ·",
+     " MCP tools ·",
+     " MIT",
+     "",
+     "|📚 Project books|🔎 Source pages|🔌 Local archive|",
+     "|:---|:---|:---|",
+     "|Bind an MCP connection to one project.|Search English or Chinese and follow page IDs back to the original turns.|Share one SQLite archive across Codex, Claude Code and Gemini CLI.|"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    23,
+    15,
+    22
+   ],
+   [
+    "replace",
+    23,
+    24,
+    22,
+    23,
+    [
+     "[QA accuracy. LongMemEval-S, OmniMemEval judge 96.00% (480/500), original judge 92.40% (462/500). LoCoMo categories 1–4 92.14% (1,419/1,540). HaluMem-Medium 83.76% (2,904/3,467).][report]"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    23,
+    24
+   ],
+   [
+    "replace",
+    25,
+    31,
+    24,
+    30,
+    [
+     "|QA task|Reader|Correct|Accuracy|Submission|",
+     "|:---|:---|---:|---:|:---|",
+     "|[LongMemEval-S · OmniMemEval][omni]|GPT-6.2 Sol|480 / 500|96.00%|[Omni #36][omnipr]|",
+     "|[LongMemEval-S · Original][original]|GPT-6.2 Sol|462 / 500|92.40%|[JamJet #20][jam]|",
+     "|[LoCoMo · four non-adversarial categories][loco]|GPT-6.2 Sol|1,419 / 1,540|92.14%|[Omni #36][omnipr]|",
+     "|[HaluMem-Medium · QA only][halu]|GPT-6.1 Terra|2,904 / 3,467|83.76%|[Omni #36][omnipr]|"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    36,
+    30,
+    35
+   ],
+   [
+    "replace",
+    36,
+    44,
+    35,
+    43,
+    [
+     "|Public evaluation|Metric|Local result|Submission|",
+     "|:---|:---|---:|:---|",
+     "|[ATM-Bench Main][atm]|Recall@10 · 1,013 queries|**83.39%**|[#18][atmpost]|",
+     "|[ATM-Bench Hard][atm]|Recall@10 · 31 queries|**80.83%**|[#18][atmpost]|",
+     "|[LegalBench-RAG mini][legal]|Marked-character recall@5 · neutral filenames|**88.51%**|[#112][ambpost]|",
+     "|[PrecisionMemBench][precision]|Single-turn checks · session turns|**77/77 · 12/12**|[#22][precisionpost]|",
+     "|[ADEBench][ade]|Quick Core|**51.9/55**|[#9][adepost]|",
+     "|[MemoryStackBench][stack]|Safety checks|**33/33**|[#2][stackpost]|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    49,
+    43,
+    48
+   ],
+   [
+    "replace",
+    49,
+    54,
+    48,
+    53,
+    [
+     "|Task|Result|Measure|Status|",
+     "|:---|---:|:---|:---|",
+     "|[BEAM 10M][ten]|**68.29**|Mean nugget score out of 100 · 200 questions|[📨 Submitted][omnipr]|",
+     "|[PersonaMem v2][pm]|**54.36%**|Supervised classifier · 2,718 / 5,000|[📨 Submitted][omnipr]|",
+     "|[AMA-Bench][ama]|**71.36%**|Mean of 24 cells · 2,496 questions|🧪 Self-evaluated|"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    61,
+    53,
+    60
+   ],
+   [
+    "replace",
+    61,
+    62,
+    60,
+    61,
+    [
+     "**[Stable installer · v1.0.0][stable]** · Python 3.10+ with SQLite FTS5 · Upgrade an existing archive"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    70,
+    61,
+    69
+   ],
+   [
+    "replace",
+    70,
+    72,
+    69,
+    70,
+    [
+     " 🪟 Windows PowerShell "
+    ]
+   ],
+   [
+    "equal",
+    72,
+    78,
+    70,
+    76
+   ],
+   [
+    "replace",
+    78,
+    81,
+    76,
+    77,
+    [
+     "**Connect a client** · Pick one of the supported profiles, then restart the client."
+    ]
+   ],
+   [
+    "equal",
+    81,
+    87,
+    77,
+    83
+   ],
+   [
+    "replace",
+    87,
+    88,
+    83,
+    84,
+    [
+     "For Claude Code or Gemini CLI, replace `codex` with `claude-code` or `gemini`. Transcript capture is opt-in. Bind a connection with `--mcp-project PROJECT_ID`."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    84,
+    85
+   ],
+   [
+    "replace",
+    89,
+    90,
+    85,
+    86,
+    [
+     "**📦 v1.0.0 release notes** · Default retrieval runs locally. Each report documents its task-specific configuration."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    91,
+    86,
+    87
+   ],
+   [
+    "replace",
+    91,
+    92,
+    87,
+    88,
+    [
+     "Compact citations · Action history · Dated evidence · Long conversations"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    95,
+    88,
+    91
+   ],
+   [
+    "replace",
+    95,
+    96,
+    91,
+    92,
+    [
+     "From a checkout in a fresh virtual environment, import the sample conversations and look up a corrected setting."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    105,
+    92,
+    101
+   ],
+   [
+    "replace",
+    105,
+    107,
+    101,
+    102,
+    [
+     " 🖥️ Browse the original pages "
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    102,
+    103
+   ],
+   [
+    "replace",
+    108,
+    109,
+    103,
+    104,
+    [
+     "Run `memory-book --db demo.db serve` and open the local reader."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    110,
+    104,
+    105
+   ],
+   [
+    "replace",
+    110,
+    113,
+    105,
+    106,
+    [
+     "Local reader showing a project, its chapters and the original messages"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    116,
+    106,
+    109
+   ],
+   [
+    "replace",
+    116,
+    140,
+    109,
+    110,
+    [
+     "Deployment · Backups · Architecture · Security · Contributing · Changelog"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "9785d0094d1f+2": {
+  "fn": "Lord-Bogdanoff/antigravity-memory",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    8,
+    4,
+    8,
+    [
+     "License: MIT",
+     "Python 3.10+",
+     "Local-First",
+     "MCP-6f42c1.svg)"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    10,
+    8,
+    10
+   ],
+   [
+    "delete",
+    10,
+    12,
+    10,
+    10
+   ],
+   [
+    "equal",
+    12,
+    17,
+    10,
+    15
+   ],
+   [
+    "replace",
+    17,
+    29,
+    15,
+    25,
+    [
+     "|Feature|Concrete Benefit|",
+     "|:---|:---|",
+     "|**Hybrid Local Search (FTS5 + `sqlite-vec` RRF)**|Combines exact keyword precision (SQLite BM25) with local semantic vectors (`minishlab/potion-retrieval-32M`, 100% offline after first install) using Reciprocal Rank Fusion and bi-temporal recency decay—fast, accurate recall with **$0 embedding API cost**.|",
+     "|**Cache-Safe Static `SessionStart` Manifest**|Injects a deterministic, scope-filtered `<= 2.6 KB` index of your standing preferences (`vault/USER.md`) and evergreen topic headings (`vault/MEMORY.md`). Your prompt cache stays warm and agents fetch full details on demand via `memory_get`.|",
+     "|**Non-Blocking `< 50 ms` Transcript Indexing**|The `Stop` hook spawns a detached, lock-serialized indexer that incrementally reads new turns by byte offset into bounded `<= 3.5 KB` chunks—never delaying your replies and never truncating long responses.|",
+     "|**Zero-Nag Active Learning**|Instead of burning tens of thousands of tokens on per-turn background LLM reviewers, the foreground agent stages verified facts (`memory_propose`) and skill improvements (`skill_propose`) while concrete proof is already in context.|",
+     "|**Linted Autonomous Skill Graduation**|Repeated verified workflows (`>= 2` independent sessions, or an explicit user correction) can patch existing `SKILL.md` files or graduate new skills automatically—guarded by YAML/size linting, differential secret & prompt-injection scanning, and `base_sha256` optimistic locking.|",
+     "|**Defense-in-Depth Privacy & Scopes**|Automatically scrubs API keys, PEM keys, Bearer tokens, and `.env` secrets; scans for prompt injections and invisible Unicode overrides; isolates `private_ops`, `project:<repo>`, and `global` scopes; and enforces read-only (`ro`) mode for external or cross-vendor clients.|",
+     "|**Git-Native Markdown Source of Truth**|Every durable memory lives in human-readable Markdown (`vault/USER.md`, `vault/MEMORY.md`). SQLite (`~/.cache/antigravity-memory/index.db`) is a disposable derived index you can rebuild anytime, and `vault/tombstones.jsonl` guarantees revoked facts stay deleted forever.|",
+     "|**Isolated Nightly Consolidation**|Optional hands-free 3:00 AM consolidation paginates new activity via monotonic `seq` watermarks, distills staged candidates, and commits vault/skill updates using an isolated temporary `GIT_INDEX_FILE` that never touches your unrelated staged files.|"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    46,
+    25,
+    42
+   ],
+   [
+    "replace",
+    46,
+    47,
+    42,
+    43,
+    [
+     "Your agent will follow **AGENT_INSTALL.md** to clone the repo, create an isolated `.venv`, pre-cache the local offline embedding model, initialize starter `vault/` and `config/redaction.json` templates without overwriting anything, register the plugin in `~/.gemini/config/plugins.json`, and run `scripts/doctor.py` + `scripts/test_memory.py` to verify every check passes before asking you to restart Antigravity."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    54,
+    43,
+    50
+   ],
+   [
+    "delete",
+    54,
+    56,
+    50,
+    50
+   ],
+   [
+    "equal",
+    56,
+    62,
+    50,
+    56
+   ],
+   [
+    "replace",
+    62,
+    89,
+    56,
+    57,
+    [
+     "…（27 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    57,
+    58
+   ],
+   [
+    "delete",
+    90,
+    92,
+    58,
+    58
+   ],
+   [
+    "equal",
+    92,
+    98,
+    58,
+    64
+   ],
+   [
+    "replace",
+    98,
+    107,
+    64,
+    71,
+    [
+     " - `SessionStart` (session_start.py) — Emits a deterministic, cache-friendly manifest filtered to the active workspace's scope (`global` + matching `project:<repo>`, never leaking `private_ops` into general sessions).",
+     " - `PreInvocation` (pre_invocation.py) — Fires only on turn 0 when you explicitly reference past work (*\"remember when...\"*, *\"last time...\"*, *\"as we discussed...\"*), nudging the agent to check memory before guessing.",
+     " - `PostToolUse` (post_tool_skill_usage.py) — Concurrency-safe (`flock`) usage counter for `SKILL.md` reads stored in `~/.cache/antigravity-memory/skill_usage.json`.",
+     " - `Stop` (stop_hook.py) — Spawns index_transcript.py detached in `< 50 ms`, incrementally indexing `transcript_full.jsonl` with secret scrubbing and compact tool exit-code markers.",
+     "2. **Standing Rules (AGENTS.md):** Instructs the agent when to recall, how to stage verified learnings without nagging, how to respect trust tiers, and how to compartmentalize `private_ops`.",
+     "3. **Consolidation Skill (memory-consolidate/SKILL.md):** Deterministic sleep-time runbook for paginating `memory_recent`, resolving candidates, applying surgical `memory_patch` updates, graduating qualifying skills, and committing cleanly.",
+     "4. **Stdio MCP Server (antigravity_memory/server.py):** Exposes 14 tools in `full` mode, or 6 strictly read-only, `private_ops`-filtered tools in `ro` mode."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    112,
+    71,
+    76
+   ],
+   [
+    "replace",
+    112,
+    120,
+    76,
+    84,
+    [
+     "|Tool|Purpose|",
+     "|:---|:---|",
+     "|`memory_search`|Hybrid FTS5 + vector RRF search. Defaults to `mode=\"facts\"` (curated vault entries, inline-bounded) so raw chat logs never drown out durable knowledge.|",
+     "|`session_search`|Dedicated search across past Antigravity conversation transcripts (lineage-deduplicated, with optional read-only Hermes session federation if `~/.hermes/state.db` exists).|",
+     "|`memory_get`|Fetches full redacted content and metadata by `doc_id` (or `id`), with safe UTF-8 byte pagination (`offset`, `max_bytes`).|",
+     "|`memory_recent`|Deterministically enumerates newly indexed documents after a monotonic `since_seq` watermark (`next_seq`, `head_seq`).|",
+     "|`context_pack`|Builds a compact, scope-safe brief (standing constraints + relevant facts, `private_ops` excluded) for briefing `/swarm` or subagent workers.|",
+     "|`memory_status`|Reports document counts by source/scope/trust tier, transcript cursors, tombstone count, and vector engine health.|"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    123,
+    84,
+    87
+   ],
+   [
+    "replace",
+    123,
+    131,
+    87,
+    95,
+    [
+     "|Tool|Purpose|",
+     "|:---|:---|",
+     "|`memory_add`|Stores a new secret-scrubbed, threat-scanned entry in `vault/MEMORY.md` (or episodic store) and indexes it immediately.|",
+     "|`memory_patch`|Surgically edits an existing vault block in place (under interprocess `vault_lock()`) without clobbering unrelated entries.|",
+     "|`memory_revoke`|Permanently removes an entry and records its ID + hash in `vault/tombstones.jsonl` so older backups can never resurrect it.|",
+     "|`memory_propose`|Stages an evidence-backed learning candidate for review/consolidation without polluting `MEMORY.md` mid-task.|",
+     "|`memory_list_candidates`|Lists staged memory candidates by status (`pending`, `promoted`, `discarded`, `all`).|",
+     "|`memory_resolve_candidate`|Atomically marks a staged candidate as `promoted`, `discarded`, or `superseded`.|"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    134,
+    95,
+    98
+   ],
+   [
+    "replace",
+    134,
+    140,
+    98,
+    102,
+    [
+     "|Tool|Purpose|",
+     "|:---|:---|",
+     "|`skill_propose`|Lints and differentially security-scans a skill patch (`action=\"patch\"`) or new umbrella skill (`action=\"create\"`), staging it under `vault/candidate-skills/<name>.json`.|",
+     "|`skill_apply`|Enforces the graduation state machine (`status == \"staged\"`, `base_sha256` match for patches, `>= 2` independent evidence lineages + `negative_trigger` for new skills) and atomically writes `plugins/antigravity-memory/skills/<name>/SKILL.md`.|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    144,
+    102,
+    106
+   ],
+   [
+    "replace",
+    144,
+    147,
+    106,
+    109,
+    [
+     " - `global` — General engineering, tooling, and preferences available across sessions.",
+     " - `project:<repo>` — Automatically inferred from the nearest `.git` root (disambiguating generic names like `src` or `app` with their parent directory).",
+     " - `private_ops` — Sensitive personal, financial, or internal infrastructure data. Filtered out of non-private `SessionStart` manifests, `context_pack`, and all `ro` MCP clients."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    109,
+    110
+   ],
+   [
+    "replace",
+    148,
+    154,
+    110,
+    116,
+    [
+     " - `user_verified` — Reserved strictly for explicit user statements and preferences. Unattended consolidation never self-certifies `user_verified`.",
+     " - `agent_local` — Verified operational/technical findings discovered during sessions (treated as notes to re-verify live when acting on critical systems).",
+     " - `untrusted_external` — External content that is never promoted into evergreen rules or skills.",
+     "- **Deterministic Scrubbing & Threat Scanning (redactor.py):**",
+     " - Redacts PEM private keys, OpenAI/Anthropic/Google/GitHub/AWS/Slack keys, Bearer/Authorization headers, `.env` secrets, and 64-hex private-key literals before disk writes.",
+     " - Blocks prompt-injection patterns, shell secret exfiltration commands, SSH persistence writes, and bidirectional/invisible Unicode overrides (while allowing normal emoji ZWJ sequences)."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    155,
+    116,
+    117
+   ],
+   [
+    "delete",
+    155,
+    157,
+    117,
+    117
+   ],
+   [
+    "equal",
+    157,
+    181,
+    117,
+    141
+   ],
+   [
+    "replace",
+    181,
+    189,
+    141,
+    147,
+    [
+     "|Variable|Default|Description|",
+     "|:---|:---|:---|",
+     "|`ANTIGRAVITY_MEMORY_ROOT`|Repo root|Directory containing `vault/`, `config/`, and `plugins/`|",
+     "|`ANTIGRAVITY_MEMORY_CACHE_DIR`|`~/.cache/antigravity-memory`|Derived SQLite `index.db`, `hf_cache/`, locks, logs, and watermark|",
+     "|`ANTIGRAVITY_MEMORY_ACCESS_MODE`|`full`|Set to `ro` to disable all write tools and exclude `private_ops`|",
+     "|`HERMES_DB_PATH`|`~/.hermes/state.db`|Optional read-only federation into an existing local Hermes database|"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    196,
+    147,
+    154
+   ],
+   [
+    "replace",
+    196,
+    214,
+    154,
+    155,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    216,
+    155,
+    157
+   ],
+   [
+    "delete",
+    216,
+    218,
+    157,
+    157
+   ],
+   [
+    "equal",
+    218,
+    219,
+    157,
+    158
+   ],
+   [
+    "replace",
+    219,
+    221,
+    158,
+    159,
+    [
+     "MIT — see LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "bfc9b7aa7942+2": {
+  "fn": "shokribardiya/Oblivions-Orbital-5.3-V3",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "2. file_000000006b148243a1f387ca609fae5e"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    14,
+    3,
+    14
+   ],
+   [
+    "replace",
+    14,
+    17,
+    14,
+    17,
+    [
+     "> **Release:** 5.3 ",
+     "> **Runtime:** Python 3.10+ ",
+     "> **Main entry point:** `orbital5.3.py` "
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    21,
+    18,
+    19,
+    [
+     "file_00000000b3b48212b07bc6e4dd54c19b"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    26,
+    19,
+    24
+   ],
+   [
+    "replace",
+    26,
+    27,
+    24,
+    25,
+    [
+     "|Module|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    25,
+    26
+   ],
+   [
+    "replace",
+    28,
+    31,
+    26,
+    29,
+    [
+     "|**Orbital Core**|Knowledge graphs, document ingestion, code intelligence, platform administration, authentication and audit logging.|",
+     "|**UMBRA**|Dataset ingestion, profiling, ontology and entity management, graph analysis, search, analytics, evidence tracking and an optional local-model agent.|",
+     "|**Web / GOTHAM**|Embedded web workspace with scoped exposure analysis, threat-intelligence workflows, reporting, exports and the Rasht geospatial atlas.|"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    35,
+    29,
+    33
+   ],
+   [
+    "replace",
+    35,
+    36,
+    33,
+    34,
+    [
+     "Screenshot 2026-11-18 121118"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    50,
+    34,
+    48
+   ],
+   [
+    "replace",
+    50,
+    51,
+    48,
+    49,
+    [
+     "Screenshot 2026-11-18 121007"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    72,
+    49,
+    70
+   ],
+   [
+    "replace",
+    72,
+    74,
+    70,
+    71,
+    [
+     "Uploading Screenshot 2026-11-18 120953.png…"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    107,
+    71,
+    104
+   ],
+   [
+    "replace",
+    107,
+    109,
+    104,
+    105,
+    [
+     "Screenshot 2026-11-18 120910"
+    ]
+   ],
+   [
+    "equal",
+    109,
+    116,
+    105,
+    112
+   ],
+   [
+    "replace",
+    116,
+    136,
+    112,
+    113,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    150,
+    113,
+    127
+   ],
+   [
+    "replace",
+    150,
+    151,
+    127,
+    128,
+    [
+     "|Package|Optional use|"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    152,
+    128,
+    129
+   ],
+   [
+    "replace",
+    152,
+    156,
+    129,
+    133,
+    [
+     "|`pyflakes`|More detailed Python diagnostics.|",
+     "|`jedi`|Context-aware Python completion.|",
+     "|`pluggy`|Plugin-hook support.|",
+     "|`numpy`|Numerical operations used by selected UMBRA graph, vector and model functions.|"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    158,
+    133,
+    135
+   ],
+   [
+    "replace",
+    158,
+    159,
+    135,
+    136,
+    [
+     "Uploading Screenshot 2026-11-18 120846.png…"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    204,
+    136,
+    181
+   ],
+   [
+    "replace",
+    204,
+    210,
+    181,
+    182,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    265,
+    182,
+    237
+   ],
+   [
+    "replace",
+    265,
+    266,
+    237,
+    238,
+    [
+     "**OBLIVION** "
+    ]
+   ],
+   [
+    "equal",
+    266,
+    269,
+    238,
+    241
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "a07b1374f8c9+2": {
+  "fn": "kogakure/hotaru",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Hotaru, a cheerful old man in a night-blue robe, holds up a firefly lantern and sips tea while riding an open book through a night sky full of fireflies."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Hotaru "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    6,
+    [
+     " A self-hosted feed reader that sorts the signal from the noise. ",
+     " Hotaru reads your feeds, scores every item for Signal, Facts and Hype, and learns what you care about."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    16,
+    7,
+    10,
+    [
+     " License: AGPL-3.0-or-later",
+     " Version 0.1.0",
+     " CI"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    10,
+    11
+   ],
+   [
+    "replace",
+    17,
+    23,
+    11,
+    15,
+    [
+     " Website ·",
+     " Docs ·",
+     " Quick start ·",
+     " Changelog"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    26,
+    15,
+    18
+   ],
+   [
+    "replace",
+    26,
+    27,
+    18,
+    19,
+    [
+     "The Hotaru stream at night, sorted \"For you\": cards with images, keywords, Signal, Facts and Hype bars, check icons and the reason for each card's rank."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    40,
+    19,
+    32
+   ],
+   [
+    "replace",
+    40,
+    41,
+    32,
+    33,
+    [
+     "- **Push notifications and an app badge.** Opt-in, for every new item or only for the sources you mark **Notify me**, with the unread count on the installed app's icon (docs/notifications.md)."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    44,
+    33,
+    36
+   ],
+   [
+    "replace",
+    44,
+    56,
+    36,
+    43,
+    [
+     " The agent chat next to a view it built: a bar chart of items by topic and a keyword cloud. ",
+     " The Stats page at night: items that arrived, were opened and starred, source health and AI spend against the budget. ",
+     " Settings, Ranking: sliders for how much keywords, source weights, Signal and Facts count in the For you order. ",
+     "",
+     " Agent chat and views ",
+     " Stats ",
+     " For you settings "
+    ]
+   ],
+   [
+    "equal",
+    56,
+    74,
+    43,
+    61
+   ],
+   [
+    "replace",
+    74,
+    75,
+    61,
+    62,
+    [
+     "The full guide, including Coolify, other proxies and trying it on localhost: docs/self-hosting.md (also on hotaru.rocks/docs)."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    80,
+    62,
+    67
+   ],
+   [
+    "replace",
+    80,
+    83,
+    67,
+    70,
+    [
+     "- Optional: an OpenRouter key for the AI features. Without one, Hotaru is a plain feed reader. Each user can bring their own key (costs).",
+     "- Optional: a proxy for YouTube (`YOUTUBE_PROXY_URL`), if YouTube blocks your server's address (youtube).",
+     "- Optional: a Resend key for email (email), and storage for backups (backups)."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    90,
+    70,
+    77
+   ],
+   [
+    "replace",
+    90,
+    91,
+    77,
+    78,
+    [
+     "- **CLI:** read, search, star, label and chat from a terminal, with `--json` on every command (docs/cli.md)."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    96,
+    78,
+    83
+   ],
+   [
+    "replace",
+    96,
+    98,
+    83,
+    85,
+    [
+     "- **TUI:** `hotaru tui` is the full-screen terminal client: the live stream, a reader, search and the agent chat (docs/tui.md).",
+     "- **MCP server:** give a local agent such as Claude Code, Codex or Pi your Hotaru as a tool (docs/agents.md)."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    103,
+    85,
+    90
+   ],
+   [
+    "replace",
+    103,
+    104,
+    90,
+    91,
+    [
+     "- **Browser extension:** finds the feeds on the page you're on and follows them, in Chrome and Firefox. Install it from the Chrome Web Store or Firefox Add-ons, or build it from source (docs/extension.md)."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    107,
+    91,
+    94
+   ],
+   [
+    "replace",
+    107,
+    108,
+    94,
+    95,
+    [
+     "The server reads environment variables. Only `ORIGIN` and `BETTER_AUTH_SECRET` are required. `.env.example` lists the rest with comments, and docs/deployment.md explains each one. Everything else, such as feeds, weights, checks, rules and budgets, is set per user in the app."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    111,
+    95,
+    98
+   ],
+   [
+    "replace",
+    111,
+    112,
+    98,
+    99,
+    [
+     "The docs live in `docs/` and on hotaru.rocks/docs. Good places to start:"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    99,
+    100
+   ],
+   [
+    "replace",
+    113,
+    121,
+    100,
+    108,
+    [
+     "- Self-hosting, deployment settings and backups",
+     "- The stream, with all keyboard shortcuts",
+     "- Scores, For you ranking and checks",
+     "- Agent chat and views",
+     "- Costs and budgets",
+     "- Push notifications and the app badge",
+     "- Accounts and registration",
+     "- API and architecture"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    132,
+    108,
+    119
+   ],
+   [
+    "replace",
+    132,
+    133,
+    119,
+    120,
+    [
+     "All commands, the workspace layout and how to contribute: CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    135,
+    120,
+    122
+   ],
+   [
+    "replace",
+    135,
+    138,
+    122,
+    123,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    140,
+    123,
+    125
+   ],
+   [
+    "replace",
+    140,
+    141,
+    125,
+    126,
+    [
+     "Please report security problems privately, not in an issue: see SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    143,
+    126,
+    128
+   ],
+   [
+    "delete",
+    143,
+    144,
+    128,
+    128
+   ],
+   [
+    "equal",
+    144,
+    145,
+    128,
+    129
+   ],
+   [
+    "delete",
+    145,
+    150,
+    129,
+    129
+   ],
+   [
+    "equal",
+    150,
+    152,
+    129,
+    131
+   ],
+   [
+    "replace",
+    152,
+    153,
+    131,
+    132,
+    [
+     "Made by Stefan Imhoff. Built on Pi Durable, and inspired by disler/pi-durable-news-agent, which ranks stories as Hype, Facts and Signal."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "68c8a7907ee0+2": {
+  "fn": "MIANHANZALA/UniversalMail",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    5,
+    [
+     "**UniversalMail** is a blazing-fast, 100% local, zero-cloud desktop email & unified calendar client built in **Native Rust + Tauri v2 + Svelte 5**. "
+    ]
+   ],
+   [
+    "equal",
+    7,
+    9,
+    5,
+    7
+   ],
+   [
+    "replace",
+    9,
+    14,
+    7,
+    12,
+    [
+     "Release v3.1.0",
+     "Native Rust",
+     "RAM Footprint",
+     "Zero Cloud",
+     "Open Source"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    12,
+    13
+   ],
+   [
+    "replace",
+    15,
+    20,
+    13,
+    14,
+    [
+     "**Download Windows x64 Portable (.zip)** · **5-Minute Setup Guide** · **Changelog**"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    24,
+    14,
+    18
+   ],
+   [
+    "replace",
+    24,
+    27,
+    18,
+    20,
+    [
+     "",
+     " UniversalMail v3.1 Unified Inbox"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    29,
+    20,
+    22
+   ],
+   [
+    "delete",
+    29,
+    32,
+    22,
+    22
+   ],
+   [
+    "equal",
+    32,
+    33,
+    22,
+    23
+   ],
+   [
+    "replace",
+    33,
+    34,
+    23,
+    24,
+    [
+     " UniversalMail v3.1 Multi-Provider Onboarding"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    39,
+    24,
+    29
+   ],
+   [
+    "replace",
+    39,
+    51,
+    29,
+    39,
+    [
+     "|Feature|UniversalMail v3.1|Electron / Web Mail Apps|",
+     "|:---|:---|:---|",
+     "|**Memory Footprint**|**~33 MB RAM** (Native Rust + WebView2)|450 MB - 1.2 GB RAM|",
+     "|**Search Latency**|**< 1 ms** (Local SQLite FTS5 index)|Network-bound|",
+     "|**Privacy & Telemetry**|**100% Local**, zero cloud relays, zero tracking|Vendor cloud sync & analytics|",
+     "|**Encryption at Rest**|**AES-256-GCM** + Win32 **DPAPI** hardware-bound key|Unencrypted local cache|",
+     "|**Multi-Account Scale**|Built for **10+ accounts** (searchable dropdown switcher)|Tab clutter & slow switching|",
+     "|**Gmail 5-Tab Parity**|Native IMAP `X-GM-RAW` exact category sync|Flat inbox or noisy guesses|",
+     "|**Unified Calendar**|**Full 2-Way** (Google, Outlook Graph, Zoho CalDAV)|Separate app or read-only|",
+     "|**Price**|**Free & Open Source**|$15 - $30 / month|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    63,
+    39,
+    51
+   ],
+   [
+    "delete",
+    63,
+    65,
+    51,
+    51
+   ],
+   [
+    "equal",
+    65,
+    81,
+    51,
+    67
+   ],
+   [
+    "delete",
+    81,
+    83,
+    67,
+    67
+   ],
+   [
+    "equal",
+    83,
+    86,
+    67,
+    70
+   ],
+   [
+    "replace",
+    86,
+    87,
+    70,
+    71,
+    [
+     "1. Open **Release v3.1.0**."
+    ]
+   ],
+   [
+    "equal",
+    87,
+    91,
+    71,
+    75
+   ],
+   [
+    "replace",
+    91,
+    92,
+    75,
+    76,
+    [
+     "Follow the baby-step walkthrough in **QUICK_START.md**, or run:"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    97,
+    76,
+    81
+   ],
+   [
+    "replace",
+    97,
+    110,
+    81,
+    82,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    82,
+    83
+   ],
+   [
+    "delete",
+    111,
+    113,
+    83,
+    83
+   ],
+   [
+    "equal",
+    113,
+    116,
+    83,
+    86
+   ],
+   [
+    "replace",
+    116,
+    117,
+    86,
+    87,
+    [
+     "- **Creator & Maintainer:** Mian Hanzala"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    120,
+    87,
+    90
+   ],
+   [
+    "replace",
+    120,
+    122,
+    90,
+    91,
+    [
+     "Open-source under the LICENSE in this repository."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }

@@ -38854,5 +38854,2826 @@
    ]
   ],
   "at": "2026-12-21"
+ },
+ "4f974f283f41+2": {
+  "fn": "elvin-li/teslamate-rs",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "TeslaMate-RS"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    1,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    5,
+    [
+     "**Ultra-lean single-binary Rust drop-in replacement for TeslaMate** — eliminates the Elixir BEAM VM, Phoenix LiveView, and external Grafana container (**`4.1 MB` idle RAM**, **`~7.8–10 MB` binary**) while staying **100% bidirectionally compatible** with the official PostgreSQL schema (`public.schema_migrations`) and encrypted `private.tokens` (`AES.GCM.V1`)."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    5,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "**English** | 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    7,
+    8
+   ],
+   [
+    "replace",
+    10,
+    11,
+    8,
+    9,
+    [
+     "Why TeslaMate-RS · Performance · Screenshots · Features · 30s Migration · Install · API & Env · FAQ · Architecture"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    9,
+    10
+   ],
+   [
+    "replace",
+    12,
+    18,
+    10,
+    16,
+    [
+     "CI",
+     "Release Containers & HA Add-on",
+     "Release",
+     "Stars",
+     "License: AGPL-3.0-or-later",
+     "Rust Edition 2024"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    16,
+    17
+   ],
+   [
+    "replace",
+    19,
+    20,
+    17,
+    18,
+    [
+     "Add Home Assistant Add-on Repository"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    18,
+    19
+   ],
+   [
+    "replace",
+    21,
+    31,
+    19,
+    20,
+    [
+     " TeslaMate-RS Overview Dashboard"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    39,
+    20,
+    28
+   ],
+   [
+    "delete",
+    39,
+    41,
+    28,
+    28
+   ],
+   [
+    "equal",
+    41,
+    45,
+    28,
+    32
+   ],
+   [
+    "replace",
+    45,
+    55,
+    32,
+    42,
+    [
+     "|Dimension|Official TeslaMate (Elixir + Grafana)|TeslaMate-RS (`v0.9.0`)|",
+     "|---|---|---|",
+     "|**Runtime & Binary**|Elixir BEAM VM + Phoenix + external Grafana container|**`~7.8 MB`** macOS / **`~8.4–10.0 MiB`** static Linux binary (`rustls`, zero OpenSSL, 2-worker Tokio w/ `512 KiB` stack)|",
+     "|**Frontend Stack & Size**|Phoenix LiveView + standalone Grafana (`~300 MB+`)|Compile-time Brotli-11 embedded **Preact 10 + Bulma 1.0 (PurgeCSS) + ECharts 6 + Leaflet 1.9** SPA (**`420.2 KB`**, `430,313 bytes`, strict lazy ECharts)|",
+     "|**Memory Footprint**|`~550–650 MB` RSS across containers|**`4.1 MB`** idle / **`11.0 MB`** under heavy 1y dashboard load (`vmmap` measured)|",
+     "|**Idle DB Connections**|Persistent BEAM/Grafana connection pools|**Scale-to-zero** PG pool (`min_connections = 0`, `idle_timeout = 60s` → **`0`** active connections while sleeping)|",
+     "|**Disk Write IOPS**|Per-frame `positions` inserts|`PositionBatcher` **`UNNEST` micro-batches** (15 frames / 5s / state change / `SIGTERM` → **`85%+` fewer write txns**)|",
+     "|**1-Year Analytics Speed**|Grafana panel-by-panel SQL (`12,358 ms` on 1y Drive Details)|Built-in `BEGIN TRANSACTION READ ONLY` + `ETag`/gzip engine (`124 ms` 1y `Drive Details`, `135 ms` `Drive Stats`, `136 ms` `Projected Range`, **`1.1 ms`** cached)|",
+     "|**PostgreSQL & Schema**|PG 15–17 (`public.schema_migrations` + `AES.GCM.V1`)|**PG 15–19** (`109` Ecto migrations directly, zero `_sqlx_migrations`, `3` small additive `tm_*` tables only; zero re-login)|",
+     "|**UI, Themes & Tariffs**|English-only Grafana UI, flat geofence pricing|**English / 简体中文**, **6 Light + Dark themes**, **3 density modes** (`Compact` / `Comfortable` / `Large Text`), **TOU tariffs**, **live MQTT/HA status**, **GPX/CSV export**, **toggleable Feature Modules** (24h Timeline, Journeys, Year in Review, PNG Share Cards, Re-park Collapsing, Read-Only MCP, Pure-Rust Web Push, Multi-Device Tokens)|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    58,
+    42,
+    45
+   ],
+   [
+    "replace",
+    58,
+    61,
+    45,
+    48,
+    [
+     "|**`~100×`** Faster 1-Year Analytics|**`~130×+`** Lower Idle RAM|**`85%+`** Fewer Disk Writes|**`0`** Idle DB Connections|",
+     "|:---:|:---:|:---:|:---:|",
+     "|**`124 ms`** cold (`1.1 ms` cached) vs. `12,358 ms` (`4.4M+` pts)|**`4.1 MB`** idle · **`11.0 MB`** heavy 1y load vs. `~550–650 MB` BEAM + Grafana|`PositionBatcher` **`UNNEST`** micro-batches (15 frames / 5s / state change / `SIGTERM`)|`min_connections = 0`, `idle_timeout = 60s` + **`0 B`** SRTM heap (`8B` disk seeks)|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    66,
+    48,
+    53
+   ],
+   [
+    "replace",
+    66,
+    76,
+    53,
+    54,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    85,
+    54,
+    63
+   ],
+   [
+    "delete",
+    85,
+    87,
+    63,
+    63
+   ],
+   [
+    "equal",
+    87,
+    91,
+    63,
+    67
+   ],
+   [
+    "replace",
+    91,
+    123,
+    67,
+    69,
+    [
+     " Brushed Titanium (Graphite) · Dark ",
+     " Brushed Titanium Dark Overview"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    124,
+    69,
+    70
+   ],
+   [
+    "replace",
+    124,
+    146,
+    70,
+    72,
+    [
+     " Sea Salt Mist (Ocean) · Dark ",
+     " Sea Salt Mist Dark Overview"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    147,
+    72,
+    73
+   ],
+   [
+    "replace",
+    147,
+    148,
+    73,
+    96,
+    [
+     " Matcha Mint (Forest) · Dark ",
+     " Matcha Mint Dark Overview",
+     "",
+     " Peach Macaron (Sunset) · Light ",
+     " Peach Macaron Light Overview",
+     "",
+     " Macaron Lavender (Lavender) · Light ",
+     " Macaron Lavender Light Overview",
+     "",
+     " Tire Pressure Analytics (25th Dashboard) ",
+     " Tire Pressure Dashboard",
+     "",
+     " Battery Health &amp; Capacity Degradation ",
+     " Battery Health Dashboard",
+     "",
+     " Database Information (Table Sizes, Counts &amp; Indexes) ",
+     " Database Information Dashboard",
+     "",
+     " 6 Theme Swatches &amp; 3 Layout Density Modes ",
+     " Theme Palette and Density Settings",
+     "",
+     " Mobile Cockpit (390×844) ",
+     " Mobile Overview 390x844"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    156,
+    96,
+    104
+   ],
+   [
+    "replace",
+    156,
+    158,
+    104,
+    105,
+    [
+     " All 25 Built-In Official Dashboards + Monthly Report (Click to expand) "
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    105,
+    106
+   ],
+   [
+    "replace",
+    159,
+    188,
+    106,
+    133,
+    [
+     "|Group|Dashboards (`dashboards_builtin/`)|UID|",
+     "|---|---|---|",
+     "|**Cockpit & Reports**|Monthly Report (built-in), Home (`internal/home.json`)|`monthly-report`, `be2m9kga7b8qoc`|",
+     "|**Live & Driving**|Overview (`overview.json`)|`kOuP_Fggz`|",
+     "||Drives (`drives.json`)|`Y8upc6ZRk`|",
+     "||Drive Stats (`drive-stats.json`)|`_7WkNSyWk`|",
+     "||Trip (`trip.json`, with `⚡` charging stops)|`FkUpJpQZk`|",
+     "||Timeline (`timeline.json`)|`SUBgwtigz`|",
+     "||States (`states.json`)|`xo4BNRkZz`|",
+     "||Drive Details (`internal/drive-details.json`)|`zm7wN6Zgz`|",
+     "|**Charging & Battery**|Battery Health (`battery-health.json`)|`jchmRiqUfXgTM`|",
+     "||Charge Level (`charge-level.json`)|`WopVO_mgz`|",
+     "||Charges (`charges.json`)|`TSmNYvRRk`|",
+     "||Charging Stats (`charging-stats.json`)|`-pkIkhmRz`|",
+     "||Vampire Drain (`vampire-drain.json`)|`zhHx2Fggk`|",
+     "||Projected Range (`projected-range.json`)|`riqUfXgRz`|",
+     "||Charge Details (`internal/charge-details.json`)|`BHhxFeZRz`|",
+     "|**Efficiency & Places**|Efficiency (`efficiency.json`)|`fu4SiQgWz`|",
+     "||Temperatures (`temperatures.json`)|`teslamate-temperatures`|",
+     "||Tire Pressure (`tire-pressure.json`)|`teslamate-tire-pressure`|",
+     "||Locations (`locations.json`)|`ZzhF-aRWz`|",
+     "||Visited (`visited.json`)|`RG_DxSmgk`|",
+     "|**Fleet & System**|Mileage (`mileage.json`)|`NjtMTFggz`|",
+     "||Statistics (`statistics.json`)|`1EZnXszMk`|",
+     "||Updates (`updates.json`)|`IiC07mgWz`|",
+     "||Drives - Dutch tax (`reports/dutch-tax.json`)|`lBIoQIggk`|",
+     "||Database Information (`database-info.json`)|`jchmDbInfo`|"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    212,
+    133,
+    157
+   ],
+   [
+    "delete",
+    212,
+    214,
+    157,
+    157
+   ],
+   [
+    "equal",
+    214,
+    219,
+    157,
+    162
+   ],
+   [
+    "replace",
+    219,
+    220,
+    162,
+    163,
+    [
+     "2. **Start `teslamate-rs`** using your existing `DATABASE_*` credentials and exact `ENCRYPTION_KEY` (e.g., via deploy/docker-compose.external-db.yml, the Home Assistant Add-on in `external` mode, or native binary)."
+    ]
+   ],
+   [
+    "equal",
+    220,
+    222,
+    163,
+    165
+   ],
+   [
+    "delete",
+    222,
+    224,
+    165,
+    165
+   ],
+   [
+    "equal",
+    224,
+    234,
+    165,
+    175
+   ],
+   [
+    "replace",
+    234,
+    244,
+    175,
+    176,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    247,
+    176,
+    179
+   ],
+   [
+    "replace",
+    247,
+    248,
+    179,
+    180,
+    [
+     "> Launching a fresh VM on Hetzner, DigitalOcean, Vultr, Lightsail, or Oracle Cloud? See the **Cloud & VPS Deployment Guide** and zero-touch deploy/cloud-init.yaml."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    252,
+    180,
+    184
+   ],
+   [
+    "replace",
+    252,
+    254,
+    184,
+    186,
+    [
+     " - **`database_mode: embedded`** *(default)*: Runs an isolated ultra-lean PostgreSQL 17 daemon (`shared_buffers=32MB`, `max_connections=20`, `jit=off`) inside `/data/pgdata` (included in HA backups) and auto-generates `/data/.encryption_key` and `/data/.pg_pass` if left blank.",
+     " - **`database_mode: external`**: Skips starting embedded PostgreSQL (**0 MB** extra DB RAM) and connects directly to `core-postgres`, a NAS, or your existing TeslaMate PostgreSQL 15–19 server using your original `ENCRYPTION_KEY`."
+    ]
+   ],
+   [
+    "equal",
+    254,
+    255,
+    186,
+    187
+   ],
+   [
+    "replace",
+    255,
+    256,
+    187,
+    188,
+    [
+     "See teslamate-rs/DOCS.md for every add-on option."
+    ]
+   ],
+   [
+    "equal",
+    256,
+    266,
+    188,
+    198
+   ],
+   [
+    "replace",
+    266,
+    268,
+    198,
+    200,
+    [
+     "- Default docker-compose.yml deploys tuned `postgres:17-alpine` (`mem_limit: 192m`, `shared_buffers=32MB`, `jit=off`) + `ghcr.io/elvin-li/teslamate-rs:latest` (`mem_limit: 64m`, `read_only: true`, `./backups`, `./import`, and `./srtm` mounted with built-in `/health/ready` check).",
+     "- Composable cloud overlays under `deploy/`: Caddy auto-HTTPS (`Caddyfile.example`), Cloudflare Tunnel, Cloudflare Quick Tunnel, and Watchtower app auto-update (set `HTTP_BIND_ADDR=127.0.0.1` in `.env`; note `cloudflare/cloudflared` images require `amd64`/`arm64`)."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    274,
+    200,
+    206
+   ],
+   [
+    "replace",
+    274,
+    275,
+    206,
+    207,
+    [
+     "Install or upgrade the verified native binary on **Linux (`amd64` / `arm64` / `armv7`)** or **macOS (`arm64` Apple Silicon / `amd64` Intel)** (SHA-256 checked against GitHub Releases; standalone `.exe` for Windows is also attached on Releases):"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    283,
+    207,
+    215
+   ],
+   [
+    "replace",
+    283,
+    289,
+    215,
+    221,
+    [
+     "|Distribution Channel|Target / Arch|Format|Notes|",
+     "|---|---|---|---|",
+     "|**GHCR Docker Package**|`linux/amd64`, `linux/arm64`, `linux/arm/v7`|Multi-arch OCI container|Works on Linux, macOS (Docker Desktop / OrbStack), Windows WSL2; `cloudflare/cloudflared` overlay requires `amd64`/`arm64`; HA Add-on (`amd64`, `aarch64`)|",
+     "|**Linux Native (static musl)**|`linux-amd64`, `linux-arm64`, `linux-armv7`|Standalone binary + `.sha256`|Zero libc dependency (VPS, NAS, Raspberry Pi 2/3/4/5/Zero 2 W; `armv7` added in `v0.8.1+`)|",
+     "|**macOS Native**|`darwin-arm64`, `darwin-amd64`|Standalone binary + `.sha256`|Apple Silicon & Intel (`v0.8.1+`; clear quarantine via `xattr -d com.apple.quarantine teslamate-rs-*` if browser-downloaded)|",
+     "|**Windows Native**|`windows-amd64.exe`|Standalone `.exe` + `.sha256`|64-bit Windows (`v0.8.1+`; connect to native PostgreSQL 15–19 or Docker)|"
+    ]
+   ],
+   [
+    "equal",
+    289,
+    295,
+    221,
+    227
+   ],
+   [
+    "replace",
+    295,
+    303,
+    227,
+    228,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    303,
+    304,
+    228,
+    229
+   ],
+   [
+    "replace",
+    304,
+    305,
+    229,
+    230,
+    [
+     "Standalone config and SQL templates: deploy/postgres-lowmem.conf, deploy/init-teslamate-db.sql, and .env.example."
+    ]
+   ],
+   [
+    "equal",
+    305,
+    323,
+    230,
+    248
+   ],
+   [
+    "replace",
+    323,
+    331,
+    248,
+    256,
+    [
+     "|Script|Purpose|",
+     "|---|---|",
+     "|`scripts/install.sh`|One-line Docker & Cloud VPS installer (`--dir`, `--install-docker`, `--domain`, `--email`, `--cf-token`, `--quick-tunnel`, `--with-watchtower`, `--upgrade`, `--external-db`, `--db-host`, `--with-mqtt`, `--with-auth`, `--auth-user`, `--auth-password`, `--no-auth`, `--no-start`, `--status`, `--logs`, `--uninstall`)|",
+     "|`scripts/install-binary.sh`|Downloads verified prebuilt binary for **Linux & macOS** (`amd64`/`arm64`/`armv7`) + optional `systemd` setup & restart|",
+     "|`scripts/setup-postgres.sh`|Installs PostgreSQL 15–19 + `contrib`, tunes low-RAM hosts (`--no-tune` for shared DBs), creates DB & `.env`, `--revoke-superuser`|",
+     "|`scripts/backup.sh`|Portable hot-backup (`pg_dump` + `gzip -t` verify + `--keep` retention pruning for Docker or native PG)|",
+     "|`scripts/doctor.sh`|Read-only diagnostic checker (`.env`, `/health/ready`, `/api/bootstrap`, MQTT, PG extensions & migrations, `pg_dump` version, writable dirs)|",
+     "|`scripts/sync_upstream_check.sh`|Compares migrations, thresholds, and dashboards against upstream teslamate-org/teslamate|"
+    ]
+   ],
+   [
+    "equal",
+    331,
+    340,
+    256,
+    265
+   ],
+   [
+    "replace",
+    340,
+    343,
+    265,
+    266,
+    [
+     "Service templates are included in deploy/com.teslamate.rs.plist (macOS) and deploy/teslamate-rs.service (Linux `systemd` with `MemoryMax=64M`)."
+    ]
+   ],
+   [
+    "equal",
+    343,
+    346,
+    266,
+    269
+   ],
+   [
+    "replace",
+    346,
+    356,
+    269,
+    277,
+    [
+     "|Method & Path|Purpose|",
+     "|---|---|",
+     "|`GET /health` · `GET /health/ready`|Liveness and DB-checked readiness probes (always exempt from Basic Auth)|",
+     "|`GET /api/bootstrap` · `GET /ws/live`|Initial UI state (`settings`, `cars`, `geofences`, `mqtt_status`, accounts) + live WebSocket stream|",
+     "|`GET /api/grafana/dashboards` (`/{uid}`)|Dashboard catalog & definitions with monotonic `ETag` / `304 Not Modified` caching|",
+     "|`GET/PUT /api/geofences/{id}/tariffs`|Manage Time-of-Use tariff windows and recalculate historical geofence charge costs|",
+     "|`GET /api/drives/{id}/gpx`|Export single drive as WGS-84 GPX 1.1 (`<ele>`, UTC `<time>`, `<tm:speed_kmh>`/`<tm:power_kw>`/`<tm:soc>`)|",
+     "|`GET /api/drives/export.csv` · `/api/charges/export.csv`|Export filtered drives or charges as UTF-8 BOM RFC-4180 CSV|"
+    ]
+   ],
+   [
+    "equal",
+    356,
+    359,
+    277,
+    280
+   ],
+   [
+    "replace",
+    359,
+    360,
+    280,
+    281,
+    [
+     "All environment variables are parsed by `crates/tm-bin/src/config.rs` and preserve official TeslaMate naming:"
+    ]
+   ],
+   [
+    "equal",
+    360,
+    361,
+    281,
+    282
+   ],
+   [
+    "replace",
+    361,
+    402,
+    282,
+    321,
+    [
+     "|Category|Variable|Default|Description|",
+     "|---|---|---|---|",
+     "|**Database**|`DATABASE_URL`|*unset*|Full Postgres URL (overrides `DATABASE_USER`/`PASS`/`HOST`/`PORT`/`NAME`)|",
+     "||`DATABASE_USER`|`postgres`|PostgreSQL role name|",
+     "||`DATABASE_PASS`|`postgres`|PostgreSQL password|",
+     "||`DATABASE_HOST`|`localhost`|PostgreSQL host|",
+     "||`DATABASE_PORT`|`5432`|PostgreSQL port|",
+     "||`DATABASE_NAME`|`teslamate`|PostgreSQL database name|",
+     "||`DATABASE_SOCKET_DIR`|*unset*|Unix domain socket directory (optional)|",
+     "||`DATABASE_POOL_SIZE`|`3`|Max pool connections (idle pool still scales down to `0`)|",
+     "||`DATABASE_TIMEOUT`|`60000`|Query timeout in milliseconds|",
+     "||`DATABASE_SSL`|`false`|TLS mode (`false`, `noverify`, or `true` requiring `DATABASE_SSL_CA_CERT_FILE`)|",
+     "||`DATABASE_SSL_CA_CERT_FILE`|*unset*|Custom CA certificate path (required when `DATABASE_SSL=true`)|",
+     "|**Crypto & HTTP**|`ENCRYPTION_KEY`|*unset*|Key for `AES.GCM.V1` tokens & encrypted cloud backups (must match official DB when migrating)|",
+     "||`PORT`|`4000`|HTTP/WebSocket listening port|",
+     "||`HTTP_BINDING_ADDRESS`|`0.0.0.0`|HTTP server bind address|",
+     "||`AUTH_USERNAME`|`admin`|HTTP Basic Auth username (active when `AUTH_PASSWORD` is non-empty)|",
+     "||`AUTH_PASSWORD`|*unset*|Optional HTTP Basic Auth password (`/health` and `/health/ready` stay exempt)|",
+     "||`TZ`|`UTC`|Runtime timezone (e.g. `UTC`, `America/New_York`, `Europe/Berlin`, `Asia/Shanghai`)|",
+     "|**Telemetry & Data**|`IMPORT_DIR`|*unset*|TeslaFi / CSV import directory|",
+     "||`SRTM_CACHE_DIR`|*unset*|Local `.hgt` elevation cache directory|",
+     "||`DEFAULT_GEOFENCE`|*unset*|Fallback location label outside geofences|",
+     "||`DISABLE_TERRAIN`|`false`|Disable SRTM terrain elevation lookups|",
+     "||`DISABLE_TESLA_API`|`false`|Read-only UI/analytics mode (disables Tesla API polling/streaming)|",
+     "||`TESLA_WSS_USE_VIN`|`false`|Force VIN in Tesla Streaming WebSocket handshake|",
+     "||`GRAFANA_DASHBOARDS_DIR`|*unset*|External directory for extra/override Grafana JSON dashboards|",
+     "|**MQTT & HA**|`DISABLE_MQTT`|`false`|Disable MQTT publisher & command subscriber|",
+     "||`MQTT_HOST`|`localhost`|MQTT broker hostname|",
+     "||`MQTT_PORT`|`1883`|MQTT broker port|",
+     "||`MQTT_USERNAME` / `MQTT_PASSWORD`|*unset*|MQTT broker credentials|",
+     "||`MQTT_NAMESPACE`|*unset*|Optional MQTT topic prefix|",
+     "||`MQTT_TLS`|`false`|Enable TLS for MQTT (`rustls`)|",
+     "||`MQTT_TLS_ACCEPT_INVALID_CERTS`|`false`|Allow self-signed certificates on MQTT TLS|",
+     "||`MQTT_HOME_ASSISTANT_DISCOVERY`|`false`|Publish Home Assistant MQTT Discovery entities|",
+     "||`MQTT_HOME_ASSISTANT_DISCOVERY_PREFIX`|`homeassistant`|HA Discovery topic prefix|",
+     "|**Backups**|`BACKUP_DIR`|*unset*|Directory for local `.sql.gz` backups & cloud sync staging|",
+     "||`BACKUP_SCHEDULE_HOURS`|`0`|Automatic local backup interval in hours (`0` disables auto-schedule)|",
+     "||`BACKUP_RETENTION_COUNT`|`14`|Maximum local backup snapshots to keep (`0` keeps all)|",
+     "||`PG_DUMP_BIN`|*unset*|Custom path to `pg_dump` executable|"
+    ]
+   ],
+   [
+    "equal",
+    402,
+    406,
+    321,
+    325
+   ],
+   [
+    "replace",
+    406,
+    407,
+    325,
+    326,
+    [
+     " No. `tm-core` enforces strict anti-vampire invariants: during `TryingToSleep`, `Asleep`, and `Offline`, it only polls non-waking vehicle summary metadata, disconnects streaming on sleep/offline, and honors `retry_after` deadlines."
+    ]
+   ],
+   [
+    "equal",
+    407,
+    408,
+    326,
+    327
+   ],
+   [
+    "replace",
+    408,
+    409,
+    327,
+    328,
+    [
+     " Yes. Stop the official container, start TeslaMate-RS against the same database and `ENCRYPTION_KEY`, and verify everything works. If you ever switch back, official TeslaMate reads `public.*` tables untouched (`tm_*` helper tables do not interfere)."
+    ]
+   ],
+   [
+    "equal",
+    409,
+    410,
+    328,
+    329
+   ],
+   [
+    "replace",
+    410,
+    411,
+    329,
+    330,
+    [
+     " Generate your access/refresh token pair locally with an offline open-source tool such as Tesla Auth and paste it into **Settings → Accounts**. Never enter your Tesla credentials on untrusted websites."
+    ]
+   ],
+   [
+    "equal",
+    411,
+    412,
+    330,
+    331
+   ],
+   [
+    "replace",
+    412,
+    413,
+    331,
+    332,
+    [
+     " Yes. Account JWTs are auto-inspected to route between global (`owner-api.teslamotors.com`) and China (`owner-api.vn.cloud.tesla.cn`) endpoints automatically, and multiple accounts can run concurrently."
+    ]
+   ],
+   [
+    "equal",
+    413,
+    414,
+    332,
+    333
+   ],
+   [
+    "replace",
+    414,
+    415,
+    333,
+    334,
+    [
+     " No. Built-in Leaflet 1.9 maps work out of the box with standard `WGS-84` OpenStreetMap tiles, with an optional `GCJ-02` coordinate toggle available in Settings."
+    ]
+   ],
+   [
+    "equal",
+    415,
+    416,
+    334,
+    335
+   ],
+   [
+    "replace",
+    416,
+    417,
+    335,
+    336,
+    [
+     " TeslaMate-RS decodes both `Text` and `Binary` streaming frames and falls back to local SRTM `.hgt` tiles (`SRTM_CACHE_DIR=/srtm`). Make sure `./srtm:/srtm` is mounted in Docker Compose (included by default now)."
+    ]
+   ],
+   [
+    "equal",
+    417,
+    418,
+    336,
+    337
+   ],
+   [
+    "replace",
+    418,
+    419,
+    337,
+    338,
+    [
+     " If you do not run an MQTT broker, set `DISABLE_MQTT=true` in `.env` and restart (enabled automatically by `install.sh` unless `--with-mqtt` is passed)."
+    ]
+   ],
+   [
+    "equal",
+    419,
+    420,
+    338,
+    339
+   ],
+   [
+    "replace",
+    420,
+    421,
+    339,
+    340,
+    [
+     " Yes — pass `--no-tune` to `setup-postgres.sh` on shared DB hosts, and run `./scripts/setup-postgres.sh --revoke-superuser` after first boot (`109` migrations). Note: if Docker (`pg_dump` v17) connects to external PG 18/19, run `pg_dump` on the DB host or use a native binary with `PG_DUMP_BIN`."
+    ]
+   ],
+   [
+    "equal",
+    421,
+    422,
+    340,
+    341
+   ],
+   [
+    "replace",
+    422,
+    425,
+    341,
+    342,
+    [
+     "> Read the **Full FAQ, Reverse Proxy (Nginx/Caddy/Traefik), Backup/Restore & Troubleshooting Guide** (简体中文)."
+    ]
+   ],
+   [
+    "equal",
+    425,
+    434,
+    342,
+    351
+   ],
+   [
+    "replace",
+    434,
+    466,
+    351,
+    352,
+    [
+     "…（32 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    466,
+    474,
+    352,
+    360
+   ],
+   [
+    "replace",
+    474,
+    485,
+    360,
+    361,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    485,
+    487,
+    361,
+    363
+   ],
+   [
+    "replace",
+    487,
+    492,
+    363,
+    368,
+    [
+     "|Deployment Topology|PostgreSQL Version|Best For|Key Advantage|Setup / Backup Command|",
+     "|---|---|---|---|---|",
+     "|**All-in-One (Docker / HA Add-on)**|Bundled PG 17|Raspberry Pi, Home Assistant, quick VPS deploy|Zero manual DB setup; isolated `/data/pgdata` or volume|`install.sh` or HA Add-on `embedded`|",
+     "|**Standalone Host PG 18 / 19**|Host PG 18 or 19|Enthusiasts wanting max I/O speed & minimal overhead|No Docker FS overlay, Unix socket support, native `pg_dump 19`|`setup-postgres.sh --pg-version 19` + `install-binary.sh`|",
+     "|**Shared Multi-App PG 19**|Shared Host PG 19|Home servers already running Immich, Nextcloud, etc.|One DB engine shares OS page cache & saves container RAM|`setup-postgres.sh --skip-install --no-tune` + `--revoke-superuser`|"
+    ]
+   ],
+   [
+    "equal",
+    492,
+    495,
+    368,
+    371
+   ],
+   [
+    "replace",
+    495,
+    502,
+    371,
+    378,
+    [
+     "|Crate|Responsibility|Key Modules|",
+     "|---|---|---|",
+     "|`crates/tm-db`|Official Ecto migration runner (`109` `.sql` files in `migrations_ecto/`), `min_connections=0` pool, `UNNEST` batcher, `close_drive`, Grafana SQL engine, TOU tariffs & columnar analytics|`migrate.rs`, `pool.rs`, `batcher.rs`, `grafana_engine.rs`, `tariffs.rs`, `maintenance.rs`|",
+     "|`crates/tm-crypto-api`|`Cloak.Ciphers.AES.GCM` (`AES.GCM.V1`) encryption/decryption, multi-account OAuth token refresh, Tesla Owner API & Streaming WS (Text + Binary JSON)|`vault.rs`, `oauth.rs`, `owner_api.rs`, `streaming.rs`|",
+     "|`crates/tm-core`|Pure-function anti-wakeup vehicle state machine, unit conversions, live telemetry summary derivation|`machine.rs`, `summary.rs`, `units.rs`, `types.rs`|",
+     "|`crates/tm-io`|`rumqttc` MQTT publisher with `FxHashMap` dirty checking + live `MqttStatus`, HA Discovery, zero-heap 8-byte SRTM elevation reader, OSM geocoder, geofence matcher, CSV importer|`mqtt.rs`, `home_assistant.rs`, `srtm.rs`, `geocoder.rs`, `geofence.rs`, `importer.rs`|",
+     "|`crates/tm-bin`|Bounded 2-worker Tokio entrypoint, Axum REST/WS/GPX/CSV server, Basic Auth, compile-time Brotli-11 asset server, local `pg_dump` & FastCDC incremental cloud backup|`main.rs`, `web.rs`, `assets.rs`, `grafana_store.rs`, `backup.rs`, `cloud_backup.rs`, `config.rs`|"
+    ]
+   ],
+   [
+    "equal",
+    502,
+    504,
+    378,
+    380
+   ],
+   [
+    "replace",
+    504,
+    507,
+    380,
+    381,
+    [
+     "Baseline upstream commit metadata is tracked in UPSTREAM_COMMIT (`v4.5.0`, plus upstream PR fixes through `#6092` / `#5867` / `#5637`). Use `./scripts/sync_upstream_check.sh` and UPSTREAM_UPGRADE_GUIDE.md to diff upstream migrations, vehicle thresholds, MQTT topics, and dashboard SQL."
+    ]
+   ],
+   [
+    "equal",
+    507,
+    514,
+    381,
+    388
+   ],
+   [
+    "replace",
+    514,
+    518,
+    388,
+    390,
+    [
+     "- Consult the Full FAQ & Troubleshooting Guide for reverse proxy templates, manual `.sql.gz` restore commands, and common error fixes.",
+     "- Opening an issue on GitHub Issues? Include `doctor.sh` output and container logs, and **never** attach `.env`, `ENCRYPTION_KEY`, or Tesla OAuth tokens."
+    ]
+   ],
+   [
+    "equal",
+    518,
+    520,
+    390,
+    392
+   ],
+   [
+    "replace",
+    520,
+    522,
+    392,
+    393,
+    [
+     "Licensed under **AGPL-3.0-or-later** (LICENSE), aligned with upstream teslamate-org/teslamate."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "7b40f35fdfc6+2": {
+  "fn": "purshottamrakesh/Class-Snap",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    21,
+    4,
+    19,
+    [
+     " <a href=\"https://github.com/purshottamrakesh/Class-Snap/releases/latest\">",
+     " Download Android APK and iOS IPA",
+     " </a>",
+     " <a href=\"https://github.com/purshottamrakesh/Class-Snap/releases\">",
+     " Total GitHub Release Downloads",
+     " </a>",
+     " <a href=\"#download--install-android-apk--ios-iphone\">",
+     " Android, iPhone iOS, and Web",
+     " </a>",
+     " <a href=\"#architecture-0-backend-local-first\">",
+     " SQLite and FTS5",
+     " </a>",
+     " <a href=\"#security--privacy-guarantees\">",
+     " Local RAG and BYOK",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    19,
+    20
+   ],
+   [
+    "replace",
+    22,
+    25,
+    20,
+    21,
+    [
+     "> **Quick Links:** **Download Latest APK / IPA** · **Android Install** · **iPhone / iOS Setup** · **Run Web View**"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    29,
+    21,
+    25
+   ],
+   [
+    "replace",
+    29,
+    32,
+    25,
+    28,
+    [
+     "|Deep Midnight Bento (Desktop & Tablet)|Daylight Light Mode|",
+     "|:---:|:---:|",
+     "|Class Snap Dark Dashboard|Class Snap Light Dashboard|"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    34,
+    28,
+    30
+   ],
+   [
+    "replace",
+    34,
+    39,
+    30,
+    33,
+    [
+     "|Ask Notes (Grounded Citations + No-Answer Gate)|Notes-to-PDF, Hardened `.zip` Vault & App Updates|",
+     "|:---:|:---:|",
+     "|Class Snap Notes Assistant|Class Snap Portability & Backup|"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    43,
+    33,
+    37
+   ],
+   [
+    "replace",
+    43,
+    44,
+    37,
+    38,
+    [
+     "1. Open **GitHub Releases (Latest)**."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    49,
+    38,
+    43
+   ],
+   [
+    "replace",
+    49,
+    50,
+    43,
+    44,
+    [
+     "1. Open **GitHub Releases (Latest)** and download `Class-Snap-v1.3.0-iOS-unsigned.ipa` to sideload via **AltStore**, **SideStore**, or **Sideloadly**, OR build directly from source on macOS (`ios/` configured for iOS 15.0+ Swift Package Manager):"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    60,
+    44,
+    54
+   ],
+   [
+    "delete",
+    60,
+    62,
+    54,
+    54
+   ],
+   [
+    "equal",
+    62,
+    65,
+    54,
+    57
+   ],
+   [
+    "replace",
+    65,
+    68,
+    57,
+    60,
+    [
+     " - Starts completely empty (no fake dummy subjects or sample slides on Android, iOS, or Web).",
+     " - Organize lectures into color-coded Bento subject folders with live mastery rings, optional **Exam Date Countdowns** (`Today`, `Tomorrow`, `Exam in Xd`), an offline **Daily Study Streak** counter (`StudyStreakService`), and responsive Desktop Navigation Rail (`>= 780px`) or Mobile Frosted Glass Dock (`< 780px`) with a calm **Backup · Timetable · Vault & Support** action strip (`VaultSupportSheet`).",
+     " - Built-in **Permissions Setup (`PermissionsSheet`)** requests Camera, Voice Microphone, Local Storage/Photos, and Class Notifications cleanly on startup or anytime inside **Vault & Support → Device Permissions**, schedules a one-time 12-hour post-install feedback/star reminder for new users, and offers an in-app **Feedback & Star Repo** sheet (`FeedbackSheet`)."
+    ]
+   ],
+   [
+    "equal",
+    68,
+    69,
+    60,
+    61
+   ],
+   [
+    "replace",
+    69,
+    72,
+    61,
+    64,
+    [
+     " - Opening camera from **Home** lets you choose which available subject folder (or `+ New Subject`) stores each captured photo; opening camera directly inside a **Subject Folder** saves straight into that folder.",
+     " - Immediately after snapping a slide, add an optional **Topic Title**, **Brief Description / Sticky Note**, or run offline **90° Rotate & Crop** (`SlideImageEditorSheet`) before saving; toggle **SINGLE** vs **BURST 3×**, pinch/tap **1×–8×** zoom presets & slider (adapting to each device's `3×–8×` camera hardware limits), flip front/rear cameras, or batch-import multiple gallery/screenshot images at once directly into app-private `app_vault/` storage.",
+     " - Auto-selects the current class folder via the **Weekly Timetable Auto-Matcher** (`TimetableScreen`) and schedules weekly class alerts 5 minutes before each lecture."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    64,
+    65
+   ],
+   [
+    "replace",
+    73,
+    75,
+    65,
+    67,
+    [
+     " - Record up to 5 minutes explaining what the professor emphasized: AAC (`.m4a`) on Android & iOS (speaker-routed playback) and Opus/WAV browser blobs on Chrome Web.",
+     " - Inspect, **Copy**, **Edit**, or immediately **Re-run OCR** on any slide directly inside `SlideViewerScreen`'s collapsible glass **OCR Text** drawer, refine angles/framing offline with **Crop & Rotate**, or export/share any individual slide via **Quick Share** (`PlatformBridge.shareFile`)."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    67,
+    68
+   ],
+   [
+    "replace",
+    76,
+    79,
+    68,
+    71,
+    [
+     " - Drag-and-drop slides into your exam study order inside atomic SQLite transactions, or tap **Select** / long-press slides in List or Grid view to batch-delete multiple slides along with their images and voice memos.",
+     " - Background & on-demand ML Kit text recognition (`OcrQueueService`) indexes slide text into SQLite for instant offline prefix search (`VaultSearchScreen`) — automatically using SQLite FTS5 when present and indexed SQLite `LIKE` fallback on Android OEM builds without FTS5.",
+     " - Practice active-recall flashcards (`Pending`, `Revise Again`, `Mastered`) with an optional high-contrast clarity filter."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    71,
+    72
+   ],
+   [
+    "replace",
+    80,
+    82,
+    72,
+    74,
+    [
+     " - Add private text notes or parse text-searchable lecture PDFs (`PdfParserService`), then ask subject-scoped questions.",
+     " - Retrieves top passages locally with BM25 scoring (`RagEngine`), displays verifiable passage citations, rejects unsupported questions with a deterministic **No-Answer Gate**, and optionally synthesizes answers using your own **BYOK** key (Gemini, Groq, or local Ollama)."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    74,
+    75
+   ],
+   [
+    "replace",
+    83,
+    87,
+    75,
+    77,
+    [
+     " - **1-Tap Notes & Slides-to-PDF (`PdfExportService`):** Export any subject's ordered slide sequence, images, study notes, OCR text, and attached documents into an offline `.pdf` study packet.",
+     " - **Streamed `.zip` Vault Backup & Restore (`ZipBackupService`):** Streams all SQLite tables (including exam dates) and `app_vault/` media directly to disk (up to **750 MB ZIP / 1 GB uncompressed**), 1-tap auto-saves into Android `Downloads/ClassSnap/` via `MediaStore` + Share/Save-to-Drive button + `Last Backup` timestamp, shows a pre-restore preview (`Replace All` vs collision-safe `Merge`), and cleanly refreshes caches & OCR/timetable schedules (Keystore/Keychain secrets strictly excluded)."
+    ]
+   ],
+   [
+    "equal",
+    87,
+    90,
+    77,
+    80
+   ],
+   [
+    "replace",
+    90,
+    91,
+    80,
+    81,
+    [
+     "|Layer|Implementation|Responsibility|"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    81,
+    82
+   ],
+   [
+    "replace",
+    92,
+    102,
+    82,
+    90,
+    [
+     "|**Database & Search**|`sqflite` v3 + auto FTS5/LIKE fallback (`DbHelper`)|App-private `class_snap.db` storing subjects (with `exam_date`), timetable, slides, notes, RAG chunks, and chat history across all Android OEMs & iOS.|",
+     "|**Permissions & Alerts**|`permission_handler` + `flutter_local_notifications`|Guided Camera, Microphone, Local Storage/Photos, and weekly Timetable lecture reminder alerts on Android & iOS.|",
+     "|**Private Media Vault & Native Bridge**|`app_vault/` (`LocalFileService`), `VoiceAudioService` & `PlatformBridge`|Traversal-guarded storage (`subjects/sub_{id}/slides` & `audio`), `MediaStore` `Downloads/ClassSnap/` export, `FileProvider` sharing/APK installer, plus Web `blob:`/`data:` support.|",
+     "|**On-Device OCR, Editor & Search**|`google_mlkit_text_recognition` (`OcrQueueService`) + `SlideImageEditorSheet`|Background & on-demand OCR indexing into SQLite + pure `dart:ui` offline crop & 90° rotation.|",
+     "|**Local RAG Engine**|Pure-Dart BM25 + overlapping chunker (`RagEngine`)|Strictly subject-scoped passage retrieval across notes, PDFs, and slide OCR/notes with deterministic No-Answer Gate.|",
+     "|**Optional BYOK AI**|`flutter_secure_storage` + `ByokAiService`|User-supplied Gemini (`x-goog-api-key` header), Groq, or SSRF-guarded local Ollama inference.|",
+     "|**Portability**|`syncfusion_flutter_pdf` + streamed `archive` (`zip_stream_helper_io`)|Multi-page subject PDF generation (`PdfExportService`) and Zip-Slip/Zip-Bomb-safe streamed `.zip` export, preview & replace/merge restore.|",
+     "|**Release & Resumable Updater**|`AppUpdateService` (`crypto` + HTTP `Range`) + GitHub Actions|Semver checking, `.apk.sha256` integrity verification, resumable partial APK downloads, and native in-place installation.|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    106,
+    90,
+    94
+   ],
+   [
+    "replace",
+    106,
+    107,
+    94,
+    95,
+    [
+     "- **Android & iOS OS Hardening:** AndroidManifest.xml sets `android:allowBackup=\"false\"`, network_security_config.xml blocks cleartext HTTP across public hosts while allowing loopback-only (`localhost`, `127.0.0.1`, `10.0.2.2`) local Ollama, and iOS Info.plist sets `NSAllowsLocalNetworking` + `ITSAppUsesNonExemptEncryption = false`."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    110,
+    95,
+    98
+   ],
+   [
+    "replace",
+    110,
+    113,
+    98,
+    101,
+    [
+     " - Blocks **Zip-Slip** attacks (rejects `..`, `\\`, drive prefixes, absolute paths, NUL/control bytes, and symbolic/hard links).",
+     " - Enforces **Zip-Bomb** ceilings (750 MB input cap, 15,000 max entries, 150 MB per file, 64 MB JSON ceiling, 1 GB running decompressed ceiling verified against actual streamed byte counts).",
+     " - Validates `manifest.json`, `database.json` schemas (`v1–v3`), and foreign-key integrity before showing a pre-restore preview (`Replace All` vs collision-free ID-remapped `Merge`) and executing an atomic SQLite transaction."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    101,
+    102
+   ],
+   [
+    "delete",
+    114,
+    116,
+    102,
+    102
+   ],
+   [
+    "equal",
+    116,
+    147,
+    102,
+    133
+   ],
+   [
+    "replace",
+    147,
+    151,
+    133,
+    135,
+    [
+     "- **Automated GitHub Releases:** .github/workflows/release-apk.yml (mirrored in docs/ci/release-apk.yml) runs `flutter analyze`, `flutter test`, builds `Class-Snap-<tag>.apk` + `Class-Snap-<tag>-iOS-unsigned.ipa` + `.sha256` checksums on tag pushes (`v*`), and publishes them directly to GitHub Releases. Existing user installs will be notified cleanly in-app via `AppUpdateService`.",
+     "- Future release notes can optionally include ` ` to trigger structured upgrade prompts safely without breaking older versions."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    158,
+    135,
+    142
+   ],
+   [
+    "replace",
+    158,
+    201,
+    142,
+    143,
+    [
+     "…（43 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    203,
+    143,
+    145
+   ],
+   [
+    "delete",
+    203,
+    205,
+    145,
+    145
+   ],
+   [
+    "equal",
+    205,
+    206,
+    145,
+    146
+   ],
+   [
+    "replace",
+    206,
+    208,
+    146,
+    147,
+    [
+     "Built for students, by @purshottamrakesh."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "b3ec16a34bfa+2": {
+  "fn": "dagimg-dot/zetta",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "zetta "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    4,
+    [
+     " A database explorer for Postgres and SQLite in one binary under 3 MB. ",
+     "Browse and query in your browser, or run SQL from the shell. "
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    4,
+    5
+   ],
+   [
+    "replace",
+    4,
+    5,
+    5,
+    10,
+    [
+     "Latest release",
+     "GitHub downloads",
+     "Docker pulls",
+     "CI",
+     "MIT license"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    10,
+    11
+   ],
+   [
+    "replace",
+    6,
+    8,
+    11,
+    18,
+    [
+     " Website ·",
+     " Live demo ·",
+     "Features ·",
+     "Install ·",
+     "Usage ·",
+     "Docker ·",
+     "Development"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    18,
+    19
+   ],
+   [
+    "replace",
+    9,
+    16,
+    19,
+    21,
+    [
+     "zetta on Postgres: a filtered table, with the inspector following a foreign key",
+     " Postgres: schemas, views and functions, a filtered and sorted table, and a foreign key followed in the inspector "
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    21,
+    22
+   ],
+   [
+    "replace",
+    17,
+    34,
+    22,
+    24,
+    [
+     "zetta on SQLite: a query with its results and a formatted JSON value",
+     " SQLite: a query in the SQL editor, its results, and a JSON value formatted in the inspector "
+    ]
+   ],
+   [
+    "equal",
+    34,
+    37,
+    24,
+    27
+   ],
+   [
+    "replace",
+    37,
+    38,
+    27,
+    28,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    28,
+    29
+   ],
+   [
+    "replace",
+    39,
+    46,
+    29,
+    36,
+    [
+     "|**Browse**|Every schema, table, view and function. A grid that pages through any table, with filters and sorting from a builder or your own `WHERE` and `ORDER BY`.|",
+     "|**Inspect**|Each row formatted, JSON included, with foreign keys you can follow. Each table's structure, indexes, triggers, DDL and relationships.|",
+     "|**Query**|A SQL editor with highlighting and completion. It runs the statement at the caret, the selection or the whole script, and asks before anything that destroys data.|",
+     "|**Share**|Every view lives in the URL. Copy cells and rows as CSV, TSV, JSON or Markdown, or save them as a file.|",
+     "|**Shell**|`zetta query` prints a table, CSV or JSON, and `zetta tables` lists what is there. Completions for bash, zsh and fish.|",
+     "|**Safe**|Listens on `127.0.0.1` with a fresh token each run, and refuses other hosts and origins. `--read-only` is enforced in the database adapter, not the UI. Passwords never reach a log.|",
+     "|**Small**|One binary with the UI embedded, its own Postgres client with TLS, and SQLite compiled in. No libpq, no OpenSSL.|"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    64,
+    36,
+    54
+   ],
+   [
+    "replace",
+    64,
+    65,
+    54,
+    55,
+    [
+     "**Manual download** from the latest release:"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    66,
+    55,
+    56
+   ],
+   [
+    "replace",
+    66,
+    67,
+    56,
+    57,
+    [
+     "|Platform|Archive|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    57,
+    58
+   ],
+   [
+    "replace",
+    68,
+    73,
+    58,
+    63,
+    [
+     "|macOS, Apple Silicon|`zetta-<version>-macos-aarch64.tar.gz`|",
+     "|Linux, x86_64|`zetta-<version>-linux-x86_64.tar.gz`|",
+     "|Linux, arm64|`zetta-<version>-linux-aarch64.tar.gz`|",
+     "|Windows, x64|`zetta-<version>-windows-x86_64.zip`|",
+     "|Windows, arm64|`zetta-<version>-windows-aarch64.zip`|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    76,
+    63,
+    66
+   ],
+   [
+    "replace",
+    76,
+    77,
+    66,
+    67,
+    [
+     "**Docker:** `docker pull workflowjd/zetta`, then see Docker."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    103,
+    67,
+    93
+   ],
+   [
+    "replace",
+    103,
+    109,
+    93,
+    94,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    109,
+    123,
+    94,
+    108
+   ],
+   [
+    "replace",
+    123,
+    133,
+    108,
+    109,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    151,
+    109,
+    127
+   ],
+   [
+    "replace",
+    151,
+    155,
+    127,
+    128,
+    [
+     " Postgres support "
+    ]
+   ],
+   [
+    "equal",
+    155,
+    163,
+    128,
+    136
+   ],
+   [
+    "delete",
+    163,
+    165,
+    136,
+    136
+   ],
+   [
+    "equal",
+    165,
+    180,
+    136,
+    151
+   ],
+   [
+    "replace",
+    180,
+    182,
+    151,
+    152,
+    [
+     "MIT. The binary also carries SQLite (public domain), solid-js and Ark UI (MIT), and the Lexend and Source Code Pro fonts (SIL Open Font License 1.1)."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "8722a4e28c1e+2": {
+  "fn": "arsamsarabi/homa",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Homa logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Homa "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    11,
+    4,
+    7,
+    [
+     " A self-hostable calendar that puts every calendar you use on one timeline. ",
+     " Two-way sync with CalDAV (iCloud, Fastmail, Nextcloud), Google and Microsoft, ICS subscriptions,",
+     " recurring events, a Jalali second calendar, and English and Farsi with full right-to-left support."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    7,
+    8
+   ],
+   [
+    "replace",
+    12,
+    22,
+    8,
+    16,
+    [
+     " License: PolyForm Noncommercial 1.0.0",
+     " CI status",
+     " Bun",
+     " Hono",
+     " React and Mantine",
+     " Postgres 18",
+     " OpenSSF Scorecard",
+     " Docker Compose"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    16,
+    17
+   ],
+   [
+    "replace",
+    23,
+    34,
+    17,
+    26,
+    [
+     " Features ·",
+     " Quick start ·",
+     " Configuration ·",
+     " Development ·",
+     " Architecture ·",
+     " Docs ·",
+     " Screenshots ·",
+     " Roadmap ·",
+     " License"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    26,
+    27
+   ],
+   [
+    "replace",
+    35,
+    42,
+    27,
+    30,
+    [
+     " <a href=\"docs/media/homa-promo.mp4\">",
+     " A short tour of Homa: the week view, quick add, the Jalali calendar in Farsi, calendars grouped by account, and light and dark themes",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    30,
+    31
+   ],
+   [
+    "replace",
+    43,
+    45,
+    31,
+    32,
+    [
+     " Watch the 33-second tour (MP4) "
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    32,
+    33
+   ],
+   [
+    "replace",
+    46,
+    47,
+    33,
+    34,
+    [
+     " AI-assisted development "
+    ]
+   ],
+   [
+    "equal",
+    47,
+    49,
+    34,
+    36
+   ],
+   [
+    "delete",
+    49,
+    53,
+    36,
+    36
+   ],
+   [
+    "equal",
+    53,
+    58,
+    36,
+    41
+   ],
+   [
+    "replace",
+    58,
+    61,
+    41,
+    42,
+    [
+     "It is early: pre-v1 and built in phases, and the database and API can still change between versions (upgrade steps are listed in the changelog). The plan goes further than a calendar: reminders, tasks, routines, sharing between people on one instance, and finding a date that works for a group. See Roadmap."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    66,
+    42,
+    47
+   ],
+   [
+    "replace",
+    66,
+    84,
+    47,
+    63,
+    [
+     "|Area|What you get|",
+     "|---|---|",
+     "|**Views**|Day, week, month, year and agenda, with drag to create, move and resize events|",
+     "|**Recurrence**|Repeating events with per-occurrence changes, and \"this / this and following / all\" edits|",
+     "|**Time zones**|A home zone for all views, viewing in any other zone, and a time zone per event|",
+     "|**Jalali calendar**|Optional Solar Hijri dates beside the Gregorian ones, with Persian occasions (Nowruz, Sizdah Bedar, Chaharshanbe Suri, Yalda)|",
+     "|**Languages**|English and Farsi, with the whole interface mirrored right to left in Farsi|",
+     "|**Subscriptions**|Read-only ICS feeds by URL, and a catalog of public-holiday feeds to subscribe to in one click|",
+     "|**Two-way sync**|CalDAV (tested with iCloud; Fastmail, Nextcloud and Radicale use the same code), Google Calendar and Microsoft (Outlook.com, Microsoft 365). Local changes go out through an outbox; on a conflict the server's copy wins and you see a notice|",
+     "|**Calendar filter and colors**|Show or hide each calendar in the views, and pick a color per calendar from swatches that stay readable in both themes|",
+     "|**Week start**|Choose the first day of the week, or follow the language (Monday, or Saturday in Farsi)|",
+     "|**Import and export**|Import `.ics` files from Google, Outlook, iCloud and others; export everything you own as one JSON file|",
+     "|**Instance admin**|The first account becomes the admin, protected by a one-time setup code from the server log. The admin sets the instance name, open or closed sign-ups, the default language and the defaults for new accounts|",
+     "|**Self-hosting**|One image in two roles (API and worker) plus Postgres, with Docker Compose. Migrations run on start|",
+     "|**API**|REST API with a generated OpenAPI document at `/api/openapi.json`, and a typed client generated from it|",
+     "|**Themes**|Light and dark, following the system setting or switched by hand|"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    104,
+    63,
+    83
+   ],
+   [
+    "replace",
+    104,
+    107,
+    83,
+    84,
+    [
+     "`HOMA_VERSION` pins the release you run (see Releases); images are signed with cosign. Keep `deploy/docker/.env` with your backups: losing `HOMA_ENCRYPTION_KEY` means adding every connected calendar again. Upgrades, checking the image signature, backups and running behind a reverse proxy are covered in Operations."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    112,
+    84,
+    89
+   ],
+   [
+    "replace",
+    112,
+    118,
+    89,
+    95,
+    [
+     "|Variable|Required|Default|Meaning|",
+     "|---|---|---|---|",
+     "|`BETTER_AUTH_SECRET`|**Yes**||Signs sessions and tokens. At least 32 characters (`openssl rand -base64 32`). Changing it signs everyone out|",
+     "|`DATABASE_URL`|**Yes** (development)|Set by Compose|Postgres connection string|",
+     "|`HOMA_ENCRYPTION_KEY`|Once anyone connects a calendar||Encrypts connected calendars' credentials at rest. 32 bytes, base64 (`openssl rand -base64 32`). With connections saved, the server won't start without it|",
+     "|`HOMA_URL`|Behind a proxy|`http://localhost:3000`|The address people use to reach Homa. Sign-ins from any other origin are refused|"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    95,
+    96
+   ],
+   [
+    "replace",
+    119,
+    122,
+    96,
+    97,
+    [
+     "Every variable, including sync, Google, Microsoft, web push and the Compose-only ones, is in Environment variables."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    125,
+    97,
+    100
+   ],
+   [
+    "replace",
+    125,
+    126,
+    100,
+    101,
+    [
+     "You need Bun 1.4 and Docker. `bun run dev` brings up Postgres, Mailpit, the API, and Vite in one Compose stack."
+    ]
+   ],
+   [
+    "equal",
+    126,
+    137,
+    101,
+    112
+   ],
+   [
+    "replace",
+    137,
+    148,
+    112,
+    123,
+    [
+     "|Command|What it does|",
+     "|---|---|",
+     "|`bun run dev`|Compose: Postgres, Mailpit, API, and Vite|",
+     "|`bun run dev:deps`|Compose: Postgres and Mailpit only|",
+     "|`bun run dev:app`|API and Vite on the host (needs `dev:deps`)|",
+     "|`bun run test`|Unit and integration tests in every package. Set `TEST_DATABASE_URL` to a Postgres server to include the database tests, and `TEST_CALDAV_URL` to a Radicale server for the CalDAV tests|",
+     "|`bun run typecheck`|TypeScript in every package|",
+     "|`bun run lint`|Biome lint and format check (`bun run format` fixes)|",
+     "|`bun run e2e` / `bun run e2e:smoke`|Playwright against `BASE_URL` (default `http://localhost:3000`), with `HOMA_SETUP_CODE` for a new instance|",
+     "|`bun run openapi`|Regenerates `packages/api-client` after an API route or schema change|",
+     "|`cd packages/db && bun run generate <name>`|Generates a migration after a schema change|"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    123,
+    124
+   ],
+   [
+    "replace",
+    149,
+    152,
+    124,
+    125,
+    [
+     "Contributor guidelines are in CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    159,
+    125,
+    132
+   ],
+   [
+    "replace",
+    159,
+    165,
+    132,
+    133,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    169,
+    133,
+    137
+   ],
+   [
+    "replace",
+    169,
+    178,
+    137,
+    146,
+    [
+     "|Package|Role|",
+     "|---|---|",
+     "|`apps/web`|The web app: Vite, React 19, Mantine, TanStack Router and Query, i18next (English and Farsi)|",
+     "|`apps/server`|The Hono API with `@hono/zod-openapi`, Better Auth, and the pg-boss worker|",
+     "|`packages/core`|Domain rules: recurrence expansion with `ical.js` and Temporal, ICS parsing, Jalali dates|",
+     "|`packages/db`|Drizzle schema, migrations and repositories|",
+     "|`packages/sync`|Provider adapters (ICS, CalDAV, Google, Microsoft), credential encryption and the holiday catalog|",
+     "|`packages/api-client`|Typed client generated from the OpenAPI document|",
+     "|`deploy/docker`|Dockerfile and Compose file|"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    146,
+    147
+   ],
+   [
+    "replace",
+    179,
+    182,
+    147,
+    148,
+    [
+     "More in architecture.md."
+    ]
+   ],
+   [
+    "equal",
+    182,
+    192,
+    148,
+    158
+   ],
+   [
+    "replace",
+    192,
+    195,
+    158,
+    159,
+    [
+     "To report a vulnerability, follow the security policy. Please don't open a public issue."
+    ]
+   ],
+   [
+    "equal",
+    195,
+    198,
+    159,
+    162
+   ],
+   [
+    "replace",
+    198,
+    212,
+    162,
+    176,
+    [
+     "|Doc|What it covers|",
+     "|---|---|",
+     "|Docs index|Every doc in this repository|",
+     "|Quick start|Running Homa with Docker Compose|",
+     "|Environment variables|Every setting and its default|",
+     "|Operations|Reverse proxy, upgrades, verifying the image, backup and restore, roles and health|",
+     "|Releasing|Maintainer steps to cut a release|",
+     "|Google Calendar|Creating the Google OAuth client for Google connections|",
+     "|Microsoft|Creating the Entra ID app for Outlook.com and Microsoft 365|",
+     "|Changelog|Changes, and the steps an upgrade needs|",
+     "|Features|What Homa does today|",
+     "|Product definition|What Homa is for and its full feature set|",
+     "|Architecture|Stack, data model and key designs|",
+     "|Implementation plan|Delivery phases and their status|"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    213,
+    176,
+    177
+   ],
+   [
+    "replace",
+    213,
+    216,
+    177,
+    178,
+    [
+     "User-facing docs are at docs.homa.day."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    221,
+    178,
+    183
+   ],
+   [
+    "replace",
+    221,
+    271,
+    183,
+    184,
+    [
+     " Month view with Jalali dates under each day"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    184,
+    185
+   ],
+   [
+    "replace",
+    272,
+    273,
+    185,
+    206,
+    [
+     " Month view with the Jalali second calendar ",
+     "",
+     " Agenda view listing the week",
+     "",
+     " Agenda ",
+     "",
+     " An event open for editing over the week view",
+     "",
+     " Editing an event ",
+     "",
+     " The calendar filter listing own calendars and a holiday subscription",
+     "",
+     " Calendar filter ",
+     "",
+     " Settings, Calendars, with the color picker open",
+     "",
+     " Calendar colors in Settings ",
+     "",
+     " Week view",
+     "",
+     " Week view "
+    ]
+   ],
+   [
+    "equal",
+    273,
+    275,
+    206,
+    208
+   ],
+   [
+    "replace",
+    275,
+    293,
+    208,
+    209,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    293,
+    294,
+    209,
+    210
+   ],
+   [
+    "replace",
+    294,
+    299,
+    210,
+    211,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    299,
+    303,
+    211,
+    215
+   ],
+   [
+    "replace",
+    303,
+    329,
+    215,
+    216,
+    [
+     " <a href=\"https://github.com/arsamsarabi/linkdean\">"
+    ]
+   ],
+   [
+    "equal",
+    329,
+    330,
+    216,
+    217
+   ],
+   [
+    "replace",
+    330,
+    331,
+    217,
+    232,
+    [
+     " Linkdean library in grid view",
+     "",
+     " </a>",
+     " &nbsp;Linkdean ",
+     " A self-hostable bookmark manager. Nested folders, encrypted vaults for private links, full-text search, import and export, and sharing on the same instance. ",
+     " linkdean.app · GitHub ",
+     "",
+     " <a href=\"https://github.com/arsamsarabi/tanoor\">",
+     "",
+     " Tanoor recipe library",
+     "",
+     " </a>",
+     " &nbsp;Tanoor ",
+     " Early-stage self-hostable recipe book. Accounts and a personal library are in place; the UI is still rough while the product takes shape. ",
+     " tanoor.app · GitHub "
+    ]
+   ],
+   [
+    "equal",
+    331,
+    333,
+    232,
+    234
+   ],
+   [
+    "replace",
+    333,
+    337,
+    234,
+    235,
+    [
+     "Homa is source-available under the PolyForm Noncommercial License 1.0.0. © 2026 Arsam Sarabi."
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "296ff3902f17+2": {
+  "fn": "chasebuilds/json-to-tables",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "ci Python 3.11+ MIT license"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "**Live demo: try it in your browser**. Drop in your own file or run the bundled sample with one click. The real package runs in the page with Pyodide, so files never leave your browser."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "The live demo after running the sample: the tool's summary, result tabs and output table"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    12,
+    7,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "Invented order records were flattened, then every value was looked up again in the tables by following the parent keys. The table below is written by the benchmark script from a real run, not typed by hand. Method and limits: BENCHMARK.md."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    16,
+    14,
+    15,
+    [
+     "|Measure|Result|"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    15,
+    16
+   ],
+   [
+    "replace",
+    17,
+    26,
+    16,
+    24,
+    [
+     "|Records (invented orders)|20,000|",
+     "|Values in the input|426,604|",
+     "|Values found exactly once, at the right place|**100.0%** (426,604 of 426,604)|",
+     "|Values missing / extra|0 / 0|",
+     "|Child rows whose parent key points nowhere|0|",
+     "|Tables / rows made|5 / 123,829|",
+     "|SQLite row counts match the tables|yes|",
+     "|Speed (flatten only)|**41,694 records/sec**|"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    45,
+    24,
+    43
+   ],
+   [
+    "replace",
+    45,
+    46,
+    43,
+    44,
+    [
+     "|Sheet|Columns|"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    44,
+    45
+   ],
+   [
+    "replace",
+    47,
+    51,
+    45,
+    49,
+    [
+     "|orders|`_id`, `order_id`, `status`, `customer.name`, `customer.address.city`, `customer.address.zip`, ...|",
+     "|orders.items|`_id`, `_parent_id` (row in orders), `_index` (position in the list), `sku`, `qty`, `price`|",
+     "|orders.items.tags|`_id`, `_parent_id` (row in orders.items), `_index`, `value`|",
+     "|Schema|`table`, `full_name`, `column`, `json_path` (like `items[].tags[]`), `type`, `filled`|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    71,
+    49,
+    69
+   ],
+   [
+    "replace",
+    71,
+    72,
+    69,
+    70,
+    [
+     "|Option|Effect|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    70,
+    71
+   ],
+   [
+    "replace",
+    73,
+    76,
+    71,
+    74,
+    [
+     "|`-o PATH`|`.xlsx` for a workbook, `.db` / `.sqlite` for SQLite, anything else is a folder of CSV files (default `tables.xlsx`)|",
+     "|`--root PATH`|dotted path to the list of records, like `data.items` (list positions work too: `pages.0.rows`)|",
+     "|`--name NAME`|name of the top table (default: last part of `--root`, or `root`)|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    83,
+    74,
+    81
+   ],
+   [
+    "replace",
+    83,
+    84,
+    81,
+    82,
+    [
+     "|Rule|Detail|"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    85,
+    82,
+    83
+   ],
+   [
+    "replace",
+    85,
+    92,
+    83,
+    90,
+    [
+     "|Lists|each list becomes a child table named `parent.key`, rows carry `_parent_id` and `_index`|",
+     "|Objects|flattened into the same row as dotted columns|",
+     "|Plain values in a list|go in a column named `value`|",
+     "|Differing keys|columns are the union across records, in first-seen order; missing cells are empty|",
+     "|Types|Excel and SQLite keep numbers, true/false and text; CSV writes `true`/`false`|",
+     "|Text starting with `=`|stays text in Excel, never runs as a formula|",
+     "|Long names|sheet names are cut to Excel's 31 characters and kept unique; the Schema sheet maps them back|"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    99,
+    90,
+    97
+   ],
+   [
+    "replace",
+    99,
+    103,
+    97,
+    98,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    107,
+    98,
+    102
+   ],
+   [
+    "replace",
+    107,
+    108,
+    102,
+    103,
+    [
+     "Short version: it reshapes, it does not clean. Keys that contain a dot can collide with nested keys, and missing and `null` both end up as an empty cell in files. The whole file is read into memory. Full list: LIMITATIONS.md."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    122,
+    103,
+    117
+   ],
+   [
+    "replace",
+    122,
+    125,
+    117,
+    118,
+    [
+     "MIT. See LICENSE."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    127,
+    118,
+    120
+   ],
+   [
+    "replace",
+    127,
+    130,
+    120,
+    123,
+    [
+     "- **excel-to-sql**: Load CSV and Excel into SQL with type inference and a load report. (live demo)",
+     "- **product-matcher**: Match products between two lists by SKU, units and fuzzy names. (live demo)",
+     "- **business-research-tool**: Company research sheets where every fact has a source."
+    ]
+   ],
+   [
+    "equal",
+    130,
+    131,
+    123,
+    124
+   ],
+   [
+    "replace",
+    131,
+    132,
+    124,
+    125,
+    [
+     "All projects, sorted by industry · chasebuilds.github.io"
+    ]
+   ]
+  ],
+  "at": "2026-12-22"
+ },
+ "abbeb67ad835+2": {
+  "fn": "wk989898/ticdc-rs",
+  "clean_ver": "2",
+  "raw_lines": 43,
+  "ops": [
+   [
+    "equal",
+    0,
+    43,
+    0,
+    43
+   ],
+   [
+    "replace",
+    43,
+    44,
+    43,
+    44,
+    [
+     "To distribute a version through `tiup install`, publish the executable to a private TiUP mirror."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    61,
+    44,
+    61
+   ],
+   [
+    "replace",
+    61,
+    68,
+    61,
+    62,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    77,
+    62,
+    71
+   ],
+   [
+    "replace",
+    77,
+    88,
+    71,
+    72,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    112,
+    72,
+    96
+   ],
+   [
+    "replace",
+    112,
+    113,
+    96,
+    97,
+    [
+     "See ordering and recovery for limitations."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    116,
+    97,
+    100
+   ],
+   [
+    "replace",
+    116,
+    117,
+    100,
+    101,
+    [
+     "Prometheus can scrape `/metrics` on every capture. Import the TiCDC Rust dashboard"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    119,
+    101,
+    103
+   ],
+   [
+    "replace",
+    119,
+    120,
+    103,
+    104,
+    [
+     "Scrape and dashboard setup"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    124,
+    104,
+    108
+   ],
+   [
+    "replace",
+    124,
+    125,
+    108,
+    109,
+    [
+     "configuration, registration, and a complete file sink example. Developing a sink plugin"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    128,
+    109,
+    112
+   ],
+   [
+    "replace",
+    128,
+    130,
+    112,
+    114,
+    [
+     "For integration tests, install TiUP",
+     "or set `UPSTREAM_BIN_DIR` to an existing local service bundle."
+    ]
+   ],
+   [
+    "equal",
+    130,
+    144,
+    114,
+    128
+   ],
+   [
+    "replace",
+    144,
+    145,
+    128,
+    129,
+    [
+     "after a verified pass. Local test setup"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    148,
+    129,
+    132
+   ],
+   [
+    "replace",
+    148,
+    160,
+    132,
+    144,
+    [
+     "|Path|Contents|",
+     "|---|---|",
+     "|`src/capture/`|TiKV subscriptions, snapshots, transaction assembly, and the disk sorter|",
+     "|`src/control/` and `src/config/`|Server, CLI, scheduling, and configuration validation|",
+     "|`src/schema/` and `src/model/`|Table metadata, DDL, filters, and row values|",
+     "|`src/protocol/`|Message formats and encoders|",
+     "|`src/sinks/`|SQL, messaging, object storage, and redo delivery|",
+     "|`src/runtime/` and `src/compat/`|Transport security, logging, retries, and compatibility helpers|",
+     "|`proto/`|Protobuf definitions used for PD, TiKV, and etcd gRPC|",
+     "|`src/`|Rust unit tests alongside their source modules|",
+     "|`vendor/`|Patched Cargo dependencies referenced by `Cargo.toml`|",
+     "|`design/`|Architecture and operations guide|"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    167,
+    144,
+    151
+   ]
+  ],
+  "at": "2026-12-22"
  }
 }
