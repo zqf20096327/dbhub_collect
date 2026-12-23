@@ -574,15 +574,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-22T03:34:05Z",
+  "collected_at": "2026-12-23T02:53:51Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-21",
-  "stars": 81977,
+  "pushed_at": "2026-12-22",
+  "stars": 82015,
   "tree": {
-   "sha": "b25929793f363e80e7328502f27b19cb698ce5b9",
-   "etag": "W/\"5181dff43522a7bd064e40f4019d6678e9ed1b85cafe12afb70ca8529a458880\"",
+   "sha": "f346b7b863371f341d1621e1d29a4dd7817fba29",
+   "etag": "W/\"9c1889287b0274042e90f0508ded9c198c1530b85906ee49f9c20794ff34e0ca\"",
    "truncated": false,
-   "path_count": 16072,
+   "path_count": 16153,
    "matched": [
     "packaging/dag/requirements.txt",
     "src/crates/Cargo.toml",
@@ -694,9 +694,9 @@
    {
     "path": "src/crates/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "0a451db4b607d5a39e6aebc52aeaa0f1b52720b5",
+    "blob_sha": "8e7f994397b31e8f56eda093e4e5a6a2fc86ff73",
     "ecosystem": "cargo",
-    "bytes": 8226
+    "bytes": 8232
    },
    {
     "path": "src/dem-runtime/package.json",
@@ -713,9 +713,9 @@
    {
     "path": "src/go/go.mod",
     "kind": "dep",
-    "blob_sha": "025ef80561c097a6a1034fe349b00e17ce7c3eb2",
+    "blob_sha": "573838e906b4ea1332f7468202bff9d28813f9d6",
     "ecosystem": "go",
-    "bytes": 13015,
+    "bytes": 12985,
     "names": [
      "github.com/Azure/azure-sdk-for-go/sdk/azcore",
      "github.com/Azure/azure-sdk-for-go/sdk/azidentity",
@@ -2026,8 +2026,8 @@
    {
     "path": ".github/workflows/docker.yml",
     "kind": "ci",
-    "blob_sha": "ceb695a0e56387ef53431a0b663d96c1a03b8ac0",
-    "bytes": 60230
+    "blob_sha": "74767a3ef83c8f8982094313cfd10c78aced622d",
+    "bytes": 60502
    },
    {
     "path": ".github/workflows/generate-integrations.yml",
@@ -2223,6 +2223,7 @@
     "src/go/plugin/go.d/collector/mssql/config_schema.json",
     "src/go/plugin/go.d/collector/mssql/connection.go",
     "src/go/plugin/go.d/collector/mssql/connection_test.go",
+    "src/go/plugin/go.d/collector/mssql/create_database_integration_test.go",
     "src/go/plugin/go.d/collector/mssql/fixture_test.go",
     "src/go/plugin/go.d/collector/mssql/func_deps.go",
     "src/go/plugin/go.d/collector/mssql/func_deps_test.go",
@@ -2241,7 +2242,6 @@
     "src/go/plugin/go.d/collector/mssql/target_identity.go",
     "src/go/plugin/go.d/collector/mssql/target_identity_test.go",
     "src/go/plugin/go.d/collector/mssql/taxonomy.yaml",
-    "src/go/plugin/go.d/collector/mssql/wait_categories.go",
     "src/go/plugin/go.d/collector/mysql/README.md",
     "src/go/plugin/go.d/collector/mysql/charts.yaml",
     "src/go/plugin/go.d/collector/mysql/collect.go",
@@ -2363,6 +2363,8 @@
     "src/go/plugin/go.d/collector/clickhouse/testdata/resp_system_metrics.csv",
     "src/go/plugin/go.d/collector/clickhouse/testdata/resp_system_parts.csv",
     "src/go/plugin/go.d/collector/mssql/integrations/microsoft_sql_server.md",
+    "src/go/plugin/go.d/collector/mssql/mssqlfunc/blocking_tree.go",
+    "src/go/plugin/go.d/collector/mssql/mssqlfunc/blocking_tree_test.go",
     "src/go/plugin/go.d/collector/mssql/mssqlfunc/config.go",
     "src/go/plugin/go.d/collector/mssql/mssqlfunc/config_test.go",
     "src/go/plugin/go.d/collector/mssql/mssqlfunc/deadlock_info.go",
@@ -2379,12 +2381,10 @@
     "src/go/plugin/go.d/collector/mssql/mssqlfunc/query_store.go",
     "src/go/plugin/go.d/collector/mssql/mssqlfunc/query_store_test.go",
     "src/go/plugin/go.d/collector/mssql/mssqlfunc/router.go",
-    "src/go/plugin/go.d/collector/mssql/mssqlfunc/testdeps_test.go",
-    "src/go/plugin/go.d/collector/mssql/mssqlfunc/top_queries.go",
-    "src/go/plugin/go.d/collector/mssql/mssqlfunc/top_queries_integration_test.go",
-    "src/go/plugin/go.d/collector/mssql/mssqlfunc/top_queries_test.go",
-    "src/go/plugin/go.d/collector/mssql/mssqlfunc/xevents.go",
-    "src/go/plugin/go.d/collector/mssql/mssqlfunc/xevents_integration_test.go"
+    "src/go/plugin/go.d/collector/mssql/mssqlfunc/running_queries.go",
+    "src/go/plugin/go.d/collector/mssql/mssqlfunc/running_queries_integration_test.go",
+    "src/go/plugin/go.d/collector/mssql/mssqlfunc/running_queries_test.go",
+    "src/go/plugin/go.d/collector/mssql/mssqlfunc/session_totals.go"
    ]
   },
   "fail_count": 0
@@ -2395,13 +2395,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-20T21:02:19Z",
+  "collected_at": "2026-12-23T03:03:12Z",
   "default_branch": "unstable",
-  "pushed_at": "2026-12-17",
-  "stars": 4538,
+  "pushed_at": "2026-12-22",
+  "stars": 4540,
   "tree": {
-   "sha": "8c4b9a0a2a80f422b6127ce875735579ea4d4eec",
-   "etag": "W/\"45b95d105a7912ee015cee20f70503f0eae6201480a8f7e1080c3719d183abc2\"",
+   "sha": "ca62fd994001a6e867a7014574f3afc7e8c1e8e9",
+   "etag": "W/\"e357af38006cd9232b80b550786a26619693927a3ff04ea5c0d7a2de13ab62f1\"",
    "truncated": false,
    "path_count": 539,
    "matched": [
@@ -5283,13 +5283,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-10T04:28:58Z",
+  "collected_at": "2026-12-23T03:02:06Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-09",
-  "stars": 5843,
+  "pushed_at": "2026-12-22",
+  "stars": 5839,
   "tree": {
-   "sha": "06789315fcea02f17901506b0cbf670a25192083",
-   "etag": "W/\"94ff8c3cc4b75f7ae24d022f0f303a48b50f9d71adeb746dbe633697216b9806\"",
+   "sha": "d2287a18925ce65b1301ef77d4f8a63e1f105805",
+   "etag": "W/\"7be7cf34a323edb1696067fc53469707d3bd4f7a003e51bc45e8cf703620b6cf\"",
    "truncated": false,
    "path_count": 4411,
    "matched": [
@@ -9064,13 +9064,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-22T04:14:26Z",
+  "collected_at": "2026-12-23T03:24:52Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-21",
+  "pushed_at": "2026-12-22",
   "stars": 142,
   "tree": {
    "sha": "96e3cacf939a46d1574a1bc01f63495a978d6822",
-   "etag": "W/\"fee7224936ededfeeef6d3675ee50f3fa9607ca376ffdb58853b103eb6496de9\"",
+   "etag": "W/\"9f74b6b9e5de63424b7229ea482c537d79c36bd4e37fb708605f1a72c1977528\"",
    "truncated": false,
    "path_count": 909,
    "matched": [
@@ -9230,13 +9230,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-22T04:15:50Z",
+  "collected_at": "2026-12-23T03:25:48Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-21",
+  "pushed_at": "2026-12-22",
   "stars": 128,
   "tree": {
    "sha": "6baeb3d5343f039ff04a8fad406a8ebe5f1ceb72",
-   "etag": "W/\"052387d0db0db10b6ee6354f81b2a34153dd713d52578dc52dc11d6738f4d8f2\"",
+   "etag": "W/\"f8339f0570519838d0958f3f8278d05fe0ce3424a832357f8f22763e76dd2c42\"",
    "truncated": false,
    "path_count": 665,
    "matched": [
@@ -10881,13 +10881,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-22T04:21:29Z",
+  "collected_at": "2026-12-23T03:30:00Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-20",
+  "pushed_at": "2026-12-22",
   "stars": 81,
   "tree": {
    "sha": "0da0dcc6bda4e7e0f7e30419eac55f104fe1c41d",
-   "etag": "W/\"30297d9287ffdbc158d91f8c182afc9279320a0563f661d4dd7ea8885bdcdde7\"",
+   "etag": "W/\"fc35f8f70d1057fa86879fd2f809b54424a4dfbeb1b23bb298df9cb306da6500\"",
    "truncated": false,
    "path_count": 1030,
    "matched": [
@@ -12048,13 +12048,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-21T01:55:18Z",
+  "collected_at": "2026-12-23T03:42:57Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-14",
+  "pushed_at": "2026-12-22",
   "stars": 29,
   "tree": {
    "sha": "54bae184582e62264e7058f0af20e7bff1f4f901",
-   "etag": "W/\"c934f242266f1e64685e9c69886b52c573a4f253475868f61cbca9a97d27c925\"",
+   "etag": "W/\"3e367db10ae4bcf4fa9d53ee25ae6e5898974544402c830634e409c3f1f636e6\"",
    "truncated": false,
    "path_count": 360,
    "matched": [
