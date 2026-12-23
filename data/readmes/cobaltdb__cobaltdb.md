@@ -1,7 +1,7 @@
 # CobaltDB
 
 <p align="center">
-  <img src="https://img.shields.io/badge/release-v0.7.1-blue?style=flat-square" alt="Release v0.7.1">
+  <img src="https://img.shields.io/badge/release-v0.9.0-blue?style=flat-square" alt="Release v0.9.0">
   <img src="https://img.shields.io/badge/Go-1.26+-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go 1.26+">
   <img src="https://img.shields.io/badge/MySQL-8.4_compatible-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL 8.4 compatible">
   <img src="https://img.shields.io/badge/CGO-free-555?style=flat-square" alt="CGO-free">
@@ -46,7 +46,7 @@ holds a bounded page cache and each statement's working set.
   health endpoints.
 - A single static binary, cross-compiled for Linux, macOS and Windows.
 
-> **Status:** v0.7.1 is a production candidate for single-node use. It is
+> **Status:** v0.9.0 is a production candidate for single-node use. It is
 > not a clustered database: replication has no automatic failover. See
 > [Known differences from MySQL](#known-differences-from-mysql) and
 > [Limitations](#limitations).
@@ -456,10 +456,13 @@ Layout:
 ## Limitations
 
 - Single node: no sharding, consensus or automatic failover.
-- Full-text indexes are not maintained on writes, so `MATCH` scans rows.
+- Full-text inverted postings are maintained in memory (bounded, not
+  persisted across restarts); beyond that limit `MATCH` falls back to
+  scanning rows.
 - A hash join's build side and a `GROUP BY` that returns every group are
   still held in memory.
-- Encryption keys cannot yet be rotated in place.
+- Encryption keys support offline rotation via `cobaltdb-cli rekey`;
+  online/in-place rotation is not yet supported.
 
 ## License
 

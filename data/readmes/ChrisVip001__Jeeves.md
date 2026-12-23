@@ -15,7 +15,7 @@
 ## Work on a project with Jeeves
 
 > [!WARNING]
-> The default **native shell** runs with your account's permissions, with no per-command approval. For a restricted shell on macOS, choose **Isolated** when starting a session. The host still sends context and command results to your model. Use a VM or container for untrusted projects. [Execution boundaries](SECURITY.md)
+> The default **native shell** runs with your account's permissions. Jeeves prompts for recognized risks. You can require confirmation for every model command group. For a restricted shell on macOS, choose **Isolated** when starting a session. The host still sends context and command results to your model. Use a VM or container for untrusted projects. [Execution boundaries](SECURITY.md)
 
 From the checkout, build Jeeves and open a fresh workspace in your browser.
 
@@ -37,10 +37,12 @@ trial=$(mktemp -d)
 | Continue the last session there | `(cd "$trial" && jeeves -c)` |
 | List local follow-ups and results | `jeeves follow` |
 | Use a script | `(cd "$trial" && jeeves -p "Run the tests" --json)` |
-| Build and open the macOS development app at a fixed Dock path | `npm ci --prefix clients/desktop && npm --prefix clients/desktop run app:mac` |
-| Launch the Electron app from source | `npm ci --prefix clients/desktop && npm --prefix clients/desktop run app` |
+| Update the signed macOS Dock app with an Apple Development certificate | `npm ci --prefix clients/desktop && npm --prefix clients/desktop run app:mac` |
+| Launch the Electron app from source | `npm ci --prefix clients/desktop && npm --prefix clients/desktop run app:source` |
 
 See the [local guide](docs/local-execution.md) for desktop prerequisites, ChatGPT, Copilot, Vertex AI, API keys, model selection, skills, MCP and recovery. **0.2.0 is a source release.** Build the desktop app locally with Node.js 22.12 or later and npm.
+
+Try [desktop control on Mac](docs/desktop-control.md) with a Responses connection that supports GPT-6.1 Terra. Press **⌘⇧Space** and ask “Where is the date field? Point it out.” After granting access, try “Change it to Friday. Leave it unsaved.” To keep working in another app, select **后台操作** and check the target before granting access and use **−** to collapse the bar. Press Esc to take over.
 
 ## One kernel, three ways to check the outcome
 

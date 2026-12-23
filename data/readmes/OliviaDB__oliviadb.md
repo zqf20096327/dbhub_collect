@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://olivia-db.com/"><img width="100%" src="docs/assets/readme/hero.png" alt="OliviaDB, built for the agentic enterprise: a hierarchical, distributed, AI-native database. ACID transactions, OLTP speed, serializable across customers. Customer 42 with two accounts and their transactions is one tree, read in one call: GET /v1/aggregates/Customer/42?tree=true."></a>
+  <a href="https://olivia-db.com/"><img width="100%" src="docs/assets/readme/hero.png" alt="OliviaDB, built for the agentic enterprise: hierarchical, distributed, AI-native"></a>
 </p>
 
 <!-- Project -->
@@ -85,6 +85,7 @@ IMS DL/I run against it unchanged.
 docker run -d --name oliviadb -p 8443:8443 -p 7655:7655 \
   -e OLIVIADB_NATIVE=1 -e OLIVIADB_PRINCIPAL=app -e OLIVIADB_TENANT=acme \
   -v oliviadb-data:/data ghcr.io/oliviadb/oliviadb:0.6
+until [ "$(docker inspect -f '{{.State.Health.Status}}' oliviadb)" = healthy ]; do sleep 1; done
 docker exec oliviadb cat /data/api-key > api-key        # the generated API key
 docker cp oliviadb:/data/tls/server.pem server.pem       # its certificate, to trust it
 ```
@@ -99,7 +100,9 @@ helm install oliviadb ./deploy/helm/oliviadb --set auth.existingSecret=oliviadb-
 Without Docker, on macOS or Linux:
 
 ```sh
-brew tap oliviadb/tap && brew install oliviadb
+brew tap oliviadb/tap
+brew trust --formula oliviadb/tap/oliviadb   # Homebrew 7 and later
+brew install oliviadb
 ```
 
 Then [Get started](https://docs.olivia-db.com/latest/get-started/) takes you from the first call

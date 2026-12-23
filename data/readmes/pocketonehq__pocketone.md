@@ -58,14 +58,14 @@ no runtime overhead.
 
 | Extension | What it does | Default |
 |---|---|---|
-| **[PITR](ext/pitr/README.md)** (Litestream) | Point-in-time restore of your database, from Settings → Backups or `pocketone pitr restore`. | On; `--pitr=false` turns it off |
-| **[Backups](ext/backups/README.md)** | Restore to a moment from your own backups (the latest one before it) when PITR is off. | On |
-| **[Settings](ext/settings/README.md)** | One API for the settings your extensions keep (PITR's bucket, Bulk Mail's sender). | On |
+| **[Litestream](ext/litestream/README.md)** | Point-in-time restore: puts your database back as it was at any second of the last 72 hours, from Settings → Extensions → Litestream or `pocketone litestream restore`. | On; `--litestream=false` turns it off |
+| **[Settings](ext/settings/README.md)** | One API for the settings your extensions keep (Litestream's bucket, Bulk Mail's sender). | On |
 | **[Key-Value Store](ext/kv/README.md)** | Named JSON values for your app's settings and state (`$kv` in page code), with no collection or migration. | On |
 | **[Pages](ext/pages/README.md)** (formerly PocketPages) | Server-rendered pages from a `pb_pages` folder. | On when `pb_pages` exists |
 | **[MCP](ext/mcp/README.md)** | An MCP endpoint at `/mcp` so agents can manage your app and call its tools. | On |
 | **[llms.txt](ext/llms-txt/README.md)** | A generated `/llms.txt` telling AI agents what your app is and how to reach it (MCP adds its section). | On; your own `llms.txt` replaces it |
-| **[API Tokens](ext/api-tokens/README.md)** | Long-lived API tokens (`pbt_…`) with scopes, and an [OAuth server](ext/api-tokens/OAUTH.md) for `pocketone login` and MCP sign-in. | On |
+| **[API Tokens](ext/api-tokens/README.md)** | Long-lived API tokens (`pbt_…`) with scopes. | On |
+| **[OAuth Server](ext/oauth-server/README.md)** | An OAuth 2.1 server for `pocketone login` and MCP sign-in; its access tokens are API tokens. | On |
 | **[Deploy](ext/deploy/README.md)** | `pocketone deploy \| dev \| pull \| logs` and the deploy API. | On |
 | **[Remotes](ext/remotes/README.md)** | Named remotes and saved logins for the `pocketone` command. | On |
 | **[Bulk Mail](ext/bulkmail/README.md)** | Campaigns to your app's own users, with audiences from a collection, a view or SQL. | On; sends nothing until you start a campaign |
@@ -142,7 +142,7 @@ listed in its README, and all are MIT.
 
 ## Contribute an extension
 
-Extensions are welcome. Read [Create your own extension](docs/extensions.md), then open a pull request that adds
+Extensions are welcome. Read [Adding an extension](docs/extensions.md), then open a pull request that adds
 `ext/<your-extension>/`. Write it with [`extkit`](ext/extkit/extkit.go) and the same extension works on a single app
 and on every instance of a multisite host. Its API is [contracts](docs/contracts.md): use the ones that exist, and if
 yours needs a new one, add it to `ext/contracts/` first; you own both. Keep changes to PocketBase's own code to the
@@ -162,7 +162,7 @@ Each hook has its own branch, stacked in this order; its diff shows just that ho
 | Hook | What it lets extensions do | Used by | Diff |
 |---|---|---|---|
 | `filesystem.New` / `Driver()` | Wrap a filesystem's blob driver (a key prefix, a fallback). | s3-fallback, s3redirect, sandbox | [diff](https://github.com/pocketonehq/pocketone/compare/4149fda8c52905f09fdfc8e8265aa56c3f057016...core-hook/filesystem-driver) |
-| `OnFilesystemCreate` | Supply or wrap the storage and backups filesystems. | s3-fallback, pitr, s3redirect | [diff](https://github.com/pocketonehq/pocketone/compare/core-hook/filesystem-driver...core-hook/on-filesystem-create) |
+| `OnFilesystemCreate` | Supply or wrap the storage and backups filesystems. | s3-fallback, litestream, s3redirect | [diff](https://github.com/pocketonehq/pocketone/compare/core-hook/filesystem-driver...core-hook/on-filesystem-create) |
 | `BaseAppConfig.AppMigrations` | Give an app its own migrations list, so several apps can share one process. | pocker, sandbox | [diff](https://github.com/pocketonehq/pocketone/compare/core-hook/on-filesystem-create...core-hook/app-migrations) |
 | `BaseAppConfig.OnLog` | Receive every log entry the app writes, e.g. for per-instance logs. | pocker | [diff](https://github.com/pocketonehq/pocketone/compare/core-hook/app-migrations...core-hook/on-log) |
 

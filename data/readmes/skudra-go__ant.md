@@ -5,13 +5,16 @@
   </picture>
 </p>
 
+<h3 align="center">The Go ORM where a typo in a query is a compile error.</h3>
+
 <p align="center">
-  Type-safe queries like ent and sqlc, with plain Go structs and no code generation.
+  With field probes, columns are pointers to your own struct fields, so <code>ant.Gt(&amp;Users.Age, 18)</code> is checked by the compiler and renaming a field updates every query. No strings, no code generation.
 </p>
 
 <p align="center">
   <a href="https://skudra.net">Documentation</a> ·
   <a href="https://skudra.net/quick-start">Quick start</a> ·
+  <a href="https://skudra.net/proof">Why trust ant</a> ·
   <a href="https://skudra.net/choose-your-path">Choose your path</a> ·
   <a href="https://skudra.net/examples">Examples</a> ·
   <a href="https://skudra.net/blog">Blog</a>
@@ -27,7 +30,7 @@
 
 ---
 
-ant gives Go compile-time checked columns without code generation. Columns are field pointers, not strings: write `ant.Gt(&Users.Age, 18)` and the compiler checks both the column and the value. Rename a field and every query follows.
+ant is a typed ORM for Go on PostgreSQL, MySQL, MariaDB, SQLite and SQL Server. `Users` below is a [field probe](https://skudra.net/models/field-probes): a `User` that never holds data and exists to be pointed into. ant knows which column `&Users.Age` belongs to, and the compiler checks the pointer and the value next to it like any other Go code.
 
 ```go
 type User struct {
@@ -84,6 +87,16 @@ Not every mistake is one the compiler can see. ant refuses a model it would misr
 ## See it
 
 https://github.com/user-attachments/assets/718a63de-dfe2-4749-a923-51e79dd53a2a
+
+## What people said
+
+> "Considering ant could fail with compile time errors I'm actually curious to try it out in the next project."<br>
+> <sub>A jOOQ and Jet user on [r/golang](https://www.reddit.com/r/golang/comments/1xv9xeq/), Nov 2026</sub>
+
+> "As far as ORMs go it looks great!"<br>
+> <sub>A Gopher on the Gophers Slack, Nov 2026</sub>
+
+Practical Coder walks through ant in 15 minutes in [A New ORM for Go? (Ant)](https://www.youtube.com/watch?v=4K2C8FLlPFE).
 
 ## Install
 
@@ -185,25 +198,31 @@ users, err := client.User.Query().
 
 ## Performance
 
-[tools/compare](tools/compare) runs the same operations in each library against PostgreSQL 17 on one machine (a GitHub Actions runner, 4 CPUs of an AMD EPYC 9V45), with ant v0.10.0 on 2026-12-22. Each number is the median of 10 runs, and each run repeats the operation hundreds to thousands of times. The database round trip is included, which is why small queries are close. Commits don't wait for the disk, so writes measure the library and not the drive. Plain SQL, a hand-written query and `Scan` as sqlc generates, is the baseline: on `database/sql`, and on pgx itself for three of the reads. Lower is better; 🟢 is the best library in each row, shared by any within 10%, since smaller gaps change from machine to machine. Time per operation, in microseconds:
+[tools/compare](tools/compare) runs the same operations in each library against PostgreSQL 17, here with ant v0.10.0 on 2026-12-23. Each number is the average of five runs, each on its own GitHub Actions runner with 4 CPUs, and each run takes the median of 10 rounds. The database round trip is included, which is why small queries are close. Commits don't wait for the disk, so writes measure the library and not the drive. Plain SQL, a hand-written query and `Scan` as sqlc generates, is the baseline: on `database/sql`, and on pgx itself for four of the reads.
+
+Lower is better. 🟢 marks the lowest number in each row, and libraries with the same number share it. A gap of a few percent can turn around from one run to the next. Time per operation, in microseconds:
 
 | µs per operation | ant | ant<br><sub>NoTracking</sub> | ant<br><sub>NoTracking,<br>pgxext</sub> | GORM | Bun | ent | | Plain SQL<br><sub>database/sql</sub> | Plain SQL<br><sub>pgx</sub> |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | - | ---: | ---: |
-| Read 1000 rows | 1,077 | 979 | 🟢 **712** | 1,882 | 1,256 | 1,288 | | 937 | 611 |
-| Find one by key | 🟢 **102** | 🟢 **97.0** | 🟢 **97.8** | 107 | 🟢 **96.5** | 🟢 **104** | | 92.7 | 87.3 |
-| Filter, sort, 10 rows | 🟢 **193** | 🟢 **183** | 🟢 **179** | 201 | 🟢 **183** | 🟢 **192** | | 179 | – |
-| 100 users, 500 posts | 786 | 738 | 🟢 **620** | 1,417 | 983 | 1,039 | | 729 | 569 |
-| Insert one | 🟢 **103** | – | – | 🟢 **113** | 314 | 🟢 **107** | | 97.1 | – |
-| Update one column | 🟢 **101** | – | – | 🟢 **111** | 127 | 🟢 **105** | | 96.7 | – |
-| Load, edit, save | 🟢 **216** | – | – | 🟢 **231** | 244 | 514 | | 195 | – |
+| Read 1000 rows | 1,234 | 1,106 | 🟢 **809** | 2,082 | 1,407 | 1,448 | | 1,051 | 686 |
+| Find one by key | 133 | 126 | 🟢 **121** | 136 | 🟢 **121** | 131 | | 117 | 113 |
+| Find one, a new key each time | 133 | 122 | 🟢 **119** | 136 | 356 | 130 | | 118 | 113 |
+| Filter, sort, 10 rows | 244 | 229 | 🟢 **218** | 252 | 225 | 242 | | 217 | – |
+| 100 users, 500 posts | 949 | 880 | 🟢 **730** | 1,641 | 1,147 | 1,194 | | 851 | 653 |
+| Insert one | 🟢 **134** | – | – | 146 | 360 | 136 | | 126 | – |
+| Update one column | 🟢 **133** | – | – | 141 | 161 | 134 | | 122 | – |
+| Load, edit, save | 🟢 **278** | – | – | 283 | 296 | 617 | | 242 | – |
 
 What the numbers say:
 
 - Small queries cost about the same in every library, and so do most writes.
-- Import `_ "github.com/skudra-go/ant/dialect/postgres/pgxext"` and reads run on pgx itself, with the same results. Large reads are then faster than plain SQL on `database/sql`, and 9 to 17% slower than plain SQL on pgx.
-- Change tracking costs on large reads: 1000 rows take about 10% longer and 29% more memory, because ant keeps a copy of each row to find changes. With `NoTracking`, ant is the fastest library on large reads, with `pgxext` or without.
+- On large reads ant was the fastest library in all five runs, with change tracking on or off.
+- Import `_ "github.com/skudra-go/ant/dialect/postgres/pgxext"` and reads run on pgx itself, with the same results. With `NoTracking`, large reads are then faster than plain SQL on `database/sql`, and take 12 to 18% longer than plain SQL on pgx.
+- Change tracking costs on large reads: 1000 rows take about 12% longer and 29% more memory, because ant keeps a copy of each row to find changes.
 - With `NoTracking` where it applies, ant uses the least memory of the four libraries in every operation. [tools/compare](tools/compare#results) has the memory and allocation tables.
-- Bun's insert is slow by default (it prepares every insert as a new statement), and ent's update reads the row back. [tools/compare](tools/compare#reading-them) has the details.
+- Two defaults explain the outliers. Bun prepares each insert, and each lookup with a new key, as a new statement. ent's update reads the row back. [tools/compare](tools/compare#reading-them) has the details.
+
+Speed is one part of the decision. [Why trust ant](https://skudra.net/proof) has the rest: how it is tested, its record so far, and how to leave with your structs, SQL and migration files.
 
 ## Features
 
@@ -258,6 +277,7 @@ The [roadmap](docs/ROADMAP.md) lists what's planned, and why some items were ski
 
 - [Documentation](https://skudra.net): guides, recipes and reference.
 - Guides: migrating from [GORM](https://skudra.net/guides/migrating-from-gorm), [ent](https://skudra.net/guides/migrating-from-ent), [sqlc](https://skudra.net/guides/migrating-from-sqlc), [Bun](https://skudra.net/guides/migrating-from-bun) and [sqlx](https://skudra.net/guides/migrating-from-sqlx), [ant vs GORM, ent, Bun and sqlc](https://skudra.net/guides/ant-vs-gorm-ent-sqlc), [type-safe SQL in Go](https://skudra.net/guides/type-safe-sql-in-go), [database migrations in Go](https://skudra.net/guides/migrations-in-go), [UUID primary keys](https://skudra.net/guides/uuid-primary-keys) and [using an existing database](https://skudra.net/guides/existing-database).
+- Common problems, with the fix in the library you use now: [GORM skips zero values](https://skudra.net/guides/gorm-zero-values), [GORM `Save` overwrites changes](https://skudra.net/guides/gorm-save-updates-all-columns), [AutoMigrate in production](https://skudra.net/guides/gorm-automigrate-production), [renaming a struct field](https://skudra.net/guides/rename-struct-field-sql), [N+1 queries](https://skudra.net/guides/n-plus-one-queries-go) and [dynamic queries in sqlc](https://skudra.net/guides/sqlc-dynamic-queries).
 - [Feature examples](tests/features/): a short test for every feature, edge cases included.
 - [Example projects](https://skudra.net/examples): from one file on SQLite to a port of a real application.
 - [Roadmap](docs/ROADMAP.md) and [design decisions](docs/decisions/README.md).

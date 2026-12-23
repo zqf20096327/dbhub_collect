@@ -56,10 +56,10 @@ order, into the restaurant's own Stripe account. The app does not replace a fisc
   and close collected or delivered orders; anything to refund is refunded automatically. From Home, owners can read and acknowledge their restaurant's
   subscription notices.
 - **Platform administrators** create restaurants and their accounts, choose each restaurant's color
-  theme and default menu language, turn QR dine-in and online ordering on for each restaurant with its
-  online link and the restaurant's location for delivery, and connect the restaurant's Stripe account
-  for online payment and choose how online customers pay. They set
-  the monthly fee, register one or more months in a single period and confirm payments received
+  theme, the holidays that decorate its customer menu and its default menu language, turn QR dine-in
+  and online ordering on for each restaurant with its online link and the restaurant's location for
+  delivery, and connect the restaurant's Stripe account for online payment and choose how online
+  customers pay. They set the monthly fee, register one or more months in a single period and confirm payments received
   outside the app.
 
 There are no order printers, online payment at the table, split bills, stock management, loyalty programmes or
@@ -95,6 +95,11 @@ delivery, and the order status page.
 **Themes**: five colour presets, chosen per restaurant by the platform administrator.
 
 ![The guest menu in the five restaurant themes](docs/images/themes-en.webp)
+
+**Holidays**: on Christmas, Lunar New Year, Easter and Halloween the customer menus dress up by
+themselves. The platform administrator chooses the holidays of each restaurant.
+
+![The guest menu at Christmas, Lunar New Year, Easter and Halloween](docs/images/holidays-en.webp)
 
 Every screenshot shows the fictional Demo Ramen from the [quick demo](#quick-demo) below.
 
@@ -268,10 +273,11 @@ Each backend test class starts its own throwaway PostgreSQL with the real migrat
 This is my first full-stack project. I designed the product and made the architectural decisions;
 most of the code was written together with AI coding agents (Claude Code and Codex). I built it for
 Chinese restaurants in Italy, and I still offer it to them as a hosted service at
-[qiaotavoloflow.it](https://qiaotavoloflow.it). Visiting restaurants showed me what it still lacks,
-above all kitchen ticket printing. I made the code open source so that anyone can study it or run
-it on their own server. The [development notes](docs/en/development-notes.md) tell the whole story
-and explain the reasoning behind each choice.
+[qiaotavoloflow.it](https://qiaotavoloflow.it). Visiting restaurants showed me that most of them
+want printed kitchen tickets, a feature I decided not to build. I made the code open source so that
+anyone can study it or run it on their own server. The
+[development notes](docs/en/development-notes.md) tell the whole story and explain the reasoning
+behind each choice.
 
 ## License
 

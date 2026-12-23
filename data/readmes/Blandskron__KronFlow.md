@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/brand/kronflow-horizontal-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/brand/kronflow-horizontal-light.svg" />
-    <img src="assets/brand/kronflow-horizontal-dark.svg" alt="KronFlow — Intelligent CRM by BLANDSKRON" width="404" />
+    <img src="assets/brand/kronflow-horizontal-dark.svg" alt="KronFlow by Blandskron" width="404" />
   </picture>
 </p>
 
@@ -10,12 +10,12 @@
 
 <p align="center">
   <strong>Smart conversations. Seamless automation.</strong><br />
-  <sub>Open Source · By <strong>BLANDSKRON</strong> · Apache License 2.0</sub>
+  <sub><strong>KronFlow by Blandskron</strong> · Un producto open source de Blandskron · Apache License 2.0</sub>
 </p>
 
 ---
 
-**KronFlow** (anteriormente *Flowkron*) es una plataforma CRM inteligente, modular y multi-tenant open source del ecosistema **BLANDSKRON**, diseñada para centralizar conversaciones de WhatsApp, gestionar contactos y oportunidades comerciales, operar propuestas tipadas de IA con contexto empresarial verificable (RAG) y gobernanza Human-in-the-Loop (HITL).
+**KronFlow** (anteriormente *Flowkron*) es una plataforma CRM inteligente, modular y multi-tenant open source de **Blandskron**, diseñada para centralizar conversaciones de WhatsApp, gestionar contactos y oportunidades comerciales, operar propuestas tipadas de IA con contexto empresarial verificable (RAG) y gobernanza Human-in-the-Loop (HITL).
 
 - **Multi-tenant schema-per-tenant:** cada empresa opera en su propio esquema PostgreSQL 18 aislado (`tenant_schema_v22`) con auditoría encadenada por hash, retención automática multi-tabla, tombstones post-restore y flujos ARCOP-B (`export` / `rectify` / `restrict` / `erase`).
 - **Frontend Angular 21 Zoneless:** 100% `OnPush`, [KronFlow Design System v1](frontend/design-system/DESIGN_SYSTEM.md) neutro (claro/oscuro según el sistema, acento teal, Inter + JetBrains Mono) compartido por CRM y landing, estados de carga/vacío/error/permiso/sin conexión en cada pantalla, `0` violaciones axe WCAG 2.2 AA en 52 combinaciones ruta × tema y Lighthouse Desktop `100/100/100/100` en la landing ([informes](frontend/audit/FINAL_REPORT.md)).
@@ -80,12 +80,12 @@ Un checkout limpio arranca sin `.env`: el servicio `init` genera credenciales pe
 
 | Superficie | Dirección local |
 | --- | --- |
-| Landing pública y contacto | http://localhost:8080 |
-| KronFlow CRM | http://localhost:8081 |
-| IAM health | http://localhost:8000/healthz/ |
-| Operational readiness | http://localhost:8001/readyz |
-| Agent readiness | http://localhost:8002/ready |
-| Email gateway | Dirección interna en `http://mail:8000` |
+| Landing pública y contacto | https://kronflow.localhost:8443 |
+| KronFlow CRM | https://crm.kronflow.localhost:8443 |
+| Webhooks, formularios, webchat y MCP | https://api.kronflow.localhost:8443 |
+| Consola de KronIAM (aún no gestiona el acceso al CRM) | https://id.kronflow.localhost:8443 |
+
+Todo entra por un [gateway HTTPS](deploy/README.md#gateway) con un certificado propio de tu equipo: el navegador avisará la primera vez en cada dirección. Los demás servicios no publican puertos. Para depurar, [ábrelos en tu equipo](deploy/README.md#diagnóstico-y-vuelta-atrás) con un archivo opcional. Si ya usabas `localhost:8081`, lee [cómo actualizar](deploy/README.md#actualizar-desde-los-puertos-directos).
 
 ### Arranque estándar (desde cero)
 
@@ -99,7 +99,7 @@ Ejecútalo de forma independiente al despliegue estándar (comparten puertos loc
 docker compose -f compose.demo.yaml up --build --wait
 ```
 
-En el primer inicio, la demo crea el superusuario verificado `admin@example.com` como propietario de **BLANDSKRON** y carga un contexto empresarial genérico para el agente. Inicia sesión en [KronFlow CRM](http://localhost:8081/login) o [Django admin](http://localhost:8000/admin/) y consulta la contraseña generada desde tu terminal privada:
+En el primer inicio, la demo crea el superusuario verificado `admin@example.com` como propietario de **BLANDSKRON** y carga un contexto empresarial genérico para el agente. Inicia sesión en [KronFlow CRM](https://crm.kronflow.localhost:8443/login) y consulta la contraseña generada desde tu terminal privada:
 
 ```sh
 docker compose -f compose.demo.yaml exec -T auth cat /run/kronflow/bootstrap_admin_password
@@ -112,9 +112,9 @@ El correo de consola en desarrollo, las respuestas locales del agente y el conec
 KronFlow CRM admite registro por correo electrónico y acceso con Google Identity Services:
 
 - Configura `GOOGLE_OAUTH_CLIENT_ID` en tu `.env` privado con el Client ID de una **aplicación web** de Google OAuth (vacío oculta el botón).
-- En Google Cloud, registra `http://localhost` y `http://localhost:8081` (o tu origen HTTPS productivo exacto) en **Authorized JavaScript origins**, dejando **Authorized redirect URIs** vacío para el callback popup dedicado.
+- En Google Cloud, registra el origen HTTPS exacto del CRM en **Authorized JavaScript origins**. Google no admite `*.localhost`: para probarlo en tu equipo, usa `GATEWAY_CRM_HOST=localhost` y registra `https://localhost:8443`. Deja **Authorized redirect URIs** vacío para el callback popup dedicado.
 - Define `AUTH_SELF_SIGNUP_ENABLED=False` si la instancia debe aceptar solo usuarios existentes e invitaciones.
-- Para dominios propios, configura `APP_PUBLIC_URL` y añade los orígenes de CRM y landing a `CORS_ALLOWED_ORIGINS`.
+- Para dominios propios, configura los [hosts del gateway](deploy/README.md#gateway) y su certificado.
 
 ## Correo transaccional
 
@@ -124,11 +124,12 @@ El servicio incluido [KronFlow Mail Service](backend/mail/README.md) envía medi
 EMAIL_BACKEND=apps.shared.email_backend.EmailGatewayBackend
 MAIL_GATEWAY_URL=http://mail:8000
 MAIL_INTERNAL_API_KEY=replace-with-a-generated-client-secret
+OPERATIONAL_MAIL_INTERNAL_API_KEY=replace-with-another-generated-client-secret
 MAIL_SENDER_KEY=kronflow
 EMAIL_TIMEOUT=25
 RESEND_API_KEY=
 EMAIL_SENDERS_JSON='{"kronflow":{"from":"KronFlow <no-reply@example.com>"}}'
-INTERNAL_CLIENTS_JSON='{"iam":{"api_key":"replace-with-a-generated-client-secret","allowed_senders":["kronflow"]}}'
+INTERNAL_CLIENTS_JSON='{"iam":{"api_key":"replace-with-a-generated-client-secret","allowed_senders":["kronflow"]},"operational":{"api_key":"replace-with-another-generated-client-secret","allowed_senders":["kronflow"]}}'
 ```
 
 Consulta `/health` para liveness y `/ready` para verificar configuración completa del proveedor y remitentes. También puede utilizarse un backend SMTP Django explícito o una URL HTTPS externa en `MAIL_GATEWAY_URL`.
@@ -143,7 +144,7 @@ Consulta `/health` para liveness y `/ready` para verificar configuración comple
 | Documento | Contenido |
 | --- | --- |
 | [Protocolo Agents-First](AGENTS.md) | Mapa operativo del monorepo, invariantes, comandos de validación y skills (`.agents/skills/`) |
-| [Arquitectura e integración](ARCHITECTURE.md) | Topología de servicios, diagrama de flujo y fronteras de contratos HTTP/eventos |
+| [Arquitectura e integración](ARCHITECTURE.md) | Topología de servicios, diagrama de flujo, fronteras de contratos HTTP/eventos y [roadmap de migración a KronIAM](ARCHITECTURE.md#roadmap-de-migración-a-kroniam) |
 | [Despliegue y operaciones](deploy/README.md) | Stacks Compose modulares, volúmenes persistentes, seguridad y validación smoke |
 | [Microservicios backend](backend/operational/README.md) | Guías por servicio: [auth](backend/auth/README.md) · [operational](backend/operational/README.md) · [agent](backend/agent/README.md) · [mail](backend/mail/README.md) · [baileys](backend/baileys/README.md) |
 | Auditorías backend | Un informe por servicio (hallazgos, endpoints, integraciones, pruebas y pendientes): [auth](backend/auth/AUDIT.md) · [operational](backend/operational/AUDIT.md) · [agent](backend/agent/AUDIT.md) · [mail](backend/mail/AUDIT.md) · [baileys](backend/baileys/AUDIT.md) |

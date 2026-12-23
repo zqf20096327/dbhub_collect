@@ -1,8 +1,9 @@
 <p align="center">
   <a href="https://memhole.dev">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
-      <img alt="memhole. Your coding agents' memory, with receipts. Search for Claude Code, Codex, pi and opencode." src="docs/assets/banner-light.png" width="760">
+      <source media="(max-width: 600px)" srcset="docs/assets/banner-phone.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+      <img alt="memhole. Your coding agents' memory, with receipts. For Claude Code, Codex, Antigravity, Hermes, pi and opencode." src="docs/assets/banner-light.svg" width="838">
     </picture>
   </a>
 </p>
@@ -10,33 +11,35 @@
 <h2 align="center">Stop writing handoff notes.</h2>
 
 <p align="center">
-  <a href="https://github.com/nanafy/memhole/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/nanafy/memhole?style=flat&color=FF8F3F"></a>
-  <a href="https://www.npmjs.com/package/memhole"><img alt="npm version" src="https://img.shields.io/npm/v/memhole?color=FF8F3F"></a>
+  Every time you start a new chat or switch agents, you end up re-explaining everything.<br>
+  memhole saves your chats on your PC word for word so any agent can search them and pull up what was actually&nbsp;said,&nbsp;with&nbsp;the&nbsp;date.
+</p>
+
+<p align="center">
+  <a href="https://github.com/nanafy/memhole"><img alt="GitHub stars" src="https://img.shields.io/github/stars/nanafy/memhole?style=flat&color=C2540F"></a>
+  <a href="https://www.npmjs.com/package/memhole"><img alt="npm version" src="https://img.shields.io/npm/v/memhole?color=C2540F"></a>
   <a href="#see-mem--sit-back-and-relax"><img alt="mem ✓" src="https://img.shields.io/badge/mem%20%E2%9C%93-167447"></a>
 </p>
 
 <p align="center">
-  If you switch from Claude Code to Codex, or open a new chat the next day, your agent starts from scratch. You end up re-explaining what you tried, why it failed, and what to run next.
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/assets/clips/forgot-the-name-phone.svg">
+    <img alt="Real Claude Code in a new chat. Asked: we tried some search library ages ago and dropped it, what was it called, and why? It answers: it was Trieline, dropped on September 24. Its in-memory index took over half your one box's RAM and rebuilt on every start, so you switched to SQLite FTS5 with trigrams." src="docs/assets/clips/forgot-the-name.svg" width="764">
+  </picture>
 </p>
 
 <p align="center">
-  memhole indexes your chats locally as the original conversations, not LLM-written summaries. When a summary drops the reason you ruled something out, your agent can pull up the exact chat with the date and what you actually said.
+  <a href="#set-it-up"><b>Set it up</b></a>&nbsp;·
+  <a href="#see-it-work">See it work</a>&nbsp;·
+  <a href="#built-for-a-huge-history">Huge histories</a>&nbsp;·
+  <a href="#the-scoreboard">Scoreboard</a>&nbsp;·
+  <a href="docs/REFERENCE.md">Reference</a>&nbsp;·
+  <a href="https://memhole.dev/blog/raw-chats-vs-llm-memory/">The writeup</a>
 </p>
 
 <p align="center">
-  <a href="#the-scoreboard"><b>96.7% vs 71.7% against MemPalace under the same 20 KiB budget (15-0 on disagreements, 100% vs 60% on updated facts).</b></a>
-  <br>
-  <a href="#the-scoreboard">99.1% recall and 97.4% accuracy on LongMemEval-S (beating MemPalace's headline 96.6% recall) · 35.8% fewer reader tokens (48.2% fewer on 23,867 chats) in native MCP</a>
-  <br>
-  <a href="https://memhole.dev/blog/raw-chats-vs-llm-memory/">Read the full engineering writeup</a> · Built solo, runs locally
-</p>
-
-<p align="center">
-  <a href="https://memhole.dev/blog/raw-chats-vs-llm-memory/"><img alt="Stop summarizing AI chats. memhole 96.7% vs MemPalace 71.7% under the same 20 KiB budget, 35.8% fewer reader tokens, 48.2% fewer on 23,867 chats, $0 write-time LLM cost, 99.1% recall on LongMemEval-S." src="docs/assets/cover.png" width="760"></a>
-</p>
-
-<p align="center">
-  <img alt="Real Claude Code in a new chat, asked: we looked at some library for search ages ago and dropped it, what was it called and why? memhole answers: Trieline, a fuzzy-search library, tried on 2026-09-11 and dropped the same day, because its index was too heavy for one server." src="docs/assets/clips/forgot-the-name.gif" width="600">
+  <a href="#against-mempalace"><b>96.7% vs 71.7%</b> against MemPalace on long histories with the same 20 KiB reply limit</a><br>
+  <a href="#the-scoreboard"><b>97.4%</b> accuracy on LongMemEval-S, the highest of the eight tools compared</a>
 </p>
 
 ## Set it up
@@ -56,7 +59,7 @@ codex plugin marketplace add nanafy/memhole
 codex plugin add memhole@nanafy
 ```
 
-Open `/hooks` after installing and trust memhole's hooks so it keeps indexing while you chat.
+Open `/hooks` after installing and trust memhole's hooks so it keeps indexing while you chat. To show `mem ✓` in Codex's footer, add the two settings listed in [Codex footer](docs/REFERENCE.md#codex-footer).
 
 </details>
 
@@ -81,7 +84,7 @@ hermes plugins install nanafy/memhole/integrations/hermes
 hermes memory setup
 ```
 
-Pick `memhole` in `hermes memory setup` and restart Hermes. It adds every memhole tool, the same set Codex gets, and indexes after every reply. See [integrations/hermes](integrations/hermes/README.md) for what it runs and reads.
+Pick `memhole` in `hermes memory setup` and restart Hermes. Profiles stay isolated by default, with an opt-in shared index in [integrations/hermes](integrations/hermes/README.md).
 
 </details>
 
@@ -133,7 +136,7 @@ Add `memhole mcp` to your client's MCP config:
 }
 ```
 
-It indexes on startup and searches the same local database as your other agents. Cursor and other generic MCP clients use this standard config and haven't had a dedicated acceptance test here.
+It indexes on startup and searches the same local database as your other coding agents. It does not read chats inside Cursor or Claude Desktop.
 
 </details>
 
@@ -141,70 +144,34 @@ On Linux x64, use `ONNXRUNTIME_NODE_INSTALL=skip npm i -g memhole` for the globa
 
 ## See `mem ✓`, sit back and relax
 
-After every reply, your footer switches from `mem: indexing` to `mem ✓` with the time. Once you see the checkmark, that reply is saved. Close the terminal, run `/clear`, or switch agents. No handoff note needed.
+After each reply, your footer changes from `mem: indexing` to `mem ✓` with the time. Once that checkmark shows up, the reply is saved. You can close the terminal, run `/clear`, or switch agents without writing a handoff note.
 
-<img alt="The footer of Claude Code changes from mem: indexing to mem with a tick and the time, right after the reply." src="docs/assets/clips/saves-itself.gif" width="600">
-
-## Try this in a fresh chat
-
-> Pick up where we left off. Check the branch against our last chat. Show me the last
-> failing test, the exact command to rerun it, and the fixes we already ruled out.
-
-With the hooks turned on, Claude Code and Codex open with a timeline of your previous session.
-The checkpoint skill compares your current branch and working tree against that history.
-If a long chat gets summarized and loses context, the hooks bring back references to your earlier searches.
-
-## What happens when two chats disagree?
-
-Say you picked Redis on Monday, rolled back to SQLite on Tuesday, and on Wednesday
-someone asked if you should try Redis again. SQLite is still the actual decision, even
-though the Redis question is newer.
-
-In deep search, memhole checks for later messages on the same topic after the top match.
-Your agent reads the original dated messages, sees who said what, and checks what
-actually changed. A newer question doesn't override an earlier decision.
-
-Across all 500 LongMemEval-S histories, one search from the shipped plugin got **98.7% of updated-fact questions right**
-([full breakdown](docs/BENCHMARKS.md#whole-messages-on-longmemeval-s)).
-On long histories up to 485 chats with a 20 KiB reply limit, it hit **100% compared to MemPalace's 60%**
-([long-history test](docs/BENCHMARKS.md#one-search-per-tool-on-short-and-long-histories)).
-
-[![What survives a rewrite? Write-time LLM memory (Mem0, Zep, Supermemory, Letta) turns chats into broken telephone at 7.5x-10x+ the cost of embedding, while memhole keeps a raw tokenless SQLite index at $0 local CPU and lets your agent read dated turns in order.](docs/assets/architecture.png)](https://memhole.dev/blog/raw-chats-vs-llm-memory/)
+<p align="center">
+  <img alt="Real Claude Code. The person says in passing that staging moved to port 8443 and asks about something else. The footer changes from mem: indexing to mem with a tick and the time. Then a new chat is asked which port staging is on, and answers: 8443, you mentioned the move earlier today." src="docs/assets/clips/saves-itself.svg" width="544">
+</p>
 
 ## See it work
 
-These are real Claude Code and Codex sessions on a demo chat history, sped up. Each one starts in a brand new chat.
+Real Claude Code and Codex sessions, each starting in a fresh chat.
 
-**Same bug comes back.** It finds the day you hit it, what caused it, and how you fixed it.
+<p align="center">
+  <img alt="Same bug comes back. Told that the payments webhook is throwing ECONNRESET again and asked what fixed it last time, it answers: on October 4, setting the HTTP agent's keepAliveTimeout to 4000 ms, below the provider's 5-second idle close, plus one retry on ECONNRESET fixed it." src="docs/assets/clips/same-bug-again.svg" width="410"> &nbsp;
+  <img alt="Fixed it in Codex, asked in Claude Code. In Codex, the person says uploads over 1 MB failed with a 413 behind nginx until client_max_body_size went to 20m, and asks for a commit message. Then Claude Code, in a new chat, is asked how that was fixed, and answers: you set client_max_body_size 20m in nginx's /uploads location and reloaded it." src="docs/assets/clips/fixed-in-codex.svg" width="410">
+</p>
 
-<img alt="Asked whether we hit the payments webhook ECONNRESET before, it answers: yes, on 2026-09-19, with the cause and the fix." src="docs/assets/clips/same-bug-again.gif" width="600">
+<p align="center">
+  <img alt="Catch a change of plan. Told that ramen broth is on again tonight and asked how long it should go, it answers: go 100 minutes at high pressure. On December 7 you did 90, called the broth great, and said you'd go 100 next time." src="docs/assets/clips/not-just-code.svg" width="410"> &nbsp;
+  <img alt="One line in 246,000 messages. Asked over an index of 246,000 messages what the playlist made on Spotify was called, it answers: probably Summer Vibes, the chill one for relaxing or working out that you said you created on Spotify." src="docs/assets/clips/one-line-in-a-pile.svg" width="410">
+</p>
 
-**Fixed it in Codex, asked in Claude Code.** Every connected agent searches the same memory.
-
-<img alt="First real Codex: image uploads over 1 MB failed with a 413, client_max_body_size 20m on /uploads fixed it, and Codex writes the commit message. Then a new Claude Code chat asks how we fixed the 413 and answers: you fixed it today in a Codex session, with the same fix." src="docs/assets/clips/fixed-in-codex.gif" width="600">
-
-**Turns repeated asks into rules.** If you keep asking for the same thing across chats, it offers to save it as a rule.
-
-<img alt="The repeats command lists tests and lint before commit, asked in 11 chats, and offers to save it as a rule." src="docs/assets/clips/learns-your-habits.gif" width="600">
-
-<details>
-<summary>More demos (change of plan, session recap)</summary>
-
-<br>
-
-**Catch a change of plan.** Last time you cooked the broth for 90 minutes, and you said you wanted 100 next time.
-
-<img alt="Asked how long the ramen broth cooked last time, it answers: 90 minutes on 22 November, and you said next time 100 minutes." src="docs/assets/clips/not-just-code.gif" width="600">
-
-**Pick up a project after a break.** Ask what you finished and what is still left.
-
-<img alt="Asked where did we leave off, it recaps the last session and the next steps." src="docs/assets/clips/new-chat-picks-up.gif" width="600">
-
-</details>
+<p align="center">
+  <img alt="Pick up a project after a break. Asked where did we leave off, it answers: two days ago I added the gift card field to checkout, with tests and lint reported passing, but src/ is still uncommitted. Left: show the card's remaining balance after the order, and add the gift card to the email receipt." src="docs/assets/clips/new-chat-picks-up.svg" width="410"> &nbsp;
+  <img alt="Turns repeated asks into rules. The person runs /memhole:repeats. It answers: I drafted two rules, each from 11 chats: commit-message-style (plain English, subject under 50 characters, no emoji) and test-and-lint-first (run both, fix failures before finishing). Keep both, one, or neither?" src="docs/assets/clips/learns-your-habits.svg" width="410">
+</p>
 
 ## Use it
 
-You can ask for the original message and whatever changed after it, so you can always check the answer against the actual chat.
+You can ask for the original message and anything that changed later, then check the real chat yourself.
 
 | When | Ask your agent |
 |---|---|
@@ -217,64 +184,95 @@ You can ask for the original message and whatever changed after it, so you can a
 | A long chat lost context | "What did we decide earlier in this chat about the cache?" |
 | You changed your mind | "What's the latest we decided about the rate limits?" |
 
-## Why not grep your chat files?
+**Try this in a fresh chat:**
 
-Your repo shows the code you ended up with, not what you tried first or why you threw it out.
-Claude Code can grep its own chat files, but grep only matches exact words.
+> Pick up where we left off. Check the branch against our last chat. Show me the last
+> failing test, how to rerun it, and what we already tried.
 
-1. **You don't need the exact words.** Ask the way you remember it. memhole searches by meaning and exact keywords at the same time.
-2. **Works across all your agents.** Claude Code's files only have Claude Code chats in them. memhole indexes
-   Claude Code, Codex, Antigravity, pi, and opencode into one place, so you can fix something in Codex and ask
-   about it in Claude Code. Any MCP client can search it too. [Agents](docs/REFERENCE.md#features-by-agent)
-3. **Keeps tool spam out of your results.** Most of a raw chat file is tool calls and log dumps, and grep hits
-   all of it. memhole saves tool output separately and leaves it out of search unless you turn it on.
-4. **Starts the chat with context.** New sessions open with a timeline of your last chat. When a long chat gets
-   summarized, memhole brings back the search results the summary dropped.
-5. **Catches things you keep repeating.** If you ask for the same thing in ten different chats, it offers to save
-   it as a skill, a rule, or a note. [Repeats](docs/REFERENCE.md#repeats)
+Claude Code and Codex open with a timeline of your last session when the hooks are on.
+The checkpoint skill compares your branch and working tree against it.
+If a long chat gets summarized, the hooks bring back references to your earlier searches.
 
-## Other features
+## Built for a huge history
 
-- **Forget a chat or part of it.** Ask your agent to forget this chat, one topic or the last few minutes.
-  Check the preview before confirming. A whole chat leaves search and stops indexing. Forgetting a part keeps
-  the chat open. Outside Claude Code, the agent keeps the original messages. Check the preview for copies in
-  other chats and notes that will also be deleted. [What each agent keeps](docs/REFERENCE.md#forgetting-and-private-turns)
+After a few months you have thousands of chats, and what you need is usually one line in an old session.
+Here is a real search across every chat in LongMemEval-S, a public benchmark.
 
-- **Stays up to date.** Every result comes with its date, and your agent can pull the newest matches first so
-  Tuesday's decision beats Monday's.
-- **Shows decisions in order.** Ask how a project got where it is and it pulls the chats oldest first with dates.
-- **Follows a file across every chat.** Give it a file path, line number, ticket, or PR and it finds every chat
-  that mentioned it alongside the git history.
-- **Keeps bad refusals out of memory.** Sometimes a model throws a false-positive refusal for no reason. memhole
-  strips that reply and the retry loop around it out of search, zoom, and recaps so one bad refusal doesn't derail
-  your next chat. [Refusal shield](docs/REFERENCE.md#refusal-shield)
-- **Nothing to maintain.** There is no memory file to edit by hand, and no second LLM reading your chats to write
-  notes. It indexes the chats as you go.
-- **Searches your notes and PDFs too.** Point it at a notes folder or an Obsidian vault and your agent searches it
-  alongside your chats. PDFs get searched separately.
-- **Syncs across your machines.** You can keep your chats synced across every PC you own using a sync server you
-  host yourself. [Sync](docs/REFERENCE.md#sync-across-machines)
-- **Runs locally.** The index stays on your machine with no account and no API key. [Privacy](docs/REFERENCE.md#privacy)
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/assets/archive-phone.svg">
+    <img alt="246,738 messages from 23,867 chats in one search index, each dot one message. One question goes in: What is the name of the playlist I created on Spotify? 30 dots light up and the view zooms into a message from 21 May 2023 that mentions the playlist while asking about something else: called Summer Vibes. One search found this in 246,738 messages. It came back #3 out of 30 results." src="docs/assets/archive.svg" width="838">
+  </picture>
+</p>
+
+Before 1.23, memhole searched 1,800-character chunks, which buried short mentions inside long messages.
+Now it searches sentence by sentence.
+
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/assets/gains-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/gains-dark.svg">
+    <img alt="memhole 1.23 against 1.22 on 246,738 messages. 8.2x finer search, searches every sentence: 2,582,881 sentences instead of 313,597 blocks. 24% more right messages, 30 results a search, up from 20: 61.0%, up from 49.2%. 4.7x faster on a GPU indexing short texts: 825 a second, up from 177. 3.6x smaller index in RAM in a default search: 268 MB, down from 972 MB. 29% less to read for your agent: 14,449 characters, down from 20,325." src="docs/assets/gains-light.svg" width="838">
+  </picture>
+</p>
+
+Tested on 479 questions across the full index: 100 improved and 6 regressed. [How it was measured](docs/BENCHMARKS.md#sentence-search-on-one-large-index)
+
+### Against MemPalace
+
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/assets/growth-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/growth-dark.svg">
+    <img alt="When history grows 10x. Same 60 questions, same 20 KiB reply limit, from 39 to 54 chats up to 461 to 485 chats. memhole goes from 98.3% to 96.7%, 59 to 58 right. MemPalace goes from 91.7% to 71.7%, 55 to 43 right." src="docs/assets/growth-light.svg" width="838">
+  </picture>
+</p>
+
+Both tools got the same 60 [LongMemEval](https://github.com/xiaowu0162/LongMemEval) questions under the same 20 KiB reply limit.
+On long histories they disagreed on 15 questions, and memhole got all 15 right. [Full test](docs/BENCHMARKS.md#one-search-per-tool-on-short-and-long-histories)
+
+On all 23,867 benchmark chats in one index with no search limit and Claude Sonnet 5.6 answering, memhole got **24 of 30 right vs 18 for MemPalace**, using **56% fewer tokens** and half the tool calls. [Full test](docs/BENCHMARKS.md#one-archive-of-23867-chats-on-sonnet-56)
+
+## How a search works
+
+<p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="docs/assets/how-phone.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-dark.svg">
+    <img alt="How a search works on your PC with no LLM. You ask in plain words. memhole searches by meaning, one sentence at a time, and by exact word. A small local model rereads the top hits to help rank them. Your agent gets exact sentences with dates, and opens the rest of the message when needed." src="docs/assets/how-light.svg" width="838">
+  </picture>
+</p>
+
+**When you change your mind**, your agent sees both messages with their dates. If you switched from Redis to SQLite,
+a later chat asking about Redis won't overwrite that. memhole pulls newer messages on the same topic by default so the
+agent sees what actually won out.
+On LongMemEval-S questions where a fact changed later, memhole got **77 of 78** right. [Full breakdown](docs/BENCHMARKS.md#whole-messages-on-longmemeval-s)
+
+**Why not grep your chat files?** Grep only finds exact matches in one agent's folder, and half the hits are raw tool output.
+memhole searches across all your agents from whatever rough wording you remember, and skips tool output unless you turn it on.
 
 ## The scoreboard
 
-All of the numbers below come from the **shipped plugin** with no extra answer-checking wrapper.
-The full methods, caveats, raw CSVs, and earlier four-tool tests are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+LongMemEval-S is a public benchmark of 500 questions about past chats.
+This is the score each project reports.
 
-[![Fair budget vs. unlimited tokens: memhole vs. MemPalace. Under the same 20 KiB budget on LongMemEval-M, memhole scored 96.7% vs 71.7% (15-0 on disagreements, 100% vs 60.0% on updated facts, 93.7% vs 62.1% full evidence returned). Uncapped across 450 native MCP runs, memhole still led 91.8% to 90.0% while using 35.8% fewer reader tokens, 48.2% fewer tokens on the 23,867-chat archive, and 27.1% fewer tool calls.](docs/assets/blowout-chart.png)](docs/BENCHMARKS.md)
+| Memory tool | Accuracy | Answered by |
+|---|---:|---|
+| **memhole** | [**97.4%**](docs/BENCHMARKS.md#whole-messages-on-longmemeval-s) | Claude Sonnet 5.5 |
+| agentmemory (JordanMcCann) | [96.2%](https://github.com/JordanMcCann/agentmemory/blob/main/LEGITIMACY.md) on the easier oracle set | Claude Opus 4.6 |
+| Maximem Synap | [95.6%](https://github.com/maximem-ai/maximem_synap_sdk) | Gemini 3.8 Flash |
+| Agent Zero Memory | [95.6%](https://arxiv.org/abs/2608.29606) | GPT-5.5 |
+| Mastra | [94.9%](https://mastra.ai/research/observational-memory) | GPT-5 mini |
+| Hindsight | [94.6%](https://vectorize.io/benchmarks) | Not stated there |
+| Mem0 | [94.4%](https://github.com/mem0ai/mem0) | Not stated there |
+| Supermemory | [94.0%](https://supermemory.ai/research/) | Claude Sonnet 5.5 |
 
-Under the same 20 KiB reply budget on long histories (up to 485 chats), memhole beat MemPalace **96.7% to 71.7%**.
-It went **15-0** on every question where they disagreed (`p = 0.000061`).
-Local search itself took 278 ms median on memhole compared to 150 ms.
+Self-reported scores as of 2026-12-22. Each project used its own model and setup, and agentmemory ran on the easier [oracle split](https://github.com/xiaowu0162/LongMemEval#readme). Open an issue if I missed a higher score.
 
-Remove the cap and let both tools run over native MCP with follow-up calls.
-MemPalace closes the accuracy gap (91.8% vs 90.0%, within statistical noise), but it burns **56% more reader tokens** and **37% more tool calls** to get there.
-Overall, memhole used **35.8% fewer reader tokens**, came out cheaper in **94.7%** of cases, and cut tokens by **48.2%** across all 23,867 chats in one archive.
+<details>
+<summary>Every number against MemPalace</summary>
 
-memhole also beats MemPalace at its own headline metric.
-MemPalace leads with **96.6% recall** on LongMemEval-S.
-In one search across all 500 LongMemEval-S histories, memhole hits **99.1% evidence recall** and **97.4% accuracy**, including **100%** on user facts, **100%** on past replies, and **98.7%** on updated facts.
-You can rerun the retrieval test with one command.
+<br>
 
 | Benchmark | memhole | MemPalace | Gap |
 |---|---:|---:|---:|
@@ -283,19 +281,34 @@ You can rerun the retrieval test with one command.
 | LongMemEval-M evidence recall, same 20 KiB budget | **93.7%** | 62.1% | +31.6 pts |
 | Uncapped native MCP accuracy (450 runs) | **91.8%** | 90.0% | +1.8 pts (within noise) |
 | Uncapped native MCP reader tokens | **20.1M** | 31.3M | -35.8% (cheaper in 94.7% of cases) |
-| Uncapped native MCP tokens (23,867-chat archive) | **5.7M** | 11.0M | -48.2% |
 | Uncapped native MCP tool calls | **577 (0 failed)** | 791 (4 failed) | -27.1% |
-| LongMemEval-S one-search recall (500 histories) | **99.1%** | 96.6% (headline) | +2.5 pts |
-| LongMemEval-S one-search accuracy (500 histories) | **97.4%** | Not reported | 100% user facts, 98.7% updates |
+| 23,867-chat archive, right answers (30 questions, 1.23) | **24** | 18 | 6-0 wins |
+| 23,867-chat archive, reader tokens (1.23) | **1.85M** | 4.18M | -55.8% |
+| 23,867-chat archive, tool calls (1.23) | **52** | 100 | -48.0% |
+| A right chat in the top five, LongMemEval-S (500 histories) | **99.0%** | 96.6% (plain search) | +2.4 pts |
+| LongMemEval-S one-search accuracy (500 histories) | **97.4%** | Not reported | - |
 
-[Full writeup](https://memhole.dev/blog/raw-chats-vs-llm-memory/) ·
-[Full benchmark report & CSVs](docs/BENCHMARKS.md) ·
-[Experimental answer-checker runs](docs/BENCHMARKS.md#memhole-vs-mempalace) ·
-[Reference](docs/REFERENCE.md) ·
-[memhole.dev](https://memhole.dev)
+</details>
+
+You can [rerun the search test](docs/BENCHMARKS.md#repeat-the-search) yourself with zero LLM calls.
+Full methodology, caveats, and raw CSVs are in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+## Everything else it does
+
+| Feature | What you get |
+|---|---|
+| **Forget a chat or part of it** | Forget the current chat, a topic, or the last few minutes, with a preview before anything is deleted. [What each agent keeps](docs/REFERENCE.md#forgetting-and-private-turns) |
+| **Decisions in order** | Ask how a decision changed over time. It pulls the matching chats oldest first, with dates. |
+| **A file across a project** | Give it a file path, line number, ticket, or PR to pull its git history and the chats that mentioned it. |
+| **Repeats** | Turns asks you repeat across 10+ chats into a skill, rule, or note for you to approve. [Repeats](docs/REFERENCE.md#repeats) |
+| **Refusal shield** | Filters false model refusals and retry loops out of search and session recaps. [Refusal shield](docs/REFERENCE.md#refusal-shield) |
+| **Notes and PDFs** | Point it at a notes folder or an Obsidian vault and your agent searches it with your chats. PDFs get searched separately. |
+| **All your machines** | Sync your index across your machines with a self-hosted sync server. [Sync](docs/REFERENCE.md#sync-across-machines) |
+| **Local** | The index stays on your machine with no account and no API key. [Privacy](docs/REFERENCE.md#privacy) |
+| **Nothing to maintain** | No markdown memory files to edit by hand, and no LLM calls to save or search your chats. |
 
 ## License
 
-Free for everyone, companies included, under the [Apache License 2.0](LICENSE). Use it, modify it, and share it at home or at work.
+Apache 2.0, free for personal or commercial use. See [LICENSE](LICENSE).
 
-Pull requests are welcome.
+I built this solo and use it every day. Pull requests are welcome.

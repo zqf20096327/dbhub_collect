@@ -2,12 +2,13 @@
 
 **Give your AI agent memory that lasts — and see the cloud tokens it never had to spend.** Persistent sessions, knowledge graphs, local tool-routing, and an auditable savings meter. Memory is fully local and free.
 
-> **Current release: v20.23.0 — your own Ollama model, at full size**
-> Pick any Ollama model your plan allows: Prism runs it at its own context size,
-> for code and chat, and for images when the model can see them. Prism's safety
-> policy now comes from Synalux, verified by hash, and keeps working offline once
-> loaded. Sign in once in `prism dashboard` → **Account**.
-> [What's new](#whats-new-in-v20230)
+> **Current release: v20.24.1 — a session keeps its memory after a compaction**
+> When Claude Code or Codex compacts a long conversation, Prism gives the session
+> back its project and conversation id, so the next save lands in the same place.
+> After updating, run `prism connect --refresh --no-models` once and restart your
+> agents. In Codex, also trust the three Prism entries under `/hooks`. The plugin
+> alone does not include this; it needs `prism connect`.
+> [What's new](#whats-new-in-v20241)
 
 [![npm](https://img.shields.io/npm/v/prism-mcp-server?color=cb0000&label=npm)](https://www.npmjs.com/package/prism-mcp-server)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-listed-00ADD8)](https://github.com/modelcontextprotocol/servers)
@@ -64,11 +65,11 @@ Then, in the dashboard:
 
 ![Dashboard Ollama models box: the same 35B Ollama model saved for coder and reviewer, stored at 32.6 GiB, with a host RAM estimate of 19.1 GiB](docs/screenshots/local-ai-ollama-models.png)
 
-![Dashboard Test panel: a coder test on Ollama passed and the model replied LOCAL_READY](docs/screensho
+![Dashboar
 
 [...截断...]
 
-ts/local-ai-ollama-test-coder.png)
+d Test panel: a coder test on Ollama passed and the model replied LOCAL_READY](docs/screenshots/local-ai-ollama-test-coder.png)
 
 ## How Prism compares
 
@@ -78,7 +79,7 @@ the products below are hosts Prism works inside, not only alternatives.
 
 | Product | Memory across sessions | Model routing | Skills or rules injection | Runs locally | MCP | Free / paid from |
 |---|---|---|---|---|---|---|
-| **Prism Coder** | Yes, shared by every connected agent | Automatic: local model by installed models, free RAM and context; cloud only if your plan and settings allow | Yes: by prompt, mid-session, and after compaction (Claude Code) | Yes; memory needs no account, local inference a free sign-in once | Yes | Free locally · Pro $9.99/mo · Team $14.99/mo for 2 seats |
+| **Prism Coder** | Yes, shared by every connected agent | Automatic: local model by installed models, free RAM and context; cloud only if your plan and settings allow | Yes: by prompt, mid-session, and after compaction (Claude Code and Codex) | Yes; memory needs no account, local inference a free sign-in once | Yes | Free locally · Pro $9.99/mo · Team $14.99/mo for 2 seats |
 | [GitHub Copilot](https://docs.github.com/en/copilot/get-started/plans) | Yes, paid plans | Automatic, among cloud models | Yes (agent skills) | — | Yes | Free tier · Pro $10/mo |
 | [Kilo Code](https://kilo.ai/pricing) | Yes, opt-in per project | Automatic, among cloud models | Yes (marketplace) | Partly | Yes | Free, usage billed · Teams $15/user |
 | [Claude Code](https://claude.com/pricing) | Yes (CLAUDE.md, auto memory) | You choose the model; fallback models | Yes (skills) | Partly | Yes | From Claude Pro $20/mo |
@@ -106,6 +107,4 @@ Cloud sync, cloud answers and team features come with a Synalux account that inc
 
 ## What Prism gives you
 
-- **Session memory that survives restarts** — resume projects with handoff notes,
-  recent work, open TODOs, and configurable quick, standard, or deep context.
-- **Local-fi
+- **Session memory that survives restarts** — resume projects with ha

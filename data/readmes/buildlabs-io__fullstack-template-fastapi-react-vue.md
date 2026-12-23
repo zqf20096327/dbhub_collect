@@ -2,7 +2,7 @@
 
 This is a full stack web application template built with:
 
-- **FastAPI** (Python 3.14) backend  
+- **FastAPI** (Python 3.15) backend  
 - **Vue 3.5** and **React 19** frontends — both written in **TypeScript**, with similar structure and design but implemented as standalone apps  
 - **PostgreSQL** database  
 
@@ -111,15 +111,15 @@ pnpm start
 ### Run Python backend locally
 
 ```bash
-docker run --name fullstack-template-db -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=admin -e POSTGRES_DB=postgres -e POSTGRES_INITDB_ARGS="--auth=md5" -p 5434:5434 -v postgres_data_fullstack_template:/var/lib/postgresql/data -d postgres:17 postgres -p 5434
+docker run --name fullstack-template-db --restart unless-stopped -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=admin -e POSTGRES_DB=postgres -e POSTGRES_INITDB_ARGS="--locale-provider=builtin --locale=C.UTF-8" -p 127.0.0.1:5434:5434 -v postgres19_data_fullstack_template:/var/lib/postgresql -d postgres:19-alpine postgres -p 5434
 ```
 
 ```bash
 #install
-python -m venv venv
+python3.15 -m venv venv
 source venv/bin/activate   # On Windows use: venv\Scripts\activate
 python -m pip install -U pip setuptools wheel
-pip install -r requirements.txt
+pip install -r requirements-test.txt   # app + tests + python-dotenv for local .env
 #run
 python debug.py   # or: uvicorn main:app --reload
 
@@ -151,3 +151,21 @@ To contribute, fork the repository and submit a pull request with your enhanceme
 ## 📄 License
 
 This project is licensed under the [MIT License](./LICENSE).
+
+
+## Backend structure
+
+The backend follows Workly's database layout:
+
+- `common/db/conn/base_repository.py`: engine, sessions and reusable persistence.
+- `common/db/conn/query_builder.py`: filtering, pagination, relations and aggregates.
+- `common/db/tables/`: SQLModel base classes and table definitions.
+- `common/db/repositories.py`: table/payload bindings and the `Models` registry.
+- `common/db/adapters/__init__.py`: `BaseAdapter` (a `BaseRepository` with every model injected as `cls.teacher`, `cls.student`...).
+- `common/db/adapters/crud_adapter.py`: owner-aware CRUD behavior.
+- `common/serializers/`: API payloads and query schemas.
+
+Python 3.15's `__lazy_modules__` defers selected imports until first use.
+Table registration, repository bindings and route dependencies remain eager.
+Shared production dependency versions match Workly's `deploy/requirements.txt`;
+template-only dependencies remain separate.

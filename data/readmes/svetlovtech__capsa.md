@@ -24,17 +24,17 @@ The terms are in [the glossary](docs/glossary.md).
 
 Four things a reader can check:
 
-- **Files.** A knowledge base is a directory of [OKF](https://okf.md) Markdown: typed concepts with YAML frontmatter and links. `capsa import` takes the directory in, and `capsa export` gives the same files back, byte for byte. Each concept's file comes back as it was stored; `index.md` is made again from the bundle's record, without the prose an imported one may have had, and `log.md` is not written. **capsa is the store**: an agent writes a concept, a task and a task's note into it with its tools, and never a file to import later; `capsa import` is a way in once and `capsa export` a way out.
+- **Files.** A bundle is a directory of [OKF](https://okf.md) Markdown: typed concepts with YAML frontmatter and links. `capsa import` takes the directory in, and `capsa export` gives the same files back, byte for byte. Each concept's file comes back as it was stored; `index.md` is made again from the bundle's record, without the prose an imported one may have had, and `log.md` is not written. **capsa is the store**: an agent writes a concept, a task and a task's note into it with its tools, and never a file to import later; `capsa import` is a way in once and `capsa export` a way out.
 - **No model in retrieval.** A search costs one embeddings call and a sort. A raw note becomes a concept by the agent's own work and its own tokens. No model stands between a note and its store; capsa records the decision.
 - **One binary, one database.** OKF Markdown bundles live in one PostgreSQL database — the concepts, the vectors and the words in it, where others run one store for each. `docker compose up -d` runs both, `capsa init` or the setup skill installs them, and one token connects an agent.
 - **Discipline.** Typed concepts and a linter of 62 rules. An audit feed lists every write (`memory_changes`), and no answer is larger than its budget (`CAPSA_MCP_MAX_RESULT_BYTES`).
 
 
-An agent's first steps are in the skills under [`skills/`](skills/). `capsa-setup` installs capsa. `capsa-resume` says where the work stood at the start of a session; `capsa-checkpoint` writes where it stands into t
+An agent's first steps are in the skills under [`skills/`](skills/). `capsa-setup` installs capsa. `capsa-resume` says where the work stood at the start of a session; `capsa-checkpoint` writes where it stands into the bundl
 
 [...截断...]
 
-he bundle while the session lives; [`capsa-curate`](skills/capsa-curate/SKILL.md) tidies a bundle, its plan first and a write after the user's yes.
+e while the session lives; [`capsa-curate`](skills/capsa-curate/SKILL.md) tidies a bundle, its plan first and a write after the user's yes.
 
 To have an agent install capsa, give it [llms-install.md](llms-install.md): one page, from the install to the first search. A web chat that fetches the repository starts at [llms.txt](llms.txt): what capsa is, and what it is not.
 
@@ -61,4 +61,4 @@ From the sources the way is a clone: the same two services, and the [weekend fie
 ```bash
 git clone https://github.com/svetlovtech/capsa.git
 cd capsa
-docker compose up 
+docker compose up -d --wai

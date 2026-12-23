@@ -1,0 +1,637 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.svg">
+    <img src="assets/brand/logo-light.svg" alt="data_x" width="420">
+  </picture>
+</p>
+
+<p align="center"><strong>A fast, crash-safe NoSQL database for Flutter and Dart, with a storage engine written in Rust.</strong></p>
+
+<!-- only: core, flutter -->
+data_x gives you two ways to store data on one engine:
+
+- 🗂️ **Tables**: typed entities with ids, indexes, relations, type-safe queries and migrations, like a small ORM.
+- 📦 **Boxes**: plain key-value storage without a schema. A `Box` keeps many values under `int` or `String` keys, a `SingleBox` keeps one object, such as your settings.
+
+When it has to choose, data_x picks **consistency first, then safety, then speed**. Every commit goes through a checksummed write-ahead log, so an app crash never loses committed data, and an OS crash never corrupts the file. The speed comes from making that safe path cheap: batching, group commit and zero-copy reads.
+
+```dart
+// a table: typed objects and queries
+await db.cars.put(const Car(name: 'Red Falcon', model: 'Sedan', year: 2021));
+final recent = await db.cars.query().yearGreaterThan(2020).get();
+
+// a single box: one object, such as the app's settings
+await db.settings.put(const Settings(darkMode: true));
+
+// a box: many values, each under its key
+await db.cache.put('cars/1', {'name': 'Red Falcon', 'price': 24000});
+```
+<!-- /only -->
+
+<!-- add: generator
+This is the code generator of data_x. You write plain, immutable Dart classes and one database class, with no annotations; it writes one `<file>.x.dart` part with binary codecs, table schemas, a typed `copyWith`, type-safe index conditions, relation includes and typed deletes. Mistakes such as a missing foreign key fail the build with a message that says how to fix them.
+-->
+
+---
+
+## Contents
+
+- [Highlights](#highlights)
+- [Benchmarks](#benchmarks)
+- [Getting started](#getting-started)
+- [Tables and queries](#tables-and-queries)
+- [Boxes](#boxes)
+- [Watching changes](#watching-changes)
+- [Relations and includes](#relations-and-includes)
+- [Transactions](#transactions)
+- [Schema changes](#schema-changes)
+- [Encryption](#encryption)
+- [Durability](#durability)
+- [Testing](#testing)
+- [Maintenance](#maintenance)
+- [Platforms](#platforms)
+- [How it works](#how-it-works)
+- [Example app](#example-app)
+- [License](#license)
+- [A confession](#a-confession)
+
+---
+
+## Highlights
+
+- 🧩 **Two models, one engine.** Tables and boxes share one file, one transaction log and one transaction scope.
+- 🛡️ **Crash-safe by design.** All writes go through a write-ahead log (WAL) whose frames carry checksums that chain from one frame to the next. Recovery replays the log up to the last valid commit. Pages carry CRC32 checksums.
+- ✨ **No annotations.** Entities are plain immutable Dart classes. A generator reads your database class and writes codecs, schemas, `copyWith`, typed queries and relation loaders.
+- 🎯 **Type-safe queries.** The query's type tracks its stage: index condition → filter → sort → terminal. Index conditions run inside the engine.
+- 🔗 **Relations like Entity Framework.** Includes can be nested, each level loads in one batch, and relations point back at the same objects.
+- 🔐 **Encryption that covers everything.** Optional AES-256-GCM per page, including keys, indexes and metadata.<!-- only: flutter --> On Flutter the key is created and stored for you in the Keychain, the Android Keystore, libsecret or DPAPI.<!-- /only -->
+- 📡 **Reactive.** You can watch queries, whole boxes, single keys or single fields as streams.
+- ⚡ **Disk syncs stay off the UI thread.** Small async writes commit in place without a disk sync; large ones, and every sync, run on an engine-owned writer thread with group commit. Compaction runs on a helper isolate.
+- 🚀 **Modern packaging.** The engine is a Dart native asset built by a build hook.<!-- only: flutter --> There is no CocoaPods and no per-platform CMake or Gradle setup for the engine, and Apple platform code ships as a Swift package.<!-- /only -->
+
+---
+
+## Benchmarks
+
+data_x is compared with **Hive CE** and **ObjectBox**, two popular local databases for Flutter, on the same workloads. Each engine runs in fresh files, after a warm-up pass that is discarded.
+
+> Apple M4, 16 GB, macOS 27.3, Flutter 3.50.3, **profile mode**. Lower is better everywhere.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark/speed-dark.svg">
+  <img src="assets/benchmark/speed-light.svg" alt="Speed: batch write, open and read, random reads and individual writes for Hive CE, data_x Box, data_x Table and ObjectBox" width="860">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark/operations-dark.svg">
+  <img src="assets/benchmark/operations-light.svg" alt="Queries and updates: ids in order, unique lookups, range counts, update all, delete half and concurrent writes" width="860">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark/encryption-dark.svg">
+  <img src="assets/benchmark/encryption-light.svg" alt="Encryption, large values and compaction times" width="860">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark/memory-dark.svg">
+  <img src="assets/benchmark/memory-light.svg" alt="Peak memory growth and file size" width="860">
+</picture>
+
+<details>
+<summary><strong>Exact numbers as tables</strong></summary>
+
+Times are in **ms** and sizes in **MB**; the best value in each row is in bold green. `—` means the engine cannot do it.
+
+### Main metrics
+
+| Metric | Hive CE | data_x Box | data_x Table | ObjectBox |
+| --- | ---: | ---: | ---: | ---: |
+| Batch write (10,000 objects, one transaction) | 7.30 | $\color{green}{\text{𝟱.𝟳𝟭}}\Rule{0pt}{1em}{0.4em}$ | 12.9 | 17.7 |
+| Open & read all 10,000 | 9.26 | 3.73 | 3.07 | $\color{green}{\text{𝟮.𝟰𝟬}}\Rule{0pt}{1em}{0.4em}$ |
+| 1,000 random reads | $\color{green}{\text{𝟬.𝟰𝟮}}\Rule{0pt}{1em}{0.4em}$ | 0.59 | 0.59 | 1.51 |
+| 200 individual writes (each its own transaction) | 5.69 | $\color{green}{\text{𝟯.𝟴𝟯}}\Rule{0pt}{1em}{0.4em}$ | 6.01 | 819.1 |
+| Encrypted batch write | 16.6 | $\color{green}{\text{𝟱.𝟳𝟮}}\Rule{0pt}{1em}{0.4em}$ | 12.8 | — |
+| Encrypted open & read | 15.3 | $\color{green}{\text{𝟯.𝟯𝟭}}\Rule{0pt}{1em}{0.4em}$ | 3.63 | — |
+| Compaction time | $\color{green}{\text{𝟯.𝟱𝟳}}\Rule{0pt}{1em}{0.4em}$ | 14.3 | 18.3 | — |
+| Compaction peak memory (MB) | 3.33 | $\color{green}{\text{𝟬.𝟯𝟲}}\Rule{0pt}{1em}{0.4em}$ | 0.83 | — |
+| 32 × 1 MiB batch write | 51.3 | $\color{green}{\text{𝟮𝟰.𝟴}}\Rule{0pt}{1em}{0.4em}$ | 39.6 | 104.9 |
+| 32 × 1 MiB reopen & read | 41.7 | $\color{green}{\text{𝟭𝟬.𝟳}}\Rule{0pt}{1em}{0.4em}$ | 12.6 | 22.3 |
+| Batch write peak memory (MB) | $\color{green}{\text{𝟰.𝟳𝟴}}\Rule{0pt}{1em}{0.4em}$ | 7.36 | 11.0 | 11.1 |
+| Open peak memory (MB) | 0.72 | $\color{green}{\text{𝟬.𝟬𝟬}}\Rule{0pt}{1em}{0.4em}$ | 0.05 | 0.13 |
+| Open & read peak memory (MB) | 0.98 | $\color{green}{\text{𝟬.𝟬𝟬}}\Rule{0pt}{1em}{0.4em}$ | 6.58 | 8.98 |
+| Database size (MB) | $\color{green}{\text{𝟬.𝟴𝟲}}\Rule{0pt}{1em}{0.4em}$ | 1.02 | 2.53 | 3.45 |
+
+### More CRUD and queries
+
+| Metric | Hive CE | data_x Box | data_x Table | ObjectBox |
+| --- | ---: | ---: | ---: | ---: |
+| Get every id in order (10,000) | $\color{green}{\text{𝟭.𝟬𝟴}}\Rule{0pt}{1em}{0.4em}$ | 4.88 | 4.14 | 9.54 |
+| 1,000 lookups by unique email | — | — | $\color{green}{\text{𝟭.𝟰𝟱}}\Rule{0pt}{1em}{0.4em}$ | 1.96 |
+| 100 counts over an age range (index) | — | — | $\color{green}{\text{𝟭.𝟰𝟳}}\Rule{0pt}{1em}{0.4em}$ | 20.7 |
+| Update all 10,000 (one transaction) | 7.65 | $\color{green}{\text{𝟳.𝟭𝟯}}\Rule{0pt}{1em}{0.4em}$ | 14.2 | 20.1 |
+| 200 individual writes, issued at once | 4.90 | $\color{green}{\text{𝟯.𝟲𝟱}}\Rule{0pt}{1em}{0.4em}$ | 6.43 | 835.9 |
+| Delete half (one transaction) | 2.67 | $\color{green}{\text{𝟭.𝟲𝟮}}\Rule{0pt}{1em}{0.4em}$ | 7.43 | 25.6 |
+| Size after deleting half + compaction (MB) | $\color{green}{\text{𝟬.𝟰𝟳}}\Rule{0pt}{1em}{0.4em}$ | 0.61 | 1.17 | — |
+
+</details>
+
+### Reading the numbers
+
+- **Durability settings differ.** data_x runs with its default `durability: .normal`: the WAL is synced at checkpoints, and the file is never corrupted. Hive CE appends to its file without syncing on every write. ObjectBox syncs every transaction to disk, which explains most of its time for individual writes. With `durability: .full`, data_x also syncs every commit, and concurrent commits share one fsync (group commit).
+- **Hive keeps every value decoded in memory.** That is why its random reads and full scans are hard to beat, and also why its memory grows with the data. data_x reads from disk through a page cache, plus an object cache for immutable entities.
+- **Encryption is not the same either.** Hive's cipher encrypts values only, with AES-256-CBC per entry, and leaves keys in plain text. data_x encrypts whole pages with AES-256-GCM, so keys, indexes and metadata are encrypted as well.
+- **Tables do more work than boxes.** A table write also maintains secondary indexes; the benchmark user has a unique email index and an age index.
+- **Memory numbers are approximate.** They are the growth of the process's resident memory, sampled every millisecond while the work runs. Garbage collection can hide growth, which is how `0.00` values appear.
+
+You can reproduce the run with:
+
+```bash
+cd packages/data_x_flutter/example
+flutter drive --profile \
+  --driver=test_driver/integration_test.dart \
+  --target=integration_test/benchmark_test.dart -d macos
+# → build/benchmark/results.md and results.json
+```
+
+The example app also runs the benchmark on a device: open **Benchmark** on its home screen.
+
+---
+
+## Getting started
+
+### Install
+
+<!-- only: flutter, generator -->
+Flutter apps:
+
+```bash
+flutter pub add data_x_flutter dev:data_x_generator dev:build_runner
+```
+<!-- /only -->
+
+<!-- only: core, generator -->
+Pure Dart (CLI tools, servers, tests):
+
+```bash
+dart pub add data_x_core dev:data_x_generator dev:build_runner
+```
+<!-- /only -->
+
+<!-- add: generator
+Requirements: Dart `^3.14.0`.
+-->
+
+<!-- only: flutter -->
+Requirements: Dart `^3.14.0`, Flutter `>=3.50.3`, iOS 15, macOS 12, Android API 24. Prebuilt engines ship for iOS, Android, macOS, Linux and Windows.
+<!-- /only -->
+
+<!-- add: core
+Requirements: Dart `^3.14.0`. Prebuilt engines ship for macOS, Linux, Windows, iOS and Android. In a Flutter app, use [`data_x_flutter`](https://pub.dev/packages/data_x_flutter) instead: the same API, plus the app's directories, secure key storage and lifecycle handling.
+-->
+
+### 1. Define your data
+
+Write plain, immutable classes. Every constructor parameter becomes a stored field of the same name. A class that gets its own table extends `Entity<int>` or `Entity<String>`; other classes need nothing.
+
+```dart
+// database.dart
+import 'package:data_x_flutter/data_x_flutter.dart';
+
+part 'database.x.dart'; // generated in step 3
+
+class const Car({
+  super.id = 0,                   // 0 = data_x assigns an id
+  required final String name,
+  required final String model,
+  final String color = 'unknown', // optional, with a default
+  final int? year,                // optional, null when not given
+}) extends Entity<int>;
+
+class const Settings({
+  final bool darkMode = false,
+  final String language = 'en',
+  final int fontSize = 14,
+});
+```
+
+Defaults are plain Dart: the constructor is the only place to set them. data_x uses the same defaults for records that were saved before a field existed<!-- only: core, flutter --> (see [Schema changes](#schema-changes))<!-- /only -->.
+
+### 2. Define the database
+
+In the same file, list what you want to store:
+
+```dart
+class Database([final String? path]) extends DataXContext {
+  this : super(name: 'app', version: 1, directory: path);
+
+  // a table: many cars, found by id or with queries
+  EntityTable<Car> get cars => table<Car>();
+
+  // a single box: one object, no key
+  SingleBox<Settings> get settings => singleBox<Settings>('settings');
+
+  // a box: many values, each under a key
+  Box<String, dynamic> get cache => box<String, dynamic>('cache');
+
+  @override
+  void configure(Indexes ix) {
+    ix.index<Car>((x) => x.year); // makes queries by year fast
+  }
+
+  @override
+  DataXSchemas get schemas => _schemas;
+}
+```
+
+### 3. Generate and open
+
+```bash
+dart run build_runner build
+```
+
+<!-- only: flutter, generator -->
+```dart
+final db = Database();
+await db.open(); // <app support dir>/app.dx
+
+await db.cars.put(const Car(name: 'Red Falcon', model: 'Sedan'));
+```
+<!-- /only -->
+
+<!-- add: core
+```dart
+final db = Database('data');
+await db.open(); // data/app.dx
+
+await db.cars.put(const Car(name: 'Red Falcon', model: 'Sedan'));
+```
+-->
+
+---
+
+## Tables and queries
+
+```dart
+final car = await db.cars.put(const Car(name: 'Red Falcon', model: 'Sedan', year: 2021)); // returns it with its id
+await db.cars.put(car.copyWith(color: 'red')); // same id: updates it
+
+final same = await db.cars.query().getById(car.id);
+final all = await db.cars.query().get();
+final recent = await db.cars.query().yearGreaterThan(2020).get(); // uses the index on `year`
+
+await db.cars.delete(car.id);
+```
+
+A query can combine an index condition, filters and a sort, always in this order:
+
+```dart
+final cars = await db.cars
+    .query()
+    .yearBetween(2015, 2025)          // 1. one index condition, runs in the engine
+    .filter((c) => c.color == 'red')  // 2. any number of filters, run in Dart
+    .sortBy((c) => c.name)            // 3. sort, in Dart
+    .get(limit: 20);                  // 4. get / getFirst / count / watch / deleteAll
+```
+
+- Index conditions are generated per index: `xEqualTo`, `xBetween`, `xGreaterThan`, `xLessThan`, `xAny`, `xStartsWith`, `xIsNull`, `xElement…` for list fields, and `idEqualTo`/`idBetween`/… on the primary key.
+- `putAll([...])` and `deleteAll([ids])` write many records in one go.
+- `limit` and `skip` are pushed down into the engine whenever nothing has to run in Dart.
+- Every async method has a `…Sync` twin (`getSync`, `putSync`, …).
+- Reads, async ones too, run on the isolate that calls them: a few records take microseconds, but load a very large result page by page (`limit`, `skip`) or in another isolate, which can open the same database.
+
+### What `configure` can declare
+
+| Call | Effect |
+|---|---|
+| `ix.index<T>((x) => x.f)` | secondary index; conditions on `f` run in the engine (every element of a `List`) |
+| `ix.unique<T>((x) => x.f)` | index whose non-null values must be unique |
+| `ix.rename<T>((x) => x.f, from: 'old')` | keeps reading data stored under the old field name |
+| `ix.ignore<T>((x) => x.f)` | never stores `f`; it reads back as its constructor default (or null), so it needs one of them |
+
+The generator reads the body of `configure`; it never runs. `T` can also be a base class or an interface: `ix.index<Audited>((x) => x.createdAt)` indexes `createdAt` in every table whose entity extends `Audited`. `ix.ignore` also works on classes stored in boxes or inside entities.
+
+## Boxes
+
+Use a `SingleBox` for one object and a `Box` for many values under their own keys. Neither has ids, indexes or queries; use a table for those.
+
+### `SingleBox`: one object
+
+Good for settings, the signed-in user or anything else your app has one of:
+
+```dart
+final settings = await db.settings.get() ?? const Settings(); // null until something is stored
+await db.settings.put(settings.copyWith(darkMode: true));     // the other fields stay as they are
+
+// read and write in one step, so two changes at the same time cannot overwrite each other
+await db.settings.update((s) => (s ?? const Settings()).copyWith(fontSize: 16));
+
+await db.settings.delete();
+```
+
+### `Box`: many values under keys
+
+Good for things you look up by key, such as cached server responses. Entries are kept in key order:
+
+```dart
+await db.cache.put('cars/1', {'name': 'Red Falcon', 'price': 24000});
+await db.cache.putAll({
+  'cars/2': {'name': 'Blue Whale', 'price': 31000},
+  'updatedAt': DateTime.now(),
+});
+
+final cached = await db.cache.get('cars/1');
+final firstTen = await db.cache.entries(limit: 10); // also from, to, skip and reverse
+
+await db.cache.delete('cars/1');
+```
+
+Keys are `String` or `int`. A `dynamic` box holds `null`, `bool`, `int`, `double`, `String`, `Uint8List`, `DateTime`, `Duration`, `List` and `Map`. If all values have the same type, name it: `Box<String, int>`, or a class of yours as in `Box<int, Note>`.
+
+## Watching changes
+
+```dart
+db.cars.query().watch().listen((cars) => print(cars.length));  // runs again after every change to the table
+
+db.settings.watch().listen((s) => print(s?.language));                   // every change of the object
+db.settings.watchField((s) => s.darkMode).listen((dark) => print(dark)); // only when darkMode changes
+
+db.cache.watchKey('cars/1').listen((car) => print(car));    // one key
+db.cache.watch().listen((_) => print('the cache changed')); // any change in the box
+```
+
+## Relations and includes
+
+Give cars passengers. A passenger stores the id of its car, and both sides can have a field for the other:
+
+```dart
+class const Car({
+  super.id = 0,
+  required final String name,
+  required final String model,
+  final String color = 'unknown',
+  final int? year,
+  final List<Passenger> passengers = const [], // not stored, loaded on demand
+}) extends Entity<int>;
+
+class const Passenger({
+  super.id = 0,
+  required final String name,
+  required final int carId, // stored: the id of the car
+  final Car? car,           // not stored, loaded on demand
+}) extends Entity<int>;
+
+// in Database:
+EntityTable<Passenger> get passengers => table<Passenger>();
+```
+
+A query loads relations only when you ask for them:
+
+```dart
+final car = await db.cars.put(const Car(name: 'Red Falcon', model: 'Sedan'));
+await db.passengers.put(Passenger(name: 'Ada', carId: car.id));
+
+final cars = await db.cars.query().includePassengers().get();
+print(cars.first.passengers.first.name); // Ada
+```
+
+The names make the relation, and the generator checks them, so nothing is guessed at runtime:
+
+| Field | Needs | Kind |
+|---|---|---|
+| `final Car? car` | a field `carId` in the same class | forward link |
+| `final List<Passenger> passengers` | a field `carId` in `Passenger` (indexed automatically) | backlink |
+
+- **Nested includes.** If passengers had a `country`, `includePassengers((p) => p.includeCountry())` would load it too, to any depth.
+- **One batch per level.** Loading 100 cars and their passengers takes two reads, not 101.
+- **One object per record.** Two passengers of the same car share a single `Car` instance.
+- **Back-references.** A passenger loaded through its car points back at that car: `identical(car.passengers[0].car, car)` is `true`.
+- **Entity Framework style fix-up.** `db.passengers.query().includeCar()` also fills `car.passengers` with the passengers in that result. To load the complete list, ask for it: `includeCar((c) => c.includePassengers())`.
+
+## Transactions
+
+Everything inside `write` is one transaction: either all of it is saved or, if the callback throws, nothing.
+
+```dart
+await db.write(() async {
+  final car = await db.cars.put(const Car(name: 'Blue Whale', model: 'Minivan'));
+  await db.passengers.put(Passenger(name: 'Grace', carId: car.id));
+  await db.cache.delete('cars'); // the cached list is out of date now
+});
+```
+
+`write` calls are queued, tables and boxes can be mixed freely inside one, and `writeSync` is the blocking variant.
+
+## Schema changes
+
+Schemas are reconciled every time the database opens:
+
+- New or changed indexes are created and backfilled, and removed ones are dropped.
+- A new field reads as its constructor default or `null` in records saved before it existed (see below), and removed fields are skipped.
+- A renamed field keeps its stored data with `ix.rename<Car>((x) => x.title, from: 'name')`.
+- A field that becomes `ix.ignore`d stops being written; values already on disk are skipped when read.
+- When `version` grows, `onUpgrade(from, to)` runs on the next open, with every table usable inside it. It is one transaction: if it throws, nothing it wrote is kept, `open` fails, and the next open runs it again. `compact()` and `checkpoint()` cannot run inside it.
+- Opening a database whose stored `version` is newer throws `UnsupportedVersionException` and changes nothing.
+
+### Adding a field
+
+Records that were saved before a field existed have no value for it. Only for those, data_x uses the default from your constructor. Values that were saved are never replaced.
+
+Say a later version of your app adds three fields to `Car`:
+
+```dart
+final String fuel = 'petrol', // has a default
+final int? seats,             // nullable
+required final int doors,     // neither
+```
+
+| Field | A car saved before the field was added | A car saved since |
+|---|---|---|
+| `fuel` | `'petrol'` | its own fuel |
+| `seats` | `null` | its own number of seats |
+| `doors` | `0` | its own number of doors |
+
+`doors` has no default to fall back to, so it reads as an empty value: `''`, `0`, `false`, an empty list, the first enum value or `DateTime` 1970, depending on the type. Give new fields a default or make them nullable. One incomplete record never makes a whole query fail.
+
+### data_x warns you before data gets lost
+
+In debug mode, data_x remembers the fields your records were stored with and compares them with the class on every open. If a table with data no longer fits, it prints what is wrong and how to fix it:
+
+```
+data_x: the stored Car records do not fit the class any more:
+  - `title` is new, required and has no default: records saved before it read as an empty value. If you renamed `name`, add `ix.rename<Car>((x) => x.title, from: 'name')`, or its values are lost.
+```
+
+It notices new required fields without a default, fields that look renamed without `ix.rename`, changed types, and nullable fields that became required. The warning returns on every open until the class fits or you raise `version` and convert the records in `onUpgrade`. Release builds skip the check. Classes nested inside an entity and box values are not checked.
+
+### Making a field unique
+
+Say car names must be unique from now on, but some databases already hold two cars with the same name. Add `ix.unique<Car>((x) => x.name)`, raise `version` to 2 and remove the duplicates in `onUpgrade`; uniqueness is enforced when it is done.
+
+```dart
+@override
+Future<void> onUpgrade(int from, int to) async {
+  if (from < 2) {
+    final seen = <String>{};
+    final all = await cars.query().get();
+    await cars.deleteAll([for (final c in all) if (!seen.add(c.name)) c.id]); // keeps the first of each name
+  }
+}
+```
+
+If duplicates are left, `open` throws `UniqueViolationException` and the database stays as it was.
+
+## Encryption
+
+One parameter, `encryption:`, says where the key comes from:
+
+<!-- only: flutter -->
+```dart
+// data_x creates the key and keeps it for you (Flutter)
+this : super(name: 'vault', encryption: .managed);
+```
+<!-- /only -->
+
+```dart
+// your own key, asked for on every open
+this : super(name: 'vault', encryption: .key(() => .raw(myKeyBytes)));
+this : super(name: 'vault', encryption: .key(() async => .passphrase(await askUser())));
+
+// leave it out for a plain database
+this : super(name: 'app');
+```
+
+<!-- only: flutter -->
+| | Key | Where it lives | Device backups |
+|---|---|---|---|
+| `.managed` | random 256-bit, created on first open | Keychain, Android Keystore, libsecret or DPAPI, never leaves the device | always excluded |
+| `.key(...)` | 32 raw bytes, or a passphrase derived with Argon2id | wherever you keep it; the callback runs on every open | included |
+| none | — | — | included |
+
+`.managed` needs `data_x_flutter`, because pure Dart has nowhere to keep the key. Its files never go into iCloud or Google backups: a file restored on a new phone without its key could not be opened. To keep any other database out of backups, such as a cache you can download again, pass `excludeFromBackup: true`.
+
+If the stored key is gone, the data cannot be read by anyone. data_x then throws `KeyLostException` and leaves the file alone; whether to start over is your app's decision:
+
+```dart
+try {
+  await db.open();
+} on KeyLostException {
+  await db.deleteDatabase(); // deletes the unreadable data for good
+  await db.open();
+}
+```
+<!-- /only -->
+
+<!-- add: core
+The key is 32 raw bytes, or a passphrase that data_x derives with Argon2id. Keep it wherever you like; the callback runs on every open.
+-->
+
+Pages are encrypted with AES-256-GCM, using a fresh nonce for each write and the page id as associated data. The WAL is encrypted too. A wrong key is rejected on open, without touching any data.
+
+## Durability
+
+| Mode | fsync | After an app crash | After an OS crash or power loss |
+|---|---|---|---|
+| `.normal` (default) | at checkpoints | no committed data lost | the newest commits may be lost; never corrupt |
+| `.full` | every commit (group-committed) | no committed data lost | no committed data lost |
+
+```dart
+this : super(name: 'app', durability: .full);
+```
+
+## Testing
+
+`openSync` with a directory needs no platform code, so plain unit tests can use the real database:
+
+```dart
+test('stores a car', () async {
+  final dir = Directory.systemTemp.createTempSync();
+  final db = Database()..openSync(directory: dir.path);
+  db.cars.putSync(const Car(name: 'Red Falcon', model: 'Sedan'));
+  expect(db.cars.query().countSync(), 1);
+  await db.close();
+  dir.deleteSync(recursive: true);
+});
+```
+
+<!-- only: flutter -->
+A database with `encryption: .managed` needs the platform's key storage: in unit tests leave the encryption out or pass `.key(...)`, and test `.managed` in an integration test on a device.
+<!-- /only -->
+
+## Maintenance
+
+```dart
+final dx = db.dataX;
+final report = await dx.compact(); // gives free pages back to the OS
+print('${report.bytesFreed} bytes freed');
+
+dx.checkpoint(wait: true);         // copy the WAL into the main file
+dx.checkIntegrity();               // walks every page and tree
+dx.stats();                        // pages, free pages, WAL frames, cache
+dx.releaseMemory();                // empty the page and object caches
+```
+
+<!-- only: flutter -->
+With `manageLifecycle: true` (the default in Flutter), data_x checkpoints when the app goes to the background and trims its caches under memory pressure.
+<!-- /only -->
+
+---
+
+## Platforms
+
+| Platform | Engine | Secure key storage |
+|---|---|---|
+| iOS 15+ | native asset | Keychain |
+| Android API 24+ | native asset (supports 16 KB page devices) | Android Keystore |
+| macOS 12+ | native asset | Keychain |
+| Linux | native asset | libsecret |
+| Windows | native asset | DPAPI |
+| Pure Dart (CLI, server, tests) | native asset | caller passes the key |
+
+Platform code uses Swift Package Manager on iOS and macOS and the current Flutter template defaults on Android.
+
+## How it works
+
+```
+Dart (Table / Box API) ──FFI──► data_x_ffi (C ABI) ──► Database
+                                                       ├─ Catalog (B+Tree: collection → meta)
+                                                       ├─ Collections + index B+Trees (byte keys)
+                                                       ├─ 1 writer (group commit) + N snapshot readers
+                                                       ├─ Page cache
+                                                       ├─ WAL (page images, chained checksums)
+                                                       └─ Pager + page cipher (none | AES-256-GCM)
+```
+
+- **16 KiB pages.** B+Trees with order-preserving byte keys; large values go to overflow chains.
+- **Snapshot readers never block the writer.** A background checkpoint thread copies committed pages into the main file without stopping either side.
+- **Batched FFI.** Writes cross the boundary as one packed batch per call, reads in batches too, and records decode straight from native memory.
+- **No async runtime in the engine.** Blocking I/O runs only on threads the engine owns.
+
+## Example app
+
+[`packages/data_x_flutter/example`](packages/data_x_flutter/example) is a scenario app. Each screen shows the code it runs:
+
+| Scenario | What it shows |
+|---|---|
+| Relations & includes | nested includes, back-references, Entity Framework style fix-up |
+| Queries | index conditions, filters, sorting, paging, `count()`, with timings |
+| Key-value box | settings in a `SingleBox` that drive the app's theme live, dynamic values and typed notes in a `Box` |
+| Transactions & watch | transfers that commit all or nothing, 50 concurrent transfers |
+| Maintenance | size on disk, stats, checkpoint, integrity check, compaction |
+| Benchmark | the comparison above, on your device |
+
+```bash
+cd packages/data_x_flutter/example
+flutter run
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+## A confession
+
+data_x was started before AI coding assistants were a thing. The engine was sketched, the first benchmarks ran, and then the developer's world-class laziness kicked in and the project waited patiently in a drawer.
+
+It was finished with an AI pair programmer (Claude). The split was fair: the developer decided what to build, designed the API and said "no, do it properly" a lot; the AI wrote the code, the tests and this README, and never once complained about fsync.
+
+Humans set the direction, and the tests decide what is true. If you find a bug, blame the AI first. 😄

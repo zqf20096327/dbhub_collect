@@ -63,6 +63,7 @@ Restart Claude Code, then:
 /pdlc-feature add a captcha to login        # build a feature
 /pdlc-fix pagination crashes on empty lists  # fix a bug
 /pdlc-status                                 # where each feature stands
+/pdlc-status --branches                      # what teammates have on other branches (git fetch first)
 /pdlc-loop-run <feature-id>                  # once requirements and design exist, let the AI run tests → implementation → review
 /pdlc-help intermittent API timeouts         # when you're not sure which command fits
 ```
@@ -145,6 +146,8 @@ That's it. The installer is a thin wrapper around `claude plugin marketplace add
 
 Not on Claude Code? Jump to [Multi-platform](#multi-platform-other-ai-coding-tools) — it's one command there too.
 
+The state-transition, state-lint, EXPLAIN-check and loop-driver scripts need `jq` 1.6 or newer: `brew install jq` on macOS; the jq shipped with Ubuntu 20.04+ or Debian 11+ is fine; Ubuntu 18.04's 1.5 is too old, and those scripts refuse to run and tell you to upgrade (`install.sh` warns too). Windows: see the Windows section below.
+
 <details>
 <summary>Upgrade, uninstall, check your version, native commands, install from a local clone</summary>
 
@@ -209,7 +212,7 @@ bash install.sh --global   # installs from your local clone
 
 ```bash
 claude plugin list | grep pdlc
-# expected: pdlc@pdlc-skills  Version: 1.7.43 (or newer)  Status: ✔ enabled
+# expected: pdlc@pdlc-skills  Version: 1.7.46 (or newer)  Status: ✔ enabled
 ```
 
 In Claude Code (after restarting the session), type `/` and start typing `pdlc-` — you should see all 39 sub-commands (`/pdlc-feature`, `/pdlc-prd`, `/pdlc-tdd`, ...) in autocomplete.
@@ -273,6 +276,7 @@ N+1 queries and missing indexes slip through because "no N+1" used to be somethi
 - **Written down:** the PRD states performance as numbers; the design lists each query's filter and sort columns, expected rows, the index it uses and the query count
 - **Measured:** `/pdlc-tdd` writes **query-count assertions** for list and batch paths (run with N rows and 2N rows; the count must not change), so an N+1 turns the unit tests red and the state can't advance; an optional `perf` command (a load test or benchmark that exits non-zero over budget) runs at review and in `/pdlc-quality`
 - **Found:** `/pdlc-adopt scan --slow-log <log>` ranks a MySQL slow log or PostgreSQL duration log into a Top N by total time; EXPLAIN exported as JSON and handed to review or `/pdlc-perf` names large full scans, whole-index scans and big sorts, and for joins also a join column without an index, type or charset mismatches (including MySQL's `SHOW WARNINGS` 1739), fan-out inflating a `SUM`, functions on a column, leading-wildcard `LIKE` and deep `OFFSET`
+- **From the app's own SQL log:** `pdlc-sqllog.sh` reads the statement log your ORM already prints (MyBatis `==> Preparing`, Hibernate, p6spy, Django, SQLAlchemy, GORM, sqlx), flags the same statement run over and over with different parameters in one thread (an N+1, or row-by-row writes in a loop), and turns a logged statement back into SQL you can EXPLAIN
 - **Locks too:** `/pdlc-adopt scan --locks <file>` reads InnoDB STATUS, the error log or a PostgreSQL log and lists both sides of a deadlock with their statements and locks, long transactions and lock waits
 - **Safe changes:** `/pdlc-db-migrate` checks every migration against a safety list (non-blocking index builds, `ALGORITHM=INSTANT`, `CONCURRENTLY`, lock timeouts, dropping a column across two releases); an optional `migration_lint` (squawk, `atlas migrate lint`) runs at review
 
@@ -457,7 +461,7 @@ For private security concerns, see [SECURITY.md](./SECURITY.md).
 Run the tests locally:
 
 ```bash
-for f in tests/*.sh; do echo "== $f"; bash "$f" || break; done   # all 15 scripts, stop at the first red one
+for f in tests/*.sh; do echo "== $f"; bash "$f" || break; done   # all 16 scripts, stop at the first red one
 python3 adapters/sync_skills.py --check                         # skills in sync with their shared sources
 shellcheck install.sh tests/*.sh bin/*.sh adapters/*.sh evals/run.sh \
   evals/fixtures/*/scenario.sh .githooks/pre-commit

@@ -1,0 +1,142 @@
+# Brrr
+
+Brrr is a desktop database client for **PostgreSQL, MySQL, and MongoDB** on macOS, Windows, and Linux. Browse tables and collections, run queries in separate tabs, inspect SQL column definitions, and export results to CSV.
+
+![Brrr showing the explorer, SQL editor, and customer results](docs/workspace.png)
+
+## Install
+
+Download a prebuilt installer from [GitHub Releases](https://github.com/revanp/brrr/releases) (stable `v*` releases or the rolling `nightly` prerelease from `main`):
+
+| Platform | Package |
+| --- | --- |
+| macOS (Apple Silicon / Intel) | DMG (`macos-arm64`, `macos-x64`) |
+| Windows (x64) | NSIS installer (`.exe`) and `.msi` |
+| Linux (x64) | `.deb`, `.rpm`, and `.AppImage` |
+
+Prefer building from source? See [Run locally](#run-locally) and [Build installers](#build-installers).
+
+## Run locally
+
+Use Bun 1.4.3, Node.js 24, and Rust (stable via `rustup`). `bun install` provides the Tauri v2 CLI.
+
+On Debian/Ubuntu/Pop!_OS 24.04, install the WebKitGTK and system dependencies first:
+
+```sh
+sudo apt install libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf libxdo-dev libdbus-1-dev libssl-dev
+```
+
+From the repository root, run:
+
+```sh
+bun install --frozen-lockfile
+bun run start
+```
+
+`bun run dev` is an alias for `bun run start`. Both bundle the UI before launching `tauri dev`. Run `bun run check` to typecheck, run Bun tests, run Rust engine tests (`src-tauri/engine`), and produce a production UI bundle.
+
+On first launch, Brrr welcomes you, lets you pick a theme, then asks whether to connect PostgreSQL, MySQL or MongoDB. You can skip that step and connect later. A **Getting started** checklist in the sidebar then covers opening a table and running a query. Once you have a saved connection, Brrr opens the dashboard with everything disconnected. Select a connection in the explorer to open it.
+
+## Workspace
+
+- Open **Brrr** in the title bar to choose a connection. Press **⌘ K** or **Ctrl K** to search tabs, database objects and actions.
+- Use **Preferences** to choose Light, Dark or System, adjust the editor and change grid density. Drag the divider above Results to resize the editor.
+- Select a table in Explorer and double-click a cell to stage an edit. **Review changes** shows the original and proposed values. Confirm to apply them. SQL updates require a primary key, and MySQL edits require InnoDB. If the primary key and original edited values fail to match exactly one row, Brrr rolls back the batch.
+- Open the inspector in the top right to see fields or JSON. MongoDB document actions prepare a command in a new tab. Review the command before running it.
+- Use **Compare** to save a checkpoint, rerun a query in the same tab, then compare loaded rows by a unique column. Open **Schema diagram** from the command palette to see tables and relationships in the selected schema.
+
+## Manage connections and tables
+
+Right-click an explorer row or use its **…** menu. The command palette also offers actions for the active tab.
+
+- **Close database** closes tabs for that database and clears its cached object list. The database stays in the explorer so you can reopen it. **Disconnect** (also the plug button on a connected host) closes the whole profile and keeps its saved settings. A green dot marks connected hosts. **Edit connection** opens those settings. **Remove connection** forgets the profile and its saved password; the server isn't touched.
+- **Folders** group connections, for example staging and production of one project. Click the folder button above the explorer, type a name, then drag connections into it. Drag one to the empty space below the list to take it out. The connection menu also has **Move to**. **Ungroup connections** removes a folder and keeps its connections.
+- **Create database** is in the connection menu. PostgreSQL offers an owner, encoding, collation order and character classification; MySQL offers a character set and collation. The SQL preview shows what will run. MongoDB asks for a first collection, because it only keeps databases that have one.
+- **Create schema** is in the menu of a PostgreSQL database, with an optional owner. Empty schemas are listed too, and each schema's menu can create a table in it.
+- **Drop database** is in the database menu and requires the exact name. It isn't offered for system databases, and it refuses the database a PostgreSQL or MySQL connection signs in through. Servers may also refuse while other clients are connected.
+- **Drop schema** is in each PostgreSQL schema's menu and requires the exact name. Only empty schemas can be dropped.
+- **Rename database** and **Rename schema** change the real name on a PostgreSQL server. The database a connection signs in through can't be renamed, and the server refuses while other clients are connected. Existing query text, apps and saved connections keep the old name.
+- **Edit database** sets a display name that only Brrr uses. PostgreSQL also supports a server connection limit, and MySQL supports a default character set for future tables.
+- **Create table** opens a designer in its own tab, with sections for fields, indexes, foreign keys, uniques, checks, triggers, options and a comment. PostgreSQL adds excludes and rules. **SQL preview** shows what will run. PostgreSQL creates everything in one transaction. MySQL can't, so if a trigger fails the table stays and only the triggers are retried.
+- **Edit table** opens the same designer for a table that already exists. **Save changes** shows the SQL first and runs only what differs. Anything you delete needs its exact name. PostgreSQL applies everything or nothing. MySQL does too for the table itself, then replaces triggers one by one and puts the old one back if its replacement is refused. Definitions the form can't express, such as an index on an expression, are shown as they are and can be renamed or removed. If someone else changed the table in the meantime, Brrr asks you to reload it. Renames leave existing query text unchanged.
+- **Edit view** opens a view's definition in a query tab. Change it and run it to save. PostgreSQL materialized views can't be replaced, so **Show definition** only shows theirs. **Drop view** requires the exact name.
+- MongoDB supports creating, renaming and dropping collections. **Drop collection** requires the exact name. The rename command requires permission on the admin database and will not replace an existing collection.
+
+### Table maintenance
+
+Open the table menu or search the command palette. These actions target PostgreSQL and MySQL base tables.
+
+- **Duplicate table** creates an empty table with `LIKE` or copies all queryable rows with `CREATE TABLE AS SELECT`. The data copy does not preserve source keys, indexes or constraints. PostgreSQL serial defaults on structure copies can share a sequence with the original.
+- **Empty table** deletes every row with `TRUNCATE` after you type the exact name. PostgreSQL can also start automatic numbering over; MySQL always does.
+- **Drop table** requires the exact name before execution. No automatic cascade is requested, so the server refuses while other objects depend on the table.
+- **Import CSV** appends UTF-8 comma-separated data with a header. Map or skip columns, choose how to treat empty fields and preview up to ten records. Each file is limited to 5 MiB, 5,000 rows and 256 columns, subject to the request size limit. Inserts run in a single transaction. MySQL requires InnoDB.
+- **Query history** (⌘ / Ctrl + Shift + H) keeps up to 100 manual runs in memory, including any sensitive values in the text. Search, copy, reopen in a new tab or clear the session. Reopening does not execute the statement.
+
+## Connect a database
+
+Click **+** next to **Explorer**, select an engine, and enter the host, port, username, password, and database under **Enter details**. MongoDB also accepts a login database. The name is optional; Brrr suggests one from the database and host.
+
+Alternatively, choose **Paste a connection string**. Brrr picks the engine from the string. This field displays the complete string, including any credentials.
+
+| Engine | Example connection string |
+| --- | --- |
+| PostgreSQL | `postgresql://user:password@localhost:5432/mydb` |
+| MySQL | `mysql://user:password@localhost:3306/mydb` |
+| MongoDB | `mongodb://localhost:27017` |
+
+Click **Test connection**, then **Save & connect**. Click a database in the explorer to list its tables on the **Objects** tab, which always comes first. On PostgreSQL, open a schema. Select a table there to edit or drop it, or double-click to open it. Use **New query** in the title bar to write a query on the selected database. The highlighted database is the one new queries use. PostgreSQL lists non-template databases that allow connections and grant your role CONNECT, with the initial database first. Each tab keeps its own database selection.
+
+### Connection options
+
+- **Connect through SSH** — Enter the SSH host, port, and user. Authenticate with a password or a private key file and optional passphrase. Supply a trusted `SHA256:…` host key fingerprint or use an existing entry in `~/.ssh/known_hosts`. The database address must be reachable from the SSH server.
+- **Secure connection** — Turn on verified TLS to require encryption and server identity verification. The server name defaults to the database host. Provide a PEM CA file for a private trust root and a client certificate and key for mutual TLS. SSH and TLS can be combined.
+- **Limits** — Set the connection timeout (1–30 seconds) and pool limit (1–100 connections).
+
+Brrr stores connection secrets in the OS keyring (`keyring` crate via Secret Service on Linux, Keychain on macOS, and Credential Manager on Windows) when available. Otherwise the settings last for the session. Profile names, driver types and folder names are stored locally in `connections.json` (`0600`). Keep referenced keys and certificates at their original paths.
+
+## Work with data
+
+- **SQL** — Press **Cmd + Enter** on macOS or **Ctrl + Enter** on Windows and Linux to run the selection or the entire editor. Each execution uses a separate SQL session. Transactions and temporary tables do not carry over between runs.
+- **MongoDB** — Select a collection and enter a JSON filter such as `{"status":"active"}` in **Find filter** mode. Switch to **Database command** to run a command such as `{"ping":1}`. Select a document to inspect its JSON, fields or tree.
+- **Explorer** — Press **/** outside the editor to filter objects. Select a table or collection to preview its data, then use the arrows below the grid to change pages.
+- **Files** — Open or save SQL and JSON files from the editor toolbar. **Export CSV** saves the current grid, including only the visible page of a preview.
+
+SQL queries and MongoDB finds return up to **500 rows or documents** per run. Database operations have a 30-second timeout.
+
+## Build installers
+
+Run `bun run dist` (or `bun run tauri:build`) on the target OS after `bun install --frozen-lockfile`. The build typechecks and bundles the UI, compiles the Rust Tauri app (`src-tauri/`), and writes packages to `src-tauri/target/release/bundle/`.
+
+| Platform | Package |
+| --- | --- |
+| macOS | DMG |
+| Windows | NSIS installer (.exe) and MSI |
+| Linux | Debian package (.deb), RPM (.rpm), and AppImage |
+
+To build all platforms, run [CI](.github/workflows/ci.yml) manually in GitHub Actions or push to `main` / a version tag matching `v*`. Download the artifacts from the workflow run. The workflow builds separate macOS packages for Apple Silicon and Intel.
+
+## Code layout
+
+- [src-tauri/engine/](src-tauri/engine/) is the pure-Rust database engine (`connection.rs`, `ssh.rs`, `server.rs`, `workspace.rs`, `profiles.rs`, `types.rs`).
+- [src-tauri/src/main.rs](src-tauri/src/main.rs) is the Tauri v2 desktop shell exposing IPC commands for queries, profiles, native dialogs, CSV export, and window actions.
+- [ui/](ui/) contains the React workspace, unified 4-level Explorer tree, and CodeMirror editor. Edit `main.tsx`, `app.css`, and `index.html`. Running `bun run start` regenerates the bundles.
+
+## Contributing
+
+Contributions are welcome. Before opening a pull request:
+
+1. Fork the repository and create a branch from `main`.
+2. Follow the setup in [Run locally](#run-locally) to install dependencies (`bun install --frozen-lockfile`).
+3. Make focused changes and add or update tests for the behavior you touch.
+4. Run the checks that CI expects:
+
+   ```sh
+   bun run check
+   cargo fmt --manifest-path src-tauri/engine/Cargo.toml -- --check
+   cargo clippy --manifest-path src-tauri/engine/Cargo.toml --all-targets -- -D warnings
+   cargo check --manifest-path src-tauri/Cargo.toml
+   ```
+
+   A Husky pre-commit hook also runs `lint`, `typecheck`, `test`, `cargo fmt --check`, and `tauri:test` automatically when you commit.
+5. If you changed UI or connection flows, verify manually with `bun run start`.
+6. Open a pull request against `main` and fill out the [PR template](.github/pull_request_template.md).

@@ -5,7 +5,7 @@
 <p align="center"><strong>See which apps use your connection. Set the limits that matter.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/SysAdminDoc/OpenNetLimit/releases/latest"><img alt="Version 1.2.0" src="https://img.shields.io/badge/version-1.2.0-27C7F3?style=flat-square"></a>
+  <a href="https://github.com/SysAdminDoc/OpenNetLimit/releases/latest"><img alt="Version 1.3.1" src="https://img.shields.io/badge/version-1.3.1-27C7F3?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-4BE5A2?style=flat-square"></a>
   <img alt="Windows 10 and 11" src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0A84FF?style=flat-square">
   <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10.0-6D4AFF?style=flat-square">
@@ -62,9 +62,9 @@ Use it when a download is wrecking a call or when a background app is chewing th
 
 ## Download
 
-Most people want the installer, `OpenNetLimit-v1.2.0-setup-win-x64.exe`. It sets up the service and a Start menu entry. The ZIP holds the same build for running from a folder you pick. Both are self-contained Windows x64 builds, so you don't need to install .NET. They don't run on Arm PCs, since WinDivert has no Arm driver, and the installer says so.
+Most people want the installer, the file that ends in `-setup-win-x64.exe`. It sets up the service and a Start menu entry. The ZIP holds the same build for running from a folder you pick. Both are self-contained Windows x64 builds, so you don't need to install .NET. They don't run on Arm PCs, since WinDivert has no Arm driver, and the installer says so.
 
-[Download OpenNetLimit 1.2.0](https://github.com/SysAdminDoc/OpenNetLimit/releases/latest)
+[Download the latest release](https://github.com/SysAdminDoc/OpenNetLimit/releases/latest)
 
 Every download has a SHA-256 checksum file beside it. Check the file against it if you got it anywhere other than this repository.
 
@@ -76,11 +76,11 @@ Once a day the app asks GitHub whether there's a newer release. When there is, a
 2. Open OpenNetLimit from the Start menu, or leave the box at the end of setup ticked.
 3. Right-click an application in the traffic list to set or remove its limit.
 
-Changing limits and rules takes administrator rights. If the status bar says Read-only, select **Restart as Administrator** next to it or at the top of the right-click menu.
+Changing limits and rules takes administrator rights. If the status bar says Read-only, select **Restart as administrator** next to it or at the top of the right-click menu.
 
 The service starts with Windows. Uninstall it from Settings > Apps like any other program. Your rules and traffic history in `%ProgramData%\OpenNetLimit` stay where they are.
 
-From the ZIP instead: extract it to a permanent folder, run `./Install-Service.ps1` from an Administrator PowerShell window in that folder, then launch `OpenNetLimit.UI.exe`. `./Uninstall-Service.ps1` removes the service.
+From the ZIP instead: extract it to a permanent folder, run `./Install-Service.ps1` from an Administrator PowerShell window in that folder, then launch `OpenNetLimit.UI.exe`. The script copies the service to `C:\Program Files\OpenNetLimit Service`, where only administrators can change it. `./Uninstall-Service.ps1` removes the service and that copy.
 
 ### Driver trust note
 
@@ -93,7 +93,7 @@ OpenNetLimit loads the signed WinDivert kernel driver, so Windows requires admin
 1. Find the app in the **Applications** list on the **Real-time** tab.
 2. Type a download or upload limit in KB/s into its row and press Enter. Leave a box empty for no limit in that direction.
 
-The rule applies right away and keeps applying after the app restarts. Clearing both boxes takes the limit off. **Block** in the same row cuts the app off the network, and its limit is kept for when you unblock it. The arrow at the start of a row shows the connections the app has open right now, with where each one goes, its protocol and how fast it's moving. Right-click a row for a preset limit from 128 KB/s to 5 MB/s, Block, the **Set Bandwidth Limit** dialog and everything else. Select several rows first to change them all at once. The tray icon's tooltip counts the limits in force, and the tray lets you know when the engine stops or a data cap runs out. OpenNetLimit won't block or limit system-critical Windows processes.
+The rule applies right away and keeps applying after the app restarts. Clearing both boxes takes the limit off. **Block** in the same row cuts the app off the network, and its limit is kept for when you unblock it. The arrow at the start of a row shows the connections the app has open right now, with where each one goes, its protocol and how fast it's moving. Right-click a row for a preset limit from 128 KB/s to 5 MB/s, Block, **Set limit** and everything else. Select several rows first to change them all at once. The tray icon's tooltip counts the limits in force, and the tray lets you know when the engine stops or a data cap runs out. OpenNetLimit won't block or limit system-critical Windows processes.
 
 Windows Update, Delivery Optimization and other Windows services run inside `svchost.exe`, so the list shows each svchost with the services in it, like `svchost (BITS)`. A limit on one of those goes on the service, so you set it from the right-click menu instead of the row, and it follows the service if Windows restarts it in another svchost. When several services share one svchost, the dialog asks which one and names the others the limit will slow too. A svchost running DNS, DHCP, RPC, the firewall, the connection sharing behind Mobile Hotspot and WSL, or another service Windows needs to stay online is never limited, and its row says why.
 
@@ -113,19 +113,21 @@ Windows' own programs, svchost, OpenNetLimit itself and traffic that stays on th
 
 ### Manage rules and alerts
 
-The **Rules** tab lists every rule the service applies. **Add rule** opens a form where you pick the app by name or full path, or a Windows service by its short name (`BITS`, `DoSvc`, `wuauserv`), then limit or block it. You can keep a rule to certain hours and days, or give it a daily, weekly or monthly data cap that blocks or slows the app once it's used up. The cap keeps counting through restarts and reboots. Turning a rule off keeps it for later, and turning it back on starts its data cap over. **Undo** brings back one you deleted, with the data it had already used. The form's **Network** section keeps a rule to a metered connection, to networks you name, or both, and **Add current network** fills in the one you're on. The rule turns on a few seconds after the PC joins one of them and off a few seconds after it leaves.
+The **Rules** tab lists every rule the service applies. **Add rule** opens a form where you pick the app by name or full path, or a Windows service by its short name (`BITS`, `DoSvc`, `wuauserv`), then limit or block it. You can keep a rule to certain hours and days (Friday from 22:00 to 06:00 runs until Saturday morning), or give it a daily, weekly or monthly data cap that blocks or slows the app once it's used up. The cap keeps counting through restarts and reboots. Turning a rule off keeps it for later, and turning it back on starts its data cap over. **Undo** brings back one you deleted, with the data it had already used. The form's **Networks** section keeps a rule to a metered connection, to networks you name, or both, and **Add current network** fills in the one you're on. The rule turns on a few seconds after the PC joins one of them and off a few seconds after it leaves.
 
 **Export** saves your rules to a JSON file and **Import** loads one, on this PC or another. Import also reads the `rules.json` the service keeps in `%ProgramData%\OpenNetLimit`, which it saves every time a rule changes. The alerts list under the rules tells you when an app, or every app, goes over a speed you pick. Changing rules or alerts needs the app running as administrator.
 
 ### Check traffic history
 
-Open **History**, choose a process or keep **All**, then switch between hourly and daily totals. **Export** saves what the chart shows as a CSV file with times in your time zone. Data stays in `%ProgramData%\OpenNetLimit\traffic.db`.
+Open **History**, pick an app or keep **All apps**, then switch between the last 24 hours, 7 days and 30 days. **Export** saves what the chart shows as a CSV file with times in your time zone. Data stays in `%ProgramData%\OpenNetLimit\traffic.db`.
 
 ### Pause for games
 
 Some kernel anti-cheat systems, Riot Vanguard and Call of Duty's Ricochet among them, won't run while any packet driver is loaded. Right-click the tray icon and choose **Pause for games**. Filtering stops and the WinDivert driver unloads. A notification tells you when nothing from OpenNetLimit is left loaded. If another program has WinDivert open too, the notification names it, and the driver unloads on its own once that program closes. Choose **Resume** when you're done playing. If that other program is still holding the driver, it stays paused and tells you why. Both need the app running as administrator, the same as changing a rule.
 
 A pause ends when the service restarts. Check **Stay paused after restart** to keep it paused through reboots until you resume. Vanguard can still ask for a restart if it saw the driver before you paused. Turn on **Stay paused after restart** first, then restart Windows, and the driver won't load at all.
+
+To skip the clicking, open **Settings** and list your games under **Pause while any of these programs runs**. Filtering then stops when one of them starts and comes back once the last one closes.
 
 ### Use the command line
 
@@ -144,6 +146,8 @@ A pause ends when the service restarts. Check **Stay paused after restart** to k
 ./onl.exe selftest
 ./onl.exe pause --stay-paused
 ./onl.exe resume
+./onl.exe auto-pause add VALORANT-Win64-Shipping
+./onl.exe profile use Gaming
 ./onl.exe diagnose
 ./onl.exe api-key set --generate
 ```
@@ -198,7 +202,7 @@ Pull requests for new languages are welcome.
 | `OpenNetLimit.Engine` | WinDivert interception, flow tracking, and packet scheduling |
 | `OpenNetLimit.CLI` | Scriptable access to status, rules, history, groups, and quotas |
 
-Persistent state lives in `%ProgramData%\OpenNetLimit`. The UI talks to the service over a local named pipe. Any local user can read from it, and changing rules takes administrator rights.
+Persistent state lives in `%ProgramData%\OpenNetLimit`. The service locks that folder when it starts, so any user of the PC can read what's in it but only administrators can change it. A file another account put there gets renamed to end in `.untrusted` and isn't used, apart from a GeoIP database or a webhook manifest, which stay. The UI talks to the service over a local named pipe. Any local user can read from it, and changing rules takes administrator rights. Connections to it from other PCs are closed.
 
 ## Documentation
 

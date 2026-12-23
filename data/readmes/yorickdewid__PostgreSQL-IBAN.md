@@ -1,15 +1,17 @@
-![C/C++ CI](https://github.com/yorickdewid/PostgreSQL-IBAN/workflows/C/C++%20CI/badge.svg)
+[![C/C++ CI](https://github.com/yorickdewid/PostgreSQL-IBAN/actions/workflows/c-cpp.yml/badge.svg)](https://github.com/yorickdewid/PostgreSQL-IBAN/actions/workflows/c-cpp.yml)
 
 # PostgreSQL IBAN
 PostgreSQL IBAN extension that can verify International Bank Account Numbers.
 This ensures that only valid bank account numbers are stored.
 
-Supported PostgreSQL versions: 14, 15, 16, 17 and 18.
+Supported PostgreSQL versions: 14, 15, 16, 17, 18 and 19.
 
 ### Install
 
 From source: `make && sudo make install`, then `CREATE EXTENSION iban;` (see Building below).
 From PGXN: `pgxn install iban` (requires the PostgreSQL development files and a C++17 compiler).
+
+The extension is marked `trusted = true`, so any database owner (with `CREATE` privilege on the database) can run `CREATE EXTENSION iban;` without needing superuser rights.
 
 ### Example
 ```sql
@@ -62,11 +64,12 @@ SELECT 'KZ86125KZT5004100100'::iban::text;
   `UPDATE t SET account = account::text::iban;`
 * The check digits (positions 3 and 4) must be digits.
 * Binary input (`COPY ... (FORMAT binary)`) is validated and normalised the same way as text input.
+* On PostgreSQL 16 and newer, soft input errors are supported (`pg_input_is_valid`, `pg_input_error_info`, and `COPY ... ON_ERROR`).
 * An error message repeats at most the first 40 bytes of the rejected value.
 
 ### Supported countries
 
-104 countries: every country of the SWIFT IBAN registry (ISO 13616, release 99, December 2024) plus 15
+104 countries: every country of the SWIFT IBAN registry (ISO 13616, release 103, September 2026) plus 15
 that are in use but not in that registry: AO, BF, BJ, CG, CI, CM, CV, DZ, GA, IR, MA, MG, ML, MZ and SN.
 The latter are kept on purpose and marked in `iban.cpp`.
 

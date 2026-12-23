@@ -8,6 +8,7 @@
 [![Shell](https://img.shields.io/badge/shell-Tauri_2-orange)](./src-tauri/tauri.conf.json)
 [![Backend](https://img.shields.io/badge/backend-Rust-red)](./crates/ols-core)
 [![Protocol](https://img.shields.io/badge/protocol-MCP_stdio-purple)](./docs/MCP.md)
+[![Listed on Rustyard](https://rustyard.store/badge.svg)](https://rustyard.store/apps/ols/)
 
 **OLS** (Open Local Server) is an all-in-one local development environment for Windows engineered for native performance, broad runtime coverage, complete version flexibility, and full extensibility. Every project gets isolated runtimes, its own local domain, and trusted local HTTPS without manual system configuration or virtual machine overhead.
 

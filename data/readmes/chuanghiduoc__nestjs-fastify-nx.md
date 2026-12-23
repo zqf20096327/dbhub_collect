@@ -85,7 +85,7 @@ If you've ever shipped a Node service to production, you've written this code al
 - **Better Auth (cookie sessions, scrypt hashing)** with WebSocket session reuse via a custom Socket.io adapter.
 - **Tenant self-service out of the box** — custom roles, teams, invitations, in-app notifications, feature flags with deterministic rollout, legal-terms acceptance, and session/device revocation, all behind the same permission model.
 - **API keys for machine-to-machine access** — SHA-256 digest at rest, scopes that can never exceed the issuer's own permissions, and routes that opt in explicitly.
-- **REST (OpenAPI/Swagger) + GraphQL (Mercurius) + Socket.io** all running on the same Fastify instance, with Redis pub/sub for cross-pod broadcast.
+- **REST (OpenAPI/Swagger) + GraphQL (Mercurius) + Socket.io** all running on the same Fastify instance, with a Redis adapter that reaches the sockets of every pod. The gateway authenticates each socket and joins it to the room `user:<id>`. The boilerplate itself does not send an event to that room.
 - **BullMQ + Bull Board** UI mounted behind admin auth; transactional outbox pattern wires domain events to durable jobs.
 - **OpenTelemetry + Sentry + Prometheus `/metrics`** — traces, errors, and Prometheus-scrapeable metrics out of the box.
 - **Production Dockerfiles** pinned by SHA256 digest, non-root, tini PID 1, npm CLI vendored stripped, healthchecks via Node `http`.
@@ -206,12 +206,13 @@ For deeper setup steps see [docs/getting-started.md](docs/getting-started.md).
 ```bash
 # Workspace
 pnpm nx graph                       # interactive dependency graph
-pnpm nx affected -t lint test build typecheck --base=origin/main   # CI parity
+pnpm gate                              # CI parity
 pnpm nx run-many -t test            # all projects
 
 # Single project
 ./scripts/dev.sh                    # hot reload: infra in Docker + api on host (nx watch + serve)
-pnpm nx serve api                   # build once then spawn Node (@nx/js:node, no HMR)
+pnpm nx serve api                   # build once then spawn Node (@nx/js:node, no HMR); the DATABASE_URL
+                                    # in .env is the owner, so row-level security is off here
 pnpm nx test api                    # vitest
 pnpm nx build api --configuration=production
 
@@ -278,7 +279,7 @@ Defense-in-depth across five layers — every layer runs locally and gates CI:
 | Secrets        | Gitleaks      | lefthook pre-push (full history)  | `ci.yml` (`secret-scan`)      |
 | Dependencies   | OSV-Scanner   | `scripts/security/scan-deps.sh`   | `ci.yml` (`dep-scan`)         |
 | SAST           | Semgrep       | `scripts/security/scan-sast.sh`   | `ci.yml` (`sast`)             |
-| Container CVEs | Trivy         | `scripts/security/scan-images.sh` | `release.yml`                 |
+| Container CVEs | Trivy         | `scripts/security/scan-images.sh` | `release.yml`, nightly        |
 | Supply chain   | Cosign + SLSA | `scripts/security/sign-images.sh` | `release.yml` (sign + attest) |
 
 Production images are signed with **keyless OIDC via Sigstore Fulcio**, ship with **SBOM + max-mode SLSA provenance** attestations, and `release.yml` publishes no tag until the Trivy scans of both images pass. Run the full local audit with `./scripts/security/scan-all.sh`.
@@ -312,11 +313,9 @@ pnpm nx run-many -t test --parallel=3
 
 ## Release & Deployment
 
-```bash
-git tag v1.2.3 && git push origin v1.2.3
-```
-
-Triggers `release.yml`, which per app:
+Run the **Version and Tag** workflow. Then open and merge the release pull request that it prepares.
+`tag-release.yml` tags the merged commit and calls `release.yml`. A tag that you push by hand
+publishes nothing. For each app, `release.yml`:
 
 1. Builds the image into the runner's local daemon — nothing published yet.
 2. Gates on Trivy (HIGH/CRITICAL, fixable only). A failing scan publishes nothing, so a
@@ -331,8 +330,7 @@ deployment-specific (your environment owns its DB credentials and rollout mechan
 deliberately not wired into CI: pull the published tag, run the migration image against your
 database, then restart the services. See [docs/deployment.md](./docs/deployment.md).
 
-Verify a published tag locally. The image tag has no leading `v`. Use `@refs/tags/v1.2.3` in place of
-`@refs/heads/main` if a person pushed the Git tag, as in the command above:
+Verify a published tag locally. The image tag has no leading `v`:
 
 ```bash
 COSIGN_IDENTITY="https://github.com/chuanghiduoc/nestjs-fastify-nx/.github/workflows/release.yml@refs/heads/main" \
@@ -355,6 +353,7 @@ Full flow: [docs/deployment.md](docs/deployment.md).
 - [Troubleshooting](docs/troubleshooting.md) — known issues, debug tips
 - [Runbook](docs/runbook.md) — ops runbook: outbox, DLQ, leaked API keys, missing notifications, backups
 - [Code Standards](docs/code-standards.md) — logging, error handling, DTOs, boundary rules
+- [Start a project from this boilerplate](docs/forking.md) — what to declare, frozen migrations, how to merge a new version
 - [Scaling to services](docs/scaling-to-services.md) — what is ready to split out, and in what order
 - [API Reference](http://localhost:3000/docs) (Scalar, dev only)
 

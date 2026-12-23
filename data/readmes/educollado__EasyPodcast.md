@@ -1,6 +1,6 @@
 # EasyPodcast
 
-[![Versión](https://img.shields.io/badge/versión-2.3.0-blue)](https://github.com/educollado/EasyPodcast/releases/latest)
+[![Versión](https://img.shields.io/badge/versión-2.4.0-blue)](https://github.com/educollado/EasyPodcast/releases/latest)
 [![PHP](https://img.shields.io/badge/PHP-8%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/)
 [![SQLite](https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 [![Docker](https://img.shields.io/badge/Docker-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/educollado/EasyPodcast/pkgs/container/easypodcast)
@@ -28,24 +28,16 @@ La forma más sencilla de instalar EasyPodcast: un único archivo PHP que descar
 |---|---|
 | PHP | 8.0+ |
 | Extensiones PHP | `pdo_sqlite`, `sqlite3`, `fileinfo`, `xmlwriter`, `zip`, `gd`, `curl` |
-| Servidor | Apache con `mod_rewrite` |
+| Servidor | HTTPS y Apache con `mod_rewrite` |
 | Directorio de instalación | Escribible por el servidor web |
 
 **Pasos**
 
-1. Descarga `instalar.php` del repositorio [EasyPodcast-Installer](https://github.com/educollado/EasyPodcast-Installer) y súbelo al directorio raíz de tu servidor web (debe estar vacío o ser el único archivo).
+1. Abre la [página de instalación de EasyPodcast](https://www.easypodcast.eu/es/#instalar), introduce la dirección HTTPS de tu sitio y descarga un solo archivo, `instalar.php`.
+2. Sube el archivo por FTP a la raíz del sitio. Mantén abierta la página de descarga y pulsa **Abrir el asistente** después de subirlo.
+3. Sigue las comprobaciones y confirma la instalación. Abre el panel desde el mismo navegador para elegir el usuario y la contraseña del primer administrador.
 
-2. Abre el instalador en tu navegador:
-   ```
-   https://tu-dominio.com/instalar.php
-   ```
-
-3. Sigue los tres pasos del asistente:
-   - **Compatibilidad** — verifica que el servidor cumple todos los requisitos.
-   - **Directorio** — comprueba si el directorio está limpio.
-   - **Instalación** — descarga y extrae la última release de EasyPodcast y crea la base de datos.
-
-4. Al finalizar serás redirigido al panel de administración (`/admin.php`).
+La descarga personalizada permite completar el alta con FTP y navegador. Para el archivo genérico abierto directamente desde el navegador, consulta el [código de instalación configurado en PHP](SERVIDORES_WEB.md#alta-inicial-y-proxies-de-confianza).
 
 > **Seguridad:** el instalador intenta borrarse a sí mismo al completarse. Si no pudo eliminarse, **borra `instalar.php` manualmente** antes de usar la aplicación.
 
@@ -72,7 +64,7 @@ chmod 664 podcast.sqlite feed.xml favicon.ico
 
 **4. Primer acceso**
 
-Abre `/admin.php`, crea el administrador y configura el canal en `Gestión del Podcast`.
+Configura [`PODCAST_SETUP_TOKEN` en el entorno de PHP](SERVIDORES_WEB.md#alta-inicial-y-proxies-de-confianza). Abre `/admin.php`, introduce el código para crear el administrador y configura el canal en **Gestión del Podcast**.
 
 **5. Comprobaciones**
 
@@ -91,10 +83,11 @@ Abre `/admin.php`, crea el administrador y configura el canal en `Gestión del P
 ```bash
 # Descargar el compose y levantar
 curl -O https://github.com/educollado/EasyPodcast/releases/latest/download/docker-compose.yml
+export PODCAST_SETUP_TOKEN="$(openssl rand -hex 32)"
 docker compose up -d
 ```
 
-Abre `http://localhost:8080/admin.php` y crea el primer administrador. La base de datos se inicializa automáticamente.
+Abre `http://localhost:8080/admin.php` y crea el primer administrador con el código de `PODCAST_SETUP_TOKEN`. La base de datos se inicializa automáticamente. Tras completar el alta, retira el código de la configuración. Las instalaciones con una cuenta creada pueden seguir usando su login habitual.
 
 O con `docker run`:
 
@@ -102,14 +95,17 @@ O con `docker run`:
 docker run -d \
   --name easypodcast \
   -p 8080:80 \
-  -v $(pwd)/data/db:/var/www/html/data \
+  -e PODCAST_DB_PATH=/var/lib/easypodcast/podcast.sqlite \
+  -e PODCAST_BACKUP_DIR=/var/lib/easypodcast/backups \
+  -e PODCAST_SETUP_TOKEN \
+  -v $(pwd)/data/db:/var/lib/easypodcast \
   -v $(pwd)/data/audios:/var/www/html/audios \
   -v $(pwd)/data/images:/var/www/html/images \
   -v $(pwd)/data/cache:/var/www/html/cache \
-  ghcr.io/educollado/easypodcast:2.3.0
+  ghcr.io/educollado/easypodcast:latest
 ```
 
-La etiqueta `2.3.0` fija esta release; usa `latest` si prefieres seguir automáticamente la versión estable más reciente. Ambas imágenes se publican para `linux/amd64` y `linux/arm64` sobre una base PHP/Apache fijada a una versión concreta, no sobre una etiqueta flotante. Así las actualizaciones de seguridad del contenedor pasan a ser cambios explícitos y revisables.
+Puedes fijar una versión concreta con su etiqueta numérica. Las imágenes se publican para `linux/amd64` y `linux/arm64` sobre una base PHP/Apache fijada a una versión concreta.
 
 ## Otros servidores HTTP
 

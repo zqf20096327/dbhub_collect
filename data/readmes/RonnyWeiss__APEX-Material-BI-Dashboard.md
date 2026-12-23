@@ -22,7 +22,7 @@ https://oracleapex.com/ords/f?p=103428
 
 With this 2026 version everything is fully compatible: a customer just needs to import the plug-in (or import the updated version over an existing installation) and everything works — there is no per-page, per-region or per-item migration step. Existing settings keep working unchanged: every region attribute and every `configJSON` section from older versions is still read, an explicit `null` still means "use the next layer", and the engine feature-detects the APEX version (modern region API on 21.2+, legacy `apexrefresh` trigger below that), so the same import serves old and new APEX.
 
-**Recommended: remove hardcoded chart padding and let the engine calculate it.** Charts now compute their padding from the real label geometry — widest y label on the left, y2 labels on the right only when a y2 axis is shown, rotated/multiline x-label extent at the bottom — instead of fixed numbers, so the plot area uses exactly the space that is free and adapts when the labels change (locale, longer values, resize). Hardcoded padding keeps working (a number always wins for its side), but we recommend removing all of them: set the four padding sides to `null` — or simply omit them — in `Charts configJSON` (region path `d3JSchart.padding.bottom/left/right/top`) or per item in `itemConfig` (`paddingBottom`, `paddingLeft`, `paddingRight`, `paddingTop`). The calculation then fills every side automatically; see the "Chart — padding" table below for the per-side contract.
+**Recommended: remove hardcoded chart padding and let the engine calculate it.** Charts now compute their padding from the real label geometry — widest y label on the left (types without a left y axis — bullet, heatmap, sankey — get the standard margin there instead), y2 labels on the right only when a y2 axis is shown, rotated/multiline x-label extent at the bottom — instead of fixed numbers, so the plot area uses exactly the space that is free and adapts when the labels change (locale, longer values, resize). Hardcoded padding keeps working (a number always wins for its side), but we recommend removing all of them: set the four padding sides to `null` — or simply omit them — in `Charts configJSON` (region path `d3JSchart.padding.bottom/left/right/top`) or per item in `itemConfig` (`paddingBottom`, `paddingLeft`, `paddingRight`, `paddingTop`). The calculation then fills every side automatically; see the "Chart — padding" table below for the per-side contract.
 
 Hint — the auto-padding parameter: `autoPaddingMargin` (region `d3JSchart.autoPaddingMargin`, per item `autoPaddingMargin`, default `10`) adds a configurable breathing room to every automatically computed side; tune it up if the computed padding feels too tight for your theme. A numeric side still overrides the calculation for that one side, so you can keep auto padding everywhere except where you deliberately want a fixed value.
 
@@ -30,7 +30,7 @@ Hint — canvas rendering for dense charts: axis charts are drawn on canvas by d
 
 ## License
 
-SPDX-License-Identifier: MIT
+SPDX-License-Identifier: MIT License with Open-Weights AI Clause
 Copyright (c) 2026 Ronny Weiss
 
 See [LICENSE](LICENSE) for details.
@@ -44,12 +44,12 @@ See [LICENSE](LICENSE) for details.
 
 ## Development Process
 
-This repository was built with local AI assistance using **Ollama**
+**AI Disclosure**: Parts of this repository were developed with the assistance of locally hosted, open-weights AI models. All code has been reviewed and tested by the maintainer.
 
 The process follows a **"Senior Vibe Engineer"** workflow:
 - Code generation is step-by-step and context-aware.
-- Every line of code is manually reviewed by the author before merging.
-- No "raw" LLM dumps — strict adherence to Oracle best practices and project security standards.
+- Every line of code is manually reviewed by the author before every commit.
+- No "raw" LLM dumps — strict adherence to best practices and project security standards.
 - Manual and automated testing
 
 ## Refreshing the dashboard programmatically (APEX region API)
@@ -154,7 +154,7 @@ Every root setting below also exists as a flat per-item key of the same name (fo
 | `color` | text | `"inherit"` | Default text color of an item card |
 | `boxShadow` | boolean | `0` | Drop shadow on the item card |
 | `itemClasses` | text | `"my-class"` | A CSS class added to every item card, so you can style items from your application |
-| `isSortable` | boolean | `0` | Allow drag-and-drop reordering of the items |
+| `isSortable` | boolean | `0` | Allow drag-and-drop reordering of the items — arrow keys reorder the focused item while sorting is enabled (RTL-aware), the order persists from the `sortorder` event |
 | `footprint` | boolean | `1` | Show the plug-in credit line under the dashboard |
 | `refresh` | number | `30` | Refresh the whole dashboard every N seconds; `0` switches auto-refresh off |
 | `items2Submit` | text | `"chart1,clock1"` | Comma-separated item IDs your application reads back for its own save logic |
@@ -205,7 +205,7 @@ The chart type is per-item only (`type`); everything else exists in both spellin
 
 | Setting (region `d3JSchart`) | Per-item name | Type | Possible values / example | What it does |
 |------------------------------|---------------|------|---------------------------|--------------|
-| — | `type` | text | `area-spline`, `area-line`, `area-step`, `area-spline-range`, `area-line-range`, `area-step-range`, `line`, `spline`, `step`, `bar`, `scatter`, `pie`, `donut`, `gauge`, `polar`, `radar`, `treemap`, `funnel`, `bubble`, `candlestick` | The kind of chart that is drawn |
+| — | `type` | text | `area-spline`, `area-line`, `area-step`, `area-spline-range`, `area-line-range`, `area-step-range`, `line`, `spline`, `step`, `bar`, `scatter`, `pie`, `donut`, `gauge`, `polar`, `radar`, `treemap`, `funnel`, `bubble`, `candlestick`, `boxplot`, `bullet`, `heatmap`, `sankey` | The kind of chart that is drawn |
 | `chartTitle` | `chartTitle` | text | `null` | Title drawn inside the chart |
 | `background` | `background` | text | `null` | Background of the plot area |
 | `transitionDuration` | `transitionDuration` | number | `2000` | Animation length in milliseconds when new data arrives |
@@ -228,6 +228,8 @@ Leave a side `null` and the dashboard computes it from the labels; a number fixe
 | `padding.right` | `paddingRight` | number | `40`, `null` | Padding right of the plot |
 | `padding.top` | `paddingTop` | number | `40`, `null` | Padding above the plot |
 
+Note on the auto bottom: for `bullet`, `heatmap` and `sankey` (and charts with a hidden x axis) the computed bottom is the standard inset instead of the rotated-x-label extent — billboard draws these types' x information horizontally (bullet's numeric scale rows), inside the plot area (heatmap's category labels) or not at all (sankey), so a rotated-label band would stay empty inside the chart box.
+
 #### Chart — gauge
 
 | Setting (region `d3JSchart.gauge`) | Per-item name | Type | Possible values / example | What it does |
@@ -247,7 +249,7 @@ Leave a side `null` and the dashboard computes it from the labels; a number fixe
 |------------------------------|---------------|------|---------------------------|--------------|
 | `grid.x` | `gridX` | boolean | `1` | Grid lines for the x axis |
 | `grid.y` | `gridY` | boolean | `1` | Grid lines for the y axis |
-| `legend.show` | `legendShow` | boolean | `1` | Legend on/off (gauge and treemap carry no meaningful legend) |
+| `legend.show` | `legendShow` | boolean | `1` | Legend on/off (the demo catalog suppresses it for gauge, treemap, heatmap and sankey — their marks are value-/flow-colored, not series-colored) |
 | `legend.position` | `legendPosition` | text | `bottom`, `right`, `inset` | Where the legend sits (pie and donut read best on the right) |
 | `line.step` | `lineStep` | text | `step`, `step-after`, `step-before` | The stair shape of step and area-step charts |
 | `tooltip.show` | `tooltipShow` | boolean | `1` | Tooltip on/off |
@@ -292,6 +294,35 @@ Leave a side `null` and the dashboard computes it from the labels; a number fixe
 | `zoom.enabled` | `zoomEnabled` | boolean | `1` | Allow zooming the chart |
 | `zoom.type` | `zoomType` | text | `subchart`, `scroll`, `drag` | How the user zooms: a subchart below, the scroll wheel, or a drag selection |
 | `zoom.rescale` | `zoomRescale` | boolean | `0` | Re-fit the y axis while zooming |
+
+Note on per-type support: the subchart (and the scroll/drag zoom) applies to the axis-based chart types — billboard.js 4.2 draws no subchart for `boxplot`, `bullet`, `heatmap` or `sankey` whatever `zoomType` is (the arc family switches zoom off by engine design). For those four types the engine clamps `zoomType` to off and logs one console warning, so no reserved-but-empty subchart region can stay in the item box. `bullet`, `heatmap` and `sankey` carry no zoom at all in billboard 4.2 (no rescalable x axis / no axis) — the engine forces zoom off for them whatever the config says, silently (the clamp is silent because a zoom config on these types is simply ineffective, not wrong).
+
+#### Chart — regions
+
+Status range bands drawn behind the plot (billboard.js `regions`). One array per chart; each entry is one band:
+
+| Entry field | Type | Possible values / example | What it does |
+|------------|------|---------------------------|--------------|
+| `start` / `end` | text or number | `"Val 1"`, `3` | Band boundaries. On a category x axis (`x.type: category`) use the category values — the engine converts them to their category position, and the band covers the categories from `start` to `end` (both inclusive); on an indexed x axis use numbers. |
+| `status` | text | `warning`, `danger`, `info`, `success` | Semantic band color — maps to the theme's status colors (`--ut-status-*`, see "Theme variables"). Ignored when `class` is set. |
+| `class` | text | `"my-band"` | Raw CSS class for a custom fill — the escape hatch when the four status colors don't fit; the chart renders as SVG whenever regions are configured, so any page CSS can reach the band. |
+| `opacity` | number | `0.1` | Band fill opacity (default: the theme's region fill opacity). |
+| `label` | object | `{"text": "Warning", "rotate": true, "color": "#b71c1c"}` | Optional band label (billboard region label: `text`, `text.color`, `rotate`, …). The engine centers the label inside its band by default (fills `center: "x"` when only `text` is given — billboard would otherwise anchor it at the band's left edge, colliding with the y-axis title); an explicit `center`/`x`/`y` wins. |
+| `axis` | text | `x`, `y` | Axis the band spans (default `x`). |
+
+Region configuration lives in both spellings: the region `Charts configJSON` (`d3JSchart.regions`) and the per-item `itemConfig.regions` (per-item wins). A configured region list forces SVG rendering for that chart — canvas mode paints one flat fill and ignores per-band classes — so dense canvas charts pay the SVG cost only when they actually use regions.
+
+#### Chart — targets
+
+Reference values drawn as an overlay on the plot — not a billboard series, so they add no legend and no tooltip entry. `target` takes both shapes: a single number draws ONE horizontal line across the plot area; an array draws one tick mark per x category (index-aligned to the categories). Targets are also data-borne — individual rows may carry `target`/`targetColor`, and the data wins per category while the config channel fills the gaps. Scope: a category x axis (`x.type: category`) and a supported chart type (bar, line, spline, step, the area family, scatter, candlestick, boxplot); anything else logs ONE console warning and is ignored. A configured target forces SVG rendering for that chart.
+
+| Setting (region `d3JSchart`) | Per-item name | Type | Possible values / example | What it does |
+|------------------------------|---------------|------|---------------------------|--------------|
+| `target` | `target` | number or number[] | `150`, `[120, 140, 160]` | A number draws one horizontal line; an array draws one tick per x category |
+| `targetColor` | `targetColor` | text | `"#d9534f"`, `null` | Marker colour; `null`/empty resolves the theme's palette primary (`--ut-palette-primary`) at draw time |
+| `targetLabel` | `targetLabel` | text | `"Target"` | Label at the right end of the line (single-number shape only) |
+
+Target configuration lives in both spellings: the region `Charts configJSON` (`d3JSchart.target`) and the per-item `itemConfig.target` (per-item wins). The data-borne targets ride the rows themselves (`target`/`targetColor` fields — see "What each item type expects as data" below).
 
 ### Clock settings
 
@@ -391,7 +422,7 @@ Every setting that opens a link on click (`link` plus its target field) accepts 
 
 | `itemType` | Shape | Fields per row / object |
 |------------|-------|--------------------------|
-| `chart` | list of series | `seriesID` (required, names the series), `label`, `type`/`yAxis` (`y` or `y2`), `x` values (required), `y` values (required); candlestick adds `open`/`high`/`low`/`close`, area-range adds `high`/`mid`/`low`, bubble adds `z` (radius); optional `color`, `link`, `linkTarget`, `tooltip` |
+| `chart` | list of series | `seriesID` (required, names the series), `label`, `type`/`yAxis` (`y` or `y2`), `x` values (required), `y` values (required); candlestick adds `open`/`high`/`low`/`close`, area-range adds `high`/`mid`/`low`, bubble adds `z` (radius), boxplot adds the boxValues-prefixed flat quintile keys `boxValuesMin`/`boxValuesP25`/`boxValuesMedian`/`boxValuesP75`/`boxValuesP95`/`boxValuesMax` (the engine assembles them per cell); heatmap/sankey use the plain scalar shape — one row per y-category (seriesID) / source node, `x` = category / target node; optional `color`, `link`, `linkTarget`, `tooltip`, and the data-borne target fields `target`/`targetColor` (per-row reference values — see "Chart — targets") |
 | `calendar` | list of events | `title`, `start`, `end` (required); optional `color`, `textColor`, `link`, `linkTarget`, `details` (tooltip text) |
 | `map` | list of points | `radius`, `latitude`, `longitude`; optional `color`, `tooltip`, `link`, `linkTarget` |
 | `calendarheatmap` | list of days | `date` (ISO), `value` (drives the color scale); optional `color`, `link`, `linkTarget`, `tooltip` |
@@ -440,6 +471,17 @@ The variables that control the main parts of the dashboard:
 | `--ut-body-nav-background-color` / `--ut-body-nav-text-color` | `#302d2a` / `#fff` | The theme's navbar color pair — the dashboard reuses it for the billboard tooltip body/header and the engine tooltip background |
 | `--ut-body-text-color` | `#212121` | Clock label fill; billboard gauge min/max arcs and button glyphs |
 | `--a-button-border-radius` (and the `--a-button-*` family) | derived from `--ut-component-border-radius` | Corner rounding of the item corner options links; the `.t-Button` rules in bridge.css (harness navbar buttons) consume the rest of the family (background, hover, border, font size, padding) |
+
+### Chart region status colors
+
+| Variable | Harness default (bridge.css) | What it controls |
+|----------|------------------------------|------------------|
+| `--ut-status-warning` | `#d59e00` | Fill of chart region bands with `status: "warning"` (`.bida-chart-region--warning`, `css/items/charts.css`) |
+| `--ut-status-danger` | `#b71c1c` | Fill of chart region bands with `status: "danger"` |
+| `--ut-status-info` | `#4ea5d9` | Fill of chart region bands with `status: "info"` |
+| `--ut-status-success` | `#248347` | Fill of chart region bands with `status: "success"` |
+
+The four tokens feed the chart region bands only (see "Chart — regions" above). APEX Universal Theme defines its own status colors under different names — if your theme exposes them, map the tokens to yours (override the four variables on your page); the harness defaults are neutral stand-ins.
 
 ## Important clarification
 

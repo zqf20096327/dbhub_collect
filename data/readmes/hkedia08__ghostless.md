@@ -286,7 +286,7 @@ the extension keeps at most 10,000 active rate-limit keys, separate from account
 | `GET /api/companies` | Company directory and picker (`has_jobs`, `q`, `page`, `page_size`; up to 500 companies per page). |
 | `GET /api/ghost-index` | Public company ghost & freshness leaderboard (`sort`, `min_jobs`, `q`) |
 | `GET /check`, `POST /api/check-url` | Paste a Greenhouse, Ashby, Lever or SmartRecruiters posting. Only the official ATS API is queried; checks are limited to 20/minute per IP. Successful verdicts are cached for 10 minutes (up to 500 per process); errors are not cached. Returns a shareable `/check/{ats}/{slug}/{job_id}` path and verdict. Dates do not establish hiring intent. |
-| `GET /internships`, `GET /api/feed.xml?segment=internships&freshness=7d` | Student and new-grad radar and fresh-role RSS. The radar and URL receipts also support `/card.png`. |
+| `GET /internships`, `GET /api/feed.xml?segment=internships&freshness=7d` | Student and new-grad radar and RSS. The radar separates ≤7-day signals seen in the latest check from unconfirmed earlier listings. The radar and URL receipts also support `/card.png`. |
 | `GET /companies/{slug}/badge.svg`, `/report/badge.svg`, `/internships/badge.svg` | Embeddable freshness summaries. Company metrics: `grade`, `fresh`, `age`. |
 | `POST /api/alerts/subscribe` | Guest alerts by email, confirmed separately from Workspace, with one-click unsubscribe. |
 | `POST /api/company-requests` | Same-origin JSON `query` (company name or public careers URL); five submissions per minute per address. Up to five candidate receipt links. |
@@ -336,10 +336,13 @@ the single preferred public origin, not separately to each mirror. Optional
 The sitemap's `lastmod` is the current UTC rendering date for these dynamic pages,
 not the last successful ATS crawl or a job publication date.
 
-`vercel.json` disables framework detection and proxies `/` and all nested paths (including APIs, RSS and CSV)
+`vercel.json` removes a trailing slash on public navigation pages, company
+profiles and regional job hubs with a same-origin 308, retaining query strings.
+The redirects do not apply to APIs, sign-in, static assets or arbitrary paths.
+The proxy still rewrites `/` and nested paths (including APIs, RSS and CSV)
 to the fixed persistent Azure index at
 `https://ghostless.whitebeach-f6053e4d.centralindia.azurecontainerapps.io`.
-This is a rewrite, not a redirect: browser-local searches, tracker and resume remain
+The Azure hop is a rewrite, not a redirect: browser-local searches, tracker and resume remain
 on the visitor's Vercel origin. Existing Vercel browser data is not migrated to or
 deleted from another origin. An upstream failure stays a failure; no demo jobs or
 serverless cold-start crawl substitute for the live index. Deploy the backend changes
@@ -363,6 +366,18 @@ facets per board, deduplicated by requisition. Each Workday cluster runs one
 request at a time. The container installs `curl-cffi` via `requirements-saas.txt`;
 guest installs use HTTPX when it is absent. Both transports pin vetted public
 addresses and reject redirects. A challenge pauses that cluster, not the others.
+Within one scan, a Workday retry resumes at the interrupted page, not page one.
+The budget remains at most three 20-second attempts per board, not per page.
+Only fully validated pages contribute observations; a resumed window never closes
+unseen jobs. In operator logs, `Workday board=` records the catalog tenant,
+`outcome=retry` or `outcome=terminal`, attempt number, global/India window,
+offset, stage, reason and distinct validated count, not response text or URLs.
+`timeout` is an attempt timeout; `request_timeout` is a transport timeout.
+Validation reasons distinguish `invalid_total`, `changed_total`, `invalid_offset`,
+`invalid_count`, `invalid_path`, `invalid_title` and `unexpected_encoding`.
+Other invalid input is classified by stage, without recording the rejected value.
+Count only terminal records as exhausted checks. A terminal error may leave
+usable observations from earlier pages; see the [coverage rules](docs/data-dictionary.md).
 `30+d` is a lower bound, never an inferred publication date.
 The report excludes incomplete and failed checks from company rankings and
 platform comparisons. Company and region cards and public RSS collapse duplicate

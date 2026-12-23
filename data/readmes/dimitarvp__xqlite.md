@@ -3,14 +3,14 @@
 [![Hex version](https://img.shields.io/hexpm/v/xqlite.svg?style=flat)](https://hex.pm/packages/xqlite)
 [![Hexdocs](https://img.shields.io/badge/hex-docs-blue.svg)](https://hexdocs.pm/xqlite)
 [![Downloads](https://img.shields.io/hexpm/dt/xqlite.svg)](https://hex.pm/packages/xqlite)
-[![SQLite](https://img.shields.io/badge/SQLite-3.53.2-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/releaselog/3_53_2.html)
+[![SQLite](https://img.shields.io/badge/SQLite-3.55.0-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/releaselog/3_55_0.html)
 [![Build Status](https://github.com/dimitarvp/xqlite/actions/workflows/ci.yml/badge.svg)](https://github.com/dimitarvp/xqlite/actions)
 [![Coverage](https://coveralls.io/repos/github/dimitarvp/xqlite/badge.svg?branch=main)](https://coveralls.io/github/dimitarvp/xqlite?branch=main)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Choose SQLite, and stay with it, instead of Postgres when you do not truly need Postgres. xqlite is an Elixir library for SQLite that gives your application what staying takes: queries any process can cancel, errors with structured fields, backups of a live database, change capture, full-text search, and messages on commits, rollbacks, row changes and lock waits.
 
-Bundled SQLite 3.53.2 is compiled into the library, so there is nothing to install, and development, CI and production all run the same SQLite. The native layer is Rust, built on [rusqlite](https://crates.io/crates/rusqlite) and [Rustler](https://github.com/rusterlium/rustler). A value that xqlite or SQLite rejects comes back as `{:error, reason}`, and a panic in the Rust code raises in the calling process instead of taking the VM down. The [Security](guides/security.md#panic-freedom-and-where-it-ends) guide says where that guarantee ends.
+Bundled SQLite 3.55.0 is compiled into the library, so there is nothing to install, and development, CI and production all run the same SQLite. The native layer is Rust, built on [rusqlite](https://crates.io/crates/rusqlite) and [Rustler](https://github.com/rusterlium/rustler). A value that xqlite or SQLite rejects comes back as `{:error, reason}`, and a panic in the Rust code raises in the calling process instead of taking the VM down. The [Security](guides/security.md#panic-freedom-and-where-it-ends) guide says where that guarantee ends.
 
 For Ecto, see [xqlite_ecto3](https://github.com/dimitarvp/xqlite_ecto3), the adapter built on xqlite (in development).
 
@@ -38,7 +38,7 @@ end
 
 xqlite is pre-1.0, so its minor version carries breaking changes, and `~> 0.16.0` takes patch releases only. Each release of the Ecto adapter, xqlite_ecto3, pins one xqlite minor series, and its README names that series.
 
-Precompiled binaries cover macOS (ARM and x86_64), Linux (ARM and x86_64 on glibc and musl, RISC-V on glibc) and Windows (x86_64), so these platforms need no Rust toolchain. The binaries are built for NIF version 2.17, which came with OTP 26 ([erl_nif.h](https://github.com/erlang/otp/blob/master/erts/emulator/beam/erl_nif.h)), so they need OTP 26 or newer. xqlite needs Elixir 1.17 or newer. CI runs the tests on Linux, macOS and Windows with Elixir 1.17 and 1.18 on OTP 26 and 27, Elixir 1.19 on OTP 26 to 28, and Elixir 1.20 on OTP 27 to 29.
+Precompiled binaries cover macOS (ARM and x86_64), Linux (ARM and x86_64 on glibc and musl, RISC-V on glibc) and Windows (x86_64), so these platforms need no Rust toolchain. The binaries are built for NIF version 2.17, which came with OTP 26 ([erl_nif.h](https://github.com/erlang/otp/blob/master/erts/emulator/beam/erl_nif.h)), so they load on OTP 26 or newer. xqlite needs Elixir 1.18 or newer and is tested from OTP 27 on: CI runs the tests on Linux, macOS and Windows with Elixir 1.18 on OTP 27, Elixir 1.19 on OTP 27 and 28, and Elixir 1.20 on OTP 27 to 29.
 
 To build from source, on a platform without a binary or by choice, set `XQLITE_BUILD=true`:
 
@@ -46,7 +46,7 @@ To build from source, on a platform without a binary or by choice, set `XQLITE_B
 XQLITE_BUILD=true mix deps.compile xqlite
 ```
 
-A source build needs Rust 1.91 or newer. It also needs `{:rustler, "~> 0.38.0"}` in your own deps: xqlite declares Rustler as an optional dependency, which [Mix](https://hexdocs.pm/mix/Mix.Tasks.Deps.html) does not add to the projects that depend on xqlite, and [RustlerPrecompiled](https://hexdocs.pm/rustler_precompiled/precompilation_guide.html) needs Rustler to build.
+A source build needs Rust 1.100 or newer and libclang, which generates the bindings of SQLite's session extension while the crate builds. It also needs `{:rustler, "~> 0.38.0"}` in your own deps: xqlite declares Rustler as an optional dependency, which [Mix](https://hexdocs.pm/mix/Mix.Tasks.Deps.html) does not add to the projects that depend on xqlite, and [RustlerPrecompiled](https://hexdocs.pm/rustler_precompiled/precompilation_guide.html) needs Rustler to build.
 
 ## Quickstart
 
@@ -79,7 +79,7 @@ The examples below assume an open `conn` with this `users` table.
 - **Cancellation**: `create_cancel_token/0` and `cancel_operation/1`. Signalling a token stops every call that holds it. A token stays signalled, so create a new one per operation.
 - **Type extensions**: bidirectional encode/decode; nine built in: `DateTime` (the offset is written, values read back as UTC), `Date`, `Time`, `NaiveDateTime`, `JSON` (plain maps and lists), `UUID` (canonical text to a compact 16-byte blob), `Instant` and `Duration` (int64 nanoseconds, encode only) and `Decimal` (encode only, needs the optional `:decimal` dependency). They encode the parameters of `query/4`, `execute/4`, `stream/4`, `bind/3` and `explain_analyze/4`, and decode the rows of `query/4` and `stream/4`. An extension that claims a value but cannot store it, such as a `Decimal` that is `NaN`, fails the call with a structured error that names the parameter, instead of writing a wrong value.
 - **PRAGMAs**: `Xqlite.Pragma`, a typed schema with validation for 53 PRAGMAs, 34 of them writable. A value a PRAGMA cannot take is rejected before SQLite sees it, and a write that SQLite answers with another value returns `{:error, {:pragma_not_applied, _}}`. The PRAGMAs that act are functions: `optimize/1`, `shrink_memory/1` and `wal_checkpoint/3`.
-- **Limits**: `get_limit/2` and `put_limit/3` read and set SQLite's thirteen per-connection limits, such as the longest value and the longest SQL text.
+- **Limits**: `get_limit/2` and `put_limit/3` read and set SQLite's sixteen per-connection limits, such as the longest value and the longest SQL text.
 - **Schema introspection**: `schema_databases/1`, `schema_list_objects/2`, `schema_columns/2`, `schema_foreign_keys/2`, `schema_indexes/2`, `schema_index_columns/2` and `get_create_sql/2` return structs that include generated columns, STRICT and WITHOUT ROWID markers, the collation of each index column and the MATCH clause of each foreign key. Column defaults come back classified, such as `{:literal, 42}`, `{:blob, bytes}`, `{:current, :timestamp}` or `{:expr, "datetime('now')"}`.
 - **STRICT tables**: `check_strict_violations/2` lists the stored values and declared types that stop a table from becoming STRICT. `enable_strict_table/2` rebuilds the table as STRICT in one transaction and keeps its rows, indexes and triggers.
 - **Hooks**: row changes (`{:xqlite_update, action, db_name, table, rowid}`), commits, rollbacks, WAL writes (`{:xqlite_wal, db_name, pages}`), progress ticks and SQLite's global log, each with any number of subscribers. Lock waits get a retry policy, one per connection (`set_busy_policy/2`), and any number of observers that receive `{:xqlite_busy, retries_so_far, elapsed_ms}`.
@@ -184,7 +184,7 @@ Each subscriber gets its own handle, and removing one leaves the others in place
 :ok = XqliteNIF.unregister_wal_hook(conn, wal_handle)
 ```
 
-Every hook takes any number of subscribers. The commit hook only watches: it never stops a commit. No rollback message comes for `ROLLBACK TO` a savepoint, for a failed commit that leaves its transaction open, or for the rollback that `Xqlite.close/1` does.
+Every hook takes any number of subscribers. The commit hook only watches: it never stops a commit. A connection that closes inside a transaction sends the rollback message too. None comes for `ROLLBACK TO` a savepoint or for a failed commit that leaves its transaction open.
 
 SQLite gives each connection one WAL callback, and its automatic checkpoint uses it. xqlite takes that callback for WAL subscribers and runs the checkpoint itself, at the `wal_autocheckpoint` threshold (1000 pages unless you change it). Set the threshold with `Xqlite.Pragma.put/3`. A `PRAGMA wal_autocheckpoint = N` statement run as SQL puts SQLite's own callback back: WAL subscribers hear nothing more until `Xqlite.Pragma.put/3` writes the threshold again, and `Xqlite.Pragma.get/2` and `XqliteNIF.get_pragma/2` keep answering xqlite's threshold while SQLite checkpoints at the N the statement set, or never for 0 or less.
 
@@ -294,7 +294,7 @@ Calls that touch a connection run on dirty schedulers, so a slow query does not 
 Native code runs inside the VM without memory protection, and "if the native function does not behave well, the whole VM will misbehave" ([erl_nif](https://www.erlang.org/doc/apps/erts/erl_nif.html)). Rust does not compile a `match` that leaves a case out ([The Rust Book](https://doc.rust-lang.org/book/ch06-02-match.html#matches-are-exhaustive)), and xqlite turns its errors into Elixir terms with such a `match`; its error mapping gives all twelve SQLite constraint subtypes a tag of their own. The Rust code has no `unwrap`, `expect`, `panic!` or indexing outside its unit tests (see `Xqlite.close/1`), and Rustler turns a panic that does happen into an exception in the calling process. Statements, streams and blobs are released when their connection closes, or after garbage collection when you drop them; the one exception, a session still referenced when its connection closes, is in the [Gotchas](guides/gotchas.md#delete-sessions-before-the-connection) guide. The cost is more layers between Elixir and SQLite: C, `libsqlite3-sys`, `rusqlite` and `rustler`.
 
 **What SQLite version is bundled?**
-Currently: SQLite 3.53.2. `Xqlite.sqlite_version/0` returns the version at runtime.
+Currently: SQLite 3.55.0. `Xqlite.sqlite_version/0` returns the version at runtime.
 
 **Can I use xqlite and exqlite in one application?**
 They are separate packages with separate native libraries. Do not open the same database file through both. xqlite links its own copy of SQLite, so the VM then holds two copies, and SQLite warns that two copies in one process can corrupt a database they both open, through POSIX advisory locks ([How To Corrupt An SQLite Database File](https://www.sqlite.org/howtocorrupt.html), "Multiple copies of SQLite linked into the same application").

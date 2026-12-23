@@ -22,10 +22,12 @@ Read: [Stop using Knex.js](https://medium.com/@gajus/bf410349856c)
 - [Safe connection handling](#protecting-against-unsafe-connection-handling).
 - [Safe transaction handling](#protecting-against-unsafe-transaction-handling).
 - [Safe value interpolation](#protecting-against-unsafe-value-interpolation).
+- [Transaction modes](#transaction-modes).
 - [Transaction nesting](#transaction-nesting).
 - [Transaction events](#transaction-events).
 - [Transaction retrying](#transaction-retrying).
 - [Query retrying](#query-retrying).
+- [Query cancellation](#cancelling-a-query).
 - Detailed [logging](#debugging).
 - [Asynchronous stack trace resolution](#capture-stack-trace).
 - [Middlewares](#interceptors).
@@ -60,6 +62,7 @@ Read: [Stop using Knex.js](https://medium.com/@gajus/bf410349856c)
     - [`postgres` vs `slonik`](#postgres-vs-slonik)
   - [Type parsers](#type-parsers)
     - [Built-in type parsers](#built-in-type-parsers)
+    - [Big integers inside JSON values](#big-integers-inside-json-values)
     - [Overriding type parsers for a `sql` tag](#overriding-type-parsers-for-a-sql-tag)
   - [Interceptors](#interceptors)
     - [Interceptor methods](#interceptor-methods)
@@ -77,15 +80,15 @@ Read: [Stop using Knex.js](https://medium.com/@gajus/bf410349856c)
     - [Unknown keys](#unknown-keys)
     - [Handling schema validation errors](#handling-schema-validation-errors)
     - [Inferring types](#inferring-types)
-    - [Transforming results](#transforming-results)
-  - [`sql` tag](#sql-tag)
-    - [Type aliases](#type-aliases)
-    - [Typing `sql` tag](#typing-sql-tag)
-  - [Valu
+   
 
 [...截断...]
 
-e placeholders](#value-placeholders)
+ - [Transforming results](#transforming-results)
+  - [`sql` tag](#sql-tag)
+    - [Type aliases](#type-aliases)
+    - [Typing `sql` tag](#typing-sql-tag)
+  - [Value placeholders](#value-placeholders)
     - [Tagged template literals](#tagged-template-literals)
     - [Manually constructing the query](#manually-constructing-the-query)
     - [Nesting `sql`](#nesting-sql)
@@ -114,6 +117,7 @@ e placeholders](#value-placeholders)
     - [Hoist Zod schemas with `babel-plugin-zod-hoist`](#hoist-zod-schemas-with-babel-plugin-zod-hoist)
     - [Validate SQL queries with `eslint-plugin-slonik`](#validate-sql-queries-with-eslint-plugin-slonik)
   - [Query methods](#query-methods)
+    - [Query options](#query-options)
     - [`any`](#any)
     - [`anyFirst`](#anyfirst)
     - [`exists`](#exists)
@@ -131,10 +135,12 @@ e placeholders](#value-placeholders)
     - [`parseDsn`](#parsedsn)
     - [`stringifyDsn`](#stringifydsn)
   - [Error handling](#error-handling)
+    - [Identifying the query that failed](#identifying-the-query-that-failed)
     - [Original `node-postgres` error](#original-node-postgres-error)
     - [Handling `BackendTerminatedError`](#handling-backendterminatederror)
     - [Handling `CheckIntegrityConstraintViolationError`](#handling-checkintegrityconstraintviolationerror)
     - [Handling `ConnectionError`](#handling-connectionerror)
+    - [Handling `DatabaseError`](#handling-databaseerror)
     - [Handling `DataIntegrityError`](#handling-dataintegrityerror)
     - [Handling `ForeignKeyIntegrityConstraintViolationError`](#handling-foreignkeyintegrityconstraintviolationerror)
     - [Handling `IntegrityConstraintViolationError`](#handling-integrityconstraintviolationerror)
@@ -159,6 +165,4 @@ e placeholders](#value-placeholders)
 
 ### Battle-Tested
 
-Slonik began as a collection of utilities designed for working with [`node-postgres`](https://github.com/brianc/node-postgres). It continues to use `node-postgres` driver as it provides a robust foundation for interacting with PostgreSQL. However, what once was a collection of utilities has since grown into a framework that abstracts repeating code patterns, protects against unsafe connection handling and value interpolation, and provides a rich debugging experience.
-
-Slonik has been [battle-tested](https://medium.com/@gajus/lessons-learned
+Slonik began as a collection of utilities designed for working with [`node-postgres`](https://github.com/brianc/node-postgres). It continues to use `node-postgres` driver as it provides a robust foundation for 

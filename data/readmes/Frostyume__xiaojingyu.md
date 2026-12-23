@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-2.3.1-5B8DEF?style=flat-square">
+  <img alt="version" src="https://img.shields.io/badge/version-2.0.0--alpha.1-5B8DEF?style=flat-square">
   <a href="https://frostyume.github.io/xiaojingyu/"><img alt="handbook" src="https://img.shields.io/badge/Handbook-58_Features_%C2%B7_83_MCP_Tools-115AD1?style=flat-square"></a>
   <img alt="node" src="https://img.shields.io/badge/Node.js-%E2%89%A5%2024-339933?style=flat-square&logo=nodedotjs&logoColor=white">
   <img alt="platform" src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4?style=flat-square&logo=windows&logoColor=white">
@@ -30,7 +30,7 @@
 
 ---
 
-> **v2.3.1** 聚焦**独立桌面端开箱即用**：独立工作台 / 桌面壳默认**复用并对齐 DSH 已登录模型**（无需再单独填 Key 即可对话），内置 **DSH 同款两级模型切换器**（输入框内直接切换模型与思考深度）与统一的**「模型服务与默认模型」卡片**（系统设置 / 运行中心总览 / 离线引导三处一致，支持编辑默认模型、自定义厂商与删除提供方）；**任务中心、应用中心、记忆管理、邮件中心、社交陪伴** 5 个个人页开箱自动连接（记忆管理三项子资源串行发起，不再出现「连接正忙」）。同一份 UI 源码（`client.js`）继续同时驱动**独立 Web 工作台（`npm run standalone` → `/app`）**、**Tauri 2.0 原生桌面壳（`apps/desktop-tauri/`）**、**DSH 桌面插件（`whale-workspace`）**、**QQ 长期陪伴 AI** 与**手机端轻量 PWA 伴侣壳（`/mobile`）**；外部写入、飞书渠道与个人知识库检索出厂默认全部关闭（`enabled: false`）。
+> **v2.0.0-alpha.1** 是 **2.0.0 的预览迭代版本（正式 2.0.0 尚未发布）**：本轮带来 **双外观模式**——`标准模式（DeepSeek 深海星图）`（动态深海星尘画布、鲸鱼座星图、航海星盘海图、磨砂玻璃卡片与右下角英雄鲸鱼星盘光环）与 `简约模式（清爽纸面）`，可在右上角胶囊与「系统设置 → 外观与主题」实时切换并持久化到 `config.json`；同时整合 **All-in-One 独立桌面壳（`npm run standalone` → `/app` 与 Tauri 2.0 原生壳）**、默认**复用并对齐 DSH 已登录模型**与 DSH 同款两级模型切换器、**原生内嵌零 IPC 的 SnowLuma QQ 网关子窗口**，以及各工作台面板的**直接本地配对**（无需预先授权，记忆 / 偏好 / 静默 / 配额 / 暂停 / 陪伴 6 大面板直连；记忆管理三项子资源串行防「连接正忙」）。标准模式的切图素材为 `web/assets/` 下 5 款柔光暮色道具 PNG（`ribbon` 363×340、`pendant` 304×360、`hourglass` 220×320、`whale` 320×340、`lantern` 174×280，均为透明 PNG），可替换同名文件自定义道具外观；资源白名单另预留主剪影槽位 `web/assets/whale-theme-hero.png`（`714×828` 透明 PNG）供后续自定义英雄剪影使用（当前版本不随包分发、默认不加载该剪影）。
 
 > [!TIP]
 > **快速了解全部功能 → [在线交互式功能手册](https://frostyume.github.io/xiaojingyu/)**  
@@ -163,7 +163,7 @@ node .\tools\whale-trial.mjs "D:\DSH-runtime"
 | 文档 | 说明 |
 | --- | --- |
 | **[在线交互式功能手册（GitHub Pages）](https://frostyume.github.io/xiaojingyu/)** | **10 大分类 / 58 项功能、83 个 MCP 工具与 `/` 即时搜索（推荐首选）** |
-| [CHANGELOG.md](CHANGELOG.md) | 版本变更日志（含 `2.3.1` 完整记录） |
+| [CHANGELOG.md](CHANGELOG.md) | 版本变更日志（含 `2.0.0-alpha.1` 完整记录） |
 | [docs/README.md](docs/README.md) · [docs/FOLDER_MAP.md](docs/FOLDER_MAP.md) | 全量文档索引与目录/脚本地图 |
 | [docs/guides/WHALE-WORKSPACE.md](docs/guides/WHALE-WORKSPACE.md) | DSH 桌面工作台与主人委托指南 |
 | [docs/guides/AGENT_DEPLOY.md](docs/guides/AGENT_DEPLOY.md) · [MANUAL_DEPLOY.md](docs/guides/MANUAL_DEPLOY.md) | Agent 自动部署与手动六步部署 |

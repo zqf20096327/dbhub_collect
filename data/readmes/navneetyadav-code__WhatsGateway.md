@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/navneetyadav-code/WhatsGateway/stargazers"><img src="https://img.shields.io/github/stars/navneetyadav-code/WhatsGateway?style=flat-square&logo=github&color=gold" alt="GitHub Stars"></a>
-  <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.2+"></a>
+  <a href="https://www.php.net/"><img src="https://img.shields.io/badge/PHP-8.4%2B-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP 8.4+"></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-18%2B%20%7C%2020%2B-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js"></a>
   <a href="https://github.com/WhiskeySockets/Baileys"><img src="https://img.shields.io/badge/Engine-Baileys%20v7-25D366?style=flat-square&logo=whatsapp&logoColor=white" alt="Baileys Engine"></a>
   <a href="Dockerfile"><img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker Ready"></a>
@@ -32,7 +32,7 @@
 
 ## 📌 1. Overview
 
-**WhatsGateway** turns any personal or Business WhatsApp number into a **self-hosted WhatsApp REST API**—complete with a web dashboard built on **PHP 8.2+**, **Node.js (Baileys)**, and **MySQL / MariaDB / TiDB**.
+**WhatsGateway** turns any personal or Business WhatsApp number into a **self-hosted WhatsApp REST API**—complete with a web dashboard built on **PHP 8.4+**, **Node.js (Baileys)**, and **MySQL / MariaDB / TiDB**.
 
 Scan a QR code once and plug WhatsApp messaging into any app in minutes:
 - 🔐 **OTPs &amp; 2FA Verification** — Instant login codes without per-SMS or per-conversation charges
@@ -90,7 +90,7 @@ Open **`http://localhost:8080`** in your browser.
 
 ### 💻 Option B: Local / Server Setup (XAMPP, VPS, etc.)
 
-**What you need:** PHP 8.2+ (`pdo_mysql`, `curl`, `mbstring`, `openssl`, `fileinfo`, `zip`), Node.js 18/20+, MySQL 8.0+ / MariaDB 10.4+ / TiDB, and Apache or Nginx.
+**What you need:** PHP 8.4+ (`pdo_mysql`, `curl`, `mbstring`, `openssl`, `fileinfo`, `zip`), Node.js 18/20+, MySQL 8.0+ / MariaDB 10.4+ / TiDB, and Apache or Nginx.
 
 ```bash
 # 1. Clone the repo
@@ -163,7 +163,11 @@ curl -X POST "http://localhost:8080/api/send.php" \
 | Endpoint | Method | What It Does |
 | :--- | :---: | :--- |
 | 📤 `/api/send.php` | `POST` | Queue text, `media_url`, `base64`, or `multipart` file (`ptt`, `humanize`, `priority`) |
-| 🌐 `/v20.0/{phone_number_id}/messages` | `POST` | Meta Cloud API drop-in route (accepts standard Meta Graph payloads) |
+| 🌐 `/v20.0/{phone_number_id}/messages` | `POST` | Meta Cloud API drop-in: text/media/template/interactive/location/contacts/reaction + mark-read |
+| 🌐 `/v20.0/{phone_number_id}` | `GET` | Meta number verify (display number, verified name, quality, tier) |
+| 🌐 `/v20.0/{phone_number_id}/media` + `/v20.0/{media_id}` | `POST` / `GET` | Meta media upload by ID, download info + owner-only file |
+| 🌐 `/v20.0/{waba_id}/message_templates` | `GET` / `POST` / `DELETE` | Meta templates (stored locally, auto-approved) |
+| 🌐 `/v20.0/{waba_id}/subscribed_apps` | `POST` / `GET` | Meta webhook subscription (enables Meta-format webhooks) |
 | 📇 `/api/contacts.php` | `GET` / `POST` / `DELETE` | List (`?id=` / `?search=`), single or batch upsert, or delete contacts *(phone in JSON body)* |
 | ❤️ `/api/health.php` | `GET` | Check if PHP, database tables, and Node worker are healthy (no auth needed) |
 
@@ -229,7 +233,7 @@ Yes—100% free under the MIT License with zero per-message fees. Because it con
 <details>
 <summary><strong>🔄 Can I use it with existing Meta Cloud API code?</strong></summary>
 
-Yes! Point your existing client to `POST /v20.0/{phone_number_id}/messages` with `Authorization: Bearer <your_api_key>`.
+Yes! Change one base URL (e.g. `WHATSAPP_GRAPH_BASE=https://your-gateway`) and use your WhatsGateway API key as the Bearer token. Messages, number verify, media upload/download by ID, templates, subscribed_apps and Meta-shaped errors are supported; set Webhooks → Payload Format to "Meta WhatsApp Cloud API" for `entry[].changes[]` webhooks signed with `X-Hub-Signature-256`. Honest limits (local auto-approved templates, no 24-hour window enforcement, native-flow buttons) are listed in [`docs/endpoints.txt`](docs/endpoints.txt).
 </details>
 
 ### 🤝 Contributing

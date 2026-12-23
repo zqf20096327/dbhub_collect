@@ -343,7 +343,7 @@ Just deliberate engineering, tested boundaries, and a foundation built to remain
 | **💳 Commerce & Billing** | Stripe Checkout Session Creation & Handoff | ✅ | ✅ (Redirect) | ✅ (System Browser + Web `/payment/mobile-return` Bounce / WebView Fallback) | [Universal Payments](docs/PAYMENT.md) |
 | | Recurring Subscriptions (Tiers, Resumption, Cancellation) | ✅ | ✅ | ✅ | [Universal Payments](docs/PAYMENT.md) |
 | | One-Time Purchases & Lifetime Products | ✅ | ✅ | ✅ | [Universal Payments](docs/PAYMENT.md) |
-| | Multi-Provider In-App Purchases (Google Play & Apple App Store) | ✅ | N/A | ✅ | [Universal Payments](docs/PAYMENT.md) |
+| | Multi-Provider In-App Purchases (Google Play API v3 & Apple StoreKit 2 JWS + Webhooks) | ✅ | ✅ (Admin SKU & Channel Config) | ✅ | [Universal Payments](docs/PAYMENT.md) |
 | | Percentage & Fixed Discount Coupons | ✅ | ✅ | ✅ | [Universal Payments](docs/PAYMENT.md) |
 | | Automated User Referral Coupon Generation | ✅ | ✅ | ✅ | [Universal Payments](docs/PAYMENT.md) |
 | | Durable Entitlement Ledger (`Access` Model) | ✅ | ✅ | ✅ | [Payments & Entitlements](docs/FOUNDATION.md#payments-and-entitlements) |
@@ -391,7 +391,7 @@ Just deliberate engineering, tested boundaries, and a foundation built to remain
 | | Rails Error Dashboard (RED) In-App Exception Tracking | ✅ | N/A | N/A | [Observability](docs/FOUNDATION.md#observability-and-administration) |
 | | Administrate Server-Rendered Portal (`/admin`) | ✅ | N/A | N/A | [Observability](docs/FOUNDATION.md#observability-and-administration) |
 | | Client Admin Management Portal | ✅ | ✅ | N/A | [Observability](docs/FOUNDATION.md#observability-and-administration) |
-| | Runtime Settings Engine (`/v1/admin/settings`, `/v1/settings/public`) | ✅ | ✅ | N/A | [Ecosystem](ECOSYSTEM.md) |
+| | Runtime Settings Engine (`/v1/admin/settings`, `/v1/settings/public`, incl. IAP flags) | ✅ | ✅ | ✅ | [Ecosystem](ECOSYSTEM.md) |
 | | Docker 5-Container Topology with `/up` Healthchecks | ✅ | N/A | N/A | [Deployment](docs/DEPLOYMENT.md) |
 | | Automated Log Rotation & VPS Cleanup Scripts | ✅ | N/A | N/A | [Maintenance](docs/MAINTENANCE.md) |
 | **🛡️ Quality, Security & Law** | Strict Constitutional Law (`LAW.md` Zero-Shim Discipline) | ✅ | ✅ | ✅ | [Constitutional Law](LAW.md) |
@@ -518,7 +518,8 @@ cd ../rexone-web && ./scripts/dev.sh
 Built-in operational consoles are mounted directly into the engine, secured by administrative authorization and centralized through `AdminAuthService` (with automated attempt cooldowns, IP failure lockouts, and `Rack::Attack` rate limiting):
 
 - **Resource Administration**: `/admin` (Administrate engine for core models, users, and credentials)
-- **Runtime Settings**: `/admin/settings` & `/v1/admin/settings` (53 typed runtime configuration keys across 8 categories persisted in PostgreSQL, hot-reloaded without redeploying while keeping `.env` strictly for secrets, boot & storage infrastructure)
+- **Runtime Settings**: `/admin/settings` & `/v1/admin/settings` (59 typed runtime configuration keys across 8 categories persisted in PostgreSQL, hot-reloaded without redeploying while keeping `.env` strictly for secrets, boot & storage infrastructure; includes strict OS IAP toggles `payment.iap_ios_enabled` and `payment.iap_android_enabled`)
+- **Canonical Currency Engine**: `MoneyService` (`app/services/money_service.rb`) centralizes zero-, two-, and three-decimal currency math (`BigDecimal`), subunit names, Stripe minimum charge limits and checks, percentage discounts, store micro/milliunit parsing, and minor/major formatted prices across models, providers, and analytics
 - **AI Profiles, Runs & Pricing**: `/admin/ai/profiles` & `/v1/admin/ai/profiles` (prompt models, auto-recovered via `Ai::ModelDeprecationService` + `ai.deprecated_models` with `ai_model_deprecated` Super Admin alerts), `/admin/ai/prices` & `/v1/admin/ai/prices` (token rate cards CRUD + upstream sync), & `/admin/ai/runs` & `/v1/admin/ai/runs` (telemetry, `http_status`/`provider_error` diagnostics & cost audit)
 - **Application Performance Monitoring (APM)**: `/admin/pulse` (request, SQL query, and job latency metrics)
 - **Error Tracking**: `/admin/red` (Rails Error Dashboard with stack traces, request parameters, and optional Discord alerts via `DISCORD_WEBHOOK_URL`)
@@ -555,6 +556,7 @@ To maintain high architectural discipline without cluttering the primary showcas
 The production image is multi-stage, runs as an unprivileged non-root user, precompiles Bootsnap, and includes health-check probes.
 
 - **Zero-Trust Boot Guard**: Refuses to boot if production keys (`RAILS_SECRET_KEY_BASE`, `PG_PASSWORD`, `S3_ADMIN_TOKEN`) match placeholders.
+- **Automatic Settings Sync on Boot**: `bin/docker-entrypoint` runs `bundle exec rake db:prepare settings:sync` on API container startup (`lib/tasks/settings.rake`), idempotently syncing `SettingConstants::REGISTRY` defaults without needing new migrations.
 - **Workstation & Prod VPS Health Doctor**: Run `./scripts/doctor.sh` on macOS, Linux/WSL, or Windows Git Bash (`sh scripts/doctor.sh`) to automatically run Local Dev checks on developer machines and Production VPS checks on headless Linux/Coolify servers (optional flags: `--ai` for AI-ready Markdown, `--json` for structured JSON, `--fast` for instant checks, `--dev`/`--prod` to override). Inspects CPU/RAM/swap, cloud-sync traps, Docker/JVM contention, rebuildable caches, and Before/During/After workflow practices without reading secrets or mutating files.
 - **Automated VPS, IAM & AI Maintenance**: Includes [`./scripts/vps_cleanup.sh`](scripts/vps_cleanup.sh) for recurring Coolify image pruning and builder cache recycling, [`./scripts/sync_iam_permissions.sh`](scripts/sync_iam_permissions.sh) for non-destructive IAM permission catalog and system role synchronization whenever new models/resources are introduced, [`./scripts/sync_ai_prices.sh`](scripts/sync_ai_prices.sh) for transparent upstream AI pricing syncs (deduplicating bare/prefixed LiteLLM keys and falling back to audio input rates) with per-provider breakdown and active-profile rate auditing, and [`./scripts/sync_ai_profiles.sh`](scripts/sync_ai_profiles.sh) to sync default AI settings (`ai.gemini_model`), baseline pricing, and all system AI profiles to `gemini-3.8-flash` with safe thinking/Burmese token budgets.
 - **Unified AI Cost Normalization & Baseline Rates**: `Ai::RunService` normalizes OpenAI, DeepSeek, Gemini (OpenAI-compatible and native `usageMetadata` including `thoughtsTokenCount`), and Anthropic (cache read/creation without double-subtraction) usage payloads. `Ai::CostCalculator` handles Anthropic 1.25x cache-creation pricing, verified `AiConstants::Pricing::BASELINE_RATES` offline fallbacks (while respecting admin-discarded prices), `calculate_transcription`, and Azure TTS character pricing. Default models: `gemini-3.8-flash` and `claude-sonnet-4-6`.
@@ -580,6 +582,8 @@ All logs and database monitoring tables are governed by automated retention poli
 | **Docker Images & Build Cache**      | **7 days** (168 hours)                         | Weekly host cron     | [`./scripts/vps_cleanup.sh`](scripts/vps_cleanup.sh) |
 
 ## 🎨 Rebranding
+
+Runtime brand identity in Core derives from two canonical constants at the top of `config/app_config.rb` (overrideable via environment variables `APP_NAME` and `APP_SLUG`, with `APP_DEEP_LINK_SCHEME`, `SMTP_DOMAIN`, `S3_BUCKET`, `TEST_DATABASE_URL`, `JWT_SECRET_KEY`, email templates, locales, admin UI, and speech user agents derived automatically).
 
 RexOne Core serves as the master rebranding engine for the entire ecosystem. Product creators can rebrand Core, Web, and Mobile simultaneously in a single command:
 

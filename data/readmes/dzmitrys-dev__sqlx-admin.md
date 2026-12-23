@@ -3,7 +3,7 @@
 **Drop-in, zero-config Admin UI for Rust (Axum & Actix-web + SQLx).**
 **Single binary, zero Node.js, safe by default.**
 
-[![status: v0.1.0](https://img.shields.io/badge/status-v0.1.0-22c55e?style=flat-square)](#project-status)
+[![status: v0.2.0](https://img.shields.io/badge/status-v0.2.0-22c55e?style=flat-square)](#project-status)
 [![rust: 1.94+](https://img.shields.io/badge/rust-1.94%2B-dea584?style=flat-square)](https://www.rust-lang.org)
 [![database: PostgreSQL](https://img.shields.io/badge/database-PostgreSQL-4169e1?style=flat-square)](https://www.postgresql.org)
 [![Axum 0.8](https://img.shields.io/badge/axum-0.8-0f172a?style=flat-square)](https://github.com/tokio-rs/axum)
@@ -12,8 +12,7 @@
 
 [Documentation](https://dzmitrys-dev.github.io/sqlx-admin/) ·
 [llms.txt](llms.txt) ·
-[AGENTS.md](AGENTS.md) ·
-[SPEC.md](SPEC.md)
+[AGENTS.md](AGENTS.md)
 
 > **Independent community crate built for SQLx - not officially affiliated with LaunchBadge /
 > the core SQLx team.**
@@ -55,8 +54,9 @@ let server = actix_web::HttpServer::new(move || actix_web::App::new()
     .service(admin.into_actix_scope("/admin")));
 ```
 
-The mount prefix is up to you (`/admin`, `/internal/db`, ...) - the panel adapts. The crates are
-published at **v0.1.0** on crates.io; see [Project status](#project-status).
+The mount prefix is up to you (`/admin`, `/internal/db`, ...) - the panel adapts. The latest
+release is **v0.2.0** on GitHub; crates.io carries `0.1.0` until the next publication. See
+[Project status](#project-status).
 
 ## What you get
 
@@ -78,6 +78,17 @@ published at **v0.1.0** on crates.io; see [Project status](#project-status).
   `/audit-logs`.
 - **Type-aware forms** - `uuid`, integers, decimals, booleans, text, timestamps, JSON/JSONB and
   enums map to the right HTML input with client-side validation.
+- **Extensible** - register custom views and dashboards with an async closure, compose pages
+  from an escaped HTML toolkit (`Html`, cards, badges, schema tables, a section composer) or your
+  own Askama templates, and attach row actions to any table with an inline two-tap arm for danger
+  actions; they render in the list's last column and on the record page.
+- **Dashboards and bulk actions** - add widgets (async closures, table counters, link cards,
+  badge lists, SVG charts with an accessible data table) to the default dashboard in a
+  top/main/side grid, and run bulk actions over selected rows through one CSRF-checked POST form
+  that works without JavaScript.
+- **Custom cells** - register a field renderer per `(table, column)` to change one list or
+  detail cell without forking the templates; masking runs first, so a renderer never sees a
+  masked value.
 
 ## How it works
 
@@ -117,13 +128,13 @@ and column is resolved inside `sqlx-admin-core`.
 - **Docs site:** <https://dzmitrys-dev.github.io/sqlx-admin/> (source in [`docs/`](docs/))
 - **Machine-readable index:** [`llms.txt`](llms.txt) and [`docs/llms.txt`](docs/llms.txt)
 - **Agent operating rules:** [`AGENTS.md`](AGENTS.md)
-- **Master blueprint:** [`SPEC.md`](SPEC.md)
+- **Planning state:** [`.planning/`](.planning/) (roadmap, requirements, phase history)
 - **API reference:** docs.rs - available for `v0.1.0`
 
 ## Project status
 
-**Released: `v0.1.0`.** The first release ships the complete read/write admin panel for
-PostgreSQL on both frameworks:
+**Released: `v0.2.0`.** The panel is complete for both frameworks, and `v0.2.0`
+adds the extensibility surface:
 
 | Phase | Scope | Status |
 | --- | --- | --- |
@@ -133,8 +144,10 @@ PostgreSQL on both frameworks:
 | 4 | CRUD write paths, CSRF, read-only, masking | Released |
 | 5 | Security guardrails and the audit trail | Released |
 | 6 | Umbrella facade, derive macro, demos and `v0.1.0` | Released |
+| 7 | Extensibility: view toolkit, widgets and charts, write API, bulk actions, field renderers | Released |
 
-All five crates are on crates.io at `0.1.0`. Star or watch the repository for the next release.
+The five crates are published on crates.io at `0.1.0`; the repository release is
+`v0.2.0`. Star or watch the repository for the next release.
 
 ## Development
 
@@ -188,9 +201,9 @@ More projects by the same maker:
 
 ## For AI agents
 
-Read in this order: [`AGENTS.md`](AGENTS.md) for operating rules, [`SPEC.md`](SPEC.md) for the
-architecture contract, [`llms.txt`](llms.txt) for a map of the repository and published docs. Keep
-the documentation set in sync with your changes.
+Read in this order: [`AGENTS.md`](AGENTS.md) for operating rules, [`llms.txt`](llms.txt) for a
+map of the repository and published docs, and [`.planning/`](.planning/) for the roadmap and
+requirements. Keep the documentation set in sync with your changes.
 
 ## License
 

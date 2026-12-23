@@ -546,10 +546,10 @@ descriptive_listing_item {
 	meta: text           // single line, optional; marks: emphasis, highlight
 }
 
-tabs { items: [tab] }  // the tab linking to the current page is highlighted
+tabs { items: [tab] }
 tab {
-	href, target
 	label: text          // single line
+	body: [the page body's blocks, except tabs]
 }
 
 accordion { layout: narrow-left | narrow-center | narrow-right | full-width | two-columns,
@@ -1187,6 +1187,8 @@ fly secrets set \
 Use one bucket per site. Asset cleanup is mirrored to the bucket, so it holds the same assets as the volume and grows only with what the site uses: replaced and removed files are deleted after `ASSET_GRACE_PERIOD_DAYS`. Replication runs as a supervised sidecar: if it ever fails, your site stays up and the logs say so loudly.
 
 As an extra safety net independent of Litestream, a plain full-database `.sqlite3` snapshot is also uploaded to the bucket's `snapshots/` folder at most once per day (triggered by edits and boots) and kept for `ASSET_GRACE_PERIOD_DAYS` — restorable with no tooling at all.
+
+To switch to a new or empty bucket, change the secrets and deploy. The next boot notices that the new bucket has no copy of the database, starts a fresh one, and uploads all assets. Earlier restore points stay in the old bucket, so keep it for as long as you may need them.
 
 All automatic uploads run only in the deployed app: local development never writes to the bucket, even with credentials in your `.env` (those exist for the read-only [local restores](#local-restores)).
 

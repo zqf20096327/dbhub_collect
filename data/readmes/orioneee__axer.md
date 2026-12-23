@@ -10,7 +10,7 @@ HTTP & WebSockets · Mocks · Crashes · Logs · Databases · Key-value storage
 
 ![Kotlin Multiplatform](https://img.shields.io/badge/Kotlin_Multiplatform-7F52FF?logo=kotlin&logoColor=white) ![Android](https://img.shields.io/badge/Android-34A853?logo=android&logoColor=white) ![iOS](https://img.shields.io/badge/iOS-000000?logo=apple&logoColor=white) ![JVM](https://img.shields.io/badge/JVM-ED8B00?logo=openjdk&logoColor=white) ![Swift](https://img.shields.io/badge/Swift-F05138?logo=swift&logoColor=white) ![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
 
-[![Maven Central](https://img.shields.io/maven-central/v/io.github.orioneee/axer?label=Maven%20Central&logo=kotlin&logoColor=white&color=7F52FF)](https://central.sonatype.com/artifact/io.github.orioneee/axer) [![Swift Package](https://img.shields.io/github/v/release/orioneee/axer?include_prereleases&label=Swift%20Package&logo=swift&logoColor=white&color=F05138)](#-native-ios-swift) [![pub.dev](https://img.shields.io/pub/v/axer_flutter?include_prereleases&label=pub.dev&logo=flutter&logoColor=white&color=02569B)](https://pub.dev/packages/axer_flutter) [![Build](https://github.com/orioneee/axer/actions/workflows/gradle-test.yml/badge.svg)](https://github.com/orioneee/axer/actions/workflows/gradle-test.yml) [![License](https://img.shields.io/github/license/orioneee/axer)](https://github.com/orioneee/Axer/blob/main/LICENSE)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.orioneee/axer?label=Maven%20Central&logo=kotlin&logoColor=white&color=7F52FF)](https://central.sonatype.com/artifact/io.github.orioneee/axer) [![Swift Package](https://img.shields.io/github/v/release/orioneee/axer?include_prereleases&sort=semver&label=Swift%20Package&logo=swift&logoColor=white&color=F05138)](#-native-ios-swift) [![pub.dev](https://img.shields.io/pub/v/axer_flutter?include_prereleases&label=pub.dev&logo=flutter&logoColor=white&color=02569B)](https://pub.dev/packages/axer_flutter) [![Build](https://github.com/orioneee/axer/actions/workflows/gradle-test.yml/badge.svg)](https://github.com/orioneee/axer/actions/workflows/gradle-test.yml) [![License](https://img.shields.io/github/license/orioneee/axer)](https://github.com/orioneee/Axer/blob/main/LICENSE)
 
 [**Quick start**](#-quick-start) · [**Features**](#-features) · [**Remote debugger**](#-remote-debugger-support) · [**MCP**](#-mcp-server-for-ai-agents) · [**API docs**](https://orioneee.github.io/axer/-axer/io.github.orioneee/index.html) · [**Releases**](https://github.com/orioneee/Axer/releases)
 
@@ -33,13 +33,13 @@ HTTP & WebSockets · Mocks · Crashes · Logs · Databases · Key-value storage
     <td align="center"><b>Databases</b><br><br><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/db_mobile.jpg" alt="Database table"></td>
     <td align="center"><b>Storage</b><br><br><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/storage_mobile.jpg" alt="Key-value stores"></td>
     <td align="center"><b>Mocks</b><br><br><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/mocks_mobile.jpg" alt="Mocked and delayed requests"></td>
-    <td align="center"><b>Server &amp; MCP</b><br><br><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/server_info_mobile.jpg" alt="Server dialog"></td>
+    <td align="center"><b>Server &amp; MCP</b><br><br><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/server_info_mobile.jpg" alt="Remote debugging screen"></td>
   </tr>
 </table>
 
 ## 🧩 Platforms
 
-| | Kotlin Multiplatform<br><sub>Android · iOS · JVM</sub> | Swift<br><sub>iOS</sub> | Flutter<br><sub>Android · iOS</sub> |
+| | Kotlin Multiplatform<br><sub>Android · iOS · JVM</sub> | Swift (beta)<br><sub>iOS</sub> | Flutter (beta)<br><sub>Android · iOS</sub> |
 |---|---|---|---|
 | **HTTP** | Ktor; OkHttp on Android and JVM | `URLSession`, Alamofire | `http`, `dio`, anything on `dart:io` |
 | **WebSockets** | Ktor; OkHttp on Android and JVM | `URLSessionWebSocketTask` | `WebSocket` |
@@ -98,7 +98,7 @@ Sample: [`sample/composeApp`](https://github.com/orioneee/Axer/tree/main/sample/
 
 ### 🍏 Native iOS (Swift)
 
-iOS 15 or later; simulators need an Apple silicon Mac.
+**Beta.** iOS 15 or later; simulators need an Apple silicon Mac.
 
 **File → Add Package Dependencies** → `https://github.com/orioneee/Axer`, **Exact Version** `2.0.0`, product
 `Axer`.
@@ -184,6 +184,8 @@ Sample: [`sample/swiftApp`](https://github.com/orioneee/Axer/tree/main/sample/sw
 
 ### <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="" height="20"> Flutter
 
+**Beta.**
+
 ```yaml
 dependencies:
   axer_flutter: ^2.0.0
@@ -209,6 +211,8 @@ Sample: [`sample/flutterApp`](https://github.com/orioneee/Axer/tree/main/sample/
 ### HTTP
 
 Headers, formatted JSON, images, decoded JWTs, timing, search, filters and HAR export.
+
+<div align="center"><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/jwt_mobile.jpg" width="25%" alt="Decoded JWT"></div>
 
 <details>
 <summary><b>Redact, highlight and limit what is stored</b></summary>
@@ -255,7 +259,9 @@ AxerOkhttpInterceptor.Builder()
 
 ### Mapbox
 
-Requests of the Mapbox Maps SDK v11, on Android and iOS: styles, tiles, fonts. They are hidden by default: turn on `Maps` above the request list. Vector tiles and fonts are shown as JSON.
+Requests of the Mapbox Maps SDK v11, on Android and iOS: styles, tiles, fonts. They are hidden by default: turn on `Maps` above the request list. Vector tiles and fonts are shown as JSON. View only: mock rules don't apply to these requests.
+
+<div align="center"><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/mapbox.png" width="85%" alt="Mapbox requests and a vector tile"></div>
 
 ```kotlin
 debugImplementation("io.github.orioneee:axer-mapbox:2.0.0")
@@ -380,9 +386,10 @@ From the UI, the remote debugger or MCP. Matched by method, URL (`api.example.co
 
 <table>
   <tr>
-    <td align="center" width="33%"><b>Fixed response</b><br><br><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/mock_fixed_mobile.jpg" alt="Rule with a fixed response"></td>
-    <td align="center" width="33%"><b>Edit response</b><br><br><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/mock_edit_mobile.jpg" alt="Rule that edits a response, with a preview"></td>
-    <td align="center" width="33%"><b>Edited request</b><br><br><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/mock_details_mobile.jpg" alt="Details of a request changed by a rule"></td>
+    <td align="center" width="25%"><b>Fixed response</b><br><br><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/mock_fixed_mobile.jpg" alt="Rule with a fixed response"></td>
+    <td align="center" width="25%"><b>Edit response</b><br><br><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/mock_edit_mobile.jpg" alt="Rule that edits a response, with a preview"></td>
+    <td align="center" width="25%"><b>Redirect</b><br><br><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/mock_redirect_mobile.jpg" alt="Rule that redirects to another host"></td>
+    <td align="center" width="25%"><b>Edited request</b><br><br><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/mock_details_mobile.jpg" alt="Details of a request changed by a rule"></td>
   </tr>
 </table>
 
@@ -451,6 +458,8 @@ releaseImplementation("io.github.orioneee:axer-sqldelight-no-op:2.0.0")
     <td width="50%"><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/db_query.png" alt="SQL query"></td>
   </tr>
 </table>
+
+<div align="center"><img src="https://github.com/orioneee/Axer/raw/main/sample/screenshots/db_log.png" width="85%" alt="Query log grouped by transaction"></div>
 
 ### Key-value storage
 
@@ -613,7 +622,7 @@ Requested when Axer opens; with `AxerUIEntryPoint().Screen()` by your app.
 | Napier                | 2.7.1                  |
 | kotlinx-coroutines    | 1.11.0      |
 | kotlinx-serialization | 1.13.0   |
-| kotlinx-datetime      | 0.8.0        |
+| kotlinx-datetime      | 0.9.0        |
 | Accompanist           | 0.37.3 |
 | Coil Compose          | 3.7.0            |
 | Navigation Compose    | 2.10.0      |
@@ -633,4 +642,8 @@ Inspired by [Chucker](https://github.com/ChuckerTeam/chucker),
 [KtorMonitor](https://github.com/CosminMihuMDC/KtorMonitor/) and
 [LensLogger](https://github.com/farhazulMullick/Lens-Logger)
 
+Successor of [Jimmer](https://github.com/orioneee/Jimmer)
+
 </div>
+
+

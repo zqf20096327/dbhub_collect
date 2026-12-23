@@ -51,7 +51,7 @@ MoFlo makes deliberate choices so you don't have to:
   - **SONA** (Self-Optimizing Neural Architecture) — learns from task trajectories
   - **MicroLoRA** — fast rank-2 weight adaptations from successful patterns
   - **EWC++** (Elastic Weight Consolidation) — prevents catastrophic forgetting across sessions
-  - **HNSW Vector Search** — fast nearest-neighbor search over your knowledge base
+  - **Fast Memory Search** — by meaning and by words, from an index kept in memory
   - **Trajectory Persistence** — outcomes survive across sessions
   - All local, no GPU, no API keys, no external services.
 - **Memory-first** — Claude must search what it already knows before exploring files. Enforced by hooks, not just instructions.
@@ -763,6 +763,8 @@ flo diagnose --json              # JSON output for CI/automation
 | **MCP Servers** | `moflo` MCP server configured in `.mcp.json` |
 | **Disk Space** | Sufficient free disk space (warns at 80%, fails at 90%) |
 | **TypeScript** | TypeScript compiler available |
+| **Memory Search Index** | A repeated search is answered from memory and does not read the database again |
+| **Lesson Review** | Suggests `/optimize-learnings` once 300 lessons were added since the last review |
 | **Semantic Quality** | Semantic search returns relevant, varied results with acceptable similarity scores |
 | **Intelligence** | SONA, ReasoningBank, PatternLearner, LoRA, EWC++, and RL subsystems are loaded |
 | **Spell Engine** | Core spell modules, step commands, loaders, and index are present |
@@ -773,7 +775,7 @@ flo diagnose --json              # JSON output for CI/automation
 | **MCP Spell Integration** | Bridge between MCP tools and spell engine functions correctly |
 | **Hook Execution** | Hook executor is functional and can fire hooks |
 | **Gate Health** | All gate cases, hook bindings, and state file are intact |
-| **MofloDb Bridge** | Memory DB adapter (node:sqlite + HNSW) is wired and routable |
+| **MofloDb Bridge** | Memory DB adapter (node:sqlite) is wired and routable |
 | **Sandbox Tier** | Detects which sandbox backend is available (Docker / bwrap / sandbox-exec / none) |
 
 **Auto-fix mode** (`flo healer --fix`) attempts to repair each failing check automatically:
@@ -847,7 +849,7 @@ flo --version                    # Show version
 
 ### Hooks (enabled OOTB)
 
-Hooks are shell commands that Claude Code runs automatically at specific points in its lifecycle. MoFlo installs 26 hook bindings across 8 lifecycle events. You don't invoke these — they fire automatically.
+Hooks are shell commands that Claude Code runs automatically at specific points in its lifecycle. MoFlo installs 36 hook bindings across 10 lifecycle events. You don't invoke these — they fire automatically.
 
 | Hook Event | What fires | What it does | Enabled OOTB |
 |------------|-----------|-------------|:---:|
@@ -871,7 +873,7 @@ Hooks are shell commands that Claude Code runs automatically at specific points 
 | **SubagentStop** | `agent-tracker` | Records that a sub-agent finished, so `swarm_status` shows real agents | Yes |
 | **SessionStart** | `session-start-launcher.mjs` | Launches auto-indexers (guidance, code map, tests), restores session state, fires the auto-meditate distillation pass | Yes |
 | **SessionStart** | `auto-memory-hook.mjs` | Imports auto-memory entries from Claude's persistent memory | Yes |
-| **Stop** | `flo hooks session-end` | Persists session metrics, exports learning data | Yes |
+| **SessionEnd** | `flo hooks session-end` | Stops the background processes moflo started for this session | Yes |
 | **Stop** | `auto-memory-hook.mjs` | Syncs auto-memory state on session close | Yes |
 | **Stop** | `session-continuity.mjs capture` | Captures a "where you left off" session digest for relevance-gated injection at the next session start | Yes |
 | **Stop** | `meditate-capture.mjs meditate-scrape` | Auto-meditate: scrapes the lessons recognized this session into the distillation queue | Yes |
@@ -885,7 +887,7 @@ These are the backend systems that hooks and commands interact with.
 | System | What It Does | Why It Matters | Enabled OOTB |
 |--------|-------------|----------------|:---:|
 | **Semantic Memory** | SQLite database (Node's built-in `node:sqlite`) storing knowledge entries with 384-dim vector embeddings | Your AI assistant accumulates project knowledge across sessions instead of starting from scratch each time | Yes |
-| **HNSW Vector Search** | Hierarchical Navigable Small World index for fast nearest-neighbor search | Searches across thousands of stored entries return in milliseconds instead of scanning linearly | Yes |
+| **Fast Memory Search** | Compares meaning and words against an index kept in memory | Searches across thousands of stored entries return in milliseconds, without rereading the database | Yes |
 | **Guidance Indexing** | Chunks markdown docs into overlapping segments, embeds each with MiniLM-L6-v2 | Your project documentation becomes searchable by meaning ("how does auth work?") not just keywords | Yes |
 | **Code Map** | Parses source files for exports, classes, functions, types | The AI can answer "where is X defined?" from the index instead of running Glob/Grep | Yes |
 | **Test Indexing** | Maps test files to their source targets based on naming patterns | The AI can answer "what tests cover X?" and identify untested code | Yes |
@@ -894,7 +896,7 @@ These are the backend systems that hooks and commands interact with.
 | **SONA Learning** | Self-Optimizing Neural Architecture that learns from task trajectories | Keeps a record of which kinds of task went well, across sessions | Yes |
 | **MicroLoRA Adaptation** | Rank-2 LoRA weight updates from successful patterns | Fine-grained model adaptation without full retraining | Yes |
 | **EWC++ Consolidation** | Elastic Weight Consolidation that prevents catastrophic forgetting | New learning doesn't overwrite patterns from earlier sessions | Yes |
-| **Session Persistence** | Stop hook exports session metrics; SessionStart hook restores prior state | Patterns learned on Monday are available on Friday | Yes |
+| **Session Persistence** | Stop hook saves where you left off; SessionStart hook brings it back | Patterns learned on Monday are available on Friday | Yes |
 | **Auto-Meditate** | Recognizes durable lessons in the live session and distills them into the `learnings` namespace in a background pass at the next session start | The high-signal lessons from each session are kept automatically — no need to remember to run `/meditate` | Yes |
 | **Status Line** | Live dashboard showing git branch, session state, memory stats, MCP status | At-a-glance visibility into what MoFlo is doing | Yes |
 | **MCP Tool Server** | 80+ MCP tools for memory, hooks, coordination, spells, swarm, etc. (schemas deferred by default) | Lets Claude Code call MoFlo functionality directly | Yes (deferred) |
@@ -949,7 +951,7 @@ MoFlo uses a SQLite database (via Node 22's built-in `node:sqlite` — no native
 
 **Session start indexing** — Background indexers (guidance, code map, tests) run on every session start. They're incremental — unchanged files are skipped — and run in parallel so they don't block the session.
 
-**Cross-session persistence** — Everything stored in the database survives across sessions. Patterns learned on Monday are available on Friday. The stop hook exports session metrics, and the session-restore hook loads prior state.
+**Cross-session persistence** — Everything stored in the database survives across sessions. Patterns learned on Monday are available on Friday. The stop hook saves where you left off, and the next session start brings it back.
 
 ### For Claude
 

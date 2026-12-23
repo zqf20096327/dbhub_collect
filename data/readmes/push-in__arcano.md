@@ -154,6 +154,15 @@ database holds its date and time values.
 - `where` operators must be one of the known SQL operators; anything else needs an `Expression`.
 - `orderBy()` and `groupBy()` accept a plain string only when it is a column name, `table.column`, `@.column` or a JSON path (`data->key`). A function call or any other SQL must be passed as a `Fragment`, so a sort key read from the query string cannot inject SQL. Still map user input to an allowlist of columns: an unknown column is a database error.
 - Column names given to `where()`, `columns()` and joins are trusted input and may contain expressions. Never pass user input there.
+- A request value must be a string or an integer before it reaches a condition: an array changes the condition instead of failing. `where('code', $value)` and `where('code', '=', $value)` with a list compile to `code IN (?, ?, ...)`, so one request with `{"code": ["000000", ..., "029999"]}` tests 30,000 one-time codes at once. In the array form (`where(['code' => $value])`, and the ORM's `findOne()`, `findAll()` and `select()->where()`), a map such as `{"!=": ""}` or `{"like": "a%"}` becomes the operator, chosen by the client, and matches any row or answers prefix questions. Validate the type (a `string` or `integer` rule, or `is_string()`) and reject anything else. A cast is not a check: `(string) $array` is `'Array'` with a warning.
+
+  ```php
+  $code = $body['code'] ?? null;          // decoded JSON: may be a list or a map
+  if (!\is_string($code)) {
+      throw new InvalidArgumentException('code must be a string');   // answer 422
+  }
+  $row = $db->select()->from('otp_codes')->where('code', $code)->fetchAll();
+  ```
 - `limit()` and `offset()` refuse negative numbers. An empty `IN` list compiles to `1=0` (`NOT IN`: `1=1`).
 - In a long-lived worker (PAM, RoadRunner, Swoole), call `$dbal->rollbackOpenTransactions()` and `$orm->getHeap()->clean()` at the end of every request.
 

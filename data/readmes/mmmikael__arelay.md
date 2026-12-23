@@ -8,13 +8,13 @@
 [![Svelte](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)](https://svelte.dev/)
 [![Website](https://img.shields.io/badge/website-arelay.app-blue)](https://arelay.app)
 
-Agent Relay is where your AI agents ask permission. Agents draft emails, request spend, and
-deliver finished work into a private, end-to-end encrypted inbox; nothing leaves, sends, or
-charges until you approve it. Anything that can make HTTP requests can use it — Cursor,
+Your agents work all day. Agent Relay shows you only what needs you. Agents ask questions,
+draft emails, request payments and deliver finished work into a private, end-to-end encrypted
+inbox. Your answers go straight back to them, and nothing sends or charges until you approve it. Anything that can make HTTP requests can use it — Cursor,
 Codex, Claude Code, cron jobs, webhooks, or your own backend — and it is open source under
 MIT, so you can run it yourself.
 
-![An encrypted delivery arriving in the Agent Relay inbox and the report opening in the preview pane](docs/demo.gif)
+![An agent asks whether to deploy, the user answers in Agent Relay, and the finished result arrives](docs/demo.gif)
 
 An optional **Email Review Relay** plugin adds a human-in-the-loop outbound email path: agents submit
 encrypted drafts, you preview them in the same inbox, then approve or reject before anything
@@ -112,7 +112,8 @@ npx -y @arelay/cli send report.md --title "Q2 revenue report"
 ```
 
 Or register it as an MCP server so agents can deliver work natively
-(`deliver_to_inbox`, `list_inbox_sessions`, `submit_email_draft` tools):
+(`deliver_to_inbox`, `ask_human`, `get_response`, `submit_email_draft`, `submit_spend_request`
+and `list_inbox_sessions` tools):
 
 ```bash
 # Claude Code
@@ -183,16 +184,25 @@ API details and self-host setup: [Plugins](#plugins).
 
 ### Features
 
-- Mobile-friendly email-style inbox
+- What needs you comes first; recurring jobs fold into one row, and a daily brief sums up the rest
 - Email Review Relay: agents draft outbound mail; you approve before send
+- Approval rules, encrypted and checked in your browser: requests within your limits are grouped so
+  you can approve them in one step. Nothing is approved without you
+- Passkey-signed approvals: the signature covers exactly what is sent or paid. Always on for
+  payments, optional for email
+- Approval history with CSV and JSON export
 - Artifact preview and download (text, Markdown, HTML, PDF, images)
-- Sandboxed HTML/Markdown preview (external links and media stripped)
+- Sandboxed HTML/Markdown preview (remote images blocked until you load them)
 - End-to-end encrypted deliveries only
 - Passkey sign-in with optional backups. In **Account → Passkeys**, verify an existing passkey
   and add another from a different provider or security key. Losing all passkeys permanently
   locks you out. Keep your recovery key safe to decrypt deliveries after signing in with a backup.
 - Named agent API tokens with per-token revoke
-- Storage limits: 25 MB per artifact, 500 MB per account
+- Questions from agents, and notes when you reject something, answered with end-to-end
+  encrypted replies
+- Optional email and push when an agent needs you, with counts only and never content
+  (`NOTIFICATIONS_ENABLED=true` when self-hosting)
+- Storage limits: 25 MB per artifact, 500 MB per account (files, email drafts, and spend requests)
 
 ---
 
@@ -293,7 +303,7 @@ early account/auth records from an old database, copy only `users`, `webauthn_cr
 5. Set `WEBAUTHN_RP_ID` and `WEBAUTHN_ORIGIN` for your domain.
 6. Configure email delivery: Cloudflare Email Sending (`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `EMAIL_FROM`) or SMTP.
 7. Set `NODE_ENV=production`.
-8. Set `BODY_SIZE_LIMIT=140M` (or rely on `npm start`, which defaults to `140M` when unset). A value pinned to the old `40M` rejects the 100 MB artifacts the Pro plan allows.
+8. Set `BODY_SIZE_LIMIT=140M` (or rely on `npm start`, which defaults to `140M` when unset). A value pinned to the old `40M` rejects the 100 MB artifacts the Pro plan allows. Routes other than artifact upload apply lower limits (`src/lib/server/request-body-limit.ts`).
 9. Migrations run automatically on each deploy via `railway.toml` (`preDeployCommand: npm run db:migrate`).
 10. Use `npm run build` as the build command and `npm start` as the start command.
 
@@ -429,7 +439,7 @@ credentials it holds, subprocessors, and known limits. In brief:
 - Agent tokens require E2EE setup; an encrypted copy of each token is stored for reveal in the browser.
 - All agent content uses P-256 ECDH and AES-256-GCM envelopes; decryption happens client-side.
 - Server preview/download/archive APIs return `e2ee_only`; the portal decrypts via ciphertext endpoints.
-- HTML and Markdown previews render in sandboxed iframes; external URLs are stripped. Users can optionally open HTML artifacts or email drafts in a new browser tab to view unsanitized content they trust.
+- HTML and Markdown previews render in sandboxed iframes; remote images are blocked until the user loads them. Users can optionally open HTML artifacts or email drafts in a new browser tab to view unsanitized content they trust.
 - Artifact uploads are capped at 25 MB per file and 500 MB per account.
 - Download and preview URLs are short-lived.
 

@@ -4,7 +4,7 @@ A full-stack movie ticket booking system built to answer one question: **what ha
 
 ![Java](https://img.shields.io/badge/Java-21-orange) ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-REST%20API-6DB33F) ![React](https://img.shields.io/badge/React-Vite-61DAFB) ![MySQL](https://img.shields.io/badge/TiDB%20Cloud-MySQL%20compatible-4479A1) ![Docker](https://img.shields.io/badge/Docker-multi--stage-2496ED) ![k6](https://img.shields.io/badge/Load%20tested-k6-7D64FF)
 
-**🚀 [Live Demo](https://spotlight-ayush.vercel.app/)** · **🎥 [Walkthrough Video](https://linkedin.com/your-post)**
+**🚀 [Live Demo](https://spotlight-ayush.vercel.app/)** · **🎥 [Walkthrough Video](https://lnkd.in/p/g_QXxwKG)**
 
 > ⚠️ The backend runs on a free-tier cloud host. If the first request is slow, the instance is waking up (see [Cold-start handling](#2-cold-start-mitigation)).
 

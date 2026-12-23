@@ -67,22 +67,27 @@ mirror is the only place minute-level history stays available at that resolution
 ### 📊 Ten pages of it
 
 Dashboard, Records, Activity, Sleep, Recovery, Body age, Health, Weight, Nutrition and Notes: sleep with
-stages and nap detection, resting heart rate and HRV, SpO2 with its confidence interval, steps,
+stages and nap detection, resting heart rate and HRV, SpO2 with its daily range, steps,
 active minutes and every workout, with a page behind each night and each workout. There is also an
-intraday chart, a weight trend, and period-over-period insight cards that withhold themselves, each
-with its own reason, when the data behind them is thin.
+intraday chart, and a weight page that says whether your weight is changing and calls no change good
+or bad.
 
-Sleep, Activity and Recovery read a week, a month, three months or a year as a period. Each figure
-is the period's average, or its total where a sum means something, set against its usual, with the
-verdict in words: how many days were usual, lower or higher, the longest night or busiest day, and
-the change against the period before. On three months and a year the strips draw one point per week.
+Sleep, Activity, Recovery and Health read a week, a month, three months or a year as a period. Each
+figure is the period's average, or its total where a sum means something, set against its usual,
+with the verdict in words: how many days were usual, lower or higher, the longest night or busiest
+day, and the change against the period before. On three months and a year the strips draw one point
+per week.
 Sleep adds the stages and their shares, the schedule with weekday against weekend, the sleep balance
 and the mornings after; Activity adds a heatmap of each day's steps on three months and a year, the
 intensity split, zone minutes, the workouts with each type's count against its usual, cardio load
 and the VO2 max trend. Recovery sets the recovery index against its usual with its day counts and
 the input that moved it most, shows resting heart rate, HRV and breathing rate under it, follows
 HRV's seven-day average against its usual week with the stretches it spent on one side, draws the
-daily heart rate range, and closes with how the index is worked out.
+daily heart rate range, and closes with how the index is worked out. Health counts how many of five
+vitals (resting heart rate, HRV, breathing rate, blood oxygen and skin temperature) are outside
+their usual and names them, sets the count per day against your own usual count, draws the daily
+oxygen range, and lists blood glucose, body temperature, ECG results and rhythm alerts without a
+verdict.
 
 A night's page sets time asleep, efficiency, deep sleep, REM and bedtime against their usual ranges,
 and draws the stages on one time axis with the heart rate, HRV and SpO2 traces. It says when the
@@ -114,12 +119,12 @@ says so rather than inventing a data model to have something to draw.
 A reading is shown against your own usual, because "96 bpm" carries no information on its own and
 "1.4 standard deviations above your baseline" does. On the dashboard and a night's page that is your
 own last 60 days, and the recovery index keeps its 60 day baseline wherever it appears. A workout
-stands against earlier workouts of the same type. The Sleep, Activity and Recovery pages compare a
-period with the ones before it: a month with the twelve months before it, a week with the twelve
-weeks before, three months with the four quarters before them, and a year with the previous year's
-four quarters, since one year has no spread of its own. An earlier period counts only when at least
-half of its days have data. A baseline computed from too few days is flagged as thin rather than
-quietly presented as one.
+stands against earlier workouts of the same type. The Sleep, Activity, Recovery and Health pages
+compare a period with the ones before it: a month with the twelve months before it, a week with the
+twelve weeks before, three months with the four quarters before them, and a year with the previous
+year's four quarters, since one year has no spread of its own. An earlier period counts only when at
+least half of its days have data. A baseline computed from too few days is flagged as thin rather
+than quietly presented as one.
 
 ### 📝 Context a stateless dashboard cannot have
 
@@ -246,7 +251,7 @@ because that catalogue takes bare-metal installs and not Docker. Run it on the P
 
 <!-- x-release-please-start-version -->
 ```
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/bardesss/haelan/v2.24.2/proxmox/ct/haelan.sh)"
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/bardesss/haelan/v2.25.0/proxmox/ct/haelan.sh)"
 ```
 <!-- x-release-please-end -->
 
@@ -508,19 +513,25 @@ works. Measured on the author's database, upgrading from the pre-M5d schema: **2
 MB handed back**, taking the file from 891 MB to 247 MB. The app stalls for those 21 seconds rather
 than stopping, and it happens once - the boots after it find too little dead space to bother.
 
-**This release costs one rebuild as well.** Workout detail pages read fields the session mapper
-used to drop on the floor - the automatic splits, the pause markers, moving time, the workout's own
-name - so the mapping version moves from 4 to 5 and every person's derived rows are rebuilt from
-the raw archive on the first boot after the upgrade. That is the point of spending it: the archive
+**The release that added workout detail pages cost one rebuild as well.** Those pages read
+fields the session mapper used to drop on the floor - the automatic splits, the pause markers,
+moving time, the workout's own name - so the mapping version moved from 4 to 5 and every person's
+derived rows were rebuilt from the raw archive on the first boot after the upgrade. That is the point of spending it: the archive
 still holds the full payload of every workout you have ever synced, so the runs you recorded last
 year become as detailed as the ones you record tomorrow, with nothing re-fetched from the provider.
 
-What it costs is set by how much archive you have, not by what changed in this release, because a
-rebuild reads every archived payload back and re-derives from it either way. **One rebuild has ever
+**Upgrading past 2.24.2 costs one rebuild.** An ECG that was stored without a result used to be left
+out of the ECG and rhythm alerts on the Health page, and is now listed there as "Result not
+recognised". The mapping version moves from 5 to 6 so that recordings already in the archive are
+listed too, with nothing re-fetched from the provider. Every person is rebuilt once, whether or not
+they have such an ECG.
+
+What a rebuild costs is set by how much archive you have, not by what changed in the release,
+because a rebuild reads every archived payload back and re-derives from it either way. **One rebuild has ever
 been timed on this project**, the M5d-A one above: 11 minutes 36 seconds on 1.6 million sample rows
 over 741 days. The author's instance has grown since that measurement was taken and now holds
 2,138,327 sample rows, 15,982 archived payloads and 434 sessions - about a third more rows - and no
-rebuild has been timed at that size. Scaling the one measured figure by that growth puts this one a
+rebuild has been timed at that size. Scaling the one measured figure by that growth puts one a
 little over 15 minutes, which is an extrapolation from a single measurement rather than something
 anybody has observed, and it is the only basis this README has for a number. A smaller history is
 quicker in proportion; a slower disk is not.
@@ -560,7 +571,7 @@ the small screen, the night and workout detail pages, and the glance with its na
 phone. The agent surface is an MCP server with typed tools, reachable over stdio and over HTTP
 behind a per-account token, including `sql_query` behind its own sandbox. The tenth, M10, is under
 way: it redesigns the screens page by page so every figure stands against its usual, and the night
-and workout pages and the Sleep, Activity and Recovery pages are done.
+and workout pages and the Sleep, Activity, Recovery and Health pages are done.
 
 **[ROADMAP.md](ROADMAP.md)** has the table, every milestone's pull request, and why the order is
 what it is.
@@ -616,12 +627,12 @@ documents for whoever is building, not part of what ships.
 
 ## Translations
 
-The app ships English and Dutch, both complete at 1550 keys. Locales are plain JSON
+The app ships English and Dutch, both complete at 1655 keys. Locales are plain JSON
 (`apps/web/src/i18n/en.json`, `apps/web/src/i18n/nl.json`), imported and registered in a
 `resources` map in `apps/web/src/i18n/index.tsx`; `fallbackLng` is `en`. The language is derived
 from the browser's `navigator.language` - there is no in-app language switch.
 
-Adding one is three steps: copy `en.json`, translate its 1550 keys, then import and register it
+Adding one is three steps: copy `en.json`, translate its 1655 keys, then import and register it
 beside `en` and `nl`. Translate all of them. i18next falls back per key rather than per file, so a
 half-finished locale does not show the fallback language throughout - it shows one screen carrying
 two languages at once, which is worse than shipping no locale at all.

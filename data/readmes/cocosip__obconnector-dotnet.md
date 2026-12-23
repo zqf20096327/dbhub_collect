@@ -8,9 +8,10 @@ A managed ADO.NET provider for OceanBase MySQL and Oracle tenant compatibility m
 One provider shares protocol infrastructure and keeps mode-specific SQL, binding, types and metadata.
 It does not promise complete native MySQL or Oracle driver compatibility.
 
-The driver is experimental. Historical live evidence covers selected direct OceanBase4.4.2.2 cases on
-Windows with TLS disabled. Oracle server/permission/shape failures remain recorded; real TLS/mTLS,
-OBProxy, genuine OB20/trace/compression, other versions and full platform/load matrices remain open.
+The driver is experimental. Live evidence covers selected direct OceanBase4.4.2.2 cases on Windows
+with TLS disabled and TLS Mode=Required after 0.5.1, including reconnects and pooling. Oracle
+server/permission/shape failures remain recorded; real VerifyFull trust-chain/mTLS, OBProxy,
+genuine OB20/trace/compression, other versions and full platform/load matrices remain open.
 
 Start with the [documentation index](docs/README.md):
 
@@ -64,18 +65,19 @@ TLS defaults to `VerifyFull`, validating certificate trust and hostnames. Set `C
 
 ## Build and test
 
-Requires the .NET 11 SDK and a .NET 10 runtime. Tests target and run on .NET 10.
+Requires the .NET 10 SDK (including the .NET 10 runtime). Tests target and run on .NET 10. The repository
+has no `global.json`; any SDK that can target `net10.0` builds it.
 
 ```powershell
 dotnet restore OceanBaseConnector.slnx
 dotnet build OceanBaseConnector.slnx -c Release --no-restore
 dotnet test OceanBaseConnector.slnx -c Release --no-build --no-restore -p:RunSlowTests=true
-dotnet pack OceanBaseConnector.slnx -c Release --no-build --no-restore -o TestResults/packages
+dotnet pack OceanBaseConnector.slnx -c Release --no-build --no-restore -o artifacts/packages
 ```
 
 Plain `dotnet test` runs the fast smoke suite (real-time protocol and multi-asset acceptance tests are tagged `Slow`). Pass `-p:RunSlowTests=true` to run the complete suite as shown above. CI runs the full unit, dependency-injection and consumer suites on every push and pull request; only suites that require a live database stay opt-in.
 
-Real-database tests require explicit opt-in and configured profiles; see the [integration guide](tests/OceanBaseConnector.IntegrationTests/README.md) and [acceptance guide](tests/OceanBaseConnector.Acceptance/README.md). Without `OB_REQUIRE_INTEGRATION=1`, `dotnet test` skips the integration project entirely. TLS/mTLS acceptance belongs to the separate [security suite](tests/OceanBaseConnector.SecurityTests/README.md). To verify locally built packages, run `pwsh -File eng/Verify-Packages.ps1 -PackageDirectory TestResults/packages`.
+Real-database tests require explicit opt-in and configured profiles; see the [integration guide](tests/OceanBaseConnector.IntegrationTests/README.md) and [acceptance guide](tests/OceanBaseConnector.Acceptance/README.md). Without `OB_REQUIRE_INTEGRATION=1`, `dotnet test` skips the integration project entirely. TLS/mTLS acceptance belongs to the separate [security suite](tests/OceanBaseConnector.SecurityTests/README.md). To verify locally built packages, run `pwsh -File eng/Verify-Packages.ps1 -PackageDirectory artifacts/packages`. See [CI/CD and releases](docs/ci-cd.md) for the workflow, shared release scripts and release steps.
 
 ## License
 

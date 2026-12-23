@@ -46,9 +46,16 @@ services:
       - aiosources_postgres_data:/var/lib/postgresql
     networks:
       - aiosources_postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    stop_grace_period: 1m
   aiosources:
     depends_on:
-      - aiosources_postgres
+      aiosources_postgres:
+        condition: service_healthy
     image: ghcr.io/theo-bnts/aiosources:stable
     restart: unless-stopped
     environment:
@@ -61,8 +68,16 @@ services:
       - 7000:7000
     networks:
       - aiosources_postgres
-    dns:
+    dns: # Remove these two lines to use the host's DNS, for example for local names.
       - 1.1.1.1
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 45s
 
 volumes:
   aiosources_postgres_data:
@@ -79,8 +94,9 @@ See [Quick start](docs/QUICK_START.md) for the post-install workflow and [Deploy
 ## Image tags
 
 - **`ghcr.io/theo-bnts/aiosources:stable`** — recommended production channel following promoted releases.
+- **`:<version>`** — a fixed stable release, such as `:2.7.0`. `:latest` is the same image as `:stable`.
 - **`:preview`** — the test image published by CI on `main`. Preview builds have no GitHub release or Git tag.
-- **`:<full-commit-sha>`** — use the full 40-character commit SHA as the tag to pin a published build.
+- **`:<full-commit-sha>`** — use the full 40-character commit SHA as the tag to pin any published build.
 
 Always back up both persistent volumes before updating or switching channels (an older image may refuse a schema upgraded by a newer release). Upgrading to 2.7 requires running 2.6 or later first; migrating from V1 requires starting with fresh volumes.
 
@@ -125,7 +141,7 @@ See [Deployment & maintenance](docs/DEPLOYMENT.md) before changing paths, passwo
 
 AIOSources is distributed under the [MIT license](LICENSE). See [Usage and service terms](docs/LEGAL.md) and [third-party license notices](web/public/THIRD-PARTY-NOTICES.txt).
 
-Film and series metadata and posters are provided by [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB; TMDB branding and data remain subject to their [terms](https://developer.themoviedb.org/docs/faq). Game metadata and covers are provided by [IGDB](https://www.igdb.com); software metadata and icons by [NIST NVD](https://nvd.nist.gov), [Microsoft WinGet](https://github.com/microsoft/winget-pkgs), [Homebrew](https://brew.sh), and [CaskFlow](https://github.com/alielsokary/CaskFlow) (MIT); music metadata and cover art by [MusicBrainz](https://musicbrainz.org) and the [Cover Art Archive](https://coverartarchive.org); and book metadata and covers by [Open Library](https://openlibrary.org).
+Film and series metadata and posters are provided by [TMDB](https://www.themoviedb.org). This product uses the TMDB API but is not endorsed or certified by TMDB; TMDB branding and data remain subject to their [terms](https://developer.themoviedb.org/docs/faq). Game metadata and covers are provided by [IGDB](https://www.igdb.com); software metadata and icons by [NIST NVD](https://nvd.nist.gov), [Microsoft WinGet](https://github.com/microsoft/winget-pkgs), [Homebrew](https://brew.sh), and [CaskFlow](https://github.com/alielsokary/CaskFlow) (MIT) (this product uses the NVD API but is not endorsed or certified by the NVD); music metadata and cover art by [MusicBrainz](https://musicbrainz.org) and the [Cover Art Archive](https://coverartarchive.org); and book metadata and covers by [Open Library](https://openlibrary.org).
 
 ## Star History
 

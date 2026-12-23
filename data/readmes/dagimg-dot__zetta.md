@@ -11,7 +11,7 @@ Browse and query in your browser, or run SQL from the shell.</p>
 <a href="https://github.com/dagimg-dot/zetta/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/dagimg-dot/zetta?style=flat-square&color=EA580C&label=release"></a>
 <a href="https://github.com/dagimg-dot/zetta/releases"><img alt="GitHub downloads" src="https://img.shields.io/github/downloads/dagimg-dot/zetta/total?style=flat-square&logo=github&label=downloads&color=EA580C"></a>
 <a href="https://hub.docker.com/r/workflowjd/zetta"><img alt="Docker pulls" src="https://img.shields.io/docker/pulls/workflowjd/zetta?style=flat-square&logo=docker&logoColor=white&label=docker%20pulls&color=EA580C"></a>
-<a href="https://github.com/dagimg-dot/zetta/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/dagimg-dot/zetta/ci.yml?branch=main&style=flat-square&label=ci"></a>
+<a href="https://github.com/dagimg-dot/zetta/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/dagimg-dot/zetta/ci.yml?event=push&style=flat-square&label=ci"></a>
 <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-555?style=flat-square"></a>
 </p>
 
@@ -50,7 +50,7 @@ Browse and query in your browser, or run SQL from the shell.</p>
 **Linux and macOS**
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/dagimg-dot/zetta/main/install.sh | sh
+curl -fsSL https://tryzetta.netlify.app/install.sh | sh
 ```
 
 The script picks the build for your system, checks it against the release's `SHA256SUMS` and installs `zetta` to `/usr/local/bin`, or `~/.local/bin` when that is not writable. Set `ZETTA_VERSION` to pin a release or `ZETTA_INSTALL_DIR` to choose the directory.
@@ -93,7 +93,7 @@ zetta query postgres://me@localhost/app -f csv < report.sql > report.csv
 zetta tables app.db                               # list schemas and tables
 ```
 
-`zetta` prints a URL with a one-time token and opens it in your browser, on port 1993 or the next free one. A database is a `postgres://` URL, a Postgres keyword string (`host=... dbname=...`) or a SQLite file. Set `DATABASE_URL` instead of passing it to keep a password out of the process list. `zetta <command> --help` lists every option, and every flag also has an environment variable.
+`zetta` prints a URL with a random token, new each run, and opens it in your browser, on port 1993 or the next free one. A database is a `postgres://` URL, a Postgres keyword string (`host=... dbname=...`) or a SQLite file. Set `DATABASE_URL` instead of passing it to keep a password out of the process list. `zetta <command> --help` lists every option, and every flag also has an environment variable.
 
 ## Docker
 

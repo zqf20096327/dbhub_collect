@@ -1,5 +1,10 @@
 # PyGento
 
+Python models (SQLAlchemy), a JSON API, a storefront and a product importer for
+the Magento 2 database, without PHP.
+
+**Works with MySQL, MariaDB and [Postgres](#postgres--postgento).**
+
 ## FastAPI HTTP API Usage
 
 PyGento provides a FastAPI-based HTTP API for product and attribute queries (see `test_fastapi.py`).
@@ -92,8 +97,10 @@ PyGento is built on top of SQLAlchemy, providing a clean, Pythonic interface to 
    ```
 
 3. Configure your database connection by copying `.env.example` to `.env`
-   and pointing it at a real Magento 2 database:
+   and pointing it at a real Magento 2 database (for Postgres see
+   [Postgres / PostGento](#postgres--postgento)):
    ```ini
+   DB_DRIVER=mysql
    DB_HOST=localhost
    DB_PORT=3306
    DB_NAME=magento
@@ -106,6 +113,90 @@ PyGento is built on top of SQLAlchemy, providing a clean, Pythonic interface to 
    (if only ever locally-used) credentials in it, which is exactly the
    kind of thing `.gitignore` exists to prevent regardless of whether the
    specific values were ever actually sensitive.
+
+## Postgres / PostGento
+
+PyGento also works with a Magento database on Postgres, made by PostGento
+(Magento Open Source with Postgres instead of MySQL). MySQL/MariaDB stays the
+default.
+
+### Start Postgres
+
+Any Postgres 16 or newer will do. To start one in Docker:
+
+```bash
+docker run -d --name magento-postgres \
+  -e POSTGRES_USER=magento -e POSTGRES_PASSWORD=magento -e POSTGRES_DB=magento \
+  -p 127.0.0.1:5432:5432 -v magento-postgres:/var/lib/postgresql postgres:18-alpine
+
+docker exec magento-postgres pg_isready -U magento   # "accepting connections"
+```
+
+The database is empty now. Magento creates its tables there when you install it with
+[PostGento](https://github.com/Genaker/postgento), the module that runs Magento on Postgres. If you already have such
+a store, skip this step and use its address.
+
+### Connect PyGento
+
+The settings in `.env`:
+
+```ini
+DB_DRIVER=postgres
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=magento
+DB_USER=magento
+DB_PASSWORD=magento
+MAGENTO_EDITION=community
+```
+
+`DB_DRIVER` is `mysql` (the default) or `postgres`. Without `DB_PORT` the port
+is 3306 or 5432. `DB_CHARSET` is only used for MySQL. In Magento's
+`app/etc/env.php` the port is a part of the host (`db:5432`); here they are two
+settings.
+
+```bash
+pip install -r requirements.txt   # includes psycopg2, the Postgres driver
+uvicorn app:app --reload          # http://localhost:8000
+```
+
+### What is the same and what is not
+
+The models, the storefront (`app.py`), the JSON API (`test_fastapi.py`) and the
+importer are the same for both databases. The few differences are in
+`utils/dialect.py`: `INSERT ... ON CONFLICT DO UPDATE` instead of
+`ON DUPLICATE KEY UPDATE`, new ids from `RETURNING`, and the `citext` type of
+SKUs and emails.
+
+`tests/test_postgres.py` compares the two: every model reads its first row on
+both, 36 models (products, categories, stock, prices, orders, customers, ...)
+return the same rows, all attributes of all products and categories are equal,
+the servers answer the same, and the importer writes the same rows. Both
+databases must hold the same store:
+
+```bash
+export MAGENTO_EDITION=community
+export TEST_MYSQL_URL=mysql+pymysql://user:password@127.0.0.1:3306/magento
+export TEST_POSTGRES_URL=postgresql+psycopg2://user:password@127.0.0.1:5432/magento
+pytest tests/test_postgres.py                # only reads
+TEST_WRITE=1 pytest tests/test_postgres.py   # also imports, use throwaway databases
+```
+
+What to know when you write your own queries for Postgres:
+
+- After an error call `session.rollback()`; until then every query of the
+  session fails.
+- Rows come in no particular order without `order_by()`, and empty values
+  (`NULL`) sort last, not first.
+- Compare text columns with text: `CoreConfigDatum.value == "1"`, not `== 1`.
+- Only SKUs, emails and similar columns ignore case.
+
+Not supported or not tested on Postgres:
+
+- Creating tables from the models (`metadata.create_all()`): they use MySQL types
+  and default values. Magento creates its tables itself.
+- Adobe Commerce (`MAGENTO_EDITION=enterprise`) was not tested.
+- `test.py`, an old script with a MySQL address written in it.
 
 ## Magmi-Style Bulk Import
 
@@ -120,7 +211,8 @@ MySQL/InnoDB's consecutive-auto-increment-lock guarantee for a multi-row
 insert), bucket attribute values by EAV backend_type, and batch-upsert
 each of the 5 `catalog_product_entity_*` value tables via SQLAlchemy's
 MySQL-dialect `insert().on_duplicate_key_update()` -- one explicit
-transaction per table, never a per-row ORM model save.
+transaction per table, never a per-row ORM model save. On Postgres the
+same steps use `RETURNING` and `ON CONFLICT DO UPDATE`.
 
 **Benchmark** (`/usr/bin/time -l`, same 1000-row/13-attribute CSV
 gogento-rust's own Go-vs-Rust benchmark uses, same real Magento database
@@ -202,7 +294,8 @@ pip install -r requirements.txt   # includes pytest and httpx now
 pytest
 ```
 
-17 tests in `tests/`, against the real database, skipping gracefully
+17 tests in `tests/`, against the real database (MySQL or Postgres, see
+`DB_DRIVER`), skipping gracefully
 (`pytest.skip`, not a failure) if it isn't reachable -- the same
 convention GoGento's, gogento-rust's, and laragento's own DB-touching
 tests use, since there's no disposable schema here to spin up in CI.
@@ -211,7 +304,9 @@ malformed path param), the import command's create/reimport/failure
 paths, `utils/eav.py`'s batching, and `tests/test_models.py`, which is
 specifically regression coverage for the bugs below -- every one of them
 would have been caught by these tests before they ever reached a real
-Community Edition install.
+Community Edition install. `tests/test_database_settings.py` needs no database,
+and `tests/test_postgres.py` compares MySQL with Postgres, see
+[Postgres / PostGento](#postgres--postgento).
 
 `test.py`, `test_cli.py`, `test_db.py`, and `test_fastapi.py` at the repo
 root predate this suite and aren't pytest tests despite the name --
@@ -289,6 +384,12 @@ Python is much more expressive than Magento, and if you restrict yourself to one
 from sqlalchemy import create_engine
 engine = create_engine('mysql+pymysql://root:******@127.0.0.1/magento2')
 engine.connect()
+```
+
+The same for Postgres:
+
+```
+engine = create_engine('postgresql+psycopg2://magento:******@127.0.0.1:5432/magento')
 ```
 
 To make it simple, we configure it to JSON and use it, and read config.json or YML from the original config

@@ -41,6 +41,9 @@ That's it. It finds your transcripts, reads them, and opens on
 Nothing leaves the machine except the one call to Anthropic for your plan windows, which you can
 turn off in settings.
 
+On the first run, the dashboard flags incomplete totals while it reads your transcripts.
+It refreshes automatically when the scan finishes.
+
 | Flag                   | What it does                                     |
 | ---------------------- | ------------------------------------------------ |
 | `-p, --port <n>`       | Port to listen on, or the next free one after it |
@@ -103,6 +106,9 @@ docker run -p 127.0.0.1:8080:8080 \
   -v token-usage:/data \
   notaflightrisk/token-usage-dashboard
 ```
+
+Leave out the `-v` line for any tool you don't use. On Linux, Docker would otherwise make the
+missing folder as root, and the tool couldn't write to it if you installed it later.
 
 On Linux, matching your user and group lets the container read private transcripts without
 changing their permissions. A new data volume accepts this user. If an existing volume

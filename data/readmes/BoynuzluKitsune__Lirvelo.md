@@ -1,57 +1,87 @@
-<div align="center">
-  <p><strong>English</strong> · <a href="README.tr.md">Türkçe</a></p>
-  <img src="assets/icon/logo.svg" width="104" height="104" alt="">
-  <h1>Lirvelo</h1>
-  <p><strong>Your music. Your space.</strong></p>
-  <p>Offline-first music for Android and Windows desktop. One open-source Flutter and Rust codebase, zero telemetry.</p>
-  <p>
-    <strong><a href="https://github.com/BoynuzluKitsune/Lirvelo/releases/latest">Download Android APK &amp; Windows EXE</a></strong>
-  </p>
-  <p><sub>Android 8.0+ (ARM64) · Windows 10/11 (x64 Setup) · <a href="LICENSE">GPL-3.0</a></sub></p>
-</div>
+<p align="right"><strong>English</strong> · <a href="README.tr.md">Türkçe</a></p>
+
+![Lirvelo — Android & Windows](docs/readme/brand/cover.png)
+
+<p align="center"><strong>An open-source music player for your local files. Listen offline, without ads or an account.</strong></p>
 
 <p align="center">
-  <img src="docs/readme/screenshots/library.png" width="216" alt="Library screen with album covers and a track list">
-  <img src="docs/readme/screenshots/now-playing.png" width="216" alt="Now Playing screen with cover art and playback controls">
-  <img src="docs/readme/screenshots/lyrics.png" width="216" alt="Time-synced lyrics with the current line highlighted">
+  <a href="https://github.com/BoynuzluKitsune/Lirvelo/releases/download/v1.6.1/Lirvelo-v1.6.1-Android-arm64.apk"><img src="docs/readme/brand/android.svg" width="36%" alt="Download Android APK"></a>
+  <a href="https://github.com/BoynuzluKitsune/Lirvelo/releases/download/v1.6.1/Lirvelo-v1.6.1-Windows-x64-Setup.exe"><img src="docs/readme/brand/windows.svg" width="36%" alt="Download Windows EXE"></a>
 </p>
+<p align="center"><sub>Android 8.0+ (ARM64) · Windows 10/11 (x64) · <a href="https://github.com/BoynuzluKitsune/Lirvelo/releases/tag/v1.6.1">v1.6.1</a> · <a href="https://github.com/BoynuzluKitsune/Lirvelo/releases/latest">Latest release</a></sub></p>
 
-## Download & Install
+## Five player themes
 
-Open [GitHub Releases](https://github.com/BoynuzluKitsune/Lirvelo/releases) and choose the files for the same release.
+![Five Now Playing layouts on Android](docs/readme/brand/player-themes.png)
 
-- **Android 8+ (ARM64)** — Download `Lirvelo-v1.6.0-Android-arm64.apk` and open it to install. If you use F-Droid or IzzyOnDroid, search for `com.lirvelo.app` in your enabled repositories. Availability and update timing vary. Keep using the same source for updates because signing keys can differ.
-- **Windows 10/11 (x64)** — Download the single-file WPF wizard `Lirvelo-v1.6.0-Windows-x64-Setup.exe` and `SHA256SUMS.txt`. In PowerShell, run `Get-FileHash .\Lirvelo-v1.6.0-Windows-x64-Setup.exe -Algorithm SHA256` in the download folder. Compare the full hash with the matching filename in the checksum file.
+<p align="center"><sub>Classic · Full-Bleed · Ambient Mesh · Lyrics-First · Minimal Focus</sub></p>
 
-**Windows SmartScreen** may warn because this open-source installer is unsigned. Only choose **More info → Run anyway** if you trust the source and the hashes match. Stop if they differ.
+## Synced lyrics on Windows
 
-## New in [1.6.0](CHANGELOG.md)
+![Windows player with album artwork and synchronized lyrics](docs/readme/screenshots/windows-lyrics.webp)
 
-- Browse your library in Android Auto, search by voice and play songs in their album or playlist context.
-- Open individual audio files from Android apps or the Windows command line without importing them.
-- Toggle lyrics in all five desktop Now Playing styles. Rapid skips now keep the displayed song in sync with playback.
-- Library scans protect existing tracks when a scan stops early. Playback recovers more reliably from seek errors and audio interruptions.
+Follow the current line next to the album cover. Embedded lyrics and local `.lrc` files work offline. You can also search LRCLIB for one track or an entire batch.
 
-## Built for your local library
+## Android widgets and equalizer
 
-- **Listen your way.** Gapless playback, shuffle that keeps the current track playing, and a custom sleep timer with fade-out. Tune the sound with a five-band equalizer, Loudness Enhancer, and ReplayGain with Opus support and adjustable preamp.
-- **Keep your collection organized.** Browse by track, album, artist, or folder with Turkish-aware sorting. Import CSV, M3U, XSPF, and JSPF playlists and match entries to your local tracks.
-- **Follow the lyrics.** Read embedded lyrics and local `.lrc` files offline. Enable online lookup to find missing lyrics for one track or in bulk.
-- **Make it yours.** Choose a cover-driven theme or AMOLED Pure Black. Set corner styles and motion preferences, use bundled fonts offline, and control playback from five Android home-screen widgets.
+![Five home screen widgets and the five-band equalizer](docs/readme/brand/android-controls.png)
 
-<p align="center">
-  <img src="docs/readme/screenshots/settings.png" width="216" alt="Settings screen with playback and appearance categories">
-  <img src="docs/readme/screenshots/about.png" width="216" alt="About screen with Lirvelo branding and project information">
-</p>
+Skip a track, check the queue or start a playlist from your home screen. In the player, choose an EQ preset or adjust each of the five bands yourself.
+
+## Your music library
+
+Open a single file on Android or Windows without adding it to your library. If Lirvelo is already running on Windows, the track opens in the same window.
+
+<table>
+<tr>
+<td width="50%" valign="top"><strong>Library</strong><br>Browse tracks, albums, artists and folders. Import M3U, CSV, XSPF or JSPF playlists and match them to local files.</td>
+<td width="50%" valign="top"><strong>Playback</strong><br>Play albums without gaps. Shuffle the queue without interrupting the current track, or set a sleep timer that fades the music out.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Sound</strong><br>Use ReplayGain and the preamp to balance volume across albums. ReplayGain also works with Opus files.</td>
+<td width="50%" valign="top"><strong>Appearance</strong><br>Match the colors to the cover art or use a pure black background. Adjust corner shapes and animation speed.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><strong>Android Auto</strong><br>Search by voice or browse albums and playlists. Your folder exclusions and track filters also apply in the car.</td>
+<td width="50%" valign="top"><strong>Backups</strong><br>Preview track, playlist and favorite counts before restoring. Lirvelo saves a local copy of your current library first.</td>
+</tr>
+</table>
 
 ## Privacy
 
-Lirvelo has no ads, accounts, trackers, analytics, Google Mobile Services, or Firebase. Your local library and playlists work offline. Online lyrics, manual metadata lookup, and supported playlist URL imports use HTTPS and require your permission.
+Your library and playlists stay on your device. Lirvelo has no ads, trackers or analytics. Online searches for lyrics and track details, and imports from playlist links, require your permission and use HTTPS.
 
-## Build from source
+## Installation and releases
 
 <details>
-<summary>Toolchain and build commands</summary>
+<summary><strong>Installation and file verification</strong></summary>
+
+**Android** · Open the APK to install it. If you use F-Droid or IzzyOnDroid, search your enabled repositories for `com.lirvelo.app`. Availability varies. Keep the same update source because signing keys can differ.
+
+**Windows** · Download [SHA256SUMS.txt](https://github.com/BoynuzluKitsune/Lirvelo/releases/download/v1.6.1/SHA256SUMS.txt) from the same release. In your Downloads folder, run this PowerShell command with the filename you downloaded.
+
+```powershell
+Get-FileHash .\Lirvelo-v1.6.1-Windows-x64-Setup.exe -Algorithm SHA256
+```
+
+SmartScreen may flag the unsigned installer. Proceed only if you trust the source and the entire SHA-256 hash matches the entry for your file.
+
+</details>
+
+<details>
+<summary><strong>What’s new in v1.6.1</strong></summary>
+
+- **Preview a backup before restoring it.** Check the counts for tracks, playlists and favorites. Once you confirm, Lirvelo saves a local safety copy of your current library before restoring the backup.
+- **Open files in the same Windows player.** If Lirvelo is running, opening an audio file from File Explorer sends it to the existing window.
+- **Take your library filters into Android Auto.** Browsing and search now respect your minimum track length, excluded folders and duplicate settings.
+- **Keep listening history accurate.** Seeking forward no longer counts skipped time as listening time. When a queue mixes external files with library tracks, Lirvelo saves the library tracks for your next session.
+
+[Full changelog](CHANGELOG.md)
+
+</details>
+
+<details>
+<summary><strong>Build from source</strong></summary>
 
 Use Flutter **3.50** with Dart **3.14**, JDK **17**, Android SDK Platform **36**, Build-Tools **36.0.0**, NDK **28.2.13676358**, and stable Rust via `rustup`.
 
@@ -69,7 +99,7 @@ Gradle builds the Rust library and writes the APK to `build/app/outputs/flutter-
 
 </details>
 
-## Project links
+## Feedback and support
 
 [Report a bug or suggest a feature](https://github.com/BoynuzluKitsune/Lirvelo/issues/new/choose) · [Report a security issue privately](SECURITY.md) · [Support development](https://buymeacoffee.com/kitsunerei)
 

@@ -4,7 +4,7 @@
   "commit_90d": 509,
   "rel_ver": "12.43.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 5,
+  "rel_days": 6,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -116,11 +116,11 @@
   ]
  },
  "JasperFx/marten": {
-  "commit_7d": 88,
-  "commit_90d": 1046,
-  "rel_ver": "V9.64.2",
-  "rel_pub": "2026-12-20",
-  "rel_days": 2,
+  "commit_7d": 181,
+  "commit_90d": 1166,
+  "rel_ver": "V10.7.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 0,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -132,7 +132,7 @@
    "GHSA-vmw2-qwm8-x84c(CVE-2026-45288,critical)"
   ],
   "contrib_n": 257,
-  "enriched_at": "20261222",
+  "enriched_at": "20261223",
   "lang": {
    "C#": 99,
    "HTML": 0,
@@ -142,11 +142,21 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261220",
-   "release": "20261222",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261220"
   },
   "rel_notes": [
+   {
+    "t": "V10.7.0",
+    "d": "2026-12-23",
+    "n": "- **A composite rebuild under per-tenant partitioning no longer hides later events** (jasperfx#1506, via JasperFx 3.38.1, thanks [@erdtsieck](https://github.com/erdtsieck)). A store-wide rebuild recorded every tenant's progress at the highest sequence of all tenants, so a smaller tenant skipped its next events. If a database already went through such a rebuild, rebuild the composite again after upgrading.\n- **Quick append stamps the right timestamp on a non-UTC database or connection** (#6418). `mt_events.t"
+   },
+   {
+    "t": "V10.6.0",
+    "d": "2026-12-22",
+    "n": "- **Inferred DCB boundary aggregates** (#6362, PR #6371). Marten asks JasperFx's `BoundaryAggregates.IsBoundaryAggregate`, so an identity-less aggregate used through `FetchForWritingByTags<T>()`, `AggregateByTagsAsync<T>()`, `IEventBoundary<T>` or Wolverine's `[DcbModel]` no longer needs `[BoundaryAggregate]` in its own assembly. [Docs](https://martendb.io/events/dcb#inferred-boundary-aggregates)\n- Both fixes update Marten's patch functions. An existing database picks up the new `mt_jsonb_remove_first` and "
+   },
    {
     "t": "V9.64.2",
     "d": "2026-12-20",
@@ -186,23 +196,15 @@
     "t": "V10.1.0",
     "d": "2026-12-13",
     "n": "- **Behaviour change:** a commit that holds *only* queued SQL no longer creates the store's schema on a brand-new database. Any document or event operation in the same commit still does.\n- **ReadyToRun smoke lane for runtime-async** (#6246, PR #6278). `src/Marten.ReadyToRunSmoke` is published with `PublishReadyToRun=true` and run against Postgres in CI (`./build.sh test-ready-to-run`). With runtime-async on, crossgen2 in SDK 11.0.100 still crashes, so **runtime-async stays off** in Marten and #6246 stays op"
-   },
-   {
-    "t": "V10.0.1",
-    "d": "2026-12-11",
-    "n": "Marten 10.0.1 is a patch release on JasperFx 3.24.1.\n\n## Fixes\n\n- **Inline multi-stream projections folded a save in the wrong order under Quick append** (#6265, jasperfx#1399). Under `Quick` and `QuickWithServerTimestamps`, the default append mode in Marten 10, an inline multi-stream projection folded a save's events grouped by identity rule (`a1, a2, a3, b1, b2`) instead of stream order (`a1, b1, a2, b2, a3`). So it could build a different document than the same projection running async. Thanks to @Noblix"
-   },
-   {
-    "t": "V10.0.0",
-    "d": "2026-12-10",
-    "n": "- **The read-only commands never create a database.** `db-assert`, `db-list`, `db-patch`, `db-dump`, `resources check` and `resources statistics` report a missing tenant database instead of creating it. This applies under `CreateDatabasesForTenants()` and single-server tenancy. Only `db-apply`, `resources setup`, `AddResourceSetupOnStartup()` and host start create databases, and only host start drops one (#6229).\n- **`VectorIndex<T>()` no longer drops and rebuilds its HNSW index on every migration,** and `d"
    }
   ],
   "etag": {
-   "release": "W/\"df1af470de980aefb10019260a04bfe9a85aa62cfdbb7cbd4af10c64da3aa0b9\"",
+   "release": "W/\"d09d6c0e81cd9f094635bbc477016755653dec8ee3892804603c14b96e56b8b2\"",
    "security": "W/\"6a97a13b9e0e99b5dfb0c435a29542f776b65d5e5c88d0d539064110f26c138b\""
   },
   "rel_dates": [
+   "2026-12-23",
+   "2026-12-22",
    "2026-12-20",
    "2026-12-20",
    "2026-12-17",
@@ -230,18 +232,16 @@
    "2026-10-31",
    "2026-10-28",
    "2026-10-26",
-   "2026-10-25",
-   "2026-10-24",
-   "2026-10-23"
+   "2026-10-25"
   ]
  },
  "oschwald/geoip2-golang": {
-  "commit_7d": 0,
-  "commit_90d": 56,
-  "rel_ver": "v2.5.0",
-  "rel_pub": "2026-10-12",
-  "rel_days": 71,
-  "rel_n90": 1,
+  "commit_7d": 17,
+  "commit_90d": 74,
+  "rel_ver": "v2.6.1",
+  "rel_pub": "2026-12-23",
+  "rel_days": 0,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -249,18 +249,28 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 18,
-  "enriched_at": "20261222",
+  "enriched_at": "20261223",
   "lang": {
    "Go": 94,
    "Shell": 6
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261220",
-   "release": "20261222",
+   "commit": "20261223",
+   "release": "20261223",
    "security": "20261202"
   },
   "rel_notes": [
+   {
+    "t": "v2.6.1",
+    "d": "2026-12-23",
+    "n": "- Updated `github.com/oschwald/maxminddb-golang/v2` to `v2.10.1`. Lookups with\nthis package do not change. If you use `maxminddb` directly, these changes\n`NetworksWithin` run almost without end. A valid database that shares nodes\n`Verify` before you iterate over a database that you do not trust."
+   },
+   {
+    "t": "v2.6.0",
+    "d": "2026-12-22",
+    "n": "- The message and `Value` field of a `maxminddb.UnmarshalTypeError` no longer\n- `Open` and `OpenBytes` now return a nil reader for unsupported database types.\ndatabase whose metadata has a missing or unsupported\nkey, but dates from a database never have a time.\nother database types, use `maxminddb.Open`. `Open` also releases the memory\n- Fixed decoding an explicitly empty date string from a database to clear a\ndatabases through the corresponding lookup methods.\n- Wrong-type MMDB values for `Date` now return"
+   },
    {
     "t": "v2.5.0",
     "d": "2026-10-12",
@@ -278,10 +288,12 @@
    }
   ],
   "etag": {
-   "release": "W/\"249ea8ff4ad990c2096a97f2c7bf147b5fea724f98c9e9940cd518ed280e2a31\"",
+   "release": "W/\"f2f490d4d5f7c2b09d7b6731c05574b6fc14572bf557f69ec674f1d27a2b285c\"",
    "security": "\"08e19fa32bd07e0e5adffe718fa34cbdd090b7dbe6c6c0ef6fbd7f87436b9bad\""
   },
   "rel_dates": [
+   "2026-12-23",
+   "2026-12-22",
    "2026-10-12"
   ]
  },
@@ -290,7 +302,7 @@
   "commit_90d": 76,
   "rel_ver": "4.4",
   "rel_pub": "2026-12-14",
-  "rel_days": 8,
+  "rel_days": 9,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -343,7 +355,7 @@
   "commit_7d": 9,
   "rel_ver": "v6.1.0",
   "rel_pub": "2026-12-20",
-  "rel_days": 2,
+  "rel_days": 3,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -441,7 +453,7 @@
   "commit_7d": 0,
   "rel_ver": "3.5.0",
   "rel_pub": "2025-10-23",
-  "rel_days": 425,
+  "rel_days": 426,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -464,7 +476,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-09-19",
-  "rel_days": 94,
+  "rel_days": 95,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -491,7 +503,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.6.0",
   "rel_pub": "2026-02-21",
-  "rel_days": 304,
+  "rel_days": 305,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -512,8 +524,8 @@
   "commit_7d": 76,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-12-14",
-  "rel_days": 8,
-  "rel_n90": 5,
+  "rel_days": 9,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -643,7 +655,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.0",
   "rel_pub": "2018-07-30",
-  "rel_days": 3067,
+  "rel_days": 3068,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -666,7 +678,7 @@
   "commit_7d": 0,
   "rel_ver": "1.6.1",
   "rel_pub": "2023-05-24",
-  "rel_days": 1308,
+  "rel_days": 1309,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -723,7 +735,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.8",
   "rel_pub": "2024-03-20",
-  "rel_days": 1007,
+  "rel_days": 1008,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -743,7 +755,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.15",
   "rel_pub": "2026-04-06",
-  "rel_days": 260,
+  "rel_days": 261,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -865,7 +877,7 @@
   "commit_7d": 0,
   "rel_ver": "main-latest",
   "rel_pub": "2026-08-01",
-  "rel_days": 143,
+  "rel_days": 144,
   "rel_n90": 3,
   "rel_pre": true,
   "rel_none": false,
@@ -933,7 +945,7 @@
  "Pure-Peace/peace": {
   "rel_ver": "v0.12.0",
   "rel_pub": "2021-06-16",
-  "rel_days": 2015,
+  "rel_days": 2016,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -952,7 +964,7 @@
  "thijsmie/pocketbase": {
   "rel_ver": "0.12.0",
   "rel_pub": "2025-02-02",
-  "rel_days": 688,
+  "rel_days": 689,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1012,7 +1024,7 @@
  "depyronick/clickhouse-client": {
   "rel_ver": "2.1.0",
   "rel_pub": "2026-01-21",
-  "rel_days": 335,
+  "rel_days": 336,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1030,7 +1042,7 @@
  "EddieHubCommunity/CreatorsRegistry": {
   "rel_ver": "v0.26.3",
   "rel_pub": "2024-08-12",
-  "rel_days": 862,
+  "rel_days": 863,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1120,7 +1132,7 @@
   ],
   "rel_n90": 2,
   "rel_pub": "2026-12-10",
-  "rel_days": 12,
+  "rel_days": 13,
   "rel_pre": false,
   "rel_notes": [
    {
@@ -1182,7 +1194,7 @@
  "antifailure/antifailure": {
   "rel_ver": "v1.8.1",
   "rel_pub": "2026-09-27",
-  "rel_days": 86,
+  "rel_days": 87,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1203,7 +1215,7 @@
  "hxlog/balanced-portfolio": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-07-17",
-  "rel_days": 158,
+  "rel_days": 159,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1224,7 +1236,7 @@
  "bilaschandra/laravel-coreui": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2024-09-27",
-  "rel_days": 816,
+  "rel_days": 817,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1244,7 +1256,7 @@
  "rapidloop/rapidrows": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-09-29",
-  "rel_days": 1545,
+  "rel_days": 1546,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1277,7 +1289,7 @@
  "CEDStandards/CEDS-Data-Warehouse": {
   "rel_ver": "v14.1.0.0",
   "rel_pub": "2026-06-18",
-  "rel_days": 187,
+  "rel_days": 188,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1307,7 +1319,7 @@
  "agis/pglockanalyze": {
   "rel_ver": "v0.0.4",
   "rel_pub": "2025-09-26",
-  "rel_days": 452,
+  "rel_days": 453,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1325,7 +1337,7 @@
  "basxsoftwareassociation/basxconnect": {
   "rel_ver": "v0.4.62",
   "rel_pub": "2024-04-24",
-  "rel_days": 972,
+  "rel_days": 973,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1392,7 +1404,7 @@
  "bnomei/kirby3-pageviewcounter": {
   "rel_ver": "v5.4.0",
   "rel_pub": "2026-05-13",
-  "rel_days": 223,
+  "rel_days": 224,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1410,7 +1422,7 @@
  "Point72/polars-io-tools": {
   "rel_ver": "v0.2.4",
   "rel_pub": "2026-09-26",
-  "rel_days": 87,
+  "rel_days": 88,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -1472,7 +1484,7 @@
  "dzwvip/oracle": {
   "rel_ver": "v1.3.2",
   "rel_pub": "2024-12-31",
-  "rel_days": 721,
+  "rel_days": 722,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1489,7 +1501,7 @@
  "kungfux/business-accounting-desktop": {
   "rel_ver": "1.4.1",
   "rel_pub": "2019-10-11",
-  "rel_days": 2629,
+  "rel_days": 2630,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1536,7 +1548,7 @@
  "radkawar/screenlogger": {
   "rel_ver": "v0.1.15",
   "rel_pub": "2026-08-21",
-  "rel_days": 123,
+  "rel_days": 124,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1602,7 +1614,7 @@
  "chanukyasds/pg_math": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2025-10-16",
-  "rel_days": 432,
+  "rel_days": 433,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1635,7 +1647,7 @@
  "r2hu1/cavio": {
   "rel_ver": "v2.2",
   "rel_pub": "2026-02-14",
-  "rel_days": 311,
+  "rel_days": 312,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1654,7 +1666,7 @@
  "banghuazhao/longevity-master": {
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-09-24",
-  "rel_days": 89,
+  "rel_days": 90,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1688,7 +1700,7 @@
  "kingrishabdugar/Green-Leaf-Gourmet": {
   "rel_ver": "v2.5.1",
   "rel_pub": "2023-02-14",
-  "rel_days": 1407,
+  "rel_days": 1408,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1733,7 +1745,7 @@
  "CNVioletTech/image2-ai": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-07-11",
-  "rel_days": 164,
+  "rel_days": 165,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1767,7 +1779,7 @@
  "gewebe/TecdocBundle": {
   "rel_ver": "v0.9.1",
   "rel_pub": "2019-05-19",
-  "rel_days": 2774,
+  "rel_days": 2775,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1784,7 +1796,7 @@
  "DavLagoHern/LakeDB": {
   "rel_ver": "v1.0.0-beta.6.3",
   "rel_pub": "2026-09-22",
-  "rel_days": 91,
+  "rel_days": 92,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1817,7 +1829,7 @@
  "frerich/pg_large_objects": {
   "rel_ver": "v0.2.7",
   "rel_pub": "2026-05-17",
-  "rel_days": 219,
+  "rel_days": 220,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1848,7 +1860,7 @@
  "KillerAery/ForAlive": {
   "rel_ver": "v0.213",
   "rel_pub": "2018-05-15",
-  "rel_days": 3143,
+  "rel_days": 3144,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1972,7 +1984,7 @@
  "IITDBGroup/gprom": {
   "rel_ver": "v1.0.5",
   "rel_pub": "2026-04-03",
-  "rel_days": 263,
+  "rel_days": 264,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2054,7 +2066,7 @@
  "deadislove/nestJS-modular-monolith-cqrs-event-sourcing-architecture-template": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2025-05-11",
-  "rel_days": 590,
+  "rel_days": 591,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2135,7 +2147,7 @@
  "SaberSz/College-System-2-Attendance-Management-Systems": {
   "rel_ver": "v1.0",
   "rel_pub": "2017-11-15",
-  "rel_days": 3324,
+  "rel_days": 3325,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -2171,7 +2183,7 @@
  "Holo795/CBMCoolifyBackup": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-07-03",
-  "rel_days": 172,
+  "rel_days": 173,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2204,7 +2216,7 @@
  "jince-boy/php-ccenote-blog-api": {
   "rel_ver": "laravel",
   "rel_pub": "2023-02-28",
-  "rel_days": 1393,
+  "rel_days": 1394,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2245,7 +2257,7 @@
  "hieutdo/policyfs": {
   "rel_ver": "v1.0.8",
   "rel_pub": "2026-08-28",
-  "rel_days": 116,
+  "rel_days": 117,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2313,7 +2325,7 @@
  "bbkane/enventory": {
   "rel_ver": "v0.0.28",
   "rel_pub": "2026-06-20",
-  "rel_days": 185,
+  "rel_days": 186,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2338,7 +2350,7 @@
  "Salve-Software/react-native-salve-db": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-09-04",
-  "rel_days": 109,
+  "rel_days": 110,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -2384,7 +2396,7 @@
  "budiadiono/sqlite-ts": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2019-02-10",
-  "rel_days": 2872,
+  "rel_days": 2873,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2828,7 +2840,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-09-01",
-  "rel_days": 112,
+  "rel_days": 113,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -3117,7 +3129,7 @@
  "sucraft-hub/homeledger": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-09-24",
-  "rel_days": 89,
+  "rel_days": 90,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3144,7 +3156,7 @@
  "paperkite-hq/stork": {
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-04-06",
-  "rel_days": 260,
+  "rel_days": 261,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3236,7 +3248,7 @@
  "DavidBelicza/semantic-search": {
   "rel_ver": "v1.9.0",
   "rel_pub": "2026-08-18",
-  "rel_days": 126,
+  "rel_days": 127,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3279,7 +3291,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-12-12",
-  "rel_days": 10,
+  "rel_days": 11,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -3379,7 +3391,7 @@
   },
   "rel_ver": "v1.3.2",
   "rel_pub": "2026-10-29",
-  "rel_days": 54,
+  "rel_days": 55,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3426,7 +3438,7 @@
   },
   "rel_ver": "v0.1.0-pilot.5",
   "rel_pub": "2026-11-24",
-  "rel_days": 28,
+  "rel_days": 29,
   "rel_n90": 5,
   "rel_pre": true,
   "rel_none": false,
@@ -3518,7 +3530,7 @@
   },
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-11-18",
-  "rel_days": 34,
+  "rel_days": 35,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3559,7 +3571,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-11-29",
-  "rel_days": 23,
+  "rel_days": 24,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3632,7 +3644,7 @@
   },
   "rel_ver": "v0.0.3",
   "rel_pub": "2026-12-18",
-  "rel_days": 4,
+  "rel_days": 5,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3685,7 +3697,7 @@
   },
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-12-21",
-  "rel_days": 1,
+  "rel_days": 2,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3723,7 +3735,7 @@
   },
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-12-21",
-  "rel_days": 1,
+  "rel_days": 2,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3781,7 +3793,7 @@
   },
   "rel_ver": "v0.0.2",
   "rel_pub": "2026-12-21",
-  "rel_days": 1,
+  "rel_days": 2,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3845,6 +3857,120 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  },
+  "rel_n90": 0
+ },
+ "cmgmyr/hive": {
+  "etag": {
+   "release": "W/\"25d990f795823d9092140416585cfade10695b0fcd8de49358ed9c947eecc5d6\"",
+   "security": "\"8e7c3ad0f871f2457b225e7f3b373bb64f356edbd77a758d70ef3cc6e33b3caf\""
+  },
+  "rel_ver": "v1.15.7",
+  "rel_pub": "2026-12-14",
+  "rel_days": 9,
+  "rel_n90": 30,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-12-14",
+   "2026-12-11",
+   "2026-11-30",
+   "2026-11-24",
+   "2026-11-20",
+   "2026-11-18",
+   "2026-11-18",
+   "2026-11-17",
+   "2026-11-16",
+   "2026-11-12",
+   "2026-11-04",
+   "2026-11-02",
+   "2026-10-30",
+   "2026-10-21",
+   "2026-10-20",
+   "2026-10-16",
+   "2026-10-15",
+   "2026-10-15",
+   "2026-10-13",
+   "2026-10-13",
+   "2026-10-13",
+   "2026-10-11",
+   "2026-10-09",
+   "2026-10-09",
+   "2026-10-08",
+   "2026-10-07",
+   "2026-10-06",
+   "2026-10-04",
+   "2026-10-02",
+   "2026-10-01"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.15.7",
+    "d": "2026-12-14",
+    "n": "- Read-only workers can write to directories you name. `agent_spawn(read_only: true, writable_paths: [\"/abs/dir\"])` lets the worker's shell commands write under each listed directory and nowhere else that read-only mode forbids. Its sub-agents inherit this, and `agent_resume` and `agent_fork` keep it. `agent_spawn`'s receipt, `agent_status` and `agent_list` report the canonical paths. Each path must be an existing absolute directory, outside the worker's cwd and its Git common directory, and free of `\"` and"
+   },
+   {
+    "t": "v1.15.6",
+    "d": "2026-12-11",
+    "n": "- hive sees Claude Code dialogs again on Claude Code 2.1.341. That version lower-cased its key hints (`esc to cancel`), and hive matched `Esc to cancel` case-sensitively, so a wake or `agent_send` could type into a permission prompt, a question or the folder-trust dialog. Dialog detection is now case-insensitive and matches only hint-shaped footer lines, so a worker that quotes the hint in its own prose no longer reads as a dialog.\n- A standing watch (`wake_when_idle scope=project`) no longer reports a work"
+   },
+   {
+    "t": "v1.15.5",
+    "d": "2026-11-30",
+    "n": "- Read-only Claude workers no longer report every shell command as failed. The sandbox blocked Claude Code's own temp dir, so each command ended with `operation not permitted` and exit 1, and a real failure looked the same as a working read. A read-only worker now gets a private temp dir under `/tmp` (set as `CLAUDE_CODE_TMPDIR`, mode 0700, removed when the worker closes), and the sandbox denies writes to the worker's cwd and its Git common directory. This changes what an existing read-only setup does. Sett"
+   },
+   {
+    "t": "v1.15.4",
+    "d": "2026-11-24",
+    "n": "- Claude workers no longer connect to your editor. A tmux server started from an editor's integrated terminal (for example VS Code) passed that terminal's `CLAUDE_CODE_SSE_PORT` and `VSCODE_*` variables to every worker, so each worker connected to the editor extension and showed the active file or selection as a chip in its prompt box. hive read that chip as unsent text and refused to type into the worker. hive now sets `CLAUDE_CODE_AUTO_CONNECT_IDE=false` in every Claude worker pane at spawn, fork and resu"
+   },
+   {
+    "t": "v1.15.3",
+    "d": "2026-11-20",
+    "n": "- Workers no longer inherit npm's settings when hive runs through `npx`. When an npx-launched hive server started the tmux server, every worker pane received about 20 `npm_*` variables from npm exec, including `npm_config_force`, `npm_config_yes`, `npm_config_package` and any `npm_config_min_release_age` set for the server. A worker's own `npm` and `npx` then ran with the server's settings, ignored a repository's `.npmrc` release-age rule, and could fail to find the tool it asked for. hive now leaves `npm_*"
+   },
+   {
+    "t": "v1.15.2",
+    "d": "2026-11-18",
+    "n": "- A lead handoff no longer stalls while the lead is watching an artifact it asked to watch. Before, only artifact watches started by publishing let the handoff through; a watch started on request counted as live background work, so every attempt was refused and the lead was asked again about every 13 minutes. Any artifact live-update watch now lets the handoff through, and the new session is asked to re-watch it. Other live background work still blocks the handoff.\n- After upgrading, restart every hive sess"
+   },
+   {
+    "t": "v1.15.1",
+    "d": "2026-11-18",
+    "n": "- Updated `better-sqlite3` to 13.2.0."
+   },
+   {
+    "t": "v1.15.0",
+    "d": "2026-11-17",
+    "n": "- `lease_acquire` has an opt-in wait mode. With `wait: true` on a held key, you join a first-come, first-served queue and get back `queued: true` and your `position`. When the lease is released or expires, hive gives it to the first waiter whose session is still running, with the TTL that waiter asked for, then sends that waiter one wake naming the key and the new expiry. The wake can arrive after that time if delivery is held, so check it, and call `lease_acquire` again before then to extend. `max_wait_sec"
+   },
+   {
+    "t": "v1.14.0",
+    "d": "2026-11-16",
+    "n": "- Wakes can be scheduled at a local clock time. `wake_set(at: \"19:00\", body)` fires at the next 19:00, and `repeat: \"daily\"` fires every day at that time, including across daylight-saving changes, where a fixed `repeat_every_seconds: 86400` drifts by an hour. The wake keeps the time zone of the server that created it. On a day when the time does not exist (spring forward) the wake skips that day; when it happens twice (fall back) it fires at the first. A daily wake fires at most once per local date. `wake_u"
+   },
+   {
+    "t": "v1.13.0",
+    "d": "2026-11-12",
+    "n": "- A lead can start its own handoff. Run `hive lead-handoff --pad <id> --revision <n>` without `--request` after writing the `hive-lead-handoff` pad, and hive restarts the lead's pane with a fresh session that receives the pad. It works without a turn budget and with `auto_handoff: false`. An existing active handoff is refused. Claude Code leads only; a Codex lead is refused before any request is recorded. This release adds a database migration that allows the new manual handoff reason."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 74,
+   "TypeScript": 25,
+   "Shell": 0
+  },
+  "enriched_at": "20261223",
+  "dim_ts": {
+   "release": "20261223",
+   "security": "20261223",
+   "contrib": "20261223",
+   "lang": "20261223"
   }
  }
 }

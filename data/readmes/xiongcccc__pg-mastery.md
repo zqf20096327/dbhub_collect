@@ -110,6 +110,10 @@ PostgreSQL 是先进的开源数据库，其功能强大、一专多长，潜能
 
 # 数据库生态
 
+[从 Lakebase 到 LTAP，是旧饭新炒，还是新的技术范式？](https://mp.weixin.qq.com/s/p1lXqgs0SRyGXT-3UMr-bw)
+
+[PostgreSQL 的 2026 与下一个十年](https://mp.weixin.qq.com/s/a4NWZZSmg6l0-hL7c7oKzQ)
+
 [从数据库到后端底座：HigoBase 想讲一个什么新故事？](https://mp.weixin.qq.com/s/aBk4hEkyQAmVGo6LAMyPGg)
 
 [OpenTeleDB 测评，XStore 是惊喜！](https://mp.weixin.qq.com/s/42s-Mn6DusAQSK_wizC7jw)
@@ -454,6 +458,8 @@ PostgreSQL 是先进的开源数据库，其功能强大、一专多长，潜能
 
 # 面试与资料汇总
 
+[《PostgreSQL 内参》中文版之后，轮到查询优化了](https://mp.weixin.qq.com/s/0HNrkE4e8vOgp_k6EpArCQ)
+
 [说个秘密，postgres-howto 中文站它更新了](https://mp.weixin.qq.com/s/qa0cb53VgzbWAmEpj_cI3Q)
 
 [个人主页悄悄上新了](https://mp.weixin.qq.com/s/J5P7tYHh-LSb54kgCZLOhw)
@@ -575,6 +581,10 @@ PostgreSQL 是先进的开源数据库，其功能强大、一专多长，潜能
 [再唠唠晕乎的权限体系](https://mp.weixin.qq.com/s?__biz=MzUyOTAyMzMyNg==&mid=2247489261&idx=1&sn=2bf28fcfeb7523b5cffea0cbdec3da94&chksm=fa663edccd11b7ca5e89544c9618d334c9e8e6c37d4b40b1fa55f2e5729e17cde8d2b8841327&token=1039605624&lang=zh_CN#rd)
 
 # 个人感想
+
+[2026 年 12 月，某数据库从业者的一天](https://mp.weixin.qq.com/s/MhFYxuvtmT7zrub6pPuuOg)
+
+[当错误也能被完美论证，我们凭什么相信？](https://mp.weixin.qq.com/s/SdgWu28zyZemMSfzSPsmpw)
 
 [技术不会自己长腿：读《疯传》有感](https://mp.weixin.qq.com/s/Bi5N9kGF7gKI0QiMJVcDqA)
 
@@ -731,6 +741,8 @@ PostgreSQL 是先进的开源数据库，其功能强大、一专多长，潜能
 [序列的这些坑，你造吗？](https://mp.weixin.qq.com/s?__biz=MzUyOTAyMzMyNg==&mid=2247487128&idx=1&sn=92e80b386876ee4c5e62b4e9585c8ba1&chksm=fa6626a9cd11afbfb978f5095ed28a914e5264c3152a4dcb9411654f824db65b9f74e2d0df8b&token=1153899980&lang=zh_CN#rd)
 
 # 插件与工具
+
+[PGSimCity - PostgreSQL 工作原理可视化解析](https://mp.weixin.qq.com/s/7KJCxzBNXGAdc_qWPHU1zA)
 
 [为什么 pgvector 会将索引限制在 2000 维？](https://mp.weixin.qq.com/s/DOUY-lpLMcUsQhwCYQLDdQ)
 

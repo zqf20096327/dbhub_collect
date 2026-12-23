@@ -2,9 +2,9 @@
 
 **A local review canvas for UI developers working with AI coding agents.**
 
-<img src="docs/images/demo.webp" width="720" alt="Pinboard loop: drop numbered pins and area highlight boxes on UI screens, coding agent fixes code and pushes v2 with commit SHA, compare Before/After side-by-side and review all viewports on one local canvas" />
+<img src="docs/images/demo.webp" width="720" alt="Pinboard loop: drop numbered pins and area highlight boxes, click Send 2 comments to wake your coding agent, watch live working status turn into Revision ready, and click Refresh to compare Before and After side-by-side" />
 
-Built for the single developer ↔ AI agent iteration loop: compare multiple screens, viewports, and design directions on one local canvas, click to drop pins or drag to highlight regions, and let your coding agent (**Antigravity**, **Codex**, **Claude Code**, or any CLI agent) fix the code and push `v2` side-by-side. 100% local with no account or script tags — it works on **anything your agent can screenshot** (web apps, mobile simulators, desktop apps, emails, mockups, or GIFs).
+Built for the single developer ↔ AI agent iteration loop: compare multiple screens, viewports, and design directions on one local canvas, click to drop pins or drag to highlight regions, and let your coding agent (**Antigravity**, **Codex**, **Claude Code**, or any CLI agent) fix the code and push `v2` side-by-side. 100% local with no account or script tags — it works on **anything your agent can capture** (web apps, mobile simulators, desktop apps, emails, mockups, GIFs, or native `MP4`/`WebM` UI recordings).
 
 ## Quick Start
 
@@ -32,11 +32,11 @@ on, upload them to Pinboard, and open the board locally so I can pin comments.
 
 3. **Let your agent fix and push the next revision**
 
-   Click **Copy fix prompt** in the Comments panel (or just ask your agent):
+   In **Claude Code** and **Antigravity**, your agent watches the board in the background by default (`pinboard comments watch`, opt-out). When you finish pinning comments, click the floating **Send N comments** pill at the bottom of the canvas — or use **Copy fix prompt** in the Comments panel (or prompt your agent directly in **Codex** / manual mode):
 
    > *"Check my Pinboard comments and fix them."*
 
-   The agent reads exact pin/box coordinates plus an **auto-cropped close-up PNG** of each pin, edits the code, stacks `v2` onto the same card (`--slot`) with the git commit SHA recorded, and resolves the threads. A non-blocking **Refresh** banner notifies you when `v2` is ready and opens Before/Latest side-by-side on click.
+   Clicking **Send** freezes the current batch of open comments into a revision round ID, wakes your background watcher automatically, and turns the pill into a live **working…** indicator. If you leave additional comments while the agent is working, click **Send N more** to queue them into the ongoing iteration — Pinboard surfaces queued follow-up rounds right in the CLI so the agent can fold them into the next revision. The agent reads exact pin/box coordinates plus an **auto-cropped close-up PNG** of each comment, edits the code, stacks `v2` onto the same card (`--slot`) with the git commit SHA recorded, and resolves the threads. When `v2` is ready, the pill turns into **Revision ready · Refresh** (alongside the non-blocking top banner) and opens Before/Latest side-by-side on click.
 
 ![Pinboard infinite canvas in light mode showing consolidated Before and Latest mobile screens side-by-side with numbered workflow callouts: 1 Agent uploads Before/After, 2 Drop pinned comments on screens, 3 AI reads pins and resolves](docs/images/hero-canvas.png)
 
@@ -45,9 +45,9 @@ on, upload them to Pinboard, and open the board locally so I can pin comments.
 ## Key Features
 
 - **Multi-screen canvas & revision history:** Compare multiple directions, desktop + mobile viewports, and light/dark states together. Stack `v1 → v2 → v3` onto the same card (`--slot`) with auto-recorded git commit SHAs, anchored pins per revision, and side-by-side compare (`Shift+C`).
-- **Pins, highlight boxes & auto-cropped close-ups:** Click to drop a pin or drag to draw a highlight rectangle. Every comment generates a local cropped PNG (`cropFilePath`) alongside exact `(x%, y%)` and pixel bounds so agents see fine detail even on tall full-page screenshots.
+- **Pins, highlight boxes & auto-cropped close-ups:** Click to drop a pin or drag to draw a highlight rectangle (on videos, new pins automatically start with the `[M:SS]` playback timestamp). Every image comment generates a local cropped PNG (`cropFilePath`) alongside exact `(x%, y%)` and pixel bounds so agents see fine detail even on tall full-page screenshots.
 - **Multi-repo & git worktree safe:** One local hub (`http://localhost:4789`) organized by **Repo → Pages**. Git worktrees group under their canonical repo (`--git-common-dir`) and bind invisibly to their own page so parallel agent threads never mix comments.
-- **Built for solo UI developers:** One-click **Copy fix prompt**, custom canvas right-click menu (**Tidy layout**, download, upload revision), pending draft pins, image attachments, drag-and-drop uploads (`PNG`, `JPEG`, `GIF`, `WebP`, `AVIF`, `SVG`), and offline **HTML snapshot export**.
+- **Built for solo UI developers:** Frozen **revision rounds** with `pinboard comments watch` (auto-wakes Claude Code & Antigravity without window-switching), one-click **Copy fix prompt**, custom canvas right-click menu (**Tidy layout**, download, upload revision), pending draft pins, image attachments, drag-and-drop uploads (`PNG`, `JPEG`, `GIF`, `WebP`, `AVIF`, `SVG`, `MP4`, `WebM` — prefer native `MP4`/`WebM` over animated WebP for hardware-accelerated 60fps playback with viewport-aware auto-pause and scrubbing), and offline **HTML snapshot export**.
 - **Light & dark mode:** Follows your OS color scheme by default, with a `System` / `Light` / `Dark` toggle in the sidebar header.
 - **Zero runtime dependencies:** Uses Node 24+'s built-in `node:sqlite` (WAL mode) and pure-JS PNG cropping — no native compilation or external database required.
 
@@ -65,7 +65,7 @@ on, upload them to Pinboard, and open the board locally so I can pin comments.
 | **Live-DOM overlays** ([Agentation](https://github.com/benjitaylor/agentation), [Redline](https://redlinejs.com), Cursor Design Mode) | Clicking a single live web element with CSS selectors / component paths | One live page at a time; "Before" vanishes on hot-reload; web-only |
 | **Hosted client tools + MCP** ([Pinthread](https://pinthread.dev), [Layerdock](https://layerdock.io), [Pincushion](https://pincushion.io), [Pastel](https://usepastel.com), [Huddlekit](https://huddlekit.com)) | External clients or teams commenting on staging URLs | Cloud-hosted accounts/workspaces; built around live-site links |
 | **[Figma + MCP](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/)** | Cloud vector design systems and team multiplayer | Heavyweight; requires cloud accounts, paid seats, and MCP rate limits |
-| **Pinboard** | Solo UI developers reviewing multi-screen AI iterations locally | Single-player & screenshot-based (no live DOM selectors or cloud multiplayer); works across any agent (or combination of agents) on **anything your agent can screenshot** with persistent Before/After history |
+| **Pinboard** | Solo UI developers reviewing multi-screen AI iterations locally | Single-player & capture-based (no live DOM selectors or cloud multiplayer); works across any agent (or combination of agents) on **anything your agent can capture** (screenshots & `MP4`/`WebM` recordings) with persistent Before/After history |
 
 ---
 
@@ -111,7 +111,8 @@ Every command auto-starts the single local server and supports `--json`. See [sk
 | Pair related visuals horizontally | `pinboard upload ./wide.png --page review --group billing` (+ second image with `--group billing`) |
 | Batch upload full board | `pinboard batch --manifest ./board.json --json` (or `--manifest -` from stdin) |
 | Add sticky note | `pinboard note add --page billing-redesign --title "Review Brief" --body "Check spacing."` |
-| Read open comments (scoped) | `pinboard comments list --status open --json` (or `--page <slug>` / `--url <url>` / `--all`) |
+| Read open comments (scoped) | `pinboard comments list --status open --json` (or `--page <slug>` / `--url <url>` / `--round <id>` / `--all`) |
+| Watch for submitted round | `pinboard comments watch --page billing-redesign --timeout 30m --json` |
 | Reply (+ attach / resolve) | `pinboard comments reply <id> --body "Fixed in v2" [--attach ./ref.png] --author "AI (Antigravity)" --resolve` |
 | Export board to Markdown / JSON | `pinboard export --page billing-redesign --format markdown` |
 | Inspect repo/worktree binding | `pinboard context` |

@@ -26,6 +26,20 @@ Full documentation lives in [docs/](docs/README.md) following the Diátaxis stru
 
 > **Branch strategy:** `main` targets Gatling `3.13.x` and Java 17+. See [Compatibility, Dependencies, and Behavior Changes Reference](docs/reference/compatibility-and-versions.md).
 
+## Deprecations in the next release (1.9.0)
+
+The 1.x API will be replaced in 2.0.0, and 1.9.0 (not released yet) marks it as deprecated: the Scala `Predef` /
+`JdbcDsl`, `allResults`, `allRecordsCheck`, the single-pool connection builder, and the whole
+`org.galaxio.gatling.javaapi` facade (marked for removal). 2.0.0 is not released yet, so there is nothing to migrate to
+now: the 1.x API keeps working.
+
+If your build fails on warnings, silence these until you move to 2.0.0:
+
+- Scala: `scalacOptions += "-Wconf:cat=deprecation&origin=org\\.galaxio\\.gatling\\..*:s"`
+- Java: pass `-Xlint:-removal` to `javac`; it silences every removal warning of the build. `@SuppressWarnings("removal")`
+  on the class is not enough: it does not cover the `import static ...JdbcDsl.*` line.
+- Kotlin: `@file:Suppress("DEPRECATION")`
+
 ## Installation
 
 ### Scala (sbt)
@@ -79,6 +93,7 @@ class JdbcSimulation extends Simulation {
     .username("test")
     .password("test")
     .maximumPoolSize(10)
+    .protocolBuilder
 
   val scn = scenario("JDBC Query")
     .exec(
@@ -159,6 +174,8 @@ Each JDBC action starts the Gatling clock **after** session EL resolution and id
 
 - **Included**: blocking thread-pool queue wait, HikariCP `getConnection` acquisition, placeholder interpolation and statement preparation, database execution, `ResultSet` reading/draining (`maxRows` enforcement and LOB detachment), and connection/statement cleanup.
 - **Excluded**: Gatling EL resolution (`#{...}`), SQL identifier validation, and `.check(...)` predicate evaluation on materialized rows (the end timestamp is recorded before checks run). For `rawCall`, call-syntax checks (`UnnamedReturnValueException`, unclosed `{`, and IN/OUT parameter mismatches) run inside the timed database task before acquiring a connection, producing a timed `KO` rather than a pre-clock failure.
+
+If response times grow while the load on the database stays the same, suspect a saturated plugin pool: requests are waiting for a free thread or connection. Checks run on the same threads, so a slow check is not counted in its own request but can delay the requests queued behind it.
 
 See [About JDBC response time measurement](docs/explanation/response-time-measurement.md) for the full breakdown, including error and crash timing.
 

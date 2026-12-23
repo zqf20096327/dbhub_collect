@@ -153,5 +153,6 @@ Navigate to `http://localhost:5173/` in your browser.
 ## 7. Authors & Collaborators
 
 - **Jayaditya Dev** — Backend Architecture, Database Schemas & System Orchestration
-- **Jaggu** — LLM Service Pipeline & Prompt Engineering
-- **Arun Chavan & Aniket Yadav** — Frontend Engineering, UI Architecture & State Management
+- **Jagannath Nayak** — LLM Service Pipeline & Prompt Engineering
+- **Aniket Yadav** — Frontend Engineering,  State Management
+- **Arun Chavan** —  UI Architecture 

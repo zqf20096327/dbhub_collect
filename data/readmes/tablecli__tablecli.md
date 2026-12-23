@@ -16,7 +16,7 @@
 
 ![tablecli: catalog, editor with autocomplete, results, the JSON tree and the command palette](docs/demo/demo.gif)
 
-> **Status:** 0.3.3, for macOS and Linux (Windows is a preview).
+> **Status:** 0.3.4, for macOS and Linux (Windows is a preview).
 > Everything is tested against real servers. Since 0.1.0 the settings
 > files and the plugin protocol stay compatible.
 
@@ -81,6 +81,9 @@ and exports. Writing comes next. See [MongoDB](docs/usage.md#mongodb).
   the most work marked on Postgres, MariaDB, SQLite and SQL Server.
 - 📊 **Results:** sort, filter, follow foreign keys, edit cells, JSON as a
   tree, compare two results; a page per result set of a script.
+- 🔀 **Schema diff:** `:diff public staging:public` compares two schemas,
+  of one connection or two, table by table, and writes the script that
+  turns one into the other; steps that lose data come commented out.
 - 📈 **Charts:** any result with a number is one click from a chart, lines
   over time or bars by name, guessed from its columns; choose what goes
   across and up, read exact values with a marker.
@@ -159,6 +162,7 @@ tablecli                              # the connections picker
 tablecli --demo                       # a sample shop database to try it on
 tablecli app.db                       # a SQLite file
 tablecli postgres://me@localhost/app  # asks for the password if needed
+tablecli 'postgres://me@db.example.com/app?sslmode=require'  # quote a URL with ? or &
 tablecli sales.parquet                # CSV, Parquet, JSON files, through DuckDB
 tablecli ~/data                       # a folder of data files
 tablecli s3://bucket/sales            # an S3 bucket or prefix (AWS credentials as usual)

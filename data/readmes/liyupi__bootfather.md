@@ -22,6 +22,8 @@
   <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=top-cta"><b>在线体验演示站</b></a> &nbsp;·&nbsp;
   <a href="https://bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=top-nav">官方网站</a> &nbsp;·&nbsp;
   <a href="https://bootfather.com/docs?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=top-docs">免费在线文档</a> &nbsp;·&nbsp;
+  <a href="https://bootfather.com/solutions?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=top-solutions">行业解决方案</a> &nbsp;·&nbsp;
+  <a href="https://bootfather.com/compare?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=top-compare">架构选型对比</a> &nbsp;·&nbsp;
   <a href="https://bootfather.com/templates?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=top-templates">商业项目模板</a> &nbsp;·&nbsp;
   <a href="https://gitee.com/liyupi/bootfather">Gitee 国内镜像</a> &nbsp;·&nbsp;
   <a href="./README_EN.md">English</a> &nbsp;·&nbsp;
@@ -42,7 +44,7 @@ BootFather 是由程序员鱼皮与上海鱼鸢网络技术有限公司团队原
 
 <p align="center">
   <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=hero-overview">
-    <img src="./docs/assets/screenshots/overview.webp" width="100%" alt="BootFather 企业级 AI 应用开发平台管理控制台实拍界面，展示 AI Token 消耗趋势、多模型调用分布、JVM 虚拟线程与数据库运行状态" />
+    <img src="https://bootfather.com/media/readme/overview" width="100%" alt="BootFather 企业级 AI 应用开发平台管理控制台实拍界面，展示 AI Token 消耗趋势、多模型调用分布、JVM 虚拟线程与数据库运行状态" />
   </a>
 </p>
 
@@ -64,7 +66,7 @@ BootFather 是由程序员鱼皮与上海鱼鸢网络技术有限公司团队原
 看清了定位差异之后，我们再来看 BootFather 的内部工程骨架。优秀的企业级底座不仅要功能完备，更要做到边界清晰、可长期演进，并且不能让团队背上沉重的技术包袱。BootFather 在设计时吸收了现代插件化架构与能力缝隙的思想，将整个系统清晰地划分为前端与 AI 编程套件层、核心领域底座层、唯一 AI 防腐适配与可逆插件层以及底层的双数据库与多模型生态层。
 
 <p align="center">
-  <img src="./docs/assets/illustrations/architecture-overview-zh.jpg" width="100%" alt="BootFather 企业级 AI 分层架构全景图，展示 Vue 3.5 管理台、AI 编程套件、9 大核心领域模块、唯一 Spring AI 防腐层、5 大可逆插件以及双原生数据库与多模型生态" />
+  <img src="https://bootfather.com/media/readme/architecture-overview-zh" width="100%" alt="BootFather 企业级 AI 分层架构全景图，展示 Vue 3.5 管理台、AI 编程套件、9 大核心领域模块、唯一 Spring AI 防腐层、5 大可逆插件以及双原生数据库与多模型生态" />
 </p>
 
 在这套分层体系里，最核心的架构护栏是唯一的 AI 防腐层设计。上游 AI 框架的接口迭代速度非常快，如果让业务模块到处直接引入 Spring AI 或 Spring AI Alibaba 的类，未来每一次大版本升级都会演变成灾难性的全仓重构。因此 BootFather 在整个仓库里只允许 `bootfather-ai-adapter-springai` 这一个模块依赖上游 AI 框架，所有核心领域模块和业务插件都只面向纯净的领域接口编程，并且通过 ArchUnit 自动化测试在持续集成阶段强制阻断任何越界导入。
@@ -100,7 +102,7 @@ BootFather 是由程序员鱼皮与上海鱼鸢网络技术有限公司团队原
 BootFather 在底层建立了一条完整的五阶段 AI 安全治理流水线。每当一条用户请求进入系统，平台首先会校验当前登录用户的租户、部门和角色权限，接着由输入安全护栏拦截提示词注入攻击，并在请求离开企业服务器之前自动将手机号、身份证号、银行卡号和邮箱地址替换为脱敏占位符。如果请求挂载了企业知识库，检索引擎会在数据库查询层面先完成租户与部门边界过滤，确保无权限的文档切片绝对不会进入大模型上下文。随后请求会经过支持主备容灾的多模型网关发往 DeepSeek、通义千问、火山方舟或内网 Ollama，生成的内容在流式返回前端之前还会经过 DFA 合规词滑窗检测。整条链路的每一次调用、脱敏记录和 Token 费用都会完整保存在企业自己的本地数据库中，绝不向任何外部服务器静默上报数据。
 
 <p align="center">
-  <img src="./docs/assets/illustrations/ai-governance-pipeline-zh.jpg" width="100%" alt="BootFather 企业级 AI 安全治理流水线示意图，展示请求鉴权、提示词注入与 PII 脱敏、权限感知 RAG、多模型容灾网关、输出合规检测以及本地不可篡改审计账本" />
+  <img src="https://bootfather.com/media/readme/ai-governance-pipeline-zh" width="100%" alt="BootFather 企业级 AI 安全治理流水线示意图，展示请求鉴权、提示词注入与 PII 脱敏、权限感知 RAG、多模型容灾网关、输出合规检测以及本地不可篡改审计账本" />
 </p>
 
 这套安全治理能力并不是停留在概念图里，而是全部落成了开箱即用的可视化工作台。下方六张截图均直接拍摄自 BootFather 的真实运行环境，你可以直观看到 AI 脱敏对话、权限感知企业知识库、AST 安全问数 ChatBI、多模型主备路由网关、受控 MCP 工具中枢以及 Agent Graph 断点工作流的实际交互效果。
@@ -108,36 +110,36 @@ BootFather 在底层建立了一条完整的五阶段 AI 安全治理流水线�
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-chat"><img src="./docs/assets/screenshots/ai-chat.webp" width="100%" alt="BootFather AI 安全脱敏对话工作台实拍界面" /></a><br/>
+      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-chat"><img src="https://bootfather.com/media/readme/ai-chat" width="100%" alt="BootFather AI 安全脱敏对话工作台实拍界面" /></a><br/>
       <b>AI 安全脱敏对话与推理工作台</b><br/>
       <sub>系统在请求发出前会自动脱敏手机号、邮箱与身份证号，同时支持挂载企业知识库并实现 SSE 实时流式输出。</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-rag"><img src="./docs/assets/screenshots/rag.webp" width="100%" alt="BootFather 权限感知企业 RAG 知识库实拍界面" /></a><br/>
+      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-rag"><img src="https://bootfather.com/media/readme/rag" width="100%" alt="BootFather 权限感知企业 RAG 知识库实拍界面" /></a><br/>
       <b>权限感知企业级 RAG 知识库</b><br/>
       <sub>知识库支持全租户公开、部门隔离、角色限定与私有四级可见范围，问答结果附带可点击核验的原文切片溯源。</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-chatbi"><img src="./docs/assets/screenshots/chatbi.webp" width="100%" alt="BootFather AST 安全问数 ChatBI 实拍界面" /></a><br/>
+      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-chatbi"><img src="https://bootfather.com/media/readme/chatbi" width="100%" alt="BootFather AST 安全问数 ChatBI 实拍界面" /></a><br/>
       <b>AST 语法树安全问数 ChatBI</b><br/>
       <sub>平台通过只读 SQL 白名单拦截一切删改语句与敏感字段，并自动注入多租户条件来生成 ECharts 数据图表。</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-models"><img src="./docs/assets/screenshots/ai-models.webp" width="100%" alt="BootFather 多模型主备容灾路由网关实拍界面" /></a><br/>
+      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-models"><img src="https://bootfather.com/media/readme/ai-models" width="100%" alt="BootFather 多模型主备容灾路由网关实拍界面" /></a><br/>
       <b>多模型主备容灾与成本路由网关</b><br/>
       <sub>网关统一纳管 DeepSeek、通义千问、豆包、本地 Ollama 与离线模拟节点，系统会在主节点超时或报错时自动切换到备用节点。</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-mcp"><img src="./docs/assets/screenshots/mcp-tools.webp" width="100%" alt="BootFather 双向受控 MCP 工具中枢实拍界面" /></a><br/>
+      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-mcp"><img src="https://bootfather.com/media/readme/mcp-tools" width="100%" alt="BootFather 双向受控 MCP 工具中枢实拍界面" /></a><br/>
       <b>双向受控 MCP 工具中枢</b><br/>
       <sub>工具中枢既支持将内部业务方法安全暴露为受鉴权保护的 MCP Server，也能够统一纳管外部 MCP 服务并内置最大执行步数熔断保护。</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-workflows"><img src="./docs/assets/screenshots/ai-workflows.webp" width="100%" alt="BootFather Agent Graph 断点工作流编排台实拍界面" /></a><br/>
+      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-workflows"><img src="https://bootfather.com/media/readme/ai-workflows" width="100%" alt="BootFather Agent Graph 断点工作流编排台实拍界面" /></a><br/>
       <b>Agent Graph 断点工作流编排台</b><br/>
       <sub>编排台基于 Spring AI Alibaba StateGraph 构建可视化的多步骤执行管线，支持在高危节点挂起人工审批并从检查点一键恢复。</sub>
     </td>
@@ -171,24 +173,24 @@ public class OrderMcpTools {
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-rbac"><img src="./docs/assets/screenshots/rbac-users.webp" width="100%" alt="BootFather 企业级用户权限与行级数据范围管理实拍界面" /></a><br/>
+      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-rbac"><img src="https://bootfather.com/media/readme/rbac-users" width="100%" alt="BootFather 企业级用户权限与行级数据范围管理实拍界面" /></a><br/>
       <b>五级行级数据权限与组织架构管理</b><br/>
       <sub>权限中心精细管控用户、角色、部门、岗位与按钮级别权限，同时支持 FastExcel 批量导入导出与手机号国密脱敏存储。</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-forms"><img src="./docs/assets/screenshots/dynamic-forms.webp" width="100%" alt="BootFather AI 动态表单引擎实拍界面" /></a><br/>
+      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-forms"><img src="https://bootfather.com/media/readme/dynamic-forms" width="100%" alt="BootFather AI 动态表单引擎实拍界面" /></a><br/>
       <b>AI 自然语言动态表单引擎</b><br/>
       <sub>动态表单引擎通过声明式 Schema 驱动实时界面渲染与前后端双层校验，团队无需重新发布版本即可快速上线业务填报与台账流程。</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-codegen"><img src="./docs/assets/screenshots/codegen.webp" width="100%" alt="BootFather 双数据库表结构解析与全栈代码生成器实拍界面" /></a><br/>
+      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-codegen"><img src="https://bootfather.com/media/readme/codegen" width="100%" alt="BootFather 双数据库表结构解析与全栈代码生成器实拍界面" /></a><br/>
       <b>双数据库表结构解析与全栈代码生成器</b><br/>
       <sub>代码生成器同时支持逆向解析现有数据库表与 AI 自然语言建模，开发者可以一键预览并下载符合仓库规范的完整前后端工程源码。</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-pay"><img src="./docs/assets/screenshots/pay-center.webp" width="100%" alt="BootFather 统一支付与多渠道对账中心实拍界面" /></a><br/>
+      <a href="https://demo.bootfather.com/?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=shot-pay"><img src="https://bootfather.com/media/readme/pay-center" width="100%" alt="BootFather 统一支付与多渠道对账中心实拍界面" /></a><br/>
       <b>多渠道统一支付与对账中心</b><br/>
       <sub>支付中心聚合了微信支付、支付宝与 Stripe 国际支付渠道，完整提供幂等下单、二维码收银预览、状态同步以及原路退款记录留痕。</sub>
     </td>
@@ -200,7 +202,7 @@ public class OrderMcpTools {
 扎实的基础后台和低代码工具能够显著提升人工编写代码的效率，而在 AI 辅助编程已经成为主流研发方式的今天，一个开源脚手架好不好用，很大程度上还取决于 Cursor、Claude Code、Codex 或 Antigravity 这类智能编程代理能不能快速读懂仓库规则并且不破坏原有代码。BootFather 从第一行代码起就按照 AI-Coding-First 的工程治理思路来组织整个仓库，让人类工程师和 AI 助手协作起来同样顺手。
 
 <p align="center">
-  <img src="./docs/assets/illustrations/ai-coding-workflow-zh.jpg" width="100%" alt="BootFather AI-Coding-First 开发者工作流示意图，展示上下文地图、可复用 Agent Skills、零分叉安全生成以及六道自动化防回归门禁" />
+  <img src="https://bootfather.com/media/readme/ai-coding-workflow-zh" width="100%" alt="BootFather AI-Coding-First 开发者工作流示意图，展示上下文地图、可复用 Agent Skills、零分叉安全生成以及六道自动化防回归门禁" />
 </p>
 
 当你使用任意 AI 编程工具打开本仓库时，根目录的 [AGENTS.md](./AGENTS.md)（同时通过软链接兼容 `CLAUDE.md`）与 [REPO_MAP.md](./REPO_MAP.md) 会立刻把全部十五个模块的依赖拓扑、五十张数据库表的迁移注册表、种子数据预留号段以及架构红线交代清楚，避免 AI 盲目扫描浪费上下文。仓库内置的 `ai-coding-kit` 目录还沉淀了现成的 `.cursorrules` 规范文件以及覆盖新增业务模块、暴露 MCP 工具和动态表单开发的三套标准化 Agent Skills。每次完成代码修改之后，开发者或 AI 助手只需运行根目录的 `./scripts/verify-all.sh`，六道自动化门禁便会依次完成净室扫描、AI 防腐边界检测、双数据库迁移脚本一致性校验、中英文词条编译检查、Checkstyle 代码规范、ArchUnit 架构红线以及前后端编译测试，把回归风险拦截在提交代码之前。
@@ -246,15 +248,17 @@ cd ui-admin && pnpm install && pnpm dev
 
 当你需要基于底座开展具体业务定制时，这四篇针对性实战指南可以帮你少走很多弯路，内容涵盖[新增标准业务模块](./docs/cookbook/add-new-module.md)、[十行代码暴露受控 MCP 工具](./docs/cookbook/add-mcp-tool.md)、[扩展大模型服务商与离线回放测试](./docs/cookbook/add-ai-model-provider.md)以及[构建零分叉行业项目模板](./docs/cookbook/build-industry-template.md)。
 
+如果你的团队正处于企业立项评估或架构选型阶段，官网还免费开放了二十篇配有架构原理图的深度工程专栏。你可以前往[行业解决方案专栏](https://bootfather.com/solutions?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=docs-solutions)查阅十二篇覆盖权限感知 RAG、ChatBI 安全问数、多租户隔离、AI 评测归因、国密信创与私有化部署的落地方案，也可以通过[架构选型对比专栏](https://bootfather.com/compare?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=docs-compare)了解八篇围绕技术栈升级、向量数据库选型、混合模型路由与多租户隔离模式的深度对比分析。
+
 ## 透明的 Open-Core 生态与官方商业模板
 
 熟悉了免费开源的核心底座与文档体系之后，我们也希望把项目的开源与商业边界坦诚地告诉每一位开发者。本仓库对应的 `BootFather Core` 核心底座与十二篇基础技术文档始终采用 [MIT 协议](./LICENSE)永久免费商用，个人和企业都可以自由修改、闭源二次开发与私有化部署，全部直接开源依赖的许可证清单也已透明披露在 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) 中。
 
 <p align="center">
-  <img src="./docs/assets/illustrations/open-core-ecosystem-zh.jpg" width="100%" alt="BootFather Open-Core 模块化生态架构图，展示 MIT 开源核心底座、五个可开关可移除的扩展插件以及基于零分叉底座构建的行业项目模板" />
+  <img src="https://bootfather.com/media/readme/open-core-ecosystem-zh" width="100%" alt="BootFather Open-Core 模块化生态架构图，展示 MIT 开源核心底座、五个可开关可移除的扩展插件以及基于零分叉底座构建的行业项目模板" />
 </p>
 
-为了支撑开源底座长期高频迭代，团队在底座之上基于零分叉继承模式，按不同业务场景裁剪装配出了八套开箱即用的垂直行业商业与实战项目模板，并统一聚合在 [bootfather.com/templates](https://bootfather.com/templates?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-templates) 平台。所有付费模板均提供无加密完整源码、双数据库验证、专属生产运维手册以及配套的 AI 辅助二次开发提示词，企业客户还可以在 [bootfather.com/enterprise](https://bootfather.com/enterprise?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-enterprise) 与[正版授权核验中心](https://bootfather.com/pricing/verify?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-verify)获取正式商用授权与合规支持。
+为了支撑开源底座长期高频迭代，团队在底座之上基于零分叉继承模式，按不同业务场景裁剪装配出了九套开箱即用的垂直行业商业与实战项目模板，并统一聚合在 [bootfather.com/templates](https://bootfather.com/templates?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-templates) 平台。所有付费模板均提供无加密完整源码、双数据库验证、专属生产运维手册以及配套的 AI 辅助二次开发提示词，企业客户还可以在 [bootfather.com/enterprise](https://bootfather.com/enterprise?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-enterprise) 与[正版授权核验中心](https://bootfather.com/pricing/verify?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=footer-verify)获取正式商用授权与合规支持。
 
 | 序号 | 官方无加密行业与实战项目模板 | 底座装配与裁剪策略 | 核心业务闭环亮点 | 了解更多 |
 | :-: | :--- | :--- | :--- | :---: |
@@ -266,6 +270,7 @@ cd ui-admin && pnpm install && pnpm dev
 | 6 | AI 智能文档问答与笔记助手实战模板 | 精简单租户内核，支持随时切换为多租户 | 双栏 Markdown 实时向量化、文档知识库管理、引用溯源问答以及一键五题自测 | [查看详情](https://bootfather.com/templates/ai-doc-qa-notes-starter?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-6) |
 | 7 | AI 动态表单与智能工单流转实战模板 | 轻量单租户内核搭配低代码与代码生成模块 | 自然语言一键生成表单 Schema、免登录公开填报门户、AI 智能分诊与工单流转 | [查看详情](https://bootfather.com/templates/ai-dynamic-form-ticket-starter?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-7) |
 | 8 | 校园科研文献检索与智能助教参考模板 | 轻量单租户内核搭配课题组权限隔离 | 课题组文献数据库级隔离、苏格拉底启发与精读双模式助教、难点热力图与多文献对比 | [查看详情](https://bootfather.com/templates/campus-research-rag-assistant?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-8) |
+| 9 | 企业级 AI Agent 评测与坏例归因平台（EvalOps） | 多租户旗舰内核搭配 ChatBI AST 与 AI Bridge 插件 | 过程+结果双层评测、AST SQL 执行结果比对、内网离线 JSONL 导入、版本回归 Diff 与固定评测 Skill | [查看详情](https://bootfather.com/templates/ai-agent-eval-studio?utm_source=github&utm_medium=readme&utm_campaign=bootfather&utm_content=tpl-9) |
 
 ## 常见问题
 
@@ -274,7 +279,7 @@ cd ui-admin && pnpm install && pnpm dev
 <details>
 <summary><b>1. BootFather 开源底座真的可以免费用于商业项目吗？收费边界在哪里？</b></summary>
 
-完全可以。本仓库中的全部十五个核心与参考插件模块、Vue 3.5 前端管理台以及十二篇官方使用文档均采用 MIT 协议永久开源，个人和企业都可以免费商用、闭源二次开发以及私有化部署。商业收费部分仅围绕基于底座扩展出来的八套垂直行业无加密完整源码模板、生产运维避坑手册、信创合规增强插件以及企业正式商用授权服务展开，开源底座本身没有任何功能阉割或隐藏限制。
+完全可以。本仓库中的全部十五个核心与参考插件模块、Vue 3.5 前端管理台以及十二篇官方使用文档均采用 MIT 协议永久开源，个人和企业都可以免费商用、闭源二次开发以及私有化部署。商业收费部分仅围绕基于底座扩展出来的九套垂直行业无加密完整源码模板、生产运维避坑手册、信创合规增强插件以及企业正式商用授权服务展开，开源底座本身没有任何功能阉割或隐藏限制。
 </details>
 
 <details>

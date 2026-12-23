@@ -24,9 +24,11 @@ Start with the [documentation index](docs/README.md):
 
 ## Status
 
-The `0.2.1` release preparation covers the capabilities verified on the supplied openGauss 7.0.0 LTS
+The `0.2.2` release preparation covers the capabilities verified on the supplied openGauss 7.0.0 LTS
 single-node instance. The core provider, data source and dependency injection integration, the five
 extension packages and the migrated test suites build and pass the offline tests.
+0.2.2 is a test-infrastructure release: every test suite now uses xUnit, and the runtime libraries are
+unchanged from 0.2.1.
 Live verification covers PG mode on `net8.0`, `net9.0` and `net10.0`, A-mode core, focused B checks, CSV
 COPY, notifications/Wait, TLS trusted-root verification and logical replication insert/update/delete. The
 notification receive tests and logical replication smoke tests require `enable_thread_pool=off` on port
@@ -35,12 +37,22 @@ notification receive tests and logical replication smoke tests require `enable_t
 The release is not a claim of complete openGauss 6.0.6/7.0.0 compatibility. The 6.0.6 matrix, PostGIS
 live cases, real primary/standby failover, Unix sockets, C04 authentication variants, distributed
 transactions, physical replication and other server/environment-limited items are listed with evidence
-under **Temporarily not done** in the [expansion plan](docs/openGauss-expansion-plan.md). The [0.2.1 release
-notes](docs/openGauss-expansion-plan.md#021-release-notes) record the SMP binary-result fix; the
+under **Temporarily not done** in the [expansion plan](docs/openGauss-expansion-plan.md). The [0.2.2 release
+notes](docs/openGauss-expansion-plan.md#022-release-notes) record the xUnit migration; the
+[0.2.1 release notes](docs/openGauss-expansion-plan.md#021-release-notes) record the SMP binary-result fix; the
 [0.2.0 release notes](docs/openGauss-expansion-plan.md#020-release-notes) record the earlier parameter,
-type, metadata and savepoint fixes. Publication is triggered only by pushing the matching `v0.2.1`
+type, metadata and savepoint fixes. Publication is triggered only by pushing the matching `v0.2.2`
 tag; see the [development progress](docs/opengauss-connector-progress.md) for exactly what has and has not
 been verified.
+
+### What changed in 0.2.2
+
+- Migrated the test suites from NUnit to xUnit (`xunit` 2.9.3, `xunit.runner.visualstudio` 2.8.2 and
+  `Xunit.SkippableFact` 1.4.13); removed NUnit and NUnit3TestAdapter from the test projects.
+- Converted assertions, theories, fixture parameterization, setup/teardown and dynamic skips; tests run
+  serially per assembly and the live/offline verification matrix was rerun against openGauss 7.0.0.
+- No public API, package content or runtime behavior changes from 0.2.1; the package version is bumped
+  only to publish the verified test infrastructure.
 
 ### What changed in 0.2.1
 
@@ -73,7 +85,7 @@ been verified.
 | `OpenGaussConnector.NodaTime` | [![NuGet](https://img.shields.io/nuget/v/OpenGaussConnector.NodaTime.svg)](https://www.nuget.org/packages/OpenGaussConnector.NodaTime/) | Date and time types mapped to NodaTime types. |
 | `OpenGaussConnector.OpenTelemetry` | [![NuGet](https://img.shields.io/nuget/v/OpenGaussConnector.OpenTelemetry.svg)](https://www.nuget.org/packages/OpenGaussConnector.OpenTelemetry/) | Command tracing through the provider's `OpenGauss` `ActivitySource`. |
 
-All seven packages share the `0.2.1` version defined in `Directory.Build.props` and target `netstandard2.0`,
+All seven packages share the `0.2.2` version defined in `Directory.Build.props` and target `netstandard2.0`,
 `netstandard2.1`, `net8.0`, `net9.0` and `net10.0`. Data sources and batches are available on the
 .NET 8/9/10 assets. A matching version tag publishes all packages through the release workflow. Each package
 also has its own usage notes under [src](src/).
@@ -260,14 +272,15 @@ the default thread-pool mode skips the two notification receive cases and the re
 
 | Trigger | What runs |
 | --- | --- |
-| Pull request to `master` | Restore, build, and the offline tests on both operating systems; on Windows also pack, inspect and consume the seven packages from `eng/Verify-Packages.ps1` |
-| Push to `master` | The same, plus pack, inspect and consume the seven packages from `eng/Verify-Packages.ps1` |
-| Push a version tag matching `<Version>` (`v*.*.*` or `*.*.*`) | The same, plus publish the packages to NuGet and create the GitHub release |
+| Pull request to `master` / manual dispatch | Restore, build, and the offline tests on both operating systems; no packaging |
+| Push to `master` | The same, plus pack, inspect and consume the seven packages from `eng/Verify-Packages.ps1` on Windows |
+| Push a version tag matching `<Version>` (`v*.*.*` or `*.*.*`) | The same as a `master` push, plus publish the packages to NuGet and create the GitHub release |
 
 `<Version>` in `Directory.Build.props` is the only version source, and a tag that disagrees with it fails the
-run before anything is packed. Publishing uses NuGet trusted publishing: the workflow exchanges a GitHub OIDC
-token for a short-lived key, so no long-lived API key is stored. The nuget.org profile name (`virtual`) is
-written directly in the workflow because it is public.
+run before anything is packed. Release notes are generated from `eng/New-ReleaseNotes.ps1` and `eng/release.json`
+into the package artifact. Publishing uses NuGet trusted publishing: the workflow exchanges a GitHub OIDC
+token for a short-lived key, so no long-lived API key is stored. See [docs/ci-cd.md](docs/ci-cd.md) for the
+full flow, shared scripts and release steps. CI uses the .NET 10 SDK line; no `global.json` pins a version.
 
 Tests that need a live server are not part of the pipeline because the runners have no openGauss instance;
 run them locally with `OPENGAUSS_TEST_DB` as shown above.

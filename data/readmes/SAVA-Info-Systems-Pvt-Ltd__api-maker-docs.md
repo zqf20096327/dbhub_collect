@@ -111,6 +111,7 @@ Every page of the **Supabase** tab of the docs, by what you want to do. The last
 | Migrate a Supabase project of your computer, and go back | [Migrate from Supabase in one command, and back](https://docs.apimaker.dev/v4/docs/supabase/migrate.html) | [migrate.md](docs/v4/docs/supabase/migrate.md) |
 | Move a project of supabase.com: schema, rows, users, files | [Move a supabase.com project to your own server](https://docs.apimaker.dev/v4/docs/supabase/hosted.html) | [hosted.md](docs/v4/docs/supabase/hosted.md) |
 | Self-host the backend of a Lovable, Bolt, v0 or Cursor app | [Lovable, Bolt, v0 and Cursor apps](https://docs.apimaker.dev/v4/docs/supabase/lovable.html) | [lovable.md](docs/v4/docs/supabase/lovable.md) |
+| See an open source CRM moved and tested, 2 import lines changed: Atomic CRM | [Atomic CRM, a real app moved](https://docs.apimaker.dev/v4/docs/supabase/atomic-crm.html) | [atomic-crm.md](docs/v4/docs/supabase/atomic-crm.md) |
 | See a real Supabase app moved and tested: Midday | [Midday, a real app moved](https://docs.apimaker.dev/v4/docs/supabase/midday.html) | [midday.md](docs/v4/docs/supabase/midday.md) |
 | Go live: keys, HTTPS, start at boot, backups | [Self-host a Supabase app on your own server](https://docs.apimaker.dev/v4/docs/supabase/production.html) | [production.md](docs/v4/docs/supabase/production.md) |
 | Query the database: selects, embeds, filters, upserts, RPC, sums | [Supabase REST API (PostgREST)](https://docs.apimaker.dev/v4/docs/supabase/rest.html) | [rest.md](docs/v4/docs/supabase/rest.md) |

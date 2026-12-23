@@ -59,21 +59,41 @@
   </tr>
 </table>
 
-## Chevoink Agent 4.0
+## 使用 Chevoink Agent 创作
 
-在创作区打开作品，告诉 Agent 要参考哪些材料、改到哪里。比如，想先整理下一章的思路，可以这样写。
+在创作区左上角切换视图。**Studio** 适合和 Agent 讨论构思、推进任务、核对改动。**Editor** 适合整理卷章、编辑正文和预览。两种视图使用同一部作品。
 
-> 读一下全书大纲和上一章结尾，把下一章的细纲保存到原大纲下。写清楚主角这次要做的选择，再留一条悬念。先别改正文。
+告诉 Agent 你想得到什么、可以参考哪些资料，以及结果要留在对话里还是写入作品。下面的例子可以按题材和写作阶段自由调整。
 
-- **构思**　让 Agent 对照人物记忆、关系网和已有章节梳理线索。需要查证时，可以要求它联网查找资料并给出来源。
-- **改稿**　指定一个章节或片段，检查它与前文的衔接、人物行为和语言表达，再决定哪些地方需要重写。
-- **核对结果**　展开任务进度查看工具返回的内容，按最终答复中的保存位置核对细纲或正文。
+| 想做什么 | 可以这样说 |
+| --- | --- |
+| 构思一个新故事 | 我想写一个关于重逢的故事。分别从悬疑、现实和幻想的角度设计一个开局，比较各自能支撑多长的故事。先在对话里讨论。 |
+| 整理故事结构 | 根据现有人物和世界观，整理分卷大纲。标出每卷主角的目标、关键选择和后果，保存到「计划」。 |
+| 续写章节 | 按我指定的细纲续写下一章，接住上一章结尾的情绪。沿用原来的视角，写入新章节，保留前文。 |
+| 修改选区 | 只改选中的对白。让人物的措辞体现各自的经历和立场，保留原有信息和结局。 |
+| 检查连续性 | 对照前几章，找出人物提前知道的消息和时间线矛盾。列出章节、原句和修改建议，先不改稿。 |
+
+### 从细纲到正文
+
+可以先说“读全书大纲和上一章，写下一章细纲并保存到计划，先不写正文”。在作品树的「计划」里核对关联章节、各场转折和结尾，再决定要不要写正文。等待时可以切换章节。进度动效表示任务仍在处理，是否保存请查看对应文件。
+
+在 Studio 中，可以选取 Agent 回复或进度汇报里的文字添加到输入框。在章节查看器中，选中文字或打开行号菜单即可引用或复制。查看大纲和细纲时，切换到 **Markdown** 才能使用行号菜单和差异操作。绿色和红色默认分别表示新增和删除。查看器的「更多设置」可以调整字号、字重和配色，也可以隐藏行号、差异或悬浮操作条。
+
+主 Agent 沿用你选择的推理档位。使用内置极速线路的 High 档写正文或细纲时，单轮约 8,192 个 token 是节省推理的参考值，超过后仍可继续生成。推理和输出合计最高可达 32,768 个 token，实际额度取决于模型、配置和剩余上下文。费用按实际用量计算。
+
+切换章节遇到草稿冲突时，先比较修改时间、字数和差异。不确定选哪一份，可以下载 Markdown 副本并打开核对，再处理本地草稿。
+
+### 怎么核对结果
+
+- **技能与文笔**　在作品里选择适合对白或衔接等任务的技能。用自己的样章学习文笔时，先确认接收原文的模型，学完后检查作品当前使用的文笔。
+- **正文保存**　展开写入记录，再打开对应章节核对内容。流式预览里可能还有未保存的文字。
+- **审稿**　可以请 Agent 对保存稿做人类感检查，引用原句、先不改稿。核对报告对应的版本。要查前后衔接，可以指定前几章，追查人物何时得知秘密。
 
 ### 连续创作与模型选择
 
 在「模型分工」里为不同工作选择模型和推理强度，设置可以应用到当前作品或所有作品。支持内置模型、自定义 OpenAI 兼容服务，以及通过[本地连接器](./docs/LOCAL-MODELS.md)使用 LM Studio 或 Ollama。使用本地模型时，请保持运行模型的电脑在线。
 
-手机和电脑打开同一对话即可查看进度。暂停后，在原任务中点击「继续」，接着处理已有材料。
+断线后先回到原对话查看状态，避免重复提交。任务显示暂停时，再点击「继续」。[Agent 5.0 工程说明](./docs/ENGINEERING.md)列出了已验证的行为和仍待解决的问题。
 
 <details>
 <summary>查看 Agent 运行流程与系统架构</summary>
@@ -85,7 +105,7 @@ Agent 围绕当前作品推进任务，按需要选择工具，并根据实际�
 ```mermaid
 flowchart TD
   A[作者提出需求或提供素材] --> B[读取相关作品上下文]
-  B --> C[选择创作技能并规划步骤]
+  B --> C[按需选择创作技能]
   C --> D[模型推进当前步骤]
   D --> E{是否需要工具}
   E -->|需要| F[调用所需工具<br/>研究 / 读写 / 按需审校]
@@ -105,7 +125,7 @@ flowchart TD
 ```mermaid
 flowchart LR
   subgraph Client[客户端]
-    WEB[React Web<br/>Work / IDE / Reader]
+    WEB[React Web<br/>Studio / Editor / Reader]
     APP[Android Capacitor]
     WIN[Windows Tauri / WebView2]
   end
@@ -114,9 +134,9 @@ flowchart LR
   end
   subgraph Service[Chevoink 服务]
     API[Express API<br/>认证·作品·社区·用量]
-    LOOP[Agent 4.0 Runtime<br/>研究·规划·写作·修订]
-    SKILL[Skill OS 4.0<br/>创作技能·按需加载]
-    STORY[Story Compiler<br/>Memory·Quality Gate·Craft Retrieval]
+    LOOP[Agent Runtime<br/>研究·规划·写作·修订]
+    SKILL[Skill OS<br/>创作技能·按需加载]
+    STORY[Story Compiler<br/>Memory·Quality Review·Craft Retrieval]
     SSE[SSE Event Stream<br/>持久化·续传·回放]
   end
   subgraph Data[数据层]
@@ -155,7 +175,7 @@ flowchart LR
 
 | 场景 | 可以做什么 |
 | --- | --- |
-| 创作 | 在 Work、IDE 或手机布局中管理章节、作品技能和写作任务，比较不同版本的改动。 |
+| 创作 | 在 Studio 中管理对话、任务和作品技能，在 Editor 中整理卷章、编辑和预览正文。手机端可切换创作面板。 |
 | 阅读 | 按题材找书，调整字体和翻页方式，开启语音朗读，跨设备同步书架与阅读进度。 |
 | 交流 | 在作品下评论，参与社区话题，关注作者或发送私信。 |
 | 账号 | 使用邮箱或手机号登录，在设备管理中查看登录记录并让指定设备退出。 |
@@ -177,7 +197,7 @@ flowchart LR
 ### 作者
 
 1. 验证手机号，进入**创作区**新建作品或导入作品 ZIP。在「作品技能」中选择适合这部作品的写作方式。
-2. 在章节编辑器起草正文，或向 Agent 提供素材。每条消息最多附 6 张图片和 3 个文件。支持 TXT、Markdown、PDF 和 DOCX，旧版 DOC 需要转换服务，也可先另存为 DOCX。
+2. 在 Editor 中起草正文，或在 Studio 中向 Agent 提供素材。每条消息最多附 6 张图片和 3 个文件。支持 TXT、Markdown、PDF 和 DOCX，旧版 DOC 需要转换服务，也可先另存为 DOCX。
 3. 在 **Agent 操作中心**查找、置顶或归档任务。回到作品核对章节和版本，生成封面或上传 PNG、JPEG、WebP 图片，单张不超过 10 MiB。
 4. 在章节管理中发布或定时更新。需要备份时，选择「导出作品」，勾选规划、目录、章节和作品信息。
 
@@ -196,7 +216,7 @@ flowchart LR
 | 前端 | React 18 · Vite 6 · TypeScript · TailwindCSS · React Query 5 · Zustand 5 · React Router 7 |
 | 后端 | Express 4 · Prisma 6 · PostgreSQL · Zod |
 | AI | 内置及自定义文本模型 · 可配置的视觉模型 · OpenAI 兼容图像生成 · Edge TTS 语音合成 · 平台联网搜索与网页读取（支持配置搜索服务和备用引擎） |
-| Agent | Agent 4.0 Runtime（`api/lib/agent`）：创作技能、作品记忆、章节编排、研究与审校、实时事件流 |
+| Agent | Agent Runtime（`api/lib/agent`）：创作技能、作品记忆、章节编排、研究与审校、实时事件流 |
 | 测试 | Vitest + Supertest + Testing Library（单元、PostgreSQL 集成与界面交互） |
 | 部署 | PM2 + nginx · GitHub Actions（类型检查、Lint、隔离 PostgreSQL 全量覆盖率测试、构建、Agent 评测、生产和全依赖审计） |
 
@@ -241,7 +261,7 @@ npm run dev
 | `npm run check` | TypeScript 类型检查 |
 | `npm test` | 运行 Vitest。完整数据库验证需要另行配置隔离测试库。 |
 | `npx vitest run --coverage` | 生成覆盖率。CI 合并全部分片后执行 CI 阈值。 |
-| `npm run agent3:eval` | 生成带版本、Hash 与代码 SHA 的 Agent 4.0 确定性评测快照 |
+| `npm run agent3:eval` | 生成带版本、Hash 与代码 SHA 的 技能路由确定性评测快照 |
 | `npm run lint` | ESLint 检查 |
 | `npm run build` | 生产构建 |
 | `pwsh -NoProfile -File scripts/deploy-production.ps1 -ExpectedCurrentRevision <线上完整SHA> -CiRunId <CI编号>` | 已授权的同 SHA CI 维护部署（PowerShell 7） |
@@ -284,14 +304,23 @@ npm run dev
 
 ## 特别鸣谢
 
-Chevoink 是独立设计与实现的开源项目。在 Agent 4.0、小说工程结构和创作区体验的演进过程中，以下优秀开源项目提供了重要参考：
+感谢以下项目的维护者、贡献者和文档作者。
 
-| 开源项目 | Chevoink 中的参考位置 | 主要参考内容 |
-| --- | --- | --- |
-| [OpenAI Codex](https://github.com/openai/codex) | 写作 Agent Loop、Work 模式、任务与工具执行过程、上下文整理 | Agent-first 工作流、可追踪工具调用、长任务连续执行、上下文压缩，以及克制的工作台信息层级与可折叠侧栏思路 |
-| [OpenFic](https://github.com/syrizelink/OpenFic) | IDE 模式、作品树、卷章结构、小说检索与创作 Skill | 面向小说创作的 IDE 信息架构、`卷 → 章`领域模型、面板布局持久化、章节检索流程及开放式创作能力组织方式 |
-| [TencentDB Agent Memory](https://github.com/TencentCloud/TencentDB-Agent-Memory) | Agent 长篇作品记忆、人物关系、事件与冲突审核 | 分层记忆、来源与版本追踪、混合召回、记忆更新和冲突治理等工程思路 |
-| [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) | Work / IDE 对话区的思考过程与工具活动 UI | 推理过程的渐进披露、执行状态表达，以及工具调用记录的紧凑视觉层级 |
-| [React Flow / xyflow](https://github.com/xyflow/xyflow) | 作品记忆关系图 | 直接使用 `@xyflow/react` 实现关系图的拖拽平移、缩放、视口适配、控制器和缩略图导航 |
+### 产品与工程设计参考
 
-上述项目主要用于架构研究、产品交互与工程原则参考；除项目依赖清单中明确引入的第三方软件外，Chevoink 的业务代码均结合自身技术栈与小说创作场景重新设计实现。感谢这些项目及其贡献者推动开源 Agent 与创作工具生态持续发展。
+| 项目或文档 | 对应内容 |
+| --- | --- |
+| [OpenAI Codex](https://github.com/openai/codex) | 对话中的工具进度、可折叠侧栏、红绿差异和逐段采纳交互。工具路由与 Skill 目录的具体参考见[写作意图](./docs/AGENT-WRITING-INTENT.md)和[写作协作](./docs/AGENT-WRITING-COLLABORATION.md)。 |
+| [Claude Code](https://github.com/anthropics/claude-code) | 参考 [Skills 文档](https://code.claude.com/docs/en/skills)中按需加载说明的方式，区分技能目录与当前任务使用的详细写作指导。 |
+| [OpenCode](https://github.com/anomalyco/opencode) | 参考[上下文压缩设计](https://opencode.ai/docs/compaction/)，比较历史摘要、近期原文和较长工具结果的保留方式。 |
+| [ZCode](https://zcode.z.ai/cn/docs/qa) | 参考公开文档中模型上下文窗口、工具结果估算和输出空间预留的说明。 |
+
+### 创作区直接使用的开源组件
+
+| 项目或文档 | 对应内容 |
+| --- | --- |
+| [React Flow / xyflow](https://github.com/xyflow/xyflow) | [作品记忆关系图](./src/features/studio/components/MemoryGraphCanvas.tsx)使用 `@xyflow/react` 绘制节点与连线，支持缩放、平移和缩略图导航。 |
+| [react-markdown](https://github.com/remarkjs/react-markdown) | 渲染 [Agent 回复](./src/features/studio/agent/components/AgentMarkdownText.tsx)和[计划预览](./src/features/studio/components/PlanMarkdownEditor.tsx)中的 Markdown。 |
+| [Lucide](https://github.com/lucide-icons/lucide) | 创作区通过 `lucide-react` 展示工具栏、侧栏和任务操作图标。 |
+
+完整依赖及版本范围见 [package.json](./package.json)。

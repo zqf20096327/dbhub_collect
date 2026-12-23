@@ -50,10 +50,15 @@ AI-LMS-TMS is a **full-stack, enterprise-grade web application** that manages th
 - **Multi-Tenant**: Same codebase deployed for multiple tenants on Coolify — Tertiary builds via **Dockerfile**, other tenants (Chariot, Intellisoft) build via **Docker Compose**
 - **Financial Operations**: QuickBooks integration, personal/company invoice workflows, grant calculators, claim tracking, billing history
 - **Singapore-Ready**: NRIC/FIN validation, UEN verification, WSQ/CASL/IBF course support, funding calculations
+- **Data Sanitisation**: a learner's NRIC and phone number keep only their last 4 (`****567D`, `****4567`) once their class ended more than 6 months ago; nothing registered in the last 6 months is masked. Its Execution tab shows how many records each weekly run sanitised
 - **Automation**: Task Scheduler, webhooks, n8n workflows for trainer invitations, certificate generation, enrollment sync, and more
 - **Support System**: Built-in ticket system for learner, trainer, and admin support
-- **Agentic Workflows** (formerly SOP / Workflow Guides): Interactive documentation for all system workflows (Enrollment & Grant, Class Delivery, Finance, General)
-- **External API**: 200+ REST endpoints including external integrations for third-party bots
+- **Agentic Workflows** (formerly SOP / Workflow Guides): Every system workflow as an animated flow chart drawn from the code, with an Execution tab listing each run or record and its steps (Enrollment & Grant, Class Delivery, Finance, Marketing, General incl. Support Ticketing, Security)
+- **External API**: 200
+
+[...截断...]
+
++ REST endpoints including external integrations for third-party bots
 - **Modern Stack**: Next.js 16, TypeScript, Tailwind CSS, PostgreSQL, Docker, deployed on Coolify
 
 ---
@@ -65,11 +70,7 @@ AI-LMS-TMS is a **full-stack, enterprise-grade web application** that manages th
 - [Technology Stack](#technology-stack)
 - [API Documentation](#api-documentation)
 - [Project Structure](#project-structure)
-- [Database Schema](#datab
-
-[...截断...]
-
-ase-schema)
+- [Database Schema](#database-schema)
 - [Getting Started](#getting-started)
 - [Environment Variables](#environment-variables)
 - [Deployment](#deployment)
@@ -83,4 +84,4 @@ One shared style set serves every role (Admin, Training Provider, Finance, Payro
 - **Tokens** (`styles/globals.css`) mapped into Tailwind (`tailwind.config.js`) — pages use semantic classes (`bg-surface`, `text-on-surface`, `text-muted`, `border-default`, `text-primary`, status colours) and shared component classes (`.card`, `.btn-*`, `.input`, `.table`, `.tabs`, `.chip-*`, `.nav-item`), never raw grey/hex colours.
 - **Tenant brand colour** is applied per theme with an automatic contrast adjustment (`utils/colorUtils.ts`).
 - **Mobile app badges in the header** (`components/common/AppStoreBadges.tsx`): outlined **App Store / Google Play** pills in the top nav for Learner (beside My Classes), Trainer (beside My Classes, Timer, Whiteboard and Poll, the last opening [Live Poll](https://alfredang.github.io/livepoll/); from the `xl` breakpoint), Developer (beside Course Management), Admin (beside Class Management, in place of the search bar) and Finance (beside TPG Management, in place of the search bar); for Admin and Finance the function search stays on ⌘K. The login screen shows the stores' black badges. Links are per tenant (`lib/mobileAppLinks.ts`: `MOBILE_APP_IOS_URL` / `MOBILE_APP_ANDROID_URL`, else `training_provider.app_support.iosUrl` / `androidUrl`); each badge appears only when its store link is set.
-- **Calendars**: the Learner, Trainer and Admin calendars share one design system, `components/calendar/ClassCalendarKit.tsx` (FullCalendar themed from the design tokens; shared header, Prev / Today / Next + Day / Week / Month / List toolbar (the Admin Calendar adds Year, built on `@fullcalendar/multimonth`, showing a count of class days per date), en-GB dates, Monday first (also in the embedded Google Calendar), 24-hour times, one status-coloured chip per class day in one format: `<run ID> <course title>  Day k/n`, then `Trainer: <names>` and `No of Learners: <n>`). Singapore public holidays show on all three as a tinted day with the holiday's name (`lib/calendar/publicHolidays.ts`, from MOM's list; add the next year each mid-year). A trainer teaches one class at a time: on the Trainer and Admin calendars a class day whose trainer has another class at overlapping times that day is marked with a red dashed border and the note "⚠ Same trainer also on run <id> at this time" (`lib/trainers/trainerClashOverlap.ts`; a day class and an evening class do not clash). A learner can open their class on the Learner Calendar to see its facts, trainer names and sessions (`/api/calendar/class-info`, learner view: no other learners, no trainer emails). All three calendars show WSQ courses only (CASL and IBF included): this TMS schedules and manages the funded TGS classes, and a non-WSQ class (course code C + digit) is scheduled and managed on the storefront's 
+- **Calendars**: the Learner, Trainer and Admin calendars share one design system, `components/calendar/ClassCalendarKit.tsx` (FullCalendar themed from the design tokens; shared header, Prev / Today / Next + Day / Week / Month / List toolbar (the Admin Calendar adds Year, built on `@fullcalendar/multimonth`, showing a count of class days per date), en-GB dates, Monday first (also in the embedded Google Calendar), 24-hour times, one status-coloured chip per class day in one format: `<run ID> <course title>  Day k/n`, then `Trainer: <names>` and `No of Learners: <n>`). Singapore public holidays show on all three as a tinted day with the holiday's name (`lib/calendar/publicHolidays.ts`, from MOM's list; add the next year each mid-year). A trainer teaches one class at a time: on the Trainer and Admin calendars a class day whose trainer has another class at overlapping times that day is marked with a red dashed border and the note "⚠ Same trainer also on run <id> at this time" (`lib/trainers/trainerClashOverlap.ts`; a day class and an evening class do not cla

@@ -20,7 +20,7 @@ Django applications already treat the relational database as the durable system 
 - polling is the correctness path on every supported database; `SELECT ... FOR UPDATE SKIP LOCKED` and PostgreSQL `LISTEN`/`NOTIFY` are optional latency and throughput optimizations
 - runtime supervision (`fork` or `async`), operational controls, Django admin views, health checks, and Prometheus/JSON telemetry ship in one package
 
-For trade-offs against Celery, RQ, Procrastinate, Huey, and other `django.tasks` backends, see [docs/COMPARISONS.md](docs/COMPARISONS.md). For throughput and contention measurements across supported databases, see [docs/benchmarks/](docs/benchmarks/).
+For trade-offs against Celery, RQ, Procrastinate, Huey, and other `django.tasks` backends, see [docs/COMPARISONS.md](docs/COMPARISONS.md). For throughput and contention measurements across supported databases, see [docs/benchmarks/](docs/benchmarks/). The [PostgreSQL report with a 1 ms network round trip](docs/benchmarks/postgres-network.md) is closest to a database on another host.
 
 ## Table of contents
 
@@ -31,6 +31,7 @@ For trade-offs against Celery, RQ, Procrastinate, Huey, and other `django.tasks`
 - [Running the runtime](#running-the-runtime)
 - [Recurring tasks](#recurring-tasks)
 - [Concurrency controls](#concurrency-controls)
+- [Automatic retries](#automatic-retries)
 - [Queue and job operations](#queue-and-job-operations)
 - [Admin dashboard](#admin-dashboard)
 - [Monitoring and health](#monitoring-and-health)
@@ -106,7 +107,9 @@ Start the runtime supervisor:
 python manage.py dj_queue
 ```
 
-With the default configuration, this starts one supervisor with one worker (`3` threads, all queues `"*"`), one dispatcher, and a scheduler (because finished-job cleanup is on by default).
+While you develop, use `python manage.py dj_queue --dev`. It restarts when your code changes.
+
+With the default configuration, the command starts one supervisor with one worker (`3` threads, all queues `"*"`), one dispatcher, and a scheduler (because finished-job cleanup is on by default).
 
 Enqueue the task and read its persisted result:
 
@@ -119,6 +122,12 @@ print(fresh.status, fresh.return_value)
 ```
 
 Once a worker executes the job, `fresh.status` is `TaskResultStatus.SUCCESSFUL` and `fresh.return_value` is `10`.
+
+Guides:
+
+- [Tutorial](docs/tutorial.md): build a small project with a task, a retry, and a schedule
+- [Test your tasks](docs/testing.md)
+- [Deploy to production](docs/deploy.md)
 
 ## Concepts
 
@@ -145,7 +154,7 @@ Every live job has at most one execution-state row (`dj_queue_*_executions`). Fi
 | `scheduled` | `ScheduledExecution` | `READY` | Deferred until `scheduled_at <= now()`, then promoted by a dispatcher. |
 | `blocked` | `BlockedExecution` | `READY` | Waiting for a concurrency semaphore slot; promoted to `ready` on slot handoff or maintenance. |
 | `claimed` | `ClaimedExecution` | `RUNNING` | Locked by a registered worker process and executing in its thread pool. |
-| `failed` | `FailedExecution` | `FAILED` | Task raised, could not be imported, returned non-JSON data, or lost its worker process; kept until retried, discarded, or pruned. |
+| `failed` | `FailedExecution` | `FAILED`, or `READY` while a retry is scheduled | Task raised, could not be imported, returned non-JSON data, or lost its worker process; kept until retried, discarded, or pruned. |
 | `finished` | `Job.finished_at != None` | `SUCCESSFUL` | Completed normally (with `return_value`), or discarded at enqueue/dispatch by `on_conflict="discard"` (`return_value=None`). |
 
 Due `scheduled` jobs and retried `failed` jobs re-enter the dispatch path (`ready`, `scheduled`, `blocked`, or `finished` on discard-conflict); `blocked` jobs move only to `ready`. No promotion goes directly to `claimed`. If external data corruption leaves a job with multiple execution-state rows or combines `finished_at` with an execution-state row, `Job.status` reports `"invalid"` and `get_result()` returns `FAILED` with a `DjQueueError` diagnostic.
@@ -197,7 +206,7 @@ If any item in the batch fails validation, the entire batch raises `EnqueueError
 
 ### Transaction commit ordering
 
-`enqueue()` writes to the queue database immediately and returns a persisted `TaskResult`. It never defers writes implicitly or returns placeholder IDs. When a task reads rows written in an open database transaction, defer the enqueue until that transaction commits with `enqueue_on_commit()`:
+`enqueue()` writes to the queue database immediately and returns a persisted `TaskResult`. Use the [`task_enqueued` signal](#django-task-signals) to react to new jobs. Django's `post_save` signal does not fire for `Job` on every path. It never defers writes implicitly or returns placeholder IDs. When a task reads rows written in an open database transaction, defer the enqueue until that transaction commits with `enqueue_on_commit()`:
 
 ```python
 from django.db import transaction
@@ -211,6 +220,8 @@ with transaction.atomic():
 Pass `using="<db_alias>"` to `enqueue_on_commit()` when wrapping a transaction on a non-`default` application database. Because `using` selects the `transaction.on_commit()` database alias, tasks that take a keyword argument literally named `using` should call `transaction.on_commit(lambda: task.enqueue(..., using=...), using=...)` directly.
 
 ### Result retrieval
+
+`TaskResult` reports `attempts`, `worker_ids`, and the time the latest attempt started, before and after the job finishes. Jobs that ran on a release before 0.20.0 have none of these.
 
 `backend.get_result(result_id)` and `await backend.aget_result(result_id)` load the persisted `Job` for that backend alias and return a `django.tasks.TaskResult`, or raise `django.tasks.exceptions.TaskResultDoesNotExist` if the job does not exist, belongs to another backend alias, or was deleted (`preserve_finished_jobs=False`, discarded, or pruned).
 
@@ -252,7 +263,7 @@ Exceptions defined in `dj_queue.exceptions`:
 
 ```bash
 python manage.py dj_queue [--backend BACKEND] [--config CONFIG] [--mode {fork,async}] \
-  [--only-work | --only-dispatch] [--skip-recurring] [--migration-wait-timeout SECONDS]
+  [--only-work | --only-dispatch] [--skip-recurring] [--dev] [--migration-wait-timeout SECONDS]
 ```
 
 Before starting runners, `dj_queue` checks the backend's configured `database_alias` for unapplied `dj_queue` migrations and polls every `0.5s` up to `--migration-wait-timeout` seconds so rolling deployments can finish `migrate` concurrently. If pending migrations remain at the deadline, the command exits with `CommandError`. See [Precedence and validation](#precedence-and-validation) for how CLI flags interact with environment variables and settings.
@@ -265,6 +276,7 @@ Before starting runners, `dj_queue` checks the backend's configured `database_al
 | `--only-work` | `bool` | `False` | Start workers only, without dispatchers or scheduler; cannot be combined with `--only-dispatch`. |
 | `--only-dispatch` | `bool` | `False` | Start dispatchers only, without workers or scheduler; cannot be combined with `--only-work`. |
 | `--skip-recurring` | `bool \| None` | `None` | Suppress the scheduler even when recurring or cleanup work is configured. |
+| `--dev` | `bool` | `False` | Development mode: run everything in one process and restart it when code changes. Jobs that an earlier run on this machine left behind are failed at startup. Do not use it in production, and do not combine it with `--mode fork`. |
 | `--migration-wait-timeout` | `float` | `60` | Seconds (`>= 0`) to wait for pending `dj_queue` migrations on `database_alias` (`0` fails immediately). |
 
 ### Supervision modes and topology
@@ -275,6 +287,25 @@ Before starting runners, `dj_queue` checks the backend's configured `database_al
 Crashed runners in both modes are replaced immediately the first time, then after `0.1s` doubling up to `30s` on repeated crashes; the backoff resets once a runner stays up for `60s`.
 
 Multiple hosts may run against the same queue database concurrently; workers, dispatchers, and schedulers coordinate through database locks and unique constraints. In multi-node deployments, keep static `recurring` definitions identical across full nodes and prefer one full `manage.py dj_queue` instance alongside additional `manage.py dj_queue --only-work` nodes. Add `--only-dispatch` nodes only when you need more scheduled-job promotion or concurrency-maintenance throughput. Set [`supervisor_pidfile`](#global-options) to prevent duplicate standalone supervisors on the same host.
+
+### Coroutine workers
+
+A thread worker runs an `async def` task in one of its threads, which stays busy while the task waits. For tasks that mostly wait for other services, use a worker with `coroutines` instead of `threads`. It runs that many jobs at once on one event loop:
+
+```python
+"workers": [
+  {"queues": ["default"], "threads": 5},
+  {"queues": ["webhooks"], "coroutines": 200},
+]
+```
+
+With tasks that wait 200 ms, 200 coroutines finished about 620 jobs/s in one process, and 8 threads finished 35.
+
+- Send only tasks that await their I/O to such a queue. A task that blocks without awaiting, such as a long calculation, stops every job in that worker.
+- Synchronous code in these tasks, including the ORM, runs in a thread and on a database connection of its own for each job, as in an async Django view. This does not apply to `sync_to_async(..., thread_sensitive=False)`, which shares threads between jobs. Close connections yourself in such code. With many jobs that use the ORM, limit connections with Django's `pool` option or a lower `coroutines`.
+- Child tasks that a job leaves running, for example with `asyncio.create_task()`, are cancelled when the job ends.
+- A coroutine worker claims a job only when it can start it, so `prefetch_multiplier` does not apply.
+- Upgrade every `dj_queue` process to 0.20.0 before you add the option. Older releases reject it.
 
 ### Queue selectors and claiming order
 
@@ -296,8 +327,9 @@ Avoid combining multi-queue selector ordering with cross-queue priority expectat
 
 Standalone supervisors (`manage.py dj_queue` in `fork` or `async` mode) own OS signal handling:
 
-- `SIGTERM` and `SIGINT` request graceful shutdown, stop new claims, wait up to `shutdown_timeout` seconds (shared across all supervised runners), deregister process rows, release `supervisor_pidfile`, and exit with status `0`.
+- `SIGTERM` and `SIGINT` request graceful shutdown, stop new claims, return claimed jobs that have not started to `ready`, wait up to `shutdown_timeout` seconds (shared across all supervised runners), deregister process rows, release `supervisor_pidfile`, and exit with status `0`.
 - At the `shutdown_timeout` deadline, `ForkSupervisor` sends `SIGKILL` to remaining child processes and fails their claimed jobs with `ProcessExitError`. In `async` and embedded modes, worker threads cannot be forcibly terminated; a worker that exceeds `shutdown_timeout` sets `shutdown_state="draining"` in `Process.metadata`, continues heartbeating until in-flight threads finish, and then deletes its process row.
+- A job that is still running at the deadline fails, because it may have had side effects. Set `shutdown_timeout` above your longest normal task, and give your process manager a longer stop timeout than that. A worker that crashes or is killed cannot return its claims, so they all fail.
 - `SIGQUIT` sets `shutdown_timeout` to `0`, runs process-row and pidfile cleanup (`SIGKILL` to remaining `fork` children; waits for active job threads in `async` mode), and exits with status `1`.
 - Unrequested supervisor termination (such as an unhandled supervisor poll failure or a pruned supervisor row) exits with status `1`.
 
@@ -437,6 +469,41 @@ Concurrency policy (`concurrency_key`, `concurrency_limit`, `concurrency_duratio
 
 `dj_queue_semaphores` rows are shared across the queue database (`database_alias`). When multiple backend aliases share one queue database and require isolated limits, prefix `key` with the backend alias.
 
+## Automatic retries
+
+Decorate a task with `@retry` from `dj_queue.api` to run it again after a failure. Tasks without it are never retried automatically.
+
+```python
+from django.tasks import task
+from dj_queue.api import retry
+
+
+@task
+@retry(max_attempts=5, backoff=2, max_delay=600, on=(TimeoutError, ConnectionError))
+def sync_account(account_id: int) -> None: ...
+```
+
+Both decorator orders are supported, and `@retry` combines with `@concurrency`.
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `max_attempts` | `int` | required | How often the job may run in total, including the first run (`>= 1`). |
+| `backoff` | `float` | `5` | Seconds (`>= 0`) before the second attempt. The delay doubles after each attempt. |
+| `max_delay` | `float` | `3600` | Upper limit in seconds for the delay (`> 0`, and at most one year). |
+| `on` | `type[Exception] \| tuple[type[Exception], ...]` | `Exception` | Exceptions to retry, including their subclasses. |
+
+Each delay is multiplied by a random factor from 0.5 to 1, so that jobs that failed together do not all return together.
+
+**A task with `@retry` can run more than once, so write it to tolerate that.** A failed attempt may already have sent a request or saved a row.
+
+- **Lost workers:** a job whose worker crashed or was killed fails with `ProcessExitError`, `ProcessMissingError`, or `ProcessPrunedError`. The default `on` covers them. If you pass your own `on`, add these exceptions from `dj_queue.exceptions` to retry such jobs too.
+- **Never retried:** a task that cannot be imported, and a return value that is not JSON.
+- **While a job waits:** it has the state `failed` with a `retry_at`, and `TaskResult.status` is `READY` with the last error in `errors`. Its concurrency slot is free. `is_finished` stays false until the job succeeds or uses its last attempt.
+- **Attempts:** `TaskResult.attempts` counts every run, and `context.attempt` gives the current one to a task that takes a context.
+- **After the last attempt:** the job stays `failed`. If you retry it yourself, it runs once more.
+- **Dispatcher:** a dispatcher starts the retries, so at least one must run. The delay is accurate to its `polling_interval`.
+- **Policy changes:** the policy is read from the task's code when an attempt fails, so a deploy changes it for queued jobs too.
+
 ## Queue and job operations
 
 ### Queue controls
@@ -464,7 +531,7 @@ for queue in QueueInfo.all(backend_alias="default"):
 
 ### Job retry, discard, and manual execution
 
-`dj_queue` does not run automatic retry or backoff policies; failed jobs retain `exception_class`, `message`, and `traceback` in `dj_queue_failed_executions` until acted on or pruned. Retry, schedule a future retry (`retry_at`, promoted by a dispatcher when due), or discard jobs by state (`claimed` jobs are never discardable):
+A failed job keeps its `exception_class`, `message`, and `traceback` in `dj_queue_failed_executions` until you act on it or it is pruned. For errors that go away by themselves, use [automatic retries](#automatic-retries). To act on jobs yourself, retry them, schedule a retry (`retry_at`, promoted by a dispatcher when due), or discard them by state (`claimed` jobs are never discardable):
 
 ```python
 from datetime import timedelta
@@ -513,6 +580,7 @@ All symbols exported in `dj_queue.api` (for schedule validation, see [`dj_queue.
 | `claim_ready_jobs` | `(*, limit: int, queues: str \| Sequence[str] \| None = None, process: Process \| None = None, backend_alias: str = "default", config=None) -> list[ClaimedJob]` | Atomically lock and claim up to `limit` unpaused `ready` jobs. |
 | `execute_claimed_job` | `(job: ClaimedJob \| Job \| UUID \| str, *, backend_alias: str = "default", config=None) -> Job` | Run a claimed job's task callable and persist its `finished` or `failed` outcome. |
 | `concurrency` | `(*, key: str \| Callable[..., str], limit: int, duration: int \| None = None, on_conflict: Literal["block", "discard"] = "block")` | Decorator attaching concurrency metadata to a task. |
+| `retry` | `(*, max_attempts: int, backoff: float = 5, max_delay: float = 3600, on: type[Exception] \| tuple[type[Exception], ...] = Exception)` | Decorator attaching an [automatic retry](#automatic-retries) policy to a task. |
 | `enqueue_on_commit` | `(task: Task, *args: Any, using: str \| None = None, **kwargs: Any) -> None` | Register `task.enqueue(*args, **kwargs)` via `transaction.on_commit(using=using)`. |
 | `schedule_recurring_task` | `(*, key: str, task_path: str, schedule: str, args: Sequence[Any] = (), kwargs: Mapping[str, Any] \| None = None, queue_name: str = "default", priority: int = 0, description: str = "", backend_alias: str = "default", config=None) -> RecurringTask` | Create or update a dynamic recurring task. |
 | `unschedule_recurring_task` | `(key: str, *, backend_alias: str = "default", config=None) -> int` | Delete a dynamic recurring task; returns deleted count (`0` or `1`). |
@@ -545,6 +613,19 @@ Deletes at most `--batch-size` rows per row class in one invocation and prints a
 | `--task-path` | `str \| None` | `None` | Restrict finished- and failed-job deletion to one `task_path`. |
 | `--task-key` | `str \| None` | `None` | Restrict recurring-execution deletion to one `task_key`. |
 
+### Running jobs in tests
+
+`dj_queue.testing.run_pending_jobs()` runs ready jobs in the calling thread until none are left, including jobs that those jobs enqueue. It returns one `TaskResult` for each attempt. See [Test your tasks](docs/testing.md).
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `queues` | `str \| Sequence[str] \| None` | `None` | Queue selectors to run; `None` runs every queue. |
+| `backend_alias` | `str` | `"default"` | Backend alias to run. |
+| `raise_errors` | `bool` | `True` | Raise the exception of a job that fails for good. |
+| `max_jobs` | `int` | `1000` | Raise `RuntimeError` when more jobs run, which stops jobs that enqueue each other forever. |
+
+Scheduled jobs and retries run only when they are due.
+
 ## Admin dashboard
 
 When `django.contrib.admin` is installed, `dj_queue` mounts a backend-aware dashboard at `/admin/dj_queue/dashboard/` alongside read-only model changelists and detail views for `Job`, `FailedExecution`, `Process`, `RecurringTask`, `Pause`, and `Semaphore`.
@@ -575,6 +656,16 @@ When `django.contrib.admin` is installed, `dj_queue` mounts a backend-aware dash
 ![dj_queue admin dashboard - queue](docs/dashboard-queue.png)
 
 ## Monitoring and health
+
+### System checks
+
+`python manage.py check` reports problems with the queue configuration:
+
+| ID | Level | Description |
+|---|---|---|
+| `dj_queue.E001` | Error | `TASKS` contains an invalid `dj_queue` configuration. |
+| `dj_queue.W001` | Warning, with `--deploy` | Workers open a new connection to the queue database for every job. |
+| `dj_queue.W002` | Warning | The queue has its own database and `DATABASE_ROUTERS` does not route to it. |
 
 ### Health check command
 
@@ -623,9 +714,55 @@ urlpatterns = [
 | `dj_queue_semaphores` | `gauge` | `queue_database` | `Semaphore` row count deduplicated by queue `database_alias`. |
 | `dj_queue_process_rows` | `gauge` | `backend` | Total `Process` row count (`live` plus `stale`). |
 | `dj_queue_failed_jobs` | `gauge` | `backend` | Current `FailedExecution` row count. |
+| `dj_queue_failed_jobs_awaiting_retry` | `gauge` | `backend` | Failed jobs with a scheduled retry. Subtract this from `dj_queue_failed_jobs` to alert on jobs that need attention. |
 | `dj_queue_failed_job_oldest_age_seconds` | `gauge` | `backend` | Age in seconds of the oldest failed job; omitted when failed count is `0`. |
 | `dj_queue_failed_job_retention_seconds` | `gauge` | `backend` | Configured `clear_failed_jobs_after` seconds; omitted when `None`. |
 | `dj_queue_failed_jobs_over_retention` | `gauge` | `backend` | Failed jobs older than `clear_failed_jobs_after`; omitted when `None`. |
+
+### Django task signals
+
+`dj_queue` sends the signals that Django documents for its tasks framework. Import them from `django.tasks.signals`. Each one passes the backend class as `sender` and a `TaskResult` as `task_result`:
+
+| Signal | When it is sent |
+|---|---|
+| `task_enqueued` | The transaction that enqueued the job commits. Bulk, recurring, and admin enqueues send it too. |
+| `task_started` | A worker is about to call the task. |
+| `task_finished` | An attempt ends and its job is stored as finished or failed. This includes jobs that could not start and jobs lost with their worker. The status is `READY` when a retry follows. |
+
+Use `task_finished` to report task errors to an error tracker:
+
+```python
+import sys
+
+from django.dispatch import receiver
+from django.tasks import TaskResultStatus
+from django.tasks.signals import task_finished
+
+
+@receiver(task_finished)
+def report_failure(sender, task_result, **kwargs):
+  if task_result.status == TaskResultStatus.FAILED:
+    error_tracker.capture(sys.exc_info()[1], task_id=task_result.id)
+```
+
+`sys.exc_info()` holds the exception when the task itself failed. It is empty for jobs that failed without running, so read `task_result.errors` for those.
+
+Receivers run in the process that made the change, so keep them fast. A receiver error is logged on `django.dispatch` and never changes a job's outcome. In a `TestCase`, wrap the enqueue in `captureOnCommitCallbacks(execute=True)` to see `task_enqueued`.
+
+Django logs these signals on the `django.tasks` logger. With `DEBUG = True`, its default logging prints each start, finish, and traceback to the console. With `DEBUG = False`, it emails every failed task to `ADMINS` when that setting is not empty. To send failures to your own handler instead, configure the logger:
+
+```python
+LOGGING = {
+  "version": 1,
+  "disable_existing_loggers": False,
+  "handlers": {"console": {"class": "logging.StreamHandler"}},
+  "loggers": {
+    "django.tasks": {"handlers": ["console"], "level": "WARNING", "propagate": False},
+  },
+}
+```
+
+The `WARNING` level also hides attempts that will be retried, and it skips the two `INFO` records for each successful job, which saves worker time when you run many very short tasks.
 
 ### Structured log events and error callbacks
 
@@ -636,8 +773,10 @@ urlpatterns = [
 | `job.enqueued` | `INFO` | `backend_alias`, `job_id`, `task_path`, `queue_name`, `priority` | Single job enqueued. |
 | `jobs.enqueued` | `INFO` | `backend_alias`, `job_count`, `ready_count`, `scheduled_count`, `blocked_count`, `discarded_count` | Bulk batch enqueued via `enqueue_all()`. |
 | `job.claimed` | `INFO` | `backend_alias`, `job_id`, `queue_name`, `priority` | Ready job claimed by a worker. |
+| `job.released` | `INFO` | `backend_alias`, `job_id`, `queue_name`, `priority` | Claimed job returned to `ready` by a stopping worker before its task started. |
 | `job.executed` | `INFO` | `backend_alias`, `job_id`, `status` | Claimed job completed (`status="success"`). |
 | `job.failed` | `INFO` | `backend_alias`, `job_id`, `exception_class`, `message`, optional `failure_kind` | Job marked failed from task import/execution/serialization, dispatch policy, or process recovery. |
+| `job.retry_scheduled` | `INFO` | `backend_alias`, `job_id`, `attempt`, `retry_at`, `exception_class`, `message`, optional `failure_kind` | Attempt failed and a retry policy scheduled the next one. Sent instead of `job.failed`. |
 | `job.retried` | `INFO` | `backend_alias`, `job_id`, `queue_name`, `priority` | Failed job redispatched immediately or via due `retry_at`. |
 | `job.discarded` | `INFO` | `backend_alias`, `job_id`, `reason` | Job discarded from `ready`, `scheduled`, `blocked`, or `failed` state. |
 | `job.dispatched_now` | `INFO` | `backend_alias`, `job_id`, `queue_name`, `priority`, `dispatched_as` | Scheduled job dispatched immediately from admin. |
@@ -652,7 +791,7 @@ urlpatterns = [
 | `dj_queue.thread_error` | `ERROR` | `backend_alias`, `thread_error_context`, `thread_error_type` | Background runtime error when `on_thread_error` is unset or raised. |
 | `dj_queue.thread_error_callback_failed` | `ERROR` | `backend_alias`, `thread_error_context`, `on_thread_error`, `thread_error_type` | Configured `on_thread_error` callback raised an exception. |
 
-Set `OPTIONS["on_thread_error"]` to an importable dotted callable `def report(exc: Exception) -> None` to forward infrastructure exceptions (hook errors, heartbeat/liveness errors, `LISTEN`/`NOTIFY` errors, and runner crashes) to an error tracker. Task exceptions are recorded as `failed` jobs and are not sent to `on_thread_error`.
+Set `OPTIONS["on_thread_error"]` to an importable dotted callable `def report(exc: Exception) -> None` to forward infrastructure exceptions (hook errors, heartbeat/liveness errors, `LISTEN`/`NOTIFY` errors, and runner crashes) to an error tracker. Task exceptions are recorded as `failed` jobs and are not sent to `on_thread_error`. Use the [`task_finished` signal](#django-task-signals) for those.
 
 ## Configuration reference
 
@@ -682,11 +821,11 @@ Configured under `TASKS[backend_alias]["OPTIONS"]`:
 | `database_alias` | `str` | `"default"` | `DATABASES` key storing queue and runtime tables for this backend alias. |
 | `preserve_finished_jobs` | `bool` | `True` | Retain finished `Job` rows for result lookup and retention cleanup; `False` deletes `Job` rows on completion. |
 | `clear_finished_jobs_after` | `int \| None` | `86400` | Seconds (`>= 0`) before scheduler cleanup deletes finished jobs (when `preserve_finished_jobs=True`); `None` disables cleanup. |
-| `clear_failed_jobs_after` | `int \| None` | `None` | Seconds (`>= 0`) before scheduler cleanup deletes failed jobs; `None` disables cleanup. |
+| `clear_failed_jobs_after` | `int \| None` | `None` | Seconds (`>= 0`) before scheduler cleanup deletes failed jobs; `None` disables cleanup. Jobs with a scheduled retry are kept. |
 | `clear_recurring_executions_after` | `int \| None` | `None` | Seconds (`>= 0`) before scheduler cleanup deletes `dj_queue_recurring_executions` rows; `None` disables cleanup. |
 | `default_concurrency_duration` | `int` | `180` | Default semaphore TTL in seconds (`>= 1`) when `@concurrency` omits `duration`. |
 | `use_skip_locked` | `bool` | `True` | Enable `FOR UPDATE SKIP LOCKED` where the database supports it. |
-| `listen_notify` | `bool` | `True` | Enable PostgreSQL `LISTEN`/`NOTIFY` worker wakeups on top of polling; the `LISTEN` connection uses the connection parameters of `database_alias`. |
+| `listen_notify` | `bool` | `True` | Enable PostgreSQL `LISTEN`/`NOTIFY` worker wakeups on top of polling; the `LISTEN` connection uses the connection parameters of `database_alias`. Use the same value where jobs are enqueued and where they run. Behind a proxy that pools transactions no notification arrives, and workers keep polling at `polling_interval`. |
 | `async_thread_sensitive` | `bool` | `False` | Serialize `aenqueue()`, `aenqueue_all()`, and `aget_result()` in `asgiref`'s thread-sensitive lane. |
 | `async_close_connections` | `bool` | `False` | Close all Django connections after each async backend call instead of only obsolete connections. |
 | `process_heartbeat_interval` | `float` | `60` | Seconds (`>= 0`) between runner heartbeat writes (`0` falls back to `min(process_alive_threshold / 2, 60)`). |
@@ -704,8 +843,9 @@ Each mapping in `OPTIONS["workers"]`:
 | `queues` | `str \| Sequence[str]` | `"*"` | Queue selector or ordered list of selectors (`"*"`, exact name, or `"prefix*"`). |
 | `threads` | `int` | `3` | Thread-pool size per worker runner (`>= 1`). |
 | `processes` | `int` | `1` | OS processes launched for this entry in `fork` mode (`>= 1`); normalized to `1` in `async` mode. |
-| `polling_interval` | `float` | `0.1` | Seconds (`> 0`) between ready-queue polls. |
-| `prefetch_multiplier` | `int` | `2` | Upper bound (`threads * prefetch_multiplier`, `>= 1`) on in-flight plus queued claimed jobs; workers poll only while at least one thread is idle. |
+| `polling_interval` | `float` | `0.1` | Seconds (`> 0`) between ready-queue polls. An idle worker waits up to 1 second instead while PostgreSQL notifications reach it, and a notification wakes it at once. |
+| `prefetch_multiplier` | `int` | `2` | Upper bound (`threads * prefetch_multiplier`, `>= 1`) on in-flight plus queued claimed jobs; workers poll only while at least one thread is idle. Use `1` for long tasks, so that no job waits behind them while another worker is idle. Use `8` for tasks of a few milliseconds, which tripled throughput at a 3 ms round trip to the database. |
+| `coroutines` | `int \| None` | `None` | Run up to this many jobs (`>= 1`) at once on one event loop instead of in threads. See [Coroutine workers](#coroutine-workers). Cannot be combined with `threads` or `prefetch_multiplier`. |
 
 ### Dispatcher options
 
@@ -895,6 +1035,8 @@ CI runs the Django 6.0 floor versions alongside PostgreSQL 19, MySQL 9.7 and 26.
 
 `dj_queue` supports live queue reads and writes while a deployment rolls from release N−1 to N. N−1 can be any release from the previous minor line onward; skipping a minor release while writers are live, or running N−2 processes alongside N, is unsupported.
 
+Finish an upgrade before you use options or decorators that are new in release N. Processes that still run N−1 reject new options, and an N−1 scheduler does not know which failed jobs still wait for an automatic retry.
+
 Recommended deployment sequence:
 
 1. Ensure every running application producer and queue process is on a release from the previous minor line onward.
@@ -910,7 +1052,8 @@ If you roll application and queue code back from N to N−1, keep release N's ap
 Production guidance for high-throughput PostgreSQL deployments:
 
 - **Dedicated queue database and short transactions**: place queue tables on a separate `database_alias` and keep transactions short across every connection touching that database; `idle in transaction` sessions, stale replication slots, and prepared transactions pin `xmin` and block dead-tuple cleanup.
-- **Connection reuse and capacity sizing**: setting a positive `CONN_MAX_AGE` on the queue database connection avoids per-poll and per-job connection churn. When `CONN_MAX_AGE` is positive or `None`, each supervisor estimates its persistent connection footprint as `2 * runners + worker_threads + listeners + 2` (`runners = worker_processes + dispatchers + (1 if scheduler else 0)`, `listeners = worker_processes` when `listen_notify=True`) and logs `connection_budget.warning` at startup if that estimate reaches `75%` of `max_connections - reserved_connections`. Size `max_connections` or your connection pooler across all web and queue hosts accordingly.
+- **Connection reuse and capacity sizing**: with Django's default `CONN_MAX_AGE = 0`, a worker thread opens a new connection for every job. Set `CONN_MAX_AGE = 60` and `CONN_HEALTH_CHECKS = True` on the queue database to reuse them. If your tasks change session settings, such as a tenant or a role, make them restore those settings first. The poll loops of runners always reuse their own connection. When `CONN_MAX_AGE` is positive or `None`, each supervisor estimates its persistent connection footprint as `2 * runners + worker_threads + listeners + 2` (`runners = worker_processes + dispatchers + (1 if scheduler else 0)`, `listeners = worker_processes` when `listen_notify=True`) and logs `connection_budget.warning` at startup if that estimate reaches `75%` of `max_connections - reserved_connections`. Size `max_connections` or your connection pooler across all web and queue hosts accordingly.
+- **Django's connection pool**: with `CONN_MAX_AGE = 0` you can set the PostgreSQL `pool` database option instead. Each process opens its own pool, so size `max_size` for one process: one connection per worker thread, plus two per runner for polling and heartbeats. The `LISTEN` connection is not pooled.
 - **Retention vs deletion cost**: bound table size with finite `clear_finished_jobs_after`, `clear_failed_jobs_after`, and `clear_recurring_executions_after` windows or scheduled [`dj_queue_prune`](#pruning-retained-rows) runs. Setting `preserve_finished_jobs = False` avoids storing finished jobs, but on PostgreSQL an unkeyed completion without retention runs `3` SQL statements inside a `BEGIN`...`COMMIT` transaction (`5` round trips, and `Job` `pre_delete`/`post_delete` signals do not fire) versus `1` self-contained statement with no transaction block when `preserve_finished_jobs = True`.
 - **Driver and optimizations**: keep `use_skip_locked = True` and `listen_notify = True` with `psycopg[binary]` or `psycopg[c]` installed.
 - **Observability before schema complexity**: monitor dead tuples, autovacuum frequency, and long-running queries before reaching for partitioning or bulk-ingest paths.

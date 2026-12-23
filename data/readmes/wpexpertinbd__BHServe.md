@@ -1,7 +1,7 @@
 # BHServe — your own free local web server
 
 A native, self-controlled local development stack by **BiswasHost** — a free alternative
-to ServBay / Herd / Laragon. Multiple PHP versions, nginx + Apache, MySQL/MariaDB/PostgreSQL,
+to ServBay / Herd / Laragon. Multiple PHP versions, nginx + Apache, MySQL/MariaDB/PostgreSQL/MongoDB,
 Redis, Memcached, phpMyAdmin/Adminer/Mailpit and Node.js — with automatic `*.test` domains,
 trusted local HTTPS, one-click WordPress sites, managed Node apps, and public sharing via
 Cloudflare Tunnel. 100% open-source.
@@ -10,9 +10,11 @@ Cloudflare Tunnel. 100% open-source.
 
 | Platform | Status |
 |----------|--------|
-| 🍎 **macOS** | ✅ **Stable** — native menu-bar app (Apple Silicon + Intel) |
-| 🪟 **Windows** | ✅ **Stable** — native WinUI app (Windows 10/11) |
-| 🐧 **Linux** | ✅ **Stable** — GTK4 app (Ubuntu/Debian, `.deb`) |
+| 🍎 **macOS** | ✅ **Stable** — menu-bar app (Apple Silicon, macOS 14+) |
+| 🪟 **Windows** | ✅ **Stable** — system-tray app (Windows 10/11) |
+| 🐧 **Linux** | ✅ **Stable** — tray app (Ubuntu/Debian `.deb`, Intel/AMD + ARM) |
+
+Since version 2, one app built on **Rust + Tauri** runs on all three systems.
 
 > 🟢 Runs the author's daily dev work — WordPress, OpenCart, WHMCS, Blesta, Laravel, Next.js.
 
@@ -20,16 +22,17 @@ Cloudflare Tunnel. 100% open-source.
 
 ## ✨ Features (all platforms)
 
-- **Multiple PHP versions** — 7.4 and 8.1 → 8.6, **per site**, each with its own pool.
+- **Multiple PHP versions** — 7.4 and 8.1 → 8.6 (Windows: up to 8.5), **per site**, each with its own pool.
   ionCube + the common extensions for WordPress / OpenCart / WHMCS / Blesta are enabled.
 - **nginx _and_ Apache** — pick per site. Apache mode gives full **`.htaccess`** support
   (nginx → Apache reverse proxy); nginx is the fast default. *(Linux also offers an
   **OpenLiteSpeed** backend — live `.htaccess` reload + LiteSpeed Cache.)*
-- **Databases** — MariaDB / MySQL + PostgreSQL. Create/drop databases, set passwords, all
-  from the GUI. (Default login is **root with no password** — see below.)
+- **Setup wizard** — a fresh install asks what you need and sets it up, HTTPS and `*.test` included.
+- **Databases** — MariaDB / MySQL, PostgreSQL and **MongoDB**. Create/drop databases, set passwords,
+  all from the GUI. (Default login is **root with no password** — see below.)
 - **Caching** — Redis + Memcached.
-- **Web tools** — **phpMyAdmin · Adminer · Mailpit**, each with a one-click on/off
-  (phpMyAdmin allows **uploads up to 2 GB**).
+- **Web tools** — **phpMyAdmin · Adminer · Mailpit**, installed from Services. phpMyAdmin and Adminer
+  **log in by themselves** (phpMyAdmin allows **uploads up to 2 GB**).
 - **Trusted HTTPS** — one click issues a locally-trusted certificate (mkcert) for any site.
   No browser warnings.
 - **Automatic `*.test` domains** — every site is reachable at `name.test`.
@@ -49,8 +52,8 @@ Cloudflare Tunnel. 100% open-source.
   `https://…trycloudflare.com` URL. No account, no port-forwarding.
 - **Live dashboard** — CPU / RAM / disk / network + per-service status cards.
 - **Tray / menu-bar resident** — starts your services at login and sits quietly in the
-  **menu bar** (macOS) / **system tray** (Windows). Open the dashboard whenever you want.
-- **In-app auto-updater** — Settings ▸ Updates.
+  **menu bar** (macOS) / **system tray** (Windows, Linux). Open the dashboard whenever you want.
+- **In-app updater** — Settings ▸ Updates. It only installs updates signed with the BHServe release key.
 
 *(The engine differs per OS — Homebrew on macOS, portable downloads on Windows, native
 apt + the Ondřej PHP repo on Linux — but the app, the features, and your sites work the
@@ -58,19 +61,10 @@ same everywhere.)*
 
 ### 🐧 Linux (Ubuntu/Debian)
 
-```bash
-# download bhserve_<version>_all.deb from the linux-v* release, then:
-sudo dpkg -i ./bhserve_<version>_all.deb
-sudo apt-get -f install -y      # first install only: pulls in deps
-bhserve-gui        # or launch “BHServe” from your apps menu
-```
-
-The `.deb` provides the engine + a **GTK4 / libadwaita** control panel (the same 8 panes
-as macOS/Windows). The servers themselves are installed on demand via apt — PHP comes from
-the **Ondřej Surý** repo (7.4 → 8.4), with a portable static build for versions the distro
-can't provide. `*.test` resolves via a managed `/etc/hosts` block by default (wildcard
-dnsmasq is opt-in). Closing the window keeps BHServe in the top-bar tray. Tested on
-**Ubuntu 24.04 + GNOME**.
+The `.deb` provides the engine + the BHServe app. The servers themselves are installed on demand
+via apt — PHP comes from the **Ondřej Surý** repo, with a portable static build for versions the
+distro can't provide. `*.test` resolves via a managed `/etc/hosts` block by default (wildcard
+dnsmasq is opt-in). Closing the window keeps BHServe in the top-bar tray.
 
 ---
 
@@ -84,16 +78,17 @@ Grab the latest build for your OS from the
 
 ### 🍎 macOS
 
-Download **`BHServe-x.y.z.pkg`** (installer) or **`.dmg`** (drag to Applications).
+Download **`BHServe-x.x.x.pkg`** (installer) or **`.dmg`** (drag to Applications). Requires an Apple Silicon Mac.
 
 **⚠️ First launch — "unidentified developer" / "damaged" (read this):** BHServe is free and
 open-source but **not notarized by Apple** (that needs a paid Apple Developer account), so
 macOS shows a one-time warning the **first** time you open it. You only do this **once**:
 
-- **`.pkg`:** if macOS says *"unidentified developer"* → **right-click the `.pkg` → Open → Open**.
+- **`.pkg`:** if macOS offers *Move to Trash* → click **Done**, then **System Settings → Privacy & Security**
+  → **Open Anyway**.
 - **`.dmg`:** drag **BHServe** to Applications and open it. If it says *"can't be opened…"*
   or *"is damaged"* → **System Settings → Privacy & Security**, scroll down to
-  *"BHServe was blocked…"* → **Open Anyway** → **Open**. *(Older macOS: right-click → Open → Open.)*
+  *"BHServe was blocked…"* → **Open Anyway** → **Open**.
 
 The "damaged"/"can't be checked" message is just the download-quarantine flag on an
 un-notarized app — nothing is actually wrong. After the first launch, **Settings ▸ Updates**
@@ -102,77 +97,46 @@ handles future versions.
 ### 🪟 Windows
 
 1. **Download and run `BHServe-Setup-x.x.x.exe`.**
-2. It's **unsigned**, so Windows SmartScreen shows *"Windows protected your PC"* →
-   click **More info → Run anyway**. (One-time; signing certs are costly — the code is all here.)
+2. Windows may say that the publisher is unknown: see the notes below before you go on.
 3. Finish the installer and launch BHServe.
 
-**🛡️ Recommended FIRST — add an antivirus folder exclusion (do this *before* installing).**
-BHServe is unsigned and downloads server binaries (PHP, nginx, MariaDB, redis, memcached…), so
-some antivirus engines false-positive and quarantine them — sometimes *after* a clean install
-(on the next scan), which silently breaks things. Excluding BHServe's two folders avoids this
-entirely, and you can **leave your antivirus on**. Add **both**:
+**Check the file first (optional, one minute).** Download only from this repository's
+[**Releases** page](https://github.com/wpexpertinbd/BHServe/releases). GitHub shows a **sha256** value next to
+each file there; this prints the one of your download, and the two must be the same:
 
-```
-C:\Program Files\BHServe
-```
-```
-C:\Users\<your-user>\AppData\Local\BHServe
+```powershell
+Get-FileHash .\BHServe-Setup-x.x.x.exe -Algorithm SHA256
 ```
 
-The first is the app + CLI; the second is BHServe's data dir (config, downloaded server binaries,
-your site vhosts, certs). Replace `<your-user>` with your Windows username.
+**Keep your antivirus and Windows protections on.** BHServe needs no exclusions. The app is not signed with a
+Windows publisher certificate yet, so you may meet one of these:
 
-How to add a **folder exclusion** in common antivirus:
+- **SmartScreen** (*"Windows protected your PC"*) only says that the publisher is unknown. If the sha256 value
+  matches, **More info → Run anyway** starts the installer.
+- **Smart App Control** (*"An Application Control policy has blocked this file"*) blocks unsigned apps and has no
+  exception for a single app. We don't recommend turning it off for BHServe: use another computer or wait for a
+  signed build. Microsoft explains the setting, and when it can be turned on again, in its
+  [Smart App Control FAQ](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions).
+- **Your antivirus reports or removes a file.** Don't assume that it is wrong. Leave the file in quarantine and
+  [open an issue](https://github.com/wpexpertinbd/BHServe/issues) with the name of the detection, the file and the
+  BHServe version. We check it and report a false alarm to the antivirus maker.
+  More in [`windows/ANTIVIRUS.md`](windows/ANTIVIRUS.md).
 
-- **Windows Security (Defender):** Virus & threat protection → **Manage settings** → Exclusions →
-  **Add or remove exclusions** → **Add an exclusion → Folder** → pick each folder above.
-- **ESET** (NOD32 / Internet Security): Advanced setup (**F5**) → **Detection engine → Exclusions →
-  Performance exclusions → Edit → Add**, and enter each folder path (e.g. `C:\Program Files\BHServe`).
-  (For on-execute blocks also check **HIPS / Detection engine → Real-time file system protection**.)
-- **Avast / AVG:** Menu → Settings → **General → Exceptions → Add exception** → paste each folder.
-- **Bitdefender:** Protection → Antivirus → **Settings → Manage exceptions → Add an exception** → folder.
-- **Kaspersky:** Settings → **Security settings → Exclusions / trusted apps → Manage exclusions → Add**.
-- **Malwarebytes:** Settings → **Allow list → Add → Allow a file or folder** → pick each folder.
-- **Other AVs:** look for **Exclusions / Exceptions / Allow list / Trusted folders** and add the two
-  paths above.
-
-> ⚠️ An exclusion tells your antivirus to skip those folders — only do this because you trust
-> BHServe (the full source is in this repo). If you ever uninstall BHServe, remove the exclusions.
-
-If BHServe was already installed and a server won't start (its binary got quarantined), add the
-exclusions above, **restore** the quarantined file from your antivirus, then reinstall that service
-(Services tab) or relaunch BHServe.
-
-**🚫 "An Application Control policy has blocked this file" / "we can't confirm who published
-BHServe.App.exe"** — this is **Smart App Control** (a Windows 11 feature), not a virus. It blocks
-**unsigned** apps it doesn't recognize. Two cases:
-
-- **SmartScreen** (*"Windows protected your PC"*, blue dialog) — click **More info → Run anyway**.
-  You can also right-click the downloaded `BHServe-Setup-x.x.x.exe` → **Properties** → tick
-  **Unblock** → **OK**, then run it.
-- **Smart App Control** (the *"Application Control policy has blocked this file"* error) — unlike
-  SmartScreen, SAC has **no per-app "allow"**. To run an unsigned app you have to turn it off:
-  **Settings → Privacy & security → Windows Security → App & browser control → Smart App Control
-  settings → Off**.
-  > ⚠️ **This is a one-way change** — once Smart App Control is **Off**, it can only be turned back
-  > **On** by resetting/reinstalling Windows. It's a security trade-off; only do it if you understand
-  > that. If you'd rather not, wait for a signed build.
-
-> **Why this happens:** BHServe is currently **unsigned** (code-signing certificates are an ongoing
-> cost). Each new release is a fresh unsigned file with no reputation yet, so SmartScreen/Smart App
-> Control can flag it. A signed build (planned) removes this entirely.
+> Updates from inside the app are a different check: every update file carries BHServe's own signature, and the
+> app refuses one without it. That is not a Windows publisher signature, so Windows can't see it.
 
 ### 🐧 Linux (Ubuntu/Debian)
 
-Download **`bhserve_x.y.z_all.deb`** from the latest **`linux-v*`** release and install it:
+Download the latest **`linux-v*`** release: **`bhserve_x.x.x_amd64.deb`** (Intel/AMD) or
+**`bhserve_x.x.x_arm64.deb`** (ARM), and install it:
 
 ```bash
 cd ~/Downloads
-sudo dpkg -i ./bhserve_*.deb && sudo apt-get -f install -y
+sudo apt install ./bhserve_*.deb
 bhserve-gui        # or launch “BHServe” from your apps menu
 ```
 
-Future updates: `bhserve self-update`. Full guide → [`linux/README.md`](linux/README.md).
+Future updates: **Settings ▸ Updates**, or `bhserve self-update` in a terminal.
 Debian/Ubuntu only (uses `apt`); tested on Ubuntu 24.04 + 26.04.
 
 ---
@@ -185,7 +149,7 @@ the core set for you) and make sure each shows **running / active**, or just cli
 | Service | Why | Needed for |
 |---------|-----|-----------|
 | **nginx** | the web server | every site |
-| **PHP** (≥ one version, e.g. 8.4) | runs your PHP code | every PHP/WordPress site |
+| **PHP** (≥ one version, e.g. 8.5) | runs your PHP code | every PHP/WordPress site |
 | **MariaDB / MySQL** | the database | WordPress + any DB-backed site *(skip for static "Others")* |
 | **DNS** (dnsmasq) | makes `*.test` resolve | every site *(macOS — Windows handles this via the hosts file automatically)* |
 | **mkcert** *(optional)* | trusted local HTTPS | only if you want `https://` |
@@ -223,7 +187,7 @@ locations, database export/import, WordPress URL search-replace, and troubleshoo
 ## 🗄️ Databases & phpMyAdmin — important for new users
 
 For convenience on a local machine, **all databases use the `root` user with _no password_**
-(blank). Nothing is reachable from outside your machine (see Security), so this is safe.
+(blank). Other computers can't reach them (see Security); programs on this computer can.
 
 | Setting   | Value                          |
 |-----------|--------------------------------|
@@ -232,9 +196,11 @@ For convenience on a local machine, **all databases use the `root` user with _no
 | User      | `root`                         |
 | Password  | *(leave blank — no password)*  |
 
-- **phpMyAdmin** (`http://phpmyadmin.test`) / **Adminer** (`http://adminer.test`): log in as
-  **`root`** with an **empty password**. WordPress and other sites BHServe sets up are already wired this way.
-- Open these from the **Web tools** card — each has an on/off switch.
+- The table above is MariaDB / MySQL. **PostgreSQL** (port `5432`) and **MongoDB** (port `27017`, needs PHP 8.1+)
+  also need no password from your own computer.
+- **phpMyAdmin** and **Adminer** open already logged in: use the buttons on the **Databases** page. Install them from
+  **Services ▸ Web tools**.
+- WordPress and other sites BHServe sets up are already wired this way.
 - **Want a password?** Set one anytime in **Databases ▸ Root password** (then update your app configs to match).
 
 ---
@@ -251,13 +217,17 @@ No Cloudflare account, no router config. **Stop sharing** when done. (cloudflare
 
 BHServe is a **local development** tool, hardened accordingly:
 
-- **Loopback-only:** nginx, Apache, MySQL, Mailpit, and your Node apps listen on **`127.0.0.1`**
+- **Loopback-only:** nginx, Apache, the databases, Mailpit, and your Node apps listen on **`127.0.0.1`**
   — your sites, phpMyAdmin/Adminer, and Mailpit are **never exposed to your network**.
-- **DBs use `root` / no password by design** — safe because nothing is reachable off this machine.
+- **DBs use `root` / no password by design**, as local stacks usually do: other computers can't reach them, but
+  every program and person using **this** computer can. Set a password if that is not what you want.
+- Programs you start yourself (a Node or Python site told to listen on `0.0.0.0`) can be reached from your network.
 - Site / DB / log names are validated (no path traversal or config injection); DB inputs are
   SQL-escaped; passwords pass via environment, never on the command line.
 - Privileged steps are minimal and explicit — binding `:80/:443` and `*.test` DNS (macOS sudo /
-  Windows UAC). On macOS the optional password-less helper grants `sudo` to **only** the `nginx` binary.
+  Windows UAC). nginx, Apache and PHP run **as you**, not as root: on macOS a small system rule passes
+  ports 80/443 on to your own nginx, on Linux the optional password-less control opens those ports to
+  normal users and allows starting and stopping exactly the database, cache and mail services.
 - The one exception to loopback-only is a **Cloudflare Tunnel you start yourself** — that
   intentionally exposes that one site publicly while it's running.
 
@@ -267,11 +237,12 @@ BHServe is a **local development** tool, hardened accordingly:
 
 Everything is in this repo:
 
-- **macOS** — Bash engine (`engine/bhserve`) + SwiftUI app (`macos/`). `cd macos && ./build-app.sh`
-  then `./make-dist.sh` → `.dmg` + `.pkg`.
-- **Windows** — C# / .NET + WinUI (`windows/`). See **`windows/README.md`** (`build.ps1`).
-- **Linux** — Bash engine (`engine/bhserve` + `engine/platform-linux.sh`) + GTK4/PyGObject app
-  (`linux/`). `cd linux && ./build.sh` → `dist/bhserve_<ver>_all.deb`. See **`linux/README.md`**.
+- **The app** (all three systems) — Rust + Tauri + React (`app/`).
+- **macOS** — Bash engine (`engine/bhserve`). `cd macos && ./make-dist.sh --tauri` → `.dmg` + `.pkg`.
+- **Windows** — C# / .NET engine (`windows/src/BHServe.Cli`, `BHServe.Core`). `app/scripts/build-windows.ps1`.
+- **Linux** — Bash engine (`engine/bhserve` + `engine/platform-linux.sh`). `app/scripts/build-linux.sh` → `.deb`.
+
+The older per-system apps (SwiftUI in `macos/`, WinUI in `windows/`, GTK in `linux/`) are still in the repo.
 
 Data lives in `~/.bhserve/` (macOS) / `%LOCALAPPDATA%\BHServe` (Windows); sites default to
 `~/BHServe/www/`. The engine is usable directly too (`bhserve doctor`, `site add`, `secure`, `status`, …).

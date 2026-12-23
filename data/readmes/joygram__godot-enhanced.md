@@ -1,916 +1,309 @@
-# godot-enhanced — Godot 4.7.2 with a live boot screen (no frozen splash), smaller web downloads, Web (WASM) memory patch, C# web export, Korean IME fix and verified Japanese input
+<p align="center"><strong><a href="#왜-godot-enhanced인가">한국어</a></strong>　·　<a href="#why-godot-enhanced">English</a></p>
 
-Patched build of [Godot Engine](https://github.com/godotengine/godot) `4.7.2-stable`. Upstream history kept intact; patches on top.
+<p align="center">
+  <img src="enhanced/deuki.png" width="96" alt="Deuki · 득이">
+  &nbsp;&nbsp;&nbsp;
+  <img src="misc/logo/icon.svg" width="96" alt="Godot Engine">
+</p>
 
-## ⚡ Install / update — one command
+<h1 align="center">Godot Enhanced</h1>
 
-GDScript (editor + web export templates):
+<p align="center"><strong>The Godot you know. More power to build, playtest, and ship.</strong><br>
+<strong>Godot의 강점은 그대로. 게임 제작부터 출시까지 더 강력하게.</strong></p>
 
-```bash
-# Linux · macOS
-curl -fsSL https://raw.githubusercontent.com/joygram/godot-enhanced/main/install.sh | bash
+<p align="center"><a href="https://yangvil-godot-csharp.deuklab.workers.dev"><strong>▶ Play YangVil in your browser · 브라우저에서 바로 플레이</strong></a></p>
+<p align="center"><a href="ENHANCED_HISTORY.md#installers">Install · 설치</a> · <a href="GDX.md">GDX</a> · <a href="BUILDING.md">Build</a> · <a href="https://github.com/joygram/godot-enhanced/releases">Downloads · 다운로드</a></p>
+
+<a id="english"></a>
+
+## Why Godot Enhanced?
+
+**Start with what makes Godot great.** Compose a game from reusable scenes and nodes. Write gameplay in GDScript or C#. Open the [engine source](BUILDING.md) and change how it works.
+
+**Godot Enhanced extends Godot 4.8 with built-in tools for game development, playtesting and publishing.** The editor ships with GDX, and the improvements reach into the runtime and export templates.
+
+- **Give your AI agent a playable build.** Codex and Claude Code can turn a design into native Godot controls, play the scene and check game data after each action.
+- **Spend less time restarting.** Reuse compiled GDScript between runs. Give players an animated loading scene while the engine prepares the game.
+- **Bring more games to the browser.** Ship a GDScript game with SQLite built in, or try experimental C# web export with .NET 11. [Play a C# game now](https://yangvil-godot-csharp.deuklab.workers.dev).
+
+[Build and test gameplay](#gdx-cli-for-gameplay-testing) · [Ship on the web](#c-games-in-the-browser) · [Improve startup](#engine-features) · [Make native UI](#gdx-ui) · [Polish platform builds](#graphics-and-platforms)
+
+### GDX CLI for gameplay testing
+
+**You and the boss both fall on the same frame. Who wins?**
+
+You decide. Then give your coding agent a rule to build and a tricky case to play through.
+
+> “Give the player the win. Drop the sword once. Reload the save and check that there’s still exactly one sword in the bag.”
+
+Godot Enhanced pairs **Godot 4.8** with **GDX**, a toolkit that lets Codex and Claude Code run your game, send player input and inspect the results. Give the game a way to set up the final exchange and report the inventory count. Your agent can now test that ending without grinding through the dungeon every time.
+
+**What if a second sword appears after a reload?** With [play-godot-game](misc/gdx/skills/play-godot-game/SKILL.md), the agent can run two desktop debug sessions side by side. Keep the save in one and start fresh in the other. Each session has its own user directory.
+
+1. **Set up** · Discover the states, probes, commands and events registered by the game. The project supplies the combat and inventory hooks.
+2. **Play** · Send actions, keys, drags or taps. Wait for a result and capture the scene tree or a screenshot.
+3. **Diagnose and retry** · Compare inventory values and events, trace failures to a source line or blocking node, edit the project and repeat the same inputs.
+
+**In the [bundled sample](misc/gdx/test/project/main.gd)** a press changes the counter from **7 to 8**. A save probe writes a file. A deliberate null access returns a stack trace pointing to **`_broken (res://main.gd:46)`**. [Try GDX](GDX.md#play)
+
+[Godot CLI](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html) launches scenes and scripts. [Unity CLI with Pipeline](https://unity.com/blog/meet-the-unity-cli) drives a live Editor or development Player and evaluates C#. Enhanced bundles game-defined checks, native UI production and two agent skills in the editor distribution. The same commands run in a shell without an MCP server.
+
+### C# games in the browser
+
+[Standard Godot 4 web export](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html) excludes C# projects. Enhanced offers an [experimental .NET 11 WebAssembly path](patches/dotnet-web-export.md).
+
+**[YangVil](https://github.com/joygram/yangvil-godot-csharp)** moved from Unity to Enhanced with changes to **9 of 702 lines** of C# game rules for save serialization. All 28 images and 26 data tables carried over. [Play the port](https://yangvil-godot-csharp.deuklab.workers.dev)
+
+In the [0.3.0 comparison](ENHANCED_HISTORY.md), Enhanced C# transferred **12.2 MB** versus **21.8 MB** for Unity WebGL. Unity reached the first screen sooner, **3.10 s** versus **4.44 s**. These are medians of three uncached runs of this game.
+
+For GDScript, choose [built-in SQLite](patches/sqlite-module.md) or dynamic linking for GDExtension. Both offer single-threaded and multi-threaded builds. [Choose a template](#export-a-web-game)
+
+## Engine features
+
+### Open the dungeon doors as the game loads
+
+Show progress while Godot loads autoloads and the main scene. Turn on `application/boot_splash/show_progress` for the built-in display, or set [your own boot scene](patches/boot-startup-guide.md) in `project.godot`.
+
+```ini
+[application]
+boot_splash/scene="res://boot/boot_scene.tscn"
 ```
 
-```powershell
-# Windows (PowerShell)
-irm https://raw.githubusercontent.com/joygram/godot-enhanced/main/install.ps1 | iex
-```
-
-C# / .NET 11 (C# editor + C# web templates + NuGet):
-
-```bash
-# Linux · macOS
-curl -fsSL https://raw.githubusercontent.com/joygram/godot-enhanced/main/install.sh | bash -s -- csharp
-```
-
-```powershell
-# Windows (PowerShell)
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/joygram/godot-enhanced/main/install.ps1))) csharp
-```
-
-- Update = same command again → latest release, installed releases skipped
-- Latest = newest release that has a file for your OS and arch (a platform still building stays on its previous release)
-- Run: `godot-enhanced` (added to PATH)
-- Location: `~/.godot-enhanced/<release>`, templates in `export_templates/4.7.2.stable.enhanced-<version>`
-- Pin: `GODOT_ENHANCED_TAG=editor-4.7.2-0.3.10` (or `dotnet-web-…`) before the command
-- C#: [.NET 11 SDK](https://dotnet.microsoft.com/download) first; project `net11.0` + kit `Program.cs`
-- Project shortcut: `package.json` `"engine:update": "curl -fsSL <install.sh URL> | bash"` → `npm run engine:update`
-
-| Platform | GDScript editor | C# kit |
-|---|---|---|
-| Windows | x86_64, arm64 | x86_64 |
-| Linux | x86_64, arm64 | x86_64 |
-| macOS | universal | arm64 |
-
-Build from source instead: `npm run build` (checks and installs the toolchain) → [BUILDING.md](BUILDING.md)
-
-🇰🇷 설치·업데이트
-- 위 명령 한 줄. GDScript = 기본, C# = `csharp`
-- 소스 빌드 = `npm run build` → [BUILDING.md](BUILDING.md)
-- 다시 실행 = 최신으로 업데이트 (받은 릴리스는 건너뜀)
-- 실행 = `godot-enhanced`
-
-🇰🇷 [한국어 안내](#한국어-안내) · [Patches](#patches) · [Prebuilt Web template](#prebuilt-web-export-template) · [C# web export](#c-net-web-export) · [Releases](https://github.com/joygram/godot-enhanced/releases)
-
-## 🐱 Showcase — a Unity game moved to godot-enhanced C#, almost untouched
-
-Same game, two engines. YangVil (cat-raising RPG) ported from Unity to godot-enhanced C# (.NET 11).
-
-- Unity: [joygram/YangVil](https://github.com/joygram/YangVil) · play: https://yangvil.deuklab.workers.dev
-- **godot-enhanced C#**: [joygram/yangvil-godot-csharp](https://github.com/joygram/yangvil-godot-csharp) · play: https://yangvil-godot-csharp.deuklab.workers.dev
-- Web build of the Godot version = built with godot-enhanced `dotnet-web-4.7.2-0.3.0`
-
-**1. Easy Unity migration**
-- Game rules C#: copied as-is (9 of 702 lines changed, save JSON only)
-- Art + data tables: same 28 images + 26 tables, unchanged
-- UI: engine API mapped 1:1 to Godot nodes, **−25% code**
-
-**2. No license burden**
-- Engine = Godot (MIT) + godot-enhanced patches: no runtime fee, royalty or seat cost
-- Game code = MIT, full engine source open
-
-**3. Easy C# web deploy**
-- C# web export that stock Godot 4 lacks
-- One command: latest engine → web build → compress → Cloudflare deploy
-- **−44% download** vs Unity (12.2 MB vs 21.8 MB)
-- .NET 11, latest C# and standard library
-
-**Measured side by side** (same PC, headless Chrome, no cache)
-
-| Web build (median of 3) | Unity WebGL | C# stock template | C# AOT template |
-|---|---|---|---|
-| Transfer size | 21.8 MB | **12.2 MB (−44%)** | 14.6 MB |
-| First screen | **3.10 s** | 4.44 s | 4.70 s |
-| Memory (Chrome total) | **650 MB** | 758 MB | 788 MB |
-
-- AOT template = game AOT output linked via `mono_wasm_aot_dir=` (agent test `dotnet-web-aot`)
-- AOT gives no startup gain: startup = wasm compile + engine init; AOT helps C# run time
-- Reproduce: `node scripts/web/compare.mjs 3` in yangvil-godot-csharp
-
-## 🗄️ 0.3.10 — Static web export works: built-in SQLite no longer crashes, extensions dropped automatically
-
-| rpg2d web (threads) | dlink 0.3.9 | **static 0.3.10** |
-|---|---|---|
-| Engine wasm files | `index.wasm` + `index.side.wasm` 43 MB + `libgdsqlite` | **`index.wasm` only (39 MB)** |
-| Boot to the game's settle log line (headless Chrome) | 9.6 to 11.0 s | 9.2 to 9.4 s |
-
-- Fixed: static templates stopped with `RuntimeError: unreachable` when the game opened a database (the SQLite file layer called `file_exists` on an empty object). Static SQLite never worked before this version
-- New: a web export with `variant/extensions_support=false` leaves out every `.gdextension` (file, extension list entry, library). No exclude rule needed in the project
-- Project side: only `variant/extensions_support=false`
-
-## ⚡ 0.3.8 — GDScript compiled once, not at every start (source runs), more scripts prebuilt in exports
-
-| Improved | Before | 0.3.8 |
-|---|---|---|
-| Unchanged rerun (rpg2d, 722 scripts) | 17.7 s | 11.5 s |
-| Script work at start | 10.4 s compile | 1.9 s apply |
-| After editing a function body | every script compiled | that script only |
-| Scripts storable as prebuilt | 495 of 722 | all 722 |
-
-- Released as 0.3.9 (editor, web templates, C#, one version). 0.3.8 was editor only and is removed: with 0.3.6 web templates the prebuilt scripts are dropped and compiled at start
-- Web boot on rpg2d (headless Chrome, to the game's boot log line): 10 s with matching templates, 22 s with 0.3.6 templates
-- The source-run cache stays opt-in and not recommended yet: one unexplained crash seen on rpg2d, see [known issue](patches/gdscript-dev-cache.md)
-- Opt-in: `debug/gdscript/prebuilt_cache=true`. Compiled results kept in the project data folder, applied on the next run
-- A dependency is compared by its declarations, not its whole source: editing a function body or a comment keeps dependents valid
-- Kept per mode: release, debug, debug with a debugger attached (local variable names). Bound to the engine build
-- Prebuilt format now stores engine singleton constants (`Time`, `OS`, ...), arrays and dictionaries holding objects, empty callables. Also in exports
-- Debug exports keep debugger information in prebuilt scripts, release exports do not
-- Fixed for exports too: applying a prebuilt script next to compiled ones made two objects for one inner class
-- First run after a change pays for storing again (rpg2d, everything stored: 21 s)
-- Design and limits: [patches/gdscript-dev-cache.md](patches/gdscript-dev-cache.md)
-## ⛔ 0.3.7 — withdrawn (GDScript prebuilt cache for source runs)
-
-- Withdrawn, releases removed. Latest release = 0.3.6
-- Defects: one changed script invalidated every script depending on it, no debug / release distinction in the stored result
-- What it tried, kept here for the record:
-
-- Running a project from `.gd` sources compiled every script at each start. `debug/gdscript/prebuilt_cache=true` keeps the compiled result on disk and applies it next time
-- rpg2d (722 scripts), unchanged rerun: autoloads + main scene 17.7 s → 13.2 s; script work 10.4 s → 1.5 s
-- A stored result is used only while the script and every script it was compiled against are unchanged
-- Prebuilt format now stores engine singleton constants (`Time`, `OS`, ...), arrays and dictionaries holding objects, empty callables. rpg2d: 495 → all 722 scripts storable, also in exports
-- Limits and design: [patches/gdscript-dev-cache.md](patches/gdscript-dev-cache.md)
-
-## 🔧 0.3.6 — Boot fixes: test runs keep a live window and no longer change the remembered window
-
-- `--script` and command-line window runs (tests, tools) saved their window as the game's remembered window → the game opened at a test size, then changed. They no longer use or overwrite it
-- `--script` runs skipped the boot screen and sat on a frozen window. Now the splash shows a progress bar and the window stays responsive (rpg2d check run: 17 s → 0.5 s)
-
-## 🚪 0.3.5 — Boot improved: no frozen splash, live loading screen, window opens where it was
-
-| Improved | Before | 0.3.5 |
-|---|---|---|
-| Window while loading | Frozen splash, not responding (17 s) | Live boot screen, stall about 1 s |
-| Progress | None | Bar + the item being loaded |
-| Window icon | Engine icon until the game is in | Project icon from the first frame |
-| Window place and size | Default, then jumps after load | Created where it was |
-| Aspect | Bars around the kept aspect | Window takes the game's aspect |
-| Game code needed | Loader scene, window restore script | Project settings only |
-
-- Measured on rpg2d (Windows): 17.4 s load, 16.5 s of it autoloads, all of it on a frozen window before
-- Faster to feel, same load: autoloads and the main scene load on a loader thread while the screen keeps running
-- Works with no code: `application/boot_splash/show_progress=true` → engine default boot screen
-- Make it yours: `application/boot_splash/scene` → your own scene replaces the default
-- Your scene hears what is loading (`_boot_progress(fraction, step, name)`) and when the game is in (`_boot_finished()`)
-- Window: `display/window/size/remember`, `display/window/size/follow_content_aspect`
-- 0.3.4 was withdrawn (editor crashed on exit): its features are in 0.3.5
-- Guide: [patches/boot-startup-guide.md](patches/boot-startup-guide.md), design: [boot scene](patches/boot-scene.md), [window geometry](patches/window-geometry.md)
-## 🔧 0.3.3 — Fix: static web templates expose `Module.FS` and `Module.GL`
-
-- 0.3.2 static templates: `Module.FS` undefined → custom loaders mounting lazy files crash (`Cannot read properties of undefined (reading 'cwd')`)
-- dlink builds exported them through `MAIN_MODULE`; static builds now list `FS`, `GL` in `EXPORTED_RUNTIME_METHODS`
-
-## 🗄️ 0.3.2 — SQLite built into the web template (no dlink side module)
-
-| rpg2d web (threads) | 0.3.1 dlink | **0.3.2 static** |
-|---|---|---|
-| Engine wasm files | `index.wasm` + `index.side.wasm` 42 MB + `libgdsqlite` | **`index.wasm` only** |
-| `variant/extensions_support` | on | **off** |
-
-- New module `modules/sqlite` = [godot-sqlite](https://github.com/2shady4u/godot-sqlite) linked into the engine, same `SQLite` class and API
-- Off by default; web static templates (`web_release.zip`, `web_nothreads_release.zip`) build with `module_sqlite_enabled=yes`
-- dlink templates and editors unchanged (keep using the godot-sqlite GDExtension)
-- Why: iOS Safari stalled at boot loading the dlink side module
-- Use 0.3.3 or later (0.3.2 static templates miss `Module.FS`)
-- Design: [patches/sqlite-module.md](patches/sqlite-module.md)
-
-## 🔧 0.3.1 — Fix: GDScript prebuild crashed on web (bytecode made on 64-bit, run on wasm32)
-
-| Prebuild (`script_export_mode=3`) on web | 0.3.0 | **0.3.1** |
-|---|---|---|
-| Boot | crash | **✔** |
-
-- Error: `Index p_op = 156 is out of bounds (Variant::OP_MAX = 25)`, `RuntimeError: operation does not support unaligned accesses`
-- Cause: `OPCODE_OPERATOR` cache size followed pointer size (2 slots on 64-bit editor, 1 on wasm32) → instruction length mismatch
-- Fix: cache fixed at 2 slots on every platform (`GDScriptFunction::OPERATOR_CACHE_SLOTS`), prebuild format 2 (old prebuilds fall back to tokens)
-
-## 🚀 0.3.0 — GDScript prebuild ships everywhere, all web on Emscripten 7.0.0 (C# too)
-
-| 0.3.0 release | Contents | Status |
-|---|---|---|
-| `editor-4.7.2-0.3.0` | editors ×6 + export_templates.tpz | ✔ 5 runners verified |
-| `web-template-4.7.2-0.3.0` | threads / nothreads × static / dlink | ✔ Emscripten 7.0.0 |
-| `dotnet-web-4.7.2-0.3.0` | C# kits Linux · macOS · Windows | ✔ Emscripten 7.0.0 |
-
-**GDScript prebuild in every release** (`script_export_mode=3`)
-- Editor + templates from the same release → prebuilt bytecode loads, no parse · analyze · compile
-- Template folder `4.7.2.stable.enhanced-0.3.0` keeps editor and templates paired
-
-**C# web on Emscripten 7.0.0**
-
-| C# web template link | 6.0.2 pin | **0.3.0 (7.0.0)** |
-|---|---|---|
-| release / debug × threads / nothreads | needed old toolchain | **✔ 4 of 4 linked** |
-
-- Error: `undefined symbol: _Unwind_CallPersonality` (`libmono-wasm-eh-wasm.a`)
-- Cause: .NET 11 runtime pack prebuilt by Emscripten 6; LLVM 23 renamed it `__gxx_wasm_personality_v0`
-- Fix: old name forwards to the new one ([gd_mono_wasm_unwind.cpp](modules/mono/mono_gd/gd_mono_wasm_unwind.cpp))
-
-**Cleanup**
-- Removed broken releases `web-template-4.7.2-0.1.9`, `0.2.0` (threads + dlink crash at startup)
-
-## 🔧 0.2.1 — Fix: Emscripten 7.0.0 (latest), web threads + GDExtension work again
-
-- Fix, not a new feature: stock Godot already supports web threads + GDExtension
-- Emscripten 7.0.0 (latest) supported, multithreaded web included
-- Resolved: 0.2.0 threads + dlink template crashed at startup
-
-| Web template | 0.2.0 (Emscripten 6.0.2) | **0.2.1 (7.0.0)** |
-|---|---|---|
-| threads + dlink (GDExtension) | ✘ crash at startup | **✔ boots** |
-| real game (SQLite GDExtension, threads) | ✘ stalls 49% | **✔ boot 10 s, 0 errors** |
-
-- Web templates (GDScript): Emscripten 6.0.2 → **7.0.0**, set in `misc/scripts/emscripten-version`
-- Error: `setting 'sig'`, then GL `LinkError`
-- Cause: 6.0.2 bound GL aliases to wasm exports before instantiation
-- GDExtension web builds: rebuild with 7.0.0 (6.0.2 side modules → `resolved is not a function`)
-
-## ⚡ 0.2.0 — GDScript prebuild, export templates locked to the release
-
-**GDScript prebuild** (`script_export_mode=3`)
-- Export stores compiled classes + bytecode; load skips parse · analyze · compile
-- Mismatch or unsupported content → falls back to binary tokens (mode 2)
-- Baseline to beat (400 scripts, mode 2): analyze 142 ms, compile 40 ms, parse 23 ms
-- Check: agent test `gdscript-prebuild` runs feature scripts in mode 2 and 3, compares output
-- Design: [patches/gdscript-prebuild.md](patches/gdscript-prebuild.md)
-
-**Export templates locked**
-- Template folder: `4.7.2.stable` → **`4.7.2.stable.enhanced-0.2.0`**
-- Editor exports only with templates from its own release; stock Godot or another release never picked up
-- Applies to: export lookup, template manager, C# export
-- Install: put release templates in `export_templates/4.7.2.stable.enhanced-<version>/`
-
-## ✂️ 0.1.9 — C# iOS: GodotSharp trimming works, binary −63% (opt-in)
-
-| `ios-arm64` NativeAOT, sample C# project | Default | **`GodotTrimGodotSharp=true`** |
-|---|---|---|
-| `Game.dylib` | 18.6 MB | **6.8 MB (−63%)** |
-| Simulator app (Debug) | 139.9 MB | **111.6 MB** |
-| Simulator run | ✔ `trim ok 3` | ✔ `trim ok 3` |
-
-- 0.1.7 trimmed build failed at runtime: `instance_create(): native_name == StringName()`
-- Cause: NativeAOT removed `NativeName`, which Godot reads by reflection
-- Fix: keep list [`GodotSharp.TrimRoots.xml`](modules/mono/editor/Godot.NET.Sdk/Godot.NET.Sdk/Sdk/GodotSharp.TrimRoots.xml), only those fields kept
-- Turn on: `<GodotTrimGodotSharp>true</GodotTrimGodotSharp>` in the `.csproj`
-- Opt-in: verified on one sample project only
-
-## 🍎 0.1.8 — C# on iOS runs again (.NET 11), verified in the simulator
-
-> With .NET 11, Godot C# iOS exports built but the game had no C#: "`.NET: Failed to load hostfxr`". Fixed and run-tested.
-
-| iOS Simulator (iOS 27.2), sample C# project | Before | **0.1.8** |
-|---|---|---|
-| Export | "project assembly not found" | **OK** |
-| App start | `.NET: Failed to load hostfxr` | **C# `_Ready` runs, `[Export]` array intact** |
-
-- Cause: .NET 11 NativeAOT names the library `libGame.dylib`; Godot looks for `Game.dylib`
-- Fix: export plugin drops the `lib` prefix after publish and sets the install name
-- Test: [`ios-sim-csharp.sh`](misc/scripts/agent_tests/ios-sim-csharp.sh) — export → `xcodebuild` → `simctl` run → log `trim ok 3`
-- Not verified: physical device
-
-## 🧩 0.1.6 — GDExtension web builds pre-compressed too (side module −76%)
-
-> Web games with GDExtensions (dlink) load a ~43 MB `.side.wasm`. 0.1.3 compression skipped it; now it's covered.
-
-| dlink web export (`extensions_support`) | Before | **0.1.6** | |
-|---|---|---|---|
-| `.side.wasm` (engine side module) | 42.8 MB | **10.1 MB** | **−76%** |
-| `.wasm` (main module) | 1.3 MB | **0.5 MB** | **−58%** |
-
-- `.side.wasm` now fetched by the Godot preloader → gzip inflate + loading bar progress
-- Handed to Emscripten as a blob URL; no server config
-- Verified: headless Chrome, static and dlink exports, 0 errors, heap 38.4 MB both
-- Test: [`web-memory.sh`](misc/scripts/agent_tests/web-memory.sh) runs both variants when a dlink template exists
-
-## 📱 0.1.5 — C# Android: managed code −83%, trimmed by default
-
-> Godot C# Android exports ship the whole .NET framework and `GodotSharp`. godot-enhanced trims them, same rule as the web.
-
-| `android-arm64` publish (sample C# project) | Before | **0.1.5** | |
-|---|---|---|---|
-| Managed `.dll` total | 29.8 MB | **5.0 MB** | **−83%** |
-| `GodotSharp.dll` | 5.9 MB | **2.8 MB** | **−52%** |
-| Publish folder (with native runtime) | 100.1 MB | **74.9 MB** | **−25%** |
-
-- `PublishTrimmed` on by default for Web and Android; game assembly kept whole (scripts found by reflection)
-- One rule in `Sdk.targets` for both platforms. iOS unchanged (NativeAOT)
-- Opt out: `<PublishTrimmed>false</PublishTrimmed>`, or keep more with `TrimmerRootAssembly`
-- Measured: Linux agent, .NET 11, test [`dotnet-trim.sh`](misc/scripts/agent_tests/dotnet-trim.sh), 2026-11-17
-- Not yet verified: running on an Android device
-
-## 🇯🇵 0.1.4 — Japanese input on Linux, verified (日本語入力 OK)
-
-> "Godot won't take Japanese on Linux" — tested on X11 and Wayland with fcitx5 + Mozc, now checked on every agent run.
-
-| Session | Switch | Result |
-|---|---|---|
-| X11 + fcitx5 | tray / `fcitx5-remote` | `にほんご` ✔ |
-| X11 + fcitx5 | `Ctrl+Space` | `にほんご` ✔ |
-| Wayland (sway) + fcitx5 | tray / `fcitx5-remote` | `にほんご` ✔, preedit shown |
-| Wayland (sway) + fcitx5 | `Ctrl+Space` | `にほんご` ✔, preedit shown |
-
-- Engine unchanged: X11 (XIM) and Wayland (`text-input-v3`) both work
-- `Ctrl+Space` reaches fcitx5, not swallowed
-- First key right after the first Mozc use may come out Latin → Mozc start-up, same in a plain Xlib app
-- Not verified: KDE KWin (headless KWin can't inject keys)
-- Setup tips, method, raw results: [patches/linux-ime-japanese.md](patches/linux-ime-japanese.md)
-- Tests: [`ime-linux.sh`](misc/scripts/agent_tests/ime-linux.sh), [`ime-wayland.sh`](misc/scripts/agent_tests/ime-wayland.sh)
-
-## 🗜️ 0.1.3 — web download up to −75%, no server setup
-
-> Godot web games are big, and most hosts (itch.io, game portals) don't let you set compression headers. godot-enhanced compresses at export and unpacks in the browser.
-
-| Web download | Before | **Pre-compressed** | |
-|---|---|---|---|
-| Engine `.wasm`, GDScript template | 36.4 MB | **9.3 MB** | **−75%** |
-| Engine `.wasm`, C# template | 39.3 MB | **10.4 MB** | **−73%** |
-| Game `.pck` (rpg2d) | 36.5 MB | **22.9 MB** | **−38%** |
-| **rpg2d total** (wasm + pck) | 72.9 MB | **32.2 MB** | **−56%** |
-
-- Export option **`compression/precompress`** (Web preset, default off) → `.pck` and `.wasm` gzipped in place
-- Loader sees the gzip signature → inflates with the browser's `DecompressionStream`. No server config
-- File names unchanged → no double-decompress if the host also gzips
-- Loading bar counts downloaded (compressed) bytes
-- Measured: gzip -6 on existing exports, 2026-11-17
-- Verified: headless Chrome boots a pre-compressed export (wasm 9.7 MB on disk), 0 errors, heap unchanged (38.4 MB)
-- dlink `.side.wasm`: covered from 0.1.6. Not yet: C# runtime files (loaded outside the Godot preloader)
-
-## 🚀 0.1.1 — C# on the web, and it's light
-
-> Official Godot 4 **cannot** export C# to the web. godot-enhanced does — then cuts it down hard.
-
-| C# web build (real game, .NET 11) | Before | **0.1.1** | |
-|---|---|---|---|
-| Download (`.pck`) | 64.0 MB | **10.7 MB** | **−83%** |
-| WASM heap after boot | 160.1 MB | **95.8 MB** | **−40%** |
-| Empty C# project, WASM heap | 154.1 MB | **79.8 MB** | **−48%** |
-| Managed (.NET) heap under load | 4.3 MB | **1.3 MB** | **−70%** |
-| Errors in browser | 0 | **0** | save/load verified |
-
-- **PCK diet**: unused `.a`, ICU data, build metadata dropped → 64 → 30 MB
-- **Zero-copy assembly load**: `need_copy=false`, no permanent copy peak → heap 160 → 115 MB
-- **IL trimming**: unused framework code removed; game + `GodotSharp` kept → 30 → 10.7 MB
-- **Web-tuned GC**: 1 MB SGen nursery → shorter minor GCs. Override: `MONO_GC_PARAMS`
-- **.NET 11** runtime pack, Emscripten 6.0.2
-- Also: Windows Hangul IME fix
-
-### 🔍 GDScript web: a memory leak found in Godot's compiler
-
-- Tracked: rpg2d web boot → WASM heap kept growing, never came back down
-- Found: GDScript parsers of mutually dependent scripts hold each other → syntax trees never freed
-- Found: compiling a script pulls its whole dependency chain → every tree in memory at once
-- Fixed: parser released before dependencies compile; cached parsers cleared after the outermost reload
-- Result: trees freed right after compile, lower boot peak. Script behavior unchanged
-- Applies to every GDScript project, not only C#. Biggest win on web (heap never shrinks)
-
-| rpg2d boot static memory (`autoload_first`) | Before | **After** | |
-|---|---|---|---|
-| Desktop run logs, 2026-11-13 | 145.8 – 165.5 MB (16 runs) | **67.4 – 68.0 MB** (13 runs) | **≈ −56%** |
-
-- Drop starts with the first run on the patched editor (10:07, release `88690556f4`)
-
-## 🧩 0.1.2 — GDExtensions in C# web, 3 C# web crashes fixed
-
-> C# web games can now use GDExtensions (e.g. SQLite). Not possible with dlink: the .NET runtime is not PIC.
-
-| C# web crash (any C# web game) | Fix |
-|---|---|
-| `Variant.As*()`, `Call()` → `aot-runtime-wasm.c:188` | All engine call signatures in the interpreter table |
-| `await ToSignal` → `function signature mismatch` | `Error` interop returns 64-bit, matching C# |
-| Single-threaded export picked the threaded runtime | Thread choice set early (`Browser.props`) |
-
-| SQLite on the web (rpg2d DB, 80k rows, Chrome) | Heap after | DB read | Download |
-|---|---|---|---|
-| GDScript + GDExtension (dlink) | 198.8 MB | 386 ms | 77.7 MB |
-| **GDScript + static link** | 198.8 MB | **292 ms (−24%)** | **67.8 MB (−9.8)** |
-| **C# + static link** (new) | 238.5 MB | **290 ms** | 77.8 MB |
-| C# + `Microsoft.Data.Sqlite` | 194.3 MB | 2,228 ms | 77.7 MB |
-
-| 200 classes, same test (Chrome) | GDScript | C# |
-|---|---|---|
-| WASM heap | 38.4 MB | 55.4 MB (+17, .NET runtime) |
-| Integer math | 69.6 ms | **23.2 ms (3×)** |
-| Object / collections | 109.3 / 57.3 ms | 90.6 / 45.6 ms |
-
-- `static_gdextensions=sqlite`: GDExtension linked into the web template, source unchanged
-- Prebuilt `.a` (release/debug × threads/nothreads) on release `static-gdext-emsdk6.0.2`, fetched by name
-- `mono_wasm_native_packages=Id/Version`: NuGet native libraries (e.g. `e_sqlite3`) in the C# template
-- C# web templates: threads and **nothreads** (no COOP / COEP needed)
-- Shared build cache: Mac reused 1,932 Linux-built objects, compiled 14, 1 min 18 s
-- Remote build agents (Linux, macOS): build → test (web memory, Safari WebKit) → release, no SSH
-- All numbers and conditions: [BENCHMARKS.md](BENCHMARKS.md)
-
-- Measured: Windows, headless Chrome, debug = release
-- Reference: official Godot empty GDScript web = 55.4 MB WASM heap
-- Version `<godot>-<enhanced>` → `4.7.2-0.3.10`, source [`ENHANCED_VERSION`](ENHANCED_VERSION)
-- Engine build name: `enhanced-0.3.10`
-
-**Keywords:**
-- Godot 4 C# web export, Godot 4.7 C# HTML5, "C# projects cannot be exported to the web" fix
-- Godot .NET 11 web, Godot C# WebAssembly, Mono WASM, Godot mono HTML5
-- Unity to Godot C# migration, Unity alternative web export
-- Godot memory optimization, Godot performance optimization, Godot web game too big
-- Godot web export memory, WASM heap out of memory, GDScript parser memory leak
-- Godot SQLite web, GDExtension web export, GDExtension without dlink, SharedArrayBuffer COOP COEP
-- Godot web export threads crash fix, Godot web threads dlink startup error
-- "Cannot set properties of undefined (setting 'sig')", "function import requires a callable" Godot
-- Godot Emscripten 7, Godot Emscripten 7.0.0 web template, GDExtension rebuild Emscripten 7
-- GDScript prebuild, GDScript precompile export, Godot compiled GDScript bytecode, script_export_mode
-- Godot C# web Emscripten 7, "undefined symbol: _Unwind_CallPersonality", __gxx_wasm_personality_v0
-- Godot web game itch.io Poki CrazyGames, Godot AdSense web, Godot Safari iOS web
-- Godot ARM64 Windows Linux, Apple Silicon Godot
-- Godot web export size, Godot web build too large, Godot HTML5 gzip brotli compression, itch.io Godot loading slow
-- Godot Korean IME, Godot 한글 입력 버그, Godot Hangul input, CJK input, LineEdit / TextEdit caret
-- Godot GDExtension web size, Godot side.wasm too big, Godot dlink web export slow loading
-- Godot C# iOS export failed to load hostfxr, Godot .NET 11 iOS, Godot C# iOS simulator
-- Godot C# iOS app size, Godot NativeAOT iOS binary too big, Godot mono iOS export size
-- Godot C# Android APK size, Godot C# Android trimming, Godot mono Android too big, Godot .NET mobile export size
-- Godot 일본어 입력, Godot 일본어 IME 리눅스, Godot Japanese input not working
-- Godot Japanese IME Linux, Godot Mozc fcitx5 ibus, Godot Wayland text-input-v3 IME
-- Godot 日本語入力, Godot 日本語入力 できない, Godot IME 変換 できない, Godot Linux Mozc fcitx5, Godot Wayland 日本語, Godot LineEdit 日本語
-
-## Patches
-
-| Patch | Platform | Fixes |
-|---|---|---|
-| [Linux Japanese input check](patches/linux-ime-japanese.md) | Linux X11 + Wayland | Mozc via fcitx5 verified, automated tests |
-| Web pre-compression | Web | Big `.pck` / `.wasm` downloads, no server gzip |
-| [GDScript prebuild](patches/gdscript-prebuild.md) | All, aimed at Web / WASM | Ships compiled bytecode, no compile at boot (0.2.0) |
-| [GDScript prebuilt cache](patches/gdscript-dev-cache.md) | Desktop, source runs | Compiled scripts kept between runs, opt-in (0.3.8) |
-| [SQLite engine module](patches/sqlite-module.md) | Web static templates | SQLite without dlink side module (0.3.2) |
-| [Boot scene](patches/boot-scene.md) | All | Project's first screen runs while autoloads and the main scene load on a loader thread; project icon from the first splash frame (0.3.5). [Guide](patches/boot-startup-guide.md) |
-| [Window geometry](patches/window-geometry.md) | Desktop | Engine remembers window size, position, mode and follows the kept content aspect (0.3.5) |
-| [Windows IME queued key](patches/windows-ime-queued-key.md) | Windows editor + game | Korean (Hangul) typing loses caret advance after a syllable is committed |
-| [GDScript parser release](patches/gdscript-parser-release.md) | All, aimed at Web / WASM | Syntax trees of mutually dependent scripts stay alive after compile → high peak memory at boot |
-| [C# (.NET) web export](patches/dotnet-web-export.md) | Web + C# editor | Export C# projects to the web (Mono on WebAssembly). Experimental. Taken from upstream PR #106125 and ComplexRobot's rebase |
-
-## Branches
-
-- `main` (default): latest supported Godot version (now `4.7.2-stable`, `ed1daf0bf`) + patches. One commit per patch.
-- Version branches (e.g. `4.7`) are cut from `main` only when an older version still needs fixes.
-- Upstream Godot: add `https://github.com/godotengine/godot.git` as a remote.
-- Upstream tags kept (`4.7.2-stable`, …).
-
-## Use
-
-Build this branch:
+Use `_boot_progress(fraction, step, what)` to animate a gauge or name the item being loaded. With `_boot_finished()`, the scene stays on top until you free it, giving you time to fade into the title screen. Keep it independent of autoloads.
+
+[Window memory](patches/window-geometry.md) can restore size, position and mode at launch. An optional aspect setting fits the window to the content from the first frame.
+
+### Performance from development to delivery
+
+| Where time or memory goes | What changes |
+| --- | --- |
+| Repeated test runs | The optional [GDScript cache](patches/gdscript-dev-cache.md) reuses compiled scripts across source runs. |
+| Startup in exported games | [Prebuilt GDScript](patches/gdscript-prebuild.md) moves eligible compilation to export. Incompatible scripts fall back to tokens. |
+| Peak memory during compilation | [Earlier parser release](patches/gdscript-parser-release.md) limits how many syntax trees stay alive while dependencies compile. This matters on WebAssembly, where the heap retains its high-water mark. |
+| Web downloads | `compression/precompress` gzips game and engine files at export. The browser decompresses them even on a static host. |
+
+One [0.1.6 test](ENHANCED_HISTORY.md) reduced the engine’s `.side.wasm` transfer from **42.8 MB to 10.1 MB**. This measures a single file in a dynamic web build.
+
+### Korean and Japanese input
+
+- **Korean on Windows** · The [IME fix](patches/windows-ime-queued-key.md) keeps the caret advancing after Hangul composition in the editor and in-game text fields.
+- **Japanese on Linux** · [Automated input tests](patches/linux-ime-japanese.md) cover fcitx5 and Mozc on X11 and Wayland.
+
+### Graphics and platforms
+
+- **2D rendering** · Layer fills and shadows with [StyleBoxLayered](enhanced/modules/ui_surface). Use [Spine](enhanced/modules/spine_godot) for skeletal animation.
+- **C#** · Separate [experimental .NET web kits](ENHANCED_HISTORY.md#c-net-web-export) support Mono on WebAssembly. The [release archive](ENHANCED_HISTORY.md) also covers Android and iOS trimming and its platform requirements.
+
+[GDScript to C++ AOT](patches/gdscript-aot.md) is an experiment excluded from release builds.
+
+## GDX UI
+
+**Design one loot panel and try it in portrait and landscape.**
+
+[make-godot-ui](misc/gdx/skills/make-godot-ui/SKILL.md) builds a theme from artwork, imports supported HTML and CSS as native Godot controls and animation tracks, and compares browser and engine renders. The design ID becomes the playtest target.
+
+<p align="center">
+  <img src="enhanced/reward-design.png" width="31%" alt="HTML design · HTML 시안">
+  <img src="enhanced/reward-godot.png" width="31%" alt="Native Godot controls · Godot 컨트롤">
+</p>
+<p align="center"><b>HTML → Godot → <code>gdx tap id:reward.take</code></b><br>
+Left · HTML design　/　Right · Godot scene<br>
+왼쪽은 HTML 시안, 오른쪽은 Godot에서 실행한 씬이에요.</p>
+
+### What survived a redesign?
+
+We moved **Take all** from right to left and renamed it **Collect**. Both versions accepted `gdx tap id:reward.take`. The HTML ID survived the rebuild. [Try the reward panel](GDX.md#try-the-reward-screen) · [Verify a state change in the separate counter sample](GDX.md#verify-game-state)
+
+### One theme across screen sizes
+
+<p align="center"><img src="enhanced/stone-portrait.png" width="23%" alt="360 × 640"> <img src="enhanced/stone-landscape.png" width="73%" alt="640 × 360"></p>
+
+Four bands repeat independently around a fixed crest. The agent can show you both Godot renders before rolling the theme out to other screens. [See how the frame works](GDX.md#how-an-irregular-frame-adapts-to-its-content)
+
+## Install
+
+[Experimental C# web downloads](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.0.1)
+
+This guide follows `main`. [Build from source](BUILDING.md) for the latest UI tools. Release packages vary by version.
+
+Node.js 22+ · Desktop debug builds for gameplay control · Chrome or Edge for UI conversion
+
+> **Enhanced 1.0.1 · Godot 4.8 stable**
+> [Web templates](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.0.1) · [Desktop editors + GDX](https://github.com/joygram/godot-enhanced/releases/tag/editor-4.8.0-1.0.1)
+
+- **For GDX on main** — clone the repository and follow the [toolchain guide](BUILDING.md). Run the following commands in the source directory. Installation adds the GDX command and agent skills.
+- **For a published editor** — choose a [release](https://github.com/joygram/godot-enhanced/releases) or use the [platform installers](ENHANCED_HISTORY.md#installers). The editor, templates, C# kit and bundled GDX share [one Enhanced version](BUILDING.md#버전-기준). Small fixes and refinements bump the patch version, even when only the editor, GDX CLI or bundled skills change.
 
 ```sh
-git clone --branch main --depth 1 https://github.com/joygram/godot-enhanced.git
-cd godot-enhanced
-# Windows editor (MSVC)
-python -m SCons platform=windows target=editor arch=x86_64
-# Web export template (Emscripten)
-scons platform=web target=template_release
+npm run doctor
+npm run build
+npm run install:local
+gdx --help
 ```
 
-Or apply the patches to your own Godot 4.7.2 tree:
+If the shell cannot find `gdx`, add the installer’s bin directory to `PATH` and reopen the terminal.
+
+For web exports, use `npm run local` to build and install the editor with all four web templates.
+
+## Export a web game
+
+All four variants are available in [Web templates 1.0.1](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.0.1).
+
+Install the matching editor and web templates, add a Web preset, then choose the template that matches your project. The default static build includes [SQLite](patches/sqlite-module.md).
+
+| Web preset | Threads on | Threads off |
+| --- | --- | --- |
+| SQLite (built-in) | `wasm32.zip` | `wasm32.nothreads.zip` |
+| GDExtension support | `wasm32.dlink.zip` | `wasm32.nothreads.dlink.zip` |
+
+Release labels describe each variant. The table shows the downloaded filename suffixes. Use the single-threaded option when the host cannot provide cross-origin isolation. Re-export the game pack with the matching editor when changing versions.
+
+<a id="한국어-안내"></a>
+
+## 왜 Godot Enhanced인가?
+
+**Godot의 매력은 작은 씬을 조립해 큰 게임을 만드는 자유에 있어요.** 노드와 씬을 재사용하고, GDScript나 C#으로 게임 규칙을 짜고, 필요하면 [엔진 소스](BUILDING.md)까지 직접 바꿀 수 있어요.
+
+**Godot Enhanced는 Godot 4.8을 기반으로 제작·테스트·배포 기능을 확장한 게임 엔진이에요.** 편집기에 GDX를 통합하고 런타임과 내보내기 템플릿도 개선했어요.
+
+- **AI 에이전트가 직접 플레이해요.** Codex와 Claude Code가 시안을 Godot 컨트롤로 만들고, 씬을 실행해 조작한 뒤 게임 데이터가 어떻게 바뀌었는지 확인해요.
+- **고친 게임을 더 빨리 다시 실행해요.** 컴파일한 GDScript를 재사용해 반복 실행 시간을 줄여요. 플레이어에게는 게임을 불러오는 동안에도 움직이는 로딩 씬을 보여줄 수 있어요.
+- **C# 게임도 브라우저에서 만나요.** GDScript 웹 빌드에는 SQLite를 내장할 수 있고, C# 프로젝트에는 실험용 .NET 11 웹 내보내기를 제공해요. [C# 게임 바로 플레이](https://yangvil-godot-csharp.deuklab.workers.dev)
+
+[게임 기능 추가와 검증](#gdx-cli로-게임-규칙-검증하기) · [웹으로 출시](#c-게임을-브라우저로) · [재실행과 첫 화면 개선](#엔진-기능) · [네이티브 UI 제작](#gdx-ui-제작) · [플랫폼별 대응](#그래픽과-플랫폼)
+
+### GDX CLI로 게임 규칙 검증하기
+
+**보스와 내가 동시에 쓰러졌다. 이 판은 누가 이긴 걸까?**
+
+승패는 만드는 사람이 정해요. 까다로운 건 그 순간을 다시 만들어서 내가 정한 규칙대로 게임이 끝나는지 확인하는 일이죠. 이럴 때 코딩 에이전트에게 이렇게 맡겨 보세요.
+
+> “동시에 쓰러지면 플레이어가 이긴 걸로 해 줘. 보상으로 검을 한 자루 주고, 저장한 게임을 다시 불러와도 가방에 딱 한 자루만 있는지 확인해 줘.”
+
+Godot Enhanced는 **Godot 4.8**에 게임 제작과 플레이 검증 도구 **GDX**를 통합했어요. 프로젝트에 마지막 공격 직전의 상황을 불러오는 기능과 가방 속 아이템 수량을 읽는 함수를 연결하면, Codex나 Claude Code가 던전 입구부터 매번 다시 돌지 않고도 마지막 한 수를 시험할 수 있어요.
+
+**다시 불러왔더니 검이 두 자루라면?** [play-godot-game](misc/gdx/skills/play-godot-game/SKILL.md)으로 데스크톱 디버그 빌드를 두 개 띄워 보세요. 세션별로 저장 폴더가 따로 있어서 한쪽은 이어 하기로, 다른 쪽은 새 게임으로 시작해 차이가 생기는 지점을 찾을 수 있어요.
+
+1. **상황 준비** · 게임이 공개한 상태 설정·명령·조회 함수와 이벤트를 찾아요. 전투 상황을 설정하고 인벤토리 수량을 읽는 함수는 프로젝트 코드에 등록해요.
+2. **플레이** · 액션·키·드래그·탭을 보내고 원하는 화면이 나타나면 씬 트리와 화면을 캡처해요.
+3. **원인 추적과 재검사** · 보상 전후의 수량과 이벤트를 대조해요. 오류가 난 코드나 입력을 가로챈 노드를 찾아 수정하고 같은 절차를 반복해요.
+
+**[동봉한 예제 게임](misc/gdx/test/project/main.gd)에서 확인한 결과** · 버튼을 누르자 카운터가 **7에서 8로** 바뀌었어요. 저장 검사로 세션 폴더에 파일을 썼고, 의도적으로 일으킨 오류는 **`_broken (res://main.gd:46)`**까지 추적했어요. [직접 실행하기](GDX.md#한국어-실습)
+
+[Godot CLI](https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html)는 씬과 스크립트를 실행해요. [Unity CLI와 Pipeline](https://unity.com/blog/meet-the-unity-cli)은 실행 중인 에디터와 개발용 플레이어를 조작하고 C# 코드를 실행해요. Enhanced는 게임이 직접 정의하는 검증 기능과 네이티브 UI 제작 도구, 에이전트 스킬 두 개를 편집기에 함께 담았어요. 별도 MCP 서버 없이 개발자도 같은 명령을 실행할 수 있어요.
+
+### C# 게임을 브라우저로
+
+[기본 Godot 4의 웹 내보내기](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html)는 C# 프로젝트를 지원하지 않아요. Enhanced는 [.NET 11 기반 WebAssembly 내보내기](patches/dotnet-web-export.md)를 실험 기능으로 제공해요.
+
+**[YangVil](https://github.com/joygram/yangvil-godot-csharp)**을 Unity에서 Enhanced로 옮길 때 C# 게임 규칙 702줄 중 저장 직렬화 관련 **9줄**을 수정했어요. 이미지 28개와 데이터 테이블 26개는 그대로 썼어요. [브라우저에서 플레이](https://yangvil-godot-csharp.deuklab.workers.dev)
+
+[0.3.0 당시 측정](ENHANCED_HISTORY.md)에서 전송량은 Enhanced C# **12.2 MB**, Unity WebGL **21.8 MB**였어요. 첫 화면까지는 각각 **4.44초**, **3.10초**로 Unity가 빨랐어요. 같은 게임을 캐시 없이 세 번 실행한 중앙값이에요.
+
+## 엔진 기능
+
+### 게임을 불러오는 동안 던전 문이 열린다면
+
+프로젝트 설정에서 `application/boot_splash/show_progress`를 켜면 오토로드와 메인 씬을 읽는 동안 진행률과 현재 항목을 표시해요. `application/boot_splash/scene`에 가벼운 씬을 지정하면 게임의 미술과 애니메이션으로 첫 화면을 꾸밀 수 있어요.
+
+`_boot_progress`로 진행률을 받아 게이지를 움직이고, `_boot_finished`에서 타이틀 화면이 준비될 때까지 로딩 씬을 유지한 뒤 서서히 걷어낼 수 있어요. [로딩 씬 코드와 설정](patches/boot-startup-guide.md)
+
+[창 크기와 위치 기억](patches/window-geometry.md)을 켜면 시작부터 지난번에 사용한 위치와 크기로 창이 열려요. 화면 비율에 맞춰 창을 조정하는 옵션도 있어요.
+
+부트 씬은 오토로드에 의존하지 않도록 구성하세요.
+
+```ini
+[application]
+boot_splash/scene="res://boot/boot_scene.tscn"
+```
+
+### 개발 중 반복 실행부터 웹 배포까지
+
+| 구간 | 엔진 개선 |
+| --- | --- |
+| 개발 중 재실행 | [GDScript 캐시](patches/gdscript-dev-cache.md)를 켜면 이전에 컴파일한 결과를 재사용해요 |
+| 배포판 시작 | [사전 컴파일](patches/gdscript-prebuild.md)로 지원되는 스크립트의 분석과 컴파일을 내보내기 시점에 처리해요 |
+| 메모리 사용 | [파서 해제 시점 조정](patches/gdscript-parser-release.md)으로 의존 스크립트를 컴파일할 때 구문 트리가 동시에 메모리에 남는 양을 줄여요 |
+| 웹 다운로드 | `compression/precompress`로 내보낼 때 미리 압축하고 브라우저에서 풀어요. 서버에 따로 압축 설정을 할 필요가 없어요 |
+
+[0.1.6 측정 기록](ENHANCED_HISTORY.md)에서 웹 엔진의 `.side.wasm` 파일 전송량은 **42.8 MB에서 10.1 MB로** 줄었어요. 동적 링크 빌드의 해당 파일만 측정한 수치예요.
+
+### Windows 한글과 Linux 일본어 입력
+
+- **Windows 한글** · 편집기와 게임의 `LineEdit`, `TextEdit`에서 한 음절을 확정한 뒤 다음 글자를 입력할 때 커서가 멈추던 [IME 문제를 수정](patches/windows-ime-queued-key.md)했어요.
+- **Linux 일본어** · X11과 Wayland에서 fcitx5와 Mozc로 [일본어 입력을 자동 검증](patches/linux-ime-japanese.md)해요.
+
+### 그래픽과 플랫폼
+
+- **2D** · [Spine 모듈](enhanced/modules/spine_godot)로 뼈대 애니메이션을 재생하고 [UI 모듈](enhanced/modules/ui_surface)로 여러 겹의 표면과 비정형 프레임을 그려요.
+- **웹** · 정적 빌드에는 [SQLite](patches/sqlite-module.md)가 내장돼요. 외부 GDExtension이 필요하면 동적 링크 빌드를 선택하세요. 두 방식 모두 스레드 사용 여부를 선택할 수 있어요.
+- **C#** · [실험용 .NET 웹 키트](ENHANCED_HISTORY.md#c-net-web-export)는 별도로 배포해요. Android와 iOS의 코드 트리밍 적용 조건은 [버전별 기록](ENHANCED_HISTORY.md#한국어-안내)에서 확인하세요.
+
+[GDScript를 C++로 변환하는 AOT](patches/gdscript-aot.md)는 별도 실험이에요. 기본 설정에서 꺼져 있고 배포판에는 포함되지 않아요.
+
+## GDX UI 제작
+
+**전리품 창 하나를 그려서 세로와 가로 화면에 모두 띄워 보세요.**
+
+[make-godot-ui](misc/gdx/skills/make-godot-ui/SKILL.md)가 원화에서 테마를 만들고 지원하는 HTML·CSS를 Godot 컨트롤과 애니메이션으로 변환해요. 브라우저와 엔진의 렌더링을 비교한 뒤 시안의 ID로 게임을 조작해요.
+
+<p align="center">
+  <img src="enhanced/reward-design.png" width="31%" alt="HTML design · HTML 시안">
+  <img src="enhanced/reward-godot.png" width="31%" alt="Native Godot controls · Godot 컨트롤">
+</p>
+<p align="center"><b>HTML → Godot → <code>gdx tap id:reward.take</code></b><br>
+Left · HTML design　/　Right · Godot scene<br>
+왼쪽은 HTML 시안, 오른쪽은 Godot에서 실행한 씬이에요.</p>
+
+### 화면을 다시 만들면 테스트도 다시 짜야 할까요?
+
+보상 창의 **Take all**을 오른쪽에서 왼쪽으로 옮기고 **Collect**로 바꿨어요. 시안의 ID를 유지하자 두 씬 모두 `gdx tap id:reward.take` 한 줄로 눌렸어요.
+
+[보상 창 실습](GDX.md#보상-창-직접-실행하기)에서는 두 해상도에서 요소 19개를 검사했어요. [별도 카운터 예제](GDX.md#게임-데이터-검증)에서는 버튼을 누른 뒤 실제 값이 **7에서 8로** 바뀌었고, 가려진 버튼을 누르자 **`/root/Main/Cover`**가 입력을 막았다고 나왔어요.
+
+### 같은 테마를 세로와 가로 화면에 적용하면
+
+<p align="center"><img src="enhanced/stone-portrait.png" width="23%" alt="360 × 640"> <img src="enhanced/stone-landscape.png" width="73%" alt="640 × 360"></p>
+
+두 화면 모두 Godot에서 렌더링했어요. 중앙 장식은 고정하고 석재 무늬 네 구간을 따로 늘려요. 에이전트가 다른 창에도 테마를 적용하기 전에 모서리와 장식이 잘리는지 직접 볼 수 있어요. [프레임 구조 보기](GDX.md#비정형-프레임이-화면-크기에-맞춰지는-원리)
+
+## 설치와 배포
+
+[실험용 C# 웹 배포본](https://github.com/joygram/godot-enhanced/releases/tag/dotnet-web-4.8.0-1.0.1)
+
+[편집기와 GDX](https://github.com/joygram/godot-enhanced/releases/tag/editor-4.8.0-1.0.1) · [웹 템플릿](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.0.1) · [최신 소스 빌드](BUILDING.md) · [템플릿 선택](#웹-내보내기)
+
+최신 UI 제작 기능은 `main` 소스를 기준으로 설명해요. 편집기, 템플릿, C# 키트와 번들 GDX는 [Enhanced 버전 하나](BUILDING.md#버전-기준)를 함께 사용해요. 편집기, GDX CLI, 기본 스킬 중 하나만 소폭 개선해도 배포할 때 패치 버전을 올려요. GDX에는 Node.js 22 이상, 플레이 제어에는 데스크톱 디버그 빌드, HTML 변환에는 Chrome 또는 Edge가 필요해요.
+
+[빌드 도구 설정](BUILDING.md)을 마친 뒤 저장소 루트에서 실행하세요. [플랫폼별 설치 프로그램](ENHANCED_HISTORY.md#installers)도 제공해요.
 
 ```sh
-git apply patches/godot-4.7.2-windows-ime-queued-key.patch
-git apply patches/godot-4.7.2-gdscript-parser-release.patch
-git apply patches/godot-4.7.2-dotnet-web-export.patch
+npm run doctor
+npm run build
+npm run install:local
+gdx --help
 ```
 
-Apply all three (as above), or only the ones you need — each patch also applies on its own and in any order (checked with `git apply` on `4.7.2-stable`).
+명령을 찾지 못하면 설치한 bin 폴더를 `PATH`에 추가하고 터미널을 다시 여세요. `npm run local`은 편집기와 웹 템플릿 네 가지를 함께 빌드하고 설치해요.
 
-## Prebuilt Web export template
+## 웹 내보내기
 
-- GitHub Actions ([enhanced_web_template.yml](.github/workflows/enhanced_web_template.yml)) builds the Web template from this branch and publishes it on [Releases](https://github.com/joygram/godot-enhanced/releases).
-- Assets: 4 zips, threads / nothreads × static / dlink (`godot.web.template_release.wasm32[.nothreads][.dlink].zip`)
-- dlink = GDExtension support; threads = server must send COOP / COEP
-- Use: Web export preset → Custom Template → Release → the zip.
-- Emscripten 7.0.0 (`misc/scripts/emscripten-version`), GDScript and C# alike.
-- With dlink, your GDExtension web builds must use the same version.
-- These are the GDScript templates. C# web projects need the separate `.mono` templates below.
-- GDExtension without dlink: build the template with `static_gdextensions=<name>` (list: [misc/static_gdextensions.json](misc/static_gdextensions.json)).
+[웹 템플릿 1.0.1](https://github.com/joygram/godot-enhanced/releases/tag/web-template-4.8.0-1.0.1)에서 네 종류 모두 받을 수 있어요.
 
-## C# (.NET) web export
+배포 페이지에서 기능과 스레드 방식을 고른 뒤, 아래 표의 파일명 끝부분으로 다운로드한 ZIP을 확인하세요.
 
-- Targets **.NET 11** (`net11.0`); game projects must use the same framework as the templates. .NET 9 support ended on 2026-11-10.
-- Needs the C# editor and `.mono` web templates built from this branch with `module_mono_enabled=yes`. How: [patches/dotnet-web-export.md](patches/dotnet-web-export.md).
-- Releases: workflow `enhanced_dotnet_release.yml` publishes them to [Releases](https://github.com/joygram/godot-enhanced/releases) once it has run successfully. Not published yet.
-- GDExtension: only statically linked (`static_gdextensions=<name>`), dlink is not possible.
-- Threads follow the export preset's Thread Support. Threaded template: host with COOP / COEP headers.
-- Not only C++: the patch also changes C#, MSBuild and SCons files. The build needs the .NET 11 SDK and the `wasm-tools` workload, and ships `GodotSharp` assemblies and NuGet packages next to the editor.
+| 웹 프리셋 | 멀티 스레드 (multi-threaded) | 단일 스레드 (single-threaded) |
+| --- | --- | --- |
+| SQLite 내장 | `wasm32.zip` | `wasm32.nothreads.zip` |
+| GDExtension 지원 | `wasm32.dlink.zip` | `wasm32.nothreads.dlink.zip` |
 
-## Keeping up with upstream
-
-```sh
-git remote add upstream https://github.com/godotengine/godot.git
-git fetch upstream --tags
-git checkout -b <new-version>-enhanced <new-version>-stable
-git cherry-pick 4.7.2-stable..origin/main
-```
-
-## Status
-
-- Not an official Godot build. Not submitted upstream yet.
-- Tested only on Godot 4.7.2. Other versions: unverified.
-- License: MIT, same as Godot. See [LICENSE.txt](LICENSE.txt).
-- Original Godot readme: [upstream README](https://github.com/godotengine/godot/blob/4.7.2-stable/README.md).
-
-## Credits
-
-- C# web export: Raul Santos ([godotengine/godot#106125](https://github.com/godotengine/godot/pull/106125)), ComplexRobot ([godot](https://github.com/ComplexRobot/godot), [godot-dotnet-web-export](https://github.com/ComplexRobot/godot-dotnet-web-export)), Dom Finn.
-- Godot Engine contributors, MIT license.
+호스팅 환경이 교차 출처 격리를 지원하지 않으면 단일 스레드 템플릿을 선택하세요. 버전을 바꿀 때는 같은 버전의 편집기로 게임 팩을 다시 내보내세요.
 
 ---
 
-## 한국어 안내
+**Enhanced & GDX** — [Enhanced history](https://github.com/joygram/godot-enhanced/commits/main/) · [Preserved engine history](https://github.com/joygram/godot-enhanced/tree/archive/godot-history)
 
-Godot 4.7.2 공식 소스에 패치를 더한 빌드입니다. 업스트림 커밋 이력은 그대로 유지합니다.
+**Upstream reference engine** — [Godot Engine](https://github.com/godotengine/godot/commit/6b1d9928daae3867beddb1110a99468b4b09cf34) · [License](LICENSE.txt) · [Third-party notices](COPYRIGHT.txt)
 
-바로가기: [0.3.5 부팅 개선](#-035--부팅-개선-멈춘-스플래시-없음-살아-있는-로딩-화면-창은-있던-자리에서-열림) · [0.3.3](#-033--수정-정적-웹-템플릿이-modulefsmodulegl-내보냄) · [0.3.2 SQLite 내장](#️-032--sqlite-를-웹-템플릿에-내장-dlink-사이드-모듈-없이) · [0.3.1](#-031--수정-웹-gdscript-사전-빌드-시작-오류-64비트에서-만든-바이트코드를-wasm32-가-읽음) · [0.3.0 사전 빌드](#-030--gdscript-사전-빌드-전-릴리스-탑재-웹-전부-emscripten-700-c-포함) · [패치 목록](#patches) · [English](#godot-enhanced--godot-472-with-a-live-boot-screen-no-frozen-splash-smaller-web-downloads-web-wasm-memory-patch-c-web-export-korean-ime-fix-and-verified-japanese-input)
-
-### 🗄️ 0.3.10 — Static web export works: built-in SQLite no longer crashes, extensions dropped automatically
-
-| rpg2d web (threads) | dlink 0.3.9 | **static 0.3.10** |
-|---|---|---|
-| Engine wasm files | `index.wasm` + `index.side.wasm` 43 MB + `libgdsqlite` | **`index.wasm` only (39 MB)** |
-| Boot to the game's settle log line (headless Chrome) | 9.6 to 11.0 s | 9.2 to 9.4 s |
-
-- Fixed: static templates stopped with `RuntimeError: unreachable` when the game opened a database (the SQLite file layer called `file_exists` on an empty object). Static SQLite never worked before this version
-- New: a web export with `variant/extensions_support=false` leaves out every `.gdextension` (file, extension list entry, library). No exclude rule needed in the project
-- Project side: only `variant/extensions_support=false`
-
-## ⚡ 0.3.8 — GDScript 를 뜰 때마다가 아니라 한 번만 컴파일 (소스 실행), 내보내기에서 사전 컴파일되는 스크립트 확대
-
-| 개선 | 전 | 0.3.8 |
-|---|---|---|
-| 변경 없는 재실행 (rpg2d 722개) | 17.7초 | 11.5초 |
-| 뜰 때 스크립트 작업 | 컴파일 10.4초 | 적용 1.9초 |
-| 함수 본문을 고친 뒤 | 전 스크립트 컴파일 | 그 스크립트만 |
-| 사전 컴파일로 저장 가능 | 722개 중 495개 | 722개 전부 |
-
-- 0.3.9 로 배포 (편집기, 웹 템플릿, C# 한 버전). 0.3.8 은 편집기만이었고 삭제됨: 웹 템플릿이 0.3.6 이면 사전 컴파일을 버리고 뜰 때 컴파일
-- rpg2d 웹 부팅 (헤드리스 Chrome, 게임의 부팅 완료 로그까지): 템플릿이 같은 버전이면 10초, 0.3.6 이면 22초
-- 소스 실행 캐시는 계속 선택 사항, 아직 권하지 않음: rpg2d 에서 원인 모를 충돌 1건, [알려진 문제](patches/gdscript-dev-cache.md) 참고
-- 켜기: `debug/gdscript/prebuilt_cache=true`. 컴파일 결과를 프로젝트 데이터 폴더에 두고 다음 실행에 적용
-- 의존 스크립트는 소스 전체가 아니라 선언으로 비교: 함수 본문이나 주석만 고치면 기댄 스크립트 유지
-- 모드별 보관: 릴리스, 디버그, 디버거 연결(지역 변수 이름 포함). 엔진 빌드에 묶임
-- 사전 컴파일 형식 확장: 엔진 싱글턴 상수(`Time`, `OS` 등), 객체를 담은 배열과 딕셔너리, 빈 Callable. 내보내기에도 적용
-- 디버그 내보내기는 사전 컴파일에 디버거 정보 포함, 릴리스 내보내기는 제외
-- 수정: 사전 컴파일 적용이 컴파일된 스크립트와 섞이면 내부 클래스 하나에 객체가 둘 생기던 것
-- 바뀐 뒤 첫 실행은 다시 저장하는 만큼 느림 (rpg2d 전체 저장 시 21초)
-- 설계와 한계: [patches/gdscript-dev-cache.md](patches/gdscript-dev-cache.md)
-### ⛔ 0.3.7 — 회수 (소스 실행용 GDScript 사전 컴파일 캐시)
-
-- 회수, 릴리스 삭제. 최신 릴리스 = 0.3.6
-- 결함: 스크립트 하나가 바뀌면 그에 기댄 스크립트가 전부 무효, 저장분에 디버그와 릴리스 구분 없음
-- 시도한 내용 (기록용):
-
-- 소스(.gd) 실행은 뜰 때마다 전 스크립트를 컴파일. `debug/gdscript/prebuilt_cache=true` = 컴파일 결과를 디스크에 두고 다음 실행에 그대로 적용
-- rpg2d (722개), 변경 없는 재실행: autoload + 메인 씬 17.7초 → 13.2초, 스크립트 작업 10.4초 → 1.5초
-- 저장분은 그 스크립트와 컴파일이 기댄 모든 스크립트가 그대로일 때만 사용
-- 사전 컴파일 형식 확장: 엔진 싱글턴 상수(`Time`, `OS` 등), 객체를 담은 배열과 딕셔너리, 빈 Callable. rpg2d 저장 가능 495개 → 722개 전부, 내보내기에도 적용
-- 한계와 설계: [patches/gdscript-dev-cache.md](patches/gdscript-dev-cache.md)
-
-### 🔧 0.3.6 — 부팅 수정: 검사 실행도 창이 살아 있고, 기억된 창을 바꾸지 않음
-
-- `--script` 실행과 명령줄 창 옵션 실행(검사, 도구)이 자기 창을 게임의 기억된 창으로 저장 → 게임이 검사 크기로 떴다가 바뀜. 이제 쓰지도 덮어쓰지도 않음
-- `--script` 실행은 부트 화면을 건너뛰어 정지 창. 이제 스플래시에 진행 막대, 창 응답 유지 (rpg2d 검사 실행 17초 → 0.5초)
-
-### 🚪 0.3.5 — 부팅 개선: 멈춘 스플래시 없음, 살아 있는 로딩 화면, 창은 있던 자리에서 열림
-
-| 개선 | 전 | 0.3.5 |
-|---|---|---|
-| 로드 중 창 | 정지 스플래시, 응답 없음 (17초) | 살아 있는 부트 화면, 멈춤 약 1초 |
-| 진행 표시 | 없음 | 진행 막대 + 지금 읽는 항목 |
-| 창 아이콘 | 게임이 뜰 때까지 엔진 아이콘 | 첫 프레임부터 프로젝트 아이콘 |
-| 창 위치와 크기 | 기본값으로 뜬 뒤 로드 후 튐 | 있던 자리, 있던 크기로 생성 |
-| 화면 비율 | 고정 비율 둘레에 띠 | 창이 게임 비율을 따름 |
-| 필요한 게임 코드 | 로더 씬, 창 복원 스크립트 | 프로젝트 설정만 |
-
-- 실측 (rpg2d, Windows): 로드 17.4초, 그중 autoload 16.5초, 전에는 그 내내 정지 창
-- 로드량은 같고 체감이 달라짐: autoload 와 메인 씬을 로더 스레드에서 읽는 동안 화면은 계속 돎
-- 코드 없이: `application/boot_splash/show_progress=true` → 엔진 기본 부트 화면
-- 내 화면으로: `application/boot_splash/scene` → 앱 씬이 기본 화면을 덮어씀
-- 앱 씬이 받는 것: 지금 읽는 항목 (`_boot_progress(fraction, step, name)`), 게임 진입 (`_boot_finished()`)
-- 창: `display/window/size/remember`, `display/window/size/follow_content_aspect`
-- 0.3.4 = 회수 (편집기 종료 시 충돌), 기능은 0.3.5 에 포함
-- 설치 명령 = OS 와 아키텍처용 파일이 있는 가장 최신 릴리스 (빌드 중인 플랫폼은 이전 릴리스 유지)- 가이드: [patches/boot-startup-guide.md](patches/boot-startup-guide.md), 설계: [부트 씬](patches/boot-scene.md), [창 기억](patches/window-geometry.md)
-
-### 🔧 0.3.3 — 수정: 정적 웹 템플릿이 `Module.FS`·`Module.GL` 내보냄
-
-- 0.3.2 정적 템플릿: `Module.FS` 없음 → 지연 마운트 로더 부팅 실패 (`Cannot read properties of undefined (reading 'cwd')`)
-- 정적 빌드 `EXPORTED_RUNTIME_METHODS` 에 `FS`, `GL` 추가 (dlink 는 `MAIN_MODULE` 로 이미 내보냄)
-
-### 🗄️ 0.3.2 — SQLite 를 웹 템플릿에 내장 (dlink 사이드 모듈 없이)
-
-| rpg2d 웹 (멀티스레드) | 0.3.1 dlink | **0.3.2 정적** |
-|---|---|---|
-| 엔진 wasm 파일 | `index.wasm` + `index.side.wasm` 42 MB + `libgdsqlite` | **`index.wasm` 하나** |
-| `variant/extensions_support` | 켬 | **끔** |
-
-- 새 모듈 `modules/sqlite` = [godot-sqlite](https://github.com/2shady4u/godot-sqlite) 엔진 내장, `SQLite` 클래스·API 동일
-- 기본 끔, 웹 정적 템플릿만 `module_sqlite_enabled=yes` 로 빌드
-- dlink 템플릿·편집기 그대로 (godot-sqlite GDExtension 사용)
-- 이유: iOS Safari 가 dlink 사이드 모듈 로딩에서 부팅 멈춤
-- 0.3.3 이상 사용 (0.3.2 정적판 `Module.FS` 누락)
-- 설계: [patches/sqlite-module.md](patches/sqlite-module.md)
-
-### 🔧 0.3.1 — 수정: 웹 GDScript 사전 빌드 시작 오류 (64비트에서 만든 바이트코드를 wasm32 가 읽음)
-
-| 웹 사전 빌드 (`script_export_mode=3`) | 0.3.0 | **0.3.1** |
-|---|---|---|
-| 시작 | 오류로 멈춤 | **✔** |
-
-- 오류: `Index p_op = 156 is out of bounds (Variant::OP_MAX = 25)`, `RuntimeError: operation does not support unaligned accesses`
-- 원인: `OPCODE_OPERATOR` 캐시 칸 = 포인터 크기 (64비트 편집기 2칸, wasm32 1칸) → 명령 길이 어긋남
-- 수정: 캐시 칸 전 플랫폼 2칸 고정 (`GDScriptFunction::OPERATOR_CACHE_SLOTS`), 사전 빌드 포맷 2 (옛 사전 빌드는 토큰으로 대체)
-
-### 🚀 0.3.0 — GDScript 사전 빌드 전 릴리스 탑재, 웹 전부 Emscripten 7.0.0 (C# 포함)
-
-| 0.3.0 릴리스 | 내용 | 상태 |
-|---|---|---|
-| `editor-4.7.2-0.3.0` | 편집기 6종 + export_templates.tpz | ✔ 러너 5종 검증 |
-| `web-template-4.7.2-0.3.0` | 스레드·스레드 없음 × 정적·dlink | ✔ Emscripten 7.0.0 |
-| `dotnet-web-4.7.2-0.3.0` | C# 키트 Linux·macOS·Windows | ✔ Emscripten 7.0.0 |
-
-**GDScript 사전 빌드 전 릴리스 탑재** (`script_export_mode=3`)
-- 같은 릴리스 편집기·템플릿 → 사전 빌드 바이트코드 적용, 파싱·분석·컴파일 생략
-- 템플릿 폴더 `4.7.2.stable.enhanced-0.3.0` 으로 편집기·템플릿 짝 고정
-
-**C# 웹 Emscripten 7.0.0**
-
-| C# 웹 템플릿 링크 | 6.0.2 고정 | **0.3.0 (7.0.0)** |
-|---|---|---|
-| release·debug × 스레드·스레드 없음 | 구 툴체인 필요 | **✔ 4종 모두 링크** |
-
-- 오류: `undefined symbol: _Unwind_CallPersonality` (`libmono-wasm-eh-wasm.a`)
-- 원인: .NET 11 런타임 팩 = Emscripten 6 컴파일, LLVM 23 이 이름을 `__gxx_wasm_personality_v0` 로 바꿈
-- 수정: 옛 이름 → 새 함수로 넘김 ([gd_mono_wasm_unwind.cpp](modules/mono/mono_gd/gd_mono_wasm_unwind.cpp))
-
-**정리**
-- 결함 릴리스 폐기: `web-template-4.7.2-0.1.9`, `0.2.0` (멀티스레드 + dlink 시작 오류)
-
-### 🔧 0.2.1 — 수정: Emscripten 7.0.0(최신) 지원, 웹 멀티스레드 + GDExtension 다시 동작
-
-- 새 기능 아님: 공식 Godot 도 웹 멀티스레드 + GDExtension 지원
-- 최신 Emscripten 7.0.0 지원, 웹 멀티스레드 포함
-- 해소: 0.2.0 멀티스레드 + dlink 템플릿 시작 오류
-
-| 웹 템플릿 | 0.2.0 (Emscripten 6.0.2) | **0.2.1 (7.0.0)** |
-|---|---|---|
-| 멀티스레드 + dlink (GDExtension) | ✘ 시작 즉시 오류 | **✔ 부팅** |
-| 실제 게임 (SQLite GDExtension, 멀티스레드) | ✘ 49% 멈춤 | **✔ 10초 부팅, 오류 0** |
-
-- 웹 템플릿 Emscripten 6.0.2 → **7.0.0**, 버전은 `misc/scripts/emscripten-version`
-- 오류: `setting 'sig'`, GL `LinkError`
-- 원인: 6.0.2 가 GL 별칭을 인스턴스 전에 wasm export 로 묶음
-- GDExtension 웹 빌드: 7.0.0 으로 재빌드 필요 (6.0.2 모듈 → `resolved is not a function`)
-- 서버: 멀티스레드 = COOP·COEP 헤더 필요 (SharedArrayBuffer)
-
-### ⚡ 0.2.0 — GDScript 사전 빌드, 내보내기 템플릿을 릴리스에 고정
-
-**GDScript 사전 빌드** (`script_export_mode=3`)
-- 내보낼 때 컴파일된 클래스·바이트코드 저장, 실행 시 파싱·분석·컴파일 건너뜀
-- 버전 불일치·미지원 내용 → 바이너리 토큰(모드 2)으로 대체
-- 넘을 기준선 (스크립트 400개, 모드 2): 분석 142 ms, 컴파일 40 ms, 파싱 23 ms
-- 검사: 에이전트 검사 `gdscript-prebuild` — 기능 스크립트를 모드 2·3 으로 실행해 출력 비교
-- 설계: [patches/gdscript-prebuild.md](patches/gdscript-prebuild.md)
-
-**내보내기 템플릿 고정**
-- 템플릿 폴더: `4.7.2.stable` → **`4.7.2.stable.enhanced-0.2.0`**
-- 편집기는 자기 릴리스 템플릿으로만 내보냄; 공식 Godot·다른 릴리스 템플릿 안 씀
-- 적용: 내보내기 템플릿 찾기, 템플릿 관리자, C# 내보내기
-- 설치: 릴리스 템플릿 → `export_templates/4.7.2.stable.enhanced-<버전>/`
-
-### ✂️ 0.1.9 — C# iOS: GodotSharp 트리밍 동작, 바이너리 −63% (선택)
-
-| `ios-arm64` NativeAOT, 표본 C# 프로젝트 | 기본 | **`GodotTrimGodotSharp=true`** |
-|---|---|---|
-| `Game.dylib` | 18.6 MB | **6.8 MB (−63%)** |
-| 시뮬레이터 앱 (Debug) | 139.9 MB | **111.6 MB** |
-| 시뮬레이터 실행 | ✔ `trim ok 3` | ✔ `trim ok 3` |
-
-- 0.1.7 트리밍 빌드는 실행 시 실패: `instance_create(): native_name == StringName()`
-- 원인: Godot 가 리플렉션으로 읽는 `NativeName` 을 NativeAOT 가 지움
-- 수정: 보존 목록 [`GodotSharp.TrimRoots.xml`](modules/mono/editor/Godot.NET.Sdk/Godot.NET.Sdk/Sdk/GodotSharp.TrimRoots.xml), 그 필드만 남김
-- 켜기: `.csproj` 에 `<GodotTrimGodotSharp>true</GodotTrimGodotSharp>`
-- 선택 옵션: 표본 프로젝트 하나로만 검증
-
-### 🍎 0.1.8 — C# iOS 다시 동작 (.NET 11), 시뮬레이터 실행 검증
-
-| iOS 시뮬레이터 (iOS 27.2), 표본 C# 프로젝트 | 전 | **0.1.8** |
-|---|---|---|
-| 내보내기 | "project assembly not found" | **정상** |
-| 앱 시작 | `.NET: Failed to load hostfxr` | **C# `_Ready` 실행, `[Export]` 배열 정상** |
-
-- 원인: .NET 11 NativeAOT 가 `libGame.dylib` 로 만듦, Godot 는 `Game.dylib` 를 찾음
-- 수정: 내보내기 플러그인이 publish 뒤 `lib` 접두 제거·install name 맞춤
-- 검사: [`ios-sim-csharp.sh`](misc/scripts/agent_tests/ios-sim-csharp.sh) — 내보내기 → `xcodebuild` → `simctl` 실행 → 로그 `trim ok 3`
-- 미검증: 실기기
-
-### 🧩 0.1.6 — GDExtension 웹 빌드도 미리 압축 (side module −76%)
-
-| dlink 웹 내보내기 (`extensions_support`) | 전 | **0.1.6** | |
-|---|---|---|---|
-| `.side.wasm` (엔진 side module) | 42.8 MB | **10.1 MB** | **−76%** |
-| `.wasm` (main module) | 1.3 MB | **0.5 MB** | **−58%** |
-
-- `.side.wasm` 을 Godot 프리로더가 받음 → gzip 해제·진행률 반영
-- Emscripten 에 blob URL 로 넘김, 서버 설정 불필요
-- 검증: headless Chrome, 정적·dlink 내보내기 모두 오류 0, 힙 38.4 MB
-- 검사: [`web-memory.sh`](misc/scripts/agent_tests/web-memory.sh), dlink 템플릿 있으면 두 변형 모두
-
-### 📱 0.1.5 — C# Android: 관리 코드 −83%, 기본 트리밍
-
-| `android-arm64` publish (표본 C# 프로젝트) | 전 | **0.1.5** | |
-|---|---|---|---|
-| 관리 `.dll` 합계 | 29.8 MB | **5.0 MB** | **−83%** |
-| `GodotSharp.dll` | 5.9 MB | **2.8 MB** | **−52%** |
-| publish 폴더 (네이티브 런타임 포함) | 100.1 MB | **74.9 MB** | **−25%** |
-
-- 웹·Android `PublishTrimmed` 기본 켬, 게임 어셈블리는 통째 유지
-- 규칙 한 곳 `Sdk.targets`, 두 플랫폼 공용. iOS 그대로 (NativeAOT)
-- 끄기: `<PublishTrimmed>false</PublishTrimmed>`, 더 남기기: `TrimmerRootAssembly`
-- 실측: Linux 에이전트, .NET 11, 검사 [`dotnet-trim.sh`](misc/scripts/agent_tests/dotnet-trim.sh), 2026-11-17
-- 미검증: Android 기기 실행
-
-### 🇯🇵 0.1.4 — Linux 일본어 입력(Mozc) 검증, 자동 검사
-
-| 세션 | 전환 | 결과 |
-|---|---|---|
-| X11 + fcitx5 | 트레이 / `fcitx5-remote` | `にほんご` ✔ |
-| X11 + fcitx5 | `Ctrl+Space` | `にほんご` ✔ |
-| Wayland (sway) + fcitx5 | 트레이 / `fcitx5-remote` | `にほんご` ✔, 조합 중 글자 표시 |
-| Wayland (sway) + fcitx5 | `Ctrl+Space` | `にほんご` ✔, 조합 중 글자 표시 |
-
-- 엔진 수정 없음: X11(XIM)·Wayland(`text-input-v3`) 정상
-- `Ctrl+Space` 가로채기 없음 → fcitx5 로 전달
-- Mozc 첫 사용 직후 첫 키 라틴 샘 → Mozc 기동 지연, Xlib 단독 앱도 같음
-- 미검증: KDE KWin (headless KWin 키 주입 불가)
-- 설정 팁·방법·원 결과: [patches/linux-ime-japanese.md](patches/linux-ime-japanese.md)
-
-### 🗜️ 0.1.3 — 웹 다운로드 최대 −75%, 서버 설정 없음
-
-| 웹 다운로드 | 전 | **미리 압축** | |
-|---|---|---|---|
-| 엔진 `.wasm`, GDScript 템플릿 | 36.4 MB | **9.3 MB** | **−75%** |
-| 엔진 `.wasm`, C# 템플릿 | 39.3 MB | **10.4 MB** | **−73%** |
-| 게임 `.pck` (rpg2d) | 36.5 MB | **22.9 MB** | **−38%** |
-| **rpg2d 합계** (wasm + pck) | 72.9 MB | **32.2 MB** | **−56%** |
-
-- 웹 프리셋 옵션 **`compression/precompress`** (기본 꺼짐) → `.pck`·`.wasm` gzip 압축
-- 로더가 gzip 서명 보고 브라우저 `DecompressionStream` 으로 풂. itch.io 등 서버 설정 불필요
-- 파일명 유지 → 호스트가 또 gzip 해도 이중 해제 없음
-- 실측: 기존 내보내기에 gzip -6, 2026-11-17
-- 검증: 미리 압축한 내보내기(디스크 wasm 9.7 MB) headless Chrome 부팅, 오류 0, 힙 변화 없음(38.4 MB)
-- dlink `.side.wasm`: 0.1.6 부터 포함. 아직 안 됨: C# 런타임 파일
-
-### 🚀 0.1.1 — C#이 웹에서 돌아가고, 가볍다
-
-> 공식 Godot 4는 C#을 웹으로 **못 내보냅니다.** godot-enhanced는 내보내고, 확 줄였습니다.
-
-| C# 웹 빌드 (실제 게임, .NET 11) | 이전 | **0.1.1** | |
-|---|---|---|---|
-| 다운로드 (`.pck`) | 64.0 MB | **10.7 MB** | **−83%** |
-| 부팅 후 WASM 힙 | 160.1 MB | **95.8 MB** | **−40%** |
-| 빈 C# 프로젝트 WASM 힙 | 154.1 MB | **79.8 MB** | **−48%** |
-| 부하 중 .NET 관리 힙 | 4.3 MB | **1.3 MB** | **−70%** |
-| 브라우저 오류 | 0 | **0** | 저장·불러오기 확인 |
-
-- **pck 다이어트**: 런타임에 안 쓰는 `.a`·ICU 데이터·빌드 메타데이터 제외 → 64 → 30 MB
-- **어셈블리 무복사 로드**: `need_copy=false`. 줄지 않는 WASM 힙에 남던 복사 최고치 제거 → 160 → 115 MB
-- **IL 트리밍**: 안 쓰는 프레임워크 코드 제거, 게임·`GodotSharp`는 보존 → 30 → 10.7 MB
-- **웹용 GC**: SGen nursery 1 MB → 작은 GC가 짧아져 프레임 끊김 감소. `MONO_GC_PARAMS`로 변경 가능
-- **.NET 11** 런타임 팩, Emscripten 6.0.2
-
-0.1.1에 함께: Windows 한글 IME 수정.
-
-### 🔍 GDScript 웹: Godot 컴파일러의 메모리 누수를 찾아 막음
-
-- 추적: rpg2d 웹 부팅 → WASM 힙이 계속 커지고 내려오지 않음
-- 발견: 서로 참조하는 스크립트의 파서가 서로를 붙잡음 → 구문 트리가 해제되지 않음
-- 발견: 스크립트 하나 컴파일 = 의존 사슬 전체 컴파일 → 구문 트리가 한꺼번에 메모리에 올라감
-- 해결: 의존 스크립트 컴파일 전에 자기 파서 해제, 가장 바깥 reload 끝나면 파서 캐시 정리
-- 결과: 컴파일 직후 구문 트리 해제, 부팅 최고치 감소. 스크립트 동작은 그대로
-- C#만이 아니라 모든 GDScript 프로젝트에 적용. 힙이 줄지 않는 웹에서 효과 최대
-
-| rpg2d 부팅 정적 메모리 (`autoload_first`) | 이전 | **이후** | |
-|---|---|---|---|
-| 데스크톱 실행 로그, 2026-11-13 | 145.8 – 165.5 MB (16회) | **67.4 – 68.0 MB** (13회) | **약 −56%** |
-
-- 패치 에디터(릴리스 `88690556f4`) 첫 실행(10:07)부터 하락
-
-### 🧩 0.1.2 — C# 웹에서 GDExtension, C# 웹 크래시 3종 수정
-
-> 이제 C# 웹 게임도 GDExtension(예: SQLite)을 쓸 수 있습니다. .NET 런타임이 PIC가 아니라 dlink로는 불가능했습니다.
-
-| C# 웹 크래시 (모든 C# 웹 게임) | 수정 |
-|---|---|
-| `Variant.As*()`, `Call()` → `aot-runtime-wasm.c:188` | 엔진 호출 서명 전부를 인터프리터 표에 |
-| `await ToSignal` → `function signature mismatch` | `Error` 반환을 C#과 같은 64비트로 |
-| 단일 스레드 내보내기가 멀티스레드 런타임 선택 | 스레드 선택을 앞 단계(`Browser.props`)에서 |
-
-| 웹 SQLite (rpg2d DB, 8만 행, Chrome) | 처리 후 힙 | DB 읽기 | 다운로드 |
-|---|---|---|---|
-| GDScript + GDExtension (dlink) | 198.8 MB | 386 ms | 77.7 MB |
-| **GDScript + 정적 링크** | 198.8 MB | **292 ms (−24%)** | **67.8 MB (−9.8)** |
-| **C# + 정적 링크** (신규) | 238.5 MB | **290 ms** | 77.8 MB |
-| C# + `Microsoft.Data.Sqlite` | 194.3 MB | 2,228 ms | 77.7 MB |
-
-| 클래스 200개, 같은 테스트 (Chrome) | GDScript | C# |
-|---|---|---|
-| WASM 힙 | 38.4 MB | 55.4 MB (+17, .NET 런타임) |
-| 정수 연산 | 69.6 ms | **23.2 ms (3배)** |
-| 객체 / 컬렉션 | 109.3 / 57.3 ms | 90.6 / 45.6 ms |
-
-- `static_gdextensions=sqlite`: GDExtension 소스 수정 없이 웹 템플릿에 정적 링크
-- 미리 빌드한 `.a`(release/debug × threads/nothreads)는 릴리스 `static-gdext-emsdk6.0.2`, 이름만으로 받음
-- `mono_wasm_native_packages=Id/Version`: NuGet 네이티브 라이브러리(예: `e_sqlite3`)를 C# 템플릿에
-- C# 웹 템플릿: threads·**nothreads** 둘 다 (nothreads는 COOP / COEP 불필요)
-- 빌드 캐시 공유: Mac이 Linux 빌드 결과 1,932개 재사용, 14개만 컴파일, 1분 18초
-- 원격 빌드 에이전트(Linux, macOS): 빌드 → 검사(웹 메모리, Safari WebKit) → 릴리스, SSH 없음
-- 전체 수치·조건: [BENCHMARKS.md](BENCHMARKS.md)
-
-- 측정: Windows, headless Chrome, debug·release 템플릿 동일 결과. 참고값: 공식 Godot 빈 GDScript 웹 = WASM 힙 55.4 MB
-- 버전: `<Godot>-<enhanced>` → `4.7.2-0.2.0`. 기준 파일 [`ENHANCED_VERSION`](ENHANCED_VERSION). 엔진 빌드 이름 `enhanced-0.2.0`
-
-| 패치 | 플랫폼 | 해결하는 문제 |
-|---|---|---|
-| [Windows 한글 IME 패치](patches/windows-ime-queued-key.md) | Windows 편집기·게임 | 한글 음절을 확정한 뒤 다음 글자를 입력하면 커서가 앞으로 가지 않는 문제 |
-| [GDScript 파서 해제 패치](patches/gdscript-parser-release.md) | 전체 (웹/WASM에서 효과 큼) | 서로 참조하는 스크립트의 구문 트리가 컴파일 뒤에도 남아 부팅 때 메모리 최고치가 높아지는 문제 |
-| [C#(.NET) 웹 내보내기 패치](patches/dotnet-web-export.md) | 웹 + C# 편집기 | C# 프로젝트를 웹으로 내보냅니다(WebAssembly 위의 Mono). 실험적 기능이며 업스트림 PR #106125와 ComplexRobot의 재적용본을 가져왔습니다 |
-
-### 브랜치
-
-- `main` (기본 브랜치): 지원하는 최신 Godot 버전(현재 `4.7.2-stable`, `ed1daf0bf`) 위에 패치를 하나씩 커밋으로 올렸습니다.
-- 버전 브랜치(예: `4.7`)는 이전 버전을 계속 고쳐야 할 때만 `main`에서 따로 만듭니다.
-- 업스트림 Godot은 `https://github.com/godotengine/godot.git`을 원격으로 추가해서 받습니다.
-- 업스트림 태그(`4.7.2-stable` 등)도 그대로 있습니다.
-
-### 사용법
-
-이 브랜치를 바로 빌드하면 됩니다.
-
-```sh
-git clone --branch main --depth 1 https://github.com/joygram/godot-enhanced.git
-cd godot-enhanced
-# Windows 편집기 (MSVC)
-python -m SCons platform=windows target=editor arch=x86_64
-# 웹 내보내기 템플릿 (Emscripten)
-scons platform=web target=template_release
-```
-
-가지고 있는 Godot 4.7.2 소스에 패치만 적용해도 됩니다. 세 패치를 모두 적용해도 되고, 필요한 것만 골라 적용해도 됩니다. 적용 순서는 상관없습니다(`4.7.2-stable`에서 `git apply`로 모든 조합을 확인했습니다).
-
-```sh
-# 모두
-git apply patches/godot-4.7.2-windows-ime-queued-key.patch patches/godot-4.7.2-gdscript-parser-release.patch patches/godot-4.7.2-dotnet-web-export.patch
-# 하나만
-git apply patches/godot-4.7.2-windows-ime-queued-key.patch
-```
-
-### 미리 빌드된 웹 템플릿
-
-- GitHub Actions가 이 브랜치로 웹 내보내기 템플릿을 빌드해 [Releases](https://github.com/joygram/godot-enhanced/releases)에 올립니다.
-- zip 4종: 스레드·스레드 없음 × 정적·dlink (`godot.web.template_release.wasm32[.nothreads][.dlink].zip`)
-- dlink = GDExtension 사용, 스레드 = 서버 COOP·COEP 헤더 필요
-- 웹 내보내기 프리셋의 Custom Template → Release에 zip 파일을 지정하면 됩니다.
-- Emscripten 7.0.0 (`misc/scripts/emscripten-version`), GDScript·C# 공통. dlink 면 GDExtension 웹 빌드도 같은 버전
-- 위 템플릿은 GDScript용입니다. C# 웹 프로젝트는 아래의 별도 `.mono` 템플릿이 필요합니다.
-- dlink 없이 GDExtension: 템플릿을 `static_gdextensions=<이름>`으로 빌드 (목록: [misc/static_gdextensions.json](misc/static_gdextensions.json))
-
-### C#(.NET) 웹 내보내기
-
-- **.NET 11**(`net11.0`) 대상입니다. 게임 프로젝트도 템플릿과 같은 버전이어야 합니다. .NET 9는 2026-11-10에 지원이 끝났습니다.
-- `module_mono_enabled=yes`로 이 브랜치에서 빌드한 C# 편집기와 `.mono` 웹 템플릿이 필요합니다. 방법은 [patches/dotnet-web-export.md](patches/dotnet-web-export.md)에 있습니다.
-- 결과물은 `enhanced_dotnet_release.yml` 워크플로가 성공하면 [Releases](https://github.com/joygram/godot-enhanced/releases)에 올라옵니다. 아직 올라와 있지 않습니다.
-- GDExtension은 정적 링크(`static_gdextensions=<이름>`)로만 쓸 수 있습니다. dlink는 불가능합니다.
-- 스레드는 내보내기 프리셋의 Thread Support를 따릅니다. 스레드 템플릿은 호스팅에 COOP / COEP 헤더가 필요합니다.
-- C++만 바뀌는 것이 아닙니다. C#, MSBuild, SCons 파일도 바뀌어서 빌드에 .NET 11 SDK와 `wasm-tools` 워크로드가 필요하고, 편집기와 함께 `GodotSharp` 어셈블리·NuGet 패키지가 배포됩니다.
-
-### 새 Godot 버전으로 옮기기
-
-```sh
-git remote add upstream https://github.com/godotengine/godot.git
-git fetch upstream --tags
-git checkout -b <새 버전>-enhanced <새 버전>-stable
-git cherry-pick 4.7.2-stable..origin/main
-```
-
-### 상태
-
-- 공식 Godot 빌드가 아니며, 아직 업스트림에 제출하지 않았습니다.
-- Godot 4.7.2에서만 확인했습니다. 다른 버전에서는 검증하지 않았습니다.
-- 라이선스는 Godot과 같은 MIT입니다.
-- C# 웹 내보내기 출처: Raul Santos([godotengine/godot#106125](https://github.com/godotengine/godot/pull/106125)), ComplexRobot, Dom Finn.
-
-**검색어:**
-- 고도 C# 웹 내보내기, 고도 4 C# 웹 빌드 안됨, 고도 엔진 C# HTML5, Godot .NET 웹 빌드
-- 유니티에서 고도로 이전, 유니티 대안 웹게임
-- 고도 메모리 최적화, 고도 성능 최적화, 고도 메모리 성능 최적화
-- 고도 웹 빌드 메모리, Godot WASM 메모리 부족, 고도 웹게임 용량 줄이기
-- 고도 SQLite 웹, GDExtension 웹 빌드, 고도 웹게임 광고 애드센스, 고도 사파리 아이폰 웹
-- 고도 웹 멀티스레드 오류 해결, 고도 웹 시작 오류, 고도 웹 스레드 dlink 오류
-- 고도 Emscripten 7, 고도 Emscripten 7.0.0 웹 템플릿, GDExtension Emscripten 7 재빌드
-- 고도 GDScript 사전 빌드, 고도 스크립트 미리 컴파일, GDScript 바이트코드 내보내기
-- 고도 C# 웹 Emscripten 7, 고도 C# 웹 링크 오류 _Unwind_CallPersonality
-- 고도 ARM64, 애플 실리콘 고도
-- 고도 엔진 한글 입력, Godot 한글 IME, 한글 입력 시 커서 안 움직임, 한글 씹힘, LineEdit·TextEdit 한글
-
----
-
-> 본 작업은 AI와 함께함 · This work was made with AI assistance.
+<p align="center">Developed by <a href="https://github.com/joygram">joygram</a> &amp; AI Agent<br>
+Godot Enhanced는 AI와 함께 개발합니다.</p>

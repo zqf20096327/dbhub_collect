@@ -14,7 +14,7 @@ Each new agent session starts without the context of earlier ones, and what one 
 
 rein is a single Rust binary. It runs as an MCP server (40 tools), a CLI, a REST API, a web GUI, a set of agent hooks and a record-only proxy, all reading and writing one SQLite file on your machine. It is self-adaptive: ranking weights, decay curves, dedup thresholds and tier boundaries are learned from how memories are actually used, instead of being fixed by hand.
 
-**Current release: [`v1.6.0`](https://github.com/lyr1cs/rein/releases/tag/v1.6.0)** (2026-12-13): machines can upload their long-term memories to a hub you run yourself ([hub sync](#7-hub-sync-on-a-server-you-run)), plus fixes from a whole-codebase review. The database moves to schema 8 on first open and 1.5.x can no longer open it afterwards, so back up `~/.rein` before upgrading. Building from source needs Rust 1.89 or newer. See [CHANGELOG.md](CHANGELOG.md) for what changed in each release and [docs/release-history.md](docs/release-history.md) for the long-form release notes that used to live here.
+**Current release: [`v1.7.0`](https://github.com/lyr1cs/rein/releases/tag/v1.7.0)** (2026-12-23): a recall can also ask your hub, and machines pull a short digest of what other machines recorded in the same projects ([hub sync](#7-hub-sync-on-a-server-you-run)); a hub links memories that state the same fact in different words, does not count a machine that only repeats what it was shown, and stops counting a revoked machine; the A12 calibration reruns only when memory content changes, so idle maintenance ticks take seconds. The database moves to schema 15 on first open and 1.6.0 and older can no longer open it afterwards, so back up `~/.rein` before upgrading, upgrade a hub before its devices, and restart every rein process. The first `rein gc` after upgrading runs one full A12 calibration (about 15 minutes in the foreground on a store of ~27k memories). Building from source needs Rust 1.89 or newer. See [CHANGELOG.md](CHANGELOG.md) for what changed in each release and [docs/release-history.md](docs/release-history.md) for the long-form release notes that used to live here.
 
 ## Contents
 
@@ -163,12 +163,14 @@ Learn more: [Security](docs/manual/07-security.md), [Remote MCP deployment](docs
   <img src="docs/assets/readme/hub.webp" alt="Illustration: memories travelling from distant homes to one lone, lit tower above the clouds" width="85%">
 </p>
 
-New in v1.6.0, and off by default. If you use rein on more than one machine, each one can upload its long-term memories to a **hub**: another rein database, on a server you run yourself. Nothing goes to a third-party service.
+Off by default. If you use rein on more than one machine, each one can upload its long-term memories to a **hub**: another rein database, on a server you run yourself. Nothing goes to a third-party service.
 
 - On the server, `rein hub server enable` makes a new, empty database a hub, and `rein hub device add` issues one token per machine. The hub takes uploads at `POST /api/sync/push`, keeps one memory per text with every machine that sent it as an origin, and refuses ordinary writes. It is served only under `[server].auth = "bearer_required"` or `"oauth"`.
 - On each machine, `rein hub enable --hub <url>` turns uploading on (the token goes in `REIN_HUB_TOKEN`, see `rein keys set`). Edits, replacements, deletions and forgets follow the memory to the hub; `rein hub status` and `rein doctor` show what is queued.
 - A forget removes the text from the hub's database file, its full-text index, its write-ahead log and its Tantivy segments.
-- This is the first step: machines upload, but recall does not read from the hub yet. Later releases add that.
+- An explicit recall (`rein recall`, `rein_recall`, the REST recall routes) on a machine with hub sync enabled also asks the hub, and results that only the hub holds are marked `[hub only]`. The query goes to the hub URL you enabled, nothing else; if the hub does not answer, you get the local results. `--no-hub` (`skip_hub` for the tool and REST) leaves the hub out of one recall; `--device`, `--agent` and `--project` narrow a recall by source. Hook recall stays local.
+- A machine with hub sync enabled also pulls from the hub short summaries (no content, no device names) of what other devices recorded in the projects it uploads from, keeps them in its own database, and the Claude Code and Codex prompt hooks can show them, labelled `[hub]`, when `prompt_context_source = "recall"`, without a request to the hub. `rein hub digest show` lists them and `rein hub digest off` stops it.
+- Upgrade the hub before its devices: a device asking an older hub for a recall or a digest gets nothing from it and keeps working locally.
 
 Learn more: [Hub Sync](docs/manual/06-operations.md#hub-sync), [Running A Hub](docs/manual/06-operations.md#running-a-hub), [Hub device tokens](docs/manual/07-security.md).
 
@@ -204,11 +206,11 @@ You need an API key for embeddings and LLM features. Google Gemini is the defaul
 
 One-click install, no Rust toolchain.
 
-1. Download [`rein-v1.6.0.mcpb`](https://github.com/lyr1cs/rein/releases/download/v1.6.0/rein-v1.6.0.mcpb).
+1. Download [`rein-v1.7.0.mcpb`](https://github.com/lyr1cs/rein/releases/download/v1.7.0/rein-v1.7.0.mcpb).
 2. Clear the macOS quarantine flag once (the build is unsigned):
 
    ```bash
-   xattr -d com.apple.quarantine ~/Downloads/rein-v1.6.0.mcpb
+   xattr -d com.apple.quarantine ~/Downloads/rein-v1.7.0.mcpb
    ```
 
 3. Double-click the file. Claude Desktop opens its install dialog.
@@ -230,7 +232,7 @@ The plugin registers the MCP server entry. You still need the `rein` binary on y
 
 ```bash
 # Pinned release (recommended)
-cargo install --git https://github.com/lyr1cs/rein --tag v1.6.0 --locked rein
+cargo install --git https://github.com/lyr1cs/rein --tag v1.7.0 --locked rein
 
 # Latest master
 cargo install --git https://github.com/lyr1cs/rein --locked rein

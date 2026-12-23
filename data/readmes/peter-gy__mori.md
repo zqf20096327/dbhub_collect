@@ -1,6 +1,6 @@
 # mori
 
-mori is a local data workspace for people and coding agents who build and explore reactive documents. It serves multiple runtimes as hosts over the [marimo host protocol](https://github.com/marimo-team/marimo/blob/748136961df0b38703f1306b815d152c49d29582/protocols/host/spec.md), the wire protocol of the reactive Python notebook [marimo](https://marimo.io/), and opens their documents in linked browser views or headless agent tools. A document is what one notebook file holds, such as a `.py`, `.mori`, or `.sql` file, and the Notebook, Canvas, Graph, and other views each show the same document. The project is experimental.
+mori is a local data workspace for people and coding agents who build and explore reactive documents. It serves multiple runtimes as hosts over the [marimo host protocol](https://github.com/marimo-team/marimo/blob/0daeb3a54395f6cc4841ddf96460097daf1cbf15/protocols/host/spec.md), the wire protocol of the reactive Python notebook [marimo](https://marimo.io/), and opens their documents in linked browser views or headless agent tools. A document is what one notebook file holds, such as a `.py`, `.mori`, or `.sql` file, and the Notebook, Canvas, Graph, and other views each show the same document. The project is experimental.
 
 ![Canvas view of the coffee.mori composite document showing DuckDB, JavaScript, Malloy, Lua, Markdown, and linked-document cells running live with dependency edges flowing into a stacked bar chart](docs/images/canvas.png)
 
@@ -135,6 +135,16 @@ In the table below, `mori` stands for `pixi run mori` at the repository root.
 
 Run `mori hosts` to list active hosts and documents from a terminal. Pass `--grant <host:path>` to `mori serve compose` when a composite document links values from another local host. See the [CLI guide](apps/@mori-cli/README.md) for browser imports, joins, `mori query`, and credential flags.
 
+### Find a stalled run
+
+A host logs a warning on standard error when it has waited ten seconds for an engine to answer a call. When a run stays queued or running, look for `mori.backend.call_slow` in the terminal of the command that serves it:
+
+```text
+timestamp=2026-12-23T17:16:07.614Z level=WARN fiber=#20 message=mori.backend.call_slow notebook_id=nb-0r38afnesw2603sv request_id=2c078eff-e275-4052-b3d5-3e54e91bed6b runtime_id=rt-tqncvb2yn2vqc2ga run_id=run-yd3jat74g2bznrjk operation=runCells after="10 seconds"
+```
+
+Here the engine has not returned from `runCells` for the run `run-yd3jat74g2bznrjk`, so every later run of that document waits behind it. The run ID is the one `mori watch` prints. To see what the call waits for in turn, send the host's spans to an OpenTelemetry collector and open the trace with that `request_id`. [Logs and traces](apps/@mori-cli/README.md#logs-and-traces) describes the other events and the variables.
+
 ## Connect an agent
 
 `mori mcp` exposes every running host's documents over [MCP](https://modelcontextprotocol.io/), the Model Context Protocol for tool-calling agents, over stdio or Streamable HTTP (`mori mcp --http --port 2788`). With a host or demo running, register it with Claude Code from the repository root:
@@ -159,16 +169,22 @@ args = [
 ]
 ```
 
-Twelve compact tools cover the full host protocol: `catalog`, `notebook_read`, `data_query`, `notebook_render`, `notebook_edit`, `notebook_interact`, `notebook_run`, `runtime_control`, `notebook_save`, `notebook_create`, `notebook_manage`, and `notebook_delete`, paired with MCP resources, workflow prompts (`explore_notebook`, `audit_notebook`, `design_canvas`), and the `mori-notebooks` skill. Each host declares a guide for its runtime and syntax, and `notebook_read` delivers unread guide sections automatically. Connected agents show up in the browser as live attachments named by `--name`, and host tokens never leave the server. Pass `--host <id>` (repeatable) to restrict which hosts an agent can access.
-
-`mori agent` runs the same tools from a shell with JSON input and JSON output. With the demo running, update a live binding or render a cell output to PNG:
+`mori mcp --http` serves the same tools at `http://127.0.0.1:2788/mcp` for clients that connect over Streamable HTTP. A caller can run code in every notebook the server reaches, so each request must send `Authorization: Bearer <token>`, and one without it gets `401`. The token is kept in `~/.local/state/mori/mcp-token`, or under `$XDG_STATE_HOME`, in a file only you can read. The first start creates it and later starts reuse it, so a registered client keeps working. Startup prints the file's path and the command that registers the server:
 
 ```sh
-pixi run mori agent notebook_interact '{"host": "mori-lua", "notebook": "physics.lua", "binding": {"id": "gravity", "value": 120}}'
-pixi run mori agent notebook_render '{"host": "mori-compose", "notebook": "coffee.mori", "cell": "chart"}'
+claude mcp add --transport http mori http://127.0.0.1:2788/mcp --header "Authorization: Bearer $(cat ~/.local/state/mori/mcp-token)"
 ```
 
-The first command starts the Lua runtime if needed, commits `gravity` at revision 1 with value `120`, and prints the JSON run results for every dependent cell (`simulate`, `scene`, `heights`, and `summary`) while leaving the cell's source unchanged. The second renders the `chart` cell to a PNG under `~/.cache/mori/renders` and prints its dimensions, alt text, and `path`. `notebook_render` also accepts a `frame` id or `"canvas": true`. See [@mori/agent](packages/@mori-agent/README.md) and [@mori/render](packages/@mori-render/README.md) for details.
+The tools cover the full host protocol: `catalog`, `notebook_read`, `data_query`, `notebook_render`, `notebook_edit`, `notebook_interact`, `notebook_run`, `notebook_execute`, `runtime_control`, `notebook_save`, `notebook_create`, `notebook_manage`, `data_export`, and `notebook_delete`. A tool with several jobs takes one field tagged on `kind`, so a call does one thing. They come with MCP resources, workflow prompts (`explore_notebook`, `audit_notebook`, `design_canvas`), and the `mori-notebooks` skill. Each host declares a guide for its runtime and syntax, and `notebook_read` delivers unread guide sections automatically. Connected agents show up in the browser as live attachments named by `--name`, and host tokens never leave the server. Pass `--host <id>` (repeatable) to restrict which hosts an agent can access.
+
+`mori agent` runs the same tools from a shell with JSON input and JSON output. Pass one `--name` that no other agent uses on every call of a session, because an edit replaces only what an earlier call under that name read. With the demo running, update a live binding or render a cell output to PNG:
+
+```sh
+pixi run mori agent --name physics-k3xq notebook_interact '{"host": "mori-lua", "notebook": "physics.lua", "action": {"kind": "binding", "id": "gravity", "value": 120}}'
+pixi run mori agent --name physics-k3xq notebook_render '{"host": "mori-compose", "notebook": "coffee.mori", "show": {"kind": "cell", "cell": "chart"}}'
+```
+
+The first command starts the Lua runtime if needed, commits `gravity` at revision 1 with value `120`, and prints the `undo` that sets the earlier value and a line for every dependent cell (`simulate`, `scene`, `heights`, and `summary`) while leaving the cell's source unchanged. The second renders the `chart` cell to a PNG under `~/.cache/mori/renders` and prints its dimensions, alt text, and `path`. `notebook_render` also shows a `frame` or the whole `canvas`. See [@mori/agent](packages/@mori-agent/README.md) and [@mori/render](packages/@mori-render/README.md) for details.
 
 ### Use the tools in the browser
 

@@ -1,24 +1,32 @@
 # ZQLZ
 
-A database IDE built with Rust and GPUI.
+ZQLZ is a native database IDE for PostgreSQL, MySQL/MariaDB, SQLite, Redis and more
+([zqlz.dev](https://zqlz.dev)). This repository holds its open-source engine:
 
-![App](./ss.png)
+| Crate | What it is |
+|---|---|
+| `zqlz-drivers` | The database drivers |
+| `zqlz-core` | Core types, including the check that decides whether SQL is read-only |
+| `zqlz-schema-engine` | Schema introspection shared by the drivers |
+| `zqlz-analyzer` | Query analysis and EXPLAIN plan parsing |
+| `zqlz-internal-storage` | The local SQLite store and sealing of saved connection secrets |
+| `zqlz-cli` | The `zqlz` command and its MCP server, which let your own AI agent work through the running app |
+| `zqlz-agent-clients` | Detects and connects MCP clients (Claude Code, Cursor, Codex, …) |
+| `zqlz-ipc` | The protocol the command and the app speak |
 
-## Current Status
+## Install the command
 
-**Currently Supported:** SQLite, Postgresql, MySQL and redis (in development)
+```sh
+cargo install --locked --git https://github.com/samurmaykrr/zqlz zqlz-cli
+```
 
-This is an early-stage project. Only SQLite is fully functional. PostgreSQL and MySQL and redis support is in development.
+`zqlz query`, `zqlz connections` and `zqlz schema` work on their own. `zqlz mcp` needs the desktop app
+running.
 
-## Model
+## The desktop app
 
-ZQLZ is free for local database work. The app supports unlimited local connections and does not require an account for local workflows.
-
-Optional hosted sync is account-based and funds development. Sync is planned as a flat $10/month per user service for encrypted backup and cross-device sync of connections, settings, snippets, and related convenience data. Users may pay more if they want to support the project.
-
-The hosted sync backend, ZQLZ brand assets, official release infrastructure, and hosted service access are separate from the GPL client license.
-
-## Install
+The ZQLZ desktop app is closed source from version 0.1.0. Download it from
+[Releases](https://github.com/samurmaykrr/zqlz/releases), or:
 
 ```sh
 # macOS (Apple Silicon)
@@ -31,35 +39,18 @@ curl -fsSL https://raw.githubusercontent.com/samurmaykrr/zqlz/main/script/instal
 scoop bucket add zqlz https://github.com/samurmaykrr/scoop-zqlz; scoop install zqlz
 ```
 
-## Running
+Existing clones from before 0.1.0 can't pull across the new history: clone again, or run
+`git fetch && git reset --hard origin/main`.
 
-### Prerequisites
+## Bugs
 
-- Rust 1.75 or later
-- macOS 12.0+, Windows, or Linux (macOS remains the primary and most routinely validated platform)
-
-### Development
-
-```bash
-# GUI app
-cargo run -p zqlz-app
-
-# CLI (also acts as launcher when no subcommand is given)
-cargo run -p zqlz-cli -- --help
-```
-
-### Release Build
-
-```bash
-cargo build --release
-
-# GUI executable
-./target/release/zqlz-editor
-
-# CLI executable
-./target/release/zqlz --help
-```
+Report bugs in [Issues](https://github.com/samurmaykrr/zqlz/issues/new/choose). We don't accept pull requests.
 
 ## License
 
-GPL-3.0-or-later
+The code in this repository is licensed under [Apache-2.0](LICENSE).
+
+Versions up to v0.0.12, including the desktop app, were published under GPL-3.0-or-later and remain
+available under that license on the `legacy-gpl` branch and at tag `v0.0.12`.
+
+The ZQLZ name and logo are covered by [TRADEMARKS.md](TRADEMARKS.md).

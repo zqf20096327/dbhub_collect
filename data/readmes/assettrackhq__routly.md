@@ -81,13 +81,16 @@ behind that URL is not up yet: until it is, use `deploy/compose.yaml` or
 [build from source](docs/05-develop.md).
 
 **Where is the video stored?**
-On the install's own disk. A clip leaves it only as a signed-in download or a share link with a
-password and an end date. Views, downloads and opened share links are written to the audit log.
+On the install's own disk by default, or in an S3-compatible bucket when `FS_S3_BUCKET` and its
+credentials are set (live, n9m-probe, spool, clocks.json and usage.json stay on disk). A clip leaves
+the install only as a signed-in download or a share link with a password and an end date; the
+bucket can stay private because files are always served through the server. Views, downloads and
+opened share links are written to the audit log.
 
 **Who can see what?**
 Three roles answer from one table of twenty-six actions: a viewer watches and reads and takes no copy,
 an operator works the fleet, and only an owner hands out access. Two-step verification is a TOTP
-secret per account. [docs/03-console.md](docs/03-console.md) has the details.
+secret per account, and a passkey signs in instead of a password. [docs/03-console.md](docs/03-console.md) has the details.
 
 **Can an AI agent read and act on the fleet?**
 Yes, over MCP, with fifty-two tools for units, events, trips, reports, footage and share links:

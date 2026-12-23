@@ -9,11 +9,11 @@
 [![React](https://img.shields.io/badge/React_18-TypeScript-61dafb.svg)]()
 [![Hono](https://img.shields.io/badge/Hono-API_server-e36002.svg)]()
 [![SQLite](https://img.shields.io/badge/SQLite-Drizzle_ORM-003b57.svg)]()
-[![Tests](https://img.shields.io/badge/smoke-204/204_passing-2ea44f.svg)]()
+[![Tests](https://img.shields.io/badge/smoke-222/222_passing-2ea44f.svg)]()
 
-**42 个应用 · 全栈真实落库 · 一条命令启动 · 零外部依赖**
+**43 个应用页面 · 全栈真实落库 · 一条命令启动 · 零外部依赖**
 
-[快速开始](#快速开始) · [功能矩阵](#功能矩阵42-个应用) · [架构](#架构) · [验证资产](#测试与验证资产)
+[快速开始](#快速开始) · [功能矩阵](#功能矩阵43-个应用页面) · [架构](#架构) · [验证资产](#测试与验证资产)
 
 </div>
 
@@ -60,7 +60,7 @@ OntoOS 是一个开源的企业本体（Ontology）智能平台：把业务实�
 
 ### 4 · 智能助手：对话式操作平台（含 ChatBI）
 
-侧滑助手常驻全站，双引擎（LLM function-calling / 本地规则降级），**22 个工具**覆盖导航、对象查询、动作执行、知识检索、分组统计、函数/管道/排程、治理扫描、审批决策等；语义层守卫确保只按**认证过的业务口径**回答，无覆盖则明确拒答。
+侧滑助手常驻全站，双引擎（LLM function-calling / 本地规则降级），**23 个工具**覆盖导航、对象查询、动作执行、知识检索、分组统计、函数/管道/排程、治理扫描、审批决策等；**写操作先弹人工确认卡**（effect 分级，取消不落库并把结果回灌模型）；**低频工具按需加载**（tool_describe，省固定 token 开销）；**防打转守卫**（同失败熔断、重复调用拒绝、只读并行）；语义层守卫确保只按**认证过的业务口径**回答，无覆盖则明确拒答；LLM 调用支持**录制/回放**（ONTOOS_LLM_RECORD / ONTOOS_LLM_REPLAY），回归测试不依赖真实网关。
 
 ChatBI 对话内出图并**自动选择图表形态**：时间趋势 → 折线图、枚举占比 → 饼图、排行 → 条形图、二维交叉 → **热力矩阵**；支持 **TOP-N**（"停机时长 TOP5 设备"）、**环比/同比**（自动推导对比窗口，给出本期/上期值与增减百分比）、**多维交叉**（"各设备类型的状态分布"、"按月看各状态订单金额"），双引擎均可解析这些问法。问题模糊（如"统计一下"）或字段不存在时，助手会**主动反问澄清**并给出可点选项，点击即继续——不瞎猜口径。
 
@@ -72,11 +72,19 @@ ChatBI 对话内出图并**自动选择图表形态**：时间趋势 → 折线�
 
 ### 5 · 治理闭环与实现进度
 
-动作引擎校验→审批分流→写回→全量审计；安全与标记提供脱敏规则、敏感扫描与生命周期策略。42 个应用的实现状态以 `src/config/status.ts` 为单一事实来源，站内「实现进度」页实时同步——**不虚标任何状态**。
+动作引擎校验→审批分流→写回→全量审计；安全与标记提供脱敏规则、敏感扫描与生命周期策略。43 个应用页面的实现状态以 `src/config/status.ts` 为单一事实来源，站内「实现进度」页实时同步——**不虚标任何状态**。
 
-| 登录 | 实现进度（42 应用总表） |
+| 登录 | 实现进度（43 页总表） |
 |---|---|
 | ![登录](docs/screenshots/login.png) | ![实现进度](docs/screenshots/roadmap.png) |
+
+### 6 · 个人空间错题本
+
+个人空间里的错题本把「拍下做错的题」接到了本体上：电脑上传照片，或电脑出二维码、手机拍照上传 → 视觉模型按**题目场景**逐字抄录题干、手写作答与红笔批改（不替学生纠错、不自己解题），并判断错因 / 知识点 / 难度 → 人工核对后入库，**原图随错题保存**。错题、复习记录是「学习错题」模板包里的两个对象类型，数据都在学生自己的个人空间；按知识点统计薄弱环节，按间隔复习计划（次日 → 第 3 天 → 第 7 天，连续 3 次独立做对即掌握）巩固，AI 讲解与老师批改分开存放并标注来源。
+
+| 错题本（列表 + 详情） | 错题本（知识点统计） |
+|---|---|
+| ![错题本](docs/screenshots/personal-mistakes.png) | ![错题本知识点统计](docs/screenshots/personal-mistakes-stats.png) |
 
 ## 快速开始
 
@@ -104,7 +112,9 @@ python demo-data/build_external_db.py   # 生成独立外部 SQLite 演示库（
 node demo-data/load.mjs                 # 期望：通过 120/120
 ```
 
-装载后按 `demo-data/FEATURE-MATRIX.md` 的 42 页验证矩阵逐页体验。清理验证数据：`node demo-data/load.mjs --clean`。
+装载后按 `demo-data/FEATURE-MATRIX.md` 的 43 页验证矩阵逐页体验。清理验证数据：`node demo-data/load.mjs --clean`。
+
+> 「个人空间 → 错题本」用到的「学习错题」模板包不在种子数据里：第一次进入该页面时自动安装（幂等）。拍题识别需要在控制面板配置可用的视觉模型。
 
 <details>
 <summary><b>生产部署与常用脚本</b></summary>
@@ -157,7 +167,7 @@ npm run restore -- data/backups/ontoos-YYYYMMDD-HHmmss.db   # 恢复（需先停
 | `npm run build:all` | 前后端一次性构建 |
 | `npm run typecheck:server` | 服务端类型检查 |
 | `npm run backup` | 在线备份 + 完整性校验 |
-| `npm run smoke` | 全站 API 黑盒冒烟（204 项断言，零依赖） |
+| `npm run smoke` | 全站 API 黑盒冒烟（222 项断言，零依赖） |
 | `npm run db:migrate` | 幂等建表 + 空间地基回填 |
 | `npm run seed` | 重置并写入演示数据 |
 
@@ -165,7 +175,7 @@ npm run restore -- data/backups/ontoos-YYYYMMDD-HHmmss.db   # 恢复（需先停
 
 > **多空间提示**：平台为多空间行级隔离架构（组织/个人/家庭），演示数据分布在组织空间「星辰智造集团」与个人空间，顶栏可切换。
 
-## 功能矩阵（42 个应用）
+## 功能矩阵（43 个应用页面）
 
 | 域 | 应用 |
 |---|---|
@@ -178,18 +188,19 @@ npm run restore -- data/backups/ontoos-YYYYMMDD-HHmmss.db   # 恢复（需先停
 | **AIP** | 工作流编排（可视化节点编排 + undo/redo + 连线控制 + 画布缩放 + **6 个开箱即用预设工作流**：设备健康分诊/工单紧急分流/订单金额分级/文档归类/文档智能分析/LLM 归因；**预览运行 → 确认 → 真实落库**：生成工单对象/通知/待审批单，离线模板不依赖 AI 网关）、智能体构建、**文档分析**（选文档→AI 分析→带上下文多轮追问，AI 网关失败保留草稿可重试）、模型管理、模型评估、开发者工具（API 密钥真实鉴权） |
 | **治理** | 审批中心、审计日志、安全与标记（脱敏规则/敏感扫描/生命周期） |
 | **管理** | 用户与权限、实现进度、控制面板（SMTP/AI/嵌入/视觉配置 + 真实用量）、识别模板、部署发布（本地编排状态机） |
+| **个人空间** | 错题本（拍题识别入库 + 原图保存、知识点统计、间隔复习、AI 讲解） |
 
-**全局能力**：Ctrl+K 命令面板 · 通知中心 · 顶栏扫描录入（视觉/文本双通道识别，购物小票/发票/订单）· 多空间模板包与导出导入 · JWT + API 密钥双鉴权 · 业务术语/认证指标语义层 · 游标分页与事务批量导入（10 万行级实测毫秒响应）
+**全局能力**：Ctrl+K 命令面板 · 通知中心 · 顶栏扫描录入（视觉/文本双通道识别，购物小票/发票/订单，题目照片走题目场景）· 多空间模板包与导出导入 · JWT + API 密钥双鉴权 · 业务术语/认证指标语义层 · 游标分页与事务批量导入（10 万行级实测毫秒响应）
 
 ## 架构
 
 ```
 ┌────────────────────────── 前端 React 18 + Vite + TailwindCSS ──────────────────────────┐
-│  42 应用页面 · PageShell 骨架 · Ctrl+K 命令面板 · AIP Assist 侧滑助手 · 扫描录入        │
+│  43 个应用页面 · PageShell 骨架 · Ctrl+K 命令面板 · AIP Assist 侧滑助手 · 扫描录入     │
 └──────────────────────────────────────┬─────────────────────────────────────────────────┘
                                        │ fetch（JWT + x-space-id）
 ┌──────────────────────────────────────▼─────────────────────────────────────────────────┐
-│                              Hono API 服务（28 个路由组）                                │
+│                              Hono API 服务（30 个路由组）                                │
 │  对象/本体 │ 动作引擎+审批 │ 知识(分块/向量/BM25+RRF) │ 聚合分析 │ 时序 │ 调度求解        │
 │  函数沙箱(node:vm) │ 自动化规则 │ 治理(审计/标记/脱敏) │ AI 网关(OpenAI 兼容, 可降级)     │
 │  多空间行级隔离（org/personal/family · resolveSpace · 角色权限）                         │
@@ -197,14 +208,14 @@ npm run restore -- data/backups/ontoos-YYYYMMDD-HHmmss.db   # 恢复（需先停
                                        │ Drizzle ORM（SQL 下推 + 热点索引 + 游标分页）
                             ┌──────────▼──────────┐        ┌──────────────────────┐
                             │ SQLite（better-sqlite3）│        │ 外部源（SQLite/CSV/JSON，│
-                            │ 51 张表 · 单文件零运维  │        │ 路径白名单只读）        │
+                            │ 52 张表 · 单文件零运维  │        │ 路径白名单只读）        │
                             └─────────────────────┘        └──────────────────────┘
 ```
 
 | 层 | 选型 | 说明 |
 |---|---|---|
-| 前端 | React 18 · TypeScript(strict) · Vite 5 · TailwindCSS · recharts · lucide-react | 42 页全 live，页面状态单一事实来源 `status.ts` |
-| 后端 | Hono · @hono/node-server · Drizzle ORM | 28 路由组，`server/routes/*` 分域挂载 |
+| 前端 | React 18 · TypeScript(strict) · Vite 5 · TailwindCSS · recharts · lucide-react | 43 页全 live，页面状态单一事实来源 `status.ts` |
+| 后端 | Hono · @hono/node-server · Drizzle ORM | 30 路由组，`server/routes/*` 分域挂载 |
 | 数据 | better-sqlite3（单文件） | 幂等迁移；升级路径：PostgreSQL（Drizzle 换方言） |
 | 认证 | JWT(HS256) + bcryptjs + API 密钥（SHA-256） | 多空间行级隔离；升级路径：OIDC/LDAP/SSO |
 | 知识 | BM25 + 向量余弦 + RRF 融合 | embedding 远程模型 + 本地哈希降级 |
@@ -215,30 +226,32 @@ npm run restore -- data/backups/ontoos-YYYYMMDD-HHmmss.db   # 恢复（需先停
 
 ```
 src/
-├── config/nav.ts              # 42 应用路由/图标/能力域
+├── config/nav.ts              # 43 个应用页面的路由/图标/能力域
 ├── config/status.ts           # ★ 页面状态单一事实来源（live/partial/mock）
 ├── components/layout          # 顶栏、侧栏、命令面板、AIP Assist、扫描录入
 ├── components/ui | canvas     # PageShell、DataTable、图谱/甘特/地图/电子表格画布
-├── pages/                     # 42 个应用页面（按域分目录）
+├── pages/                     # 应用页面（按域分目录；personal/ 为个人空间错题本）
 └── lib/                       # api（JWT+空间头）、useApi、文件解析
 server/
-├── index.ts                   # 28 个路由组挂载
-├── routes/ · engine/          # 业务 API · 动作/检索/向量/沙箱/语义层/外部源引擎
-├── templates/packs.ts         # 演示模板包
+├── index.ts                   # 30 个路由组挂载
+├── routes/ · engine/          # 业务 API · 动作/检索/向量/沙箱/语义层/外部源/扫描模板/属性与附件引擎
+├── templates/packs.ts         # 本体模板包（个人生活 / 学习错题 / 制造演示）
 └── migrate.ts · seed.ts       # 幂等迁移 / 演示数据
 shared/ai-tools.ts             # 前后端共享的 22 个 AI 工具契约
-tests/ · demo-data/            # 冒烟/契约/清单/E2E 剧本/扫描素材 · 验证数据装载
+shared/mistakeReview.ts        # 前后端共用的错题间隔复习规则
+tests/ · demo-data/            # 冒烟/契约/清单/E2E 剧本/扫描素材/错题端到端 · 验证数据装载
 ```
 
 ## 测试与验证资产
 
 | 资产 | 规模 | 说明 |
 |---|---|---|
-| `tests/smoke.mjs` | **204 项断言全绿** | 零依赖黑盒：登录 → 60+ 读端点 → 写闭环 → 权限 → 外部源 → ChatBI → 函数沙箱 → 分页/批量 |
-| `demo-data/load.mjs` | **118 项幂等装载** | 一键生成验证全部功能的数据集（含外部库构建） |
+| `tests/smoke.mjs` | **222 项断言全绿** | 零依赖黑盒：登录 → 58 个读端点 → 写闭环 → 权限 → 外部源 → ChatBI → 函数沙箱 → 分页/批量 → 错题本 |
+| `demo-data/load.mjs` | **120 项幂等装载** | 一键生成验证全部功能的数据集（含外部库构建） |
 | `demo-data/stress.mjs` | **10 万行基准** | 事务灌入 726ms、索引列表 0.3ms、count 5.4ms，自动清理 |
-| `demo-data/FEATURE-MATRIX.md` | 42 页矩阵 | 每页功能 ↔ 验证数据 ↔ 体验步骤 |
-| `tests/checklist.md` / `e2e-scenarios.md` | 42 页清单 / 10 剧本 | 人工验收与业务闭环走查 |
+| `demo-data/FEATURE-MATRIX.md` | 43 页矩阵 | 每页功能 ↔ 验证数据 ↔ 体验步骤 |
+| `tests/checklist.md` / `e2e-scenarios.md` | 43 页清单 / 10 剧本 | 人工验收与业务闭环走查 |
+| `tests/e2e-mistakes.mjs` | **245 项错题本端到端** | 真实错题照片识别入库（电脑 / 手机扫码）、一页多题拆分、真实模板包、复习登记；素材放在仓库外，会真实调用视觉模型 |
 | `tests/fixtures/` | 24 个素材 | 小票/发票/订单/快递 + PDF/Word/CSV/TXT + 边界异常 |
 
 ## 已实现深度（节选）
@@ -252,7 +265,7 @@ tests/ · demo-data/            # 冒烟/契约/清单/E2E 剧本/扫描素材 �
 
 ## 路线图
 
-- ✅ **v1.0.0（当前）**：42 应用全 live；智能助手 22 工具 + ChatBI（趋势/环比同比/TOP-N/交叉/主动澄清）；语义层；多空间；外部数据源；10 万行级性能验证
+- ✅ **v1.0.0**：43 个应用页面全 live；智能助手 23 工具（写操作确认卡 / 按需加载 / 防打转守卫 / 录制回放）+ ChatBI（趋势/环比同比/TOP-N/交叉/主动澄清）；语义层；多空间；外部数据源；10 万行级性能验证；个人空间错题本（题目场景拍题识别、原图附件、知识点统计、间隔复习、AI 讲解）
 - ✅ **v1.1.0 生产就绪**：单端口生产部署（Docker / systemd）· 备份与恢复演练 · 登录防爆破 + 分级限流 · JWT 令牌服务端吊销（登出/自助改密/管理员重置/停用即失效）· 用户自助修改密码· 密钥静态加密（AES-256-GCM）· 安全响应头/CSP/HSTS · 结构化日志与前端异常上报 · GitHub Actions CI
 - 🔜 计划中：PostgreSQL/pgvector 适配 · OIDC/SSO · 流式时序采集 · 更多数据连接器（PG/MySQL/Kafka）· 查询管道实时掩码 · 对象存储 V2
 
@@ -260,7 +273,7 @@ tests/ · demo-data/            # 冒烟/契约/清单/E2E 剧本/扫描素材 �
 
 - 演示数据为虚构企业「星辰智造集团」与个人生活模板包；`src/mocks/*` 仅供 seed 使用，页面运行时一律走 API
 - 所有文案为简体中文；开发规范见 [CONVENTIONS.md](./CONVENTIONS.md)
-- **完整技术文档**：[docs/TECHNICAL-GUIDE.md](./docs/TECHNICAL-GUIDE.md) —— 42 个模块逐个说明「功能 / 实现原理 / 能力边界 / 验证方式」，含 29 张真实截图、架构分层、横切能力与边界总表
+- **完整技术文档**：[docs/TECHNICAL-GUIDE.md](./docs/TECHNICAL-GUIDE.md) —— 43 个模块逐个说明「功能 / 实现原理 / 能力边界 / 验证方式」，含 31 张真实截图、架构分层、横切能力与边界总表
 - **项目状态报告**：[docs/PROJECT-STATUS.md](./docs/PROJECT-STATUS.md) —— 完成度评估、分域评分、遗漏任务清单与下一步路线图
 - **部署手册**：[docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) —— Docker/systemd 部署、备份恢复演练、安全上线检查清单、数据处理与合规说明、监控告警接入、套餐配额管理
 - **PG 迁移手册**：[docs/PG-MIGRATION.md](./docs/PG-MIGRATION.md) —— 迁移触发条件、工作量评估、导出桥用法、五阶段操作步骤

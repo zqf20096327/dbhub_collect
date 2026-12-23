@@ -9,8 +9,18 @@ Web service for visualizing ClickHouse data flows. It helps developers understan
 
 It is especially useful in local and dev environments, where the schema changes often and you want to see what a new materialized view or migration did. With secure connections and database comparison, it works for staging and production too.
 
+> [!NOTE]
+> This is an unofficial tool and is not affiliated with or endorsed by ClickHouse Inc.
+> 
+> "ClickHouse" is a registered trademark of ClickHouse Inc. — [clickhouse.com](https://clickhouse.com/)
+
+<p align="center">
+  <img src="docs/screenshots/data-flow.png" alt="Data flow graph of a demo shop database" width="75%"/>
+</p>
+
 - **Data flow graph.** Trace where the data of a table comes from and what depends on it as a directed acyclic graph (DAG), including joins, dictionaries and `Distributed` tables.
 - **Database comparison.** See added, removed and changed tables, columns and dependencies between two databases, such as dev and prod, with a side-by-side diff of each definition. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/Database-Comparison)
+- **Sandbox.** Run test data through an empty copy of a data flow and see what every view does to it. Type, paste, generate or copy rows. Off by default. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox)
 - **MCP server for AI agents.** Let an agent explore your schema, data lineage, table stats and differences between two databases. Read-only, and off by default. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/MCP-Server)
 - **Search.** Find tables and columns, fields of `Nested` columns and values of `Enum` columns with `Ctrl+F`.
 - **Nested and Enum columns.** Expand them into a row per field or value, at any depth. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/Usage#nested-and-enum-columns)
@@ -19,18 +29,50 @@ It is especially useful in local and dev environments, where the schema changes 
 - **Secure connections.** Connect over TLS with a public or private certificate authority, with mutual TLS, or with a client certificate login. Optional. [Learn more](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections)
 - **Export.** Save the whole graph or the selected tables as `PDF` or `SVG`.
 
+**Compare two databases**
+
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/57b19456-3363-4c41-8306-2bf2ecc1e66f" alt="Example flow" width="75%"/>
+  <img src="docs/screenshots/comparison.png" alt="Two databases compared in one graph, with added, removed and changed tables marked" width="75%"/>
 </p>
 
-> [!NOTE]
-> This is an unofficial tool and is not affiliated with or endorsed by ClickHouse Inc.
-> 
-> "ClickHouse" is a registered trademark of ClickHouse Inc. — [clickhouse.com](https://clickhouse.com/)
+**Try test data in the sandbox**
+
+<p align="center">
+  <img src="docs/screenshots/sandbox.png" alt="Sandbox with test rows in the orders table below its data flow" width="75%"/>
+</p>
+
+<details>
+<summary><b>More screenshots</b></summary>
+
+**Side-by-side diff of a definition**
+
+<p align="center">
+  <img src="docs/screenshots/comparison-diff.png" alt="Diff of a materialized view between two databases" width="75%"/>
+</p>
+
+**Search**
+
+<p align="center">
+  <img src="docs/screenshots/search.png" alt="Search with matching tables and columns highlighted" width="75%"/>
+</p>
+
+**Nested and Enum columns, and the query of a view**
+
+<p align="center">
+  <img src="docs/screenshots/nested-and-enum.png" alt="Expanded Nested and Enum columns next to the query of a materialized view" width="75%"/>
+</p>
+
+**Table stats**
+
+<p align="center">
+  <img src="docs/screenshots/table-stats.png" alt="Stats of a table and of a refreshable materialized view" width="75%"/>
+</p>
+
+</details>
 
 ## Actions
 
-- Most actions live in the right-click context menu. Its entries differ depending on what you click (the background, a table or a stats node) and on what is selected. Among them are `Show stats`, which opens a temporary stats node next to a table (times are in UTC, hover one to see it in your browser time zone), `Export as` / `Export selected as` (PDF or SVG), `Fit view` and `Lock layout`. See the [wiki](https://github.com/MikeAmputer/clickhouse-flow/wiki/Usage#context-menu) for the full list.
+- Most actions live in the right-click context menu. Its entries differ depending on what you click (the background, a table or a stats node) and on what is selected. Among them are `Show stats`, which opens a temporary stats node next to a table (times are in UTC, hover one to see it in your browser time zone), `Export as` / `Export selected as` (PDF or SVG), `Fit view` and `Lock`, which protects edges or the whole layout from accidental changes. See the [wiki](https://github.com/MikeAmputer/clickhouse-flow/wiki/Usage#context-menu) for the full list.
 - `Ctrl+F` (`Cmd+F` on macOS) searches table and column names, fields of `Nested` columns and values of `Enum` columns. Matches are highlighted and other tables are faded.
 - `Enter` / `Shift+Enter` steps to the next or previous match, lineage by lineage.
 - To compare two databases, open one, click `Add to comparison` next to the dropdown and pick the second. Click a count such as `12 changed` to step through those tables, and `view diff` on a table to compare its definitions.
@@ -77,6 +119,8 @@ services:
 You can customize behavior using [environment variables](https://github.com/MikeAmputer/clickhouse-flow/wiki/Environment-Variables) or mounting a custom [config file](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File).
 
 To let AI agents connect, set `CHF_MCP_ENABLED` to `true` and point your MCP client at `http://localhost:3000/mcp`. Set `CHF_MCP_TOKEN` as well to require a token: without it, anyone who can reach ch-flow can read your table definitions.
+
+To run test data through your data flows, enable the [sandbox](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#setting-it-up). It needs a database where ch-flow may create and drop tables, and anyone who can reach ch-flow can then use it.
 
 Published images on Docker Hub and GHCR are **multi-platform** (`linux/amd64`, `linux/arm64`). Docker selects the matching architecture automatically (including Apple Silicon).
 

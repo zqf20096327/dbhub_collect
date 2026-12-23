@@ -1,8 +1,8 @@
 # TIL
 
 ```
-files            : 1290
-derectories      : 240
+files            : 1297
+derectories      : 241
 ```
 
 1. 학습한 지식을 md 파일로 정리합니다. 
@@ -96,6 +96,7 @@ ce](<./DevOps/AWS/Networking/VPC Mapping Service.md>)</br>
 ┃　　　┃　　　┗━　[Region과 Zone](<./DevOps/AWS/Region과 Zone.md>)</br>
 ┃　　　┃　　　┗━　[SAA 오답노트](<./DevOps/AWS/SAA 오답노트.md>)</br>
 ┃　　　┃　　　┗━　[SAA 요약](<./DevOps/AWS/SAA 요약.md>)</br>
+┃　　　┃　　　┗━　[SES](<./DevOps/AWS/SES.md>)</br>
 ┃　　　┃　　　┗━　[Well Architected](<./DevOps/AWS/Well Architected.md>)</br>
 ┃　　　┗━　[**Container**](<./DevOps/Container>)</br>
 ┃　　　┃　　　┗━　[**CNI**](<./DevOps/Container/CNI>)</br>
@@ -137,5 +138,4 @@ ce](<./DevOps/AWS/Networking/VPC Mapping Service.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[Terraform](<./DevOps/IaC/Terraform/Terraform.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[Terratest](<./DevOps/IaC/Terraform/Terratest.md>)</br>
 ┃　　　┃　　　┃　　　┗━　[aws 서버 네트워크 구축](<./DevOps/IaC/Terraform/aws 서버 네트워크 구축.md>)</br>
-┃　　　┃　　　┗━　[Ansible](<./DevOps/IaC/Ansible.md>)</br>
-┃　　　┃　　　┗━　[Cobbler](<
+┃　　　┃　　　┗━　[Ansible](<./DevOps

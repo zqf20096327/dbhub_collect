@@ -2,9 +2,10 @@
   <a href="https://rizzbase.tech"><img src="public/brand/rizzbase-wordmark-on-dark.svg" alt="Rizzbase" width="270" /></a>
 </p>
 
-<h1 align="center">The database that never phones home.</h1>
+<h1 align="center">Build your backend. Own your database.</h1>
 
-<p align="center"><strong>One encrypted file. Your device. Your keys.</strong><br/>
+<p align="center"><strong>The database that never phones home.</strong><br/>
+Your database. Your device. Your keys. One file. Total encryption. Zero servers.<br/>
 Local encrypted document database for Node, Python and Go. No account and no server for local use.</p>
 
 <p align="center">
@@ -34,6 +35,9 @@ If this shape fits your app, a star helps other developers find it.
   stores authenticated encrypted pages in a `.rizz` directory.
 - **Ordinary TypeScript.** Store JSON documents and query them with a small,
   typed API backed by a Go engine.
+- **Encrypted time series.** Store timestamped measurements in the same
+  project file, with range, latest, aggregate, downsample and retention
+  operations. See [time series collections](docs/time-series.md).
 - **Back up on your terms.** Keep encrypted `.rizz` copies, or export a
   decrypted JSON snapshot when you need an interoperable backup.
 - **Small, transparent scope.** Rizzbase is a local file library, not a
@@ -380,8 +384,7 @@ Go 1.24+ and Node.js 20+ are required. The SDK's tests build the local Go CLI
 and exercise it using temporary encrypted projects. Binary releases build six
 OS/architecture variants when a matching version tag is pushed. The latest
 engine release is `v1.3.0`. The published Node.js and Python packages are at
-`1.2.0` on npm and PyPI. The source tree already carries `1.3.0` package
-metadata for the next SDK release, which has not been published yet.
+`1.3.0` on npm and PyPI, matching the source tree package metadata.
 The Go SDK has no `go.mod` version field; its Go module version is assigned
 through version tags.
 See the [conformance snapshot](conformance/README.md#recorded-v2-conformance-snapshot)
@@ -390,3 +393,5 @@ for tested per-SDK results.
 See [SDK guide](docs/node-sdk.md), [file format and Go API](doc/FORMAT-legacy.md),
 [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Rizzbase is
 licensed under the [MIT License](LICENSE).
+
+Relational schemas add required, unique and foreign key constraints, named relations, joins and grouped aggregates inside the encrypted project. See [relational strengths](docs/relations.md).

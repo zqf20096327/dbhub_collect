@@ -5,15 +5,13 @@ A boilerplate for TypeScript + Node Express + Apollo GraphQL APIs.
 ## Table of Contents
 
 - [Features](#features)
-- [Setup](#setup)
+- [Documentation](#documentation)
 - [Prerequisites](#prerequisites)
 - [Getting Started](#getting-started)
-- [Project Structure](#project-structure)
 - [Sample Environment File](#sample-environment-file)
-- [Recommended Workflow](#recommended-workflow)
 - [Database Migrations and Seeding](#database-migrations-and-seeding)
 - [Session Management with Supertokens](#session-management-with-supertokens)
-- [Naming Convention](#naming-convention)
+- [Testing](#testing)
 - [Deployment](#deployment)
 - [Pro Tips](#pro-tips)
 - [Contributing](#contributing)
@@ -23,76 +21,92 @@ A boilerplate for TypeScript + Node Express + Apollo GraphQL APIs.
 ## Features
 
 - ESM (ECMAScript Modules) support
+- Runs TypeScript directly with Node. No build step and no transpilers. See [Native TypeScript](docs/conventions.md#native-typescript).
 - Login with Email and Password
 - Session Management (Access Token + Rotating Refresh Tokens) with [SuperTokens](https://supertokens.com/).
-  - [SuperTokens](https://supertokens.com/) is only used for [Session Management](https://supertokens.com/docs/session/introduction) with this setup but it can do more than that. If you need a different kind of Authentication (e.g. Social Login, Passwordless), read more on the SuperTokens docs on how to setup one easily.
+  - [SuperTokens](https://supertokens.com/) is only used for [Session Management](https://supertokens.com/docs/post-authentication/session-management/introduction) with this setup but it can do more than that. If you need a different kind of Authentication (e.g. Social Login, Passwordless), read more on the SuperTokens docs on how to setup one easily.
 - Node Express REST endpoint examples
 - Apollo GraphQL as middleware for Node Express
 - Centralized error handling
   - See `src/errors/base.error.ts` and `src/errors/error-handler/index.ts`.
-  - For GraphQL, see `src/graphql/index.ts` and look for the `formatError` of Apollo.
+  - For GraphQL, see `formatError` in `src/graphql/index.ts`. It's used for both HTTP and WebSocket.
   - For REST, see `src/middlewares/error.middleware.ts`.
 - Automatic type code generation for GraphQL resolvers with GraphQL Code Generator
-- Facebook Dataloader for caching and batching
+- Facebook Dataloader for caching and batching. See `src/modules/pet/graphql/resolvers/owner.query.ts`.
+- Unit and integration tests with [Vitest](https://vitest.dev/). See [Testing](#testing).
 - PostgreSQL Database
 - pgAdmin for managing the PostgreSQL Database
 - Redis for Caching and GraphQL Subscription
 - RedisCommander for managing the Redis Database
-- Pre-commit hook for auto formatting files with Husky, Lint-Staged and Prettier
+- Pre-commit hook for linting and auto formatting files with Husky, Lint-Staged, Oxlint and Oxfmt
 - Zod for schema validations
-- GraphQL Subscription example
-- Dockerized containers for both development and production
-  - Multi-stage build for production
-- Kysely for query building
-- Prisma for database migrations and seeding
+- GraphQL Subscription example. WebSocket connections only accept subscriptions, so send queries and mutations over HTTP.
+- Docker Compose for the services used in development
+- Multi-stage Docker build for production
+- Kysely for query building and database migrations
 
 ### Important notes
 
 - If your project has authorization needs and your frontend also uses JavaScript/TypeScript, I recommend using [CASL](https://casl.js.org/). If you want to spin your own but not sure how, here's a [good article](https://css-tricks.com/handling-user-permissions-in-javascript/) to get the ideas down. If you want a language-agnostic solution, there is [Permify](https://www.permify.co/).
 
-## Setup
+## Documentation
 
-![architecture](https://user-images.githubusercontent.com/6721822/232209335-d9cd5b7d-a6da-4f75-9a44-f4e56848b880.png)
+![architecture](./docs/diagrams.drawio.svg)
 
-If the nature of your app isn't CRUDy (for a lack of a better word), you probably need domain models and a good amount of layering + mappers. Here's a [good article on the topic](https://blog.ploeh.dk/2012/02/09/IsLayeringWorththeMapping/). Otherwise, proceed.
+- [Architecture](docs/architecture.md): The layers, what happens during a request, how the GraphQL parts work together, and the project structure.
+- [Conventions](docs/conventions.md): The rules that the code follows. For example, how imports work and how to name files.
+- [Adding a feature](docs/adding-a-feature.md): The recommended workflow, from the database to the tests.
+
+Coding agents get the short version in [`AGENTS.md`](AGENTS.md).
 
 ## Prerequisites
 
+- macOS or Linux. Windows isn't supported, and neither is WSL.
 - [Docker](https://www.docker.com/)
-- [NodeJS](https://nodejs.org/)
-- TypeScript
+- [NodeJS](https://nodejs.org/) v26 (LTS)
+- [pnpm](https://pnpm.io/)
 - [supertokens-website](https://www.npmjs.com/package/supertokens-website) on your frontend app.
   - For the client-side session management.
-  - Read more [here](https://supertokens.io/docs/session/common-customizations/sessions/cookie-consent#cookie-consent) for more info about the specific cookies being used by `SuperTokens`.
+  - Read more [here](https://supertokens.com/docs/post-authentication/session-management/security#cookie-consent) for more info about the specific cookies being used by `SuperTokens`.
   - If you don't use JS for your frontend app, you'll have to make the HTTP requests that `supertokens-website` heavy lifts yourself, such as [refreshing the session when it expires](https://app.swaggerhub.com/apis/supertokens/FDI).
 
 ## Getting Started
 
 ```bash
-# Install dependencies for the host
+# Install the dependencies
 pnpm install
 
-# Generate GraphQL Types
-pnpm generate:gql-types
+# Start PostgreSQL, Redis, SuperTokens and the admin UIs in the background
+docker compose up -d
 
-# Build the project for the first time or when you add dependencies
-docker-compose build
+# Create the tables and seed them. Only needed the first time.
+pnpm db:migrate
+pnpm db:seed
 
-# Start the application (or to restart after making changes to the source code)
-docker-compose up
-
-# Or run it in detached mode then listen only to this application's logs
-docker-compose up -d
-docker-compose logs -f api
+# Start the app
+pnpm start
 ```
 
-Then refer to [Database Migrations and Seeding](#database-migrations-and-seeding) to setup the database.
+The app runs directly on your machine and restarts by itself when you change something in `src`. Press `Ctrl+C` to stop it. There's nothing to configure as the default environment variables already point to the services.
 
-**Note:** You might be prompted to share your drive with Docker if you haven't done so previously. The drive letter you need to share in this case would be the drive letter of where this repository resides.
+The services keep running in the background until you run `docker compose down`. Your data stays in `docker-volumes`.
+
+### Port conflicts
+
+`docker compose up -d` fails with `port is already allocated` if something else on your machine uses the same port, such as the Redis of another project. Fix this before you continue, otherwise the app and the migrations will use the other project's Redis or database.
+
+Set another port in a `.env` file, along with the URL that the app connects to. For example:
+
+```dotenv
+REDIS_PORT=6380
+REDIS_CONNECTION_URL=redis://localhost:6380
+```
+
+See the `ports` in `docker-compose.yml` for the names of the other variables. The port of the app itself is `PORT`.
 
 ---
 
-If docker compose have bootstrapped all services successfully, you should be able to access:
+Once everything is running, you should be able to access:
 
 ### GraphQL Endpoint
 
@@ -130,223 +144,82 @@ If first time setting up:
 
 [http://localhost:8080/api/v1/maintenance/health-check](http://localhost:8080/api/v1/maintenance/health-check)
 
-**Note:** If you prefer a different port, container name, or anything docker environment related. Just modify the `docker-compose.yml` file and adjust to your preferred setup.
-
-## Project Structure
-
-| Name                                                  | Description                                                                                 |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| **src/config**/\*                                     | Any app level environment configs should go here.                                           |
-| **src/db**/schema/index.ts                            | Zod Database schemas goes here.                                                             |
-| **src/db**/types.d.ts                                 | Generated types by `prisma-kysely`.                                                         |
-| **src/errors**/`<error-name>`.error.ts                | Custom Errors.                                                                              |
-| **src/generated**/\*\*/\*.ts                          | Generated files.                                                                            |
-| **src/graphql**/scalars/`<scalar-name>`.scalar.ts     | Custom Scalars and their resolvers.                                                         |
-| **src/graphql**/enums/index.ts                        | GraphQL Enum resolvers and internal values.                                                 |
-| **src/graphql**/index.ts                              | Apollo GraphQL setup.                                                                       |
-| **src/graphql**/schema.ts                             | GraphQL Schema/Resolver builder script.                                                     |
-| **src/graphql**/init-loaders.ts                       | Collect all dataloaders here.                                                               |
-| **src/graphql**/pubsub.ts                             | Initialize pubsub engine here.                                                              |
-| **src/middlewares**/`<middleware-name>`.middleware.ts | Node Express Middleware files.                                                              |
-| **src/modules**/`<module-name>`/\*                    | Your feature modules.                                                                       |
-| **src/modules**/\_/\*                                 | Reserved module. Contains root schema for graphql to work along with some sample resolvers. |
-| **src/redis**/index.ts                                | Default Redis client is initialized here along with some helpers.                           |
-| **src/shared**/                                       | Anything that's shared (generic) throughout the app should be placed here.                  |
-| **src/utils**/`<utility-name>`.util.ts                | Utility files.                                                                              |
-| **src/app.ts**                                        | Main application file.                                                                      |
-| .dockerignore                                         | Folder and files ignored by Docker.                                                         |
-| .eslintignore                                         | Folder and files ignored by ESLint.                                                         |
-| .eslintrc.js                                          | Linter rules are defined here.                                                              |
-| .gitignore                                            | Folder and files that should be ignored by git.                                             |
-| .huskyrc                                              | Husky config. Git hooks made easy.                                                          |
-| .lintstagedrc                                         | Lint-Staged config. Run commands against staged git files.                                  |
-| .prettierrc                                           | Prettier config. An opinionated code formatter.                                             |
-| codegen.yml                                           | GraphQL Code Generator (file watcher) config file.                                          |
-| docker-compose.yml                                    | Docker compose config file.                                                                 |
-| Dockerfile                                            | `Production` Docker config file.                                                            |
-| Dockerfile.dev                                        | `Development` Docker config file used by `docker-compose`.                                  |
-| gulpfile.ts                                           | Gulp task runner config file.                                                               |
-| tsconfig.json                                         | Contains typescript config for this project.                                                |
-
-**Note:** This project structure makes use of **barrel files**, those **index.ts** you see on most of the folders. Make sure not to forget to export your newly created files to their respective **barrel files (index.ts)** if applicable!
-
 ## Sample Environment File
+
+The app reads the environment variables from a `.env` file in the root folder of the project, if there is one. These are the default values during development, so you only need to add the ones that you want to change:
 
 ```dotenv
 # Make sure to set this to "production" in production environments
-NODE_ENV=
+NODE_ENV=development
 
-# If you want to change the app port. Defaults to 8080.
-PORT=
+# If you want to change the app port
+PORT=8080
 
 # DB Connection URLs
-POSTGRES_CONNECTION_URL=
-REDIS_CONNECTION_URL=
+POSTGRES_CONNECTION_URL=postgresql://postgres:password@localhost:5432/db
+REDIS_CONNECTION_URL=redis://localhost:6379
 
 # SuperTokens
-SUPERTOKENS_CONNECTION_URL=
-SUPERTOKENS_API_KEY=
-SUPERTOKENS_APP_NAME=
-SUPERTOKENS_API_DOMAIN=
-SUPERTOKENS_WEBSITE_DOMAIN=
+SUPERTOKENS_CONNECTION_URL=http://localhost:3567
+SUPERTOKENS_API_KEY=graphql-starter-supertokens-api-key
+SUPERTOKENS_APP_NAME=GraphQL Starter
+SUPERTOKENS_API_DOMAIN=http://localhost
+SUPERTOKENS_WEBSITE_DOMAIN=http://localhost
 ```
 
-See files inside `src/config/*` that uses `process.env`. Those are the environment variables that you can configure.
-
-## Recommended Workflow
-
-### Update your database models in the Prisma Schema
-
-If your feature requires modifications to the database, update the Prisma Schema accordingly then run `pnpm exec prisma migrate dev`.
-
-See [docs](https://www.prisma.io/docs/concepts/components/prisma-migrate/migrate-development-production) if you're unfamiliar with this command.
-
-Since we have `prisma-kysely` configured, this should also generate the corresponding typescript types for your database models and should be usable with Kysely right away for your database queries.
-
-### (Optional) Update the seed script
-
-If you want to seed data, update the seed file at `prisma/seed.ts` accordingly.
-
-### Create/Update the corresponding Zod schema for your database model
-
-Based on your database model changes, make sure to reflect your schema changes as well in the `src/db/schema/index.ts` file.
-
-### Create a folder for your Feature Module
-
-1. Create one under the `src/modules/<module_name>` directory.
-
-### Create a Use Case (and/or Services)
-
-1. Create a use case TS file under your module.
-   - Should be under `src/modules/<module_name>/use-cases/<use_case_name>.use-case.ts`
-2. Create a Zod schema for your DTO.
-3. Infer the DTO type based on the Zod schema for your use case.
-4. Check for auth requirements if applicable.
-5. Validate DTO.
-6. Write your business logic for the use case.
-   - If some operations warrants creating a service, don't hesitate to create one.
-7. Make sure to return an object-like data on your use case functions so that you can easily extend the results if needed.
-   - Unless it's a write operation and is idempotent in nature, then you might not need to return anything.
-
-**Important:**
-
-- Your Interface Layer shouldn't do any DB Operations directly.
-- Use cases should never call another use case. There will be tight coupling if you do that. In the case you decide to change a parameter or behavior on the child use case, the dependent use case would've to adjust accordingly. Instead, create a service that both use cases can use.
-- If you foresee an operation that you think will be reused whether by the same or other modules, put it in a service and let this service be called by the module that wants to use it.
-
-### GraphQL - Create the type definitions for your entity
-
-1. Create a GraphQL file (`.graphql`) under a graphql folder of your module: `src/modules/<module_name>/graphql/`.
-   - The folder structure convention is important. This particular path is being used by GraphQL Code Generator and `graphql-tools/load-files` to locate your type definitions.
-1. Define your GraphQL SDL.
-1. Think in graphs.
-   - Your schema doesn't necessarily have to be a reflection of your database schema.
-
-### GraphQL - Create a factory for your entity type
-
-1. If not yet present, create a new folder named `factories` under `src/modules/<module_name>/`.
-1. Create a factory file under that folder.
-   - Recommended file name should be in the format: `<entity-name>.factory.ts`
-1. Create the main factory function inside the file:
-
-   - Recommended function name should be in the format: `createGQL<graphql-object-type-name>`
-   - Make sure to specify the return type of this function to the equivalent GraphQL Object Type generated by GraphQL Code Generator.
-   - Example:
-
-     ```ts
-     function createGQLUser(user: Selectable<User>): GQL_User {
-       // ...
-     }
-     ```
-
-### GraphQL - Create your resolvers
-
-1. If not yet present, create a new folder named `resolvers` under `src/modules/<module_name>/graphql/`.
-1. Create an `index.ts` file under the folder.
-   - **Note:** This is important as `src/graphql/schema.ts` uses the `index` barrels (TS files) to load the resolvers.
-1. Create the `query/mutation/subscription` resolver file under the folder.
-1. Implement. Refer to the resolvers under `user` for examples.
-
-**Tip:** Keep your resolvers thin by making the business logic layer (use cases) do the actual work and calling those in the resolvers.
-
-If you have enums defined in your GraphQL Schema, most likely you have your own internal values which means you'll have to resolve these enums to match your internal values which, most of the time, are internal enums you use in the app. Simply define the enums under the `src/graphql/enums` directory and make sure to export it on the `index` barrel.
-
-This is also true to scalars at `src/graphql/scalars`.
-
-### REST - Define routes
-
-1. If not yet present, create a new folder named `routes` under `src/modules/<module_name>/`.
-1. Create an `index.ts` file inside that folder.
-   - **Note:** This file will contain all your route definitions (router) for that module.
-   - **Important:** Do not forget to import this router on `app.ts`.
-1. Define the router. See existing index files for examples.
-
-### REST - Define route handlers
-
-1. If not yet present, create a new folder named `handlers` under `src/modules/<module_name>/routes/`.
-1. Create a route handler file under that folder.
-   - Recommended file name should be in the format: `<graphql-object-type-name>.handler.ts`
-1. Implement. Refer to the route handlers under `user` for examples.
-1. Add this route handler to your router.
-   - Make sure to wrap this with the async handler util.
+In production, there are no default values except for `PORT`, so you have to set the others. See the files inside `src/config/*` that use `process.env`.
 
 ## Database Migrations and Seeding
 
-Migrations and Seeding is handled by Prisma. Refer to [docs](https://www.prisma.io/docs/guides/migrate/developing-with-prisma-migrate) on how to work with this.
+Migrations are handled by Kysely. Refer to the [docs](https://kysely.dev/docs/migrations) on how to work with this.
 
-The environment variables (see `src/config/environment.ts` file) are currently configured with consideration to a running Docker container so running the scripts below directly from the Host machine wouldn't work. As you can see from the file, the connection strings are pointing to addresses that based on the Docker containers name (defined in `docker-compose.yml`) and the default Docker Network created from running `docker-compose up` makes this work.
-
-This means you should run the Prisma commands within the Docker container. You can do this in two simple ways, either use _(1)_ the Docker extension from VS Code or _(2)_ do it via CLI by:
-
-First, identify the Container ID:
+### To create a migration
 
 ```bash
-docker ps
+pnpm db:create-migration <name_of_the_migration>
 ```
 
-Then run the following command:
+This creates an empty migration in `src/db/migrations`. There's no schema file to compare against, so you write the changes yourself.
+
+### To run migrations
 
 ```bash
-docker exec -it <container_id> sh
+pnpm db:migrate
 ```
 
-**Tip:** You don't need to supply the entire Container ID, just the first few unique sequence. For example, your target Container ID is `dc123f66554b`. You can just run `docker-exec -it dc sh` and you'll be inside the container.
+This will run the migrations that haven't been run yet and update the generated types in `src/db/types.ts`. If a migration fails, none of them are applied.
 
-Once inside the container, you can run your prisma commands.
+Some things to keep in mind:
 
-### To create a migration and/or run migrations
+- Editing a migration that has already been applied does nothing. While you're still working on it, run `pnpm db:reset` to start over. If others already ran it, create a new migration instead.
+- Migrations run in alphabetical order of their file names and new ones have to come last. If a migration with a later timestamp got merged before yours, rename your file.
+- If you see a "corrupted migrations" error after switching branches, your database has a migration that the current branch doesn't. Run `pnpm db:reset`.
 
-```bash
-pnpm exec prisma migrate dev
-```
-
-This will run database migrations. If there are changes in the Prisma Schema before you run this command, it will create a migration file and you will be prompted for a name for the migration. Make sure to double check the output.
-
-**Important:** If you're not using Docker to run this app, you need to configure the connection strings of the database servers (e.g. Redis, PostgreSQL) via the environment variables.
+**Important:** If you're not using the services from `docker-compose.yml`, you need to configure the connection strings of the database servers (e.g. Redis, PostgreSQL) via the environment variables.
 
 ### To seed the database
 
 ```bash
-pnpm exec prisma db seed
+pnpm db:seed
 ```
 
 **Important:** Make sure to write idempotent seed scripts!
 
-Resetting the database also runs the seed automatically.
+To delete everything in the database, run all migrations again then seed it:
 
 ```bash
-pnpm exec prisma migrate reset
+pnpm db:reset
 ```
 
 ## Session Management with Supertokens
 
 This boilerplate makes use of [SuperTokens](https://supertokens.com/) to handle sessions (with cookies) because security is very hard. The folks from Supertokens know really well what they're doing and it'd be in your best interest to know how this topic should be handled properly. Here are some relevant resources:
 
-- [Stop using JWT for sessions](http://cryto.net/~joepie91/blog/2016/06/19/stop-using-jwt-for-sessions-part-2-why-your-solution-doesnt-work/)
+- [Stop using JWT for sessions](https://web.archive.org/web/20260927025314/http://cryto.net/~joepie91/blog/2016/06/19/stop-using-jwt-for-sessions-part-2-why-your-solution-doesnt-work/)
 - [The best way to securely manage user sessions](https://supertokens.com/blog/the-best-way-to-securely-manage-user-sessions)
 - [Detecting session hijacking using rotating refresh tokens - OSW 2020](https://www.youtube.com/watch?v=6Vzit514kZY&list=PLE5w09cAseKTIFCImkqFbSeYMHPzW7M_f&index=18)
 
-That said, see [SuperTokens docs for specifics](https://supertokens.com/docs/session/introduction).
+That said, see [SuperTokens docs for specifics](https://supertokens.com/docs/post-authentication/session-management/introduction).
 
 ### Unauthenticated requests
 
@@ -376,49 +249,64 @@ When trying this boilerplate and heading to the playground right away to test so
 }
 ```
 
-This is because you're trying to request a resource that requires authentication (and in turn, you'll need a session). See this [issue](https://github.com/cerino-ligutom/GraphQL-Starter/issues/27#issuecomment-1065886375) for implementation details of this boilerplate. Basically, the idea is you need the session cookies to be attached on your requests and this can be done after logging in successfully.
+This is because you're trying to request a resource that requires authentication (and in turn, you'll need a session). See this [issue](https://github.com/cerinoligutom/GraphQL-Starter/issues/27#issuecomment-1065886375) for implementation details of this boilerplate. Basically, the idea is you need the session cookies to be attached on your requests and this can be done after logging in successfully.
 
 You can hit the `/api/v1/auth/login/superadmin` endpoint to login as superadmin and get a session cookie to make requests on the playground. Your access token might expire after some time so you'll need to refresh it. Under normal circumstances, the frontend SDK of Supertokens will handle this for you but since we're working purely on the backend side for this boilerplate, you'll have to clear the cookies manually and then hit the endpoint again.
 
-If sessions with cookies is not an option for you, Supertokens also supports header-based sessions (basically token-based). See [this link](https://supertokens.com/docs/session/common-customizations/sessions/token-transfer-method) for specifics. In the scenario that you're not using any of the Frontend SDK of Supertokens, then refer [here](https://supertokens.com/docs/session/quick-setup/handling-session-tokens#if-not-using-our-frontend-sdk).
+If sessions with cookies is not an option for you, Supertokens also supports header-based sessions (basically token-based). See [this link](https://supertokens.com/docs/post-authentication/session-management/switch-between-cookies-and-header-authentication) for specifics. In the scenario that you're not using any of the Frontend SDK of Supertokens, then refer [here](https://supertokens.com/docs/quickstart?ui=custom#without-the-frontend-sdk).
 
-**Note:** If you're not using Docker to run this app or prefer using Supertokens' Managed Service, make sure to configure the environment variables. See `src/config/supertokens.ts`.
+**Note:** If you're not using the services from `docker-compose.yml` or prefer using Supertokens' Managed Service, make sure to configure the environment variables. See `src/config/supertokens.ts`.
 
-## Naming Convention
+## Testing
 
-### For files and folders
+```bash
+pnpm test             # Runs all tests
+pnpm test login       # Runs the test files with "login" in their path
+pnpm test:unit        # Works without Docker
+pnpm test:integration
+pnpm test:watch       # Reruns the affected tests when you change something
+```
 
-Generally, use `snake-case`.
+### Unit tests
 
-In most cases, we include the file `functionality` in its file name in the format:
+These are in `tests/unit` with one folder per module. Name the file after the one it tests. For example, `tests/unit/user/user.factory.test.ts` tests `user.factory.ts` of the `user` module.
 
-`<file-name>.<functionality>.<extension>`
+### Integration tests
 
-For example:
+These are in `tests/integration`, also with one folder per module. They start the app on a random port and send requests to it. There are two helpers:
 
-- get-users`.use-case`.ts
-- sort-direction`.enum`.ts
-- user`.model`.ts
-- async-handler`.util`.ts
+- `startApp()` starts the app and returns functions to send REST and GraphQL requests, and to log in.
+- `createUser()` adds a user directly to the database.
 
-TypeScript `Interface` and `Type` file names should match their definition name.
+The tests have their own database, Redis and SuperTokens (the `test-*` services in `docker-compose.yml`), so your development data is safe. They're started automatically and keep running afterwards, which makes the next run faster. This stops them together with the development services:
 
-For example:
+```bash
+docker compose --profile test down
+```
 
-| Interface/Type name   | File name                |
-| --------------------- | ------------------------ |
-| `IAccessTokenPayload` | `IAccessTokenPayload`.ts |
-| `IContext`            | `IContext`.ts            |
-| `UniqueID`            | `UniqueID`.ts            |
-| `Maybe`               | `Maybe`.ts               |
+Every test file starts with empty tables, and files run at the same time. Tests in the same file share the database, so create the data you need inside of each test and only check that data. Redis is shared by all files.
 
 ## Deployment
 
 ### **SuperTokens Core**
 
-Read more on the SuperTokens [docs based on your infrastructure](https://supertokens.com/docs/session/quick-setup/core/with-docker).
+Read more on the SuperTokens [docs based on your infrastructure](https://supertokens.com/docs/deployment/self-host-supertokens).
 
-Make sure to configure the [database setup](https://supertokens.com/docs/session/quick-setup/database-setup/postgresql).
+Make sure to configure the [database setup](https://supertokens.com/docs/deployment/self-host-supertokens#4-set-up-the-database).
+
+**Important:** SuperTokens creates its tables in the `public` schema by default. If it shares a database with your app, set `POSTGRESQL_TABLE_SCHEMA` like in `docker-compose.yml` to keep them separate.
+
+### **Database Migrations**
+
+Run the migrations before you start the new version of your app. They're already included in the production image and need the same environment variables as the app:
+
+```bash
+docker run --rm --env-file <env_file> graphql-starter:latest node src/db/migrate.ts
+```
+
+If you're not using Docker, run `node src/db/migrate.ts` on your server instead.
+
+You can run this on every deployment. If there's nothing to migrate, it does nothing. If a migration fails, none of them are applied and it exits with an error so you can stop the deployment.
 
 ### **Node App**
 
@@ -446,52 +334,49 @@ Let your host server pull this image and run it from there.
 
 **Note:** Typically, the `tag` for the image you built should match the `url` to your docker image repository. Refer to your image repository provider for specific details.
 
-**Extra:** If you want to test the image you just built with your local setup, then configure the docker-compose file such that it points to your image instead of building from a Dockerfile. For example:
-
-From:
-
-```yaml
-services:
-  api:
-    build:
-      context: .
-      dockerfile: Dockerfile.dev
-    command: npm start
-    volumes:
-      - .:/usr/src/app
-      - /usr/src/app/node_modules
-    restart: always
-```
-
-To:
+**Extra:** If you want to test the image you just built with your local setup, add it to `docker-compose.yml`. It runs in production mode so it won't start without these environment variables:
 
 ```yaml
 services:
   api:
     # Set it to the image you just built
     image: graphql-starter:latest
-    restart: always
+    ports:
+      - '8080:8080'
+    environment:
+      POSTGRES_CONNECTION_URL: postgresql://postgres:password@db:5432/db
+      REDIS_CONNECTION_URL: redis://redis:6379
+      SUPERTOKENS_CONNECTION_URL: http://supertokens:3567
+      SUPERTOKENS_API_KEY: graphql-starter-supertokens-api-key
+      SUPERTOKENS_APP_NAME: GraphQL Starter
+      SUPERTOKENS_API_DOMAIN: http://localhost
+      SUPERTOKENS_WEBSITE_DOMAIN: http://localhost
 ```
 
-### Build Locally
+### Without Docker
 
-If you're not using Docker, you can still get your hands on the build files. Normally, you'd want this approach if you're deploying to a VPS and have to move the files via FTP manually to your server or you have a cloud provider that accepts node apps where you'll have to provide it your project files with a `package.json` file in the project folder (typically zipped).
+There's no build step so you only need to copy these to your server or cloud provider:
 
-Build the project:
+- `src`
+- `package.json`
+- `pnpm-lock.yaml`
+- `pnpm-workspace.yaml`
+- `.husky/install.mjs`
+
+Then install the production dependencies and start the app with `NODE_ENV` set to `production`:
 
 ```bash
-pnpm build:prod
+export NODE_ENV=production
+
+pnpm install --prod --frozen-lockfile
+pnpm start:prod
 ```
-
-This will create a `build` folder in the project directory which you can deploy.
-
-**Note:** You might need to manually install the dependencies yourself if you're using a VPS. Otherwise, your cloud provider's NodeJS container will typically just need a `package.json` from the root folder and they'll do the installation on every deploy.
 
 ## Pro Tips
 
 - When resolver types are generated by GraphQL Code Generator, the type of the 1st parameter of a **field resolver** is the parent type by default. This is not always true because at runtime, what the parent resolver returns is the actual type/object that will arrive in the field resolver 1st (parent) parameter. In cases like this, you'd need to type assert the parent. See `full-name.query.ts`.
 
-  - Another example for this is let's say we have a `pets` table and a pet has an `ownerId` but in your GraphQL Schema, what you expose is `owner` and not `ownerId`. You won't have access to the `ownerId` in your resolver because GraphQL Code Generator generates what you defined in the schema. You'll have then to type assert in your resolver the type you know you returned.
+  - Another example for this is the owner of a pet. The `pets` table has an `ownerId` but in the GraphQL Schema, what we expose is `owner` and not `ownerId`. You won't have access to the `ownerId` in your resolver because GraphQL Code Generator generates what you defined in the schema. You'll have then to type assert in your resolver the type you know you returned. See `owner.query.ts`.
 
 - If you want to rename a field in your GraphQL Schema:
 
@@ -504,19 +389,16 @@ This will create a `build` folder in the project directory which you can deploy.
 
 - When trying to auto import a GraphQL resolver to its respective index barrel (`index.ts` file), you might notice you're not getting code completion when typing the resolver name in the `export default` object. This is normal because your IDE thinks you're typing the key/property name (remember key-value pair).
 
-- When trying to debug async functions in VSCode and the breakpoints on the inner lines won't hit, try adding `trace: true` to `launch.json` file.
-
-- Generated custom scalars by GraphQL Code Generator are given a type of `any`. As with TypeScript, if you can help it, give it a type/interface then map it to GraphQL Code Generator. You can [read more here](https://graphql-code-generator.com/docs/plugins/typescript#scalars). But basically:
+- Generated custom scalars by GraphQL Code Generator are given a type of `unknown`, so TypeScript won't let you do much with their values. If you can help it, give it a type/interface then map it to GraphQL Code Generator. You can [read more here](https://the-guild.dev/graphql/codegen/plugins/typescript/typescript#scalars). But basically:
 
   1. You define the type/interface in the corresponding scalar file and export it.
-  2. Then map it to GraphQL Code Generator by adding scalars config in `codegen.yml` such that it points to its corresponding scalar file.
-     - Format is: `<Scalar_Name_in_GQL_Schema>: <path_to_custom_type>#<name_of_type>`
-
-- If you're using this repo template with Docker Windows, you'll notice that when you save any file, the watchers aren't reacting. This has something to do with Linux not being able to detect file changes from Windows because the file system events are not being propagated down to Linux. You'll have to resort to polling mechanisms in that case for any tools that watches file changes. I recommend using WSL and developing inside WSL instead.
+  2. Then map it to GraphQL Code Generator by adding it to the `scalars` config in `codegen.yml` such that it points to its corresponding scalar file.
+     - Format is: `<Scalar_Name_in_GQL_Schema>: '<path_to_custom_type>#<name_of_type>'`
+     - Example: `JSON: '\#graphql/scalars/JSON.scalar.ts#JSONValue'`. The first `#` is part of the path so it needs to be escaped.
 
 - If you want to boost your knowledge about GraphQL, I highly recommend reading the e-book: [Production Ready GraphQL](https://book.productionreadygraphql.com/) by Marc-Andre Giroux.
 
-- If you have a use case for File Uploads, I recommend reading [Apollo's blog post](https://www.apollographql.com/blog/backend/file-uploads/file-upload-best-practices/) for options. There used to be a simple example in this boilerplate but has been removed. See [Issue #42](https://github.com/cerino-ligutom/GraphQL-Starter/issues/42) and the associated pull request to see relevant code.
+- If you have a use case for File Uploads, I recommend reading [Apollo's blog post](https://www.apollographql.com/blog/backend/file-uploads/file-upload-best-practices/) for options. There used to be a simple example in this boilerplate but has been removed. See [Issue #42](https://github.com/cerinoligutom/GraphQL-Starter/issues/42) and the associated pull request to see relevant code.
 
 ## Contributing
 
@@ -526,7 +408,16 @@ If something is unclear, confusing, or needs to be refactored, please let me kno
 
 It might not look good to list it here but I think it's important for you to be aware of the issues currently being worked on (and hopefully get a fix from their respective authors/maintainers soon) as you'd still end up with these issues if you were to implement these yourself and use the same dependencies.
 
-- Wrong TypeScript types from Apollo's `graphql-subscriptions` vs `graphql-codegen`. [More info.](https://github.com/cerino-ligutom/GraphQL-Starter/issues/20#issuecomment-978072791)
+- **ioredis v6** - `graphql-redis-subscriptions` only lists v5 as supported. See the `overrides` in `pnpm-workspace.yaml`.
+- **oxlint-tsgolint v7.1** - Its x64 build for Linux [doesn't run on Alpine](https://github.com/oxc-project/tsgolint/issues/1625) and [crashes on older CPUs](https://github.com/oxc-project/tsgolint/issues/1627).
+- **TypeScript v7** - `kysely-codegen` [doesn't support it yet](https://github.com/RobinBlomberg/kysely-codegen/issues/327). This only matters if you use its `overrides` or `typeMapping` options, because the generated types will then miss imports. To fix that, let it use v6 in `pnpm-workspace.yaml`:
+
+  ```yaml
+  packageExtensions:
+    kysely-codegen:
+      dependencies:
+        typescript: ^6.0.3
+  ```
 
 ## License
 
