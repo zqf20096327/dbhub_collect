@@ -4386,5 +4386,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "30be532f7261": {
+  "identity": {
+   "one_liner": "基于 Nx monorepo 的 NestJS+Fastify 多租户应用样板，内置 DDD/CQRS 与安全流水线。",
+   "review": "该项目是一个 NestJS 12 + Fastify 5 + Nx 24 的 monorepo 样板，面向需要搭建生产环境的 Node.js 后端团队。它将 API、worker、scheduler、migration 四个可运行服务放在同一工作区，采用 DDD/CQRS 目录结构，通过 @nx/enforce-module-boundaries 在 CI 中拦截跨上下文引用。技术栈包含 Prisma 7、PostgreSQL 行级安全、BullMQ、Better Auth cookie 会话，部署方式为 Docker Compose，安装通过 gen-env.sh 脚本生成环境变量。",
+   "highlights": [
+    "在同一 Fastify 实例上提供 REST (OpenAPI/Swagger)、GraphQL (Mercurius) 和 Socket.io 三种接口，通过 Redis pub/sub 支持跨节点广播",
+    "包含事务发件箱（transactional outbox）模式，将领域事件接入 BullMQ 持久化任务，并提供经管理员鉴权的 Bull Board 界面",
+    "内置五层安全流水线（Gitleaks、OSV-Scanner、Semgrep、Trivy、Cosign），在本地脚本和 CI 中运行；生产镜像附带 SBOM 与 SLSA 来源证明"
+   ],
+   "use_cases": [
+    "需要多租户隔离的 SaaS 后端起点，依赖 PostgreSQL 行级安全与 Better Auth 租户自助功能（角色、团队、邀请、会话吊销）",
+    "需要事件驱动后台处理的系统，使用 BullMQ 队列、cron 调度服务和事务发件箱",
+    "需要集成可观测性栈的项目，通过 OpenTelemetry、Sentry、Prometheus /metrics 和 pino 结构化日志实现"
+   ]
+  },
+  "sha": "30be532f7261",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

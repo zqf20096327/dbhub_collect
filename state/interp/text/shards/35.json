@@ -3871,5 +3871,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4d0c482dae12": {
+  "identity": {
+   "one_liner": "基于语法树的 SQL 防火墙，校验并重写 LLM 生成的 SQL",
+   "review": "sqlguardllm 是面向 LLM 应用与 Text-to-SQL 场景的 SQL 防火墙，部署在模型与数据库之间。它用 sqlglot 解析语句并在语法树上判定：仅放行只读语句、白名单表列、按用户行过滤与行数上限，执行的是从验证树重新生成的 SQL。可嵌入代码或以只读 MCP 服务器运行，支持 30+ 方言，仅保护已命名列。",
+   "highlights": [
+    "基于 sqlglot 解析的语法树做判定，拒绝无法解析的 SQL，并从验证后的树重新生成执行语句",
+    "提供只读 MCP 服务器及 PyPI、npm、NuGet 上的发行包，并有 LangChain 社区集成包",
+    "支持 30+ SQL 方言的只读校验、列/表白名单、按用户行过滤注入、行数限制与逐条审计事件"
+   ],
+   "use_cases": [
+    "为 Text-to-SQL 或数据代理在执行前校验和重写模型生成的 SQL",
+    "作为 MCP 服务器为 Claude Desktop、Cursor、VS Code 等客户端提供只读查询工具",
+    "对白名单外的敏感列与表实施访问控制，并留存含违规代码与脱敏 SQL 的审计日志"
+   ]
+  },
+  "sha": "4d0c482dae12",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6937452a584a": {
+  "identity": {
+   "one_liner": "跨 BungeeCord/Velocity 群组的 Minecraft 玩家数据同步插件",
+   "review": "MC Data Bridge 是一个同时运行于后端服务器与代理端的混合插件，将玩家库存、血量、经验、药水效果、成就等数据存入 MySQL/MariaDB 以在多服务器间同步。每个后端需配置唯一 server-id 和 security.seed；它通过分布式锁 fencing token 防止延迟服务器覆盖数据，并提供 invsee/endersee 查看离线玩家物品的命令。",
+   "highlights": [
+    "同步血量、饥饿、经验、库存、盔甲、药水效果、末影箱、成就、统计、PDC 元数据等玩家数据",
+    "使用单调递增 lock_version 令牌拒绝过期服务器的写入，保存过程在单个数据库事务内完成",
+    "提供 /databridge inspect/invsee/endersee 命令以只读或编辑模式查看玩家库存与末影箱"
+   ],
+   "use_cases": [
+    "运行 BungeeCord 或 Velocity 代理的多服务器 Minecraft 网络，需要在服务器间保留玩家进度",
+    "管理员需要查看或编辑离线或跨服玩家的库存与末影箱",
+    "使用 Folia 区域化多线程模型的服务器需要兼容的同步方案"
+   ]
+  },
+  "sha": "6937452a584a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

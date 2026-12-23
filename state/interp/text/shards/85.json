@@ -4046,5 +4046,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d1200fd4b425": {
+  "identity": {
+   "one_liner": "基于 migrant_lib 的 Rust 数据库迁移管理 CLI，支持 PostgreSQL/SQLite/MySQL",
+   "review": "migrant 是一个迁移管理命令行工具，底层为 migrant_lib。迁移文件存放在项目 migrations/ 目录下，配置由 Migrant.toml 提供，已应用的迁移记录在 __migrant_migrations 表中。提供 init、new、apply、redo、status、repair、check 等命令，并可通过 migrant_lib 在项目中嵌入使用。支持 env: 前缀从环境变量读取配置，默认每个迁移在单个事务中执行，可用 -- migrant:no-transaction 注释关闭。提供二进制发布、Docker 镜像和 crates.io 源码安装。",
+   "highlights": [
+    "支持 postgres、sqlite、mysql 三种后端，postgres/mysql 可启用 rustls TLS，连接配置可经 env: 前缀与 .env 文件读取",
+    "默认将每个迁移与其记录行置于同一事务执行，迁移文件内可用 -- migrant:no-transaction 注释按方向关闭事务",
+    "提供 CLI 与库两种使用方式，migrant_lib 可将迁移管理嵌入项目；支持 self update、shell 补全与 Docker 运行"
+   ],
+   "use_cases": [
+    "需要以命令行方式管理 PostgreSQL/SQLite/MySQL 项目迁移文件的团队",
+    "需要通过库方式在 Rust 项目代码中嵌入迁移管理的开发者",
+    "需要静态二进制（musl）或 Docker 镜像在 CI/部署环境中执行迁移的场景"
+   ]
+  },
+  "sha": "d1200fd4b425",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f9a4ad2fb39b": {
+  "identity": {
+   "one_liner": "单用户自托管 RSS 阅读器，静态 Rust 二进制加 SQLite 与嵌入式 Svelte UI",
+   "review": "NanoRSS 是面向单人使用的自托管 RSS 阅读器，由一个静态 Rust 二进制、一个 SQLite 文件和一个容器组成。所有出站请求经统一的 safehttp 客户端并校验 SSRF 与 DNS rebinding，HTML 经白名单净化后入库；数据存于本地 ./data（SQLite WAL 不支持 NFS/SMB），通过 docker compose 部署并以日志中的一次性 token 建号。",
+   "highlights": [
+    "单个静态 musl 二进制与 distroless 容器镜像，支持 HTTP/HTTPS/SOCKS5 代理并按订阅源覆盖，代理失效时不回退直连",
+    "抓取支持 SSRF/DNS rebinding 校验、ETag 条件请求、自适应间隔与指数退避；支持 GitHub 仓库的 Releases/Commits/Tags 作为订阅源",
+    "提供全文抓取提取、简繁中文转换、对接 Azure/OpenAI 兼容/Anthropic API 的翻译，以及无 JavaScript 的公开页面并输出 RSS/Atom/JSON Feed/OPML"
+   ],
+   "use_cases": [
+    "在个人服务器或 NAS 上以 Docker Compose 部署单人 RSS 阅读器",
+    "通过 owner/repo 订阅 GitHub 仓库的发布、提交或标签动态",
+    "将选定的订阅源发布为只读公开页面及其 RSS/Atom/JSON Feed"
+   ]
+  },
+  "sha": "f9a4ad2fb39b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b7c4b25398b": {
+  "identity": {
+   "one_liner": "SQL 生态资源清单，收录数据库、工具、驱动、ORM 与学习资源",
+   "review": "该项目是一个awesome类清单仓库，按分类整理 SQL 相关资源链接，涵盖数据库（如 PostgreSQL、SQLite、TiDB）、GUI 客户端、CLI 工具、扩展、多语言驱动、ORM 与查询构建器、SQL 格式化工具及学习资源。供需要查找 SQL 生态工具或入门学习的人检索使用，贡献须遵循 CONTRIBUTING.md 规范，许可证为 CC0。",
+   "highlights": [
+    "收录 8 个 SQL 数据库条目，含分布式与 OLAP 类数据库链接",
+    "按 GUI 客户端、CLI、扩展、驱动（JS/Python/Go/Rust）、ORM、lint 工具、学习资源等分类整理",
+    "列出多门浏览器端交互式 SQL 学习与练习资源"
+   ],
+   "use_cases": [
+    "查找某类 SQL 数据库、客户端或驱动工具的入口链接",
+    "按语言（JS/Python/Go/Rust）检索对应 ORM 或查询构建器",
+    "为 SQL 入门或面试练习寻找在线学习资源"
+   ]
+  },
+  "sha": "3b7c4b25398b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

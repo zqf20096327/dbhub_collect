@@ -4129,5 +4129,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3b6bb193d503": {
+  "identity": {
+   "one_liner": "嵌入式的本地优先向量数据库，以 SQLite 持久化加 FAISS 索引实现向量检索。",
+   "review": "ToucanDB 是一个以 Python 包（pip install toucandb，需 Python 3.10+）分发的嵌入式向量数据库引擎，用于存储、索引和检索高维向量，面向 RAG、语义搜索和应用记忆场景。它以 SQLite（WAL 模式）为权威存储、FAISS 为搜索索引，无需独立服务器，同一时刻仅允许一个进程持有数据库目录，第二个持有者会快速失败。当前为 2.x beta，不提供 HTTP、认证、多租户，也无事务性元数据二级索引。",
+   "highlights": [
+    "支持 cosine、点积、欧氏距离三种相似度，提供 flat 精确检索与 HNSW、IVF 近似索引",
+    "SQLite WAL 存储配合原子批量写入，崩溃后按代数校验自动确定性重建 FAISS 快照",
+    "内置无额外依赖的 RAG 管线，含分块、命名空间隔离、来源归属与注入式生成器"
+   ],
+   "use_cases": [
+    "桌面工具、本地代理、私有 RAG 等单进程持有本地数据的场景",
+    "作为组件嵌入应用自身进程的评估管线与应用记忆",
+    "多进程/多设备共享实时索引时，置于应用 API 之后的单一持有者后端"
+   ]
+  },
+  "sha": "3b6bb193d503",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

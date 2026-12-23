@@ -4612,5 +4612,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3adcd5d43aaf": {
+  "identity": {
+   "one_liner": "自托管单用户基础设施费用面板，经 API 自动同步主机商余额与账单",
+   "review": "Infra Billing Panel 是一个自托管的单用户基础设施支出记录面板，覆盖 VPS、独服、域名、CDN、对象存储等费用。面板通过主机商 API 定时同步余额、资源列表与扣费日期，生成每日余额快照、多币种分析与未来支出预测；无 API 的服务商可手动录入。技术栈为 NestJS + PostgreSQL + Prisma 与 React 19，以单一 Docker 镜像部署，需前置带 TLS 的反向代理方可登录。",
+   "highlights": [
+    "支持约 40 家带 API 的主机商自动同步余额、服务列表与扣费日期，并对无 API 服务商提供手动录入",
+    "提供多币种记账与按基准货币折算（支持俄罗斯央行汇率或手动汇率）、按服务商/国家/类型/币种的费用分析、支出预测与 Telegram 通知",
+    "安全机制包含 AES-256-GCM 加密存储服务商令牌、密码/passkey/Telegram 三种登录方式，并暴露 REST API 与 MCP 服务器用于程序化访问"
+   ],
+   "use_cases": [
+    "集中管理分散在多家主机商的服务器、域名、CDN 等资源的余额与续费日期",
+    "跟踪多币种基础设施支出并预测未来扣费、接收低余额与同步失败的 Telegram 提醒",
+    "通过 REST API 或 MCP 客户端以编程方式读取费用、余额并触发同步"
+   ]
+  },
+  "sha": "3adcd5d43aaf",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3911fefb3ef2": {
+  "identity": {
+   "one_liner": "BC 省法律实体与资产注册系统，基于 Flask 与 Vue 的注册服务",
+   "review": "Legal Entities and Asset Registry（LEAR）是 BC Registry 体系下的法律实体与资产登记项目，采用 Python3/Flask 提供后端 API，Vue/Vuetify 构建前端，PostgreSQL 存储数据，并通过 NATS Streaming 处理队列消息。仓库采用 uv 工作区管理多个 Python 成员（legal-api、queue_services、gcp-jobs 等），共享统一虚拟环境与 uv.lock 锁定依赖；部分项目（如 furnishings、colin-api）仍使用 Poetry。README 主要记录 Python 工作区的开发流程。",
+   "highlights": [
+    "Python 部分组织为单一 uv 工作区，uv.lock 统一锁定全部成员依赖，成员共享仓库根目录的 .venv",
+    "包含 legal-api（Flask 应用）、queue_services 队列服务、gcp-jobs 定时任务及 python/common 共享库",
+    "每个成员配有独立 ruff 配置，支持 uv run pytest、ruff check 与 Docker 根目录构建"
+   ],
+   "use_cases": [
+    "法律实体与资产的注册、登记信息管理场景",
+    "需要 API 服务与异步队列处理配合的业务登记流程",
+    "多 Python 服务共享依赖与公共库的 monorepo 开发与 CI 流程"
+   ]
+  },
+  "sha": "3911fefb3ef2",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "adf7e60a561b": {
+  "identity": {
+   "one_liner": "自托管的单用户多邮箱网页邮件客户端，单个 Go 二进制运行，数据存本地。",
+   "review": "Epistra 是一款自托管、面向单用户多邮箱的网页邮件客户端，可连接 Gmail、Outlook/Microsoft 365（OAuth）及通用 IMAP/SMTP 账户。程序为内嵌 Svelte SPA 的单个 Go 二进制，数据默认存 SQLite 或 PostgreSQL。通过 Docker Compose 或源码构建运行，首次启动由日志中的设置码引导初始化；数据库引擎在初始化后不可更改。",
+   "highlights": [
+    "支持 Gmail、Microsoft Graph（OAuth）与通用 IMAP/SMTP 账户，统一收件箱、会话线程与按邮箱文件夹/过滤器",
+    "本地存储除 Junk/Trash 外各文件夹的完整邮件头以支持即时索引搜索，也可切换到服务商远程全文搜索",
+    "内置 MCP 端点 /mcp，通过带 read/triage/compose/send 权限范围的 bearer token 向 MCP 客户端暴露邮件工具"
+   ],
+   "use_cases": [
+    "在自托管服务器上聚合 Gmail、Outlook 及 IMAP/SMTP 多个邮箱的统一收件",
+    "需要远程内容默认阻断、按站点/发件人/域名设置例外并管理订阅退订的邮件阅读环境",
+    "通过 ntfy、webhook 或 Web Push 做新邮件通知路由，或用 MCP 工具让客户端程序操作邮件"
+   ]
+  },
+  "sha": "adf7e60a561b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

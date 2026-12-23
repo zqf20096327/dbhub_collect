@@ -58544,5 +58544,3238 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "bc237b9a4628+2": {
+  "fn": "highflame-ai/zeroid",
+  "clean_ver": "2",
+  "raw_lines": 29,
+  "ops": [
+   [
+    "replace",
+    0,
+    29,
+    0,
+    2,
+    [
+     "ZeroID ",
+     " Identity Infrastructure for Autonomous Agents "
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    2,
+    3
+   ],
+   [
+    "replace",
+    30,
+    31,
+    3,
+    25,
+    [
+     " Issue short-lived agent credentials · Delegate between agents · Attest · Revoke in real-time",
+     "",
+     " OAuth 2.1 &middot; WIMSE/SPIFFE &middot; RFC 8693 delegation &middot; Developer SDKs",
+     "",
+     " <a href=\"https://github.com/highflame-ai/zeroid/actions/workflows/release.yml\">",
+     " CI",
+     " </a>",
+     " <a href=\"https://goreportcard.com/report/github.com/highflame-ai/zeroid\">",
+     " Go Report Card",
+     " </a>",
+     " <a href=\"https://github.com/highflame-ai/zeroid/releases\">",
+     " Latest Release",
+     " </a>",
+     " <a href=\"https://pkg.go.dev/github.com/highflame-ai/zeroid\">",
+     " Go Reference",
+     " </a>",
+     " <a href=\"https://github.com/highflame-ai/zeroid/blob/main/LICENSE\">",
+     " License",
+     " </a>",
+     " <a href=\"https://discord.gg/zeroid\">",
+     " Discord",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    40,
+    25,
+    34
+   ],
+   [
+    "replace",
+    40,
+    41,
+    34,
+    35,
+    [
+     "The OpenID Foundation's October 2025 whitepaper on Identity Management for Agentic AI identifies this as the industry's most urgent unsolved problem: *\"User impersonation by agents should be replaced by delegated authority. True delegation requires explicit 'on-behalf-of' flows where agents prove their delegated scope while remaining identifiable as distinct from the user they represent.\"*"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    60,
+    35,
+    54
+   ],
+   [
+    "replace",
+    60,
+    66,
+    54,
+    55,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    74,
+    55,
+    63
+   ],
+   [
+    "replace",
+    74,
+    75,
+    63,
+    64,
+    [
+     "||Service Accounts|OAuth/OIDC|ZeroID|"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    64,
+    65
+   ],
+   [
+    "replace",
+    76,
+    84,
+    65,
+    73,
+    [
+     "|Per-agent identity|❌ Shared|✅|✅|",
+     "|Agent-specific metadata (type, framework, version)|❌|❌|✅|",
+     "|On-behalf-of (OBO) delegation chain|❌|❌|✅ RFC 8693|",
+     "|Scope attenuation at each delegation step|❌|❌|✅|",
+     "|Delegation depth enforcement|❌|❌|✅|",
+     "|Real-time revocation with cascade|❌|❌|✅ CAE / SSF signals|",
+     "|Autonomous workflows (no human in the loop)|❌|❌|✅|",
+     "|Open source, standards-based|❌|Partial|✅|"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    92,
+    73,
+    81
+   ],
+   [
+    "replace",
+    92,
+    97,
+    81,
+    86,
+    [
+     "- **DPoP Sender-Constrained Tokens** — RFC 9449. Clients may attach a `DPoP` proof JWT to any `/oauth2/token` call; the issued token then carries `cnf.jkt` and `token_type: \"DPoP\"`. Proof replay is blocked by an atomic `dpop_jti` upsert (DB primary key — no pre-check race). Resource servers retrieve `cnf` via introspection and validate the per-request proof themselves. Full reference: `docs/dpop-and-dcr.md`.",
+     "- **Dynamic Client Registration** — RFC 7591 (`POST /oauth2/register`) gated by an initial access token with the `client:register` scope, plus RFC 7592 management (`GET`/`PUT`/`DELETE /oauth2/register/{client_id}`) authenticated by a one-shot `registration_access_token` (bcrypt-hashed at rest, constant-time lookup). Internal admin-registered clients remain isolated from DCR — the delete path refuses to touch `registration_source = 'internal'`. Full reference: `docs/dpop-and-dcr.md`.",
+     "- **Scope ceilings** — an identity's `allowed_scopes` is the absolute ceiling of the scopes its tokens can carry (the RFC 7591 client `scope` equivalent); credential policies are reusable bundles that only narrow within it. Every grant intersects the request with every layer that restricts, token exchange narrows at each hop, and a grant whose layers leave nothing is refused rather than minted without scopes. Full reference: `docs/scope-ceilings.md`.",
+     "- **Identities registered by identities** — when the embedding service's `AdminAuth` layer marks an admin request as made by a registered identity acting as itself (`zeroid.WithCallerIdentity`), the identities that request registers become its children: they record `parent_identity_id`, take its owner and, unless the request names its own, what it and its token hold for `allowed_scopes` and its credential policy, can hold no scope, policy, `trust_level` or lifetime beyond its own and its token's, receive no token, and have no token that speaks for them exchanged or reported active, while any identity above them is not active, and are deactivated, with their keys and tokens revoked, whenever it is. List a parent's children with `?parent_identity_id=`, and a request marked that way changes only the caller's own children and can stop but never restart them (`Server.IsRegisteredBy` answers the same question for an embedder's own routes). Full reference: `docs/identity-tree.md`.",
+     "- **Client ID Metadata Documents (CIMD)** — `draft-ietf-oauth-client-id-metadata-document`, the MCP Authorization 2026-07-28 preferred default. An agent onboards with **zero pre-registration** by using a stable `https://` URL as its `client_id`; on the `authorization_code` + PKCE flow ZeroID fetches the JSON metadata document that URL publishes, validates it (self-reference match, `redirect_uris` allow-list, `token_endpoint_auth_method` of `none` or `private_key_jwt`), and treats it as an ephemeral client — public PKCE, or key-authenticated against the key set the document publishes — nothing is persisted. The fetch reuses the same DNS-rebinding-safe SSRF-guarded HTTP client as attestation/CIBA (private/loopback/metadata ranges blocked, 5 KiB size cap, timeout), with an optional `allowed_domains` allowlist. Advertised as `client_id_metadata_document_supported` in AS metadata. On by default. Full reference: `docs/cimd.md`."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    98,
+    86,
+    87
+   ],
+   [
+    "replace",
+    98,
+    100,
+    87,
+    89,
+    [
+     "- **Rich Authorization Requests (RAR)** — RFC 9396. Agents can attach a typed `authorization_details` JSON array to a CIBA `/oauth2/bc-authorize` call describing exactly what is being authorized at finer granularity than `scope` — e.g. `{\"type\": \"tool_call\", \"tool\": \"transfer_funds\", \"amount\": 50000}`. The `BackchannelNotifier` receives the parsed typed slice so the approver UX can render a per-action prompt instead of \"approve this scope.\" Per-type schema validation is opt-in via `Server.RegisterAuthorizationDetailValidator(typ, fn)`. JSON and form-encoded bodies both supported. Rejections map to the RFC 9396 `invalid_authorization_details` OAuth error code. Full reference: `docs/rar.md`.",
+     "- **On-Behalf-Of (OBO) Delegation** — RFC 8693 token exchange with automatic scope attenuation at each hop, delegation depth tracking, and cascade revocation when any upstream credential is revoked. Under the `rfc8693` token profile, `sub` stays the person or workload the chain acts for at every hop and the nested `act` claim carries every agent in it, current one outermost, closing the auditability gap that plagues shared service accounts. See Token profiles."
+    ]
+   ],
+   [
+    "equal",
+    100,
+    103,
+    89,
+    92
+   ],
+   [
+    "replace",
+    103,
+    107,
+    92,
+    96,
+    [
+     "- **Attestation Framework** — Pluggable verifiers behind a fail-closed contract: software, platform, and hardware attestation elevate trust levels before credentials are issued. Ships with an OIDC verifier (GitHub Actions, GCP Workload Identity, Kubernetes projected SA tokens, etc.) plus per-tenant `AttestationPolicy` for issuer allowlisting and claim binding. Full reference: `docs/attestation.md`.",
+     "- **Trusted issuers** — agents registered in a customer IdP reach ZeroID with the IdP's own tokens: an ID-JAG redeemed with `jwt-bearer`, or the person's OpenID Connect ID token exchanged by the agent it was issued to (RFC 8693, `private_key_jwt` only, positively an ID token). Issuers are per-account rows (`federation.issuer_store: db`) of kind `person` or `workload`, read live on every grant, with credential bindings that map the agent to its own identity, the tenant derived rather than requested, adopted agents only, and a hook (`Server.SetFederatedPersonResolver`) that maps the IdP person to the deployer's user. Standalone deployments keep the static `external_issuers` list. Full reference: `docs/external-issuers.md`; a mock IdP for local runs is `cmd/zeroid-mockidp`.",
+     "- **Workload Authorization Grant** — `draft-carleton-workload-authz-grant`. An agent platform's Workload Identity Provider signs a JWT (`typ` `oauth-wag+jwt`) for one agent, and the agent redeems it on the `jwt-bearer` grant with no client registration and no secret. The WIP is trusted once as a workload issuer row; agents are bound, or adopted on their first grant through first contact. Single use, no refresh token, and the token never outlives the grant. The same grant also enrolls a key at the AAuth Agent Provider. Advertised as `urn:ietf:params:oauth:grant-profile:wag`. Full reference: `docs/workload-authorization-grant.md`.",
+     "- **AAuth Agent Provider** — AAuth (`draft-hardt-oauth-aauth-protocol-11`), off by default. A workload trades its platform identity token (Kubernetes service account, AWS STS, Google Cloud, SPIFFE) at `POST /ap/token` for an AAuth agent token bound to a key it holds, with no API key or client secret anywhere. Requests are signed with RFC 9421 HTTP Message Signatures; sub-agents (`/ap/subagent`) and two-key refresh (`/ap/refresh`) are supported, and the bridge grant exchanges an agent token for a DPoP-bound OAuth token for one resource, for MCP servers and other OAuth-only resources. Agent tokens carry the agent's person server (`ps`) and are revoked there when ZeroID revokes them. Interop-tested against aauth-go. Full reference: `docs/aauth/agent-provider.md`; walkthrough: `examples/aauth`."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    96,
+    97
+   ],
+   [
+    "delete",
+    108,
+    110,
+    97,
+    97
+   ],
+   [
+    "equal",
+    110,
+    115,
+    97,
+    102
+   ],
+   [
+    "replace",
+    115,
+    116,
+    102,
+    103,
+    [
+     "|Flow|Grant Type|Human in the loop?|Description|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    103,
+    104
+   ],
+   [
+    "replace",
+    117,
+    127,
+    104,
+    114,
+    [
+     "|**Fully autonomous agent**|`api_key`|No|Agent acts entirely on its own. Token carries `sub` (agent WIMSE URI) and `owner_user_id` (who provisioned it). There is no `act`: the key's creator is not acting.|",
+     "|**Human authorizes once, agent runs autonomously**|`authorization_code` (PKCE)|At registration only|A human authenticates via OAuth and authorizes the client. Token carries `sub` = the user's ID and `client_id` = the client. There is no `act` on this root token: the client becomes the first actor when it exchanges the token onward.|",
+     "|**Agent acting on its own assertion**|`jwt_bearer` (RFC 7523)|No|Agent presents a JWT signed with its own registered key. Token carries `sub` = the agent's WIMSE URI and no `act`. (An enterprise ID-JAG redeemed on the same grant instead carries `sub` = the IdP user.)|",
+     "|**Orchestrator → sub-agent delegation**|`token_exchange` (RFC 8693)|No|Orchestrator delegates a subset of its own scope to a sub-agent. Sub-agent proves its identity via a signed JWT assertion. ZeroID enforces scope intersection — sub-agent cannot receive more than the orchestrator holds. `client_id` is the sub-agent. `sub` stays the chain's principal and `act.sub` is the sub-agent.|",
+     "|**Multi-hop agent chain**|`token_exchange` chained|No|Sub-agent delegates further to a tool agent (depth 2), and so on. `delegation_depth` increments at each hop. `CredentialPolicy.max_delegation_depth` caps how far the chain can go. `act` nests every agent in the chain, current one outermost (capped at 16); the full lineage is also in the `parent_jti` chain the delegation API walks.|",
+     "|**Service-to-service (no user context)**|`client_credentials`|No|Agent authenticates as itself with no user association. Used for background jobs, scheduled tasks, and internal services where no human delegation chain exists.|",
+     "|**Long-running / async agent**|`refresh_token`|No|Agent refreshes its access token without re-authenticating. Used for agents executing multi-day workflows where the original access token would otherwise expire.|",
+     "|**Out-of-band user approval**|`urn:openid:params:grant-type:ciba` (OpenID CIBA Core 1.0)|Yes, asynchronous|Agent calls `/oauth2/bc-authorize` with `login_hint` + `binding_message`. The deployer's `BackchannelNotifier` prompts the user out-of-band (email, Slack, mobile push). User approves or denies. Agent retrieves the token via poll, ping callback, or push delivery. Token `sub` = approving user; `backchannel_client_id` identifies the initiating agent.|",
+     "|**Agent vouched for by its platform**|`jwt_bearer` with a Workload Authorization Grant (`typ` `oauth-wag+jwt`)|No|The platform that runs the agent signs a grant for it; ZeroID trusts the platform once and maps the agent's `sub` to its identity, or adopts it on first contact. Token carries `sub` = the agent's WIMSE URI and `grant_profile` = the WAG profile. See `docs/workload-authorization-grant.md`.|",
+     "|**Workload with no stored secret (AAuth)**|`POST /ap/token`, then the `urn:highflame:params:oauth:grant-type:aauth-agent-token` bridge for OAuth resources|No|The workload presents its platform identity token in a request signed with its own key and gets an AAuth agent token bound to that key. AAuth resources verify it against ZeroID's published keys; OAuth-only resources get a DPoP-bound token through the bridge. See `docs/aauth/agent-provider.md`.|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    128,
+    114,
+    115
+   ],
+   [
+    "replace",
+    128,
+    129,
+    115,
+    116,
+    [
+     "**Revocation works across all flows.** A single `revoke` call on any token in a chain invalidates it and everything downstream, in real time. (An AAuth agent token is revoked by its credential through the admin API, not at the RFC 7009 endpoint; see `docs/aauth/agent-provider.md`.)"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    134,
+    116,
+    121
+   ],
+   [
+    "replace",
+    134,
+    135,
+    121,
+    122,
+    [
+     "||`rfc8693`|"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    122,
+    123
+   ],
+   [
+    "replace",
+    136,
+    142,
+    123,
+    129,
+    [
+     "|`sub` on an exchanged token|the principal the whole chain acts for — a person or the root workload — fixed at every hop (RFC 8693 §4.1)|",
+     "|`act`|nested agents, current one outermost; the person is never an actor|",
+     "|`principal_type`|`user`, `workload`, or `unknown` for a chain whose principal predates recording it|",
+     "|Actor attributes (`identity_type`, `trust_level`, `external_id`) on an exchanged token|inside the outermost `act`|",
+     "|`scope` (RFC 9068 space-delimited string)|present beside `scopes`|",
+     "|api-key tokens|no `act`|"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    148,
+    129,
+    135
+   ],
+   [
+    "delete",
+    148,
+    150,
+    135,
+    135
+   ],
+   [
+    "equal",
+    150,
+    160,
+    135,
+    145
+   ],
+   [
+    "replace",
+    160,
+    161,
+    145,
+    146,
+    [
+     "Prefer a runnable walkthrough after installing the SDK? Open the ZeroID Quickstart notebook for an end-to-end demo covering agent registration, OAuth client credentials, agent-to-agent delegation, token introspection and revocation, credential policies, and CAE signals."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    162,
+    146,
+    147
+   ],
+   [
+    "replace",
+    162,
+    163,
+    147,
+    148,
+    [
+     "Building on LangGraph? Open the Confused Deputy notebook to register two agents, build a delegation chain, and watch an injected payroll command reach the model and still fail at the tool boundary — because the token it holds cannot authorize the write."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    164,
+    148,
+    149
+   ],
+   [
+    "replace",
+    164,
+    165,
+    149,
+    150,
+    [
+     "Mapping ZeroID to the ODIS draft (CoSAI/OASIS WS4)? The role-capability statement grades every Layer 1–2 requirement against code and tests, and the ODIS walkthrough notebooks run the same story — Agent Registration Record → Agent Runtime Credential → Delegation Record → cascade revocation — against a local instance with real outputs."
+    ]
+   ],
+   [
+    "equal",
+    165,
+    175,
+    150,
+    160
+   ],
+   [
+    "replace",
+    175,
+    176,
+    160,
+    161,
+    [
+     "Or use `https://auth.highflame.ai` (hosted — sign up free →)."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    185,
+    161,
+    170
+   ],
+   [
+    "delete",
+    185,
+    187,
+    170,
+    170
+   ],
+   [
+    "equal",
+    187,
+    195,
+    170,
+    178
+   ],
+   [
+    "replace",
+    195,
+    197,
+    178,
+    179,
+    [
+     " Python "
+    ]
+   ],
+   [
+    "equal",
+    197,
+    207,
+    179,
+    189
+   ],
+   [
+    "replace",
+    207,
+    211,
+    189,
+    190,
+    [
+     " TypeScript "
+    ]
+   ],
+   [
+    "equal",
+    211,
+    220,
+    190,
+    199
+   ],
+   [
+    "delete",
+    220,
+    222,
+    199,
+    199
+   ],
+   [
+    "equal",
+    222,
+    224,
+    199,
+    201
+   ],
+   [
+    "replace",
+    224,
+    226,
+    201,
+    202,
+    [
+     " Python "
+    ]
+   ],
+   [
+    "equal",
+    226,
+    231,
+    202,
+    207
+   ],
+   [
+    "replace",
+    231,
+    241,
+    207,
+    208,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    243,
+    208,
+    210
+   ],
+   [
+    "replace",
+    243,
+    247,
+    210,
+    211,
+    [
+     " TypeScript "
+    ]
+   ],
+   [
+    "equal",
+    247,
+    252,
+    211,
+    216
+   ],
+   [
+    "replace",
+    252,
+    258,
+    216,
+    217,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    259,
+    217,
+    218
+   ],
+   [
+    "delete",
+    259,
+    261,
+    218,
+    218
+   ],
+   [
+    "equal",
+    261,
+    270,
+    218,
+    227
+   ],
+   [
+    "replace",
+    270,
+    271,
+    227,
+    228,
+    [
+     "The SDK does not currently ship a JWT-assertion helper, so the snippets below define `generate_ec_keypair` and `build_jwt_assertion` inline. A production-grade Python reference (with the same DER → IEEE P1363 signature conversion required by ES256) lives at `examples/openclaw/agent-identity-sidecar.py:450`."
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    228,
+    229
+   ],
+   [
+    "replace",
+    272,
+    274,
+    229,
+    230,
+    [
+     " Python "
+    ]
+   ],
+   [
+    "equal",
+    274,
+    279,
+    230,
+    235
+   ],
+   [
+    "replace",
+    279,
+    346,
+    235,
+    236,
+    [
+     "…（67 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    348,
+    236,
+    238
+   ],
+   [
+    "replace",
+    348,
+    352,
+    238,
+    239,
+    [
+     " TypeScript "
+    ]
+   ],
+   [
+    "equal",
+    352,
+    357,
+    239,
+    244
+   ],
+   [
+    "replace",
+    357,
+    405,
+    244,
+    245,
+    [
+     "…（48 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    405,
+    406,
+    245,
+    246
+   ],
+   [
+    "delete",
+    406,
+    408,
+    246,
+    246
+   ],
+   [
+    "equal",
+    408,
+    417,
+    246,
+    255
+   ],
+   [
+    "replace",
+    417,
+    419,
+    255,
+    256,
+    [
+     " Python "
+    ]
+   ],
+   [
+    "equal",
+    419,
+    424,
+    256,
+    261
+   ],
+   [
+    "replace",
+    424,
+    432,
+    261,
+    262,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    432,
+    434,
+    262,
+    264
+   ],
+   [
+    "replace",
+    434,
+    438,
+    264,
+    265,
+    [
+     " TypeScript "
+    ]
+   ],
+   [
+    "equal",
+    438,
+    443,
+    265,
+    270
+   ],
+   [
+    "replace",
+    443,
+    447,
+    270,
+    271,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    447,
+    448,
+    271,
+    272
+   ],
+   [
+    "delete",
+    448,
+    450,
+    272,
+    272
+   ],
+   [
+    "equal",
+    450,
+    457,
+    272,
+    279
+   ],
+   [
+    "replace",
+    457,
+    459,
+    279,
+    280,
+    [
+     " Python "
+    ]
+   ],
+   [
+    "equal",
+    459,
+    464,
+    280,
+    285
+   ],
+   [
+    "replace",
+    464,
+    468,
+    285,
+    286,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    468,
+    470,
+    286,
+    288
+   ],
+   [
+    "delete",
+    470,
+    472,
+    288,
+    288
+   ],
+   [
+    "equal",
+    472,
+    473,
+    288,
+    289
+   ],
+   [
+    "delete",
+    473,
+    475,
+    289,
+    289
+   ],
+   [
+    "equal",
+    475,
+    490,
+    289,
+    304
+   ],
+   [
+    "replace",
+    490,
+    513,
+    304,
+    305,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    513,
+    516,
+    305,
+    308
+   ],
+   [
+    "delete",
+    516,
+    518,
+    308,
+    308
+   ],
+   [
+    "equal",
+    518,
+    531,
+    308,
+    321
+   ],
+   [
+    "replace",
+    531,
+    546,
+    321,
+    322,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    546,
+    554,
+    322,
+    330
+   ],
+   [
+    "delete",
+    554,
+    556,
+    330,
+    330
+   ],
+   [
+    "equal",
+    556,
+    569,
+    330,
+    343
+   ],
+   [
+    "replace",
+    569,
+    626,
+    343,
+    344,
+    [
+     "…（57 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    626,
+    627,
+    344,
+    345
+   ],
+   [
+    "delete",
+    627,
+    629,
+    345,
+    345
+   ],
+   [
+    "equal",
+    629,
+    642,
+    345,
+    358
+   ],
+   [
+    "replace",
+    642,
+    655,
+    358,
+    359,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    655,
+    656,
+    359,
+    360
+   ],
+   [
+    "delete",
+    656,
+    658,
+    360,
+    360
+   ],
+   [
+    "equal",
+    658,
+    671,
+    360,
+    373
+   ],
+   [
+    "replace",
+    671,
+    677,
+    373,
+    374,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    677,
+    680,
+    374,
+    377
+   ],
+   [
+    "delete",
+    680,
+    682,
+    377,
+    377
+   ],
+   [
+    "equal",
+    682,
+    695,
+    377,
+    390
+   ],
+   [
+    "replace",
+    695,
+    721,
+    390,
+    391,
+    [
+     "…（26 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    721,
+    730,
+    391,
+    400
+   ],
+   [
+    "delete",
+    730,
+    732,
+    400,
+    400
+   ],
+   [
+    "equal",
+    732,
+    745,
+    400,
+    413
+   ],
+   [
+    "replace",
+    745,
+    769,
+    413,
+    414,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    769,
+    773,
+    414,
+    418
+   ],
+   [
+    "replace",
+    773,
+    776,
+    418,
+    419,
+    [
+     "Replay defence is atomic: each proof's `jti` is INSERT-or-fail on a primary-key column. No pre-check race window — the second request collapses to `invalid_dpop_proof` at the database level. Full reference: `docs/dpop-and-dcr.md`."
+    ]
+   ],
+   [
+    "equal",
+    776,
+    789,
+    419,
+    432
+   ],
+   [
+    "replace",
+    789,
+    829,
+    432,
+    433,
+    [
+     "…（40 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    829,
+    833,
+    433,
+    437
+   ],
+   [
+    "replace",
+    833,
+    836,
+    437,
+    438,
+    [
+     "Operationally: deployers who never mint a `client:register`-scoped token have DCR effectively disabled (the endpoint exists but every request 401s). Adoption is gradual and explicit. Full reference: `docs/dpop-and-dcr.md`."
+    ]
+   ],
+   [
+    "equal",
+    836,
+    843,
+    438,
+    445
+   ],
+   [
+    "replace",
+    843,
+    873,
+    445,
+    446,
+    [
+     "…（30 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    873,
+    877,
+    446,
+    450
+   ],
+   [
+    "replace",
+    877,
+    878,
+    450,
+    451,
+    [
+     "|Flow|Algorithm|Default TTL|Subject|User Claims|"
+    ]
+   ],
+   [
+    "equal",
+    878,
+    879,
+    451,
+    452
+   ],
+   [
+    "replace",
+    879,
+    887,
+    452,
+    460,
+    [
+     "|NHI (`client_credentials` / `jwt_bearer`)|ES256|1 hour|WIMSE URI|`owner_user_id` = registrant|",
+     "|SDK (`api_key`)|RS256|1 hour|WIMSE URI|`owner_user_id`; no `act`|",
+     "|Delegated (`token_exchange`)|ES256|1 hour|Chain principal|`act.sub` = sub-agent, prior actors nested|",
+     "|CLI (`authorization_code`)|RS256|90 days|User ID|—|",
+     "|MCP (`authorization_code` + refresh)|RS256|1 hour|User ID|—|",
+     "|CIBA (`urn:openid:params:grant-type:ciba`)|RS256|15 min|Approving user ID|`email`, `name`, `backchannel_client_id`, `token_exchange=\"ciba\"`|",
+     "|**DPoP-bound** (any grant + `DPoP` header)|— (modifier)|— (inherits grant)|— (inherits grant)|adds `cnf.jkt` claim; response `token_type: \"DPoP\"`|",
+     "|**DCR client_credentials**|ES256|1 hour|DCR client's WIMSE URI (when bound)|identical claims to internal `client_credentials`; client's `registration_source` distinguishes provenance for audit|"
+    ]
+   ],
+   [
+    "equal",
+    887,
+    888,
+    460,
+    461
+   ],
+   [
+    "replace",
+    888,
+    891,
+    461,
+    462,
+    [
+     "**Refresh token rotation:** every `refresh_token` grant rotates — the presented refresh token is consumed and a new one is returned, in the same token family. A refresh token can be used once. Presenting one that has already been rotated is treated as a sign that the family has leaked (RFC 9700 §4.14.2): ZeroID revokes every refresh token in the family, including the newest, along with the access tokens issued from the family (and their delegated descendants), and answers `invalid_grant`, the same response as any other unusable refresh token. The exception is a short grace window after each rotation, `token.refresh_reuse_grace_seconds` (env `ZEROID_REFRESH_REUSE_GRACE_SECONDS`, default 10, range 0–300): within it, a second presentation of the rotated-out token is refused with `invalid_grant` as a concurrent retry and nothing is revoked, so tabs or processes that share one refresh token and refresh at the same moment keep their session. The grace covers only rotation — a token whose family was revoked (reuse detection, RFC 7009 revocation, authorization-code replay) is refused outright — and its cost is that a stolen rotated-out token used within the window does not revoke the family. Set it to 0 for strict RFC 9700 behaviour, in which two concurrent refreshes with one token leave the family revoked. Clients should still serialise refreshes and keep only the newest refresh token. If the server fails after consuming the token but before answering, it puts the presented token back, so retrying with it rotates normally. To end a session, revoke the refresh token at `/oauth2/token/revoke` (RFC 7009): that revokes the family and its access tokens."
+    ]
+   ],
+   [
+    "equal",
+    891,
+    896,
+    462,
+    467
+   ],
+   [
+    "replace",
+    896,
+    897,
+    467,
+    468,
+    [
+     "|Method|Path|Description|"
+    ]
+   ],
+   [
+    "equal",
+    897,
+    898,
+    468,
+    469
+   ],
+   [
+    "replace",
+    898,
+    919,
+    469,
+    490,
+    [
+     "|GET|`/health`|Health check|",
+     "|GET|`/ready`|Readiness check|",
+     "|GET|`/.well-known/jwks.json`|JWKS public keys|",
+     "|GET|`/.well-known/oauth-authorization-server`|OAuth2 server metadata (RFC 8414)|",
+     "|GET|`/.well-known/oauth-protected-resource`|Protected Resource Metadata (RFC 9728) — discovery entry point clients hit before AS metadata|",
+     "|GET|`/.well-known/openid-configuration`|OIDC Discovery 1.0 metadata — the path AWS / Azure / GCP fetch to federate to ZeroID as an external issuer. AS metadata plus `subject_types_supported` and `id_token_signing_alg_values_supported`. ZeroID issues no `id_token`; this document exists for trust establishment, not OIDC login|",
+     "|GET|`/.well-known/spiffe-trust-bundle.json`|SPIFFE JWT-SVID trust bundle|",
+     "|POST|`/oauth2/token`|Issue token (7 grant types, including `urn:openid:params:grant-type:ciba`)|",
+     "|POST|`/oauth2/token/introspect`|Token introspection (RFC 7662)|",
+     "|POST|`/oauth2/token/revoke`|Token revocation (RFC 7009): access tokens and refresh tokens. Revoking a refresh token revokes its whole family and the access tokens issued from it; when the request identifies a client, only that client's refresh tokens are revoked. `200` for unknown, invalid or already-revoked tokens; `500 server_error` if the revocation could not be carried out|",
+     "|POST|`/oauth2/bc-authorize`|CIBA backchannel authorization request (OpenID CIBA Core §7)|",
+     "|POST|`/oauth2/register`|Dynamic client registration (RFC 7591). Requires initial access token with `client:register` scope.|",
+     "|GET / PUT / DELETE|`/oauth2/register/{client_id}`|Client management (RFC 7592). Authenticated by `registration_access_token`.|",
+     "|GET|`/oauth2/token/verify`|Forward-auth endpoint for reverse proxies (nginx `auth_request`, Caddy `forward_auth`)|",
+     "|POST|`/ap/token`, `/ap/subagent`, `/ap/refresh`|AAuth Agent Provider: enrollment, sub-agents, two-key refresh. Signed requests (RFC 9421); only when `aauth.agent_provider.enabled` (reference)|",
+     "|GET|`/ap/jwks.json`, `/.well-known/aauth-agent.json`|AAuth Agent Provider signing keys and metadata|",
+     "|POST|`/ps/person`|AAuth Person Server person token endpoint: a person token once the agent's person approves, else `202` with a pending URL. Signed requests (RFC 9421); only when `aauth.person_server.enabled` (reference)|",
+     "|GET, DELETE|`/ps/pending/{id}`|Poll or cancel a request waiting on a person; only the agent that made it|",
+     "|POST|`/ps/token`|AAuth Person Server auth token endpoint: authenticates the agent and issues nothing yet (`501`)|",
+     "|POST|`/ps/revoke`|AAuth Person Server revocation endpoint: a trusted remote Agent Provider revokes an agent token it issued (signed, `jwks_uri` scheme)|",
+     "|GET|`/ps/jwks.json`, `/.well-known/aauth-person.json`|AAuth Person Server signing keys and metadata|"
+    ]
+   ],
+   [
+    "equal",
+    919,
+    969,
+    490,
+    540
+   ],
+   [
+    "replace",
+    969,
+    970,
+    540,
+    541,
+    [
+     "|Method|Path|Description|"
+    ]
+   ],
+   [
+    "equal",
+    970,
+    971,
+    541,
+    542
+   ],
+   [
+    "replace",
+    971,
+    1017,
+    542,
+    588,
+    [
+     "|POST|`/agents/register`|Register agent (identity + credential, atomic)|",
+     "|GET|`/agents/registry`|List agents|",
+     "|GET|`/agents/registry/{id}`|Get agent|",
+     "|PATCH|`/agents/registry/{id}`|Update agent|",
+     "|DELETE|`/agents/registry/{id}`|Deactivate agent|",
+     "|POST|`/identities`|Register identity (manual)|",
+     "|GET|`/identities/{id}`|Get identity|",
+     "|PATCH|`/identities/{id}`|Update identity|",
+     "|DELETE|`/identities/{id}`|Deactivate identity|",
+     "|GET|`/identities`|List identities|",
+     "|GET|`/identities/{id}/oauth-clients`|List the OAuth2 clients linked to an identity|",
+     "|DELETE|`/identities/{id}/oauth-clients/{client_uuid}`|Delete an OAuth2 client linked to an identity (frees its `client_id`)|",
+     "|POST|`/oauth/clients`|Register OAuth2 client (a reserved `client_id` is refused)|",
+     "|GET|`/oauth/clients`, `/oauth/clients/{id}`|List or get OAuth2 clients. With a tenant in context, only clients linked to an identity in that tenant|",
+     "|POST, DELETE|`/oauth/clients/{id}/rotate-secret`, `/oauth/clients/{id}`|Rotate a secret or delete a client, under the same visibility rule: an unlinked client is reached only with no tenant in context|",
+     "|POST|`/api-keys`|Create API key|",
+     "|GET|`/api-keys`|List API keys, newest first. Filters: `identity_id` (alias `application_id`; both must match when both are sent), `identity_type` (`agent`, `application`, `mcp_server` or `service`; shared product keys belong to the product's `service` identity), `created_by` (the user a key is attributed to: its creator, or for a rotated identity key the identity's owner; must not be empty), `product`, `state`, `label`. `page` is at least 1 and `limit` 1-100 (20 when out of range); the response reports the values used|",
+     "|POST|`/credential-policies`|Create credential policy|",
+     "|GET|`/credential-policies/{id}`|Get credential policy|",
+     "|PATCH|`/credential-policies/{id}`|Update credential policy|",
+     "|DELETE|`/credential-policies/{id}`|Delete credential policy. 409 while an active service key holds it (`credential_policy_id`; a key past its `expires_at` holds it until it is revoked), while an identity of any status has it as its own policy (`credential_policy_id`; a delete would otherwise move the identity onto the tenant default policy), or while a trusted issuer's first-contact mapping names it (`first_contact_credential_policy_id`, see docs/external-issuers.md). A revoked key does not hold it: the delete clears the `credential_policy_id` of each revoked key that names it and keeps the key, with an `UPDATE_KEY_POLICY` audit row that records the policy it had and who deleted it|",
+     "|POST|`/credentials/{id}/revoke`|Revoke credential|",
+     "|GET|`/aauth/person-server/pending/{id}`|A request waiting on an agent's person, for the product's consent page (reference). These three routes are refused to a calling identity|",
+     "|POST|`/aauth/person-server/pending/lookup`|Find that request by the interaction code the person brought|",
+     "|POST|`/aauth/person-server/pending/{id}/decision`|Approve or deny it, as the agent's person only|",
+     "|POST|`/attestation/submit`|Submit attestation proof|",
+     "|POST|`/attestation/verify`|Verify proof + promote trust + issue credential|",
+     "|GET|`/attestation/{id}`|Get attestation record|",
+     "|PUT|`/attestation-policies`|Upsert per-tenant attestation policy|",
+     "|GET|`/attestation-policies`|List attestation policies|",
+     "|DELETE|`/attestation-policies/{id}`|Delete attestation policy|",
+     "|POST|`/signals/ingest`|Ingest CAE signal|",
+     "|GET|`/signals/stream`|SSE signal stream|",
+     "|POST|`/proofs/generate`|Generate WIMSE proof token|",
+     "|POST|`/proofs/verify`|Verify WIMSE proof token|",
+     "|GET|`/delegations/graph`|Depth-bounded delegation subgraph centered on an identity (`?identity_id=&depth=`)|",
+     "|GET|`/delegations/by-jti/{jti}`|Full lineage root → leaf for any credential (forensic provenance walk)|",
+     "|GET|`/delegations/chains`|List delegation tree summaries in a time window (`?since=&until=&limit=`)|",
+     "|GET, POST|`/external-issuers`|List or add the account's trusted issuers (contract)|",
+     "|GET, PATCH, DELETE|`/external-issuers/{id}`|Read, change or remove a trusted issuer|",
+     "|POST|`/external-issuers/check`|Probe an issuer's JWKS|",
+     "|GET|`/external-issuers/bindings`|List the account's credential bindings across issuers (`?identity_id=`)|",
+     "|GET, POST|`/external-issuers/{id}/bindings`|List (`?identity_id=`) or add credential bindings (optionally creating the agent's OAuth client)|",
+     "|GET, PATCH, DELETE|`/external-issuers/{id}/bindings/{binding_id}`|Read, enable/disable or remove a binding|",
+     "|POST|`/oauth2/bc-authorize/{auth_req_id}/approve`|Approve a pending CIBA request (tenant-scoped)|",
+     "|POST|`/oauth2/bc-authorize/{auth_req_id}/deny`|Deny a pending CIBA request (tenant-scoped)|"
+    ]
+   ],
+   [
+    "equal",
+    1017,
+    1018,
+    588,
+    589
+   ],
+   [
+    "delete",
+    1018,
+    1019,
+    589,
+    589
+   ],
+   [
+    "equal",
+    1019,
+    1021,
+    589,
+    591
+   ],
+   [
+    "replace",
+    1021,
+    1023,
+    591,
+    592,
+    [
+     "**Internal service tokens.** Off by default. `service_tokens.account_id` / `project_id` name the service tenant that holds your own services' identities. A *service client* is a reserved, `EnsureClient`-seeded client linked to a service identity there, that authenticates with `private_key_jwt` or, keyless, with its platform's workload token (`service_tokens.workload_issuer` + `workload_clients`, token_endpoint_auth_method `workload_token`, e.g. a projected Kubernetes service-account token with audience `token.issuer`; §5.8.2). With the tenant set: `client_credentials` into it needs a service client and lives at most 5 minutes; the **on-behalf exchange** (token-exchange, no `actor_token`, `subject_token_type=access_token`, service client authentication, `grant_types` listing token-exchange) turns a caller's verified token into a 5-minute token for the caller's tenant, bound to one `resource`, with the service as `act` (`act.sub`, `act.client_id`), `subject_kind`, and `resolved_user_id`/`resolved_user_source`; `service_tokens.asserted_tenant_clients` enables the audited **asserted-tenant grant** (`urn:highflame:params:oauth:grant-type:asserted-tenant`, `tenant_source=asserted`); `service_tokens.session_broker_clients` lets a client call the external-principal exchange by authenticating as itself, and only such a client's person tokens count as a person's session on the on-behalf exchange; `service_tokens.served_resources` says which service may exchange a resource-bound subject; `service_tokens.exchange_only_resources` names audiences that only one service's on-behalf exchange may mint, for a third party that federates on them. Register a session grant with `Server.RegisterGrantAcceptingResource` to let it take `resource`. Rules and claims: extensions spec §5.8."
+    ]
+   ],
+   [
+    "equal",
+    1023,
+    1024,
+    592,
+    593
+   ],
+   [
+    "replace",
+    1024,
+    1025,
+    593,
+    594,
+    [
+     "An identity registered by a request your `AdminAuth` layer marked with `zeroid.WithCallerIdentity` is the caller's child; the identity routes return its `parent_identity_id`, both list routes filter by it (`?parent_identity_id=`), and deactivating an identity deactivates every identity below it. See `docs/identity-tree.md`."
+    ]
+   ],
+   [
+    "equal",
+    1025,
+    1028,
+    594,
+    597
+   ],
+   [
+    "replace",
+    1028,
+    1029,
+    597,
+    598,
+    [
+     "See §5.3 of the extensions spec for the details."
+    ]
+   ],
+   [
+    "equal",
+    1029,
+    1032,
+    598,
+    601
+   ],
+   [
+    "delete",
+    1032,
+    1034,
+    601,
+    601
+   ],
+   [
+    "equal",
+    1034,
+    1036,
+    601,
+    603
+   ],
+   [
+    "replace",
+    1036,
+    1038,
+    603,
+    605,
+    [
+     "ZeroID implements the complete stack for production agent identity systems. No proprietary protocols. ",
+     "References: OpenID Agentic AI"
+    ]
+   ],
+   [
+    "equal",
+    1038,
+    1039,
+    605,
+    606
+   ],
+   [
+    "replace",
+    1039,
+    1040,
+    606,
+    607,
+    [
+     "The extensions ZeroID layers on these baseline specs — the additional JWT claims, the CIBA `group_hint` parameter, the DPoP `bh` claim, RFC 8693 attenuation/depth semantics, the WIMSE URI scheme, reserved-claims gating, CAE signal types, and the non-standard endpoints — are specified normatively in `docs/spec/zeroid-oauth-extensions.md`."
+    ]
+   ],
+   [
+    "equal",
+    1040,
+    1041,
+    607,
+    608
+   ],
+   [
+    "replace",
+    1041,
+    1042,
+    608,
+    609,
+    [
+     "How the whole stack maps onto the CoSAI/OASIS **ODIS** draft (Layers 1–2, native mode), including the requirements ZeroID does *not* meet, is in `docs/odis/role-capability-statement.md`, with executable companions in `examples/odis/`."
+    ]
+   ],
+   [
+    "equal",
+    1042,
+    1043,
+    609,
+    610
+   ],
+   [
+    "replace",
+    1043,
+    1044,
+    610,
+    611,
+    [
+     "|Standard|RFC / Spec|Used For|"
+    ]
+   ],
+   [
+    "equal",
+    1044,
+    1045,
+    611,
+    612
+   ],
+   [
+    "replace",
+    1045,
+    1070,
+    612,
+    635,
+    [
+     "|OAuth 2.1|RFC 6749 + BCP|Foundational auth framework|",
+     "|JWT Profile for OAuth 2.0|RFC 7523|Agent JWT assertions (`jwt_bearer`)|",
+     "|OAuth 2.0 Token Exchange|RFC 8693|Agent-to-agent delegation, `act` claim|",
+     "|AAuth|draft-hardt-oauth-aauth-protocol-11|Agent Provider: agent tokens from platform identity, sub-agents, two-key refresh|",
+     "|HTTP Message Signatures|RFC 9421|AAuth request signing|",
+     "|Token Introspection|RFC 7662|Credential status verification|",
+     "|Token Revocation|RFC 7009|Credential revocation|",
+     "|PKCE|RFC 7636|Authorization code flow|",
+     "|JSON Web Tokens|RFC 7519|Token format|",
+     "|JSON Web Key Sets|RFC 7517|Public key distribution|",
+     "|OAuth Authorization Server Metadata|RFC 8414|`/.well-known/oauth-authorization-server` discovery|",
+     "|Authorization Server Issuer Identification|RFC 9207|`iss` on every `/oauth2/authorize` response (success and error) — client-side mix-up defense; advertised via `authorization_response_iss_parameter_supported`|",
+     "|OAuth Protected Resource Metadata|RFC 9728|`/.well-known/oauth-protected-resource` — first hop of the OAuth discovery chain; points clients at AS metadata|",
+     "|OpenID Connect Discovery 1.0|OpenID|`/.well-known/openid-configuration` — the discovery path cloud workload-identity federation (AWS IAM OIDC providers, Azure federated identity credentials, GCP workload identity pools) requires to trust ZeroID as an external issuer. Metadata only: ZeroID is not an OpenID Provider and issues no `id_token`|",
+     "|WIMSE / SPIFFE|IETF Draft|Agent workload identity URIs|",
+     "|Shared Signals Framework (SSF)|OpenID SSF|Real-time revocation event propagation|",
+     "|CAEP|OpenID CAEP|Continuous access evaluation signals|",
+     "|CIBA|OpenID CIBA Core 1.0|Out-of-band user approval for agent-initiated actions (poll / ping / push)|",
+     "|Rich Authorization Requests|RFC 9396|Typed `authorization_details` on CIBA bc-authorize for per-action approval prompts (vs scope-string)|",
+     "|DPoP|RFC 9449|Sender-constrained access tokens — proof-of-possession at `/oauth2/token` and at the resource server|",
+     "|JWK Thumbprint|RFC 7638|DPoP `cnf.jkt` key binding|",
+     "|Dynamic Client Registration|RFC 7591|Self-service OAuth client registration with initial access token gating; `token.registration_endpoint` can advertise a registration endpoint hosted elsewhere instead|",
+     "|Client Configuration Endpoint|RFC 7592|Read/update/delete of dynamically registered clients via `registration_access_token`|"
+    ]
+   ],
+   [
+    "equal",
+    1070,
+    1072,
+    635,
+    637
+   ],
+   [
+    "replace",
+    1072,
+    1091,
+    637,
+    638,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1091,
+    1092,
+    638,
+    639
+   ],
+   [
+    "replace",
+    1092,
+    1103,
+    639,
+    640,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1103,
+    1104,
+    640,
+    641
+   ],
+   [
+    "replace",
+    1104,
+    1110,
+    641,
+    642,
+    [
+     "Apache License 2.0 — see LICENSE for details."
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "5c2c46b2f24b+2": {
+  "fn": "ClickHouse/pastila",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Read the blog post."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    19,
+    7,
+    19
+   ],
+   [
+    "replace",
+    19,
+    22,
+    19,
+    22,
+    [
+     " a table of contents is shown in a sidebar, with a button to hide it;",
+     " append `&notoc` to the anchor to share the page with the sidebar hidden;",
+     " a click on a section adds `&section=...` to the anchor, so the link opens at this section;"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    24,
+    22,
+    24
+   ],
+   [
+    "replace",
+    24,
+    27,
+    24,
+    27,
+    [
+     " this is very insecure, see \"open redirect\";",
+     " append `&sandbox` to the anchor to render without a confirmation dialog in an opaque-origin sandbox;",
+     " scripts, forms, and top-level navigation are disabled in this mode;"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    29,
+    27,
+    29
+   ],
+   [
+    "replace",
+    29,
+    33,
+    29,
+    33,
+    [
+     " ClickHouse share skill.",
+     " Add `.claude.jsonl` before the `#` anchor to open the session viewer.",
+     " The viewer estimates cost per request using standard API rates and assumes 30-minute OpenAI cache writes.",
+     " It shows `Unavailable` for unpriced models or sessions without usage data."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    33,
+    34
+   ],
+   [
+    "replace",
+    34,
+    36,
+    34,
+    36,
+    [
+     " ANSI/VT100 escape sequences (colors, bold, underline, etc.) are rendered on a black background like a real terminal;",
+     " this also works for logs copied from `less` or `cat -v`, where ESC appears as literal `^[`;"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    36,
+    37
+   ],
+   [
+    "replace",
+    37,
+    38,
+    37,
+    38,
+    [
+     " unified diffs (`git diff`, `git format-patch`, `diff -u`) are colored like in a terminal;"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    40,
+    38,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     " previous version of the data is available by clicking the \"back\" button in bottom right corner;"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    41,
+    42
+   ],
+   [
+    "replace",
+    42,
+    43,
+    42,
+    43,
+    [
+     " encryption key is kept in anchor tag which never leaves the user's browser."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    52,
+    43,
+    52
+   ],
+   [
+    "replace",
+    52,
+    56,
+    52,
+    53,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    84,
+    53,
+    81
+   ],
+   [
+    "replace",
+    84,
+    148,
+    81,
+    82,
+    [
+     "…（64 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    82,
+    83
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "b60c0dc063c0+2": {
+  "fn": "sponsorscan/sponsorscan",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "sponsorscan. Find jobs at employers with H-1B history."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    9,
+    2,
+    5,
+    [
+     " A free, open-source job search for international students. It finds entry-level",
+     " openings on employers' own job boards and shows each employer's H-1B and green",
+     " card filing history beside them."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    5,
+    6
+   ],
+   [
+    "replace",
+    10,
+    16,
+    6,
+    10,
+    [
+     " Website &nbsp;|&nbsp;",
+     " Quick start &nbsp;|&nbsp;",
+     " Dashboard guide &nbsp;|&nbsp;",
+     " Reference"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    10,
+    11
+   ],
+   [
+    "replace",
+    17,
+    22,
+    11,
+    14,
+    [
+     " Tests",
+     " MIT license",
+     " Python 3.10 or newer"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    14,
+    15
+   ],
+   [
+    "replace",
+    23,
+    27,
+    15,
+    16,
+    [
+     " The sponsorscan dashboard listing matching roles from Amazon, Intel and PayPal, with each employer"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    31,
+    16,
+    20
+   ],
+   [
+    "replace",
+    31,
+    34,
+    20,
+    23,
+    [
+     " employers' job boards on Greenhouse, Lever, Ashby and Workday, plus Amazon's and",
+     " Microsoft's career sites. Over 200 employers ship by default, each with a",
+     " record of H-1B filings, and `discover` finds more."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    23,
+    24
+   ],
+   [
+    "replace",
+    35,
+    37,
+    24,
+    26,
+    [
+     " by quarter, how many were for new hires, and green card (PERM) filings, from the",
+     " Department of Labor's public disclosure data."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    26,
+    27
+   ],
+   [
+    "replace",
+    38,
+    40,
+    27,
+    29,
+    [
+     " roles and skills, the career level, the company and its filing history. Open",
+     " any job to see how its score adds up."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    29,
+    30
+   ],
+   [
+    "replace",
+    41,
+    43,
+    30,
+    32,
+    [
+     " experience than you allow, and postings that require U.S. citizenship are",
+     " filtered out, each with its reason."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    32,
+    33
+   ],
+   [
+    "replace",
+    44,
+    46,
+    33,
+    35,
+    [
+     " applications, plus optional alerts by email or Telegram, a Google Sheet, and a",
+     " schedule on GitHub Actions."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    35,
+    36
+   ],
+   [
+    "replace",
+    47,
+    48,
+    36,
+    37,
+    [
+     " online only to fetch jobs, filing data and company logos."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    70,
+    37,
+    59
+   ],
+   [
+    "replace",
+    70,
+    71,
+    59,
+    60,
+    [
+     " locations. It stays on your computer."
+    ]
+   ],
+   [
+    "equal",
+    71,
+    72,
+    60,
+    61
+   ],
+   [
+    "replace",
+    72,
+    74,
+    61,
+    63,
+    [
+     " for each employer's filings. U.S. citizens and permanent residents can skip",
+     " the history."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    63,
+    64
+   ],
+   [
+    "replace",
+    75,
+    76,
+    64,
+    65,
+    [
+     " application."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    82,
+    65,
+    71
+   ],
+   [
+    "replace",
+    82,
+    83,
+    71,
+    72,
+    [
+     "The installer is install.sh and install.ps1, if you"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    72,
+    73
+   ],
+   [
+    "replace",
+    84,
+    85,
+    73,
+    74,
+    [
+     "PowerShell; installing from source avoids that."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    99,
+    74,
+    88
+   ],
+   [
+    "replace",
+    99,
+    100,
+    88,
+    89,
+    [
+     "personalized reporting. With a"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    102,
+    89,
+    91
+   ],
+   [
+    "replace",
+    102,
+    103,
+    91,
+    92,
+    [
+     "settings; see running everything with one command."
+    ]
+   ],
+   [
+    "equal",
+    103,
+    108,
+    92,
+    97
+   ],
+   [
+    "replace",
+    108,
+    109,
+    97,
+    98,
+    [
+     "**Python 3.10 or newer** (download; on"
+    ]
+   ],
+   [
+    "equal",
+    109,
+    110,
+    98,
+    99
+   ],
+   [
+    "replace",
+    110,
+    111,
+    99,
+    100,
+    [
+     "(download)."
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    100,
+    101
+   ],
+   [
+    "replace",
+    112,
+    114,
+    101,
+    102,
+    [
+     " Windows (PowerShell) "
+    ]
+   ],
+   [
+    "equal",
+    114,
+    119,
+    102,
+    107
+   ],
+   [
+    "replace",
+    119,
+    123,
+    107,
+    108,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    125,
+    108,
+    110
+   ],
+   [
+    "replace",
+    125,
+    129,
+    110,
+    111,
+    [
+     " macOS and Linux "
+    ]
+   ],
+   [
+    "equal",
+    129,
+    139,
+    111,
+    121
+   ],
+   [
+    "delete",
+    139,
+    141,
+    121,
+    121
+   ],
+   [
+    "equal",
+    141,
+    147,
+    121,
+    127
+   ],
+   [
+    "replace",
+    147,
+    148,
+    127,
+    128,
+    [
+     "||Source|Updated|"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    128,
+    129
+   ],
+   [
+    "replace",
+    149,
+    152,
+    129,
+    132,
+    [
+     "|**Job postings**|Employers' own job boards (Greenhouse, Lever, Ashby, Workday, Eightfold) and Amazon's job search, with no aggregator in between|Each time you fetch|",
+     "|**H-1B filings**|Department of Labor LCA disclosure data|Each quarter, published to this repository's `lca-latest` release|",
+     "|**Green card filings**|Department of Labor PERM disclosure data|Each quarter, with the H-1B filings|"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    155,
+    132,
+    135
+   ],
+   [
+    "replace",
+    155,
+    157,
+    135,
+    137,
+    [
+     "caveats cover the limits of the data, and",
+     "you can load the DOL files yourself"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    163,
+    137,
+    143
+   ],
+   [
+    "replace",
+    163,
+    187,
+    143,
+    154,
+    [
+     " Email alerts ",
+     " New matches sent from your own Gmail account. ",
+     "",
+     " Telegram alerts ",
+     " New matches as messages from your own Telegram bot. ",
+     "",
+     " Google Sheets ",
+     " Your matches copied into a spreadsheet after each run. ",
+     "",
+     " Run on a schedule ",
+     " GitHub Actions runs the search for you through the day. "
+    ]
+   ],
+   [
+    "equal",
+    187,
+    190,
+    154,
+    157
+   ],
+   [
+    "replace",
+    190,
+    191,
+    157,
+    158,
+    [
+     "|You want|Read|"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    192,
+    158,
+    159
+   ],
+   [
+    "replace",
+    192,
+    197,
+    159,
+    164,
+    [
+     "|The dashboard: each page, backups and ports|docs/DASHBOARD.md|",
+     "|Every command and flag, the scoring and the caveats|docs/REFERENCE.md|",
+     "|Setup for OPT or STEM OPT|docs/OPT_SETUP.md|",
+     "|Setup for U.S. citizens and permanent residents|docs/CITIZEN_SETUP.md|",
+     "|Help from an AI coding assistant|Open the repository in Claude Code, Codex, Cursor or Copilot and ask it to set things up. AGENTS.md tells it how.|"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    199,
+    164,
+    166
+   ],
+   [
+    "replace",
+    199,
+    213,
+    166,
+    167,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "259bb8966021+2": {
+  "fn": "elvin-li/teslamate-rs",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "TeslaMate-RS"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    1,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    5,
+    [
+     "**Ultra-lean single-binary Rust drop-in replacement for TeslaMate** — eliminates the Elixir BEAM VM, Phoenix LiveView, and external Grafana container (**`4.1 MB` idle RAM**, **`~7.8–10 MB` binary**) while staying **100% bidirectionally compatible** with the official PostgreSQL schema (`public.schema_migrations`) and encrypted `private.tokens` (`AES.GCM.V1`)."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    5,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "**English** | 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    7,
+    8
+   ],
+   [
+    "replace",
+    10,
+    11,
+    8,
+    9,
+    [
+     "Why TeslaMate-RS · Performance · Screenshots · Features · 30s Migration · Install · API & Env · FAQ · Security · Architecture"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    9,
+    10
+   ],
+   [
+    "replace",
+    12,
+    18,
+    10,
+    16,
+    [
+     "CI",
+     "Release Containers & HA Add-on",
+     "Release",
+     "Stars",
+     "License: AGPL-3.0-or-later",
+     "Rust Edition 2024"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    16,
+    17
+   ],
+   [
+    "replace",
+    19,
+    20,
+    17,
+    18,
+    [
+     "Add Home Assistant Add-on Repository"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    18,
+    19
+   ],
+   [
+    "replace",
+    21,
+    31,
+    19,
+    20,
+    [
+     " TeslaMate-RS Overview Dashboard"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    39,
+    20,
+    28
+   ],
+   [
+    "delete",
+    39,
+    41,
+    28,
+    28
+   ],
+   [
+    "equal",
+    41,
+    45,
+    28,
+    32
+   ],
+   [
+    "replace",
+    45,
+    55,
+    32,
+    42,
+    [
+     "|Dimension|Official TeslaMate (Elixir + Grafana)|TeslaMate-RS (`v0.9.1`)|",
+     "|---|---|---|",
+     "|**Runtime & Binary**|Elixir BEAM VM + Phoenix + external Grafana container|**`~7.8 MB`** macOS / **`~8.4–10.0 MiB`** static Linux binary (`rustls`, zero OpenSSL, 2-worker Tokio w/ `512 KiB` stack)|",
+     "|**Frontend Stack & Size**|Phoenix LiveView + standalone Grafana (`~300 MB+`)|Compile-time Brotli-11 embedded **Preact 10 + Bulma 1.0 (PurgeCSS) + ECharts 6 + Leaflet 1.9** SPA (**`420.2 KB`**, `430,313 bytes`, strict lazy ECharts)|",
+     "|**Memory Footprint**|`~550–650 MB` RSS across containers|**`4.1 MB`** idle / **`11.0 MB`** under heavy 1y dashboard load (`vmmap` measured)|",
+     "|**Idle DB Connections**|Persistent BEAM/Grafana connection pools|**Scale-to-zero** PG pool (`min_connections = 0`, `idle_timeout = 60s` → **`0`** active connections while sleeping)|",
+     "|**Disk Write IOPS**|Per-frame `positions` inserts|`PositionBatcher` **`UNNEST` micro-batches** (15 frames / 5s / state change / `SIGTERM` → **`85%+` fewer write txns**)|",
+     "|**1-Year Analytics Speed**|Grafana panel-by-panel SQL (`12,358 ms` on 1y Drive Details)|Built-in `BEGIN TRANSACTION READ ONLY` + `ETag`/gzip engine (`124 ms` 1y `Drive Details`, `135 ms` `Drive Stats`, `136 ms` `Projected Range`, **`1.1 ms`** cached)|",
+     "|**PostgreSQL & Schema**|PG 15–17 (`public.schema_migrations` + `AES.GCM.V1`)|**PG 15–19** (`109` Ecto migrations directly, zero `_sqlx_migrations`, `3` small additive `tm_*` tables only; zero re-login)|",
+     "|**UI, Themes & Tariffs**|English-only Grafana UI, flat geofence pricing|**English / 简体中文**, **6 Light + Dark themes**, **3 density modes** (`Compact` / `Comfortable` / `Large Text`), **TOU tariffs**, **live MQTT/HA status**, **GPX/CSV export**, **toggleable Feature Modules** (24h Timeline, Journeys, Year in Review, PNG Share Cards, Re-park Collapsing, Read-Only MCP, Pure-Rust Web Push, Multi-Device Tokens)|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    58,
+    42,
+    45
+   ],
+   [
+    "replace",
+    58,
+    61,
+    45,
+    48,
+    [
+     "|**`~100×`** Faster 1-Year Analytics|**`~130×+`** Lower Idle RAM|**`85%+`** Fewer Disk Writes|**`0`** Idle DB Connections|",
+     "|:---:|:---:|:---:|:---:|",
+     "|**`124 ms`** cold (`1.1 ms` cached) vs. `12,358 ms` (`4.4M+` pts)|**`4.1 MB`** idle · **`11.0 MB`** heavy 1y load vs. `~550–650 MB` BEAM + Grafana|`PositionBatcher` **`UNNEST`** micro-batches (15 frames / 5s / state change / `SIGTERM`)|`min_connections = 0`, `idle_timeout = 60s` + **`0 B`** SRTM heap (`8B` disk seeks)|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    66,
+    48,
+    53
+   ],
+   [
+    "replace",
+    66,
+    76,
+    53,
+    54,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    85,
+    54,
+    63
+   ],
+   [
+    "delete",
+    85,
+    87,
+    63,
+    63
+   ],
+   [
+    "equal",
+    87,
+    91,
+    63,
+    67
+   ],
+   [
+    "replace",
+    91,
+    123,
+    67,
+    69,
+    [
+     " Brushed Titanium (Graphite) · Dark ",
+     " Brushed Titanium Dark Overview"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    124,
+    69,
+    70
+   ],
+   [
+    "replace",
+    124,
+    146,
+    70,
+    72,
+    [
+     " Sea Salt Mist (Ocean) · Dark ",
+     " Sea Salt Mist Dark Overview"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    147,
+    72,
+    73
+   ],
+   [
+    "replace",
+    147,
+    148,
+    73,
+    96,
+    [
+     " Matcha Mint (Forest) · Dark ",
+     " Matcha Mint Dark Overview",
+     "",
+     " Peach Macaron (Sunset) · Light ",
+     " Peach Macaron Light Overview",
+     "",
+     " Macaron Lavender (Lavender) · Light ",
+     " Macaron Lavender Light Overview",
+     "",
+     " Tire Pressure Analytics (25th Dashboard) ",
+     " Tire Pressure Dashboard",
+     "",
+     " Battery Health &amp; Capacity Degradation ",
+     " Battery Health Dashboard",
+     "",
+     " Database Information (Table Sizes, Counts &amp; Indexes) ",
+     " Database Information Dashboard",
+     "",
+     " 6 Theme Swatches &amp; 3 Layout Density Modes ",
+     " Theme Palette and Density Settings",
+     "",
+     " Mobile Cockpit (390×844) ",
+     " Mobile Overview 390x844"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    156,
+    96,
+    104
+   ],
+   [
+    "replace",
+    156,
+    158,
+    104,
+    105,
+    [
+     " All 25 Built-In Official Dashboards + Monthly Report (Click to expand) "
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    105,
+    106
+   ],
+   [
+    "replace",
+    159,
+    188,
+    106,
+    133,
+    [
+     "|Group|Dashboards (`dashboards_builtin/`)|UID|",
+     "|---|---|---|",
+     "|**Cockpit & Reports**|Monthly Report (built-in), Home (`internal/home.json`)|`monthly-report`, `be2m9kga7b8qoc`|",
+     "|**Live & Driving**|Overview (`overview.json`)|`kOuP_Fggz`|",
+     "||Drives (`drives.json`)|`Y8upc6ZRk`|",
+     "||Drive Stats (`drive-stats.json`)|`_7WkNSyWk`|",
+     "||Trip (`trip.json`, with `⚡` charging stops)|`FkUpJpQZk`|",
+     "||Timeline (`timeline.json`)|`SUBgwtigz`|",
+     "||States (`states.json`)|`xo4BNRkZz`|",
+     "||Drive Details (`internal/drive-details.json`)|`zm7wN6Zgz`|",
+     "|**Charging & Battery**|Battery Health (`battery-health.json`)|`jchmRiqUfXgTM`|",
+     "||Charge Level (`charge-level.json`)|`WopVO_mgz`|",
+     "||Charges (`charges.json`)|`TSmNYvRRk`|",
+     "||Charging Stats (`charging-stats.json`)|`-pkIkhmRz`|",
+     "||Vampire Drain (`vampire-drain.json`)|`zhHx2Fggk`|",
+     "||Projected Range (`projected-range.json`)|`riqUfXgRz`|",
+     "||Charge Details (`internal/charge-details.json`)|`BHhxFeZRz`|",
+     "|**Efficiency & Places**|Efficiency (`efficiency.json`)|`fu4SiQgWz`|",
+     "||Temperatures (`temperatures.json`)|`teslamate-temperatures`|",
+     "||Tire Pressure (`tire-pressure.json`)|`teslamate-tire-pressure`|",
+     "||Locations (`locations.json`)|`ZzhF-aRWz`|",
+     "||Visited (`visited.json`)|`RG_DxSmgk`|",
+     "|**Fleet & System**|Mileage (`mileage.json`)|`NjtMTFggz`|",
+     "||Statistics (`statistics.json`)|`1EZnXszMk`|",
+     "||Updates (`updates.json`)|`IiC07mgWz`|",
+     "||Drives - Dutch tax (`reports/dutch-tax.json`)|`lBIoQIggk`|",
+     "||Database Information (`database-info.json`)|`jchmDbInfo`|"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    212,
+    133,
+    157
+   ],
+   [
+    "delete",
+    212,
+    214,
+    157,
+    157
+   ],
+   [
+    "equal",
+    214,
+    219,
+    157,
+    162
+   ],
+   [
+    "replace",
+    219,
+    220,
+    162,
+    163,
+    [
+     "2. **Start `teslamate-rs`** using your existing `DATABASE_*` credentials and exact `ENCRYPTION_KEY` (e.g., via deploy/docker-compose.external-db.yml, the Home Assistant Add-on in `external` mode, or native binary)."
+    ]
+   ],
+   [
+    "equal",
+    220,
+    222,
+    163,
+    165
+   ],
+   [
+    "delete",
+    222,
+    224,
+    165,
+    165
+   ],
+   [
+    "equal",
+    224,
+    234,
+    165,
+    175
+   ],
+   [
+    "replace",
+    234,
+    244,
+    175,
+    176,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    247,
+    176,
+    179
+   ],
+   [
+    "replace",
+    247,
+    248,
+    179,
+    180,
+    [
+     "> Launching a fresh VM on Hetzner, DigitalOcean, Vultr, Lightsail, or Oracle Cloud? See the **Cloud & VPS Deployment Guide** and zero-touch deploy/cloud-init.yaml."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    252,
+    180,
+    184
+   ],
+   [
+    "replace",
+    252,
+    254,
+    184,
+    186,
+    [
+     " - **`database_mode: embedded`** *(default)*: Runs an isolated ultra-lean PostgreSQL 17 daemon (`shared_buffers=32MB`, `max_connections=20`, `jit=off`) inside `/data/pgdata` (included in HA backups) and auto-generates `/data/.encryption_key` and `/data/.pg_pass` if left blank.",
+     " - **`database_mode: external`**: Skips starting embedded PostgreSQL (**0 MB** extra DB RAM) and connects directly to `core-postgres`, a NAS, or your existing TeslaMate PostgreSQL 15–19 server using your original `ENCRYPTION_KEY`."
+    ]
+   ],
+   [
+    "equal",
+    254,
+    255,
+    186,
+    187
+   ],
+   [
+    "replace",
+    255,
+    256,
+    187,
+    188,
+    [
+     "See teslamate-rs/DOCS.md for every add-on option."
+    ]
+   ],
+   [
+    "equal",
+    256,
+    266,
+    188,
+    198
+   ],
+   [
+    "replace",
+    266,
+    268,
+    198,
+    200,
+    [
+     "- Default docker-compose.yml deploys tuned `postgres:17-alpine` (`mem_limit: 192m`, `shared_buffers=32MB`, `jit=off`) + `ghcr.io/elvin-li/teslamate-rs:latest` (`mem_limit: 64m`, `read_only: true`, `./backups`, `./import`, and `./srtm` mounted with built-in `/health/ready` check).",
+     "- Composable cloud overlays under `deploy/`: Caddy auto-HTTPS (`Caddyfile.example`), Cloudflare Tunnel, Cloudflare Quick Tunnel, and Watchtower app auto-update (set `HTTP_BIND_ADDR=127.0.0.1` in `.env`; note `cloudflare/cloudflared` images require `amd64`/`arm64`)."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    274,
+    200,
+    206
+   ],
+   [
+    "replace",
+    274,
+    275,
+    206,
+    207,
+    [
+     "Install or upgrade the verified native binary on **Linux (`amd64` / `arm64` / `armv7`)** or **macOS (`arm64` Apple Silicon / `amd64` Intel)** (SHA-256 checked against GitHub Releases; standalone `.exe` for Windows is also attached on Releases):"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    283,
+    207,
+    215
+   ],
+   [
+    "replace",
+    283,
+    289,
+    215,
+    221,
+    [
+     "|Distribution Channel|Target / Arch|Format|Notes|",
+     "|---|---|---|---|",
+     "|**GHCR Docker Package**|`linux/amd64`, `linux/arm64`, `linux/arm/v7`|Multi-arch OCI container|Works on Linux, macOS (Docker Desktop / OrbStack), Windows WSL2; `cloudflare/cloudflared` overlay requires `amd64`/`arm64`; HA Add-on (`amd64`, `aarch64`)|",
+     "|**Linux Native (static musl)**|`linux-amd64`, `linux-arm64`, `linux-armv7`|Standalone binary + `.sha256`|Zero libc dependency (VPS, NAS, Raspberry Pi 2/3/4/5/Zero 2 W; `armv7` added in `v0.8.1+`)|",
+     "|**macOS Native**|`darwin-arm64`, `darwin-amd64`|Standalone binary + `.sha256`|Apple Silicon & Intel (`v0.8.1+`; clear quarantine via `xattr -d com.apple.quarantine teslamate-rs-*` if browser-downloaded)|",
+     "|**Windows Native**|`windows-amd64.exe`|Standalone `.exe` + `.sha256`|64-bit Windows (`v0.8.1+`; connect to native PostgreSQL 15–19 or Docker)|"
+    ]
+   ],
+   [
+    "equal",
+    289,
+    295,
+    221,
+    227
+   ],
+   [
+    "replace",
+    295,
+    303,
+    227,
+    228,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    303,
+    304,
+    228,
+    229
+   ],
+   [
+    "replace",
+    304,
+    305,
+    229,
+    230,
+    [
+     "Standalone config and SQL templates: deploy/postgres-lowmem.conf, deploy/init-teslamate-db.sql, and .env.example."
+    ]
+   ],
+   [
+    "equal",
+    305,
+    323,
+    230,
+    248
+   ],
+   [
+    "replace",
+    323,
+    333,
+    248,
+    258,
+    [
+     "|Script|Purpose|",
+     "|---|---|",
+     "|`scripts/install.sh`|One-line Docker & Cloud VPS installer (`--dir`, `--install-docker`, `--domain`, `--email`, `--cf-token`, `--quick-tunnel`, `--with-watchtower`, `--upgrade`, `--external-db`, `--db-host`, `--with-mqtt`, `--with-auth`, `--auth-user`, `--auth-password`, `--no-auth`, `--no-start`, `--status`, `--logs`, `--uninstall`)|",
+     "|`scripts/install-binary.sh`|Downloads verified prebuilt binary for **Linux & macOS** (`amd64`/`arm64`/`armv7`) + optional `systemd` setup & restart|",
+     "|`scripts/setup-postgres.sh`|Installs PostgreSQL 15–19 + `contrib`, tunes low-RAM hosts (`--no-tune` for shared DBs), creates DB & `.env`, `--revoke-superuser`|",
+     "|`scripts/backup.sh`|Portable hot-backup (`pg_dump` + `gzip -t` verify + `--keep` retention pruning for Docker or native PG)|",
+     "|`scripts/doctor.sh`|Read-only diagnostic checker (`.env`, `/health/ready`, `/api/bootstrap`, MQTT, PG extensions & migrations, `pg_dump` version, writable dirs)|",
+     "|`scripts/audit-outbound.py`|CI allowlist verifier scanning every URL literal in `crates/` and `web/` plus zero inline `<script>` enforcement|",
+     "|`scripts/generate-sbom.py`|Generates a CycloneDX 1.5 JSON SBOM from `Cargo.lock` and `web/package-lock.json` (Python stdlib only)|",
+     "|`scripts/sync_upstream_check.sh`|Compares migrations, thresholds, and dashboards against upstream teslamate-org/teslamate|"
+    ]
+   ],
+   [
+    "equal",
+    333,
+    342,
+    258,
+    267
+   ],
+   [
+    "replace",
+    342,
+    345,
+    267,
+    268,
+    [
+     "Service templates are included in deploy/com.teslamate.rs.plist (macOS) and deploy/teslamate-rs.service (Linux `systemd` with `MemoryMax=64M`)."
+    ]
+   ],
+   [
+    "equal",
+    345,
+    348,
+    268,
+    271
+   ],
+   [
+    "replace",
+    348,
+    358,
+    271,
+    279,
+    [
+     "|Method & Path|Purpose|",
+     "|---|---|",
+     "|`GET /health` · `GET /health/ready`|Liveness and DB-checked readiness probes (always exempt from Basic Auth)|",
+     "|`GET /api/bootstrap` · `GET /ws/live`|Initial UI state (`settings`, `cars`, `geofences`, `mqtt_status`, accounts) + live WebSocket stream|",
+     "|`GET /api/grafana/dashboards` (`/{uid}`)|Dashboard catalog & definitions with monotonic `ETag` / `304 Not Modified` caching|",
+     "|`GET/PUT /api/geofences/{id}/tariffs`|Manage Time-of-Use tariff windows and recalculate historical geofence charge costs|",
+     "|`GET /api/drives/{id}/gpx`|Export single drive as WGS-84 GPX 1.1 (`<ele>`, UTC `<time>`, `<tm:speed_kmh>`/`<tm:power_kw>`/`<tm:soc>`)|",
+     "|`GET /api/drives/export.csv` · `/api/charges/export.csv`|Export filtered drives or charges as UTF-8 BOM RFC-4180 CSV|"
+    ]
+   ],
+   [
+    "equal",
+    358,
+    361,
+    279,
+    282
+   ],
+   [
+    "replace",
+    361,
+    362,
+    282,
+    283,
+    [
+     "All environment variables are parsed by `crates/tm-bin/src/config.rs` and preserve official TeslaMate naming:"
+    ]
+   ],
+   [
+    "equal",
+    362,
+    363,
+    283,
+    284
+   ],
+   [
+    "replace",
+    363,
+    404,
+    284,
+    323,
+    [
+     "|Category|Variable|Default|Description|",
+     "|---|---|---|---|",
+     "|**Database**|`DATABASE_URL`|*unset*|Full Postgres URL (overrides `DATABASE_USER`/`PASS`/`HOST`/`PORT`/`NAME`)|",
+     "||`DATABASE_USER`|`postgres`|PostgreSQL role name|",
+     "||`DATABASE_PASS`|`postgres`|PostgreSQL password|",
+     "||`DATABASE_HOST`|`localhost`|PostgreSQL host|",
+     "||`DATABASE_PORT`|`5432`|PostgreSQL port|",
+     "||`DATABASE_NAME`|`teslamate`|PostgreSQL database name|",
+     "||`DATABASE_SOCKET_DIR`|*unset*|Unix domain socket directory (optional)|",
+     "||`DATABASE_POOL_SIZE`|`3`|Max pool connections (idle pool still scales down to `0`)|",
+     "||`DATABASE_TIMEOUT`|`60000`|Query timeout in milliseconds|",
+     "||`DATABASE_SSL`|`false`|TLS mode (`false`, `noverify`, or `true` requiring `DATABASE_SSL_CA_CERT_FILE`)|",
+     "||`DATABASE_SSL_CA_CERT_FILE`|*unset*|Custom CA certificate path (required when `DATABASE_SSL=true`)|",
+     "|**Crypto & HTTP**|`ENCRYPTION_KEY`|*unset*|Key for `AES.GCM.V1` tokens & encrypted cloud backups (must match official DB when migrating)|",
+     "||`PORT`|`4000`|HTTP/WebSocket listening port|",
+     "||`HTTP_BINDING_ADDRESS`|`0.0.0.0`|HTTP server bind address|",
+     "||`AUTH_USERNAME`|`admin`|HTTP Basic Auth username (active when `AUTH_PASSWORD` is non-empty)|",
+     "||`AUTH_PASSWORD`|*unset*|Optional HTTP Basic Auth password (`/health` and `/health/ready` stay exempt)|",
+     "||`TZ`|`UTC`|Runtime timezone (e.g. `UTC`, `America/New_York`, `Europe/Berlin`, `Asia/Shanghai`)|",
+     "|**Telemetry & Data**|`IMPORT_DIR`|*unset*|TeslaFi / CSV import directory|",
+     "||`SRTM_CACHE_DIR`|*unset*|Local `.hgt` elevation cache directory|",
+     "||`DEFAULT_GEOFENCE`|*unset*|Fallback location label outside geofences|",
+     "||`DISABLE_TERRAIN`|`false`|Disable SRTM terrain elevation lookups|",
+     "||`DISABLE_TESLA_API`|`false`|Read-only UI/analytics mode (disables Tesla API polling/streaming)|",
+     "||`TESLA_WSS_USE_VIN`|`false`|Force VIN in Tesla Streaming WebSocket handshake|",
+     "||`GRAFANA_DASHBOARDS_DIR`|*unset*|External directory for extra/override Grafana JSON dashboards|",
+     "|**MQTT & HA**|`DISABLE_MQTT`|`false`|Disable MQTT publisher & command subscriber|",
+     "||`MQTT_HOST`|`localhost`|MQTT broker hostname|",
+     "||`MQTT_PORT`|`1883`|MQTT broker port|",
+     "||`MQTT_USERNAME` / `MQTT_PASSWORD`|*unset*|MQTT broker credentials|",
+     "||`MQTT_NAMESPACE`|*unset*|Optional MQTT topic prefix|",
+     "||`MQTT_TLS`|`false`|Enable TLS for MQTT (`rustls`)|",
+     "||`MQTT_TLS_ACCEPT_INVALID_CERTS`|`false`|Allow self-signed certificates on MQTT TLS|",
+     "||`MQTT_HOME_ASSISTANT_DISCOVERY`|`false`|Publish Home Assistant MQTT Discovery entities|",
+     "||`MQTT_HOME_ASSISTANT_DISCOVERY_PREFIX`|`homeassistant`|HA Discovery topic prefix|",
+     "|**Backups**|`BACKUP_DIR`|*unset*|Directory for local `.sql.gz` backups & cloud sync staging|",
+     "||`BACKUP_SCHEDULE_HOURS`|`0`|Automatic local backup interval in hours (`0` disables auto-schedule)|",
+     "||`BACKUP_RETENTION_COUNT`|`14`|Maximum local backup snapshots to keep (`0` keeps all)|",
+     "||`PG_DUMP_BIN`|*unset*|Custom path to `pg_dump` executable|"
+    ]
+   ],
+   [
+    "equal",
+    404,
+    408,
+    323,
+    327
+   ],
+   [
+    "replace",
+    408,
+    409,
+    327,
+    328,
+    [
+     " No. `tm-core` enforces strict anti-vampire invariants: during `TryingToSleep`, `Asleep`, and `Offline`, it only polls non-waking vehicle summary metadata, disconnects streaming on sleep/offline, and honors `retry_after` deadlines."
+    ]
+   ],
+   [
+    "equal",
+    409,
+    410,
+    328,
+    329
+   ],
+   [
+    "replace",
+    410,
+    411,
+    329,
+    330,
+    [
+     " Yes. Stop the official container, start TeslaMate-RS against the same database and `ENCRYPTION_KEY`, and verify everything works. If you ever switch back, official TeslaMate reads `public.*` tables untouched (`tm_*` helper tables do not interfere)."
+    ]
+   ],
+   [
+    "equal",
+    411,
+    412,
+    330,
+    331
+   ],
+   [
+    "replace",
+    412,
+    413,
+    331,
+    332,
+    [
+     " Generate your access/refresh token pair locally with an offline open-source tool such as Tesla Auth and paste it into **Settings → Accounts**. Never enter your Tesla credentials on untrusted websites."
+    ]
+   ],
+   [
+    "equal",
+    413,
+    414,
+    332,
+    333
+   ],
+   [
+    "replace",
+    414,
+    415,
+    333,
+    334,
+    [
+     " Yes. Account JWTs are auto-inspected to route between global (`owner-api.teslamotors.com`) and China (`owner-api.vn.cloud.tesla.cn`) endpoints automatically, and multiple accounts can run concurrently."
+    ]
+   ],
+   [
+    "equal",
+    415,
+    416,
+    334,
+    335
+   ],
+   [
+    "replace",
+    416,
+    417,
+    335,
+    336,
+    [
+     " No. Built-in Leaflet 1.9 maps work out of the box with standard `WGS-84` OpenStreetMap tiles, with an optional `GCJ-02` coordinate toggle available in Settings."
+    ]
+   ],
+   [
+    "equal",
+    417,
+    418,
+    336,
+    337
+   ],
+   [
+    "replace",
+    418,
+    419,
+    337,
+    338,
+    [
+     " TeslaMate-RS decodes both `Text` and `Binary` streaming frames and falls back to local SRTM `.hgt` tiles (`SRTM_CACHE_DIR=/srtm`). Make sure `./srtm:/srtm` is mounted in Docker Compose (included by default now)."
+    ]
+   ],
+   [
+    "equal",
+    419,
+    420,
+    338,
+    339
+   ],
+   [
+    "replace",
+    420,
+    421,
+    339,
+    340,
+    [
+     " If you do not run an MQTT broker, set `DISABLE_MQTT=true` in `.env` and restart (enabled automatically by `install.sh` unless `--with-mqtt` is passed)."
+    ]
+   ],
+   [
+    "equal",
+    421,
+    422,
+    340,
+    341
+   ],
+   [
+    "replace",
+    422,
+    423,
+    341,
+    342,
+    [
+     " Yes — pass `--no-tune` to `setup-postgres.sh` on shared DB hosts, and run `./scripts/setup-postgres.sh --revoke-superuser` after first boot (`109` migrations). Note: if Docker (`pg_dump` v17) connects to external PG 18/19, run `pg_dump` on the DB host or use a native binary with `PG_DUMP_BIN`."
+    ]
+   ],
+   [
+    "equal",
+    423,
+    424,
+    342,
+    343
+   ],
+   [
+    "replace",
+    424,
+    427,
+    343,
+    344,
+    [
+     "> Read the **Full FAQ, Reverse Proxy (Nginx/Caddy/Traefik), Backup/Restore & Troubleshooting Guide** (简体中文)."
+    ]
+   ],
+   [
+    "equal",
+    427,
+    436,
+    344,
+    353
+   ],
+   [
+    "replace",
+    436,
+    441,
+    353,
+    354,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    441,
+    443,
+    354,
+    356
+   ],
+   [
+    "replace",
+    443,
+    446,
+    356,
+    357,
+    [
+     "See **SECURITY.md** for the complete outbound domain inventory, CycloneDX 1.5 SBOM verification, credential/hardening architecture (`AES.GCM.V1`, `SHA-256` scoped tokens, default-OFF MCP/Web Push, `read_only: true` + `cap_drop: ALL`), and private vulnerability reporting."
+    ]
+   ],
+   [
+    "equal",
+    446,
+    451,
+    357,
+    362
+   ],
+   [
+    "replace",
+    451,
+    452,
+    362,
+    363,
+    [
+     "TeslaMate-RS Architecture Overview"
+    ]
+   ],
+   [
+    "equal",
+    452,
+    459,
+    363,
+    370
+   ],
+   [
+    "replace",
+    459,
+    470,
+    370,
+    371,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    470,
+    472,
+    371,
+    373
+   ],
+   [
+    "replace",
+    472,
+    477,
+    373,
+    378,
+    [
+     "|Deployment Topology|PostgreSQL Version|Best For|Key Advantage|Setup / Backup Command|",
+     "|---|---|---|---|---|",
+     "|**All-in-One (Docker / HA Add-on)**|Bundled PG 17|Raspberry Pi, Home Assistant, quick VPS deploy|Zero manual DB setup; isolated `/data/pgdata` or volume|`install.sh` or HA Add-on `embedded`|",
+     "|**Standalone Host PG 18 / 19**|Host PG 18 or 19|Enthusiasts wanting max I/O speed & minimal overhead|No Docker FS overlay, Unix socket support, native `pg_dump 19`|`setup-postgres.sh --pg-version 19` + `install-binary.sh`|",
+     "|**Shared Multi-App PG 19**|Shared Host PG 19|Home servers already running Immich, Nextcloud, etc.|One DB engine shares OS page cache & saves container RAM|`setup-postgres.sh --skip-install --no-tune` + `--revoke-superuser`|"
+    ]
+   ],
+   [
+    "equal",
+    477,
+    480,
+    378,
+    381
+   ],
+   [
+    "replace",
+    480,
+    487,
+    381,
+    388,
+    [
+     "|Crate|Responsibility|Key Modules|",
+     "|---|---|---|",
+     "|`crates/tm-db`|Official Ecto migration runner (`109` `.sql` files in `migrations_ecto/`), `min_connections=0` pool, `UNNEST` batcher, `close_drive`, Grafana SQL engine, TOU tariffs, feature flags/journeys/weather/token storage & columnar analytics|`migrate.rs`, `pool.rs`, `batcher.rs`, `grafana_engine.rs`, `tariffs.rs`, `extensions.rs`, `analytics.rs`, `maintenance.rs`|",
+     "|`crates/tm-crypto-api`|`Cloak.Ciphers.AES.GCM` (`AES.GCM.V1`) encryption/decryption, multi-account OAuth token refresh, Tesla Owner API & Streaming WS (Text + Binary JSON)|`vault.rs`, `oauth.rs`, `owner_api.rs`, `streaming.rs`|",
+     "|`crates/tm-core`|Pure-function anti-wakeup vehicle state machine, unit conversions, live telemetry summary derivation|`machine.rs`, `summary.rs`, `units.rs`, `types.rs`|",
+     "|`crates/tm-io`|`rumqttc` MQTT publisher with `FxHashMap` dirty checking + live `MqttStatus`, HA Discovery, zero-heap 8-byte SRTM elevation reader, OSM geocoder, geofence matcher, CSV importer|`mqtt.rs`, `home_assistant.rs`, `srtm.rs`, `geocoder.rs`, `geofence.rs`, `importer.rs`|",
+     "|`crates/tm-bin`|Bounded 2-worker Tokio entrypoint, vehicle supervisor actors, Axum REST/WS/GPX/CSV server, Basic Auth & scoped device tokens, read-only MCP, pure-Rust Web Push (`ring 0.17`), weather cache, Brotli-11 asset server, local `pg_dump` & FastCDC cloud backup|`main.rs`, `actor.rs`, `web.rs`, `mcp.rs`, `web_push.rs`, `device_auth.rs`, `weather.rs`, `assets.rs`, `grafana_store.rs`, `backup.rs`, `cloud_backup.rs`, `config.rs`|"
+    ]
+   ],
+   [
+    "equal",
+    487,
+    489,
+    388,
+    390
+   ],
+   [
+    "replace",
+    489,
+    492,
+    390,
+    391,
+    [
+     "Baseline upstream commit metadata is tracked in UPSTREAM_COMMIT (`v4.5.0`, plus upstream PR fixes through `#6092` / `#5867` / `#5637`). Use `./scripts/sync_upstream_check.sh` and UPSTREAM_UPGRADE_GUIDE.md to diff upstream migrations, vehicle thresholds, MQTT topics, and dashboard SQL."
+    ]
+   ],
+   [
+    "equal",
+    492,
+    499,
+    391,
+    398
+   ],
+   [
+    "replace",
+    499,
+    503,
+    398,
+    400,
+    [
+     "- Consult the Full FAQ & Troubleshooting Guide for reverse proxy templates, manual `.sql.gz` restore commands, and common error fixes.",
+     "- Opening an issue on GitHub Issues? Include `doctor.sh` output and container logs, and **never** attach `.env`, `ENCRYPTION_KEY`, or Tesla OAuth tokens."
+    ]
+   ],
+   [
+    "equal",
+    503,
+    505,
+    400,
+    402
+   ],
+   [
+    "replace",
+    505,
+    507,
+    402,
+    403,
+    [
+     "Licensed under **AGPL-3.0-or-later** (LICENSE), aligned with upstream teslamate-org/teslamate."
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
  }
 }

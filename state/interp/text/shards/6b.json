@@ -3503,5 +3503,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9248b27e0d31": {
+  "identity": {
+   "one_liner": "将 PostgreSQL Anonymizer 扩展集成到 Django 的数据脱敏库",
+   "review": "该库为 Django 应用接入 PostgreSQL Anonymizer 扩展，在数据库层对规则指定的列进行动态脱敏，使被脱敏组用户读到掩码数据。提供中间件、上下文管理器、装饰器和 Admin 管理界面。要求 Python 3.11+、Django 5.2+、PostgreSQL 14+（需 Anonymizer 3.3.1+），目前为 beta 状态，API 可能变动。",
+   "highlights": [
+    "提供中间件、上下文管理器、装饰器三种脱敏接入方式，并包含用于规则管理的 Admin 界面和 anon_init/anon_apply 等 Management 命令",
+    "支持基于数据库角色的脱敏：被脱敏用户通过获得掩码值的数据库角色读取规则列，且此类用户不能写入数据",
+    "内置 MaskingLog 审计记录、脱敏函数须来自 anon 模式的校验，以及在脱敏无法建立时请求失败而非返回真实数据的机制"
+   ],
+   "use_cases": [
+    "在开发、测试环境中使用脱敏后的类生产数据进行调试和测试",
+    "向内部分析师或第三方共享数据时对敏感列进行脱敏",
+    "为培训与演示环境生成不含真实敏感数据的示例数据集"
+   ]
+  },
+  "sha": "9248b27e0d31",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4f6fa60c25e2": {
+  "identity": {
+   "one_liner": "内嵌 Vert.x 于 Spring Boot 的演示项目，展示事件循环并发与异步 worker 模式。",
+   "review": "该项目将 Vert.x 5.2.2 嵌入 Spring Boot 4.1.2（Java 17），用本地 HTTP 与 H2 数据库演示两类模式：事件循环上通过 WebClient 与 Future.all 并发扇出多个请求，以及经事件总线确认后在 worker 线程执行阻塞任务（返回 202 并支持轮询、幂等键重放）。适合想了解这两种线程模型交接方式的 Java 开发者本地学习。需注意其任务状态为进程内内存存储，容量与保留时间有限制。",
+   "highlights": [
+    "演示事件循环上 12 个 HTTP 请求并发扇出，并用 SSE 输出包含线程与耗时的事件轨迹",
+    "长任务流程返回 202 Accepted，经事件总线确认 worker 接收，支持轮询、幂等键重放与 DISPATCH_FAILED 状态",
+    "提供 quickstart 脚本与测试套件，校验并发、部分失败、重试、准入上限等行为"
+   ],
+   "use_cases": [
+    "本地学习 Vert.x 事件循环与 Spring Boot 组合下的异步 worker 交接流程",
+    "作为并发 HTTP 扇出与后台作业 202 模式的可运行参考示例",
+    "通过 /lab/ 页面与 curl 演示对比顺序与并发请求行为"
+   ]
+  },
+  "sha": "4f6fa60c25e2",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

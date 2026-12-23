@@ -3717,5 +3717,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bb40f49395d5": {
+  "identity": {
+   "one_liner": "基于 pgwire 为 Apache DataFusion 提供 PostgreSQL 协议前端，可作库或 CLI。",
+   "review": "该项目用 pgwire 实现 PostgreSQL 线协议，将 DataFusion 的 SessionContext 以 Postgres 兼容服务形式对外提供，分为库、pg_catalog 模式、Arrow/PG 类型映射库和 CLI 四个组件。传入的 SessionContext 作为模板：每个连接有独立会话状态，catalog 中的表跨连接共享。DataGrip 与 PowerBI 尚未列入已验证客户端。",
+   "highlights": [
+    "通过 pgwire 提供 PostgreSQL 线协议兼容，支持 psql、DBeaver、pgcli、Metabase、Grafana 等客户端连接",
+    "CLI 可将 JSON/CSV/Arrow/Parquet/Avro 文件作为表提供查询，支持 SSL/TLS 加密配置",
+    "库模式下 SessionContext 作为模板，会话级状态（SET、PREPARE、运行时注册函数）按连接隔离，catalog 跨连接共享"
+   ],
+   "use_cases": [
+    "用一条命令将本地 CSV/Parquet 等数据文件通过 PostgreSQL 协议暴露给现有客户端查询",
+    "将内嵌 DataFusion SessionContext 的应用以库形式提供 Postgres 协议访问入口",
+    "让 psql、BI 或可视化工具直接连接 DataFusion 分析工作负载"
+   ]
+  },
+  "sha": "bb40f49395d5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7c427a3624ef": {
+  "identity": {
+   "one_liner": "自托管端点监控系统，Go 编写，含重试引擎与 Prometheus 指标",
+   "review": "Deployment Watchdog 是一个用于 HTTP/TCP 服务的自托管可用性监控系统，由 Go 后端与 PostgreSQL 14+ 存储实现，提供 React 19 管理面板。核心机制包括每个监控项独立的固定延迟调度器、有界 worker 池、指数退避加抖动的重试引擎，以及 UNKNOWN/HEALTHY/UNHEALTHY 三态状态机。当前未实现认证授权、多节点分布式调度与 AWS/Terraform 部署。",
+   "highlights": [
+    "支持 HTTP/HTTPS 探测（可配置动词与状态码范围匹配）及 TCP host:port 连通性检查，探测超时由 m.Timeout 派生的有界 context 强制约束",
+    "通过 log/slog 结构化日志、/livez 与 /readyz 探针及隔离的 Prometheus registry 暴露检查、重试、API、DB 等运行时指标",
+    "监控项可在运行时通过 REST API 创建、编辑、启停、删除，无需重启服务；状态转入 UNHEALTHY 时发送有界、非致命的 webhook 通知"
+   ],
+   "use_cases": [
+    "对个人或团队部署的站点、API、数据库端口进行周期性可用性验证，检出 DNS 变更、404、连接池耗尽等静默故障",
+    "已接入 Prometheus 抓取的运维环境，需要检查执行历史、状态转移与子系统指标数据",
+    "需要通过 React 面板在运行时动态管理多个监控项并查看检查历史的自托管场景"
+   ]
+  },
+  "sha": "7c427a3624ef",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61d41a95b793": {
+  "identity": {
+   "one_liner": "面向 macOS 的原生 PostgreSQL 图形客户端，同时支持 Redis 与 Valkey",
+   "review": "Tachyon 是一款运行于 macOS 12 及以上的原生 PostgreSQL 客户端，同时支持 Redis 和 Valkey 连接，提供 Apple silicon 与 Intel 双架构版本。它包含 SQL 编辑器、表数据浏览与编辑、查询计划可视化、PostGIS 地图、AI 辅助以及结构比较、备份恢复等数据库管理功能，面向日常使用数据库的 Mac 用户。",
+   "highlights": [
+    "提供 SQL 编辑器，包含基于 schema 的自动补全、错误下划线提示、查询格式化、定时重跑和函数/存储过程编辑",
+    "支持数据浏览与分阶段编辑、Explain/Analyze 查询计划树可视化，以及导出为 CSV、JSON、Excel、GeoJSON 等多种格式",
+    "内置 PostGIS 地图视图、Redis/Valkey 键浏览与键空间分析，并可自动发现 Docker、OrbStack、Podman、Colima 及 Postgres.app、Homebrew 中的本地数据库"
+   ],
+   "use_cases": [
+    "在 macOS 上日常编写 SQL、浏览和编辑 PostgreSQL 表数据",
+    "查看 PostGIS 地理数据的地图渲染与空间分析",
+    "通过图形界面管理 Redis/Valkey 键空间与服务器状态"
+   ]
+  },
+  "sha": "61d41a95b793",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

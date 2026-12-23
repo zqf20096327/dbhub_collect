@@ -3857,5 +3857,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "95709d32b79c": {
+  "identity": {
+   "one_liner": "自托管 AI 代理管理系统，以版本化 JSON 配置运行、限制、审批、审计代理",
+   "review": "EDDI（Enhanced Dialog Driven Interface）是部署在自有服务器上的 AI 代理管理服务，面向需要在代理执行前加入限制、人工审批与审计记录的团队。代理由版本化 JSON 配置定义，无需重建即可修改并导出；基于 Java/Quarkus 构建，单 Docker 镜像提供 REST API、管理面板与聊天界面。注意它是独立部署的服务而非可导入的库，默认安装无登录且仅绑定本机。",
+   "highlights": [
+    "支持 19 家模型提供商（含 OpenAI、Anthropic、Ollama 等）及 OpenAI 兼容端点，提供 RAG（8 种嵌入提供商、6 种向量存储）、持久化记忆与多代理群组对话",
+    "作为 MCP 服务器（144 个工具）与 MCP 客户端运行，支持 A2A 协议和可选的 OpenAI 兼容 /v1 API，审批门可在 Manager、Slack 或 MCP 中处理",
+    "代理不可运行任意代码（无 eval、无脚本引擎），机密存于信封加密 vault，每步记录进 HMAC 签名的追加式审计账本，内置 GDPR/CCPA 删除与导出"
+   ],
+   "use_cases": [
+    "在自有基础设施上运行代理团队，对工具调用、回合或群组讨论阶段设置人工审批",
+    "让已有 MCP 客户端（如 Claude、Cursor）创建、测试和修改代理，或经代理访问其无权触达的数据库、内部 API 与知识库",
+    "需要审计记录与合规相关部署指南（HIPAA、EU AI Act 为部署指南而非认证）的企业场景"
+   ]
+  },
+  "sha": "95709d32b79c",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b6dd82a664dd": {
+  "identity": {
+   "one_liner": "本地零依赖的 AI 代理长期记忆：单个 SQLite 文件，MCP 服务器，写入不调 LLM",
+   "review": "Teresis 是面向 AI 代理的本地记忆提供者与 MCP 服务器，将事实以键值形式存入本机一个 SQLite 文件，保留历史版本，写入时不调用 LLM。支持 Hermes Agent、Claude Code、Codex、Cursor 等 MCP 客户端共享同一文件，并提供 CLI、HTTP、Python API 访问。需 Python 3.10+，Apache 2.0 协议，默认检索用 BM25 与 trigram，无托管服务。",
+   "highlights": [
+    "事实按 key 存储，更新替换旧值并保留历史，可用 history 与 --as-of 查看时间线",
+    "通过 MCP server、Hermes provider、HTTP API、CLI 或 Python API（MemoryStore）访问同一 memory.db，写入不调用 LLM",
+    "存储前对 API key、token、密码做脱敏；使用 WAL 模式支持多进程并发写入"
+   ],
+   "use_cases": [
+    "让 Claude Code、Codex、Cursor 等多个 MCP 客户端共享同一份本地记忆文件",
+    "为 Hermes Agent 提供回复前的事实召回，并迁移已有 MEMORY.md/USER.md 笔记",
+    "用 `teresis sessions sync` 索引本地多个代理的对话记录，跨代理追踪任务进展"
+   ]
+  },
+  "sha": "b6dd82a664dd",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "77e26cc15362": {
+  "identity": {
+   "one_liner": "面向 Sent 语音代理的 TypeScript 示例，在通话中发送验证码与签名链接",
+   "review": "该仓库是 Sent 语音代理示例，模拟光纤宽带客服场景：代理向来电者询问账号与手机号，向存档号码发送 6 位验证码及经签名的账单链接。数字由服务端捕获并以 HMAC 存储，模型、日志与数据库均不接触原始数字。支持 Docker/Render 常驻或 Vercel 无服务器部署，SQLite 或 Postgres 存储，MIT 许可。",
+   "highlights": [
+    "服务端捕获口述数字，模型、日志与数据库不接触原始数字；验证码仅以 HMAC 形式存储，5 分钟有效，常量时间比对",
+    "短链经签名并默认 30 分钟过期；每次通话 3 次不匹配或 3 次读错验证码即锁定并转接；短信带幂等键与每小时限流",
+    "支持 connect（Docker/Render/本地）与 serve（Vercel 签名 WebSocket）两种语音模式，数据库可选 SQLite 或 Postgres"
+   ],
+   "use_cases": [
+    "构建需要在通话中向存档号码发送验证码或链接的语音客服机器人",
+    "参考其代码级防护规则的实现方式开发语音身份核验流程",
+    "需同时支持常驻部署与 Vercel 无服务器部署的 Sent 语音应用脚手架"
+   ]
+  },
+  "sha": "77e26cc15362",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "35543589cdf6": {
+  "identity": {
+   "one_liner": "TikVault 是纯客户端运行的 TikTok 收藏链接整理网页应用",
+   "review": "TikVault 是一个零构建的客户端网页应用，可直接部署在 GitHub Pages 免费托管，用于将收藏的 TikTok 链接整理成可搜索的资料库，包含摘要要点、清单、状态追踪和分类摘要。数据通过 localStorage 保存在浏览器本地。通过 iOS 快捷指令分享链接时，应用借助 TikTok 公共 oEmbed 端点拉取标题、作者、缩略图和话题标签。适合想自己托管、管理收藏链接的用户。",
+   "highlights": [
+    "零构建部署：上传静态文件到 GitHub 仓库即可通过 Pages 直接运行，含 .nojekyll 跳过 Jekyll 处理",
+    "支持导入自有 .json 备份及 TikTok 官方数据导出中的收藏视频列表，数据存储于浏览器 localStorage",
+    "可导出按分类分组的 Markdown 摘要文件，含链接、TL;DR 要点和待办复选框"
+   ],
+   "use_cases": [
+    "整理个人收藏的 TikTok 链接并按分类浏览、追踪状态",
+    "将官方 TikTok 数据导出文件导入后统一管理收藏视频",
+    "导出 Markdown 摘要用于 Obsidian、Notion 或 GitHub 中继续使用"
+   ]
+  },
+  "sha": "35543589cdf6",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

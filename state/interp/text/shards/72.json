@@ -4269,5 +4269,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ac7df182d623": {
+  "identity": {
+   "one_liner": "Tempo 链索引器，采用 PostgreSQL + ClickHouse 混合存储并通过 SQL、HTTP API 和 CLI 提供查询",
+   "review": "tidx 从 Tempo 节点摄取区块、交易和日志，写入 PostgreSQL（热数据 OLTP）与 ClickHouse（全量归档 OLAP）双层存储，查询通过 engine/source 参数在层间路由，可经 pg_clickhouse 外部表访问归档。启用 retention 后 PostgreSQL 只保存配置的热窗口，历史回填直接从 RPC 写入 ClickHouse，无需为全链同步预留空间。提供 ABI 签名解码、无状态 serve 副本、查询日志与请求回放工具，可 Docker 部署或源码编译。",
+   "highlights": [
+    "双层存储：PostgreSQL 保存热窗口（如 pg_keep=30d），ClickHouse 保存全量归档，查询在两层间路由",
+    "按 ABI 签名解码事件与函数 calldata，无需预先注册",
+    "提供 REST/SQL HTTP API、CLI，sync 与 serve 可分离部署，serve 无状态可多副本运行"
+   ],
+   "use_cases": [
+    "Tempo 链上数据仪表盘与代币/DEX 活动分析",
+    "区块浏览器与钱包余额查询",
+    "需要结构化链上数据但不想自建索引管线的应用"
+   ]
+  },
+  "sha": "ac7df182d623",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f1a8c209c6e9": {
+  "identity": {
+   "one_liner": "跨 Windows/Linux/Android 的加密记事本，基于 SQLite FTS5 全文搜索与 SQLCipher 加密。",
+   "review": "KillerNotes 是一个面向技术人员的富文本与 Markdown 笔记工具，运行于 Windows（.NET Framework 4.8 单 exe）、Linux 与 Android。笔记存于 SQLite 数据库，可选 SQLCipher 加密，支持 FTS5 即时搜索、wikilinks 与笔记图谱、标签分组、版本历史、经验证的定时备份及 .knote 分享。Windows 版还提供拼写检查；各平台功能有差异，Android 版不提供同步。",
+   "highlights": [
+    "支持 SQLite FTS5 输入即搜，带 tag:/group:/after: 等过滤符、保存的搜索与跨笔记查找替换",
+    "提供 wikilinks、反向链接、笔记图谱、标题大纲与代码高亮，Markdown/HTML 预览不依赖浏览器引擎",
+    "数据库可用 SQLCipher（AES-256）加密，提供立即锁定、自动锁定及密码保护的 .knote/.kndb 分享"
+   ],
+   "use_cases": [
+    "在 Windows/Linux/Android 上管理多标签富文本与 Markdown 笔记，替代零散的记事本窗口",
+    "需要本地加密存储与备份验证的私人笔记库",
+    "从 Obsidian 或 Markdown 文件夹迁移并整合现有笔记"
+   ]
+  },
+  "sha": "f1a8c209c6e9",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f63bd7b7a795": {
+  "identity": {
+   "one_liner": "面向 OceanBase MySQL/Oracle 租户模式的托管 ADO.NET 数据提供程序",
+   "review": "OceanBaseConnector 是一个托管 ADO.NET 提供程序，用于连接 OceanBase 的 MySQL 和 Oracle 租户兼容模式，通过共享协议基础设施，按模式区分 SQL、参数绑定、类型与元数据处理。提供连接池、TLS、XA 事务、Oracle LOB 等扩展，通过 NuGet 包发布，支持 netstandard2.0/2.1 及 net8.0-10.0。README 声明其处于实验阶段，不承诺完整兼容原生 MySQL 或 Oracle 驱动，实测验证范围有限。",
+   "highlights": [
+    "支持 OceanBase MySQL 与 Oracle 两种租户兼容模式，共享协议基础设施，模式特定的 SQL、绑定、类型与元数据独立实现",
+    "提供连接池、TLS（默认 VerifyFull）、XA 事务、Oracle LOB/复杂类型等能力，均有显式选项与边界；未知结果的操作不会自动重发",
+    "通过 NuGet 发布主包与依赖注入集成包，目标 netstandard2.0/2.1 与 net8.0/9.0/10"
+   ],
+   "use_cases": [
+    ".NET 应用通过 ADO.NET API 访问 OceanBase 数据库",
+    "需要在同一代码库中同时对接 MySQL 与 Oracle 兼容模式租户",
+    "需要依赖注入集成与数据源/批量功能的 .NET 8/9/10 项目"
+   ]
+  },
+  "sha": "f63bd7b7a795",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "830c0b3a1eed": {
+  "identity": {
+   "one_liner": "数据流 top-k 频繁项检测算法对比实验框架，按相同内存预算评估计数器与 sketch 方法",
+   "review": "该项目在 Lichess 国际象棋数据集构成的时间有序流上，比较 Misra–Gries、Space-Saving、Count Sketch、水库抽样等算法与 DataSketches、pyprobables、Spark 内置近似算法，以精确字典计数为基线。所有算法统一 update/topk 接口，通过固定字节模型将预算转为参数，测量精度、吞吐与内存并输出 JSONL 与图表。适合做流式频繁项实验复现与教学。",
+   "highlights": [
+    "实现 Misra–Gries、Space-Saving、Count Sketch、水库抽样等算法及 DataSketches、pyprobables 库版本，统一 update/topk 接口",
+    "用固定字节模型将内存预算转换为算法参数，保证不超预算；预算不足时抛出 BudgetError 并跳过",
+    "输出精确度@k、相对计数误差、吞吐、tracemalloc 与 RSS 内存测量，并生成 Markdown 报告与 PNG 图表，结果附环境信息以便复现"
+   ],
+   "use_cases": [
+    "在等内存预算下对比计数器型与 sketch 型频繁项算法的精度、速度与内存",
+    "基于 Lichess CSV 构建时间排序 parquet 流，分析各列 distinct 值、Zipf 指数与熵以判断 top-k 是否有意义",
+    "通过 pytest 测试、随机化算法多种子重复与 JSONL 日志复现或扩展流式算法实验"
+   ]
+  },
+  "sha": "830c0b3a1eed",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

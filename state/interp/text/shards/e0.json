@@ -4138,5 +4138,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "305b4e8afce9": {
+  "identity": {
+   "one_liner": "单二进制自托管文档归档，支持 OCR 与编号分类自动归档",
+   "review": "Suchi 是一个自托管的文档归档系统，使用 Go 编写，以单个静态二进制运行，依赖 SQLite 与磁盘存储，无需 Postgres 或 Redis。文档经上传、扫描文件夹、IMAP 邮箱或移动端进入后，系统通过文本匹配规则和可选模型生成标题并归入编号分类树，无法确定的文档留在收件箱。面向个人、家庭、自由职业者和小团队。当前版本为 v0.8.0，README 提示需备份并测试恢复。",
+   "highlights": [
+    "提供 OCR、全文搜索、缩略图、条码识别，并支持加密 PDF、ZUGFeRD 发票、Office、OpenDocument、邮件及图片等多种格式",
+    "提供 `suchi import` 命令读取 Paperless-ngx 导出，保留原件、标签、通信人、自定义字段、存储路径与工作流",
+    "以 SHA-256 内容寻址存储原件与派生文件，不修改原始文件，并生成可在应用外直接浏览的文件夹树"
+   ],
+   "use_cases": [
+    "将邮件附件、扫描件或照片自动命名并按编号分类树归档的个人/家庭文档管理",
+    "从 Paperless-ngx 迁移或在现有实例旁并行运行的场景",
+    "通过 IMAP 邮箱或受监控文件夹自动接收文档的自由职业者与小团队"
+   ]
+  },
+  "sha": "305b4e8afce9",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f019ea72481": {
+  "identity": {
+   "one_liner": "本地运行的编码代理会话检索工具，提供桌面应用、CLI 和 MCP 服务。",
+   "review": "Cutokyo 通过各 harness 自身的 hooks 与本地 API 捕获 Claude Code、Codex、OpenCode 和 Antigravity 的会话，建立本地全文索引，支持在原项目目录中重开原生会话，并统计 token 与估算成本。数据仅存本机，无账号与遥测。项目处于 0.x 预览阶段，历史默认未加密，需手动开启加密。",
+   "highlights": [
+    "全文检索所有已捕获的 prompt、工具调用与回复，可按 harness、项目、日期过滤",
+    "提供 MCP 服务器与配套 agent skill，使代理可只读查询自身会话历史及执行 SQL 查询",
+    "统一盘点四个 harness 的 MCP 服务器、skill、hook 与指令文件，并支持跨 harness 同步复制"
+   ],
+   "use_cases": [
+    "找回并恢复此前在某个代理工具中运行过的会话",
+    "通过 CLI 或 MCP 让编码代理检索自己的历史会话",
+    "统计多个代理工具的 token 用量与成本估算"
+   ]
+  },
+  "sha": "6f019ea72481",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5867e411d909": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管邮件服务器套件，单二进制集成 SMTP/IMAP/JMAP/CalDAV/CardDAV。",
+   "review": "RustPost 是以 AGPL 许可发布的邮件服务器套件，核心用 Rust 编写，单个二进制内含 SMTP、IMAP、JMAP、CalDAV、CardDAV、网页邮件和管理控制台。元数据存于 PostgreSQL，邮件正文可存文件系统或 S3 兼容存储。当前版本为 0.1.0-alpha.1，README 明确说明存储格式可能变更、垃圾过滤精度未在真实邮件上测量，建议在测试域名上试用并保留备份。",
+   "highlights": [
+    "提供 SMTP（含 SPF/DKIM/DMARC 验证、MTA-STS、DANE）、IMAP4rev1/rev2、JMAP、Sieve 过滤器与 ManageSieve",
+    "内置 ACME 证书申请与续期（默认 Let's Encrypt），密钥轮换保持 DANE 有效，无需重启",
+    "支持网页邮件中的 OpenPGP 与 S/MIME，服务器不接触私钥；含 MCP 服务器（默认关闭）供 AI 助手读写邮件"
+   ],
+   "use_cases": [
+    "在自有服务器或 Kubernetes 上自托管组织邮件、日历与联系人（群件场景）",
+    "需要 JMAP、IMAP4rev2、DANE/MTA-STS 等现代邮件协议实现的部署",
+    "本地开发与测试环境：仓库含 Compose 文件、端到端测试脚本与 IMAP/CalDAV/CardDAV 互操作检查脚本"
+   ]
+  },
+  "sha": "5867e411d909",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

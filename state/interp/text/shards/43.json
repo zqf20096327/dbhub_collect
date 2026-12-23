@@ -3442,5 +3442,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "deb64c2ba8cb": {
+  "identity": {
+   "one_liner": "Rust 编写的 Postgres 逻辑复制引擎，可嵌入应用或独立运行。",
+   "review": "Supabase ETL 用于将 Postgres 数据变更复制到分析型数据库：先复制所选表现有行，再流式同步增删改。它以 Rust 编写，可嵌入 Rust 应用或作为独立二进制运行，目标端支持 ClickHouse、BigQuery、DuckLake、Snowflake，也可用 Rust 自定义。要求 PostgreSQL 15–19 开启逻辑复制，多数目标端要求表具有非延迟主键。项目尚处首个版本发布前的开发阶段，使用 Apache 2.0 许可。",
+   "highlights": [
+    "支持将 Postgres 数据流式复制到 ClickHouse、BigQuery、DuckLake、Snowflake，并支持用 Rust 编写自定义目标端",
+    "可嵌入 Rust 应用或作为独立二进制运行，使用 Postgres 逻辑复制（要求 PostgreSQL 15–19）",
+    "部分目标端提供当前行视图查询或仅追加的变更日志两种模式"
+   ],
+   "use_cases": [
+    "保持分析数据库（如 ClickHouse、Snowflake）与 Postgres 源表的数据同步",
+    "将 Postgres 表数据以 Parquet 文件形式写入磁盘、S3 或 Google Cloud Storage（DuckLake 目标端）",
+    "在 Rust 应用中嵌入 Postgres 变更捕获与复制流程"
+   ]
+  },
+  "sha": "deb64c2ba8cb",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0fbbf9d5df20": {
+  "identity": {
+   "one_liner": "双人格 AI 伴侣机器人，运行于 Telegram 与 QQ，内置隔离 SQLite FTS5 记忆与辩论/面试模块",
+   "review": "Una × Eva 是一个自托管的 Python 机器人项目，在同一进程中提供两个 AI 伴侣：Telegram 端的 Eva 与 QQ 端的 Una。它基于 SQLite FTS5（含 CJK n-gram 分词）实现 RAG 记忆，两个角色的记忆库物理隔离并支持只读互相查看。提供 /cat 多源趣闻抓取、/debate 三轮辩论（含逻辑裁判评分）、/interview 双模式技术面试（Telegram 专属，支持简历/JD 解析与 PII 自动清洗）等命令。可经 systemd、Docker Compose 或本地 Python 部署，运行时需配置 LLM API Key 及对应平台凭证。",
+   "highlights": [
+    "使用 stdlib SQLite + FTS5 实现 RAG 记忆，含 CJK 2-gram/3-gram 分词、BM25 混合排序与同桶去重，Eva 与 Una 的记忆库文件物理隔离",
+    "提供 /cat 四源趣闻抓取（Wikipedia/GitHub/ArXiv/HN）、/debate 三轮辩论与 /interview 双模式技术面试，面试支持 .pdf/.docx/.md/.txt 解析并在写入或调用 LLM 前自动清除手机号、邮箱、证件号等 PII",
+    "核心由 7 个 Python 模块组成，Telegram 端使用零 SDK 的 httpx 长轮询适配器，QQ 端支持 Vision 图片读取与 SILK→WAV DeepSeek ASR 语音"
+   ],
+   "use_cases": [
+    "自托管 Telegram/QQ 个人 AI 伴侣机器人",
+    "技术面试模拟练习（含简历投喂、追问与评分报告导出）",
+    "获取去算法化内容推送与观点辩论对抗练习"
+   ]
+  },
+  "sha": "0fbbf9d5df20",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cfbacd8d1a98": {
+  "identity": {
+   "one_liner": "装进 DSH 侧栏与对话的加密市场看盘、SMC 量化回测与受控交易插件",
+   "review": "这是一个面向 DeepSeek Harness 用户的社区开源插件（MIT License），提供免登录的币安现货与永续公开行情查看、SMC 结构识别、四维多因子评分、基于本机 SQLite 的历史回测，以及 21 个 AI 对话工具与零 Token 事件唤醒。交易写操作默认需本人确认，实盘自主交易需显式开启并受硬风控约束。README 明确声明不构成投资建议，且内置 OAuth 客户端标识仅用于测试，日常使用需自行替换。",
+   "highlights": [
+    "免登录直连币安现货与 U 本位/币本位永续公开行情流，支持 K 线指标、SMC 结构（BOS/CHoCH/FVG/OB/扫取）、资金费率、持仓量与多空比等衍生品数据",
+    "内置本机规则引擎与 SQLite 历史数据中心，支持含样本内外切分、手续费/滑点/资金费计入的策略回测，研究任务不创建真实交易",
+    "向 DSH 注册 21 个对话工具，支持 hook_manage 零 Token 事件唤醒、trade_plan 受控交易计划（默认手动确认、强制止损托管与硬风控红线），凭据以 scrypt + AES-256-GCM 加密落盘"
+   ],
+   "use_cases": [
+    "在 DSH 侧栏查看现货/永续行情、SMC 结构与多因子评分，进行技术与量化规则研究",
+    "通过自然语言生成策略 JSON 并用本地历史数据执行回测与实盘成交复盘",
+    "在本人确认或显式授权的模拟盘/实盘模式下运行受控交易计划，并接收 Bark 风控与成交推送"
+   ]
+  },
+  "sha": "cfbacd8d1a98",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fdb464c3613a": {
+  "identity": {
+   "one_liner": "本地 SQLite FTS5 会话历史搜索 CLI 与零依赖 MCP 服务器",
+   "review": "memory-mcp 将多个 AI 编程代理与网页聊天记录索引到单个 SQLite FTS5 文件中，提供终端搜索工具 aisearch 和 stdio JSON-RPC MCP 服务器 memory-mcp，供 Claude Code、Codex、Antigravity 等客户端互相检索历史会话。支持对 Claude Code、Codex、Antigravity 目录的自动同步，以及 ChatGPT、Claude Web、Gemini 导出文件的导入。仅依赖 Python 3.12+ 标准库；数据目录按 POSIX 0700/0600 设置权限，源目录只读访问，并做尽力而为的敏感信息脱敏。",
+   "highlights": [
+    "仅依赖 Python 3.12+ 标准库（sqlite3 FTS5、zipfile、html.parser、stdio JSON-RPC 2.0），无需虚拟环境、Node 运行时或后台守护进程",
+    "提供四个 MCP 工具：search_sessions（按月/日期/来源/目录/文件过滤的全文搜索）、get_session_transcript（带分页与字符上限的切片读取）、find_by_file_or_folder（按文件路径检索会话）、get_index_status（索引状态）",
+    "增量同步水位与 turns 在 SQLite BEGIN IMMEDIATE 锁下原子提交，支持多 MCP 客户端与 CLI 并行同步；导入幂等，重复导入不产生重复 turn"
+   ],
+   "use_cases": [
+    "在终端按关键词、月份或日期范围检索本地多个 AI 代理的历史会话，并获取可执行的恢复命令（如 claude --resume / codex resume）",
+    "通过 MCP 让 Claude Code、Codex、Antigravity 等客户端互相搜索并读取彼此的历史会话记录",
+    "导入 ChatGPT、Claude Web、Google Takeout（Gemini）导出归档，纳入同一本地索引并按原文链接跳转"
+   ]
+  },
+  "sha": "fdb464c3613a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

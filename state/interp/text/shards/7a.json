@@ -4752,5 +4752,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5932bb9e9dd7": {
+  "identity": {
+   "one_liner": "自托管 VPN 面板，通过 SSH 在浏览器中纳管多台节点服务器",
+   "review": "Mistgate 是一个用 Go 编写的自托管 VPN 管理面板（beta），供个人为家人、朋友或小团队分享自建 VPN 使用。面板安装在一台服务器上，通过 SSH 在浏览器中添加 VPN 节点并安装代理；为每个用户生成一条订阅链接。支持 Hysteria2、VLESS REALITY、AmneziaWG 等协议，单 TCP 443 端口可复用于多个协议。依赖两个 Go 二进制、SQLite 和 systemd，无需 Docker 或独立数据库；VPN 流量不经过面板，面板宕机时节点继续运行。以 AGPL-3.0 许可发布。",
+   "highlights": [
+    "支持 Hysteria2、VLESS REALITY、AmneziaWG 及若干实验性协议（TrustTunnel、MTProto、Mist、DNS 隧道），单 TCP 443 端口可承载多个协议",
+    "每 5 分钟以客户端方式对各节点各配置建立真实隧道进行健康检查，失败时通过 Telegram 告警；支持模板生成伪装站点",
+    "提供 MCP 接口供外部 AI 代理修改节点与配置，变更需管理员批准；支持加密备份到 Cloudflare R2、灰度更新及失败回滚"
+   ],
+   "use_cases": [
+    "个人或小团队自建多节点 VPN，并通过订阅链接分享给家人、朋友使用",
+    "在仅放行 TCP 443 的网络环境中同时运行多个 VPN 协议",
+    "需要节点健康监测、Telegram 告警与系统安全更新批量管理的自托管运维场景"
+   ]
+  },
+  "sha": "5932bb9e9dd7",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4ab51697483d": {
+  "identity": {
+   "one_liner": "本地优先的多库记忆卡盒，用 SQLite WAL+FTS5 给编码代理存取经验卡片",
+   "review": "Slipdex 把项目偏好、修复和决策存成本地 SQLite 中的独立卡片，供 Claude Code、Codex 等编码代理检索，也可编译为 Markdown Memory Packs 供 read_file 快速读取。人类通过运行在 127.0.0.1 的 Studio 审阅、修正、固定卡片；代理对已确认卡片的修改以 diff 提案形式进入待审。需 Node.js ≥ 22.13，无 npm 运行时依赖，数据全部留在本地。",
+   "highlights": [
+    "卡片存储于零依赖的本地 SQLite（WAL+FTS5），带 append-only 修订历史与 BEFORE UPDATE/DELETE 触发器保护",
+    "slipdex init 自动检测已安装工具并接入 hooks、SKILL.md 与 MCP 配置；harvest 可扫描本地会话记录提取偏好与决策",
+    "Studio 提供卡片审阅、冲突/过期提示、版本回溯、链接地图，支持中英/土耳其语与暗色模式"
+   ],
+   "use_cases": [
+    "多个 AI 编码代理之间共享项目运行测试方式、代码偏好等长期记忆",
+    "从历史会话记录中提取重复出现的决策并清理过期/矛盾条目",
+    "需要本地化、无云服务的代理记忆管理并人工审核代理改动"
+   ]
+  },
+  "sha": "4ab51697483d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

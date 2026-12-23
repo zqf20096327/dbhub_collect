@@ -3675,5 +3675,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2b5989349a57": {
+  "identity": {
+   "one_liner": "将 Spark SQL 执行卸载到原生引擎的中间层，基于 Substrait 转换物理计划",
+   "review": "Apache Gluten 以插件形式接入 Spark，将物理计划经 Substrait 转换后通过 JNI 调用交由 ClickHouse 或 Velox 原生引擎执行，复用 Spark 的分布式控制流与 shuffle 服务。无需修改 DataFrame API 或 SQL，通过配置即可启用；不支持的算子自动回退到原生 Spark。当前支持 Spark 3.4/3.5/4.0/4.1，采用 Apache Arrow 列式数据格式。",
+   "highlights": [
+    "支持 ClickHouse 与 Velox 两种原生后端，并可扩展接入更多后端",
+    "提供回退机制，通过 C2R/R2C 转换在列式与行式格式间切换以支持不支持的算子",
+    "提供 Qualification Tool 分析 Spark 事件日志以评估工作负载兼容性，指标展示于 Spark UI"
+   ],
+   "use_cases": [
+    "在不修改 SQL 或 DataFrame API 的前提下加速已有 Spark SQL 作业",
+    "利用 ClickHouse 或 Velox 后端执行列式向量化计算的分析型工作负载",
+    "通过 Qualification Tool 预先评估 SQL 工作负载与 Gluten 的兼容性"
+   ]
+  },
+  "sha": "2b5989349a57",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4ad3417374a": {
+  "identity": {
+   "one_liner": "以单二进制交付的自托管项目管理平台，含看板、审批流、审计日志与 AI 助手",
+   "review": "BureauCat 是由 Zerodha Tech 团队开发的开源项目管理平台，以 Go 编写的单一二进制文件交付，前端资源与数据库迁移内嵌其中。部署时需额外准备 PostgreSQL 数据库和 S3 兼容存储桶。它面向需要任务看板、审批流转、防篡改审计日志及离线内网运行的团队，采用 AGPL-3.0 许可证。AI 助手需自行配置模型服务商的 API 密钥，附件存储桶须预先创建。",
+   "highlights": [
+    "提供 AI 助手与 MCP 服务器，支持 Anthropic、OpenAI、Ollama 等多种模型端点及本地模型接入",
+    "实现 SHA-256 哈希链式追加写入的防篡改审计日志，可一键校验",
+    "支持 OpenID Connect 单点登录、系统与项目两级角色权限、REST API、CLI 及 Swagger 文档"
+   ],
+   "use_cases": [
+    "在无外网的隔离网络（air-gapped）环境中自托管项目管理与缺陷跟踪",
+    "团队使用看板、审批工作流、周期与模块管理带编号键的任务",
+    "通过 MCP 客户端或 API 令牌以编程方式创建和更新任务"
+   ]
+  },
+  "sha": "f4ad3417374a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

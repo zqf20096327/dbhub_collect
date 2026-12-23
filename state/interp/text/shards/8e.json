@@ -3337,5 +3337,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c2728133371d": {
+  "identity": {
+   "one_liner": "自托管、本地优先的开源任务管理应用，Go 单二进制加 SQLite 存储",
+   "review": "OpenTodo 是一个可在自己服务器上运行的任务管理应用，使用 Go 编写，以单个 SQLite 文件存储数据，支持 Docker、单二进制等多种部署方式。客户端在本地保留完整任务副本，离线可用，联网后同步。提供看板、日历、专注计时、项目共享、笔记、习惯追踪等功能，并有 iOS/Android 应用和 PWA。适合需要数据自主存放的个人与团队，许可证为 AGPL-3.0。",
+   "highlights": [
+    "本地优先架构：每台设备保存完整任务副本，离线读写，联网后同步",
+    "提供快速输入解析（日期、优先级、项目）、看板、日/周时间块、Pomodoro 专注计时与项目共享角色（viewer/editor/admin）",
+    "支持端到端加密、备份到磁盘/S3/WebDAV，以及从 Todoist、TickTick、Things 等应用导入"
+   ],
+   "use_cases": [
+    "在自有服务器或家用设备上部署个人/家庭/团队任务管理，无需依赖第三方托管服务",
+    "离线环境下记录任务，恢复联网后自动同步",
+    "通过 REST API、CalDAV、CLI 或 MCP 将任务数据接入其他工具与自定义客户端"
+   ]
+  },
+  "sha": "c2728133371d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4dd8974060e8": {
+  "identity": {
+   "one_liner": "基于 NestJS + MikroORM 的博客示例后端启动模板",
+   "review": "这是一个以博客应用为示例的 NestJS 后端启动模板，使用 TypeScript、MikroORM 和 PostgreSQL，内置 JWT/OAuth/2FA 认证、RBAC 授权、RabbitMQ 任务队列与 Redis 缓存。通过 degit 或模板按钮创建项目，需 Node.js 与 pnpm，配套服务以 Docker Compose 运行；README 说明 docker-compose.yml 为开发镜像栈，未达到生产可用。",
+   "highlights": [
+    "提供 JWT 访问/刷新令牌（刷新令牌单次使用并轮换）、Google/Facebook OAuth、TOTP 双因素、邮箱验证与会话管理",
+    "集成 MikroORM 迁移与种子数据、Zod 启动时配置校验、Swagger 文档、swagger-stats 指标、Vitest 测试及超时/熔断/舱壁等容错机制",
+    "提供 Docker Compose 部署脚本与 justfile 快捷命令，支持按 NODE_ENV 加载对应 env 文件"
+   ],
+   "use_cases": [
+    "作为 NestJS 后端项目的起始模板，快速搭建包含认证、缓存与消息队列的应用骨架",
+    "参考其中 CRUD、认证、策略式 RBAC、数据库迁移等真实世界示例代码",
+    "用 Docker Compose 在本地运行含 Postgres、Redis、RabbitMQ、Mailpit 的完整开发栈进行开发与 E2E 测试"
+   ]
+  },
+  "sha": "4dd8974060e8",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7af668d9a1a6": {
+  "identity": {
+   "one_liner": "基于终端的 SQL Server 管理应用，单可执行文件运行于三大平台",
+   "review": "goSSMS 是一个运行在终端中的 SQL Server 管理程序，面向在 Linux、macOS 和 Windows 上管理 SQL Server 的用户。它以单个可执行文件分发，安装无需安装器、SQL 客户端工具或独立数据库驱动；支持 SQL Server 2016 SP1 及以上版本、Azure SQL 托管实例和 Microsoft Fabric 数据仓库。运行需要 UTF-8、256 色终端和网络访问，Windows 上需使用 Windows Terminal。",
+   "highlights": [
+    "提供带上下文感知 IntelliSense 的查询编辑器、结果网格、Object Explorer 和 Activity Monitor（含阻塞树与 Kill Process）",
+    "支持 SQL Server 2016 SP1 及以后版本、Azure SQL 托管实例与 Microsoft Fabric Data Warehouse",
+    "以单可执行文件分发，命令行模式可执行单条命令并以 JSON 格式返回结果，连接配置按 profile 限制可执行语句级别（Read/Write/DDL/Admin）"
+   ],
+   "use_cases": [
+    "在 Linux 或 macOS 终端中连接和管理 SQL Server、Azure SQL 托管实例",
+    "通过命令行模式（支持 JSON 输出与 profile 权限上限）在脚本或 AI 代理中执行数据库命令",
+    "查看执行计划（Plan/Tree/XML/Summary 视图）、对象与登录只读详情及策略管理（Policy Management）评估"
+   ]
+  },
+  "sha": "7af668d9a1a6",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef033f513f70": {
+  "identity": {
+   "one_liner": "Swift 原生的 Apple Mail MCP 服务器，提供 65 个工具，基于 SQLite 读取本地邮件实现毫秒级搜索。",
+   "review": "che-apple-mail-mcp 是面向 macOS Apple Mail 的 MCP 服务器，为 MCP 客户端提供邮件读取、搜索、导出与撰写能力。它通过三条数据路径工作：直接读取 Mail 本地 SQLite 与 .emlx 存储（需完全磁盘访问权限）、经 AppleScript 驱动 Mail 应用执行回复/移动等写操作、或经 IMAP/SMTP 直连服务器。撰写操作不通过 AppleScript 注入正文，从而避免引用块包裹。支持 MCPB 打包与 Claude 插件方式安装，开发者签名并经公证。",
+   "highlights": [
+    "提供 65 个工具，覆盖账户/邮箱列表、消息读取、附件保存、批量导出 Markdown、规则与签名管理等操作",
+    "读取与搜索走本地 SQLite 索引，批量操作每次调用最多处理 50 封邮件；可通过 CHE_MAIL_APP_ACCESS=never 禁止一切 Mail 应用自动化",
+    "通过 append_draft/send_draft 以 IMAP/SMTP 直连发信，无需 Mail 应用参与；二进制为 Developer ID 签名并经公证"
+   ],
+   "use_cases": [
+    "让 MCP 客户端搜索和批量读取本地 Mail 数据并导出为 Markdown 归档",
+    "在 Claude 等客户端中完成撰写草稿、回复、转发、移动/标记邮件等邮件操作",
+    "需要绕过 Mail 应用的引用块注入问题、直接经 IMAP/SMTP 投递草稿的工作流"
+   ]
+  },
+  "sha": "ef033f513f70",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b48861ae50d": {
+  "identity": {
+   "one_liner": "本地优先的 AI 用量与额度桌面监控，Rust 增量扫描加 SQLite 预聚合",
+   "review": "Token Lite 是一款 Windows/macOS 桌面工具，只读扫描 Claude Code、Codex、Antigravity、DSH、ZCode 五类本地会话日志，统计 Token、缓存命中率、吐字速度并展示三家官方剩余额度。技术上采用 Rust 编译的 4.4MB 单文件、增量书签扫描与 SQLite WAL 预聚合，支持 Win11 任务栏嵌入与三边贴边小条；额度查询依赖官方接口，Claude 存在限流、默认 3 分钟查询一次。许可为 MITNC-1.0。",
+   "highlights": [
+    "只读解析 Claude Code、Codex、Antigravity、DSH、ZCode 的本地会话日志，主/子会话自动归并并逐条展示缓存命中率与扣除等首字耗时的吐字速度",
+    "通过 Rust 增量扫描加 SQLite WAL 预聚合同步历史日志，单文件约 4.4MB，README 声称稳态空载 CPU 为 0%",
+    "每 60 秒刷新 Codex 与 Antigravity 额度、每 3 分钟查询 Claude 额度并显示重置倒计时，支持 Win11 原生任务栏嵌入、三边贴边小条及 --scan-only/--no-gui 等命令行参数"
+   ],
+   "use_cases": [
+    "同时使用多个 AI 编码工具、需要在任务栏常驻查看 Token 用量与官方剩余额度的开发者",
+    "希望在本地分析历史会话的缓存命中率、主/子会话花费明细而不改动原始日志的用户",
+    "需要无界面本地服务或 JSON 摘要输出（--no-gui、--scan-only、--fetch-limits）的自动化场景"
+   ]
+  },
+  "sha": "9b48861ae50d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

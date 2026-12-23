@@ -4223,5 +4223,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a7fb37129973": {
+  "identity": {
+   "one_liner": "AI 编程代理的 PDLC 工作流插件，以退出码而非模型自述判定各阶段",
+   "review": "pdlc-skills 将产品开发生命周期拆为 39 个命令，覆盖 PRD、技术设计、测试先行、实现、评审、发布、部署与复盘，产物落盘至 docs/ 并维护按功能的状态文件。面向使用 AI 编码工具的开发者，支持 Claude Code 插件形式，也可通过 npx 安装到 Codex、Copilot、Cursor 等加载 Agent Skills 标准的工具；测试、覆盖率等检查结果由脚本读取真实命令退出码生成。发布与打标签由人工确认。",
+   "highlights": [
+    "提供 39 个覆盖 PRD→TDD→评审→发布→部署流程的命令，产物写入项目 docs/ 目录",
+    "由 pdlc-checks.sh 运行配置命令并将退出码映射为 tests_pass/coverage_pass/lint_clean，无法运行时记为 null",
+    "支持多功能并行无人值守循环（每个在独立 git worktree），失败、无进展或超预算时停止；附带慢查询、EXPLAIN 与死锁分析命令（MySQL/PostgreSQL）"
+   ],
+   "use_cases": [
+    "用 AI 按需求→设计→测试先行→实现→评审的顺序构建功能或修复缺陷，每步产物可在磁盘检查",
+    "团队需要统一 AI 编码流程并审计 AI 实际改动（git diff 全部产物）",
+    "对无文档旧项目做只读扫描生成健康报告与基线文档；发布前生成覆盖红绿标记的质量报告"
+   ]
+  },
+  "sha": "a7fb37129973",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "80fa358c59f1": {
+  "identity": {
+   "one_liner": "运行于 Telegram 群组的柴犬角色聊天机器人，基于 Python 标准库与 SQLite 实现零依赖部署。",
+   "review": "ChaiChai 是一个部署在 Telegram 群里的聊天机器人，定位为群友角色而非问答客服，依赖 Python 标准库与内置 SQLite（FTS5），无第三方包。它监听群消息，将讨论结论、梗与群友画像蒸馏入本地库，支持 OpenAI 兼容模型接口、免指令口语教学技能、贴纸发送与单文件 Web 后台。适用于已有 Telegram 群、可提供 Bot Token 与模型 API Key 的使用者；需在 BotFather 关闭 Group Privacy 才能旁听群聊。",
+   "highlights": [
+    "仅使用 Python 标准库与内置 SQLite FTS5，无 requirements.txt，提供 Docker Compose 与 Systemd 部署方式",
+    "支持免指令口语教学技能、跨全历史蒸馏记忆、按群隔离的群友印象档案与 /ccfixme 纠偏机制",
+    "内置单文件 Web 管理后台（默认 127.0.0.1:8096），支持热修改人设、模型与搜索源配置，网页抓取含 SSRF 防护"
+   ],
+   "use_cases": [
+    "Telegram 群组的日常聊天、爬楼总结、活跃统计与海龟汤等娱乐互动",
+    "需要长期沉淀群内讨论结论与群友画像的社群运营场景",
+    "通过 /ccskill 安装 SKILL.md 或 GitHub 仓库扩展自定义技能的工作流"
+   ]
+  },
+  "sha": "80fa358c59f1",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

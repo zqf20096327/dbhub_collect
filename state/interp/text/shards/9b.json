@@ -3720,5 +3720,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b6e4ebe197a1": {
+  "identity": {
+   "one_liner": "基于 SlateDB 对象存储的 Datalog 三元组数据库，支持历史与增量查询",
+   "review": "Triplox 是受 Datomic 启发的通用数据库，以对象存储（S3）为唯一事实源，存储层采用 SlateDB，提供 ACID 事务与 Datalog 查询。增量查询基于 Feldera 的 DBSP 实现，可订阅结果变更流。当前为 Alpha 版本，索引编码未稳定，暂不支持递归规则与 schema 更新，架构为单写入者。",
+   "highlights": [
+    "提供 ACID 事务与 Datalog 查询语言，增量查询支持 or、not、谓词、函数与聚合",
+    "基于 SlateDB 实现存储与计算分离，采用单写入者、多读取者架构",
+    "提供 Rust、Clojure、Java 客户端，服务端使用 HTTP/2 与 MessagePack 编码"
+   ],
+   "use_cases": [
+    "需要以对象存储部署、读多写少工作负载的 OLTP 场景",
+    "需要订阅查询结果增量变化并构建视图的应用",
+    "测试环境可用 dev 模式每次连接创建内存数据库"
+   ]
+  },
+  "sha": "b6e4ebe197a1",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a0dc92d8008a": {
+  "identity": {
+   "one_liner": "在 Tidbyt 屏上显示 PATH 列车到站时间与换乘方案的应用",
+   "review": "该项目读取 Port Authority 公共 RidePATH 实时数据，在 Tidbyt 设备上展示 Exchange Place 和 Newport 车站双向开往 NYC 的 PATH 列车信息，并结合内置的 NJ Transit 轻轨时刻表生成三屏显示（GO 连接方案、首班连接步骤、PATH 到站）。支持 GitHub Actions 每 5 分钟推送，也可在 Ubuntu/Debian 服务器上每 20 秒更新。需要 TIDBYT_API_TOKEN 和 TIDBYT_DEVICE_ID；轻轨时间为时刻表数据，不含实时延误信息。",
+   "highlights": [
+    "读取 RidePATH 公共实时数据，结合内置 NJ Transit 轻轨时刻表生成出门方案",
+    "提供三个屏幕：GO 换乘匹配、首班连接步骤、PATH 开往 NYC 到站列表",
+    "数据异常时显示状态提示（PATH DATA OLD、PATH DOWN 等）而非旧数据"
+   ],
+   "use_cases": [
+    "居住在 Exchange Place/Newport 一带、需乘轻轨接 PATH 通勤到 NYC 的用户",
+    "Tidbyt 设备用户希望定时自动推送实时列车信息",
+    "在自有服务器上运行以便每 20 秒更新并附带渡轮、天气等应用"
+   ]
+  },
+  "sha": "a0dc92d8008a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

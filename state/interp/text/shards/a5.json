@@ -3922,5 +3922,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8dee2062741f": {
+  "identity": {
+   "one_liner": "基于 Rust 与 GPUI 构建的非官方 WhatsApp 原生桌面客户端",
+   "review": "Velo 是非官方的 WhatsApp 桌面客户端，用 Rust 与 GPUI 编写，通过手机扫码与设备关联，同步聊天、群组、频道、状态与语音/视频通话，数据存储在本机并采用端到端加密。提供 Windows、Linux（deb/rpm/Arch/便携包）与 Apple Silicon macOS 安装包；未做代码签名，Windows 首次运行可能触发 SmartScreen 提示。支持 29 个主题、命令面板、定时消息、Velo Labs 实验开关、WASM 插件及 MCP 服务器接口。",
+   "highlights": [
+    "用 Rust 与 GPUI 实现 GPU 绘制的原生界面，支持 Windows 10/11、Ubuntu/Debian/Fedora/Arch 与 Apple Silicon macOS",
+    "提供定时消息、快速回复、媒体中心、贴纸包导入、语音笔记（含变声与最高 2.5× 倍速）、PDF 阅读器与文件全局搜索",
+    "包含 Velo Labs 实验功能（隐藏在线状态、冻结最后上线时间、查看已删除消息等）、沙箱化 WebAssembly 插件、命令行客户端 velo-cli 与 MCP 服务器；官方未提供的部分功能依赖非官方实现，可能随 WhatsApp 网络变化失效"
+   ],
+   "use_cases": [
+    "在 Windows、Linux 或 Apple Silicon Mac 上通过桌面客户端收发 WhatsApp 消息与通话",
+    "需要定时发送消息、语音变声、多主题定制等扩展功能的个人用户",
+    "希望通过命令行客户端、WebAssembly 插件或 MCP 服务器接入 AI 助手的高级用户"
+   ]
+  },
+  "sha": "8dee2062741f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8e4edc356041": {
+  "identity": {
+   "one_liner": "开源金融知识图谱平台，基于总账与文档为 AI 提供知识层",
+   "review": "RoboSystems 是一个面向金融领域的开源知识图谱平台，为 AI 应用提供知识层，无需替换现有账簿系统。支持三类图：企业实体图、公共数据共享库（含 8,000+ SEC 申报人）和自定义 Parquet 图。每个租户独享 LadybugDB 图数据库实例，通过 MCP 提供 AI 访问接口。基于 Apache 2.0 开源，可通过 Docker 本地运行或部署至自有 AWS 账户。",
+   "highlights": [
+    "每租户独立图数据库实例，隔离以 graph_id 为键，支持 MCP 访问、子图写入与语义搜索",
+    "含 RoboLedger 总账扩展（Event/Information/Taxonomy 块、XBRL 2.1 与 RDF 输出）及 RoboInvestor 投资组合扩展",
+    "架构基于 PostgreSQL+pgvector、LadybugDB+DuckDB、Valkey 等开源组件，本体与分类体系可作为工件导出"
+   ],
+   "use_cases": [
+    "将公司账簿或投资组合与 SEC 公共申报数据在同一本体下对照分析",
+    "为 AI 代理提供带来源追溯的财务知识层，通过 MCP 在多会话间延续工作",
+    "加载自定义 schema 的 Parquet 数据构建通用图并用 Cypher 查询"
+   ]
+  },
+  "sha": "8e4edc356041",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7539101b5c73": {
+  "identity": {
+   "one_liner": "基于 markdown 笔记中 [[wikilinks]] 构建图的本地 MCP 记忆服务器",
+   "review": "sqlite-graph-memory 是一个 MCP 服务器，读取用户已有的 markdown 笔记文件夹（兼容 Obsidian vault），以其中的 [[wikilinks]] 作为图结构，结合向量搜索实现笔记召回，索引以本地文件形式存储（SQLite）。它只读取笔记、无需 API key，可接入 Claude Code、Cursor、Codex 等客户端。需 Python 3.12，首次运行下载约 1.1 GB 模型；提供 --ab 命令对比普通搜索与链接跟随结果。",
+   "highlights": [
+    "以笔记中已有的 [[wikilinks]] 作为图边，无需模型抽取或 ETL 流程，索引为本地文件",
+    "提供 sgm-ask --ab 命令，将普通向量搜索与链接跟随结果并列展示",
+    "支持 [lite] 安装（约 155 MB，基于 ONNX Runtime，无 PyTorch），无需账号或 API key"
+   ],
+   "use_cases": [
+    "让 Claude Code、Cursor、Codex 等编码代理在会话间通过 MCP 检索用户已有 markdown 笔记",
+    "Obsidian vault 用户在不改动笔记格式的前提下为代理提供记忆检索",
+    "通过 sgm-ask --ab 检验 wikilink 链接对召回结果的作用"
+   ]
+  },
+  "sha": "7539101b5c73",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c476c0567410": {
+  "identity": {
+   "one_liner": "基于 .NET 8 与 Clean Architecture 的酒店预订 REST API",
+   "review": "这是一个用 ASP.NET Core 8 编写的酒店预订 API，采用 Clean Architecture 分层（Domain/Application/Infrastructure/API），通过 MediatR 实现 CQRS，集成 EF Core 8、FluentValidation、AutoMapper 与 JWT 角色授权。支付使用 Stripe PaymentIntent 并处理 webhook。数据层默认 SQL Server 2022，测试支持 SQLite 内存集成测试，可用 Docker Compose 运行。适用于学习分层架构的 .NET 开发者及需要预订、房型、评价、入住管理功能的酒店业务场景。",
+   "highlights": [
+    "实现 Clean Architecture 分层与 CQRS（MediatR）、Repository + Unit of Work、Specification 模式，提供 API 版本化、Swagger/OpenAPI 3 文档与全局异常处理",
+    "支持 JWT Bearer 认证、基于角色与策略的授权、Stripe PaymentIntent 支付及 payment_intent.succeeded webhook 自动确认预订",
+    "包含 Serilog 结构化日志、健康检查端点、响应缓存与压缩、速率限制，提供 xUnit 单元测试与 SQLite 内存集成测试及 Docker/GitHub Actions CI 部署"
+   ],
+   "use_cases": [
+    "酒店客人浏览搜索酒店、查询房态与价格、在线预订支付、管理订单并发表评价",
+    "酒店经理管理酒店与房型列表、处理预订和入住/退房、查看入住率报表并回复评价",
+    "管理员进行用户与角色管理、系统配置及报表查看；亦可作为 .NET 分层架构与 CQRS 实践的参考项目"
+   ]
+  },
+  "sha": "c476c0567410",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

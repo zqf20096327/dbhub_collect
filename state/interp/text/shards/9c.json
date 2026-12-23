@@ -4468,5 +4468,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3da60fa875cd": {
+  "identity": {
+   "one_liner": "本地优先的 AI 编码代理调度框架，含基于 SQLite 的 MCP 持久记忆服务器",
+   "review": "SynaBun 是一个面向 Claude Code、Codex CLI、OpenCode 和 Antigravity 的代理框架（ADE），通过 Assistant 分类任务并路由给并行的受监督 worker，多代理团队在隔离的 git worktree 中工作，测试通过后才合入分支。内置基于 SQLite 与 Transformers.js 本地嵌入的 MCP 记忆服务器，任何 MCP 客户端均可接入。通过 npm install -g synabun 安装，需 Node.js 22.5+，数据存于 ~/.synabun，默认端口 3344，Apache 2.0 许可，不依赖云服务或 Docker。",
+   "highlights": [
+    "支持 Claude Code、Codex、OpenCode、Antigravity 作为并行 worker，各 provider 保留自己的登录与计费",
+    "多代理团队按 Solo/Pair/Team/Swarm 密度在各自 git worktree 分支工作，集成分支上测试通过后 fast-forward 合入",
+    "内置本地 SQLite 记忆服务器与本地嵌入（Transformers.js all-MiniLM-L6-v2），通过 MCP 提供给任意客户端"
+   ],
+   "use_cases": [
+    "将一个文件不重叠的任务分发给多个代理并行处理，各自分支测试通过后统一合入",
+    "为多个编码代理提供跨会话的持久项目记忆，任何 MCP 客户端均可读取",
+    "在本地界面中集中监督多个 CLI 代理会话的运行、权限与用量，或设置周期性自动化任务"
+   ]
+  },
+  "sha": "3da60fa875cd",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6416b35aa901": {
+  "identity": {
+   "one_liner": "一个用于操作 SQLite 数据库的 PHP 类，提供查询、预取与预编译语句功能",
+   "review": "lampaa/SQLite 是一个 PHP 类，用于操作 SQLite 数据库文件。开发者通过 new SQLite($file_path) 建立连接，提供 query、fetch、fetchAll、last_insert_id、rows 等方法执行查询和读取结果，并支持 prepare/bindParam/execute 预编译语句绑定参数，以及 getTables、getColumns 获取库表结构。README 附带建表、插入、参数绑定等示例，供 PHP 项目中直接引入使用。",
+   "highlights": [
+    "提供 query、fetch/fetchAll（支持 ASSOC、NUM、BOTH 三种索引类型）、rows、last_insert_id 等查询与结果读取方法",
+    "支持 prepare、bindParam、execute 预编译语句，可按 SQLite::IS_INT、SQLite::IS_STR 或正则表达式绑定参数",
+    "提供 getTables、getColumns 方法返回数据库中的表和指定表的列信息"
+   ],
+   "use_cases": [
+    "在 PHP 项目中以面向对象方式读写本地 SQLite 数据库文件",
+    "通过预编译语句绑定参数执行含引号等特殊字符的插入操作",
+    "查询数据库中的表清单和表结构列信息"
+   ]
+  },
+  "sha": "6416b35aa901",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "11cec23f36cc": {
+  "identity": {
+   "one_liner": "开源自托管的密钥与配置控制平面，以显式环境矩阵管理各环境值",
+   "review": "Hikyo 是一个用 Go 编写的自托管密钥与配置管理控制平面，将每个环境的每个值记录为 set 或 absent，不做继承。它提供嵌入式 Web UI、CLI 和 API，支持 SQLite 或 PostgreSQL 存储，采用 MPL-2.0 许可且无企业版。部署生产环境需提供数据存储、TLS 证书、根密钥和已认证发布包，源码构建的产物被拒绝用于生产服务。",
+   "highlights": [
+    "每个环境值显式记录为 set 或 absent，无隐式继承；编辑经草稿、校验后发布",
+    "单个 Go 二进制内置 Web UI 与 CLI/API，密钥在用户根密钥下进行信封加密",
+    "提供 hikyo run、Docker Compose、Kubernetes operator 及 Forgejo、GitHub Actions、GitLab、Vault/OpenBao 等投递适配器"
+   ],
+   "use_cases": [
+    "在开发、staging、生产环境间集中管理环境变量与密钥的团队",
+    "自托管场景（含 homelab/Kubernetes）中通过 operator 或 Compose 同步配置",
+    "需要审计追踪、密钥扫描与密钥轮换的合规性运维场景"
+   ]
+  },
+  "sha": "11cec23f36cc",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "76d9cab9c985": {
+  "identity": {
+   "one_liner": "单 SQLite 文件的 AI 代理长期记忆，无 LLM 调用与嵌入，附 MCP 服务器与 CLI。",
+   "review": "agent-longterm-context 用一个 SQLite 文件为 AI 代理提供跨会话长期记忆：原始历史以 append-only 方式存储，词法检索，其上维护由 ADD/UPDATE/CONFIRM 等原子操作更新的“当前理解状态”，并区分用户确认与代理推断的内容。存储时不调用 LLM、无嵌入、零 npm 依赖，基于 Node 22 内置 node:sqlite，可作为 MCP 服务器（stdio）或 CLI 运行，适合在本地为编码代理等持久化偏好的开发者。README 同时给出限制：仅词法检索、hook 输出受 9,500 字符上限、多会话与偏好类问题较弱。",
+   "highlights": [
+    "存储消息无需 LLM 调用、无嵌入，仅写入 SQLite 行与全文索引，每 bank 一个文件",
+    "LongMemEval-S 全 500 题三次运行得分 90.6–91.4%（16k token ledger，Claude Haiku 5.5，2026-12-17 测量），全部运行结果逐题公开可查",
+    "支持 MCP 服务器、CLI 及 UserPromptSubmit 自动召回 hook；状态条目标记 confirmed/inferred，历史 append-only，任意过去状态可重建"
+   ],
+   "use_cases": [
+    "为编码代理（如 Claude Code）持久化跨会话的用户指令与项目偏好",
+    "在超长历史超出上下文窗口时，以较小的 token 预算（默认 8k/16k ledger）提供历史上下文",
+    "需要区分“用户确认事实”与“代理推断内容”的记忆场景，且要求零依赖本地运行"
+   ]
+  },
+  "sha": "76d9cab9c985",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

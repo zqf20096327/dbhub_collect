@@ -4447,5 +4447,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9e96b428c32a": {
+  "identity": {
+   "one_liner": "基于 Laravel 的招聘后台管理系统，含自动化外部职位采集流水线",
+   "review": "该仓库是 Job Vacancies Platform 的管理后台，面向管理员与公司负责人，提供职位、申请、用户与公司审核的管理功能。它内置自动化采集流水线，通过适配器从 Greenhouse 与 WeWorkRemotely 获取职位，经 HTML 清洗后调用 OpenAI 生成向量嵌入，并以 source_url 唯一索引去重。技术栈为 Laravel 12、Alpine.js、Tailwind CSS、MySQL 与 FrankenPHP，支持 Docker 部署。",
+   "highlights": [
+    "提供可插拔适配器架构，从 Greenhouse 职位板（20+ 公司）与 WeWorkRemotely RSS 抓取职位，支持通过 Artisan 命令 jobs:import-external 手动或定时执行",
+    "集成 OpenAI text-embedding-3-small 为职位生成 1536 维向量嵌入，并使用 source_url 唯一索引实现幂等去重",
+    "实现基于角色的访问控制（超级管理员与公司负责人）、软删除恢复机制，以及按阶段追踪个人求职申请的 Hunter Pipeline 视图"
+   ],
+   "use_cases": [
+    "管理方需要集中审核公司注册、管理职位目录与求职申请的招聘后台",
+    "需要定时从外部职位源（Greenhouse、WeWorkRemotely）聚合并清洗职位数据的自动化采集场景",
+    "个人求职者需要按 Draft/Applied/Interviewing 等阶段记录申请渠道、面试日志与跟进日期的追踪场景"
+   ]
+  },
+  "sha": "9e96b428c32a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8eaa55788257": {
+  "identity": {
+   "one_liner": "自托管的 Supabase 项目控制面板，在自有 Linux 服务器上运行多个隔离项目。",
+   "review": "Hangar 是一个运行在自有 Linux 服务器上的自托管控制面板，用 Supabase 官方 Docker 镜像在同一台服务器上运行多个相互隔离的 Supabase 项目，同时部署使用它们的应用和服务。它面向需要在自有硬件上管理多个 Supabase 项目、备份和升级的开发者。核心组件包括 core（Node.js，API/面板/MCP，无 Docker 权限）和持有 Docker socket 的 agent；安装需 root、Docker Compose 2.24+ 和面板域名，项目处于 0.x 阶段。",
+   "highlights": [
+    "每个 Supabase 项目为独立 Compose 栈，可选 Auth、Data API、Storage、Realtime、Edge Functions 等组件，可从 supabase.com 迁移项目并返回",
+    "提供 /mcp 的 MCP 端点，包含 supabase_*、app_*、service_* 和 hangar_* 工具，令牌可限定单项目、只读或禁用破坏性操作",
+    "定时备份使用 age 加密并存入任意 S3 兼容存储桶，支持恢复到新项目、时间点恢复、每周验证及 ./hangar restore-all 整机重建"
+   ],
+   "use_cases": [
+    "在自有服务器上运行多个隔离的 Supabase 项目，并通过单一面板统一管理域名、证书、备份和升级",
+    "从 Git 仓库或上传源码部署静态站点、Next.js、Node、PHP 应用，配合环境变量、持久目录、worker 和 cron 任务",
+    "让 AI 代理通过受权限限制的 MCP 令牌管理面板中的 Supabase 项目、应用和服务"
+   ]
+  },
+  "sha": "8eaa55788257",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

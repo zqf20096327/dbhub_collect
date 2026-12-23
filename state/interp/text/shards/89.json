@@ -3543,5 +3543,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4c2c4ee15325": {
+  "identity": {
+   "one_liner": "将 OSM PBF 数据导入 PostgreSQL/PostGIS 的导入工具",
+   "review": "Imposm 用 Go 编写，读取 OpenStreetMap 的 PBF 文件并导入 PostgreSQL/PostGIS，可创建为渲染优化的表结构，并通过后台服务应用 OSM 差异更新。导入需提供 JSON 映射文件，按标签过滤数据，支持多 CPU 并行、LevelDB 节点缓存与概化表。项目处于维护模式：仅更新依赖以适配生产使用，不接受新功能或 PR。",
+   "highlights": [
+    "读取 PBF 文件并导入 PostgreSQL/PostGIS，支持 diff 模式的自动 OSM 更新",
+    "按标签和值过滤导入数据，支持自定义数据库 schema 与概化表",
+    "并行解析与处理，使用 COPY FROM 批量写入和基于 LevelDB 的节点缓存"
+   ],
+   "use_cases": [
+    "为瓦片服务或 WMS 渲染构建 OSM 数据库",
+    "需要持续应用 OSM 分钟级差异更新的数据管道",
+    "按城市/州/国家等边界（GeoJSON 多边形）导入局部数据"
+   ]
+  },
+  "sha": "4c2c4ee15325",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd77ccc25730": {
+  "identity": {
+   "one_liner": "基于 Node.js 的 oneM2M 标准 IN-CSE 物联网服务器平台",
+   "review": "Mobius 是一个实现 oneM2M 标准的 IoT 服务器平台（IN-CSE），以资源树映射为 URL，通过 REST API 对外提供资源注册、数据存储、发现、订阅与访问控制等操作，资源数据存放于 MySQL 或 SQLite。适用于需要按 oneM2M 规范搭建 IoT 服务端的开发者。当前版本 4.1.0 遵循 oneM2M Release 3，未实现 pollingChannel、schedule 等部分功能；Mobius4 是独立的 AI 集成版本，并非本项目的后继版本。",
+   "highlights": [
+    "支持 oneM2M Release 3（TS-0001/TS-0004/TS-0009 V3），响应携带 X-M2M-RVI 头，兼容 Release 1/2/2a 请求",
+    "提供 AE 注册、contentInstance 存储、发现、订阅通知、访问控制策略（ACP）与组/扇出等资源操作",
+    "支持 MySQL 与 SQLite 两种存储后端，计数器由数据库触发器在同一语句中维护，创建操作在单事务中完成"
+   ],
+   "use_cases": [
+    "搭建符合 oneM2M 规范的 IoT 设备注册与数据收发服务端",
+    "需要基于资源树的 REST 接口进行设备数据存储、发现与订阅通知的场景",
+    "需要访问控制策略与容器数量/字节上限管理的 IoT 平台部署"
+   ]
+  },
+  "sha": "bd77ccc25730",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c91e6b87a526": {
+  "identity": {
+   "one_liner": "开源兽医诊所管理系统，API-first 架构，支持自托管并内置 AI 集成点。",
+   "review": "OpenVPM 是一个面向兽医诊所的开源 PIMS，涵盖患者档案、预约排班、SOAP 电子病历、账单、库存和管制药品追踪。技术栈为 Next.js 15、tRPC、PostgreSQL 16 与 Drizzle ORM，内部用 tRPC，外部集成走 /api/v1 REST API 与签名 webhook。采用 AGPLv3 许可，可通过 Docker Compose 自托管或部署到 Vercel，需 Node 24 与 pnpm 9。部分功能（短信、AI、在线支付）需配置第三方服务，README 提示上线前阅读试点就绪指南。",
+   "highlights": [
+    "提供患者管理、多医生排班、SOAP 病历、账单、库存及管制药品追踪等诊所工作流",
+    "提供带作用域 API 密钥、速率限制与审计日志的版本化 /api/v1 REST API 及签名 webhook",
+    "实现多租户行级安全、五种角色的 RBAC、可选 TOTP MFA；支持 Docker Compose 自托管"
+   ],
+   "use_cases": [
+    "兽医诊所的前台接待、临床记录与结账收费等日常运营管理",
+    "需要自托管、导出自有数据或通过 REST API/webhook 与外部系统集成的诊所",
+    "基于结构化数据模型与 webhook 订阅构建 AI 代理或扩展应用的开发者"
+   ]
+  },
+  "sha": "c91e6b87a526",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ae223bc40612": {
+  "identity": {
+   "one_liner": "自托管备份管理器：网页 UI 选源选目标，跨本地/SSH/S3 定时备份。",
+   "review": "LazyBackup 是一个带 Web UI 的自托管备份管理器，用于在本地、SSH 服务器、S3 兼容存储及好友磁盘（Bro Space）之间备份文件夹、Docker 卷、数据库转储和 Git 仓库。通过 Docker 镜像部署，无代理端，凭 SSH 密钥连接服务器。注意：镜像不含 Docker CLI 与 pg_dump/mysqldump，同机备份需将宿主机以 SSH 方式添加；实例初始无密码，暴露前需完成加固清单。采用 MIT 许可。",
+   "highlights": [
+    "支持 From/To 任意组合（本机、SSH、S3 兼容存储、Git 远端），无代理架构，服务器间可通过临时密钥直传或中继",
+    "内容分块去重存储并流式传输，仅约两包 16 MiB 临时空间，支持 age 加密、GFS/计数保留策略与后台校验修复",
+    "提供定时恢复测试（转储载入一次性容器、SQLite integrity_check、git fsck）、MCP 服务器与 API 令牌、Prometheus 指标及 Discord/Telegram 等失败 webhook"
+   ],
+   "use_cases": [
+    "家庭实验室（homelab）中备份 Docker 卷、Postgres/MySQL/SQLite 数据库与 Git 仓库到本地或 S3",
+    "跨多台 SSH 服务器之间做服务器到服务器备份，并配合链接副本实现 3-2-1 多目的地策略",
+    "与朋友互换加密备份空间（Bro Space），并用恢复套件 lbrk1 在新装实例上重建丢失的备份"
+   ]
+  },
+  "sha": "ae223bc40612",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "36d79713a466": {
+  "identity": {
+   "one_liner": "基于 DuckDB 2.0 分支的分布式安全 SQL 分析服务器，经 Chargewire 以 HTTP 流式返回 Arrow 数据。",
+   "review": "Hardcharger 是 GizmoData 发布的开源服务器，用于在单机或集群上运行 DuckDB SQL，查询 DuckLake、Iceberg 或 Parquet 共享数据。它由 coordinator 与 worker 组成，按语句做基于代价的单机/集群执行决策；内置 TLS/mTLS、RBAC、行策略与审计日志。它是 GizmoSQL 的重写后继项目，采用 Apache 2.0 许可，无许可密钥。",
+   "highlights": [
+    "内置 Hardcharger Engine 2.0（DuckDB 2.0 分支），保留 DuckDB 的 SQL 语法、扩展与文件格式，并包含连接计划、过滤扫描、预读等针对性改动",
+    "客户端经 Chargewire 协议在 HTTP 上流式传输 Apache Arrow IPC 记录批次，支持 LZ4/zstd 压缩与结果续传，查询与首行数据一次往返返回",
+    "提供令牌登录、TLS/mTLS、基于角色的访问控制、行列级策略、OIDC SSO、防篡改审计日志，以及 Prometheus /metrics 指标端点"
+   ],
+   "use_cases": [
+    "对存储在 DuckLake、Iceberg 或 Parquet 中的共享湖仓数据运行单机或三节点集群 SQL 查询",
+    "需要将 DuckDB 作为独立服务进程运行并附带身份认证、RBAC 与审计日志的场景",
+    "客户端通过 Arrow 流式接口批量摄取数据或获取大规模查询结果"
+   ]
+  },
+  "sha": "36d79713a466",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

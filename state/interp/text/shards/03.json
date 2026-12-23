@@ -4173,5 +4173,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7a412fdd26dd": {
+  "identity": {
+   "one_liner": "基于 Java 25 与 Spring Boot 的六边形架构银行应用示例",
+   "review": "Brazil Bank 是一个使用 Spring Boot 构建的银行应用，采用六边形架构（端口与适配器）组织代码。它提供账户域模型、REST API、PostgreSQL 持久化、JWT 登录、RabbitMQ 转账通知（事务性 outbox）、Redis 缓存及 Spring Batch 每日计息任务。项目面向学习或演示用途，需配置四个必需环境变量，并通过 Docker Compose 或 Gradle 运行；管理端口 8081 不支持 TLS。",
+   "highlights": [
+    "账户域与业务规则分离于服务层，使用实体、值对象和枚举，基础设施层解耦",
+    "登录采用哈希密码与 JWT 签名令牌，转账通知经 RabbitMQ 与事务性 outbox 模式异步发送",
+    "Spring Batch 分块计息任务可从上次提交处重启，配备 Prometheus/Grafana/Alertmanager 监控与 OpenTelemetry/Jaeger 分布式追踪"
+   ],
+   "use_cases": [
+    "学习六边形架构在 Spring Boot 项目中的组织方式",
+    "演示事务性 outbox、Redis 缓存降级、批处理重启等后端模式",
+    "搭建带监控告警（Prometheus/Grafana/Alertmanager）与链路追踪的本地运行环境"
+   ]
+  },
+  "sha": "7a412fdd26dd",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ceeffb2256b9": {
+  "identity": {
+   "one_liner": "虎牙实时直播数据看板与8座可Fork共建的主播内容站全栈项目",
+   "review": "该项目是一个面向直播公会与粉丝社区的全栈系统，包含虎牙实时数据看板、8座主播独立分站、B站切片聚合与协作后台。技术上采用 Node.js + PostgreSQL 16（含 pg_trgm 中文弹幕检索）、Caddy 静态直出与 Docker Compose 部署，前端为无构建依赖的原生 HTML/CSS/JS。采集器通过 WebSocket 订阅直播数据并以 500ms 批量写入数据库。MIT 协议仅覆盖原创代码，素材权益归原权利人。",
+   "highlights": [
+    "提供虎牙 WebSocket 实时采集器，500ms 批量写入 PostgreSQL 16，支持无缝重连与明细滚动清理",
+    "包含 8 座 stars/ 目录下视觉独立的主播分站，共用主站登录、权限与投稿审核，支持粉丝 PR 共建",
+    "内置 pg_trgm GIN 中文弹幕检索、SWR 缓存、Caddy 强缓存直出及 RBAC 多管理员后台"
+   ],
+   "use_cases": [
+    "直播粉丝社区搭建实时数据看板与多主播内容分站",
+    "粉丝通过 Fork stars/ 目录参与分站页面开发与投稿功能共建",
+    "B站切片聚合展示与水友投稿、签到商城等社区运营场景"
+   ]
+  },
+  "sha": "ceeffb2256b9",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "94d0f0afe363": {
+  "identity": {
+   "one_liner": "以 DDEV 项目形式运行的开源 Web 控制台，统一管理本机全部 DDEV 项目。",
+   "review": "DDEV Hub 是一个以 DDEV 项目形式安装的开源 Web 控制台，用于发现本机 DDEV 项目、展示状态与资源占用，并让经过认证的用户集中执行启动、停止、重启和日志读取。架构上分为 web 与 hub-agent 两个容器，web 无 Docker socket，agent 通过 Unix socket 加令牌通信，仅接受闭集命令。要求 DDEV 1.24+、Docker、macOS/Linux 或 WSL2。",
+   "highlights": [
+    "自动发现机器上的 DDEV 项目，显示 started/stopped/degraded/missing 状态与容器健康，并通过 Server-Sent Events 流式传输主机和每项目的 CPU、内存、磁盘指标",
+    "支持单项目和批量启动/停止/重启，附带作业队列与跟随日志；用户体系含 Admin/Viewer 角色、会话、CSRF 保护、速率限制和可导出 CSV 的审计记录",
+    "安全模型：web 容器无 Docker socket 与 ddev CLI，agent 以非 root 用户运行、不发布端口、命令通过参数列表执行（不经 shell），且始终拒绝操作 ddev-hub 自身"
+   ],
+   "use_cases": [
+    "在一台运行多个 DDEV 项目的开发机上，通过单一 Web 界面查看各项目状态与资源占用并执行启停操作",
+    "需要多用户协作管理本地 DDEV 项目并保留操作审计记录的团队环境",
+    "通过 ddev hub-domain 与 HUB_ALLOWED_IPS 配置，在受 VPN 或私有网络保护的服务器上部署访问"
+   ]
+  },
+  "sha": "94d0f0afe363",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

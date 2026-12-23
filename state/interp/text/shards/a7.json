@@ -3822,5 +3822,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "72c2e69c7a72": {
+  "identity": {
+   "one_liner": "自托管家庭藏书编目系统，支持条码/照片扫描与自动元数据抓取",
+   "review": "Shelf 是一个自托管的家庭图书馆编目应用，用于管理图书、音乐、电影、视频、电子书和桌游。用户可通过手机摄像头或硬件条码扫描器录入条目，或拍摄整架书由视觉模型批量识别并抓取元数据与封面；支持 8 种扫描模式、借出追踪、多用户多馆、重复项合并与收藏估值。技术栈为 FastAPI + SQLite + HTMX，单个 Docker 容器运行，数据存于 ./data/ 目录。",
+   "highlights": [
+    "通过手机摄像头或 USB/蓝牙条码扫描器扫描 ISBN/UPC，自动从 Open Library、TMDb、IGDB、BoardGameGeek 抓取元数据与封面",
+    "Photo Intake 功能使用视觉模型（Anthropic API、OpenAI 兼容端点或本地 Ollama）从书架照片批量识别并导入条目",
+    "提供 8 种扫描模式（添加、愿望单、借出、归还、移动、盘点、查询、快速评分）及借出追踪、重复项合并、回收站与估值报告"
+   ],
+   "use_cases": [
+    "家庭藏书、影音、游戏藏品的条码化编目与盘点审计",
+    "家庭成员间借出登记与儿童阅读记录追踪",
+    "通过 ISBNdb 集成生成按位置分组的收藏估值报告用于保险文档"
+   ]
+  },
+  "sha": "72c2e69c7a72",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "502f2d8d1a36": {
+  "identity": {
+   "one_liner": "浏览 MySQL、PostgreSQL 与 SQLite 并执行 SQL 的 VS Code 扩展",
+   "review": "DB Navigator 是一个 VS Code 扩展，用于在编辑器侧边栏浏览 MySQL/MariaDB、PostgreSQL 和本地 SQLite 连接，查看表结构、分页预览数据并运行 SQL 查询。密码存于 VS Code SecretStorage；SQLite 通过 WebAssembly 的 sql.js 实现，无需原生二进制编译。表格预览目前为只读。支持 Marketplace 与 Open VSX 安装。",
+   "highlights": [
+    "支持 MySQL/MariaDB（mysql2）、PostgreSQL（pg）与 SQLite（sql.js，WASM 实现，无需原生构建）三种引擎的连接管理",
+    "提供表结构查看（列、复合索引、外键、CREATE TABLE DDL）、分页数据预览及 CSV/JSON 导出",
+    "SQL 查询运行器支持 Ctrl+Enter 执行、执行耗时与影响行数显示、历史记录及 .sql 文件中运行选中文本"
+   ],
+   "use_cases": [
+    "在 VS Code 内直接浏览数据库表结构并预览数据，无需切换到独立客户端",
+    "开发调试时运行 SQL 查询或从 .sql 文件执行选中语句",
+    "需要管理本地 SQLite .db/.sqlite 文件并查看其 schema 与数据"
+   ]
+  },
+  "sha": "502f2d8d1a36",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04f1ad155bae": {
+  "identity": {
+   "one_liner": "在自己硬件上对 llama.cpp 做基准测试并共享结果的开源平台",
+   "review": "LlamaToaster 用于在本地硬件上测试 GGUF 模型与 llama.cpp 的运行表现：只下载模型 GGUF 头（约10-15MB）即可在本机运行 llama-fit-params 判断模型能否装入内存，并通过 llama-bench 实测 prefill 与生成速度、遍历上下文/KV缓存量化/CPU线程等参数组合。包含 server（Fastify+SQLite）、client、admin、worker 四个模块，worker 采用 pull-only 长轮询架构。支持自托管，也可接入 llamatoaster.com 共享结果库。",
+   "highlights": [
+    "支持 CPU、Vulkan、CUDA、ROCm、SYCL、OpenVINO、Metal 后端，覆盖 Windows/Linux/macOS 平台",
+    "按 sha256 索引约 400 万个 Hugging Face GGUF 文件，仅下载文件头即可运行 llama.cpp 的 llama-fit-params 检测内存适配",
+    "K/V 缓存类型检测遍历全部 64 种类型组合（flash attention 开/关），每次检查约半秒且不加载权重；worker 只发起出站 HTTPS 长轮询，无需端口转发"
+   ],
+   "use_cases": [
+    "下载大模型前判断其 GGUF 量化版本能否在本地机器内存/显存中运行",
+    "为特定硬件寻找 llama-server/llama-cli 的启动参数（上下文、层数、KV缓存量化、线程数）",
+    "将家用 GPU 机器接入共享结果库，贡献并查询不同硬件/模型组合的实测数据"
+   ]
+  },
+  "sha": "04f1ad155bae",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

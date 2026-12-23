@@ -3498,5 +3498,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e4ab9036622a": {
+  "identity": {
+   "one_liner": "Steve Yegge beads 的 Rust 移植版：本地优先、SQLite+JSONL 的问题跟踪 CLI",
+   "review": "br 是 beads 的 Rust 移植，冻结在经典 SQLite+JSONL 架构上，供依赖该架构的 Agent Flywheel 工具链使用。命令为 br 以区别原版 bd，状态存于仓库内 .beads/ 目录，不自动 commit/push/pull，不装钩子、不跑后台服务。每个命令支持 --json 机器可读输出，另有 TOON 格式与 MCP 支持。经 Steve Yegge 背书。",
+   "highlights": [
+    "SQLite 存储本地查询，JSONL 导出供 git 协作，变更命令默认自动刷新 JSONL",
+    "支持依赖感知的 issue 管理（br ready 查看可执行任务）与全命令 --json 机器可读输出",
+    "默认无侵入：不自动提交/推送/拉取、不安装钩子、不运行后台服务，同步通过显式 br sync 完成"
+   ],
+   "use_cases": [
+    "在 git 仓库内离线跟踪带依赖关系的任务，并通过 JSONL 随代码协作同步",
+    "为 AI 编码代理提供结构化的任务列表与就绪工作查询（--json/--brief/TOON 输出）",
+    "需沿用经典 beads（SQLite+JSONL）架构的 MCP Agent Mail / beads_viewer 等工具链"
+   ]
+  },
+  "sha": "e4ab9036622a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ed7adf2ee933": {
+  "identity": {
+   "one_liner": "本地优先的仪表盘，按仓库、会话、模型追踪多种 AI 编码工具的 token 用量与成本",
+   "review": "RepoSpend 是一个通过 npx 运行的本地仪表盘，读取 Codex、Claude Code、GitHub Copilot、Gemini CLI 等工具的本地日志和 SQLite 数据，按 Git 仓库、会话、模型维度汇总 token 用量与按 API 费率估算的成本，并在浏览器中展示。它不改变源文件、无遥测和云同步；美元金额为估算值，订阅费用无法由其判定。适合需要在本地汇总多客户端用量的开发者。需 Node.js 22.12+，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "自动检测六种客户端（Codex、Claude Code、GitHub Copilot、Gemini CLI、Antigravity、OpenCode）的本地记录，关联 Git worktree 归并到仓库",
+    "支持按代理、模型、来源切换视图、保存筛选视图，并提供 Markdown 报告导出及完整 JSON/CSV 导出",
+    "提供 Cost lab 以相同 token 量按不同模型费率重新计价，以及 Capacity 配额余量检查；本地运行于 localhost，无遥测、登录或上传"
+   ],
+   "use_cases": [
+    "排查某段时间 token 用量激增来自哪个仓库、会话或命令",
+    "对比不同模型在同一批请求记录下的费率估算成本",
+    "在本地查看多客户端用量与配额重置时间，数据不出本机"
+   ]
+  },
+  "sha": "ed7adf2ee933",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "100a8e81ff8b": {
+  "identity": {
+   "one_liner": "单二进制 Go 自托管文件分享与 Markdown 粘贴平台，内嵌 SQLite。",
+   "review": "Claudy 是用 Go 编写的自托管文件与媒体托管服务，以约 20 MiB 单个静态二进制分发，内嵌 SQLite WAL 数据库，无需 Docker 或外部数据库。它提供截图/视频/PDF 分享短链、Markdown 粘贴编辑器、本地或 S3 兼容对象存储三种模式，支持 ShareX、OBS 等客户端 API 上传。面向个人和小团队 Linux VPS/家庭实验室部署，许可证为 AGPL-3.0-only，不支持 OAuth/OIDC 登录。",
+   "highlights": [
+    "单个静态 Go 二进制（约 20 MiB），内嵌 SQLite WAL 数据库，Linux 上可作为原生 systemd 服务运行，无需 Docker",
+    "支持 local、object（Oracle/S3 兼容）和 hybrid 三种存储模式，含 SHA-256 去重、SHA-256 完整性校验与每日 SQLite 备份",
+    "提供 12 字符 Base62 短链、密码/过期/一次性链接、Markdown 编辑器（GFM、Mermaid、KaTeX）以及可选多用户模式与配额"
+   ],
+   "use_cases": [
+    "在 Linux VPS 或家庭实验室自托管截图、录屏与文件分享，配合 ShareX/MacShot/OBS/CLI 通过 API 上传",
+    "小型磁盘实例使用 S3 兼容对象存储，或以 hybrid 模式本地存储视频、云端存储截图",
+    "个人或小团队的 Markdown 笔记与代码粘贴托管，需要 GFM 表格、语法高亮、Mermaid 与 KaTeX 渲染"
+   ]
+  },
+  "sha": "100a8e81ff8b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f6e9d6dc1102": {
+  "identity": {
+   "one_liner": "员工登录安全监控项目，用规则检测并在证据时间线上解释每条告警",
+   "review": "LoginLens 是 Edith Cowan University 的课程项目，记录员工登录并通过 HTTPS 将事件发送至监控应用，按三条规则（单账户重复失败、单来源跨账户失败、失败后成功）标记可疑活动，管理员在仪表板查看告警原因、时间线并保存审查决定；另含离线 Isolation Forest 对比实验。目前处于设计完成、开发启动阶段，尚无可运行代码，登录数据为生成或公开数据集。",
+   "highlights": [
+    "监控应用经 HTTPS 接收登录事件，按单账户重复失败、单来源跨多账户失败、失败后成功三条规则生成告警",
+    "仪表板展示每条告警的触发原因与事件时间线，并记录管理员审查决定",
+    "包含基于公开数据集的规则检测与 Isolation Forest 离线对比实验"
+   ],
+   "use_cases": [
+    "需要查看告警触发原因与证据时间线的登录安全监控学习场景",
+    "规则检测与 Isolation Forest 模型对比实验",
+    "大学应用型课程的团队项目开发流程参考"
+   ]
+  },
+  "sha": "f6e9d6dc1102",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

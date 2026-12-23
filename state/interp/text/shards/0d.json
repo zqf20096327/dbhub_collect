@@ -3690,5 +3690,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ad71d55f8f4d": {
+  "identity": {
+   "one_liner": "以 Markdown 文章归档的数据库与 AI 技术博客仓库",
+   "review": "该仓库以 Markdown 文件形式持续收录作者关于 PostgreSQL、Greenplum、PolarDB、DuckDB、向量检索及数据库内核的学习课程、技术文章与读书笔记，并提供视频下载链接和 36 类主题索引。文章按年月目录组织，适合 DBA、架构师与开发者查阅学习资料，仓库含 Oracle、MySQL、MongoDB 等多数据库主题标签。",
+   "highlights": [
+    "提供 30 多个系列课程与学习实验手册，覆盖 PostgreSQL、PolarDB 及 OceanBase、DuckDB、Milvus、pgvector 等项目源码学习",
+    "包含应用开发、监控、备份恢复、性能优化、HTAP、GIS 等 36 类已归类文档索引，其余文章按年月目录列出",
+    "提供网盘视频下载链接及 Docker 镜像学习环境（ARM64/AMD64 版）的构建说明入口"
+   ],
+   "use_cases": [
+    "DBA 与开发者查找 PostgreSQL/PolarDB 管理与优化相关文章和学习路径",
+    "架构师与业务开发者按场景索引查阅数据库选型、迁移与最佳实践资料",
+    "希望学习数据库内核源码（如 DuckDB、pgvector）的读者按系列文章入门"
+   ]
+  },
+  "sha": "ad71d55f8f4d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a2527e6d509d": {
+  "identity": {
+   "one_liner": "开源 CLI，将 Supabase 项目备份到自有 S3/R2/B2 存储桶并验证可恢复",
+   "review": "backupdrill 是一个 Node.js CLI，用 pg_dump 将 Supabase 的 Postgres 数据库（含可读时的 Auth 用户表、配置 S3 密钥后的 Storage 文件）备份到用户自有的 S3/R2/B2 桶，生成带校验和的 manifest.json；drill 命令将快照恢复到一次性 Postgres 以验证可用性。数据经本机或 CI 直传桶内，不经第三方服务器。要求 Node.js ≥20、pg_dump 主版本不低于源库版本，PostgreSQL 11+。",
+   "highlights": [
+    "支持 backup、drill、restore、estimate 等命令，备份内容包含 Postgres 数据、Auth 用户（角色可读时）与 Storage 文件（配置 S3 密钥后）",
+    "生成带校验和的 manifest.json，记录匹配的 schema、表与授权；备份前后核对 schema 匹配集，不一致则失败",
+    "配置支持环境变量、config 文件与 flags 三种方式，优先级为 flags > env > file，并支持 Healthchecks.io ping 通知"
+   ],
+   "use_cases": [
+    "将 Supabase 数据库与 Storage 文件定期备份到自己控制的 S3/R2/B2 存储桶",
+    "在 CI 或本机通过 drill 命令验证备份快照能否实际恢复到 Postgres",
+    "配合 Claude Code、Cursor 或 Pi 等编程代理执行备份、恢复与演练流程"
+   ]
+  },
+  "sha": "a2527e6d509d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6c191ddad5d3": {
+  "identity": {
+   "one_liner": "macOS/Linux 本地开发环境工具，为每个项目文件夹提供 .test 域名与独立 PHP/MySQL",
+   "review": "LocalSites 是面向 macOS 与 Linux（beta）的本地开发环境工具，采用 MIT 许可证开源。将项目文件夹放入 ~/Sites 后，工具为其生成 https://name.test 地址，并提供按项目独立的 PHP 版本（7.1–8.5）、PHP-FPM 池与数据库账号。内置 MCP 服务器供 AI 编码代理连接，代理执行提交、推送等操作需用户批准。安装依赖 Homebrew，部分附加组件需另行安装。",
+   "highlights": [
+    "每个项目文件夹获得独立 https://name.test 地址与独立 PHP 版本（7.1–8.5），支持 Apache 或 Nginx 及每项目隔离的 PHP-FPM 池",
+    "内置 MySQL 8.4 LTS 数据库（每项目独立登录）及数据浏览器，支持 MySQL/MariaDB、PostgreSQL、SQLite 连接",
+    "提供 MCP 服务器，AI 代理可列出项目、切换 PHP、读取日志和运行健康检查，风险操作需用户批准"
+   ],
+   "use_cases": [
+    "在本地同时运行多个 PHP/Laravel/WordPress/Next.js 项目并各自使用独立 PHP 版本与数据库",
+    "让 AI 编码代理通过 MCP 读取项目状态、切换 PHP 版本、查看日志",
+    "将本地运行的站点通过隧道共享给客户或测试 webhook"
+   ]
+  },
+  "sha": "6c191ddad5d3",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

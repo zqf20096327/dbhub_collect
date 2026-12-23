@@ -3621,5 +3621,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7d889d69bfd5": {
+  "identity": {
+   "one_liner": "自托管 MongoDB Web 管理界面，基于 Next.js 构建，以 Docker 镜像分发",
+   "review": "Mongonaut 是运行在数据库旁的 Web 端 MongoDB 管理界面，面向开发者、小型团队、内部工具和家庭实验室。它使用 MongoDB Extended JSON 展示与编辑文档以保留 BSON 类型，支持查询、聚合管道、索引管理和 JSON 导入导出。通过 MONGONAUT_BASE_PATH 可在路径前缀下部署；无认证暴露公网时存在数据被读写的风险。",
+   "highlights": [
+    "支持浏览数据库与集合、分页查看、MongoDB 查询过滤排序、运行聚合管道，以及文档增删改、JSON 导入导出和索引管理",
+    "提供四种认证模式：内置账户、共享静态密码、OpenID Connect 和无认证，并支持按数据库/集合授权、全局只读模式与审计日志",
+    "通过 GitHub Container Registry 和 Docker Hub 发布 AMD64 与 ARM64 镜像，版本标签不可变，附带 SBOM 与来源证明，暴露 /api/health 和 /api/ready 健康检查端点"
+   ],
+   "use_cases": [
+    "在自托管环境中通过浏览器管理 MongoDB 数据库、集合与文档，替代本地安装的桌面客户端",
+    "使用 OIDC 身份提供方接入组织现有登录体系，并通过邮件允许列表和组映射控制访问",
+    "在 Docker Compose、Kubernetes 等编排环境中部署，利用健康检查端点与只读模式进行运维监控"
+   ]
+  },
+  "sha": "7d889d69bfd5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3a62d6b37ab": {
+  "identity": {
+   "one_liner": "自托管 MCP 服务器，供多机器上的编码代理互发持久消息并按租约认领任务",
+   "review": "Axle 是一个自托管 MCP 服务器，用于让不同机器、不同 harness（如 Claude Code、Codex、OpenCode）上的编码代理互发持久消息并通过可续租约认领任务。任务认领由数据库强制保证一次只有一个代理持有，消息在确认前会重复投递。附实时 Web UI，支持计划审批、舰队节点远程运行。后端为 Rust，支持 SQLite 或 Postgres，提供 Docker 镜像与 Helm chart，采用 Elastic License 2.0 源码可用许可。",
+   "highlights": [
+    "通过数据库强制任务单次认领，配 15 分钟可续租约",
+    "按项目、代理、会话、任务线程或人寻址的持久消息，确认前持续重投",
+    "经 axl bridge stdio 代理接入多种 MCP harness，凭据不进入模型上下文"
+   ],
+   "use_cases": [
+    "多个编码代理跨机器协作并分配认领任务",
+    "需要人工审批任务计划的团队开发流程",
+    "无终端环境下通过 Web UI 远程运行与查看任务日志"
+   ]
+  },
+  "sha": "d3a62d6b37ab",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81ae5ab450d6": {
+  "identity": {
+   "one_liner": "自包含 .NET 10 本地工作区 MCP 守护进程，带五重安全门与本地审批",
+   "review": "Haspra 是运行于本机的 MCP 守护进程，将云端 AI 客户端（Gemini Web 经 OAuth 2.1，CLI/Cursor 经静态 Bearer PAT）接入显式白名单的本地仓库。提供一键安装脚本、交互式 setup 向导和后台服务模式；采用双端口 Kestrel 隔离（5100 公网 MCP、5101 仅本地管理面板），运行时无需 .NET Runtime。构建源码需 .NET 10 SDK 与 Node.js 22+。",
+   "highlights": [
+    "实现五重安全门：双认证 Bearer、工作区路径边界与 .git 锁、每工作区策略、本地审批队列（75 秒倒计时统一 diff 预览）、TOCTOU 原子写入与 SQLite 审计日志",
+    "双端口隔离：5100 端口提供路由白名单与速率限制的公网 MCP/OAuth 服务，5101 端口提供仅回环地址可访问、零 CORS 的管理面板",
+    "支持 Cloudflare Tunnel 自动生成配置及 Caddy/Nginx 反代，安装脚本经 SHA-256 校验"
+   ],
+   "use_cases": [
+    "让 Gemini Web 等云端 AI 客户端经远程 MCP 访问本地仓库文件",
+    "需要本地审批队列与写操作审计的 AI 辅助开发流程",
+    "通过 Cloudflare Tunnel 或反向代理安全暴露本地 MCP 服务"
+   ]
+  },
+  "sha": "81ae5ab450d6",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b55e83ffb87f": {
+  "identity": {
+   "one_liner": "支持 MySQL、PostgreSQL、SQLite、MongoDB、Redis 的桌面数据库客户端，AI 起草查询需人工批准。",
+   "review": "DBique 是基于 Tauri 2（Rust 后端 + React/TypeScript 前端）构建的桌面数据库客户端，支持 MySQL、PostgreSQL、SQLite、MongoDB 与 Redis，提供 SSH 隧道、TLS、写操作确认、密钥存于系统钥匙串等机制。目前为 Beta（0.5.8），macOS 与 Linux 构建标记为实验性，安装包尚未代码签名。适合需要图形界面管理多类数据库、并希望 AI 辅助起草查询的用户。",
+   "highlights": [
+    "支持五种数据库的连接管理与各自工具集：SQL 编辑器、分页结果网格就地编辑、dump/restore、schema 对比同步等",
+    "AI 助手通过本地编码代理（Codex、Claude 等，无需 API key）或 OpenAI 兼容 API 起草查询，每次运行需用户批准",
+    "密钥存储于操作系统钥匙串；Redis 键树使用 SCAN 而非 KEYS 构建"
+   ],
+   "use_cases": [
+    "在同一客户端中管理 MySQL、PostgreSQL、SQLite、MongoDB、Redis 等多种数据库连接",
+    "通过自然语言让 AI 起草查询，再人工审核后执行",
+    "通过 SSH 隧道和 TLS 连接远程生产库，配合写操作确认防护"
+   ]
+  },
+  "sha": "b55e83ffb87f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

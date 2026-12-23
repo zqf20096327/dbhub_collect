@@ -3670,5 +3670,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a711209dfff7": {
+  "identity": {
+   "one_liner": "自托管 Rust 单二进制工具，实时流式同步 Spotify 好友播放动态并存入本地 SQLite。",
+   "review": "bside 是一个自托管的 Rust 程序，读取 Spotify 好友动态，记录播放历史，并支持跟随好友同步播放，以及从观测到的播放记录重建好友的私密播放列表。它通过 librespot 走 Spotify OAuth 登录，无需 sp_dc cookie；内置 SQLite 与 Web UI。注意仪表盘无内置鉴权，Docker 部署需仅绑定本机端口或使用反向代理。",
+   "highlights": [
+    "通过 Dealer WebSocket / Mercury / HTTP 轮询三级传输获取好友实时播放动态，并记录播放、跳过与重复播放",
+    "支持 Listen Along：按估算进度跟随好友播放，漂移超阈值自动重新定位",
+    "可从播放记录重建好友 Liked Songs 与私密播放列表，导出为链接、M3U8、CSV 或 JSON"
+   ],
+   "use_cases": [
+    "自托管持续记录自己与好友的 Spotify 收听历史并生成 7×24 热力图等统计",
+    "远程或多人场景下与好友同步收听同一曲目",
+    "在无浏览器/VPS 服务器上部署（支持 SSH 隧道完成 OAuth 登录）"
+   ]
+  },
+  "sha": "a711209dfff7",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ac0e7aba71d": {
+  "identity": {
+   "one_liner": "离线优先的内存数据网格，CRDT 同步 + Rust 服务器",
+   "review": "TopGun 是一个离线优先的实时数据同步系统：客户端数据驻留内存并持久化到 IndexedDB，重连后通过 LWW-Map/OR-Map CRDT 与逻辑时钟自动合并冲突，服务器用 Merkle 树做增量同步，内嵌 RocksDB 存储无需单独数据库。面向构建离线可用实时应用的开发者，提供 TypeScript 客户端、React hooks 与 MCP 服务端。当前为单节点稳定版，多节点复制与故障转移仍在路线图中；默认 batched fsync 在落盘前即确认写入。",
+   "highlights": [
+    "提供 LWW-Map 与 OR-Map CRDT 自动冲突解决，基于混合逻辑时钟追踪因果关系",
+    "服务器支持精确匹配 + BM25 全文 + 语义向量三路混合搜索，RRF 融合排序，内置 HNSW 向量库，可插接 Ollama 或 OpenAI 兼容嵌入端点",
+    "服务端数据内嵌于 RocksDB 存储（数据目录 + WAL 目录），通过 npx 预编译二进制、Docker 镜像（amd64/arm64）或 cargo 运行"
+   ],
+   "use_cases": [
+    "需要断网可写、重连自动同步的实时协作或离线应用",
+    "在现有地图数据上实现带实时订阅的混合检索与 RAG 管道",
+    "让 AI 代理通过 MCP 直接查询、变更和订阅应用数据"
+   ]
+  },
+  "sha": "3ac0e7aba71d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12be7396844d": {
+  "identity": {
+   "one_liner": "零依赖的 GaussDB/openGauss C++ 内核单 Bug 举一反三变体排查引擎",
+   "review": "该仓库是一个针对 GaussDB/openGauss C++ 内核的变体猎取（variant hunting）工具，用于从一个已知 Bug（修后 commit、补丁 diff 或修前根因定位）系统排查同类变体。采用 Python 3 标准库实现、零外部依赖，内置 17 个架构对称族映射与 18 条内核事实基线。流程包含 0-Token 同源考古、互斥分片并行派发、子不变量原子拆分与机械核验封顶，支持 SARIF 2.1.0 报告导出与可选沙箱动态验证。适合数据库内核安全或质量团队使用。",
+   "highlights": [
+    "支持 --commit、--diff、--location 三种输入模式，覆盖修后与修前双场景",
+    "零外部依赖：Python 3 标准库实现，自带 symmetry-map.json 与 kernel-facts.md 数据文件",
+    "内置 extract_seed.py 同源追溯、verify_suspects.py 核验合并封顶、report_to_sarif.py 报告导出与 verify_sql_repro.py 沙箱验证"
+   ],
+   "use_cases": [
+    "从单个已修复的内核 Bug 出发，批量排查代码库中的同类变体",
+    "将排查结果导出为 SARIF 2.1.0 报告以接入 CI 流程",
+    "对尚未写补丁的 Bug 进行修前根因定位后的变体排查"
+   ]
+  },
+  "sha": "12be7396844d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

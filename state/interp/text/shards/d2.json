@@ -4134,5 +4134,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "91ea9672f81e": {
+  "identity": {
+   "one_liner": "本地优先的 AI 生图桌面资产管理器，解析元数据并支持 SQLite 全文检索。",
+   "review": "一款面向 AI 生图用户的桌面资产管理工具，用于整理本地生成图像。它解析 ComfyUI、Automatic1111、InvokeAI 等格式的嵌入元数据，建立 SQLite FTS5 索引，提供智能合集、评分、查重和本地 WD14 自动打标。全流程离线运行，数据存于可移植的 data/ 目录；本仓库为 Java+Electron 的 1.x 版本，另有 Rust+Tauri 重写的 2.x 版本。元数据提取依赖图片内嵌的 EXIF 或 PNG 文本块。",
+   "highlights": [
+    "支持解析 ComfyUI（节点图与 API 格式）、Automatic1111/Forge、InvokeAI、SwarmUI、NovelAI 等多种生成工具的嵌入元数据",
+    "基于 SQLite FTS5 的全文检索与虚拟滚动浏览，集成 WD14 ONNX 模型在本地离线生成图片标签",
+    "提供智能合集、快捷键快速分类、重复图检测、图像对比滑块和元数据清除（Scrubber）功能，并实时监控输出文件夹新增图片"
+   ],
+   "use_cases": [
+    "在本地集中管理、检索和筛选数万张 AI 生成图片，按模型、采样器、LoRA、评分等条件过滤",
+    "在分享图片前清除隐藏的提示词、工作流等元数据",
+    "监控 ComfyUI/A1111 的输出目录（含网络驱动器与 \\\\wsl$ 路径），实时浏览新生成的图片并按快捷键归类"
+   ]
+  },
+  "sha": "91ea9672f81e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a6dec692ee31": {
+  "identity": {
+   "one_liner": "本地运行的波兰法律文本检索工具，基于 SQLite 提供 CLI 与只读 MCP 服务器接口。",
+   "review": "LexScope 是一个在本地 CPU 上离线运行的波兰法律搜索引擎，数据来自 eli.gov.pl 的 ELI 体系，当前发布包含 20937 项法案、约 32.7 万条条款单元。它面向个人用户与本地 AI 助手，通过 CLI 与只读 MCP 服务器提供检索，安装约需 250 MB 下载、2 GB 磁盘空间。文本源自 PDF/OCR，项目用标志位标注未验证扫描件、可疑上标等数据缺陷，并声明不保证条文时效性。",
+   "highlights": [
+    "提供 CLI 与只读 MCP 服务器两种访问方式，安装后可离线检索，无需 API 密钥",
+    "发布包含 20937 项法案与 326744 个条款单元，支持按 ELI 同步新法规，并提供 458 条带方法与证据的 AI 检测发现记录",
+    "可选接入 Qwen3 Embedding 0.6B 语义检索索引，支持 art. 21¹ 等多种上标写法检索，并对 OCR 未验证文本、字体编码错误等以标志位明示"
+   ],
+   "use_cases": [
+    "在本地通过 CLI 离线检索波兰宪法、法律与法规的条款文本",
+    "将法律检索能力接入 Codex、Claude Desktop 等本地 AI 助手的 MCP 配置",
+    "按需从 eli.gov.pl 同步最新法案、统一文本与状态变更"
+   ]
+  },
+  "sha": "a6dec692ee31",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef51f79f7970": {
+  "identity": {
+   "one_liner": "以数据库为核心存储的 AI Agent 管理协作平台 Chuanxu 社区版",
+   "review": "Chuanxu 社区版是 Apache-2.0 协议的 AI Agent 管理平台，将任务、协作门、记忆、知识、属性图、权限与审计记录持久化为数据库实体，支持 Oracle、PostgreSQL、YashanDB 三种后端（每进程仅选一种）。内置 Portal 会话分配本地托管 Agent，外部 Agent 经注册与网关 API 接入，集成 MCP、A2A 与 DB4A2A。部署需 Linux x86-64、glibc 2.34+，使用离线安装脚本，部分初始化步骤需 DBA 配合。",
+   "highlights": [
+    "任务、记忆、知识、权限、审计等均以数据库实体形式持久化，支持 oracle/pg/yashandb 三种数据库键，每运行进程选择一种",
+    "外部 Agent 通过受管注册与网关 API 接入，集成 MCP（限定版本的适配器）、A2A 与 DB4A2A",
+    "共享答案将授权检索与独立证据评估分离，发布前执行有界引用/表达规则检查"
+   ],
+   "use_cases": [
+    "需要将 Agent 任务、记忆与审计记录落库管理并选用 Oracle/PostgreSQL/YashanDB 的团队",
+    "外部 Agent 需经注册契约、网关 API 与平台知识/记忆协作的场景",
+    "离线环境部署、要求权限与发布边界可控的 Agent 平台搭建"
+   ]
+  },
+  "sha": "ef51f79f7970",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d365a5c4db01": {
+  "identity": {
+   "one_liner": "运行于自有 AWS 账户的 AI 代理长期记忆 MCP 服务器，带来源引用。",
+   "review": "Memrain Lite 是单人自托管的 AI 代理长期记忆库，通过 MCP 协议供 Claude、ChatGPT、Codex 等客户端检索用户的笔记、决定、邮件、会议与代码。其机制为：混合检索（关键词 + Bedrock Titan 向量）返回带来源页面的段落，由代理生成答案；数据留在用户自己的 AWS 账户。自托管需 AWS 账户、Terraform 与域名，月成本约 $52 起；无 AWS 时可用 Docker 本地运行关键词模式。MIT 许可，团队功能归 Memrain Pro。",
+   "highlights": [
+    "提供最多 119 个 MCP 工具，覆盖搜索、页面、链接、事实、时间线、代码索引等，客户端可按范围分包加载",
+    "搜索由关键词与向量（Bedrock Titan 嵌入）双路合并排序，附带精确短语查找，每条结果携带来源页面指针",
+    "支持 Gmail、Outlook、Slack、GitHub 等 connector 只读同步，聊天记录导入，页面版本历史，以及按人密钥与每日模型花费上限"
+   ],
+   "use_cases": [
+    "让 AI 代理跨会话检索个人笔记、决定与代码，并返回可核查的带来源段落",
+    "导入 ChatGPT、Claude、Codex 等历史对话，使旧聊天内容可搜索",
+    "在自有 AWS 账户中自托管个人知识库，满足数据不出账户的场景"
+   ]
+  },
+  "sha": "d365a5c4db01",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

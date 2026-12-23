@@ -3911,5 +3911,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b1e1c580f0c8": {
+  "identity": {
+   "one_liner": "基于 Tauri 的桌面数据查看器，用于快速浏览文件与多种数据库数据",
+   "review": "Duckling 是用 Tauri 构建的桌面应用，用于浏览 parquet/csv/json 文件和 DuckDB、SQLite、PostgreSQL、MySQL、ClickHouse 等数据库。内置 SQL 编辑器、透视表、列画像、值检查与导出功能，面向需要快速浏览和轻量分析数据的用户。README 声明项目目标不是完整的数据库管理工具；Doris/StarRocks 等连接为实验性支持，macOS 版本未经签名。",
+   "highlights": [
+    "支持本地打开 DuckDB/SQLite 文件及数据目录，通过连接访问 PostgreSQL、MySQL、TiDB、CockroachDB、ClickHouse 等，含 SSH 隧道",
+    "提供 Monaco SQL 编辑器（模式感知补全）、Jinja2 风格 SQL 模板变量（@vars YAML 声明，笛卡尔积批量执行，上限 50 组合）、透视表、列统计画像与值查看",
+    "结果可导出为 CSV/TSV/JSON/Parquet/XLSX；提供 CLI 与 stdio MCP 入口（dk query / duckling mcp），duckling_query 为只读"
+   ],
+   "use_cases": [
+    "快速查看 parquet/csv/json 文件或 .duckdb 文件中的数据",
+    "连接多种数据库浏览查询结果、执行轻量分析（透视、列画像、过滤）",
+    "通过 MCP 接口让代理工具检查 schema、查询和导出数据"
+   ]
+  },
+  "sha": "b1e1c580f0c8",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5805a606254f": {
+  "identity": {
+   "one_liner": "drt 是基于 YAML 声明的反向 ETL 工具，将数仓数据回写到业务工具。",
+   "review": "drt 是一个开源（Apache 2.0）的反向 ETL 命令行工具，用于把数据仓库中的数据同步到 Slack、HubSpot、Postgres 等目的地。同步以 YAML 声明式定义、版本化管理，安装方式为 pip install drt-core 后执行 drt init && drt run。关键机制包括 drt plan/apply 的写入前审查流程（plan 为只读变更集，apply 在数据或配置变动后拒绝写入）、max_delete_pct 删除守卫、write_policy: fill_empty 仅填空值策略，以及内置 MCP 服务器供 AI 客户端调用。plan 功能要求目的地可读回，目前限于 SQL 数据库和数仓。",
+   "highlights": [
+    "提供 plan/apply 审查流程：drt plan 输出只读变更集，drt apply 仅在审查后未变动时写入，并支持 max_delete_pct 等删除守卫",
+    "提供 drt init 模板脚手架（duckdb_to_rest、postgres_to_slack 等）及 --from-dbt、--from-ossie 元数据导入方式",
+    "内置 MCP 服务器（pip install drt-core[mcp]），提供 drt_plan、drt_apply、drt_run_sync 等 19 个工具，可接入 Claude、Cursor 等 MCP 客户端"
+   ],
+   "use_cases": [
+    "将数仓或 DuckDB/BigQuery/ClickHouse 等源中的模型结果回写到 CRM、Slack、Google Sheets 等业务工具",
+    "在 GitHub Actions、Dagster、Airflow 等编排环境中通过 CLI 与退出码运行同步流水线",
+    "通过 MCP 服务器或 Claude Code 技能让 AI 工具生成、验证和执行同步配置"
+   ]
+  },
+  "sha": "5805a606254f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "389936946317": {
+  "identity": {
+   "one_liner": "基于 Zig 与 SQLite 的自托管实时后端，单服务器二进制",
+   "review": "ZyncBase 是一个自托管实时后端，将文档存储、WebSocket 实时订阅、presence、RPC Action 与 Yjs CRDT 集成到单个 Zig 服务器和单个 SQLite 文件中。TypeScript SDK 通过 MessagePack WebSocket 连接。项目处于预发布阶段，仅支持单节点运行、无自动故障转移；服务器为 FSL-1.1-ALv2 许可，SDK 为 Apache-2.0。",
+   "highlights": [
+    "提供路径式文档存储、服务端过滤的实时订阅、条件写入、原子递增及最多 500 操作的批次",
+    "包含 presence 状态、同步/异步 Action RPC、Yjs CRDT 持久化，以及 Google OIDC 登录、JWT/JWKS 校验与声明式 JSON 授权规则",
+    "通过 `bunx zyncbase dev` 启动开发服务器，`zyncbase-generate` 生成严格 TypeScript 类型，提供 React/Solid/Yjs 子路径导出"
+   ],
+   "use_cases": [
+    "需要实时订阅与 presence 的自托管应用（如协作编辑、多人房间）",
+    "使用 AI 编码代理开发：README 提供 AGENTS.md、版本锁定文档与 mock-free 测试包 @zyncbase/testing",
+    "单容器部署：提供 distroless Docker 镜像与 `zyncbase deploy init --fly` 脚手架，支持 Litestream WAL 复制"
+   ]
+  },
+  "sha": "389936946317",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

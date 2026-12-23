@@ -4379,5 +4379,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "061aaa552e57": {
+  "identity": {
+   "one_liner": "Go 编写的 SQLite 与 Datastar 应用运行时，单写入者+SSE 推送",
+   "review": "lith 是由 zwei und eins gmbh 维护的 Go 运行时（MIT 许可），为基于 SQLite 和 Datastar 的应用提供命令处理、事件溯源、视图渲染与 SSE 推送等包。写入由单一写入者按序批量提交；提交后标记视图脏，每 tick 渲染一次并经压缩 SSE 分发。路由交给 net/http，模板用 templ。README 提示 synchronous=NORMAL 时断电可能丢失自上次 checkpoint 起约 35 秒内已确认的提交。",
+   "highlights": [
+    "单写入者按序执行命令，每批一个事务加 savepoint；提交驱动每 tick 渲染变更视图一次",
+    "SSE 按流支持 zstd、brotli 或 gzip 压缩，并带内存预算与每客户端流数上限",
+    "提供事件溯源、多租户数据库、Litestream S3 备份、Prometheus 指标等包，纯 Go 构建（CGO_ENABLED=0）"
+   ],
+   "use_cases": [
+    "需要服务端渲染并经 SSE 实时推送页面更新的 Go Web 应用",
+    "基于事件溯源与 SQLite 单写入模型的应用",
+    "需配套脚手架模板、测试与部署文件的项目启动场景"
+   ]
+  },
+  "sha": "061aaa552e57",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "49a44bdf7a3b": {
+  "identity": {
+   "one_liner": "Magnetite 浏览器的零知识同步服务器，端到端加密，无账号，单二进制加 Postgres。",
+   "review": "这是 Magnetite 浏览器的同步服务器。设备端完成加密与填充，服务器仅通过匿名 Ed25519 公钥识别同步链，接触不到 24 词同步码与数据内容。存储字段不含邮箱、密码或 IP，也不记录请求日志。运行依赖 Rust 工具链与 Postgres，注册默认关闭，可用邀请码控制谁能建链；README 未说明数据迁移工具。适合自托管同步后端的使用者。",
+   "highlights": [
+    "数据在设备上加密并填充后上传，服务器仅存链 ID（Ed25519 公钥）、派生集合 ID、nonce 与密文，请求须经 Ed25519 签名验证（含 RFC 9530 Content-Digest）",
+    "支持 open、closed、invite 三种注册模式，默认 closed；提供保留天数、链数量与每日新建数等限额配置",
+    "提供 Docker Compose、Helm chart（OCI 发布）与 ghcr.io 静态镜像（amd64/arm64，无 shell 空底座），API 为 /v2 下的 JSON 接口，含健康检查与乐观并发写入"
+   ],
+   "use_cases": [
+    "自托管 Magnetite 浏览器的空间、标签页与设置同步",
+    "通过 invite 模式为受限人群（团队/家庭）搭建私有同步服务",
+    "评估零知识同步服务器设计（docs/design.md 含设计文档，README 列明存储字段与限制）"
+   ]
+  },
+  "sha": "49a44bdf7a3b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

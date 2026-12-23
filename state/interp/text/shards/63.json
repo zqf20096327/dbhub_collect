@@ -4271,5 +4271,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "61a01d1e104d": {
+  "identity": {
+   "one_liner": "将 Stripe 账户数据同步到 Postgres 数据库的服务",
+   "review": "该项目用于把 Stripe 账户中的数据同步到 Postgres 数据库，基于 TypeScript 编写，技术栈包含 Fastify 与 PostgreSQL。README 说明活跃开发在 dev 分支进行，且该服务缺少严格的访问控制，仅应部署在内部环境使用；原 Supabase 版本保留在 og 分支。适合需要在自托管 Postgres 中维护 Stripe 数据副本的团队。",
+   "highlights": [
+    "支持将 Stripe 账户数据同步写入 Postgres 数据库",
+    "使用 TypeScript 实现，依赖 Fastify 与 PostgreSQL",
+    "原 Supabase Stripe Sync Engine 版本保留在 og 分支"
+   ],
+   "use_cases": [
+    "内部部署环境中将 Stripe 数据镜像到自有 Postgres 数据库",
+    "基于 Postgres 中的 Stripe 数据副本进行查询与报表处理",
+    "需要在自托管基础设施中维护 Stripe 数据的团队"
+   ]
+  },
+  "sha": "61a01d1e104d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a806e51419f7": {
+  "identity": {
+   "one_liner": "面向加拿大医疗的 GPL v2 电子病历系统，支持 HL7 与 FHIR。",
+   "review": "CARLOS（Clinical Assisting Recording Ledger Open Source）是 fork 自 OpenO EMR（其源自 OSCAR McMaster）的开源电子病历系统，采用 GPL v2 许可，技术栈为 Java 21 与 Spring 5。部署方为 Ubuntu x86-64 提供 .deb 包，一键安装应用、MariaDB、nginx + ModSecurity、HTTPS 与加密备份；开发可用 devcontainer（含合成数据，禁止存真实患者信息），容器方案 carlos-podman 尚在开发中。项目遵循 CalVer 维护分支模型。",
+   "highlights": [
+    "发布物包含 .deb 包、WAR 文件、SBOM、校验和与签名来源证明",
+    "服务器安装包含 MariaDB、nginx + ModSecurity 防火墙、HTTPS、定时加密备份，长期运行组件以非特权账户运行",
+    "提供 carlos-ctl 管理工具与含合成数据的 devcontainer 开发环境"
+   ],
+   "use_cases": [
+    "需要在 Ubuntu 服务器上部署电子病历（EMR）系统的加拿大医疗机构",
+    "希望基于 HL7/FHIR 相关代码库进行二次开发或参与开源贡献的开发者",
+    "需要 GPL v2 许可下可自由修改和分发的病历系统源码的使用方"
+   ]
+  },
+  "sha": "a806e51419f7",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cd25f0f71958": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管网站主机控制面板，每站点独立 systemd 沙箱隔离。",
+   "review": "ACpalius 是一个用 Rust 编写的开源（MIT）自托管主机控制面板，面向在 Ubuntu 24.04 上管理 PHP 站点的管理员。它为每个站点创建独立 Linux 用户与 systemd 沙箱（cgroup v2 限额、syscall 过滤），提供 OpenResty、PHP 7.0–8.5、MariaDB/PostgreSQL、Let's Encrypt、Cloudflare、备份与一键应用等功能；通过单条命令安装，界面内嵌于二进制，无邮件/DNS/容器等组件，磁盘限额需 /home 挂载 usrquota。",
+   "highlights": [
+    "每个站点以独立 Linux 用户与 systemd 沙箱运行，含 cgroup v2 的 MemoryMax/CPUQuota/TasksMax 限制与私有 /tmp",
+    "支持 PHP 7.0–8.5 版本安装与切换、WordPress/Laravel/Symfony 站点类型、OpenResty vhost 模板与 HTTP-01/DNS-01 通配符证书自动续期",
+    "内置备份（本地/S3/Cloudflare R2，restic 增量去重）、LMD 恶意软件扫描、Passkeys/TOTP 登录、Prometheus 指标与 OpenAPI REST 接口"
+   ],
+   "use_cases": [
+    "在单一 Ubuntu 24.04 服务器上托管多个相互隔离的 PHP/WordPress 站点",
+    "为托管客户提供站点级资源限制、备份策略、计费 SSO 与审计日志的管理平台",
+    "需要离线可用界面、Let's Encrypt/Cloudflare 证书与数据库一键管理的自托管环境"
+   ]
+  },
+  "sha": "cd25f0f71958",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "511ee1108186": {
+  "identity": {
+   "one_liner": "面向 PostgreSQL 的 MCP 服务器与本体图，按数据库角色限制 AI 代理可见内容",
+   "review": "governed-ontology 是一个 MCP 服务器，将 PostgreSQL 模式构建为受管制的本体图，控制每个角色可见的节点、历史时点数据及变更审批人，供通过 MCP 接入的 AI 代理使用。无需 API 密钥即可运行；需要 Python 3.11+，登录角色须能创建 schema 和 role。当前为 alpha 状态，CI 测试覆盖 PostgreSQL 16（AGE 1.6.0）与 17（无 AGE）。",
+   "highlights": [
+    "支持 Apache AGE 与纯 PostgreSQL（无扩展）两种存储，另有 Neo4j 与 Memgraph（企业版）选项",
+    "提供 as_of 与 known_at 时点查询，历史数据保持可读",
+    "变更流程含 propose、approve、apply 步骤，支持 REST API、HTTP MCP 与 Helm 部署"
+   ],
+   "use_cases": [
+    "让 AI 代理经 MCP 查询数据库，且仅见其角色可读的数据",
+    "需要按日期回溯报表数据来源的定时加载场景",
+    "多角色团队通过浏览器应用或令牌分别查看同一图"
+   ]
+  },
+  "sha": "511ee1108186",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4082,5 +4082,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f0075aaa88c8": {
+  "identity": {
+   "one_liner": "实现 database/sql 接口的 Go SQLite3 驱动，基于 cgo 封装",
+   "review": "go-sqlite3 是一个遵循 Go 标准 database/sql 接口的 SQLite3 驱动，通过 cgo 调用 SQLite C 库，供需要在 Go 程序中读写 SQLite 数据库的开发者使用。安装需 go get 命令，且因依赖 cgo，构建时须设置 CGO_ENABLED=1 并具备 gcc 编译器。它支持通过 DSN 连接串配置大量 PRAGMA 选项，并可通过 build tags 在编译期启用 FTS5、JSON1、ICU 等 SQLite 扩展。",
+   "highlights": [
+    "实现标准库 database/sql 接口，通过 DSN 字符串配置访问模式、日志模式、外键、busy timeout 等 SQLite PRAGMA 选项",
+    "提供用户认证（_auth 系列）与语句缓存等驱动级附加选项",
+    "通过 build tags 在编译期启用 FTS5、JSON1、ICU、Geopoly、数学函数等扩展特性"
+   ],
+   "use_cases": [
+    "Go 应用中嵌入 SQLite 作为本地文件或内存数据库",
+    "需要通过连接串细粒度控制 SQLite PRAGMA 行为的项目",
+    "需要编译期启用 FTS5、JSON1 等 SQLite 扩展的应用"
+   ]
+  },
+  "sha": "f0075aaa88c8",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d96b330b872": {
+  "identity": {
+   "one_liner": "探索 Kafka、Kafka Connect 与 Kafka Streams 的 MySQL 到 Elasticsearch 数据流示例项目",
+   "review": "该项目包含 Spring Boot 应用 store-api（REST 管理 Customers、Products、Orders，数据存于 MySQL）、store-streams（使用 Kafka Streams API 将输入主题转换为输出主题），以及 Source/Sink Connectors：Source 监控 MySQL 变更推送消息到 Kafka，Sink 监听 Kafka 写入 Elasticsearch。支持 JSON（默认）或 Avro 序列化，Avro 需配合 Schema Registry。运行需 Java 25+ 和 Docker 等容器工具，通过 docker compose 启动环境，并提供创建主题、连接器、构建镜像等脚本。",
+   "highlights": [
+    "提供 Source Connector 监控 MySQL 记录变更并推送消息到 Kafka，Sink Connector 监听 Kafka 消息写入 Elasticsearch 文档",
+    "store-streams 使用 Kafka Streams API 将输入主题处理后写回新的输出主题",
+    "支持 JSON 与 Avro 两种序列化格式，Avro 模式提供 generate-sources 生成 Java 类"
+   ],
+   "use_cases": [
+    "学习 Kafka Connect 的 Source/Sink 连接器配置与运行",
+    "演示 MySQL 变更数据经 Kafka 流转到 Elasticsearch 的端到端流程",
+    "通过提供的脚本和 UI（Kafka Topics/Connect/Schema Registry UI、Kafka Manager）观察和管理 Kafka 环境"
+   ]
+  },
+  "sha": "4d96b330b872",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a5d1f60e7cb1": {
+  "identity": {
+   "one_liner": "本体驱动的代码库索引与查询服务，索引至本地SQLite图数据库并通过MCP供AI代理调用",
+   "review": "CodeExplorer将代码库增量索引为本地SQLite图数据库（.ce/graph.db），内建Cypher到SQL编译器，提供19个CLI与MCP工具用于调用链追踪、影响分析、数据血缘查询和架构图导出。面向使用AI编码代理和需要架构可视化的开发团队。以独立Rust原生二进制发布，支持Semantic Invariant Gates规则与SHA-256基线机制；v1的C#/.NET版本已归档。",
+   "highlights": [
+    "零依赖原生Rust引擎，索引到单一本地SQLite数据库，提供CLI与stdio MCP两套一致的19个工具接口",
+    "支持只读Cypher查询、跨项目调用链与数据血缘检查，以及基于YAML声明式规则的语义不变门禁与棘轮基线",
+    "VS Code扩展渲染架构、CI/CD与云部署拓扑图，可导出Mermaid/C4，支持按角色或业务域聚类"
+   ],
+   "use_cases": [
+    "为Claude Code、Cursor等AI编码代理提供调用链、影响范围和数据血缘上下文",
+    "在CI中用不变门禁与基线机制阻止新增的跨服务架构违规",
+    "在VS Code中浏览微服务、消息流与数据库表的连接关系并导出架构图"
+   ]
+  },
+  "sha": "a5d1f60e7cb1",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

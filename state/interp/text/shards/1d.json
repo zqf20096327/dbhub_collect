@@ -3913,5 +3913,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d4c63b0ab7fd": {
+  "identity": {
+   "one_liner": "面向后端开发者的面试知识库，以主题分类的 Markdown 文章集合组织",
+   "review": "JavaGuide 是一份以后端面试准备为主题的文档型开源项目，内容以 Markdown 文章形式按 Java、Go、计算机基础、数据库、分布式、系统设计、AI 应用开发等目录组织，可在 javaguide.cn 在线阅读，另提供精简的面试突击版本。部分内容（如 Elasticsearch 面试题）标注为付费，部分补充资料如《Java 面试指北》为独立出版物，JVM 参数总结等条目标注为未完成。",
+   "highlights": [
+    "包含 Java 基础、集合源码分析、并发、JVM 及 Java 8 至 25 各版本新特性的知识点与面试题总结文章",
+    "覆盖操作系统、网络、数据结构、MySQL、Redis、分布式、消息队列、高可用等后端主题的分类目录",
+    "含 AI 应用开发面试指南分支，涉及 LLM、Agent、RAG、MCP 等主题，并提供在线阅读站点"
+   ],
+   "use_cases": [
+    "系统准备 Java 后端面试时按目录查阅知识点与面试题总结",
+    "作为 Java、数据库、分布式等后端主题的知识点检索资料",
+    "参考项目中的学习路线、简历编写、项目经验等面试准备指南"
+   ]
+  },
+  "sha": "d4c63b0ab7fd",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b195babbf9c1": {
+  "identity": {
+   "one_liner": "缓存 Django 迁移状态，CI 与本地测试仅运行新增迁移",
+   "review": "django-migrations-ci 是一个 Django 应用，通过 migrateci 命令执行迁移并生成 migrateci-* 缓存转储文件，若缓存已存在则跳过全部迁移直接准备数据库。需 pip 安装并加入 INSTALLED_APPS，支持 Django test --keepdb 与 pytest-django 插件模式。限制方面：PostgreSQL/MySQL 依赖 pg_dump/mysqldump 等客户端工具；Oracle 不支持并行测试；缓存文件不会被自动删除。",
+   "highlights": [
+    "提供 migrateci 命令，将迁移后的数据库状态保存为转储文件，下次直接从缓存加载",
+    "支持 Django STORAGES 后端（含 S3），可在新增迁移时仅运行增量迁移",
+    "支持并行测试，兼容 pytest-xdist，适配 sqlite3、PostgreSQL、MySQL、Oracle 四种数据库"
+   ],
+   "use_cases": [
+    "CI 流水线中避免每次完整重跑 Django 迁移",
+    "本地开发中复用已测试过的迁移状态",
+    "需要将迁移缓存共享到外部存储（如 S3）供多个 CI 任务复用的团队项目"
+   ]
+  },
+  "sha": "b195babbf9c1",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a5a988d41a3": {
+  "identity": {
+   "one_liner": "Rust Web 应用的嵌入式管理后台，单二进制集成 Axum/Actix-web + SQLx",
+   "review": "sqlx-admin 是面向使用 SQLx（PostgreSQL）的 Rust Web 应用的管理面板 crate。开发者通过 AdminPanel::builder 构建后挂载到 Axum 0.8 或 Actix-web 4 路由即可使用；启动时从 PostgreSQL 目录内省表结构生成界面，无需配置和 Node.js 工具链。支持浏览、筛选及带审计日志的增删改，v0.1.0 尚处早期版本。",
+   "highlights": [
+    "启动时从数据库 catalog 内省表、列、主外键与枚举，提供分页、排序、搜索、筛选的只读浏览界面",
+    "写操作含 HMAC 签名 CSRF 校验、列掩码、只读模式，变更记录前后镜像至 _admin_audit_logs 表",
+    "Askama 模板与 rust-embed 静态资源编译进二进制，核心引擎框架无关，Axum/Actix-web 各为独立适配层"
+   ],
+   "use_cases": [
+    "为使用 Axum 或 Actix-web + SQLx 的 Rust 后端项目挂载内部数据管理面板",
+    "无需改写数据层（保持现有 PgPool），为 PostgreSQL 数据提供后台 CRUD 与审计查看",
+    "开发或内部运维环境中浏览、筛选、编辑数据库记录并追踪变更历史"
+   ]
+  },
+  "sha": "0a5a988d41a3",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

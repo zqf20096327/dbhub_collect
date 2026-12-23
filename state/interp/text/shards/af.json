@@ -4285,5 +4285,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9ea45549e72b": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的跨会话记忆插件，基于本地 SQLite，写入经审批门并留审计。",
+   "review": "dsh-memento 是一个 DeepSeek Harness 社区插件，为模型提供跨会话本地记忆：数据存于本地 SQLite 文件（node:sqlite、WAL、0600 权限），按 user/agent 两轨、user-global/workspace 两层并按 agentPreset 隔离组织，每轨每层设硬字符预算。所有写入路径经服务内审批门（writePolicy: ask/auto/off），写入与审批事件记入审计表；下次会话注入冻结快照。适用于使用 DeepSeek Harness（0.2.2–0.4.0）、Node 24/26 的开发者，通过 dsh plugin 命令安装。",
+   "highlights": [
+    "提供 ctx.memory 能力接缝、memory 与 memory_recall 工具、/memory 命令、只读 shell.overlay 面板及默认只读的 stdio MCP 服务器 dsh-memento-mcp",
+    "所有写入经服务内审批门，writePolicy 对模型不可见，被拒写入同样记入审计；注入快照附带 [source:...] [scope:...] 来源标签并声明数据边界",
+    "核心插件零网络、零凭据、零遥测，基于 node:sqlite 无原生编译；写满返回结构化 BUDGET_EXCEEDED，不静默截断"
+   ],
+   "use_cases": [
+    "需要模型在多次会话间保留条目化本地记忆、且每次写入需人工审批的场景",
+    "通过 npx 运行 dsh-memento-mcp，让外部 MCP 客户端以只读模式检索同一记忆库",
+    "通过内置 mem0、hermes-memory-md、claude-code-memory-md 适配器接入既有记忆数据格式"
+   ]
+  },
+  "sha": "9ea45549e72b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f2689b4c6b4": {
+  "identity": {
+   "one_liner": "Windows 便携式本地 Web 服务器包，解压即用，集成 Apache、PHP、MySQL 和 phpMyAdmin。",
+   "review": "USBWebServer 是面向 Windows 的本地 Web 服务器整合包，包含 Apache 2.4.65、PHP 8.4.12、MySQL 8.0.41 和 phpMyAdmin 5.2.3，解压到任意文件夹或 U 盘即可运行。新版启动器用 C#（WinForms/.NET Framework 4.8）重写并在 launcher/ 目录开源，支持多语言界面、端口配置和模板化配置生成。运行需安装 .NET Framework 4.8 及 VC++ 运行库，MySQL 默认账号为 root/usbw。",
+   "highlights": [
+    "提供免安装的便携式运行方式，可解压至任意文件夹或 U 盘使用",
+    "启动器读取 settings/usbwebserver.ini 中的端口设置并从模板生成配置文件，界面支持通过 lang/*.ini 文件扩展多种语言",
+    "集成 Apache、PHP、MySQL、phpMyAdmin 组件，界面提供各服务器独立或同时启停控制及系统托盘后台运行"
+   ],
+   "use_cases": [
+    "在 Windows 本地搭建 Apache/PHP/MySQL 环境进行网页或 PHP 应用开发测试",
+    "需要将整套 Web 服务器环境携带在 U 盘上在不同机器间使用的场景",
+    "需要通过 phpMyAdmin 以图形界面管理本地 MySQL 数据库的场景"
+   ]
+  },
+  "sha": "1f2689b4c6b4",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "986745952f05": {
+  "identity": {
+   "one_liner": "面向 Debian 13 VPS 的 WordPress 专用服务器管理面板",
+   "review": "WP Panel 是一个运行在纯净 Debian 13 VPS 上的服务器管理面板，用于部署和管理 WordPress 单站点与通用 PHP 网站，技术栈为 Nginx、PHP 8.3 和 MariaDB，组件通过 APT 安装。面板本体是单个 Go 二进制（Gin + SQLite），由 systemd 管理。它还支持按站点向本地 AI 编程工具授权 SSH/SFTP 访问。注意 PHP 锁定 8.3 不提供多版本切换，隔离为系统用户级而非容器级。",
+   "highlights": [
+    "提供网站管理、SSL 证书自动申请续签、备份与异地保存、反向代理、网站搬家、日志查看、计划任务和文件管理器等模块",
+    "每个网站使用独立系统用户、PHP-FPM 池和 MariaDB 数据库账号，并通过 open_basedir 限制文件访问；CPU、内存等资源由整机共享，无单站配额",
+    "包含登录防护（随机入口、BasicAuth 加 Web 登录、失败限制）、WordPress 专项防护、异常监测与邮件/Webhook 告警；支持一键安装脚本及安装前只读检查模式"
+   ],
+   "use_cases": [
+    "在纯净 Debian 13 VPS 上部署 WordPress 或以项目根目录/public 为入口的 PHP 应用",
+    "通过面板在两台相同版本的 WP Panel 服务器之间搬迁网站，或从 WP PANEL Backup 整站备份创建新站",
+    "将本地 AI 编程工具按站点授权接入服务器，进行部署和更新操作"
+   ]
+  },
+  "sha": "986745952f05",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9dcc85bf048f": {
+  "identity": {
+   "one_liner": "单文件自管 sing-box 的多用户代理订阅管理面板，Go+React+SQLite",
+   "review": "轻舟是面向家庭、朋友或小团队自建代理订阅服务的管理面板。它以单 Go 二进制内嵌 React 前端与 SQLite 运行，作为独立进程管理原生 sing-box：生成并校验配置后 reload，经 v2ray_api 采集每用户流量，并承载注册、计费、套餐购买与统计等业务。支持通过 SSH 向多台落地机下发配置、证书 ACME 签发与续期、订阅多客户端格式自适应；节点核心需使用面板发布的指定版本 sing-box。",
+   "highlights": [
+    "单文件部署：Go 二进制内嵌 React 前端与 SQLite 驱动，无需 Node 构建、CGO 或外部数据库，支持 1H1G 同机运行面板与落地节点",
+    "支持 9 种协议的可视化配置（vless/vmess/trojan/tuic/hysteria2 等），含 ACME 证书签发续期、中转/落地多级链式拓扑与第三方 SOCKS5/HTTP 出口",
+    "内置 Remote MCP 端点（分级令牌鉴权、审计日志）与服务器监控、批量升级、版本回滚、S3 定时备份等运维能力"
+   ],
+   "use_cases": [
+    "为家庭、朋友或小团队自托管一套多用户代理订阅服务，用户通过积分购买套餐并获取多端订阅链接",
+    "面板在中心机、通过 SSH 统一管理多台落地 sing-box 服务器的场景",
+    "需要中转/落地多级链路、逐用户流量计量与套餐独立计费的小型代理运营"
+   ]
+  },
+  "sha": "9dcc85bf048f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "87942e809ded": {
+  "identity": {
+   "one_liner": "多租户云安全平台，基于FastAPI、PostgreSQL与Next.js评估Azure配置并追踪修复",
+   "review": "该项目实现一个多租户云安全管理平台：注册云账号、执行模拟资源发现、运行四条Azure配置检查与IAM风险扫描，按权重加总风险分（上限100），并管理finding的确认、解决与修复审批流程。面向需要在本地运行演示的云安全工程使用者，使用合成或用户提交的元数据，不含真实云发现或基础设施修改；初始化脚本只建表，不是迁移系统。",
+   "highlights": [
+    "提供四条Azure配置检查规则（公开Blob、SSH/RDP全开放、磁盘未加密、Key Vault清除保护关闭），权重加总风险评分上限100",
+    "实现组织作用域的会话认证、HttpOnly cookie与基于X-Organization-Id头的租户隔离，写操作要求OWNER或ADMIN角色",
+    "包含finding生命周期审计事件、修复审批/拒绝与人工验证记录，以及覆盖认证、租户隔离与CSPM评分的Pytest测试套件（SQLite与PostgreSQL 16双后端）"
+   ],
+   "use_cases": [
+    "在本地以虚构数据演示CSPM检查、风险评分与finding处置工作流，无需云凭据",
+    "通过/docs的REST API（约20个组织作用域端点）以编程方式提交资源配置与IAM主体状态并评估风险",
+    "作为多租户SaaS架构（FastAPI+SQLAlchemy+Next.js+Docker Compose）的参考实现进行学习或扩展"
+   ]
+  },
+  "sha": "87942e809ded",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

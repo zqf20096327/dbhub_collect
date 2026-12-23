@@ -3973,5 +3973,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ab7d62df201e": {
+  "identity": {
+   "one_liner": "PostgreSQL 18 扩展，用 Rust 差分数据流实现流表与增量视图维护",
+   "review": "pg_trickle 是一个 PostgreSQL 18+ 扩展（基于 pgrx，核心以 Rust 实现），用于创建自动随基表变更更新的流表（stream table）。与 REFRESH MATERIALIZED VIEW 全量刷新不同，它采用增量视图维护，只计算变更行对查询结果的影响，并在变更率过高时自动回退为全量重算。支持触发器 CDC、DAG 依赖调度、Citus 分布式表。项目尚未发布 1.0，API 与配置在次版本间可能变动。",
+   "highlights": [
+    "支持增量视图维护（IVM），提供 AUTO、DIFFERENTIAL、FULL、IMMEDIATE 四种刷新模式，变更率超过阈值时自动切换全量重算",
+    "SQL 覆盖 JOIN、聚合、窗口函数、集合操作、CTE（含 WITH RECURSIVE）、子查询、LATERAL 与 TopK，流表可相互依赖构成 DAG 并按拓扑序刷新",
+    "默认基于语句级 AFTER 触发器捕获变更，无需 wal_level=logical；提供 health_check、pgt_status 等观测函数，并兼容 PgBouncer 事务池模式与 CloudNativePG/Kubernetes 部署"
+   ],
+   "use_cases": [
+    "需要物化视图随基表自动更新、避免手动 REFRESH 的分析场景",
+    "构建多张流表相互依赖的派生数据 DAG 并自动维护一致性",
+    "在 Citus 分布式表上定义并刷新流表，或在 Supabase、Neon 等连接池环境部署"
+   ]
+  },
+  "sha": "ab7d62df201e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a488751d61bf": {
+  "identity": {
+   "one_liner": "基于 Remnawave 的 VPN 订阅销售面板，含 Telegram 机器人、用户中心与后台管理。",
+   "review": "该系统面向已部署 Remnawave 节点的运营者，提供 Telegram 机器人、网页用户中心、Telegram 小程序、落地页与管理后台，用户付款后自动在 Remnawave 中发放或续期订阅并推送链接。采用 Rust 与 PostgreSQL 实现，通过 install.sh 一条命令自托管部署，数据与配置存于自有数据库；支持二十余种支付渠道、双语界面及从多个同类机器人迁移数据。",
+   "highlights": [
+    "支持接入 Crypto Pay、ЮKassa、Robokassa、Freekassa 等多种支付系统，以及 Telegram Stars 与 GRAM（TON）支付，含余额、试用期与自动续费机制",
+    "与 Remnawave 双向同步：付款后自动发放/续期订阅，失败自动重试，可双向迁移客户与订阅且保留原链接",
+    "内置可插拔模块体系（促销码、推荐、群发、AI 客服等），外部模块以 zip 包形式在管理后台安装，以容器运行且无数据库与 Docker 访问权限"
+   ],
+   "use_cases": [
+    "已运行 Remnawave 节点、需要自动化销售与发放 VPN 订阅的自托管运营者",
+    "需要通过 Telegram 机器人、网页后台或小程序多渠道收款与客服管理的场景",
+    "从其他 Remnawave 相关销售机器人（如 Remnashop、Minishop）迁移客户、余额与订阅历史"
+   ]
+  },
+  "sha": "a488751d61bf",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af0a00b1aa24": {
+  "identity": {
+   "one_liner": "Windows 本地剪贴板历史管理器，Rust + CPUI 实现 CPU 渲染。",
+   "review": "ClipShelf 是一款常驻系统托盘的 Windows 剪贴板历史工具，自动记录文本、图片和文件路径并存入本机 SQLite（WAL），支持快捷键呼出、备注、搜索、置顶收藏、应用排除、备份恢复与容量清理。项目为早期预览状态，数据库不加密、不联网，构建需要 Windows 10/11 64 位及 Rust edition 2024 环境。",
+   "highlights": [
+    "监听系统剪贴板并去重记录文本、PNG 图片与文件路径，支持来源应用识别与按应用排除",
+    "每条记录可添加可搜索备注，支持置顶、收藏、容量期限清理及 SQLite 备份导出与验证后恢复",
+    "提供全局快捷键呼出、写回剪贴板、向原窗口粘贴（Shift+Enter 或双击），支持失焦收起、窗口固定与三种主题"
+   ],
+   "use_cases": [
+    "需要回溯并重新粘贴此前复制过的文本、图片或文件路径",
+    "为常用片段添加备注并按备注搜索、置顶收藏以便重复取用",
+    "希望剪贴板数据仅保存在本机 SQLite，且可在复制敏感内容前手动或定时暂停记录"
+   ]
+  },
+  "sha": "af0a00b1aa24",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4207,5 +4207,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "50821dac32bc": {
+  "identity": {
+   "one_liner": "基于数据库元数据将 Oracle PL/SQL 包映射为强类型 Java 接口的调用库",
+   "review": "Penitent 通过读取 Oracle 数据字典中例程的签名，将 PL/SQL 包、存储过程映射为 Java 接口方法，参数与类型逐一匹配并自动转换，OBJECT/RECORD 对应 record，集合与 SYS_REFCURSOR 对应 List。面向需要在 Java 中调用 PL/SQL 的应用，提供 core、Spring、Spring Boot starter 与测试 stub 模块，要求 Java 17+ 与 Oracle 驱动 19+，当前为 0.x 版本，公共 API 仍可能变更。",
+   "highlights": [
+    "从 Oracle 数据字典读取例程签名生成调用，支持 OBJECT、RECORD、%ROWTYPE、集合、SYS_REFCURSOR、JSON 及自定义 Converter 映射",
+    "提供 penitent-test 模块，可在测试中编译真实 PL/SQL stub，按值匹配参数，仅测试会话可见",
+    "Spring Boot starter 将接口注册为可注入 Bean，可参与 @Transactional，并支持启动时校验接口与数据库签名一致"
+   ],
+   "use_cases": [
+    "Java 应用需调用 Oracle PL/SQL 包函数与存储过程，希望避免手写 JDBC registerOutParameter 与类型名",
+    "Spring Boot 项目中需以 Bean 注入方式调用 PL/SQL 并纳入事务管理",
+    "需对调用 PL/SQL 的 Java 代码编写单元测试，用 stub 替换真实例程"
+   ]
+  },
+  "sha": "50821dac32bc",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

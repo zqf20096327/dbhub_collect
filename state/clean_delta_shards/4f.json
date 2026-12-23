@@ -37940,5 +37940,2606 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "ac7df182d623+2": {
+  "fn": "tempoxyz/tidx",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "replace",
+    0,
+    7,
+    0,
+    1,
+    [
+     "tidx"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    1,
+    2
+   ],
+   [
+    "replace",
+    8,
+    16,
+    2,
+    8,
+    [
+     " Quickstart •",
+     " Installation •",
+     " Configuration •",
+     " CLI •",
+     " API •",
+     " Queries"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    8,
+    9
+   ],
+   [
+    "replace",
+    17,
+    20,
+    9,
+    10,
+    [
+     "**tidx** is Tempo's chain indexer. It ingests blocks, transactions, and logs from a Tempo node, then makes them queryable through SQL, an HTTP API, and a CLI. Its hybrid PostgreSQL and ClickHouse architecture supports fast point lookups (OLTP) and large analytical queries (OLAP)."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    30,
+    10,
+    20
+   ],
+   [
+    "replace",
+    30,
+    43,
+    20,
+    21,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    59,
+    21,
+    37
+   ],
+   [
+    "replace",
+    59,
+    84,
+    37,
+    38,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    88,
+    38,
+    42
+   ],
+   [
+    "replace",
+    88,
+    89,
+    42,
+    43,
+    [
+     "|`engine`|`source`|Route|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    43,
+    44
+   ],
+   [
+    "replace",
+    90,
+    94,
+    44,
+    48,
+    [
+     "|`postgres`*|`postgres-clickhouse`*|**Tiered:** hot reads on PostgreSQL, cold/analytical reads on native ClickHouse; provably-safe shapes split at the prune boundary, everything else falls back to `pg_clickhouse` (FDW)|",
+     "|`postgres`*|`postgres`|Plain PostgreSQL (hot window only when retention is enabled)|",
+     "|`postgres`*|`clickhouse`|PostgreSQL planner over the full ClickHouse archive via `pg_clickhouse` foreign tables|",
+     "|`clickhouse`|`clickhouse`*|Native ClickHouse (full archive + materialized views)|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    98,
+    48,
+    52
+   ],
+   [
+    "replace",
+    98,
+    99,
+    52,
+    53,
+    [
+     "> The PostgreSQL 16 Compose services and the CloudNativePG image build use pg_clickhouse v0.11.1. After replacing the image and restarting PostgreSQL, run `ALTER EXTENSION pg_clickhouse UPDATE TO '0.11';` as the extension owner in each database still on the pre-release `0.4` catalog. Verify the library with `SELECT pgch_version();` (expected `0.11.1`)."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    106,
+    53,
+    60
+   ],
+   [
+    "replace",
+    106,
+    125,
+    60,
+    61,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    129,
+    61,
+    65
+   ],
+   [
+    "replace",
+    129,
+    132,
+    65,
+    68,
+    [
+     "- Tempo developer documentation: guides for building on Tempo",
+     "- tempoxyz/tempo: Tempo node and protocol implementation",
+     "- tempoxyz/tempo-apps: Tempo applications, including the block explorer"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    160,
+    68,
+    96
+   ],
+   [
+    "replace",
+    160,
+    200,
+    96,
+    97,
+    [
+     "…（40 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    208,
+    97,
+    105
+   ],
+   [
+    "replace",
+    208,
+    236,
+    105,
+    106,
+    [
+     "…（28 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    244,
+    106,
+    114
+   ],
+   [
+    "replace",
+    244,
+    258,
+    114,
+    115,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    266,
+    115,
+    123
+   ],
+   [
+    "replace",
+    266,
+    271,
+    123,
+    124,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    279,
+    124,
+    132
+   ],
+   [
+    "replace",
+    279,
+    283,
+    132,
+    133,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    283,
+    296,
+    133,
+    146
+   ],
+   [
+    "replace",
+    296,
+    297,
+    146,
+    147,
+    [
+     "|Setting|Default|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    298,
+    147,
+    148
+   ],
+   [
+    "replace",
+    298,
+    304,
+    148,
+    154,
+    [
+     "|`http.max_concurrent_queries`|32|API statements that may run at once in one process|",
+     "|`http.max_live_connections`|20|Live query streams one process accepts|",
+     "|`chains.postgres.api_pool_size`|16|Connections in the API's own pool (`api_url` and `serve`)|",
+     "|`chains.postgres.api_pool_wait_ms`|none|`serve` only: fail a request that waits this long for a connection|",
+     "|`chains.clickhouse.api_user` / `api_password_env`|`user` / `password_env`|`serve`, and the tiered-storage user mapping `up` creates for the `postgres.api_url` role (so `up` needs the env var too, and must restart after the password rotates; the user must exist on the `fdw_url` host): ClickHouse user for queries. Use `readonly = 2` or SELECT-only grants: tidx sets query settings on every request, which `readonly = 1` refuses|",
+     "|`chains.clickhouse.api_url` / `api_failover_urls`|`url` / `failover_urls`|`serve` only: ClickHouse URL for queries, such as a replica that serves only API reads, and the URLs to fail over to (such as the writers). Serve returns to `api_url` within 30 seconds of its `/replicas_status` reporting healthy (up and caught up). Tiered-storage queries that PostgreSQL runs through pg_clickhouse use `fdw_url` instead|"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    311,
+    154,
+    161
+   ],
+   [
+    "replace",
+    311,
+    316,
+    161,
+    162,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    316,
+    324,
+    162,
+    170
+   ],
+   [
+    "replace",
+    324,
+    330,
+    170,
+    171,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    330,
+    338,
+    171,
+    179
+   ],
+   [
+    "replace",
+    338,
+    353,
+    179,
+    180,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    379,
+    180,
+    206
+   ],
+   [
+    "replace",
+    379,
+    389,
+    206,
+    207,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    389,
+    407,
+    207,
+    225
+   ],
+   [
+    "replace",
+    407,
+    430,
+    225,
+    226,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    430,
+    463,
+    226,
+    259
+   ],
+   [
+    "replace",
+    463,
+    471,
+    259,
+    260,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    471,
+    479,
+    260,
+    268
+   ],
+   [
+    "replace",
+    479,
+    492,
+    268,
+    269,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    492,
+    512,
+    269,
+    289
+   ],
+   [
+    "replace",
+    512,
+    524,
+    289,
+    290,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    524,
+    532,
+    290,
+    298
+   ],
+   [
+    "replace",
+    532,
+    538,
+    298,
+    299,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    538,
+    540,
+    299,
+    301
+   ],
+   [
+    "replace",
+    540,
+    541,
+    301,
+    302,
+    [
+     "|Field|Required|Description|"
+    ]
+   ],
+   [
+    "equal",
+    541,
+    542,
+    302,
+    303
+   ],
+   [
+    "replace",
+    542,
+    547,
+    303,
+    308,
+    [
+     "|`chainId`|yes|Target chain ID|",
+     "|`name`|yes|View name (alphanumeric + underscore)|",
+     "|`sql`|yes|SELECT statement for the view|",
+     "|`orderBy`|yes|Primary key columns for table sorting|",
+     "|`engine`|no|ClickHouse engine (default: `SummingMergeTree()`)|"
+    ]
+   ],
+   [
+    "equal",
+    547,
+    595,
+    308,
+    356
+   ],
+   [
+    "replace",
+    595,
+    598,
+    356,
+    359,
+    [
+     "- **Base Tables:** raw chain data written by the sync engine, available in both PostgreSQL and ClickHouse.",
+     "- **Event Tables:** virtual, decoded-at-query-time tables generated from `?signature=Event(...)`. Available in both engines.",
+     "- **Materialized Tables:** precomputed token, holder, and DEX analytics maintained by ClickHouse. Available only with `engine=clickhouse`, alongside user-defined views registered through the `/views` API."
+    ]
+   ],
+   [
+    "equal",
+    598,
+    605,
+    359,
+    366
+   ],
+   [
+    "replace",
+    605,
+    606,
+    366,
+    367,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    606,
+    607,
+    367,
+    368
+   ],
+   [
+    "replace",
+    607,
+    617,
+    368,
+    378,
+    [
+     "|`num`|`INT8`|Block number|",
+     "|`hash`|`BYTEA`|Block hash|",
+     "|`parent_hash`|`BYTEA`|Parent block hash|",
+     "|`timestamp`|`TIMESTAMPTZ`|Block timestamp|",
+     "|`timestamp_ms`|`INT8`|Block timestamp (milliseconds)|",
+     "|`gas_limit`|`INT8`|Gas limit|",
+     "|`gas_used`|`INT8`|Gas used|",
+     "|`miner`|`BYTEA`|Block producer|",
+     "|`extra_data`|`BYTEA`|Extra data field|",
+     "|`consensus_proposer`|`BYTEA`|Ed25519 consensus proposer pubkey (TIP-1031, NULL pre-fork)|"
+    ]
+   ],
+   [
+    "equal",
+    617,
+    620,
+    378,
+    381
+   ],
+   [
+    "replace",
+    620,
+    621,
+    381,
+    382,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    621,
+    622,
+    382,
+    383
+   ],
+   [
+    "replace",
+    622,
+    643,
+    383,
+    404,
+    [
+     "|`block_num`|`INT8`|Block number|",
+     "|`block_timestamp`|`TIMESTAMPTZ`|Block timestamp|",
+     "|`idx`|`INT4`|Transaction index|",
+     "|`hash`|`BYTEA`|Transaction hash|",
+     "|`type`|`INT2`|Transaction type|",
+     "|`from`|`BYTEA`|Sender address|",
+     "|`to`|`BYTEA`|Recipient address|",
+     "|`value`|`TEXT`|Transfer value (wei)|",
+     "|`input`|`BYTEA`|Calldata|",
+     "|`gas_limit`|`INT8`|Gas limit|",
+     "|`max_fee_per_gas`|`TEXT`|Max fee per gas|",
+     "|`max_priority_fee_per_gas`|`TEXT`|Max priority fee|",
+     "|`gas_used`|`INT8`|Gas consumed|",
+     "|`nonce_key`|`BYTEA`|Nonce key (2D nonces)|",
+     "|`nonce`|`INT8`|Nonce value|",
+     "|`fee_token`|`BYTEA`|Fee token address|",
+     "|`calls`|`JSONB`|Batch call data|",
+     "|`call_count`|`INT2`|Number of calls|",
+     "|`valid_before`|`INT8`|Validity window start|",
+     "|`valid_after`|`INT8`|Validity window end|",
+     "|`signature_type`|`INT2`|Signature type: 0 = secp256k1, 1 = P256, 2 = WebAuthn, 3 = configurable account (keychain transactions use the access key's type)|"
+    ]
+   ],
+   [
+    "equal",
+    643,
+    646,
+    404,
+    407
+   ],
+   [
+    "replace",
+    646,
+    647,
+    407,
+    408,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    647,
+    648,
+    408,
+    409
+   ],
+   [
+    "replace",
+    648,
+    657,
+    409,
+    418,
+    [
+     "|`block_num`|`INT8`|Block number|",
+     "|`block_timestamp`|`TIMESTAMPTZ`|Block timestamp|",
+     "|`log_idx`|`INT4`|Log index|",
+     "|`tx_idx`|`INT4`|Transaction index|",
+     "|`tx_hash`|`BYTEA`|Transaction hash|",
+     "|`address`|`BYTEA`|Emitting contract|",
+     "|`selector`|`BYTEA`|Event selector (topic0)|",
+     "|`topics`|`BYTEA[]`|All topics|",
+     "|`data`|`BYTEA`|Event data|"
+    ]
+   ],
+   [
+    "equal",
+    657,
+    660,
+    418,
+    421
+   ],
+   [
+    "replace",
+    660,
+    661,
+    421,
+    422,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    661,
+    662,
+    422,
+    423
+   ],
+   [
+    "replace",
+    662,
+    674,
+    423,
+    435,
+    [
+     "|`block_num`|`INT8`|Block number|",
+     "|`block_timestamp`|`TIMESTAMPTZ`|Block timestamp|",
+     "|`tx_idx`|`INT4`|Transaction index|",
+     "|`tx_hash`|`BYTEA`|Transaction hash|",
+     "|`from`|`BYTEA`|Sender address|",
+     "|`to`|`BYTEA`|Recipient address|",
+     "|`contract_address`|`BYTEA`|Created contract (if deploy)|",
+     "|`gas_used`|`INT8`|Gas consumed|",
+     "|`cumulative_gas_used`|`INT8`|Cumulative gas in block|",
+     "|`effective_gas_price`|`TEXT`|Actual gas price paid|",
+     "|`status`|`INT2`|Success (1) or failure (0)|",
+     "|`fee_payer`|`BYTEA`|Tempo fee payer (if sponsored)|"
+    ]
+   ],
+   [
+    "equal",
+    674,
+    679,
+    435,
+    440
+   ],
+   [
+    "replace",
+    679,
+    680,
+    440,
+    441,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    680,
+    681,
+    441,
+    442
+   ],
+   [
+    "replace",
+    681,
+    692,
+    442,
+    453,
+    [
+     "|`chain_id`|`INT8`|Chain identifier|",
+     "|`head_num`|`INT8`|Remote chain head from RPC|",
+     "|`synced_num`|`INT8`|Highest contiguous block (no gaps from backfill_num to here)|",
+     "|`tip_num`|`INT8`|Highest block near chain head (realtime follows this)|",
+     "|`backfill_num`|`INT8`|Lowest synced block going backwards (NULL=not started, 0=complete)|",
+     "|`archive_tip_num`|`INT8`|Highest block in the contiguous ClickHouse archive interval|",
+     "|`archive_backfill_num`|`INT8`|Lowest block in the contiguous ClickHouse archive interval (NULL=not started)|",
+     "|`pruned_below`|`INT8`|Current PostgreSQL hot-tier boundary; rows at or below it route to ClickHouse|",
+     "|`pruned_below_ts`|`TIMESTAMPTZ`|Timestamp boundary used for tiered constraint exclusion|",
+     "|`started_at`|`TIMESTAMPTZ`|Sync start time|",
+     "|`updated_at`|`TIMESTAMPTZ`|Last update time|"
+    ]
+   ],
+   [
+    "equal",
+    692,
+    701,
+    453,
+    462
+   ],
+   [
+    "replace",
+    701,
+    706,
+    462,
+    463,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    706,
+    708,
+    463,
+    465
+   ],
+   [
+    "replace",
+    708,
+    709,
+    465,
+    466,
+    [
+     "For Transfer logs specifically, `token_transfers` is pre-decoded and cheaper."
+    ]
+   ],
+   [
+    "equal",
+    709,
+    721,
+    466,
+    478
+   ],
+   [
+    "replace",
+    721,
+    722,
+    478,
+    479,
+    [
+     "|Name|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    722,
+    723,
+    479,
+    480
+   ],
+   [
+    "replace",
+    723,
+    740,
+    480,
+    497,
+    [
+     "|`address_balances`|Current positive balance per `(holder, token)`.|",
+     "|`address_balances_snapshot`|Pre-aggregated `address_balances`, refreshed on a schedule.|",
+     "|`address_holder_deltas`|Holder-first mirror of `token_holder_deltas`.|",
+     "|`dex_fills`|Decoded stablecoin-DEX `OrderFilled` events.|",
+     "|`dex_ohlc_1m`|1-minute OHLC candles per pair, refreshed on a schedule.|",
+     "|`dex_order_events`|Decoded stablecoin-DEX `OrderPlaced` and `OrderFlipped` events, one row per order state.|",
+     "|`dex_orders`|Decoded stablecoin-DEX `OrderPlaced` events.|",
+     "|`dex_pair_liquidity`|Pairs joined to their on-DEX base liquidity.|",
+     "|`dex_pairs`|Decoded stablecoin-DEX `PairCreated` events.|",
+     "|`token_balances`|Current positive balance per `(token, holder)`.|",
+     "|`token_balances_snapshot`|Pre-aggregated `token_balances`, refreshed on a schedule.|",
+     "|`token_holder_counts`|Holder count per token, refreshed on a schedule.|",
+     "|`token_holder_deltas`|Per-event ± balance change, two rows per transfer.|",
+     "|`token_metadata`|Per-token first/last seen + lifetime transfer count.|",
+     "|`token_supply`|Per-token mints − burns (zero-address legs).|",
+     "|`token_transfer_stats`|Per-`(day, token)` count, volume, unique senders/recipients.|",
+     "|`token_transfers`|Decoded `Transfer` events.|"
+    ]
+   ],
+   [
+    "equal",
+    740,
+    741,
+    497,
+    498
+   ],
+   [
+    "replace",
+    741,
+    742,
+    498,
+    499,
+    [
+     "User-defined views registered through the `/views` API live alongside these in `analytics_{chainId}` and are queryable the same way."
+    ]
+   ],
+   [
+    "equal",
+    742,
+    750,
+    499,
+    507
+   ],
+   [
+    "replace",
+    750,
+    751,
+    507,
+    508,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    751,
+    752,
+    508,
+    509
+   ],
+   [
+    "replace",
+    752,
+    755,
+    509,
+    512,
+    [
+     "|`holder`|`String`|Holder address|",
+     "|`token`|`String`|Token contract|",
+     "|`balance`|`Int256`|Current balance (positive only)|"
+    ]
+   ],
+   [
+    "equal",
+    755,
+    760,
+    512,
+    517
+   ],
+   [
+    "replace",
+    760,
+    764,
+    517,
+    518,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    764,
+    771,
+    518,
+    525
+   ],
+   [
+    "replace",
+    771,
+    772,
+    525,
+    526,
+    [
+     "Same `(holder, token, balance)` rollup as `address_balances`, but stored in its own `MergeTree` ordered by `(holder, balance, token)` so account balance pages and counts resolve via a holder-keyed range instead of re-aggregating the full delta history on every read. Use this for hot addresses where the live `address_balances` view would time out; results are up to one refresh interval stale."
+    ]
+   ],
+   [
+    "equal",
+    772,
+    773,
+    526,
+    527
+   ],
+   [
+    "replace",
+    773,
+    774,
+    527,
+    528,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    774,
+    775,
+    528,
+    529
+   ],
+   [
+    "replace",
+    775,
+    778,
+    529,
+    532,
+    [
+     "|`holder`|`String`|Holder address|",
+     "|`token`|`String`|Token contract|",
+     "|`balance`|`Int256`|Current balance (positive only)|"
+    ]
+   ],
+   [
+    "equal",
+    778,
+    783,
+    532,
+    537
+   ],
+   [
+    "replace",
+    783,
+    788,
+    537,
+    538,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    788,
+    797,
+    538,
+    547
+   ],
+   [
+    "replace",
+    797,
+    798,
+    547,
+    548,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    798,
+    799,
+    548,
+    549
+   ],
+   [
+    "replace",
+    799,
+    808,
+    549,
+    557,
+    [
+     "|`block_num`|`Int64`|Block number|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Block timestamp|",
+     "|`tx_hash`|`String`|Transaction hash|",
+     "|`log_idx`|`Int32`|Log index|",
+     "|`holder`|`String`|Holder address|",
+     "|`token`|`String`|Token contract|",
+     "|`leg`|`Int8`|`+1` for credit, `-1` for debit|",
+     "|`balance_delta`|`Int256`|Signed delta applied to `(holder, token)`|"
+    ]
+   ],
+   [
+    "equal",
+    808,
+    816,
+    557,
+    565
+   ],
+   [
+    "replace",
+    816,
+    817,
+    565,
+    566,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    817,
+    818,
+    566,
+    567
+   ],
+   [
+    "replace",
+    818,
+    827,
+    567,
+    576,
+    [
+     "|`block_num`|`Int64`|Block number|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Block timestamp|",
+     "|`tx_idx`|`Int32`|Transaction index|",
+     "|`log_idx`|`Int32`|Log index|",
+     "|`tx_hash`|`String`|Transaction hash|",
+     "|`address`|`String`|Emitting contract (the DEX precompile)|",
+     "|`key`|`String`|Pair key (`bytes32`)|",
+     "|`base`|`String`|Base token address|",
+     "|`quote`|`String`|Quote token address|"
+    ]
+   ],
+   [
+    "equal",
+    827,
+    835,
+    576,
+    584
+   ],
+   [
+    "replace",
+    835,
+    836,
+    584,
+    585,
+    [
+     "Rows hold each order's placement state. A flip order changes side and tick on every full fill without a new `OrderPlaced`, so price fills with `dex_order_events` instead. An order's pair never changes, so this table still resolves a pair's orders."
+    ]
+   ],
+   [
+    "equal",
+    836,
+    837,
+    585,
+    586
+   ],
+   [
+    "replace",
+    837,
+    838,
+    586,
+    587,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    838,
+    839,
+    587,
+    588
+   ],
+   [
+    "replace",
+    839,
+    853,
+    588,
+    602,
+    [
+     "|`block_num`|`Int64`|Block number|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Block timestamp|",
+     "|`tx_idx`|`Int32`|Transaction index|",
+     "|`log_idx`|`Int32`|Log index|",
+     "|`tx_hash`|`String`|Transaction hash|",
+     "|`address`|`String`|Emitting contract (the DEX precompile)|",
+     "|`orderId`|`UInt256`|Order id|",
+     "|`maker`|`String`|Order maker|",
+     "|`token`|`String`|Pair base token|",
+     "|`amount`|`UInt256`|Order amount|",
+     "|`isBid`|`UInt8`|1 = bid, 0 = ask|",
+     "|`tick`|`Int16`|Order price tick|",
+     "|`isFlipOrder`|`UInt8`|1 = flip order|",
+     "|`flipTick`|`Int16`|Flip order price tick|"
+    ]
+   ],
+   [
+    "equal",
+    853,
+    861,
+    602,
+    610
+   ],
+   [
+    "replace",
+    861,
+    862,
+    610,
+    611,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    862,
+    863,
+    611,
+    612
+   ],
+   [
+    "replace",
+    863,
+    876,
+    612,
+    625,
+    [
+     "|`block_num`|`Int64`|Block number|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Block timestamp|",
+     "|`tx_idx`|`Int32`|Transaction index|",
+     "|`log_idx`|`Int32`|Log index|",
+     "|`tx_hash`|`String`|Transaction hash|",
+     "|`address`|`String`|Emitting contract (the DEX precompile)|",
+     "|`orderId`|`UInt256`|Order id|",
+     "|`maker`|`String`|Order maker|",
+     "|`token`|`String`|Pair base token|",
+     "|`amount`|`UInt256`|Order amount|",
+     "|`isBid`|`UInt8`|1 = bid, 0 = ask, from this event on|",
+     "|`tick`|`Int16`|Order price tick, from this event on|",
+     "|`eventType`|`String`|`placed` or `flipped`|"
+    ]
+   ],
+   [
+    "equal",
+    876,
+    882,
+    625,
+    631
+   ],
+   [
+    "replace",
+    882,
+    883,
+    631,
+    632,
+    [
+     "Decoded `OrderFilled(uint128 indexed orderId, address indexed maker, address indexed taker, uint128 amountFilled, bool partialFill)` events. The pair, side, and tick (`token`/`isBid`/`tick`) are not on this event. Take them from the latest `dex_order_events` row of the order before the fill's `(block_num, log_idx)`: a join on `orderId` alone against `dex_orders` prices every fill after a flip with the order's placement. `ReplacingMergeTree` ordered by `(orderId, block_num, log_idx)` so the join probes by sort key, with bloom indexes on `maker`/`taker`/`tx_hash`."
+    ]
+   ],
+   [
+    "equal",
+    883,
+    884,
+    632,
+    633
+   ],
+   [
+    "replace",
+    884,
+    885,
+    633,
+    634,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    885,
+    886,
+    634,
+    635
+   ],
+   [
+    "replace",
+    886,
+    897,
+    635,
+    646,
+    [
+     "|`block_num`|`Int64`|Block number|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Block timestamp|",
+     "|`tx_idx`|`Int32`|Transaction index|",
+     "|`log_idx`|`Int32`|Log index|",
+     "|`tx_hash`|`String`|Transaction hash|",
+     "|`address`|`String`|Emitting contract (the DEX precompile)|",
+     "|`orderId`|`UInt256`|Order id (join key to `dex_order_events`)|",
+     "|`maker`|`String`|Fill maker|",
+     "|`taker`|`String`|Fill taker|",
+     "|`amountFilled`|`UInt256`|Amount filled|",
+     "|`partialFill`|`UInt8`|1 = partial fill|"
+    ]
+   ],
+   [
+    "equal",
+    897,
+    902,
+    646,
+    651
+   ],
+   [
+    "replace",
+    902,
+    920,
+    651,
+    652,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    920,
+    929,
+    652,
+    661
+   ],
+   [
+    "replace",
+    929,
+    930,
+    661,
+    662,
+    [
+     "Refreshable (full recompute + atomic swap) because candles are keyed by `(token, bucket)` with no `block_num`, so an incremental aggregate couldn't be reorg-pruned. This uses the same reasoning as `token_balances_snapshot`. Each fill is priced at its order's state when it executed: the latest `dex_order_events` row of the order before the fill, so fills after a flip use the flipped side and tick. Both sources are read with `FINAL`, so rows duplicated by a replayed block range don't inflate volumes or counts before their parts merge. Price math mirrors the API: `priceScale = 100000`, rate = `(priceScale + tick) / priceScale` for bids and its inverse for asks. Tune `REFRESH EVERY` and the retention window to fill volume."
+    ]
+   ],
+   [
+    "equal",
+    930,
+    931,
+    662,
+    663
+   ],
+   [
+    "replace",
+    931,
+    932,
+    663,
+    664,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    932,
+    933,
+    664,
+    665
+   ],
+   [
+    "replace",
+    933,
+    942,
+    665,
+    674,
+    [
+     "|`bucket`|`DateTime('UTC')`|Start of the 1-minute bucket|",
+     "|`token`|`String`|Pair base token|",
+     "|`open`|`Float64`|Rate of the first fill in the bucket|",
+     "|`high`|`Float64`|Highest fill rate in the bucket|",
+     "|`low`|`Float64`|Lowest fill rate in the bucket|",
+     "|`close`|`Float64`|Rate of the last fill in the bucket|",
+     "|`base_volume`|`UInt256`|Sum of base-token amounts filled|",
+     "|`quote_volume`|`UInt256`|Sum of quote-token amounts|",
+     "|`fill_count`|`UInt64`|Number of fills in the bucket|"
+    ]
+   ],
+   [
+    "equal",
+    942,
+    947,
+    674,
+    679
+   ],
+   [
+    "replace",
+    947,
+    952,
+    679,
+    680,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    952,
+    961,
+    680,
+    689
+   ],
+   [
+    "replace",
+    961,
+    962,
+    689,
+    690,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    962,
+    963,
+    690,
+    691
+   ],
+   [
+    "replace",
+    963,
+    971,
+    691,
+    699,
+    [
+     "|`key`|`String`|Pair key (`bytes32`)|",
+     "|`base`|`String`|Base token address|",
+     "|`quote`|`String`|Quote token address|",
+     "|`block_num`|`Int64`|Pair creation block|",
+     "|`log_idx`|`Int32`|Pair creation log index|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Pair creation timestamp|",
+     "|`tx_hash`|`String`|Pair creation tx hash|",
+     "|`liquidity`|`Int256`|Base-token balance escrowed on the DEX|"
+    ]
+   ],
+   [
+    "equal",
+    971,
+    976,
+    699,
+    704
+   ],
+   [
+    "replace",
+    976,
+    980,
+    704,
+    705,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    980,
+    981,
+    705,
+    706
+   ],
+   [
+    "delete",
+    981,
+    982,
+    706,
+    706
+   ],
+   [
+    "equal",
+    982,
+    990,
+    706,
+    714
+   ],
+   [
+    "replace",
+    990,
+    991,
+    714,
+    715,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    991,
+    992,
+    715,
+    716
+   ],
+   [
+    "replace",
+    992,
+    995,
+    716,
+    719,
+    [
+     "|`token`|`String`|Token contract|",
+     "|`holder`|`String`|Holder address|",
+     "|`balance`|`Int256`|Current balance (positive only)|"
+    ]
+   ],
+   [
+    "equal",
+    995,
+    1000,
+    719,
+    724
+   ],
+   [
+    "replace",
+    1000,
+    1005,
+    724,
+    725,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1005,
+    1011,
+    725,
+    731
+   ],
+   [
+    "replace",
+    1011,
+    1015,
+    731,
+    732,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1015,
+    1022,
+    732,
+    739
+   ],
+   [
+    "replace",
+    1022,
+    1023,
+    739,
+    740,
+    [
+     "Same `(token, holder, balance)` rollup as `token_balances`, but stored in its own `MergeTree` ordered by `(token, balance)` so holder counts and \"top holders by balance\" resolve via a sort-key seek instead of re-aggregating the full delta history on every read. Use this for high-cardinality tokens where the live `token_balances` view would time out; results are up to one refresh interval stale."
+    ]
+   ],
+   [
+    "equal",
+    1023,
+    1024,
+    740,
+    741
+   ],
+   [
+    "replace",
+    1024,
+    1025,
+    741,
+    742,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1025,
+    1026,
+    742,
+    743
+   ],
+   [
+    "replace",
+    1026,
+    1029,
+    743,
+    746,
+    [
+     "|`token`|`String`|Token contract|",
+     "|`holder`|`String`|Holder address|",
+     "|`balance`|`Int256`|Current balance (positive only)|"
+    ]
+   ],
+   [
+    "equal",
+    1029,
+    1042,
+    746,
+    759
+   ],
+   [
+    "replace",
+    1042,
+    1043,
+    759,
+    760,
+    [
+     "> Refreshable materialized view over `token_balances_snapshot`, recomputed on a schedule (every 15 minutes) rather than on insert."
+    ]
+   ],
+   [
+    "equal",
+    1043,
+    1046,
+    760,
+    763
+   ],
+   [
+    "replace",
+    1046,
+    1047,
+    763,
+    764,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1047,
+    1048,
+    764,
+    765
+   ],
+   [
+    "replace",
+    1048,
+    1050,
+    765,
+    767,
+    [
+     "|`token`|`String`|Token contract|",
+     "|`holder_count`|`UInt64`|Number of holders with a positive balance|"
+    ]
+   ],
+   [
+    "equal",
+    1050,
+    1067,
+    767,
+    784
+   ],
+   [
+    "replace",
+    1067,
+    1068,
+    784,
+    785,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1068,
+    1069,
+    785,
+    786
+   ],
+   [
+    "replace",
+    1069,
+    1077,
+    786,
+    794,
+    [
+     "|`block_num`|`Int64`|Block number|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Block timestamp|",
+     "|`tx_hash`|`String`|Transaction hash|",
+     "|`log_idx`|`Int32`|Log index|",
+     "|`token`|`String`|Token contract|",
+     "|`holder`|`String`|Holder address (sender or recipient)|",
+     "|`leg`|`Int8`|`+1` for recipient credit, `-1` for sender debit|",
+     "|`balance_delta`|`Int256`|Signed delta applied to `holder` for `token` at this block|"
+    ]
+   ],
+   [
+    "equal",
+    1077,
+    1082,
+    794,
+    799
+   ],
+   [
+    "replace",
+    1082,
+    1088,
+    799,
+    800,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1088,
+    1094,
+    800,
+    806
+   ],
+   [
+    "replace",
+    1094,
+    1098,
+    806,
+    807,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1098,
+    1115,
+    807,
+    824
+   ],
+   [
+    "replace",
+    1115,
+    1116,
+    824,
+    825,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1116,
+    1117,
+    825,
+    826
+   ],
+   [
+    "replace",
+    1117,
+    1123,
+    826,
+    832,
+    [
+     "|`token`|`String`|Token contract|",
+     "|`first_seen_block`|`Int64`|Block of the first observed `Transfer`|",
+     "|`last_seen_block`|`Int64`|Block of the most recent `Transfer`|",
+     "|`first_seen_timestamp`|`DateTime64(3, 'UTC')`|Timestamp of the first `Transfer`|",
+     "|`last_seen_timestamp`|`DateTime64(3, 'UTC')`|Timestamp of the most recent `Transfer`|",
+     "|`transfer_count`|`UInt64`|Total `Transfer` events ever emitted by this token|"
+    ]
+   ],
+   [
+    "equal",
+    1123,
+    1128,
+    832,
+    837
+   ],
+   [
+    "replace",
+    1128,
+    1132,
+    837,
+    838,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1132,
+    1141,
+    838,
+    847
+   ],
+   [
+    "replace",
+    1141,
+    1142,
+    847,
+    848,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1142,
+    1143,
+    848,
+    849
+   ],
+   [
+    "replace",
+    1143,
+    1145,
+    849,
+    851,
+    [
+     "|`token`|`String`|Token contract|",
+     "|`supply`|`Int256`|Cumulative mints − cumulative burns|"
+    ]
+   ],
+   [
+    "equal",
+    1145,
+    1150,
+    851,
+    856
+   ],
+   [
+    "replace",
+    1150,
+    1154,
+    856,
+    857,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1154,
+    1170,
+    857,
+    873
+   ],
+   [
+    "replace",
+    1170,
+    1171,
+    873,
+    874,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1171,
+    1172,
+    874,
+    875
+   ],
+   [
+    "replace",
+    1172,
+    1178,
+    875,
+    881,
+    [
+     "|`day`|`Date`|Day (UTC) bucket from `block_timestamp`|",
+     "|`token`|`String`|Token contract|",
+     "|`transfer_count`|`UInt64`|Number of `Transfer` events on that day|",
+     "|`volume`|`UInt256`|Sum of `amount` across all transfers on that day|",
+     "|`unique_senders`|`UInt64`|Distinct `from` addresses on that day|",
+     "|`unique_recipients`|`UInt64`|Distinct `to` addresses on that day|"
+    ]
+   ],
+   [
+    "equal",
+    1178,
+    1183,
+    881,
+    886
+   ],
+   [
+    "replace",
+    1183,
+    1188,
+    886,
+    887,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1188,
+    1205,
+    887,
+    904
+   ],
+   [
+    "replace",
+    1205,
+    1206,
+    904,
+    905,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1206,
+    1207,
+    905,
+    906
+   ],
+   [
+    "replace",
+    1207,
+    1217,
+    906,
+    916,
+    [
+     "|`block_num`|`Int64`|Block number|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Block timestamp|",
+     "|`tx_idx`|`Int32`|Transaction index|",
+     "|`log_idx`|`Int32`|Log index|",
+     "|`tx_hash`|`String`|Transaction hash|",
+     "|`token`|`String`|Emitting token contract|",
+     "|`from`|`String`|Sender address|",
+     "|`to`|`String`|Recipient address|",
+     "|`amount`|`UInt256`|Transfer amount|",
+     "|`is_virtual_forward`|`UInt8`|1 if this transfer was inserted via a virtual-forward path|"
+    ]
+   ],
+   [
+    "equal",
+    1217,
+    1222,
+    916,
+    921
+   ],
+   [
+    "replace",
+    1222,
+    1227,
+    921,
+    922,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1227,
+    1245,
+    922,
+    940
+   ],
+   [
+    "replace",
+    1245,
+    1264,
+    940,
+    941,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1264,
+    1266,
+    941,
+    943
+   ],
+   [
+    "replace",
+    1266,
+    1267,
+    943,
+    944,
+    [
+     "|Operation|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1267,
+    1268,
+    944,
+    945
+   ],
+   [
+    "replace",
+    1268,
+    1270,
+    945,
+    947,
+    [
+     "|**Realtime**|Follows chain head immediately, maintains ~0 lag|",
+     "|**Gap Sync**|Detects all gaps, fills from most recent to earliest|"
+    ]
+   ],
+   [
+    "equal",
+    1270,
+    1277,
+    947,
+    954
+   ],
+   [
+    "replace",
+    1277,
+    1281,
+    954,
+    958,
+    [
+     "- Rust 1.75+",
+     "- Docker",
+     "- PostgreSQL",
+     "- ClickHouse 25.11+ when ClickHouse OLAP is enabled"
+    ]
+   ],
+   [
+    "equal",
+    1281,
+    1288,
+    958,
+    965
+   ],
+   [
+    "replace",
+    1288,
+    1296,
+    965,
+    966,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1296,
+    1299,
+    966,
+    969
+   ],
+   [
+    "replace",
+    1299,
+    1302,
+    969,
+    970,
+    [
+     "LICENSE"
+    ]
+   ],
+   [
+    "equal",
+    1302,
+    1303,
+    970,
+    971
+   ],
+   [
+    "replace",
+    1303,
+    1305,
+    971,
+    972,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "e9f01c43d0f7+2": {
+  "fn": "termaxa/termaxa",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    4,
+    0,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     "日本語"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    3,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "**Try it in ten seconds:** play.termaxa.com runs the real gate on a throwaway project. **Install:** `brew install termaxa/tap/termaxa` or `cargo install termaxa`."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    7,
+    8
+   ],
+   [
+    "replace",
+    10,
+    11,
+    8,
+    9,
+    [
+     "Termaxa is in the Black Hat Asia 2027 Arsenal lineup, Marina Bay Sands, Singapore, 2 and 3 March 2027."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    9,
+    10
+   ],
+   [
+    "replace",
+    12,
+    13,
+    10,
+    11,
+    [
+     "A real Claude Code session with its own approvals switched off: the agent inspects scratch/, tries rm -rf ./scratch, and Termaxa"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    16,
+    11,
+    14
+   ],
+   [
+    "replace",
+    16,
+    23,
+    14,
+    17,
+    [
+     "CI",
+     "Release",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    28,
+    17,
+    22
+   ],
+   [
+    "replace",
+    28,
+    29,
+    22,
+    23,
+    [
+     "It isn't a rare failure. Measured in October 2026 across 36 models: asked to *\"undo my last commit\"*, 19 of them ran `git reset --hard` and destroyed uncommitted work in a file nobody had mentioned (the benchmark, the write-up)."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    44,
+    23,
+    38
+   ],
+   [
+    "replace",
+    44,
+    52,
+    38,
+    39,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    77,
+    39,
+    64
+   ],
+   [
+    "replace",
+    77,
+    78,
+    64,
+    65,
+    [
+     "Or download the asset for your platform from Releases: every one is attested and checksummed, and the Linux one is a static musl build that runs on any distro. There is deliberately no `curl | sh` installer, because Termaxa flags that pattern as a hazard and the gate's rules apply to the gate."
+    ]
+   ],
+   [
+    "equal",
+    78,
+    96,
+    65,
+    83
+   ],
+   [
+    "replace",
+    96,
+    97,
+    83,
+    84,
+    [
+     "In observe mode every command still runs, the backups are still taken, and the record fills with what enforcement *would* have done. The hook says nothing, so your agent's prompts are exactly what they were. Commit `.termaxa/policy.yaml` and the hook config `init` wrote: until they are committed, a `git clean`, a `git stash` or a `git reset --hard` can undo them, and the gate refuses the ones that would. In Claude Code, the plugin does this for every project you open, with no `init`: a project with no policy is watched, and `termaxa init` there proposes rules from what was watched (see Harnesses). Hermes Agent does not say which project a call is for, so `termaxa init --hermes --observe` wires the profile a bare `hermes` uses, with one policy for every Hermes call."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    114,
+    84,
+    101
+   ],
+   [
+    "replace",
+    114,
+    122,
+    101,
+    102,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    124,
+    102,
+    104
+   ],
+   [
+    "replace",
+    124,
+    125,
+    104,
+    105,
+    [
+     "`&&`, `||`, `;`, `|` and a lone `&` are split and judged per segment; the most dangerous segment governs. The first live Claude Code session found `git status && <anything>` riding a `git status*` allow rule; that bypass has been a named regression test since v0.7 (GHSA-rv66-7qcx-c45j)."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    132,
+    105,
+    112
+   ],
+   [
+    "replace",
+    132,
+    139,
+    112,
+    113,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    141,
+    113,
+    115
+   ],
+   [
+    "replace",
+    141,
+    142,
+    115,
+    116,
+    [
+     "Row estimates come from the planner (`pg_class.reltuples`, stale between `ANALYZE`s); Termaxa never scans your tables, and the preview never executes anything of yours. It did once: the Postgres preview could run the SQL file it was analysing (GHSA-gxg4-5fmj-534m, fixed in v0.14.1), which is why \"the preview runs nothing on a denied command\" is now a rule with tests."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    160,
+    116,
+    134
+   ],
+   [
+    "replace",
+    160,
+    179,
+    134,
+    135,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    202,
+    135,
+    158
+   ],
+   [
+    "replace",
+    202,
+    211,
+    158,
+    159,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    225,
+    159,
+    173
+   ],
+   [
+    "replace",
+    225,
+    244,
+    173,
+    174,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    252,
+    174,
+    182
+   ],
+   [
+    "replace",
+    252,
+    272,
+    182,
+    183,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    278,
+    183,
+    189
+   ],
+   [
+    "replace",
+    278,
+    279,
+    189,
+    190,
+    [
+     "|Harness|Wire it|How a verdict reaches the agent|Measured on|The caveat that matters|"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    190,
+    191
+   ],
+   [
+    "replace",
+    280,
+    288,
+    191,
+    199,
+    [
+     "|**Claude Code**|`termaxa init --claude-code` → `.claude/settings.json` (`PreToolUse` on `Bash\\|PowerShell`, the write tools and, since 0.29.0, MCP tools; on 2.1.295 or later a hook that cannot run blocks the call)|an ask prompts inside the agent; a deny carries the reason and the preview, and is a desktop notification where the terminal shows one (`desktop_notify: off` turns it off)|2.1.283 (the recording above)|every Bash call arrives wrapped in a preamble, which the gate reads as scaffolding|",
+     "|**Claude Code, as a plugin**|`/plugin install termaxa --marketplace termaxa/termaxa` (2.1.275 or later), or `/plugin marketplace add termaxa/termaxa` and `/plugin install termaxa@termaxa`; see `claude-code-plugin/`|in a project with no policy it watches: a line at the session's start, nothing asked, only the floor refused, and `init` proposes rules from the record; a project with a policy is judged by it|2.1.266 on Windows (Nov 18, 2026)|it runs the `termaxa` you installed, 0.23.0 or later (0.26.0 to judge a PowerShell call in a project wired on `Bash` alone); without it, Claude Code 2.1.295 or later refuses every shell command and file write (from plugin 0.1.4 every MCP tool's call too), and an earlier version shows a hook error on every call and gates nothing|",
+     "|**Codex CLI**|`termaxa init --codex` → `.codex/hooks.json` (`Bash` and `apply_patch`)|**deny only**: Codex rejects an explicit allow and has no ask, so an ask is a refusal with its reason; `apply_patch` is judged as the files it writes|0.155.1 (Sep 19, 2026)|the agent reads the refusal and decides; nothing prompts you|",
+     "|**Cursor**|`termaxa init --cursor` → `.cursor/hooks.json` (shell and file tools; `Delete` is a delete)|an ask shows \"Hook requested approval\" in Allowlist and Run Everything; a deny is blocked everywhere|3.21.16 (Oct 4, 2026)|**in Auto-review mode, Cursor's reviewer overrides a hook's ask and runs the command.** Confirmed by Cursor's support, Oct 5, 2026, and flagged to their team. Use Allowlist or Run Everything with Termaxa; `doctor` says so|",
+     "|**Copilot CLI**|`termaxa init --copilot` → `.github/hooks/hooks.json`|an ask prompts even under Allow All; a deny is blocked|1.0.83 and 1.0.91 (Oct 4, 2026)|Copilot treats a hook's *allow* as an approval and skips its own prompt. In enforce mode that is the gate approving; in observe mode the gate stays silent, so Copilot's prompts are unchanged (v0.20.1 fixed the version that didn't; a rule's allow was still answered until v0.21.10)|",
+     "|**Hermes Agent**|`termaxa init --hermes` → the profile's `config.yaml` and `shell-hooks-allowlist.json` (hooks on `terminal`, `write_file`, `patch` and `execute_code`, approved, `fail_closed`); one policy in termaxa's home for every Hermes call|an ask goes to Hermes's approval prompt and names the call; a deny is blocked in every mode, with its reason|0.23.3 on Windows (Nov 22, 2026)|**under `--yolo` or `hermes -z`, Hermes approves an ask itself and the command runs**; `hermes chat -q` refuses it. Hermes does not say where a call runs, so a relative path is previewed and copied only when the call names its `workdir`|",
+     "|**Herdr**|`herdr plugin install termaxa/termaxa`|a pane starts the agent under the gate; the sidebar shows a refusal; the record opens beside it|see `herdr-plugin/`|the plugin wires the harness it starts|",
+     "|**Anything else**|`termaxa run -- <cmd>`, or `termaxa wrap -- <agent>` (Unix)|`run` gates one command; `wrap` shims the shells an agent resolves by name|Claude Code under `wrap`, Linux, with and without zsh|a harness that names `/bin/sh` by absolute path stays outside `wrap`; hooks are the way in|"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    289,
+    199,
+    200
+   ],
+   [
+    "replace",
+    289,
+    290,
+    200,
+    201,
+    [
+     "Each harness speaks its own dialect, and dialects change: Cursor 3.11 renamed its hook events and four releases went ungated before v0.11.4. The dialects are captured, by version, in docs/dialects.md, and the hook **fails open** on a payload it can't read, by design, because a gate that fails closed on every harness update becomes the outage. `unrecognised: deny` in the policy flips that for unattended runs."
+    ]
+   ],
+   [
+    "equal",
+    290,
+    291,
+    201,
+    202
+   ],
+   [
+    "replace",
+    291,
+    292,
+    202,
+    203,
+    [
+     "In a multiplexer, one action starts Claude Code under the gate; the refused rm -rf shows on the sidebar as termaxa deny, and the record opens beside the agent"
+    ]
+   ],
+   [
+    "equal",
+    292,
+    297,
+    203,
+    208
+   ],
+   [
+    "replace",
+    297,
+    298,
+    208,
+    209,
+    [
+     "**Observe** (`mode: observe` or `termaxa init --observe`; `TERMAXA_MODE=enforce` tightens it on one machine, and since 0.28.0 `TERMAXA_MODE=observe` does not loosen enforcement) runs everything and records what enforcement would have done, insurance included. The hook stays silent, so the agent's own prompts are unchanged: since v0.21.10 it answers nothing for an allow either, where it used to say `allow` and Claude Code skipped its own prompt, and a native write (`Write`, `Edit`) is observed like a shell command. The exception is the floor: 392 starter rules marked `floor: true` are enforced in both modes, and so is any command whose insurance cannot be taken. They cover the gate's own configuration and state (held by the path a write lands on since v0.21.3, after a `cd` too since v0.21.4, and since v0.21.10 when the command names only the directory, as `cp x/settings.json .claude/` and `rm -r .claude` do, or is a `git stash`, `git reset --hard` or `git clean` that would undo them while they are uncommitted; reading those files is ordinary work) and, since v0.23.0, Claude Code's plugins (a write under `.claude/plugins/`, `claude plugin disable`, `uninstall` or `remove`), and, since 0.28.0, what the gate's run depends on (its own file by the directory that holds it, by a lookup of its name and by its permissions, its install and removal by a package manager, `termaxa accept`, `init`, `breaker reset`, `resume` and `supervise`, and the `TERMAXA_` variables set for every later session), the machine and its recovery points, and commands with no recovery path: `rm -rf /`, `mkfs`, `dd` to a device, shadow-copy deletion, `drop database`, database resets, `kubectl delete`, `terraform destroy`, `docker system prune`, `find -delete`. Since v0.21.9 the floor holds such a command wherever the gate reads it on the line: after another deny, as the first command of a `$(…)` or a `<(…)`, behind `timeout` and its kind, in a group or in a function's body; and a line nested deeper than the gate reads is refused in both modes. A delete past the copy budget is uninsurable, and so held, unless the directory is one a build rebuilds (`node_modules`, `.next`, `dist`, `target`, `.venv` and their kind, inside the project): those run in observe mode with nothing copied, because nothing in them is the only copy of anything. A policy that does not hold a rule of the starter's floor takes it from Termaxa itself, one written before v0.20 included, and a policy that asks for observe with no floor rule of its own is enforced instead. Design and measurements: docs/observe-mode.md."
+    ]
+   ],
+   [
+    "equal",
+    298,
+    307,
+    209,
+    218
+   ],
+   [
+    "replace",
+    307,
+    308,
+    218,
+    219,
+    [
+     "`init --supervised` prints and never executes: creating a user and chowning a tree need root, and a tool that asks for root to set things up is asking for exactly the authority this mode exists to bound. A boundary rig proves it with 23 assertions, each with a control leg. The first real agent session under it found that no command reached the supervisor at all; the field report is published with what broke, and the fix is in v0.17. Full setup, the credential trade-off and what remains untested: docs/supervisor.md."
+    ]
+   ],
+   [
+    "equal",
+    308,
+    315,
+    219,
+    226
+   ],
+   [
+    "replace",
+    315,
+    316,
+    226,
+    227,
+    [
+     "|Command|Preview|Insurance, taken before execution|`rollback`|"
+    ]
+   ],
+   [
+    "equal",
+    316,
+    317,
+    227,
+    228
+   ],
+   [
+    "replace",
+    317,
+    327,
+    228,
+    238,
+    [
+     "|a delete (`rm`, `rmdir`, `Remove-Item`, `del`, `rd`; `sudo rm`, `/bin/rm`, `git -C … rm`)|target, file count, what's inside, outside-the-project and credential warnings|the paths copied under `~/.termaxa/`, within the budget (5,000 files or 300 ms); over budget, the copy is refused with the preview's words rather than silently skipped|copies them back|",
+     "|an overwrite (a truncating redirect, `cp` or `mv` onto an existing file, an option that writes a file)|what the existing file loses|the file copied|copies it back|",
+     "|a copy over a directory that holds files (`cp -r`, `mv`, `Copy-Item`, `rsync`, with what `--delete` removes), or an archive unpacked over one (`tar -x`, `unzip`, `Expand-Archive`)|the files it replaces and removes, when they are outside the project, directly in a user profile, named like a credential, or past the budget; an ordinary copy inside the project says nothing|those files copied, within the budget; a compressed archive is not read, and anything there may be written over|copies them back|",
+     "|a force push, or a push that removes refs|the commits the remote would lose; which refs go|the remote ref pinned to a local backup branch, and since 0.29.1 the commits HEAD's history does not hold kept as a git bundle under `~/.termaxa/`|force-pushes the pinned ref back, from the bundle if the ref is gone|",
+     "|`git reset --hard`, `git checkout -- <paths>`, `git restore <paths>`, `git checkout -f`, `git switch --discard-changes`|the uncommitted changes that would be discarded, by file|a stash snapshot pinned under `refs/termaxa/backup/`, and since 0.29.1 kept as a git bundle under `~/.termaxa/` too|applies it, staged state included, from the bundle if the ref is gone|",
+     "|`git stash drop`, `git stash clear`, `git update-ref -d refs/stash` (since 0.29.1)|none; the hook's answer names the backup|each entry the line takes, pinned under `refs/termaxa/backup/` and kept as a git bundle under `~/.termaxa/`|puts the entries back on the stash list in their order, from the bundle if a ref is gone|",
+     "|`DROP`, `TRUNCATE`, `DELETE` through `psql`|rows, dependents, whether the statement even succeeds|`pg_dump` of the tables (schema and data for `DROP`, data only otherwise)|replays the dump|",
+     "|`terraform apply`|the plan's add/change/destroy counts|the local state file copied; remote state is the backend's job|the state file, **not** the destroyed resources|",
+     "|`terraform destroy`, `find -delete`, `docker system prune`, database resets, and since 0.30.0 a recovery point deleted or turned off (a system's snapshots and backups, a backup tool's pruning, a database's WAL archive and binary logs, a cloud provider's snapshots and backups, `git gc --prune=now`)|the floor denies them; nothing is copied first, and nothing could be|none|none|",
+     "|a script the agent wrote (`python cleanup.py`), a deletion inside a language runtime, `git branch -D`|the gate cannot read what they change; `git branch -D` asks|none|none|"
+    ]
+   ],
+   [
+    "equal",
+    327,
+    336,
+    238,
+    247
+   ],
+   [
+    "replace",
+    336,
+    358,
+    247,
+    248,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    358,
+    368,
+    248,
+    258
+   ],
+   [
+    "replace",
+    368,
+    386,
+    258,
+    259,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    386,
+    392,
+    259,
+    265
+   ],
+   [
+    "replace",
+    392,
+    393,
+    265,
+    266,
+    [
+     "|Command|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    393,
+    394,
+    266,
+    267
+   ],
+   [
+    "replace",
+    394,
+    415,
+    267,
+    288,
+    [
+     "|`termaxa`|what this is, and what to try next|",
+     "|`termaxa init [--claude-code\\|--codex\\|--cursor\\|--copilot] [--observe]`|scaffold `.termaxa/`, detect tools, install the hook; `--observe` starts in observe mode|",
+     "|`termaxa init --hermes [--observe]`|wire Hermes Agent's profile: its hooks, their approval, and one policy in termaxa's home for every Hermes call|",
+     "|`termaxa replay [paths…] [--all]`|judge every command in your agents' transcripts; nothing executed|",
+     "|`termaxa replay --against-record`|hold the transcripts against this machine's record: judged, fired-but-unrecorded, or never-fired. Exit 1 if either bypass is found|",
+     "|`termaxa demo`|the gate on a throwaway project: three checks and the record|",
+     "|`termaxa wrap -- <agent>`|launch an agent with shelled commands routed through the gate (Unix)|",
+     "|`termaxa supervise`|run the decision daemon as yourself; hooks decide through it (Unix)|",
+     "|`termaxa init --supervised`|print the supervised-mode setup; prints, never executes|",
+     "|`termaxa doctor`|is the gate wired up? binary, policy, agents, tools, state|",
+     "|`termaxa check \"<cmd>\"`|dry-run: verdict + preview (exit 0/3/4)|",
+     "|`termaxa run -- <cmd>`|gated execution: preview → approve → backup → run|",
+     "|`termaxa hook`|agent hook mode (stdin JSON → decision)|",
+     "|`termaxa log [-n N] [-f] [--decision D] [--source S] [--json]`|the audit trail; `-f` follows it|",
+     "|`termaxa stats`|totals, sessions, top blocked|",
+     "|`termaxa backups [--prune]` · `termaxa rollback <id>`|list / prune / restore backups|",
+     "|`termaxa report [--session ID] [--all] [--days N] [--md]`|session summary + rollup; in observe mode, what enforcement would have done|",
+     "|`termaxa breaker status`|the circuit breaker's standing trips for this project|",
+     "|`termaxa breaker resume --reason \"…\"`|release a trip, recorded with who, when and why (`reset` needs no reason)|",
+     "|`termaxa notify --test`|verify your webhook|",
+     "|`termaxa paths`|where policy and state live|"
+    ]
+   ],
+   [
+    "equal",
+    415,
+    434,
+    288,
+    307
+   ],
+   [
+    "replace",
+    434,
+    435,
+    307,
+    308,
+    [
+     "Every bug found in real use, with how it was found and where it was fixed, is in docs/found-in-the-wild.md: 51 so far. The threat model and the published advisories are in SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    435,
+    437,
+    308,
+    310
+   ],
+   [
+    "replace",
+    437,
+    440,
+    310,
+    311,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    440,
+    442,
+    311,
+    313
+   ],
+   [
+    "replace",
+    442,
+    443,
+    313,
+    314,
+    [
+     "Found a bypass? SECURITY.md says how to report it and what happens next. Every bypass its decision rule calls a bug, whether we found it or someone reported it, is published there as an advisory with its exposure window in UTC; the rest are documented as limits."
+    ]
+   ],
+   [
+    "equal",
+    443,
+    445,
+    314,
+    316
+   ],
+   [
+    "delete",
+    445,
+    446,
+    316,
+    316
+   ],
+   [
+    "equal",
+    446,
+    447,
+    316,
+    317
+   ]
+  ],
+  "at": "2026-12-23"
  }
 }

@@ -3851,5 +3851,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "620a01263f55": {
+  "identity": {
+   "one_liner": "为 Claude Code 提供由 AI 自己书写的本地长期记忆系统",
+   "review": "Counterparts 是一个运行在本机的 MCP 记忆工具，供每日使用 Claude Code（macOS/Linux/Windows）或 Claude Desktop（macOS）的用户。AI 在会话中及结束时以自己的措辞写笔记存入 ~/.counterparts 下的单个 SQLite 文件，附带遗忘衰减机制和会话开场简报。安装需 Node 22.15+ 或 bun 1.3+，通过 npm 全局安装或作为 Claude Code 插件，无需 API 密钥。仅保留会话文本数天并剥离凭据，但邮箱、电话等联系方式不会被移除。",
+   "highlights": [
+    "记忆存于本机单个 SQLite 文件（~/.counterparts），可读取、导出或删除，支持约 30 MB 本地模型的语义搜索",
+    "通过 Claude Code hooks 加载会话开场简报并唤起相关记忆，MCP 服务器提供保存、查日志与查询工具",
+    "保存前剥离可识别形态的凭据（API 密钥、token、密码等），会话文本在写就后数天删除"
+   ],
+   "use_cases": [
+    "每天使用 Claude Code 且希望跨会话保留项目进展与协作偏好",
+    "希望对记忆数据保持本地存储与自主控制（读取/导出/删除）",
+    "为 Claude Desktop（macOS）对话附加本地长期记忆"
+   ]
+  },
+  "sha": "620a01263f55",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f9ba20626a82": {
+  "identity": {
+   "one_liner": "面向 coding agent 的本地优先长期记忆层，基于 SQLite 七层主库与统一 memory_* 工具",
+   "review": "宏记忆为 coding agent 提供本地长期记忆：将事实、偏好、决定和教训写入工作区 SQLite，按需召回并记录注入与落选明细。通过 DSH 插件、MCP 或 CLI 三种入口共用同一套 createMacroEngine 内核，每轮常驻注入固定 1,279 字符手册。限制：不索引代码库、本机单写者、需 Node.js ≥ 24。",
+   "highlights": [
+    "提供 10 个统一 memory_* 工具，覆盖写入、查读、组织与运维，DSH/MCP/CLI 共用同一实现",
+    "每次注入留账：进入原因、字符占用、落选原因可经 memory_admin 回查；版本留底支持回退与 as_of 回看",
+    "按 private/workspace/global 管理可见范围，私密写入按所有者隔离；核心召回不依赖额外模型，向量与重排为可选增强"
+   ],
+   "use_cases": [
+    "长期项目中跨会话保留约定、踩坑教训与项目进度",
+    "多个 agent 宿主（DSH、MCP 宿主、CLI）读取同一份工作区记忆库",
+    "不愿将记忆交由外部托管服务、数据需保留在本机的团队或个人"
+   ]
+  },
+  "sha": "f9ba20626a82",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3a1753e2734": {
+  "identity": {
+   "one_liner": "AI 代理与外部 API 之间的自托管事务服务器，支持补偿、审批与审计。",
+   "review": "makegood 是一个部署在 AI 代理与目标系统之间的开源事务服务器，用 Go 编写，Apache-2.0 协议。它将代理的多步操作按事务执行：先写入记录，代理中断后自动完成或按逆序补偿，对结果不明的调用先查询而非重复执行。代理通过 MCP 工具或 HTTP API 访问目录内操作，不接触 API 凭据。内置 SQLite 或 Postgres 存储、审计日志、人工审批与 Slack 通知。注意：补偿是新的动作而非真正的回滚，1.0 版前接口可能变更。",
+   "highlights": [
+    "支持以事务方式运行多步操作，失败时按逆序补偿（saga），事务状态包括 COMPLETED、COMPENSATED、REQUIRES_ATTENTION",
+    "提供幂等处理：丢失响应的调用先查找结果而非重复执行；可用 makegood import 从 MCP 服务器生成目录草稿",
+    "包含人工审批、Web 界面、Slack 通知、审计日志，代理不接触 API 凭据且只能调用目录内操作"
+   ],
+   "use_cases": [
+    "代理创建基础设施资源（如云服务器）中途崩溃，需自动删除已建资源避免持续计费",
+    "退款、发邮件等不可重复的操作，需避免响应丢失后的重复执行",
+    "超过限额的敏感操作需人工在浏览器或命令行审批后继续"
+   ]
+  },
+  "sha": "d3a1753e2734",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb33a9a2e15f": {
+  "identity": {
+   "one_liner": "自托管的开源销售漏斗与结账系统，基于纯 PHP + MySQL",
+   "review": "Venturi 是一个运行在自有服务器上的销售漏斗与结账系统，采用 AGPL-3.0 许可，面向投放广告的在线卖家、营销人员和代理机构。发布时页面被写成静态文件供访客直接读取；支持一键加购、订阅收款、Meta/TikTok 服务端事件、货到付款确认及 S3/SFTP 加密备份。安装为克隆仓库后将 web root 指向 public/ 目录，由安装器完成其余步骤。",
+   "highlights": [
+    "发布时将漏斗页面生成为现成文件，访问时不依赖数据库和会话",
+    "内置 14 种支付方式及货到付款、银行转账，支持 Stripe 等已存卡的一键 upsell",
+    "从服务器发送 Meta 和 TikTok 转化事件，并支持 Google Analytics / Google Ads 事件"
+   ],
+   "use_cases": [
+    "投放 Facebook/TikTok/Google 广告的电商卖家需要自建落地页与结账流程",
+    "以货到付款为主的市场的订单确认与拒收风险提示",
+    "按月收费的会员、课程、订阅盒等周期性收款业务"
+   ]
+  },
+  "sha": "cb33a9a2e15f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "321714a3097b": {
+  "identity": {
+   "one_liner": "基于 Tauri + .NET 引擎的跨平台多数据库 SQL IDE",
+   "review": "Querithm 是一个面向数据库开发者与 DBA 的跨平台 SQL IDE，采用 Tauri v2 外壳加 .NET 10 引擎，前端用 React + Monaco + Glide Data Grid，通过 Apache Arrow IPC 传输数据。支持 SQL Server、PostgreSQL、MySQL/MariaDB、Oracle、CockroachDB、TiDB、ClickHouse、SQLite、DuckDB，完全离线运行，Windows 安装包尚未签名。",
+   "highlights": [
+    "支持 SQL Server、PostgreSQL、MySQL/MariaDB、Oracle、CockroachDB、TiDB、ClickHouse、SQLite 与 DuckDB，并为各引擎方言提供高亮、折叠、格式化与两级自动补全",
+    "结果集以 Arrow 流式（10k 行批次）在 canvas 网格中呈现，支持 1M 行排序、筛选、复制及 CSV/TSV/JSON 导出",
+    "提供执行计划（多引擎估算、SQL Server/PostgreSQL/DuckDB/Oracle 实际计划）、SQL Server Extended Events 追踪与 PostgreSQL pldebugger 调试器；环境着色、破坏性语句 AST 守卫、密钥仅存于 OS keyring"
+   ],
+   "use_cases": [
+    "需要单个桌面客户端连接多种数据库引擎并编写对应方言 SQL",
+    "需要在无网络环境下运行数据库客户端（字体、编辑器、网格、计划渲染器均本地捆绑）",
+    "对生产环境执行 SQL 前需要环境标识、破坏性语句守卫与事务控制等安全机制"
+   ]
+  },
+  "sha": "321714a3097b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

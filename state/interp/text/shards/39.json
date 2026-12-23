@@ -3845,5 +3845,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "be9ab01e3aff": {
+  "identity": {
+   "one_liner": "Go 编写的自托管 OAuth2/OIDC 身份提供方，单二进制内嵌 SQLite 运行。",
+   "review": "Autentico 是一个用 Go 实现的 OAuth2/OIDC 身份提供方，将登录、MFA、Passkey、会话管理、令牌签发与管理界面编译进单个二进制，状态存储于单一 SQLite 文件，无需外部数据库或缓存。README 说明其定位为小型团队、内部工具、独立开发者及测试环境，并明确不适用于需要横向扩展、多区域部署或 SCIM/LDAP 联合等企业特性的场景；写入序列化与单机部署是其声明的规模限制。",
+   "highlights": [
+    "实现 Authorization Code + PKCE（默认强制 S256）、刷新令牌、令牌内省（RFC 7662）与撤销（RFC 7009）、OIDC Discovery、UserInfo 和 Back-Channel Logout",
+    "支持 WebAuthn Passkey、TOTP MFA、邮箱 OTP 及 password/password_and_passkey/passkey_only 三种可在运行时切换的认证模式",
+    "JWT 默认 RS256 签名，亦提供 ES256、ES384 与实验性 ML-DSA-65；内置编译进二进制的 React 管理界面"
+   ],
+   "use_cases": [
+    "为小型团队或自托管应用提供集中式 OAuth2/OIDC 登录与用户管理",
+    "作为 CI/测试套件中的真实 OIDC 提供方（README 称约 375ms 启动，无需 Docker 或 mock）",
+    "开发者需要一个可运行的标准 OIDC 实现进行对接调试或从 Keycloak 迁移评估"
+   ]
+  },
+  "sha": "be9ab01e3aff",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d9bc7e808414": {
+  "identity": {
+   "one_liner": "离线优先的打字训练器，按每千字损失秒数定位弱键并生成练习。",
+   "review": "WeakKey 是一个面向 macOS、Windows 和浏览器的打字训练应用，通过记录每次按键耗时，计算各按键和字母对在每千字中损失的时间，并据此生成练习词。支持英文、中文拼音（含双拼方案）和代码练习，可导入 Anki、CSV 等自定义词表。应用离线运行、无需账号、无遥测，历史数据以 SQLite 存储。桌面版未签名或公证，首次启动需手动放行。",
+   "highlights": [
+    "逐键计时并量化每个按键/字母对的耗时损失，约 70% 的练习轮内容针对弱键生成",
+    "支持英文、全拼、五种双拼方案及 C/C++、Python、JS/TS、Java 代码片段练习，可导入 Anki/CSV/纯文本词表",
+    "无网络请求、无遥测，数据本地存储于 SQLite，备份文件可在三端互通，支持导出 CSV"
+   ],
+   "use_cases": [
+    "想定位具体慢键和易混拼音（如 zh/z、n/ng、n/l）的打字练习者",
+    "练习双拼或切换键盘布局（QWERTY、Colemak、Dvorak 等）的用户",
+    "需要在离线、无账号环境下进行代码符号与 Shift 按键训练的开发者"
+   ]
+  },
+  "sha": "d9bc7e808414",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

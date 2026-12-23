@@ -4811,5 +4811,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "dfb0a81ec937": {
+  "identity": {
+   "one_liner": "自托管的 LLM 多智能体渗透测试平台，以双图与证据链组织测试过程",
+   "review": "ARTEX 是一个以 Go 单二进制加 Next.js UI、PostgreSQL 组成的自托管渗透测试平台，供安全团队执行自主化测试任务。其机制为 planner 分解目标、worker 调用真实工具执行，结果写回资产图与探索图两张关联图；每个发现可绑定捕获的请求/响应证据，自主动作经过范围规则、审批门与预算限制。AGPL-3.0 协议。",
+   "highlights": [
+    "提供资产图与探索图双图架构，通过锚点关联以追踪资产测试覆盖与推理链路",
+    "内置记录型 MITM 代理与浏览器扩展，可将请求/响应证据绑定到具体发现",
+    "提供人工审批、argv 前缀规则、范围/拒绝门、token 与轮次预算等控制机制，并支持多 LLM 提供商轮换"
+   ],
+   "use_cases": [
+    "需要留存证据链（请求/响应流量）的渗透测试与漏洞赏金任务",
+    "通过 Docker 自托管、接入自有 Anthropic/OpenAI 兼容端点或本地 Ollama 的环境",
+    "需要人工介入登录、CAPTCHA、2FA 等交互环节的认证目标测试"
+   ]
+  },
+  "sha": "dfb0a81ec937",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9fcc3ab8cf50": {
+  "identity": {
+   "one_liner": "Rust 编写的 etcd v3 兼容服务器，用 Raft 与 SlateDB 将状态副本保存在 S3。",
+   "review": "slatedb-etcd 提供 etcd v3 兼容的 gRPC 服务，现有 etcd 客户端可直接连接；成员间用 raft-rs 与 raft-engine 维护本地日志，Quorum 持久化后写即提交，leader 在后台把状态写入 S3 中的共享 SlateDB 副本，新成员可从 S3 checkpoint 恢复。配额按逻辑字节计算，无需磁盘碎片整理。项目处于早期开发阶段，API、磁盘与 S3 格式可能在任意版本变更且无迁移路径；成员共享一份状态，S3 对象丢失会影响所有成员。",
+   "highlights": [
+    "提供 etcd v3 兼容接口，官方 Go 客户端与 etcdctl 无需修改即可使用；支持 KV/Txn、MVCC、嵌套事务、Watch、Lease、TLS 与认证",
+    "状态以单一 SlateDB 副本存于 S3，由 leader 后台写入；写提交只依赖本地 Raft 日志 Quorum，新成员从 S3 checkpoint 读取",
+    "以 Rust 实现，支持通过 Tokio 运行时上的 Rust API 嵌入应用"
+   ],
+   "use_cases": [
+    "希望以 S3 兼容对象存储保存 etcd 状态副本、并保持现有 etcd 客户端兼容的环境",
+    "在 Tokio 应用中通过 Rust API 嵌入 etcd v3 兼容存储成员",
+    "需要评估以 slatedb-etcd 作为数据存储运行 k3s 的场景（compose 提供 kubernetes profile，尚非受支持后端）"
+   ]
+  },
+  "sha": "9fcc3ab8cf50",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d0b519c896e3": {
+  "identity": {
+   "one_liner": "5651 日志留存工具：syslog 采集、SHA-256 哈希链加封、RFC 3161 时间戳与独立验证包",
+   "review": "Damga 是部署在 Ubuntu 服务器上的日志封存系统，通过 rsyslog 接收防火墙、DHCP 与 hotspot 设备的日志（UDP/TCP 514），按来源分文件存放；每日生成 SHA-256 摘要并链接到前一日形成哈希链，辅以每小时中间封印与 RFC 3161 / Kamu SM 时间戳，默认留存 730 天。面向土耳其提供互联网接入的机构（酒店、咖啡馆、学校等）的 5651 号法案合规记录保存需求。基于 PHP 8.3、MariaDB 与 rsyslog，无框架和 Composer 依赖，一条命令安装；约束规则由数据库触发器执行，README 明确声明不构成法律意见。",
+   "highlights": [
+    "按日将压缩日志取 SHA-256 摘要并链入哈希链（SHA-256(前链|来源|日期|分片|文件摘要)），数据库触发器阻止链不连续的封印写入；每小时对未封日文件生成中间封印并加时间戳",
+    "定期验证：默认每 7 天重算文件摘要、比对中间封印、重算链并用 openssl ts -verify 校验时间戳，异常时发邮件；支持导出含 IP/MAC 过滤、SHA256SUMS、根证书与验证步骤的独立验证包",
+    "留存期（默认 730 天）由数据库触发器强制执行，未到期天数不可删除；角色分管理员/操作员/监视者，支持 TOTP 两步验证与不可篡改审计记录"
+   ],
+   "use_cases": [
+    "酒店、咖啡馆、学校、医院、办公访客网络等需按土耳其 5651 号法案及相应条例保存内网 IP 分配记录并证明未被篡改的场景",
+    "将 pfSense/OPNsense、MikroTik、FortiGate、Linux/Windows DHCP（NXLog）等设备的 syslog 集中归档、加封与定期完整性校验",
+    "司法机关或监管方调取记录时，按 IP 或 MAC 过滤生成可独立验证的记录包"
+   ]
+  },
+  "sha": "d0b519c896e3",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cde50b8b878f": {
+  "identity": {
+   "one_liner": "面向编码代理的数据库问数技能，以只读锁执行查询并返回指标定义",
+   "review": "dataStack 是一组装进 Claude Code 的技能（skills），用户以自然语言提出业务问题，代理连接数据库后先检查访问角色是否只读，再返回数值、所用口径定义及会改变结果的其他读法。通过 Metric Lock 机制将确认过的指标定义存为 Markdown 文件供新会话复用。README 注明当前仅支持 Supabase 与 Postgres，评测样本量小、测试数据库为作者自建，所有查询默认需逐条审批。",
+   "highlights": [
+    "提供 Metric Lock 机制，将已确认的指标定义保存至 .datastack/metrics/ 目录，供新会话以固定口径作答",
+    "在首次查询前向数据库校验角色是否只读，密钥文件由规则和 hook 拒绝读取",
+    "README 公开预注册评测与结果，含先前版本对 Claude Code 单独使用 0/15 对 10/15 的失败记录"
+   ],
+   "use_cases": [
+    "在 Claude Code 中向 Supabase 或 Postgres 数据库提出业务统计问题并要求给出口径说明",
+    "将团队认可的指标定义固化保存，使后续会话沿用同一口径计算",
+    "在只读约束下让代理读取业务数据，同时保留每条查询的人工审批"
+   ]
+  },
+  "sha": "cde50b8b878f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

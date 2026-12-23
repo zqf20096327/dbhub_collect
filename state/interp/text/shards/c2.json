@@ -4065,5 +4065,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "75bcd13babac": {
+  "identity": {
+   "one_liner": "基于 Apache Flink 的分布式实时与批数据集成工具",
+   "review": "Flink CDC 是构建在 Apache Flink 之上的分布式数据集成工具，面向实时与批数据处理场景，提供整库同步、分库分表同步、Schema 演变与数据转换能力。它提供 YAML、SQL、DataStream 三层 API，用户可按场景选择声明式配置或编程接入，使用前需确认与 Flink 版本的兼容关系。",
+   "highlights": [
+    "提供 YAML 声明式、Flink SQL 和 DataStream 三层 API，分别用于零代码定义数据管道、SQL DDL 接入和编程式构建应用",
+    "包含整库同步、分表同步、Schema 演变和数据转换功能",
+    "提供覆盖 MySQL、PostgreSQL、Oracle、MongoDB 等数据库的 source 连接器，以及写入 Doris、Iceberg、Paimon、Kafka 等的 pipeline 连接器"
+   ],
+   "use_cases": [
+    "将 MySQL、PostgreSQL 等数据库的变更数据同步到数据湖或数仓（如 Paimon、Iceberg、Doris）",
+    "通过 YAML 文件以声明式方式定义端到端数据管道并经 flink-cdc.sh 提交运行",
+    "在 Flink 流处理应用中以 Maven 依赖方式读取数据库变更流进行自定义处理"
+   ]
+  },
+  "sha": "75bcd13babac",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dfaf80580308": {
+  "identity": {
+   "one_liner": "基于 Svelte 与 SQLite 的可直接在页面上编辑的建站系统",
+   "review": "Editable 是一个 Svelte 建站项目：内容编辑直接在页面内进行（快捷键 ⌘/Ctrl+E 登录），无需外接 CMS，内容以 EDF 文件与 SQLite 存储。开发者通过克隆 stable 分支、pnpm 安装并用 .env 配置管理员密码运行。内容模型由 schema 定义，组件经 Node、TextProperty、MediaProperty 等原语接入编辑器；站点代码归用户仓库所有，可通过 upstream 拉取更新。",
+   "highlights": [
+    "编辑者通过快捷键在页面内直接编辑内容，站点代码保留在用户自己的 git 仓库中",
+    "提供 Node、TextProperty、MediaProperty、NodeArrayProperty 等原语，将 schema 定义的内容模型接入编辑器",
+    "内置默认站点内容与设计系统页面，支持通过数据脚本导出、备份和重置数据库"
+   ],
+   "use_cases": [
+    "开发者自有代码仓库、编辑者直接改页面的中小型内容网站",
+    "基于 Svelte 组件搭建可编辑的自定义内容模型站点",
+    "需要页面内编辑且不引入独立 CMS 的项目展示或宣传站点"
+   ]
+  },
+  "sha": "dfaf80580308",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a37d5e1ee911": {
+  "identity": {
+   "one_liner": "基于 SQLite 与 BM25 的智能体长期记忆模块，中文等 CJK 检索开箱即用",
+   "review": "Brain4Agent 将智能体工作过程中的对话轮次存入单个 SQLite 文件，以 session 为检索单元，用 BM25 检索且核心路径不调用模型，支持写入者标识、supersede 事实更正、删除备份与恢复等机制。提供 CLI、MCP 服务器和 Python 库三种使用方式，适合需要在本地为智能体保存并检索中文/日文/韩文长期记忆的开发者。需要 Python 3.11+；可选 jieba 词典（20MB）提升命中率，快照需通过 SQLite backup API 而非直接复制文件。",
+   "highlights": [
+    "检索核心使用 BM25，不调用模型、无需 API key，查询耗时个位数毫秒；CJK 词元化基于字符 bigram，无需词典和分词模型",
+    "提供 13 个 MCP 工具，包括 b4a_recall（返回 corpus_missing/missing_terms 证据）、b4a_supersede（更正并保留历史）、b4a_grave/b4a_restore（删除记录与恢复）、b4a_duplicates（仅报告重复不合并）",
+    "遗忘与修剪默认 dry run，单次调用拒绝删除超过一半存储，decay 跳过搜索命中过的记忆；支持 batch() 批量导入以减少提交次数"
+   ],
+   "use_cases": [
+    "为处理中文、日文、韩文等 CJK 内容的智能体本地保存和检索长期会话记忆",
+    "通过 MCP 服务器让多个智能体共享同一记忆库，用 writer 字段区分各智能体的写入记录",
+    "从 JSONL 批量导入既有对话历史，并对过时事实进行 supersede 更正和证据式遗忘管理"
+   ]
+  },
+  "sha": "a37d5e1ee911",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a8973c73efd": {
+  "identity": {
+   "one_liner": "Go 编写的内存键值缓存，支持键过期与内置 pub/sub",
+   "review": "nubmq 是一个用 Go 实现的内存键值存储，提供 SET/GET 命令、带 EX 参数的键过期以及基于键的订阅通知（订阅 ~Ex 可接收过期事件）。底层为 128 个分片哈希表，按负载在后台迁移数据自动扩缩容。适合想研究其实现机制的 Go 开发者；README 注明项目仍在开发中，存在数据竞争且仅支持单节点。",
+   "highlights": [
+    "支持 SET/GET/SET 带 EX 过期/SUBSCRIBE 命令，订阅指定键的新值或 ~Ex 的过期事件",
+    "键哈希到 128 个分片，每分片为带桶级锁的哈希表，通过后台迁移实现自动扩容与缩容",
+    "过期键由按到期时间排序的调度器处理，迁移时跳过已过期键以释放内存"
+   ],
+   "use_cases": [
+    "需要键过期与按键订阅通知的进程外内存缓存场景",
+    "通过 make test 在本地运行基准测试（README 记录了 100 并发客户端下的读写吞吐数据）",
+    "学习分片哈希表、在线扩缩容与 pub/sub 实现机制的参考代码"
+   ]
+  },
+  "sha": "8a8973c73efd",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "93a24228d2e5": {
+  "identity": {
+   "one_liner": "基于 Shaiya 5.4 的开源 MMORPG 客户端、服务端与工具套件",
+   "review": "Shaiya GX 使用 Go 实现，包含客户端、服务端和开发工具，灵感来自 Shaiya 5.4 客户端。客户端用 Vulkan 1.3 渲染，另有 OpenGL 3.3 兼容模式；服务端以 SQLite 作内嵌数据库。提供打包便携版，解压后即可本地运行；服务端官方支持 Windows、Linux 与 FreeBSD（源码构建），macOS 仅可源码构建客户端（OpenGL 3.3）。采用 BSD 3-Clause 许可证。",
+   "highlights": [
+    "客户端使用 Vulkan 1.3 渲染，并提供 OpenGL 3.3 兼容模式；服务端以 SQLite 作为内嵌数据库",
+    "提供完整便携构建包，内含 Windows/Linux 客户端、GX Server、游戏数据、本地开发数据库及 GX Studio 编辑器",
+    "由 Go 编写，客户端与服务端原生运行于 Windows 和 Linux，服务端支持 FreeBSD 源码构建"
+   ],
+   "use_cases": [
+    "想搭建或研究以 Shaiya 5.4 为基础的 MMORPG 服务端与客户端的开发者",
+    "需要本地单机运行游戏环境进行体验或测试的用户",
+    "使用 GX Studio 编辑游戏数据与地图的内容制作人员"
+   ]
+  },
+  "sha": "93a24228d2e5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "21a85ac4b5b1": {
+  "identity": {
+   "one_liner": "DBDock 是一款基于 Tauri 2/Rust/React 的 macOS 桌面数据库客户端，支持六种数据库并内置 SSH 隧道。",
+   "review": "DBDock 是运行在 macOS（Apple Silicon）上的桌面数据库客户端，用于连接 MySQL、PostgreSQL、SQLite、Redis、MongoDB 和 Cloudflare D1。它通过 Tauri 2（Rust + React）实现，提供分组树、环境标签、SSH 隧道、带主键表格的网格编辑、SQL 补全与执行计划展示。限制方面：仅支持 macOS，Redis 不支持 TLS（拒绝 rediss://），SSH 主机密钥须预先写入 known_hosts，D1 查询不可取消。密码存于系统 Keychain。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB 和 Cloudflare D1 六种数据库的连接与查询，SSH 隧道支持 ssh-agent、密钥文件和密码三种认证方式",
+    "SQL 编辑器提供上下文感知补全（含 CTE、子查询、JOIN ON 外键条件）、可视化执行计划、查询历史和 Vim 模式；带主键表格支持网格编辑并提交前预览 SQL",
+    "连接管理支持分组树、环境标签（生产环境红色描边）、批量健康检查，可从 URL、TablePlus、DBeaver 及 .env 文本导入连接，导出支持 AES-256-GCM 加密"
+   ],
+   "use_cases": [
+    "开发者在本机管理多个环境的数据库连接，通过环境标签区分 local/dev/test/staging/production 并批量检查连接可用性",
+    "需经堡垒机 SSH 隧道访问内网数据库，或通过 REST API 管理与查询 Cloudflare D1 数据库",
+    "日常编写和调试 SQL：使用补全、执行计划、CSV/JSON 导入导出，并在生产连接上启用 SQL 保护确认写入类语句"
+   ]
+  },
+  "sha": "21a85ac4b5b1",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b1754ed73c7": {
+  "identity": {
+   "one_liner": "用 Rust/pgrx 编写的 PostgreSQL 扩展，将量化金融函数以 SQL 形式提供",
+   "review": "pgQuant 是一个基于 Rust 与 pgrx 开发的 PostgreSQL 扩展，在 SQL 中实现收益率、风险（VaR/ES）、波动率（EWMA、GARCH）、协方差收缩、因子构建与回归、组合优化及期权定价等函数。函数接收返回 symbol、date、value 三列的 SQL 查询字符串，不占用自有 schema。预编译二进制仅支持 Linux 上 PostgreSQL 15–18，其他平台需源码编译。",
+   "highlights": [
+    "提供收益率、VaR/ES、回撤、Sharpe 等风险与波动率函数，含 GARCH(1,1) 与 EWMA 波动率估计",
+    "支持 Ledoit-Wolf 收缩协方差、因子构建与回归、均值方差/风险平价/HRP 组合优化、Black-Scholes 与二叉树期权定价",
+    "所有函数同时以 pgquant_ 与 pgq_ 前缀导出，参数与结果一致"
+   ],
+   "use_cases": [
+    "对数据库中已有的价格与收益表直接执行量化金融计算，无需导出数据",
+    "基于 SQL 数据构建因子（SMB/HML/WML）并做因子回归分析",
+    "计算组合优化权重（风险平价、Black-Litterman）与衍生品定价"
+   ]
+  },
+  "sha": "3b1754ed73c7",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2edd37b56d6e": {
+  "identity": {
+   "one_liner": "基于 .NET 10 API、Angular 21 后台与 React 19 前台的全栈博客系统",
+   "review": "Blog.Fu 是一个包含 .NET 10 API、Angular 21 管理端与 React 19 前台的博客项目，提供文章管理、评论、AI 助手、多语言、PWA 与数据统计功能。默认使用 SQLite，可通过 Docker Compose 或脚本部署，README 还列出了认证机制、测试覆盖率门槛与已知限制。",
+   "highlights": [
+    "支持文章草稿/定时发布、多标签全文搜索、Markdown 导入导出，以及评论审核、RSS/Sitemap 与 PV/UV 趋势统计",
+    "可配置任意兼容 OpenAI /chat/completions 的模型，用于前台 AI 助手、文章导读及后台生成摘要/SEO 描述/标签建议",
+    "提供中/英/德/日四语言界面、Docker Compose 四服务部署（含命名卷与健康检查），CI 覆盖单元测试、Playwright E2E 与 Lighthouse 断言"
+   ],
+   "use_cases": [
+    "搭建支持多语言、深浅色主题与 PWA 离线外壳的个人博客站点",
+    "需要后台管理端集中管理文章、评论审核、邮件订阅与访问数据的场景",
+    "希望接入自有 OpenAI 兼容模型服务（本地开发可连 Ollama）生成文章摘要与标签的博客"
+   ]
+  },
+  "sha": "2edd37b56d6e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

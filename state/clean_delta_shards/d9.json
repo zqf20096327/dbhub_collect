@@ -40150,5 +40150,452 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "da2b88d1b43a+2": {
+  "fn": "opengauss-mirror/openGauss-MemoryWorkload",
+  "clean_ver": "2",
+  "raw_lines": 19,
+  "ops": [
+   [
+    "equal",
+    0,
+    19,
+    0,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     "新评测请使用 memory-bench。旧版 locomo-test 独立入口默认关闭，平台内部调用无需手动开启。"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    47,
+    20,
+    47
+   ],
+   [
+    "replace",
+    47,
+    84,
+    47,
+    48,
+    [
+     "…（37 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    88,
+    48,
+    52
+   ],
+   [
+    "replace",
+    88,
+    101,
+    52,
+    65,
+    [
+     "|组件|职责|",
+     "|---|---|",
+     "|`cli.py`|对外命令入口，支持 skill 列举、校验、计划生成、run、smoke、score、analyze。|",
+     "|`loader.py` / `manifests.py`|发现并加载目录型 Skill，解析 manifest，校验 Skill 元数据。|",
+     "|`planner.py`|根据 benchmark、agent、memory backend、hardware profile 生成执行计划。|",
+     "|`integration.py`|串联 Skill 能力，解析 benchmark entrypoint，执行外部 runner 或 smoke。|",
+     "|`workflow.py` / `workflow_operators.py`|执行平台原生 case/step workflow，分发 Agent、Shell、HTTP、Memory 和 Poll Operator。|",
+     "|`workflow_inputs.py`|校验 Step 顺序和引用，并在运行时解析 `$ref`、`$template` 输入。|",
+     "|`resource_monitor.py`|采集 CPU、进程级内存、IO 等资源数据，并写入 `artifacts/monitor/`。|",
+     "|`storage.py`|建立标准 run 目录，写入 `run.json`、`records/`、`logs/`、`reports/`。|",
+     "|`result_analysis.py`|对 run 结果做二次分析，生成 `analysis.json`、`analysis.md`、`run_report.html`。|",
+     "|`external_report_import.py`|将外部 benchmark runner 的结果导入平台统一结果结构。|",
+     "|`adapters/` 和 `*_bridge.py`|承接具体外部系统的桥接逻辑，例如 LoCoMo/locomo_test 结果、耗时和诊断导入。|"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    120,
+    65,
+    84
+   ],
+   [
+    "replace",
+    120,
+    121,
+    84,
+    85,
+    [
+     "- `skills/instrumentation/`：供 meta agent 阅读的指导型 Skill，例如 memory-system-auto-instrumentation 及其可复制的 meta-agent prompt。这类 Skill 不由 Integration Skill loader 加载，也不需要 `manifest.yaml`。"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    254,
+    85,
+    218
+   ],
+   [
+    "replace",
+    254,
+    262,
+    218,
+    219,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    330,
+    219,
+    287
+   ],
+   [
+    "replace",
+    330,
+    357,
+    287,
+    288,
+    [
+     "…（27 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    357,
+    382,
+    288,
+    313
+   ],
+   [
+    "replace",
+    382,
+    386,
+    313,
+    314,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    386,
+    480,
+    314,
+    408
+   ],
+   [
+    "replace",
+    480,
+    484,
+    408,
+    409,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    484,
+    500,
+    409,
+    425
+   ],
+   [
+    "replace",
+    500,
+    522,
+    425,
+    426,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    522,
+    577,
+    426,
+    481
+   ],
+   [
+    "replace",
+    577,
+    578,
+    481,
+    482,
+    [
+     "新增 `--workload-config workloads.yaml`：配置每个用户的 JSONL、固定目标实例和速率，支持 backend_direct 与 OpenClaw（`--agent openclaw`）、external/managed 实例，输出每用户/实例 JSON、CSV 与 HTML。详见 多用户回放配置、隔离探针与报告说明。旧 `--data-path` 路径保持不变，两者互斥。"
+    ]
+   ],
+   [
+    "equal",
+    578,
+    587,
+    482,
+    491
+   ],
+   [
+    "replace",
+    587,
+    592,
+    491,
+    492,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    592,
+    605,
+    492,
+    505
+   ],
+   [
+    "replace",
+    605,
+    613,
+    505,
+    506,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    613,
+    624,
+    506,
+    517
+   ],
+   [
+    "replace",
+    624,
+    626,
+    517,
+    519,
+    [
+     " `records/case-progress/` 在每题执行及评分结束后原子保存进度，异常中断后可用于排查，",
+     " 尚不提供自动续跑。"
+    ]
+   ],
+   [
+    "equal",
+    626,
+    627,
+    519,
+    520
+   ],
+   [
+    "replace",
+    627,
+    629,
+    520,
+    522,
+    [
+     " 回答和 Judge 共用模型接口时，两队列会竞争同一额度，建议先用 `2` 或 `4`，按限流情况调整。",
+     " 比较耗时应使用运行起止时间；并发任务耗时之和不是总墙钟时间。"
+    ]
+   ],
+   [
+    "equal",
+    629,
+    633,
+    522,
+    526
+   ],
+   [
+    "replace",
+    633,
+    634,
+    526,
+    527,
+    [
+     "准备方法、归档检查与运行限制见 适配说明。"
+    ]
+   ],
+   [
+    "equal",
+    634,
+    639,
+    527,
+    532
+   ],
+   [
+    "replace",
+    639,
+    640,
+    532,
+    533,
+    [
+     "服务配置、接口差异及标准运行命令见 Mem0 适配说明。"
+    ]
+   ],
+   [
+    "equal",
+    640,
+    641,
+    533,
+    534
+   ],
+   [
+    "replace",
+    641,
+    642,
+    534,
+    535,
+    [
+     "该路径通过 TypeScript SDK 直连存储；专用环境、原生日志验证及空结果限制见 OpenClaw + Mem0。"
+    ]
+   ],
+   [
+    "equal",
+    642,
+    645,
+    535,
+    538
+   ],
+   [
+    "replace",
+    645,
+    646,
+    538,
+    539,
+    [
+     "使用 `memory-bench deploy --config deployment.yaml` 部署 YAML 中的 Agent、记忆系统和可选数据库/Mock，再执行 `memory-bench run --deployment <name>` 跑现有平台原生 workflow。`deploy` 可用 `--agent-config`、`--memory-config` 为指定实例覆盖配置文件字段；`deploy status --deployment <name>` 检查漂移，`undeploy --deployment <name>` 清理部署资源。YAML 格式、共享实例和准备阶段开关见 部署配置说明。"
+    ]
+   ],
+   [
+    "equal",
+    646,
+    669,
+    539,
+    562
+   ],
+   [
+    "replace",
+    669,
+    670,
+    562,
+    563,
+    [
+     "受控重复实验与团队基线的完整用法见性能优化飞轮第一阶段指南：先固定状态准备、模型及指标策略，再按 E0 参考 → E1 发现 → E2 全新候选确认 → 人工晋升运行。`--repeat 3 --compare-baseline` 只做重复和比较，不自动确认或晋升；缺少完整质量、可靠性或必需指标证据时不能认定优化成功。comparison 归档可脱离原 run 和当前注册表离线复算。"
+    ]
+   ],
+   [
+    "equal",
+    670,
+    688,
+    563,
+    581
+   ],
+   [
+    "replace",
+    688,
+    689,
+    581,
+    582,
+    [
+     "支持 Hindsight `backend_direct`：原生异步 retain、后台任务就绪检查、recall，以及既有准确率和 Token 报告。配置与命令见 Hindsight 接入说明。"
+    ]
+   ],
+   [
+    "equal",
+    689,
+    690,
+    582,
+    583
+   ],
+   [
+    "replace",
+    690,
+    691,
+    583,
+    584,
+    [
+     "Hindsight 官方 OpenClaw 插件的 `agent_plugin` 模式及独立运行要求见 插件接入说明。"
+    ]
+   ],
+   [
+    "equal",
+    691,
+    692,
+    584,
+    585
+   ],
+   [
+    "replace",
+    692,
+    693,
+    585,
+    586,
+    [
+     "JiuwenMemory `backend_direct` 使用原生同步抽取和召回，配置与命令见 JiuwenMemory 接入说明。"
+    ]
+   ],
+   [
+    "equal",
+    693,
+    694,
+    586,
+    587
+   ],
+   [
+    "replace",
+    694,
+    695,
+    587,
+    588,
+    [
+     "OpenClaw + JiuwenMemory 通过统一 `cli run --memory-integration agent_plugin` 使用 v0.2.1 官方 MCP 和 Agent 主动检索，见 MCP 接入说明。"
+    ]
+   ],
+   [
+    "equal",
+    695,
+    698,
+    588,
+    591
+   ],
+   [
+    "replace",
+    698,
+    699,
+    591,
+    592,
+    [
+     "原生测试可使用 `--sample-concurrency 2`，默认 1。六种 OpenClaw 插件组合均可在 LoCoMo 或 LongMemEval 的部署 YAML 中设置 `execution.sample_concurrency`。各系统的存储和身份隔离方式见跨样本并发。"
+    ]
+   ],
+   [
+    "equal",
+    699,
+    700,
+    592,
+    593
+   ],
+   [
+    "replace",
+    700,
+    701,
+    593,
+    594,
+    [
+     "配置、隔离要求及 Token/性能统计边界见 跨样本并发说明。"
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
  }
 }

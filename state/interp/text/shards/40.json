@@ -4085,5 +4085,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "764ba6f1d7de": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 C++17 单头文件库，以 map 接口实现持久化键值存储",
+   "review": "sqlitemap 是一个以单头文件发布的 C++ 库，在 SQLite 之上提供类似 map 的键值读写接口，依赖仅需 SQLite。它支持事务管理（默认非自动提交）、多种打开模式（创建/只读/覆盖/新建）、PRAGMA 配置以及自定义编解码器，MIT 许可，可通过 CMake FetchContent、CPM、vcpkg 或 Conan 集成。",
+   "highlights": [
+    "单头文件集成，仅依赖 SQLite，支持 CMake FetchContent、CPM、vcpkg（bw-sqlitemap）与 Conan（sqlitemap）安装方式",
+    "提供 begin_transaction/commit/rollback 显式事务与可选自动提交模式，以及 c/r/w/n 四种 operation_mode 打开模式",
+    "默认支持 std::string 键值对，可通过自定义编解码器序列化结构体等复杂类型，并附 cereal、nlohmann::json、zlib 压缩等示例"
+   ],
+   "use_cases": [
+    "在 C++ 项目中需要持久化键值存储且希望避免引入完整数据库客户端的场景",
+    "需要在同一数据库文件中管理多张表并通过只读/重建等模式控制访问的场景",
+    "需要将自定义类型（结构体、JSON、压缩数据等）以 blob 或字符串形式存入 SQLite 的场景"
+   ]
+  },
+  "sha": "764ba6f1d7de",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de33aacfd00d": {
+  "identity": {
+   "one_liner": "面向 .NET 的搜索检索库，提供 BM25、排名融合与重排的可组合管道。",
+   "review": "LexiSharp 是用于 .NET 的全文搜索与检索库，包含内存倒排索引、多种排序策略、排名融合、重排与 IR 指标，核心包不依赖任何 NuGet 包。开发者可通过 dotnet add package 安装，PostgreSQL、ONNX、MessagePack 等为可选独立包。其 BM25 评分器在 NFCorpus、SciFact、ArguAna 三个 BEIR 语料上对照已发布数值进行校验；README 同时列出了候选池上限等限制。适用于需要在应用内实现检索、混合搜索与排序的场景。",
+   "highlights": [
+    "核心包仅依赖 BCL，不含任何 NuGet 引用；PostgreSQL、ASP.NET Core、MessagePack 等为独立可选包",
+    "每个阶段写入 SearchTrace 记录分数进出，Explain 可将评分分解到逐词贡献",
+    "BM25 评分器对照 BEIR 已发布 nDCG@10 数值校验，质量门工作流在每次相关推送及每周重跑"
+   ],
+   "use_cases": [
+    "在 .NET 应用中构建内存倒排索引并进行 BM25、混合检索或重排排序",
+    "需要排序过程可解释、可逐词拆解分数贡献的检索系统开发",
+    "通过 LexiSharp.Postgres 使用 tsvector、pgvector 等在 PostgreSQL 中实现检索后端"
+   ]
+  },
+  "sha": "de33aacfd00d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8bc7bbef2c99": {
+  "identity": {
+   "one_liner": "静态检查 EF Core 与 SQL 迁移中锁表风险的分析工具，含 CLI、IDE 分析器与 MCP 服务器",
+   "review": "SqlMigrationGuard 是一个 .NET 静态分析工具，通过 Roslyn 解析 EF Core C# 迁移、ScriptDom 及内置扫描器解析 T-SQL/PostgreSQL 脚本，依据 20 条规则（SMG001–SMG020）检测可能导致锁表或破坏零停机部署的迁移，并生成 Expand-Backfill-Contract 修复 SQL。提供 NuGet CLI、Roslyn 分析器、GitHub Action 与 MCP 服务器四种使用方式，无需连接数据库。面向使用 EF Core 或 SQL 脚本管理数据库迁移的 .NET 团队。限制：PostgreSQL 扫描非完整解析器，不检查 DO $$ 块与运行时拼接的 SQL。",
+   "highlights": [
+    "包含 20 条规则（SMG001–SMG020），覆盖 DROP TABLE/COLUMN、TRUNCATE、无 WHERE 的 UPDATE/DELETE、缺 ONLINE=ON 或 CONCURRENTLY 的索引创建等风险；其中 15 条支持 IDE 实时分析",
+    "支持 .sqlguard.json 配置（dialect、engineEdition、protectedTables）与 .sqlguard.baseline.json 基线指纹机制，可豁免历史迁移并仅检查新增或修改内容",
+    "提供 MCP 服务器（sqlguard mcp，本地 stdio JSON-RPC 2.0）暴露 7 个工具，包括扫描路径/git diff、内存片段分析、生成修复 SQL 与规则文档查询"
+   ],
+   "use_cases": [
+    "在 CI（GitHub Action）或 IDE（dotnet build 时）中对 EF Core 迁移与 .sql 脚本做合并前静态检查",
+    "对已有大量历史迁移的项目执行 sqlguard baseline 生成基线，使 CI 仅约束新迁移",
+    "在 Claude Code、Cursor、VS Code Copilot 等 AI 编码代理中通过 MCP 工具分析迁移片段或生成 Expand-Backfill-Contract 修复方案"
+   ]
+  },
+  "sha": "8bc7bbef2c99",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4096,5 +4096,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5cfc3dddef68": {
+  "identity": {
+   "one_liner": "基于异步 Rust 的消息与数据路由库，通过统一批处理 trait 连接多种消息系统与数据库",
+   "review": "mq-bridge 是一个异步 Rust 库，用于在 Kafka、NATS、RabbitMQ、MQTT、MongoDB、PostgreSQL、ClickHouse、HTTP、对象存储等系统间搬运和转换数据。路由通过 YAML 配置声明，可用 `mqb` CLI 运行，也可作为 Rust、Python、Node.js 库嵌入服务。连接器以 Cargo feature 和运行时插件形式加载；批处理、确认与提交由核心处理，业务逻辑通过 handler 注入。",
+   "highlights": [
+    "所有端点实现统一的 receive_batch / send_batch 批处理 trait，任意输入源可对接任意输出端，并支持 transform、filter、fanout、retry、DLQ、去重、限流等中间件",
+    "支持 Postgres 逻辑复制 CDC 与 MongoDB change stream，可写入 Arrow IPC 列式块，并提供 Python/Node.js 绑定与 CLI、桌面应用、MCP server 等运行方式",
+    "连接器可作为运行时插件加载，仅编译 plugin feature 的应用可在启动时挂载预构建插件；另可通过插件接入 Redpanda Connect 与 faucet 的 100 多个组件"
+   ],
+   "use_cases": [
+    "通过 Postgres CDC 或 MongoDB change stream 同步数据到向量索引、搜索索引或数仓",
+    "在 Kafka、NATS、RabbitMQ 等消息系统之间按 YAML 配置桥接消息，带重试与死信队列",
+    "CSV/JSONL/Parquet 文件与对象存储、数据库之间的无代码批量搬运（mqb copy）"
+   ]
+  },
+  "sha": "5cfc3dddef68",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "44c98b47c9a8": {
+  "identity": {
+   "one_liner": "面向 Haskell 应用的 PostgreSQL 作业队列库",
+   "review": "Arbiter 是一个用 Haskell 编写的基于 PostgreSQL 的作业队列库，为 Haskell 应用提供任务入队与后台处理能力。它支持 Cabal 和 Stack 两种构建方式接入，提供多种数据库后端（arbiter-simple、arbiter-orville、arbiter-hasql），采用生产者/工作者分离架构：生产者进程仅负责入队，工作者作为独立进程运行，部署前需通过 Migrations 模块对注册表执行一次迁移。",
+   "highlights": [
+    "提供多种后端选择：arbiter-simple、arbiter-orville、arbiter-hasql",
+    "生产者与工作者分离，生产者仅入队，工作者作为独立进程运行",
+    "内置迁移机制，部署前对队列注册表执行一次迁移"
+   ],
+   "use_cases": [
+    "Haskell 应用中需要后台异步处理任务（如发送邮件）的场景",
+    "希望以 PostgreSQL 作为任务队列存储的应用",
+    "生产者与工作者需要分开部署的架构"
+   ]
+  },
+  "sha": "44c98b47c9a8",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec4282b2968e": {
+  "identity": {
+   "one_liner": "自托管个人 AI 代理，以 PostgreSQL 存储记忆并经 Telegram 等渠道对话管理",
+   "review": "Syne 是一个部署在用户自有服务器上的 AI 代理，通过 Telegram、WhatsApp、Discord 或 CLI 对话，各渠道共享同一份记忆。它不做对话摘要压缩，用 pgvector 余弦相似度加 BM25 混合检索完整聊天存档，记忆仅在被明确要求时写入。运行配置全部存于 PostgreSQL 表中，通过对话修改而非配置文件。要求 Linux、Python 3.11+、Docker（PostgreSQL 16）、2 vCPU/2GB 内存。",
+   "highlights": [
+    "混合检索记忆：pgvector 余弦相似度 + BM25 关键词评分，经倒数排名融合，可检索完整聊天历史",
+    "记忆仅在用户明确要求时写入，带相似度去重，且存储后不被覆盖；配合知识图谱支持实体关系查询",
+    "全部运行时配置（身份、规则、备份、权限）存于 PostgreSQL，可通过 Telegram 命令或对话修改，支持 owner/family/public 三级八进制权限"
+   ],
+   "use_cases": [
+    "在自有服务器上搭建跨渠道共享长期记忆的个人 AI 助手",
+    "加载参考资料（法规、文档、经文）作为问答语源，配合规则检查与引用核验",
+    "多用户环境下的权限分级记忆服务，公共用户默认不访问记忆内容"
+   ]
+  },
+  "sha": "ec4282b2968e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8412cc5726d0": {
+  "identity": {
+   "one_liner": "PostgreSQL 19 向量化查询执行扩展，以批处理方式处理扫描、连接与聚合。",
+   "review": "pg_vexec 是以扩展形式运行在 PostgreSQL 19 钩子上的向量化执行引擎，无需 fork 内核，将行按批处理以加速扫描、连接和聚合。可通过 vexec.mode 开关按连接启用，保留原有 SQL、驱动和 BI 工具。README 给出的本地基准测试包含部分查询变慢的情况，且 ASOF join、HDBSCAN、K-means、scikit-learn 批函数等标注为实验性功能。",
+   "highlights": [
+    "以 PostgreSQL 扩展形式安装，使用现有钩子实现批处理（向量化）扫描、连接和聚合，无需 fork 内核",
+    "通过 vexec_parquet 模块连接 Lakekeeper Iceberg REST 目录，直接读取 S3 上的 Parquet 文件和 Iceberg 表，无需先导入",
+    "提供预构建 Docker 镜像（v0.7.0，AMD64/ARM64），包含基础版和带 Parquet/Iceberg 支持的版本，并支持 PostGIS、MobilityDB、pgvector、SPARQL/R2RML、Arrow Flight SQL 和 MCP 集成"
+   ],
+   "use_cases": [
+    "在现有 PostgreSQL 应用表上运行报表和 BI 仪表盘查询，可按连接开关启用批处理执行",
+    "用 SQL 直接查询 S3 Parquet 存档和 Iceberg 表，并与 PostgreSQL 内的近期数据做联接对比",
+    "基于 PostGIS/MobilityDB 的时空分析、pgvector 相似度搜索，以及在库内运行 scikit-learn 推理或经 PyTorch 外部推理"
+   ]
+  },
+  "sha": "8412cc5726d0",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84ceae392e1e": {
+  "identity": {
+   "one_liner": "本地优先的动漫观看与语言沉浸学习桌面中心，Tauri v2 加 Python/FastAPI sidecar 架构",
+   "review": "Aiyori Hub 是一款 Windows 桌面应用，用于以双字幕观看动漫、电影和剧集，并提供沉浸式学习工具。其架构为 Tauri v2 外壳加本地 Python/FastAPI sidecar，数据存于 SQLite（WAL）。手机可通过局域网内 PWA 经 QR 码或 6 位 PIN 配对，经 WebRTC 接管播放。仅面向 Windows 提供 NSIS 安装器，无账号体系，可选 AI 功能需自备 API key 或本地模型。",
+   "highlights": [
+    "支持交互式双字幕、逐词查词、跟读控制，以及仅在暂停时显示翻译的 Spoiler 模式",
+    "内置双向 SRS 同步，可在浏览器扩展与本地 SQLite 间按 (word, lang) 去重同步词汇和句子笔记，并可导出为 Anki TSV 或 Markdown",
+    "本地播放器包含递归媒体库扫描、AniList/TMDB 元数据匹配、HLS 渐进式转码，并支持 mpv、VLC、MPC-HC 外部播放器"
+   ],
+   "use_cases": [
+    "在 Windows 桌面上以双语字幕观看动漫并做词汇学习与 SRS 复习",
+    "在局域网内用手机作为遥控器或流媒体查看端，控制桌面播放",
+    "在离线或本地环境下运行 LLM 翻译、语境解释与神经 TTS 功能"
+   ]
+  },
+  "sha": "84ceae392e1e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

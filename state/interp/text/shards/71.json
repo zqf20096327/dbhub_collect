@@ -4013,5 +4013,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e4feae5c1a89": {
+  "identity": {
+   "one_liner": "开源数据库编辑器，以桌面与 Web 客户端连接 SQL、NoSQL 与消息中间件",
+   "review": "OrcaQ 是一个 MIT 许可的开源数据库编辑器，用于管理和查询多种数据源，覆盖 PostgreSQL、MySQL、MariaDB 等关系库，Redis、MongoDB 等键值/文档存储，以及 RabbitMQ、Kafka 消息系统。可作 macOS/Linux 桌面应用（Electron），也可通过 npx 或 Docker 在浏览器运行，内置 AI 代理和桌面端 MCP 服务器。README 注明 PostgreSQL 功能覆盖最全，其余连接类型处于 beta 阶段，npx 方式不支持 SQLite/DuckDB 文件连接。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MariaDB、Oracle、SQL Server、CockroachDB、SQLite、Cloudflare D1、Turso、DuckDB，以及 Redis、MongoDB、RabbitMQ、Kafka 的连接",
+    "提供 SQL 编辑器（自动补全、格式化、EXPLAIN、图表导出）、ERD 图、Schema Diff 生成迁移 SQL、角色权限管理和备份恢复功能",
+    "内置 AI 代理可访问各类连接并需确认修改类查询，桌面端提供 MCP 服务器，可按工作区设置只读/读写权限且凭据不发送给客户端"
+   ],
+   "use_cases": [
+    "开发者在单一客户端中浏览、查询和编辑多种数据库的表数据",
+    "团队通过 SSH 隧道、SSL 模式和环境标签、严格模式等安全设置管理生产数据库连接",
+    "通过本地 MCP 端点让 Claude Code、Codex、Cursor 等 AI 客户端使用已保存的数据库连接"
+   ]
+  },
+  "sha": "e4feae5c1a89",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b697c9dc4ab2": {
+  "identity": {
+   "one_liner": "Python 3.9+ 系统管理与监控插件工具库集合，以过程式函数提供多领域实用功能",
+   "review": "这是一组面向系统管理、监控插件与基础设施自动化的 Python 库集合，要求 Python 3.9+，可跨平台运行，已发布至 PyPI（包名 linuxfabrik-lib）。模块覆盖参数解析、阈值与状态评估、SQLite/MySQL 访问、缓存、日志读取、磁盘与 LVM、systemd、libvirt 等。设计上采用过程式风格，函数大多返回 (success, result) 元组，库自身不主动退出，并自动脱敏错误信息中的敏感数据。",
+   "highlights": [
+    "包含核心工具模块（args、base、human、version 等）、数据与缓存模块（cache、db_mysql、db_sqlite、logmatch）及系统模块（disk、lvm、systemd、kvm、psi 等）",
+    "遵循 Nagios/Icinga 插件开发规范：状态常量、阈值评估、性能数据格式化与范围解析；函数返回 (success, result) 元组并提供 coe() 辅助函数",
+    "错误输出中的密码、令牌、API 密钥等敏感数据自动脱敏；Shell 命令从 argv 列表运行且不经 shell"
+   ],
+   "use_cases": [
+    "开发 Nagios/Icinga 等监控检查插件",
+    "编写 Linux 系统管理与巡检脚本（磁盘、LVM、systemd、dmidecode 等）",
+    "基础设施自动化脚本，需要 SQLite/MySQL 访问、结果缓存或版本生命周期检查"
+   ]
+  },
+  "sha": "b697c9dc4ab2",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f550b6a88c0e": {
+  "identity": {
+   "one_liner": "面向计划休假的岗位保全系统，AI 面谈建岗责清单，规则引擎核验代职方案",
+   "review": "Shetu 是一个围绕长期计划休假（设计上以产假为核心，适用于两周以上休假）的岗位管理应用：休假前通过 Bangla/English/Banglish 的 AI 面谈生成带证据引用的 Role Map，休假期间由 AI 提议代职计划、确定性规则（R1–R11）校验、经理批准，返岗时核查职责变动并阻止未经同意的永久转移。技术栈为 Python 3.12、FastAPI、Next.js 16、PostgreSQL，AI 后端可插拔（Groq/Gemini/Claude/OpenRouter/本地模型）。README 说明演示数据均为合成数据，且不记录休假原因字段。",
+   "highlights": [
+    "规则引擎为纯 Python 函数并带单元测试，日期、工时、覆盖等判定由代码而非模型决定，模型仅负责读取、提问与起草",
+    "支持可插拔 AI 后端（Groq、Gemini、Claude、OpenRouter 及本地模型），并提供录制回放模式用于测试与离线演示",
+    "提供基于 OpenAPI 规范生成前端类型的端到端类型化接口、逐请求的服务端角色权限校验，以及记录每次提议与决策的审计日志"
+   ],
+   "use_cases": [
+    "员工休假前以 AI 面谈方式梳理未成文的隐性职责，生成可逐条确认的岗位职责清单",
+    "经理制定代职计划时，由规则引擎自动核验每日覆盖、代职人每周可用工时上限及临时指派的结束期限",
+    "HR 与组织留存提议、答复、批准的审计记录，并核查年度强制连续休假与对应代职方案的存在情况"
+   ]
+  },
+  "sha": "f550b6a88c0e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

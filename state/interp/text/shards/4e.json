@@ -4288,5 +4288,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "138ac11d50eb": {
+  "identity": {
+   "one_liner": "基于 Roslyn Source Generator 的 .NET 编译期数据访问层代码生成器，支持 2-way SQL。",
+   "review": "该项目为 .NET 平台的数据访问组件：开发者声明 partial 方法并标注执行类型特性，配合 2-way SQL 文件或内联 SQL，由源生成器在编译期生成包含连接管理、参数绑定与行映射的 ADO.NET 代码。生成代码为静态实现，不使用反射与 IL emit。README 提供 NuGet 包 Usa.Smart.Data.Accessor，支持 NativeAOT。限制方面：执行类型特性不可省略，否则编译报错（SDA0104）；raw 替换不做转义，需自行保证输入安全。",
+   "highlights": [
+    "编译期生成完整 ADO.NET 实现（连接处理、命令构建、参数绑定、行映射），生成代码不含反射与 IL emit",
+    "2-way SQL 文件本身为可执行的有效 SQL，绑定与动态条件通过注释指令表达，支持 IN 列表展开、原始替换与查询提示",
+    "误用（缺少 SQL 文件、非法返回类型、不可映射实体、2-way SQL 语法错误等）在编译期产生 SDA 诊断并使构建失败"
+   ],
+   "use_cases": [
+    "在 .NET 项目中以声明 partial 方法 + SQL 文件的方式组织 DAO 层",
+    "需要启用 NativeAOT 发布且数据访问代码不能依赖反射的场景",
+    "需要动态条件、排序方向替换或存储过程调用等 SQL 控制需求的数据访问实现"
+   ]
+  },
+  "sha": "138ac11d50eb",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c752be38d77": {
+  "identity": {
+   "one_liner": "受 Django 启发的显式 Go Web 框架，含 ORM、迁移与管理后台",
+   "review": "tanGO 是一个 Go 语言 Web 框架，设计上参照 Django 的工作方式，但实现基于普通 Go 结构体和接口。开发者以 struct 定义模型，即可获得类型化迁移、服务端渲染的管理后台和 JSON API。脚手架生成普通 Go 代码，运行时不做代码生成。项目处于 v0.x 预发布阶段，支持 SQLite、PostgreSQL、MySQL。",
+   "highlights": [
+    "模型以普通 struct 加少量标签定义，无 schema DSL，支持 SQLite/PostgreSQL/MySQL 及类型化迁移命令 makemigrations/migrate/migrate down",
+    "内置服务端渲染 Admin，含分页、搜索、过滤、CSRF 保护和限流登录；可选组件涵盖账户、邮件、存储（本地/S3）、缓存（Redis/Memcached）、WebSocket、OpenAPI 3.1 文档生成",
+    "CLI 包装 go run/go build，支持 newproject/newapp/shell/admin 等子命令；CI 中构建全部 examples 模块以校验文档"
+   ],
+   "use_cases": [
+    "需要 Django 风格管理后台和 ORM 的 Go Web/API 项目",
+    "JSON API 或单页应用后端（含账户、JWT、限流等可选组件）",
+    "采用已有 PostgreSQL 数据库并需精确建模与基线迁移的场景"
+   ]
+  },
+  "sha": "4c752be38d77",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10a9a08d60a3": {
+  "identity": {
+   "one_liner": "面向教师的在线测验平台，支持出题、分享链接与成绩追踪",
+   "review": "QuizDesk 是一个基于 Flask 与 MySQL 的在线测验平台，面向教师用户。教师可创建最多 200 题的选择题测验并分享链接，学生无需注册即可答题。内置计时自动提交、切屏警告、乱序出题等机制，成绩经 WeasyPrint 导出为 PDF，界面为波斯语。",
+   "highlights": [
+    "支持创建最多 200 道题目的选择题测验，每题可附加图片",
+    "提供计时自动提交、题目乱序与切屏警告功能",
+    "成绩可导出为 PDF，界面支持波斯语及 Jalali 历法"
+   ],
+   "use_cases": [
+    "教师向学生分发选择题测验链接，学生免注册作答",
+    "需要限时、防切屏监考机制的在线测验场景",
+    "使用波斯语（波斯历）界面的教学环境"
+   ]
+  },
+  "sha": "10a9a08d60a3",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2221ebd2efe0": {
+  "identity": {
+   "one_liner": "自托管的迷你 PaaS，读取 Docker Compose 仓库并部署到单主机",
+   "review": "TinyCloud 是一个可自托管的迷你 PaaS，用 Go API、Next.js UI、Postgres 和唯一持有 Docker socket 的 deployer 组件实现，运行在单台主机上。用户把含 Compose 文件和 tinycloud.json 的 GitHub 仓库链接到实例，即可获得 Git 推送部署、公共路由、环境变量、日志和回滚。它不管理多节点集群，域名与 HTTPS 依赖关联的 Cloudflare zone。",
+   "highlights": [
+    "支持 Git 部署：绑定仓库分支后可手动或每次 push 时自动部署，并通过 Cloudflare 隧道管理 DNS 与路由",
+    "部署计划机制：与运行中版本比对，安全变更自动应用，破坏性变更需确认，被阻止的变更停止部署",
+    "部署流程分为 fetch→validate→plan→build→apply→verify→routes→finalize 八个阶段，事件实时流式输出到 UI"
+   ],
+   "use_cases": [
+    "在自己服务器或 homelab 上以 PaaS 工作流运行 Docker Compose 应用",
+    "需要公共域名路由、部署日志、回滚和环境变量快照管理的个人或团队项目",
+    "Postgres 项目需在项目工作区内可视化 schema 并执行 SQL 的场景"
+   ]
+  },
+  "sha": "2221ebd2efe0",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

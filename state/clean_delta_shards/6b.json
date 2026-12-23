@@ -55162,5 +55162,6072 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "6274cc92fd7c+2": {
+  "fn": "feincms/django-tree-queries",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "delete",
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    "equal",
+    1,
+    2,
+    0,
+    1
+   ],
+   [
+    "delete",
+    2,
+    3,
+    1,
+    1
+   ],
+   [
+    "equal",
+    3,
+    5,
+    1,
+    3
+   ],
+   [
+    "replace",
+    5,
+    7,
+    3,
+    5,
+    [
+     " :target: https://github.com/matthiask/django-tree-queries/",
+     " :alt: CI Status"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    17,
+    5,
+    15
+   ],
+   [
+    "delete",
+    17,
+    18,
+    15,
+    15
+   ],
+   [
+    "equal",
+    18,
+    22,
+    15,
+    19
+   ],
+   [
+    "replace",
+    22,
+    23,
+    19,
+    20,
+    [
+     " zero."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    20,
+    21
+   ],
+   [
+    "replace",
+    24,
+    25,
+    21,
+    22,
+    [
+     " why would you want to name it differently?)"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    22,
+    23
+   ],
+   [
+    "replace",
+    26,
+    34,
+    23,
+    31,
+    [
+     " ``tree_depth``, ``tree_path`` and ``tree_ordering``. The names cannot",
+     " be changed. ``tree_depth`` is an integer, ``tree_path`` an array of",
+     " primary keys representing the path from the root to the current node",
+     " (including the current node itself), and ``tree_ordering`` an array of",
+     " values used for ordering nodes within their siblings at each level of",
+     " the tree hierarchy. Note that the contents of the ``tree_path`` and",
+     " ``tree_ordering`` are subject to change. You shouldn't rely on their",
+     " contents."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    31,
+    32
+   ],
+   [
+    "replace",
+    35,
+    38,
+    32,
+    35,
+    [
+     " methods for ordering siblings and filtering ancestors and descendants. Other",
+     " features may be useful, but will not be added to the package just because",
+     " it's possible to do so."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    35,
+    36
+   ],
+   [
+    "replace",
+    39,
+    43,
+    36,
+    40,
+    [
+     " management solutions for Django. No redundant values so the only way",
+     " to end up with corrupt data is by introducing a loop in the tree",
+     " structure (making it a graph). The ``TreeNode`` abstract model class",
+     " has some protection against this."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    40,
+    41
+   ],
+   [
+    "replace",
+    44,
+    46,
+    41,
+    43,
+    [
+     " databases do not support arrays and require us to provide a maximum",
+     " length for the ``tree_path`` and ``tree_ordering`` upfront."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    43,
+    44
+   ],
+   [
+    "replace",
+    47,
+    50,
+    44,
+    47,
+    [
+     " (single field ordering, no tree filters, no custom tree fields) and uses an",
+     " optimized CTE that avoids creating a rank table, significantly improving",
+     " performance for basic tree queries."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    47,
+    48
+   ],
+   [
+    "replace",
+    51,
+    56,
+    48,
+    53,
+    [
+     " field. Siblings with the same value get their descendants mixed up otherwise,",
+     " so nodes may appear below the wrong parent. ``OrderableTreeNode`` assigns",
+     " distinct positions unless you set them yourself. If your values may repeat,",
+     " add the primary key: ``ordering = [\"position\", \"id\"]``. This is slower,",
+     " because it needs the rank table."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    53,
+    54
+   ],
+   [
+    "replace",
+    57,
+    60,
+    54,
+    57,
+    [
+     " integer field on SQLite, MySQL or MariaDB. The values are compared as",
+     " zero-padded strings there, which sorts negative numbers incorrectly. If you",
+     " need negative values, add the primary key to the ordering as above."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    64,
+    57,
+    61
+   ],
+   [
+    "delete",
+    64,
+    65,
+    61,
+    61
+   ],
+   [
+    "equal",
+    65,
+    66,
+    61,
+    62
+   ],
+   [
+    "delete",
+    66,
+    67,
+    62,
+    62
+   ],
+   [
+    "equal",
+    67,
+    70,
+    62,
+    65
+   ],
+   [
+    "replace",
+    70,
+    74,
+    65,
+    69,
+    [
+     " and/or manager using ``tree_queries.query.TreeQuerySet``. The",
+     " ``TreeNode`` abstract model already contains a ``parent`` foreign key",
+     " for your convenience and also uses model validation to protect against",
+     " loops."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    69,
+    70
+   ],
+   [
+    "replace",
+    75,
+    76,
+    70,
+    71,
+    [
+     " additional fields respectively the CTE."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    71,
+    72
+   ],
+   [
+    "replace",
+    77,
+    82,
+    72,
+    77,
+    [
+     " order tree siblings by a specific model field. By default, nodes are returned",
+     " according to the `depth-first search algorithm",
+     " <https://en.wikipedia.org/wiki/Depth-first_search>`__; an explicit",
+     " ``order_by()`` replaces that ordering (which generally means you're no longer",
+     " getting a tree, just a list of nodes with tree fields attached)."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    77,
+    78
+   ],
+   [
+    "replace",
+    83,
+    85,
+    78,
+    80,
+    [
+     " working with large tables - these filter the base table before building",
+     " the tree structure."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    87,
+    80,
+    82
+   ],
+   [
+    "replace",
+    87,
+    89,
+    82,
+    84,
+    [
+     " ``TreeQuerySet.as_manager(with_tree_fields=True)`` if you want to add",
+     " tree fields to queries by default."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    84,
+    85
+   ],
+   [
+    "replace",
+    90,
+    94,
+    85,
+    88,
+    [
+     " `test suite",
+     " <https://github.com/matthiask/django-tree-queries/blob/main/tests/testapp/test_queries.py>`_",
+     " for additional instructions and usage examples, or check the recipes below."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    96,
+    88,
+    90
+   ],
+   [
+    "delete",
+    96,
+    97,
+    90,
+    90
+   ],
+   [
+    "equal",
+    97,
+    108,
+    90,
+    101
+   ],
+   [
+    "delete",
+    108,
+    109,
+    101,
+    101
+   ],
+   [
+    "equal",
+    109,
+    112,
+    101,
+    104
+   ],
+   [
+    "replace",
+    112,
+    113,
+    104,
+    105,
+    [
+     " from tree_queries.models import TreeNode"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    105,
+    106
+   ],
+   [
+    "replace",
+    114,
+    117,
+    106,
+    108,
+    [
+     " class Node(TreeNode):",
+     " name = models.CharField(max_length=100)"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    119,
+    108,
+    110
+   ],
+   [
+    "delete",
+    119,
+    120,
+    110,
+    110
+   ],
+   [
+    "equal",
+    120,
+    128,
+    110,
+    118
+   ],
+   [
+    "replace",
+    128,
+    129,
+    118,
+    119,
+    [
+     " from tree_queries.models import TreeNode"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    119,
+    120
+   ],
+   [
+    "replace",
+    130,
+    133,
+    120,
+    123,
+    [
+     " class Node(TreeNode):",
+     " name = models.CharField(max_length=100)",
+     " position = models.PositiveIntegerField(default=0)"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    123,
+    124
+   ],
+   [
+    "replace",
+    134,
+    136,
+    124,
+    126,
+    [
+     " class Meta:",
+     " ordering = [\"position\"]"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    144,
+    126,
+    134
+   ],
+   [
+    "replace",
+    144,
+    145,
+    134,
+    135,
+    [
+     " from tree_queries.models import OrderableTreeNode"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    135,
+    136
+   ],
+   [
+    "replace",
+    146,
+    149,
+    136,
+    139,
+    [
+     " class Category(OrderableTreeNode):",
+     " name = models.CharField(max_length=100)",
+     " # position field and ordering are inherited from OrderableTreeNode"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    161,
+    139,
+    151
+   ],
+   [
+    "replace",
+    161,
+    162,
+    151,
+    152,
+    [
+     " from tree_queries.models import OrderableTreeNode"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    163,
+    152,
+    153
+   ],
+   [
+    "replace",
+    163,
+    165,
+    153,
+    155,
+    [
+     " class Category(OrderableTreeNode):",
+     " name = models.CharField(max_length=100)"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    155,
+    156
+   ],
+   [
+    "replace",
+    166,
+    170,
+    156,
+    160,
+    [
+     " class Meta(OrderableTreeNode.Meta):",
+     " verbose_name = \"category\"",
+     " verbose_name_plural = \"categories\"",
+     " # ordering = [\"position\"] is inherited from OrderableTreeNode.Meta"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    173,
+    160,
+    163
+   ],
+   [
+    "replace",
+    173,
+    178,
+    163,
+    168,
+    [
+     " # Create nodes - positions are assigned automatically",
+     " root = Category.objects.create(name=\"Root\") # position=10",
+     " child1 = Category.objects.create(name=\"Child 1\", parent=root) # position=10",
+     " child2 = Category.objects.create(name=\"Child 2\", parent=root) # position=20",
+     " child3 = Category.objects.create(name=\"Child 3\", parent=root) # position=30"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    168,
+    169
+   ],
+   [
+    "replace",
+    179,
+    182,
+    169,
+    172,
+    [
+     " # Manual reordering is still possible",
+     " child3.position = 15 # Move between child1 and child2",
+     " child3.save()"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    185,
+    172,
+    175
+   ],
+   [
+    "delete",
+    185,
+    186,
+    175,
+    175
+   ],
+   [
+    "equal",
+    186,
+    187,
+    175,
+    176
+   ],
+   [
+    "delete",
+    187,
+    188,
+    176,
+    176
+   ],
+   [
+    "equal",
+    188,
+    191,
+    176,
+    179
+   ],
+   [
+    "replace",
+    191,
+    193,
+    179,
+    181,
+    [
+     " from tree_queries.models import TreeNode",
+     " from tree_queries.query import TreeQuerySet"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    194,
+    181,
+    182
+   ],
+   [
+    "replace",
+    194,
+    197,
+    182,
+    185,
+    [
+     " class NodeQuerySet(TreeQuerySet):",
+     " def active(self):",
+     " return self.filter(is_active=True)"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    198,
+    185,
+    186
+   ],
+   [
+    "replace",
+    198,
+    200,
+    186,
+    188,
+    [
+     " class Node(TreeNode):",
+     " is_active = models.BooleanField(default=True)"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    188,
+    189
+   ],
+   [
+    "replace",
+    201,
+    203,
+    189,
+    190,
+    [
+     " objects = NodeQuerySet.as_manager()"
+    ]
+   ],
+   [
+    "equal",
+    203,
+    210,
+    190,
+    197
+   ],
+   [
+    "delete",
+    210,
+    211,
+    197,
+    197
+   ],
+   [
+    "equal",
+    211,
+    214,
+    197,
+    200
+   ],
+   [
+    "replace",
+    214,
+    216,
+    200,
+    202,
+    [
+     " # Basic usage, disregards the tree structure completely.",
+     " nodes = Node.objects.all()"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    217,
+    202,
+    203
+   ],
+   [
+    "replace",
+    217,
+    220,
+    203,
+    206,
+    [
+     " # Fetch nodes in depth-first search order. All nodes will have the",
+     " # tree_path, tree_ordering and tree_depth attributes.",
+     " nodes = Node.objects.with_tree_fields()"
+    ]
+   ],
+   [
+    "equal",
+    220,
+    221,
+    206,
+    207
+   ],
+   [
+    "replace",
+    221,
+    223,
+    207,
+    209,
+    [
+     " # Fetch any node.",
+     " node = Node.objects.order_by(\"?\").first()"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    224,
+    209,
+    210
+   ],
+   [
+    "replace",
+    224,
+    227,
+    210,
+    213,
+    [
+     " # Fetch direct children and include tree fields. (The parent ForeignKey",
+     " # specifies related_name=\"children\")",
+     " children = node.children.with_tree_fields()"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    228,
+    213,
+    214
+   ],
+   [
+    "replace",
+    228,
+    230,
+    214,
+    216,
+    [
+     " # Fetch all ancestors starting from the root.",
+     " ancestors = node.ancestors()"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    231,
+    216,
+    217
+   ],
+   [
+    "replace",
+    231,
+    233,
+    217,
+    219,
+    [
+     " # Fetch all ancestors including self, starting from the root.",
+     " ancestors_including_self = node.ancestors(include_self=True)"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    234,
+    219,
+    220
+   ],
+   [
+    "replace",
+    234,
+    236,
+    220,
+    222,
+    [
+     " # Fetch all ancestors starting with the node itself.",
+     " ancestry = node.ancestors(include_self=True).reverse()"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    237,
+    222,
+    223
+   ],
+   [
+    "replace",
+    237,
+    239,
+    223,
+    225,
+    [
+     " # Fetch all descendants in depth-first search order, including self.",
+     " descendants = node.descendants(include_self=True)"
+    ]
+   ],
+   [
+    "equal",
+    239,
+    240,
+    225,
+    226
+   ],
+   [
+    "replace",
+    240,
+    242,
+    226,
+    228,
+    [
+     " # Temporarily override the ordering by siblings.",
+     " nodes = Node.objects.order_siblings_by(\"id\")"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    243,
+    228,
+    229
+   ],
+   [
+    "replace",
+    243,
+    246,
+    229,
+    231,
+    [
+     " # Revert to a queryset without tree fields (improves performance).",
+     " nodes = Node.objects.with_tree_fields().without_tree_fields()"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    248,
+    231,
+    233
+   ],
+   [
+    "delete",
+    248,
+    249,
+    233,
+    233
+   ],
+   [
+    "equal",
+    249,
+    253,
+    233,
+    237
+   ],
+   [
+    "replace",
+    253,
+    254,
+    237,
+    238,
+    [
+     " (root nodes have depth 0)"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    255,
+    238,
+    239
+   ],
+   [
+    "replace",
+    255,
+    256,
+    239,
+    240,
+    [
+     " the current node itself, representing the path from root to current node"
+    ]
+   ],
+   [
+    "equal",
+    256,
+    257,
+    240,
+    241
+   ],
+   [
+    "replace",
+    257,
+    258,
+    241,
+    242,
+    [
+     " for sibling ordering at each level of the tree hierarchy"
+    ]
+   ],
+   [
+    "equal",
+    258,
+    264,
+    242,
+    248
+   ],
+   [
+    "replace",
+    264,
+    266,
+    248,
+    250,
+    [
+     " # Only the top three levels",
+     " Node.objects.with_tree_fields().filter(tree_depth__lte=2)"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    250,
+    251
+   ],
+   [
+    "replace",
+    267,
+    269,
+    251,
+    253,
+    [
+     " # Breadth-first instead of depth-first",
+     " Node.objects.with_tree_fields().order_by(\"tree_depth\", \"tree_ordering\")"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    270,
+    253,
+    254
+   ],
+   [
+    "replace",
+    270,
+    272,
+    254,
+    256,
+    [
+     " # Dictionaries instead of model instances",
+     " Node.objects.with_tree_fields().values(\"name\", \"tree_depth\")"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    273,
+    256,
+    257
+   ],
+   [
+    "replace",
+    273,
+    277,
+    257,
+    261,
+    [
+     " # All descendants of a node, including itself; this is what",
+     " # .descendants(node, include_self=True) does. Either a node or a primary",
+     " # key can be used",
+     " Node.objects.with_tree_fields().filter(tree_path__contains=node)"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    286,
+    261,
+    270
+   ],
+   [
+    "replace",
+    286,
+    291,
+    270,
+    275,
+    [
+     " # Example tree structure:",
+     " # Root (pk=1, order=0)",
+     " # ├── Child A (pk=2, order=10)",
+     " # │ └── Grandchild (pk=4, order=5)",
+     " # └── Child B (pk=3, order=20)"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    275,
+    276
+   ],
+   [
+    "replace",
+    292,
+    294,
+    276,
+    278,
+    [
+     " # For the Grandchild node:",
+     " grandchild = Node.objects.with_tree_fields().get(pk=4)"
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    278,
+    279
+   ],
+   [
+    "replace",
+    295,
+    297,
+    279,
+    281,
+    [
+     " # tree_path shows the route through primary keys: Root -> Child A -> Grandchild",
+     " assert grandchild.tree_path == [1, 2, 4] # [root.pk, child_a.pk, grandchild.pk]"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    298,
+    281,
+    282
+   ],
+   [
+    "replace",
+    298,
+    300,
+    282,
+    284,
+    [
+     " # tree_ordering shows ordering values at each level: Root's order, Child A's order, Grandchild's order",
+     " assert grandchild.tree_ordering == [0, 10, 5] # [root.order, child_a.order, grandchild.order]"
+    ]
+   ],
+   [
+    "equal",
+    300,
+    308,
+    284,
+    292
+   ],
+   [
+    "replace",
+    308,
+    312,
+    292,
+    296,
+    [
+     " class Node(TreeNode):",
+     " id = models.UUIDField(primary_key=True, default=uuid.uuid4)",
+     " name = models.CharField(max_length=100)",
+     " position = models.PositiveIntegerField(default=0)"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    313,
+    296,
+    297
+   ],
+   [
+    "replace",
+    313,
+    316,
+    297,
+    299,
+    [
+     " class Meta:",
+     " ordering = [\"position\"]"
+    ]
+   ],
+   [
+    "equal",
+    316,
+    318,
+    299,
+    301
+   ],
+   [
+    "delete",
+    318,
+    319,
+    301,
+    301
+   ],
+   [
+    "equal",
+    319,
+    330,
+    301,
+    312
+   ],
+   [
+    "replace",
+    330,
+    333,
+    312,
+    315,
+    [
+     " # Tree fields are NOT available after creation",
+     " node = Node.objects.create(name=\"New Node\", parent=root)",
+     " # node.tree_depth # AttributeError: 'Node' object has no attribute 'tree_depth'"
+    ]
+   ],
+   [
+    "equal",
+    333,
+    334,
+    315,
+    316
+   ],
+   [
+    "replace",
+    334,
+    337,
+    316,
+    319,
+    [
+     " # refresh_from_db() only updates database fields, not tree fields",
+     " node.refresh_from_db()",
+     " # node.tree_depth # Still AttributeError"
+    ]
+   ],
+   [
+    "equal",
+    337,
+    338,
+    319,
+    320
+   ],
+   [
+    "replace",
+    338,
+    341,
+    320,
+    323,
+    [
+     " # To get tree fields, re-query the object with with_tree_fields()",
+     " node = Node.objects.with_tree_fields().get(pk=node.pk)",
+     " print(node.tree_depth) # Now it works! e.g., 1"
+    ]
+   ],
+   [
+    "equal",
+    341,
+    342,
+    323,
+    324
+   ],
+   [
+    "replace",
+    342,
+    346,
+    324,
+    328,
+    [
+     " # Or use a manager with tree fields enabled by default",
+     " class Node(TreeNode):",
+     " name = models.CharField(max_length=100)",
+     " objects = TreeQuerySet.as_manager(with_tree_fields=True)"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    347,
+    328,
+    329
+   ],
+   [
+    "replace",
+    347,
+    350,
+    329,
+    332,
+    [
+     " # Now tree fields are available on all queries automatically",
+     " node = Node.objects.get(pk=some_pk)",
+     " print(node.tree_depth) # Works!"
+    ]
+   ],
+   [
+    "equal",
+    350,
+    351,
+    332,
+    333
+   ],
+   [
+    "replace",
+    351,
+    354,
+    333,
+    336,
+    [
+     " # But still not after create/save/refresh_from_db",
+     " new_node = Node.objects.create(name=\"Another\")",
+     " # new_node.tree_depth # Still AttributeError - need to re-query"
+    ]
+   ],
+   [
+    "equal",
+    354,
+    359,
+    336,
+    341
+   ],
+   [
+    "replace",
+    359,
+    361,
+    341,
+    343,
+    [
+     " # Create a new node",
+     " new_node = Node.objects.create(name=\"New Child\", parent=parent_node)"
+    ]
+   ],
+   [
+    "equal",
+    361,
+    362,
+    343,
+    344
+   ],
+   [
+    "replace",
+    362,
+    364,
+    344,
+    346,
+    [
+     " # Re-query to get tree fields if you need them",
+     " new_node = Node.objects.with_tree_fields().get(pk=new_node.pk)"
+    ]
+   ],
+   [
+    "equal",
+    364,
+    365,
+    346,
+    347
+   ],
+   [
+    "replace",
+    365,
+    369,
+    347,
+    350,
+    [
+     " # Now you can access tree fields",
+     " print(f\"Depth: {new_node.tree_depth}\")",
+     " print(f\"Path: {new_node.tree_path}\")"
+    ]
+   ],
+   [
+    "equal",
+    369,
+    371,
+    350,
+    352
+   ],
+   [
+    "delete",
+    371,
+    372,
+    352,
+    352
+   ],
+   [
+    "equal",
+    372,
+    379,
+    352,
+    359
+   ],
+   [
+    "replace",
+    379,
+    381,
+    359,
+    361,
+    [
+     " # Get a specific tree from a forest by filtering on root category",
+     " product_tree = Node.objects.with_tree_fields().tree_filter(category=\"products\")"
+    ]
+   ],
+   [
+    "equal",
+    381,
+    382,
+    361,
+    362
+   ],
+   [
+    "replace",
+    382,
+    384,
+    362,
+    364,
+    [
+     " # Get organizational chart for a specific department",
+     " engineering_tree = Node.objects.with_tree_fields().tree_filter(department=\"engineering\")"
+    ]
+   ],
+   [
+    "equal",
+    384,
+    385,
+    364,
+    365
+   ],
+   [
+    "replace",
+    385,
+    387,
+    365,
+    367,
+    [
+     " # Exclude entire trees/sections you don't need",
+     " content_trees = Node.objects.with_tree_fields().tree_exclude(category=\"archived\")"
+    ]
+   ],
+   [
+    "equal",
+    387,
+    388,
+    367,
+    368
+   ],
+   [
+    "replace",
+    388,
+    392,
+    368,
+    372,
+    [
+     " # Chain multiple tree filters for more specific trees",
+     " recent_products = (Node.objects.with_tree_fields()",
+     " .tree_filter(category=\"products\")",
+     " .tree_filter(created_date__gte=datetime.date.today()))"
+    ]
+   ],
+   [
+    "equal",
+    392,
+    393,
+    372,
+    373
+   ],
+   [
+    "replace",
+    393,
+    397,
+    373,
+    377,
+    [
+     " # Get descendants within a filtered tree subset",
+     " product_descendants = (Node.objects.with_tree_fields()",
+     " .tree_filter(category=\"products\")",
+     " .descendants(some_product_node))"
+    ]
+   ],
+   [
+    "equal",
+    397,
+    398,
+    377,
+    378
+   ],
+   [
+    "replace",
+    398,
+    400,
+    378,
+    380,
+    [
+     " # Filter by site/tenant in multi-tenant applications",
+     " site_content = Node.objects.with_tree_fields().tree_filter(site_id=request.site.id)"
+    ]
+   ],
+   [
+    "equal",
+    400,
+    407,
+    380,
+    387
+   ],
+   [
+    "delete",
+    407,
+    408,
+    387,
+    387
+   ],
+   [
+    "equal",
+    408,
+    420,
+    387,
+    399
+   ],
+   [
+    "replace",
+    420,
+    423,
+    399,
+    402,
+    [
+     " # Doesn't work:",
+     " node.descendants().update(is_active=False)",
+     " Node.objects.with_tree_fields().filter(tree_depth=0).update(is_active=False)"
+    ]
+   ],
+   [
+    "equal",
+    423,
+    424,
+    402,
+    403
+   ],
+   [
+    "replace",
+    424,
+    429,
+    403,
+    408,
+    [
+     " # Use this workaround instead:",
+     " Node.objects.filter(pk__in=node.descendants()).update(is_active=False)",
+     " Node.objects.filter(",
+     " pk__in=Node.objects.with_tree_fields().filter(tree_depth=0)",
+     " ).update(is_active=False)"
+    ]
+   ],
+   [
+    "equal",
+    429,
+    439,
+    408,
+    418
+   ],
+   [
+    "replace",
+    439,
+    443,
+    418,
+    422,
+    [
+     " # This works - tree model is the base, select_related fetches the category",
+     " nodes = Node.objects.with_tree_fields().select_related(\"category\")",
+     " for node in nodes:",
+     " print(node.tree_depth, node.category.name)"
+    ]
+   ],
+   [
+    "equal",
+    443,
+    444,
+    422,
+    423
+   ],
+   [
+    "replace",
+    444,
+    449,
+    423,
+    428,
+    [
+     " # This doesn't work - ReferenceModel is the base, tree fields won't be present",
+     " # on the related Node objects",
+     " references = ReferenceModel.objects.select_related(\"tree_field\")",
+     " for ref in references:",
+     " # ref.tree_field.tree_depth # AttributeError - tree fields not available"
+    ]
+   ],
+   [
+    "equal",
+    449,
+    455,
+    428,
+    434
+   ],
+   [
+    "replace",
+    455,
+    456,
+    434,
+    435,
+    [
+     " from django.db.models import Prefetch"
+    ]
+   ],
+   [
+    "equal",
+    456,
+    457,
+    435,
+    436
+   ],
+   [
+    "replace",
+    457,
+    463,
+    436,
+    442,
+    [
+     " # Approach 1: Query from tree model, prefetch references",
+     " nodes = Node.objects.with_tree_fields().prefetch_related(\"referencemodel_set\")",
+     " for node in nodes:",
+     " print(node.tree_depth)",
+     " for ref in node.referencemodel_set.all():",
+     " print(f\" Reference: {ref.id}\")"
+    ]
+   ],
+   [
+    "equal",
+    463,
+    464,
+    442,
+    443
+   ],
+   [
+    "replace",
+    464,
+    474,
+    443,
+    453,
+    [
+     " # Approach 2: Query references, then fetch tree nodes separately",
+     " references = ReferenceModel.objects.all()",
+     " tree_node_ids = [ref.tree_field_id for ref in references]",
+     " nodes_by_id = {",
+     " node.pk: node",
+     " for node in Node.objects.with_tree_fields().filter(pk__in=tree_node_ids)",
+     " }",
+     " for ref in references:",
+     " node = nodes_by_id[ref.tree_field_id]",
+     " print(f\"Reference {ref.id}: tree depth = {node.tree_depth}\")"
+    ]
+   ],
+   [
+    "equal",
+    474,
+    485,
+    453,
+    464
+   ],
+   [
+    "replace",
+    485,
+    489,
+    464,
+    468,
+    [
+     " # This doesn't work:",
+     " qs1 = Node.objects.with_tree_fields().filter(name__startswith=\"A\")",
+     " qs2 = Node.objects.with_tree_fields().filter(name__startswith=\"B\")",
+     " combined = qs1.union(qs2) # Raises NotSupportedError"
+    ]
+   ],
+   [
+    "equal",
+    489,
+    495,
+    468,
+    474
+   ],
+   [
+    "replace",
+    495,
+    499,
+    474,
+    478,
+    [
+     " # Perform the set operation without tree fields",
+     " qs1 = Node.objects.filter(name__startswith=\"A\")",
+     " qs2 = Node.objects.filter(name__startswith=\"B\")",
+     " combined_ids = qs1.union(qs2).values_list(\"pk\", flat=True)"
+    ]
+   ],
+   [
+    "equal",
+    499,
+    500,
+    478,
+    479
+   ],
+   [
+    "replace",
+    500,
+    502,
+    479,
+    481,
+    [
+     " # Then fetch with tree fields",
+     " result = Node.objects.with_tree_fields().filter(pk__in=combined_ids)"
+    ]
+   ],
+   [
+    "equal",
+    502,
+    514,
+    481,
+    493
+   ],
+   [
+    "replace",
+    514,
+    516,
+    493,
+    495,
+    [
+     " # Get only nodes up to depth 2 (root is depth 0)",
+     " nodes = Node.objects.with_tree_fields().filter(tree_depth__lte=2)"
+    ]
+   ],
+   [
+    "equal",
+    516,
+    517,
+    495,
+    496
+   ],
+   [
+    "replace",
+    517,
+    519,
+    496,
+    498,
+    [
+     " # Get nodes within a depth range",
+     " nodes = Node.objects.with_tree_fields().filter(tree_depth__range=(1, 3))"
+    ]
+   ],
+   [
+    "equal",
+    519,
+    528,
+    498,
+    507
+   ],
+   [
+    "replace",
+    528,
+    529,
+    507,
+    508,
+    [
+     " from django.core.exceptions import ValidationError"
+    ]
+   ],
+   [
+    "equal",
+    529,
+    530,
+    508,
+    509
+   ],
+   [
+    "replace",
+    530,
+    534,
+    509,
+    513,
+    [
+     " class Node(TreeNode):",
+     " def clean(self):",
+     " super().clean()",
+     " max_children = 10"
+    ]
+   ],
+   [
+    "equal",
+    534,
+    535,
+    513,
+    514
+   ],
+   [
+    "replace",
+    535,
+    548,
+    514,
+    527,
+    [
+     " # Check if this would exceed the limit",
+     " if self.parent_id:",
+     " sibling_count = (",
+     " Node.objects",
+     " .filter(parent_id=self.parent_id)",
+     " .exclude(pk=self.pk)",
+     " .count()",
+     " )",
+     " if sibling_count >= max_children:",
+     " raise ValidationError(",
+     " f\"Parent already has {sibling_count} children \"",
+     " f\"(maximum {max_children})\"",
+     " )"
+    ]
+   ],
+   [
+    "equal",
+    548,
+    556,
+    527,
+    535
+   ],
+   [
+    "replace",
+    556,
+    558,
+    535,
+    537,
+    [
+     " # Check depth by counting ancestors",
+     " depth = node.ancestors().count()"
+    ]
+   ],
+   [
+    "equal",
+    558,
+    559,
+    537,
+    538
+   ],
+   [
+    "replace",
+    559,
+    567,
+    538,
+    546,
+    [
+     " # Or check depth manually by traversing parent chain",
+     " def get_depth(node):",
+     " depth = 0",
+     " current = node",
+     " while current.parent_id:",
+     " depth += 1",
+     " current = current.parent",
+     " return depth"
+    ]
+   ],
+   [
+    "equal",
+    567,
+    578,
+    546,
+    557
+   ],
+   [
+    "replace",
+    578,
+    584,
+    557,
+    563,
+    [
+     " # This doesn't work - can't use tree fields in subqueries with OuterRef",
+     " Branch.objects.annotate(",
+     " descendant_sum=Subquery(",
+     " Branch.objects.descendants(of=OuterRef('pk')).aggregate(Sum('amount'))",
+     " )",
+     " )"
+    ]
+   ],
+   [
+    "equal",
+    584,
+    589,
+    563,
+    568
+   ],
+   [
+    "replace",
+    589,
+    595,
+    568,
+    574,
+    [
+     " # For small trees, load root nodes and calculate in Python",
+     " roots = Branch.objects.filter(parent=None)",
+     " for root in roots:",
+     " descendants = root.descendants(include_self=True)",
+     " total = sum(node.amount for node in descendants)",
+     " # Use the total..."
+    ]
+   ],
+   [
+    "equal",
+    595,
+    605,
+    574,
+    584
+   ],
+   [
+    "delete",
+    605,
+    606,
+    584,
+    584
+   ],
+   [
+    "equal",
+    606,
+    607,
+    584,
+    585
+   ],
+   [
+    "delete",
+    607,
+    608,
+    585,
+    585
+   ],
+   [
+    "equal",
+    608,
+    614,
+    585,
+    591
+   ],
+   [
+    "replace",
+    614,
+    616,
+    591,
+    592,
+    [
+     " nodes = Node.objects.with_tree_fields().order_by(\"tree_depth\", \"tree_ordering\")"
+    ]
+   ],
+   [
+    "equal",
+    616,
+    618,
+    592,
+    594
+   ],
+   [
+    "delete",
+    618,
+    619,
+    594,
+    594
+   ],
+   [
+    "equal",
+    619,
+    624,
+    594,
+    599
+   ],
+   [
+    "replace",
+    624,
+    626,
+    599,
+    600,
+    [
+     " nodes = Node.objects.with_tree_fields().filter(tree_depth__lte=1)"
+    ]
+   ],
+   [
+    "equal",
+    626,
+    628,
+    600,
+    602
+   ],
+   [
+    "delete",
+    628,
+    629,
+    602,
+    602
+   ],
+   [
+    "equal",
+    629,
+    635,
+    602,
+    608
+   ],
+   [
+    "replace",
+    635,
+    638,
+    608,
+    611,
+    [
+     " # Include tree fields in values() output",
+     " data = Node.objects.with_tree_fields().values(\"name\", \"tree_depth\", \"tree_path\")",
+     " # Returns: [{'name': 'root', 'tree_depth': 0, 'tree_path': [1]}, ...]"
+    ]
+   ],
+   [
+    "equal",
+    638,
+    642,
+    611,
+    615
+   ],
+   [
+    "replace",
+    642,
+    644,
+    615,
+    617,
+    [
+     " in future versions. Avoid relying on the exact format of these values in",
+     " application logic."
+    ]
+   ],
+   [
+    "equal",
+    644,
+    645,
+    617,
+    618
+   ],
+   [
+    "replace",
+    645,
+    647,
+    618,
+    620,
+    [
+     " benefits over regular querysets with tree fields. Use this only when you",
+     " specifically need dictionary output."
+    ]
+   ],
+   [
+    "equal",
+    647,
+    653,
+    620,
+    626
+   ],
+   [
+    "replace",
+    653,
+    658,
+    626,
+    631,
+    [
+     " # Preferred approach",
+     " nodes = Node.objects.with_tree_fields()",
+     " for node in nodes:",
+     " depth = node.tree_depth",
+     " path = node.tree_path"
+    ]
+   ],
+   [
+    "equal",
+    658,
+    659,
+    631,
+    632
+   ],
+   [
+    "replace",
+    659,
+    665,
+    632,
+    637,
+    [
+     " # Only use RawSQL with values() when you need dictionary output",
+     " data = Node.objects.with_tree_fields().values(",
+     " \"name\",",
+     " tree_depth=RawSQL(\"tree_depth\", ()),",
+     " )"
+    ]
+   ],
+   [
+    "equal",
+    665,
+    667,
+    637,
+    639
+   ],
+   [
+    "delete",
+    667,
+    668,
+    639,
+    639
+   ],
+   [
+    "equal",
+    668,
+    675,
+    639,
+    646
+   ],
+   [
+    "replace",
+    675,
+    680,
+    646,
+    651,
+    [
+     " # Aggregate names from all ancestors into an array",
+     " nodes = Node.objects.with_tree_fields().tree_fields(",
+     " tree_names=\"name\",",
+     " )",
+     " # Each node now has a tree_names attribute: ['root', 'parent', 'current']"
+    ]
+   ],
+   [
+    "equal",
+    680,
+    681,
+    651,
+    652
+   ],
+   [
+    "replace",
+    681,
+    687,
+    652,
+    658,
+    [
+     " # Aggregate multiple fields",
+     " nodes = Node.objects.with_tree_fields().tree_fields(",
+     " tree_names=\"name\",",
+     " tree_categories=\"category\",",
+     " tree_permissions=\"permission_level\",",
+     " )"
+    ]
+   ],
+   [
+    "equal",
+    687,
+    688,
+    658,
+    659
+   ],
+   [
+    "replace",
+    688,
+    692,
+    659,
+    663,
+    [
+     " # Build a full path string from ancestor names",
+     " nodes = Node.objects.with_tree_fields().tree_fields(tree_names=\"name\")",
+     " for node in nodes:",
+     " full_path = \" > \".join(node.tree_names) # \"Root > Section > Subsection\""
+    ]
+   ],
+   [
+    "equal",
+    692,
+    693,
+    663,
+    664
+   ],
+   [
+    "replace",
+    693,
+    697,
+    664,
+    668,
+    [
+     " # Combine with tree filtering for better performance",
+     " active_nodes = (Node.objects.with_tree_fields()",
+     " .tree_filter(is_active=True)",
+     " .tree_fields(tree_names=\"name\"))"
+    ]
+   ],
+   [
+    "equal",
+    697,
+    700,
+    668,
+    671
+   ],
+   [
+    "delete",
+    700,
+    701,
+    671,
+    671
+   ],
+   [
+    "equal",
+    701,
+    712,
+    671,
+    682
+   ],
+   [
+    "delete",
+    712,
+    713,
+    682,
+    682
+   ],
+   [
+    "equal",
+    713,
+    721,
+    682,
+    690
+   ],
+   [
+    "delete",
+    721,
+    722,
+    690,
+    690
+   ],
+   [
+    "equal",
+    722,
+    727,
+    690,
+    695
+   ],
+   [
+    "replace",
+    727,
+    731,
+    695,
+    699,
+    [
+     " INSTALLED_APPS = [",
+     " # ... other apps",
+     " 'tree_queries',",
+     " ]"
+    ]
+   ],
+   [
+    "equal",
+    731,
+    736,
+    699,
+    704
+   ],
+   [
+    "replace",
+    736,
+    738,
+    704,
+    705,
+    [
+     " {% load tree_queries %}"
+    ]
+   ],
+   [
+    "equal",
+    738,
+    740,
+    705,
+    707
+   ],
+   [
+    "delete",
+    740,
+    741,
+    707,
+    707
+   ],
+   [
+    "equal",
+    741,
+    748,
+    707,
+    714
+   ],
+   [
+    "replace",
+    748,
+    756,
+    714,
+    721,
+    [
+     " {% load tree_queries %}",
+     "",
+     " {% for node, structure in nodes|tree_info %}",
+     " {% if structure.new_level %} {% else %} {% endif %}",
+     " {{ node.name }}",
+     " {% for level in structure.closed_levels %} {% endfor %}",
+     " {% endfor %}"
+    ]
+   ],
+   [
+    "equal",
+    756,
+    768,
+    721,
+    733
+   ],
+   [
+    "replace",
+    768,
+    775,
+    733,
+    739,
+    [
+     " {% for node, structure in nodes|tree_info %}",
+     " {{ node.name }}",
+     " {% if structure.ancestors %}",
+     " (Path: {% for ancestor in structure.ancestors %}{{ ancestor }}{% if not forloop.last %} > {% endif %}{% endfor %})",
+     " {% endif %}",
+     " {% endfor %}"
+    ]
+   ],
+   [
+    "equal",
+    775,
+    777,
+    739,
+    741
+   ],
+   [
+    "delete",
+    777,
+    778,
+    741,
+    741
+   ],
+   [
+    "equal",
+    778,
+    787,
+    741,
+    750
+   ],
+   [
+    "replace",
+    787,
+    798,
+    750,
+    760,
+    [
+     " {% load tree_queries %}",
+     "",
+     " {% recursetree nodes %}",
+     "",
+     " {{ node.name }}",
+     " {% if children %}",
+     " {{ children }} ",
+     " {% endif %}",
+     "",
+     " {% endrecursetree %}"
+    ]
+   ],
+   [
+    "equal",
+    798,
+    809,
+    760,
+    771
+   ],
+   [
+    "replace",
+    809,
+    819,
+    771,
+    781,
+    [
+     " {% recursetree nodes %}",
+     "",
+     " {{ node.name }} ",
+     " {% if children %}",
+     " {{ children }} ",
+     " {% elif is_leaf %}",
+     " 🍃 ",
+     " {% endif %}",
+     "",
+     " {% endrecursetree %}"
+    ]
+   ],
+   [
+    "equal",
+    819,
+    824,
+    781,
+    786
+   ],
+   [
+    "replace",
+    824,
+    834,
+    786,
+    794,
+    [
+     " {% recursetree nodes %}",
+     " <div class=\"node depth-{{ node.tree_depth }}\"",
+     " data-id=\"{{ node.pk }}\"",
+     " data-has-children=\"{{ children|yesno:'true,false' }}\">",
+     " <h{{ node.tree_depth|add:1 }}>{{ node.name }}</h{{ node.tree_depth|add:1 }}>",
+     " {% if children %}",
+     " {{ children }} ",
+     " {% endif %}"
+    ]
+   ],
+   [
+    "equal",
+    834,
+    835,
+    794,
+    795
+   ],
+   [
+    "insert",
+    835,
+    835,
+    795,
+    796,
+    [
+     " {% endrecursetree %}"
+    ]
+   ],
+   [
+    "equal",
+    835,
+    837,
+    796,
+    798
+   ],
+   [
+    "delete",
+    837,
+    838,
+    798,
+    798
+   ],
+   [
+    "equal",
+    838,
+    844,
+    798,
+    804
+   ],
+   [
+    "replace",
+    844,
+    846,
+    804,
+    806,
+    [
+     " # Only nodes up to depth 2",
+     " limited_nodes = Node.objects.with_tree_fields().filter(tree_depth__lte=2)"
+    ]
+   ],
+   [
+    "equal",
+    846,
+    847,
+    806,
+    807
+   ],
+   [
+    "replace",
+    847,
+    849,
+    807,
+    809,
+    [
+     " # Only specific branches",
+     " branch_nodes = Node.objects.descendants(some_node, include_self=True)"
+    ]
+   ],
+   [
+    "equal",
+    849,
+    861,
+    809,
+    821
+   ],
+   [
+    "replace",
+    861,
+    871,
+    821,
+    830,
+    [
+     " {% recursetree limited_nodes %}",
+     "",
+     " {{ node.name }}",
+     " {% if is_leaf %}",
+     " <small>(leaf in limited view)</small>",
+     " {% endif %}",
+     " {{ children }}",
+     "",
+     " {% endrecursetree %}"
+    ]
+   ],
+   [
+    "equal",
+    871,
+    874,
+    830,
+    833
+   ],
+   [
+    "delete",
+    874,
+    875,
+    833,
+    833
+   ],
+   [
+    "equal",
+    875,
+    884,
+    833,
+    842
+   ],
+   [
+    "delete",
+    884,
+    885,
+    842,
+    842
+   ],
+   [
+    "equal",
+    885,
+    890,
+    842,
+    847
+   ],
+   [
+    "replace",
+    890,
+    891,
+    847,
+    848,
+    [
+     " pip install django-tree-queries[admin]"
+    ]
+   ],
+   [
+    "equal",
+    891,
+    893,
+    848,
+    850
+   ],
+   [
+    "delete",
+    893,
+    894,
+    850,
+    850
+   ],
+   [
+    "equal",
+    894,
+    901,
+    850,
+    857
+   ],
+   [
+    "replace",
+    901,
+    904,
+    857,
+    860,
+    [
+     " from django.contrib import admin",
+     " from tree_queries.admin import TreeAdmin",
+     " from tree_queries.models import OrderableTreeNode"
+    ]
+   ],
+   [
+    "equal",
+    904,
+    905,
+    860,
+    861
+   ],
+   [
+    "replace",
+    905,
+    908,
+    861,
+    864,
+    [
+     " class Category(OrderableTreeNode):",
+     " name = models.CharField(max_length=100)",
+     " # position field and ordering are inherited from OrderableTreeNode"
+    ]
+   ],
+   [
+    "equal",
+    908,
+    909,
+    864,
+    865
+   ],
+   [
+    "replace",
+    909,
+    913,
+    865,
+    869,
+    [
+     " @admin.register(Category)",
+     " class CategoryAdmin(TreeAdmin):",
+     " list_display = [*TreeAdmin.list_display, \"name\"]",
+     " position_field = \"position\" # Enables sibling ordering controls"
+    ]
+   ],
+   [
+    "equal",
+    913,
+    920,
+    869,
+    876
+   ],
+   [
+    "replace",
+    920,
+    924,
+    876,
+    880,
+    [
+     " from django.contrib import admin",
+     " from django.db.models import Max",
+     " from tree_queries.admin import TreeAdmin",
+     " from tree_queries.models import TreeNode"
+    ]
+   ],
+   [
+    "equal",
+    924,
+    925,
+    880,
+    881
+   ],
+   [
+    "replace",
+    925,
+    928,
+    881,
+    884,
+    [
+     " class Category(TreeNode):",
+     " name = models.CharField(max_length=100)",
+     " position = models.PositiveIntegerField(default=0)"
+    ]
+   ],
+   [
+    "equal",
+    928,
+    929,
+    884,
+    885
+   ],
+   [
+    "replace",
+    929,
+    931,
+    885,
+    887,
+    [
+     " class Meta:",
+     " ordering = [\"position\"]"
+    ]
+   ],
+   [
+    "equal",
+    931,
+    932,
+    887,
+    888
+   ],
+   [
+    "replace",
+    932,
+    945,
+    888,
+    901,
+    [
+     " def save(self, *args, **kwargs):",
+     " # Custom position logic here",
+     " if not self.position:",
+     " self.position = (",
+     " 10",
+     " + (",
+     " self.__class__._default_manager.filter(parent_id=self.parent_id)",
+     " .order_by()",
+     " .aggregate(p=Max(\"position\"))[\"p\"]",
+     " or 0",
+     " )",
+     " )",
+     " super().save(*args, **kwargs)"
+    ]
+   ],
+   [
+    "equal",
+    945,
+    946,
+    901,
+    902
+   ],
+   [
+    "replace",
+    946,
+    947,
+    902,
+    903,
+    [
+     " save.alters_data = True"
+    ]
+   ],
+   [
+    "equal",
+    947,
+    948,
+    903,
+    904
+   ],
+   [
+    "replace",
+    948,
+    952,
+    904,
+    908,
+    [
+     " @admin.register(Category)",
+     " class CategoryAdmin(TreeAdmin):",
+     " list_display = [*TreeAdmin.list_display, \"name\"]",
+     " position_field = \"position\""
+    ]
+   ],
+   [
+    "equal",
+    952,
+    967,
+    908,
+    923
+   ],
+   [
+    "replace",
+    967,
+    970,
+    923,
+    926,
+    [
+     " ``Meta.ordering`` is; setting ``ordering`` on your ``TreeAdmin`` subclass or",
+     " sorting by clicking a column header still wins, but produces a flat list",
+     " where the indentation and the move controls no longer make sense"
+    ]
+   ],
+   [
+    "equal",
+    970,
+    990,
+    926,
+    946
+   ],
+   [
+    "replace",
+    990,
+    994,
+    946,
+    950,
+    [
+     " class CategoryAdmin(TreeAdmin):",
+     " def is_valid_move(self, request, node, *, parent, after):",
+     " # Only superusers may create new root nodes",
+     " return parent is not None or request.user.is_superuser"
+    ]
+   ],
+   [
+    "equal",
+    994,
+    1004,
+    950,
+    960
+   ],
+   [
+    "replace",
+    1004,
+    1010,
+    960,
+    966,
+    [
+     " class CategoryAdmin(TreeAdmin):",
+     " def get_queryset(self, request):",
+     " qs = super().get_queryset(request)",
+     " if request.user.is_superuser:",
+     " return qs",
+     " return qs.descendants(request.user.root_category, include_self=True)"
+    ]
+   ],
+   [
+    "equal",
+    1010,
+    1011,
+    966,
+    967
+   ],
+   [
+    "replace",
+    1011,
+    1015,
+    967,
+    970,
+    [
+     " def is_valid_move(self, request, node, *, parent, after):",
+     " # Nodes stay inside the user's subtree",
+     " return parent is not None or request.user.is_superuser"
+    ]
+   ],
+   [
+    "equal",
+    1015,
+    1025,
+    970,
+    980
+   ],
+   [
+    "replace",
+    1025,
+    1043,
+    980,
+    998,
+    [
+     " def fill_position(apps, schema_editor):",
+     " ModelWithMPTT = apps.get_model(\"your_app\", \"ModelWithMPTT\")",
+     " db_alias = schema_editor.connection.alias",
+     " position_map = ModelWithMPTT.objects.using(db_alias).annotate(",
+     " lft_rank=Window(",
+     " expression=RowNumber(),",
+     " partition_by=[F(\"parent_id\")],",
+     " order_by=[\"lft\"],",
+     " ),",
+     " ).in_bulk()",
+     " # Update batches of 2000 objects.",
+     " batch_size = 2000",
+     " qs = ModelWithMPTT.objects.all()",
+     " batches = (qs[i : i + batch_size] for i in range(0, qs.count(), batch_size))",
+     " for batch in batches:",
+     " for obj in batch:",
+     " obj.position = position_map[obj.pk].lft_rank",
+     " ModelWithMPTT.objects.bulk_update(batch, [\"position\"])"
+    ]
+   ],
+   [
+    "equal",
+    1043,
+    1044,
+    998,
+    999
+   ],
+   [
+    "replace",
+    1044,
+    1045,
+    999,
+    1000,
+    [
+     " class Migration(migrations.Migration):"
+    ]
+   ],
+   [
+    "equal",
+    1045,
+    1046,
+    1000,
+    1001
+   ],
+   [
+    "replace",
+    1046,
+    1047,
+    1001,
+    1002,
+    [
+     " dependencies = [...]"
+    ]
+   ],
+   [
+    "equal",
+    1047,
+    1048,
+    1002,
+    1003
+   ],
+   [
+    "replace",
+    1048,
+    1054,
+    1003,
+    1009,
+    [
+     " operations = [",
+     " migrations.RunPython(",
+     " code=fill_position,",
+     " reverse_code=migrations.RunPython.noop,",
+     " )",
+     " ]"
+    ]
+   ],
+   [
+    "equal",
+    1054,
+    1072,
+    1009,
+    1027
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "59910ce3dc6f+2": {
+  "fn": "Raktim94/orderrestro",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "OrderRestro logo"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    3,
+    [
+     "Evening service in an independent restaurant"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    12,
+    3,
+    10
+   ],
+   [
+    "replace",
+    12,
+    13,
+    10,
+    11,
+    [
+     "Designed, built and maintained by **Raktim Ranjit**"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    23,
+    12,
+    21,
+    [
+     "License: AGPL v3",
+     "Node",
+     "pnpm",
+     "TypeScript",
+     "NestJS",
+     "Next.js",
+     "CasaOS / ZimaOS",
+     "PRs welcome",
+     "Sponsor"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    21,
+    22
+   ],
+   [
+    "replace",
+    24,
+    25,
+    22,
+    23,
+    [
+     "Powered by SendLayer"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    23,
+    24
+   ],
+   [
+    "replace",
+    26,
+    27,
+    24,
+    25,
+    [
+     "**Live demo** · **Website** · **Tutorial** · **Discussions** · **Case study**"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    25,
+    26
+   ],
+   [
+    "replace",
+    28,
+    32,
+    26,
+    28,
+    [
+     " Visit the OrderRestro website",
+     " Get OrderRestro on Google Play"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    28,
+    29
+   ],
+   [
+    "replace",
+    33,
+    36,
+    29,
+    30,
+    [
+     " Raktim94/orderrestro | Trendshift"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    30,
+    31
+   ],
+   [
+    "replace",
+    37,
+    40,
+    31,
+    32,
+    [
+     " OrderRestro overview with a sample screen"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    32,
+    33
+   ],
+   [
+    "replace",
+    41,
+    53,
+    33,
+    41,
+    [
+     "Install ·",
+     "Features ·",
+     "Screenshots ·",
+     "Quick start ·",
+     "Documentation ·",
+     "Contributing ·",
+     "Support ·",
+     "Roadmap"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    58,
+    41,
+    46
+   ],
+   [
+    "replace",
+    58,
+    59,
+    46,
+    47,
+    [
+     "- **Contributors.** Every pull request, translation, bug report and review shaped this release. See CONTRIBUTORS.md."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    61,
+    47,
+    49
+   ],
+   [
+    "replace",
+    61,
+    62,
+    49,
+    50,
+    [
+     "If OrderRestro is useful to you, please **star the repository** and share it with someone who runs a restaurant. More stars mean more restaurants, cafés and food trucks can use it for free."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    74,
+    50,
+    62
+   ],
+   [
+    "replace",
+    74,
+    75,
+    62,
+    63,
+    [
+     "Independent restaurants, cafes, food trucks, cloud kitchens and small multi-branch groups that want a restaurant POS with no subscription and are comfortable installing and maintaining it (or having someone do it). If you want a vendor to host, support and update everything, a hosted commercial product may suit you better; see the comparisons."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    79,
+    63,
+    67
+   ],
+   [
+    "replace",
+    79,
+    80,
+    67,
+    68,
+    [
+     "- **No accounting-software connectors** and **no weighing-scale or label-printer hardware support** yet. See the roadmap."
+    ]
+   ],
+   [
+    "equal",
+    80,
+    81,
+    68,
+    69
+   ],
+   [
+    "replace",
+    81,
+    82,
+    69,
+    70,
+    [
+     "- **You run it.** Installing, backing up and updating the server is your job. Support is community and maintainer support through Discussions and issues; no paid support plan or service-level agreement is offered here."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    88,
+    70,
+    76
+   ],
+   [
+    "replace",
+    88,
+    102,
+    76,
+    90,
+    [
+     "|Where|How|",
+     "|---|---|",
+     "|**Android phone or tablet**|Google Play (`com.nodedr.orderrestro`)|",
+     "|**Ubuntu / Debian server** (amd64, arm64)|`curl -fsSL https://orderrestro.nodedr.com/install-linux.sh \\|sudo bash`, then open `http://<server>:1995`|",
+     "|**Linux, macOS or WSL2 with Docker**|`git clone https://github.com/Raktim94/orderrestro.git && cd orderrestro && ./install.sh`|",
+     "|**Docker, no clone**|`curl -fsSL https://raw.githubusercontent.com/Raktim94/orderrestro/master/scripts/quickstart.sh \\|bash`, or pull `ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.56.0` and `ghcr.io/raktim94/nodedr-restaurant-pos-web:1.56.0` (amd64, arm64)|",
+     "|**CasaOS / ZimaOS**|App Store, **Install a customized app**, then paste `https://raw.githubusercontent.com/Raktim94/orderrestro/master/casaos/docker-compose.yml` (steps)|",
+     "|**TrueNAS**|Apps, Discover Apps, search `OrderRestro` (community train)|",
+     "|**Runtipi, Umbrel, Portainer**|Community store or template from orderrestro-app-stores|",
+     "|**CapRover**|Third-party store `https://raktim94.github.io/one-click-apps` (version 1.48.1 or newer)|",
+     "|**Dokploy**|Template `orderrestro` (Dokploy/templates#1523)|",
+     "|**Cosmos Cloud, Easypanel**|Templates under review: cosmos-servapps-official#355, easypanel-io/templates#1767|",
+     "|**Windows 10 / 11**|Microsoft Store, or `winget install --id 9NRG9BVFCMN5 --source msstore` (details)|",
+     "|**Downloads and checksums**|Latest release: `.deb` for amd64 and arm64 with `.sha256` files|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    90,
+    91
+   ],
+   [
+    "replace",
+    103,
+    104,
+    91,
+    92,
+    [
+     "When the server is running, open it in a browser and create your restaurant at `/signup`. First-run setup asks for a setup token that only the server operator can read; see docs/FIRST-RUN-SETUP.md."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    107,
+    92,
+    95
+   ],
+   [
+    "replace",
+    107,
+    108,
+    95,
+    96,
+    [
+     "The website kit builds an ordering website with table booking. Install OrderRestro, paste one prompt into Claude Code, Codex or OpenCode, and the agent builds the site, connects it, loads your menu through MCP and places a test order. You need a Linux VPS and an AI model; a free one is enough."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    113,
+    96,
+    101
+   ],
+   [
+    "replace",
+    113,
+    114,
+    101,
+    102,
+    [
+     "Then tell your agent: *\"Read https://raw.githubusercontent.com/Raktim94/orderrestro/master/website-kit/PROMPT.md and follow it to set up my restaurant.\"* It asks for your restaurant name, logo and Google Business Profile. The kit includes two Next.js templates (restaurant and café) and provisioning scripts. Read the walkthrough."
+    ]
+   ],
+   [
+    "equal",
+    114,
+    115,
+    102,
+    103
+   ],
+   [
+    "replace",
+    115,
+    118,
+    103,
+    106,
+    [
+     "|Saffron Table (restaurant template)|Marigold Cafe (café template)|",
+     "|---|---|",
+     "|Saffron Table|Marigold Cafe|"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    121,
+    106,
+    109
+   ],
+   [
+    "replace",
+    121,
+    122,
+    109,
+    110,
+    [
+     "Point your agent at `prompts/AI_INTEGRATION_PROMPT.md` for the verified endpoints, scopes, server-side Next.js pattern, MCP setup and test checklist. See also `AGENTS.md` and `llms.txt`."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    125,
+    110,
+    113
+   ],
+   [
+    "replace",
+    125,
+    126,
+    113,
+    114,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    127,
+    114,
+    115
+   ],
+   [
+    "replace",
+    127,
+    131,
+    115,
+    119,
+    [
+     "|Full walkthrough, 17 minutes|Mobile app tutorial|",
+     "|**Full walkthrough** (17 min): setup, menu pricing, orders, kitchen service and reports.|**Mobile app tutorial**: the latest tour of the phone app.|",
+     "|Android phone app, 10 minutes|Stock Journal, 6 minutes|",
+     "|**Run your restaurant from your phone** (10 min): the Android app.|**Stock Journal** (6 min): record stock, production and waste.|"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    132,
+    119,
+    120
+   ],
+   [
+    "replace",
+    132,
+    133,
+    120,
+    121,
+    [
+     "The videos use sample data and a synthetic voice. They are also on the website."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    136,
+    121,
+    124
+   ],
+   [
+    "replace",
+    136,
+    137,
+    124,
+    125,
+    [
+     "OrderRestro covers 20 product modules. The full field-level detail is in `ROADMAP.md`."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    125,
+    126
+   ],
+   [
+    "replace",
+    138,
+    139,
+    126,
+    127,
+    [
+     "||Module|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    140,
+    127,
+    128
+   ],
+   [
+    "replace",
+    140,
+    160,
+    128,
+    148,
+    [
+     "|1|**POS and billing**|Dine-in and takeaway, bill merge, split by guest (by line or quantity), several payment methods on one bill, multi-region tax, discounts, gift cards, tips, refunds. See docs/SPLIT-BILLING.md.|",
+     "|2|**Tables and reservations**|Visual floor plan with saved layouts, bulk table tools, booking, waitlist, QR and NFC table ordering protected by a live table code that staff open, table transfer, paging buzzers.|",
+     "|3|**Kitchen display (KDS)**|Live display, KOTs, multi-station routing, course firing, prep tracking, performance reports.|",
+     "|4|**Menu**|Categories, modifier groups, combos, seasonal menus, availability scheduling, pause a dish until a return time.|",
+     "|5|**Inventory and stores**|Edit or delete any stock item (location, unit, cost, reorder level), stock journal, daily production with manufacturing cost per unit, stock take, shopping list, expiry, stock areas and transfers, purchase orders, suppliers, goods receipts, waste, batch and lot tracking.|",
+     "|6|**Procurement**|Vendor quotations, purchase requests and orders, invoices, supplier payments, supplier performance, purchase returns with supplier credit, price-variance check. See docs/PROCUREMENT.md.|",
+     "|7|**CRM and loyalty**|Customer profiles, loyalty points, referral rewards, memberships, gift vouchers, feedback, visit history.|",
+     "|8|**Staff**|Accounts and roles, attendance (also offline on the phone), shift scheduling, leave, payroll from clocked hours with overtime and late rules, tip pool split by hours.|",
+     "|9|**Accounting**|Expenses, nightly cash close with variance, profit and loss, balance sheet, budgets against actuals, bank reconciliation, tax summary by rate.|",
+     "|10|**Delivery**|Zones by pincode, fee, minimum and ETA, driver assignment, status flow, a customer tracking link, platform orders by signed webhook. See docs/DELIVERY-TRACKING.md.|",
+     "|11|**Online ordering**|QR table ordering with modifiers, pay at the register or on the phone, call waiter, request bill, ratings after a paid order, click and collect, scheduled orders.|",
+     "|12|**Branches**|Branch switcher, cross-branch overview, branch-to-branch stock transfers.|",
+     "|13|**Analytics**|Live dashboard and 18 reports with print, CSV, Excel and PDF export, plus scheduled report emails.|",
+     "|14|**Marketing**|Coupons, happy-hour discounts, email, SMS and WhatsApp campaigns with opt-out.|",
+     "|15|**Finance**|Cash closing, approved expenses with an audit trail, petty cash box, monthly budgets. See docs/FINANCE.md.|",
+     "|16|**Maintenance**|Equipment register and service schedules with overdue flags.|",
+     "|17|**Documents**|SOPs, contracts, recipes and purchase paperwork with attachments.|",
+     "|18|**Security**|RBAC, audit log, two-factor sign-in with recovery codes, backup and restore, session expiry, PIN login.|",
+     "|19|**Integrations**|UPI QR payments, customer-facing second screen, USB ESC/POS printing and cash drawer, signed webhooks, SMTP email, REST and Swagger, an API and MCP server, payment gateways by country (docs), and accounting export (docs).|",
+     "|20|**Admin**|Restaurant and branch settings, per-branch tax regime, UPI payee, roles and permissions.|"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    165,
+    148,
+    153
+   ],
+   [
+    "replace",
+    165,
+    166,
+    153,
+    154,
+    [
+     "**1.56.0.** Phone app 1.56.0 (clearer first run, discounts, table join, split by item, offline selling), kitchen stations settings, branch paper width for bills, KOTs and kiosk tickets, more reliable AI answers, a compact MCP endpoint, and refreshed dependencies. Changelog."
+    ]
+   ],
+   [
+    "equal",
+    166,
+    167,
+    154,
+    155
+   ],
+   [
+    "replace",
+    167,
+    168,
+    155,
+    156,
+    [
+     "**1.55.3.** Security hardening: the page security policy is now enforced by default (CSP_REPORT_ONLY=true to go back), table status and modifier-group updates are validated per branch, and a sync SQL identifier fix. No database changes. Changelog."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    156,
+    157
+   ],
+   [
+    "replace",
+    169,
+    170,
+    157,
+    158,
+    [
+     "**1.55.2.** Dashboard quick-action console warning fixed, and AI agents (MCP) get three read-only stock tools (stock items, low stock, suppliers). No database changes. Changelog."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    158,
+    159
+   ],
+   [
+    "replace",
+    171,
+    172,
+    159,
+    160,
+    [
+     "**1.55.1.** Add a branch from the branch switcher (optional menu copy), an Availability-by-branch switch on the Menu page, a kiosk Starting language box, optional iframe embedding of the table-ordering page for sites you list, and the split-payment hint no longer re-splits the remaining balance. No database changes. Changelog."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    173,
+    160,
+    161
+   ],
+   [
+    "replace",
+    173,
+    174,
+    161,
+    162,
+    [
+     "**1.54.1.** Reports name the tax after the branch (Sales Tax, VAT, IVA); the POS cart subtotal on tax-exclusive menus now says it includes tax. No migrations. Changelog."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    162,
+    163
+   ],
+   [
+    "replace",
+    175,
+    176,
+    163,
+    164,
+    [
+     "**1.54.0.** AI agents can run an order from creation to payment over MCP; the Integration API gains an orders list, cancel, webhook subscriptions and a public OpenAPI file; M-Pesa guest payment. Three additive migrations; update straight from 1.53.0. Changelog."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    177,
+    164,
+    165
+   ],
+   [
+    "replace",
+    177,
+    178,
+    165,
+    166,
+    [
+     "**1.53.0.** Edit and delete stock items, validated update bodies, restaurant currency on the dashboard, rate-limited public menu endpoints and 500-row list caps. Changelog."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    166,
+    167
+   ],
+   [
+    "replace",
+    179,
+    180,
+    167,
+    168,
+    [
+     "**1.52.0.** Per-line kitchen notes, reorder a previous bill, per-table order history, dietary, preparation, spice, cost and SKU fields on menu items, modifiers and combos in the website kit, and accessible icon buttons. One additive migration; update straight from 1.51.0. Changelog."
+    ]
+   ],
+   [
+    "equal",
+    180,
+    181,
+    168,
+    169
+   ],
+   [
+    "replace",
+    181,
+    182,
+    169,
+    170,
+    [
+     "**1.51.0.** Midtrans, Xendit, Square, KOMOJU and YooKassa gateways. No migrations. Changelog."
+    ]
+   ],
+   [
+    "equal",
+    182,
+    183,
+    170,
+    171
+   ],
+   [
+    "replace",
+    183,
+    184,
+    171,
+    172,
+    [
+     "**1.50.0.** Gateways by country (Razorpay, Cashfree, Stripe, Mercado Pago, OpenPix, Mollie, Moyasar, iyzico), Pix, SEPA and QRIS payment QR codes, idempotent reservations and a refreshed interface. Changelog."
+    ]
+   ],
+   [
+    "equal",
+    184,
+    185,
+    172,
+    173
+   ],
+   [
+    "replace",
+    185,
+    186,
+    173,
+    174,
+    [
+     "**1.49.0.** Phone-first customer lookup at the till, duplicate customer merge, service charge, moving items between open bills and a counter mode with print-first bills. Changelog."
+    ]
+   ],
+   [
+    "equal",
+    186,
+    187,
+    174,
+    175
+   ],
+   [
+    "replace",
+    187,
+    188,
+    175,
+    176,
+    [
+     "**1.48.0.** Kitchen courses, reservation confirmations and deposits, selling by weight, per-diner allergy notes and USB thermal printing on Windows. Changelog."
+    ]
+   ],
+   [
+    "equal",
+    188,
+    189,
+    176,
+    177
+   ],
+   [
+    "replace",
+    189,
+    190,
+    177,
+    178,
+    [
+     "Every release is documented in `docs/` as `CHANGELOG-<version>.md`."
+    ]
+   ],
+   [
+    "equal",
+    190,
+    193,
+    178,
+    181
+   ],
+   [
+    "replace",
+    193,
+    194,
+    181,
+    182,
+    [
+     "The same images as the website, taken from a current install with a small sample restaurant."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    197,
+    182,
+    185
+   ],
+   [
+    "replace",
+    197,
+    198,
+    185,
+    186,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    199,
+    186,
+    187
+   ],
+   [
+    "replace",
+    199,
+    209,
+    187,
+    197,
+    [
+     "|Dashboard|Point of sale|",
+     "|Dashboard|Point of sale|",
+     "|Kitchen display|Tables|",
+     "|Kitchen display with live timers|Floor view and tables|",
+     "|Orders|Reservations|",
+     "|Orders|Reservations|",
+     "|Menu|Inventory|",
+     "|Menu management|Inventory|",
+     "|Customers|Reports|",
+     "|Customers and loyalty|Reports|"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    212,
+    197,
+    200
+   ],
+   [
+    "replace",
+    212,
+    213,
+    200,
+    201,
+    [
+     "|||||"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    201,
+    202
+   ],
+   [
+    "replace",
+    214,
+    216,
+    202,
+    204,
+    [
+     "|Sell|Tables|Pay by UPI|Sales offline|",
+     "|Sell|Tables|Pay by UPI|Sales kept offline|"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    217,
+    204,
+    205
+   ],
+   [
+    "replace",
+    217,
+    219,
+    205,
+    206,
+    [
+     " More app screens "
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    206,
+    207
+   ],
+   [
+    "replace",
+    220,
+    221,
+    207,
+    208,
+    [
+     "||||"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    222,
+    208,
+    209
+   ],
+   [
+    "replace",
+    222,
+    226,
+    209,
+    211,
+    [
+     "|POS|Kitchen|Orders|",
+     "|Dashboard|Inventory|Reports|"
+    ]
+   ],
+   [
+    "equal",
+    226,
+    229,
+    211,
+    214
+   ],
+   [
+    "replace",
+    229,
+    230,
+    214,
+    215,
+    [
+     "OrderRestro is a restaurant management system for restaurants, cafés, bakeries, fast food, fine dining, bars, food courts, cloud kitchens and multi-branch chains. Postgres, the API and the web app run on one server on the restaurant's own network, so order-taking, billing, the kitchen display and printing continue with the internet unplugged. It is a sister project to `nodedr-pos`, the retail POS, and shares its authentication model, receipt rendering and ESC/POS printing. It has its own codebase because restaurant floor, kitchen and reservation workflows differ from retail billing. See `PROJECT.md`."
+    ]
+   ],
+   [
+    "equal",
+    230,
+    238,
+    215,
+    223
+   ],
+   [
+    "replace",
+    238,
+    239,
+    223,
+    224,
+    [
+     "- **CasaOS and ZimaOS.** Pre-built amd64 and arm64 images are on GHCR. See `casaos/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    239,
+    244,
+    224,
+    229
+   ],
+   [
+    "replace",
+    244,
+    245,
+    229,
+    230,
+    [
+     "Windows tills can use a native client instead of a browser tab. The MSIX package in `windows/msix/` wraps the web UI in WebView2 (no Electron, no bundled Chromium). It can run the whole server on the same PC or connect to an existing one. The build, package, install and upgrade steps are verified on every push by GitHub Actions on a Windows runner."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    248,
+    230,
+    233
+   ],
+   [
+    "replace",
+    248,
+    251,
+    233,
+    234,
+    [
+     " Terminal animation: clone the repository and run install.sh"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    258,
+    234,
+    241
+   ],
+   [
+    "replace",
+    258,
+    259,
+    241,
+    242,
+    [
+     "This installs the `nodedr-orderrestro` package, which runs in Docker and installs Docker if it is missing. OrderRestro opens on port 1995. Direct downloads and checksums are on the releases page."
+    ]
+   ],
+   [
+    "equal",
+    259,
+    272,
+    242,
+    255
+   ],
+   [
+    "replace",
+    272,
+    273,
+    255,
+    256,
+    [
+     "**macOS** with Homebrew:"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    280,
+    256,
+    263
+   ],
+   [
+    "replace",
+    280,
+    281,
+    263,
+    264,
+    [
+     "**Windows 10 / 11** with winget:"
+    ]
+   ],
+   [
+    "equal",
+    281,
+    294,
+    264,
+    277
+   ],
+   [
+    "replace",
+    294,
+    295,
+    277,
+    278,
+    [
+     "`install.sh` creates a `.env` with random secrets if none exists, builds the backend and web images, starts the stack and waits up to 90 seconds for the backend to report healthy. It is safe to re-run. Run `./install.sh --help` for options."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    323,
+    278,
+    306
+   ],
+   [
+    "replace",
+    323,
+    324,
+    306,
+    307,
+    [
+     "Coding conventions and the pull request process are in `CONTRIBUTING.md`."
+    ]
+   ],
+   [
+    "equal",
+    324,
+    334,
+    307,
+    317
+   ],
+   [
+    "replace",
+    334,
+    335,
+    317,
+    318,
+    [
+     "The screenshot-guided tutorial walks through sign-up, setup, daily service and management tools with 56 screenshots."
+    ]
+   ],
+   [
+    "equal",
+    335,
+    342,
+    318,
+    325
+   ],
+   [
+    "replace",
+    342,
+    347,
+    325,
+    328,
+    [
+     " Open the full tutorial ",
+     " &nbsp; · &nbsp;",
+     " Download the user manual"
+    ]
+   ],
+   [
+    "equal",
+    347,
+    366,
+    328,
+    347
+   ],
+   [
+    "replace",
+    366,
+    367,
+    347,
+    348,
+    [
+     "Direct accounting-software and delivery-platform connectors, weighing-scale and label printers, and a SQLite edition. See the roadmap."
+    ]
+   ],
+   [
+    "equal",
+    367,
+    370,
+    348,
+    351
+   ],
+   [
+    "replace",
+    370,
+    371,
+    351,
+    352,
+    [
+     "|Layer|Choice|"
+    ]
+   ],
+   [
+    "equal",
+    371,
+    372,
+    352,
+    353
+   ],
+   [
+    "replace",
+    372,
+    383,
+    353,
+    364,
+    [
+     "|Monorepo|pnpm workspaces and Turborepo|",
+     "|Backend|NestJS (TypeScript), REST `/api/v1`, Swagger at `/api/docs`|",
+     "|Database|PostgreSQL with Prisma|",
+     "|Realtime|Socket.IO for tables, kitchen tickets and QR-order status|",
+     "|Frontend|Next.js (App Router), TypeScript, Tailwind v4|",
+     "|UI|shadcn/ui on Base UI primitives, with the source in this repository|",
+     "|Data and forms|TanStack Query and Table, React Hook Form, Zod schemas shared with the backend through `packages/types`|",
+     "|Charts and drag and drop|Recharts, dnd-kit|",
+     "|Internationalisation|Client-side context in `apps/web/lib/i18n`|",
+     "|Auth|JWT in an httpOnly cookie, PIN quick-switch, optional TOTP two-factor|",
+     "|Containers|Docker and Docker Compose|"
+    ]
+   ],
+   [
+    "equal",
+    383,
+    384,
+    364,
+    365
+   ],
+   [
+    "replace",
+    384,
+    385,
+    365,
+    366,
+    [
+     "The reasoning behind each choice is in `ARCHITECTURE.md`."
+    ]
+   ],
+   [
+    "equal",
+    385,
+    405,
+    366,
+    386
+   ],
+   [
+    "replace",
+    405,
+    406,
+    386,
+    387,
+    [
+     "|Doc|Contents|"
+    ]
+   ],
+   [
+    "equal",
+    406,
+    407,
+    387,
+    388
+   ],
+   [
+    "replace",
+    407,
+    424,
+    388,
+    405,
+    [
+     "|`PROJECT.md`|Vision, product principles and the 20-module scope|",
+     "|`ARCHITECTURE.md`|Technology decisions and reasoning|",
+     "|`ROADMAP.md`|Phased plan with checkboxes for current status|",
+     "|`DESIGN_SYSTEM.md`|Visual language, tokens, type scale and components|",
+     "|`TUTORIAL.md`|Screenshot-guided first-run and daily-use walkthrough|",
+     "|`docs/CUSTOMER-DUES.md`|Part payments, credit bills, dues and WhatsApp reminders|",
+     "|`docs/IMPORT.md`|Bulk import of menu and ingredients from CSV|",
+     "|`docs/KIOSK-AND-KDS.md`|Self-service kiosk and kitchen display tablet setup|",
+     "|`docs/integrations-api.md`|Integration REST API and MCP server for AI clients|",
+     "|`docs/verifactu.md`|Spain VERI*FACTU invoice records and AEAT reporting|",
+     "|`docs/sendlayer-email.md`|Optional transactional email with SendLayer|",
+     "|`docs/staff-access-tutorial.html` (PDF)|Departments, per-person access and install steps for every platform|",
+     "|`casaos/README.md`|CasaOS and ZimaOS install and image publishing|",
+     "|`windows/msix/README.md`|Windows desktop client|",
+     "|`ACCESSIBILITY.md`|WCAG 2.1 AA target and implementation notes|",
+     "|`COMPLIANCE-INDIA.md`|DPDP Act 2023, IT Rules, GST invoicing and CCPA guidance|",
+     "|`SECURITY.md` and `SECURITY-AUDIT-REPORT.md`|Reporting a vulnerability and the audit findings with fixes|"
+    ]
+   ],
+   [
+    "equal",
+    424,
+    426,
+    405,
+    407
+   ],
+   [
+    "replace",
+    426,
+    431,
+    407,
+    408,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    431,
+    432,
+    408,
+    409
+   ],
+   [
+    "replace",
+    432,
+    441,
+    409,
+    410,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    441,
+    442,
+    410,
+    411
+   ],
+   [
+    "replace",
+    442,
+    453,
+    411,
+    412,
+    [
+     "Copyright © 2026 Raktim Ranjit. Licensed under the GNU Affero General Public License v3.0. You are free to self-host, use and modify OrderRestro for your restaurant or business. If you run a modified version as a network service for others, you must make your modified source available to those users under the same licence. A commercial licence is available on request for use without the AGPL obligations. The NodeDR OrderRestro name and logo are not covered by the AGPL. See `MAINTAINERS.md` for maintainers."
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "e151a09442ab+2": {
+  "fn": "AlexMollard/Ironvellum",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Ironvellum app icon"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Ironvellum "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    11,
+    4,
+    7,
+    [
+     " Train hard. Log every set. Watch the work add up. ",
+     " A free strength training app for Android that plans your week, scores what you actually lift and shows what is working. ",
+     " Pull-ups to deadlifts, bodyweight to barbell. No account, signal or subscription needed."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    7,
+    8
+   ],
+   [
+    "replace",
+    12,
+    16,
+    8,
+    10,
+    [
+     " Get it on F-Droid",
+     " Get it on Obtainium"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    10,
+    11
+   ],
+   [
+    "replace",
+    17,
+    21,
+    11,
+    13,
+    [
+     " Android 10 or newer · GPL-3.0-or-later · All features · Web dashboard · Releases ",
+     " F-Droid and GitHub builds are signed with different keys, so pick one. To switch, set up automatic backup in Settings and tap Back up now (it includes photos), then uninstall and reinstall. "
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    13,
+    14
+   ],
+   [
+    "replace",
+    22,
+    28,
+    14,
+    18,
+    [
+     " Today: the day",
+     " A live workout: top set, back-offs, rest timer and effort chips",
+     " A lift page: PR, estimated 1RM and its strength chart",
+     " The weekly recap against last week"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    42,
+    18,
+    32
+   ],
+   [
+    "replace",
+    42,
+    45,
+    32,
+    33,
+    [
+     " Line drawings of a pull-up, push-up, back squat, weighted dip and deadlift"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    50,
+    33,
+    38
+   ],
+   [
+    "replace",
+    50,
+    51,
+    38,
+    39,
+    [
+     "Signing in is optional. It syncs your training record and adds friends, groups and the web dashboard. Raw body measurements, Health Connect data and progress photos are never uploaded; your private web pages carry only strength estimates derived from your measurements. The privacy policy has the details."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    39,
+    40
+   ],
+   [
+    "replace",
+    52,
+    53,
+    40,
+    41,
+    [
+     "You can also host the backend yourself with one command, or build the app with no backend at all."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    56,
+    41,
+    44
+   ],
+   [
+    "replace",
+    56,
+    62,
+    44,
+    45,
+    [
+     " The web dashboard"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    45,
+    46
+   ],
+   [
+    "replace",
+    63,
+    64,
+    46,
+    50,
+    [
+     " The web friends feed with example lifters: workout cards, PRs, muscles worked, reactions and comments",
+     " The web routines page with example data: the week",
+     "",
+     "Sign in at **app.ironvellum.org** to read your synced workouts, lifts, trends and routines on a bigger screen, and to keep up with friends and your group. Only you can see your private training pages, and you choose who sees the workouts you share. Logging and editing stay in the app."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    69,
+    50,
+    55
+   ],
+   [
+    "replace",
+    69,
+    70,
+    55,
+    56,
+    [
+     "For a live connection, you can run your own copy of the optional MCP server; there is no public one yet. It reads only the synced training you allow and can suggest workouts, never save them."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    73,
+    56,
+    59
+   ],
+   [
+    "replace",
+    73,
+    74,
+    59,
+    60,
+    [
+     "|Guide|Covers|"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    60,
+    61
+   ],
+   [
+    "replace",
+    75,
+    84,
+    61,
+    70,
+    [
+     "|Features|Everything the app does, by area|",
+     "|Glossary|Every word the app shows, plain and themed|",
+     "|Development|Building from source, the stack and the local test gate|",
+     "|Self-hosting|Running your own backend, HTTPS and backups|",
+     "|Web dashboard|How the dashboard works and how to deploy it|",
+     "|Training file format|The files shared with AI apps and other tools|",
+     "|Design|The look, themes and components|",
+     "|Roadmap|What is planned next|",
+     "|Costs|What the shared cloud costs and how it is funded|"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    86,
+    70,
+    72
+   ],
+   [
+    "replace",
+    86,
+    91,
+    72,
+    73,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    73,
+    74
+   ],
+   [
+    "replace",
+    92,
+    94,
+    74,
+    75,
+    [
+     "Free software under the GPL-3.0-or-later. Exercise art comes from Open Exercise Art (CC BY-SA 4.0). Other credits are in ART_ATTRIBUTION.md and THIRD_PARTY_NOTICES.md."
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "dd7e56a87b75+2": {
+  "fn": "eric-cielo/moflo",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "MoFlo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    1,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "**Website** · npm · GitHub"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    38,
+    7,
+    36
+   ],
+   [
+    "replace",
+    38,
+    39,
+    36,
+    37,
+    [
+     "Run it on day one in any new project, any time Claude feels off, or as a periodic health check. Outside of the core install, this is the most impactful thing moflo offers — full details in the **`/eldar`** section further down."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    50,
+    37,
+    48
+   ],
+   [
+    "replace",
+    50,
+    56,
+    48,
+    54,
+    [
+     " - **SONA** (Self-Optimizing Neural Architecture) — learns from task trajectories",
+     " - **MicroLoRA** — fast rank-2 weight adaptations from successful patterns",
+     " - **EWC++** (Elastic Weight Consolidation) — prevents catastrophic forgetting across sessions",
+     " - **HNSW Vector Search** — fast nearest-neighbor search over your knowledge base",
+     " - **Trajectory Persistence** — outcomes survive across sessions",
+     " - All local, no GPU, no API keys, no external services."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    58,
+    54,
+    56
+   ],
+   [
+    "replace",
+    58,
+    59,
+    56,
+    57,
+    [
+     "- **Your model, everywhere** — Agents use the model you chose in Claude. MoFlo never switches it. The one exception is review size, see Models."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    66,
+    57,
+    64
+   ],
+   [
+    "replace",
+    66,
+    67,
+    64,
+    65,
+    [
+     "|Feature|What It Does|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    65,
+    66
+   ],
+   [
+    "replace",
+    68,
+    79,
+    66,
+    77,
+    [
+     "|**Semantic Memory**|384-dim domain-aware embeddings. Store knowledge, search it instantly.|",
+     "|**Reflection**|Distills durable lessons from your sessions into searchable memory — automatically (auto-meditate), or on demand with `/meditate`.|",
+     "|**Cross-Install Sharing**|Durable `learnings` follow you across git worktrees **automatically** (no setup) — and across your own machines or a whole team via `flo memory sync` or a git-tracked artifact. Structural namespaces stay local. Full documentation →|",
+     "|**Code Navigation**|Indexes your codebase structure so Claude can answer \"where does X live?\" without Glob/Grep.|",
+     "|**Guidance Indexing**|Chunks your project docs (`.claude/guidance/`, `docs/`) and makes them searchable.|",
+     "|**Gates**|Enforces memory-first and task-creation patterns via Claude Code hooks. Prevents Claude from skipping steps.|",
+     "|**Spell Engine**|Define multi-step automations as YAML — shell commands, agent spawns, conditionals, loops, memory ops. Full documentation →|",
+     "|**`/flo` Skill**|Execute GitHub issues through a full process: research → enhance → implement → test → simplify → PR. (Also available as `/fl`.)|",
+     "|**Spec-Driven Development**|`/flo -sd` runs a spec → plan → implement → verify cycle with memory-indexed artifacts. Opt-in, but once armed **both halves are enforced**: an implement gate blocks source edits until the plan is reviewed, and verify-before-done gates the PR. Human review is optional (`sdd.human_checkpoints`, off by default); spec+plan auto-embed into the PR body (`embed_in_pr`), or point `sdd.specs_dir` at a tracked path. Details →|",
+     "|**Context Tracking**|Monitors context window usage (FRESH → MODERATE → DEPLETED → CRITICAL) and advises accordingly.|",
+     "|**Cross-Platform**|Works on macOS, Linux, and Windows.|"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    91,
+    77,
+    89
+   ],
+   [
+    "replace",
+    91,
+    92,
+    89,
+    90,
+    [
+     "|What|Directories it checks|Default if none found|"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    90,
+    91
+   ],
+   [
+    "replace",
+    93,
+    97,
+    91,
+    95,
+    [
+     "|**Guidance**|`.claude/guidance`, `docs/guides`, `docs`, `architecture`, `adr`, `.cursor/rules`|`.claude/guidance`|",
+     "|**Source code**|`src`, `packages`, `lib`, `app`, `apps`, `services`, `server`, `client`|`src`|",
+     "|**Tests**|`tests`, `test`, `__tests__`, `spec`, `e2e`, plus `__tests__` dirs inside `src/`|`tests`|",
+     "|**Languages**|Scans detected source dirs for file extensions|`.ts`, `.tsx`, `.js`, `.jsx`|"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    100,
+    95,
+    98
+   ],
+   [
+    "replace",
+    100,
+    101,
+    98,
+    99,
+    [
+     "|Generated File|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    99,
+    100
+   ],
+   [
+    "replace",
+    102,
+    107,
+    100,
+    105,
+    [
+     "|`moflo.yaml`|Project config with detected guidance/code locations|",
+     "|`.claude/settings.json`|Gate hooks for Claude Code|",
+     "|`.claude/skills/flo/`|The `/flo` issue execution skill (also `/fl`)|",
+     "|`CLAUDE.md` section|Teaches Claude how to use MoFlo|",
+     "|`.gitignore` entries|Excludes MoFlo state directories|"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    162,
+    105,
+    160
+   ],
+   [
+    "replace",
+    162,
+    167,
+    160,
+    161,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    175,
+    161,
+    169
+   ],
+   [
+    "replace",
+    175,
+    181,
+    169,
+    170,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    203,
+    170,
+    192
+   ],
+   [
+    "replace",
+    203,
+    204,
+    192,
+    193,
+    [
+     "|Index|Content|What it produces|Namespace|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    205,
+    193,
+    194
+   ],
+   [
+    "replace",
+    205,
+    208,
+    194,
+    197,
+    [
+     "|**Guidance**|Markdown files in your guidance directories (`.claude/guidance/`, `docs/`, etc.)|Chunked text with 384-dim semantic embeddings — enables natural-language search across your project documentation|`guidance`|",
+     "|**Code map**|Source files in your code directories (`src/`, `packages/`, etc.)|Structural index of exports, classes, functions, and types — enables \"where does X live?\" navigation without Glob/Grep|`code-map`|",
+     "|**Tests**|Test files matching configured patterns (`*.test.*`, `*.spec.*`)|Reverse mapping from test files to their source targets — enables \"what tests cover X?\" lookups|`tests`|"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    272,
+    197,
+    261
+   ],
+   [
+    "replace",
+    272,
+    273,
+    261,
+    262,
+    [
+     "|You want to share across…|Use|How|"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    262,
+    263
+   ],
+   [
+    "replace",
+    274,
+    278,
+    263,
+    267,
+    [
+     "|Git worktrees / Conductor workspaces (same machine)|**Automatic** — nothing to set|Learnings converge across worktrees at session-start (stored at `<git-common-dir>/moflo/durable.db`). Override with `memory.durable_path`; opt out with `memory.worktree_sharing: false`|",
+     "|Your own laptop + desktop + CI|`flo memory sync --to/--from <file>`|Export to a synced folder (Dropbox/iCloud) or a copied file, import on the other machine|",
+     "|A whole team on one repo|`flo memory team-export` → commit `.moflo/shared/learnings/`|Teammates' session-start import-merges it after `git pull` (newest edit wins; one file per entry so concurrent PRs don't conflict; author provenance retained)|",
+     "|A fresh workspace that must be ready fast|`flo memory backup/restore` or `memory.hydrate_from`|Seed a new workspace from a **whole-DB snapshot** so it's searchable on session one — no cold reindex. Safe because each workspace owns its own copy (a one-time restore, not live sharing)|"
+    ]
+   ],
+   [
+    "equal",
+    278,
+    279,
+    267,
+    268
+   ],
+   [
+    "replace",
+    279,
+    280,
+    268,
+    269,
+    [
+     "Verify your setup with `flo doctor -c shared-db` (it warns if you've accidentally pointed at a full `moflo.db` for *live* sharing). Full guide: `moflo-cross-install-memory-sharing.md`."
+    ]
+   ],
+   [
+    "equal",
+    280,
+    287,
+    269,
+    276
+   ],
+   [
+    "replace",
+    287,
+    288,
+    276,
+    277,
+    [
+     "|Gate|What it enforces|When it triggers|Why it matters|"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    289,
+    277,
+    278
+   ],
+   [
+    "replace",
+    289,
+    295,
+    278,
+    284,
+    [
+     "|**Memory-first**|Claude must search the memory database before using Glob, Grep, or Read on guidance files|Before every Glob/Grep call, and before Read calls targeting `.claude/guidance/`|Prevents the AI from re-exploring files it (or a previous session) already indexed. Forces it to check what it knows first, saving tokens and context window.|",
+     "|**TaskCreate-first**|Claude must call TaskCreate before spawning sub-agents via the Task tool|Before every Task (agent spawn) call|Ensures every piece of delegated work is tracked. Prevents runaway agent proliferation where Claude spawns agents without a clear plan.|",
+     "|**Task-status** *(blocks by default)*|The task list Claude opened must reflect reality before the PR — every task closed, deleted, or explicitly acknowledged as deferred|Before `gh pr create`, whenever the session opened tasks and left some open|A stale task list is worse than none: it reports as not-started work that is about to merge. Every other step here is gated on an artifact; this is the one that gates what the *user is shown*. Deliberate deferrals stay legitimate — the block prints a one-command acknowledgement. Set `task_status_gate: warn` to report without blocking, or `off`; `task_create_first: false` disables both halves.|",
+     "|**Context tracking**|Tracks conversation length and warns about context depletion|On every user prompt (UserPromptSubmit hook)|As conversations grow, AI quality degrades. MoFlo tracks interaction count and assigns a bracket (FRESH → MODERATE → DEPLETED → CRITICAL), advising Claude to checkpoint progress or start a fresh session before quality drops.|",
+     "|**Verify-before-done** *(on by default)*|Claude must verify the change end-to-end (the `/verify` skill) before `gh pr create`|Before `gh pr create` (docs-only diffs exempt)|Enforces \"prove it works before done.\" On by default since #1294 (`/flo` delegates to `/verify` and reuses its test run — no double verify). Opt out with `verify_before_done: false` or `--no-verify`. Pairs with the Spec-Driven Development cycle, which gives verification its acceptance criteria.|",
+     "|**Implement gate (SDD front half)**|When a run is armed for SDD, Claude must author a spec and get its plan reviewed before editing source|Before every source `Write`/`Edit`, when `-sd`/`sdd.default` armed the run|Makes the SDD front half enforced, not advisory (#1297): a spec-gated run can't skip to implementation. No-op for non-SDD work. Opt out per-project with `sdd_gate: false`, per-run with `--no-sdd`. Pairs with verify-before-done to gate both ends of the cycle.|"
+    ]
+   ],
+   [
+    "equal",
+    295,
+    322,
+    284,
+    311
+   ],
+   [
+    "replace",
+    322,
+    327,
+    311,
+    312,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    327,
+    339,
+    312,
+    324
+   ],
+   [
+    "replace",
+    339,
+    346,
+    324,
+    325,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    368,
+    325,
+    347
+   ],
+   [
+    "replace",
+    368,
+    369,
+    347,
+    348,
+    [
+     "|Key|Reach for it when|Watch out for|"
+    ]
+   ],
+   [
+    "equal",
+    369,
+    370,
+    348,
+    349
+   ],
+   [
+    "replace",
+    370,
+    373,
+    349,
+    352,
+    [
+     "|`copy`|A fresh checkout is missing gitignored config your build needs|It relocates **secrets** outside the repo, and outside its `.gitignore`. Sources must live inside the primary checkout — `../secrets` is refused.|",
+     "|`link`|`node_modules` is large and you are not using npm workspaces|A symlinked root `node_modules` is fragile under npm/yarn workspaces — prefer `setup: npm ci` there. An existing path is never clobbered.|",
+     "|`setup`|Install or build steps must run per workspace|A non-zero exit marks the provision failed but leaves the worktree in place.|"
+    ]
+   ],
+   [
+    "equal",
+    373,
+    389,
+    352,
+    368
+   ],
+   [
+    "replace",
+    389,
+    390,
+    368,
+    369,
+    [
+     "automatically — see Sharing learnings across installations."
+    ]
+   ],
+   [
+    "equal",
+    390,
+    414,
+    369,
+    393
+   ],
+   [
+    "replace",
+    414,
+    418,
+    393,
+    394,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    418,
+    438,
+    394,
+    414
+   ],
+   [
+    "replace",
+    438,
+    439,
+    414,
+    415,
+    [
+     "- **`-v` / `--verify`** *(on by default)* — the verify half: a normal run plus the verify-before-done gate. It runs the **`/verify`** skill, which exercises the change end-to-end against its acceptance criteria and reports a per-criterion PASS/FAIL, reusing the run's own tests (no double verify). Runs by default; `--no-verify` skips it. Separable from SDD, so you get \"prove it works\" without the spec ceremony."
+    ]
+   ],
+   [
+    "equal",
+    439,
+    448,
+    415,
+    424
+   ],
+   [
+    "replace",
+    448,
+    453,
+    424,
+    425,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    453,
+    502,
+    425,
+    474
+   ],
+   [
+    "replace",
+    502,
+    503,
+    474,
+    475,
+    [
+     "||`/flo <epic>`|`flo epic <epic>`|"
+    ]
+   ],
+   [
+    "equal",
+    503,
+    504,
+    475,
+    476
+   ],
+   [
+    "replace",
+    504,
+    508,
+    476,
+    480,
+    [
+     "|**State tracking**|No|Yes (`epic-state` memory namespace)|",
+     "|**Resume from failure**|No|Yes (skips passed stories)|",
+     "|**Auto-merge PRs**|No|Yes (`--strategy auto-merge`)|",
+     "|**Dry-run preview**|No|Yes|"
+    ]
+   ],
+   [
+    "equal",
+    508,
+    540,
+    480,
+    512
+   ],
+   [
+    "replace",
+    540,
+    546,
+    512,
+    513,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    546,
+    548,
+    513,
+    515
+   ],
+   [
+    "replace",
+    548,
+    549,
+    515,
+    516,
+    [
+     "Steps support shell (`bash`), agent spawns, memory reads/writes, conditionals, loops, parallel groups, browser automation, GitHub/IMAP/Outlook/Slack/MCP integrations, prompts, waits, graphs, and composite steps. See docs/SPELLS.md for the full schema."
+    ]
+   ],
+   [
+    "equal",
+    549,
+    556,
+    516,
+    523
+   ],
+   [
+    "replace",
+    556,
+    557,
+    523,
+    524,
+    [
+     "|Tier|Platform|Isolation|"
+    ]
+   ],
+   [
+    "equal",
+    557,
+    558,
+    524,
+    525
+   ],
+   [
+    "replace",
+    558,
+    562,
+    525,
+    529,
+    [
+     "|Docker|all|Container, strictest|",
+     "|bwrap|Linux|User namespaces|",
+     "|sandbox-exec|macOS|Apple seatbelt profile|",
+     "|none|fallback|Capability-only enforcement|"
+    ]
+   ],
+   [
+    "equal",
+    562,
+    563,
+    529,
+    530
+   ],
+   [
+    "replace",
+    563,
+    564,
+    530,
+    531,
+    [
+     "The sandbox is `network-off` by default; a step must explicitly declare `net` to reach the outside world. Credentials referenced as `{credentials.X}` are resolved from the encrypted credential store, masked in logs, and never written to disk. A destructive-pattern checker refuses to run bash commands that look like `rm -rf /`, unscoped `git push --force`, and similar footguns. See docs/SPELL-SANDBOXING.md for the full model."
+    ]
+   ],
+   [
+    "equal",
+    564,
+    577,
+    531,
+    544
+   ],
+   [
+    "replace",
+    577,
+    578,
+    544,
+    545,
+    [
+     " A user spell with the same `name` as a shipped one wins — that's how you customize a shipped spell without forking."
+    ]
+   ],
+   [
+    "equal",
+    578,
+    590,
+    545,
+    557
+   ],
+   [
+    "replace",
+    590,
+    595,
+    557,
+    558,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    595,
+    603,
+    558,
+    566
+   ],
+   [
+    "replace",
+    603,
+    608,
+    566,
+    567,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    608,
+    619,
+    567,
+    578
+   ],
+   [
+    "replace",
+    619,
+    620,
+    578,
+    579,
+    [
+     "**Monitoring.** **The Luminarium** — moflo's localhost daemon dashboard — surfaces live schedules, recent executions, and per-schedule controls (disable / re-enable / run now), alongside worker health, memory stats, and Claude Code session stats. Ask `/luminarium` in your Claude session and it'll print the link."
+    ]
+   ],
+   [
+    "equal",
+    620,
+    621,
+    579,
+    580
+   ],
+   [
+    "replace",
+    621,
+    622,
+    580,
+    581,
+    [
+     "For full configuration (`scheduler:` block in `moflo.yaml`), event types, and the catch-up window after restarts, see docs/SPELLS.md#scheduling."
+    ]
+   ],
+   [
+    "equal",
+    622,
+    635,
+    581,
+    594
+   ],
+   [
+    "replace",
+    635,
+    636,
+    594,
+    595,
+    [
+     "|Skill|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    636,
+    637,
+    595,
+    596
+   ],
+   [
+    "replace",
+    637,
+    645,
+    596,
+    604,
+    [
+     "|`/guidance`|Author and audit guidance docs. Default writes guidance for Claude into `.claude/guidance/` as Markdown applying moflo's universal rules. `-h` switches the audience to humans (lighter ruleset, writes into `docs/`). `--html` emits HTML with a minimal default stylesheet instead of Markdown. `-a` audits every doc in `.claude/guidance/` against the universal rules.|",
+     "|`/flo-simplify` (alias `/distill`)|Adaptive code review on the current diff. Tier-based fan-out — trivial edits get a self-review, small diffs get one agent, cross-cutting changes get four parallel agents, one of them looking only for correctness bugs. Picks its reviewers' model by the size and kind of the change. (Named `/flo-simplify` to avoid colliding with Claude Code's built-in `/simplify`; also available as `/distill` for a more wizardy feel.)|",
+     "|`/quicken` (alias `/perf-audit`)|Ad-hoc performance audit — \"quicken the codebase\". Reveals N+1 queries, needless re-renders, missing caching, memory leaks, and redundant computation, then prescribes the fix **inline in the session**. Scopes to your current diff by default (or a path you name), so it never re-audits the whole tree. Replaces the old always-on `optimize` daemon worker.|",
+     "|`/ward` (alias `/test-gaps`)|Ad-hoc test-gap audit — \"ward the codebase\". Reveals untested functions, uncovered edge cases, and missing error-handling/integration tests, then conjures ready-to-paste test skeletons in your framework **inline in the session**. Scopes to your current diff by default (or a path you name). Replaces the old always-on `testgaps` daemon worker.|",
+     "|`/commune`|Socratic requirements elicitation. Turns a fuzzy \"I'm not sure exactly what I want yet\" idea into a concrete spec through a short Q&A, then hands the result off to a `/flo` ticket, a spell, or memory. The pre-execution counterpart to `/meditate` — use it to *open* a unit of work.|",
+     "|`/divine`|Multi-hop web research with explicit confidence gating. Plans the inquiry, searches the web, scores its own confidence, and keeps digging until the answer is well-supported (or a hop cap is hit) — then returns a cited synthesis and remembers what worked so the next research run starts smarter.|",
+     "|`/meditate`|Deliberate session retrospective — distills durable lessons into the `learnings` memory namespace, deduped against what's already there. See Learning From Your Sessions for the full picture, including its automatic counterpart, auto-meditate.|",
+     "|`/spell-schedule`|Schedule a spell on the local moflo daemon (cron, interval, or one-time) without leaving the chat. For remote Anthropic-cloud agents on a schedule, use Claude Code's built-in `/schedule` instead.|"
+    ]
+   ],
+   [
+    "equal",
+    645,
+    662,
+    604,
+    621
+   ],
+   [
+    "replace",
+    662,
+    663,
+    621,
+    622,
+    [
+     "See the Epic handling section above for detection criteria and the comparison between `/flo <epic>` and `flo epic run`."
+    ]
+   ],
+   [
+    "equal",
+    663,
+    674,
+    622,
+    633
+   ],
+   [
+    "replace",
+    674,
+    675,
+    633,
+    634,
+    [
+     "|Tab|What you see|"
+    ]
+   ],
+   [
+    "equal",
+    675,
+    676,
+    634,
+    635
+   ],
+   [
+    "replace",
+    676,
+    681,
+    635,
+    640,
+    [
+     "|**Workers**|Live agent processes the daemon is running (statusline updater, indexer, embedder, etc.)|",
+     "|**Schedules**|All registered spell schedules (cron / interval / one-time), with run-now and disable controls|",
+     "|**Executions**|Recent spell runs — duration, exit code, step-by-step output|",
+     "|**Memory**|Memory namespace breakdown, vector count, embedder backend, HNSW index health|",
+     "|**Claude Stats**|Per-session Claude Code transcript stats — tokens (with a subagent-token subtotal that splits main-loop context from Task-tool-spawned subagent context), tools called, files touched (local primary sessions only)|"
+    ]
+   ],
+   [
+    "equal",
+    681,
+    697,
+    640,
+    656
+   ],
+   [
+    "replace",
+    697,
+    701,
+    656,
+    657,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    701,
+    747,
+    657,
+    703
+   ],
+   [
+    "replace",
+    747,
+    748,
+    703,
+    704,
+    [
+     "|Check|What it verifies|"
+    ]
+   ],
+   [
+    "equal",
+    748,
+    749,
+    704,
+    705
+   ],
+   [
+    "replace",
+    749,
+    777,
+    705,
+    733,
+    [
+     "|**Version Freshness**|Whether your installed MoFlo version matches the latest on npm (detects stale npx cache)|",
+     "|**Node.js Version**|Node.js >= 20 installed|",
+     "|**npm Version**|npm >= 9 installed|",
+     "|**Claude Code CLI**|`claude` command available|",
+     "|**Git**|Git installed|",
+     "|**Git Repository**|Project is inside a git repository|",
+     "|**Config File**|Valid `moflo.yaml` exists|",
+     "|**Status Line**|`statusLine` config wired in `.claude/settings.json` (auto-fixes when missing)|",
+     "|**Daemon Status**|Background daemon running (checks PID, cleans stale locks)|",
+     "|**Memory Database**|SQLite memory DB exists and is accessible|",
+     "|**Embeddings**|Vectors indexed in memory DB, HNSW index present|",
+     "|**Embedding Hygiene**|Indexer writes preserve existing embeddings instead of clobbering them|",
+     "|**Test Directories**|Test dirs from `moflo.yaml` exist on disk, reports auto-index status|",
+     "|**MCP Servers**|`moflo` MCP server configured in `.mcp.json`|",
+     "|**Disk Space**|Sufficient free disk space (warns at 80%, fails at 90%)|",
+     "|**TypeScript**|TypeScript compiler available|",
+     "|**Semantic Quality**|Semantic search returns relevant, varied results with acceptable similarity scores|",
+     "|**Intelligence**|SONA, ReasoningBank, PatternLearner, LoRA, EWC++, and RL subsystems are loaded|",
+     "|**Spell Engine**|Core spell modules, step commands, loaders, and index are present|",
+     "|**Zombie Processes**|No orphaned MoFlo node processes running|",
+     "|**Subagent Health**|Agent lifecycle (spawn → status → terminate) completes successfully|",
+     "|**Spell Execution**|End-to-end spell probe runs a real step and captures output|",
+     "|**MCP Tool Invocation**|MCP tool schemas are loaded and callable|",
+     "|**MCP Spell Integration**|Bridge between MCP tools and spell engine functions correctly|",
+     "|**Hook Execution**|Hook executor is functional and can fire hooks|",
+     "|**Gate Health**|All gate cases, hook bindings, and state file are intact|",
+     "|**MofloDb Bridge**|Memory DB adapter (node:sqlite + HNSW) is wired and routable|",
+     "|**Sandbox Tier**|Detects which sandbox backend is available (Docker / bwrap / sandbox-exec / none)|"
+    ]
+   ],
+   [
+    "equal",
+    777,
+    780,
+    733,
+    736
+   ],
+   [
+    "replace",
+    780,
+    781,
+    736,
+    737,
+    [
+     "|Issue|What `--fix` does|"
+    ]
+   ],
+   [
+    "equal",
+    781,
+    782,
+    737,
+    738
+   ],
+   [
+    "replace",
+    782,
+    791,
+    738,
+    747,
+    [
+     "|Missing memory database|Creates `.swarm/` directory and initializes the SQLite DB|",
+     "|Embeddings not initialized|Initializes memory DB and runs `embeddings init`|",
+     "|Missing config file|Runs `config init` to generate defaults|",
+     "|Status line not wired|Adds `statusLine` config block to `.claude/settings.json`|",
+     "|Stale daemon lock|Removes stale `.moflo/daemon.lock` and restarts daemon|",
+     "|Malformed `.mcp.json` (e.g. unescaped Windows paths)|Backs up the broken file as `.mcp.json.malformed-<ts>`, regenerates a clean one, verifies it parses (#1126)|",
+     "|MCP server missing from a valid `.mcp.json`|Runs `claude mcp add moflo` to register the server|",
+     "|Claude Code CLI missing|Installs `@anthropic-ai/claude-code` globally|",
+     "|Zombie processes|Kills orphaned MoFlo processes (tracked + OS-level scan)|"
+    ]
+   ],
+   [
+    "equal",
+    791,
+    851,
+    747,
+    807
+   ],
+   [
+    "replace",
+    851,
+    852,
+    807,
+    808,
+    [
+     "|Hook Event|What fires|What it does|Enabled OOTB|"
+    ]
+   ],
+   [
+    "equal",
+    852,
+    853,
+    808,
+    809
+   ],
+   [
+    "replace",
+    853,
+    879,
+    809,
+    835,
+    [
+     "|**PreToolUse: Write/Edit**|`flo hooks pre-edit`|Records which file is about to be edited, captures before-state for learning|Yes|",
+     "|**PreToolUse: Glob/Grep**|`flo gate check-before-scan`|Memory-first gate — blocks file exploration until memory is searched|Yes|",
+     "|**PreToolUse: Read**|`flo gate check-before-read`|Blocks reading guidance files directly until memory is searched|Yes|",
+     "|**PreToolUse: Bash**|`flo gate check-dangerous-command`|Safety check on shell commands|Yes|",
+     "|**PreToolUse: Bash**|`flo gate check-before-pr`|Validates PR readiness before `gh pr create`|Yes|",
+     "|**PostToolUse: Write/Edit**|`flo hooks post-edit`|Records edit outcome, optionally trains neural patterns|Yes|",
+     "|**PostToolUse: Write/Edit**|`flo gate reset-edit-gates`|Resets edit-related gate state after the write completes|Yes|",
+     "|**PostToolUse: Agent**|`flo hooks post-task`|Records task completion and its outcome|Yes|",
+     "|**PostToolUse: TaskCreate**|`flo gate record-task-created`|Records that a task was registered (clears TaskCreate gate)|Yes|",
+     "|**PostToolUse: Bash**|`flo gate check-bash-memory`|Detects memory search commands in Bash (clears memory gate)|Yes|",
+     "|**PostToolUse: Bash**|`flo gate record-test-run`|Records test runs from Bash for the test-output gate|Yes|",
+     "|**PostToolUse: Skill**|`flo gate record-skill-run`|Records that a skill was invoked (clears skill-related gates)|Yes|",
+     "|**PostToolUse: memory_search**|`flo gate record-memory-searched`|Records that memory was searched (clears memory-first gate)|Yes|",
+     "|**PostToolUse: memory_store**|`flo gate record-learnings-stored`|Records that learnings were persisted to memory|Yes|",
+     "|**UserPromptSubmit**|`prompt-hook.mjs`|Resets per-prompt gate state, tracks context bracket|Yes|",
+     "|**UserPromptSubmit**|`meditate-capture.mjs meditate-detect`|Auto-meditate: notices when a durable lesson emerges in the live session and queues it for distillation|Yes|",
+     "|**SubagentStart**|`subagent-start`, `agent-tracker`|Injects context and guidance into spawned sub-agents, and records that they started|Yes|",
+     "|**SubagentStop**|`agent-tracker`|Records that a sub-agent finished, so `swarm_status` shows real agents|Yes|",
+     "|**SessionStart**|`session-start-launcher.mjs`|Launches auto-indexers (guidance, code map, tests), restores session state, fires the auto-meditate distillation pass|Yes|",
+     "|**SessionStart**|`auto-memory-hook.mjs`|Imports auto-memory entries from Claude's persistent memory|Yes|",
+     "|**Stop**|`flo hooks session-end`|Persists session metrics, exports learning data|Yes|",
+     "|**Stop**|`auto-memory-hook.mjs`|Syncs auto-memory state on session close|Yes|",
+     "|**Stop**|`session-continuity.mjs capture`|Captures a \"where you left off\" session digest for relevance-gated injection at the next session start|Yes|",
+     "|**Stop**|`meditate-capture.mjs meditate-scrape`|Auto-meditate: scrapes the lessons recognized this session into the distillation queue|Yes|",
+     "|**PreCompact**|`flo gate compact-guidance`|Injects guidance summary before context compaction|Yes|",
+     "|**Notification**|`flo hooks notification`|Routes Claude Code notifications through MoFlo|Yes|"
+    ]
+   ],
+   [
+    "equal",
+    879,
+    884,
+    835,
+    840
+   ],
+   [
+    "replace",
+    884,
+    885,
+    840,
+    841,
+    [
+     "|System|What It Does|Why It Matters|Enabled OOTB|"
+    ]
+   ],
+   [
+    "equal",
+    885,
+    886,
+    841,
+    842
+   ],
+   [
+    "replace",
+    886,
+    900,
+    842,
+    856,
+    [
+     "|**Semantic Memory**|SQLite database (Node's built-in `node:sqlite`) storing knowledge entries with 384-dim vector embeddings|Your AI assistant accumulates project knowledge across sessions instead of starting from scratch each time|Yes|",
+     "|**HNSW Vector Search**|Hierarchical Navigable Small World index for fast nearest-neighbor search|Searches across thousands of stored entries return in milliseconds instead of scanning linearly|Yes|",
+     "|**Guidance Indexing**|Chunks markdown docs into overlapping segments, embeds each with MiniLM-L6-v2|Your project documentation becomes searchable by meaning (\"how does auth work?\") not just keywords|Yes|",
+     "|**Code Map**|Parses source files for exports, classes, functions, types|The AI can answer \"where is X defined?\" from the index instead of running Glob/Grep|Yes|",
+     "|**Test Indexing**|Maps test files to their source targets based on naming patterns|The AI can answer \"what tests cover X?\" and identify untested code|Yes|",
+     "|**Gates**|Hook-based enforcement of memory-first and task-registration patterns|Prevents the AI from wasting tokens on blind exploration and untracked agent spawns|Yes|",
+     "|**Context Tracking**|Interaction counter with bracket classification (FRESH/MODERATE/DEPLETED/CRITICAL)|Warns before context quality degrades, suggests when to checkpoint or start fresh|Yes|",
+     "|**SONA Learning**|Self-Optimizing Neural Architecture that learns from task trajectories|Keeps a record of which kinds of task went well, across sessions|Yes|",
+     "|**MicroLoRA Adaptation**|Rank-2 LoRA weight updates from successful patterns|Fine-grained model adaptation without full retraining|Yes|",
+     "|**EWC++ Consolidation**|Elastic Weight Consolidation that prevents catastrophic forgetting|New learning doesn't overwrite patterns from earlier sessions|Yes|",
+     "|**Session Persistence**|Stop hook exports session metrics; SessionStart hook restores prior state|Patterns learned on Monday are available on Friday|Yes|",
+     "|**Auto-Meditate**|Recognizes durable lessons in the live session and distills them into the `learnings` namespace in a background pass at the next session start|The high-signal lessons from each session are kept automatically — no need to remember to run `/meditate`|Yes|",
+     "|**Status Line**|Live dashboard showing git branch, session state, memory stats, MCP status|At-a-glance visibility into what MoFlo is doing|Yes|",
+     "|**MCP Tool Server**|80+ MCP tools for memory, hooks, coordination, spells, swarm, etc. (schemas deferred by default)|Lets Claude Code call MoFlo functionality directly|Yes (deferred)|"
+    ]
+   ],
+   [
+    "equal",
+    900,
+    903,
+    856,
+    859
+   ],
+   [
+    "replace",
+    903,
+    904,
+    859,
+    860,
+    [
+     "|System|What It Does|How to Enable|"
+    ]
+   ],
+   [
+    "equal",
+    904,
+    905,
+    860,
+    861
+   ],
+   [
+    "replace",
+    905,
+    907,
+    861,
+    863,
+    [
+     "|**MCP Auto-Start**|Starts MCP server automatically on session begin|`mcp.auto_start: true` in `moflo.yaml`|",
+     "|**Tool Schema Eager Loading**|Loads all MCP tool schemas (100+) at startup (instead of on-demand)|`mcp.tool_defer: false` in `moflo.yaml`|"
+    ]
+   ],
+   [
+    "equal",
+    907,
+    916,
+    863,
+    872
+   ],
+   [
+    "replace",
+    916,
+    922,
+    872,
+    873,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    922,
+    940,
+    873,
+    891
+   ],
+   [
+    "replace",
+    940,
+    941,
+    891,
+    892,
+    [
+     "|Namespace|What's Stored|How It Gets There|"
+    ]
+   ],
+   [
+    "equal",
+    941,
+    942,
+    892,
+    893
+   ],
+   [
+    "replace",
+    942,
+    946,
+    893,
+    897,
+    [
+     "|`guidance`|Chunked project docs (`.claude/guidance/`, `docs/`) with 384-dim embeddings|`flo-index` on session start|",
+     "|`code-map`|Structural index of source files (exports, classes, functions)|`flo-codemap` on session start|",
+     "|`tests`|Test file → source target reverse mapping|`flo-testmap` on session start|",
+     "|`patterns`|Learned patterns from successful task outcomes|Post-task hooks after agent work|"
+    ]
+   ],
+   [
+    "equal",
+    946,
+    969,
+    897,
+    920
+   ],
+   [
+    "replace",
+    969,
+    1030,
+    920,
+    921,
+    [
+     "…（61 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1030,
+    1059,
+    921,
+    950
+   ],
+   [
+    "replace",
+    1059,
+    1062,
+    950,
+    951,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1062,
+    1063,
+    951,
+    952
+   ],
+   [
+    "delete",
+    1063,
+    1064,
+    952,
+    952
+   ],
+   [
+    "equal",
+    1064,
+    1065,
+    952,
+    953
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "a28ef3ba9e5b+2": {
+  "fn": "SLBYaYa/DeviceLoomAI",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "DeviceLoomAI app icon"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    3,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "DeviceLoomAI showing an iPhone 17, iPhone Duo, iPad Pro, Android 16 phone, Pixel Tablet, and Pixel 9 Pro Fold alongside live CPU, memory, and thread charts"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "Download the latest release for macOS on Apple silicon"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    23,
+    11,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     "- **AI Auto Test** turns a description into editable steps when the on-device model is available. Templates and manual steps work offline. Run across devices, inspect app performance, open screenshots for failed assertions and retry just the failures. Test guide"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    42,
+    24,
+    42
+   ],
+   [
+    "replace",
+    42,
+    43,
+    42,
+    43,
+    [
+     "- **Android HTTPS setup in the capture panel.** The panel identifies the built-in emulator, shows when HTTPS remains encrypted, and links directly to Android certificate settings. The setup guide covers first-time certificate trust and how to verify a new request."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    43,
+    46
+   ],
+   [
+    "replace",
+    46,
+    47,
+    46,
+    47,
+    [
+     "- **Built-in Android HTTPS recovery.** A new capture retries HTTPS domains that previously fell back to encrypted passthrough. The workbench prepares the debug certificate in Android Downloads. HTTPS capture runs automatically when the app already trusts that certificate. Android HTTPS setup"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    61,
+    47,
+    61
+   ],
+   [
+    "replace",
+    61,
+    63,
+    61,
+    63,
+    [
+     "- Preview and control Android phones over USB after authorizing USB debugging. Preview paired iPhones and iPads over USB and take screenshots through Xcode. Switch between the inner and outer displays and folding postures on the iPhone Duo simulator. Appium can connect physical devices and mobile browsers for testing. Device setup",
+     "- Choose **Start Device → Android Emulators → Built-in Pixel Tablet** to launch the Android tablet. The tablet, Android 16 phone, and Pixel 9 Pro Fold share one Android runtime and keep separate apps and data. DeviceLoomAI reuses compatible SDK components or downloads them on first use. Device setup"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    63,
+    66
+   ],
+   [
+    "replace",
+    66,
+    67,
+    66,
+    67,
+    [
+     "- Launch iOS simulators with SimSlim or use avdslim for low-memory Android launches and background resource reduction. Inspect memory usage and restore defaults on both platforms. Measured memory usage on one iOS 18.6 simulator fell from 2.48 GiB to 1.27 GiB, a reduction of about 49%. Benchmark conditions"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    70,
+    67,
+    70
+   ],
+   [
+    "replace",
+    70,
+    71,
+    70,
+    71,
+    [
+     "- Start capture for running iOS and Android simulators with one click. DeviceLoomAI attempts to decrypt new HTTPS connections and remembers domains that decrypt successfully. It prepares the debug certificate on iOS simulators and offers Android HTTPS setup when needed. Failed handshakes fall back to encrypted passthrough and show the reason in the request details."
+    ]
+   ],
+   [
+    "equal",
+    71,
+    73,
+    71,
+    73
+   ],
+   [
+    "replace",
+    73,
+    74,
+    73,
+    74,
+    [
+     "- Edit and resend requests manually, simulate slow networks per device, set up local mock responses, and use request or response breakpoints. Network capture guide"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    79,
+    74,
+    79
+   ],
+   [
+    "replace",
+    79,
+    80,
+    79,
+    80,
+    [
+     "On Android 11 and later, adding a CA to the emulator's user trust store requires confirmation in Android Settings. Do this once per emulator for the current capture certificate if your debug build trusts user-added CAs. Android certificate installation)"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    85,
+    80,
+    85
+   ],
+   [
+    "replace",
+    85,
+    86,
+    85,
+    86,
+    [
+     "For a debug build you control, you can skip the emulator-wide certificate installation by bundling the capture CA in that build's Network Security Configuration. In **Capture → HTTPS Decryption**, use **Show Certificate** to locate the public CA, then reference it under `debug-overrides` in the debug variant. Use `overridePins=\"false\"` to preserve any configured certificate pins. If the capture CA changes, update the debug build's bundled certificate."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    86,
+    87
+   ],
+   [
+    "replace",
+    87,
+    88,
+    87,
+    88,
+    [
+     "An app's separate HTTP or WebSocket client can use its own trust store or certificate pins. If that client rejects the capture CA, DeviceLoomAI can show the encrypted connection while the app continues to use its own trust policy. Android certificate trust and pinning"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    92,
+    88,
+    92
+   ],
+   [
+    "replace",
+    92,
+    93,
+    92,
+    93,
+    [
+     "- Preview SQLCipher databases with the SQLCipher CLI and the app's development key. The inspector supports SQLCipher 3 and 4, including SQLCipher 4 files with a 32-byte plaintext header and a key that includes the salt. Database inspection guide"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    97,
+    93,
+    97
+   ],
+   [
+    "replace",
+    97,
+    98,
+    97,
+    98,
+    [
+     "- Use MCP clients such as Codex, Claude Code, or Cursor to control devices, observe UI changes, read annotations and related requests, and compare iOS and Android in one session. When an agent claims an issue, DeviceLoomAI creates a temporary document with the screenshot and cleans up those copies when the batch is complete. Issue annotations and MCP tools"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    105,
+    98,
+    105
+   ],
+   [
+    "replace",
+    105,
+    107,
+    105,
+    107,
+    [
+     "- **Launch & media** shows Android launch timing or iOS Simulator launch command time. Optional Debug events add first screen, interactivity, playback stalls, cache hits and thumbnail sizing.",
+     "- Request an on-device AI analysis or copy a sanitized prompt. A local rule summary is available when the model cannot respond. Export offline HTML or JSON from the menu. Metrics and limitations"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    110,
+    107,
+    110
+   ],
+   [
+    "replace",
+    110,
+    113,
+    110,
+    113,
+    [
+     "- Apply supported native Swift changes to a running iOS debug app while preserving the current screen and scroll position. Use an incremental build for changes to types, resources, or dependencies. The workbench also supports SwiftUI component watching and development workflows for Flutter, React Native, and Expo. Native hot refresh",
+     "- Record manual interactions as editable `.mob` workflows. Run them in parallel on iOS and Android and collect the first failing step, screenshots, and other artifacts. Use Maestro, TypeScript end-to-end tests, XCTest, or GitHub Actions. Testing and CI",
+     "- Restore Android AVD snapshots or clone iOS test devices from templates. Maintain screenshot baselines by device, appearance, and folding posture, and generate visual diffs. Connect configured device hosts over SSH and share run records through S3 or a self-hosted service. Visual regression · Device hosts"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    115,
+    113,
+    115
+   ],
+   [
+    "replace",
+    115,
+    122,
+    115,
+    116,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    145,
+    116,
+    139
+   ],
+   [
+    "replace",
+    145,
+    146,
+    139,
+    140,
+    [
+     "Desktop workbench · Device setup · Testing and CI · Test fixtures and visual regression · End-to-end test configuration · SwiftUI hot reload · SSH and team sharing · Feature status and benchmarks"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    153,
+    140,
+    147
+   ],
+   [
+    "replace",
+    153,
+    154,
+    147,
+    148,
+    [
+     "Hot refresh was verified on an iOS simulator. Test results"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    159,
+    148,
+    153
+   ],
+   [
+    "replace",
+    159,
+    160,
+    153,
+    154,
+    [
+     "3. Have your MCP-connected agent read and claim open issues. Each claim generates temporary Markdown with a screenshot. After the agent resolves and verifies the batch, DeviceLoomAI cleans up the temporary documents and screenshot copies. The issue list retains the records and original screenshots. MCP tool guide"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    165,
+    154,
+    159
+   ],
+   [
+    "replace",
+    165,
+    166,
+    159,
+    160,
+    [
+     "WeChat payment QR code for DeviceLoomAI"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    169,
+    160,
+    163
+   ],
+   [
+    "replace",
+    169,
+    184,
+    163,
+    178,
+    [
+     "|Upstream project|Use in DeviceLoomAI|",
+     "|---|---|",
+     "|Callstack agent-device 0.21.48|Includes an adapted foldable-device helper to read hinge angle and screen power state. See the MIT license and source notes.|",
+     "|scrcpy 5.0.1|Bundles the upstream Android server to stream previews over a local Unix socket. See the Apache 2.0 license and source notes.|",
+     "|InjectionLite|Provides recompilation and dynamic updates for the native debug plug-in. See the pinned dependencies, background build and refresh result patch, DLKit symbol table bounds patch, and InjectionLite, DLKit, Popen, SwiftRegex5, and fishhook licenses.|",
+     "|SimSlim · sim-use|Calls separately installed CLIs. SimSlim (MIT) manages iOS simulator resources and launches with reduced services. sim-use (Apache 2.0) provides fallback input, UI trees, and screenshots.|",
+     "|avdslim|Calls the separately installed CLI (MIT) for low-memory Android emulator launches, memory inspection, background resource reduction, and restoration.|",
+     "|mitmproxy|Optional network capture dependency (MIT). The upstream project provides the local proxy and macOS traffic redirection extension.|",
+     "|SQLCipher|Optional CLI for read-only inspection of encrypted SQLite databases.|",
+     "|idb|Reference for HID message formats, keyboard reports, and the connection protocol used by native iOS simulator touch and keyboard input.|",
+     "|MCP Python SDK · HTTPX · Tomli|Python dependencies installed by setup. Tomli provides TOML support for Python 3.10. The run dashboard and local service use Starlette and Uvicorn.|",
+     "|Xcode · Android SDK Platform Tools|Provides Apple simulators and build tools along with Android ADB and on-device screen recording.|",
+     "|Appium · Maestro · FFmpeg · fastlane|Optional tools for device and browser automation, testing, video analysis, and app store uploads.|",
+     "|Flutter · React Native · Expo · Node.js · Gradle|Uses project-provided or separately installed tools for debugging, hot reload, end-to-end tests, and Android builds.|",
+     "|ios-builder · GitHub Actions upload-artifact|Optionally dispatches remote iOS builds through ios-builder. The repository's composite action uses upload-artifact to collect test artifacts.|"
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
  }
 }

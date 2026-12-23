@@ -3514,5 +3514,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7a83599b7a15": {
+  "identity": {
+   "one_liner": "本地运行的股票终端，聚合筛选器、热力图与 YouTube 直播财经新闻",
+   "review": "QuantPilot 是一个自托管的本地股票终端，用 Python 和单页 HTML 实现，覆盖约 7,000 只美股：提供 Finviz 风格的 37 个下拉筛选条件、按板块分组的 treemap 热力图、K 线详情、SEC 文件链接、除息日历、IPO 板与财经频道直播墙。运行需 Python 3.11+，仅依赖 yfinance/websockets/protobuf 获取实时行情，无账户与 API key；SEC 面板需在配置中填写联系邮箱。所有数据存于 ~/.quantpilot。",
+   "highlights": [
+    "提供 37 个 Finviz 风格筛选下拉项和自由文本命令行，7,000 行虚拟化滚动",
+    "支持盘前、盘后及隔夜时段数据，与常规收盘价分开列示",
+    "嵌入 Bloomberg、CNBC、Reuters 等 7 个 YouTube 频道直播，读取频道状态判断是否播出中"
+   ],
+   "use_cases": [
+    "本地自托管的美股盘中筛选与监控",
+    "查看除息日历、财报日程与 IPO 进度",
+    "结合财经频道直播画面与对应标的实时行情"
+   ]
+  },
+  "sha": "7a83599b7a15",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c9baaca2743": {
+  "identity": {
+   "one_liner": "Oracle 开源的多智能体编排 SDK，以准入闸门拦截每个关键动作。",
+   "review": "Locus 是 Oracle 开源（UPL-1.0）的 Python 多智能体编排 SDK，围绕单一 Agent 类提供管道、编排器、群集、交接、状态图、辩论等八种组合形态，并在每个关键动作前设置 admit() 准入闸门。运行于 Python 3.11–3.14，内置 OCI Generative AI 与 Oracle Database 26ai 支持，附带终端编码代理 Locus Code。需自备 OCI 配置或模型密钥。",
+   "highlights": [
+    "提供八种多智能体组合形态（管道、编排器、群集、交接、StateGraph、辩论、认知路由器、A2A），共用同一 Agent 类与检查点后端",
+    "admit() 准入闸门拦截每个关键动作，并生成审计记录；支持守卫、预算上限与沙箱执行",
+    "内置 OCI Generative AI 传输、Dedicated AI Clusters 端点、OCI GenAI 沙箱，以及 Oracle Database 26ai 的向量检索、检查点与长期记忆原语"
+   ],
+   "use_cases": [
+    "需要人工审批退款、部署或授权等操作的人机协同智能体",
+    "基于自有文档的 RAG 应用，向量检索落在 Oracle Database 26ai 中",
+    "需要审查智能体关键动作并留审计记录的生产流程，或需要沙箱隔离 shell 的编码代理场景"
+   ]
+  },
+  "sha": "9c9baaca2743",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d7311efab208": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 与 Qdrant 双通道的混合搜索后端，含融合重排与可观测体系。",
+   "review": "OriaHS 是一个 Python（3.11+，FastAPI）实现的混合搜索后端：词法通道用 PostgreSQL 16 的 tsvector 与 pg_trgm，向量通道用 Qdrant 存 bge-m3 嵌入，通过事务性 outbox 与后台 reconciler 同步两库，Postgres 为事实源。提供 RRF/加权融合、cross-encoder 重排、A/B 框架与夜间离线评估，依赖 Redis、Prometheus/Grafana、OTel 等组件，用 docker compose 脚本一键起栈。适合需要自建多通道检索服务的团队；README 中的性能指标（如 p99 ≤ 200ms）为项目自述目标，未见基准报告。",
+   "highlights": [
+    "词法与向量双检索通道，支持 RRF（k=60）、加权融合、cross-encoder 重排（bge-reranker-v2-m3）与 MMR 多样化",
+    "通过事务性 outbox 与 30 秒 reconciler（SKIP LOCKED、指数退避、dead 状态）同步 PostgreSQL 与 Qdrant",
+    "内置 Prometheus 指标、8 个 Grafana 面板、OpenTelemetry 追踪及夜间离线评估与回归门禁"
+   ],
+   "use_cases": [
+    "需要同时支持关键词精确匹配与语义向量检索的文档搜索服务",
+    "需要在检索策略上线前进行 A/B 测试、影子流量和离线指标回归验证的检索系统",
+    "基于 Docker Compose 自托管、需 Prometheus/Grafana/OTel 监控栈的多租户检索后端"
+   ]
+  },
+  "sha": "d7311efab208",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

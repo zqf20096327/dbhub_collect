@@ -4466,5 +4466,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6274cc92fd7c": {
+  "identity": {
+   "one_liner": "基于邻接表与递归 CTE 的 Django 模型树查询库",
+   "review": "django-tree-queries 用于在 Django 中以邻接表加递归公用表表达式查询树形模型，支持 PostgreSQL、SQLite 3.8.3+、MariaDB 10.2.2+ 和 MySQL 8.0+，要求 Django 4.2+、Python 3.10+。通过继承 TreeNode 或使用 TreeQuerySet，调用 with_tree_fields() 获取 tree_depth、tree_path、tree_ordering 字段。限制包括主键仅支持整数和 UUID，parent 外键须命名为 parent，MySQL/MariaDB 树深度最大 50 层。",
+   "highlights": [
+    "提供 with_tree_fields()、ancestors()、descendants()、order_siblings_by()、tree_filter() 等 queryset 方法，返回节点附带 tree_depth、tree_path、tree_ordering 三个注解字段",
+    "提供 TreeNode 与 OrderableTreeNode 抽象模型，包含 parent 外键，并通过模型验证防止树结构中出现环",
+    "对简单查询（单字段排序、无树过滤、无自定义字段）自动使用不生成 rank 表的优化 CTE"
+   ],
+   "use_cases": [
+    "需要按深度优先顺序读取祖先/后代节点的 Django 模型树查询",
+    "需要同级节点排序的场景，可用 OrderableTreeNode 自动分配 position 或手动管理",
+    "大表场景下用 tree_filter()/tree_exclude() 在构建树之前先过滤基础表"
+   ]
+  },
+  "sha": "6274cc92fd7c",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4023,5 +4023,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d2a00a4671b9": {
+  "identity": {
+   "one_liner": "自托管健康数据聚合器，多源采集并以统一模型经 REST/FHIR 等输出",
+   "review": "Open Health Sync 是用 Go 编写、配合 Postgres/TimescaleDB 运行的自托管健康数据聚合服务，可从 Apple Health、Health Connect、Garmin、Oura、WHOOP 等 18 个数据源采集数据，经原始存储与 ETL 归一后，通过 REST API、FHIR R4、Open mHealth、签名 webhooks、CSV/Parquet 及只读 MCP 服务器输出。面向开发者与个人，支持 Docker、Kubernetes、树莓派部署。项目处于 pre-1.0（0.3.0），API 与 schema 可能变更，非医疗设备。",
+   "highlights": [
+    "支持 18 个数据源，包括 Apple Health、Health Connect、Garmin、Oura、WHOOP、Fitbit、Withings、Dexcom 等，含云端 OAuth 连接器、设备上传端点与文件导入（FIT/GPX/TCX、HealthKit export.zip）",
+    "输出统一数据模型（含 UCUM 单位与 LOINC 编码），通过 REST API、FHIR R4、Open mHealth、签名 webhooks、CSV/Parquet、只读 MCP 服务器（stdio 或 HTTP）等多种方式提供数据",
+    "单二进制 `ohs` 运行 collect/api/etl 三种角色，支持多租户、按源授权同意、审计日志、加密 provider token，提供 Swift/Kotlin/React Native/Flutter/TypeScript/Python SDK"
+   ],
+   "use_cases": [
+    "为应用提供多厂商可穿戴数据的单一 API 接入，免去逐家集成",
+    "将 Apple Health 导出或可穿戴历史数据载入自建 PostgreSQL，用 SQL 查询或导出为 CSV/Parquet",
+    "通过只读 MCP 服务器让 Claude 等 MCP 客户端读取个人睡眠、训练数据，或以 FHIR R4/Open mHealth 交付研究或临床系统"
+   ]
+  },
+  "sha": "d2a00a4671b9",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b05c8c542ac8": {
+  "identity": {
+   "one_liner": "ELI 是完全本地运行的 AI 桌面助手，基于 GGUF 模型提供语音、视觉与记忆能力",
+   "review": "ELI v2.0 是一个开源（AGPL-3.0）本地 AI 助手，推理与记忆全部在本机运行，默认离线并在 socket 层强制断网。它提供 232 项能力，覆盖桌面控制、媒体、屏幕与文档读取、代码、语音、任务规划等，使用 SQLite + FAISS + 知识图谱的分层记忆。用户自带任意 GGUF 模型，支持 Windows/macOS/Linux 安装包，README 提示非 Linux+NVIDIA 路径可能存在粗糙之处。",
+   "highlights": [
+    "内置 12 阶段推理管线与 DAG 编排的多智能体架构，提供 232 项能力，含桌面控制、屏幕/文档理解、语音（Piper TTS、唤醒词）与文件操作",
+    "分层记忆系统使用 SQLite、FAISS 向量索引和知识图谱，用户画像数据写入本地磁盘",
+    "网络守卫在 socket 层对进程内调用 fail-close，可选联网功能（搜索、新闻、模型下载）需用户显式开启"
+   ],
+   "use_cases": [
+    "在无网络或不愿数据出本机的环境中，通过语音/文字驱动桌面应用、媒体播放与文件处理",
+    "读取并总结本地屏幕、PDF、图片与 CSV，撰写基于本机材料的报告或修复代码",
+    "在自有硬件上用自选 GGUF 模型运行助手，并通过本地 LoRA 微调与记忆系统持续适配个人使用习惯"
+   ]
+  },
+  "sha": "b05c8c542ac8",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "524afc419912": {
+  "identity": {
+   "one_liner": "基于 SSH 连接的自托管 Docker 与 Kubernetes 管理面板，单容器加 SQLite 运行。",
+   "review": "Container Manager 是一个自托管的 Docker 与 Kubernetes 面板，通过 SSH 连接既有主机，无需在被管机器上安装组件。它提供容器与 Compose 栈管理、镜像更新检查、Slack 告警、备份、浏览器终端和审计日志，面向 homelab 或小型团队。README 注明其处于早期阶段，暴露到受信网络之外前需阅读安全模型文档。",
+   "highlights": [
+    "通过 SSH 发现并管理 Docker 主机和 Kubernetes 集群（含 k3s），支持启停容器、编辑 Compose 文件、工作负载伸缩与镜像更新",
+    "备份中心支持本地/SFTP/SMB/S3 目标、定时计划、AES-256-GCM 加密和校验",
+    "提供浏览器内容器终端与主机 shell、作用域 API 令牌、审计日志和含 132 个操作的 HTTP API"
+   ],
+   "use_cases": [
+    "用单容器和 SQLite 集中管理多台 homelab 主机上的容器与 Compose 栈",
+    "对容器停止、重启循环、磁盘超 85% 等事件通过 Slack 或 webhook 接收告警",
+    "通过 API 令牌和审计日志为脚本、CI 与小型团队提供受限操作入口"
+   ]
+  },
+  "sha": "524afc419912",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e173466c8dcb": {
+  "identity": {
+   "one_liner": "本地 SQLite MCP 协调总线，用于多 LLM 智能体间消息编排",
+   "review": "agent-bus-mcp 是一个运行在本地的 MCP 协调总线，基于 SQLite WAL 持久化消息，供 Claude Code、Codex CLI、OpenCode 等多个智能体通过 127.0.0.1 的 HTTP 接口互通。它采用 fail-closed 设计：默认绑定回环地址、写入前拒绝常见凭证形态、后台轮询只读取 ID 不读消息正文。安装名为 agent-bus-server==0.3.1（PyPI 上的 agent-bus-mcp 属无关项目），需 Python 3.11+，Apache-2.0 许可。",
+   "highlights": [
+    "提供基于 SQLite WAL 的持久化邮箱，无 Redis/Kafka 等外部依赖，默认绑定 127.0.0.1 并启用 DNS 重绑定保护",
+    "在 send_message 和 complete_message 写入 SQLite 前拒绝 GitHub PAT、AWS 密钥、PEM 私钥、JWT 等常见凭证形态",
+    "支持 off→shadow→enforce 分级 bearer 认证，并提供外部智能体限定的 8 工具 facade 接口（含频道白名单与接收者隔离）"
+   ],
+   "use_cases": [
+    "在同一台机器上协调多个来自不同 LLM 家族的编码智能体（Claude、Codex、Gemini 等）进行消息传递与任务分发",
+    "需要智能体消息在进程重启后保留、且不允许消息内容进入轮询通道的场景",
+    "通过 staged 认证与 scoped facade 密钥，为外部智能体暴露受限工具子面的本地部署"
+   ]
+  },
+  "sha": "e173466c8dcb",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

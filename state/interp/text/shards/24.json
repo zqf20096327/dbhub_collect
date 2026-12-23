@@ -3771,5 +3771,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ab640d43bbb6": {
+  "identity": {
+   "one_liner": "读取 MaxMind GeoIP2/GeoLite2 .mmdb 数据库的 Go 语言库",
+   "review": "该库基于 maxminddb-golang 构建，用于在 Go 程序中读取 MaxMind GeoIP2 与 GeoLite2 数据库文件，支持 City、Country、ASN、ISP、Enterprise、Anonymous IP 等数据库类型的查询，返回包含城市、国家、经纬度、自治系统号等字段的记录结构。适用于需要在应用内做 IP 地址到地理或网络信息查询的开发者。注意它不覆盖全部 MaxMind 数据库类型，不支持的类型返回 UnknownDatabaseTypeError；遍历数据库网络需直接使用 maxminddb-golang。",
+   "highlights": [
+    "支持 City、Country、ASN、ISP、Enterprise、Domain、Connection Type、Anonymous IP/Plus 等 MaxMind 数据库类型的查询",
+    "查询方法与 Metadata 可被多个 goroutine 并发调用；v2 使用 netip.Addr 并提供 HasData() 方法与带 JSON 标签的结果结构",
+    "提供 go get 安装方式，要求 Go 1.26 及以上版本和 .mmdb 格式数据库文件"
+   ],
+   "use_cases": [
+    "在 Go 服务中根据 IP 地址查询城市、国家、经纬度等地理位置信息",
+    "根据 IP 查询 ASN、ISP、组织或连接类型等网络信息",
+    "识别匿名网络/代理 IP（使用 Anonymous IP 或 Anonymous Plus 数据库）"
+   ]
+  },
+  "sha": "ab640d43bbb6",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6dcc7fa3bcd6": {
+  "identity": {
+   "one_liner": "Rust 编写的 schemafull 数据库，兼容 PostgreSQL wire 协议",
+   "review": "RasterizedDB 是一个用 Rust 从零实现的 schema-full 存储引擎，通过实现 PostgreSQL v3 wire 协议使 psql、驱动和 ORM 无需修改即可连接。支持 MVCC 事务、WAL 持久化、位切片 SIMD 过滤索引（而非 B-tree）、后台 vacuum 空间回收，另可选支持 MySQL/TDS 协议、多主复制、S3 备份和数据库分支。可通过发布归档、Docker、pacman 包或 cargo install 运行，x86-64 构建要求 AVX2。",
+   "highlights": [
+    "实现 PostgreSQL 简单与扩展查询协议、绑定参数、SCRAM-SHA-256 与 TLS，同时可选支持 MySQL 与 SQL Server (TDS) 协议",
+    "事务支持 MVCC 快照、READ COMMITTED/REPEATABLE READ 隔离级别、savepoint 与 WAL 检查点",
+    "行扫描采用位切片 SIMD 过滤索引（每 SIMD 寄存器 512 行）并配合 zone maps 支持范围查询"
+   ],
+   "use_cases": [
+    "需要 psql、现有 PostgreSQL 驱动或 ORM 直接连接的非 B-tree 存储引擎场景",
+    "需要单进程同时服务 PostgreSQL、MySQL、SQL Server 三种客户端协议的环境",
+    "需要对象存储备份、时间点恢复或数据库分支/合并工作流的部署"
+   ]
+  },
+  "sha": "6dcc7fa3bcd6",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4099ef522bff": {
+  "identity": {
+   "one_liner": "自托管的 Logseq 风格大纲笔记，Rust + SQLite 单二进制运行",
+   "review": "Blockseq 是一个自托管的大纲式笔记服务，笔记存放在用户自己的服务器上，通过局域网或 VPN 内浏览器访问。它采用 Rust 编写并使用 SQLite 存储，编译为单个二进制文件，不依赖 JavaScript 库；每个页面同时以 Logseq 风格 Markdown 写出。适合需要在自己服务器上运行笔记服务的用户。部署需 Rust 1.88+，平台为 Linux，HTTPS 需自行配置 Caddy 并在配置文件中设置密码。项目为受 Logseq 启发的 clean-room 实现，尚不支持块级缩放、Logseq 查询、白板等功能。",
+   "highlights": [
+    "支持嵌套块、日志、[[链接]]、#标签、块引用和链接引用，每个页面同步写出 Logseq 风格 Markdown",
+    "提供浏览器端加密块（#Encrypted）、页面历史恢复、设备间冲突检查与崩溃后可恢复的草稿",
+    "单二进制包含内置 UI，支持工作簿（独立数据库与 Markdown 文件）、只读仪表盘 API 和 .zip 备份/恢复"
+   ],
+   "use_cases": [
+    "在个人服务器或家庭网络/VPN 内自托管笔记",
+    "需要浏览器端加密块存储敏感内容",
+    "通过只读 API 在 Homepage 等仪表盘展示页面与任务统计"
+   ]
+  },
+  "sha": "4099ef522bff",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

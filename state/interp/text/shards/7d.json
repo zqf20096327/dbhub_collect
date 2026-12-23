@@ -4012,5 +4012,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "01d000149230": {
+  "identity": {
+   "one_liner": "自托管 SQL 防火墙，用数据库 AST 预检写入并生成回滚脚本。",
+   "review": "Claix Core 位于数据库与 AI 代理之间，提供三层机制：Guard 基于数据库自身 AST 解析 SQL、重建受影响行并按 Git 中的 YAML 规则判定；Rollback 在写入前生成反向 SQL 存档；Retrieve 提供 scope 限定的读取路由。支持 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite，可经 npx、Docker 或 MCP stdio 运行，需 Node 22.13+。检查阶段不调用模型，审批由操作员通过独立管理密钥执行。",
+   "highlights": [
+    "提供 /check-sql、/retrieve/{agent} 端点与 CLI（demo、init、serve、mcp、validate、doctor、test、rollback、approvals），支持 HTTP 与 MCP stdio 两种接入方式",
+    "Guard 检查不调用模型，规则为 Git 中的 YAML 权限文件；支持 needs_approval 人工审批、CASCADE 与触发器默认拒绝、scope/max_rows/max_sum 限制",
+    "Rollback 支持 DML 五引擎及 PostgreSQL DDL 的反向 SQL 捕获，本地 .sql.gz 存档、可选 HMAC 签名 webhook，apply 需 verify 报告 ready_to_revert 且不在 MCP 中暴露"
+   ],
+   "use_cases": [
+    "AI 代理（如 MCP 客户端）需要执行数据库写入且要求预检、审批与可回滚的场景",
+    "多租户门户的受限读取，通过 scope 限定代理或路由只能访问本租户行",
+    "通过 claix init --introspect 生成 fail-closed 的 YAML 规则草稿，并用 doctor/test 在 CI 中校验权限漂移"
+   ]
+  },
+  "sha": "01d000149230",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

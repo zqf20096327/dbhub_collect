@@ -4222,5 +4222,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "93d4737259eb": {
+  "identity": {
+   "one_liner": "用 Rust 与 GPUI 编写的跨平台原生数据库客户端桌面应用",
+   "review": "tablex 是一个基于 Rust 和 GPUI 构建的桌面数据库客户端，运行于 macOS、Linux 和 Windows。它通过运行时加载的驱动插件连接 PostgreSQL、MySQL、MongoDB、Redis 等多种数据库，结果以 Apache Arrow 传输到虚拟化数据网格。许可证自 0.1.19 起为 Apache-2.0，之前为 AGPL-3.0；Linux 和 Windows 构建目前为预览版。",
+   "highlights": [
+    "提供连接树管理（文件夹、搜索、SSH 隧道、从其他客户端导入）、可编辑数据网格、SQL 与 MongoDB 编辑器、表/数据库图表及查询仪表板",
+    "支持从 CSV/JSON 导入，导出为 CSV、JSON、XML、Excel、Parquet，并提供备份恢复、数据对比与传输、定时任务功能",
+    "内置 AI 助手（Anthropic、OpenAI、Ollama 等）与独立的 tablex-mcp MCP 服务器，支持 stdio 和 Streamable HTTP 连接方式"
+   ],
+   "use_cases": [
+    "需要在 macOS、Linux 或 Windows 桌面上管理多种数据库（关系型、文档型、KV、消息队列等）的开发者或 DBA",
+    "需要通过数据网格编辑数据、执行 SQL/查询并导出为多种格式的场景",
+    "希望将已保存的数据库连接通过 MCP 服务器接入 AI 工具链的使用场景"
+   ]
+  },
+  "sha": "93d4737259eb",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68ad771cf075": {
+  "identity": {
+   "one_liner": "开源自托管网站分析与应用监控服务器，Go 单二进制加 PostgreSQL。",
+   "review": "Supermetry 是一个开源自托管服务器，提供网页分析（访客、页面浏览、漏斗、留存、热图、会话回放，不使用 cookie）和应用监控（兼容 Sentry SDK，支持 OpenTelemetry 日志、指标与追踪），数据存于自己的 PostgreSQL。适合需要同时管理网站流量与应用错误的团队。限制：仅支持 PostgreSQL，不支持 Sentry SDK 的会话回放、profiles 和旧 issue 导入。",
+   "highlights": [
+    "单个 Go 二进制加 PostgreSQL 即可运行，无需 Redis，提供 Docker 安装器及内置备份/恢复命令",
+    "无 cookie、无指纹、不存原始 IP，访客以约 48 小时后删除的随机日盐计数，遵循 Do Not Track 与 Global Privacy Control",
+    "支持未经修改的 Sentry SDK 错误收集与 OpenTelemetry OTLP 数据，并提供 REST API、MCP 端点、CSV 导出及多种平台数据导入"
+   ],
+   "use_cases": [
+    "自托管网站流量统计，替代外部托管分析服务并保留数据所有权",
+    "复用现有 Sentry SDK 将错误、日志、追踪与应用分析集中到同一数据库",
+    "从 Google Analytics 4、Plausible、Matomo、Umami、Mixpanel、Amplitude 迁移历史数据"
+   ]
+  },
+  "sha": "68ad771cf075",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c688f28d4eb": {
+  "identity": {
+   "one_liner": "内嵌于 Android Debug 构建的 MCP 调试服务器，供 AI 工具与浏览器检查应用内部状态。",
+   "review": "DroidXRay 是一个 Android 调试库，通过在 Debug 构建中内嵌 MCP 服务器，让 Claude Code、Cursor 等 AI 工具和桌面浏览器读取 OkHttp 请求、编辑 Room/SQLite 与 SP/DataStore/MMKV 存储、查看实时屏幕和 View/Compose UI 树，并支持不重新编译的 API mock 与崩溃现场留存。面向 Android 开发者，需 API 23+、Kotlin 2.0+；Release 侧用 noop 桩替代。",
+   "highlights": [
+    "提供 14 个内置 MCP 工具与 7 个浏览器调试页签，覆盖网络、数据库、键值存储、沙盒文件、UI 层级与应用日志",
+    "支持运行时修改接口状态码、响应体与延迟，无需重新构建；崩溃时自动保存堆栈、最近 20 条日志与 12 条失败请求",
+    "Debug AAR 小于 350 KB，Release 经 R8 后 DEX 增量小于 2 KB，依赖仅 kotlin-stdlib 与 startup-runtime"
+   ],
+   "use_cases": [
+    "排查线上接口 401/500 等失败请求并结合本地存储定位登录、令牌类问题",
+    "在不重新编译的情况下 mock 接口响应以验证恢复流程或边界状态",
+    "通过浏览器或 AI 工具直接查看和编辑 SQLite/Room 数据行及 SP/DataStore/MMKV 键值"
+   ]
+  },
+  "sha": "1c688f28d4eb",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a28ef3ba9e5b": {
+  "identity": {
+   "one_liner": "macOS 移动调试工作台，集多设备预览、抓包、SQLite 检查与 MCP 自动化测试于一体。",
+   "review": "DeviceLoomAI 是一款面向移动开发者的 macOS 调试工具，可在同一窗口并排操作 iOS 模拟器与 Android 模拟器/设备，提供实时预览、HTTP/HTTPS 抓包解密、跨设备请求对比、只读 SQLite 检查与性能监控。通过 MCP 接口，AI 代理可调用 start_managed_android 等工具控制设备。提供 Apple Silicon 版本，界面支持英文与简体中文。",
+   "highlights": [
+    "支持 iOS/Android 模拟器并排预览与触控操作，含折叠屏姿态切换与 iPhone Duo 内外屏预览",
+    "提供一键 HTTPS 抓包，可解密流量、按域名/状态/关键字过滤、编辑重发请求、设置 mock 与断点，并支持 HAR 导入导出",
+    "内置 Android 16 模拟器运行时，提供只读 SQLite/SQLCipher 数据库检查、CPU/内存/线程性能监控与离线 HTML/JSON 报告导出"
+   ],
+   "use_cases": [
+    "在 iOS 与 Android 上复现同一页面行为差异，对比请求、响应与时序",
+    "对 SQLite/SQLCipher 数据库进行只读检查、筛选与分页浏览",
+    "由 AI 代理经 MCP 启动设备、切换折叠姿态并跨设备运行回归测试"
+   ]
+  },
+  "sha": "a28ef3ba9e5b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

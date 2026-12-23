@@ -4148,5 +4148,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5d1c65af5bb6": {
+  "identity": {
+   "one_liner": "基于LangChain与Neo4j知识图谱的个人笔记与RAG知识管理平台",
+   "review": "RAGNotebook 是一个由 FastAPI 后端与 React 前端组成的智能笔记助手，提供 Markdown 笔记管理、LLM 自动标签、知识图谱构建与图谱引导的 Agentic RAG 问答、AI 写作辅助及间隔重复回顾功能。数据分别存储于 Neo4j（图谱与向量检索）、MySQL（会话与笔记）、Redis（缓存），支持 JWT 用户隔离。主分支含完整功能，base-rag 分支保留纯向量 RAG 对话服务。可 Docker 一键部署，LLM 走 OpenAI 兼容协议。",
+   "highlights": [
+    "支持 TXT/PDF/MD/PPTX/DOCX 文档上传，LLM 抽取实体关系存入 Neo4j 构建知识图谱",
+    "提供向量与全文混合检索（RRF 融合）、图谱引导的 RAG 对话及来源引用",
+    "笔记保存后 LLM 异步生成标签分类，并支持续写、扩写、摘要与联机补全"
+   ],
+   "use_cases": [
+    "个人笔记与知识库的长期管理、语义搜索与回顾复习",
+    "需要结合知识图谱进行文档问答检索的场景",
+    "作为 RAG/GraphRAG 学习项目或本地部署的私有知识管理工具"
+   ]
+  },
+  "sha": "5d1c65af5bb6",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b60bf5a279f9": {
+  "identity": {
+   "one_liner": "面向 Kubernetes、Docker 和 Linux 服务器的开源监控，单 agent 自动发现服务并给出故障原因。",
+   "review": "WatchLog 为 Kubernetes 集群、Docker 主机和 Linux 服务器提供监控：单个 Go agent 通过 eBPF 绘制服务连接图，自动发现 Redis、PostgreSQL、MySQL、Nginx、Kafka 等组件，并基于十二条固定规则为告警生成一句话可能原因。支持 Helm 或单命令安装，提供只读 agent、内置视图与 Slack/Telegram/邮件/webhook 通知，采用 AGPL-3.0 许可，可自托管或用 Cloud。",
+   "highlights": [
+    "单 agent 采集节点、Pod、容器、systemd 服务与进程数据，内存占用低于 64 MB，只读且不读取 Secrets、ConfigMap 或环境变量",
+    "eBPF 实现服务地图，展示连接关系、失败连接、连接延迟、字节数与 DNS 错误，无需修改代码",
+    "自动发现数据库、缓存、队列和 Web 服务器，提供默认告警与问题原因说明"
+   ],
+   "use_cases": [
+    "统一监控多个 Kubernetes 集群与 Linux 服务器舰队",
+    "无需编写 PromQL 或自建面板，直接查看集群、容器与应用状态",
+    "需要崩溃循环、OOM、节点压力、证书过期、定时任务失败等开箱即用告警的场景"
+   ]
+  },
+  "sha": "b60bf5a279f9",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50a4b294bbc0": {
+  "identity": {
+   "one_liner": "自托管的访问日志分析工具，将每次请求归入五大类并独立复核统计",
+   "review": "Skald 读取服务器访问日志生成网站分析，覆盖脚本统计工具无法记录的 AI 助手与爬虫流量。它将请求归入人、AI 助手、搜索引擎、机器人和自有流量五组，并用独立审计解析器二次核对每个数字，不一致时扣留当日数据。数据不含 Cookie、不依赖访客浏览器脚本，存储使用 SQLite，支持 Docker 部署，采用 Elastic License 2.0 许可。",
+   "highlights": [
+    "读取访问日志并将全部请求精确归入五个互不重叠的分组，包括按用途细分的 AI 助手流量（训练、实时问答、引用点击）",
+    "内置独立审计机制，用另一套解析器重算每个数字，两方不一致时该日数据不予展示",
+    "通过爬虫所有者公布的地址或 DNS 核验爬虫身份，伪造者单独归档；支持 Vercel、Netlify 日志引流、Cloudflare Worker 等多种日志来源"
+   ],
+   "use_cases": [
+    "统计 AI 助手（GPTBot、ClaudeBot 等）和爬虫抓取网站页面的频率、目标页面及服务器成本",
+    "在无 Cookie、不注入第三方脚本的前提下分析自有网站的访客来源、线索转化与收入",
+    "从访问日志中识别扫描 .env 等敏感路径的探测器、登录爆破与伪造浏览器行为"
+   ]
+  },
+  "sha": "50a4b294bbc0",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f6575a0bff53": {
+  "identity": {
+   "one_liner": "基于 Flask 与 SQLite（无 ORM）的短链接生成 API，含点击统计",
+   "review": "这是一个用 Python Flask 和标准库 sqlite3 实现的短链接 REST API，提供创建短码、302 重定向和点击数查询三个端点。同一 URL 经 UNIQUE 索引去重共享计数器；短码由 CSPRNG 生成，SQL 全部参数化。需 Python 3.10+，数据库路径由 URLSHORT_DB 指定且拒绝 :memory:。适合需要自托管短链服务并查看其实现细节的开发者。",
+   "highlights": [
+    "提供 POST /shorten、GET /<code>（302 重定向）、GET /stats/<code> 三个端点，错误统一返回 JSON，路由级错误也由 errorhandler 处理",
+    "对同一 URL 去重返回相同短码，点击计数跨调用者共享；短码用 secrets.choice 生成，唯一性由数据库主键保证，冲突重试上限 10 次",
+    "URL 校验限制 http/https、长度 ≤2048、拒绝凭据与控制字符；请求体超 16 KB 返回 413；SQL 全部参数化，附 85 个 pytest 测试"
+   ],
+   "use_cases": [
+    "自托管短链接服务并统计各链接点击次数",
+    "学习 Flask + 原生 sqlite3 构建带校验与测试的 REST API 的参考实现",
+    "本地或内网环境中快速部署，无需额外数据库服务"
+   ]
+  },
+  "sha": "f6575a0bff53",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

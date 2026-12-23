@@ -4119,5 +4119,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9bf27eb1b5ed": {
+  "identity": {
+   "one_liner": "ScalikeJDBC 的扩展库，基于 jasync-sql 提供面向 PostgreSQL 与 MySQL 的非阻塞数据库访问 API。",
+   "review": "该库为 ScalikeJDBC 提供非阻塞 API，底层基于 jasync-sql 实现，支持 PostgreSQL 和 MySQL。项目仍处于 beta 阶段，README 自述缺少生产应用记录，并建议无自主排查问题能力的用户等待稳定版本。事务查询需串行执行，不能使用 Future.traverse 或 Future.sequence。",
+   "highlights": [
+    "以 JDBC 风格的 API 提供对 PostgreSQL 和 MySQL 的非阻塞访问",
+    "基于 jasync-sql 构建，可与普通 ScalikeJDBC 组合使用",
+    "支持事务查询，但要求事务内的查询串行执行"
+   ],
+   "use_cases": [
+    "在 Scala 项目中以非阻塞方式访问 PostgreSQL 或 MySQL",
+    "在同一项目中混合使用异步 API 与现有 ScalikeJDBC 同步代码",
+    "愿意自行排查并修复问题的早期采用者进行试用"
+   ]
+  },
+  "sha": "9bf27eb1b5ed",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "118ce799796f": {
+  "identity": {
+   "one_liner": "自托管家庭实验室发现工具，单 Go 二进制绘制到交换机端口的网络拓扑",
+   "review": "Rackward 通过路由器、交换机、虚拟化平台、NAS 的只读 API 发现设备，生成到交换机端口级别的物理拓扑，记录变更、检查服务、监控磁盘与备份，并按根因合并告警。Home 页面可聚合发现的 Web 应用与 169 种应用的小部件数据。支持 systemd Linux 或 Proxmox LXC 安装，暂未提供容器镜像。数据源均只读，写操作默认关闭。",
+   "highlights": [
+    "通过 LLDP、LACP、MAC 表等多源合并拓扑，每个设备与链路附带证据与置信度",
+    "通过 ntfy、Telegram、Slack、邮件等渠道发送按根因聚合的告警，避免一个宕机主机触发数十条通知",
+    "提供 Prometheus /metrics、Home Assistant 配置与只读 MCP 服务器接口"
+   ],
+   "use_cases": [
+    "梳理家庭实验室中设备、机架与线路的物理连接并追踪变更",
+    "作为聚合 Web 应用入口页，集中展示各服务状态、响应时间与小部件数据",
+    "监控磁盘、备份、UPS 及配置版本，异常时按根因接收单条告警"
+   ]
+  },
+  "sha": "118ce799796f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "562913a2e53a": {
+  "identity": {
+   "one_liner": "面向 AI 应用与智能体的跨会话记忆服务，支持存储、检索与溯源",
+   "review": "NCZ MNEMOS 是为需要跨会话保持上下文的应用和智能体提供的记忆服务，开发者可通过 REST API 或 MCP 工具存储笔记、检索并回溯答案来源。运行时通过 DSN 在 SQLite、PostgreSQL、MySQL、MariaDB、Oracle、Db2 六种引擎间切换；PINAKES 可将笔记编译为带引用的记录，支持签名审计与召回回执。edge 配置默认关闭认证，需保持在回环地址运行。采用 Apache 2.0 协议，GitLab 为主源，GitHub 为发布镜像。",
+   "highlights": [
+    "支持 REST API 与 MCP 工具两种接入方式，MCP 注册表覆盖记忆、知识图谱、版本、删除日志等界面",
+    "运行时通过 DSN 配置六种存储引擎，包括 PostgreSQL 19 + pgvector 与 SQLite + sqlite-vec",
+    "PINAKES 将笔记编译为含来源引用的记录，记录生命周期经过草稿、验证与发布阶段，发布时执行置信度检查"
+   ],
+   "use_cases": [
+    "为 AI 智能体提供跨会话的上下文记忆存取与来源回溯",
+    "需要记录来源、签名审计历史和签名召回回执的合规或审计场景",
+    "通过 Docker 容器或 pip 在本地或生产环境部署记忆服务，运营者可控制数据位置、模型读取权限与后台任务时机"
+   ]
+  },
+  "sha": "562913a2e53a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04dfae154853": {
+  "identity": {
+   "one_liner": "浏览器中的自托管 SSH/SFTP 客户端，以 Docker 容器提供终端与文件传输",
+   "review": "nextrmnl 是一个自托管 Web 应用，通过 WebSocket 连接后端（Python/FastAPI，SSH 用 asyncssh）在浏览器（xterm.js）中提供 SSH 终端和 SFTP 文件管理。面向需要访问自己网络内主机的 homelab 用户。每账户有独立的密钥保险库（以账户密码派生密钥加密），支持主机密钥校验、TOTP/WebAuthn 双因素、OpenID Connect 登录。默认仅允许连接私有网段，README 建议部署时置于带 TLS 的反向代理之后；数据存储于 /data 下的 SQLite 数据库。",
+   "highlights": [
+    "终端运行于浏览器（xterm.js）经 WebSocket 连至后端 SSH；支持会话在浏览器刷新或断网后保持（默认 5 分钟）、分屏多终端、SFTP 上传下载",
+    "每账户独立加密保险库存放私钥与密码，可生成 Ed25519/RSA 密钥并下载加密备份；主机密钥每次连接比对，变更时拒绝连接",
+    "支持 OpenID Connect（authentik、Entra ID、Keycloak 等）、TOTP/WebAuthn 双因素、docker compose 一键部署及 ~/.ssh/config 与 PuTTY 注册表导入"
+   ],
+   "use_cases": [
+    "在 homelab 中从浏览器管理内网多台主机的 SSH 终端与文件传输",
+    "通过 OIDC 与受限期 Guest 账户向他人提供临时的内网主机访问",
+    "在手机或平板上以 PWA 形式进行带按键工具条的远程终端操作"
+   ]
+  },
+  "sha": "04dfae154853",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4dae8a411462": {
+  "identity": {
+   "one_liner": "基于 Node.js、Express 与 MySQL 的任务管理 REST API",
+   "review": "这是一个提供任务增删改查能力的 REST API 服务，通过 database/schema.sql 脚本初始化 MySQL 数据库，用 .env 配置数据库连接，支持 npm start 或 npm run dev（文件变更自动重启）启动。README 描述其面向初学者，未包含前端界面代码；接口可用 Postman 测试，服务默认运行在 3000 端口。",
+   "highlights": [
+    "提供任务的增删改查 REST 接口，支持按标题/描述搜索和按状态过滤",
+    "使用预编译 SQL 语句传入用户输入，包含请求校验与集中式错误处理",
+    "任务包含 Pending/In Progress/Completed 状态和 Low/Medium/High 优先级"
+   ],
+   "use_cases": [
+    "学习 Node.js + Express + MySQL 构建 REST API",
+    "作为任务管理后端接口配合 API 测试工具使用",
+    "参考集中式错误处理与 schema.sql 数据库初始化的项目结构"
+   ]
+  },
+  "sha": "4dae8a411462",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

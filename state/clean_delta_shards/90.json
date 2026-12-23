@@ -51262,5 +51262,796 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "b6e4ebe197a1+2": {
+  "fn": "FiV0/triplox",
+  "clean_ver": "2",
+  "raw_lines": 21,
+  "ops": [
+   [
+    "replace",
+    0,
+    21,
+    0,
+    11,
+    [
+     "Triplox logo",
+     "",
+     " <a href=\"https://triplox.xyz\">",
+     " Website",
+     " </a>",
+     " <a href=\"https://www.apache.org/licenses/LICENSE-2.0\">",
+     " License",
+     " </a>",
+     " <a href=\"https://discord.gg/JSaGCaVre\">",
+     " Discord",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    27,
+    11,
+    17
+   ],
+   [
+    "replace",
+    27,
+    28,
+    17,
+    18,
+    [
+     "Triplox is a Datomic-inspired general-purpose database on top of object storage. The storage layer of the engine is SlateDB, a key-value store on top of object-storage. It offers ACID transactions and Datalog, a logical query language. Incremental Datalog queries stream changes to query results as new data arrives."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    30,
+    18,
+    20
+   ],
+   [
+    "replace",
+    30,
+    31,
+    20,
+    21,
+    [
+     "- Object storage centric. In it's final version Triplox should simply need a single (or likely two) S3 buckets for deployment. This is currently not the case. See Architecture below."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    33,
+    21,
+    23
+   ],
+   [
+    "replace",
+    33,
+    35,
+    23,
+    25,
+    [
+     "- Incremental Datalog queries. You are able to dynamically subscribe and detach from incremental Datalog queries. See this page for an introduction. Views can be built on top of",
+     "them. We use Feldera's DBSP crate under the hood."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    38,
+    25,
+    28
+   ],
+   [
+    "replace",
+    38,
+    39,
+    28,
+    29,
+    [
+     "The easiest way to test Triplox is to just pull the docker image and start an in-memory or local node."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    51,
+    29,
+    41
+   ],
+   [
+    "replace",
+    51,
+    52,
+    41,
+    42,
+    [
+     "Afterwards you connect with your favorite client."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    42,
+    43
+   ],
+   [
+    "replace",
+    53,
+    54,
+    43,
+    44,
+    [
+     "Please see Operations to configure Triplox in a distributed setting."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    57,
+    44,
+    47
+   ],
+   [
+    "replace",
+    57,
+    58,
+    47,
+    48,
+    [
+     "Triplox supports incremental queries. A standard query delivers a result set at a given point in the transaction history. An incremental query first delivers this same result when it is registered and then subsequently delivers changes to the query result while new data is ingested."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    66,
+    48,
+    56
+   ],
+   [
+    "replace",
+    66,
+    71,
+    56,
+    57,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    75,
+    57,
+    61
+   ],
+   [
+    "replace",
+    75,
+    82,
+    61,
+    62,
+    [
+     " Incremental low-stock query example"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    84,
+    62,
+    64
+   ],
+   [
+    "replace",
+    84,
+    85,
+    64,
+    65,
+    [
+     "this post for an overview of how incremental queries work"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    88,
+    65,
+    68
+   ],
+   [
+    "replace",
+    88,
+    89,
+    68,
+    69,
+    [
+     "the incremental tutorial. There is also a Clerk notebook which shows an updating frontend via a local node."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    92,
+    69,
+    72
+   ],
+   [
+    "replace",
+    92,
+    95,
+    72,
+    75,
+    [
+     "- Rust",
+     "- Clojure",
+     "- Java"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    96,
+    75,
+    76
+   ],
+   [
+    "replace",
+    96,
+    97,
+    76,
+    77,
+    [
+     "If you would like to create another client there is a PROTOCOL design doc that should help. Currently the"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    104,
+    77,
+    84
+   ],
+   [
+    "replace",
+    104,
+    105,
+    84,
+    85,
+    [
+     "The layout of the indices and also SlateDB's focus are OLTP queries. If you expect columnar layout performance for OLAP style queries, Triplox is not the right fit. This doesn't mean Triplox doesn't support aggregates, it will just not beat something like DuckDB on these types of queries. Also keep in mind that the architecture favors read heavy workloads. Triplox is currently single writer."
+    ]
+   ],
+   [
+    "equal",
+    105,
+    107,
+    85,
+    87
+   ],
+   [
+    "replace",
+    107,
+    108,
+    87,
+    88,
+    [
+     "Transactions get send to the log to get a total-order and then indexed through"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    111,
+    88,
+    91
+   ],
+   [
+    "replace",
+    111,
+    112,
+    91,
+    92,
+    [
+     "There are some design decisions that still are up for grabs. In particular the external log has been a thorn in my side and I would like to get rid of it. See Open Questions > Log on the website."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    117,
+    92,
+    97
+   ],
+   [
+    "replace",
+    117,
+    152,
+    97,
+    98,
+    [
+     "…（35 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    156,
+    98,
+    102
+   ],
+   [
+    "replace",
+    156,
+    157,
+    102,
+    103,
+    [
+     "This project is very much WIP. Discussions and feedback happen on Discord."
+    ]
+   ],
+   [
+    "equal",
+    157,
+    162,
+    103,
+    108
+   ],
+   [
+    "replace",
+    162,
+    163,
+    108,
+    109,
+    [
+     "There are some more open questions that I tried to write down on the website"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    166,
+    109,
+    112
+   ],
+   [
+    "replace",
+    166,
+    168,
+    112,
+    114,
+    [
+     "The primary inspiration is Datomic and you will see it's impact throughout the project. Mentat (from which the edn crate is copied) has been a great inspiration and help in designing the transaction pipeline of Triplox.",
+     "The folks at Feldera have created the very clean and elegant DBSP theory without the incremental queries would not be possible."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    174,
+    114,
+    120
+   ],
+   [
+    "replace",
+    174,
+    175,
+    120,
+    121,
+    [
+     "engines at play, one for standard queries and one for incremental queries (at some point in the future these might converge)."
+    ]
+   ],
+   [
+    "equal",
+    175,
+    179,
+    121,
+    125
+   ],
+   [
+    "replace",
+    179,
+    180,
+    125,
+    126,
+    [
+     "Some of the ideas of this repository have been explored in hooray2, a simpler in-memory Datalog"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    184,
+    126,
+    130
+   ],
+   [
+    "delete",
+    184,
+    185,
+    130,
+    130
+   ],
+   [
+    "equal",
+    185,
+    186,
+    130,
+    131
+   ],
+   [
+    "delete",
+    186,
+    188,
+    131,
+    131
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "61be7abf3298+2": {
+  "fn": "AdamBien/zdb",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "The vision: zdb is the memory of an agent such as zsmith. The agent already speaks SQL, so it needs no memory API: it reads the schema from the system tables and writes its queries on the fly. zdb also suits other applications that keep small relational data in their own process, such as an issue tracker."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "zdb is built from specs, with Apache Derby as the behavioral reference: every supported statement is specified to return the result Derby's tests record or expect. Derby's ideas and code are reused where they fit a spec. The specs, and the sections below that come from them, say *unit of work* for a transaction, *confirmed* for committed and *built-in tables* for system tables."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    18,
+    9,
+    18
+   ],
+   [
+    "replace",
+    18,
+    33,
+    18,
+    19,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    43,
+    19,
+    29
+   ],
+   [
+    "replace",
+    43,
+    44,
+    29,
+    30,
+    [
+     "|URL|Database|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    30,
+    31
+   ],
+   [
+    "replace",
+    45,
+    48,
+    31,
+    34,
+    [
+     "|`jdbc:zdb:memory:<name>`|an in-memory database with that name|",
+     "|`jdbc:zdb:<path>`|a database stored at that path|",
+     "|`…;create=true`|creates the database when it does not exist|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    56,
+    34,
+    42
+   ],
+   [
+    "replace",
+    56,
+    57,
+    42,
+    43,
+    [
+     "`zdbJdbcDemo` is a runnable script with more statements."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    66,
+    43,
+    52
+   ],
+   [
+    "replace",
+    66,
+    74,
+    52,
+    53,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    78,
+    53,
+    57
+   ],
+   [
+    "replace",
+    78,
+    79,
+    57,
+    58,
+    [
+     "`zdbDemo` is a runnable script with more statements."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    86,
+    58,
+    65
+   ],
+   [
+    "delete",
+    86,
+    87,
+    65,
+    65
+   ],
+   [
+    "equal",
+    87,
+    92,
+    65,
+    70
+   ],
+   [
+    "replace",
+    92,
+    99,
+    70,
+    77,
+    [
+     "- **schema**: keep every definition the application makes and answer what exists and how it is defined through built-in tables · `spec`",
+     "- **rows**: add, change and remove rows and keep every row in line with the definition of its table · `spec`",
+     "- **query**: answer a question in the SQL subset with the rows that Derby gives for the same statement · `spec`",
+     "- **transactions**: apply all changes of a unit of work or none, and hide unfinished changes from other units of work · `spec`",
+     "- **recovery**: keep every confirmed change on host storage and restore the last confirmed state when the application starts the database · `spec`",
+     "- **sessions**: give the application a session on a running database that takes every statement of the SQL subset, keeps its state between statements, and answers each statement in one shape · `spec`",
+     "- **jdbc**: give the application a connection for a connection address that starts the named database when needed and exposes everything zdb offers through the standard database interface of the platform · `spec`"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    101,
+    77,
+    79
+   ],
+   [
+    "replace",
+    101,
+    102,
+    79,
+    80,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    102,
+    106,
+    80,
+    84
+   ],
+   [
+    "replace",
+    106,
+    125,
+    84,
+    85,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    128,
+    85,
+    88
+   ],
+   [
+    "delete",
+    128,
+    129,
+    88,
+    88
+   ],
+   [
+    "equal",
+    129,
+    150,
+    88,
+    109
+   ],
+   [
+    "replace",
+    150,
+    151,
+    109,
+    110,
+    [
+     "|Capability|Open statement|Why|"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    152,
+    110,
+    111
+   ],
+   [
+    "replace",
+    152,
+    157,
+    111,
+    116,
+    [
+     "|`schema`|R12.1|the definition-as-statement feature is deferred by spec decision D3|",
+     "|`rows`|R9.1, R9.2|rows of temporary tables: a temporary table can be declared, but not yet filled or read|",
+     "|`recovery`|R1.9|a database stored by an older version: this is the first version|",
+     "|`recovery`|R5.7|a storage failure in the middle of a backup copy cannot be forced from a test|",
+     "|`sessions`|R8.3|removal of temporary tables at close cannot be observed until `rows` R9 is closed|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    176,
+    116,
+    135
+   ],
+   [
+    "replace",
+    176,
+    177,
+    135,
+    136,
+    [
+     "Java 25+, zb, zunit"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    186,
+    136,
+    145
+   ],
+   [
+    "replace",
+    186,
+    187,
+    145,
+    146,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    146,
+    147
+   ],
+   [
+    "replace",
+    188,
+    192,
+    147,
+    151,
+    [
+     "|Size of `zbo/zdb.jar`|355 kB (354,901 bytes)|",
+     "|Sources|96 files, about 12,000 lines|",
+     "|Compile and package|under 1 second|",
+     "|Full build with the 17 test classes|about 6.5 seconds|"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    195,
+    151,
+    154
+   ],
+   [
+    "replace",
+    195,
+    196,
+    154,
+    155,
+    [
+     "zdb was created live during the airhacks.live workshop LLM-Assisted Legacy System Migration to Modern Java on Thursday, December 17th, 2026."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    155,
+    156
+   ],
+   [
+    "replace",
+    197,
+    200,
+    156,
+    157,
+    [
+     "In-person workshops are also held at Munich Airport (MUC) through airhacks.university."
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
  }
 }

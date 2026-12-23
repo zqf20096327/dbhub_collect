@@ -4917,5 +4917,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7d4a91dd4e0a": {
+  "identity": {
+   "one_liner": "面向 .NET 11 的单文件加密 SQL 数据库，页级 AES-256-GCM 托管实现",
+   "review": "SharpCoreDB 是一个嵌入式的单文件（.scdb）SQL 数据库，用托管 .NET 代码实现页级 AES-256-GCM 加密，无需 SQLCipher 原生二进制文件；提供 SQLite 兼容的 SQL 语法、ACID 事务与 WAL，同一引擎支持嵌入和 gRPC/PostgreSQL-wire 服务器模式。安装方式为 NuGet 包（当前版本 2.3.16），通过依赖注入注册使用。SQL 深度特性（窗口函数、触发器等）与加密、服务器组件的完整功能面较大，实际覆盖程度需参照其文档与一致性测试验证。",
+   "highlights": [
+    "单文件 .scdb 或目录存储布局，页级 AES-256-GCM 加密与密钥管理",
+    "支持 ACID 事务、WAL、savepoints；SQL 含连接、CTE、窗口函数、RETURNING、ON CONFLICT 等特性",
+    "提供 ADO.NET、EF Core、Dapper、gRPC 及 PostgreSQL-wire 等可选扩展包，同一引擎支持嵌入与服务器模式"
+   ],
+   "use_cases": [
+    "需要在 .NET 应用中内置加密数据库且不想分发平台相关原生库的场景",
+    "同一数据模型需从单进程嵌入平滑扩展到网络/服务器部署的项目",
+    "需要向量索引、图查询或 GraphRAG 等扩展检索能力的 .NET 数据应用"
+   ]
+  },
+  "sha": "7d4a91dd4e0a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aec8796d613d": {
+  "identity": {
+   "one_liner": "基于 PHP+MySQL 的宿舍管理系统，含管理员与学生双端面板。",
+   "review": "该项目是一个基于 PHP、MySQL、HTML/CSS/JavaScript 的 Web 宿舍管理系统，面向学校与宿舍管理员，提供学生注册、房间分配、费用记录、投诉、请假、访客、员工与公告等功能。系统分为管理员面板和学生面板，通过导入 SQL 文件建库，配置 config/db.php 后可在 XAMPP 等 Apache 环境本地运行。项目未指定开源许可证， Redistribution 或商用需联系开发者。",
+   "highlights": [
+    "提供管理员与学生两个独立面板，覆盖学生注册审批、房间分配与占用跟踪、费用管理、投诉与请假处理、访客与员工记录及公告发布",
+    "使用 PHP (MySQLi)、MySQL/MariaDB、HTML5、CSS3、JavaScript 构建，并通过 PHPMailer 与 SMTP 发送邮件",
+    "随项目附带 SQL 数据库文件（database/smart_hostel_management.sql），可导入 phpMyAdmin 后在 XAMPP/WAMP 环境运行"
+   ],
+   "use_cases": [
+    "学校或宿舍管理员集中管理学生档案、房间分配与费用记录",
+    "学生在线查看房间与室友信息、提交投诉和请假申请并跟踪审批状态",
+    "用于学习和教学演示的本地 Web 开发项目部署"
+   ]
+  },
+  "sha": "aec8796d613d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47ce3cac06ac": {
+  "identity": {
+   "one_liner": "面向 Python AI 代理的本地执行控制层，提供 SQLite 崩溃恢复与工具调用守卫",
+   "review": "BrapAI 是一个 Python 3.10+ 库（Apache-2.0），用于对 AI 代理的工具调用做策略检查、审批与本地 SQLite 记录。请求经 Check/Decide/Record/Recover 四阶段处理，以哈希链事件日志支持中断后恢复和重复操作识别（返回 DUPLICATE）。通过 MCP 网关接入 Codex、Claude Code、Cursor 等客户端，也可用 Python SDK 包裹动作函数。它不提供 OS 沙箱，未经网关的原生命令不受检查，启发式检测可能漏报或误报。",
+   "highlights": [
+    "支持工具调用策略检查，结果分 WRITE/BLOCK/HOLD/DUPLICATE 等状态，并以 SQLite 哈希链事件日志记录运行、步骤与审批",
+    "提供崩溃恢复：中断后由恢复计划器校验事件链，区分可安全重试与需人工复核的动作",
+    "提供 MCP 网关与 SDK 两种接入方式，含对 Codex、Claude Code、Cursor、Gemini CLI 等主机及十个 Python 代理框架的集成测试记录"
+   ],
+   "use_cases": [
+    "代理执行外部写入类操作（如发邮件、保存草稿）时防止连接中断后重复执行",
+    "需要本地审计事件链与人工审批环节的代理工作流",
+    "拦截源自不可信内容（如 PDF）的可疑工具调用，例如被标记的 send_email 请求"
+   ]
+  },
+  "sha": "47ce3cac06ac",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7c667edbd105": {
+  "identity": {
+   "one_liner": "Windows 本地邮件与日历聚合客户端，含只读 MCP 防火墙与本地 AI",
+   "review": "EveryBox 是一款 Windows 桌面邮件/日历客户端，用 Electron 将多个 Gmail、IMAP/SMTP 和 Classic Outlook 账户聚合到本地 SQLite 存储，通过 Ctrl+1..9 焦点切换同步过滤邮件与合并日历，并经 XChaCha20-Poly1305 与 Android 伴侣应用加密同步。内置只读 MCP 服务器（stdio JSON-RPC）供 Claude Desktop、Cursor 等代理查询邮件，不暴露发送/删除工具；AI 依赖本地 Ollama/LM Studio、CLI 桥接或自带 API Key。macOS 与 iOS 版本尚在计划中。",
+   "highlights": [
+    "支持多账户统一收件箱与合并日历，焦点切换（Ctrl+1..9）同时过滤邮件、搜索与日历",
+    "内置只读本地 MCP 服务器（get_context、search_mail 等 6 个工具），对不可信内容使用逐次随机化边界标签并支持账户/文件夹/发件人域名的 fail-closed 过滤",
+    "AI 分层运行于 Ollama / LM Studio / OpenAI 兼容本地服务或自带 API Key，本地扫描已发邮件构建多种 Voice Personas"
+   ],
+   "use_cases": [
+    "管理多个 Gmail/IMAP/Outlook 个人与工作邮箱并需要统一日历视图的用户",
+    "希望通过 MCP 向 Claude Desktop、Cursor 等代理开放邮件读取但不愿共享原始凭证的场景",
+    "偏好本地运行 AI（Ollama/LM Studio）进行邮件分类、起草与总结的工作流"
+   ]
+  },
+  "sha": "7c667edbd105",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

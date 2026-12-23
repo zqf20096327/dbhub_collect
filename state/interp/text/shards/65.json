@@ -3953,5 +3953,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "34985a77cce0": {
+  "identity": {
+   "one_liner": "跨平台原生数据库客户端，支持SQL/NoSQL多引擎的查询与数据编辑",
+   "review": "TablePro 是一款免费开源的数据库客户端，为 macOS、iOS/iPadOS 和 Linux 提供各平台原生应用（Apple 用 Swift，Linux 用 Rust+GTK4），用于浏览数据、编写查询和编辑 SQL/NoSQL 数据库中的行。Windows 版尚在开发。核心机制包括各平台原生驱动、SSH 隧道与 SSL/TLS 连接。基础功能免费无时限，Pro/Team 在 Mac/Linux 上提供付费功能；许可证为 AGPL-3.0。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MariaDB、SQLite、Redis、MongoDB、SQL Server、ClickHouse、DuckDB、Cassandra 等多种数据库，各平台支持列表不同",
+    "提供查询编辑器、数据浏览与行编辑，支持 SSH 隧道和 SSL/TLS 连接，可保存查询与查询历史",
+    "macOS/Linux 含自动补全、多光标、Vim 模式、自定义 AI 提供商/Ollama 助手与 MCP 服务器；iOS/iPadOS 支持 iCloud 同步连接与保存的查询"
+   ],
+   "use_cases": [
+    "在 macOS 或 Linux 桌面上跨多种 SQL/NoSQL 数据库浏览数据、编写查询并编辑行",
+    "在 iPhone/iPad 上移动端查看和编辑数据库数据，通过 iCloud 同步连接配置",
+    "需要通过 SSH 隧道或 SSL/TLS 安全连接数据库服务器的开发与运维工作"
+   ]
+  },
+  "sha": "34985a77cce0",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "948cd7a19d71": {
+  "identity": {
+   "one_liner": "开源自托管的 AI 原生博客与无头 CMS，内置 Agent 与 MCP 接口。",
+   "review": "VanBlog 是一个采用 GPL v3 许可的开源项目，用于搭建博客并可作为无头 CMS。内置 VanBlog Agent 可在草稿旁辅助改稿、整理标签、管理评论，并通过 MCP 供 Claude Code、Cursor 等外部客户端调用（当前提供 50 个工具）。新站可单容器运行并使用本地 SQLite，已有 MongoDB 站点可沿用原库；写作支持 Markdown 与富文本，模型可接 DeepSeek、OpenAI、Anthropic 或本地 Ollama，也可不用模型纯手动写作。",
+   "highlights": [
+    "提供内置 VanBlog Agent 与 MCP 服务端（50 个工具），支持外部 AI 客户端通过 API Token 操作草稿、评论与站点设置",
+    "支持 Docker 单容器部署，使用本地 SQLite，兼容既有 MongoDB 数据库；提供 15 个主题与 12 个内置插件",
+    "公开文章渲染为静态 HTML，并提供 /post/:id.md、/llms.txt、/feed.json 等机器可读输出"
+   ],
+   "use_cases": [
+    "个人或团队自托管博客，用 AI 辅助写作与评论管理",
+    "已有前端的项目将 VanBlog 作为无头 CMS（开启 CMS-only 模式，经 /api/public/cms/export 获取文章）",
+    "通过 MCP 将博客接入 Claude Code、Cursor、Codex 等 AI 工具的自动化流程"
+   ]
+  },
+  "sha": "948cd7a19d71",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9787c98c0b3c": {
+  "identity": {
+   "one_liner": "零配置数据质量监测工具，通过学习历史基线检测表异常",
+   "review": "Scherlok 是一个 Python 命令行数据质量监测工具，通过 investigate 学习表的行数、NULL 率、分布等画像存入 SQLite（仅聚合值，不存行数据），再用 watch/ci 对比基线检测异常。支持 PostgreSQL、BigQuery、Snowflake、MySQL、DuckDB 和 dbt，提供 MCP 集成。基线学习使用最近 30 个画像的稳健历史基线，CRITICAL 异常不会被学习为新基线，需人工用 accept 确认变更。",
+   "highlights": [
+    "检测体积骤变、新鲜度、schema 漂移、NULL 激增、分布偏移、基数爆炸等九类异常，并自动标注 INFO/WARNING/CRITICAL 级别",
+    "通过 `reconcile` 命令对比管道输入与输出的行数、键和总和，报告重复键、缺失键、多余键和不匹配",
+    "告警可发送到 Slack、Discord、Teams、邮件或作为 CI 退出码；提供 GitHub Action 在 pull request 上做数据质量门禁"
+   ],
+   "use_cases": [
+    "在 CI/CD 流水线中将数据质量检查作为 pull request 或部署的门禁",
+    "监测数据仓库表的新鲜度、行数与分布变化，发现上游静默变更",
+    "对数仓管道做输入/输出对账，捕获 join 扇出或汇总不一致"
+   ]
+  },
+  "sha": "9787c98c0b3c",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "772e78801b50": {
+  "identity": {
+   "one_liner": "多源 RSS 关键词监控工具，命中交易帖后经 AI 分析推送 Telegram",
+   "review": "该工具通过 RSS/Atom 轮询 NodeSeek、SB.SB、V2EX、LowEndTalk、NodeLoc 的交易分区，对帖子执行关键词过滤与黑名单排除，命中后调用 OpenAI 兼容接口做概况与行情两段分析并推送 Telegram，可选企业微信 webhook。需自备 Telegram Bot Token 与 AI 接口密钥，支持 Docker 或源码部署，配置含轮询间隔与单轮推送上限等参数。",
+   "highlights": [
+    "聚合五个交易分区源，统一条目级过滤，非交易条目直接丢弃",
+    "关键词支持按源限定、正则模式、词边界规则，黑名单优先级高于关键词匹配",
+    "AI 分析含行情对比流程：优先站内搜索同款，回退本地 feed_items 历史库，可识别标题加价与节日推算日期"
+   ],
+   "use_cases": [
+    "监控多个主机交易社区的特定品牌或配置关键词帖子",
+    "通过 Telegram 命令管理关键词并接收带行情分析的推送",
+    "利用本地结构化历史记录进行同款商品的后续比价"
+   ]
+  },
+  "sha": "772e78801b50",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

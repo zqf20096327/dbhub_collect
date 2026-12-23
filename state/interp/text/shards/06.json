@@ -4181,5 +4181,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6ddf84ca2b79": {
+  "identity": {
+   "one_liner": "面向 Kotlin Multiplatform、iOS、Flutter 应用的调试器，支持设备端、远程与 MCP 接入",
+   "review": "Axer 是一个应用调试工具，支持 Kotlin Multiplatform、Android、iOS、JVM 与 Flutter 应用，用于查看 HTTP/WebSocket 请求、崩溃、日志、数据库与键值存储。它通过 Ktor 插件、OkHttp 拦截器、Swift Package 或 pub.dev 包集成，可在设备端 UI、桌面或浏览器远程调试器（端口 53214）中使用，并通过 MCP 服务器（端口 53215）供 AI Agent 访问。iOS 需 15 及以上；部分流量（如 WKWebView、background session）不被记录，Xcode 调试器附加时不捕获崩溃。",
+   "highlights": [
+    "支持 HTTP/WebSocket 监控、请求 mock、崩溃记录、日志、数据库实时查看与键值存储检查",
+    "提供远程调试服务器与基于 Streamable HTTP 的 MCP 服务器，可配置端口、只读模式和访问令牌",
+    "支持 Ktor/OkHttp、URLSession/Alamofire、dio 等 HTTP 客户端，以及 Room、SQLDelight、Core Data、sqflite 等数据库的注册与查询"
+   ],
+   "use_cases": [
+    "在设备端、桌面应用或浏览器中查看应用的网络请求、崩溃与日志",
+    "通过 mock 规则修改、延迟或重定向请求以测试接口行为",
+    "将 MCP 服务器接入 AI Agent，使其可读取请求数据、执行 SQL 或修改 mock 规则"
+   ]
+  },
+  "sha": "6ddf84ca2b79",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e7e887285cf": {
+  "identity": {
+   "one_liner": "单文件表格编辑器，人和 AI 代理经同一 Rust/WASM 引擎共同读写",
+   "review": "Kition Table 以单个 .ktable 文件（ZIP 格式）承载表格、视图与仪表盘，支持类型化字段、跨表链接、看板/日历等视图，通过 CSV/TSV/Excel/ODS 导入。编辑器以静态包嵌入网页，引擎为 Rust 编译的 WebAssembly；无头模式下经 kition CLI 以 MCP 工具供 AI 代理读写，写入需声明所依据的修订版本以避免覆盖。版本 0.2.5，Apache-2.0 许可。",
+   "highlights": [
+    "单文件包含表格、类型化字段、多种视图与仪表盘，支持 CSV/TSV/Excel/ODS 导入",
+    "同一 Rust/WASM 引擎同时驱动浏览器编辑器与无头 MCP 工具，供人机编辑同一文件",
+    "每次写入声明所读取的修订版本，冲突时拒绝写入而非静默覆盖"
+   ],
+   "use_cases": [
+    "将表格编辑器以沙箱 iframe 嵌入自有网页应用",
+    "通过 MCP 客户端（如 Claude Desktop、Cursor）让代理读写文件夹中的 .ktable 文件",
+    "构建销售管线、内容日历等含链接、查找与仪表盘的数据管理场景"
+   ]
+  },
+  "sha": "6e7e887285cf",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e966d50dc04": {
+  "identity": {
+   "one_liner": "在 SQLite/DuckDB/Postgres/MariaDB 上解释运行 Oracle 风格 PL/SQL 的解释器",
+   "review": "sqlingpl 是一个运行于 SQLite、DuckDB、Postgres 和 MariaDB 之上的 PL/SQL 解释器，支持过程、函数、包、匿名块、游标、异常处理和集合，无需安装 Oracle。通过 pip 安装后提供 REPL 和脚本运行方式，--check 可在内存副本上预检部署脚本，--rewrite/--translate 将脚本翻译为目标方言输出。也可作为 Python 库导入 Interpreter 使用。",
+   "highlights": [
+    "支持过程、函数、包、匿名块、游标、异常处理与集合，存储代码可持久化到 SQLite 文件",
+    "--check 在内存副本上编译检查部署脚本，逐条报告错误并支持 JSON 报告输出",
+    "提供 --rewrite/--audit/--translate 选项，将脚本翻译为 Postgres、MariaDB 等后端方言"
+   ],
+   "use_cases": [
+    "在无 Oracle 环境下运行和测试 Oracle 风格 PL/SQL 代码",
+    "部署前对 PL/SQL 脚本做编译错误检查",
+    "将现有 PL/SQL 脚本翻译为 Postgres/MariaDB 等后端方言用于迁移评估"
+   ]
+  },
+  "sha": "3e966d50dc04",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "20f49a3a6f91": {
+  "identity": {
+   "one_liner": "工程类 SaaS 支出的小时级归集与异常告警工具，数据存入 Postgres 并推送 Slack。",
+   "review": "highwater 按小时（部分源每 6 小时）读取 GitHub、AWS、OpenAI、Anthropic 等 20 余个工程供应商的账单与用量数据，存入 Postgres 原始存储，规则变更时用 rederive 重算而无需重读供应商。它提供 spike、周环比、预算等检查项与 Slack 告警、OpenID Connect 登录的仪表板和月度未账单报表导出，面向需要监控工程开销的工程与财务团队。",
+   "highlights": [
+    "支持 20 余个连接器（含 GitHub、AWS、GCP、Azure、OpenAI、Anthropic、Brex 等卡账本），每个供应商响应按原始形式存入 Postgres，规则可用 rederive 重放",
+    "内置 spike、周环比、月度预算、新支出方、卡近限额等检查，Slack 告警在开启与升级时推送，并可配置每日汇总",
+    "仪表板通过 OpenID Connect 登录，月度页面列出各服务未账单应计并支持 .xlsx/CSV 导出，非管理员导出不含人员与卡信息"
+   ],
+   "use_cases": [
+    "统一归集多云、AI API 与卡消费数据，按服务、API key、账户、仓库下钻",
+    "在发票到达前通过小时级采集与阈值检查发现支出异常并推送 Slack",
+    "财务月末核对：列出各服务未账单应计并与账面数字逐行对账"
+   ]
+  },
+  "sha": "20f49a3a6f91",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2b57c098cb12": {
+  "identity": {
+   "one_liner": "面向招生场景的自托管 CRM，基于 Next.js 与 PostgreSQL。",
+   "review": "一个面向学校、学院与课程机构的招生 CRM，覆盖从咨询线索到入学缴费的流程，采用 MIT 协议、支持自托管。技术栈为 Next.js 15、PostgreSQL 16 与 Drizzle，由一个 Web 进程、一个后台 worker 和一个数据库组成，部署使用 Docker Compose。内置管线阶段、自动化引擎、多渠道通信、费用与支付、申请和学生门户等模块，默认提供 11 种角色并按数据范围（个人/团队/组织）限制访问。",
+   "highlights": [
+    "提供线索管理、SLA 阶段管线、线索评分与轮询/规则路由，包含去重合并与可分享的 URL 过滤视图",
+    "提供自动化引擎（16 种动作类型），支持屏幕化规则编写、试运行（dry run）与运行历史",
+    "统一 WhatsApp、SMS、邮件出站通道，内置联系人治理（频次上限、免打扰时段）与逾期费用催缴阶梯"
+   ],
+   "use_cases": [
+    "学校或课程机构自托管管理招生咨询到入学的完整流程",
+    "需要跨 WhatsApp/SMS/邮件统一发送并控制触达频次的招生团队",
+    "需将费用、分期、优惠券、奖学金与支付记录集中于一个账本的场景"
+   ]
+  },
+  "sha": "2b57c098cb12",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

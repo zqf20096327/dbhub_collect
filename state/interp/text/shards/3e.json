@@ -4271,5 +4271,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5716d835325a": {
+  "identity": {
+   "one_liner": "自托管的 AI 工具共享中枢，用 MCP 统一记忆、工具与协作",
+   "review": "palaia 是一个自托管服务，通过 MCP 协议让 Claude、ChatGPT、Codex、Gemini 等 AI 工具共享同一份记忆、工具集，并支持代理间交接任务。数据以纯 Markdown 文件保存在用户自有硬件上，可运行于 NAS、树莓派或自有服务器。安装依赖 Docker，通过容器两条命令启动，经浏览器仪表盘管理，界面与文档提供英德西法意五种语言。当前 v3 处于候选版本（3.0.0-rc23）。",
+   "highlights": [
+    "支持任意 MCP 客户端一次连接，共享 Markdown 文件形式的记忆与工具集",
+    "支持从近 40 个工具/服务导入既有记忆，导入前可预览",
+    "内置凭据管理，API 密钥仅在请求发出时注入，客户端不接触密钥"
+   ],
+   "use_cases": [
+    "团队或个人在多台设备上使用多个 AI 工具时统一记忆与配置",
+    "在 NAS、树莓派或自有服务器上自托管 AI 数据，保持数据在本地",
+    "通过自动化或 Telegram 触发 Claude Code、n8n 等外部代理流程"
+   ]
+  },
+  "sha": "5716d835325a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "485ee1f8e369": {
+  "identity": {
+   "one_liner": "本地 AI 会话归档系统，统一收集并检索各 AI 工具的会话历史",
+   "review": "Polylogue 是一个运行在本地的 AI 会话归档与检索系统，通过读取各工具自身文件、hooks 及数据导出，采集 Claude Code、Codex、Gemini CLI、ChatGPT 等会话，保留原始字节并解析为统一的会话模型，支持全文检索、注释与 MCP 访问。提供 Rust（Cargo）、Nix 两种安装方式，独立模式使用 SQLite 与自有字节存储；规划中的 Sinex 模式尚未在当前版本落地。",
+   "highlights": [
+    "读取各 AI 工具本地数据文件及浏览器扩展、导出文件，统一解析为会话及谱系模型，保留原始字节",
+    "提供 CLI（含 tab 补全与 --explain）、Web UI 及三个 MCP 工具供代理访问同一命令语法",
+    "支持 SQLite 独立模式运行，提供 demo 示例归档 Morrow 与内置导入、注释、按仓库/日期过滤查询"
+   ],
+   "use_cases": [
+    "集中检索与审计多个 AI 编码工具及网页聊天的会话历史",
+    "让代理通过 MCP 在会话开始前从归档提取摘要（brief）",
+    "本地保存 AI 对话原始数据并添加决策类注释，用于数字归档"
+   ]
+  },
+  "sha": "485ee1f8e369",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7cddae7132cf": {
+  "identity": {
+   "one_liner": "自托管的银行账户与交易聚合查看器，用 FastAPI、HTMX 和 SQLite 构建。",
+   "review": "该项目从 SimpleFIN 等金融数据服务商拉取银行账户和交易数据，聚合为单一信息流，部署于本地环境。面向需要自行托管个人财务数据的用户。要求先通过 SimpleFIN Bridge 获取 setup token 链接银行账户；页面始终从本地 SQLite 数据库读取，后台定时同步；仅支持公网 HTTPS 的服务商地址，不支持局域网内的私有地址桥接。",
+   "highlights": [
+    "提供 Web 界面、命令行客户端（finance 命令）和 Docker Compose 部署方式，数据库迁移在容器启动时自动执行",
+    "支持后台定时同步（SYNC_INTERVAL_MINUTES 可配置），首次拉取 90 天历史，同步在单个数据库事务中完成，失败时保留原有数据",
+    "内置安全机制：CSRF 校验、注册与登录限流、拒绝指向私有/回环地址的 setup token，以及响应大小上限"
+   ],
+   "use_cases": [
+    "将多个 SimpleFIN 关联银行账户的交易聚合到一个自托管信息流中查看",
+    "通过 finance 命令行客户端做快速查询或脚本化访问银行数据",
+    "通过 Demo Bank 模式在无真实银行连接的情况下演示和试用功能"
+   ]
+  },
+  "sha": "7cddae7132cf",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca47b33498b2": {
+  "identity": {
+   "one_liner": "自托管的可视化后端构建工具，绘制的流程图对应真实 TypeScript 代码仓库",
+   "review": "该项目是一个自托管工具，用户在浏览器中绘制持久化工作流、声明数据表与事件，并在其背后生成一个包含 NestJS、PostgreSQL 和内置工作流引擎的 TypeScript 代码仓库。生成的项目可在本地编辑器打开并任意托管，停止使用该工具后应用代码仍可保留。运行需 Docker，单容器包含数据库。注意：当前无用户账号功能，任何访问者均可读取项目并提交代码；项目处于早期阶段，更新前需备份数据。",
+   "highlights": [
+    "同一工作流在流程图、代码视图间同步，一处编辑即修改文件，手写代码也显示在其他视图中",
+    "持久化工作流支持崩溃后恢复运行、按天休眠、等待事件、重试步骤与回滚操作",
+    "内置 Git 支持（分支、草稿、提交、检查、合并请求与冲突处理），可连接 GitHub、GitLab、Gitea 或 Forgejo"
+   ],
+   "use_cases": [
+    "希望以可视化方式编写后端工作流、同时保留可直接编辑的 TypeScript 代码",
+    "需要能跨崩溃/重启存活、支持长时间等待事件的后台流程（如订单审批、退款）",
+    "希望生成 NestJS + PostgreSQL 项目后在本地编辑、自行部署托管"
+   ]
+  },
+  "sha": "ca47b33498b2",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

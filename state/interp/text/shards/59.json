@@ -3501,5 +3501,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "71126681d035": {
+  "identity": {
+   "one_liner": "面向小店的网页版收银系统，含库存、扫码结账与销售报表，支持阿拉伯语 RTL",
+   "review": "CornerTill 是一个面向小型零售店铺的开源 Web 收银（POS）系统，提供商品库存管理、条码扫码结账、收据打印、账单查询和销售仪表盘。界面提供英语和阿拉伯语（含完整 RTL 布局），支持浏览器语言自动检测。技术栈为 Laravel 12 + Inertia + React 18（TypeScript）+ Tailwind CSS + MySQL，提供 Docker Compose 本地试用配置；README 注明 compose 文件为固定密码、无 HTTPS，仅用于本地试用，服务器部署需参考 Coolify 文档。",
+   "highlights": [
+    "支持条码扫描器、点击或搜索添加商品结账，支持现金找零计算与数字支付，收据含可在线打开账单的二维码",
+    "提供英语/阿拉伯语双语言与完整 RTL 布局，前端和服务器端消息均跟随所选语言",
+    "提供 Docker 镜像与 docker-compose 配置，本地试用含演示数据；部署支持健康检查端点 /api/health、队列与调度器分离（CONTAINER_ROLE）及 S3 存储选项"
+   ],
+   "use_cases": [
+    "小店铺的日常收银与库存管理",
+    "需要阿拉伯语/英语双语界面及 RTL 布局的零售场景",
+    "Docker 本地试用或 Coolify 自托管部署"
+   ]
+  },
+  "sha": "71126681d035",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ea75a416d4f": {
+  "identity": {
+   "one_liner": "离线 Rust 上下文网关，用 PostgreSQL 17 + pgvector 混合检索管理长会话记忆",
+   "review": "sfoltire 是一个 100% 离线运行的 Rust 网关，部署在本地 LLM 与编码代理之间，通过 4 路 hybrid RAG（pgvector、pg_trgm、FTS、递归 CTE）、EOQ 上下文压缩和 bi-temporal Truth Ledger 管理 KV-cache 上下文溢出问题。目标用户是在单张消费级 GPU 上跑长时自治编码会话的本地 AI 用户。安装方式为 Windows 一行安装脚本（内嵌便携 PostgreSQL 17）或 Linux/macOS 的 docker compose。注意其基准数字来自自述 JSON 运行，README 末尾包含部分对比章节，解读未纳入。",
+   "highlights": [
+    "提供 OpenAI Chat、Anthropic Messages、OpenAI Responses 及 MCP 端点（含项目与上游别名路由），可对接 Claude Code、Codex CLI 等本地代理",
+    "在单一 PostgreSQL 17 引擎内实现 4 路检索：halfvec(1024)+HNSW 向量、pg_trgm 模糊匹配、原生 FTS、递归 CTE 图遍历，配合 DBSF 融合与 CSLS",
+    "包含 Truth Ledger v2.1（witness 门控 VERIFIED_TRUE、dry_run 预检、JSON Pointer 断言、软撤销）与 count_exact/count_semantic 全局计数"
+   ],
+   "use_cases": [
+    "在单张 24GB 消费级 GPU 上运行超出模型 KV-cache 窗口的长时自治编码会话",
+    "为本地 LLM 编码代理（Claude Code、Codex CLI、OpenCode 等）提供情景记忆与事实核查账本",
+    "需要零联网、零手动数据库配置的本地多代理/多 LLM 并发写入场景"
+   ]
+  },
+  "sha": "0ea75a416d4f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

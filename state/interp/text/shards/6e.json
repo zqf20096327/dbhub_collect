@@ -4021,5 +4021,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "59910ce3dc6f": {
+  "identity": {
+   "one_liner": "自托管、离线优先的开源餐厅 POS 与管理系统，基于 NestJS/Next.js。",
+   "review": "OrderRestro 是面向独立餐厅、咖啡馆、餐车和云厨房的自托管 POS 系统，通过单个 Docker Compose 栈在本地服务器上运行，断网时计费、厨房显示屏和打印仍可工作。涵盖计费、桌台、KDS、库存、薪资、会计等 20 个模块。安装维护由使用者自行负责；无外卖平台直连、无会计软件连接器、无 iPhone 原生应用。",
+   "highlights": [
+    "离线优先：本地服务器上的 Docker Compose 栈在断网时保持计费、厨房显示和打印运行",
+    "UPI 优先结账：按账单金额生成 UPI QR 码，款项直达 UPI ID；定价、税费、折扣和积分在服务器端计算",
+    "覆盖 20 个模块：POS 计费、桌台预订、KDS、库存采购、CRM 会员、员工排班薪资、会计报表等"
+   ],
+   "use_cases": [
+    "需要本地网络运行、无订阅费用的堂食/外带/外卖餐厅收银与厨房运营",
+    "通过 QR/NFC 扫码点餐、在线订餐网站（含桌位预订）的餐厅与咖啡馆",
+    "小型多门店集团进行跨门店概览与门店间库存调拨"
+   ]
+  },
+  "sha": "59910ce3dc6f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "09092e0ad0a2": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的 37 个技能规则集，覆盖 Laravel 全栈与质量审查",
+   "review": "该仓库提供一组以 Agent Skills 格式编写的规则文件，AI 代理在写代码或审查代码时读取执行，适用于 Claude Code 及其他支持该格式的代理。内容覆盖 Laravel（PHP/Rust/Go）、React、测试、安全等，每个技能包含 SKILL.md、metadata.json 和 rules/ 目录。可通过 npx 安装至项目级或全局目录，README 还给出与 Laravel Boost 同名技能的三种共存方案。",
+   "highlights": [
+    "包含 37 个技能，按 Laravel & PHP、Laravel for Rust、Laravel for Go、React 前端、测试、代码质量等 8 个领域分类",
+    "每个技能含 SKILL.md、AGENTS.md、README.md、metadata.json 及 rules/ 目录，部分附 scripts/",
+    "支持 npx 全量或按名安装，提供项目级（.claude/skills/）与全局（~/.claude/skills/）两种作用域，并附 list/find/remove/update 管理命令"
+   ],
+   "use_cases": [
+    "让 AI 编码代理在 Laravel 项目中按规则集生成或审查代码",
+    "使用 laravel-owasp-security 对 Laravel + React/Inertia.js 应用执行 OWASP Top 10:2025 安全审计",
+    "通过 laravel-php-to-rust / laravel-php-to-go 技能将 Laravel PHP 应用移植到 Rust 或 Go 版本"
+   ]
+  },
+  "sha": "09092e0ad0a2",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9f01c43d0f7": {
+  "identity": {
+   "one_liner": "Rust 命令门控工具，在 AI 编码代理执行前预判破坏性命令并备份",
+   "review": "Termaxa 是一个 Rust 单二进制文件，挂在 Claude Code、Codex、Cursor、Copilot CLI、Hermes Agent 等代理的 hook 路径上，对每条 shell 命令按仓库内策略判定允许/询问/拒绝，展示删除文件、丢失提交、DROP 行数等后果，并在执行前备份以便 rollback 撤销。支持复合命令逐段判定、跨 shell 的熔断计数、仅追加哈希链日志，提供 observe 模式先行观察再强制执行。",
+   "highlights": [
+    "按策略判定命令并预览后果：删除文件清单、force push 丢失的提交、DROP 表行数估计（来自 pg_class.reltuples）",
+    "执行前备份文件、钉住 ref、导出表，可通过 termaxa rollback 撤销",
+    "熔断器跨 shell 统计同一破坏性意图（rm/Remove-Item/del 等），超过阈值拒绝并跨会话保持"
+   ],
+   "use_cases": [
+    "无人值守运行 AI 编码代理时拦截 rm -rf、git reset --hard、DROP TABLE 等破坏性命令",
+    "通过 termaxa replay 和 observe 模式审计代理已执行的命令，再决定是否启用强制模式",
+    "需要可回滚保险与决策日志的代理工作流（哈希链日志记录每次判定）"
+   ]
+  },
+  "sha": "e9f01c43d0f7",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ca01e879d61": {
+  "identity": {
+   "one_liner": "基于 Mongo Scala Driver 5.x 的 Scala DAO 模式封装库",
+   "review": "该库为 Mongo Scala Driver 5.x 提供 DAO 模式封装，面向 Scala 2.13 与 3（LTS 3.9.x）开发者。支持通过 application.conf 配置连接，自动派生基于 Circe 的 case class 编解码；DAO 方法返回 Observable，可用 result()/resultList() 等辅助方法同步等待。CI 针对 MongoDB 7.0–9.0 及 6.0 运行测试，不支持 5.0 及更早服务器。采用 Apache 2 许可，经 Maven Central 发布。",
+   "highlights": [
+    "为集合与 GridFS 提供 DAO 模式，GridFS 支持从 InputStream 上传、下载到 OutputStream",
+    "包含 Reactive Streams 支持、Change Stream、压缩器、分页、集合关系（MongoSyncer 集合同步）",
+    "提供 SQL 查询与 JDBC 驱动、Lucene 查询语言、JSON schema 分析及 Map/Document/Bson 转换"
+   ],
+   "use_cases": [
+    "Scala 应用中通过配置文件快速建立 MongoDB 连接并以 DAO 执行 CRUD 操作",
+    "需要 GridFS 文件上传下载或集合间同步的场景",
+    "使用 SQL 或 Lucene 查询语法访问 MongoDB 数据的项目"
+   ]
+  },
+  "sha": "0ca01e879d61",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

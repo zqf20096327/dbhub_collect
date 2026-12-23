@@ -3634,5 +3634,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1eec8e8097e8": {
+  "identity": {
+   "one_liner": "Oracle PL/SQL 表 API 生成器包，按表名生成 DML 包装代码",
+   "review": "om_tapigen 是一个运行在 Oracle 12.1 及以上数据库中的 PL/SQL 包，读取表定义并生成用于 insert/update/delete 等操作的存储过程与函数代码，可通过 compile_api 编译或 get_code 返回 CLOB，也可通过 oddgen 包装包集成进 SQL Developer。适用于需要在业务逻辑与表之间引入 PL/SQL API 层的 Oracle 开发者。使用 MIT 许可证发布，README 建议先在开发环境测试。",
+   "highlights": [
+    "提供 compile_api、compile_api_and_get_code、get_code 等过程与函数，仅提供表名即可按默认配置生成并编译表 API",
+    "支持分别启用或禁用 insert、update、delete 功能，提供基于列类型和行类型的 CRUD 方法、集合式批量 DML 方法、按唯一约束的读取方法与主键 getter",
+    "支持审计列、行版本列、每列可选 getter/setter、可选 1:1 视图与带 instead of trigger 的 DML 视图，并提供 view_existing_apis 和 view_naming_conflicts 辅助函数"
+   ],
+   "use_cases": [
+    "为 Oracle 数据库中的表批量生成标准 DML 存储过程，减少手工编写样板代码",
+    "在业务逻辑 schema 与数据 schema 分离的场景中，通过仅授予表 API 的 execute 权限来组织权限结构",
+    "通过 SQL Developer 与 oddgen 扩展集成，在图形化工具中生成表 API 代码"
+   ]
+  },
+  "sha": "1eec8e8097e8",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "704c1af14ce5": {
+  "identity": {
+   "one_liner": "Rust 编写的 OLTP 关系数据库，实现 Postgres 线协议与 MVTO 事务。",
+   "review": "HamiltonDB 是用 Rust 编写的关系型 OLTP 数据库，实现 Postgres 线协议和 SQL 方言，psql、psycopg、Django PostgreSQL 后端可直接连接。核心机制包括 MVTO 可串行化事务（冲突写返回 SQLSTATE 40001）、带组提交的写前日志恢复、B+ 树索引。README 明确说明项目处于开发中，尚未可用于生产数据；无认证、无 CREATE DATABASE、无 pg_catalog，单服务器只服务一个数据库。",
+   "highlights": [
+    "实现 Postgres 线协议（简单与扩展查询流程），支持参数化查询，psql、psycopg、Django 后端无需修改即可连接",
+    "事务基于多版本时间戳排序（MVTO），读不阻塞写，写冲突返回 SQLSTATE 40001 供客户端重试",
+    "提供带组提交和 ARIES 风格恢复的写前日志，支持 B+ 树主键、UNIQUE 和二级索引；SQL 覆盖 DDL、DML、事务及六种内置类型"
+   ],
+   "use_cases": [
+    "需要 psql/psycopg/Django 等 Postgres 客户端直连的单机 SQL 学习与开发环境",
+    "研究 MVCC/MVTO、B+ 树存储引擎与 WAL 崩溃恢复实现的参考项目",
+    "使用 YCSB/pgbench 工作负载（含 SQLSTATE 40001 重试）进行 OLTP 基准测试"
+   ]
+  },
+  "sha": "704c1af14ce5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

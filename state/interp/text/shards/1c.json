@@ -4030,5 +4030,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "125d994b4c95": {
+  "identity": {
+   "one_liner": "本地运行的 Windows 每应用带宽控制工具，基于 WinDivert 实现限速与拦截",
+   "review": "OpenNetLimit 是一款开源的 Windows 桌面应用，用于查看每个进程的实时流量并对指定应用设置下载/上传限速或阻断。流量历史存储在本地 SQLite 数据库中，限速通过 WinDivert 驱动实现，规则修改需管理员权限。适用于需要在热点流量配额、后台程序占用等场景下管理单机网络流量的 Windows 10/11 用户。基于 .NET 10，采用 MIT 许可证，不支持 Arm 架构。",
+   "highlights": [
+    "按应用设置 KB/s 级下载/上传限速，支持 Block 按钮、通配符路径与协议过滤，并提供全机总限速与按优先级（高:普通:低 = 4:1）分配带宽",
+    "提供 Ask 模式拦截未命名新应用、定时/按网络条件生效的规则、日/周/月数据配额、阈值提醒，以及 SQLite 流量历史图表和 CSV 导出",
+    "附带脚本化 CLI、带密钥验证的回环 REST API，规则可 JSON 导入导出；默认数据仅存本机，远程访问等功能需显式启用"
+   ],
+   "use_cases": [
+    "限制占用带宽的后台程序（如更新、同步工具），保障视频通话或在线会议的可用带宽",
+    "在热点或按量计费网络下，通过数据配额与按网络条件生效的规则控制流量消耗",
+    "通过 CLI 与 REST API 将限速/拦截规则纳入本地自动化流程"
+   ]
+  },
+  "sha": "125d994b4c95",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3f8075a6389": {
+  "identity": {
+   "one_liner": "多 AI 编码代理共享记忆的本地 MCP 服务器，SQLite 存储并审查写入",
+   "review": "Monomem 是一个运行在本机的 MCP 服务器，为 Claude Code、Cursor、Codex、Gemini CLI 等多个 AI 助手提供共享记忆：代理通过 MCP 或 REST 写入与检索笔记，数据存在单个 SQLite 文件中。每次写入经确定性模式检查，疑似注入的内容需人工批准，笔记替换默认要求本人确认，并支持按写入者回滚。当前为 beta 版，安全模型尚未经外部评审，密钥文件被程序直接读取时无法防护。",
+   "highlights": [
+    "通过 MCP（stdio/HTTP）和 REST API 提供七个默认工具：save、search、read、list、archive、replace、catch_up",
+    "写入检查拒绝疑似密钥文本、扣留匹配已知攻击模式的笔记等待人工审批，替换笔记默认需本人确认",
+    "单个 SQLite 文件存储笔记，含写入者、历史、HMAC 密封与 Ed25519 签名的哈希链账本，支持按写入者回滚和信任/不信任设置"
+   ],
+   "use_cases": [
+    "在多个 AI 编码助手（Claude Code、Cursor、Codex、Gemini CLI 等）之间共享代理工作中获得的事实，避免逐个重复告知",
+    "审计与撤销某个代理的写入：查看每条笔记的来源与时间，回滚指定写入者近期的变更",
+    "本地优先的团队或个人记忆管理：无云端账户、默认无出站连接，数据留在本机并可导入既有 Claude Code 或其他记忆工具的笔记"
+   ]
+  },
+  "sha": "d3f8075a6389",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

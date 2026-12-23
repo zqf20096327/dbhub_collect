@@ -4558,5 +4558,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c71fb0e9051c": {
+  "identity": {
+   "one_liner": "基于 Spring Cloud Stream 与 Kafka 的用户管理事件溯源示例项目",
+   "review": "该项目包含三个 Spring Boot 应用：user-service 通过 REST 管理用户并写入 MySQL，创建/更新/删除用户时向 Kafka 发送事件；event-service 监听事件并存入 Cassandra；end-to-end-test 用 Testcontainers 自动启动全套容器执行端到端测试。序列化支持 JSON 与 Avro（经 Schema Registry），由 SPRING_PROFILES_ACTIVE 切换。需 Java 25 及 Docker/Podman，可用 Maven 或 Docker 脚本运行。",
+   "highlights": [
+    "user-service 支持 JSON 或 Avro 两种序列化格式，通过 SPRING_PROFILES_ACTIVE 环境变量切换，Avro 模式依赖 Schema Registry",
+    "event-service 借助 Spring Cloud Stream 的内容类型协商机制自动处理 JSON 与 Avro 消息转换，提供按 userId 查询事件的接口",
+    "end-to-end-test 应用使用 Testcontainers 自动启动 ZooKeeper、Kafka、Schema Registry、MySQL、Cassandra 等容器并在测试结束后关闭"
+   ],
+   "use_cases": [
+    "学习如何用 Spring Cloud Stream 实现 Kafka 生产者/消费者的事件溯源流程",
+    "需要 JSON 与 Avro 双序列化方案对比或 Schema Registry 集成示例时参考",
+    "构建基于 Testcontainers 的多服务端到端集成测试时借鉴其配置方式"
+   ]
+  },
+  "sha": "c71fb0e9051c",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5d839579d4b9": {
+  "identity": {
+   "one_liner": "基于 Sent API 与 Next.js 的开源共享团队收件箱，支持 SMS、WhatsApp 和 RCS 会话管理。",
+   "review": "该仓库是 Sent API 的开源示例项目，用 TypeScript 和 Next.js 实现，让多名团队成员在同一界面处理 SMS、WhatsApp 和 RCS 会话：每个联系人一条线程，支持认领/释放线程、人工回复、内部备注和已读状态。核心机制包括 WhatsApp 24 小时窗口倒计时（窗口关闭后回复表单切换为模板表单）、展示消息被拦截的原因、带签名验证与去重的 webhook 处理。会话通过 GET /v3/conversations 读取。它不含机器人、路由规则、报表和邮件功能。适用于通过 Sent 发消息并需要小团队协作回复的小型团队。",
+   "highlights": [
+    "每个联系人一条跨渠道线程，支持团队成员认领、释放线程并添加内部备注",
+    "提供 WhatsApp 24 小时窗口倒计时指示，窗口关闭时回复表单切换为已批准模板表单",
+    "webhook 验证签名并按 account_id 归属、去重后应用 message.received、状态事件和 message.blocked 等事件"
+   ],
+   "use_cases": [
+    "小团队需要多人协作回复通过 Sent 发送的 SMS、WhatsApp 客户消息",
+    "需要在 WhatsApp 24 小时窗口关闭后改用模板回复、并查看消息被拦截原因",
+    "需要多个成员共享同一客户会话并交接，或查看 STOP/OPT_OUT 后的状态"
+   ]
+  },
+  "sha": "5d839579d4b9",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "37220818ad20": {
+  "identity": {
+   "one_liner": "自托管 Go 单二进制 CMDB 平台，集成六引擎只读查询工作台与治理式 SQL 变更管控",
+   "review": "ControlHub 是一个自托管的 Go 平台，打包为单静态二进制（无生产 Node.js 运行时），提供 CMDB 资产编目、依赖拓扑、变更审批和跨 MySQL、TiDB、PostgreSQL、ClickHouse、Redis、MongoDB 的只读审计查询。面向需要数据库访问治理与变更流程的团队，支持列级脱敏、TOTP/OIDC 认证、Vault 凭据管理，部署提供 Docker Compose、Helm Chart 与 systemd 单元。",
+   "highlights": [
+    "提供覆盖 MySQL、TiDB、PostgreSQL（14–17）、ClickHouse、Redis（TLS+ACL）、MongoDB（TLS）的治理式只读查询工作台，含 Explain、schema 自动补全、列级脱敏与限时明文授权（15m–4h）",
+    "包含 23 规则 SQL 审计引擎（default/dev_relaxed/staging_standard/prod_strict 四档）、gh-ost/binlogviz/pg_repack 拉取式 DDL 执行器，以及带金丝雀门禁与 TOTP 步进验证的多阶段 SQL 发布流水线",
+    "内置 CMDB 自动发现采集器（k8s、AWS/阿里云/腾讯云、主机）、36 工具 MCP 只读服务器与仅回环地址的本地代理桥接，交付物含 SLSA 构建溯源、SPDX SBOM 与 Cosign 签名证明"
+   ],
+   "use_cases": [
+    "需要统一管理多类型数据库资产的只读查询入口、并对查询行为留存审计记录的运维/DBA 团队",
+    "需要 SQL 变更审批流程、分级审计规则与分环境渐进发布（含 GitOps PR 接入）的工程组织",
+    "需要对 Kubernetes、云主机、云资源进行自动发现并构建依赖拓扑与故障影响半径图的 CMDB 场景"
+   ]
+  },
+  "sha": "37220818ad20",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

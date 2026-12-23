@@ -4017,5 +4017,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "26e3174d0d57": {
+  "identity": {
+   "one_liner": "基于Java 21与Spring Boot 3.5的事件驱动微服务示例，演示DDD、SAGA、CQRS与Outbox CDC",
+   "review": "该项目是一个食品订购系统的事件驱动微服务实现，包含order、payment、restaurant、customer四个服务，基于Java 21与Spring Boot 3.5，采用六边形/DDD架构，通过SAGA协调跨服务事务，用Transactional Outbox配合Debezium CDC将事件流至Kafka（Avro+Schema Registry）。构建为44个Maven模块，README注明其定位为架构参考沙盒，并建议低流量真实场景考虑模块化单体。运行仅需JDK 21与Docker，通过./mvnw构建，docker compose启动基础设施与Grafana LGTM观测栈。",
+   "highlights": [
+    "实现SAGA编排、CQRS、Transactional Outbox与Debezium CDC，经PostgreSQL本地事务持久化领域状态并流式输出到Kafka（Avro）",
+    "使用ArchUnit测试强制六边形/分层边界与限界上下文隔离，配合Testcontainers集成测试、Cucumber ATDD、JaCoCo/SonarQube质量门",
+    "通过OpenTelemetry OTLP导出追踪、指标与日志至Grafana+Prometheus+Tempo+Loki栈，跨REST与Kafka边界传播traceId及业务关联ID"
+   ],
+   "use_cases": [
+    "学习分布式系统模式（六边形/DDD、SAGA、Outbox/CDC、CQRS）的可运行参考实现",
+    "作为架构测试、Testcontainers/Cucumber分层测试与OpenTelemetry观测配置的工程实践样例",
+    "本地或GKE（Kubernetes+Helm）上运行四服务事件驱动拓扑进行演示与实验"
+   ]
+  },
+  "sha": "26e3174d0d57",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

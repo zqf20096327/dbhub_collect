@@ -4014,5 +4014,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6d0a1952451b": {
+  "identity": {
+   "one_liner": "基于 Spring Boot + MyBatis Plus + Vue 的后台管理与快速开发平台",
+   "review": "ruoyi-vue-pro 是基于 RuoYi-Vue 修改的后台管理系统，采用 Spring Boot 多模块架构，前端提供 Vue3（element-plus、vben）与 Vue2（element-ui）版本，移动端用 uni-app 适配 APP、小程序、H5。项目分完整版与精简版两个分支系列，完整版包含工作流、支付、商城、ERP、CRM 等业务模块，精简版仅含系统功能与基础设施。采用 MIT 协议，通过 sql 目录脚本初始化数据库，支持 JDK 8 与 JDK 17/21 等运行环境。",
+   "highlights": [
+    "提供 RBAC 动态权限、数据权限、SaaS 多租户，权限认证基于 Spring Security + Token + Redis，支持 SSO 单点登录",
+    "基于 Flowable 的工作流模块，含仿钉钉/飞书 SIMPLE 设计器与 BPMN 设计器，支持会签、或签、加签、驳回、父子流程等操作",
+    "提供代码生成器，可生成 Java、Vue 前后端代码、SQL 脚本与接口文档，支持单表、树表、主子表"
+   ],
+   "use_cases": [
+    "需要后台权限管理、代码生成等基础设施的 Java Web 系统开发",
+    "需要审批流（会签、驳回、加签等）的企业业务系统搭建",
+    "信创环境下使用国产数据库、国产中间件的系统部署"
+   ]
+  },
+  "sha": "6d0a1952451b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a77ccf84cc4a": {
+  "identity": {
+   "one_liner": "基于 SQL Server 的 ASP.NET Core SignalR 背板库，通过 Service Broker 或轮询传递消息。",
+   "review": "该库为 ASP.NET Core SignalR 提供以 SQL Server 作为消息背板的实现，源自在 Redis provider 基础上的改写。它优先使用 Service Broker 做订阅式消息通知，不可用时退回周期性轮询；内置 OpenTelemetry 追踪与指标。适合已运行 SQL Server 且吞吐需求不极高的多服务器部署；Azure SQL Database 不支持 Service Broker。",
+   "highlights": [
+    "通过 SQL Server Service Broker 实现订阅式消息传递，不可用时退回周期性轮询",
+    "提供 OpenTelemetry 追踪（Install/Start/Receive/Poll/Listen/Publish 等活动）及轮询延迟、查询耗时、读写行数等指标",
+    "支持自动安装数据库 schema，也可用 install.sql 预装并配置最小运行时权限"
+   ],
+   "use_cases": [
+    "将 SignalR 应用横向扩展到多个服务器且已使用 SQL Server 的场景",
+    "Azure SQL Database 等不支持 Service Broker 环境下的轮询式消息传递",
+    "需要通过 OpenTelemetry 监控背板消息收发与数据库读写状况的场景"
+   ]
+  },
+  "sha": "a77ccf84cc4a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b51f1811641": {
+  "identity": {
+   "one_liner": "Go 语言 DCB 事件溯源库，含 Postgres 事件存储。",
+   "review": "Collie 是 Go 的动态一致性边界（DCB）事件溯源实现，提供基于单条全局事件日志的存储模型：事件携带键值标签，决策通过查询声明依赖，追加条件冲突时返回 ErrAppendConditionViolated 并支持重试。包含 command 命令封装、checkpoint 投影读取侧及 Postgres、内存、本地文件三种存储实现。作者声明为个人实验性实现，接口可能变更；Postgres 版本默认追加后有毫秒级读取延迟窗口。",
+   "highlights": [
+    "提供 Postgres、内存、本地 NDJSON 文件三种 Store 接口实现，均支持 Read 与 Append",
+    "command 包封装决策模型构建、追加条件检查与可选重试（WithMaxAttempts），并提供按名称分发 JSON 命令的 Registry",
+    "内置 snapshot（快照投影）与 KeyedProjection（按键投影）两种通用投影，另提供 reactor、encryption、attachments 等可选包"
+   ],
+   "use_cases": [
+    "使用 Go 构建事件溯源应用且希望以查询标签替代固定聚合流来划定一致性边界的场景",
+    "同一事实需并发唯一认领（如用户名占用）的写入冲突处理场景",
+    "单进程、事件量在数百万以内、不想引入数据库的本地原型场景（filestore）"
+   ]
+  },
+  "sha": "5b51f1811641",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4175,5 +4175,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f4c3384332e7": {
+  "identity": {
+   "one_liner": "PostgreSQL 原生 BM25 排序全文检索索引访问方法，纯 C 实现",
+   "review": "bm25_native 是一个 PostgreSQL 扩展，以索引访问方法（USING bm25_native）的形式提供 Okapi BM25 排序全文检索，通过 PGXS 用纯 C 编译，不依赖外部搜索引擎或独立运行时。索引数据存放在索引关系自身页面中，因而继承核心的 WAL、崩溃恢复与物理复制。仅支持 PostgreSQL 17/18/19，不兼容 PG16。安装需 make 与 pg_config，随后 CREATE EXTENSION 启用。",
+   "highlights": [
+    "提供 @@@ 匹配与 &@@ 排序两个操作符，支持字段范围、短语（~n/~>n 邻近度）及 jsonb 组合查询树构建函数（bm25_term/bm25_boolean/bm25_phrase/bm25_wildcard/bm25_boost）",
+    "索引驻留在索引关系自身页面，继承 PostgreSQL 核心的 WAL、崩溃恢复与物理复制；磁盘格式自版本 6 起带前后兼容契约，增量变更无需 REINDEX",
+    "提供 bm25_score 系列取分函数（按 ctid 或 key_field 定位），当 @@@ 与 &@@ 查询字节一致时走 WAND top-k 扫描路径"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 17+ 内对 text 列实现 BM25 排序检索，无需部署外部搜索引擎或独立服务",
+    "通过 &@@ 的 amcanorderbyop 路径执行排序 top-N 查询，并配合 WHERE @@@ 过滤",
+    "以 jsonb 查询树构建函数将用户输入作为值传入，用于构造程序化生成的布尔/短语/通配符查询"
+   ]
+  },
+  "sha": "f4c3384332e7",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

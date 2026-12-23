@@ -3811,5 +3811,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7165c4ef3103": {
+  "identity": {
+   "one_liner": "基于 asyncio 与 SQLite 的多智能体编码框架，支持重构、测试与 MCP 编排",
+   "review": "Genius 是一个用 Python 编写的多智能体框架，包含 6 个各自独立运行在端口 8001-8006 的智能体（研究、架构、代码评审、测试、安全、DevOps），由 orchestrator.py 通过 asyncio.gather 并行调度，状态存储于 SQLite（WAL 模式）。它面向需要在本地 CLI 环境中运行编码流水线的开发者，可通过 MCP server 接入 Google Antigravity，编排任务需先运行 serve.py。",
+   "highlights": [
+    "orchestrator.py 使用 asyncio.gather 并行调度多个智能体，会话与 SPO 状态经 SQLite WAL 持久化，智能体间通过 Mailbox 机制进行 A2A 消息通信",
+    "代码上下文构建基于 import/引用图上的 personalized PageRank 排序并按 token 预算裁剪（GENIUS_CONTEXT_TOKEN_BUDGET，默认 32000），Python 用 ast 解析，JS/TS/Go 用 tree-sitter，缺依赖时回退到 Python-only",
+    "MCP server 提供 17 个工具（含 orchestrate、doctor、code_graph、debate 等）与白名单形式的 artifact 资源读取，orchestrate 支持 require_approval 暂停审批流程"
+   ],
+   "use_cases": [
+    "在本地 CLI 中并行运行编码、重构、测试、安全审计与部署的完整流水线",
+    "将多智能体流水线作为 MCP 工具接入 Antigravity 2.0 等支持 MCP 的客户端",
+    "查询仓库代码图（定义、引用、import 关系、skeleton、按 token 预算排序的 repo map）"
+   ]
+  },
+  "sha": "7165c4ef3103",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f3f178e2edc0": {
+  "identity": {
+   "one_liner": "自托管的 Linux 服务器可观测性平台，基于 OpenTelemetry 采集指标、日志并告警。",
+   "review": "Hostlight 是一个自托管的开源监控工具，用于监控 Linux 服务器：服务器端为 .NET 10 单体进程，配 ClickHouse 与 PostgreSQL，通过 Docker Compose 部署；各主机运行约 9 MB 的 Go 静态二进制代理，每 15 秒采集 CPU、内存、磁盘、网络指标并读取日志文件与 journald。面向需要比 ssh/top 更多能力、但不想维护大型监控平台的团队。当前为 v0.1.0，尚不支持链路追踪。",
+   "highlights": [
+    "通过 OTLP 接入数据，可用自带 Go 代理或任何 OpenTelemetry SDK/Collector 配合 API key 发送指标和日志",
+    "内置告警系统：默认主机规则加自定义规则，支持邮件、Slack、Teams 和签名 webhook 通知，含静默与 30 天历史",
+    "整栈按 2 vCPU / 4 GB 内存设计，Apache-2.0 许可，无企业版区分"
+   ],
+   "use_cases": [
+    "为少量 Linux 主机搭建指标、日志与告警的一体化自托管监控",
+    "使用 systemd 部署服务并需要日志实时跟踪、全文搜索的环境",
+    "已有 OpenTelemetry Collector 或 SDK，需要发送数据到自托管后端的场景"
+   ]
+  },
+  "sha": "f3f178e2edc0",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

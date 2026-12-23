@@ -4075,5 +4075,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "77e427f15403": {
+  "identity": {
+   "one_liner": "Go 编写的 MySQL 兼容 SQL 引擎与服务器，支持自定义数据源后端",
+   "review": "go-mysql-server 是用 Go 实现的 SQL 引擎和服务器，以 MySQL 方言和线协议运行查询，数据源无关。适用于 Go 测试环境中的 MySQL 替代，或通过实现接口接入任意数据源。内含内存数据库实现，但该实现非线程安全、不支持事务、索引查询执行全表扫描；构建依赖 Cgo 与 ICU4C，或可用 gms_pure_go 标签的纯 Go 正则替代。Dolt 是其主要生产实现，Apache 2.0 许可。",
+   "highlights": [
+    "使用 MySQL 方言和线协议，兼容 MySQL 客户端库与工具连接",
+    "提供内存数据库后端实现，可通过 Go 代码或 SQL 语句（CREATE DATABASE、CREATE TABLE 等）填充数据",
+    "开放后端接口，允许开发者实现自定义后端查询自己的数据源"
+   ],
+   "use_cases": [
+    "在 Go 测试环境中作为 MySQL 服务器的替代",
+    "通过实现接口为任意数据源提供 SQL 查询能力",
+    "构建自定义 SQL 数据库后端（如 Dolt 的做法）"
+   ]
+  },
+  "sha": "77e427f15403",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fda74145f979": {
+  "identity": {
+   "one_liner": "Rust 编写的分析型 SQL 引擎，支持 Parquet/Iceberg/CSV 读取与单机到集群运行。",
+   "review": "GooseDB 是用 Rust 编写的开源分析型 SQL 引擎，可从单一二进制文件或以嵌入式方式（Python/C11/Rust）查询 Parquet、Apache Iceberg、JSONL 和 CSV，也可通过 coordinator-worker 模式扩展为集群。README 明确标注项目仍在快速开发中，API、配置与存储格式可能变化，仅建议用于评估、基准测试与实验，不建议部署生产负载。",
+   "highlights": [
+    "读取并写入 Parquet、Apache Iceberg（v2/v3）、JSONL 和 CSV，支持本地 NVMe 及 s3://、gs://、az:// 对象存储，包括基于 S3 条件写的无 catalog iceberg-s3 表",
+    "支持嵌入式使用（Python 包 pygoose、C11 ABI、Rust）与集群模式（goose serve 启动 coordinator，goose worker 加入，含 Docker Compose 示例）",
+    "提供 HTTP API（/api/v1/*）、TypeScript 与 Go SDK、Web Console（goose serve 内嵌）及 goose perf 离线 HTML 性能分析报告"
+   ],
+   "use_cases": [
+    "无需启动服务即可用 CLI 或 Python 直接查询本地/对象存储上的 Parquet、Iceberg 等数据文件",
+    "将同一 SQL 以嵌入式库形式集成到 Python、C 或 Rust 应用中，并可零拷贝导出 Arrow 至 PyArrow/Polars",
+    "通过 coordinator 与弹性 worker 组建多节点集群，运行交互式或分离式分析作业"
+   ]
+  },
+  "sha": "fda74145f979",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

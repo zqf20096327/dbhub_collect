@@ -4199,5 +4199,92 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9cd62b74a0bf": {
+  "identity": {
+   "one_liner": "Rust 编写的本地知识管理 CLI，用 SQLite 存储多种内容并支持全文与语义混合检索。",
+   "review": "bkmr 是一个以 SQLite 为存储、Rust 编写的命令行知识库工具，用于管理书签、代码片段、Shell 脚本、Markdown、环境变量等条目。它通过 _mem_ 系统标签和 hsearch（FTS 与本地 ONNX 语义检索的 RRF 融合）为 AI 代理提供读写记忆接口，并随附可安装的 bkmr-memory 技能文件；数据与嵌入全部离线保存在本地。可通过 cargo install 安装。",
+   "highlights": [
+    "支持 URL、代码片段、Shell 脚本、Markdown、环境变量、文本、本地文件等多种内容类型，并按类型派发打开/复制/执行等动作",
+    "提供全文检索与基于本地嵌入的语义检索（hsearch，RRF 融合，离线运行，无需 API 密钥），支持 FZF 交互与 JSON 输出",
+    "包含 LSP 服务器供编辑器补全片段，提供 JSON 备份导出与按 ID 恢复，并支持 bash/zsh/fish/nushell 补全生成"
+   ],
+   "use_cases": [
+    "为 AI 代理配置持久化长期记忆：代理通过 CLI 写入带 _mem_ 标签的条目并用混合检索读回",
+    "开发者在本地统一保存书签、片段、脚本与环境变量，并通过 LSP 插件在 Neovim、VS Code、JetBrains 等编辑器中直接调用片段",
+    "需要在离线环境管理知识条目并保留历史版本的用户，可使用 history/restore 进行状态回滚与 JSON 备份恢复"
+   ]
+  },
+  "sha": "9cd62b74a0bf",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "95fbef8bc7bf": {
+  "identity": {
+   "one_liner": "用于 PostgreSQL 模式的可嵌入 Java linter，检测常见反模式",
+   "review": "pg-index-health 是一个 Java 库，用于分析 PostgreSQL 数据库结构，通过 StandardChecksOnHost/Cluster 提供一组检查，并支持自定义检查。典型用法是在测试或 CI 中运行标准测试校验库表结构合规，也可在生产运行时收集索引、表、序列的健康数据与膨胀信息。支持 JDBC 与 R2DBC 两种连接方式，需要 Java 17 及以上与 PostgreSQL 15–19，另提供 Spring Boot 测试 starter。",
+   "highlights": [
+    "提供可嵌入的检查集合（StandardChecksOnHost/StandardChecksOnCluster），并允许添加用户自定义的数据库结构检查",
+    "支持通过 JDBC（含 Testcontainers 与多主机寻找主库）或 R2DBC 连接 PostgreSQL，0.61.0 起检查仅依赖 PgConnection 接口",
+    "提供 Spring Boot test starter（含 R2DBC 版本），支持在单元/集成测试中运行检查，支持 PostgreSQL 15–19"
+   ],
+   "use_cases": [
+    "在本地测试与 CI/CD 流水线中运行标准测试，检查数据库结构是否符合既定实践",
+    "在生产运行时收集索引、表和序列的健康数据并进行膨胀监控",
+    "Spring Boot 项目中通过 test-starter 在测试阶段执行结构检查"
+   ]
+  },
+  "sha": "95fbef8bc7bf",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1b267090e0b0": {
+  "identity": {
+   "one_liner": "本地 AI API 网关，聚合订阅与密钥并按优先级路由分发",
+   "review": "Token Proxy（基于 yetone/magpie 的分支）在本地运行一个监听 127.0.0.1:9208 的网关，支持 OpenAI Chat、OpenAI Responses、Anthropic Messages 和 Gemini 四种协议并相互转换，包含流式、工具调用与推理内容。它将用户的多个订阅账号、API 密钥和本地模型汇入统一池，按路由组在配额耗尽时切换下一个账号；令牌计数存于 SQLite。适合同时使用多个 agent 与多个服务商的用户；单一 agent 配单一订阅的用户不需要它。提供 CLI 与 GUI，支持 macOS/Windows/Linux。",
+   "highlights": [
+    "网关支持 OpenAI Chat、OpenAI Responses、Anthropic Messages、Gemini 四种协议的相互转换，含流式、工具调用与推理内容",
+    "令牌计数保存在本地 SQLite，路由组支持按优先级在账号或服务商间切换",
+    "隐私掩码功能（默认关闭）在本机将提示中的密钥、邮箱等值替换为占位符，仅在内存保存映射，支持规则与本机模型两种检测方式"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、Gemini CLI 等多个 agent 统一配置模型与密钥",
+    "将 ChatGPT、Claude 等付费订阅计划接入原本不支持的 agent",
+    "需要跨 OpenAI/Anthropic/Gemini 协议格式转换的本地代理场景"
+   ]
+  },
+  "sha": "1b267090e0b0",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a9afe7ed46f": {
+  "identity": {
+   "one_liner": "阿里云 PolarDB（API 版本 2017-08-01）的 Swift SDK",
+   "review": "该仓库是阿里云 PolarDB 服务的 Swift 语言 SDK，对应 2017-08-01 版本的 API。README 说明其运行环境要求为 iOS 13.3+/macOS 10.15+、Xcode 11.3+、Swift 5.6，可通过 Carthage 或 Swift Package Manager 安装，当前示例版本为 8.8.3，采用 Apache-2.0 许可证。注意仓库描述写作 'for Go'，而 README 内容为 Swift SDK。适合在 Apple 平台项目中调用 PolarDB API 的开发者。",
+   "highlights": [
+    "提供对应阿里云 PolarDB API 版本 2017-08-01 的 Swift 客户端模块 AlibabacloudPolardb20170801",
+    "支持通过 Carthage 和 Swift Package Manager 两种方式集成到 Xcode 项目",
+    "支持 iOS 13.3+ / macOS 10.15+ 平台，要求 Swift 5.6 与 Xcode 11.3+"
+   ],
+   "use_cases": [
+    "在 iOS 或 macOS 应用中调用阿里云 PolarDB 的管理类 API",
+    "使用 Swift Package Manager 或 Carthage 管理依赖的 Xcode 项目集成"
+   ]
+  },
+  "sha": "8a9afe7ed46f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

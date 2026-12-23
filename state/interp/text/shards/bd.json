@@ -4353,5 +4353,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a3f7126c9a2d": {
+  "identity": {
+   "one_liner": "在本地嵌入式 Postgres 上重放请求，对比代码变更前后的 HTTP 响应与数据库写入",
+   "review": "VibeRaven 面向 Node.js 应用开发者，提供无需 Docker 的进程内 PostgreSQL 18，按配置重放 HTTP 请求并比较两个代码版本的响应与写入行，支持重试、并发、RLS 与 Supabase 迁移测试，并可经 MCP 或 CLI 指令与编码代理配合。限制：仅检查所列请求，单次时序可能未触发竞态，暂不支持 Edge Functions、Storage 与 Auth。",
+   "highlights": [
+    "在进程内运行真实 PostgreSQL 18，无需 Docker",
+    "重放相同请求到两个代码版本，比较响应状态与各版本写入的数据库行",
+    "支持并发请求、重复请求幂等性检查、RLS 验证与迁移测试"
+   ],
+   "use_cases": [
+    "代码变更前后对比 HTTP 响应与数据库写入差异",
+    "测试重复请求与并发事务下的数据行为",
+    "在本地 Postgres 上运行 Node 集成测试和 Supabase 迁移与 RLS 检查"
+   ]
+  },
+  "sha": "a3f7126c9a2d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc3ced83ae42": {
+  "identity": {
+   "one_liner": "本地 Markdown 记忆库，供长期运行的 AI 代理及多代理团队存取知识",
+   "review": "Agent Memory Forest 是一个 Python 包及 forest 命令行工具，将代理所学内容以纯 Markdown 页面存于本地编号文件夹，使用 SQLite 与可选向量检索，通过 MCP 服务器暴露五个查找工具。事实归置由代码规则而非模型决定，每个事实只有一个主页。需 Python 3.11+ 和 POSIX 文件系统，运行时无标准库之外的依赖。当前为 1.0.0b4 beta，需固定版本或用 --pre 安装。",
+   "highlights": [
+    "提供 forest 命令行工具集（init/search/read/timeline/intake/check/lint 等）及含五个工具的 MCP 服务器（forest mcp）",
+    "每个事实单一主页，层级（条目/叶/枝/树）由代码依据材料覆盖的天数决定，所有移动经工具改写引用并记录",
+    "纯本地运行：除可选向量检索外无需网络；运行时仅依赖 Python 标准库"
+   ],
+   "use_cases": [
+    "为长期运行的 AI 代理保存可读、可人工纠正的记忆",
+    "多代理团队共享知识：共享树存放公共内容，每代理有专属树",
+    "需事实溯源与历史保留的场景：变更事实移入更新记录，长记录原样归档，不删除内容"
+   ]
+  },
+  "sha": "bc3ced83ae42",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fd25cc756e75": {
+  "identity": {
+   "one_liner": "以 SQLite 为核心的嵌入式数据库，在 .zova 文件中存储记录、对象、向量与图关系",
+   "review": "Zova 是一款内嵌式数据库，以 SQLite 为关系核心，在单个 .zova 文件中额外提供内容寻址对象、向量集合与图关系的原生存储，支持 Rust、Python、Go、JavaScript 与 C ABI 等多种语言接口，并可通过 WASM 在浏览器中运行。数据格式有版本约束（当前 16，最低可迁移为 9），迁移只写入新文件而不修改源库。适合需要在本地文件中组合 SQL 与对象/向量/图存储的应用开发场景。",
+   "highlights": [
+    "四种存储形态：SQLite 表/视图/触发器、SHA-256 内容寻址对象（FastCDC 或固定 1 MiB 分块）、命名向量集合（精确平铺检索）、带显式有向边的命名图",
+    "内置 SQLite 启用 FTS5、R-Tree、Geopoly、carray、数学函数与 dbstat，原生构建启用 CWAL 跨文件提交协议与快照接口",
+    "提供从普通 SQLite 到 .zova 的不改动源库的转换接口，以及迁移、备份、紧凑复制、salvage 等维护功能"
+   ],
+   "use_cases": [
+    "已有 SQLite 表、需在同一本地文件中加入对象、向量或图存储的应用",
+    "需要在浏览器通过 WASM 与 OPFS 运行带持久化的本地数据库场景",
+    "需向多种语言（Rust/Python/Go/JS/C ABI）暴露统一 C ABI 能力的嵌入式存储集成"
+   ]
+  },
+  "sha": "fd25cc756e75",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "463cfa8eee94": {
+  "identity": {
+   "one_liner": "基于SpringBoot+Vue前后端分离的物资全流程管理系统",
+   "review": "该系统覆盖物资申请、审批、采购、入库、出库、盘点流程，面向管理员、申请人、库房管理员三类角色，基于RBAC实现权限隔离。后端采用SpringBoot、MyBatisPlus、MySQL、Redis、Shiro，前端使用Vue、Vuex、Antd、Apex图表及百度地图API。运行需安装JDK、Node.js 14.17、Yarn、MySQL、Redis；README注明部署讲解等后续服务非免费，需联系作者获取。",
+   "highlights": [
+    "覆盖申请→审批→采购→入库→出库→盘点业务闭环，支持采购入库、领用出库、调拨、报损等多种出入库类型",
+    "基于Shiro与RBAC模型区分管理员、申请人、库房管理员三类角色权限",
+    "支持库存预警、盘点单据自动生成，出入库单可导出PDF/Excel格式"
+   ],
+   "use_cases": [
+    "企事业单位办公物资的申请审批与出入库管理",
+    "学校、医院等单位的物资采购与库存盘点管理",
+    "多仓库物资调拨与进销存记录管理"
+   ]
+  },
+  "sha": "463cfa8eee94",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

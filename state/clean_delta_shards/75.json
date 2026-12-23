@@ -53213,5 +53213,1786 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "e52205f794dd+2": {
+  "fn": "strdco/mostly-on",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "The Overview screen"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    12,
+    5,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "- **Alerting** (using Pushover) when a managed server goes down or something needs your attention."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    21,
+    13,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "- **No login or SQL Server Agent job sync.** Server-level objects (logins, linked servers, Agent jobs, ...) are not automatically synchronized. Mostly-On's own jobs always run on the database's current primary."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    29,
+    22,
+    29
+   ],
+   [
+    "delete",
+    29,
+    31,
+    29,
+    29
+   ],
+   [
+    "equal",
+    31,
+    32,
+    29,
+    30
+   ],
+   [
+    "replace",
+    32,
+    51,
+    30,
+    31,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    69,
+    31,
+    49
+   ],
+   [
+    "replace",
+    69,
+    73,
+    49,
+    53,
+    [
+     " - `ADMIN_PASSWORD_HASH`: the hashed password you just generated. Once the Mostly-On container is up and running, you add users in the interface.",
+     " - `SECRET_KEY`: 32 random bytes, base64. `openssl rand -base64 32` or `npm run gen-secret`.",
+     " - `MSSQL_SA_PASSWORD`: the `sa` password for the demo SQL Servers (at least 8 characters, with three of: upper case, lower case, digits, symbols).",
+     " - `MOSTLY_ON_SQL_PASSWORD`: the password of `mostly_on`, the restricted login Mostly-On uses on the demo servers (same rules). The demo's one-shot `sql-setup` service creates that login and runs the setup script on all three servers; see SQL Server requirements."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    83,
+    53,
+    63
+   ],
+   [
+    "replace",
+    83,
+    89,
+    63,
+    69,
+    [
+     "|Field|Value|",
+     "|---|---|",
+     "|Name / Host|`sql1`, `sql2` or `sql3`|",
+     "|SQL login|`mostly_on`|",
+     "|SQL password|your `MOSTLY_ON_SQL_PASSWORD`|",
+     "|Shared backup folder, as this SQL Server sees it|`/var/opt/mssql/backup`|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    94,
+    69,
+    74
+   ],
+   [
+    "replace",
+    94,
+    95,
+    74,
+    75,
+    [
+     " The icon next to the database shows how Mostly-On manages the database: **O** not managed, **I** managed without secondaries (only backed up), **II** log-shipped to one or more secondaries. To stop managing a database, press the toggle switch. System databases (master, model, msdb) and databases in SIMPLE or BULK_LOGGED recovery can be managed, too, but they are tagged **backups only** because they cannot be log-shipped (see How it works)."
+    ]
+   ],
+   [
+    "equal",
+    95,
+    96,
+    75,
+    76
+   ],
+   [
+    "replace",
+    96,
+    97,
+    76,
+    77,
+    [
+     " The Overview page: Inventory, Reporting and master managed with an I switch, Sales and Billing log-shipped with a II switch, Reporting and master tagged \"backups only\", and HR, model and msdb under \"Not managed\" with an O switch"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    99,
+    77,
+    79
+   ],
+   [
+    "delete",
+    99,
+    101,
+    79,
+    79
+   ],
+   [
+    "equal",
+    101,
+    112,
+    79,
+    90
+   ],
+   [
+    "replace",
+    112,
+    113,
+    90,
+    91,
+    [
+     "- [ ] Start with Setting up the Mostly-On container. It also prepares the backup share."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    91,
+    92
+   ],
+   [
+    "replace",
+    114,
+    117,
+    92,
+    95,
+    [
+     " - SQL Server containers on Linux",
+     " - SQL Server on Linux (installed, not in a container)",
+     " - SQL Server on Windows (installed)"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    124,
+    95,
+    102
+   ],
+   [
+    "delete",
+    124,
+    126,
+    102,
+    102
+   ],
+   [
+    "equal",
+    126,
+    141,
+    102,
+    117
+   ],
+   [
+    "replace",
+    141,
+    142,
+    117,
+    118,
+    [
+     "One shared backup folder on a file server or NAS. Mostly-On sees it as /backup, sql1 (SQL Server in a Linux container) as /var/opt/mssql/backup, and sql2 (SQL Server on Windows) as a UNC path. sql1 writes backups to it, sql2 reads and restores them, and Mostly-On creates folders and deletes expired backups."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    152,
+    118,
+    128
+   ],
+   [
+    "replace",
+    152,
+    155,
+    128,
+    129,
+    [
+     "To set it up, NFS or SMB, follow the setup guides."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    160,
+    129,
+    134
+   ],
+   [
+    "replace",
+    160,
+    161,
+    134,
+    135,
+    [
+     "|What|Procedure|How|"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    162,
+    135,
+    136
+   ],
+   [
+    "replace",
+    162,
+    167,
+    136,
+    141,
+    [
+     "|Create a backup folder|`mostly_on.create_folder`|`xp_create_subdir`|",
+     "|Is a file there, and is its folder|`mostly_on.file_info`|`sys.dm_os_file_exists`|",
+     "|Delete an expired `.bak` / `.trn`|`mostly_on.delete_backup_file`|`xp_delete_file` (SQL Server backups only)|",
+     "|List a backup folder (orphan files)|`mostly_on.list_folder`|`sys.dm_os_enumerate_filesystem`|",
+     "|Does this server reach the folder|`mostly_on.share_check`|`sys.dm_os_file_exists`|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    188,
+    141,
+    162
+   ],
+   [
+    "delete",
+    188,
+    190,
+    162,
+    162
+   ],
+   [
+    "equal",
+    190,
+    194,
+    162,
+    166
+   ],
+   [
+    "replace",
+    194,
+    195,
+    166,
+    167,
+    [
+     "|Variable|Required|Default|What it is|"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    196,
+    167,
+    168
+   ],
+   [
+    "replace",
+    196,
+    212,
+    168,
+    182,
+    [
+     "|`ADMIN_PASSWORD_HASH`|first start||Hash of the first user's password (`npm run hash-password`). Only used while there are no users yet; after that, users are managed on the **Users** page and it is ignored.|",
+     "|`SECRET_KEY`|yes||32 random bytes, base64. Encrypts the SQL Server passwords in the catalog. If you lose it, you have to re-enter every server password.|",
+     "|`ADMIN_USER`||`admin`|The first user's name (see `ADMIN_PASSWORD_HASH`).|",
+     "|`PUBLIC_URL`||`http://localhost:8080`|The address people use to reach the dashboard. Used for the cross-site request check and for links in notifications.|",
+     "|`COOKIE_SECURE`||on for `https://`|Mark the login cookie Secure.|",
+     "|`SESSION_TTL_HOURS`||`12`|How long a login lasts.|",
+     "|`TZ`||`UTC`|Time zone for schedule times such as \"daily at 01:30\".|",
+     "|`LOG_LEVEL`||`info`|`debug`, `info`, `warn` or `error`. Logs are JSON lines on stdout.|",
+     "|`PUSHOVER_APP_TOKEN`, `PUSHOVER_USER_KEY`|||Turn on Pushover notifications. Without them, alerts only show in the dashboard.|",
+     "|`PUSHOVER_API_URL`||Pushover's API|Only for testing against a mock.|",
+     "|`SHARE_ACCESS`||`filesystem`|`filesystem` reaches the shared backup folder through the mount at `BACKUP_ROOT`, `sql` through the SQL Servers. See Reaching the share through SQL Server.|",
+     "|`PORT`, `DATA_DIR`, `BACKUP_ROOT`||`8080`, `/data`, `/backup`|Container paths and port; rarely changed. `BACKUP_ROOT` is only used with `SHARE_ACCESS=filesystem`.|",
+     "|`MSSQL_SA_PASSWORD`|demo only||`sa` password for the demo SQL Server containers.|",
+     "|`MOSTLY_ON_SQL_PASSWORD`|demo only||Password of the restricted `mostly_on` login the demo creates on its SQL Servers.|"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    216,
+    182,
+    186
+   ],
+   [
+    "replace",
+    216,
+    217,
+    186,
+    187,
+    [
+     "- Databases you ship must use **FULL recovery model**. To switch model: `ALTER DATABASE [name] SET RECOVERY FULL;` A shipped database switched to SIMPLE or BULK_LOGGED later gets no log backups until it is back in FULL, and Mostly-On alerts you. Databases in SIMPLE or BULK_LOGGED recovery, and the system databases, can still be backed up (**backups only**, see How it works)."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    233,
+    187,
+    203
+   ],
+   [
+    "replace",
+    233,
+    235,
+    203,
+    205,
+    [
+     " - permission to **run** those procedures;",
+     " - **read** access to server state and backup history (`VIEW SERVER STATE`, `VIEW ANY DEFINITION`, db_datareader in `msdb`)."
+    ]
+   ],
+   [
+    "equal",
+    235,
+    239,
+    205,
+    209
+   ],
+   [
+    "replace",
+    239,
+    240,
+    209,
+    210,
+    [
+     "- **The procedures have guard rails.** They back up the system databases master, model and msdb, but never restore or change them, and never touch tempdb. They only read or write backup files inside the shared backup folder. They drop a database only when nobody can write to it (`RESTORING`, or a read-only `STANDBY` copy): a secondary you remove, or the copy of a database that was dropped on its primary. The one exception is a test restore's temporary copy, which they restored themselves and recorded (by name, database ID and creation time). Restored database files only go to the server's default data and log folders. They never make Mostly-On's login the owner of a database, so they can't be used to read your data either."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    210,
+    211
+   ],
+   [
+    "replace",
+    241,
+    242,
+    211,
+    212,
+    [
+     "- **No login in `sysadmin`, with one opt-in exception.** Only with `SHARE_ACCESS=sql`, the script also creates `mostly_on_files`, a login in `sysadmin` made from a second certificate. Nobody can log in with it; it only lends its rights to the two procedures that create folders and delete backup files on the share. With the default, `SHARE_ACCESS=filesystem`, it doesn't exist."
+    ]
+   ],
+   [
+    "equal",
+    242,
+    245,
+    212,
+    215
+   ],
+   [
+    "replace",
+    245,
+    246,
+    215,
+    216,
+    [
+     "Each setup guide ends with the same steps: create a login for Mostly-On, register the server, then download its setup script on the server's page (under **Setup**) and run it as a sysadmin. Running the setup again is always safe."
+    ]
+   ],
+   [
+    "equal",
+    246,
+    247,
+    216,
+    217
+   ],
+   [
+    "replace",
+    247,
+    250,
+    217,
+    218,
+    [
+     "The **Servers** page shows whether each server is ready. A new version of Mostly-On may need a newer script, and so does changing a server's backup folder or undo-file folder in Mostly-On (the helper procedures only use the folders the script was run with), or switching to `SHARE_ACCESS=sql`. The page (and an alert) will tell you, and backups and failovers on that server will wait until you have run it again. The template is `sql/mostly-on-helpers.sql`; review it before you run it."
+    ]
+   ],
+   [
+    "equal",
+    250,
+    256,
+    218,
+    224
+   ],
+   [
+    "replace",
+    256,
+    257,
+    224,
+    225,
+    [
+     " - On SQL Server 2022 and later, the server's `backup compression algorithm` setting applies. If you set it to `QAT_DEFLATE`, every server that restores those backups needs Intel QAT set up (software mode is enough, but it isn't available on Linux), or its restores will fail with error 17441."
+    ]
+   ],
+   [
+    "equal",
+    257,
+    258,
+    225,
+    226
+   ],
+   [
+    "replace",
+    258,
+    260,
+    226,
+    228,
+    [
+     " - Health checks and other short queries have their own connections and never wait, so a busy server is never reported unreachable.",
+     " - Failovers and rollbacks never wait. A scheduled backup or a restore that is still waiting when a failover or rollback needs its database gives way, and runs again later."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    262,
+    228,
+    230
+   ],
+   [
+    "replace",
+    262,
+    267,
+    230,
+    235,
+    [
+     " - Backup-only databases cannot have secondaries, cannot failover.",
+     " - Mostly-On cannot restore system databaes.",
+     " - Retention works the same as for any other database.",
+     " - A user database switched to FULL recovery later gets LOG backups by itself. To log ship it, stop managing it, then manage it again.",
+     " - Backups another tool takes of them are noted on the database's page, so you can tell if an old backup job is still running."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    270,
+    235,
+    238
+   ],
+   [
+    "replace",
+    270,
+    273,
+    238,
+    241,
+    [
+     " - A delayed secondary only restores entire log backups, so the replica will end up *at least* as old as the configured delay.",
+     " - You cannot fail over to a delayed secondary.",
+     " - Only a readable (STANDBY) copy can be queried. Readers are forcibly disconnected at every restore. To prevent this, press **Pause sync**."
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    241,
+    242
+   ],
+   [
+    "replace",
+    274,
+    275,
+    242,
+    243,
+    [
+     " With a 60-minute delay and log backups every 15 minutes, a delayed secondary is always between 60 and 75 minutes old"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    278,
+    243,
+    246
+   ],
+   [
+    "replace",
+    278,
+    288,
+    246,
+    256,
+    [
+     " - a server is unreachable;",
+     " - a database is not in the state it should be (not while a database on a server with automatic management is gone: that is a drop, most likely, and an event says so);",
+     " - a log-shipped database was switched out of FULL recovery, so it gets no log backups. In SIMPLE recovery this is an error: its log chain is broken, and its secondaries need reinitializing once it is back in FULL. In BULK_LOGGED it is a warning: back in FULL, shipping catches up by itself;",
+     " - shipping has stopped, or a secondary is too far behind. You can configure alert thresholds on the **Settings** page. For example, with logs every 15 minutes and an alert threshold of 10 minutes, it alerts once a secondary is more than 25 minutes old;",
+     " - a backup or restore failed;",
+     " - a backup was taken outside Mostly-On;",
+     " - an old primary is out of sync, or is accepting writes (split brain);",
+     " - a failover or other operation failed;",
+     " - a test restore failed, or CHECKDB found corruption in it;",
+     " - free space is low on the backup share, or in a server's data drive (see **Disk space** below)."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    289,
+    256,
+    257
+   ],
+   [
+    "replace",
+    289,
+    290,
+    257,
+    258,
+    [
+     " With log backups every 15 minutes, a secondary is normally up to 15 minutes old. With an alert threshold of 10 minutes, Mostly-On alerts once it is more than 25 minutes old"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    291,
+    258,
+    259
+   ],
+   [
+    "replace",
+    291,
+    292,
+    259,
+    260,
+    [
+     " Alert state survives restarts, so nothing is sent twice. Active alerts are listed under **Problems now** on the Activity page, with what to do, and the **Activity** tab shows how many there are, red when any is an error."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    293,
+    260,
+    261
+   ],
+   [
+    "replace",
+    293,
+    297,
+    261,
+    265,
+    [
+     " - Some databases need no backups: a test, scratch or staging copy you can recreate, or a read-only archive backed up years ago, before it was made read-only, whose backup history has since been cleaned up. Choose **Does not need backup** in the database's **⋯** menu. This will remove the red warning chip next to the database name.",
+     " - The **no log backups** warning stays: switch such a database to SIMPLE recovery instead.",
+     " - A read-only database marked this way is warned about again if it becomes writable, and managing a database removes its mark.",
+     "- **Disk space.** Mostly-On watches the free space on the backup share (as the controller sees it; not with `SHARE_ACCESS=sql`, see Reaching the share through SQL Server) and on each server's data and log volumes (`sys.dm_os_volume_stats`). It turns amber below 10 GB or 10% free, whichever is larger, and red below 2 GB or 5%; on a small volume, at half and a quarter at most. Both raise an alert. On the Overview, a database with files on a low volume shows a **disk space** chip, and so does its server; the server's page lists every volume."
+    ]
+   ],
+   [
+    "equal",
+    297,
+    299,
+    265,
+    267
+   ],
+   [
+    "replace",
+    299,
+    305,
+    267,
+    273,
+    [
+     " Problems now on the Activity page with an interrupted \"Add secondary\" of ActivityDemo: the FULL backup and the preparation of sql2 done, the restore of the FULL on sql2 interrupted at 10 percent, two steps pending, and the buttons Resume and Mark resolved",
+     "- **Activity.** One page for what is wrong, what is running, and what happened:",
+     " - **Problems now**: the active alerts, with what to do. A job that stopped halfway shows its steps here, with **Resume** and **Mark resolved**.",
+     " - **Running now**: jobs under way, step by step. Scheduled backups take seconds and are left out.",
+     " - **History**: one timeline, grouped by day. A failover is one line; open it to see its steps and what it wrote. **Show: Important** (the default) leaves out routine work: scheduled backups, clean-ups, restarts and sign-ins. A backup that keeps failing still shows, as an alert. **Everything** shows it all, and **What people did** is the audit trail.",
+     " - Each database's and server's page has the same timeline for that database or server."
+    ]
+   ],
+   [
+    "equal",
+    305,
+    316,
+    273,
+    284
+   ],
+   [
+    "delete",
+    316,
+    318,
+    284,
+    284
+   ],
+   [
+    "equal",
+    318,
+    322,
+    284,
+    288
+   ],
+   [
+    "replace",
+    322,
+    323,
+    288,
+    289,
+    [
+     "The dialog Fail over Sales to sql2: sql2 has restored every log backup taken so far, the box Perform tail log backup on sql1 is ticked, and the buttons Cancel and Fail over"
+    ]
+   ],
+   [
+    "equal",
+    323,
+    328,
+    289,
+    294
+   ],
+   [
+    "replace",
+    328,
+    329,
+    294,
+    295,
+    [
+     "Two timelines. With a tail-log backup, the changes made on sql1 after its last log backup are restored on sql2 at failover, and nothing is lost. Without one, sql2 becomes the primary with the data up to the last log backup, and the changes after it are lost."
+    ]
+   ],
+   [
+    "equal",
+    329,
+    374,
+    295,
+    340
+   ],
+   [
+    "replace",
+    374,
+    375,
+    340,
+    341,
+    [
+     "The dialog Restore Sales: a date and time field with a slider from the earliest possible point in time to now, a choice between restoring a fresh copy and rolling back Sales on all replicas, the server to restore to, and the name of the restored database"
+    ]
+   ],
+   [
+    "equal",
+    375,
+    388,
+    341,
+    354
+   ],
+   [
+    "replace",
+    388,
+    389,
+    354,
+    355,
+    [
+     "Rolling Sales back to 14:03 at 14:30. The backups after 14:03, up to the tail-log backup at 14:30, become an old branch that stays on the share until retention deletes it but is no longer offered. Sales continues from 14:03 on a new, current branch, and its secondaries follow it."
+    ]
+   ],
+   [
+    "equal",
+    389,
+    395,
+    355,
+    361
+   ],
+   [
+    "delete",
+    395,
+    397,
+    361,
+    361
+   ],
+   [
+    "equal",
+    397,
+    415,
+    361,
+    379
+   ],
+   [
+    "delete",
+    415,
+    417,
+    379,
+    379
+   ],
+   [
+    "equal",
+    417,
+    430,
+    379,
+    392
+   ],
+   [
+    "delete",
+    430,
+    432,
+    392,
+    392
+   ],
+   [
+    "equal",
+    432,
+    437,
+    392,
+    397
+   ],
+   [
+    "replace",
+    437,
+    439,
+    397,
+    399,
+    [
+     " - with `SHARE_ACCESS=filesystem`, when Mostly-On does not see the shared folder, or sees only an empty folder where the share should be mounted (it looks for the folders it has written backups to);",
+     " - with `SHARE_ACCESS=sql`, when no SQL Server sees it, while at least one could check. When one server loses the share and another still sees it, that is a problem of that server, and it raises its own alert. When no server can be reached, nobody can tell whether the share is up, so only the servers' webhooks are called."
+    ]
+   ],
+   [
+    "equal",
+    439,
+    455,
+    399,
+    415
+   ],
+   [
+    "replace",
+    455,
+    459,
+    415,
+    416,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    459,
+    479,
+    416,
+    436
+   ],
+   [
+    "delete",
+    479,
+    481,
+    436,
+    436
+   ],
+   [
+    "equal",
+    481,
+    504,
+    436,
+    459
+   ],
+   [
+    "delete",
+    504,
+    506,
+    459,
+    459
+   ],
+   [
+    "equal",
+    506,
+    516,
+    459,
+    469
+   ],
+   [
+    "replace",
+    516,
+    517,
+    469,
+    470,
+    [
+     "|Tag|What it is|"
+    ]
+   ],
+   [
+    "equal",
+    517,
+    518,
+    470,
+    471
+   ],
+   [
+    "replace",
+    518,
+    521,
+    471,
+    474,
+    [
+     "|`latest`|The newest release.|",
+     "|`0.2`, `0.2.1`, ...|A specific release. Pin `0.2` to get fixes for 0.2 without moving to 0.3 by surprise.|",
+     "|`edge`|Every change on `main`, pre-release. For trying things out, not for production.|"
+    ]
+   ],
+   [
+    "equal",
+    521,
+    541,
+    474,
+    494
+   ],
+   [
+    "delete",
+    541,
+    543,
+    494,
+    494
+   ],
+   [
+    "equal",
+    543,
+    576,
+    494,
+    527
+   ],
+   [
+    "delete",
+    576,
+    578,
+    527,
+    527
+   ],
+   [
+    "equal",
+    578,
+    593,
+    527,
+    542
+   ],
+   [
+    "replace",
+    593,
+    595,
+    542,
+    544,
+    [
+     " - Why: SQL Server refuses to overwrite an undo file left behind by an earlier copy unless the login is a sysadmin (error 3441, \"its standby file was inaccessible\"), and nothing inside SQL Server can delete it.",
+     " - The files are small. You can delete old ones by hand, but never the one the copy uses now: it is the one changed most recently, because it is rewritten at every restore. Deleting the file in use makes the next restore fail."
+    ]
+   ],
+   [
+    "equal",
+    595,
+    602,
+    544,
+    551
+   ],
+   [
+    "delete",
+    602,
+    604,
+    551,
+    551
+   ],
+   [
+    "equal",
+    604,
+    605,
+    551,
+    552
+   ],
+   [
+    "replace",
+    605,
+    607,
+    552,
+    553,
+    [
+     "Mostly-On is licensed under the MIT License: use, copy, change and share it for any purpose, including commercially, as long as you keep the copyright and license notice."
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "87942e809ded+2": {
+  "fn": "manjunath-novus/cloud-security-intelligence",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "Backend CI",
+     "Frontend CI"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    7,
+    4,
+    7
+   ],
+   [
+    "replace",
+    7,
+    8,
+    7,
+    8,
+    [
+     "Architecture · Local setup · Security demo · Tests"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    11,
+    8,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "|Area|Current implementation|"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    20,
+    13,
+    20,
+    [
+     "|Identity and access|Initial owner bootstrap, hashed session tokens, HttpOnly cookies and organization-scoped roles|",
+     "|Cloud accounts|Register, list and deactivate Azure, AWS and GCP account records|",
+     "|Resource inventory|Simulated discovery with resource upserts and tenant-scoped queries|",
+     "|CSPM|Four Azure configuration checks, weighted risk scoring and persisted findings|",
+     "|IAM|Missing MFA, stale service principals, broad privileged roles and wildcard permission checks|",
+     "|Remediation|Approval/rejection and verification status tracking|",
+     "|Audit|Finding acknowledgement, resolution and recorded lifecycle events|"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    25,
+    20,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     "Cloud account management"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    26,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     "Resource inventory"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    35,
+    28,
+    35
+   ],
+   [
+    "replace",
+    35,
+    41,
+    35,
+    36,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    45,
+    36,
+    40
+   ],
+   [
+    "replace",
+    45,
+    46,
+    40,
+    41,
+    [
+     "|Layer|Technology|"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    41,
+    42
+   ],
+   [
+    "replace",
+    47,
+    52,
+    42,
+    47,
+    [
+     "|Backend|Python, FastAPI, SQLAlchemy, Pydantic|",
+     "|Frontend|TypeScript, Next.js, React|",
+     "|Persistence|PostgreSQL 16|",
+     "|Development infrastructure|Docker Compose (Redis is provisioned for future use)|",
+     "|Tests|Pytest and FastAPI TestClient with SQLite and PostgreSQL fixtures|"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    55,
+    47,
+    50
+   ],
+   [
+    "replace",
+    55,
+    56,
+    50,
+    51,
+    [
+     "|Rule|Trigger|Severity|Weight|"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    51,
+    52
+   ],
+   [
+    "replace",
+    57,
+    61,
+    52,
+    56,
+    [
+     "|AZ-STORAGE-001|Storage account allows public blob access|Critical|25|",
+     "|AZ-NSG-001|SSH/RDP exposed to all source IPs|Critical|25|",
+     "|AZ-DISK-001|Managed disk encryption disabled|High|15|",
+     "|AZ-KV-001|Key Vault purge protection disabled|Medium|8|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    56,
+    57
+   ],
+   [
+    "replace",
+    62,
+    63,
+    57,
+    58,
+    [
+     "Risk scores sum applicable weights and are capped at 100. See the scanner and IAM rules for predicates and lifecycle details."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    134,
+    58,
+    129
+   ],
+   [
+    "replace",
+    134,
+    138,
+    129,
+    130,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    147,
+    130,
+    139
+   ],
+   [
+    "replace",
+    147,
+    158,
+    139,
+    140,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    166,
+    140,
+    148
+   ],
+   [
+    "replace",
+    166,
+    167,
+    148,
+    149,
+    [
+     "|Method|Route|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    149,
+    150
+   ],
+   [
+    "replace",
+    168,
+    188,
+    150,
+    170,
+    [
+     "|POST|/api/bootstrap/initial-owner|",
+     "|POST|/api/auth/login|",
+     "|GET|/api/auth/me|",
+     "|POST|/api/auth/logout|",
+     "|GET/POST|/api/cloud-accounts|",
+     "|PATCH|/api/cloud-accounts/{id}/deactivate|",
+     "|GET|/api/resources|",
+     "|POST|/api/resources/discover/{account_id}|",
+     "|POST|/api/security/scan/evaluate|",
+     "|POST|/api/security/scan/inventory/{account_id}|",
+     "|GET|/api/security/findings|",
+     "|PATCH|/api/security/findings/{id}/acknowledge|",
+     "|PATCH|/api/security/findings/{id}/resolve|",
+     "|GET|/api/security/findings/{id}/events|",
+     "|GET|/api/security/summary|",
+     "|POST|/api/iam/risk/scan|",
+     "|GET|/api/iam/snapshot/{account_id}|",
+     "|POST|/api/iam/remediations|",
+     "|PATCH|/api/iam/remediations/{id}/review|",
+     "|POST|/api/iam/remediations/{id}/verify|"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    229,
+    170,
+    211
+   ],
+   [
+    "replace",
+    229,
+    230,
+    211,
+    212,
+    [
+     "The CISA KEV report validates and sorts the official catalog mirror, then publishes a content-addressed Actions artifact only if an identical unexpired report is unavailable. It uses read-only repository permissions and creates no Git commits. After merging the replacement workflow, enable it manually if GitHub still shows the previous disabled state."
+    ]
+   ],
+   [
+    "equal",
+    230,
+    232,
+    212,
+    214
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "378a3f39b4aa+2": {
+  "fn": "PrimiMiulini/PrimiArcade",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    10,
+    0,
+    8
+   ],
+   [
+    "replace",
+    10,
+    17,
+    8,
+    15,
+    [
+     "Vue 3",
+     "TypeScript",
+     "Phaser 3",
+     "Vite",
+     "Flask",
+     "MySQL",
+     "Tests"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    15,
+    16
+   ],
+   [
+    "replace",
+    18,
+    27,
+    16,
+    21,
+    [
+     "Lobby",
+     "Tower Up gameplay",
+     "Tower Up in space, with a shocked alien",
+     "Tower Up Rush Hour",
+     "Woodcutter gameplay"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    41,
+    21,
+    35
+   ],
+   [
+    "replace",
+    41,
+    42,
+    35,
+    36,
+    [
+     " edge is cut off. Miss the tower completely and the run ends. There is no timer."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    36,
+    37
+   ],
+   [
+    "replace",
+    43,
+    44,
+    37,
+    38,
+    [
+     " tower again."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    38,
+    39
+   ],
+   [
+    "replace",
+    45,
+    47,
+    39,
+    41,
+    [
+     " edge of space, the Moon, then six sci-fi worlds that repeat. Birds, planes, UFOs and",
+     " easily shocked aliens pass by."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    41,
+    42
+   ],
+   [
+    "replace",
+    48,
+    49,
+    42,
+    43,
+    [
+     " width and nothing can miss."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    43,
+    44
+   ],
+   [
+    "replace",
+    50,
+    52,
+    44,
+    46,
+    [
+     " Perfects brace it, blackouts and fog hide it, and an alien tries to steal its top. In",
+     " between come zero gravity, a twin crane, a golden floor and a risky contract."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    56,
+    46,
+    50
+   ],
+   [
+    "replace",
+    56,
+    57,
+    50,
+    51,
+    [
+     " lands on your head. Each chop adds a little time to a draining clock."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    58,
+    51,
+    52
+   ],
+   [
+    "replace",
+    58,
+    59,
+    52,
+    53,
+    [
+     " faster with more branches. The branch generator never creates an unavoidable pattern."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    60,
+    53,
+    54
+   ],
+   [
+    "replace",
+    60,
+    61,
+    54,
+    55,
+    [
+     " a synthesized chiptune soundtrack (no audio files)."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    65,
+    55,
+    59
+   ],
+   [
+    "replace",
+    65,
+    70,
+    59,
+    64,
+    [
+     "|Hero|Style|Hero|Style|",
+     "|---|---|---|---|",
+     "|Axel|Balanced (free)|Nyx|Time control|",
+     "|Luna|Speed / combo|R-01|Defense (shields)|",
+     "|Bron|Power|Vex|High risk / high reward|"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    72,
+    64,
+    66
+   ],
+   [
+    "replace",
+    72,
+    73,
+    66,
+    67,
+    [
+     " Pick one of three every 25 chops, with one free reroll per run."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    78,
+    67,
+    72
+   ],
+   [
+    "replace",
+    78,
+    79,
+    72,
+    73,
+    [
+     " Blessings, Relics, achievements and a **Chronicle** of your last 20 runs."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    83,
+    73,
+    77
+   ],
+   [
+    "replace",
+    83,
+    85,
+    77,
+    79,
+    [
+     " and rejects scores that couldn't happen in the real game: impossible chop speed, more",
+     " floors than drops could build, a score above the theoretical maximum, and so on."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    87,
+    79,
+    81
+   ],
+   [
+    "replace",
+    87,
+    93,
+    81,
+    85,
+    [
+     "Hero and Relic loadout",
+     "Choosing a Blessing",
+     "Game over and rewards",
+     "Shop"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    96,
+    85,
+    88
+   ],
+   [
+    "replace",
+    96,
+    105,
+    88,
+    97,
+    [
+     "|Layer|Tools|",
+     "|---|---|",
+     "|Frontend|Vue 3, TypeScript, Vite, Vue Router|",
+     "|Games|Phaser 3 (Woodcutter) and plain Canvas 2D (Tower Up) for rendering; rules in pure TypeScript cores with seeded RNG|",
+     "|Audio|Web Audio API (all sound synthesized at runtime)|",
+     "|Backend|Flask, SQLAlchemy, Flask-Migrate (Alembic), Flask-Limiter, Flask-CORS|",
+     "|Database|MySQL / MariaDB locally, TiDB Cloud in production|",
+     "|Tests|Vitest (frontend), pytest (backend), Playwright (end-to-end on phone viewports)|",
+     "|Hosting|Vercel (static site + Python function)|"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    107,
+    97,
+    99
+   ],
+   [
+    "replace",
+    107,
+    108,
+    99,
+    100,
+    [
+     "is in docs/ARCHITECTURE.md."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    111,
+    100,
+    103
+   ],
+   [
+    "replace",
+    111,
+    112,
+    103,
+    104,
+    [
+     "You need Node.js 20.19+ (or 22.12+). The backend is optional and"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    138,
+    104,
+    130
+   ],
+   [
+    "replace",
+    138,
+    143,
+    130,
+    131,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    160,
+    131,
+    148
+   ],
+   [
+    "replace",
+    160,
+    169,
+    148,
+    157,
+    [
+     "|Action|Phone|Keyboard|",
+     "|---|---|---|",
+     "|Tower Up: drop the floor|tap anywhere or **Drop**|`Space`, `Enter` or `↓`|",
+     "|Woodcutter: chop left / right|**LEFT** / **RIGHT** buttons|`A` `D` or `←` `→`|",
+     "|Woodcutter: Active skill / Ultimate|skill buttons|`W` / `S` or `↑` / `↓`|",
+     "|Tower Up: sign / turn down a contract|tap a button|`1` / `2`|",
+     "|Pick a Blessing / reroll|tap a card|`1` `2` `3` / `R`|",
+     "|Pause|‖ button|`Esc` or `P`|",
+     "|Start, resume, retry|tap|`Enter` or `Space`|"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    173,
+    157,
+    161
+   ],
+   [
+    "replace",
+    173,
+    174,
+    161,
+    162,
+    [
+     " keyboard hints."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    162,
+    163
+   ],
+   [
+    "replace",
+    175,
+    176,
+    163,
+    164,
+    [
+     " hidden when no API is configured."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    177,
+    164,
+    165
+   ],
+   [
+    "replace",
+    177,
+    179,
+    165,
+    167,
+    [
+     " the fonts (Press Start 2P and IBM Plex Mono, SIL Open Font License) are bundled so the",
+     " app needs no font server."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    184,
+    167,
+    172
+   ],
+   [
+    "replace",
+    184,
+    185,
+    172,
+    173,
+    [
+     " verified by the server."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    173,
+    174
+   ],
+   [
+    "replace",
+    186,
+    187,
+    174,
+    175,
+    [
+     " \"plausibly\" can still post a good score."
+    ]
+   ],
+   [
+    "equal",
+    187,
+    189,
+    175,
+    177
+   ]
+  ],
+  "at": "2026-12-23"
  }
 }

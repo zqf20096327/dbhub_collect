@@ -4263,5 +4263,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "276fa5a395e8": {
+  "identity": {
+   "one_liner": "基于 HMAC 确定性哈希的 mysqldump 匿名化命令行工具",
+   "review": "Myanon 是一个 C 编写的命令行工具，用于对 mysqldump 导出的 SQL 转储做流式脱敏处理，适用于需要共享或存档 MySQL/MariaDB 数据但需移除敏感字段的场景。它以 HMAC-SHA256 为核心，通过确定性哈希保证相同输入产出相同匿名值，从而保留外键引用关系；支持 JSON 列内字段、正则表名匹配，可选编译 Python 支持以自定义规则。未在配置中声明的表可保持原样或清空数据。",
+   "highlights": [
+    "提供 texthash/inthash/emailhash 等 HMAC 确定性哈希规则，相同输入生成相同输出，保留跨表引用一致性",
+    "流式处理转储，无中间存储；支持 JSON 列路径规则、正则表名匹配、truncate/keep 默认策略",
+    "可选 Python 支持（pydef）实现自定义匿名化函数，可访问当前行、表名等上下文，支持非 UTF-8 编码透传"
+   ],
+   "use_cases": [
+    "从同一 mysqldump 管道同时生成加密备份与脱敏备份",
+    "为开发、测试环境准备不含敏感数据的数据库副本",
+    "需要保留表间引用一致性的批量脱敏场景（如 email 作为关联键）"
+   ]
+  },
+  "sha": "276fa5a395e8",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6878968bac4c": {
+  "identity": {
+   "one_liner": "离线优先的开源支出追踪 PWA，数据存于浏览器 SQLite，可选云同步",
+   "review": "Pancakemaker 是面向个人与商务支出的开源记账应用，以 PWA 形式在移动端和桌面端运行。账本数据默认存储在浏览器内的 wa-sqlite/IndexedDB 中，可选择性开启云同步或部署到用户自己的 Cloudflare 账户。支持多币种、定期支出、收据附件、CSV/JSON 导入导出；收据自动读取功能会将文件发送至 Anthropic，默认关闭。",
+   "highlights": [
+    "离线优先：账本存储在浏览器内 SQLite（wa-sqlite + IndexedDB），可部署私有副本到 Cloudflare Workers 和 D1",
+    "支持个人与商务分类账、多币种、定期支出提醒、收据照片/PDF 附加、CSV 与 JSON 导入导出及 .pancake 全量备份",
+    "提供消费类别分析、月度/年度回顾、购买满意度与单次使用成本记录、标签式 Lens 汇总分享"
+   ],
+   "use_cases": [
+    "记录个人或商务日常支出，离线使用、多设备间按需同步",
+    "差旅、项目等跨类别跨月份支出归集与回顾分享",
+    "需要数据本地存储或自建部署的记账用户"
+   ]
+  },
+  "sha": "6878968bac4c",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

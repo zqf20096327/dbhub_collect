@@ -3943,5 +3943,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "63314e81e764": {
+  "identity": {
+   "one_liner": "可自托管的人机协作工作区，共享聊天、任务、知识与 MCP 上下文。",
+   "review": "Deft 是一个可自托管的开源工作区，将聊天、任务、文档、知识库、日历与 AI 代理操作整合在同一工作记录中，面向希望让团队成员与 AI 代理协作的团队。核心机制包括：知识页与来源对话互链、Defty 代理提议任务须经审批、通过 MCP 接入个人 AI 客户端、审批层级与操作回执。当前为 Alpha 状态，供技术评估与受控试点；无 AI 提供商时基础工作区功能仍可用。采用 AGPL-3.0 协议。",
+   "highlights": [
+    "提供实时聊天、任务看板/表格/时间线、Drive 文件、知识图谱与只读 ICS 日历订阅等常规工作区功能",
+    "通过 MCP 支持个人 AI 客户端（Codex、Claude、ChatGPT 等）读写工作区，内置 Defty 代理工作流带审批层级、信任级别与操作回执",
+    "AI 配置提供商中立，支持 OpenAI、Anthropic、OpenRouter、OpenAI 兼容端点及本地 Ollama 风格服务，无 AI 密钥时基础功能仍可运行"
+   ],
+   "use_cases": [
+    "团队希望将讨论沉淀为知识页并由 AI 代理提议任务、经人工审批后执行",
+    "需要通过 MCP 将已有个人 AI 客户端接入工作区进行有权限约束的读写",
+    "自托管场景下需要聊天、任务、文档、日历一体化且数据自主可控的团队"
+   ]
+  },
+  "sha": "63314e81e764",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b226c1b0cd5": {
+  "identity": {
+   "one_liner": "以只读方式连接本地 Zotero 文献库与 DeepSeek Harness 的 DSH 插件",
+   "review": "该插件为 DeepSeek Harness 提供对本地 Zotero 桌面文献库的只读访问：优先调用 Zotero 环回 Local API，离线时复制 zotero.sqlite 到临时目录、经 node:sqlite 查询后即删除。提供搜索、元数据查看与 REP 证据登记四类工具。需 DSH 0.3.x、Node 22/24 及 dsh-research-core，仅限本地环回访问，不触发云同步或 PDF 下载。",
+   "highlights": [
+    "提供 zotero_status、zotero_search、zotero_item、zotero_to_rep 四个工具，支持检索、查看元数据及将条目登记为 REP 证据",
+    "双模式访问：优先环回 Local API，失败时以临时 SQLite 副本读取并用后即删，不修改或锁定原库",
+    "零运行时依赖，仅限本地环回网络访问，配置项含 dataDir、timeoutMs、maxResults（1–100）等"
+   ],
+   "use_cases": [
+    "在 DeepSeek Harness 会话中检索本地 Zotero 文献并获取条目元数据与附件路径",
+    "将 Zotero 条目转为 REP 证据记录，用于下游声明审计与引用核验（可配合 dsh-claim-verify、dsh-sr-ledger）",
+    "将本地 PDF 附件路径交给 dsh-doc-anchor 进行页码/段落锚定"
+   ]
+  },
+  "sha": "3b226c1b0cd5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

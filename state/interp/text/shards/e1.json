@@ -4027,5 +4027,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ba659cd85ac7": {
+  "identity": {
+   "one_liner": "收录30万+金融符号的CSV数据库，支持按类别检索股票、ETF、基金等资产",
+   "review": "FinanceDatabase 是一个包含 306,157 个符号的金融产品数据库，覆盖股票、ETF、基金、指数、货币、加密货币和货币市场，以 CSV 文件存储并由社区维护。它通过 pip 安装的 Python 包提供 select、search、show_options 三类查询函数，供需要按国家、行业、板块筛选证券代码的投资者和开发者使用。README 明确说明其定位不提供实时基本面或行情数据，这部分功能由配套的 FinanceToolkit 承担。各资产类别数据每周从交易所与市场来源更新，首次下载后在本地缓存，使用无需 API 密钥。数据经 Polars 惰性查询，默认返回 pandas DataFrame。",
+   "highlights": [
+    "覆盖 7 类资产共 306,157 个符号，其中股票 123,537 个、指数 82,446 个、基金 57,761 个，股票含 87 个交易所、119 个国家",
+    "提供 select（按类别筛选）、search（全列文本搜索）、show_options（查看列可选值）三类查询函数，支持主上市识别（only_primary_listing）与默认剔除退市符号",
+    "查询支持单值或列表过滤，经 Polars 惰性执行，默认返回 pandas DataFrame，as_pandas=False 时返回 Polars DataFrame；另提供 MCP 服务器供 ChatGPT、Claude 等客户端以自然语言查询"
+   ],
+   "use_cases": [
+    "按国家、行业、板块筛选证券代码，例如查询美国保险行业公司的主上市列表",
+    "为竞争分析或基本面研究准备标的清单，将筛选出的代码输入 FinanceToolkit 进一步分析",
+    "通过 Database Explorer 或 MCP 服务器在浏览器或 AI 助手中以自然语言探索数据库中的符号"
+   ]
+  },
+  "sha": "ba659cd85ac7",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "744cd4f49ef6": {
+  "identity": {
+   "one_liner": "数据库性能诊断工具，融合查询统计、执行计划、等待与证据定位瓶颈。",
+   "review": "Culprit SQL Studio 是一款桌面应用与 CLI 工具，用于 SQL Server、PostgreSQL、MySQL、ClickHouse 等 8 种数据库的性能分析。它将查询统计、执行计划、等待事件与 schema 上下文汇入同一流程，按影响排序发现项并附修复建议与验证步骤。提供只读后台采集器，可发布事件数据到 ADX 或 ClickHouse，支持 MCP server、MIT 许可与多语言界面。",
+   "highlights": [
+    "支持 SQL Server、PostgreSQL、TimescaleDB、YugabyteDB、MySQL、MariaDB、ClickHouse 与 SQLite，按引擎读取 Query Store、pg_stat_statements、performance_schema、system.query_log 等数据源",
+    "生成含证据、建议修复 SQL 与验证步骤的发现项，覆盖索引、统计信息、死锁、阻塞、复制延迟等检查类目",
+    "culprit collect 以只读采集器写入本地 outbox 并将事件与原始证据表发布到 Azure Data Explorer 或 ClickHouse，提供多架构镜像与 Helm chart 部署"
+   ],
+   "use_cases": [
+    "排查慢查询与计划回退：查看执行计划图、行估误差、内存授予等洞察，并对比部署前后两个时段的查询变化",
+    "分析阻塞链与已记录死锁的参与语句及模式，或在非生产连接上取消语句、结束会话",
+    "无需连接生产库的离线诊断：通过 Fleet/ADX/ClickHouse 中的发布数据调查事件、时间窗口与配置漂移"
+   ]
+  },
+  "sha": "744cd4f49ef6",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "86f2deb7d022": {
+  "identity": {
+   "one_liner": "自托管的 Go+SQLite 文字与语音聊天服务器，语音经 LiveKit/WebRTC 实现",
+   "review": "irvc（Internet Relay Voice Chat）是一个自托管聊天服务器，为小型群组提供频道文字聊天、私信、全文搜索、语音频道、1对1视频通话和屏幕共享。后端为单个 Go 二进制加一个 SQLite 文件，前端为 React 应用，语音视频通过外部 LiveKit 服务签发令牌接入。定位介于 IRC 与 Discord 之间；无联邦功能，视频通话仅支持1对1。部署可用 Podman 容器栈或 systemd+Caddy TLS 方案。",
+   "highlights": [
+    "文字功能包含频道、私信、群聊、线程、全文搜索、提及、文件上传与 Markdown",
+    "语音频道与屏幕共享经 LiveKit WebRTC 服务器实现，irvc 负责令牌签发",
+    "账户采用一次性邀请链接（14天过期），支持 CLI 创建机器人账户与恢复码"
+   ],
+   "use_cases": [
+    "自托管服务器上运行小型朋友圈或团队的私有文字与语音聊天",
+    "在自有 Linux 主机（systemd + Caddy TLS + LiveKit）上部署完整语音视频服务",
+    "用 deploy/dev 容器栈在本地开发或试运行环境启动含测试用户的全套服务"
+   ]
+  },
+  "sha": "86f2deb7d022",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

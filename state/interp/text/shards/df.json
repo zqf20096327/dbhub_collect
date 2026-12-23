@@ -4186,5 +4186,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a8f91f4c93a8": {
+  "identity": {
+   "one_liner": "1Panel 官方容器镜像仓库，构建发布 AI 代理、运行时、推理与数据库主从镜像",
+   "review": "该仓库构建并发布 1Panel 使用的容器镜像，涵盖 AI 代理（deepseek-harness、hermes-agent、openclaw）、语言运行时、模型推理（vLLM、ComfyUI）与 MySQL/PostgreSQL/Redis 主从复制镜像。镜像通过 GitHub Actions 工作流构建、校验并发布多平台清单；数据库镜像需配合 1Panel v2.6+ 应用商店包，仅提供主从复制，不含自动故障转移与集群迁移流程。",
+   "highlights": [
+    "提供 amd64/arm64 双架构镜像构建与验证，数据库镜像发布多平台清单并支持全版本标签与系列别名",
+    "checks/ 目录包含九个脚本，覆盖 Dockerfile、补丁校验及 PHP 扩展、数据库连接、备份恢复、复制持久化等容器行为检查",
+    "PHP EOL 镜像应用 SHA256 校验固定的源码回移植，并对指定 CVE 补丁级别之外的旧补丁级别显式构建失败"
+   ],
+   "use_cases": [
+    "通过 1Panel 应用商店部署 MySQL/PostgreSQL/Redis 主从复制数据库",
+    "在 NVIDIA GPU（含 GB10）节点上部署 vLLM 或 ComfyUI 进行模型推理与图像生成",
+    "构建指定版本的 PHP-FPM、Node.js、Java 运行时镜像用于 1Panel 运行环境重建"
+   ]
+  },
+  "sha": "a8f91f4c93a8",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

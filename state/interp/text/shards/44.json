@@ -3940,5 +3940,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ad536424b2db": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 PocketBase 多副本水平扩展后端",
+   "review": "burrowDB 是 PocketBase 的分支，将底层存储从 SQLite 改为 PostgreSQL，提供多 API 副本、跨副本实时订阅（LISTEN/NOTIFY）和集群级 cron。保留原有 REST API、SDK、admin 面板和 JS hooks，应用代码不需改动。项目处于 0.1.3 早期阶段，云部署模块尚未在真实云账户上验证过。",
+   "highlights": [
+    "通过 PostgreSQL LISTEN/NOTIFY 实现跨所有 API 副本的实时订阅",
+    "提供 burrow CLI 一条命令部署到 Docker Compose、Kubernetes 及 AWS/GCP/Azure Terraform 模块",
+    "内置迁移锁定、cron lease 表、pgbouncer 连接池，并提供 SQLite 双向导入导出及校验工具"
+   ],
+   "use_cases": [
+    "已使用单进程 PocketBase、需要增加副本和托管数据库备份能力的团队",
+    "需要无粘性会话多副本 HTTP/realtime 服务、文件存于 S3 兼容存储的部署",
+    "让编码代理（Claude Code、Cursor 等）自动化搭建和连接后端"
+   ]
+  },
+  "sha": "ad536424b2db",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

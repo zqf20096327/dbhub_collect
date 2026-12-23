@@ -3939,5 +3939,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "12bd65f8654e": {
+  "identity": {
+   "one_liner": "Lynq 是一个根据数据库表行以模板生成 Kubernetes 资源栈的 Operator",
+   "review": "Lynq 是一个 Kubernetes Operator，为数据库表中的每个活跃行按 LynqForm 模板创建一组资源，随行和模板变更同步更新，行停用或删除时移除对应栈。数据源支持 MySQL、PostgreSQL 和 SQLite，默认每 30 秒轮询一次。适用于表中每行需要同类型、不同参数资源栈的团队；仅管理 Kubernetes 资源，不含审批环节。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、SQLite 数据源，按行驱动资源栈的创建、更新与删除",
+    "LynqForm 使用 Go 模板定义每行获得的资源，maxSkew 限制模板变更时的并发更新数量",
+    "提供行删除策略选项，并可与 Argo CD、Flux、Crossplane 配合使用"
+   ],
+   "use_cases": [
+    "客户注册场景：插入一行即在下次同步时创建对应 Deployment、Service 等资源栈",
+    "为 preview 分支或开发者沙箱按表行批量提供同类环境",
+    "统一升级镜像：修改一个模板，按 maxSkew 分批更新所有行的栈"
+   ]
+  },
+  "sha": "12bd65f8654e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "48146ed70545": {
+  "identity": {
+   "one_liner": "面向乐队的自托管歌本与演出准备应用，基于 ChordPro 格式与 Docker Compose 部署",
+   "review": "Gigboy 是一个供乐队自托管使用的 Web 应用，用于编写、组织和排练歌曲。它以 ChordPro 文本格式存储歌曲，数据保存在用户自己的 Postgres 数据库中；提供选单（setlist）、演出/排练日历、浏览器录音、新闻包等功能，仅支持 Docker Compose 自托管，无开放注册，通过邀请链接添加成员。部署需配置 Postgres 密码、会话密钥和管理员账号等环境变量。",
+   "highlights": [
+    "支持 ChordPro 渲染、实时移调、从 ChordPro/OnSong/SongbookPro 及粘贴的谱面导入，并提供打印/PDF 导出",
+    "包含共享歌曲库、按成员的编辑/查看角色、演出与排练日历、日历订阅链接、Concert Mode 同步、30 天回收站与编辑历史",
+    "提供浏览器端录音（带时间戳评论与 50–90% 变速循环）、节拍器、调音器、自定义和弦指法，以及可公开链接分享的新闻包/技术要求/舞台图"
+   ],
+   "use_cases": [
+    "乐队维护共享歌本、编排演出选单并在舞台上以 Concert Mode 显示乐谱",
+    "组织演出、巡演与排练日程，成员回复出席状态并同步到外部日历",
+    "向主办方分享新闻包、技术要求与舞台图，或在排练中录制并标注音频片段"
+   ]
+  },
+  "sha": "48146ed70545",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c1e65db63b67": {
+  "identity": {
+   "one_liner": "未接来电短信回拨服务：Sent Voice webhook 触发自动短信回执",
+   "review": "面向小型企业的未接来电回拨应用，基于 Next.js 与 @sentdm/sentdm SDK。来电未接时向主叫方发送模板短信，回复汇集到管理页面的 Needs reply 列表供前台处理。内置 12 小时窗口去重、静默时段调度、每日上限、STOP 退订等规则；支持 SQLite/Postgres，可在 Render/Docker 常驻进程或 Vercel Serverless 部署。模板需经 Sent 审批，需公开 HTTPS 回调地址。",
+   "highlights": [
+    "通过数据库原子认领机制实现每主叫每 12 小时窗口（可配置）最多一条短信，防止并发重复发送",
+    "静默时段（默认 21:00–08:00）短信以 scheduled_at 延迟到早晨发送，并支持每日发送上限",
+    "npm run doctor 可对真实账户执行就绪检查（密钥、号码、回调地址、webhook、模板）"
+   ],
+   "use_cases": [
+    "诊所、门店等小型企业在员工接待时漏接来电，需自动短信告知并收集回复",
+    "下班后自动播放语音消息并挂断，次日通过定时短信回拨",
+    "无需真实电话与 Sent 账户，以 SENT_SANDBOX=true 配合 simulate 命令本地演练完整流程"
+   ]
+  },
+  "sha": "c1e65db63b67",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

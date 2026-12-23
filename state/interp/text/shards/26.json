@@ -4129,5 +4129,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d46c07a4c0a9": {
+  "identity": {
+   "one_liner": "Postgres 扩展，让任意 SELECT 变为实时查询，基于 WAL 解码推送增量更新",
+   "review": "Kyber 是一个 Postgres 扩展，用于将 SELECT（含 join、聚合、CTE、窗口函数）转为可订阅的实时查询。它以背景工作进程解码 WAL，将提交与查询读取集匹配，按行推送编辑。支持任意 Postgres 驱动通过 SQL 订阅，并提供 TypeScript 驱动 kybersql。运行要求 wal_level=logical，当前为 preview，Postgres 14–19 可用；时钟、目录、外部及临时表等无法追踪的查询会被拒绝。",
+   "highlights": [
+    "基于 WAL 解码在提交时推送更新，订阅端不持有复制槽，不执行轮询",
+    "支持 joins、聚合、CTE、窗口函数，并通过追踪查询读取的行和索引范围跳过无关写入",
+    "提供 postgres.js 的 TypeScript 替代驱动 kybersql，支持带类型的 .watch() 行事件；同时提供纯 SQL 订阅接口 kyber.subscribe()/kyber.next()"
+   ],
+   "use_cases": [
+    "为 Web 后端实时推送排行榜、聊天等查询结果（含 RLS 多用户场景）",
+    "在无法安装 sidecar 的环境中为现有 Postgres 应用添加实时订阅",
+    "使用非 TypeScript 语言的 Postgres 客户端通过 SQL 协议实现实时查询"
+   ]
+  },
+  "sha": "d46c07a4c0a9",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c1267e4d5883": {
+  "identity": {
+   "one_liner": "Oracle 官方 MCP 服务器参考实现合集，用于管理 Oracle 产品与 OCI 资源。",
+   "review": "该仓库包含多个 MCP（Model Context Protocol）服务器参考实现，用于管理和操作 Oracle 产品与 OCI 云资源。各服务器位于 src/ 目录下，可用 Python、Node.js、Java 等不同语言编写。README 明确说明其定位为概念验证/参考实现，不用于生产环境。安装使用 uv/pipx 方式运行（如 uvx oracle.oci-cloud-mcp-server），支持 stdio 和 HTTP 流式传输，部分服务器需配置 OCI 凭证，也可通过 podman 容器运行。",
+   "highlights": [
+    "包含多个 MCP 服务器参考实现，各服务器可采用不同编程语言编写",
+    "提供 oci-cloud-mcp-server（基于官方 OCI Python SDK）和 oci-api-mcp-server（基于 OCI CLI）等不同定位的服务器",
+    "支持 stdio 与 HTTP 流式传输，可经 uvx 直接运行或以 podman 容器方式部署"
+   ],
+   "use_cases": [
+    "通过 MCP 兼容客户端（如 Cline）管理和操作 OCI 云资源",
+    "为探索、原型验证和学习 Oracle 产品 MCP 工具集提供参考实现",
+    "在本地或容器环境中部署 OCI CLI 命令发现与执行工具"
+   ]
+  },
+  "sha": "c1267e4d5883",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72c26e36cb11": {
+  "identity": {
+   "one_liner": "自托管观影历史同步中枢，跨 Plex/Jellyfin/Emby/Trakt 保持观看状态一致",
+   "review": "Plekt（原 Plembfin）是一个自托管应用，将在 Plex、Emby、Jellyfin、Trakt、Silo 等服务产生的观看记录集中存入本地 SQLite，并执行双向同步以保持观看状态与续播进度一致，同时从 TMDB、TheTVDB、Fanart.tv、OMDb 拉取元数据。通过 Docker 或 Windows 安装包运行，支持完整备份；新装需在设置中选择参与同步的媒体库。",
+   "highlights": [
+    "将观看状态和播放进度写入已连接的媒体服务器，并以本地 SQLite 存储历史记录",
+    "支持多服务器按角色同步（双向/仅发送/仅接收/仅监控），并可按媒体库选择参与范围",
+    "从 TMDB、TheTVDB、Fanart.tv、OMDb 获取海报、演职员与评分，连接 Overseerr/Jellyseerr 获取请求与可用性"
+   ],
+   "use_cases": [
+    "同时使用多个自有或好友共享的 Plex/Emby/Jellyfin 服务器，需要观看状态跨服务器保持一致",
+    "在不同平台间切换播放，需要续播进度跨服务器衔接",
+    "从旧实例迁移或重建媒体库后，需要恢复观看历史与续播位置"
+   ]
+  },
+  "sha": "72c26e36cb11",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e1ac01576da7": {
+  "identity": {
+   "one_liner": "Rust 编写的编码代理本地记忆 MCP 服务器，数据存于单个 SQLite 文件并使用本地嵌入。",
+   "review": "palace-rs 为 Claude Code、Codex、Cursor 等代理提供跨会话记忆，将决策、命令、偏好逐字存入单个 SQLite 文件，检索融合 BM25 与本地嵌入，全程在 CPU 上运行且不需 API 密钥。安装方式含脚本、Homebrew、Claude Code 插件和 cargo。限制包括：macOS Intel 不支持，Linux 需 glibc 2.39+，ARM64 需从源码构建。",
+   "highlights": [
+    "以 MCP 服务器形式接入多种编码代理客户端，记忆数据保存在单个 SQLite 文件中，嵌入由 ONNX Runtime 在本地 CPU 生成",
+    "检索融合 BM25 关键词评分与本地嵌入余弦相似度，并对查询做意图分类和偏好专项检索，结果附带来源出处与评分明细",
+    "提供 hooks 在会话开始、发送提示时自动注入相关记忆；可选 leaf-mt-q8 嵌入模型（24 MB），README 报告其在 LongMemEval S 上为 99.1% R@5"
+   ],
+   "use_cases": [
+    "在多个编码代理会话之间保留项目决策、修复记录、命令与偏好，供后续会话引用",
+    "为 Claude Code 或 Claude Desktop 通过插件或 MCPB 包接入本地记忆服务器",
+    "通过 creative 和 personal profiles 将记忆功能用于世界构建、写作笔记或个人记录等非软件项目场景"
+   ]
+  },
+  "sha": "e1ac01576da7",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de6c92c81d2f": {
+  "identity": {
+   "one_liner": "自托管家庭相册，本地合并多来源照片并按旅行/事件整理",
+   "review": "Our Days 是一个运行在家用电脑上的自托管家庭相册服务，用于将 Apple Photos、Google Takeout 和本地文件夹的照片合并为按天与旅行组织的私人时间线。由人工设计、AI 代理团队按 AGENTS.md 规则编写和测试代码。照片、人脸数据与坐标不离开本机，模型一次性下载后离线运行；当前为预览版，仅支持照片，视频和 Docker 后续提供，使用前需阅读已知限制并先测试备份恢复。",
+   "highlights": [
+    "提供 /tv.html 电视视图，支持遥控器操作，并附带 Samsung TV 启动器",
+    "一次性下载 SHA-256 校验的模型（约 660 MB）后，本地运行文档/截图识别、近似照片堆叠与人脸建议，运行时无出站网络调用",
+    "打印副本去除位置与相机元数据，每日备份由 restore_check.py 校验"
+   ],
+   "use_cases": [
+    "在家庭局域网内的 Mac、Linux 或 Windows 电脑上搭建长期家庭相册",
+    "将 Apple Photos、Google Takeout 导出与旧文件夹合并为统一时间线",
+    "在客厅电视上浏览家庭照片与旅行集"
+   ]
+  },
+  "sha": "de6c92c81d2f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

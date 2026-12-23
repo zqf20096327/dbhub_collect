@@ -4499,5 +4499,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6f97ef002204": {
+  "identity": {
+   "one_liner": "Rust 编写的 PII 与密钥检测脱敏引擎，提供 CLI、网关、扫描器与 WASM 形态",
+   "review": "该项目实现 PII 与密钥的检测和脱敏，并生成可离线验证的策略决策证据。面向在 CI 中拦截密钥、盘点 Postgres PII 或调用模型服务前需第三方核验证据的团队。默认编译 61 类实体，采用确定性模式匹配，NER 需额外加载；许可证为 Apache-2.0，通过 cargo install 提供多个独立 crate。",
+   "highlights": [
+    "提供 CLI（redact analyze/anonymize）、OpenAI 兼容网关、Postgres 只读扫描器（redact-scan）、REST API、redact-core 库和模式版 WASM 多种运行形态",
+    "默认编译 61 类实体类型，支持 --fail-on-detect 退出码控制、--language ISO 639-1 语言提示及多语言模式识别",
+    "包含 redact-verify 验证器，可离线校验 Ed25519 签名的算子声明与文件哈希，Postgres 扫描仅输出位置与计数，拒绝超级用户和写权限连接"
+   ],
+   "use_cases": [
+    "CI 或 pre-commit 中对提交内容做密钥检测，检测到时以退出码 1 中断",
+    "对 Postgres 副本或 staging 库做只读 PII 发现，生成位置与计数报告，用于 GDPR Art.30 处理活动记录盘点输入",
+    "通过 REST API 或嵌入 redact-core 库，在发送提示词给模型提供方前进行检测与脱敏"
+   ]
+  },
+  "sha": "6f97ef002204",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c356bd12ca0f": {
+  "identity": {
+   "one_liner": "基于 PySide6 与 SQLite 的本地桌面 HR 员工记录管理平台",
+   "review": "MyHR 是一个运行于 Windows 的桌面应用，用于管理员工档案、组织层级、晋升、调薪、奖惩与审计记录，数据存储在本地 SQLite 文件中，通过 SQLAlchemy 实现模型与业务规则。master 分支为 Project Lab 检查点，源自布达佩斯技术与经济大学的项目；桌面正式版在 thesis 分支，web 分支另提供 Next.js/FastAPI 浏览器版。该检查点不包含加密与自动化测试套件。",
+   "highlights": [
+    "支持员工记录、组织层级、晋升资格计算（含嘉奖减月与处分延月）、年度调薪审批与审计日志",
+    "提供 CSV/XLSX 导入、员工 CSV 导出与本地数据库备份，界面支持英语、匈牙利语和阿拉伯语（阿拉伯语切换为从右至左布局）",
+    "区分管理员与 HR 专员两种角色：HR 专员使用日常流程界面，设置、账号管理、导出与备份仅管理员可用"
+   ],
+   "use_cases": [
+    "在单机 Windows 环境中离线管理员工档案、组织架构与晋升调薪流程",
+    "以演示账号和 seed 脚本填充合成数据，用于功能演示或教学场景",
+    "作为可复现的项目检查点，供查阅原始实现或在其分支上继续研究与 Web 版开发"
+   ]
+  },
+  "sha": "c356bd12ca0f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

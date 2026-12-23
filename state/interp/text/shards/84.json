@@ -4162,5 +4162,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3cd10966e388": {
+  "identity": {
+   "one_liner": "连接 Apache Airflow 与 ClickHouse 的插件，提供基于 clickhouse-driver 的操作符家族。",
+   "review": "该插件为 Apache Airflow 提供 ClickHouse 集成，包含两族组件：基于 clickhouse-driver 的 ClickHouseOperator/Hook/Sensor，以及兼容 Python DB API 2.0 的 SQL 操作符与 Hook。支持 SQL 模板、多查询执行、XCom 推送和原生 TCP 协议（不支持 HTTP），通过 Airflow Connection.extra 传入额外连接参数。依赖仅 apache-airflow 与 clickhouse-driver，主要支持 Airflow 2.0+ 和 Python 3.11+，旧版本组合需匹配对应插件版本。",
+   "highlights": [
+    "提供 clickhouse-driver 与 Python DB API 2.0 两族操作符、Hook 与 Sensor，均含测试覆盖",
+    "ClickHouseOperator 支持 SQL 模板化、单任务多条查询、结果推送 XCom，并记录每条查询的 query_id、耗时与读写行数",
+    "经由 clickhouse-driver 使用原生 TCP 协议，通过 Connection.extra 传递超时、压缩、安全连接等参数；ClickHouseDbApiHook 支持 OpenLineage 集成"
+   ],
+   "use_cases": [
+    "在 Airflow DAG 中执行 ClickHouse 查询、写入（INSERT）和数据质量检查",
+    "从 MySQL、Postgres、BigQuery 等基于 common.sql 的 Airflow 管道迁移到 ClickHouse",
+    "使用 ClickHouseSensor 轮询查询结果，配合自定义 is_success/is_failure 判定任务就绪状态"
+   ]
+  },
+  "sha": "3cd10966e388",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d07bcd4cfd5": {
+  "identity": {
+   "one_liner": "Hyperion 合约事件索引器与 Fastify API，含持久化 Postgres 历史",
+   "review": "该项目索引 Hyperion 合约事件，提供公开的转账/索赔历史查询与轨道状态轮询，面向需要展示 Stellar→EVM 测试网跨链转移记录的前端与服务部署者。机制上含迁移后 schema 校验、独立的目的地收款验证（ITS/CCTP）、租约防重复索引与定时补索引；API 连接要求只读数据库角色，索引进程需另行配置读写凭据。",
+   "highlights": [
+    "索引 Stellar Testnet 上的 Hyperion 合约事件，通过 Axelar ITS 或 Circle CCTP 轨道向 Ethereum Sepolia、Base Sepolia、Arc Testnet 交付 USDC，并支持索赔记录追踪",
+    "对已支付的 ITS 和 CCTP 目的地收款进行独立验证，包含接收方、代币身份、金额、最终性与确认数",
+    "支持定时补索引（按阶段预算分配运行时间）、多副本游标租约机制，以及可选的签名密钥支持的 Stellar 维护交易"
+   ],
+   "use_cases": [
+    "为 Stellar 跨链前端提供转账历史与索赔状态的公开只读 API（可部署于 Vercel，支持跨域 GET）",
+    "以定时 GitHub Actions 工作流或常驻容器方式运行测试网索引器与轨道轮询",
+    "部署可选的 keeper 进程执行签名支持的 Stellar 维护交易"
+   ]
+  },
+  "sha": "4d07bcd4cfd5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "36874533d72a": {
+  "identity": {
+   "one_liner": "Laravel Rust 的非官方多租户包，每租户一库并在每次查询时校验归属。",
+   "review": "为 Laravel Rust 应用提供多租户支持：每个租户使用独立的 PostgreSQL、MySQL 或 SQLite 数据库（也提供实验性的共享库模式），请求、队列任务和命令均在对应租户库上执行，归属不确定时报错终止。适用于基于 laravel-rust 构建 SaaS 应用的开发者。处于 beta 阶段，非官方且未经 Laravel 认可。",
+   "highlights": [
+    "通过子域名、域名、路径或请求头识别租户，支持队列、缓存、存储、广播与会话按租户隔离",
+    "在 PostgreSQL 与 MySQL 上支持每租户独立数据库角色登录，由数据库服务器拒绝跨租户数据访问",
+    "每个版本与固定的 laravel-rust 版本配对，需同步升级"
+   ],
+   "use_cases": [
+    "为 SaaS 应用实现每租户独立数据库的隔离部署",
+    "基于 laravel new --rust 启动套件构建需要租户识别（子域名/路径/请求头）的应用",
+    "需要租户感知的队列任务、备份与定时删除工作流的场景"
+   ]
+  },
+  "sha": "36874533d72a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

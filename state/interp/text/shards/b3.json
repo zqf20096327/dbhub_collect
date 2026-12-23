@@ -3949,5 +3949,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "108828917a07": {
+  "identity": {
+   "one_liner": "面向 MCP 客户端的 PostgreSQL 服务器，默认只读，提供查询、内省、EXPLAIN 与诊断工具。",
+   "review": "该项目实现一个 MCP 服务器，供 Claude Code、Cursor 等 MCP 客户端查询 PostgreSQL 数据库。SQL 默认在只读事务中运行，通过 ALLOW_WRITES=1 开启写入；提供 schema 内省、EXPLAIN、性能诊断、健康检查、角色权限查询等工具。要求连接方使用最小权限角色，并建议将角色作为主要访问边界。以单文件打包发布，无运行时依赖。",
+   "highlights": [
+    "提供 pg_query、pg_list_schemas、pg_describe_table、pg_explain、pg_index_advisor、pg_health、pg_top_queries 等 MCP 工具，覆盖查询、schema 内省、执行计划与性能诊断",
+    "默认在 BEGIN READ ONLY 事务中执行用户 SQL，写入需通过 ALLOW_WRITES=1 开启，pg_readonly 工具始终只读；用户 SQL 使用扩展查询协议与参数化查询",
+    "结果集按 POSTGRES_MAX_ROWS（默认 1000）与 POSTGRES_MAX_RESULT_BYTES（默认 16 MiB）截断，每次调用后执行 DISCARD ALL，并可选开启审计日志与调用审批标记"
+   ],
+   "use_cases": [
+    "在 Claude Code、Cursor 或其他 MCP 客户端中连接 PostgreSQL，由代理执行只读查询与 schema 内省",
+    "排查查询性能问题：查看 pg_stat_statements 顶层查询、顺序扫描表、未使用索引、表膨胀、锁与复制状态，并获取 EXPLAIN 计划",
+    "检查数据库运行状态：健康快照、PG17-19 的维护操作进度、服务器统计与配置文件中的被拒配置行"
+   ]
+  },
+  "sha": "108828917a07",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b60c0dc063c0": {
+  "identity": {
+   "one_liner": "本地运行的求职工具，将入门级职位与雇主 H-1B/PERM 申报历史并列展示",
+   "review": "sponsorscan 是面向国际学生的开源求职工具，用 Python 编写，在本地运行，无需账号。它直接读取 Greenhouse、Lever、Ashby、Workday 等招聘板上的职位，并从美国劳工部公开披露数据中整理每个雇主的 H-1B 与绿卡申报记录。职位按用户的目标岗位与技能评分，并过滤掉不符合条件的高级职位。数据存储于本地 SQLite，支持 CSV 导出。",
+   "highlights": [
+    "默认包含 200+ 家雇主，职位直接来自其官方招聘板，discover 命令可发现更多雇主",
+    "基于劳工部 LCA 与 PERM 披露数据展示雇主按季度的认证申报数、新雇申报数",
+    "职位评分过程可见，过滤掉高级职位、超经验要求及要求美国公民身份的岗位并注明原因"
+   ],
+   "use_cases": [
+    "国际学生（OPT/STEM OPT）筛选有 H-1B 或绿卡申报历史的雇主的入门级职位",
+    "不依赖聚合站、直接追踪雇主官方招聘板的职位更新",
+    "通过 GitHub Actions 定时运行并经邮件/Telegram 接收新匹配职位提醒"
+   ]
+  },
+  "sha": "b60c0dc063c0",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dcc1dd5f044c": {
+  "identity": {
+   "one_liner": "即梦Seedance动漫短剧AI生成教程与提示词库合集",
+   "review": "该资源是一份面向动漫短剧创作者的教程文档，讲解如何用即梦AI的Seedance模型从剧本拆分镜头、逐段生成视频并剪辑成片。内容包含完整工作流、图生视频操作要点，以及由角色卡、场景卡、动作卡、镜头卡、情绪卡、负面卡六类构成的提示词库建库方法与示例。通过外部链接提供课程入口。",
+   "highlights": [
+    "提供从选题、剧本、分镜到逐镜头生成、配音剪辑的完整工作流说明",
+    "提供六类（角色/场景/动作/镜头/情绪/负面）提示词表格的建库方法与组合公式",
+    "包含图生视频操作要点及9:16比例、5秒时长等参数建议"
+   ],
+   "use_cases": [
+    "用AI制作动漫风格竖屏短剧视频",
+    "搭建可复用的视频生成提示词库",
+    "为角色一致性生成进行分镜与提示词管理"
+   ]
+  },
+  "sha": "dcc1dd5f044c",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

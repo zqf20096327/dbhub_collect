@@ -4141,5 +4141,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7ec31e8aa804": {
+  "identity": {
+   "one_liner": "面向 Agent 的 Telegram CLI，本地 SQLite 缓存加只读同步守护进程，提供完整 MTProto API 访问。",
+   "review": "telegram-sync-cli 是一个基于 Bun 和 TypeScript（mtcute 库）的 Telegram 命令行工具，通过只读守护进程将消息实时同步到本地 SQLite 缓存，支持缓存优先读取、FTS5 全文搜索、媒体下载与本地语音转写，并可经 tg api 调用任意 MTProto 方法。它面向开发者和编码 Agent，默认输出 JSON、带固定退出码和分页 next 指令，提供 readOnly 与 allowedChats 环境变量作为护栏。安装可用 Homebrew 二进制或 bun/npm，需自行申请 Telegram API 凭据；群组仅在 90 天内有发言时才缓存新消息。",
+   "highlights": [
+    "只读守护进程实现实时同步、重启后的追赶补齐和历史回填，CLI 端负责发送等变更操作",
+    "本地 SQLite 缓存支持缓存优先读取（--fresh 绕过）、FTS5 全文搜索（含词形匹配）和只读 SQL 查询（tg sql）",
+    "默认 JSON 输出，带稳定错误模式（retryable、suggestion）、固定退出码和分页 next 命令，并为编码 Agent 提供 skill 安装"
+   ],
+   "use_cases": [
+    "为 AI Agent 或脚本提供可编程的 Telegram 读写接口，如汇总未读消息、按内容搜索并翻页读取",
+    "离线检索与 SQL 分析本地缓存的聊天记录，包括语音/视频笔记的本地转写文本",
+    "通过 tg api <method> 直接调用 MTProto 方法，或以只读模式加聊天白名单受限运行"
+   ]
+  },
+  "sha": "7ec31e8aa804",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b5c146668d94": {
+  "identity": {
+   "one_liner": "自托管车队 GPS 追踪与行车记录仪视频服务器，基于 Postgres，含 MCP 服务",
+   "review": "Routly 是一个自托管的车队追踪与视频远程信息处理服务器，运行在用户自己的 Linux VM 上，处理 JT/T 808、JT/T 1078、T/JSATL12 协议的 MDVR 摄像头、Howen 录像机和 Teltonika GPS 追踪器，并保存 tachograph 文件。安装方式为 Docker Compose（四个容器），需 2 GB 内存和静态公网 IPv4，设备直连、不经过厂商云。项目自述处于早期阶段，一键安装域名尚未上线，可通过 compose 文件或源码构建。",
+   "highlights": [
+    "支持 JT/T 808、JT/T 1078、T/JSATL12（苏标）协议设备、Howen H-protocol 录像机及 Teltonika Codec 8/8E/16 追踪器（端口 5027）",
+    "提供 Web 控制台，包含实时视频、报警片段、行程、报表、审计日志，以及三个角色对应二十六项操作的权限表和 TOTP 两步验证",
+    "提供 MCP 服务器（52 个工具，/v1/mcp 或 stdio），API key 只承载其角色的显式操作子集，不能创建 key、管理人员或删除录像"
+   ],
+   "use_cases": [
+    "用自建 Linux VM 管理支持 JT/T 808/1078 协议的 MDVR 摄像头车队，设备直连、无厂商云中转",
+    "通过 Teltonika 追踪器跟踪无摄像头车辆，与摄像头设备置于同一地图和报表",
+    "保存司机卡与车载单元 .ddd 文件、跟踪下载到期日期，并以 ZIP 导出供检查"
+   ]
+  },
+  "sha": "b5c146668d94",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "33a56286fbc0": {
+  "identity": {
+   "one_liner": "一个面向 Claude Code 的四端应用项目模板",
+   "review": "该仓库 README 标题为 Quad App Template，是用于从单一仓库并行构建 Web、iOS/iPadOS、Apple TV 和 Android 应用并保持功能对等的项目模板。模板内置 CLAUDE.md、PARITY.md、DECISIONS.md 等文件，把方法论以 skills 形式放入 .claude 目录，克隆后无需 ~/.claude 配置；CI 依赖 GitHub Pages、Xcode Cloud 与 GitHub Actions。适用于希望与 Claude Code 协作开发多平台应用的场景。",
+   "highlights": [
+    "单仓库支持 Web、iOS/iPadOS、tvOS 和 Android 四端构建，包含 9 步设置流程",
+    "以 vendored skills 内置跨平台方法论，包括 PARITY.md 对等工作流、共享数据平面契约、各平台 gotchas 技能",
+    "Apple 侧使用单一 Xcode 通用目标同时覆盖 iPhone、iPad 和 Apple TV，共享 Core/ 目录"
+   ],
+   "use_cases": [
+    "使用 Claude Code 从零搭建多平台应用项目",
+    "需要 iOS 与 Android 应用上架 App Store 和 Play 的开发流程",
+    "结合 GitHub Pages 与 CI 实现 Web 端自动部署的团队或个人开发者"
+   ]
+  },
+  "sha": "33a56286fbc0",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da2b88d1b43a": {
+  "identity": {
+   "one_liner": "面向记忆系统与 Agent 工作流的 benchmark 测试编排平台",
+   "review": "memory_bench_platform 是一个 Python 编写的 benchmark 测试底座，用于将 LoCoMo、LongMemEval 等评测与 OpenClaw 等 Agent、OpenViking 等记忆后端接入统一入口。它采用中心编排器加目录型 Skill 插件架构，支持原生 workflow 与外部 runner 导入两条执行路径，归档日志、评分、资源采样并生成 HTML 报告。安装需从仓库根目录 `pip install -e .`，通过 `memory-bench` CLI 使用。",
+   "highlights": [
+    "提供 plan/validate/run/score/analyze 统一 CLI 入口，通过目录型 Skill（含 manifest.yaml 和脚本）接入 benchmark、Agent 和 memory backend",
+    "每次 run 归档原始日志、结构化结果、CPU/内存/IO 资源采样、JudgeResult，并生成 run_report.html 与 timing_report.html",
+    "支持平台原生 workflow（含 $ref/$template 步骤引用与 Poll Operator）和外部 runner 结果导入两种执行路径"
+   ],
+   "use_cases": [
+    "需要用同一套入口运行 LoCoMo、LongMemEval 等记忆评测并复用测试链路的团队",
+    "需要采集记忆系统写入/检索诊断证据与运行资源消耗的测试场景",
+    "希望以 Skill 目录形式接入新 benchmark 或已有独立 runner 的工程对接"
+   ]
+  },
+  "sha": "da2b88d1b43a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

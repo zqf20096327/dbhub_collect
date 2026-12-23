@@ -3955,5 +3955,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3e4e3c74f73f": {
+  "identity": {
+   "one_liner": "Malloy 的开源分析引擎，将数据模型通过 MCP 与 REST 统一服务",
+   "review": "Malloy Publisher 是 Malloy 语言的配套分析服务器：用户用 Malloy 定义数据模型（来源、连接、度量、访问控制），服务器通过 MCP 与 REST 接口向 AI 代理、应用和 BI 工具提供查询服务。支持 DuckDB 读取本地 CSV/Parquet/JSON/Excel，并可连接 BigQuery、Snowflake、Postgres 等数据库。需 Node.js 24 及以上，可经 npx、Docker 或 Compose 运行。README 注明服务器本身无认证，访问控制依赖前置网关验证用户身份。",
+   "highlights": [
+    "通过 MCP 与 REST 两种接口向 AI 代理和应用提供基于 Malloy 模型的查询服务",
+    "内置 DuckDB 支持 CSV、Parquet、JSON、Excel 等本地文件，并可连接 BigQuery、Snowflake、Postgres、Databricks、MotherDuck 等数据库",
+    "提供 #(materialize) 物化、#(authorize)/#(access_filter) 访问控制等标注，支持无需重启的模型校验与 watch 模式编辑"
+   ],
+   "use_cases": [
+    "为 AI 代理（Claude Code、Cursor、Codex 等）提供基于统一模型的 MCP 查询端点",
+    "将同一数据模型以 REST API 服务于无人值守代理、应用和 BI 工具",
+    "通过定义访问过滤与物化标注，在网关后运行受治理的分析服务"
+   ]
+  },
+  "sha": "3e4e3c74f73f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d92569172a1f": {
+  "identity": {
+   "one_liner": "用 JSON 清单为多模块 SDK 构建提供 CI 门禁的 Python 标准库工具。",
+   "review": "build-board 是一个面向多模块 SDK 或固件构建的 CI 门禁工具：用户在单个 JSON 清单中描述模块及其依赖，工具据此计算构建顺序和变更后的重建集合，并检查覆盖率的 SARIF 静态分析错误、ML 性能回归、license 白名单、固件体积预算等。它只读取清单和已有报告文件，不执行构建或连接 CI 服务器；构建状态需由外部 CI（如 Jenkins post 步骤）写入。基于 Python 3.10+ 标准库，无第三方依赖，快照存入 SQLite 并提供只读 JSON API 和静态页面。",
+   "highlights": [
+    "支持从清单计算构建层级顺序、git diff 映射到模块的重建集合，并检测依赖环",
+    "读取 Cobertura XML/lcov 覆盖率、SARIF/cppcheck/Klocwork/Parasoft 静态分析报告、JUnit 风格测试 XML 和 ML 性能文件，按阈值输出门禁结果",
+    "通过 record/serve 子命令将构建快照写入 SQLite 并提供只读 JSON API（/api/latest、/api/history、/api/health）"
+   ],
+   "use_cases": [
+    "多模块 SDK 或 C/C++ 固件仓库需要统一检查构建状态、依赖顺序和版本标签一致性",
+    "CI 流水线（Jenkins、GitHub Actions）中作为门禁步骤，检查覆盖率、静态分析错误数和 ML 模型推理性能回归",
+    "需要按 license 白名单扫描 SPDX 标识，或对固件 flash/RAM 体积设预算限制"
+   ]
+  },
+  "sha": "d92569172a1f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4f20dedc6b29": {
+  "identity": {
+   "one_liner": "基于 three.js 的第一人称射击游戏，玩家在游戏内进入生产环境终止引发故障的进程",
+   "review": "一款浏览器端 FPS 游戏，主题为 on-call 故障处理：玩家用 kill、grep、rm -rf 等命令作为武器，在四个主机上处理十起事件并以真实操作生成事后报告。游戏逻辑为确定性纯代码，可在 Node 中运行；统计服务器用 Python/SQLite 实现并附带反伪造规则。提供在线版本，也可本地构建部署。",
+   "highlights": [
+    "武器与机制以命令行概念实现：无弹药但有速率限制（触发返回 429），健康值以 error budget 表示",
+    "敌人类型对应常见故障：fork bomb 分裂、race condition 要求两秒内击杀两个线程、heisenbug 被观察时移动",
+    "游戏模拟为确定性纯代码，含自动陪玩（autopilot）、端到端测试脚本与平衡性模拟工具"
+   ],
+   "use_cases": [
+    "在浏览器中游玩，支持键盘鼠标；手机端可观看 autopilot 和查看排行榜",
+    "本地构建运行：npm ci 构建后用 ./play.sh 在 127.0.0.1:4173 提供服务",
+    "部署为带统计服务器与排行榜的站点，通过 deploy.sh 配合 nginx 与 systemd 安装"
+   ]
+  },
+  "sha": "4f20dedc6b29",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

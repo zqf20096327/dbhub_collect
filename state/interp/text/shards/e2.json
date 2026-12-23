@@ -3740,5 +3740,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6d674bb35968": {
+  "identity": {
+   "one_liner": "浏览器中的 Git 与 SQL 学习游戏，用真实命令模拟驱动关卡闯关。",
+   "review": "Dev Mastery 是一个包含 Git Mastery 和 SQL Mastery 两款浏览器游戏的开源 monorepo，通过模拟终端和真实 SQLite（WebAssembly）让用户以输入命令的方式学习。Git 模拟器从零实现并配实时提交图；SQL 部分全部本地运行，不上传输入内容。账号注册可选，进度跨设备同步依赖一个可选的 Cloudflare Worker API。本地运行需 Node 20+（SQL 相关测试需 22），通过 npm workspaces 启动开发服务器或静态导出部署。",
+   "highlights": [
+    "Git Mastery 提供浏览器内的 Git 模拟终端与实时提交图，含三门课程（git init 至 rebase、bisect）、练习场、31 种常见失误的查找器与结业考试证书",
+    "SQL Mastery 基于官方 SQLite WebAssembly 构建本地运行，含两门课程共 41 关，查询同时在隐藏数据集上运行以判定结果",
+    "两游戏共享同一设计系统、账号系统与学习引擎，支持多语言（Git 七种、SQL 两种）、可安装并离线使用"
+   ],
+   "use_cases": [
+    "希望以打命令、闯关方式学习 Git 或 SQL 基础到进阶内容的自学者",
+    "教师组建班级课程，通过加入码查看每位学生的关卡进度与卡点",
+    "偏好无安装、无追踪、离线可玩的学习环境，或想在本地部署的团队"
+   ]
+  },
+  "sha": "6d674bb35968",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bb5bf40b1bdd": {
+  "identity": {
+   "one_liner": "在 S&P 500 股票上并行运行三种量化模拟盘策略并每日公开执行账本的系统",
+   "review": "该项目在同一 S&P 500 股票池、相同 10,000 美元初始资金下，并行运行三种模拟盘策略：12-1 月动量组合、多周期 XGBoost 集成和 60 天序列 LSTM。每笔成交按每边 5 个基点的模拟交易成本记账，账本以 CSV 提交到 Git 供审计。适合量化策略实验者与 MLOps 学习者。需注意这是模拟盘，数据依赖 yfinance 与 FRED。",
+   "highlights": [
+    "提供动量（月度调仓）、XGBoost（多周期日调仓）、LSTM（60 日序列）三种策略，统一实现 BaseStrategy 接口与 StrategyRegistry 工厂注册",
+    "包含风险控制模块：单股上限 15%、GICS 行业上限 30%、15% 止损，以及组合回撤 -15%/-20%/-25% 三档预警、停牌与清算守卫",
+    "通过 AWS Lambda、EventBridge、S3 与 GitHub Actions 组成三段式每日流水线，账本、快照、README 图表与 Streamlit 仪表盘每日自动更新"
+   ],
+   "use_cases": [
+    "以真实市场数据复盘对比动量因子与机器学习模型的模拟盘表现",
+    "参考其 Git 账本、FIFO 交易重放记账与回撤控制的工程实现",
+    "学习基于 Lambda + EventBridge + GitHub Actions 的定时化 MLOps 流水线搭建"
+   ]
+  },
+  "sha": "bb5bf40b1bdd",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a1d43d2df7d": {
+  "identity": {
+   "one_liner": "Palisades Tahoe 滑雪场信息的私人 Tidbyt 应用，GitHub Actions 定时渲染推送",
+   "review": "该项目为 Palisades Tahoe 滑雪场构建私人 Tidbyt 显示应用，每 30 分钟由 GitHub Action 渲染并推送到设备。画面包含实时雪面状况、未来 4 天预报和 I-80/SR-89 链条管制信息，数据来自 NWS、USDA SNOTEL 和 Caltrans。作者需配置 Tidbyt API 密钥等 Secrets。应用设有静默时段，夜间自动从设备移除以让位给夜钟。",
+   "highlights": [
+    "整合三个数据源：NWS 网格点预报（7,385 ft）、USDA SNOTEL 站点实测新雪与温度（8,010 ft）、Caltrans 第 3 区链条管制",
+    "提供三帧画面：实时雪面判定（SNOWING NOW / FRESH / SLUSHY BY 1P 等）、按 slush line 着色的 4 天预报、仅在生效时显示的链条管制",
+    "支持静默时段机制：8:45pm–7:45am 自动移除应用，并在高峰期改用 :13/:43 等错峰时间以规避 GitHub 定时任务跳过"
+   ],
+   "use_cases": [
+    "在 Tidbyt 设备上查看 Palisades Tahoe 的实时雪况与温度",
+    "出行前查看 I-80 和 SR-89 的链条管制状态",
+    "需要夜间显示让位给夜钟、且支持手动 day/night 切换的家庭显示场景"
+   ]
+  },
+  "sha": "8a1d43d2df7d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4045,5 +4045,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c60d9c1bf088": {
+  "identity": {
+   "one_liner": "Prisma ORM 8：TypeScript ORM，用可读查询替代 SQL，核心基于公共 SPI 扩展。",
+   "review": "Prisma 8 是 Prisma ORM 的 TypeScript 重写版本，面向 Node.js/TypeScript 开发者，支持通过交互式脚手架或 orm init 命令接入现有项目。其设计强调可扩展与组合：核心精简，包括 PostgreSQL 支持在内均基于公开 SPI 构建，第三方可通过扩展接入数据库或工具。项目还内置面向 AI 代理的 SKILL.md 技能文件，写入各代理运行时的目录。需注意 MongoDB、SQLite、MySQL、MariaDB 目前处于 Early Access 阶段，API 可能变动。",
+   "highlights": [
+    "提供 npm create prisma 脚手架与 npx prisma orm init 接入现有项目两种安装方式",
+    "通过公共 SPI 支持扩展，已提供 pgvector、PostGIS、Supabase、arktype JSON 校验等扩展包",
+    "安装器会在项目根目录写入 prisma-8.md 及各代理运行时目录下的 SKILL.md 技能文件"
+   ],
+   "use_cases": [
+    "在 Next.js、Nuxt、Astro、NestJS 等框架项目中以 TypeScript 查询方式访问 PostgreSQL 或 MongoDB",
+    "为 pgvector 向量检索、PostGIS 地理查询等 PostgreSQL 能力添加 ORM 扩展支持",
+    "在 Claude Code、Cursor、Devin 等 AI 代理运行时中驱动数据库模型的增改与查询任务"
+   ]
+  },
+  "sha": "c60d9c1bf088",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc237b9a4628": {
+  "identity": {
+   "one_liner": "面向自主智能体的身份基础设施，基于 OAuth 2.1 与 RFC 8693 实现代理凭证签发与委托链管理",
+   "review": "ZeroID 是面向自主 AI 智能体的身份管理系统（AAIMS），用 Go 编写。它为每个智能体签发加密可验证的短期凭证，记录 on-behalf-of 委托链，并在委托时收窄权限范围，支持实时撤销。适用于需要在多智能体工作流中区分“哪个智能体以谁的名义执行操作”的安全与合规场景。它定位为智能体专用层，可与现有身份体系（OIDC、SPIFFE）联邦使用，本身不替代人类 IAM。",
+   "highlights": [
+    "支持 OAuth 2.1 多种授权方式：client_credentials、jwt_bearer (RFC 7523)、token_exchange (RFC 8693)、authorization_code (PKCE)、refresh_token 及 CIBA Core 1.0",
+    "实现 RFC 8693 代理委托链，每步委托自动收窄 scope，并支持基于 RFC 9449 DPoP 的发送方约束令牌",
+    "提供智能体身份注册表（支持 orchestrator/autonomous/tool_agent 等角色分类与信任层级）及级联式实时撤销机制"
+   ],
+   "use_cases": [
+    "需要为多智能体工作流建立可审计委托链的安全与合规团队",
+    "智能体平台需要实现细粒度授权（如 CIBA 后台审批、RFC 9396 RAR）的场景",
+    "MCP 服务器或智能体服务需要零预注册动态接入（CIMD 草案）的场景"
+   ]
+  },
+  "sha": "bc237b9a4628",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81380837e5eb": {
+  "identity": {
+   "one_liner": "基于 Pekko Http 的 Scala ClickHouse 客户端，以响应式流方式读写数据",
+   "review": "该客户端通过 Pekko Http 以响应式流方式访问 ClickHouse 数据库，面向 Scala 2.13/3.x 用户，需 Java 17 及 Pekko 2.x（Pekko 1.x 须用 2.x 旧版）。提供查询执行、结果流式解析 Source、数据插入 Sink、查询进度事件及多主机负载均衡。另提供 DSL 与 testkit 独立构件，DSL 中部分函数要求较新的服务端版本。",
+   "highlights": [
+    "提供 Pekko 流的 source 解析查询结果、sink/flow 按批次插入数据，flow 写入成功后才发出元素上下文以支持 Kafka offset 提交",
+    "支持 single-host、balancing-hosts、cluster-aware 三种连接模式，后两者内置健康检查，主机失检后不再被派发查询",
+    "支持查询重试（默认 3 次，重试切换主机）、QuerySettings（queryId、幂等标记、自定义 settings/profile/用户）及查询进度事件流"
+   ],
+   "use_cases": [
+    "在 Scala/Pekko 应用中读写 ClickHouse 数据",
+    "结合 pekko-connectors-kafka 等实现写入成功后再提交 offset 的流式管道",
+    "多主机/集群部署下需要负载均衡与健康检查的查询访问"
+   ]
+  },
+  "sha": "81380837e5eb",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c2c46b2f24b": {
+  "identity": {
+   "one_liner": "基于 ClickHouse 的类 pastebin 粘贴数据玩具服务",
+   "review": "pastila 是一个运行在 ClickHouse 之上的 pastebin 类服务，用于演示 ClickHouse 的异步 INSERT、HTML 页面直接查询、MATERIALIZED/EPHEMERAL 列、CONSTRAINTS、自定义 HTTP 处理器、配额与用户访问控制等特性。单页编辑即时保存，编辑历史存于数据库，支持浏览器端加密。README 明确说明该服务仅用于辅助 ClickHouse 开发，数据可能随时丢失。",
+   "highlights": [
+    "数据粘贴或编辑后立即写入 ClickHouse，编辑历史保存于数据库且旧链接保持永久",
+    "通过 URL 后缀支持 Markdown 页面、HTML 页面、压缩内容、链接短化、终端着色输出、补丁文件及 Claude Code/Codex 会话查看",
+    "提供浏览器端加密选项，密钥保存在 URL 锚点中不离开用户浏览器"
+   ],
+   "use_cases": [
+    "演示 ClickHouse 在非常规场景下的特性，如异步 INSERT、EPHEMERAL 列、自定义 HTTP 处理器",
+    "托管和分享 Markdown、HTML、补丁、带 ANSI 颜色的终端输出等内容",
+    "辅助 ClickHouse 开发，用于边界场景测试与可能性探索"
+   ]
+  },
+  "sha": "5c2c46b2f24b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "41af08e4532c": {
+  "identity": {
+   "one_liner": "自托管网络配置备份与SNMP监控门户，含DCIM机架图与FreeRADIUS AAA",
+   "review": "BdREN VAULT 是基于 Python、Django 与 PostgreSQL 构建的开源网络自动化与配置管理（NCM）平台，通过 SSH（Netmiko）按计划或按需备份 Cisco、Huawei、Juniper、MikroTik、Fortinet 等多厂商交换机、路由器、防火墙和 OLT 的运行配置，保留每个版本并支持逐行 diff；同时提供 SNMPv2c 只读硬件监控、DCIM 机架图和 FreeRADIUS AAA 登录控制。面向网络运维团队，通过 deploy/install.sh 部署于 Ubuntu/Debian，MIT 许可。",
+   "highlights": [
+    "通过 SSH 备份 10 家厂商设备配置，版本保留并附 SHA-256 校验，支持逐行对比与 CSV/PDF 变更报告；SSH 连接只读，SNMPv2c 仅使用 GET/GETNEXT/GETBULK",
+    "纯 Python 实现 SNMPv2c 采集电源、CPU 利用率、端口 Up/Down 及意外重启检测，支持可配置告警阈值（High CPU 默认 80%）",
+    "FreeRADIUS 独立于 Web 门户响应设备登录，配合 Session Log 记录登录者、来源、命令与配置变更"
+   ],
+   "use_cases": [
+    "需要对多厂商网络设备做定时配置备份与版本差异审计的运维团队",
+    "需要通过 RADIUS 统一管理设备登录权限并留存会话日志的环境",
+    "需要记录机柜 U 位、资产与空间/电力预算的数据中心管理场景"
+   ]
+  },
+  "sha": "41af08e4532c",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

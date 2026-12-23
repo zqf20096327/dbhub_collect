@@ -56378,5 +56378,341 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "609498b84f30+2": {
+  "fn": "robinp7720/Oblecto",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    4,
+    [
+     "npmjs",
+     "CI",
+     "DeepSource",
+     "DeepSource"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    4,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "Oblecto logo"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    28,
+    6,
+    28
+   ],
+   [
+    "replace",
+    28,
+    29,
+    28,
+    29,
+    [
+     "- Personal viewing statistics and full session history, plus administrator library and playback-health dashboards. Per-folder title counts, indexed files, known storage and problem counts appear in Settings → Statistics and beside folders in Settings → Libraries; overlapping folders include the same files. Open Statistics from the account menu, or Settings → Statistics with `statistics.view`. Tracking begins after upgrade; see metric definitions and retention."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    29,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     "- Optional federation between Oblecto servers, with mutual pairing, library synchronization and remote playback, plus seedbox import."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    34,
+    31,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     "Planned for later releases: editing metadata by hand, subtitle files beside the video, automatic library scans, and music. See PLAN.md."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    73,
+    35,
+    73
+   ],
+   [
+    "replace",
+    73,
+    77,
+    73,
+    74,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    81,
+    74,
+    78
+   ],
+   [
+    "replace",
+    81,
+    82,
+    78,
+    79,
+    [
+     "Library browsing uses indexed queries and database-aggregated facets. Facets are cached per viewer and filter set for up to 30 seconds, with invalidation after relevant writes. Migration 0015 adds the supporting indexes; SQLite refreshes planner statistics after migration and runs bounded optimization at startup and hourly. The web app loads pages and playback on demand. Auto plays compatible originals directly when the browser reports enough bandwidth. When only the container or audio is incompatible, Auto can reuse prepared H.264 video in HLS. Otherwise playback starts at a low rendition and builds a buffer before switching up. Saved Original and fixed-quality choices are preserved. Compatible H.264 video can be copied while unsupported audio is converted to AAC. See streaming diagnostics for preparation and startup measurements."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    85,
+    79,
+    82
+   ],
+   [
+    "replace",
+    85,
+    86,
+    82,
+    83,
+    [
+     "Oblecto reads `OBLECTO_CONFIG_PATH`, or `/etc/oblecto/config.json`. Anything the file leaves out takes its default from `res/config.json`. Most settings can be changed in the web app under Settings."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    83,
+    84
+   ],
+   [
+    "replace",
+    87,
+    88,
+    84,
+    85,
+    [
+     "|Setting|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    85,
+    86
+   ],
+   [
+    "replace",
+    89,
+    116,
+    86,
+    113,
+    [
+     "|`server.port`|Web app and API port (8080)|",
+     "|`jellyfin.enabled`, `jellyfin.port`, `jellyfin.host`|The Jellyfin-compatible API (on, 8096, all interfaces)|",
+     "|`jellyfin.serverName`, `jellyfin.loginDisclaimer`, `jellyfin.customCss`|What Jellyfin apps call the server (Oblecto), text under their sign-in form, and extra CSS for the Jellyfin web client. Settings → Jellyfin apps in the web app edits these and the three above; administrators can also change the first three from a Jellyfin app's dashboard|",
+     "|`database`|`sqlite` with `storage` for the file, or `mariadb`/`mysql` with `host`, `username`, `password` and `database`|",
+     "|`database.migrateOnStart`|Update the database schema when Oblecto starts (on)|",
+     "|`movies.directories`, `tvshows.directories`|Library folders|",
+     "|`movies.movieIdentifiers`, `movies.movieUpdaters`|Ordered lists supporting `tmdb`|",
+     "|`tvshows.seriesIdentifiers`, `tvshows.episodeIdentifiers`, `tvshows.seriesUpdaters`, `tvshows.episodeUpdaters`|Ordered lists supporting `tmdb` and `tvdb`. Settings and startup checks reject unsupported provider names.|",
+     "|`themoviedb.key`, `tvdb.key`, `fanart.tv.key`|Metadata and artwork API keys (the project's, unless you set your own)|",
+     "|`authentication.secret`|Signs sign-ins; `oblecto init` generates it|",
+     "|`authentication.tokenLifetimeDays`|How long a web sign-in lasts (30)|",
+     "|`authentication.profilePicker`, `localPasswordlessLogin`, `allowPasswordlessLogin`|Sign-in without typing a username or password on the local network (all off)|",
+     "|`authentication.localSubnets`, `trustProxy`|What counts as the local network, and whether to trust `X-Forwarded-For`|",
+     "|`server.corsOrigins`|Other web origins allowed to call the APIs from a browser (none)|",
+     "|`logging`|Log `directory` (beside the config file), `level`, `maxSizeMB`, `maxFiles`|",
+     "|`indexer.runAtBoot`, `cleaner.runAtBoot`|Scan the libraries, or clean up missing files, at every start (off). Cleanup keeps catalog entries on permission and I/O errors.|",
+     "|`queue.concurrency`|How many background jobs (identifying, metadata, artwork) run at once (1)|",
+     "|`files.doHash`, `fileExtensions.video`|Hash files to find duplicates (on), and which extensions count as video|",
+     "|`ffmpeg.pathFFmpeg`, `ffmpeg.pathFFprobe`|FFmpeg and ffprobe to use, if not the ones on `PATH`|",
+     "|`streaming.trickplay`, `streaming.trickplayInterval`, `streaming.detectSegments`|Generate seek thumbnails (on), every 10 seconds (1–60); detect intro/credit segments (on). Existing libraries: Settings → Maintenance → Analyse playback|",
+     "|`streaming.encoderMode`|`segment` (default), `adaptive` for individual startup and seek segments followed by 12-second runs, or `window` for immediate sequential HLS. See streaming|",
+     "|`streaming`, `transcoding`|Playback cache, encoder limits, GPU decoding, scaling, tone mapping and encoding; see docs/STREAMING.md|",
+     "|`artwork.languages`|Ordered language codes for shared library images, default `[\"en\"]`|",
+     "|`artwork.allowOtherLanguages`|Allow other languages after preferred and untagged images, default `false`|",
+     "|`assets`, `artwork`|Where artwork, avatars and seek thumbnails (`assets.trickplayLocation`) are stored, and the sizes artwork is scaled to|",
+     "|`federation`, `seedboxes`|Federation with other Oblecto servers (docs/FEDERATION.md) and seedbox imports|",
+     "|`web.enabled`|Serve the web app (on)|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    149,
+    113,
+    146
+   ],
+   [
+    "replace",
+    149,
+    155,
+    146,
+    147,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    159,
+    147,
+    151
+   ],
+   [
+    "replace",
+    159,
+    160,
+    151,
+    152,
+    [
+     "Back up your database, install the new version and start it. See docs/UPGRADING.md for what changes and what to check."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    174,
+    152,
+    166
+   ],
+   [
+    "replace",
+    174,
+    175,
+    166,
+    167,
+    [
+     "Run `npm run benchmark:transcode` to compare software transcoding modes with synthetic video. Add `-- --hdr` for a CPU-intensive 4K HDR source."
+    ]
+   ],
+   [
+    "equal",
+    175,
+    178,
+    167,
+    170
+   ],
+   [
+    "replace",
+    178,
+    179,
+    170,
+    171,
+    [
+     "Building a desktop client or handing implementation to another agent? Start with the desktop client guide, then use the complete endpoint index and response models. They cover authentication, browsing, playback lifecycle, progress, remote control, examples and an acceptance checklist."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    171,
+    172
+   ],
+   [
+    "replace",
+    180,
+    181,
+    172,
+    173,
+    [
+     "API references: REST, realtime, streaming, federation, and Jellyfin compatibility."
+    ]
+   ],
+   [
+    "equal",
+    181,
+    184,
+    173,
+    176
+   ],
+   [
+    "replace",
+    184,
+    185,
+    176,
+    177,
+    [
+     "See SECURITY.md for what Oblecto protects, what it leaves public on purpose, and how to report a problem."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    187,
+    177,
+    179
+   ],
+   [
+    "replace",
+    187,
+    190,
+    179,
+    180,
+    [
+     "AGPL-3.0-or-later. The bundled Jellyfin web client is GPL-2.0, from jellyfin-web."
+    ]
+   ],
+   [
+    "equal",
+    190,
+    192,
+    180,
+    182
+   ],
+   [
+    "replace",
+    192,
+    194,
+    182,
+    183,
+    [
+     " &emsp;"
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
  }
 }

@@ -4170,5 +4170,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "54d9b20adf95": {
+  "identity": {
+   "one_liner": "本地归档并分析 Garmin 健康数据的 Windows 应用，含仪表盘、导出与 MCP 服务器。",
+   "review": "Garmin Local Archive 是一个开源 Windows 应用（含 Python 源码），通过 Garmin Connect API 拉取近期数据，并从 GDPR 数据导出 ZIP 批量导入完整历史，存为 JSON、Excel、HTML 等开放格式。它提供仪表盘、JSON/CSV/InfluxDB 导出，并内置 MCP 服务器供本地或云端 AI 查询，可合并 Open-Meteo 与 Bright Sky 的天气、花粉和空气质量数据。归档以明文存储，GUI 与 EXE 仅支持 Windows；依赖 python-garminconnect，另提供基于官方 Personal API 的源码版变体 B。",
+   "highlights": [
+    "支持两种数据来源：live sync 经 API 拉取近期数据，Bulk Import 从 Garmin GDPR 导出 ZIP 补全历史（含 FIT 文件的逐日心率序列与四压力区间时长）",
+    "提供 JSON、CSV、InfluxDB 导出格式与 HTML 仪表盘，并可结合 Open-Meteo 与 Bright Sky 的天气、花粉、空气质量数据",
+    "内置 MCP 服务器与 Chat 标签页，可选 Ollama 本地模型或 Anthropic/OpenAI 云端后端；同步支持按日检查点续传"
+   ],
+   "use_cases": [
+    "在本地永久保留 Garmin Connect 历史数据，避免服务器端历史丢失",
+    "离线浏览健康数据仪表盘并生成 Excel/CSV 报表",
+    "通过本地 MCP 服务器让 AI 模型查询自己的健康归档而不经第三方云服务转存"
+   ]
+  },
+  "sha": "54d9b20adf95",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0bf3c6fd29ee": {
+  "identity": {
+   "one_liner": "用 Rust 实现的 DefraDB 点对点文档数据库，基于内容寻址 CRDT 与 GraphQL。",
+   "review": "DefraDB.rs 是 Go 版 DefraDB 的 Rust 实现，面向嵌入式、边缘、浏览器（WASM）与服务器部署。它使用纯 Rust 的 LSM-tree 存储引擎 Regolith，兼容 Go DefraDB v1.0.0-rc1 的 CLI、HTTP API 与 GraphQL 行为；P2P 复制运行在 pinc 协议上。当前与 Go 节点不互通 pinc，Postgres 兼容为实验性。",
+   "highlights": [
+    "提供 GraphQL 查询引擎，支持查询、变更、订阅、聚合与 explain",
+    "通过 pinc 在加密 UDP 上进行 P2P 复制，支持 hub 或直连节点；提供 Zanzibar 本地访问控制与经 vera.rs 的远程访问控制",
+    "存储引擎 Regolith 为纯 Rust ACID LSM-tree，支持磁盘与内存运行，读取与扫描以流式进行以限制内存占用"
+   ],
+   "use_cases": [
+    "需要嵌入式或边缘部署的文档数据库场景，可通过 FFI 静态库嵌入 Go 等语言",
+    "浏览器内运行 WASM 数据库客户端的场景",
+    "需要 P2P 复制、可搜索加密或 BM25 全文检索的应用"
+   ]
+  },
+  "sha": "0bf3c6fd29ee",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f12c462d28f8": {
+  "identity": {
+   "one_liner": "自托管的群组工作区：一个 Python 进程提供文件、聊天、通话、邮件、日历等服务，支持端到端加密。",
+   "review": "Aird 是一个自托管群组工作区，单个 Tornado 进程加 SQLite 运行，Web 应用含文件、聊天、通话、邮件、日历、联系人、预约、列表、投票等 21 个板块，各板块可由管理员开关控制。面向需要在一台自有服务器上运行协作工具的团队。端到端加密为个人自愿启用，默认关闭。许可证为 BSL 1.1，非生产及非竞争托管场景可免费使用，且禁止用于 AI 训练。",
+   "highlights": [
+    "单进程 Tornado 服务器加 SQLite，通话（LiveKit）和邮件（Stalwart）为可选外挂组件",
+    "Web 应用含 21 个板块，覆盖文件管理（断点续传、zip、回收站）、聊天、LiveKit 音视频通话、JMAP 邮件客户端、日历、预约、实时协同列表与投票",
+    "端到端加密采用 X-Wing（ML-KEM-768 + X25519）、Ed25519 + ML-DSA-65、AES-256-GCM，支持 24 词恢复包、口令或 passkey 解锁，新设备需经已有设备二维码或 6 词审批"
+   ],
+   "use_cases": [
+    "团队在一台自控服务器上集中管理文件共享、即时通讯、通话和日程",
+    "需要通过访问码、有效期和 WebRTC P2P（含无账号者）共享文件",
+    "需要可按板块开关并通过环境变量、LDAP/Authentik 单点登录进行配置的部署场景"
+   ]
+  },
+  "sha": "f12c462d28f8",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cd4ffdae724b": {
+  "identity": {
+   "one_liner": "基于 PHP(MVC)+MySQL 的医院管理系统，覆盖患者、医生、预约与病历管理。",
+   "review": "Hospital24 是一个用 PHP（MVC 结构）、MySQL/MariaDB、Bootstrap 5 和 JavaScript 编写的网页版医院管理系统，面向医院和诊所，提供管理员、医生、患者、前台四种角色的独立面板，涵盖预约、病历、处方、科室与员工管理。技术栈含 PDO 预处理、CSRF 防护和 bcrypt 哈希；README 声明该项目用于教学和学习目的，商业使用需联系开发者。",
+   "highlights": [
+    "提供 Admin、Doctor、Patient、Receptionist 四种角色面板，支持患者自助注册",
+    "包含预约、病历、处方、科室与员工管理功能，管理员面板含统计仪表板与审计日志",
+    "采用 PDO 预处理语句、CSRF 防护、bcrypt 密码哈希和会话管理"
+   ],
+   "use_cases": [
+    "医院或诊所内部用于管理患者、预约和病历的 Web 系统",
+    "PHP MVC 与 PDO 实践的教学和学习项目",
+    "作为本地 XAMPP/Apache + MySQL 环境中演示和学习的参考实现"
+   ]
+  },
+  "sha": "cd4ffdae724b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

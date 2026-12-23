@@ -45471,5 +45471,1649 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "6032f2ec6d94+2": {
+  "fn": "kinzarra/vibetrack",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "equal",
+    0,
+    7,
+    0,
+    7
+   ],
+   [
+    "replace",
+    7,
+    14,
+    7,
+    12,
+    [
+     " <a href=\"https://youtube.com/shorts/adng8U3lMTw\">",
+     " Watch the VibeTrack demo on YouTube",
+     " </a>",
+     "",
+     " Watch the one-minute demo"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    19,
+    12,
+    17
+   ],
+   [
+    "replace",
+    19,
+    20,
+    17,
+    18,
+    [
+     "Getting started."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    24,
+    18,
+    22
+   ],
+   [
+    "replace",
+    24,
+    30,
+    22,
+    28,
+    [
+     "- Claude Code installed and signed in (check:",
+     " `claude auth status`)",
+     "- uv, a small program that runs VibeTrack with",
+     " the right Python. Install it with",
+     " `curl -LsSf https://astral.sh/uv/install.sh | sh`, then open a new Terminal",
+     " window"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    33,
+    28,
+    31
+   ],
+   [
+    "replace",
+    33,
+    34,
+    31,
+    32,
+    [
+     "step-by-step guide explains every command and what"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    47,
+    32,
+    45
+   ],
+   [
+    "replace",
+    47,
+    48,
+    45,
+    46,
+    [
+     "again. Read the script first if you like, or do the same by"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    54,
+    46,
+    52
+   ],
+   [
+    "replace",
+    54,
+    60,
+    52,
+    53,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    77,
+    53,
+    70
+   ],
+   [
+    "replace",
+    77,
+    81,
+    70,
+    74,
+    [
+     " schedule), waits for the runs that work to end, and exits; launchd starts it",
+     " again with the new code. Queued runs wait for the new daemon. A changed plist",
+     " is not applied by this (launchd reads it only when the job is loaded): run",
+     " `vibetrack install` again when no agent is working."
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    74,
+    75
+   ],
+   [
+    "replace",
+    82,
+    83,
+    75,
+    76,
+    [
+     " a new run of the same Claude session, but what they did in this run is lost."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    93,
+    76,
+    86
+   ],
+   [
+    "replace",
+    93,
+    99,
+    86,
+    92,
+    [
+     " picker lists the git repositories it finds in your home folder (type to",
+     " filter) and can browse folders; you can also type any path (`~` works).",
+     " The first pick fills in the project name and key. Give each folder an",
+     " optional label such as `backend` or `frontend`, so Claude knows which",
+     " folder is which. The remote URL is read from the repository's",
+     " `.git/config` (credentials are stripped) and shown on the project card."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    92,
+    93
+   ],
+   [
+    "replace",
+    100,
+    101,
+    93,
+    94,
+    [
+     " repository, and a schedule such as `daily 09:00`."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    94,
+    95
+   ],
+   [
+    "replace",
+    102,
+    104,
+    95,
+    97,
+    [
+     " open the task to read the result, how long it took and the full log, and copy the",
+     " command that resumes the session in your terminal."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    110,
+    97,
+    103
+   ],
+   [
+    "replace",
+    110,
+    128,
+    103,
+    121,
+    [
+     " on its next tick (about 20 seconds), higher priority first (P0 to P3,",
+     " P2 by default), then oldest first. A task starts when all of these hold,",
+     " and its card says which one it waits for:",
+     " - a worker is free: at most `workers` runs go at once, all agents and",
+     " projects together (4 by default; \"Waits: all 4 slots are busy\");",
+     " - its agent has a free place: an agent works on as many tasks at once as",
+     " its **Tasks at once** setting says (1 to 5, default 1; \"Waits: agent",
+     " Backend is busy (2 of 2)\"). Each is a separate Claude run, so several at",
+     " once use your subscription limit faster;",
+     " - no run works in a folder of its project **without isolation**. A run in a",
+     " git repository gets its own worktree, so runs of one repository go side by",
+     " side (their overlaps are settled when you accept them), and so does every",
+     " other git repository of the project (each run gets a worktree of it too).",
+     " Folders that are not isolated stay locked, one run at a time: a project",
+     " that allows runs without git, and a folder of a project that is not in git",
+     " (\"Waits: repository without isolation is busy (SITE-8)\");",
+     " - the tasks it depends on are closed, Done or Canceled (\"Waits: SITE-3\").",
+     " **Run** and moving the card to In progress are refused for such a task too."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    121,
+    122
+   ],
+   [
+    "replace",
+    129,
+    137,
+    122,
+    130,
+    [
+     " Above 80% of a subscription usage window the queue starts one new run per",
+     " tick instead of all it could. Home warns when agents work in parallel (\"2",
+     " agents are working in parallel — the limit is used up faster\"). A task whose",
+     " branch changes the same files as another unmerged branch shows \"Overlaps",
+     " with SITE-5\" on its card and in Review; nothing is blocked by it. The cards",
+     " show their place (\"#2 in queue\") or what they wait for. Move a task to To do",
+     " to queue it; move it back to Backlog to take it out of the queue (a run that",
+     " already started goes on)."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    130,
+    131
+   ],
+   [
+    "replace",
+    138,
+    146,
+    131,
+    139,
+    [
+     " (from Backlog, To do or Review, or picking In progress on the task page)",
+     " starts the task's agent at once, like **Run**, outside the queue: from",
+     " Backlog or To do a new agent, from Review the agent that worked on it",
+     " continues its session with the notes you wrote since its run. A task",
+     " created with **New active task** (the In progress column's \"+\") starts the",
+     " same way. A task with no agent (none of its own, none for its project, no",
+     " default) does not move: \"Choose an agent to take this task.\" A task whose",
+     " run is still active does not move either."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    155,
+    139,
+    148
+   ],
+   [
+    "replace",
+    155,
+    157,
+    148,
+    150,
+    [
+     " the usage limit to reset until 20:50\". What the agent did stays in its",
+     " worktree."
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    150,
+    151
+   ],
+   [
+    "replace",
+    158,
+    161,
+    151,
+    154,
+    [
+     " like `8:50pm (Asia/Nicosia)`), else the reset of the used-up usage window",
+     " `claude` reported, else an hour after the run. Until then the To do queue",
+     " pauses too."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    162,
+    154,
+    155
+   ],
+   [
+    "replace",
+    162,
+    168,
+    155,
+    161,
+    [
+     " stop first: the same session in the same worktree, with the message \"The",
+     " subscription usage limit has been reset. Continue from where you stopped.\"",
+     " If the session cannot be resumed, a new agent starts in that worktree with",
+     " the task's prompt and a note that partial work is already there (`git",
+     " status`, `git diff --stat`). Workers, each agent's **Tasks at once** and",
+     " folders without isolation are respected as for any run."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    161,
+    162
+   ],
+   [
+    "replace",
+    169,
+    171,
+    162,
+    164,
+    [
+     " over 80%), and tasks in To do wait their turn behind them, so a limit that",
+     " is still short does not turn into a pile of new failures."
+    ]
+   ],
+   [
+    "equal",
+    171,
+    172,
+    164,
+    165
+   ],
+   [
+    "replace",
+    172,
+    175,
+    165,
+    168,
+    [
+     " tasks will continue at 20:50\", the list of the tasks and **Continue now**,",
+     " for a limit that reset earlier or an account you switched; the task page",
+     " has the same button."
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    168,
+    169
+   ],
+   [
+    "replace",
+    176,
+    177,
+    169,
+    170,
+    [
+     " retry attempt (a run you started with **Run** is not retried)."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    195,
+    170,
+    188
+   ],
+   [
+    "replace",
+    195,
+    199,
+    188,
+    192,
+    [
+     " the same Claude session when it can be resumed (else a fresh agent gets the",
+     " prompt, the previous result and your reply). The task goes back to In",
+     " progress and comes back to Review when the agent finishes. Cmd+Enter does",
+     " this."
+    ]
+   ],
+   [
+    "equal",
+    199,
+    207,
+    192,
+    200
+   ],
+   [
+    "replace",
+    207,
+    211,
+    200,
+    204,
+    [
+     " answers at once, for example \"Queued for merge (2nd)\". Nothing runs in the",
+     " web request; the daemon merges it in turn. You never merge by hand:",
+     " conflicts and failing checks go to the agent. (A project set to deliver",
+     " pull requests works differently: see \"Pull requests\" below.)"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    212,
+    204,
+    205
+   ],
+   [
+    "replace",
+    212,
+    213,
+    205,
+    206,
+    [
+     " touched and the task stays in Review (reply to try again, or mark it done)."
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    206,
+    207
+   ],
+   [
+    "replace",
+    214,
+    217,
+    207,
+    210,
+    [
+     " **Revert**, which adds a revert commit through the same queue. A merge that",
+     " failed shows the reason in plain words with **Retry** and **Return to",
+     " agent** (the agent continues in its worktree with the reason and the output)."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    245,
+    210,
+    238
+   ],
+   [
+    "replace",
+    245,
+    247,
+    238,
+    240,
+    [
+     " \"WIP before merging SITE-12\", running your pre-commit hook; when the hook",
+     " refuses, the item fails with that reason and your working copy is untouched;"
+    ]
+   ],
+   [
+    "equal",
+    247,
+    248,
+    240,
+    241
+   ],
+   [
+    "replace",
+    248,
+    251,
+    241,
+    244,
+    [
+     " on the branch `merge/SITE-12` made from the current main: the run's branch is",
+     " merged there with `git merge --no-ff` (never a rebase: the agent's history is",
+     " not rewritten);"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    252,
+    244,
+    245
+   ],
+   [
+    "replace",
+    252,
+    257,
+    245,
+    250,
+    [
+     " Claude session is carried over). It is an ordinary run, shown as \"resolving",
+     " merge conflict\", and the message lists the conflicting files, the commits",
+     " that came into main and the **tasks** merged there with their titles, so the",
+     " agent keeps the goal of both sides, not only the text. Afterwards the item",
+     " goes back in line (three tries at most);"
+    ]
+   ],
+   [
+    "equal",
+    257,
+    258,
+    250,
+    251
+   ],
+   [
+    "replace",
+    258,
+    262,
+    251,
+    255,
+    [
+     " When it fails, the agent is resumed there with the output (\"fixing failed",
+     " checks\"), twice at most, then the item fails and main is untouched. The",
+     " check is what catches changes that merge cleanly and still contradict each",
+     " other;"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    263,
+    255,
+    256
+   ],
+   [
+    "replace",
+    263,
+    266,
+    256,
+    259,
+    [
+     " `git merge --ff-only`. Your folder never holds conflict markers or a",
+     " half-done merge. When main moved on in the meantime, the merge is built",
+     " again on top of it, keeping what the agent did, and checked again;"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    259,
+    260
+   ],
+   [
+    "replace",
+    267,
+    268,
+    260,
+    261,
+    [
+     " for `worktree_days` (14) days."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    284,
+    261,
+    277
+   ],
+   [
+    "replace",
+    284,
+    290,
+    277,
+    283,
+    [
+     " the WIP commit): the files (the first 20 lines of `git status --short`) and",
+     " the hook's output, with **Commit my changes and merge**",
+     " (try the WIP commit again) and **Stash my changes, merge, and bring them",
+     " back** (stash, move main forward, `stash apply`; if your changes cannot",
+     " be put back on top of the merge they stay in the stash and the feed says how",
+     " to get them)."
+    ]
+   ],
+   [
+    "equal",
+    290,
+    291,
+    283,
+    284
+   ],
+   [
+    "replace",
+    291,
+    293,
+    284,
+    286,
+    [
+     " update the branch from main and settle the conflicts** (the agent continues in its own",
+     " worktree with a note naming the files) and **Retry**."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    294,
+    286,
+    287
+   ],
+   [
+    "replace",
+    294,
+    295,
+    287,
+    288,
+    [
+     " reason in plain words, the output, **Retry** and **Return to agent**."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    328,
+    288,
+    321
+   ],
+   [
+    "replace",
+    328,
+    334,
+    321,
+    327,
+    [
+     " branches named `vibetrack/...`, never the base branch, and never forced:",
+     " the one exception is its own branch that was already merged on the host and",
+     " is started again from the new base) and",
+     " opens the pull request. The task's card and Home show its stage with a link:",
+     " \"Checks are running\", \"Checks failed\", \"Changes requested\", \"Waiting for",
+     " your merge\"."
+    ]
+   ],
+   [
+    "equal",
+    334,
+    335,
+    327,
+    328
+   ],
+   [
+    "replace",
+    335,
+    337,
+    328,
+    330,
+    [
+     " minute, brings your working copy up to date when it is clean, and closes",
+     " the task. A pull request closed without merging leaves the task in Review."
+    ]
+   ],
+   [
+    "equal",
+    337,
+    338,
+    330,
+    331
+   ],
+   [
+    "replace",
+    338,
+    339,
+    331,
+    332,
+    [
+     " you write on the pull request."
+    ]
+   ],
+   [
+    "equal",
+    339,
+    340,
+    332,
+    333
+   ],
+   [
+    "replace",
+    340,
+    341,
+    333,
+    334,
+    [
+     " land in the epic's branch, and the pull request opens when all are in."
+    ]
+   ],
+   [
+    "equal",
+    341,
+    342,
+    334,
+    335
+   ],
+   [
+    "replace",
+    342,
+    346,
+    335,
+    339,
+    [
+     " repository of the project (agents keep their backend and frontend work on",
+     " branches of their own), gets a merge request task per branch once its",
+     " subtasks are closed: VibeTrack opens the merge request, the task's status",
+     " follows it, and the epic's final report links them all."
+    ]
+   ],
+   [
+    "equal",
+    346,
+    391,
+    339,
+    384
+   ],
+   [
+    "replace",
+    391,
+    392,
+    384,
+    385,
+    [
+     " and one of the keys in `~/.ssh`. You can paste the `ssh` command you use."
+    ]
+   ],
+   [
+    "equal",
+    392,
+    393,
+    385,
+    386
+   ],
+   [
+    "replace",
+    393,
+    394,
+    386,
+    387,
+    [
+     " if you like, the project's namespaces."
+    ]
+   ],
+   [
+    "equal",
+    394,
+    395,
+    387,
+    388
+   ],
+   [
+    "replace",
+    395,
+    396,
+    388,
+    389,
+    [
+     " variable of the project's `.env`, or a host, a name and a user."
+    ]
+   ],
+   [
+    "equal",
+    396,
+    427,
+    389,
+    420
+   ],
+   [
+    "replace",
+    427,
+    430,
+    420,
+    423,
+    [
+     " and write the next step. The new task is made in the same project,",
+     " repository and epic, waits for this one, and its agent is given what this",
+     " task asked for and the report it ended with."
+    ]
+   ],
+   [
+    "equal",
+    430,
+    431,
+    423,
+    424
+   ],
+   [
+    "replace",
+    431,
+    432,
+    424,
+    425,
+    [
+     " way."
+    ]
+   ],
+   [
+    "equal",
+    432,
+    433,
+    425,
+    426
+   ],
+   [
+    "replace",
+    433,
+    437,
+    426,
+    430,
+    [
+     " creates a task for the agent whose work it is, with the findings in it. A",
+     " task a run creates like this for its own task starts by itself once that",
+     " task is closed; a run may queue three of them, and anything else a session",
+     " creates waits in Backlog for you."
+    ]
+   ],
+   [
+    "equal",
+    437,
+    464,
+    430,
+    457
+   ],
+   [
+    "replace",
+    464,
+    465,
+    457,
+    458,
+    [
+     " project's tasks; ask for all projects to see everything)"
+    ]
+   ],
+   [
+    "equal",
+    465,
+    466,
+    458,
+    459
+   ],
+   [
+    "replace",
+    466,
+    468,
+    459,
+    461,
+    [
+     " hands it in for review with a short summary (the task goes to Review; you",
+     " close it)."
+    ]
+   ],
+   [
+    "equal",
+    468,
+    469,
+    461,
+    462
+   ],
+   [
+    "replace",
+    469,
+    470,
+    462,
+    463,
+    [
+     " does not run: agents take it only after you move it to To do."
+    ]
+   ],
+   [
+    "equal",
+    470,
+    493,
+    463,
+    486
+   ],
+   [
+    "replace",
+    493,
+    503,
+    486,
+    487,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    503,
+    511,
+    487,
+    495
+   ],
+   [
+    "replace",
+    511,
+    512,
+    495,
+    496,
+    [
+     "Your data). Change either with"
+    ]
+   ],
+   [
+    "equal",
+    512,
+    561,
+    496,
+    545
+   ],
+   [
+    "replace",
+    561,
+    564,
+    545,
+    548,
+    [
+     " how long each has been up and how much memory it takes. **Open app** opens a",
+     " local server it serves; **Details** holds the command (passwords, tokens and",
+     " keys in it are hidden), the folder, the process id and the processor share."
+    ]
+   ],
+   [
+    "equal",
+    564,
+    565,
+    548,
+    549
+   ],
+   [
+    "replace",
+    565,
+    567,
+    549,
+    551,
+    [
+     " started yourself from a terminal or an editor, by folder. Applications,",
+     " Claude Code and VibeTrack itself are not listed."
+    ]
+   ],
+   [
+    "equal",
+    567,
+    579,
+    551,
+    563
+   ],
+   [
+    "replace",
+    579,
+    580,
+    563,
+    564,
+    [
+     " after wake, no matter how many slots were missed."
+    ]
+   ],
+   [
+    "equal",
+    580,
+    582,
+    564,
+    566
+   ],
+   [
+    "replace",
+    582,
+    597,
+    566,
+    581,
+    [
+     " they were started (the queue, a schedule, **Run**, a reply to the agent).",
+     " Runs in git worktrees of one repository go side by side (each on its own",
+     " branch; overlaps are settled when you accept). A folder the agent changes",
+     " in place takes one run at a time: a folder without git (a project that",
+     " allows it, or a folder of the project outside git); it also",
+     " waits for runs whose worktree is made from it, and they for it. A folder",
+     " inside another counts as the same one, and so does a symlink to it. A run",
+     " whose folders are busy stays queued (it is not failed or lost) and starts",
+     " once they are free, in the order runs were queued, so none waits forever;",
+     " it does not keep a worker busy while it waits. The dashboard says what it",
+     " waits for: \"Waits: repository busy with SITE-8\". At most `workers` runs go",
+     " at once (4 by default). After a restart, a run that continues an",
+     " interrupted one keeps its place and goes first.",
+     " Interactive Claude Code sessions that took a task with `start_task` run",
+     " outside VibeTrack and are not held back."
+    ]
+   ],
+   [
+    "equal",
+    597,
+    598,
+    581,
+    582
+   ],
+   [
+    "replace",
+    598,
+    600,
+    582,
+    584,
+    [
+     " time limit is killed and not retried; a run you stopped is not retried",
+     " either."
+    ]
+   ],
+   [
+    "equal",
+    600,
+    601,
+    584,
+    585
+   ],
+   [
+    "replace",
+    601,
+    608,
+    585,
+    592,
+    [
+     " crash, a reboot), the run is not lost: a new run resumes the same Claude",
+     " session and the agent continues where it stopped, at most 3 times in a row.",
+     " `vibetrack install` and `vibetrack restart` refuse to restart while agents",
+     " work unless you pass `--wait` (restart after they finish) or `--now`.",
+     " `daemon.log` says why the daemon started and stopped: the command",
+     " (`install`, `restart`, or a signal) and the pid and command line of the",
+     " process that ran it and of its parent."
+    ]
+   ],
+   [
+    "equal",
+    608,
+    619,
+    592,
+    603
+   ],
+   [
+    "replace",
+    619,
+    620,
+    603,
+    604,
+    [
+     "kinzarra/vibetrack about"
+    ]
+   ],
+   [
+    "equal",
+    620,
+    630,
+    604,
+    614
+   ],
+   [
+    "replace",
+    630,
+    631,
+    614,
+    615,
+    [
+     " to tracked files, no unfinished merge, `uv` installed;"
+    ]
+   ],
+   [
+    "equal",
+    631,
+    632,
+    615,
+    616
+   ],
+   [
+    "replace",
+    632,
+    633,
+    616,
+    617,
+    [
+     " checks it carries that version;"
+    ]
+   ],
+   [
+    "equal",
+    633,
+    634,
+    617,
+    618
+   ],
+   [
+    "replace",
+    634,
+    635,
+    618,
+    619,
+    [
+     " the release stop the update and nothing changes;"
+    ]
+   ],
+   [
+    "equal",
+    635,
+    637,
+    619,
+    621
+   ],
+   [
+    "replace",
+    637,
+    643,
+    621,
+    627,
+    [
+     " runs, waits for the agents that are working, and restarts with the new",
+     " code. No agent is cut off. The page reloads by itself on the new version.",
+     " One exception: a release that changes the database is applied to it by the",
+     " first new process, so a `vibetrack` command or a new Claude Code session",
+     " opened while the restart waits makes the scheduler restart at once (the",
+     " working agents are interrupted and continue in a new run)."
+    ]
+   ],
+   [
+    "equal",
+    643,
+    665,
+    627,
+    649
+   ],
+   [
+    "replace",
+    665,
+    671,
+    649,
+    655,
+    [
+     "|What|Where|Kept|",
+     "|---|---|---|",
+     "|Run logs|`logs/run-<id>.jsonl`|30 days (`log_days`); at most 32 MB each|",
+     "|Scheduler log|`daemon.log`|rotated at 5 MB, one old copy|",
+     "|Attachments|`attachments/<sha256>.<ext>`|one copy per content, shared by every task that has it; deleted when no task uses it|",
+     "|Archived attachments|`attachments/thumbs/`|a ~320 px preview (about 20 KB) of each image|"
+    ]
+   ],
+   [
+    "equal",
+    671,
+    703,
+    655,
+    687
+   ],
+   [
+    "replace",
+    703,
+    709,
+    687,
+    693,
+    [
+     " only a browser that signed in through `vibetrack open` (a session cookie",
+     " started by the secret in `~/.vibetrack/secret`; the browser keeps a random token and the database only its hash). Other programs on your",
+     " computer, and other websites in your browser, cannot read it or change",
+     " anything: a change must come from a dashboard page (its Origin is checked)",
+     " and carry the page's token. `vibetrack secret --rotate` signs every",
+     " browser out."
+    ]
+   ],
+   [
+    "equal",
+    709,
+    710,
+    693,
+    694
+   ],
+   [
+    "replace",
+    710,
+    714,
+    694,
+    698,
+    [
+     " user account, in your repository. Whatever that account can do, an agent",
+     " with the Shell sticker (or Auto mode, where Claude Code's safety check",
+     " decides) can try. Choose Locked or Edits only for agents you do not want",
+     " running commands."
+    ]
+   ],
+   [
+    "equal",
+    714,
+    715,
+    698,
+    699
+   ],
+   [
+    "replace",
+    715,
+    718,
+    699,
+    702,
+    [
+     " anything not on its allow-list (or the repository's own allow rules) is",
+     " refused, whatever `defaultMode` your Claude Code settings set. Every run",
+     " names its mode, so nothing is inherited."
+    ]
+   ],
+   [
+    "equal",
+    718,
+    719,
+    702,
+    703
+   ],
+   [
+    "replace",
+    719,
+    722,
+    703,
+    706,
+    [
+     " Code's workspace-trust prompt and applies the repository's own",
+     " `.claude/settings.json` (its allow rules, hooks and MCP servers). VibeTrack",
+     " refuses `/`, your home folder and its own data folder as repositories."
+    ]
+   ],
+   [
+    "equal",
+    722,
+    723,
+    706,
+    707
+   ],
+   [
+    "replace",
+    723,
+    749,
+    707,
+    733,
+    [
+     " project's first repository, from its current HEAD, in",
+     " `~/.vibetrack/worktrees.noindex/<run id>` on the branch",
+     " `vibetrack/<TASK-KEY>-run-<run id>`; your files, index and HEAD stay as",
+     " they are, and the run records the worktree, the branch and the commit it",
+     " started from. The agent gets a clean checkout: not your uncommitted changes,",
+     " nor files git ignores (`.env`, `node_modules`). If the worktree cannot be",
+     " made, the run fails with the reason. A folder that is not a git repository",
+     " is refused (\"repository is not a git repository\") unless the project allows",
+     " it under **Edit project - Runs without git**; then the agent edits it",
+     " directly, with no history to undo that. A project's other git repositories",
+     " are isolated the same way: a run that changes files gets a worktree of each,",
+     " `<run dir>-<label>` on `vibetrack/<TASK-KEY>-run-<run id>-<label>`, and may",
+     " not edit your own folders. When the run ends, what it left there is",
+     " committed; an untouched one goes with its branch. In a project that",
+     " delivers by pull request each changed repository gets a merge request task",
+     " under the task (pushed, opened and followed like an epic's), and the task",
+     " waits in Review instead of closing; in a local project the branches stay,",
+     " and an epic's final report opens their merge requests. A run that only",
+     " reads, a run of the merge queue and a merge request task's run read your",
+     " folders and change nothing in them. A run that continues a session goes",
+     " back to the same worktrees. **Accept** is",
+     " refused while another run works in your folder directly (as its",
+     " `--add-dir` repository, or a folder without git), since the merge would",
+     " change files under that agent; a run in a worktree does not stop it. Worktrees nobody uses",
+     " for `worktree_days` days (14) are removed by housekeeping; unsaved changes",
+     " are committed to the branch first, and the branch stays."
+    ]
+   ],
+   [
+    "equal",
+    749,
+    750,
+    733,
+    734
+   ],
+   [
+    "replace",
+    750,
+    757,
+    734,
+    741,
+    [
+     " gets Claude Code deny rules for VibeTrack's database, secret, logs and",
+     " other tasks' attachments (by file name, since files are shared by",
+     " content), and for shell commands that name the",
+     " dashboard's address. These rules are a speed bump, not a sandbox: an agent",
+     " with Shell can reach the same files another way (a script, a differently",
+     " written path), and the Browser sticker drives your real Chrome, which is",
+     " signed in to the dashboard."
+    ]
+   ],
+   [
+    "equal",
+    757,
+    758,
+    741,
+    742
+   ],
+   [
+    "replace",
+    758,
+    763,
+    742,
+    747,
+    [
+     " tasks, take and hand in one-off tasks, comment and create one-off tasks;",
+     " it cannot run anything, change agents or schedules, or widen permissions.",
+     " This limits what the MCP tools do, not what a session can do with its",
+     " other tools: a session or agent with Shell or Browser access is not",
+     " limited by it."
+    ]
+   ],
+   [
+    "equal",
+    763,
+    770,
+    747,
+    754
+   ],
+   [
+    "replace",
+    770,
+    772,
+    754,
+    756,
+    [
+     " safety check stops risky actions. This is not the \"skip all permission",
+     " checks\" switch, which VibeTrack never uses."
+    ]
+   ],
+   [
+    "equal",
+    772,
+    773,
+    756,
+    757
+   ],
+   [
+    "replace",
+    773,
+    774,
+    757,
+    758,
+    [
+     " sticker."
+    ]
+   ],
+   [
+    "equal",
+    774,
+    775,
+    758,
+    759
+   ],
+   [
+    "replace",
+    775,
+    776,
+    759,
+    760,
+    [
+     " rules; anything else is refused (`--permission-mode dontAsk`)."
+    ]
+   ],
+   [
+    "equal",
+    776,
+    813,
+    760,
+    797
+   ],
+   [
+    "replace",
+    813,
+    814,
+    797,
+    798,
+    [
+     " empty means your Claude Code default) and an effort level (`low` to `max`);"
+    ]
+   ],
+   [
+    "equal",
+    814,
+    816,
+    798,
+    800
+   ],
+   [
+    "replace",
+    816,
+    817,
+    800,
+    801,
+    [
+     " VibeTrack's own note, as a clearly marked block;"
+    ]
+   ],
+   [
+    "equal",
+    817,
+    818,
+    801,
+    802
+   ],
+   [
+    "replace",
+    818,
+    820,
+    802,
+    804,
+    [
+     " ends done closes its one-off task at once instead of putting it in Review.",
+     " Blocked and failed runs still wait for you."
+    ]
+   ],
+   [
+    "equal",
+    820,
+    831,
+    804,
+    815
+   ],
+   [
+    "replace",
+    831,
+    832,
+    815,
+    816,
+    [
+     "|Setting|What the run gets|"
+    ]
+   ],
+   [
+    "equal",
+    832,
+    833,
+    816,
+    817
+   ],
+   [
+    "replace",
+    833,
+    839,
+    817,
+    823,
+    [
+     "|Model|the task's model if it has one, else the agent's|",
+     "|Effort|the agent's|",
+     "|Access|the stricter of the agent's and the task's (Locked > Edits only > Auto); a task's \"Same as agent\" keeps the agent's, a task can restrict but never widen|",
+     "|Allowed tools|the agent's stickers plus the task's|",
+     "|Browser|on if the agent or the task turns it on|",
+     "|Working rules|the agent's|"
+    ]
+   ],
+   [
+    "equal",
+    839,
+    903,
+    823,
+    887
+   ],
+   [
+    "replace",
+    903,
+    904,
+    887,
+    888,
+    [
+     "Pillow (MIT-CMU license)."
+    ]
+   ],
+   [
+    "equal",
+    904,
+    928,
+    888,
+    912
+   ],
+   [
+    "replace",
+    928,
+    930,
+    912,
+    914,
+    [
+     " `uv run pytest` does it for you, and `tests/conftest.py` fails any test that",
+     " opens `~/.vibetrack`."
+    ]
+   ],
+   [
+    "equal",
+    930,
+    931,
+    914,
+    915
+   ],
+   [
+    "replace",
+    931,
+    938,
+    915,
+    922,
+    [
+     " daemon record the folder they run from (`code_path` in the `meta` table). Code from",
+     " another folder (a worktree, a copy) that has more migrations than the database stops",
+     " with \"This code is newer than the VibeTrack database ... set VIBETRACK_HOME to a",
+     " temporary folder\" and changes nothing; a new, empty database is migrated by anyone.",
+     " Run `vibetrack install` from the checkout you want to use to move the installation",
+     " there. A database made before the folder was recorded is open to the first code that",
+     " upgrades it, then recorded by `install` and the daemon."
+    ]
+   ],
+   [
+    "equal",
+    938,
+    939,
+    922,
+    923
+   ],
+   [
+    "replace",
+    939,
+    940,
+    923,
+    924,
+    [
+     " and refuses to write (\"This code is older than the VibeTrack database\")."
+    ]
+   ],
+   [
+    "equal",
+    940,
+    941,
+    924,
+    925
+   ],
+   [
+    "replace",
+    941,
+    946,
+    925,
+    930,
+    [
+     " `meta` (`migration_hashes`). If migration N in the database differs from migration N in",
+     " the code, the daemon says so in `daemon.log` at start, and `vibetrack status` and Home",
+     " show \"the database schema differs from the code: migration N\". Databases from before",
+     " the fingerprint get it written by `install` and the daemon (they trust the schema they",
+     " find), so only changes after that are caught."
+    ]
+   ],
+   [
+    "equal",
+    946,
+    947,
+    930,
+    931
+   ],
+   [
+    "replace",
+    947,
+    952,
+    931,
+    936,
+    [
+     " `VIBETRACK_LIVE_HOME` (the daemon's data folder). Any VibeTrack code started with them",
+     " whose `VIBETRACK_HOME` is the live home reads but does not write, and",
+     " `daemon`, `install`, `restart` and `uninstall` refuse. Give it a temporary",
+     " `VIBETRACK_HOME` and it works as usual. The MCP server (`vibetrack mcp`) is exempt: it",
+     " is how the agent comments, starts and hands in its task. Its own protection is the rule above."
+    ]
+   ],
+   [
+    "equal",
+    952,
+    953,
+    936,
+    937
+   ],
+   [
+    "replace",
+    953,
+    954,
+    937,
+    938,
+    [
+     "How to contribute: CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    954,
+    956,
+    938,
+    940
+   ],
+   [
+    "delete",
+    956,
+    957,
+    940,
+    940
+   ],
+   [
+    "equal",
+    957,
+    958,
+    940,
+    941
+   ]
+  ],
+  "at": "2026-12-23"
  }
 }

@@ -3878,5 +3878,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e5d1982530c0": {
+  "identity": {
+   "one_liner": "基于 Rust 与 CPU 软件渲染的 Windows 本地便携启动器",
+   "review": "Raptim 是运行于 Windows x64 的本地启动器，用 Rust 与随仓 vendored 的 CPUI 0.4.0 软件渲染、内嵌 SQLite（WAL）构建，不依赖 WebView 与外部运行库。用户可集中管理程序、文件、文件夹、网址、系统应用与自定义快捷键项目，支持拼音检索、贴边收纳、热键呼出与全屏游戏勿扰。数据存于同级目录 raptim.db，添加网址图标与检查/原地更新时联网，其余功能离线。提供 0.3.5 版的 zip 下载加 SHA256 校验，或以 Rust 1.92+ 与 Zig/MSVC 工具链从源码 cargo 构建。",
+   "highlights": [
+    "集中管理程序、文件、文件夹、网址与 42 项 Windows 系统功能，支持一级分组、二级分类、只读镜像关联目录及 GRID/LIST/LINKED FOLDER 多视图",
+    "按名称、别名、备注检索，支持中文全拼、首字母与多关键词匹配；窗口可停靠屏幕边缘或四角自动隐藏，经全局热键、鼠标中键或托盘呼出",
+    "便携单文件运行，数据保存在同级 raptim.db（可用 --data-dir 指定），提供中英双语界面、80%–150% 缩放及 GitHub Release 一键原地更新"
+   ],
+   "use_cases": [
+    "需要以拼音或关键词快速检索并启动常用程序、文件、网址的 Windows 日常使用场景",
+    "希望数据完全保存在本地、以便携方式（单文件 exe + 同级数据库）携带运行的场景",
+    "从 Rolan 1.x 或 Maye / Maye Lite 迁移、需批量导入分组与项目的用户"
+   ]
+  },
+  "sha": "e5d1982530c0",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d7e277e68a6d": {
+  "identity": {
+   "one_liner": "基于 oncebox 的事务性 Outbox/Inbox 示例服务，演示 Kafka 事件的原子发布与幂等消费",
+   "review": "该项目由 order-service 与 notification-service 两个 Spring Boot 服务组成，演示轮询式事务性 Outbox：订单与事件在同一数据库事务中写入，由轮询器投递到 Kafka，消费端以 Inbox 表在同一事务中记录事件 id 实现去重。构建于 oncebox 2.0.1 starter，支持按事件类型配置轮询、重试与退避，含 DLQ 及 REST 管理接口，运行于 PostgreSQL/MySQL/Oracle 等关系库。不保证跨 hop 的消息顺序。",
+   "highlights": [
+    "提供显式 OutboxPublisher.publish(...) 与声明式 @OutboxPublish 两种事件发布方式，事件与业务变更在同一数据库事务提交",
+    "轮询器使用 FOR UPDATE SKIP LOCKED 锁定批次，支持多实例并行运行，含卡死恢复（超过 10 分钟锁定的事件重新入队）",
+    "重试耗尽的事件移入 outbox_dlq_events 表，并提供 /api/outbox-dlq/events 下的 REST API 用于查询、重试与关闭；消费端按瞬时/重复/不可恢复三类失败区分处理，最终进入 order-events-dlt"
+   ],
+   "use_cases": [
+    "需要将数据库变更以事件形式可靠发布到 Kafka 或 RabbitMQ 的 Spring Boot 服务",
+    "消费端需要按事件 id 去重、避免至少一次投递带来重复副作用的场景",
+    "希望自行运行和研究轮询式 Outbox/Inbox 模式完整链路（发布、重试、DLQ、幂等消费）的开发团队"
+   ]
+  },
+  "sha": "d7e277e68a6d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

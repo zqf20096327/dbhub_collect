@@ -3551,5 +3551,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c5d699017243": {
+  "identity": {
+   "one_liner": "面向 Python 数据科写的无服务器 DataFrame 数据库，数据可存于 S3 或 LMDB",
+   "review": "ArcticDB 提供 Python API，用于将 Pandas DataFrame 和 NumPy 数组读写到 S3、Azure Blob 或本地 LMDB 存储，底层为 C++ 数据处理与压缩引擎，无需部署服务端。数据按 symbol 组织并保留历史版本，架构无固定 schema。注意其采用 BSL 1.1 许可，生产环境商用需付费授权。",
+   "highlights": [
+    "支持在 Python 内直接读写 Pandas DataFrame、NumPy 数组和原生类型到 S3 与 LMDB",
+    "针对时间序列数据设计，支持版本回溯、快照以及无 schema 的追加与更新",
+    "存储端无单一故障点，已写入的版本数据结构持久化，压缩数据直接拉取到客户端"
+   ],
+   "use_cases": [
+    "量化金融场景中存储与查询多年、多证券的时间序列行情数据",
+    "Python 数据科学工作流中将 DataFrame 持久化到本地或对象存储",
+    "流式或稀疏数据的持续追加、更新与按版本读取"
+   ]
+  },
+  "sha": "c5d699017243",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85549e4dd850": {
+  "identity": {
+   "one_liner": "将 .sql 文件直接导入 TypeScript 并提供完整类型推断、无代码生成的查询工具。",
+   "review": "Reylo 是一个基于 TypeScript 7.1 content mappers 的 SQL 查询导入工具：把 .sql 文件作为模块导入，通过让开发数据库准备查询（不执行）来读取列与参数类型，生成返回类型，无需生成文件或 watcher。面向使用 Postgres、MySQL、SQLite、ClickHouse、SQL Server 的 TypeScript 开发者，要求 Node 24+，驱动由使用者自备。运行时需通过 preload 或打包器插件加载；ClickHouse 与 SQL Server 支持处于预览阶段。",
+   "highlights": [
+    "支持将 .sql 文件直接 import 到 TypeScript，类型检查阶段由开发数据库推断列类型、可空性、基数、枚举/检查约束联合类型与 JSON 形状",
+    "无代码生成，类型集成于 tsc 编译过程（--runExternalCode）；提供 .run()/.runSync()/.try()/.bindClient() 等查询 API",
+    "自带驱动模式：兼容 pg、postgres.js、mysql2、better-sqlite3、@clickhouse/client、mssql 等驱动，以及 Drizzle、Knex、Effect 集成"
+   ],
+   "use_cases": [
+    "SQL-first 项目中希望 .sql 文件在 TypeScript 内获得参数与返回行类型检查",
+    "配合编码 agent 维护查询代码，为 agent 提供查询编写与运行规则",
+    "需要自选驱动/连接池（pg、postgres.js、mysql2、better-sqlite3 等）并直接传入客户端执行查询的场景"
+   ]
+  },
+  "sha": "85549e4dd850",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "52c0efddf8ea": {
+  "identity": {
+   "one_liner": "自托管的开源AI代理电话交换机，基于SIP/Asterisk接听来电",
+   "review": "DeskVoice 是一个 MIT 协议下自托管于 VPS 的开源电话系统，由 AI 代理接听电话、通话中调用工具、中途请求人工批准、转接并在挂断后继续执行任务。基于 Node 22 和 Docker 部署，语音引擎支持 OpenAI Realtime 与 Gemini Live，需自备 SIP 中继号码和 AI 密钥。安装脚本可自动生成密钥并启动服务，后续配置均在网页面板完成，无需 SSH。项目以模拟语音引擎提供完整通话演示。",
+   "highlights": [
+    "支持 OpenAI Realtime 和 Gemini Live 两种语音引擎，通过 SIP 中继接打电话，提供模拟引擎可无密钥无运营商跑通完整通话演示",
+    "一条 curl 命令安装：检查机器与网络、生成全部密钥、启动服务并创建首个用户，重复运行不会破坏已有安装",
+    "提供通话事件级时间线（含逐轮响应延迟统计）、同号码历史通话与待办记录、来电者备注及隐私开关（默认关闭，可按号码遗忘）"
+   ],
+   "use_cases": [
+    "在自有 VPS 上搭建由 AI 代理接听来电的呼叫中心，无需手动编辑环境变量",
+    "需在通话中调用工具并支持人工审批、转接和挂断后任务的电话客服流程",
+    "部署前用模拟引擎在本地（pnpm demo）体验完整通话流程，不消耗 AI 密钥"
+   ]
+  },
+  "sha": "52c0efddf8ea",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "52b7e009001f": {
+  "identity": {
+   "one_liner": "可自托管的终端工作台，整合 SSH、容器、数据库与 AI 助手",
+   "review": "NexTerm 是一个基于 Golang 与 React 的开源运维工作台，将 SSH/WinRM 终端、SFTP 文件、Docker、MySQL/PostgreSQL/Redis、Kubernetes 与 AI 助手置于同一界面，支持单机使用或自托管服务端实现多设备同步，覆盖桌面、手机与浏览器。凭据经本机凭据库保护，AI 写操作需人工确认；同步非端到端加密。采用 MIT 协议。",
+   "highlights": [
+    "提供持久终端，断网或关闭应用后会话继续运行，可跨设备接管并补回输出",
+    "支持 SSH、WinRM、Telnet、RDP/VNC 等连接方式，并可从 OpenSSH、Termius、PuTTY 等配置导入主机",
+    "AI 助手可读取终端、文件、容器与集群信息，写操作需用户确认，并通过 MCP 服务器开放给 Claude Code 等客户端"
+   ],
+   "use_cases": [
+    "需要在一处管理多台服务器、容器与数据库的日常运维",
+    "团队自托管部署，利用多用户、审计日志与加密同步统一管理资产",
+    "在移动设备上通过持久终端与语音输入进行远程操作与排查"
+   ]
+  },
+  "sha": "52b7e009001f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04cd38ccf695": {
+  "identity": {
+   "one_liner": "OceanBase 的纯 Go database/sql 驱动，支持 MySQL/Oracle 两种兼容模式。",
+   "review": "该项目实现 OceanBase 数据库的 Go database/sql 驱动，核心构建不依赖 cgo，面向使用 Go 访问 OceanBase MySQL 或 Oracle 兼容模式的应用开发者。除标准查询、预处理语句和事务外，还通过 oceanbase 包提供批处理、LOB、游标和 XA 分布式事务；当前状态为 release candidate，压缩、OBProxy、插件认证等组合被明确记录为未验证边界。安装通过 go get 完成，驱动可经命名导入或 DSN 注册。",
+   "highlights": [
+    "支持 database/sql 标准接口：查询、预处理语句、事务、多结果集，兼容 MySQL 与 Oracle 两种模式及位置/命名参数",
+    "提供批处理（ExecBatch）、LOB 访问、显式游标、XA 分支事务和 TLS 连接能力",
+    "附带 72 场景的独立验收工具 obtest 和本地协议对等端基准测试（BenchmarkDriver，18 个场景）"
+   ],
+   "use_cases": [
+    "Go 应用通过 database/sql 访问 OceanBase MySQL 或 Oracle 兼容模式数据库",
+    "需要 Oracle 模式下原生 LOB、对象、集合或命名参数访问的场景",
+    "使用 XA 协议（应用自备持久化协调器）实现分布式事务的场景"
+   ]
+  },
+  "sha": "04cd38ccf695",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

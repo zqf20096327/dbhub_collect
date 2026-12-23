@@ -4029,5 +4029,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9bdf33b0678f": {
+  "identity": {
+   "one_liner": "计算机使用智能体（CUA）研究资源目录，含来源审校条目与可复用数据。",
+   "review": "该仓库是一个面向计算机使用智能体（computer-use agents）的开源资源目录，收录经第一方来源审校的论文、综述、GUI 模型、数据集、基准、工具与框架条目（截至快照共 5,348 条精选资源）。README 说明条目分为 curated、awaiting review、discovered 三种审校状态；提供 Python 脚本（Python 3.11+，无额外依赖）本地检索目录，并导出 JSONL、SQLite、llms.txt、Atom 订阅及 Hugging Face 数据集镜像。适合研究者与工程师检索文献、选择基准和训练数据；README 提示部分记录尚未经审校。",
+   "highlights": [
+    "收录 5,348 条精选资源、1,718 篇经审校论文与综述，覆盖 web、桌面、Android、iOS 等平台的智能体研究",
+    "提供 Python 3.11+ 无依赖的 catalog.py 命令行脚本，可按类型、环境、审校状态检索并输出 JSON",
+    "提供 JSONL 目录、下载清单（含 SHA-256 校验）、Atom 订阅、llms.txt 及 Hugging Face 只读镜像等多种数据出口"
+   ],
+   "use_cases": [
+    "按主题（grounding、规划、记忆、评估等）检索计算机使用智能体领域的论文与综述",
+    "比较基准评测环境与任务套件，或查找带许可信息的训练与评测数据集",
+    "将目录 JSONL/SQLite 数据接入检索（RAG）流程或智能体检索工具"
+   ]
+  },
+  "sha": "9bdf33b0678f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "64b6c873982c": {
+  "identity": {
+   "one_liner": "本地运行的 MCP 记忆服务器，用 SQLite 提供混合检索与生命周期管理",
+   "review": "这是一个面向 Claude、Cursor、Codex 等 AI 客户端的本地记忆 MCP 服务器，将学习、决策和实体观察存入本机 SQLite，并提供 25 个 MCP 工具。检索通过 FTS5（BM25）与本地嵌入（multilingual-e5-small，384 维）经 RRF 融合，嵌入模型首次使用时下载，可用环境变量禁用嵌入改为纯关键词搜索。支持双时态 asOf 查询、矛盾扫描、事实取代与学习归档/更新。注意：update 会覆盖旧内容，无审计记录；通过 npx 安装，无需云服务或 API 密钥。",
+   "highlights": [
+    "提供 25 个 MCP 工具，检索融合 FTS5 BM25 与本地向量余弦（RRF，k=60），向量扩展不可加载时回退为 FTS5-only",
+    "支持双时态 asOf 查询（valid-time 轴）与事实取代（设置 valid_to，行保留在库中）",
+    "矛盾扫描器基于余弦相似度加否定标记或置信度漂移启发式规则实现，不调用 LLM；数据可导出/导入为 JSON"
+   ],
+   "use_cases": [
+    "为 Claude Code、Claude Desktop、Cursor、VS Code、Codex 等客户端配置持久化会话记忆与上下文加载",
+    "需要跨语言（含 DE/EN/ES 等 100+ 语言）关键词加语义混合检索的本地知识存储",
+    "需要在无 API 密钥、无云服务的本机环境下管理事实的时效性、矛盾与归档生命周期"
+   ]
+  },
+  "sha": "64b6c873982c",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fcd970d18988": {
+  "identity": {
+   "one_liner": "面向音乐人的未发布曲目私发推广工具，为每位收件人生成专属试听页",
+   "review": "LinkTrack 用于将未发布曲目私下发送给 DJ、制作人和唱片公司，并记录收听情况。技术栈为 Next.js、PostgreSQL 和 TypeScript，提供 linktrack.app 托管版，也可用 Docker 自托管。核心机制是为每名收件人生成可撤销的私有试听链接，邮件需逐封审批后发送；下载文件带可溯源标记以定位泄露来源。许可证为 FSL-1.1-ALv2，自托管版本仅限个人使用、单账户。",
+   "highlights": [
+    "支持从 WAV/MP3 上传、Dropbox 或 SoundCloud 获取音频，为每位收件人生成不可猜测的独立试听页，可设置过期、撤销和播放次数限制",
+    "邮件经审批后从用户自己的邮箱逐封发出（支持 Gmail、iCloud Mail、Yahoo Mail 及任意 SMTP）；SoundCloud、Trackstack、Instagram 渠道生成待手动发送的消息列表",
+    "记录打开、真实播放（超过 5 秒才计为播放）、收听进度、下载、反馈和回复，下载文件含针对单个收件人的不可听标记用于泄露溯源"
+   ],
+   "use_cases": [
+    "艺术家在发行前向 DJ、制作人和厂牌发送宣传曲目并跟踪收听反馈",
+    "厂牌或个人将泄露的音频文件导入系统，定位泄露来源对应的收件人",
+    "有 Docker 环境的乐队或独立厂牌在自己的服务器上部署运行，管理自有曲目的推广流程"
+   ]
+  },
+  "sha": "fcd970d18988",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7328ae6fd0a3": {
+  "identity": {
+   "one_liner": "面向中国大陆大学生的本地优先期末复习应用，集成资料管理、阅读与 AI 问答。",
+   "review": "一款以桌面客户端形式运行的期末复习工具，面向中国大陆大学生。用户创建课程并导入课件、笔记、真题后，可在中栏阅读 PDF 并选中内容向右栏提问，点击引用回到出处。无模型 Key 时可用本地搜索或模式 B 生成带上下文的提示词。资料原件保存在本机，登录缓存有效期内断网可阅读和记笔记。",
+   "highlights": [
+    "支持导入课程文件夹中的 PDF 与 Markdown 资料，提供书签、高亮、批注和 [[ 双链引用及反向链接",
+    "支持粘贴截图 OCR、教务网页提取、粘贴表格及导入 HTML/CSV/TSV/ICS/文本型 XLS 多种考试日程录入方式",
+    "资料原件保存在本机不自动同步，外部工具仅能通过授权只读 MCP 查询限定资料，支持 DeepSeek API 或官方 Codex CLI 配置"
+   ],
+   "use_cases": [
+    "将一门课的课件、笔记、真题集中管理并边读边提问复习",
+    "从教务系统页面或截图批量导入考试时间并在倒计时日程中查看",
+    "管理员通过 Docker 在阿里云自建服务端并发放邀请码供学生注册"
+   ]
+  },
+  "sha": "7328ae6fd0a3",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

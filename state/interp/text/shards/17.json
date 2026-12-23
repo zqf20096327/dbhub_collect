@@ -4476,5 +4476,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2713f152a128": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 Python 后台任务队列，复用现有数据库实现入队与消费。",
+   "review": "PgQueuer 将 PostgreSQL 用作后台任务队列，面向已运行 PostgreSQL 的 Python 应用。任务与应用数据同库，可在同一事务中入队；通过 FOR UPDATE SKIP LOCKED 分发任务，用 LISTEN/NOTIFY 即时唤醒 worker，支持 cron 定时任务、Prometheus 指标与实时面板。要求 Python 3.11+ 与 PostgreSQL 14+，投递语义为至少一次。",
+   "highlights": [
+    "支持事务内入队，任务与业务数据同事务提交，避免双写不一致",
+    "使用 FOR UPDATE SKIP LOCKED 实现多 worker 安全并发，配合 LISTEN/NOTIFY 即时分发并带轮询回退",
+    "提供 cron 式定时任务、execute_after 延迟执行、Prometheus 指标、追踪及内置实时仪表盘"
+   ],
+   "use_cases": [
+    "已有 PostgreSQL 的 Python 应用需要后台任务处理且不引入独立消息中间件",
+    "需要任务与业务数据保持事务一致的场景（如下单后入队处理）",
+    "单元测试或原型开发中用 in-memory 模式替代数据库运行队列"
+   ]
+  },
+  "sha": "2713f152a128",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8ddecc6e264": {
+  "identity": {
+   "one_liner": "自托管的 GitHub 组织安全仪表盘，基于检查引擎生成安全评分",
+   "review": "Clevis 将 GitHub API 数据接入自托管面板，用于跟踪仓库活动与组织安全状况：六项核心检查（MFA、分支保护、secret 扫描等）合成安全评分，并提供带 dry-run 与审计日志的特权维护任务（如清理 Actions 缓存）。由 FastAPI、worker、Next.js 三个可独立部署的服务组成，需 Docker 与 PostgreSQL 部署，通过 GitHub App 授权连接组织。",
+   "highlights": [
+    "六项核心安全检查加八项可选仓库卫生检查，每项输出 pass/fail/error/not_applicable 状态与修复指引",
+    "特权操作记录于 append-only 审计日志，任务经 Postgres 队列（FOR UPDATE SKIP LOCKED）分发给可多副本运行的 worker",
+    "GitHub 凭据与任务载荷以 Fernet 加密存储/传输，支持 GitHub App 短期安装令牌，路由经 JWT 与组织级角色控制"
+   ],
+   "use_cases": [
+    "集中查看 GitHub 组织的安全评分趋势与各项检查结果",
+    "执行需要授权的维护操作（如清理 Actions 缓存）并保留审计记录",
+    "自托管环境下浏览仓库活动、协作者权限等信号"
+   ]
+  },
+  "sha": "d8ddecc6e264",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bbfd56d96115": {
+  "identity": {
+   "one_liner": "让 AI 助手通过阿里云瑶池 Data Agent 查询数据库、分析文件并生成报告的技能集",
+   "review": "该项目提供三种接入方式：面向终端和命令行 AI 助手的 Python CLI Skill、面向 MCP 工具调用与多上游应用的 Go Server，以及用于编写分析流程与模板的 Arcvis 元技能。使用者需先将数据库导入 Data Agent 数据中心并配置认证；lite/pro/ultra 模式对应不同分析深度。安装 MCP Skill 不会自动注册服务，本地会话隔离不等于云端权限隔离。",
+   "highlights": [
+    "提供 CLI 与 MCP 两种接入方式，MCP 默认提供 19 个分析工具，可选元数据网关启用后为 28 或 30 个",
+    "支持飞书 AI 同事 TAG 接入，每次请求同时验证 RS256 TAG JWT 和员工身份",
+    "包含 Arcvis 元技能，用于编写可复用分析规范和报告模板，并提供本地校验脚本"
+   ],
+   "use_cases": [
+    "在终端或支持执行命令的 AI 助手中查询数据库并获取结论、图表和报告",
+    "通过 MCP 协议接入多个上游应用，进行只读数据分析会话",
+    "编写可复用的数据分析流程和报告模板"
+   ]
+  },
+  "sha": "bbfd56d96115",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "35d56255b98a": {
+  "identity": {
+   "one_liner": "受 JavaScript Console 启发的轻量级 Oracle PL/SQL 日志工具",
+   "review": "Oracle Instrumentation Console 是一个面向 Oracle 开发者的 PL/SQL 插桩/日志工具，方法名借鉴 JavaScript Console API。它无需上下文即可运行，提供单一安装脚本，支持从 error 到 trace 的日志级别（按 client identifier 区分会话），可将日志保存到生产环境无需额外配置，并要求 Oracle DB ≥ 12.2。",
+   "highlights": [
+    "提供单个安装脚本，可通过 APEX SQL Workshop 或 SQLcl 安装",
+    "日志方法 error/warn/info/debug/trace 均以过程及返回日志 ID 的函数实现，可扩展附加功能",
+    "自动生成日志范围（scope），并可通过 console.add_param 记录方法参数"
+   ],
+   "use_cases": [
+    "在 Oracle 数据库 PL/SQL 代码中记录错误及分级日志",
+    "通过 console.error_save_stack 在外层包方法记录错误并保留嵌套方法上下文",
+    "结合可选 APEX 错误处理函数或插件，记录 APEX 引擎内部错误及前端 JavaScript 错误"
+   ]
+  },
+  "sha": "35d56255b98a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "acd3d357090d": {
+  "identity": {
+   "one_liner": "西班牙语的 Python Web 框架培训手册与资源仓库，基于 Sphinx 构建",
+   "review": "该仓库由 Covantec R.L. 制作、Leonardo J. Caballero G. 维护，包含《Python Web 框架开发》培训的教材与资源，内容涵盖 8 个模块及 Python 补充主题，以西班牙语撰写。文档源码存放于 source 目录，使用 Sphinx 构建，依赖 Git 子模块、pre-commit 钩子与 TeX Live 工具链，可生成 HTML 和 PDF 格式，采用 CC BY-SA 3.0 委内瑞拉版许可协议。",
+   "highlights": [
+    "提供覆盖 8 个模块的培训文档源码，使用 Sphinx 组织和构建",
+    "支持通过 make html 和 make pdf 命令生成 HTML 与 PDF 两种格式的文档",
+    "配置 pre-commit 钩子用于贡献者在提交前运行校验"
+   ],
+   "use_cases": [
+    "需要西班牙语 Python Web 框架（含 Django、Flask 相关主题标签）培训教材的读者查阅 HTML 或 PDF 文档",
+    "希望在 Read the Docs 上托管或本地重建该培训文档的贡献者",
+    "想通过 issue 提交纠错或补充内容的学习者与维护者协作场景"
+   ]
+  },
+  "sha": "acd3d357090d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

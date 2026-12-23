@@ -3929,5 +3929,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ecaad3746427": {
+  "identity": {
+   "one_liner": "用 Rust 从零重写的 SQLite 引擎，支持页级 MVCC 并发写入与 SQLite 文件兼容",
+   "review": "FrankenSQLite 是用 Rust 独立实现的 SQLite 引擎，非 C 代码翻译，可读写标准 SQLite 3.x 文件。它以页级 MVCC 取代单写者锁，默认启用可串行化快照隔离（SSI），unsafe 仅限 VFS 与 C ABI 两个 crate。当前可运行路径为兼容模式；RaptorQ 自愈存储与原生模式为部分实现，端到端恢复尚未验证。适合需要在 Rust 项目中嵌入嵌入式数据库并尝试并发写入的场景。",
+   "highlights": [
+    "提供与 SQLite 3.x 文件格式兼容的读写，支持 UTF-8 与 UTF-16le/be 文本编码",
+    "采用页级 MVCC 实现多写者并发，默认启用可串行化快照隔离（SSI），核心引擎使用安全 Rust，unsafe 仅限于 VFS 与 C ABI 模块",
+    "内置页级加密（XChaCha20-Poly1305 + Argon2id）及可选的 RaptorQ WAL 修复符号自愈（opt-in，默认关闭，不覆盖主数据库文件）"
+   ],
+   "use_cases": [
+    "在 Rust 项目中嵌入兼容 SQLite 文件格式的数据库引擎",
+    "写入密集型负载下尝试多写者并发访问同一数据库",
+    "需要页级加密或实验性自愈存储的嵌入式场景"
+   ]
+  },
+  "sha": "ecaad3746427",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4fa3e94895f2": {
+  "identity": {
+   "one_liner": "本地优先的 AI 记忆系统：只追加原文存档加知识图谱与混合检索",
+   "review": "taOSmd 是一个框架无关的 AI 长期记忆系统，面向在 8 GB 以上内存的边缘设备（树莓派 4B、Orange Pi 5 Plus、迷你主机、旧笔记本等）上离线运行的 LLM agent。核心机制是先写入不可覆盖的逐字存档，再派生可检索记忆，并对每条抽取的事实校验来源、排除无来源支持的内容。README 披露其端到端 Judge 指标（43-60% 区间）明显低于检索 Recall@5（97.0%），且 pip editable 安装不包含测试依赖，需用 uv sync。",
+   "highlights": [
+    "所有对话先写入只追加的逐字存档，检索层由存档派生，不覆盖原文",
+    "对每条抽取事实校验来源文本，报告无支持比例并将其排除在召回之外",
+    "支持多 agent 隔离（按 agent 标签区分）、ONNX 嵌入模型、RK3588 NPU 模型与 MCP 服务器"
+   ],
+   "use_cases": [
+    "在离线或物理隔离环境下为 LLM agent 提供长期记忆",
+    "在 8 GB 内存的小型设备上运行记忆层",
+    "在同一框架内为多个 agent 建立各自隔离的记忆索引"
+   ]
+  },
+  "sha": "4fa3e94895f2",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "afcba82efd89": {
+  "identity": {
+   "one_liner": "Money Manager Ex 的数据库模式文档仓库，提供 SQLite 表结构与 ER 图。",
+   "review": "该仓库包含 Money Manager Ex 的 SQLite 数据库模式定义（tables.sql）与完整 Mermaid ER 图，并按账户类型（普通、资产、投资）拆分说明各表关系、信用卡语义、资产按名称匹配及估值机制、Stock v2 变更和初始分类层级。另有 PocketBase 模式说明，其共享 v21 表结构但 ID、规则与索引语义与 SQLite 不同。适合需要读写 MMEX 数据库或开发报表、工具的开发者查阅。",
+   "highlights": [
+    "以 tables.sql 提供 MMEX v21 表结构基线，并以 Mermaid ER 图展示全部表关系",
+    "说明部分关系（自定义字段、附件、标签等）基于文本类型字段而非外键，SQL 层无法强制约束",
+    "记录 Stock v2 变更：Buy/Sell 交易码、佣金拆分、基于 LOT 的批次追踪及现金台账替代 Shares Account"
+   ],
+   "use_cases": [
+    "开发读写 MMEX SQLite 数据库的第三方工具或报表",
+    "查询资产账户名称匹配、估值复利公式等表间语义细节",
+    "为 WebApp 或 PocketBase 部署初始化分类层级与默认数据"
+   ]
+  },
+  "sha": "afcba82efd89",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f9290da6ad6": {
+  "identity": {
+   "one_liner": "自托管跑步教练服务器，内置 MCP 端点，配合 Loopback iOS 应用使用",
+   "review": "该仓库是 Loopback 跑步教练系统的服务器端，基于 FastAPI、PostgreSQL 和 React 构建。它提供 /mcp 端点供 Claude、ChatGPT 等 AI 助手读取训练与健康数据、生成结构化训练计划并排队推送到 Apple Watch；同时提供 Web 仪表盘与多用户管理。需搭配 Loopback iOS 应用（TestFlight 公测）同步 HealthKit 数据并在手表上安装训练，单独运行时无数据输入。通过 Docker Compose 一条命令启动，一个实例可服务一个家庭的多账户，无开放注册。",
+   "highlights": [
+    "内置 MCP 端点，AI 助手经 OAuth 或 token 连接，可查询训练数据、创建训练与计划、读取健康指标关联分析",
+    "支持结构化训练队列（间歇、热身冷身、配速提醒）经 WorkoutKit 安装到 Apple Watch，并提供待处理操作队列编辑/删除已同步训练",
+    "提供训练计划管理、计划校验检查（周递增、减量、连续强度日等）、计划-训练关联、周/月/年聚合分析、最佳成绩与训练负荷统计"
+   ],
+   "use_cases": [
+    "自托管环境下让 Claude/ChatGPT 基于 Apple Health 数据制定并下发结构化跑步训练到 Apple Watch",
+    "家庭或小团队共用一个实例管理训练、健康趋势与营养数据，数据按用户隔离",
+    "通过自然语言助手进行训练复盘：跑后分析、计划总结回顾、漏训反馈模式识别"
+   ]
+  },
+  "sha": "2f9290da6ad6",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3f5b52d677b": {
+  "identity": {
+   "one_liner": "单二进制 Rust 守护进程，集 Gemini Web2API 网关、MCP 服务器与管理面板于一体",
+   "review": "该项目编译为单个 Rust 守护进程，包含多账号 Gemini Web2API 网关（:8081）、本地 MCP 服务器（:8767）、内嵌管理 SPA（:8768）和 SQLite FTS5 技能搜索。面向需要在本地运行 Gemini 网关与 PC 控制工具的用户。Windows 为一级支持平台，macOS/Linux 可源码编译；网关依赖浏览器会话 Cookie，README 提示需自行注意上游服务条款。",
+   "highlights": [
+    "提供 68 个内置本地 PC 工具，覆盖系统、文件、Shell、屏幕、窗口、鼠标、键盘、GUI/UIA、Git 等 14 个类别",
+    "MCP 插件中心缓存工具 schema，按需生成 stdio 子进程，空闲 120 秒后回收进程树",
+    "支持 Tailscale Funnel 与 Cloudflare 隧道，内置 HMAC TTL 令牌、审批队列、撤销快照等安全机制"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Codex 等 AI 客户端接入本地 Gemini 网关与 MCP 工具",
+    "Windows 桌面环境下的本机自动化操作（屏幕、鼠标、键盘、UIA 等）",
+    "Linux 无头 VPS 上运行最小化构建，提供网关与 FTS5 技能搜索服务"
+   ]
+  },
+  "sha": "b3f5b52d677b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

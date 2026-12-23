@@ -4177,5 +4177,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "007bd9a37cc4": {
+  "identity": {
+   "one_liner": "基于 ClickHouse 的多标准可观测性一体化栈，兼容 Loki/Prometheus/Tempo/Pyroscope API。",
+   "review": "Gigapipe（前身为 qryn）是一个面向日志、指标、追踪与性能剖析的可观测性后端，数据存储于 ClickHouse、DuckDB 或 GigAPI 配合 S3。它实现了 Loki、Prometheus、Tempo 等 API，可用 LogQL、PromQL、TraceQL 查询，支持 OpenTelemetry、Influx、Datadog、Elastic 等摄入协议，兼容 Grafana 数据源，并提供内置 Explorer。README 还记录了 TraceQL 指标、嵌套集合结构算子等与 Tempo 存在差异的具体行为。",
+   "highlights": [
+    "实现 Loki、Prometheus、Tempo API，支持 LogQL、PromQL、TraceQL 查询语言",
+    "支持 OpenTelemetry、Loki、Prometheus、Tempo/Zipkin、Pyroscope、Influx、Datadog、Elastic 等协议摄入，OTLP 支持 gRPC 与 protobuf/JSON",
+    "数据存储于 ClickHouse、DuckDB 或 GigAPI 加 S3 对象存储，兼容 Grafana 原生数据源并内置 Explorer 与 CLI"
+   ],
+   "use_cases": [
+    "需要同时接入日志、指标、追踪和性能剖析数据的自托管可观测性部署",
+    "使用 Grafana 或 LogQL/PromQL/TraceQL 客户端、希望对接单一后端的团队",
+    "通过 OpenTelemetry 或 Datadog/Elastic 等既有协议推送数据并集中存储于 ClickHouse/S3 的场景"
+   ]
+  },
+  "sha": "007bd9a37cc4",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e863dae2e570": {
+  "identity": {
+   "one_liner": "用单个 Rust 二进制运行 Terraform/OpenTofu 配置的基础设施工具",
+   "review": "oxid 以单个 Rust 二进制运行 Terraform 和 OpenTofu 配置，底层不依赖 terraform 或 tofu。状态存于 SQLite 或 PostgreSQL，每个资源一行并配锁，使 AI 代理与人工可并行操作：不同资源可同时 apply，同一资源的第二次操作被拒绝。旧计划检测到依赖资源变动后拒绝应用，运行历史与只读 SQL 查询记录每次变更者。支持 macOS/Linux，处于 1.0 前阶段。",
+   "highlights": [
+    "每个资源持有锁，不同资源的 apply 可并行，同一资源冲突时拒绝并告知持有者",
+    "状态与运行历史存于 SQLite 或 PostgreSQL，提供 oxid query 只读 SQL 查询",
+    "提供 -replace、-refresh-only、-exclude、--json 稳定错误码及 OpenTelemetry 导出"
+   ],
+   "use_cases": [
+    "多个 AI 代理并行变更基础设施的团队场景",
+    "需要 SQL 查询审计谁在何时修改了何种资源的运维环境",
+    "迁移现有 Terraform/OpenTofu 项目至单二进制工作流"
+   ]
+  },
+  "sha": "e863dae2e570",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "29d7de39b9be": {
+  "identity": {
+   "one_liner": "Rust 编写的搜索与分析服务器，兼容 Elasticsearch 9 REST API",
+   "review": "Ryntar 是用 Rust 实现的开源搜索与分析服务器，实现 Elasticsearch 9 REST API，客户端只需更改连接地址即可使用。单二进制、无 JVM，Docker 镜像 36 MB，空闲内存 6 MB。支持全文检索、聚合、地理、向量、ES|QL、快照及带副本的集群，可选 Redis 协议与 MCP。API 未全部覆盖，单机崩溃可能丢失最后一秒写入。适用对象为已有 Elasticsearch 客户端应用的用户。",
+   "highlights": [
+    "实现 Elasticsearch 9 REST API，兼容 Go、Python、Java、JavaScript、PHP 等客户端",
+    "支持全文检索、聚合、地理、向量搜索、ES|QL、快照与带副本集群，可选 Redis 协议与 MCP",
+    "单二进制无 JVM，Docker 镜像 36 MB，空闲内存 6 MB，支持 Docker/Kubernetes/二进制部署"
+   ],
+   "use_cases": [
+    "以更换连接地址的方式接入现有 Elasticsearch 客户端应用",
+    "内存受限环境中的搜索与分析服务部署",
+    "在单进程中同时提供搜索与面向 AI 代理的 MCP 接口"
+   ]
+  },
+  "sha": "29d7de39b9be",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

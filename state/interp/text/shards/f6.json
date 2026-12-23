@@ -4172,5 +4172,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "742cfe3f66d1": {
+  "identity": {
+   "one_liner": "基于 JunimoServer 的星露谷专服中文 Web 管理面板，Docker Compose 部署。",
+   "review": "Anxi Panel 是面向中文用户的 Stardew Valley 专用服务器管理面板，底层由 JunimoServer 运行游戏，面板用 Go、React、SQLite 与 Docker Compose 构建，通过 GameDriver 隔离游戏逻辑。提供引导式安装、Steam 认证、服务器启停、存档与 Mod 管理、玩家操作及多用户权限等功能。部署需挂载 Docker Socket，仅支持 x86_64 Linux/NAS 或 WSL2 环境，Windows 无原生程序，ARM 暂不支持；由于 JunimoServer 以游戏客户端充当虚拟房主，部分流程仍需人工介入。以 AGPL v3.0+ 许可发布。",
+   "highlights": [
+    "提供引导式安装、Steam 登录与 Steam Guard 验证，支持服务器启停、邀请码刷新与健康检查",
+    "支持存档上传、切换、备份恢复，以及 SMAPI Mod 的上传、删除与导出",
+    "提供多用户权限隔离、任务进度跟踪、日志集中查看与 Web 端版本升级"
+   ],
+   "use_cases": [
+    "在 Linux 云服务器或支持 Docker 的 NAS 上运行长期在线的星露谷多人农场",
+    "通过 WSL2 + Docker Desktop 在 Windows 上部署并网页管理专服",
+    "需要集中管理存档备份、Mod 和玩家状态的个人或小团体服主"
+   ]
+  },
+  "sha": "742cfe3f66d1",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "404a615f45af": {
+  "identity": {
+   "one_liner": "面向 8 GB Android 手机的离线本地 AI 应用，内置 llama.cpp 推理与 SQLite FTS5 检索。",
+   "review": "这是一个 Android 本地 AI 应用（Kotlin + Jetpack Compose，minSdk 26，arm64-v8a），通过 NDK 桥接内嵌 llama.cpp 运行 1B–4B 级 .gguf 模型，用 Android 原生 SQLite FTS5 做 BM25 词汇检索。仓库不含模型权重、提示词和记忆数据，用户需自行导入提示词并可用配套 Python 脚本从本地文档生成 .sqlite 检索包。另有纯 Python 标准库实现的 Termux 命令行版本。LAN 模式仅允许 RFC 1918 私有地址连接桌面推理服务，公开 IP 会被拒绝。",
+   "highlights": [
+    "内嵌 llama.cpp JNI（arm64-v8a），离线加载 1B–3B .gguf 模型，无需外部服务器；DeviceGuard 依据 ActivityManager RAM 与热状态阻止超过 4.5 GB 的模型加载，上下文上限 4096–8192 token",
+    "使用 Android 原生 SQLite FTS5 实现 BM25 检索，符号安全清洗器保留专利号、DOI 等精确 ID；提供 /council 审计模式，依据检索到的 [S1..S12] 引用核验声明",
+    "笔记采用 ChaCha20-Poly1305（RFC 8439）加密，数据包经 SHA-256 Merkle 树校验并附 Golay G24 前向纠错；v1.2 起支持经 PSK 认证的 RFC 1918 Wi-Fi 与 PC 端双向同步"
+   ],
+   "use_cases": [
+    "在无网络环境下（飞行模式/隔离设备）用 8 GB Android 手机运行本地小模型对话与文档检索",
+    "通过 pc_tools/build_fts5_pack.py 将本地 .md/.txt/.pdf 文件夹构建为 .sqlite 检索包，在手机上做离线知识库查询",
+    "经家庭 Wi-Fi（RFC 1918 地址）将推理负载转发到桌面 LM Studio/Ollama 服务器，或与 PC Harness 互相同步快照与笔记"
+   ]
+  },
+  "sha": "404a615f45af",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "48a7381f28e5": {
+  "identity": {
+   "one_liner": "Querithm SQL IDE 的安装包发布与下载页仓库",
+   "review": "本仓库存放 Querithm（离线优先桌面 SQL IDE，源码在 dev-taosif-net/querithm，GPL-3.0 协议）的安装包与静态下载页，本身不含源码。支持 Windows、macOS、Linux 多格式安装包，内置应用自动更新并附带 minisign 签名验证。注意 Oracle 驱动不提供 Intel macOS 版本，旧版本线 0.1.0–0.2.0 不支持升级到新线。",
+   "highlights": [
+    "提供 Windows（exe/MSI）、macOS（DMG）、Linux（AppImage/deb/rpm）多种安装包，每个版本附带 SHA256SUMS.txt 校验文件",
+    "已安装副本通过读取 latest.json 实现应用内更新，更新包带 minisign 签名供安装前校验",
+    "发布流程由源码仓库的 v* 标签触发 release workflow 自动构建并创建 Release"
+   ],
+   "use_cases": [
+    "下载并安装适用于各平台的 Querithm SQL IDE",
+    "需要离线优先环境下的多数据库 SQL 开发工具，支持 SQL Server、PostgreSQL、MySQL/MariaDB、Oracle、ClickHouse、SQLite、DuckDB 等",
+    "校验安装包完整性（SHA256 与 minisign 签名）或排查自动更新问题"
+   ]
+  },
+  "sha": "48a7381f28e5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

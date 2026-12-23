@@ -3703,5 +3703,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8aa77dc89ae4": {
+  "identity": {
+   "one_liner": "基于 Rust 的 Postgres 迁移与 SQL 的 Linter、格式化器和语言服务器",
+   "review": "Squawk 是一个用 Rust 编写的 CLI 工具，用于检查 Postgres 迁移脚本和 SQL 文件中的问题，并支持代码格式化。它内置基于 rust-analyzer 解析器构建的 CST/AST 解析流程来记录警告，规则可通过 --exclude、squawk-ignore 注释或 .squawk.toml 配置文件关闭。适用于需要管理 Postgres schema 变更的团队，可通过 npm、PyPI、Docker 安装，也提供 VSCode 插件、WASM Playground 和 GitHub PR 评论集成。",
+   "highlights": [
+    "提供 Linter、代码格式化器与语言服务器三种能力，针对 Postgres 迁移与 SQL 文件",
+    "支持通过 --exclude 参数、squawk-ignore / squawk-ignore-file 注释及 .squawk.toml 配置文件禁用规则",
+    "可经 npm、PyPI、Docker（ghcr.io 镜像）安装，并提供 VSCode 扩展、浏览器 Playground 及 upload-to-github 子命令在 PR 上创建评论"
+   ],
+   "use_cases": [
+    "在 CI 或 pre-commit 钩子中检查 Postgres 迁移 SQL 文件",
+    "使用 squawk format 命令就地格式化 migrations 目录下的 SQL 文件",
+    "通过 GitHub Action 或 upload-to-github 子命令在 Pull Request 上留下检查评论"
+   ]
+  },
+  "sha": "8aa77dc89ae4",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc969e15cab4": {
+  "identity": {
+   "one_liner": "开源 SQL Server 执行计划分析器，GUI 与 CLI 双形态，内置 MCP 服务器。",
+   "review": "PerformanceStudio 是一个面向开发者和 DBA 的 SQL Server 执行计划分析工具，基于 .NET 构建，提供跨平台桌面 GUI（Avalonia）与 planview 命令行工具两种形态。它解析 .sqlplan XML，按 30 条规则输出含严重级别的警告、缺失索引建议和计划对比，并内置 MCP 服务器供 AI 工具调用。MIT 许可，预编译二进制无需 .NET SDK。",
+   "highlights": [
+    "解析 .sqlplan XML，检测内存授予过大、行估算偏差、TempDB 溢出、并行倾斜、隐式转换、参数嗅探等问题，警告附带 Info/Warning/Critical 级别与算子节点 ID",
+    "提供 GUI（计划树、操作员属性、计划对比、Query Store 集成）与 CLI（JSON/紧凑输出、REPL 交互会话）两种使用方式，支持 Windows/macOS/Linux 预编译包",
+    "内置 stdio MCP 服务器，支持通过 AI 客户端分析计划；可选 GCF 紧凑输出格式以减少 token 消耗"
+   ],
+   "use_cases": [
+    "在命令行或 CI 管道中批量分析 .sqlplan 文件并输出 JSON 结果",
+    "连接 SQL Server 实例捕获实际执行计划并进行交互式排查",
+    "通过 MCP 协议让 AI 编码助手读取和审查已加载的查询计划"
+   ]
+  },
+  "sha": "dc969e15cab4",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58e066ed5a76": {
+  "identity": {
+   "one_liner": "为 AI 代理提供本地 Markdown 文件持久记忆的 MCP 工具",
+   "review": "ExoMind 是一个面向 AI 编码代理（Claude Code、Codex、Cursor 等）的本地优先记忆工具。它把规则、决策和未完成工作存为本机 .exomind 目录下的纯 Markdown 文件，通过 hook 和 MCP 在会话开始时注入上下文，会话结束时保存交接。支持跨代理共享同一记忆，核心包无需服务器、Docker 或外部数据库。README 同时说明其局限：小模型仍可能忽略已注入的规则。",
+   "highlights": [
+    "将规则、决策和进度以纯 Markdown 文件形式存储在本地 .exomind 文件夹，可直接编辑、提交或删除",
+    "通过 hook 和本地 stdio MCP 服务器（13 个工具）连接 Claude Code、Codex、Cursor 等代理，并可经 HTTPS 或文件导出接入手机端 Claude/ChatGPT/Gemini",
+    "记忆检索结合 SQLite 全文搜索（FTS5）、时间新旧与记忆链接关系；规则默认全额注入，独立于 token 预算竞争"
+   ],
+   "use_cases": [
+    "在多个 AI 编码代理之间共享同一份项目规则、决策和未完成工作",
+    "让新会话自动获得上次会话的交接内容，无需重复说明项目背景",
+    "需要本地存储、可版本控制且不依赖外部服务或账号的记忆管理"
+   ]
+  },
+  "sha": "58e066ed5a76",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

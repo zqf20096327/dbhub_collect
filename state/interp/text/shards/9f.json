@@ -4143,5 +4143,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f71eeb8f665c": {
+  "identity": {
+   "one_liner": "供编码代理按规范将 macOS 微信 4.x 本地 SQLCipher 库解密为明文 SQLite 的 Skill",
+   "review": "该项目以 Agent Skill 形式为 Claude Code、Codex 等编码代理提供一份中文实现规范，涵盖页布局、密钥派生、HMAC 认证、逐页解密、WAL 处理与验收标准，代理据此自行实现工具后导出本人已授权的本地微信数据库。项目只提供规范而非可运行脚本；密钥获取仅 Branch A 有完整路径，输出为明文 SQLite 而非格式化聊天记录。",
+   "highlights": [
+    "自包含中文实现规范：含页布局、密钥派生与 HMAC 认证、逐页解密、WAL 处理、测试用例与验收标准",
+    "要求每次运行报告三类独立验证结果：主库解密、快照一致性、授权范围内逐库结论",
+    "包含 SKILL.md 入口、离线参考文档与 docs/隐私离线检查脚本"
+   ],
+   "use_cases": [
+    "在本人设备与账户范围内，将 macOS 微信 4.x 本地 db_storage 数据库导出为明文 SQLite",
+    "为编码代理提供可离线执行的数据库恢复实现规范",
+    "对解密后数据库进行页 HMAC、结构与内容独立交叉验证"
+   ]
+  },
+  "sha": "f71eeb8f665c",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4bace2235c8": {
+  "identity": {
+   "one_liner": "基于 MCP 的 AI 代理本地长期记忆服务器，单文件 SQLite 存储。",
+   "review": "CPersona 是一个 MCP 服务器，为 Claude Code、Codex、Cursor 等客户端提供跨会话记忆：代理写入摘要，CPersona 存入单个 SQLite 文件并提供检索。它不调用生成模型做存取，检索向量、全文与关键词搜索并行，reconstruct 返回引用来源。需 Python 环境，可选运行嵌入服务器以启用向量搜索；无嵌入服务时降级为关键词搜索并在召回时提示。MIT 协议。",
+   "highlights": [
+    "记忆存储于本机单个 SQLite 文件，无账号、无云服务，可用 sqlite3 .backup 备份",
+    "向量、全文与关键词搜索并行，支持精确名称、标识符、错误字符串及无空格的日文等文字",
+    "提供 cpersona dashboard 只读仪表盘查看存储与召回情况，记忆按 agent/project_id/channel 隔离共享"
+   ],
+   "use_cases": [
+    "需要编码代理跨会话记住决策、原因和历史事件的开发者工作流",
+    "将 ChatGPT、Claude memory、MEMORY.md、Obsidian 等已有记忆迁移或索引到本地存储",
+    "运行多个代理与多个项目共用一份记忆数据库而不混淆的场景"
+   ]
+  },
+  "sha": "f4bace2235c8",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fec59587117f": {
+  "identity": {
+   "one_liner": "自托管的小说聚合搜索与阅读工具，聚合书源、网盘分享与电报频道三类来源。",
+   "review": "BookSaver 是一个自托管的小说搜索与阅读服务，将 Legado 书源、网盘分享链接、电报频道三类来源合并到一次搜索中，提供在线阅读、TXT/EPUB 导出和一键转存网盘功能。支持 Docker、Windows 可执行文件、Linux/macOS 二进制和源码四种部署方式，数据存储于 SQLite。项目本身不附带任何书源或内容，需用户自行导入书源 JSON 并配置网盘 Cookie。采用 AGPL-3.0 许可。",
+   "highlights": [
+    "聚合 Legado 书源、网盘分享、电报频道三类来源进行统一搜索，支持在线阅读与 TXT/EPUB 导出",
+    "支持绑定夸克/百度/115 网盘账号进行一键转存，并内置多用户邀请码机制与每日导出/转存限额配置",
+    "技术栈为 Go + Vue 3 + SQLite（无 CGO），前端嵌入二进制，提供 Docker、预编译包、源码等多种运行方式"
+   ],
+   "use_cases": [
+    "在服务器/NAS 上部署个人小说搜索与阅读站点，通过浏览器或 PWA 在手机上使用",
+    "导入 Legado 书源 JSON 后进行搜索和在线阅读，并导出 TXT/EPUB 文件",
+    "生成邀请码供多人使用，各用户书架与阅读进度独立，可设置每日导出与转存限额"
+   ]
+  },
+  "sha": "fec59587117f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

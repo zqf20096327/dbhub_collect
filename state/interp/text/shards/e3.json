@@ -4080,5 +4080,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6f4e2d4456fe": {
+  "identity": {
+   "one_liner": "自托管的财富管理与投资研究工作台，报告结论可回查原始证据。",
+   "review": "Fundlix 是一个自托管的开源研究工作台，包含 CLI、Data、Eval 等模块，用于生成带引用的财务研究报告并回查原始 PDF 证据页。用户需自备授权模型与数据源；README 明确其不执行交易，且插件 JavaScript 无沙箱隔离，PDF 读取器不提供 OCR 或恶意文件防护。",
+   "highlights": [
+    "报告引用可回溯至来源 PDF 原始页面，保存的报告可重新打开而无需重新运行研究",
+    "提供离线 CLI demo，安装后无需模型密钥即可在 runs/ 目录生成四份合成报告",
+    "支持 Docker Compose 或本地 PostgreSQL 部署完整研究工作区"
+   ],
+   "use_cases": [
+    "追踪财务报告中结论数字对应的原始 PDF 证据页",
+    "在本地自托管环境中运行投资研究代理工作流",
+    "使用 Eval 模块对已保存的答案进行模型或人工复评"
+   ]
+  },
+  "sha": "6f4e2d4456fe",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "acf89e4990fc": {
+  "identity": {
+   "one_liner": "用安全 Rust 重写的 SQLite，兼容 SQLite 3 文件格式并支持 no_std 与 WebAssembly。",
+   "review": "graphitesql 是用纯 Rust 实现的 SQLite 重实现，作为单一 crate 提供存储、B-tree、SQL 解析器和虚拟机，目标是与 SQLite 3 文件格式逐字节兼容，并经过与 sqlite3 CLI 的差分测试验证。它面向 WebAssembly、嵌入式/no_std 环境和沙箱主机等需要无 unsafe、无 FFI、无第三方依赖的场景。使用者通过 Connection::open_memory/open/create 调用，或使用内置的类 sqlite3 CLI 的命令行工具。需注意其目标不是性能更快，也不提供 C ABI 兼容层。",
+   "highlights": [
+    "以单一 Rust crate 实现 SQLite 3 文件格式的读写，支持 WAL、回滚日志、auto_vacuum、VACUUM INTO 与 LRU 页缓存",
+    "包含 SQL 引擎，支持 JOIN、CTE、窗口函数、触发器、外键、UPSERT、RETURNING、ALTER TABLE、JSON/JSONB 及 EXPLAIN QUERY PLAN",
+    "整个 crate 使用 #![forbid(unsafe_code)]，无第三方依赖，提供 no_std 构建与 R-Tree、FTS5 虚拟表，并附带仿 sqlite3 的 CLI 与内置基准测试脚本"
+   ],
+   "use_cases": [
+    "在浏览器或 wasm 沙箱中运行与 SQLite 文件格式兼容的数据库",
+    "嵌入式或裸机环境（no_std + alloc，自带存储抽象 Vfs trait）",
+    "需要无 unsafe、无 FFI、通过受控 Vfs 访问存储的沙箱或能力型主机环境"
+   ]
+  },
+  "sha": "acf89e4990fc",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

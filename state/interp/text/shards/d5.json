@@ -3903,5 +3903,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6902bbeb521f": {
+  "identity": {
+   "one_liner": "Go 类型安全 ORM，以字段指针实现编译期列检查，无需代码生成",
+   "review": "ant 是一个 Go ORM，将列表示为字段指针（如 ant.Gt(&Users.Age, 18)），由编译器检查列名与值类型，避免手写字符串。支持 PostgreSQL、MySQL、MariaDB、SQLite、SQL Server 五种数据库，迁移为纯 SQL。依赖 Go 1.27+（Include 需要方法级类型参数）。配套 antvet 分析器可随 go vet/golangci-lint 运行，测试可检测 N+1 查询，无条件的 UPDATE/DELETE 会被拒绝。通过 go get 安装。",
+   "highlights": [
+    "查询的条件、连接、投影、聚合、子查询、CTE、窗口函数及 JSON 列内值均由编译器检查",
+    "支持一对一、一对多、多对多关系，通过 Include 批量加载；变更跟踪下 SaveChanges 仅写入变更列",
+    "迁移为纯 SQL，由 diff 从结构体生成、drift 与数据库比对；支持 savepoints、隔离级别、重试与读副本事务"
+   ],
+   "use_cases": [
+    "需要在编译期发现列拼写或类型错误的 Go 数据库应用",
+    "需要 N+1 检测、无条件写保护等运行期防护的项目",
+    "使用 PostgreSQL/MySQL/MariaDB/SQLite/SQL Server 并希望以纯 SQL 管理迁移的团队"
+   ]
+  },
+  "sha": "6902bbeb521f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8c23fd6aa6d3": {
+  "identity": {
+   "one_liner": "基于 Hono v4 与 React 19 的 pnpm monorepo 全栈后台管理系统",
+   "review": "Zenith Admin 是一个 pnpm monorepo 结构的全栈后台管理系统：后端用 Hono + PostgreSQL 提供 RESTful API，前端用 React 19 + Vite + Semi Design v2，shared 包统一前后端类型与 Zod 校验。覆盖认证授权、组织架构、工作流、支付、IoT 等模块，依赖 Node.js 26、PostgreSQL 与 Redis，多租户与 License 为可选功能。",
+   "highlights": [
+    "后端按 ZENITH_ROLES 拆为 api/worker 两种进程角色，任务调度使用 pg-boss 队列，实时通信经 Redis pub/sub 跨进程扇出",
+    "支持九种文件存储后端切换、JWT 双 Token 静默续期、OIDC/SAML/LDAP/AD 企业身份源接入",
+    "提供 AGENTS.md 与 .agents/skills 项目 Skill，供 AI 工具端到端生成 Schema、迁移、路由到页面代码"
+   ],
+   "use_cases": [
+    "需要认证授权、权限模型、日志审计等后台基础模块的管理系统开发",
+    "需要审批工作流、通知中心、支付对账、文件网盘等业务模块的内部平台搭建",
+    "需要为 AI 辅助开发提供项目约定与代码生成工作流的团队参考实现"
+   ]
+  },
+  "sha": "8c23fd6aa6d3",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6032f2ec6d94": {
+  "identity": {
+   "one_liner": "本地运行的任务看板与调度器，将任务交给 Claude Code 代理在独立分支上执行。",
+   "review": "VibeTrack 是一个在 macOS 本地运行的任务跟踪与编排工具，面向使用 Claude Code 的开发者。它通过后台调度器执行周期任务，将一次性任务以看板流程（Backlog 到 Review）分配给配置的代理运行，每个运行使用 git worktree 隔离，结果进入人工 Review。安装依赖 Claude Code 登录、uv 和 git；限流时任务会自动等待并恢复。",
+   "highlights": [
+    "提供 Backlog/To do/In progress/Review/Done 看板，队列按优先级（P0-P3）和并发上限（默认 4 workers）调度任务",
+    "git 仓库中的运行各自获得独立 worktree，支持任务依赖与文件夹锁机制",
+    "订阅用量达限的任务标记为 limited 并在重置后自动续跑同一会话；Review 面板支持批准、请求修改和评论"
+   ],
+   "use_cases": [
+    "在个人 Mac 上为多个 git 仓库安排周期性 Claude 任务（如每天定时运行提示词）",
+    "将一次性开发任务排队交给多个代理并行执行，人工审核后合并分支",
+    "在 Claude 订阅用量受限时让任务自动暂停并在重置后继续"
+   ]
+  },
+  "sha": "6032f2ec6d94",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

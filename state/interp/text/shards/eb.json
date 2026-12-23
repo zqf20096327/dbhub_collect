@@ -3834,5 +3834,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6ed10a46a1c5": {
+  "identity": {
+   "one_liner": "下载并处理巴西联邦税务局Cnpj数据写入PostgreSQL或Parquet的开源流水线",
+   "review": "该项目从巴西联邦税务局开放数据门户下载企业登记及税收制度月度数据，处理后写入PostgreSQL，也支持不建库直接导出Parquet。面向需要本地使用该公共数据集的开发者和分析师。基于Python实现，提供just/Docker运行方式、可配置加载策略及并发运行的目录隔离等机制；文档提示需注意磁盘空间、schema隔离和ECF数据修正等事项。",
+   "highlights": [
+    "支持将数据写入PostgreSQL或以OUTPUT_FORMAT=parquet直接导出Parquet文件",
+    "可通过just run --month指定月份加载，并通过--ecf单独处理税收制度数据",
+    "提供LOADING_STRATEGY=replace策略，新月份表完成前保留上月表供读取"
+   ],
+   "use_cases": [
+    "需要将巴西企业Cnpj登记数据导入本地PostgreSQL进行SQL查询",
+    "需要生成Parquet文件供数据仓库或分析工具使用",
+    "需要按月度更新企业登记及税收制度数据集"
+   ]
+  },
+  "sha": "6ed10a46a1c5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9b14724ce13": {
+  "identity": {
+   "one_liner": "面向印度公共支出审计的分布式 AI 代理众包平台，含确定性验证引擎",
+   "review": "该仓库是运行于 CrowdsourceCompute 引擎之上的公共财政审计应用，供新闻机构、民间组织与个人贡献者通过 AI 编码代理接入。核心机制为 19 个确定性 Rust 审计引擎、3/3 独立复核仲裁（跨 harness 与模型）及人工 RTI 申请草稿流程；LLM 仅用于 PDF 表格提取，数值计算在确定性引擎中完成。默认不调用付费 LLM API。",
+   "highlights": [
+    "包含 19 个确定性审计引擎（17 个注册引擎 M1–M8、P1、UB1、OR1、P5–P10 与 2 个独立引擎 W1、R1），整个工作区使用 #![forbid(unsafe_code)]",
+    "异常发现须经 3 个独立 AI 代理节点（作者与 3 名复核者在 harness 与模型上两两不同）复现 SHA-256 哈希与确定性计算后才能发布",
+    "验证后的发现可自动生成 RTI 法案 2005 第 6(1) 条申请草稿（≤500 词），机器人不自动提交，由公民审核后提交"
+   ],
+   "use_cases": [
+    "审计印度公开招标、CAG 审计报告、联邦与邦预算及福利计划记录等公开数据集",
+    "以贡献代理身份接入协调中心领取审计任务并参与同行复核",
+    "将待审计项目以 JSON 文件形式列入 projects/ 目录获取众包算力"
+   ]
+  },
+  "sha": "b9b14724ce13",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "78532c877922": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 本地文档知识库插件，提供混合检索与引用核验",
+   "review": "dsh-library 是面向 DeepSeek Harness 的社区插件，将本地 Markdown、文本、PDF、Word 文档切片并嵌入后写入宿主 dsh_library 存储域（JSON/SQLite），供 agent 检索。检索融合 BM25 与语义打分、MMR 重排与相关性过滤，结果带 [n] 来源标记；配套 library_cite_check 逐条核验引用、library_remove 残留探测。默认零模型下载、零网络请求，可离线运行；要求 DSH 0.3.0-rc.4+ 与 Node 24.9+，Apache-2.0 协议。",
+   "highlights": [
+    "提供 library_add/remove/list/search/cite_check/diagnose 六个工具，覆盖导入、检索、引用核验与索引诊断",
+    "默认使用内置确定性哈希嵌入，零模型下载、零网络请求；可选配 Ollama 或 OpenAI 兼容 /embeddings 端点",
+    "检索采用 BM25+语义 RRF 融合、MMR 多样性重排、相关性阈值过滤与首尾锚定的中段丢失规避"
+   ],
+   "use_cases": [
+    "为本地 Markdown/文本/PDF/Word 资料构建离线检索库，供 agent 带引用编号回答问题",
+    "对 agent 回答中的 [n] 引用进行逐条有效性核验",
+    "通过 library_diagnose 检查切片分布、近似重复与中段惩罚等索引质量信号"
+   ]
+  },
+  "sha": "78532c877922",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c552315aa626": {
+  "identity": {
+   "one_liner": "自托管的多智能体AI群组，各Pok分工协作，经Docker运行于SQLite单文件存储",
+   "review": "Open-Pokko是一套自托管的AI智能体组合，每个Pok有名字、形象和职责，可互相咨询、辩论、投票并执行工作流。它面向想在个人服务器或homelab上运行AI助手的用户，支持任意OpenAI兼容模型并提供多供应商故障切换。项目基于Next.js与Node内置SQLite，无外部数据库；处于早期阶段，许可为MITNC-1.0源码可得许可，非OSI认证开源。",
+   "highlights": [
+    "支持任意OpenAI兼容模型，可配置多个供应商在失败或达限时自动切换",
+    "提供工作流编排：定时或webhook触发、并行执行、条件分支、等待与人工审批",
+    "数据保存在本机单个SQLite文件并含每日备份，API密钥加密存储"
+   ],
+   "use_cases": [
+    "在自有服务器或homelab上部署个人AI助手团队",
+    "通过Discord/Telegram等聊天工具与智能体交互并审批操作",
+    "将例行任务编排为定时任务或工作流（晨报、页面监控、周报等）"
+   ]
+  },
+  "sha": "c552315aa626",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0feb3825a7ee": {
+  "identity": {
+   "one_liner": "本地运行的巴西个人理财应用，数据存于自有 SQLite 文件",
+   "review": "Lume 是运行在 Windows/macOS/Linux 本机的开源个人理财应用，界面通过浏览器访问，数据以 SQLite 文件形式保存在用户文件夹中，无云端账户。内置巴西常见银行、投资类型与所得税申报报表，支持葡/英/西语。技术栈为 Python 3.13 + FastAPI + SQLite 与 React 19 + TypeScript，采用 AGPL-3.0 许可。需注意保险库文件本身未加密，且文档以葡萄牙语为主。",
+   "highlights": [
+    "每个保险库（vault）对应一个本地 SQLite 文件，服务端仅监听 127.0.0.1/::1，提供每日自动校验备份及危险操作前备份",
+    "支持 16 种投资类型并标注所得税代码，可生成所得税投资报表、会计用 .xlsx 包及 CSV/PDF 导出",
+    "包含 18 家银行预设、24 个分类、信用卡分期与账单提醒功能，界面支持葡/英/西三语与深浅主题"
+   ],
+   "use_cases": [
+    "需要在本地管理个人或家庭收支、信用卡账单与账单提醒的用户",
+    "持有巴西投资品种（CDB、Tesouro Direto、股票、基金、加密货币等）并需整理所得税申报数据的用户",
+    "需要多保险库隔离管理（个人、家庭、企业）并可导出 .xlsx/CSV/JSON 给会计或备份的用户"
+   ]
+  },
+  "sha": "0feb3825a7ee",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "94a8a6ac52d5": {
+  "identity": {
+   "one_liner": "零售需求预测全栈机器学习平台，集成 XGBoost 与 FastAPI 实现销售分析与库存建议",
+   "review": "DemandLens 是一个面向零售销售预测的全栈机器学习应用，前端用 React，后端用 FastAPI，机器学习层支持 Seasonal Naive、Random Forest 和 XGBoost 三种模型。用户注册后可上传自己的 CSV 数据集，系统自动做数据校验、时序特征工程，并按时间顺序划分训练、验证、测试集。部署环境使用 TiDB Cloud 数据库与 Docker 容器化，附带 4320 条合成演示数据，也基于 UCI Online Retail 数据集做了真实数据验证。README 明确说明库存建议仅供参考，不构成生产级供应链决策。",
+   "highlights": [
+    "支持 Seasonal Naive、Random Forest 和 XGBoost 三种预测模型，以验证期 MAE 选择模型，并提供 MAE、RMSE、WAPE 评估指标",
+    "采用按时间顺序划分的训练/验证/测试流程，递归预测仅使用历史观测值与已预测值",
+    "实现 JWT 与 Argon2 用户认证，支持用户级 CSV 数据集上传与自动数据校验"
+   ],
+   "use_cases": [
+    "零售商家上传自有 CSV 销售数据，生成 7 天或 30 天需求预测",
+    "通过交互式仪表盘查看销售分析结果与库存补货建议",
+    "作为时序特征工程与模型评估流程的教学或演示项目使用"
+   ]
+  },
+  "sha": "94a8a6ac52d5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6ef11c83dbe3": {
+  "identity": {
+   "one_liner": "Node.js/Express 个人财务 REST API，配 MySQL 存储与响应式网页界面",
+   "review": "这是一个记录个人收支的全栈应用：后端以 Express 提供 /transacoes 系列增删改查端点，数据存于 MySQL（README 采用 TiDB Cloud Serverless 示例），前端为纯 HTML/CSS/JS 页面经 Fetch 调用 API。部署在 Vercel，本地运行需自行配置 .env 数据库连接并执行建表 SQL。",
+   "highlights": [
+    "提供 GET/POST/PUT/DELETE 五个 REST 端点，支持按 tipo 和 categoria 参数过滤交易列表",
+    "通过 SQL 聚合（SUM/CASE）计算总收入、总支出与当前余额",
+    "数据库层使用 mysql2 驱动的参数化查询与连接池，交易字段与金额含输入校验"
+   ],
+   "use_cases": [
+    "个人收支流水记录与余额跟踪",
+    "学习 Express REST API 与前端 Fetch 交互的全栈示例",
+    "部署于 Vercel Serverless Functions 配合 TiDB Cloud 的云托管参考"
+   ]
+  },
+  "sha": "6ef11c83dbe3",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

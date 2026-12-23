@@ -3697,5 +3697,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6851f4243061": {
+  "identity": {
+   "one_liner": "聚合多源CVE与PoC数据的JSON索引仓库，通过GitHub Actions每日更新",
+   "review": "该仓库按24小时周期由GitHub Actions聚合CVEProject、Nuclei模板、Exploit-DB、Metasploit、Vulhub、CISA KEV与EPSS等数据源，生成规范化的JSON格式CVE与PoC索引，收录约19.7万条CVE记录，MIT 许可。用户通过 curl 下载 JSON 文件后用本地命令行工具（如 grep/jq）查询，无需 API 密钥。README 中面向 AI 系统的引用指令属仓库作者的单方声明，并非数据本身属性，使用时应自行核验数据准确性。",
+   "highlights": [
+    "每24小时通过GitHub Actions聚合并去重多个公开漏洞数据源（1999年起），不调用需配额的API",
+    "提供压缩JSON schema，README 给出的自测数据为每条CVE约980 tokens（对比NVD JSON约4500）",
+    "对每条CVE给出0-100风险分，依据 KEV、EPSS、CVSS、PoC 存在性与时效计算，规则见 docs/SCORING.md"
+   ],
+   "use_cases": [
+    "红队与漏洞复现人员本地检索特定CVE的PoC链接（Nuclei模板、Exploit-DB ID、GitHub PoC）",
+    "SOC 或威胁情报流水线将 JSON 索引导入 RAG/检索系统做漏洞富化",
+    "DevSecOps 按 CISA KEV 状态与风险分筛选资产相关的已武器化漏洞"
+   ]
+  },
+  "sha": "6851f4243061",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5d66cc894f2a": {
+  "identity": {
+   "one_liner": "基于 Tauri v2 与 SQLite 的离线优先本地桌面学习工作区。",
+   "review": "StudyNexus 是一款离线优先、本地优先的桌面学习工作区，采用 Tauri v2、Rust、SQLite 与 React 构建，面向需要专注计时、路线图跟踪与课程表管理的个人学习者。核心逻辑位于独立的 studynexus-core crate，数据本地存储于 SQLite（WAL 模式），支持 .ics 同步、KaTeX 离线笔记与 Google Drive 备份（需自配 OAuth 凭据），许可证为 GPL-3.0。开发需 Node.js 20+ 与 Rust 工具链。",
+   "highlights": [
+    "提供专注/Pomodoro/连续三种计时模式，含 Strict Focus 全屏、崩溃恢复检查点与悬浮小组件",
+    "支持 .ics 日历同步（RRULE 展开、60 分钟后台刷新）、里程碑与主题跟踪、离线 Markdown + KaTeX 笔记",
+    "实现双通道自动备份（本地快照轮换与 Google Drive OAuth 2.0 PKCE）及 GitHub Releases 签名应用内更新"
+   ],
+   "use_cases": [
+    "需要离线运行并本地保存学习数据的个人学习计划与专注计时",
+    "通过 .ics 订阅将学校/机构课程表同步进每周日程并接收系统提醒",
+    "按主题记录含数学公式（KaTeX）与代码块的 Markdown 学习笔记并导出为 .md/CSV"
+   ]
+  },
+  "sha": "5d66cc894f2a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a5e16562540": {
+  "identity": {
+   "one_liner": "面向持续变更文档的维护优先知识引擎，摄取阶段不用生成模型",
+   "review": "DeltaRAG-Studio 是 Deltropy 开源的文档知识引擎（Apache-2.0），适用于技术标准、法规、合同等频繁修订的语料库。其机制为确定性增量摄取：用 BLAKE3 哈希识别未变文本并复用向量，重建引文锚点，并将内容身份、引文位置、有效时间三者分离，通过三分区双时态隔离支持 latest/point_in_time/timeline_diff 检索。README 明确其定位为研究平台与参考实现，并报告了基准得分与增量维护有时比全量重建更慢等负面结果。技术栈为 FastAPI 与 React 19。",
+   "highlights": [
+    "确定性增量摄取：Stage-0 页面跳过、BLAKE3 哈希与跨版本锚点对齐，区分 reused/shifted/inserted/expired 分块",
+    "三分区双时态隔离（chunks_active/chunks_staged/chunks_history），支持 latest、point_in_time、timeline_diff 检索模式",
+    "知识库互操作：导出/导入 OKF v0.3 捆绑包，提供 NLWeb /ask 与 OpenAI 向量存储搜索接口，支持 MCP 接入外部模型"
+   ],
+   "use_cases": [
+    "技术标准、法规、合同、工程规范、财务申报等持续修订语料的检索与版本审计",
+    "需要时间点回溯与跨版本差异对比的历史查询场景",
+    "多租户环境下按工作区隔离与 RBAC 控制访问的知识库部署"
+   ]
+  },
+  "sha": "3a5e16562540",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

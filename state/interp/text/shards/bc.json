@@ -3608,5 +3608,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f743d38835e3": {
+  "identity": {
+   "one_liner": "PostgreSQL 扩展与服务，通过监视器状态机实现集群自动故障转移",
+   "review": "pg_auto_failover 由 PostgreSQL 扩展、监视器服务和 keeper 组成，用于管理 Postgres 集群的自动故障转移，支持 Postgres 13 至 18，最少可用两个数据节点（主/备）启动。监视器实现状态机，在备节点不可用或延迟过大时将其从 synchronous_standby_names 移除，并在其恢复健康前禁止故障转移以防数据丢失。默认使用同步复制，2.0 起支持 Citus 集群 HA。可通过 PGDG 软件包仓库安装。",
+   "highlights": [
+    "监视器实现状态机，基于 PostgreSQL 内核机制提供高可用，最少支持两节点架构",
+    "支持任意数量的备节点，默认同步复制，可将节点移出复制仲裁组",
+    "2.0 起支持为 Citus 集群实现高可用"
+   ],
+   "use_cases": [
+    "需要自动故障转移的 PostgreSQL 集群运维",
+    "多备节点生产架构部署",
+    "Citus 分布式集群的高可用配置"
+   ]
+  },
+  "sha": "f743d38835e3",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "768a1cbb7c97": {
+  "identity": {
+   "one_liner": "基于 MySQL LOAD DATA 语句的 Laravel 文件导入包",
+   "review": "该包为 Laravel 应用封装 MySQL 的 LOAD DATA 语句，用于将 CSV/TSV 等文本文件导入 MySQL 表。提供链式构建器设置列、字段、行选项、跳过行数、replace/ignore 处理，并可通过 LoadsFiles trait 在 Eloquent 模型上调用。要求 PHP 8.2+ 与 Laravel 12+（旧版本可选用历史发行版）；使用本地文件需启用 local_infile。",
+   "highlights": [
+    "通过链式构建器支持 LOAD DATA 语句的常规选项（暂不支持分区表）",
+    "提供 LoadsFiles trait，可在 Eloquent 模型上直接调用 loadFile/loadFileBuilder",
+    "支持指定数据库连接、忽略行数、set 预处理及重复键/错误处理"
+   ],
+   "use_cases": [
+    "将 CSV/TSV 文件批量导入 MySQL 数据表",
+    "在 Laravel 项目中通过 Eloquent 模型加载文件数据",
+    "需要 replace/ignore 方式处理重复键的导入任务"
+   ]
+  },
+  "sha": "768a1cbb7c97",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "259bb8966021": {
+  "identity": {
+   "one_liner": "单二进制 Rust 版 TeslaMate 替代程序，内嵌仪表盘，兼容原 PostgreSQL 模式",
+   "review": "TeslaMate-RS 是用 Rust 编写的 TeslaMate 替代实现，将 Elixir 运行时与外部 Grafana 合并为单个二进制文件，前端嵌入 Preact 与 ECharts 构建的 Web 界面。它直接读取现有 TeslaMate PostgreSQL 数据库与加密 token，内置官方的 25 个仪表盘 JSON，并提供分时电价、GPX/CSV 导出、MQTT 与 Home Assistant 状态接入。面向已在运行 TeslaMate 或计划在低内存设备（如树莓派）上部署的 Tesla 车主；需 PostgreSQL 15–19，许可证为 AGPL-3.0-or-later。",
+   "highlights": [
+    "以单二进制运行，README 记载空闲内存约 4.1 MB，兼容官方 PostgreSQL schema（109 个 Ecto 迁移）与 AES.GCM.V1 加密 token，可回退至官方 TeslaMate",
+    "内置 25 个官方 TeslaMate 仪表盘及原生月度报告，支持导入自定义 Grafana JSON 仪表盘，界面提供中英文与多主题、密度模式",
+    "提供分时（TOU）地理围栏电价计算、GPX 1.1/CSV 导出、实时 MQTT/Home Assistant 状态，以及批量写入（UNNEST 微批）与只读事务查询机制"
+   ],
+   "use_cases": [
+    "在树莓派、512 MB 云 VPS 或 NAS 等低内存设备上记录 Tesla 行驶与充电数据",
+    "已有 TeslaMate PostgreSQL 数据库的用户迁移并保留历史数据与登录凭证",
+    "按地理围栏分时电价自动计算充电成本，或与 Home Assistant/MQTT 集成展示车辆状态"
+   ]
+  },
+  "sha": "259bb8966021",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f29e9f495bc0": {
+  "identity": {
+   "one_liner": "基于 Python/Tkinter 与 SQLite 的本地密码管理器，采用 AES-256-GCM 加密",
+   "review": "PassMan 是一个运行在本地的密码管理器，使用 Python 编写，界面基于 Tkinter + sv-ttk，数据存储于 SQLite 文件 vault.db。登录、密码与备注经 scrypt 派生密钥后以 AES-256-GCM 加密，标题与地址明文存储以支持搜索。适合需要在本地管理密码条目的用户；为原型阶段，不支持更改主密码，主密码丢失不可恢复。",
+   "highlights": [
+    "使用 scrypt（N=2^15）派生 256 位密钥，登录、密码、备注以 AES-256-GCM 加密，每字段独立 nonce 并通过 AAD 绑定字段名",
+    "提供密码生成器（长度 8-64、可选字符集）与强度评估，复制到剪贴板 20 秒后清除",
+    "支持 5 分钟无操作自动锁定与手动锁定、明暗主题即时切换、Delete/F2 等快捷键，核心模块含 unittest 自动测试"
+   ],
+   "use_cases": [
+    "在单台电脑上以本地数据库文件管理网站登录凭据，不依赖网络服务",
+    "需要生成随机密码并检查其字符构成强度的场景",
+    "通过 python main.py 指定路径运行多个 vault.db 库文件"
+   ]
+  },
+  "sha": "f29e9f495bc0",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

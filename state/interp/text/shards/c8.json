@@ -4131,5 +4131,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "56aa4de14061": {
+  "identity": {
+   "one_liner": "将 Discord 服务器消息存入本地 SQLite 的命令行归档工具",
+   "review": "discrawl 是一个 Go 编写的 CLI 工具，把 Discord 服务器的消息、频道、成员等数据保存到本机 SQLite 数据库中，支持离线 FTS5 全文搜索、SQL 查询和终端浏览，也可导入 Discord 桌面客户端缓存的消息（含私信）。适合需要本地检索 Discord 历史消息的用户。注意大型服务器的历史回填受 Discord API 限速影响。",
+   "highlights": [
+    "支持四种归档来源：Discord bot 同步、桌面客户端缓存导入（wiretap）、Git 快照订阅、远程 Worker 归档",
+    "内置 FTS5 全文搜索，无需外部服务；可选配置 embedding 提供商实现语义与混合搜索",
+    "提供 publish/subscribe 生成分片 Git 快照用于分享，快照排除 wiretap 私信，令牌不写入快照"
+   ],
+   "use_cases": [
+    "离线检索和用 SQL 分析自己的 Discord 服务器历史消息",
+    "在多台机器间通过 Git 快照共享归档，读取方无需 Discord 凭据",
+    "为启动器、代理或 CI 提供稳定的 JSON 状态输出与自动化采集"
+   ]
+  },
+  "sha": "56aa4de14061",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a0cc3918c869": {
+  "identity": {
+   "one_liner": "纯 Go 实现的 SQLite 驱动，无需 CGo，集成向量/全文/混合搜索等扩展能力。",
+   "review": "gosqlite 是一个不依赖 CGo 的 Go SQLite 驱动模块，注册为 \"sqlite\" 与 \"sqlite3\" 两个驱动名，提供 database/sql 兼容的 *sql.DB 嵌入。除驱动外，还包含向量搜索、FTS5 全文搜索、RRF 混合排序、加密 VFS、内存 MVCC、可加载 SQL 扩展目录等组件，并附带供 AI 编程助手使用的 skills 任务说明。LiteORM 与 gorm dialector 为独立伴随模块。",
+   "highlights": [
+    "纯 Go 实现，无需 CGo，支持 GOOS 交叉编译生成静态二进制；同时注册 \"sqlite\" 和 \"sqlite3\" 驱动名，并接受旧的 sql.Open 与 _* DSN 参数形式",
+    "提供基于 sqlite-vec 的类型化向量搜索（L2/Cosine/Dot/Hamming、int8/bit 量化编码、谓词下推）与基于 FTS5 的全文搜索（自定义 Go 分词器、BM25、snippet/highlight），并用 fusion.RRF 做混合排序",
+    "支持可实现的用户 VFS（vfs.Register + vfs.VFS/File 接口）、页面级加密（vfs/crypto）、校验和（vfs/cksm）、内存 MVCC、有界页面缓存，以及 ext/ 目录下的可加载 Go SQL 扩展"
+   ],
+   "use_cases": [
+    "需要不依赖 C 工具链进行交叉编译、发布静态二进制的 Go 应用嵌入 SQLite",
+    "需要向量搜索、全文搜索或混合排序的应用，含通过 LiteORM 的 vec:/fts: 声明式模型标签使用搜索的场景",
+    "需要静态加密、自定义 VFS 存储后端、changeset 离线同步或 blobstore 大对象存储的嵌入式数据库场景"
+   ]
+  },
+  "sha": "a0cc3918c869",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d2828195320f": {
+  "identity": {
+   "one_liner": "自托管邮箱自动回复与转发工具，基于 IMAP/SMTP 定时巡检并按规则处理来信",
+   "review": "MailRelay 定时检查邮箱未读来信，按规则执行自动回复、转发或两者，基于 IMAP/SMTP 与 SQLite，管理台、规则和数据均保存在本地。提供规则模拟与两级演练模式，只有全局和规则演练均关闭才会实际发信，并内置冷却期、防循环检查和每账号发信上限。适用于需要在自有电脑或服务器上运行邮件自动处理的用户，支持 Windows 免安装版、源码和 Docker Compose 三种运行方式。",
+   "highlights": [
+    "按主题、发件人、正文关键词和时间段匹配规则，回复支持富文本与内嵌图片，转发包含原邮件摘要",
+    "提供规则预览与模拟测试，新邮箱默认演练模式，配合防循环邮件头检查与滚动窗口发信上限",
+    "支持 Windows x64 免安装 EXE、Python 3.11+ 源码和 Docker Compose 部署，提供 OpenAPI 接口与 AES-256-GCM 加密备份导出"
+   ],
+   "use_cases": [
+    "为旧邮箱来信自动发送地址变更通知",
+    "非工作时间自动回复预计处理时间",
+    "将特定主题的邮件自动转发给指定同事"
+   ]
+  },
+  "sha": "d2828195320f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b180edd83370": {
+  "identity": {
+   "one_liner": "面向小鹏车主的自托管遥测采集平台，数据落本地 SQLite 并生成报表与 Home Assistant 集成",
+   "review": "XPengMate 是一个非官方开源项目（MIT），通过用户本人账号周期性采集小鹏车辆的车况快照、行程、充电与能耗数据，保留原始 JSON 写入本地 SQLite。它提供 CLI（25 个子命令）、Docker Compose + Grafana 部署、MQTT 发布订阅和 HACS 形式的 Home Assistant 集成。项目不分发厂商密钥，要求用户从自有 APK/IPA 与设备备份自行提取凭据；部分链路（令牌刷新、Android 自动加载）标注为待真机标定。",
+   "highlights": [
+    "采集车辆快照、行程轨迹、充电会话、按日能耗与四轮胎压数据，幂等写入 SQLite 并留存原始 JSON",
+    "生成单文件自包含 HTML 报表，并内置 Grafana 预置仪表盘与 PostgreSQL 同步命令",
+    "提供 Home Assistant 集成（sqlite 只读桥接与 offline 预览模式）、MQTT 状态发布/订阅，控车服务默认经 ControlGate 停用"
+   ],
+   "use_cases": [
+    "小鹏车主在 NAS/服务器/树莓派上自托管记录车辆里程、充电与能耗历史",
+    "将车况数据接入 Home Assistant 或自有 MQTT broker 的智能家居环境",
+    "离线生成行程轨迹、胎压趋势、充电曲线等 HTML 报表并导出 CSV/JSON"
+   ]
+  },
+  "sha": "b180edd83370",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

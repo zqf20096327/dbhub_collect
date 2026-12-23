@@ -3783,5 +3783,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8fc9987a51fb": {
+  "identity": {
+   "one_liner": "从富途 OpenD 采集港股逐笔行情并按交易日写入 SQLite WAL 的 Python 工具",
+   "review": "该工具通过 Futu OpenD 接收港股逐笔成交，经映射器与内存队列、批量写入线程落入每日一个 SQLite WAL 数据库，并配套质量报告、带校验的日终归档（zstd+SHA-256 manifest）及 systemd/Telegram 运维工具。需 Python 3.10+ 与有效港股行情权限；队列位于内存，停机或断线期间可能缺数据。项目已于 2026-12-23 归档，不再处理 Issue 与 PR，但程序与文档仍可用。",
+   "highlights": [
+    "按香港交易日切分写入每日 SQLite WAL 数据库，支持读写并行",
+    "日终归档经 SQLite 一致性备份生成 zstd 文件、SHA-256 校验与 manifest，保留策略只清理通过校验的旧日库",
+    "提供 Docker mock 回放（无需 Futu 账户）、hk-tickctl CLI 查询/校验工具及 Telegram 健康摘要与异常通知"
+   ],
+   "use_cases": [
+    "长期采集港股逐笔成交数据并存入本地 SQLite，用于量化研究与回测数据积累",
+    "在 Linux 服务器上以 systemd 常驻运行，配合主机监控与 watchdog 观察采集状态",
+    "通过 Docker mock 回放在不连接真实行情的情况下体验查询与检查工具"
+   ]
+  },
+  "sha": "8fc9987a51fb",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

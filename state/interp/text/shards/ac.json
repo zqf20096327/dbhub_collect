@@ -4097,5 +4097,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "523dd333b107": {
+  "identity": {
+   "one_liner": "ClickHouse 官方 ODBC 驱动，通过 ODBC 接口访问 ClickHouse 数据源。",
+   "review": "这是 ClickHouse 官方实现的 ODBC 驱动，用于将 ClickHouse 作为 ODBC 数据源访问，面向需要通过 ODBC 应用（如 BI 工具）连接 ClickHouse 的用户。提供 Windows（MDAC）、UnixODBC、iODBC 三种驱动管理器支持，安装方式包括预编译包、Homebrew 和源码构建。驱动须与应用同架构（32/64 位）并使用同一 ODBC provider；配置通过 DSN 参数完成，支持 TLS 客户端证书、JWT AccessToken、压缩传输等选项。README 提示搭配 ClickHouse server 24.11 及以上版本兼容性更好，32 位应用仅支持 Windows 上从源码构建。",
+   "highlights": [
+    "支持 MDAC/WDAC、UnixODBC、iODBC 三种 ODBC 驱动管理器，提供 Windows x64、Linux x86_64、macOS arm64 预编译包",
+    "DSN 参数支持 TLS/SSL 证书验证、客户端证书、JWT AccessToken（实验性）、数据压缩及兼容性设置（SqlCompatibilitySettings）",
+    "可通过 URL 查询字符串传递 database、default_format（支持 ODBCDriver2 与 RowBinaryWithNamesAndTypes）、session_id 等参数"
+   ],
+   "use_cases": [
+    "通过 ODBC 接口的 BI 或报表应用连接 ClickHouse 数据源",
+    "Windows/Linux/macOS 环境下为应用配置 DSN 访问 ClickHouse",
+    "需要 TLS 加密或基于 JWT 令牌认证的连接场景"
+   ]
+  },
+  "sha": "523dd333b107",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "53703d396bc9": {
+  "identity": {
+   "one_liner": "从 Wikidata/Wiktionary 提取语言数据的 CLI 工具",
+   "review": "Scribe-Data 是一个 Python 命令行工具，用于从 Wikidata、Wiktionary 和 Unicode CLDR 提取并格式化语言数据，涵盖名词、动词、emoji 关键词等类型，通过 SPARQLWrapper 执行 SPARQL 查询。默认输出面向 Scribe 应用，其他项目可通过编写 YAML 数据契约复用。需 Python 3.12+，可经 uv 或 pip 安装。",
+   "highlights": [
+    "提供 list/get/total/convert/download/filter_data 等 CLI 子命令，并支持交互模式",
+    "通过 YAML 数据契约映射 Wikidata 词位形式到应用数据键，并生成对应 SPARQL 查询",
+    "支持下载 Wikidata lexeme 与 Wiktionary 转储并对数据形式进行审计"
+   ],
+   "use_cases": [
+    "为输入法或语言学习类应用获取特定语言的名词、动词、emoji 关键词等数据",
+    "批量解析 Wikidata lexeme 转储以构建自定义语言数据管道",
+    "检查导出数据是否满足数据契约要求并按新契约过滤既有数据集"
+   ]
+  },
+  "sha": "53703d396bc9",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8d50a7052e93": {
+  "identity": {
+   "one_liner": "将 CEL 表达式转换为多种 SQL 方言 WHERE 子句的 Go 库",
+   "review": "cel2sql 是一个 Go 编写的库，读取 CEL（Common Expression Language）表达式并生成面向 PostgreSQL、MySQL、SQLite、DuckDB、BigQuery、Spark SQL 和 OpenSearch 的 SQL 条件子句。通过 go get 安装，经 WithDialect 选择目标方言，支持 JSON/JSONB、数组、正则、时间戳等特性，并提供字段名校验、递归深度限制、输出长度限制等默认启用的防护选项。项目包含 322 个用例的一致性测试套件，另有 Python、Java、.NET 等语言移植版本。",
+   "highlights": [
+    "支持 7 种 SQL 方言，通过 WithDialect() 函数式选项切换，默认 PostgreSQL",
+    "内置字段名校验、JSON 转义、ReDoS 防护、递归深度限制（默认 100）与 SQL 输出长度限制（默认 50,000 字符）等安全机制，默认启用",
+    "通过 WithSchemas、WithJSONVariables、WithColumnAliases 等选项支持 JSON 检测、变量映射与列名别名，并支持参数化转换（ConvertParameterized）"
+   ],
+   "use_cases": [
+    "在 Go 应用中用 CEL 表达式构建动态 SQL 过滤条件并转换为指定数据库方言",
+    "需要同一套过滤表达式在不同数据库（如 PostgreSQL 与 MySQL）之间复用的多后端服务",
+    "以参数化查询方式生成带占位符的 SQL 以配合预编译语句使用"
+   ]
+  },
+  "sha": "8d50a7052e93",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

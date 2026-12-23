@@ -3785,5 +3785,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b8bd14c67e9e": {
+  "identity": {
+   "one_liner": "基于 Next.js 的开源 SaaS 启动模板，内置数据库、认证与支付集成",
+   "review": "Play Next.js 是面向 SaaS 初创团队的免费开源 Next.js 模板，集成 Prisma + PostgreSQL、NextAuth 认证、Stripe 订阅支付及 MDX 博客，页面组件使用 Tailwind CSS 和 TailGrids 构建。安装需 npm install --legacy-peer-deps（React 19 存在 peer 依赖冲突），本地通过 npm run dev 运行在 localhost:3000，可部署至 Vercel 或 Netlify。",
+   "highlights": [
+    "集成 PostgreSQL（Prisma）、NextAuth 认证、Stripe 支付与 MDX 博客功能",
+    "包含登录、注册、博客、关于等 SaaS 常用页面与组件，使用 Tailwind CSS 样式",
+    "支持部署到 Vercel 和 Netlify，个人与商业项目均可免费使用"
+   ],
+   "use_cases": [
+    "快速搭建包含订阅支付功能的 SaaS 产品网站",
+    "需要内置用户登录注册与数据库集成的 Next.js 项目起点",
+    "为 SaaS 产品补充基于 MDX 的内容博客"
+   ]
+  },
+  "sha": "b8bd14c67e9e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91c493ad3189": {
+  "identity": {
+   "one_liner": "Rust 编写的分布式缓存，兼容 RESP3 协议的 Redis 替代实现",
+   "review": "Ember 是用 Rust 编写的内存分布式缓存服务器，实现 RESP3 协议，可直接使用 redis-cli 和现有 Redis 客户端库。支持字符串、列表、哈希、集合、有序集合等数据类型，内置集群模式（16384 哈希槽、SWIM gossip、槽位迁移）、AOF 持久化与快照、可选 AES-256-GCM 静态加密。注意其有意不实现 Lua 脚本、Streams 和多数据库。适合需要 Redis 协议接口的缓存部署场景。",
+   "highlights": [
+    "实现 Redis 的 RESP3 协议，支持字符串、列表、集合、有序集合、哈希、位图、HyperLogLog 等数据类型命令",
+    "内置集群模式：16384 哈希槽、SWIM gossip 成员协议、基于 epoch 的故障转移与在线槽位迁移",
+    "支持 AOF 追加日志与 forkless 快照持久化，可选 AES-256-GCM 静态加密及密钥轮转；编译期可选 HNSW 向量搜索、protobuf 存储和 gRPC API"
+   ],
+   "use_cases": [
+    "通过 redis-cli 或现有 Redis 客户端库进行缓存读写",
+    "需要多节点哈希槽分片与在线槽位迁移的集群部署",
+    "需要 AOF 持久化、静态加密和 Prometheus 指标的缓存服务运维场景"
+   ]
+  },
+  "sha": "91c493ad3189",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0509c1c823ff": {
+  "identity": {
+   "one_liner": "每30分钟自动生成的DMR用户ID数据库，支持多型号电台导入",
+   "review": "该项目提供定期自动更新的DMR用户数据库文件，供Ailunce HD1、Anytone、Tytera MD-380/390、MD-2017及Pi-Star用户下载导入，使电台显示新注册用户的呼号。数据每30分钟重新生成，条目数多于验证版但新用户信息可能不完整；MD-2017版本因格式限制仅含前10万用户。",
+   "highlights": [
+    "每30分钟自动重新生成数据库文件，自动纳入新注册的DMR用户",
+    "针对Ailunce、Anytone、Tytera多型号及Pi-Star提供不同格式版本，各版本带有相应文件头",
+    "提供Pi-Star的SSH修改教程，可将数据库下载地址替换为该项目源"
+   ],
+   "use_cases": [
+    "Pi-Star热点用户希望电台显示屏和Web界面显示更多呼号信息",
+    "使用Ailunce HD1或Anytone D868UV/D878UV等电台、需要手动导入最新DMR用户ID列表的操作者",
+    "需要比验证版数据库更及时更新的场景，且可接受部分新用户数据不完整"
+   ]
+  },
+  "sha": "0509c1c823ff",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ef8a2722613": {
+  "identity": {
+   "one_liner": "本地优先的 Web UI，汇总检索、回放与统计多个 AI 编码代理会话记录",
+   "review": "CodeSesh 是一个本地优先的 Web 工具，扫描各 AI 编码代理（Claude Code、Codex、Cursor、Gemini CLI 等 20 余种）存放在隐藏目录中的会话历史，统一提供搜索、回放、书签、令牌与成本统计。无需账号与遥测，使用 SQLite 缓存索引，可通过 npx codesesh 直接运行，也支持 Hub/Worker 跨机器汇聚。部分代理仅支持部分字段（如成本或会话树）。",
+   "highlights": [
+    "支持 ⌘K/Ctrl+K 命令面板与结构化搜索，可按代理、项目、标签、成本等过滤，并支持中文子串与代码标识符匹配",
+    "提供仪表盘统计令牌总量、缓存令牌、记录成本及基于模型价格的估算，会话可导出为 Markdown 或 PNG",
+    "包含本地 CLI（codesesh search/show/usage）与只读 MCP 服务器，并支持 Hub/Worker 跨机器收集"
+   ],
+   "use_cases": [
+    "在多个 AI 编码代理间跨工具检索历史会话与对话内容",
+    "统计各代理、模型的令牌用量与成本（记录值与估算值分别标注）",
+    "通过 Hub/Worker 汇总多台机器上的会话数据；或经 MCP 以只读方式向编码代理暴露本地会话"
+   ]
+  },
+  "sha": "2ef8a2722613",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c5d8665e9e63": {
+  "identity": {
+   "one_liner": "基于 PHP 与 CodeIgniter 3 的客户与公司管理 Web 系统",
+   "review": "一个运行在 Apache/MySQL 环境下的业务管理应用，提供客户、项目、库存物料、供应商、人工费用等记录管理及报表查看功能，采用 CodeIgniter 3 的 MVC 架构组织代码。仓库附带 claintmanage.sql 数据库文件，通过 XAMPP/WAMP 部署后导入 SQL 并配置 database.php 与 base_url 即可运行。项目定位为教育学习用途，未附开源许可证，商用或再分发需联系开发者。",
+   "highlights": [
+    "支持客户、项目、物料库存、供应商、人工与费用记录的集中管理，并提供业务与财务报表查看",
+    "采用 CodeIgniter 3 MVC 架构，数据库使用 MySQL/MariaDB，前端为 HTML5/CSS3/JavaScript",
+    "仓库包含 claintmanage.sql 数据库文件，可通过 phpMyAdmin 导入并修改 config 文件后在本地环境运行"
+   ],
+   "use_cases": [
+    "需要在本地 XAMPP/WAMP 环境搭建客户端与项目记录管理系统的场景",
+    "学习 CodeIgniter 3 MVC 架构与 PHP Web 应用的教学或练习用途",
+    "对客户、供应商、库存与费用记录进行集中录入和查看的小型业务管理场景"
+   ]
+  },
+  "sha": "c5d8665e9e63",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8b69688d5da": {
+  "identity": {
+   "one_liner": "基于 Electron 的多账户 AI 桌面客户端，统一管理多家 AI 服务账户并支持一键切换",
+   "review": "Knitz 是一个 GPL-3.0 开源桌面应用，将 Claude、ChatGPT、Gemini、DeepSeek、Qwen、Grok 等账户集中在一个界面，提供用量显示、一键账户切换（支持 Ctrl+Tab 快捷键）和 Knitz-V1 本地路由轮换机制。它还包含文件代理模式和本地会话。README 明确提示多账户轮换可能违反服务商条款，用户需自行承担风险。",
+   "highlights": [
+    "支持在统一界面管理多家 AI 服务的多个已登录账户，显示各账户剩余额度或冷却时间",
+    "内置 Knitz-V1 本地路由，按 Claude→Gemini→ChatGPT 固定顺序在账户达到限额时自动转移会话，生成文件自动保存到本地 artifacts 目录",
+    "提供文件夹代理模式，可选择 Ask first、Auto-edit 或 Full auto 三种自主级别，所有更改可先预览并一键撤销"
+   ],
+   "use_cases": [
+    "在工作和个人等多组 AI 账户之间切换，而不在浏览器间反复登录",
+    "某个账户消息额度用尽时，通过 Continue here 在另一账户或另一 AI 中继续未完成的会话",
+    "让 Claude、ChatGPT 或 Gemini 读取和修改本地指定文件夹内的文件并运行获准的命令"
+   ]
+  },
+  "sha": "e8b69688d5da",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c933fffe40cb": {
+  "identity": {
+   "one_liner": "供房产经纪人分享看房清单的 Web 应用，基于 RealtyAPI 与 MySQL",
+   "review": "Open Houses 是一个面向房产经纪人的房源看房应用，用户可按条件（如是否有即将到来的开放日）搜索房源，注册账号后将房源保存为清单并生成链接分享给客户，还能按日期和开放时间组织清单形成看房日程。项目使用 Express、MySQL 数据库和 RealtyAPI，需配置 API 密钥及数据库等环境变量后以 npm start 运行。",
+   "highlights": [
+    "支持房源搜索与按开放日等条件过滤",
+    "注册用户可创建清单并生成分享链接，按日期与开放时间组织看房日程",
+    "密码使用 bcrypt 哈希存储，会话通过 jose JWT（HttpOnly Cookie）持久化"
+   ],
+   "use_cases": [
+    "经纪人为客户整理一天内可看房的房源清单并发送链接",
+    "按开放日时间安排连续看房的日程",
+    "搜索带即将开放日信息的在售房源"
+   ]
+  },
+  "sha": "c933fffe40cb",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

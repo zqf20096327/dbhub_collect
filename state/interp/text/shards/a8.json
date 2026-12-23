@@ -4246,5 +4246,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d12e2f5917ad": {
+  "identity": {
+   "one_liner": "面向 AI 编程代理的 MCP 工具服务器，将 46 个工具打包为单一二进制文件并按配置文件按需暴露。",
+   "review": "agent-tool 是一个用 Go 编写的 MCP 工具服务器，为 Claude Code、Cursor、Codex 等 AI 编程代理提供文件、进程、网络与逆向分析类工具。其文件工具具备编码感知能力，支持 EUC-KR、Shift-JIS、GB18030 等编码，Edit/Read/Write/Grep 等操作在读写时保留原始编码与缩进风格；默认 core 配置仅暴露 12 个工具，其余 46 个工具可通过 toolbox 网关按需调用，以控制模型上下文占用。文本响应默认截断至 32K 字符并提供分页游标。",
+   "highlights": [
+    "将 46 个工具（文件操作、SSH/SFTP、进程管理、SQL/Redis/消息队列、DAP 调试器、PE/ELF/Mach-O 静态分析等）打包为单一二进制，通过 core/core-lite/coding/remote/analysis/full 等配置文件按需暴露",
+    "文件工具编码感知，支持 EUC-KR、Shift-JIS、GB18030 与 UTF-8 之间的读取、编辑及 ConvertEncoding 转换；Edit 支持缩进风格保留与 dry_run",
+    "响应默认 32K 字符截断、128K 上限，分页工具返回 next_offset/next_cursor；Analyze 支持借助 PDB/DWARF/IL2CPP 元数据将 x86/x64 函数反编译为 C 并提供 xref、函数边界与调用图"
+   ],
+   "use_cases": [
+    "在含 EUC-KR/Shift-JIS/GB18030 等非 UTF-8 编码文件的遗留项目中，让 AI 代理进行不损坏编码的读写与搜索",
+    "通过 SSH/SFTP、SQL、Redis、MQTT/Kafka 等工具让代理执行远程运维与数据库/消息队列操作",
+    "使用 DAP 调试器（dlv/debugpy/codelldb）与 Analyze 静态分析工具，让代理进行二进制逆向与调试任务"
+   ]
+  },
+  "sha": "d12e2f5917ad",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3d02a63f9cb": {
+  "identity": {
+   "one_liner": "基于 SQL 声明式 schema 对比生成 PostgreSQL 迁移的 CLI 工具",
+   "review": "pgmold 是一个用 Rust 编写的 CLI 工具，用户以纯 SQL 文件声明目标 schema，工具对比前后状态生成 ALTER 类迁移语句，可在应用前审阅或生成编号迁移文件对接现有迁移流程。支持从数据库导出基线、plan 预览、事务内 apply，并提供 --rename 处理重命名。默认拒绝删除表和列，对可能阻塞读写的迁移发出警告；另含 Kubernetes operator。",
+   "highlights": [
+    "对比 SQL 文件或数据库状态生成迁移语句，apply 在事务中执行",
+    "默认拒绝 drop 表/列，并对可能阻塞读写的迁移发出警告",
+    "提供 dump、plan、diff、apply 子命令，支持多文件 schema、GitHub Action 与 Terraform provider"
+   ],
+   "use_cases": [
+    "以声明式 SQL 管理 PostgreSQL schema 并生成可审阅的迁移文件",
+    "CI 中检测对数据库的直接改动",
+    "需要防范破坏性删除操作（drop 表/列）的团队迁移流程"
+   ]
+  },
+  "sha": "d3d02a63f9cb",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ec8edf99319": {
+  "identity": {
+   "one_liner": "TypeScript 授权库，在进程内执行 RBAC/ABAC 与字段级权限检查并解释决策",
+   "review": "Rolebook 是面向 TypeScript 应用的开源授权库，核心以零运行时依赖的方式在应用进程内运行，无网络调用。`check()` 返回决策码，`explain()` 可追踪被评估的规则；可选 Sharing 包将成员、邀请与审计记录写入自有的 PostgreSQL 或 SQLite。安装需用带 scope 的 @rolebook/core（npm 上未加 scope 的 rolebook 是无关项目），Core 仅支持 ES modules，需 Node.js 24 以上；每类资源至多一个父类型，输入无效时默认拒绝。",
+   "highlights": [
+    "提供 RBAC、ABAC、字段级权限与有界关系继承检查，deny 优先于 allow",
+    "check() 返回决策码，explain() 输出规则评估轨迹，用于解释每次授权决策",
+    "可选包在自有的 PostgreSQL 或 SQLite 中存储成员、邀请与审计历史"
+   ],
+   "use_cases": [
+    "多工作区/多租户应用中按工作区赋予不同角色与条件",
+    "在服务端渲染时展示记录但隐藏计费等敏感字段",
+    "将文件夹权限沿层级传递到文档，或邀请协作者并设置访问过期"
+   ]
+  },
+  "sha": "3ec8edf99319",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

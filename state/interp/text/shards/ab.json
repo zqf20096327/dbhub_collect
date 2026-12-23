@@ -3677,5 +3677,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f7d31110fbfd": {
+  "identity": {
+   "one_liner": "本地读取 Claude Code/Codex/OpenCode 记录并生成 token 用量面板的工具",
+   "review": "该项目读取本机 Claude Code、Codex 和 OpenCode 的会话记录，生成包含日历热力图、按工具/模型分类的每日用量和成本估算的 Web 面板，通过 npx 运行并在 localhost:4747 打开。统计数据缓存在本地 SQLite 中，即使原记录被清理仍可查看历史。适用于使用这些 AI 编码工具并希望查看本地历史用量数据的开发者。",
+   "highlights": [
+    "读取 Claude Code、Codex、OpenCode 三种工具的本地记录文件，提供日历热力图、每日用量（按工具/模型分列）、输入/输出/缓存读写细分、项目与模型归属及 5 小时/7 天窗口统计",
+    "统计缓存于本地 SQLite 数据库，保留旧记录被清理后的历史；成本按当前公开 API 费率估算，并支持对任意模型设置价格覆盖",
+    "支持 npx 直接运行、Docker、systemd 用户服务、发布包和源码构建五种运行方式，除可选的计划窗口查询外数据均留在本地"
+   ],
+   "use_cases": [
+    "查看本机 Claude Code、Codex、OpenCode 的历史 token 用量和按 API 费率折算的成本",
+    "通过日历热力图和会话明细回顾过去一年各天、各项目、各模型的用量分布",
+    "以 Docker 或 systemd 服务方式自托管长期运行的用量面板"
+   ]
+  },
+  "sha": "f7d31110fbfd",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a5bcac6dc43": {
+  "identity": {
+   "one_liner": "基于Spring Boot与Kafka的微服务工单平台，结合AI分析与pgvector检索",
+   "review": "这是一个基于Java 21、Spring Boot的微服务工单管理平台，面向客户支持场景，提供AI情感与紧急度分析、基于规则的工单路由、以及通过PostgreSQL pgvector实现的RAG知识检索。服务间通过Kafka事件驱动通信，包含Eureka服务发现、API网关、JWT认证等约十个服务模块。运行需配置Google Cloud凭证，本地依赖Docker Compose启动基础设施。",
+   "highlights": [
+    "采用事件驱动架构，通过Kafka异步处理工单分析、路由与知识检索流程",
+    "包含Eureka服务发现、API网关、认证、工单、AI编排、分析、路由、RAG等多个微服务模块",
+    "支持本地、Docker、Kubernetes三种运行profile，并提供客户、客服、管理员三种角色的React仪表板"
+   ],
+   "use_cases": [
+    "需要自动化分类、优先级判定与路由的客服工单处理流程",
+    "学习事件驱动微服务、Outbox模式、RAG与Spring AI集成的工程实践参考",
+    "搭建包含语义检索的知识库与工单管理一体化系统"
+   ]
+  },
+  "sha": "6a5bcac6dc43",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d849a1c15a99": {
+  "identity": {
+   "one_liner": "本地可验证执行与审批内核，让编码代理提议、人工批准后在本地运行数据操作",
+   "review": "RPE-Harness 是一个本地执行内核，运行编码代理提出的确定性数据操作（CSV 去重/过滤、JSON 规范化/补丁、env 编辑、SQLite 只读导出），经人工审批后执行并校验输出。面向需要可审计本地数据转换的开发者和平台工程师。它不运行任意脚本或生成代码，仅覆盖七个目录契约，审批绑定提议摘要，参数变更需重新批准。依赖极少，仅 openpyxl 和 cloudpickle，无后台服务。",
+   "highlights": [
+    "提供零依赖 stdio MCP 服务器和本地审批收件箱（CLI 与仅回环的 Web UI），面向 Claude Code、Codex CLI、Cursor 等 MCP 客户端",
+    "内置六个就绪契约（tabular.deduplicate、json.normalize、env.patch、sqlite.query_export 等）及一个 adapter-gated 的 xlsx.inspect 契约，可通过 entry_points 注册 ContractPlugin",
+    "在 macOS（sandbox-exec）、Linux（bwrap）、Windows（Job Object）上提供原生 OS 隔离，并支持 SHA-256/RSA-SHA256 资产来源校验"
+   ],
+   "use_cases": [
+    "让代理生成数据清洗规则，本地执行前由人工审批并做契约校验（如 CSV ID 前导零丢失、JSON 数字写法变化）",
+    "将审批与执行内核嵌入自定义宿主，通过 HostAPI 的七个方法（start/confirm/execute 等）或 JSON CLI 集成",
+    "需要跨平台本地隔离运行受限数据操作，且避免常驻后台服务的场景"
+   ]
+  },
+  "sha": "d849a1c15a99",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

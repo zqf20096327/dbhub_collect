@@ -4322,5 +4322,140 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c520ac4692cf": {
+  "identity": {
+   "one_liner": "基于 Rust 与 GPUI 的多引擎原生数据库客户端",
+   "review": "DBDelve 是一个用 Rust 和 GPUI 编写的跨平台数据库客户端，无需 Electron 和 JVM，支持 macOS、Linux 和 Windows。它连接 Postgres、MySQL、MongoDB、Redis、ClickHouse 等多种数据库，并通过 ODBC 桥接更多引擎；提供连接管理、单元格编辑、CSV 导入、查询计划可视化、ER 图等功能。面向需要本地桌面工具操作多种数据库的开发者。注意 macOS 版未公证，需经 Homebrew 清除隔离标志。",
+   "highlights": [
+    "支持 Postgres、MySQL、MariaDB、SQLite、MongoDB、Redis、ClickHouse 等引擎，其他数据库可经内置 ODBC 桥接入",
+    "提供连接的项目分组、标题栏着色、只读/读写权限模式，破坏性操作前需确认",
+    "内置 MCP 支持，可向 Claude Code、Cursor 等代理共享连接，写操作默认需人工批准，DELETE/DROP 被拒绝"
+   ],
+   "use_cases": [
+    "开发者在本地桌面环境中连接和管理多种数据库引擎",
+    "需要从 DBeaver 或 TablePlus 迁移既有连接配置（含密码和 SSH 设置）的用户",
+    "需要将数据库 schema 提供给 MCP 编码代理（如 Claude Code、Cursor）同时控制其读写权限的团队"
+   ]
+  },
+  "sha": "c520ac4692cf",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df637ac3b82e": {
+  "identity": {
+   "one_liner": "一体化 Docker 媒体栈平台，通过单一容器部署并管理自动化媒体服务组合",
+   "review": "DUMB 是一个 All-In-One 容器化媒体栈控制平面，将 Debrid/Usenet 下载、Arr 自动化、媒体服务器、请求工具、数据库与反向代理等数十个组件整合到单容器部署中，并提供仪表盘统一管理服务生命周期、日志、指标与嵌入式 UI。适合自建自动化媒体库的用户。镜像以 ghcr.io 为推荐源，亦支持 Proxmox LXC 原生安装。项目基于 GNU GPLv3 许可，环境变量需正确设置 PUID/PGID（须大于 0）。",
+   "highlights": [
+    "单一容器内置媒体服务器、Arr 自动化、Debrid 与 Usenet 工作流、请求/观看列表工具等可选用组件",
+    "提供引导式部署控制平面，包含服务安装、配置、生命周期管理、日志、健康检查、更新与恢复自动化",
+    "支持嵌入式服务 UI、Traefik 与 Cloudflare 访问层、可选 Authelia 身份认证（OIDC 与 ForwardAuth），以及指标与数据库健康诊断"
+   ],
+   "use_cases": [
+    "从零搭建包含 Radarr/Sonarr/Lidarr、Jellyfin/Plex 等组件的自动化媒体库",
+    "以 Debrid 或 Usenet 为下载来源的媒体获取与流媒体播放流程",
+    "需要统一仪表盘管理多服务日志、指标、通知与访问控制的个人部署环境"
+   ]
+  },
+  "sha": "df637ac3b82e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a1b7a64a9ca7": {
+  "identity": {
+   "one_liner": "输入想学的内容，AI 生成首课与学习计划的 Next.js 学习应用",
+   "review": "Zoonk 是一个开源学习应用：用户输入想学的内容，几分钟后生成第一课，随后附带学习计划。项目为 monorepo（pnpm 多应用），技术栈含 Next.js、Prisma、PostgreSQL、Vercel AI SDK、better-auth 与 Tailwind/shadcn，课程与计划经 AI Gateway 生成。适合想自学、自部署或参与开发的用户。本地开发无需环境变量，未配置的服务保持关闭。",
+   "highlights": [
+    "支持输入学习主题后由 AI Gateway 生成第一课与学习计划",
+    "提供完整的本地开发命令链：db:setup、dev、build、test（Vitest）、e2e（Playwright）、i18n 等",
+    "支持 Git worktree 自动化设置，为每个 worktree 生成独立数据库并可部署 PR 预览"
+   ],
+   "use_cases": [
+    "自学者输入主题获取课程与学习计划",
+    "开发者本地自部署或参与贡献（含多 worktree 并行开发）",
+    "基于 Next.js + Prisma + AI SDK 构建教育类应用的参考实现"
+   ]
+  },
+  "sha": "a1b7a64a9ca7",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4965a4996afc": {
+  "identity": {
+   "one_liner": "自托管事务邮件 API，单 Docker 容器提供 REST 发信、队列与入站 SMTP",
+   "review": "BunMail 是面向开发者的自托管事务邮件服务，用 TypeScript 基于 Bun、Elysia 与 Drizzle ORM、PostgreSQL 构建。它通过 REST API 和 SMTP 提交发送事务邮件，内置 DKIM 签名、SPF/DMARC 检查、带重试的邮件队列、webhook、模板与入站邮件接收。生产模式要求先注册发件域名并部署 DNS 记录；应用仅监听 127.0.0.1，需自备反向代理与 TLS。README 提醒送达率取决于发件域信誉与 IP 状态。",
+   "highlights": [
+    "提供 REST 发送 API、SMTP 提交、Postgres 队列（重试至 48 小时）与 HMAC 签名 webhook",
+    "内置每域名 2048 位 RSA DKIM 签名、SPF/DKIM/DMARC 校验与 DMARC 聚合报告解析",
+    "支持入站 SMTP、Mustache 模板、幂等键、批量发送（单请求最多 100 封）与单容器 Docker 部署"
+   ],
+   "use_cases": [
+    "为自己的应用以 API 或 SMTP 方式从自有服务器发送注册、通知等事务邮件",
+    "接收并存储入站邮件，配合 webhook 处理回复与退信事件",
+    "需要 DKIM/DMARC 等发信合规配置管理与 DMARC 报告查看的域名运营场景"
+   ]
+  },
+  "sha": "4965a4996afc",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0d1c8b8c9412": {
+  "identity": {
+   "one_liner": "面向编码代理的 171 个路由式 SKILL.md 技能目录，覆盖软件工程方法与证据",
+   "review": "",
+   "highlights": [
+    "包含 171 个活跃 SKILL.md 技能文件，分 18 个类别，另有 78 个退役名称保留为重定向",
+    "根系线技能对每次变更应用显式失败处理、与风险成比例的证据及完成前验证门槛",
+    "提供 Auto-agents 2.7.1 运行器，可在新会话中运行已提交计划，支持顺序或可选并行通道执行"
+   ],
+   "use_cases": [
+    "在 Claude Code 中通过插件市场安装后，按名称调用技能来定义 API 契约、审计 Web 应用 OWASP 漏洞或威胁建模支付 API",
+    "为多租户 ERP 设计数据模型、租户与索引方案",
+    "运行离线 fixture 示例以观察任务路由的证据来源，如票据分类基线或检索否定控制诊断"
+   ],
+   "softened": [
+    "review:『world-class』置空"
+   ]
+  },
+  "sha": "0d1c8b8c9412",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a348c519435": {
+  "identity": {
+   "one_liner": "基于 Rust+Tauri 2 的桌面 SQL 客户端，内置 MCP 服务器供 AI 代理调用。",
+   "review": "PlatypusDB 是一款桌面 SQL 客户端，支持 PostgreSQL、MySQL、SQLite、DuckDB 等 20 种数据源，用于执行查询、浏览编辑数据、设计表和查看执行计划。面向需要同时使用多个数据库的开发者、DBA 和分析师。采用 Rust 核心加 Tauri 2 + React 界面，以 AGPL-3.0 协议开源，提供 Windows/macOS/Linux 安装包及便携版；AI 代理访问经连接级权限控制，变更需用户确认。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQL Server、Oracle、ClickHouse、SQLite、DuckDB、MongoDB、Redis 等 20 种数据源，共享同一编辑器和结果网格",
+    "内置 MCP 服务器，Claude Code、Cursor 等 MCP 客户端可复用已保存连接，权限分只读/读写级，写入操作需在应用内确认",
+    "提供连接类型窗口框着色、风险语句确认、生产连接手动提交、编辑保存生成 undo 脚本等机制，并支持 SSH/代理/云登录连接"
+   ],
+   "use_cases": [
+    "日常需要在多个数据库（如 PostgreSQL 与 MySQL）间切换执行查询和编辑数据",
+    "通过 MCP 客户端让 AI 助手以受控权限访问数据库并执行操作",
+    "需要解释慢查询、设计表结构、生成 ER 图和比较 schema 的数据库维护工作"
+   ]
+  },
+  "sha": "6a348c519435",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

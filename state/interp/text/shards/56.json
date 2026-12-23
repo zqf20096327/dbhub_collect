@@ -3908,5 +3908,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fd2e61c76a3d": {
+  "identity": {
+   "one_liner": "自托管健身与营养追踪应用，数据存于单个 SQLite 文件",
+   "review": "Lyftr 是一个可自托管的训练与营养记录应用，由 Go/Gin + SQLite 后端和 Expo/React Native（TypeScript）前端组成，通过 Docker Compose 部署于 amd64/arm64/armv7，并提供浏览器版与 Android APK。功能含 800+ 动作库、Gym Mode 引导与休息计时、营养与体重记录。当前为 Beta，JSON 导出暂不能重新导入，iOS 版尚在计划中。",
+   "highlights": [
+    "内置 800+ 动作的练习库（来自 open-exercise-db，每日同步），支持程序模板、超集、有氧、计时组、RPE 与休息计时",
+    "提供 Gym Mode 逐动作引导界面、个人纪录、肌肉图、容量趋势与 12 周一致性热力图",
+    "数据保存为单个 SQLite 文件，可导出全部数据为 JSON、训练记录为 CSV，并支持从 CSV 导入训练历史"
+   ],
+   "use_cases": [
+    "希望自托管训练记录、不依赖云账号与订阅的个人健身用户",
+    "需要在手机离线记录训练（无信号时本地保存、恢复后上传）的场景",
+    "需在服务器上以 Docker 快速部署并控制注册（限首位用户或关闭）的个人或家庭实例"
+   ]
+  },
+  "sha": "fd2e61c76a3d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b73a5aed58de": {
+  "identity": {
+   "one_liner": "离线漏洞数据库与包搜索库，将多源公告转为 CVE 5.2 记录存入 SQLite。",
+   "review": "appthreat-vulnerability-db（vdb）从 vuln-list、OSV、NVD、GitHub、Packagist 等上游下载漏洞数据，转换为 CVE 5.2 架构并写入带 purl/vers 索引的 SQLite 文件（.vdb7），供 owasp-dep-scan 等库离线按 purl、CPE 或 git URL 查询。查询完全在本地文件上运行，扫描期间无网络访问；缺失数据以错误码、ShardCoverageError 或 coverage_gap 显式报告。支持多种 Linux 发行版与压缩编码分片，通过 vdb db 命令分阶段刷新并原子替换。",
+   "highlights": [
+    "合并多上游数据源（vuln-list、OSV、NVD、GitHub、Packagist）为 CVE 5.2 记录，减少单一来源导致的漏报",
+    "查询完全基于本地 SQLite 文件运行，扫描期间无网络访问；支持按 purl、CPE 或 git URL 查找",
+    "提供 vdb db CLI 用于分片的状态查看、分阶段验证刷新和原子替换，支持 xz/zst 压缩编码与多种范围变体"
+   ],
+   "use_cases": [
+    "为依赖扫描工具（如 owasp-dep-scan）提供离线漏洞数据查询",
+    "在无网络访问的环境中执行软件成分分析（SCA）扫描",
+    "从自有 CI 构建并发布定制范围的应用加操作系统漏洞数据库"
+   ]
+  },
+  "sha": "b73a5aed58de",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3d6b1b4d4dcc": {
+  "identity": {
+   "one_liner": "面向小初高中的学科无关 AI 教学平台，覆盖教学练评管闭环。",
+   "review": "SmartKBS 是基于 FastAPI 与 React 的中小学智慧教学平台，包含题库组卷、考试、作业批改、课堂互动、学情分析等 60+ 功能点。学科与年级全部配置驱动，支持 DashScope/DeepSeek/Ollama 三档引擎切换与三级检索降级，数据存于本地 SQLite，可完全离线部署。采用 AGPL-3.0 许可证，主要面向整校私有化部署的中小学场景。",
+   "highlights": [
+    "学科、年级、题型、称号与提示词全部配置化，预置小学至高中 12 个年级",
+    "AI 支持云端/混合/本地三档引擎切换与三级检索降级，回答标注引用来源",
+    "数据存储为 3 个 SQLite 库加本地目录，提供桌面版一键安装、源码包与 Git 三种部署方式"
+   ],
+   "use_cases": [
+    "中小学整校私有化部署，可完全离线运行",
+    "教研组共用一套题库、进度与学情",
+    "单教师轻量使用，通过桌面版一键安装"
+   ]
+  },
+  "sha": "3d6b1b4d4dcc",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f90b24f47511": {
+  "identity": {
+   "one_liner": "面向中文用户的开源背单词网站，用 FSRS 间隔重复安排复习并内置词库与 AI 词条。",
+   "review": "这是一个 MIT 许可的英语学习网站，包含前后端代码与 2.8 万词条数据包，面向海外中文英语学习者。核心机制是用 ts-fsrs 按记忆保持率安排复习，内置 21-25 本词库，词条的学习维度字段由 AI 离线预生成并全局共用。技术栈为 Next.js 15 + Prisma + PostgreSQL 16，可通过 docker compose 一键部署；发音音频不随仓库分发，部署时需容器联网调用 Edge-TTS 现场合成。",
+   "highlights": [
+    "使用 ts-fsrs 实现间隔重复调度，学习时按认识/模糊打分，间隔达到阈值自动转为已掌握",
+    "内置词库与词条数据包随仓库分发，含 ECDICT 词典字段与 AI 生成的义项、例句、搭配、词源等字段",
+    "提供跑步模式，将当日词汇与例句拼接为循环音频，支持熄屏播放、锁屏与耳机线控操作"
+   ],
+   "use_cases": [
+    "中文使用者按词库每日学习英语词汇并通过间隔重复安排复习",
+    "跑步、走路或通勤时熄屏循环收听当日单词的发音、释义与例句",
+    "自部署私有实例，或复用仓库中的词条数据包、离线脚本与数据结构"
+   ]
+  },
+  "sha": "f90b24f47511",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

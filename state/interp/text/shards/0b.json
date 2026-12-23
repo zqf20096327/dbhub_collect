@@ -3804,5 +3804,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2d4b1220780a": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 Critter Stack 文档数据库与事件存储，采用 Marten 同款 API。",
+   "review": "Fisher 提供 SQLite 上的事件溯源与文档存储，API 与 Marten 相同，数据库为进程内单个文件，无需安装服务器。1.0 版本状态说明 API 稳定，但并非 Marten 功能完备替代：编译查询缺失、子集合 LINQ 部分完成，且并发、排序规则、时间戳精度等行为与 Marten/Polecat 不同，迁移指南逐项列明。SQLite 单写者约束使工作单元为串行。适用于已用 Marten API 的 .NET 开发者。",
+   "highlights": [
+    "提供文档存储（四种标识类型、声明索引、重复字段、LINQ 含连接与分组、patching、批量插入）与事件存储（五种投影形态、异步投影守护进程、订阅、事件重写、DCB 标签）",
+    "通过 JasperFx.Events.ComplianceTests 的 132 个套件、2457 个测试，并有约 5900 个自有测试",
+    "支持 conjoined 与 database-per-tenant 两种租户模式，及 AddFisher DI 注册、AspNetCore 和 EntityFrameworkCore 伴生包"
+   ],
+   "use_cases": [
+    "在 .NET 应用中使用文件内嵌数据库进行事件溯源开发，无需部署数据库服务器",
+    "编写依赖 Marten 风格 API 的代码并在不同存储间保持可移植（API 可编译可运行层面）",
+    "database-per-tenant 场景，以每租户一个 SQLite 文件实现隔离"
+   ]
+  },
+  "sha": "2d4b1220780a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5521e270148a": {
+  "identity": {
+   "one_liner": "基于 SillyTavern 分支的多智能体系统性 RPG 引擎，以 SQLite 为存储层。",
+   "review": "Multihog D&D Framework 是一个面向系统性模拟玩法玩家的 AI RPG 引擎前端，从 SillyTavern 分支重构而来，改用 SQLite 存储并支持 responses/v1 等 OpenAI 兼容 API。它包含状态跟踪、地图演化、世界进程等组件，用于自动追踪 HP、物品、法术位等游戏状态。安装需 Node.js 24 LTS 与 Git，通过运行 start 脚本启动。",
+   "highlights": [
+    "包含状态跟踪器、Lorebook Agent、地图演化、世界进程等组件，自动解析回复并更新 HP、物品与战斗状态",
+    "支持 OpenAI 兼容端点及 responses/v1 API，可通过 Game Cartridges 导入导出 RPG 配置快照，并支持导入 SillyTavern 的 World Info 与角色卡",
+    "地图演化使用 LoD 分级 tick 率系统，支持移动端访问与 AI 生成自定义游戏系统"
+   ],
+   "use_cases": [
+    "希望自动追踪角色卡、法术位与库存的桌面式 AI 角色扮演",
+    "城镇/地下城在玩家不干预时自行演化的世界模拟或 slice of life 场景",
+    "基于 d20/d100 规则、含队伍与后台任务机制的自定义跑团系统"
+   ]
+  },
+  "sha": "5521e270148a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a25ccf48f8f0": {
+  "identity": {
+   "one_liner": "面向编程代理的本地会话记忆服务，用 SQLite + 本地嵌入实现可搜索摘要续接。",
+   "review": "Memento 为 OpenCode、Claude Code、Codex、Antigravity 等编程代理保存并索引会话片段，续接时提供短摘要加本地检索，用于模型切换、空闲恢复与跨会话查找。默认模式为本地 Rust 守护进程，SQLite 是唯一存储后端，无原生 Windows 版本（可通过 WSL 运行）。README 提醒记忆并非完整转录，召回不保证。",
+   "highlights": [
+    "模型切换时以字节稳定的摘要加近期尾部替代完整历史重放，README 基准显示该场景输入 token 减少约 89%",
+    "原生模式全本地运行：SQLite FTS5 加 Candle 嵌入，README 称空闲内存约 155 MB、中位检索约 20 ms",
+    "支持跨会话检索决策、命令与变更文件，并提供子代理父级摘要；OpenCode 独占模型切换改写与零 token 本地压缩"
+   ],
+   "use_cases": [
+    "在 OpenCode 中切换模型而无需重发全部转录历史",
+    "中断后恢复会话，用本地生成的摘要替代冷缓存与 LLM 压缩调用",
+    "跨会话、跨代理查找此前做出的决策、执行过的命令和修改过的文件"
+   ]
+  },
+  "sha": "a25ccf48f8f0",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

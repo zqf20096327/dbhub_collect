@@ -3524,5 +3524,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7e6ee2651a9c": {
+  "identity": {
+   "one_liner": "基于 Rust 引擎与 SQLite 的 Python 共享磁盘缓存，兼容 diskcache API",
+   "review": "diskcache-oxide 用 Rust 引擎和内置 SQLite 重新实现 diskcache 的 API，供需要跨线程、进程和 fork() 共享持久缓存的 Python 应用使用。值以 msgpack/JSON 存储，默认不用 pickle；支持 memoize、标签淘汰、跨进程队列、锁与 FanoutCache 分片。仅支持 CPython 3.14/3.15（含自由线程构建），与 diskcache 数据不互通，且不提供 LRU/LFU 淘汰与自定义 disk 类。",
+   "highlights": [
+    "缓存目录可被同机多个线程、进程共享，fork 安全，并支持自由线程 Python（3.14t、3.15t）",
+    "值默认以 msgpack 或 JSON 存储并带类型标签，可通过 register_type() 注册自定义类型，pickle 为可选开关",
+    "提供 memoize、标签批量淘汰、push/pull 工作队列、跨进程锁/信号量/限流、transact() 事务及 FanoutCache 分片，附 Django 缓存后端"
+   ],
+   "use_cases": [
+    "Web 应用多 worker（gunicorn/FastAPI/Flask/Django/Celery）间共享持久缓存，避免每个进程各建一份 dict",
+    "用 add() 或 push/pull 队列在多个 worker 中实现仅执行一次的定时任务或工作分发",
+    "在机器上以目录形式存放缓存以替代部署独立缓存服务的场景"
+   ]
+  },
+  "sha": "7e6ee2651a9c",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8faf976e9181": {
+  "identity": {
+   "one_liner": "开源自托管个人财务管理应用，基于 Fastify 与 SQLite，支持 Docker 部署。",
+   "review": "HomeLedger 是一个 MIT 许可的开源个人财务管理应用，用于记录账户、收支、预算、储蓄目标、订阅与净资产，支持多币种（手动维护汇率）。面向想在自有服务器、NAS 或 Home Assistant 上管理财务数据的用户。技术栈为 SvelteKit、Fastify、TypeScript 与 SQLite，可通过 Docker、Windows 安装包或 Home Assistant 插件运行；桌面版为未签名的预览版。",
+   "highlights": [
+    "提供账户、收支、预算、储蓄目标、贷款、订阅与净资产的记录与报表功能，支持规则化交易分类与票据附件提取",
+    "支持 CSV 及 Actual Budget、Firefly III 的数据导入，多币种账户（手动维护汇率），并提供 REST API 与可选 MCP 集成（默认关闭，启用需确认）",
+    "提供 Docker、Windows 桌面预览版与 Home Assistant 插件（含 HACS 集成）三种运行方式，支持 English/Spanish/pt-BR 语言包"
+   ],
+   "use_cases": [
+    "在自有服务器、NAS 或 homelab 上通过 Docker 自托管记录个人收支、预算与订阅",
+    "从 Actual Budget 或 Firefly III 导入历史 CSV 交易数据并集中管理多账户",
+    "与 Home Assistant 集成或通过 REST API/MCP 构建自定义财务数据集成"
+   ]
+  },
+  "sha": "8faf976e9181",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

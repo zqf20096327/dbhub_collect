@@ -4372,5 +4372,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "20c273efa3ed": {
+  "identity": {
+   "one_liner": "自托管家庭事务管理应用，集成购物、日程、食谱与预算于一体",
+   "review": "OpenFamily 是一个可自托管的开源家庭事务管理应用，聚合购物清单、共享日历、任务、食谱、备餐、储藏室与家庭预算等功能，运行在用户自己的服务器上。单容器即可启动，内置 PostgreSQL 数据库并自动生成密钥。提供 Android APK、PWA、壁挂 kiosk 模式，并集成 Home Assistant、Mealie、Grocy 等家庭自托管工具，支持 OIDC 单点登录与多语言界面。",
+   "highlights": [
+    "单容器运行，包含界面、API 与数据库，镜像支持 amd64 与 arm64 架构",
+    "提供带个人令牌的 API、Webhook 与 WebSocket 实时同步，集成 Home Assistant、Gladys、Mealie、Tandoor、Grocy、Nextcloud、Homebox 及 Google Calendar",
+    "支持家长/儿童角色权限、OIDC 单点登录、Web Push 通知及 PWA 离线浏览"
+   ],
+   "use_cases": [
+    "家庭在自有服务器或 NAS 上集中管理购物清单、日历、任务与预算",
+    "在厨房平板上以 kiosk 模式展示家庭日程，或通过无登录页面驱动电子墨水屏相框",
+    "将家庭日历与购物清单接入 Home Assistant、Gladys 等家庭自动化或 n8n 工作流"
+   ]
+  },
+  "sha": "20c273efa3ed",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4df0656b806f": {
+  "identity": {
+   "one_liner": "ClickHouse 团队维护的 Apache Flink 官方连接器，提供向 ClickHouse 写入数据的 Sink",
+   "review": "该仓库是 ClickHouse 团队维护的 Apache Flink 官方连接器，用于将 Flink 数据流写入 ClickHouse，支持 DataStream API 与 Table API/Flink SQL（仅插入，不支持更新和删除）。提供 Maven 依赖接入，配套 Java/Scala 示例项目；SQL Sink 要求 ClickHouse 服务器 23.10 及以上版本，Flink 2.0 系列需 Java 17+，1.x 系列需 Java 11+。",
+   "highlights": [
+    "支持 DataStream API 与 Table API/Flink SQL 两种接入方式，SQL Sink 仅支持插入型写入，通过 'connector' = 'clickhouse' 注册",
+    "提供批量写入参数（行数/字节数/刷新间隔/并发请求数等）与失败策略（重试次数、stop-flink/drop-batch）可配置",
+    "在作业提交时读取目标表真实列类型并校验 Flink schema，按名称区分大小写匹配列，支持 clickhouse.client/server 选项透传"
+   ],
+   "use_cases": [
+    "将 Flink 流处理作业（如 CDC 或事件流）的数据以插入方式写入 ClickHouse 表",
+    "通过 Flink SQL 的 CREATE TABLE 与 INSERT INTO 将聚合前的明细数据写入 ClickHouse，配合 ReplacingMergeTree/AggregatingMergeTree 及 FINAL/argMax 实现 upsert 类需求",
+    "需在写入前进行 schema 类型校验、避免类型不匹配在首次 flush 时才暴露的数据管道场景"
+   ]
+  },
+  "sha": "4df0656b806f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

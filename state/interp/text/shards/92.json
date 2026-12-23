@@ -4049,5 +4049,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "56fab4c24588": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL COPY 命令的数据加载工具，支持多源数据库迁移",
+   "review": "pgloader 是面向 PostgreSQL 的数据加载工具，通过 COPY 命令从 MySQL、SQLite、MSSQL、CSV 等来源导入数据，并提供 schema 迁移与数据重格式化（如 MySQL 零日期转 NULL）。v4 为 Clojure 重写版，以单个 JAR 分发，需 Java 21 及以上，兼容 v3 的 .load 文件语法；v3 仍可通过 Debian/Ubuntu 仓库安装。",
+   "highlights": [
+    "加载时将拒绝数据写入单独文件并继续导入其余数据，而非整批回滚",
+    "实现数据重格式化，如将 MySQL 的 0000-00-00 日期转为 PostgreSQL NULL",
+    "v4 以单个自包含 JAR 分发，使用 JDBC 连接串，可通过 -Xmx 调整 Java 堆"
+   ],
+   "use_cases": [
+    "从 MySQL、SQLite、MSSQL 等数据库整库迁移到 PostgreSQL，包括表、索引、外键定义",
+    "导入含脏数据的 CSV 或远程数据源，且需保留错误记录继续加载",
+    "通过 Docker 或命令行批量执行 .load 文件定义的加载任务"
+   ]
+  },
+  "sha": "56fab4c24588",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e1f8ae096140": {
+  "identity": {
+   "one_liner": "KubeBlocks 的数据库附加组件集合，以 Helm Chart 形式提供多种数据服务部署定义",
+   "review": "该仓库为 KubeBlocks 提供附加组件（add-ons），以 Helm Chart 定义可在 Kubernetes 上部署的数据库与中间件，涵盖 MySQL、PostgreSQL、Redis、Kafka、MongoDB、Elasticsearch、向量数据库等数十种引擎，每个 add-on 标注可用版本与维护者。使用者需配合 KubeBlocks 运行时；README 本身仅提供支持列表，未包含安装步骤。",
+   "highlights": [
+    "包含关系型、键值、文档、图、时序、向量、搜索引擎、消息队列等多类数据服务的 Helm Chart 定义",
+    "同一 add-on 常提供多个版本及多种部署形态（如 redis 单机/cluster/sentinel/twemproxy，mongodb 单机/shard/mongos）",
+    "每个 add-on 条目包含版本、描述与维护者信息"
+   ],
+   "use_cases": [
+    "在 Kubernetes 集群上通过 KubeBlocks 部署和管理多种数据库引擎",
+    "需要特定版本或特定部署拓扑（如 Redis Sentinel、MongoDB 分片、MySQL MGR）的数据库实例搭建",
+    "为数据库选型调研提供版本与维护者信息参考"
+   ]
+  },
+  "sha": "e1f8ae096140",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f83bca4f6dd5": {
+  "identity": {
+   "one_liner": "基于 pi-durable 的服务器常驻 AI 代理，通过 Telegram 交互，崩溃后可恢复",
+   "review": "该项目在 Linux 服务器上运行一个常驻的 pi 编码代理，用户通过 Telegram 机器人与之对话。它会话、队列与检查点存于 SQLite，崩溃或重启后在限定重试策略内恢复；支持发图片、PDF、语音等输入，话题模式为每个 topic 维护独立历史与队列。安装可用一键脚本或 npm 全局安装，需 Telegram bot token 和 AI 订阅或 API key；代理主动调用 Telegram，无需域名或 Web 服务器。适合需要在服务器上远程运行任务并随时查看结果的个人用户。",
+   "highlights": [
+    "将对话、传入队列和投递检查点持久化到 SQLite，崩溃或重启后在限定重试策略内恢复任务",
+    "支持文本、图片、PDF、语音、位置等输入，回复可包含表格、清单和按钮；私聊话题（Threaded Mode）各自拥有独立历史与队列",
+    "提供插件机制（Web 搜索、MCP、Skills、Helpers、任务提醒、审批），通过 PI_PLUGINS 环境变量一行开启；可选启用 pi-intake Unix socket 与 staff lane（PI_LANES=1）"
+   ],
+   "use_cases": [
+    "通过 Telegram 远程向服务器上的代理提问或派发任务，如排查站点故障、查看磁盘占用",
+    "发送报错截图、PDF 或语音消息让代理在服务器上读取处理并回传文件",
+    "用多个私聊话题并行运行互不阻塞的长任务，或用 Helpers 插件在后台拆分子代理执行任务"
+   ]
+  },
+  "sha": "f83bca4f6dd5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "59f63a7a708e": {
+  "identity": {
+   "one_liner": "自托管的 WooCommerce 店铺运营面板，将订单、库存、营销与客服集中到一个应用中。",
+   "review": "OverSeek 是面向 WooCommerce 店铺团队的自托管运营平台：通过 WordPress 插件把商店数据同步到自己的 PostgreSQL 应用，提供订单、库存、客服收件箱、邮件营销与分析模块，并配 Socket.IO 实时更新。部署依赖 Docker Compose，本地开发需 Node.js 22、pgvector、Elasticsearch 9 与 Redis 7；邮件、feeds、AI manager 等部分模块为账号级功能门控。",
+   "highlights": [
+    "支持订单同步、库存与采购管理、物流追踪号与承运商链接、弃单监控",
+    "包含客户收件箱（实时聊天、邮件回复、AI 草稿辅助）与邮件营销模块（flows、broadcast、客户分群）",
+    "提供可拖拽自定义的仪表盘、React 19 PWA 移动端路由，以及 Docker Compose 一键部署和 MCP server、CLI 包"
+   ],
+   "use_cases": [
+    "将分散在多个 SaaS 仪表盘的 WooCommerce 日常运营整合到自托管工作区",
+    "在同一平台管理客户咨询、实时聊天与邮件营销流程",
+    "团队需要基于角色的权限、客户分群与库存/供应链预测的场景"
+   ]
+  },
+  "sha": "59f63a7a708e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e52205f794dd": {
+  "identity": {
+   "one_liner": "面向 SQL Server 的容器化备份与日志传送编排器，带 Web 界面",
+   "review": "Mostly-On 是一个运行于容器的 SQL Server 备份与日志传送编排器，提供 Web 界面。它按计划执行 FULL/DIFF/LOG 备份、向次级服务器传送日志、支持手动故障转移、定时测试还原及 Pushover 告警。适用于无 SQL Server Agent 的 Express 版等场景。README 明确指出它不是高可用方案，无自动故障转移和登录同步，且处于早期 beta。",
+   "highlights": [
+    "支持 FULL、DIFF、LOG 三类备份（含系统数据库和 SIMPLE 恢复模式数据库），通过共享备份文件夹进行日志传送与手动故障转移",
+    "提供定时测试还原（还原最新备份并计时、可选校验损坏）、Pushover 告警、Webhook 调用以及随主副本漂移的定时 T-SQL 任务",
+    "以容器镜像发布，所有服务器写入同一共享备份文件夹（NFS/SMB，各机器路径可不同），可选通过 SQL Server 辅助过程访问共享而不挂载"
+   ],
+   "use_cases": [
+    "使用 SQL Server Express Edition 等无 SQL Server Agent 的环境，需要定时备份和日志传送",
+    "需要验证备份可用性：定期在另一台服务器上还原最新备份并检查是否损坏",
+    "主服务器维护或故障时，通过仪表盘手动将数据库切换到次级副本，作为部分灾难恢复手段"
+   ]
+  },
+  "sha": "e52205f794dd",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

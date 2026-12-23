@@ -4345,5 +4345,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f7b9e6588083": {
+  "identity": {
+   "one_liner": "开源ETRM系统：基于PostgreSQL的双时态账本，覆盖电力、天然气、原油、LNG等大宗商品交易与风险管理",
+   "review": "LeanETRM是一个开源能源交易与风险管理系统（ETRM），面向交易员、排产、风控、结算与会计团队，覆盖电力、天然气、原油、LNG/NGL等多币种品种。其核心机制是运行于未修改PostgreSQL之上的双时态账本，每条业务事实保留生效时间与知识时间坐标，更正不覆盖历史，使计算可审计。当前实现仅覆盖工作流的边界部分：NGL运营、完整货物核算、ISO费用对账等仍在规划中；生产环境资格认证尚待完成，本地预览需使用合成数据。",
+   "highlights": [
+    "在未修改的PostgreSQL上实现双时态账本，业务事实保留独立的有效时间与提交认证的知识时间坐标，历史不被覆盖",
+    "支持期货、上市期权、金融掉期、PPA、ISO FTR/CRR/ARR义务、FX远期与掉期等品种的交易录入，支持最长120个月度周期每边的排期掉期",
+    "价格、时钟与波动率冲击以不可变稀疏覆盖层（最多64层深）构成情景层，经由品种PV合约进行组合估值"
+   ],
+   "use_cases": [
+    "电力/天然气/原油/LNG大宗商品交易录入、头寸与执行佣金记录",
+    "基于市场曲线图依赖计算与情景冲击的组合估值与风险管理",
+    "交易对手协议、信用审批与匹配确认的商业控制流程"
+   ]
+  },
+  "sha": "f7b9e6588083",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "29edfea0b553": {
+  "identity": {
+   "one_liner": "自托管 Firebase 兼容后端，单 Go 二进制加 PostgreSQL 运行",
+   "review": "Aruma 是一个自托管的 Firebase 兼容后端，面向想自行运行后端并使用自己控制的 PostgreSQL 的 Firebase 开发者。它实现 Auth、Realtime Database、Cloud Storage、Security Rules 及 Firestore 兼容文档数据库，供官方 Firebase SDK 连接，多数场景只需改配置文件；部分平台需 sdk/ 下的辅助包。项目为 pre-1.0（v0.5.1），Realtime Database、Storage、Documents 默认关闭，需环境变量启用，不提供 Cloud Functions。",
+   "highlights": [
+    "提供 Firebase Auth、Realtime Database、Cloud Storage、Security Rules 与 Firestore 兼容文档数据库，兼容官方 Firebase SDK",
+    "单个 Go 二进制内嵌 Next.js 管理面板，数据存储于 PostgreSQL，支持 Docker 与 Linux/macOS/Windows 二进制安装",
+    "项目数据按项目编号隔离，并配有针对官方 Firebase 测试套件的 CI 验证"
+   ],
+   "use_cases": [
+    "在小 VPS 或自有服务器上自托管 Firebase 风格的认证、实时数据库与存储后端",
+    "将现有使用官方 Firebase SDK 的应用切换到自控 PostgreSQL 数据存储",
+    "通过内嵌面板创建项目、管理用户、编辑安全规则和浏览数据与文件"
+   ]
+  },
+  "sha": "29edfea0b553",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

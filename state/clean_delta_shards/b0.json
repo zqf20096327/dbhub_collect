@@ -46263,5 +46263,1274 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "7e6ee2651a9c+2": {
+  "fn": "mikeckennedy/diskcache-oxide",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "diskcache-oxide: Python cache. Rust engine. SQLite storage."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    1,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "Every Python web app arrives at the same situation. A query that was fine at launch is now the slowest thing on the page, so you cache its result in a dict. Then gunicorn starts four workers and there are four dicts, each warming up alone and forgetting everything on restart. So you reach for Redis, and now there's a server to deploy, secure and monitor, to remember the answer to one query. python-diskcache showed the third way: a cache that is just a directory, shared by every thread and process on the machine, still there after a restart. But diskcache has had no commits since 2023, and its issues and pull requests go unanswered. diskcache-oxide keeps diskcache's API and rebuilds everything underneath it: a Rust engine, SQLite storage, and the thinnest possible Python layer."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    18,
+    7,
+    16
+   ],
+   [
+    "replace",
+    18,
+    40,
+    16,
+    17,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    44,
+    17,
+    21
+   ],
+   [
+    "replace",
+    44,
+    54,
+    21,
+    31,
+    [
+     "- **Fast.** A cached `get` takes about 0.8 µs, half of diskcache's time, which is cheap enough to call from the event loop. With 8 threads at a 99:1 read/write mix on a GIL build, diskcache's per-thread connections pile into each other and its throughput falls to a trickle, while oxide's stays flat, 38× ahead.",
+     "- **Safe for threads, processes and `fork()`**, including free-threaded Python (3.14t, 3.15t). A fork copies whatever SQLite lock a thread held at that instant, and in diskcache a child born that way stalls on its first write for up to a minute. Here a fork barrier makes sure no child is born holding half a transaction, and a child forked from inside your own transaction gets a clear error instead of a stall.",
+     "- **No pickle by default.** Values are stored as msgpack (or JSON), with exact type tags for tuples, sets, datetimes, dates, Decimals, big ints and NaN. You register your own types, and a library's, once (`register_type(ObjectId, name='bson.ObjectId', encode=str, decode=ObjectId)`; a dataclass needs only a name), and they're read back only where the name is registered. `pickle=True` is opt-in, and a cache without it refuses to unpickle anything it finds, however it got there.",
+     "- **Correct under pressure.** `clear()` keeps writes that land while it runs, a read during an overwrite never misses, and a queue never hands one worker another queue's items. Running one test suite against both libraries turned up 19 diskcache bugs, each with a standalone repro in the repository's upstream/ folder. diskcache-oxide has none of them but one, which it keeps on purpose for compatibility.",
+     "- **Nothing to schedule.** An entry is gone the moment it expires, for every read, `len()` and iteration, and its space comes back on its own: a small thread in each process looks after every open cache every 5 minutes, removing expired entries, trimming a cache that's over its size limit and keeping the write-ahead log small, with the workers taking turns so they don't all do the same work. `maintenance_interval` sets how often, and 0 turns it off.",
+     "- **Bounded memory and predictable disk use.** Each cache directory uses at most `max_connections` SQLite connections, each with a page cache of `sqlite_cache_size` pages (1 MiB by default). The write-ahead log trims itself back to `wal_size_limit / 2` (32 MiB by default) whenever it resets, and `checkpoint()` truncates it on demand. For a cache that must never drop a live entry, `eviction_policy='none'` turns eviction off.",
+     "- **More than get and set.** `memoize` caches a function's results. Tags group entries so `evict(tag)` removes them in one call. `push` and `pull` make a work queue that hands each item to exactly one worker. Locks, semaphores and rate limits hold across every process on the machine. `transact()` lands several writes together, or none of them.",
+     "- **Sharding for many worker processes.** A plain cache is one database file, like a shop with one checkout lane: past two or three processes its reads and writes contend on it. `FanoutCache` spreads keys over several databases, so eight worker processes keep their rate instead of contending: about 1.1 million operations a second at 8 processes, 4× a plain `Cache` and 1.15× diskcache's `FanoutCache`, and 1.7× a plain `Cache` for 8 threads on free-threaded Python, for about 10 MiB more memory per process, behind the same API and in one directory.",
+     "- **A Django cache backend.** `pip install 'diskcache-oxide[django]'` and `'BACKEND': 'diskcache_oxide.DjangoCache'` runs Django's cache framework, the per-view and per-site cache, template fragments and cache sessions on one cache every worker shares, with atomic `add()` and `incr()` across processes. With four workers and `shards=8` it served 1.3 million operations a second, about 5× Django's `DatabaseCache`.",
+     "- **Typed, with errors you can act on.** Type hints are included (`py.typed`), with `CacheLike` for code that accepts any cache, and the errors page says what each exception means and what to do about it."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    59,
+    31,
+    36
+   ],
+   [
+    "replace",
+    59,
+    61,
+    36,
+    38,
+    [
+     "- **Cache:** rendered pages, API responses, anything you can rebuild from somewhere else. An outage should be a miss and a slower request, never an error page. These go in a `Caches` registry with `durable=True`, which turns a busy lock or a full disk into a logged miss. You register each cache once at startup; a lookup by name opens it on first use and returns the same object after that. If a cache can't open, the lookup returns a `NullCache` instead of raising, so requests carry on without it while the error is logged, and the registry tries again every 10 seconds.",
+     "- **State:** sessions, job claims, locks and work queues. Here a write that silently didn't happen is a bug: a login that doesn't stick, a job that runs twice. These are plain `Cache`s, opened directly, not durable, with eviction off, so a failure raises and the app can say so. State isn't cache explains why."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    66,
+    38,
+    43
+   ],
+   [
+    "replace",
+    66,
+    88,
+    43,
+    44,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    90,
+    44,
+    46
+   ],
+   [
+    "replace",
+    90,
+    91,
+    46,
+    47,
+    [
+     "Talk Python runs its eight caches this way. Web workers has the full setup with startup and shutdown for FastAPI, Flask, Django, Celery and pre-forking servers, Named caches covers the registry, and One typed module for your caches wraps it in a `site_caches` module with one function per cache, so your editor and type checker know every cache the app has. The example app is this setup in a whole FastAPI app, with gunicorn, a background worker and Docker Compose. Every page shows which cache reads served it."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    112,
+    47,
+    68
+   ],
+   [
+    "replace",
+    112,
+    113,
+    68,
+    69,
+    [
+     "Switching from python-diskcache has the full comparison table, and Divergences gives the reason for each difference."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    124,
+    69,
+    80
+   ],
+   [
+    "replace",
+    124,
+    125,
+    80,
+    81,
+    [
+     "- **Upgrading:** every 1.x release opens the caches 1.0 and later made, as they are, and runs code written for 1.0: see What 1.x promises. A new on-disk format means a new major version. A release that meets a cache in another format opens a new, empty one in a subdirectory named for its format (`diskcache-oxide-format-3`) and logs a warning, so old and new workers run side by side; `remove_old_formats()` removes the old cache once the old workers are gone. A release that keeps the format keeps your caches warm."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    81,
+    82
+   ],
+   [
+    "replace",
+    126,
+    127,
+    82,
+    83,
+    [
+     "Getting started walks through the everyday operations and what changes once several processes share a cache."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    130,
+    83,
+    86
+   ],
+   [
+    "replace",
+    130,
+    131,
+    86,
+    87,
+    [
+     "diskcache-oxide runs in production at Talk Python, Python Bytes and Talk Python Training. Before each release it passes the same conformance suite run against diskcache 5.6.3 itself (apart from the documented divergences), a sanitizer pass over the whole codebase (Miri, ThreadSanitizer including a free-threaded CPython, AddressSanitizer and LeakSanitizer), and a 24-hour soak that throws processes, threads, forks and `SIGKILL` at one directory."
+    ]
+   ],
+   [
+    "equal",
+    131,
+    135,
+    87,
+    91
+   ],
+   [
+    "replace",
+    135,
+    136,
+    91,
+    92,
+    [
+     "2. **The complete local caching toolkit:** done. Keys of every native type, `memoize`, tags, `transact()`, work queues, `retry=`, `stats()`, `check()`, and the coordination recipes (`Lock`, `RLock`, `BoundedSemaphore`, `throttle`, `barrier`, `Averager` and `memoize_stampede`) are all in, and so is a Django cache backend (`'BACKEND': 'diskcache_oxide.DjangoCache'`) and large values that stream in and out, compressed. An async API was left out: a cached read is fast enough to make on the event loop, and the asyncio recipe covers the calls that aren't."
+    ]
+   ],
+   [
+    "equal",
+    136,
+    138,
+    92,
+    94
+   ],
+   [
+    "replace",
+    138,
+    139,
+    94,
+    95,
+    [
+     "Vision and roadmap has the detail."
+    ]
+   ],
+   [
+    "equal",
+    139,
+    142,
+    95,
+    98
+   ],
+   [
+    "replace",
+    142,
+    143,
+    98,
+    99,
+    [
+     "The docs publish an agent skill with the rules of the package (what raises, what a `NullCache` does to `add()`, when to use `FanoutCache`), plus llms.txt and llms-full.txt. Install the skill with `npx skills add https://mkennedy.codes/docs/diskcache-oxide/`."
+    ]
+   ],
+   [
+    "equal",
+    143,
+    146,
+    99,
+    102
+   ],
+   [
+    "replace",
+    146,
+    154,
+    102,
+    110,
+    [
+     "- User guide: a primer for anyone new to caching, getting started, serialization, `FanoutCache`, transactions, coordination (locks, semaphores, throttles), concurrency and forks, and storage and the WAL.",
+     "- Named caches (`Caches`) and `NullCache`: several caches in one app, and turning caching off.",
+     "- Upgrading across a format change and Monitoring.",
+     "- Recipes: caching expensive calls, stale-while-revalidate, upstream HTTP responses, invalidating groups (by prefix or by tag), your own types, run-once jobs, rate limiting, counters, work queues, single-use keys, sessions, one typed module for your caches, web workers, Docker and Compose, asyncio, monitoring and testing.",
+     "- Example apps: a FastAPI app and a Django project built the way the docs recommend, each walked through in the docs, with tests that run real worker processes.",
+     "- API reference: every class, method and exception.",
+     "- Errors and what to do about them and Troubleshooting.",
+     "- Questions and bug reports: GitHub issues."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    155,
+    110,
+    111
+   ],
+   [
+    "replace",
+    155,
+    156,
+    111,
+    112,
+    [
+     "To work on diskcache-oxide itself, see the repository, whose CLAUDE.md has the layout, the build and test commands, and the project's conventions."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    158,
+    112,
+    114
+   ],
+   [
+    "replace",
+    158,
+    160,
+    114,
+    115,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "3a5e16562540+2": {
+  "fn": "Deltropy/DeltaRAG-Studio",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Delta Studio "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    3,
+    [
+     " A maintenance-first knowledge engine by Deltropy for documents that keep changing "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    28,
+    4,
+    9,
+    [
+     " Latest GitHub release",
+     " Python 3.11.5-3.13",
+     " React 19 + Vite",
+     " MCP Ready",
+     " Apache-2.0 License"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    9,
+    10
+   ],
+   [
+    "replace",
+    29,
+    30,
+    10,
+    23,
+    [
+     " Deltropy ·",
+     " Product ·",
+     " Cloud ·",
+     " GitHub",
+     "",
+     " English ·",
+     " 简体中文 ·",
+     " 繁體中文 ·",
+     " 日本語 ·",
+     " Français ·",
+     " Deutsch ·",
+     " Español",
+     ""
+    ]
+   ],
+   [
+    "equal",
+    30,
+    42,
+    23,
+    35
+   ],
+   [
+    "replace",
+    42,
+    45,
+    35,
+    36,
+    [
+     " DeltaRAG Cover"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    50,
+    36,
+    41
+   ],
+   [
+    "replace",
+    50,
+    57,
+    41,
+    48,
+    [
+     "|Overview|Historical search|",
+     "|---|---|",
+     "|Overview|Historical search|",
+     "|**Outline ring**|**Outline treemap**|",
+     "|Outline ring|Outline treemap|",
+     "|**Version comparison**|**Benchmarks**|",
+     "|Version comparison|Benchmarks|"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    60,
+    48,
+    51
+   ],
+   [
+    "replace",
+    60,
+    70,
+    51,
+    59,
+    [
+     "|Capability|Static RAG|GraphRAG / LightRAG|**DeltaRAG**|",
+     "|:---|:---|:---|:---|",
+     "|**Indexing LLM Cost**|Low / None|High (entity/relation extraction per update)|**No generative model at ingest**|",
+     "|**Incremental Document Updates**|Full re-embed & re-index|Full / partial graph rebuild|**Page skipping and chunk reuse**|",
+     "|**Stale / Deleted Clause Recall**|Frequent ghost chunks|Orphan graph entities|**Bitemporal filtering of outdated content**|",
+     "|**Charts, Tables & PDF Visuals**|Lossy OCR / VLM captioning|Text-centric|**Zero-OCR visual embeddings** (`visual_region` + CAS)|",
+     "|**Historical Audits & Time-Travel**|Not supported|Limited|**Point-in-Time (`at_time`)** & **Cross-Version Diff**|",
+     "|**Multi-Tenant Access Control**|External wrapper needed|Single workspace|**Built-in Workspace Isolation & Per-Workspace RBAC**|"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    77,
+    59,
+    66
+   ],
+   [
+    "replace",
+    77,
+    88,
+    66,
+    67,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    67,
+    68
+   ],
+   [
+    "delete",
+    89,
+    91,
+    68,
+    68
+   ],
+   [
+    "equal",
+    91,
+    94,
+    68,
+    71
+   ],
+   [
+    "replace",
+    94,
+    95,
+    71,
+    72,
+    [
+     "DeltaRAG runs on public test sets. Only the final column of scores enables reranking. Gains compare PoTAS with and without reranking on the same queries and candidate pools. The intervals use paired bootstrap, grouped by labeled page for ViDoRe. Benchmark report"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    98,
+    72,
+    75
+   ],
+   [
+    "replace",
+    98,
+    103,
+    75,
+    80,
+    [
+     "|Dataset and test size|nDCG / Recall|BM25|Dense|RRF|PoTAS|PoTAS + rerank (on)|Paired nDCG gain (95% CI, pp)|",
+     "|:---|:---|---:|---:|---:|---:|---:|---:|",
+     "|BEIR SciFact · 5,183 docs / 300 queries|nDCG@10 / Recall@10|67.28% / 78.97%|75.08% / 87.47%|73.58% / 88.19%|76.27% / 89.30%|78.41% / 89.97%|+2.14 [+0.39, +3.97]|",
+     "|BEIR NFCorpus · 3,633 docs / 323 queries|nDCG@10 / Recall@10|31.05% / 15.08%|37.36% / 18.61%|37.88% / 18.64%|38.38% / 18.96%|39.94% / 18.79%|+1.56 [+0.66, +2.49]|",
+     "|ViDoRe TAT-DQA · 277 pages / 1,663 queries (zero OCR)|nDCG@5 / Recall@5|—|—|—|55.51% / 68.13%|72.55% / 79.49%|+17.04 [+14.99, +19.15]|"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    106,
+    80,
+    83
+   ],
+   [
+    "replace",
+    106,
+    112,
+    83,
+    89,
+    [
+     "|Benchmark|Protocol|Key Metric|Measured Result|",
+     "|:---|:---|:---|---:|",
+     "|BEIR SciFact|BM25 hard-negative pool, 142 docs / 30 queries, PoTAS + reranker|NDCG@10 / Recall@10|89.71% / 99.33%|",
+     "|BEIR NFCorpus|BM25 hard-negative pool, 233 docs / 30 queries, PoTAS + reranker|NDCG@10 / Recall@10|47.19% / 11.16%|",
+     "|ViDoRe TAT-DQA|50 pages / 50 queries, zero OCR, Fast, no reranker|NDCG@5 / Recall@5|78.43% / 88.00%|",
+     "|ViDoRe TAT-DQA|50 pages / 50 queries, zero OCR, Visual Accurate + reranker|NDCG@5 / Recall@5|89.52% / 92.00%|"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    119,
+    89,
+    96
+   ],
+   [
+    "replace",
+    119,
+    124,
+    96,
+    101,
+    [
+     "|Experiment|Scope & Protocol|Verified Positive Results|Honest Boundaries / Negative Results|",
+     "|:---|:---|:---|:---|",
+     "|**Exp 3 · Real-PDF E2E Multimodal** (report)|9 public PDFs, 216 blind-reviewed queries × 18 arms (`qwen3-vl-*`, 0 ingest LLM tokens)|**Docling 2.156.0** region crops + rerank (`n=8`) passed the primary gate: region Hit@4 **69.44%** vs whole-page 3.70% (`+65.74pp`), page Recall@4 **85.11%** vs 78.55%, page nDCG@4 `+5.90pp`, the tested quality/cost trade-off at `n=8` (**¥2.53/1k**, P95 `1,855 ms`)|**MinerU 2.7.6** missed the strict `−3pp` page-recall CI guard (`−7.18pp`) with `135` total visual regions vs Docling’s `172` and weaker financial-table coverage; UI screenshot region IoU ≥ 0.5 was `~42%` due to multi-control crop granularity|",
+     "|**Exp 5 · Merkle TOC vs. a PageIndex-style baseline** (report)|5 multi-version PDF pairs (441 pages, 72 verified queries, plus a 10-query scaling subset)|`deltarag_toc_hybrid` improved MRR@5 over flat hybrid by **`+3.67pp [+0.26, +7.54]`** (historical PIT Section Hit@1 `33.3% → 58.3%`); **0 LLM tokens**, **0.0%** ghost recall (unversioned mixed PageIndex: **20.0%** ghost / **8.3%** wrong revision); PageIndex-style estimated cost was **26.1×** higher in the main run (`¥17.15` vs `¥0.66/1k`) and **93.9×** higher against DeltaRAG `auto` on the 50-item subset (`¥52.34` vs `¥0.56/1k`)|In the main five-document run, the version-aware PageIndex-style adapter achieved higher structural accuracy (`93.85%` Section Hit@5 / `78.46%` Page Recall@5 vs DeltaRAG blended `58.46%` / `61.54%`); `auto` trailed `blended`; the 50-item corpus used overlapping extracts from five source PDFs|",
+     "|**Exp 6 · Ablations, 25K Dilution & 100-Round Churn** (report)|FastCDC/CSR ablations, 25K BEIR text dilution (`151.4:1`), 100-round Docker PG/Qdrant churn + PG `0→10K` scale|FastCDC head-edit reuse **99.48%** (English FIPS 203) & **97.06%** (CJK after mask tuning), SciFact Recall@10 `76.05%` with nDCG@10 differences spanning zero; CSR **11×–118.4×** faster (`474.2 s → 5.5 s` at `N=4,000`, `−63.8%` peak RAM, `92.97%` FIPS 203 four-state agreement in the ablation); PoTAS resisted `151.4:1` dilution (`+13.89pp ~ +20.37pp` vs RRF); PG HNSW three-partition held **97.1%–99.1%** R@10 / `0%` starvation / `1.13–1.60×` size vs single-table post-filter dropping to **78.1%** / `58%` starvation / `6.33×` bloat; PG `0→10K` fixed revision P50 stayed `243.8–257.7 ms`|Qdrant lazy deletion retained `31.2%` tombstones (`91.3%` R@10) before compaction (mitigated via configurable `qdrant_deleted_threshold=0.1`); visual slot reservation significantly improved RRF in this evaluation (`+5.09pp ~ +8.80pp`), whereas PoTAS already prevented suppression|"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    125,
+    101,
+    102
+   ],
+   [
+    "replace",
+    125,
+    128,
+    102,
+    103,
+    [
+     "See the dynamic benchmark specification in LivingDocBench Spec and evidence-backed vertical fit analysis in Real-World Scenarios."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    141,
+    103,
+    116
+   ],
+   [
+    "replace",
+    141,
+    147,
+    116,
+    122,
+    [
+     " - **AI Chat**: Agentic streaming chat with tool-calling traces, collapsible reasoning blocks, multi-model switcher, inline Markdown media rendering, and clickable side-panel document citations.",
+     " - **Interactive Structure Explorer (`/tree`)**: Nested proportional **Treemap** and concentric **Sunburst** views for collection composition, visual-region density, and 4-state version diffs.",
+     " - **Diff Workbench (`/diff/:lineageId`)**: Interactive version chunk timeline with animated delta flows, scrubber, and visual region side-by-side comparison.",
+     " - **Retrieval Playground (`/playground`)**: Live multi-channel recall & stacked score-attribution breakdown across Text Vector, Visual Multimodal, and BM25 channels.",
+     "- **Multi-Tenant RBAC, Optional PostgreSQL RLS & Profile Management**: Logical workspace isolation for collections and conversations, per-workspace role overrides (`admin` / `member` / `viewer` / `pending`), optional 19-table PostgreSQL Row-Level Security (`DELTARAG_POSTGRES_RLS_ENABLED=true`, RLS design), role-gated settings routes, direct member management, and personal profile/avatar/password controls (`/settings/profile`).",
+     "- **Knowledge bases, chat, and updates**: `/kb` manages the current workspace's knowledge bases, including the creator, rename, description, and delete. Sidebar Chat lists recent conversations by time and can rename or delete them. The chat page exports the open thread as TXT, JSON, or Markdown. **Settings → About** checks GitHub Releases for a newer version."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    149,
+    122,
+    124
+   ],
+   [
+    "replace",
+    149,
+    154,
+    124,
+    127,
+    [
+     "- **Enterprise workspace SSO (Preview)**: Add optional OIDC login with a customer-managed identity provider. Existing accounts link explicitly; new accounts require an invitation. Set up enterprise SSO",
+     "- **Document connectors**: Bring documents into a knowledge base from GitHub, Google Drive, SharePoint, OneDrive, Notion, Feishu/Lark, and Confluence Cloud. Select files or folders and optionally follow source revisions. Configure connectors",
+     "- **Chat attachments and WeChat**: Use images and documents as query inputs in Studio chat and Streamable HTTP MCP. Link your own WeChat account with a QR code under **Settings → IM Channels**, then send a direct text message to search the selected knowledge base. Re-scan to migrate a channel that was previously configured with a token."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    166,
+    127,
+    139
+   ],
+   [
+    "replace",
+    166,
+    167,
+    139,
+    140,
+    [
+     "This listens on `http://127.0.0.1:8000` and stores SQLite data in `~/.deltarag`. A `deltarag.yaml` in the working directory, or any `DELTARAG_*` variable you already set, keeps its own storage and port. The command serves Studio when the package contains the built interface, or when `frontend/dist` exists. The same wheel is also attached to the v0.3.8 GitHub Release."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    198,
+    140,
+    171
+   ],
+   [
+    "replace",
+    198,
+    209,
+    171,
+    182,
+    [
+     "|Exit code|Meaning|",
+     "|---:|:---|",
+     "|0|Success|",
+     "|1|Invalid argument|",
+     "|2|Not found|",
+     "|3|Conflict|",
+     "|4|Unauthorized|",
+     "|5|Forbidden|",
+     "|6|Server unavailable|",
+     "|7|Partial result|",
+     "|8|Incompatible server version|"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    222,
+    182,
+    195
+   ],
+   [
+    "replace",
+    222,
+    223,
+    195,
+    196,
+    [
+     "The Overview page imports optional sample packs from the matching GitHub tag. Self-hosted instances cache verified bytes under their data directory. Use `DELTARAG_PUBLIC_SAMPLE_CACHE` to change the cache location or supply existing extracts through `DELTARAG_SAMPLE_DATASETS_DIR`."
+    ]
+   ],
+   [
+    "equal",
+    223,
+    234,
+    196,
+    207
+   ],
+   [
+    "replace",
+    234,
+    245,
+    207,
+    208,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    245,
+    247,
+    208,
+    210
+   ],
+   [
+    "replace",
+    247,
+    248,
+    210,
+    211,
+    [
+     "On Windows, use `.\\scripts\\deploy.ps1` with `-Full -Components postgres`, `-Full -Domain rag.example.com -Proxy caddy`, `-Ollama`, `-Backup`, or `-Restore <path>`. Use the same deployment mode, data directory, and proxy flags for upgrades and restores. Docker Compose installation guide"
+    ]
+   ],
+   [
+    "equal",
+    248,
+    259,
+    211,
+    222
+   ],
+   [
+    "replace",
+    259,
+    270,
+    222,
+    223,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    270,
+    280,
+    223,
+    233
+   ],
+   [
+    "replace",
+    280,
+    281,
+    233,
+    234,
+    [
+     "The app container stays the standard image (`latest` or `vX.Y.Z`). The `docling` component starts `ghcr.io/docling-project/docling-serve:v1.41.0` on the compose network only, with no published host port, and sets `DELTARAG_DOCLING_SERVE_URL=http://docling:5001`. A source checkout can omit `--upgrade` and still pulls that sidecar. On Windows, use `-Full -Components 'postgres,qdrant,rustfs,redis,docling' -Upgrade`. An installed `docling` extra keeps using the in-process SDK. The sidecar asks Docling for JSON provenance and DeltaRAG crops PDF regions locally; scanned-page OCR and PyMuPDF fallback stay in the app. For regional visual retrieval, configure a vision-capable embedder and reranker as well. See embedding dimensions and compatibility."
+    ]
+   ],
+   [
+    "equal",
+    281,
+    294,
+    234,
+    247
+   ],
+   [
+    "replace",
+    294,
+    303,
+    247,
+    248,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    303,
+    307,
+    248,
+    252
+   ],
+   [
+    "replace",
+    307,
+    310,
+    252,
+    253,
+    [
+     "Capture a golden snapshot and schedule periodic resets with `./scripts/demo_reset.sh --snapshot` and `./scripts/demo_reset.sh --reset`. Online Demo Mode guide"
+    ]
+   ],
+   [
+    "equal",
+    310,
+    319,
+    253,
+    262
+   ],
+   [
+    "replace",
+    319,
+    320,
+    262,
+    263,
+    [
+     "Open Studio when the script reports readiness. **Demo** opens the preloaded sandbox. **Sign up** creates the first administrator in the development database. The script installs dependencies from the lockfiles, starts FastAPI on port `8000` and Vite on port `5173` with hot reload, and stops both on Ctrl+C. It stores account and sandbox data under `data/dev/`. Use `DELTARAG_DEMO_MODE=false ./scripts/dev.sh` to preview a standard login page or `./scripts/dev.sh --help` for port and data-directory overrides."
+    ]
+   ],
+   [
+    "equal",
+    320,
+    321,
+    263,
+    264
+   ],
+   [
+    "replace",
+    321,
+    322,
+    264,
+    265,
+    [
+     "The local stack uses SQLite, local CAS, and mock embeddings by default. Models can be configured in **Settings → Models**. Install `--extra docling` for local Docling layout parsing or use the Full deployment sidecar."
+    ]
+   ],
+   [
+    "equal",
+    322,
+    323,
+    265,
+    266
+   ],
+   [
+    "replace",
+    323,
+    324,
+    266,
+    267,
+    [
+     "From **Sample Datasets** on the Overview page, normal accounts can import BEIR SciFact, NFCorpus, FiQA-2018, HotpotQA, ViDoRe TAT-DQA, and NIST FIPS 203. To prepare them ahead of time, run `uv run python benchmarks/prepare_studio_samples.py`. Sample protocol"
+    ]
+   ],
+   [
+    "equal",
+    324,
+    329,
+    267,
+    272
+   ],
+   [
+    "replace",
+    329,
+    330,
+    272,
+    273,
+    [
+     "GitHub document import is generally available. Google Drive, SharePoint, OneDrive, Notion, Feishu/Lark, and Confluence Cloud are Beta: responses are capped at 8 MB, polling defaults to five minutes, and deleting a source file keeps the imported copy and its history. WeChat iLink is Preview until a real-account round trip is recorded. Parser settings can use Docling, PyMuPDF, a MinerU container, or the official MinerU cloud at `https://mineru.net/api/v4`. The cloud API key is saved in Settings and is not shown again. See Document connectors."
+    ]
+   ],
+   [
+    "equal",
+    330,
+    403,
+    273,
+    346
+   ],
+   [
+    "delete",
+    403,
+    405,
+    346,
+    346
+   ],
+   [
+    "equal",
+    405,
+    409,
+    346,
+    350
+   ],
+   [
+    "replace",
+    409,
+    417,
+    350,
+    358,
+    [
+     "|Variable|Description|",
+     "|:---|:---|",
+     "|`DASHSCOPE_API_KEY`|Alibaba Cloud Bailian (DashScope) API key for `qwen3-vl-*` and chat models|",
+     "|`JINA_API_KEY`|Jina AI API key for `jina-embeddings-v4/v3` and `jina-reranker-m0/v3.5/v3`|",
+     "|`DELTARAG_ADMIN_TOKEN`|Optional static admin bearer token for headless settings API access|",
+     "|`DELTARAG_MASTER_KEY`|Optional Fernet master key for encrypting stored provider secrets|",
+     "|`DELTARAG_POSTGRES_RLS_ENABLED`|Optional PostgreSQL Row-Level Security enforcement (`true` with non-superuser `DELTARAG_POSTGRES_RLS_ROLE`)|",
+     "|`TAVILY_API_KEY` / `EXA_API_KEY` / `DEEPSEEK_API_KEY`|Optional live web search keys for AI Chat, including DeepSeek Search|"
+    ]
+   ],
+   [
+    "equal",
+    417,
+    418,
+    358,
+    359
+   ],
+   [
+    "replace",
+    418,
+    419,
+    359,
+    360,
+    [
+     "See deltarag.example.yaml for the complete schema."
+    ]
+   ],
+   [
+    "equal",
+    419,
+    423,
+    360,
+    364
+   ],
+   [
+    "delete",
+    423,
+    425,
+    364,
+    364
+   ],
+   [
+    "equal",
+    425,
+    432,
+    364,
+    371
+   ],
+   [
+    "replace",
+    432,
+    446,
+    371,
+    372,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    446,
+    447,
+    372,
+    373
+   ],
+   [
+    "delete",
+    447,
+    449,
+    373,
+    373
+   ],
+   [
+    "equal",
+    449,
+    456,
+    373,
+    380
+   ],
+   [
+    "replace",
+    456,
+    461,
+    380,
+    381,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    461,
+    464,
+    381,
+    384
+   ],
+   [
+    "replace",
+    464,
+    482,
+    384,
+    385,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    482,
+    484,
+    385,
+    387
+   ],
+   [
+    "replace",
+    484,
+    486,
+    387,
+    389,
+    [
+     "- Release history is maintained in CHANGELOG.md following Keep a Changelog and Semantic Versioning.",
+     "- Licensed under the Apache License 2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "511ee1108186+2": {
+  "fn": "workdd/governed-ontology",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**English** | 한국어 | 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    12,
+    4,
+    10,
+    [
+     "test",
+     "License",
+     "Python",
+     "Apache AGE",
+     "Status",
+     "governed-ontology MCP server"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    17,
+    10,
+    15
+   ],
+   [
+    "replace",
+    17,
+    21,
+    15,
+    19,
+    [
+     "||Without it|With it|See it|",
+     "|---|---|---|---|",
+     "|Access per role|Row-level security on Apache AGE's label tables alone: 4 of 5 kinds of Cypher query return data the role may not read|All 5 are blocked or denied. The audit of the example shop: 0 of 16 probes leak|Access|",
+     "|Scheduled loads|Each load overwrites the last, and what a report was based on is gone; or every date is kept as a full copy|Past dates stay readable: over 8 loads, every instant checked matched a copy of the source, for 3 roles. A load where 1% of orders, payments and reviews changed adds 1.7 MB to a 133 MB graph, one with no change 0 MB|Loads|"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    33,
+    19,
+    31
+   ],
+   [
+    "replace",
+    33,
+    34,
+    31,
+    32,
+    [
+     "Python 3.11 or newer is needed: on an older one, pip says only `No matching distribution found`. `uv tool install --python 3.12 governed-ontology` (uv) brings its own Python."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    32,
+    33
+   ],
+   [
+    "replace",
+    35,
+    36,
+    33,
+    34,
+    [
+     "No API key is needed: your own agent proposes the descriptions, and you approve them. To have a model write them during `quickstart` instead, set `ANTHROPIC_API_KEY`, or `ONTOLOGY_LLM_ENDPOINT` and `ONTOLOGY_LLM_MODEL` for any OpenAI-compatible endpoint, including one you run locally (details)."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    34,
+    35
+   ],
+   [
+    "replace",
+    37,
+    38,
+    35,
+    36,
+    [
+     "Prefer the browser? `governed-ontology start` alone asks for the connection, shows who will be able to read what, and builds the graph from there (details)."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    41,
+    36,
+    39
+   ],
+   [
+    "replace",
+    41,
+    42,
+    39,
+    40,
+    [
+     "**Live demo**: one graph as different roles see it, on any date. No database at hand? In a clone of this repository, `docker compose up` starts the app with sample data."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    40,
+    41
+   ],
+   [
+    "replace",
+    43,
+    44,
+    41,
+    42,
+    [
+     " The same Cypher query returns different rows for sales_north, is denied for support, and returns January "
+    ]
+   ],
+   [
+    "equal",
+    44,
+    49,
+    42,
+    47
+   ],
+   [
+    "replace",
+    49,
+    61,
+    47,
+    59,
+    [
+     "|Goal|What to do|Details|",
+     "|---|---|---|",
+     "|PostgreSQL only|Nothing to choose. With the Apache AGE extension you query in Cypher, without it in read-only SQL|Without AGE|",
+     "|Neo4j|`store: neo4j` in the spec. Enterprise only|Neo4j Enterprise|",
+     "|Memgraph|`store: memgraph` in the spec. Enterprise only, label-level access, current graph only|Memgraph Enterprise|",
+     "|The source is MariaDB or MySQL|`pip install 'governed-ontology[mariadb]'` and `--source mysql://...`|MariaDB and MySQL sources|",
+     "|An old database with no declared foreign keys|`init --llm-naming` (Claude reads the naming), or `init --vector` with no LLM|Inferring relations, `--vector`|",
+     "|Questions about a past date|`as_of` for what was true then, `known_at` for what was loaded by then|Past instants, Access and versions|",
+     "|Changes need approval|Run `init`, `propose`, `approve`, `apply` and `load` one at a time, with real reviewers|Step by step|",
+     "|A team or a service uses the graph|`start --tokens` opens the app and `mcp --http` serves agents, each person as their own role. `api` for REST|The app for a team, Team server, REST API|",
+     "|Load on a schedule and watch it|Cron, systemd or the Helm chart runs `load`, each graph on its own schedule. The app and `load-history` show the next run, freshness, how long loads take and what failed|Scheduled loads, example with sample data|",
+     "|Deploy it|A container image, and a Helm chart for the app, the REST API and scheduled `load`, `status` and `audit`|Deploy, Commands|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    59,
+    60
+   ],
+   [
+    "replace",
+    62,
+    63,
+    60,
+    61,
+    [
+     "**Status: alpha.** Tested in CI on PostgreSQL 16 with AGE 1.6.0, and on PostgreSQL 17 without AGE. Superusers, table owners and roles in `vle_roles` see the whole graph, and readers can still see catalog metadata such as label names: threat model. Found a way around it? See SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    67,
+    61,
+    65
+   ],
+   [
+    "replace",
+    67,
+    69,
+    65,
+    67,
+    [
+     "On 70 public BIRD databases with their foreign keys removed, governed-ontology found 418 of 637 keys (66%) with 70 LLM calls, and Auto Ontology 303 (48%) with 2,770; its calls also write terms and descriptions.",
+     "**Full comparison, figures and where each is stronger** (on the site)"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    72,
+    67,
+    70
+   ],
+   [
+    "replace",
+    72,
+    80,
+    70,
+    78,
+    [
+     "|||",
+     "|---|---|",
+     "|Guide|Walkthrough, stores and sources, the ontology spec, relation inference, commands, dashboard, MCP, REST, deployment|",
+     "|Access control and versioning|Every Cypher path that plain RLS leaves open, how access is taken away, governance rules, architecture, limits|",
+     "|Demos|The shop on each store, and chunks that follow their document's access|",
+     "|Agent skills|`governed-ontology-build`, `governed-ontology-describe` and `governed-ontology-query` for Claude Code|",
+     "|Benchmark|How the BIRD comparison is run and scored|",
+     "|Design notes|In Korean|"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    90,
+    78,
+    88
+   ],
+   [
+    "delete",
+    90,
+    91,
+    88,
+    88
+   ],
+   [
+    "equal",
+    91,
+    92,
+    88,
+    89
+   ]
+  ],
+  "at": "2026-12-23"
  }
 }

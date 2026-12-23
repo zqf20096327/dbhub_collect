@@ -3810,5 +3810,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "97c4e34dc600": {
+  "identity": {
+   "one_liner": "在 Postgres 中执行 chDB 查询并导入外部数据的扩展",
+   "review": "该项目提供 PostgreSQL 扩展：chdb 扩展通过 chdb_query() 函数执行 chDB 查询，chdb_hook 模块钩入 COPY 命令，用于从 S3、GCS、Azure Blob、文件或 HTTP URL 复制数据到 Postgres 表，也可在 CREATE TABLE 时从 URL 派生列并加载数据。查询由独立的 chdb_helper 进程执行，与主 Postgres 进程资源隔离，helper 崩溃不影响其他会话。当前每个查询在临时 chDB 数据库中独立运行，查询之间互不共享数据。需要 PostgreSQL 15+ 与 chDB 库 v26.7.3+，目前仅支持 Linux 和 macOS。",
+   "highlights": [
+    "提供 chdb_query() 函数在 Postgres 中执行单条 chDB 查询",
+    "chdb_hook 模块钩入 COPY 命令，支持从 S3、GCS、Azure Blob、file 与 http URL 导入数据，CREATE TABLE 可通过 copy_from 参数从 URL 建表并加载行",
+    "依赖独立的 chdb_helper 进程执行查询，不持有 Postgres 共享内存，helper 崩溃仅影响启动它的后端；支持 gzip/zstd/lz4/bz2/snappy/brotli 等压缩及 CSV、JSON、Parquet、Avro、ORC 等多种数据格式"
+   ],
+   "use_cases": [
+    "在 Postgres 会话中直接执行 chDB 查询并返回表结果",
+    "通过单条 COPY 命令将多个 CSV 文件从对象存储批量导入 Postgres 表",
+    "从远端 URL（如 Parquet 文件）直接建表并加载行数据，用于数据湖加载流程"
+   ]
+  },
+  "sha": "97c4e34dc600",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4e8d8a6ea2e": {
+  "identity": {
+   "one_liner": "用于 TiDB/TiKV 的 Rust 独立变更数据捕获（CDC）服务",
+   "review": "ticdc-rs 是用 Rust 编写的独立 CDC 服务，读取 TiDB/TiKV 的数据变更并复制到 SQL 目标。构建依赖 Linux、Rust 1.90+、C/C++ 工具链、CMake 与 protoc，默认 RocksDB 排序器还需 libclang 和 C++20。可通过 `make build`/`make release` 构建，支持经 TiUP 以 `--binpath` 运行本地二进制或从私有镜像安装。服务通过环境变量配置上游、状态端点与下游，管理命名 changefeed，快照异步执行并通过 `snapshot_done`/`checkpoint_tso` API 报告进度，示例代码假设的是开发集群凭据。",
+   "highlights": [
+    "支持通过 TiUP `--binpath` 运行本地构建的二进制，或从私有 TiUP 镜像分发安装",
+    "提供基于 changefeed 的变更复制，初始快照异步执行，Rust API 报告 `snapshot_done` 与 `checkpoint_tso`",
+    "包含 redb sorter、有序 SQL 事务、Sink 插件、Failpoints、CPU profiling 等功能"
+   ],
+   "use_cases": [
+    "将现有 TiDB 集群（上游 4000/PD 2379）的数据变更持续复制到独立 SQL 目标",
+    "通过 TiUP 私有镜像在多环境分发部署 ticdc-rs 组件",
+    "需要 sink 插件与 failpoints 机制的 CDC 流水线开发与调试"
+   ]
+  },
+  "sha": "e4e8d8a6ea2e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

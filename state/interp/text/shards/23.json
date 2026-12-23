@@ -4120,5 +4120,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f2de8c6e8665": {
+  "identity": {
+   "one_liner": "面向 AI 代理的代码检索 MCP 服务器，用 tree-sitter AST 与 SQLite 索引实现毫秒级查询。",
+   "review": "这是一个用 Rust 编写、以单二进制文件发布的 MCP 代码索引与检索服务器，将源码解析为语法树并存入 SQLite，供 AI 代理通过 MCP 协议查询符号、函数体和调用关系。除 14 种通用语言外，提供支持 1C:Enterprise（Configurator 与 EDT 导出、BSL）的 bsl-indexer 构建。服务器只读索引，需后台 daemon 进程负责构建索引。支持 npm、Windows 安装脚本、源码编译及 Docker/systemd 部署。",
+   "highlights": [
+    "基于 tree-sitter 解析 14 种语言，索引数据存于 SQLite，单个二进制文件运行（39-41 MB）",
+    "提供 26 或 43 个 MCP 只读工具（readOnlyHint），一个服务器可通过仓库别名服务多个代码库",
+    "支持 1C:Enterprise 8.3 导出（Configurator 与 EDT）、BSL/OneScript，含调用图与元数据（表单、权限等）"
+   ],
+   "use_cases": [
+    "为 AI 编码代理提供函数查找、调用者查询、引用检索等代码导航工具",
+    "索引 1C:Enterprise 大型配置（README 示例：88,284 文件全量索引 5 分 51 秒）",
+    "团队共享部署：Linux 下通过 Docker/systemd 与 Web 管理面板运行共享索引服务"
+   ]
+  },
+  "sha": "f2de8c6e8665",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d64d020023bf": {
+  "identity": {
+   "one_liner": "自托管开源开票软件，单 Docker 容器加单文件 SQLite 存储",
+   "review": "Inkvoice 是 MIT 许可的自托管开票软件，面向自由职业者和小型团队，提供发票、报价、在线收款（Stripe/PayPal）、费用追踪与报表。技术栈为 TypeScript（Bun、Hono、React），全部数据存于单个 SQLite 文件，备份即文件复制。电子发票模块默认关闭，需手动启用；PEPPOL 发送需自备 peppol.sh 账户。",
+   "highlights": [
+    "单 Docker 镜像（amd64/arm64）部署，数据存于单文件 SQLite，空闲内存约 50–100 MB",
+    "生成 XRechnung 3.0 与 ZUGFeRD/Factur-X（EN 16931，PDF/A-3）电子发票，CI 中用 KoSIT 验证器和 Mustang 校验；PEPPOL 发送需自备 peppol.sh 账户（仅发送）",
+    "支持多币种实时汇率、多税率、循环发票、OIDC 单点登录、REST API 与 MCP 服务器，可导出 QuickBooks Online、Xero、DATEV 格式"
+   ],
+   "use_cases": [
+    "自由职业者或小团队自托管管理发票、报价单与费用，并通过 Stripe/PayPal 公开链接收款",
+    "需要向德国或欧盟客户提交 XRechnung 或 ZUGFeRD/Factur-X 电子发票的场景",
+    "通过 Docker、Dokploy、Coolify、Unraid 等平台部署，或使用官方托管的 Inkvoice Cloud 与 iOS/Android 移动应用"
+   ]
+  },
+  "sha": "d64d020023bf",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7a0ad94c971": {
+  "identity": {
+   "one_liner": "openGauss 的托管 ADO.NET 数据提供程序，含连接、事务与扩展包",
+   "review": "该项目为 openGauss 数据库提供托管 ADO.NET 驱动，实现连接、命令、读取器、事务、批处理与数据源等提供程序模型组件，并附依赖注入、PostGIS、JSON、NodaTime、OpenTelemetry 等插件包。面向 .NET 开发者，目标框架为 netstandard2.0/2.1 及 .NET 8/9/10。0.2.1 版本在 openGauss 7.0.0 单节点 PG 模式下验证；兼容模式可经连接字符串指定，B 模式支持 ? 占位符按序绑定。主备切换、分布式事务等项列为暂未完成。",
+   "highlights": [
+    "实现 ADO.NET 提供程序模型：连接、命令、数据读取器、事务、批处理、数据源与连接字符串生成器，公共类型名与上游驱动保持一致",
+    "提供七个 NuGet 包：核心提供程序、依赖注入集成、GeoJSON/NetTopologySuite（PostGIS）、Json.NET、NodaTime 映射及 OpenTelemetry 命令追踪",
+    "支持 CompatibilityMode=PG/A/B/C/D 模式指定与 ServerVersion 校验，B 模式下 ? 占位符按集合顺序绑定参数"
+   ],
+   "use_cases": [
+    ".NET（含 .NET Framework 4.8 等 netstandard 宿主）应用通过 ADO.NET 访问 openGauss 数据库",
+    "使用 IServiceCollection 的应用注册 openGauss 连接/数据源，或接入 OpenTelemetry 链路追踪",
+    "需在 openGauss 中读写 PostGIS 空间类型、json/jsonb 或 NodaTime 日期时间类型的项目"
+   ]
+  },
+  "sha": "b7a0ad94c971",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

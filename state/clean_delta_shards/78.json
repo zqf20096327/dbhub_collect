@@ -72173,5 +72173,1248 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "9dcc85bf048f+2": {
+  "fn": "mllt992/qing-zhou",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    9,
+    4,
+    9,
+    [
+     "Go",
+     "React",
+     "SQLite",
+     "Single Binary",
+     "Platform"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "轻舟面板 · QingZhou · 全新 React 工作台"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    15,
+    11,
+    15
+   ],
+   [
+    "delete",
+    15,
+    17,
+    15,
+    15
+   ],
+   [
+    "equal",
+    17,
+    28,
+    15,
+    26
+   ],
+   [
+    "replace",
+    28,
+    29,
+    26,
+    27,
+    [
+     "- **🧾 多套餐独立计费（桶模型）** —— 一个用户可同时持有多个套餐，每个套餐是独立的「桶」（各自流量 / 到期 / 节点 / 计量身份）；某套餐到期只下线它名下的节点，互不影响。重复购买**同一套餐自动排队**（不再叠加：一次只跑一份，用完/到期后下一份自动顶上），退款按**剩余流量/时间比例**结算（详见计费与退款业务说明）。"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    27,
+    28
+   ],
+   [
+    "replace",
+    30,
+    33,
+    28,
+    31,
+    [
+     "- **📐 逐用户中转计量（可选，默认关闭）** —— 中转链路上入口和落地各自实测每个用户的上下行，套餐只在业务入口扣一次；覆盖 VLESS / VMess / Trojan / TUIC / Hysteria / Hysteria2 / AnyTLS / SS2022（mixed 仅作入口）。启用前有预检，按「落地先接受、入口再切换」顺序下发，并核验节点**实际运行**的核心能力（详见中转计量说明）。",
+     "- **🔑 OAuth2 / OIDC 登录** —— 可接入外部认证中心（授权码 + PKCE），已有账号在账户设置里用当前密码确认绑定，不按邮箱自动合并（详见接入说明）。",
+     "- **✉️ 业务邮件与运营工具** —— 到期 / 流量提醒、用户退订、业务邮件总开关（**默认关闭**，详见业务邮件）；一次性**积分兑换码**（原子到账、防爆破，详见积分兑换）；可选的**部署检查清单**引导首次配置（详见部署清单）。"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    31,
+    32
+   ],
+   [
+    "replace",
+    34,
+    35,
+    32,
+    33,
+    [
+     "- **📊 服务器监控** —— 内置探针，多机 CPU / 内存 / 磁盘 / 负载 / 流量实时采集，可用性热力图 + 每机趋势卡片；可按时间段回看单机**流量状态**（网卡进出、TCP 连接数、探针中断），访客首页可分别显示公开机器卡和网络时间线，登录后的工作台也可单独显示机器健康条。详见首页监控指南。"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    37,
+    33,
+    35
+   ],
+   [
+    "replace",
+    37,
+    38,
+    35,
+    36,
+    [
+     "- **⏮️ 版本可回退** —— 「版本更新 → 在线更新」可**一键回滚到上一个版本**（使用本机保留的旧二进制，**不联网、不重新下载**），或指定安装历史版本。替换前自动创建带版本、revision 和校验信息的一致性数据库快照，失败则中止，最多保留 5 份。**二进制回滚不等于数据库降级**：页面提供对应快照下载和恢复指引；新版本完全无法启动时，需由服务器管理员停服恢复配套数据库与二进制。"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    36,
+    37
+   ],
+   [
+    "replace",
+    39,
+    40,
+    37,
+    38,
+    [
+     "- **💾 在线备份** —— 面板一键导出整库一致性快照（`VACUUM INTO`，单文件、无 `-wal` 附件），也可在「系统管理 → 备份与恢复」配置定时上传到 S3 兼容存储（如 Cloudflare R2，详见灾备说明）。WAL 模式下直接拷贝 `.db` 拿到的是残缺副本，这里由 SQLite 自己在读事务上生成，导出期间面板照常读写。整库快照不含主题包：灾备清单要带上数据库旁边的 `themes/`（或 `QZ_THEMES_DIR`），否则只恢复数据库时，`theme_active_state` 可能指向已经不在磁盘上的版本。"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    38,
+    39
+   ],
+   [
+    "replace",
+    41,
+    44,
+    39,
+    40,
+    [
+     "- **🤖 AI 一键部署与内置 Remote MCP 智能运维** —— 面板原生内置符合官方 Go MCP SDK 的 **Streamable HTTP `/mcp`** 端点（复用分级 `api_tokens` 鉴权、敏感字段严格脱敏、破坏性操作两段确认、全量审计日志），配合仓库自带的 **AI 运维 Skill**，新手可直接让 AI 完成从安装部署、签发 MCP 密钥到建节点、配套餐、查故障的全链路运维。"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    47,
+    40,
+    43
+   ],
+   [
+    "replace",
+    47,
+    79,
+    43,
+    64,
+    [
+     " 运营工作台：在线用户、服务器状态、流量与积分 ",
+     " 入站配置的出口链路拓扑 ",
+     "",
+     " 运营工作台 · 在线用户、服务器、流量与积分收入 ",
+     " 出口链路 · 客户端 → 入口 → 中转 / 落地 → 互联网 ",
+     "",
+     " 分流规则中的系统策略 ",
+     " 网络监控与机器可用性 ",
+     "",
+     " 分流规则 · 系统策略；同页含规则集库与社区投稿审核 ",
+     " 服务器监控 · 流量采样与机器可用性 ",
+     "",
+     " 服务器与 sing-box、探针一键升级 ",
+     " 用户订阅管理、分流模式与多套餐 ",
+     "",
+     " 服务器 · 查看内核版本，一键升级 sing-box 或探针 ",
+     " 订阅管理 · 分流模式、客户端格式与多套餐额度 ",
+     "",
+     " 系统管理中的 API 与 Remote MCP Token ",
+     "",
+     " 系统管理 · API / Remote MCP Token 与近期调用记录 "
+    ]
+   ],
+   [
+    "equal",
+    79,
+    82,
+    64,
+    67
+   ],
+   [
+    "delete",
+    82,
+    84,
+    67,
+    67
+   ],
+   [
+    "equal",
+    84,
+    86,
+    67,
+    69
+   ],
+   [
+    "replace",
+    86,
+    87,
+    69,
+    70,
+    [
+     "以当前发布 v0.5.16 为准。入口、完整功能和边界见逐页功能清单。"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    70,
+    71
+   ],
+   [
+    "replace",
+    88,
+    98,
+    71,
+    81,
+    [
+     "|谁使用|在哪里|可以做什么|",
+     "|---|---|---|",
+     "|访客|站点首页|了解服务、注册或登录；管理员可控制哪些机器状态和网络趋势对外可见。|",
+     "|用户|总览、订阅管理|查看各套餐额度、到期和重置；选择默认规则、国内直连或全局代理，并按客户端复制或下载订阅。|",
+     "|用户|分流规则|维护个人规则，启停系统策略，从社区规则库添加已审核版本；可预览对当前订阅的生效结果。|",
+     "|用户|积分商城、订单、个人中心|兑换积分、购买套餐或流量包、查看订单和退款；管理设备以及通知偏好。|",
+     "|用户|通知、工单、帮助|查看公告和通知，提交并跟进工单，阅读帮助文档。|",
+     "|管理员|运营、用户、商品、订单|管理用户和分组、产品与权益、积分码与注册码；按维度核对流量和交易。|",
+     "|管理员|服务器、入站、证书与链路|管理 sing-box 入站、证书和出口链路，检查每台机器的同步状态；监控采样与可用性，并一键升级待更新的内核或探针。|",
+     "|管理员|系统、内容、API/MCP|设站点规则和主题、备份、发公告与通知；按权限签发令牌，MCP 支持分流查询与预览。|"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    81,
+    82
+   ],
+   [
+    "replace",
+    99,
+    100,
+    82,
+    83,
+    [
+     "开发和维护使用重构验收清单：重构不能静默删除旧功能，入口、字段、权限、保存与重开都要核对。 界面改动遵循全站界面设计规范。"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    107,
+    83,
+    90
+   ],
+   [
+    "replace",
+    107,
+    119,
+    90,
+    91,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    124,
+    91,
+    96
+   ],
+   [
+    "delete",
+    124,
+    126,
+    96,
+    96
+   ],
+   [
+    "equal",
+    126,
+    136,
+    96,
+    106
+   ],
+   [
+    "replace",
+    136,
+    141,
+    106,
+    111,
+    [
+     " DNS 服务器写法（`{\"type\":\"https\",\"server\":\"1.1.1.1\"}`），因为 **1.14 已移除旧的 `address` 写法**——",
+     " 继续用旧写法的订阅在 1.14 上不是告警而是直接加载失败。两种写法无法同时满足 1.11 和 1.14，因此底线定在 1.12。",
+     " Clash / Surge / base64 订阅不受影响。管理员自定义的 sing-box 模板会在下发时自动改写成新写法，无需手工迁移。",
+     " 远程规则集同样按客户端版本分两份：1.12 / 1.13（以及读不出版本号的请求）继续用 `download_detour`；",
+     " User-Agent 显示 ≥ 1.14 时改写为 `http_client`，这份文档在 1.14 到 1.16 上都能加载。详见订阅使用指南。"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    156,
+    111,
+    126
+   ],
+   [
+    "replace",
+    156,
+    157,
+    126,
+    127,
+    [
+     "不想手动翻找多个配置页面，可以把仓库内的 **`skills/qingzhou/SKILL.md`** 交给你的 AI 客户端（Claude Code / Antigravity / Cursor / OpenClaw 等）："
+    ]
+   ],
+   [
+    "equal",
+    157,
+    193,
+    127,
+    163
+   ],
+   [
+    "replace",
+    193,
+    194,
+    163,
+    164,
+    [
+     "或直接用镜像：`docker run -d -p 8081:8081 --env-file .env -v qingzhou-data:/data ghcr.io/mllt992/qing-zhou:latest`。不传 `QZ_SECRET_KEY` 时，密钥会写进该数据卷的 `secret.key`。镜像只含面板和探针，不含 sing-box。发布流程会同时更新版本标签与 `latest`，生产建议固定明确的版本标签（例如 `ghcr.io/mllt992/qing-zhou:v0.5.16`）。**Docker 用「拉新镜像 + 重建容器」升级**，不要用面板内「在线更新」。镜像不编入升级包公钥，源码里的主题目录公钥仍然有效。详见 Wiki · Docker 部署。"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    204,
+    164,
+    174
+   ],
+   [
+    "replace",
+    204,
+    205,
+    174,
+    175,
+    [
+     "- **外观主题不用为升级做任何事**。不安装主题时，所有人仍看到内嵌 React，配置和数据库都不用改。主题开关写在已有 `settings` 表的 `theme_active_state`，不单独建表，也只有真正切换主题时才写入。主题文件在第一次安装时才出现在数据库旁边的 `themes/`（Docker 为数据卷里的 `/data/themes`，沿用现有 `/data` 卷，不用新挂载）。这个目录不在 SQLite 快照里，升级或迁机时要和数据库一起拷贝，或写进灾备清单。官方「在线更新」仍下载 `qingzhou-linux-amd64` / `qingzhou-linux-arm64` 及同名 `.sig`；`install.sh` 只核对 `SHA256SUMS.txt`，不读 `.sig`。"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    230,
+    175,
+    200
+   ],
+   [
+    "replace",
+    230,
+    234,
+    200,
+    204,
+    [
+     "|方式|做法|适用|",
+     "|---|---|---|",
+     "|**热更新**（推荐）|另开终端 `cd frontend && npm run dev`，访问 <http://127.0.0.1:5173>|改前端，vite 把 `/api`、`/sub` 代理到 8081 的后端|",
+     "|**直读磁盘**|`npm run build` 后设 `QZ_WEB_DIR=frontend/dist` 启动|想在 8081 一个端口上看完整效果，改完重新 build 刷新即可，无需重编 Go|"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    262,
+    204,
+    232
+   ],
+   [
+    "replace",
+    262,
+    285,
+    232,
+    233,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    287,
+    233,
+    235
+   ],
+   [
+    "replace",
+    287,
+    290,
+    235,
+    236,
+    [
+     "> 完整部署、多落地、协议选型、排错见 **部署与配置手册**。"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    308,
+    236,
+    254
+   ],
+   [
+    "replace",
+    308,
+    311,
+    254,
+    255,
+    [
+     "> 客户端导入、策略组、分流模式见 **订阅使用指南**。"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    316,
+    255,
+    260
+   ],
+   [
+    "replace",
+    316,
+    317,
+    260,
+    261,
+    [
+     "|变量|默认值|说明|"
+    ]
+   ],
+   [
+    "equal",
+    317,
+    318,
+    261,
+    262
+   ],
+   [
+    "replace",
+    318,
+    343,
+    262,
+    287,
+    [
+     "|`QZ_LISTEN`|`0.0.0.0:8081`|监听地址，默认公网可达（明文 HTTP，建议尽快套反代 + 证书）。**前置 nginx/Caddy 时改成 `127.0.0.1:8081`**，面板就只有本机连得上。升级时若配置里没有这一项，一键脚本会按原行为写入回环，不会替你扩大监听范围|",
+     "|`QZ_DB`|`qingzhou.db`|SQLite 数据库文件路径（相对路径基于进程工作目录）|",
+     "|`QZ_PUBLIC_BASE`|设置页/请求推断|面板对外地址（订阅链接、探针安装、邮件链接、sing-box 安装命令），如 `https://node.example.com`。也可在「系统管理 → 访问地址」填；本变量优先，且设了之后设置页对应字段变只读|",
+     "|`QZ_TRUSTED_PROXIES`|空（仅信回环）|受信任反代的 IP / CIDR，逗号分隔。**反代不在本机时必须设**，否则转发头被忽略，限流与链接生成会拿到反代的 IP|",
+     "|`QZ_PROBE_DIR`|`cmd/probe/dist`|探针二进制目录，面板据此提供下载与「一键安装」。二进制部署须设为绝对目录（放入 `probe-linux-amd64/arm64`），否则探针安装 404。`install.sh`、面板「在线更新」、以及新版本启动时都会把该目录对齐到当前 release，避免只升面板、一键安装仍下发旧探针|",
+     "|`QZ_WEB_DIR`|空|设为 `frontend/dist` 从磁盘读前端；生产留空用内嵌资源。`QZ_THEME` 为 `builtin` / `vue` / `builtin-vue` 时本变量被忽略|",
+     "|`QZ_THEMES_DIR`|数据库同级 `themes/`|已安装主题包目录。启动时不创建，第一次安装主题时才建。Docker 默认是数据卷里的 `/data/themes`。整库快照不含此目录，灾备清单要列入，见灾备说明|",
+     "|`QZ_THEME_CATALOG_URL`|官方目录（见下）|改用其他 HTTPS 主题目录。自定义目录**不会**被当成已签名的官方目录，试用和设为全站默认都要再次确认|",
+     "|`QZ_THEME`|空|`builtin`、`vue` 或 `builtin-vue`（忽略大小写）时强制使用内嵌 React，忽略已安装主题、浏览器试用和 `QZ_WEB_DIR`。主题白屏且管理员没有本地密码时用它恢复|",
+     "|`QZ_ADMIN_USER`|`mllt992`|初始管理员用户名（仅首次 seed 生效）。**一键脚本安装时会问，默认写入 `admin`**|",
+     "|`QZ_ADMIN_PASS`|随机生成|初始管理员密码；留空则随机生成并打印到日志|",
+     "|`QZ_SECRET_KEY`|数据目录 `secret.key`（没有则自动生成）|**加密库内敏感配置的主密钥**。留空时读数据库同目录的 `secret.key`，没有就生成 32 字节并写入（0600）。显式设置的环境变量优先于该文件。**一旦使用勿再更换**，否则已加密内容无法解密；启动时会对照库内密钥指纹，不匹配则拒绝启动|",
+     "|`QZ_UPDATE_REPO`|`mllt992/qing-zhou`|「在线更新」检查的 GitHub 仓库；fork 后想发自己的版本就改成你的仓库|",
+     "|`QZ_UPDATE_GITHUB_TOKEN`|空|仅用于提升 GitHub API 匿名速率上限（60/时），公开仓库无需任何权限。主题目录请求也只用它访问 `github.com` / `api.github.com`，不会发给 `raw.githubusercontent.com` 或主题包下载地址|",
+     "|`QZ_SINGBOX_BIN`|自动探测|sing-box 可执行路径。顺序：本变量 → 常见安装路径 → `PATH`|",
+     "|`QZ_SINGBOX_CONFIG`|`/etc/sing-box/config.json`|面板下发的配置路径|",
+     "|`QZ_SINGBOX_UNIT`|`sing-box`|sing-box 的 systemd 服务名|",
+     "|`QZ_SINGBOX_V2RAY`|`127.0.0.1:18080`|v2ray_api gRPC 监听地址（统计用，须与配置一致）|",
+     "|`QZ_MONITOR_PROBE_INTERVAL`|`60s`|节点探针与面板本机的指标采集周期；可在「系统管理 → 采集与同步」在线修改，本变量设置后界面只读|",
+     "|`QZ_SINGBOX_STATS_INTERVAL`|`10m`|采集用量并生成期望配置（剔除超额/到期用户）的周期；可在设置页在线修改，本变量优先|",
+     "|`QZ_SINGBOX_RECONCILE_INTERVAL`|`60m`|绕过摘要缓存，核对远端配置文件与 sing-box 运行状态的周期；可在设置页在线修改，本变量优先|",
+     "|`QZ_SSH_KEY_DIR`|数据库同级 `ssh-keys/`|远程服务器 SSH 私钥文件目录|",
+     "|`QZ_TELEGRAM_BOT_TOKEN` / `QZ_TELEGRAM_BOT_USERNAME`|—|Telegram 通知机器人（也可在设置页填；本变量优先）|",
+     "|`QZ_BACKUP_MANIFEST`|空|设为灾备清单的绝对路径后，远端备份改为上传完整灾备包。清单应包含 `themes/` 或 `QZ_THEMES_DIR`，见灾备说明|",
+     "|`QZ_SMTP_HOST` / `PORT` / `USER` / `PASS` / `FROM` / `FROM_NAME` / `SECURITY`|—|SMTP 配置（也可在面板「设置」页填，密码加密存储）|"
+    ]
+   ],
+   [
+    "equal",
+    343,
+    344,
+    287,
+    288
+   ],
+   [
+    "replace",
+    344,
+    345,
+    288,
+    289,
+    [
+     "> 完整示例见 `deploy/qingzhou.env.example`。"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    351,
+    289,
+    295
+   ],
+   [
+    "replace",
+    351,
+    352,
+    295,
+    296,
+    [
+     "- **在线目录**：默认地址是 `themes/catalog.json`。条目必须带 HTTPS `downloadUrl` 和 SHA-256，否则面板拒绝在线安装并提示改用 ZIP。仓库里现在的 `official-react` 1.0.0 这两项是空的，所以这条还不能在线安装。拉目录失败，或官方地址上的签名对不上时，面板丢掉这次响应，改用编进程序的内置目录（同样没有下载地址）。"
+    ]
+   ],
+   [
+    "equal",
+    352,
+    355,
+    296,
+    299
+   ],
+   [
+    "replace",
+    355,
+    356,
+    299,
+    300,
+    [
+     "旁边的 `themes/catalog.json.sig` 是分离签名（对 `catalog.json` 原始字节的 ed25519）。只有「请求的就是内置官方地址」并且「签名通过」时，目录条目才算已验证。自定义地址即使签名能通过，也不会被当成官方目录。公钥是公开的，`themes.CatalogPublicKey` 的默认值就是它（`6aZJh1fIBSQKxBiCOFIyTRn/9yVvWOuKXZ88o6KLzWs=`，与 v0.3.0 起的发行公钥相同）。`go build -ldflags \"-X qingzhou/internal/themes.CatalogPublicKey=...\"` 可以覆盖。`RELEASE_PUBLIC_KEY` 只覆盖升级包公钥 `updater.ReleasePublicKey`，不再覆盖目录公钥。fork 要接管主题目录时，另设 Actions secret `THEME_CATALOG_PUBLIC_KEY`，并用同一把私钥重签 `themes/catalog.json`；发行构建会用这把公钥核对已提交的 `.sig`，对不上就失败。不设 `THEME_CATALOG_PUBLIC_KEY` 时，目录公钥保持源码里的官方值。不要轮换官方密钥，已经装好的面板信任它。升级包公钥在源码里默认为空，不会因为目录公钥有默认值就变成强制验升级包。"
+    ]
+   ],
+   [
+    "equal",
+    356,
+    357,
+    300,
+    301
+   ],
+   [
+    "replace",
+    357,
+    358,
+    301,
+    302,
+    [
+     "目录签名由 CI 用现有的 `RELEASE_SIGNING_KEY` 完成：推到 `main` 且改了 `themes/catalog.json` 时，`.github/workflows/sign-catalog.yml` 签名、核对，并在 `.sig` 有变化时提交回 `main`。贡献者没有私钥，PR 里不要提交新的 `.sig`。细节见 主题开发指南。"
+    ]
+   ],
+   [
+    "equal",
+    358,
+    383,
+    302,
+    327
+   ],
+   [
+    "replace",
+    383,
+    386,
+    327,
+    328,
+    [
+     "浏览器试用写在 HttpOnly Cookie `qz_theme_trial` 里，并绑定当时的管理员登录会话。退出登录、会话被吊销、账号被封禁或降级后，试用立即失效。内置 React 会在试用到期（`trialExp`）后数秒整页刷新；外部主题要自己做这件事，不要停在「约 1 分钟后自动恢复」。开发约定（试用条、CSP、`window.__QZ_THEME__`）见 主题开发指南。"
+    ]
+   ],
+   [
+    "equal",
+    386,
+    389,
+    328,
+    331
+   ],
+   [
+    "replace",
+    389,
+    390,
+    331,
+    332,
+    [
+     "|层|选型|"
+    ]
+   ],
+   [
+    "equal",
+    390,
+    391,
+    332,
+    333
+   ],
+   [
+    "replace",
+    391,
+    398,
+    333,
+    338,
+    [
+     "|后端|Go 1.25，路由 `go-chi/v5`，鉴权 `golang-jwt/v5`|",
+     "|数据库|SQLite（`modernc.org/sqlite`，纯 Go 免 CGO，WAL 模式）|",
+     "|前端|React + TypeScript + Vite + Tailwind CSS + shadcn/ui，构建产物由 `embed.FS` 编进二进制（**改前端必须先 `vite build`**）。默认就是这套页面；可选主题包可整页替换。图表为手绘 SVG，订阅二维码用 `qrcode`|",
+     "|sing-box 对接|`internal/singbox`（配置生成 / 分享链接 / Reality 密钥）、`sbproc`（写→check→原子替换→reload）、`sbstats`（手写 gRPC-over-h2c 读 v2ray 统计）、`sbctl`（编排）、`sshctl`（多机下发）、`acmesh`（ACME 证书签发 / 续期）|",
+     "|订阅转换|`internal/subconv`：vless/vmess/ss/trojan/hysteria2/tuic ↔ base64 / Clash / sing-box / Surge，注入优选组 + 防泄漏分流模板|"
+    ]
+   ],
+   [
+    "equal",
+    398,
+    408,
+    338,
+    348
+   ],
+   [
+    "replace",
+    408,
+    418,
+    348,
+    356,
+    [
+     " - 业务 `/api/admin/{users,user-groups,packages,orders,reg-codes,point-codes,announcements,help,settings,tokens,oauth2,onboarding,manual-notifications,ops-recipients,upstreams}`（含 `orders/{id}/refund-preview`、`packages/{id}/retire`；`tokens` 为 API Token 创建/列表/吊销）",
+     " - 节点 `/api/admin/{nodes,node-groups,node-sources,servers}`（含 `nodes/singbox` 版本探测与 `nodes/{id}/singbox/upgrade` 一键重装）",
+     " - 原生 sing-box `/api/admin/sb/*`（TLS、入站、代理出口 `sb/egresses`、`sb/preview`、`sb/port-check`、`sb/sni-test`、`sb/import-remote/*`）",
+     " - 证书中心 `/api/admin/certs/*`",
+     " - 统计 `/api/admin/stats/{overview,traffic,distribution,packages,users,audience,usage,usage/users,usage/packages,usage/machine}`；逐用户中转计量 `/api/admin/relay-metering/*`（含 `preflight`）",
+     " - 监控 `/api/admin/monitor/{dashboard,servers,heatmap,health-timeline,alerts}`（含 `servers/{id}/traffic-status`）",
+     " - 运维 `/api/admin/{backup,backups,rebuild,update/*}`（`update` 含 `check`/`apply`/`releases`/`rollback`/`status`/`snapshots`）",
+     " - 主题 `/api/admin/themes`（`catalog`、`upload`、`install`、`install-status`、`trial`、`activate`、`rollback`、`DELETE /{id}/{version}`）。需管理员登录会话，不接受 API Token"
+    ]
+   ],
+   [
+    "equal",
+    418,
+    421,
+    356,
+    359
+   ],
+   [
+    "replace",
+    421,
+    423,
+    359,
+    361,
+    [
+     "- **项目 Wiki** · **GitHub Releases**",
+     "- **访客首页与机器健康** · **MCP 分流规则查询与预览**（单独勾选权限；不修改分流规则）"
+    ]
+   ],
+   [
+    "equal",
+    423,
+    424,
+    361,
+    362
+   ],
+   [
+    "replace",
+    424,
+    432,
+    362,
+    368,
+    [
+     "- **部署与配置手册** —— 从零把面板 + sing-box 跑起来、多落地、协议选型、运维排错。",
+     "- **主题开发指南** —— 主题包结构、试用条、目录签名、`/_qz/recovery` 与 `qingzhou theme reset`。",
+     "- **订阅使用指南** —— 面向普通用户：各客户端导入、策略组、分流模式、常见问题。",
+     "- **OAuth2 / OIDC 接入**、**业务邮件**、**积分兑换码**、**部署检查清单**、**机器用量报表**",
+     "- **中转计量说明** · **协议矩阵** · **Trojan 握手修复** · **灾备与恢复** · **数据库迁移**",
+     "- **计费与退款业务说明** —— 面向运营者：桶模型、重复购买排队生效、多套餐并存、按剩余比例退款与后台操作。"
+    ]
+   ],
+   [
+    "equal",
+    432,
+    442,
+    368,
+    378
+   ],
+   [
+    "replace",
+    442,
+    443,
+    378,
+    379,
+    [
+     "数据库使用版本化原子迁移：在 `internal/store/migration_runner.go` 的注册表追加递增 ID 和具名迁移，DDL、回填、索引及版本标记在同一 IMMEDIATE 事务中提交。`internal/store/migrate.go` 为冻结历史基线，不要将新 schema 改动追加到已发布迁移；SQL/IO 错误会回滚并中止启动。"
+    ]
+   ],
+   [
+    "equal",
+    443,
+    464,
+    379,
+    400
+   ],
+   [
+    "delete",
+    464,
+    466,
+    400,
+    400
+   ],
+   [
+    "equal",
+    466,
+    468,
+    400,
+    402
+   ],
+   [
+    "replace",
+    468,
+    469,
+    402,
+    403,
+    [
+     "本项目采用 **CC BY-NC-SA 4.0**（署名-非商业性使用-相同方式共享）授权："
+    ]
+   ],
+   [
+    "equal",
+    469,
+    480,
+    403,
+    414
+   ],
+   [
+    "delete",
+    480,
+    482,
+    414,
+    414
+   ],
+   [
+    "equal",
+    482,
+    484,
+    414,
+    416
+   ],
+   [
+    "replace",
+    484,
+    485,
+    416,
+    417,
+    [
+     "- Linux.do —— 新的理想型社区"
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "100a8e81ff8b+2": {
+  "fn": "lux0ra/claudy",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Claudy"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Claudy "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    9,
+    4,
+    5,
+    [
+     " Your files. Your server. Minimal footprint. "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    5,
+    6
+   ],
+   [
+    "replace",
+    10,
+    13,
+    6,
+    7,
+    [
+     " Lightweight self-hosted file sharing, media hosting, and Markdown paste platform in a single Go binary."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    7,
+    8
+   ],
+   [
+    "replace",
+    14,
+    17,
+    8,
+    9,
+    [
+     " English · Русский"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    9,
+    10
+   ],
+   [
+    "replace",
+    18,
+    23,
+    10,
+    13,
+    [
+     " Download ·",
+     " Quick Start ·",
+     " Documentation "
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    13,
+    14
+   ],
+   [
+    "replace",
+    24,
+    29,
+    14,
+    17,
+    [
+     " License: AGPL-3.0-only",
+     " Go 1.26+",
+     " Svelte 5"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    17,
+    18
+   ],
+   [
+    "replace",
+    30,
+    42,
+    18,
+    21,
+    [
+     " <code>~20 MiB</code> single binary ",
+     " No Docker required ",
+     " No external database "
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    21,
+    22
+   ],
+   [
+    "replace",
+    43,
+    49,
+    22,
+    27,
+    [
+     " Go backend + embedded Svelte 5 UI ",
+     " Native systemd binary on Linux ",
+     " Embedded SQLite WAL ",
+     "",
+     " Claudy Admin Dashboard"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    64,
+    27,
+    42
+   ],
+   [
+    "replace",
+    64,
+    66,
+    42,
+    43,
+    [
+     " More screenshots (Analytics, Markdown Viewer, Setup Wizard) "
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    43,
+    44
+   ],
+   [
+    "replace",
+    67,
+    72,
+    44,
+    45,
+    [
+     " Analytics & Server Monitoring "
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    45,
+    46
+   ],
+   [
+    "replace",
+    73,
+    78,
+    46,
+    47,
+    [
+     " Claudy Analytics"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    47,
+    48
+   ],
+   [
+    "replace",
+    79,
+    84,
+    48,
+    49,
+    [
+     " Markdown Viewer (GFM, TOC, Code Highlighting, Mermaid, KaTeX) "
+    ]
+   ],
+   [
+    "equal",
+    84,
+    85,
+    49,
+    50
+   ],
+   [
+    "replace",
+    85,
+    86,
+    50,
+    51,
+    [
+     " Claudy Markdown Viewer"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    51,
+    52
+   ],
+   [
+    "replace",
+    87,
+    88,
+    52,
+    56,
+    [
+     " First-Run Setup Wizard ",
+     "",
+     " Claudy Setup Wizard",
+     ""
+    ]
+   ],
+   [
+    "equal",
+    88,
+    90,
+    56,
+    58
+   ],
+   [
+    "replace",
+    90,
+    91,
+    58,
+    59,
+    [
+     "Install the prebuilt static binary from GitHub Releases — **Go and Node.js are not required on the server**."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    96,
+    59,
+    64
+   ],
+   [
+    "replace",
+    96,
+    109,
+    64,
+    65,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    109,
+    111,
+    65,
+    67
+   ],
+   [
+    "replace",
+    111,
+    112,
+    67,
+    68,
+    [
+     "Put Caddy (or Nginx) in front of `127.0.0.1:8081` for HTTPS, then open `https://your-domain/setup` to finish setup in the browser — or configure `/var/lib/claudy/.env` directly for headless deployment. See the Installation Guide for Caddy config and client integrations."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    117,
+    68,
+    73
+   ],
+   [
+    "replace",
+    117,
+    118,
+    73,
+    74,
+    [
+     "|Mode|File Storage|Cloud Account|Typical Use|"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    74,
+    75
+   ],
+   [
+    "replace",
+    119,
+    122,
+    75,
+    78,
+    [
+     "|`local` *(default)*|Local SSD / HDD / mounted volume|Not required|Standard Linux VPS or homelab|",
+     "|`object`|Oracle Cloud Object Storage or S3-compatible (AWS, R2, B2, MinIO, etc.)|Required (OCI Instance Principal/Config or S3 keys)|Small-disk instances|",
+     "|`hybrid`|Local disk + Oracle / S3-compatible Object Storage|Required|Local video streaming + cloud storage for screenshots|"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    132,
+    78,
+    88
+   ],
+   [
+    "replace",
+    132,
+    133,
+    88,
+    89,
+    [
+     "Key architectural differences compared with other self-hosted file hosts (Zipline, Chibisafe, Gokapi, PicoShare):"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    89,
+    90
+   ],
+   [
+    "replace",
+    134,
+    135,
+    90,
+    91,
+    [
+     "|Criterion|**Claudy**|Zipline|Chibisafe|Gokapi|PicoShare|"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    91,
+    92
+   ],
+   [
+    "replace",
+    136,
+    143,
+    92,
+    99,
+    [
+     "|**Deployment**|**Single Go binary**|Node.js / Docker|Node.js / Docker|Single Go binary|Single Go binary|",
+     "|**Database**|**Embedded SQLite WAL**|PostgreSQL / PGlite|SQLite|SQLite|SQLite|",
+     "|**Hybrid local + cloud storage**|**✅ (Local + OCI / S3)**|❌|❌|❌|❌|",
+     "|**File deduplication**|**✅ (SHA-256)**|❌|❌|✅|❌|",
+     "|**Markdown + Mermaid & KaTeX**|**✅**|❌|❌|❌|❌|",
+     "|**Built-in SQLite backups**|**✅ (`VACUUM INTO`)**|❌|❌|❌|❌|",
+     "|**Multi-user / OAuth / OIDC**|**Optional Multi-user (no OAuth/OIDC)**|✅|✅|✅|❌|"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    152,
+    99,
+    108
+   ],
+   [
+    "replace",
+    152,
+    156,
+    108,
+    109,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    173,
+    109,
+    126
+   ],
+   [
+    "replace",
+    173,
+    180,
+    126,
+    133,
+    [
+     "- Installation Guide (Linux, systemd, Caddy)",
+     "- Oracle Object Storage Setup",
+     "- API Reference",
+     "- Upgrade, Backup & Rollback Guide",
+     "- Changelog",
+     "- Security Policy",
+     "- Contributing"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    182,
+    133,
+    135
+   ],
+   [
+    "replace",
+    182,
+    186,
+    135,
+    136,
+    [
+     "Copyright © 2026 **luxora**. Claudy Server is licensed under the **GNU Affero General Public License v3.0 only (`AGPL-3.0-only`)**. See LICENSE for the full license text and NOTICE for attribution details (including the AGPL-3.0 Section 7(b) notice)."
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
  }
 }

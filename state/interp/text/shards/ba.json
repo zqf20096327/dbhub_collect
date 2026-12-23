@@ -4187,5 +4187,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0f232ec2aa8d": {
+  "identity": {
+   "one_liner": "开源防御型 MCP 服务器与 CLI，用于加固自研软件产物以对抗 AI 逆向代理。",
+   "review": "BLA 是面向 JS/TS、Electron ASAR、WASM、SQLite、GGUF/Safetensors、Android DEX 等格式的防御工具，提供 CLI（audit → protect → verify）与 MCP 服务器两种使用方式，供软件开发者在发布前加固构建产物。其机制包括植入诱饵数据、构造面向分析器默认预算的耗尽陷阱、基于 SHA-256 的产物绑定以及运行时调试器检测。README 明确其仅提高分析成本，不提供密码学保密性，且多数分析器预算可被调用方调高。",
+   "highlights": [
+    "提供 CLI harden 命令与 MCP 工具链（bla_weave_plan、bla_harden、bla_verify 等），支持 dry-run 预览且仅覆写已识别的构建产物",
+    "提供 Vite/Rollup/Webpack/esbuild 打包插件，在构建期处理 JS chunk 并生成 VLQ v3 蜜罐 SourceMap",
+    "内置 verify 命令与 benchmark 输出，覆盖 16 个捆绑基准目标的结构/执行/查询检查"
+   ],
+   "use_cases": [
+    "需分发到用户可控设备且包含业务逻辑的 JS/TS、Electron、WASM 等产物发布前加固",
+    "在编码代理（通过 MCP）中集成自动化加固流水线，配合自身测试套件验证加固后的构建",
+    "CI/打包阶段通过 bundler 插件处理 JS chunk 与 SourceMap"
+   ]
+  },
+  "sha": "0f232ec2aa8d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a148b0e62ab6": {
+  "identity": {
+   "one_liner": "基于表访问方法框架的 PostgreSQL 云原生存储引擎扩展",
+   "review": "OrioleDB 是一个以 PostgreSQL 扩展形式实现的存储引擎，基于表访问方法框架构建，建表时用 USING orioledb 启用。它采用 UNDO 日志 MVCC、无锁页面读取和行级 WAL 等机制，支持 64 位事务标识符。需编译指定 commit 的补丁版 PostgreSQL 并预加载 orioledb.so。目前处于公开 beta 状态，README 明确不建议用于生产环境。",
+   "highlights": [
+    "实现 UNDO 日志与页合并机制，无需专门的垃圾回收进程，默认使用 64 位事务标识符",
+    "实现行级 WAL 日志，支持并行应用（parallel apply）",
+    "以扩展形式安装，通过 CREATE TABLE ... USING orioledb 使用，提供 amd64 与 arm64v8 架构的 Docker 镜像"
+   ],
+   "use_cases": [
+    "在实验、测试、基准测试环境中评估新的 PostgreSQL 存储引擎行为",
+    "研究表访问方法框架及 UNDO 日志 MVCC、行级 WAL 等存储机制",
+    "搭建基于 PostgreSQL 16/17/18 补丁版本的本地开发测试环境"
+   ]
+  },
+  "sha": "a148b0e62ab6",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "efaa1805cedb": {
+  "identity": {
+   "one_liner": "面向 AzerothCore 服务器的魔兽 3.3.5a 网页装备库，PHP 读取标准数据库生成角色页。",
+   "review": "这是一个为 AzerothCore 3.3.5a 服务器编写的网页装备库（armory），由 PHP 渲染服务器端 HTML 页面，仅读取 auth、characters、world 标准数据库，无需修改核心。功能含角色面板（3D 模型查看）、天赋、成就、声望、公会、竞技场队伍与物品搜索。运行需 Apache mod_rewrite、PHP 7.4/8.x（mysqli/xmlwriter/xsl 扩展）与 MySQL 5.7/8.0 或 MariaDB。角色属性基于已装备物品估算，宝石附魔未计入；可选 mod-armory 模块提供精确数值与逐场竞技场记录。项目 2019 年后停止更新，现逐步恢复维护。",
+   "highlights": [
+    "支持角色面板、天赋、成就、声望、公会、竞技场队伍/天梯、物品与搜索等页面，无需修改核心即可读取 AzerothCore 标准数据库",
+    "角色面板通过 Wowhead 模型查看器渲染 3D 角色，遵循隐藏头盔/披风设置，模型资源经代理缓存",
+    "可选 mod-armory 模块在登出时保存完整角色面板数据，并记录每场评级竞技场比赛"
+   ],
+   "use_cases": [
+    "为 AzerothCore 私服提供玩家角色与公会信息的公开查询站点",
+    "展示角色装备、天赋、成就与声望详情（含 3D 模型）",
+    "配合 mod-armory 模块记录竞技场比赛历史并生成评分曲线与对手队伍报告"
+   ]
+  },
+  "sha": "efaa1805cedb",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c00dd960df4": {
+  "identity": {
+   "one_liner": "双语（阿拉伯语RTL/英语LTR）多行业B2B CRM，基于React与PostgreSQL。",
+   "review": "这是一个面向需要管理公司、联系人、商机与跟进流程的B2B团队的CRM系统。前端采用React 19、TypeScript与Vite构建，后端通过Vercel Serverless Functions或Express适配器访问PostgreSQL数据库，浏览器不直接连接数据库。身份验证使用Firebase Authentication，所有API请求需携带经服务器验证的ID令牌。部署前需准备Node.js、pnpm、PostgreSQL数据库及Firebase项目。",
+   "highlights": [
+    "支持阿拉伯语感知搜索，可规范化alef变体、声调符及阿拉伯-印度数字等字符差异",
+    "提供CSV、多工作表XLSX及公共Google Sheets的电子表格导入，含映射模板、重复项处理、错误报告与撤销功能",
+    "SQL语句全部参数化，表名与列名通过服务端允许列表解析，API路由强制工作区隔离"
+   ],
+   "use_cases": [
+    "需要管理公司档案、联系人、商机、活动与附件并进行表格/看板工作流的B2B销售团队",
+    "需要导入电子表格数据并处理重复项与错误报告的数据迁移场景",
+    "需要以阿拉伯语为默认界面并进行本地化字符搜索的业务环境"
+   ]
+  },
+  "sha": "4c00dd960df4",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0fe328a4c4d1": {
+  "identity": {
+   "one_liner": "Go 语言的 ORM 库，通过 struct tag 描述模型并生成适配各数据库的 SQL",
+   "review": "issue9/orm 是一个面向 Go 项目的对象关系映射库，内置支持 MySQL、MariaDB、SQLite3、SQLite、Postgres，其它数据库可通过实现 Dialect 接口接入。模型通过 struct tag 定义字段名、长度、主键、索引、外键、乐观锁等；支持 { } 占位符与 # 表名前缀以适配不同数据库语法。默认不加载任何数据库实例，需手动初始化；事务需通过 DB.Begin() 显式开启。",
+   "highlights": [
+    "内置支持 MySQL、MariaDB、SQLite3、SQLite、Postgres 五种数据库，其它数据库可通过实现 Dialect 接口扩展",
+    "通过 struct tag 定义表结构，支持联合主键、联合索引、物理外键、乐观锁（occ）、默认值等标签",
+    "提供 {} 关键字占位符与 # 表名前缀机制，执行时替换为当前数据库相容的 SQL 语句"
+   ],
+   "use_cases": [
+    "需要在 Go 项目中对多种关系型数据库做增删改查操作",
+    "需要跨数据库兼容的关键字与表名前缀替换（如交叉编译场景使用纯 Go 的 SQLite 驱动）",
+    "需要在模型层声明主键、索引、外键、乐观锁等表级/字段级约束的项目"
+   ]
+  },
+  "sha": "0fe328a4c4d1",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fcdf1a98df83": {
+  "identity": {
+   "one_liner": "受 Django 启发的实验性 Rust 全栈 Web 框架，含类型化 ORM 与原生管理后台。",
+   "review": "Fexu 是构建于 Axum、Tera、SeaQuery 之上的实验性 Rust Web 框架，面向希望用模型驱动方式开发服务端渲染应用的开发者。通过 #[derive(FexuModel)] 定义类型化模型，支持 SQLite 与 PostgreSQL、版本化迁移、Argon2id 认证及原生管理后台。以 16 个 crate 组成 workspace 发布，MSRV 为 1.89，README 明确声明其处于实验阶段、未声明可用于生产环境。",
+   "highlights": [
+    "提供类型化模型 ORM、带校验和的 JSON 迁移计划及 migrate plan/up/down 命令",
+    "内置 Argon2id 认证、会话、CSRF、角色权限及基于 Axum+Tera 的服务端渲染管理后台",
+    "CLI 支持 new、generate、migrate、admin、dev、worker、doctor、check 等命令，生成 OpenAPI + Swagger UI 的 CRUD API"
+   ],
+   "use_cases": [
+    "用 Rust 开发包含管理后台的模型驱动 Web 应用",
+    "需要 SQLite 或 PostgreSQL 后端及版本化数据库迁移的项目",
+    "需要生成式 CRUD API 与 OpenAPI 文档的服务端应用"
+   ]
+  },
+  "sha": "fcdf1a98df83",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1477be6c8b91": {
+  "identity": {
+   "one_liner": "零依赖确定性内核，用内核签发验证回执协调多智能体编码",
+   "review": "Self-Loop v5.1 是一个约 13,742 行、零 npm 运行时依赖的多智能体编码协调内核，基于 node:sqlite（WAL 模式）与 Git 的 read-tree/merge-tree/alternates 实现。它面向使用多个编码智能体的开发团队：智能体提交代码与探针，仅由内核在干净隔离检出中签发 Receipt，且只有内核回执能推进提交。运行需 Node.js >= 22.14.0 与 Git；其钩子防护只检查工具请求，无法沙箱同用户进程。",
+   "highlights": [
+    "仅由内核在干净临时索引检出中执行探针并签发内容寻址 Receipt，缓存命中可在读锥不变时亚毫秒返回，同输入翻转结果的探针自动隔离",
+    "追踪 4Q 四项度量（验证吞吐、意图通道码率、契约图宽度、全生命周期洁净度），并提供 self-loop status/metrics 查询",
+    "失败矩阵将共享失败签名且依赖锥重叠的工单聚为一个根因簇，只派发一个构建者，补丁被 admit 后自动清扫兄弟探针并关闭连带工单"
+   ],
+   "use_cases": [
+    "多个编码智能体（Claude Code、Codex、Cursor 等）并行提交，需要可复现的验证与合并准入流程",
+    "批量 bug 报告中存在共享根因，需要聚类去重、避免重复派发的场景",
+    "需要意图协商记录、回执留存与 CI 门禁推送（--wait-ci 轮询 GitHub Actions，失败即 fail closed）的仓库治理流程"
+   ]
+  },
+  "sha": "1477be6c8b91",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

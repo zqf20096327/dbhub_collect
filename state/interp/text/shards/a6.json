@@ -3900,5 +3900,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b864ffe5d605": {
+  "identity": {
+   "one_liner": "基于 CoW 的 Postgres 数据库分支与秒级瘦克隆引擎",
+   "review": "DBLab Engine 是一个面向 PostgreSQL 的数据库分支与瘦克隆引擎，基于 ZFS 或 LVM 的 Copy-on-Write 机制从快照生成独立克隆，README 称 1 TiB 数据库克隆约需 10 秒。支持 PostgreSQL 10–18，可从自管实例或 AWS RDS、GCP Cloud SQL 等托管服务获取数据（物理或逻辑方式）。适用于开发者、DBA 和测试团队搭建开发/测试环境，各组件以 Docker 容器打包。",
+   "highlights": [
+    "基于 ZFS（默认）或 LVM 的 Copy-on-Write 瘦克隆，可从快照创建多个独立克隆",
+    "支持物理（pg_basebackup、WAL-G、pgBackRest）和逻辑（dump/restore）数据供给，含 PITR 和定期自动刷新",
+    "提供 UI、API 和 CLI，组件均以 Docker 容器打包，支持 CPU/RAM 资源配额与克隆自动删除"
+   ],
+   "use_cases": [
+    "为开发/QA/预发布环境提供生产级规模的数据库克隆",
+    "在 CI/CD 流水线中对数据库迁移变更进行测试",
+    "为 SQL 查询分析与优化提供临时全尺寸数据库副本"
+   ]
+  },
+  "sha": "b864ffe5d605",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d4dc9081518d": {
+  "identity": {
+   "one_liner": "面向智能体与 RAG 应用的本地优先、按 token 预算构建上下文的无 LLM 记忆层",
+   "review": "NoMem 是一个面向智能体和 RAG 应用的 Python 记忆层，将消息原文存入 SQLite（可选 Postgres/pgvector），用确定性规则做索引并按 token 预算生成上下文，流水线中不调用任何 LLM 或 API。写入约 3ms。提供 HTTP API、MCP 服务和只读检查 UI，适配 LangChain、LangGraph、LlamaIndex、CrewAI、OpenAI Agents SDK 等框架，另有 JS/TS SDK 与 Docker 镜像，Apache-2.0 协议。",
+   "highlights": [
+    "流水线中无 LLM 调用，逐字存储消息于 SQLite/Postgres，用确定性规则索引并保证上下文符合 token 预算",
+    "提供 HTTP 服务、MCP 服务器、只读浏览器 UI，以及 LangChain/LangGraph/LlamaIndex/CrewAI/OpenAI Agents SDK/Claude API 适配器",
+    "附带冲突标记（[CONFLICT]）、Known facts 卡片、可选 Model2Vec 向量排序与 deep_retrieval 模式；核心包零依赖"
+   ],
+   "use_cases": [
+    "为对话智能体维护带日期与冲突标记的长期记忆，配合 LangChain/LangGraph/CrewAI 等框架使用",
+    "多进程/多机共享记忆：通过 Postgres URL 或 nomem serve HTTP API 集中存储",
+    "本地优先、无 API key 环境下的 RAG 上下文构建，或经 MCP 接入 Claude Code 等工具"
+   ]
+  },
+  "sha": "d4dc9081518d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

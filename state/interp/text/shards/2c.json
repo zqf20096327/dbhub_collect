@@ -4252,5 +4252,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4d67f0d635a1": {
+  "identity": {
+   "one_liner": "本地插件，把编码代理的工具输出隔离到沙箱并用 SQLite 索引按需检索",
+   "review": "Context Mode 是面向 11 种编码代理（Claude Code、Codex、Gemini CLI 等）的免费本地插件，通过 hooks 将文件读取、命令执行、网页抓取等工具输出转入本地沙箱，全文存入 ~/.context-mode 下的 SQLite FTS5 索引，代理按需通过 ctx_search 等 MCP 工具取回所需片段，README 称基准中位节省 99.4% 输出字节。需 Node 24.15+，Windows 需 Git Bash；数据留在本机、无遥测，安装后可离线运行。",
+   "highlights": [
+    "在本地沙箱运行工具调用，输出写入每项目独立的 SQLite（FTS5）索引，代理通过 9 个 MCP 工具按需检索",
+    "支持 11 种编码代理，通过插件包、hook 文件或内置事件处理器三种方式接入 hooks/MCP/Skills",
+    "零遥测，数据保存在本机 ~/.context-mode，安装后可离线运行"
+   ],
+   "use_cases": [
+    "长会话调试中减少工具输出占用上下文窗口的场景",
+    "需要抓取网页、读大文件或跑命令并只取回相关片段的代理任务",
+    "对数据本地化和离线运行有要求的开发环境"
+   ]
+  },
+  "sha": "4d67f0d635a1",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bbbfd8145ded": {
+  "identity": {
+   "one_liner": "Rust 编写的个人 Agent 运行时，管理任务生命周期、审批与崩溃恢复",
+   "review": "octog 用 Rust 实现 Agent 运行时，负责执行生命周期、权限、资源锁、人工审批、状态持久化与崩溃恢复；能力来自可插拔 Engine（ACP 外部代理进程或直连模型的 ModelProviderEngine）。状态存于 SQLite，通过 HTTP API 操作 Task 生命周期。目前状态为 unreleased，无预编译二进制，需 Rust 1.95.0 从源码构建；服务默认绑定回环且无认证，不应暴露公网。",
+   "highlights": [
+    "提供 ACP Engine 与 ModelProviderEngine 两类可插拔引擎，双通道各含首选与回退引擎，通过 OCTOG_* 环境变量选择",
+    "任务状态、task_events 与 outbox 在一个 SQLite 事务中提交，带至少一次投递与基于 event_id 的幂等消费",
+    "崩溃后 Executing 记录转为 Unknown 交人工处理，不自动重试副作用；支持等待审批时释放锁、批准后重取并校验 Worktree HEAD"
+   ],
+   "use_cases": [
+    "需要持久化任务状态、崩溃恢复与人工审批流程的 Agent 运行环境",
+    "通过 ACP 对接 Claude Code、Codex CLI 等外部代理进程，或直接调用 OpenAI/OpenAI 兼容模型端点",
+    "用 octog-supervisor 执行有界的升级验证与最多一次的回滚部署"
+   ]
+  },
+  "sha": "bbbfd8145ded",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3648,5 +3648,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "68733afd6365": {
+  "identity": {
+   "one_liner": "JVM 上的 SQL 解析库，将 SQL 语句解析为可遍历的 Java 对象树。",
+   "review": "JSqlParser 将 SQL 语句解析为 Java 类层次结构（AST），可通过 Visitor 模式遍历，也支持以流式 API 构建语句并重新渲染为 SQL 文本。面向需要在 JVM 上处理 SQL 的开发者，覆盖 SELECT/DML/DDL 等语句及多种数据库方言。注意 Maven Central 上的 com.github.jsqlparser 版本较旧，README 建议使用 Manticore 持续构建版本。",
+   "highlights": [
+    "将 SQL 文本解析为 Java 对象树，支持 Visitor 模式遍历，并可将对象模型反向渲染为 SQL 文本",
+    "单套语法覆盖 SQL 标准及多种 RDBMS 方言（MySQL、PostgreSQL、Oracle、SQL Server、SQLite、DuckDB 等），支持嵌套子查询、绑定参数、窗口函数、Oracle 提示等",
+    "提供语句分类 API（getFeatures），无需二次解析即可判断语句是否返回行、是否修改数据"
+   ],
+   "use_cases": [
+    "在 Java 应用中解析、遍历或重写 SQL 语句，如 SQL 校验、改写与格式化工具",
+    "在 SQL 到达数据库前进行只读检查等语句分类场景（判断是否修改数据、是否返回行）",
+    "处理多种数据库方言 SQL 的 JVM 项目集成"
+   ]
+  },
+  "sha": "68733afd6365",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e6d4bb48c132": {
+  "identity": {
+   "one_liner": "纯 TypeScript 编写的类型安全 SQL 查询构建器，基于 AST 生成 SQL 语句",
+   "review": "sumak 是一个零依赖、纯 TypeScript 实现的类型安全 SQL 查询构建器，采用 AST-first 架构，通过 defineSchema 从模式推导类型，无需代码生成。支持 PostgreSQL、MySQL、MariaDB、SQLite、SQL Server 等方言，提供迁移 CLI、插件机制、事务与流式查询，面向需要在多种数据库和运行时（Node/Bun/Deno/Cloudflare Workers）中构建数据库应用的 TypeScript 开发者。包为 ESM-only，MIT 协议。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MariaDB、SQLite、SQL Server 五种方言，提供 .toSQL() 输出语句且值始终作为参数传递",
+    "包含 schema-as-code 迁移体系：diff 计划、破坏性变更守卫、lintPlan()、并发索引、CLI（init/doctor/push/plan）与数据库自省生成 schema 代码",
+    "提供插件与钩子机制（softDelete、multiTenant、audit、CASL 授权等），支持事务、流式行、OpenTelemetry 与 sql 标签模板等 raw SQL 逃生通道"
+   ],
+   "use_cases": [
+    "在 Node、Bun、Deno 或 Cloudflare Workers 中以类型安全方式构建 SQL 查询并执行",
+    "需要跨五种数据库方言管理 schema 演进和迁移文件的 TypeScript 项目",
+    "多租户行级隔离、软删除、基于 CASL 规则注入 WHERE 条件等需要查询层钩子的应用"
+   ]
+  },
+  "sha": "e6d4bb48c132",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7072afe64da5": {
+  "identity": {
+   "one_liner": "开源 AI 电商引擎，TypeScript 包集构建于 Node.js 与 PostgreSQL 之上",
+   "review": "OpenLup 是 Apache-2.0 协议的开源 AI 电商引擎，以 TypeScript 包形式运行于 Node.js 与 PostgreSQL，为实物订阅类业务提供结算、订阅、续费、催缴、履约、发票与目录定价能力。它面向使用 AI 编码代理的团队，代理在用户仓库内开发，引擎通过 openlup-context 工具、稳定错误码与数据库测试约束变更。要求 Node 24 与 npm 11.19.0，所有包须以同一精确版本安装，源码 checkout 不属于受支持安装方式。",
+   "highlights": [
+    "内置订阅激活、冻结条款自动续费、支付重试与催缴恢复链接，以及暂停、跳过、恢复与配送对齐",
+    "结算采用服务端权威报价与访客下单，每次拒绝返回稳定机器可读码，变更仅在展示价格处生效",
+    "提供 openlup-context 工具（含搜索、升级影响分析、doctor 与 MCP 服务器）及事务性 outbox 与租约感知调度任务"
+   ],
+   "use_cases": [
+    "AI 编码代理驱动的实物订阅电商（耗材、补货、订阅盒）开发",
+    "在自有代码库中构建含订阅、一次性订单与发票履约的自营商店",
+    "将 openlup-context 作为代理上下文工具与 MCP 接入开发流程"
+   ]
+  },
+  "sha": "7072afe64da5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c477f8bccb9": {
+  "identity": {
+   "one_liner": "自托管团队回顾应用，单 Go 二进制加 SQLite，支持匿名反馈与 kudos",
+   "review": "KudoRetro 是一个自托管的团队回顾应用，用于收集匿名卡片、点赞特定成员并跟踪行动项。它以单个 Go 二进制和 SQLite 实现，提供 Docker、Compose 和直接运行二进制三种部署方式，默认监听 8080 端口。README 说明匿名性有边界：拥有 root 权限的操作者可通过替换应用或捕获登录密码获知作者，建议团队部署在自控基础设施上。",
+   "highlights": [
+    "支持匿名收集卡片、揭示与分组、对卡片和主题投票，看板实时更新",
+    "支持向队友发送 kudos、对消息做出反应，行动项可指定负责人并跨回顾保留",
+    "提供 Docker/Compose/二进制部署、Let's Encrypt 或文件 TLS、SMTP 邮件、启动时 SQLite 自动备份与 restore 还原命令"
+   ],
+   "use_cases": [
+    "团队进行敏捷/Scrum 回顾会议，收集匿名反馈并投票讨论",
+    "团队向成员发送 kudos 并维护跨回顾的行动项",
+    "需要将回顾数据保留在自控基础设施上的团队"
+   ]
+  },
+  "sha": "0c477f8bccb9",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0dfd176c86b0": {
+  "identity": {
+   "one_liner": "面向 Android 与 Apple silicon Mac 的离线 Markdown 笔记应用，支持自托管端到端加密同步。",
+   "review": "Lilac Notes 是一个 GPL-3.0 开源笔记应用，运行于 Android 8+ 与 Apple silicon Mac，桌面端基于 Rust、Tauri 和 SQLite，Android 端使用 Kotlin 与 Jetpack Compose。笔记以可读的 Markdown 文件存储，清单采用 GitHub Flavored Markdown。同步需通过可自托管的 Node.js 中继，设备端使用 AES-256-GCM 加密，配对通过二维码和配对码完成；密钥随配对码传递，持有配对码者可读写共享库。Mac 构建仅本地签名，无 Apple 公证。Windows 和 Linux 尚无发布版本。",
+   "highlights": [
+    "笔记以普通 Markdown 文件保存，清单语法兼容 GitHub Flavored Markdown，可在其他编辑器读取",
+    "设备端上传前使用 AES-256-GCM 加密，支持二维码加数字配对验证，同步中继可自行托管（Node.js）",
+    "冲突时不同行的编辑可自动合并，同行冲突的两个版本保留在原笔记内供选择或合并"
+   ],
+   "use_cases": [
+    "在 Android 手机与 Apple silicon Mac 之间离线写作并经自建中继同步笔记库",
+    "希望笔记以纯 Markdown 文件形式备份、可在其他编辑器中打开的用户",
+    "跨网络或同一 Wi-Fi 下两台设备共用一个笔记库，且需要离线编辑冲突审查的场景"
+   ]
+  },
+  "sha": "0dfd176c86b0",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e494c572df5": {
+  "identity": {
+   "one_liner": "通过 MCP 让 AI 助手读写的开源 CRM，每人一行存储于 Postgres。",
+   "review": "supacrm 是一个开源 CRM，通过 MCP 协议供 AI 助手读取和写入，数据存于 Postgres，每人对应一行。它提供两个工具：supacrm_ask 负责查询人员信息，supacrm_log 追加带日期和签名的记录。支持 Docker 一键启动演示环境，也提供托管版本和 Render/Railway 部署配置。记录合并基于邮箱、电话等精确 ID 匹配；助手只记录不发送消息。适合创始人、销售、招聘等需要 AI 记住联系人往来的人群。采用 AGPL-3.0 许可，本地工具包为 MIT。",
+   "highlights": [
+    "提供 supacrm_ask（读取人员及往来记录、只读 SELECT）和 supacrm_log（追加带日期、签名且幂等的记录）两个 MCP 工具",
+    "支持多渠道接入：Gmail、WhatsApp、LinkedIn、预约、通话，以及任何发送 webhook 的工具",
+    "身份合并基于邮箱、电话、LinkedIn 等精确 ID 匹配，不确定时询问用户；支持 Docker 自托管、托管版（每团队一个工作区、最多 25 名成员）及 Render/Railway 部署"
+   ],
+   "use_cases": [
+    "让 AI 助手在通话/会面前生成联系人简报，会后记录要点和提醒",
+    "通过 Gmail、WhatsApp、webhook 等渠道自动汇集各来源的联系人与事件记录",
+    "销售、招聘、投资人等场景中由 AI 维护待跟进人员清单"
+   ]
+  },
+  "sha": "2e494c572df5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

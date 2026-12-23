@@ -4049,5 +4049,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3cac4a399f82": {
+  "identity": {
+   "one_liner": "LMDB 的 Java 绑定，提供事务性、有序键、内存映射的嵌入式键值存储",
+   "review": "LmdbJava 是 LMDB 嵌入式键值数据库的 Java 封装，自 2016 年开发。JAR 内嵌各平台 LMDB 原生库，键值以 Java MemorySegment 表示，运行时仅依赖 JDK 和 LMDB。支持 MVCC 多线程/多进程事务访问；1.0.0 版要求 Java 25，0.10.0 支持 Java 8。构建基于 Maven，可通过系统属性替换 LMDB 库路径。",
+   "highlights": [
+    "提供完整 ACID 事务、有序键游标迭代与原子热备份",
+    "采用内存映射文件和零拷贝设计，热路径无内存分配",
+    "JAR 内嵌各平台 LMDB 原生库，无需额外安装，纯 C 代码无额外 JNI 层"
+   ],
+   "use_cases": [
+    "在 Java 应用进程内嵌入低延迟键值存储",
+    "同主机多进程、多线程并发读写本地数据文件的场景",
+    "需要有序键范围扫描和游标遍历的数据访问"
+   ]
+  },
+  "sha": "3cac4a399f82",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bfd6f09ab632": {
+  "identity": {
+   "one_liner": "本地看板与路线图工具，通过一个 SQLite 文件为 Web UI、REST API 和 MCP 服务器提供数据。",
+   "review": "slate 是一个运行在开发者本机的看板与路线图系统，面向使用 Claude Code、Codex 等 MCP 编码代理的开发者。它以单个 SQLite 数据库为后端，同时提供 Web UI、CLI、REST API 与 MCP 服务器，使人和代理读写同一组卡片。支持任务认领、提交关联、看板文件导入导出与架构图生成。需要 Node 22.13+，服务安装仅支持 macOS/Linux，Windows 需前台运行。",
+   "highlights": [
+    "提供看板、里程碑路线图与工作区视图，代理变更时实时更新，并支持键盘快捷键",
+    "实现任务认领机制（claim 两小时过期），get_next 跳过已被他人认领的条目",
+    "在进程内读取工作区各仓库的 git 历史，将提及条目键（如 SLT-42）的提交显示在条目详情中"
+   ],
+   "use_cases": [
+    "开发者与编码代理共享同一看板，人和代理通过 Web UI 或 MCP 工具读取、移动相同的卡片",
+    "用 slate start/slate shipped/hook 等命令将 git 分支、提交与发布流程和看板条目状态联动",
+    "将仓库的 TODO/FIXME 注释批量转为 backlog 条目，或用 slate arch 在 CI 中检查架构视图是否过期"
+   ]
+  },
+  "sha": "bfd6f09ab632",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

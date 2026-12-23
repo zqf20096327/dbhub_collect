@@ -4178,5 +4178,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3dbed764d4b5": {
+  "identity": {
+   "one_liner": "终端日历/待办/日志管理器，基于 SQLite 存储，支持 iCal 与 CalDAV 同步",
+   "review": "chroncal 是用 Go 编写的终端日程工具，数据保存在本地 SQLite 中。它提供 TUI（月/周/日/议程视图）和完整 CLI，可脚本化管理事件、待办、日志、闹钟及忙闲查询。支持 RFC 5545 的 iCal 导入导出（VEVENT/VTODO/VJOURNAL 等）与 CalDAV 同步；配置存于 config.toml，输出为文本或 JSON 格式。",
+   "highlights": [
+    "支持 RFC 5545 的 iCal 导入导出，覆盖 VEVENT、VTODO、VJOURNAL、VALARM、VTIMEZONE",
+    "提供 TUI 与 CLI 两种使用方式，事件、待办、日志数据存储于本地 SQLite",
+    "支持 CalDAV 同步与忙闲查询，闹钟通知可经桌面提醒、声音和邮件发送"
+   ],
+   "use_cases": [
+    "在终端中管理日程、待办与日志的用户",
+    "需要本地日历数据与 CalDAV 服务器同步的场景",
+    "通过脚本或 JSON 输出自动化处理日程数据的场景"
+   ]
+  },
+  "sha": "3dbed764d4b5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "496dba160f7d": {
+  "identity": {
+   "one_liner": "用 Go 重写的 Audiobookshelf v3.0.0 兼容后端，SQLite 双向兼容可无缝切换",
+   "review": "Monstrobook 是一个用 Go 实现的 Audiobookshelf v3.0.0 服务器协议与 SQLite 模式的独立重写后端，供自托管有声书/播客用户使用。它仅做后端，直接服务官方上游 Web UI；数据库与 /config、/metadata 卷可与上游 TypeScript 服务器双向回滚切换。项目提供差异校验 CI、预编译静态二进制与 Docker 镜像，许可证为 GPL-3.0，README 中注明与上游项目无关联。",
+   "highlights": [
+    "实现 Audiobookshelf v3.0.0 服务器协议与 SQLite 模式，支持与上游 TypeScript 服务器的双向数据库回滚切换",
+    "纯 Go 音频探测（MP4/M4B、MP3、FLAC、Ogg），编译为约 12 MB 的 CGO_ENABLED=0 静态二进制，ffmpeg 仅用于转码等场景",
+    "CI 内置 Twin-Server Differential Oracle，对比 HTTP 响应、26 张 SQLite 表、Socket.IO 广播等，报告 0 项未预期差异"
+   ],
+   "use_cases": [
+    "自托管有声书与播客媒体服务器",
+    "在低内存或资源受限环境中运行 Audiobookshelf 兼容服务",
+    "需要与上游 Audiobookshelf 数据卷互相切换的部署"
+   ]
+  },
+  "sha": "496dba160f7d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d0ea333a0ff5": {
+  "identity": {
+   "one_liner": "基于 NATS 的 Postgres 与本地端数据库双向同步引擎",
+   "review": "ZeBridge 以 PostgreSQL 为权威数据源，在每台设备维护本地副本（SQLite/PGLITE/Postgres/DuckDB），离线时将写入排队至 outbox，重连后经 NATS 提交并由 PostgreSQL 裁决冲突。面向多租户 B2B 运营类应用，不适配单用户租户的 B2C 场景。支持 Docker Compose 与 Ansible 部署；写路径支持按设备排序（默认）、after 指定依赖、independent 跳过等待。",
+   "highlights": [
+    "客户端库提供 query/mutate/request/ingest 接口，mutate 负责本地变更、版本化、outbox、重试与裁决结果处理",
+    "写入经 NATS 送至桥接器，最多 8 条并行通道应用，支持同设备写入排序以遵守外键依赖",
+    "设备通过一次性邀请码注册，获得按租户/主体限定的 NATS 凭证；桥接器 0.3.0 起所有可写表支持排序"
+   ],
+   "use_cases": [
+    "弱网或断网环境下仍需读写数据的现场作业应用（车队、仓库、站点等）",
+    "多设备/多标签页协同编辑同一租户数据集的 B2B 应用",
+    "需将 PostgreSQL 裁决与外键规则作为最终写入依据的离线优先架构"
+   ]
+  },
+  "sha": "d0ea333a0ff5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

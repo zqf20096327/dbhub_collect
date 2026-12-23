@@ -46822,5 +46822,765 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "a2527e6d509d+2": {
+  "fn": "backupdrill/cli",
+  "clean_ver": "2",
+  "raw_lines": 8,
+  "ops": [
+   [
+    "equal",
+    0,
+    8,
+    0,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "> This is the exact engine the hosted service runs in production. Want it on a schedule, with drills that run themselves, alerts, and emailed reports? That's **backupdrill.com**. This CLI is the DIY layer; the cloud adds scheduling, alerting, and reports on top."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "🎥 Prefer watching? Where do your backups actually go — explained in about a minute."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    11,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "To see why a clean restore can still be missing recent data, try the two-snapshot exercise. It uses local PostgreSQL 17 without BackupDrill. For a full CLI run with generated data, see the reproducible drill."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    39,
+    13,
+    39
+   ],
+   [
+    "replace",
+    39,
+    40,
+    39,
+    40,
+    [
+     "The `plugin/` folder is a plugin for Claude Code and Cursor. It teaches the agent to run `estimate`, `backup`, `drill` and `restore` for you. Its instructions keep your keys in a gitignored `.env.backupdrill` that the agent is told never to open, and have it do a dry run before every restore. In Claude Code:"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    46,
+    40,
+    46
+   ],
+   [
+    "replace",
+    46,
+    47,
+    46,
+    47,
+    [
+     "Details are in plugin/README.md."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    56,
+    47,
+    56
+   ],
+   [
+    "replace",
+    56,
+    57,
+    56,
+    57,
+    [
+     "Start a new Pi session and ask it to back up your Supabase project or run a restore drill. The skill runs the CLI through `npx`, so Node.js 20 or newer has to be on your `PATH`. Everything else it needs, and where your keys go, is in plugin/README.md."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    68,
+    57,
+    68
+   ],
+   [
+    "replace",
+    68,
+    74,
+    68,
+    69,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    78,
+    69,
+    73
+   ],
+   [
+    "replace",
+    78,
+    79,
+    73,
+    74,
+    [
+     "|Variable|Purpose|Default|"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    74,
+    75
+   ],
+   [
+    "replace",
+    80,
+    96,
+    75,
+    91,
+    [
+     "|`BACKUPDRILL_DATABASE_URL`|Source connection string (falls back to `DATABASE_URL`)|— (required)|",
+     "|`BACKUPDRILL_PROJECT_NAME`|Readable name used in object keys and the manifest|`supabase`|",
+     "|`BACKUPDRILL_SCHEMAS`|Comma-separated `pg_dump --schema` patterns, such as `public,app_*`. See Choosing schemas|`public`|",
+     "|`BACKUPDRILL_AUTH`|On PostgreSQL 12+, BackupDrill tries to write Supabase Auth users to `auth.dump` beside `dump.pgcustom` if the backup role can read every row in `auth.users` and `auth.identities`. `off` skips only `auth.dump`. `on` saves the database backup and exits with code 3 if neither archive contains both tables. Also set with `--auth`, `--no-auth` or `\"auth\": true/false`. See Choosing schemas.|on when possible|",
+     "|`BACKUPDRILL_S3_ENDPOINT`|S3-compatible endpoint (R2/B2/self-hosted; omit for AWS S3)|—|",
+     "|`BACKUPDRILL_S3_REGION`|Destination bucket region|`auto`|",
+     "|`BACKUPDRILL_S3_BUCKET`|Destination bucket|— (required)|",
+     "|`BACKUPDRILL_S3_ACCESS_KEY_ID`, `BACKUPDRILL_S3_SECRET_ACCESS_KEY`|Destination credentials|— (required)|",
+     "|`BACKUPDRILL_S3_PREFIX`|Key prefix inside the bucket|`backupdrill`|",
+     "|`BACKUPDRILL_S3_FORCE_PATH_STYLE`|`true`/`false` — path-style addressing (R2/MinIO)|`true` when an endpoint is set|",
+     "|`BACKUPDRILL_SUPABASE_STORAGE_*`|Storage-file source (endpoint/region/keys/buckets) — see Backing up Storage files|—|",
+     "|`BACKUPDRILL_PG_DUMP`|Path to the `pg_dump` binary to use|`pg_dump` on `PATH`|",
+     "|`BACKUPDRILL_PG_RESTORE`|Path to `pg_restore` (used by `drill` and `restore`)|next to `BACKUPDRILL_PG_DUMP`, else `pg_restore` on `PATH`|",
+     "|`BACKUPDRILL_PSQL`|Path to `psql`, which `restore` uses for snapshots with Auth users|next to `pg_restore`, else `psql` on `PATH`|",
+     "|`BACKUPDRILL_STATE_DIR`|Where `restore` keeps its record of restores with Auth users, for `--status` and `--finish`|`~/.backupdrill/restores`|",
+     "|`BACKUPDRILL_PING_URL`|Healthchecks.io ping URL for `backup` and `drill` — see Alerts with Healthchecks.io|—|"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    128,
+    91,
+    123
+   ],
+   [
+    "replace",
+    128,
+    132,
+    123,
+    124,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    156,
+    124,
+    148
+   ],
+   [
+    "replace",
+    156,
+    157,
+    148,
+    149,
+    [
+     "A backup pulls data **out** of Supabase, which counts as **egress on your Supabase bill**. Verified rates (2026-07-10, egress docs + pricing):"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    166,
+    149,
+    158
+   ],
+   [
+    "replace",
+    166,
+    167,
+    158,
+    159,
+    [
+     "|DB + Storage|Weekly|Daily|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    159,
+    160
+   ],
+   [
+    "replace",
+    168,
+    170,
+    160,
+    162,
+    [
+     "|10 GB|$0/month (within 250 GB)|~$4.50/month|",
+     "|50 GB|~$0/month|**~$112/month** ⚠|"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    183,
+    162,
+    175
+   ],
+   [
+    "replace",
+    183,
+    187,
+    175,
+    176,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    202,
+    176,
+    191
+   ],
+   [
+    "replace",
+    202,
+    203,
+    191,
+    192,
+    [
+     "If you also keep a written record of each drill for your team or an audit (which snapshot, how long the restore took, who checked the app afterwards), there's a free restore drill log template on Tally with those fields. `--record` below stores the machine-readable side of the same result in your bucket."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    224,
+    192,
+    213
+   ],
+   [
+    "replace",
+    224,
+    225,
+    213,
+    214,
+    [
+     "**What this can and cannot verify, honestly:** `BACKUPDRILL_SANDBOX_URL` connects as the sandbox **superuser**, and superusers bypass row-level security. The sandbox does carry a stub of the Supabase runtime — an `auth` schema whose `uid()`/`jwt()`/`role()`/`email()` return null, and the `anon`/`authenticated`/`service_role` roles — so functions, column defaults and policies that reference them restore instead of being skipped. The sandbox deliberately does not create Supabase-managed *tables* such as `auth.users`: an index, constraint or policy that points at one is reported as a skipped managed object (these are restored in a second, post-data pass where that exemption applies). A skipped foreign key into `auth.users` still matters for a real restore, see Tables that reference auth.users. A *view* over one is created in the strict first pass instead, and fails the drill — a real gap in what a public-only backup can rebuild, shown rather than hidden. A function *body* that selects from `auth.users` is different: PostgreSQL does not validate string-literal bodies (`AS $$ … $$`) during a restore (`check_function_bodies` is off in every dump), so such a function is recreated and the drill passes — it would only fail when called. The exception is an SQL-standard `BEGIN ATOMIC … END` body, which is parsed and dependency-checked at creation regardless of that setting, so one of those referencing a managed table fails the drill like a view does. That is exactly what `--check-cmd` is for: if your application depends on such a function, call it there. So use `--check-cmd` for data and business invariants (\"orders reference existing users\", \"the row count I care about is sane\"). It is **not** an RLS behavior test — `auth.uid()` is a stub and you are a superuser; verifying RLS takes an authenticated client stack with real JWTs, which no restore sandbox can fake generically."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    248,
+    214,
+    237
+   ],
+   [
+    "replace",
+    248,
+    249,
+    237,
+    238,
+    [
+     "`--dry-run` writes nothing to the target. Besides checking the target (not the source project, schemas empty, Postgres and `pg_restore` versions, extensions available), it downloads the dump to a temporary directory, checks its sha256 and looks for foreign keys that point outside the backup (see Tables that reference auth.users). Roles aren't part of a database dump: if your RLS policies name roles you created yourself (`create policy … to app_staff`), create them on the new project first, with the same members as on the source. For snapshots taken with 2.18.1 or later, `--dry-run` lists the roles the access rules name that the target doesn't have, with the statements to create them; only the dry run looks them up. If the restore runs into a missing role, it rolls back and the error names the role and gives the statement. Create the roles named only by the Storage access rules before the restore too; without them, those rules can't be recreated once the database is restored. The real run repeats those checks, all but the role lookup, before it writes anything; a foreign key into a table that one of the recorded extensions creates is checked again once the extensions are installed. The database restore then runs in a single transaction: if any statement fails, nothing from the snapshot stays on the target, and you can run it again on the same project once you've fixed the cause. (If the connection drops while it commits, the error says so and asks you to check the target first.) Right after that transaction commits, the grants for `anon`, `authenticated` and `service_role` are set in a transaction of their own (see Grants for anon, authenticated and service_role). Foreign keys between two tables in the backup are the exception to the single transaction: they're added after that, in one more. If rows in your data already break one of them (deleting with triggers switched off, for example under `session_replication_role = replica`, can leave rows like that), the key is added as `NOT VALID` instead of failing the restore. Those rows come back as they are, new writes are still checked, and the report names the key and, when it can count them, how many rows break it. Keys on or into partitioned tables, keys into an extension's tables, and every key in an archive whose foreign key statements BackupDrill can't fully read stay in the main transaction, so a broken one rolls the whole restore back. A key over a generated column is added in the second step but is never relaxed, because the restore recomputes those values; if it breaks, that step fails. Keys added as `NOT VALID` don't fail a drill: the drill passes and lists them in its report. If a step after the main transaction fails for any other reason, the tables and data are already on the target and the error says so. Extensions the run installed stay installed, since the next run needs them too, and the empty-target check doesn't count objects that belong to an extension (except an extension's configuration tables, whose rows a dump can carry). One transaction holds a lock on every table, index and sequence until it commits, so a very large schema can run out of lock slots: on Supabase's smallest compute size, about a thousand tables (partitions count as tables). The restore then stops with nothing written and tells you how to raise `max_locks_per_transaction`."
+    ]
+   ],
+   [
+    "equal",
+    249,
+    252,
+    238,
+    241
+   ],
+   [
+    "replace",
+    252,
+    253,
+    241,
+    242,
+    [
+     "- **`psql` is needed.** It comes from the same PostgreSQL client package as `pg_restore`, and both must be at least 14.25, 15.20, 16.16, 17.12 or 18.7 in their series, or a 19+ release (see Requirements)."
+    ]
+   ],
+   [
+    "equal",
+    253,
+    277,
+    242,
+    266
+   ],
+   [
+    "replace",
+    277,
+    299,
+    266,
+    267,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    299,
+    301,
+    267,
+    269
+   ],
+   [
+    "replace",
+    301,
+    302,
+    269,
+    270,
+    [
+     "Before running the first `pg_restore` command below, check `pg_restore --version` and `psql --version` against the client versions under Requirements. Then write `database.list`, the archive's list without the `CREATE SCHEMA` entries for schemas the target already has (`public`, the ones you created for extensions, and the ones a new project comes with). The block uses `psql` to ask the target which schemas it has: when the terminal pauses, type the target's database password and press Enter (nothing shows while you type, and the password stays out of the URL, the command line and your shell history). Go on only if it prints `database.list is ready`; if it fails, fix the error and run it again:"
+    ]
+   ],
+   [
+    "equal",
+    302,
+    307,
+    270,
+    275
+   ],
+   [
+    "replace",
+    307,
+    332,
+    275,
+    276,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    332,
+    340,
+    276,
+    284
+   ],
+   [
+    "replace",
+    340,
+    346,
+    284,
+    285,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    348,
+    285,
+    287
+   ],
+   [
+    "replace",
+    348,
+    349,
+    287,
+    288,
+    [
+     "An error before the commit rolls the restore back: the snapshot's tables aren't left on the target, but extensions you installed first stay, and a sequence that already existed there can keep a new value. If the connection drops during the commit, reconnect and check for one of the snapshot's tables that wasn't on the target before. Run it again only once you've confirmed the restore rolled back. If a foreign key into `auth.users` fails with `is not present in table \"users\"`, some restored rows point at users the target doesn't have; copy them in first, keeping their IDs (see Tables that reference auth.users). If another foreign key reports a missing parent row, use the table and key values in the error to see what the restore is missing. If you need the data before you can fix that, delete that key's `FK CONSTRAINT` line from `database.list` (and its `COMMENT ... CONSTRAINT` line, if the key has a comment), run the restore again, and add the key back after fixing the reference. `backupdrill restore` can add such a key as `NOT VALID` after the commit when the snapshot has both tables and their data. That excludes keys involving partitioned tables, extension tables or generated columns, and if the CLI can't match the foreign key definitions to the archive's list, it keeps all of them in the main transaction. Don't use `--clean` against a Supabase project: it drops and recreates the `public` schema, and with it the grants Supabase put on it. `backupdrill restore` runs these steps for you and checks the target before and after; it doesn't copy in Auth users the snapshot doesn't have."
+    ]
+   ],
+   [
+    "equal",
+    349,
+    354,
+    288,
+    293
+   ],
+   [
+    "replace",
+    354,
+    355,
+    293,
+    294,
+    [
+     "The dump doesn't carry grants, so a restored table only gets what the target project hands out by default. Supabase used to grant every new table in `public` to all three roles. It stopped doing that for new projects on May 30, 2026, and for existing projects on October 30, 2026 (Supabase's announcement). On a project that has switched, a plain `pg_restore` brings back every table and row, and the app still gets `42501` on all of them. If the target grants `anon` access to new `public` tables by default, restored tables inherit those grants, including tables you kept private on the source. Views use their owner's rights by default and can expose rows if the owner bypasses RLS. A `security_invoker` view uses the caller's rights."
+    ]
+   ],
+   [
+    "equal",
+    355,
+    413,
+    294,
+    352
+   ],
+   [
+    "replace",
+    413,
+    415,
+    352,
+    354,
+    [
+     " (or let the hidden prompt ask) and pass `--database` to say you want the",
+     " database restored."
+    ]
+   ],
+   [
+    "equal",
+    415,
+    416,
+    354,
+    355
+   ],
+   [
+    "replace",
+    416,
+    417,
+    355,
+    356,
+    [
+     " target project's ref to confirm. Run `--dry-run` first to preview every check."
+    ]
+   ],
+   [
+    "equal",
+    417,
+    418,
+    356,
+    357
+   ],
+   [
+    "replace",
+    418,
+    419,
+    357,
+    358,
+    [
+     " `BACKUPDRILL_TARGET_SERVICE_ROLE_KEY` (or the hidden prompt), never a flag."
+    ]
+   ],
+   [
+    "equal",
+    419,
+    424,
+    358,
+    363
+   ],
+   [
+    "replace",
+    424,
+    425,
+    363,
+    364,
+    [
+     "Want this running on a schedule without paying for a server? Use the Supabase Backup with BackupDrill action. It installs `pg_dump` 17 from the PostgreSQL apt repo (PGDG), runs `backupdrill backup` with the newest 2.x release of this CLI, and with `drill: \"true\"` restores the new snapshot into a throwaway Postgres on the runner and checks it."
+    ]
+   ],
+   [
+    "equal",
+    425,
+    430,
+    364,
+    369
+   ],
+   [
+    "replace",
+    430,
+    451,
+    369,
+    370,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    451,
+    457,
+    370,
+    376
+   ],
+   [
+    "replace",
+    457,
+    458,
+    376,
+    377,
+    [
+     "- **Optional (alerts):** `BACKUPDRILL_PING_URL`, passed as `ping-url`. See Alerts with Healthchecks.io."
+    ]
+   ],
+   [
+    "equal",
+    458,
+    462,
+    377,
+    381
+   ],
+   [
+    "replace",
+    462,
+    463,
+    381,
+    382,
+    [
+     "Prefer a plain workflow file? `examples/scheduled-backup.yml` runs the backup without the action and without a drill. Copy it into your own repo at `.github/workflows/scheduled-backup.yml` and add the same secrets. (It lives under `examples/` here so GitHub doesn't try to run it in this repo.) It runs daily and can also be started by hand from the Actions tab."
+    ]
+   ],
+   [
+    "equal",
+    463,
+    476,
+    382,
+    395
+   ],
+   [
+    "replace",
+    476,
+    484,
+    395,
+    396,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    484,
+    494,
+    396,
+    406
+   ],
+   [
+    "replace",
+    494,
+    495,
+    406,
+    407,
+    [
+     "A scheduled backup can fail quietly, or not run at all: a cron entry that never fires, a runner that dies, a workflow GitHub disabled. `backup` and `drill` can report every run to a Healthchecks.io check (a self-hosted Healthchecks works the same), and Healthchecks alerts you when a run fails or a success ping doesn't arrive on time."
+    ]
+   ],
+   [
+    "equal",
+    495,
+    515,
+    407,
+    427
+   ],
+   [
+    "replace",
+    515,
+    516,
+    427,
+    428,
+    [
+     "`backupdrill exporter` serves Prometheus metrics about the backups in your bucket, and about the restore drills you run with `--record`. It reads the bucket each time Prometheus scrapes it and never writes, so a key with read-only access to the bucket is enough."
+    ]
+   ],
+   [
+    "equal",
+    516,
+    537,
+    428,
+    449
+   ],
+   [
+    "replace",
+    537,
+    541,
+    449,
+    450,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    541,
+    545,
+    450,
+    454
+   ],
+   [
+    "replace",
+    545,
+    546,
+    454,
+    455,
+    [
+     "|Metric|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    546,
+    547,
+    455,
+    456
+   ],
+   [
+    "replace",
+    547,
+    559,
+    456,
+    468,
+    [
+     "|`backupdrill_up`|1 if the bucket was read, 0 if not (the reason goes to the exporter's log)|",
+     "|`backupdrill_scrape_duration_seconds`|How long reading the bucket took|",
+     "|`backupdrill_build_info{version}`|CLI version, always 1|",
+     "|`backupdrill_snapshots`|Snapshot folders for the project, complete or not|",
+     "|`backupdrill_backup_last_success_timestamp_seconds`|When the newest complete snapshot finished (`createdAt` in its `manifest.json`); 0 if there is none|",
+     "|`backupdrill_latest_snapshot_dump_bytes`|Size of the database dump in that snapshot|",
+     "|`backupdrill_latest_snapshot_storage_files`, `_storage_bytes`|Storage files in that snapshot and their total size; 0 for a database-only backup|",
+     "|`backupdrill_latest_snapshot_tables`, `_estimated_rows`|Tables captured, and the row count Postgres estimated at backup time|",
+     "|`backupdrill_drill_last_run_timestamp_seconds`|When the last recorded drill finished, passed or not; 0 if none|",
+     "|`backupdrill_drill_last_run_passed`|1 if that drill passed, 0 if not|",
+     "|`backupdrill_drill_last_success_timestamp_seconds`|When the last recorded drill that passed finished; 0 if none|",
+     "|`backupdrill_drill_last_success_restore_duration_seconds`|How long the database restore took in that drill|"
+    ]
+   ],
+   [
+    "equal",
+    559,
+    568,
+    468,
+    477
+   ],
+   [
+    "replace",
+    568,
+    583,
+    477,
+    478,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    583,
+    588,
+    478,
+    483
+   ],
+   [
+    "replace",
+    588,
+    601,
+    483,
+    484,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    601,
+    603,
+    484,
+    486
+   ],
+   [
+    "replace",
+    603,
+    604,
+    486,
+    487,
+    [
+     "`backupdrill` follows semantic versioning. From **1.0.0** onwards the"
+    ]
+   ],
+   [
+    "equal",
+    604,
+    621,
+    487,
+    504
+   ],
+   [
+    "replace",
+    621,
+    628,
+    504,
+    511,
+    [
+     "- The PostgreSQL.org software catalogue lists backupdrill under Administration/development tools.",
+     "- The pgAdmin blog aggregator carries our guide to backing up a Supabase database with pgAdmin's Backup and Restore dialogs.",
+     "- backupdrill on StackShare.",
+     "- A ZAP success story describes the weekly ZAP baseline scan we run against our website.",
+     "- The agent skill in `plugin/` is also published on the Tessl registry and LobeHub.",
+     "- The backupdrill/supabase-backup orb runs backups and restore drills in CircleCI pipelines.",
+     "- Our HackerNoon author page, with an article on five ways Supabase backups fail and how to test restores for each."
+    ]
+   ],
+   [
+    "equal",
+    628,
+    630,
+    511,
+    513
+   ],
+   [
+    "delete",
+    630,
+    631,
+    513,
+    513
+   ],
+   [
+    "equal",
+    631,
+    632,
+    513,
+    514
+   ]
+  ],
+  "at": "2026-12-23"
  }
 }

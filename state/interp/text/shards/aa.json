@@ -4260,5 +4260,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5794e8cc604e": {
+  "identity": {
+   "one_liner": "CPA/CLIProxyAPI v8 网关的自托管观测与运维控制面，基于 SQLite 记录请求。",
+   "review": "CPAMP（CPA Manager Plus）为自托管的 CPA/CLIProxyAPI v8 网关提供请求追踪、令牌成本归因、配额健康监控和加密客户端密钥管理，不读取或存储提示词。面向自管理授权网关实例的运维者，提供 Full Mode（单容器/原生包）与 Panel Lite（单文件 management.html）两种形态，支持 Docker 与 6 平台原生包部署，v2 目前处于 rc 预发布阶段。",
+   "highlights": [
+    "以 SQLite 持久化请求历史，支持按账号、密钥、追踪、延迟或缓存命中检索，并提供脱敏失败诊断与 JSONL 导入导出",
+    "按输入、输出、推理、缓存、服务层级与长上下文令牌归因成本，定价以 models.dev 为先，另支持 LiteLLM、OpenRouter 与本地覆盖",
+    "提供配额窗口与重置预测、计划健康检查、限流冷却策略，以及 AES-GCM 加密客户端密钥和 Ed25519 签名的槽位自更新（含 60 秒试用回滚）"
+   ],
+   "use_cases": [
+    "需要本地留存网关请求历史并对失败进行脱敏排查的自托管 CPA v8 运维环境",
+    "需跨令牌类别归因模型开销、跟踪供应商配额窗口与健康状态的用量核算场景",
+    "希望在 CPA :8317/management.html 直接挂载单文件面板、不引入额外服务或数据库的轻量管理需求"
+   ]
+  },
+  "sha": "5794e8cc604e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8c1077ac3381": {
+  "identity": {
+   "one_liner": "监控 Codex/Claude 订阅额度并按策略调度排队任务给编码代理的本地调度器",
+   "review": "Redline 是一个运行在本地的调度工具（Go 编写，Apache 2.0），读取账号的 5 小时与每周额度窗口，当剩余额度超出均匀消耗速度预测时，将排队任务（测试补全、重构、依赖升级等）派发给 Codex CLI、Claude Code、Pi 等已安装的编码代理执行。任务运行在 Git worktree 或 DevX 会话中，完成后保留结果与日志。数据存储于本地 SQLite，无云端账户。",
+   "highlights": [
+    "读取 5 小时与每周额度窗口，按 pace gap 策略生成带原因说明的 RUN/WAIT/UNKNOWN 调度决策",
+    "支持 Codex CLI、Claude Code、Pi、Hermes 或任意命令作为执行 harness，内置 MCP 服务器供代理查询额度与队列",
+    "本地运行（loopback 服务 + SQLite），默认关闭自动派发，保留配置的 reserve 额度，遥测过期时选择等待"
+   ],
+   "use_cases": [
+    "订阅额度重置前有未消耗配额时，自动派发积压的后台编码任务",
+    "在 Linux 服务器上以 headless 服务方式夜间派发任务，通过 dashboard 或 CLI 查看",
+    "让编码代理通过 MCP 在对话中查询额度、添加任务或询问调度器等待原因"
+   ]
+  },
+  "sha": "8c1077ac3381",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "208ebf7d9ed2": {
+  "identity": {
+   "one_liner": "Rust 编写的本地优先数据工作台，通过 MCP 让智能体理解并查询数据",
+   "review": "Noetaxis 是一个用 Rust 实现的本地优先数据工作台，面向使用 CLI 或 LLM 智能体分析数据的人。它支持 SQLite、DuckDB、PostgreSQL 及 CSV/Parquet/JSON 文件的只读查询与数据分析（列画像、关系发现、语义模型），将学到的信息存入可版本化的 Data Context Graph 文件；通过 `noetaxisd` 守护进程与 `noetaxis mcp` MCP 服务器支持跨设备会话与智能体集成。项目处于 pre-1.0 阶段，数据库与文件混合查询等能力尚在后续阶段规划中。",
+   "highlights": [
+    "支持只读连接 SQLite、DuckDB、PostgreSQL 及 CSV/Parquet/JSON 文件，多个数据文件可经内嵌 DuckDB 以视图方式联合查询",
+    "通过 MCP 服务器提供九个只读发现工具，智能体可发现数据、执行只读查询并提议需人工批准的语义修正",
+    "学习结果仅写入用户以 --graph 指定的图文件，关系判定（accept/reject）随运行保留并在数据不再支持时标记为过期"
+   ],
+   "use_cases": [
+    "用 CLI 或智能体对本地数据文件与数据库进行只读探索和列画像分析",
+    "在多台设备上通过守护进程会话协议继续同一份数据分析工作",
+    "让 Claude Code 等智能体经 MCP 发现表结构、验证 SQL 并提出语义修正供人工审批"
+   ]
+  },
+  "sha": "208ebf7d9ed2",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68c6dd4cc18d": {
+  "identity": {
+   "one_liner": "基于 TypeScript 单一模型驱动生成 PostgreSQL 模式与 React 界面的业务应用/ERP 平台",
+   "review": "TypeSer 是一个 Apache 2.0 开源平台，用 TypeScript 模型同时定义 PostgreSQL 数据库结构、React 列表与表单、API 和 MCP 工具。生产环境需 PostgreSQL 和作为中间层的 Java（无需编写 Java 代码）。适用于构建自定义 ERP、内部工具，并通过数据交换计划逐步迁移遗留系统。支持 Docker Compose 或 npm 安装。",
+   "highlights": [
+    "从单一 TypeScript 模型在运行时生成并迁移 PostgreSQL 模式，生成 React 列表视图和记录表单",
+    "同一模型定义自定义 API 和 MCP 工具的输入输出类型；PostgreSQL 执行业务规则验证和读写权限控制",
+    "内置数据交换计划支持不同数据模型应用间的双向交换，表结构变更通过影子表在单事务中切换以保留数据"
+   ],
+   "use_cases": [
+    "围绕业务流程构建自定义 ERP 或内部工具，先写业务逻辑、校验规则和权限，再补 UI",
+    "通过 JSON 交换协议适配器连接现有软件，按业务流程逐步替换遗留系统",
+    "运行 Warehouse、Restaurant 等示例应用，体验库存更正、菜品成本核算等场景"
+   ]
+  },
+  "sha": "68c6dd4cc18d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

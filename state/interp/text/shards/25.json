@@ -4490,5 +4490,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "456765335a7b": {
+  "identity": {
+   "one_liner": "Rust 原生编码代理框架，单守护进程+事件源日志驱动 CLI/TUI/桌面端",
+   "review": "fcode 是用 Rust 编写的编码代理运行框架，提供 CLI、Ratatui TUI 和 Tauri v2 桌面端，由单一守护进程持有追加式 SQLite 日志，各界面基于该日志保持同步。面向希望在本地运行 AI 编码助手的开发者，支持 MCP/ACP 协议、约 330 个模型提供商接入和内置 /swarm 多代理协调。采用 AGPL-3.0 协议，需 Rust 1.90+ 构建，提供脚本、Homebrew、Scoop 和 cargo 安装方式。",
+   "highlights": [
+    "单一守护进程持有 append-only SQLite 日志，CLI、TUI、桌面端、ACP 客户端与 MCP 服务器基于该日志同步",
+    "内置 /swarm 多代理协调，包含 orchestrator、planner、critic 和基于 git worktree 的 worker，带逻辑文件锁与 critic 否决机制",
+    "文件写入采用 LINE#HASH 锚点校验并在变更前自动建立检查点，支持 CLI/TUI/桌面三端一致体验"
+   ],
+   "use_cases": [
+    "开发者在本地或远程工作区中通过 CLI/TUI/桌面端运行 AI 编码代理会话",
+    "需要 MCP/ACP 协议接入自定义编辑器客户端或外部工具服务器的团队",
+    "利用 /swarm 在多个 git worktree 中并行执行多代理代码任务，配合文件锁与 critic 审查流程"
+   ]
+  },
+  "sha": "456765335a7b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "406a229bb5ff": {
+  "identity": {
+   "one_liner": "将 Lindera 形态素分析器接入 SQLite FTS5 的分词器扩展",
+   "review": "lindera-sqlite 是一个暴露 FTS5 自定义分词函数的 C ABI 库，可作为 SQLite 可加载扩展使用，也可由 Rust 应用经 rusqlite 链接入自身二进制。它为中日韩文本全文检索提供形态素分析分词，通过 embed-* 特性将 IPADIC、ko-dic、Jieba 等词典内嵌进构建产物，并支持 japanese_dependency 依赖过滤与配置文件控制。",
+   "highlights": [
+    "提供 FTS5 自定义分词器，要求 SQLite 3.20.0 及以上并启用 FTS5",
+    "通过 embed-ipadic、embed-ko-dic、embed-cc-cedict、embed-jieba、embed-cjk 等特性内嵌对应词典",
+    "tokenize 参数支持 config 指定表级配置文件和 query any 任一词匹配；japanese_dependency 过滤器可生成文节依赖对用于排序"
+   ],
+   "use_cases": [
+    "在 SQLite 全文检索中处理中文、日文、韩文文本的分词与查询",
+    "Rust 应用通过 rusqlite 将扩展链接进自身二进制",
+    "构建基于依赖对排序或与 sqlite-vec 混合检索的搜索应用"
+   ]
+  },
+  "sha": "406a229bb5ff",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "86002df5a0d5": {
+  "identity": {
+   "one_liner": "Zinglecode Django 教学视频的示例项目，逐课分支对应课程内容",
+   "review": "这是一个配合 Zinglecode 泰语 Django 教学视频（两季）的示例项目，基于 Python/Django 和 MySQL 构建。仓库为每节课提供独立 Git 分支，涵盖路由、模板、模型、表单、用户登录注册、邮件激活等内容。需安装 Python 3、Pipenv、MySQL 后通过 .env 配置并 migrate 运行；定位为编程学习用途，站点内容非真实商品或服务。",
+   "highlights": [
+    "每节课对应一个 Git 分支，覆盖 Season 1 基础（urls/views/模板/模型/表单/admin/静态文件/部署）与 Season 2 用户功能（登录注册、自定义用户模型、邮件激活、Cookies、错误页）",
+    "使用 Pipenv 管理依赖，通过 .env.sample 模板配置环境变量，依赖 MySQL 数据库",
+    "提供部署在 Render 上的在线预览站点（原 Heroku 免费层取消后迁移）"
+   ],
+   "use_cases": [
+    "跟随 Zinglecode 教学视频逐步学习 Django 开发",
+    "按分支对照查看某节课对应的完整代码",
+    "参考 .env 配置与 migrate/createsuperuser 流程在本地运行 Django+MySQL 项目"
+   ]
+  },
+  "sha": "86002df5a0d5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4200,5 +4200,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "616c11e176fa": {
+  "identity": {
+   "one_liner": "Terraform 的 Oracle Cloud Infrastructure（OCI）资源管理 Provider 插件",
+   "review": "该项目是 Oracle 官方维护的 Terraform Provider，用于以 Terraform 声明式配置管理 OCI 资源。可通过 Terraform Provider Registry 自动下载，也可克隆源码后用 make build 自行编译为插件放入 plugins 目录并执行 terraform init 使用。README 给出开发与测试流程：make testacc 运行测试需配置有效 OCI 凭据环境变量，且测试针对真实 OCI 服务 API 执行。适用于使用 Terraform 管理 OCI 的用户与贡献者。",
+   "highlights": [
+    "支持通过 Terraform Provider Registry 自动下载，或从源码 make build 编译安装为插件",
+    "要求 Terraform v0.12.31 及以上版本",
+    "提供 make testacc 测试命令，测试针对真实 OCI 服务 API 运行并需配置凭据环境变量"
+   ],
+   "use_cases": [
+    "以 Terraform 编排 Oracle Cloud Infrastructure 上的资源",
+    "自建 Provider 插件以定制或开发 OCI 功能",
+    "为该 Provider 贡献代码并运行验收测试"
+   ]
+  },
+  "sha": "616c11e176fa",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be29a49de75b": {
+  "identity": {
+   "one_liner": "Go 短链接库：短链生成、点击分析、OG 预览页与 MCP 工具",
+   "review": "这是一个面向 Go 开发者的短链接服务库，提供短链生成、链接过期、点击统计、Open Graph 预览页、标签搜索与公共集合等功能，并内置 MCP 服务器供 AI 客户端管理链接。核心采用可插拔 Processor 与 Store 接口，支持内存、Redis、SQLite 三种存储，核心包仅依赖一个第三方库。可通过 go get 引入为库，也可运行 cmd/deeplink 独立服务，API 写操作需 API Key。",
+   "highlights": [
+    "提供短链生成、点击分析、链接过期、OG/Twitter Card 预览页，及 resource 与 collection 两种链接类型",
+    "支持内存、Redis（HINCRBY 聚合）、SQLite（FTS5 搜索、逐次事件行）三种存储，存储经 Store 接口可扩展",
+    "MCP 服务器暴露 create_link、search_links、link_stats 等 9 个工具，支持 Claude Code 接入"
+   ],
+   "use_cases": [
+    "在 Go 应用中嵌入短链服务与点击统计",
+    "需要 iOS Universal Links / Android App Links 分发跳转的场景",
+    "让 AI 客户端通过 MCP 管理链接并生成渠道活动报告"
+   ]
+  },
+  "sha": "be29a49de75b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f37a2f9b8bf9": {
+  "identity": {
+   "one_liner": "本地优先的零基信封预算法个人记账应用，多端可选端到端加密同步",
+   "review": "UrBudget 是开源信封预算法记账应用，预算以 SQLite 文件形式存储在本地设备，无需账号或银行连接即可离线使用。支持 Windows、macOS、Linux、iOS 和 Android，共享同一 Rust 记账引擎。功能免费，跨设备加密同步为可选付费项（每月 3 美元）。支持从 YNAB 粘贴令牌导入预算，无网页版和多人共享预算。",
+   "highlights": [
+    "支持信封预算法：按类别分配资金、按月/周/到期日设目标、余额结转下月，并提供信用卡还款类别",
+    "支持导入 YNAB 预算（含目标、备注与定期交易），以及 CSV、OFX、QFX、QIF 银行文件导入",
+    "内置十二种报表（可导出 CSV/PDF/Excel）、定期交易、贷款规划器，界面支持 14 种语言和任意货币"
+   ],
+   "use_cases": [
+    "希望预算数据保留在自己设备上、离线记账的个人用户",
+    "从 YNAB 迁移预算数据的用户",
+    "需要在多台设备间保持预算同步、且要求端到端加密的用户"
+   ]
+  },
+  "sha": "f37a2f9b8bf9",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d62ccf0e9a4b": {
+  "identity": {
+   "one_liner": "自托管的 cron 任务管理器，提供 Web UI 管理与监控定时 Shell 任务",
+   "review": "CronPilot 是一个自托管的定时任务管理工具，用户通过 Web 界面创建基于 cron 表达式的任务，执行 shell 脚本或内联命令。每次运行记录 stdout、stderr、退出码与时长，失败时可通过 ntfy 推送通知。数据存于单个 SQLite 文件，需 Node.js 22+ 或 Docker 运行。注意任务在容器内执行，宿主机脚本需挂载。",
+   "highlights": [
+    "提供 cron 表达式构建器与实时校验，显示任务描述与下次运行时间",
+    "记录每次运行的输出、退出码、时长，支持实时状态更新",
+    "支持通过 ntfy 推送失败或全部运行的通知，可选访问令牌保护 UI 和 API"
+   ],
+   "use_cases": [
+    "替代手工编辑 crontab，集中管理多台自托管服务器上的定时脚本",
+    "需要查看任务历史输出和失败告警的备份、清理等脚本场景",
+    "个人或小团队在 Docker 环境中部署轻量级任务调度"
+   ]
+  },
+  "sha": "d62ccf0e9a4b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "60253da9dc27": {
+  "identity": {
+   "one_liner": "单二进制 Rust 记忆引擎，为 AI 代理提供情景与双时态事实存储及混合检索",
+   "review": "Thaladex 是一个以单二进制 Rust 实现的本地记忆引擎，为 AI 代理（如 Claude、Cursor 等 MCP 客户端）持久化情景记忆与双时态事实。它使用 SQLite 存储数据，结合 FTS5 BM25 与向量余弦的 Reciprocal Rank Fusion 检索，支持 Intel NPU/iGPU 或任意 OpenAI 兼容 embeddings/rerank 端点，在后端离线时回退到内置词法搜索。通过 Homebrew、cargo-binstall 或发布脚本安装，经 MCP 配置接入客户端。",
+   "highlights": [
+    "提供 SQLite FTS5 BM25 与向量余弦经 Reciprocal Rank Fusion（k=60）的混合检索，覆盖 Markdown 代码库与情景/事实存储",
+    "实现双时态事实模型（valid_from、valid_until、ingested_at、supersedes_fact_id），支持 as_of 时点查询与矛盾合并",
+    "实现多跳 Personalized PageRank 图扩展、令牌预算上下文编译器、SHA-256 哈希链审计账本及内嵌 Web 资源浏览器"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Codex、OpenCode 等 MCP 客户端提供跨会话的持久化代理记忆",
+    "在本地运行、不希望嵌入与重排模型占用离散 GPU 显存的 LLM 部署环境",
+    "需要保留事实历史版本、执行时点查询与检索空结果根因诊断的长时程代理工作流"
+   ]
+  },
+  "sha": "60253da9dc27",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

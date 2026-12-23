@@ -4350,5 +4350,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "12a7c267078f": {
+  "identity": {
+   "one_liner": "基于 Postgres 的开源 BaaS，提供 REST、认证、存储、实时与 RLS",
+   "review": "Corabase 是一个自托管的 PostgreSQL 后端即服务平台：以 TypeScript 的 defineTable 声明表结构（必填 RLS 策略），自动生成 Drizzle schema、迁移与 REST API，并可选用 schema 驱动的 React 管理面板。支持 BaaS/CMS/Full 三种模式，CLI 可脚手架项目。处于公开 beta，API 可能在 minor 版本变更。",
+   "highlights": [
+    "通过 defineTable 在 TypeScript 中声明表、关系与必填的行级安全策略，自动生成 Drizzle schema 与迁移",
+    "内置认证（邮箱密码、多平台 OAuth、Magic Link、TOTP MFA）、S3 兼容存储、基于 pg_dump/pg_restore 的备份与 WebSocket 实时订阅",
+    "提供 MCP 服务器与 SDK 生成器（generate-sdk），可对已有 Postgres 数据库做 schema 反向推断"
+   ],
+   "use_cases": [
+    "为自有 Postgres 数据库快速搭建 REST API、认证与实时订阅的自托管后端",
+    "需要 schema 驱动管理后台或离线本地优先同步的团队应用开发",
+    "为 AI 助手接入数据库管理能力（通过内置 MCP 服务器）"
+   ]
+  },
+  "sha": "12a7c267078f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "13a95ea68964": {
+  "identity": {
+   "one_liner": "自托管的 iOS 双向推送通知服务器，单 Go 二进制加 SQLite 存储",
+   "review": "Knockbox 是一个可自托管的通知服务器与配套 iOS/iPadOS 应用，用于向 iPhone 推送消息并支持从应用内回复。消息经用户自己的服务器通过 Apple APNs 推送，不经过第三方中转。服务器为单个 Go 二进制加一个 SQLite 文件，可用 Docker、compose 或预编译二进制运行。README 明确说明其不支持端到端加密、历史记录默认明文无限保留、仓库内置公开 APNs 密钥（可替换为自己的密钥），通道令牌以明文存储。",
+   "highlights": [
+    "支持单条 curl 发送，正文不经 APNs 载荷传输，无消息体长度限制，可包含 Markdown、表格、代码块与图片附件",
+    "支持交互式回复（按钮、多选、滑块、文本输入），响应签名后 POST 到回调 URL；同一通道令牌可用作流式 HTTP MCP 端点",
+    "支持批量发送、按通道的提醒规则（声音、中断级别、静音）、扫码配对后多设备全量历史同步"
+   ],
+   "use_cases": [
+    "CI/CD 任务完成或失败时向手机发送通知与构建日志",
+    "定时任务、服务器监控告警及家庭自动化消息推送",
+    "需要人工审批的工作流：脚本发送带按钮的消息并等待 webhook 回调；AI 代理通过 MCP 端点发送通知"
+   ]
+  },
+  "sha": "13a95ea68964",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4332,5 +4332,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eb55d45810f1": {
+  "identity": {
+   "one_liner": "自建 Go 后端的流媒体平台，含 Android/iOS 客户端、Web 端与运营后台。",
+   "review": "星幕 Starveil 是一套自建后端的流媒体平台技术实现，由 Android（Kotlin/Compose）、iOS（SwiftUI）客户端、Go 服务端（MySQL/Redis）和 React Web/运营后台组成，不依赖 CMS。仓库不附带任何影片数据、采集源、密钥或预编译包，内容与站点地址需部署者自行配置；客户端接口采用 HMAC-SHA256 签名校验。以 PolyForm Noncommercial 1.0.0 许可发布，商业用途需单独授权。",
+   "highlights": [
+    "Go 服务端在单进程内同时提供客户端 /api/v1.* 与后台 /admin/api/ 两条接口链路，包含采集模块（源站配置、Redis 队列、SSRF 白名单）",
+    "客户端与服务端通过固定契约通信，接口签名采用 HMAC-SHA256 加 ±5 分钟防重放校验",
+    "上传存储抽象为统一接口，支持 STORAGE_DRIVER=local/s3 切换；数据库迁移只增不改并校验 checksum"
+   ],
+   "use_cases": [
+    "想自行部署并录入/采集影视内容、自建流媒体站点的技术使用者",
+    "需要同时运营 Android、iOS、Web 三端并集中管理用户、订单、内容的团队",
+    "用于学习客户端-服务端契约设计、签名防重放与多实例部署机制的二次开发者"
+   ]
+  },
+  "sha": "eb55d45810f1",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f70c746c447f": {
+  "identity": {
+   "one_liner": "面向高校图书馆的全栈管理系统，含 Spring Boot REST API、React 前端与 Docker Compose 部署",
+   "review": "Libro 是为 Aklan State University – CCS 图书馆开发的全栈管理系统，管理实体书籍副本、用户账户与借阅记录。后端采用 Java 25 / Spring Boot，前端为 React + TypeScript，数据层使用 PostgreSQL 与 Flyway 迁移，通过 Docker Compose 一键部署。README 注明公共演示实例尚未部署，需本地播种数据使用，Swagger UI 默认关闭。",
+   "highlights": [
+    "提供四角色（STUDENT/FACULTY/ADMINISTRATOR/LIBRARIAN）权限体系，借阅期限 14 天，每人最多 3 笔在借，逾期冻结新借阅",
+    "使用 HS256 JWT Bearer 认证、BCrypt 密码、按 IP 与账户的限流，以及只增审计日志",
+    "以 Flyway 管理数据库模式，提供 /livez、/readyz 探针和 Prometheus 指标，测试使用 Testcontainers 覆盖并发借阅场景"
+   ],
+   "use_cases": [
+    "高校或小型图书馆管理实体书籍副本的借阅、归还与逾期罚款",
+    "需要按角色区分读者与工作人员操作界面的场景",
+    "学习 Spring Boot REST API 与 Docker Compose 全栈项目的参考实现"
+   ]
+  },
+  "sha": "f70c746c447f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "53aa7acc923f": {
+  "identity": {
+   "one_liner": "中英双语软件优惠目录，收录价格、续费条款、优惠码与截止日期",
+   "review": "一个收录软件与数字产品优惠信息的目录网站，按日更新黑五、网一及常年优惠的价格、续费条款、优惠码和截止日期。面向寻找软件折扣的用户，提供搜索过滤、报价对比和价格历史查看。技术栈为 Next.js 加 Drizzle ORM，worker 包用 LLM 做优惠信息的采集、提取与翻译；本地运行需 Node.js 22.18+、pnpm 与 Docker。书签仅存浏览器本地，无账号体系。",
+   "highlights": [
+    "支持英文/中文双语路由、明暗主题与 RSS 订阅源",
+    "提供 ⌘K 搜索与类别、在售状态、终身授权、老用户资格等过滤器，并支持 2–3 条优惠并排比较续费条款",
+    "保存书签存于浏览器本地无需登录，访客可投票反馈优惠有效性或提交新优惠线索"
+   ],
+   "use_cases": [
+    "查找黑五/网一等软件促销的价格、续费条件与优惠码",
+    "对比多款数字产品的计费周期与条款",
+    "本地部署自托管一个双语优惠目录站点"
+   ]
+  },
+  "sha": "53aa7acc923f",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

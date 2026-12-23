@@ -44822,5 +44822,1667 @@
    ]
   ],
   "at": "2026-12-22"
+ },
+ "be9ab01e3aff+2": {
+  "fn": "eugenioenko/autentico",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "Go Version",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    7,
+    4,
+    7
+   ],
+   [
+    "replace",
+    7,
+    10,
+    7,
+    8,
+    [
+     " Auténtico first-run onboarding and admin UI"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    8,
+    9
+   ],
+   [
+    "replace",
+    11,
+    16,
+    9,
+    12,
+    [
+     " From an empty directory to a running identity provider. ",
+     " Onboarding, self-signup, registering a client, 2FA enrollment, and the audit log. ",
+     " Same walkthrough as an MP4 → "
+    ]
+   ],
+   [
+    "equal",
+    16,
+    23,
+    12,
+    19
+   ],
+   [
+    "delete",
+    23,
+    25,
+    19,
+    19
+   ],
+   [
+    "equal",
+    25,
+    27,
+    19,
+    21
+   ],
+   [
+    "replace",
+    27,
+    28,
+    21,
+    22,
+    [
+     "Access the full documentation at getautentico.dev"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    31,
+    22,
+    25
+   ],
+   [
+    "replace",
+    31,
+    32,
+    25,
+    26,
+    [
+     "Try Autentico instantly: Launch a Live Demo"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    38,
+    26,
+    32
+   ],
+   [
+    "replace",
+    38,
+    41,
+    32,
+    33,
+    [
+     "Share your use case in Discussions"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    58,
+    33,
+    50
+   ],
+   [
+    "delete",
+    58,
+    60,
+    50,
+    50
+   ],
+   [
+    "equal",
+    60,
+    72,
+    50,
+    62
+   ],
+   [
+    "delete",
+    72,
+    74,
+    62,
+    62
+   ],
+   [
+    "equal",
+    74,
+    75,
+    62,
+    63
+   ],
+   [
+    "replace",
+    75,
+    105,
+    63,
+    64,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    124,
+    64,
+    83
+   ],
+   [
+    "replace",
+    124,
+    125,
+    83,
+    84,
+    [
+     "- **Resource Owner Password Credentials** — supported for legacy client compatibility (see ROPC note); required email verification also applies to non-admin password grants"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    137,
+    84,
+    96
+   ],
+   [
+    "replace",
+    137,
+    138,
+    96,
+    97,
+    [
+     "- **Read-only LDAP** (opt-in) lets legacy clients search selected users and groups and verify passwords over LDAPS or StartTLS. See LDAP setup."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    170,
+    97,
+    129
+   ],
+   [
+    "delete",
+    170,
+    172,
+    129,
+    129
+   ],
+   [
+    "equal",
+    172,
+    174,
+    129,
+    131
+   ],
+   [
+    "replace",
+    174,
+    187,
+    131,
+    142,
+    [
+     "|Layer|Choice|Rationale|",
+     "|-----------|-----------------------------|-------------------------------------------------------------|",
+     "|Language|Go 1.26|Single-binary deployment, strong concurrency, type safety|",
+     "|Database|SQLite (`modernc.org/sqlite`)|No CGo, no external server, sufficient for IdP write patterns|",
+     "|JWT Signing|RS256 (default), ES256, ES384 or ML-DSA-65|Asymmetric — relying parties verify without holding secrets|",
+     "|WebAuthn|`go-webauthn/webauthn`|Standards-compliant FIDO2/WebAuthn implementation|",
+     "|TOTP|RFC 6238 compliant|Compatible with Google Authenticator, Authy, 1Password, etc.|",
+     "|CSRF|`gorilla/csrf`|Protects browser-facing form endpoints|",
+     "|Admin UI|React + yarcl (Vite)|Embedded into the binary via `go:embed`|",
+     "|Testing|Testify + in-memory SQLite|Isolated, fast unit and integration tests|",
+     "|Docs|Swagger/OpenAPI|Interactive API reference|"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    194,
+    142,
+    149
+   ],
+   [
+    "replace",
+    194,
+    221,
+    149,
+    176,
+    [
+     "|Package|Role|",
+     "|-------------------|--------------------------------------------------------------------------------|",
+     "|`pkg/authorize`|Authorization endpoint — renders login page, validates client and redirect URI|",
+     "|`pkg/login`|Login form submission, credential validation, MFA challenge creation|",
+     "|`pkg/mfa`|MFA challenge verification, TOTP enrollment, email OTP delivery|",
+     "|`pkg/passkey`|WebAuthn registration and authentication ceremony handlers|",
+     "|`pkg/trusteddevice`|Trusted device token issuance and cookie management|",
+     "|`pkg/token`|Token endpoint — authorization code exchange, refresh, revocation|",
+     "|`pkg/session`|OAuth2 session lifecycle and admin session management|",
+     "|`pkg/idpsession`|IdP-level SSO sessions — cross-request browser sessions|",
+     "|`pkg/client`|OAuth2 client registration, CRUD, and authentication|",
+     "|`pkg/user`|User identity management — CRUD, authentication, lockout|",
+     "|`pkg/groupclaim`|Group custom claims — admin CRUD, inherited through membership|",
+     "|`pkg/userclaim`|Custom per-user claims — CRUD and token/UserInfo embedding|",
+     "|`pkg/signup`|Self-service user registration flow|",
+     "|`pkg/onboarding`|First-run admin account creation|",
+     "|`pkg/appsettings`|Runtime settings — DB persistence, loading into config|",
+     "|`pkg/introspect`|Token introspection endpoint|",
+     "|`pkg/userinfo`|UserInfo endpoint|",
+     "|`pkg/wellknown`|OIDC discovery document and JWKS|",
+     "|`pkg/middleware`|CORS, CSRF, logging, admin auth, audience validation|",
+     "|`pkg/cleanup`|Background goroutine for expired record purging|",
+     "|`pkg/account`|Account self-service API and embedded React Account UI (from `pkg/account/dist`)|",
+     "|`pkg/admin`|Embedded Admin UI (static files + stats handler)|",
+     "|`pkg/config`|Bootstrap and runtime configuration|",
+     "|`pkg/db`|SQLite initialization, schema, and incremental migrations|",
+     "|`pkg/key`|Persistent signing key loading and JWK Set generation|"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    238,
+    176,
+    193
+   ],
+   [
+    "replace",
+    238,
+    239,
+    193,
+    194,
+    [
+     "|Concurrency|Error rate|Login p95|Token p95|Assessment|"
+    ]
+   ],
+   [
+    "equal",
+    239,
+    240,
+    194,
+    195
+   ],
+   [
+    "replace",
+    240,
+    244,
+    195,
+    199,
+    [
+     "|20 VUs|0%|248ms|300ms|Comfortable — imperceptible to users|",
+     "|100 VUs|0%|1.19s|1.56s|Sustained load — fully functional|",
+     "|200 VUs|0%|2.37s|2.94s|Moderate pressure — noticeable but acceptable|",
+     "|500 VUs|0%|5.76s|7.34s|Stress ceiling — degraded experience|"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    247,
+    199,
+    202
+   ],
+   [
+    "replace",
+    247,
+    248,
+    202,
+    203,
+    [
+     "See `stress/README.md` for the full methodology and how to reproduce these numbers."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    261,
+    203,
+    216
+   ],
+   [
+    "replace",
+    261,
+    262,
+    216,
+    217,
+    [
+     "Keep RS256 for OIDC Discovery conformance. Check that every relying party supports your chosen algorithm before opting into ECDSA or experimental `ML-DSA-65`. Most third-party OIDC libraries cannot verify ML-DSA-65 tokens. Autentico’s ForwardAuth, introspection, UserInfo and embedded UIs support all four algorithms."
+    ]
+   ],
+   [
+    "equal",
+    262,
+    270,
+    217,
+    225
+   ],
+   [
+    "delete",
+    270,
+    272,
+    225,
+    225
+   ],
+   [
+    "equal",
+    272,
+    285,
+    225,
+    238
+   ],
+   [
+    "replace",
+    285,
+    286,
+    238,
+    239,
+    [
+     "Download the latest binary from GitHub Releases, then:"
+    ]
+   ],
+   [
+    "equal",
+    286,
+    291,
+    239,
+    244
+   ],
+   [
+    "replace",
+    291,
+    296,
+    244,
+    245,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    296,
+    359,
+    245,
+    308
+   ],
+   [
+    "delete",
+    359,
+    361,
+    308,
+    308
+   ],
+   [
+    "equal",
+    361,
+    374,
+    308,
+    321
+   ],
+   [
+    "replace",
+    374,
+    409,
+    321,
+    356,
+    [
+     "|Variable|Description|Default|",
+     "|--------------------------------|--------------------------------------------------------------|-----------------------|",
+     "|`AUTENTICO_APP_URL`|Base URL (used to derive issuer, domain, port)|`http://localhost:9999`|",
+     "|`AUTENTICO_APP_OAUTH_PATH`|Path prefix for OAuth2 endpoints|`/oauth2`|",
+     "|`AUTENTICO_DB_FILE_PATH`|SQLite database file path|`./autentico.db`|",
+     "|`AUTENTICO_LDAP_ENABLED`|Start the optional read-only LDAP server|`false`|",
+     "|`AUTENTICO_LDAP_LISTEN_ADDR` / `AUTENTICO_LDAPS_LISTEN_ADDR`|StartTLS / implicit TLS addresses. An empty value disables that listener|`:389` / `:636`|",
+     "|`AUTENTICO_LDAP_TLS_CERTIFICATE` / `AUTENTICO_LDAP_TLS_PRIVATE_KEY`|Base64 PEM certificate chain and TLS key|Empty|",
+     "|`AUTENTICO_LDAP_BASE_DN`|Directory root with users and groups OUs|`dc=autentico,dc=local`|",
+     "|`AUTENTICO_LDAP_BIND_DN` / `AUTENTICO_LDAP_BIND_PASSWORD_HASH`|Search service DN and single-quoted bcrypt hash|Empty|",
+     "|`AUTENTICO_LDAP_ALLOWED_GROUPS`|Required list of visible groups whose active members may bind, comma-separated. User binds cannot satisfy MFA|Empty|",
+     "|`AUTENTICO_JWT_SIGNING_ALG`|Installation signing algorithm, set when creating `.env`|`RS256`|",
+     "|`AUTENTICO_PRIVATE_KEY`|Required base64-encoded PEM matching the signing algorithm|_(generated by init)_|",
+     "|`AUTENTICO_CREDENTIAL_HASH_ALG`|Hash new user passwords and client secrets with `bcrypt` or opt-in `argon2id`; verification accepts both, without login rehashing|`bcrypt`|",
+     "|`AUTENTICO_TOTP_ENCRYPTION_KEY`|Required persistent base64-encoded 32-byte TOTP encryption key; generated by init|_(generated by init)_|",
+     "|`AUTENTICO_ACCESS_TOKEN_SECRET`|Required bootstrap secret, separate from the JWT signing key|_(generated by init)_|",
+     "|`AUTENTICO_REFRESH_TOKEN_SECRET`|HMAC secret for refresh token signing|_(generated by init)_|",
+     "|`AUTENTICO_CSRF_SECRET_KEY`|Secret for CSRF token generation|_(generated by init)_|",
+     "|`AUTENTICO_CSRF_COOKIE_NAME`|CSRF cookie name|`_gorilla_csrf`|",
+     "|`AUTENTICO_TRUSTED_DEVICE_COOKIE_NAME`|Trusted-device cookie name|`autentico_trusted_device`|",
+     "|`AUTENTICO_FEDERATION_COOKIE_NAME`|Federation browser-cookie base name (automatic secure `__Host-` prefix)|`autentico_federation`|",
+     "|`AUTENTICO_SIGNUP_INVITE_COOKIE_NAME`|Signup invitation cookie base name (automatic secure `__Host-` prefix)|`autentico_signup_invite`|",
+     "|`AUTENTICO_PASSKEY_REGISTRATION_COOKIE_NAME`|Passkey-registration cookie base name (automatic secure `__Host-` prefix)|`autentico_passkey_registration`|",
+     "|`AUTENTICO_FORWARD_AUTH_COOKIE_PREFIX`|App-session/flow cookie prefix (automatic `__Host-` for HTTPS apps)|`autentico_fa_`|",
+     "|`AUTENTICO_CSRF_SECURE_COOKIE`|Require Secure flag on CSRF cookie|`true`|",
+     "|`AUTENTICO_REFRESH_TOKEN_COOKIE_ONLY`|**Opt-in security enhancement.** Delivers the refresh token as an `HttpOnly` cookie instead of in the JSON response body, preventing JavaScript (including XSS) from reading it. Non-standard — only enable if your client reads the refresh token from a cookie.|`false`|",
+     "|`AUTENTICO_IDP_SESSION_SECURE`|Require Secure flag on IdP session cookie|`true`|",
+     "|`AUTENTICO_JWK_CERT_KEY_ID`|Key ID (`kid`) in the JWK Set|`autentico-key-1`|",
+     "|`AUTENTICO_TRUSTED_PROXIES`|Comma-separated proxy CIDRs allowed to supply client IPs via X-Forwarded-For; empty uses network peer|_(empty)_|",
+     "|`AUTENTICO_RATE_LIMIT_RPS`|Sustained requests/sec per IP on auth endpoints (0 = disabled)|`5`|",
+     "|`AUTENTICO_RATE_LIMIT_BURST`|Burst size for the per-second limiter|`10`|",
+     "|`AUTENTICO_RATE_LIMIT_RPM`|Sustained requests/min per IP (long-term cap)|`20`|",
+     "|`AUTENTICO_RATE_LIMIT_RPM_BURST`|Burst size for the per-minute limiter|`20`|",
+     "|`AUTENTICO_ANTI_TIMING_MIN_MS`|Minimum random delay (ms) on auth responses to prevent timing-based user enumeration (0 + 0 = disabled)|`50`|",
+     "|`AUTENTICO_ANTI_TIMING_MAX_MS`|Maximum random delay (ms); must be > min, otherwise disabled|`150`|"
+    ]
+   ],
+   [
+    "equal",
+    409,
+    416,
+    356,
+    363
+   ],
+   [
+    "replace",
+    416,
+    451,
+    363,
+    398,
+    [
+     "|Setting Key|Description|Default|",
+     "|--------------------------------|------------------------------------------------------|----------------|",
+     "|`access_token_expiration`|Access token lifetime|`15m`|",
+     "|`refresh_token_expiration`|Refresh token lifetime|`720h` (30 days)|",
+     "|`authorization_code_expiration`|Auth code lifetime|`10m`|",
+     "|`access_token_audience`|JWT `aud` claim (JSON array)|`[]`|",
+     "|`auth_mode`|`password` \\|`password_and_passkey` \\|`passkey_only`|`password`|",
+     "|`mfa_enabled`|Require MFA for all users|`false`|",
+     "|`mfa_method`|`totp` \\|`email`|`totp`|",
+     "|`trust_device_enabled`|Allow users to bypass MFA on trusted devices|`false`|",
+     "|`trust_device_expiration`|Trusted device token lifetime|`720h` (30 days)|",
+     "|`sso_session_idle_timeout`|IdP session idle timeout (`0` = disabled); resets on login and token refresh|`4h`|",
+     "|`sso_session_max_age`|Absolute max session lifetime (`0` = disabled)|`720h` (30 days)|",
+     "|`allow_self_signup`|Allow end users to register their own accounts|`false`|",
+     "|`account_lockout_max_attempts`|Failed logins before account lock|`5`|",
+     "|`account_lockout_duration`|How long the account stays locked|`15m`|",
+     "|`passkey_rp_name`|WebAuthn relying party name shown to users|`Autentico`|",
+     "|`cleanup_interval`|How often expired records are purged|`6h`|",
+     "|`cleanup_retention`|Minimum age for a record to be eligible for cleanup|`24h`|",
+     "|`validation_min_username_length`|Minimum username length|`4`|",
+     "|`validation_max_username_length`|Maximum username length|`64`|",
+     "|`validation_min_password_length`|Minimum password length|`6`|",
+     "|`validation_max_password_length`|Maximum password length|`64`|",
+     "|`validation_username_is_email`|Require username to be a valid email format|`false`|",
+     "|`validation_email_required`|Require email field at registration|`false`|",
+     "|`smtp_host`|SMTP server hostname|_(empty)_|",
+     "|`smtp_port`|SMTP server port|`587`|",
+     "|`smtp_username`|SMTP authentication username|_(empty)_|",
+     "|`smtp_password`|SMTP authentication password|_(empty)_|",
+     "|`smtp_from`|From address for outbound email|_(empty)_|",
+     "|`theme_title`|Page title shown on login/MFA pages|`Autentico`|",
+     "|`theme_logo_url`|URL to a logo image displayed on login page|_(empty)_|",
+     "|`theme_css_inline`|Inline CSS injected into login page `<style>`|_(empty)_|",
+     "|`theme_css_file`|Path to a CSS file loaded at runtime|_(empty)_|",
+     "|`footer_links`|JSON array of `{label, url}` links for login footer|`[]`|"
+    ]
+   ],
+   [
+    "equal",
+    451,
+    456,
+    398,
+    403
+   ],
+   [
+    "replace",
+    456,
+    468,
+    403,
+    413,
+    [
+     "|Field|Description|",
+     "|-------------------------------|---------------------------------------------------------------|",
+     "|`access_token_expiration`|Token lifetime for this client's tokens|",
+     "|`refresh_token_expiration`|Refresh token lifetime for this client|",
+     "|`authorization_code_expiration`|Auth code TTL|",
+     "|`allowed_audiences`|Additional `aud` values in tokens for this client|",
+     "|`allow_self_signup`|Override self-signup in both the login page and signup submission|",
+     "|`sso_session_idle_timeout`|Override idle timeout for this client's login page (not enforced by the background cleanup sweep, which uses the global value)|",
+     "|`trust_device_enabled`|Override password/magic-link MFA bypass and device creation for this client|",
+     "|`trust_device_expiration`|Trust duration for this client's users|"
+    ]
+   ],
+   [
+    "equal",
+    468,
+    473,
+    413,
+    418
+   ],
+   [
+    "replace",
+    473,
+    480,
+    418,
+    423,
+    [
+     "|Mode|Behavior|",
+     "|----------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`password`|Standard username + password. MFA is applied on top if `mfa_enabled` is true.|",
+     "|`password_and_passkey`|Users can authenticate with either password or a registered passkey. Password flow optionally includes MFA.|",
+     "|`passkey_only`|Password authentication is disabled. Users authenticate exclusively with passkeys; Enter in the username field starts passkey login. New users can sign up when self-signup is enabled.|"
+    ]
+   ],
+   [
+    "equal",
+    480,
+    499,
+    423,
+    442
+   ],
+   [
+    "delete",
+    499,
+    501,
+    442,
+    442
+   ],
+   [
+    "equal",
+    501,
+    506,
+    442,
+    447
+   ],
+   [
+    "delete",
+    506,
+    508,
+    447,
+    447
+   ],
+   [
+    "equal",
+    508,
+    551,
+    447,
+    490
+   ],
+   [
+    "replace",
+    551,
+    557,
+    490,
+    491,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    557,
+    583,
+    491,
+    517
+   ],
+   [
+    "delete",
+    583,
+    585,
+    517,
+    517
+   ],
+   [
+    "equal",
+    585,
+    601,
+    517,
+    533
+   ],
+   [
+    "replace",
+    601,
+    605,
+    533,
+    537,
+    [
+     " - Username (if `allow_username_change` is enabled)",
+     " - Email (if `allow_email_change` is enabled)",
+     " - First name, last name, phone number, profile picture URL, locale",
+     " - Street address, city, state/region, postal code, country"
+    ]
+   ],
+   [
+    "equal",
+    605,
+    654,
+    537,
+    586
+   ],
+   [
+    "delete",
+    654,
+    656,
+    586,
+    586
+   ],
+   [
+    "equal",
+    656,
+    660,
+    586,
+    590
+   ],
+   [
+    "replace",
+    660,
+    673,
+    590,
+    603,
+    [
+     "|Endpoint|Method|Description|",
+     "|------------------------------------------|--------|---------------------------------------------|",
+     "|`/.well-known/openid-configuration`|GET|OIDC discovery document|",
+     "|`/oauth2/.well-known/jwks.json`|GET|JWK Set — public keys for token verification|",
+     "|`/oauth2/certs`|GET|Alias for JWKS (legacy path)|",
+     "|`/oauth2/authorize`|GET|Authorization endpoint — renders login page|",
+     "|`/oauth2/token`|POST|Token endpoint — code exchange, refresh, ROPC|",
+     "|`/oauth2/protocol/openid-connect/token`|POST|Keycloak-compatible token path|",
+     "|`/oauth2/userinfo`|GET/POST|UserInfo endpoint|",
+     "|`/oauth2/protocol/openid-connect/userinfo`|GET/POST|Keycloak-compatible userinfo path|",
+     "|`/oauth2/introspect`|POST|Token introspection (RFC 7662)|",
+     "|`/oauth2/revoke`|POST|Token revocation (RFC 7009)|",
+     "|`/oauth2/logout`|GET, POST|Sign out this browser or all devices|"
+    ]
+   ],
+   [
+    "equal",
+    673,
+    676,
+    603,
+    606
+   ],
+   [
+    "replace",
+    676,
+    685,
+    606,
+    615,
+    [
+     "|Endpoint|Method|Description|",
+     "|---------------------------------|--------|---------------------------------------------------|",
+     "|`/oauth2/login`|POST|Username/password form submission|",
+     "|`/oauth2/mfa`|GET/POST|MFA challenge render and verification|",
+     "|`/oauth2/signup`|GET/POST|Self-service user registration (when enabled)|",
+     "|`/onboard`|GET/POST|First-run admin onboarding (disabled after first user)|",
+     "|`/oauth2/passkey/login/begin`|GET|Begin WebAuthn authentication/registration ceremony|",
+     "|`/oauth2/passkey/login/finish`|POST|Complete WebAuthn authentication ceremony|",
+     "|`/oauth2/passkey/register/finish`|POST|Complete WebAuthn registration ceremony|"
+    ]
+   ],
+   [
+    "equal",
+    685,
+    688,
+    615,
+    618
+   ],
+   [
+    "replace",
+    688,
+    695,
+    618,
+    625,
+    [
+     "|Endpoint|Method|Description|",
+     "|------------------------------|------|-------------------------------|",
+     "|`/oauth2/register`|POST|Register a new OAuth2 client|",
+     "|`/oauth2/register`|GET|List all registered clients|",
+     "|`/oauth2/register/{client_id}`|GET|Get a specific client|",
+     "|`/oauth2/register/{client_id}`|PUT|Update a client's configuration|",
+     "|`/oauth2/register/{client_id}`|DELETE|Permanently delete a client|"
+    ]
+   ],
+   [
+    "equal",
+    695,
+    698,
+    625,
+    628
+   ],
+   [
+    "replace",
+    698,
+    707,
+    628,
+    637,
+    [
+     "|Endpoint|Method|Description|",
+     "|-------------------------|-------------------|----------------------------|",
+     "|`/admin/api/users`|GET/POST|List or create users|",
+     "|`/admin/api/users`|PUT/DELETE|Update or deactivate users|",
+     "|`/admin/api/users/unlock`|POST|Unlock a locked user account|",
+     "|`/admin/api/clients`|GET/POST/PUT/DELETE|Client management|",
+     "|`/admin/api/sessions`|GET/DELETE|Session management|",
+     "|`/admin/api/stats`|GET|Dashboard statistics|",
+     "|`/admin/api/settings`|GET/PUT|Read/update runtime settings|"
+    ]
+   ],
+   [
+    "equal",
+    707,
+    710,
+    637,
+    640
+   ],
+   [
+    "replace",
+    710,
+    713,
+    640,
+    643,
+    [
+     "|Endpoint|Method|Description|",
+     "|--------|------|-------------------------------------------|",
+     "|`/user`|POST|Create a user (for API-driven provisioning)|"
+    ]
+   ],
+   [
+    "equal",
+    713,
+    716,
+    643,
+    646
+   ],
+   [
+    "replace",
+    716,
+    737,
+    646,
+    665,
+    [
+     "|Endpoint|Method|Description|",
+     "|---------------------------------------|------------|----------------------------------------------|",
+     "|`/account/api/settings`|GET|UI configuration (auth mode, field visibility)|",
+     "|`/account/api/profile`|GET / PUT|Get or update user profile|",
+     "|`/account/api/password`|POST|Change password|",
+     "|`/account/api/sessions`|GET|List active OAuth sessions|",
+     "|`/account/api/sessions/{id}`|DELETE|Revoke a session|",
+     "|`/account/api/passkeys`|GET|List registered passkeys|",
+     "|`/account/api/passkeys/register/begin`|POST|Begin WebAuthn registration ceremony|",
+     "|`/account/api/passkeys/register/finish`|POST|Complete WebAuthn registration ceremony|",
+     "|`/account/api/passkeys/{id}`|PATCH/DELETE|Rename or remove a passkey|",
+     "|`/account/api/mfa`|GET|Get MFA status|",
+     "|`/account/api/mfa/totp/setup`|POST|Initialize TOTP enrollment (returns QR code)|",
+     "|`/account/api/mfa/totp/verify`|POST|Confirm TOTP enrollment with a 6-digit code|",
+     "|`/account/api/mfa/totp`|DELETE|Disable TOTP|",
+     "|`/account/api/trusted-devices`|GET|List trusted devices|",
+     "|`/account/api/trusted-devices/{id}`|DELETE|Revoke a trusted device|",
+     "|`/account/api/connected-providers`|GET|List connected external providers|",
+     "|`/account/api/connected-providers/{id}`|DELETE|Disconnect an external provider|"
+    ]
+   ],
+   [
+    "equal",
+    737,
+    740,
+    665,
+    668
+   ],
+   [
+    "replace",
+    740,
+    747,
+    668,
+    673,
+    [
+     "|Grant Type|Use Case|",
+     "|-----------------------------|---------------------------------------------------------------|",
+     "|`authorization_code` (+ PKCE)|Web apps, SPAs, native apps. The recommended default.|",
+     "|`refresh_token`|Obtaining new access tokens without re-authenticating the user.|",
+     "|`password` (ROPC)|Legacy clients and trusted internal tooling. Use with caution.|"
+    ]
+   ],
+   [
+    "equal",
+    747,
+    756,
+    673,
+    682
+   ],
+   [
+    "replace",
+    756,
+    770,
+    682,
+    683,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    770,
+    780,
+    683,
+    693
+   ],
+   [
+    "replace",
+    780,
+    787,
+    693,
+    694,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    787,
+    795,
+    694,
+    702
+   ],
+   [
+    "replace",
+    795,
+    826,
+    702,
+    703,
+    [
+     "…（31 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    826,
+    834,
+    703,
+    711
+   ],
+   [
+    "replace",
+    834,
+    841,
+    711,
+    712,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    841,
+    844,
+    712,
+    715
+   ],
+   [
+    "delete",
+    844,
+    846,
+    715,
+    715
+   ],
+   [
+    "equal",
+    846,
+    862,
+    715,
+    731
+   ],
+   [
+    "replace",
+    862,
+    863,
+    731,
+    732,
+    [
+     "- **Password hashing** — bcrypt by default; opt into Argon2id for new user passwords and client secrets with `AUTENTICO_CREDENTIAL_HASH_ALG=argon2id` and restart. Both stored formats remain verifiable, without login rehashing. See credential hashing for costs and downgrade compatibility."
+    ]
+   ],
+   [
+    "equal",
+    863,
+    872,
+    732,
+    741
+   ],
+   [
+    "delete",
+    872,
+    874,
+    741,
+    741
+   ],
+   [
+    "equal",
+    874,
+    895,
+    741,
+    762
+   ],
+   [
+    "replace",
+    895,
+    903,
+    762,
+    763,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    903,
+    915,
+    763,
+    775
+   ],
+   [
+    "replace",
+    915,
+    916,
+    775,
+    776,
+    [
+     "A Helm chart is included in `deploy/helm/autentico`. Release builds package it as a `.tgz` archive, attach it to the GitHub release, and publish it to GitHub Container Registry as an OCI artifact."
+    ]
+   ],
+   [
+    "equal",
+    916,
+    942,
+    776,
+    802
+   ],
+   [
+    "replace",
+    942,
+    951,
+    802,
+    803,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    951,
+    953,
+    803,
+    805
+   ],
+   [
+    "replace",
+    953,
+    954,
+    805,
+    806,
+    [
+     "See the chart README for persistence options, backups, migrations, and all supported values. After installation, run `helm test autentico -n autentico` to check the `/healthz` endpoint."
+    ]
+   ],
+   [
+    "equal",
+    954,
+    973,
+    806,
+    825
+   ],
+   [
+    "replace",
+    973,
+    992,
+    825,
+    826,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    992,
+    1021,
+    826,
+    855
+   ],
+   [
+    "replace",
+    1021,
+    1022,
+    855,
+    856,
+    [
+     "**Upgrading to v3 (schemas 15 and 17):** schema 15 invalidates all existing tokens and OAuth/SSO sessions; schema 17 encrypts existing TOTP enrollments without resetting them. Stop the application and prepare a persistent `AUTENTICO_TOTP_ENCRYPTION_KEY` first (run `autentico init` on an existing `.env`, or supply the key through the environment). Run `autentico migrate`, read the warnings, and type the target schema shown (`19`). For unattended deployments, use `autentico migrate --approve-major=15,17` (or `--approve-major=17` from schema 15 or 16). These are database schema numbers, not release numbers. Restart only after migration succeeds, and keep the encryption key for future restarts and restores. Docker users should run migration as a one-off container against the existing database volume. See the v3 migration guide for key setup, Docker Compose commands, backup behavior, and recovery."
+    ]
+   ],
+   [
+    "equal",
+    1022,
+    1050,
+    856,
+    884
+   ],
+   [
+    "delete",
+    1050,
+    1052,
+    884,
+    884
+   ],
+   [
+    "equal",
+    1052,
+    1056,
+    884,
+    888
+   ],
+   [
+    "replace",
+    1056,
+    1057,
+    888,
+    889,
+    [
+     "See the ForwardAuth integration guide for the proxy contract, complete tested configurations, cookie handling and the Docker/Chromium black-box suite (`python3 tests/proxy/run.py --binary \"$PWD/autentico\"`)."
+    ]
+   ],
+   [
+    "equal",
+    1057,
+    1106,
+    889,
+    938
+   ],
+   [
+    "replace",
+    1106,
+    1107,
+    938,
+    939,
+    [
+     "|Phase|Spec|Status|"
+    ]
+   ],
+   [
+    "equal",
+    1107,
+    1108,
+    939,
+    940
+   ],
+   [
+    "replace",
+    1108,
+    1119,
+    940,
+    951,
+    [
+     "|1|RFC 6749 — OAuth 2.0 Core|✅ Done|",
+     "|2|RFC 6750 — Bearer Token Usage|✅ Done|",
+     "|3|RFC 7636 — PKCE|✅ Done|",
+     "|4|RFC 7009 — Token Revocation|✅ Done|",
+     "|5|RFC 7662 — Token Introspection|✅ Done|",
+     "|6|OIDC Core 1.0|✅ Done|",
+     "|7|OIDC Discovery 1.0|✅ Done|",
+     "|8|OIDC RP-Initiated Logout 1.0|✅ Done|",
+     "|9|RFC 7591 — Dynamic Client Registration|✅ Done|",
+     "|10|RFC 8414 — Authorization Server Metadata|✅ Done|",
+     "|14|OIDC Back-Channel Logout 1.0|✅ Done|"
+    ]
+   ],
+   [
+    "equal",
+    1119,
+    1128,
+    951,
+    960
+   ],
+   [
+    "replace",
+    1128,
+    1129,
+    960,
+    961,
+    [
+     "These were identified *by reading the RFCs line-by-line*, not by observing runtime failures — a class of issues that typical test suites miss. See `rfc/rfc.md` for the full bug inventory, MUST/SHOULD/MAY compliance tables, and per-phase test lists. All protocol-facing code now carries inline comments referencing the exact spec section that mandates the behavior."
+    ]
+   ],
+   [
+    "equal",
+    1129,
+    1132,
+    961,
+    964
+   ],
+   [
+    "replace",
+    1132,
+    1133,
+    964,
+    965,
+    [
+     "Auténtico passes the OpenID Foundation `oidcc-basic-certification-test-plan` — the official conformance test suite for Basic OpenID Providers. The suite covers the full Authorization Code flow: discovery, authorization, token exchange, token refresh, ID token validation, UserInfo, and session management."
+    ]
+   ],
+   [
+    "equal",
+    1133,
+    1146,
+    965,
+    978
+   ],
+   [
+    "replace",
+    1146,
+    1147,
+    978,
+    979,
+    [
+     "Stress tests using k6 exercise the full PKCE auth code flow (authorize → login → token exchange → introspect → refresh). See the performance benchmarks for results and `stress/README.md` for the full methodology, test profiles, and how to reproduce."
+    ]
+   ],
+   [
+    "equal",
+    1147,
+    1153,
+    979,
+    985
+   ],
+   [
+    "replace",
+    1153,
+    1154,
+    985,
+    986,
+    [
+     "- RFC audit artifacts: see `rfc/rfc.md`"
+    ]
+   ],
+   [
+    "equal",
+    1154,
+    1155,
+    986,
+    987
+   ],
+   [
+    "replace",
+    1155,
+    1156,
+    987,
+    988,
+    [
+     "- Load testing: see `stress/README.md`"
+    ]
+   ],
+   [
+    "equal",
+    1156,
+    1158,
+    988,
+    990
+   ],
+   [
+    "delete",
+    1158,
+    1160,
+    990,
+    990
+   ],
+   [
+    "equal",
+    1160,
+    1183,
+    990,
+    1013
+   ],
+   [
+    "replace",
+    1183,
+    1195,
+    1013,
+    1014,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1195,
+    1201,
+    1014,
+    1020
+   ],
+   [
+    "replace",
+    1201,
+    1204,
+    1020,
+    1021,
+    [
+     "For a complete working example using Playwright, see the test fixture guide in the documentation."
+    ]
+   ],
+   [
+    "equal",
+    1204,
+    1216,
+    1021,
+    1033
+   ],
+   [
+    "replace",
+    1216,
+    1219,
+    1033,
+    1034,
+    [
+     "The pre-generated HTML API reference is available at `/docs/index.html` in the repository, and hosted at GitHub Pages."
+    ]
+   ],
+   [
+    "equal",
+    1219,
+    1221,
+    1034,
+    1036
+   ],
+   [
+    "replace",
+    1221,
+    1229,
+    1036,
+    1037,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1229,
+    1230,
+    1037,
+    1038
+   ],
+   [
+    "replace",
+    1230,
+    1235,
+    1038,
+    1039,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1235,
+    1236,
+    1039,
+    1040
+   ],
+   [
+    "replace",
+    1236,
+    1239,
+    1040,
+    1041,
+    [
+     "GNU GENERAL PUBLIC LICENSE. See `LICENSE` for the full text."
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
+ },
+ "6605dedec93b+2": {
+  "fn": "NostalgiaIm/Meowotoba",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Meowkotoba（喵言叶） "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     " 为多语言学习打造的跨端应用工程 "
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    6,
+    [
+     " 基于 Kotlin Multiplatform、Compose、Kobweb 与 Ktor，",
+     " 规划支持移动端与 Web 端学习，并以账号和同步服务连接个人学习数据。"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    6,
+    7
+   ],
+   [
+    "replace",
+    6,
+    10,
+    7,
+    10,
+    [
+     " 简体中文",
+     " ·",
+     " English"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    10,
+    11
+   ],
+   [
+    "replace",
+    11,
+    27,
+    11,
+    17,
+    [
+     " Kotlin",
+     " Android",
+     " Web",
+     " Server",
+     " Database",
+     " License"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    38,
+    17,
+    28
+   ],
+   [
+    "replace",
+    38,
+    49,
+    28,
+    39,
+    [
+     "|能力|当前状态|说明|",
+     "|---|---|---|",
+     "|Android 应用|入口骨架|已建立 Compose Activity；尚未接入完整导航、页面和平台存储|",
+     "|Web 应用|可构建的最小站点|使用 Kobweb；当前页面仅用于确认工程入口|",
+     "|共享模型|初步建立|定义学习事件、复习状态、每日汇总及同步 DTO|",
+     "|学习领域逻辑|初步建立|提供 SRS 调度器和基础测试；算法是可替换的 MVP 起点|",
+     "|服务端|API 骨架|Ktor 启动、JWT 插件、健康检查和同步路由已建立|",
+     "|数据库|模型与迁移草案|提供 PostgreSQL Compose 配置和首版 Flyway SQL；服务启动尚未接通数据库|",
+     "|登录与账号|未实现|注册、登录、刷新与退出路由目前为占位响应|",
+     "|跨端数据同步|未实现|共享协议与编排边界已建立，尚无持久化 outbox 和真实 Repository|",
+     "|学习面板与打卡|规划中|数据模型预留每日汇总，尚无统计服务和用户界面|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    54,
+    39,
+    44
+   ],
+   [
+    "replace",
+    54,
+    63,
+    44,
+    53,
+    [
+     "│ 客户端 │",
+     "│ │",
+     "│ Android / Compose Web / Kobweb │",
+     "│ └──────────────┬──────────────┘ │",
+     "│ │ │",
+     "│ core-data → core-domain → core-model │",
+     "│ ↑ │",
+     "│ core-sync │",
+     "│ │ │"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    53,
+    54
+   ],
+   [
+    "replace",
+    64,
+    65,
+    54,
+    55,
+    [
+     " │ HTTPS + JWT（目标协议）"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    66,
+    55,
+    56
+   ],
+   [
+    "replace",
+    66,
+    70,
+    56,
+    60,
+    [
+     "│ Ktor Server │",
+     "│ routes → service → repository │",
+     "│ │ │",
+     "│ Exposed │"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    60,
+    61
+   ],
+   [
+    "replace",
+    71,
+    72,
+    61,
+    62,
+    [
+     " │"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    62,
+    63
+   ],
+   [
+    "replace",
+    73,
+    75,
+    63,
+    65,
+    [
+     "│ PostgreSQL │",
+     "│ users · learning_event · review_state · daily_summary │"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    84,
+    65,
+    74
+   ],
+   [
+    "replace",
+    84,
+    88,
+    74,
+    78,
+    [
+     " │",
+     " ├── core-data ──→ core-domain ──→ core-model",
+     " │",
+     " └── core-sync ──→ core-data 抽象"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    103,
+    78,
+    93
+   ],
+   [
+    "replace",
+    103,
+    115,
+    93,
+    105,
+    [
+     "│ ├── core-model/ # DTO、学习事件、复习状态、同步协议",
+     "│ ├── core-domain/ # SRS 调度和纯业务规则",
+     "│ ├── core-data/ # 客户端 Repository 接口",
+     "│ └── core-sync/ # 同步编排入口",
+     "├── androidApp/ # Android Compose 应用入口",
+     "├── webApp/ # Kobweb + Compose HTML Web 应用",
+     "├── server/ # Ktor API 与服务端边界",
+     "│ └── src/main/resources/",
+     "│ ├── application.conf",
+     "│ └── db/migration/ # Flyway SQL 迁移",
+     "├── docker-compose.yml # 本地 PostgreSQL 服务",
+     "└── README.en.md # English documentation"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    119,
+    105,
+    109
+   ],
+   [
+    "replace",
+    119,
+    128,
+    109,
+    118,
+    [
+     "|层级|当前选型|用途|",
+     "|---|---|---|",
+     "|共享语言与业务|Kotlin Multiplatform|共享 DTO、领域逻辑和数据接口|",
+     "|Android|Jetpack Compose|Android 原生客户端界面|",
+     "|Web|Kobweb + Compose HTML|Kotlin/Compose 驱动的 Web 客户端|",
+     "|API 服务|Ktor|HTTP API、认证和同步端点|",
+     "|持久层方向|Exposed + HikariCP|PostgreSQL 访问与连接池；尚未接通|",
+     "|数据库与迁移|PostgreSQL + Flyway|账号、学习事件、复习状态和每日汇总|",
+     "|序列化|kotlinx.serialization|跨端 DTO 与 JSON 协议|"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    201,
+    118,
+    191
+   ],
+   [
+    "replace",
+    201,
+    206,
+    191,
+    196,
+    [
+     "|方法|端点|目标职责|",
+     "|---|---|---|",
+     "|POST|/api/v1/sync/push|推送本地待同步事件|",
+     "|GET|/api/v1/sync/pull?since={version}|按服务端版本获取复习状态变化|",
+     "|GET|/api/v1/sync/bootstrap|首次登录时获取账户初始数据|"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    233,
+    196,
+    223
+   ],
+   [
+    "replace",
+    233,
+    237,
+    223,
+    224,
+    [
+     "本项目采用 Apache License 2.0 开源协议。"
+    ]
+   ]
+  ],
+  "at": "2026-12-23"
  }
 }

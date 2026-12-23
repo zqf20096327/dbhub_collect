@@ -4439,5 +4439,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "49442259c747": {
+  "identity": {
+   "one_liner": "面向 Flutter/Dart 的本地对象数据库，支持设备端向量搜索与数据同步。",
+   "review": "ObjectBox Dart/Flutter 是一个嵌入式 NoSQL 数据库，通过 @Entity 注解将 Dart 类持久化到本地 Box 中，提供原生 Dart API、关系、查询、ACID 事务与向量搜索能力，并另有 Data Sync 方案用于设备与服务器间同步。适用于 Flutter 移动端及桌面端应用；数据库本身开源，Data Sync 需另行获取。",
+   "highlights": [
+    "通过 @Entity 注解与代码生成器（objectbox_generator）实现 Dart 对象的本地持久化",
+    "支持 ACID 事务、关系、跨关系查询、Schema 迁移与设备端向量搜索",
+    "提供 Android、iOS、macOS、Linux、Windows 及 POSIX 系统的多平台支持，另有 Java/Swift/Go/C++ SDK"
+   ],
+   "use_cases": [
+    "需要本地存储 Dart 对象的 Flutter 或 Dart 应用",
+    "使用向量数据的设备端 AI 应用（离线优先场景）",
+    "需要多设备间数据同步的移动应用（依赖 ObjectBox Sync 组件）"
+   ]
+  },
+  "sha": "49442259c747",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a6a8d71c6eb6": {
+  "identity": {
+   "one_liner": "把 Slack 工作区数据镜像到本地 SQLite 的终端 CLI",
+   "review": "slacrawl 是一个 Go 编写的 CLI/TUI 工具，通过 Slack API、桌面缓存、MCP 连接器、外部适配器或导出 ZIP 等多种来源将工作区消息同步进本地 SQLite 数据库，供全文搜索、终端浏览、报表和只读 SQL 查询使用。支持 Homebrew/GitHub Releases/Docker 安装，增量同步需显式指定工作区与频道，线程覆盖受 token 权限限制。适合需要本地可查询 Slack 存档的用户。",
+   "highlights": [
+    "支持五种数据摄取来源（Slack API、桌面缓存、MCP 连接器、外部 JSONL 适配器、导出 ZIP），均写入同一 SQLite 存档",
+    "搜索基于 SQLite FTS5 并带子串回退，同一存档可通过 TUI、结构化命令和只读 SQL 访问",
+    "输出支持 text/json/log 格式，非 TTY 时自动关闭颜色"
+   ],
+   "use_cases": [
+    "建立本地可控、可用 SQL 查询的 Slack 消息存档",
+    "导入既有 Slack 导出 ZIP 进行离线检索与报表统计",
+    "通过 TUI 在终端中浏览和搜索历史消息"
+   ]
+  },
+  "sha": "a6a8d71c6eb6",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8c8301b5587e": {
+  "identity": {
+   "one_liner": "本地运行的开源多 Agent 工作区，用 Manager 任务流编排编码 Agent",
+   "review": "Loop Now 是一个在本地运行的开源工作区，把 Claude Code、Codex、Pi 等编码 CLI 组成团队协作：Manager 将请求转为带步骤的任务，每步在独立 git worktree 中运行，支持并行分支、审查回路和最终开 PR。用户沿用 CLI 自有登录，可通过 Cloudflare Tunnel 从手机配对访问。桌面端仅支持 macOS Apple silicon，服务器端支持 macOS 和 Linux；机器需自装 Git 与所需 Agent CLI。",
+   "highlights": [
+    "Agent 运行于本机已装的 CLI（Claude Code、Codex、Pi、Antigravity、Grok 或任意 ACP 命令），使用用户自己的登录，Loop Now 不读取或存储登录凭据",
+    "Manager 将请求转为冻结的工作流任务，每步使用独立 git worktree 与分支，支持并行 fork、合并冲突解决及最终开 PR、等待 CI 并合并",
+    "支持插件扩展：Node 插件宿主中订阅事件、钩子拦截、保存状态与密钥、接入外部账号与通知渠道；可通过 QR 码配对手机远程聊天与审批"
+   ],
+   "use_cases": [
+    "将一句需求转化为多步骤任务，让后端与前端在各自 worktree 并行开发、合并后经审查开 PR",
+    "在后台长时间运行测试套件，完成后由 Agent 主动回报失败结果",
+    "通过手机扫码配对，在移动端查看任务进度并审批 Agent 的请求"
+   ]
+  },
+  "sha": "8c8301b5587e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27c9e88998df": {
+  "identity": {
+   "one_liner": "纯 Object Pascal 实现的 ZDB2 数据库体系，含块存储引擎与关系层",
+   "review": "ZDB2.0 是用纯 Object Pascal 编写的开源数据库与存储引擎仓库，面向 Delphi、Free Pascal 和 Lazarus 开发者。它包含块存储、对象/层级存储、线程存储引擎、DataSet/SQL/脚本关系层、事务与备份压缩、服务层与 CLI 工具，附 Delphi/Lazarus 双版本组件包和 46 个演示工程。构建使用 pmmake 工具；README 声明仅在 Windows x64 上完成双编译器编译验证，未做 Linux/macOS 编译与单元测试，依赖含少量第三方组件。",
+   "highlights": [
+    "提供块存储引擎、对象/层级存储、线程存储引擎、DataSet+SQL+脚本语言、事务/备份/压缩与服务层（Server+Auth+Catalog+Tier）等模块",
+    "附 Delphi（.dpk）与 Lazarus（.lpk）双版本组件包，注册 TZDB2DataSet 控件，并含 46 个演示工程（Delphi 23 台 + Lazarus 23 台）",
+    "README 记录 2026-12-21 双编译器编译验证：Lazarus 4.8/FPC 3.2.2 与 Delphi 37 在 Win64 下各 23 个工程全部编译通过"
+   ],
+   "use_cases": [
+    "Delphi / FPC / Lazarus 项目中需要嵌入式存储引擎或关系数据访问的场景",
+    "需要通过 src+dep 源码方式集成到 Pascal 工程、按单元引入使用的开发",
+    "需要服务层（Server/Client、认证、Catalog、Tier）与命令行工具的存储应用构建"
+   ]
+  },
+  "sha": "27c9e88998df",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e390bb52055a": {
+  "identity": {
+   "one_liner": "本地优先的 Python 智能管家，经 JSON-RPC 混合链路调用 C++/Go/Rust 模块",
+   "review": "Butler 是一个运行于本地的 AI 管家系统，以 Python 为编排器，通过 JSON-RPC 行协议统一调用 C/C++/Go/Rust 二进制模块。技能以文件夹形式热加载，记忆按 Redis、Zvec、SQLite 三级降级。面向希望在本地设备部署 AI 助手的用户，MIT 协议，部分模块标记为 Experimental。",
+   "highlights": [
+    "支持文件夹即技能的运行时自动扫描与热加载，技能目录包含 SKILL.md 和代码即可被 LLM 感知",
+    "提供 Redis→Zvec→SQLite 三级降级记忆方案，SQLite 支持 FTS5 全文搜索",
+    "通过 HybridHub 按 manifest 自动构建多语言模块，调用结果以 via 字段标明 native 或 fallback"
+   ],
+   "use_cases": [
+    "在完全离线、无云端向量数据库依赖的环境运行本地 RAG 与长短期记忆",
+    "通过定时任务在本地执行网页操作、文档处理等自动化任务",
+    "以新建文件夹方式开发与挂载自定义 AI 技能"
+   ]
+  },
+  "sha": "e390bb52055a",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

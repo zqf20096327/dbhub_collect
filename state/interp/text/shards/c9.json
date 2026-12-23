@@ -3638,5 +3638,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5a086144fe90": {
+  "identity": {
+   "one_liner": "Go 编写的 ATProtocol 个人数据服务器（PDS），默认使用 SQLite 存储数据块与 blob。",
+   "review": "Cocoon 是用 Go 实现的 ATProtocol PDS，提供 Docker Compose 一键部署，默认使用 SQLite 块与 blob 存储，也可切换到 PostgreSQL。部署时自动生成密钥、创建初始邀请码，并由 Caddy 提供 HTTPS。适合想在自有域名上运行 PDS 的用户，需自行配置反向代理的 X-Forwarded-For 以保证限流生效。",
+   "highlights": [
+    "默认使用 SQLite 存储数据块与 blob，可选切换为 PostgreSQL",
+    "Docker Compose 部署包含密钥生成、邀请码创建和 Caddy 自动 HTTPS",
+    "内置按 IP 的速率限制与 OAuth 请求限流，支持 TCP 或 Unix 域套接字监听"
+   ],
+   "use_cases": [
+    "在自有域名上自托管 ATProtocol/Bluesky 个人数据服务器",
+    "通过 Docker Compose 快速搭建带自动 HTTPS 的单机 PDS",
+    "高流量部署场景下切换 PostgreSQL 并配合外部备份方案（如 pg_dump 或 S3）"
+   ]
+  },
+  "sha": "5a086144fe90",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f1079b2a5170": {
+  "identity": {
+   "one_liner": "命令行工具，用 Tantivy 和 SQLite 索引并检索 X/Twitter 数据存档",
+   "review": "xf 是一个 Rust 编写的命令行工具，用于对 X/Twitter 官方数据导出建立本地索引并执行全文检索，覆盖推文、点赞、私信和 Grok 对话四类内容。工作流程分两步：先用 xf index 对存档目录建索引（声称约每秒一万条文档），再用 xf search 查询，支持 BM25 关键词、向量相似度及混合三种模式，语义嵌入需用 --semantic 重新索引（MiniLM）。数据与索引默认存于本地目录，检索过程不联网；适合已下载自己 X 数据存档、想在命令行查询的个人用户，也可通过 --format json 供代理程序调用。",
+   "highlights": [
+    "提供三种检索模式：lexical（BM25 关键词）、semantic（向量相似度，默认哈希词表，--semantic 索引后为 MiniLM 嵌入）及 hybrid 混合模式",
+    "支持短语匹配、通配符前缀和 AND/OR/NOT 布尔运算，输出格式含 JSON、CSV、紧凑及彩色终端显示",
+    "支持 --types 按数据类型过滤、--since/--until 日期过滤（含自然语言）、--context 查看匹配所在完整对话线程"
+   ],
+   "use_cases": [
+    "在本地命令行检索 X 数据存档中的推文、点赞、私信或 Grok 对话内容",
+    "通过 --format json 输出将检索结果接入脚本或代理（agent）工作流",
+    "用 xf stats 查看存档统计信息（数量、时间范围、互动数据）"
+   ]
+  },
+  "sha": "f1079b2a5170",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7c7f6a59265d": {
+  "identity": {
+   "one_liner": "面向 Prometheus 的 PostgreSQL 服务器指标导出器",
+   "review": "该项目是一个 PostgreSQL 服务器指标的 Prometheus 导出器，通过多个采集器读取数据库统计视图，输出磁盘占用、连接活动、检查点、WAL 归档、复制延迟、锁、vacuum/analyze 等指标。指标按版本可用：支持 PostgreSQL 15 为最老支持主版本，17+ 提供 stat_checkpointer 系列指标，18+ 提供 checkpoints 计数。适合需要在 Prometheus 中接入 PostgreSQL 监控数据的环境。",
+   "highlights": [
+    "包含 disk_usage、stat_activity、stat_database、stat_replication、locks 等 12 个采集器",
+    "导出的指标标注版本可用性：PostgreSQL 15 为最老支持主版本，17+/18+ 指标分别对应 stat_checkpointer 系列",
+    "提供导出器自身指标（scraper_duration_seconds、scraper_success）及版本兼容性标记（unsupported_version、untested_version）"
+   ],
+   "use_cases": [
+    "在 Prometheus 中采集 PostgreSQL 的连接、事务、锁、缓冲区等统计指标",
+    "监控主从复制的字节级延迟与 WAL 归档成功/失败计数",
+    "跟踪表与索引的行数变化、vacuum/analyze 时间戳及磁盘占用"
+   ]
+  },
+  "sha": "7c7f6a59265d",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d520152f2592": {
+  "identity": {
+   "one_liner": "自托管咖啡冲煮记录日志，FastAPI+React，跟踪豆子、批次与品鉴",
+   "review": "Bloom 是一个自托管的咖啡冲煮记录应用，面向家庭咖啡爱好者与咖啡馆吧台使用者。它记录购买的咖啡豆（bean）、每一袋豆子的批次（lot）、每次冲煮及品鉴结果，并支持分装冷冻管理、配方保存与萃取率诊断。技术栈为 FastAPI 与 React，以单容器配合 Postgres 通过 Docker Compose 部署，启动时自动执行迁移并引导首个管理员。它是一个共享日志：任何已认证用户可读取全部记录，但只有创建者或管理员可编辑删除。",
+   "highlights": [
+    "以单容器（API + Web UI）随 Postgres 经 Docker Compose 部署，唯一依赖是 Docker，启动时自动等待数据库、应用迁移并引导首个管理员",
+    "数据模型区分 bean（咖啡）、lot（购买的袋）与 recipe（可复用冲煮意图），冲煮记录独立存储数值并附带萃取率诊断；支持豆子分装冷冻、按编码检索并一键解冻",
+    "认证支持 OAuth2 密码流、API Key（分 read/write 作用域、可设过期与撤销）与 OIDC 单点登录（Keycloak/Authentik/Entra ID 等，可按提供方组映射角色）；提供 /docs 的 Swagger 文档"
+   ],
+   "use_cases": [
+    "家庭咖啡爱好者记录每次手冲或意式冲煮的参数与品鉴评分，寻找可复现的好杯配方",
+    "咖啡馆吧台共享记录豆子库存、批次冷冻分装与冲煮日志",
+    "通过 API Key 将冲煮数据接入仪表盘、家庭自动化或助手类集成"
+   ]
+  },
+  "sha": "d520152f2592",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "502f2e328aa6": {
+  "identity": {
+   "one_liner": "数据库工程基础教学仓库：公开大纲与事务/ACID 样例课程",
+   "review": "该仓库提供事务、索引与并发主题的动手学习资料，包含公开教学大纲和一篇 ACID 样例课程，附可在 SQLite 或 PostgreSQL 会话中运行的转账回滚 SQL 实验，每个实验含预期结果。仓库含 docs-site 目录，使用 Node.js/npm 运行 VitePress 预览站点并可构建静态站点。面向希望学习数据库事务基础的学习者。",
+   "highlights": [
+    "提供公开教学大纲与一篇 ACID（事务）样例课程，附 SQLite/PostgreSQL 可运行的回滚与提交 SQL 实验",
+    "包含转账、索引、查询计划、副本延迟等免费实验，每个实验附预期结果",
+    "docs-site 目录基于 VitePress，可通过 npm 运行开发服务器并构建静态站点"
+   ],
+   "use_cases": [
+    "学习事务、ACID、索引与并发等数据库基础概念",
+    "在 SQLite 或 PostgreSQL 中动手练习回滚与提交操作",
+    "本地预览或构建配套教学站点（VitePress）"
+   ]
+  },
+  "sha": "502f2e328aa6",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b0b922fd37d3": {
+  "identity": {
+   "one_liner": "面向任意 JDBC 数据库的 MCP 网关，提供分级写权限与审计",
+   "review": "这是一个 MCP 服务器，让 AI 代理通过 MCP 协议读取并按权限层级修改 JDBC 数据库。核心机制包括四级权限（只读/DML/DDL/破坏性）、UPDATE/DELETE 强制 WHERE 校验（基于脱敏 SQL）、DML 默认干跑回滚、maxAffected 行数守卫以及写入 audit.jsonl 的完整审计。需要 Node.js ≥20 和 Java 17+（JRE 即可），支持 stdio、HTTP/SSE 传输及 CLI 访问。",
+   "highlights": [
+    "支持 11 类驱动家族 / 26 个方言别名，可用 url + driverClass 接入任意 JDBC 数据库",
+    "写操作强制 WHERE 校验、DML 默认干跑回滚、超过 maxAffected 行数自动回滚",
+    "所有写入（含被拒绝的尝试）追加到 audit.jsonl，支持按大小轮转"
+   ],
+   "use_cases": [
+    "让 AI 代理（Claude Desktop、Cursor、Claude Code 等 MCP 客户端）安全地查询和修改数据库",
+    "对达梦、人大金仓等国产数据库及 MySQL/PostgreSQL/Oracle 等执行受控的数据修复与变更",
+    "通过 HTTP/SSE 传输供团队远程访问，需配置 Bearer token 认证"
+   ]
+  },
+  "sha": "b0b922fd37d3",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

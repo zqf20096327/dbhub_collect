@@ -3275,5 +3275,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "92fca4f9a4f1": {
+  "identity": {
+   "one_liner": "本地优先的 Notion 抓取器，镜像工作区到 SQLite 与规范化 Markdown",
+   "review": "notcrawl 将 Notion 工作区同步到本地 SQLite 归档（全文检索用 FTS5）并导出规范化 Markdown，面向需要在 Notion UI 之外搜索、查询、对比或共享工作区内容的人和 agent。支持 desktop 缓存、官方 API（增量同步、限速重试）和实验性 MCP 三种来源，提供 TUI 浏览、SQL 只读查询、CSV/TSV 导出及 git 发布/订阅命令。同步依赖 Notion Desktop 缓存或 NOTION_TOKEN。",
+   "highlights": [
+    "支持 desktop 缓存、官方 API、notion-mcp 三种同步来源，API 同步默认增量并遵循 Retry-After 限速处理",
+    "SQLite 为规范归档，Markdown/CSV/TSV 导出，FTS5 全文检索与只读 SQL 查询",
+    "提供 TUI 三栏浏览器、doctor 诊断、maintain 维护以及 git 快照的 publish/subscribe 共享机制"
+   ],
+   "use_cases": [
+    "为个人或 agent 构建可搜索、可 SQL 查询的本地 Notion 内容归档",
+    "将工作区页面导出为 Markdown/CSV 用于共享或再处理",
+    "通过 git publish/subscribe 在成员间同步归档快照"
+   ]
+  },
+  "sha": "92fca4f9a4f1",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce8d8468bb53": {
+  "identity": {
+   "one_liner": "基于 Docker Compose 编排 Airflow、dbt、DuckDB 与 Superset 的本地数据栈示例",
+   "review": "该项目通过 Docker Compose 将生成器、Airflow、dbt、DuckDB 与 Superset 组合为本地分析套件，示例数据来自虚构的明信片公司。生成器、dbt 模型与 Superset 仪表盘不在本仓库内，构建时按 DATAMART_REF 标签从 postcard-company-datamart 仓库拉取。适合想在本地运行完整 ETL 流程的用户；DuckDB 下逐模型运行 DAG 为串行执行。",
+   "highlights": [
+    "包含 generator、dbt、airflow、superset 四个容器服务，一条 docker compose up --build 命令即可启动",
+    "Airflow 提供 run_dbt 与 run_dbt_individual_models 两个 DAG，后者按 dbt manifest.json 逐模型生成任务",
+    "Airflow 暴露于 8080 端口，Superset 暴露于 8088 端口，DuckDB 数据文件位于 shared/db/datamart.duckdb"
+   ],
+   "use_cases": [
+    "在本地搭建包含编排、建模与 BI 可视化的示例数据管道",
+    "学习 Airflow 触发 dbt core 运行、seed、测试的流程",
+    "通过 Superset 或直接连接 DuckDB 文件查询数仓数据"
+   ]
+  },
+  "sha": "ce8d8468bb53",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

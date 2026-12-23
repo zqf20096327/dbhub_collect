@@ -3933,5 +3933,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "714d81ce0811": {
+  "identity": {
+   "one_liner": "DSH 数据库连接插件，通过 db_* 工具与面板连接达梦/Oracle/MySQL/PostgreSQL/Redis",
+   "review": "dsh-database-tools 是 DSH 的数据库连接插件，包含 Host 侧五个 AI 工具（列连接、测连通、只读查询、写脚本、查表结构）和 Web 侧栏 SQL 面板。默认连接只读，写操作需连接开启 allowWrite 且 db_execute 传 confirm:true；密码存于 profile 凭据存储而不落插件数据。达梦 dmp 导出导入依赖 dexp/dimp 命令行工具，目录须在沙箱可写范围内。适合在 DSH 环境中使用。",
+   "highlights": [
+    "提供 db_list_connections/db_test_connection/db_query/db_execute/db_schema 五个工具，SQL 类数据库共用语句切分、只读判定与结果整形，Redis 用自研 RESP2 客户端",
+    "脚本支持方言切分：MySQL DELIMITER、Oracle/达梦 PL/SQL 块（单独一行 / 结束）、PostgreSQL 美元引用函数体",
+    "只读与安全模型：连接级 allowWrite 默认 false、写脚本整条预检、路由仅回环地址可访问并拒绝跨站请求，连接清单文件权限 600 且不含密码"
+   ],
+   "use_cases": [
+    "在 DSH 会话中让 AI 查询达梦、Oracle、MySQL、PostgreSQL 数据及表结构，或在侧栏面板手写 SQL 查看结果表格",
+    "达梦 dmp 文件的后台导出/导入任务管理，含状态轮询、日志与运行中任务取消",
+    "对 Redis 连接执行白名单读命令（GET/SCAN/INFO 等）或经双闸确认后的写命令脚本"
+   ]
+  },
+  "sha": "714d81ce0811",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4154,5 +4154,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "862a8487d3f5": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的持久记忆系统，单 Go 二进制，SQLite+FTS5 存储",
+   "review": "Engram 为 AI 编码代理提供会话结束后的持久记忆：单个 Go 二进制内嵌 SQLite + FTS5 全文检索，通过 MCP stdio、HTTP API、CLI 和 TUI 四种方式访问，数据默认存于 ~/.engram/engram.db，无需 Node.js、Python 或 Docker。提供 14 个代理的一键 setup 命令，也可手动接入任意 MCP 兼容代理；支持按项目隔离读取、Git Sync 导出共享，以及可选的云复制。诊断用 engram doctor，兼容性探测用 engram compatibility。",
+   "highlights": [
+    "单二进制集成 SQLite+FTS5 存储、MCP 服务器、HTTP API、CLI 与 TUI 五类访问方式",
+    "支持 14 个主流编码代理的 engram setup 配置命令，兼容任意 MCP 协议代理",
+    "默认本地存储于 ~/.engram/engram.db，支持 ENGRAM_DATA_DIR 覆盖、Git Sync 导出与可选云同步"
+   ],
+   "use_cases": [
+    "需要跨会话保留项目上下文的 AI 编码工作流",
+    "多代理共用同一份项目记忆的团队协作场景",
+    "通过 CLI/TUI 直接浏览、检索代理保存的记忆内容"
+   ]
+  },
+  "sha": "862a8487d3f5",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5df669a3a98e": {
+  "identity": {
+   "one_liner": "自托管团队协作工作区，集成文档、数据库、白板、聊天与通话",
+   "review": "Flowplan 是一个开源工作区，包含块编辑器文档、多视图数据库、白板、日记、项目管理和音视频通话，以单个 Docker 容器运行，默认使用 SQLite，可切换 PostgreSQL 并以集群模式扩展，亦可使用德国托管版本。采用 AGPL-3.0 许可证，支持从 Notion、Obsidian 等导入数据，AI 功能默认关闭、由管理员按功能与人员开启。适合需要自主部署团队知识库与协作工具的团队。",
+   "highlights": [
+    "文档、数据库（11 种视图）、白板、日记、项目工单、表单、工作流等集成于同一页面树",
+    "单容器部署，默认 SQLite，可选 PostgreSQL + Redis + S3 集群模式，提供 Helm chart",
+    "支持 OIDC/LDAP/SCIM 单点登录、双因素认证、端到端加密空间，数据可导出为 Markdown/CSV/ZIP 并定时备份至 S3 或 Git"
+   ],
+   "use_cases": [
+    "需要将文档、知识库、项目管理与白板集中在一个自托管实例中的团队",
+    "从 Notion、Confluence、Obsidian 等工具迁移数据的场景",
+    "对数据位置有合规要求、可选择德国托管或自行部署的组织"
+   ]
+  },
+  "sha": "5df669a3a98e",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "609498b84f30": {
+  "identity": {
+   "one_liner": "自托管媒体服务器，索引本地影视库并提供网页与 Jellyfin 客户端流媒体播放。",
+   "review": "Oblecto 是一个自托管媒体服务器，用于索引用户已有的电影和剧集文件，从 TMDb、TVDB、fanart.tv 抓取元数据与海报，并通过内置 Web 应用和 Jellyfin 兼容 API（端口 8096）进行流媒体播放。基于 Node.js 与 SQLite（也支持 MariaDB/MySQL），依赖 FFmpeg 做转码、guessit 做文件识别。面向希望在家庭服务器上管理自有媒体库的用户。",
+   "highlights": [
+    "索引本地电影与剧集库，后台获取元数据和海报，支持 TMDb/TVDB/fanart.tv 数据源及自定义 API 密钥",
+    "支持直接播放和 FFmpeg 实时转码为 HLS，提供 Jellyfin 兼容 API（端口 8096）供手机、电视端应用接入",
+    "支持多账户与权限分组、观看进度同步、可选服务器联邦（互配对、库同步与远程播放）以及 seedbox 导入"
+   ],
+   "use_cases": [
+    "在家庭服务器上集中索引和流媒体播放自己拥有的电影与剧集文件",
+    "通过 Jellyfin 兼容 API 让现有 Jellyfin 客户端连接自有媒体库",
+    "多用户场景下按账户管理偏好、观看历史与观看统计"
+   ]
+  },
+  "sha": "609498b84f30",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "35bd866be20b": {
+  "identity": {
+   "one_liner": "确定性智能体编排框架，模型提议、规则决策，事件写入 SQLite",
+   "review": "这是一个 Python 库，实现 Observe→Decide→Act 循环：LLM 输出仅作为观察输入，由确定性决策引擎选择下一步动作，并把每条决策的规则依据、所用观察和被拒绝的备选方案记录到 SQLite 事件日志。支持检查点续跑、从任意步骤 fork 分支、工具调用前人工审批、JSON Schema 结构化输出、MCP 工具桥、长期记忆与子代理委托。适合需要在本地审计智能体决策路径、做事后回放分析的团队。需 Python 3.10+，离线演示无需 API 密钥和网络。",
+   "highlights": [
+    "每次决策记录 RationaleTrace，包含触发的规则、使用的观察和被拒绝的动作，replay/report/trace 均不调用模型提供方",
+    "支持 checkpoint 续跑、fork 时间旅行分支、compare 离线比较两条决策路径的首个分歧点",
+    "提供人工审批中断、工具允许列表与作用域、步骤预算、用量/成本上限、护栏检查（PII、密钥、正则、JSON Schema）等控制"
+   ],
+   "use_cases": [
+    "需要对智能体工具调用做人工签核后再执行的操作流程",
+    "在 CI 中无 API 密钥离线运行智能体运行时的测试与评估",
+    "事后回放决策日志、对比分支路径、导出 OpenTelemetry 追踪到 Jaeger/Tempo/Langfuse"
+   ]
+  },
+  "sha": "35bd866be20b",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

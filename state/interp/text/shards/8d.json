@@ -3654,5 +3654,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eefed26c5573": {
+  "identity": {
+   "one_liner": "本地运行的 AI 编码代理控制平面，聚合日志、仪表盘与 SQLite FTS5 MCP 工具。",
+   "review": "Mizan 是一个运行在用户本机的 AI 编码代理控制平面：Claude Code、Codex、Antigravity 等代理的事件写入同一份本地工作日志，仪表盘运行于 127.0.0.1:4321，并为代理提供 8 个 stdio MCP 工具。通过 npm 全局安装或 npx/Docker 运行，需 Node.js 24 以上。README 自述限制：控制本机者可重建日志哈希链，Codex 文件列表可能不完整，Cursor 与 OpenCode 的工作尚未被记录。",
+   "highlights": [
+    "通过 mizan connect 将本机代理接入，工作日志区分事件是直接观测、读取代理日志还是模型自述，写入前移除常见密钥格式，不记录模型思考与回复内容",
+    "mizan log verify 基于封存行的哈希链校验编辑行为；支持通过同步文件夹加密共享日志；仪表盘提供 SSE 流式多模型对比、暂停/恢复/终止等操作",
+    "提供 8 个 stdio MCP 工具（含 SQLite FTS5 检索经验与组件、磁盘告警、基准测试），以及远程 Bearer 认证的 /mcp 端点，限定 5 个无 shell 执行的工具"
+   ],
+   "use_cases": [
+    "在单台机器上集中查看多个 AI 编码代理的请求、改动文件与检查结果",
+    "需要本地、无云端依赖的代理活动日志存档与哈希链校验",
+    "为 Claude Code、Codex 等代理接入本地 FTS5 检索与基准测试类 MCP 工具"
+   ]
+  },
+  "sha": "eefed26c5573",
+  "source": "readme",
+  "generated_at": "2026-12-23",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }
